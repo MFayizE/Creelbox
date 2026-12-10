@@ -3,7 +3,7 @@
 // The packaged app ships no node_modules (electron-builder.json5 excludes them),
 // which is only safe because the main bundle is self-contained: every npm
 // dependency is inlined and only `electron` and Node built-ins stay external
-// (see isExternalMainBuildImport in electron.vite.config.ts). If a package ever
+// (see RUNTIME_EXTERNAL in electron.vite.config.ts). If a package ever
 // stays external, dev and fixture runs still pass, because they resolve it from
 // the checkout's node_modules, but the packaged app fails at startup. This check
 // fails the build instead.
@@ -107,7 +107,7 @@ if (isCliEntrypoint()) {
 		for (const finding of findings) console.error(`  ${finding.via} ${finding.specifier}`)
 	}
 	if (failed) {
-		console.error('\nInline the package (see isExternalMainBuildImport in electron.vite.config.ts) or ship it explicitly.')
+		console.error('\nInline the package (see RUNTIME_EXTERNAL in electron.vite.config.ts) or ship it explicitly.')
 		process.exit(1)
 	}
 	console.log(`[main-bundle] ok: ${files.length} file(s) in ${dir} load only electron and Node built-ins`)
