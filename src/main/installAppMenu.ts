@@ -1,4 +1,4 @@
-import {app, Menu, shell, type BrowserWindow} from 'electron'
+import {app, Menu, type BrowserWindow} from 'electron'
 import {DEFAULTS} from '@shared/constants.js'
 import {IPC_CHANNELS} from '@shared/ipc.js'
 import type {SupportedLang} from '@shared/i18n/types.js'

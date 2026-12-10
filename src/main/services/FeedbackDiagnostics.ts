@@ -9,8 +9,6 @@ const gzipAsync = promisify(gzip)
 export const FEEDBACK_DIAGNOSTIC_TAIL_BYTES = 1024 * 1024
 const FEEDBACK_DIAGNOSTIC_UPLOAD_TIMEOUT_MS = 10_000
 // Served by the feedback-upload Worker (workers/feedback-upload), which also keeps the
-// legacy creelbox.orionus.dev endpoint that earlier releases post to. Its routes live on
-// the orionus.dev zone, so this stays put when the website moves.
 // This fork runs no diagnostics backend. Empty by default so no build ever
 // posts a user's log to someone else's server; set CREELBOX_FEEDBACK_DIAGNOSTICS_URL
 // to point this at your own endpoint.

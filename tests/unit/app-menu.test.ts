@@ -1,4 +1,4 @@
-import {describe, expect, it, vi} from 'vite-plus/test'
+import {describe, expect, it} from 'vite-plus/test'
 import type {MenuItemConstructorOptions} from 'electron'
 import type {MenuAction} from '@shared/schemas.js'
 import {LANGUAGE_NATIVE_NAMES, SUPPORTED_LANGS} from '@shared/i18n/index.js'
@@ -6,7 +6,7 @@ import {buildAppMenuTemplate, type AppMenuDeps} from '@main/appMenu.js'
 
 function makeDeps(overrides: Partial<AppMenuDeps> = {}): AppMenuDeps & {sent: MenuAction[]} {
 	const sent: MenuAction[] = []
-	return {appName: 'Creelbox', t: key => `«${key}»`, language: 'en', style: 'aurora', theme: 'system', limitRate: undefined, send: action => sent.push(action), openDiscord: vi.fn(), sent, ...overrides}
+	return {appName: 'Creelbox', t: key => `«${key}»`, language: 'en', style: 'aurora', theme: 'system', limitRate: undefined, send: action => sent.push(action), sent, ...overrides}
 }
 
 function submenuOf(template: MenuItemConstructorOptions[], label: string): MenuItemConstructorOptions[] {
@@ -82,10 +82,8 @@ describe('buildAppMenuTemplate', () => {
 	it('puts the footer links in the Help menu', () => {
 		const deps = makeDeps()
 		const help = submenuOf(buildAppMenuTemplate(deps), 'Help')
-		find(help, 'Discord').click?.({} as never, undefined, {})
 		find(help, '«app.feedback»').click?.({} as never, undefined, {})
 		find(help, '«share.footerTooltip»').click?.({} as never, undefined, {})
-		expect(deps.openDiscord).toHaveBeenCalledTimes(1)
 		expect(deps.sent).toEqual([{kind: 'feedback'}, {kind: 'share'}])
 	})
 

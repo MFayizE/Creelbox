@@ -1,3 +1,7 @@
+// NOTE (Creelbox fork): these URLs deliberately keep upstream's names. They are
+// real release assets in Arroxy's public arroxy-runtime-binaries repository, so
+// renaming them would break every FFmpeg download. Publish your own runtime
+// binaries and repin here to stop depending on upstream's bucket.
 import type {FfmpegPackageEntry} from '@shared/types.js'
 
 // The approved FFmpeg packages, one per platform. Arroxy installs whichever

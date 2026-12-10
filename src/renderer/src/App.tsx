@@ -1,6 +1,6 @@
 import {lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ComponentType, type Dispatch, type ReactNode, type SetStateAction} from 'react'
 import log from 'electron-log/renderer.js'
-import {Heart, Info, MessageCircle, Share2} from 'lucide-react'
+import {Info, MessageCircle, Share2} from 'lucide-react'
 import {useTranslation} from 'react-i18next'
 import {useShallow} from 'zustand/react/shallow'
 import {ZOOM_MIN, ZOOM_MAX, ZOOM_STEP, type UiTheme} from '@shared/schemas.js'

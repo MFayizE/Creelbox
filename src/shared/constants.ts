@@ -2,9 +2,7 @@ import type {SubtitleMode, SubtitleFormat, SponsorBlockMode, SponsorBlockCategor
 import type {AppSettings} from './types.js'
 import {DEFAULT_FILENAME_TEMPLATE} from './filenameTemplate.js'
 
-
-// Public landing site. Links in earlier releases point at orionus.dev/creelbox/
-// (or the older creelbox.orionus.dev), which keep forwarding visitors.
+// Public landing site for this fork. creelbox.com is not registered yet.
 export const WEBSITE_URL = 'https://creelbox.com/'
 
 // GitHub Releases; one release's page is `${RELEASES_URL}/tag/v<version>`.
