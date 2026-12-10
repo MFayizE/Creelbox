@@ -26,5 +26,11 @@ declare module 'i18next' {
 	interface CustomTypeOptions {
 		defaultNS: 'translation'
 		resources: {translation: EnTranslation}
+		// i18next 27 turned strictInterpolationChecks on by default, which demands
+		// that every interpolation variable be supplied at the call site. Several
+		// call sites build their key at runtime (status.*, format labels, select
+		// options), so the variables cannot be known statically and the checks have
+		// nothing to verify against. Keep the v26 behaviour, as i18next documents.
+		strictInterpolationChecks: false
 	}
 }
