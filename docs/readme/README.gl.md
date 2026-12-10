@@ -1,7 +1,11 @@
 <div align="center">
-  <img src="../../build/banners/gl-ab9b9a4ab0.jpg" alt="Pega unha ligazón ou simplemente navega. A pantalla de URL e o navegador integrado de Creelbox, cunha descarga en curso." width="1200" />
 
 # Creelbox
+
+> **Creelbox is a fork of [Arroxy](https://github.com/Arroxy/Arroxy), and is not Arroxy.**
+> It is not published, endorsed or supported by Arroxy's maintainer. The Arroxy name and
+> logo belong to Antonio Orionus and are not used here. Do not report Creelbox bugs to
+> the Arroxy project.
 
 Descargador gratuíto e de código aberto para YouTube e máis de 2000 sitios, cun navegador integrado. Para Windows, macOS e Linux.
 
@@ -31,8 +35,8 @@ Descargador gratuíto e de código aberto para YouTube e máis de 2000 sitios, c
 
 <table>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/gl/Main-screenshot.webp" alt="Creelbox — Quick Download home" /></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/gl/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing YouTube, with the Download button for the active profile" /></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Main-screenshot.webp" alt="Creelbox — Quick Download home" /></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing YouTube, with the Download button for the active profile" /></td>
   </tr>
 </table>
 
@@ -50,7 +54,7 @@ Se Creelbox che aforra tempo, unha ⭐ axuda a que outros o atopen.
 
 Inicia sesión unha vez en cada sitio para descargar contido ao que a túa conta teña acceso, incluídos os vídeos privados e as listas Ver máis tarde e Vídeos que che gustan. Non é necesario exportar cookies. [Máis sobre Explorar](#why-explore).
 
-_Última actualización: 2026-10-24._
+_Última actualización: 2026-12-10._
 
 > 🌐 Esta tradución fíxose co apoio da IA. O [README en inglés](../../README.md) é a fonte de referencia. Atopaches un erro? [Abre un PR](../../../../pulls).
 
@@ -79,41 +83,41 @@ _Última actualización: 2026-10-24._
 
 <table align="center" width="100%">
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/gl/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing a video page, with the Download button for the active profile" width="760" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Explorar</b><br/>Navega por YouTube ou por calquera outro sitio dentro de Creelbox e descarga a páxina na que estás co teu perfil activo</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing a video page, with the Download button for the active profile" width="760" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Explorar</b><br/>Navega por YouTube ou por calquera outro sitio dentro de Creelbox e descarga a páxina na que estás co teu perfil activo</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/gl/Explore-screenshot.webp" alt="Creelbox — Explore first-run screen recommending a secondary account" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>A primeira pantalla de Explorar</b><br/>Unha ollada rápida a Explorar e por que unha conta secundaria é o inicio de sesión máis seguro</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/gl/Downloads-attention-screenshot.webp" alt="Creelbox — Downloads with a link preparing, a failed link offering Sign in in Explore, and a playlist waiting for a choice" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Descargas dinche o que precisa de ti</b><br/>As ligazóns prepáranse en segundo plano; unha que falla ofrece a súa solución e unha lista longa agarda a túa decisión</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Explore-screenshot.webp" alt="Creelbox — Explore first-run screen recommending a secondary account" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>A primeira pantalla de Explorar</b><br/>Unha ollada rápida a Explorar e por que unha conta secundaria é o inicio de sesión máis seguro</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Downloads-attention-screenshot.webp" alt="Creelbox — Downloads with a link preparing, a failed link offering Sign in in Explore, and a playlist waiting for a choice" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Descargas dinche o que precisa de ti</b><br/>As ligazóns prepáranse en segundo plano; unha que falla ofrece a súa solución e unha lista longa agarda a túa decisión</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/gl/Part-of-video-screenshot.webp" alt="Creelbox — Part of a video: a range bar with start and end times, chapter chips and an exact-cut option" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Descarga só unha parte dun vídeo</b><br/>Escolle un inicio e un final, ou un capítulo — Creelbox garda só ese intervalo</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Part-of-video-screenshot.webp" alt="Creelbox — Part of a video: a range bar with start and end times, chapter chips and an exact-cut option" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Descarga só unha parte dun vídeo</b><br/>Escolle un inicio e un final, ou un capítulo — Creelbox garda só ese intervalo</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/gl/8K-HDR-video-screenshot.webp" alt="Creelbox — Format screen for an 8K HDR 60 fps video: AV1 and VP9 in HDR10 and SDR, H.264 up to 1080p, Dolby, AAC and Opus audio" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>8K HDR a 60 fps</b><br/>Todas as resolucións, códecs e fluxos HDR que ofrece un vídeo, lado a lado</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/8K-HDR-video-screenshot.webp" alt="Creelbox — Format screen for an 8K HDR 60 fps video: AV1 and VP9 in HDR10 and SDR, H.264 up to 1080p, Dolby, AAC and Opus audio" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>8K HDR a 60 fps</b><br/>Todas as resolucións, códecs e fluxos HDR que ofrece un vídeo, lado a lado</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/gl/Profile-editor-screenshot.webp" alt="Creelbox — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Editor de perfís</b><br/>Axusta un perfil: tipo de ficheiro, resolución, subtítulos, destino, modelo de nome de ficheiro e máis</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Profile-editor-screenshot.webp" alt="Creelbox — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Editor de perfís</b><br/>Axusta un perfil: tipo de ficheiro, resolución, subtítulos, destino, modelo de nome de ficheiro e máis</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/gl/Themes-and-styles-screenshot.webp" alt="Creelbox — the main screen in dark and light, with the Aurora glass style on top and the Minimal solid style below" width="760" /><br/><sub><b>Escuro ou claro, vidro ou sólido</b><br/>Catro aspectos entre os que escoller: paneis de vidro sobre un ceo en movemento ou superficies sólidas e tranquilas, cada un en escuro e claro</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-and-styles-screenshot.webp" alt="Creelbox — the main screen in dark and light, with the Aurora glass style on top and the Minimal solid style below" width="760" /><br/><sub><b>Escuro ou claro, vidro ou sólido</b><br/>Catro aspectos entre os que escoller: paneis de vidro sobre un ceo en movemento ou superficies sólidas e tranquilas, cada un en escuro e claro</sub></td>
   </tr>
   <tr>
     <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="Atallo global de descarga de Creelbox — Ctrl+Shift+D en Windows e Linux, Cmd+Shift+D en macOS, que envía a ligazón copiada directamente á cola de descargas" width="760" /></picture><br/><sub><b>Atallo global de descarga</b><br/>Copia unha ligazón en calquera lugar e preme unha vez — entra na cola e comeza a descargarse</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/gl/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>Perfís por elemento da lista</b><br/>Dálle a cada vídeo o seu propio perfil — arquiva algúns en 4K e garda o resto só como audio</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>Perfís por elemento da lista</b><br/>Dálle a cada vídeo o seu propio perfil — arquiva algúns en 4K e garda o resto só como audio</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/gl/Main-screenshot.webp" alt="Creelbox — Quick Download home" /><br/><sub><b>Inicio de Descarga rápida</b><br/>Pega unha URL e descárgaa ao instante co teu perfil activo</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/gl/Download-profiles-screenshot.webp" alt="Creelbox — Download profiles" /><br/><sub><b>Perfís de descarga reutilizables</b><br/>Garda axustes de formato, calidade e saída — reutilízaos en cada descarga</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Main-screenshot.webp" alt="Creelbox — Quick Download home" /><br/><sub><b>Inicio de Descarga rápida</b><br/>Pega unha URL e descárgaa ao instante co teu perfil activo</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Download-profiles-screenshot.webp" alt="Creelbox — Download profiles" /><br/><sub><b>Perfís de descarga reutilizables</b><br/>Garda axustes de formato, calidade e saída — reutilízaos en cada descarga</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/gl/Multi-lang-audio-support-screenshot.webp" alt="Creelbox — Multi-language audio" /><br/><sub><b>Pistas de audio en varios idiomas</b><br/>Escolle o idioma exacto do audio co que vén un vídeo</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/gl/Dolby-audio-support-screenshot.webp" alt="Creelbox — Surround / Dolby audio" /><br/><sub><b>Audio envolvente / Dolby</b><br/>As pistas 5.1 e Dolby detéctanse e consérvanse</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Multi-lang-audio-support-screenshot.webp" alt="Creelbox — Multi-language audio" /><br/><sub><b>Pistas de audio en varios idiomas</b><br/>Escolle o idioma exacto do audio co que vén un vídeo</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Dolby-audio-support-screenshot.webp" alt="Creelbox — Surround / Dolby audio" /><br/><sub><b>Audio envolvente / Dolby</b><br/>As pistas 5.1 e Dolby detéctanse e consérvanse</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/gl/Bulk-urls-mode-screenshot.webp" alt="Creelbox — Bulk URL mode" /><br/><sub><b>Modo de URLs en lote</b><br/>Pega unha lista, elimina duplicados automaticamente e ponas todas en cola de vez</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/gl/Downloading-in-parallel-screenshot.webp" alt="Creelbox — Parallel download queue" /><br/><sub><b>Cola de descargas en paralelo</b><br/>Varias descargas á vez con progreso en directo</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Bulk-urls-mode-screenshot.webp" alt="Creelbox — Bulk URL mode" /><br/><sub><b>Modo de URLs en lote</b><br/>Pega unha lista, elimina duplicados automaticamente e ponas todas en cola de vez</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Downloading-in-parallel-screenshot.webp" alt="Creelbox — Parallel download queue" /><br/><sub><b>Cola de descargas en paralelo</b><br/>Varias descargas á vez con progreso en directo</sub></td>
   </tr>
 </table>
 
@@ -520,10 +524,6 @@ Tes unha función en mente? [Abre unha solicitude](../../../../issues) — as ac
 
 ## <a id="support"></a>💖 Apoia Creelbox
 
-Creelbox é gratuíto e ten licenza GPLv3: sen anuncios, sen seguimento, sen nivel de pagamento. Se che aforra tempo, podes apoiar o desenvolvemento con Bitcoin, Tron ou Ethereum: os enderezos están en [DONATE.md](../../DONATE.md), que é a única fonte oficial deles. Creelbox nunca che enviará un enderezo por correo electrónico nin mensaxe directa. Darlle unha estrela ao repositorio, informar de erros e mellorar as traducións axudan igual de ben.
-
-<a href="../../DONATE.md"><img src="https://img.shields.io/badge/Bitcoin-DONATE.md-F7931A?style=for-the-badge&logo=bitcoin&logoColor=white" alt="Bitcoin donation address" /></a> <a href="../../DONATE.md"><img src="https://img.shields.io/badge/Tron-DONATE.md-EF0027?style=for-the-badge&logo=tron&logoColor=white" alt="Tron donation address" /></a> <a href="../../DONATE.md"><img src="https://img.shields.io/badge/Ethereum-DONATE.md-3C3C3D?style=for-the-badge&logo=ethereum&logoColor=white" alt="Ethereum donation address" /></a>
-
 ---
 
 ## <a id="tech"></a>🛠️ Feito con
@@ -702,3 +702,23 @@ Creelbox é unha ferramenta só para uso persoal e privado. Es o único responsa
 <div align="center">
   <sub>GPLv3 · Feito con coidado por <a href="https://x.com/OrionusAI">@OrionusAI</a></sub>
 </div>
+
+## Changes from upstream
+
+Creelbox is GPLv3 software derived from Arroxy. Beyond the rename, this fork:
+
+- points the updater and release publishing at this repository, not Arroxy's
+- ships no analytics: the heartbeat collector is unset and analytics default to off
+- ships no diagnostics or feedback upload endpoint
+- removes the donation addresses, QR codes and Sponsor link, which were the
+  upstream maintainer's
+- uses its own icon and application id (`com.creelbox.app`) and its own
+  `creelbox://` link scheme
+- does not publish the `yt-dlp-bridge` or `ytdlp-errors` npm packages, which
+  remain upstream's
+
+FFmpeg and yt-dlp are still fetched from Arroxy's public `arroxy-runtime-binaries`
+releases. Replace those pins with your own before relying on this in production.
+
+Full history is preserved in git; every commit before the fork point is upstream's.
+

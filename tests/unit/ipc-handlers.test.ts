@@ -673,6 +673,9 @@ describe('registerIpcHandlers', () => {
 			const reportId = '11111111-1111-4111-8111-111111111111'
 			const fetchImpl = vi.fn().mockResolvedValue(new Response(JSON.stringify({report_id: reportId, diagnostic_url: null}), {status: 201, headers: {'content-type': 'application/json'}}))
 			vi.stubGlobal('fetch', fetchImpl)
+			// This fork configures no endpoint, and the upload refuses without one.
+			// Name one here so the handler itself is still covered.
+			vi.stubEnv('CREELBOX_FEEDBACK_DIAGNOSTICS_URL', 'https://diagnostics.test/upload')
 			try {
 				const deps = makeDeps()
 				registerIpcHandlers(deps)
@@ -687,6 +690,7 @@ describe('registerIpcHandlers', () => {
 				expect(fetchImpl).toHaveBeenCalledWith(expect.any(String), expect.objectContaining({headers: expect.objectContaining({'x-creelbox-report-id': reportId})}))
 			} finally {
 				vi.unstubAllGlobals()
+				vi.unstubAllEnvs()
 				await fs.rm(tempDir, {force: true, recursive: true})
 			}
 		})

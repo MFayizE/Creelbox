@@ -1,7 +1,11 @@
 <div align="center">
-  <img src="../../build/banners/km-5dce5cc1d8.jpg" alt="បិទភ្ជាប់តំណ ឬគ្រាន់តែរុករក។ អេក្រង់អាសយដ្ឋាន URL និងកម្មវិធីរុករកភ្ជាប់មកជាមួយរបស់ Creelbox ខណៈដែលការទាញយកកំពុងដំណើរការ។" width="1200" />
 
 # Creelbox
+
+> **Creelbox is a fork of [Arroxy](https://github.com/Arroxy/Arroxy), and is not Arroxy.**
+> It is not published, endorsed or supported by Arroxy's maintainer. The Arroxy name and
+> logo belong to Antonio Orionus and are not used here. Do not report Creelbox bugs to
+> the Arroxy project.
 
 កម្មវិធីទាញយកឥតគិតថ្លៃ និងកូដចំហសម្រាប់ YouTube និងគេហទំព័រជាង 2000 ដែលមានកម្មវិធីរុករកភ្ជាប់មកជាមួយ។ សម្រាប់ Windows, macOS និង Linux។
 
@@ -31,8 +35,8 @@
 
 <table>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/km/Main-screenshot.webp" alt="Creelbox — Quick Download home" /></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/km/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing YouTube, with the Download button for the active profile" /></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Main-screenshot.webp" alt="Creelbox — Quick Download home" /></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing YouTube, with the Download button for the active profile" /></td>
   </tr>
 </table>
 
@@ -50,7 +54,7 @@
 
 ចូលគណនីគេហទំព័រម្តង ដើម្បីទាញយកមាតិកាដែលគណនីរបស់អ្នកអាចចូលមើលបាន រួមទាំងវីដេអូឯកជន បញ្ជី «មើលពេលក្រោយ» និង «វីដេអូដែលអ្នកចូលចិត្ត» របស់អ្នក។ មិនចាំបាច់នាំចេញខូគីទេ។ [បន្ថែមអំពី រកមើល](#why-explore)។
 
-_ធ្វើបច្ចុប្បន្នភាពចុងក្រោយ៖ 2026-10-24។_
+_ធ្វើបច្ចុប្បន្នភាពចុងក្រោយ៖ 2026-12-10។_
 
 ---
 
@@ -77,41 +81,41 @@ _ធ្វើបច្ចុប្បន្នភាពចុងក្រោយ�
 
 <table align="center" width="100%">
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/km/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing a video page, with the Download button for the active profile" width="760" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Explore</b><br/>រុករក YouTube ឬគេហទំព័រផ្សេងទៀតនៅក្នុង Creelbox ហើយទាញយកទំព័រដែលអ្នកកំពុងនៅជាមួយប្រវត្តិរូបសកម្មរបស់អ្នក</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing a video page, with the Download button for the active profile" width="760" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Explore</b><br/>រុករក YouTube ឬគេហទំព័រផ្សេងទៀតនៅក្នុង Creelbox ហើយទាញយកទំព័រដែលអ្នកកំពុងនៅជាមួយប្រវត្តិរូបសកម្មរបស់អ្នក</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/km/Explore-screenshot.webp" alt="Creelbox — Explore first-run screen recommending a secondary account" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>អេក្រង់ដំបូងរបស់ Explore</b><br/>ការមើលរហ័សលើ Explore និងហេតុអ្វីគណនីបន្ទាប់បន្សំជាការចូលគណនីដែលមានសុវត្ថិភាពជាង</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/km/Downloads-attention-screenshot.webp" alt="Creelbox — Downloads with a link preparing, a failed link offering Sign in in Explore, and a playlist waiting for a choice" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>ការទាញយកប្រាប់អ្នកពីអ្វីដែលត្រូវការអ្នក</b><br/>តំណរៀបចំនៅផ្ទៃខាងក្រោយ; តំណដែលបរាជ័យផ្តល់ដំណោះស្រាយ បញ្ជីចាក់វែងរង់ចាំជម្រើសរបស់អ្នក</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Explore-screenshot.webp" alt="Creelbox — Explore first-run screen recommending a secondary account" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>អេក្រង់ដំបូងរបស់ Explore</b><br/>ការមើលរហ័សលើ Explore និងហេតុអ្វីគណនីបន្ទាប់បន្សំជាការចូលគណនីដែលមានសុវត្ថិភាពជាង</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Downloads-attention-screenshot.webp" alt="Creelbox — Downloads with a link preparing, a failed link offering Sign in in Explore, and a playlist waiting for a choice" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>ការទាញយកប្រាប់អ្នកពីអ្វីដែលត្រូវការអ្នក</b><br/>តំណរៀបចំនៅផ្ទៃខាងក្រោយ; តំណដែលបរាជ័យផ្តល់ដំណោះស្រាយ បញ្ជីចាក់វែងរង់ចាំជម្រើសរបស់អ្នក</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/km/Part-of-video-screenshot.webp" alt="Creelbox — Part of a video: a range bar with start and end times, chapter chips and an exact-cut option" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>ទាញយកតែផ្នែកមួយនៃវីដេអូ</b><br/>ជ្រើសរើសចំណុចចាប់ផ្តើមនិងចុងបញ្ចប់ ឬជំពូកមួយ — Creelbox រក្សាទុកតែផ្នែកនោះប៉ុណ្ណោះ</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Part-of-video-screenshot.webp" alt="Creelbox — Part of a video: a range bar with start and end times, chapter chips and an exact-cut option" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>ទាញយកតែផ្នែកមួយនៃវីដេអូ</b><br/>ជ្រើសរើសចំណុចចាប់ផ្តើមនិងចុងបញ្ចប់ ឬជំពូកមួយ — Creelbox រក្សាទុកតែផ្នែកនោះប៉ុណ្ណោះ</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/km/8K-HDR-video-screenshot.webp" alt="Creelbox — Format screen for an 8K HDR 60 fps video: AV1 and VP9 in HDR10 and SDR, H.264 up to 1080p, Dolby, AAC and Opus audio" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>8K HDR ក្នុងល្បឿន 60 fps</b><br/>រាល់កម្រិតភាពច្បាស់ កូដិក និងស្ទ្រីម HDR ដែលវីដេអូផ្ដល់ឱ្យ នៅជាប់គ្នា</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/8K-HDR-video-screenshot.webp" alt="Creelbox — Format screen for an 8K HDR 60 fps video: AV1 and VP9 in HDR10 and SDR, H.264 up to 1080p, Dolby, AAC and Opus audio" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>8K HDR ក្នុងល្បឿន 60 fps</b><br/>រាល់កម្រិតភាពច្បាស់ កូដិក និងស្ទ្រីម HDR ដែលវីដេអូផ្ដល់ឱ្យ នៅជាប់គ្នា</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/km/Profile-editor-screenshot.webp" alt="Creelbox — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>កម្មវិធីកែប្រូហ្វាល់</b><br/>កែសម្រួលប្រូហ្វាល់៖ ប្រភេទឯកសារ គុណភាព ចំណងជើងរង ទីតាំងរក្សាទុក ទម្រង់ឈ្មោះឯកសារ និងផ្សេងទៀត</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Profile-editor-screenshot.webp" alt="Creelbox — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>កម្មវិធីកែប្រូហ្វាល់</b><br/>កែសម្រួលប្រូហ្វាល់៖ ប្រភេទឯកសារ គុណភាព ចំណងជើងរង ទីតាំងរក្សាទុក ទម្រង់ឈ្មោះឯកសារ និងផ្សេងទៀត</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/km/Themes-and-styles-screenshot.webp" alt="Creelbox — the main screen in dark and light, with the Aurora glass style on top and the Minimal solid style below" width="760" /><br/><sub><b>ងងឹត ឬភ្លឺ កញ្ចក់ ឬរាបស្មើ</b><br/>រូបរាងបួនឲ្យជ្រើសរើស៖ ផ្ទាំងកញ្ចក់លើមេឃដែលកំពុងរំកិល ឬផ្ទៃរាបស្មើស្ងប់ស្ងាត់ ម្យ៉ាងៗមានទាំងងងឹត និងភ្លឺ</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-and-styles-screenshot.webp" alt="Creelbox — the main screen in dark and light, with the Aurora glass style on top and the Minimal solid style below" width="760" /><br/><sub><b>ងងឹត ឬភ្លឺ កញ្ចក់ ឬរាបស្មើ</b><br/>រូបរាងបួនឲ្យជ្រើសរើស៖ ផ្ទាំងកញ្ចក់លើមេឃដែលកំពុងរំកិល ឬផ្ទៃរាបស្មើស្ងប់ស្ងាត់ ម្យ៉ាងៗមានទាំងងងឹត និងភ្លឺ</sub></td>
   </tr>
   <tr>
     <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="គ្រាប់ចុចផ្លូវកាត់ទាញយកសកលរបស់ Creelbox — Ctrl+Shift+D លើ Windows និង Linux, Cmd+Shift+D លើ macOS ផ្ញើតំណដែលបានចម្លងដោយផ្ទាល់ទៅជួរទាញយក" width="760" /></picture><br/><sub><b>គ្រាប់ចុចផ្លូវកាត់ទាញយកសកល</b><br/>ចម្លងតំណពីកន្លែងណាក៏ដោយ ចុចម្តង — វាចូលជួរ ហើយចាប់ផ្តើមទាញយក</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/km/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>ប្រវត្តិរូបបញ្ជីចាក់តាមធាតុនីមួយៗ</b><br/>ផ្តល់ប្រវត្តិរូបផ្ទាល់ខ្លួនដល់វីដេអូនីមួយៗ — រក្សាទុកខ្លះជា 4K ហើយរក្សាទុកនៅសល់ជាតែសំឡេង</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>ប្រវត្តិរូបបញ្ជីចាក់តាមធាតុនីមួយៗ</b><br/>ផ្តល់ប្រវត្តិរូបផ្ទាល់ខ្លួនដល់វីដេអូនីមួយៗ — រក្សាទុកខ្លះជា 4K ហើយរក្សាទុកនៅសល់ជាតែសំឡេង</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/km/Main-screenshot.webp" alt="Creelbox — Quick Download home" /><br/><sub><b>ទំព័រដើម ទាញយករហ័ស</b><br/>បិទភ្ជាប់ URL ហើយទាញយកវាភ្លាមៗជាមួយប្រវត្តិរូបសកម្មរបស់អ្នក</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/km/Download-profiles-screenshot.webp" alt="Creelbox — Download profiles" /><br/><sub><b>ប្រវត្តិរូបទាញយកដែលអាចប្រើឡើងវិញ</b><br/>រក្សាទុកការកំណត់ទម្រង់ គុណភាព និងលទ្ធផល — ប្រើឡើងវិញតាមការទាញយក</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Main-screenshot.webp" alt="Creelbox — Quick Download home" /><br/><sub><b>ទំព័រដើម ទាញយករហ័ស</b><br/>បិទភ្ជាប់ URL ហើយទាញយកវាភ្លាមៗជាមួយប្រវត្តិរូបសកម្មរបស់អ្នក</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Download-profiles-screenshot.webp" alt="Creelbox — Download profiles" /><br/><sub><b>ប្រវត្តិរូបទាញយកដែលអាចប្រើឡើងវិញ</b><br/>រក្សាទុកការកំណត់ទម្រង់ គុណភាព និងលទ្ធផល — ប្រើឡើងវិញតាមការទាញយក</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/km/Multi-lang-audio-support-screenshot.webp" alt="Creelbox — Multi-language audio" /><br/><sub><b>បទសំឡេងច្រើនភាសា</b><br/>ជ្រើសរើសភាសាសំឡេងជាក់លាក់ដែលវីដេអូមាន</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/km/Dolby-audio-support-screenshot.webp" alt="Creelbox — Surround / Dolby audio" /><br/><sub><b>សំឡេង Surround / Dolby</b><br/>បទ 5.1 និង Dolby ត្រូវបានរកឃើញ និងរក្សាទុក</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Multi-lang-audio-support-screenshot.webp" alt="Creelbox — Multi-language audio" /><br/><sub><b>បទសំឡេងច្រើនភាសា</b><br/>ជ្រើសរើសភាសាសំឡេងជាក់លាក់ដែលវីដេអូមាន</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Dolby-audio-support-screenshot.webp" alt="Creelbox — Surround / Dolby audio" /><br/><sub><b>សំឡេង Surround / Dolby</b><br/>បទ 5.1 និង Dolby ត្រូវបានរកឃើញ និងរក្សាទុក</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/km/Bulk-urls-mode-screenshot.webp" alt="Creelbox — Bulk URL mode" /><br/><sub><b>របៀប URL ច្រើន</b><br/>បិទភ្ជាប់បញ្ជី លុបការស្ទួនដោយស្វ័យប្រវត្តិ ដាក់ទាំងអស់ក្នុងជួរក្នុងពេលតែមួយ</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/km/Downloading-in-parallel-screenshot.webp" alt="Creelbox — Parallel download queue" /><br/><sub><b>ជួរទាញយកស្របគ្នា</b><br/>ការទាញយកច្រើនក្នុងពេលតែមួយជាមួយវឌ្ឍនភាពផ្ទាល់</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Bulk-urls-mode-screenshot.webp" alt="Creelbox — Bulk URL mode" /><br/><sub><b>របៀប URL ច្រើន</b><br/>បិទភ្ជាប់បញ្ជី លុបការស្ទួនដោយស្វ័យប្រវត្តិ ដាក់ទាំងអស់ក្នុងជួរក្នុងពេលតែមួយ</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Downloading-in-parallel-screenshot.webp" alt="Creelbox — Parallel download queue" /><br/><sub><b>ជួរទាញយកស្របគ្នា</b><br/>ការទាញយកច្រើនក្នុងពេលតែមួយជាមួយវឌ្ឍនភាពផ្ទាល់</sub></td>
   </tr>
 </table>
 
@@ -518,10 +522,6 @@ yt-dlp ត្រូវបានធ្វើបច្ចុប្បន្នភ�
 
 ## <a id="support"></a>💖 គាំទ្រ Creelbox
 
-Creelbox ឥតគិតថ្លៃ និងមានអាជ្ញាប័ណ្ណ GPLv3 — គ្មានពាណិជ្ជកម្ម គ្មានការតាមដាន គ្មានកម្រិតបង់ប្រាក់។ ប្រសិនបើវាជួយសន្សំពេលវេលារបស់អ្នក អ្នកអាចគាំទ្រការអភិវឌ្ឍជាមួយ Bitcoin, Tron ឬ Ethereum៖ អាសយដ្ឋានមាននៅក្នុង [DONATE.md](../../DONATE.md) ដែលជាប្រភពផ្លូវការតែមួយគត់សម្រាប់ពួកវា។ Creelbox នឹងមិនដែលផ្ញើអាសយដ្ឋានមកអ្នកតាមអ៊ីមែល ឬសារផ្ទាល់ទេ។ ការដាក់ផ្កាយលើ repo ការរាយការណ៍កំហុស និងការកែលម្អការបកប្រែក៏ជួយបានច្រើនដូចគ្នា។
-
-<a href="../../DONATE.md"><img src="https://img.shields.io/badge/Bitcoin-DONATE.md-F7931A?style=for-the-badge&logo=bitcoin&logoColor=white" alt="Bitcoin donation address" /></a> <a href="../../DONATE.md"><img src="https://img.shields.io/badge/Tron-DONATE.md-EF0027?style=for-the-badge&logo=tron&logoColor=white" alt="Tron donation address" /></a> <a href="../../DONATE.md"><img src="https://img.shields.io/badge/Ethereum-DONATE.md-3C3C3D?style=for-the-badge&logo=ethereum&logoColor=white" alt="Ethereum donation address" /></a>
-
 ---
 
 ## <a id="tech"></a>🛠️ បង្កើតឡើងដោយ
@@ -700,3 +700,23 @@ Creelbox គឺជាឧបករណ៍សម្រាប់ការប្រ�
 <div align="center">
   <sub>អាជ្ញាប័ណ្ណ GPLv3 · បង្កើតដោយយកចិត្តទុកដាក់ដោយ <a href="https://x.com/OrionusAI">@OrionusAI</a></sub>
 </div>
+
+## Changes from upstream
+
+Creelbox is GPLv3 software derived from Arroxy. Beyond the rename, this fork:
+
+- points the updater and release publishing at this repository, not Arroxy's
+- ships no analytics: the heartbeat collector is unset and analytics default to off
+- ships no diagnostics or feedback upload endpoint
+- removes the donation addresses, QR codes and Sponsor link, which were the
+  upstream maintainer's
+- uses its own icon and application id (`com.creelbox.app`) and its own
+  `creelbox://` link scheme
+- does not publish the `yt-dlp-bridge` or `ytdlp-errors` npm packages, which
+  remain upstream's
+
+FFmpeg and yt-dlp are still fetched from Arroxy's public `arroxy-runtime-binaries`
+releases. Replace those pins with your own before relying on this in production.
+
+Full history is preserved in git; every commit before the fork point is upstream's.
+

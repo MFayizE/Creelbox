@@ -1,7 +1,11 @@
 <div align="center">
-  <img src="../../build/banners/sr-2eacf59aed.jpg" alt="Налепи везу или једноставно прегледај сајтове. Екран за URL и уграђени прегледач апликације Creelbox, са преузимањем у току." width="1200" />
 
 # Creelbox
+
+> **Creelbox is a fork of [Arroxy](https://github.com/Arroxy/Arroxy), and is not Arroxy.**
+> It is not published, endorsed or supported by Arroxy's maintainer. The Arroxy name and
+> logo belong to Antonio Orionus and are not used here. Do not report Creelbox bugs to
+> the Arroxy project.
 
 Бесплатан програм отвореног кода за преузимање са YouTube-а и више од 2000 сајтова, са уграђеним прегледачем. За Windows, macOS и Linux.
 
@@ -31,8 +35,8 @@
 
 <table>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/sr/Main-screenshot.webp" alt="Creelbox — Quick Download home" /></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/sr/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing YouTube, with the Download button for the active profile" /></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Main-screenshot.webp" alt="Creelbox — Quick Download home" /></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing YouTube, with the Download button for the active profile" /></td>
   </tr>
 </table>
 
@@ -50,7 +54,7 @@
 
 Пријави се једном на сваки сајт да преузимаш садржај ком твој налог има приступ — укључујући приватне видео снимке и листе „Гледај касније“ и „Видео снимци који ти се свиђају“. Извоз колачића није потребан. [Више о Истраживању](#why-explore).
 
-_Последње ажурирање: 2026-10-24._
+_Последње ажурирање: 2026-12-10._
 
 ---
 
@@ -77,41 +81,41 @@ _Последње ажурирање: 2026-10-24._
 
 <table align="center" width="100%">
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/sr/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing a video page, with the Download button for the active profile" width="760" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Explore</b><br/>Прегледајте YouTube или било који други сајт унутар Creelbox-ја и преузмите страницу на којој сте са активним профилом</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing a video page, with the Download button for the active profile" width="760" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Explore</b><br/>Прегледајте YouTube или било који други сајт унутар Creelbox-ја и преузмите страницу на којој сте са активним профилом</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/sr/Explore-screenshot.webp" alt="Creelbox — Explore first-run screen recommending a secondary account" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Први екран Explore-а</b><br/>Кратак поглед на Explore и зашто је помоћни налог безбеднија пријава</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/sr/Downloads-attention-screenshot.webp" alt="Creelbox — Downloads with a link preparing, a failed link offering Sign in in Explore, and a playlist waiting for a choice" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Преузимања вам показују шта чека вас</b><br/>Линкови се припремају у позадини; неуспели нуди решење, дугачка плејлиста чека ваш избор</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Explore-screenshot.webp" alt="Creelbox — Explore first-run screen recommending a secondary account" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Први екран Explore-а</b><br/>Кратак поглед на Explore и зашто је помоћни налог безбеднија пријава</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Downloads-attention-screenshot.webp" alt="Creelbox — Downloads with a link preparing, a failed link offering Sign in in Explore, and a playlist waiting for a choice" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Преузимања вам показују шта чека вас</b><br/>Линкови се припремају у позадини; неуспели нуди решење, дугачка плејлиста чека ваш избор</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/sr/Part-of-video-screenshot.webp" alt="Creelbox — Part of a video: a range bar with start and end times, chapter chips and an exact-cut option" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Преузмите само део видеа</b><br/>Изаберите почетак и крај или поглавље — Creelbox чува само тај опсег</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Part-of-video-screenshot.webp" alt="Creelbox — Part of a video: a range bar with start and end times, chapter chips and an exact-cut option" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Преузмите само део видеа</b><br/>Изаберите почетак и крај или поглавље — Creelbox чува само тај опсег</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/sr/8K-HDR-video-screenshot.webp" alt="Creelbox — Format screen for an 8K HDR 60 fps video: AV1 and VP9 in HDR10 and SDR, H.264 up to 1080p, Dolby, AAC and Opus audio" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>8K HDR при 60 fps</b><br/>Свака резолуција, кодек и HDR ток који видео нуди, једно поред другог</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/8K-HDR-video-screenshot.webp" alt="Creelbox — Format screen for an 8K HDR 60 fps video: AV1 and VP9 in HDR10 and SDR, H.264 up to 1080p, Dolby, AAC and Opus audio" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>8K HDR при 60 fps</b><br/>Свака резолуција, кодек и HDR ток који видео нуди, једно поред другог</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/sr/Profile-editor-screenshot.webp" alt="Creelbox — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Уређивач профила</b><br/>Подесите профил: тип фајла, резолуцију, титлове, одредиште, шаблон назива фајла и још много тога</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Profile-editor-screenshot.webp" alt="Creelbox — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Уређивач профила</b><br/>Подесите профил: тип фајла, резолуцију, титлове, одредиште, шаблон назива фајла и још много тога</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/sr/Themes-and-styles-screenshot.webp" alt="Creelbox — the main screen in dark and light, with the Aurora glass style on top and the Minimal solid style below" width="760" /><br/><sub><b>Тамно или светло, стакло или једноставно</b><br/>Четири изгледа за избор: стаклени панели преко покретног неба или мирне једнобојне површине, сваки у тамној и светлој теми</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-and-styles-screenshot.webp" alt="Creelbox — the main screen in dark and light, with the Aurora glass style on top and the Minimal solid style below" width="760" /><br/><sub><b>Тамно или светло, стакло или једноставно</b><br/>Четири изгледа за избор: стаклени панели преко покретног неба или мирне једнобојне површине, сваки у тамној и светлој теми</sub></td>
   </tr>
   <tr>
     <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="Глобална пречица за преузимање у Creelbox — Ctrl+Shift+D на Windows и Linux, Cmd+Shift+D на macOS, шаље копирани линк право у ред за преузимање" width="760" /></picture><br/><sub><b>Глобална пречица за преузимање</b><br/>Копирајте линк било где, притисните једном — улази у ред и преузимање почиње</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/sr/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>Профили по ставкама плејлисте</b><br/>Дајте сваком видеу сопствени профил — неке архивирајте у 4K, а остале сачувајте само као звук</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>Профили по ставкама плејлисте</b><br/>Дајте сваком видеу сопствени профил — неке архивирајте у 4K, а остале сачувајте само као звук</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/sr/Main-screenshot.webp" alt="Creelbox — Quick Download home" /><br/><sub><b>Почетна брзог преузимања</b><br/>Налепите URL и одмах преузмите са активним профилом</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/sr/Download-profiles-screenshot.webp" alt="Creelbox — Download profiles" /><br/><sub><b>Поново употребљиви профили преузимања</b><br/>Сачувајте формат, квалитет и излаз као поставке — користите за свако преузимање</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Main-screenshot.webp" alt="Creelbox — Quick Download home" /><br/><sub><b>Почетна брзог преузимања</b><br/>Налепите URL и одмах преузмите са активним профилом</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Download-profiles-screenshot.webp" alt="Creelbox — Download profiles" /><br/><sub><b>Поново употребљиви профили преузимања</b><br/>Сачувајте формат, квалитет и излаз као поставке — користите за свако преузимање</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/sr/Multi-lang-audio-support-screenshot.webp" alt="Creelbox — Multi-language audio" /><br/><sub><b>Вишејезичне аудио траке</b><br/>Изаберите тачан језик звука који видео носи</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/sr/Dolby-audio-support-screenshot.webp" alt="Creelbox — Surround / Dolby audio" /><br/><sub><b>Сараунд / Dolby звук</b><br/>Траке 5.1 и Dolby се препознају и чувају</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Multi-lang-audio-support-screenshot.webp" alt="Creelbox — Multi-language audio" /><br/><sub><b>Вишејезичне аудио траке</b><br/>Изаберите тачан језик звука који видео носи</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Dolby-audio-support-screenshot.webp" alt="Creelbox — Surround / Dolby audio" /><br/><sub><b>Сараунд / Dolby звук</b><br/>Траке 5.1 и Dolby се препознају и чувају</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/sr/Bulk-urls-mode-screenshot.webp" alt="Creelbox — Bulk URL mode" /><br/><sub><b>Режим масовних URL-ова</b><br/>Налепите листу, аутоматско уклањање дупликата, ставите све у ред одједном</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/sr/Downloading-in-parallel-screenshot.webp" alt="Creelbox — Parallel download queue" /><br/><sub><b>Паралелни ред преузимања</b><br/>Више преузимања истовремено уз праћење уживо</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Bulk-urls-mode-screenshot.webp" alt="Creelbox — Bulk URL mode" /><br/><sub><b>Режим масовних URL-ова</b><br/>Налепите листу, аутоматско уклањање дупликата, ставите све у ред одједном</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Downloading-in-parallel-screenshot.webp" alt="Creelbox — Parallel download queue" /><br/><sub><b>Паралелни ред преузимања</b><br/>Више преузимања истовремено уз праћење уживо</sub></td>
   </tr>
 </table>
 
@@ -518,10 +522,6 @@ yt-dlp се аутоматски ажурира при покретању, а Cr
 
 ## <a id="support"></a>💖 Подржи Creelbox
 
-Creelbox је бесплатан и под GPLv3 лиценцом — без реклама, без праћења, без плаћене верзије. Ако вам штеди време, можете подржати развој путем Bitcoin-а, Tron-а или Ethereum-а: адресе се налазе у [DONATE.md](../../DONATE.md), једином званичном извору за њих. Creelbox вам никада неће послати адресу имејлом или директном поруком. Звездица на репозиторијуму, пријаве грешака и побољшање превода помажу подједнако.
-
-<a href="../../DONATE.md"><img src="https://img.shields.io/badge/Bitcoin-DONATE.md-F7931A?style=for-the-badge&logo=bitcoin&logoColor=white" alt="Bitcoin donation address" /></a> <a href="../../DONATE.md"><img src="https://img.shields.io/badge/Tron-DONATE.md-EF0027?style=for-the-badge&logo=tron&logoColor=white" alt="Tron donation address" /></a> <a href="../../DONATE.md"><img src="https://img.shields.io/badge/Ethereum-DONATE.md-3C3C3D?style=for-the-badge&logo=ethereum&logoColor=white" alt="Ethereum donation address" /></a>
-
 ---
 
 ## <a id="tech"></a>🛠️ Израђено помоћу
@@ -700,3 +700,23 @@ Creelbox је алат искључиво за личну, приватну уп
 <div align="center">
   <sub>GPLv3 Лиценца · Са пажњом израдио <a href="https://x.com/OrionusAI">@OrionusAI</a></sub>
 </div>
+
+## Changes from upstream
+
+Creelbox is GPLv3 software derived from Arroxy. Beyond the rename, this fork:
+
+- points the updater and release publishing at this repository, not Arroxy's
+- ships no analytics: the heartbeat collector is unset and analytics default to off
+- ships no diagnostics or feedback upload endpoint
+- removes the donation addresses, QR codes and Sponsor link, which were the
+  upstream maintainer's
+- uses its own icon and application id (`com.creelbox.app`) and its own
+  `creelbox://` link scheme
+- does not publish the `yt-dlp-bridge` or `ytdlp-errors` npm packages, which
+  remain upstream's
+
+FFmpeg and yt-dlp are still fetched from Arroxy's public `arroxy-runtime-binaries`
+releases. Replace those pins with your own before relying on this in production.
+
+Full history is preserved in git; every commit before the fork point is upstream's.
+

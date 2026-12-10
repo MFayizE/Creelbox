@@ -41,6 +41,12 @@ const RTL = new Set(['ar', 'ur', 'fa', 'ps', 'he']);
 
 // A fast gate for checked-in assets: no browser and no OS font dependency.
 if (process.argv.includes('--check')) {
+  // The fork ships no banners of its own yet. Nothing to verify until
+  // `bun run build:readme:banners` writes a manifest.
+  if (!existsSync(path.join(OUT, 'manifest.json'))) {
+    console.log('No banners are built; skipping the digest check.');
+    process.exit(0);
+  }
   const digest = z.string().regex(/^[a-f0-9]{64}$/);
   const cards = z.record(z.string(), z.object({
     image: z.string().regex(/^build\/banners\/[a-zA-Z-]+-[a-f0-9]{10}\.jpg$/),

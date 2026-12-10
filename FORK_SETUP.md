@@ -31,8 +31,9 @@ Kept deliberately, because licences require it:
 
 | # | Item | Notes |
 |---|------|-------|
-| 1 | Real icon | `build/icon.*` is a generated placeholder (arrow into a creel) |
-| 2 | Regenerate banners | `bun run build:readme:banners` — upstream's were deleted |
+| 1 | **Mascot art — blocks release** | Upstream's mascot is a blue caped arrow character. It is Arroxy's logo, and TRADEMARKS.md reserves it. The app icon and favicon are replaced, but six in-app poses still ship it: `src/renderer/src/assets/{Choosing,Downloading,Finished,Hi,Love,Main}.png` and `src/renderer/public/mascot-main.png` (boot splash). Used by `WarmupSplash`, `FeedbackNudge`, `StepConfirm`, `StepFormatSelect`, `DownloadHomeTabs`, `DownloadProfilesHome` and `index.html`. Needs original art, or drop the mascot from the UI |
+| 1b | Real icon | `build/icon.*`, `src/renderer/src/assets/App-icon-HQ.png` and `src/renderer/public/favicon.ico` are a generated placeholder (arrow into a creel) |
+| 2 | Regenerate banners | Needs screenshots first, then `bun run build:readme:banners`. The hero image is stripped from `readme-src/template.md` and all 49 translated READMEs until then |
 | 3 | Regenerate screenshots | `bun run screenshots:readme` — needs the app to run first |
 | 4 | FFmpeg / yt-dlp pins | `src/main/services/binary/FfmpegPackagePins.ts` still resolves to `arroxy-runtime-binaries` releases. Works, but it is upstream's bucket |
 | 5 | Runtime manifest key | `RuntimeBinaryTrust.ts` bundles upstream's public key. `bun run runtime-manifest:local` makes your own for dev |

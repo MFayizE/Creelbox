@@ -1,7 +1,11 @@
 <div align="center">
-  <img src="../../build/banners/sk-66d8d6323b.jpg" alt="Vložte odkaz alebo len prehliadajte web. Obrazovka URL a vstavaný prehliadač aplikácie Creelbox s prebiehajúcim sťahovaním." width="1200" />
 
 # Creelbox
+
+> **Creelbox is a fork of [Arroxy](https://github.com/Arroxy/Arroxy), and is not Arroxy.**
+> It is not published, endorsed or supported by Arroxy's maintainer. The Arroxy name and
+> logo belong to Antonio Orionus and are not used here. Do not report Creelbox bugs to
+> the Arroxy project.
 
 Bezplatný nástroj s otvoreným zdrojovým kódom na sťahovanie z YouTube a viac než 2000 webov, so vstavaným prehliadačom. Pre Windows, macOS a Linux.
 
@@ -31,8 +35,8 @@ Bezplatný nástroj s otvoreným zdrojovým kódom na sťahovanie z YouTube a vi
 
 <table>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/sk/Main-screenshot.webp" alt="Creelbox — Quick Download home" /></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/sk/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing YouTube, with the Download button for the active profile" /></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Main-screenshot.webp" alt="Creelbox — Quick Download home" /></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing YouTube, with the Download button for the active profile" /></td>
   </tr>
 </table>
 
@@ -50,7 +54,7 @@ Ak vám Creelbox ušetrí čas, ⭐ pomôže ostatným, aby ho našli.
 
 Prihláste sa raz na každom webe a sťahujte obsah dostupný vášmu účtu — vrátane súkromných videí a zoznamov „Pozrieť neskôr“ a „Obľúbené videá“. Bez exportovania súborov cookie. [Viac o karte Preskúmať](#why-explore).
 
-_Posledná aktualizácia: 2026-10-24._
+_Posledná aktualizácia: 2026-12-10._
 
 > 🌐 Tento preklad vznikol s podporou AI. [Anglické README](../../README.md) je nadradeným zdrojom. Našli ste chybu? [Otvorte PR](../../../../pulls).
 
@@ -79,41 +83,41 @@ _Posledná aktualizácia: 2026-10-24._
 
 <table align="center" width="100%">
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/sk/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing a video page, with the Download button for the active profile" width="760" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Preskúmať</b><br/>Prehliadajte YouTube alebo akýkoľvek iný web priamo v Creelbox a stiahnite stránku, na ktorej ste, s aktívnym profilom</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing a video page, with the Download button for the active profile" width="760" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Preskúmať</b><br/>Prehliadajte YouTube alebo akýkoľvek iný web priamo v Creelbox a stiahnite stránku, na ktorej ste, s aktívnym profilom</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/sk/Explore-screenshot.webp" alt="Creelbox — Explore first-run screen recommending a secondary account" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Prvá obrazovka Preskúmať</b><br/>Stručný pohľad na Preskúmať a prečo je vedľajší účet bezpečnejším prihlásením</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/sk/Downloads-attention-screenshot.webp" alt="Creelbox — Downloads with a link preparing, a failed link offering Sign in in Explore, and a playlist waiting for a choice" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Sťahovania vám povedia, čo od vás potrebujú</b><br/>Odkazy sa pripravujú na pozadí; zlyhaný ponúkne riešenie, dlhý zoznam skladieb čaká na váš výber</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Explore-screenshot.webp" alt="Creelbox — Explore first-run screen recommending a secondary account" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Prvá obrazovka Preskúmať</b><br/>Stručný pohľad na Preskúmať a prečo je vedľajší účet bezpečnejším prihlásením</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Downloads-attention-screenshot.webp" alt="Creelbox — Downloads with a link preparing, a failed link offering Sign in in Explore, and a playlist waiting for a choice" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Sťahovania vám povedia, čo od vás potrebujú</b><br/>Odkazy sa pripravujú na pozadí; zlyhaný ponúkne riešenie, dlhý zoznam skladieb čaká na váš výber</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/sk/Part-of-video-screenshot.webp" alt="Creelbox — Part of a video: a range bar with start and end times, chapter chips and an exact-cut option" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Stiahnite iba časť videa</b><br/>Vyberte začiatok a koniec alebo kapitolu — Creelbox uloží iba tento rozsah</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Part-of-video-screenshot.webp" alt="Creelbox — Part of a video: a range bar with start and end times, chapter chips and an exact-cut option" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Stiahnite iba časť videa</b><br/>Vyberte začiatok a koniec alebo kapitolu — Creelbox uloží iba tento rozsah</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/sk/8K-HDR-video-screenshot.webp" alt="Creelbox — Format screen for an 8K HDR 60 fps video: AV1 and VP9 in HDR10 and SDR, H.264 up to 1080p, Dolby, AAC and Opus audio" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>8K HDR pri 60 fps</b><br/>Každé rozlíšenie, kodek a stream HDR, ktorý video ponúka, vedľa seba</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/8K-HDR-video-screenshot.webp" alt="Creelbox — Format screen for an 8K HDR 60 fps video: AV1 and VP9 in HDR10 and SDR, H.264 up to 1080p, Dolby, AAC and Opus audio" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>8K HDR pri 60 fps</b><br/>Každé rozlíšenie, kodek a stream HDR, ktorý video ponúka, vedľa seba</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/sk/Profile-editor-screenshot.webp" alt="Creelbox — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Editor profilu</b><br/>Upravte profil: typ súboru, rozlíšenie, titulky, cieľ, šablónu názvu súboru a ďalšie</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Profile-editor-screenshot.webp" alt="Creelbox — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Editor profilu</b><br/>Upravte profil: typ súboru, rozlíšenie, titulky, cieľ, šablónu názvu súboru a ďalšie</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/sk/Themes-and-styles-screenshot.webp" alt="Creelbox — the main screen in dark and light, with the Aurora glass style on top and the Minimal solid style below" width="760" /><br/><sub><b>Tmavý alebo svetlý, sklenený alebo plný</b><br/>Štyri vzhľady na výber: sklenené panely nad pohyblivou oblohou alebo pokojné plné plochy, každý v tmavom aj svetlom režime</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-and-styles-screenshot.webp" alt="Creelbox — the main screen in dark and light, with the Aurora glass style on top and the Minimal solid style below" width="760" /><br/><sub><b>Tmavý alebo svetlý, sklenený alebo plný</b><br/>Štyri vzhľady na výber: sklenené panely nad pohyblivou oblohou alebo pokojné plné plochy, každý v tmavom aj svetlom režime</sub></td>
   </tr>
   <tr>
     <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="Globálna klávesová skratka na sťahovanie v Creelbox — Ctrl+Shift+D vo Windows a Linuxe, Cmd+Shift+D v macOS, ktorá pošle skopírovaný odkaz priamo do radu sťahovania" width="760" /></picture><br/><sub><b>Globálna klávesová skratka na sťahovanie</b><br/>Skopírujte odkaz kdekoľvek, raz stlačte — pristane v rade a začne sa sťahovať</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/sk/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>Profily pre jednotlivé položky zoznamu skladieb</b><br/>Dajte každému videu vlastný profil — niektoré archivujte v 4K, ostatné uložte iba ako zvuk</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>Profily pre jednotlivé položky zoznamu skladieb</b><br/>Dajte každému videu vlastný profil — niektoré archivujte v 4K, ostatné uložte iba ako zvuk</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/sk/Main-screenshot.webp" alt="Creelbox — Quick Download home" /><br/><sub><b>Domov Rýchleho sťahovania</b><br/>Vložte adresu URL a okamžite ju stiahnite s aktívnym profilom</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/sk/Download-profiles-screenshot.webp" alt="Creelbox — Download profiles" /><br/><sub><b>Opakovane použiteľné profily sťahovania</b><br/>Uložte predvoľby formátu, kvality a výstupu — použite ich pri každom sťahovaní</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Main-screenshot.webp" alt="Creelbox — Quick Download home" /><br/><sub><b>Domov Rýchleho sťahovania</b><br/>Vložte adresu URL a okamžite ju stiahnite s aktívnym profilom</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Download-profiles-screenshot.webp" alt="Creelbox — Download profiles" /><br/><sub><b>Opakovane použiteľné profily sťahovania</b><br/>Uložte predvoľby formátu, kvality a výstupu — použite ich pri každom sťahovaní</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/sk/Multi-lang-audio-support-screenshot.webp" alt="Creelbox — Multi-language audio" /><br/><sub><b>Viacjazyčné zvukové stopy</b><br/>Vyberte presný jazyk zvuku, v ktorom video vychádza</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/sk/Dolby-audio-support-screenshot.webp" alt="Creelbox — Surround / Dolby audio" /><br/><sub><b>Priestorový zvuk / Dolby</b><br/>Stopy 5.1 a Dolby sa rozpoznajú a zachovajú</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Multi-lang-audio-support-screenshot.webp" alt="Creelbox — Multi-language audio" /><br/><sub><b>Viacjazyčné zvukové stopy</b><br/>Vyberte presný jazyk zvuku, v ktorom video vychádza</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Dolby-audio-support-screenshot.webp" alt="Creelbox — Surround / Dolby audio" /><br/><sub><b>Priestorový zvuk / Dolby</b><br/>Stopy 5.1 a Dolby sa rozpoznajú a zachovajú</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/sk/Bulk-urls-mode-screenshot.webp" alt="Creelbox — Bulk URL mode" /><br/><sub><b>Režim hromadných adries URL</b><br/>Vložte zoznam, duplikáty sa automaticky odstránia, všetko sa zaradí do radu naraz</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/sk/Downloading-in-parallel-screenshot.webp" alt="Creelbox — Parallel download queue" /><br/><sub><b>Paralelný rad sťahovania</b><br/>Niekoľko sťahovaní naraz so živým priebehom</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Bulk-urls-mode-screenshot.webp" alt="Creelbox — Bulk URL mode" /><br/><sub><b>Režim hromadných adries URL</b><br/>Vložte zoznam, duplikáty sa automaticky odstránia, všetko sa zaradí do radu naraz</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Downloading-in-parallel-screenshot.webp" alt="Creelbox — Parallel download queue" /><br/><sub><b>Paralelný rad sťahovania</b><br/>Niekoľko sťahovaní naraz so živým priebehom</sub></td>
   </tr>
 </table>
 
@@ -520,10 +524,6 @@ Máte na mysli funkciu? [Otvorte požiadavku](../../../../issues) — vstup komu
 
 ## <a id="support"></a>💖 Podporte Creelbox
 
-Creelbox je zadarmo a s licenciou GPLv3 — bez reklám, bez sledovania, bez platenej verzie. Ak vám ušetrí čas, môžete podporiť vývoj cez Bitcoin, Tron alebo Ethereum: adresy sú v [DONATE.md](../../DONATE.md), čo je jediný oficiálny zdroj. Creelbox vám nikdy nepošle adresu e-mailom ani priamou správou. Rovnako pomáha označenie repozitára hviezdičkou, hlásenie chýb a zlepšovanie prekladov.
-
-<a href="../../DONATE.md"><img src="https://img.shields.io/badge/Bitcoin-DONATE.md-F7931A?style=for-the-badge&logo=bitcoin&logoColor=white" alt="Bitcoin donation address" /></a> <a href="../../DONATE.md"><img src="https://img.shields.io/badge/Tron-DONATE.md-EF0027?style=for-the-badge&logo=tron&logoColor=white" alt="Tron donation address" /></a> <a href="../../DONATE.md"><img src="https://img.shields.io/badge/Ethereum-DONATE.md-3C3C3D?style=for-the-badge&logo=ethereum&logoColor=white" alt="Ethereum donation address" /></a>
-
 ---
 
 ## <a id="tech"></a>🛠️ Vytvorené pomocou
@@ -702,3 +702,23 @@ Creelbox je nástroj iba na osobné, súkromné použitie. Ste výhradne zodpove
 <div align="center">
   <sub>GPLv3 · Vytvorené s láskou od <a href="https://x.com/OrionusAI">@OrionusAI</a></sub>
 </div>
+
+## Changes from upstream
+
+Creelbox is GPLv3 software derived from Arroxy. Beyond the rename, this fork:
+
+- points the updater and release publishing at this repository, not Arroxy's
+- ships no analytics: the heartbeat collector is unset and analytics default to off
+- ships no diagnostics or feedback upload endpoint
+- removes the donation addresses, QR codes and Sponsor link, which were the
+  upstream maintainer's
+- uses its own icon and application id (`com.creelbox.app`) and its own
+  `creelbox://` link scheme
+- does not publish the `yt-dlp-bridge` or `ytdlp-errors` npm packages, which
+  remain upstream's
+
+FFmpeg and yt-dlp are still fetched from Arroxy's public `arroxy-runtime-binaries`
+releases. Replace those pins with your own before relying on this in production.
+
+Full history is preserved in git; every commit before the fork point is upstream's.
+

@@ -45,7 +45,9 @@ describe('workflow concurrency', () => {
 	})
 
 	it('leaves the publish workflows serialized and never cancelled', () => {
-		for (const file of ['publish-yt-dlp-bridge.yml', 'publish-ytdlp-errors.yml', 'runtime-binaries.yml']) {
+		// The npm and runtime-binary publish workflows targeted accounts this fork
+		// does not own and were removed, so no workflow here is exempt.
+		for (const file of [] as string[]) {
 			expect(workflowConcurrency(file)?.['cancel-in-progress']).toBe(false)
 		}
 	})

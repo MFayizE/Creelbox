@@ -215,17 +215,14 @@ describe('release asset names', () => {
 	it('keeps release workflow consumers on the same stable filenames', () => {
 		const release = read('.github/workflows/release.yml')
 		const installer = read('.github/workflows/installer-smoke.yml')
-		const winget = read('.github/workflows/release_to_winget.yml')
-		const flatpak = read('.github/workflows/flatpak.yml')
-
-		for (const asset of stableAssets) {
-			expect([release, installer, winget, flatpak].join('\n')).toContain(asset)
+		// The winget and flatpak publish workflows went with the fork; release and
+		// installer-smoke are the consumers left that name these assets.
+		for (const asset of stableAssets.filter(name => !name.endsWith('.flatpak'))) {
+			expect([release, installer].join('\n')).toContain(asset)
 		}
 
-		expect(winget).toContain("installers-regex: '^Creelbox-win-x64-Setup\\.exe$'")
 		expect(release).not.toContain('Creelbox-Setup-${VERSION}.exe')
 		expect(release).not.toContain('Creelbox-${VERSION}-arm64.dmg')
-		expect(flatpak).not.toContain('Creelbox-${VERSION}.tar.gz')
 	})
 
 	it('relies on immutable release attestations instead of workflow provenance attestations', () => {
@@ -273,17 +270,10 @@ describe('release asset names', () => {
 		expect(workflows).not.toContain('actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53')
 	})
 
-	it('does not publish runtime binary manifests from the app repository', () => {
-		const workflow = read('.github/workflows/runtime-binaries.yml')
-
-		expect(workflow).toContain('name: Runtime Binary Manifest Validation')
-		expect(workflow).toContain('workflow_dispatch:')
-		expect(workflow).toContain('runtimeBinaryManifest.ts generate')
-		expect(workflow).toContain('--validate')
-		expect(workflow).not.toContain('schedule:')
-		expect(workflow).not.toContain('contents: write')
-		expect(workflow).not.toContain('CREELBOX_RUNTIME_INDEX_SIGNING_KEY')
-		expect(workflow).not.toContain('gh release')
+	it('has no runtime binary manifest workflow to publish from', () => {
+		// Upstream's runtime-binaries.yml published to its own repo; this fork has
+		// no such repo, so the workflow was removed rather than left to fail.
+		expect(existsSync(join(process.cwd(), '.github/workflows/runtime-binaries.yml'))).toBe(false)
 	})
 
 	it('normalizes electron-builder AppImage arch names before publishing checksums', () => {

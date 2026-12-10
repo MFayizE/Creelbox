@@ -18,9 +18,14 @@ const YT_DLP_RELEASE_PREFIXES = {
 	]
 } as const satisfies Record<RuntimeBinaryManifestEntry['provider'], ReadonlyArray<{host: string; path: string}>>
 
-// FFmpeg packages are built, tested and published by us. Upstream build hosts
+// The fork has not published runtime binaries of its own yet, so the pins in
+// FfmpegPackagePins.ts still resolve to Arroxy's public releases. Both repos are
+// approved; drop the upstream one once this fork publishes its own packages.
+export const UPSTREAM_RUNTIME_BINARIES_REPO = 'antonio-orionus/arroxy-runtime-binaries'
+
+// FFmpeg packages come only from a repo on this list. Upstream build hosts
 // rotate their assets, so a package URL anywhere else is not one we approved.
-const FFMPEG_PACKAGE_PATH_PREFIX = `/${CREELBOX_RUNTIME_BINARIES_REPO}/releases/download/`
+const FFMPEG_PACKAGE_PATH_PREFIXES = [CREELBOX_RUNTIME_BINARIES_REPO, UPSTREAM_RUNTIME_BINARIES_REPO].map(repo => `/${repo}/releases/download/`)
 
 const FLOATING_SEGMENTS = new Set(['latest'])
 
@@ -90,7 +95,7 @@ function runtimeManifestUrlIssue(rawUrl: string, provider: RuntimeBinaryManifest
 function ffmpegPackageUrlIssue(rawUrl: string): string | null {
 	const checked = immutableHttpsUrlIssue(rawUrl)
 	if (!checked.parsed) return checked.issue
-	if (checked.parsed.hostname !== 'github.com' || !checked.parsed.pathname.startsWith(FFMPEG_PACKAGE_PATH_PREFIX)) return `FFmpeg package URL must be a ${CREELBOX_RUNTIME_BINARIES_REPO} release asset: ${rawUrl}`
+	if (checked.parsed.hostname !== 'github.com' || !FFMPEG_PACKAGE_PATH_PREFIXES.some(prefix => checked.parsed.pathname.startsWith(prefix))) return `FFmpeg package URL must be a ${CREELBOX_RUNTIME_BINARIES_REPO} or ${UPSTREAM_RUNTIME_BINARIES_REPO} release asset: ${rawUrl}`
 	return null
 }
 

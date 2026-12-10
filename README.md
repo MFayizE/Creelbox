@@ -35,8 +35,8 @@ Free, open-source downloader for YouTube and 2000+ sites, with a built-in browse
 
 <table>
   <tr>
-    <td width="50%" valign="top" align="center"></td>
-    <td width="50%" valign="top" align="center"></td>
+    <td width="50%" valign="top" align="center"><img src="build/screenshots/en/Main-screenshot.webp" alt="Creelbox — Quick Download home" /></td>
+    <td width="50%" valign="top" align="center"><img src="build/screenshots/en/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing YouTube, with the Download button for the active profile" /></td>
   </tr>
 </table>
 
@@ -54,7 +54,7 @@ If Creelbox saves you time, a ⭐ helps others find it.
 
 Sign in to a site once to download content your account can access—including private videos, Watch Later, and Liked lists. No cookie export needed. [More about Explore](#why-explore).
 
-_Last updated: 2026-10-24._
+_Last updated: 2026-12-10._
 
 ---
 
@@ -81,41 +81,41 @@ _Last updated: 2026-10-24._
 
 <table align="center" width="100%">
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Explore</b><br/>Browse YouTube or any other site inside Creelbox and download the page you're on with your active profile</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="build/screenshots/en/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing a video page, with the Download button for the active profile" width="760" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Explore</b><br/>Browse YouTube or any other site inside Creelbox and download the page you're on with your active profile</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Explore's first screen</b><br/>A quick look at Explore, and why a secondary account is the safer sign-in</sub></td>
-    <td width="50%" valign="top" align="center"><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Downloads tells you what needs you</b><br/>Links prepare in the background; a failed one offers its fix, a long playlist waits for your choice</sub></td>
+    <td width="50%" valign="top" align="center"><img src="build/screenshots/en/Explore-screenshot.webp" alt="Creelbox — Explore first-run screen recommending a secondary account" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Explore's first screen</b><br/>A quick look at Explore, and why a secondary account is the safer sign-in</sub></td>
+    <td width="50%" valign="top" align="center"><img src="build/screenshots/en/Downloads-attention-screenshot.webp" alt="Creelbox — Downloads with a link preparing, a failed link offering Sign in in Explore, and a playlist waiting for a choice" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Downloads tells you what needs you</b><br/>Links prepare in the background; a failed one offers its fix, a long playlist waits for your choice</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Download just part of a video</b><br/>Pick a start and end, or a chapter — Creelbox saves only that range</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="build/screenshots/en/Part-of-video-screenshot.webp" alt="Creelbox — Part of a video: a range bar with start and end times, chapter chips and an exact-cut option" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Download just part of a video</b><br/>Pick a start and end, or a chapter — Creelbox saves only that range</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>8K HDR at 60 fps</b><br/>Every resolution, codec and HDR stream a video offers, side by side</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="build/screenshots/en/8K-HDR-video-screenshot.webp" alt="Creelbox — Format screen for an 8K HDR 60 fps video: AV1 and VP9 in HDR10 and SDR, H.264 up to 1080p, Dolby, AAC and Opus audio" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>8K HDR at 60 fps</b><br/>Every resolution, codec and HDR stream a video offers, side by side</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Profile editor</b><br/>Tune a profile: file type, resolution, subtitles, destination, filename template and more</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="build/screenshots/en/Profile-editor-screenshot.webp" alt="Creelbox — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Profile editor</b><br/>Tune a profile: file type, resolution, subtitles, destination, filename template and more</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><sub><b>Dark or light, glass or solid</b><br/>Four looks to choose from: glass panels over a moving sky or quiet solid surfaces, each in dark and light</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="build/screenshots/en/Themes-and-styles-screenshot.webp" alt="Creelbox — the main screen in dark and light, with the Aurora glass style on top and the Minimal solid style below" width="760" /><br/><sub><b>Dark or light, glass or solid</b><br/>Four looks to choose from: glass panels over a moving sky or quiet solid surfaces, each in dark and light</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><sub><b>Global download hotkey</b><br/>Copy a link anywhere, press once — it lands in the queue and starts downloading</sub></td>
+    <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="build/Global-hotkey-dark.png" /><img src="build/Global-hotkey.png" alt="Creelbox global download hotkey — Ctrl+Shift+D on Windows and Linux, Cmd+Shift+D on macOS, sending the copied link straight into the download queue" width="760" /></picture><br/><sub><b>Global download hotkey</b><br/>Copy a link anywhere, press once — it lands in the queue and starts downloading</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><sub><b>Per-item playlist profiles</b><br/>Give each video its own profile — archive some in 4K, save the rest as audio only</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="build/screenshots/en/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>Per-item playlist profiles</b><br/>Give each video its own profile — archive some in 4K, save the rest as audio only</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><sub><b>Quick Download home</b><br/>Paste a URL and pull it instantly with your active profile</sub></td>
-    <td width="50%" valign="top" align="center"><sub><b>Reusable download profiles</b><br/>Save format, quality, and output presets — reuse per download</sub></td>
+    <td width="50%" valign="top" align="center"><img src="build/screenshots/en/Main-screenshot.webp" alt="Creelbox — Quick Download home" /><br/><sub><b>Quick Download home</b><br/>Paste a URL and pull it instantly with your active profile</sub></td>
+    <td width="50%" valign="top" align="center"><img src="build/screenshots/en/Download-profiles-screenshot.webp" alt="Creelbox — Download profiles" /><br/><sub><b>Reusable download profiles</b><br/>Save format, quality, and output presets — reuse per download</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><sub><b>Multi-language audio tracks</b><br/>Pick the exact audio language a video ships</sub></td>
-    <td width="50%" valign="top" align="center"><sub><b>Surround / Dolby audio</b><br/>5.1 and Dolby tracks detected and preserved</sub></td>
+    <td width="50%" valign="top" align="center"><img src="build/screenshots/en/Multi-lang-audio-support-screenshot.webp" alt="Creelbox — Multi-language audio" /><br/><sub><b>Multi-language audio tracks</b><br/>Pick the exact audio language a video ships</sub></td>
+    <td width="50%" valign="top" align="center"><img src="build/screenshots/en/Dolby-audio-support-screenshot.webp" alt="Creelbox — Surround / Dolby audio" /><br/><sub><b>Surround / Dolby audio</b><br/>5.1 and Dolby tracks detected and preserved</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><sub><b>Bulk URL mode</b><br/>Paste a list, auto-dedupe, queue them all at once</sub></td>
-    <td width="50%" valign="top" align="center"><sub><b>Parallel download queue</b><br/>Several downloads at once with live progress</sub></td>
+    <td width="50%" valign="top" align="center"><img src="build/screenshots/en/Bulk-urls-mode-screenshot.webp" alt="Creelbox — Bulk URL mode" /><br/><sub><b>Bulk URL mode</b><br/>Paste a list, auto-dedupe, queue them all at once</sub></td>
+    <td width="50%" valign="top" align="center"><img src="build/screenshots/en/Downloading-in-parallel-screenshot.webp" alt="Creelbox — Parallel download queue" /><br/><sub><b>Parallel download queue</b><br/>Several downloads at once with live progress</sub></td>
   </tr>
 </table>
 
@@ -249,7 +249,8 @@ Builds are x86_64 only. No `curl`? Swap `curl -fsSL` for `wget -qO-`.
 On first launch you may see **"Windows protected your PC"** or **"Unknown publisher."** This applies to both `Creelbox-win-x64-Setup.exe` and `Creelbox-win-x64-Portable.exe`. Creelbox is free and open-source and the Windows builds are not code-signed with a paid certificate, which is why SmartScreen flags them. It does **not** automatically mean Creelbox is unsafe. To continue:
 
 <div align="center">
-
+  <img src="build/win-smartscreen-more-info.png" width="46%" alt="SmartScreen "Windows protected your PC" dialog with the "More info" link highlighted" />
+  <img src="build/win-smartscreen-run-anyway.png" width="46%" alt="SmartScreen dialog after expanding More info, showing the "Run anyway" button" />
 </div>
 
 1. Click **More info**.
@@ -271,6 +272,7 @@ Prefer Scoop? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket
 Creelbox's macOS builds are ad-hoc signed but not notarized by Apple, so Gatekeeper blocks the first launch with *"Creelbox.app" Not Opened — Apple could not verify "Creelbox.app" is free of malware*. That means macOS cannot check the app with Apple, not that anything is wrong with the files. Installing with Homebrew avoids this dialog entirely. If you used the DMG, one Terminal command clears it:
 
 <div align="center">
+  <img src="build/macOS-warning-Creelbox-is-damaged.png" width="42%" alt="macOS dialog saying Creelbox.app is damaged and cannot be opened" />
 </div>
 
 1. Drag `Creelbox.app` from the mounted DMG into `/Applications`.
@@ -519,8 +521,6 @@ Have a feature in mind? [Open a request](../../issues) — community input shape
 ---
 
 ## <a id="support"></a>💖 Support Creelbox
-
-
 
 ---
 

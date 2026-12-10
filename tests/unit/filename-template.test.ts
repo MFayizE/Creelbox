@@ -487,7 +487,10 @@ describe('bindFilenameTemplate', () => {
 		})
 
 		it('reports a name that cannot fit with the suffix instead of dropping it', () => {
-			const windows: BindContext = {outputDir: `C:\\${'d'.repeat(183)}`, platform: 'win32', inFlight: YOUTUBE_IN_FLIGHT}
+			// Calibrated to sit exactly on the Windows budget: the job temp dir is
+			// `/.creelbox-temp/` + 8, two characters longer than upstream's, so this
+			// probe is two shorter to stay on the same boundary.
+			const windows: BindContext = {outputDir: `C:\\${'d'.repeat(181)}`, platform: 'win32', inFlight: YOUTUBE_IN_FLIGHT}
 			expect(bindFilenameTemplate('{title} [{id}]', {...SINGLE_META, title: 'Title'}, windows)).toMatchObject({ok: true})
 			expect(bindFilenameTemplate('{title} [{id}]', {...SINGLE_META, title: 'Title'}, windows, SUFFIX)).toMatchObject({ok: false})
 		})

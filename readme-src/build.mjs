@@ -233,17 +233,19 @@ async function main() {
     throw new Error(`readme-src/template.md uses keys readme-src/locales/en.mjs does not define: ${undefinedKeys.join(", ")}`);
   }
   let shotGaps = 0;
-  const banners = z.record(z.string(), z.object({
+  // Without built banners the README simply renders without a hero image.
+  const hasBanners = existsSync(resolve(ROOT, "build/banners/manifest.json"));
+  const banners = hasBanners ? z.record(z.string(), z.object({
     image: z.string().regex(/^build\/banners\/[a-zA-Z-]+-[a-f0-9]{10}\.jpg$/),
     slogan: z.string(),
-  })).parse(JSON.parse(await readFile(resolve(ROOT, "build/banners/manifest.json"), "utf8")));
+  })).parse(JSON.parse(await readFile(resolve(ROOT, "build/banners/manifest.json"), "utf8"))) : {}
 
   for (const loc of LOCALES) {
     const banner = banners[loc.code];
-    if (!banner || !banner.image.startsWith(`build/banners/${loc.code}-`) || !existsSync(resolve(ROOT, banner.image)) || banner.slogan !== `${loc.strings.hero_banner_line1}<br>${loc.strings.hero_banner_line2}`) {
+    if (hasBanners && (!banner || !banner.image.startsWith(`build/banners/${loc.code}-`) || !existsSync(resolve(ROOT, banner.image)) || banner.slogan !== `${loc.strings.hero_banner_line1}<br>${loc.strings.hero_banner_line2}`)) {
       throw new Error(`${loc.code}: banner missing or stale; run bun run build:readme:banners`);
     }
-    let md = applyStrings(template.replace("{{BANNER_IMAGE}}", banner.image), loc.strings, enStrings);
+    let md = applyStrings(template.replace("{{BANNER_IMAGE}}", banner?.image ?? ""), loc.strings, enStrings);
     const shots = localizeScreenshots(md, loc.code, (path) => existsSync(resolve(ROOT, path)));
     md = shots.text;
     if (shots.missing.length) {
