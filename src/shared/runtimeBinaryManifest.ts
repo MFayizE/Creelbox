@@ -21,7 +21,7 @@ const YT_DLP_RELEASE_PREFIXES = {
 // The fork has not published runtime binaries of its own yet, so the pins in
 // FfmpegPackagePins.ts still resolve to Arroxy's public releases. Both repos are
 // approved; drop the upstream one once this fork publishes its own packages.
-export const UPSTREAM_RUNTIME_BINARIES_REPO = 'antonio-orionus/arroxy-runtime-binaries'
+const UPSTREAM_RUNTIME_BINARIES_REPO = 'antonio-orionus/arroxy-runtime-binaries'
 
 // FFmpeg packages come only from a repo on this list. Upstream build hosts
 // rotate their assets, so a package URL anywhere else is not one we approved.

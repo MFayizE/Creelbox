@@ -12,7 +12,7 @@ import type {InstallChannel} from '@shared/types.js'
 // This fork runs no collector. An empty value makes heartbeatUrl() return
 // undefined for every build, so nothing is ever sent unless a collector is
 // named explicitly through the environment.
-export const HEARTBEAT_URL = ''
+const HEARTBEAT_URL = ''
 export const HEARTBEAT_SITE_ID = 'creelbox'
 
 // Counterscale is built for websites, so the app's fields ride in the slots its
