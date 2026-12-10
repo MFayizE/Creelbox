@@ -37,11 +37,12 @@ Kept deliberately, because licences require it:
 | 3 | Regenerate screenshots | `bun run screenshots:readme` — needs the app to run first |
 | 4 | FFmpeg / yt-dlp pins | `src/main/services/binary/FfmpegPackagePins.ts` still resolves to `arroxy-runtime-binaries` releases. Works, but it is upstream's bucket |
 | 5 | Runtime manifest key | `RuntimeBinaryTrust.ts` bundles upstream's public key. `bun run runtime-manifest:local` makes your own for dev |
-| 6 | `release.yml` | Still has flatpak jobs whose companion workflow was removed |
+| 6 | `release.yml` publish targets | Not broken: the deleted `flatpak.yml` was a standalone validation workflow, and `build-flatpak` lives inside `release.yml`. But its publish jobs want a Flatpak GPG key, a Scoop bucket and a Homebrew tap this fork has none of. Tag-triggered, so it is a first-release decision |
 | 7 | Translated READMEs | `docs/readme/*` reference deleted images; rebuild with `bun run build:readme` |
 | 8 | Trademark search | npm, GitHub and DNS are clear for "Creelbox"; USPTO/EUIPO not checked |
 | 9 | Website | `WEBSITE_URL` is `https://creelbox.com/`, which is unregistered |
 | 10 | Feedback | No destination. Either add your own Tally form ids in `src/renderer/src/components/system/feedbackForms.ts` and set `FEEDBACK_CONFIGURED` true, or point the button at this repo's GitHub issues. The nudge's timing and Tally tests are in history at `ce01463a~1` |
+| 11 | Deferred dependency majors | Dependabot raised, and this fork closed, PRs for `@testing-library/jest-dom` 7→8, `jsdom` 30→31, `entities` 8→9 and `gettext-parser` 9→10. A closed Dependabot PR is not recreated, so bump these by hand once the ordered upgrade lands |
 
 ## Toolchain
 
