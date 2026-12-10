@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import {createRequire} from 'node:module'
+import {builtinModules, createRequire} from 'node:module'
 import {defineConfig} from 'electron-vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
@@ -28,8 +28,29 @@ const WORKSPACE_PACKAGE_ALIASES = [
 	{find: /^creelbox-control$/, replacement: path.resolve('packages/creelbox-control/src/index.ts')}
 ]
 
-const WINDOWS_ABS_PATH = /^[a-zA-Z]:[\\/]/
+// electron-vite 6 reads `build.rolldownOptions`, and rolldown takes `external`
+// as an array of `string | RegExp`. A predicate is rejected outright ("Expected
+// (string | RegExp) but received Function"), because electron-vite merges this
+// into its own default array and a function cannot sit inside one.
+//
+// Arrays are additive, so externality can only be asserted here, never
+// withdrawn: anything this list does not match is bundled. That is exactly what
+// both bundle guards require — the packaged app ships no node_modules
+// (electron-builder.json5 excludes them), so every npm dependency must be
+// inlined and only the runtime's own modules stay external. See
+// scripts/check-main-bundle.ts and scripts/check-preload-bundle.ts.
+//
+// Vite's alias plugin rewrites `@shared/...` / `@preload/...` to an absolute
+// path before `external` is applied. On Windows that is `D:\\...`, which
+// matches nothing here and is therefore bundled — which is the point. Raw
+// `require('D:\\a\\...')` calls in the output resolve on no other machine; CI
+// runner path `D:\\a\\<repo>\\<repo>\\src\\...` was the original failure mode
+// (Creelbox v0.3.2-beta.6 release). Any entry added below must keep that true.
+export const RUNTIME_EXTERNAL: (string | RegExp)[] = ['electron', /^electron\/.+/, ...builtinModules.flatMap(m => [m, `node:${m}`])]
 
+export function isExternalRuntimeImport(id: string): boolean {
+	return RUNTIME_EXTERNAL.some(pattern => (typeof pattern === 'string' ? pattern === id : pattern.test(id)))
+}
 export function readRendererDevServerPort(env: Record<string, string | undefined> = process.env): number {
 	const raw = env.CREELBOX_RENDERER_PORT
 	if (!raw) return 5173
@@ -38,24 +59,6 @@ export function readRendererDevServerPort(env: Record<string, string | undefined
 		throw new Error(`Invalid CREELBOX_RENDERER_PORT: ${raw}`)
 	}
 	return port
-}
-
-export function isExternalMainBuildImport(id: string): boolean {
-	if (id === 'electron' || id.startsWith('electron/')) return true
-	if (id.startsWith('node:')) return true
-	if (id.startsWith('@main/') || id.startsWith('@shared/')) return false
-	if (/^[./]/.test(id)) return false
-	if (WINDOWS_ABS_PATH.test(id)) return false
-	return false
-}
-
-export function isExternalPreloadBuildImport(id: string): boolean {
-	if (id === 'electron' || id.startsWith('electron/')) return true
-	if (id.startsWith('node:')) return true
-	if (id.startsWith('@preload/') || id.startsWith('@shared/')) return false
-	if (/^[./]/.test(id)) return false
-	if (WINDOWS_ABS_PATH.test(id)) return false
-	return true
 }
 
 const GHOSTERY_PRELOAD_PATH_MODULE = '\0creelbox:ghostery-preload-path'
@@ -94,13 +97,13 @@ export default defineConfig(() => {
 			plugins: [exploreAdBlockPreloadPlugin()],
 			resolve: {alias: [{find: '@main', replacement: path.resolve('src/main')}, {find: '@shared', replacement: path.resolve('src/shared')}, ...WORKSPACE_PACKAGE_ALIASES]},
 			build: {
-				externalizeDeps: true,
-				// electron-vite 5 reads `build.rollupOptions` only — it has no
-				// `rolldownOptions` support and merges user config into its own
-				// `rollupOptions` default. Renaming to the non-deprecated Vite 8
-				// alias would silently drop the `external` override below.
-				// oxlint-disable-next-line typescript/no-deprecated
-				rollupOptions: {
+				externalizeDeps: false,
+				// electron-vite 6 defaults to `build.rolldownOptions` and reads it
+				// directly. `rollupOptions` now only reaches it through Vite's compat
+				// layer, which merges `external` into rolldown's default array — where a
+				// function is rejected outright ('Expected (string | RegExp) but received
+				// Function'). Set the option electron-vite actually reads.
+				rolldownOptions: {
 					// Keep the main bundle self-contained for native ESM on Windows.
 					// Electron's main process uses Node's ESM loader, which resolves
 					// modules as URLs. When npm deps stay external, packaged asar
@@ -109,8 +112,8 @@ export default defineConfig(() => {
 					// not valid `file://` URLs. Bundling npm deps removes those runtime
 					// bare-import resolutions entirely. Only `electron` and `node:*`
 					// stay external because the runtime owns them.
-					external: (id): boolean => isExternalMainBuildImport(id),
-					output: {format: 'es', entryFileNames: '[name].js'}
+					external: RUNTIME_EXTERNAL,
+					output: {format: 'es' as const, entryFileNames: '[name].js'}
 				}
 			}
 		},
@@ -124,20 +127,20 @@ export default defineConfig(() => {
 			build: {
 				externalizeDeps: true,
 				lib: {entry: path.resolve('src/preload/index.cts')},
-				// electron-vite 5 reads `build.rollupOptions` only — it has no
-				// `rolldownOptions` support and merges user config into its own
-				// `rollupOptions` default. Renaming to the non-deprecated Vite 8
-				// alias would silently drop the `external` override below.
-				// oxlint-disable-next-line typescript/no-deprecated
-				rollupOptions: {
+				// electron-vite 6 defaults to `build.rolldownOptions` and reads it
+				// directly. `rollupOptions` now only reaches it through Vite's compat
+				// layer, which merges `external` into rolldown's default array — where a
+				// function is rejected outright ('Expected (string | RegExp) but received
+				// Function'). Set the option electron-vite actually reads.
+				rolldownOptions: {
 					// Same shape as main: rolldown re-bundles deps when output is CJS
 					// unless we re-assert externals here. Crucially, `electron` lives in
 					// devDependencies so the auto-externalize plugin skips it; without
 					// an explicit external the bundler inlines `node_modules/electron`
 					// (the npm postinstall shim, NOT the runtime electron module),
 					// breaking ipcRenderer/contextBridge at preload load time.
-					external: (id): boolean => isExternalPreloadBuildImport(id),
-					output: {format: 'cjs', entryFileNames: '[name].cjs'}
+					external: RUNTIME_EXTERNAL,
+					output: {format: 'cjs' as const, entryFileNames: '[name].cjs'}
 				}
 			}
 		},
