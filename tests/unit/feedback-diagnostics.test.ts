@@ -63,17 +63,17 @@ describe('FeedbackDiagnostics', () => {
 		}
 	})
 
-	it('posts to the orionus.dev endpoint by default', async () => {
+	it('refuses to upload when no endpoint is configured', async () => {
 		const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'creelbox-feedback-diagnostics-default-'))
 		const logPath = path.join(tempDir, 'main.log')
 		await fs.writeFile(logPath, 'diagnostic log\n')
 		const reportId = '11111111-1111-4111-8111-111111111111'
-		const fetchImpl = vi.fn().mockResolvedValue(new Response(JSON.stringify({report_id: reportId, diagnostic_url: null}), {status: 201, headers: {'content-type': 'application/json'}}))
+		const fetchImpl = vi.fn()
 		vi.stubEnv('CREELBOX_FEEDBACK_DIAGNOSTICS_URL', undefined)
 
 		try {
-			await uploadFeedbackDiagnostic({fetchImpl, logPath, reportId})
-			expect(fetchImpl).toHaveBeenCalledWith('https://orionus.dev/creelbox/api/feedback-diagnostics', expect.anything())
+			await expect(uploadFeedbackDiagnostic({fetchImpl, logPath, reportId})).rejects.toThrow('No diagnostics endpoint is configured in this build')
+			expect(fetchImpl).not.toHaveBeenCalled()
 		} finally {
 			vi.unstubAllEnvs()
 			await fs.rm(tempDir, {force: true, recursive: true})

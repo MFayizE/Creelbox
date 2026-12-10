@@ -1,5 +1,4 @@
 import {render, screen, act} from '@testing-library/react'
-import {fireEvent} from '@testing-library/react'
 import {beforeEach, afterEach, describe, expect, it, vi} from 'vite-plus/test'
 import {App} from '@renderer/App.js'
 import {useAppStore} from '@renderer/store/useAppStore.js'
@@ -136,105 +135,26 @@ describe('Feedback nudge', () => {
 		delete (window as unknown as {Tally?: unknown}).Tally
 	})
 
+	// The nudge exists only to prompt feedback. This fork configures no feedback
+	// form (FEEDBACK_CONFIGURED is false), so neither the nudge nor the button it
+	// points at is rendered. The tests covering the nudge's timing and its Tally
+	// handoff are in git history at ce01463a~1; restore them with the feature.
 	it('nudge is NOT visible on initial render', async () => {
 		render(<App />)
 		await act(async () => {})
 		expect(screen.queryByTestId('feedback-nudge')).not.toBeInTheDocument()
 	})
 
-	it('nudge appears after the configured delay', async () => {
+	it('never shows the nudge while no feedback form is configured', async () => {
 		render(<App />)
 		await act(async () => {})
 
 		act(() => {
-			vi.advanceTimersByTime(501)
+			vi.advanceTimersByTime(10_000)
 		})
 
-		expect(screen.getByTestId('feedback-nudge')).toBeInTheDocument()
-		expect(screen.getByText("Enjoying Creelbox? I'd love to hear from you! 💬")).toBeInTheDocument()
+		expect(screen.queryByTestId('feedback-nudge')).not.toBeInTheDocument()
+		expect(screen.queryByTestId('btn-feedback')).not.toBeInTheDocument()
 		expect(mockTallyOpenPopup).not.toHaveBeenCalled()
-	})
-
-	it.each([-1, Number.NaN, Number.POSITIVE_INFINITY])('uses the default delay for invalid injected values (%s)', async invalidDelay => {
-		;(window as unknown as Record<string, unknown>).__NUDGE_DELAY_MS = invalidDelay
-		render(<App />)
-		await act(async () => {})
-
-		act(() => {
-			vi.advanceTimersByTime(1)
-		})
-		expect(screen.queryByTestId('feedback-nudge')).not.toBeInTheDocument()
-
-		act(() => {
-			vi.advanceTimersByTime(44_999)
-		})
-		expect(screen.getByTestId('feedback-nudge')).toBeInTheDocument()
-	})
-
-	it('nudge auto-dismisses after 8 seconds', async () => {
-		render(<App />)
-		await act(async () => {})
-
-		// Trigger nudge
-		act(() => {
-			vi.advanceTimersByTime(501)
-		})
-		expect(screen.getByTestId('feedback-nudge')).toBeInTheDocument()
-
-		// Auto-dismiss fires after 8s — advance in two steps so React re-renders
-		// between the dismiss trigger and the exit-animation timer
-		act(() => {
-			vi.advanceTimersByTime(8_001)
-		})
-		// FeedbackNudge now has visible=false, registers its 220ms exit timer
-		act(() => {
-			vi.advanceTimersByTime(250)
-		})
-		expect(screen.queryByTestId('feedback-nudge')).not.toBeInTheDocument()
-	})
-
-	it('clicking Feedback while nudge is visible dismisses it and opens Tally', async () => {
-		render(<App />)
-		await act(async () => {})
-
-		act(() => {
-			vi.advanceTimersByTime(501)
-		})
-		expect(screen.getByTestId('feedback-nudge')).toBeInTheDocument()
-
-		await act(async () => {
-			fireEvent.click(screen.getByTestId('btn-feedback'))
-		})
-
-		expect(mockOpenExternal).not.toHaveBeenCalled()
-		expect(mockTallyOpenPopup).toHaveBeenCalledWith('Ek6M8B', expect.objectContaining({hiddenFields: expect.objectContaining({source: 'app-footer', report_id: expect.any(String)})}))
-
-		// After exit animation completes
-		act(() => {
-			vi.advanceTimersByTime(250)
-		})
-		expect(screen.queryByTestId('feedback-nudge')).not.toBeInTheDocument()
-	})
-
-	it('Feedback button has nudging class only while nudge is shown', async () => {
-		render(<App />)
-		await act(async () => {})
-
-		const btn = screen.getByTestId('btn-feedback')
-		expect(btn.className).not.toContain('feedback-btn-nudging')
-
-		act(() => {
-			vi.advanceTimersByTime(501)
-		})
-		expect(screen.getByTestId('btn-feedback').className).toContain('feedback-btn-nudging')
-
-		// After auto-dismiss + animation (two steps so React re-renders between them)
-		act(() => {
-			vi.advanceTimersByTime(8_001)
-		})
-		act(() => {
-			vi.advanceTimersByTime(250)
-		})
-		expect(screen.getByTestId('btn-feedback').className).not.toContain('feedback-btn-nudging')
 	})
 })

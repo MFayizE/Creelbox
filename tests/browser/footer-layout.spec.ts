@@ -69,11 +69,9 @@ test('the footer labels come back when the window widens', async ({page}) => {
 test('each footer action shows its name on hover once its label gives way', async ({page}) => {
 	await openFooter(page, 'en', MIN_WINDOW)
 	await expect.poll(() => hiddenLabels(page)).not.toEqual([])
-	for (const [id, name] of [
-		['btn-share', 'Share'],
-		['btn-discord', 'Discord'],
-		['btn-feedback', 'Feedback']
-	] as const) {
+	// Discord is gone from this fork, and Feedback is hidden while no form is
+	// configured, so Share is the action left that collapses to an icon.
+	for (const [id, name] of [['btn-share', 'Share']] as const) {
 		const tip = page.locator('[data-slot="tooltip-content"]:not([data-testid="style-hint"])')
 		await page.getByTestId(id).hover()
 		await expect(tip).toContainText(name)

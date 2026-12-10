@@ -1,3 +1,4 @@
+import {FEEDBACK_CONFIGURED} from '@shared/constants.js'
 import type {SupportedLang} from '@shared/types.js'
 
 // Upstream shipped one Tally form per app language, owned by its maintainer.
@@ -66,4 +67,10 @@ const FEEDBACK_FORM_IDS: Readonly<Record<SupportedLang, string>> = {
 
 export function feedbackFormId(language: SupportedLang): string {
 	return FEEDBACK_FORM_IDS[language]
+}
+
+// No form configured means the build has no feedback destination, so its entry
+// points stay hidden rather than opening a popup that goes nowhere.
+export function isFeedbackConfigured(language: SupportedLang): boolean {
+	return FEEDBACK_CONFIGURED && FEEDBACK_FORM_IDS[language] !== ''
 }

@@ -3,6 +3,11 @@ import type {AppSettings} from './types.js'
 import {DEFAULT_FILENAME_TEMPLATE} from './filenameTemplate.js'
 
 // Public landing site for this fork. creelbox.com is not registered yet.
+// Whether this build has anywhere to send feedback. Upstream shipped a Tally
+// form per language; this fork ships none, so the entry points stay hidden.
+// Fill in the ids in the renderer's feedbackForms.ts and flip this to true.
+export const FEEDBACK_CONFIGURED = false
+
 export const WEBSITE_URL = 'https://creelbox.com/'
 
 // GitHub Releases; one release's page is `${RELEASES_URL}/tag/v<version>`.

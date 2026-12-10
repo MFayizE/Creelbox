@@ -20,6 +20,7 @@ import {StyleToggle} from './components/system/StyleToggle.js'
 import {LanguagePicker} from './components/system/LanguagePicker.js'
 import {AboutDialog} from './components/system/AboutDialog.js'
 import {FeedbackDialog} from './components/system/FeedbackDialog.js'
+import {isFeedbackConfigured} from './components/system/feedbackForms.js'
 import {useUpdateChannel} from './components/system/useUpdateChannel.js'
 import {WhatsNewDialog} from './components/system/WhatsNewDialog.js'
 import {useWhatsNewDialog} from './components/system/useWhatsNewDialog.js'
@@ -271,18 +272,20 @@ function AppFooter({showNudge, styleHintReady, onFeedback}: {showNudge: boolean;
 						</span>
 					</Button>
 				</Hint>
-				<div className="relative inline-flex h-6 items-center">
-					<FeedbackNudge visible={showNudge} message={t('app.feedbackNudge')} />
-					{/* No hint while the nudge is up: it would open over the nudge's message. */}
-					<Hint label={showNudge ? '' : t('app.feedback')}>
-						<Button type="button" variant="ghost" size="xs" className={cn(footerActionClass, showNudge && 'feedback-btn-nudging')} onClick={onFeedback} aria-label={t('app.feedback')} data-testid="btn-feedback">
-							<MessageCircle data-icon="inline-start" aria-hidden />
-							<span className={footerLabelClass} data-testid="btn-feedback-label">
-								{t('app.feedback')}
-							</span>
-						</Button>
-					</Hint>
-				</div>
+				{isFeedbackConfigured(language) && (
+					<div className="relative inline-flex h-6 items-center">
+						<FeedbackNudge visible={showNudge} message={t('app.feedbackNudge')} />
+						{/* No hint while the nudge is up: it would open over the nudge's message. */}
+						<Hint label={showNudge ? '' : t('app.feedback')}>
+							<Button type="button" variant="ghost" size="xs" className={cn(footerActionClass, showNudge && 'feedback-btn-nudging')} onClick={onFeedback} aria-label={t('app.feedback')} data-testid="btn-feedback">
+								<MessageCircle data-icon="inline-start" aria-hidden />
+								<span className={footerLabelClass} data-testid="btn-feedback-label">
+									{t('app.feedback')}
+								</span>
+							</Button>
+						</Hint>
+					</div>
+				)}
 			</div>
 		</footer>
 	)

@@ -1,4 +1,5 @@
 import type {MenuItemConstructorOptions} from 'electron'
+import {FEEDBACK_CONFIGURED} from '@shared/constants.js'
 import {LANGUAGE_NATIVE_NAMES, SUPPORTED_LANGS} from '@shared/i18n/types.js'
 import {formatLimitRateLabel, isLimitRatePreset, LIMIT_RATE_PRESETS} from '@shared/limitRate.js'
 import {UI_STYLES, type MenuAction, type SupportedLang, type UiStyle, type UiTheme} from '@shared/schemas.js'
@@ -77,7 +78,7 @@ export function buildAppMenuTemplate({appName, t, language, style, theme, limitR
 			label: 'Help',
 			role: 'help',
 			submenu: [
-				{label: t('app.feedback'), click: () => send({kind: 'feedback'})},
+				...(FEEDBACK_CONFIGURED ? [{label: t('app.feedback'), click: () => send({kind: 'feedback'})}] : []),
 				{label: t('share.footerTooltip'), click: () => send({kind: 'share'})},
 				{type: 'separator'},
 				{label: t('app.logs'), click: () => send({kind: 'logs'})},

@@ -141,8 +141,8 @@ describe('Footer feedback controls', () => {
 		await screen.findByTestId('app-footer')
 		expect(screen.queryByTestId('btn-debug')).not.toBeInTheDocument()
 		expect(screen.queryByTestId('btn-about-version')).not.toBeInTheDocument()
-		expect(screen.getByTestId('btn-discord')).toBeInTheDocument()
-		expect(screen.getByTestId('btn-feedback')).toBeInTheDocument()
+		// No feedback form is configured in this fork, so its button stays hidden.
+		expect(screen.queryByTestId('btn-feedback')).not.toBeInTheDocument()
 		expect(screen.queryByTestId('btn-logs')).not.toBeInTheDocument()
 	})
 
@@ -157,7 +157,7 @@ describe('Footer feedback controls', () => {
 		})
 
 		expect(footer).toHaveAttribute('data-compact', 'true')
-		expect(screen.getByTestId('btn-feedback-label')).toHaveClass('sr-only')
+		expect(screen.getByTestId('btn-share-label')).toHaveClass('sr-only')
 
 		act(() => useAppStore.setState({exploreBrowsing: false}))
 		expect(footer).not.toHaveAttribute('data-compact')
@@ -175,80 +175,6 @@ describe('Footer feedback controls', () => {
 		expect(screen.getByTestId('footer-actions').className).toContain('shrink-0')
 		expect(screen.getByTestId('btn-about').className).toContain('max-sm:hidden')
 		expect(screen.getByTestId('btn-share-label').className).toContain('max-sm:sr-only')
-		expect(screen.getByTestId('btn-discord-label').className).toContain('max-sm:sr-only')
-		expect(screen.getByTestId('btn-feedback-label').className).toContain('max-sm:sr-only')
-		expect(screen.getByTestId('btn-feedback').querySelector('[data-icon="inline-start"]')).toBeInTheDocument()
-	})
-
-	it('Discord footer button opens the community invite', async () => {
-		render(<App />)
-		fireEvent.click(await screen.findByTestId('btn-discord'))
-
-		await waitFor(() => {
-			expect(mockOpenExternal).toHaveBeenCalledWith('https://discord.gg/ueGvXwQH8y')
-		})
-	})
-
-	it('About dialog links to the Discord community', async () => {
-		render(<App />)
-		fireEvent.click(await screen.findByTestId('btn-about'))
-		fireEvent.click(await screen.findByTestId('about-link-discord'))
-
-		await waitFor(() => {
-			expect(mockOpenExternal).toHaveBeenCalledWith('https://discord.gg/ueGvXwQH8y')
-		})
-	})
-
-	it('Feedback button opens Tally immediately with context and no GitHub navigation', async () => {
-		render(<App />)
-		fireEvent.click(await screen.findByTestId('btn-feedback'))
-
-		await waitFor(() => {
-			expect(mockTallyOpenPopup).toHaveBeenCalledOnce()
-		})
-		expect(mockOpenExternal).not.toHaveBeenCalled()
-		expect(mockUploadFeedbackDiagnostic).not.toHaveBeenCalled()
-		expect(mockTallyOpenPopup).toHaveBeenCalledWith(
-			'Ek6M8B',
-			expect.objectContaining({
-				key: expect.stringMatching(/^creelbox-feedback-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/),
-				autoClose: 3000,
-				hiddenFields: expect.objectContaining({
-					app_version: '1.2.3',
-					platform: 'linux',
-					app_locale: 'en',
-					extractor: 'none',
-					yt_dlp_error_kind: 'none',
-					error_code: 'none',
-					source: 'app-footer',
-					architecture: 'arm64',
-					system_version: '7.0.0-38-generic',
-					install_channel: 'flatpak',
-					report_id: expect.stringMatching(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/)
-				})
-			})
-		)
-		const hiddenFields = mockTallyOpenPopup.mock.calls[0][1].hiddenFields as Record<string, string>
-		expect(Object.values(hiddenFields)).not.toContain('')
-		expect(hiddenFields).not.toHaveProperty('diagnostic_mode')
-		expect(hiddenFields).not.toHaveProperty('diagnostic_upload_status')
-		expect(hiddenFields).not.toHaveProperty('diagnostic_raw_bytes')
-	})
-
-	it('uploads the diagnostic log after Tally submission using the same report id', async () => {
-		render(<App />)
-		fireEvent.click(await screen.findByTestId('btn-feedback'))
-
-		await waitFor(() => {
-			expect(mockTallyOpenPopup).toHaveBeenCalledOnce()
-		})
-		const options = mockTallyOpenPopup.mock.calls[0][1] as {hiddenFields: Record<string, string>; onSubmit: () => void}
-		const reportId = options.hiddenFields.report_id
-		options.onSubmit()
-
-		await waitFor(() => {
-			expect(mockUploadFeedbackDiagnostic).toHaveBeenCalledWith({reportId})
-		})
 	})
 
 	it('Settings Logs button opens the log directory', async () => {

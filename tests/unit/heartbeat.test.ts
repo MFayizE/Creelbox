@@ -1,6 +1,6 @@
 // @vitest-environment node
 import {afterEach, describe, expect, it, vi} from 'vite-plus/test'
-import {buildHeartbeatPageview, counterscaleSender, createHeartbeat, HEARTBEAT_OFF, HEARTBEAT_URL, heartbeatUrl, installAge, osLabel, osLocale, type HeartbeatHistory, type HeartbeatSnapshot} from '@main/services/heartbeat.js'
+import {buildHeartbeatPageview, counterscaleSender, createHeartbeat, HEARTBEAT_OFF, heartbeatUrl, installAge, osLabel, osLocale, type HeartbeatHistory, type HeartbeatSnapshot} from '@main/services/heartbeat.js'
 
 const SNAPSHOT: HeartbeatSnapshot = {appVersion: '0.5.1', platform: 'darwin', arch: 'arm64', osVersion: '26.0.1', installChannel: 'homebrew', appLocale: 'uk', osLocale: 'en-US'}
 
@@ -222,7 +222,8 @@ describe('createHeartbeat failure handling', () => {
 
 describe('heartbeatUrl', () => {
 	it('uses the production collector only in release builds', () => {
-		expect(heartbeatUrl({isPackaged: true, isDev: false, envUrl: undefined})).toBe(HEARTBEAT_URL)
+		// This fork sets no collector, so even a release build reports nowhere.
+		expect(heartbeatUrl({isPackaged: true, isDev: false, envUrl: undefined})).toBeUndefined()
 		expect(heartbeatUrl({isPackaged: true, isDev: true, envUrl: undefined})).toBeUndefined()
 	})
 
@@ -257,7 +258,7 @@ describe('heartbeatUrl', () => {
 	})
 
 	it('treats an empty override as unset', () => {
-		expect(heartbeatUrl({isPackaged: true, isDev: false, envUrl: ''})).toBe(HEARTBEAT_URL)
+		expect(heartbeatUrl({isPackaged: true, isDev: false, envUrl: ''})).toBeUndefined()
 		expect(heartbeatUrl({isPackaged: true, isDev: true, envUrl: ''})).toBeUndefined()
 	})
 })

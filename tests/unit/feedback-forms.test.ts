@@ -1,23 +1,21 @@
 import {describe, expect, it} from 'vite-plus/test'
-import {feedbackFormId} from '@renderer/components/system/feedbackForms.js'
+import {feedbackFormId, isFeedbackConfigured} from '@renderer/components/system/feedbackForms.js'
 import {SUPPORTED_LANGS} from '@shared/schemas.js'
 
 describe('feedbackFormId', () => {
-	it('opens the English master form for English', () => {
-		expect(feedbackFormId('en')).toBe('Ek6M8B')
+	// Upstream shipped one Tally form per language, owned by its maintainer. This
+	// fork ships none, so nothing here may point a user's feedback at them.
+	it('has no form for any app language', () => {
+		expect(SUPPORTED_LANGS.every(lang => feedbackFormId(lang) === '')).toBe(true)
 	})
 
-	it('opens the translated form for the app language', () => {
-		expect(feedbackFormId('es')).toBe('dbqgxD')
-		expect(feedbackFormId('zh-Hant')).toBe('yXZg66')
-		expect(feedbackFormId('nl')).toBe('xVXJZd')
-		expect(feedbackFormId('he')).toBe('GexRLe')
-		expect(feedbackFormId('gl')).toBe('VpLzVj')
+	it('still covers every app language, so a new one fails the type check', () => {
+		expect(SUPPORTED_LANGS.map(feedbackFormId)).toHaveLength(SUPPORTED_LANGS.length)
 	})
+})
 
-	it('gives every app language a form of its own', () => {
-		const ids = SUPPORTED_LANGS.map(feedbackFormId)
-		expect(ids.every(id => /^[A-Za-z0-9]{6}$/.test(id))).toBe(true)
-		expect(new Set(ids).size).toBe(SUPPORTED_LANGS.length)
+describe('isFeedbackConfigured', () => {
+	it('reports no feedback destination in this build', () => {
+		expect(SUPPORTED_LANGS.some(isFeedbackConfigured)).toBe(false)
 	})
 })

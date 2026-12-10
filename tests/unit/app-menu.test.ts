@@ -82,9 +82,14 @@ describe('buildAppMenuTemplate', () => {
 	it('puts the footer links in the Help menu', () => {
 		const deps = makeDeps()
 		const help = submenuOf(buildAppMenuTemplate(deps), 'Help')
-		find(help, '«app.feedback»').click?.({} as never, undefined, {})
 		find(help, '«share.footerTooltip»').click?.({} as never, undefined, {})
-		expect(deps.sent).toEqual([{kind: 'feedback'}, {kind: 'share'}])
+		expect(deps.sent).toEqual([{kind: 'share'}])
+	})
+
+	// FEEDBACK_CONFIGURED is false in this fork, so the entry has nowhere to send.
+	it('leaves Feedback out of the Help menu while no form is configured', () => {
+		const help = submenuOf(buildAppMenuTemplate(makeDeps()), 'Help')
+		expect(help.some(entry => entry.label === '«app.feedback»')).toBe(false)
 	})
 
 	it('opens Settings from the app menu with the standard shortcut', () => {
