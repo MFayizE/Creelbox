@@ -78,7 +78,11 @@ describe('feedback upload Worker', () => {
 		const {bucket, put} = makeBucket()
 		const {rateLimit} = makeRateLimit(false)
 		const response = await worker.fetch(
-			new Request('https://creelbox.orionus.dev/api/feedback-diagnostics', {method: 'POST', headers: {'x-creelbox-upload': 'feedback-diagnostic-v1', 'x-creelbox-report-id': reportId, 'content-type': 'application/gzip', 'content-encoding': 'gzip', 'cf-connecting-ip': '203.0.113.10'}, body: new Uint8Array([31, 139, 8, 0])}),
+			new Request('https://creelbox.orionus.dev/api/feedback-diagnostics', {
+				method: 'POST',
+				headers: {'x-creelbox-upload': 'feedback-diagnostic-v1', 'x-creelbox-report-id': reportId, 'content-type': 'application/gzip', 'content-encoding': 'gzip', 'cf-connecting-ip': '203.0.113.10'},
+				body: new Uint8Array([31, 139, 8, 0])
+			}),
 			makeEnv(bucket, rateLimit)
 		)
 

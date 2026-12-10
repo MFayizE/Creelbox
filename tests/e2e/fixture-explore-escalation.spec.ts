@@ -170,7 +170,13 @@ test('Explore escalated download keeps the session and reports the quality limit
 	test.setTimeout(200_000)
 
 	await withFixtureProductApp(
-		{settings: exploreMode, exploreCookies: SIGNED_IN_EXPLORE_SESSION, restoredQueue: outputDir => [restoredQueueItem('restored-escalated', COOKIE_LIMITED_VIDEO_ID, COOKIE_LIMITED_TITLE, outputDir, 'exploreSession')], userDataPrefix: 'creelbox-fixture-explore-d4-user-', outputPrefix: 'creelbox-fixture-explore-d4-out-'},
+		{
+			settings: exploreMode,
+			exploreCookies: SIGNED_IN_EXPLORE_SESSION,
+			restoredQueue: outputDir => [restoredQueueItem('restored-escalated', COOKIE_LIMITED_VIDEO_ID, COOKIE_LIMITED_TITLE, outputDir, 'exploreSession')],
+			userDataPrefix: 'creelbox-fixture-explore-d4-user-',
+			outputPrefix: 'creelbox-fixture-explore-d4-out-'
+		},
 		async ({page, fixtureServer, userDataDir, urls, files}) => {
 			await expectRowDone(page, COOKIE_LIMITED_TITLE)
 			const notice = queueCardByTitle(page, COOKIE_LIMITED_TITLE).getByTestId('queue-quality-warning')
