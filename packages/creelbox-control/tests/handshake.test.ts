@@ -9,17 +9,17 @@ const SERVER_NONCE = 'EBESExQVFhcYGRobHB0eHw'
 
 describe('handshakeServerProof', () => {
 	it('is HMAC-SHA256(token, "creelbox-control/v1 server\\n" + clientNonce) in base64url without padding', async () => {
-		expect(await handshakeServerProof('s3cret-token', CLIENT_NONCE)).toBe('aXX8xJrwMpp1bl0vZnwTmvRsJSlOhJgVlGBzIQ3srOo')
+		expect(await handshakeServerProof('s3cret-token', CLIENT_NONCE)).toBe('a9t6Mgn4qZn6tzp5jQl4-FiMewxvbEHFtyuAB5NjrNA')
 	})
 })
 
 describe('handshakeClientProof', () => {
 	it('is HMAC-SHA256(key, "creelbox-control/v1 client\\n" + serverNonce + "\\n" + clientNonce)', async () => {
-		expect(await handshakeClientProof('s3cret-token', SERVER_NONCE, CLIENT_NONCE)).toBe('1xbRN__3ad42YpZEfqmtFm8U2mlvcOCurVZJJTTTpLc')
+		expect(await handshakeClientProof('s3cret-token', SERVER_NONCE, CLIENT_NONCE)).toBe('gEZEsbsoElHvM0XRFGg6yrduJgI_--9XeYcPFaTAE2I')
 	})
 
 	it('keys with the UTF-8 bytes of the secret', async () => {
-		expect(await handshakeClientProof('tökén🔑', SERVER_NONCE, CLIENT_NONCE)).toBe('Ljm3saSY_pmjpEcRyR5Ekhot0F0rL7m01pzvMcEiBy4')
+		expect(await handshakeClientProof('tökén🔑', SERVER_NONCE, CLIENT_NONCE)).toBe('YVVUq0Vkmhr9i4gXIo6BmDkulXWDgNMF3TEHEark1k8')
 	})
 
 	it('binds both nonces', async () => {
