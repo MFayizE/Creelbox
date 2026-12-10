@@ -1,0 +1,48 @@
+# Creelbox — fork status
+
+Forked from https://github.com/Arroxy/Arroxy at `6df64a06` (v0.7.4, 2026-11-07).
+Upstream licence: GPL-3.0-or-later. This fork stays GPL-3.0-or-later.
+
+`upstream` remote points at Arroxy/Arroxy with its push URL disabled.
+No `origin` is set yet.
+
+## Done
+
+- Renamed throughout: 767 files rewritten, 54 paths moved
+- `productName` Creelbox, `appId` com.creelbox.app, `creelbox://` link scheme
+- Placeholder icon set generated (`build/icon.*`, tray, dmg background)
+- About screen carries the "fork of Arroxy, not Arroxy" notice TRADEMARKS.md asks for
+- README carries the same notice plus a "Changes from upstream" section
+- Updater and publish target `MFayizE/Creelbox`
+- Heartbeat collector unset; `analyticsEnabled` defaults to false
+- Feedback diagnostics endpoint unset; Tally form ids blanked and the
+  Feedback button, nudge and Help menu entry hidden behind `FEEDBACK_CONFIGURED`
+- Discord invite removed
+- Donation addresses, QR images, CI pin check, Donate dialog and FUNDING.yml removed
+- `yt-dlp-bridge` / `ytdlp-errors` marked private so neither can be published
+- Removed publish workflows for npm, winget, flatpak and runtime binaries
+
+Kept deliberately, because licences require it:
+`LICENSE`, `TRADEMARKS.md`, `CHANGELOG.md`, `THIRD_PARTY_NOTICES.txt`,
+`build/ffmpeg-package/NOTICE.txt`, and the MIT copyright lines in
+`packages/*/LICENSE`.
+
+## Still to do
+
+| # | Item | Notes |
+|---|------|-------|
+| 1 | Real icon | `build/icon.*` is a generated placeholder (arrow into a creel) |
+| 2 | Regenerate banners | `bun run build:readme:banners` — upstream's were deleted |
+| 3 | Regenerate screenshots | `bun run screenshots:readme` — needs the app to run first |
+| 4 | FFmpeg / yt-dlp pins | `src/main/services/binary/FfmpegPackagePins.ts` still resolves to `arroxy-runtime-binaries` releases. Works, but it is upstream's bucket |
+| 5 | Runtime manifest key | `RuntimeBinaryTrust.ts` bundles upstream's public key. `bun run runtime-manifest:local` makes your own for dev |
+| 6 | `release.yml` | Still has flatpak jobs whose companion workflow was removed |
+| 7 | Translated READMEs | `docs/readme/*` reference deleted images; rebuild with `bun run build:readme` |
+| 8 | Trademark search | npm, GitHub and DNS are clear for "Creelbox"; USPTO/EUIPO not checked |
+| 9 | Website | `WEBSITE_URL` is `https://creelbox.com/`, which is unregistered |
+| 10 | Feedback | No destination. Either add your own Tally form ids in `src/renderer/src/components/system/feedbackForms.ts` and set `FEEDBACK_CONFIGURED` true, or point the button at this repo's GitHub issues. The nudge's timing and Tally tests are in history at `ce01463a~1` |
+
+## Toolchain
+
+Pinned: Node 24.21.0, Bun 1.4.2 (`mise.toml`, `.node-version`).
+`bunx`, never `npx` — root `overrides` make npx fail with `EOVERRIDE`.
