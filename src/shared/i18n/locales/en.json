@@ -57,16 +57,6 @@
 			"reload": "Reload"
 		}
 	},
-	"donate": {
-		"copied": "Copied!",
-		"copyAddress": "Copy address",
-		"description": "Creelbox is free and open-source, with no ads or paid tier. Donations are optional and buy no influence over the roadmap.",
-		"footerLabel": "Donate",
-		"footerTooltip": "Support Creelbox",
-		"qrAlt": "{{coin}} donation address QR code",
-		"title": "Support Creelbox",
-		"warning": "Crypto payments are irreversible. Send only on the network shown, and compare the whole address."
-	},
 	"errors": {
 		"noSubtitlesIn": "This video has no subtitles in {{languages}}.",
 		"ytdlp": {

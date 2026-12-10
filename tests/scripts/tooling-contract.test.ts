@@ -60,10 +60,6 @@ function viteConfig(options: {staged?: Record<string, string>; lintOptions?: Rec
 	return `export default ${JSON.stringify(config, null, '\t')}\n`
 }
 
-function publishWorkflow(command: string): string {
-	return `permissions:\n  id-token: write\nsteps:\n  - uses: actions/setup-node@v6\n    with:\n      node-version: 24\n      registry-url: https://registry.npmjs.org\n      package-manager-cache: false\n  - run: ${command}\n  - run: bun pm view\n  - run: bun pm pack --destination npm-artifacts\n  run: npm publish ./npm-artifacts/*.tgz --access public\n`
-}
-
 async function createContractFixture(overrides: {gitignore?: string; mise?: string; staged?: Record<string, string>; lintOptions?: Record<string, unknown>; noCycle?: unknown; devDependencies?: Record<string, string>; bundledOxlint?: string; packagesCheck?: string} = {}): Promise<string> {
 	const root = await tempRoot()
 	await Promise.all([
@@ -75,9 +71,7 @@ async function createContractFixture(overrides: {gitignore?: string; mise?: stri
 		writeFixtureFile(root, '.node-version', '24.16.0\n'),
 		writeFixtureFile(root, 'mise.toml', overrides.mise ?? '[tools]\nnode = "24.16.0"\nbun = "1.2.23"\n'),
 		writeFixtureFile(root, '.gitignore', overrides.gitignore ?? 'mise.local.toml\n.mise.local.toml\n.playwright-browsers/\n'),
-		writeFixtureFile(root, '.github/workflows/ci.yml', 'steps:\n  - run: bun run check\n'),
-		writeFixtureFile(root, '.github/workflows/publish-ytdlp-errors.yml', publishWorkflow('bun run errors:check')),
-		writeFixtureFile(root, '.github/workflows/publish-yt-dlp-bridge.yml', publishWorkflow('bun run bridge:check'))
+		writeFixtureFile(root, '.github/workflows/ci.yml', 'steps:\n  - run: bun run check\n')
 	])
 	return root
 }
