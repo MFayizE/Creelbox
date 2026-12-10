@@ -43,6 +43,7 @@ Kept deliberately, because licences require it:
 | 9 | Website | `WEBSITE_URL` is `https://creelbox.com/`, which is unregistered |
 | 10 | Feedback | No destination. Either add your own Tally form ids in `src/renderer/src/components/system/feedbackForms.ts` and set `FEEDBACK_CONFIGURED` true, or point the button at this repo's GitHub issues. The nudge's timing and Tally tests are in history at `ce01463a~1` |
 | 11 | Deferred dependency majors | Dependabot raised, and this fork closed, PRs for `@testing-library/jest-dom` 7→8, `jsdom` 30→31, `entities` 8→9 and `gettext-parser` 9→10. A closed Dependabot PR is not recreated, so bump these by hand once the ordered upgrade lands |
+| 12 | TypeScript 7 | Deferred, and not for the reason the plan assumed. TypeScript 7 restructured its package: the root export resolves to `lib/version.cjs`, and the compiler API moved under `typescript/unstable/*`, labelled unstable in the export path itself. 27 typechecks fail across the three files that import it — `tests/unit/no-native-title.test.ts`, `tests/unit/renderer-bootstrap.test.ts` and `tests/scripts/dev-env-preinstall.test.ts`. Closed as #5, so Dependabot will not raise it again. Picking it up means rewriting three AST walkers against `typescript/unstable/ast`, or moving them to `oxc-parser`, already in the tree via oxlint |
 
 ## Toolchain
 
