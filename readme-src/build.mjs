@@ -24,7 +24,7 @@ const TEMPLATE_PATH = resolve(HERE, "template.md");
 // reuse the old date, so `bun run check` (which rebuilds every README) never
 // churns the working tree. The stamp's wording is a localized string, so only
 // the date's position is fixed.
-export const STAMP_TOKEN = "__ARROXY_LAST_UPDATED__";
+export const STAMP_TOKEN = "__CREELBOX_LAST_UPDATED__";
 const STAMP_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 function todayUtc() {

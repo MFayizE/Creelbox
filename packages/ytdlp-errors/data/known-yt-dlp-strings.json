@@ -26,7 +26,7 @@
 			"call": "DownloadError",
 			"fragment": "curl version too old or temp directory contains `=`; please use another downloader or update curl",
 			"kind": null,
-			"notes": "Only reachable with --downloader curl and cookies. Arroxy never selects an external downloader, and missingDependency would offer the wrong (ffmpeg) remedy."
+			"notes": "Only reachable with --downloader curl and cookies. Creelbox never selects an external downloader, and missingDependency would offer the wrong (ffmpeg) remedy."
 		},
 		{
 			"id": "eeb9ea6f6487",

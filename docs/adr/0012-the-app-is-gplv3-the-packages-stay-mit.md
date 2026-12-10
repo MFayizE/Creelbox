@@ -1,6 +1,6 @@
 # The app is GPLv3, the packages stay MIT
 
-Arroxy was released under MIT from its first version. From this change on, the
+Creelbox was released under MIT from its first version. From this change on, the
 app is GPL-3.0-or-later; `yt-dlp-bridge` and `ytdlp-errors` stay MIT.
 
 MIT let anyone take the app, close it, and ship it as their own product with no
@@ -9,7 +9,7 @@ or not, open under the same terms. It does not stop anyone from selling a copy,
 and it binds only recipients, not the copyright holder: a separately licensed
 paid edition stays possible. Most comparable consumer Electron apps are GPL or
 AGPL (FreeTube, LosslessCut, Open Video Downloader, Joplin, Signal), while MIT
-and Apache dominate developer tools. AGPL was rejected because Arroxy has no
+and Apache dominate developer tools. AGPL was rejected because Creelbox has no
 network-served component for it to cover. "Or later" follows the FSF default
 and keeps the code combinable with a future GPL.
 

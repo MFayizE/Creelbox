@@ -84,7 +84,7 @@ describe('ControlService queue commands', () => {
 
 	it("answers the queue's refusal through the error table, without its message", async () => {
 		h.put(row('a', 'paused-active'))
-		h.queue.resume.mockResolvedValueOnce(fail(createAppError('conflict', 'The download is still pausing; job /tmp/arroxy-1')))
+		h.queue.resume.mockResolvedValueOnce(fail(createAppError('conflict', 'The download is still pausing; job /tmp/creelbox-1')))
 		const error = errorOf(await h.send('queue.resume', {itemId: 'a'}))
 		expect(error).toMatchObject({code: 'invalid_state', retryable: true})
 		expect(error.message).not.toContain('/tmp/')

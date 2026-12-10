@@ -7,7 +7,7 @@ const testAliasObj = {
 	'@renderer': path.resolve('src/renderer/src'),
 	'@shared': path.resolve('src/shared'),
 	'ytdlp-errors': path.resolve('packages/ytdlp-errors/src/index.ts'),
-	'arroxy-control': path.resolve('packages/arroxy-control/src/index.ts'),
+	'creelbox-control': path.resolve('packages/creelbox-control/src/index.ts'),
 	'electron-log/main.js': path.resolve('tests/__mocks__/electron-log-main.ts'),
 	'electron-log/renderer.js': path.resolve('tests/__mocks__/electron-log-renderer.ts'),
 	electron: path.resolve('tests/__mocks__/electron.ts')
@@ -42,7 +42,7 @@ const I18N_COMPLETE_TESTS = 'tests/i18n-complete/**'
 
 // Every gate `bun run check` runs in parallel. `quality-gate` runs packages:check
 // only after all of them pass, because the package gates rebuild shared outputs.
-const QUALITY_GATES = ['check:static', 'check:shell', 'check:tooling-parity', 'check:tooling-contract', 'knip', 'check:loc', 'check:selection-parity', 'check:filename-parity', 'check:pins', 'check:i18n', 'check:donation-addresses', 'check:changelog', 'test']
+const QUALITY_GATES = ['check:static', 'check:shell', 'check:tooling-parity', 'check:tooling-contract', 'knip', 'check:loc', 'check:selection-parity', 'check:filename-parity', 'check:pins', 'check:i18n', 'check:changelog', 'test']
 // CI runs the unit tests in shards on their own runners (`ci.yml`), so its gates
 // job sets CHECK_TESTS_SEPARATELY and the gate leaves them out; locally they run.
 const CHECK_GATES = process.env.CHECK_TESTS_SEPARATELY === '1' ? QUALITY_GATES.filter(gate => gate !== 'test') : QUALITY_GATES
@@ -134,7 +134,7 @@ export default defineConfig({
 			'workers/**/.wrangler/**',
 			'workers/**/src/worker-configuration.d.ts',
 			// Bundled from workers/feedback-viewer/src/viewer.ts by wrangler's build step.
-			'workers/feedback-viewer/public/arroxy/admin/feedback/viewer.js'
+			'workers/feedback-viewer/public/creelbox/admin/feedback/viewer.js'
 		],
 		jsPlugins: [
 			{name: 'react-hooks-js', specifier: 'eslint-plugin-react-hooks'},

@@ -5,7 +5,7 @@
 // long its output will be. Budgeting it requires assuming every token
 // simultaneously hits a ceiling, which rejects ordinary templates whose real
 // output is a third of the assumed size. By the time a download is queued
-// Arroxy knows the actual title, uploader, id, and playlist fields from the
+// Creelbox knows the actual title, uploader, id, and playlist fields from the
 // probe, plus the resolved output directory and the platform — so the budget
 // becomes arithmetic on known values instead of a guess.
 //
@@ -13,7 +13,7 @@
 // truncates to 150 bytes and *then* sanitizes, and sanitization grows the
 // string: `"`, `*`, `:`, `<`, `>`, `?`, `|`, `/` and `\` become full-width
 // look-alikes (one byte to three). A cap applied before that pass is advisory,
-// not binding — so Arroxy resolves the name itself and hands yt-dlp literal text.
+// not binding — so Creelbox resolves the name itself and hands yt-dlp literal text.
 
 import {graphemes, measure, normalizeName, truncateTo, type PlatformLimits} from './pathLimits.js'
 import type {FilenameToken} from './schemas.js'
@@ -32,7 +32,7 @@ import {escapeReservedName} from './subfolder.js'
 // name is a fragment name for the longest format id — a 22-character DASH id
 // (Instagram) costs 50 bytes, not the handful a YouTube id needs. yt-dlp's
 // `--trim-filenames` would not help: it trims the name before these suffixes
-// are added, and Arroxy does not pass it.
+// are added, and Creelbox does not pass it.
 
 /** One format yt-dlp may write for a job, as the probe reported it. */
 export interface InFlightFormat {
@@ -43,7 +43,7 @@ export interface InFlightFormat {
 /**
  * What a job will have yt-dlp write, as far as it is known when the name is
  * bound. `formats` is null when a selector is resolved only at download time
- * against formats Arroxy never saw (playlist entries); an empty list means no
+ * against formats Creelbox never saw (playlist entries); an empty list means no
  * media at all (a subtitles-only job).
  */
 export interface InFlightFiles {
@@ -84,11 +84,11 @@ const MIN_EXT = 'webm'
 const SUBTITLE_EXT = 'json3'
 const REGIONAL_VARIANT = '-Hans'
 
-// Media is downloaded into `<outputDir>/.arroxy-temp/<job id, 8 chars>/` and
+// Media is downloaded into `<outputDir>/.creelbox-temp/<job id, 8 chars>/` and
 // moved out when finished, so its in-flight names sit that much deeper than the
 // output folder; subtitles a media job embeds land there too. A subtitles-only
 // job never uses that folder, and goes at most one `subtitles/` deeper.
-export const JOB_TEMP_DIR_DEPTH = '/.arroxy-temp/'.length + 8
+export const JOB_TEMP_DIR_DEPTH = '/.creelbox-temp/'.length + 8
 const SUBTITLE_DIR_DEPTH = '/subtitles'.length
 
 function formatSuffix({formatId, ext}: InFlightFormat): number {

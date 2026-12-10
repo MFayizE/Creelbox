@@ -14,7 +14,7 @@ function isWebUrl(text: string): boolean {
 }
 
 // A link handed over as a value rather than as copied text, such as an
-// arroxy:// link's `url`: one whole http(s) URL, kept exactly as given. The
+// creelbox:// link's `url`: one whole http(s) URL, kept exactly as given. The
 // copied-text rule below would cut it at a comma or a semicolon.
 export function singleWebLink(text: string): string | null {
 	return BARE_WEB_LINK_RE.test(text) && isWebUrl(text) ? text : null
@@ -22,7 +22,7 @@ export function singleWebLink(text: string): string | null {
 
 // What the clipboard watcher may act on. A single link counts only when it is
 // the whole clipboard (surrounding whitespace aside): a link inside a sentence
-// is not definitely meant for Arroxy. Several links in any text form a bulk
+// is not definitely meant for Creelbox. Several links in any text form a bulk
 // list. Both sides of the watcher use this one rule.
 export function classifyClipboardText(raw: string): ClipboardLinks {
 	const text = raw.trim()

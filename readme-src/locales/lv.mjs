@@ -39,7 +39,7 @@ brew install mise
 xcode-select --install
 \`\`\`
 
-Pēc klonēšanas repozitorijā izpildiet \`mise trust && mise install\`. Ja jūsu čaula jau izmanto \`fnm\`, \`nvm\` vai Bun no Homebrew, aktivizējiet mise failā \`~/.zshrc\`, lai Arroxy izmantotu Node.js 24.21.0 un Bun 1.4.2:
+Pēc klonēšanas repozitorijā izpildiet \`mise trust && mise install\`. Ja jūsu čaula jau izmanto \`fnm\`, \`nvm\` vai Bun no Homebrew, aktivizējiet mise failā \`~/.zshrc\`, lai Creelbox izmantotu Node.js 24.21.0 un Bun 1.4.2:
 
 \`\`\`bash
 printf '\n# mise\nif command -v mise >/dev/null 2>&1; then\n  eval "$(mise activate zsh)"\nfi\n' >> ~/.zshrc
@@ -61,8 +61,8 @@ sudo apt install -y xvfb
 ### Klonēt un palaist
 
 \`\`\`bash
-git clone https://github.com/antonio-orionus/Arroxy
-cd Arroxy
+git clone https://github.com/MFayizE/Creelbox
+cd Creelbox
 mise trust
 mise install           # ieteicams; izlaidiet, ja piesietos rīkus aktivizējāt manuāli
 bun run bootstrap
@@ -83,8 +83,8 @@ bun run dist:win     # Windows mērķi, ja palaists atbalstītā resursdatorā
 </details>`;
 
 export const lv = {
-  icon_alt: "Arroxy talismans",
-  hero_image_alt: "Ielīmējiet saiti vai vienkārši pārlūkojiet. Arroxy URL ekrāns un iebūvētais pārlūks ar notiekošu lejupielādi.",
+  icon_alt: "Creelbox talismans",
+  hero_image_alt: "Ielīmējiet saiti vai vienkārši pārlūkojiet. Creelbox URL ekrāns un iebūvētais pārlūks ar notiekošu lejupielādi.",
   hero_banner_line1: "Ielīmējiet saiti,",
   hero_banner_line2: "vai vienkārši pārlūkojiet.",
   title: "Bezmaksas atvērtā koda lejupielādētājs YouTube un vairāk nekā 2000 vietnēm ar iebūvētu pārlūku. Operētājsistēmām Windows, macOS un Linux.",
@@ -102,7 +102,7 @@ export const lv = {
   chip_playlists: "Atskaņošanas saraksti",
   chip_subtitles: "Subtitri",
   chip_sites: "+2000 vietņu",
-  privacy_anonymous_reports: "**Bez izsekošanas.** Arroxy sūta tikai anonīmus ziņojumus, kas palīdz mums saskaitīt lietotājus un novērst problēmas — nekad jūsu saites, videoklipus, failus vai kontu datus. Tos varat pārvaldīt Iestatījumos.",
+  privacy_anonymous_reports: "**Bez izsekošanas.** Creelbox sūta tikai anonīmus ziņojumus, kas palīdz mums saskaitīt lietotājus un novērst problēmas — nekad jūsu saites, videoklipus, failus vai kontu datus. Tos varat pārvaldīt Iestatījumos.",
   privacy_explore_sign_ins: "Izpēte glabā savas pierakstīšanās atsevišķi no jūsu pārlūka, un jūs vienmēr pierakstāties pašas vietnes lapā. Lejupielāde izmanto pierakstīšanos tikai attiecīgajai vietnei, katru reizi nolasa to no jauna un pēc tam izdzēš savu kopiju. Izrakstoties no Izpētes Iestatījumos, saglabātās pierakstīšanās tiek dzēstas.",
   chip_browser_encoded: "Ieb%C5%ABv%C4%93ts%20p%C4%81rl%C5%ABks",
   chip_signin_encoded: "J%C5%ABsu%20pierakst%C4%AB%C5%A1an%C4%81s",
@@ -120,14 +120,14 @@ export const lv = {
   badge_i18n_alt: "Valodas",
   discord_badge_text: "Pievienojieties Discord kopienai",
   discord_badge_encoded: "Pievienojieties%20Discord%20kopienai",
-  cta_latest: "↓ Instalēt Arroxy",
+  cta_latest: "↓ Instalēt Creelbox",
   cta_website: "Vietne",
-  website_url: "https://arroxy.com/",
-  star_cta: "Ja Arroxy ietaupa jūsu laiku, ⭐ palīdz citiem to atrast.",
+  website_url: "https://creelbox.com/",
+  star_cta: "Ja Creelbox ietaupa jūsu laiku, ⭐ palīdz citiem to atrast.",
   ai_notice: "> 🌐 Šis tulkojums tapis ar mākslīgā intelekta atbalstu. [Angļu valodas README](README.md) ir primārais avots. Atradāt kļūdu? [Atveriet PR](../../pulls).",
   last_updated: "Pēdējo reizi atjaunināts: {{LAST_UPDATED}}.",
   toc_heading: "Saturs",
-  why_h2: "Kāpēc Arroxy",
+  why_h2: "Kāpēc Creelbox",
   features_h2: "Iespējas",
   dl_h2: "Instalēšana un pirmā palaišana",
   privacy_h2: "Privātums",
@@ -146,27 +146,27 @@ export const lv = {
   why_table_note:
     "⚠️ = daļēji vai tikai maksas līmenī. 4K Video Downloader pierakstīšanās lietotnē privātiem videoklipiem ir maksas funkcija; lielākā daļa bezmaksas yt-dlp grafisko saskarņu pieņem tikai sīkfailu failu vai nolasa jūsu tīmekļa pārlūka sīkfailus.",
   why_summary:
-    "Arroxy ir veidots vienam mērķim: tīram lokālam failam neatkarīgi no tā, vai ielīmējat URL vai atrodat video sadaļā Izpēte. Bez uzmācīgas pārdošanas, bez datu vākšanas.",
+    "Creelbox ir veidots vienam mērķim: tīram lokālam failam neatkarīgi no tā, vai ielīmējat URL vai atrodat video sadaļā Izpēte. Bez uzmācīgas pārdošanas, bez datu vākšanas.",
   why_explore_h3: "Ko vienkāršs yt-dlp apvalks nespēj: cilne Izpēte",
   why_explore_intro:
-    "Lielākā daļa bezmaksas YouTube lejupielādētāju ir URL lodziņš virs yt-dlp. Arroxy arī izmanto yt-dlp, bet tam ir arī **Izpēte** — lietotnē iebūvēts pārlūks, kas atver YouTube vai jebkuru citu vietni. Izpēte piedāvā to, ko URL lodziņš nespēj:",
+    "Lielākā daļa bezmaksas YouTube lejupielādētāju ir URL lodziņš virs yt-dlp. Creelbox arī izmanto yt-dlp, bet tam ir arī **Izpēte** — lietotnē iebūvēts pārlūks, kas atver YouTube vai jebkuru citu vietni. Izpēte piedāvā to, ko URL lodziņš nespēj:",
   why_explore_1:
-    "**Videoklipi, ko jūsu konts var skatīties, bez sīkfailu eksportēšanas** — jūsu privātie videoklipi, jūsu saraksti Skatīties vēlāk un Patīk, vecuma ierobežoti videoklipi kontā ar apstiprinātu vecumu un lapas citās vietnēs, kurām nepieciešama jūsu pierakstīšanās. Vienkāršam apvalkam nepieciešams cookies.txt eksports, vai tas nolasa jūsu tīmekļa pārlūka sīkfailus. Programmā Arroxy pierakstāties vienreiz sadaļā Izpēte, un viss pārējais notiek automātiski",
+    "**Videoklipi, ko jūsu konts var skatīties, bez sīkfailu eksportēšanas** — jūsu privātie videoklipi, jūsu saraksti Skatīties vēlāk un Patīk, vecuma ierobežoti videoklipi kontā ar apstiprinātu vecumu un lapas citās vietnēs, kurām nepieciešama jūsu pierakstīšanās. Vienkāršam apvalkam nepieciešams cookies.txt eksports, vai tas nolasa jūsu tīmekļa pārlūka sīkfailus. Programmā Creelbox pierakstāties vienreiz sadaļā Izpēte, un viss pārējais notiek automātiski",
   why_explore_4:
     "**Nav jākopē saites** — atrodiet video, atskaņošanas sarakstu vai kanālu sadaļā Izpēte un lejupielādējiet ar vienu klikšķi vai ar peles labo pogu noklikšķiniet uz jebkuras saites lapā",
   why_explore_5:
     "**Reklāmu bloķētājs, kad vēlaties** — viens klikšķis uz vairoga bloķē reklāmas un izsekotājus sadaļas Izpēte lapās",
-  feat_explore_h3: "Izpēte: pārlūkojiet tīmekli Arroxy iekšienē",
+  feat_explore_h3: "Izpēte: pārlūkojiet tīmekli Creelbox iekšienē",
   feat_explore_1:
-    "**Cilne Izpēte** — pārlūkojiet YouTube vai jebkuru citu vietni Arroxy iekšienē un lejupielādējiet atrasto, nekopējot saites. **Lejupielādēt · *jūsu profils*** pievieno rindai video, atskaņošanas sarakstu vai kanālu, ko skatāties; bulta blakus pārslēdz profilus, bet burvju nūjiņa atver soli pa solim lejupielādi formātu, subtitru un citu opciju izvēlei",
+    "**Cilne Izpēte** — pārlūkojiet YouTube vai jebkuru citu vietni Creelbox iekšienē un lejupielādējiet atrasto, nekopējot saites. **Lejupielādēt · *jūsu profils*** pievieno rindai video, atskaņošanas sarakstu vai kanālu, ko skatāties; bulta blakus pārslēdz profilus, bet burvju nūjiņa atver soli pa solim lejupielādi formātu, subtitru un citu opciju izvēlei",
   feat_explore_6:
     "**Lejupielāde ar peles labo pogu** — ar peles labo pogu noklikšķiniet uz jebkuras video, atskaņošanas saraksta vai kanāla saites sadaļā Izpēte, lai to lejupielādētu ar savu profilu, izvēlētos citu profilu sadaļā **Lejupielādēt ar**, atvērtu soli pa solim lejupielādi vai nokopētu saiti. Nav jāatver katrs video atsevišķi",
   feat_explore_7:
-    "**Kompakts izkārtojums** — viens klikšķis sadaļas Izpēte rīkjoslā pārvieto Arroxy cilnes tajā un dod lapai vairāk vietas",
+    "**Kompakts izkārtojums** — viens klikšķis sadaļas Izpēte rīkjoslā pārvieto Creelbox cilnes tajā un dod lapai vairāk vietas",
   feat_explore_2:
     "**Adreses josla** — rakstiet, lai meklētu YouTube, vai ievadiet jebkuru tīmekļa adresi, lai atvērtu šo vietni",
   feat_explore_3:
-    "**Lejupielādes, kurām nepieciešams konts** — pierakstieties vienreiz sadaļā Izpēte, un Arroxy varēs lejupielādēt videoklipus, ko jūsu konts var skatīties: jūsu privātos videoklipus, vecuma ierobežotus videoklipus, ja konts ir ar apstiprinātu vecumu, kā arī jūsu sarakstus Skatīties vēlāk un Patīk. Tur varat pierakstīties arī citās vietnēs, un to lejupielādēs šī pierakstīšanās tiks izmantota, kad tā būs nepieciešama. Arroxy vispirms joprojām lejupielādē bez pierakstīšanās un izmanto jūsu pierakstīšanos sadaļā Izpēte tikai tad, ja lejupielāde neizdodas tādā veidā, ko konts var novērst",
+    "**Lejupielādes, kurām nepieciešams konts** — pierakstieties vienreiz sadaļā Izpēte, un Creelbox varēs lejupielādēt videoklipus, ko jūsu konts var skatīties: jūsu privātos videoklipus, vecuma ierobežotus videoklipus, ja konts ir ar apstiprinātu vecumu, kā arī jūsu sarakstus Skatīties vēlāk un Patīk. Tur varat pierakstīties arī citās vietnēs, un to lejupielādēs šī pierakstīšanās tiks izmantota, kad tā būs nepieciešama. Creelbox vispirms joprojām lejupielādē bez pierakstīšanās un izmanto jūsu pierakstīšanos sadaļā Izpēte tikai tad, ja lejupielāde neizdodas tādā veidā, ko konts var novērst",
   feat_explore_4:
     "**Izmantojiet papildu kontu** — sadaļas Izpēte pirmais ekrāns paskaidro, kāpēc: lejupielāde ar kontu rada zināmu risku, ka šis konts tiks ierobežots. Izrakstieties no sadaļas Izpēte iestatījumos, kad vien vēlaties aizmirst savas pierakstīšanās",
   feat_explore_5:
@@ -189,13 +189,13 @@ export const lv = {
   feat_privacy_3: "Faili tiek saglabāti tieši jūsu izvēlētajā mapē",
   feat_workflow_h3: "Darbplūsma",
   feat_workflow_12:
-    "**Globālais lejupielādes īsinājumtaustiņš** — nokopējiet saiti jebkurā lietotnē un nospiediet `Ctrl+Shift+D` (`Cmd+Shift+D` sistēmā macOS); Arroxy pievieno to rindai ar jūsu aktīvo profilu, neatverot logu, un paziņojums to apstiprina. Pēc noklusējuma ieslēgts, pārpiešķirams",
+    "**Globālais lejupielādes īsinājumtaustiņš** — nokopējiet saiti jebkurā lietotnē un nospiediet `Ctrl+Shift+D` (`Cmd+Shift+D` sistēmā macOS); Creelbox pievieno to rindai ar jūsu aktīvo profilu, neatverot logu, un paziņojums to apstiprina. Pēc noklusējuma ieslēgts, pārpiešķirams",
   feat_workflow_1:
     "**Elastīgi sākšanas režīmi** — izvēlieties vadītu atsevišķu lejupielādi, atskaņošanas saraksta/kanāla izvēli, vairāku URL ielīmēšanu, ātro lejupielādi ar saglabātiem noklusējumiem vai pārlūkojiet un lejupielādējiet sadaļā Izpēte",
   feat_workflow_2:
     "**Centrāla lejupielāžu rinda** — katrs atsevišķs, atskaņošanas saraksta, vairāku URL vai ātrais uzdevums nonāk vienuviet progresa, pauzes, atsākšanas, atcelšanas, atkārtošanas un prioritātes kontrolei",
   feat_workflow_3:
-    "**Starpliktuves vērošana** — nokopējiet video saiti, un tā aizpilda URL lauku, kad atgriežaties Arroxy, ar **Atsaukt**, ja to nevēlējāties. Kamēr Arroxy ir aizņemts, saite gaida, līdz atgriežaties URL cilnē (izslēdzams iestatījumos)",
+    "**Starpliktuves vērošana** — nokopējiet video saiti, un tā aizpilda URL lauku, kad atgriežaties Creelbox, ar **Atsaukt**, ja to nevēlējāties. Kamēr Creelbox ir aizņemts, saite gaida, līdz atgriežaties URL cilnē (izslēdzams iestatījumos)",
   feat_workflow_4:
     "**Automātiska URL tīrīšana** — noņem izsekošanas parametrus (`si`, `pp`, `utm_*`, `fbclid`, `gclid`) un atver `youtube.com/redirect` saites",
   feat_workflow_5:
@@ -209,19 +209,19 @@ export const lv = {
   feat_workflow_9:
     "**Failu nosaukumu veidnes** — nosauciet lejupielādes pēc savas izvēles ar `{title}`, `{uploader}`, `{id}`, `{date}`, `{year}`, `{resolution}`, `{site}`, `{categories}`, `{artist}`, `{album}`, `{track}` un `{playlist_index}`, globāli vai katram lejupielādes profilam",
   feat_workflow_10:
-    "**Vienlaicīgas lejupielādes un automātiska atkārtošana** — izvēlieties, cik rindā esošo lejupielāžu darbojas vienlaikus, un ļaujiet Arroxy atkārtot lejupielādi, kas saskārās ar tīkla vai servera problēmu, katru reizi gaidot ilgāk",
+    "**Vienlaicīgas lejupielādes un automātiska atkārtošana** — izvēlieties, cik rindā esošo lejupielāžu darbojas vienlaikus, un ļaujiet Creelbox atkārtot lejupielādi, kas saskārās ar tīkla vai servera problēmu, katru reizi gaidot ilgāk",
   feat_workflow_11:
     "**Atskaņošanas saraksta profili katram vienumam** — piešķiriet katram atskaņošanas saraksta video savu lejupielādes profilu, nevis vienu iestatījumu visam sarakstam, lai vienā piegājienā daļu arhivētu pilnā kvalitātē, bet pārējo saglabātu tikai kā audio",
   feat_workflow_13:
     "**Ātrā lejupielāde darbojas fonā** — saite uzreiz parādās sadaļā Lejupielādes un tiek sagatavota tur, paziņojums ar **Skatīt** to apstiprina, un URL lauks tiek notīrīts nākamajai saitei. Sāciet cik vēlaties, kamēr iepriekšējās tiek sagatavotas",
   feat_workflow_14:
-    "**Lejupielādes parāda, kam vajadzīga jūsu uzmanība** — ja Arroxy nevar nolasīt saiti, tās rinda norāda iemeslu un piedāvā risinājumu: Mēģināt vēlreiz, ieslēgt sīkfailus vai pierakstīties sadaļā Izpēte. Ja sīkfaili ir izslēgti, **Pierakstīties sadaļā Izpēte** mēģina vēlreiz jūsu vietā, tiklīdz esat pierakstījies. Atskaņošanas saraksts, kas garāks par jūsu ielādes limitu, gaida savā rindā, lai izvēlētos visu, pirmos vai pārskatu. Cilne Lejupielādes saskaita rindas, kas gaida jūs",
+    "**Lejupielādes parāda, kam vajadzīga jūsu uzmanība** — ja Creelbox nevar nolasīt saiti, tās rinda norāda iemeslu un piedāvā risinājumu: Mēģināt vēlreiz, ieslēgt sīkfailus vai pierakstīties sadaļā Izpēte. Ja sīkfaili ir izslēgti, **Pierakstīties sadaļā Izpēte** mēģina vēlreiz jūsu vietā, tiklīdz esat pierakstījies. Atskaņošanas saraksts, kas garāks par jūsu ielādes limitu, gaida savā rindā, lai izvēlētos visu, pirmos vai pārskatu. Cilne Lejupielādes saskaita rindas, kas gaida jūs",
   feat_workflow_15:
-    "**Lejupielādējiet tikai video daļu** — ekrānā Formāts izvēlieties sākumu un beigas vai nodaļu, un Arroxy saglabā tikai šo diapazonu, nosaucot to ar diapazonu pēc video id. Griezumi nonāk uz tuvāko atslēgkadru; ieslēdziet precīzu griezumu, lai tā vietā pārkodētu",
+    "**Lejupielādējiet tikai video daļu** — ekrānā Formāts izvēlieties sākumu un beigas vai nodaļu, un Creelbox saglabā tikai šo diapazonu, nosaucot to ar diapazonu pēc video id. Griezumi nonāk uz tuvāko atslēgkadru; ieslēdziet precīzu griezumu, lai tā vietā pārkodētu",
   feat_workflow_16:
     "**Noņemt pabeigtās lejupielādes** — pēc izvēles: pabeigta lejupielāde pazūd no saraksta pēc 5 sekundēm. Tās faili paliek diskā, un neizdevušās lejupielādes paliek sarakstā",
   feat_workflow_17:
-    "**Izmērs un Trūkst sadaļā Lejupielādes** — kārtojama kolonna **Izmērs** parāda, cik vietas aizņem katra lejupielāde, un **Trūkst** atzīmē failus, kas pārvietoti vai dzēsti ārpus Arroxy",
+    "**Izmērs un Trūkst sadaļā Lejupielādes** — kārtojama kolonna **Izmērs** parāda, cik vietas aizņem katra lejupielāde, un **Trūkst** atzīmē failus, kas pārvietoti vai dzēsti ārpus Creelbox",
   feat_workflow_18:
     "**Aurora vai Minimal, tumšs vai gaišs** — stikla paneļi virs kustīgām debesīm vai mierīgas vienlaidu virsmas; pārslēdzieties kājenē. Datori bez grafikas paātrinājuma automātiski saņem Minimal",
   feat_workflow_19:
@@ -247,7 +247,7 @@ export const lv = {
   feat_sites_3:
     "**Tikai audio un subtitri** darbojas visās atbalstītajās vietnēs, ne tikai YouTube",
   feat_sites_4:
-    "Ja vietne mainās, yt-dlp izlaiž labojumus katru nedēļu, un Arroxy startēšanas brīdī automātiski atjaunina bināro failu",
+    "Ja vietne mainās, yt-dlp izlaiž labojumus katru nedēļu, un Creelbox startēšanas brīdī automātiski atjaunina bināro failu",
   shot1_cap:
     "<b>Ātrās lejupielādes sākums</b><br/>Ielīmējiet URL un nekavējoties lejupielādējiet ar savu aktīvo profilu",
   shot2_cap:
@@ -261,18 +261,18 @@ export const lv = {
   shot6_cap:
     "<b>Paralēla lejupielāžu rinda</b><br/>Vairākas lejupielādes vienlaikus ar tiešraides progresu",
   hotkey_fig_alt:
-    "Arroxy globālais lejupielādes īsinājumtaustiņš — Ctrl+Shift+D sistēmās Windows un Linux, Cmd+Shift+D sistēmā macOS, nosūta nokopēto saiti tieši lejupielāžu rindā",
+    "Creelbox globālais lejupielādes īsinājumtaustiņš — Ctrl+Shift+D sistēmās Windows un Linux, Cmd+Shift+D sistēmā macOS, nosūta nokopēto saiti tieši lejupielāžu rindā",
   hotkey_fig_cap:
     "<b>Globālais lejupielādes īsinājumtaustiņš</b><br/>Nokopējiet saiti jebkur, nospiediet vienreiz — tā nonāk rindā un sāk lejupielādēties",
   shot7_cap: "<b>Atskaņošanas saraksta profili katram vienumam</b><br/>Piešķiriet katram video savu profilu — daļu arhivējiet 4K, pārējo saglabājiet tikai kā audio",
   shot8_cap:
-    "<b>Izpēte</b><br/>Pārlūkojiet YouTube vai jebkuru citu vietni Arroxy iekšienē un lejupielādējiet lapu, kurā atrodaties, ar savu aktīvo profilu",
+    "<b>Izpēte</b><br/>Pārlūkojiet YouTube vai jebkuru citu vietni Creelbox iekšienē un lejupielādējiet lapu, kurā atrodaties, ar savu aktīvo profilu",
   shot9_cap:
     "<b>Izpētes pirmais ekrāns</b><br/>Īss ieskats sadaļā Izpēte un kāpēc papildu konts ir drošāka pierakstīšanās",
   shot10_cap:
     "<b>Lejupielādes parāda, kam vajadzīga jūsu uzmanība</b><br/>Saites tiek sagatavotas fonā; neizdevusies piedāvā savu risinājumu, garš atskaņošanas saraksts gaida jūsu izvēli",
   shot11_cap:
-    "<b>Lejupielādējiet tikai video daļu</b><br/>Izvēlieties sākumu un beigas vai nodaļu — Arroxy saglabā tikai šo diapazonu",
+    "<b>Lejupielādējiet tikai video daļu</b><br/>Izvēlieties sākumu un beigas vai nodaļu — Creelbox saglabā tikai šo diapazonu",
   shot12_cap:
     "<b>Profilu redaktors</b><br/>Pielāgojiet profilu: faila tipu, izšķirtspēju, subtitrus, galamērķi, faila nosaukuma veidni un citu",
   shot13_cap:
@@ -284,7 +284,7 @@ export const lv = {
   dl_oneline_note:
     "Būvējumi ir tikai x86_64. Nav `curl`? Nomainiet `curl -fsSL` ar `wget -qO-`.",
   dl_win_scoop:
-    "Dodat priekšroku Scoop? `scoop bucket add arroxy https://github.com/antonio-orionus/scoop-bucket && scoop install arroxy`",
+    "Dodat priekšroku Scoop? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`",
   dl_win_format: "Instalētājs (NSIS) vai portatīvs `.exe`",
   dl_mac_format: "`.dmg` (Intel + Apple Silicon)",
   dl_linux_format: "`.AppImage` vai `.flatpak` (izolēts)",
@@ -311,25 +311,25 @@ export const lv = {
     "**Ieteikums:** izmantojiet NSIS instalētāju automātiskajiem atjauninājumiem un ātrākai startēšanai. Portatīvo `.exe` izmantojiet variantam bez instalēšanas un bez reģistra ierakstiem.",
   dl_win_smartscreen_h4: "Windows SmartScreen brīdinājums",
   dl_win_smartscreen_intro:
-    "Pirmajā palaišanas reizē var parādīties **„Windows aizsargāja jūsu datoru”** (Windows protected your PC) vai **„Nezināms izdevējs”** (Unknown publisher). Tas attiecas gan uz `Arroxy-win-x64-Setup.exe`, gan uz `Arroxy-win-x64-Portable.exe`. Arroxy ir bezmaksas un atvērtā koda, un Windows būvējumi nav parakstīti ar maksas sertifikātu, tāpēc SmartScreen tos atzīmē. Tas **nenozīmē** automātiski, ka Arroxy ir nedrošs. Lai turpinātu:",
+    "Pirmajā palaišanas reizē var parādīties **„Windows aizsargāja jūsu datoru”** (Windows protected your PC) vai **„Nezināms izdevējs”** (Unknown publisher). Tas attiecas gan uz `Creelbox-win-x64-Setup.exe`, gan uz `Creelbox-win-x64-Portable.exe`. Creelbox ir bezmaksas un atvērtā koda, un Windows būvējumi nav parakstīti ar maksas sertifikātu, tāpēc SmartScreen tos atzīmē. Tas **nenozīmē** automātiski, ka Creelbox ir nedrošs. Lai turpinātu:",
   dl_win_smartscreen_step1: "Noklikšķiniet uz **Papildinformācija** (More info).",
   dl_win_smartscreen_step2: "Noklikšķiniet uz **Tik un tā palaist** (Run anyway).",
   dl_win_smartscreen_official:
-    "Lejupielādējiet Arroxy tikai no oficiālās GitHub Releases lapas. Ja failu ieguvāt no citas vietnes vai kāds jums to atsūtīja, izdzēsiet to un lejupielādējiet jaunu kopiju no oficiālā avota. Pirmkods ir publisks, tāpēc varat to pārbaudīt vai pats uzbūvēt Arroxy, ja vēlaties.",
+    "Lejupielādējiet Creelbox tikai no oficiālās GitHub Releases lapas. Ja failu ieguvāt no citas vietnes vai kāds jums to atsūtīja, izdzēsiet to un lejupielādējiet jaunu kopiju no oficiālā avota. Pirmkods ir publisks, tāpēc varat to pārbaudīt vai pats uzbūvēt Creelbox, ja vēlaties.",
   dl_macos_h3: "Pirmā palaišana sistēmā macOS",
   dl_macos_warning:
-    "Arroxy vēl nav koda parakstīts, tāpēc macOS Gatekeeper pirmajā palaišanas reizē var parādīt brīdinājumu par bojātu lietotni. Tas ir sagaidāms — tā nav faktiska faila bojājuma pazīme.",
+    "Creelbox vēl nav koda parakstīts, tāpēc macOS Gatekeeper pirmajā palaišanas reizē var parādīt brīdinājumu par bojātu lietotni. Tas ir sagaidāms — tā nav faktiska faila bojājuma pazīme.",
   dl_macos_m1_h4: "Terminālā:",
-  dl_macos_step1: "Velciet `Arroxy.app` no pievienotā DMG uz `/Applications`.",
+  dl_macos_step1: "Velciet `Creelbox.app` no pievienotā DMG uz `/Applications`.",
   dl_macos_step2:
-    "Atveriet Termināli un izpildiet `sudo xattr -dr com.apple.quarantine /Applications/Arroxy.app`.",
-  dl_macos_step3: "Izpildiet `open /Applications/Arroxy.app`.",
+    "Atveriet Termināli un izpildiet `sudo xattr -dr com.apple.quarantine /Applications/Creelbox.app`.",
+  dl_macos_step3: "Izpildiet `open /Applications/Creelbox.app`.",
   dl_macos_step4:
-    "Ja lietotnes ceļš ir cits, aizstājiet `/Applications/Arroxy.app` ar ceļu, kur to instalējāt.",
+    "Ja lietotnes ceļš ir cits, aizstājiet `/Applications/Creelbox.app` ar ceļu, kur to instalējāt.",
   dl_macos_step5:
     "Ievadiet sava Mac paroli, ja `sudo` to pieprasa.",
   dl_macos_after:
-    "Pēc karantīnas noņemšanas Arroxy atveras normāli.",
+    "Pēc karantīnas noņemšanas Creelbox atveras normāli.",
   dl_macos_m2_h4: "Terminālā:",
   dl_macos_note:
     "macOS būvējumi tiek veidoti CI uz Apple Silicon un Intel izpildītājiem. Ja radīsies problēmas, lūdzu, [atveriet problēmu](../../issues) — macOS lietotāju atsauksmes aktīvi veido macOS testēšanas ciklu.",
@@ -345,9 +345,9 @@ export const lv = {
   dl_linux_arch_note: "**Linux lejupielādes laidiena lapā ir tikai x86_64.** ARM64 iekārtās (Raspberry Pi, Asahi Linux) Flatpak joprojām instalējas, bet palaišanas brīdī neizdodas ar `bwrap: execvp ldconfig: Exec format error`.",
   dl_warning_h3: "Kāpēc var parādīties brīdinājums",
   dl_warning_p1:
-    "Arroxy ir atvērtā koda un licencēts ar GPLv3. Windows un macOS būvējumi **nav koda parakstīti** — Apple Developer ID un Windows EV koda parakstīšanas sertifikāti katrs maksā simtiem dolāru gadā, ko neatkarīgs projekts maksā no savas kabatas. Bez šiem parakstiem Windows SmartScreen un macOS Gatekeeper pirmajā palaišanas reizē jūs brīdinās. Brīdinājumi nozīmē, ka *jūsu OS neatpazīst izdevēju* — tie nenozīmē, ka Arroxy ir ļaunprātīga programma.",
+    "Creelbox ir atvērtā koda un licencēts ar GPLv3. Windows un macOS būvējumi **nav koda parakstīti** — Apple Developer ID un Windows EV koda parakstīšanas sertifikāti katrs maksā simtiem dolāru gadā, ko neatkarīgs projekts maksā no savas kabatas. Bez šiem parakstiem Windows SmartScreen un macOS Gatekeeper pirmajā palaišanas reizē jūs brīdinās. Brīdinājumi nozīmē, ka *jūsu OS neatpazīst izdevēju* — tie nenozīmē, ka Creelbox ir ļaunprātīga programma.",
   dl_warning_p2:
-    "Trīs veidi, kā pats pārbaudīt Arroxy, augošā stingrības secībā:\n\n- **Izlasiet pirmkodu.** Katra rindiņa ir [GitHub](https://github.com/antonio-orionus/Arroxy), un varat to [uzbūvēt no pirmkoda](#tech).\n- **Pārbaudiet SHA256.** Salīdziniet savu failu ar publicēto [`SHA256SUMS`](https://github.com/antonio-orionus/Arroxy/releases/latest/download/SHA256SUMS) — skatiet [Pārbaudiet lejupielādi](#verify) zemāk.\n- **Palaidiet trešās puses skenēšanu.** Augšupielādējiet failu [VirusTotal](https://www.virustotal.com).",
+    "Trīs veidi, kā pats pārbaudīt Creelbox, augošā stingrības secībā:\n\n- **Izlasiet pirmkodu.** Katra rindiņa ir [GitHub](https://github.com/MFayizE/Creelbox), un varat to [uzbūvēt no pirmkoda](#tech).\n- **Pārbaudiet SHA256.** Salīdziniet savu failu ar publicēto [`SHA256SUMS`](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) — skatiet [Pārbaudiet lejupielādi](#verify) zemāk.\n- **Palaidiet trešās puses skenēšanu.** Augšupielādējiet failu [VirusTotal](https://www.virustotal.com).",
 
   dl_win_first_h3: "Windows pirmā palaišana",
   shot_smartscreen_more_alt:
@@ -356,29 +356,29 @@ export const lv = {
     "SmartScreen dialoglodziņš pēc papildinformācijas izvēršanas, kurā redzama poga „Tik un tā palaist”",
   dl_win_defender_h4: "Ja Windows Defender atzīmē vai noņem failu",
   dl_win_defender_p:
-    "Defender heiristika dažkārt atzīmē neparakstītus NSIS instalētājus un Electron portatīvās versijas kā aizdomīgas. Ja Defender ievieto karantīnā `Arroxy-win-x64-Setup.exe` vai `Arroxy-win-x64-Portable.exe`, atjaunojiet to no **Windows drošība → Aizsardzība pret vīrusiem un draudiem → Aizsardzības vēsture**, pēc tam pievienojiet Arroxy izpildāmo failu kā atļauto vienumu sadaļā **Pārvaldīt iestatījumus → Pievienot vai noņemt izņēmumus**. Tāpat kā ar SmartScreen, iemesls ir trūkstošais izdevēja paraksts, nevis atklāta ļaunprogrammatūra.",
+    "Defender heiristika dažkārt atzīmē neparakstītus NSIS instalētājus un Electron portatīvās versijas kā aizdomīgas. Ja Defender ievieto karantīnā `Creelbox-win-x64-Setup.exe` vai `Creelbox-win-x64-Portable.exe`, atjaunojiet to no **Windows drošība → Aizsardzība pret vīrusiem un draudiem → Aizsardzības vēsture**, pēc tam pievienojiet Creelbox izpildāmo failu kā atļauto vienumu sadaļā **Pārvaldīt iestatījumus → Pievienot vai noņemt izņēmumus**. Tāpat kā ar SmartScreen, iemesls ir trūkstošais izdevēja paraksts, nevis atklāta ļaunprogrammatūra.",
 
   dl_macos_first_h3: "macOS pirmā palaišana",
   dl_macos_intro:
-    "Arroxy macOS būvējumi ir parakstīti ad-hoc, bet Apple nav apstiprinājis (notarized), tāpēc Gatekeeper bloķē pirmo palaišanu ar ziņojumu *„Arroxy.app” nav atvērts — Apple nevarēja pārbaudīt, vai „Arroxy.app” nesatur ļaunprogrammatūru*. Tas nozīmē, ka macOS nevar pārbaudīt lietotni ar Apple, nevis ka ar failiem kaut kas nav kārtībā. Instalēšana ar Homebrew šo dialogu pilnībā novērš. Ja izmantojāt DMG, to novērš viena Termināļa komanda:",
+    "Creelbox macOS būvējumi ir parakstīti ad-hoc, bet Apple nav apstiprinājis (notarized), tāpēc Gatekeeper bloķē pirmo palaišanu ar ziņojumu *„Creelbox.app” nav atvērts — Apple nevarēja pārbaudīt, vai „Creelbox.app” nesatur ļaunprogrammatūru*. Tas nozīmē, ka macOS nevar pārbaudīt lietotni ar Apple, nevis ka ar failiem kaut kas nav kārtībā. Instalēšana ar Homebrew šo dialogu pilnībā novērš. Ja izmantojāt DMG, to novērš viena Termināļa komanda:",
   dl_macos_sequoia_h4: "Termināļa risinājums pašreizējai macOS",
   dl_macos_sequoia_intro:
-    "Izmantojiet Termināli pēc Arroxy nokopēšanas uz Applications:",
+    "Izmantojiet Termināli pēc Creelbox nokopēšanas uz Applications:",
   dl_macos_sequoia_step1:
-    "Velciet `Arroxy.app` no pievienotā DMG uz `/Applications`.",
+    "Velciet `Creelbox.app` no pievienotā DMG uz `/Applications`.",
   dl_macos_sequoia_step2:
     "Atveriet Termināli un izpildiet šīs divas komandas:",
   dl_macos_sequoia_step3:
-    "Izpildiet `open /Applications/Arroxy.app`, lai palaistu Arroxy.",
+    "Izpildiet `open /Applications/Creelbox.app`, lai palaistu Creelbox.",
   dl_macos_sequoia_step4:
-    "Ja lietotnes ceļš ir cits, aizstājiet `/Applications/Arroxy.app` ar ceļu, kur to instalējāt.",
+    "Ja lietotnes ceļš ir cits, aizstājiet `/Applications/Creelbox.app` ar ceļu, kur to instalējāt.",
   dl_macos_sonoma_h4: "Termināļa risinājums vecākai macOS",
   dl_macos_sonoma_step1:
-    "Velciet `Arroxy.app` no pievienotā DMG uz `/Applications`.",
+    "Velciet `Creelbox.app` no pievienotā DMG uz `/Applications`.",
   dl_macos_sonoma_step2:
-    "Atveriet Termināli un noņemiet karantīnu no `/Applications/Arroxy.app`.",
+    "Atveriet Termināli un noņemiet karantīnu no `/Applications/Creelbox.app`.",
   dl_macos_sonoma_step3:
-    "Pēc karantīnas noņemšanas palaidiet Arroxy no Termināļa vai Finder.",
+    "Pēc karantīnas noņemšanas palaidiet Creelbox no Termināļa vai Finder.",
   dl_macos_damaged_h4:
     "Gatekeeper karantīnas risinājums",
   dl_macos_damaged_p:
@@ -406,9 +406,9 @@ export const lv = {
     "Lejupielādes tiek iegūtas tieši ar [yt-dlp](https://github.com/yt-dlp/yt-dlp) no YouTube uz jūsu izvēlēto mapi — nekas netiek novirzīts caur trešās puses serveri. Skatīšanās vēsture, lejupielādes vēsture, URL un failu saturs paliek jūsu ierīcē.",
   faq_q1: "Vai tas tiešām ir bezmaksas?",
   faq_a1: "Jā — licencēts ar GPLv3, bez maksas līmeņa, bez funkciju ierobežošanas.",
-  faq_q11: "Ar ko Arroxy atšķiras no citām yt-dlp grafiskajām saskarnēm?",
+  faq_q11: "Ar ko Creelbox atšķiras no citām yt-dlp grafiskajām saskarnēm?",
   faq_a11:
-    "Lielākā daļa bezmaksas yt-dlp grafisko saskarņu ir apvalki, kas pieņem tikai saiti. Arroxy pievieno **Izpēti** — lietotnē iebūvētu pārlūku, kas atver YouTube vai jebkuru citu vietni: jūs pārlūkojat un lejupielādējat, nekopējot saites, un pierakstāties tur vienreiz, lai lejupielādētu videoklipus, ko jūsu konts var skatīties, piemēram, savus privātos videoklipus un sarakstus Skatīties vēlāk un Patīk, bez sīkfailu eksportēšanas. Skatiet [Kāpēc Arroxy](#why).",
+    "Lielākā daļa bezmaksas yt-dlp grafisko saskarņu ir apvalki, kas pieņem tikai saiti. Creelbox pievieno **Izpēti** — lietotnē iebūvētu pārlūku, kas atver YouTube vai jebkuru citu vietni: jūs pārlūkojat un lejupielādējat, nekopējot saites, un pierakstāties tur vienreiz, lai lejupielādētu videoklipus, ko jūsu konts var skatīties, piemēram, savus privātos videoklipus un sarakstus Skatīties vēlāk un Patīk, bez sīkfailu eksportēšanas. Skatiet [Kāpēc Creelbox](#why).",
   faq_q2: "Kādas video kvalitātes varu lejupielādēt?",
   faq_a2:
     "Jebko, ko piedāvā YouTube: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p, kā arī tikai audio. 60 kadru/s un HDR straumes tiek saglabātas nemainītas, un soli pa solim lejupielāde ļauj katrā izšķirtspējā izvēlēties AV1, VP9 vai H.264.",
@@ -417,13 +417,13 @@ export const lv = {
     "Jā. Formātu izvēlnē izvēlieties *tikai audio* un izvēlieties MP3, M4A/AAC, Opus vai WAV.",
   faq_q4: "Kā lejupielādēt videoklipus, kuriem nepieciešams YouTube konts?",
   faq_a4:
-    "Pierakstieties vienreiz cilnē Izpēte. Pēc tam Arroxy var lejupielādēt videoklipus, ko jūsu konts var skatīties: jūsu privātos videoklipus, vecuma ierobežotus videoklipus, ja konts ir ar apstiprinātu vecumu, kā arī jūsu sarakstus Skatīties vēlāk un Patīk. Tas izmanto pierakstīšanos tikai tad, ja lejupielāde neizdodas tādā veidā, ko konts var novērst; viss pārējais tiek lejupielādēts kā iepriekš. Šī ir izvēle **Pierakstīšanās sadaļā Izpēte**, kas sīkfailu iestatījumos ir uzskaitīta pirmā un atzīmēta kā Ieteicams, un Arroxy to izvēlas jūsu vietā, kad pirmo reizi atverat Izpēti. yt-dlp wiki norāda, ka [automatizācija ar pierakstīšanos var radīt Google konta atzīmēšanu](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), tāpēc papildu konts ir drošāka izvēle.",
+    "Pierakstieties vienreiz cilnē Izpēte. Pēc tam Creelbox var lejupielādēt videoklipus, ko jūsu konts var skatīties: jūsu privātos videoklipus, vecuma ierobežotus videoklipus, ja konts ir ar apstiprinātu vecumu, kā arī jūsu sarakstus Skatīties vēlāk un Patīk. Tas izmanto pierakstīšanos tikai tad, ja lejupielāde neizdodas tādā veidā, ko konts var novērst; viss pārējais tiek lejupielādēts kā iepriekš. Šī ir izvēle **Pierakstīšanās sadaļā Izpēte**, kas sīkfailu iestatījumos ir uzskaitīta pirmā un atzīmēta kā Ieteicams, un Creelbox to izvēlas jūsu vietā, kad pirmo reizi atverat Izpēti. yt-dlp wiki norāda, ka [automatizācija ar pierakstīšanos var radīt Google konta atzīmēšanu](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), tāpēc papildu konts ir drošāka izvēle.",
   faq_q5: "Vai tas turpinās darboties, kad YouTube kaut ko maina?",
   faq_a5:
-    "yt-dlp tiek automātiski atjaunināts startēšanas brīdī, un Arroxy ātri izlaiž labojumus, kad YouTube kaut ko maina. Kad lejupielādei nepieciešama pierakstīšanās, Arroxy izmanto jūsu pierakstīšanos sadaļā Izpēte, ja tur esat pierakstījies, un sīkfaili no faila vai jūsu pārlūka ir pieejami sīkfailu iestatījumos.",
-  faq_q6: "Kādās valodās Arroxy ir pieejams?",
+    "yt-dlp tiek automātiski atjaunināts startēšanas brīdī, un Creelbox ātri izlaiž labojumus, kad YouTube kaut ko maina. Kad lejupielādei nepieciešama pierakstīšanās, Creelbox izmanto jūsu pierakstīšanos sadaļā Izpēte, ja tur esat pierakstījies, un sīkfaili no faila vai jūsu pārlūka ir pieejami sīkfailu iestatījumos.",
+  faq_q6: "Kādās valodās Creelbox ir pieejams?",
   faq_a6:
-    "Gatavas lietošanai valodas ({{LANG_COUNT}}): {{LANG_NAME_LIST}}. Arroxy pirmajā palaišanas reizē automātiski nosaka jūsu operētājsistēmas valodu, un jebkurā laikā varat pārslēgties ar valodas izvēlni rīkjoslā. Izpildlaika locale JSON atrodas src/shared/i18n/locales/, bet tulkotājiem paredzētie PO katalogi — i18n/locales/ — atveriet PR vietnē GitHub, lai palīdzētu.",
+    "Gatavas lietošanai valodas ({{LANG_COUNT}}): {{LANG_NAME_LIST}}. Creelbox pirmajā palaišanas reizē automātiski nosaka jūsu operētājsistēmas valodu, un jebkurā laikā varat pārslēgties ar valodas izvēlni rīkjoslā. Izpildlaika locale JSON atrodas src/shared/i18n/locales/, bet tulkotājiem paredzētie PO katalogi — i18n/locales/ — atveriet PR vietnē GitHub, lai palīdzētu.",
   faq_q7: "Vai man jāinstalē kaut kas cits?",
   faq_a7:
     "Nē. yt-dlp, ffmpeg un ffprobe tiek automātiski lejupielādēti pirmajā palaišanas reizē un kešoti jūsu ierīcē. Pēc tam papildu iestatīšana nav nepieciešama.",
@@ -432,7 +432,7 @@ export const lv = {
     "Jā — abus. Ielīmējiet atskaņošanas saraksta URL vai kanāla URL (piem., `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); izvēlieties, cik ierakstu pārbaudīt, tad pievienojiet rindai visu sarakstu vai izvēlieties konkrētus video. Datumu diapazona filtri drīzumā.",
   faq_q9: "macOS saka „lietotne ir bojāta” — ko darīt?",
   faq_a9:
-    "Tas ir macOS Gatekeeper, kas bloķē neparakstītu lietotni, nevis faktisks bojājums. Skatiet [macOS pirmā palaišana](#macos-first-launch) Termināļa komandām, kas noņem karantīnu un palaiž Arroxy.",
+    "Tas ir macOS Gatekeeper, kas bloķē neparakstītu lietotni, nevis faktisks bojājums. Skatiet [macOS pirmā palaišana](#macos-first-launch) Termināļa komandām, kas noņem karantīnu un palaiž Creelbox.",
   faq_q10: "Vai YouTube video lejupielāde ir legāla?",
   faq_a10:
     "Tas ir atkarīgs no jūsu valsts un no tā, ko lejupielādējat. Lejupielādējiet tikai saturu, kas pieder jums, saturu, kuram ir licence lejupielādei, vai saturu, ko jūsu valsts likums ļauj kopēt. Jūs esat atbildīgs par YouTube [pakalpojumu sniegšanas noteikumu](https://www.youtube.com/t/terms) un jūsu vietējo autortiesību likumu ievērošanu. Skatiet [Lietošanas noteikumi](#terms).",
@@ -453,15 +453,15 @@ export const lv = {
   plan_r5_name: "**Ieplānotas lejupielādes**",
   plan_r5_desc: "Sākt rindu noteiktā laikā (nakts darbi)",
   plan_r9_name: "**AUR pakotne**",
-  plan_r9_desc: "Instalēšana sistēmās Arch Linux un Omarchy ar `yay -S arroxy-bin`",
+  plan_r9_desc: "Instalēšana sistēmās Arch Linux un Omarchy ar `yay -S creelbox-bin`",
   plan_cta:
     "Ir ideja par iespēju? [Atveriet pieprasījumu](../../issues) — kopienas ieguldījums veido prioritāti.",
   tech_content: TECH_CONTENT,
-  support_h2: "Atbalstiet Arroxy",
-  support_line: "Arroxy ir bezmaksas un licencēts ar GPLv3 — bez reklāmām, bez izsekošanas, bez maksas līmeņa. Ja tas ietaupa jūsu laiku, varat atbalstīt izstrādi ar Bitcoin, Tron vai Ethereum: adreses ir failā [DONATE.md](DONATE.md), kas ir vienīgais oficiālais to avots. Arroxy nekad nesūtīs jums adresi pa e-pastu vai privātā ziņā. Repozitorija atzīmēšana ar zvaigznīti, kļūdu ziņošana un tulkojumu uzlabošana palīdz tikpat daudz.",
+  support_h2: "Atbalstiet Creelbox",
+  support_line: "Creelbox ir bezmaksas un licencēts ar GPLv3 — bez reklāmām, bez izsekošanas, bez maksas līmeņa. Ja tas ietaupa jūsu laiku, varat atbalstīt izstrādi ar Bitcoin, Tron vai Ethereum: adreses ir failā [DONATE.md](DONATE.md), kas ir vienīgais oficiālais to avots. Creelbox nekad nesūtīs jums adresi pa e-pastu vai privātā ziņā. Repozitorija atzīmēšana ar zvaigznīti, kļūdu ziņošana un tulkojumu uzlabošana palīdz tikpat daudz.",
   tos_h2: "Lietošanas noteikumi",
   tos_note:
-    "Arroxy ir rīks tikai personīgai, privātai lietošanai. Jūs esat vienīgi atbildīgs par to, lai jūsu lejupielādes atbilstu YouTube [pakalpojumu sniegšanas noteikumiem](https://www.youtube.com/t/terms) un jūsu jurisdikcijas autortiesību likumiem. Neizmantojiet Arroxy, lai lejupielādētu, reproducētu vai izplatītu saturu, ko jums nav tiesību izmantot. Izstrādātāji nav atbildīgi par ļaunprātīgu izmantošanu.",
+    "Creelbox ir rīks tikai personīgai, privātai lietošanai. Jūs esat vienīgi atbildīgs par to, lai jūsu lejupielādes atbilstu YouTube [pakalpojumu sniegšanas noteikumiem](https://www.youtube.com/t/terms) un jūsu jurisdikcijas autortiesību likumiem. Neizmantojiet Creelbox, lai lejupielādētu, reproducētu vai izplatītu saturu, ko jums nav tiesību izmantot. Izstrādātāji nav atbildīgi par ļaunprātīgu izmantošanu.",
   footer_credit:
     'GPLv3 · Izveidots ar rūpību: <a href="https://x.com/OrionusAI">@OrionusAI</a>',
 };

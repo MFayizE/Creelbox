@@ -22,7 +22,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $stageDir = Join-Path $HOME $Stage
-$archive = Join-Path $stageDir 'arroxy-src.tgz'
+$archive = Join-Path $stageDir 'creelbox-src.tgz'
 $newManifest = Join-Path $stageDir 'manifest.txt'
 $savedManifest = Join-Path $Dest '.vm-sync-manifest'
 

@@ -5,7 +5,7 @@ import {needsAttention} from '../queue/queueAttention.js'
 
 export type ProfilesTab = 'download' | 'explore' | 'queue' | 'profiles' | 'settings'
 const PROFILE_TABS = ['download', 'explore', 'queue', 'profiles', 'settings'] as const satisfies readonly ProfilesTab[]
-const QUEUE_TAB_TIP_STORAGE_KEY = 'arroxy_seen_queue_tab_tip'
+const QUEUE_TAB_TIP_STORAGE_KEY = 'creelbox_seen_queue_tab_tip'
 
 function tabFromHash(hash = window.location.hash): ProfilesTab {
 	const value = hash.replace(/^#/, '').toLowerCase()

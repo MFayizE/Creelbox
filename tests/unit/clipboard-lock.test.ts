@@ -5,7 +5,7 @@ import fsPromises from 'node:fs/promises'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vite-plus/test'
 import {resetClipboardLock, withClipboardLock} from '../e2e/clipboardLock.js'
 
-const LOCK_DIR = path.join(os.tmpdir(), 'arroxy-e2e-clipboard.lock')
+const LOCK_DIR = path.join(os.tmpdir(), 'creelbox-e2e-clipboard.lock')
 
 beforeEach(async () => {
 	await resetClipboardLock()

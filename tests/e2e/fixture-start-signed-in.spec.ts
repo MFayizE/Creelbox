@@ -7,7 +7,7 @@ import {readPersistedQueue, restoredQueueItem, withFixtureProductApp} from './fi
 import {openQueueTab, queueCardByTitle} from './fixtureWorkflow.js'
 
 // Sites that do better signed in start signed in (ADR 0022). The fixture
-// YouTube stands in for Instagram and X: under ARROXY_E2E_SIGN_IN_FIRST its
+// YouTube stands in for Instagram and X: under CREELBOX_E2E_SIGN_IN_FIRST its
 // policy is `first` and its sign-in cookie is the marker the fixture extractor
 // reports back, so every extraction says whether it ran signed in.
 //
@@ -27,7 +27,7 @@ function sessionCookie(name: string, value: string): ExploreCookie {
 	return {name, value, domain: '.youtube.com', hostOnly: false, path: '/', secure: true, httpOnly: true, session: false, expirationDate: Math.floor(Date.now() / 1000) + 365 * 24 * 3600}
 }
 
-const SIGNED_IN_EXPLORE_SESSION: readonly ExploreCookie[] = [sessionCookie('LOGIN_INFO', 'fixture-login-info'), sessionCookie('SAPISID', 'fixture-sapisid'), sessionCookie('ARROXY_FIXTURE_AUTH', MARKER)]
+const SIGNED_IN_EXPLORE_SESSION: readonly ExploreCookie[] = [sessionCookie('LOGIN_INFO', 'fixture-login-info'), sessionCookie('SAPISID', 'fixture-sapisid'), sessionCookie('CREELBOX_FIXTURE_AUTH', MARKER)]
 
 function exploreMode(settings: AppSettings): void {
 	settings.common.cookiesMode = 'explore'
@@ -66,7 +66,7 @@ test('a download on a site that starts signed in runs signed in from its first l
 	test.setTimeout(200_000)
 
 	await withFixtureProductApp(
-		{settings: exploreMode, signInFirst: true, exploreCookies: SIGNED_IN_EXPLORE_SESSION, restoredQueue: outputDir => [restoredQueueItem('restored-first', FIRST_ID, FIRST_TITLE, outputDir)], userDataPrefix: 'arroxy-fixture-signin-first-user-', outputPrefix: 'arroxy-fixture-signin-first-out-'},
+		{settings: exploreMode, signInFirst: true, exploreCookies: SIGNED_IN_EXPLORE_SESSION, restoredQueue: outputDir => [restoredQueueItem('restored-first', FIRST_ID, FIRST_TITLE, outputDir)], userDataPrefix: 'creelbox-fixture-signin-first-user-', outputPrefix: 'creelbox-fixture-signin-first-out-'},
 		async ({page, fixtureServer, userDataDir, urls, files}) => {
 			await expectRowDone(page, FIRST_TITLE)
 			files.expectMp4Count(1)
@@ -96,8 +96,8 @@ test('a sign-in that keeps failing gets one anonymous run per download, and is m
 			signInFirst: true,
 			exploreCookies: SIGNED_IN_EXPLORE_SESSION,
 			restoredQueue: outputDir => [restoredQueueItem('restored-a', FIRST_ID, FIRST_TITLE, outputDir), restoredQueueItem('restored-b', SECOND_ID, SECOND_TITLE, outputDir)],
-			userDataPrefix: 'arroxy-fixture-signin-suspect-user-',
-			outputPrefix: 'arroxy-fixture-signin-suspect-out-'
+			userDataPrefix: 'creelbox-fixture-signin-suspect-user-',
+			outputPrefix: 'creelbox-fixture-signin-suspect-out-'
 		},
 		async ({page, fixtureServer, files, relaunch}) => {
 			await expectRowDone(page, FIRST_TITLE)
@@ -127,10 +127,10 @@ function exploreModeSeen(settings: AppSettings): void {
 }
 
 // Signs the Explore partition in as a user would by signing in on the page: the
-// cookies change, and Arroxy reads the new sign-in once they settle.
+// cookies change, and Creelbox reads the new sign-in once they settle.
 async function signInToExplore(app: ElectronApplication, cookies: readonly ExploreCookie[]): Promise<void> {
 	await app.evaluate(async ({session}, seed) => {
-		const ses = session.fromPartition('persist:arroxy-explore')
+		const ses = session.fromPartition('persist:creelbox-explore')
 		for (const c of seed) {
 			await ses.cookies.set({url: `https://${c.domain.replace(/^\./, '')}${c.path}`, name: c.name, value: c.value, domain: c.domain, path: c.path, secure: c.secure, httpOnly: c.httpOnly, ...(c.expirationDate === undefined ? {} : {expirationDate: c.expirationDate})})
 		}
@@ -173,7 +173,7 @@ test('a sign-in from signed in, through a checkpoint and a fresh sign-in, to sig
 	const [first, walled, afterWall, afterSignIn, afterSignOut] = [FIXTURE_VIDEO_IDS[2], FIXTURE_VIDEO_IDS[3], FIXTURE_VIDEO_IDS[4], FIXTURE_VIDEO_IDS[5], FIXTURE_VIDEO_IDS[6]]
 	const notWorking = (page: Page) => page.getByTestId('cookies-not-working-sign-ins')
 
-	await withFixtureProductApp({settings: exploreModeSeen, signInFirst: true, exploreCookies: SIGNED_IN_EXPLORE_SESSION, userDataPrefix: 'arroxy-fixture-signin-life-user-', outputPrefix: 'arroxy-fixture-signin-life-out-'}, async ({app, page, fixtureServer, urls, files}) => {
+	await withFixtureProductApp({settings: exploreModeSeen, signInFirst: true, exploreCookies: SIGNED_IN_EXPLORE_SESSION, userDataPrefix: 'creelbox-fixture-signin-life-user-', outputPrefix: 'creelbox-fixture-signin-life-out-'}, async ({app, page, fixtureServer, urls, files}) => {
 		// 1. Signed in.
 		await quickDownload(page, urls.video(first))
 		await expectRow(page, first, 'done')
@@ -204,7 +204,7 @@ test('a sign-in from signed in, through a checkpoint and a fresh sign-in, to sig
 		expect(markers(fixtureServer, afterWall).every(marker => marker === null)).toBe(true)
 
 		// 3. A fresh sign-in in Explore.
-		await signInToExplore(app, [sessionCookie('ARROXY_FIXTURE_AUTH', 'e2e-again')])
+		await signInToExplore(app, [sessionCookie('CREELBOX_FIXTURE_AUTH', 'e2e-again')])
 		await openSettings(page)
 		await expect(notWorking(page)).toHaveCount(0, {timeout: 15_000})
 		await quickDownload(page, urls.video(afterSignIn))

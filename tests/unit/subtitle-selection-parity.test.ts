@@ -61,7 +61,7 @@ function trackId(raw: RawMaps, key: string, writeSubs: boolean): string {
 	return writeSubs && key in (raw.subtitles ?? {}) ? `manual:${key}` : `auto:${key.replace(/-orig$/, '')}`
 }
 
-const infoJsonDir = mkdtempSync(join(tmpdir(), 'arroxy-parity-'))
+const infoJsonDir = mkdtempSync(join(tmpdir(), 'creelbox-parity-'))
 
 interface Fetch {
 	// The `--sub-langs` entries, which name the files and embedded tracks.

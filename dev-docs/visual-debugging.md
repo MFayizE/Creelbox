@@ -1,6 +1,6 @@
 # Visual debugging
 
-How to look at Arroxy's UI: the browser-mock renderer, the real Electron renderer over CDP, which browser to use and its recipes, locale simulation, and the GPU/backdrop fallback model. `AGENTS.md` keeps only the entry points.
+How to look at Creelbox's UI: the browser-mock renderer, the real Electron renderer over CDP, which browser to use and its recipes, locale simulation, and the GPU/backdrop fallback model. `AGENTS.md` keeps only the entry points.
 
 | Lives in | What |
 | --- | --- |
@@ -14,7 +14,7 @@ How to look at Arroxy's UI: the browser-mock renderer, the real Electron rendere
 
 Which browser:
 
-- **In the Claude desktop app, its built-in browser.** It is already loaded in every session and is what sessions here use (about 20 times as often as anything else in October 2026). Start the browser-mock renderer with `preview_start` on the checkout's `arroxy-mock` entry in `.claude/launch.json` (it runs `bun run dev:mock` on the port `bun run doctor` reports), read with `read_page` / `get_page_text`, click with `computer`, check breakpoints and dark mode with `resize_window`.
+- **In the Claude desktop app, its built-in browser.** It is already loaded in every session and is what sessions here use (about 20 times as often as anything else in October 2026). Start the browser-mock renderer with `preview_start` on the checkout's `creelbox-mock` entry in `.claude/launch.json` (it runs `bun run dev:mock` on the port `bun run doctor` reports), read with `read_page` / `get_page_text`, click with `computer`, check breakpoints and dark mode with `resize_window`.
 - **Other agents (Codex, OpenCode), and anything that must attach to the real Electron app over CDP: `agent-browser`** (installed through mise; recipes below).
 - **Playwright only for tests, traces and Electron `_electron.launch()`**, never for interactive checks.
 
@@ -31,10 +31,10 @@ If browser automation needs a fixed URL, pin the port through the wrapper instea
 
 ```bash
 # POSIX shells
-ARROXY_RENDERER_PORT=5173 bun run dev:mock
+CREELBOX_RENDERER_PORT=5173 bun run dev:mock
 
 # PowerShell
-$env:ARROXY_RENDERER_PORT = "5173"; bun run dev:mock
+$env:CREELBOX_RENDERER_PORT = "5173"; bun run dev:mock
 ```
 
 Only bypass the wrapper when you intentionally need a custom Vite invocation, such as a different port or one-off debugging flags:
@@ -52,25 +52,25 @@ For realtime interaction with the real Electron renderer, expose Electron CDP th
 
 ```bash
 REMOTE_DEBUGGING_PORT=9333 bun run dev
-agent-browser --session arroxy-electron connect 9333
-agent-browser --session arroxy-electron snapshot -i
+agent-browser --session creelbox-electron connect 9333
+agent-browser --session creelbox-electron snapshot -i
 ```
 
-Use this for live app inspection when behavior depends on the real preload bridge, IPC, native shell, or Electron rendering. In Linux headless shells only, wrap the launch with `xvfb-run -a`; on a desktop session, macOS, or Windows, launch normally without `xvfb-run`. If another dev server is already running, isolate the session with `ARROXY_RENDERER_PORT`, `ELECTRON_USER_DATA`, and `ARROXY_DEV_TMP`. Playwright can attach to the same endpoint with `chromium.connectOverCDP('http://127.0.0.1:9333')`, but prefer it for scripted proofs, traces, or fallback JS rather than first-pass interactive exploration.
+Use this for live app inspection when behavior depends on the real preload bridge, IPC, native shell, or Electron rendering. In Linux headless shells only, wrap the launch with `xvfb-run -a`; on a desktop session, macOS, or Windows, launch normally without `xvfb-run`. If another dev server is already running, isolate the session with `CREELBOX_RENDERER_PORT`, `ELECTRON_USER_DATA`, and `CREELBOX_DEV_TMP`. Playwright can attach to the same endpoint with `chromium.connectOverCDP('http://127.0.0.1:9333')`, but prefer it for scripted proofs, traces, or fallback JS rather than first-pass interactive exploration.
 
 ### agent-browser workflow
 
 1. `agent-browser skills get core` before the first browser task in a session.
-2. `agent-browser --session arroxy-ui --args "--no-sandbox" open http://127.0.0.1:<doctor-port>/` when Chromium sandboxing fails in the dev VM.
-3. `agent-browser --session arroxy-ui set viewport 1190 768` to check breakpoint behavior.
-4. `agent-browser --session arroxy-ui snapshot -i` for interactive refs.
-5. `agent-browser --session arroxy-ui screenshot output/playwright/<name>.png` for review artifacts.
-6. `agent-browser --session arroxy-ui console` / `agent-browser --session arroxy-ui errors` for runtime issues.
-7. `agent-browser --session arroxy-ui close` after the visual pass.
+2. `agent-browser --session creelbox-ui --args "--no-sandbox" open http://127.0.0.1:<doctor-port>/` when Chromium sandboxing fails in the dev VM.
+3. `agent-browser --session creelbox-ui set viewport 1190 768` to check breakpoint behavior.
+4. `agent-browser --session creelbox-ui snapshot -i` for interactive refs.
+5. `agent-browser --session creelbox-ui screenshot output/playwright/<name>.png` for review artifacts.
+6. `agent-browser --session creelbox-ui console` / `agent-browser --session creelbox-ui errors` for runtime issues.
+7. `agent-browser --session creelbox-ui close` after the visual pass.
 
 ### Built-in browser recipes
 
-1. `preview_start` with `{name: "arroxy-mock"}`, then `navigate` to `?scenario=<id>` or `?kit`.
+1. `preview_start` with `{name: "creelbox-mock"}`, then `navigate` to `?scenario=<id>` or `?kit`.
 2. Zoom for pixel inspection with `javascript_tool`, then a `computer` screenshot (or its `zoom` action):
    ```js
    const el = document.querySelector('.your-class');
@@ -92,7 +92,7 @@ import {chromium} from 'playwright'
 const browser = await chromium.launch()
 const context = await browser.newContext({locale: 'hi-IN', timezoneId: 'Asia/Kolkata', extraHTTPHeaders: {'Accept-Language': 'hi-IN,hi;q=0.9,en;q=0.5'}})
 const page = await context.newPage()
-await page.goto('https://orionus.dev/arroxy/')
+await page.goto('https://orionus.dev/creelbox/')
 await page.waitForTimeout(1500) // let the inline redirect script fire
 console.log({url: page.url(), title: await page.title()})
 await browser.close()
@@ -114,9 +114,9 @@ bun run profile:backdrop     # browser-side FPS / fallback profiler
 bun run profile:backdrop:weak # forced software + 2 reported cores + 4x CPU throttle
 ```
 
-On the Ubuntu VMware dev VM observed on 2026-06-09, Xorg had VMware DRI2/DRI3 direct rendering enabled, but Electron/Chrome still logged `MESA-LOADER: failed to open dri_gbm.so: Permission denied` and `WebGL1 blocklisted`. `gpu:probe:force` stayed `gl=none`, while `gpu:probe:swiftshader` enabled WebGL through `ANGLE ... SwiftShader`. Use `bun run dev:swiftshader` only for VM visual iteration; it is CPU WebGL and intentionally opt-in via `ARROXY_BACKDROP_SOFTWARE=1`.
+On the Ubuntu VMware dev VM observed on 2026-06-09, Xorg had VMware DRI2/DRI3 direct rendering enabled, but Electron/Chrome still logged `MESA-LOADER: failed to open dri_gbm.so: Permission denied` and `WebGL1 blocklisted`. `gpu:probe:force` stayed `gl=none`, while `gpu:probe:swiftshader` enabled WebGL through `ANGLE ... SwiftShader`. Use `bun run dev:swiftshader` only for VM visual iteration; it is CPU WebGL and intentionally opt-in via `CREELBOX_BACKDROP_SOFTWARE=1`.
 
-Backdrop availability is adaptive, not screenshot-based: `AppBackdrop` draws the scene for the painted style and color scheme, and `CanvasSceneHost` probes WebGL on a scratch canvas first, rejecting software renderers unless `backdropSoftware=1` / `ARROXY_BACKDROP_SOFTWARE=1` opts in. When WebGL is unavailable or rejected, or the main-process graphics policy blocks it, or the context is lost, the host reports it and the app paints the base style (Minimal) instead; there is no CSS imitation of the backdrop (DESIGN.md §8, the Hardware-Or-Base Rule, ADR 0009). In browser-mock, preview a style with `?style=aurora|minimal` and the blocked-GPU fallback with `?gpu=blocked`. Use `backdropDebug=1` or `localStorage.backdropDebug = '1'` to log the decisions.
+Backdrop availability is adaptive, not screenshot-based: `AppBackdrop` draws the scene for the painted style and color scheme, and `CanvasSceneHost` probes WebGL on a scratch canvas first, rejecting software renderers unless `backdropSoftware=1` / `CREELBOX_BACKDROP_SOFTWARE=1` opts in. When WebGL is unavailable or rejected, or the main-process graphics policy blocks it, or the context is lost, the host reports it and the app paints the base style (Minimal) instead; there is no CSS imitation of the backdrop (DESIGN.md §8, the Hardware-Or-Base Rule, ADR 0009). In browser-mock, preview a style with `?style=aurora|minimal` and the blocked-GPU fallback with `?gpu=blocked`. Use `backdropDebug=1` or `localStorage.backdropDebug = '1'` to log the decisions.
 
 If testing Electron sandbox as the GPU blocker, the local Electron helper may need setuid before `bun run gpu:probe:sandbox` / `bun run dev:sandbox`:
 

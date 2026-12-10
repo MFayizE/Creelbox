@@ -241,7 +241,7 @@ describe('advanced network settings', () => {
 		render(<StepUrlInput />)
 		openSettingsTab()
 
-		expect(screen.getByTestId('profiles-settings-style-fallback')).toHaveTextContent("Aurora needs graphics acceleration, which isn't available right now, so Arroxy is showing Minimal.")
+		expect(screen.getByTestId('profiles-settings-style-fallback')).toHaveTextContent("Aurora needs graphics acceleration, which isn't available right now, so Creelbox is showing Minimal.")
 		expect(screen.getByTestId('profiles-settings-style-aurora')).toHaveAttribute('aria-pressed', 'true')
 	})
 

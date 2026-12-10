@@ -9,12 +9,12 @@
 // yt-dlp runs the way the app runs it: the dev profile's own managed yt-dlp
 // (newest in its runtime cache; YT_DLP overrides) with Electron as its
 // JavaScript runtime. Sources marked `signIn` run signed in with the dev
-// profile's Explore session (ARROXY_USER_DATA overrides the profile): its
+// profile's Explore session (CREELBOX_USER_DATA overrides the profile): its
 // YouTube cookies (plus the player client the app uses for signed-in runs) or,
 // for any other site, every cookie but Google's and YouTube's, go to a fresh
 // jar per run, deleted afterwards. Sizes the site leaves out are looked up
 // the way the app looks them up (formatSizeLookup), except on YouTube. Each
-// fixture keeps only the fields Arroxy reads (no stream URLs, headers,
+// fixture keeps only the fields Creelbox reads (no stream URLs, headers,
 // fragments or cookies).
 
 import {mkdir, mkdtemp, rm} from 'node:fs/promises'
@@ -27,7 +27,7 @@ const wanted = process.argv.slice(2)
 const sources = wanted.length > 0 ? PROBE_SOURCES.filter(source => wanted.includes(source.id)) : PROBE_SOURCES
 if (sources.length === 0) throw new Error(`No source named ${wanted.join(', ')}. Known: ${PROBE_SOURCES.map(source => source.id).join(', ')}`)
 await mkdir(OUT_DIR, {recursive: true})
-const privateDir = await mkdtemp(path.join(tmpdir(), 'arroxy-probe-sources-'))
+const privateDir = await mkdtemp(path.join(tmpdir(), 'creelbox-probe-sources-'))
 const cookieJars = new Map<SignInScope, Promise<string>>()
 const sharedJar = (scope: SignInScope): Promise<string> => {
 	const jar = cookieJars.get(scope) ?? exportCookies(privateDir, scope)

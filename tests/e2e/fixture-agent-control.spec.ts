@@ -2,11 +2,11 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import {expect, test} from '@playwright/test'
-import {CONTROL_DISCOVERY_FILE_NAME, type ControlMethod, type ControlResult, controlDiscoverySchema, parseControlResult} from '../../packages/arroxy-control/src/index.js'
+import {CONTROL_DISCOVERY_FILE_NAME, type ControlMethod, type ControlResult, controlDiscoverySchema, parseControlResult} from '../../packages/creelbox-control/src/index.js'
 import {FIXTURE_VIDEO_IDS, runProcess, type ProcessResult} from './fixtureHarness.js'
 import {withFixtureProductApp} from './fixtureProductE2E.js'
 
-// Risk: an agent drives the real app from outside it. The arroxy-mcp command
+// Risk: an agent drives the real app from outside it. The creelbox-mcp command
 // line finds the running app through control.json, asks to be allowed (the
 // E2E run allows every client at once), collects its secret on the next call,
 // and from then on adds a link and pauses and resumes the download it became,
@@ -17,16 +17,16 @@ import {withFixtureProductApp} from './fixtureProductE2E.js'
 // the queue row's status in the window, and the file on disk.
 
 const VIDEO_ID = FIXTURE_VIDEO_IDS[0]
-const CLI = path.join(process.cwd(), 'packages', 'arroxy-mcp', 'src', 'cli.ts')
+const CLI = path.join(process.cwd(), 'packages', 'creelbox-mcp', 'src', 'cli.ts')
 
 function cliEnvironment(userDataDir: string, configDir: string): Record<string, string> {
 	const env: Record<string, string> = {}
-	for (const [key, value] of Object.entries(process.env)) if (value !== undefined && !key.startsWith('ARROXY_')) env[key] = value
-	return {...env, ARROXY_USER_DATA: userDataDir, ARROXY_MCP_CONFIG_DIR: configDir}
+	for (const [key, value] of Object.entries(process.env)) if (value !== undefined && !key.startsWith('CREELBOX_')) env[key] = value
+	return {...env, CREELBOX_USER_DATA: userDataDir, CREELBOX_MCP_CONFIG_DIR: configDir}
 }
 
-// The workspace's own CLI from its sources; bun resolves arroxy-control through the package's tsconfig.
-function arroxyMcp(env: Record<string, string>) {
+// The workspace's own CLI from its sources; bun resolves creelbox-control through the package's tsconfig.
+function creelboxMcp(env: Record<string, string>) {
 	return (...args: string[]): Promise<ProcessResult> => runProcess('bun', [CLI, ...args], {env, timeoutMs: 60_000})
 }
 
@@ -40,12 +40,12 @@ function answer<M extends ControlMethod>(method: M, result: ProcessResult): Cont
 
 test('an agent adds a link over the control socket, then pauses and resumes its download', async () => {
 	test.setTimeout(240_000)
-	const configDir = fs.mkdtempSync(path.join(os.tmpdir(), 'arroxy-fixture-agent-mcp-'))
+	const configDir = fs.mkdtempSync(path.join(os.tmpdir(), 'creelbox-fixture-agent-mcp-'))
 	// The socket's launch folder, removed below if a failed run left it.
 	let socketDir: string | null = null
 	try {
-		await withFixtureProductApp({behavior: {mediaSlowIds: [VIDEO_ID]}, userDataPrefix: 'arroxy-fixture-agent-user-', outputPrefix: 'arroxy-fixture-agent-out-'}, async ({app, page, fixtureServer, userDataDir, urls, queue, files}) => {
-			const cli = arroxyMcp(cliEnvironment(userDataDir, path.join(configDir, 'arroxy-mcp')))
+		await withFixtureProductApp({behavior: {mediaSlowIds: [VIDEO_ID]}, userDataPrefix: 'creelbox-fixture-agent-user-', outputPrefix: 'creelbox-fixture-agent-out-'}, async ({app, page, fixtureServer, userDataDir, urls, queue, files}) => {
+			const cli = creelboxMcp(cliEnvironment(userDataDir, path.join(configDir, 'creelbox-mcp')))
 
 			// The app writes control.json once its socket listens.
 			const discoveryFile = path.join(userDataDir, CONTROL_DISCOVERY_FILE_NAME)

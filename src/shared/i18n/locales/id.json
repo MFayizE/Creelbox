@@ -3,7 +3,7 @@
 		"button": "Tentang",
 		"githubLink": "GitHub",
 		"licenseLine": "GPLv3 · oleh Antonio Orionus",
-		"openTitle": "Tentang Arroxy",
+		"openTitle": "Tentang Creelbox",
 		"tagline": "Pengunduh yang cepat dan ramah untuk YouTube dan 2000+ situs lainnya.",
 		"thirdPartyNotices": "Lihat pemberitahuan pihak ketiga",
 		"websiteLink": "Situs web"
@@ -17,7 +17,7 @@
 	},
 	"app": {
 		"feedback": "Masukan",
-		"feedbackNudge": "Menikmati Arroxy? Saya ingin mendengar pendapat Anda! 💬",
+		"feedbackNudge": "Menikmati Creelbox? Saya ingin mendengar pendapat Anda! 💬",
 		"logs": "Log",
 		"saveDiagnostics": "Simpan file diagnostik",
 		"saveDiagnosticsDescription": "Menggabungkan log dan detail aplikasi ke dalam satu file di folder Unduhan, siap dilampirkan ke issue GitHub. Nama folder pengguna dihapus; tautan dan judul video tetap ada.",
@@ -37,21 +37,21 @@
 	},
 	"dialogs": {
 		"closeToTray": {
-			"detail": "Arroxy terus berjalan dan menyelesaikan pengunduhan aktif. Ubah ini nanti di Pengaturan lanjutan.",
+			"detail": "Creelbox terus berjalan dan menyelesaikan pengunduhan aktif. Ubah ini nanti di Pengaturan lanjutan.",
 			"hide": "Sembunyikan ke baki",
-			"message": "Sembunyikan Arroxy ke baki sistem saat menutup?",
+			"message": "Sembunyikan Creelbox ke baki sistem saat menutup?",
 			"quit": "Berhenti",
 			"remember": "Jangan bertanya lagi"
 		},
 		"quitWithActiveDownloads": {
-			"continueDetail": "Antrean Anda tetap tersimpan, dan unduhan dilanjutkan dari titik terakhir saat Anda membuka Arroxy lagi.",
+			"continueDetail": "Antrean Anda tetap tersimpan, dan unduhan dilanjutkan dari titik terakhir saat Anda membuka Creelbox lagi.",
 			"keep": "Terus Mengunduh",
 			"message_other": "Pengunduhan {{count}} sedang berlangsung",
 			"quit": "Berhenti"
 		},
 		"rendererCrashed": {
 			"detail": "Proses penyaji macet ({{reason}}). Muat ulang untuk mencoba lagi.",
-			"message": "Arroxy mengalami masalah",
+			"message": "Creelbox mengalami masalah",
 			"quit": "Berhenti",
 			"reload": "Muat ulang"
 		}
@@ -59,35 +59,35 @@
 	"donate": {
 		"copied": "Disalin!",
 		"copyAddress": "Salin alamat",
-		"description": "Arroxy gratis dan open source, tanpa iklan maupun paket berbayar. Donasi bersifat opsional dan tidak memberi pengaruh pada roadmap.",
+		"description": "Creelbox gratis dan open source, tanpa iklan maupun paket berbayar. Donasi bersifat opsional dan tidak memberi pengaruh pada roadmap.",
 		"footerLabel": "Donasi",
-		"footerTooltip": "Dukung Arroxy",
+		"footerTooltip": "Dukung Creelbox",
 		"qrAlt": "Kode QR alamat donasi {{coin}}",
-		"title": "Dukung Arroxy",
+		"title": "Dukung Creelbox",
 		"warning": "Pembayaran kripto tidak dapat dibatalkan. Kirim hanya melalui jaringan yang ditampilkan dan bandingkan seluruh alamat."
 	},
 	"errors": {
 		"noSubtitlesIn": "Video ini tidak memiliki subtitle dalam bahasa: {{languages}}.",
 		"ytdlp": {
 			"ageRestricted": "Video ini dikenai pembatasan usia dan tidak dapat diunduh tanpa akun yang masuk.",
-			"botBlock": "Perlindungan bot situs menghentikan unduhan ini. Tunggu beberapa saat lalu coba lagi, atau unduh lebih sedikit video sekaligus. Jika terus gagal, ini mungkin perubahan sementara di sisi situs — Arroxy memperbarui mesin pengunduhnya saat peluncuran, sehingga perbaikan diterapkan secara otomatis setelah dirilis.",
-			"chunkTransferFailure": "Server terus memotong unduhan di tengah-tengah streaming dan Arroxy menyerah setelah mencoba lagi. Ini biasanya mengenai format video terbesar (4K HDR / VP9 dengan kecepatan bit tinggi). Coba lagi, ganti jaringan/VPN, atau pilih format resolusi lebih rendah.",
-			"drmProtected": "Video ini dilindungi DRM. Arroxy tidak dapat menghapus DRM, sehingga file tidak dapat diunduh.",
+			"botBlock": "Perlindungan bot situs menghentikan unduhan ini. Tunggu beberapa saat lalu coba lagi, atau unduh lebih sedikit video sekaligus. Jika terus gagal, ini mungkin perubahan sementara di sisi situs — Creelbox memperbarui mesin pengunduhnya saat peluncuran, sehingga perbaikan diterapkan secara otomatis setelah dirilis.",
+			"chunkTransferFailure": "Server terus memotong unduhan di tengah-tengah streaming dan Creelbox menyerah setelah mencoba lagi. Ini biasanya mengenai format video terbesar (4K HDR / VP9 dengan kecepatan bit tinggi). Coba lagi, ganti jaringan/VPN, atau pilih format resolusi lebih rendah.",
+			"drmProtected": "Video ini dilindungi DRM. Creelbox tidak dapat menghapus DRM, sehingga file tidak dapat diunduh.",
 			"formatUnavailable": "Video ini tidak lagi menawarkan format yang Anda pilih. Tempel tautan itu lagi, lalu pilih dari format yang tersedia sekarang.",
 			"geoBlocked": "Video ini tidak tersedia di wilayah Anda.",
 			"ipBlock": "Situs memblokir permintaan dari koneksi ini. Coba lagi nanti.",
 			"loginRequired": "Video ini memerlukan akun yang sudah masuk.",
-			"missingDependency": "Arroxy tidak dapat menemukan FFmpeg atau FFprobe. Jalankan penyiapan lagi atau tentukan lokasi FFmpeg, lalu coba unduh lagi.",
+			"missingDependency": "Creelbox tidak dapat menemukan FFmpeg atau FFprobe. Jalankan penyiapan lagi atau tentukan lokasi FFmpeg, lalu coba unduh lagi.",
 			"network": "Kesalahan jaringan. Periksa koneksi Anda dan coba lagi.",
 			"noSubtitles": "Video ini tidak memiliki subtitle dalam bahasa yang diminta.",
 			"outOfDiskSpace": "Ruang disk tidak cukup. Kosongkan ruang dan coba lagi.",
-			"outputNotWritable": "Arroxy tidak dapat menulis ke folder unduhan. Folder itu mungkin hanya-baca, berada di drive yang terkunci, atau diblokir oleh pengaturan privasi sistem Anda. Pilih folder lain atau izinkan akses, lalu coba lagi.",
-			"parse": "Tidak dapat menguraikan respons dari situs. Situs mungkin telah mengubah cara menyajikan video. Arroxy memperbarui mesin pengunduhnya saat peluncuran — coba lagi dalam beberapa menit setelah perbaikan dirilis.",
+			"outputNotWritable": "Creelbox tidak dapat menulis ke folder unduhan. Folder itu mungkin hanya-baca, berada di drive yang terkunci, atau diblokir oleh pengaturan privasi sistem Anda. Pilih folder lain atau izinkan akses, lalu coba lagi.",
+			"parse": "Tidak dapat menguraikan respons dari situs. Situs mungkin telah mengubah cara menyajikan video. Creelbox memperbarui mesin pengunduhnya saat peluncuran — coba lagi dalam beberapa menit setelah perbaikan dirilis.",
 			"postprocessFailure": "Unduhan selesai, tetapi pasca pemrosesan (penggabungan/mux/konversi) gagal. Seringkali ini merupakan masalah ffmpeg yang bersifat sementara — coba lagi, dan jika masalah terus berlanjut, coba kombinasi format lain.",
 			"rateLimit": "Situs ini membatasi permintaan dari koneksi ini.",
 			"unavailable": "Video ini tidak tersedia — mungkin bersifat pribadi, dihapus, atau dikunci wilayahnya.",
 			"unknown": "Pengunduhan gagal. Lihat keluaran mentahnya di bawah.",
-			"unsupportedUrl": "Arroxy tidak mendukung URL ini. Coba tautan dari situs lain."
+			"unsupportedUrl": "Creelbox tidak mendukung URL ini. Coba tautan dari situs lain."
 		}
 	},
 	"explore": {
@@ -131,9 +131,9 @@
 		"notice": {
 			"body": "Temukan video di YouTube atau situs lain dan unduh langsung dari sini — tanpa menyalin tautan. Masuk ke suatu situs di sini untuk mengunduh video yang memerlukan akun.",
 			"continue": "Lanjutkan",
-			"riskBody": "Situs seperti YouTube dapat menandai — dan terkadang memblokir — akun yang dipakai dengan alat pengunduh seperti Arroxy. Gunakan akun yang rela Anda kehilangan, bukan akun utama.",
+			"riskBody": "Situs seperti YouTube dapat menandai — dan terkadang memblokir — akun yang dipakai dengan alat pengunduh seperti Creelbox. Gunakan akun yang rela Anda kehilangan, bukan akun utama.",
 			"riskTitle": "Masuk dengan akun sekunder",
-			"title": "Jelajahi web langsung di dalam Arroxy"
+			"title": "Jelajahi web langsung di dalam Creelbox"
 		},
 		"nudge": {
 			"browser": "Unduhan memakai cookie peramban Anda, bukan login Jelajahi.",
@@ -143,7 +143,7 @@
 			"useExplore": "Pakai login Jelajahi"
 		},
 		"settings": {
-			"description": "Jelajahi YouTube atau situs lain di dalam Arroxy, dan masuk untuk video yang memerlukan akun.",
+			"description": "Jelajahi YouTube atau situs lain di dalam Creelbox, dan masuk untuk video yang memerlukan akun.",
 			"idleUnload": "Kosongkan memori saat ditinggal",
 			"idleUnloadDescription": "Setelah 5 menit di tab lain, menutup halaman beranda atau penelusuran YouTube. Saat kembali, halaman dimuat ulang, yang memakan waktu beberapa detik.",
 			"searchEngine": "Mesin pencari",
@@ -225,7 +225,7 @@
 			"too-long": "Templat terlalu panjang.",
 			"unknown-token": "Token tidak dikenal {{token}}."
 		},
-		"idEndingWarning": "Akhiri nama dengan [{id}] agar Arroxy dapat mendeteksi item daftar putar yang sudah diunduh dan membuat daftar putar .m3u.",
+		"idEndingWarning": "Akhiri nama dengan [{id}] agar Creelbox dapat mendeteksi item daftar putar yang sudah diunduh dan membuat daftar putar .m3u.",
 		"label": "Templat nama berkas",
 		"m3uDisabledIdEnding": "Tidak tersedia karena templat nama file Anda tidak diakhiri dengan [{id}] atau mengurutkan unduhan ke dalam folder.",
 		"previewPlaylist": "Dalam playlist",
@@ -256,12 +256,12 @@
 		"folderSelectFailed": "Tidak dapat membuka pemilih folder.",
 		"hotkey": {
 			"alreadyQueued": "Sudah ada di antrean — tidak ada salinan ditambahkan",
-			"cookiesSetup": "Selesaikan penyiapan cookie di Arroxy, lalu coba lagi",
+			"cookiesSetup": "Selesaikan penyiapan cookie di Creelbox, lalu coba lagi",
 			"invalidClipboard": "Tidak ada tautan di papan klip — salin satu dulu",
-			"multipleUrls": "Beberapa tautan disalin — gunakan “URL massal” di Arroxy",
-			"needsReview": "Tautan itu perlu pilihan Anda — lihat Unduhan di Arroxy",
+			"multipleUrls": "Beberapa tautan disalin — gunakan “URL massal” di Creelbox",
+			"needsReview": "Tautan itu perlu pilihan Anda — lihat Unduhan di Creelbox",
 			"queued": "Unduhan ditambahkan dari papan klip",
-			"submissionFailed": "Tautan itu tidak bisa ditambahkan — coba lagi di Arroxy"
+			"submissionFailed": "Tautan itu tidak bisa ditambahkan — coba lagi di Creelbox"
 		},
 		"playlistFolderRejected": "Folder itu tidak dapat digunakan untuk playlist ini.",
 		"queue": {
@@ -418,7 +418,7 @@
 			"statusRunning": "Mengunduh",
 			"subtitleLanguagesMissing": "Tidak ada subtitle dalam bahasa: {{languages}}",
 			"waitingForSite": "Menunggu {{site}} hingga {{time}}",
-			"waitingHint": "{{site}} membatasi permintaan dari koneksi ini. Arroxy mengambil detail tautan ini setelah {{time}}, agar batasnya bisa hilang."
+			"waitingHint": "{{site}} membatasi permintaan dari koneksi ini. Creelbox mengambil detail tautan ini setelah {{time}}, agar batasnya bisa hilang."
 		},
 		"listOffer": {
 			"dismiss": "Tutup",
@@ -477,7 +477,7 @@
 		"continue": "Melanjutkan",
 		"description": "Anda menjalankan pembaruan baru. Berikut adalah hal-hal penting.",
 		"fullNotes": "Catatan rilis lengkap ↗",
-		"title": "Apa yang baru di Arroxy {{version}}"
+		"title": "Apa yang baru di Creelbox {{version}}"
 	},
 	"repair": {
 		"actions": {
@@ -496,12 +496,12 @@
 				"title": "Sebuah alat tidak berfungsi dengan benar"
 			},
 			"blockedOrQuarantined": {
-				"body": "Izinkan Arroxy di antivirus atau SmartScreen Anda, lalu coba lagi.",
+				"body": "Izinkan Creelbox di antivirus atau SmartScreen Anda, lalu coba lagi.",
 				"title": "Antivirus Anda memblokir sebuah alat"
 			},
 			"downloadFailed": {
 				"body": "Periksa koneksi internet Anda, lalu coba lagi.",
-				"title": "Tidak dapat mengunduh yang dibutuhkan Arroxy"
+				"title": "Tidak dapat mengunduh yang dibutuhkan Creelbox"
 			},
 			"extractFailed": {
 				"body": "Coba lagi untuk mengunduhnya ulang.",
@@ -517,7 +517,7 @@
 			},
 			"permissionDenied": {
 				"body": "Coba lagi. Jika terus gagal, pilih salinan yang Anda percaya di bawah.",
-				"title": "Sistem Anda tidak mengizinkan Arroxy menjalankan sebuah alat"
+				"title": "Sistem Anda tidak mengizinkan Creelbox menjalankan sebuah alat"
 			},
 			"spawnFailed": {
 				"body": "Coba lagi. Jika terus gagal, pilih salinan yang berfungsi di bawah.",
@@ -546,12 +546,12 @@
 			"winget": "Menginstal dengan WinGet… Ini bisa memakan waktu beberapa menit."
 		},
 		"manual": {
-			"intro": "Arahkan Arroxy ke salinan yang sudah Anda miliki, atau instal dengan cara lain.",
+			"intro": "Arahkan Creelbox ke salinan yang sudah Anda miliki, atau instal dengan cara lain.",
 			"linuxHint": "Anda juga bisa menginstal yt-dlp dan ffmpeg lewat pengelola paket, lalu klik Coba lagi.",
 			"toggle": "Atur secara manual"
 		},
 		"stopped": {
-			"body": "Coba lagi, atau arahkan Arroxy ke alat yang sudah Anda miliki di bawah.",
+			"body": "Coba lagi, atau arahkan Creelbox ke alat yang sudah Anda miliki di bawah.",
 			"title": "Penyiapan dihentikan"
 		},
 		"title": "Penyiapan membutuhkan bantuan Anda"
@@ -660,12 +660,12 @@
 	"share": {
 		"copied": "Disalin!",
 		"copyLink": "Salin tautan",
-		"defaultMessage": "Arroxy — pengunduh video sumber terbuka gratis untuk Windows, macOS & Linux. Bekerja dengan situs YouTube, Vimeo, Twitch, dan 2000+.\n4K · HDR · MP3 · Shorts · Terjemahan · SponsorBlock",
-		"description": "Arroxy gratis dan bersumber terbuka. Berbagi membantu lebih banyak orang menemukannya.",
+		"defaultMessage": "Creelbox — pengunduh video sumber terbuka gratis untuk Windows, macOS & Linux. Bekerja dengan situs YouTube, Vimeo, Twitch, dan 2000+.\n4K · HDR · MP3 · Shorts · Terjemahan · SponsorBlock",
+		"description": "Creelbox gratis dan bersumber terbuka. Berbagi membantu lebih banyak orang menemukannya.",
 		"footerLabel": "Membagikan",
-		"footerTooltip": "Bagikan Arroxy",
-		"shareAction": "Bagikan Arroxy",
-		"title": "Bagikan Arroxy"
+		"footerTooltip": "Bagikan Creelbox",
+		"shareAction": "Bagikan Creelbox",
+		"title": "Bagikan Creelbox"
 	},
 	"splash": {
 		"cancel": "Ada masalah? Atur secara manual",
@@ -682,7 +682,7 @@
 				"unpackingEngine": "Mengekstrak mesin pengunduh"
 			},
 			"title": {
-				"both": "Memperbarui alat Arroxy",
+				"both": "Memperbarui alat Creelbox",
 				"engine": "Memperbarui mesin pengunduh",
 				"firstRun": "Penyiapan pertama kali",
 				"media": "Memperbarui alat media"
@@ -711,7 +711,7 @@
 		"mintingToken": "Menyiapkan unduhan YouTube…",
 		"movingFiles": "Memindahkan file…",
 		"noSubtitles": "Tidak ada subtitle dalam bahasa: {{languages}}",
-		"outputNotWritable": "Tidak dapat menyimpan ke {{dir}} — Arroxy tidak diizinkan menulis di sana",
+		"outputNotWritable": "Tidak dapat menyimpan ke {{dir}} — Creelbox tidak diizinkan menulis di sana",
 		"preparingBinaries": "Mempersiapkan biner…",
 		"qualityLimited": "Disimpan pada {{height}}p — YouTube menahan kualitas yang lebih tinggi untuk unduhan ini. Mencoba lagi nanti mungkin membantu.",
 		"qualityLimitedSubtitlesFailed": "Disimpan pada {{height}}p — YouTube menahan kualitas yang lebih tinggi untuk unduhan ini, dan beberapa subtitle tidak dapat diunduh. Mencoba lagi nanti mungkin membantu.",
@@ -743,12 +743,12 @@
 	"tray": {
 		"menu": {
 			"downloadFromClipboard": "Unduh dari papan klip",
-			"open": "Buka Arroxy",
-			"quit": "Keluar dari Arroxy",
+			"open": "Buka Creelbox",
+			"quit": "Keluar dari Creelbox",
 			"statusActive_other": "Pengunduhan {{count}} · {{percent}}%",
 			"statusIdle": "Menganggur"
 		},
-		"tooltip": "Arroxy"
+		"tooltip": "Creelbox"
 	},
 	"update": {
 		"copied": "Perintah disalin ke clipboard",
@@ -760,11 +760,11 @@
 		"install": "Instal & Mulai Ulang",
 		"installFailed": "Pembaruan gagal",
 		"message": {
-			"generic": "Arroxy {{version}} tersedia — Anda memiliki {{currentVersion}}.",
-			"homebrew": "Arroxy {{version}} tersedia — perbarui dengan Homebrew.",
-			"macosDirect": "Arroxy {{version}} tersedia — unduh DMG baru.",
-			"macosDirectHomebrew": "Arroxy {{version}} tersedia — unduh DMG atau beralih ke Homebrew.",
-			"portable": "Arroxy {{version}} tersedia — unduh build baru."
+			"generic": "Creelbox {{version}} tersedia — Anda memiliki {{currentVersion}}.",
+			"homebrew": "Creelbox {{version}} tersedia — perbarui dengan Homebrew.",
+			"macosDirect": "Creelbox {{version}} tersedia — unduh DMG baru.",
+			"macosDirectHomebrew": "Creelbox {{version}} tersedia — unduh DMG atau beralih ke Homebrew.",
+			"portable": "Creelbox {{version}} tersedia — unduh build baru."
 		},
 		"retry": "Mencoba kembali",
 		"runAndRestart": "Jalankan & Mulai Ulang",
@@ -785,7 +785,7 @@
 	"wizard": {
 		"bulk": {
 			"acceptedCount": "Siap",
-			"description": "Tempelkan URL video, daftar putar, saluran, penelusuran, atau audio. Arroxy akan membersihkan duplikat sebelum mengantri.",
+			"description": "Tempelkan URL video, daftar putar, saluran, penelusuran, atau audio. Creelbox akan membersihkan duplikat sebelum mengantri.",
 			"emptyPreview": "Tempelkan satu atau lebih URL untuk melihat pratinjau kumpulan.",
 			"ignoredCount": "Diabaikan",
 			"needsAtLeastOne": "Tambahkan setidaknya satu URL yang didukung untuk melanjutkan.",
@@ -884,14 +884,14 @@
 					"heading": "Cookie Chrome diblokir oleh enkripsi Windows"
 				},
 				"explanationBrowser": "Cookie dibaca langsung dari browser. Jika browser sedang berjalan, database cookie-nya mungkin terkunci (keluarga Chromium). Browser juga harus masuk ke YouTube. Coba tutup browser, beralih ke browser lain, beralih ke mode File, atau matikan cookie.",
-				"explanationFile": "File cookie Anda mungkin kosong, kedaluwarsa, atau dalam format yang salah (Arroxy memerlukan file Netscape cookies.txt). Coba ekspor ulang cookie, pilih file lain, alihkan ke mode Browser, atau matikan cookie.",
+				"explanationFile": "File cookie Anda mungkin kosong, kedaluwarsa, atau dalam format yang salah (Creelbox memerlukan file Netscape cookies.txt). Coba ekspor ulang cookie, pilih file lain, alihkan ke mode Browser, atau matikan cookie.",
 				"exploreOffer": {
-					"body": "Masuk di Jelajahi dan Arroxy akan mencobanya lagi.",
+					"body": "Masuk di Jelajahi dan Creelbox akan mencobanya lagi.",
 					"cta": "Masuk di Jelajahi",
 					"heading": "Video ini mungkin memerlukan akun YouTube"
 				},
 				"exploreRefused": {
-					"body": "Arroxy sudah mencobanya dalam keadaan masuk lewat Jelajahi, jadi masuk lagi tidak akan membantu. Situs mungkin sedang bermasalah, atau akun ini tidak bisa membukanya. Coba lagi nanti.",
+					"body": "Creelbox sudah mencobanya dalam keadaan masuk lewat Jelajahi, jadi masuk lagi tidak akan membantu. Situs mungkin sedang bermasalah, atau akun ini tidak bisa membukanya. Coba lagi nanti.",
 					"heading": "Situs menolaknya meski Anda sudah masuk di Jelajahi"
 				},
 				"exploreReuse": {
@@ -900,22 +900,22 @@
 					"heading": "Video ini mungkin memerlukan akun YouTube"
 				},
 				"exploreSignIn": {
-					"body": "Jika video ini memerlukan akun YouTube, masuk di Jelajahi lalu coba lagi. Arroxy hanya memakai login itu saat unduhan membutuhkannya.",
+					"body": "Jika video ini memerlukan akun YouTube, masuk di Jelajahi lalu coba lagi. Creelbox hanya memakai login itu saat unduhan membutuhkannya.",
 					"cta": "Masuk di Jelajahi",
 					"heading": "Video ini mungkin memerlukan akun YouTube"
 				},
 				"exploreSignedIn": {
-					"body": "Jika video ini memerlukan akun, Arroxy otomatis memakai login Jelajahi Anda. Video mungkin juga tidak tersedia karena alasan lain.",
+					"body": "Jika video ini memerlukan akun, Creelbox otomatis memakai login Jelajahi Anda. Video mungkin juga tidak tersedia karena alasan lain.",
 					"heading": "Sudah masuk ke Jelajahi"
 				},
 				"exploreSite": {
 					"heading": "Tautan ini mungkin memerlukan akun {{host}}",
 					"offerBody": "Masuk ke {{host}} dengan Jelajahi lalu coba lagi.",
-					"signInBody": "Masuk ke {{host}} di Jelajahi lalu coba lagi. Arroxy hanya memakai login itu saat unduhan membutuhkannya."
+					"signInBody": "Masuk ke {{host}} di Jelajahi lalu coba lagi. Creelbox hanya memakai login itu saat unduhan membutuhkannya."
 				},
 				"heading": "Cookie mungkin menjadi penyebabnya",
 				"needsCookies": {
-					"body": "Arroxy tidak dapat mengakses video ini tanpa autentikasi. Konfigurasikan cookie dalam pengaturan lanjutan — arahkan cookie ke browser yang sudah Anda masuki, atau impor file cookies.txt.",
+					"body": "Creelbox tidak dapat mengakses video ini tanpa autentikasi. Konfigurasikan cookie dalam pengaturan lanjutan — arahkan cookie ke browser yang sudah Anda masuki, atau impor file cookies.txt.",
 					"heading": "Situs ini memerlukan proses masuk"
 				},
 				"openSettingsCta": "Buka pengaturan cookie",
@@ -995,7 +995,7 @@
 				"sessionNote": "{{site}} dapat mempertahankan batas ini hingga satu jam.",
 				"tryNowCta": "Coba sekarang",
 				"waitOver": "Waktu tunggu sudah habis, Anda bisa mencoba lagi.",
-				"waitUntil": "Arroxy menunggu sampai {{time}} sebelum menghubungi {{site}} lagi, agar batasnya sempat pulih."
+				"waitUntil": "Creelbox menunggu sampai {{time}} sebelum menghubungi {{site}} lagi, agar batasnya sempat pulih."
 			},
 			"resolutionUnknown": "Resolusi tidak diketahui",
 			"savesAs": {
@@ -1499,12 +1499,12 @@
 				"unit": "unduhan"
 			},
 			"concurrentProbes": {
-				"description": "Berapa banyak tautan yang detailnya diambil Arroxy secara bersamaan, sebelum diunduh. Lebih sedikit lebih ramah bagi situs yang memblokir koneksi yang sibuk. Tautan yang Anda buka di Unduhan Interaktif selalu didahulukan.",
+				"description": "Berapa banyak tautan yang detailnya diambil Creelbox secara bersamaan, sebelum diunduh. Lebih sedikit lebih ramah bagi situs yang memblokir koneksi yang sibuk. Tautan yang Anda buka di Unduhan Interaktif selalu didahulukan.",
 				"label": "Tautan yang diperiksa bersamaan",
 				"unit": "tautan"
 			},
 			"cookies": {
-				"banWarning": "Situs seperti YouTube mungkin menandai — dan terkadang melarang — akun yang cookie-nya digunakan oleh alat pengunduh seperti Arroxy. Gunakan akun sekali pakai jika memungkinkan.",
+				"banWarning": "Situs seperti YouTube mungkin menandai — dan terkadang melarang — akun yang cookie-nya digunakan oleh alat pengunduh seperti Creelbox. Gunakan akun sekali pakai jika memungkinkan.",
 				"browserHelp": "Membaca cookie langsung dari browser. Browser harus ditutup untuk browser keluarga Chromium.",
 				"browserLabel": "Peramban",
 				"browserPlaceholder": "Pilih peramban…",
@@ -1553,7 +1553,7 @@
 					"video": "Video",
 					"videoPlaylist": "Daftar putar video"
 				},
-				"heading": "Apa yang bisa ditarik Arroxy",
+				"heading": "Apa yang bisa ditarik Creelbox",
 				"youtube": {
 					"channel": "Saluran",
 					"heading": "YouTube",
@@ -1572,11 +1572,11 @@
 				"globalLabel": "Pintasan global",
 				"recording": "Tekan tombol…",
 				"reset": "Atur ulang ke default",
-				"sectionDescription": "Unduh tautan apa pun yang Anda salin, dari aplikasi mana pun, tanpa membuka Arroxy.",
+				"sectionDescription": "Unduh tautan apa pun yang Anda salin, dari aplikasi mana pun, tanpa membuka Creelbox.",
 				"sectionTitle": "Pintasan global",
 				"test": "Uji",
 				"toggle": "Aktifkan pintasan global",
-				"toggleDescriptionDetail": "Salin tautan video di aplikasi mana pun lalu tekan pintasan: Arroxy memasukkannya ke antrean dengan profil aktif Anda, tanpa berpindah jendela. Tautan ke video dalam daftar putar mengunduh videonya."
+				"toggleDescriptionDetail": "Salin tautan video di aplikasi mana pun lalu tekan pintasan: Creelbox memasukkannya ke antrean dengan profil aktif Anda, tanpa berpindah jendela. Tautan ke video dalam daftar putar mengunduh videonya."
 			},
 			"interactiveDownload": "Unduhan Interaktif",
 			"interactiveDownloadAsks": "Unduhan Interaktif…",
@@ -1591,7 +1591,7 @@
 			},
 			"mascotBusy": "Mengunduh di latar belakang… Saya bisa melakukan banyak tugas 😎",
 			"mascotCollection": "Unduh Cepat mengantrekan item yang dimuat dengan {{profileName}}. Unduhan Interaktif memungkinkan Anda memeriksa atau memilih item terlebih dahulu.",
-			"mascotIdle": "Letakkan tautan dan biarkan Arroxy menariknya ✨",
+			"mascotIdle": "Letakkan tautan dan biarkan Creelbox menariknya ✨",
 			"mascotSingle": "Unduh Cepat memulai satu unduhan dengan {{profileName}}. Gunakan Unduhan Interaktif untuk perubahan sekali pakai.",
 			"mascotVideoInList": "Tautan ini menyebut sebuah video dan daftar tempatnya berada: unduh videonya saja, atau daftarnya.",
 			"nativeAudioPreference": {
@@ -1601,7 +1601,7 @@
 				"surround": "Lebih suka surround / Dolby"
 			},
 			"networkPacing": {
-				"description": "Tambahkan sedikit waktu tunggu setiap kali mengunduh sehingga Arroxy tidak masuk ke situs terlalu agresif. Nilai dalam detik.",
+				"description": "Tambahkan sedikit waktu tunggu setiap kali mengunduh sehingga Creelbox tidak masuk ke situs terlalu agresif. Nilai dalam detik.",
 				"fields": {
 					"maxSleepInterval": "Jeda sebelum media dimulai: maks",
 					"sleepInterval": "Jeda sebelum media dimulai: min",
@@ -1609,7 +1609,7 @@
 					"sleepSubtitles": "Tunggu sebelum file subtitle"
 				},
 				"heading": "Unduhan yang lembut",
-				"presetLabel": "Seberapa hati-hati Arroxy?",
+				"presetLabel": "Seberapa hati-hati Creelbox?",
 				"presets": {
 					"balanced": "Seimbang",
 					"careful": "Hati-hati",
@@ -1622,15 +1622,15 @@
 					"balanced": "Bawaan. Menambahkan jeda singkat antar permintaan dan sebelum media dimulai.",
 					"careful": "Menambahkan jeda lebih lama untuk daftar putar besar atau jaringan yang sering mencapai batas.",
 					"custom": "Sesuaikan sendiri kontrol per-unduhan tingkat lanjut.",
-					"off": "Hanya menggunakan jeda dasar kecil yang disimpan Arroxy untuk media dan subtitle."
+					"off": "Hanya menggunakan jeda dasar kecil yang disimpan Creelbox untuk media dan subtitle."
 				},
 				"units": {
 					"seconds": "detik"
 				}
 			},
 			"openedLink": {
-				"added": "Tautan dibuka di Arroxy",
-				"replaced": "Diganti dengan tautan yang dibuka di Arroxy"
+				"added": "Tautan dibuka di Creelbox",
+				"replaced": "Diganti dengan tautan yang dibuka di Creelbox"
 			},
 			"pasteLink": "Tempel tautan",
 			"placeholder": "https://...",
@@ -1642,7 +1642,7 @@
 				"customDialogSave": "Simpan batas",
 				"customDialogTitle": "Batas pemindaian daftar putar khusus",
 				"customValue": "Kustom: item {{count}}",
-				"description": "Entri maksimum Arroxy dimuat saat daftar putar, saluran, atau hasil pencarian dibuka.",
+				"description": "Entri maksimum Creelbox dimuat saat daftar putar, saluran, atau hasil pencarian dibuka.",
 				"invalid": "Gunakan bilangan bulat dari 1 hingga 5000",
 				"label": "Item daftar putar untuk dipindai",
 				"option": "item {{count}}"
@@ -1654,7 +1654,7 @@
 				"applyReload": "Terapkan dan muat ulang",
 				"cancel": "Membatalkan",
 				"change": "Ubah",
-				"dialogDescription": "Pilih apa yang dimuat Arroxy untuk daftar putar ini.",
+				"dialogDescription": "Pilih apa yang dimuat Creelbox untuk daftar putar ini.",
 				"dialogTitle": "Cakupan daftar putar",
 				"emptyTitle": "Tidak ada video dalam cakupan itu",
 				"first": "Pertama",
@@ -1740,7 +1740,7 @@
 			"quickSingleOnly": "Tempelkan video, daftar putar, saluran, atau URL pencarian untuk memulai.",
 			"reports": {
 				"toggle": "Kirim sinyal anonim dan laporan penyiapan",
-				"toggleDescription": "Tanpa pelacakan. Sekali sehari, sinyal anonim mengirim versi aplikasi, saluran instalasi, OS, bahasa, negara, dan kira-kira sudah berapa lama Arroxy terpasang agar kami bisa menghitung pengguna aktif dan baru. Saat Arroxy menyiapkan atau memperbarui mesin pengunduh atau alat media, Arroxy juga melaporkan apakah berhasil dan kira-kira berapa lama. Tanpa ID, URL, judul video, atau nama file."
+				"toggleDescription": "Tanpa pelacakan. Sekali sehari, sinyal anonim mengirim versi aplikasi, saluran instalasi, OS, bahasa, negara, dan kira-kira sudah berapa lama Creelbox terpasang agar kami bisa menghitung pengguna aktif dan baru. Saat Creelbox menyiapkan atau memperbarui mesin pengunduh atau alat media, Creelbox juga melaporkan apakah berhasil dan kira-kira berapa lama. Tanpa ID, URL, judul video, atau nama file."
 			},
 			"settings": {
 				"behaviorDescription": "Perilaku global yang juga memengaruhi unduhan yang digerakkan oleh profil.",
@@ -1758,9 +1758,9 @@
 				},
 				"modeDescription": "Kedua gaya tersedia dalam mode terang dan gelap.",
 				"modeLabel": "Gaya",
-				"panelDescription": "Tampilan Arroxy. Beralih antara terang dan gelap di footer.",
+				"panelDescription": "Tampilan Creelbox. Beralih antara terang dan gelap di footer.",
 				"panelTitle": "Tampilan",
-				"unavailableNotice": "{{style}} butuh akselerasi grafis, yang saat ini tidak tersedia, jadi Arroxy menampilkan {{fallback}}."
+				"unavailableNotice": "{{style}} butuh akselerasi grafis, yang saat ini tidak tersedia, jadi Creelbox menampilkan {{fallback}}."
 			},
 			"tabs": {
 				"profiles": "Profil",

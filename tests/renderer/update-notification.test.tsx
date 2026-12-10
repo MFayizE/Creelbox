@@ -144,7 +144,7 @@ describe('UpdateBanner integration in App', () => {
 			capturedListener!({version: '3.1.0', currentVersion: '2.5.1', installChannel: 'direct', homebrewAvailable: false})
 		})
 
-		expect(screen.getByTestId('update-banner-message')).toHaveTextContent('Arroxy 3.1.0 is available — you have 2.5.1.')
+		expect(screen.getByTestId('update-banner-message')).toHaveTextContent('Creelbox 3.1.0 is available — you have 2.5.1.')
 	})
 
 	it('dismiss button hides the banner', async () => {
@@ -213,7 +213,7 @@ describe('UpdateBanner integration in App', () => {
 			fireEvent.click(screen.getByRole('button', {name: 'Download DMG ↗'}))
 		})
 
-		expect(openExternal).toHaveBeenCalledWith('https://arroxy.com/')
+		expect(openExternal).toHaveBeenCalledWith('https://creelbox.com/')
 	})
 
 	it('Download DMG ↗ dismisses the banner after clicking', async () => {
@@ -255,7 +255,7 @@ describe('UpdateBanner integration in App', () => {
 			capturedListener!({version: '2.0.0', currentVersion: '1.0.0', installChannel: 'direct', homebrewAvailable: false})
 		})
 
-		expect(screen.getByTestId('update-banner-message')).toHaveTextContent('Arroxy 2.0.0 is available — download the new DMG.')
+		expect(screen.getByTestId('update-banner-message')).toHaveTextContent('Creelbox 2.0.0 is available — download the new DMG.')
 		expect(screen.getByRole('button', {name: 'Download DMG ↗'})).toBeInTheDocument()
 		expect(screen.queryByRole('button', {name: /Install/i})).not.toBeInTheDocument()
 	})

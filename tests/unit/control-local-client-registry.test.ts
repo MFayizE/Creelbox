@@ -31,7 +31,7 @@ function claimed(claim: ApprovalClaim): LocalClient {
 	return claim.client
 }
 
-function allowed(registry: LocalClientRegistry, label = 'arroxy-mcp', pathsRead = false): LocalClient {
+function allowed(registry: LocalClientRegistry, label = 'creelbox-mcp', pathsRead = false): LocalClient {
 	const approvalId = registry.request(label)
 	expect(registry.allow(approvalId, {pathsRead})).toEqual({ok: true})
 	const client = claimed(registry.claim(approvalId))
@@ -45,8 +45,8 @@ describe('LocalClientRegistry approvals', () => {
 	it('keeps a request pending until the user chooses, and says when it expires', async () => {
 		vi.useFakeTimers({now: 5000})
 		const {registry, changes} = await load()
-		const approvalId = registry.request('arroxy-mcp')
-		expect(registry.snapshot()).toEqual({clients: [], pending: [{approvalId, label: 'arroxy-mcp', requestedAt: 5000, expiresAt: 5000 + PENDING_APPROVAL_TTL_MS}]})
+		const approvalId = registry.request('creelbox-mcp')
+		expect(registry.snapshot()).toEqual({clients: [], pending: [{approvalId, label: 'creelbox-mcp', requestedAt: 5000, expiresAt: 5000 + PENDING_APPROVAL_TTL_MS}]})
 		expect(registry.claim(approvalId)).toEqual({status: 'pending'})
 		expect(changes).toHaveBeenCalledTimes(1)
 	})
@@ -54,22 +54,22 @@ describe('LocalClientRegistry approvals', () => {
 	it('issues a client once its answer was delivered, and keeps it in the store', async () => {
 		vi.useFakeTimers({now: 1000})
 		const {registry, store, changes} = await load()
-		const approvalId = registry.request('arroxy-mcp')
+		const approvalId = registry.request('creelbox-mcp')
 		expect(registry.allow(approvalId, {pathsRead: false})).toEqual({ok: true})
 		expect(registry.snapshot().pending).toEqual([])
 		const client = claimed(registry.claim(approvalId))
-		expect(client).toEqual({clientId: expect.any(String), label: 'arroxy-mcp', secret: expect.stringMatching(/^[A-Za-z0-9_-]{43}$/), rules: ['trusted']})
+		expect(client).toEqual({clientId: expect.any(String), label: 'creelbox-mcp', secret: expect.stringMatching(/^[A-Za-z0-9_-]{43}$/), rules: ['trusted']})
 		// Known while its secret is being written, so a quick reconnect works.
 		expect(registry.client(client.clientId)).toEqual(client)
 		expect(store.records).toEqual([])
 		vi.setSystemTime(3000)
 		registry.confirm(approvalId)
 		expect(registry.client(client.clientId)).toEqual(client)
-		expect(registry.label(client.clientId)).toBe('arroxy-mcp')
+		expect(registry.label(client.clientId)).toBe('creelbox-mcp')
 		expect(registry.claim(approvalId)).toEqual({status: 'refused'})
-		expect(registry.snapshot()).toEqual({clients: [{clientId: client.clientId, label: 'arroxy-mcp', pathsRead: false, firstSeenAt: 3000, lastSeenAt: 3000, connected: false}], pending: []})
+		expect(registry.snapshot()).toEqual({clients: [{clientId: client.clientId, label: 'creelbox-mcp', pathsRead: false, firstSeenAt: 3000, lastSeenAt: 3000, connected: false}], pending: []})
 		await registry.saved()
-		expect(store.records).toEqual([{clientId: client.clientId, label: 'arroxy-mcp', pathsRead: false, firstSeenAt: 3000, lastSeenAt: 3000, secret: client.secret}])
+		expect(store.records).toEqual([{clientId: client.clientId, label: 'creelbox-mcp', pathsRead: false, firstSeenAt: 3000, lastSeenAt: 3000, secret: client.secret}])
 		// request, allow, confirm.
 		expect(changes).toHaveBeenCalledTimes(3)
 	})
@@ -83,7 +83,7 @@ describe('LocalClientRegistry approvals', () => {
 
 	it('holds a claimed approval for one connection, and frees it when the answer is lost', async () => {
 		const {registry} = await load()
-		const approvalId = registry.request('arroxy-mcp')
+		const approvalId = registry.request('creelbox-mcp')
 		registry.allow(approvalId, {pathsRead: false})
 		const first = claimed(registry.claim(approvalId))
 		expect(registry.claim(approvalId)).toEqual({status: 'pending'})
@@ -94,7 +94,7 @@ describe('LocalClientRegistry approvals', () => {
 
 	it('confirms a claimed approval once its secret is proven, so a later release changes nothing', async () => {
 		const {registry, store} = await load()
-		const approvalId = registry.request('arroxy-mcp')
+		const approvalId = registry.request('creelbox-mcp')
 		registry.allow(approvalId, {pathsRead: false})
 		const client = claimed(registry.claim(approvalId))
 		registry.proven(client.clientId)
@@ -115,7 +115,7 @@ describe('LocalClientRegistry approvals', () => {
 	it('refuses to allow while secrets cannot be stored, keeping the request pending', async () => {
 		const storable = {now: false}
 		const {registry, store} = await load({secretsStorable: () => storable.now})
-		const approvalId = registry.request('arroxy-mcp')
+		const approvalId = registry.request('creelbox-mcp')
 		expect(registry.allow(approvalId, {pathsRead: false})).toEqual({ok: false, code: 'secure_storage_unavailable'})
 		expect(registry.claim(approvalId)).toEqual({status: 'pending'})
 		expect(registry.snapshot().pending).toHaveLength(1)
@@ -155,7 +155,7 @@ describe('LocalClientRegistry approvals', () => {
 
 	it('allows at once when built to auto-allow (E2E runs only)', async () => {
 		const {registry} = await load({autoAllow: true})
-		const approvalId = registry.request('arroxy-mcp')
+		const approvalId = registry.request('creelbox-mcp')
 		expect(registry.snapshot().pending).toEqual([])
 		expect(registry.claim(approvalId).status).toBe('allowed')
 	})

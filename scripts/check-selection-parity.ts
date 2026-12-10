@@ -44,7 +44,7 @@ import {PROBE_SOURCES} from '../src/renderer/src/dev/probeSources/sources.js'
 const YT_DLP = {version: '2026.08.19', sha256: '1fa6733c37ea6fb51c99ad8fe785e7b7e5f3246c9b980230329d4fb72ed8d4d6'}
 
 const ROOT = path.resolve(import.meta.dirname, '..')
-const CACHE_DIR = path.join(ROOT, 'node_modules/.cache/arroxy-selection-parity')
+const CACHE_DIR = path.join(ROOT, 'node_modules/.cache/creelbox-selection-parity')
 const ORACLE = path.join(ROOT, 'scripts/selection-parity/oracle.py')
 const SUBTITLE_ORACLE = path.join(ROOT, 'scripts/selection-parity/subtitle_oracle.py')
 const run = promisify(execFile)

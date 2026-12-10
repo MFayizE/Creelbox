@@ -39,7 +39,7 @@ brew install mise
 xcode-select --install
 \`\`\`
 
-Klónozás után futtassa a \`mise trust && mise install\` parancsot a checkoutban. Ha a shell már \`fnm\`-et, \`nvm\`-et vagy Homebrew-s Bunt használ, aktiválja a mise-t a \`~/.zshrc\` fájlban, hogy az Arroxy a Node.js 24.21.0 és a Bun 1.4.2 verziót kapja:
+Klónozás után futtassa a \`mise trust && mise install\` parancsot a checkoutban. Ha a shell már \`fnm\`-et, \`nvm\`-et vagy Homebrew-s Bunt használ, aktiválja a mise-t a \`~/.zshrc\` fájlban, hogy az Creelbox a Node.js 24.21.0 és a Bun 1.4.2 verziót kapja:
 
 \`\`\`bash
 printf '\n# mise\nif command -v mise >/dev/null 2>&1; then\n  eval "$(mise activate zsh)"\nfi\n' >> ~/.zshrc
@@ -61,8 +61,8 @@ sudo apt install -y xvfb
 ### Klónozás és futtatás
 
 \`\`\`bash
-git clone https://github.com/antonio-orionus/Arroxy
-cd Arroxy
+git clone https://github.com/MFayizE/Creelbox
+cd Creelbox
 mise trust
 mise install           # ajánlott; kihagyható, ha kézzel aktiválta a rögzített eszközöket
 bun run bootstrap
@@ -83,8 +83,8 @@ bun run dist:win     # Windows-célok csomagolása támogatott gépen futtatva
 </details>`;
 
 export const hu = {
-  icon_alt: "Az Arroxy kabalája",
-  hero_image_alt: "Illesszen be egy hivatkozást, vagy egyszerűen böngésszen. Az Arroxy URL-képernyője és beépített böngészője, folyamatban lévő letöltéssel.",
+  icon_alt: "Az Creelbox kabalája",
+  hero_image_alt: "Illesszen be egy hivatkozást, vagy egyszerűen böngésszen. Az Creelbox URL-képernyője és beépített böngészője, folyamatban lévő letöltéssel.",
   hero_banner_line1: "Illesszen be egy hivatkozást,",
   hero_banner_line2: "vagy csak böngésszen.",
   title: "Ingyenes, nyílt forráskódú letöltő a YouTube-hoz és több mint 2000 webhelyhez, beépített böngészővel. Windowsra, macOS-re és Linuxra.",
@@ -102,7 +102,7 @@ export const hu = {
   chip_playlists: "Lejátszási listák",
   chip_subtitles: "Feliratok",
   chip_sites: "+2000 webhely",
-  privacy_anonymous_reports: "**Nincs követés.** Az Arroxy csak névtelen jelentéseket küld, amelyek segítenek megszámolni a felhasználókat és kijavítani a hibákat — az Ön hivatkozásait, videóit, fájljait és fiókadatait soha. Ezeket a Beállításokban szabályozhatja.",
+  privacy_anonymous_reports: "**Nincs követés.** Az Creelbox csak névtelen jelentéseket küld, amelyek segítenek megszámolni a felhasználókat és kijavítani a hibákat — az Ön hivatkozásait, videóit, fájljait és fiókadatait soha. Ezeket a Beállításokban szabályozhatja.",
   privacy_explore_sign_ins: "A Felfedezés a böngészőjétől elkülönítve tárolja saját bejelentkezéseit, és mindig a webhely saját oldalán jelentkezik be. Egy letöltés csak az adott webhelyhez használja a bejelentkezést, minden alkalommal újra beolvassa, majd törli a másolatát. Ha a Beállításokban kijelentkezik a Felfedezésből, a tárolt bejelentkezések törlődnek.",
   chip_browser_encoded: "Be%C3%A9p%C3%ADtett%20b%C3%B6ng%C3%A9sz%C5%91",
   chip_signin_encoded: "Saj%C3%A1t%20bejelentkez%C3%A9s",
@@ -120,14 +120,14 @@ export const hu = {
   badge_i18n_alt: "Nyelvek",
   discord_badge_text: "Csatlakozzon a Discord--közösséghez",
   discord_badge_encoded: "Csatlakozzon%20a%20Discord--k%C3%B6z%C3%B6ss%C3%A9ghez",
-  cta_latest: "↓ Az Arroxy telepítése",
+  cta_latest: "↓ Az Creelbox telepítése",
   cta_website: "Webhely",
-  website_url: "https://arroxy.com/",
-  star_cta: "Ha az Arroxy időt spórol Önnek, egy ⭐ segít másoknak megtalálni.",
+  website_url: "https://creelbox.com/",
+  star_cta: "Ha az Creelbox időt spórol Önnek, egy ⭐ segít másoknak megtalálni.",
   ai_notice: "> 🌐 Ez a fordítás MI támogatásával készült. Az [angol README](README.md) az irányadó forrás. Hibát talált? [Nyisson egy PR-t](../../pulls).",
   last_updated: "Utolsó frissítés: {{LAST_UPDATED}}.",
   toc_heading: "Tartalom",
-  why_h2: "Miért az Arroxy",
+  why_h2: "Miért az Creelbox",
   features_h2: "Funkciók",
   dl_h2: "Telepítés és első indítás",
   privacy_h2: "Adatvédelem",
@@ -146,27 +146,27 @@ export const hu = {
   why_table_note:
     "⚠️ = részben, vagy csak fizetős szinten. A 4K Video Downloader alkalmazáson belüli bejelentkezése a privát videókhoz fizetős funkció; a legtöbb ingyenes yt-dlp-grafikus felület csak sütifájlt fogad el, vagy a webböngészője sütijeit olvassa.",
   why_summary:
-    "Az Arroxy egyetlen dologra készült: egy tiszta, helyi fájlra, akár URL-t illeszt be, akár a Felfedezésben találja meg a videót. Nincsenek kéretlen ajánlatok, nincs adatgyűjtés.",
+    "Az Creelbox egyetlen dologra készült: egy tiszta, helyi fájlra, akár URL-t illeszt be, akár a Felfedezésben találja meg a videót. Nincsenek kéretlen ajánlatok, nincs adatgyűjtés.",
   why_explore_h3: "Amire egy egyszerű yt-dlp-burkoló nem képes: a Felfedezés lap",
   why_explore_intro:
-    "A legtöbb ingyenes YouTube-letöltő egy URL-mező a yt-dlp tetején. Az Arroxy is a yt-dlp-t használja, de van egy **Felfedezése** is: egy az alkalmazásba épített böngésző, amely megnyitja a YouTube-ot vagy bármely más webhelyet. A Felfedezés azt adja hozzá, amit egy URL-mező nem tud:",
+    "A legtöbb ingyenes YouTube-letöltő egy URL-mező a yt-dlp tetején. Az Creelbox is a yt-dlp-t használja, de van egy **Felfedezése** is: egy az alkalmazásba épített böngésző, amely megnyitja a YouTube-ot vagy bármely más webhelyet. A Felfedezés azt adja hozzá, amit egy URL-mező nem tud:",
   why_explore_1:
-    "**Olyan videók, amelyeket a fiókja megnézhet, sütik exportálása nélkül** — a privát videói, a Megnézendő és a Kedvelt listái, a korhatáros videók korhatár-ellenőrzött fiókkal, valamint más webhelyek bejelentkezést igénylő oldalai. Egy egyszerű burkolónak cookies.txt-exportra van szüksége, vagy a webböngésző sütijeit kell olvasnia. Az Arroxyban egyszer bejelentkezik a Felfedezésben, a többit az Arroxy elvégzi",
+    "**Olyan videók, amelyeket a fiókja megnézhet, sütik exportálása nélkül** — a privát videói, a Megnézendő és a Kedvelt listái, a korhatáros videók korhatár-ellenőrzött fiókkal, valamint más webhelyek bejelentkezést igénylő oldalai. Egy egyszerű burkolónak cookies.txt-exportra van szüksége, vagy a webböngésző sütijeit kell olvasnia. Az Creelboxban egyszer bejelentkezik a Felfedezésben, a többit az Creelbox elvégzi",
   why_explore_4:
     "**Nincs hivatkozásmásolás** — keressen meg egy videót, lejátszási listát vagy csatornát a Felfedezésben, és töltse le egy kattintással, vagy kattintson jobb gombbal bármely hivatkozásra az oldalon",
   why_explore_5:
     "**Hirdetésblokkoló, ha kell** — egy kattintás a pajzsra letiltja a hirdetéseket és a nyomkövetőket a Felfedezés oldalain",
-  feat_explore_h3: "Felfedezés: böngészés az interneten az Arroxyban",
+  feat_explore_h3: "Felfedezés: böngészés az interneten az Creelboxban",
   feat_explore_1:
-    "**Felfedezés lap** — böngésszen a YouTube-on vagy bármely más webhelyen az Arroxyban, és töltse le a talált tartalmat hivatkozások másolása nélkül. A **Letöltés · *a profilja*** sorba állítja a nézett videót, lejátszási listát vagy csatornát; a mellette lévő nyíl profilt vált, a varázspálca pedig megnyitja a lépésenkénti letöltést a formátumok, feliratok és egyebek kiválasztásához",
+    "**Felfedezés lap** — böngésszen a YouTube-on vagy bármely más webhelyen az Creelboxban, és töltse le a talált tartalmat hivatkozások másolása nélkül. A **Letöltés · *a profilja*** sorba állítja a nézett videót, lejátszási listát vagy csatornát; a mellette lévő nyíl profilt vált, a varázspálca pedig megnyitja a lépésenkénti letöltést a formátumok, feliratok és egyebek kiválasztásához",
   feat_explore_6:
     "**Jobb kattintásos letöltés** — kattintson jobb gombbal bármely videó-, lejátszási lista- vagy csatornahivatkozásra a Felfedezésben, hogy letöltse a profiljával, válasszon másik profilt a **Letöltés ezzel:** menüből, nyissa meg a lépésenkénti letöltést, vagy másolja a hivatkozást. Nem kell előbb megnyitni az egyes videókat",
   feat_explore_7:
-    "**Kompakt elrendezés** — egy kattintás a Felfedezés eszköztárán áthelyezi az Arroxy lapjait az eszköztárba, és több helyet ad az oldalnak",
+    "**Kompakt elrendezés** — egy kattintás a Felfedezés eszköztárán áthelyezi az Creelbox lapjait az eszköztárba, és több helyet ad az oldalnak",
   feat_explore_2:
     "**Címsor** — írjon be keresést a YouTube-on, vagy adjon meg bármilyen webcímet az adott webhely megnyitásához",
   feat_explore_3:
-    "**Fiókot igénylő letöltések** — jelentkezzen be egyszer a Felfedezésben, és az Arroxy letöltheti azokat a videókat, amelyeket a fiókja megnézhet: a privát videóit, a korhatáros videókat, ha a fiók korhatár-ellenőrzött, valamint a Megnézendő és a Kedvelt listáit. Más webhelyekre is bejelentkezhet ott, és azok letöltései ezt a bejelentkezést használják, ha szükséges. Az Arroxy továbbra is előbb kijelentkezve tölt le, és csak akkor használja a Felfedezés-bejelentkezést, ha a letöltés olyan módon hibásodik meg, amit egy fiók orvosolhat",
+    "**Fiókot igénylő letöltések** — jelentkezzen be egyszer a Felfedezésben, és az Creelbox letöltheti azokat a videókat, amelyeket a fiókja megnézhet: a privát videóit, a korhatáros videókat, ha a fiók korhatár-ellenőrzött, valamint a Megnézendő és a Kedvelt listáit. Más webhelyekre is bejelentkezhet ott, és azok letöltései ezt a bejelentkezést használják, ha szükséges. Az Creelbox továbbra is előbb kijelentkezve tölt le, és csak akkor használja a Felfedezés-bejelentkezést, ha a letöltés olyan módon hibásodik meg, amit egy fiók orvosolhat",
   feat_explore_4:
     "**Használjon másodlagos fiókot** — a Felfedezés első képernyője elmagyarázza az okát: a fiókkal való letöltés kockázatot hordoz, hogy a fiókot korlátozzák. A Beállításokban bármikor kijelentkezhet a Felfedezésből, hogy elfelejtse a bejelentkezéseit",
   feat_explore_5:
@@ -189,13 +189,13 @@ export const hu = {
   feat_privacy_3: "A fájlok közvetlenül a kiválasztott mappába kerülnek",
   feat_workflow_h3: "Munkafolyamat",
   feat_workflow_12:
-    "**Globális letöltési gyorsbillentyű** — másoljon ki egy hivatkozást bármely alkalmazásban, és nyomja meg a `Ctrl+Shift+D` billentyűparancsot (macOS-en `Cmd+Shift+D`); az Arroxy az aktív profillal sorba állítja az ablak megnyitása nélkül, és értesítés jelzi. Alapból be van kapcsolva, átállítható",
+    "**Globális letöltési gyorsbillentyű** — másoljon ki egy hivatkozást bármely alkalmazásban, és nyomja meg a `Ctrl+Shift+D` billentyűparancsot (macOS-en `Cmd+Shift+D`); az Creelbox az aktív profillal sorba állítja az ablak megnyitása nélkül, és értesítés jelzi. Alapból be van kapcsolva, átállítható",
   feat_workflow_1:
     "**Rugalmas indítási módok** — válasszon vezetett egyedi letöltést, lejátszási lista/csatorna választót, tömeges URL-beillesztést, Gyorsletöltést mentett alapértelmezésekkel, vagy böngésszen és töltsön le a Felfedezésből",
   feat_workflow_2:
     "**Központi letöltési sor** — minden egyedi, lejátszási listás, tömeges vagy gyors feladat egy helyre kerül a haladás, a szüneteltetés, a folytatás, a megszakítás, az újrapróbálás és a prioritáskezelés számára",
   feat_workflow_3:
-    "**Vágólap figyelése** — másoljon ki egy videóhivatkozást, és az Arroxyba visszatérve kitölti az URL-mezőt, **Visszavonás** lehetőséggel, ha nem ezt akarta. Amíg az Arroxy elfoglalt, a hivatkozás vár, amíg vissza nem tér az URL lapra (a Beállításokban kikapcsolható)",
+    "**Vágólap figyelése** — másoljon ki egy videóhivatkozást, és az Creelboxba visszatérve kitölti az URL-mezőt, **Visszavonás** lehetőséggel, ha nem ezt akarta. Amíg az Creelbox elfoglalt, a hivatkozás vár, amíg vissza nem tér az URL lapra (a Beállításokban kikapcsolható)",
   feat_workflow_4:
     "**Automatikus URL-tisztítás** — eltávolítja a követőparamétereket (`si`, `pp`, `utm_*`, `fbclid`, `gclid`), és feloldja a `youtube.com/redirect` hivatkozásokat",
   feat_workflow_5:
@@ -209,19 +209,19 @@ export const hu = {
   feat_workflow_9:
     "**Fájlnévsablonok** — nevezze el a letöltéseket saját ízlése szerint a `{title}`, `{uploader}`, `{id}`, `{date}`, `{year}`, `{resolution}`, `{site}`, `{categories}`, `{artist}`, `{album}`, `{track}` és `{playlist_index}` tokenekkel, globálisan vagy letöltési profilonként",
   feat_workflow_10:
-    "**Egyidejű letöltések és automatikus újrapróbálás** — válassza ki, hány sorba állított letöltés fusson egyszerre, és hagyja, hogy az Arroxy újrapróbálja a hálózati vagy kiszolgálói problémába ütköző letöltést, minden kísérlet előtt egyre hosszabb ideig várva",
+    "**Egyidejű letöltések és automatikus újrapróbálás** — válassza ki, hány sorba állított letöltés fusson egyszerre, és hagyja, hogy az Creelbox újrapróbálja a hálózati vagy kiszolgálói problémába ütköző letöltést, minden kísérlet előtt egyre hosszabb ideig várva",
   feat_workflow_11:
     "**Lejátszásilista-elemenkénti profilok** — rendeljen a lejátszási lista minden videójához saját letöltési profilt a teljes listára vonatkozó egyetlen beállítás helyett, így egyetlen menetben egyeseket teljes minőségben archiválhat, a többit pedig csak hangként mentheti",
   feat_workflow_13:
     "**A Gyorsletöltés a háttérben működik** — a hivatkozás azonnal megjelenik a Letöltésekben, és ott készül elő, a **Megtekintés** gombos értesítés jelzi, az URL-mező pedig kiürül a következő hivatkozásnak. Indítson el annyit, amennyit szeretne, amíg a korábbiak előkészülnek",
   feat_workflow_14:
-    "**A Letöltések megmondja, mi igényli Önt** — ha az Arroxy nem tudja beolvasni a hivatkozást, a sora megmondja az okot, és felajánlja a javítást: Újra, sütik bekapcsolása vagy bejelentkezés a Felfedezésben. Kikapcsolt sütiknél a **Bejelentkezés a Felfedezéssel** újrapróbálja Ön helyett, amint bejelentkezett. A betöltési korlátnál hosszabb lejátszási lista a sorában várja, hogy válasszon: az egészet, az első elemeket vagy egy áttekintést. A Letöltések lap megszámolja az Önre váró sorokat",
+    "**A Letöltések megmondja, mi igényli Önt** — ha az Creelbox nem tudja beolvasni a hivatkozást, a sora megmondja az okot, és felajánlja a javítást: Újra, sütik bekapcsolása vagy bejelentkezés a Felfedezésben. Kikapcsolt sütiknél a **Bejelentkezés a Felfedezéssel** újrapróbálja Ön helyett, amint bejelentkezett. A betöltési korlátnál hosszabb lejátszási lista a sorában várja, hogy válasszon: az egészet, az első elemeket vagy egy áttekintést. A Letöltések lap megszámolja az Önre váró sorokat",
   feat_workflow_15:
-    "**Csak a videó egy részének letöltése** — válasszon kezdetet és véget vagy egy fejezetet a Formátum képernyőn, és az Arroxy csak azt a tartományt menti, a videóazonosító után a tartománnyal elnevezve. A vágások a legközelebbi kulcsképkockára esnek; kapcsolja be a pontos vágást az újrakódoláshoz",
+    "**Csak a videó egy részének letöltése** — válasszon kezdetet és véget vagy egy fejezetet a Formátum képernyőn, és az Creelbox csak azt a tartományt menti, a videóazonosító után a tartománnyal elnevezve. A vágások a legközelebbi kulcsképkockára esnek; kapcsolja be a pontos vágást az újrakódoláshoz",
   feat_workflow_16:
     "**Befejezett letöltések eltávolítása** — nem kötelező: a befejezett letöltés 5 másodperc múlva eltűnik a listáról. A fájlok a lemezen maradnak, a sikertelen letöltések pedig a listán",
   feat_workflow_17:
-    "**Méret és Hiányzik a Letöltésekben** — a rendezhető **Méret** oszlop megmutatja, mennyi helyet foglal az egyes letöltés, a **Hiányzik** pedig megjelöli az Arroxyn kívül áthelyezett vagy törölt fájlokat",
+    "**Méret és Hiányzik a Letöltésekben** — a rendezhető **Méret** oszlop megmutatja, mennyi helyet foglal az egyes letöltés, a **Hiányzik** pedig megjelöli az Creelboxn kívül áthelyezett vagy törölt fájlokat",
   feat_workflow_18:
     "**Aurora vagy Minimal, sötét vagy világos** — üvegpanelek mozgó égbolt fölött, vagy nyugodt, tömör felületek; a láblécben válthat. A grafikus gyorsítás nélküli számítógépek automatikusan Minimalt kapnak",
   feat_workflow_19:
@@ -247,7 +247,7 @@ export const hu = {
   feat_sites_3:
     "**Csak hang és feliratok** minden támogatott webhelyen működik, nem csak a YouTube-on",
   feat_sites_4:
-    "Ha egy webhely megváltozik, a yt-dlp hetente ad ki javításokat, az Arroxy pedig induláskor automatikusan frissíti a binárist",
+    "Ha egy webhely megváltozik, a yt-dlp hetente ad ki javításokat, az Creelbox pedig induláskor automatikusan frissíti a binárist",
   shot1_cap:
     "<b>Gyorsletöltés kezdőlap</b><br/>Illesszen be egy URL-t, és azonnal töltse le az aktív profillal",
   shot2_cap:
@@ -261,18 +261,18 @@ export const hu = {
   shot6_cap:
     "<b>Párhuzamos letöltési sor</b><br/>Több letöltés egyszerre, élő haladással",
   hotkey_fig_alt:
-    "Az Arroxy globális letöltési gyorsbillentyűje — Ctrl+Shift+D Windowson és Linuxon, Cmd+Shift+D macOS-en, a kimásolt hivatkozást közvetlenül a letöltési sorba küldve",
+    "Az Creelbox globális letöltési gyorsbillentyűje — Ctrl+Shift+D Windowson és Linuxon, Cmd+Shift+D macOS-en, a kimásolt hivatkozást közvetlenül a letöltési sorba küldve",
   hotkey_fig_cap:
     "<b>Globális letöltési gyorsbillentyű</b><br/>Másoljon ki egy hivatkozást bárhol, nyomja meg egyszer — a sorba kerül, és elindul a letöltés",
   shot7_cap: "<b>Lejátszásilista-elemenkénti profilok</b><br/>Adjon minden videónak saját profilt — egyeseket archiváljon 4K-ban, a többit mentse csak hangként",
   shot8_cap:
-    "<b>Felfedezés</b><br/>Böngésszen a YouTube-on vagy bármely más webhelyen az Arroxyban, és töltse le az éppen nézett oldalt az aktív profillal",
+    "<b>Felfedezés</b><br/>Böngésszen a YouTube-on vagy bármely más webhelyen az Creelboxban, és töltse le az éppen nézett oldalt az aktív profillal",
   shot9_cap:
     "<b>A Felfedezés első képernyője</b><br/>Rövid bemutató a Felfedezésről, és arról, miért biztonságosabb a másodlagos fiókkal való bejelentkezés",
   shot10_cap:
     "<b>A Letöltések megmondja, mi igényli Önt</b><br/>A hivatkozások a háttérben készülnek elő; a sikertelen felajánlja a javítást, a hosszú lejátszási lista a választására vár",
   shot11_cap:
-    "<b>Csak a videó egy részének letöltése</b><br/>Válasszon kezdetet és véget vagy egy fejezetet — az Arroxy csak azt a tartományt menti",
+    "<b>Csak a videó egy részének letöltése</b><br/>Válasszon kezdetet és véget vagy egy fejezetet — az Creelbox csak azt a tartományt menti",
   shot12_cap:
     "<b>Profilszerkesztő</b><br/>Hangolja a profilt: fájltípus, felbontás, feliratok, célmappa, fájlnévsablon és egyebek",
   shot13_cap:
@@ -284,7 +284,7 @@ export const hu = {
   dl_oneline_note:
     "A buildek csak x86_64-esek. Nincs `curl`? Cserélje a `curl -fsSL` parancsot `wget -qO-`-ra.",
   dl_win_scoop:
-    "Inkább a Scoopot szereti? `scoop bucket add arroxy https://github.com/antonio-orionus/scoop-bucket && scoop install arroxy`",
+    "Inkább a Scoopot szereti? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`",
   dl_win_format: "Telepítő (NSIS) vagy hordozható `.exe`",
   dl_mac_format: "`.dmg` (Intel + Apple Silicon)",
   dl_linux_format: "`.AppImage` vagy `.flatpak` (homokozóban)",
@@ -311,25 +311,25 @@ export const hu = {
     "**Javaslat:** használja az NSIS-telepítőt az automatikus frissítésekhez és a gyorsabb induláshoz. A hordozható `.exe` telepítés és beállításjegyzék-bejegyzés nélküli megoldás.",
   dl_win_smartscreen_h4: "Windows SmartScreen figyelmeztetés",
   dl_win_smartscreen_intro:
-    'Az első indításkor megjelenhet a **„A Windows megvédte a számítógépét”** vagy az **„Ismeretlen közzétevő”** üzenet. Ez mind az `Arroxy-win-x64-Setup.exe`, mind az `Arroxy-win-x64-Portable.exe` fájlra vonatkozik. Az Arroxy ingyenes és nyílt forráskódú, a Windows-buildek pedig nincsenek fizetős tanúsítvánnyal kódaláírva, ezért jelzi őket a SmartScreen. Ez **nem** jelenti automatikusan, hogy az Arroxy nem biztonságos. A folytatáshoz:',
+    'Az első indításkor megjelenhet a **„A Windows megvédte a számítógépét”** vagy az **„Ismeretlen közzétevő”** üzenet. Ez mind az `Creelbox-win-x64-Setup.exe`, mind az `Creelbox-win-x64-Portable.exe` fájlra vonatkozik. Az Creelbox ingyenes és nyílt forráskódú, a Windows-buildek pedig nincsenek fizetős tanúsítvánnyal kódaláírva, ezért jelzi őket a SmartScreen. Ez **nem** jelenti automatikusan, hogy az Creelbox nem biztonságos. A folytatáshoz:',
   dl_win_smartscreen_step1: "Kattintson a **További információ** lehetőségre.",
   dl_win_smartscreen_step2: "Kattintson a **Futtatás mindenképpen** gombra.",
   dl_win_smartscreen_official:
-    "Az Arroxyt csak a hivatalos GitHub Releases oldalról töltse le. Ha a fájlt másik webhelyről szerezte, vagy valaki elküldte Önnek, törölje, és töltsön le egy friss példányt a hivatalos forrásból. A forráskód nyilvános, így megvizsgálhatja, vagy ha szeretné, maga is lefordíthatja az Arroxyt.",
+    "Az Creelboxt csak a hivatalos GitHub Releases oldalról töltse le. Ha a fájlt másik webhelyről szerezte, vagy valaki elküldte Önnek, törölje, és töltsön le egy friss példányt a hivatalos forrásból. A forráskód nyilvános, így megvizsgálhatja, vagy ha szeretné, maga is lefordíthatja az Creelboxt.",
   dl_macos_h3: "Első indítás macOS-en",
   dl_macos_warning:
-    "Az Arroxy még nincs kódaláírva, ezért a macOS Gatekeeper az első indításkor megjelenítheti a sérült alkalmazásra vonatkozó figyelmeztetést. Ez várható — nem a fájl tényleges sérülését jelzi.",
+    "Az Creelbox még nincs kódaláírva, ezért a macOS Gatekeeper az első indításkor megjelenítheti a sérült alkalmazásra vonatkozó figyelmeztetést. Ez várható — nem a fájl tényleges sérülését jelzi.",
   dl_macos_m1_h4: "Terminálos módszer:",
-  dl_macos_step1: "Húzza az `Arroxy.app` fájlt a csatolt DMG-ből az `/Applications` mappába.",
+  dl_macos_step1: "Húzza az `Creelbox.app` fájlt a csatolt DMG-ből az `/Applications` mappába.",
   dl_macos_step2:
-    "Nyissa meg a Terminált, és futtassa: `sudo xattr -dr com.apple.quarantine /Applications/Arroxy.app`.",
-  dl_macos_step3: "Futtassa: `open /Applications/Arroxy.app`.",
+    "Nyissa meg a Terminált, és futtassa: `sudo xattr -dr com.apple.quarantine /Applications/Creelbox.app`.",
+  dl_macos_step3: "Futtassa: `open /Applications/Creelbox.app`.",
   dl_macos_step4:
-    "Ha az alkalmazás elérési útja más, cserélje az `/Applications/Arroxy.app` részt a telepítés helyére.",
+    "Ha az alkalmazás elérési útja más, cserélje az `/Applications/Creelbox.app` részt a telepítés helyére.",
   dl_macos_step5:
     "Adja meg a Mac jelszavát, ha a `sudo` kéri.",
   dl_macos_after:
-    "A karantén eltávolítása után az Arroxy normálisan megnyílik.",
+    "A karantén eltávolítása után az Creelbox normálisan megnyílik.",
   dl_macos_m2_h4: "Terminálos módszer:",
   dl_macos_note:
     "A macOS-buildek CI-n készülnek Apple Silicon és Intel futtatókon. Ha problémába ütközik, [nyisson egy hibajegyet](../../issues) — a macOS-felhasználók visszajelzései aktívan alakítják a macOS-tesztelési ciklust.",
@@ -345,9 +345,9 @@ export const hu = {
   dl_linux_arch_note: "**A kiadási oldalon található Linux-letöltések csak x86_64-esek.** ARM64-es gépeken (Raspberry Pi, Asahi Linux) a Flatpak még települ, majd indításkor `bwrap: execvp ldconfig: Exec format error` hibával meghiúsul.",
   dl_warning_h3: "Miért jelenhet meg figyelmeztetés",
   dl_warning_p1:
-    "Az Arroxy nyílt forráskódú és GPLv3 licenc alatt áll. A Windows- és macOS-buildek **nincsenek kódaláírva** — az Apple Developer ID és a Windows EV kódaláíró tanúsítványok egyenként évi több száz dollárba kerülnek, amit egy indie projekt saját zsebből fizet. E aláírások nélkül a Windows SmartScreen és a macOS Gatekeeper figyelmeztet az első indításkor. A figyelmeztetések azt jelentik, hogy *az operációs rendszer nem ismeri fel a közzétevőt* — nem azt, hogy az Arroxy kártevő.",
+    "Az Creelbox nyílt forráskódú és GPLv3 licenc alatt áll. A Windows- és macOS-buildek **nincsenek kódaláírva** — az Apple Developer ID és a Windows EV kódaláíró tanúsítványok egyenként évi több száz dollárba kerülnek, amit egy indie projekt saját zsebből fizet. E aláírások nélkül a Windows SmartScreen és a macOS Gatekeeper figyelmeztet az első indításkor. A figyelmeztetések azt jelentik, hogy *az operációs rendszer nem ismeri fel a közzétevőt* — nem azt, hogy az Creelbox kártevő.",
   dl_warning_p2:
-    "Három módja az Arroxy saját ellenőrzésének, növekvő alaposság szerint:\n\n- **Olvassa el a forráskódot.** Minden sor elérhető a [GitHubon](https://github.com/antonio-orionus/Arroxy), és [lefordíthatja forráskódból](#tech).\n- **Ellenőrizze az SHA256-ot.** Vesse össze a fájlt a közzétett [`SHA256SUMS`](https://github.com/antonio-orionus/Arroxy/releases/latest/download/SHA256SUMS) fájllal — lásd lent: [A letöltés ellenőrzése](#verify).\n- **Futtasson külső vizsgálatot.** Töltse fel a fájlt a [VirusTotalra](https://www.virustotal.com).",
+    "Három módja az Creelbox saját ellenőrzésének, növekvő alaposság szerint:\n\n- **Olvassa el a forráskódot.** Minden sor elérhető a [GitHubon](https://github.com/MFayizE/Creelbox), és [lefordíthatja forráskódból](#tech).\n- **Ellenőrizze az SHA256-ot.** Vesse össze a fájlt a közzétett [`SHA256SUMS`](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) fájllal — lásd lent: [A letöltés ellenőrzése](#verify).\n- **Futtasson külső vizsgálatot.** Töltse fel a fájlt a [VirusTotalra](https://www.virustotal.com).",
 
   dl_win_first_h3: "Első indítás Windowson",
   shot_smartscreen_more_alt:
@@ -356,29 +356,29 @@ export const hu = {
     'A SmartScreen párbeszédpanelje a További információ kibontása után, a „Futtatás mindenképpen” gombbal',
   dl_win_defender_h4: "Ha a Windows Defender megjelöli vagy eltávolítja a fájlt",
   dl_win_defender_p:
-    "A Defender heurisztikái olykor gyanúsként jelölik az aláíratlan NSIS-telepítőket és az Electron hordozható változatokat. Ha a Defender karanténba helyezi az `Arroxy-win-x64-Setup.exe` vagy az `Arroxy-win-x64-Portable.exe` fájlt, állítsa vissza a **Windows-biztonság → Vírus- és fenyegetésvédelem → Védelmi előzmények** részből, majd adja hozzá az Arroxy végrehajtható fájlját engedélyezett elemként a **Beállítások kezelése → Kizárások hozzáadása vagy eltávolítása** menüpontban. A SmartScreenhez hasonlóan itt is a hiányzó közzétevői aláírás a kiváltó ok, nem észlelt kártevő.",
+    "A Defender heurisztikái olykor gyanúsként jelölik az aláíratlan NSIS-telepítőket és az Electron hordozható változatokat. Ha a Defender karanténba helyezi az `Creelbox-win-x64-Setup.exe` vagy az `Creelbox-win-x64-Portable.exe` fájlt, állítsa vissza a **Windows-biztonság → Vírus- és fenyegetésvédelem → Védelmi előzmények** részből, majd adja hozzá az Creelbox végrehajtható fájlját engedélyezett elemként a **Beállítások kezelése → Kizárások hozzáadása vagy eltávolítása** menüpontban. A SmartScreenhez hasonlóan itt is a hiányzó közzétevői aláírás a kiváltó ok, nem észlelt kártevő.",
 
   dl_macos_first_h3: "Első indítás macOS-en",
   dl_macos_intro:
-    "Az Arroxy macOS-buildjei ad-hoc aláírtak, de az Apple nem hitelesítette őket, ezért a Gatekeeper az első indításkor blokkolja őket az *„Arroxy.app” nem nyitható meg — az Apple nem tudta ellenőrizni, hogy az „Arroxy.app” mentes a kártevőktől* üzenettel. Ez azt jelenti, hogy a macOS nem tudja az Apple-lel ellenőrizni az alkalmazást, nem azt, hogy a fájlokkal bármi gond lenne. A Homebrew-val való telepítés teljesen elkerüli ezt a párbeszédpanelt. Ha a DMG-t használta, egyetlen terminálparancs megoldja:",
+    "Az Creelbox macOS-buildjei ad-hoc aláírtak, de az Apple nem hitelesítette őket, ezért a Gatekeeper az első indításkor blokkolja őket az *„Creelbox.app” nem nyitható meg — az Apple nem tudta ellenőrizni, hogy az „Creelbox.app” mentes a kártevőktől* üzenettel. Ez azt jelenti, hogy a macOS nem tudja az Apple-lel ellenőrizni az alkalmazást, nem azt, hogy a fájlokkal bármi gond lenne. A Homebrew-val való telepítés teljesen elkerüli ezt a párbeszédpanelt. Ha a DMG-t használta, egyetlen terminálparancs megoldja:",
   dl_macos_sequoia_h4: "Terminálos megoldás a jelenlegi macOS-hez",
   dl_macos_sequoia_intro:
-    "Használja a Terminált, miután az Arroxyt az Alkalmazások mappába másolta:",
+    "Használja a Terminált, miután az Creelboxt az Alkalmazások mappába másolta:",
   dl_macos_sequoia_step1:
-    "Húzza az `Arroxy.app` fájlt a csatolt DMG-ből az `/Applications` mappába.",
+    "Húzza az `Creelbox.app` fájlt a csatolt DMG-ből az `/Applications` mappába.",
   dl_macos_sequoia_step2:
     "Nyissa meg a Terminált, és futtassa ezt a két parancsot:",
   dl_macos_sequoia_step3:
-    "Az Arroxy indításához futtassa: `open /Applications/Arroxy.app`.",
+    "Az Creelbox indításához futtassa: `open /Applications/Creelbox.app`.",
   dl_macos_sequoia_step4:
-    "Ha az alkalmazás elérési útja más, cserélje az `/Applications/Arroxy.app` részt a telepítés helyére.",
+    "Ha az alkalmazás elérési útja más, cserélje az `/Applications/Creelbox.app` részt a telepítés helyére.",
   dl_macos_sonoma_h4: "Terminálos megoldás régebbi macOS-hez",
   dl_macos_sonoma_step1:
-    "Húzza az `Arroxy.app` fájlt a csatolt DMG-ből az `/Applications` mappába.",
+    "Húzza az `Creelbox.app` fájlt a csatolt DMG-ből az `/Applications` mappába.",
   dl_macos_sonoma_step2:
-    "Nyissa meg a Terminált, és távolítsa el a karantént az `/Applications/Arroxy.app` fájlról.",
+    "Nyissa meg a Terminált, és távolítsa el a karantént az `/Applications/Creelbox.app` fájlról.",
   dl_macos_sonoma_step3:
-    "A karantén eltávolítása után indítsa el az Arroxyt a Terminálból vagy a Finderből.",
+    "A karantén eltávolítása után indítsa el az Creelboxt a Terminálból vagy a Finderből.",
   dl_macos_damaged_h4:
     "Gatekeeper-karantén javítása",
   dl_macos_damaged_p:
@@ -406,9 +406,9 @@ export const hu = {
     "A letöltések közvetlenül a [yt-dlp](https://github.com/yt-dlp/yt-dlp) segítségével töltődnek le a YouTube-ról a kiválasztott mappába — semmi sem megy át külső kiszolgálón. A megtekintési előzmények, a letöltési előzmények, az URL-ek és a fájltartalom az eszközén marad.",
   faq_q1: "Tényleg ingyenes?",
   faq_a1: "Igen — GPLv3 licenc alatt, prémium szint és funkciókorlátozás nélkül.",
-  faq_q11: "Miben különbözik az Arroxy más yt-dlp grafikus felületektől?",
+  faq_q11: "Miben különbözik az Creelbox más yt-dlp grafikus felületektől?",
   faq_a11:
-    "A legtöbb ingyenes yt-dlp grafikus felület csak burkoló, amely egy hivatkozást fogad. Az Arroxy hozzáadja a **Felfedezést**, egy az alkalmazásba épített böngészőt, amely megnyitja a YouTube-ot vagy bármely más webhelyet: hivatkozásmásolás nélkül böngészhet és tölthet le, és ott egyszer bejelentkezve olyan videókat is letölthet, amelyeket a fiókja megnézhet, például a privát videóit, valamint a Megnézendő és a Kedvelt listáit, sütiexport nélkül. Lásd: [Miért az Arroxy](#why).",
+    "A legtöbb ingyenes yt-dlp grafikus felület csak burkoló, amely egy hivatkozást fogad. Az Creelbox hozzáadja a **Felfedezést**, egy az alkalmazásba épített böngészőt, amely megnyitja a YouTube-ot vagy bármely más webhelyet: hivatkozásmásolás nélkül böngészhet és tölthet le, és ott egyszer bejelentkezve olyan videókat is letölthet, amelyeket a fiókja megnézhet, például a privát videóit, valamint a Megnézendő és a Kedvelt listáit, sütiexport nélkül. Lásd: [Miért az Creelbox](#why).",
   faq_q2: "Milyen videóminőségeket tölthetek le?",
   faq_a2:
     "Bármit, amit a YouTube kiszolgál: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p, valamint csak hang. A 60 fps-es és HDR-adatfolyamok változatlanul megmaradnak, a lépésenkénti letöltés pedig lehetővé teszi az AV1, a VP9 vagy a H.264 kiválasztását minden felbontásnál.",
@@ -417,13 +417,13 @@ export const hu = {
     "Igen. Válassza a *csak hang* lehetőséget a formátummenüben, majd az MP3-at, M4A/AAC-t, Opust vagy WAV-ot.",
   faq_q4: "Hogyan tölthetek le YouTube-fiókot igénylő videókat?",
   faq_a4:
-    "Jelentkezzen be egyszer a Felfedezés lapon. Az Arroxy ezután letöltheti azokat a videókat, amelyeket a fiókja megnézhet: a privát videóit, a korhatáros videókat, ha a fiók korhatár-ellenőrzött, valamint a Megnézendő és a Kedvelt listáit. A bejelentkezést csak akkor használja, ha a letöltés olyan módon hibásodik meg, amit egy fiók orvosolhat; minden más a korábbiak szerint töltődik le. Ez a **Felfedezés-bejelentkezés** lehetőség, amely a sütibeállításokban az első helyen áll és Ajánlottként van megjelölve, az Arroxy pedig a Felfedezés első megnyitásakor kiválasztja Önnek. A yt-dlp wikije megjegyzi, hogy [a bejelentkezett automatizálás megjelölheti a Google-fiókot](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), ezért a másodlagos fiók a biztonságosabb választás.",
+    "Jelentkezzen be egyszer a Felfedezés lapon. Az Creelbox ezután letöltheti azokat a videókat, amelyeket a fiókja megnézhet: a privát videóit, a korhatáros videókat, ha a fiók korhatár-ellenőrzött, valamint a Megnézendő és a Kedvelt listáit. A bejelentkezést csak akkor használja, ha a letöltés olyan módon hibásodik meg, amit egy fiók orvosolhat; minden más a korábbiak szerint töltődik le. Ez a **Felfedezés-bejelentkezés** lehetőség, amely a sütibeállításokban az első helyen áll és Ajánlottként van megjelölve, az Creelbox pedig a Felfedezés első megnyitásakor kiválasztja Önnek. A yt-dlp wikije megjegyzi, hogy [a bejelentkezett automatizálás megjelölheti a Google-fiókot](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), ezért a másodlagos fiók a biztonságosabb választás.",
   faq_q5: "Tovább fog működni, ha a YouTube módosít valamit?",
   faq_a5:
-    "A yt-dlp induláskor automatikusan frissül, az Arroxy pedig gyorsan ad ki javításokat, ha a YouTube módosít valamit. Ha a letöltéshez bejelentkezés kell, az Arroxy a Felfedezés-bejelentkezést használja, ha ott bejelentkezett, a fájlból vagy a böngészőből származó sütik pedig elérhetők a sütibeállításokban.",
-  faq_q6: "Milyen nyelveken érhető el az Arroxy?",
+    "A yt-dlp induláskor automatikusan frissül, az Creelbox pedig gyorsan ad ki javításokat, ha a YouTube módosít valamit. Ha a letöltéshez bejelentkezés kell, az Creelbox a Felfedezés-bejelentkezést használja, ha ott bejelentkezett, a fájlból vagy a böngészőből származó sütik pedig elérhetők a sütibeállításokban.",
+  faq_q6: "Milyen nyelveken érhető el az Creelbox?",
   faq_a6:
-    "{{LANG_COUNT}} nyelven, azonnal használhatóan: {{LANG_NAME_LIST}}. Az Arroxy az első indításkor automatikusan felismeri az operációs rendszer nyelvét, és bármikor válthat az eszköztár nyelvválasztójával. A futásidejű nyelvi JSON a src/shared/i18n/locales/ mappában található, a fordítóknak szánt PO-katalógusok pedig az i18n/locales/ mappában — a közreműködéshez nyisson egy PR-t a GitHubon.",
+    "{{LANG_COUNT}} nyelven, azonnal használhatóan: {{LANG_NAME_LIST}}. Az Creelbox az első indításkor automatikusan felismeri az operációs rendszer nyelvét, és bármikor válthat az eszköztár nyelvválasztójával. A futásidejű nyelvi JSON a src/shared/i18n/locales/ mappában található, a fordítóknak szánt PO-katalógusok pedig az i18n/locales/ mappában — a közreműködéshez nyisson egy PR-t a GitHubon.",
   faq_q7: "Kell még valamit telepítenem?",
   faq_a7:
     "Nem. A yt-dlp, az ffmpeg és az ffprobe az első indításkor automatikusan letöltődik, és a gépen gyorsítótárba kerül. Ezután nincs szükség további beállításra.",
@@ -432,7 +432,7 @@ export const hu = {
     "Igen — mindkettőt. Illesszen be egy lejátszási lista vagy csatorna URL-jét (pl. `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); válassza ki, hány bejegyzést vizsgáljon át, majd állítsa sorba a teljes listát, vagy válasszon ki egyes videókat. A dátumtartomány-szűrők hamarosan érkeznek.",
   faq_q9: 'A macOS azt mondja, „az alkalmazás sérült” — mit tegyek?',
   faq_a9:
-    'Ez a macOS Gatekeeper, amely egy aláíratlan alkalmazást blokkol, nem tényleges sérülés. Lásd az [Első indítás macOS-en](#macos-first-launch) részt a karantént eltávolító és az Arroxyt elindító terminálparancsokért.',
+    'Ez a macOS Gatekeeper, amely egy aláíratlan alkalmazást blokkol, nem tényleges sérülés. Lásd az [Első indítás macOS-en](#macos-first-launch) részt a karantént eltávolító és az Creelboxt elindító terminálparancsokért.',
   faq_q10: "Legális a YouTube-videók letöltése?",
   faq_a10:
     "Ez az országától és attól függ, mit tölt le. Csak olyan tartalmat töltsön le, amely az Öné, amelyet letöltésre licenceltek, vagy amelynek másolását az országa törvényei megengedik. Önnek kell gondoskodnia a YouTube [Szolgáltatási feltételeinek](https://www.youtube.com/t/terms) és a helyi szerzői jogi törvényeknek való megfelelésről. Lásd: [Felhasználási feltételek](#terms).",
@@ -453,15 +453,15 @@ export const hu = {
   plan_r5_name: "**Ütemezett letöltések**",
   plan_r5_desc: "Sor indítása megadott időpontban (éjszakai futtatások)",
   plan_r9_name: "**AUR-csomag**",
-  plan_r9_desc: "Telepítés Arch Linuxra és Omarchyra: `yay -S arroxy-bin`",
+  plan_r9_desc: "Telepítés Arch Linuxra és Omarchyra: `yay -S creelbox-bin`",
   plan_cta:
     "Van egy ötlete egy funkcióhoz? [Nyisson egy kérést](../../issues) — a közösség véleménye alakítja a prioritást.",
   tech_content: TECH_CONTENT,
-  support_h2: "Az Arroxy támogatása",
-  support_line: "Az Arroxy ingyenes és GPLv3 licenc alatt áll — nincs reklám, nincs követés, nincs fizetős szint. Ha időt spórol Önnek, támogathatja a fejlesztést Bitcoinnal, Tronnal vagy Ethereummal: a címek a [DONATE.md](DONATE.md) fájlban találhatók, amely az egyetlen hivatalos forrásuk. Az Arroxy soha nem küld Önnek címet e-mailben vagy közvetlen üzenetben. A tároló csillagozása, a hibák jelentése és a fordítások javítása ugyanilyen sokat segít.",
+  support_h2: "Az Creelbox támogatása",
+  support_line: "Az Creelbox ingyenes és GPLv3 licenc alatt áll — nincs reklám, nincs követés, nincs fizetős szint. Ha időt spórol Önnek, támogathatja a fejlesztést Bitcoinnal, Tronnal vagy Ethereummal: a címek a [DONATE.md](DONATE.md) fájlban találhatók, amely az egyetlen hivatalos forrásuk. Az Creelbox soha nem küld Önnek címet e-mailben vagy közvetlen üzenetben. A tároló csillagozása, a hibák jelentése és a fordítások javítása ugyanilyen sokat segít.",
   tos_h2: "Felhasználási feltételek",
   tos_note:
-    "Az Arroxy kizárólag személyes, privát használatra szánt eszköz. Kizárólag Ön felel azért, hogy a letöltései megfeleljenek a YouTube [Szolgáltatási feltételeinek](https://www.youtube.com/t/terms) és a joghatósága szerzői jogi törvényeinek. Ne használja az Arroxyt olyan tartalom letöltésére, sokszorosítására vagy terjesztésére, amelynek felhasználására nincs joga. A fejlesztők nem felelnek a visszaélésekért.",
+    "Az Creelbox kizárólag személyes, privát használatra szánt eszköz. Kizárólag Ön felel azért, hogy a letöltései megfeleljenek a YouTube [Szolgáltatási feltételeinek](https://www.youtube.com/t/terms) és a joghatósága szerzői jogi törvényeinek. Ne használja az Creelboxt olyan tartalom letöltésére, sokszorosítására vagy terjesztésére, amelynek felhasználására nincs joga. A fejlesztők nem felelnek a visszaélésekért.",
   footer_credit:
     'GPLv3 · Gondosan készítette: <a href="https://x.com/OrionusAI">@OrionusAI</a>',
 };

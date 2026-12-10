@@ -37,10 +37,10 @@ function manager(): BinaryManager {
 }
 
 beforeEach(async () => {
-	userData = await fs.mkdtemp(path.join(os.tmpdir(), 'arroxy-memo-wiring-'))
+	userData = await fs.mkdtemp(path.join(os.tmpdir(), 'creelbox-memo-wiring-'))
 	binaryPath = path.join(userData, 'yt-dlp')
 	await writeCountingBinary()
-	process.env.ARROXY_YT_DLP_PATH = binaryPath
+	process.env.CREELBOX_YT_DLP_PATH = binaryPath
 })
 
 describe.skipIf(process.platform === 'win32')('BinaryManager probe memo wiring', () => {

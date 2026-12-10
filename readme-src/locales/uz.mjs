@@ -39,7 +39,7 @@ brew install mise
 xcode-select --install
 \`\`\`
 
-Klon qilgandan so'ng checkout ichida \`mise trust && mise install\` ni ishga tushiring. Agar shellingiz allaqachon \`fnm\`, \`nvm\` yoki Homebrew orqali o'rnatilgan Bun ishlatsa, Arroxy Node.js 24.21.0 va Bun 1.4.2 ni olishi uchun \`~/.zshrc\` da mise ni faollashtiring:
+Klon qilgandan so'ng checkout ichida \`mise trust && mise install\` ni ishga tushiring. Agar shellingiz allaqachon \`fnm\`, \`nvm\` yoki Homebrew orqali o'rnatilgan Bun ishlatsa, Creelbox Node.js 24.21.0 va Bun 1.4.2 ni olishi uchun \`~/.zshrc\` da mise ni faollashtiring:
 
 \`\`\`bash
 printf '\n# mise\nif command -v mise >/dev/null 2>&1; then\n  eval "$(mise activate zsh)"\nfi\n' >> ~/.zshrc
@@ -61,8 +61,8 @@ sudo apt install -y xvfb
 ### Klonlash va ishga tushirish
 
 \`\`\`bash
-git clone https://github.com/antonio-orionus/Arroxy
-cd Arroxy
+git clone https://github.com/MFayizE/Creelbox
+cd Creelbox
 mise trust
 mise install           # tavsiya; pinned tools qo'lda faollashtirilgan bo'lsa o'tkazib yuboring
 bun run bootstrap
@@ -83,8 +83,8 @@ bun run dist:win     # supported host'da Windows targets paketlash
 </details>`;
 
 export const uz = {
-  icon_alt: "Arroxy maskoti",
-  hero_image_alt: "Havolani joylashtiring yoki shunchaki saytlarni ko'rib chiqing. Arroxy dasturining URL ekrani va o'rnatilgan brauzeri, yuklab olish davom etmoqda.",
+  icon_alt: "Creelbox maskoti",
+  hero_image_alt: "Havolani joylashtiring yoki shunchaki saytlarni ko'rib chiqing. Creelbox dasturining URL ekrani va o'rnatilgan brauzeri, yuklab olish davom etmoqda.",
   hero_banner_line1: "Havolani joylashtiring,",
   hero_banner_line2: "yoki shunchaki ko'rib chiqing.",
   title: "YouTube va 2000 dan ortiq saytdan yuklab olish uchun ichki brauzerga ega bepul, ochiq kodli dastur. Windows, macOS va Linux uchun.",
@@ -102,7 +102,7 @@ export const uz = {
   chip_playlists: "Pleylistlar",
   chip_subtitles: "Subtitrlar",
   chip_sites: "+2000 sayt",
-  privacy_anonymous_reports: "**Kuzatuv yo'q.** Arroxy faqat foydalanuvchilarni sanash va muammolarni tuzatishga yordam beradigan anonim hisobotlarni yuboradi — havolalaringiz, videolaringiz, fayllaringiz yoki hisob ma'lumotlaringizni hech qachon yubormaydi. Hisobotlarni Sozlamalarda boshqarasiz.",
+  privacy_anonymous_reports: "**Kuzatuv yo'q.** Creelbox faqat foydalanuvchilarni sanash va muammolarni tuzatishga yordam beradigan anonim hisobotlarni yuboradi — havolalaringiz, videolaringiz, fayllaringiz yoki hisob ma'lumotlaringizni hech qachon yubormaydi. Hisobotlarni Sozlamalarda boshqarasiz.",
   privacy_explore_sign_ins: "Kashfiyot brauzeringizdan alohida o'z kirish seanslarini saqlaydi va siz doimo saytning o'z sahifasida tizimga kirasiz. Yuklab olish kirish seansidan faqat o'sha sayt uchun foydalanadi, uni har safar yangidan o'qiydi va keyin o'z nusxasini o'chiradi. Sozlamalarda Kashfiyot hisoblaridan chiqish saqlangan kirish seanslarini o'chiradi.",
   chip_browser_encoded: "Ichki%20brauzer",
   chip_signin_encoded: "O%27z%20hisobingiz",
@@ -120,15 +120,15 @@ export const uz = {
   badge_i18n_alt: "Tillar",
   discord_badge_text: "Discord hamjamiyatiga qo'shiling",
   discord_badge_encoded: "Discord%20hamjamiyatiga%20qo%27shiling",
-  cta_latest: "↓ Arroxy'ni o'rnating",
+  cta_latest: "↓ Creelbox'ni o'rnating",
   cta_website: "Veb-sayt",
-  website_url: "https://arroxy.com/",
+  website_url: "https://creelbox.com/",
   star_cta:
-    "Agar Arroxy vaqtingizni tejasa, ⭐ boshqalarga topishga yordam beradi.",
+    "Agar Creelbox vaqtingizni tejasa, ⭐ boshqalarga topishga yordam beradi.",
   ai_notice: "",
   last_updated: "Oxirgi yangilanish: {{LAST_UPDATED}}.",
   toc_heading: "Mundarija",
-  why_h2: "Nima uchun Arroxy",
+  why_h2: "Nima uchun Creelbox",
   features_h2: "Xususiyatlar",
   dl_h2: "O'rnatish va birinchi ishga tushirish",
   privacy_h2: "Maxfiylik",
@@ -149,23 +149,23 @@ export const uz = {
   why_table_note:
     "⚠️ = qisman yoki faqat pullik tarifda. 4K Video Downloader'da yopiq videolar uchun ilova ichida tizimga kirish pullik funksiya; ko'pchilik bepul yt-dlp GUI'lari faqat kuki faylini qabul qiladi yoki veb-brauzeringizdagi kukilarni o'qiydi.",
   why_summary:
-    "Arroxy bir narsa uchun yaratilgan: URL'ni joylaysizmi yoki videoni Explore'da topasizmi — natijada toza mahalliy fayl. Qo'shimcha takliflar yo'q, ma'lumot to'plash yo'q.",
+    "Creelbox bir narsa uchun yaratilgan: URL'ni joylaysizmi yoki videoni Explore'da topasizmi — natijada toza mahalliy fayl. Qo'shimcha takliflar yo'q, ma'lumot to'plash yo'q.",
   why_explore_h3: "Oddiy yt-dlp qobig'i qila olmaydigan narsa: Explore bo'limi",
   why_explore_intro:
-    "Ko'pchilik bepul YouTube yuklovchilari yt-dlp ustidagi URL maydonidan iborat. Arroxy ham yt-dlp'dan foydalanadi, lekin unda **Explore** ham bor — ilovaga o'rnatilgan, YouTube yoki boshqa istalgan saytni ochadigan brauzer. Explore URL maydoni qila olmaydigan imkoniyatlarni qo'shadi:",
+    "Ko'pchilik bepul YouTube yuklovchilari yt-dlp ustidagi URL maydonidan iborat. Creelbox ham yt-dlp'dan foydalanadi, lekin unda **Explore** ham bor — ilovaga o'rnatilgan, YouTube yoki boshqa istalgan saytni ochadigan brauzer. Explore URL maydoni qila olmaydigan imkoniyatlarni qo'shadi:",
   why_explore_1:
-    "**Kukilarni eksport qilmasdan, hisobingiz ko'ra oladigan videolar** — yopiq videolaringiz, “Keyinroq ko'rish” va “Yoqqanlar” ro'yxatlaringiz, yoshi tasdiqlangan hisobda yosh chegarali videolar hamda tizimga kirishni talab qiladigan boshqa saytlardagi sahifalar. Oddiy qobiqqa eksport qilingan cookies.txt kerak yoki u veb-brauzeringizdagi kukilarni o'qiydi. Arroxy'da Explore'da bir marta tizimga kirasiz, qolganini u o'zi bajaradi",
+    "**Kukilarni eksport qilmasdan, hisobingiz ko'ra oladigan videolar** — yopiq videolaringiz, “Keyinroq ko'rish” va “Yoqqanlar” ro'yxatlaringiz, yoshi tasdiqlangan hisobda yosh chegarali videolar hamda tizimga kirishni talab qiladigan boshqa saytlardagi sahifalar. Oddiy qobiqqa eksport qilingan cookies.txt kerak yoki u veb-brauzeringizdagi kukilarni o'qiydi. Creelbox'da Explore'da bir marta tizimga kirasiz, qolganini u o'zi bajaradi",
   why_explore_4:
     "**Havola nusxalash shart emas** — Explore'da video, pleylist yoki kanalni toping va bir bosishda yuklab oling yoki sahifadagi istalgan havolani o'ng tugma bilan bosing",
   why_explore_5:
     "**Kerak bo'lganda reklama blokeri** — qalqonni bir bossangiz, Explore sahifalarida reklama va kuzatuvchilar bloklanadi",
-  feat_explore_h3: "Explore: veb-saytlarni Arroxy ichida ko'rib chiqing",
-  feat_explore_1: "**Explore bo'limi** — YouTube yoki boshqa istalgan saytni Arroxy ichida ko'rib chiqing va topganingizni havola nusxalamasdan yuklab oling. **Yuklab olish · *profilingiz*** siz ko'rayotgan video, pleylist yoki kanalni navbatga qo'yadi; yonidagi o'q profilni almashtiradi, sehrli tayoqcha esa format, subtitr va boshqalarni tanlash uchun bosqichma-bosqich yuklab olishni ochadi",
+  feat_explore_h3: "Explore: veb-saytlarni Creelbox ichida ko'rib chiqing",
+  feat_explore_1: "**Explore bo'limi** — YouTube yoki boshqa istalgan saytni Creelbox ichida ko'rib chiqing va topganingizni havola nusxalamasdan yuklab oling. **Yuklab olish · *profilingiz*** siz ko'rayotgan video, pleylist yoki kanalni navbatga qo'yadi; yonidagi o'q profilni almashtiradi, sehrli tayoqcha esa format, subtitr va boshqalarni tanlash uchun bosqichma-bosqich yuklab olishni ochadi",
   feat_explore_6: "**O'ng tugma bilan yuklab olish** — Explore'dagi istalgan video, pleylist yoki kanal havolasini o'ng tugma bilan bosib, uni profilingiz bilan yuklab oling, **Profil bilan yuklab olish** orqali boshqa profilni tanlang, bosqichma-bosqich yuklab olishni oching yoki havolani nusxalang. Har bir videoni avval ochish shart emas",
   feat_explore_7:
-    "**Ixcham ko'rinish** — Explore asboblar panelidagi bir bosish Arroxy'ning yorliqlarini unga ko'chiradi va sahifaga ko'proq joy beradi",
+    "**Ixcham ko'rinish** — Explore asboblar panelidagi bir bosish Creelbox'ning yorliqlarini unga ko'chiradi va sahifaga ko'proq joy beradi",
   feat_explore_2: "**Manzil satri** — YouTube'da qidirish uchun yozing yoki istalgan veb-manzilni kiriting, shu sayt ochiladi",
-  feat_explore_3: "**Hisob talab qiladigan yuklamalar** — Explore'da bir marta tizimga kiring, shunda Arroxy hisobingiz ko'ra oladigan videolarni yuklab oladi: yopiq videolaringizni, hisob yoshi tasdiqlangan bo'lsa yosh chegarali videolarni hamda “Keyinroq ko'rish” va “Yoqqanlar” ro'yxatlaringizni. Boshqa saytlarga ham shu yerda kiring — ularning yuklamalari kerak bo'lganda shu kirishdan foydalanadi. Arroxy baribir avval tizimga kirmasdan yuklaydi va Explore orqali kirishingizdan faqat yuklab olish hisob tuzata oladigan tarzda muvaffaqiyatsiz bo'lganda foydalanadi",
+  feat_explore_3: "**Hisob talab qiladigan yuklamalar** — Explore'da bir marta tizimga kiring, shunda Creelbox hisobingiz ko'ra oladigan videolarni yuklab oladi: yopiq videolaringizni, hisob yoshi tasdiqlangan bo'lsa yosh chegarali videolarni hamda “Keyinroq ko'rish” va “Yoqqanlar” ro'yxatlaringizni. Boshqa saytlarga ham shu yerda kiring — ularning yuklamalari kerak bo'lganda shu kirishdan foydalanadi. Creelbox baribir avval tizimga kirmasdan yuklaydi va Explore orqali kirishingizdan faqat yuklab olish hisob tuzata oladigan tarzda muvaffaqiyatsiz bo'lganda foydalanadi",
   feat_explore_4: "**Qo'shimcha hisobdan foydalaning** — Explore'ning birinchi ekrani sababini tushuntiradi: hisob bilan yuklab olish o'sha hisob cheklanishi xavfini keltiradi. Kirishlaringizni unutmoqchi bo'lsangiz, istalgan payt Sozlamalardan Explore'dan chiqing",
   feat_explore_5: "**Reklama blokeri** — sukut bo'yicha o'chiq. Explore asboblar panelidagi qalqonni bir bossangiz, uning sahifalarida reklama va kuzatuvchilar bloklanadi, yuklab olishlarga ta'sir qilmaydi. YouTube tizimga kirgan hisoblar uchun reklama blokerlariga qarshilik qilishi mumkin",
   feat_quality_h3: "Sifat va formatlar",
@@ -186,12 +186,12 @@ export const uz = {
   feat_privacy_2: "Kirish yo'q, kukilar yo'q, Google hisob bog'liq emas",
   feat_privacy_3: "Fayllar siz tanlagan papkaga to'g'ridan-to'g'ri saqlanadi",
   feat_workflow_h3: "Ish oqimi",
-  feat_workflow_12: "**Global yuklab olish tezkor tugmasi** — istalgan ilovada havolani nusxalang va `Ctrl+Shift+D` (macOS'da `Cmd+Shift+D`) tugmalarini bosing; Arroxy oynani ochmasdan faol profilingiz bilan uni navbatga qo'shadi va bildirishnoma buni tasdiqlaydi. Sukut bo'yicha yoqilgan, qayta tayinlash mumkin",
+  feat_workflow_12: "**Global yuklab olish tezkor tugmasi** — istalgan ilovada havolani nusxalang va `Ctrl+Shift+D` (macOS'da `Cmd+Shift+D`) tugmalarini bosing; Creelbox oynani ochmasdan faol profilingiz bilan uni navbatga qo'shadi va bildirishnoma buni tasdiqlaydi. Sukut bo'yicha yoqilgan, qayta tayinlash mumkin",
   feat_workflow_1: "**Moslashuvchan boshlash rejimlari** — boshqariladigan bitta yuklab olish, playlist/kanal tanlagichi, URLlarni ommaviy joylash, saqlangan standartlar bilan Quick Download yoki Explore'da ko'rib chiqib yuklab olishni tanlang",
   feat_workflow_2:
     "**Markaziy yuklab olish navbati** — bitta, playlist, bulk yoki quick ishlarning barchasi jarayon, pauza, davom ettirish, bekor qilish, qayta urinish va ustuvorlik boshqaruvi uchun bir joyga tushadi",
   feat_workflow_3:
-    "**Bufer kuzatish** — video havolasini nusxalang, Arroxy'ga qaytganingizda u URL maydonini to'ldiradi, xohlamagan bo'lsangiz **Bekor qilish** bor. Arroxy band bo'lsa, havola siz “URL” bo'limiga qaytguningizcha kutadi (Sozlamalarda o'chiriladi)",
+    "**Bufer kuzatish** — video havolasini nusxalang, Creelbox'ga qaytganingizda u URL maydonini to'ldiradi, xohlamagan bo'lsangiz **Bekor qilish** bor. Creelbox band bo'lsa, havola siz “URL” bo'limiga qaytguningizcha kutadi (Sozlamalarda o'chiriladi)",
   feat_workflow_4:
     "**URL'larni avtomatik tozalash** — kuzatish parametrlarini olib tashlaydi (`si`, `pp`, `utm_*`, `fbclid`, `gclid`) va `youtube.com/redirect` havolalarini ochadi",
   feat_workflow_5:
@@ -205,17 +205,17 @@ export const uz = {
   feat_workflow_9:
     "**Fayl nomi shablonlari** — `{title}`, `{uploader}`, `{id}`, `{date}`, `{year}`, `{resolution}`, `{site}`, `{categories}`, `{artist}`, `{album}`, `{track}` va `{playlist_index}` yordamida yuklamalarni o‘zingiz xohlagancha nomlang, umumiy yoki har bir yuklab olish profili uchun alohida",
   feat_workflow_10:
-    "**Bir vaqtda yuklamalar va avtomatik qayta urinish** — navbatdagi nechta yuklama bir vaqtda ishlashini tanlang va tarmoq yoki server nosozligiga uchragan yuklamani Arroxy har urinishdan oldin uzoqroq kutib qayta urinib ko'rsin",
+    "**Bir vaqtda yuklamalar va avtomatik qayta urinish** — navbatdagi nechta yuklama bir vaqtda ishlashini tanlang va tarmoq yoki server nosozligiga uchragan yuklamani Creelbox har urinishdan oldin uzoqroq kutib qayta urinib ko'rsin",
   feat_workflow_11:
     "**Har bir video uchun pleylist profillari** — pleylistdagi har bir videoga butun ro'yxat uchun bitta sozlama o'rniga o'z yuklash profilini bering, shunda bitta bosqichda ba'zilarini to'liq sifatda arxivlab, qolganlarini faqat audio sifatida saqlash mumkin",
   feat_workflow_13: "**Quick Download fonda ishlaydi** — havola darhol Yuklamalarda paydo bo'lib, o'sha yerda tayyorlanadi, **Ko'rish** tugmali xabar buni tasdiqlaydi va URL maydoni keyingi havola uchun tozalanadi. Oldingilari tayyorlanayotganda xohlagancha boshlang",
-  feat_workflow_14: "**Yuklamalar nimaga e'tibor kerakligini aytadi** — Arroxy havolani o'qiy olmasa, uning qatori sababini aytadi va yechimni taklif qiladi: Qayta urinish, kukilarni yoqish yoki Explore'da kirish. Kukilar o'chiq bo'lsa, **Explore orqali kirish** tizimga kirganingizdan keyin buni siz uchun qayta urinadi. Yuklash limitingizdan uzun pleylist o'z qatorida kutadi, siz hammasini, birinchilarini yoki ko'rib chiqishni tanlaysiz. Yuklamalar bo'limi sizni kutayotgan qatorlarni sanaydi",
+  feat_workflow_14: "**Yuklamalar nimaga e'tibor kerakligini aytadi** — Creelbox havolani o'qiy olmasa, uning qatori sababini aytadi va yechimni taklif qiladi: Qayta urinish, kukilarni yoqish yoki Explore'da kirish. Kukilar o'chiq bo'lsa, **Explore orqali kirish** tizimga kirganingizdan keyin buni siz uchun qayta urinadi. Yuklash limitingizdan uzun pleylist o'z qatorida kutadi, siz hammasini, birinchilarini yoki ko'rib chiqishni tanlaysiz. Yuklamalar bo'limi sizni kutayotgan qatorlarni sanaydi",
   feat_workflow_15:
-    "**Videoning faqat bir qismini yuklab oling** — Format ekranida boshi va oxirini yoki bobni tanlang, Arroxy faqat shu oraliqni saqlaydi, fayl nomida video ID dan keyin oraliq ko'rsatiladi. Kesimlar eng yaqin keyframega tushadi; buning o'rniga qayta kodlash uchun aniq kesishni yoqing",
+    "**Videoning faqat bir qismini yuklab oling** — Format ekranida boshi va oxirini yoki bobni tanlang, Creelbox faqat shu oraliqni saqlaydi, fayl nomida video ID dan keyin oraliq ko'rsatiladi. Kesimlar eng yaqin keyframega tushadi; buning o'rniga qayta kodlash uchun aniq kesishni yoqing",
   feat_workflow_16:
     "**Tugallangan yuklamalarni avtomatik olib tashlash** — ixtiyoriy: tugallangan yuklama 5 soniyadan keyin ro'yxatdan chiqadi. Fayllari diskda qoladi, muvaffaqiyatsiz yuklamalar esa ro'yxatda qoladi",
   feat_workflow_17:
-    "**Yuklamalarda Hajm va Yo‘q** — saralash mumkin bo'lgan **Hajm** ustuni har bir yuklama qancha joy egallashini ko'rsatadi, **Yo‘q** esa Arroxy'dan tashqarida ko'chirilgan yoki o'chirilgan fayllarni belgilaydi",
+    "**Yuklamalarda Hajm va Yo‘q** — saralash mumkin bo'lgan **Hajm** ustuni har bir yuklama qancha joy egallashini ko'rsatadi, **Yo‘q** esa Creelbox'dan tashqarida ko'chirilgan yoki o'chirilgan fayllarni belgilaydi",
   feat_workflow_18:
     "**Aurora yoki Minimalistik, qorong'i yoki yorug'** — harakatlanuvchi osmon ustidagi shisha panellar yoki sokin yaxlit sirtlar; pastki qatordan almashtiring. Grafik tezlatgichsiz kompyuterlar avtomatik ravishda Minimalistik rejimni oladi",
   feat_workflow_19:
@@ -241,7 +241,7 @@ export const uz = {
   feat_sites_3:
     "**Faqat audio va subtitrlar** har qanday qo'llab-quvvatlanadigan saytda ishlaydi, nafaqat YouTube'da",
   feat_sites_4:
-    "Sayt o'zgarsa, yt-dlp har hafta tuzatishlar chiqaradi va Arroxy ishga tushganda binarni avtomatik yangilaydi",
+    "Sayt o'zgarsa, yt-dlp har hafta tuzatishlar chiqaradi va Creelbox ishga tushganda binarni avtomatik yangilaydi",
   shot1_cap:
     "<b>Tezkor yuklab olish bosh sahifasi</b><br/>URL joylang va faol profilingiz bilan darhol yuklab oling",
   shot2_cap:
@@ -254,13 +254,13 @@ export const uz = {
     "<b>Ommaviy URL rejimi</b><br/>Ro'yxat joylang, nusxalarni avtomatik olib tashlang, hammasini birato'la navbatga qo'ying",
   shot6_cap:
     "<b>Parallel yuklash navbati</b><br/>Bir vaqtning o'zida bir nechta yuklash, jonli jarayon bilan",
-  hotkey_fig_alt: "Arroxy global yuklab olish tezkor tugmasi — Windows va Linux'da Ctrl+Shift+D, macOS'da Cmd+Shift+D, nusxalangan havolani to'g'ridan-to'g'ri yuklab olish navbatiga yuboradi",
+  hotkey_fig_alt: "Creelbox global yuklab olish tezkor tugmasi — Windows va Linux'da Ctrl+Shift+D, macOS'da Cmd+Shift+D, nusxalangan havolani to'g'ridan-to'g'ri yuklab olish navbatiga yuboradi",
   hotkey_fig_cap: "<b>Global yuklab olish tezkor tugmasi</b><br/>Istalgan joyda havolani nusxalang, bir marta bosing — u navbatga tushadi va yuklab olina boshlaydi",
   shot7_cap: "<b>Har bir video uchun pleylist profillari</b><br/>Har bir videoga o'z profilini bering — ba'zilarini 4K'da arxivlang, qolganini faqat audio sifatida saqlang",
-  shot8_cap: "<b>Explore</b><br/>YouTube yoki boshqa istalgan saytni Arroxy ichida ko'ring va turgan sahifangizni faol profilingiz bilan yuklab oling",
+  shot8_cap: "<b>Explore</b><br/>YouTube yoki boshqa istalgan saytni Creelbox ichida ko'ring va turgan sahifangizni faol profilingiz bilan yuklab oling",
   shot9_cap: "<b>Explore'ning birinchi ekrani</b><br/>Explore'ga qisqa nazar va nega qo'shimcha hisob xavfsizroq kirish ekani",
   shot10_cap: "<b>Yuklamalar nimaga e'tibor kerakligini aytadi</b><br/>Havolalar fonda tayyorlanadi; muvaffaqiyatsizi yechimini taklif qiladi, uzun pleylist esa tanlovingizni kutadi",
-  shot11_cap: "<b>Videoning faqat bir qismini yuklab oling</b><br/>Boshlanish va tugash yoki bobni tanlang — Arroxy faqat shu oraliqni saqlaydi",
+  shot11_cap: "<b>Videoning faqat bir qismini yuklab oling</b><br/>Boshlanish va tugash yoki bobni tanlang — Creelbox faqat shu oraliqni saqlaydi",
   shot12_cap: "<b>Profil muharriri</b><br/>Profilni sozlang: fayl turi, ruxsat, taglavhalar, saqlash joyi, fayl nomi shabloni va boshqalar",
   shot13_cap: "<b>Qorong'i yoki yorug', shisha yoki oddiy</b><br/>Tanlash uchun to'rt ko'rinish: harakatlanuvchi osmon ustidagi shisha panellar yoki sokin oddiy sirtlar, har biri qorong'i va yorug' rejimda",
   shot14_cap: "<b>60 fps’da 8K HDR</b><br/>Video taklif qiladigan har bir sifat, kodek va HDR oqimi yonma-yon",
@@ -269,7 +269,7 @@ export const uz = {
   dl_oneline_note:
     "To'plamlar faqat x86_64 uchun. `curl` yo'qmi? `curl -fsSL` o'rniga `wget -qO-` ishlating.",
   dl_win_scoop:
-    "Scoop'ni afzal ko'rasizmi? `scoop bucket add arroxy https://github.com/antonio-orionus/scoop-bucket && scoop install arroxy`",
+    "Scoop'ni afzal ko'rasizmi? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`",
   dl_win_format: "O'rnatuvchi (NSIS) yoki Portable `.exe`",
   dl_mac_format: "`.dmg` (Intel + Apple Silicon)",
   dl_linux_format: "`.AppImage` yoki `.flatpak` (qumloq muhitda)",
@@ -296,26 +296,26 @@ export const uz = {
     "**Tavsiya:** avtomatik yangilanishlar va tezroq ishga tushish uchun NSIS o'rnatuvchisidan foydalaning. O'rnatishsiz, reyestrg'a ta'sir qilmaydigan variant uchun portable `.exe` dan foydalaning.",
   dl_win_smartscreen_h4: "Windows SmartScreen ogohlantirishи",
   dl_win_smartscreen_intro:
-    'Birinchi ishga tushirishda **"Windows protected your PC"** yoki **"Unknown publisher"** xabarini ko\'rishingiz mumkin. Bu `Arroxy-win-x64-Setup.exe` va `Arroxy-win-x64-Portable.exe` ikkisiga ham tegishli. Arroxy bepul va ochiq manbali dastur bo\'lib, Windows qurilmalari pulli sertifikat bilan imzolanmagan, shuning uchun SmartScreen ularni belgilaydi. Bu Arroxy xavfli ekanligini **avtomatik ravishda** anglatmaydi. Davom etish uchun:',
+    'Birinchi ishga tushirishda **"Windows protected your PC"** yoki **"Unknown publisher"** xabarini ko\'rishingiz mumkin. Bu `Creelbox-win-x64-Setup.exe` va `Creelbox-win-x64-Portable.exe` ikkisiga ham tegishli. Creelbox bepul va ochiq manbali dastur bo\'lib, Windows qurilmalari pulli sertifikat bilan imzolanmagan, shuning uchun SmartScreen ularni belgilaydi. Bu Creelbox xavfli ekanligini **avtomatik ravishda** anglatmaydi. Davom etish uchun:',
   dl_win_smartscreen_step1: "**More info** tugmasini bosing.",
   dl_win_smartscreen_step2: "**Run anyway** tugmasini bosing.",
   dl_win_smartscreen_official:
-    "Arroxy'ni faqat rasmiy GitHub Releases sahifasidan yuklab oling. Agar faylni boshqa saytdan olgan bo'lsangiz yoki kimdir sizga yuborgan bo'lsa, uni o'chirib, rasmiy manbadan yangi nusxa yuklab oling. Manba kodi ommaviy, shuning uchun xohlasangiz o'zingiz tekshirishingiz yoki Arroxy'ni mustaqil qurishingiz mumkin.",
+    "Creelbox'ni faqat rasmiy GitHub Releases sahifasidan yuklab oling. Agar faylni boshqa saytdan olgan bo'lsangiz yoki kimdir sizga yuborgan bo'lsa, uni o'chirib, rasmiy manbadan yangi nusxa yuklab oling. Manba kodi ommaviy, shuning uchun xohlasangiz o'zingiz tekshirishingiz yoki Creelbox'ni mustaqil qurishingiz mumkin.",
   dl_macos_h3: "macOS da birinchi ishga tushirish",
   dl_macos_warning:
-    "Arroxy hali kod imzosiga ega emas, shuning uchun macOS Gatekeeper birinchi ishga tushirishda app shikastlangandek ogohlantirish ko'rsatishi mumkin. Bu kutilgan holat — fayllar haqiqatan shikastlanganini anglatmaydi.",
+    "Creelbox hali kod imzosiga ega emas, shuning uchun macOS Gatekeeper birinchi ishga tushirishda app shikastlangandek ogohlantirish ko'rsatishi mumkin. Bu kutilgan holat — fayllar haqiqatan shikastlanganini anglatmaydi.",
   dl_macos_m1_h4: "Terminal usuli:",
   dl_macos_step1:
-    "Ochilgan DMG ichidagi `Arroxy.app` ni `/Applications` ga sudrab o'tkazing.",
+    "Ochilgan DMG ichidagi `Creelbox.app` ni `/Applications` ga sudrab o'tkazing.",
   dl_macos_step2:
-    "Terminalni ochib `sudo xattr -dr com.apple.quarantine /Applications/Arroxy.app` ni ishga tushiring.",
-  dl_macos_step3: "`open /Applications/Arroxy.app` ni ishga tushiring.",
+    "Terminalni ochib `sudo xattr -dr com.apple.quarantine /Applications/Creelbox.app` ni ishga tushiring.",
+  dl_macos_step3: "`open /Applications/Creelbox.app` ni ishga tushiring.",
   dl_macos_step4:
-    "Agar app yo'li boshqacha bo'lsa, `/Applications/Arroxy.app` ni o'zingiz o'rnatgan yo'l bilan almashtiring.",
+    "Agar app yo'li boshqacha bo'lsa, `/Applications/Creelbox.app` ni o'zingiz o'rnatgan yo'l bilan almashtiring.",
   dl_macos_step5:
     "`sudo` so'rasa, Mac parolingizni kiriting.",
   dl_macos_after:
-    "Quarantine olib tashlangandan keyin Arroxy odatdagidek ochiladi.",
+    "Quarantine olib tashlangandan keyin Creelbox odatdagidek ochiladi.",
   dl_macos_m2_h4: "Terminal usuli:",
   dl_macos_note:
     "macOS qurilmalari Apple Silicon va Intel runnerlarida CI orqali ishlab chiqariladi. Muammolarga duch kelsangiz, iltimos [muammo oching](../../issues) — macOS foydalanuvchilaridan qayta aloqa macOS test siklini faol shakllantiradi.",
@@ -331,9 +331,9 @@ export const uz = {
   dl_linux_arch_note: "**Relizlar sahifasidagi Linux yuklamalari faqat x86_64 uchun.** ARM64 qurilmalarida (Raspberry Pi, Asahi Linux) Flatpak o'rnatiladi, lekin ishga tushirishda `bwrap: execvp ldconfig: Exec format error` xatosi bilan tugaydi.",
   dl_warning_h3: "Nima uchun ogohlantirish ko'rishingiz mumkin",
   dl_warning_p1:
-    "Arroxy ochiq manbali va GPLv3 litsenziyali. Windows va macOS qurilmalari **kod imzolanmagan** — Apple Developer ID va Windows EV kod imzolash sertifikatlari har biri yiliga yuzlab dollarga tushadi, buni mustaqil loyiha o'z hisobidan to'laydi. Bu imzolarsiz, Windows SmartScreen va macOS Gatekeeper birinchi ishga tushirishda ogohlantiradi. Ogohlantirishlar *operatsion tizimingiz nashriyotchini tanib olmasligini* anglatadi — bu Arroxy zararli dastur ekanligini anglatmaydi.",
+    "Creelbox ochiq manbali va GPLv3 litsenziyali. Windows va macOS qurilmalari **kod imzolanmagan** — Apple Developer ID va Windows EV kod imzolash sertifikatlari har biri yiliga yuzlab dollarga tushadi, buni mustaqil loyiha o'z hisobidan to'laydi. Bu imzolarsiz, Windows SmartScreen va macOS Gatekeeper birinchi ishga tushirishda ogohlantiradi. Ogohlantirishlar *operatsion tizimingiz nashriyotchini tanib olmasligini* anglatadi — bu Creelbox zararli dastur ekanligini anglatmaydi.",
   dl_warning_p2:
-    "Arroxy ni o'zingiz tekshirishning uch yo'li, ortib boruvchi qat'iylikda:\n\n- **Manbani o'qing.** Har bir satr [GitHub](https://github.com/antonio-orionus/Arroxy) da mavjud va siz [manbadan yaratishingiz](#tech) mumkin.\n- **SHA256 ni tekshiring.** Faylingizni e'lon qilingan [`SHA256SUMS`](../../releases/latest) bilan solishtiring — pastdagi [Yuklab olishingizni tekshiring](#verify) ga qarang.\n- **Uchinchi tomon skanini o'tkazing.** Faylni [VirusTotal](https://www.virustotal.com) ga yuklang.",
+    "Creelbox ni o'zingiz tekshirishning uch yo'li, ortib boruvchi qat'iylikda:\n\n- **Manbani o'qing.** Har bir satr [GitHub](https://github.com/MFayizE/Creelbox) da mavjud va siz [manbadan yaratishingiz](#tech) mumkin.\n- **SHA256 ni tekshiring.** Faylingizni e'lon qilingan [`SHA256SUMS`](../../releases/latest) bilan solishtiring — pastdagi [Yuklab olishingizni tekshiring](#verify) ga qarang.\n- **Uchinchi tomon skanini o'tkazing.** Faylni [VirusTotal](https://www.virustotal.com) ga yuklang.",
 
   dl_win_first_h3: "Windows da birinchi ishga tushirish",
   shot_smartscreen_more_alt:
@@ -342,33 +342,33 @@ export const uz = {
     "More info kengaytirilgandan so'ng SmartScreen dialogi, \"Run anyway\" tugmasi ko'rsatilgan holda",
   dl_win_defender_h4: "Windows Defender fayl ni belgilasa yoki olib tashlasa",
   dl_win_defender_p:
-    "Defender evristikasi ba'zida imzalanmagan NSIS o'rnatuvchilari va Electron portableni shubhali deb belgilaydi. Agar Defender `Arroxy-win-x64-Setup.exe` yoki `Arroxy-win-x64-Portable.exe` ni karantinga olsa, uni **Windows Security → Virus & threat protection → Protection history** dan qayta tiklang, so'ng Arroxy bajariladigan faylini **Manage settings → Add or remove exclusions** ostida ruxsat etilgan element sifatida qo'shing. SmartScreen singari, bu ham aniqlanmagan zararli dastur emas, balki etishmayotgan nashriyotchi imzosi sababli yuzaga keladi.",
+    "Defender evristikasi ba'zida imzalanmagan NSIS o'rnatuvchilari va Electron portableni shubhali deb belgilaydi. Agar Defender `Creelbox-win-x64-Setup.exe` yoki `Creelbox-win-x64-Portable.exe` ni karantinga olsa, uni **Windows Security → Virus & threat protection → Protection history** dan qayta tiklang, so'ng Creelbox bajariladigan faylini **Manage settings → Add or remove exclusions** ostida ruxsat etilgan element sifatida qo'shing. SmartScreen singari, bu ham aniqlanmagan zararli dastur emas, balki etishmayotgan nashriyotchi imzosi sababli yuzaga keladi.",
 
   dl_macos_first_h3: "macOS da birinchi ishga tushirish",
   dl_macos_intro:
-    "Arroxy hali macOS uchun kod imzolanmagan, shuning uchun Gatekeeper DMG dan o'rnatgandan keyin qo'rqinchli *\"Arroxy.app is damaged and can't be opened\"* dialogini ko'rsatishi mumkin. Bu xabar macOS imzolanmagan appni quarantine qilganini anglatadi; app fayllari haqiqatan shikastlanganini anglatmaydi. Hozirgi macOSlarda ishonchli tuzatish Terminal orqali:",
+    "Creelbox hali macOS uchun kod imzolanmagan, shuning uchun Gatekeeper DMG dan o'rnatgandan keyin qo'rqinchli *\"Creelbox.app is damaged and can't be opened\"* dialogini ko'rsatishi mumkin. Bu xabar macOS imzolanmagan appni quarantine qilganini anglatadi; app fayllari haqiqatan shikastlanganini anglatmaydi. Hozirgi macOSlarda ishonchli tuzatish Terminal orqali:",
   dl_macos_sequoia_h4: "Hozirgi macOS uchun Terminal tuzatishi",
   dl_macos_sequoia_intro:
-    "Arroxy ni Applications ga ko'chirgandan keyin Terminaldan foydalaning:",
+    "Creelbox ni Applications ga ko'chirgandan keyin Terminaldan foydalaning:",
   dl_macos_sequoia_step1:
-    "O'rnatilgan DMG dan `Arroxy.app` ni `/Applications` ga torting.",
+    "O'rnatilgan DMG dan `Creelbox.app` ni `/Applications` ga torting.",
   dl_macos_sequoia_step2:
     "Terminalni ochib ushbu ikki buyruqni bajaring:",
   dl_macos_sequoia_step3:
-    "Arroxy ni ishga tushirish uchun `open /Applications/Arroxy.app` ni bajaring.",
+    "Creelbox ni ishga tushirish uchun `open /Applications/Creelbox.app` ni bajaring.",
   dl_macos_sequoia_step4:
-    "Agar app yo'li boshqacha bo'lsa, `/Applications/Arroxy.app` ni o'zingiz o'rnatgan yo'l bilan almashtiring.",
+    "Agar app yo'li boshqacha bo'lsa, `/Applications/Creelbox.app` ni o'zingiz o'rnatgan yo'l bilan almashtiring.",
   dl_macos_sonoma_h4: "Eski macOS uchun Terminal tuzatishi",
   dl_macos_sonoma_step1:
-    "O'rnatilgan DMG dan `Arroxy.app` ni `/Applications` ga torting.",
+    "O'rnatilgan DMG dan `Creelbox.app` ni `/Applications` ga torting.",
   dl_macos_sonoma_step2:
-    "Terminalni ochib `/Applications/Arroxy.app` dan quarantine ni olib tashlang.",
+    "Terminalni ochib `/Applications/Creelbox.app` dan quarantine ni olib tashlang.",
   dl_macos_sonoma_step3:
-    "Quarantine olib tashlangandan keyin Arroxy ni Terminal yoki Finder orqali ishga tushiring.",
+    "Quarantine olib tashlangandan keyin Creelbox ni Terminal yoki Finder orqali ishga tushiring.",
   dl_macos_damaged_h4:
     "Gatekeeper quarantine tuzatishi",
   dl_macos_damaged_p:
-    "Birinchi buyruq o'rnatilgan Arroxy nusxasidan quarantine atributini olib tashlaydi. Ikkinchisi appni ishga tushiradi. `sudo` Mac parolingizni so'rashi mumkin; Terminal parol yozayotganingizda belgilarni ko'rsatmaydi.",
+    "Birinchi buyruq o'rnatilgan Creelbox nusxasidan quarantine atributini olib tashlaydi. Ikkinchisi appni ishga tushiradi. `sudo` Mac parolingizni so'rashi mumkin; Terminal parol yozayotganingizda belgilarni ko'rsatmaydi.",
   dl_macos_arch_note:
     "**Apple Silicon va Intel:** M seriyali Mac da (M1 / M2 / M3 / M4) `arm64` DMG ni yuklab oling. Intel Mac larda `x64` DMG ni yuklab oling. Noto'g'ri qurilmani ishga tushirish Rosetta orqali ishlaydi, lekin sezilarli darajada sekinroq.",
 
@@ -393,9 +393,9 @@ export const uz = {
   faq_q1: "Bu haqiqatan ham bepulmi?",
   faq_a1:
     "Ha — GPLv3 litsenziyalangan, premium daraja yo'q, xususiyat cheklash yo'q.",
-  faq_q11: "Arroxy boshqa yt-dlp GUI'laridan nimasi bilan farq qiladi?",
+  faq_q11: "Creelbox boshqa yt-dlp GUI'laridan nimasi bilan farq qiladi?",
   faq_a11:
-    "Ko'pchilik bepul yt-dlp GUI'lari faqat havola qabul qiladigan qobiqlardir. Arroxy bunga **Explore**'ni qo'shadi — ilovaga o'rnatilgan, YouTube yoki boshqa istalgan saytni ochadigan brauzer: havola nusxalamasdan ko'rib chiqasiz va yuklab olasiz, u yerda bir marta tizimga kirib, hisobingiz ko'ra oladigan videolarni, masalan, yopiq videolaringizni hamda “Keyinroq ko'rish” va “Yoqqanlar” ro'yxatlaringizni kukilarni eksport qilmasdan yuklab olasiz. [Nima uchun Arroxy](#why) bo'limiga qarang.",
+    "Ko'pchilik bepul yt-dlp GUI'lari faqat havola qabul qiladigan qobiqlardir. Creelbox bunga **Explore**'ni qo'shadi — ilovaga o'rnatilgan, YouTube yoki boshqa istalgan saytni ochadigan brauzer: havola nusxalamasdan ko'rib chiqasiz va yuklab olasiz, u yerda bir marta tizimga kirib, hisobingiz ko'ra oladigan videolarni, masalan, yopiq videolaringizni hamda “Keyinroq ko'rish” va “Yoqqanlar” ro'yxatlaringizni kukilarni eksport qilmasdan yuklab olasiz. [Nima uchun Creelbox](#why) bo'limiga qarang.",
   faq_q2: "Qanday video sifatlarini yuklab olishim mumkin?",
   faq_a2:
     "YouTube uzatadigan har qanday narsa: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p va faqat audio. 60 fps va HDR oqimlari o'zgarmagan holda saqlanadi, bosqichma-bosqich yuklab olish esa har bir ruxsatda AV1, VP9 yoki H.264 ni tanlash imkonini beradi.",
@@ -403,12 +403,12 @@ export const uz = {
   faq_a3:
     "Ha. Format menyusidan *faqat audio* ni tanlang va MP3, M4A/AAC, Opus yoki WAV ni belgilang.",
   faq_q4: "Hisob talab qiladigan YouTube videolarini qanday yuklab olaman?",
-  faq_a4: "Explore bo'limida bir marta tizimga kiring. Shunda Arroxy hisobingiz ko'ra oladigan videolarni yuklab oladi: yopiq videolaringizni, hisob yoshi tasdiqlangan bo'lsa yosh chegarali videolarni hamda “Keyinroq ko'rish” va “Yoqqanlar” ro'yxatlaringizni. U tizimga kirishdan faqat yuklab olish hisob tuzata oladigan tarzda muvaffaqiyatsiz bo'lganda foydalanadi; qolgan hamma narsa avvalgidek yuklanadi. Bu kuki sozlamalarida birinchi turadigan va Tavsiya etiladi deb belgilangan **Explore orqali kirish** variantidir, Arroxy uni Explore'ni birinchi ochganingizda siz uchun tanlaydi. yt-dlp wiki sahifasida [tizimga kirilgan holatdagi avtomatlashtirish Google hisobini belgilashi mumkinligi haqida ogohlantirish berilgan](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), shuning uchun qo'shimcha hisob xavfsizroq tanlovdir.",
+  faq_a4: "Explore bo'limida bir marta tizimga kiring. Shunda Creelbox hisobingiz ko'ra oladigan videolarni yuklab oladi: yopiq videolaringizni, hisob yoshi tasdiqlangan bo'lsa yosh chegarali videolarni hamda “Keyinroq ko'rish” va “Yoqqanlar” ro'yxatlaringizni. U tizimga kirishdan faqat yuklab olish hisob tuzata oladigan tarzda muvaffaqiyatsiz bo'lganda foydalanadi; qolgan hamma narsa avvalgidek yuklanadi. Bu kuki sozlamalarida birinchi turadigan va Tavsiya etiladi deb belgilangan **Explore orqali kirish** variantidir, Creelbox uni Explore'ni birinchi ochganingizda siz uchun tanlaydi. yt-dlp wiki sahifasida [tizimga kirilgan holatdagi avtomatlashtirish Google hisobini belgilashi mumkinligi haqida ogohlantirish berilgan](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), shuning uchun qo'shimcha hisob xavfsizroq tanlovdir.",
   faq_q5: "YouTube nimadir o'zgartirsa ham ishlashda davom etadimi?",
-  faq_a5: "yt-dlp ishga tushirishda avtomatik yangilanadi, va YouTube biror narsani o'zgartirganda Arroxy tezlik bilan tuzatishlarni chiqaradi. Yuklab olish uchun tizimga kirish kerak bo'lganda, Explore'da tizimga kirgan bo'lsangiz Arroxy Explore orqali kirishingizdan foydalanadi, fayldagi yoki brauzeringizdagi kukilar esa kuki sozlamalarida mavjud.",
-  faq_q6: "Arroxy qanday tillarda mavjud?",
+  faq_a5: "yt-dlp ishga tushirishda avtomatik yangilanadi, va YouTube biror narsani o'zgartirganda Creelbox tezlik bilan tuzatishlarni chiqaradi. Yuklab olish uchun tizimga kirish kerak bo'lganda, Explore'da tizimga kirgan bo'lsangiz Creelbox Explore orqali kirishingizdan foydalanadi, fayldagi yoki brauzeringizdagi kukilar esa kuki sozlamalarida mavjud.",
+  faq_q6: "Creelbox qanday tillarda mavjud?",
   faq_a6:
-    "{{LANG_COUNT}} til darhol mavjud: {{LANG_NAME_LIST}}. Arroxy birinchi ishga tushirilganda operatsion tizimingiz tilini avtomatik aniqlaydi, va tilni asboblar panelidagi tanlagichdan istalgan vaqtda almashtirishingiz mumkin. Runtime locale JSON src/shared/i18n/locales/ ichida, tarjimonlar uchun PO catalog esa i18n/locales/ ichida — hissa qo‘shish uchun GitHub’da PR oching.",
+    "{{LANG_COUNT}} til darhol mavjud: {{LANG_NAME_LIST}}. Creelbox birinchi ishga tushirilganda operatsion tizimingiz tilini avtomatik aniqlaydi, va tilni asboblar panelidagi tanlagichdan istalgan vaqtda almashtirishingiz mumkin. Runtime locale JSON src/shared/i18n/locales/ ichida, tarjimonlar uchun PO catalog esa i18n/locales/ ichida — hissa qo‘shish uchun GitHub’da PR oching.",
   faq_q7: "Boshqa narsalarni o'rnatishim kerakmi?",
   faq_a7:
     "Yo‘q. yt-dlp, ffmpeg va ffprobe birinchi ishga tushirishda avtomatik yuklab olinadi va kompyuteringizda keshlanadi. Undan keyin qo‘shimcha sozlash shart emas.",
@@ -417,7 +417,7 @@ export const uz = {
     "Ha — ikkalasi ham. Playlist yoki kanal URLini joylang (masalan, `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); nechta yozuv skanerlanishini tanlang, keyin butun ro‘yxatni navbatga qo‘ying yoki alohida videolarni tanlang. Sana oralig‘i filtrlari tez orada keladi.",
   faq_q9: 'macOS "ilova shikastlangan" deydi — nima qilaman?',
   faq_a9:
-    "Bu macOS Gatekeeper imzolanmagan appni bloklayotgani, haqiqiy shikastlanish emas. Quarantine ni olib tashlash va Arroxy ni ishga tushirish uchun Terminal buyruqlari [macOS first launch](#macos-first-launch) bo'limida.",
+    "Bu macOS Gatekeeper imzolanmagan appni bloklayotgani, haqiqiy shikastlanish emas. Quarantine ni olib tashlash va Creelbox ni ishga tushirish uchun Terminal buyruqlari [macOS first launch](#macos-first-launch) bo'limida.",
   faq_q10: "YouTube videolarini yuklab olish qonuniyimi?",
   faq_a10:
     "Bu mamlakatingizga va nimani yuklab olishingizga bog'liq. Faqat o'zingizga tegishli kontentni, yuklab olish uchun litsenziyalangan kontentni yoki mamlakatingiz qonunlari nusxalashga ruxsat beradigan kontentni yuklab oling. YouTube ning [Foydalanish Shartlari](https://www.youtube.com/t/terms) va mahalliy mualliflik huquqi qonunlariga rioya qilish uchun o'zingiz javobgarsiz. [Foydalanish shartlari](#terms) bo'limiga qarang.",
@@ -438,15 +438,15 @@ export const uz = {
   plan_r5_name: "**Rejalashtirilgan yuklab olishlar**",
   plan_r5_desc: "Navbatni belgilangan vaqtda boshlash (tunda ishlash)",
   plan_r9_name: "**AUR paketi**",
-  plan_r9_desc: "Arch Linux va Omarchy'ga `yay -S arroxy-bin` orqali o'rnatish",
+  plan_r9_desc: "Arch Linux va Omarchy'ga `yay -S creelbox-bin` orqali o'rnatish",
   plan_cta:
     "Xayyolizda xususiyat bormi? [So'rov yuboring](../../issues) — jamiyat ishtiroki ustuvorlikni belgilaydi.",
   tech_content: TECH_CONTENT,
-  support_h2: "Arroxy'ni qo'llab-quvvatlash",
-  support_line: "Arroxy bepul va GPLv3 litsenziyasi ostida tarqatiladi — reklama yo'q, kuzatuv yo'q, pullik versiya yo'q. Agar u vaqtingizni tejasa, ishlanmani Bitcoin, Tron yoki Ethereum orqali qo'llab-quvvatlashingiz mumkin: manzillar [DONATE.md](DONATE.md) faylida keltirilgan va bu ular uchun yagona rasmiy manbadir. Arroxy hech qachon sizga manzilni elektron pochta yoki shaxsiy xabar orqali yubormaydi. Repozitoriyga yulduzcha qo'yish, xatolar haqida xabar berish va tarjimalarni yaxshilash ham xuddi shunday yordam beradi.",
+  support_h2: "Creelbox'ni qo'llab-quvvatlash",
+  support_line: "Creelbox bepul va GPLv3 litsenziyasi ostida tarqatiladi — reklama yo'q, kuzatuv yo'q, pullik versiya yo'q. Agar u vaqtingizni tejasa, ishlanmani Bitcoin, Tron yoki Ethereum orqali qo'llab-quvvatlashingiz mumkin: manzillar [DONATE.md](DONATE.md) faylida keltirilgan va bu ular uchun yagona rasmiy manbadir. Creelbox hech qachon sizga manzilni elektron pochta yoki shaxsiy xabar orqali yubormaydi. Repozitoriyga yulduzcha qo'yish, xatolar haqida xabar berish va tarjimalarni yaxshilash ham xuddi shunday yordam beradi.",
   tos_h2: "Foydalanish shartlari",
   tos_note:
-    "Arroxy faqat shaxsiy, xususiy foydalanish uchun mo'ljallangan vosita. Siz yuklab olishlaringiz YouTube ning [Foydalanish Shartlari](https://www.youtube.com/t/terms) va yurisdiktsiyangizning mualliflik huquqi qonunlariga muvofiqligini ta'minlash uchun yagona javobgarsiz. Arroxy ni foydalanish huquqingiz bo'lmagan kontentni yuklab olish, ko'paytirish yoki tarqatish uchun ishlatmang. Ishlab chiquvchilar har qanday suiiste'mollik uchun javobgar emas.",
+    "Creelbox faqat shaxsiy, xususiy foydalanish uchun mo'ljallangan vosita. Siz yuklab olishlaringiz YouTube ning [Foydalanish Shartlari](https://www.youtube.com/t/terms) va yurisdiktsiyangizning mualliflik huquqi qonunlariga muvofiqligini ta'minlash uchun yagona javobgarsiz. Creelbox ni foydalanish huquqingiz bo'lmagan kontentni yuklab olish, ko'paytirish yoki tarqatish uchun ishlatmang. Ishlab chiquvchilar har qanday suiiste'mollik uchun javobgar emas.",
   footer_credit:
     'GPLv3 Litsenziyasi · <a href="https://x.com/OrionusAI">@OrionusAI</a> tomonidan mehnat bilan yaratilgan',
 };

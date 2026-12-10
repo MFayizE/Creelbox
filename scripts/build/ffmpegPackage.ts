@@ -27,7 +27,7 @@ import {constants as zlibConstants, createBrotliCompress} from 'node:zlib'
 import tarStream from 'tar-stream'
 import {FfmpegPackageMaterializer} from '../../src/main/services/binary/FfmpegPackageMaterializer.js'
 import {FFMPEG_PACKAGE_PINS} from '../../src/main/services/binary/FfmpegPackagePins.js'
-import {ARROXY_RUNTIME_BINARIES_REPO, validateFfmpegPackageEntry} from '../../src/shared/runtimeBinaryManifest.js'
+import {CREELBOX_RUNTIME_BINARIES_REPO, validateFfmpegPackageEntry} from '../../src/shared/runtimeBinaryManifest.js'
 import type {FfmpegPackageEntry} from '../../src/shared/types.js'
 import {isCliEntrypoint} from './btbnResolver.js'
 
@@ -48,11 +48,11 @@ const PACKAGE_MTIME = new Date('2000-01-01T00:00:00.000Z')
 const BROTLI_LARGE_WINDOW_BITS = 30
 
 export function ffmpegPackageAssetName(platform: Platform, arch: Arch): string {
-	return `arroxy-ffmpeg-${platform}-${arch}.tar.br`
+	return `creelbox-ffmpeg-${platform}-${arch}.tar.br`
 }
 
 export function ffmpegPackageAssetUrl(tag: string, platform: Platform, arch: Arch): string {
-	return `https://github.com/${ARROXY_RUNTIME_BINARIES_REPO}/releases/download/${tag}/${ffmpegPackageAssetName(platform, arch)}`
+	return `https://github.com/${CREELBOX_RUNTIME_BINARIES_REPO}/releases/download/${tag}/${ffmpegPackageAssetName(platform, arch)}`
 }
 
 function executableName(platform: Platform, name: 'ffmpeg' | 'ffprobe'): string {

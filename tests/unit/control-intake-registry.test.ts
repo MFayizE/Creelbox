@@ -1,7 +1,7 @@
 // @vitest-environment node
 
 import {beforeEach, describe, expect, it, vi} from 'vite-plus/test'
-import {intakeViewSchema} from 'arroxy-control'
+import {intakeViewSchema} from 'creelbox-control'
 import {CONTROL_PROBING_INTAKES_PER_CLIENT} from '@main/control/intakeAdmission.js'
 import {INTAKE_RECORDS_MAX, INTAKE_RETENTION_MS, IntakeRegistry, type IntakeRecord} from '@main/control/IntakeRegistry.js'
 import type {IntakeOutcomeEvent} from '@main/intake/ControlOutcomes.js'

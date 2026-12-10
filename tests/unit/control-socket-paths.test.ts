@@ -12,7 +12,7 @@ describe('controlEndpointPlan', () => {
 	})
 
 	it('uses /tmp on macOS, never TMPDIR', () => {
-		expect(controlEndpointPlan('darwin', {TMPDIR: '/Users/a/code/arroxy/.tmp/dev', XDG_RUNTIME_DIR: '/run/user/501'})).toEqual({kind: 'unix', baseDir: '/tmp'})
+		expect(controlEndpointPlan('darwin', {TMPDIR: '/Users/a/code/creelbox/.tmp/dev', XDG_RUNTIME_DIR: '/run/user/501'})).toEqual({kind: 'unix', baseDir: '/tmp'})
 	})
 
 	it('uses XDG_RUNTIME_DIR on Linux, else /tmp', () => {
@@ -26,18 +26,18 @@ describe('controlEndpointPlan', () => {
 	})
 
 	it('uses the host-visible app folder under Flatpak', () => {
-		expect(controlEndpointPlan('linux', {FLATPAK_ID: 'io.github.antonio_orionus.Arroxy', XDG_RUNTIME_DIR: '/run/user/1000'})).toEqual({kind: 'unix', baseDir: '/run/user/1000/app/io.github.antonio_orionus.Arroxy'})
+		expect(controlEndpointPlan('linux', {FLATPAK_ID: 'io.github.MFayizE.Creelbox', XDG_RUNTIME_DIR: '/run/user/1000'})).toEqual({kind: 'unix', baseDir: '/run/user/1000/app/io.github.MFayizE.Creelbox'})
 	})
 
 	it('refuses under Flatpak without a runtime dir or with an odd app id', () => {
-		expect(controlEndpointPlan('linux', {FLATPAK_ID: 'io.github.antonio_orionus.Arroxy'}).kind).toBe('unavailable')
+		expect(controlEndpointPlan('linux', {FLATPAK_ID: 'io.github.MFayizE.Creelbox'}).kind).toBe('unavailable')
 		expect(controlEndpointPlan('linux', {FLATPAK_ID: '../escape', XDG_RUNTIME_DIR: '/run/user/1000'}).kind).toBe('unavailable')
 	})
 })
 
 describe('socket paths', () => {
 	it('puts control.sock inside the launch folder', () => {
-		expect(socketPathIn('/tmp/arroxy-Ab12Cd')).toBe('/tmp/arroxy-Ab12Cd/control.sock')
+		expect(socketPathIn('/tmp/creelbox-Ab12Cd')).toBe('/tmp/creelbox-Ab12Cd/control.sock')
 	})
 
 	it('caps a socket path at 100 bytes, counted in bytes', () => {
@@ -49,28 +49,28 @@ describe('socket paths', () => {
 	})
 
 	it('fits the longest Flatpak base for a 10-digit uid', () => {
-		const plan = controlEndpointPlan('linux', {FLATPAK_ID: 'io.github.antonio_orionus.Arroxy', XDG_RUNTIME_DIR: '/run/user/4294967294'})
+		const plan = controlEndpointPlan('linux', {FLATPAK_ID: 'io.github.MFayizE.Creelbox', XDG_RUNTIME_DIR: '/run/user/4294967294'})
 		if (plan.kind !== 'unix') throw new Error('expected a unix plan')
-		expect(fitsSocketPath(socketPathIn(`${plan.baseDir}/arroxy-Ab12Cd`))).toBe(true)
+		expect(fitsSocketPath(socketPathIn(`${plan.baseDir}/creelbox-Ab12Cd`))).toBe(true)
 	})
 
 	it('names a pipe from its random part', () => {
-		expect(pipePath('0123456789abcdef')).toBe('\\\\.\\pipe\\arroxy-control-0123456789abcdef')
+		expect(pipePath('0123456789abcdef')).toBe('\\\\.\\pipe\\creelbox-control-0123456789abcdef')
 	})
 })
 
 describe('isOwnSocketDirName', () => {
 	it('accepts a launch folder right under the base', () => {
-		expect(isOwnSocketDirName('/tmp/arroxy-Ab12Cd', '/tmp')).toBe(true)
-		expect(isOwnSocketDirName('/run/user/1000/arroxy-Ab12Cd', '/run/user/1000/')).toBe(true)
+		expect(isOwnSocketDirName('/tmp/creelbox-Ab12Cd', '/tmp')).toBe(true)
+		expect(isOwnSocketDirName('/run/user/1000/creelbox-Ab12Cd', '/run/user/1000/')).toBe(true)
 	})
 
 	it('refuses anything else', () => {
 		expect(isOwnSocketDirName('/tmp/other-Ab12Cd', '/tmp')).toBe(false)
-		expect(isOwnSocketDirName('/tmp/x/arroxy-Ab12Cd', '/tmp')).toBe(false)
-		expect(isOwnSocketDirName('/var/arroxy-Ab12Cd', '/tmp')).toBe(false)
-		expect(isOwnSocketDirName('/tmp/arroxy-', '/tmp')).toBe(false)
-		expect(isOwnSocketDirName('/tmp/arroxy-../..', '/tmp')).toBe(false)
-		expect(isOwnSocketDirName('/tmp/../tmp/arroxy-Ab12Cd', '/tmp')).toBe(false)
+		expect(isOwnSocketDirName('/tmp/x/creelbox-Ab12Cd', '/tmp')).toBe(false)
+		expect(isOwnSocketDirName('/var/creelbox-Ab12Cd', '/tmp')).toBe(false)
+		expect(isOwnSocketDirName('/tmp/creelbox-', '/tmp')).toBe(false)
+		expect(isOwnSocketDirName('/tmp/creelbox-../..', '/tmp')).toBe(false)
+		expect(isOwnSocketDirName('/tmp/../tmp/creelbox-Ab12Cd', '/tmp')).toBe(false)
 	})
 })

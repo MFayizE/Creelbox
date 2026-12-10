@@ -4,7 +4,7 @@
 // state changed: warm-up, a repair's "check again" and a binary that stopped
 // running all pass through its last diagnostics.
 
-import type {BinaryState} from 'arroxy-control'
+import type {BinaryState} from 'creelbox-control'
 import type {BinaryManager} from '@main/services/BinaryManager.js'
 import type {DependencyDiagnostic} from '@shared/types.js'
 import type {ControlBinaries} from './controlStatus.js'

@@ -8,7 +8,7 @@ import {INJECT_COSMETICS_CHANNEL, MUTATION_OBSERVER_CHANNEL} from '@main/service
 
 vi.mock('electron', () => ({ipcMain: {handle: vi.fn(), removeHandler: vi.fn()}}))
 
-// Tripwires for a library upgrade. Arroxy mirrors @ghostery/adblocker-electron's
+// Tripwires for a library upgrade. Creelbox mirrors @ghostery/adblocker-electron's
 // BlockingContext instead of calling it (spec: Ad blocker), so an upstream
 // change to what it registers, or to the channels its preload invokes, would
 // otherwise fail silently: cosmetics would stop, or a new hook would be missed.
@@ -96,7 +96,7 @@ describe('the ad blocker against its library', () => {
 		expect(eventUses(handler('event["sender"]')).other).toHaveLength(1)
 	})
 
-	it('the shipped preload invokes exactly the channels Arroxy answers', () => {
+	it('the shipped preload invokes exactly the channels Creelbox answers', () => {
 		const invoked = [...new Set([...emittedPreload().matchAll(/ipcRenderer\s*\.invoke\(\s*'([^']+)'/g)].map(match => match[1]))].sort()
 		expect(invoked).toEqual(MIRRORED.ipcChannels)
 	})

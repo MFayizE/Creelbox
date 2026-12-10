@@ -3,8 +3,8 @@
 Status: accepted, 2026-10-21. The architecture plan, the phone remote-control plan
 and their research are maintainer-only.
 
-Several callers that are not the Arroxy window are planned: a phone, local AI
-agents, a command line, `arroxy://` links, and later the server mode. Built one
+Several callers that are not the Creelbox window are planned: a phone, local AI
+agents, a command line, `creelbox://` links, and later the server mode. Built one
 at a time, each would grow its own parser, its own feed of queue events, its own
 list of allowed callers and its own rules. Instead, every one of them reaches the
 app through one **Control API**, and each kind of caller is only an **entry
@@ -35,9 +35,9 @@ authenticates, frames and forwards; none contains a verb. The phone relay, the
 local socket and the later server HTTP carry the same messages. MCP is not one of
 them: a separate MIT bridge package speaks MCP to agents and the Control API to
 the app, so the app needs no MCP SDK, MCP revisions ship as bridge releases, and
-the bridge can answer while Arroxy is closed. The local socket is a Unix socket
+the bridge can answer while Creelbox is closed. The local socket is a Unix socket
 or named pipe, never a local HTTP port, which no browser page can reach. An
-`arroxy://` link has no identity at all: it only fills the URL field, with
+`creelbox://` link has no identity at all: it only fills the URL field, with
 Undo, and queues nothing.
 
 **The schemas are an MIT package.** Requests, results, events and errors live
@@ -57,14 +57,14 @@ end-to-end encrypted frames it cannot read; the phone app is a web app, not a
 store app.
 
 **Processes running as the same OS user are inside the trust boundary.** They can
-read a client's secret, but they can also edit Arroxy's settings or run yt-dlp
+read a client's secret, but they can also edit Creelbox's settings or run yt-dlp
 themselves, so no gate inside one user account would hold. The gates exist to
 keep out other OS users, web pages, and programs the user never allowed. No
 client ever supplies a path, a yt-dlp option or file contents.
 
 ## Consequences
 
-Every feature that reaches Arroxy from outside is an entry point plus, at most,
+Every feature that reaches Creelbox from outside is an entry point plus, at most,
 new Control API requests; a feature that wants its own route into the queue is
 the thing this decision rules out. Every outside entry point sits behind its own
 release flag until it ships.

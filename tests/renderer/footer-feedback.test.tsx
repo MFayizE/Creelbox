@@ -10,7 +10,7 @@ function ok<T>(data: T) {
 
 const mockOpenExternal = vi.fn().mockResolvedValue(ok({opened: true}))
 const mockOpenLogsDir = vi.fn().mockResolvedValue(ok({opened: true}))
-const mockSaveDiagnostics = vi.fn().mockResolvedValue(ok({path: '/Users/me/Downloads/arroxy-diagnostics-20260914-102030.txt'}))
+const mockSaveDiagnostics = vi.fn().mockResolvedValue(ok({path: '/Users/me/Downloads/creelbox-diagnostics-20260914-102030.txt'}))
 const mockUploadFeedbackDiagnostic = vi.fn(async ({reportId}: {reportId: string}) => ok({reportId, diagnosticUrl: null, rawBytes: 42, compressedBytes: 31, truncated: false, sha256: 'a'.repeat(64)}))
 const mockTallyOpenPopup = vi.fn()
 
@@ -211,7 +211,7 @@ describe('Footer feedback controls', () => {
 		expect(mockTallyOpenPopup).toHaveBeenCalledWith(
 			'Ek6M8B',
 			expect.objectContaining({
-				key: expect.stringMatching(/^arroxy-feedback-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/),
+				key: expect.stringMatching(/^creelbox-feedback-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/),
 				autoClose: 3000,
 				hiddenFields: expect.objectContaining({
 					app_version: '1.2.3',

@@ -12,7 +12,7 @@
 #                            .desktop goes stale (electron-updater behaviour)
 #
 # Needs a logged-in GNOME session on the VM. Build first with --build, or pass
-# --appimage to test an existing arm64 AppImage that honours ARROXY_UPDATE_FEED_URL.
+# --appimage to test an existing arm64 AppImage that honours CREELBOX_UPDATE_FEED_URL.
 #
 # Usage: scripts/vm/ubu-update-test.sh [--build] [--appimage <file>] [--case <filename>]... [--keep]
 set -euo pipefail
@@ -21,7 +21,7 @@ source "$(dirname "$0")/_ubu-vm.sh"
 
 build=0
 keep=0
-appimage="$UBU_REPO_ROOT/dist/Arroxy-linux-arm64.AppImage"
+appimage="$UBU_REPO_ROOT/dist/Creelbox-linux-arm64.AppImage"
 cases=()
 while (($#)); do
 	case "$1" in
@@ -44,7 +44,7 @@ while (($#)); do
 done
 
 version="$(node -p "require('$UBU_REPO_ROOT/package.json').version")"
-((${#cases[@]})) || cases=("$(basename "$appimage")" 'arroxy.AppImage' "Arroxy-$version.AppImage")
+((${#cases[@]})) || cases=("$(basename "$appimage")" 'creelbox.AppImage' "Creelbox-$version.AppImage")
 
 ubu_vm_check
 if ((build)); then (cd "$UBU_REPO_ROOT" && bun run dist:linux:arm64); fi

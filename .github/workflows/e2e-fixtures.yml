@@ -18,7 +18,7 @@ on:
   workflow_call:
     inputs:
       run:
-        description: "ARROXY_E2E_RUN for the suite (playwright.config.ts): ci retries a failed test once, nightly never retries"
+        description: "CREELBOX_E2E_RUN for the suite (playwright.config.ts): ci retries a failed test once, nightly never retries"
         type: string
         required: true
 
@@ -103,7 +103,7 @@ jobs:
         env:
           BTBN_GITHUB_TOKEN: ${{ github.token }}
           SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
-          ARROXY_E2E_RUN: ${{ inputs.run || 'ci' }}
+          CREELBOX_E2E_RUN: ${{ inputs.run || 'ci' }}
         run: bun run test:e2e:fixtures:ci --shard="$SHARD"
 
       # Lists the tests that passed only on retry; runs after a failure too.
@@ -156,7 +156,7 @@ jobs:
       - name: Run the path-limit scenario
         env:
           BTBN_GITHUB_TOKEN: ${{ github.token }}
-          ARROXY_E2E_RUN: ${{ inputs.run || 'ci' }}
+          CREELBOX_E2E_RUN: ${{ inputs.run || 'ci' }}
         run: bun run test:e2e:fixtures:ci --grep "@path-limit"
 
       - name: Report flaky tests

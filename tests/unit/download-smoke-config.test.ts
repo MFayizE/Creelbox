@@ -6,46 +6,46 @@ import type {AppSettings} from '@shared/types.js'
 const URL = 'https://www.youtube.com/watch?v=z1NNgSu8hTI'
 
 describe('readDownloadSmokeConfig', () => {
-	it('returns null unless ARROXY_SMOKE_KIND=download', () => {
-		expect(readDownloadSmokeConfig({ARROXY_SMOKE_URL: URL})).toBeNull()
+	it('returns null unless CREELBOX_SMOKE_KIND=download', () => {
+		expect(readDownloadSmokeConfig({CREELBOX_SMOKE_URL: URL})).toBeNull()
 	})
 
 	it('defaults every override to settings/production', () => {
-		expect(readDownloadSmokeConfig({ARROXY_SMOKE_KIND: 'download', ARROXY_SMOKE_URL: URL})).toEqual({ok: true, config: {url: URL, cookies: {kind: 'settings'}, proxy: {kind: 'settings'}, profileId: null, youtubePlayerClients: null, poToken: true, verbose: false, timeoutMs: 180_000}})
+		expect(readDownloadSmokeConfig({CREELBOX_SMOKE_KIND: 'download', CREELBOX_SMOKE_URL: URL})).toEqual({ok: true, config: {url: URL, cookies: {kind: 'settings'}, proxy: {kind: 'settings'}, profileId: null, youtubePlayerClients: null, poToken: true, verbose: false, timeoutMs: 180_000}})
 	})
 
 	it('parses every override', () => {
 		const result = readDownloadSmokeConfig({
-			ARROXY_SMOKE_KIND: 'download',
-			ARROXY_SMOKE_URL: URL,
-			ARROXY_SMOKE_COOKIES: 'browser:firefox',
-			ARROXY_SMOKE_PROXY: 'http://127.0.0.1:10808',
-			ARROXY_SMOKE_PROFILE: 'balanced',
-			ARROXY_SMOKE_PLAYER_CLIENTS: 'default, web_embedded',
-			ARROXY_SMOKE_TIMEOUT_MS: '60000',
-			ARROXY_SMOKE_PO_TOKEN: 'off',
-			ARROXY_SMOKE_VERBOSE: '1'
+			CREELBOX_SMOKE_KIND: 'download',
+			CREELBOX_SMOKE_URL: URL,
+			CREELBOX_SMOKE_COOKIES: 'browser:firefox',
+			CREELBOX_SMOKE_PROXY: 'http://127.0.0.1:10808',
+			CREELBOX_SMOKE_PROFILE: 'balanced',
+			CREELBOX_SMOKE_PLAYER_CLIENTS: 'default, web_embedded',
+			CREELBOX_SMOKE_TIMEOUT_MS: '60000',
+			CREELBOX_SMOKE_PO_TOKEN: 'off',
+			CREELBOX_SMOKE_VERBOSE: '1'
 		})
 		expect(result).toEqual({ok: true, config: {url: URL, cookies: {kind: 'browser', browser: 'firefox'}, proxy: {kind: 'url', url: 'http://127.0.0.1:10808'}, profileId: 'balanced', youtubePlayerClients: ['default', 'web_embedded'], poToken: false, verbose: true, timeoutMs: 60_000}})
 	})
 
 	it('maps player clients "none" to an empty list and cookies file: to a path', () => {
-		const result = readDownloadSmokeConfig({ARROXY_SMOKE_KIND: 'download', ARROXY_SMOKE_URL: URL, ARROXY_SMOKE_PLAYER_CLIENTS: 'none', ARROXY_SMOKE_COOKIES: 'file:C:\\cookies.txt', ARROXY_SMOKE_PROXY: 'off'})
+		const result = readDownloadSmokeConfig({CREELBOX_SMOKE_KIND: 'download', CREELBOX_SMOKE_URL: URL, CREELBOX_SMOKE_PLAYER_CLIENTS: 'none', CREELBOX_SMOKE_COOKIES: 'file:C:\\cookies.txt', CREELBOX_SMOKE_PROXY: 'off'})
 		expect(result).toMatchObject({ok: true, config: {youtubePlayerClients: [], cookies: {kind: 'file', path: 'C:\\cookies.txt'}, proxy: {kind: 'off'}}})
 	})
 
 	it.each([
-		[{}, /ARROXY_SMOKE_URL/],
-		[{ARROXY_SMOKE_URL: 'https://vimeo.com/1'}, /YouTube/],
-		[{ARROXY_SMOKE_URL: URL, ARROXY_SMOKE_COOKIES: 'browser:netscape'}, /ARROXY_SMOKE_COOKIES/],
-		[{ARROXY_SMOKE_URL: URL, ARROXY_SMOKE_COOKIES: 'file:'}, /ARROXY_SMOKE_COOKIES/],
-		[{ARROXY_SMOKE_URL: URL, ARROXY_SMOKE_PLAYER_CLIENTS: ' , '}, /ARROXY_SMOKE_PLAYER_CLIENTS/],
-		[{ARROXY_SMOKE_URL: URL, ARROXY_SMOKE_PO_TOKEN: 'maybe'}, /ARROXY_SMOKE_PO_TOKEN/],
-		[{ARROXY_SMOKE_URL: URL, ARROXY_SMOKE_VERBOSE: 'yes'}, /ARROXY_SMOKE_VERBOSE/],
-		[{ARROXY_SMOKE_URL: URL, ARROXY_SMOKE_TIMEOUT_MS: '-5'}, /ARROXY_SMOKE_TIMEOUT_MS/],
-		[{ARROXY_SMOKE_URL: URL, ARROXY_SMOKE_TIMEOUT_MS: '2147483648'}, /ARROXY_SMOKE_TIMEOUT_MS/]
+		[{}, /CREELBOX_SMOKE_URL/],
+		[{CREELBOX_SMOKE_URL: 'https://vimeo.com/1'}, /YouTube/],
+		[{CREELBOX_SMOKE_URL: URL, CREELBOX_SMOKE_COOKIES: 'browser:netscape'}, /CREELBOX_SMOKE_COOKIES/],
+		[{CREELBOX_SMOKE_URL: URL, CREELBOX_SMOKE_COOKIES: 'file:'}, /CREELBOX_SMOKE_COOKIES/],
+		[{CREELBOX_SMOKE_URL: URL, CREELBOX_SMOKE_PLAYER_CLIENTS: ' , '}, /CREELBOX_SMOKE_PLAYER_CLIENTS/],
+		[{CREELBOX_SMOKE_URL: URL, CREELBOX_SMOKE_PO_TOKEN: 'maybe'}, /CREELBOX_SMOKE_PO_TOKEN/],
+		[{CREELBOX_SMOKE_URL: URL, CREELBOX_SMOKE_VERBOSE: 'yes'}, /CREELBOX_SMOKE_VERBOSE/],
+		[{CREELBOX_SMOKE_URL: URL, CREELBOX_SMOKE_TIMEOUT_MS: '-5'}, /CREELBOX_SMOKE_TIMEOUT_MS/],
+		[{CREELBOX_SMOKE_URL: URL, CREELBOX_SMOKE_TIMEOUT_MS: '2147483648'}, /CREELBOX_SMOKE_TIMEOUT_MS/]
 	])('rejects invalid input %#', (env, message) => {
-		const result = readDownloadSmokeConfig({ARROXY_SMOKE_KIND: 'download', ...env})
+		const result = readDownloadSmokeConfig({CREELBOX_SMOKE_KIND: 'download', ...env})
 		expect(result?.ok).toBe(false)
 		if (result && !result.ok) expect(result.error).toMatch(message)
 	})

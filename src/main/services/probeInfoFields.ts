@@ -16,7 +16,7 @@ export function upgradeThumbnailScheme(url: string): string {
 
 /**
  * Resolve the uploader the same way the compiled `{uploader}` output template
- * does (`%(uploader,channel,creator,uploader_id)`). Arroxy renders `{uploader}`
+ * does (`%(uploader,channel,creator,uploader_id)`). Creelbox renders `{uploader}`
  * itself in directory position, so drifting from that chain would put a video
  * in a folder named differently from the file yt-dlp writes inside it.
  */

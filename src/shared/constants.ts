@@ -2,35 +2,22 @@ import type {SubtitleMode, SubtitleFormat, SponsorBlockMode, SponsorBlockCategor
 import type {AppSettings} from './types.js'
 import {DEFAULT_FILENAME_TEMPLATE} from './filenameTemplate.js'
 
-export const DISCORD_URL = 'https://discord.gg/ueGvXwQH8y'
 
-// Public landing site. Links in earlier releases point at orionus.dev/arroxy/
-// (or the older arroxy.orionus.dev), which keep forwarding visitors.
-export const WEBSITE_URL = 'https://arroxy.com/'
+// Public landing site. Links in earlier releases point at orionus.dev/creelbox/
+// (or the older creelbox.orionus.dev), which keep forwarding visitors.
+export const WEBSITE_URL = 'https://creelbox.com/'
 
 // GitHub Releases; one release's page is `${RELEASES_URL}/tag/v<version>`.
-export const RELEASES_URL = 'https://github.com/antonio-orionus/Arroxy/releases'
+export const RELEASES_URL = 'https://github.com/MFayizE/Creelbox/releases'
 
-// Donation addresses. DONATE.md is the canonical source and
-// scripts/check-donation-addresses.mjs pins them in CI: a changed character
-// silently redirects real money, so edit all three together or not at all.
-export const DONATION_ADDRESSES = [
-	{id: 'btc', label: 'Bitcoin', network: 'Bitcoin mainnet', address: 'bc1qe9yt5tfxam76duht6zu4nlurhhrpt0u5gfxglu'},
-	{id: 'usdt-trc20', label: 'USDT / TRX', network: 'Tron (TRC-20)', address: 'TCigPD799TZmGuvZx5p1DcifGDL4ML7XKA'},
-	{id: 'eth', label: 'Ethereum', network: 'Ethereum mainnet', address: '0x3bDD7Cbf171AF6600c35Fb75Ce4f06B28b094387'}
-] as const
-
-// The cask lives in Arroxy's own tap, not in Homebrew's official one. The fully
-// qualified name lets `brew install` tap it on the fly; the short name `arroxy`
-// only resolves once the tap is already added.
-export const HOMEBREW_CASK = 'antonio-orionus/arroxy/arroxy'
+export const HOMEBREW_CASK = 'MFayizE/creelbox/creelbox'
 
 // Windows AppUserModelID. Must stay identical to `appId` in electron-builder.json5:
 // the NSIS installer stamps that value onto the Start Menu shortcut, and Windows
 // only renders a toast whose declared AUMID matches a registered shortcut. A
 // mismatch drops every notification silently. Pinned by a test in
 // tests/unit/release-asset-names.test.ts.
-export const WINDOWS_APP_USER_MODEL_ID = 'com.arroxy.app'
+export const WINDOWS_APP_USER_MODEL_ID = 'com.creelbox.app'
 
 // Defaults — single source. Anywhere that needs a fallback for a missing field
 // (initial state, persistence migration, test fixtures, IPC fallback) must
@@ -94,7 +81,7 @@ export function defaultAppSettings(downloadsDir: string): AppSettings {
 			clipboardWatchEnabled: true,
 			hotkeyEnabled: DEFAULTS.hotkeyEnabled,
 			hotkeyAccelerator: DEFAULTS.hotkeyAccelerator,
-			analyticsEnabled: true,
+			analyticsEnabled: false,
 			filenameTemplate: DEFAULTS.filenameTemplate,
 			uiStyle: DEFAULTS.uiStyle,
 			nativeAudioPreference: DEFAULTS.nativeAudioPreference,

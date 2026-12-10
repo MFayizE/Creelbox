@@ -5,7 +5,7 @@
 // falls too far behind, cuts them off.
 
 import log from 'electron-log/main.js'
-import type {QueueItemView} from 'arroxy-control'
+import type {QueueItemView} from 'creelbox-control'
 import type {YtDlpErrorKind} from 'ytdlp-errors'
 import type {QueueRemovalReason} from '@main/services/download/queueMutation.js'
 import type {QueueItem} from '@shared/types.js'

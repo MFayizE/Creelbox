@@ -68,7 +68,6 @@ runs:
             - '!CLAUDE.md'
             - '!CONTRIBUTING.md'
             - '!DESIGN.md'
-            - '!DONATE.md'
             - '!GLOSSARY.md'
             - '!PRODUCT.md'
             - '!README.md'

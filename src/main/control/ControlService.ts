@@ -6,7 +6,7 @@
 // do not.
 
 import log from 'electron-log/main.js'
-import {type ControlError, type ControlMethod, type ControlParams, type ControlRequest, type ControlResult, controlError, parseControlResult, type QueueItemView} from 'arroxy-control'
+import {type ControlError, type ControlMethod, type ControlParams, type ControlRequest, type ControlResult, controlError, parseControlResult, type QueueItemView} from 'creelbox-control'
 import {enabledDownloadProfiles} from '@shared/downloadProfiles.js'
 import type {QueueItemStatus} from '@shared/schemas.js'
 import type {QueueItem, QueueSchedulerCommandResult} from '@shared/types.js'

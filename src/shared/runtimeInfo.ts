@@ -17,8 +17,8 @@ export interface RuntimeInfo {
 	systemLanguage: string | null
 }
 
-const INSTALL_CHANNEL_ARG_PREFIX = '--arroxy-install-channel='
-const SYSTEM_LANGUAGE_ARG_PREFIX = '--arroxy-system-language='
+const INSTALL_CHANNEL_ARG_PREFIX = '--creelbox-install-channel='
+const SYSTEM_LANGUAGE_ARG_PREFIX = '--creelbox-system-language='
 
 export function installChannelArg(channel: InstallChannel): string {
 	return `${INSTALL_CHANNEL_ARG_PREFIX}${channel}`

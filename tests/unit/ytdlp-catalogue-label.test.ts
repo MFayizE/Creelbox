@@ -44,7 +44,7 @@ describe('call rules', () => {
 		['cookies', 'yes', 'signIn'],
 		['session_cookies', 'yes', 'signIn'],
 		['any', 'yes', 'signIn'],
-		// Only a username and password, which Arroxy never passes: cookies can't help.
+		// Only a username and password, which Creelbox never passes: cookies can't help.
 		['password', 'no', 'none'],
 		['dynamic', 'maybe', 'signIn']
 	] as const)('raise_login_required with method %s: account helps %s', (loginMethod, accountHelps, action) => {

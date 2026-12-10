@@ -32,7 +32,7 @@ describe('artifact disk check on queue load', () => {
 	let workDir: string
 
 	beforeEach(() => {
-		workDir = mkdtempSync(join(tmpdir(), 'arroxy-size-backfill-'))
+		workDir = mkdtempSync(join(tmpdir(), 'creelbox-size-backfill-'))
 	})
 
 	afterEach(() => {

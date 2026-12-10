@@ -28,7 +28,7 @@ async function editEnglish(edit: (en: Record<string, Record<string, unknown>>) =
 }
 
 beforeEach(async () => {
-	root = await fs.mkdtemp(path.join(os.tmpdir(), 'arroxy-i18n-english-only-'))
+	root = await fs.mkdtemp(path.join(os.tmpdir(), 'creelbox-i18n-english-only-'))
 	await fs.cp(path.join(process.cwd(), 'src/shared/i18n/locales'), path.join(root, 'src/shared/i18n/locales'), {recursive: true})
 	await fs.cp(path.join(process.cwd(), 'i18n'), path.join(root, 'i18n'), {recursive: true})
 })

@@ -18,7 +18,7 @@ afterEach(() => {
 })
 
 // A name no fallback location holds, so only PATH can produce a match.
-const name = `arroxy-path-lookup-test${process.platform === 'win32' ? '.exe' : ''}`
+const name = `creelbox-path-lookup-test${process.platform === 'win32' ? '.exe' : ''}`
 
 async function pathDir(withBinary: boolean): Promise<string> {
 	const dir = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'bm-path-lookup-')))

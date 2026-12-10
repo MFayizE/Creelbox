@@ -11,7 +11,7 @@ afterEach(async () => {
 })
 
 async function runPins(manifest: Record<string, unknown>): Promise<{status: number | null; output: string}> {
-	const root = await fs.mkdtemp(path.join(os.tmpdir(), 'arroxy-pins-'))
+	const root = await fs.mkdtemp(path.join(os.tmpdir(), 'creelbox-pins-'))
 	tempDirs.push(root)
 	await fs.writeFile(path.join(root, 'package.json'), JSON.stringify(manifest))
 	const result = spawnSync(process.execPath, [path.join(process.cwd(), 'scripts/check-dependency-pins.mjs')], {cwd: root, encoding: 'utf8'})

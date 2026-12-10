@@ -1,9 +1,9 @@
 // User-facing filename templates. Users type `{uploader}/{title} [{id}]`; we
-// split that into directory segments and a filename segment. Arroxy renders the
+// split that into directory segments and a filename segment. Creelbox renders the
 // directories itself; the filename segment becomes a yt-dlp output template
 // handed to `-o`, where yt-dlp does the field lookup, truncation, and writing.
 //
-// Why the split: Arroxy must know the final directory *before* the download to
+// Why the split: Creelbox must know the final directory *before* the download to
 // drive playlist dedupe, folder scanning, and M3U writing. It cannot learn that
 // from a template it never expands. Rendering directories here also means the
 // compiled `-o` addresses exactly one path component and can never contain a
@@ -25,7 +25,7 @@ export const DEFAULT_FILENAME_TEMPLATE = '{title} [{id}]'
 // to N bytes and only then sanitizes it (YoutubeDL.prepare_outtmpl), writing
 // each of `"*:<>?|/\` as a 3-byte full-width look-alike, so a capped field can
 // be written at three times its cap. `{title}` is capped too where it is left to
-// yt-dlp: on a bound template whose title Arroxy does not know, and on the
+// yt-dlp: on a bound template whose title Creelbox does not know, and on the
 // unbound fallback path, where there is no metadata to measure. Its 40 bytes
 // written as 120 still fit Linux's 255 beside the longest in-flight suffix.
 const SANITIZED_BYTES_PER_BYTE = 3
@@ -39,7 +39,7 @@ const LATE_TOKEN_CAP = {title: 40, uploader: 20, categories: 20, artist: 20, alb
 // `{playlist_index}` writes "NA".
 //
 // `{uploader}` resolves through a fallback chain because `uploader` is absent
-// on several extractors Arroxy supports; the chain degrades to a real value
+// on several extractors Creelbox supports; the chain degrades to a real value
 // instead of printing "NA". `{artist}` reuses that chain after `artist`, so a
 // video that is not music still files under whoever posted it.
 //
@@ -74,7 +74,7 @@ const TOKEN_FIELDS: Record<Exclude<FilenameToken, 'title'>, string> = {
 }
 
 /**
- * Metadata Arroxy renders directory segments from. Every field is optional
+ * Metadata Creelbox renders directory segments from. Every field is optional
  * because extractors vary; an absent field renders empty, and a segment that
  * renders empty collapses instead of writing an "NA" folder.
  */
@@ -144,7 +144,7 @@ interface ParsedTemplate {
  * `typed` is what the user entered, and carries the constraints that exist to
  * keep the field usable: a character cap, and at least one distinguishing token.
  *
- * `bound` is Arroxy's own generated output, where both constraints are wrong.
+ * `bound` is Creelbox's own generated output, where both constraints are wrong.
  * A bound name contains literal text where `{title}` and `{id}` used to be, so
  * it has no tokens to require — and it is routinely *longer* than the typed cap,
  * because a 200-character cap on a template says nothing about the length of a
@@ -252,7 +252,7 @@ export function validateFilenameTemplate(template: string): FilenameTemplateVali
 
 /**
  * Compile the *filename* segment into a yt-dlp output template. Directory
- * segments are deliberately excluded — Arroxy renders those — which guarantees
+ * segments are deliberately excluded — Creelbox renders those — which guarantees
  * the result names exactly one path component.
  */
 export function compileFilenameTemplate(template: string): FilenameTemplateCompilation {
@@ -365,12 +365,12 @@ export function renderTemplateDirs(template: string, meta: TemplateMetadata): st
 	return dirs
 }
 
-// Tokens Arroxy is authoritative for. Arroxy queues each playlist entry as its
+// Tokens Creelbox is authoritative for. Creelbox queues each playlist entry as its
 // own single-video job (`watch?v=…`), so by the time yt-dlp runs there is no
 // playlist context at all and `%(playlist_index)s` and friends resolve empty.
-// These bind to whatever Arroxy holds — including nothing, which is the correct
+// These bind to whatever Creelbox holds — including nothing, which is the correct
 // answer for a single video and is why no "NA" reaches the disk.
-const ARROXY_OWNED_TOKENS: readonly FilenameToken[] = PLAYLIST_FILENAME_TOKENS
+const CREELBOX_OWNED_TOKENS: readonly FilenameToken[] = PLAYLIST_FILENAME_TOKENS
 
 // Worst-case width of each token yt-dlp expands itself, as written after it
 // sanitizes the value, charged only when the token actually stays unbound. A
@@ -455,14 +455,14 @@ export function bindFilenameTemplate(template: string, meta: TemplateMetadata, c
 	const pieces: BudgetPiece[] = parsed.file.map(segment => {
 		if (segment.kind === 'literal') return {kind: 'literal' as const, text: segment.text}
 		const value = sanitizeBoundLiteral(boundValue(segment.token, meta))
-		// Arroxy's metadata is not always richer than yt-dlp's. Where Arroxy has
+		// Creelbox's metadata is not always richer than yt-dlp's. Where Creelbox has
 		// no value and yt-dlp might — an extractor that omits `uploader`, a probe
 		// that never filled in the id — binding to empty would throw away a field
 		// yt-dlp could still resolve, turning `{title} [{id}]` into "Title []".
 		// Leave those as tokens and pay a reserve for them instead. Playlist
 		// fields are exempt: yt-dlp genuinely cannot know them, so empty is right.
-		const arroxyOwned = ARROXY_OWNED_TOKENS.includes(segment.token)
-		if (value === '' && !arroxyOwned) return {kind: 'placeholder' as const, text: `{${segment.token}}`, reserve: LATE_TOKEN_RESERVE[segment.token]}
+		const creelboxOwned = CREELBOX_OWNED_TOKENS.includes(segment.token)
+		if (value === '' && !creelboxOwned) return {kind: 'placeholder' as const, text: `{${segment.token}}`, reserve: LATE_TOKEN_RESERVE[segment.token]}
 		return {kind: 'token' as const, token: segment.token, text: value}
 	})
 

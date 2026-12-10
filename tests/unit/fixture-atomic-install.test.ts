@@ -13,7 +13,7 @@ import {installAtomically} from '../e2e/fixtureHarness.js'
 const dirs: string[] = []
 
 function tempDir(): string {
-	const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'arroxy-atomic-test-'))
+	const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'creelbox-atomic-test-'))
 	dirs.push(dir)
 	return dir
 }

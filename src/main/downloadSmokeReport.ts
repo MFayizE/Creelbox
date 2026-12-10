@@ -3,7 +3,7 @@ import type {CookiesMode} from '@shared/schemas.js'
 import type {SelectedFormat} from './services/download/formatLimitSignals.js'
 import type {YtDlpInvocationSummary} from './services/YtDlp.js'
 
-export const DOWNLOAD_SMOKE_RESULT_PREFIX = 'ARROXY_DOWNLOAD_SMOKE_RESULT '
+export const DOWNLOAD_SMOKE_RESULT_PREFIX = 'CREELBOX_DOWNLOAD_SMOKE_RESULT '
 
 // Exit code reports whether the tool worked (a format was selected), never the
 // resulting quality — quality is read from `selection`.

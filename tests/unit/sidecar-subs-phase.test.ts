@@ -39,10 +39,10 @@ let outDir: string
 let tempDir: string
 beforeEach(async () => {
 	vi.clearAllMocks()
-	outDir = await mkdtemp(join(tmpdir(), 'arroxy-sidecar-'))
-	tempDir = join(outDir, '.arroxy-temp', 'job')
+	outDir = await mkdtemp(join(tmpdir(), 'creelbox-sidecar-'))
+	tempDir = join(outDir, '.creelbox-temp', 'job')
 	await mkdir(tempDir, {recursive: true})
-	await writeFile(join(tempDir, '_arroxy.info.json'), JSON.stringify(YOUTUBE_INFO))
+	await writeFile(join(tempDir, '_creelbox.info.json'), JSON.stringify(YOUTUBE_INFO))
 })
 afterEach(async () => {
 	await rm(outDir, {recursive: true, force: true})
@@ -138,9 +138,9 @@ describe('SidecarSubsPhase: the fetch', () => {
 		expect(fetchRequest(ctx)).toEqual({
 			kind: 'subtitles',
 			url: URL,
-			output: {directory: outDir, tempDirectory: tempDir, subtitleMode: 'sidecar', template: '%(title).40B [%(id)s].%(ext)s', report: {subtitles: join(tempDir, '_arroxy.subtitles.report.json')}},
+			output: {directory: outDir, tempDirectory: tempDir, subtitleMode: 'sidecar', template: '%(title).40B [%(id)s].%(ext)s', report: {subtitles: join(tempDir, '_creelbox.subtitles.report.json')}},
 			subtitles: {tracks: [{key: 'en', auto: false}], format: 'srt'},
-			loadInfoJsonPath: join(tempDir, '_arroxy.info.json')
+			loadInfoJsonPath: join(tempDir, '_creelbox.info.json')
 		})
 	})
 
@@ -192,7 +192,7 @@ describe('SidecarSubsPhase: the fetch', () => {
 		const request = fetchRequest(ctx)
 		if (request?.kind !== 'subtitles') throw new Error('no subtitle fetch')
 		const {args} = planWorkflow(request)
-		expect(args[args.indexOf('--paths') + 1]).toBe('temp:./.arroxy-temp/job/')
+		expect(args[args.indexOf('--paths') + 1]).toBe('temp:./.creelbox-temp/job/')
 	})
 
 	it('moves a converted track yt-dlp left in the temp folder into the output folder', async () => {
@@ -250,7 +250,7 @@ describe('SidecarSubsPhase: the fetch', () => {
 
 	// yt-dlp appends to the report, so an earlier attempt's would answer for this run.
 	it('soft-fails without fetching when an earlier report cannot be removed', async () => {
-		await mkdir(join(tempDir, '_arroxy.subtitles.report.json'))
+		await mkdir(join(tempDir, '_creelbox.subtitles.report.json'))
 		const ctx = makeCtx()
 		expect(await SidecarSubsPhase(false).run(ctx)).toEqual({kind: 'soft-failed', status: STATUS_KEY.subtitlesFailed})
 		expect(fetchRequest(ctx)).toBeUndefined()
@@ -301,7 +301,7 @@ describe('SidecarSubsPhase: the listing run', () => {
 		expect(await SidecarSubsPhase(false).run(ctx)).toEqual({kind: 'completed'})
 		expect(runs(ctx).map(([req]) => req.kind)).toEqual(['subtitle-listing', 'subtitles'])
 		expect(runs(ctx)[0]?.[0]).toEqual({kind: 'subtitle-listing', url: 'https://vimeo.com/1'})
-		const listing = join(tempDir, '_arroxy.subtitles.info.json')
+		const listing = join(tempDir, '_creelbox.subtitles.info.json')
 		await expect(access(listing)).resolves.toBeUndefined()
 		expect(fetchRequest(ctx)).toMatchObject({subtitles: {tracks: [{key: 'de', auto: false}]}, loadInfoJsonPath: listing})
 	})
@@ -320,8 +320,8 @@ describe('SidecarSubsPhase: the listing run', () => {
 	// fetch loads a copy in the temp folder, so a `$HOME` in the cache path never
 	// reaches yt-dlp, which would expand it.
 	it("falls back to a copy of the probe's info-json in the temp folder when the cache path holds a $HOME", async () => {
-		await rm(join(tempDir, '_arroxy.info.json'))
-		const cache = await mkdtemp(join(tmpdir(), 'arroxy-user$HOME-'))
+		await rm(join(tempDir, '_creelbox.info.json'))
+		const cache = await mkdtemp(join(tmpdir(), 'creelbox-user$HOME-'))
 		try {
 			const probe = join(cache, 'probe.info.json')
 			await writeFile(probe, JSON.stringify(YOUTUBE_INFO))
@@ -330,16 +330,16 @@ describe('SidecarSubsPhase: the listing run', () => {
 			expect(runs(ctx).map(([req]) => req.kind)).toEqual(['subtitles'])
 			const request = fetchRequest(ctx)
 			if (request?.kind !== 'subtitles') throw new Error('no subtitle fetch')
-			expect(request.loadInfoJsonPath).toBe(join(tempDir, '_arroxy.probe.info.json'))
+			expect(request.loadInfoJsonPath).toBe(join(tempDir, '_creelbox.probe.info.json'))
 			const {args} = planWorkflow(request)
-			expect(args[args.indexOf('--load-info-json') + 1]).toBe('./.arroxy-temp/job/_arroxy.probe.info.json')
+			expect(args[args.indexOf('--load-info-json') + 1]).toBe('./.creelbox-temp/job/_creelbox.probe.info.json')
 		} finally {
 			await rm(cache, {recursive: true, force: true})
 		}
 	})
 
 	it('lists them on YouTube too when no info-json is readable', async () => {
-		await rm(join(tempDir, '_arroxy.info.json'))
+		await rm(join(tempDir, '_creelbox.info.json'))
 		const ctx = makeCtx({input: input({job: job(codes(['ja']))})})
 		await SidecarSubsPhase(false).run(ctx)
 		expect(runs(ctx).map(([req]) => req.kind)).toEqual(['subtitle-listing', 'subtitles'])
@@ -348,7 +348,7 @@ describe('SidecarSubsPhase: the listing run', () => {
 
 	// ADR 0002: the video is saved, so a listing the disk refuses costs the subtitles, not the job.
 	it('soft-fails when the listing cannot be saved, and fetches nothing', async () => {
-		await mkdir(join(tempDir, '_arroxy.subtitles.info.json'))
+		await mkdir(join(tempDir, '_creelbox.subtitles.info.json'))
 		const ctx = makeCtx({input: vimeo(codes(['de'])), fake: {listing: VIMEO_INFO}})
 		expect(await SidecarSubsPhase(false).run(ctx)).toEqual({kind: 'soft-failed', status: STATUS_KEY.subtitlesFailed})
 		expect(fetchRequest(ctx)).toBeUndefined()

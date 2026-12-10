@@ -7,7 +7,7 @@ import {copyProfilePreservingMtime, provisionProfile} from '../../scripts/startu
 const created: string[] = []
 
 function tempBase(): string {
-	const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'arroxy-provision-test-'))
+	const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'creelbox-provision-test-'))
 	created.push(dir)
 	return dir
 }

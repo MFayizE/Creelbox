@@ -39,7 +39,7 @@ runtime-cache/
 *.zip
 *.tar.gz
 
-# Maintainer-only docs: a link to the private arroxy-internal clone (`bun run internal:sync`).
+# Maintainer-only docs: a link to the private creelbox-internal clone (`bun run internal:sync`).
 .internal
 
 # Agent tooling. Shared sources live in `.agents/` (tracked); the per-tool
@@ -82,10 +82,10 @@ flatpak/.flatpak-builder/
 flatpak/builddir/
 flatpak/repo/
 flatpak/flathub.json
-flatpak/io.github.antonio_orionus.Arroxy.yml
-flatpak/io.github.antonio_orionus.Arroxy.metainfo.xml
+flatpak/io.github.MFayizE.Creelbox.yml
+flatpak/io.github.MFayizE.Creelbox.metainfo.xml
 flatpak/*.flatpak
-flatpak/Arroxy-*.tar.gz
+flatpak/Creelbox-*.tar.gz
 .flatpak-builder/
 build-dir/
 private
@@ -104,4 +104,4 @@ private
 .vitest/
 
 # Bundled from workers/feedback-viewer/src/viewer.ts by wrangler's build step
-workers/feedback-viewer/public/arroxy/admin/feedback/viewer.js
+workers/feedback-viewer/public/creelbox/admin/feedback/viewer.js

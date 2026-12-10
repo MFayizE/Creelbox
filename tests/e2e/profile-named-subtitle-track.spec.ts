@@ -46,8 +46,8 @@ test('Electron subtitles-only profile fetches an English track uploaded under a 
 
 	await withFixtureProductApp(
 		{
-			userDataPrefix: 'arroxy-fixture-named-subs-user-',
-			outputPrefix: 'arroxy-fixture-named-subs-out-',
+			userDataPrefix: 'creelbox-fixture-named-subs-user-',
+			outputPrefix: 'creelbox-fixture-named-subs-out-',
 			settings: settings => {
 				settings.profiles.custom = [profile]
 				settings.profiles.active = {kind: 'custom', id: profile.id}
@@ -82,8 +82,8 @@ test('Electron Manual and auto profile embeds a named English track and the Engl
 
 	await withFixtureProductApp(
 		{
-			userDataPrefix: 'arroxy-fixture-embed-named-subs-user-',
-			outputPrefix: 'arroxy-fixture-embed-named-subs-out-',
+			userDataPrefix: 'creelbox-fixture-embed-named-subs-user-',
+			outputPrefix: 'creelbox-fixture-embed-named-subs-out-',
 			settings: settings => {
 				settings.profiles.custom = [embed]
 				settings.profiles.active = {kind: 'custom', id: embed.id}
@@ -110,8 +110,8 @@ test('Electron subtitles-only profile takes regional and script tracks and never
 
 	await withFixtureProductApp(
 		{
-			userDataPrefix: 'arroxy-fixture-subtitle-shapes-user-',
-			outputPrefix: 'arroxy-fixture-subtitle-shapes-out-',
+			userDataPrefix: 'creelbox-fixture-subtitle-shapes-user-',
+			outputPrefix: 'creelbox-fixture-subtitle-shapes-out-',
 			settings: settings => {
 				settings.profiles.custom = [many]
 				settings.profiles.active = {kind: 'custom', id: many.id}

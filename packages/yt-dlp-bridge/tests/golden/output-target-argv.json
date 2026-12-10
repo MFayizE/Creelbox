@@ -26,12 +26,12 @@
 			"-f",
 			"137+140",
 			"--paths",
-			"temp:./.arroxy-temp/job/",
+			"temp:./.creelbox-temp/job/",
 			"-o",
 			"%(title).200B.%(ext)s",
 			"--write-info-json",
 			"-o",
-			"infojson:.arroxy-temp/job/_arroxy",
+			"infojson:.creelbox-temp/job/_creelbox",
 			"https://www.youtube.com/watch?v=test"
 		]
 	},
@@ -46,7 +46,7 @@
 			"--no-quiet",
 			"--no-playlist",
 			"--load-info-json",
-			"./.arroxy-temp/job/item.info.json",
+			"./.creelbox-temp/job/item.info.json",
 			"--continue",
 			"--http-chunk-size",
 			"10M",
@@ -64,12 +64,12 @@
 			"-f",
 			"18",
 			"--paths",
-			"temp:./.arroxy-temp/job/",
+			"temp:./.creelbox-temp/job/",
 			"-o",
 			"%(id)s.%(ext)s",
 			"--write-info-json",
 			"-o",
-			"infojson:.arroxy-temp/job/item"
+			"infojson:.creelbox-temp/job/item"
 		]
 	},
 	"media without an info-json": {
@@ -97,7 +97,7 @@
 			"--no-write-subs",
 			"--no-write-auto-subs",
 			"--paths",
-			"temp:./.arroxy-temp/job/",
+			"temp:./.creelbox-temp/job/",
 			"-o",
 			"%(title).200B.%(ext)s",
 			"https://www.youtube.com/watch?v=test"
@@ -118,7 +118,7 @@
 			"--write-thumbnail",
 			"--skip-download",
 			"--paths",
-			"temp:./.arroxy-temp/job/",
+			"temp:./.creelbox-temp/job/",
 			"-o",
 			"%(title).200B.%(ext)s",
 			"https://www.youtube.com/watch?v=test"
@@ -182,12 +182,12 @@
 			"-f",
 			"18",
 			"--paths",
-			"temp:./.arroxy-temp/job/",
+			"temp:./.creelbox-temp/job/",
 			"-o",
 			"%(title).200B.%(ext)s",
 			"--write-info-json",
 			"-o",
-			"infojson:.arroxy-temp/job/50%(_absent|%)s done",
+			"infojson:.creelbox-temp/job/50%(_absent|%)s done",
 			"https://www.youtube.com/watch?v=test"
 		]
 	},
@@ -255,12 +255,12 @@
 			"3",
 			"--write-auto-subs",
 			"--paths",
-			"temp:./.arroxy-temp/job/",
+			"temp:./.creelbox-temp/job/",
 			"-o",
 			"%(title).200B.%(ext)s",
 			"--write-info-json",
 			"-o",
-			"infojson:.arroxy-temp/job/_arroxy",
+			"infojson:.creelbox-temp/job/_creelbox",
 			"https://www.youtube.com/watch?v=test"
 		]
 	},
@@ -304,14 +304,14 @@
 			"--convert-subs",
 			"srt",
 			"--paths",
-			"temp:./.arroxy-temp/job/",
+			"temp:./.creelbox-temp/job/",
 			"-o",
 			"%(title).200B.%(ext)s",
 			"--print-to-file",
 			"after_video:%(requested_subtitles)j",
-			".arroxy-temp/job/_arroxy.subtitles.json",
+			".creelbox-temp/job/_creelbox.subtitles.json",
 			"--load-info-json",
-			"./.arroxy-temp/job/_arroxy.listing.json"
+			"./.creelbox-temp/job/_creelbox.listing.json"
 		]
 	},
 	"subtitles in a subfolder, in a folder with %": {

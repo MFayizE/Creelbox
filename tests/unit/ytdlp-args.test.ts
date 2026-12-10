@@ -157,7 +157,7 @@ afterEach(() => {
 })
 
 function makePluginRoot(): string {
-	const parent = fs.mkdtempSync(path.join(os.tmpdir(), 'arroxy-ytdlp-plugin-parent-'))
+	const parent = fs.mkdtempSync(path.join(os.tmpdir(), 'creelbox-ytdlp-plugin-parent-'))
 	const root = path.join(parent, 'yt-dlp-plugins')
 	tempRoots.push(parent)
 	fs.mkdirSync(path.join(root, 'yt_dlp_plugins'), {recursive: true})
@@ -182,7 +182,7 @@ describe('redactArgs', () => {
 describe('YtDlp — E2E harness args', () => {
 	it('prepends --no-cache-dir and --newline for download runs only in gated E2E mode', async () => {
 		const pluginRoot = makePluginRoot()
-		const e2eMode = resolveE2eHarnessMode({ARROXY_E2E: '1', ARROXY_E2E_YTDLP_PLUGIN_DIR: pluginRoot}, {isPackaged: false})
+		const e2eMode = resolveE2eHarnessMode({CREELBOX_E2E: '1', CREELBOX_E2E_YTDLP_PLUGIN_DIR: pluginRoot}, {isPackaged: false})
 
 		await makeYtDlp({e2eMode}).run(mediaRequest())
 
@@ -191,7 +191,7 @@ describe('YtDlp — E2E harness args', () => {
 
 	it('uses harness-only fast media retry args for download runs in gated E2E mode', async () => {
 		const pluginRoot = makePluginRoot()
-		const e2eMode = resolveE2eHarnessMode({ARROXY_E2E: '1', ARROXY_E2E_YTDLP_PLUGIN_DIR: pluginRoot}, {isPackaged: false})
+		const e2eMode = resolveE2eHarnessMode({CREELBOX_E2E: '1', CREELBOX_E2E_YTDLP_PLUGIN_DIR: pluginRoot}, {isPackaged: false})
 
 		await makeYtDlp({e2eMode}).run(mediaRequest())
 
@@ -203,7 +203,7 @@ describe('YtDlp — E2E harness args', () => {
 
 	it('prepends --no-cache-dir without --newline for probe runs', async () => {
 		const pluginRoot = makePluginRoot()
-		const e2eMode = resolveE2eHarnessMode({ARROXY_E2E: '1', ARROXY_E2E_YTDLP_PLUGIN_DIR: pluginRoot}, {isPackaged: false})
+		const e2eMode = resolveE2eHarnessMode({CREELBOX_E2E: '1', CREELBOX_E2E_YTDLP_PLUGIN_DIR: pluginRoot}, {isPackaged: false})
 
 		await makeYtDlp({e2eMode}).run({kind: 'probe', url: URL})
 
@@ -215,7 +215,7 @@ describe('YtDlp — E2E harness args', () => {
 describe('YtDlp — user yt-dlp config and plugins', () => {
 	// yt-dlp reads a yt-dlp.conf from the download folder (or from its working
 	// directory), the user's own config, and plugins from the user's folders.
-	// None of them may change a run Arroxy planned, whatever kind of run it is.
+	// None of them may change a run Creelbox planned, whatever kind of run it is.
 	// Keyed by kind, so a new kind of run fails to compile until it is listed.
 	const requests = {probe: probeRequest(), 'subtitle-listing': {kind: 'subtitle-listing', url: 'https://www.youtube.com/watch?v=abc'}, media: mediaRequest(), subtitles: subtitleRequest()} satisfies Record<YtDlpRequest['kind'], YtDlpRequest>
 
@@ -230,7 +230,7 @@ describe('YtDlp — user yt-dlp config and plugins', () => {
 
 	it.each(Object.entries(requests))('%s runs in E2E mode load only the fixture plugins', async (_kind, req) => {
 		const pluginRoot = makePluginRoot()
-		const e2eMode = resolveE2eHarnessMode({ARROXY_E2E: '1', ARROXY_E2E_YTDLP_PLUGIN_DIR: pluginRoot}, {isPackaged: false})
+		const e2eMode = resolveE2eHarnessMode({CREELBOX_E2E: '1', CREELBOX_E2E_YTDLP_PLUGIN_DIR: pluginRoot}, {isPackaged: false})
 
 		await makeYtDlp({e2eMode}).run(req)
 
@@ -343,7 +343,7 @@ describe('YtDlp — filenameTemplate', () => {
 	})
 
 	it('video kind: tempDir + filenameTemplate keeps -o template-only', async () => {
-		await makeYtDlp().run(mediaRequest({tempDir: `${OUTPUT_DIR}/.arroxy-temp/dl`, filenameTemplate: '02 - %(title)s.%(ext)s'}))
+		await makeYtDlp().run(mediaRequest({tempDir: `${OUTPUT_DIR}/.creelbox-temp/dl`, filenameTemplate: '02 - %(title)s.%(ext)s'}))
 		const args = getArgs()
 		expect(args[args.indexOf('-o') + 1]).toBe('02 - %(title)s.%(ext)s')
 		expect(args).toContain('--paths')
@@ -1013,7 +1013,7 @@ describe('YtDlp — js-runtimes', () => {
 	})
 
 	it('uses Electron Node in the gated E2E harness', async () => {
-		const e2eMode = resolveE2eHarnessMode({ARROXY_E2E: '1', ARROXY_E2E_YTDLP_PLUGIN_DIR: makePluginRoot()}, {isPackaged: false})
+		const e2eMode = resolveE2eHarnessMode({CREELBOX_E2E: '1', CREELBOX_E2E_YTDLP_PLUGIN_DIR: makePluginRoot()}, {isPackaged: false})
 		const ytDlp = makeYtDlp({e2eMode})
 		await ytDlp.run({kind: 'probe', url: URL})
 		const args = getArgs()

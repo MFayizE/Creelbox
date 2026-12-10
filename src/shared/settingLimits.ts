@@ -1,4 +1,4 @@
-// The bounds of the numeric settings that decide how hard Arroxy works the
+// The bounds of the numeric settings that decide how hard Creelbox works the
 // network: request pacing, connections per download, downloads and link
 // checks at once, and automatic retries.
 

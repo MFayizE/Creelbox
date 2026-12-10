@@ -14,7 +14,7 @@ fetched or downloaded.
 Windows: expand_path cannot be run on Windows from here, so the same strings go
 through yt-dlp's own `_outtmpl_expandpath` and `expand_path` with ntpath in
 place of the host's os.path. A case passes there when expansion leaves every
-string unchanged, which is all Arroxy relies on.
+string unchanged, which is all Creelbox relies on.
 
 Downloads: the names yt-dlp writes while downloading (`.f<format_id>`, `.part`,
 fragments) are longer than the finished one, and only a download shows them.

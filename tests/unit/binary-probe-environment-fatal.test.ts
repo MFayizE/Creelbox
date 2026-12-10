@@ -23,7 +23,7 @@ async function writeScript(name: string, body: string, mode = 0o755): Promise<st
 }
 
 beforeAll(async () => {
-	tempRoot = await fsPromises.mkdtemp(path.join(os.tmpdir(), 'arroxy-probe-fatal-'))
+	tempRoot = await fsPromises.mkdtemp(path.join(os.tmpdir(), 'creelbox-probe-fatal-'))
 })
 
 afterAll(async () => {
@@ -47,13 +47,13 @@ describe('isEnvironmentFatalFailure', () => {
 		expect(isEnvironmentFatalFailure('blocked_or_quarantined', MANAGED)).toBe(true)
 	})
 
-	// The regression this guards: a 0644 file behind ARROXY_YT_DLP_PATH says
+	// The regression this guards: a 0644 file behind CREELBOX_YT_DLP_PATH says
 	// nothing about whether a managed download would run. Treating it as fatal
 	// skipped every managed candidate and stranded exactly the users who set an
 	// override to work around a broken install.
 	it('treats a refusal of a path the user supplied as that path, not the machine', () => {
 		expect(isEnvironmentFatalFailure('permission_denied', USER_OVERRIDE)).toBe(false)
-		expect(isEnvironmentFatalFailure('permission_denied', {kind: 'envOverride', path: '/x', envVar: 'ARROXY_YT_DLP_PATH'})).toBe(false)
+		expect(isEnvironmentFatalFailure('permission_denied', {kind: 'envOverride', path: '/x', envVar: 'CREELBOX_YT_DLP_PATH'})).toBe(false)
 		expect(isEnvironmentFatalFailure('blocked_or_quarantined', {kind: 'systemPath', path: '/usr/local/bin/yt-dlp'})).toBe(false)
 	})
 

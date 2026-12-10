@@ -9,7 +9,7 @@ const repoRoot = dirname(dirname(fileURLToPath(import.meta.url)))
 const requireFromRepo = createRequire(join(repoRoot, 'package.json'))
 const isWindows = process.platform === 'win32'
 
-const tempDir = mkdtempSync(join(tmpdir(), 'arroxy-tooling-parity-'))
+const tempDir = mkdtempSync(join(tmpdir(), 'creelbox-tooling-parity-'))
 // The root lint config is the `lint` block of vite.config.ts; `vp lint -c` reads it directly.
 const oxlintConfigPath = join(repoRoot, 'vite.config.ts')
 

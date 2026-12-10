@@ -30,7 +30,7 @@ describe('Linux desktop identity', () => {
 	const windowId = desktopName?.replace(/\.desktop$/, '')
 
 	it('package.json names the desktop entry, which sets the window app_id', () => {
-		expect(desktopName).toBe('arroxy.desktop')
+		expect(desktopName).toBe('creelbox.desktop')
 	})
 
 	it('electron-builder names the AppImage desktop entry after desktopName', () => {
@@ -38,12 +38,12 @@ describe('Linux desktop identity', () => {
 	})
 
 	// GNOME tries StartupWMClass before anything else, so a class on the Flatpak
-	// entry claims every `arroxy` window — an AppImage or tar.gz running next to
+	// entry claims every `creelbox` window — an AppImage or tar.gz running next to
 	// the Flatpak would show up under the Flatpak's launcher. The Flatpak window
 	// is matched through its sandbox app id instead (scripts/vm/ubu-window-test.sh).
 	it('the Flatpak desktop entry does not claim windows by class', () => {
-		const flatpakDesktop = read('flatpak/io.github.antonio_orionus.Arroxy.desktop')
-		expect(windowId).toBe('arroxy')
+		const flatpakDesktop = read('flatpak/io.github.MFayizE.Creelbox.desktop')
+		expect(windowId).toBe('creelbox')
 		expect(desktopEntryValue(flatpakDesktop, 'StartupWMClass')).toBeUndefined()
 	})
 })

@@ -1,4 +1,4 @@
-// Drives a running Arroxy window over the Chrome DevTools Protocol, for VM
+// Drives a running Creelbox window over the Chrome DevTools Protocol, for VM
 // scripts that need to act like the user (click the update banner) without a
 // desktop session of their own. The app must be launched with
 // --remote-debugging-port and that port forwarded to this machine; see
@@ -32,7 +32,7 @@ async function appPage(): Promise<Page> {
 		.contexts()
 		.flatMap(context => context.pages())
 		.find(candidate => candidate.url().endsWith('/renderer/index.html'))
-	if (!page) throw new Error('no Arroxy renderer page found on the CDP endpoint')
+	if (!page) throw new Error('no Creelbox renderer page found on the CDP endpoint')
 	return page
 }
 
@@ -47,7 +47,7 @@ async function clickUpdate(page: Page): Promise<void> {
 		else if (await install.isVisible()) break
 		if (Date.now() > deadline) {
 			const labels = await page.getByRole('button').allInnerTexts()
-			throw new Error(`update banner did not appear within ${timeout}ms (is the build new enough to honour ARROXY_UPDATE_FEED_URL?). Visible buttons: ${labels.join(' | ')}`)
+			throw new Error(`update banner did not appear within ${timeout}ms (is the build new enough to honour CREELBOX_UPDATE_FEED_URL?). Visible buttons: ${labels.join(' | ')}`)
 		}
 		await page.waitForTimeout(250)
 	}

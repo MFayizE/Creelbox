@@ -2,7 +2,7 @@ const TOKEN = /^[A-Za-z][A-Za-z0-9._-]*\/[A-Za-z0-9._-]+$/
 
 // Substrings (case-insensitive) a product name may not contain: every browser,
 // engine and platform marker a site's UA sniffing reads as "this is a browser".
-const BROWSER_MARKERS = ['chrome', 'chromium', 'firefox', 'safari', 'webkit', 'gecko', 'edg', 'edge', 'opr', 'opera', 'brave', 'vivaldi', 'crios', 'fxios', 'headless', 'electron', 'arroxy', 'mozilla', 'version', 'mobile'] as const
+const BROWSER_MARKERS = ['chrome', 'chromium', 'firefox', 'safari', 'webkit', 'gecko', 'edg', 'edge', 'opr', 'opera', 'brave', 'vivaldi', 'crios', 'fxios', 'headless', 'electron', 'creelbox', 'mozilla', 'version', 'mobile'] as const
 
 // The Explore UA token: one bland `Name/version` product that claims no browser.
 // Anything else (a pasted full UA, a browser or engine name) is refused, not stored.

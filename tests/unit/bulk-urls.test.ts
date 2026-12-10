@@ -161,7 +161,7 @@ describe('parseBulkUrls', () => {
 	})
 
 	it('accepts and classifies YouTube playlist, channel, search, and mixed watch URLs', () => {
-		const result = parseBulkUrls('https://www.youtube.com/playlist?list=PLtest https://www.youtube.com/@arroxy https://www.youtube.com/results?search_query=arroxy https://www.youtube.com/watch?v=abc123&list=PLtest')
+		const result = parseBulkUrls('https://www.youtube.com/playlist?list=PLtest https://www.youtube.com/@creelbox https://www.youtube.com/results?search_query=creelbox https://www.youtube.com/watch?v=abc123&list=PLtest')
 
 		expect(result.accepted.map(item => item.kind)).toEqual(['playlist', 'channel', 'search', 'mixed'])
 		expect(result.rejected).toEqual([])
@@ -219,7 +219,7 @@ describe('extractYouTubeVideoId', () => {
 	it('does not derive ids for playlist/channel URLs', () => {
 		expect(extractYouTubeVideoId('https://www.youtube.com/playlist?list=PLtest')).toBeNull()
 		expect(extractYouTubeVideoId('https://www.youtube.com/watch?v=abc123&list=PLtest')).toBeNull()
-		expect(extractYouTubeVideoId('https://www.youtube.com/@arroxy')).toBeNull()
+		expect(extractYouTubeVideoId('https://www.youtube.com/@creelbox')).toBeNull()
 	})
 })
 
@@ -236,8 +236,8 @@ describe('classifyBulkUrlKind', () => {
 		['https://www.youtube.com/watch?v=abc123&list=PLtest&start_radio=1', 'mixed'],
 		['https://www.youtube.com/embed/videoseries?list=PLtest', 'playlist'],
 		['https://www.youtube.com/playlist?list=PLtest', 'playlist'],
-		['https://www.youtube.com/@arroxy', 'channel'],
-		['https://www.youtube.com/results?search_query=arroxy', 'search'],
+		['https://www.youtube.com/@creelbox', 'channel'],
+		['https://www.youtube.com/results?search_query=creelbox', 'search'],
 		['https://vimeo.com/123', 'unknown']
 	] as const)('%s -> %s', (url, kind) => {
 		expect(classifyBulkUrlKind(url)).toBe(kind)

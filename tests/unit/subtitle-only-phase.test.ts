@@ -38,7 +38,7 @@ let outDir: string
 let probeInfoJsonPath: string
 beforeEach(async () => {
 	vi.clearAllMocks()
-	outDir = await mkdtemp(join(tmpdir(), 'arroxy-subs-only-'))
+	outDir = await mkdtemp(join(tmpdir(), 'creelbox-subs-only-'))
 	await mkdir(join(outDir, 'probe'), {recursive: true})
 	probeInfoJsonPath = join(outDir, 'probe', 'probe.info.json')
 	await writeFile(probeInfoJsonPath, JSON.stringify(YOUTUBE_INFO))
@@ -109,7 +109,7 @@ describe('SubtitleOnlyPhase: before anything runs', () => {
 	})
 
 	it('fails, naming the folder, when the temp folder cannot be made', async () => {
-		await writeFile(join(outDir, '.arroxy-temp'), 'a file where the folder goes')
+		await writeFile(join(outDir, '.creelbox-temp'), 'a file where the folder goes')
 		const ctx = makeCtx()
 		expect(await SubtitleOnlyPhase.run(ctx)).toMatchObject({kind: 'hard-failed', error: {kind: 'outputNotWritable'}})
 		expect(ctx.emitStatus).toHaveBeenCalledWith('error', STATUS_KEY.outputNotWritable, {dir: outDir}, expect.objectContaining({kind: 'outputNotWritable'}))
@@ -120,7 +120,7 @@ describe('SubtitleOnlyPhase: before anything runs', () => {
 		const ctx = makeCtx()
 		await SubtitleOnlyPhase.run(ctx)
 		const {tempDir} = ctx.active
-		expect(tempDir).toBe(join(outDir, '.arroxy-temp', 'job-1'))
+		expect(tempDir).toBe(join(outDir, '.creelbox-temp', 'job-1'))
 		await ctx.active.disposables[Symbol.asyncDispose]()
 		await expect(access(tempDir!)).rejects.toThrow()
 	})
@@ -130,14 +130,14 @@ describe('SubtitleOnlyPhase: the fetch', () => {
 	it("fetches the planned tracks from the probe's info-json and asks for a report in the temp folder", async () => {
 		const ctx = makeCtx({input: input({job: job(MANUAL_EN, {filenameTemplate: '{title} [{id}]'})})})
 		expect(await SubtitleOnlyPhase.run(ctx)).toEqual({kind: 'completed'})
-		const tempDir = join(outDir, '.arroxy-temp', 'job-1')
+		const tempDir = join(outDir, '.creelbox-temp', 'job-1')
 		expect(runs(ctx)).toHaveLength(1)
 		expect(fetchRequest(ctx)).toEqual({
 			kind: 'subtitles',
 			url: URL,
-			output: {directory: outDir, tempDirectory: tempDir, subtitleMode: 'sidecar', template: '%(title).40B [%(id)s].%(ext)s', report: {subtitles: join(tempDir, '_arroxy.subtitles.report.json')}},
+			output: {directory: outDir, tempDirectory: tempDir, subtitleMode: 'sidecar', template: '%(title).40B [%(id)s].%(ext)s', report: {subtitles: join(tempDir, '_creelbox.subtitles.report.json')}},
 			subtitles: {tracks: [{key: 'en', auto: false}], format: 'srt'},
-			loadInfoJsonPath: join(tempDir, '_arroxy.probe.info.json')
+			loadInfoJsonPath: join(tempDir, '_creelbox.probe.info.json')
 		})
 	})
 
@@ -145,7 +145,7 @@ describe('SubtitleOnlyPhase: the fetch', () => {
 	// yt-dlp expands a `$NAME` in any path it reads, so the fetch loads a copy in
 	// the job's temp folder, by a path relative to the folder it runs in.
 	it("loads a copy of the probe's info-json from the temp folder when the cache path holds a $HOME", async () => {
-		const cache = await mkdtemp(join(tmpdir(), 'arroxy-user$HOME-'))
+		const cache = await mkdtemp(join(tmpdir(), 'creelbox-user$HOME-'))
 		try {
 			const probe = join(cache, 'probe.info.json')
 			await writeFile(probe, JSON.stringify(YOUTUBE_INFO))
@@ -155,7 +155,7 @@ describe('SubtitleOnlyPhase: the fetch', () => {
 			expect(request?.kind).toBe('subtitles')
 			if (request?.kind !== 'subtitles') return
 			const {args} = planWorkflow(request)
-			expect(args[args.indexOf('--load-info-json') + 1]).toBe('./.arroxy-temp/job-1/_arroxy.probe.info.json')
+			expect(args[args.indexOf('--load-info-json') + 1]).toBe('./.creelbox-temp/job-1/_creelbox.probe.info.json')
 		} finally {
 			await rm(cache, {recursive: true, force: true})
 		}
@@ -198,7 +198,7 @@ describe('SubtitleOnlyPhase: the fetch', () => {
 		const request = fetchRequest(ctx)
 		if (request?.kind !== 'subtitles') throw new Error('no subtitle fetch')
 		const {args} = planWorkflow(request)
-		expect(args[args.indexOf('--paths') + 1]).toBe('temp:./.arroxy-temp/job-1/')
+		expect(args[args.indexOf('--paths') + 1]).toBe('temp:./.creelbox-temp/job-1/')
 	})
 
 	it('moves a converted track yt-dlp left in the temp folder into the output folder, in the subfolder mode too', async () => {
@@ -253,8 +253,8 @@ describe('SubtitleOnlyPhase: the fetch', () => {
 
 	// yt-dlp appends to the report, so an earlier attempt's would answer for this run.
 	it('fails without fetching when an earlier report cannot be removed', async () => {
-		await mkdir(join(outDir, '.arroxy-temp', 'job-1', '_arroxy.subtitles.report.json'), {recursive: true})
-		const ctx = makeCtx({active: {tempDir: join(outDir, '.arroxy-temp', 'job-1')}})
+		await mkdir(join(outDir, '.creelbox-temp', 'job-1', '_creelbox.subtitles.report.json'), {recursive: true})
+		const ctx = makeCtx({active: {tempDir: join(outDir, '.creelbox-temp', 'job-1')}})
 		expect(await SubtitleOnlyPhase.run(ctx)).toMatchObject({kind: 'hard-failed', error: {kind: 'outputNotWritable'}})
 		expect(fetchRequest(ctx)).toBeUndefined()
 	})
@@ -325,7 +325,7 @@ describe('SubtitleOnlyPhase: the listing run', () => {
 		const ctx = makeCtx({input: input({probeInfoJsonPath: undefined, job: job(codes(['ja']))})})
 		expect(await SubtitleOnlyPhase.run(ctx)).toEqual({kind: 'completed'})
 		expect(runs(ctx).map(([req]) => req.kind)).toEqual(['subtitle-listing', 'subtitles'])
-		const listing = join(outDir, '.arroxy-temp', 'job-1', '_arroxy.subtitles.info.json')
+		const listing = join(outDir, '.creelbox-temp', 'job-1', '_creelbox.subtitles.info.json')
 		expect(fetchRequest(ctx)).toMatchObject({subtitles: {tracks: [{key: 'ja', auto: true}]}, loadInfoJsonPath: listing})
 		expect(ctx.active.mediaTitle).toBe('The Real Title')
 	})
@@ -355,8 +355,8 @@ describe('SubtitleOnlyPhase: the listing run', () => {
 	})
 
 	it('a listing that cannot be saved fails the job as an unwritable folder, and fetches nothing', async () => {
-		const tempDir = join(outDir, '.arroxy-temp', 'job-1')
-		await mkdir(join(tempDir, '_arroxy.subtitles.info.json'), {recursive: true})
+		const tempDir = join(outDir, '.creelbox-temp', 'job-1')
+		await mkdir(join(tempDir, '_creelbox.subtitles.info.json'), {recursive: true})
 		const ctx = makeCtx({input: input({probeInfoJsonPath: undefined}), active: {tempDir}})
 		expect(await SubtitleOnlyPhase.run(ctx)).toMatchObject({kind: 'hard-failed', error: {kind: 'outputNotWritable'}})
 		expect(ctx.emitStatus).toHaveBeenCalledWith('error', STATUS_KEY.outputNotWritable, {dir: outDir}, expect.objectContaining({kind: 'outputNotWritable'}))

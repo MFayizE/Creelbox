@@ -65,7 +65,7 @@ export function buildMockAppApi(options: BuildMockOptions = {}): AppApi {
 		shell: {openFolder: vi.fn().mockResolvedValue(ok({opened: true})), openExternal: vi.fn().mockResolvedValue(ok({opened: true})), openBinariesDir: vi.fn().mockResolvedValue(ok({opened: true}))},
 		logs: {
 			openDir: vi.fn().mockResolvedValue(ok({opened: true})),
-			saveDiagnostics: vi.fn().mockResolvedValue(ok({path: '/tmp/arroxy-diagnostics.txt'})),
+			saveDiagnostics: vi.fn().mockResolvedValue(ok({path: '/tmp/creelbox-diagnostics.txt'})),
 			uploadFeedbackDiagnostic: vi.fn(({reportId}: {reportId: string}) => Promise.resolve(ok({reportId, diagnosticUrl: null, rawBytes: 42, compressedBytes: 31, truncated: false, sha256: 'a'.repeat(64)})))
 		},
 		dialog: {chooseFolder: vi.fn().mockResolvedValue(ok({path: '/tmp'})), chooseBrowserProfileFolder: vi.fn().mockResolvedValue(ok({path: null})), chooseFile: vi.fn().mockResolvedValue(ok({path: null})), chooseExecutable: vi.fn().mockResolvedValue(ok({path: null}))},

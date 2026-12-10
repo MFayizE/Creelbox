@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Asks GNOME Shell on the Ubuntu ARM64 test VM which launcher it ties an Arroxy
+# Asks GNOME Shell on the Ubuntu ARM64 test VM which launcher it ties an Creelbox
 # window to — the icon, name and taskbar group a user sees — for the AppImage
 # under several hand-made launchers, and for the installed Flatpak. Includes
 # negative controls: launchers that must NOT match, so a check that matches
@@ -19,7 +19,7 @@ set -euo pipefail
 # shellcheck source=scripts/vm/_ubu-vm.sh
 source "$(dirname "$0")/_ubu-vm.sh"
 
-appimage="$UBU_REPO_ROOT/dist/Arroxy-linux-arm64.AppImage"
+appimage="$UBU_REPO_ROOT/dist/Creelbox-linux-arm64.AppImage"
 if [[ ${1:-} == --appimage ]]; then appimage="${2:?--appimage needs a file}"; fi
 [[ -f $appimage ]] || {
 	echo "no AppImage at $appimage — bun run dist:linux:arm64 first" >&2
@@ -30,7 +30,7 @@ ubu_vm_check
 trap 'ubu_remote reset >/dev/null || true' EXIT
 
 # window_match_after_launch <launch-subcommand...> — prints GNOME's match for
-# the first Arroxy window, e.g. "arroxy -> my-arroxy.desktop".
+# the first Creelbox window, e.g. "creelbox -> my-creelbox.desktop".
 window_match_after_launch() {
 	"$@"
 	local match=''
@@ -87,12 +87,12 @@ wait_until_gone() {
 }
 
 flatpak_installed=0
-if ssh -o BatchMode=yes "$UBU_VM_HOST" 'flatpak info --user io.github.antonio_orionus.Arroxy' >/dev/null 2>&1; then
+if ssh -o BatchMode=yes "$UBU_VM_HOST" 'flatpak info --user io.github.MFayizE.Creelbox' >/dev/null 2>&1; then
 	flatpak_installed=1
 	# GNOME keeps an app's old launcher data when a reinstall only swaps the
 	# Flatpak's symlinked export, so after a reinstall in a running session its
 	# view can differ from the file. Results from a stale view are meaningless.
-	state="$(ubu_remote launcher-class io.github.antonio_orionus.Arroxy.desktop)"
+	state="$(ubu_remote launcher-class io.github.MFayizE.Creelbox.desktop)"
 	if ! in_sync "$state"; then
 		echo "GNOME's view of the Flatpak launcher is stale ($state) — it predates the last Flatpak reinstall." >&2
 		echo "Reboot the VM from Fusion (auto-login), then rerun." >&2
@@ -107,10 +107,10 @@ name="$(basename "$appimage")"
 # Every case uses its own file name: a running GNOME Shell never refreshes an
 # entry whose file is rewritten under the same name.
 cases=(
-	"my-arroxy.desktop|arroxy|my-arroxy.desktop|any launcher name works through StartupWMClass=arroxy"
-	"my-arroxy-oldclass.desktop|Arroxy|unmatched|the pre-fix AppImage class 'Arroxy' does not match (control)"
-	"my-arroxy-noclass.desktop|-|unmatched|a launcher with no class and another name does not match (control)"
-	"arroxy.desktop|-|arroxy.desktop|a launcher named arroxy.desktop matches by name"
+	"my-creelbox.desktop|creelbox|my-creelbox.desktop|any launcher name works through StartupWMClass=creelbox"
+	"my-creelbox-oldclass.desktop|Creelbox|unmatched|the pre-fix AppImage class 'Creelbox' does not match (control)"
+	"my-creelbox-noclass.desktop|-|unmatched|a launcher with no class and another name does not match (control)"
+	"creelbox.desktop|-|creelbox.desktop|a launcher named creelbox.desktop matches by name"
 )
 echo "AppImage ($name) under hand-made launchers:"
 previous=''
@@ -130,7 +130,7 @@ done
 if ((flatpak_installed)); then
 	echo "Flatpak:"
 	ubu_remote reset >/dev/null
-	expect "the Flatpak window belongs to the Flatpak's own launcher" "$(window_match_after_launch ubu_remote flatpak-launch "$UBU_CDP_PORT")" io.github.antonio_orionus.Arroxy.desktop
+	expect "the Flatpak window belongs to the Flatpak's own launcher" "$(window_match_after_launch ubu_remote flatpak-launch "$UBU_CDP_PORT")" io.github.MFayizE.Creelbox.desktop
 else
 	echo "Flatpak: skipped (no test Flatpak installed; scripts/vm/ubu-flatpak-build.sh --install)"
 fi

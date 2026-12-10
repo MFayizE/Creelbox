@@ -9,13 +9,16 @@ import type {InstallChannel} from '@shared/types.js'
 // returning ones, so each heartbeat names its own install age instead. Country
 // comes from Cloudflare at the collect endpoint; the heartbeat itself carries no
 // identifier.
-export const HEARTBEAT_URL = 'https://stats.orionus.dev/collect'
-export const HEARTBEAT_SITE_ID = 'arroxy'
+// This fork runs no collector. An empty value makes heartbeatUrl() return
+// undefined for every build, so nothing is ever sent unless a collector is
+// named explicitly through the environment.
+export const HEARTBEAT_URL = ''
+export const HEARTBEAT_SITE_ID = 'creelbox'
 
 // Counterscale is built for websites, so the app's fields ride in the slots its
 // dashboard already breaks down: the path holds the version, the referrer the
 // install age, the UTM fields the rest.
-const PAGEVIEW_HOSTNAME = 'desktop.arroxy'
+const PAGEVIEW_HOSTNAME = 'desktop.creelbox'
 const SEND_TIMEOUT_MS = 5_000
 
 export interface HeartbeatSnapshot {
@@ -60,7 +63,7 @@ export interface HeartbeatDeps {
 	onSent?: (sent: {day: string; installAge: InstallAge}) => void
 }
 
-// `ARROXY_HEARTBEAT_URL=off` keeps any build, a release one included, from
+// `CREELBOX_HEARTBEAT_URL=off` keeps any build, a release one included, from
 // reporting: test harnesses that launch real release builds set it. Builds
 // before this value existed read it as an invalid URL, which also sends nothing.
 export const HEARTBEAT_OFF = 'off'
@@ -71,7 +74,7 @@ export const HEARTBEAT_OFF = 'off'
 export function heartbeatUrl({isPackaged, isDev, envUrl}: {isPackaged: boolean; isDev: boolean; envUrl: string | undefined}): string | undefined {
 	if (envUrl === HEARTBEAT_OFF) return undefined
 	if (envUrl) return isAllowedCollector(envUrl) ? envUrl : undefined
-	return isPackaged && !isDev ? HEARTBEAT_URL : undefined
+	return isPackaged && !isDev && HEARTBEAT_URL !== '' ? HEARTBEAT_URL : undefined
 }
 
 const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]'])

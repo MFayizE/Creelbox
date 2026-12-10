@@ -3,7 +3,7 @@
 		"button": "Teave",
 		"githubLink": "GitHub",
 		"licenseLine": "GPLv3 · autor Antonio Orionus",
-		"openTitle": "Teave Arroxy kohta",
+		"openTitle": "Teave Creelbox kohta",
 		"tagline": "Kiire ja mugav allalaadija YouTube’i ja 2000+ muu saidi jaoks.",
 		"thirdPartyNotices": "Kuva kolmandate osapoolte teatised",
 		"websiteLink": "Veebisait"
@@ -17,7 +17,7 @@
 	},
 	"app": {
 		"feedback": "Tagasiside",
-		"feedbackNudge": "Kas Arroxy meeldib? Kuulaksin hea meelega teie arvamust! 💬",
+		"feedbackNudge": "Kas Creelbox meeldib? Kuulaksin hea meelega teie arvamust! 💬",
 		"logs": "Logid",
 		"saveDiagnostics": "Salvesta diagnostikafail",
 		"saveDiagnosticsDescription": "Paneb teie logid ja rakenduse andmed ühte faili kausta Allalaadimised, mis on valmis GitHubi probleemiaruandele lisamiseks. Teie kasutajakausta nimi eemaldatakse; videolingid ja pealkirjad jäävad alles.",
@@ -37,14 +37,14 @@
 	},
 	"dialogs": {
 		"closeToTray": {
-			"detail": "Arroxy jääb tööle ja lõpetab aktiivsed allalaadimised. Seda saab hiljem muuta täpsemates sätetes.",
+			"detail": "Creelbox jääb tööle ja lõpetab aktiivsed allalaadimised. Seda saab hiljem muuta täpsemates sätetes.",
 			"hide": "Peida salve",
-			"message": "Kas peita Arroxy sulgemisel süsteemisalve?",
+			"message": "Kas peita Creelbox sulgemisel süsteemisalve?",
 			"quit": "Välju",
 			"remember": "Ära enam küsi"
 		},
 		"quitWithActiveDownloads": {
-			"continueDetail": "Teie järjekord säilib ning allalaadimised jätkuvad sealt, kus need pooleli jäid, kui järgmisel korral Arroxy avate.",
+			"continueDetail": "Teie järjekord säilib ning allalaadimised jätkuvad sealt, kus need pooleli jäid, kui järgmisel korral Creelbox avate.",
 			"keep": "Jätka allalaadimist",
 			"message_one": "{{count}} allalaadimine pooleli",
 			"message_other": "{{count}} allalaadimist pooleli",
@@ -52,7 +52,7 @@
 		},
 		"rendererCrashed": {
 			"detail": "Renderdusprotsess jooksis kokku ({{reason}}). Uuesti proovimiseks laadige uuesti.",
-			"message": "Arroxys tekkis probleem",
+			"message": "Creelboxs tekkis probleem",
 			"quit": "Välju",
 			"reload": "Laadi uuesti"
 		}
@@ -60,35 +60,35 @@
 	"donate": {
 		"copied": "Kopeeritud!",
 		"copyAddress": "Kopeeri aadress",
-		"description": "Arroxy on tasuta ja avatud lähtekoodiga, ilma reklaamide ja tasulise versioonita. Annetused on vabatahtlikud ega anna mõju arenduskavale.",
+		"description": "Creelbox on tasuta ja avatud lähtekoodiga, ilma reklaamide ja tasulise versioonita. Annetused on vabatahtlikud ega anna mõju arenduskavale.",
 		"footerLabel": "Anneta",
-		"footerTooltip": "Toeta Arroxyt",
+		"footerTooltip": "Toeta Creelboxt",
 		"qrAlt": "{{coin}} annetusaadressi QR-kood",
-		"title": "Toeta Arroxyt",
+		"title": "Toeta Creelboxt",
 		"warning": "Krüptomaksed on tagasipööramatud. Saatke ainult kuvatud võrgus ja kontrollige kogu aadressi."
 	},
 	"errors": {
 		"noSubtitlesIn": "Sellel videol pole subtiitreid keeltes: {{languages}}.",
 		"ytdlp": {
 			"ageRestricted": "See video on vanusepiiranguga ja seda ei saa ilma sisselogitud kontota alla laadida.",
-			"botBlock": "Saidi robotikaitse peatas selle allalaadimise. Oodake hetk ja proovige uuesti või laadige korraga alla vähem videoid. Kui see jätkuvalt ebaõnnestub, võib tegu olla saidi ajutise muudatusega – Arroxy uuendab käivitumisel allalaadimismootorit, seega jõuab parandus automaatselt kohale kohe, kui see välja antakse.",
-			"chunkTransferFailure": "Server katkestas allalaadimise korduvalt poole pealt ja Arroxy loobus pärast korduskatseid. Seda juhtub tavaliselt suurimate videovormingutega (4K HDR / suure bitikiirusega VP9). Proovige uuesti, vahetage võrku/VPN-i või valige väiksema eraldusvõimega vorming.",
-			"drmProtected": "See video on DRM-kaitsega. Arroxy ei saa DRM-i eemaldada, seega faili alla laadida ei saa.",
+			"botBlock": "Saidi robotikaitse peatas selle allalaadimise. Oodake hetk ja proovige uuesti või laadige korraga alla vähem videoid. Kui see jätkuvalt ebaõnnestub, võib tegu olla saidi ajutise muudatusega – Creelbox uuendab käivitumisel allalaadimismootorit, seega jõuab parandus automaatselt kohale kohe, kui see välja antakse.",
+			"chunkTransferFailure": "Server katkestas allalaadimise korduvalt poole pealt ja Creelbox loobus pärast korduskatseid. Seda juhtub tavaliselt suurimate videovormingutega (4K HDR / suure bitikiirusega VP9). Proovige uuesti, vahetage võrku/VPN-i või valige väiksema eraldusvõimega vorming.",
+			"drmProtected": "See video on DRM-kaitsega. Creelbox ei saa DRM-i eemaldada, seega faili alla laadida ei saa.",
 			"formatUnavailable": "See video ei paku enam teie valitud vormingut. Kleepige link uuesti ja valige vormingute hulgast, mida see praegu pakub.",
 			"geoBlocked": "See video pole teie piirkonnas saadaval.",
 			"ipBlock": "Sait blokeerib sellelt ühenduselt tulevad päringud. Proovige hiljem uuesti.",
 			"loginRequired": "See video nõuab sisselogitud kontot.",
-			"missingDependency": "Arroxy ei leidnud FFmpegi ega FFprobe’i. Käivitage seadistus uuesti või määrake FFmpegi asukoht ning proovige allalaadimist uuesti.",
+			"missingDependency": "Creelbox ei leidnud FFmpegi ega FFprobe’i. Käivitage seadistus uuesti või määrake FFmpegi asukoht ning proovige allalaadimist uuesti.",
 			"network": "Võrgutõrge. Kontrollige ühendust ja proovige uuesti.",
 			"noSubtitles": "Sellel videol pole subtiitreid soovitud keeltes.",
 			"outOfDiskSpace": "Kettaruumi pole piisavalt. Vabastage ruumi ja proovige uuesti.",
-			"outputNotWritable": "Arroxy ei saa allalaadimiskausta kirjutada. See võib olla kirjutuskaitstud, lukustatud draivil või blokeeritud süsteemi privaatsussätete poolt. Valige teine kaust või lubage juurdepääs ning proovige uuesti.",
-			"parse": "Saidi vastust ei õnnestunud töödelda. Sait võib olla videote esitamise viisi muutnud. Arroxy uuendab käivitamisel oma allalaadimismootorit – proovige mõne minuti pärast uuesti, kui parandus on ilmunud.",
+			"outputNotWritable": "Creelbox ei saa allalaadimiskausta kirjutada. See võib olla kirjutuskaitstud, lukustatud draivil või blokeeritud süsteemi privaatsussätete poolt. Valige teine kaust või lubage juurdepääs ning proovige uuesti.",
+			"parse": "Saidi vastust ei õnnestunud töödelda. Sait võib olla videote esitamise viisi muutnud. Creelbox uuendab käivitamisel oma allalaadimismootorit – proovige mõne minuti pärast uuesti, kui parandus on ilmunud.",
 			"postprocessFailure": "Allalaadimine lõppes, kuid järeltöötlus (ühendamine / muksimine / teisendamine) ebaõnnestus. Sageli on see ajutine ffmpegi probleem – proovige uuesti ja kui see kordub, katsetage teist vormingute kombinatsiooni.",
 			"rateLimit": "Sait piirab selle ühenduse päringute arvu.",
 			"unavailable": "See video pole saadaval – see võib olla privaatne, kustutatud või piirkonnapõhiselt lukustatud.",
 			"unknown": "Allalaadimine ebaõnnestus. Vaadake allpool toorväljundit.",
-			"unsupportedUrl": "Arroxy ei toeta seda URL-i. Proovige linki mõnelt teiselt saidilt."
+			"unsupportedUrl": "Creelbox ei toeta seda URL-i. Proovige linki mõnelt teiselt saidilt."
 		}
 	},
 	"explore": {
@@ -132,9 +132,9 @@
 		"notice": {
 			"body": "Leidke video YouTube’ist või mõnelt muult saidilt ja laadige see siit alla – linke pole vaja kopeerida. Logige siin saiti sisse, et alla laadida videoid, mis nõuavad kontot.",
 			"continue": "Jätka",
-			"riskBody": "Sellised saidid nagu YouTube võivad Arroxy-sugusete allalaadimistööriistadega kasutatud kontosid märgistada ja vahel ka blokeerida. Kasutage kontot, mille kaotamine ei kahjusta, mitte põhikontot.",
+			"riskBody": "Sellised saidid nagu YouTube võivad Creelbox-sugusete allalaadimistööriistadega kasutatud kontosid märgistada ja vahel ka blokeerida. Kasutage kontot, mille kaotamine ei kahjusta, mitte põhikontot.",
 			"riskTitle": "Logige sisse teisese kontoga",
-			"title": "Sirvige veebi otse Arroxys"
+			"title": "Sirvige veebi otse Creelboxs"
 		},
 		"nudge": {
 			"browser": "Allalaadimised kasutavad teie brauseri küpsiseid, mitte Avasta sisselogimist.",
@@ -144,7 +144,7 @@
 			"useExplore": "Kasuta Avasta sisselogimist"
 		},
 		"settings": {
-			"description": "Sirvige Arroxys YouTube’i või mis tahes muud saiti ja logige sisse videote jaoks, mis nõuavad kontot.",
+			"description": "Sirvige Creelboxs YouTube’i või mis tahes muud saiti ja logige sisse videote jaoks, mis nõuavad kontot.",
 			"idleUnload": "Vabasta mälu eemal olles",
 			"idleUnloadDescription": "Pärast 5 minutit teisel vahekaardil suletakse YouTube’i avaleht või otsinguleht. Tagasi tulles laaditakse see uuesti, mis võtab paar sekundit.",
 			"searchEngine": "Otsingumootor",
@@ -226,7 +226,7 @@
 			"too-long": "Mall on liiga pikk.",
 			"unknown-token": "Tundmatu sümbol {{token}}."
 		},
-		"idEndingWarning": "Lõpetage nimi kujuga [{id}], et Arroxy saaks tuvastada juba allalaaditud esitusloendi üksused ja luua .m3u-esitusloendeid.",
+		"idEndingWarning": "Lõpetage nimi kujuga [{id}], et Creelbox saaks tuvastada juba allalaaditud esitusloendi üksused ja luua .m3u-esitusloendeid.",
 		"label": "Failinime mall",
 		"m3uDisabledIdEnding": "Pole saadaval, sest Teie failinimemall kas ei lõpe kujuga [{id}] või sorteerib allalaadimised kaustadesse.",
 		"previewPlaylist": "Esitusloendis",
@@ -258,12 +258,12 @@
 		"folderSelectFailed": "Kaustavalija avamine ebaõnnestus.",
 		"hotkey": {
 			"alreadyQueued": "Juba järjekorras – koopiat ei lisatud",
-			"cookiesSetup": "Lõpetage Arroxys küpsiste seadistamine ja proovige uuesti",
+			"cookiesSetup": "Lõpetage Creelboxs küpsiste seadistamine ja proovige uuesti",
 			"invalidClipboard": "Lõikelaual pole linki – kopeerige kõigepealt mõni",
-			"multipleUrls": "Kopeeritud mitu linki – kasutage Arroxys valikut Hulgi-URL-id",
-			"needsReview": "See link vajab teie valikut – vaadake Arroxys jaotist Allalaadimised",
+			"multipleUrls": "Kopeeritud mitu linki – kasutage Creelboxs valikut Hulgi-URL-id",
+			"needsReview": "See link vajab teie valikut – vaadake Creelboxs jaotist Allalaadimised",
 			"queued": "Allalaadimine lisati lõikelaualt järjekorda",
-			"submissionFailed": "Linki ei õnnestunud lisada – proovige Arroxys uuesti"
+			"submissionFailed": "Linki ei õnnestunud lisada – proovige Creelboxs uuesti"
 		},
 		"playlistFolderRejected": "Seda kausta ei saa selle esitusloendi jaoks kasutada.",
 		"queue": {
@@ -430,7 +430,7 @@
 			"statusRunning": "Allalaadimine",
 			"subtitleLanguagesMissing": "Subtiitreid pole keeltes: {{languages}}",
 			"waitingForSite": "Ootab saiti {{site}} kuni {{time}}",
-			"waitingHint": "{{site}} piirab selle ühenduse päringuid. Arroxy toob selle lingi üksikasjad pärast kellaaega {{time}}, et piirang jõuaks lõppeda."
+			"waitingHint": "{{site}} piirab selle ühenduse päringuid. Creelbox toob selle lingi üksikasjad pärast kellaaega {{time}}, et piirang jõuaks lõppeda."
 		},
 		"listOffer": {
 			"dismiss": "Sule",
@@ -489,7 +489,7 @@
 		"continue": "Jätka",
 		"description": "Kasutate värsket uuendust. Siin on peamised uuendused.",
 		"fullNotes": "Täielikud väljalaskemärkmed ↗",
-		"title": "Mis on Arroxy versioonis {{version}} uut"
+		"title": "Mis on Creelbox versioonis {{version}} uut"
 	},
 	"repair": {
 		"actions": {
@@ -508,12 +508,12 @@
 				"title": "Tööriist ei tööta korralikult"
 			},
 			"blockedOrQuarantined": {
-				"body": "Lubage Arroxy oma viirusetõrjes või SmartScreenis ja proovige uuesti.",
+				"body": "Lubage Creelbox oma viirusetõrjes või SmartScreenis ja proovige uuesti.",
 				"title": "Teie viirusetõrje blokeeris tööriista"
 			},
 			"downloadFailed": {
 				"body": "Kontrollige oma internetiühendust ja proovige uuesti.",
-				"title": "Arroxy vajaliku allalaadimine ebaõnnestus"
+				"title": "Creelbox vajaliku allalaadimine ebaõnnestus"
 			},
 			"extractFailed": {
 				"body": "Proovige uuesti, et see värskelt alla laadida.",
@@ -529,7 +529,7 @@
 			},
 			"permissionDenied": {
 				"body": "Proovige uuesti. Kui see kordub, valige allpool usaldusväärne koopia.",
-				"title": "Teie süsteem ei luba Arroxyl tööriista käivitada"
+				"title": "Teie süsteem ei luba Creelboxl tööriista käivitada"
 			},
 			"spawnFailed": {
 				"body": "Proovige uuesti. Kui see kordub, valige allpool töötav koopia.",
@@ -558,12 +558,12 @@
 			"winget": "Installimine WinGet’iga… See võib võtta paar minutit."
 		},
 		"manual": {
-			"intro": "Suunake Arroxy juba olemasolevatele koopiatele või installige need muul viisil.",
+			"intro": "Suunake Creelbox juba olemasolevatele koopiatele või installige need muul viisil.",
 			"linuxHint": "Võite yt-dlp ja ffmpegi installida ka oma paketihalduriga ning seejärel klõpsata nuppu Proovi uuesti.",
 			"toggle": "Seadista käsitsi"
 		},
 		"stopped": {
-			"body": "Proovige uuesti või suunake Arroxy allpool juba olemasolevatele tööriistadele.",
+			"body": "Proovige uuesti või suunake Creelbox allpool juba olemasolevatele tööriistadele.",
 			"title": "Seadistamine peatus"
 		},
 		"title": "Seadistamine vajab teie abi"
@@ -672,12 +672,12 @@
 	"share": {
 		"copied": "Kopeeritud!",
 		"copyLink": "Kopeeri link",
-		"defaultMessage": "Arroxy — tasuta avatud lähtekoodiga videoallalaadija Windowsile, macOS-ile ja Linuxile. Töötab YouTube’i, Vimeo, Twitchi ja 2000+ saidiga.\n4K · HDR · MP3 · Shorts · Subtiitrid · SponsorBlock",
-		"description": "Arroxy on tasuta ja avatud lähtekoodiga. Jagamine aitab seda rohkematel inimestel avastada.",
+		"defaultMessage": "Creelbox — tasuta avatud lähtekoodiga videoallalaadija Windowsile, macOS-ile ja Linuxile. Töötab YouTube’i, Vimeo, Twitchi ja 2000+ saidiga.\n4K · HDR · MP3 · Shorts · Subtiitrid · SponsorBlock",
+		"description": "Creelbox on tasuta ja avatud lähtekoodiga. Jagamine aitab seda rohkematel inimestel avastada.",
 		"footerLabel": "Jaga",
-		"footerTooltip": "Jaga Arroxyt",
-		"shareAction": "Jaga Arroxyt",
-		"title": "Jaga Arroxyt"
+		"footerTooltip": "Jaga Creelboxt",
+		"shareAction": "Jaga Creelboxt",
+		"title": "Jaga Creelboxt"
 	},
 	"splash": {
 		"cancel": "Probleeme? Seadistage käsitsi",
@@ -695,7 +695,7 @@
 				"unpackingEngine": "Allalaadimismootori lahtipakkimine"
 			},
 			"title": {
-				"both": "Arroxy tööriistade uuendamine",
+				"both": "Creelbox tööriistade uuendamine",
 				"engine": "Allalaadimismootori uuendamine",
 				"firstRun": "Esmakordne seadistus",
 				"media": "Meediatööriistade uuendamine"
@@ -724,7 +724,7 @@
 		"mintingToken": "YouTube'i allalaadimise ettevalmistamine…",
 		"movingFiles": "Failide teisaldamine…",
 		"noSubtitles": "Subtiitreid pole keeltes: {{languages}}",
-		"outputNotWritable": "Kausta {{dir}} ei saa salvestada – Arroxyl pole sinna kirjutamise luba",
+		"outputNotWritable": "Kausta {{dir}} ei saa salvestada – Creelboxl pole sinna kirjutamise luba",
 		"preparingBinaries": "Binaarfailide ettevalmistamine…",
 		"qualityLimited": "Salvestatud kvaliteediga {{height}}p – YouTube hoidis sellelt allalaadimiselt kõrgemad kvaliteedid tagasi. Hiljem uuesti proovimine võib aidata.",
 		"qualityLimitedSubtitlesFailed": "Salvestatud kvaliteediga {{height}}p – YouTube hoidis sellelt allalaadimiselt kõrgemad kvaliteedid tagasi ning mõnda subtiitrit ei õnnestunud alla laadida. Hiljem uuesti proovimine võib aidata.",
@@ -756,13 +756,13 @@
 	"tray": {
 		"menu": {
 			"downloadFromClipboard": "Laadi alla lõikelaualt",
-			"open": "Ava Arroxy",
-			"quit": "Välju Arroxyst",
+			"open": "Ava Creelbox",
+			"quit": "Välju Creelboxst",
 			"statusActive_one": "Allalaadimisel: 1 · {{percent}}%",
 			"statusActive_other": "Allalaadimisel: {{count}} · {{percent}}%",
 			"statusIdle": "Jõudeolek"
 		},
-		"tooltip": "Arroxy"
+		"tooltip": "Creelbox"
 	},
 	"update": {
 		"copied": "Käsk kopeeriti lõikelauale",
@@ -774,11 +774,11 @@
 		"install": "Installi ja taaskäivita",
 		"installFailed": "Uuendamine ebaõnnestus",
 		"message": {
-			"generic": "Arroxy {{version}} on saadaval – teil on {{currentVersion}}.",
-			"homebrew": "Arroxy {{version}} on saadaval – uuendage Homebrew’ga.",
-			"macosDirect": "Arroxy {{version}} on saadaval – laadige alla uus DMG.",
-			"macosDirectHomebrew": "Arroxy {{version}} on saadaval – laadige alla DMG või minge üle Homebrew’le.",
-			"portable": "Arroxy {{version}} on saadaval – laadige alla uus järk."
+			"generic": "Creelbox {{version}} on saadaval – teil on {{currentVersion}}.",
+			"homebrew": "Creelbox {{version}} on saadaval – uuendage Homebrew’ga.",
+			"macosDirect": "Creelbox {{version}} on saadaval – laadige alla uus DMG.",
+			"macosDirectHomebrew": "Creelbox {{version}} on saadaval – laadige alla DMG või minge üle Homebrew’le.",
+			"portable": "Creelbox {{version}} on saadaval – laadige alla uus järk."
 		},
 		"retry": "Proovi uuesti",
 		"runAndRestart": "Käivita ja taaskäivita",
@@ -800,7 +800,7 @@
 	"wizard": {
 		"bulk": {
 			"acceptedCount": "Valmis",
-			"description": "Kleepige video-, esitusloendi-, kanali-, otsingu- või heli-URL-id. Arroxy puhastab dubleerivad enne järjekorda lisamist.",
+			"description": "Kleepige video-, esitusloendi-, kanali-, otsingu- või heli-URL-id. Creelbox puhastab dubleerivad enne järjekorda lisamist.",
 			"emptyPreview": "Partii eelvaate nägemiseks kleepige üks või mitu URL-i.",
 			"ignoredCount": "Eiratud",
 			"needsAtLeastOne": "Jätkamiseks lisage vähemalt üks toetatud URL.",
@@ -905,14 +905,14 @@
 					"heading": "Windowsi krüptimine blokeeris Chrome’i küpsised"
 				},
 				"explanationBrowser": "Küpsised loetakse otse brauserist. Kui brauser töötab, võib selle küpsiseandmebaas olla lukus (Chromiumi-perekond). Brauser peab olema ka YouTube’i sisse logitud. Proovige brauser sulgeda, lülituda teisele brauserile, lülituda režiimi Fail või küpsised välja lülitada.",
-				"explanationFile": "Teie küpsisefail võib olla tühi, aegunud või vales vormingus (Arroxy vajab Netscape’i cookies.txt-faili). Proovige küpsised uuesti eksportida, valida teine fail, lülituda režiimi Brauser või küpsised välja lülitada.",
+				"explanationFile": "Teie küpsisefail võib olla tühi, aegunud või vales vormingus (Creelbox vajab Netscape’i cookies.txt-faili). Proovige küpsised uuesti eksportida, valida teine fail, lülituda režiimi Brauser või küpsised välja lülitada.",
 				"exploreOffer": {
-					"body": "Logige Avastas sisse ja Arroxy proovib uuesti.",
+					"body": "Logige Avastas sisse ja Creelbox proovib uuesti.",
 					"cta": "Logi Avastas sisse",
 					"heading": "See video võib vajada YouTube’i kontot"
 				},
 				"exploreRefused": {
-					"body": "Arroxy proovis seda juba Avasta kaudu sisse logituna, seega ei aita uuesti sisselogimine. Saidil võib olla probleeme või see konto ei saa seda avada. Proovige hiljem uuesti.",
+					"body": "Creelbox proovis seda juba Avasta kaudu sisse logituna, seega ei aita uuesti sisselogimine. Saidil võib olla probleeme või see konto ei saa seda avada. Proovige hiljem uuesti.",
 					"heading": "Sait keeldus sellest isegi teie Avasta sisselogimisega"
 				},
 				"exploreReuse": {
@@ -921,22 +921,22 @@
 					"heading": "See video võib vajada YouTube’i kontot"
 				},
 				"exploreSignIn": {
-					"body": "Kui see video vajab YouTube’i kontot, logige Avastas sisse ja proovige uuesti. Arroxy kasutab seda sisselogimist ainult siis, kui allalaadimine seda vajab.",
+					"body": "Kui see video vajab YouTube’i kontot, logige Avastas sisse ja proovige uuesti. Creelbox kasutab seda sisselogimist ainult siis, kui allalaadimine seda vajab.",
 					"cta": "Logi sisse Avastas",
 					"heading": "See video võib vajada YouTube’i kontot"
 				},
 				"exploreSignedIn": {
-					"body": "Kui see video vajab kontot, kasutab Arroxy automaatselt teie Avasta sisselogimist. Video võib olla kättesaamatu ka muul põhjusel.",
+					"body": "Kui see video vajab kontot, kasutab Creelbox automaatselt teie Avasta sisselogimist. Video võib olla kättesaamatu ka muul põhjusel.",
 					"heading": "Avastas sisse logitud"
 				},
 				"exploreSite": {
 					"heading": "See link võib vajada kontot saidil {{host}}",
 					"offerBody": "Logige Avastas saiti {{host}} sisse ja proovige uuesti.",
-					"signInBody": "Logige Avastas saiti {{host}} sisse ja proovige uuesti. Arroxy kasutab seda sisselogimist ainult siis, kui allalaadimine seda vajab."
+					"signInBody": "Logige Avastas saiti {{host}} sisse ja proovige uuesti. Creelbox kasutab seda sisselogimist ainult siis, kui allalaadimine seda vajab."
 				},
 				"heading": "Põhjuseks võivad olla küpsised",
 				"needsCookies": {
-					"body": "Arroxy ei pääsenud sellele videole ilma autentimiseta ligi. Seadistage täpsemates sätetes küpsised – suunake need brauserile, kuhu olete juba sisse logitud, või importige fail cookies.txt.",
+					"body": "Creelbox ei pääsenud sellele videole ilma autentimiseta ligi. Seadistage täpsemates sätetes küpsised – suunake need brauserile, kuhu olete juba sisse logitud, või importige fail cookies.txt.",
 					"heading": "See sait nõuab sisselogimist"
 				},
 				"openSettingsCta": "Ava küpsiste sätted",
@@ -1016,7 +1016,7 @@
 				"sessionNote": "{{site}} võib seda piirangut hoida kuni tund aega.",
 				"tryNowCta": "Proovi kohe",
 				"waitOver": "Ooteaeg on möödas, seega võite uuesti proovida.",
-				"waitUntil": "Arroxy ootab kuni {{time}}, enne kui {{site}} käest uuesti küsib, et piirang saaks lõppeda."
+				"waitUntil": "Creelbox ootab kuni {{time}}, enne kui {{site}} käest uuesti küsib, et piirang saaks lõppeda."
 			},
 			"resolutionUnknown": "Tundmatu eraldusvõime",
 			"savesAs": {
@@ -1534,12 +1534,12 @@
 				"unit": "allalaadimist"
 			},
 			"concurrentProbes": {
-				"description": "Mitme lingi üksikasjad Arroxy korraga toob, enne kui need alla laaditakse. Vähem on leebem saitidele, mis blokeerivad hõivatud ühendusi. Link, mille avate interaktiivses allalaadimises, läheb alati esimesena.",
+				"description": "Mitme lingi üksikasjad Creelbox korraga toob, enne kui need alla laaditakse. Vähem on leebem saitidele, mis blokeerivad hõivatud ühendusi. Link, mille avate interaktiivses allalaadimises, läheb alati esimesena.",
 				"label": "Korraga kontrollitavaid linke",
 				"unit": "linki"
 			},
 			"cookies": {
-				"banWarning": "Sellised saidid nagu YouTube võivad märgistada ja vahel ka blokeerida kontosid, mille küpsiseid kasutavad allalaadimistööriistad, nagu Arroxy. Kasutage võimaluse korral ühekordset kontot.",
+				"banWarning": "Sellised saidid nagu YouTube võivad märgistada ja vahel ka blokeerida kontosid, mille küpsiseid kasutavad allalaadimistööriistad, nagu Creelbox. Kasutage võimaluse korral ühekordset kontot.",
 				"browserHelp": "Loeb küpsised otse brauserist. Chromiumi-perekonna brauserite puhul peab brauser olema suletud.",
 				"browserLabel": "Brauser",
 				"browserPlaceholder": "Valige brauser…",
@@ -1588,7 +1588,7 @@
 					"video": "Videod",
 					"videoPlaylist": "Video esitusloendid"
 				},
-				"heading": "Mida Arroxy suudab alla laadida",
+				"heading": "Mida Creelbox suudab alla laadida",
 				"youtube": {
 					"channel": "Kanalid",
 					"heading": "YouTube",
@@ -1607,11 +1607,11 @@
 				"globalLabel": "Globaalne kiirklahv",
 				"recording": "Vajutage klahve…",
 				"reset": "Lähtesta vaikeväärtusele",
-				"sectionDescription": "Laadige alla iga kopeeritud link mis tahes rakendusest, Arroxyt avamata.",
+				"sectionDescription": "Laadige alla iga kopeeritud link mis tahes rakendusest, Creelboxt avamata.",
 				"sectionTitle": "Globaalne kiirklahv",
 				"test": "Testi",
 				"toggle": "Luba globaalne kiirklahv",
-				"toggleDescriptionDetail": "Kopeerige videolink mis tahes rakenduses ja vajutage kiirklahvi: Arroxy lisab selle Teie aktiivse profiiliga järjekorda ilma akent vahetamata. Esitusloendis oleva video link laadib alla video."
+				"toggleDescriptionDetail": "Kopeerige videolink mis tahes rakenduses ja vajutage kiirklahvi: Creelbox lisab selle Teie aktiivse profiiliga järjekorda ilma akent vahetamata. Esitusloendis oleva video link laadib alla video."
 			},
 			"interactiveDownload": "Interaktiivne allalaadimine",
 			"interactiveDownloadAsks": "Interaktiivne allalaadimine…",
@@ -1626,7 +1626,7 @@
 			},
 			"mascotBusy": "Allalaadimine taustal… Oskan mitut asja korraga 😎",
 			"mascotCollection": "Kiire paneb laaditud üksused järjekorda profiiliga {{profileName}}. Interaktiivne laseb üksusi enne uurida või valida.",
-			"mascotIdle": "Kleepige link ja las Arroxy selle alla laeb ✨",
+			"mascotIdle": "Kleepige link ja las Creelbox selle alla laeb ✨",
 			"mascotSingle": "Kiire alustab ühe allalaadimise profiiliga {{profileName}}. Ühekordsete muudatuste jaoks kasutage Interaktiivset.",
 			"mascotVideoInList": "See link osutab videole ja loendile, milles see on: laadige alla ainult video või loend.",
 			"nativeAudioPreference": {
@@ -1636,7 +1636,7 @@
 				"surround": "Eelista ruumiheli / Dolbyt"
 			},
 			"networkPacing": {
-				"description": "Lisab iga allalaadimise ajal väikesed ooteajad, et Arroxy ei koormaks saiti liiga agressiivselt. Väärtused on sekundites.",
+				"description": "Lisab iga allalaadimise ajal väikesed ooteajad, et Creelbox ei koormaks saiti liiga agressiivselt. Väärtused on sekundites.",
 				"fields": {
 					"maxSleepInterval": "Paus enne meedia algust: maks",
 					"sleepInterval": "Paus enne meedia algust: min",
@@ -1644,7 +1644,7 @@
 					"sleepSubtitles": "Ooteaeg enne subtiitrifaile"
 				},
 				"heading": "Õrn allalaadimine",
-				"presetLabel": "Kui ettevaatlik peaks Arroxy olema?",
+				"presetLabel": "Kui ettevaatlik peaks Creelbox olema?",
 				"presets": {
 					"balanced": "Tasakaalustatud",
 					"careful": "Ettevaatlik",
@@ -1657,15 +1657,15 @@
 					"balanced": "Vaikimisi. Lisab lühikesed pausid päringute vahele ja enne meedia algust.",
 					"careful": "Lisab pikemad pausid suurte esitusloendite või sageli piirangutesse jooksvate võrkude jaoks.",
 					"custom": "Kohandage täpsemad allalaadimiskohased juhtelemendid ise.",
-					"off": "Kasutab ainult väikesi põhipause, mida Arroxy meedia ja subtiitrite jaoks hoiab."
+					"off": "Kasutab ainult väikesi põhipause, mida Creelbox meedia ja subtiitrite jaoks hoiab."
 				},
 				"units": {
 					"seconds": "sek"
 				}
 			},
 			"openedLink": {
-				"added": "Link avati Arroxys",
-				"replaced": "Asendati Arroxys avatud lingiga"
+				"added": "Link avati Creelboxs",
+				"replaced": "Asendati Creelboxs avatud lingiga"
 			},
 			"pasteLink": "Kleebi link",
 			"placeholder": "https://...",
@@ -1677,7 +1677,7 @@
 				"customDialogSave": "Salvesta piirang",
 				"customDialogTitle": "Esitusloendi skannimise kohandatud piirang",
 				"customValue": "Kohandatud: {{count}} üksust",
-				"description": "Maksimaalne kirjete arv, mille Arroxy laadib esitusloendi, kanali või otsingutulemuse avamisel.",
+				"description": "Maksimaalne kirjete arv, mille Creelbox laadib esitusloendi, kanali või otsingutulemuse avamisel.",
 				"invalid": "Kasutage täisarvu vahemikus 1 kuni 5000",
 				"label": "Skannitavaid esitusloendi üksusi",
 				"option": "{{count}} üksust"
@@ -1689,7 +1689,7 @@
 				"applyReload": "Rakenda ja laadi uuesti",
 				"cancel": "Loobu",
 				"change": "Muuda",
-				"dialogDescription": "Valige, mida Arroxy selle esitusloendi jaoks laadib.",
+				"dialogDescription": "Valige, mida Creelbox selle esitusloendi jaoks laadib.",
 				"dialogTitle": "Esitusloendi ulatus",
 				"emptyTitle": "Selles ulatuses pole ühtegi videot",
 				"first": "Esimesed",
@@ -1775,7 +1775,7 @@
 			"quickSingleOnly": "Alustamiseks kleepige video, esitusloendi, kanali või otsingu URL.",
 			"reports": {
 				"toggle": "Saada anonüümseid elusolekuaruandeid ja seadistusaruandeid",
-				"toggleDescription": "Jälgimist pole. Kord päevas saadab anonüümne elusolekusignaal rakenduse versiooni, paigalduskanali, operatsioonisüsteemi, keele, riigi ja umbkaudu selle, kui kaua aega tagasi Arroxy paigaldati, et saaksime aktiivseid ja uusi kasutajaid kokku lugeda. Kui Arroxy seadistab või uuendab allalaadimismootorit või meediatööriistu, teatab see ka, kas see õnnestus ja umbkaudu kui kaua see aega võttis. Ei mingeid ID-sid, URL-e, videopealkirju ega failinimesid."
+				"toggleDescription": "Jälgimist pole. Kord päevas saadab anonüümne elusolekusignaal rakenduse versiooni, paigalduskanali, operatsioonisüsteemi, keele, riigi ja umbkaudu selle, kui kaua aega tagasi Creelbox paigaldati, et saaksime aktiivseid ja uusi kasutajaid kokku lugeda. Kui Creelbox seadistab või uuendab allalaadimismootorit või meediatööriistu, teatab see ka, kas see õnnestus ja umbkaudu kui kaua see aega võttis. Ei mingeid ID-sid, URL-e, videopealkirju ega failinimesid."
 			},
 			"settings": {
 				"behaviorDescription": "Globaalne käitumine, mis mõjutab ka profiilipõhiseid allalaadimisi.",
@@ -1793,9 +1793,9 @@
 				},
 				"modeDescription": "Mõlemad stiilid on olemas heleda ja tumedana.",
 				"modeLabel": "Stiil",
-				"panelDescription": "Kuidas Arroxy välja näeb. Heleda ja tumeda vahel lülitate jaluses.",
+				"panelDescription": "Kuidas Creelbox välja näeb. Heleda ja tumeda vahel lülitate jaluses.",
 				"panelTitle": "Välimus",
-				"unavailableNotice": "{{style}} vajab graafikakiirendust, mis pole praegu saadaval, seega kuvab Arroxy stiili {{fallback}}."
+				"unavailableNotice": "{{style}} vajab graafikakiirendust, mis pole praegu saadaval, seega kuvab Creelbox stiili {{fallback}}."
 			},
 			"tabs": {
 				"profiles": "Profiilid",

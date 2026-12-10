@@ -55,8 +55,8 @@ export async function eagerSubtitleLists(infoJsonPaths: readonly (string | undef
 	return null
 }
 
-const LISTING_FILE_NAME = '_arroxy.subtitles.info.json'
-const REPORT_FILE_NAME = '_arroxy.subtitles.report.json'
+const LISTING_FILE_NAME = '_creelbox.subtitles.info.json'
+const REPORT_FILE_NAME = '_creelbox.subtitles.report.json'
 
 export type SavedListing = {kind: 'saved'; lists: SubtitleLists} | {kind: 'not-info-json'} | {kind: 'unwritable'; raw: string}
 

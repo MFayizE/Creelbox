@@ -8,7 +8,7 @@
 // file list and links checked), then tests that install. The target must be
 // the machine it runs on.
 //
-// Each case runs the exact command yt-dlp or Arroxy would, then ffprobe checks
+// Each case runs the exact command yt-dlp or Creelbox would, then ffprobe checks
 // the output holds what it should and ffmpeg decodes it. A case fails on a
 // non-zero exit, a signal or Windows crash code, a timeout, or a wrong output;
 // cases that read a failed case's output are reported as blocked. Exits 1 if
@@ -142,7 +142,7 @@ async function installPinned(target: string, cacheRoot: string): Promise<{ffmpeg
 async function resolveTools(args: readonly string[]): Promise<Tools> {
 	const pinned = flag(args, '--pinned')
 	if (pinned) {
-		const installed = await installPinned(pinned, path.resolve(flag(args, '--cache-root') ?? fs.mkdtempSync(path.join(os.tmpdir(), 'arroxy-ffmpeg-package-'))))
+		const installed = await installPinned(pinned, path.resolve(flag(args, '--cache-root') ?? fs.mkdtempSync(path.join(os.tmpdir(), 'creelbox-ffmpeg-package-'))))
 		return {...installed, env: envWithFfmpegPaths(installed.ffmpeg)}
 	}
 	const ffmpegArg = flag(args, '--ffmpeg')
@@ -154,7 +154,7 @@ async function resolveTools(args: readonly string[]): Promise<Tools> {
 
 async function main(args: readonly string[]): Promise<number> {
 	const tools = await resolveTools(args)
-	const layout: Layout = {fixtures: path.resolve(flag(args, '--fixtures') ?? DEFAULT_FIXTURE_DIR), work: fs.mkdtempSync(path.join(os.tmpdir(), 'arroxy-remux-matrix-'))}
+	const layout: Layout = {fixtures: path.resolve(flag(args, '--fixtures') ?? DEFAULT_FIXTURE_DIR), work: fs.mkdtempSync(path.join(os.tmpdir(), 'creelbox-remux-matrix-'))}
 
 	const version = await versionLine(tools)
 	console.log(`${version}\nwork directory: ${layout.work}\n`)

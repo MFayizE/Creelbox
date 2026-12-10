@@ -48,7 +48,7 @@ export interface IssueResult {
 // (`Makefile:3`), so a host and port like `localhost:8080` doesn't count.
 const LOCATION = /`(?:[\w.@-]+(?:\/[\w.@-]+)+|[\w.@-]+\.[A-Za-z0-9]+|\.[\w@-][\w.@-]*|Makefile|Dockerfile|Justfile|Procfile|Brewfile|Gemfile|Rakefile):\d+(?:-\d+)?`/
 // The private maintainer docs: the `.internal/` folder or the repo behind it.
-const PRIVATE_DOCS = /(?:^|[\s`(/])\.internal\b|arroxy-internal/i
+const PRIVATE_DOCS = /(?:^|[\s`(/])\.internal\b|creelbox-internal/i
 
 function kindLabel(kinds: string[]): string | null {
 	if (kinds.length === 1) return null

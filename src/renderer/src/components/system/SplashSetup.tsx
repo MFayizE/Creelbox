@@ -17,7 +17,7 @@ function useStatusLine(setup: SetupProgress, secondsLeft: number | null): string
 	return secondsLeft < 60 ? t('splash.setup.left.underMinute') : t('splash.setup.left.minutes', {count: Math.round(secondsLeft / 60)})
 }
 
-// Under the splash's heading while Arroxy downloads its tools: one bar, one
+// Under the splash's heading while Creelbox downloads its tools: one bar, one
 // line.
 export function SplashSetup({setup, label, secondsLeft, firstCheck}: {setup: SetupProgress; label: string; secondsLeft: number | null; firstCheck: boolean}): JSX.Element {
 	const {t} = useTranslation()

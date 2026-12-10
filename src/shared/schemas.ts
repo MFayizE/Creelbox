@@ -175,7 +175,7 @@ export const DEFAULT_PLAYLIST_SUBTITLE_SELECTION: PlaylistSubtitleSelection = {k
 // probe-order identity (mixes repeat videos, so ids are per-row), and sorting
 // never recomputes them. Upload-time modes need per-row `timestamp`; rows
 // without one sort last, stable in api order. No update-time option — no
-// extractor Arroxy supports provides a modified timestamp.
+// extractor Creelbox supports provides a modified timestamp.
 export const playlistSortModeSchema = z.enum(['api', 'upload-asc', 'upload-desc'])
 export type PlaylistSortMode = z.infer<typeof playlistSortModeSchema>
 export const PLAYLIST_SORT_MODES = playlistSortModeSchema.options

@@ -3,7 +3,7 @@
 		"button": "O aplikaci",
 		"githubLink": "GitHub",
 		"licenseLine": "GPLv3 · od Antonia Orionuse",
-		"openTitle": "O aplikaci Arroxy",
+		"openTitle": "O aplikaci Creelbox",
 		"tagline": "Rychlý a přátelský nástroj ke stahování z YouTube a více než 2000 dalších webů.",
 		"thirdPartyNotices": "Zobrazit upozornění ke komponentám třetích stran",
 		"websiteLink": "Web"
@@ -17,7 +17,7 @@
 	},
 	"app": {
 		"feedback": "Zpětná vazba",
-		"feedbackNudge": "Líbí se vám Arroxy? Budu rád za vaši zpětnou vazbu! 💬",
+		"feedbackNudge": "Líbí se vám Creelbox? Budu rád za vaši zpětnou vazbu! 💬",
 		"logs": "Protokoly",
 		"saveDiagnostics": "Uložit diagnostický soubor",
 		"saveDiagnosticsDescription": "Uloží protokoly a údaje o aplikaci do jednoho souboru ve složce Stažené soubory, který můžete připojit k hlášení na GitHubu. Název vaší uživatelské složky se odstraní; odkazy na videa a názvy zůstanou.",
@@ -37,14 +37,14 @@
 	},
 	"dialogs": {
 		"closeToTray": {
-			"detail": "Arroxy zůstane spuštěné a dokončí probíhající stahování. Můžete to později změnit v pokročilém nastavení.",
+			"detail": "Creelbox zůstane spuštěné a dokončí probíhající stahování. Můžete to později změnit v pokročilém nastavení.",
 			"hide": "Skrýt do lišty",
-			"message": "Skrýt Arroxy při zavření do systémové lišty?",
+			"message": "Skrýt Creelbox při zavření do systémové lišty?",
 			"quit": "Ukončit",
 			"remember": "Už se neptat"
 		},
 		"quitWithActiveDownloads": {
-			"continueDetail": "Fronta zůstane zachována a stahování naváže tam, kde skončilo, při příštím otevření Arroxy.",
+			"continueDetail": "Fronta zůstane zachována a stahování naváže tam, kde skončilo, při příštím otevření Creelbox.",
 			"keep": "Pokračovat ve stahování",
 			"message_few": "Probíhají {{count}} stahování",
 			"message_many": "Probíhá {{count}} stahování",
@@ -54,7 +54,7 @@
 		},
 		"rendererCrashed": {
 			"detail": "Proces vykreslování selhal ({{reason}}). Zkuste to znovu opětovným načtením.",
-			"message": "V aplikaci Arroxy došlo k potížím",
+			"message": "V aplikaci Creelbox došlo k potížím",
 			"quit": "Ukončit",
 			"reload": "Načíst znovu"
 		}
@@ -62,35 +62,35 @@
 	"donate": {
 		"copied": "Zkopírováno!",
 		"copyAddress": "Kopírovat adresu",
-		"description": "Arroxy je zdarma a s otevřeným zdrojovým kódem, bez reklam a placené verze. Dary jsou dobrovolné a nezískáte jimi žádný vliv na plán vývoje.",
+		"description": "Creelbox je zdarma a s otevřeným zdrojovým kódem, bez reklam a placené verze. Dary jsou dobrovolné a nezískáte jimi žádný vliv na plán vývoje.",
 		"footerLabel": "Přispět",
-		"footerTooltip": "Podpořit Arroxy",
+		"footerTooltip": "Podpořit Creelbox",
 		"qrAlt": "QR kód adresy pro dar v {{coin}}",
-		"title": "Podpořit Arroxy",
+		"title": "Podpořit Creelbox",
 		"warning": "Platby v kryptoměnách jsou nevratné. Posílejte jen v zobrazené síti a zkontrolujte celou adresu."
 	},
 	"errors": {
 		"noSubtitlesIn": "Toto video nemá titulky v jazycích: {{languages}}.",
 		"ytdlp": {
 			"ageRestricted": "Toto video je omezeno věkem a nelze jej stáhnout bez přihlášeného účtu.",
-			"botBlock": "Ochrana webu proti botům toto stahování zastavila. Chvíli počkejte a zkuste to znovu, nebo stahujte najednou méně videí. Pokud to stále selhává, může jít o dočasnou změnu na straně webu – Arroxy aktualizuje svůj stahovací modul při spuštění, takže oprava se objeví automaticky, jakmile bude vydána.",
-			"chunkTransferFailure": "Server opakovaně přerušoval stahování uprostřed přenosu a Arroxy se po několika pokusech vzdalo. Obvykle se to týká největších formátů videa (4K HDR / VP9 s vysokým datovým tokem). Zkuste to znovu, změňte síť či VPN, nebo vyberte formát s nižším rozlišením.",
-			"drmProtected": "Toto video je chráněno DRM. Arroxy DRM odstranit neumí, proto soubor nelze stáhnout.",
+			"botBlock": "Ochrana webu proti botům toto stahování zastavila. Chvíli počkejte a zkuste to znovu, nebo stahujte najednou méně videí. Pokud to stále selhává, může jít o dočasnou změnu na straně webu – Creelbox aktualizuje svůj stahovací modul při spuštění, takže oprava se objeví automaticky, jakmile bude vydána.",
+			"chunkTransferFailure": "Server opakovaně přerušoval stahování uprostřed přenosu a Creelbox se po několika pokusech vzdalo. Obvykle se to týká největších formátů videa (4K HDR / VP9 s vysokým datovým tokem). Zkuste to znovu, změňte síť či VPN, nebo vyberte formát s nižším rozlišením.",
+			"drmProtected": "Toto video je chráněno DRM. Creelbox DRM odstranit neumí, proto soubor nelze stáhnout.",
 			"formatUnavailable": "Toto video už nenabízí formát, který jste vybrali. Vložte odkaz znovu a vyberte z formátů, které nabízí nyní.",
 			"geoBlocked": "Toto video není ve vaší oblasti dostupné.",
 			"ipBlock": "Web blokuje požadavky z tohoto připojení. Zkuste to později.",
 			"loginRequired": "Toto video vyžaduje přihlášený účet.",
-			"missingDependency": "Arroxy nenašlo FFmpeg ani FFprobe. Spusťte nastavení znovu nebo zadejte umístění FFmpeg a poté stahování zopakujte.",
+			"missingDependency": "Creelbox nenašlo FFmpeg ani FFprobe. Spusťte nastavení znovu nebo zadejte umístění FFmpeg a poté stahování zopakujte.",
 			"network": "Chyba sítě. Zkontrolujte připojení a zkuste to znovu.",
 			"noSubtitles": "Toto video nemá titulky v požadovaných jazycích.",
 			"outOfDiskSpace": "Nedostatek místa na disku. Uvolněte místo a zkuste to znovu.",
-			"outputNotWritable": "Arroxy nemůže zapisovat do složky pro stahování. Může být jen pro čtení, na uzamčeném disku nebo blokovaná nastavením soukromí systému. Zvolte jinou složku nebo povolte přístup a zkuste to znovu.",
-			"parse": "Odpověď webu se nepodařilo zpracovat. Web možná změnil způsob poskytování videí. Arroxy při spuštění aktualizuje stahovací modul – zkuste to znovu za několik minut, až bude oprava vydána.",
+			"outputNotWritable": "Creelbox nemůže zapisovat do složky pro stahování. Může být jen pro čtení, na uzamčeném disku nebo blokovaná nastavením soukromí systému. Zvolte jinou složku nebo povolte přístup a zkuste to znovu.",
+			"parse": "Odpověď webu se nepodařilo zpracovat. Web možná změnil způsob poskytování videí. Creelbox při spuštění aktualizuje stahovací modul – zkuste to znovu za několik minut, až bude oprava vydána.",
 			"postprocessFailure": "Stahování skončilo, ale následné zpracování (sloučení / mux / převod) selhalo. Často jde o přechodný problém s ffmpeg – zkuste to znovu a pokud potíže přetrvávají, vyzkoušejte jinou kombinaci formátů.",
 			"rateLimit": "Web omezuje počet požadavků z tohoto připojení.",
 			"unavailable": "Toto video je nedostupné – může být soukromé, smazané nebo omezené na určitou oblast.",
 			"unknown": "Stahování se nezdařilo. Podívejte se na nezpracovaný výstup níže.",
-			"unsupportedUrl": "Arroxy tuto adresu URL nepodporuje. Zkuste odkaz z jiného webu."
+			"unsupportedUrl": "Creelbox tuto adresu URL nepodporuje. Zkuste odkaz z jiného webu."
 		}
 	},
 	"explore": {
@@ -134,9 +134,9 @@
 		"notice": {
 			"body": "Najděte video na YouTube nebo jiném webu a stáhněte je přímo odsud – bez kopírování odkazů. Přihlaste se zde k webu, abyste mohli stahovat videa, která vyžadují účet.",
 			"continue": "Pokračovat",
-			"riskBody": "Weby jako YouTube mohou účty používané s nástroji ke stahování, jako je Arroxy, označit – a někdy i zablokovat. Použijte účet, o který se nebojíte přijít, ne ten hlavní.",
+			"riskBody": "Weby jako YouTube mohou účty používané s nástroji ke stahování, jako je Creelbox, označit – a někdy i zablokovat. Použijte účet, o který se nebojíte přijít, ne ten hlavní.",
 			"riskTitle": "Přihlaste se vedlejším účtem",
-			"title": "Procházejte web přímo v Arroxy"
+			"title": "Procházejte web přímo v Creelbox"
 		},
 		"nudge": {
 			"browser": "Stahování používá cookies z vašeho prohlížeče, ne přihlášení v Procházení.",
@@ -146,7 +146,7 @@
 			"useExplore": "Použít přihlášení v Procházení"
 		},
 		"settings": {
-			"description": "Procházejte YouTube nebo jakýkoli jiný web přímo v Arroxy a přihlaste se pro videa, která vyžadují účet.",
+			"description": "Procházejte YouTube nebo jakýkoli jiný web přímo v Creelbox a přihlaste se pro videa, která vyžadují účet.",
 			"idleUnload": "Uvolnit paměť při nečinnosti",
 			"idleUnloadDescription": "Po 5 minutách na jiné kartě zavře domovskou stránku YouTube nebo stránku s výsledky hledání. Po návratu se znovu načte, což trvá několik sekund.",
 			"searchEngine": "Vyhledávač",
@@ -228,7 +228,7 @@
 			"too-long": "Šablona je příliš dlouhá.",
 			"unknown-token": "Neznámý token {{token}}."
 		},
-		"idEndingWarning": "Ukončete název řetězcem [{id}], aby Arroxy mohl rozpoznat již stažené položky playlistu a vytvářet playlisty .m3u.",
+		"idEndingWarning": "Ukončete název řetězcem [{id}], aby Creelbox mohl rozpoznat již stažené položky playlistu a vytvářet playlisty .m3u.",
 		"label": "Šablona názvu souboru",
 		"m3uDisabledIdEnding": "Nedostupné, protože šablona názvu souboru nekončí na [{id}] nebo třídí stahování do složek.",
 		"previewPlaylist": "V playlistu",
@@ -262,12 +262,12 @@
 		"folderSelectFailed": "Nepodařilo se otevřít výběr složky.",
 		"hotkey": {
 			"alreadyQueued": "Už je ve frontě – kopie nebyla přidána",
-			"cookiesSetup": "Dokončete v Arroxy nastavení cookies a zkuste to znovu",
+			"cookiesSetup": "Dokončete v Creelbox nastavení cookies a zkuste to znovu",
 			"invalidClipboard": "Ve schránce není žádný odkaz – nejprve nějaký zkopírujte",
-			"multipleUrls": "Zkopírováno více odkazů – použijte v Arroxy Hromadné URL",
-			"needsReview": "Tento odkaz vyžaduje vaše rozhodnutí – podívejte se do Stahování v Arroxy",
+			"multipleUrls": "Zkopírováno více odkazů – použijte v Creelbox Hromadné URL",
+			"needsReview": "Tento odkaz vyžaduje vaše rozhodnutí – podívejte se do Stahování v Creelbox",
 			"queued": "Stahování ze schránky přidáno do fronty",
-			"submissionFailed": "Odkaz se nepodařilo přidat – zkuste to znovu v Arroxy"
+			"submissionFailed": "Odkaz se nepodařilo přidat – zkuste to znovu v Creelbox"
 		},
 		"playlistFolderRejected": "Tuto složku nelze pro tento playlist použít.",
 		"queue": {
@@ -454,7 +454,7 @@
 			"statusRunning": "Stahování",
 			"subtitleLanguagesMissing": "Žádné titulky v jazycích: {{languages}}",
 			"waitingForSite": "Čeká na {{site}} do {{time}}",
-			"waitingHint": "{{site}} omezuje počet požadavků z tohoto připojení. Arroxy načte podrobnosti tohoto odkazu po {{time}}, aby se limit mohl uvolnit."
+			"waitingHint": "{{site}} omezuje počet požadavků z tohoto připojení. Creelbox načte podrobnosti tohoto odkazu po {{time}}, aby se limit mohl uvolnit."
 		},
 		"listOffer": {
 			"dismiss": "Zavřít",
@@ -513,7 +513,7 @@
 		"continue": "Pokračovat",
 		"description": "Používáte čerstvě aktualizovanou verzi. Zde jsou hlavní novinky.",
 		"fullNotes": "Úplné poznámky k vydání ↗",
-		"title": "Co je nového v Arroxy {{version}}"
+		"title": "Co je nového v Creelbox {{version}}"
 	},
 	"repair": {
 		"actions": {
@@ -532,12 +532,12 @@
 				"title": "Některý nástroj nefunguje správně"
 			},
 			"blockedOrQuarantined": {
-				"body": "Povolte Arroxy v antivirovém programu nebo ve filtru SmartScreen a zkuste to znovu.",
+				"body": "Povolte Creelbox v antivirovém programu nebo ve filtru SmartScreen a zkuste to znovu.",
 				"title": "Antivirový program zablokoval nástroj"
 			},
 			"downloadFailed": {
 				"body": "Zkontrolujte připojení k internetu a zkuste to znovu.",
-				"title": "Nepodařilo se stáhnout, co Arroxy potřebuje"
+				"title": "Nepodařilo se stáhnout, co Creelbox potřebuje"
 			},
 			"extractFailed": {
 				"body": "Zkuste to znovu a stáhněte jej načisto.",
@@ -553,7 +553,7 @@
 			},
 			"permissionDenied": {
 				"body": "Zkuste to znovu. Pokud to stále selhává, vyberte níže kopii, které důvěřujete.",
-				"title": "Systém nedovoluje Arroxy spustit nástroj"
+				"title": "Systém nedovoluje Creelbox spustit nástroj"
 			},
 			"spawnFailed": {
 				"body": "Zkuste to znovu. Pokud to stále selhává, vyberte níže funkční kopii.",
@@ -582,12 +582,12 @@
 			"winget": "Instalace přes WinGet… Může to trvat několik minut."
 		},
 		"manual": {
-			"intro": "Ukažte Arroxy kopie, které už máte, nebo je nainstalujte jiným způsobem.",
+			"intro": "Ukažte Creelbox kopie, které už máte, nebo je nainstalujte jiným způsobem.",
 			"linuxHint": "yt-dlp a ffmpeg můžete také nainstalovat pomocí správce balíčků a poté kliknout na Zkusit znovu.",
 			"toggle": "Nastavit ručně"
 		},
 		"stopped": {
-			"body": "Zkuste to znovu nebo ukažte Arroxy níže nástroje, které už máte.",
+			"body": "Zkuste to znovu nebo ukažte Creelbox níže nástroje, které už máte.",
 			"title": "Nastavení se zastavilo"
 		},
 		"title": "Nastavení potřebuje vaši pomoc"
@@ -696,12 +696,12 @@
 	"share": {
 		"copied": "Zkopírováno!",
 		"copyLink": "Kopírovat odkaz",
-		"defaultMessage": "Arroxy – bezplatný stahovač videí s otevřeným zdrojovým kódem pro Windows, macOS a Linux. Funguje s YouTube, Vimeo, Twitch a více než 2000 weby.\n4K · HDR · MP3 · Shorts · Titulky · SponsorBlock",
-		"description": "Arroxy je zdarma a s otevřeným zdrojovým kódem. Díky sdílení ho objeví více lidí.",
+		"defaultMessage": "Creelbox – bezplatný stahovač videí s otevřeným zdrojovým kódem pro Windows, macOS a Linux. Funguje s YouTube, Vimeo, Twitch a více než 2000 weby.\n4K · HDR · MP3 · Shorts · Titulky · SponsorBlock",
+		"description": "Creelbox je zdarma a s otevřeným zdrojovým kódem. Díky sdílení ho objeví více lidí.",
 		"footerLabel": "Sdílet",
-		"footerTooltip": "Sdílet Arroxy",
-		"shareAction": "Sdílet Arroxy",
-		"title": "Sdílet Arroxy"
+		"footerTooltip": "Sdílet Creelbox",
+		"shareAction": "Sdílet Creelbox",
+		"title": "Sdílet Creelbox"
 	},
 	"splash": {
 		"cancel": "Potíže? Nastavte to ručně",
@@ -721,7 +721,7 @@
 				"unpackingEngine": "Rozbalování stahovacího modulu"
 			},
 			"title": {
-				"both": "Aktualizace nástrojů Arroxy",
+				"both": "Aktualizace nástrojů Creelbox",
 				"engine": "Aktualizace stahovacího modulu",
 				"firstRun": "První nastavení",
 				"media": "Aktualizace mediálních nástrojů"
@@ -750,7 +750,7 @@
 		"mintingToken": "Příprava stahování z YouTube…",
 		"movingFiles": "Přesouvání souborů…",
 		"noSubtitles": "Žádné titulky v jazycích: {{languages}}",
-		"outputNotWritable": "Nelze uložit do {{dir}} – Arroxy tam nemá povolen zápis",
+		"outputNotWritable": "Nelze uložit do {{dir}} – Creelbox tam nemá povolen zápis",
 		"preparingBinaries": "Příprava binárních souborů…",
 		"qualityLimited": "Uloženo v {{height}}p – YouTube pro toto stahování zadržel vyšší kvality. Může pomoci opakování později.",
 		"qualityLimitedSubtitlesFailed": "Uloženo v {{height}}p – YouTube pro toto stahování zadržel vyšší kvality a některé titulky se nepodařilo stáhnout. Může pomoci opakování později.",
@@ -782,15 +782,15 @@
 	"tray": {
 		"menu": {
 			"downloadFromClipboard": "Stáhnout ze schránky",
-			"open": "Otevřít Arroxy",
-			"quit": "Ukončit Arroxy",
+			"open": "Otevřít Creelbox",
+			"quit": "Ukončit Creelbox",
 			"statusActive_few": "Stahování: {{count}} · {{percent}} %",
 			"statusActive_many": "Stahování: {{count}} · {{percent}} %",
 			"statusActive_one": "Stahování: 1 · {{percent}} %",
 			"statusActive_other": "Stahování: {{count}} · {{percent}} %",
 			"statusIdle": "Nečinné"
 		},
-		"tooltip": "Arroxy"
+		"tooltip": "Creelbox"
 	},
 	"update": {
 		"copied": "Příkaz zkopírován do schránky",
@@ -802,11 +802,11 @@
 		"install": "Nainstalovat a restartovat",
 		"installFailed": "Aktualizace se nezdařila",
 		"message": {
-			"generic": "Je dostupné Arroxy {{version}} – máte verzi {{currentVersion}}.",
-			"homebrew": "Je dostupné Arroxy {{version}} – aktualizujte přes Homebrew.",
-			"macosDirect": "Je dostupné Arroxy {{version}} – stáhněte nový DMG.",
-			"macosDirectHomebrew": "Je dostupné Arroxy {{version}} – stáhněte DMG nebo přejděte na Homebrew.",
-			"portable": "Je dostupné Arroxy {{version}} – stáhněte novou sestavu."
+			"generic": "Je dostupné Creelbox {{version}} – máte verzi {{currentVersion}}.",
+			"homebrew": "Je dostupné Creelbox {{version}} – aktualizujte přes Homebrew.",
+			"macosDirect": "Je dostupné Creelbox {{version}} – stáhněte nový DMG.",
+			"macosDirectHomebrew": "Je dostupné Creelbox {{version}} – stáhněte DMG nebo přejděte na Homebrew.",
+			"portable": "Je dostupné Creelbox {{version}} – stáhněte novou sestavu."
 		},
 		"retry": "Zkusit znovu",
 		"runAndRestart": "Spustit a restartovat",
@@ -830,7 +830,7 @@
 	"wizard": {
 		"bulk": {
 			"acceptedCount": "Připraveno",
-			"description": "Vložte adresy URL videí, playlistů, kanálů, vyhledávání nebo zvuku. Arroxy před zařazením do fronty odstraní duplicity.",
+			"description": "Vložte adresy URL videí, playlistů, kanálů, vyhledávání nebo zvuku. Creelbox před zařazením do fronty odstraní duplicity.",
 			"emptyPreview": "Vložte jednu nebo více adres URL a zobrazí se náhled dávky.",
 			"ignoredCount": "Ignorováno",
 			"needsAtLeastOne": "Chcete-li pokračovat, přidejte alespoň jednu podporovanou adresu URL.",
@@ -947,14 +947,14 @@
 					"heading": "Cookies Chromu blokuje šifrování Windows"
 				},
 				"explanationBrowser": "Cookies se čtou přímo z prohlížeče. Pokud prohlížeč právě běží, může být jeho databáze cookies uzamčena (rodina Chromium). Prohlížeč musí být také přihlášen k YouTube. Zkuste prohlížeč zavřít, přepnout na jiný prohlížeč, přepnout do režimu Soubor nebo cookies vypnout.",
-				"explanationFile": "Váš soubor cookies může být prázdný, s prošlou platností nebo ve špatném formátu (Arroxy potřebuje soubor cookies.txt ve formátu Netscape). Zkuste cookies znovu exportovat, vybrat jiný soubor, přepnout do režimu Prohlížeč nebo cookies vypnout.",
+				"explanationFile": "Váš soubor cookies může být prázdný, s prošlou platností nebo ve špatném formátu (Creelbox potřebuje soubor cookies.txt ve formátu Netscape). Zkuste cookies znovu exportovat, vybrat jiný soubor, přepnout do režimu Prohlížeč nebo cookies vypnout.",
 				"exploreOffer": {
-					"body": "Přihlaste se v Procházení a Arroxy to zkusí znovu.",
+					"body": "Přihlaste se v Procházení a Creelbox to zkusí znovu.",
 					"cta": "Přihlásit se v Procházení",
 					"heading": "Toto video může vyžadovat účet YouTube"
 				},
 				"exploreRefused": {
-					"body": "Arroxy to už zkusilo s přihlášením přes Procházení, takže další přihlášení nepomůže. Web může mít potíže, nebo tento účet video otevřít nemůže. Zkuste to později.",
+					"body": "Creelbox to už zkusilo s přihlášením přes Procházení, takže další přihlášení nepomůže. Web může mít potíže, nebo tento účet video otevřít nemůže. Zkuste to později.",
 					"heading": "Web to odmítl i s vaším přihlášením v Procházení"
 				},
 				"exploreReuse": {
@@ -963,22 +963,22 @@
 					"heading": "Toto video může vyžadovat účet YouTube"
 				},
 				"exploreSignIn": {
-					"body": "Pokud toto video vyžaduje účet YouTube, přihlaste se v Procházení a zkuste to znovu. Arroxy toto přihlášení použije, jen když ho stahování potřebuje.",
+					"body": "Pokud toto video vyžaduje účet YouTube, přihlaste se v Procházení a zkuste to znovu. Creelbox toto přihlášení použije, jen když ho stahování potřebuje.",
 					"cta": "Přihlásit se v Procházení",
 					"heading": "Toto video může vyžadovat účet YouTube"
 				},
 				"exploreSignedIn": {
-					"body": "Pokud toto video vyžaduje účet, Arroxy automaticky použije vaše přihlášení v Procházení. Může být nedostupné z jiného důvodu.",
+					"body": "Pokud toto video vyžaduje účet, Creelbox automaticky použije vaše přihlášení v Procházení. Může být nedostupné z jiného důvodu.",
 					"heading": "Přihlášeno v Procházení"
 				},
 				"exploreSite": {
 					"heading": "Tento odkaz může vyžadovat účet na {{host}}",
 					"offerBody": "Přihlaste se k {{host}} v Procházení a zkuste to znovu.",
-					"signInBody": "Přihlaste se k {{host}} v Procházení a zkuste to znovu. Arroxy toto přihlášení použije, jen když ho stahování potřebuje."
+					"signInBody": "Přihlaste se k {{host}} v Procházení a zkuste to znovu. Creelbox toto přihlášení použije, jen když ho stahování potřebuje."
 				},
 				"heading": "Příčinou mohou být cookies",
 				"needsCookies": {
-					"body": "Arroxy se k tomuto videu bez ověření nedostalo. Nastavte cookies v pokročilém nastavení – nasměrujte je na prohlížeč, ve kterém už jste přihlášeni, nebo importujte soubor cookies.txt.",
+					"body": "Creelbox se k tomuto videu bez ověření nedostalo. Nastavte cookies v pokročilém nastavení – nasměrujte je na prohlížeč, ve kterém už jste přihlášeni, nebo importujte soubor cookies.txt.",
 					"heading": "Tento web vyžaduje přihlášení"
 				},
 				"openSettingsCta": "Otevřít nastavení cookies",
@@ -1058,7 +1058,7 @@
 				"sessionNote": "{{site}} může toto omezení udržet až hodinu.",
 				"tryNowCta": "Zkusit hned",
 				"waitOver": "Čekání skončilo, můžete to zkusit znovu.",
-				"waitUntil": "Arroxy počká do {{time}}, než se znovu zeptá webu {{site}}, aby se omezení mohlo uvolnit."
+				"waitUntil": "Creelbox počká do {{time}}, než se znovu zeptá webu {{site}}, aby se omezení mohlo uvolnit."
 			},
 			"resolutionUnknown": "Neznámé rozlišení",
 			"savesAs": {
@@ -1604,12 +1604,12 @@
 				"unit": "stahování"
 			},
 			"concurrentProbes": {
-				"description": "Pro kolik odkazů Arroxy zjišťuje podrobnosti současně, ještě před stažením. Méně je šetrnější k webům, které blokují vytížená připojení. Odkaz otevřený v Interaktivním stahování jde vždy první.",
+				"description": "Pro kolik odkazů Creelbox zjišťuje podrobnosti současně, ještě před stažením. Méně je šetrnější k webům, které blokují vytížená připojení. Odkaz otevřený v Interaktivním stahování jde vždy první.",
 				"label": "Současně kontrolované odkazy",
 				"unit": "odkazů"
 			},
 			"cookies": {
-				"banWarning": "Weby jako YouTube mohou účty, jejichž cookies používají nástroje ke stahování jako Arroxy, označit – a někdy i zablokovat. Pokud možno použijte jednorázový účet.",
+				"banWarning": "Weby jako YouTube mohou účty, jejichž cookies používají nástroje ke stahování jako Creelbox, označit – a někdy i zablokovat. Pokud možno použijte jednorázový účet.",
 				"browserHelp": "Čte cookies přímo z prohlížeče. U prohlížečů z rodiny Chromium musí být prohlížeč zavřený.",
 				"browserLabel": "Prohlížeč",
 				"browserPlaceholder": "Vyberte prohlížeč…",
@@ -1658,7 +1658,7 @@
 					"video": "Videa",
 					"videoPlaylist": "Video playlisty"
 				},
-				"heading": "Co Arroxy dokáže stáhnout",
+				"heading": "Co Creelbox dokáže stáhnout",
 				"youtube": {
 					"channel": "Kanály",
 					"heading": "YouTube",
@@ -1677,11 +1677,11 @@
 				"globalLabel": "Globální zkratka",
 				"recording": "Stiskněte klávesy…",
 				"reset": "Obnovit výchozí",
-				"sectionDescription": "Stáhněte jakýkoli zkopírovaný odkaz z libovolné aplikace, aniž byste otevřeli Arroxy.",
+				"sectionDescription": "Stáhněte jakýkoli zkopírovaný odkaz z libovolné aplikace, aniž byste otevřeli Creelbox.",
 				"sectionTitle": "Globální klávesová zkratka",
 				"test": "Vyzkoušet",
 				"toggle": "Povolit globální klávesovou zkratku",
-				"toggleDescriptionDetail": "Zkopírujte odkaz na video v libovolné aplikaci a stiskněte zkratku: Arroxy ho zařadí do fronty s vaším aktivním profilem, bez přepínání oken. Odkaz na video v playlistu stáhne jen toto video."
+				"toggleDescriptionDetail": "Zkopírujte odkaz na video v libovolné aplikaci a stiskněte zkratku: Creelbox ho zařadí do fronty s vaším aktivním profilem, bez přepínání oken. Odkaz na video v playlistu stáhne jen toto video."
 			},
 			"interactiveDownload": "Interaktivní stahování",
 			"interactiveDownloadAsks": "Interaktivní stahování…",
@@ -1696,7 +1696,7 @@
 			},
 			"mascotBusy": "Stahuji na pozadí… Umím dělat víc věcí najednou 😎",
 			"mascotCollection": "Rychlé stahování zařadí načtené položky do fronty s profilem {{profileName}}. Interaktivní nabídne položky nejdřív prohlédnout nebo vybrat.",
-			"mascotIdle": "Vložte odkaz a nechte Arroxy, ať ho stáhne ✨",
+			"mascotIdle": "Vložte odkaz a nechte Creelbox, ať ho stáhne ✨",
 			"mascotSingle": "Rychlé stahování spustí jedno stahování s profilem {{profileName}}. Pro jednorázové změny použijte Interaktivní.",
 			"mascotVideoInList": "Tento odkaz označuje video i seznam, ve kterém je: stáhněte jen video, nebo seznam.",
 			"nativeAudioPreference": {
@@ -1706,7 +1706,7 @@
 				"surround": "Preferovat prostorový zvuk / Dolby"
 			},
 			"networkPacing": {
-				"description": "Přidá krátké prodlevy během každého stahování, aby Arroxy web nezatěžovalo příliš agresivně. Hodnoty jsou v sekundách.",
+				"description": "Přidá krátké prodlevy během každého stahování, aby Creelbox web nezatěžovalo příliš agresivně. Hodnoty jsou v sekundách.",
 				"fields": {
 					"maxSleepInterval": "Pauza před začátkem médií: max",
 					"sleepInterval": "Pauza před začátkem médií: min",
@@ -1714,7 +1714,7 @@
 					"sleepSubtitles": "Čekání před soubory titulků"
 				},
 				"heading": "Šetrné stahování",
-				"presetLabel": "Jak opatrné má Arroxy být?",
+				"presetLabel": "Jak opatrné má Creelbox být?",
 				"presets": {
 					"balanced": "Vyvážené",
 					"careful": "Opatrné",
@@ -1727,15 +1727,15 @@
 					"balanced": "Výchozí. Přidá krátké pauzy mezi požadavky a před začátkem médií.",
 					"careful": "Přidá delší pauzy pro velké playlisty nebo sítě, které často narážejí na omezení.",
 					"custom": "Pokročilé ovládání jednotlivých stahování si nastavíte sami.",
-					"off": "Použije jen malé základní pauzy, které Arroxy ponechává pro média a titulky."
+					"off": "Použije jen malé základní pauzy, které Creelbox ponechává pro média a titulky."
 				},
 				"units": {
 					"seconds": "s"
 				}
 			},
 			"openedLink": {
-				"added": "Odkaz otevřen v Arroxy",
-				"replaced": "Nahrazeno odkazem otevřeným v Arroxy"
+				"added": "Odkaz otevřen v Creelbox",
+				"replaced": "Nahrazeno odkazem otevřeným v Creelbox"
 			},
 			"pasteLink": "Vložit odkaz",
 			"placeholder": "https://...",
@@ -1747,7 +1747,7 @@
 				"customDialogSave": "Uložit limit",
 				"customDialogTitle": "Vlastní limit zjišťování playlistu",
 				"customValue": "Vlastní: {{count}} položek",
-				"description": "Maximální počet položek, které Arroxy načte při otevření playlistu, kanálu nebo výsledků hledání.",
+				"description": "Maximální počet položek, které Creelbox načte při otevření playlistu, kanálu nebo výsledků hledání.",
 				"invalid": "Použijte celé číslo od 1 do 5000",
 				"label": "Položky playlistu ke zjištění",
 				"option": "{{count}} položek"
@@ -1759,7 +1759,7 @@
 				"applyReload": "Použít a načíst znovu",
 				"cancel": "Zrušit",
 				"change": "Změnit",
-				"dialogDescription": "Vyberte, co Arroxy pro tento playlist načte.",
+				"dialogDescription": "Vyberte, co Creelbox pro tento playlist načte.",
 				"dialogTitle": "Rozsah playlistu",
 				"emptyTitle": "V tomto rozsahu nejsou žádná videa",
 				"first": "Prvních",
@@ -1845,7 +1845,7 @@
 			"quickSingleOnly": "Chcete-li začít, vložte adresu URL videa, playlistu, kanálu nebo hledání.",
 			"reports": {
 				"toggle": "Odesílat anonymní signály o aktivitě a zprávy o nastavení",
-				"toggleDescription": "Žádné sledování. Jednou denně anonymní signál o aktivitě odešle verzi aplikace, instalační kanál, operační systém, jazyk, zemi a přibližně jak dávno byl Arroxy nainstalován, abychom mohli spočítat aktivní a nové uživatele. Když Arroxy nastavuje nebo aktualizuje stahovací modul či mediální nástroje, odešle také informaci, zda se to podařilo a přibližně jak dlouho to trvalo. Žádná ID, adresy URL, názvy videí ani názvy souborů."
+				"toggleDescription": "Žádné sledování. Jednou denně anonymní signál o aktivitě odešle verzi aplikace, instalační kanál, operační systém, jazyk, zemi a přibližně jak dávno byl Creelbox nainstalován, abychom mohli spočítat aktivní a nové uživatele. Když Creelbox nastavuje nebo aktualizuje stahovací modul či mediální nástroje, odešle také informaci, zda se to podařilo a přibližně jak dlouho to trvalo. Žádná ID, adresy URL, názvy videí ani názvy souborů."
 			},
 			"settings": {
 				"behaviorDescription": "Globální chování, které ovlivňuje i stahování řízená profily.",
@@ -1863,9 +1863,9 @@
 				},
 				"modeDescription": "Oba styly existují ve světlé i tmavé variantě.",
 				"modeLabel": "Styl",
-				"panelDescription": "Jak Arroxy vypadá. Mezi světlým a tmavým režimem přepínáte v zápatí.",
+				"panelDescription": "Jak Creelbox vypadá. Mezi světlým a tmavým režimem přepínáte v zápatí.",
 				"panelTitle": "Vzhled",
-				"unavailableNotice": "{{style}} vyžaduje grafickou akceleraci, která teď není dostupná, proto Arroxy zobrazuje {{fallback}}."
+				"unavailableNotice": "{{style}} vyžaduje grafickou akceleraci, která teď není dostupná, proto Creelbox zobrazuje {{fallback}}."
 			},
 			"tabs": {
 				"profiles": "Profily",

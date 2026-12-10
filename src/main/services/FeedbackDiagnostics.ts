@@ -9,9 +9,12 @@ const gzipAsync = promisify(gzip)
 export const FEEDBACK_DIAGNOSTIC_TAIL_BYTES = 1024 * 1024
 const FEEDBACK_DIAGNOSTIC_UPLOAD_TIMEOUT_MS = 10_000
 // Served by the feedback-upload Worker (workers/feedback-upload), which also keeps the
-// legacy arroxy.orionus.dev endpoint that earlier releases post to. Its routes live on
+// legacy creelbox.orionus.dev endpoint that earlier releases post to. Its routes live on
 // the orionus.dev zone, so this stays put when the website moves.
-const DEFAULT_FEEDBACK_DIAGNOSTICS_ENDPOINT = 'https://orionus.dev/arroxy/api/feedback-diagnostics'
+// This fork runs no diagnostics backend. Empty by default so no build ever
+// posts a user's log to someone else's server; set CREELBOX_FEEDBACK_DIAGNOSTICS_URL
+// to point this at your own endpoint.
+const DEFAULT_FEEDBACK_DIAGNOSTICS_ENDPOINT = ''
 const REPORT_ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 
 export interface FeedbackDiagnosticPayloadInput {
@@ -67,7 +70,8 @@ export async function createFeedbackDiagnosticPayload({logPath}: FeedbackDiagnos
 	}
 }
 
-export async function uploadFeedbackDiagnostic({endpoint = process.env.ARROXY_FEEDBACK_DIAGNOSTICS_URL ?? DEFAULT_FEEDBACK_DIAGNOSTICS_ENDPOINT, fetchImpl = fetch, logPath, reportId, timeoutMs = FEEDBACK_DIAGNOSTIC_UPLOAD_TIMEOUT_MS}: UploadFeedbackDiagnosticInput): Promise<UploadFeedbackDiagnosticResult> {
+export async function uploadFeedbackDiagnostic({endpoint = process.env.CREELBOX_FEEDBACK_DIAGNOSTICS_URL ?? DEFAULT_FEEDBACK_DIAGNOSTICS_ENDPOINT, fetchImpl = fetch, logPath, reportId, timeoutMs = FEEDBACK_DIAGNOSTIC_UPLOAD_TIMEOUT_MS}: UploadFeedbackDiagnosticInput): Promise<UploadFeedbackDiagnosticResult> {
+	if (endpoint === '') throw new Error('No diagnostics endpoint is configured in this build')
 	const normalizedReportId = normalizeReportId(reportId)
 	const payload = await createFeedbackDiagnosticPayload({logPath})
 	const controller = new AbortController()
@@ -80,14 +84,14 @@ export async function uploadFeedbackDiagnostic({endpoint = process.env.ARROXY_FE
 		response = await fetchImpl(endpoint, {
 			method: 'POST',
 			headers: {
-				'x-arroxy-upload': 'feedback-diagnostic-v1',
-				'x-arroxy-report-id': normalizedReportId,
+				'x-creelbox-upload': 'feedback-diagnostic-v1',
+				'x-creelbox-report-id': normalizedReportId,
 				'content-type': 'application/gzip',
 				'content-encoding': 'gzip',
-				'x-arroxy-raw-bytes': String(payload.rawBytes),
-				'x-arroxy-compressed-bytes': String(payload.compressedBytes),
-				'x-arroxy-truncated': String(payload.truncated),
-				'x-arroxy-sha256': payload.sha256
+				'x-creelbox-raw-bytes': String(payload.rawBytes),
+				'x-creelbox-compressed-bytes': String(payload.compressedBytes),
+				'x-creelbox-truncated': String(payload.truncated),
+				'x-creelbox-sha256': payload.sha256
 			},
 			body: bufferToArrayBuffer(payload.body),
 			signal: controller.signal

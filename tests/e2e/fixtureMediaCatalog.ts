@@ -78,7 +78,7 @@ export const SPLIT_MEDIA_VIDEO_ID = splitMediaVideo.id
 const awkwardTitleVideo = catalog.videos.find(video => titleOverride(video) !== undefined)
 if (!awkwardTitleVideo) throw new Error('fixture-media-catalog.json must define a video with an awkward title')
 export const AWKWARD_TITLE_VIDEO_ID = awkwardTitleVideo.id
-/** The raw title, before any sanitizing or shortening Arroxy applies. */
+/** The raw title, before any sanitizing or shortening Creelbox applies. */
 export const AWKWARD_TITLE = titleOverride(awkwardTitleVideo) ?? ''
 // A title yt-dlp would expand if it reached its argv as plain text: a leading
 // `~`, a set variable and an output-template field.

@@ -249,7 +249,7 @@ reviews:
     - path: "**/*"
       instructions: >-
         Report defects the author would fix: wrong behavior, broken contracts, races, lost data,
-        platform bugs. Do not raise security hardening, threat models or attack scenarios; Arroxy is
+        platform bugs. Do not raise security hardening, threat models or attack scenarios; Creelbox is
         a desktop app and security review is out of scope.
     - path: .github/workflows/**
       instructions: >-

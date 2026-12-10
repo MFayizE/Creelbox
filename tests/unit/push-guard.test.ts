@@ -139,7 +139,7 @@ describe('pre-push refs', () => {
 		expect(refsToCheck(parsePushedRefs(stdin))).toEqual([{localRef: 'refs/heads/feat/x', localOid: 'a'.repeat(40), remoteRef: 'refs/heads/feat/x'}])
 	})
 
-	it('blocks a real git push of the stale squash unless ARROXY_ALLOW_REVERT=1, and allows the merge-base squash', async () => {
+	it('blocks a real git push of the stale squash unless CREELBOX_ALLOW_REVERT=1, and allows the merge-base squash', async () => {
 		const hooks = path.join(root, 'hooks')
 		const script = path.resolve('scripts/check-push.ts')
 		await mkdir(hooks)
@@ -150,7 +150,7 @@ describe('pre-push refs', () => {
 		expect(blocked.status).not.toBe(0)
 		expect(blocked.stderr).toMatch(/a\.txt[\s\S]*new\.txt[\s\S]*merge-base/)
 
-		const allowed = spawnSync('git', ['push', '-q', 'origin', 'feat/x:refs/heads/deliberate'], {cwd: clone, encoding: 'utf8', env: {...ENV, ARROXY_ALLOW_REVERT: '1'}})
+		const allowed = spawnSync('git', ['push', '-q', 'origin', 'feat/x:refs/heads/deliberate'], {cwd: clone, encoding: 'utf8', env: {...ENV, CREELBOX_ALLOW_REVERT: '1'}})
 		expect(allowed.status).toBe(0)
 
 		sh(clone, 'reset', '-q', '--hard', 'HEAD@{2}')

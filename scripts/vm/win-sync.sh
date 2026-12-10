@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Push this checkout to the Windows test VM (default C:\Arroxy).
+# Push this checkout to the Windows test VM (default C:\Creelbox).
 #
 # Sends tracked files plus untracked, non-ignored ones (so uncommitted work is
 # included) — about 25 MB instead of the ~900 MB working tree with build
@@ -20,9 +20,9 @@ cd "$repo"
 	[ "$f" = .vm-sync-manifest ] && continue
 	[ -f "$f" ] && printf '%s\n' "$f"
 done >"$work/manifest.txt"
-COPYFILE_DISABLE=1 tar -czf "$work/arroxy-src.tgz" -T "$work/manifest.txt"
-echo "sync: $(wc -l <"$work/manifest.txt" | tr -d ' ') files, $(du -h "$work/arroxy-src.tgz" | cut -f1) -> $WIN_VM_HOST:$WIN_VM_DIR"
+COPYFILE_DISABLE=1 tar -czf "$work/creelbox-src.tgz" -T "$work/manifest.txt"
+echo "sync: $(wc -l <"$work/manifest.txt" | tr -d ' ') files, $(du -h "$work/creelbox-src.tgz" | cut -f1) -> $WIN_VM_HOST:$WIN_VM_DIR"
 
 win_vm_check
-win_vm_copy "$work/arroxy-src.tgz" "$work/manifest.txt"
+win_vm_copy "$work/creelbox-src.tgz" "$work/manifest.txt"
 win_vm_ps win-sync.ps1 -Dest "$WIN_VM_DIR" -Stage "$WIN_VM_STAGE"

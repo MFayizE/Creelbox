@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 // Tally posts each feedback form submission here. The answers land in R2 under
 // the same report_id as the diagnostic log, so the admin viewer finds both.
-export const TALLY_WEBHOOK_PATH = '/arroxy/api/tally-webhook';
+export const TALLY_WEBHOOK_PATH = '/creelbox/api/tally-webhook';
 export const MAX_WEBHOOK_BYTES = 256 * 1024;
 const REPORT_ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 

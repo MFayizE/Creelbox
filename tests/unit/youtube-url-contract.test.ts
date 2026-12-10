@@ -1,4 +1,4 @@
-// The YouTube URL contract: Arroxy's reading of a YouTube link (cleanUrl, then
+// The YouTube URL contract: Creelbox's reading of a YouTube link (cleanUrl, then
 // classifyUrlIntent and the list kinds) against what yt-dlp does with it, for
 // every URL in yt-dlp's own YouTube test cases, every shape a video can be shared
 // in with a list, and every list id yt-dlp accepts. The snapshot records one
@@ -25,9 +25,9 @@ const snapshot = z
 type Claim = z.infer<typeof claimSchema>
 type Reading = 'single' | 'video-in-list' | 'list' | 'search' | 'any'
 
-// The address Arroxy probes: every way a link comes in passes cleanUrl, and the
+// The address Creelbox probes: every way a link comes in passes cleanUrl, and the
 // window's entry points also rewrite a bare channel root.
-function arroxyReads(url: string): {cleaned: string; intent: UrlIntent} {
+function creelboxReads(url: string): {cleaned: string; intent: UrlIntent} {
 	const cleaned = rewriteYouTubeChannelRoot(cleanUrl(url.trim()))
 	return {cleaned, intent: classifyUrlIntent(cleaned)}
 }
@@ -63,7 +63,7 @@ function ytDlpReads({url, extractor}: Claim): Reading {
 	}
 }
 
-function arroxyReading(intent: UrlIntent): Reading | 'unknown' {
+function creelboxReading(intent: UrlIntent): Reading | 'unknown' {
 	switch (intent.kind) {
 		case 'obvious-single':
 			return 'single'
@@ -76,11 +76,11 @@ function arroxyReading(intent: UrlIntent): Reading | 'unknown' {
 	}
 }
 
-// Links Arroxy leaves to yt-dlp ("unknown": no flag, and a list it loads asks on
+// Links Creelbox leaves to yt-dlp ("unknown": no flag, and a list it loads asks on
 // its row). Each is a deliberate, safe fallback; a new kind of link yt-dlp adds
 // fails the contract until it is read or listed here, with its reason.
 const FALLBACKS: readonly {reason: string; matches: (url: URL) => boolean}[] = [
-	{reason: 'not a YouTube host Arroxy treats as YouTube (Invidious, youtubekids.com, mirrors)', matches: url => !/(^|\.)youtube(-nocookie)?\.com$|^youtu\.be$/.test(url.hostname)},
+	{reason: 'not a YouTube host Creelbox treats as YouTube (Invidious, youtubekids.com, mirrors)', matches: url => !/(^|\.)youtube(-nocookie)?\.com$|^youtu\.be$/.test(url.hostname)},
 	{reason: 'the home page or a feed (/feed/…): yt-dlp loads it as a list, and a list asks on its row', matches: url => url.pathname === '/' || url.pathname.startsWith('/feed/')},
 	{reason: 'a legacy channel shortcut (/<name>, /<name>/<tab>), a hashtag, news or course page', matches: url => /^\/(?!watch|playlist|shorts|live|embed|v\/|e\/|clip|results|search|@|channel|c\/|user|browse)[^/]+(\/[^/]+)?\/?$/.test(url.pathname)},
 	{reason: 'a popup or audio-pivot page around a video', matches: url => url.pathname === '/watch_popup' || url.pathname.startsWith('/source/')},
@@ -88,7 +88,7 @@ const FALLBACKS: readonly {reason: string; matches: (url: URL) => boolean}[] = [
 ]
 
 // A playlist page that names a video: yt-dlp's tab extractor treats it as a video
-// in a list; Arroxy takes the page as a list, which loads the list it shows.
+// in a list; Creelbox takes the page as a list, which loads the list it shows.
 function isPlaylistPageWithVideo(url: URL): boolean {
 	return url.pathname === '/playlist' && url.searchParams.has('v')
 }
@@ -102,11 +102,11 @@ const WATCH_SHAPE = snapshot.shapes.find(shape => {
 })
 
 function agrees(claim: Claim): {ok: boolean; detail: string} {
-	const {cleaned, intent} = arroxyReads(claim.url)
-	// Arroxy probes the cleaned address, so that is what yt-dlp must read the same way.
+	const {cleaned, intent} = creelboxReads(claim.url)
+	// Creelbox probes the cleaned address, so that is what yt-dlp must read the same way.
 	const expected = cleaned !== claim.url && honoursNoPlaylist(cleaned) && WATCH_SHAPE ? ytDlpReads(WATCH_SHAPE) : ytDlpReads(claim)
-	const actual = arroxyReading(intent)
-	const detail = `yt-dlp ${claim.extractor ?? 'none'} reads ${expected}; Arroxy reads ${actual} (${cleaned})`
+	const actual = creelboxReading(intent)
+	const detail = `yt-dlp ${claim.extractor ?? 'none'} reads ${expected}; Creelbox reads ${actual} (${cleaned})`
 	if (expected === 'any') return {ok: true, detail}
 	if (actual === expected) return {ok: true, detail}
 	const parsed = new URL(claim.url)
@@ -135,12 +135,12 @@ describe(`YouTube URL contract (yt-dlp ${snapshot.ytDlp.version})`, () => {
 	})
 
 	it.each([...snapshot.urls, ...snapshot.shapes].map(claim => claim.url))('offers This video on %s only where --no-playlist can take it', url => {
-		const {cleaned, intent} = arroxyReads(url)
+		const {cleaned, intent} = creelboxReads(url)
 		if (intent.kind === 'mixed') expect(honoursNoPlaylist(cleaned), cleaned).toBe(true)
 	})
 })
 
-// Every list id yt-dlp accepts has a kind Arroxy names it by. A prefix yt-dlp
+// Every list id yt-dlp accepts has a kind Creelbox names it by. A prefix yt-dlp
 // adds fails here until it is given one.
 const LIST_KINDS: Readonly<Record<string, ListKind>> = {PL: 'playlist', LL: 'liked', EC: 'playlist', UU: 'uploads', FL: 'playlist', RD: 'mix', UL: 'playlist', TL: 'playlist', PU: 'uploads', OLAK5uy_: 'album', RDMM: 'mix', WL: 'watch-later', LM: 'liked'}
 

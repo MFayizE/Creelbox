@@ -123,7 +123,7 @@ async function settleSiteDefault<R extends SignedInRun>(ctx: PhaseContext, run: 
 	const source = active.attemptStartedAt === undefined ? undefined : {item: active.input.url, startedAt: active.attemptStartedAt}
 	const record = (evidence: SignInEvidence): void => ctx.signInEvidence?.(site, evidence, source)
 	const {result} = run
-	// Arroxy held the run back: nothing reached the site, so it shows nothing about the sign-in.
+	// Creelbox held the run back: nothing reached the site, so it shows nothing about the sign-in.
 	if (result.kind === 'exit-error' && result.heldBeforeLaunch === true) return {kind: 'run', run}
 	const runAnonymous = async (runAnonymously: () => Promise<R>, failure: string): Promise<SignedInFlowResult<R>> => {
 		logger.info('Download failed signed in by its site’s default; one anonymous launch', {jobId: active.job.id, site, failure})

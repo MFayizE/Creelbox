@@ -50,15 +50,15 @@ describe('planWorkflow — media', () => {
 		expect(adjacent(plan.args, '-f', '137+140')).toBe(true)
 		expect(plan.cwd).toBe('/out')
 		expect(adjacent(plan.args, '--paths', 'temp:./.tmp/job/')).toBe(true)
-		expect(adjacent(plan.args, '-o', 'infojson:.tmp/job/_arroxy')).toBe(true)
+		expect(adjacent(plan.args, '-o', 'infojson:.tmp/job/_creelbox')).toBe(true)
 		expect(plan.args.at(-1)).toBe(URL)
 		expect(plan.facts.isMediaDownload).toBe(true)
 	})
 
 	it('plans load-info-json resume without passing the original URL', () => {
-		const plan = planWorkflow({kind: 'media', url: URL, output: {directory: '/out', tempDirectory: '/out/.tmp/job'}, selection: {formatId: 'hls-3217'}, resume: {loadInfoJsonPath: '/out/.tmp/job/_arroxy.info.json'}})
+		const plan = planWorkflow({kind: 'media', url: URL, output: {directory: '/out', tempDirectory: '/out/.tmp/job'}, selection: {formatId: 'hls-3217'}, resume: {loadInfoJsonPath: '/out/.tmp/job/_creelbox.info.json'}})
 
-		expect(adjacent(plan.args, '--load-info-json', './.tmp/job/_arroxy.info.json')).toBe(true)
+		expect(adjacent(plan.args, '--load-info-json', './.tmp/job/_creelbox.info.json')).toBe(true)
 		expect(plan.args).not.toContain(URL)
 	})
 
@@ -67,7 +67,7 @@ describe('planWorkflow — media', () => {
 	// budget buys nothing — the caller's re-extraction fallback is the only real
 	// recovery. Fail fast into it instead of burning ~7 minutes first.
 	it('plans a fast-fail retry budget for the load-info-json attempt', () => {
-		const plan = planWorkflow({kind: 'media', url: URL, output: {directory: '/out', tempDirectory: '/out/.tmp/job'}, selection: {formatId: 'hls-3217'}, resume: {loadInfoJsonPath: '/out/.tmp/job/_arroxy.info.json'}})
+		const plan = planWorkflow({kind: 'media', url: URL, output: {directory: '/out', tempDirectory: '/out/.tmp/job'}, selection: {formatId: 'hls-3217'}, resume: {loadInfoJsonPath: '/out/.tmp/job/_creelbox.info.json'}})
 
 		expect(adjacent(plan.args, '--retries', String(INFO_JSON_DOWNLOAD_RETRY_POLICY.retries))).toBe(true)
 		expect(adjacent(plan.args, '--socket-timeout', String(INFO_JSON_DOWNLOAD_RETRY_POLICY.socketTimeout))).toBe(true)
@@ -78,7 +78,7 @@ describe('planWorkflow — media', () => {
 	// moving bytes has nothing to fail fast into and keeps the full fragment
 	// budget it had before.
 	it('keeps the default fragment budget on the load-info-json attempt', () => {
-		const plan = planWorkflow({kind: 'media', url: URL, output: {directory: '/out', tempDirectory: '/out/.tmp/job'}, selection: {formatId: 'hls-3217'}, resume: {loadInfoJsonPath: '/out/.tmp/job/_arroxy.info.json'}})
+		const plan = planWorkflow({kind: 'media', url: URL, output: {directory: '/out', tempDirectory: '/out/.tmp/job'}, selection: {formatId: 'hls-3217'}, resume: {loadInfoJsonPath: '/out/.tmp/job/_creelbox.info.json'}})
 
 		expect(adjacent(plan.args, '--fragment-retries', String(DEFAULT_DOWNLOAD_RETRY_POLICY.fragmentRetries))).toBe(true)
 		expect(adjacent(plan.args, '--retry-sleep', DEFAULT_DOWNLOAD_RETRY_POLICY.retrySleep)).toBe(true)

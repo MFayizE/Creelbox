@@ -11,7 +11,7 @@ afterEach(async () => {
 })
 
 async function tempRoot(): Promise<string> {
-	const root = await fs.mkdtemp(path.join(os.tmpdir(), 'arroxy-tooling-contract-'))
+	const root = await fs.mkdtemp(path.join(os.tmpdir(), 'creelbox-tooling-contract-'))
 	tempDirs.push(root)
 	return root
 }
@@ -97,7 +97,7 @@ describe('tooling contract', () => {
 		expect(result.status).toBe(0)
 	})
 
-	it('fails when packages:check skips the arroxy-control gate', async () => {
+	it('fails when packages:check skips the creelbox-control gate', async () => {
 		const root = await createContractFixture({packagesCheck: 'bun run errors:check && bun run bridge:check && bun run mcp:check && bun run packages:verify-metadata'})
 
 		const result = runToolingContract(root)
@@ -106,7 +106,7 @@ describe('tooling contract', () => {
 		expect(result.output).toContain('packages:check must run errors:check, bridge:check, control:check and mcp:check, then packages:verify-metadata.')
 	})
 
-	it('fails when packages:check skips the arroxy-mcp gate', async () => {
+	it('fails when packages:check skips the creelbox-mcp gate', async () => {
 		const root = await createContractFixture({packagesCheck: 'bun run errors:check && bun run bridge:check && bun run control:check && bun run packages:verify-metadata'})
 
 		const result = runToolingContract(root)
@@ -115,7 +115,7 @@ describe('tooling contract', () => {
 		expect(result.output).toContain('packages:check must run errors:check, bridge:check, control:check and mcp:check, then packages:verify-metadata.')
 	})
 
-	it('fails when packages:check runs the arroxy-mcp gate before the arroxy-control gate it depends on', async () => {
+	it('fails when packages:check runs the creelbox-mcp gate before the creelbox-control gate it depends on', async () => {
 		const root = await createContractFixture({packagesCheck: 'bun run errors:check && bun run bridge:check && bun run mcp:check && bun run control:check && bun run packages:verify-metadata'})
 
 		const result = runToolingContract(root)

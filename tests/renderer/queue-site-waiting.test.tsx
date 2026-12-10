@@ -77,9 +77,9 @@ describe('a probing row whose site is cooling down', () => {
 		expect(within(row('yt')).getByText('Fetching details')).toBeInTheDocument()
 	})
 
-	it("hints that Arroxy fetches the link's details after the cooldown", async () => {
+	it("hints that Creelbox fetches the link's details after the cooldown", async () => {
 		seed([probing('yt', YOUTUBE)], [realTimeCooling()])
-		await expectHint(within(row('yt')).getByTestId('queue-site-waiting'), /^YouTube is rate-limiting this connection\. Arroxy fetches this link's details after /)
+		await expectHint(within(row('yt')).getByTestId('queue-site-waiting'), /^YouTube is rate-limiting this connection\. Creelbox fetches this link's details after /)
 	})
 
 	it("says nothing on another site's probing row", () => {
@@ -118,9 +118,9 @@ describe('a queued row whose site is cooling down', () => {
 		expect(within(row('yt')).getByText('Waiting')).toBeInTheDocument()
 	})
 
-	it('hints that Arroxy starts no download from the site before the cooldown ends', async () => {
+	it('hints that Creelbox starts no download from the site before the cooldown ends', async () => {
 		seed([queued('yt', YOUTUBE)], [realTimeCooling()], [])
-		await expectHint(within(row('yt')).getByTestId('queue-site-waiting'), /^YouTube is rate-limiting this connection\. Arroxy starts no download from YouTube before /)
+		await expectHint(within(row('yt')).getByTestId('queue-site-waiting'), /^YouTube is rate-limiting this connection\. Creelbox starts no download from YouTube before /)
 	})
 
 	it("says nothing on another site's queued row", () => {

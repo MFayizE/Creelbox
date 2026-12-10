@@ -13,8 +13,8 @@ const {publicKey, privateKey} = generateKeyPairSync('ed25519')
 const PUBLIC_KEY_PEM = publicKey.export({type: 'spki', format: 'pem'}).toString()
 const COMMIT = '43a45ae37419b2a90db710c9fd06cd250ef524d3'
 const TAG_OBJECT = 'c'.repeat(40)
-const INDEX_URL = 'https://github.com/antonio-orionus/arroxy-runtime-binaries/releases/latest/download/runtime-index-v2.json'
-const SIG_URL = 'https://github.com/antonio-orionus/arroxy-runtime-binaries/releases/latest/download/runtime-index-v2.sig'
+const INDEX_URL = 'https://github.com/MFayizE/creelbox-runtime-binaries/releases/latest/download/runtime-index-v2.json'
+const SIG_URL = 'https://github.com/MFayizE/creelbox-runtime-binaries/releases/latest/download/runtime-index-v2.sig'
 
 function entry(channel: 'nightly' | 'stable', version: string) {
 	const repo = channel === 'nightly' ? 'yt-dlp/yt-dlp-nightly-builds' : 'yt-dlp/yt-dlp'

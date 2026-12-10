@@ -39,7 +39,7 @@ brew install mise
 xcode-select --install
 \`\`\`
 
-Après le clonage, lance \`mise trust && mise install\` depuis le checkout. Si ton shell utilise déjà \`fnm\`, \`nvm\` ou un Bun installé via Homebrew, active mise dans \`~/.zshrc\` pour qu'Arroxy utilise Node.js 24.21.0 et Bun 1.4.2 :
+Après le clonage, lance \`mise trust && mise install\` depuis le checkout. Si ton shell utilise déjà \`fnm\`, \`nvm\` ou un Bun installé via Homebrew, active mise dans \`~/.zshrc\` pour qu'Creelbox utilise Node.js 24.21.0 et Bun 1.4.2 :
 
 \`\`\`bash
 printf '\n# mise\nif command -v mise >/dev/null 2>&1; then\n  eval "$(mise activate zsh)"\nfi\n' >> ~/.zshrc
@@ -61,8 +61,8 @@ sudo apt install -y xvfb
 ### Cloner & lancer
 
 \`\`\`bash
-git clone https://github.com/antonio-orionus/Arroxy
-cd Arroxy
+git clone https://github.com/MFayizE/Creelbox
+cd Creelbox
 mise trust
 mise install           # recommandé ; saute cette étape si tu as activé les outils épinglés manuellement
 bun run bootstrap
@@ -83,8 +83,8 @@ bun run dist:win     # paquet Windows sur un hôte compatible
 </details>`;
 
 export const fr = {
-  icon_alt: "Mascotte Arroxy",
-  hero_image_alt: "Collez un lien ou naviguez simplement. L’écran de saisie d’URL et le navigateur intégré d’Arroxy, avec un téléchargement en cours.",
+  icon_alt: "Mascotte Creelbox",
+  hero_image_alt: "Collez un lien ou naviguez simplement. L’écran de saisie d’URL et le navigateur intégré d’Creelbox, avec un téléchargement en cours.",
   hero_banner_line1: "Collez un lien,",
   hero_banner_line2: "ou naviguez.",
   title: "Téléchargeur gratuit et open source pour YouTube et plus de 2000 sites, avec navigateur intégré. Pour Windows, macOS et Linux.",
@@ -102,7 +102,7 @@ export const fr = {
   chip_playlists: "Playlists",
   chip_subtitles: "Sous-titres",
   chip_sites: "+2000 sites",
-  privacy_anonymous_reports: "**Aucun suivi.** Arroxy envoie uniquement des rapports anonymes qui nous aident à compter les utilisateurs et à résoudre les problèmes — jamais vos liens, vidéos, fichiers ou comptes. Vous les contrôlez dans les Paramètres.",
+  privacy_anonymous_reports: "**Aucun suivi.** Creelbox envoie uniquement des rapports anonymes qui nous aident à compter les utilisateurs et à résoudre les problèmes — jamais vos liens, vidéos, fichiers ou comptes. Vous les contrôlez dans les Paramètres.",
   privacy_explore_sign_ins: "Explorer conserve ses propres connexions, séparées de votre navigateur, et vous vous connectez toujours sur la page du site lui-même. Un téléchargement utilise une connexion uniquement pour le site concerné, la relit à chaque fois et supprime ensuite sa copie. Vous déconnecter d'Explorer dans les Paramètres efface les connexions enregistrées.",
   chip_browser_encoded: "Navigateur%20int%C3%A9gr%C3%A9",
   chip_signin_encoded: "Votre%20propre%20connexion",
@@ -120,16 +120,16 @@ export const fr = {
   badge_i18n_alt: "Langues",
   discord_badge_text: "Rejoindre la communauté Discord",
   discord_badge_encoded: "Rejoindre%20la%20communaut%C3%A9%20Discord",
-  cta_latest: "↓ Installer Arroxy",
+  cta_latest: "↓ Installer Creelbox",
   cta_website: "Site web",
-  website_url: "https://arroxy.com/fr/",
+  website_url: "https://creelbox.com/fr/",
   star_cta:
-    "Si Arroxy te fait gagner du temps, une ⭐ aide les autres à le trouver.",
+    "Si Creelbox te fait gagner du temps, une ⭐ aide les autres à le trouver.",
   ai_notice:
     "> 🌐 Traduction assistée par IA. Le [README en anglais](README.md) fait foi. Tu vois une erreur ? [Les PRs sont les bienvenues](../../pulls).",
   last_updated: "Dernière mise à jour : {{LAST_UPDATED}}.",
   toc_heading: "Sommaire",
-  why_h2: "Pourquoi Arroxy",
+  why_h2: "Pourquoi Creelbox",
   features_h2: "Fonctionnalités",
   dl_h2: "Installation et premier lancement",
   privacy_h2: "Confidentialité",
@@ -150,23 +150,23 @@ export const fr = {
   why_table_note:
     "⚠️ = en partie, ou seulement dans une offre payante. Dans 4K Video Downloader, la connexion intégrée pour les vidéos privées est une fonction payante ; la plupart des GUI yt-dlp gratuites n'acceptent qu'un fichier de cookies ou lisent les cookies de ton navigateur web.",
   why_summary:
-    "Arroxy est conçu pour une seule chose : un fichier local propre, que tu colles une URL ou que tu trouves la vidéo dans Explore. Pas d'upsell, pas de collecte de données.",
+    "Creelbox est conçu pour une seule chose : un fichier local propre, que tu colles une URL ou que tu trouves la vidéo dans Explore. Pas d'upsell, pas de collecte de données.",
   why_explore_h3:
     "Ce qu'un simple wrapper yt-dlp ne sait pas faire : l'onglet Explore",
   why_explore_intro:
-    "La plupart des téléchargeurs YouTube gratuits ne sont qu'un champ d'URL posé sur yt-dlp. Arroxy utilise aussi yt-dlp, mais il a en plus **Explore**, un navigateur intégré à l'application qui ouvre YouTube ou n'importe quel autre site. Explore ajoute ce qu'un simple champ d'URL ne peut pas offrir :",
+    "La plupart des téléchargeurs YouTube gratuits ne sont qu'un champ d'URL posé sur yt-dlp. Creelbox utilise aussi yt-dlp, mais il a en plus **Explore**, un navigateur intégré à l'application qui ouvre YouTube ou n'importe quel autre site. Explore ajoute ce qu'un simple champ d'URL ne peut pas offrir :",
   why_explore_1:
-    "**Les vidéos que ton compte peut regarder, sans exporter de cookies** — tes vidéos privées, tes listes À regarder plus tard et J'aime, les vidéos soumises à une limite d'âge sur un compte dont l'âge est vérifié, et les pages d'autres sites qui demandent ta connexion. Un simple wrapper a besoin d'un export cookies.txt ou lit les cookies de ton navigateur web. Dans Arroxy, tu te connectes une fois dans Explore et il s'occupe du reste",
+    "**Les vidéos que ton compte peut regarder, sans exporter de cookies** — tes vidéos privées, tes listes À regarder plus tard et J'aime, les vidéos soumises à une limite d'âge sur un compte dont l'âge est vérifié, et les pages d'autres sites qui demandent ta connexion. Un simple wrapper a besoin d'un export cookies.txt ou lit les cookies de ton navigateur web. Dans Creelbox, tu te connectes une fois dans Explore et il s'occupe du reste",
   why_explore_4:
     "**Pas de liens à copier** — trouve une vidéo, une playlist ou une chaîne dans Explore et télécharge-la en un clic, ou fais un clic droit sur n'importe quel lien de la page",
   why_explore_5:
     "**Bloqueur de publicités quand tu veux** — un clic sur le bouclier et Explore bloque les publicités et les traqueurs sur ses pages",
-  feat_explore_h3: "Explore : parcours le web dans Arroxy",
-  feat_explore_1: "**Onglet Explore** — parcours YouTube ou n'importe quel autre site dans Arroxy et télécharge ce que tu trouves sans copier de liens. **Télécharger · *ton profil*** met en file la vidéo, la playlist ou la chaîne que tu regardes ; la flèche à côté change de profil, et la baguette ouvre le téléchargement pas à pas pour choisir les formats, les sous-titres, etc.",
+  feat_explore_h3: "Explore : parcours le web dans Creelbox",
+  feat_explore_1: "**Onglet Explore** — parcours YouTube ou n'importe quel autre site dans Creelbox et télécharge ce que tu trouves sans copier de liens. **Télécharger · *ton profil*** met en file la vidéo, la playlist ou la chaîne que tu regardes ; la flèche à côté change de profil, et la baguette ouvre le téléchargement pas à pas pour choisir les formats, les sous-titres, etc.",
   feat_explore_6: "**Clic droit pour télécharger** — fais un clic droit sur n'importe quel lien de vidéo, de playlist ou de chaîne dans Explore pour le télécharger avec ton profil, choisir un autre profil dans **Télécharger avec**, ouvrir le téléchargement pas à pas ou copier le lien. Inutile d'ouvrir chaque vidéo d'abord",
-  feat_explore_7: "**Disposition compacte** — un clic dans la barre d'outils d'Explore y déplace les onglets d'Arroxy et donne plus de place à la page",
+  feat_explore_7: "**Disposition compacte** — un clic dans la barre d'outils d'Explore y déplace les onglets d'Creelbox et donne plus de place à la page",
   feat_explore_2: "**Barre d'adresse** — tape pour chercher sur YouTube, ou saisis n'importe quelle adresse web pour ouvrir ce site",
-  feat_explore_3: "**Téléchargements qui demandent un compte** — connecte-toi une fois dans Explore et Arroxy pourra télécharger les vidéos que ton compte peut voir : tes vidéos privées, les vidéos soumises à une limite d'âge si l'âge du compte est vérifié, ainsi que tes listes À regarder plus tard et J'aime. Connecte-toi aussi aux autres sites là-bas : leurs téléchargements utilisent cette connexion quand ils en ont besoin. Arroxy télécharge toujours d'abord sans connexion et n'utilise ta connexion Explore que lorsqu'un téléchargement échoue d'une manière qu'un compte peut corriger",
+  feat_explore_3: "**Téléchargements qui demandent un compte** — connecte-toi une fois dans Explore et Creelbox pourra télécharger les vidéos que ton compte peut voir : tes vidéos privées, les vidéos soumises à une limite d'âge si l'âge du compte est vérifié, ainsi que tes listes À regarder plus tard et J'aime. Connecte-toi aussi aux autres sites là-bas : leurs téléchargements utilisent cette connexion quand ils en ont besoin. Creelbox télécharge toujours d'abord sans connexion et n'utilise ta connexion Explore que lorsqu'un téléchargement échoue d'une manière qu'un compte peut corriger",
   feat_explore_4: "**Utilise un compte secondaire** — le premier écran d'Explore explique pourquoi : télécharger avec un compte comporte un certain risque que ce compte soit restreint. Déconnecte-toi d'Explore depuis les Paramètres quand tu veux oublier tes connexions",
   feat_explore_5: "**Bloqueur de publicités** — désactivé par défaut. Un clic sur le bouclier dans la barre d'outils d'Explore bloque les publicités et les traqueurs sur ses pages, sans toucher aux téléchargements. YouTube peut résister aux bloqueurs de publicités pour les comptes connectés",
   feat_quality_h3: "Qualité & formats",
@@ -187,12 +187,12 @@ export const fr = {
   feat_privacy_3:
     "Fichiers enregistrés directement dans le dossier que tu choisis",
   feat_workflow_h3: "Flux de travail",
-  feat_workflow_12: "**Raccourci de téléchargement global** — copie un lien dans n'importe quelle app et appuie sur `Ctrl+Shift+D` (`Cmd+Shift+D` sur macOS) ; Arroxy le met en file d'attente avec ton profil actif sans ouvrir la fenêtre, et une notification le confirme. Actif par défaut, réassignable",
+  feat_workflow_12: "**Raccourci de téléchargement global** — copie un lien dans n'importe quelle app et appuie sur `Ctrl+Shift+D` (`Cmd+Shift+D` sur macOS) ; Creelbox le met en file d'attente avec ton profil actif sans ouvrir la fenêtre, et une notification le confirme. Actif par défaut, réassignable",
   feat_workflow_1: "**Modes de démarrage flexibles** — choisis un téléchargement unique guidé, un sélecteur de playlist/chaîne, un collage d’URL en lot, Quick Download avec tes valeurs par défaut enregistrées, ou parcours et télécharge depuis Explore",
   feat_workflow_2:
     "**File de téléchargement centrale** — chaque tâche unique, playlist, lot ou rapide arrive au même endroit pour suivre, mettre en pause, reprendre, annuler, réessayer et gérer la priorité",
   feat_workflow_3:
-    "**Surveillance du presse-papiers** — copie un lien vidéo et il remplit le champ URL quand tu reviens sur Arroxy, avec **Annuler** si ce n'était pas voulu. Si Arroxy est occupé, le lien attend que tu sois de retour sur l'onglet URL (désactivable dans les Réglages)",
+    "**Surveillance du presse-papiers** — copie un lien vidéo et il remplit le champ URL quand tu reviens sur Creelbox, avec **Annuler** si ce n'était pas voulu. Si Creelbox est occupé, le lien attend que tu sois de retour sur l'onglet URL (désactivable dans les Réglages)",
   feat_workflow_4:
     "**Nettoyage auto des URLs** — supprime les paramètres de tracking (`si`, `pp`, `utm_*`, `fbclid`, `gclid`) et dénoue les liens `youtube.com/redirect`",
   feat_workflow_5:
@@ -206,17 +206,17 @@ export const fr = {
   feat_workflow_9:
     "**Modèles de nom de fichier** — nommez vos téléchargements comme vous voulez avec `{title}`, `{uploader}`, `{id}`, `{date}`, `{year}`, `{resolution}`, `{site}`, `{categories}`, `{artist}`, `{album}`, `{track}` et `{playlist_index}`, globalement ou par profil de téléchargement",
   feat_workflow_10:
-    "**Téléchargements simultanés et réessai automatique** — choisis combien de téléchargements de la file s'exécutent en même temps et laisse Arroxy réessayer un téléchargement ayant rencontré un problème réseau ou serveur, en attendant plus longtemps avant chaque tentative",
+    "**Téléchargements simultanés et réessai automatique** — choisis combien de téléchargements de la file s'exécutent en même temps et laisse Creelbox réessayer un téléchargement ayant rencontré un problème réseau ou serveur, en attendant plus longtemps avant chaque tentative",
   feat_workflow_11:
     "**Profils par élément de playlist** — attribuez à chaque vidéo d'une playlist son propre profil de téléchargement au lieu d'un seul réglage pour toute la liste, pour archiver certaines en pleine qualité et enregistrer le reste en audio uniquement en une seule passe",
   feat_workflow_13: "**Quick Download fonctionne en arrière-plan** — le lien apparaît tout de suite dans Téléchargements et s'y prépare, une note avec **Voir** le confirme, et le champ d'URL se vide pour le lien suivant. Lances-en autant que tu veux pendant que les précédents se préparent",
-  feat_workflow_14: "**Téléchargements te dit ce qui a besoin de toi** — si Arroxy ne peut pas lire un lien, sa ligne explique pourquoi et propose la solution : Réessayer, activer les cookies ou se connecter dans Explore. Quand les cookies sont désactivés, **Se connecter avec Explore** le relance pour toi une fois connecté. Une playlist plus longue que ta limite de chargement attend sur sa ligne que tu choisisses tout, les premières vidéos ou une revue. L'onglet Téléchargements compte les lignes qui t'attendent",
+  feat_workflow_14: "**Téléchargements te dit ce qui a besoin de toi** — si Creelbox ne peut pas lire un lien, sa ligne explique pourquoi et propose la solution : Réessayer, activer les cookies ou se connecter dans Explore. Quand les cookies sont désactivés, **Se connecter avec Explore** le relance pour toi une fois connecté. Une playlist plus longue que ta limite de chargement attend sur sa ligne que tu choisisses tout, les premières vidéos ou une revue. L'onglet Téléchargements compte les lignes qui t'attendent",
   feat_workflow_15:
-    "**Téléchargez seulement une partie d'une vidéo** : choisissez un début et une fin, ou un chapitre, sur l'écran Format et Arroxy n'enregistre que cet intervalle, indiqué dans le nom après l'identifiant de la vidéo. Les coupes tombent sur l'image clé la plus proche ; activez la coupe exacte pour réencoder à la place",
+    "**Téléchargez seulement une partie d'une vidéo** : choisissez un début et une fin, ou un chapitre, sur l'écran Format et Creelbox n'enregistre que cet intervalle, indiqué dans le nom après l'identifiant de la vidéo. Les coupes tombent sur l'image clé la plus proche ; activez la coupe exacte pour réencoder à la place",
   feat_workflow_16:
     "**Retirer les téléchargements terminés** — facultatif : un téléchargement terminé quitte la liste 5 secondes plus tard. Ses fichiers restent sur le disque, et les téléchargements en échec restent listés",
   feat_workflow_17:
-    "**Taille et Manquant dans Téléchargements** — une colonne **Taille** triable indique l'espace pris par chaque téléchargement, et **Manquant** signale les fichiers déplacés ou supprimés en dehors d'Arroxy",
+    "**Taille et Manquant dans Téléchargements** — une colonne **Taille** triable indique l'espace pris par chaque téléchargement, et **Manquant** signale les fichiers déplacés ou supprimés en dehors d'Creelbox",
   feat_workflow_18:
     "**Aurora ou Minimaliste, sombre ou clair** — des panneaux de verre sur un ciel en mouvement, ou des surfaces pleines et discrètes ; bascule depuis le pied de page. Les ordinateurs sans accélération graphique passent automatiquement en Minimaliste",
   feat_workflow_19:
@@ -242,7 +242,7 @@ export const fr = {
   feat_sites_3:
     "**L'audio seul et les sous-titres** fonctionnent sur chaque site supporté, pas seulement YouTube",
   feat_sites_4:
-    "Si un site change, yt-dlp publie des correctifs chaque semaine et Arroxy met à jour le binaire automatiquement au lancement",
+    "Si un site change, yt-dlp publie des correctifs chaque semaine et Creelbox met à jour le binaire automatiquement au lancement",
   shot1_cap:
     "<b>Accueil Téléchargement rapide</b><br/>Collez une URL et lancez-la aussitôt avec votre profil actif",
   shot2_cap:
@@ -255,14 +255,14 @@ export const fr = {
     "<b>Mode URL en masse</b><br/>Collez une liste, dédoublonnage auto, tout mettre en file d'un coup",
   shot6_cap:
     "<b>File de téléchargement parallèle</b><br/>Plusieurs téléchargements à la fois avec progression en direct",
-  hotkey_fig_alt: "Raccourci de téléchargement global d'Arroxy — Ctrl+Shift+D sur Windows et Linux, Cmd+Shift+D sur macOS, qui envoie le lien copié directement dans la file de téléchargement",
+  hotkey_fig_alt: "Raccourci de téléchargement global d'Creelbox — Ctrl+Shift+D sur Windows et Linux, Cmd+Shift+D sur macOS, qui envoie le lien copié directement dans la file de téléchargement",
   hotkey_fig_cap: "<b>Raccourci de téléchargement global</b><br/>Copie un lien n'importe où, appuie une fois — il rejoint la file et le téléchargement démarre",
   shot7_cap: "<b>Profils par élément de playlist</b><br/>Donnez à chaque vidéo son propre profil — certaines en 4K, le reste en audio uniquement",
-  shot8_cap: "<b>Explore</b><br/>Parcours YouTube ou n'importe quel autre site dans Arroxy et télécharge la page où tu es avec ton profil actif",
+  shot8_cap: "<b>Explore</b><br/>Parcours YouTube ou n'importe quel autre site dans Creelbox et télécharge la page où tu es avec ton profil actif",
   shot9_cap: "<b>Le premier écran d'Explore</b><br/>Un coup d'œil rapide à Explore, et pourquoi un compte secondaire est la connexion la plus sûre",
   shot10_cap: "<b>Téléchargements te dit ce qui a besoin de toi</b><br/>Les liens se préparent en arrière-plan ; un lien en échec propose sa solution, une longue playlist attend ton choix",
   shot11_cap:
-    "<b>Téléchargez seulement une partie de la vidéo</b><br/>Choisissez un début et une fin, ou un chapitre — Arroxy n’enregistre que cette plage",
+    "<b>Téléchargez seulement une partie de la vidéo</b><br/>Choisissez un début et une fin, ou un chapitre — Creelbox n’enregistre que cette plage",
   shot12_cap:
     "<b>Éditeur de profils</b><br/>Réglez un profil : type de fichier, résolution, sous-titres, destination, modèle de nom de fichier et plus encore",
   shot13_cap:
@@ -274,7 +274,7 @@ export const fr = {
   dl_oneline_note:
     "Les versions sont uniquement x86_64. Pas de `curl` ? Remplacez `curl -fsSL` par `wget -qO-`.",
   dl_win_scoop:
-    "Vous préférez Scoop ? `scoop bucket add arroxy https://github.com/antonio-orionus/scoop-bucket && scoop install arroxy`",
+    "Vous préférez Scoop ? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`",
   dl_win_format: "Installeur (NSIS) ou `.exe` portable",
   dl_mac_format: "`.dmg` (Intel + Apple Silicon)",
   dl_linux_format: "`.AppImage` ou `.flatpak` (sandboxed)",
@@ -301,26 +301,26 @@ export const fr = {
     "**Recommandation :** utilise l'installeur NSIS pour les mises à jour automatiques et un démarrage plus rapide. Utilise le `.exe` portable pour une option sans installation ni registre.",
   dl_win_smartscreen_h4: "Avertissement Windows SmartScreen",
   dl_win_smartscreen_intro:
-    'Au premier lancement, tu peux voir **"Windows protected your PC"** ou **"Unknown publisher."** Cela s\'applique à la fois à `Arroxy-win-x64-Setup.exe` et à `Arroxy-win-x64-Portable.exe`. Arroxy est gratuit et open source, et les builds Windows ne sont pas signés avec un certificat payant, c\'est pourquoi SmartScreen les signale. Cela ne signifie **pas** automatiquement qu\'Arroxy est dangereux. Pour continuer :',
+    'Au premier lancement, tu peux voir **"Windows protected your PC"** ou **"Unknown publisher."** Cela s\'applique à la fois à `Creelbox-win-x64-Setup.exe` et à `Creelbox-win-x64-Portable.exe`. Creelbox est gratuit et open source, et les builds Windows ne sont pas signés avec un certificat payant, c\'est pourquoi SmartScreen les signale. Cela ne signifie **pas** automatiquement qu\'Creelbox est dangereux. Pour continuer :',
   dl_win_smartscreen_step1: "Clique sur **More info**.",
   dl_win_smartscreen_step2: "Clique sur **Run anyway**.",
   dl_win_smartscreen_official:
-    "Ne télécharge Arroxy que depuis la page officielle GitHub Releases. Si tu as obtenu le fichier depuis un autre site ou que quelqu'un te l'a envoyé, supprime-le et télécharge une copie fraîche depuis la source officielle. Le code source est public, tu peux donc l'inspecter ou compiler Arroxy toi-même si tu préfères.",
+    "Ne télécharge Creelbox que depuis la page officielle GitHub Releases. Si tu as obtenu le fichier depuis un autre site ou que quelqu'un te l'a envoyé, supprime-le et télécharge une copie fraîche depuis la source officielle. Le code source est public, tu peux donc l'inspecter ou compiler Creelbox toi-même si tu préfères.",
   dl_macos_h3: "Premier lancement sur macOS",
   dl_macos_warning:
-    "Arroxy n'est pas encore signé, donc Gatekeeper de macOS peut afficher l'avertissement d'app endommagée au premier lancement. C'est normal — cela ne veut pas dire que les fichiers sont réellement endommagés.",
+    "Creelbox n'est pas encore signé, donc Gatekeeper de macOS peut afficher l'avertissement d'app endommagée au premier lancement. C'est normal — cela ne veut pas dire que les fichiers sont réellement endommagés.",
   dl_macos_m1_h4: "Méthode Terminal :",
   dl_macos_step1:
-    "Fais glisser `Arroxy.app` depuis le DMG monté vers `/Applications`.",
+    "Fais glisser `Creelbox.app` depuis le DMG monté vers `/Applications`.",
   dl_macos_step2:
-    "Ouvre Terminal et exécute `sudo xattr -dr com.apple.quarantine /Applications/Arroxy.app`.",
-  dl_macos_step3: "Exécute `open /Applications/Arroxy.app`.",
+    "Ouvre Terminal et exécute `sudo xattr -dr com.apple.quarantine /Applications/Creelbox.app`.",
+  dl_macos_step3: "Exécute `open /Applications/Creelbox.app`.",
   dl_macos_step4:
-    "Si le chemin de l'app est différent, remplace `/Applications/Arroxy.app` par le chemin où tu l'as installée.",
+    "Si le chemin de l'app est différent, remplace `/Applications/Creelbox.app` par le chemin où tu l'as installée.",
   dl_macos_step5:
     "Saisis le mot de passe de ton Mac si `sudo` le demande.",
   dl_macos_after:
-    "Une fois la quarantaine retirée, Arroxy s'ouvre normalement.",
+    "Une fois la quarantaine retirée, Creelbox s'ouvre normalement.",
   dl_macos_m2_h4: "Méthode Terminal :",
   dl_macos_note:
     "Les builds macOS sont produits via CI sur des runners Apple Silicon et Intel. Si tu rencontres des problèmes, merci d'[ouvrir un issue](../../issues) — les retours des utilisateurs macOS orientent activement le cycle de test macOS.",
@@ -336,9 +336,9 @@ export const fr = {
   dl_linux_arch_note: "**Les téléchargements Linux sur la page des versions sont uniquement en x86_64.** Sur les machines ARM64 (Raspberry Pi, Asahi Linux) le Flatpak s'installe mais échoue au lancement avec `bwrap: execvp ldconfig: Exec format error`.",
   dl_warning_h3: "Pourquoi tu peux voir un avertissement",
   dl_warning_p1:
-    "Arroxy est open source et sous licence GPLv3. Les builds Windows et macOS **ne sont pas signés numériquement** — les certificats Apple Developer ID et Windows EV coûtent chacun plusieurs centaines de dollars par an, que paye un projet indépendant de sa poche. Sans ces signatures, Windows SmartScreen et macOS Gatekeeper t'avertiront au premier lancement. Ces avertissements signifient *ton OS ne reconnaît pas l'éditeur* — ils ne signifient pas qu'Arroxy est un malware.",
+    "Creelbox est open source et sous licence GPLv3. Les builds Windows et macOS **ne sont pas signés numériquement** — les certificats Apple Developer ID et Windows EV coûtent chacun plusieurs centaines de dollars par an, que paye un projet indépendant de sa poche. Sans ces signatures, Windows SmartScreen et macOS Gatekeeper t'avertiront au premier lancement. Ces avertissements signifient *ton OS ne reconnaît pas l'éditeur* — ils ne signifient pas qu'Creelbox est un malware.",
   dl_warning_p2:
-    "Trois façons de vérifier Arroxy toi-même, par ordre de rigueur croissante :\n\n- **Lis le code source.** Chaque ligne est sur [GitHub](https://github.com/antonio-orionus/Arroxy) et tu peux [le compiler depuis les sources](#tech).\n- **Vérifie le SHA256.** Compare ton fichier avec le [`SHA256SUMS`](../../releases/latest) publié — voir [Vérifier ton téléchargement](#verify) ci-dessous.\n- **Lance un scan tiers.** Envoie le fichier sur [VirusTotal](https://www.virustotal.com).",
+    "Trois façons de vérifier Creelbox toi-même, par ordre de rigueur croissante :\n\n- **Lis le code source.** Chaque ligne est sur [GitHub](https://github.com/MFayizE/Creelbox) et tu peux [le compiler depuis les sources](#tech).\n- **Vérifie le SHA256.** Compare ton fichier avec le [`SHA256SUMS`](../../releases/latest) publié — voir [Vérifier ton téléchargement](#verify) ci-dessous.\n- **Lance un scan tiers.** Envoie le fichier sur [VirusTotal](https://www.virustotal.com).",
 
   dl_win_first_h3: "Premier lancement sur Windows",
   shot_smartscreen_more_alt:
@@ -347,33 +347,33 @@ export const fr = {
     'SmartScreen dialog after expanding More info, showing the "Run anyway" button',
   dl_win_defender_h4: "Si Windows Defender signale ou supprime le fichier",
   dl_win_defender_p:
-    "L'heuristique de Defender signale parfois les installeurs NSIS non signés et les portables Electron comme suspects. Si Defender met en quarantaine `Arroxy-win-x64-Setup.exe` ou `Arroxy-win-x64-Portable.exe`, restaure-le depuis **Windows Security → Virus & threat protection → Protection history**, puis ajoute l'exécutable Arroxy comme élément autorisé sous **Manage settings → Add or remove exclusions**. Comme pour SmartScreen, le déclencheur est la signature d'éditeur manquante, pas un malware détecté.",
+    "L'heuristique de Defender signale parfois les installeurs NSIS non signés et les portables Electron comme suspects. Si Defender met en quarantaine `Creelbox-win-x64-Setup.exe` ou `Creelbox-win-x64-Portable.exe`, restaure-le depuis **Windows Security → Virus & threat protection → Protection history**, puis ajoute l'exécutable Creelbox comme élément autorisé sous **Manage settings → Add or remove exclusions**. Comme pour SmartScreen, le déclencheur est la signature d'éditeur manquante, pas un malware détecté.",
 
   dl_macos_first_h3: "Premier lancement sur macOS",
   dl_macos_intro:
-    "Arroxy n'est pas encore signé pour macOS, donc Gatekeeper peut afficher le message inquiétant *\"Arroxy.app is damaged and can't be opened\"* après l'installation depuis le DMG. Ce message signifie que macOS a mis en quarantaine une app non signée ; il ne veut pas dire que les fichiers de l'app sont réellement endommagés. Sur les versions actuelles de macOS, la méthode fiable est Terminal :",
+    "Creelbox n'est pas encore signé pour macOS, donc Gatekeeper peut afficher le message inquiétant *\"Creelbox.app is damaged and can't be opened\"* après l'installation depuis le DMG. Ce message signifie que macOS a mis en quarantaine une app non signée ; il ne veut pas dire que les fichiers de l'app sont réellement endommagés. Sur les versions actuelles de macOS, la méthode fiable est Terminal :",
   dl_macos_sequoia_h4: "Correction Terminal pour le macOS actuel",
   dl_macos_sequoia_intro:
-    "Utilise Terminal après avoir copié Arroxy dans Applications :",
+    "Utilise Terminal après avoir copié Creelbox dans Applications :",
   dl_macos_sequoia_step1:
-    "Fais glisser `Arroxy.app` depuis le DMG monté vers `/Applications`.",
+    "Fais glisser `Creelbox.app` depuis le DMG monté vers `/Applications`.",
   dl_macos_sequoia_step2:
     "Ouvre Terminal et exécute ces deux commandes :",
   dl_macos_sequoia_step3:
-    "Exécute `open /Applications/Arroxy.app` pour lancer Arroxy.",
+    "Exécute `open /Applications/Creelbox.app` pour lancer Creelbox.",
   dl_macos_sequoia_step4:
-    "Si le chemin de l'app est différent, remplace `/Applications/Arroxy.app` par le chemin où tu l'as installée.",
+    "Si le chemin de l'app est différent, remplace `/Applications/Creelbox.app` par le chemin où tu l'as installée.",
   dl_macos_sonoma_h4: "Correction Terminal pour les anciens macOS",
   dl_macos_sonoma_step1:
-    "Fais glisser `Arroxy.app` depuis le DMG monté vers `/Applications`.",
+    "Fais glisser `Creelbox.app` depuis le DMG monté vers `/Applications`.",
   dl_macos_sonoma_step2:
-    "Ouvre Terminal et retire la quarantaine de `/Applications/Arroxy.app`.",
+    "Ouvre Terminal et retire la quarantaine de `/Applications/Creelbox.app`.",
   dl_macos_sonoma_step3:
-    "Lance Arroxy depuis Terminal ou Finder après le retrait de la quarantaine.",
+    "Lance Creelbox depuis Terminal ou Finder après le retrait de la quarantaine.",
   dl_macos_damaged_h4:
     "Correction de la quarantaine Gatekeeper",
   dl_macos_damaged_p:
-    "La première commande retire l'attribut de quarantaine de ta copie installée d'Arroxy. La seconde lance l'app. `sudo` peut demander le mot de passe de ton Mac ; Terminal n'affiche aucun caractère pendant la saisie.",
+    "La première commande retire l'attribut de quarantaine de ta copie installée d'Creelbox. La seconde lance l'app. `sudo` peut demander le mot de passe de ton Mac ; Terminal n'affiche aucun caractère pendant la saisie.",
   dl_macos_arch_note:
     "**Apple Silicon vs Intel :** sur un Mac de la série M (M1 / M2 / M3 / M4), télécharge le DMG `arm64`. Sur les Macs Intel, télécharge le DMG `x64`. Le mauvais build fonctionne quand même via Rosetta, mais est notablement plus lent.",
 
@@ -398,9 +398,9 @@ export const fr = {
   faq_q1: "C'est vraiment gratuit ?",
   faq_a1:
     "Oui — licence GPLv3, pas de niveau premium, pas de fonctions verrouillées.",
-  faq_q11: "En quoi Arroxy se distingue-t-il des autres GUI yt-dlp ?",
+  faq_q11: "En quoi Creelbox se distingue-t-il des autres GUI yt-dlp ?",
   faq_a11:
-    "La plupart des GUI yt-dlp gratuites sont des wrappers qui n'acceptent qu'un lien. Arroxy ajoute **Explore**, un navigateur intégré à l'application qui ouvre YouTube ou n'importe quel autre site : tu parcours et télécharges sans copier de liens, et tu t'y connectes une fois pour télécharger les vidéos que ton compte peut regarder, comme tes vidéos privées et tes listes À regarder plus tard et J'aime, sans exporter de cookies. Voir [Pourquoi Arroxy](#why).",
+    "La plupart des GUI yt-dlp gratuites sont des wrappers qui n'acceptent qu'un lien. Creelbox ajoute **Explore**, un navigateur intégré à l'application qui ouvre YouTube ou n'importe quel autre site : tu parcours et télécharges sans copier de liens, et tu t'y connectes une fois pour télécharger les vidéos que ton compte peut regarder, comme tes vidéos privées et tes listes À regarder plus tard et J'aime, sans exporter de cookies. Voir [Pourquoi Creelbox](#why).",
   faq_q2: "Quelles qualités de vidéo puis-je télécharger ?",
   faq_a2:
     "Tout ce que YouTube propose : 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p, plus audio seul. Les flux 60 fps et HDR sont préservés tels quels, et le téléchargement pas à pas te laisse choisir AV1, VP9 ou H.264 à chaque résolution.",
@@ -408,12 +408,12 @@ export const fr = {
   faq_a3:
     "Oui. Choisis *audio seul* dans le menu des formats puis MP3, M4A/AAC, Opus ou WAV.",
   faq_q4: "Comment télécharger des vidéos qui demandent un compte YouTube ?",
-  faq_a4: "Connecte-toi une fois dans l'onglet Explore. Arroxy pourra alors télécharger les vidéos que ton compte peut voir : tes vidéos privées, les vidéos soumises à une limite d'âge si l'âge du compte est vérifié, ainsi que tes listes À regarder plus tard et J'aime. Il n'utilise la connexion que lorsqu'un téléchargement échoue d'une manière qu'un compte peut corriger ; tout le reste se télécharge comme avant. C'est le choix **Connexion Explore**, listé en premier et marqué Recommandé dans les paramètres des cookies, et Arroxy le sélectionne pour toi la première fois que tu ouvres Explore. Le wiki de yt-dlp note que [l'automatisation avec un compte connecté peut signaler un compte Google](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), donc un compte secondaire est le choix le plus sûr.",
+  faq_a4: "Connecte-toi une fois dans l'onglet Explore. Creelbox pourra alors télécharger les vidéos que ton compte peut voir : tes vidéos privées, les vidéos soumises à une limite d'âge si l'âge du compte est vérifié, ainsi que tes listes À regarder plus tard et J'aime. Il n'utilise la connexion que lorsqu'un téléchargement échoue d'une manière qu'un compte peut corriger ; tout le reste se télécharge comme avant. C'est le choix **Connexion Explore**, listé en premier et marqué Recommandé dans les paramètres des cookies, et Creelbox le sélectionne pour toi la première fois que tu ouvres Explore. Le wiki de yt-dlp note que [l'automatisation avec un compte connecté peut signaler un compte Google](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), donc un compte secondaire est le choix le plus sûr.",
   faq_q5: "Ça continuera de fonctionner si YouTube change quelque chose ?",
-  faq_a5: "yt-dlp est mis à jour automatiquement au lancement, et Arroxy publie des correctifs rapidement quand YouTube change quelque chose. Quand un téléchargement demande une connexion, Arroxy utilise ta connexion Explore si tu t'y es connecté, et les cookies d'un fichier ou de ton navigateur sont disponibles dans les paramètres des cookies.",
-  faq_q6: "Dans quelles langues Arroxy est-il disponible ?",
+  faq_a5: "yt-dlp est mis à jour automatiquement au lancement, et Creelbox publie des correctifs rapidement quand YouTube change quelque chose. Quand un téléchargement demande une connexion, Creelbox utilise ta connexion Explore si tu t'y es connecté, et les cookies d'un fichier ou de ton navigateur sont disponibles dans les paramètres des cookies.",
+  faq_q6: "Dans quelles langues Creelbox est-il disponible ?",
   faq_a6:
-    "{{LANG_COUNT}} langues prêtes à l’emploi : {{LANG_NAME_LIST}}. Arroxy détecte automatiquement la langue de ton système d’exploitation au premier lancement, et tu peux changer à tout moment depuis le sélecteur de langue dans la barre d’outils. Les JSON de locale Runtime se trouvent dans src/shared/i18n/locales/, et les catalogues PO destinés aux traducteurs se trouvent dans i18n/locales/ — ouvre une PR sur GitHub pour contribuer.",
+    "{{LANG_COUNT}} langues prêtes à l’emploi : {{LANG_NAME_LIST}}. Creelbox détecte automatiquement la langue de ton système d’exploitation au premier lancement, et tu peux changer à tout moment depuis le sélecteur de langue dans la barre d’outils. Les JSON de locale Runtime se trouvent dans src/shared/i18n/locales/, et les catalogues PO destinés aux traducteurs se trouvent dans i18n/locales/ — ouvre une PR sur GitHub pour contribuer.",
   faq_q7: "Dois-je installer autre chose ?",
   faq_a7:
     "Non. yt-dlp, ffmpeg et ffprobe sont téléchargés automatiquement au premier lancement et mis en cache sur ta machine. Après ça, aucune configuration supplémentaire.",
@@ -422,7 +422,7 @@ export const fr = {
     "Oui — les deux. Colle une URL de playlist ou de chaîne (p. ex. `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`) ; choisis combien d’entrées analyser, puis mets toute la liste en file ou sélectionne des vidéos précises. Les filtres par date arrivent bientôt.",
   faq_q9: 'macOS dit "l\'application est endommagée" — que faire ?',
   faq_a9:
-    "C'est Gatekeeper de macOS qui bloque une app non signée, pas un vrai endommagement. Voir [macOS first launch](#macos-first-launch) pour les commandes Terminal qui retirent la quarantaine et lancent Arroxy.",
+    "C'est Gatekeeper de macOS qui bloque une app non signée, pas un vrai endommagement. Voir [macOS first launch](#macos-first-launch) pour les commandes Terminal qui retirent la quarantaine et lancent Creelbox.",
   faq_q10: "Télécharger des vidéos YouTube est-il légal ?",
   faq_a10:
     "Cela dépend de ton pays et de ce que tu télécharges. Ne télécharge que du contenu qui t'appartient, du contenu dont la licence autorise le téléchargement, ou du contenu que la loi de ton pays te permet de copier. Tu es responsable du respect des [Conditions d'Utilisation](https://www.youtube.com/t/terms) de YouTube et des lois sur le droit d'auteur de ton pays. Voir [Conditions d'utilisation](#terms).",
@@ -444,15 +444,15 @@ export const fr = {
   plan_r5_name: "**Téléchargements programmés**",
   plan_r5_desc: "Démarre une file à une heure définie (lancements nocturnes)",
   plan_r9_name: "**Paquet AUR**",
-  plan_r9_desc: "Installation sur Arch Linux et Omarchy avec `yay -S arroxy-bin`",
+  plan_r9_desc: "Installation sur Arch Linux et Omarchy avec `yay -S creelbox-bin`",
   plan_cta:
     "Tu as une fonctionnalité en tête ? [Ouvre une demande](../../issues) — les retours de la communauté orientent les priorités.",
   tech_content: TECH_CONTENT,
-  support_h2: "Soutenir Arroxy",
-  support_line: "Arroxy est gratuit et sous licence GPLv3 — pas de publicité, pas de suivi, pas de version payante. S'il te fait gagner du temps, tu peux soutenir le développement avec Bitcoin, Tron ou Ethereum : les adresses se trouvent dans [DONATE.md](DONATE.md), la seule source officielle. Arroxy ne t'enverra jamais d'adresse par e-mail ou par message privé. Mettre une étoile au dépôt, signaler des bugs et améliorer les traductions aident tout autant.",
+  support_h2: "Soutenir Creelbox",
+  support_line: "Creelbox est gratuit et sous licence GPLv3 — pas de publicité, pas de suivi, pas de version payante. S'il te fait gagner du temps, tu peux soutenir le développement avec Bitcoin, Tron ou Ethereum : les adresses se trouvent dans [DONATE.md](DONATE.md), la seule source officielle. Creelbox ne t'enverra jamais d'adresse par e-mail ou par message privé. Mettre une étoile au dépôt, signaler des bugs et améliorer les traductions aident tout autant.",
   tos_h2: "Conditions d'utilisation",
   tos_note:
-    "Arroxy est un outil destiné à un usage personnel et privé uniquement. Tu es seul responsable du fait que tes téléchargements respectent les [Conditions d'Utilisation](https://www.youtube.com/t/terms) de YouTube et les lois sur le droit d'auteur de ta juridiction. N'utilise pas Arroxy pour télécharger, reproduire ou distribuer du contenu sur lequel tu n'as pas de droits. Les développeurs ne sont pas responsables de tout usage abusif.",
+    "Creelbox est un outil destiné à un usage personnel et privé uniquement. Tu es seul responsable du fait que tes téléchargements respectent les [Conditions d'Utilisation](https://www.youtube.com/t/terms) de YouTube et les lois sur le droit d'auteur de ta juridiction. N'utilise pas Creelbox pour télécharger, reproduire ou distribuer du contenu sur lequel tu n'as pas de droits. Les développeurs ne sont pas responsables de tout usage abusif.",
   footer_credit:
     'Licence GPLv3 · Fait avec soin par <a href="https://x.com/OrionusAI">@OrionusAI</a>',
 };

@@ -14,13 +14,13 @@ export interface HotkeyBalloonHost {
 	displayBalloon(body: string): boolean
 }
 
-// Production: the packaged Arroxy.app has its own bundle ID, so Electron's
+// Production: the packaged Creelbox.app has its own bundle ID, so Electron's
 // Notification is properly attributed, appears in System Settings, and the
 // click reveals the queue.
 function electronNotifier(win: BrowserWindow): HotkeyOsNotifier {
 	return {
 		show: body => {
-			const notification = new Notification({title: 'Arroxy', body, silent: false})
+			const notification = new Notification({title: 'Creelbox', body, silent: false})
 			notification.on('click', () => {
 				if (!win.isDestroyed()) {
 					win.show()
@@ -40,7 +40,7 @@ function electronNotifier(win: BrowserWindow): HotkeyOsNotifier {
 function terminalNotifier(fallback: HotkeyOsNotifier): HotkeyOsNotifier {
 	return {
 		show: body => {
-			const child = spawn('terminal-notifier', ['-title', 'Arroxy', '-message', body, '-group', 'arroxy-hotkey', '-execute', 'open -a Electron'], {stdio: 'ignore', detached: true})
+			const child = spawn('terminal-notifier', ['-title', 'Creelbox', '-message', body, '-group', 'creelbox-hotkey', '-execute', 'open -a Electron'], {stdio: 'ignore', detached: true})
 			child.on('error', err => {
 				log.warn('[hotkey] terminal-notifier unavailable — falling back to Electron Notification (install: brew install terminal-notifier)', err)
 				fallback.show(body)
@@ -51,7 +51,7 @@ function terminalNotifier(fallback: HotkeyOsNotifier): HotkeyOsNotifier {
 }
 
 // Windows portable: the portable target runs from a %TEMP% extract and installs
-// no Start Menu shortcut, so nothing ever registers `com.arroxy.app` as an
+// no Start Menu shortcut, so nothing ever registers `com.creelbox.app` as an
 // AppUserModelID. Windows matches a toast against a registered AUMID and drops
 // it in silence when there is none, which no amount of app-side setup can fix.
 // Tray balloons go through Shell_NotifyIcon and hang off the tray icon itself,
@@ -70,7 +70,7 @@ export function balloonNotifier(host: HotkeyBalloonHost, fallback: HotkeyOsNotif
 // E2E assertion point: under the fixture harness there is no OS to observe,
 // so notifications are appended as lines to a sink file the spec reads. Each
 // body lands on exactly one line (newlines flattened) so assertions stay
-// per-line. Gated to ARROXY_E2E by the factory below.
+// per-line. Gated to CREELBOX_E2E by the factory below.
 export function createSinkNotifier(sinkPath: string): HotkeyOsNotifier {
 	return {
 		show: body => {
@@ -81,7 +81,7 @@ export function createSinkNotifier(sinkPath: string): HotkeyOsNotifier {
 }
 
 export function createHotkeyOsNotifier(win: BrowserWindow, deps: {balloonHost: HotkeyBalloonHost; installChannel: InstallChannel}): HotkeyOsNotifier {
-	const sinkPath = process.env.ARROXY_E2E === '1' ? process.env.ARROXY_E2E_OS_NOTIFIER_SINK_PATH : undefined
+	const sinkPath = process.env.CREELBOX_E2E === '1' ? process.env.CREELBOX_E2E_OS_NOTIFIER_SINK_PATH : undefined
 	if (sinkPath) {
 		log.info('[hotkey] E2E build — OS notifications routed to sink file', {sinkPath})
 		return createSinkNotifier(sinkPath)

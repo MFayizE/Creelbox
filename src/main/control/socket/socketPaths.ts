@@ -10,12 +10,12 @@ import path from 'node:path'
 // Node accepts a path that fills sun_path with no NUL; other clients (Python,
 // Go, C) may need room for one, hence a margin under the smallest limit.
 export const SOCKET_PATH_MAX_BYTES = 100
-export const SOCKET_DIR_PREFIX = 'arroxy-'
+export const SOCKET_DIR_PREFIX = 'creelbox-'
 const SOCKET_FILE_NAME = 'control.sock'
-const PIPE_PREFIX = '\\\\.\\pipe\\arroxy-control-'
+const PIPE_PREFIX = '\\\\.\\pipe\\creelbox-control-'
 const FALLBACK_BASE = '/tmp'
 // fs.mkdtemp appends six characters from this set.
-const SOCKET_DIR_NAME = /^arroxy-[A-Za-z0-9]{6}$/
+const SOCKET_DIR_NAME = /^creelbox-[A-Za-z0-9]{6}$/
 const FLATPAK_ID = /^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)+$/
 
 export type ControlEndpointPlan = {readonly kind: 'pipe'} | {readonly kind: 'unix'; readonly baseDir: string} | {readonly kind: 'unavailable'; readonly reason: string}

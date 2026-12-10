@@ -10,7 +10,7 @@ const COOKIE_RUN = [
 	'[youtube] z1NNgSu8hTI: Downloading tv downgraded player API JSON',
 	'WARNING: [youtube] z1NNgSu8hTI: Some web_embedded client https formats have been skipped as they are missing a URL. YouTube may have enabled the SABR-only streaming experiment for your account. See  https://github.com/yt-dlp/yt-dlp/issues/12482  for more details',
 	'[info] z1NNgSu8hTI: Downloading 1 format(s): 18',
-	'[info] Writing video metadata as JSON to: C:\\tmp\\_arroxy.info.json'
+	'[info] Writing video metadata as JSON to: C:\\tmp\\_creelbox.info.json'
 ]
 
 describe('createDownloadSmokeObserver', () => {
@@ -24,7 +24,7 @@ describe('createDownloadSmokeObserver', () => {
 
 	it('does not treat a later line as proof the info-json is complete', () => {
 		const obs = createDownloadSmokeObserver()
-		obs.push('[info] Writing video metadata as JSON to: /tmp/_arroxy.info.json\n')
+		obs.push('[info] Writing video metadata as JSON to: /tmp/_creelbox.info.json\n')
 		obs.push('WARNING: [youtube] abc: a stderr line that raced the write\n')
 		expect(obs.snapshot()).toMatchObject({infoJsonWriteSeen: true, transferStarting: false})
 	})

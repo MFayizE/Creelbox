@@ -12,7 +12,7 @@ export type WritableDirectoryResult = {ok: true} | {ok: false; code: string | un
 export async function checkWritableDirectory(dir: string): Promise<WritableDirectoryResult> {
 	try {
 		await mkdir(dir, {recursive: true})
-		const probePath = join(dir, `.arroxy-write-test-${process.pid}-${randomUUID()}`)
+		const probePath = join(dir, `.creelbox-write-test-${process.pid}-${randomUUID()}`)
 		await writeFile(probePath, '')
 		await unlink(probePath)
 		return {ok: true}

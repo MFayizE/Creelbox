@@ -270,7 +270,7 @@ describe('WarmupSplash', () => {
 		render(<WarmupSplash initialized={false} warmupBlocking={[]} warmupDiagnostics={null} warmupProgress={null} warmupDownloads={downloadsFor(null)} showGreeting={false} />)
 
 		expect(screen.getByTestId('splash-overlay')).toHaveTextContent('Preparing downloads')
-		expect(screen.getByTestId('splash-overlay')).not.toHaveTextContent('Starting Arroxy')
+		expect(screen.getByTestId('splash-overlay')).not.toHaveTextContent('Starting Creelbox')
 	})
 
 	// One heading, one bar, one line: the byte counts and the stage line said
@@ -306,7 +306,7 @@ describe('WarmupSplash', () => {
 	it.each([
 		['the media tools', {ffmpeg: {binary: 'ffmpeg', phase: 'downloading', bytesDownloaded: 21 * 1024 * 1024, totalBytes: 42 * 1024 * 1024}}, 'Updating the media tools'],
 		['the download engine', {'yt-dlp': {binary: 'yt-dlp', phase: 'downloading', bytesDownloaded: 9 * 1024 * 1024, totalBytes: 18 * 1024 * 1024}}, 'Updating the download engine'],
-		['both tools', {'yt-dlp': {binary: 'yt-dlp', phase: 'downloading', bytesDownloaded: 9 * 1024 * 1024, totalBytes: 18 * 1024 * 1024}, ffmpeg: {binary: 'ffmpeg', phase: 'downloading', bytesDownloaded: 21 * 1024 * 1024, totalBytes: 42 * 1024 * 1024}}, "Updating Arroxy's tools"]
+		['both tools', {'yt-dlp': {binary: 'yt-dlp', phase: 'downloading', bytesDownloaded: 9 * 1024 * 1024, totalBytes: 18 * 1024 * 1024}, ffmpeg: {binary: 'ffmpeg', phase: 'downloading', bytesDownloaded: 21 * 1024 * 1024, totalBytes: 42 * 1024 * 1024}}, "Updating Creelbox's tools"]
 	] satisfies Array<[string, Partial<Record<DependencyId, WarmupProgressEvent>>, string]>)('tells a returning user it is updating %s', (_what, warmupProgress, heading) => {
 		render(<WarmupSplash initialized={false} warmupBlocking={[]} warmupDiagnostics={null} warmupProgress={warmupProgress} warmupDownloads={downloadsFor(warmupProgress)} showGreeting />)
 
@@ -334,7 +334,7 @@ describe('WarmupSplash', () => {
 		expect(slot).toHaveAttribute('data-setup', 'true')
 		expect(screen.getByTestId('splash-greeting')).toHaveAttribute('aria-hidden', 'true')
 		expect(screen.getByTestId('splash-setup-title')).not.toHaveAttribute('aria-hidden')
-		expect(screen.getByText('Arroxy')).toBeVisible()
+		expect(screen.getByText('Creelbox')).toBeVisible()
 	})
 
 	it('says the time left once the store has measured a stable rate', () => {

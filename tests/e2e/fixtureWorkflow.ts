@@ -44,8 +44,8 @@ export function recordArrayField(record: Record<string, unknown>, key: string): 
 }
 
 export function listFilesRecursive(dir: string): string[] {
-	// The output directory is live while this walks it: Arroxy creates and
-	// removes `.arroxy-temp/<id>` scratch directories during a download, so a
+	// The output directory is live while this walks it: Creelbox creates and
+	// removes `.creelbox-temp/<id>` scratch directories during a download, so a
 	// directory listed one moment can be gone the next. Reading a snapshot and
 	// then descending into it is inherently racy, and the failure surfaces as
 	// ENOENT from a deeper scandir rather than from this call.

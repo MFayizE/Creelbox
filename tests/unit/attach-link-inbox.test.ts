@@ -11,7 +11,7 @@ vi.mock('@main/ipc/utils.js', () => ({
 }))
 
 import {IPC_CHANNELS} from '@shared/ipc.js'
-import {buildArroxyLink} from '@main/linkScheme/arroxyLink.js'
+import {buildCreelboxLink} from '@main/linkScheme/creelboxLink.js'
 import {LinkInbox} from '@main/linkScheme/LinkInbox.js'
 import {attachLinkInbox} from '@main/linkScheme/attachLinkInbox.js'
 
@@ -28,7 +28,7 @@ function setup(): {inbox: LinkInbox; webContents: EventEmitter & {send: ReturnTy
 
 // A link received now is sent only if the renderer is listening.
 async function linkIsSent(inbox: LinkInbox, webContents: {send: ReturnType<typeof vi.fn>}): Promise<boolean> {
-	inbox.receive(buildArroxyLink(FIRST), 'open-url')
+	inbox.receive(buildCreelboxLink(FIRST), 'open-url')
 	await settle()
 	return webContents.send.mock.calls.some(call => call[0] === IPC_CHANNELS.eventsOpenedLink && call[1] === FIRST)
 }
@@ -36,7 +36,7 @@ async function linkIsSent(inbox: LinkInbox, webContents: {send: ReturnType<typeo
 describe('attachLinkInbox', () => {
 	it('waits for the renderer to say it listens, then sends the link to it', async () => {
 		const {inbox, webContents, rendererReady} = setup()
-		inbox.receive(buildArroxyLink(FIRST), 'open-url')
+		inbox.receive(buildCreelboxLink(FIRST), 'open-url')
 		await settle()
 		expect(webContents.send).not.toHaveBeenCalled()
 		await rendererReady()

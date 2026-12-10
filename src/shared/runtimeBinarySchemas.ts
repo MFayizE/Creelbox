@@ -19,7 +19,7 @@ export const runtimeBinaryManifestEntrySchema = z.object({
 })
 export type RuntimeBinaryManifestEntry = z.infer<typeof runtimeBinaryManifestEntrySchema>
 
-// The index Arroxy 0.6.2 and earlier read. Its entry schema is closed: one
+// The index Creelbox 0.6.2 and earlier read. Its entry schema is closed: one
 // entry of any other kind fails the whole index for those clients, so v1 only
 // ever carries yt-dlp executables.
 export const runtimeBinaryIndexV1Schema = z.object({schemaVersion: z.literal(1), generatedAt: z.iso.datetime({offset: true}), entries: z.array(runtimeBinaryManifestEntrySchema).min(1)})

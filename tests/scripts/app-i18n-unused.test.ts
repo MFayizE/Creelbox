@@ -6,7 +6,7 @@ import {describe, expect, it} from 'vite-plus/test'
 
 describe('app i18n unused-key checker', () => {
 	it('recognizes referenced keys with numeric and hyphenated path segments', async () => {
-		const root = await fs.mkdtemp(path.join(os.tmpdir(), 'arroxy-i18n-unused-'))
+		const root = await fs.mkdtemp(path.join(os.tmpdir(), 'creelbox-i18n-unused-'))
 
 		try {
 			await fs.mkdir(path.join(root, 'scripts'), {recursive: true})

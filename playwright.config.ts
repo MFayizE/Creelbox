@@ -10,7 +10,7 @@ const WORKERS = 4
 // artifacts; CI checks out fresh, so no report outlives its run there.
 export const E2E_REPORT_FILE = 'playwright-report/e2e-report.json'
 
-// ARROXY_E2E_RUN says which run this is; the E2E Fixtures workflow sets it.
+// CREELBOX_E2E_RUN says which run this is; the E2E Fixtures workflow sets it.
 //   ci       pull requests and pushes: a failed test is retried once, and one
 //            that passes on retry is listed as flaky in the job summary
 //            (scripts/e2e-flaky-summary.ts reads the JSON report)
@@ -25,7 +25,7 @@ export function e2eRunSettings(run: string | undefined): Pick<PlaywrightTestConf
 		case 'nightly':
 			return {retries: 0, reporter: [['list'], ['json', {outputFile: E2E_REPORT_FILE}]]}
 		default:
-			throw new Error(`ARROXY_E2E_RUN is ${JSON.stringify(run)}; use ci, nightly, or leave it unset for a local run`)
+			throw new Error(`CREELBOX_E2E_RUN is ${JSON.stringify(run)}; use ci, nightly, or leave it unset for a local run`)
 	}
 }
 
@@ -37,5 +37,5 @@ export default defineConfig({
 	globalSetup: './tests/e2e/globalSetup.ts',
 	fullyParallel: true,
 	workers: WORKERS,
-	...e2eRunSettings(process.env.ARROXY_E2E_RUN)
+	...e2eRunSettings(process.env.CREELBOX_E2E_RUN)
 })

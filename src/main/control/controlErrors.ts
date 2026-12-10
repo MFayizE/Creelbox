@@ -2,7 +2,7 @@
 // the public codes, with a fixed message: an internal message can carry
 // stderr, temp dirs, job options or paths, so none of it goes out.
 
-import {type ControlError, type ControlErrorCode, type ControlErrorDetails, controlError} from 'arroxy-control'
+import {type ControlError, type ControlErrorCode, type ControlErrorDetails, controlError} from 'creelbox-control'
 import {appErrorCodeSchema, type AppErrorCode} from '@shared/schemas.js'
 import type {AppError} from '@shared/types.js'
 
@@ -26,7 +26,7 @@ interface PublicError {
 	retryable?: boolean
 }
 
-const INTERNAL: PublicError = {code: 'internal', message: 'Arroxy could not do that.'}
+const INTERNAL: PublicError = {code: 'internal', message: 'Creelbox could not do that.'}
 
 // `validation` reaches here only as a status refusal: the service answers
 // not_found and invalid_request itself before it calls the queue or intake.
@@ -35,8 +35,8 @@ const APP_ERRORS: Record<AppErrorCode, PublicError> = {
 	// Another change to the same item is still under way (a pause settling).
 	conflict: {code: 'invalid_state', message: 'Another change to the item is still under way; try again in a moment.', retryable: true},
 	limit: {code: 'limit_exceeded', message: 'That is more than a client may add from one link.'},
-	token: {code: 'internal', message: 'Arroxy could not get a token the site asks for.'},
-	binary: {code: 'internal', message: "Arroxy's download tools are not ready."},
+	token: {code: 'internal', message: 'Creelbox could not get a token the site asks for.'},
+	binary: {code: 'internal', message: "Creelbox's download tools are not ready."},
 	download: {code: 'internal', message: 'The download could not be changed.'},
 	ipc: INTERNAL,
 	unknown: INTERNAL

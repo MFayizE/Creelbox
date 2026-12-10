@@ -42,7 +42,7 @@ async function expectSplitCard(page: Page, listLabel: string): Promise<void> {
 
 // The watcher's record, kept in the renderer between evaluate calls.
 declare global {
-	var __arroxyE2eNeedsChoiceRows: Set<string> | undefined
+	var __creelboxE2eNeedsChoiceRows: Set<string> | undefined
 }
 
 // Counts every row that ever shows the "how many?" question, however briefly.
@@ -53,9 +53,9 @@ async function watchForNeedsChoice(page: Page): Promise<() => Promise<number>> {
 			for (const row of document.querySelectorAll('[data-testid^="queue-manager-row-"][data-status="needs-choice"]')) seen.add(row.getAttribute('data-testid') ?? '')
 		}
 		new MutationObserver(scan).observe(document.body, {subtree: true, childList: true, attributes: true, attributeFilter: ['data-status']})
-		globalThis.__arroxyE2eNeedsChoiceRows = seen
+		globalThis.__creelboxE2eNeedsChoiceRows = seen
 	})
-	return () => page.evaluate(() => globalThis.__arroxyE2eNeedsChoiceRows?.size ?? -1)
+	return () => page.evaluate(() => globalThis.__creelboxE2eNeedsChoiceRows?.size ?? -1)
 }
 
 // Actions: paste a video-in-a-playlist link, This video.
@@ -66,7 +66,7 @@ test('This video downloads the video in one move and never loads its playlist', 
 	const videoId = FIXTURE_PLAYLIST_VIDEO_IDS[0]
 	if (!videoId) throw new Error('fixture playlist needs a first video')
 
-	await withFixtureProductApp({userDataPrefix: 'arroxy-fixture-intake-this-video-user-', outputPrefix: 'arroxy-fixture-intake-this-video-out-'}, async ({page, fixtureServer, urls, files}) => {
+	await withFixtureProductApp({userDataPrefix: 'creelbox-fixture-intake-this-video-user-', outputPrefix: 'creelbox-fixture-intake-this-video-out-'}, async ({page, fixtureServer, urls, files}) => {
 		await paste(page, urls.videoInPlaylist(videoId))
 		await expectSplitCard(page, 'Download playlist…')
 
@@ -92,7 +92,7 @@ test('Just this video in the list dialog downloads the video and never loads its
 	const videoId = FIXTURE_PLAYLIST_VIDEO_IDS[0]
 	if (!videoId) throw new Error('fixture playlist needs a first video')
 
-	await withFixtureProductApp({userDataPrefix: 'arroxy-fixture-intake-dialog-video-user-', outputPrefix: 'arroxy-fixture-intake-dialog-video-out-'}, async ({page, fixtureServer, urls, files}) => {
+	await withFixtureProductApp({userDataPrefix: 'creelbox-fixture-intake-dialog-video-user-', outputPrefix: 'creelbox-fixture-intake-dialog-video-out-'}, async ({page, fixtureServer, urls, files}) => {
 		await paste(page, urls.videoInPlaylist(videoId))
 		await page.getByTestId('profiles-quick-download').click()
 		await expect(page.getByTestId('mixed-prompt-title')).toHaveText('Download from this playlist', {timeout: 10_000})
@@ -117,7 +117,7 @@ test("Interactive's Just this video sets up the video alone, and Retry neither a
 	const videoId = FIXTURE_PLAYLIST_VIDEO_IDS[0]
 	if (!videoId) throw new Error('fixture playlist needs a first video')
 
-	await withFixtureProductApp({behavior: {metadataFailureIds: [videoId]}, userDataPrefix: 'arroxy-fixture-intake-pick-video-user-', outputPrefix: 'arroxy-fixture-intake-pick-video-out-'}, async ({page, fixtureServer, urls}) => {
+	await withFixtureProductApp({behavior: {metadataFailureIds: [videoId]}, userDataPrefix: 'creelbox-fixture-intake-pick-video-user-', outputPrefix: 'creelbox-fixture-intake-pick-video-out-'}, async ({page, fixtureServer, urls}) => {
 		await paste(page, urls.videoInPlaylist(videoId))
 		await page.getByTestId('profiles-interactive-download').click()
 		await expect(page.getByTestId('mixed-prompt-title')).toHaveText('Pick from this playlist', {timeout: 10_000})
@@ -135,14 +135,14 @@ test("Interactive's Just this video sets up the video alone, and Retry neither a
 
 // Actions: paste a Shorts link opened from a playlist (`/shorts/<id>?list=…`), This video.
 // yt-dlp sends that address to its playlist extractor, which drops the video, so
-// Arroxy reads it as its watch address first.
+// Creelbox reads it as its watch address first.
 // Oracles: one video on disk; the playlist was never loaded.
 test('This video on a Shorts link inside a playlist downloads the video, not the playlist', async () => {
 	test.setTimeout(150_000)
 	const videoId = FIXTURE_PLAYLIST_VIDEO_IDS[0]
 	if (!videoId) throw new Error('fixture playlist needs a first video')
 
-	await withFixtureProductApp({userDataPrefix: 'arroxy-fixture-intake-shorts-user-', outputPrefix: 'arroxy-fixture-intake-shorts-out-'}, async ({page, fixtureServer, files}) => {
+	await withFixtureProductApp({userDataPrefix: 'creelbox-fixture-intake-shorts-user-', outputPrefix: 'creelbox-fixture-intake-shorts-out-'}, async ({page, fixtureServer, files}) => {
 		await paste(page, `https://www.youtube.com/shorts/${videoId}?list=${FIXTURE_PLAYLIST_ID}`)
 		await expectSplitCard(page, 'Download playlist…')
 
@@ -170,8 +170,8 @@ test('Download the first N from the list button queues N with no further questio
 
 	await withFixtureProductApp(
 		{
-			userDataPrefix: 'arroxy-fixture-intake-first-n-user-',
-			outputPrefix: 'arroxy-fixture-intake-first-n-out-',
+			userDataPrefix: 'creelbox-fixture-intake-first-n-user-',
+			outputPrefix: 'creelbox-fixture-intake-first-n-out-',
 			settings: settings => {
 				settings.common.playlistProbeLimit = limit
 			}
@@ -209,7 +209,7 @@ test('a video in a Mix offers the Mix, and Enter downloads it in the background'
 	if (!videoId) throw new Error('fixture Mix needs a first video')
 	const count = FIXTURE_MIX_VIDEO_IDS.length
 
-	await withFixtureProductApp({userDataPrefix: 'arroxy-fixture-intake-mix-user-', outputPrefix: 'arroxy-fixture-intake-mix-out-'}, async ({page, fixtureServer, files}) => {
+	await withFixtureProductApp({userDataPrefix: 'creelbox-fixture-intake-mix-user-', outputPrefix: 'creelbox-fixture-intake-mix-out-'}, async ({page, fixtureServer, files}) => {
 		await paste(page, `${fixtureUrl(videoId)}&list=${FIXTURE_MIX_ID}&start_radio=1`)
 		await expectSplitCard(page, 'Download Mix…')
 
@@ -238,7 +238,7 @@ test('the card names each list by its id: RDCLAK a playlist, start_radio on a PL
 	const videoId = FIXTURE_VIDEO_IDS[1]
 	if (!videoId) throw new Error('fixture catalog needs a second video')
 
-	await withFixtureProductApp({userDataPrefix: 'arroxy-fixture-intake-kinds-user-', outputPrefix: 'arroxy-fixture-intake-kinds-out-'}, async ({page, fixtureServer}) => {
+	await withFixtureProductApp({userDataPrefix: 'creelbox-fixture-intake-kinds-user-', outputPrefix: 'creelbox-fixture-intake-kinds-out-'}, async ({page, fixtureServer}) => {
 		await paste(page, `${fixtureUrl(videoId)}&list=${FIXTURE_MUSIC_PLAYLIST_ID}`)
 		await expectSplitCard(page, 'Download playlist…')
 		await page.getByTestId('profiles-quick-download').click()
@@ -269,7 +269,7 @@ test('a plain video link keeps one Quick Download that downloads at once', async
 	const videoId = FIXTURE_VIDEO_IDS[2]
 	if (!videoId) throw new Error('fixture catalog needs a third video')
 
-	await withFixtureProductApp({userDataPrefix: 'arroxy-fixture-intake-plain-user-', outputPrefix: 'arroxy-fixture-intake-plain-out-'}, async ({page, files}) => {
+	await withFixtureProductApp({userDataPrefix: 'creelbox-fixture-intake-plain-user-', outputPrefix: 'creelbox-fixture-intake-plain-out-'}, async ({page, files}) => {
 		await paste(page, fixtureUrl(videoId))
 		await page.getByTestId('profiles-quick-download').click()
 		await expect(page.getByTestId('mixed-prompt-title')).toHaveCount(0)
@@ -289,7 +289,7 @@ test('Bulk URLs keeps a video in a Mix one video', async () => {
 	const [plain, inMix] = [FIXTURE_VIDEO_IDS[5], FIXTURE_MIX_VIDEO_IDS[1]]
 	if (!plain || !inMix) throw new Error('fixture catalog needs a sixth video and a Mix of two')
 
-	await withFixtureProductApp({userDataPrefix: 'arroxy-fixture-intake-bulk-user-', outputPrefix: 'arroxy-fixture-intake-bulk-out-'}, async ({page, fixtureServer, files}) => {
+	await withFixtureProductApp({userDataPrefix: 'creelbox-fixture-intake-bulk-user-', outputPrefix: 'creelbox-fixture-intake-bulk-out-'}, async ({page, fixtureServer, files}) => {
 		await page.getByTestId('profiles-bulk-urls').click()
 		await expect(page.getByTestId('bulk-url-dialog')).toBeVisible()
 		await page.getByTestId('bulk-url-textarea').fill(`${fixtureUrl(plain)}\n${fixtureUrl(inMix)}&list=${FIXTURE_MIX_ID}&start_radio=1`)
@@ -317,7 +317,7 @@ test('Bulk URLs asks on its row about a video in a playlist, and This video down
 	const inList = FIXTURE_PLAYLIST_VIDEO_IDS[0]
 	if (!plain || !inList) throw new Error('fixture catalog needs a video outside the playlist and one inside it')
 
-	await withFixtureProductApp({userDataPrefix: 'arroxy-fixture-intake-bulk-ask-user-', outputPrefix: 'arroxy-fixture-intake-bulk-ask-out-'}, async ({page, urls, fixtureServer, files}) => {
+	await withFixtureProductApp({userDataPrefix: 'creelbox-fixture-intake-bulk-ask-user-', outputPrefix: 'creelbox-fixture-intake-bulk-ask-out-'}, async ({page, urls, fixtureServer, files}) => {
 		const mixed = urls.videoInPlaylist(inList)
 		await page.getByTestId('profiles-bulk-urls').click()
 		await page.getByTestId('bulk-url-textarea').fill(`${urls.video(plain)}\n${mixed}`)
@@ -359,8 +359,8 @@ test('Bulk URLs: The playlist loads the list in the background, and past the lim
 			settings: settings => {
 				settings.common.playlistProbeLimit = 2
 			},
-			userDataPrefix: 'arroxy-fixture-intake-bulk-list-user-',
-			outputPrefix: 'arroxy-fixture-intake-bulk-list-out-'
+			userDataPrefix: 'creelbox-fixture-intake-bulk-list-user-',
+			outputPrefix: 'creelbox-fixture-intake-bulk-list-out-'
 		},
 		async ({page, urls, fixtureServer}) => {
 			const mixed = urls.videoInPlaylist(inList)

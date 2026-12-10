@@ -1,7 +1,7 @@
 // @vitest-environment node
 
 import {describe, expect, it} from 'vite-plus/test'
-import {CONTROL_ERROR_TABLE, controlErrorSchema} from 'arroxy-control'
+import {CONTROL_ERROR_TABLE, controlErrorSchema} from 'creelbox-control'
 import {controlErrorForApp} from '@main/control/controlErrors.js'
 import {appErrorCodeSchema, type AppErrorCode} from '@shared/schemas.js'
 import type {AppError} from '@shared/types.js'
@@ -10,7 +10,7 @@ import type {AppError} from '@shared/types.js'
 // public ones. An internal message can carry stderr, temp dirs or paths, so
 // none of it reaches a client.
 
-const LEAKY = 'yt-dlp exited 1: ERROR: /Users/me/Library/Caches/arroxy/tmp-abc/part.webm --cookies /Users/me/cookies.txt'
+const LEAKY = 'yt-dlp exited 1: ERROR: /Users/me/Library/Caches/creelbox/tmp-abc/part.webm --cookies /Users/me/cookies.txt'
 
 function appError(code: string): AppError {
 	// An unknown code can only arrive from outside the type system (a future

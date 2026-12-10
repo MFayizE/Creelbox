@@ -294,7 +294,7 @@ describe('ExploreAdBlocker cosmetic IPC', () => {
 
 	// The library calls executeJavaScript without awaiting it: a scriptlet that
 	// throws in the page would reject with nobody listening (main.log: "Script
-	// failed to execute", several per page load). Contained in Arroxy's wiring,
+	// failed to execute", several per page load). Contained in Creelbox's wiring,
 	// logged once per page, and the scriptlet and styles still reach the page.
 	it('contains a scriptlet that fails in the page: no unhandled rejection, one debug line per page', async () => {
 		const engine = ElectronBlocker.parse('youtube.com##.ad-banner')

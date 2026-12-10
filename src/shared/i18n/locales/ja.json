@@ -3,7 +3,7 @@
 		"button": "情報",
 		"githubLink": "GitHub",
 		"licenseLine": "GPLv3 · 作者 Antonio Orionus",
-		"openTitle": "Arroxy について",
+		"openTitle": "Creelbox について",
 		"tagline": "YouTube と 2000 以上の他サイトに対応する、高速で使いやすいダウンローダー。",
 		"thirdPartyNotices": "サードパーティ通知を表示",
 		"websiteLink": "公式サイト"
@@ -17,7 +17,7 @@
 	},
 	"app": {
 		"feedback": "フィードバック",
-		"feedbackNudge": "Arroxyを楽しんでくれてる?ぜひ感想を聞かせて! 💬",
+		"feedbackNudge": "Creelboxを楽しんでくれてる?ぜひ感想を聞かせて! 💬",
 		"logs": "ログ",
 		"saveDiagnostics": "診断ファイルを保存",
 		"saveDiagnosticsDescription": "ログとアプリの情報を「ダウンロード」フォルダー内の1つのファイルにまとめます。GitHub の Issue にそのまま添付できます。ユーザーフォルダー名は削除されますが、動画のリンクとタイトルは残ります。",
@@ -37,21 +37,21 @@
 	},
 	"dialogs": {
 		"closeToTray": {
-			"detail": "Arroxyは実行を続け、アクティブなダウンロードを完了します。詳細設定で変更できます。",
+			"detail": "Creelboxは実行を続け、アクティブなダウンロードを完了します。詳細設定で変更できます。",
 			"hide": "トレイに格納",
-			"message": "閉じるときにArroxyをシステムトレイに格納しますか？",
+			"message": "閉じるときにCreelboxをシステムトレイに格納しますか？",
 			"quit": "終了",
 			"remember": "次回から表示しない"
 		},
 		"quitWithActiveDownloads": {
-			"continueDetail": "キューは保持され、次回 Arroxy を開いたときに、ダウンロードは中断した位置から再開されます。",
+			"continueDetail": "キューは保持され、次回 Creelbox を開いたときに、ダウンロードは中断した位置から再開されます。",
 			"keep": "ダウンロードを続ける",
 			"message_other": "ダウンロード{{count}}件を実行中",
 			"quit": "終了"
 		},
 		"rendererCrashed": {
 			"detail": "レンダラープロセスがクラッシュしました ({{reason}})。再読み込みしてもう一度お試しください。",
-			"message": "Arroxyで問題が発生しました",
+			"message": "Creelboxで問題が発生しました",
 			"quit": "終了",
 			"reload": "再読み込み"
 		}
@@ -59,35 +59,35 @@
 	"donate": {
 		"copied": "コピーしました！",
 		"copyAddress": "アドレスをコピー",
-		"description": "Arroxy は無料のオープンソースで、広告も有料プランもありません。寄付は任意で、ロードマップへの影響力は得られません。",
+		"description": "Creelbox は無料のオープンソースで、広告も有料プランもありません。寄付は任意で、ロードマップへの影響力は得られません。",
 		"footerLabel": "寄付",
-		"footerTooltip": "Arroxy を支援",
+		"footerTooltip": "Creelbox を支援",
 		"qrAlt": "{{coin}} 寄付アドレスの QR コード",
-		"title": "Arroxy を支援",
+		"title": "Creelbox を支援",
 		"warning": "暗号資産の送金は取り消せません。表示されたネットワークでのみ送金し、アドレス全体を照合してください。"
 	},
 	"errors": {
 		"noSubtitlesIn": "この動画には、{{languages}}の字幕がありません。",
 		"ytdlp": {
 			"ageRestricted": "この動画は年齢制限があり、ログインアカウントなしではダウンロードできません。",
-			"botBlock": "サイトのボット対策により、このダウンロードが停止されました。しばらく待ってからもう一度お試しいただくか、一度にダウンロードする動画の数を減らしてください。それでも失敗する場合は、サイト側の一時的な変更の可能性があります。Arroxy は起動時にダウンロードエンジンを更新するため、修正がリリースされれば自動的に適用されます。",
-			"chunkTransferFailure": "サーバーがストリームの途中で接続を何度も切断し、Arroxyは再試行を繰り返した末に断念しました。最も大きなビデオフォーマット（4K HDR / 高ビットレート VP9）で起こりやすい問題です。再試行するか、ネットワークまたは VPN を切り替えるか、解像度の低いフォーマットを選択してください。",
-			"drmProtected": "この動画はDRM保護されています。ArroxyはDRMを解除できないため、ファイルをダウンロードできません。",
+			"botBlock": "サイトのボット対策により、このダウンロードが停止されました。しばらく待ってからもう一度お試しいただくか、一度にダウンロードする動画の数を減らしてください。それでも失敗する場合は、サイト側の一時的な変更の可能性があります。Creelbox は起動時にダウンロードエンジンを更新するため、修正がリリースされれば自動的に適用されます。",
+			"chunkTransferFailure": "サーバーがストリームの途中で接続を何度も切断し、Creelboxは再試行を繰り返した末に断念しました。最も大きなビデオフォーマット（4K HDR / 高ビットレート VP9）で起こりやすい問題です。再試行するか、ネットワークまたは VPN を切り替えるか、解像度の低いフォーマットを選択してください。",
+			"drmProtected": "この動画はDRM保護されています。CreelboxはDRMを解除できないため、ファイルをダウンロードできません。",
 			"formatUnavailable": "この動画では、選択したフォーマットが利用できなくなりました。リンクをもう一度貼り付けて、現在利用できるフォーマットから選択してください。",
 			"geoBlocked": "この動画はあなたの地域では視聴できません。",
 			"ipBlock": "サイトがこの接続からのリクエストをブロックしています。しばらくしてからもう一度お試しください。",
 			"loginRequired": "この動画にはサインイン済みのアカウントが必要です。",
-			"missingDependency": "ArroxyがFFmpegまたはFFprobeを見つけられませんでした。セットアップをもう一度実行するか、FFmpegの場所を指定してから、ダウンロードをやり直してください。",
+			"missingDependency": "CreelboxがFFmpegまたはFFprobeを見つけられませんでした。セットアップをもう一度実行するか、FFmpegの場所を指定してから、ダウンロードをやり直してください。",
 			"network": "ネットワークエラーです。接続を確認して再試行してください。",
 			"noSubtitles": "この動画には、リクエストされた言語の字幕がありません。",
 			"outOfDiskSpace": "ディスク容量が不足しています。空き容量を増やして再試行してください。",
-			"outputNotWritable": "Arroxy がダウンロードフォルダーに書き込めません。フォルダーが読み取り専用か、ロックされたドライブ上にあるか、システムのプライバシー設定でブロックされている可能性があります。別のフォルダーを選ぶかアクセスを許可してから、再試行してください。",
-			"parse": "サイトからの応答を解析できませんでした。サイト側で動画の配信方法が変わった可能性があります。Arroxy は起動時にダウンロードエンジンを自動更新します — 修正が配信されるまで数分待ってから再試行してください。",
+			"outputNotWritable": "Creelbox がダウンロードフォルダーに書き込めません。フォルダーが読み取り専用か、ロックされたドライブ上にあるか、システムのプライバシー設定でブロックされている可能性があります。別のフォルダーを選ぶかアクセスを許可してから、再試行してください。",
+			"parse": "サイトからの応答を解析できませんでした。サイト側で動画の配信方法が変わった可能性があります。Creelbox は起動時にダウンロードエンジンを自動更新します — 修正が配信されるまで数分待ってから再試行してください。",
 			"postprocessFailure": "ダウンロードは完了しましたが、後処理（マージ / mux / 変換）に失敗しました。多くの場合、これは一時的な ffmpeg の問題です。再試行し、それでも続く場合は別のフォーマットの組み合わせを試してください。",
 			"rateLimit": "サイトがこの接続からのリクエストを制限しています。",
 			"unavailable": "この動画は利用できません — 非公開、削除済み、または地域制限の可能性があります。",
 			"unknown": "ダウンロードに失敗しました。下の生の出力を確認してください。",
-			"unsupportedUrl": "Arroxyはこの URL に対応していません。別のサイトのリンクを試してください。"
+			"unsupportedUrl": "Creelboxはこの URL に対応していません。別のサイトのリンクを試してください。"
 		}
 	},
 	"explore": {
@@ -131,9 +131,9 @@
 		"notice": {
 			"body": "YouTubeなどのサイトで動画を見つけて、リンクをコピーせずにここからダウンロードできます。アカウントが必要な動画をダウンロードするには、ここでサイトにログインしてください。",
 			"continue": "続行",
-			"riskBody": "YouTubeなどのサイトは、Arroxyのようなダウンロードツールで使われたアカウントにフラグを立てたり、場合によってはBANしたりすることがあります。メインのアカウントではなく、失ってもよいアカウントを使ってください。",
+			"riskBody": "YouTubeなどのサイトは、Creelboxのようなダウンロードツールで使われたアカウントにフラグを立てたり、場合によってはBANしたりすることがあります。メインのアカウントではなく、失ってもよいアカウントを使ってください。",
 			"riskTitle": "サブアカウントでログインしてください",
-			"title": "Arroxy内でWebを閲覧"
+			"title": "Creelbox内でWebを閲覧"
 		},
 		"nudge": {
 			"browser": "ダウンロードには「探索」のログインではなく、ブラウザのCookieが使われます。",
@@ -143,7 +143,7 @@
 			"useExplore": "「探索」のログインを使う"
 		},
 		"settings": {
-			"description": "Arroxy内でYouTubeなどのサイトを閲覧し、アカウントが必要な動画のためにログインできます。",
+			"description": "Creelbox内でYouTubeなどのサイトを閲覧し、アカウントが必要な動画のためにログインできます。",
 			"idleUnload": "離れている間にメモリを解放",
 			"idleUnloadDescription": "別のタブで 5 分経つと、YouTube のホームまたは検索ページを閉じます。戻ると再読み込みされ、数秒かかります。",
 			"searchEngine": "検索エンジン",
@@ -225,7 +225,7 @@
 			"too-long": "テンプレートが長すぎます。",
 			"unknown-token": "不明なトークン {{token}} です。"
 		},
-		"idEndingWarning": "名前の末尾を [{id}] にすると、Arroxy がダウンロード済みのプレイリスト項目を検出し、.m3u プレイリストを作成できます。",
+		"idEndingWarning": "名前の末尾を [{id}] にすると、Creelbox がダウンロード済みのプレイリスト項目を検出し、.m3u プレイリストを作成できます。",
 		"label": "ファイル名テンプレート",
 		"m3uDisabledIdEnding": "ファイル名テンプレートが [{id}] で終わっていないか、ダウンロードをフォルダーに振り分けているため使えません。",
 		"previewPlaylist": "プレイリスト内",
@@ -256,12 +256,12 @@
 		"folderSelectFailed": "フォルダー選択を開けませんでした。",
 		"hotkey": {
 			"alreadyQueued": "すでにキューにあります — 追加されていません",
-			"cookiesSetup": "Arroxy で Cookie の設定を完了してから、もう一度お試しください",
+			"cookiesSetup": "Creelbox で Cookie の設定を完了してから、もう一度お試しください",
 			"invalidClipboard": "クリップボードにリンクがありません — 先にコピーしてください",
-			"multipleUrls": "複数のリンクがコピーされました — Arroxyの「一括 URL」を使ってください",
-			"needsReview": "このリンクは選択が必要です — Arroxy の「ダウンロード」を確認してください",
+			"multipleUrls": "複数のリンクがコピーされました — Creelboxの「一括 URL」を使ってください",
+			"needsReview": "このリンクは選択が必要です — Creelbox の「ダウンロード」を確認してください",
 			"queued": "クリップボードからダウンロードを追加しました",
-			"submissionFailed": "そのリンクを追加できませんでした — Arroxyでもう一度お試しください"
+			"submissionFailed": "そのリンクを追加できませんでした — Creelboxでもう一度お試しください"
 		},
 		"playlistFolderRejected": "このフォルダーはこのプレイリストには使用できません。",
 		"queue": {
@@ -418,7 +418,7 @@
 			"statusRunning": "ダウンロード中",
 			"subtitleLanguagesMissing": "{{languages}}の字幕がありません",
 			"waitingForSite": "{{site}} のため {{time}} まで待機",
-			"waitingHint": "{{site}} がこの接続のリクエストを制限しています。制限が解除されるよう、Arroxy は {{time}} 以降にこのリンクの詳細を取得します。"
+			"waitingHint": "{{site}} がこの接続のリクエストを制限しています。制限が解除されるよう、Creelbox は {{time}} 以降にこのリンクの詳細を取得します。"
 		},
 		"listOffer": {
 			"dismiss": "閉じる",
@@ -477,7 +477,7 @@
 		"continue": "続行",
 		"description": "新しいアップデートを実行中です。主な変更点はこちらです。",
 		"fullNotes": "完全なリリースノート ↗",
-		"title": "Arroxy {{version}} の新機能"
+		"title": "Creelbox {{version}} の新機能"
 	},
 	"repair": {
 		"actions": {
@@ -496,12 +496,12 @@
 				"title": "ツールが正しく動作していません"
 			},
 			"blockedOrQuarantined": {
-				"body": "ウイルス対策ソフトまたは SmartScreen で Arroxy を許可してから、もう一度お試しください。",
+				"body": "ウイルス対策ソフトまたは SmartScreen で Creelbox を許可してから、もう一度お試しください。",
 				"title": "ウイルス対策ソフトがツールをブロックしました"
 			},
 			"downloadFailed": {
 				"body": "インターネット接続を確認して、もう一度お試しください。",
-				"title": "Arroxy に必要なものをダウンロードできませんでした"
+				"title": "Creelbox に必要なものをダウンロードできませんでした"
 			},
 			"extractFailed": {
 				"body": "もう一度試して、ダウンロードし直してください。",
@@ -517,7 +517,7 @@
 			},
 			"permissionDenied": {
 				"body": "もう一度お試しください。それでも失敗する場合は、下で信頼できるコピーを選んでください。",
-				"title": "システムが Arroxy によるツールの実行を許可していません"
+				"title": "システムが Creelbox によるツールの実行を許可していません"
 			},
 			"spawnFailed": {
 				"body": "もう一度お試しください。それでも失敗する場合は、下で動作するコピーを選んでください。",
@@ -546,12 +546,12 @@
 			"winget": "WinGet でインストール中…数分かかることがあります。"
 		},
 		"manual": {
-			"intro": "すでにお持ちのコピーを Arroxy に指定するか、別の方法でインストールしてください。",
+			"intro": "すでにお持ちのコピーを Creelbox に指定するか、別の方法でインストールしてください。",
 			"linuxHint": "パッケージマネージャーで yt-dlp と ffmpeg をインストールしてから、「もう一度試す」をクリックすることもできます。",
 			"toggle": "手動でセットアップする"
 		},
 		"stopped": {
-			"body": "もう一度試すか、下ですでにお持ちのツールを Arroxy に指定してください。",
+			"body": "もう一度試すか、下ですでにお持ちのツールを Creelbox に指定してください。",
 			"title": "セットアップが停止しました"
 		},
 		"title": "セットアップにサポートが必要です"
@@ -660,12 +660,12 @@
 	"share": {
 		"copied": "コピーしました！",
 		"copyLink": "リンクをコピー",
-		"defaultMessage": "Arroxy — Windows・macOS・Linux 向けの無料オープンソース動画ダウンローダー。YouTube、Vimeo、Twitch、2000 以上のサイトに対応。\n4K · HDR · MP3 · Shorts · Subtitles · SponsorBlock",
-		"description": "Arroxyは無料でオープンソースです。シェアすることでより多くの人に届けることができます。",
+		"defaultMessage": "Creelbox — Windows・macOS・Linux 向けの無料オープンソース動画ダウンローダー。YouTube、Vimeo、Twitch、2000 以上のサイトに対応。\n4K · HDR · MP3 · Shorts · Subtitles · SponsorBlock",
+		"description": "Creelboxは無料でオープンソースです。シェアすることでより多くの人に届けることができます。",
 		"footerLabel": "共有",
-		"footerTooltip": "Arroxy を共有",
-		"shareAction": "Arroxy を共有",
-		"title": "Arroxyをシェア"
+		"footerTooltip": "Creelbox を共有",
+		"shareAction": "Creelbox を共有",
+		"title": "Creelboxをシェア"
 	},
 	"splash": {
 		"cancel": "うまくいきませんか？手動で設定する",
@@ -682,7 +682,7 @@
 				"unpackingEngine": "ダウンロードエンジンを展開中"
 			},
 			"title": {
-				"both": "Arroxy のツールを更新中",
+				"both": "Creelbox のツールを更新中",
 				"engine": "ダウンロードエンジンを更新中",
 				"firstRun": "初回セットアップ",
 				"media": "メディアツールを更新中"
@@ -711,7 +711,7 @@
 		"mintingToken": "YouTube のダウンロードを準備中…",
 		"movingFiles": "ファイルを移動中…",
 		"noSubtitles": "{{languages}}の字幕がありません",
-		"outputNotWritable": "{{dir}} に保存できません — Arroxy にはそこへの書き込みが許可されていません",
+		"outputNotWritable": "{{dir}} に保存できません — Creelbox にはそこへの書き込みが許可されていません",
 		"preparingBinaries": "バイナリを準備中…",
 		"qualityLimited": "{{height}}pで保存しました — YouTubeがこのダウンロードで高画質を提供しませんでした。時間をおいて再試行すると改善する場合があります。",
 		"qualityLimitedSubtitlesFailed": "{{height}}pで保存しました — YouTubeがこのダウンロードで高画質を提供せず、一部の字幕もダウンロードできませんでした。時間をおいて再試行すると改善する場合があります。",
@@ -743,12 +743,12 @@
 	"tray": {
 		"menu": {
 			"downloadFromClipboard": "クリップボードからダウンロード",
-			"open": "Arroxyを開く",
-			"quit": "Arroxyを終了",
+			"open": "Creelboxを開く",
+			"quit": "Creelboxを終了",
 			"statusActive_other": "{{count}}件ダウンロード中 · {{percent}}%",
 			"statusIdle": "アイドル"
 		},
-		"tooltip": "Arroxy"
+		"tooltip": "Creelbox"
 	},
 	"update": {
 		"copied": "コマンドをクリップボードにコピーしました",
@@ -760,11 +760,11 @@
 		"install": "インストールして再起動",
 		"installFailed": "更新に失敗しました",
 		"message": {
-			"generic": "Arroxy {{version}} が利用可能です — 現在は {{currentVersion}} です。",
-			"homebrew": "Arroxy {{version}} が利用可能です — Homebrew で更新してください。",
-			"macosDirect": "Arroxy {{version}} が利用可能です — 新しい DMG をダウンロードしてください。",
-			"macosDirectHomebrew": "Arroxy {{version}} が利用可能です — DMG をダウンロードするか、Homebrew に切り替えてください。",
-			"portable": "Arroxy {{version}} が利用可能です — 新しいビルドをダウンロードしてください。"
+			"generic": "Creelbox {{version}} が利用可能です — 現在は {{currentVersion}} です。",
+			"homebrew": "Creelbox {{version}} が利用可能です — Homebrew で更新してください。",
+			"macosDirect": "Creelbox {{version}} が利用可能です — 新しい DMG をダウンロードしてください。",
+			"macosDirectHomebrew": "Creelbox {{version}} が利用可能です — DMG をダウンロードするか、Homebrew に切り替えてください。",
+			"portable": "Creelbox {{version}} が利用可能です — 新しいビルドをダウンロードしてください。"
 		},
 		"retry": "再試行",
 		"runAndRestart": "実行して再起動",
@@ -785,7 +785,7 @@
 	"wizard": {
 		"bulk": {
 			"acceptedCount": "準備完了",
-			"description": "動画、プレイリスト、チャンネル、検索、または音声の URL を貼り付けてください。Arroxy はキューに追加する前に重複を整理します。",
+			"description": "動画、プレイリスト、チャンネル、検索、または音声の URL を貼り付けてください。Creelbox はキューに追加する前に重複を整理します。",
 			"emptyPreview": "一括内容を確認するには、URL を 1 件以上貼り付けてください。",
 			"ignoredCount": "無視",
 			"needsAtLeastOne": "続行するには、対応している URL を少なくとも 1 件追加してください。",
@@ -884,14 +884,14 @@
 					"heading": "ChromeのCookieがWindowsの暗号化によりブロックされています"
 				},
 				"explanationBrowser": "Cookieはブラウザから直接読み込まれます。ブラウザが起動中の場合、Cookieデータベースがロックされている可能性があります (Chromiumファミリー)。ブラウザがYouTubeにサインインしている必要もあります。ブラウザを閉じる、別のブラウザに切り替える、ファイルモードに変更する、またはCookieをオフにしてみてください。",
-				"explanationFile": "Cookieファイルが空・期限切れ・または形式が正しくない可能性があります (Arroxy には Netscape cookies.txt 形式のファイルが必要です)。Cookieを再エクスポートするか、別のファイルを選ぶか、ブラウザモードに切り替えるか、Cookieをオフにしてみてください。",
+				"explanationFile": "Cookieファイルが空・期限切れ・または形式が正しくない可能性があります (Creelbox には Netscape cookies.txt 形式のファイルが必要です)。Cookieを再エクスポートするか、別のファイルを選ぶか、ブラウザモードに切り替えるか、Cookieをオフにしてみてください。",
 				"exploreOffer": {
-					"body": "「探索」でサインインすると、Arroxy が再試行します。",
+					"body": "「探索」でサインインすると、Creelbox が再試行します。",
 					"cta": "「探索」でサインイン",
 					"heading": "この動画には YouTube アカウントが必要かもしれません"
 				},
 				"exploreRefused": {
-					"body": "Arroxyは「探索」のログインを使ってすでに試したため、もう一度ログインしても解決しません。サイト側に問題があるか、このアカウントでは開けない可能性があります。しばらくしてから再試行してください。",
+					"body": "Creelboxは「探索」のログインを使ってすでに試したため、もう一度ログインしても解決しません。サイト側に問題があるか、このアカウントでは開けない可能性があります。しばらくしてから再試行してください。",
 					"heading": "「探索」でログインしていても、サイトに拒否されました"
 				},
 				"exploreReuse": {
@@ -900,22 +900,22 @@
 					"heading": "この動画には YouTube アカウントが必要かもしれません"
 				},
 				"exploreSignIn": {
-					"body": "この動画にYouTubeアカウントが必要な場合は、「探索」でログインしてから再試行してください。Arroxyは、ダウンロードに必要なときだけそのログインを使用します。",
+					"body": "この動画にYouTubeアカウントが必要な場合は、「探索」でログインしてから再試行してください。Creelboxは、ダウンロードに必要なときだけそのログインを使用します。",
 					"cta": "「探索」でログイン",
 					"heading": "この動画にはYouTubeアカウントが必要かもしれません"
 				},
 				"exploreSignedIn": {
-					"body": "この動画にアカウントが必要な場合、Arroxyは「探索」のログインを自動的に使用します。別の理由で利用できない可能性があります。",
+					"body": "この動画にアカウントが必要な場合、Creelboxは「探索」のログインを自動的に使用します。別の理由で利用できない可能性があります。",
 					"heading": "「探索」にログイン済み"
 				},
 				"exploreSite": {
 					"heading": "このリンクには {{host}} のアカウントが必要かもしれません",
 					"offerBody": "「探索」で {{host}} にサインインしてから再試行してください。",
-					"signInBody": "「探索」で {{host}} にログインしてから再試行してください。Arroxyは、ダウンロードに必要なときだけそのログインを使用します。"
+					"signInBody": "「探索」で {{host}} にログインしてから再試行してください。Creelboxは、ダウンロードに必要なときだけそのログインを使用します。"
 				},
 				"heading": "Cookieが原因かもしれません",
 				"needsCookies": {
-					"body": "Arroxyは認証なしでこの動画にアクセスできませんでした。詳細設定でCookieを設定してください — すでにサインイン済みのブラウザを指定するか、cookies.txtファイルをインポートしてください。",
+					"body": "Creelboxは認証なしでこの動画にアクセスできませんでした。詳細設定でCookieを設定してください — すでにサインイン済みのブラウザを指定するか、cookies.txtファイルをインポートしてください。",
 					"heading": "このサイトはサインインが必要です"
 				},
 				"openSettingsCta": "Cookie設定を開く",
@@ -995,7 +995,7 @@
 				"sessionNote": "{{site}} はこの制限を最大 1 時間続けることがあります。",
 				"tryNowCta": "今すぐ試す",
 				"waitOver": "待機時間が終わりました。もう一度お試しください。",
-				"waitUntil": "制限が解けるよう、Arroxy は {{time}} まで待ってから {{site}} に再度問い合わせます。"
+				"waitUntil": "制限が解けるよう、Creelbox は {{time}} まで待ってから {{site}} に再度問い合わせます。"
 			},
 			"resolutionUnknown": "解像度不明",
 			"savesAs": {
@@ -1140,7 +1140,7 @@
 			"nestedPlaylistBadge": "プレイリスト",
 			"nestedPlaylistHint_other": "このうち {{count}} 件は動画ではなくプレイリストです — ダウンロードするにはリンクを 1 つずつ貼り付けてください。",
 			"noSelection": "続行するには少なくとも1本の動画を選択してください",
-			"probeLimitAlertDesc": "Arroxy は {{count}} 件を超えるアイテムを検出しましたが、現在のスキャン上限により残りは表示されていません。",
+			"probeLimitAlertDesc": "Creelbox は {{count}} 件を超えるアイテムを検出しましたが、現在のスキャン上限により残りは表示されていません。",
 			"probeLimitAlertTitle": "プレイリストのスキャンが上限に達しました",
 			"probeLimitAlertTitleGeneric": "スキャン上限に達しました",
 			"rangeApply": "範囲を適用",
@@ -1499,12 +1499,12 @@
 				"unit": "件"
 			},
 			"concurrentProbes": {
-				"description": "ダウンロード前に、Arroxy が同時に詳細を取得するリンクの数です。少ないほど、混み合った接続をブロックするサイトに優しくなります。インタラクティブダウンロードで開いたリンクは、常に最優先で処理されます。",
+				"description": "ダウンロード前に、Creelbox が同時に詳細を取得するリンクの数です。少ないほど、混み合った接続をブロックするサイトに優しくなります。インタラクティブダウンロードで開いたリンクは、常に最優先で処理されます。",
 				"label": "同時に確認するリンク数",
 				"unit": "件"
 			},
 			"cookies": {
-				"banWarning": "注意: YouTubeなどのサイトでは、ArroxyのようなダウンロードツールがCookieを使ったアカウントにフラグが立てられたり、稀にBANされることがあります。可能なら使い捨てアカウントを使ってください。",
+				"banWarning": "注意: YouTubeなどのサイトでは、CreelboxのようなダウンロードツールがCookieを使ったアカウントにフラグが立てられたり、稀にBANされることがあります。可能なら使い捨てアカウントを使ってください。",
 				"browserHelp": "ブラウザから直接Cookieを読み込みます。Chromiumベースのブラウザはブラウザを閉じた状態で使用してください。",
 				"browserLabel": "ブラウザ",
 				"browserPlaceholder": "ブラウザを選択…",
@@ -1553,7 +1553,7 @@
 					"video": "動画",
 					"videoPlaylist": "動画プレイリスト"
 				},
-				"heading": "Arroxyで取得できるもの",
+				"heading": "Creelboxで取得できるもの",
 				"youtube": {
 					"channel": "チャンネル",
 					"heading": "YouTube",
@@ -1572,11 +1572,11 @@
 				"globalLabel": "グローバルショートカット",
 				"recording": "キーを押してください…",
 				"reset": "デフォルトにリセット",
-				"sectionDescription": "コピーしたリンクを、Arroxy を開かずにどのアプリからでもダウンロードします。",
+				"sectionDescription": "コピーしたリンクを、Creelbox を開かずにどのアプリからでもダウンロードします。",
 				"sectionTitle": "グローバルホットキー",
 				"test": "テスト",
 				"toggle": "グローバルホットキーを有効にする",
-				"toggleDescriptionDetail": "どのアプリでも動画リンクをコピーしてこのショートカットを押すと、ウィンドウを切り替えずに、Arroxy が現在のプロフィールでキューに追加します。プレイリスト内の動画へのリンクは、その動画だけをダウンロードします。"
+				"toggleDescriptionDetail": "どのアプリでも動画リンクをコピーしてこのショートカットを押すと、ウィンドウを切り替えずに、Creelbox が現在のプロフィールでキューに追加します。プレイリスト内の動画へのリンクは、その動画だけをダウンロードします。"
 			},
 			"interactiveDownload": "インタラクティブダウンロード",
 			"interactiveDownloadAsks": "インタラクティブダウンロード…",
@@ -1591,7 +1591,7 @@
 			},
 			"mascotBusy": "バックグラウンドでダウンロード中… マルチタスクは得意なんだ 😎",
 			"mascotCollection": "クイックダウンロードは読み込んだ項目を{{profileName}}でキューに追加します。インタラクティブダウンロードなら、先に項目を確認・選択できます。",
-			"mascotIdle": "リンクを入れて、あとは Arroxy に引っぱってもらおう ✨",
+			"mascotIdle": "リンクを入れて、あとは Creelbox に引っぱってもらおう ✨",
 			"mascotSingle": "クイックダウンロードは{{profileName}}で1件のダウンロードを開始します。その場限りの変更にはインタラクティブダウンロードを使ってください。",
 			"mascotVideoInList": "このリンクは動画と、それが含まれるリストを指しています。動画だけをダウンロードするか、リストをダウンロードするか選んでください。",
 			"nativeAudioPreference": {
@@ -1601,7 +1601,7 @@
 				"surround": "サラウンド / Dolby を優先"
 			},
 			"networkPacing": {
-				"description": "各ダウンロード中に小さな待機を追加して、Arroxy がサイトに過度にアクセスしないようにします。値は秒単位です。",
+				"description": "各ダウンロード中に小さな待機を追加して、Creelbox がサイトに過度にアクセスしないようにします。値は秒単位です。",
 				"fields": {
 					"maxSleepInterval": "メディア開始前の一時停止：最大",
 					"sleepInterval": "メディア開始前の一時停止：最小",
@@ -1609,7 +1609,7 @@
 					"sleepSubtitles": "字幕ファイル前の待機"
 				},
 				"heading": "やさしいダウンロード",
-				"presetLabel": "Arroxy はどのくらい慎重にしますか？",
+				"presetLabel": "Creelbox はどのくらい慎重にしますか？",
 				"presets": {
 					"balanced": "バランス",
 					"careful": "慎重",
@@ -1622,15 +1622,15 @@
 					"balanced": "デフォルト。リクエストの間とメディア開始前に短い一時停止を追加します。",
 					"careful": "大きなプレイリストや頻繁に制限に引っかかるネットワーク向けに長い一時停止を追加します。",
 					"custom": "ダウンロードごとの高度なコントロールを自分で調整します。",
-					"off": "Arroxyがメディアと字幕のために保持している小さなベースライン一時停止のみを使用します。"
+					"off": "Creelboxがメディアと字幕のために保持している小さなベースライン一時停止のみを使用します。"
 				},
 				"units": {
 					"seconds": "秒"
 				}
 			},
 			"openedLink": {
-				"added": "リンクをArroxyで開きました",
-				"replaced": "Arroxyで開いたリンクに置き換えました"
+				"added": "リンクをCreelboxで開きました",
+				"replaced": "Creelboxで開いたリンクに置き換えました"
 			},
 			"pasteLink": "リンクを貼り付け",
 			"placeholder": "https://www.youtube.com/watch?v=...",
@@ -1642,7 +1642,7 @@
 				"customDialogSave": "上限を保存",
 				"customDialogTitle": "カスタムプレイリストスキャン上限",
 				"customValue": "カスタム：{{count}} 件",
-				"description": "プレイリスト、チャンネル、または検索結果を開いたときに Arroxy が読み込む最大エントリ数。",
+				"description": "プレイリスト、チャンネル、または検索結果を開いたときに Creelbox が読み込む最大エントリ数。",
 				"invalid": "1 から 5000 の整数を入力してください",
 				"label": "スキャンするプレイリストの項目数",
 				"option": "{{count}} 件"
@@ -1654,7 +1654,7 @@
 				"applyReload": "適用して再読み込み",
 				"cancel": "キャンセル",
 				"change": "変更",
-				"dialogDescription": "このプレイリストでArroxyが読み込む内容を選択します。",
+				"dialogDescription": "このプレイリストでCreelboxが読み込む内容を選択します。",
 				"dialogTitle": "プレイリストの範囲",
 				"emptyTitle": "この範囲に動画はありません",
 				"first": "最初",
@@ -1740,7 +1740,7 @@
 			"quickSingleOnly": "開始するには、動画、プレイリスト、チャンネル、検索の URL を貼り付けてください。",
 			"reports": {
 				"toggle": "匿名のハートビートとセットアップレポートを送信",
-				"toggleDescription": "トラッキングはありません。1日1回、匿名のハートビートでアプリのバージョン、インストール方法、OS、言語、国、Arroxyをインストールしてからのおおよその期間を送信し、アクティブユーザーと新規ユーザーの数を数えます。Arroxy がダウンロードエンジンやメディアツールをセットアップまたは更新したときは、成功したかどうかとおおよその所要時間も報告します。ID、URL、動画タイトル、ファイル名は含まれません。"
+				"toggleDescription": "トラッキングはありません。1日1回、匿名のハートビートでアプリのバージョン、インストール方法、OS、言語、国、Creelboxをインストールしてからのおおよその期間を送信し、アクティブユーザーと新規ユーザーの数を数えます。Creelbox がダウンロードエンジンやメディアツールをセットアップまたは更新したときは、成功したかどうかとおおよその所要時間も報告します。ID、URL、動画タイトル、ファイル名は含まれません。"
 			},
 			"settings": {
 				"behaviorDescription": "プロフィールによるダウンロードにも影響する全体の動作です。",
@@ -1758,9 +1758,9 @@
 				},
 				"modeDescription": "どちらのスタイルもライトとダークに対応しています。",
 				"modeLabel": "スタイル",
-				"panelDescription": "Arroxyの見た目です。ライトとダークはフッターで切り替えられます。",
+				"panelDescription": "Creelboxの見た目です。ライトとダークはフッターで切り替えられます。",
 				"panelTitle": "外観",
-				"unavailableNotice": "{{style}}にはグラフィックスアクセラレーションが必要ですが、今は使えないため、Arroxyは{{fallback}}を表示しています。"
+				"unavailableNotice": "{{style}}にはグラフィックスアクセラレーションが必要ですが、今は使えないため、Creelboxは{{fallback}}を表示しています。"
 			},
 			"tabs": {
 				"profiles": "プロフィール",

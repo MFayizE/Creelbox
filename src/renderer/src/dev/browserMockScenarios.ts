@@ -284,7 +284,7 @@ export const BROWSER_MOCK_SCENARIOS: readonly BrowserMockScenario[] = [
 	{id: 'probe-audio-surround', group: 'Probe Results', title: 'Audio surround', description: 'Audio list with high-quality 6ch Dolby tracks plus stereo fallbacks.', kind: 'probe'},
 	{id: 'probe-audio-stereo', group: 'Probe Results', title: 'Audio stereo only', description: 'Audio list with no alternate language or surround tracks.', kind: 'probe'},
 	{id: 'probe-with-subtitles', group: 'Probe Results', title: 'With subtitles', description: 'Video with manual subtitle tracks and auto-caption pool.', kind: 'probe'},
-	{id: 'probe-rate-limited', group: 'Probe Results', title: 'Rate-limited probe', description: 'The site rate-limited part of the probe: the formats stay, with the rate-limit notice, when Arroxy asks the site again, and Try now (which lets the next probe through).', kind: 'probe'},
+	{id: 'probe-rate-limited', group: 'Probe Results', title: 'Rate-limited probe', description: 'The site rate-limited part of the probe: the formats stay, with the rate-limit notice, when Creelbox asks the site again, and Try now (which lets the next probe through).', kind: 'probe'},
 	{id: 'probe-no-formats', group: 'Probe Results', title: 'No formats', description: 'Video probe returns empty formats array - tests graceful empty state in the format picker.', kind: 'probe'},
 	{id: 'probe-live-stream', group: 'Probe Results', title: 'Live stream', description: 'isLive:true - live-stream indicator and format restrictions should show.', kind: 'probe'},
 	// Real probes kept as fixtures (`bun run probe-sources:capture`), mapped the way the app maps them.

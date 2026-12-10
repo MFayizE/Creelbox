@@ -1,4 +1,4 @@
-// Keeps `.arroxy-temp` out of the user's way in Windows Explorer.
+// Keeps `.creelbox-temp` out of the user's way in Windows Explorer.
 //
 // The dot prefix is the whole hiding mechanism on macOS and Linux, and it does
 // nothing on Windows: the folder sits in plain sight next to the finished

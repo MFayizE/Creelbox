@@ -1,5 +1,5 @@
 import {vi} from 'vite-plus/test'
-import {CONTROL_METHODS, type AppStatus, type ControlError, type ControlMethod, type ControlParams, type ControlResult, type ControlRule, parseControlRequest} from 'arroxy-control'
+import {CONTROL_METHODS, type AppStatus, type ControlError, type ControlMethod, type ControlParams, type ControlResult, type ControlRule, parseControlRequest} from 'creelbox-control'
 import {ControlService, type ControlResponse, type ControlSession} from '@main/control/ControlService.js'
 import type {ControlContext, ControlFeed, ControlQueue, ControlSink} from '@main/control/controlTypes.js'
 import {IntakeRegistry} from '@main/control/IntakeRegistry.js'

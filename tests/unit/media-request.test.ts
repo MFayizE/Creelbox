@@ -20,11 +20,11 @@ const RANGED: MediaJob = {
 
 describe('buildMediaRequest', () => {
 	it('builds the production ranged-format request with default YouTube player clients', () => {
-		const req = buildMediaRequest({url: 'https://www.youtube.com/watch?v=z1NNgSu8hTI', job: RANGED, outputDir: '/out', tempDir: '/out/.arroxy-temp/abc'})
+		const req = buildMediaRequest({url: 'https://www.youtube.com/watch?v=z1NNgSu8hTI', job: RANGED, outputDir: '/out', tempDir: '/out/.creelbox-temp/abc'})
 		expect(req.kind).toBe('media')
 		expect(req.selection).toEqual({formatId: undefined, formatSelector: 'bestvideo*+bestaudio/best', formatSort: 'res:720,fps', mergeOutputFormat: undefined})
 		expect(req.output.directory).toBe('/out')
-		expect(req.output.tempDirectory).toBe('/out/.arroxy-temp/abc')
+		expect(req.output.tempDirectory).toBe('/out/.creelbox-temp/abc')
 		expect(req.extractor).toEqual({youtube: {playerClient: ['default', 'web_embedded']}})
 		expect(req.embed).toEqual({chapters: true, metadata: true, thumbnail: false, description: false, thumbnailSidecar: false})
 		expect(req.resume).toBeUndefined()
@@ -68,7 +68,7 @@ describe('buildMediaRequest', () => {
 	})
 
 	it('passes the info-json path through as resume.loadInfoJsonPath', () => {
-		const req = buildMediaRequest({url: 'https://www.youtube.com/watch?v=x', job: RANGED, outputDir: '/out', infoJsonPath: '/tmp/_arroxy.info.json'})
-		expect(req.resume).toEqual({loadInfoJsonPath: '/tmp/_arroxy.info.json'})
+		const req = buildMediaRequest({url: 'https://www.youtube.com/watch?v=x', job: RANGED, outputDir: '/out', infoJsonPath: '/tmp/_creelbox.info.json'})
+		expect(req.resume).toEqual({loadInfoJsonPath: '/tmp/_creelbox.info.json'})
 	})
 })

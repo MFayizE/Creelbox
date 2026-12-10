@@ -6,7 +6,7 @@
 //
 //   electron scripts/export-explore-cookies.cjs <userData> <out.txt> [youtube|web]
 //
-// The app name must match the profile's ("arroxy"): Chromium keeps the cookie
+// The app name must match the profile's ("creelbox"): Chromium keeps the cookie
 // key in the Keychain under "<name> Safe Storage".
 const {app, session} = require('electron')
 const fs = require('node:fs')
@@ -22,7 +22,7 @@ if (args.length < 2 || args.length > 3 || args.some(arg => arg.trim() === '') ||
 const [userData, out, scope = 'youtube'] = args
 // The account cookies another site's jar never carries (SiteExplore.accountCookieHosts).
 const ACCOUNT_COOKIE_HOST = /(^|\.)(youtube\.com|google\.com|google\.(?:(?:co|com)\.)?[a-z]{2})$/i
-app.setName('arroxy')
+app.setName('creelbox')
 app.setPath('userData', userData)
 app.dock?.hide()
 
@@ -34,7 +34,7 @@ function line(cookie) {
 }
 
 void app.whenReady().then(async () => {
-	const all = await session.fromPartition('persist:arroxy-explore').cookies.get({})
+	const all = await session.fromPartition('persist:creelbox-explore').cookies.get({})
 	const writable = all.filter(cookie => ![cookie.name, cookie.value, cookie.domain, cookie.path].some(field => /[\t\r\n]/.test(field)))
 	const host = (/** @type {import('electron').Cookie} */ cookie) => (cookie.domain ?? '').replace(/^\./, '')
 	const kept = writable.filter(cookie => (scope === 'youtube' ? /(^|\.)youtube\.com$/i.test(host(cookie)) : !ACCOUNT_COOKIE_HOST.test(host(cookie))))

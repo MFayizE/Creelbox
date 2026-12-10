@@ -12,7 +12,7 @@ const NOW = Date.UTC(2026, 0, 2, 12, 0, 0)
 let root: string
 
 beforeEach(async () => {
-	root = await mkdtemp(join(tmpdir(), 'arroxy-sweep-'))
+	root = await mkdtemp(join(tmpdir(), 'creelbox-sweep-'))
 })
 
 // Ages a path by rewriting both atime and mtime — the sweep reads mtime only,
@@ -54,13 +54,13 @@ async function entries(dir: string): Promise<string[]> {
 // platform-dependent while the input stayed a POSIX literal.
 describe('collectLiveTempDirs', () => {
 	it('keeps the tempDir of a paused-active item', () => {
-		const keep = collectLiveTempDirs([makeItem({status: 'paused-active', tempDir: '/out/.arroxy-temp/aaaaaaaa'})])
-		expect([...keep]).toEqual(['/out/.arroxy-temp/aaaaaaaa'])
+		const keep = collectLiveTempDirs([makeItem({status: 'paused-active', tempDir: '/out/.creelbox-temp/aaaaaaaa'})])
+		expect([...keep]).toEqual(['/out/.creelbox-temp/aaaaaaaa'])
 	})
 
 	it('keeps the tempDir of a resumable failure', () => {
-		const keep = collectLiveTempDirs([makeItem({status: 'error', resumeContext: {kind: 'media-retry', tempDir: '/out/.arroxy-temp/bbbbbbbb', reason: 'media-transfer', failureKind: 'network'}})])
-		expect([...keep]).toEqual(['/out/.arroxy-temp/bbbbbbbb'])
+		const keep = collectLiveTempDirs([makeItem({status: 'error', resumeContext: {kind: 'media-retry', tempDir: '/out/.creelbox-temp/bbbbbbbb', reason: 'media-transfer', failureKind: 'network'}})])
+		expect([...keep]).toEqual(['/out/.creelbox-temp/bbbbbbbb'])
 	})
 
 	it('keeps nothing for an item that has neither', () => {
@@ -78,7 +78,7 @@ describe('sweepStaleTempDirs', () => {
 		expect(await entries(root)).toEqual([])
 	})
 
-	it('removes the .arroxy-temp parent once it is empty', async () => {
+	it('removes the .creelbox-temp parent once it is empty', async () => {
 		await makeTempDir(root, '0352556f', 48 * HOUR)
 		await sweepStaleTempDirs({outputDirs: [root], keep: new Set(), now: NOW})
 		expect(await entries(root)).toEqual([])
@@ -93,7 +93,7 @@ describe('sweepStaleTempDirs', () => {
 		expect(await entries(join(root, TEMP_DIR_NAME))).toEqual(['ac895e57'])
 	})
 
-	// The age gate is the whole safety story for a second Arroxy instance
+	// The age gate is the whole safety story for a second Creelbox instance
 	// downloading into the same folder from another checkout: its temp dir is
 	// minutes old, so it can never fall inside the window.
 	it('spares a temp dir younger than the age gate', async () => {
@@ -134,7 +134,7 @@ describe('sweepStaleTempDirs', () => {
 	})
 
 	// Only the `jobId.slice(0, 8)` shape is ours. Anything else under
-	// `.arroxy-temp` was put there by something that is not Arroxy, and deleting
+	// `.creelbox-temp` was put there by something that is not Creelbox, and deleting
 	// a user's files is not a cleanup this feature is allowed to perform.
 	it('never touches an entry that is not a job temp dir', async () => {
 		const parent = join(root, TEMP_DIR_NAME)
@@ -160,7 +160,7 @@ describe('sweepStaleTempDirs', () => {
 	})
 
 	it('sweeps every distinct output directory once', async () => {
-		const other = await mkdtemp(join(tmpdir(), 'arroxy-sweep-b-'))
+		const other = await mkdtemp(join(tmpdir(), 'creelbox-sweep-b-'))
 		await makeTempDir(root, '0352556f', 48 * HOUR)
 		await makeTempDir(other, 'ac895e57', 48 * HOUR)
 
@@ -182,7 +182,7 @@ describe('sweepStaleTempDirs', () => {
 
 	// Observed in the wild: the job directory was reclaimed but the parent
 	// survived, leaving an empty folder sitting in the download folder forever.
-	it('removes a .arroxy-temp that is already empty', async () => {
+	it('removes a .creelbox-temp that is already empty', async () => {
 		const parent = join(root, TEMP_DIR_NAME)
 		await mkdir(parent, {recursive: true})
 
@@ -192,7 +192,7 @@ describe('sweepStaleTempDirs', () => {
 		expect(await entries(root)).toEqual([])
 	})
 
-	it('is a no-op for an output directory with no .arroxy-temp at all', async () => {
+	it('is a no-op for an output directory with no .creelbox-temp at all', async () => {
 		const removed = await sweepStaleTempDirs({outputDirs: [root, join(root, 'does-not-exist')], keep: new Set(), now: NOW})
 		expect(removed).toEqual([])
 	})

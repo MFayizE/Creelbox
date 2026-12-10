@@ -81,7 +81,7 @@ export interface BulkCappedList {
 	title: string
 }
 
-// Where a copied link came from: the clipboard watcher, or an arroxy:// link
+// Where a copied link came from: the clipboard watcher, or an creelbox:// link
 // another app or a web page opened. Only the toast's wording differs.
 export interface CopiedLink {
 	url: string
@@ -109,7 +109,7 @@ export interface ProbeOrchestratorSlice {
 	wizardTitle: string
 	wizardThumbnail: string
 	wizardDuration?: number
-	// Fields a filename template may name a *directory* after. Arroxy renders
+	// Fields a filename template may name a *directory* after. Creelbox renders
 	// directory segments itself (it needs the path before the download starts),
 	// so these must be in state rather than left to yt-dlp. Empty when the
 	// extractor did not supply one — the segment then collapses.
@@ -468,7 +468,6 @@ export interface UiSlice {
 	// a style that needs it renders as the base style until restart.
 	backdropFailed: boolean
 	aboutDialogOpen: boolean
-	donateDialogOpen: boolean
 	exploreAddressHint: ExploreAddressHint | null
 	// The Explore browser is on screen (its tab is active, past the first-run notice).
 	exploreBrowsing: boolean
@@ -481,7 +480,6 @@ export interface UiSlice {
 	setUiStyle: (style: UiStyle) => void
 	setBackdropFailed: (failed: boolean) => void
 	setAboutDialogOpen: (open: boolean) => void
-	setDonateDialogOpen: (open: boolean) => void
 	setExploreAddressHint: (hint: ExploreAddressHint | null) => void
 	setExploreBrowsing: (browsing: boolean) => void
 	takeExplorePendingAddress: () => string | null
@@ -502,7 +500,7 @@ export interface SystemSlice {
 	warmupStopped: boolean
 	// A package manager install the repair panel started and is waiting on.
 	packageInstall: 'homebrew' | 'winget' | null
-	// The latest link the clipboard watcher saw or an arroxy:// link carried,
+	// The latest link the clipboard watcher saw or an creelbox:// link carried,
 	// until the Download tab takes it.
 	copiedLink: CopiedLink | null
 	settings: AppSettings | null

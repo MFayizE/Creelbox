@@ -85,7 +85,7 @@ let outputDir: string
 
 beforeEach(async () => {
 	vi.clearAllMocks()
-	outputDir = await mkdtemp(join(tmpdir(), 'arroxy-signed-in-control-'))
+	outputDir = await mkdtemp(join(tmpdir(), 'creelbox-signed-in-control-'))
 	// A group kill reaches the fake leader, never a real process.
 	processKill.mockImplementation((pid: number) => {
 		fakes.get(-pid)?.kill()

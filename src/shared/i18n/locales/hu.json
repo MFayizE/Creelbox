@@ -3,7 +3,7 @@
 		"button": "Névjegy",
 		"githubLink": "GitHub",
 		"licenseLine": "GPLv3 · készítette: Antonio Orionus",
-		"openTitle": "Az Arroxy névjegye",
+		"openTitle": "Az Creelbox névjegye",
 		"tagline": "Gyors, kényelmes letöltő a YouTube-hoz és több mint 2000 másik webhelyhez.",
 		"thirdPartyNotices": "Harmadik féltől származó közlemények megtekintése",
 		"websiteLink": "Webhely"
@@ -17,7 +17,7 @@
 	},
 	"app": {
 		"feedback": "Visszajelzés",
-		"feedbackNudge": "Tetszik az Arroxy? Szívesen meghallgatom a véleményét! 💬",
+		"feedbackNudge": "Tetszik az Creelbox? Szívesen meghallgatom a véleményét! 💬",
 		"logs": "Naplók",
 		"saveDiagnostics": "Diagnosztikai fájl mentése",
 		"saveDiagnosticsDescription": "A naplókat és az alkalmazás adatait egyetlen fájlba menti a Letöltések mappába, amelyet csatolhat egy GitHub-hibajelentéshez. A felhasználói mappa neve eltávolításra kerül; a videók hivatkozásai és címei megmaradnak.",
@@ -37,14 +37,14 @@
 	},
 	"dialogs": {
 		"closeToTray": {
-			"detail": "Az Arroxy tovább fut, és befejezi az aktív letöltéseket. Ezt később módosíthatja a Speciális beállításoknál.",
+			"detail": "Az Creelbox tovább fut, és befejezi az aktív letöltéseket. Ezt később módosíthatja a Speciális beállításoknál.",
 			"hide": "Elrejtés a tálcára",
-			"message": "Elrejti az Arroxyt a tálcára bezáráskor?",
+			"message": "Elrejti az Creelboxt a tálcára bezáráskor?",
 			"quit": "Kilépés",
 			"remember": "Ne kérdezze újra"
 		},
 		"quitWithActiveDownloads": {
-			"continueDetail": "A sor megmarad, a letöltések pedig ott folytatódnak, ahol abbamaradtak, amikor legközelebb megnyitja az Arroxyt.",
+			"continueDetail": "A sor megmarad, a letöltések pedig ott folytatódnak, ahol abbamaradtak, amikor legközelebb megnyitja az Creelboxt.",
 			"keep": "Letöltés folytatása",
 			"message_one": "{{count}} letöltés folyamatban",
 			"message_other": "{{count}} letöltés folyamatban",
@@ -52,7 +52,7 @@
 		},
 		"rendererCrashed": {
 			"detail": "A megjelenítő folyamat összeomlott ({{reason}}). Az újrapróbáláshoz töltse be újra.",
-			"message": "Az Arroxy problémába ütközött",
+			"message": "Az Creelbox problémába ütközött",
 			"quit": "Kilépés",
 			"reload": "Újratöltés"
 		}
@@ -60,35 +60,35 @@
 	"donate": {
 		"copied": "Másolva!",
 		"copyAddress": "Cím másolása",
-		"description": "Az Arroxy ingyenes és nyílt forráskódú, hirdetések és fizetős szint nélkül. Az adományok önkéntesek, és nem adnak beleszólást a fejlesztési tervekbe.",
+		"description": "Az Creelbox ingyenes és nyílt forráskódú, hirdetések és fizetős szint nélkül. Az adományok önkéntesek, és nem adnak beleszólást a fejlesztési tervekbe.",
 		"footerLabel": "Adomány",
-		"footerTooltip": "Az Arroxy támogatása",
+		"footerTooltip": "Az Creelbox támogatása",
 		"qrAlt": "{{coin}} adományozási cím QR-kódja",
-		"title": "Az Arroxy támogatása",
+		"title": "Az Creelbox támogatása",
 		"warning": "A kriptovalutás fizetések visszavonhatatlanok. Csak a megjelenített hálózaton küldjön, és a teljes címet hasonlítsa össze."
 	},
 	"errors": {
 		"noSubtitlesIn": "Ehhez a videóhoz nem érhető el felirat a következő nyelveken: {{languages}}.",
 		"ytdlp": {
 			"ageRestricted": "Ez a videó korhatáros, és bejelentkezett fiók nélkül nem tölthető le.",
-			"botBlock": "A webhely botvédelme megállította ezt a letöltést. Várjon egy kicsit, és próbálja újra, vagy töltsön le egyszerre kevesebb videót. Ha továbbra sem sikerül, az ideiglenes webhelyoldali változás lehet – az Arroxy induláskor frissíti a letöltőmotort, így a javítás a megjelenésekor automatikusan megérkezik.",
-			"chunkTransferFailure": "A kiszolgáló többször megszakította a letöltést közben, és az Arroxy az újrapróbálkozások után feladta. Ez általában a legnagyobb videóformátumoknál fordul elő (4K HDR / nagy bitrátájú VP9). Próbálja újra, váltson hálózatot/VPN-t, vagy válasszon kisebb felbontású formátumot.",
-			"drmProtected": "Ez a videó DRM-védelemmel rendelkezik. Az Arroxy nem tudja eltávolítani a DRM-et, így a fájl nem tölthető le.",
+			"botBlock": "A webhely botvédelme megállította ezt a letöltést. Várjon egy kicsit, és próbálja újra, vagy töltsön le egyszerre kevesebb videót. Ha továbbra sem sikerül, az ideiglenes webhelyoldali változás lehet – az Creelbox induláskor frissíti a letöltőmotort, így a javítás a megjelenésekor automatikusan megérkezik.",
+			"chunkTransferFailure": "A kiszolgáló többször megszakította a letöltést közben, és az Creelbox az újrapróbálkozások után feladta. Ez általában a legnagyobb videóformátumoknál fordul elő (4K HDR / nagy bitrátájú VP9). Próbálja újra, váltson hálózatot/VPN-t, vagy válasszon kisebb felbontású formátumot.",
+			"drmProtected": "Ez a videó DRM-védelemmel rendelkezik. Az Creelbox nem tudja eltávolítani a DRM-et, így a fájl nem tölthető le.",
 			"formatUnavailable": "Ez a videó már nem kínálja az Ön által kiválasztott formátumot. Illessze be újra a hivatkozást, és válasszon a most elérhető formátumok közül.",
 			"geoBlocked": "Ez a videó az Ön régiójában nem érhető el.",
 			"ipBlock": "A webhely blokkolja az erről a kapcsolatról érkező kéréseket. Próbálja újra később.",
 			"loginRequired": "Ehhez a videóhoz bejelentkezett fiók szükséges.",
-			"missingDependency": "Az Arroxy nem találja az FFmpeg vagy az FFprobe programot. Futtassa újra a telepítést, vagy adja meg az FFmpeg helyét, majd próbálja újra a letöltést.",
+			"missingDependency": "Az Creelbox nem találja az FFmpeg vagy az FFprobe programot. Futtassa újra a telepítést, vagy adja meg az FFmpeg helyét, majd próbálja újra a letöltést.",
 			"network": "Hálózati hiba. Ellenőrizze a kapcsolatot, és próbálja újra.",
 			"noSubtitles": "Ehhez a videóhoz nem érhető el felirat a kért nyelveken.",
 			"outOfDiskSpace": "Nincs elég szabad lemezterület. Szabadítson fel helyet, és próbálja újra.",
-			"outputNotWritable": "Az Arroxy nem tud írni a letöltési mappába. Lehet, hogy csak olvasható, zárolt meghajtón van, vagy a rendszer adatvédelmi beállításai blokkolják. Válasszon másik mappát, vagy engedélyezze a hozzáférést, majd próbálja újra.",
-			"parse": "A webhely válasza nem dolgozható fel. Lehet, hogy a webhely megváltoztatta a videók kiszolgálásának módját. Az Arroxy induláskor frissíti a letöltőmotort – próbálja újra néhány perc múlva, amint megjelenik a javítás.",
+			"outputNotWritable": "Az Creelbox nem tud írni a letöltési mappába. Lehet, hogy csak olvasható, zárolt meghajtón van, vagy a rendszer adatvédelmi beállításai blokkolják. Válasszon másik mappát, vagy engedélyezze a hozzáférést, majd próbálja újra.",
+			"parse": "A webhely válasza nem dolgozható fel. Lehet, hogy a webhely megváltoztatta a videók kiszolgálásának módját. Az Creelbox induláskor frissíti a letöltőmotort – próbálja újra néhány perc múlva, amint megjelenik a javítás.",
 			"postprocessFailure": "A letöltés befejeződött, de az utófeldolgozás (egyesítés / muxolás / konvertálás) sikertelen volt. Gyakran ideiglenes ffmpeg-hiba áll a háttérben – próbálja újra, és ha továbbra is fennáll, válasszon másik formátumkombinációt.",
 			"rateLimit": "A webhely korlátozza az erről a kapcsolatról érkező kéréseket.",
 			"unavailable": "Ez a videó nem érhető el – lehet, hogy privát, törölték, vagy régiózárolt.",
 			"unknown": "A letöltés sikertelen. Lásd a nyers kimenetet lent.",
-			"unsupportedUrl": "Az Arroxy nem támogatja ezt az URL-t. Próbáljon meg egy másik webhelyről származó hivatkozást."
+			"unsupportedUrl": "Az Creelbox nem támogatja ezt az URL-t. Próbáljon meg egy másik webhelyről származó hivatkozást."
 		}
 	},
 	"explore": {
@@ -132,9 +132,9 @@
 		"notice": {
 			"body": "Keressen videót a YouTube-on vagy bármely más webhelyen, és töltse le innen – hivatkozások másolása nélkül. Jelentkezzen be itt egy webhelyre a fiókot igénylő videók letöltéséhez.",
 			"continue": "Folytatás",
-			"riskBody": "Az olyan webhelyek, mint a YouTube, megjelölhetik – és olykor ki is tilthatják – az Arroxyhoz hasonló letöltőeszközökkel használt fiókokat. Olyan fiókot használjon, amelynek elvesztését megengedheti magának, ne a fő fiókját.",
+			"riskBody": "Az olyan webhelyek, mint a YouTube, megjelölhetik – és olykor ki is tilthatják – az Creelboxhoz hasonló letöltőeszközökkel használt fiókokat. Olyan fiókot használjon, amelynek elvesztését megengedheti magának, ne a fő fiókját.",
 			"riskTitle": "Jelentkezzen be másodlagos fiókkal",
-			"title": "Böngésszen a weben közvetlenül az Arroxyban"
+			"title": "Böngésszen a weben közvetlenül az Creelboxban"
 		},
 		"nudge": {
 			"browser": "A letöltések a böngésző sütijeit használják, nem a Felfedezés bejelentkezését.",
@@ -144,7 +144,7 @@
 			"useExplore": "Felfedezés-bejelentkezés használata"
 		},
 		"settings": {
-			"description": "Böngésszen a YouTube-on vagy bármely más webhelyen az Arroxyban, és jelentkezzen be a fiókot igénylő videókhoz.",
+			"description": "Böngésszen a YouTube-on vagy bármely más webhelyen az Creelboxban, és jelentkezzen be a fiókot igénylő videókhoz.",
 			"idleUnload": "Memória felszabadítása távollétben",
 			"idleUnloadDescription": "Ha 5 percig másik lapon van, bezárja a YouTube kezdőlapját vagy keresési oldalát. Visszatéréskor újratölti, ami néhány másodpercig tart.",
 			"searchEngine": "Keresőmotor",
@@ -226,7 +226,7 @@
 			"too-long": "A sablon túl hosszú.",
 			"unknown-token": "Ismeretlen token: {{token}}."
 		},
-		"idEndingWarning": "A nevet [{id}] jelöléssel fejezze be, hogy az Arroxy felismerhesse a már letöltött lejátszásilista-elemeket, és .m3u lejátszási listákat hozhasson létre.",
+		"idEndingWarning": "A nevet [{id}] jelöléssel fejezze be, hogy az Creelbox felismerhesse a már letöltött lejátszásilista-elemeket, és .m3u lejátszási listákat hozhasson létre.",
 		"label": "Fájlnévsablon",
 		"m3uDisabledIdEnding": "Nem érhető el, mert a fájlnévsablon vagy nem [{id}] jelöléssel végződik, vagy mappákba rendezi a letöltéseket.",
 		"previewPlaylist": "Lejátszási listában",
@@ -258,12 +258,12 @@
 		"folderSelectFailed": "Nem sikerült megnyitni a mappaválasztót.",
 		"hotkey": {
 			"alreadyQueued": "Már a sorban van – másolat nem lett hozzáadva",
-			"cookiesSetup": "Fejezze be a sütik beállítását az Arroxyban, majd próbálja újra",
+			"cookiesSetup": "Fejezze be a sütik beállítását az Creelboxban, majd próbálja újra",
 			"invalidClipboard": "Nincs hivatkozás a vágólapon – előbb másoljon egyet",
-			"multipleUrls": "Több hivatkozás van másolva – használja az Arroxy Tömeges URL-ek funkcióját",
-			"needsReview": "Ehhez a hivatkozáshoz az Ön döntése kell – lásd a Letöltések lapot az Arroxyban",
+			"multipleUrls": "Több hivatkozás van másolva – használja az Creelbox Tömeges URL-ek funkcióját",
+			"needsReview": "Ehhez a hivatkozáshoz az Ön döntése kell – lásd a Letöltések lapot az Creelboxban",
 			"queued": "Letöltés sorba állítva a vágólapról",
-			"submissionFailed": "Nem sikerült hozzáadni a hivatkozást – próbálja újra az Arroxyban"
+			"submissionFailed": "Nem sikerült hozzáadni a hivatkozást – próbálja újra az Creelboxban"
 		},
 		"playlistFolderRejected": "Ez a mappa nem használható ehhez a lejátszási listához.",
 		"queue": {
@@ -430,7 +430,7 @@
 			"statusRunning": "Letöltés",
 			"subtitleLanguagesMissing": "Nincs felirat a következő nyelveken: {{languages}}",
 			"waitingForSite": "Várakozás a(z) {{site}} miatt eddig: {{time}}",
-			"waitingHint": "A(z) {{site}} korlátozza a kérések számát erről a kapcsolatról. Az Arroxy {{time}} után kéri le a hivatkozás adatait, hogy a korlát feloldódhasson."
+			"waitingHint": "A(z) {{site}} korlátozza a kérések számát erről a kapcsolatról. Az Creelbox {{time}} után kéri le a hivatkozás adatait, hogy a korlát feloldódhasson."
 		},
 		"listOffer": {
 			"dismiss": "Elvetés",
@@ -489,7 +489,7 @@
 		"continue": "Folytatás",
 		"description": "Frissen frissített verziót használ. Íme a legfontosabb újdonságok.",
 		"fullNotes": "Teljes kiadási jegyzék ↗",
-		"title": "Újdonságok az Arroxy {{version}} verzióban"
+		"title": "Újdonságok az Creelbox {{version}} verzióban"
 	},
 	"repair": {
 		"actions": {
@@ -508,12 +508,12 @@
 				"title": "Egy eszköz nem működik megfelelően"
 			},
 			"blockedOrQuarantined": {
-				"body": "Engedélyezze az Arroxyt a víruskeresőben vagy a SmartScreenben, majd próbálja újra.",
+				"body": "Engedélyezze az Creelboxt a víruskeresőben vagy a SmartScreenben, majd próbálja újra.",
 				"title": "A víruskereső letiltott egy eszközt"
 			},
 			"downloadFailed": {
 				"body": "Ellenőrizze az internetkapcsolatot, majd próbálja újra.",
-				"title": "Nem sikerült letölteni az Arroxy működéséhez szükséges elemeket"
+				"title": "Nem sikerült letölteni az Creelbox működéséhez szükséges elemeket"
 			},
 			"extractFailed": {
 				"body": "Próbálja újra a friss letöltéshez.",
@@ -529,7 +529,7 @@
 			},
 			"permissionDenied": {
 				"body": "Próbálja újra. Ha továbbra is sikertelen, válasszon alább egy megbízható példányt.",
-				"title": "A rendszer nem engedi, hogy az Arroxy futtasson egy eszközt"
+				"title": "A rendszer nem engedi, hogy az Creelbox futtasson egy eszközt"
 			},
 			"spawnFailed": {
 				"body": "Próbálja újra. Ha továbbra is sikertelen, válasszon alább egy működő példányt.",
@@ -558,12 +558,12 @@
 			"winget": "Telepítés WinGettel… Ez eltarthat néhány percig."
 		},
 		"manual": {
-			"intro": "Adja meg az Arroxynak a már meglévő példányokat, vagy telepítse őket más módon.",
+			"intro": "Adja meg az Creelboxnak a már meglévő példányokat, vagy telepítse őket más módon.",
 			"linuxHint": "A yt-dlp-t és az ffmpeg-et a csomagkezelővel is telepítheti, majd kattintson a Próbálja újra gombra.",
 			"toggle": "Kézi beállítás"
 		},
 		"stopped": {
-			"body": "Próbálja újra, vagy adja meg alább az Arroxynak a már meglévő eszközöket.",
+			"body": "Próbálja újra, vagy adja meg alább az Creelboxnak a már meglévő eszközöket.",
 			"title": "A telepítés leállt"
 		},
 		"title": "A telepítéshez segítség kell"
@@ -672,12 +672,12 @@
 	"share": {
 		"copied": "Másolva!",
 		"copyLink": "Hivatkozás másolása",
-		"defaultMessage": "Arroxy – ingyenes, nyílt forráskódú videóletöltő Windowsra, macOS-re és Linuxra. Működik a YouTube-bal, a Vimeóval, a Twitch-csel és több mint 2000 webhellyel.\n4K · HDR · MP3 · Shorts · Feliratok · SponsorBlock",
-		"description": "Az Arroxy ingyenes és nyílt forráskódú. A megosztással többen felfedezhetik.",
+		"defaultMessage": "Creelbox – ingyenes, nyílt forráskódú videóletöltő Windowsra, macOS-re és Linuxra. Működik a YouTube-bal, a Vimeóval, a Twitch-csel és több mint 2000 webhellyel.\n4K · HDR · MP3 · Shorts · Feliratok · SponsorBlock",
+		"description": "Az Creelbox ingyenes és nyílt forráskódú. A megosztással többen felfedezhetik.",
 		"footerLabel": "Megosztás",
-		"footerTooltip": "Az Arroxy megosztása",
-		"shareAction": "Az Arroxy megosztása",
-		"title": "Az Arroxy megosztása"
+		"footerTooltip": "Az Creelbox megosztása",
+		"shareAction": "Az Creelbox megosztása",
+		"title": "Az Creelbox megosztása"
 	},
 	"splash": {
 		"cancel": "Gondja akadt? Kézi beállítás",
@@ -695,7 +695,7 @@
 				"unpackingEngine": "A letöltőmotor kicsomagolása"
 			},
 			"title": {
-				"both": "Az Arroxy eszközeinek frissítése",
+				"both": "Az Creelbox eszközeinek frissítése",
 				"engine": "A letöltőmotor frissítése",
 				"firstRun": "Első beállítás",
 				"media": "A médiaeszközök frissítése"
@@ -724,7 +724,7 @@
 		"mintingToken": "YouTube-letöltés előkészítése…",
 		"movingFiles": "Fájlok áthelyezése…",
 		"noSubtitles": "Nincs felirat a következő nyelveken: {{languages}}",
-		"outputNotWritable": "Nem menthető ide: {{dir}} – az Arroxynak nincs írási engedélye",
+		"outputNotWritable": "Nem menthető ide: {{dir}} – az Creelboxnak nincs írási engedélye",
 		"preparingBinaries": "Binárisok előkészítése…",
 		"qualityLimited": "Mentve {{height}}p felbontásban – a YouTube visszatartotta a magasabb minőségeket ennél a letöltésnél. Segíthet, ha később próbálja újra.",
 		"qualityLimitedSubtitlesFailed": "Mentve {{height}}p felbontásban – a YouTube visszatartotta a magasabb minőségeket ennél a letöltésnél, és egyes feliratokat nem sikerült letölteni. Segíthet, ha később próbálja újra.",
@@ -756,13 +756,13 @@
 	"tray": {
 		"menu": {
 			"downloadFromClipboard": "Letöltés a vágólapról",
-			"open": "Az Arroxy megnyitása",
-			"quit": "Kilépés az Arroxyból",
+			"open": "Az Creelbox megnyitása",
+			"quit": "Kilépés az Creelboxból",
 			"statusActive_one": "1 letöltés folyamatban · {{percent}}%",
 			"statusActive_other": "{{count}} letöltés folyamatban · {{percent}}%",
 			"statusIdle": "Tétlen"
 		},
-		"tooltip": "Arroxy"
+		"tooltip": "Creelbox"
 	},
 	"update": {
 		"copied": "Parancs a vágólapra másolva",
@@ -774,11 +774,11 @@
 		"install": "Telepítés és újraindítás",
 		"installFailed": "A frissítés sikertelen",
 		"message": {
-			"generic": "Elérhető az Arroxy {{version}} – Ön a(z) {{currentVersion}} verziót használja.",
-			"homebrew": "Elérhető az Arroxy {{version}} – frissítsen Homebrew-val.",
-			"macosDirect": "Elérhető az Arroxy {{version}} – töltse le az új DMG-t.",
-			"macosDirectHomebrew": "Elérhető az Arroxy {{version}} – töltse le a DMG-t, vagy váltson Homebrew-ra.",
-			"portable": "Elérhető az Arroxy {{version}} – töltse le az új buildet."
+			"generic": "Elérhető az Creelbox {{version}} – Ön a(z) {{currentVersion}} verziót használja.",
+			"homebrew": "Elérhető az Creelbox {{version}} – frissítsen Homebrew-val.",
+			"macosDirect": "Elérhető az Creelbox {{version}} – töltse le az új DMG-t.",
+			"macosDirectHomebrew": "Elérhető az Creelbox {{version}} – töltse le a DMG-t, vagy váltson Homebrew-ra.",
+			"portable": "Elérhető az Creelbox {{version}} – töltse le az új buildet."
 		},
 		"retry": "Újra",
 		"runAndRestart": "Futtatás és újraindítás",
@@ -800,7 +800,7 @@
 	"wizard": {
 		"bulk": {
 			"acceptedCount": "Kész",
-			"description": "Illesszen be videó-, lejátszási lista-, csatorna-, keresési vagy hang-URL-eket. Az Arroxy a sorba állítás előtt eltávolítja az ismétlődéseket.",
+			"description": "Illesszen be videó-, lejátszási lista-, csatorna-, keresési vagy hang-URL-eket. Az Creelbox a sorba állítás előtt eltávolítja az ismétlődéseket.",
 			"emptyPreview": "Illesszen be egy vagy több URL-t a köteg előnézetéhez.",
 			"ignoredCount": "Figyelmen kívül hagyva",
 			"needsAtLeastOne": "A folytatáshoz adjon meg legalább egy támogatott URL-t.",
@@ -905,14 +905,14 @@
 					"heading": "A Chrome sütiit blokkolja a Windows titkosítása"
 				},
 				"explanationBrowser": "A sütik közvetlenül a böngészőből kerülnek beolvasásra. Ha a böngésző éppen fut, a sütiadatbázisa zárolva lehet (Chromium-család). A böngészőnek be kell lennie jelentkezve a YouTube-ra. Próbálja meg bezárni a böngészőt, másik böngészőre váltani, Fájl módra váltani, vagy kikapcsolni a sütiket.",
-				"explanationFile": "A sütifájl lehet, hogy üres, lejárt vagy rossz formátumú (az Arroxynak Netscape cookies.txt fájl kell). Próbálja újra exportálni a sütiket, másik fájlt választani, Böngésző módra váltani, vagy kikapcsolni a sütiket.",
+				"explanationFile": "A sütifájl lehet, hogy üres, lejárt vagy rossz formátumú (az Creelboxnak Netscape cookies.txt fájl kell). Próbálja újra exportálni a sütiket, másik fájlt választani, Böngésző módra váltani, vagy kikapcsolni a sütiket.",
 				"exploreOffer": {
-					"body": "Jelentkezzen be a Felfedezéssel, és az Arroxy újrapróbálja.",
+					"body": "Jelentkezzen be a Felfedezéssel, és az Creelbox újrapróbálja.",
 					"cta": "Bejelentkezés a Felfedezéssel",
 					"heading": "Ehhez a videóhoz YouTube-fiók kellhet"
 				},
 				"exploreRefused": {
-					"body": "Az Arroxy már megpróbálta a Felfedezésen keresztül bejelentkezve, így az újbóli bejelentkezés nem segít. Lehet, hogy a webhelynek van problémája, vagy ez a fiók nem tudja megnyitni. Próbálja újra később.",
+					"body": "Az Creelbox már megpróbálta a Felfedezésen keresztül bejelentkezve, így az újbóli bejelentkezés nem segít. Lehet, hogy a webhelynek van problémája, vagy ez a fiók nem tudja megnyitni. Próbálja újra később.",
 					"heading": "A webhely a Felfedezés-bejelentkezéssel is elutasította"
 				},
 				"exploreReuse": {
@@ -921,22 +921,22 @@
 					"heading": "Ehhez a videóhoz YouTube-fiók kellhet"
 				},
 				"exploreSignIn": {
-					"body": "Ha ehhez a videóhoz YouTube-fiók kell, jelentkezzen be a Felfedezésben, és próbálja újra. Az Arroxy ezt a bejelentkezést csak akkor használja, ha a letöltéshez szükséges.",
+					"body": "Ha ehhez a videóhoz YouTube-fiók kell, jelentkezzen be a Felfedezésben, és próbálja újra. Az Creelbox ezt a bejelentkezést csak akkor használja, ha a letöltéshez szükséges.",
 					"cta": "Bejelentkezés a Felfedezésben",
 					"heading": "Ehhez a videóhoz YouTube-fiók kellhet"
 				},
 				"exploreSignedIn": {
-					"body": "Ha ehhez a videóhoz fiók kell, az Arroxy automatikusan a Felfedezés-bejelentkezését használja. Lehet, hogy más okból nem érhető el.",
+					"body": "Ha ehhez a videóhoz fiók kell, az Creelbox automatikusan a Felfedezés-bejelentkezését használja. Lehet, hogy más okból nem érhető el.",
 					"heading": "Bejelentkezve a Felfedezésben"
 				},
 				"exploreSite": {
 					"heading": "Ehhez a hivatkozáshoz fiók kellhet itt: {{host}}",
 					"offerBody": "Jelentkezzen be ide: {{host}} a Felfedezéssel, majd próbálja újra.",
-					"signInBody": "Jelentkezzen be ide: {{host}} a Felfedezésben, majd próbálja újra. Az Arroxy ezt a bejelentkezést csak akkor használja, ha a letöltéshez szükséges."
+					"signInBody": "Jelentkezzen be ide: {{host}} a Felfedezésben, majd próbálja újra. Az Creelbox ezt a bejelentkezést csak akkor használja, ha a letöltéshez szükséges."
 				},
 				"heading": "A sütik lehetnek az okai",
 				"needsCookies": {
-					"body": "Az Arroxy nem tudta elérni ezt a videót hitelesítés nélkül. Állítsa be a sütiket a speciális beállításokban – adjon meg egy böngészőt, amelybe már be van jelentkezve, vagy importáljon egy cookies.txt fájlt.",
+					"body": "Az Creelbox nem tudta elérni ezt a videót hitelesítés nélkül. Állítsa be a sütiket a speciális beállításokban – adjon meg egy böngészőt, amelybe már be van jelentkezve, vagy importáljon egy cookies.txt fájlt.",
 					"heading": "Ehhez a webhelyhez bejelentkezés szükséges"
 				},
 				"openSettingsCta": "Sütibeállítások megnyitása",
@@ -1016,7 +1016,7 @@
 				"sessionNote": "A(z) {{site}} akár egy óráig is fenntarthatja ezt a korlátozást.",
 				"tryNowCta": "Próba most",
 				"waitOver": "A várakozásnak vége, újra próbálkozhat.",
-				"waitUntil": "Az Arroxy {{time}}-ig vár, mielőtt újra megkérdezné a(z) {{site}} webhelyet, hogy a korlátozás feloldódhasson."
+				"waitUntil": "Az Creelbox {{time}}-ig vár, mielőtt újra megkérdezné a(z) {{site}} webhelyet, hogy a korlátozás feloldódhasson."
 			},
 			"resolutionUnknown": "Ismeretlen felbontás",
 			"savesAs": {
@@ -1534,12 +1534,12 @@
 				"unit": "letöltés"
 			},
 			"concurrentProbes": {
-				"description": "Hány hivatkozás adatait kéri le egyszerre az Arroxy a letöltés előtt. A kevesebb kíméletesebb azokhoz a webhelyekhez, amelyek blokkolják a forgalmas kapcsolatokat. Az Interaktív letöltésben megnyitott hivatkozás mindig előre kerül.",
+				"description": "Hány hivatkozás adatait kéri le egyszerre az Creelbox a letöltés előtt. A kevesebb kíméletesebb azokhoz a webhelyekhez, amelyek blokkolják a forgalmas kapcsolatokat. Az Interaktív letöltésben megnyitott hivatkozás mindig előre kerül.",
 				"label": "Egyszerre ellenőrzött hivatkozások",
 				"unit": "hivatkozás"
 			},
 			"cookies": {
-				"banWarning": "Az olyan webhelyek, mint a YouTube, megjelölhetik – és olykor ki is tilthatják – azokat a fiókokat, amelyek sütijeit az Arroxyhoz hasonló letöltőeszközök használják. Ha lehet, használjon eldobható fiókot.",
+				"banWarning": "Az olyan webhelyek, mint a YouTube, megjelölhetik – és olykor ki is tilthatják – azokat a fiókokat, amelyek sütijeit az Creelboxhoz hasonló letöltőeszközök használják. Ha lehet, használjon eldobható fiókot.",
 				"browserHelp": "A sütiket közvetlenül a böngészőből olvassa be. A Chromium-családú böngészőknek zárva kell lenniük.",
 				"browserLabel": "Böngésző",
 				"browserPlaceholder": "Válasszon böngészőt…",
@@ -1588,7 +1588,7 @@
 					"video": "Videók",
 					"videoPlaylist": "Videólejátszási listák"
 				},
-				"heading": "Mit tölthet le az Arroxy",
+				"heading": "Mit tölthet le az Creelbox",
 				"youtube": {
 					"channel": "Csatornák",
 					"heading": "YouTube",
@@ -1607,11 +1607,11 @@
 				"globalLabel": "Globális billentyűparancs",
 				"recording": "Nyomja meg a billentyűket…",
 				"reset": "Alapértelmezés visszaállítása",
-				"sectionDescription": "Bármely alkalmazásból letölti a kimásolt hivatkozást, az Arroxy megnyitása nélkül.",
+				"sectionDescription": "Bármely alkalmazásból letölti a kimásolt hivatkozást, az Creelbox megnyitása nélkül.",
 				"sectionTitle": "Globális gyorsbillentyű",
 				"test": "Teszt",
 				"toggle": "Globális gyorsbillentyű engedélyezése",
-				"toggleDescriptionDetail": "Másoljon ki egy videóhivatkozást bármelyik alkalmazásban, és nyomja meg a billentyűparancsot: az Arroxy az aktív profillal sorba állítja – ablakváltás nélkül. Egy lejátszási listában lévő videóra mutató hivatkozás a videót tölti le."
+				"toggleDescriptionDetail": "Másoljon ki egy videóhivatkozást bármelyik alkalmazásban, és nyomja meg a billentyűparancsot: az Creelbox az aktív profillal sorba állítja – ablakváltás nélkül. Egy lejátszási listában lévő videóra mutató hivatkozás a videót tölti le."
 			},
 			"interactiveDownload": "Interaktív letöltés",
 			"interactiveDownloadAsks": "Interaktív letöltés…",
@@ -1626,7 +1626,7 @@
 			},
 			"mascotBusy": "Letöltés a háttérben… többfeladatos vagyok 😎",
 			"mascotCollection": "A Gyors a betöltött elemeket a(z) {{profileName}} profillal állítja sorba. Az Interaktívval előbb megvizsgálhatja vagy kijelölheti az elemeket.",
-			"mascotIdle": "Dobjon be egy hivatkozást, és az Arroxy letölti ✨",
+			"mascotIdle": "Dobjon be egy hivatkozást, és az Creelbox letölti ✨",
 			"mascotSingle": "A Gyors egy letöltést indít a(z) {{profileName}} profillal. Egyszeri módosításokhoz használja az Interaktívot.",
 			"mascotVideoInList": "Ez a hivatkozás egy videót és a listát jelöli, amelyben van: csak a videót töltse le, vagy a listát.",
 			"nativeAudioPreference": {
@@ -1636,7 +1636,7 @@
 				"surround": "Térhatású / Dolby előnyben"
 			},
 			"networkPacing": {
-				"description": "Kis várakozásokat iktat be az egyes letöltések során, hogy az Arroxy ne terhelje túl agresszíven a webhelyet. Az értékek másodpercben vannak megadva.",
+				"description": "Kis várakozásokat iktat be az egyes letöltések során, hogy az Creelbox ne terhelje túl agresszíven a webhelyet. Az értékek másodpercben vannak megadva.",
 				"fields": {
 					"maxSleepInterval": "Szünet a média indítása előtt: max.",
 					"sleepInterval": "Szünet a média indítása előtt: min.",
@@ -1644,7 +1644,7 @@
 					"sleepSubtitles": "Várakozás a feliratfájlok előtt"
 				},
 				"heading": "Kíméletes letöltés",
-				"presetLabel": "Mennyire legyen óvatos az Arroxy?",
+				"presetLabel": "Mennyire legyen óvatos az Creelbox?",
 				"presets": {
 					"balanced": "Kiegyensúlyozott",
 					"careful": "Óvatos",
@@ -1657,15 +1657,15 @@
 					"balanced": "Alapértelmezett. Rövid szüneteket iktat be a kérések között és a média indítása előtt.",
 					"careful": "Hosszabb szüneteket iktat be nagy lejátszási listákhoz vagy gyakran korlátozott hálózatokhoz.",
 					"custom": "Maga hangolhatja a letöltésenkénti speciális vezérlőket.",
-					"off": "Csak azokat a kis alapszüneteket használja, amelyeket az Arroxy a médiához és a feliratokhoz megtart."
+					"off": "Csak azokat a kis alapszüneteket használja, amelyeket az Creelbox a médiához és a feliratokhoz megtart."
 				},
 				"units": {
 					"seconds": "mp"
 				}
 			},
 			"openedLink": {
-				"added": "Hivatkozás megnyitva az Arroxyban",
-				"replaced": "Lecserélve az Arroxyban megnyitott hivatkozásra"
+				"added": "Hivatkozás megnyitva az Creelboxban",
+				"replaced": "Lecserélve az Creelboxban megnyitott hivatkozásra"
 			},
 			"pasteLink": "Hivatkozás beillesztése",
 			"placeholder": "https://...",
@@ -1677,7 +1677,7 @@
 				"customDialogSave": "Korlát mentése",
 				"customDialogTitle": "Egyéni lejátszási lista vizsgálati korlát",
 				"customValue": "Egyéni: {{count}} elem",
-				"description": "Legfeljebb ennyi bejegyzést tölt be az Arroxy, amikor lejátszási listát, csatornát vagy keresési eredményt nyit meg.",
+				"description": "Legfeljebb ennyi bejegyzést tölt be az Creelbox, amikor lejátszási listát, csatornát vagy keresési eredményt nyit meg.",
 				"invalid": "Egész számot adjon meg 1 és 5000 között",
 				"label": "Vizsgálandó lejátszási listaelemek",
 				"option": "{{count}} elem"
@@ -1689,7 +1689,7 @@
 				"applyReload": "Alkalmazás és újratöltés",
 				"cancel": "Mégse",
 				"change": "Módosítás",
-				"dialogDescription": "Válassza ki, mit töltsön be az Arroxy ebből a lejátszási listából.",
+				"dialogDescription": "Válassza ki, mit töltsön be az Creelbox ebből a lejátszási listából.",
 				"dialogTitle": "Lejátszási lista tartománya",
 				"emptyTitle": "Nincs videó ebben a tartományban",
 				"first": "Első",
@@ -1775,7 +1775,7 @@
 			"quickSingleOnly": "A kezdéshez illesszen be egy videó-, lejátszási lista-, csatorna- vagy keresési URL-t.",
 			"reports": {
 				"toggle": "Névtelen jelzés és beállítási jelentések küldése",
-				"toggleDescription": "Nincs követés. Naponta egyszer egy névtelen jelzés elküldi az alkalmazás verzióját, a telepítési csatornát, az operációs rendszert, a nyelvet, az országot és hozzávetőlegesen azt, mikor telepítették az Arroxyt, hogy megszámolhassuk az aktív és az új felhasználókat. Amikor az Arroxy beállítja vagy frissíti a letöltőmotort vagy a médiaeszközöket, azt is jelenti, hogy sikerült-e, és nagyjából mennyi ideig tartott. Azonosítók, URL-ek, videócímek vagy fájlnevek nincsenek benne."
+				"toggleDescription": "Nincs követés. Naponta egyszer egy névtelen jelzés elküldi az alkalmazás verzióját, a telepítési csatornát, az operációs rendszert, a nyelvet, az országot és hozzávetőlegesen azt, mikor telepítették az Creelboxt, hogy megszámolhassuk az aktív és az új felhasználókat. Amikor az Creelbox beállítja vagy frissíti a letöltőmotort vagy a médiaeszközöket, azt is jelenti, hogy sikerült-e, és nagyjából mennyi ideig tartott. Azonosítók, URL-ek, videócímek vagy fájlnevek nincsenek benne."
 			},
 			"settings": {
 				"behaviorDescription": "Globális viselkedés, amely a profilvezérelt letöltéseket is érinti.",
@@ -1793,9 +1793,9 @@
 				},
 				"modeDescription": "Mindkét stílus világos és sötét változatban is elérhető.",
 				"modeLabel": "Stílus",
-				"panelDescription": "Az Arroxy megjelenése. A világos és sötét mód között a láblécben válthat.",
+				"panelDescription": "Az Creelbox megjelenése. A világos és sötét mód között a láblécben válthat.",
 				"panelTitle": "Megjelenés",
-				"unavailableNotice": "A(z) {{style}} grafikus gyorsítást igényel, amely jelenleg nem érhető el, ezért az Arroxy a(z) {{fallback}} stílust mutatja."
+				"unavailableNotice": "A(z) {{style}} grafikus gyorsítást igényel, amely jelenleg nem érhető el, ezért az Creelbox a(z) {{fallback}} stílust mutatja."
 			},
 			"tabs": {
 				"profiles": "Profilok",

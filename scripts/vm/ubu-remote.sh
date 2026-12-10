@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Runs ON the Ubuntu test VM. The Mac-side scripts ship this file over ssh and
 # call one subcommand per step (see _ubu-vm.sh), so nothing here is quoted
-# through an ssh command line. Everything it creates lives under ~/.arroxy-vm
+# through an ssh command line. Everything it creates lives under ~/.creelbox-vm
 # plus one .desktop file and, after a Flatpak build, a per-user Flatpak install;
 # `clean` removes all of it. Nothing needs root: Flatpak work uses --user.
 #
 #   check                          guest is arm64 with a logged-in Wayland session
-#   feed-start <port>              serve ~/.arroxy-vm/feed on 127.0.0.1:<port>
+#   feed-start <port>              serve ~/.creelbox-vm/feed on 127.0.0.1:<port>
 #   install <name>                 copy the feed AppImage to install/<name> + a .desktop entry
 #   launch <name> <cdp> <feed> [wayland-debug]
 #                                  start it in the desktop session with CDP and the local feed
@@ -15,25 +15,25 @@
 #                                  start the installed Flatpak in the desktop session with CDP
 #   app-id                         the Wayland app_id of the last launch (needs wayland-debug)
 #   launcher <file> <wmclass|->    a hand-made launcher for the installed AppImage (cleared by reset/clean)
-#   window-match                   which launcher GNOME Shell matched each Arroxy window to
+#   window-match                   which launcher GNOME Shell matched each Creelbox window to
 #   launcher-class <desktop-id>    StartupWMClass in GNOME's app index vs on disk
 #   gnome-unsafe-mode              one-time: make the next GNOME login run in unsafe mode (for window-match)
 #   wait-relaunch <epoch> <id>     wait until install/ no longer holds file <id> (inode:birth)
 #                                  and a live instance started at or after <epoch> runs
 #   log-updater                    the updater's lines from the app log
 #   state                          key=value report of install dir, .desktop and processes
-#   stop                           stop every Arroxy started from install/, and the test Flatpak
+#   stop                           stop every Creelbox started from install/, and the test Flatpak
 #   reset                          stop and tidy up, keeping the staged AppImage and yt-dlp cache
 #   clean                          stop, stop the feed, delete everything this script made
 #                                  (including the installed test Flatpak, not the runtimes)
 set -euo pipefail
 
-BASE="$HOME/.arroxy-vm"
+BASE="$HOME/.creelbox-vm"
 FEED="$BASE/feed"
 INSTALL="$BASE/install"
-DESKTOP="$HOME/.local/share/applications/arroxy-vm-test.desktop"
+DESKTOP="$HOME/.local/share/applications/creelbox-vm-test.desktop"
 RUNTIME_DIR="/run/user/$(id -u)"
-FLATPAK_ID=io.github.antonio_orionus.Arroxy
+FLATPAK_ID=io.github.MFayizE.Creelbox
 
 die() {
 	echo "ubu-remote: $*" >&2
@@ -108,7 +108,7 @@ cmd_install() {
 	seed_profile "$BASE/userdata"
 	cp "$source" "$INSTALL/$name"
 	chmod +x "$INSTALL/$name"
-	printf '[Desktop Entry]\nType=Application\nName=Arroxy (VM update test)\nExec=%s\n' "$INSTALL/$name" >"$DESKTOP"
+	printf '[Desktop Entry]\nType=Application\nName=Creelbox (VM update test)\nExec=%s\n' "$INSTALL/$name" >"$DESKTOP"
 }
 
 # Over ssh none of the session variables are set, and Electron falls back to
@@ -146,7 +146,7 @@ seed_profile() {
 cmd_launch() {
 	local name="$1" cdp_port="$2" feed_port="$3"
 	export_session_env "${4:-}"
-	ELECTRON_USER_DATA="$BASE/userdata" ARROXY_UPDATE_FEED_URL="http://127.0.0.1:$feed_port/" \
+	ELECTRON_USER_DATA="$BASE/userdata" CREELBOX_UPDATE_FEED_URL="http://127.0.0.1:$feed_port/" \
 		setsid "$INSTALL/$name" --remote-debugging-port="$cdp_port" </dev/null >"$BASE/app.log" 2>&1 &
 	wait_for_cdp "$cdp_port"
 }
@@ -165,7 +165,7 @@ cmd_launcher() {
 	[[ -n $exe ]] || die "nothing installed; run install first"
 	mkdir -p "$(dirname "$DESKTOP")"
 	{
-		printf '[Desktop Entry]\nType=Application\nName=Arroxy (VM launcher test)\nExec=%s\n' "$exe"
+		printf '[Desktop Entry]\nType=Application\nName=Creelbox (VM launcher test)\nExec=%s\n' "$exe"
 		[[ $wm_class != - ]] && printf 'StartupWMClass=%s\n' "$wm_class"
 	} >"$(dirname "$DESKTOP")/$file_name"
 	echo "$file_name" >>"$BASE/launchers.list"
@@ -184,13 +184,13 @@ shell_eval() {
 }
 
 # GNOME Shell's own answer to "which launcher is this window", per open
-# Arroxy window: `<app_id> -> <launcher id>`, or `-> window:N` when nothing
+# Creelbox window: `<app_id> -> <launcher id>`, or `-> window:N` when nothing
 # matched (a generic icon and its own taskbar group). Needs gnome-unsafe-mode.
 cmd_window_match() {
 	local js reply
 	# gdbus parses its argument as GVariant text, which turns a "\n" escape into
 	# a raw line break inside the JS string; matches are joined with " | ".
-	js='global.get_window_actors().map(a => a.meta_window).filter(w => (w.get_wm_class() || "").toLowerCase().includes("arroxy")).map(w => { const app = imports.gi.Shell.WindowTracker.get_default().get_window_app(w); return w.get_wm_class() + " -> " + (app ? app.get_id() : "none"); }).join(" | ")'
+	js='global.get_window_actors().map(a => a.meta_window).filter(w => (w.get_wm_class() || "").toLowerCase().includes("creelbox")).map(w => { const app = imports.gi.Shell.WindowTracker.get_default().get_window_app(w); return w.get_wm_class() + " -> " + (app ? app.get_id() : "none"); }).join(" | ")'
 	reply=$(shell_eval "$js" 2>&1) || die "GNOME Shell refused Eval ($reply); run: scripts/vm/ubu-vm.sh gnome-unsafe-mode"
 	[[ $reply == "(true, "* ]] || die "GNOME Shell Eval failed: $reply"
 	# (true, '"a -> x | b -> y"') -> one match per line
@@ -227,7 +227,7 @@ cmd_gnome_unsafe_mode() {
 	local unit dropin
 	unit=$(systemctl --user list-units --no-legend --plain 'org.gnome.Shell@*.service' | awk '{print $1}' | head -1)
 	[[ -n $unit ]] || die "no running org.gnome.Shell@*.service user unit"
-	dropin="$HOME/.config/systemd/user/$unit.d/arroxy-unsafe-mode.conf"
+	dropin="$HOME/.config/systemd/user/$unit.d/creelbox-unsafe-mode.conf"
 	if [[ -f $dropin ]] && shell_eval 'global.context.unsafe_mode' 2>/dev/null | grep -q "'true'"; then
 		echo "already in unsafe mode"
 		return 0
@@ -251,8 +251,8 @@ cmd_flatpak_build() {
 	retry 3 flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 	retry 3 flatpak-builder --user --install-deps-from=flathub --force-clean --disable-rofiles-fuse \
 		--state-dir="$BASE/flatpak-state" --repo="$BASE/flatpak-repo" "$BASE/flatpak-build" "$manifest"
-	flatpak build-bundle --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo "$BASE/flatpak-repo" "$BASE/Arroxy-linux-arm64.flatpak" "$FLATPAK_ID"
-	echo "bundle: $BASE/Arroxy-linux-arm64.flatpak ($(du -h "$BASE/Arroxy-linux-arm64.flatpak" | cut -f1))"
+	flatpak build-bundle --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo "$BASE/flatpak-repo" "$BASE/Creelbox-linux-arm64.flatpak" "$FLATPAK_ID"
+	echo "bundle: $BASE/Creelbox-linux-arm64.flatpak ($(du -h "$BASE/Creelbox-linux-arm64.flatpak" | cut -f1))"
 	if [[ $install == install ]]; then
 		# Not `install --reinstall`: that swaps the export symlink in place, and
 		# a running GNOME Shell keeps the old launcher data until the next login.
@@ -262,7 +262,7 @@ cmd_flatpak_build() {
 			flatpak uninstall --user --noninteractive -y "$FLATPAK_ID" >/dev/null
 			wait_for_shell_app "$FLATPAK_ID.desktop" missing
 		fi
-		retry 3 flatpak install --user --noninteractive -y "$BASE/Arroxy-linux-arm64.flatpak"
+		retry 3 flatpak install --user --noninteractive -y "$BASE/Creelbox-linux-arm64.flatpak"
 		wait_for_shell_app "$FLATPAK_ID.desktop" present
 		echo "installed: $(flatpak info --user "$FLATPAK_ID" | sed -n 's/^ *Version: //p')"
 	fi
@@ -285,7 +285,7 @@ wait_for_shell_app() {
 	echo "ubu-remote: GNOME did not see $id as $want within 30s" >&2
 }
 
-# Arroxy's Flatpak repo, end to end on the guest: scripts/flatpak/publish-repo.sh
+# Creelbox's Flatpak repo, end to end on the guest: scripts/flatpak/publish-repo.sh
 # (staged to $BASE by ubu-flatpak-repo-test.sh) publishes the built repo,
 # signed with a throwaway key, and the site is served on 127.0.0.1:<port>.
 REPO_SITE="$BASE/flatpak-site"
@@ -294,7 +294,7 @@ REPO_GNUPG="$BASE/flatpak-gnupg"
 repo_key() {
 	if [[ ! -d $REPO_GNUPG ]]; then
 		mkdir -p "$REPO_GNUPG" && chmod 700 "$REPO_GNUPG"
-		gpg --batch --homedir "$REPO_GNUPG" --passphrase '' --quick-gen-key 'Arroxy VM test repo <vm-test@arroxy.invalid>' rsa4096 sign never 2>/dev/null
+		gpg --batch --homedir "$REPO_GNUPG" --passphrase '' --quick-gen-key 'Creelbox VM test repo <vm-test@creelbox.invalid>' rsa4096 sign never 2>/dev/null
 	fi
 	gpg --homedir "$REPO_GNUPG" --list-secret-keys --with-colons | awk -F: '/^fpr/ {print $10; exit}'
 }
@@ -307,7 +307,7 @@ cmd_flatpak_repo_publish() {
 	local port="$1" key
 	key=$(repo_key)
 	bash "$BASE/publish-repo.sh" --repo "$BASE/flatpak-repo" --site "$REPO_SITE" --url "$(repo_url "$port")" \
-		--gpg-key "$key" --gpg-homedir "$REPO_GNUPG" --arch aarch64 --bundle "$BASE/Arroxy-repo.flatpak"
+		--gpg-key "$key" --gpg-homedir "$REPO_GNUPG" --arch aarch64 --bundle "$BASE/Creelbox-repo.flatpak"
 	if [[ -f $BASE/site.pid ]]; then kill "$(cat "$BASE/site.pid")" 2>/dev/null || true; fi
 	# Started from this shell, not a ( … & ) subshell: a subshell would hold the
 	# ssh session's stdout open until the server exits.
@@ -340,7 +340,7 @@ cmd_flatpak_uninstall_all() {
 			flatpak remote-delete --user --force "$remote" 2>/dev/null || true
 		fi
 	fi
-	flatpak remote-delete --user --force arroxy 2>/dev/null || true
+	flatpak remote-delete --user --force creelbox 2>/dev/null || true
 }
 
 # flatpak-install-ref <port> | flatpak-install-bundle — the two ways users install.
@@ -348,7 +348,7 @@ cmd_flatpak_install_ref() {
 	retry 3 flatpak install --user --noninteractive -y "$(repo_url "$1")/$FLATPAK_ID.flatpakref"
 }
 cmd_flatpak_install_bundle() {
-	retry 3 flatpak install --user --noninteractive -y "$BASE/Arroxy-repo.flatpak"
+	retry 3 flatpak install --user --noninteractive -y "$BASE/Creelbox-repo.flatpak"
 }
 
 # flatpak-install-debug — the .Debug extension from the app's own remote. A
@@ -368,12 +368,12 @@ cmd_flatpak_install_old_bundle() {
 		"$BASE/flatpak-repo" "$BASE/old-style.flatpak" "$FLATPAK_ID" master
 	retry 3 flatpak install --user --noninteractive -y "$BASE/old-style.flatpak" >/dev/null
 	rm -f "$BASE/old-style.flatpak"
-	mkdir -p "$HOME/.var/app/$FLATPAK_ID/config/arroxy"
-	echo marker >"$HOME/.var/app/$FLATPAK_ID/config/arroxy/vm-test-marker"
+	mkdir -p "$HOME/.var/app/$FLATPAK_ID/config/creelbox"
+	echo marker >"$HOME/.var/app/$FLATPAK_ID/config/creelbox/vm-test-marker"
 }
 
 cmd_flatpak_marker() {
-	[[ -f $HOME/.var/app/$FLATPAK_ID/config/arroxy/vm-test-marker ]] && echo kept || echo lost
+	[[ -f $HOME/.var/app/$FLATPAK_ID/config/creelbox/vm-test-marker ]] && echo kept || echo lost
 }
 
 # flatpak-copies — how many installations hold the app (user + system).
@@ -407,7 +407,7 @@ cmd_flatpak_launch() {
 	for arg in "$@"; do
 		case "$arg" in
 			wayland-debug) debug=wayland-debug ;;
-			[0-9]*) run_args+=(--env=ARROXY_UPDATE_FEED_URL="http://127.0.0.1:$arg/") ;;
+			[0-9]*) run_args+=(--env=CREELBOX_UPDATE_FEED_URL="http://127.0.0.1:$arg/") ;;
 			*) die "flatpak-launch: unknown argument $arg" ;;
 		esac
 	done
@@ -470,11 +470,11 @@ cmd_state() {
 }
 
 # The runtimes plus the Electron processes they mounted. The mount path names
-# only the AppImage ("Arroxy"), so this also stops any other AppImage Arroxy on
+# only the AppImage ("Creelbox"), so this also stops any other AppImage Creelbox on
 # the guest — acceptable on a dedicated test VM.
 app_pids() {
 	runtime_pids
-	pgrep -f '/tmp/[.]mount_Arroxy' || true
+	pgrep -f '/tmp/[.]mount_Creelbox' || true
 }
 
 cmd_stop() {
@@ -501,7 +501,7 @@ cmd_reset() {
 	cmd_stop
 	cmd_feed_stop
 	cmd_launchers_clear
-	rm -rf "$INSTALL" "$DESKTOP" "$HOME/.cache/arroxy-updater" "$BASE"/*.log
+	rm -rf "$INSTALL" "$DESKTOP" "$HOME/.cache/creelbox-updater" "$BASE"/*.log
 	echo reset
 }
 
@@ -514,7 +514,7 @@ cmd_clean() {
 	# The test Flatpak and its remote go too; the Flathub runtimes stay (large,
 	# shared, and needed again by the next build).
 	if command -v flatpak >/dev/null; then cmd_flatpak_uninstall_all; fi
-	rm -rf "$BASE" "$DESKTOP" "$HOME/.cache/arroxy-updater"
+	rm -rf "$BASE" "$DESKTOP" "$HOME/.cache/creelbox-updater"
 	echo cleaned
 }
 

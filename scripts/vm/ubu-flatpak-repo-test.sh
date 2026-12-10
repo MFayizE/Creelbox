@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# End-to-end check of Arroxy's Flatpak repo on the Ubuntu ARM64 test VM, with
+# End-to-end check of Creelbox's Flatpak repo on the Ubuntu ARM64 test VM, with
 # scripts/flatpak/publish-repo.sh — the script the release workflow runs — and
 # a throwaway signing key:
 #
@@ -11,22 +11,22 @@
 #
 # Every check reads Flatpak's own state (origin remote, its URL, GPG
 # verification, installed commit). Needs a Flatpak built by
-# scripts/vm/ubu-flatpak-build.sh (its repo at ~/.arroxy-vm/flatpak-repo).
+# scripts/vm/ubu-flatpak-build.sh (its repo at ~/.creelbox-vm/flatpak-repo).
 #
 # Usage: scripts/vm/ubu-flatpak-repo-test.sh
 set -euo pipefail
 # shellcheck source=scripts/vm/_ubu-vm.sh
 source "$(dirname "$0")/_ubu-vm.sh"
 
-PORT="${ARROXY_UBU_REPO_PORT:-8766}"
+PORT="${CREELBOX_UBU_REPO_PORT:-8766}"
 URL="http://127.0.0.1:$PORT/repo/"
 
 ubu_vm_check
-ssh -o BatchMode=yes "$UBU_VM_HOST" 'test -d .arroxy-vm/flatpak-repo/objects' || {
+ssh -o BatchMode=yes "$UBU_VM_HOST" 'test -d .creelbox-vm/flatpak-repo/objects' || {
 	echo "no built Flatpak repo on the VM — run scripts/vm/ubu-flatpak-build.sh first" >&2
 	exit 1
 }
-scp -q "$UBU_REPO_ROOT/scripts/flatpak/publish-repo.sh" "$UBU_VM_HOST:.arroxy-vm/publish-repo.sh"
+scp -q "$UBU_REPO_ROOT/scripts/flatpak/publish-repo.sh" "$UBU_VM_HOST:.creelbox-vm/publish-repo.sh"
 
 failures=0
 check() {
@@ -52,7 +52,7 @@ install_and_update() {
 	fi
 	state="$(ubu_remote flatpak-origin)"
 	echo "        installed: $state"
-	check "installed with Arroxy's repo as its origin" "$([[ $(field url "$state") == "$URL" ]] && echo 1)"
+	check "installed with Creelbox's repo as its origin" "$([[ $(field url "$state") == "$URL" ]] && echo 1)"
 	check "updates are GPG-verified" "$([[ $(field gpg "$state") == verify ]] && echo 1)"
 	check "every ref is signed (the .Debug extension installs from the verified remote)" "$(ubu_remote flatpak-install-debug >/dev/null 2>&1 && echo 1)"
 	before="$(field commit "$state")"
@@ -71,13 +71,13 @@ install_and_update "install from the bundle:" ubu_remote flatpak-install-bundle
 
 # 4. The one-line install: scripts/install.sh --flatpak, piped into the guest's
 # sh (dash) exactly like `curl … | sh -s -- --flatpak`, against the local repo.
-REF="http://127.0.0.1:$PORT/io.github.antonio_orionus.Arroxy.flatpakref"
+REF="http://127.0.0.1:$PORT/io.github.MFayizE.Creelbox.flatpakref"
 # install_script [args...] — runs the script; retries only on the guest's
 # known flaky Flathub TLS, so a real failure still fails.
 install_script() {
 	local out
 	for _ in 1 2 3; do
-		out="$(ssh -o BatchMode=yes "$UBU_VM_HOST" "ARROXY_FLATPAKREF=${SCRIPT_REF:-$REF} sh -s -- $*" <"$UBU_REPO_ROOT/scripts/install.sh" 2>&1)" && {
+		out="$(ssh -o BatchMode=yes "$UBU_VM_HOST" "CREELBOX_FLATPAKREF=${SCRIPT_REF:-$REF} sh -s -- $*" <"$UBU_REPO_ROOT/scripts/install.sh" 2>&1)" && {
 			printf '%s\n' "$out"
 			return 0
 		}
@@ -93,7 +93,7 @@ script_case() {
 	if out="$(install_script --flatpak)"; then
 		state="$(ubu_remote flatpak-origin)"
 		check "it says: $expect" "$(grep -qF "$expect" <<<"$out" && echo 1)"
-		check "installed from Arroxy's repo, GPG-verified" "$([[ $(field url "$state") == "$URL" && $(field gpg "$state") == verify ]] && echo 1)"
+		check "installed from Creelbox's repo, GPG-verified" "$([[ $(field url "$state") == "$URL" && $(field gpg "$state") == verify ]] && echo 1)"
 		check "exactly one copy" "$([[ $(ubu_remote flatpak-copies) == 1 ]] && echo 1)"
 	else
 		printf '%s\n' "$out" | tail -3 | sed 's/^/        /'
@@ -102,7 +102,7 @@ script_case() {
 }
 
 ubu_remote flatpak-uninstall-all
-script_case "fresh install" "Installing Arroxy from its Flatpak repo"
+script_case "fresh install" "Installing Creelbox from its Flatpak repo"
 script_case "run again" "already installed from its Flatpak repo; updating"
 ubu_remote flatpak-uninstall-all
 ubu_remote flatpak-install-old-bundle
@@ -110,11 +110,11 @@ ubu_remote flatpak-install-old-bundle
 # the script never removes it first.
 echo "install script: old .flatpak copy, repo unreachable"
 before="$(ubu_remote flatpak-origin)"
-out="$(SCRIPT_REF="http://127.0.0.1:1/io.github.antonio_orionus.Arroxy.flatpakref" install_script --flatpak || true)"
+out="$(SCRIPT_REF="http://127.0.0.1:1/io.github.MFayizE.Creelbox.flatpakref" install_script --flatpak || true)"
 after="$(ubu_remote flatpak-origin)"
 check "the script reports the failure" "$(grep -q 'untouched\|still works' <<<"$out" && echo 1)"
 check "the old copy is still installed, unchanged ($(field remote "$after"), commit ${before##*commit=})" "$([[ $after == "$before" ]] && echo 1)"
-script_case "over a copy from an old .flatpak" "Moving the copy from an older .flatpak onto Arroxy's Flatpak repo"
+script_case "over a copy from an old .flatpak" "Moving the copy from an older .flatpak onto Creelbox's Flatpak repo"
 check "the old copy's settings survived" "$([[ $(ubu_remote flatpak-marker) == kept ]] && echo 1)"
 ubu_remote flatpak-repo-bump "$PORT" >/dev/null
 updated_before="$(field commit "$(ubu_remote flatpak-origin)")"
@@ -129,12 +129,12 @@ check "an unknown option is refused" "$(grep -q 'Unknown option: --bogus' <<<"$o
 # 5. The installed Flatpak itself: with a local feed announcing a newer release,
 # the in-app banner must hand out the same command step 2 just proved works.
 echo "in-app banner:"
-appimage="$UBU_REPO_ROOT/dist/Arroxy-linux-arm64.AppImage"
+appimage="$UBU_REPO_ROOT/dist/Creelbox-linux-arm64.AppImage"
 if [[ -f $appimage ]]; then
 	trap 'ubu_tunnel_close; ubu_remote stop >/dev/null || true' EXIT
 	ubu_vm_stage_feed "$appimage" 9.9.9
 	ubu_remote feed-start "$UBU_FEED_PORT"
-	command='flatpak update io.github.antonio_orionus.Arroxy'
+	command='flatpak update io.github.MFayizE.Creelbox'
 	if ubu_remote flatpak-launch "$UBU_CDP_PORT" "$UBU_FEED_PORT"; then
 		ubu_tunnel_open
 		check "the banner offers \`$command\`" "$(ubu_cdp wait-text "$command" --timeout 60000 >/dev/null && echo 1)"

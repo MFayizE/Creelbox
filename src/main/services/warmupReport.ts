@@ -7,8 +7,8 @@ import {DEPENDENCY_IDS, type DependencyDiagnostic, type DependencyId} from '@sha
 // heartbeat's collector, so the heartbeat keeps its slots and its meaning (one
 // hit per install per day). Every value is a coarse bucket with no spaces or
 // reserved characters; nothing identifies the install.
-export const WARMUP_REPORT_SITE_ID = 'arroxy-warmup'
-const HIT_HOST = 'https://desktop.arroxy'
+export const WARMUP_REPORT_SITE_ID = 'creelbox-warmup'
+const HIT_HOST = 'https://desktop.creelbox'
 const SEND_TIMEOUT_MS = 5_000
 
 // `first`: nothing managed was on disk when the warmup began; `update`: something was.

@@ -7,7 +7,7 @@ import {WARMUP_COMPLETED} from './logOracle.js'
 import {awaitWarmupSettled} from './warmupSettled.js'
 
 const STABLE_TAG = /^v(\d+)\.(\d+)\.(\d+)$/
-const REPO = 'antonio-orionus/Arroxy'
+const REPO = 'MFayizE/Creelbox'
 const PROFILE_WRITE_TIMEOUT_MS = 10 * 60 * 1000
 
 function parseStable(tag: string): [number, number, number] | null {
@@ -50,10 +50,10 @@ export function previousStableTag(tags: readonly string[], current: string): str
  */
 export function assetNameFor(platform: NodeJS.Platform, arch: string): string {
 	// electron-builder substitutes ${arch} verbatim, and only x64 AppImages are
-	// built — the name is 'Arroxy-linux-x64.AppImage', not the gnu triple.
-	if (platform === 'linux') return `Arroxy-linux-${arch}.AppImage`
-	if (platform === 'darwin') return `Arroxy-mac-${arch}.dmg`
-	return `Arroxy-win-${arch}-Portable.exe`
+	// built — the name is 'Creelbox-linux-x64.AppImage', not the gnu triple.
+	if (platform === 'linux') return `Creelbox-linux-${arch}.AppImage`
+	if (platform === 'darwin') return `Creelbox-mac-${arch}.dmg`
+	return `Creelbox-win-${arch}-Portable.exe`
 }
 
 function downloadAsset(tag: string, assetName: string, intoDir: string): string {
@@ -82,7 +82,7 @@ function unpackAsset(assetPath: string, workDir: string): string {
 			if (!appName) throw new Error(`no .app inside ${assetPath}`)
 			const copied = path.join(workDir, appName)
 			execFileSync('ditto', [path.join(mount, appName), copied])
-			return path.join(copied, 'Contents', 'MacOS', 'Arroxy')
+			return path.join(copied, 'Contents', 'MacOS', 'Creelbox')
 		} finally {
 			execFileSync('hdiutil', ['detach', mount, '-quiet'])
 		}
@@ -102,8 +102,8 @@ function unpackAsset(assetPath: string, workDir: string): string {
 	if (nestedPayload) {
 		execFileSync(sevenZip, ['x', '-y', `-o${unpacked}`, nestedPayload], {stdio: 'ignore'})
 	}
-	const exe = shallowestNamed(unpacked, /^Arroxy\.exe$/i)
-	if (!exe) throw new Error(`no Arroxy.exe reconstructed from ${assetPath}`)
+	const exe = shallowestNamed(unpacked, /^Creelbox\.exe$/i)
+	if (!exe) throw new Error(`no Creelbox.exe reconstructed from ${assetPath}`)
 	return exe
 }
 

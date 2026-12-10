@@ -143,7 +143,7 @@ function callAnswer(site: RawSite, category: Category): Answer {
 	const from = `call:${site.call}` as const
 	if (site.call === 'raise_login_required') {
 		const method = site.flags.loginMethod
-		// A password-only site takes a username and password, which Arroxy never passes.
+		// A password-only site takes a username and password, which Creelbox never passes.
 		if (method === 'password') return all({failureKind: 'loginRequired', accountHelps: 'no', action: 'none'}, from)
 		return all({failureKind: 'loginRequired', accountHelps: method === 'dynamic' ? 'maybe' : 'yes', action: 'signIn'}, from)
 	}

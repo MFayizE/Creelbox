@@ -1,4 +1,4 @@
-// Startup sweep for `.arroxy-temp` scratch directories that no longer belong to
+// Startup sweep for `.creelbox-temp` scratch directories that no longer belong to
 // anything.
 //
 // Every job directory is owned by a disposable that drains when the job
@@ -25,11 +25,11 @@ import {TEMP_DIR_NAME} from './cleanup.js'
 const logger = log.scope('downloads')
 
 // Job directories are named `jobId.slice(0, 8)` — the first block of a uuid.
-// Anything else under `.arroxy-temp` was not put there by us, and this sweep
+// Anything else under `.creelbox-temp` was not put there by us, and this sweep
 // does not get to delete files it cannot account for.
 const JOB_DIR_NAME = /^[0-9a-f]{8}$/i
 
-// A second Arroxy instance (another checkout, another window) can be mid-job in
+// A second Creelbox instance (another checkout, another window) can be mid-job in
 // the same output folder, and it holds its claim in its own process rather than
 // in our persisted queue. The age gate is what keeps that safe without a lock
 // file: its directory was created when its job started, and a job whose newest

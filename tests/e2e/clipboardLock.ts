@@ -11,7 +11,7 @@ import path from 'node:path'
 // `mkdir` is the mutex: it is atomic and fails with EEXIST when the directory
 // already exists, so exactly one holder wins. A plain file plus an existence
 // check would not be atomic.
-const LOCK_DIR = path.join(os.tmpdir(), 'arroxy-e2e-clipboard.lock')
+const LOCK_DIR = path.join(os.tmpdir(), 'creelbox-e2e-clipboard.lock')
 const OWNER_FILE = path.join(LOCK_DIR, 'owner')
 const POLL_MS = 50
 

@@ -7,7 +7,7 @@ import {isAbsolute} from 'node:path'
 // `filepath` is the file on disk. The log names it only through lines whose
 // wording varies by postprocessor, in the console's encoding. The file is
 // written in UTF-8 whatever the console's encoding is.
-export const FINAL_PATH_FILE_NAME = '_arroxy.final-path.txt'
+export const FINAL_PATH_FILE_NAME = '_creelbox.final-path.txt'
 
 // The bridge asks for it (the media plan's `output.report.finalPath`), relative
 // to the folder yt-dlp runs in, so no folder name can send it elsewhere.

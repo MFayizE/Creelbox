@@ -1,13 +1,17 @@
 {
-	"name": "arroxy",
+	"name": "creelbox",
 	"version": "0.7.4",
 	"private": true,
 	"description": "Free, open-source video downloader for YouTube and 2000+ other sites, with a built-in browser for sites that need a sign-in.",
 	"license": "GPL-3.0-or-later",
 	"author": {
-		"name": "Antonio Orionus",
-		"email": "orionusAI@proton.me",
-		"url": "https://x.com/OrionusAI"
+		"name": "Mohamed Fayis Elayodath",
+		"email": "mohdfayize@gmail.com",
+		"url": "https://github.com/MFayizE"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/MFayizE/Creelbox.git"
 	},
 	"workspaces": [
 		"packages/*"
@@ -19,7 +23,6 @@
 		"agents:sync": "bun scripts/agents-sync.ts",
 		"bootstrap": "bun scripts/dev-env.ts bootstrap",
 		"internal:save": "bun scripts/internal-docs.ts save",
-		"tally:webhooks": "bun scripts/tally-webhooks.ts",
 		"internal:sync": "bun scripts/internal-docs.ts link",
 		"repair": "bun scripts/dev-env.ts repair",
 		"doctor": "bun scripts/dev-env.ts doctor",
@@ -65,7 +68,7 @@
 		"dist:release:mac": "bun run clean && bun run build && electron-builder --mac --publish always",
 		"dist:release:linux": "bun run clean && bun run build && ELECTRON_BUILDER_COMPRESSION_LEVEL=5 electron-builder --linux --publish always",
 		"preview": "electron-vite preview",
-		"preview:installer": "electron-builder --mac dmg --arm64 --prepackaged dist/mac-arm64/Arroxy.app --publish never && node -e \"require('node:child_process').execFileSync('open', ['dist/Arroxy-mac-arm64.dmg'])\"",
+		"preview:installer": "electron-builder --mac dmg --arm64 --prepackaged dist/mac-arm64/Creelbox.app --publish never && node -e \"require('node:child_process').execFileSync('open', ['dist/Creelbox-mac-arm64.dmg'])\"",
 		"check:static": "bun run errors:build && vp check",
 		"check:shell": "node scripts/check-shell.mjs",
 		"check:tooling-parity": "node scripts/check-tooling-parity.mjs",
@@ -76,7 +79,6 @@
 		"check:selection-parity": "bun scripts/check-selection-parity.ts",
 		"check:pins": "node scripts/check-dependency-pins.mjs",
 		"check:filename-parity": "bun scripts/check-filename-parity.ts",
-		"check:donation-addresses": "node scripts/check-donation-addresses.mjs",
 		"check:changelog": "bun scripts/changelog.ts check",
 		"changelog:assemble": "bun scripts/changelog.ts assemble",
 		"deps:vuln": "bun scripts/depsVuln.ts",
@@ -84,8 +86,8 @@
 		"errors:build": "bun run --filter ytdlp-errors build",
 		"errors:check": "bun run --filter ytdlp-errors typecheck && bun run --filter ytdlp-errors test && bun run errors:build && bun run --filter ytdlp-errors pack:dry-run",
 		"bridge:check": "bun run errors:build && bun run --filter yt-dlp-bridge typecheck && bun run --filter yt-dlp-bridge test && bun run --filter yt-dlp-bridge build && bun run --filter yt-dlp-bridge pack:dry-run",
-		"control:check": "bun run --filter arroxy-control typecheck && bun run --filter arroxy-control test && bun run --filter arroxy-control build",
-		"mcp:check": "bun run --filter arroxy-mcp typecheck && bun run --filter arroxy-mcp test && bun run --filter arroxy-mcp build",
+		"control:check": "bun run --filter creelbox-control typecheck && bun run --filter creelbox-control test && bun run --filter creelbox-control build",
+		"mcp:check": "bun run --filter creelbox-mcp typecheck && bun run --filter creelbox-mcp test && bun run --filter creelbox-mcp build",
 		"packages:verify-metadata": "node scripts/check-package-publish-metadata.mjs",
 		"packages:check": "bun run errors:check && bun run bridge:check && bun run control:check && bun run mcp:check && bun run packages:verify-metadata",
 		"check": "vp run quality-gate",
@@ -145,7 +147,7 @@
 		"@tanstack/react-virtual": "3.14.17",
 		"@url-sanitize/clearurls": "2.0.2",
 		"@url-sanitize/core": "2.0.2",
-		"arroxy-control": "workspace:*",
+		"creelbox-control": "workspace:*",
 		"cacache": "21.0.1",
 		"class-variance-authority": "0.7.1",
 		"clsx": "2.1.1",
@@ -277,5 +279,5 @@
 		"vitest": "5.0.3",
 		"vite-plus": "1.1.0"
 	},
-	"desktopName": "arroxy.desktop"
+	"desktopName": "creelbox.desktop"
 }

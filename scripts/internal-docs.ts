@@ -1,4 +1,4 @@
-// Links every checkout to the maintainer-only `arroxy-internal` repo through a
+// Links every checkout to the maintainer-only `creelbox-internal` repo through a
 // gitignored `.internal` symlink. One clone sits next to the main checkout and
 // every worktree points at it, so an edit is visible everywhere at once.
 //   link (bootstrap): clone or fast-forward the shared clone, then link it; skips quietly without access.
@@ -15,7 +15,7 @@ import {syncAgents, syncPersonalInstructions} from './agents-sync.js'
 
 const run = promisify(execFile)
 const LINK_NAME = '.internal'
-const REPO_NAME = 'arroxy-internal'
+const REPO_NAME = 'creelbox-internal'
 // Never wait on a password prompt or an unknown host key: no access means skip.
 const GIT_ENV = {...process.env, GIT_TERMINAL_PROMPT: '0', GIT_SSH_COMMAND: 'ssh -o BatchMode=yes -o ConnectTimeout=10'}
 
@@ -61,7 +61,7 @@ async function git(args: string[], cwd: string): Promise<string> {
 }
 
 async function resolveInternalDir(repoRoot: string): Promise<string> {
-	if (process.env.ARROXY_INTERNAL_DIR) return path.resolve(process.env.ARROXY_INTERNAL_DIR)
+	if (process.env.CREELBOX_INTERNAL_DIR) return path.resolve(process.env.CREELBOX_INTERNAL_DIR)
 	return internalCheckoutDir(await git(['rev-parse', '--path-format=absolute', '--git-common-dir'], repoRoot))
 }
 

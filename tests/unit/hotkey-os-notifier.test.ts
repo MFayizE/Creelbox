@@ -17,7 +17,7 @@ describe('createSinkNotifier', () => {
 	})
 
 	it('appends each notification body as a line, creating parent dirs', () => {
-		dir = fs.mkdtempSync(path.join(os.tmpdir(), 'arroxy-sink-notifier-'))
+		dir = fs.mkdtempSync(path.join(os.tmpdir(), 'creelbox-sink-notifier-'))
 		const sinkPath = path.join(dir, 'nested', 'notifications.log')
 		const notifier = createSinkNotifier(sinkPath)
 
@@ -28,7 +28,7 @@ describe('createSinkNotifier', () => {
 	})
 
 	it('keeps multi-line bodies on one line so the spec can assert per-line', () => {
-		dir = fs.mkdtempSync(path.join(os.tmpdir(), 'arroxy-sink-notifier-'))
+		dir = fs.mkdtempSync(path.join(os.tmpdir(), 'creelbox-sink-notifier-'))
 		const sinkPath = path.join(dir, 'notifications.log')
 		const notifier = createSinkNotifier(sinkPath)
 

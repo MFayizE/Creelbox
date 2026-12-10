@@ -6,7 +6,7 @@ import log from 'electron-log/main.js'
 import {IPC_CHANNELS} from '@shared/ipc.js'
 import {detectInstallChannel} from '@main/installChannel.js'
 import {resolveUpdateFeed} from '@main/updateFeed.js'
-import {canMoveUnderHomebrew, installArroxyWithHomebrew, upgradeArroxyWithHomebrew} from '@main/services/binary/HomebrewRepair.js'
+import {canMoveUnderHomebrew, installCreelboxWithHomebrew, upgradeCreelboxWithHomebrew} from '@main/services/binary/HomebrewRepair.js'
 import type {InstallChannel, UpdateAvailablePayload, UpdateInstallResult} from '@shared/types.js'
 import type {QuitGate} from '@main/quitGate.js'
 
@@ -45,7 +45,7 @@ export function registerUpdaterHandlers(mainWindow: BrowserWindow, quitGate: Pic
 
 	// On Linux electron-updater only checks inside an AppImage ($APPIMAGE set);
 	// forceDevUpdateConfig is its one switch past that gate. Flatpak (updated from
-	// Arroxy's own Flatpak repo) and the tarball still need the banner to hear of
+	// Creelbox's own Flatpak repo) and the tarball still need the banner to hear of
 	// a release, and only the check runs: both are NON_INSTALLABLE, so nothing is
 	// ever downloaded. The switch also skips the "not packaged" guard, and an
 	// unpackaged Linux run (dev, `electron-vite preview`) reads as the tarball,
@@ -60,8 +60,8 @@ export function registerUpdaterHandlers(mainWindow: BrowserWindow, quitGate: Pic
 	// queries beta.yml (not latest.yml — which 404s on prerelease releases).
 	const {channel, allowPrerelease} = resolveUpdateChannel(app.getVersion())
 	const resolvedFeed = resolveUpdateFeed(process.env, channel)
-	if (resolvedFeed.kind === 'override') log.warn('[updater] reading releases from ARROXY_UPDATE_FEED_URL', resolvedFeed.feed)
-	if (resolvedFeed.kind === 'rejected') log.warn('[updater] ignoring ARROXY_UPDATE_FEED_URL: only loopback http(s) URLs without credentials are allowed')
+	if (resolvedFeed.kind === 'override') log.warn('[updater] reading releases from CREELBOX_UPDATE_FEED_URL', resolvedFeed.feed)
+	if (resolvedFeed.kind === 'rejected') log.warn('[updater] ignoring CREELBOX_UPDATE_FEED_URL: only loopback http(s) URLs without credentials are allowed')
 	autoUpdater.setFeedURL(resolvedFeed.feed)
 	autoUpdater.channel = channel
 	autoUpdater.allowDowngrade = false // channel setter silently sets allowDowngrade=true; override it
@@ -175,8 +175,8 @@ export function registerUpdaterHandlers(mainWindow: BrowserWindow, quitGate: Pic
 			return {ok: false, error: `install not supported for channel: ${installChannel}`}
 		}
 
-		if (installChannel === 'homebrew') return updateWithHomebrew(upgradeArroxyWithHomebrew)
-		if (installChannel === 'direct' && homebrewOnMac) return updateWithHomebrew(installArroxyWithHomebrew)
+		if (installChannel === 'homebrew') return updateWithHomebrew(upgradeCreelboxWithHomebrew)
+		if (installChannel === 'direct' && homebrewOnMac) return updateWithHomebrew(installCreelboxWithHomebrew)
 
 		const {promise, resolve} = Promise.withResolvers<UpdateInstallResult>()
 		pendingInstall = resolve

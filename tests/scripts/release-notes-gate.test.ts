@@ -65,7 +65,7 @@ echo "unexpected gh call: $*" >&2; exit 1
 	// The tag commit carries `atTag`; main later moves to `onMain`, or drops
 	// CHANGELOG.md when it is null.
 	async function publish(version: string, atTag: string, onMain: string | null): Promise<{status: number | null; notes: string; output: string}> {
-		const root = await fs.mkdtemp(path.join(os.tmpdir(), 'arroxy-publish-notes-'))
+		const root = await fs.mkdtemp(path.join(os.tmpdir(), 'creelbox-publish-notes-'))
 		tempDirs.push(root)
 		const git = (cwd: string, ...args: string[]): string => {
 			const result = spawnSync('git', args, {cwd, env: {...process.env, ...ENV}, encoding: 'utf8'})

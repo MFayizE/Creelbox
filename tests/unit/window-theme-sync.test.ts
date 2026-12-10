@@ -132,9 +132,9 @@ describe('watchSystemThemeBackground', () => {
 })
 
 describe('applyNativeThemeSource', () => {
-	// Arroxy resolves its own theme with a CSS class, so Chromium's
+	// Creelbox resolves its own theme with a CSS class, so Chromium's
 	// prefers-color-scheme (what the Explore view's page reads) only follows
-	// Arroxy if the native theme source is pinned to the same choice.
+	// Creelbox if the native theme source is pinned to the same choice.
 	it('pins the native theme to a user-chosen theme', () => {
 		const nativeTheme = {themeSource: 'system' as 'system' | 'light' | 'dark'}
 

@@ -90,14 +90,14 @@ export function computeDefaultRendererPort(repoRoot: string): number {
 
 export function resolveDevEnv(input: {repoRoot: string; env?: Record<string, string | undefined>}): DevEnvPaths {
 	const env = input.env ?? process.env
-	const rendererPortOverride = nonBlankOverride(env.ARROXY_RENDERER_PORT)
+	const rendererPortOverride = nonBlankOverride(env.CREELBOX_RENDERER_PORT)
 	const electronUserDataOverride = nonBlankOverride(env.ELECTRON_USER_DATA)
-	const tmpDirOverride = nonBlankOverride(env.ARROXY_DEV_TMP)
+	const tmpDirOverride = nonBlankOverride(env.CREELBOX_DEV_TMP)
 
 	return {
 		repoRoot: input.repoRoot,
 		rendererHost: RENDERER_HOST,
-		rendererPort: rendererPortOverride ? parsePort(rendererPortOverride, 'ARROXY_RENDERER_PORT') : computeDefaultRendererPort(input.repoRoot),
+		rendererPort: rendererPortOverride ? parsePort(rendererPortOverride, 'CREELBOX_RENDERER_PORT') : computeDefaultRendererPort(input.repoRoot),
 		rendererPortSource: rendererPortOverride ? 'override' : 'computed',
 		electronUserData: electronUserDataOverride ?? path.join(input.repoRoot, '.electron-user-data', 'dev'),
 		electronUserDataSource: electronUserDataOverride ? 'override' : 'computed',
@@ -238,7 +238,7 @@ async function ensureDevDirs(env: DevEnvPaths): Promise<void> {
 }
 
 function buildChildEnv(env: DevEnvPaths): NodeJS.ProcessEnv {
-	return {...process.env, ARROXY_RENDERER_PORT: String(env.rendererPort), ELECTRON_USER_DATA: env.electronUserData, ARROXY_DEV_TMP: env.tmpDir, TMPDIR: env.tmpDir, TMP: env.tmpDir, TEMP: env.tmpDir}
+	return {...process.env, CREELBOX_RENDERER_PORT: String(env.rendererPort), ELECTRON_USER_DATA: env.electronUserData, CREELBOX_DEV_TMP: env.tmpDir, TMPDIR: env.tmpDir, TMP: env.tmpDir, TEMP: env.tmpDir}
 }
 
 export async function spawnChecked(command: string, args: string[], options: SpawnOptions & {cwd: string; env: NodeJS.ProcessEnv}): Promise<void> {
@@ -562,7 +562,7 @@ async function runDoctor(json: boolean): Promise<void> {
 async function assertOverridePortAvailable(env: DevEnvPaths): Promise<void> {
 	if (env.rendererPortSource !== 'override') return
 	if (await isPortAvailable(env.rendererHost, env.rendererPort)) return
-	throw new Error(`ARROXY_RENDERER_PORT ${env.rendererPort} is already in use on ${env.rendererHost}`)
+	throw new Error(`CREELBOX_RENDERER_PORT ${env.rendererPort} is already in use on ${env.rendererHost}`)
 }
 
 export async function assertLauncherPortAvailable(env: DevEnvPaths, launcher: LauncherName): Promise<void> {
@@ -638,10 +638,10 @@ export function applyElectronLauncherEnv(env: NodeJS.ProcessEnv, options: Launch
 	// debugging. Packaged builds never pass through this launcher.
 	childEnv.YTDLP_MCP_UNREDACTED ??= '1'
 
-	if (options.gpu === 'force') childEnv.ARROXY_GPU_MODE = 'force'
+	if (options.gpu === 'force') childEnv.CREELBOX_GPU_MODE = 'force'
 	if (options.gpu === 'swiftshader') {
-		childEnv.ARROXY_GPU_MODE = 'swiftshader'
-		childEnv.ARROXY_BACKDROP_SOFTWARE = '1'
+		childEnv.CREELBOX_GPU_MODE = 'swiftshader'
+		childEnv.CREELBOX_BACKDROP_SOFTWARE = '1'
 	}
 
 	return childEnv
@@ -652,9 +652,9 @@ export function anonymousDevUserData(electronUserData: string): string {
 	return path.join(path.dirname(electronUserData), `${path.basename(electronUserData)}-anon`)
 }
 
-// The Explore partition's folder (EXPLORE_PARTITION, `persist:arroxy-explore`).
+// The Explore partition's folder (EXPLORE_PARTITION, `persist:creelbox-explore`).
 // Hardcoded: this script runs before dependencies exist and imports no app code.
-const EXPLORE_PARTITION_DIR = path.join('Partitions', 'arroxy-explore')
+const EXPLORE_PARTITION_DIR = path.join('Partitions', 'creelbox-explore')
 
 // Explore opens straight onto YouTube: the first-run notice and the first-open
 // cookie-mode switch are marked done, and downloads use no cookies (the nudge
@@ -738,7 +738,7 @@ async function runLauncher(args: string[]): Promise<void> {
 	if (launcher === 'screenshots') {
 		// `--locales de,fr` (or `all`) picks the UI languages; other arguments go to Playwright, e.g. `-g "Bulk URLs"` to retake one shot.
 		const {locales, rest} = takeLocalesFlag(launcherArgs)
-		await spawnChecked(commandName('bun'), ['run', 'playwright', 'test', '--config', 'playwright.screenshots.config.ts', ...rest], {cwd: repoRoot, env: locales === null ? baseEnv : {...baseEnv, ARROXY_SHOT_LOCALES: locales}})
+		await spawnChecked(commandName('bun'), ['run', 'playwright', 'test', '--config', 'playwright.screenshots.config.ts', ...rest], {cwd: repoRoot, env: locales === null ? baseEnv : {...baseEnv, CREELBOX_SHOT_LOCALES: locales}})
 		return
 	}
 

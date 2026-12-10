@@ -6,7 +6,7 @@ type WorkerEnv = Env & { TALLY_SIGNING_SECRET?: string };
 
 const ROUTE_PATH = '/api/feedback-diagnostics';
 // Installed apps POST to the legacy host path forever; newer apps use the site's subpath.
-const ROUTE_PATHS = new Set([ROUTE_PATH, `/arroxy${ROUTE_PATH}`]);
+const ROUTE_PATHS = new Set([ROUTE_PATH, `/creelbox${ROUTE_PATH}`]);
 const MAX_COMPRESSED_BYTES = 1_500_000;
 const UPLOAD_HEADER = 'feedback-diagnostic-v1';
 const REPORT_ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -37,7 +37,7 @@ export default {
       if (!success) {
         return json({ error: 'rate_limited' }, 429, { 'Retry-After': '60' });
       }
-      if (request.headers.get('x-arroxy-upload') !== UPLOAD_HEADER) {
+      if (request.headers.get('x-creelbox-upload') !== UPLOAD_HEADER) {
         return json({ error: 'bad_upload_marker' }, 400);
       }
       if (request.headers.get('content-encoding')?.toLowerCase() !== 'gzip') {
@@ -47,7 +47,7 @@ export default {
         return json({ error: 'unsupported_content_type' }, 415);
       }
 
-      const reportId = readReportId(request.headers.get('x-arroxy-report-id'));
+      const reportId = readReportId(request.headers.get('x-creelbox-report-id'));
       const body = await readBodyWithLimit(request, MAX_COMPRESSED_BYTES);
       const key = `feedback/${new Date().toISOString().slice(0, 10)}/${reportId}.log.gz`;
       const sha256 = await sha256Hex(body);
@@ -60,9 +60,9 @@ export default {
         customMetadata: {
           reportId,
           sha256,
-          rawBytes: safeHeaderValue(request.headers.get('x-arroxy-raw-bytes')),
+          rawBytes: safeHeaderValue(request.headers.get('x-creelbox-raw-bytes')),
           compressedBytes: String(body.byteLength),
-          truncated: safeHeaderValue(request.headers.get('x-arroxy-truncated'))
+          truncated: safeHeaderValue(request.headers.get('x-creelbox-truncated'))
         }
       });
 

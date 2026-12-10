@@ -18,18 +18,18 @@ function portable(arg: string): string {
 }
 
 const CASES: [string, WorkflowInput, WorkflowPlanOptions?][] = [
-	['media with a temp folder writes the info-json there', {kind: 'media', url: URL, output: {directory: '/out', tempDirectory: '/out/.arroxy-temp/job'}, selection: {formatId: '137+140'}}],
-	['media replaying an info-json under its own base name', {kind: 'media', url: URL, output: {directory: '/out', template: '%(id)s.%(ext)s', tempDirectory: '/out/.arroxy-temp/job'}, selection: {formatId: '18'}, resume: {loadInfoJsonPath: '/out/.arroxy-temp/job/item.info.json', infoJsonBaseName: 'item'}}],
-	['media without an info-json', {kind: 'media', url: URL, output: {directory: '/out', tempDirectory: '/out/.arroxy-temp/job'}, resume: {writeInfoJson: false}}],
-	['skip-download media writes no info-json', {kind: 'media', url: URL, output: {directory: '/out', tempDirectory: '/out/.arroxy-temp/job'}, selection: {skipDownload: true}, embed: {thumbnailSidecar: true}}],
+	['media with a temp folder writes the info-json there', {kind: 'media', url: URL, output: {directory: '/out', tempDirectory: '/out/.creelbox-temp/job'}, selection: {formatId: '137+140'}}],
+	['media replaying an info-json under its own base name', {kind: 'media', url: URL, output: {directory: '/out', template: '%(id)s.%(ext)s', tempDirectory: '/out/.creelbox-temp/job'}, selection: {formatId: '18'}, resume: {loadInfoJsonPath: '/out/.creelbox-temp/job/item.info.json', infoJsonBaseName: 'item'}}],
+	['media without an info-json', {kind: 'media', url: URL, output: {directory: '/out', tempDirectory: '/out/.creelbox-temp/job'}, resume: {writeInfoJson: false}}],
+	['skip-download media writes no info-json', {kind: 'media', url: URL, output: {directory: '/out', tempDirectory: '/out/.creelbox-temp/job'}, selection: {skipDownload: true}, embed: {thumbnailSidecar: true}}],
 	['media without a temp folder', {kind: 'media', url: URL, output: {directory: '/out', template: '%(id)s.%(ext)s'}, selection: {formatId: '18'}}],
-	['media in a folder with % and a field', {kind: 'media', url: URL, output: {directory: PCT_DIR, tempDirectory: `${PCT_DIR}/.arroxy-temp/job`}, selection: {formatId: '18'}, resume: {infoJsonBaseName: '50% done'}}],
+	['media in a folder with % and a field', {kind: 'media', url: URL, output: {directory: PCT_DIR, tempDirectory: `${PCT_DIR}/.creelbox-temp/job`}, selection: {formatId: '18'}, resume: {infoJsonBaseName: '50% done'}}],
 	['media without a temp folder, in a folder with %', {kind: 'media', url: URL, output: {directory: PCT_DIR}}],
-	['media embedding subtitles', {kind: 'media', url: URL, output: {directory: '/out', tempDirectory: '/out/.arroxy-temp/job'}, subtitles: {embed: true, languages: ['en'], writeAuto: true}}, {configFiles: {mode: 'disabled'}}],
+	['media embedding subtitles', {kind: 'media', url: URL, output: {directory: '/out', tempDirectory: '/out/.creelbox-temp/job'}, subtitles: {embed: true, languages: ['en'], writeAuto: true}}, {configFiles: {mode: 'disabled'}}],
 	['subtitles beside the media', {kind: 'subtitles', url: URL, output: {directory: '/out'}, subtitles: {languages: ['en', 'ja'], format: 'vtt'}}],
 	[
 		'subtitles with a temp folder, reporting what yt-dlp wrote',
-		{kind: 'subtitles', url: URL, output: {directory: '/out', tempDirectory: '/out/.arroxy-temp/job', report: {subtitles: '/out/.arroxy-temp/job/_arroxy.subtitles.json'}}, subtitles: {tracks: [{key: 'en', auto: false}], format: 'srt'}, loadInfoJsonPath: '/out/.arroxy-temp/job/_arroxy.listing.json'}
+		{kind: 'subtitles', url: URL, output: {directory: '/out', tempDirectory: '/out/.creelbox-temp/job', report: {subtitles: '/out/.creelbox-temp/job/_creelbox.subtitles.json'}}, subtitles: {tracks: [{key: 'en', auto: false}], format: 'srt'}, loadInfoJsonPath: '/out/.creelbox-temp/job/_creelbox.listing.json'}
 	],
 	['subtitles in a subfolder, in a folder with %', {kind: 'subtitles', url: URL, output: {directory: PCT_DIR, template: '%(id)s.%(ext)s', subtitleMode: 'subfolder'}, subtitles: {languages: ['en'], format: 'ass', autoOnly: true}}],
 	['managed media', {kind: 'media', url: URL}, {config}],

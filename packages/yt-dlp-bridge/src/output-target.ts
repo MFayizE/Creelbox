@@ -43,7 +43,7 @@ export interface CallerMediaOutputOptions {
 }
 
 const DEFAULT_CALLER_OUTPUT_TEMPLATE = '%(title).200B.%(ext)s'
-const DEFAULT_INFO_JSON_BASE_NAME = '_arroxy'
+const DEFAULT_INFO_JSON_BASE_NAME = '_creelbox'
 const SUBTITLE_SUBFOLDER = 'subtitles'
 
 export function callerOutputTemplate(output: CallerOutput): string {

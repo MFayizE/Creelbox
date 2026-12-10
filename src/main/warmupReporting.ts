@@ -12,7 +12,7 @@ const logger = log.scope('warmup-report')
 export const WARMUP_REPORT_QUIT_BUDGET_MS = 1_000
 
 // Warmup reports go to the heartbeat's collector, under the same rules (off in
-// E2E, dev and mock unless one is named, `ARROXY_HEARTBEAT_URL=off`), and only
+// E2E, dev and mock unless one is named, `CREELBOX_HEARTBEAT_URL=off`), and only
 // once the release flag is on: the public wording still promises one heartbeat
 // a day.
 export function warmupReportCollector(heartbeatCollectorUrl: string | undefined): string | undefined {

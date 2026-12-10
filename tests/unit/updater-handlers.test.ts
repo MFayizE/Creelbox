@@ -1,7 +1,7 @@
 import {describe, expect, it, vi, beforeEach, afterEach} from 'vite-plus/test'
 
 // Must mock electron and electron-updater before importing the module under test
-vi.mock('electron', () => ({app: {getVersion: vi.fn().mockReturnValue('1.0.0'), getName: vi.fn().mockReturnValue('arroxy'), relaunch: vi.fn(), quit: vi.fn(), exit: vi.fn()}, ipcMain: {handle: vi.fn(), removeHandler: vi.fn()}}))
+vi.mock('electron', () => ({app: {getVersion: vi.fn().mockReturnValue('1.0.0'), getName: vi.fn().mockReturnValue('creelbox'), relaunch: vi.fn(), quit: vi.fn(), exit: vi.fn()}, ipcMain: {handle: vi.fn(), removeHandler: vi.fn()}}))
 
 vi.mock('electron-updater', () => {
 	const au = {autoDownload: true, autoInstallOnAppQuit: true, on: vi.fn(), removeAllListeners: vi.fn(), setFeedURL: vi.fn(), checkForUpdates: vi.fn().mockResolvedValue(undefined), downloadUpdate: vi.fn().mockResolvedValue(undefined), quitAndInstall: vi.fn()}
@@ -10,10 +10,10 @@ vi.mock('electron-updater', () => {
 
 vi.mock('@main/installChannel', () => ({detectInstallChannel: vi.fn().mockReturnValue('direct')}))
 
-vi.mock('@main/services/binary/HomebrewRepair.js', () => ({canMoveUnderHomebrew: vi.fn().mockResolvedValue(false), upgradeArroxyWithHomebrew: vi.fn(), installArroxyWithHomebrew: vi.fn()}))
+vi.mock('@main/services/binary/HomebrewRepair.js', () => ({canMoveUnderHomebrew: vi.fn().mockResolvedValue(false), upgradeCreelboxWithHomebrew: vi.fn(), installCreelboxWithHomebrew: vi.fn()}))
 
 import {app, ipcMain} from 'electron'
-import {canMoveUnderHomebrew, installArroxyWithHomebrew} from '@main/services/binary/HomebrewRepair.js'
+import {canMoveUnderHomebrew, installCreelboxWithHomebrew} from '@main/services/binary/HomebrewRepair.js'
 import {autoUpdater} from 'electron-updater'
 import {registerUpdaterHandlers, UPDATE_RECHECK_INTERVAL_MS} from '@main/ipc/registerUpdaterHandlers.js'
 import {IPC_CHANNELS} from '@shared/ipc.js'
@@ -82,7 +82,7 @@ describe('registerUpdaterHandlers', () => {
 	it('forwards installChannel from runtime detection', async () => {
 		vi.resetModules()
 		vi.doMock('@main/installChannel', () => ({detectInstallChannel: vi.fn().mockReturnValue('scoop')}))
-		vi.doMock('electron', () => ({app: {getVersion: vi.fn().mockReturnValue('1.0.0'), getName: vi.fn().mockReturnValue('arroxy')}, ipcMain: {handle: vi.fn(), removeHandler: vi.fn()}}))
+		vi.doMock('electron', () => ({app: {getVersion: vi.fn().mockReturnValue('1.0.0'), getName: vi.fn().mockReturnValue('creelbox')}, ipcMain: {handle: vi.fn(), removeHandler: vi.fn()}}))
 		vi.doMock('electron-updater', () => {
 			const au = {autoDownload: true, autoInstallOnAppQuit: true, on: vi.fn(), removeAllListeners: vi.fn(), setFeedURL: vi.fn(), checkForUpdates: vi.fn().mockResolvedValue(undefined), downloadUpdate: vi.fn().mockResolvedValue(undefined), quitAndInstall: vi.fn()}
 			return {default: {autoUpdater: au}, autoUpdater: au}
@@ -110,7 +110,7 @@ describe('registerUpdaterHandlers', () => {
 	it('checks for updates under Flatpak and reports them with the flatpak channel', async () => {
 		vi.resetModules()
 		vi.doMock('@main/installChannel', () => ({detectInstallChannel: vi.fn().mockReturnValue('flatpak')}))
-		vi.doMock('electron', () => ({app: {getVersion: vi.fn().mockReturnValue('1.0.0'), getName: vi.fn().mockReturnValue('arroxy')}, ipcMain: {handle: vi.fn(), removeHandler: vi.fn()}}))
+		vi.doMock('electron', () => ({app: {getVersion: vi.fn().mockReturnValue('1.0.0'), getName: vi.fn().mockReturnValue('creelbox')}, ipcMain: {handle: vi.fn(), removeHandler: vi.fn()}}))
 		vi.doMock('electron-updater', () => {
 			const au = {autoDownload: true, autoInstallOnAppQuit: true, forceDevUpdateConfig: false, on: vi.fn(), removeAllListeners: vi.fn(), setFeedURL: vi.fn(), checkForUpdates: vi.fn().mockResolvedValue(undefined), downloadUpdate: vi.fn().mockResolvedValue(undefined), quitAndInstall: vi.fn()}
 			return {default: {autoUpdater: au}, autoUpdater: au}
@@ -146,11 +146,11 @@ describe('registerUpdaterHandlers', () => {
 
 	it('reads releases from GitHub by default', () => {
 		registerUpdaterHandlers(makeWindow(), noQuitGate)
-		expect(autoUpdater.setFeedURL).toHaveBeenCalledWith({provider: 'github', owner: 'antonio-orionus', repo: 'Arroxy', channel: 'latest'})
+		expect(autoUpdater.setFeedURL).toHaveBeenCalledWith({provider: 'github', owner: 'MFayizE', repo: 'Creelbox', channel: 'latest'})
 	})
 
-	it('reads releases from a loopback ARROXY_UPDATE_FEED_URL', () => {
-		vi.stubEnv('ARROXY_UPDATE_FEED_URL', 'http://127.0.0.1:8765/')
+	it('reads releases from a loopback CREELBOX_UPDATE_FEED_URL', () => {
+		vi.stubEnv('CREELBOX_UPDATE_FEED_URL', 'http://127.0.0.1:8765/')
 		try {
 			registerUpdaterHandlers(makeWindow(), noQuitGate)
 			expect(autoUpdater.setFeedURL).toHaveBeenCalledWith({provider: 'generic', url: 'http://127.0.0.1:8765/', channel: 'latest'})
@@ -159,14 +159,14 @@ describe('registerUpdaterHandlers', () => {
 		}
 	})
 
-	it('ignores a non-loopback ARROXY_UPDATE_FEED_URL and logs the rejection without the URL', () => {
+	it('ignores a non-loopback CREELBOX_UPDATE_FEED_URL and logs the rejection without the URL', () => {
 		// A rejected value may carry credentials; it must not reach the log.
-		vi.stubEnv('ARROXY_UPDATE_FEED_URL', 'https://user:s3cret@example.com/feed/')
+		vi.stubEnv('CREELBOX_UPDATE_FEED_URL', 'https://user:s3cret@example.com/feed/')
 		const warn = vi.spyOn(log, 'warn').mockImplementation(() => {})
 		try {
 			registerUpdaterHandlers(makeWindow(), noQuitGate)
-			expect(autoUpdater.setFeedURL).toHaveBeenCalledWith({provider: 'github', owner: 'antonio-orionus', repo: 'Arroxy', channel: 'latest'})
-			expect(warn).toHaveBeenCalledWith(expect.stringContaining('ARROXY_UPDATE_FEED_URL'))
+			expect(autoUpdater.setFeedURL).toHaveBeenCalledWith({provider: 'github', owner: 'MFayizE', repo: 'Creelbox', channel: 'latest'})
+			expect(warn).toHaveBeenCalledWith(expect.stringContaining('CREELBOX_UPDATE_FEED_URL'))
 			expect(JSON.stringify(warn.mock.calls)).not.toContain('s3cret')
 		} finally {
 			warn.mockRestore()
@@ -303,7 +303,7 @@ describe('registerUpdaterHandlers', () => {
 		for (const channel of ['scoop', 'portable', 'flatpak', 'tarball'] as const) {
 			vi.resetModules()
 			vi.doMock('@main/installChannel', () => ({detectInstallChannel: vi.fn().mockReturnValue(channel)}))
-			vi.doMock('electron', () => ({app: {getVersion: vi.fn().mockReturnValue('1.0.0'), getName: vi.fn().mockReturnValue('arroxy')}, ipcMain: {handle: vi.fn(), removeHandler: vi.fn()}}))
+			vi.doMock('electron', () => ({app: {getVersion: vi.fn().mockReturnValue('1.0.0'), getName: vi.fn().mockReturnValue('creelbox')}, ipcMain: {handle: vi.fn(), removeHandler: vi.fn()}}))
 			vi.doMock('electron-updater', () => {
 				const au = {autoDownload: true, autoInstallOnAppQuit: true, on: vi.fn(), removeAllListeners: vi.fn(), setFeedURL: vi.fn(), checkForUpdates: vi.fn().mockResolvedValue(undefined), downloadUpdate: vi.fn().mockResolvedValue(undefined), quitAndInstall: vi.fn()}
 				return {default: {autoUpdater: au}, autoUpdater: au}
@@ -363,7 +363,7 @@ describe('registerUpdaterHandlers', () => {
 
 			// The announced version rides along so main can refuse to relaunch into an
 			// older cask when Homebrew's tap lags the release.
-			expect(installArroxyWithHomebrew).toHaveBeenCalledExactlyOnceWith('2.0.0')
+			expect(installCreelboxWithHomebrew).toHaveBeenCalledExactlyOnceWith('2.0.0')
 			// The queue is saved before the relaunch is armed, so the quit that
 			// follows never asks: a declined quit would leave the relaunch armed.
 			expect(noQuitGate.prepareForExit).toHaveBeenCalledOnce()
@@ -377,10 +377,10 @@ describe('registerUpdaterHandlers', () => {
 
 		it('updater:install reports a failed brew install and keeps the app running', async () => {
 			vi.mocked(canMoveUnderHomebrew).mockResolvedValueOnce(true)
-			vi.mocked(installArroxyWithHomebrew).mockRejectedValueOnce(new Error('Error: Cask arroxy exited with 1'))
+			vi.mocked(installCreelboxWithHomebrew).mockRejectedValueOnce(new Error('Error: Cask creelbox exited with 1'))
 			const {install} = await announceUpdate()
 
-			await expect(install()).resolves.toEqual({ok: false, error: 'Error: Cask arroxy exited with 1'})
+			await expect(install()).resolves.toEqual({ok: false, error: 'Error: Cask creelbox exited with 1'})
 
 			expect(app.relaunch).not.toHaveBeenCalled()
 			expect(app.quit).not.toHaveBeenCalled()
@@ -397,7 +397,7 @@ describe('registerUpdaterHandlers', () => {
 				expect(win.webContents.send).toHaveBeenCalledWith(IPC_CHANNELS.updaterAvailable, expect.objectContaining({installChannel: 'direct', homebrewAvailable: false}))
 				void install()
 				await vi.waitFor(() => expect(autoUpdater.downloadUpdate).toHaveBeenCalledOnce())
-				expect(installArroxyWithHomebrew).not.toHaveBeenCalled()
+				expect(installCreelboxWithHomebrew).not.toHaveBeenCalled()
 			} finally {
 				vi.mocked(app.getVersion).mockReturnValue('1.0.0')
 				vi.mocked(canMoveUnderHomebrew).mockResolvedValue(false)
@@ -409,7 +409,7 @@ describe('registerUpdaterHandlers', () => {
 
 			void install()
 			await vi.waitFor(() => expect(autoUpdater.downloadUpdate).toHaveBeenCalledOnce())
-			expect(installArroxyWithHomebrew).not.toHaveBeenCalled()
+			expect(installCreelboxWithHomebrew).not.toHaveBeenCalled()
 		})
 	})
 
@@ -417,13 +417,13 @@ describe('registerUpdaterHandlers', () => {
 		async function registerForHomebrew(upgrade: () => Promise<void>) {
 			vi.resetModules()
 			vi.doMock('@main/installChannel', () => ({detectInstallChannel: vi.fn().mockReturnValue('homebrew')}))
-			vi.doMock('electron', () => ({app: {getVersion: vi.fn().mockReturnValue('1.0.0'), getName: vi.fn().mockReturnValue('arroxy'), relaunch: vi.fn(), quit: vi.fn(), exit: vi.fn()}, ipcMain: {handle: vi.fn(), removeHandler: vi.fn()}}))
+			vi.doMock('electron', () => ({app: {getVersion: vi.fn().mockReturnValue('1.0.0'), getName: vi.fn().mockReturnValue('creelbox'), relaunch: vi.fn(), quit: vi.fn(), exit: vi.fn()}, ipcMain: {handle: vi.fn(), removeHandler: vi.fn()}}))
 			vi.doMock('electron-updater', () => {
 				const au = {autoDownload: true, autoInstallOnAppQuit: true, on: vi.fn(), removeAllListeners: vi.fn(), setFeedURL: vi.fn(), checkForUpdates: vi.fn().mockResolvedValue(undefined), downloadUpdate: vi.fn().mockResolvedValue(undefined), quitAndInstall: vi.fn()}
 				return {default: {autoUpdater: au}, autoUpdater: au}
 			})
-			const upgradeArroxyWithHomebrew = vi.fn(upgrade)
-			vi.doMock('@main/services/binary/HomebrewRepair.js', () => ({upgradeArroxyWithHomebrew, canMoveUnderHomebrew: vi.fn().mockResolvedValue(false), installArroxyWithHomebrew: vi.fn()}))
+			const upgradeCreelboxWithHomebrew = vi.fn(upgrade)
+			vi.doMock('@main/services/binary/HomebrewRepair.js', () => ({upgradeCreelboxWithHomebrew, canMoveUnderHomebrew: vi.fn().mockResolvedValue(false), installCreelboxWithHomebrew: vi.fn()}))
 			const {registerUpdaterHandlers: register} = await import('@main/ipc/registerUpdaterHandlers.js')
 			const {autoUpdater: scopedAutoUpdater} = await import('electron-updater')
 			const {app: scopedApp, ipcMain: scopedIpcMain} = await import('electron')
@@ -440,7 +440,7 @@ describe('registerUpdaterHandlers', () => {
 			register(makeWindow(), noQuitGate)
 			// The banner only exists once an update was announced; install acts on that version.
 			await fireUpdateAvailable(handlers, {version: '2.0.0'})
-			return {install: installHandler!, upgradeArroxyWithHomebrew, scopedApp, scopedAutoUpdater}
+			return {install: installHandler!, upgradeCreelboxWithHomebrew, scopedApp, scopedAutoUpdater}
 		}
 
 		afterEach(() => {
@@ -452,11 +452,11 @@ describe('registerUpdaterHandlers', () => {
 		})
 
 		it('updater:install upgrades through Homebrew, then relaunches into the new bundle', async () => {
-			const {install, upgradeArroxyWithHomebrew, scopedApp, scopedAutoUpdater} = await registerForHomebrew(async () => undefined)
+			const {install, upgradeCreelboxWithHomebrew, scopedApp, scopedAutoUpdater} = await registerForHomebrew(async () => undefined)
 
 			await expect(install()).resolves.toEqual({ok: true})
 
-			expect(upgradeArroxyWithHomebrew).toHaveBeenCalledExactlyOnceWith('2.0.0')
+			expect(upgradeCreelboxWithHomebrew).toHaveBeenCalledExactlyOnceWith('2.0.0')
 			expect(scopedApp.relaunch).toHaveBeenCalledOnce()
 			expect(scopedApp.quit).toHaveBeenCalledOnce()
 			expect(scopedApp.exit).not.toHaveBeenCalled()
@@ -478,36 +478,36 @@ describe('registerUpdaterHandlers', () => {
 		// on for a moment; the renderer re-enables the button the instant the IPC
 		// resolves, so a clearing guard would let a second brew start mid-shutdown.
 		it('updater:install stays refused after a successful upgrade, while the app shuts down', async () => {
-			const {install, upgradeArroxyWithHomebrew} = await registerForHomebrew(async () => undefined)
+			const {install, upgradeCreelboxWithHomebrew} = await registerForHomebrew(async () => undefined)
 
 			await expect(install()).resolves.toEqual({ok: true})
 			await expect(install()).resolves.toMatchObject({ok: false})
 
-			expect(upgradeArroxyWithHomebrew).toHaveBeenCalledOnce()
+			expect(upgradeCreelboxWithHomebrew).toHaveBeenCalledOnce()
 		})
 
 		it('updater:install allows a retry after a failed upgrade', async () => {
 			let attempts = 0
-			const {install, upgradeArroxyWithHomebrew} = await registerForHomebrew(async () => {
+			const {install, upgradeCreelboxWithHomebrew} = await registerForHomebrew(async () => {
 				if (attempts++ === 0) throw new Error('Homebrew has 0.5.2 but 2.0.0 was announced.')
 			})
 
 			await expect(install()).resolves.toMatchObject({ok: false})
 			await expect(install()).resolves.toEqual({ok: true})
 
-			expect(upgradeArroxyWithHomebrew).toHaveBeenCalledTimes(2)
+			expect(upgradeCreelboxWithHomebrew).toHaveBeenCalledTimes(2)
 		})
 
 		it('updater:install ignores a second invoke while an upgrade is already running', async () => {
 			const {promise: gate, resolve: release} = Promise.withResolvers<void>()
-			const {install, upgradeArroxyWithHomebrew} = await registerForHomebrew(() => gate)
+			const {install, upgradeCreelboxWithHomebrew} = await registerForHomebrew(() => gate)
 
 			const first = install()
 			await expect(install()).resolves.toMatchObject({ok: false})
 			release()
 			await expect(first).resolves.toEqual({ok: true})
 
-			expect(upgradeArroxyWithHomebrew).toHaveBeenCalledOnce()
+			expect(upgradeCreelboxWithHomebrew).toHaveBeenCalledOnce()
 		})
 	})
 
@@ -607,7 +607,7 @@ describe('tarball install', () => {
 	async function registerTarball(isPackaged: boolean) {
 		vi.resetModules()
 		vi.doMock('@main/installChannel', () => ({detectInstallChannel: vi.fn().mockReturnValue('tarball')}))
-		vi.doMock('electron', () => ({app: {isPackaged, getVersion: vi.fn().mockReturnValue('1.0.0'), getName: vi.fn().mockReturnValue('arroxy')}, ipcMain: {handle: vi.fn(), removeHandler: vi.fn()}}))
+		vi.doMock('electron', () => ({app: {isPackaged, getVersion: vi.fn().mockReturnValue('1.0.0'), getName: vi.fn().mockReturnValue('creelbox')}, ipcMain: {handle: vi.fn(), removeHandler: vi.fn()}}))
 		vi.doMock('electron-updater', () => {
 			const au = {autoDownload: true, autoInstallOnAppQuit: true, forceDevUpdateConfig: false, on: vi.fn(), removeAllListeners: vi.fn(), setFeedURL: vi.fn(), checkForUpdates: vi.fn().mockResolvedValue(undefined), downloadUpdate: vi.fn().mockResolvedValue(undefined), quitAndInstall: vi.fn()}
 			return {default: {autoUpdater: au}, autoUpdater: au}

@@ -40,8 +40,8 @@ test('Electron subtitles-only profile fails, naming the languages, when the vide
 
 	await withFixtureProductApp(
 		{
-			userDataPrefix: 'arroxy-fixture-subs-only-missing-user-',
-			outputPrefix: 'arroxy-fixture-subs-only-missing-out-',
+			userDataPrefix: 'creelbox-fixture-subs-only-missing-user-',
+			outputPrefix: 'creelbox-fixture-subs-only-missing-out-',
 			settings: settings => {
 				settings.profiles.custom = [profile]
 				settings.profiles.active = {kind: 'custom', id: profile.id}
@@ -66,8 +66,8 @@ test('Electron video profile keeps the video and names the subtitle languages it
 
 	await withFixtureProductApp(
 		{
-			userDataPrefix: 'arroxy-fixture-video-subs-missing-user-',
-			outputPrefix: 'arroxy-fixture-video-subs-missing-out-',
+			userDataPrefix: 'creelbox-fixture-video-subs-missing-user-',
+			outputPrefix: 'creelbox-fixture-video-subs-missing-out-',
 			settings: settings => {
 				settings.profiles.custom = [profile]
 				settings.profiles.active = {kind: 'custom', id: profile.id}
@@ -99,8 +99,8 @@ test('Electron subtitles-only playlist profile plans every entry from a listing 
 
 	await withFixtureProductApp(
 		{
-			userDataPrefix: 'arroxy-fixture-subs-only-playlist-user-',
-			outputPrefix: 'arroxy-fixture-subs-only-playlist-out-',
+			userDataPrefix: 'creelbox-fixture-subs-only-playlist-user-',
+			outputPrefix: 'creelbox-fixture-subs-only-playlist-out-',
 			settings: settings => {
 				settings.profiles.custom = [profile]
 				settings.profiles.active = {kind: 'custom', id: profile.id}
@@ -127,8 +127,8 @@ test('Electron subtitles-only playlist profile fetches each entry its exact Engl
 
 	await withFixtureProductApp(
 		{
-			userDataPrefix: 'arroxy-fixture-subs-only-playlist-en-user-',
-			outputPrefix: 'arroxy-fixture-subs-only-playlist-en-out-',
+			userDataPrefix: 'creelbox-fixture-subs-only-playlist-en-user-',
+			outputPrefix: 'creelbox-fixture-subs-only-playlist-en-out-',
 			settings: settings => {
 				settings.profiles.custom = [profile]
 				settings.profiles.active = {kind: 'custom', id: profile.id}

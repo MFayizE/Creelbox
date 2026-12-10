@@ -15,7 +15,7 @@ vi.mock('electron', () => ({app: {}, BrowserWindow: class {}, session: {}}))
 const temps: string[] = []
 
 async function tempDir(): Promise<string> {
-	const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'arroxy-dev-anon-'))
+	const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'creelbox-dev-anon-'))
 	temps.push(dir)
 	return dir
 }

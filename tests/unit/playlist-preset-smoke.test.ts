@@ -31,7 +31,7 @@ function without(args: string[], flag: string, values = 0): string[] {
 }
 
 describe('playlist preset smoke validation', () => {
-	it.each(smokeCases().map(c => [c.name, c] as const))('accepts the argv Arroxy plans today for %s', (_name, caseDef) => {
+	it.each(smokeCases().map(c => [c.name, c] as const))('accepts the argv Creelbox plans today for %s', (_name, caseDef) => {
 		expect(validate(caseDef, plannedArgs(caseDef), honouredPick(caseDef))).toEqual([])
 	})
 

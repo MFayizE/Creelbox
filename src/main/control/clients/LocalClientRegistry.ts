@@ -10,7 +10,7 @@
 // so a screen showing them hears it through onChange.
 
 import {randomBytes, randomUUID} from 'node:crypto'
-import type {ControlRule} from 'arroxy-control'
+import type {ControlRule} from 'creelbox-control'
 import type {LocalClientsRefusal, LocalClientsSnapshot} from '@shared/localClients.js'
 import type {ControlSocketLog} from '../socket/controlConnection.js'
 import {failureCode} from '../socket/errnoCode.js'
@@ -32,7 +32,7 @@ export interface LocalClientRegistryOptions {
 	// Whether a secret saved now would be encrypted.
 	readonly secretsStorable: () => boolean
 	readonly log: ControlSocketLog
-	// Allow every request at once. Only an E2E run (ARROXY_E2E) sets it.
+	// Allow every request at once. Only an E2E run (CREELBOX_E2E) sets it.
 	readonly autoAllow?: boolean
 	readonly now?: () => number
 }

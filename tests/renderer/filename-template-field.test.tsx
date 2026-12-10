@@ -11,7 +11,7 @@ describe('FilenameTemplateField', () => {
 	// Playlist sync and .m3u find files by `[<id>]` right before the extension.
 	it('warns when {id} is in the name but not as the [{id}] ending', () => {
 		renderField('{id} - {title}')
-		expect(screen.getByTestId('filename-template-id-warning')).toHaveTextContent('End the name with [{id}] so Arroxy can detect already-downloaded playlist items and generate .m3u playlists.')
+		expect(screen.getByTestId('filename-template-id-warning')).toHaveTextContent('End the name with [{id}] so Creelbox can detect already-downloaded playlist items and generate .m3u playlists.')
 	})
 
 	it('does not warn for a name ending in [{id}]', () => {

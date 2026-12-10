@@ -7,7 +7,7 @@ import {ArtifactMaterializeError, artifactErrorToDependencyFailureKind, withArti
 let root: string
 
 beforeEach(async () => {
-	root = await fs.mkdtemp(path.join(os.tmpdir(), 'arroxy-artifact-lock-'))
+	root = await fs.mkdtemp(path.join(os.tmpdir(), 'creelbox-artifact-lock-'))
 })
 
 afterEach(async () => {
@@ -42,7 +42,7 @@ describe('withArtifactLock', () => {
 		await expect(fs.readdir(path.join(root, 'locks'))).resolves.toEqual([])
 	})
 
-	// A cache folder Arroxy may not write is a permission problem; reporting it
+	// A cache folder Creelbox may not write is a permission problem; reporting it
 	// as LOCK made it ARX-008, "a tool took too long… security scan".
 	// Root ignores the folder's mode, so the mkdir would succeed there.
 	it.skipIf(process.platform === 'win32' || process.getuid?.() === 0)('reports a lock folder it cannot create as a permission failure, not a timeout', async () => {

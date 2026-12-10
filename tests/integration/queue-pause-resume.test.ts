@@ -51,7 +51,7 @@ afterEach(async () => {
 })
 
 async function itemIn(id: string) {
-	outputDir = await mkdtemp(join(tmpdir(), 'arroxy-queue-pause-'))
+	outputDir = await mkdtemp(join(tmpdir(), 'creelbox-queue-pause-'))
 	return makeItem({id, status: 'pending', outputDir})
 }
 
@@ -146,7 +146,7 @@ describe('Resume All', () => {
 	it('leaves no parked job behind for a row paused, cancelled or removed while it waits for a slot', async () => {
 		vi.useFakeTimers()
 		const {queue, downloads} = makeServices()
-		outputDir = await mkdtemp(join(tmpdir(), 'arroxy-queue-pause-'))
+		outputDir = await mkdtemp(join(tmpdir(), 'creelbox-queue-pause-'))
 		const dir = outputDir
 		queue.add(['a', 'b', 'c', 'd'].map(id => makeItem({id, status: 'pending', outputDir: dir, lane: 'priority'})))
 		await vi.waitFor(() => expect(queue.snapshot().filter(i => i.status === 'running')).toHaveLength(4))

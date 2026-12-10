@@ -12,7 +12,7 @@ function run(name: string, status: string, conclusion: string | null = null, id 
 
 const allPassed = (): CheckRun[] => CONTEXTS.map(context => run(context, 'completed', 'success'))
 
-const commit: CommitInfo = {sha: 'c62a58d37696d3c4815c0ede2ff49831ed2f0f4b', subject: 'feat(i18n): add 19 languages, Hebrew right to left (#432)', author: 'antonio-orionus', url: 'https://github.com/o/r/commit/c62a58d37696d3c4815c0ede2ff49831ed2f0f4b'}
+const commit: CommitInfo = {sha: 'c62a58d37696d3c4815c0ede2ff49831ed2f0f4b', subject: 'feat(i18n): add 19 languages, Hebrew right to left (#432)', author: 'MFayizE', url: 'https://github.com/o/r/commit/c62a58d37696d3c4815c0ede2ff49831ed2f0f4b'}
 const repoUrl = 'https://github.com/o/r'
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -112,7 +112,7 @@ describe('decideIssueAction', () => {
 		expect(action.body).toContain('[`c62a58d`](https://github.com/o/r/commit/c62a58d37696d3c4815c0ede2ff49831ed2f0f4b)')
 		expect(action.body).toContain('feat(i18n): add 19 languages, Hebrew right to left (#432)')
 		expect(action.body).toContain('| CI | [check](https://github.com/o/r/runs/check) | failure |')
-		expect(action.body).toContain('@antonio-orionus')
+		expect(action.body).toContain('@MFayizE')
 		expect(action.body).toContain('https://github.com/o/r/pull/432')
 	})
 

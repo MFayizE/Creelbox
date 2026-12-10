@@ -14,9 +14,9 @@
 | -------------------------------------------- | ----------------------------------------------------------------------------- |
 | `pr` (Linux, blocking via branch protection) | blocking; green in CI and verified against a real packaged build (as of 2026-08-30; not re-checked) |
 | `release` (all 3 platforms, on tags)         | blocking. `startup-gate` runs on every `v*` tag and `publish-release` needs it, so a red gate leaves the release a draft. Wired after it passed on all three platforms for the six tags `v0.4.25` to `v0.5.2` |
-| `nightly` (all 3 platforms, scheduled)       | green — 5/5 verdicts on all three platforms as of 2026-08-30 ([run 33309036291](https://github.com/antonio-orionus/Arroxy/actions/runs/33309036291)); UNVERIFIED since |
+| `nightly` (all 3 platforms, scheduled)       | green — 5/5 verdicts on all three platforms as of 2026-08-30 ([run 33309036291](https://github.com/MFayizE/Creelbox/actions/runs/33309036291)); UNVERIFIED since |
 
-Invocation: `ARROXY_STARTUP_TIER=<tier> PACKAGED_EXE=<exe> bun run verify:startup`.
+Invocation: `CREELBOX_STARTUP_TIER=<tier> PACKAGED_EXE=<exe> bun run verify:startup`.
 
 ## Decisions and why
 
@@ -25,10 +25,10 @@ Invocation: `ARROXY_STARTUP_TIER=<tier> PACKAGED_EXE=<exe> bun run verify:startu
 3. **A pure log oracle over `main.log`.** UI milestones alone cannot see silent fallbacks, swallowed exceptions, or unsettled warmup branches; the logs are already captured as CI artifacts, so asserting on them is close to free.
 4. **PR gate is Linux-only.** Runner economics; multi-platform startup confidence belongs at tag time. Full trade-off and the incident behind it: ADR 0006.
 5. **Release gate soaked before it blocked, and gates publish, not build.** A flaky gate blocking every release is worse than the gap it replaces, so `startup-gate` ran advisory until it passed on all three platforms across consecutive tags (PR-tier green was not evidence: the release tier runs `inherited-update` on two platforms the PR tier never touches). It is wired into `publish-release` rather than `prepare-release` so builds run alongside it and the release takes no longer; builds only upload to a draft, so nothing user-visible happens before the gate's verdict.
-6. **Entry point is a Playwright Test spec, not a bare CLI script.** `_electron.launch()` hangs indefinitely under Bun; every working Electron launch in the repo rides the Playwright CLI, which `bunx` resolves through its `#!/usr/bin/env node` shebang into real Node. The tier rides in `ARROXY_STARTUP_TIER` because a spec takes no CLI args.
+6. **Entry point is a Playwright Test spec, not a bare CLI script.** `_electron.launch()` hangs indefinitely under Bun; every working Electron launch in the repo rides the Playwright CLI, which `bunx` resolves through its `#!/usr/bin/env node` shebang into real Node. The tier rides in `CREELBOX_STARTUP_TIER` because a spec takes no CLI args.
 7. **Degraded journeys run nightly, non-blocking.** Forced offline (descoped — see Known gaps), software rendering, and PATH poisoning are inherently flaky to stage; gating every PR on them would make the gate flaky. Non-blocking still catches drift within a day.
 8. **Profile copies preserve mtime and drop copied logs.** `ProbeVerdictCache` keys on mtime, so `cp -R` silently invalidates the cache under test; a copied `main.log` would let a stale "Warmup completed" satisfy the oracle for the wrong session.
-9. **`ARROXY_E2E` / `MOCK_BACKEND` are stripped from journey env.** Those flags swap in mock providers and would mock away the exact branches the journeys exist to verify.
+9. **`CREELBOX_E2E` / `MOCK_BACKEND` are stripped from journey env.** Those flags swap in mock providers and would mock away the exact branches the journeys exist to verify.
 10. **Warm seeders are named, not positional.** A `warm` profile names the journey it clones (`{kind: 'warm', from: 'fresh-cold'}`) and every tier is preflighted by `validateTier` before any launch. The nightly once silently declared three warm journeys with no seeder — an array-order convention guarded by a comment — and it took three CI runners to find out.
 
 ## Known defects (open)

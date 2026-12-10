@@ -46,7 +46,7 @@
 	--text-label--font-weight: 600;
 	--text-caption: 0.6875rem;
 	--text-caption--line-height: 1.3;
-	/* Arroxy Blue — the One Voice, identical in both skies. `--primary` (per sky,
+	/* Creelbox Blue — the One Voice, identical in both skies. `--primary` (per sky,
 	   below) is the source; `--brand*` are aliases kept only until every call site
 	   speaks `primary`. `--brand-dim` equals `primary/12`. */
 	--brand: var(--primary);
@@ -939,7 +939,7 @@ tbody:has(> .queue-manager-row-selected) > .queue-row-continuation {
 	margin-top: 2px;
 }
 
-/* First-run / update setup: the one moment a user waits on Arroxy itself, so it
+/* First-run / update setup: the one moment a user waits on Creelbox itself, so it
    says what is happening and how far along it is, and nothing more. */
 .splash-setup {
 	display: flex;

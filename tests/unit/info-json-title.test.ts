@@ -9,7 +9,7 @@ import {readInfoJsonTitle} from '@main/services/download/infoJsonTitle.js'
 let dir: string
 
 beforeEach(async () => {
-	dir = await mkdtemp(join(tmpdir(), 'arroxy-info-json-title-'))
+	dir = await mkdtemp(join(tmpdir(), 'creelbox-info-json-title-'))
 })
 
 afterEach(async () => {
@@ -17,7 +17,7 @@ afterEach(async () => {
 })
 
 async function infoJson(contents: string): Promise<string> {
-	const path = join(dir, '_arroxy.info.json')
+	const path = join(dir, '_creelbox.info.json')
 	await writeFile(path, contents)
 	return path
 }

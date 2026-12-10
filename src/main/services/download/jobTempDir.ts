@@ -1,4 +1,4 @@
-// A job's temp folder: `.arroxy-temp/<job>` inside its output folder, where
+// A job's temp folder: `.creelbox-temp/<job>` inside its output folder, where
 // yt-dlp keeps partial files and the info-json and report files it is asked
 // for. Cleanup removes it, and the root once empty, when the job finalizes.
 import {mkdir, rm} from 'node:fs/promises'
@@ -13,7 +13,7 @@ export async function setupTempDir(outputDir: string, jobId: string, preserve: b
 		// One recursive `mkdir` builds the root and the job directory together, and
 		// its result says which of them was new: it resolves to the first path it
 		// created, or undefined when everything already existed. So a result that
-		// is not the job directory itself means `.arroxy-temp` was just brought
+		// is not the job directory itself means `.creelbox-temp` was just brought
 		// into existence, which is the only moment it needs hiding — cleanup
 		// removes the root again when a job finalizes, so hiding once per session
 		// would leave every later download's folder visible on Windows.

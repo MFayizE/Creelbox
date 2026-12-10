@@ -1,5 +1,5 @@
 // The startup sweep runs unawaited while the boot-time spawn pass is already
-// starting jobs, so it can `rmdir` an empty `.arroxy-temp` underneath a job that
+// starting jobs, so it can `rmdir` an empty `.creelbox-temp` underneath a job that
 // is setting up in the same folder.
 //
 // Creating the root and the job directory in two separate `mkdir` calls opens a
@@ -43,7 +43,7 @@ const SUCCESS: YtDlpResult = {kind: 'success', stdout: '', stderr: '', usedExtra
 let outputDir: string
 
 beforeEach(async () => {
-	outputDir = await mkdtemp(join(tmpdir(), 'arroxy-race-'))
+	outputDir = await mkdtemp(join(tmpdir(), 'creelbox-race-'))
 	vi.mocked(hideTempDirRoot).mockClear()
 })
 
@@ -62,7 +62,7 @@ function makeCtx(): PhaseContext {
 
 describe('VideoPhase — startup sweep racing temp dir setup', () => {
 	it('gives the sweep no window to remove the root mid-setup', async () => {
-		const root = join(outputDir, '.arroxy-temp')
+		const root = join(outputDir, '.creelbox-temp')
 		// The exact real-world state: a leftover root with nothing in it, which is
 		// what makes the sweep's `rmdir(parent)` succeed.
 		await mkdir(root, {recursive: true})
@@ -100,7 +100,7 @@ describe('VideoPhase — startup sweep racing temp dir setup', () => {
 		// so the job owns hiding it.
 		await VideoPhase.run(makeCtx())
 
-		expect(vi.mocked(hideTempDirRoot)).toHaveBeenCalledWith(join(outputDir, '.arroxy-temp'))
+		expect(vi.mocked(hideTempDirRoot)).toHaveBeenCalledWith(join(outputDir, '.creelbox-temp'))
 	})
 })
 
@@ -109,15 +109,15 @@ describe('VideoPhase — startup sweep racing temp dir setup', () => {
 // else (a resume, a retry) is replaced by a fresh one inside the folder.
 describe('VideoPhase — a temp folder outside the output folder', () => {
 	it('starts in a fresh temp folder inside the output folder', async () => {
-		const elsewhere = await mkdtemp(join(tmpdir(), 'arroxy-elsewhere-'))
+		const elsewhere = await mkdtemp(join(tmpdir(), 'creelbox-elsewhere-'))
 		try {
 			const ctx = makeCtx()
 			ctx.active.tempDir = elsewhere
 			await VideoPhase.run(ctx)
 
 			const request = vi.mocked(ctx.ytDlp.run).mock.calls[0]?.[0]
-			expect(request?.kind === 'media' ? request.output.tempDirectory : undefined).toBe(join(outputDir, '.arroxy-temp', 'job-1'))
-			expect(ctx.active.tempDir).toBe(join(outputDir, '.arroxy-temp', 'job-1'))
+			expect(request?.kind === 'media' ? request.output.tempDirectory : undefined).toBe(join(outputDir, '.creelbox-temp', 'job-1'))
+			expect(ctx.active.tempDir).toBe(join(outputDir, '.creelbox-temp', 'job-1'))
 		} finally {
 			await rm(elsewhere, {recursive: true, force: true})
 		}
@@ -129,7 +129,7 @@ describe('VideoPhase — a temp folder outside the output folder', () => {
 // the run reads a copy in the job's temp folder instead.
 describe("VideoPhase — the probe's info-json", () => {
 	it('is read from a copy in the temp folder', async () => {
-		const cache = await mkdtemp(join(tmpdir(), 'arroxy-probe-cache-'))
+		const cache = await mkdtemp(join(tmpdir(), 'creelbox-probe-cache-'))
 		try {
 			const probe = join(cache, 'probe $HOME.info.json')
 			await writeFile(probe, '{"id": "x"}')
@@ -139,7 +139,7 @@ describe("VideoPhase — the probe's info-json", () => {
 
 			const request = vi.mocked(ctx.ytDlp.run).mock.calls[0]?.[0]
 			const loaded = request?.kind === 'media' ? request.resume?.loadInfoJsonPath : undefined
-			expect(loaded).toBe(join(outputDir, '.arroxy-temp', 'job-1', '_arroxy.probe.info.json'))
+			expect(loaded).toBe(join(outputDir, '.creelbox-temp', 'job-1', '_creelbox.probe.info.json'))
 		} finally {
 			await rm(cache, {recursive: true, force: true})
 		}
@@ -147,7 +147,7 @@ describe("VideoPhase — the probe's info-json", () => {
 
 	it('is not loaded at all when the copy fails: the cache path never reaches yt-dlp', async () => {
 		const ctx = makeCtx()
-		ctx.active.input = {...ctx.active.input, probeInfoJsonPath: join(tmpdir(), 'arroxy-evicted-$HOME', 'probe.info.json')}
+		ctx.active.input = {...ctx.active.input, probeInfoJsonPath: join(tmpdir(), 'creelbox-evicted-$HOME', 'probe.info.json')}
 		await VideoPhase.run(ctx)
 
 		const request = vi.mocked(ctx.ytDlp.run).mock.calls[0]?.[0]

@@ -121,9 +121,9 @@ async function openTab(page: Page, tab: 'profiles' | 'queue'): Promise<void> {
 	await page.getByTestId(`home-tab-${tab}`).click()
 }
 
-// `ARROXY_SHOT_LOCALES` (set by `--locales`): a comma-separated list, or `all`.
+// `CREELBOX_SHOT_LOCALES` (set by `--locales`): a comma-separated list, or `all`.
 function shotLocales(): SupportedLang[] {
-	const raw = process.env.ARROXY_SHOT_LOCALES?.trim() ?? ''
+	const raw = process.env.CREELBOX_SHOT_LOCALES?.trim() ?? ''
 	if (raw === '' || raw === 'all') return [...SUPPORTED_LANGS]
 	return raw.split(',').map(code => {
 		const locale = SUPPORTED_LANGS.find(lang => lang === code.trim())

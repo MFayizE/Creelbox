@@ -1,12 +1,12 @@
 // @vitest-environment node
 
 import {describe, expect, it, vi} from 'vite-plus/test'
-import {appStatusSchema, type AppStatus} from 'arroxy-control'
+import {appStatusSchema, type AppStatus} from 'creelbox-control'
 import {createControlStatus, type ControlBinaries} from '@main/control/controlStatus.js'
 import type {SiteCooldown} from '@shared/types.js'
 
 // The app's status for clients: binaries, the scheduler and the sites
-// Arroxy is holding off, from the sources that own them.
+// Creelbox is holding off, from the sources that own them.
 
 function sources() {
 	const listeners = {binaries: new Set<() => void>(), cooldowns: new Set<() => void>(), scheduler: new Set<() => void>()}

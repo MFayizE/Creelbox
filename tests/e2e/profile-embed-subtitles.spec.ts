@@ -65,8 +65,8 @@ for (const {fileType, title} of [
 
 		await withFixtureProductApp(
 			{
-				userDataPrefix: 'arroxy-fixture-embed-subs-user-',
-				outputPrefix: 'arroxy-fixture-embed-subs-out-',
+				userDataPrefix: 'creelbox-fixture-embed-subs-user-',
+				outputPrefix: 'creelbox-fixture-embed-subs-out-',
 				settings: settings => {
 					settings.profiles.custom = [profile]
 					settings.profiles.active = {kind: 'custom', id: profile.id}
@@ -104,8 +104,8 @@ test('Electron Download Profile set to Manual and auto embeds the uploaded and t
 
 	await withFixtureProductApp(
 		{
-			userDataPrefix: 'arroxy-fixture-embed-both-user-',
-			outputPrefix: 'arroxy-fixture-embed-both-out-',
+			userDataPrefix: 'creelbox-fixture-embed-both-user-',
+			outputPrefix: 'creelbox-fixture-embed-both-out-',
 			settings: settings => {
 				settings.profiles.custom = [profile]
 				settings.profiles.active = {kind: 'custom', id: profile.id}

@@ -27,7 +27,7 @@ let probeCache: string
 let PROBE: string
 let STALE: string
 beforeAll(async () => {
-	probeCache = await mkdtemp(join(tmpdir(), 'arroxy-probe-cache-'))
+	probeCache = await mkdtemp(join(tmpdir(), 'creelbox-probe-cache-'))
 	PROBE = join(probeCache, 'probe.info.json')
 	STALE = join(probeCache, 'stale.info.json')
 	await writeFile(PROBE, '{"id": "test"}')
@@ -36,7 +36,7 @@ beforeAll(async () => {
 afterAll(async () => {
 	await rm(probeCache, {recursive: true, force: true})
 })
-const PROBE_COPY = join('/tmp', '.arroxy-temp', 'job-1', '_arroxy.probe.info.json')
+const PROBE_COPY = join('/tmp', '.creelbox-temp', 'job-1', '_creelbox.probe.info.json')
 
 const EMBED_OFF: EmbedOptions = {chapters: false, metadata: false, thumbnail: false, description: false, thumbnailSidecar: false}
 const SB_OFF: SponsorBlockOptions = {mode: 'off'}
@@ -133,7 +133,7 @@ describe('VideoPhase', () => {
 	it('runs with the configured identity by default and the Explore session for an escalated job', async () => {
 		const anonymous = makeCtx(SUCCESS)
 		await VideoPhase.run(anonymous)
-		expect(anonymous.runMock.mock.calls[0]?.[2]).toMatchObject({identity: 'configured', jobKey: 'job-1', finalPathFile: expect.stringMatching(/_arroxy\.final-path\.txt$/)})
+		expect(anonymous.runMock.mock.calls[0]?.[2]).toMatchObject({identity: 'configured', jobKey: 'job-1', finalPathFile: expect.stringMatching(/_creelbox\.final-path\.txt$/)})
 
 		const signedIn = Object.assign(makeCtx(SUCCESS, {input: {...BASE_INPUT, auth: 'exploreSession'}}), explorePorts({signedIn: true}))
 		await VideoPhase.run(signedIn)
@@ -308,7 +308,7 @@ describe('VideoPhase', () => {
 			active.mediaDownloadStarted = true
 			return NETWORK_ERROR
 		})
-		const active = makeActive({input: {...BASE_INPUT, probeInfoJsonPath: STALE}, tempDir: '/tmp/arroxy-resume-info-json'})
+		const active = makeActive({input: {...BASE_INPUT, probeInfoJsonPath: STALE}, tempDir: '/tmp/creelbox-resume-info-json'})
 		const ctx: PhaseContext = {active, signal: active.signal, register: () => undefined, ytDlp: {run: runMock} as never, emitStatus: vi.fn(), safeConsume: vi.fn(), cookielessRetry: new CookielessRetry(), ...explorePorts()}
 
 		const outcome = await VideoPhase.run(ctx)
@@ -338,7 +338,7 @@ describe('VideoPhase', () => {
 	})
 
 	it('media transfer failure after media starts returns resume context', async () => {
-		const tempDir = '/tmp/arroxy-resume-media'
+		const tempDir = '/tmp/creelbox-resume-media'
 		const ctx = makeCtx(NETWORK_ERROR, {tempDir, mediaDownloadStarted: true, mediaComponentPaths: [`${tempDir}/video.f137.webm.part`, `${tempDir}/video.f251.m4a.part`]})
 
 		const outcome = await VideoPhase.run(ctx)
@@ -351,7 +351,7 @@ describe('VideoPhase', () => {
 	})
 
 	it('rate-limit media failures preserve split component resume context', async () => {
-		const tempDir = '/tmp/arroxy-resume-rate'
+		const tempDir = '/tmp/creelbox-resume-rate'
 		const ctx = makeCtx(RATE_LIMIT_ERROR, {tempDir, mediaDownloadStarted: true, mediaComponentPaths: [`${tempDir}/video.f137.webm.part`, `${tempDir}/video.f251.m4a.part`]})
 
 		const outcome = await VideoPhase.run(ctx)
@@ -362,7 +362,7 @@ describe('VideoPhase', () => {
 
 	it('postprocess and disk-full failures after media acquisition preserve postprocess resume context', async () => {
 		for (const failure of [POSTPROCESS_ERROR, DISK_FULL_ERROR]) {
-			const tempDir = `/tmp/arroxy-resume-${failure.errorKind}`
+			const tempDir = `/tmp/creelbox-resume-${failure.errorKind}`
 			const ctx = makeCtx(failure, {tempDir, mediaDownloadStarted: true, mediaComponentPaths: [`${tempDir}/video.f137.webm`], mediaPath: `${tempDir}/video.webm`, mediaPostprocessStarted: true})
 
 			const outcome = await VideoPhase.run(ctx)
@@ -374,7 +374,7 @@ describe('VideoPhase', () => {
 
 	it('auth/content failures and pre-media network failures do not preserve resume context', async () => {
 		for (const failure of [EXIT_ERROR, NETWORK_ERROR]) {
-			const ctx = makeCtx(failure, {tempDir: '/tmp/arroxy-non-resumable'})
+			const ctx = makeCtx(failure, {tempDir: '/tmp/creelbox-non-resumable'})
 
 			const outcome = await VideoPhase.run(ctx)
 
@@ -520,7 +520,7 @@ describe('VideoPhase — temp dir lifecycle (real fs)', () => {
 	let outputDir: string
 
 	beforeEach(async () => {
-		outputDir = await mkdtemp(join(tmpdir(), 'arroxy-vp-'))
+		outputDir = await mkdtemp(join(tmpdir(), 'creelbox-vp-'))
 		vi.mocked(hideTempDirRoot).mockClear()
 	})
 
@@ -540,17 +540,17 @@ describe('VideoPhase — temp dir lifecycle (real fs)', () => {
 	}
 
 	// Windows-only in effect, but the trigger is platform-independent and worth
-	// pinning here: the hide must fire exactly when `.arroxy-temp` is created.
+	// pinning here: the hide must fire exactly when `.creelbox-temp` is created.
 	// Verified on a real Windows 11 host that a recreated root loses the Hidden
 	// attribute, so "once per session" would leave later downloads visible.
-	it('hides .arroxy-temp at the moment it creates the root', async () => {
+	it('hides .creelbox-temp at the moment it creates the root', async () => {
 		await VideoPhase.run(makeRealCtx({}))
 
-		expect(vi.mocked(hideTempDirRoot)).toHaveBeenCalledWith(join(outputDir, '.arroxy-temp'))
+		expect(vi.mocked(hideTempDirRoot)).toHaveBeenCalledWith(join(outputDir, '.creelbox-temp'))
 	})
 
-	it('does not re-hide a .arroxy-temp that already exists', async () => {
-		await mkdir(join(outputDir, '.arroxy-temp'), {recursive: true})
+	it('does not re-hide a .creelbox-temp that already exists', async () => {
+		await mkdir(join(outputDir, '.creelbox-temp'), {recursive: true})
 
 		await VideoPhase.run(makeRealCtx({}))
 
@@ -559,7 +559,7 @@ describe('VideoPhase — temp dir lifecycle (real fs)', () => {
 
 	it('hides again once cleanup has removed the root and a later job recreates it', async () => {
 		await VideoPhase.run(makeRealCtx({}))
-		await rm(join(outputDir, '.arroxy-temp'), {recursive: true, force: true})
+		await rm(join(outputDir, '.creelbox-temp'), {recursive: true, force: true})
 
 		await VideoPhase.run(makeRealCtx({}))
 
@@ -567,7 +567,7 @@ describe('VideoPhase — temp dir lifecycle (real fs)', () => {
 	})
 
 	it('fresh start (active.tempDir undefined) → wipes existing temp dir contents', async () => {
-		const expectedTempDir = join(outputDir, '.arroxy-temp', 'job-1'.slice(0, 8))
+		const expectedTempDir = join(outputDir, '.creelbox-temp', 'job-1'.slice(0, 8))
 		await mkdir(expectedTempDir, {recursive: true})
 		const stalePart = join(expectedTempDir, 'leftover.f137.webm.part')
 		await writeFile(stalePart, 'stale')
@@ -580,7 +580,7 @@ describe('VideoPhase — temp dir lifecycle (real fs)', () => {
 	})
 
 	it('resume (active.tempDir already set) → preserves .part file in temp dir', async () => {
-		const expectedTempDir = join(outputDir, '.arroxy-temp', 'job-1'.slice(0, 8))
+		const expectedTempDir = join(outputDir, '.creelbox-temp', 'job-1'.slice(0, 8))
 		await mkdir(expectedTempDir, {recursive: true})
 		const partFile = join(expectedTempDir, 'video.f337.webm.part')
 		await writeFile(partFile, 'partial-bytes')
@@ -592,10 +592,10 @@ describe('VideoPhase — temp dir lifecycle (real fs)', () => {
 		expect(ctx.active.tempDir).toBe(expectedTempDir)
 	})
 
-	it('resume w/ cached _arroxy.info.json → passes loadInfoJsonPath to ytDlp.run', async () => {
-		const expectedTempDir = join(outputDir, '.arroxy-temp', 'job-1'.slice(0, 8))
+	it('resume w/ cached _creelbox.info.json → passes loadInfoJsonPath to ytDlp.run', async () => {
+		const expectedTempDir = join(outputDir, '.creelbox-temp', 'job-1'.slice(0, 8))
 		await mkdir(expectedTempDir, {recursive: true})
-		const infoJsonPath = join(expectedTempDir, '_arroxy.info.json')
+		const infoJsonPath = join(expectedTempDir, '_creelbox.info.json')
 		await writeFile(infoJsonPath, '{}')
 
 		const ctx = makeRealCtx({tempDir: expectedTempDir})
@@ -606,21 +606,21 @@ describe('VideoPhase — temp dir lifecycle (real fs)', () => {
 	})
 
 	it('a part never replays its own saved info-json: yt-dlp wrote it after cutting, so the range would apply twice', async () => {
-		const expectedTempDir = join(outputDir, '.arroxy-temp', 'job-1'.slice(0, 8))
+		const expectedTempDir = join(outputDir, '.creelbox-temp', 'job-1'.slice(0, 8))
 		await mkdir(expectedTempDir, {recursive: true})
-		await writeFile(join(expectedTempDir, '_arroxy.info.json'), '{"section_start": 3, "duration": 3}')
+		await writeFile(join(expectedTempDir, '_creelbox.info.json'), '{"section_start": 3, "duration": 3}')
 		const job: PreparedJob = {...BASE_JOB, videoPart: {startSeconds: 3, endSeconds: 6, exactCut: false}}
 
 		const ctx = makeRealCtx({tempDir: expectedTempDir, input: {...BASE_INPUT, job, probeInfoJsonPath: PROBE}})
 		await VideoPhase.run(ctx)
 
 		const [req] = ctx.runMock.mock.calls[0]
-		expect(req.resume?.loadInfoJsonPath).toBe(join(expectedTempDir, '_arroxy.probe.info.json'))
+		expect(req.resume?.loadInfoJsonPath).toBe(join(expectedTempDir, '_creelbox.probe.info.json'))
 		expect(req.downloadSections).toEqual(['*3-6'])
 	})
 
 	it('resume w/o cached info.json → loadInfoJsonPath undefined', async () => {
-		const expectedTempDir = join(outputDir, '.arroxy-temp', 'job-1'.slice(0, 8))
+		const expectedTempDir = join(outputDir, '.creelbox-temp', 'job-1'.slice(0, 8))
 		await mkdir(expectedTempDir, {recursive: true})
 
 		const ctx = makeRealCtx({tempDir: expectedTempDir})
@@ -631,9 +631,9 @@ describe('VideoPhase — temp dir lifecycle (real fs)', () => {
 	})
 
 	it('fresh start → loadInfoJsonPath undefined even if stale info.json existed (tempDir wiped)', async () => {
-		const expectedTempDir = join(outputDir, '.arroxy-temp', 'job-1'.slice(0, 8))
+		const expectedTempDir = join(outputDir, '.creelbox-temp', 'job-1'.slice(0, 8))
 		await mkdir(expectedTempDir, {recursive: true})
-		await writeFile(join(expectedTempDir, '_arroxy.info.json'), '{}')
+		await writeFile(join(expectedTempDir, '_creelbox.info.json'), '{}')
 
 		const ctx = makeRealCtx({})
 		await VideoPhase.run(ctx)
@@ -643,7 +643,7 @@ describe('VideoPhase — temp dir lifecycle (real fs)', () => {
 	})
 
 	it('resume with missing temp dir → mkdir recreates it without throwing', async () => {
-		const expectedTempDir = join(outputDir, '.arroxy-temp', 'job-1'.slice(0, 8))
+		const expectedTempDir = join(outputDir, '.creelbox-temp', 'job-1'.slice(0, 8))
 
 		const ctx = makeRealCtx({tempDir: expectedTempDir})
 		const outcome = await VideoPhase.run(ctx)
@@ -653,7 +653,7 @@ describe('VideoPhase — temp dir lifecycle (real fs)', () => {
 	})
 
 	it('resumable media failure preserves temp dir when disposables drain', async () => {
-		const expectedTempDir = join(outputDir, '.arroxy-temp', 'job-1'.slice(0, 8))
+		const expectedTempDir = join(outputDir, '.creelbox-temp', 'job-1'.slice(0, 8))
 		await mkdir(expectedTempDir, {recursive: true})
 		const partFile = join(expectedTempDir, 'video.f137.webm.part')
 		await writeFile(partFile, 'partial-bytes')
@@ -668,7 +668,7 @@ describe('VideoPhase — temp dir lifecycle (real fs)', () => {
 	})
 
 	it('non-resumable failure deletes temp dir when disposables drain', async () => {
-		const expectedTempDir = join(outputDir, '.arroxy-temp', 'job-1'.slice(0, 8))
+		const expectedTempDir = join(outputDir, '.creelbox-temp', 'job-1'.slice(0, 8))
 		await mkdir(expectedTempDir, {recursive: true})
 		const partFile = join(expectedTempDir, 'video.f137.webm.part')
 		await writeFile(partFile, 'partial-bytes')

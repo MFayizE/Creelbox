@@ -8,7 +8,7 @@ import {describe, expect, it, vi, beforeEach} from 'vite-plus/test'
 const handleCalls: {channel: string; fn: (e: unknown, payload: unknown) => unknown}[] = []
 
 vi.mock('electron', () => ({
-	app: {getName: vi.fn().mockReturnValue('arroxy'), getVersion: vi.fn().mockReturnValue('1.0.0'), getPath: vi.fn().mockReturnValue('/tmp')},
+	app: {getName: vi.fn().mockReturnValue('creelbox'), getVersion: vi.fn().mockReturnValue('1.0.0'), getPath: vi.fn().mockReturnValue('/tmp')},
 	dialog: {showOpenDialog: vi.fn()},
 	shell: {openPath: vi.fn(), openExternal: vi.fn().mockResolvedValue(undefined), showItemInFolder: vi.fn()},
 	ipcMain: {
@@ -84,7 +84,7 @@ describe('shell:openExternal IPC validation', () => {
 
 describe('shell:openBinariesDir', () => {
 	it('opens the folder managed dependencies install into, creating it on a first launch', async () => {
-		const dir = path.join(await fs.mkdtemp(path.join(os.tmpdir(), 'arroxy-deps-')), 'runtime-cache', 'artifact-cache-v1')
+		const dir = path.join(await fs.mkdtemp(path.join(os.tmpdir(), 'creelbox-deps-')), 'runtime-cache', 'artifact-cache-v1')
 		handleCalls.length = 0
 		registerFileHandlers({} as never, {getDependencyDir: vi.fn().mockReturnValue(dir)} as never, () => ({}))
 		vi.mocked(shell.openPath).mockResolvedValue('')

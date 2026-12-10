@@ -3,7 +3,7 @@
 		"button": "Par lietotni",
 		"githubLink": "GitHub",
 		"licenseLine": "GPLv3 · autors Antonio Orionus",
-		"openTitle": "Par Arroxy",
+		"openTitle": "Par Creelbox",
 		"tagline": "Ātrs un draudzīgs lejupielādētājs YouTube un vairāk nekā 2000 citām vietnēm.",
 		"thirdPartyNotices": "Skatīt trešo pušu paziņojumus",
 		"websiteLink": "Vietne"
@@ -17,7 +17,7 @@
 	},
 	"app": {
 		"feedback": "Atsauksmes",
-		"feedbackNudge": "Patīk Arroxy? Labprāt uzzinātu jūsu domas! 💬",
+		"feedbackNudge": "Patīk Creelbox? Labprāt uzzinātu jūsu domas! 💬",
 		"logs": "Žurnāli",
 		"saveDiagnostics": "Saglabāt diagnostikas failu",
 		"saveDiagnosticsDescription": "Ievieto žurnālus un lietotnes datus vienā failā mapē Lejupielādes, kas ir gatavs pievienošanai GitHub problēmai. Jūsu lietotāja mapes nosaukums tiek noņemts; video saites un nosaukumi paliek.",
@@ -37,14 +37,14 @@
 	},
 	"dialogs": {
 		"closeToTray": {
-			"detail": "Arroxy turpina darboties un pabeidz aktīvās lejupielādes. Šo var mainīt vēlāk papildu iestatījumos.",
+			"detail": "Creelbox turpina darboties un pabeidz aktīvās lejupielādes. Šo var mainīt vēlāk papildu iestatījumos.",
 			"hide": "Paslēpt teknē",
-			"message": "Aizverot paslēpt Arroxy sistēmas teknē?",
+			"message": "Aizverot paslēpt Creelbox sistēmas teknē?",
 			"quit": "Iziet",
 			"remember": "Vairs nejautāt"
 		},
 		"quitWithActiveDownloads": {
-			"continueDetail": "Jūsu rinda tiek saglabāta, un lejupielādes turpināsies no vietas, kur apstājās, nākamreiz atverot Arroxy.",
+			"continueDetail": "Jūsu rinda tiek saglabāta, un lejupielādes turpināsies no vietas, kur apstājās, nākamreiz atverot Creelbox.",
 			"keep": "Turpināt lejupielādi",
 			"message_one": "Notiek {{count}} lejupielāde",
 			"message_other": "Notiek {{count}} lejupielādes",
@@ -53,7 +53,7 @@
 		},
 		"rendererCrashed": {
 			"detail": "Renderēšanas process avarēja ({{reason}}). Pārlādējiet, lai mēģinātu vēlreiz.",
-			"message": "Arroxy radās problēma",
+			"message": "Creelbox radās problēma",
 			"quit": "Iziet",
 			"reload": "Pārlādēt"
 		}
@@ -61,35 +61,35 @@
 	"donate": {
 		"copied": "Nokopēts!",
 		"copyAddress": "Kopēt adresi",
-		"description": "Arroxy ir bezmaksas un atvērtā koda, bez reklāmām un maksas līmeņa. Ziedojumi ir brīvprātīgi un neietekmē attīstības plānu.",
+		"description": "Creelbox ir bezmaksas un atvērtā koda, bez reklāmām un maksas līmeņa. Ziedojumi ir brīvprātīgi un neietekmē attīstības plānu.",
 		"footerLabel": "Ziedot",
-		"footerTooltip": "Atbalstīt Arroxy",
+		"footerTooltip": "Atbalstīt Creelbox",
 		"qrAlt": "{{coin}} ziedojumu adreses QR kods",
-		"title": "Atbalstīt Arroxy",
+		"title": "Atbalstīt Creelbox",
 		"warning": "Kriptovalūtu maksājumi ir neatgriezeniski. Sūtiet tikai norādītajā tīklā un salīdziniet visu adresi."
 	},
 	"errors": {
 		"noSubtitlesIn": "Šim video nav subtitru valodās: {{languages}}.",
 		"ytdlp": {
 			"ageRestricted": "Šim videoklipam ir vecuma ierobežojums, un to nevar lejupielādēt bez pierakstīta konta.",
-			"botBlock": "Vietnes aizsardzība pret robotiem apturēja šo lejupielādi. Uzgaidiet kādu laiku un mēģiniet vēlreiz vai lejupielādējiet vienlaikus mazāk video. Ja joprojām neizdodas, iespējams, tā ir īslaicīga izmaiņa vietnes pusē — Arroxy atjaunina savu lejupielādes dzinēju startēšanas brīdī, tāpēc labojums parādīsies automātiski, tiklīdz tas tiks izlaists.",
-			"chunkTransferFailure": "Serveris pārtrauca lejupielādi pa vidu, un Arroxy pēc atkārtotiem mēģinājumiem padevās. Tas parasti skar vislielākos video formātus (4K HDR / VP9 ar augstu bitrati). Mēģiniet vēlreiz, nomainiet tīklu/VPN vai izvēlieties formātu ar zemāku izšķirtspēju.",
-			"drmProtected": "Šo videoklipu aizsargā DRM. Arroxy nevar noņemt DRM, tāpēc failu nevar lejupielādēt.",
+			"botBlock": "Vietnes aizsardzība pret robotiem apturēja šo lejupielādi. Uzgaidiet kādu laiku un mēģiniet vēlreiz vai lejupielādējiet vienlaikus mazāk video. Ja joprojām neizdodas, iespējams, tā ir īslaicīga izmaiņa vietnes pusē — Creelbox atjaunina savu lejupielādes dzinēju startēšanas brīdī, tāpēc labojums parādīsies automātiski, tiklīdz tas tiks izlaists.",
+			"chunkTransferFailure": "Serveris pārtrauca lejupielādi pa vidu, un Creelbox pēc atkārtotiem mēģinājumiem padevās. Tas parasti skar vislielākos video formātus (4K HDR / VP9 ar augstu bitrati). Mēģiniet vēlreiz, nomainiet tīklu/VPN vai izvēlieties formātu ar zemāku izšķirtspēju.",
+			"drmProtected": "Šo videoklipu aizsargā DRM. Creelbox nevar noņemt DRM, tāpēc failu nevar lejupielādēt.",
 			"formatUnavailable": "Šim video vairs nav jūsu izvēlētā formāta. Vēlreiz ielīmējiet saiti un izvēlieties no formātiem, kas tiek piedāvāti tagad.",
 			"geoBlocked": "Šis videoklips jūsu reģionā nav pieejams.",
 			"ipBlock": "Vietne bloķē pieprasījumus no šī savienojuma. Mēģiniet vēlreiz vēlāk.",
 			"loginRequired": "Šim videoklipam nepieciešams pierakstīts konts.",
-			"missingDependency": "Arroxy neatrada FFmpeg vai FFprobe. Palaidiet iestatīšanu vēlreiz vai norādiet FFmpeg atrašanās vietu, tad mēģiniet lejupielādi vēlreiz.",
+			"missingDependency": "Creelbox neatrada FFmpeg vai FFprobe. Palaidiet iestatīšanu vēlreiz vai norādiet FFmpeg atrašanās vietu, tad mēģiniet lejupielādi vēlreiz.",
 			"network": "Tīkla kļūda. Pārbaudiet savienojumu un mēģiniet vēlreiz.",
 			"noSubtitles": "Šim video nav subtitru pieprasītajās valodās.",
 			"outOfDiskSpace": "Nepietiek vietas diskā. Atbrīvojiet vietu un mēģiniet vēlreiz.",
-			"outputNotWritable": "Arroxy nevar rakstīt lejupielādes mapē. Tā var būt tikai lasāma, atrasties slēgtā diskā vai būt bloķēta ar sistēmas konfidencialitātes iestatījumiem. Izvēlieties citu mapi vai atļaujiet piekļuvi, tad mēģiniet vēlreiz.",
-			"parse": "Neizdevās apstrādāt vietnes atbildi. Iespējams, vietne ir mainījusi veidu, kā tā piedāvā videoklipus. Arroxy atjaunina savu lejupielādes dzinēju startēšanas brīdī — mēģiniet vēlreiz pēc dažām minūtēm, kad labojums būs izlaists.",
+			"outputNotWritable": "Creelbox nevar rakstīt lejupielādes mapē. Tā var būt tikai lasāma, atrasties slēgtā diskā vai būt bloķēta ar sistēmas konfidencialitātes iestatījumiem. Izvēlieties citu mapi vai atļaujiet piekļuvi, tad mēģiniet vēlreiz.",
+			"parse": "Neizdevās apstrādāt vietnes atbildi. Iespējams, vietne ir mainījusi veidu, kā tā piedāvā videoklipus. Creelbox atjaunina savu lejupielādes dzinēju startēšanas brīdī — mēģiniet vēlreiz pēc dažām minūtēm, kad labojums būs izlaists.",
 			"postprocessFailure": "Lejupielāde pabeigta, bet pēcapstrāde (apvienošana / mux / pārvēršana) neizdevās. Bieži tā ir īslaicīga ffmpeg problēma — mēģiniet vēlreiz, un, ja tā turpinās, izmēģiniet citu formātu kombināciju.",
 			"rateLimit": "Vietne ierobežo pieprasījumu skaitu no šī savienojuma.",
 			"unavailable": "Šis videoklips nav pieejams — tas var būt privāts, dzēsts vai bloķēts reģionā.",
 			"unknown": "Lejupielāde neizdevās. Skatiet neapstrādāto izvadi zemāk.",
-			"unsupportedUrl": "Arroxy neatbalsta šo URL. Izmēģiniet saiti no citas vietnes."
+			"unsupportedUrl": "Creelbox neatbalsta šo URL. Izmēģiniet saiti no citas vietnes."
 		}
 	},
 	"explore": {
@@ -133,9 +133,9 @@
 		"notice": {
 			"body": "Atrodiet videoklipu YouTube vai jebkurā citā vietnē un lejupielādējiet to no šejienes — nav jākopē saites. Pierakstieties vietnē šeit, lai lejupielādētu videoklipus, kuriem nepieciešams konts.",
 			"continue": "Turpināt",
-			"riskBody": "Tādas vietnes kā YouTube var atzīmēt — un dažkārt bloķēt — kontus, kas tiek izmantoti kopā ar lejupielādes rīkiem, piemēram, Arroxy. Izmantojiet kontu, ko varat atļauties pazaudēt, nevis savu galveno.",
+			"riskBody": "Tādas vietnes kā YouTube var atzīmēt — un dažkārt bloķēt — kontus, kas tiek izmantoti kopā ar lejupielādes rīkiem, piemēram, Creelbox. Izmantojiet kontu, ko varat atļauties pazaudēt, nevis savu galveno.",
 			"riskTitle": "Pierakstieties ar papildu kontu",
-			"title": "Pārlūkojiet tīmekli tieši Arroxy"
+			"title": "Pārlūkojiet tīmekli tieši Creelbox"
 		},
 		"nudge": {
 			"browser": "Lejupielādēs tiek izmantoti jūsu pārlūka sīkfaili, nevis pierakstīšanās sadaļā Izpēte.",
@@ -145,7 +145,7 @@
 			"useExplore": "Izmantot pierakstīšanos sadaļā Izpēte"
 		},
 		"settings": {
-			"description": "Pārlūkojiet YouTube vai jebkuru citu vietni Arroxy iekšienē un pierakstieties, lai piekļūtu videoklipiem, kuriem nepieciešams konts.",
+			"description": "Pārlūkojiet YouTube vai jebkuru citu vietni Creelbox iekšienē un pierakstieties, lai piekļūtu videoklipiem, kuriem nepieciešams konts.",
 			"idleUnload": "Atbrīvot atmiņu prombūtnes laikā",
 			"idleUnloadDescription": "Pēc 5 minūtēm citā cilnē aizver YouTube sākumlapu vai meklēšanas lapu. Atgriežoties tā tiek pārlādēta, kas aizņem dažas sekundes.",
 			"searchEngine": "Meklētājprogramma",
@@ -227,7 +227,7 @@
 			"too-long": "Veidne ir pārāk gara.",
 			"unknown-token": "Nezināms marķieris {{token}}."
 		},
-		"idEndingWarning": "Beidziet nosaukumu ar [{id}], lai Arroxy varētu noteikt jau lejupielādētus atskaņošanas saraksta vienumus un izveidot .m3u atskaņošanas sarakstus.",
+		"idEndingWarning": "Beidziet nosaukumu ar [{id}], lai Creelbox varētu noteikt jau lejupielādētus atskaņošanas saraksta vienumus un izveidot .m3u atskaņošanas sarakstus.",
 		"label": "Faila nosaukuma veidne",
 		"m3uDisabledIdEnding": "Nav pieejams, jo jūsu faila nosaukuma veidne nebeidzas ar [{id}] vai šķiro lejupielādes mapēs.",
 		"previewPlaylist": "Atskaņošanas sarakstā",
@@ -260,12 +260,12 @@
 		"folderSelectFailed": "Neizdevās atvērt mapes izvēles logu.",
 		"hotkey": {
 			"alreadyQueued": "Jau rindā — kopija netika pievienota",
-			"cookiesSetup": "Pabeidziet sīkfailu iestatīšanu Arroxy un mēģiniet vēlreiz",
+			"cookiesSetup": "Pabeidziet sīkfailu iestatīšanu Creelbox un mēģiniet vēlreiz",
 			"invalidClipboard": "Starpliktuvē nav saites — vispirms nokopējiet kādu",
-			"multipleUrls": "Nokopētas vairākas saites — izmantojiet Arroxy funkciju Vairāki URL",
-			"needsReview": "Šai saitei jāizvēlas jums — skatiet Lejupielādes lietotnē Arroxy",
+			"multipleUrls": "Nokopētas vairākas saites — izmantojiet Creelbox funkciju Vairāki URL",
+			"needsReview": "Šai saitei jāizvēlas jums — skatiet Lejupielādes lietotnē Creelbox",
 			"queued": "Lejupielāde no starpliktuves pievienota rindai",
-			"submissionFailed": "Neizdevās pievienot šo saiti — mēģiniet vēlreiz lietotnē Arroxy"
+			"submissionFailed": "Neizdevās pievienot šo saiti — mēģiniet vēlreiz lietotnē Creelbox"
 		},
 		"playlistFolderRejected": "Šo mapi nevar izmantot šim atskaņošanas sarakstam.",
 		"queue": {
@@ -442,7 +442,7 @@
 			"statusRunning": "Lejupielādē",
 			"subtitleLanguagesMissing": "Nav subtitru valodās: {{languages}}",
 			"waitingForSite": "Gaida {{site}} līdz {{time}}",
-			"waitingHint": "{{site}} ierobežo pieprasījumu skaitu no šī savienojuma. Arroxy iegūs šīs saites informāciju pēc {{time}}, lai ierobežojums varētu beigties."
+			"waitingHint": "{{site}} ierobežo pieprasījumu skaitu no šī savienojuma. Creelbox iegūs šīs saites informāciju pēc {{time}}, lai ierobežojums varētu beigties."
 		},
 		"listOffer": {
 			"dismiss": "Noraidīt",
@@ -501,7 +501,7 @@
 		"continue": "Turpināt",
 		"description": "Jums darbojas jauns atjauninājums. Lūk, galvenais.",
 		"fullNotes": "Pilnas laidiena piezīmes ↗",
-		"title": "Kas jauns Arroxy {{version}}"
+		"title": "Kas jauns Creelbox {{version}}"
 	},
 	"repair": {
 		"actions": {
@@ -520,12 +520,12 @@
 				"title": "Kāds rīks nedarbojas pareizi"
 			},
 			"blockedOrQuarantined": {
-				"body": "Atļaujiet Arroxy savā pretvīrusu programmā vai SmartScreen un mēģiniet vēlreiz.",
+				"body": "Atļaujiet Creelbox savā pretvīrusu programmā vai SmartScreen un mēģiniet vēlreiz.",
 				"title": "Jūsu pretvīrusu programma bloķēja rīku"
 			},
 			"downloadFailed": {
 				"body": "Pārbaudiet interneta savienojumu un mēģiniet vēlreiz.",
-				"title": "Neizdevās lejupielādēt to, kas Arroxy nepieciešams"
+				"title": "Neizdevās lejupielādēt to, kas Creelbox nepieciešams"
 			},
 			"extractFailed": {
 				"body": "Mēģiniet vēlreiz, lai lejupielādētu to no jauna.",
@@ -541,7 +541,7 @@
 			},
 			"permissionDenied": {
 				"body": "Mēģiniet vēlreiz. Ja joprojām neizdodas, zemāk izvēlieties kopiju, kurai uzticaties.",
-				"title": "Jūsu sistēma neļauj Arroxy palaist rīku"
+				"title": "Jūsu sistēma neļauj Creelbox palaist rīku"
 			},
 			"spawnFailed": {
 				"body": "Mēģiniet vēlreiz. Ja joprojām neizdodas, zemāk izvēlieties darbojošos kopiju.",
@@ -570,12 +570,12 @@
 			"winget": "Notiek instalēšana ar WinGet… Tas var aizņemt dažas minūtes."
 		},
 		"manual": {
-			"intro": "Norādiet Arroxy kopijas, kas jums jau ir, vai instalējiet tās citā veidā.",
+			"intro": "Norādiet Creelbox kopijas, kas jums jau ir, vai instalējiet tās citā veidā.",
 			"linuxHint": "Varat arī instalēt yt-dlp un ffmpeg ar savu pakotņu pārvaldnieku, tad noklikšķināt uz Mēģināt vēlreiz.",
 			"toggle": "Iestatīt manuāli"
 		},
 		"stopped": {
-			"body": "Mēģiniet vēlreiz vai zemāk norādiet Arroxy rīkus, kas jums jau ir.",
+			"body": "Mēģiniet vēlreiz vai zemāk norādiet Creelbox rīkus, kas jums jau ir.",
 			"title": "Iestatīšana apturēta"
 		},
 		"title": "Iestatīšanai nepieciešama jūsu palīdzība"
@@ -684,12 +684,12 @@
 	"share": {
 		"copied": "Nokopēts!",
 		"copyLink": "Kopēt saiti",
-		"defaultMessage": "Arroxy — bezmaksas atvērtā koda video lejupielādētājs operētājsistēmām Windows, macOS un Linux. Darbojas ar YouTube, Vimeo, Twitch un 2000+ vietnēm.\n4K · HDR · MP3 · Shorts · Subtitri · SponsorBlock",
-		"description": "Arroxy ir bezmaksas un atvērtā koda. Daloties ar to, vairāk cilvēku to atklās.",
+		"defaultMessage": "Creelbox — bezmaksas atvērtā koda video lejupielādētājs operētājsistēmām Windows, macOS un Linux. Darbojas ar YouTube, Vimeo, Twitch un 2000+ vietnēm.\n4K · HDR · MP3 · Shorts · Subtitri · SponsorBlock",
+		"description": "Creelbox ir bezmaksas un atvērtā koda. Daloties ar to, vairāk cilvēku to atklās.",
 		"footerLabel": "Kopīgot",
-		"footerTooltip": "Kopīgot Arroxy",
-		"shareAction": "Kopīgot Arroxy",
-		"title": "Kopīgot Arroxy"
+		"footerTooltip": "Kopīgot Creelbox",
+		"shareAction": "Kopīgot Creelbox",
+		"title": "Kopīgot Creelbox"
 	},
 	"splash": {
 		"cancel": "Rodas problēmas? Iestatiet manuāli",
@@ -708,7 +708,7 @@
 				"unpackingEngine": "Izpako lejupielādes dzinēju"
 			},
 			"title": {
-				"both": "Atjaunina Arroxy rīkus",
+				"both": "Atjaunina Creelbox rīkus",
 				"engine": "Atjaunina lejupielādes dzinēju",
 				"firstRun": "Pirmreizējā iestatīšana",
 				"media": "Atjaunina multivides rīkus"
@@ -737,7 +737,7 @@
 		"mintingToken": "Sagatavo YouTube lejupielādi…",
 		"movingFiles": "Pārvieto failus…",
 		"noSubtitles": "Nav subtitru valodās: {{languages}}",
-		"outputNotWritable": "Nevar saglabāt mapē {{dir}} — Arroxy nav atļaujas tur rakstīt",
+		"outputNotWritable": "Nevar saglabāt mapē {{dir}} — Creelbox nav atļaujas tur rakstīt",
 		"preparingBinaries": "Sagatavo bināros failus…",
 		"qualityLimited": "Saglabāts {{height}}p kvalitātē — YouTube šai lejupielādei atteica augstāku kvalitāti. Var palīdzēt mēģinājums vēlāk.",
 		"qualityLimitedSubtitlesFailed": "Saglabāts {{height}}p kvalitātē — YouTube šai lejupielādei atteica augstāku kvalitāti, un dažus subtitrus nevarēja lejupielādēt. Var palīdzēt mēģinājums vēlāk.",
@@ -769,14 +769,14 @@
 	"tray": {
 		"menu": {
 			"downloadFromClipboard": "Lejupielādēt no starpliktuves",
-			"open": "Atvērt Arroxy",
-			"quit": "Iziet no Arroxy",
+			"open": "Atvērt Creelbox",
+			"quit": "Iziet no Creelbox",
 			"statusActive_one": "Lejupielādē: {{count}} · {{percent}}%",
 			"statusActive_other": "Lejupielādē: {{count}} · {{percent}}%",
 			"statusActive_zero": "Lejupielādē: {{count}} · {{percent}}%",
 			"statusIdle": "Dīkstāvē"
 		},
-		"tooltip": "Arroxy"
+		"tooltip": "Creelbox"
 	},
 	"update": {
 		"copied": "Komanda nokopēta starpliktuvē",
@@ -788,11 +788,11 @@
 		"install": "Instalēt un restartēt",
 		"installFailed": "Atjaunināšana neizdevās",
 		"message": {
-			"generic": "Pieejams Arroxy {{version}} — jums ir {{currentVersion}}.",
-			"homebrew": "Pieejams Arroxy {{version}} — atjauniniet ar Homebrew.",
-			"macosDirect": "Pieejams Arroxy {{version}} — lejupielādējiet jauno DMG.",
-			"macosDirectHomebrew": "Pieejams Arroxy {{version}} — lejupielādējiet DMG vai pārejiet uz Homebrew.",
-			"portable": "Pieejams Arroxy {{version}} — lejupielādējiet jauno būvējumu."
+			"generic": "Pieejams Creelbox {{version}} — jums ir {{currentVersion}}.",
+			"homebrew": "Pieejams Creelbox {{version}} — atjauniniet ar Homebrew.",
+			"macosDirect": "Pieejams Creelbox {{version}} — lejupielādējiet jauno DMG.",
+			"macosDirectHomebrew": "Pieejams Creelbox {{version}} — lejupielādējiet DMG vai pārejiet uz Homebrew.",
+			"portable": "Pieejams Creelbox {{version}} — lejupielādējiet jauno būvējumu."
 		},
 		"retry": "Mēģināt vēlreiz",
 		"runAndRestart": "Palaist un restartēt",
@@ -815,7 +815,7 @@
 	"wizard": {
 		"bulk": {
 			"acceptedCount": "Gatavi",
-			"description": "Ielīmējiet video, atskaņošanas sarakstu, kanālu, meklēšanas vai audio URL. Arroxy pirms pievienošanas rindai noņems dublikātus.",
+			"description": "Ielīmējiet video, atskaņošanas sarakstu, kanālu, meklēšanas vai audio URL. Creelbox pirms pievienošanas rindai noņems dublikātus.",
 			"emptyPreview": "Ielīmējiet vienu vai vairākus URL, lai priekšskatītu pakotni.",
 			"ignoredCount": "Ignorēti",
 			"needsAtLeastOne": "Lai turpinātu, pievienojiet vismaz vienu atbalstītu URL.",
@@ -926,14 +926,14 @@
 					"heading": "Chrome sīkfailus bloķē Windows šifrēšana"
 				},
 				"explanationBrowser": "Sīkfaili tiek nolasīti tieši no pārlūka. Ja pārlūks pašlaik darbojas, tā sīkfailu datubāze var būt bloķēta (Chromium saimes pārlūkiem). Pārlūkā jābūt arī pierakstītam YouTube. Mēģiniet aizvērt pārlūku, pārslēgties uz citu pārlūku, pārslēgties uz režīmu Fails vai izslēgt sīkfailus.",
-				"explanationFile": "Jūsu sīkfailu fails var būt tukšs, novecojis vai nepareizā formātā (Arroxy nepieciešams Netscape cookies.txt fails). Mēģiniet vēlreiz eksportēt sīkfailus, izvēlēties citu failu, pārslēgties uz režīmu Pārlūks vai izslēgt sīkfailus.",
+				"explanationFile": "Jūsu sīkfailu fails var būt tukšs, novecojis vai nepareizā formātā (Creelbox nepieciešams Netscape cookies.txt fails). Mēģiniet vēlreiz eksportēt sīkfailus, izvēlēties citu failu, pārslēgties uz režīmu Pārlūks vai izslēgt sīkfailus.",
 				"exploreOffer": {
-					"body": "Pierakstieties sadaļā Izpēte, un Arroxy mēģinās vēlreiz.",
+					"body": "Pierakstieties sadaļā Izpēte, un Creelbox mēģinās vēlreiz.",
 					"cta": "Pierakstīties sadaļā Izpēte",
 					"heading": "Šim videoklipam var būt nepieciešams YouTube konts"
 				},
 				"exploreRefused": {
-					"body": "Arroxy jau mēģināja pierakstītā stāvoklī, izmantojot Izpēti, tāpēc atkārtota pierakstīšanās nepalīdzēs. Iespējams, vietnei ir problēmas vai šis konts to nevar atvērt. Mēģiniet vēlāk.",
+					"body": "Creelbox jau mēģināja pierakstītā stāvoklī, izmantojot Izpēti, tāpēc atkārtota pierakstīšanās nepalīdzēs. Iespējams, vietnei ir problēmas vai šis konts to nevar atvērt. Mēģiniet vēlāk.",
 					"heading": "Vietne to atteica pat ar jūsu pierakstīšanos sadaļā Izpēte"
 				},
 				"exploreReuse": {
@@ -942,22 +942,22 @@
 					"heading": "Šim videoklipam var būt nepieciešams YouTube konts"
 				},
 				"exploreSignIn": {
-					"body": "Ja šim videoklipam nepieciešams YouTube konts, pierakstieties sadaļā Izpēte un mēģiniet vēlreiz. Arroxy izmanto šo pierakstīšanos tikai tad, kad lejupielādei tā nepieciešama.",
+					"body": "Ja šim videoklipam nepieciešams YouTube konts, pierakstieties sadaļā Izpēte un mēģiniet vēlreiz. Creelbox izmanto šo pierakstīšanos tikai tad, kad lejupielādei tā nepieciešama.",
 					"cta": "Pierakstīties sadaļā Izpēte",
 					"heading": "Šim videoklipam var būt nepieciešams YouTube konts"
 				},
 				"exploreSignedIn": {
-					"body": "Ja šim videoklipam nepieciešams konts, Arroxy automātiski izmanto jūsu pierakstīšanos sadaļā Izpēte. Iespējams, tas nav pieejams cita iemesla dēļ.",
+					"body": "Ja šim videoklipam nepieciešams konts, Creelbox automātiski izmanto jūsu pierakstīšanos sadaļā Izpēte. Iespējams, tas nav pieejams cita iemesla dēļ.",
 					"heading": "Pierakstīts sadaļā Izpēte"
 				},
 				"exploreSite": {
 					"heading": "Šai saitei var būt nepieciešams konts vietnē {{host}}",
 					"offerBody": "Pierakstieties vietnē {{host}} ar sadaļu Izpēte un mēģiniet vēlreiz.",
-					"signInBody": "Pierakstieties vietnē {{host}} sadaļā Izpēte un mēģiniet vēlreiz. Arroxy izmanto šo pierakstīšanos tikai tad, kad lejupielādei tā nepieciešama."
+					"signInBody": "Pierakstieties vietnē {{host}} sadaļā Izpēte un mēģiniet vēlreiz. Creelbox izmanto šo pierakstīšanos tikai tad, kad lejupielādei tā nepieciešama."
 				},
 				"heading": "Cēlonis var būt sīkfaili",
 				"needsCookies": {
-					"body": "Arroxy nevarēja piekļūt šim videoklipam bez autentifikācijas. Konfigurējiet sīkfailus papildu iestatījumos — norādiet pārlūku, kurā jau esat pierakstījies, vai importējiet cookies.txt failu.",
+					"body": "Creelbox nevarēja piekļūt šim videoklipam bez autentifikācijas. Konfigurējiet sīkfailus papildu iestatījumos — norādiet pārlūku, kurā jau esat pierakstījies, vai importējiet cookies.txt failu.",
 					"heading": "Šai vietnei nepieciešama pierakstīšanās"
 				},
 				"openSettingsCta": "Atvērt sīkfailu iestatījumus",
@@ -1037,7 +1037,7 @@
 				"sessionNote": "{{site}} šo ierobežojumu var saglabāt līdz stundai.",
 				"tryNowCta": "Mēģināt tagad",
 				"waitOver": "Gaidīšana beigusies, tāpēc varat mēģināt vēlreiz.",
-				"waitUntil": "Arroxy gaidīs līdz {{time}}, pirms atkal vērsties pie {{site}}, lai ierobežojums varētu beigties."
+				"waitUntil": "Creelbox gaidīs līdz {{time}}, pirms atkal vērsties pie {{site}}, lai ierobežojums varētu beigties."
 			},
 			"resolutionUnknown": "Nezināma izšķirtspēja",
 			"savesAs": {
@@ -1569,12 +1569,12 @@
 				"unit": "lejupielādes"
 			},
 			"concurrentProbes": {
-				"description": "Cik saišu informāciju Arroxy iegūst vienlaikus, pirms tās tiek lejupielādētas. Mazāks skaits saudzīgāk izturas pret vietnēm, kas bloķē noslogotus savienojumus. Saite, ko atverat Interaktīvajā lejupielādē, vienmēr ir pirmā.",
+				"description": "Cik saišu informāciju Creelbox iegūst vienlaikus, pirms tās tiek lejupielādētas. Mazāks skaits saudzīgāk izturas pret vietnēm, kas bloķē noslogotus savienojumus. Saite, ko atverat Interaktīvajā lejupielādē, vienmēr ir pirmā.",
 				"label": "Vienlaikus pārbaudītās saites",
 				"unit": "saites"
 			},
 			"cookies": {
-				"banWarning": "Tādas vietnes kā YouTube var atzīmēt — un dažkārt bloķēt — kontus, kuru sīkfailus izmanto lejupielādes rīki, piemēram, Arroxy. Ja iespējams, izmantojiet vienreizēju kontu.",
+				"banWarning": "Tādas vietnes kā YouTube var atzīmēt — un dažkārt bloķēt — kontus, kuru sīkfailus izmanto lejupielādes rīki, piemēram, Creelbox. Ja iespējams, izmantojiet vienreizēju kontu.",
 				"browserHelp": "Nolasa sīkfailus tieši no pārlūka. Chromium saimes pārlūkiem pārlūkam jābūt aizvērtam.",
 				"browserLabel": "Pārlūks",
 				"browserPlaceholder": "Izvēlieties pārlūku…",
@@ -1623,7 +1623,7 @@
 					"video": "Video",
 					"videoPlaylist": "Video atskaņošanas saraksti"
 				},
-				"heading": "Ko Arroxy var lejupielādēt",
+				"heading": "Ko Creelbox var lejupielādēt",
 				"youtube": {
 					"channel": "Kanāli",
 					"heading": "YouTube",
@@ -1642,11 +1642,11 @@
 				"globalLabel": "Globālais īsinājumtaustiņš",
 				"recording": "Nospiediet taustiņus…",
 				"reset": "Atiestatīt uz noklusējumu",
-				"sectionDescription": "Lejupielādējiet jebkuru nokopēto saiti no jebkuras lietotnes, neatverot Arroxy.",
+				"sectionDescription": "Lejupielādējiet jebkuru nokopēto saiti no jebkuras lietotnes, neatverot Creelbox.",
 				"sectionTitle": "Globālais īsinājumtaustiņš",
 				"test": "Pārbaudīt",
 				"toggle": "Ieslēgt globālo īsinājumtaustiņu",
-				"toggleDescriptionDetail": "Nokopējiet video saiti jebkurā lietotnē un nospiediet īsinājumtaustiņu: Arroxy pievienos to rindai ar jūsu aktīvo profilu, nepārslēdzot logus. Saite uz video atskaņošanas sarakstā lejupielādē tikai šo video."
+				"toggleDescriptionDetail": "Nokopējiet video saiti jebkurā lietotnē un nospiediet īsinājumtaustiņu: Creelbox pievienos to rindai ar jūsu aktīvo profilu, nepārslēdzot logus. Saite uz video atskaņošanas sarakstā lejupielādē tikai šo video."
 			},
 			"interactiveDownload": "Interaktīvā lejupielāde",
 			"interactiveDownloadAsks": "Interaktīvā lejupielāde…",
@@ -1661,7 +1661,7 @@
 			},
 			"mascotBusy": "Lejupielādēju fonā… Es protu darīt vairākas lietas vienlaikus 😎",
 			"mascotCollection": "Ātrā lejupielāde pievieno rindai ielādētos vienumus ar profilu {{profileName}}. Interaktīvā ļauj vispirms apskatīt vai atlasīt vienumus.",
-			"mascotIdle": "Ievietojiet saiti, un Arroxy to lejupielādēs ✨",
+			"mascotIdle": "Ievietojiet saiti, un Creelbox to lejupielādēs ✨",
 			"mascotSingle": "Ātrā lejupielāde sāk vienu lejupielādi ar profilu {{profileName}}. Vienreizējām izmaiņām izmantojiet Interaktīvo.",
 			"mascotVideoInList": "Šī saite norāda uz video un sarakstu, kurā tas atrodas: lejupielādējiet tikai video vai sarakstu.",
 			"nativeAudioPreference": {
@@ -1671,7 +1671,7 @@
 				"surround": "Dot priekšroku telpiskajam / Dolby"
 			},
 			"networkPacing": {
-				"description": "Pievieno nelielas gaidīšanas pauzes katras lejupielādes laikā, lai Arroxy pārāk agresīvi neapmeklētu vietni. Vērtības ir sekundēs.",
+				"description": "Pievieno nelielas gaidīšanas pauzes katras lejupielādes laikā, lai Creelbox pārāk agresīvi neapmeklētu vietni. Vērtības ir sekundēs.",
 				"fields": {
 					"maxSleepInterval": "Pauze pirms multivides sākuma: maks.",
 					"sleepInterval": "Pauze pirms multivides sākuma: min.",
@@ -1679,7 +1679,7 @@
 					"sleepSubtitles": "Gaidīšana pirms subtitru failiem"
 				},
 				"heading": "Saudzīgas lejupielādes",
-				"presetLabel": "Cik piesardzīgam jābūt Arroxy?",
+				"presetLabel": "Cik piesardzīgam jābūt Creelbox?",
 				"presets": {
 					"balanced": "Līdzsvarots",
 					"careful": "Piesardzīgs",
@@ -1692,15 +1692,15 @@
 					"balanced": "Noklusējums. Pievieno īsas pauzes starp pieprasījumiem un pirms multivides sākuma.",
 					"careful": "Pievieno garākas pauzes lieliem atskaņošanas sarakstiem vai tīkliem, kas bieži sasniedz ierobežojumus.",
 					"custom": "Pats pielāgojiet papildu vadīklas katrai lejupielādei.",
-					"off": "Izmanto tikai nelielās pamata pauzes, ko Arroxy saglabā multivides un subtitru failiem."
+					"off": "Izmanto tikai nelielās pamata pauzes, ko Creelbox saglabā multivides un subtitru failiem."
 				},
 				"units": {
 					"seconds": "s"
 				}
 			},
 			"openedLink": {
-				"added": "Saite atvērta lietotnē Arroxy",
-				"replaced": "Aizstāts ar lietotnē Arroxy atvērto saiti"
+				"added": "Saite atvērta lietotnē Creelbox",
+				"replaced": "Aizstāts ar lietotnē Creelbox atvērto saiti"
 			},
 			"pasteLink": "Ielīmēt saiti",
 			"placeholder": "https://...",
@@ -1712,7 +1712,7 @@
 				"customDialogSave": "Saglabāt limitu",
 				"customDialogTitle": "Pielāgots atskaņošanas saraksta pārbaudes limits",
 				"customValue": "Pielāgots: {{count}} vienumi",
-				"description": "Maksimālais ierakstu skaits, ko Arroxy ielādē, atverot atskaņošanas sarakstu, kanālu vai meklēšanas rezultātu.",
+				"description": "Maksimālais ierakstu skaits, ko Creelbox ielādē, atverot atskaņošanas sarakstu, kanālu vai meklēšanas rezultātu.",
 				"invalid": "Izmantojiet veselu skaitli no 1 līdz 5000",
 				"label": "Pārbaudāmie atskaņošanas saraksta vienumi",
 				"option": "{{count}} vienumi"
@@ -1724,7 +1724,7 @@
 				"applyReload": "Lietot un pārlādēt",
 				"cancel": "Atcelt",
 				"change": "Mainīt",
-				"dialogDescription": "Izvēlieties, ko Arroxy ielādē šim atskaņošanas sarakstam.",
+				"dialogDescription": "Izvēlieties, ko Creelbox ielādē šim atskaņošanas sarakstam.",
 				"dialogTitle": "Atskaņošanas saraksta tvērums",
 				"emptyTitle": "Šajā tvērumā nav video",
 				"first": "Pirmie",
@@ -1810,7 +1810,7 @@
 			"quickSingleOnly": "Lai sāktu, ielīmējiet video, atskaņošanas saraksta, kanāla vai meklēšanas URL.",
 			"reports": {
 				"toggle": "Sūtīt anonīmus pulsa un iestatīšanas ziņojumus",
-				"toggleDescription": "Nekādas izsekošanas. Reizi dienā anonīms pulsa signāls nosūta lietotnes versiju, instalēšanas kanālu, OS, valodu, valsti un aptuveni cik sen Arroxy ir instalēts, lai mēs varētu saskaitīt aktīvos un jaunos lietotājus. Kad Arroxy iestata vai atjaunina lejupielādes dzinēju vai multivides rīkus, tas arī ziņo, vai tas izdevās un cik aptuveni ilgi tas prasīja. Bez ID, URL, video nosaukumiem vai failu nosaukumiem."
+				"toggleDescription": "Nekādas izsekošanas. Reizi dienā anonīms pulsa signāls nosūta lietotnes versiju, instalēšanas kanālu, OS, valodu, valsti un aptuveni cik sen Creelbox ir instalēts, lai mēs varētu saskaitīt aktīvos un jaunos lietotājus. Kad Creelbox iestata vai atjaunina lejupielādes dzinēju vai multivides rīkus, tas arī ziņo, vai tas izdevās un cik aptuveni ilgi tas prasīja. Bez ID, URL, video nosaukumiem vai failu nosaukumiem."
 			},
 			"settings": {
 				"behaviorDescription": "Globāla darbība, kas ietekmē arī uz profiliem balstītās lejupielādes.",
@@ -1828,9 +1828,9 @@
 				},
 				"modeDescription": "Abi stili ir pieejami gaišajā un tumšajā variantā.",
 				"modeLabel": "Stils",
-				"panelDescription": "Kā izskatās Arroxy. Pārslēdzieties starp gaišo un tumšo kājenē.",
+				"panelDescription": "Kā izskatās Creelbox. Pārslēdzieties starp gaišo un tumšo kājenē.",
 				"panelTitle": "Izskats",
-				"unavailableNotice": "{{style}} nepieciešams grafikas paātrinājums, kas šobrīd nav pieejams, tāpēc Arroxy rāda {{fallback}}."
+				"unavailableNotice": "{{style}} nepieciešams grafikas paātrinājums, kas šobrīd nav pieejams, tāpēc Creelbox rāda {{fallback}}."
 			},
 			"tabs": {
 				"profiles": "Profili",

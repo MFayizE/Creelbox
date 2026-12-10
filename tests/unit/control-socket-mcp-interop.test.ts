@@ -5,13 +5,13 @@ import os from 'node:os'
 import path from 'node:path'
 import {afterEach, describe, expect, it} from 'vite-plus/test'
 import {startControlSocket} from '@main/control/socket/startControlSocket.js'
-import {ArroxyClient} from '../../packages/arroxy-mcp/src/client.js'
+import {CreelboxClient} from '../../packages/creelbox-mcp/src/client.js'
 import {harness as controlHarness} from '../helpers/controlServiceHarness.js'
 import {memoryRegistry, silentLog} from '../helpers/controlSocketHarness.js'
 
-// The app's control socket driven by arroxy-mcp's own client, the real
+// The app's control socket driven by creelbox-mcp's own client, the real
 // consumer: it reads control.json, checks the socket folder, runs the
-// handshake and keeps the secret Arroxy issues, against a real ControlService.
+// handshake and keeps the secret Creelbox issues, against a real ControlService.
 
 const cleanups: Array<() => Promise<void>> = []
 
@@ -25,7 +25,7 @@ async function tempDir(): Promise<string> {
 	return dir
 }
 
-describe('control socket with arroxy-mcp', () => {
+describe('control socket with creelbox-mcp', () => {
 	it('asks for approval, collects the secret after Allow, then serves status', async () => {
 		const userDataDir = await tempDir()
 		const configDir = await tempDir()
@@ -34,13 +34,13 @@ describe('control socket with arroxy-mcp', () => {
 		const socket = await startControlSocket({userDataDir, appVersion: '9.9.9', platform: process.platform, env: {}, service: control.service, approvals, bootId: control.registry.bootId, log: silentLog()})
 		if (socket === null) throw new Error('the control socket did not start')
 		cleanups.push(() => socket.stop())
-		const client = new ArroxyClient({environment: {platform: process.platform, homedir: configDir, env: {ARROXY_USER_DATA: userDataDir, ARROXY_MCP_CONFIG_DIR: configDir}}})
+		const client = new CreelboxClient({environment: {platform: process.platform, homedir: configDir, env: {CREELBOX_USER_DATA: userDataDir, CREELBOX_MCP_CONFIG_DIR: configDir}}})
 
 		const first = await client.call('status', {})
 		expect(first).toMatchObject({ok: false, failure: {kind: 'approvalPending'}})
 		const [pending] = approvals.snapshot().pending
 		if (!pending) throw new Error('no pending approval')
-		expect(pending.label).toBe('arroxy-mcp')
+		expect(pending.label).toBe('creelbox-mcp')
 
 		const stillPending = await client.call('status', {})
 		expect(stillPending).toMatchObject({ok: false, failure: {kind: 'approvalPending'}})

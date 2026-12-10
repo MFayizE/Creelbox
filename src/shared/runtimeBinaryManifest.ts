@@ -1,7 +1,7 @@
 import {ffmpegPackageEntrySchema, runtimeBinaryIndexEnvelopeSchema, runtimeBinaryIndexV1Schema, runtimeBinaryManifestEntrySchema, type FfmpegPackageEntry, type RuntimeBinaryIndex, type RuntimeBinaryIndexEntry, type RuntimeBinaryIndexV1, type RuntimeBinaryManifestEntry} from './runtimeBinarySchemas.js'
 import type {RuntimeBinaryPlatform} from './schemas.js'
 
-export const ARROXY_RUNTIME_BINARIES_REPO = 'antonio-orionus/arroxy-runtime-binaries'
+export const CREELBOX_RUNTIME_BINARIES_REPO = 'MFayizE/creelbox-runtime-binaries'
 
 // yt-dlp is approved by where it is released, not just by host: anyone can
 // publish a GitHub release or a SourceForge project. Each prefix is a host plus
@@ -20,7 +20,7 @@ const YT_DLP_RELEASE_PREFIXES = {
 
 // FFmpeg packages are built, tested and published by us. Upstream build hosts
 // rotate their assets, so a package URL anywhere else is not one we approved.
-const FFMPEG_PACKAGE_PATH_PREFIX = `/${ARROXY_RUNTIME_BINARIES_REPO}/releases/download/`
+const FFMPEG_PACKAGE_PATH_PREFIX = `/${CREELBOX_RUNTIME_BINARIES_REPO}/releases/download/`
 
 const FLOATING_SEGMENTS = new Set(['latest'])
 
@@ -51,11 +51,11 @@ export function runtimeBinaryArchFor(arch: NodeJS.Architecture = process.arch): 
 }
 
 export function runtimeBinaryCacheKey(entry: RuntimeBinaryManifestEntry): string {
-	return ['arroxy-artifact-v1', entry.id, entry.channel, entry.provider, entry.version, entry.platform, entry.arch, entry.sha256, String(entry.size), entry.format, normalizeRuntimeExecutablePath(entry.executablePath) ?? entry.executablePath].join('\0')
+	return ['creelbox-artifact-v1', entry.id, entry.channel, entry.provider, entry.version, entry.platform, entry.arch, entry.sha256, String(entry.size), entry.format, normalizeRuntimeExecutablePath(entry.executablePath) ?? entry.executablePath].join('\0')
 }
 
 export function ffmpegPackageCacheKey(entry: FfmpegPackageEntry): string {
-	return ['arroxy-package-v1', entry.id, entry.version, entry.platform, entry.arch, entry.sha256, String(entry.size), entry.format].join('\0')
+	return ['creelbox-package-v1', entry.id, entry.version, entry.platform, entry.arch, entry.sha256, String(entry.size), entry.format].join('\0')
 }
 
 export function normalizeRuntimeExecutablePath(value: string): string | null {
@@ -90,7 +90,7 @@ function runtimeManifestUrlIssue(rawUrl: string, provider: RuntimeBinaryManifest
 function ffmpegPackageUrlIssue(rawUrl: string): string | null {
 	const checked = immutableHttpsUrlIssue(rawUrl)
 	if (!checked.parsed) return checked.issue
-	if (checked.parsed.hostname !== 'github.com' || !checked.parsed.pathname.startsWith(FFMPEG_PACKAGE_PATH_PREFIX)) return `FFmpeg package URL must be a ${ARROXY_RUNTIME_BINARIES_REPO} release asset: ${rawUrl}`
+	if (checked.parsed.hostname !== 'github.com' || !checked.parsed.pathname.startsWith(FFMPEG_PACKAGE_PATH_PREFIX)) return `FFmpeg package URL must be a ${CREELBOX_RUNTIME_BINARIES_REPO} release asset: ${rawUrl}`
 	return null
 }
 

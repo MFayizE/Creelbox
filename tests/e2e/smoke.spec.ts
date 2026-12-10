@@ -16,7 +16,7 @@ async function launchApp(userDataDir: string, options: {args?: string[]; env?: R
 }
 
 test('app shell renders with expected structure', async () => {
-	const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'arroxy-e2e-shell-'))
+	const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'creelbox-e2e-shell-'))
 	const app = await launchApp(userDataDir)
 	const page = await app.firstWindow()
 
@@ -28,7 +28,7 @@ test('app shell renders with expected structure', async () => {
 })
 
 test('preload exposes appApi, platform, and appVersion', async () => {
-	const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'arroxy-e2e-preload-'))
+	const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'creelbox-e2e-preload-'))
 	const app = await launchApp(userDataDir)
 	const page = await app.firstWindow()
 
@@ -46,7 +46,7 @@ test('preload exposes appApi, platform, and appVersion', async () => {
 })
 
 test('window.require is NOT exposed (context isolation enforced)', async () => {
-	const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'arroxy-e2e-isolation-'))
+	const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'creelbox-e2e-isolation-'))
 	const app = await launchApp(userDataDir)
 	const page = await app.firstWindow()
 
@@ -59,7 +59,7 @@ test('window.require is NOT exposed (context isolation enforced)', async () => {
 })
 
 test('URL input is interactive', async () => {
-	const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'arroxy-e2e-url-'))
+	const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'creelbox-e2e-url-'))
 	const app = await launchApp(userDataDir)
 	const page = await app.firstWindow()
 
@@ -78,7 +78,7 @@ test('URL input is interactive', async () => {
 // with a scratch ELECTRON_USER_DATA leaks them into electron-log's default file,
 // which on Windows is the real install's main.log.
 test('pre-ready log lines go to the ELECTRON_USER_DATA profile log', async () => {
-	const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'arroxy-e2e-boot-log-'))
+	const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'creelbox-e2e-boot-log-'))
 	const app = await launchApp(userDataDir)
 	const page = await app.firstWindow()
 
@@ -102,7 +102,7 @@ test.describe('system language', () => {
 	test.skip(process.platform === 'win32', 'Windows has no per-process override for the preferred UI languages')
 
 	test('first launch follows an OS language Chromium ships no locale for', async () => {
-		const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'arroxy-e2e-system-language-'))
+		const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'creelbox-e2e-system-language-'))
 		const app = await launchApp(userDataDir, khmerOs())
 		const page = await app.firstWindow()
 
@@ -113,7 +113,7 @@ test.describe('system language', () => {
 	})
 
 	test('a saved language wins over the OS language', async () => {
-		const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'arroxy-e2e-saved-language-'))
+		const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'creelbox-e2e-saved-language-'))
 		fs.writeFileSync(path.join(userDataDir, 'settings.json'), JSON.stringify({common: {language: 'de'}}), 'utf8')
 		const app = await launchApp(userDataDir, khmerOs())
 		const page = await app.firstWindow()

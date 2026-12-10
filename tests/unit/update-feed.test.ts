@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vite-plus/test'
 import {resolveUpdateFeed} from '@main/updateFeed.js'
 
-const GITHUB = {provider: 'github', owner: 'antonio-orionus', repo: 'Arroxy', channel: 'latest'}
+const GITHUB = {provider: 'github', owner: 'MFayizE', repo: 'Creelbox', channel: 'latest'}
 
 describe('resolveUpdateFeed', () => {
 	it('uses the GitHub feed when no override is set', () => {
@@ -13,11 +13,11 @@ describe('resolveUpdateFeed', () => {
 	})
 
 	it('treats an empty override as unset', () => {
-		expect(resolveUpdateFeed({ARROXY_UPDATE_FEED_URL: ''}, 'latest')).toEqual({kind: 'github', feed: GITHUB})
+		expect(resolveUpdateFeed({CREELBOX_UPDATE_FEED_URL: ''}, 'latest')).toEqual({kind: 'github', feed: GITHUB})
 	})
 
 	it.each(['http://127.0.0.1:8765/', 'http://localhost:8765/feed/', 'http://[::1]:8765/', 'https://127.0.0.1/'])('accepts loopback override %s', url => {
-		expect(resolveUpdateFeed({ARROXY_UPDATE_FEED_URL: url}, 'latest')).toEqual({kind: 'override', feed: {provider: 'generic', url, channel: 'latest'}})
+		expect(resolveUpdateFeed({CREELBOX_UPDATE_FEED_URL: url}, 'latest')).toEqual({kind: 'override', feed: {provider: 'generic', url, channel: 'latest'}})
 	})
 
 	it.each([
@@ -28,7 +28,7 @@ describe('resolveUpdateFeed', () => {
 		['file scheme', 'file:///tmp/feed/'],
 		['not a URL', 'not a url']
 	])('rejects %s and falls back to GitHub', (_label, url) => {
-		const resolved = resolveUpdateFeed({ARROXY_UPDATE_FEED_URL: url}, 'latest')
+		const resolved = resolveUpdateFeed({CREELBOX_UPDATE_FEED_URL: url}, 'latest')
 		expect(resolved).toEqual({kind: 'rejected', feed: GITHUB})
 	})
 })

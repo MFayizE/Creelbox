@@ -4,7 +4,7 @@
 // would start, so rows removed before it do not make the next page skip any.
 
 import {z} from 'zod'
-import type {QueueItemView} from 'arroxy-control'
+import type {QueueItemView} from 'creelbox-control'
 import type {QueueItem} from '@shared/types.js'
 import {controlFailure} from './controlErrors.js'
 

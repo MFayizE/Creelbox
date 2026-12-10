@@ -7,13 +7,13 @@ import {writeClipboard} from './fixtureWorkflow.js'
 test.describe.configure({mode: 'serial'})
 
 async function withClipboardWatchEnabled(run: () => Promise<void>): Promise<void> {
-	const previous = process.env.ARROXY_E2E_ENABLE_CLIPBOARD_WATCH
-	process.env.ARROXY_E2E_ENABLE_CLIPBOARD_WATCH = '1'
+	const previous = process.env.CREELBOX_E2E_ENABLE_CLIPBOARD_WATCH
+	process.env.CREELBOX_E2E_ENABLE_CLIPBOARD_WATCH = '1'
 	try {
 		await run()
 	} finally {
-		if (previous === undefined) delete process.env.ARROXY_E2E_ENABLE_CLIPBOARD_WATCH
-		else process.env.ARROXY_E2E_ENABLE_CLIPBOARD_WATCH = previous
+		if (previous === undefined) delete process.env.CREELBOX_E2E_ENABLE_CLIPBOARD_WATCH
+		else process.env.CREELBOX_E2E_ENABLE_CLIPBOARD_WATCH = previous
 	}
 }
 
@@ -21,9 +21,9 @@ test('Electron clipboard watcher fills and replaces single links with undo, and 
 	test.setTimeout(90_000)
 	// ClipboardWatcher only polls while the window is focused AND visible, so the
 	// behavior under test cannot exist in a hidden window. This is a real product
-	// guarantee, not a test limitation — Arroxy reads the clipboard only when the
+	// guarantee, not a test limitation — Creelbox reads the clipboard only when the
 	// user is looking at it. CI runs visible (xvfb) and still covers this.
-	test.skip(process.env.ARROXY_E2E_HEADLESS === '1', 'clipboard watching is focus-gated and needs a visible window')
+	test.skip(process.env.CREELBOX_E2E_HEADLESS === '1', 'clipboard watching is focus-gated and needs a visible window')
 
 	// The whole test needs the clipboard to itself: it writes several times and
 	// waits for the watcher to react, so a parallel worker writing in any of
@@ -32,8 +32,8 @@ test('Electron clipboard watcher fills and replaces single links with undo, and 
 		withClipboardWatchEnabled(async () => {
 			await withFixtureProductApp(
 				{
-					userDataPrefix: 'arroxy-fixture-clipboard-user-',
-					outputPrefix: 'arroxy-fixture-clipboard-out-',
+					userDataPrefix: 'creelbox-fixture-clipboard-user-',
+					outputPrefix: 'creelbox-fixture-clipboard-out-',
 					settings: settings => {
 						settings.common.clipboardWatchEnabled = true
 					}
@@ -76,14 +76,14 @@ test('Paste button takes the copied link again after the watcher used it, and se
 	test.setTimeout(90_000)
 	// Reading the clipboard from the page needs a focused document, so this
 	// shares the watcher test's visible-window requirement.
-	test.skip(process.env.ARROXY_E2E_HEADLESS === '1', 'reading the clipboard from the page needs a focused, visible window')
+	test.skip(process.env.CREELBOX_E2E_HEADLESS === '1', 'reading the clipboard from the page needs a focused, visible window')
 
 	await withClipboardLock(async () =>
 		withClipboardWatchEnabled(async () => {
 			await withFixtureProductApp(
 				{
-					userDataPrefix: 'arroxy-fixture-paste-user-',
-					outputPrefix: 'arroxy-fixture-paste-out-',
+					userDataPrefix: 'creelbox-fixture-paste-user-',
+					outputPrefix: 'creelbox-fixture-paste-out-',
 					settings: settings => {
 						settings.common.clipboardWatchEnabled = true
 					}

@@ -3,7 +3,7 @@
 Its Radio half is superseded by [ADR 0020](0020-a-video-in-a-list-is-asked-about-beside-a-this-video-path.md); its hotkey half stands.
 
 A YouTube URL carrying both `v=` and `list=` names one video and a playlist at
-once. In the app, Arroxy asks which one the user meant. A global-hotkey press
+once. In the app, Creelbox asks which one the user meant. A global-hotkey press
 has no window to ask in, so it resolves the ambiguity itself: it downloads the
 video.
 
@@ -16,7 +16,7 @@ nothing stable — the `v=` is the only thing the URL addresses. Radio therefore
 reads as a plain single video in every surface, hotkey or not, and the mixed
 prompt never sees it. Nothing visible to a human distinguishes a radio link
 from a video link: not the URL as YouTube renders it, not the copied text, not
-the video card Arroxy draws from the probe. The ambiguity is ours to resolve
+the video card Creelbox draws from the probe. The ambiguity is ours to resolve
 because it was never the user's to notice.
 
 A real playlist (`list=PL…`) is genuinely ambiguous, and there the hotkey

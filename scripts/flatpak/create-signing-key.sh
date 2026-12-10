@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One-time setup of the key that signs Arroxy's Flatpak repo. Run it yourself,
+# One-time setup of the key that signs Creelbox's Flatpak repo. Run it yourself,
 # once: the private key goes straight from a throwaway GnuPG home into the
 # FLATPAK_GPG_PRIVATE_KEY repo secret and a backup file you keep — nothing else
 # sees it. The public key is written to flatpak/repo-signing-key.asc; commit it,
@@ -14,11 +14,11 @@
 # Usage: scripts/flatpak/create-signing-key.sh [--backup FILE] [--force]
 set -euo pipefail
 
-REPO=antonio-orionus/Arroxy
+REPO=MFayizE/Creelbox
 SECRET=FLATPAK_GPG_PRIVATE_KEY
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 public="$root/flatpak/repo-signing-key.asc"
-backup="$HOME/arroxy-flatpak-signing-key.asc"
+backup="$HOME/creelbox-flatpak-signing-key.asc"
 force=0
 while (($#)); do
 	case "$1" in
@@ -61,7 +61,7 @@ trap cleanup EXIT
 # old LTS distributions. No passphrase: CI signs unattended; the secret store
 # and the backup file are what protect it.
 gpg --homedir "$gnupghome" --batch --pinentry-mode loopback --passphrase '' \
-	--quick-gen-key 'Arroxy Flatpak repository' rsa4096 sign never 2>/dev/null
+	--quick-gen-key 'Creelbox Flatpak repository' rsa4096 sign never 2>/dev/null
 fpr="$(gpg --homedir "$gnupghome" --list-secret-keys --with-colons | awk -F: '/^fpr/ {print $10; exit}')"
 
 (umask 077 && gpg --homedir "$gnupghome" --armor --export-secret-keys "$fpr" >"$backup")

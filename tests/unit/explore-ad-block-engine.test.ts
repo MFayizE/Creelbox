@@ -46,7 +46,7 @@ function blocks(engine: ElectronBlocker | null): boolean {
 }
 
 beforeEach(() => {
-	dir = mkdtempSync(join(tmpdir(), 'arroxy-adblock-'))
+	dir = mkdtempSync(join(tmpdir(), 'creelbox-adblock-'))
 	cachePath = join(dir, 'explore-adblock', 'engine.bin')
 	vi.mocked(log.warn).mockClear()
 })

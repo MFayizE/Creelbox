@@ -1,6 +1,6 @@
 # Styles are token layers over a Minimal base, and Minimal is the no-GPU fallback
 
-Some users want a quieter, less colourful app than the Aurora look. Arroxy therefore
+Some users want a quieter, less colourful app than the Aurora look. Creelbox therefore
 ships more than one style. A style is a set of values for one shared token contract,
 in light and dark, and switching style changes paint only, never layout or behavior.
 DESIGN.md §8 holds the contract and its rules.
@@ -36,4 +36,4 @@ overrides to keep text readable. Minimal needs none of that.
   typography, spacing and radii. A style that wants to change one is a brand
   change, not a style.
 - User-made or imported styles are out of scope. They would need validation of
-  untrusted values and contrast enforcement on colours Arroxy did not choose.
+  untrusted values and contrast enforcement on colours Creelbox did not choose.

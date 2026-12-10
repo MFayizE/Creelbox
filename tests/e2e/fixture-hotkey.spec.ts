@@ -12,7 +12,7 @@ import {writeClipboard} from './fixtureWorkflow.js'
 //
 // Feedback assertions follow the either/or rule: focused → sonner toast only;
 // hidden → OS notification only. OS notifications are observable through the
-// E2E sink file (ARROXY_E2E_OS_NOTIFIER_SINK_PATH, wired in fixtureHarness).
+// E2E sink file (CREELBOX_E2E_OS_NOTIFIER_SINK_PATH, wired in fixtureHarness).
 //
 // Immediate-ack contract: a valid single URL plants a `probing` Downloads row
 // and fires `queued` before yt-dlp returns. A second press on the same URL
@@ -42,8 +42,8 @@ async function expectSinkLine(file: string, text: string, timeout = 30_000): Pro
 // clipboard, then dispatches the trigger to the renderer.
 async function pressHotkey(app: ElectronApplication): Promise<void> {
 	await app.evaluate(async () => {
-		const service = (globalThis as Record<string, unknown>).__arroxyHotkeyService as {getState(): {accelerator: string | null; registered: boolean}; handleTrigger(): Promise<void>} | undefined
-		if (!service) throw new Error('__arroxyHotkeyService is not exposed on globalThis')
+		const service = (globalThis as Record<string, unknown>).__creelboxHotkeyService as {getState(): {accelerator: string | null; registered: boolean}; handleTrigger(): Promise<void>} | undefined
+		if (!service) throw new Error('__creelboxHotkeyService is not exposed on globalThis')
 		const state = service.getState()
 		if (!state.registered) throw new Error(`hotkey service is not registered: ${JSON.stringify(state)}`)
 		await service.handleTrigger()
@@ -55,7 +55,7 @@ async function expectHotkeyRegistered(app: ElectronApplication): Promise<void> {
 		.poll(
 			() =>
 				app.evaluate(() => {
-					const service = (globalThis as Record<string, unknown>).__arroxyHotkeyService as {getState(): {registered: boolean}} | undefined
+					const service = (globalThis as Record<string, unknown>).__creelboxHotkeyService as {getState(): {registered: boolean}} | undefined
 					return service?.getState().registered ?? false
 				}),
 			{timeout: 30_000, message: 'hotkey service never became renderer-ready'}
@@ -92,13 +92,13 @@ test('hotkey acknowledges every attempt through exactly one channel', async () =
 	// The focused branch needs a real, visible, frontmost window — headless
 	// launches show:false by design. The hidden/unfocused branch is covered in
 	// the headless test below; visible mode is how CI (xvfb) runs this anyway.
-	test.skip(process.env.ARROXY_E2E_HEADLESS === '1', 'focused feedback needs a visible window')
+	test.skip(process.env.CREELBOX_E2E_HEADLESS === '1', 'focused feedback needs a visible window')
 
 	await withFixtureProductApp(
 		{
 			behavior: {metadataDelayMs: PROBE_DELAY_MS},
-			userDataPrefix: 'arroxy-fixture-hotkey-user-',
-			outputPrefix: 'arroxy-fixture-hotkey-out-',
+			userDataPrefix: 'creelbox-fixture-hotkey-user-',
+			outputPrefix: 'creelbox-fixture-hotkey-out-',
 			settings: settings => {
 				settings.common.hotkeyEnabled = true
 			}
@@ -128,7 +128,7 @@ test('hotkey acknowledges every attempt through exactly one channel', async () =
 			await pressHotkey(app)
 			await expectToastCount(page, 'Already in the queue', 1)
 			expect(await readSinkLines(sink)).toEqual([])
-			await expect(page.locator('[data-sonner-toast]', {hasText: 'Arroxy is still starting'})).toHaveCount(0)
+			await expect(page.locator('[data-sonner-toast]', {hasText: 'Creelbox is still starting'})).toHaveCount(0)
 
 			// 3. Filesystem oracle: the acknowledged download really completed.
 			// Hidden-window outcomes (OS channel, dead link, multi hint, empty
@@ -149,8 +149,8 @@ test('hotkey acknowledges every hidden-window attempt through the OS channel onl
 	await withFixtureProductApp(
 		{
 			behavior: {metadataDelayMs: PROBE_DELAY_MS},
-			userDataPrefix: 'arroxy-fixture-hotkey-hidden-user-',
-			outputPrefix: 'arroxy-fixture-hotkey-hidden-out-',
+			userDataPrefix: 'creelbox-fixture-hotkey-hidden-user-',
+			outputPrefix: 'creelbox-fixture-hotkey-hidden-out-',
 			settings: settings => {
 				settings.common.hotkeyEnabled = true
 			}
@@ -185,7 +185,7 @@ test('hotkey acknowledges every hidden-window attempt through the OS channel onl
 			// delayed probe can finish — completed items legitimately re-queue.
 			await pressHotkey(app)
 			await expectSinkLine(sink, 'Already in the queue')
-			expect((await readSinkLines(sink)).some(line => line.includes('Arroxy is still starting'))).toBe(false)
+			expect((await readSinkLines(sink)).some(line => line.includes('Creelbox is still starting'))).toBe(false)
 
 			// Dead link: queued placeholder, then submission-failed, not silence.
 			await writeClipboard(app, 'https://www.youtube.com/watch?v=ARXDEAD0000')
@@ -232,8 +232,8 @@ test('hotkey follow-up survives a window reload while the link is prepared', asy
 		{
 			// Held open until released after the reload, then failed.
 			behavior: {metadataHeldIds: [videoId], metadataFailureIds: [videoId]},
-			userDataPrefix: 'arroxy-fixture-hotkey-reload-user-',
-			outputPrefix: 'arroxy-fixture-hotkey-reload-out-',
+			userDataPrefix: 'creelbox-fixture-hotkey-reload-user-',
+			outputPrefix: 'creelbox-fixture-hotkey-reload-out-',
 			settings: settings => {
 				settings.common.hotkeyEnabled = true
 			}
@@ -292,8 +292,8 @@ test('hotkey on a video in a playlist downloads the video, and its row offers th
 
 	await withFixtureProductApp(
 		{
-			userDataPrefix: 'arroxy-fixture-hotkey-offer-user-',
-			outputPrefix: 'arroxy-fixture-hotkey-offer-out-',
+			userDataPrefix: 'creelbox-fixture-hotkey-offer-user-',
+			outputPrefix: 'creelbox-fixture-hotkey-offer-out-',
 			settings: settings => {
 				settings.common.hotkeyEnabled = true
 			}

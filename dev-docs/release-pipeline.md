@@ -20,9 +20,9 @@ That needs a finished run on every `main` commit, so the CI workflows (`ci.yml`,
 
 Windows is built separately via a dedicated Windows Installer workflow (smoke-testable before publish); `publish-release` polls up to 15min until the Windows Setup + Portable `.exe` artifacts appear before generating `SHA256SUMS` and un-drafting the release.
 
-Arroxy uses GitHub immutable releases for release asset integrity and the GitHub release asset verification UI. The workflow finishes all mutable release work while the release is still a draft, then publishes/undrafts as the last step. `actions/attest` is intentionally not used for release assets; immutable releases create release attestations for the published assets, while workflow provenance attestations are a separate SLSA/build-chain concern. Keep `SHA256SUMS` for package-manager hashes and offline verification; keep updater metadata (`latest*.yml`) and blockmaps outside the checksum contract.
+Creelbox uses GitHub immutable releases for release asset integrity and the GitHub release asset verification UI. The workflow finishes all mutable release work while the release is still a draft, then publishes/undrafts as the last step. `actions/attest` is intentionally not used for release assets; immutable releases create release attestations for the published assets, while workflow provenance attestations are a separate SLSA/build-chain concern. Keep `SHA256SUMS` for package-manager hashes and offline verification; keep updater metadata (`latest*.yml`) and blockmaps outside the checksum contract.
 
-`.github/workflows/release_to_winget.yml` triggers on the `released` event: once `publish-release` un-drafts the release, the SHA-pinned `vedantmgoyal9/winget-releaser` action runs `komac update AntonioOrionus.Arroxy --submit` → opens a PR against `microsoft/winget-pkgs`. Microsoft reviewers merge within hours-to-a-day. Keep that third-party action pinned to a full commit SHA because it receives `WINGET_TOKEN`.
+`.github/workflows/release_to_winget.yml` triggers on the `released` event: once `publish-release` un-drafts the release, the SHA-pinned `vedantmgoyal9/winget-releaser` action runs `komac update AntonioOrionus.Creelbox --submit` → opens a PR against `microsoft/winget-pkgs`. Microsoft reviewers merge within hours-to-a-day. Keep that third-party action pinned to a full commit SHA because it receives `WINGET_TOKEN`.
 
 ## Required GitHub repo secret
 
@@ -35,7 +35,7 @@ Despite the name, this single token authenticates Scoop, Homebrew, **and** Winge
 
 ## Initial Winget submission (one-time, done)
 
-The `vedantmgoyal9/winget-releaser` action can only **update** an existing winget package, not create one. For Arroxy this was done once via [komac](https://github.com/russellbanks/Komac) (`komac new AntonioOrionus.Arroxy …`) → submitted PR [microsoft/winget-pkgs#365414](https://github.com/microsoft/winget-pkgs/pull/365414). Future tag pushes auto-bump the existing manifest with no manual work.
+The `vedantmgoyal9/winget-releaser` action can only **update** an existing winget package, not create one. For Creelbox this was done once via [komac](https://github.com/russellbanks/Komac) (`komac new AntonioOrionus.Creelbox …`) → submitted PR [microsoft/winget-pkgs#365414](https://github.com/microsoft/winget-pkgs/pull/365414). Future tag pushes auto-bump the existing manifest with no manual work.
 
 If we ever change the PackageIdentifier, repeat that one-time submission for the new identifier and update `release_to_winget.yml`.
 
@@ -48,16 +48,16 @@ InstallerSwitches:
   Custom: --winget
 ```
 
-which WinGet passes on every `winget install` and `winget upgrade`; `build/installer.nsh` turns it into the `winget` install channel ([in-app-updates.md](in-app-updates.md)). It has to be added by hand once, on the automated PR of the first release whose installer contains `build/installer.nsh` (push a commit to that PR's branch in the `antonio-orionus/winget-pkgs` fork before it merges). Check later release PRs still carry it; if a manifest ever loses it, add it back the same way.
+which WinGet passes on every `winget install` and `winget upgrade`; `build/installer.nsh` turns it into the `winget` install channel ([in-app-updates.md](in-app-updates.md)). It has to be added by hand once, on the automated PR of the first release whose installer contains `build/installer.nsh` (push a commit to that PR's branch in the `MFayizE/winget-pkgs` fork before it merges). Check later release PRs still carry it; if a manifest ever loses it, add it back the same way.
 
 ## External repos this pipeline writes to
 
-- [`antonio-orionus/scoop-bucket`](https://github.com/antonio-orionus/scoop-bucket) — single `bucket/arroxy.json` manifest, auto-bumped per release
-- [`antonio-orionus/homebrew-arroxy`](https://github.com/antonio-orionus/homebrew-arroxy) — single `Casks/arroxy.rb` cask with `on_arm`/`on_intel` stanzas, auto-bumped per release
-- [`microsoft/winget-pkgs`](https://github.com/microsoft/winget-pkgs) — community repo; PRs land at `manifests/a/AntonioOrionus/Arroxy/<version>/`
-- This repo's GitHub Pages — Arroxy's Flatpak repo at https://antonio-orionus.github.io/Arroxy/flatpak/, replaced by every stable release (`publish-flatpak-repo`). See [`flatpak-repo.md`](flatpak-repo.md); never rotate its signing key casually — installed copies reject updates signed by another key.
+- [`MFayizE/scoop-bucket`](https://github.com/MFayizE/scoop-bucket) — single `bucket/creelbox.json` manifest, auto-bumped per release
+- [`MFayizE/homebrew-creelbox`](https://github.com/MFayizE/homebrew-creelbox) — single `Casks/creelbox.rb` cask with `on_arm`/`on_intel` stanzas, auto-bumped per release
+- [`microsoft/winget-pkgs`](https://github.com/microsoft/winget-pkgs) — community repo; PRs land at `manifests/a/AntonioOrionus/Creelbox/<version>/`
+- This repo's GitHub Pages — Creelbox's Flatpak repo at https://MFayizE.github.io/Creelbox/flatpak/, replaced by every stable release (`publish-flatpak-repo`). See [`flatpak-repo.md`](flatpak-repo.md); never rotate its signing key casually — installed copies reject updates signed by another key.
 
-GitHub Releases ships: NSIS installer, portable `.exe`, arm64 DMG, x64 DMG, AppImage, tar.gz source, and a Flatpak bundle (stable bundles carry the Flatpak repo as their remote, so `flatpak update` works after installing one). No Snap. An AUR `arroxy-bin` package (repackaging the x64 tar.gz, auto-published like Scoop/Homebrew) is on the roadmap for Arch/Omarchy users, blocked until AUR reopens new-account registration (closed as of 2026-10).
+GitHub Releases ships: NSIS installer, portable `.exe`, arm64 DMG, x64 DMG, AppImage, tar.gz source, and a Flatpak bundle (stable bundles carry the Flatpak repo as their remote, so `flatpak update` works after installing one). No Snap. An AUR `creelbox-bin` package (repackaging the x64 tar.gz, auto-published like Scoop/Homebrew) is on the roadmap for Arch/Omarchy users, blocked until AUR reopens new-account registration (closed as of 2026-10).
 
 ## Pre-release flow (test pipeline w/o auto-updating users)
 
@@ -78,17 +78,17 @@ Moving FFmpeg out of the installers ([ADR 0010](../docs/adr/0010-ffmpeg-is-a-man
 
 | Download | Now | Option | After | Saved | Cost |
 | --- | ---: | --- | ---: | ---: | --- |
-| `Arroxy-mac-arm64.dmg` | 133.34 | LZMA (`ULMO`) | 101.42 | 23.9% | Copying the app out of the DMG: ~1 s → 5–7 s |
-| `Arroxy-mac-x64.dmg` | 140.07 | LZMA (`ULMO`) | 112.77 | 19.5% | Same; real Intel Macs untested, likely slower |
-| `Arroxy-linux-x64.tar.gz` | 125.99 | `tar.xz` (level 5) | 93.98 | 25.4% | Extract 0.4 s → 2.9 s; renames the asset |
-| `Arroxy-linux-x64.AppImage` | 122.28 | squashfs zstd 22, 1 MiB blocks | ≈112.07 | ≈8.4% | Custom mksquashfs step; launch speed and update size untested |
+| `Creelbox-mac-arm64.dmg` | 133.34 | LZMA (`ULMO`) | 101.42 | 23.9% | Copying the app out of the DMG: ~1 s → 5–7 s |
+| `Creelbox-mac-x64.dmg` | 140.07 | LZMA (`ULMO`) | 112.77 | 19.5% | Same; real Intel Macs untested, likely slower |
+| `Creelbox-linux-x64.tar.gz` | 125.99 | `tar.xz` (level 5) | 93.98 | 25.4% | Extract 0.4 s → 2.9 s; renames the asset |
+| `Creelbox-linux-x64.AppImage` | 122.28 | squashfs zstd 22, 1 MiB blocks | ≈112.07 | ≈8.4% | Custom mksquashfs step; launch speed and update size untested |
 | Chromium locales not in the app's languages | | drop 26 of 55 | | ≈4% macOS, ≈1% Linux | Explore's browser UI language changes for those OS languages |
-| `Arroxy-linux-x64.flatpak` | | none | | 0 | Already compressed (0.6.2: 148 MB against a 194 MB tar.gz of the same app); `flatpak update` fetches only changes |
+| `Creelbox-linux-x64.flatpak` | | none | | 0 | Already compressed (0.6.2: 148 MB against a 194 MB tar.gz of the same app); `flatpak update` fetches only changes |
 
 Why each is deferred, and what reopens it:
 
-- **LZMA DMG.** The one worth doing: the largest saving on a widely used download, and the asset name stays the same. The trade: users below roughly 50 Mbps finish sooner, faster connections lose a few seconds, and Homebrew installs and updates pay the same decode cost because brew mounts the DMG. Every stable electron-builder 26 rejects `dmg.format: "ULMO"` at schema validation, although the dmgbuild it bundles supports the format. Only 27.0.0-alpha accepts it. **Revisit when electron-builder 27 is stable**: then it is `"format": "ULMO"` under `dmg`, with no patch and no post-build conversion. ULMO needs macOS 10.15+, below Arroxy's floor. The macOS updater never reads the DMG blockmap (see [`in-app-updates.md`](in-app-updates.md)). After the change, verify that the DMG mounts and that `codesign --verify --deep --strict` passes on the mounted app.
-- **`tar.xz`.** 366 downloads across all stable releases, against ~4.5k for the DMGs. The rename touches `electron-builder.json5`, `release.yml` (`SHA256SUMS`, the Flatpak source jobs, the release-notes badge), `flatpak.yml` (which resolves the latest stable's tarball, so it would fail until a stable ships the new name), the READMEs, `tests/unit/release-asset-names.test.ts` and the `arroxy-site` download links. It would also 404 every existing `latest/download/Arroxy-linux-x64.tar.gz` link. Revisit only if tarball downloads grow, for example with the AUR package. If it ships, keep level 5: level 9 saves 2 MB more and takes 2.4× as long to compress.
+- **LZMA DMG.** The one worth doing: the largest saving on a widely used download, and the asset name stays the same. The trade: users below roughly 50 Mbps finish sooner, faster connections lose a few seconds, and Homebrew installs and updates pay the same decode cost because brew mounts the DMG. Every stable electron-builder 26 rejects `dmg.format: "ULMO"` at schema validation, although the dmgbuild it bundles supports the format. Only 27.0.0-alpha accepts it. **Revisit when electron-builder 27 is stable**: then it is `"format": "ULMO"` under `dmg`, with no patch and no post-build conversion. ULMO needs macOS 10.15+, below Creelbox's floor. The macOS updater never reads the DMG blockmap (see [`in-app-updates.md`](in-app-updates.md)). After the change, verify that the DMG mounts and that `codesign --verify --deep --strict` passes on the mounted app.
+- **`tar.xz`.** 366 downloads across all stable releases, against ~4.5k for the DMGs. The rename touches `electron-builder.json5`, `release.yml` (`SHA256SUMS`, the Flatpak source jobs, the release-notes badge), `flatpak.yml` (which resolves the latest stable's tarball, so it would fail until a stable ships the new name), the READMEs, `tests/unit/release-asset-names.test.ts` and the `creelbox-site` download links. It would also 404 every existing `latest/download/Creelbox-linux-x64.tar.gz` link. Revisit only if tarball downloads grow, for example with the AUR package. If it ships, keep level 5: level 9 saves 2 MB more and takes 2.4× as long to compress.
 - **AppImage zstd 22.** electron-builder hardcodes the mksquashfs arguments, so this needs a repack step that regenerates the embedded blockmap. Larger blocks mean more decompression for every random read, which can slow launch. They can also enlarge differential updates, since the AppImage is the one Linux channel that self-updates. Revisit only with launch-time and update-size measurements on a real x64 Linux machine.
 - **Locale filtering.** A product decision, not a build setting. Too small a saving to risk Explore's browser language.
 

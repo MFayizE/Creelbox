@@ -25,7 +25,7 @@ const SPONSORBLOCK_API_FAILURE: YtDlpResult = {kind: 'exit-error', exitCode: 1, 
 let outputDir: string
 
 beforeEach(async () => {
-	outputDir = await mkdtemp(join(tmpdir(), 'arroxy-media-title-'))
+	outputDir = await mkdtemp(join(tmpdir(), 'creelbox-media-title-'))
 })
 
 afterEach(async () => {
@@ -33,11 +33,11 @@ afterEach(async () => {
 })
 
 // A yt-dlp stand-in that writes the info-json into the run's temp folder, as
-// `--write-info-json -o infojson:<temp>/_arroxy` does, then ends with `result`.
+// `--write-info-json -o infojson:<temp>/_creelbox` does, then ends with `result`.
 function makeCtx(infoJson: string | null, result: YtDlpResult = SUCCESS, job: ResolvedStartDownloadInput['job'] = JOB): PhaseContext {
 	const run = vi.fn(async (req: YtDlpRequest) => {
 		if (req.kind !== 'media' || !req.output.tempDirectory) throw new Error('unexpected yt-dlp run')
-		if (infoJson !== null) await writeFile(join(req.output.tempDirectory, '_arroxy.info.json'), infoJson)
+		if (infoJson !== null) await writeFile(join(req.output.tempDirectory, '_creelbox.info.json'), infoJson)
 		return result
 	})
 	const controller = new AbortController()

@@ -20,7 +20,7 @@ async function expectRejectsToThrow(promise: Promise<unknown>, message: string):
 
 describe('FeedbackDiagnostics', () => {
 	it('tails, redacts, and gzips the diagnostic log payload', async () => {
-		const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'arroxy-feedback-diagnostics-'))
+		const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'creelbox-feedback-diagnostics-'))
 		const logPath = path.join(tempDir, 'main.log')
 		const head = Buffer.alloc(FEEDBACK_DIAGNOSTIC_TAIL_BYTES, 0x61)
 		const tail = Buffer.from('path=/home/alice/Videos\nurl=https://example.com/watch?token=secret&ok=1\n')
@@ -43,20 +43,20 @@ describe('FeedbackDiagnostics', () => {
 	})
 
 	it('uploads the compressed diagnostic payload and returns the Worker report id', async () => {
-		const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'arroxy-feedback-diagnostics-upload-'))
+		const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'creelbox-feedback-diagnostics-upload-'))
 		const logPath = path.join(tempDir, 'main.log')
 		await fs.writeFile(logPath, 'diagnostic log\n')
 		const reportId = '11111111-1111-4111-8111-111111111111'
 		const fetchImpl = vi.fn().mockResolvedValue(new Response(JSON.stringify({report_id: reportId, diagnostic_url: null}), {status: 201, headers: {'content-type': 'application/json'}}))
 
 		try {
-			const result = await uploadFeedbackDiagnostic({endpoint: 'https://orionus.dev/arroxy/api/feedback-diagnostics', fetchImpl, logPath, reportId})
+			const result = await uploadFeedbackDiagnostic({endpoint: 'https://orionus.dev/creelbox/api/feedback-diagnostics', fetchImpl, logPath, reportId})
 
 			expect(result).toMatchObject({reportId, diagnosticUrl: null, rawBytes: 15, truncated: false})
 			expect(result.compressedBytes).toBeGreaterThan(0)
 			expect(fetchImpl).toHaveBeenCalledWith(
-				'https://orionus.dev/arroxy/api/feedback-diagnostics',
-				expect.objectContaining({method: 'POST', body: expect.any(ArrayBuffer), headers: expect.objectContaining({'x-arroxy-upload': 'feedback-diagnostic-v1', 'x-arroxy-report-id': reportId, 'content-type': 'application/gzip', 'content-encoding': 'gzip'})})
+				'https://orionus.dev/creelbox/api/feedback-diagnostics',
+				expect.objectContaining({method: 'POST', body: expect.any(ArrayBuffer), headers: expect.objectContaining({'x-creelbox-upload': 'feedback-diagnostic-v1', 'x-creelbox-report-id': reportId, 'content-type': 'application/gzip', 'content-encoding': 'gzip'})})
 			)
 		} finally {
 			await fs.rm(tempDir, {force: true, recursive: true})
@@ -64,16 +64,16 @@ describe('FeedbackDiagnostics', () => {
 	})
 
 	it('posts to the orionus.dev endpoint by default', async () => {
-		const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'arroxy-feedback-diagnostics-default-'))
+		const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'creelbox-feedback-diagnostics-default-'))
 		const logPath = path.join(tempDir, 'main.log')
 		await fs.writeFile(logPath, 'diagnostic log\n')
 		const reportId = '11111111-1111-4111-8111-111111111111'
 		const fetchImpl = vi.fn().mockResolvedValue(new Response(JSON.stringify({report_id: reportId, diagnostic_url: null}), {status: 201, headers: {'content-type': 'application/json'}}))
-		vi.stubEnv('ARROXY_FEEDBACK_DIAGNOSTICS_URL', undefined)
+		vi.stubEnv('CREELBOX_FEEDBACK_DIAGNOSTICS_URL', undefined)
 
 		try {
 			await uploadFeedbackDiagnostic({fetchImpl, logPath, reportId})
-			expect(fetchImpl).toHaveBeenCalledWith('https://orionus.dev/arroxy/api/feedback-diagnostics', expect.anything())
+			expect(fetchImpl).toHaveBeenCalledWith('https://orionus.dev/creelbox/api/feedback-diagnostics', expect.anything())
 		} finally {
 			vi.unstubAllEnvs()
 			await fs.rm(tempDir, {force: true, recursive: true})
@@ -81,7 +81,7 @@ describe('FeedbackDiagnostics', () => {
 	})
 
 	it('aborts diagnostic uploads that do not complete before the timeout', async () => {
-		const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'arroxy-feedback-diagnostics-timeout-'))
+		const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'creelbox-feedback-diagnostics-timeout-'))
 		const logPath = path.join(tempDir, 'main.log')
 		await fs.writeFile(logPath, 'diagnostic log\n')
 		const reportId = '11111111-1111-4111-8111-111111111111'
@@ -102,7 +102,7 @@ describe('FeedbackDiagnostics', () => {
 
 		try {
 			vi.useFakeTimers()
-			const upload = uploadFeedbackDiagnostic({endpoint: 'https://orionus.dev/arroxy/api/feedback-diagnostics', fetchImpl, logPath, reportId, timeoutMs: 1})
+			const upload = uploadFeedbackDiagnostic({endpoint: 'https://orionus.dev/creelbox/api/feedback-diagnostics', fetchImpl, logPath, reportId, timeoutMs: 1})
 			const rejectedUpload = expectRejectsToThrow(upload, 'Diagnostic upload timed out')
 			await fetchStarted
 			await vi.advanceTimersByTimeAsync(1)
@@ -118,19 +118,19 @@ describe('FeedbackDiagnostics', () => {
 	it('rejects invalid report ids before reading or uploading logs', async () => {
 		const fetchImpl = vi.fn()
 
-		await expectRejectsToThrow(uploadFeedbackDiagnostic({endpoint: 'https://orionus.dev/arroxy/api/feedback-diagnostics', fetchImpl, logPath: '/tmp/does-not-matter.log', reportId: 'report-123'}), 'Invalid feedback report id')
+		await expectRejectsToThrow(uploadFeedbackDiagnostic({endpoint: 'https://orionus.dev/creelbox/api/feedback-diagnostics', fetchImpl, logPath: '/tmp/does-not-matter.log', reportId: 'report-123'}), 'Invalid feedback report id')
 		expect(fetchImpl).not.toHaveBeenCalled()
 	})
 
 	it('rejects upload responses that do not echo the requested report id', async () => {
-		const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'arroxy-feedback-diagnostics-mismatch-'))
+		const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'creelbox-feedback-diagnostics-mismatch-'))
 		const logPath = path.join(tempDir, 'main.log')
 		await fs.writeFile(logPath, 'diagnostic log\n')
 		const reportId = '11111111-1111-4111-8111-111111111111'
 		const fetchImpl = vi.fn().mockResolvedValue(new Response(JSON.stringify({report_id: '22222222-2222-4222-8222-222222222222', diagnostic_url: null}), {status: 201, headers: {'content-type': 'application/json'}}))
 
 		try {
-			await expectRejectsToThrow(uploadFeedbackDiagnostic({endpoint: 'https://orionus.dev/arroxy/api/feedback-diagnostics', fetchImpl, logPath, reportId}), 'Diagnostic upload response report_id did not match request')
+			await expectRejectsToThrow(uploadFeedbackDiagnostic({endpoint: 'https://orionus.dev/creelbox/api/feedback-diagnostics', fetchImpl, logPath, reportId}), 'Diagnostic upload response report_id did not match request')
 		} finally {
 			await fs.rm(tempDir, {force: true, recursive: true})
 		}

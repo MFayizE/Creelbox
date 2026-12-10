@@ -24,7 +24,7 @@ export function blockingDependencyFailures(dependencies: Partial<Record<Dependen
 // Which of the two a refusal is depends on whose file it was. We chmod what we
 // materialize and we know it is unquarantined, so the OS still refusing it says
 // the machine is the problem. A path the *user* handed us — a manual override, an
-// ARROXY_YT_DLP_PATH, something discovered on PATH — is a hint, not a verdict:
+// CREELBOX_YT_DLP_PATH, something discovered on PATH — is a hint, not a verdict:
 // a 0644 file there says nothing about whether a managed download would run, and
 // treating it as fatal would strand the very users who set an override to work
 // around a broken install.

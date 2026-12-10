@@ -3,7 +3,7 @@
 		"button": "Apie",
 		"githubLink": "GitHub",
 		"licenseLine": "GPLv3 · sukūrė Antonio Orionus",
-		"openTitle": "Apie „Arroxy“",
+		"openTitle": "Apie „Creelbox“",
 		"tagline": "Greita ir patogi YouTube bei daugiau nei 2000 kitų svetainių atsisiuntimo programa.",
 		"thirdPartyNotices": "Peržiūrėti trečiųjų šalių pranešimus",
 		"websiteLink": "Svetainė"
@@ -17,7 +17,7 @@
 	},
 	"app": {
 		"feedback": "Atsiliepimai",
-		"feedbackNudge": "Patinka Arroxy? Norėčiau išgirsti jūsų nuomonę! 💬",
+		"feedbackNudge": "Patinka Creelbox? Norėčiau išgirsti jūsų nuomonę! 💬",
 		"logs": "Žurnalai",
 		"saveDiagnostics": "Įrašyti diagnostikos failą",
 		"saveDiagnosticsDescription": "Sudeda jūsų žurnalus ir programos informaciją į vieną failą aplanke „Atsisiuntimai“, kurį galite pridėti prie GitHub pranešimo apie problemą. Jūsų naudotojo aplanko pavadinimas pašalinamas; vaizdo įrašų nuorodos ir pavadinimai lieka.",
@@ -37,14 +37,14 @@
 	},
 	"dialogs": {
 		"closeToTray": {
-			"detail": "Arroxy toliau veiks ir užbaigs vykdomus atsisiuntimus. Tai galite pakeisti vėliau išplėstiniuose parametruose.",
+			"detail": "Creelbox toliau veiks ir užbaigs vykdomus atsisiuntimus. Tai galite pakeisti vėliau išplėstiniuose parametruose.",
 			"hide": "Slėpti į dėklą",
-			"message": "Uždarant paslėpti Arroxy sistemos dėkle?",
+			"message": "Uždarant paslėpti Creelbox sistemos dėkle?",
 			"quit": "Išeiti",
 			"remember": "Daugiau neklausti"
 		},
 		"quitWithActiveDownloads": {
-			"continueDetail": "Jūsų eilė išsaugoma, o atsisiuntimai bus tęsiami nuo tos vietos, kur sustojo, kitą kartą atidarius Arroxy.",
+			"continueDetail": "Jūsų eilė išsaugoma, o atsisiuntimai bus tęsiami nuo tos vietos, kur sustojo, kitą kartą atidarius Creelbox.",
 			"keep": "Tęsti atsisiuntimą",
 			"message_few": "Vykdomi {{count}} atsisiuntimai",
 			"message_many": "Vykdoma {{count}} atsisiuntimo",
@@ -54,7 +54,7 @@
 		},
 		"rendererCrashed": {
 			"detail": "Atvaizdavimo procesas sugedo ({{reason}}). Įkelkite iš naujo ir bandykite dar kartą.",
-			"message": "Arroxy susidūrė su problema",
+			"message": "Creelbox susidūrė su problema",
 			"quit": "Išeiti",
 			"reload": "Įkelti iš naujo"
 		}
@@ -62,35 +62,35 @@
 	"donate": {
 		"copied": "Nukopijuota!",
 		"copyAddress": "Kopijuoti adresą",
-		"description": "Arroxy yra nemokama ir atvirojo kodo, be reklamų ir mokamo plano. Aukos neprivalomos ir nesuteikia įtakos plėtros planams.",
+		"description": "Creelbox yra nemokama ir atvirojo kodo, be reklamų ir mokamo plano. Aukos neprivalomos ir nesuteikia įtakos plėtros planams.",
 		"footerLabel": "Paaukoti",
-		"footerTooltip": "Paremti Arroxy",
+		"footerTooltip": "Paremti Creelbox",
 		"qrAlt": "{{coin}} aukos adreso QR kodas",
-		"title": "Paremkite Arroxy",
+		"title": "Paremkite Creelbox",
 		"warning": "Kriptovaliutų mokėjimai negrįžtami. Siųskite tik nurodytu tinklu ir palyginkite visą adresą."
 	},
 	"errors": {
 		"noSubtitlesIn": "Šiame vaizdo įraše nėra subtitrų šiomis kalbomis: {{languages}}.",
 		"ytdlp": {
 			"ageRestricted": "Šis vaizdo įrašas turi amžiaus apribojimą, todėl jo negalima atsisiųsti be prisijungusios paskyros.",
-			"botBlock": "Svetainės apsauga nuo robotų sustabdė šį atsisiuntimą. Šiek tiek palaukite ir bandykite dar kartą arba atsisiųskite vienu metu mažiau vaizdo įrašų. Jei vis tiek nepavyksta, tai gali būti laikinas svetainės pusės pakeitimas – Arroxy atnaujina atsisiuntimo variklį paleidžiant, todėl pataisa atsiras automatiškai, vos tik bus išleista.",
-			"chunkTransferFailure": "Serveris nuolat nutraukdavo atsisiuntimą pusiaukelėje, o Arroxy pasidavė po pakartotinių bandymų. Dažniausiai taip nutinka su didžiausiais vaizdo formatais (4K HDR / didelės bitų spartos VP9). Bandykite dar kartą, pakeiskite tinklą ar VPN arba pasirinkite mažesnės skiriamosios gebos formatą.",
-			"drmProtected": "Šis vaizdo įrašas apsaugotas DRM. Arroxy negali pašalinti DRM, todėl failo atsisiųsti neįmanoma.",
+			"botBlock": "Svetainės apsauga nuo robotų sustabdė šį atsisiuntimą. Šiek tiek palaukite ir bandykite dar kartą arba atsisiųskite vienu metu mažiau vaizdo įrašų. Jei vis tiek nepavyksta, tai gali būti laikinas svetainės pusės pakeitimas – Creelbox atnaujina atsisiuntimo variklį paleidžiant, todėl pataisa atsiras automatiškai, vos tik bus išleista.",
+			"chunkTransferFailure": "Serveris nuolat nutraukdavo atsisiuntimą pusiaukelėje, o Creelbox pasidavė po pakartotinių bandymų. Dažniausiai taip nutinka su didžiausiais vaizdo formatais (4K HDR / didelės bitų spartos VP9). Bandykite dar kartą, pakeiskite tinklą ar VPN arba pasirinkite mažesnės skiriamosios gebos formatą.",
+			"drmProtected": "Šis vaizdo įrašas apsaugotas DRM. Creelbox negali pašalinti DRM, todėl failo atsisiųsti neįmanoma.",
 			"formatUnavailable": "Šis vaizdo įrašas nebeturi jūsų pasirinkto formato. Dar kartą įklijuokite nuorodą ir pasirinkite iš formatų, kurie siūlomi dabar.",
 			"geoBlocked": "Šis vaizdo įrašas jūsų regione nepasiekiamas.",
 			"ipBlock": "Svetainė blokuoja šio ryšio užklausas. Bandykite dar kartą vėliau.",
 			"loginRequired": "Šiam vaizdo įrašui reikia prisijungusios paskyros.",
-			"missingDependency": "Arroxy nepavyko rasti FFmpeg arba FFprobe. Paleiskite sąranką dar kartą arba nurodykite FFmpeg vietą, tada bandykite atsisiųsti iš naujo.",
+			"missingDependency": "Creelbox nepavyko rasti FFmpeg arba FFprobe. Paleiskite sąranką dar kartą arba nurodykite FFmpeg vietą, tada bandykite atsisiųsti iš naujo.",
 			"network": "Tinklo klaida. Patikrinkite ryšį ir bandykite dar kartą.",
 			"noSubtitles": "Šiame vaizdo įraše nėra subtitrų prašomomis kalbomis.",
 			"outOfDiskSpace": "Nepakanka vietos diske. Atlaisvinkite vietos ir bandykite dar kartą.",
-			"outputNotWritable": "Arroxy negali rašyti į atsisiuntimų aplanką. Jis gali būti tik skaitomas, esantis užrakintame diske arba užblokuotas jūsų sistemos privatumo parametrų. Pasirinkite kitą aplanką arba leiskite prieigą, tada bandykite dar kartą.",
-			"parse": "Nepavyko išanalizuoti svetainės atsakymo. Galbūt svetainė pakeitė vaizdo įrašų pateikimo būdą. Arroxy atnaujina atsisiuntimo variklį paleidžiant – bandykite dar kartą po kelių minučių, kai pataisa bus išleista.",
+			"outputNotWritable": "Creelbox negali rašyti į atsisiuntimų aplanką. Jis gali būti tik skaitomas, esantis užrakintame diske arba užblokuotas jūsų sistemos privatumo parametrų. Pasirinkite kitą aplanką arba leiskite prieigą, tada bandykite dar kartą.",
+			"parse": "Nepavyko išanalizuoti svetainės atsakymo. Galbūt svetainė pakeitė vaizdo įrašų pateikimo būdą. Creelbox atnaujina atsisiuntimo variklį paleidžiant – bandykite dar kartą po kelių minučių, kai pataisa bus išleista.",
 			"postprocessFailure": "Atsisiuntimas baigtas, bet paskesnis apdorojimas (sujungimas / maišymas / konvertavimas) nepavyko. Dažnai tai laikina ffmpeg problema – bandykite dar kartą, o jei kartojasi, išbandykite kitą formatų derinį.",
 			"rateLimit": "Svetainė riboja šio ryšio užklausų skaičių.",
 			"unavailable": "Šis vaizdo įrašas nepasiekiamas – jis gali būti privatus, ištrintas arba užblokuotas regione.",
 			"unknown": "Atsisiųsti nepavyko. Žr. neapdorotą išvestį žemiau.",
-			"unsupportedUrl": "Arroxy nepalaiko šio URL. Išbandykite kitos svetainės nuorodą."
+			"unsupportedUrl": "Creelbox nepalaiko šio URL. Išbandykite kitos svetainės nuorodą."
 		}
 	},
 	"explore": {
@@ -134,9 +134,9 @@
 		"notice": {
 			"body": "Raskite vaizdo įrašą YouTube ar bet kurioje kitoje svetainėje ir atsisiųskite jį čia – nereikia kopijuoti nuorodų. Prisijunkite prie svetainės čia, kad atsisiųstumėte vaizdo įrašus, kuriems reikia paskyros.",
 			"continue": "Tęsti",
-			"riskBody": "Tokios svetainės kaip YouTube gali pažymėti – o kartais ir užblokuoti – paskyras, naudojamas su atsisiuntimo įrankiais, tokiais kaip Arroxy. Naudokite paskyrą, kurios nesigailėtumėte prarasti, o ne pagrindinę.",
+			"riskBody": "Tokios svetainės kaip YouTube gali pažymėti – o kartais ir užblokuoti – paskyras, naudojamas su atsisiuntimo įrankiais, tokiais kaip Creelbox. Naudokite paskyrą, kurios nesigailėtumėte prarasti, o ne pagrindinę.",
 			"riskTitle": "Prisijunkite su antrine paskyra",
-			"title": "Naršykite internete tiesiai Arroxy"
+			"title": "Naršykite internete tiesiai Creelbox"
 		},
 		"nudge": {
 			"browser": "Atsisiuntimams naudojami jūsų naršyklės slapukai, o ne prisijungimas per Naršymą.",
@@ -146,7 +146,7 @@
 			"useExplore": "Naudoti prisijungimą per Naršymą"
 		},
 		"settings": {
-			"description": "Naršykite YouTube ar bet kurią kitą svetainę Arroxy viduje ir prisijunkite, kad pasiektumėte vaizdo įrašus, kuriems reikia paskyros.",
+			"description": "Naršykite YouTube ar bet kurią kitą svetainę Creelbox viduje ir prisijunkite, kad pasiektumėte vaizdo įrašus, kuriems reikia paskyros.",
 			"idleUnload": "Atlaisvinti atmintį, kai nenaudojama",
 			"idleUnloadDescription": "Praėjus 5 minutėms kitame skirtuke, uždaro YouTube pagrindinį arba paieškos puslapį. Grįžus jis įkeliamas iš naujo, o tai užtrunka kelias sekundes.",
 			"searchEngine": "Paieškos variklis",
@@ -228,7 +228,7 @@
 			"too-long": "Šablonas per ilgas.",
 			"unknown-token": "Nežinoma žymė {{token}}."
 		},
-		"idEndingWarning": "Pabaigoje pridėkite [{id}], kad Arroxy galėtų aptikti jau atsisiųstus grojaraščio elementus ir kurti .m3u grojaraščius.",
+		"idEndingWarning": "Pabaigoje pridėkite [{id}], kad Creelbox galėtų aptikti jau atsisiųstus grojaraščio elementus ir kurti .m3u grojaraščius.",
 		"label": "Failo pavadinimo šablonas",
 		"m3uDisabledIdEnding": "Nepasiekiama, nes jūsų failo pavadinimo šablonas arba nesibaigia [{id}], arba rūšiuoja atsisiuntimus į aplankus.",
 		"previewPlaylist": "Grojaraštyje",
@@ -262,12 +262,12 @@
 		"folderSelectFailed": "Nepavyko atverti aplanko parinkiklio.",
 		"hotkey": {
 			"alreadyQueued": "Jau eilėje – kopija nepridėta",
-			"cookiesSetup": "Užbaikite slapukų sąranką Arroxy ir bandykite dar kartą",
+			"cookiesSetup": "Užbaikite slapukų sąranką Creelbox ir bandykite dar kartą",
 			"invalidClipboard": "Iškarpinėje nėra nuorodos – pirmiausia nukopijuokite",
-			"multipleUrls": "Nukopijuota kelios nuorodos – naudokite Arroxy skiltį „Kelios nuorodos“",
-			"needsReview": "Šiai nuorodai reikia jūsų pasirinkimo – žr. Atsisiuntimai Arroxy",
+			"multipleUrls": "Nukopijuota kelios nuorodos – naudokite Creelbox skiltį „Kelios nuorodos“",
+			"needsReview": "Šiai nuorodai reikia jūsų pasirinkimo – žr. Atsisiuntimai Creelbox",
 			"queued": "Atsisiuntimas įtrauktas į eilę iš iškarpinės",
-			"submissionFailed": "Nepavyko pridėti tos nuorodos – bandykite dar kartą Arroxy"
+			"submissionFailed": "Nepavyko pridėti tos nuorodos – bandykite dar kartą Creelbox"
 		},
 		"playlistFolderRejected": "Šio aplanko negalima naudoti šiam grojaraščiui.",
 		"queue": {
@@ -454,7 +454,7 @@
 			"statusRunning": "Atsisiunčiama",
 			"subtitleLanguagesMissing": "Nėra subtitrų šiomis kalbomis: {{languages}}",
 			"waitingForSite": "Laukia {{site}} iki {{time}}",
-			"waitingHint": "{{site}} riboja šio ryšio užklausų skaičių. Arroxy gaus šios nuorodos informaciją po {{time}}, kad apribojimas galėtų išnykti."
+			"waitingHint": "{{site}} riboja šio ryšio užklausų skaičių. Creelbox gaus šios nuorodos informaciją po {{time}}, kad apribojimas galėtų išnykti."
 		},
 		"listOffer": {
 			"dismiss": "Atmesti",
@@ -513,7 +513,7 @@
 		"continue": "Tęsti",
 		"description": "Ką tik atnaujinote programą. Štai svarbiausi pakeitimai.",
 		"fullNotes": "Visos laidos pastabos ↗",
-		"title": "Kas naujo Arroxy {{version}}"
+		"title": "Kas naujo Creelbox {{version}}"
 	},
 	"repair": {
 		"actions": {
@@ -532,12 +532,12 @@
 				"title": "Įrankis veikia netinkamai"
 			},
 			"blockedOrQuarantined": {
-				"body": "Leiskite Arroxy savo antivirusinėje programoje arba „SmartScreen“ ir bandykite dar kartą.",
+				"body": "Leiskite Creelbox savo antivirusinėje programoje arba „SmartScreen“ ir bandykite dar kartą.",
 				"title": "Antivirusinė programa užblokavo įrankį"
 			},
 			"downloadFailed": {
 				"body": "Patikrinkite interneto ryšį ir bandykite dar kartą.",
-				"title": "Nepavyko atsisiųsti to, ko reikia Arroxy"
+				"title": "Nepavyko atsisiųsti to, ko reikia Creelbox"
 			},
 			"extractFailed": {
 				"body": "Bandykite dar kartą, kad atsisiųstumėte iš naujo.",
@@ -553,7 +553,7 @@
 			},
 			"permissionDenied": {
 				"body": "Bandykite dar kartą. Jei vis tiek nepavyksta, žemiau pasirinkite kopiją, kuria pasitikite.",
-				"title": "Jūsų sistema neleidžia Arroxy paleisti įrankio"
+				"title": "Jūsų sistema neleidžia Creelbox paleisti įrankio"
 			},
 			"spawnFailed": {
 				"body": "Bandykite dar kartą. Jei vis tiek nepavyksta, žemiau pasirinkite veikiančią kopiją.",
@@ -582,12 +582,12 @@
 			"winget": "Diegiama per WinGet… Tai gali užtrukti kelias minutes."
 		},
 		"manual": {
-			"intro": "Nurodykite Arroxy jau turimas kopijas arba įdiekite jas kitu būdu.",
+			"intro": "Nurodykite Creelbox jau turimas kopijas arba įdiekite jas kitu būdu.",
 			"linuxHint": "Taip pat galite įdiegti yt-dlp ir ffmpeg per savo paketų tvarkyklę, tada spustelėti „Bandyti dar kartą“.",
 			"toggle": "Nustatyti rankiniu būdu"
 		},
 		"stopped": {
-			"body": "Bandykite dar kartą arba žemiau nurodykite Arroxy jau turimus įrankius.",
+			"body": "Bandykite dar kartą arba žemiau nurodykite Creelbox jau turimus įrankius.",
 			"title": "Sąranka sustojo"
 		},
 		"title": "Sąrankai reikia jūsų pagalbos"
@@ -696,12 +696,12 @@
 	"share": {
 		"copied": "Nukopijuota!",
 		"copyLink": "Kopijuoti nuorodą",
-		"defaultMessage": "Arroxy – nemokama atvirojo kodo vaizdo įrašų atsisiuntimo programa, skirta Windows, macOS ir Linux. Veikia su YouTube, Vimeo, Twitch ir daugiau nei 2000 svetainių.\n4K · HDR · MP3 · Shorts · Subtitrai · SponsorBlock",
-		"description": "Arroxy yra nemokama ir atvirojo kodo. Dalydamiesi padedate jai pasiekti daugiau žmonių.",
+		"defaultMessage": "Creelbox – nemokama atvirojo kodo vaizdo įrašų atsisiuntimo programa, skirta Windows, macOS ir Linux. Veikia su YouTube, Vimeo, Twitch ir daugiau nei 2000 svetainių.\n4K · HDR · MP3 · Shorts · Subtitrai · SponsorBlock",
+		"description": "Creelbox yra nemokama ir atvirojo kodo. Dalydamiesi padedate jai pasiekti daugiau žmonių.",
 		"footerLabel": "Dalytis",
-		"footerTooltip": "Dalytis Arroxy",
-		"shareAction": "Dalytis Arroxy",
-		"title": "Pasidalykite Arroxy"
+		"footerTooltip": "Dalytis Creelbox",
+		"shareAction": "Dalytis Creelbox",
+		"title": "Pasidalykite Creelbox"
 	},
 	"splash": {
 		"cancel": "Kyla problemų? Nustatykite rankiniu būdu",
@@ -721,7 +721,7 @@
 				"unpackingEngine": "Išpakuojamas atsisiuntimo variklis"
 			},
 			"title": {
-				"both": "Atnaujinami Arroxy įrankiai",
+				"both": "Atnaujinami Creelbox įrankiai",
 				"engine": "Atnaujinamas atsisiuntimo variklis",
 				"firstRun": "Pirmojo karto sąranka",
 				"media": "Atnaujinami medijos įrankiai"
@@ -750,7 +750,7 @@
 		"mintingToken": "Ruošiamas YouTube atsisiuntimas…",
 		"movingFiles": "Perkeliami failai…",
 		"noSubtitles": "Nėra subtitrų šiomis kalbomis: {{languages}}",
-		"outputNotWritable": "Nepavyksta įrašyti į {{dir}} – Arroxy neleidžiama ten rašyti",
+		"outputNotWritable": "Nepavyksta įrašyti į {{dir}} – Creelbox neleidžiama ten rašyti",
 		"preparingBinaries": "Ruošiami vykdomieji failai…",
 		"qualityLimited": "Išsaugota {{height}}p – YouTube šiam atsisiuntimui nepateikė aukštesnių kokybių. Gali padėti bandymas dar kartą vėliau.",
 		"qualityLimitedSubtitlesFailed": "Išsaugota {{height}}p – YouTube šiam atsisiuntimui nepateikė aukštesnių kokybių, be to, kai kurių subtitrų atsisiųsti nepavyko. Gali padėti bandymas dar kartą vėliau.",
@@ -782,15 +782,15 @@
 	"tray": {
 		"menu": {
 			"downloadFromClipboard": "Atsisiųsti iš iškarpinės",
-			"open": "Atverti Arroxy",
-			"quit": "Išeiti iš Arroxy",
+			"open": "Atverti Creelbox",
+			"quit": "Išeiti iš Creelbox",
 			"statusActive_few": "Atsisiunčiama: {{count}} · {{percent}} %",
 			"statusActive_many": "Atsisiunčiama: {{count}} · {{percent}} %",
 			"statusActive_one": "Atsisiunčiama: {{count}} · {{percent}} %",
 			"statusActive_other": "Atsisiunčiama: {{count}} · {{percent}} %",
 			"statusIdle": "Neveikia"
 		},
-		"tooltip": "Arroxy"
+		"tooltip": "Creelbox"
 	},
 	"update": {
 		"copied": "Komanda nukopijuota į iškarpinę",
@@ -802,11 +802,11 @@
 		"install": "Įdiegti ir paleisti iš naujo",
 		"installFailed": "Naujinimas nepavyko",
 		"message": {
-			"generic": "Galima Arroxy {{version}} – jūs naudojate {{currentVersion}}.",
-			"homebrew": "Galima Arroxy {{version}} – atnaujinkite per Homebrew.",
-			"macosDirect": "Galima Arroxy {{version}} – atsisiųskite naują DMG.",
-			"macosDirectHomebrew": "Galima Arroxy {{version}} – atsisiųskite DMG arba pereikite prie Homebrew.",
-			"portable": "Galima Arroxy {{version}} – atsisiųskite naują versiją."
+			"generic": "Galima Creelbox {{version}} – jūs naudojate {{currentVersion}}.",
+			"homebrew": "Galima Creelbox {{version}} – atnaujinkite per Homebrew.",
+			"macosDirect": "Galima Creelbox {{version}} – atsisiųskite naują DMG.",
+			"macosDirectHomebrew": "Galima Creelbox {{version}} – atsisiųskite DMG arba pereikite prie Homebrew.",
+			"portable": "Galima Creelbox {{version}} – atsisiųskite naują versiją."
 		},
 		"retry": "Bandyti dar kartą",
 		"runAndRestart": "Vykdyti ir paleisti iš naujo",
@@ -830,7 +830,7 @@
 	"wizard": {
 		"bulk": {
 			"acceptedCount": "Paruošta",
-			"description": "Įklijuokite vaizdo įrašų, grojaraščių, kanalų, paieškos arba garso URL. Arroxy prieš įtraukdama į eilę pašalins pasikartojimus.",
+			"description": "Įklijuokite vaizdo įrašų, grojaraščių, kanalų, paieškos arba garso URL. Creelbox prieš įtraukdama į eilę pašalins pasikartojimus.",
 			"emptyPreview": "Įklijuokite vieną ar kelis URL, kad peržiūrėtumėte paketą.",
 			"ignoredCount": "Ignoruota",
 			"needsAtLeastOne": "Norėdami tęsti, pridėkite bent vieną palaikomą URL.",
@@ -947,14 +947,14 @@
 					"heading": "Chrome slapukus užblokavo Windows šifravimas"
 				},
 				"explanationBrowser": "Slapukai skaitomi tiesiai iš naršyklės. Jei naršyklė šiuo metu veikia, jos slapukų duomenų bazė gali būti užrakinta („Chromium“ šeima). Naršyklėje taip pat turi būti prisijungta prie YouTube. Pabandykite uždaryti naršyklę, pereiti prie kitos naršyklės, perjungti į režimą „Failas“ arba išjungti slapukus.",
-				"explanationFile": "Jūsų slapukų failas gali būti tuščias, pasenęs arba netinkamo formato (Arroxy reikia „Netscape“ formato cookies.txt failo). Pabandykite eksportuoti slapukus iš naujo, pasirinkti kitą failą, perjungti į režimą „Naršyklė“ arba išjungti slapukus.",
+				"explanationFile": "Jūsų slapukų failas gali būti tuščias, pasenęs arba netinkamo formato (Creelbox reikia „Netscape“ formato cookies.txt failo). Pabandykite eksportuoti slapukus iš naujo, pasirinkti kitą failą, perjungti į režimą „Naršyklė“ arba išjungti slapukus.",
 				"exploreOffer": {
-					"body": "Prisijunkite per Naršymą ir Arroxy pabandys dar kartą.",
+					"body": "Prisijunkite per Naršymą ir Creelbox pabandys dar kartą.",
 					"cta": "Prisijungti per Naršymą",
 					"heading": "Šiam vaizdo įrašui gali reikėti YouTube paskyros"
 				},
 				"exploreRefused": {
-					"body": "Arroxy jau bandė prisijungusi per Naršymą, todėl dar kartą prisijungti nepadės. Svetainė gali turėti problemų arba ši paskyra negali to atverti. Bandykite vėliau.",
+					"body": "Creelbox jau bandė prisijungusi per Naršymą, todėl dar kartą prisijungti nepadės. Svetainė gali turėti problemų arba ši paskyra negali to atverti. Bandykite vėliau.",
 					"heading": "Svetainė tai atmetė net su jūsų prisijungimu per Naršymą"
 				},
 				"exploreReuse": {
@@ -963,22 +963,22 @@
 					"heading": "Šiam vaizdo įrašui gali reikėti YouTube paskyros"
 				},
 				"exploreSignIn": {
-					"body": "Jei šiam vaizdo įrašui reikia YouTube paskyros, prisijunkite per Naršymą ir bandykite dar kartą. Arroxy naudoja tą prisijungimą tik tada, kai to reikia atsisiuntimui.",
+					"body": "Jei šiam vaizdo įrašui reikia YouTube paskyros, prisijunkite per Naršymą ir bandykite dar kartą. Creelbox naudoja tą prisijungimą tik tada, kai to reikia atsisiuntimui.",
 					"cta": "Prisijungti per Naršymą",
 					"heading": "Šiam vaizdo įrašui gali reikėti YouTube paskyros"
 				},
 				"exploreSignedIn": {
-					"body": "Jei šiam vaizdo įrašui reikia paskyros, Arroxy automatiškai naudoja jūsų prisijungimą per Naršymą. Jis gali būti nepasiekiamas dėl kitos priežasties.",
+					"body": "Jei šiam vaizdo įrašui reikia paskyros, Creelbox automatiškai naudoja jūsų prisijungimą per Naršymą. Jis gali būti nepasiekiamas dėl kitos priežasties.",
 					"heading": "Prisijungta prie Naršymo"
 				},
 				"exploreSite": {
 					"heading": "Šiai nuorodai gali reikėti {{host}} paskyros",
 					"offerBody": "Prisijunkite prie {{host}} per Naršymą ir bandykite dar kartą.",
-					"signInBody": "Prisijunkite prie {{host}} Naršyme ir bandykite dar kartą. Arroxy naudoja tą prisijungimą tik tada, kai to reikia atsisiuntimui."
+					"signInBody": "Prisijunkite prie {{host}} Naršyme ir bandykite dar kartą. Creelbox naudoja tą prisijungimą tik tada, kai to reikia atsisiuntimui."
 				},
 				"heading": "Priežastis gali būti slapukai",
 				"needsCookies": {
-					"body": "Arroxy nepavyko pasiekti šio vaizdo įrašo be tapatybės nustatymo. Sukonfigūruokite slapukus išplėstiniuose parametruose – nukreipkite juos į naršyklę, kurioje jau esate prisijungę, arba importuokite cookies.txt failą.",
+					"body": "Creelbox nepavyko pasiekti šio vaizdo įrašo be tapatybės nustatymo. Sukonfigūruokite slapukus išplėstiniuose parametruose – nukreipkite juos į naršyklę, kurioje jau esate prisijungę, arba importuokite cookies.txt failą.",
 					"heading": "Šiai svetainei reikia prisijungimo"
 				},
 				"openSettingsCta": "Atverti slapukų parametrus",
@@ -1058,7 +1058,7 @@
 				"sessionNote": "{{site}} šį apribojimą gali palaikyti iki valandos.",
 				"tryNowCta": "Bandyti dabar",
 				"waitOver": "Laukimas baigėsi, todėl galite bandyti dar kartą.",
-				"waitUntil": "Arroxy lauks iki {{time}}, prieš dar kartą kreipdamasi į {{site}}, kad apribojimas galėtų išnykti."
+				"waitUntil": "Creelbox lauks iki {{time}}, prieš dar kartą kreipdamasi į {{site}}, kad apribojimas galėtų išnykti."
 			},
 			"resolutionUnknown": "Nežinoma skiriamoji geba",
 			"savesAs": {
@@ -1604,12 +1604,12 @@
 				"unit": "atsisiuntimų"
 			},
 			"concurrentProbes": {
-				"description": "Kiek nuorodų informaciją Arroxy gauna vienu metu, prieš jas atsisiunčiant. Mažiau – švelniau svetainėms, kurios blokuoja užimtus ryšius. Nuoroda, kurią atidarote per Interaktyvų atsisiuntimą, visada vykdoma pirma.",
+				"description": "Kiek nuorodų informaciją Creelbox gauna vienu metu, prieš jas atsisiunčiant. Mažiau – švelniau svetainėms, kurios blokuoja užimtus ryšius. Nuoroda, kurią atidarote per Interaktyvų atsisiuntimą, visada vykdoma pirma.",
 				"label": "Vienu metu tikrinama nuorodų",
 				"unit": "nuorodų"
 			},
 			"cookies": {
-				"banWarning": "Tokios svetainės kaip YouTube gali pažymėti – o kartais ir užblokuoti – paskyras, kurių slapukus naudoja atsisiuntimo įrankiai, tokie kaip Arroxy. Jei įmanoma, naudokite vienkartinę paskyrą.",
+				"banWarning": "Tokios svetainės kaip YouTube gali pažymėti – o kartais ir užblokuoti – paskyras, kurių slapukus naudoja atsisiuntimo įrankiai, tokie kaip Creelbox. Jei įmanoma, naudokite vienkartinę paskyrą.",
 				"browserHelp": "Slapukus skaito tiesiai iš naršyklės. „Chromium“ šeimos naršyklės turi būti uždarytos.",
 				"browserLabel": "Naršyklė",
 				"browserPlaceholder": "Pasirinkite naršyklę…",
@@ -1658,7 +1658,7 @@
 					"video": "Vaizdo įrašai",
 					"videoPlaylist": "Vaizdo įrašų grojaraščiai"
 				},
-				"heading": "Ką gali atsisiųsti Arroxy",
+				"heading": "Ką gali atsisiųsti Creelbox",
 				"youtube": {
 					"channel": "Kanalai",
 					"heading": "YouTube",
@@ -1677,11 +1677,11 @@
 				"globalLabel": "Visuotinis spartusis klavišas",
 				"recording": "Paspauskite klavišus…",
 				"reset": "Atkurti numatytąjį",
-				"sectionDescription": "Atsisiųskite bet kokią nukopijuotą nuorodą iš bet kurios programos neatidarę Arroxy.",
+				"sectionDescription": "Atsisiųskite bet kokią nukopijuotą nuorodą iš bet kurios programos neatidarę Creelbox.",
 				"sectionTitle": "Visuotinis spartusis klavišas",
 				"test": "Išbandyti",
 				"toggle": "Įjungti visuotinį spartųjį klavišą",
-				"toggleDescriptionDetail": "Nukopijuokite vaizdo įrašo nuorodą bet kurioje programoje ir paspauskite spartųjį klavišą: Arroxy įtrauks ją į eilę su jūsų aktyviu profiliu, nekeisdama lango. Nuoroda į grojaraščio vaizdo įrašą atsisiunčia tą vaizdo įrašą."
+				"toggleDescriptionDetail": "Nukopijuokite vaizdo įrašo nuorodą bet kurioje programoje ir paspauskite spartųjį klavišą: Creelbox įtrauks ją į eilę su jūsų aktyviu profiliu, nekeisdama lango. Nuoroda į grojaraščio vaizdo įrašą atsisiunčia tą vaizdo įrašą."
 			},
 			"interactiveDownload": "Interaktyvus atsisiuntimas",
 			"interactiveDownloadAsks": "Interaktyvus atsisiuntimas…",
@@ -1696,7 +1696,7 @@
 			},
 			"mascotBusy": "Atsisiunčiu fone… moku daryti kelis darbus 😎",
 			"mascotCollection": "Greitasis režimas į eilę įtraukia įkeltus elementus su profiliu {{profileName}}. Interaktyvus leidžia pirmiausia peržiūrėti ar pasirinkti elementus.",
-			"mascotIdle": "Įmeskite nuorodą ir leiskite Arroxy ją atsisiųsti ✨",
+			"mascotIdle": "Įmeskite nuorodą ir leiskite Creelbox ją atsisiųsti ✨",
 			"mascotSingle": "Greitasis režimas pradeda vieną atsisiuntimą su profiliu {{profileName}}. Vienkartiniams pakeitimams naudokite interaktyvų.",
 			"mascotVideoInList": "Ši nuoroda nurodo vaizdo įrašą ir sąrašą, kuriame jis yra: atsisiųskite tik vaizdo įrašą arba sąrašą.",
 			"nativeAudioPreference": {
@@ -1706,7 +1706,7 @@
 				"surround": "Teikti pirmenybę erdviniam / Dolby"
 			},
 			"networkPacing": {
-				"description": "Prideda nedidelių pauzių kiekvieno atsisiuntimo metu, kad Arroxy per agresyviai nenaudotų svetainės. Reikšmės sekundėmis.",
+				"description": "Prideda nedidelių pauzių kiekvieno atsisiuntimo metu, kad Creelbox per agresyviai nenaudotų svetainės. Reikšmės sekundėmis.",
 				"fields": {
 					"maxSleepInterval": "Pauzė prieš pradedant mediją: daugiausia",
 					"sleepInterval": "Pauzė prieš pradedant mediją: mažiausia",
@@ -1714,7 +1714,7 @@
 					"sleepSubtitles": "Laukti prieš subtitrų failus"
 				},
 				"heading": "Švelnūs atsisiuntimai",
-				"presetLabel": "Kiek atsargi turėtų būti Arroxy?",
+				"presetLabel": "Kiek atsargi turėtų būti Creelbox?",
 				"presets": {
 					"balanced": "Subalansuota",
 					"careful": "Atsargi",
@@ -1727,15 +1727,15 @@
 					"balanced": "Numatytoji. Prideda trumpas pauzes tarp užklausų ir prieš pradedant mediją.",
 					"careful": "Prideda ilgesnes pauzes dideliems grojaraščiams arba tinklams, kurie dažnai pasiekia ribas.",
 					"custom": "Patys sureguliuokite išplėstinius atskiro atsisiuntimo valdiklius.",
-					"off": "Naudoja tik nedideles bazines pauzes, kurias Arroxy palieka medijai ir subtitrams."
+					"off": "Naudoja tik nedideles bazines pauzes, kurias Creelbox palieka medijai ir subtitrams."
 				},
 				"units": {
 					"seconds": "s"
 				}
 			},
 			"openedLink": {
-				"added": "Nuoroda atidaryta programoje Arroxy",
-				"replaced": "Pakeista programoje Arroxy atidaryta nuoroda"
+				"added": "Nuoroda atidaryta programoje Creelbox",
+				"replaced": "Pakeista programoje Creelbox atidaryta nuoroda"
 			},
 			"pasteLink": "Įklijuoti nuorodą",
 			"placeholder": "https://...",
@@ -1747,7 +1747,7 @@
 				"customDialogSave": "Įrašyti ribą",
 				"customDialogTitle": "Pasirinktinė grojaraščio nuskaitymo riba",
 				"customValue": "Pasirinktinė: {{count}} elementų",
-				"description": "Didžiausias įrašų skaičius, kurį Arroxy įkelia atvėrus grojaraštį, kanalą ar paieškos rezultatą.",
+				"description": "Didžiausias įrašų skaičius, kurį Creelbox įkelia atvėrus grojaraštį, kanalą ar paieškos rezultatą.",
 				"invalid": "Naudokite sveikąjį skaičių nuo 1 iki 5000",
 				"label": "Nuskaitomi grojaraščio elementai",
 				"option": "{{count}} elementų"
@@ -1759,7 +1759,7 @@
 				"applyReload": "Taikyti ir įkelti iš naujo",
 				"cancel": "Atšaukti",
 				"change": "Keisti",
-				"dialogDescription": "Pasirinkite, ką Arroxy įkelia šiam grojaraščiui.",
+				"dialogDescription": "Pasirinkite, ką Creelbox įkelia šiam grojaraščiui.",
 				"dialogTitle": "Grojaraščio apimtis",
 				"emptyTitle": "Toje apimtyje vaizdo įrašų nėra",
 				"first": "Pirmieji",
@@ -1845,7 +1845,7 @@
 			"quickSingleOnly": "Norėdami pradėti, įklijuokite vaizdo įrašo, grojaraščio, kanalo ar paieškos URL.",
 			"reports": {
 				"toggle": "Siųsti anonimines veikimo ir sąrankos ataskaitas",
-				"toggleDescription": "Jokio sekimo. Kartą per dieną anoniminis veikimo signalas išsiunčia programos versiją, diegimo kanalą, OS, kalbą, šalį ir apytiksliai, prieš kiek laiko Arroxy buvo įdiegta, kad galėtume suskaičiuoti aktyvius ir naujus naudotojus. Kai Arroxy nustato arba atnaujina atsisiuntimo variklį ar medijos įrankius, ji taip pat praneša, ar tai pavyko ir apytiksliai kiek laiko užtruko. Jokių ID, URL, vaizdo įrašų pavadinimų ar failų pavadinimų."
+				"toggleDescription": "Jokio sekimo. Kartą per dieną anoniminis veikimo signalas išsiunčia programos versiją, diegimo kanalą, OS, kalbą, šalį ir apytiksliai, prieš kiek laiko Creelbox buvo įdiegta, kad galėtume suskaičiuoti aktyvius ir naujus naudotojus. Kai Creelbox nustato arba atnaujina atsisiuntimo variklį ar medijos įrankius, ji taip pat praneša, ar tai pavyko ir apytiksliai kiek laiko užtruko. Jokių ID, URL, vaizdo įrašų pavadinimų ar failų pavadinimų."
 			},
 			"settings": {
 				"behaviorDescription": "Bendrasis elgesys, turintis įtakos ir pagal profilį vykdomiems atsisiuntimams.",
@@ -1863,9 +1863,9 @@
 				},
 				"modeDescription": "Abu stiliai turi šviesųjį ir tamsųjį variantą.",
 				"modeLabel": "Stilius",
-				"panelDescription": "Kaip atrodo Arroxy. Šviesųjį ir tamsųjį režimą perjunkite poraštėje.",
+				"panelDescription": "Kaip atrodo Creelbox. Šviesųjį ir tamsųjį režimą perjunkite poraštėje.",
 				"panelTitle": "Išvaizda",
-				"unavailableNotice": "{{style}} reikia grafikos spartinimo, kuris šiuo metu nepasiekiamas, todėl Arroxy rodo {{fallback}}."
+				"unavailableNotice": "{{style}} reikia grafikos spartinimo, kuris šiuo metu nepasiekiamas, todėl Creelbox rodo {{fallback}}."
 			},
 			"tabs": {
 				"profiles": "Profiliai",

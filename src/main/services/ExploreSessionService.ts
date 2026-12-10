@@ -16,7 +16,7 @@ import {toNetscapeJar} from './netscapeCookieJar.js'
 import type {SessionCookieJarPort} from './sessionCookieJarPort.js'
 
 const logger = log.scope('explore')
-export const EXPLORE_PARTITION = 'persist:arroxy-explore'
+export const EXPLORE_PARTITION = 'persist:creelbox-explore'
 
 const VERIFY_TIMEOUT_MS = 20_000
 // How long a jar the first delete could not remove waits before the one retry.
@@ -297,7 +297,7 @@ export class ExploreSessionService implements SessionCookieJarPort {
 		await this.getSession().clearStorageData()
 	}
 
-	// ARROXY_E2E only: seeds fixture cookies so the fixture E2E can exercise escalation without a real sign-in.
+	// CREELBOX_E2E only: seeds fixture cookies so the fixture E2E can exercise escalation without a real sign-in.
 	async seedForE2e(cookies: readonly ExploreCookie[]): Promise<void> {
 		const ses = this.getSession()
 		for (const c of cookies) {

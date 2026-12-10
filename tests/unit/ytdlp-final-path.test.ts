@@ -46,7 +46,7 @@ describe('readFinalPathFile / clearFinalPathFile', () => {
 	let dir: string
 
 	beforeEach(() => {
-		dir = mkdtempSync(join(tmpdir(), 'arroxy-final-path-'))
+		dir = mkdtempSync(join(tmpdir(), 'creelbox-final-path-'))
 	})
 
 	afterEach(() => {
@@ -85,9 +85,9 @@ describe('YtDlp.run — finalPathFile', () => {
 	let root: string
 
 	beforeEach(() => {
-		root = mkdtempSync(join(tmpdir(), 'arroxy-final-path-run-'))
+		root = mkdtempSync(join(tmpdir(), 'creelbox-final-path-run-'))
 		vi.clearAllMocks()
-		vi.mocked(probeElectronNodeRuntime).mockResolvedValue({ok: true, runtime: {kind: 'electron-node', executablePath: '/mock/Arroxy', version: '24.16.0'}, output: 'v24.16.0'})
+		vi.mocked(probeElectronNodeRuntime).mockResolvedValue({ok: true, runtime: {kind: 'electron-node', executablePath: '/mock/Creelbox', version: '24.16.0'}, output: 'v24.16.0'})
 		vi.mocked(spawnYtDlp).mockImplementation(() => {
 			const proc = Object.assign(new EventEmitter(), {stdout: new EventEmitter(), stderr: new EventEmitter(), kill: vi.fn()})
 			setTimeout(() => proc.emit('close', 0), 5)
@@ -100,21 +100,21 @@ describe('YtDlp.run — finalPathFile', () => {
 	})
 
 	function request(directory = join(root, 'dl')) {
-		return {kind: 'media', url: 'https://example.com/v/1', output: {directory, tempDirectory: join(directory, '.arroxy-temp', 'ab')}, selection: {remuxVideo: 'mkv'}} as const
+		return {kind: 'media', url: 'https://example.com/v/1', output: {directory, tempDirectory: join(directory, '.creelbox-temp', 'ab')}, selection: {remuxVideo: 'mkv'}} as const
 	}
 
 	// The file is the bridge's report, relative to the folder yt-dlp runs in, so
 	// a folder named `$HOME` cannot send it elsewhere.
 	it('passes the print-to-file request when asked, relative to the folder', async () => {
-		await makeYtDlp().run(request(), undefined, {finalPathFile: join(root, 'dl', '.arroxy-temp', 'ab', 'final.txt')})
+		await makeYtDlp().run(request(), undefined, {finalPathFile: join(root, 'dl', '.creelbox-temp', 'ab', 'final.txt')})
 		const args = vi.mocked(spawnYtDlp).mock.calls[0]?.[1] ?? []
 		const at = args.indexOf('--print-to-file')
-		expect(args.slice(at, at + 3)).toEqual(['--print-to-file', 'after_move:filepath', '.arroxy-temp/ab/final.txt'])
+		expect(args.slice(at, at + 3)).toEqual(['--print-to-file', 'after_move:filepath', '.creelbox-temp/ab/final.txt'])
 	})
 
 	it('keeps a folder that names a variable out of argv', async () => {
 		const dir = join(root, '$HOME %APPDATA% ')
-		await makeYtDlp().run(request(dir), undefined, {finalPathFile: join(dir, '.arroxy-temp', 'ab', 'final.txt')})
+		await makeYtDlp().run(request(dir), undefined, {finalPathFile: join(dir, '.creelbox-temp', 'ab', 'final.txt')})
 		const args = vi.mocked(spawnYtDlp).mock.calls[0]?.[1] ?? []
 		expect(args.filter(arg => arg.includes('$HOME') || arg.includes('APPDATA'))).toEqual([])
 	})

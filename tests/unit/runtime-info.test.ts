@@ -31,6 +31,6 @@ describe('system language launch argument', () => {
 	})
 
 	it('is null when the argument is empty', () => {
-		expect(parseSystemLanguageArg(['--arroxy-system-language='])).toBeNull()
+		expect(parseSystemLanguageArg(['--creelbox-system-language='])).toBeNull()
 	})
 })

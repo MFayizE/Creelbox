@@ -1,5 +1,5 @@
 // Which sites' Explore sign-ins downloads showed are in the way (ADR 0022).
-// Nothing tells Arroxy that a session stopped working, so downloads find out:
+// Nothing tells Creelbox that a session stopped working, so downloads find out:
 //   - two items on a site that worked only anonymously after failing signed
 //     in, within ten minutes, with no signed-in success between them;
 //   - three unclassified signed-in failures on a site within ten minutes, with

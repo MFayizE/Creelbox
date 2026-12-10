@@ -41,7 +41,7 @@ async function runBrew(args: string[], notFoundHint: string, extraEnv: Record<st
 	return stdout
 }
 
-const ARROXY_COMMAND_HINT = 'Run the command shown in the banner in a terminal instead.'
+const CREELBOX_COMMAND_HINT = 'Run the command shown in the banner in a terminal instead.'
 
 // Homebrew refreshes its taps at most once per 24 h before an install or
 // upgrade. Right after a release that throttle leaves the tap on the old cask,
@@ -55,7 +55,7 @@ function caskVersion(version: string): SemVer {
 	return coerce(version) ?? new SemVer('0.0.0')
 }
 
-// `brew list --cask --versions arroxy` prints "arroxy 0.5.3", or several
+// `brew list --cask --versions creelbox` prints "creelbox 0.5.3", or several
 // versions after the name while an old one lingers. The newest counts.
 function newestInstalled(listOutput: string): string | null {
 	const versions = listOutput
@@ -68,14 +68,14 @@ function newestInstalled(listOutput: string): string | null {
 
 // A zero exit is not proof of an update: a stale tap or an already-current cask
 // also succeeds. Only a cask at or past the announced version may be relaunched into.
-async function runArroxyBrew(args: string[], expectedVersion: string): Promise<void> {
-	await runBrew(args, ARROXY_COMMAND_HINT, FRESH_TAP_ENV)
-	const installed = newestInstalled(await runBrew(['list', '--cask', '--versions', 'arroxy'], ARROXY_COMMAND_HINT))
+async function runCreelboxBrew(args: string[], expectedVersion: string): Promise<void> {
+	await runBrew(args, CREELBOX_COMMAND_HINT, FRESH_TAP_ENV)
+	const installed = newestInstalled(await runBrew(['list', '--cask', '--versions', 'creelbox'], CREELBOX_COMMAND_HINT))
 	if (installed === null) {
-		throw new Error(`Homebrew did not report an installed Arroxy version, so ${expectedVersion} could not be confirmed. Try again, or run the command shown in the banner in a terminal.`)
+		throw new Error(`Homebrew did not report an installed Creelbox version, so ${expectedVersion} could not be confirmed. Try again, or run the command shown in the banner in a terminal.`)
 	}
 	if (caskVersion(installed).compare(caskVersion(expectedVersion)) < 0) {
-		throw new Error(`Homebrew has Arroxy ${installed} but ${expectedVersion} was announced. Its repository may be a few minutes behind the release: try again shortly, or download the DMG.`)
+		throw new Error(`Homebrew has Creelbox ${installed} but ${expectedVersion} was announced. Its repository may be a few minutes behind the release: try again shortly, or download the DMG.`)
 	}
 }
 
@@ -83,16 +83,16 @@ async function runArroxyBrew(args: string[], expectedVersion: string): Promise<v
 // update banner shows the same command it copies. Homebrew refuses a cask from
 // an untrusted tap by its short name; the fully qualified name trusts it first,
 // so a cask installed before Homebrew required tap trust still upgrades.
-export async function upgradeArroxyWithHomebrew(expectedVersion: string): Promise<void> {
-	await runArroxyBrew(['upgrade', '--cask', HOMEBREW_CASK], expectedVersion)
+export async function upgradeCreelboxWithHomebrew(expectedVersion: string): Promise<void> {
+	await runCreelboxBrew(['upgrade', '--cask', HOMEBREW_CASK], expectedVersion)
 }
 
 // Moves a DMG-installed copy under Homebrew while updating it. `--adopt` cannot
 // do this: it requires the installed app to be identical to the cask's, and an
 // update is by definition pending. `--force` overwrites the old bundle and
-// registers the cask, so later updates run through `upgradeArroxyWithHomebrew`.
-export async function installArroxyWithHomebrew(expectedVersion: string): Promise<void> {
-	await runArroxyBrew(['install', '--cask', '--force', HOMEBREW_CASK], expectedVersion)
+// registers the cask, so later updates run through `upgradeCreelboxWithHomebrew`.
+export async function installCreelboxWithHomebrew(expectedVersion: string): Promise<void> {
+	await runCreelboxBrew(['install', '--cask', '--force', HOMEBREW_CASK], expectedVersion)
 }
 
 export async function installYtDlpWithHomebrew(): Promise<string> {

@@ -7,7 +7,7 @@ import {FIXTURE_PLAYLIST_ID} from './fixtureMediaCatalog.js'
 import {restoredQueueItem, withFixtureProductApp} from './fixtureProductE2E.js'
 import {openQueueTab, queueCardByTitle} from './fixtureWorkflow.js'
 
-// Extractor-args risk group: what yt-dlp actually parses from Arroxy's
+// Extractor-args risk group: what yt-dlp actually parses from Creelbox's
 // --extractor-args, not what the argv appears to say. yt-dlp keeps only the
 // last block per extractor, so a token in one block and the player clients in
 // a later one silently drops the token; an argv check passes regardless. The
@@ -52,7 +52,7 @@ async function expectRowStatus(page: Page, title: string, status: 'done' | 'erro
 test('An anonymous YouTube download hands yt-dlp its token, visitor data and clients together', async () => {
 	test.setTimeout(180_000)
 
-	await withFixtureProductApp({restoredQueue: outputDir => [restoredQueueItem('restored-anonymous', VIDEO_ID, VIDEO_TITLE, outputDir)], userDataPrefix: 'arroxy-fixture-xargs-media-user-', outputPrefix: 'arroxy-fixture-xargs-media-out-'}, async ({page, fixtureServer, files}) => {
+	await withFixtureProductApp({restoredQueue: outputDir => [restoredQueueItem('restored-anonymous', VIDEO_ID, VIDEO_TITLE, outputDir)], userDataPrefix: 'creelbox-fixture-xargs-media-user-', outputPrefix: 'creelbox-fixture-xargs-media-out-'}, async ({page, fixtureServer, files}) => {
 		await expectRowStatus(page, VIDEO_TITLE, 'done')
 		files.expectMp4Count(1)
 
@@ -73,7 +73,7 @@ test('An anonymous YouTube download hands yt-dlp its token, visitor data and cli
 test('A single-video probe that succeeds with a rate-limit warning is not relaunched', async () => {
 	test.setTimeout(120_000)
 
-	await withFixtureProductApp({behavior: {extractionScript: {[VIDEO_ID]: [{warnings: [RATE_LIMIT_WARNING]}]}}, userDataPrefix: 'arroxy-fixture-xargs-probe-user-', outputPrefix: 'arroxy-fixture-xargs-probe-out-'}, async ({page, fixtureServer, urls}) => {
+	await withFixtureProductApp({behavior: {extractionScript: {[VIDEO_ID]: [{warnings: [RATE_LIMIT_WARNING]}]}}, userDataPrefix: 'creelbox-fixture-xargs-probe-user-', outputPrefix: 'creelbox-fixture-xargs-probe-out-'}, async ({page, fixtureServer, urls}) => {
 		await page.locator('[data-testid="profiles-main-input"]').fill(urls.video(VIDEO_ID))
 		await page.locator('[data-testid="profiles-interactive-download"]').click()
 		await expect(page.locator('[data-testid="step-formats"]')).toBeVisible({timeout: 60_000})
@@ -95,7 +95,7 @@ test('A bot-walled anonymous download tries the token, a fresh token, then no to
 
 	const botChecks = Array.from({length: 6}, () => ({error: BOT_CHECK_ERROR}))
 	await withFixtureProductApp(
-		{behavior: {extractionScript: {[VIDEO_ID]: botChecks}}, restoredQueue: outputDir => [restoredQueueItem('restored-bot-walled', VIDEO_ID, VIDEO_TITLE, outputDir)], userDataPrefix: 'arroxy-fixture-xargs-ladder-user-', outputPrefix: 'arroxy-fixture-xargs-ladder-out-'},
+		{behavior: {extractionScript: {[VIDEO_ID]: botChecks}}, restoredQueue: outputDir => [restoredQueueItem('restored-bot-walled', VIDEO_ID, VIDEO_TITLE, outputDir)], userDataPrefix: 'creelbox-fixture-xargs-ladder-user-', outputPrefix: 'creelbox-fixture-xargs-ladder-out-'},
 		async ({page, fixtureServer, files}) => {
 			await expectRowStatus(page, VIDEO_TITLE, 'error')
 			files.expectMp4Count(0)
@@ -115,7 +115,7 @@ test('A bot-walled anonymous download tries the token, a fresh token, then no to
 test('A playlist probe hands yt-dlp no token or visitor data', async () => {
 	test.setTimeout(120_000)
 
-	await withFixtureProductApp({userDataPrefix: 'arroxy-fixture-xargs-playlist-user-', outputPrefix: 'arroxy-fixture-xargs-playlist-out-'}, async ({page, fixtureServer, urls}) => {
+	await withFixtureProductApp({userDataPrefix: 'creelbox-fixture-xargs-playlist-user-', outputPrefix: 'creelbox-fixture-xargs-playlist-out-'}, async ({page, fixtureServer, urls}) => {
 		await page.locator('[data-testid="profiles-main-input"]').fill(urls.playlist())
 		await page.locator('[data-testid="profiles-interactive-download"]').click()
 		await expect(page.locator('[data-testid="step-playlist-items"]')).toBeVisible({timeout: 60_000})
@@ -137,7 +137,7 @@ test('A playlist probe hands yt-dlp no token or visitor data', async () => {
 test('A download with a cookies file hands yt-dlp no anonymous token', async () => {
 	test.setTimeout(180_000)
 
-	const cookiesDir = fs.mkdtempSync(path.join(os.tmpdir(), 'arroxy-fixture-xargs-cookies-'))
+	const cookiesDir = fs.mkdtempSync(path.join(os.tmpdir(), 'creelbox-fixture-xargs-cookies-'))
 	const cookiesPath = path.join(cookiesDir, 'cookies.txt')
 	fs.writeFileSync(cookiesPath, '# Netscape HTTP Cookie File\n.youtube.com\tTRUE\t/\tTRUE\t2147483647\tPREF\tf6=8\n', 'utf8')
 	try {
@@ -148,8 +148,8 @@ test('A download with a cookies file hands yt-dlp no anonymous token', async () 
 					settings.common.cookiesPath = cookiesPath
 				},
 				restoredQueue: outputDir => [restoredQueueItem('restored-cookies-file', VIDEO_ID, VIDEO_TITLE, outputDir)],
-				userDataPrefix: 'arroxy-fixture-xargs-file-user-',
-				outputPrefix: 'arroxy-fixture-xargs-file-out-'
+				userDataPrefix: 'creelbox-fixture-xargs-file-user-',
+				outputPrefix: 'creelbox-fixture-xargs-file-out-'
 			},
 			async ({page, fixtureServer, files}) => {
 				await expectRowStatus(page, VIDEO_TITLE, 'done')

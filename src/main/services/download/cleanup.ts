@@ -10,9 +10,9 @@ const logger = log.scope('downloads')
 
 // The per-output-directory folder that holds one scratch directory per job.
 // Owned here because both the writer (VideoPhase) and the sweepers key off it.
-export const TEMP_DIR_NAME = '.arroxy-temp'
+export const TEMP_DIR_NAME = '.creelbox-temp'
 
-// Recursively remove a tempDir and its parent (.arroxy-temp) iff the parent
+// Recursively remove a tempDir and its parent (.creelbox-temp) iff the parent
 // becomes empty. Logs at WARN if the tempDir itself can't be removed; benign
 // failures on the parent (ENOTEMPTY/ENOENT/EPERM) are silent.
 export async function cleanupTempDirByPath(tempDir: string): Promise<void> {

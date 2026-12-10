@@ -6,7 +6,7 @@
 // After auth every request envelope goes to the session, its responses go
 // out in the order they complete, and the session's events go out as lines.
 //
-// Everything off the socket is unknown until arroxy-control's schemas parse
+// Everything off the socket is unknown until creelbox-control's schemas parse
 // it. A line that is not JSON or not a request envelope drops the connection.
 // During the handshake any method but the expected one answers unauthorized;
 // after it, an unknown method or bad params answers invalid_request.
@@ -17,7 +17,7 @@
 
 import {randomBytes, timingSafeEqual} from 'node:crypto'
 import type net from 'node:net'
-import {type ControlError, type ControlParams, type ControlRequest, type ControlResult, controlError, controlRequestEnvelopeSchema, HANDSHAKE_MAX_FRAME_BYTES, HANDSHAKE_TIMEOUT_MS, handshakeClientProof, handshakeServerProof, negotiateProtocolMajor, parseControlRequest, parseControlResult} from 'arroxy-control'
+import {type ControlError, type ControlParams, type ControlRequest, type ControlResult, controlError, controlRequestEnvelopeSchema, HANDSHAKE_MAX_FRAME_BYTES, HANDSHAKE_TIMEOUT_MS, handshakeClientProof, handshakeServerProof, negotiateProtocolMajor, parseControlRequest, parseControlResult} from 'creelbox-control'
 import type {ControlResponse, ControlService, ControlSession} from '../ControlService.js'
 import type {ControlContext, ControlSink} from '../controlTypes.js'
 import type {ConnectionSlots} from './connectionSlots.js'
@@ -164,7 +164,7 @@ class ControlConnection {
 		const serverNonce = randomBytes(32).toString('base64url')
 		const result = parseControlResult('hello', {serverProof: await handshakeServerProof(this.deps.token, clientNonce), serverNonce})
 		if (this.stage.kind !== 'hello') return
-		if (!result.success) return this.closeWith(request.id, controlError('internal', 'Arroxy could not answer hello.'))
+		if (!result.success) return this.closeWith(request.id, controlError('internal', 'Creelbox could not answer hello.'))
 		this.stage = {kind: 'auth', hello: {major: negotiated.major, label: client.name, clientNonce, serverNonce}}
 		this.respond(request.id, {ok: true, result: result.data})
 	}
@@ -195,7 +195,7 @@ class ControlConnection {
 
 	// Checks the proof; changes nothing.
 	private async verify(params: ControlParams<'auth'>, hello: Hello): Promise<AuthClaim> {
-		const refused: AuthClaim = {kind: 'refused', error: controlError('unauthorized', 'Arroxy does not allow this client.')}
+		const refused: AuthClaim = {kind: 'refused', error: controlError('unauthorized', 'Creelbox does not allow this client.')}
 		if (params.clientId !== undefined) {
 			const client = this.deps.approvals.client(params.clientId)
 			if (client === null || !(await this.proves(client.secret, params.proof, hello))) return refused
@@ -219,14 +219,14 @@ class ControlConnection {
 		}
 		if (!this.deps.slots.promote(this.socket)) {
 			release()
-			return this.closeWith(id, controlError('limit_exceeded', 'Arroxy already serves as many local clients as it takes; close one and try again.', {retryable: true}))
+			return this.closeWith(id, controlError('limit_exceeded', 'Creelbox already serves as many local clients as it takes; close one and try again.', {retryable: true}))
 		}
 		const accepted: ControlResult<'auth'> = {protocol: hello.major, appVersion: this.deps.appVersion, bootId: this.deps.bootId, clientId: client.clientId, rules: [...client.rules]}
 		if (approvalId !== null) accepted.clientSecret = client.secret
 		const result = parseControlResult('auth', accepted)
 		if (!result.success) {
 			release()
-			return this.closeWith(id, controlError('internal', 'Arroxy could not answer auth.'))
+			return this.closeWith(id, controlError('internal', 'Creelbox could not answer auth.'))
 		}
 		clearTimeout(this.timer)
 		// Listening before the answer goes out: the client may read it, and be
@@ -265,7 +265,7 @@ class ControlConnection {
 		} catch (error) {
 			// The name only: a message can carry paths.
 			this.deps.log.error('a control request failed inside', {method: request.method, error: error instanceof Error ? error.name : typeof error})
-			answer = {ok: false, error: controlError('internal', 'Arroxy could not do that.')}
+			answer = {ok: false, error: controlError('internal', 'Creelbox could not do that.')}
 		}
 		this.inFlight--
 		this.slotFreed?.()
@@ -353,5 +353,5 @@ function response(id: string | null, answer: ControlResponse): string {
 }
 
 function approvalPending(approvalId: string): ControlError {
-	return controlError('approval_pending', 'Choose Allow in Arroxy to let this client in.', {details: {approvalId}})
+	return controlError('approval_pending', 'Choose Allow in Creelbox to let this client in.', {details: {approvalId}})
 }

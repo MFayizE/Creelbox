@@ -12,7 +12,7 @@ describe('writeDiagnosticsFile', () => {
 	let outputDir: string
 
 	beforeEach(async () => {
-		root = await fs.mkdtemp(path.join(os.tmpdir(), 'arroxy-diagnostics-'))
+		root = await fs.mkdtemp(path.join(os.tmpdir(), 'creelbox-diagnostics-'))
 		logDir = path.join(root, 'logs')
 		outputDir = path.join(root, 'Downloads')
 		await fs.mkdir(logDir)
@@ -33,7 +33,7 @@ describe('writeDiagnosticsFile', () => {
 		const filePath = await writeDiagnosticsFile({logPath: path.join(logDir, 'main.log'), outputDir, context, now})
 		const content = await fs.readFile(filePath, 'utf8')
 
-		expect(filePath).toBe(path.join(outputDir, 'arroxy-diagnostics-20260914-102030.txt'))
+		expect(filePath).toBe(path.join(outputDir, 'creelbox-diagnostics-20260914-102030.txt'))
 		expect(content).toContain('"appVersion": "0.4.14"')
 		expect(content.indexOf('== main.old.log ==')).toBeLessThan(content.indexOf('== main.log =='))
 		expect(content).toContain('old line from /Users/<user>/Downloads')

@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {beforeEach, describe, expect, it, vi} from 'vite-plus/test'
 
-const PAGE_DIR = join(__dirname, '../../workers/feedback-viewer/public/arroxy/admin/feedback')
+const PAGE_DIR = join(__dirname, '../../workers/feedback-viewer/public/creelbox/admin/feedback')
 const REPORT_ID = '0f7559ce-10de-4122-801a-97d39a366fa4'
 
 const REPORT = {
@@ -15,7 +15,7 @@ const REPORT = {
 		key: `feedback/by-report/${REPORT_ID}.answers.json`,
 		submission: {
 			submissionId: 'OQqzjXk',
-			formName: 'Arroxy feedback or bug report',
+			formName: 'Creelbox feedback or bug report',
 			submittedAt: '2026-10-23T09:38:55.000Z',
 			answers: [
 				{label: 'app_version', type: 'HIDDEN_FIELDS', value: '0.7.4'},
@@ -60,7 +60,7 @@ describe('feedback viewer page', () => {
 		byId('feedback-log-form').dispatchEvent(new Event('submit', {cancelable: true}))
 		await vi.waitFor(() => expect(byId('feedback-log-status').textContent).toBe('Answers loaded.'))
 
-		expect(fetchMock).toHaveBeenCalledWith(`/arroxy/api/admin/feedback-log?report_id=${REPORT_ID}`, expect.anything())
+		expect(fetchMock).toHaveBeenCalledWith(`/creelbox/api/admin/feedback-log?report_id=${REPORT_ID}`, expect.anything())
 		const answers = byId('feedback-answers-list')
 		expect(answers.textContent).toContain('I have an idea')
 		expect(answers.querySelector('a')?.getAttribute('href')).toBe('https://storage.tally.so/private/shot.jpg')

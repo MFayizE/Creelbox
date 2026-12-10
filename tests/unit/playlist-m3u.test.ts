@@ -32,7 +32,7 @@ describe('buildM3u', () => {
 describe('writePlaylistM3u', () => {
 	// Subtitle files are not media: a folder of them must not get an empty playlist.
 	it('writes no .m3u when no media file matches an entry', async () => {
-		const dir = await mkdtemp(path.join(tmpdir(), 'arroxy-m3u-'))
+		const dir = await mkdtemp(path.join(tmpdir(), 'creelbox-m3u-'))
 		try {
 			await writeFile(path.join(dir, 'First [a].en.vtt'), '')
 			await writePlaylistM3u({...manifest, outputDir: dir})

@@ -47,7 +47,7 @@ afterEach(() => {
 	vi.resetModules()
 })
 
-describe('a link opened in Arroxy', () => {
+describe('a link opened in Creelbox', () => {
 	let toastSpy: MockInstance<typeof notify.clipboard>
 
 	beforeEach(() => {
@@ -80,7 +80,7 @@ describe('a link opened in Arroxy', () => {
 		open(OPENED_URL)
 
 		expect(useAppStore.getState().wizardUrl).toBe(OPENED_URL)
-		expect(toastSpy).toHaveBeenCalledExactlyOnceWith('Link opened in Arroxy')
+		expect(toastSpy).toHaveBeenCalledExactlyOnceWith('Link opened in Creelbox')
 		expect(mockApi.queue.cmd.add).not.toHaveBeenCalled()
 		expect(mockApi.downloads.probe).not.toHaveBeenCalled()
 	})
@@ -94,7 +94,7 @@ describe('a link opened in Arroxy', () => {
 
 		expect(useAppStore.getState().wizardUrl).toBe(OPENED_URL)
 		const [message, actions] = toastSpy.mock.calls[0] ?? []
-		expect(message).toBe('Replaced with the link opened in Arroxy')
+		expect(message).toBe('Replaced with the link opened in Creelbox')
 		act(() => actions?.[0].onClick())
 		expect(useAppStore.getState().wizardUrl).toBe(OLD_URL)
 	})

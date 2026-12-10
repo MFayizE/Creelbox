@@ -3,7 +3,7 @@
 		"button": "Dastur haqida",
 		"githubLink": "GitHub",
 		"licenseLine": "GPLv3 · muallif: Antonio Orionus",
-		"openTitle": "Arroxy haqida",
+		"openTitle": "Creelbox haqida",
 		"tagline": "YouTube va 2000+ boshqa saytlar uchun tez va qulay yuklab oluvchi.",
 		"thirdPartyNotices": "Uchinchi tomon bildirishnomalarini ko'rish",
 		"websiteLink": "Veb-sayt"
@@ -17,7 +17,7 @@
 	},
 	"app": {
 		"feedback": "Fikr-mulohaza",
-		"feedbackNudge": "Arroxy yoqdimi? Fikringizni bilmoqchiman! 💬",
+		"feedbackNudge": "Creelbox yoqdimi? Fikringizni bilmoqchiman! 💬",
 		"logs": "Jurnallar",
 		"saveDiagnostics": "Diagnostika faylini saqlash",
 		"saveDiagnosticsDescription": "Jurnallar va ilova ma'lumotlarini Yuklanmalar jildidagi bitta faylga to'playdi, uni GitHub issue'ga biriktirish mumkin. Foydalanuvchi jildingiz nomi olib tashlanadi; video havolalari va sarlavhalari qoladi.",
@@ -37,14 +37,14 @@
 	},
 	"dialogs": {
 		"closeToTray": {
-			"detail": "Arroxy ishlashda davom etadi va faol yuklamalarni yakunlaydi. Buni keyinroq Kengaytirilgan sozlamalarda o'zgartiring.",
+			"detail": "Creelbox ishlashda davom etadi va faol yuklamalarni yakunlaydi. Buni keyinroq Kengaytirilgan sozlamalarda o'zgartiring.",
 			"hide": "Tizim soatiga yashirish",
-			"message": "Yopilganda Arroxy ni tizim soatiga yashirasizmi?",
+			"message": "Yopilganda Creelbox ni tizim soatiga yashirasizmi?",
 			"quit": "Chiqish",
 			"remember": "Boshqa so'ramaslik"
 		},
 		"quitWithActiveDownloads": {
-			"continueDetail": "Navbatingiz saqlanadi, yuklamalar Arroxy'ni keyingi safar ochganingizda to'xtagan joyidan davom etadi.",
+			"continueDetail": "Navbatingiz saqlanadi, yuklamalar Creelbox'ni keyingi safar ochganingizda to'xtagan joyidan davom etadi.",
 			"keep": "Yuklab olishni davom ettirish",
 			"message_one": "{{count}} ta yuklama jarayonda",
 			"message_other": "{{count}} ta yuklama jarayonda",
@@ -52,7 +52,7 @@
 		},
 		"rendererCrashed": {
 			"detail": "Renderlovchi jarayon ishdan chiqdi ({{reason}}). Qayta urinish uchun yangilang.",
-			"message": "Arroxy muammo bilan duch keldi",
+			"message": "Creelbox muammo bilan duch keldi",
 			"quit": "Chiqish",
 			"reload": "Yangilash"
 		}
@@ -60,35 +60,35 @@
 	"donate": {
 		"copied": "Nusxalandi!",
 		"copyAddress": "Manzilni nusxalash",
-		"description": "Arroxy bepul va ochiq manbali, reklamasiz va pullik tarifsiz. Xayriya ixtiyoriy bo'lib, yo'l xaritasiga hech qanday ta'sir bermaydi.",
+		"description": "Creelbox bepul va ochiq manbali, reklamasiz va pullik tarifsiz. Xayriya ixtiyoriy bo'lib, yo'l xaritasiga hech qanday ta'sir bermaydi.",
 		"footerLabel": "Xayriya",
-		"footerTooltip": "Arroxy ni qo'llab-quvvatlang",
+		"footerTooltip": "Creelbox ni qo'llab-quvvatlang",
 		"qrAlt": "{{coin}} xayriya manzili QR kodi",
-		"title": "Arroxy ni qo'llab-quvvatlang",
+		"title": "Creelbox ni qo'llab-quvvatlang",
 		"warning": "Kripto to'lovlarni qaytarib bo'lmaydi. Faqat ko'rsatilgan tarmoq orqali yuboring va manzilni to'liq solishtiring."
 	},
 	"errors": {
 		"noSubtitlesIn": "Bu videoda {{languages}} tillarida subtitr yo'q.",
 		"ytdlp": {
 			"ageRestricted": "Bu video yosh cheklovli va tizimga kirgan hisob bo'lmasdan yuklab bo'lmaydi.",
-			"botBlock": "Saytning bot himoyasi bu yuklamani to'xtatdi. Biroz kutib, qayta urinib ko'ring yoki bir vaqtda kamroq video yuklang. Muammo davom etsa, bu sayt tomonidagi vaqtinchalik o'zgarish bo'lishi mumkin — Arroxy ishga tushganda yuklash mexanizmini yangilaydi, shuning uchun tuzatish chiqishi bilan avtomatik qo'llaniladi.",
-			"chunkTransferFailure": "Server yuklab olishni o'rtasida uzib qo'ydi va Arroxy qayta urinishlardan so'ng voz kechdi. Bu odatda eng katta video formatlarida (4K HDR / yuqori bitreytli VP9) uchraydi. Qayta urining, tarmoq/VPN almashtiring yoki pastroq ruxsat formatini tanlang.",
-			"drmProtected": "Bu video DRM bilan himoyalangan. Arroxy DRM ni olib tashlay olmaydi, shuning uchun faylni yuklab bo'lmaydi.",
+			"botBlock": "Saytning bot himoyasi bu yuklamani to'xtatdi. Biroz kutib, qayta urinib ko'ring yoki bir vaqtda kamroq video yuklang. Muammo davom etsa, bu sayt tomonidagi vaqtinchalik o'zgarish bo'lishi mumkin — Creelbox ishga tushganda yuklash mexanizmini yangilaydi, shuning uchun tuzatish chiqishi bilan avtomatik qo'llaniladi.",
+			"chunkTransferFailure": "Server yuklab olishni o'rtasida uzib qo'ydi va Creelbox qayta urinishlardan so'ng voz kechdi. Bu odatda eng katta video formatlarida (4K HDR / yuqori bitreytli VP9) uchraydi. Qayta urining, tarmoq/VPN almashtiring yoki pastroq ruxsat formatini tanlang.",
+			"drmProtected": "Bu video DRM bilan himoyalangan. Creelbox DRM ni olib tashlay olmaydi, shuning uchun faylni yuklab bo'lmaydi.",
 			"formatUnavailable": "Bu video endi siz tanlagan formatni taklif qilmaydi. Havolani qayta joylashtiring va hozir taklif qilinayotgan formatlardan tanlang.",
 			"geoBlocked": "Bu video sizning mintaqangizda mavjud emas.",
 			"ipBlock": "Sayt bu ulanishdan keladigan so'rovlarni bloklayapti. Keyinroq qayta urinib ko'ring.",
 			"loginRequired": "Bu video uchun tizimga kirgan hisob kerak.",
-			"missingDependency": "Arroxy FFmpeg yoki FFprobe ni topa olmadi. Sozlashni qayta ishga tushiring yoki FFmpeg joylashuvini belgilang, so'ng yuklab olishni qayta urinib ko'ring.",
+			"missingDependency": "Creelbox FFmpeg yoki FFprobe ni topa olmadi. Sozlashni qayta ishga tushiring yoki FFmpeg joylashuvini belgilang, so'ng yuklab olishni qayta urinib ko'ring.",
 			"network": "Tarmoq xatosi. Aloqangizni tekshiring va qayta urining.",
 			"noSubtitles": "Bu videoda so'ralgan tillarda subtitr yo'q.",
 			"outOfDiskSpace": "Disk xotirasi yetarli emas. Bo'sh joy ajrating va qayta urinib ko'ring.",
-			"outputNotWritable": "Arroxy yuklab olish jildiga yoza olmayapti. Jild faqat o'qish uchun bo'lishi, qulflangan diskda turishi yoki tizimingizning maxfiylik sozlamalari tomonidan bloklangan bo'lishi mumkin. Boshqa jildni tanlang yoki kirishga ruxsat bering, so'ng qayta urinib ko'ring.",
-			"parse": "Saytdan kelgan javobni tahlil qilib bo'lmadi. Sayt videolarni taqdim etish usulini o'zgartirgan bo'lishi mumkin. Arroxy ishga tushganda o'zining yuklash mexanizmini yangilaydi — bir necha daqiqadan so'ng tuzatish chiqqach qayta urinib ko'ring.",
+			"outputNotWritable": "Creelbox yuklab olish jildiga yoza olmayapti. Jild faqat o'qish uchun bo'lishi, qulflangan diskda turishi yoki tizimingizning maxfiylik sozlamalari tomonidan bloklangan bo'lishi mumkin. Boshqa jildni tanlang yoki kirishga ruxsat bering, so'ng qayta urinib ko'ring.",
+			"parse": "Saytdan kelgan javobni tahlil qilib bo'lmadi. Sayt videolarni taqdim etish usulini o'zgartirgan bo'lishi mumkin. Creelbox ishga tushganda o'zining yuklash mexanizmini yangilaydi — bir necha daqiqadan so'ng tuzatish chiqqach qayta urinib ko'ring.",
 			"postprocessFailure": "Yuklab olish tugadi, biroq keyingi qayta ishlash (birlashtirish / mux / o'girish) muvaffaqiyatsiz tugadi. Ko'pincha bu ffmpeg ning vaqtinchalik muammosi — qayta urining, agar davom etsa, boshqa format kombinatsiyasini sinab ko'ring.",
 			"rateLimit": "Sayt bu ulanishdan keladigan so‘rovlarni cheklayapti.",
 			"unavailable": "Bu video mavjud emas — u shaxsiy, o'chirilgan yoki mintaqa bilan cheklangan bo'lishi mumkin.",
 			"unknown": "Yuklab olish muvaffaqiyatsiz tugadi. Quyidagi xom natijani ko'ring.",
-			"unsupportedUrl": "Arroxy bu URL ni qo'llab-quvvatlamaydi. Boshqa saytdan havola sinab ko'ring."
+			"unsupportedUrl": "Creelbox bu URL ni qo'llab-quvvatlamaydi. Boshqa saytdan havola sinab ko'ring."
 		}
 	},
 	"explore": {
@@ -132,9 +132,9 @@
 		"notice": {
 			"body": "YouTube yoki boshqa istalgan saytda videoni toping va shu yerdan yuklab oling — havolalarni nusxalamasdan. Hisob talab qiladigan videolarni yuklab olish uchun bu yerda saytga kiring.",
 			"continue": "Davom etish",
-			"riskBody": "YouTube kabi saytlar Arroxy kabi yuklab olish vositalari bilan ishlatiladigan hisoblarni belgilashi va ba'zida taqiqlashi mumkin. Asosiy hisobingizni emas, yo'qotishga qodir bo'lgan hisobdan foydalaning.",
+			"riskBody": "YouTube kabi saytlar Creelbox kabi yuklab olish vositalari bilan ishlatiladigan hisoblarni belgilashi va ba'zida taqiqlashi mumkin. Asosiy hisobingizni emas, yo'qotishga qodir bo'lgan hisobdan foydalaning.",
 			"riskTitle": "Qo'shimcha hisob bilan kiring",
-			"title": "Veb-saytlarni Arroxy ichida ko'ring"
+			"title": "Veb-saytlarni Creelbox ichida ko'ring"
 		},
 		"nudge": {
 			"browser": "Yuklab olishlar Kashfiyot orqali kirishni emas, brauzeringiz cookies'idan foydalanadi.",
@@ -144,7 +144,7 @@
 			"useExplore": "Kashfiyot orqali kirishdan foydalanish"
 		},
 		"settings": {
-			"description": "YouTube yoki boshqa istalgan saytni Arroxy ichida ko'ring va hisob talab qiladigan videolar uchun kiring.",
+			"description": "YouTube yoki boshqa istalgan saytni Creelbox ichida ko'ring va hisob talab qiladigan videolar uchun kiring.",
 			"idleUnload": "Faol bo'lmaganda xotirani bo'shatish",
 			"idleUnloadDescription": "Boshqa varaqda 5 daqiqadan so'ng YouTube bosh sahifasi yoki qidiruv sahifasini yopadi. Qaytganingizda u qayta yuklanadi, bu bir necha soniya oladi.",
 			"searchEngine": "Qidiruv tizimi",
@@ -226,7 +226,7 @@
 			"too-long": "Shablon juda uzun.",
 			"unknown-token": "Noma'lum token {{token}}."
 		},
-		"idEndingWarning": "Arroxy avval yuklab olingan pleylist elementlarini aniqlashi va .m3u pleylistlarini yaratishi uchun nomni [{id}] bilan tugating.",
+		"idEndingWarning": "Creelbox avval yuklab olingan pleylist elementlarini aniqlashi va .m3u pleylistlarini yaratishi uchun nomni [{id}] bilan tugating.",
 		"label": "Fayl nomi shabloni",
 		"m3uDisabledIdEnding": "Mavjud emas, chunki fayl nomi shabloningiz [{id}] bilan tugamaydi yoki yuklamalarni papkalarga ajratadi.",
 		"previewPlaylist": "Pleylistda",
@@ -258,12 +258,12 @@
 		"folderSelectFailed": "Jild tanlagichni ochib bo'lmadi.",
 		"hotkey": {
 			"alreadyQueued": "Allaqachon navbatda — nusxa qo'shilmadi",
-			"cookiesSetup": "Arroxy'da cookie sozlamasini tugallang, so'ng qayta urinib ko'ring",
+			"cookiesSetup": "Creelbox'da cookie sozlamasini tugallang, so'ng qayta urinib ko'ring",
 			"invalidClipboard": "Vaqtinchalik buferda havola yo'q — avval birini nusxalang",
-			"multipleUrls": "Bir nechta havola nusxalandi — Arroxyda “Ommaviy URLlar”dan foydalaning",
-			"needsReview": "Bu havola sizning tanlovingizni kutmoqda — Arroxy'dagi Yuklamalar bo'limiga qarang",
+			"multipleUrls": "Bir nechta havola nusxalandi — Creelboxda “Ommaviy URLlar”dan foydalaning",
+			"needsReview": "Bu havola sizning tanlovingizni kutmoqda — Creelbox'dagi Yuklamalar bo'limiga qarang",
 			"queued": "Yuklab olish navbatga qo'shildi",
-			"submissionFailed": "Bu havolani qo'shib bo'lmadi — Arroxyda qayta urinib ko'ring"
+			"submissionFailed": "Bu havolani qo'shib bo'lmadi — Creelboxda qayta urinib ko'ring"
 		},
 		"playlistFolderRejected": "Bu jildni ushbu pleylist uchun ishlatib bo'lmaydi.",
 		"queue": {
@@ -430,7 +430,7 @@
 			"statusRunning": "Yuklanmoqda",
 			"subtitleLanguagesMissing": "{{languages}} tillarida subtitr yo'q",
 			"waitingForSite": "{{site}} uchun {{time}} gacha kutmoqda",
-			"waitingHint": "{{site}} bu ulanishdagi so'rovlarni cheklayapti. Cheklov o'tib ketishi uchun Arroxy bu havolaning tafsilotlarini {{time}} dan keyin oladi."
+			"waitingHint": "{{site}} bu ulanishdagi so'rovlarni cheklayapti. Cheklov o'tib ketishi uchun Creelbox bu havolaning tafsilotlarini {{time}} dan keyin oladi."
 		},
 		"listOffer": {
 			"dismiss": "Yopish",
@@ -489,7 +489,7 @@
 		"continue": "Davom etish",
 		"description": "Siz yangi yangilanishdan foydalanmoqdasiz. Asosiy yangiliklar quyida.",
 		"fullNotes": "To'liq reliz qaydlari ↗",
-		"title": "Arroxy {{version}} dagi yangiliklar"
+		"title": "Creelbox {{version}} dagi yangiliklar"
 	},
 	"repair": {
 		"actions": {
@@ -508,12 +508,12 @@
 				"title": "Vosita to'g'ri ishlamayapti"
 			},
 			"blockedOrQuarantined": {
-				"body": "Antivirus yoki SmartScreen'da Arroxy'ga ruxsat bering, so'ng qayta urinib ko'ring.",
+				"body": "Antivirus yoki SmartScreen'da Creelbox'ga ruxsat bering, so'ng qayta urinib ko'ring.",
 				"title": "Antivirusingiz vositani blokladi"
 			},
 			"downloadFailed": {
 				"body": "Internet aloqangizni tekshiring, so'ng qayta urinib ko'ring.",
-				"title": "Arroxy uchun kerakli narsani yuklab bo'lmadi"
+				"title": "Creelbox uchun kerakli narsani yuklab bo'lmadi"
 			},
 			"extractFailed": {
 				"body": "Yangidan yuklab olish uchun qayta urinib ko'ring.",
@@ -529,7 +529,7 @@
 			},
 			"permissionDenied": {
 				"body": "Qayta urinib ko'ring. Yana xato bersa, quyidan ishonchli nusxani tanlang.",
-				"title": "Tizimingiz Arroxy'ga vositani ishga tushirishga ruxsat bermayapti"
+				"title": "Tizimingiz Creelbox'ga vositani ishga tushirishga ruxsat bermayapti"
 			},
 			"spawnFailed": {
 				"body": "Qayta urinib ko'ring. Yana xato bersa, quyidan ishlaydigan nusxani tanlang.",
@@ -558,12 +558,12 @@
 			"winget": "WinGet orqali o'rnatilmoqda… Bu bir necha daqiqa olishi mumkin."
 		},
 		"manual": {
-			"intro": "Arroxy'ga sizda mavjud nusxalarni ko'rsating yoki ularni boshqa usulda o'rnating.",
+			"intro": "Creelbox'ga sizda mavjud nusxalarni ko'rsating yoki ularni boshqa usulda o'rnating.",
 			"linuxHint": "yt-dlp va ffmpeg ni paket menejeringiz orqali ham o'rnatib, so'ng Qayta urinib ko'rish tugmasini bosishingiz mumkin.",
 			"toggle": "Qo'lda sozlash"
 		},
 		"stopped": {
-			"body": "Qayta urinib ko'ring yoki quyida Arroxy'ga sizda mavjud vositalarni ko'rsating.",
+			"body": "Qayta urinib ko'ring yoki quyida Creelbox'ga sizda mavjud vositalarni ko'rsating.",
 			"title": "Sozlash to'xtatildi"
 		},
 		"title": "Sozlash sizning yordamingizga muhtoj"
@@ -672,12 +672,12 @@
 	"share": {
 		"copied": "Nusxalandi!",
 		"copyLink": "Havolani nusxalash",
-		"defaultMessage": "Arroxy — Windows, macOS va Linux uchun bepul, ochiq manbali video yuklab oluvchi. YouTube, Vimeo, Twitch va 2000+ sayt bilan ishlaydi.\n4K · HDR · MP3 · Shorts · Subtitles · SponsorBlock",
-		"description": "Arroxy bepul va ochiq manbali. Ulashish ko'proq odamlar uni topishiga yordam beradi.",
+		"defaultMessage": "Creelbox — Windows, macOS va Linux uchun bepul, ochiq manbali video yuklab oluvchi. YouTube, Vimeo, Twitch va 2000+ sayt bilan ishlaydi.\n4K · HDR · MP3 · Shorts · Subtitles · SponsorBlock",
+		"description": "Creelbox bepul va ochiq manbali. Ulashish ko'proq odamlar uni topishiga yordam beradi.",
 		"footerLabel": "Ulashish",
-		"footerTooltip": "Arroxy ulashish",
-		"shareAction": "Arroxy ulashish",
-		"title": "Arroxy ni ulashing"
+		"footerTooltip": "Creelbox ulashish",
+		"shareAction": "Creelbox ulashish",
+		"title": "Creelbox ni ulashing"
 	},
 	"splash": {
 		"cancel": "Muammo bormi? Qo‘lda sozlang",
@@ -695,7 +695,7 @@
 				"unpackingEngine": "Yuklash mexanizmi ochilmoqda"
 			},
 			"title": {
-				"both": "Arroxy vositalari yangilanmoqda",
+				"both": "Creelbox vositalari yangilanmoqda",
 				"engine": "Yuklash mexanizmi yangilanmoqda",
 				"firstRun": "Birinchi sozlash",
 				"media": "Media vositalari yangilanmoqda"
@@ -724,7 +724,7 @@
 		"mintingToken": "YouTube yuklamasi tayyorlanmoqda…",
 		"movingFiles": "Fayllar ko'chirilmoqda…",
 		"noSubtitles": "{{languages}} tillarida subtitr yo'q",
-		"outputNotWritable": "{{dir}} ga saqlab bo'lmaydi — Arroxy'ga u yerga yozishga ruxsat berilmagan",
+		"outputNotWritable": "{{dir}} ga saqlab bo'lmaydi — Creelbox'ga u yerga yozishga ruxsat berilmagan",
 		"preparingBinaries": "Ikkilik fayllar tayyorlanmoqda…",
 		"qualityLimited": "{{height}}p da saqlandi — YouTube bu yuklama uchun yuqoriroq sifatlarni bermadi. Keyinroq qayta urinib ko'rish yordam berishi mumkin.",
 		"qualityLimitedSubtitlesFailed": "{{height}}p da saqlandi — YouTube bu yuklama uchun yuqoriroq sifatlarni bermadi va ba'zi subtitrlarni yuklab bo'lmadi. Keyinroq qayta urinib ko'rish yordam berishi mumkin.",
@@ -756,13 +756,13 @@
 	"tray": {
 		"menu": {
 			"downloadFromClipboard": "Vaqtinchalik buferdan yuklab olish",
-			"open": "Arroxy ni ochish",
-			"quit": "Arroxy dan chiqish",
+			"open": "Creelbox ni ochish",
+			"quit": "Creelbox dan chiqish",
 			"statusActive_one": "1 ta yuklanmoqda · {{percent}}%",
 			"statusActive_other": "{{count}} ta yuklanmoqda · {{percent}}%",
 			"statusIdle": "Faoliyatsiz"
 		},
-		"tooltip": "Arroxy"
+		"tooltip": "Creelbox"
 	},
 	"update": {
 		"copied": "Buyruq buferga nusxalandi",
@@ -774,11 +774,11 @@
 		"install": "O'rnatish va qayta ishga tushirish",
 		"installFailed": "Yangilanish muvaffaqiyatsiz",
 		"message": {
-			"generic": "Arroxy {{version}} mavjud — sizda {{currentVersion}} bor.",
-			"homebrew": "Arroxy {{version}} mavjud — Homebrew orqali yangilang.",
-			"macosDirect": "Arroxy {{version}} mavjud — yangi DMG ni yuklab oling.",
-			"macosDirectHomebrew": "Arroxy {{version}} mavjud — DMG ni yuklab oling yoki Homebrew'ga o'ting.",
-			"portable": "Arroxy {{version}} mavjud — yangi build ni yuklab oling."
+			"generic": "Creelbox {{version}} mavjud — sizda {{currentVersion}} bor.",
+			"homebrew": "Creelbox {{version}} mavjud — Homebrew orqali yangilang.",
+			"macosDirect": "Creelbox {{version}} mavjud — yangi DMG ni yuklab oling.",
+			"macosDirectHomebrew": "Creelbox {{version}} mavjud — DMG ni yuklab oling yoki Homebrew'ga o'ting.",
+			"portable": "Creelbox {{version}} mavjud — yangi build ni yuklab oling."
 		},
 		"retry": "Qayta urinish",
 		"runAndRestart": "Bajarish va qayta ishga tushirish",
@@ -800,7 +800,7 @@
 	"wizard": {
 		"bulk": {
 			"acceptedCount": "Tayyor",
-			"description": "Video, pleylist, kanal, qidiruv yoki audio URLlarini joylashtiring. Arroxy navbatga qo'shishdan oldin dublikatlarni tozalaydi.",
+			"description": "Video, pleylist, kanal, qidiruv yoki audio URLlarini joylashtiring. Creelbox navbatga qo'shishdan oldin dublikatlarni tozalaydi.",
 			"emptyPreview": "To‘plamni ko‘rish uchun bitta yoki undan ko‘p URL joylang.",
 			"ignoredCount": "E’tiborsiz",
 			"needsAtLeastOne": "Davom etish uchun kamida bitta qo‘llab-quvvatlanadigan URL qo‘shing.",
@@ -905,14 +905,14 @@
 					"heading": "Chrome cookies Windows shifrlash orqali bloklangan"
 				},
 				"explanationBrowser": "Cookies to'g'ridan-to'g'ri brauzerdan o'qiladi. Agar brauzer hozir ochiq bo'lsa, uning cookie ma'lumotlar bazasi qulflangan bo'lishi mumkin (Chromium-family). Brauzer YouTube ga kirgan bo'lishi ham kerak. Brauzerni yoping, boshqa brauzer sinab ko'ring, Fayl rejimiga o'ting yoki cookiesni o'chiring.",
-				"explanationFile": "Cookies faylingiz bo'sh, muddati o'tgan yoki noto'g'ri formatda bo'lishi mumkin (Arroxy Netscape cookies.txt faylini talab qiladi). Cookiesni qayta eksport qiling, boshqa fayl tanlang, Brauzer rejimiga o'ting yoki cookiesni o'chiring.",
+				"explanationFile": "Cookies faylingiz bo'sh, muddati o'tgan yoki noto'g'ri formatda bo'lishi mumkin (Creelbox Netscape cookies.txt faylini talab qiladi). Cookiesni qayta eksport qiling, boshqa fayl tanlang, Brauzer rejimiga o'ting yoki cookiesni o'chiring.",
 				"exploreOffer": {
-					"body": "Kashfiyot orqali kiring, Arroxy qayta urinib ko'radi.",
+					"body": "Kashfiyot orqali kiring, Creelbox qayta urinib ko'radi.",
 					"cta": "Kashfiyot orqali kirish",
 					"heading": "Bu video uchun YouTube hisobi kerak bo'lishi mumkin"
 				},
 				"exploreRefused": {
-					"body": "Arroxy buni Kashfiyot orqali kirgan holda allaqachon sinab ko'rdi, shuning uchun qayta kirish yordam bermaydi. Saytda muammo bo'lishi yoki bu hisob uni ocha olmasligi mumkin. Keyinroq urinib ko'ring.",
+					"body": "Creelbox buni Kashfiyot orqali kirgan holda allaqachon sinab ko'rdi, shuning uchun qayta kirish yordam bermaydi. Saytda muammo bo'lishi yoki bu hisob uni ocha olmasligi mumkin. Keyinroq urinib ko'ring.",
 					"heading": "Sayt Kashfiyotdagi kirishingizga qaramay buni rad etdi"
 				},
 				"exploreReuse": {
@@ -921,22 +921,22 @@
 					"heading": "Bu video uchun YouTube hisobi kerak bo'lishi mumkin"
 				},
 				"exploreSignIn": {
-					"body": "Agar bu video YouTube hisobini talab qilsa, Kashfiyotga kiring va qayta urinib ko'ring. Arroxy bu kirishdan faqat yuklab olish uchun kerak bo'lganda foydalanadi.",
+					"body": "Agar bu video YouTube hisobini talab qilsa, Kashfiyotga kiring va qayta urinib ko'ring. Creelbox bu kirishdan faqat yuklab olish uchun kerak bo'lganda foydalanadi.",
 					"cta": "Kashfiyotga kirish",
 					"heading": "Bu video YouTube hisobini talab qilishi mumkin"
 				},
 				"exploreSignedIn": {
-					"body": "Agar bu video hisob talab qilsa, Arroxy Kashfiyot orqali kirishingizdan avtomatik foydalanadi. U boshqa sababga ko'ra mavjud bo'lmasligi mumkin.",
+					"body": "Agar bu video hisob talab qilsa, Creelbox Kashfiyot orqali kirishingizdan avtomatik foydalanadi. U boshqa sababga ko'ra mavjud bo'lmasligi mumkin.",
 					"heading": "Kashfiyotga kirilgan"
 				},
 				"exploreSite": {
 					"heading": "Bu havola uchun {{host}} saytida hisob kerak bo'lishi mumkin",
 					"offerBody": "Kashfiyot orqali {{host}} saytiga kiring va qayta urinib ko'ring.",
-					"signInBody": "Kashfiyotda {{host}} saytiga kiring va qayta urinib ko'ring. Arroxy bu kirishdan faqat yuklab olish uchun kerak bo'lganda foydalanadi."
+					"signInBody": "Kashfiyotda {{host}} saytiga kiring va qayta urinib ko'ring. Creelbox bu kirishdan faqat yuklab olish uchun kerak bo'lganda foydalanadi."
 				},
 				"heading": "Sabab cookies bo'lishi mumkin",
 				"needsCookies": {
-					"body": "Arroxy bu videoga autentifikatsiyasiz kira olmadi. Kengaytirilgan sozlamalarda cookiesni sozlang — allaqachon kirgan brauzeringizga yo'naltiring yoki cookies.txt faylini import qiling.",
+					"body": "Creelbox bu videoga autentifikatsiyasiz kira olmadi. Kengaytirilgan sozlamalarda cookiesni sozlang — allaqachon kirgan brauzeringizga yo'naltiring yoki cookies.txt faylini import qiling.",
 					"heading": "Bu sayt tizimga kirish talab qiladi"
 				},
 				"openSettingsCta": "Cookies sozlamalarini ochish",
@@ -1016,7 +1016,7 @@
 				"sessionNote": "{{site}} bu cheklovni bir soatgacha saqlab turishi mumkin.",
 				"tryNowCta": "Hozir urinish",
 				"waitOver": "Kutish tugadi, qayta urinib ko‘rishingiz mumkin.",
-				"waitUntil": "Cheklov olib tashlanishi uchun Arroxy {{site}} ga qayta murojaat qilishdan oldin {{time}} gacha kutadi."
+				"waitUntil": "Cheklov olib tashlanishi uchun Creelbox {{site}} ga qayta murojaat qilishdan oldin {{time}} gacha kutadi."
 			},
 			"resolutionUnknown": "O'lcham noma'lum",
 			"savesAs": {
@@ -1168,7 +1168,7 @@
 			"nestedPlaylistHint_one": "Bulardan {{count}} tasi video emas, ijro roʻyxati — uni yuklab olish uchun havolasini alohida joylashtiring.",
 			"nestedPlaylistHint_other": "Bulardan {{count}} tasi video emas, ijro roʻyxati — ularni yuklab olish uchun havolalarini bittalab joylashtiring.",
 			"noSelection": "Davom etish uchun kamida bitta videoni tanlang",
-			"probeLimitAlertDesc": "Arroxy {{count}} tadan ortiq element topdi, shuning uchun joriy skaner chekovi qolganlarini yashirmoqda.",
+			"probeLimitAlertDesc": "Creelbox {{count}} tadan ortiq element topdi, shuning uchun joriy skaner chekovi qolganlarini yashirmoqda.",
 			"probeLimitAlertTitle": "Pleylist skaneri cheklangan",
 			"probeLimitAlertTitleGeneric": "Skanlash cheklangan",
 			"rangeApply": "Diapazonni qoʻllash",
@@ -1534,12 +1534,12 @@
 				"unit": "yuklama"
 			},
 			"concurrentProbes": {
-				"description": "Arroxy yuklab olishdan oldin bir vaqtda nechta havolaning tafsilotlarini oladi. Kamroq bo'lsa, band ulanishlarni bloklaydigan saytlar uchun yumshoqroq. Interaktiv yuklab olishda ochgan havolangiz doim birinchi bo'ladi.",
+				"description": "Creelbox yuklab olishdan oldin bir vaqtda nechta havolaning tafsilotlarini oladi. Kamroq bo'lsa, band ulanishlarni bloklaydigan saytlar uchun yumshoqroq. Interaktiv yuklab olishda ochgan havolangiz doim birinchi bo'ladi.",
 				"label": "Bir vaqtda tekshiriladigan havolalar",
 				"unit": "ta havola"
 			},
 			"cookies": {
-				"banWarning": "YouTube kabi saytlar cookieslari Arroxy kabi yuklab olish vositalari tomonidan ishlatiladigan hisoblarni belgilashi — va ba'zida taqiqlashi — mumkin. Iloji bo'lsa vaqtinchalik hisob ishlating.",
+				"banWarning": "YouTube kabi saytlar cookieslari Creelbox kabi yuklab olish vositalari tomonidan ishlatiladigan hisoblarni belgilashi — va ba'zida taqiqlashi — mumkin. Iloji bo'lsa vaqtinchalik hisob ishlating.",
 				"browserHelp": "Brauzerdan to'g'ridan-to'g'ri cookies o'qiydi. Chromium oilasidagi brauzerlar yopiq bo'lishi kerak.",
 				"browserLabel": "Brauzer",
 				"browserPlaceholder": "Brauzer tanlang…",
@@ -1588,7 +1588,7 @@
 					"video": "Videolar",
 					"videoPlaylist": "Video pleylistlar"
 				},
-				"heading": "Arroxy nima yuklab olishi mumkin",
+				"heading": "Creelbox nima yuklab olishi mumkin",
 				"youtube": {
 					"channel": "Kanallar",
 					"heading": "YouTube",
@@ -1607,11 +1607,11 @@
 				"globalLabel": "Global tez tugma",
 				"recording": "Tugmalarni bosing…",
 				"reset": "Standartga qaytarish",
-				"sectionDescription": "Nusxa olingan havolani, Arroxy ochmasdan, istalgan ilovadan yuklab oling.",
+				"sectionDescription": "Nusxa olingan havolani, Creelbox ochmasdan, istalgan ilovadan yuklab oling.",
 				"sectionTitle": "Global tez tugma",
 				"test": "Sinash",
 				"toggle": "Global tez tugmani yoqish",
-				"toggleDescriptionDetail": "Istalgan ilovada video havolasini nusxalang va tez tugmani bosing: Arroxy uni faol profilingiz bilan navbatga qo'shadi, oynalarni almashtirish shart emas. Pleylistdagi videoga havola videoni yuklab oladi."
+				"toggleDescriptionDetail": "Istalgan ilovada video havolasini nusxalang va tez tugmani bosing: Creelbox uni faol profilingiz bilan navbatga qo'shadi, oynalarni almashtirish shart emas. Pleylistdagi videoga havola videoni yuklab oladi."
 			},
 			"interactiveDownload": "Interaktiv yuklab olish",
 			"interactiveDownloadAsks": "Interaktiv yuklab olish…",
@@ -1626,7 +1626,7 @@
 			},
 			"mascotBusy": "Fonda yuklanmoqda… Men bir vaqtda ko'p ish qila olaman 😎",
 			"mascotCollection": "Tez yuklab olish yuklangan elementlarni {{profileName}} bilan navbatga qo'yadi. Interaktiv yuklab olish avval elementlarni ko'rib chiqish yoki tanlash imkonini beradi.",
-			"mascotIdle": "Havolani tashlang, Arroxy uni tortib olsin ✨",
+			"mascotIdle": "Havolani tashlang, Creelbox uni tortib olsin ✨",
 			"mascotSingle": "Tez yuklab olish {{profileName}} bilan bitta yuklab olishni boshlaydi. Bir martalik o'zgartirishlar uchun Interaktiv yuklab olishdan foydalaning.",
 			"mascotVideoInList": "Bu havola videoni ham, u joylashgan ro'yxatni ham ko'rsatadi: faqat videoni yuklab oling yoki ro'yxatni.",
 			"nativeAudioPreference": {
@@ -1636,7 +1636,7 @@
 				"surround": "Surround / Dolbyni afzal ko‘rish"
 			},
 			"networkPacing": {
-				"description": "Arroxy saytga haddan tashqari agressiv murojaat qilmasligi uchun har bir yuklab olish paytida kichik kutish vaqtlari qo'shadi. Qiymatlar soniyalarda.",
+				"description": "Creelbox saytga haddan tashqari agressiv murojaat qilmasligi uchun har bir yuklab olish paytida kichik kutish vaqtlari qo'shadi. Qiymatlar soniyalarda.",
 				"fields": {
 					"maxSleepInterval": "Media boshlanishidan oldingi pauza: maks",
 					"sleepInterval": "Media boshlanishidan oldingi pauza: min",
@@ -1644,7 +1644,7 @@
 					"sleepSubtitles": "Subtitr fayllaridan oldin kutish"
 				},
 				"heading": "Yumshoq yuklamalar",
-				"presetLabel": "Arroxy qanchalik ehtiyotkor bo‘lsin?",
+				"presetLabel": "Creelbox qanchalik ehtiyotkor bo‘lsin?",
 				"presets": {
 					"balanced": "Muvozanatli",
 					"careful": "Ehtiyotkor",
@@ -1657,15 +1657,15 @@
 					"balanced": "Standart. So'rovlar orasida va media boshlanishidan oldin qisqa tanaffuslar qo'shadi.",
 					"careful": "Katta pleylistlar yoki tez-tez cheklovlarga duch keladigan tarmoqlar uchun uzunroq tanaffuslar qo'shadi.",
 					"custom": "Yuklab olish boshqaruvlarini o'zingiz sozlang.",
-					"off": "Arroxy media va subtitrlar uchun saqlaydigan kichik asosiy tanaffuslarnigina ishlatadi."
+					"off": "Creelbox media va subtitrlar uchun saqlaydigan kichik asosiy tanaffuslarnigina ishlatadi."
 				},
 				"units": {
 					"seconds": "soniya"
 				}
 			},
 			"openedLink": {
-				"added": "Havola Arroxy ilovasida ochildi",
-				"replaced": "Arroxy ilovasida ochilgan havola bilan almashtirildi"
+				"added": "Havola Creelbox ilovasida ochildi",
+				"replaced": "Creelbox ilovasida ochilgan havola bilan almashtirildi"
 			},
 			"pasteLink": "Havolani joylash",
 			"placeholder": "https://www.youtube.com/watch?v=...",
@@ -1677,7 +1677,7 @@
 				"customDialogSave": "Chegarani saqlash",
 				"customDialogTitle": "Maxsus pleylist skaner chegarasi",
 				"customValue": "Maxsus: {{count}} ta element",
-				"description": "Arroxy pleylist, kanal yoki qidiruv natijasi ochilganda yuklaydigan maksimal yozuvlar soni.",
+				"description": "Creelbox pleylist, kanal yoki qidiruv natijasi ochilganda yuklaydigan maksimal yozuvlar soni.",
 				"invalid": "1 dan 5000 gacha bo'lgan butun son kiriting",
 				"label": "Skanerlash uchun pleylist elementlari",
 				"option": "{{count}} ta element"
@@ -1689,7 +1689,7 @@
 				"applyReload": "Qoʻllash va qayta yuklash",
 				"cancel": "Bekor qilish",
 				"change": "Oʻzgartirish",
-				"dialogDescription": "Arroxy ushbu ijro roʻyxati uchun nimani yuklashini tanlang.",
+				"dialogDescription": "Creelbox ushbu ijro roʻyxati uchun nimani yuklashini tanlang.",
 				"dialogTitle": "Ijro roʻyxati doirasi",
 				"emptyTitle": "Bu doirada videolar yoʻq",
 				"first": "Birinchi",
@@ -1775,7 +1775,7 @@
 			"quickSingleOnly": "Boshlash uchun video, pleylist, kanal yoki qidiruv URL manzilini joylang.",
 			"reports": {
 				"toggle": "Anonim signal va sozlash hisobotlarini yuborish",
-				"toggleDescription": "Kuzatuv yo'q. Kuniga bir marta anonim signal ilova versiyasi, o'rnatish kanali, OT, til, mamlakat va Arroxy taxminan qachon o'rnatilganini yuboradi — shunda faol va yangi foydalanuvchilarni sanay olamiz. Arroxy yuklash mexanizmi yoki media vositalarini o'rnatganda yoki yangilaganda, u ishlagani va taxminan qancha vaqt olgani haqida ham xabar beradi. ID, URL, video sarlavhalari yoki fayl nomlari yuborilmaydi."
+				"toggleDescription": "Kuzatuv yo'q. Kuniga bir marta anonim signal ilova versiyasi, o'rnatish kanali, OT, til, mamlakat va Creelbox taxminan qachon o'rnatilganini yuboradi — shunda faol va yangi foydalanuvchilarni sanay olamiz. Creelbox yuklash mexanizmi yoki media vositalarini o'rnatganda yoki yangilaganda, u ishlagani va taxminan qancha vaqt olgani haqida ham xabar beradi. ID, URL, video sarlavhalari yoki fayl nomlari yuborilmaydi."
 			},
 			"settings": {
 				"behaviorDescription": "Profillar orqali boshqariladigan yuklamalarga ham taʼsir qiluvchi global xatti-harakat.",
@@ -1793,9 +1793,9 @@
 				},
 				"modeDescription": "Ikkala uslub ham yorug' va qorong'i variantda mavjud.",
 				"modeLabel": "Uslub",
-				"panelDescription": "Arroxy ko'rinishini sozlang. Yorug' va qorong'i rejim o'rtasida pastki qatorda almashtiring.",
+				"panelDescription": "Creelbox ko'rinishini sozlang. Yorug' va qorong'i rejim o'rtasida pastki qatorda almashtiring.",
 				"panelTitle": "Ko'rinish",
-				"unavailableNotice": "{{style}} uchun grafik tezlatish kerak, hozir u mavjud emas, shuning uchun Arroxy {{fallback}} uslubini ko'rsatmoqda."
+				"unavailableNotice": "{{style}} uchun grafik tezlatish kerak, hozir u mavjud emas, shuning uchun Creelbox {{fallback}} uslubini ko'rsatmoqda."
 			},
 			"tabs": {
 				"profiles": "Profillar",

@@ -12,7 +12,7 @@ describe('validateUaToken', () => {
 		'OPR/120',
 		'Brave/1',
 		'Electron/43.7.7',
-		'Arroxy/0.4.25',
+		'Creelbox/0.4.25',
 		'Gecko/20100101',
 		'AppleWebKit/537.36',
 		'CriOS/120',

@@ -75,7 +75,7 @@ interface Fixture {
 }
 
 async function fixture(): Promise<Fixture> {
-	const root = await fs.mkdtemp(path.join(os.tmpdir(), 'arroxy-release-script-'))
+	const root = await fs.mkdtemp(path.join(os.tmpdir(), 'creelbox-release-script-'))
 	tempDirs.push(root)
 	const origin = path.join(root, 'origin.git')
 	const clone = path.join(root, 'clone')

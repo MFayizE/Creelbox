@@ -29,8 +29,8 @@ export function applyChromiumSwitches(rawSwitches: readonly string[], commandLin
 	return applied
 }
 
-export function applyChromiumSwitchesFromEnv(env: {ARROXY_CHROMIUM_SWITCHES?: string | undefined}, commandLine: ChromiumCommandLine): string[] {
-	const rawSwitches = env.ARROXY_CHROMIUM_SWITCHES?.trim()
+export function applyChromiumSwitchesFromEnv(env: {CREELBOX_CHROMIUM_SWITCHES?: string | undefined}, commandLine: ChromiumCommandLine): string[] {
+	const rawSwitches = env.CREELBOX_CHROMIUM_SWITCHES?.trim()
 	if (!rawSwitches) return []
 	return applyChromiumSwitches(rawSwitches.split(/\s+/), commandLine)
 }

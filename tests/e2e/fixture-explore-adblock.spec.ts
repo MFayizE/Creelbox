@@ -9,12 +9,12 @@ import {withFixtureProductApp} from './fixtureProductE2E.js'
 //
 // Fixtures: the Explore view opens a local home page that loads two scripts
 // from a second local origin — an "ad" the seeded filter list names, and plain
-// content. ARROXY_E2E_EXPLORE_ADBLOCK_FILTERS builds the engine from that one
+// content. CREELBOX_E2E_EXPLORE_ADBLOCK_FILTERS builds the engine from that one
 // line, so no list is ever fetched. The second origin's request log is the
 // oracle: the ad is requested only while the shield is off, and the content
 // script is requested on every load (its count marks each reload).
 
-const AD_PATH = '/arroxy-fixture-ad.js'
+const AD_PATH = '/creelbox-fixture-ad.js'
 const CONTENT_PATH = '/content.js'
 // A network filter for the ad script, and a cosmetic one for the banner (it
 // needs the library's preload and its IPC, in the sandboxed Explore page).
@@ -92,8 +92,8 @@ test('Explore ad blocker is off by default, turns on from the shield, and the on
 					settings.common.exploreNoticeSeen = true
 					expect(settings.common.exploreAdBlock).toBeUndefined()
 				},
-				userDataPrefix: 'arroxy-fixture-explore-adblock-user-',
-				outputPrefix: 'arroxy-fixture-explore-adblock-out-'
+				userDataPrefix: 'creelbox-fixture-explore-adblock-user-',
+				outputPrefix: 'creelbox-fixture-explore-adblock-out-'
 			},
 			async ({app, page, relaunch}) => {
 				await page.locator('.explore-tab-trigger').click()

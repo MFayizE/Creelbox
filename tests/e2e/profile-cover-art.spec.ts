@@ -57,8 +57,8 @@ for (const {label, videoIndex, extension, audio, profile} of CASES) {
 
 		await withFixtureProductApp(
 			{
-				userDataPrefix: `arroxy-fixture-${profile.id}-user-`,
-				outputPrefix: `arroxy-fixture-${profile.id}-out-`,
+				userDataPrefix: `creelbox-fixture-${profile.id}-user-`,
+				outputPrefix: `creelbox-fixture-${profile.id}-out-`,
 				settings: settings => {
 					settings.profiles.custom = [profile]
 					settings.profiles.active = {kind: 'custom', id: profile.id}

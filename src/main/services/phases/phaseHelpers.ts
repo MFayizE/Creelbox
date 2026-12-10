@@ -12,7 +12,7 @@ import type {ActiveJob, PhaseContext, PhaseOutcome} from './types.js'
 
 // The info-json a media run writes into the job's temp dir: replayed on resume,
 // and read by the subtitle phase for the video's tracks.
-export const INFO_JSON_NAME = '_arroxy.info.json'
+export const INFO_JSON_NAME = '_creelbox.info.json'
 
 const logger = log.scope('downloads')
 
@@ -22,7 +22,7 @@ const logger = log.scope('downloads')
 // relative to the folder yt-dlp runs in (ADR 0015). Without a temp folder, or
 // when the copy fails, there is no probe info-json: the cache path never
 // reaches yt-dlp.
-const PROBE_INFO_JSON_NAME = '_arroxy.probe.info.json'
+const PROBE_INFO_JSON_NAME = '_creelbox.probe.info.json'
 
 export async function probeInfoJsonInTemp(probeInfoJsonPath: string | undefined, tempDir: string | undefined, jobId: string): Promise<string | undefined> {
 	if (!probeInfoJsonPath) return undefined
@@ -143,7 +143,7 @@ export function trackFfmpegProcess(ctx: PhaseContext, active: ActiveJob): (proc:
 }
 
 /**
- * Compile a job's Arroxy filename template into the yt-dlp output template that
+ * Compile a job's Creelbox filename template into the yt-dlp output template that
  * reaches `-o`. Owned by main, not the renderer: `-o` accepts absolute paths and
  * `../`, so compiling here means the only strings that can ever reach it are
  * built from the allowlisted token grammar.

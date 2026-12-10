@@ -4,7 +4,7 @@ name: YouTube URL Contract
 # contract snapshot from it (the URLs in its YouTube extractors' test cases, the
 # extractor each goes to, every shape a video is shared in with a list, and the
 # list ids it accepts) and open a PR. tests/unit/youtube-url-contract.test.ts
-# holds Arroxy's reading of YouTube links to the snapshot, so a release that
+# holds Creelbox's reading of YouTube links to the snapshot, so a release that
 # reads a link differently (a new shape, a new list id, a shape moving to the
 # playlist extractor) fails on that PR instead of shipping a button that
 # downloads the wrong thing.
@@ -93,8 +93,8 @@ jobs:
             echo "Automated weekly regeneration of the YouTube URL contract from yt-dlp ${{ steps.release.outputs.latest }} (was ${{ steps.release.outputs.recorded }})."
             echo
             echo 'Triage:'
-            echo '1. Run `bun run test tests/unit/youtube-url-contract.test.ts`. Each failure is a YouTube link yt-dlp now reads differently from Arroxy: a new URL in its test cases, a shape claimed by another extractor, or a new list id.'
-            echo '2. Fix Arroxy to read it as yt-dlp does (`src/shared/cleanUrl.ts`, `src/shared/urlIntent.ts`, `src/shared/sites/youtubeListKind.ts`), or, for a link Arroxy should leave to yt-dlp, add it to `FALLBACKS` in the test with its reason.'
+            echo '1. Run `bun run test tests/unit/youtube-url-contract.test.ts`. Each failure is a YouTube link yt-dlp now reads differently from Creelbox: a new URL in its test cases, a shape claimed by another extractor, or a new list id.'
+            echo '2. Fix Creelbox to read it as yt-dlp does (`src/shared/cleanUrl.ts`, `src/shared/urlIntent.ts`, `src/shared/sites/youtubeListKind.ts`), or, for a link Creelbox should leave to yt-dlp, add it to `FALLBACKS` in the test with its reason.'
             echo '3. A snapshot that only changes rows the test accepts needs no code change: the run passes, merge it.'
             echo
             echo 'CI does not run on PRs opened by `GITHUB_TOKEN`; it runs when you push the triage commit. A PR that needs none can be closed and reopened to trigger checks.'

@@ -1,7 +1,7 @@
 <div align="center">
-  <img src="../../build/banners/ro-9325a8ab6a.jpg" alt="Lipiți un link sau pur și simplu navigați. Ecranul URL și browserul încorporat din Arroxy, cu o descărcare în curs." width="1200" />
+  <img src="../../build/banners/ro-9325a8ab6a.jpg" alt="Lipiți un link sau pur și simplu navigați. Ecranul URL și browserul încorporat din Creelbox, cu o descărcare în curs." width="1200" />
 
-# Arroxy
+# Creelbox
 
 Program gratuit și cu sursă deschisă pentru descărcări de pe YouTube și peste 2000 de site-uri, cu browser încorporat. Pentru Windows, macOS și Linux.
 
@@ -21,18 +21,18 @@ Program gratuit și cu sursă deschisă pentru descărcări de pe YouTube și pe
   <img src="https://img.shields.io/badge/%2B2000%20de%20site--uri-30363d?style=flat" alt="+2000 de site-uri" height="22" />
 </p>
 
-[**↓ Instalați Arroxy**](#install) &nbsp;·&nbsp; [**Site web**](https://arroxy.com/)
+[**↓ Instalați Creelbox**](#install) &nbsp;·&nbsp; [**Site web**](https://creelbox.com/)
 
 [Prima pornire în Windows](#windows-first-launch) · [Prima pornire în macOS](#macos-first-launch) · [Prima pornire în Linux](#linux-first-launch)
 
-[![Versiune](https://img.shields.io/github/v/release/antonio-orionus/Arroxy?label=Release&color=blueviolet)](https://github.com/antonio-orionus/Arroxy/releases/latest) [![Build](https://img.shields.io/github/actions/workflow/status/antonio-orionus/Arroxy/release.yml?label=Build)](https://github.com/antonio-orionus/Arroxy/actions/workflows/release.yml) ![Licență](https://img.shields.io/badge/license-GPLv3-blue) ![Limbi](https://img.shields.io/badge/i18n-50_languages-blue)
+[![Versiune](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=blueviolet)](https://github.com/MFayizE/Creelbox/releases/latest) [![Build](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Licență](https://img.shields.io/badge/license-GPLv3-blue) ![Limbi](https://img.shields.io/badge/i18n-50_languages-blue)
 
 **Citiți în:** [Afaan Oromoo](README.om.md) · [Bahasa Indonesia](README.id.md) · [Català](README.ca.md) · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Deutsch](README.de.md) · [Eesti](README.et.md) · [English](../../README.md) · [Español](README.es.md) · [Euskara](README.eu.md) · [Français](README.fr.md) · [Galego](README.gl.md) · [Hrvatski](README.hr.md) · [Italiano](README.it.md) · [Kiswahili](README.sw.md) · [Latviešu](README.lv.md) · [Lietuvių](README.lt.md) · [Magyar](README.hu.md) · [Nederlands](README.nl.md) · [Norsk bokmål](README.nb.md) · [O'zbekcha](README.uz.md) · [Polski](README.pl.md) · [Português](README.pt.md) · **Română** · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md) · [Suomi](README.fi.md) · [Svenska](README.sv.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [አማርኛ](README.am.md) · [עברית](README.he.md) · [العربية](README.ar.md) · [اردو](README.ur.md) · [پښتو](README.ps.md) · [فارسی](README.fa.md) · [বাংলা](README.bn.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [မြန်မာဘာသာ](README.my.md) · [ខ្មែរ](README.km.md) · [Ελληνικά](README.el.md) · [Български](README.bg.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [繁體中文](README.zh-Hant.md)
 
 <table>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ro/Main-screenshot.webp" alt="Arroxy — Quick Download home" /></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ro/Explore-browsing-screenshot.webp" alt="Arroxy — Explore tab browsing YouTube, with the Download button for the active profile" /></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ro/Main-screenshot.webp" alt="Creelbox — Quick Download home" /></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ro/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing YouTube, with the Download button for the active profile" /></td>
   </tr>
 </table>
 
@@ -40,7 +40,7 @@ Fără reclame, limite de utilizare sau oferte insistente de upgrade.
 
 [![Alăturați-vă comunității Discord](https://img.shields.io/badge/Al%C4%83tura%C8%9Bi-v%C4%83%20comunit%C4%83%C8%9Bii%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/ueGvXwQH8y)
 
-Dacă Arroxy vă economisește timp, un ⭐ îi ajută pe alții să-l găsească.
+Dacă Creelbox vă economisește timp, un ⭐ îi ajută pe alții să-l găsească.
 
 </div>
 
@@ -65,11 +65,11 @@ _Ultima actualizare: 2026-10-24._
   - [De ce puteți vedea un avertisment](#why-warning)
   - [Prima pornire în Linux](#linux-first-launch)
   - [Verificați descărcarea (SHA256)](#verify)
-- [⚖️ De ce Arroxy](#why)
+- [⚖️ De ce Creelbox](#why)
 - [🔒 Confidențialitate](#privacy)
 - [❓ Întrebări frecvente](#faq)
 - [🗺️ Foaie de parcurs](#roadmap)
-- [💖 Susțineți Arroxy](#support)
+- [💖 Susțineți Creelbox](#support)
 - [🛠️ Construit cu](#tech)
 - [📜 Termeni de utilizare](#terms)
 
@@ -79,52 +79,52 @@ _Ultima actualizare: 2026-10-24._
 
 <table align="center" width="100%">
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/ro/Explore-browsing-screenshot.webp" alt="Arroxy — Explore tab browsing a video page, with the Download button for the active profile" width="760" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Explorare</b><br/>Navigați pe YouTube sau pe orice alt site direct în Arroxy și descărcați pagina pe care o vizitați cu profilul activ</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/ro/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing a video page, with the Download button for the active profile" width="760" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Explorare</b><br/>Navigați pe YouTube sau pe orice alt site direct în Creelbox și descărcați pagina pe care o vizitați cu profilul activ</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ro/Explore-screenshot.webp" alt="Arroxy — Explore first-run screen recommending a secondary account" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Primul ecran din Explorare</b><br/>O privire rapidă asupra Explorării și motivul pentru care un cont secundar este o conectare mai sigură</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ro/Downloads-attention-screenshot.webp" alt="Arroxy — Downloads with a link preparing, a failed link offering Sign in in Explore, and a playlist waiting for a choice" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Descărcări vă spune ce are nevoie de dvs.</b><br/>Linkurile se pregătesc în fundal; unul eșuat oferă remedierea, o listă de redare lungă așteaptă alegerea dvs.</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ro/Explore-screenshot.webp" alt="Creelbox — Explore first-run screen recommending a secondary account" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Primul ecran din Explorare</b><br/>O privire rapidă asupra Explorării și motivul pentru care un cont secundar este o conectare mai sigură</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ro/Downloads-attention-screenshot.webp" alt="Creelbox — Downloads with a link preparing, a failed link offering Sign in in Explore, and a playlist waiting for a choice" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Descărcări vă spune ce are nevoie de dvs.</b><br/>Linkurile se pregătesc în fundal; unul eșuat oferă remedierea, o listă de redare lungă așteaptă alegerea dvs.</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/ro/Part-of-video-screenshot.webp" alt="Arroxy — Part of a video: a range bar with start and end times, chapter chips and an exact-cut option" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Descărcați doar o parte dintr-un videoclip</b><br/>Alegeți un început și un sfârșit, sau un capitol — Arroxy salvează doar acel interval</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/ro/Part-of-video-screenshot.webp" alt="Creelbox — Part of a video: a range bar with start and end times, chapter chips and an exact-cut option" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Descărcați doar o parte dintr-un videoclip</b><br/>Alegeți un început și un sfârșit, sau un capitol — Creelbox salvează doar acel interval</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/ro/8K-HDR-video-screenshot.webp" alt="Arroxy — Format screen for an 8K HDR 60 fps video: AV1 and VP9 in HDR10 and SDR, H.264 up to 1080p, Dolby, AAC and Opus audio" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>8K HDR la 60 fps</b><br/>Fiecare rezoluție, codec și flux HDR pe care le oferă un videoclip, unul lângă altul</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/ro/8K-HDR-video-screenshot.webp" alt="Creelbox — Format screen for an 8K HDR 60 fps video: AV1 and VP9 in HDR10 and SDR, H.264 up to 1080p, Dolby, AAC and Opus audio" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>8K HDR la 60 fps</b><br/>Fiecare rezoluție, codec și flux HDR pe care le oferă un videoclip, unul lângă altul</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/ro/Profile-editor-screenshot.webp" alt="Arroxy — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Editorul de profil</b><br/>Reglați un profil: tipul de fișier, rezoluția, subtitrările, destinația, șablonul de nume de fișier și altele</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/ro/Profile-editor-screenshot.webp" alt="Creelbox — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Editorul de profil</b><br/>Reglați un profil: tipul de fișier, rezoluția, subtitrările, destinația, șablonul de nume de fișier și altele</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/ro/Themes-and-styles-screenshot.webp" alt="Arroxy — the main screen in dark and light, with the Aurora glass style on top and the Minimal solid style below" width="760" /><br/><sub><b>Întunecat sau luminos, sticlă sau plin</b><br/>Patru aspecte la alegere: panouri de sticlă peste un cer în mișcare sau suprafețe pline, discrete, fiecare în variantă întunecată și luminoasă</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/ro/Themes-and-styles-screenshot.webp" alt="Creelbox — the main screen in dark and light, with the Aurora glass style on top and the Minimal solid style below" width="760" /><br/><sub><b>Întunecat sau luminos, sticlă sau plin</b><br/>Patru aspecte la alegere: panouri de sticlă peste un cer în mișcare sau suprafețe pline, discrete, fiecare în variantă întunecată și luminoasă</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="Comanda rapidă globală de descărcare Arroxy — Ctrl+Shift+D în Windows și Linux, Cmd+Shift+D în macOS, trimițând linkul copiat direct în coada de descărcare" width="760" /></picture><br/><sub><b>Comandă rapidă globală de descărcare</b><br/>Copiați un link oriunde, apăsați o dată — ajunge în coadă și începe să se descarce</sub></td>
+    <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="Comanda rapidă globală de descărcare Creelbox — Ctrl+Shift+D în Windows și Linux, Cmd+Shift+D în macOS, trimițând linkul copiat direct în coada de descărcare" width="760" /></picture><br/><sub><b>Comandă rapidă globală de descărcare</b><br/>Copiați un link oriunde, apăsați o dată — ajunge în coadă și începe să se descarce</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/ro/Per-item-playlist-profiles-screenshot.webp" alt="Arroxy — Per-item playlist profiles" width="760" /><br/><sub><b>Profiluri pe element în listele de redare</b><br/>Dați fiecărui videoclip propriul profil — arhivați unele în 4K, salvați restul doar ca audio</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/ro/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>Profiluri pe element în listele de redare</b><br/>Dați fiecărui videoclip propriul profil — arhivați unele în 4K, salvați restul doar ca audio</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ro/Main-screenshot.webp" alt="Arroxy — Quick Download home" /><br/><sub><b>Pagina Descărcare rapidă</b><br/>Lipiți un URL și descărcați-l instant cu profilul activ</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ro/Download-profiles-screenshot.webp" alt="Arroxy — Download profiles" /><br/><sub><b>Profiluri de descărcare reutilizabile</b><br/>Salvați presetări de format, calitate și ieșire — reutilizați-le la fiecare descărcare</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ro/Main-screenshot.webp" alt="Creelbox — Quick Download home" /><br/><sub><b>Pagina Descărcare rapidă</b><br/>Lipiți un URL și descărcați-l instant cu profilul activ</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ro/Download-profiles-screenshot.webp" alt="Creelbox — Download profiles" /><br/><sub><b>Profiluri de descărcare reutilizabile</b><br/>Salvați presetări de format, calitate și ieșire — reutilizați-le la fiecare descărcare</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ro/Multi-lang-audio-support-screenshot.webp" alt="Arroxy — Multi-language audio" /><br/><sub><b>Piese audio în mai multe limbi</b><br/>Alegeți exact limba audio în care vine un videoclip</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ro/Dolby-audio-support-screenshot.webp" alt="Arroxy — Surround / Dolby audio" /><br/><sub><b>Audio surround / Dolby</b><br/>Piste 5.1 și Dolby detectate și păstrate</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ro/Multi-lang-audio-support-screenshot.webp" alt="Creelbox — Multi-language audio" /><br/><sub><b>Piese audio în mai multe limbi</b><br/>Alegeți exact limba audio în care vine un videoclip</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ro/Dolby-audio-support-screenshot.webp" alt="Creelbox — Surround / Dolby audio" /><br/><sub><b>Audio surround / Dolby</b><br/>Piste 5.1 și Dolby detectate și păstrate</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ro/Bulk-urls-mode-screenshot.webp" alt="Arroxy — Bulk URL mode" /><br/><sub><b>Modul URL-uri în bloc</b><br/>Lipiți o listă, duplicatele se elimină automat, puneți-le pe toate în coadă deodată</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ro/Downloading-in-parallel-screenshot.webp" alt="Arroxy — Parallel download queue" /><br/><sub><b>Coadă de descărcare paralelă</b><br/>Mai multe descărcări deodată, cu progres în timp real</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ro/Bulk-urls-mode-screenshot.webp" alt="Creelbox — Bulk URL mode" /><br/><sub><b>Modul URL-uri în bloc</b><br/>Lipiți o listă, duplicatele se elimină automat, puneți-le pe toate în coadă deodată</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ro/Downloading-in-parallel-screenshot.webp" alt="Creelbox — Parallel download queue" /><br/><sub><b>Coadă de descărcare paralelă</b><br/>Mai multe descărcări deodată, cu progres în timp real</sub></td>
   </tr>
 </table>
 
 <details open>
-<summary><strong>🧭 Explorare: navigați pe web direct în Arroxy</strong></summary>
+<summary><strong>🧭 Explorare: navigați pe web direct în Creelbox</strong></summary>
 
-- **Fila Explorare** — navigați pe YouTube sau pe orice alt site direct în Arroxy și descărcați ce găsiți, fără copiat linkuri. **Descarcă · *profilul dvs.*** pune în coadă videoclipul, lista de redare sau canalul pe care le vizualizați; săgeata de lângă el schimbă profilurile, iar bagheta deschide descărcarea pas cu pas, pentru alegerea formatelor, a subtitrărilor și altele
+- **Fila Explorare** — navigați pe YouTube sau pe orice alt site direct în Creelbox și descărcați ce găsiți, fără copiat linkuri. **Descarcă · *profilul dvs.*** pune în coadă videoclipul, lista de redare sau canalul pe care le vizualizați; săgeata de lângă el schimbă profilurile, iar bagheta deschide descărcarea pas cu pas, pentru alegerea formatelor, a subtitrărilor și altele
 - **Clic dreapta pentru descărcare** — faceți clic dreapta pe orice link de videoclip, listă de redare sau canal din Explorare pentru a-l descărca cu profilul dvs., pentru a alege alt profil din **Descarcă cu**, pentru a deschide descărcarea pas cu pas sau pentru a copia linkul. Nu trebuie să deschideți mai întâi fiecare videoclip
-- **Aspect compact** — un clic în bara de instrumente din Explorare mută filele Arroxy în ea și dă paginii mai mult spațiu
+- **Aspect compact** — un clic în bara de instrumente din Explorare mută filele Creelbox în ea și dă paginii mai mult spațiu
 - **Bara de adrese** — tastați pentru a căuta pe YouTube sau introduceți orice adresă web pentru a deschide acel site
-- **Descărcări care necesită un cont** — conectați-vă o singură dată în Explorare, iar Arroxy poate descărca videoclipuri pe care contul dvs. le poate viziona: videoclipurile private, videoclipurile cu restricție de vârstă dacă vârsta contului este verificată, plus listele Vizionează mai târziu și Apreciate. Conectați-vă acolo și la alte site-uri, iar descărcările lor folosesc acea conectare când au nevoie. Arroxy descarcă totuși mai întâi fără conectare și folosește conectarea din Explorare doar când o descărcare eșuează într-un mod pe care un cont îl poate remedia
+- **Descărcări care necesită un cont** — conectați-vă o singură dată în Explorare, iar Creelbox poate descărca videoclipuri pe care contul dvs. le poate viziona: videoclipurile private, videoclipurile cu restricție de vârstă dacă vârsta contului este verificată, plus listele Vizionează mai târziu și Apreciate. Conectați-vă acolo și la alte site-uri, iar descărcările lor folosesc acea conectare când au nevoie. Creelbox descarcă totuși mai întâi fără conectare și folosește conectarea din Explorare doar când o descărcare eșuează într-un mod pe care un cont îl poate remedia
 - **Folosiți un cont secundar** — primul ecran din Explorare explică de ce: descărcarea cu un cont implică un anumit risc ca acel cont să fie restricționat. Deconectați-vă din Explorare din Setări oricând doriți să uitați conectările
 - **Blocant de reclame** — dezactivat implicit. Un clic pe scut în bara de instrumente din Explorare blochează reclamele și trackerele de pe paginile sale, fără să afecteze descărcările. YouTube poate opune rezistență blocantelor de reclame pentru conturile conectate
 
@@ -154,23 +154,23 @@ _Ultima actualizare: 2026-10-24._
 <details>
 <summary><strong>⚡ Flux de lucru</strong></summary>
 
-- **Comandă rapidă globală de descărcare** — copiați un link în orice aplicație și apăsați `Ctrl+Shift+D` (`Cmd+Shift+D` în macOS); Arroxy îl pune în coadă cu profilul dvs. activ fără a deschide fereastra, iar o notificare confirmă. Activată implicit, poate fi reasociată
+- **Comandă rapidă globală de descărcare** — copiați un link în orice aplicație și apăsați `Ctrl+Shift+D` (`Cmd+Shift+D` în macOS); Creelbox îl pune în coadă cu profilul dvs. activ fără a deschide fereastra, iar o notificare confirmă. Activată implicit, poate fi reasociată
 - **Moduri flexibile de pornire** — alegeți o descărcare unică ghidată, selectorul de liste de redare/canale, lipirea în bloc de URL-uri, Descărcarea rapidă cu valori implicite salvate sau navigați și descărcați din Explorare
 - **Coadă centrală de descărcare** — fiecare lucrare unică, de listă de redare, în bloc sau rapidă ajunge într-un singur loc pentru progres, pauză, reluare, anulare, reîncercare și control al priorității
-- **Urmărirea clipboardului** — copiați un link de videoclip și acesta completează câmpul URL când reveniți la Arroxy, cu **Anulează** dacă nu l-ați dorit. Cât timp Arroxy este ocupat, linkul așteaptă până reveniți la fila URL (dezactivați în Setări)
+- **Urmărirea clipboardului** — copiați un link de videoclip și acesta completează câmpul URL când reveniți la Creelbox, cu **Anulează** dacă nu l-ați dorit. Cât timp Creelbox este ocupat, linkul așteaptă până reveniți la fila URL (dezactivați în Setări)
 - **Curățare automată a URL-urilor** — elimină parametrii de urmărire (`si`, `pp`, `utm_*`, `fbclid`, `gclid`) și despachetează linkurile `youtube.com/redirect`
 - **Mod bară de sistem** — închiderea ferestrei menține descărcările în fundal
 - **50 limbi** — detectează automat limba sistemului, se poate schimba oricând
 - **Sincronizarea listelor de redare** — scanați din nou o listă de redare față de un folder local pentru a omite videoclipurile deja descărcate; generează un fișier de listă `.m3u` actualizat pe măsură ce fiecare videoclip se descarcă
 - **Controale de viteză și ritm** — limitați lățimea de bandă, stabiliți câte părți ale unui videoclip se descarcă simultan și adăugați întârzieri între cereri cu presetări (*Dezactivat · Echilibrat · Precaut · Personalizat*)
 - **Șabloane de nume de fișier** — denumiți descărcările cum doriți cu `{title}`, `{uploader}`, `{id}`, `{date}`, `{year}`, `{resolution}`, `{site}`, `{categories}`, `{artist}`, `{album}`, `{track}` și `{playlist_index}`, global sau pentru fiecare profil de descărcare
-- **Descărcări simultane și reîncercare automată** — alegeți câte descărcări din coadă rulează în același timp și lăsați Arroxy să reîncerce o descărcare care a întâmpinat o problemă de rețea sau de server, așteptând mai mult înainte de fiecare încercare
+- **Descărcări simultane și reîncercare automată** — alegeți câte descărcări din coadă rulează în același timp și lăsați Creelbox să reîncerce o descărcare care a întâmpinat o problemă de rețea sau de server, așteptând mai mult înainte de fiecare încercare
 - **Profiluri pe element în listele de redare** — atribuiți fiecărui videoclip dintr-o listă propriul profil de descărcare, în loc de o singură setare pentru întreaga listă, astfel încât într-o singură trecere să arhivați unele la calitate maximă și să le salvați pe restul doar ca audio
 - **Descărcarea rapidă lucrează în fundal** — linkul apare imediat în Descărcări și se pregătește acolo, o notă cu **Vizualizare** confirmă, iar câmpul URL se golește pentru următorul link. Porniți câte doriți cât timp cele anterioare se pregătesc
-- **Descărcări vă spune ce are nevoie de dvs.** — dacă Arroxy nu poate citi un link, rândul său spune de ce și oferă remedierea: Reîncercați, activați cookie-urile sau conectați-vă în Explorare. Cu cookie-urile dezactivate, **Conectați-vă cu Explorare** îl reîncearcă pentru dvs. după ce v-ați conectat. O listă de redare mai lungă decât limita de încărcare așteaptă pe rândul ei să alegeți toate videoclipurile, primele sau o examinare. Fila Descărcări numără rândurile care vă așteaptă
-- **Descărcați doar o parte dintr-un videoclip** — alegeți un început și un sfârșit, sau un capitol, pe ecranul Format, iar Arroxy salvează doar acel interval, denumit cu intervalul după ID-ul videoclipului. Tăieturile ajung la cel mai apropiat cadru-cheie; activați tăierea exactă pentru a recodifica în schimb
+- **Descărcări vă spune ce are nevoie de dvs.** — dacă Creelbox nu poate citi un link, rândul său spune de ce și oferă remedierea: Reîncercați, activați cookie-urile sau conectați-vă în Explorare. Cu cookie-urile dezactivate, **Conectați-vă cu Explorare** îl reîncearcă pentru dvs. după ce v-ați conectat. O listă de redare mai lungă decât limita de încărcare așteaptă pe rândul ei să alegeți toate videoclipurile, primele sau o examinare. Fila Descărcări numără rândurile care vă așteaptă
+- **Descărcați doar o parte dintr-un videoclip** — alegeți un început și un sfârșit, sau un capitol, pe ecranul Format, iar Creelbox salvează doar acel interval, denumit cu intervalul după ID-ul videoclipului. Tăieturile ajung la cel mai apropiat cadru-cheie; activați tăierea exactă pentru a recodifica în schimb
 - **Eliminarea descărcărilor finalizate** — opțional: o descărcare finalizată părăsește lista după 5 secunde. Fișierele rămân pe disc, iar descărcările eșuate rămân în listă
-- **Dimensiune și Lipsă în Descărcări** — o coloană **Dimensiune** sortabilă arată cât spațiu ocupă fiecare descărcare, iar **Lipsă** semnalează fișierele mutate sau șterse în afara Arroxy
+- **Dimensiune și Lipsă în Descărcări** — o coloană **Dimensiune** sortabilă arată cât spațiu ocupă fiecare descărcare, iar **Lipsă** semnalează fișierele mutate sau șterse în afara Creelbox
 - **Aurora sau Minimal, întunecat sau luminos** — panouri de sticlă peste un cer în mișcare sau suprafețe pline, discrete; comutați din subsol. Computerele fără accelerare grafică primesc automat Minimal
 - **Bara de meniu Mac** — în macOS, deschideți Setările (`Cmd+,`), setați limita de viteză la descărcare, schimbați stilul și tema și deschideți jurnalele sau salvați un fișier de diagnosticare din bara de meniu
 - **Schimbați un profil din orice descărcare** — ajustați o descărcare, apoi actualizați profilul de la care a pornit (cu o previzualizare a modificărilor) sau salvați setările ca profil nou. Schimbarea profilului întreabă dacă păstrați modificările
@@ -194,7 +194,7 @@ _Ultima actualizare: 2026-10-24._
 - **YouTube, în întregime** — Videoclipuri, Shorts, Canale, Liste de redare, YouTube Music și Podcasturi tratate ca surse de prim rang
 - **Peste 2000 de alte site-uri** prin yt-dlp — Twitch, TikTok, Dailymotion, VK, SoundCloud, Bandcamp, archive.org, Streamable și multe altele
 - **Doar audio și subtitrări** funcționează pe fiecare site acceptat, nu doar pe YouTube
-- Dacă un site se schimbă, yt-dlp livrează remedieri săptămânal, iar Arroxy actualizează automat fișierul binar la pornire
+- Dacă un site se schimbă, yt-dlp livrează remedieri săptămânal, iar Creelbox actualizează automat fișierul binar la pornire
 
 </details>
 
@@ -207,13 +207,13 @@ _Ultima actualizare: 2026-10-24._
 **Windows**
 
 ```bash
-winget install AntonioOrionus.Arroxy
+winget install AntonioOrionus.Creelbox
 ```
 
 **macOS**
 
 ```bash
-brew install --cask antonio-orionus/arroxy/arroxy
+brew install --cask MFayizE/creelbox/creelbox
 ```
 
 **Linux**
@@ -221,30 +221,30 @@ brew install --cask antonio-orionus/arroxy/arroxy
 AppImage:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/antonio-orionus/Arroxy/main/scripts/install.sh | sh -s -- --appimage
+curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
 ```
 
 Flatpak:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/antonio-orionus/Arroxy/main/scripts/install.sh | sh -s -- --flatpak
+curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
 Versiunile sunt doar x86_64. Nu aveți `curl`? Înlocuiți `curl -fsSL` cu `wget -qO-`.
 
 | Platformă | Descărcare directă |
 | --- | --- |
-| Windows | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-win-x64-Portable.exe) |
-| macOS | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-mac-x64.dmg) |
-| Linux | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-linux-x64.tar.gz) |
-| Verify | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/SHA256SUMS) |
+| Windows | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) |
+| macOS | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) |
+| Linux | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) |
+| Verify | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) |
 
-[**Toate fișierele versiunii →**](https://github.com/antonio-orionus/Arroxy/releases/latest)
+[**Toate fișierele versiunii →**](https://github.com/MFayizE/Creelbox/releases/latest)
 
 <details>
 <summary><strong><a id="windows-first-launch"></a>🪟 Prima pornire în Windows</strong></summary>
 
-La prima pornire puteți vedea **„Windows a protejat computerul”** sau **„Editor necunoscut”.** Aceasta se aplică atât pentru `Arroxy-win-x64-Setup.exe`, cât și pentru `Arroxy-win-x64-Portable.exe`. Arroxy este gratuit și open-source, iar versiunile pentru Windows nu sunt semnate cu un certificat de semnare a codului plătit, motiv pentru care SmartScreen le semnalează. Asta **nu** înseamnă automat că Arroxy nu este sigur. Pentru a continua:
+La prima pornire puteți vedea **„Windows a protejat computerul”** sau **„Editor necunoscut”.** Aceasta se aplică atât pentru `Creelbox-win-x64-Setup.exe`, cât și pentru `Creelbox-win-x64-Portable.exe`. Creelbox este gratuit și open-source, iar versiunile pentru Windows nu sunt semnate cu un certificat de semnare a codului plătit, motiv pentru care SmartScreen le semnalează. Asta **nu** înseamnă automat că Creelbox nu este sigur. Pentru a continua:
 
 <div align="center">
   <img src="../../build/win-smartscreen-more-info.png" width="46%" alt="Fereastra SmartScreen „Windows a protejat computerul” cu linkul „Mai multe informații” evidențiat" />
@@ -256,29 +256,29 @@ La prima pornire puteți vedea **„Windows a protejat computerul”** sau **„
 
 #### Dacă Windows Defender semnalează sau elimină fișierul
 
-Euristicile Defender semnalează uneori drept suspecte programele de instalare NSIS nesemnate și variantele portabile Electron. Dacă Defender pune în carantină `Arroxy-win-x64-Setup.exe` sau `Arroxy-win-x64-Portable.exe`, restaurați-l din **Securitate Windows → Protecție împotriva virușilor și amenințărilor → Istoric protecție**, apoi adăugați executabilul Arroxy ca element permis la **Gestionați setările → Adăugați sau eliminați excluderi**. Ca și la SmartScreen, cauza este lipsa semnăturii editorului, nu un malware detectat.
+Euristicile Defender semnalează uneori drept suspecte programele de instalare NSIS nesemnate și variantele portabile Electron. Dacă Defender pune în carantină `Creelbox-win-x64-Setup.exe` sau `Creelbox-win-x64-Portable.exe`, restaurați-l din **Securitate Windows → Protecție împotriva virușilor și amenințărilor → Istoric protecție**, apoi adăugați executabilul Creelbox ca element permis la **Gestionați setările → Adăugați sau eliminați excluderi**. Ca și la SmartScreen, cauza este lipsa semnăturii editorului, nu un malware detectat.
 
-> Descărcați Arroxy doar de pe pagina oficială GitHub Releases. Dacă ați primit fișierul de pe alt site sau vi l-a trimis cineva, ștergeți-l și descărcați o copie nouă din sursa oficială. Codul sursă este public, deci îl puteți inspecta sau puteți compila singur Arroxy, dacă preferați.
+> Descărcați Creelbox doar de pe pagina oficială GitHub Releases. Dacă ați primit fișierul de pe alt site sau vi l-a trimis cineva, ștergeți-l și descărcați o copie nouă din sursa oficială. Codul sursă este public, deci îl puteți inspecta sau puteți compila singur Creelbox, dacă preferați.
 
-Preferați Scoop? `scoop bucket add arroxy https://github.com/antonio-orionus/scoop-bucket && scoop install arroxy`
+Preferați Scoop? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`
 
 </details>
 
 <details>
 <summary><strong><a id="macos-first-launch"></a>🍎 Prima pornire în macOS</strong></summary>
 
-Versiunile Arroxy pentru macOS sunt semnate ad-hoc, dar nu sunt notarizate de Apple, deci Gatekeeper blochează prima pornire cu mesajul *„Arroxy.app” nu a fost deschis — Apple nu a putut verifica dacă „Arroxy.app” este lipsit de malware*. Asta înseamnă că macOS nu poate verifica aplicația cu Apple, nu că ar fi ceva în neregulă cu fișierele. Instalarea cu Homebrew evită complet această fereastră. Dacă ați folosit DMG-ul, o singură comandă în Terminal o rezolvă:
+Versiunile Creelbox pentru macOS sunt semnate ad-hoc, dar nu sunt notarizate de Apple, deci Gatekeeper blochează prima pornire cu mesajul *„Creelbox.app” nu a fost deschis — Apple nu a putut verifica dacă „Creelbox.app” este lipsit de malware*. Asta înseamnă că macOS nu poate verifica aplicația cu Apple, nu că ar fi ceva în neregulă cu fișierele. Instalarea cu Homebrew evită complet această fereastră. Dacă ați folosit DMG-ul, o singură comandă în Terminal o rezolvă:
 
 <div align="center">
-  <img src="../../build/macOS-warning-Arroxy-is-damaged.png" width="42%" alt="macOS dialog saying Arroxy.app is damaged and cannot be opened" />
+  <img src="../../build/macOS-warning-Creelbox-is-damaged.png" width="42%" alt="macOS dialog saying Creelbox.app is damaged and cannot be opened" />
 </div>
 
-1. Trageți `Arroxy.app` din DMG-ul montat în `/Applications`.
+1. Trageți `Creelbox.app` din DMG-ul montat în `/Applications`.
 2. Deschideți Terminal și rulați aceste două comenzi:
 
 ```bash
-xattr -dr com.apple.quarantine /Applications/Arroxy.app
-open /Applications/Arroxy.app
+xattr -dr com.apple.quarantine /Applications/Creelbox.app
+open /Applications/Creelbox.app
 ```
 
 Prima comandă elimină atributul de carantină atașat de macOS la descărcarea fișierului; a doua pornește aplicația. De obicei nu aveți nevoie de `sudo`, deoarece copia din `/Applications` vă aparține — adăugați-l doar dacă primiți o eroare de permisiuni.
@@ -292,12 +292,12 @@ Prima comandă elimină atributul de carantină atașat de macOS la descărcarea
 <details>
 <summary><strong><a id="why-warning"></a>⚠️ De ce puteți vedea un avertisment</strong></summary>
 
-Arroxy este open-source și are licență GPLv3. Versiunile pentru Windows și macOS **nu sunt semnate** — certificatele Apple Developer ID și Windows EV de semnare a codului costă fiecare sute de dolari pe an, pe care un proiect independent îi plătește din buzunar. Fără aceste semnături, Windows SmartScreen și macOS Gatekeeper vă vor avertiza la prima pornire. Avertismentele înseamnă că *sistemul dvs. de operare nu recunoaște editorul* — nu că Arroxy este malware.
+Creelbox este open-source și are licență GPLv3. Versiunile pentru Windows și macOS **nu sunt semnate** — certificatele Apple Developer ID și Windows EV de semnare a codului costă fiecare sute de dolari pe an, pe care un proiect independent îi plătește din buzunar. Fără aceste semnături, Windows SmartScreen și macOS Gatekeeper vă vor avertiza la prima pornire. Avertismentele înseamnă că *sistemul dvs. de operare nu recunoaște editorul* — nu că Creelbox este malware.
 
-Trei moduri de a verifica singur Arroxy, în ordinea crescătoare a rigorii:
+Trei moduri de a verifica singur Creelbox, în ordinea crescătoare a rigorii:
 
-- **Citiți sursa.** Fiecare linie este pe [GitHub](https://github.com/antonio-orionus/Arroxy) și puteți [compila din sursă](#tech).
-- **Verificați SHA256.** Potriviți fișierul cu [`SHA256SUMS`](https://github.com/antonio-orionus/Arroxy/releases/latest/download/SHA256SUMS) publicat — vedeți [Verificați descărcarea](#verify) mai jos.
+- **Citiți sursa.** Fiecare linie este pe [GitHub](https://github.com/MFayizE/Creelbox) și puteți [compila din sursă](#tech).
+- **Verificați SHA256.** Potriviți fișierul cu [`SHA256SUMS`](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) publicat — vedeți [Verificați descărcarea](#verify) mai jos.
 - **Rulați o scanare terță.** Încărcați fișierul pe [VirusTotal](https://www.virustotal.com).
 
 </details>
@@ -312,14 +312,14 @@ AppImage-urile rulează direct — fără instalare. Trebuie doar să marcați f
 **Terminal:**
 
 ```bash
-chmod +x Arroxy-linux-x64.AppImage
-./Arroxy-linux-x64.AppImage
+chmod +x Creelbox-linux-x64.AppImage
+./Creelbox-linux-x64.AppImage
 ```
 
 Dacă pornirea tot eșuează, rulați-l fără montare — nu este nevoie de pachetul FUSE:
 
 ```bash
-./Arroxy-linux-x64.AppImage --appimage-extract-and-run
+./Creelbox-linux-x64.AppImage --appimage-extract-and-run
 ```
 
 **Integrare opțională în desktop:** instalați o dată [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher), iar orice AppImage pe care faceți dublu clic este înregistrat automat în meniul de lansare — fără fișier `.desktop` manual.
@@ -329,8 +329,8 @@ Dacă pornirea tot eșuează, rulați-l fără montare — nu este nevoie de pac
 Versiunea `.tar.gz` este aceeași aplicație, fără învelișul AppImage — extrageți-o oriunde și rulați-o. Fără program de instalare și fără pachetul FUSE.
 
 ```bash
-tar xzf Arroxy-linux-x64.tar.gz
-./Arroxy-linux-x64/arroxy
+tar xzf Creelbox-linux-x64.tar.gz
+./Creelbox-linux-x64/creelbox
 ```
 
 **Descărcările pentru Linux de pe pagina versiunii sunt doar x86_64.** Pe mașinile ARM64 (Raspberry Pi, Asahi Linux), Flatpak se instalează totuși, apoi eșuează la pornire cu `bwrap: execvp ldconfig: Exec format error`.
@@ -345,19 +345,19 @@ Fiecare versiune publică un fișier `SHA256SUMS` alături de fișierele binare.
 **Windows (PowerShell sau Prompt de comandă):**
 
 ```powershell
-certutil -hashfile Arroxy-win-x64-Setup.exe SHA256
+certutil -hashfile Creelbox-win-x64-Setup.exe SHA256
 ```
 
 **macOS (Terminal):**
 
 ```bash
-shasum -a 256 Arroxy-mac-arm64.dmg
+shasum -a 256 Creelbox-mac-arm64.dmg
 ```
 
 **Linux (Terminal):**
 
 ```bash
-sha256sum Arroxy-linux-x64.AppImage
+sha256sum Creelbox-linux-x64.AppImage
 ```
 
 Doriți o scanare anti-malware terță? Încărcați fișierul pe [VirusTotal](https://www.virustotal.com). Câteva semnalări euristice generice din partea unor motoare minore sunt normale pentru aplicațiile Electron nesemnate; detecțiile răspândite din partea motoarelor majore ar fi o problemă reală.
@@ -381,11 +381,11 @@ Doriți o scanare anti-malware terță? Încărcați fișierul pe [VirusTotal](h
 
 ---
 
-## <a id="why"></a>⚖️ De ce Arroxy
+## <a id="why"></a>⚖️ De ce Creelbox
 
 O comparație directă cu cele mai comune alternative:
 
-|            | Arroxy | Typical free yt-dlp GUI | 4K Video Downloader | JDownloader |     Online converters      | Browser extensions |
+|            | Creelbox | Typical free yt-dlp GUI | 4K Video Downloader | JDownloader |     Online converters      | Browser extensions |
 | ---------- | :----: | :---------------------: | :-----------------: | :---------: | :------------------------: | :----------------: |
 | Browser încorporat (navigare, conectare, descărcare) |   ✅   |           ❌            |         ⚠️          |     ❌      |             ❌             |        N/A         |
 | Videoclipuri pe care propriul dvs. cont le poate viziona, fără export de cookie-uri |   ✅   |           ⚠️            |         ⚠️          |     ⚠️      |             ❌             |         ⚠️         |
@@ -398,13 +398,13 @@ O comparație directă cu cele mai comune alternative:
 
 ⚠️ = parțial sau doar în nivelul plătit. Conectarea din aplicație a 4K Video Downloader pentru videoclipuri private este o funcție plătită; majoritatea interfețelor grafice gratuite pentru yt-dlp acceptă doar un fișier de cookie-uri sau citesc cookie-urile browserului dvs.
 
-Arroxy este construit pentru un singur lucru: un fișier local curat, fie că lipiți un URL, fie că găsiți videoclipul în Explorare. Fără upsell-uri, fără colectare de date.
+Creelbox este construit pentru un singur lucru: un fișier local curat, fie că lipiți un URL, fie că găsiți videoclipul în Explorare. Fără upsell-uri, fără colectare de date.
 
 ### <a id="why-explore"></a>🧭 Ce nu poate face un simplu înveliș pentru yt-dlp: fila Explorare
 
-Majoritatea descărcătoarelor gratuite pentru YouTube sunt o casetă de URL deasupra yt-dlp. Arroxy folosește și el yt-dlp, dar are și **Explorare**, un browser încorporat în aplicație care deschide YouTube sau orice alt site. Explorare adaugă ceea ce o casetă de URL nu poate oferi:
+Majoritatea descărcătoarelor gratuite pentru YouTube sunt o casetă de URL deasupra yt-dlp. Creelbox folosește și el yt-dlp, dar are și **Explorare**, un browser încorporat în aplicație care deschide YouTube sau orice alt site. Explorare adaugă ceea ce o casetă de URL nu poate oferi:
 
-- **Videoclipuri pe care contul dvs. le poate viziona, fără export de cookie-uri** — videoclipurile private, listele Vizionează mai târziu și Apreciate, videoclipurile cu restricție de vârstă pe un cont cu vârsta verificată și paginile de pe alte site-uri care necesită conectarea dvs. Un înveliș simplu are nevoie de un export cookies.txt sau citește cookie-urile browserului dvs. În Arroxy vă conectați o singură dată în Explorare, iar restul se face singur
+- **Videoclipuri pe care contul dvs. le poate viziona, fără export de cookie-uri** — videoclipurile private, listele Vizionează mai târziu și Apreciate, videoclipurile cu restricție de vârstă pe un cont cu vârsta verificată și paginile de pe alte site-uri care necesită conectarea dvs. Un înveliș simplu are nevoie de un export cookies.txt sau citește cookie-urile browserului dvs. În Creelbox vă conectați o singură dată în Explorare, iar restul se face singur
 - **Fără copiat linkuri** — găsiți un videoclip, o listă de redare sau un canal în Explorare și descărcați-l cu un clic, sau faceți clic dreapta pe orice link din pagină
 - **Blocant de reclame când îl doriți** — un clic pe scut blochează reclamele și trackerele de pe paginile din Explorare
 
@@ -414,7 +414,7 @@ Majoritatea descărcătoarelor gratuite pentru YouTube sunt o casetă de URL dea
 
 Descărcările sunt preluate direct prin [yt-dlp](https://github.com/yt-dlp/yt-dlp) de pe YouTube în folderul ales de dvs. — nimic nu trece printr-un server terț. Istoricul de vizionare, istoricul descărcărilor, URL-urile și conținutul fișierelor rămân pe dispozitivul dvs.
 
-**Fără urmărire.** Arroxy trimite doar rapoarte anonime care ne ajută să numărăm utilizatorii și să remediem problemele — niciodată linkurile, videoclipurile, fișierele sau datele conturilor dvs. Le controlați din Setări.
+**Fără urmărire.** Creelbox trimite doar rapoarte anonime care ne ajută să numărăm utilizatorii și să remediem problemele — niciodată linkurile, videoclipurile, fișierele sau datele conturilor dvs. Le controlați din Setări.
 
 Explorare păstrează propriile autentificări, separat de browserul dvs., iar conectarea se face întotdeauna pe pagina site-ului respectiv. O descărcare folosește autentificarea numai pentru acel site, o citește din nou și își șterge copia la final. Deconectarea din Explorare în Setări șterge autentificările salvate.
 
@@ -430,9 +430,9 @@ Da — licență GPLv3, fără nivel premium, fără funcții blocate.
 </details>
 
 <details>
-<summary><strong>Cu ce se deosebește Arroxy de alte interfețe grafice pentru yt-dlp?</strong></summary>
+<summary><strong>Cu ce se deosebește Creelbox de alte interfețe grafice pentru yt-dlp?</strong></summary>
 
-Majoritatea interfețelor grafice gratuite pentru yt-dlp sunt învelișuri care acceptă doar un link. Arroxy adaugă **Explorare**, un browser încorporat în aplicație care deschide YouTube sau orice alt site: navigați și descărcați fără a copia linkuri, și vă conectați acolo o singură dată pentru a descărca videoclipuri pe care contul dvs. le poate viziona, precum videoclipurile private și listele Vizionează mai târziu și Apreciate, fără export de cookie-uri. Vedeți [De ce Arroxy](#why).
+Majoritatea interfețelor grafice gratuite pentru yt-dlp sunt învelișuri care acceptă doar un link. Creelbox adaugă **Explorare**, un browser încorporat în aplicație care deschide YouTube sau orice alt site: navigați și descărcați fără a copia linkuri, și vă conectați acolo o singură dată pentru a descărca videoclipuri pe care contul dvs. le poate viziona, precum videoclipurile private și listele Vizionează mai târziu și Apreciate, fără export de cookie-uri. Vedeți [De ce Creelbox](#why).
 
 </details>
 
@@ -453,21 +453,21 @@ Da. Alegeți *doar audio* în meniul de formate și selectați MP3, M4A/AAC, Opu
 <details>
 <summary><strong>Cum descarc videoclipuri care necesită un cont YouTube?</strong></summary>
 
-Conectați-vă o singură dată în fila Explorare. Arroxy poate apoi descărca videoclipuri pe care contul dvs. le poate viziona: videoclipurile private, videoclipurile cu restricție de vârstă dacă vârsta contului este verificată, plus listele Vizionează mai târziu și Apreciate. Folosește conectarea doar când o descărcare eșuează într-un mod pe care un cont îl poate remedia; restul se descarcă ca înainte. Aceasta este opțiunea **Conectare Explorare**, listată prima și marcată Recomandat în setările cookie-urilor, iar Arroxy o alege pentru dvs. prima dată când deschideți Explorare. Wiki-ul yt-dlp notează că [automatizarea cu conectare poate semnala un cont Google](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), deci un cont secundar este alegerea mai sigură.
+Conectați-vă o singură dată în fila Explorare. Creelbox poate apoi descărca videoclipuri pe care contul dvs. le poate viziona: videoclipurile private, videoclipurile cu restricție de vârstă dacă vârsta contului este verificată, plus listele Vizionează mai târziu și Apreciate. Folosește conectarea doar când o descărcare eșuează într-un mod pe care un cont îl poate remedia; restul se descarcă ca înainte. Aceasta este opțiunea **Conectare Explorare**, listată prima și marcată Recomandat în setările cookie-urilor, iar Creelbox o alege pentru dvs. prima dată când deschideți Explorare. Wiki-ul yt-dlp notează că [automatizarea cu conectare poate semnala un cont Google](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), deci un cont secundar este alegerea mai sigură.
 
 </details>
 
 <details>
 <summary><strong>Va continua să funcționeze când YouTube schimbă ceva?</strong></summary>
 
-yt-dlp este actualizat automat la pornire, iar Arroxy livrează prompt remedieri când YouTube schimbă ceva. Când o descărcare necesită conectare, Arroxy folosește conectarea dvs. din Explorare, dacă v-ați conectat acolo, iar cookie-urile dintr-un fișier sau din browser sunt disponibile în setările cookie-urilor.
+yt-dlp este actualizat automat la pornire, iar Creelbox livrează prompt remedieri când YouTube schimbă ceva. Când o descărcare necesită conectare, Creelbox folosește conectarea dvs. din Explorare, dacă v-ați conectat acolo, iar cookie-urile dintr-un fișier sau din browser sunt disponibile în setările cookie-urilor.
 
 </details>
 
 <details>
-<summary><strong>În ce limbi este disponibil Arroxy?</strong></summary>
+<summary><strong>În ce limbi este disponibil Creelbox?</strong></summary>
 
-50 limbi, din start: Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文. Arroxy detectează automat limba sistemului de operare la prima pornire și puteți comuta oricând din selectorul de limbă din bara de instrumente. JSON-urile de limbă folosite la rulare se află în src/shared/i18n/locales/, iar cataloagele PO destinate traducătorilor se află în i18n/locales/ — deschideți un PR pe GitHub pentru a contribui.
+50 limbi, din start: Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文. Creelbox detectează automat limba sistemului de operare la prima pornire și puteți comuta oricând din selectorul de limbă din bara de instrumente. JSON-urile de limbă folosite la rulare se află în src/shared/i18n/locales/, iar cataloagele PO destinate traducătorilor se află în i18n/locales/ — deschideți un PR pe GitHub pentru a contribui.
 
 </details>
 
@@ -488,7 +488,7 @@ Da — ambele. Lipiți un URL de listă de redare sau de canal (ex. `youtube.com
 <details>
 <summary><strong>macOS spune „aplicația este deteriorată” — ce fac?</strong></summary>
 
-Este macOS Gatekeeper care blochează o aplicație nesemnată, nu o deteriorare reală. Vedeți [Prima pornire în macOS](#macos-first-launch) pentru comenzile Terminal care elimină carantina și pornesc Arroxy.
+Este macOS Gatekeeper care blochează o aplicație nesemnată, nu o deteriorare reală. Vedeți [Prima pornire în macOS](#macos-first-launch) pentru comenzile Terminal care elimină carantina și pornesc Creelbox.
 
 </details>
 
@@ -512,15 +512,15 @@ Depinde de țara dvs. și de ceea ce descărcați. Descărcați doar conținut p
 | **Recuperare mai puternică la reîncercare** | O nouă cale de reîncercare pentru descărcările întrerupte de conexiuni la internet nesigure sau problematice |
 | **Panou complet de gestionare a descărcărilor** | Transformarea panoului cozii într-un manager mai complet, inclusiv schimbarea folderelor de destinație pentru elementele din coadă |
 | **Descărcări programate** | Pornirea unei cozi la o oră stabilită (rulări peste noapte) |
-| **Pachet AUR** | Instalare pe Arch Linux și Omarchy cu `yay -S arroxy-bin` |
+| **Pachet AUR** | Instalare pe Arch Linux și Omarchy cu `yay -S creelbox-bin` |
 
 Aveți în minte o funcționalitate? [Deschideți o cerere](../../../../issues) — contribuțiile comunității modelează prioritatea.
 
 ---
 
-## <a id="support"></a>💖 Susțineți Arroxy
+## <a id="support"></a>💖 Susțineți Creelbox
 
-Arroxy este gratuit și are licență GPLv3 — fără reclame, fără urmărire, fără nivel plătit. Dacă vă economisește timp, puteți susține dezvoltarea cu Bitcoin, Tron sau Ethereum: adresele se găsesc în [DONATE.md](../../DONATE.md), singura sursă oficială pentru ele. Arroxy nu vă va trimite niciodată o adresă prin e-mail sau mesaj direct. Marcarea depozitului cu stea, raportarea erorilor și îmbunătățirea traducerilor ajută la fel de mult.
+Creelbox este gratuit și are licență GPLv3 — fără reclame, fără urmărire, fără nivel plătit. Dacă vă economisește timp, puteți susține dezvoltarea cu Bitcoin, Tron sau Ethereum: adresele se găsesc în [DONATE.md](../../DONATE.md), singura sursă oficială pentru ele. Creelbox nu vă va trimite niciodată o adresă prin e-mail sau mesaj direct. Marcarea depozitului cu stea, raportarea erorilor și îmbunătățirea traducerilor ajută la fel de mult.
 
 <a href="../../DONATE.md"><img src="https://img.shields.io/badge/Bitcoin-DONATE.md-F7931A?style=for-the-badge&logo=bitcoin&logoColor=white" alt="Bitcoin donation address" /></a> <a href="../../DONATE.md"><img src="https://img.shields.io/badge/Tron-DONATE.md-EF0027?style=for-the-badge&logo=tron&logoColor=white" alt="Tron donation address" /></a> <a href="../../DONATE.md"><img src="https://img.shields.io/badge/Ethereum-DONATE.md-3C3C3D?style=for-the-badge&logo=ethereum&logoColor=white" alt="Ethereum donation address" /></a>
 
@@ -569,7 +569,7 @@ brew install mise
 xcode-select --install
 ```
 
-După clonare, rulați `mise trust && mise install` din directorul clonat. Dacă shell-ul dvs. folosește deja `fnm`, `nvm` sau un Bun din Homebrew, activați mise în `~/.zshrc` ca Arroxy să primească Node.js 24.21.0 și Bun 1.4.2:
+După clonare, rulați `mise trust && mise install` din directorul clonat. Dacă shell-ul dvs. folosește deja `fnm`, `nvm` sau un Bun din Homebrew, activați mise în `~/.zshrc` ca Creelbox să primească Node.js 24.21.0 și Bun 1.4.2:
 
 ```bash
 printf '
@@ -596,8 +596,8 @@ sudo apt install -y xvfb
 ### Clonare și rulare
 
 ```bash
-git clone https://github.com/antonio-orionus/Arroxy
-cd Arroxy
+git clone https://github.com/MFayizE/Creelbox
+cd Creelbox
 mise trust
 mise install           # recommended; skip if you manually activated the pinned tools
 bun run bootstrap
@@ -624,33 +624,33 @@ bun run dist:win     # package Windows targets when run on a supported host
 <details>
 <summary><strong>🖥️ App won't open / no window appears</strong></summary>
 
-The Arroxy process starts but no window shows up. Most often this is a GPU driver hang during startup. Try, in order:
+The Creelbox process starts but no window shows up. Most often this is a GPU driver hang during startup. Try, in order:
 
 **1. Check the log.** It records startup, GPU info, and any crash. Path:
 
 | Platform | Path                             |
 | -------- | -------------------------------- |
-| Windows  | `%APPDATA%\arroxy\logs\main.log` |
-| macOS    | `~/Library/Logs/arroxy/main.log` |
-| Linux    | `~/.config/arroxy/logs/main.log` |
+| Windows  | `%APPDATA%\creelbox\logs\main.log` |
+| macOS    | `~/Library/Logs/creelbox/main.log` |
+| Linux    | `~/.config/creelbox/logs/main.log` |
 
 **2. Launch with hardware acceleration disabled.** Open a terminal / Command Prompt and run the executable with a flag:
 
 ```bash
 # Windows (Portable) — PowerShell, run from the folder containing the exe
-.\Arroxy-win-x64-Portable.exe --disable-gpu
+.\Creelbox-win-x64-Portable.exe --disable-gpu
 
 # Windows (Portable) — Command Prompt (cmd.exe), from the same folder
-Arroxy-win-x64-Portable.exe --disable-gpu
+Creelbox-win-x64-Portable.exe --disable-gpu
 
 # Windows (Installed) — works in both PowerShell and cmd.exe
-"%LOCALAPPDATA%\Programs\Arroxy\Arroxy.exe" --disable-gpu
+"%LOCALAPPDATA%\Programs\Creelbox\Creelbox.exe" --disable-gpu
 
 # macOS
-/Applications/Arroxy.app/Contents/MacOS/Arroxy --disable-gpu
+/Applications/Creelbox.app/Contents/MacOS/Creelbox --disable-gpu
 
 # Linux (AppImage)
-./Arroxy-linux-x64.AppImage --disable-gpu
+./Creelbox-linux-x64.AppImage --disable-gpu
 ```
 
 If that works, the GPU/driver is the cause. Make the change permanent (next step).
@@ -659,12 +659,12 @@ If that works, the GPU/driver is the cause. Make the change permanent (next step
 
 | Platform | Path                                             |
 | -------- | ------------------------------------------------ |
-| Windows  | `%APPDATA%\arroxy\argv.json`                     |
-| macOS    | `~/Library/Application Support/arroxy/argv.json` |
-| Linux    | `~/.config/arroxy/argv.json`                     |
+| Windows  | `%APPDATA%\creelbox\argv.json`                     |
+| macOS    | `~/Library/Application Support/creelbox/argv.json` |
+| Linux    | `~/.config/creelbox/argv.json`                     |
 
 On Flatpak, both `main.log` and `argv.json` live under
-`~/.var/app/io.github.antonio_orionus.Arroxy/config/arroxy/`
+`~/.var/app/io.github.MFayizE.Creelbox/config/creelbox/`
 (for example `logs/main.log`).
 
 With contents:
@@ -673,7 +673,7 @@ With contents:
 { "disable-hardware-acceleration": true }
 ```
 
-Arroxy reads this before opening any window, so it works even when the window never appeared.
+Creelbox reads this before opening any window, so it works even when the window never appeared.
 
 **4. Other flags worth trying** (combine if needed): `--disable-software-rasterizer`, `--disable-gpu-sandbox`, `--in-process-gpu`.
 
@@ -687,15 +687,15 @@ Arroxy reads this before opening any window, so it works even when the window ne
 
 ## <a id="terms"></a>📜 Termeni de utilizare
 
-Arroxy este un instrument destinat exclusiv uzului personal, privat. Sunteți singurul responsabil pentru a vă asigura că descărcările dvs. respectă [Termenii și condițiile](https://www.youtube.com/t/terms) YouTube și legile privind drepturile de autor din jurisdicția dvs. Nu folosiți Arroxy pentru a descărca, reproduce sau distribui conținut pe care nu aveți dreptul să-l folosiți. Dezvoltatorii nu răspund pentru nicio utilizare abuzivă.
+Creelbox este un instrument destinat exclusiv uzului personal, privat. Sunteți singurul responsabil pentru a vă asigura că descărcările dvs. respectă [Termenii și condițiile](https://www.youtube.com/t/terms) YouTube și legile privind drepturile de autor din jurisdicția dvs. Nu folosiți Creelbox pentru a descărca, reproduce sau distribui conținut pe care nu aveți dreptul să-l folosiți. Dezvoltatorii nu răspund pentru nicio utilizare abuzivă.
 
 ## Star History
 
-<a href="https://www.star-history.com/?repos=antonio-orionus%2FArroxy&type=timeline&legend=top-left">
+<a href="https://www.star-history.com/?repos=MFayizE%2FCreelbox&type=timeline&legend=top-left">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=antonio-orionus/Arroxy&type=timeline&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=antonio-orionus/Arroxy&type=timeline&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=antonio-orionus/Arroxy&type=timeline&legend=top-left" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&legend=top-left" />
  </picture>
 </a>
 

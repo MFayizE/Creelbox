@@ -13,7 +13,7 @@ const RED = '\x1b[31m'
 const RESET = '\x1b[0m'
 const RUNTIME_SMOKE_TIMEOUT_MS = 60_000
 
-export const RUNTIME_SMOKE_RESULT_PREFIX = 'ARROXY_RUNTIME_SMOKE_RESULT '
+export const RUNTIME_SMOKE_RESULT_PREFIX = 'CREELBOX_RUNTIME_SMOKE_RESULT '
 
 export interface YtDlpVerboseRuntimeSummary {
 	hasNodeRuntime: boolean
@@ -128,7 +128,7 @@ function spawnText(file: string, args: string[], opts: {env: NodeJS.ProcessEnv; 
 }
 
 export function readRuntimeSmokeEnabled(env: NodeJS.ProcessEnv = process.env): boolean {
-	return env.ARROXY_RUNTIME_SMOKE === '1'
+	return env.CREELBOX_RUNTIME_SMOKE === '1'
 }
 
 export function summarizeYtDlpVerboseRuntime(text: string): YtDlpVerboseRuntimeSummary {
@@ -221,7 +221,7 @@ async function runYtDlpVerboseProbe(ytDlpPath: string, runtime: YtDlpJsRuntime, 
 // the streams back with ffprobe. No network and no input files: it proves the
 // package's libraries load and its GPL encoders are present.
 async function runFfmpegEncodeProbe(ffmpegPath: string, ffprobePath: string): Promise<string[]> {
-	const dir = await fsPromises.mkdtemp(path.join(os.tmpdir(), 'arroxy-runtime-smoke-'))
+	const dir = await fsPromises.mkdtemp(path.join(os.tmpdir(), 'creelbox-runtime-smoke-'))
 	const output = path.join(dir, 'probe.mp4')
 	try {
 		const encoded = await spawnText(ffmpegPath, ['-hide_banner', '-loglevel', 'error', '-f', 'lavfi', '-i', 'testsrc=duration=1:size=128x72:rate=10', '-f', 'lavfi', '-i', 'sine=duration=1', '-c:v', 'libx264', '-c:a', 'aac', '-shortest', '-y', output], {env: envWithFfmpegPaths(ffmpegPath)})

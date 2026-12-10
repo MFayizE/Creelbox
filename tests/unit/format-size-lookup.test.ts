@@ -94,7 +94,7 @@ describe('fetchHeadLength', () => {
 		expect(fetch).toHaveBeenCalledWith('https://cdn.example/b.mp4', expect.objectContaining({method: 'HEAD', redirect: 'manual', headers: {Referer: 'https://site.example/'}}))
 	})
 
-	// A site's format list must not make Arroxy ask the user's own network.
+	// A site's format list must not make Creelbox ask the user's own network.
 	it.each(['http://localhost/a.mp4', 'http://192.168.1.1/a.mp4', 'http://[::1]/a.mp4', 'file:///etc/passwd'])('asks nothing of %s', async url => {
 		const fetch = stubFetch({[url]: sized(1)})
 		expect(await fetchHeadLength(url, {}, NEVER)).toBeNull()

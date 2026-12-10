@@ -7,7 +7,7 @@ type PutFn = (key: string, value: ReadableStream | ArrayBuffer | ArrayBufferView
 
 const SECRET = 'test-signing-secret'
 const REPORT_ID = '0f7559ce-10de-4122-801a-97d39a366fa4'
-const URL_PATH = 'https://orionus.dev/arroxy/api/tally-webhook'
+const URL_PATH = 'https://orionus.dev/creelbox/api/tally-webhook'
 
 // `secret: null` leaves the signing secret unset.
 function makeEnv(secret: string | null = SECRET): {env: Env & {TALLY_SIGNING_SECRET?: string}; put: ReturnType<typeof vi.fn<PutFn>>; limit: ReturnType<typeof vi.fn>} {
@@ -33,7 +33,7 @@ function submission(hidden: Record<string, string> = {report_id: REPORT_ID, app_
 			submissionId: 'OQqzjXk',
 			respondentId: 'resp-x',
 			formId: 'Ek6M8B',
-			formName: 'Arroxy feedback or bug report',
+			formName: 'Creelbox feedback or bug report',
 			createdAt: '2026-10-23T09:38:55.000Z',
 			fields: [
 				...Object.entries(hidden).map(([label, value]) => ({key: `question_hidden_${label}`, label, type: 'HIDDEN_FIELDS', value})),
@@ -82,7 +82,7 @@ describe('Tally webhook route', () => {
 			reportId: REPORT_ID,
 			submissionId: 'OQqzjXk',
 			formId: 'Ek6M8B',
-			formName: 'Arroxy feedback or bug report',
+			formName: 'Creelbox feedback or bug report',
 			submittedAt: '2026-10-23T09:38:55.000Z',
 			answers: [
 				{label: 'report_id', type: 'HIDDEN_FIELDS', value: REPORT_ID},
@@ -137,7 +137,7 @@ describe('Tally webhook route', () => {
 		expect(response.status).toBe(200)
 		expect(await response.json()).toEqual({stored: false, reason: 'no_report_id'})
 		expect(put).not.toHaveBeenCalled()
-		expect(warn).toHaveBeenCalledWith('tally webhook: no report_id hidden field', {submissionId: 'OQqzjXk', formId: 'Ek6M8B', formName: 'Arroxy feedback or bug report'})
+		expect(warn).toHaveBeenCalledWith('tally webhook: no report_id hidden field', {submissionId: 'OQqzjXk', formId: 'Ek6M8B', formName: 'Creelbox feedback or bug report'})
 	})
 
 	it('treats a malformed report id as missing', async () => {
@@ -173,7 +173,7 @@ describe('Tally webhook route', () => {
 
 		expect(response.status).toBe(500)
 		expect(await response.json()).toEqual({error: 'internal_error'})
-		expect(error).toHaveBeenCalledWith('feedback worker: unhandled error', {path: '/arroxy/api/tally-webhook', error: 'Error: R2 unavailable'})
+		expect(error).toHaveBeenCalledWith('feedback worker: unhandled error', {path: '/creelbox/api/tally-webhook', error: 'Error: R2 unavailable'})
 	})
 
 	it('accepts only POST', async () => {

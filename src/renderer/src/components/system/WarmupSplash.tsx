@@ -219,7 +219,7 @@ export function WarmupSplash({initialized, warmupBlocking, warmupDiagnostics, wa
 			    was, and only the lines below it change. */}
 			<div className="splash-anchor">
 				<img src={mainImg} alt="" className="splash-mascot" />
-				<p className="splash-brand">Arroxy</p>
+				<p className="splash-brand">Creelbox</p>
 				<div className="splash-head" data-testid="splash-head" data-setup={setupShown}>
 					{showGreeting && (
 						<p className="splash-greeting" data-testid="splash-greeting" aria-hidden={setupShown || undefined}>

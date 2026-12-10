@@ -1,7 +1,7 @@
 <div align="center">
-  <img src="../../build/banners/et-becbc84244.jpg" alt="Kleepige link või lihtsalt sirvige. Arroxy URL-i vaade ja sisseehitatud brauser koos poolelioleva allalaadimisega." width="1200" />
+  <img src="../../build/banners/et-becbc84244.jpg" alt="Kleepige link või lihtsalt sirvige. Creelbox URL-i vaade ja sisseehitatud brauser koos poolelioleva allalaadimisega." width="1200" />
 
-# Arroxy
+# Creelbox
 
 Tasuta avatud lähtekoodiga allalaadija YouTube’i ja enam kui 2000 saidi jaoks, sisseehitatud brauseriga. Windowsile, macOS-ile ja Linuxile.
 
@@ -21,18 +21,18 @@ Tasuta avatud lähtekoodiga allalaadija YouTube’i ja enam kui 2000 saidi jaoks
   <img src="https://img.shields.io/badge/%2B2000%20saiti-30363d?style=flat" alt="+2000 saiti" height="22" />
 </p>
 
-[**↓ Paigaldage Arroxy**](#install) &nbsp;·&nbsp; [**Veebisait**](https://arroxy.com/)
+[**↓ Paigaldage Creelbox**](#install) &nbsp;·&nbsp; [**Veebisait**](https://creelbox.com/)
 
 [Windowsi esmakäivitus](#windows-first-launch) · [macOS-i esmakäivitus](#macos-first-launch) · [Linuxi esmakäivitus](#linux-first-launch)
 
-[![Väljalase](https://img.shields.io/github/v/release/antonio-orionus/Arroxy?label=Release&color=blueviolet)](https://github.com/antonio-orionus/Arroxy/releases/latest) [![Ehitus](https://img.shields.io/github/actions/workflow/status/antonio-orionus/Arroxy/release.yml?label=Build)](https://github.com/antonio-orionus/Arroxy/actions/workflows/release.yml) ![Litsents](https://img.shields.io/badge/license-GPLv3-blue) ![Keeled](https://img.shields.io/badge/i18n-50_languages-blue)
+[![Väljalase](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=blueviolet)](https://github.com/MFayizE/Creelbox/releases/latest) [![Ehitus](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Litsents](https://img.shields.io/badge/license-GPLv3-blue) ![Keeled](https://img.shields.io/badge/i18n-50_languages-blue)
 
 **Loe keeles:** [Afaan Oromoo](README.om.md) · [Bahasa Indonesia](README.id.md) · [Català](README.ca.md) · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Deutsch](README.de.md) · **Eesti** · [English](../../README.md) · [Español](README.es.md) · [Euskara](README.eu.md) · [Français](README.fr.md) · [Galego](README.gl.md) · [Hrvatski](README.hr.md) · [Italiano](README.it.md) · [Kiswahili](README.sw.md) · [Latviešu](README.lv.md) · [Lietuvių](README.lt.md) · [Magyar](README.hu.md) · [Nederlands](README.nl.md) · [Norsk bokmål](README.nb.md) · [O'zbekcha](README.uz.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Română](README.ro.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md) · [Suomi](README.fi.md) · [Svenska](README.sv.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [አማርኛ](README.am.md) · [עברית](README.he.md) · [العربية](README.ar.md) · [اردو](README.ur.md) · [پښتو](README.ps.md) · [فارسی](README.fa.md) · [বাংলা](README.bn.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [မြန်မာဘာသာ](README.my.md) · [ខ្មែរ](README.km.md) · [Ελληνικά](README.el.md) · [Български](README.bg.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [繁體中文](README.zh-Hant.md)
 
 <table>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/et/Main-screenshot.webp" alt="Arroxy — Quick Download home" /></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/et/Explore-browsing-screenshot.webp" alt="Arroxy — Explore tab browsing YouTube, with the Download button for the active profile" /></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/et/Main-screenshot.webp" alt="Creelbox — Quick Download home" /></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/et/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing YouTube, with the Download button for the active profile" /></td>
   </tr>
 </table>
 
@@ -40,7 +40,7 @@ Ilma reklaamide, kasutuspiirangute ja tasuliste lisade pealesurumiseta.
 
 [![Liitu Discordi kogukonnaga](https://img.shields.io/badge/Liitu%20Discordi%20kogukonnaga-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/ueGvXwQH8y)
 
-Kui Arroxy säästab teie aega, aitab ⭐ teistel seda leida.
+Kui Creelbox säästab teie aega, aitab ⭐ teistel seda leida.
 
 </div>
 
@@ -65,11 +65,11 @@ _Viimati uuendatud: 2026-10-24._
   - [Miks võite hoiatust näha](#why-warning)
   - [Linuxi esmakäivitus](#linux-first-launch)
   - [Kontrollige oma allalaadimist (SHA256)](#verify)
-- [⚖️ Miks Arroxy](#why)
+- [⚖️ Miks Creelbox](#why)
 - [🔒 Privaatsus](#privacy)
 - [❓ KKK](#faq)
 - [🗺️ Arenduskava](#roadmap)
-- [💖 Toeta Arroxyt](#support)
+- [💖 Toeta Creelboxt](#support)
 - [🛠️ Ehitatud tehnoloogiatega](#tech)
 - [📜 Kasutustingimused](#terms)
 
@@ -79,52 +79,52 @@ _Viimati uuendatud: 2026-10-24._
 
 <table align="center" width="100%">
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/et/Explore-browsing-screenshot.webp" alt="Arroxy — Explore tab browsing a video page, with the Download button for the active profile" width="760" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Avasta</b><br/>Sirvige YouTube’i või mis tahes muud saiti Arroxys ja laadige leht, millel olete, alla oma aktiivse profiiliga</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/et/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing a video page, with the Download button for the active profile" width="760" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Avasta</b><br/>Sirvige YouTube’i või mis tahes muud saiti Creelboxs ja laadige leht, millel olete, alla oma aktiivse profiiliga</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/et/Explore-screenshot.webp" alt="Arroxy — Explore first-run screen recommending a secondary account" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Avasta esimene ekraan</b><br/>Kiire ülevaade Avastast ja miks teisene konto on turvalisem sisselogimine</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/et/Downloads-attention-screenshot.webp" alt="Arroxy — Downloads with a link preparing, a failed link offering Sign in in Explore, and a playlist waiting for a choice" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Allalaadimised ütlevad, mis vajab teid</b><br/>Lingid valmistatakse ette taustal; ebaõnnestunud link pakub lahendust, pikk esitusloend ootab teie valikut</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/et/Explore-screenshot.webp" alt="Creelbox — Explore first-run screen recommending a secondary account" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Avasta esimene ekraan</b><br/>Kiire ülevaade Avastast ja miks teisene konto on turvalisem sisselogimine</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/et/Downloads-attention-screenshot.webp" alt="Creelbox — Downloads with a link preparing, a failed link offering Sign in in Explore, and a playlist waiting for a choice" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Allalaadimised ütlevad, mis vajab teid</b><br/>Lingid valmistatakse ette taustal; ebaõnnestunud link pakub lahendust, pikk esitusloend ootab teie valikut</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/et/Part-of-video-screenshot.webp" alt="Arroxy — Part of a video: a range bar with start and end times, chapter chips and an exact-cut option" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Laadige alla ainult osa videost</b><br/>Valige algus ja lõpp või peatükk — Arroxy salvestab ainult selle vahemiku</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/et/Part-of-video-screenshot.webp" alt="Creelbox — Part of a video: a range bar with start and end times, chapter chips and an exact-cut option" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Laadige alla ainult osa videost</b><br/>Valige algus ja lõpp või peatükk — Creelbox salvestab ainult selle vahemiku</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/et/8K-HDR-video-screenshot.webp" alt="Arroxy — Format screen for an 8K HDR 60 fps video: AV1 and VP9 in HDR10 and SDR, H.264 up to 1080p, Dolby, AAC and Opus audio" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>8K HDR 60 kaadrit sekundis</b><br/>Iga eraldusvõime, koodek ja HDR-voog, mida video pakub, kõrvuti</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/et/8K-HDR-video-screenshot.webp" alt="Creelbox — Format screen for an 8K HDR 60 fps video: AV1 and VP9 in HDR10 and SDR, H.264 up to 1080p, Dolby, AAC and Opus audio" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>8K HDR 60 kaadrit sekundis</b><br/>Iga eraldusvõime, koodek ja HDR-voog, mida video pakub, kõrvuti</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/et/Profile-editor-screenshot.webp" alt="Arroxy — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Profiiliredaktor</b><br/>Kohandage profiili: failitüüp, eraldusvõime, subtiitrid, sihtkoht, failinime mall ja muu</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/et/Profile-editor-screenshot.webp" alt="Creelbox — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Profiiliredaktor</b><br/>Kohandage profiili: failitüüp, eraldusvõime, subtiitrid, sihtkoht, failinime mall ja muu</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/et/Themes-and-styles-screenshot.webp" alt="Arroxy — the main screen in dark and light, with the Aurora glass style on top and the Minimal solid style below" width="760" /><br/><sub><b>Tume või hele, klaas või ühtlane</b><br/>Neli ilmet valida: klaaspaneelid liikuva taeva kohal või vaiksed ühtlased pinnad, kumbki tumedana ja heledana</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/et/Themes-and-styles-screenshot.webp" alt="Creelbox — the main screen in dark and light, with the Aurora glass style on top and the Minimal solid style below" width="760" /><br/><sub><b>Tume või hele, klaas või ühtlane</b><br/>Neli ilmet valida: klaaspaneelid liikuva taeva kohal või vaiksed ühtlased pinnad, kumbki tumedana ja heledana</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="Arroxy globaalne allalaadimise kiirklahv — Ctrl+Shift+D Windowsis ja Linuxis, Cmd+Shift+D macOS-is, saadab kopeeritud lingi otse allalaadimisjärjekorda" width="760" /></picture><br/><sub><b>Globaalne allalaadimise kiirklahv</b><br/>Kopeerige link kus tahes, vajutage üks kord — see jõuab järjekorda ja allalaadimine algab</sub></td>
+    <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="Creelbox globaalne allalaadimise kiirklahv — Ctrl+Shift+D Windowsis ja Linuxis, Cmd+Shift+D macOS-is, saadab kopeeritud lingi otse allalaadimisjärjekorda" width="760" /></picture><br/><sub><b>Globaalne allalaadimise kiirklahv</b><br/>Kopeerige link kus tahes, vajutage üks kord — see jõuab järjekorda ja allalaadimine algab</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/et/Per-item-playlist-profiles-screenshot.webp" alt="Arroxy — Per-item playlist profiles" width="760" /><br/><sub><b>Esitusloendi üksuste profiilid</b><br/>Andke igale videole oma profiil — arhiveerige mõned 4K-s, ülejäänud salvestage ainult helina</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/et/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>Esitusloendi üksuste profiilid</b><br/>Andke igale videole oma profiil — arhiveerige mõned 4K-s, ülejäänud salvestage ainult helina</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/et/Main-screenshot.webp" alt="Arroxy — Quick Download home" /><br/><sub><b>Kiirallalaadimise avaleht</b><br/>Kleepige URL ja tõmmake see kohe alla oma aktiivse profiiliga</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/et/Download-profiles-screenshot.webp" alt="Arroxy — Download profiles" /><br/><sub><b>Taaskasutatavad allalaadimisprofiilid</b><br/>Salvestage vormingu, kvaliteedi ja väljundi eelseadistused — kasutage iga allalaadimise puhul uuesti</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/et/Main-screenshot.webp" alt="Creelbox — Quick Download home" /><br/><sub><b>Kiirallalaadimise avaleht</b><br/>Kleepige URL ja tõmmake see kohe alla oma aktiivse profiiliga</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/et/Download-profiles-screenshot.webp" alt="Creelbox — Download profiles" /><br/><sub><b>Taaskasutatavad allalaadimisprofiilid</b><br/>Salvestage vormingu, kvaliteedi ja väljundi eelseadistused — kasutage iga allalaadimise puhul uuesti</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/et/Multi-lang-audio-support-screenshot.webp" alt="Arroxy — Multi-language audio" /><br/><sub><b>Mitmekeelsed helirajad</b><br/>Valige täpne helikeel, mida video pakub</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/et/Dolby-audio-support-screenshot.webp" alt="Arroxy — Surround / Dolby audio" /><br/><sub><b>Ruumi- / Dolby-heli</b><br/>5.1 ja Dolby rajad tuvastatakse ja säilitatakse</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/et/Multi-lang-audio-support-screenshot.webp" alt="Creelbox — Multi-language audio" /><br/><sub><b>Mitmekeelsed helirajad</b><br/>Valige täpne helikeel, mida video pakub</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/et/Dolby-audio-support-screenshot.webp" alt="Creelbox — Surround / Dolby audio" /><br/><sub><b>Ruumi- / Dolby-heli</b><br/>5.1 ja Dolby rajad tuvastatakse ja säilitatakse</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/et/Bulk-urls-mode-screenshot.webp" alt="Arroxy — Bulk URL mode" /><br/><sub><b>Hulgi-URL-ide režiim</b><br/>Kleepige loend, dubleerivad eemaldatakse automaatselt, pange kõik korraga järjekorda</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/et/Downloading-in-parallel-screenshot.webp" alt="Arroxy — Parallel download queue" /><br/><sub><b>Paralleelne allalaadimisjärjekord</b><br/>Mitu allalaadimist korraga reaalajas edenemisega</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/et/Bulk-urls-mode-screenshot.webp" alt="Creelbox — Bulk URL mode" /><br/><sub><b>Hulgi-URL-ide režiim</b><br/>Kleepige loend, dubleerivad eemaldatakse automaatselt, pange kõik korraga järjekorda</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/et/Downloading-in-parallel-screenshot.webp" alt="Creelbox — Parallel download queue" /><br/><sub><b>Paralleelne allalaadimisjärjekord</b><br/>Mitu allalaadimist korraga reaalajas edenemisega</sub></td>
   </tr>
 </table>
 
 <details open>
-<summary><strong>🧭 Avasta: sirvige veebi otse Arroxys</strong></summary>
+<summary><strong>🧭 Avasta: sirvige veebi otse Creelboxs</strong></summary>
 
-- **Vahekaart Avasta** — sirvige YouTube’i või mis tahes muud saiti Arroxys ja laadige leitu alla ilma linke kopeerimata. **Laadi alla · *teie profiil*** paneb järjekorda video, esitusloendi või kanali, mida vaatate; selle kõrval olev nool vahetab profiile ja võlukepp avab samm-sammulise allalaadimise vormingute, subtiitrite ja muu valimiseks
+- **Vahekaart Avasta** — sirvige YouTube’i või mis tahes muud saiti Creelboxs ja laadige leitu alla ilma linke kopeerimata. **Laadi alla · *teie profiil*** paneb järjekorda video, esitusloendi või kanali, mida vaatate; selle kõrval olev nool vahetab profiile ja võlukepp avab samm-sammulise allalaadimise vormingute, subtiitrite ja muu valimiseks
 - **Allalaadimine paremklõpsuga** — paremklõpsake Avastas mis tahes video-, esitusloendi- või kanalilinki, et see oma profiiliga alla laadida, valida **Laadi alla profiiliga** alt teine profiil, avada samm-sammuline allalaadimine või kopeerida link. Iga videot pole vaja kõigepealt avada
-- **Kompaktne paigutus** — üks klõps Avasta tööriistaribal liigutab Arroxy vahekaardid sinna ja annab lehele rohkem ruumi
+- **Kompaktne paigutus** — üks klõps Avasta tööriistaribal liigutab Creelbox vahekaardid sinna ja annab lehele rohkem ruumi
 - **Aadressiriba** — YouTube’is otsimiseks tippige otsing või sisestage mis tahes veebiaadress selle saidi avamiseks
-- **Kontot nõudvad allalaadimised** — logige Avastas korra sisse ja Arroxy saab alla laadida videoid, mida Teie konto saab vaadata: Teie privaatseid videoid, vanusepiiranguga videoid, kui konto on vanuse kinnitanud, ning Teie loendeid Vaata hiljem ja Meeldinud videod. Logige seal sisse ka teistele saitidele ning nende allalaadimised kasutavad seda sisselogimist, kui vaja. Arroxy laadib siiski kõigepealt alla sisse logimata ja kasutab Teie Avasta sisselogimist ainult siis, kui allalaadimine ebaõnnestub viisil, mida konto saab parandada
+- **Kontot nõudvad allalaadimised** — logige Avastas korra sisse ja Creelbox saab alla laadida videoid, mida Teie konto saab vaadata: Teie privaatseid videoid, vanusepiiranguga videoid, kui konto on vanuse kinnitanud, ning Teie loendeid Vaata hiljem ja Meeldinud videod. Logige seal sisse ka teistele saitidele ning nende allalaadimised kasutavad seda sisselogimist, kui vaja. Creelbox laadib siiski kõigepealt alla sisse logimata ja kasutab Teie Avasta sisselogimist ainult siis, kui allalaadimine ebaõnnestub viisil, mida konto saab parandada
 - **Kasutage teisest kontot** — Avasta esimene ekraan selgitab, miks: kontoga allalaadimisel on teatav risk, et konto piiratakse. Logige Avastast sätetes välja, millal tahes soovite oma sisselogimised unustada
 - **Reklaamiblokeerija** — vaikimisi väljas. Üks klõps kilbil Avasta tööriistaribal blokeerib selle lehtedel reklaamid ja jälgijad, mõjutamata allalaadimisi. YouTube võib sisselogitud kontode puhul reklaamiblokeerijatele vastu töötada
 
@@ -154,23 +154,23 @@ _Viimati uuendatud: 2026-10-24._
 <details>
 <summary><strong>⚡ Töövoog</strong></summary>
 
-- **Globaalne allalaadimise kiirklahv** — kopeerige link mis tahes rakenduses ja vajutage `Ctrl+Shift+D` (macOS-is `Cmd+Shift+D`); Arroxy paneb selle teie aktiivse profiiliga järjekorda akent avamata ja teavitus kinnitab seda. Vaikimisi sees, ümberseotav
+- **Globaalne allalaadimise kiirklahv** — kopeerige link mis tahes rakenduses ja vajutage `Ctrl+Shift+D` (macOS-is `Cmd+Shift+D`); Creelbox paneb selle teie aktiivse profiiliga järjekorda akent avamata ja teavitus kinnitab seda. Vaikimisi sees, ümberseotav
 - **Paindlikud käivitusrežiimid** — valige juhitud üksikallalaadimine, esitusloendi/kanali valija, hulgi-URL-ide kleepimine, kiirallalaadimine salvestatud vaikeväärtustega või sirvimine ja allalaadimine Avastas
 - **Keskne allalaadimisjärjekord** — iga üksik-, esitusloendi-, hulgi- või kiirülesanne jõuab ühte kohta edenemise, peatamise, jätkamise, tühistamise, uuesti proovimise ja prioriteedi juhtimiseks
-- **Lõikelaua jälgimine** — kopeerige videolink ja see täidab URL-välja, kui Arroxysse tagasi tulete, koos nupuga **Võta tagasi**, kui te seda ei mõelnud. Kui Arroxy on hõivatud, ootab link, kuni olete tagasi URL-i vahekaardil (lülitage see välja sätetes)
+- **Lõikelaua jälgimine** — kopeerige videolink ja see täidab URL-välja, kui Creelboxsse tagasi tulete, koos nupuga **Võta tagasi**, kui te seda ei mõelnud. Kui Creelbox on hõivatud, ootab link, kuni olete tagasi URL-i vahekaardil (lülitage see välja sätetes)
 - **URL-ide automaatne puhastus** — eemaldab jälgimisparameetrid (`si`, `pp`, `utm_*`, `fbclid`, `gclid`) ja avab `youtube.com/redirect` lingid
 - **Salverežiim** — akna sulgemine hoiab allalaadimised taustal töös
 - **50 keelt** — tuvastab süsteemi lokaadi automaatselt, vahetatav igal ajal
 - **Esitusloendi sünkroonimine** — skannige esitusloend kohaliku kausta vastu uuesti, et juba allalaaditud videod vahele jätta; loob `.m3u` esitusloendifaili, mida uuendatakse iga video allalaadimisel
 - **Kiiruse ja tempo juhtimine** — piirake allalaadimise ribalaiust, määrake, mitu video osa laaditakse korraga, ning lisage päringutele viiteid eelseadistustega (*Väljas · Tasakaalustatud · Ettevaatlik · Kohandatud*)
 - **Failinime mallid** — nimetage allalaadimised oma viisil sümbolitega `{title}`, `{uploader}`, `{id}`, `{date}`, `{year}`, `{resolution}`, `{site}`, `{categories}`, `{artist}`, `{album}`, `{track}` ja `{playlist_index}`, globaalselt või allalaadimisprofiili kohta
-- **Allalaadimisi korraga ja automaatne uuesti proovimine** — valige, mitu järjekorras allalaadimist töötab samal ajal, ning laske Arroxyl proovida uuesti allalaadimist, mis sattus võrgu- või serveriprobleemi otsa, oodates enne iga katset kauem
+- **Allalaadimisi korraga ja automaatne uuesti proovimine** — valige, mitu järjekorras allalaadimist töötab samal ajal, ning laske Creelboxl proovida uuesti allalaadimist, mis sattus võrgu- või serveriprobleemi otsa, oodates enne iga katset kauem
 - **Esitusloendi üksuste profiilid** — määrake iga esitusloendi videole oma allalaadimisprofiil kogu loendi ühe sätte asemel, et ühe läbimisega saaks mõne arhiveerida täiskvaliteediga ja ülejäänud salvestada ainult helina
 - **Kiirallalaadimine töötab taustal** — link ilmub kohe Allalaadimistesse ja valmistatakse seal ette, märge nupuga **Kuva** kinnitab seda ja URL-väli tühjeneb järgmise lingi jaoks. Alustage nii palju, kui soovite, kuni varasemaid ette valmistatakse
-- **Allalaadimised ütlevad, mis vajab teid** — kui Arroxy ei suuda linki lugeda, ütleb selle rida põhjuse ja pakub lahendust: proovi uuesti, lülita küpsised sisse või logi Avastas sisse. Kui küpsised on väljas, proovib **Logi Avastas sisse** selle teie eest uuesti, kui olete sisse loginud. Teie laadimispiirist pikem esitusloend ootab oma real, et valiksite kõik, esimesed või ülevaatuse. Vahekaart Allalaadimised loendab teid ootavad read
-- **Laadige alla ainult osa videost** — valige vormingu ekraanil algus ja lõpp või peatükk ning Arroxy salvestab ainult selle vahemiku, nimetades selle video ID järel vahemikuga. Lõiked langevad lähimale võtmekaadrile; lülitage sisse täpne lõige, et selle asemel ümber kodeerida
+- **Allalaadimised ütlevad, mis vajab teid** — kui Creelbox ei suuda linki lugeda, ütleb selle rida põhjuse ja pakub lahendust: proovi uuesti, lülita küpsised sisse või logi Avastas sisse. Kui küpsised on väljas, proovib **Logi Avastas sisse** selle teie eest uuesti, kui olete sisse loginud. Teie laadimispiirist pikem esitusloend ootab oma real, et valiksite kõik, esimesed või ülevaatuse. Vahekaart Allalaadimised loendab teid ootavad read
+- **Laadige alla ainult osa videost** — valige vormingu ekraanil algus ja lõpp või peatükk ning Creelbox salvestab ainult selle vahemiku, nimetades selle video ID järel vahemikuga. Lõiked langevad lähimale võtmekaadrile; lülitage sisse täpne lõige, et selle asemel ümber kodeerida
 - **Eemalda lõpetatud allalaadimised** — valikuline: lõpetatud allalaadimine lahkub loendist 5 sekundit hiljem. Selle failid jäävad kettale ja ebaõnnestunud allalaadimised jäävad loendisse
-- **Suurus ja Puudub allalaadimistes** — sorteeritav veerg **Suurus** näitab, kui palju ruumi iga allalaadimine võtab, ja **Puudub** märgib failid, mis on Arroxyst väljaspool teisaldatud või kustutatud
+- **Suurus ja Puudub allalaadimistes** — sorteeritav veerg **Suurus** näitab, kui palju ruumi iga allalaadimine võtab, ja **Puudub** märgib failid, mis on Creelboxst väljaspool teisaldatud või kustutatud
 - **Aurora või Minimaalne, tume või hele** — klaaspaneelid liikuva taeva kohal või vaiksed ühtlased pinnad; vahetage jaluses. Arvutid ilma graafikakiirenduseta saavad Minimaalse automaatselt
 - **Maci menüüriba** — macOS-is avage Sätted (`Cmd+,`), määrake allalaadimiskiiruse piirang, vahetage stiili ja teemat ning avage logid või salvestage diagnostikafail menüüribalt
 - **Muutke profiili mis tahes allalaadimisest** — kohandage allalaadimist, seejärel uuendage profiili, millest see alguse sai (koos muutuste eelvaatega), või salvestage sätted uue profiilina. Profiili vahetamisel küsitakse, kas säilitada teie muudatused
@@ -194,7 +194,7 @@ _Viimati uuendatud: 2026-10-24._
 - **YouTube täies mahus** — videod, Shorts, kanalid, esitusloendid, YouTube Music ja taskuhäälingud on esmaklassilised allikad
 - **2000+ muud saiti** yt-dlp kaudu — Twitch, TikTok, Dailymotion, VK, SoundCloud, Bandcamp, archive.org, Streamable ja palju muud
 - **Ainult heli ja subtiitrid** töötavad igal toetatud saidil, mitte ainult YouTube’is
-- Kui sait muutub, avaldab yt-dlp parandusi iga nädal ja Arroxy uuendab binaarfaili käivitamisel automaatselt
+- Kui sait muutub, avaldab yt-dlp parandusi iga nädal ja Creelbox uuendab binaarfaili käivitamisel automaatselt
 
 </details>
 
@@ -207,13 +207,13 @@ _Viimati uuendatud: 2026-10-24._
 **Windows**
 
 ```bash
-winget install AntonioOrionus.Arroxy
+winget install AntonioOrionus.Creelbox
 ```
 
 **macOS**
 
 ```bash
-brew install --cask antonio-orionus/arroxy/arroxy
+brew install --cask MFayizE/creelbox/creelbox
 ```
 
 **Linux**
@@ -221,30 +221,30 @@ brew install --cask antonio-orionus/arroxy/arroxy
 AppImage:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/antonio-orionus/Arroxy/main/scripts/install.sh | sh -s -- --appimage
+curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
 ```
 
 Flatpak:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/antonio-orionus/Arroxy/main/scripts/install.sh | sh -s -- --flatpak
+curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
 Ehitused on ainult x86_64. Pole `curl`-i? Asendage `curl -fsSL` käsuga `wget -qO-`.
 
 | Platvorm | Otseallalaadimine |
 | --- | --- |
-| Windows | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-win-x64-Portable.exe) |
-| macOS | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-mac-x64.dmg) |
-| Linux | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-linux-x64.tar.gz) |
-| Verify | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/SHA256SUMS) |
+| Windows | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) |
+| macOS | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) |
+| Linux | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) |
+| Verify | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) |
 
-[**Kõik väljalaskefailid →**](https://github.com/antonio-orionus/Arroxy/releases/latest)
+[**Kõik väljalaskefailid →**](https://github.com/MFayizE/Creelbox/releases/latest)
 
 <details>
 <summary><strong><a id="windows-first-launch"></a>🪟 Windowsi esmakäivitus</strong></summary>
 
-Esmakäivitusel võite näha teadet **„Windows kaitses teie arvutit“** või **„Tundmatu väljaandja“.** See kehtib nii `Arroxy-win-x64-Setup.exe` kui ka `Arroxy-win-x64-Portable.exe` kohta. Arroxy on tasuta ja avatud lähtekoodiga ning Windowsi ehitused pole tasulise sertifikaadiga koodiallkirjastatud, mistõttu SmartScreen neid märgistab. See **ei tähenda** automaatselt, et Arroxy on ohtlik. Jätkamiseks:
+Esmakäivitusel võite näha teadet **„Windows kaitses teie arvutit“** või **„Tundmatu väljaandja“.** See kehtib nii `Creelbox-win-x64-Setup.exe` kui ka `Creelbox-win-x64-Portable.exe` kohta. Creelbox on tasuta ja avatud lähtekoodiga ning Windowsi ehitused pole tasulise sertifikaadiga koodiallkirjastatud, mistõttu SmartScreen neid märgistab. See **ei tähenda** automaatselt, et Creelbox on ohtlik. Jätkamiseks:
 
 <div align="center">
   <img src="../../build/win-smartscreen-more-info.png" width="46%" alt="SmartScreeni dialoog „Windows kaitses teie arvutit“ esiletõstetud lingiga „Lisateave“" />
@@ -256,29 +256,29 @@ Esmakäivitusel võite näha teadet **„Windows kaitses teie arvutit“** või 
 
 #### Kui Windows Defender märgistab faili või eemaldab selle
 
-Defenderi heuristika märgistab vahel allkirjastamata NSIS-installereid ja Electroni kaasaskantavaid rakendusi kahtlastena. Kui Defender paneb faili `Arroxy-win-x64-Setup.exe` või `Arroxy-win-x64-Portable.exe` karantiini, taastage see jaotisest **Windowsi turve → Viiruste ja ohtude kaitse → Kaitseajalugu**, seejärel lisage Arroxy käivitusfail lubatud üksusena jaotises **Sätete haldamine → Välistuste lisamine või eemaldamine**. Nagu SmartScreeni puhul, on põhjus puuduv väljaandja allkiri, mitte tuvastatud pahavara.
+Defenderi heuristika märgistab vahel allkirjastamata NSIS-installereid ja Electroni kaasaskantavaid rakendusi kahtlastena. Kui Defender paneb faili `Creelbox-win-x64-Setup.exe` või `Creelbox-win-x64-Portable.exe` karantiini, taastage see jaotisest **Windowsi turve → Viiruste ja ohtude kaitse → Kaitseajalugu**, seejärel lisage Creelbox käivitusfail lubatud üksusena jaotises **Sätete haldamine → Välistuste lisamine või eemaldamine**. Nagu SmartScreeni puhul, on põhjus puuduv väljaandja allkiri, mitte tuvastatud pahavara.
 
-> Laadige Arroxy alla ainult ametlikult GitHubi väljalaskeleheküljelt. Kui saite faili mõnelt teiselt veebisaidilt või kui selle saatis teile keegi, kustutage see ja laadige ametlikust allikast alla uus koopia. Lähtekood on avalik, seega saate seda vaadata või soovi korral Arroxy ise ehitada.
+> Laadige Creelbox alla ainult ametlikult GitHubi väljalaskeleheküljelt. Kui saite faili mõnelt teiselt veebisaidilt või kui selle saatis teile keegi, kustutage see ja laadige ametlikust allikast alla uus koopia. Lähtekood on avalik, seega saate seda vaadata või soovi korral Creelbox ise ehitada.
 
-Eelistate Scoopi? `scoop bucket add arroxy https://github.com/antonio-orionus/scoop-bucket && scoop install arroxy`
+Eelistate Scoopi? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`
 
 </details>
 
 <details>
 <summary><strong><a id="macos-first-launch"></a>🍎 macOS-i esmakäivitus</strong></summary>
 
-Arroxy macOS-i ehitused on ad hoc allkirjastatud, kuid Apple’i poolt notariaalselt kinnitamata, mistõttu Gatekeeper blokeerib esmakäivituse teatega *„Arroxy.app“ ei avatud — Apple ei saanud kontrollida, et „Arroxy.app“ oleks pahavarast vaba*. See tähendab, et macOS ei saa rakendust Apple’iga kontrollida, mitte seda, et failidega oleks midagi valesti. Homebrew’ga installimine väldib seda dialoogi täielikult. Kui kasutasite DMG-d, kustutab selle üks Terminali käsk:
+Creelbox macOS-i ehitused on ad hoc allkirjastatud, kuid Apple’i poolt notariaalselt kinnitamata, mistõttu Gatekeeper blokeerib esmakäivituse teatega *„Creelbox.app“ ei avatud — Apple ei saanud kontrollida, et „Creelbox.app“ oleks pahavarast vaba*. See tähendab, et macOS ei saa rakendust Apple’iga kontrollida, mitte seda, et failidega oleks midagi valesti. Homebrew’ga installimine väldib seda dialoogi täielikult. Kui kasutasite DMG-d, kustutab selle üks Terminali käsk:
 
 <div align="center">
-  <img src="../../build/macOS-warning-Arroxy-is-damaged.png" width="42%" alt="macOS dialog saying Arroxy.app is damaged and cannot be opened" />
+  <img src="../../build/macOS-warning-Creelbox-is-damaged.png" width="42%" alt="macOS dialog saying Creelbox.app is damaged and cannot be opened" />
 </div>
 
-1. Lohistage `Arroxy.app` ühendatud DMG-st kausta `/Applications`.
+1. Lohistage `Creelbox.app` ühendatud DMG-st kausta `/Applications`.
 2. Avage Terminal ja käivitage need kaks käsku:
 
 ```bash
-xattr -dr com.apple.quarantine /Applications/Arroxy.app
-open /Applications/Arroxy.app
+xattr -dr com.apple.quarantine /Applications/Creelbox.app
+open /Applications/Creelbox.app
 ```
 
 Esimene käsk eemaldab karantiiniatribuudi, mille macOS faili allalaadimisel lisas; teine käivitab rakenduse. Tavaliselt pole `sudo`-d vaja, sest kaustas `/Applications` olev koopia kuulub teile — lisage see ainult siis, kui saate õiguste tõrke.
@@ -292,12 +292,12 @@ Esimene käsk eemaldab karantiiniatribuudi, mille macOS faili allalaadimisel lis
 <details>
 <summary><strong><a id="why-warning"></a>⚠️ Miks võite hoiatust näha</strong></summary>
 
-Arroxy on avatud lähtekoodiga ja GPLv3 litsentsiga. Windowsi ja macOS-i ehitused **pole koodiallkirjastatud** — Apple Developer ID ja Windows EV koodiallkirjastamise sertifikaadid maksavad kumbki sadu dollareid aastas, mida sõltumatu projekt maksab oma taskust. Ilma nende allkirjadeta hoiatavad Windows SmartScreen ja macOS Gatekeeper teid esmakäivitusel. Hoiatused tähendavad, et *teie operatsioonisüsteem ei tunne väljaandjat ära* — need ei tähenda, et Arroxy oleks pahavara.
+Creelbox on avatud lähtekoodiga ja GPLv3 litsentsiga. Windowsi ja macOS-i ehitused **pole koodiallkirjastatud** — Apple Developer ID ja Windows EV koodiallkirjastamise sertifikaadid maksavad kumbki sadu dollareid aastas, mida sõltumatu projekt maksab oma taskust. Ilma nende allkirjadeta hoiatavad Windows SmartScreen ja macOS Gatekeeper teid esmakäivitusel. Hoiatused tähendavad, et *teie operatsioonisüsteem ei tunne väljaandjat ära* — need ei tähenda, et Creelbox oleks pahavara.
 
-Kolm viisi Arroxy ise kontrollida, kasvava põhjalikkuse järjekorras:
+Kolm viisi Creelbox ise kontrollida, kasvava põhjalikkuse järjekorras:
 
-- **Lugege lähtekoodi.** Iga rida on [GitHubis](https://github.com/antonio-orionus/Arroxy) ja saate [selle lähtekoodist ehitada](#tech).
-- **Kontrollige SHA256.** Võrrelge oma faili avaldatud [`SHA256SUMS`](https://github.com/antonio-orionus/Arroxy/releases/latest/download/SHA256SUMS) failiga — vt allpool [Kontrollige oma allalaadimist](#verify).
+- **Lugege lähtekoodi.** Iga rida on [GitHubis](https://github.com/MFayizE/Creelbox) ja saate [selle lähtekoodist ehitada](#tech).
+- **Kontrollige SHA256.** Võrrelge oma faili avaldatud [`SHA256SUMS`](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) failiga — vt allpool [Kontrollige oma allalaadimist](#verify).
 - **Tehke kolmanda osapoole skannimine.** Laadige fail üles teenusesse [VirusTotal](https://www.virustotal.com).
 
 </details>
@@ -312,14 +312,14 @@ AppImage’id käivituvad otse — installimist pole vaja. Peate faili vaid käi
 **Terminal:**
 
 ```bash
-chmod +x Arroxy-linux-x64.AppImage
-./Arroxy-linux-x64.AppImage
+chmod +x Creelbox-linux-x64.AppImage
+./Creelbox-linux-x64.AppImage
 ```
 
 Kui käivitamine ikka ebaõnnestub, käivitage see ühendamata — FUSE-paketti pole vaja:
 
 ```bash
-./Arroxy-linux-x64.AppImage --appimage-extract-and-run
+./Creelbox-linux-x64.AppImage --appimage-extract-and-run
 ```
 
 **Valikuline töölauaintegratsioon:** installige [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher) üks kord ja iga AppImage, mida topeltklõpsate, registreeritakse automaatselt teie käivitusmenüüsse — käsitsi `.desktop` faili pole vaja.
@@ -329,8 +329,8 @@ Kui käivitamine ikka ebaõnnestub, käivitage see ühendamata — FUSE-paketti 
 `.tar.gz` ehitus on sama rakendus ilma AppImage’i ümbriseta — pakkige see kuhu tahes lahti ja käivitage. Installerit ega FUSE-paketti pole vaja.
 
 ```bash
-tar xzf Arroxy-linux-x64.tar.gz
-./Arroxy-linux-x64/arroxy
+tar xzf Creelbox-linux-x64.tar.gz
+./Creelbox-linux-x64/creelbox
 ```
 
 **Väljalaskelehe Linuxi allalaadimised on ainult x86_64.** ARM64 masinatel (Raspberry Pi, Asahi Linux) Flatpak küll installitakse, kuid käivitamisel tekib tõrge `bwrap: execvp ldconfig: Exec format error`.
@@ -345,19 +345,19 @@ Iga väljalase avaldab binaarfailide kõrval faili `SHA256SUMS`. Et kontrollida,
 **Windows (PowerShell või käsuviip):**
 
 ```powershell
-certutil -hashfile Arroxy-win-x64-Setup.exe SHA256
+certutil -hashfile Creelbox-win-x64-Setup.exe SHA256
 ```
 
 **macOS (Terminal):**
 
 ```bash
-shasum -a 256 Arroxy-mac-arm64.dmg
+shasum -a 256 Creelbox-mac-arm64.dmg
 ```
 
 **Linux (Terminal):**
 
 ```bash
-sha256sum Arroxy-linux-x64.AppImage
+sha256sum Creelbox-linux-x64.AppImage
 ```
 
 Soovite kolmanda osapoole pahavaraskannimist? Laadige fail üles teenusesse [VirusTotal](https://www.virustotal.com). Mõned üldise heuristika märgistused väiksematelt mootoritelt on allkirjastamata Electroni rakenduste puhul tavalised; suurte mootorite laialdased tuvastused oleksid tõsine mure.
@@ -381,11 +381,11 @@ Soovite kolmanda osapoole pahavaraskannimist? Laadige fail üles teenusesse [Vir
 
 ---
 
-## <a id="why"></a>⚖️ Miks Arroxy
+## <a id="why"></a>⚖️ Miks Creelbox
 
 Võrdlus levinumate alternatiividega:
 
-|            | Arroxy | Typical free yt-dlp GUI | 4K Video Downloader | JDownloader |     Online converters      | Browser extensions |
+|            | Creelbox | Typical free yt-dlp GUI | 4K Video Downloader | JDownloader |     Online converters      | Browser extensions |
 | ---------- | :----: | :---------------------: | :-----------------: | :---------: | :------------------------: | :----------------: |
 | Sisseehitatud brauser (sirvimine, sisselogimine, allalaadimine) |   ✅   |           ❌            |         ⚠️          |     ❌      |             ❌             |        N/A         |
 | Videod, mida Teie enda konto saab vaadata, ilma küpsiseid eksportimata |   ✅   |           ⚠️            |         ⚠️          |     ⚠️      |             ❌             |         ⚠️         |
@@ -398,13 +398,13 @@ Võrdlus levinumate alternatiividega:
 
 ⚠️ = osaliselt või ainult tasulises versioonis. 4K Video Downloaderi rakendusesisene sisselogimine privaatsete videote jaoks on tasuline funktsioon; enamik tasuta yt-dlp graafilisi kasutajaliideseid aktsepteerib ainult küpsisefaili või loeb teie veebibrauseri küpsiseid.
 
-Arroxy on loodud ühe asja jaoks: puhas kohalik fail, olgu siis URL-i kleepimise või video leidmise kaudu Avastas. Ei mingeid müügitrikke, ei mingit andmekogumist.
+Creelbox on loodud ühe asja jaoks: puhas kohalik fail, olgu siis URL-i kleepimise või video leidmise kaudu Avastas. Ei mingeid müügitrikke, ei mingit andmekogumist.
 
 ### <a id="why-explore"></a>🧭 Mida tavaline yt-dlp ümbris ei oska: vahekaart Avasta
 
-Enamik tasuta YouTube’i allalaadijaid on lihtsalt URL-i kast yt-dlp peal. Arroxy kasutab samuti yt-dlp-d, kuid sellel on ka **Avasta** — rakendusse sisseehitatud brauser, mis avab YouTube’i või mis tahes muu saidi. Avasta lisab selle, mida URL-i kast ei suuda:
+Enamik tasuta YouTube’i allalaadijaid on lihtsalt URL-i kast yt-dlp peal. Creelbox kasutab samuti yt-dlp-d, kuid sellel on ka **Avasta** — rakendusse sisseehitatud brauser, mis avab YouTube’i või mis tahes muu saidi. Avasta lisab selle, mida URL-i kast ei suuda:
 
-- **Videod, mida Teie konto saab vaadata, ilma küpsiseid eksportimata** — Teie privaatsed videod, Teie loendid Vaata hiljem ja Meeldinud videod, vanusepiiranguga videod vanuse kinnitanud kontol ning teiste saitide lehed, mis nõuavad sisselogimist. Tavaline ümbris vajab cookies.txt eksporti või loeb Teie veebibrauseri küpsiseid. Arroxys logite Avastas korra sisse ja ülejäänu teeb rakendus
+- **Videod, mida Teie konto saab vaadata, ilma küpsiseid eksportimata** — Teie privaatsed videod, Teie loendid Vaata hiljem ja Meeldinud videod, vanusepiiranguga videod vanuse kinnitanud kontol ning teiste saitide lehed, mis nõuavad sisselogimist. Tavaline ümbris vajab cookies.txt eksporti või loeb Teie veebibrauseri küpsiseid. Creelboxs logite Avastas korra sisse ja ülejäänu teeb rakendus
 - **Linke pole vaja kopeerida** — leidke video, esitusloend või kanal Avastas ja laadige see alla ühe klõpsuga või paremklõpsake mis tahes linki lehel
 - **Reklaamiblokeerija, kui seda soovite** — üks klõps kilbil blokeerib reklaamid ja jälgijad Avasta lehtedel
 
@@ -414,7 +414,7 @@ Enamik tasuta YouTube’i allalaadijaid on lihtsalt URL-i kast yt-dlp peal. Arro
 
 Allalaadimised tuuakse otse [yt-dlp](https://github.com/yt-dlp/yt-dlp) abil YouTube’ist teie valitud kausta — midagi ei suunata läbi kolmanda osapoole serveri. Vaatamisajalugu, allalaadimisajalugu, URL-id ja failide sisu jäävad teie seadmesse.
 
-**Jälgimist pole.** Arroxy saadab ainult anonüümseid aruandeid, mis aitavad meil kasutajaid loendada ja probleeme lahendada — mitte kunagi Teie linke, videoid, faile ega kontoandmeid. Saate neid sätetes hallata.
+**Jälgimist pole.** Creelbox saadab ainult anonüümseid aruandeid, mis aitavad meil kasutajaid loendada ja probleeme lahendada — mitte kunagi Teie linke, videoid, faile ega kontoandmeid. Saate neid sätetes hallata.
 
 Avasta hoiab oma sisselogimisi Teie brauserist eraldi ning logite alati sisse saidi enda lehel. Allalaadimine kasutab sisselogimist ainult vastava saidi jaoks, loeb selle iga kord uuesti ja kustutab pärast oma koopia. Avastast sätete kaudu väljalogimine eemaldab salvestatud sisselogimised.
 
@@ -430,9 +430,9 @@ Jah — GPLv3 litsents, ei mingit tasulist versiooni, ei mingeid funktsioonipiir
 </details>
 
 <details>
-<summary><strong>Mille poolest erineb Arroxy teistest yt-dlp graafilistest kasutajaliidestest?</strong></summary>
+<summary><strong>Mille poolest erineb Creelbox teistest yt-dlp graafilistest kasutajaliidestest?</strong></summary>
 
-Enamik tasuta yt-dlp graafilisi kasutajaliideseid on ümbrised, mis võtavad vastu ainult lingi. Arroxy lisab **Avasta** — rakendusse sisseehitatud brauseri, mis avab YouTube’i või mis tahes muu saidi: sirvite ja laadite alla linke kopeerimata ning logite seal korra sisse, et alla laadida videoid, mida Teie konto saab vaadata, näiteks Teie privaatseid videoid ning loendeid Vaata hiljem ja Meeldinud videod, ilma küpsiseid eksportimata. Vt [Miks Arroxy](#why).
+Enamik tasuta yt-dlp graafilisi kasutajaliideseid on ümbrised, mis võtavad vastu ainult lingi. Creelbox lisab **Avasta** — rakendusse sisseehitatud brauseri, mis avab YouTube’i või mis tahes muu saidi: sirvite ja laadite alla linke kopeerimata ning logite seal korra sisse, et alla laadida videoid, mida Teie konto saab vaadata, näiteks Teie privaatseid videoid ning loendeid Vaata hiljem ja Meeldinud videod, ilma küpsiseid eksportimata. Vt [Miks Creelbox](#why).
 
 </details>
 
@@ -453,21 +453,21 @@ Jah. Valige vormingumenüüs *ainult heli* ja valige MP3, M4A/AAC, Opus või WAV
 <details>
 <summary><strong>Kuidas laadida alla videoid, mis nõuavad YouTube’i kontot?</strong></summary>
 
-Logige vahekaardil Avasta korra sisse. Arroxy saab siis alla laadida videoid, mida Teie konto saab vaadata: Teie privaatseid videoid, vanusepiiranguga videoid, kui konto on vanuse kinnitanud, ning Teie loendeid Vaata hiljem ja Meeldinud videod. See kasutab sisselogimist ainult siis, kui allalaadimine ebaõnnestub viisil, mida konto saab parandada; kõik muu laaditakse alla nagu varem. See on valik **Avasta sisselogimine**, mis on küpsiste sätetes esimesena loetletud ja märgitud kui Soovitatav ning mille Arroxy valib Teie eest, kui Avasta esimest korda avate. yt-dlp wiki märgib, et [sisselogitud automatiseerimine võib Google’i konto märgistada](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), seega on teisene konto turvalisem valik.
+Logige vahekaardil Avasta korra sisse. Creelbox saab siis alla laadida videoid, mida Teie konto saab vaadata: Teie privaatseid videoid, vanusepiiranguga videoid, kui konto on vanuse kinnitanud, ning Teie loendeid Vaata hiljem ja Meeldinud videod. See kasutab sisselogimist ainult siis, kui allalaadimine ebaõnnestub viisil, mida konto saab parandada; kõik muu laaditakse alla nagu varem. See on valik **Avasta sisselogimine**, mis on küpsiste sätetes esimesena loetletud ja märgitud kui Soovitatav ning mille Creelbox valib Teie eest, kui Avasta esimest korda avate. yt-dlp wiki märgib, et [sisselogitud automatiseerimine võib Google’i konto märgistada](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), seega on teisene konto turvalisem valik.
 
 </details>
 
 <details>
 <summary><strong>Kas see töötab edasi, kui YouTube midagi muudab?</strong></summary>
 
-yt-dlp uuendatakse käivitamisel automaatselt ja Arroxy avaldab parandusi kiiresti, kui YouTube midagi muudab. Kui allalaadimine nõuab sisselogimist, kasutab Arroxy Teie Avasta sisselogimist, kui olete seal sisse loginud, ning küpsiste sätetes on saadaval küpsised failist või Teie brauserist.
+yt-dlp uuendatakse käivitamisel automaatselt ja Creelbox avaldab parandusi kiiresti, kui YouTube midagi muudab. Kui allalaadimine nõuab sisselogimist, kasutab Creelbox Teie Avasta sisselogimist, kui olete seal sisse loginud, ning küpsiste sätetes on saadaval küpsised failist või Teie brauserist.
 
 </details>
 
 <details>
-<summary><strong>Millistes keeltes Arroxy saadaval on?</strong></summary>
+<summary><strong>Millistes keeltes Creelbox saadaval on?</strong></summary>
 
-50 keelt kohe karbist: Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文. Arroxy tuvastab esmakäivitusel teie operatsioonisüsteemi keele automaatselt ja saate igal ajal tööriistaribal keelevalijast vahetada. Käitusaja lokaadi JSON asub kaustas src/shared/i18n/locales/ ja tõlkijatele mõeldud PO-kataloogid kaustas i18n/locales/ — panustamiseks avage GitHubis PR.
+50 keelt kohe karbist: Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文. Creelbox tuvastab esmakäivitusel teie operatsioonisüsteemi keele automaatselt ja saate igal ajal tööriistaribal keelevalijast vahetada. Käitusaja lokaadi JSON asub kaustas src/shared/i18n/locales/ ja tõlkijatele mõeldud PO-kataloogid kaustas i18n/locales/ — panustamiseks avage GitHubis PR.
 
 </details>
 
@@ -488,7 +488,7 @@ Jah — mõlemat. Kleepige esitusloendi URL või kanali URL (nt `youtube.com/@ha
 <details>
 <summary><strong>macOS ütleb „rakendus on kahjustatud“ — mida teha?</strong></summary>
 
-See on macOS Gatekeeper, mis blokeerib allkirjastamata rakenduse, mitte tegelik kahjustus. Vt [macOS-i esmakäivitus](#macos-first-launch) Terminali käskude kohta, mis eemaldavad karantiini ja käivitavad Arroxy.
+See on macOS Gatekeeper, mis blokeerib allkirjastamata rakenduse, mitte tegelik kahjustus. Vt [macOS-i esmakäivitus](#macos-first-launch) Terminali käskude kohta, mis eemaldavad karantiini ja käivitavad Creelbox.
 
 </details>
 
@@ -512,15 +512,15 @@ Alles planeeritud — ligikaudu prioriteedi järjekorras:
 | **Tugevam uuesti proovimise taastamine** | Uus uuesti proovimise tee allalaadimistele, mille katkestasid ebausaldusväärsed või problemaatilised internetiühendused |
 | **Täielik allalaadimishalduri sahtel** | Muutke järjekorra sahtel täielikumaks halduriks, sealhulgas järjekorra üksuste sihtkaustade muutmise võimalusega |
 | **Ajastatud allalaadimised** | Alustage järjekorda määratud ajal (öised käivitused) |
-| **AUR-pakett** | Installige Arch Linuxile ja Omarchyle käsuga `yay -S arroxy-bin` |
+| **AUR-pakett** | Installige Arch Linuxile ja Omarchyle käsuga `yay -S creelbox-bin` |
 
 On teil funktsioon meeles? [Avage taotlus](../../../../issues) — kogukonna sisend kujundab prioriteeti.
 
 ---
 
-## <a id="support"></a>💖 Toeta Arroxyt
+## <a id="support"></a>💖 Toeta Creelboxt
 
-Arroxy on tasuta ja GPLv3 litsentsiga — ei mingeid reklaame, jälgimist ega tasulist versiooni. Kui see säästab Teie aega, saate arendust toetada Bitcoini, Trony või Ethereumiga: aadressid on failis [DONATE.md](../../DONATE.md), mis on nende ainus ametlik allikas. Arroxy ei saada Teile kunagi aadressi e-posti ega otsesõnumiga. Hoidla tähistamine tärniga, vigadest teatamine ja tõlgete parandamine aitavad sama palju.
+Creelbox on tasuta ja GPLv3 litsentsiga — ei mingeid reklaame, jälgimist ega tasulist versiooni. Kui see säästab Teie aega, saate arendust toetada Bitcoini, Trony või Ethereumiga: aadressid on failis [DONATE.md](../../DONATE.md), mis on nende ainus ametlik allikas. Creelbox ei saada Teile kunagi aadressi e-posti ega otsesõnumiga. Hoidla tähistamine tärniga, vigadest teatamine ja tõlgete parandamine aitavad sama palju.
 
 <a href="../../DONATE.md"><img src="https://img.shields.io/badge/Bitcoin-DONATE.md-F7931A?style=for-the-badge&logo=bitcoin&logoColor=white" alt="Bitcoin donation address" /></a> <a href="../../DONATE.md"><img src="https://img.shields.io/badge/Tron-DONATE.md-EF0027?style=for-the-badge&logo=tron&logoColor=white" alt="Tron donation address" /></a> <a href="../../DONATE.md"><img src="https://img.shields.io/badge/Ethereum-DONATE.md-3C3C3D?style=for-the-badge&logo=ethereum&logoColor=white" alt="Ethereum donation address" /></a>
 
@@ -569,7 +569,7 @@ brew install mise
 xcode-select --install
 ```
 
-Pärast kloonimist käivitage kloonitud kaustas `mise trust && mise install`. Kui teie kest juba kasutab `fnm`, `nvm` või Homebrew Bunit, aktiveerige mise failis `~/.zshrc`, et Arroxy saaks Node.js 24.21.0 ja Bun 1.4.2:
+Pärast kloonimist käivitage kloonitud kaustas `mise trust && mise install`. Kui teie kest juba kasutab `fnm`, `nvm` või Homebrew Bunit, aktiveerige mise failis `~/.zshrc`, et Creelbox saaks Node.js 24.21.0 ja Bun 1.4.2:
 
 ```bash
 printf '
@@ -596,8 +596,8 @@ sudo apt install -y xvfb
 ### Kloonimine ja käivitamine
 
 ```bash
-git clone https://github.com/antonio-orionus/Arroxy
-cd Arroxy
+git clone https://github.com/MFayizE/Creelbox
+cd Creelbox
 mise trust
 mise install           # recommended; skip if you manually activated the pinned tools
 bun run bootstrap
@@ -624,33 +624,33 @@ bun run dist:win     # package Windows targets when run on a supported host
 <details>
 <summary><strong>🖥️ App won't open / no window appears</strong></summary>
 
-The Arroxy process starts but no window shows up. Most often this is a GPU driver hang during startup. Try, in order:
+The Creelbox process starts but no window shows up. Most often this is a GPU driver hang during startup. Try, in order:
 
 **1. Check the log.** It records startup, GPU info, and any crash. Path:
 
 | Platform | Path                             |
 | -------- | -------------------------------- |
-| Windows  | `%APPDATA%\arroxy\logs\main.log` |
-| macOS    | `~/Library/Logs/arroxy/main.log` |
-| Linux    | `~/.config/arroxy/logs/main.log` |
+| Windows  | `%APPDATA%\creelbox\logs\main.log` |
+| macOS    | `~/Library/Logs/creelbox/main.log` |
+| Linux    | `~/.config/creelbox/logs/main.log` |
 
 **2. Launch with hardware acceleration disabled.** Open a terminal / Command Prompt and run the executable with a flag:
 
 ```bash
 # Windows (Portable) — PowerShell, run from the folder containing the exe
-.\Arroxy-win-x64-Portable.exe --disable-gpu
+.\Creelbox-win-x64-Portable.exe --disable-gpu
 
 # Windows (Portable) — Command Prompt (cmd.exe), from the same folder
-Arroxy-win-x64-Portable.exe --disable-gpu
+Creelbox-win-x64-Portable.exe --disable-gpu
 
 # Windows (Installed) — works in both PowerShell and cmd.exe
-"%LOCALAPPDATA%\Programs\Arroxy\Arroxy.exe" --disable-gpu
+"%LOCALAPPDATA%\Programs\Creelbox\Creelbox.exe" --disable-gpu
 
 # macOS
-/Applications/Arroxy.app/Contents/MacOS/Arroxy --disable-gpu
+/Applications/Creelbox.app/Contents/MacOS/Creelbox --disable-gpu
 
 # Linux (AppImage)
-./Arroxy-linux-x64.AppImage --disable-gpu
+./Creelbox-linux-x64.AppImage --disable-gpu
 ```
 
 If that works, the GPU/driver is the cause. Make the change permanent (next step).
@@ -659,12 +659,12 @@ If that works, the GPU/driver is the cause. Make the change permanent (next step
 
 | Platform | Path                                             |
 | -------- | ------------------------------------------------ |
-| Windows  | `%APPDATA%\arroxy\argv.json`                     |
-| macOS    | `~/Library/Application Support/arroxy/argv.json` |
-| Linux    | `~/.config/arroxy/argv.json`                     |
+| Windows  | `%APPDATA%\creelbox\argv.json`                     |
+| macOS    | `~/Library/Application Support/creelbox/argv.json` |
+| Linux    | `~/.config/creelbox/argv.json`                     |
 
 On Flatpak, both `main.log` and `argv.json` live under
-`~/.var/app/io.github.antonio_orionus.Arroxy/config/arroxy/`
+`~/.var/app/io.github.MFayizE.Creelbox/config/creelbox/`
 (for example `logs/main.log`).
 
 With contents:
@@ -673,7 +673,7 @@ With contents:
 { "disable-hardware-acceleration": true }
 ```
 
-Arroxy reads this before opening any window, so it works even when the window never appeared.
+Creelbox reads this before opening any window, so it works even when the window never appeared.
 
 **4. Other flags worth trying** (combine if needed): `--disable-software-rasterizer`, `--disable-gpu-sandbox`, `--in-process-gpu`.
 
@@ -687,15 +687,15 @@ Arroxy reads this before opening any window, so it works even when the window ne
 
 ## <a id="terms"></a>📜 Kasutustingimused
 
-Arroxy on tööriist ainult isiklikuks, privaatseks kasutamiseks. Vastutate üksnes selle eest, et teie allalaadimised vastaksid YouTube’i [teenusetingimustele](https://www.youtube.com/t/terms) ja teie jurisdiktsiooni autoriõiguse seadustele. Ärge kasutage Arroxyt sisu allalaadimiseks, reprodutseerimiseks ega levitamiseks, mille kasutamise õigust teil pole. Arendajad ei vastuta kuritarvitamise eest.
+Creelbox on tööriist ainult isiklikuks, privaatseks kasutamiseks. Vastutate üksnes selle eest, et teie allalaadimised vastaksid YouTube’i [teenusetingimustele](https://www.youtube.com/t/terms) ja teie jurisdiktsiooni autoriõiguse seadustele. Ärge kasutage Creelboxt sisu allalaadimiseks, reprodutseerimiseks ega levitamiseks, mille kasutamise õigust teil pole. Arendajad ei vastuta kuritarvitamise eest.
 
 ## Star History
 
-<a href="https://www.star-history.com/?repos=antonio-orionus%2FArroxy&type=timeline&legend=top-left">
+<a href="https://www.star-history.com/?repos=MFayizE%2FCreelbox&type=timeline&legend=top-left">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=antonio-orionus/Arroxy&type=timeline&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=antonio-orionus/Arroxy&type=timeline&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=antonio-orionus/Arroxy&type=timeline&legend=top-left" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&legend=top-left" />
  </picture>
 </a>
 

@@ -223,7 +223,7 @@ describe('QueueService — download-time escalation', () => {
 		// wait for it: removing the folder while the job's own removal is running
 		// fails with EPERM on Windows.
 		await vi.waitFor(() => expect(recentJobs.push).toHaveBeenCalledOnce())
-		await expect(fs.access(path.join(dir, '.arroxy-temp'))).rejects.toMatchObject({code: 'ENOENT'})
+		await expect(fs.access(path.join(dir, '.creelbox-temp'))).rejects.toMatchObject({code: 'ENOENT'})
 		// Backstop for a virus scanner or indexer still holding a handle.
 		await fs.rm(dir, {recursive: true, force: true, maxRetries: 5, retryDelay: 100})
 	})

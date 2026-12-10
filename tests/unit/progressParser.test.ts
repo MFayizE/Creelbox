@@ -338,10 +338,10 @@ describe('ProgressParser — subtitle-only progress', () => {
 		const parser = new ProgressParser(vi.fn(), vi.fn(), emitArtifact)
 		const active = makeActive(BASE_INPUT_SINGLE_FORMAT)
 
-		parser.consume(active, '[download] Destination: /tmp/.arroxy-temp/job/video.en.srt')
-		parser.consume(active, '[MoveFiles] Moving file "/tmp/.arroxy-temp/job/video.en.srt" to "/tmp/video.en.srt"')
+		parser.consume(active, '[download] Destination: /tmp/.creelbox-temp/job/video.en.srt')
+		parser.consume(active, '[MoveFiles] Moving file "/tmp/.creelbox-temp/job/video.en.srt" to "/tmp/video.en.srt"')
 
-		expect(emitArtifact).toHaveBeenCalledWith({jobId: 'job-1', path: '/tmp/video.en.srt', kind: 'subtitle', fromPath: '/tmp/.arroxy-temp/job/video.en.srt', at: '2024-01-01T00:00:00.000Z'})
+		expect(emitArtifact).toHaveBeenCalledWith({jobId: 'job-1', path: '/tmp/video.en.srt', kind: 'subtitle', fromPath: '/tmp/.creelbox-temp/job/video.en.srt', at: '2024-01-01T00:00:00.000Z'})
 	})
 
 	it('records generated sidecar files for completion instead of emitting them early', () => {
@@ -351,24 +351,24 @@ describe('ProgressParser — subtitle-only progress', () => {
 
 		parser.consume(active, '[info] Writing video description to: /tmp/video.description')
 		parser.consume(active, '[info] Writing video metadata as JSON to: /tmp/video.info.json')
-		parser.consume(active, '[info] Writing video thumbnail 41 to: /tmp/.arroxy-temp/video.webp')
-		parser.consume(active, '[MoveFiles] Moving file "/tmp/.arroxy-temp/video.webp" to "/tmp/video.webp"')
+		parser.consume(active, '[info] Writing video thumbnail 41 to: /tmp/.creelbox-temp/video.webp')
+		parser.consume(active, '[MoveFiles] Moving file "/tmp/.creelbox-temp/video.webp" to "/tmp/video.webp"')
 
 		// A thumbnail can be written and then deleted by an embed, so sidecars
 		// are reported at completion, once it is known they are still on disk.
 		expect(emitArtifact).toHaveBeenCalledTimes(1)
-		expect(emitArtifact).toHaveBeenCalledWith(expect.objectContaining({path: '/tmp/video.webp', fromPath: '/tmp/.arroxy-temp/video.webp'}))
+		expect(emitArtifact).toHaveBeenCalledWith(expect.objectContaining({path: '/tmp/video.webp', fromPath: '/tmp/.creelbox-temp/video.webp'}))
 		expect(active.sidecarPaths).toEqual(['/tmp/video.description', '/tmp/video.info.json', '/tmp/video.webp'])
 	})
 
 	it('marks cached probe info-json artifact events as internal', () => {
 		const emitArtifact = vi.fn()
 		const parser = new ProgressParser(vi.fn(), vi.fn(), emitArtifact)
-		const active = makeActive({...BASE_INPUT_SINGLE_FORMAT, probeInfoJsonPath: '/tmp/.arroxy/probe.info.json'})
+		const active = makeActive({...BASE_INPUT_SINGLE_FORMAT, probeInfoJsonPath: '/tmp/.creelbox/probe.info.json'})
 
-		parser.consume(active, '[info] Writing video metadata as JSON to: /tmp/.arroxy/probe.info.json')
+		parser.consume(active, '[info] Writing video metadata as JSON to: /tmp/.creelbox/probe.info.json')
 
-		expect(emitArtifact).toHaveBeenCalledWith({jobId: 'job-1', path: '/tmp/.arroxy/probe.info.json', kind: 'companion', at: '2024-01-01T00:00:00.000Z', internal: true})
+		expect(emitArtifact).toHaveBeenCalledWith({jobId: 'job-1', path: '/tmp/.creelbox/probe.info.json', kind: 'companion', at: '2024-01-01T00:00:00.000Z', internal: true})
 	})
 })
 
@@ -405,11 +405,11 @@ describe('ProgressParser — paths relative to the run folder', () => {
 	}
 
 	it('resolves destinations, merges and moves against the run folder', () => {
-		const {active, emitArtifact} = consumeInRun(['[download] Destination: .arroxy-temp/abc/Clip.f398.mp4', '[download] Destination: Clip.en.srt', '[Merger] Merging formats into ".arroxy-temp/abc/Clip.mp4"', '[MoveFiles] Moving file ".arroxy-temp/abc/Clip.mp4" to "Clip.mp4"'])
+		const {active, emitArtifact} = consumeInRun(['[download] Destination: .creelbox-temp/abc/Clip.f398.mp4', '[download] Destination: Clip.en.srt', '[Merger] Merging formats into ".creelbox-temp/abc/Clip.mp4"', '[MoveFiles] Moving file ".creelbox-temp/abc/Clip.mp4" to "Clip.mp4"'])
 
-		expect(active.mediaComponentPaths).toEqual([inRun('.arroxy-temp/abc/Clip.f398.mp4')])
+		expect(active.mediaComponentPaths).toEqual([inRun('.creelbox-temp/abc/Clip.f398.mp4')])
 		expect(active.mediaPath).toBe(inRun('Clip.mp4'))
-		expect(emitArtifact).toHaveBeenCalledWith(expect.objectContaining({path: inRun('Clip.mp4'), fromPath: inRun('.arroxy-temp/abc/Clip.mp4')}))
+		expect(emitArtifact).toHaveBeenCalledWith(expect.objectContaining({path: inRun('Clip.mp4'), fromPath: inRun('.creelbox-temp/abc/Clip.mp4')}))
 	})
 
 	it('resolves already-downloaded media, remux targets and sidecar artifacts against the run folder', () => {

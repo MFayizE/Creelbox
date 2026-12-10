@@ -68,7 +68,7 @@ function isUnpackagedE2eRun(gate: LaunchGate): boolean {
 
 // Set to 1 by an E2E spec that answers each request itself, through the
 // window's IPC, as the user would. Read only in an unpackaged E2E run.
-export const E2E_MANUAL_CLIENT_APPROVAL_VAR = 'ARROXY_E2E_MANUAL_CLIENT_APPROVAL'
+export const E2E_MANUAL_CLIENT_APPROVAL_VAR = 'CREELBOX_E2E_MANUAL_CLIENT_APPROVAL'
 
 // Clients are allowed at once only in an unpackaged E2E run that does not
 // answer requests itself, so a packaged build never approves on its own.

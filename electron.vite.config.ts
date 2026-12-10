@@ -17,7 +17,7 @@ const {version} = require('./package.json') as {version: string}
 // `D:\\...` / `C:/...` — those must be treated as internal too, otherwise the
 // bundler keeps them as raw `require('D:\\a\\...')` calls that no other
 // machine can resolve. CI runner path `D:\\a\\<repo>\\<repo>\\src\\...` was
-// the original failure mode (Arroxy v0.3.2-beta.6 release).
+// the original failure mode (Creelbox v0.3.2-beta.6 release).
 // Workspace packages resolve to their sources, subpath exports included
 // (`yt-dlp-bridge/runner` → `src/runner.ts`), so dev and build never need a
 // package build first.
@@ -25,17 +25,17 @@ const WORKSPACE_PACKAGE_ALIASES = [
 	{find: /^yt-dlp-bridge\/(.+)$/, replacement: `${path.resolve('packages/yt-dlp-bridge/src')}/$1.ts`},
 	{find: /^yt-dlp-bridge$/, replacement: path.resolve('packages/yt-dlp-bridge/src/index.ts')},
 	{find: /^ytdlp-errors$/, replacement: path.resolve('packages/ytdlp-errors/src/index.ts')},
-	{find: /^arroxy-control$/, replacement: path.resolve('packages/arroxy-control/src/index.ts')}
+	{find: /^creelbox-control$/, replacement: path.resolve('packages/creelbox-control/src/index.ts')}
 ]
 
 const WINDOWS_ABS_PATH = /^[a-zA-Z]:[\\/]/
 
 export function readRendererDevServerPort(env: Record<string, string | undefined> = process.env): number {
-	const raw = env.ARROXY_RENDERER_PORT
+	const raw = env.CREELBOX_RENDERER_PORT
 	if (!raw) return 5173
 	const port = Number(raw)
 	if (!Number.isInteger(port) || port < 1 || port > 65_535) {
-		throw new Error(`Invalid ARROXY_RENDERER_PORT: ${raw}`)
+		throw new Error(`Invalid CREELBOX_RENDERER_PORT: ${raw}`)
 	}
 	return port
 }
@@ -58,7 +58,7 @@ export function isExternalPreloadBuildImport(id: string): boolean {
 	return true
 }
 
-const GHOSTERY_PRELOAD_PATH_MODULE = '\0arroxy:ghostery-preload-path'
+const GHOSTERY_PRELOAD_PATH_MODULE = '\0creelbox:ghostery-preload-path'
 const GHOSTERY_ELECTRON_DIR = /[\\/]@ghostery[\\/]adblocker-electron[\\/]/
 
 // @ghostery/adblocker-electron finds its cosmetic preload with
@@ -69,7 +69,7 @@ const GHOSTERY_ELECTRON_DIR = /[\\/]@ghostery[\\/]adblocker-electron[\\/]/
 // the Explore ad blocker registers.
 export function exploreAdBlockPreloadPlugin(): Plugin {
 	return {
-		name: 'arroxy-explore-adblock-preload',
+		name: 'creelbox-explore-adblock-preload',
 		// Before Vite's own resolver, which would resolve the relative import first.
 		enforce: 'pre',
 		resolveId(source, importer) {

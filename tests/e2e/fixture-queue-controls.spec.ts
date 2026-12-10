@@ -21,7 +21,7 @@ const FIRST_VIDEO_ID = FIXTURE_PLAYLIST_VIDEO_IDS[0]
 test('Electron pause-all banner is visible over real IPC, survives restart, and resumes to completed files', async () => {
 	test.setTimeout(300_000)
 
-	await withFixtureProductApp({behavior: {mediaSlowIds: [FIRST_VIDEO_ID]}, userDataPrefix: 'arroxy-fixture-queue-pause-user-', outputPrefix: 'arroxy-fixture-queue-pause-out-'}, async ({page, fixtureServer, relaunch, urls, files}) => {
+	await withFixtureProductApp({behavior: {mediaSlowIds: [FIRST_VIDEO_ID]}, userDataPrefix: 'creelbox-fixture-queue-pause-user-', outputPrefix: 'creelbox-fixture-queue-pause-out-'}, async ({page, fixtureServer, relaunch, urls, files}) => {
 		await page.locator('[data-testid="profiles-main-input"]').fill(urls.playlist())
 		await page.locator('[data-testid="profiles-quick-download"]').click()
 
@@ -65,7 +65,7 @@ test('Electron pause-all banner is visible over real IPC, survives restart, and 
 test('Electron quit while downloading keeps the whole queue and continues it on relaunch', async () => {
 	test.setTimeout(300_000)
 
-	await withFixtureProductApp({behavior: {mediaSlowIds: [FIRST_VIDEO_ID]}, userDataPrefix: 'arroxy-fixture-quit-keeps-user-', outputPrefix: 'arroxy-fixture-quit-keeps-out-'}, async ({page, fixtureServer, relaunch, urls, files}) => {
+	await withFixtureProductApp({behavior: {mediaSlowIds: [FIRST_VIDEO_ID]}, userDataPrefix: 'creelbox-fixture-quit-keeps-user-', outputPrefix: 'creelbox-fixture-quit-keeps-out-'}, async ({page, fixtureServer, relaunch, urls, files}) => {
 		await page.locator('[data-testid="profiles-main-input"]').fill(urls.playlist())
 		await page.locator('[data-testid="profiles-quick-download"]').click()
 

@@ -6,7 +6,7 @@ describe('applyChromiumSwitchesFromEnv', () => {
 	it('applies whitespace-separated Chromium switches from the dev escape hatch', () => {
 		const appendSwitch = vi.fn()
 
-		applyChromiumSwitchesFromEnv({ARROXY_CHROMIUM_SWITCHES: 'disable-features=AudioServiceOutOfProcess,AutoplayIgnoreWebAudio no-pings'}, {appendSwitch})
+		applyChromiumSwitchesFromEnv({CREELBOX_CHROMIUM_SWITCHES: 'disable-features=AudioServiceOutOfProcess,AutoplayIgnoreWebAudio no-pings'}, {appendSwitch})
 
 		expect(appendSwitch).toHaveBeenNthCalledWith(1, 'disable-features', 'AudioServiceOutOfProcess,AutoplayIgnoreWebAudio')
 		expect(appendSwitch).toHaveBeenNthCalledWith(2, 'no-pings', undefined)
@@ -16,7 +16,7 @@ describe('applyChromiumSwitchesFromEnv', () => {
 	it('ignores blank Chromium switch input', () => {
 		const appendSwitch = vi.fn()
 
-		applyChromiumSwitchesFromEnv({ARROXY_CHROMIUM_SWITCHES: '  '}, {appendSwitch})
+		applyChromiumSwitchesFromEnv({CREELBOX_CHROMIUM_SWITCHES: '  '}, {appendSwitch})
 
 		expect(appendSwitch).not.toHaveBeenCalled()
 	})

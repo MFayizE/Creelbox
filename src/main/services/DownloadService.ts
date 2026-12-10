@@ -390,7 +390,7 @@ export class DownloadService extends EventEmitter {
 			const paused = this.pausedJobs.get(jobId)
 			if (paused) {
 				// Only the job's own temp folder: other .part files in the output folder
-				// belong to other downloads, Arroxy's or another app's.
+				// belong to other downloads, Creelbox's or another app's.
 				logger.info('Cancelling paused job — cleaning up its temp dir', {jobId, outputDir: paused.job.outputDir, tempDir: paused.tempDir ?? null})
 				this.pausedJobs.delete(jobId)
 				this.explore.launchGate.resetJob(jobId)

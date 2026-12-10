@@ -39,7 +39,7 @@ brew install mise
 xcode-select --install
 \`\`\`
 
-Efter kloningen kör du \`mise trust && mise install\` från utcheckningen. Om ditt skal redan använder \`fnm\`, \`nvm\` eller en Bun från Homebrew, aktivera mise i \`~/.zshrc\` så att Arroxy får Node.js 24.21.0 och Bun 1.4.2:
+Efter kloningen kör du \`mise trust && mise install\` från utcheckningen. Om ditt skal redan använder \`fnm\`, \`nvm\` eller en Bun från Homebrew, aktivera mise i \`~/.zshrc\` så att Creelbox får Node.js 24.21.0 och Bun 1.4.2:
 
 \`\`\`bash
 printf '\n# mise\nif command -v mise >/dev/null 2>&1; then\n  eval "$(mise activate zsh)"\nfi\n' >> ~/.zshrc
@@ -61,8 +61,8 @@ sudo apt install -y xvfb
 ### Klona och kör
 
 \`\`\`bash
-git clone https://github.com/antonio-orionus/Arroxy
-cd Arroxy
+git clone https://github.com/MFayizE/Creelbox
+cd Creelbox
 mise trust
 mise install           # recommended; skip if you manually activated the pinned tools
 bun run bootstrap
@@ -83,8 +83,8 @@ bun run dist:win     # package Windows targets when run on a supported host
 </details>`;
 
 export const sv = {
-  icon_alt: "Arroxy-maskot",
-  hero_image_alt: "Klistra in en länk eller surfa bara. Arroxys URL-vy och inbyggda webbläsare, med en pågående hämtning.",
+  icon_alt: "Creelbox-maskot",
+  hero_image_alt: "Klistra in en länk eller surfa bara. Creelboxs URL-vy och inbyggda webbläsare, med en pågående hämtning.",
   hero_banner_line1: "Klistra in en länk,",
   hero_banner_line2: "eller surfa bara.",
   title: "Gratis hämtare med öppen källkod för YouTube och över 2000 webbplatser, med inbyggd webbläsare. För Windows, macOS och Linux.",
@@ -102,7 +102,7 @@ export const sv = {
   chip_playlists: "Spellistor",
   chip_subtitles: "Undertexter",
   chip_sites: "+2000 webbplatser",
-  privacy_anonymous_reports: "**Ingen spårning.** Arroxy skickar bara anonyma rapporter som hjälper oss att räkna användare och lösa problem — aldrig dina länkar, videor, filer eller kontouppgifter. Du styr rapporterna i Inställningar.",
+  privacy_anonymous_reports: "**Ingen spårning.** Creelbox skickar bara anonyma rapporter som hjälper oss att räkna användare och lösa problem — aldrig dina länkar, videor, filer eller kontouppgifter. Du styr rapporterna i Inställningar.",
   privacy_explore_sign_ins: "Utforska har egna inloggningar, åtskilda från din webbläsare, och du loggar alltid in på webbplatsens egen sida. En hämtning använder en inloggning bara för den webbplatsen, läser in den på nytt och raderar sin kopia efteråt. När du loggar ut från Utforska i Inställningar glöms de sparade inloggningarna.",
   chip_browser_encoded: "Inbyggd%20webbl%C3%A4sare",
   chip_signin_encoded: "Ditt%20eget%20konto",
@@ -120,14 +120,14 @@ export const sv = {
   badge_i18n_alt: "Språk",
   discord_badge_text: "Gå med i Discord-communityn",
   discord_badge_encoded: "G%C3%A5%20med%20i%20Discord%2Dcommunityn",
-  cta_latest: "↓ Installera Arroxy",
+  cta_latest: "↓ Installera Creelbox",
   cta_website: "Webbplats",
-  website_url: "https://arroxy.com/",
-  star_cta: "Om Arroxy sparar tid åt dig hjälper en ⭐ andra att hitta det.",
+  website_url: "https://creelbox.com/",
+  star_cta: "Om Creelbox sparar tid åt dig hjälper en ⭐ andra att hitta det.",
   ai_notice: "> 🌐 Den här översättningen har tagits fram med hjälp av AI. Den [engelska README-filen](README.md) är den överordnade källan. Hittat ett fel? [Öppna en PR](../../pulls).",
   last_updated: "Senast uppdaterad: {{LAST_UPDATED}}.",
   toc_heading: "Innehåll",
-  why_h2: "Varför Arroxy",
+  why_h2: "Varför Creelbox",
   features_h2: "Funktioner",
   dl_h2: "Installation och första start",
   privacy_h2: "Integritet",
@@ -146,27 +146,27 @@ export const sv = {
   why_table_note:
     "⚠️ = delvis, eller bara på en betalnivå. 4K Video Downloaders inloggning i appen för privata videor är en betalfunktion; de flesta gratis gränssnitt för yt-dlp accepterar bara en cookiefil eller läser cookies från din webbläsare.",
   why_summary:
-    "Arroxy är byggt för en enda sak: en ren lokal fil, oavsett om du klistrar in en webbadress eller hittar videon i Utforska. Ingen merförsäljning, ingen datainsamling.",
+    "Creelbox är byggt för en enda sak: en ren lokal fil, oavsett om du klistrar in en webbadress eller hittar videon i Utforska. Ingen merförsäljning, ingen datainsamling.",
   why_explore_h3: "Vad ett enkelt yt-dlp-omslag inte kan: fliken Utforska",
   why_explore_intro:
-    "De flesta gratis YouTube-hämtare är en webbadressruta ovanpå yt-dlp. Arroxy använder också yt-dlp, men har dessutom **Utforska**, en webbläsare inbyggd i appen som öppnar YouTube eller någon annan webbplats. Utforska lägger till det en webbadressruta inte klarar:",
+    "De flesta gratis YouTube-hämtare är en webbadressruta ovanpå yt-dlp. Creelbox använder också yt-dlp, men har dessutom **Utforska**, en webbläsare inbyggd i appen som öppnar YouTube eller någon annan webbplats. Utforska lägger till det en webbadressruta inte klarar:",
   why_explore_1:
-    "**Videor som ditt konto får se, utan att exportera cookies** — dina privata videor, dina listor Titta senare och Gillade, åldersbegränsade videor på ett åldersverifierat konto och sidor på andra webbplatser som kräver din inloggning. Ett enkelt omslag kräver en exporterad cookies.txt eller läser cookies från din webbläsare. I Arroxy loggar du in en gång i Utforska så sköter det resten",
+    "**Videor som ditt konto får se, utan att exportera cookies** — dina privata videor, dina listor Titta senare och Gillade, åldersbegränsade videor på ett åldersverifierat konto och sidor på andra webbplatser som kräver din inloggning. Ett enkelt omslag kräver en exporterad cookies.txt eller läser cookies från din webbläsare. I Creelbox loggar du in en gång i Utforska så sköter det resten",
   why_explore_4:
     "**Inget kopierande av länkar** — hitta en video, spellista eller kanal i Utforska och hämta den med ett klick, eller högerklicka på valfri länk på sidan",
   why_explore_5:
     "**Annonsblockerare när du vill ha den** — ett klick på skölden blockerar annonser och spårare på Utforskas sidor",
-  feat_explore_h3: "Utforska: surfa på webben i Arroxy",
+  feat_explore_h3: "Utforska: surfa på webben i Creelbox",
   feat_explore_1:
-    "**Fliken Utforska** — surfa på YouTube eller någon annan webbplats i Arroxy och hämta det du hittar utan att kopiera länkar. **Hämta · *din profil*** köar videon, spellistan eller kanalen du tittar på; pilen intill byter profil, och trollspöet öppnar den stegvisa hämtningen där du väljer format, undertexter och mer",
+    "**Fliken Utforska** — surfa på YouTube eller någon annan webbplats i Creelbox och hämta det du hittar utan att kopiera länkar. **Hämta · *din profil*** köar videon, spellistan eller kanalen du tittar på; pilen intill byter profil, och trollspöet öppnar den stegvisa hämtningen där du väljer format, undertexter och mer",
   feat_explore_6:
     "**Högerklicka för att hämta** — högerklicka på valfri video-, spellist- eller kanallänk i Utforska för att hämta den med din profil, välja en annan profil under **Hämta med**, öppna den stegvisa hämtningen eller kopiera länken. Du behöver inte öppna varje video först",
   feat_explore_7:
-    "**Kompakt layout** — ett klick i Utforskas verktygsfält flyttar Arroxys flikar dit och ger sidan mer utrymme",
+    "**Kompakt layout** — ett klick i Utforskas verktygsfält flyttar Creelboxs flikar dit och ger sidan mer utrymme",
   feat_explore_2:
     "**Adressfält** — skriv för att söka på YouTube, eller ange valfri webbadress för att öppna den webbplatsen",
   feat_explore_3:
-    "**Hämtningar som kräver ett konto** — logga in en gång i Utforska så kan Arroxy hämta videor som ditt konto får se: dina privata videor, åldersbegränsade videor om kontot är åldersverifierat, samt dina listor Titta senare och Gillade. Logga in på andra webbplatser där också, så använder deras hämtningar den inloggningen när de behöver den. Arroxy hämtar fortfarande utloggat först och använder din inloggning i Utforska bara när en hämtning misslyckas på ett sätt som ett konto kan åtgärda",
+    "**Hämtningar som kräver ett konto** — logga in en gång i Utforska så kan Creelbox hämta videor som ditt konto får se: dina privata videor, åldersbegränsade videor om kontot är åldersverifierat, samt dina listor Titta senare och Gillade. Logga in på andra webbplatser där också, så använder deras hämtningar den inloggningen när de behöver den. Creelbox hämtar fortfarande utloggat först och använder din inloggning i Utforska bara när en hämtning misslyckas på ett sätt som ett konto kan åtgärda",
   feat_explore_4:
     "**Använd ett sekundärt konto** — Utforskas första skärm förklarar varför: att hämta med ett konto innebär en viss risk att kontot begränsas. Logga ut från Utforska i Inställningar när du vill glömma dina inloggningar",
   feat_explore_5:
@@ -189,13 +189,13 @@ export const sv = {
   feat_privacy_3: "Filer sparas direkt i mappen du väljer",
   feat_workflow_h3: "Arbetsflöde",
   feat_workflow_12:
-    "**Globalt kortkommando för hämtning** — kopiera en länk i vilken app som helst och tryck på `Ctrl+Shift+D` (`Cmd+Shift+D` på macOS); Arroxy köar den med din aktiva profil utan att öppna fönstret, och en avisering bekräftar det. På som standard, kan ändras",
+    "**Globalt kortkommando för hämtning** — kopiera en länk i vilken app som helst och tryck på `Ctrl+Shift+D` (`Cmd+Shift+D` på macOS); Creelbox köar den med din aktiva profil utan att öppna fönstret, och en avisering bekräftar det. På som standard, kan ändras",
   feat_workflow_1:
     "**Flexibla startlägen** — välj en guidad enskild hämtning, spellistans/kanalens väljare, inklistring av flera webbadresser, snabbhämtning med sparade standardvärden, eller surfa och hämta från Utforska",
   feat_workflow_2:
     "**Central hämtningskö** — varje enskilt, spellists-, flerwebbadress- eller snabbjobb hamnar på ett ställe för förlopp, paus, återupptagning, avbrott, nytt försök och prioritetskontroll",
   feat_workflow_3:
-    "**Bevakning av Urklipp** — kopiera en videolänk så fylls webbadressfältet i när du kommer tillbaka till Arroxy, med **Ångra** om du inte menade det. Medan Arroxy är upptaget väntar länken tills du är tillbaka på fliken för webbadresser (stäng av det i Inställningar)",
+    "**Bevakning av Urklipp** — kopiera en videolänk så fylls webbadressfältet i när du kommer tillbaka till Creelbox, med **Ångra** om du inte menade det. Medan Creelbox är upptaget väntar länken tills du är tillbaka på fliken för webbadresser (stäng av det i Inställningar)",
   feat_workflow_4:
     "**Automatisk rensning av webbadresser** — tar bort spårningsparametrar (`si`, `pp`, `utm_*`, `fbclid`, `gclid`) och packar upp `youtube.com/redirect`-länkar",
   feat_workflow_5:
@@ -209,25 +209,25 @@ export const sv = {
   feat_workflow_9:
     "**Filnamnsmallar** — namnge hämtningar på ditt sätt med `{title}`, `{uploader}`, `{id}`, `{date}`, `{year}`, `{resolution}`, `{site}`, `{categories}`, `{artist}`, `{album}`, `{track}` och `{playlist_index}`, globalt eller per hämtningsprofil",
   feat_workflow_10:
-    "**Samtidiga hämtningar och automatiska nya försök** — välj hur många köade hämtningar som körs samtidigt, och låt Arroxy försöka igen med en hämtning som drabbats av ett nätverks- eller serverproblem, med längre väntetid före varje försök",
+    "**Samtidiga hämtningar och automatiska nya försök** — välj hur många köade hämtningar som körs samtidigt, och låt Creelbox försöka igen med en hämtning som drabbats av ett nätverks- eller serverproblem, med längre väntetid före varje försök",
   feat_workflow_11:
     "**Profiler per spellisteobjekt** — tilldela varje video i en spellista en egen hämtningsprofil i stället för en inställning för hela listan, så att du i ett svep kan arkivera vissa i full kvalitet och spara resten som endast ljud",
   feat_workflow_13:
     "**Snabbhämtning fungerar i bakgrunden** — länken dyker upp i Hämtningar direkt och förbereds där, en notis med **Visa** bekräftar det och webbadressfältet töms för nästa länk. Starta så många du vill medan tidigare förbereds",
   feat_workflow_14:
-    "**Hämtningar visar vad som behöver dig** — om Arroxy inte kan läsa en länk förklarar raden varför och erbjuder åtgärden: Försök igen, slå på cookies eller logga in i Utforska. Med cookies avstängda försöker **Logga in med Utforska** igen åt dig när du har loggat in. En spellista som är längre än din inläsningsgräns väntar på sin rad på att du väljer allt, de första eller en granskning. Fliken Hämtningar räknar raderna som väntar på dig",
+    "**Hämtningar visar vad som behöver dig** — om Creelbox inte kan läsa en länk förklarar raden varför och erbjuder åtgärden: Försök igen, slå på cookies eller logga in i Utforska. Med cookies avstängda försöker **Logga in med Utforska** igen åt dig när du har loggat in. En spellista som är längre än din inläsningsgräns väntar på sin rad på att du väljer allt, de första eller en granskning. Fliken Hämtningar räknar raderna som väntar på dig",
   feat_workflow_15:
-    "**Hämta bara en del av en video** — välj en start och ett slut, eller ett kapitel, på formatskärmen så sparar Arroxy bara det intervallet, med intervallet i filnamnet efter video-id:t. Klippen hamnar på närmaste nyckelbild; slå på exakt klipp för att koda om i stället",
+    "**Hämta bara en del av en video** — välj en start och ett slut, eller ett kapitel, på formatskärmen så sparar Creelbox bara det intervallet, med intervallet i filnamnet efter video-id:t. Klippen hamnar på närmaste nyckelbild; slå på exakt klipp för att koda om i stället",
   feat_workflow_16:
     "**Ta bort slutförda hämtningar** — valfritt: en slutförd hämtning försvinner från listan 5 sekunder senare. Dess filer finns kvar på disken, och misslyckade hämtningar förblir listade",
   feat_workflow_17:
-    "**Storlek och Saknas i Hämtningar** — en sorterbar kolumn **Storlek** visar hur mycket utrymme varje hämtning tar, och **Saknas** flaggar filer som flyttats eller tagits bort utanför Arroxy",
+    "**Storlek och Saknas i Hämtningar** — en sorterbar kolumn **Storlek** visar hur mycket utrymme varje hämtning tar, och **Saknas** flaggar filer som flyttats eller tagits bort utanför Creelbox",
   feat_workflow_18:
     "**Aurora eller Minimal, mörkt eller ljust** — glaspaneler över en rörlig himmel, eller lugna solida ytor; växla från sidfoten. Datorer utan grafikacceleration får automatiskt Minimal",
   feat_workflow_19:
     "**Menyrad på Mac** — på macOS öppnar du Inställningar (`Cmd+,`), anger hastighetsgräns för hämtning, byter stil och tema samt öppnar loggar eller sparar en diagnostikfil från menyraden",
   feat_workflow_20:
-    "**Ändra en profil från valfri hämtning** — justera en hämtning och uppdatera sedan profilen den startade från (med en förhandsvisning av vad som ändras) eller spara inställningarna som en ny profil. När du byter profil frågar Arroxy om dina ändringar ska behållas",
+    "**Ändra en profil från valfri hämtning** — justera en hämtning och uppdatera sedan profilen den startade från (med en förhandsvisning av vad som ändras) eller spara inställningarna som en ny profil. När du byter profil frågar Creelbox om dina ändringar ska behållas",
   feat_post_h3: "Undertexter och efterbearbetning",
   feat_post_1:
     "**Undertexter** i SRT, VTT eller ASS — manuella eller automatiskt genererade, på alla tillgängliga språk",
@@ -247,7 +247,7 @@ export const sv = {
   feat_sites_3:
     "**Endast ljud och undertexter** fungerar på alla webbplatser som stöds, inte bara YouTube",
   feat_sites_4:
-    "Om en webbplats ändras levererar yt-dlp korrigeringar varje vecka och Arroxy uppdaterar binärfilen automatiskt vid start",
+    "Om en webbplats ändras levererar yt-dlp korrigeringar varje vecka och Creelbox uppdaterar binärfilen automatiskt vid start",
   shot1_cap:
     "<b>Startsida för snabbhämtning</b><br/>Klistra in en webbadress och hämta direkt med din aktiva profil",
   shot2_cap:
@@ -261,19 +261,19 @@ export const sv = {
   shot6_cap:
     "<b>Parallell hämtningskö</b><br/>Flera hämtningar samtidigt med förlopp i realtid",
   hotkey_fig_alt:
-    "Arroxys globala kortkommando för hämtning — Ctrl+Shift+D i Windows och Linux, Cmd+Shift+D i macOS, skickar den kopierade länken direkt till hämtningskön",
+    "Creelboxs globala kortkommando för hämtning — Ctrl+Shift+D i Windows och Linux, Cmd+Shift+D i macOS, skickar den kopierade länken direkt till hämtningskön",
   hotkey_fig_cap:
     "<b>Globalt kortkommando för hämtning</b><br/>Kopiera en länk var som helst, tryck en gång — den hamnar i kön och börjar hämtas",
   shot7_cap:
     "<b>Profiler per spellisteobjekt</b><br/>Ge varje video sin egen profil — arkivera vissa i 4K, spara resten som endast ljud",
   shot8_cap:
-    "<b>Utforska</b><br/>Surfa på YouTube eller någon annan webbplats i Arroxy och hämta sidan du befinner dig på med din aktiva profil",
+    "<b>Utforska</b><br/>Surfa på YouTube eller någon annan webbplats i Creelbox och hämta sidan du befinner dig på med din aktiva profil",
   shot9_cap:
     "<b>Utforskas första skärm</b><br/>En snabb titt på Utforska, och varför ett sekundärt konto är den säkrare inloggningen",
   shot10_cap:
     "<b>Hämtningar visar vad som behöver dig</b><br/>Länkar förbereds i bakgrunden; en som misslyckats erbjuder sin åtgärd, en lång spellista väntar på ditt val",
   shot11_cap:
-    "<b>Hämta bara en del av en video</b><br/>Välj en start och ett slut, eller ett kapitel — Arroxy sparar bara det intervallet",
+    "<b>Hämta bara en del av en video</b><br/>Välj en start och ett slut, eller ett kapitel — Creelbox sparar bara det intervallet",
   shot12_cap:
     "<b>Profilredigerare</b><br/>Justera en profil: filtyp, upplösning, undertexter, mål, filnamnsmall och mer",
   shot13_cap:
@@ -285,7 +285,7 @@ export const sv = {
   dl_oneline_note:
     "Byggen finns bara för x86_64. Ingen `curl`? Byt `curl -fsSL` mot `wget -qO-`.",
   dl_win_scoop:
-    "Föredrar du Scoop? `scoop bucket add arroxy https://github.com/antonio-orionus/scoop-bucket && scoop install arroxy`",
+    "Föredrar du Scoop? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`",
   dl_win_format: "Installationsprogram (NSIS) eller portabel `.exe`",
   dl_mac_format: "`.dmg` (Intel + Apple Silicon)",
   dl_linux_format: "`.AppImage` eller `.flatpak` (i sandlåda)",
@@ -312,25 +312,25 @@ export const sv = {
     "**Rekommendation:** använd NSIS-installationsprogrammet för automatiska uppdateringar och snabbare start. Använd den portabla `.exe`-filen om du vill slippa installation och registerändringar.",
   dl_win_smartscreen_h4: "Varning från Windows SmartScreen",
   dl_win_smartscreen_intro:
-    'Vid första start kan du se **”Windows skyddade datorn”** eller **”Okänd utgivare”.** Det gäller både `Arroxy-win-x64-Setup.exe` och `Arroxy-win-x64-Portable.exe`. Arroxy är gratis och har öppen källkod, och Windows-byggena är inte kodsignerade med ett betalt certifikat, vilket är därför SmartScreen flaggar dem. Det betyder **inte** automatiskt att Arroxy är osäkert. Så här fortsätter du:',
+    'Vid första start kan du se **”Windows skyddade datorn”** eller **”Okänd utgivare”.** Det gäller både `Creelbox-win-x64-Setup.exe` och `Creelbox-win-x64-Portable.exe`. Creelbox är gratis och har öppen källkod, och Windows-byggena är inte kodsignerade med ett betalt certifikat, vilket är därför SmartScreen flaggar dem. Det betyder **inte** automatiskt att Creelbox är osäkert. Så här fortsätter du:',
   dl_win_smartscreen_step1: "Klicka på **Mer information**.",
   dl_win_smartscreen_step2: "Klicka på **Kör ändå**.",
   dl_win_smartscreen_official:
-    "Hämta bara Arroxy från den officiella sidan GitHub Releases. Om du fick filen från en annan webbplats eller någon skickade den till dig, ta bort den och hämta en ny kopia från den officiella källan. Källkoden är offentlig, så du kan granska den eller bygga Arroxy själv om du föredrar det.",
+    "Hämta bara Creelbox från den officiella sidan GitHub Releases. Om du fick filen från en annan webbplats eller någon skickade den till dig, ta bort den och hämta en ny kopia från den officiella källan. Källkoden är offentlig, så du kan granska den eller bygga Creelbox själv om du föredrar det.",
   dl_macos_h3: "Första start på macOS",
   dl_macos_warning:
-    "Arroxy är ännu inte kodsignerat, så macOS Gatekeeper kan visa varningen om skadad app vid första start. Det är väntat — det är inte ett tecken på att filen faktiskt är skadad.",
+    "Creelbox är ännu inte kodsignerat, så macOS Gatekeeper kan visa varningen om skadad app vid första start. Det är väntat — det är inte ett tecken på att filen faktiskt är skadad.",
   dl_macos_m1_h4: "Terminalmetod:",
-  dl_macos_step1: "Dra `Arroxy.app` från den monterade DMG-filen till `/Applications`.",
+  dl_macos_step1: "Dra `Creelbox.app` från den monterade DMG-filen till `/Applications`.",
   dl_macos_step2:
-    "Öppna Terminal och kör `sudo xattr -dr com.apple.quarantine /Applications/Arroxy.app`.",
-  dl_macos_step3: "Kör `open /Applications/Arroxy.app`.",
+    "Öppna Terminal och kör `sudo xattr -dr com.apple.quarantine /Applications/Creelbox.app`.",
+  dl_macos_step3: "Kör `open /Applications/Creelbox.app`.",
   dl_macos_step4:
-    "Om appens sökväg är en annan, ersätt `/Applications/Arroxy.app` med sökvägen du installerade till.",
+    "Om appens sökväg är en annan, ersätt `/Applications/Creelbox.app` med sökvägen du installerade till.",
   dl_macos_step5:
     "Ange ditt Mac-lösenord om `sudo` frågar efter det.",
   dl_macos_after:
-    "När karantänen har tagits bort öppnas Arroxy som vanligt.",
+    "När karantänen har tagits bort öppnas Creelbox som vanligt.",
   dl_macos_m2_h4: "Terminalmetod:",
   dl_macos_note:
     "macOS-byggen produceras via CI på Apple Silicon- och Intel-körare. Om du stöter på problem, [öppna ett ärende](../../issues) — synpunkter från macOS-användare formar aktivt macOS-testcykeln.",
@@ -346,9 +346,9 @@ export const sv = {
   dl_linux_arch_note: "**Linux-filerna på versionssidan finns bara för x86_64.** På ARM64-datorer (Raspberry Pi, Asahi Linux) installeras Flatpak ändå, men misslyckas vid start med `bwrap: execvp ldconfig: Exec format error`.",
   dl_warning_h3: "Varför du kan se en varning",
   dl_warning_p1:
-    "Arroxy har öppen källkod och är licensierat under GPLv3. Windows- och macOS-byggena är **inte kodsignerade** — Apple Developer ID och Windows EV-kodsigneringscertifikat kostar vart och ett hundratals dollar om året, vilket ett indieprojekt betalar ur egen ficka. Utan de signaturerna varnar Windows SmartScreen och macOS Gatekeeper dig vid första start. Varningarna betyder att *ditt operativsystem inte känner igen utgivaren* — de betyder inte att Arroxy är skadlig kod.",
+    "Creelbox har öppen källkod och är licensierat under GPLv3. Windows- och macOS-byggena är **inte kodsignerade** — Apple Developer ID och Windows EV-kodsigneringscertifikat kostar vart och ett hundratals dollar om året, vilket ett indieprojekt betalar ur egen ficka. Utan de signaturerna varnar Windows SmartScreen och macOS Gatekeeper dig vid första start. Varningarna betyder att *ditt operativsystem inte känner igen utgivaren* — de betyder inte att Creelbox är skadlig kod.",
   dl_warning_p2:
-    "Tre sätt att verifiera Arroxy själv, med stigande noggrannhet:\n\n- **Läs källkoden.** Varje rad finns på [GitHub](https://github.com/antonio-orionus/Arroxy) och du kan [bygga den från källkod](#tech).\n- **Kontrollera SHA256.** Jämför din fil med den publicerade [`SHA256SUMS`](https://github.com/antonio-orionus/Arroxy/releases/latest/download/SHA256SUMS) — se [Verifiera din hämtning](#verify) nedan.\n- **Kör en tredjepartsskanning.** Ladda upp filen till [VirusTotal](https://www.virustotal.com).",
+    "Tre sätt att verifiera Creelbox själv, med stigande noggrannhet:\n\n- **Läs källkoden.** Varje rad finns på [GitHub](https://github.com/MFayizE/Creelbox) och du kan [bygga den från källkod](#tech).\n- **Kontrollera SHA256.** Jämför din fil med den publicerade [`SHA256SUMS`](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) — se [Verifiera din hämtning](#verify) nedan.\n- **Kör en tredjepartsskanning.** Ladda upp filen till [VirusTotal](https://www.virustotal.com).",
 
   dl_win_first_h3: "Första start i Windows",
   shot_smartscreen_more_alt:
@@ -357,29 +357,29 @@ export const sv = {
     'SmartScreen-dialogrutan efter att Mer information har expanderats, med knappen ”Kör ändå”',
   dl_win_defender_h4: "Om Windows Defender flaggar eller tar bort filen",
   dl_win_defender_p:
-    "Defenders heuristik flaggar ibland osignerade NSIS-installationsprogram och portabla Electron-appar som misstänkta. Om Defender sätter `Arroxy-win-x64-Setup.exe` eller `Arroxy-win-x64-Portable.exe` i karantän, återställ den från **Windows-säkerhet → Virus- och hotskydd → Skyddshistorik** och lägg sedan till Arroxys körbara fil som ett tillåtet objekt under **Hantera inställningar → Lägg till eller ta bort undantag**. Precis som med SmartScreen beror det på den saknade utgivarsignaturen, inte på upptäckt skadlig kod.",
+    "Defenders heuristik flaggar ibland osignerade NSIS-installationsprogram och portabla Electron-appar som misstänkta. Om Defender sätter `Creelbox-win-x64-Setup.exe` eller `Creelbox-win-x64-Portable.exe` i karantän, återställ den från **Windows-säkerhet → Virus- och hotskydd → Skyddshistorik** och lägg sedan till Creelboxs körbara fil som ett tillåtet objekt under **Hantera inställningar → Lägg till eller ta bort undantag**. Precis som med SmartScreen beror det på den saknade utgivarsignaturen, inte på upptäckt skadlig kod.",
 
   dl_macos_first_h3: "Första start på macOS",
   dl_macos_intro:
-    "Arroxys macOS-byggen är ad hoc-signerade men inte notariserade av Apple, så Gatekeeper blockerar första starten med *”Arroxy.app” har inte öppnats — Apple kunde inte verifiera att ”Arroxy.app” är fri från skadlig kod*. Det betyder att macOS inte kan kontrollera appen hos Apple, inte att något är fel på filerna. Om du installerar med Homebrew slipper du den här dialogrutan helt. Om du använde DMG-filen löser ett Terminal-kommando det:",
+    "Creelboxs macOS-byggen är ad hoc-signerade men inte notariserade av Apple, så Gatekeeper blockerar första starten med *”Creelbox.app” har inte öppnats — Apple kunde inte verifiera att ”Creelbox.app” är fri från skadlig kod*. Det betyder att macOS inte kan kontrollera appen hos Apple, inte att något är fel på filerna. Om du installerar med Homebrew slipper du den här dialogrutan helt. Om du använde DMG-filen löser ett Terminal-kommando det:",
   dl_macos_sequoia_h4: "Åtgärd i Terminal för aktuell macOS",
   dl_macos_sequoia_intro:
-    "Använd Terminal efter att du kopierat Arroxy till Applications:",
+    "Använd Terminal efter att du kopierat Creelbox till Applications:",
   dl_macos_sequoia_step1:
-    "Dra `Arroxy.app` från den monterade DMG-filen till `/Applications`.",
+    "Dra `Creelbox.app` från den monterade DMG-filen till `/Applications`.",
   dl_macos_sequoia_step2:
     "Öppna Terminal och kör de här två kommandona:",
   dl_macos_sequoia_step3:
-    "Kör `open /Applications/Arroxy.app` för att starta Arroxy.",
+    "Kör `open /Applications/Creelbox.app` för att starta Creelbox.",
   dl_macos_sequoia_step4:
-    "Om appens sökväg är en annan, ersätt `/Applications/Arroxy.app` med sökvägen du installerade till.",
+    "Om appens sökväg är en annan, ersätt `/Applications/Creelbox.app` med sökvägen du installerade till.",
   dl_macos_sonoma_h4: "Åtgärd i Terminal för äldre macOS",
   dl_macos_sonoma_step1:
-    "Dra `Arroxy.app` från den monterade DMG-filen till `/Applications`.",
+    "Dra `Creelbox.app` från den monterade DMG-filen till `/Applications`.",
   dl_macos_sonoma_step2:
-    "Öppna Terminal och ta bort karantänen från `/Applications/Arroxy.app`.",
+    "Öppna Terminal och ta bort karantänen från `/Applications/Creelbox.app`.",
   dl_macos_sonoma_step3:
-    "Starta Arroxy från Terminal eller Finder efter att karantänen har tagits bort.",
+    "Starta Creelbox från Terminal eller Finder efter att karantänen har tagits bort.",
   dl_macos_damaged_h4:
     "Åtgärd för Gatekeeper-karantän",
   dl_macos_damaged_p:
@@ -407,9 +407,9 @@ export const sv = {
     "Hämtningar görs direkt via [yt-dlp](https://github.com/yt-dlp/yt-dlp) från YouTube till mappen du väljer — inget dirigeras via en tredjepartsserver. Visningshistorik, hämtningshistorik, webbadresser och filinnehåll stannar på din enhet.",
   faq_q1: "Är det verkligen gratis?",
   faq_a1: "Ja — licensierat under GPLv3, ingen premiumnivå, ingen funktionsspärr.",
-  faq_q11: "Hur skiljer sig Arroxy från andra gränssnitt för yt-dlp?",
+  faq_q11: "Hur skiljer sig Creelbox från andra gränssnitt för yt-dlp?",
   faq_a11:
-    "De flesta gratis gränssnitt för yt-dlp är omslag som bara tar en länk. Arroxy lägger till **Utforska**, en webbläsare inbyggd i appen som öppnar YouTube eller någon annan webbplats: du surfar och hämtar utan att kopiera länkar, och loggar in där en gång för att hämta videor som ditt konto får se, till exempel dina privata videor och dina listor Titta senare och Gillade, utan cookieexport. Se [Varför Arroxy](#why).",
+    "De flesta gratis gränssnitt för yt-dlp är omslag som bara tar en länk. Creelbox lägger till **Utforska**, en webbläsare inbyggd i appen som öppnar YouTube eller någon annan webbplats: du surfar och hämtar utan att kopiera länkar, och loggar in där en gång för att hämta videor som ditt konto får se, till exempel dina privata videor och dina listor Titta senare och Gillade, utan cookieexport. Se [Varför Creelbox](#why).",
   faq_q2: "Vilka videokvaliteter kan jag hämta?",
   faq_a2:
     "Allt YouTube erbjuder: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p, plus endast ljud. Strömmar med 60 fps och HDR bevaras som de är, och den stegvisa hämtningen låter dig välja AV1, VP9 eller H.264 vid varje upplösning.",
@@ -418,13 +418,13 @@ export const sv = {
     "Ja. Välj *endast ljud* i formatmenyn och välj MP3, M4A/AAC, Opus eller WAV.",
   faq_q4: "Hur hämtar jag videor som kräver ett YouTube-konto?",
   faq_a4:
-    "Logga in en gång på fliken Utforska. Arroxy kan då hämta videor som ditt konto får se: dina privata videor, åldersbegränsade videor om kontot är åldersverifierat, samt dina listor Titta senare och Gillade. Den använder inloggningen bara när en hämtning misslyckas på ett sätt som ett konto kan åtgärda; allt annat hämtas som förut. Det här är valet **Inloggning i Utforska**, som står först och är markerat Rekommenderas i cookieinställningarna, och Arroxy väljer det åt dig första gången du öppnar Utforska. yt-dlp:s wiki noterar att [inloggad automatisering kan flagga ett Google-konto](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), så ett sekundärt konto är det säkrare valet.",
+    "Logga in en gång på fliken Utforska. Creelbox kan då hämta videor som ditt konto får se: dina privata videor, åldersbegränsade videor om kontot är åldersverifierat, samt dina listor Titta senare och Gillade. Den använder inloggningen bara när en hämtning misslyckas på ett sätt som ett konto kan åtgärda; allt annat hämtas som förut. Det här är valet **Inloggning i Utforska**, som står först och är markerat Rekommenderas i cookieinställningarna, och Creelbox väljer det åt dig första gången du öppnar Utforska. yt-dlp:s wiki noterar att [inloggad automatisering kan flagga ett Google-konto](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), så ett sekundärt konto är det säkrare valet.",
   faq_q5: "Fortsätter det att fungera när YouTube ändrar något?",
   faq_a5:
-    "yt-dlp uppdateras automatiskt vid start, och Arroxy levererar korrigeringar snabbt när YouTube ändrar något. När en hämtning kräver en inloggning använder Arroxy din inloggning i Utforska om du har loggat in där, och cookies från en fil eller din webbläsare finns i cookieinställningarna.",
-  faq_q6: "Vilka språk finns Arroxy på?",
+    "yt-dlp uppdateras automatiskt vid start, och Creelbox levererar korrigeringar snabbt när YouTube ändrar något. När en hämtning kräver en inloggning använder Creelbox din inloggning i Utforska om du har loggat in där, och cookies från en fil eller din webbläsare finns i cookieinställningarna.",
+  faq_q6: "Vilka språk finns Creelbox på?",
   faq_a6:
-    "{{LANG_COUNT}} språk, direkt ur lådan: {{LANG_NAME_LIST}}. Arroxy identifierar operativsystemets språk automatiskt vid första start och du kan byta när som helst i språkväljaren i verktygsfältet. JSON-filer för språk vid körning finns i src/shared/i18n/locales/, och PO-kataloger för översättare finns i i18n/locales/ — öppna en PR på GitHub för att bidra.",
+    "{{LANG_COUNT}} språk, direkt ur lådan: {{LANG_NAME_LIST}}. Creelbox identifierar operativsystemets språk automatiskt vid första start och du kan byta när som helst i språkväljaren i verktygsfältet. JSON-filer för språk vid körning finns i src/shared/i18n/locales/, och PO-kataloger för översättare finns i i18n/locales/ — öppna en PR på GitHub för att bidra.",
   faq_q7: "Behöver jag installera något mer?",
   faq_a7:
     "Nej. yt-dlp, ffmpeg och ffprobe hämtas automatiskt vid första start och sparas på din dator. Därefter behövs ingen extra konfiguration.",
@@ -433,7 +433,7 @@ export const sv = {
     "Ja — båda. Klistra in en spellistas eller kanals webbadress (t.ex. `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); välj hur många poster som ska skannas och köa sedan hela listan eller välj specifika videor. Datumintervallfilter kommer snart.",
   faq_q9: 'macOS säger att ”appen är skadad” — vad gör jag?',
   faq_a9:
-    'Det är macOS Gatekeeper som blockerar en osignerad app, inte faktisk skada. Se [Första start på macOS](#macos-first-launch) för Terminal-kommandona som tar bort karantänen och startar Arroxy.',
+    'Det är macOS Gatekeeper som blockerar en osignerad app, inte faktisk skada. Se [Första start på macOS](#macos-first-launch) för Terminal-kommandona som tar bort karantänen och startar Creelbox.',
   faq_q10: "Är det lagligt att hämta YouTube-videor?",
   faq_a10:
     "Det beror på ditt land och på vad du hämtar. Hämta bara innehåll som du äger, innehåll som är licensierat för hämtning eller innehåll som lagen i ditt land låter dig kopiera. Du ansvarar för att följa YouTubes [användarvillkor](https://www.youtube.com/t/terms) och dina lokala upphovsrättslagar. Se [Användarvillkor](#terms).",
@@ -454,16 +454,16 @@ export const sv = {
   plan_r5_name: "**Schemalagda hämtningar**",
   plan_r5_desc: "Starta en kö vid en angiven tid (nattkörningar)",
   plan_r9_name: "**AUR-paket**",
-  plan_r9_desc: "Installera på Arch Linux och Omarchy med `yay -S arroxy-bin`",
+  plan_r9_desc: "Installera på Arch Linux och Omarchy med `yay -S creelbox-bin`",
   plan_cta:
     "Har du en funktion i åtanke? [Öppna en förfrågan](../../issues) — input från communityn styr prioriteringen.",
   tech_content: TECH_CONTENT,
-  support_h2: "Stöd Arroxy",
+  support_h2: "Stöd Creelbox",
   support_line:
-    "Arroxy är gratis och licensierat under GPLv3 — ingen reklam, ingen spårning, ingen betalnivå. Om det sparar tid åt dig kan du stödja utvecklingen med Bitcoin, Tron eller Ethereum: adresserna finns i [DONATE.md](DONATE.md), som är den enda officiella källan till dem. Arroxy skickar aldrig en adress till dig via e-post eller direktmeddelande. Att stjärnmärka repot, rapportera buggar och förbättra översättningar hjälper lika mycket.",
+    "Creelbox är gratis och licensierat under GPLv3 — ingen reklam, ingen spårning, ingen betalnivå. Om det sparar tid åt dig kan du stödja utvecklingen med Bitcoin, Tron eller Ethereum: adresserna finns i [DONATE.md](DONATE.md), som är den enda officiella källan till dem. Creelbox skickar aldrig en adress till dig via e-post eller direktmeddelande. Att stjärnmärka repot, rapportera buggar och förbättra översättningar hjälper lika mycket.",
   tos_h2: "Användarvillkor",
   tos_note:
-    "Arroxy är ett verktyg endast för personligt, privat bruk. Du ansvarar själv för att dina hämtningar följer YouTubes [användarvillkor](https://www.youtube.com/t/terms) och upphovsrättslagarna i din jurisdiktion. Använd inte Arroxy för att hämta, kopiera eller distribuera innehåll som du inte har rätt att använda. Utvecklarna ansvarar inte för missbruk.",
+    "Creelbox är ett verktyg endast för personligt, privat bruk. Du ansvarar själv för att dina hämtningar följer YouTubes [användarvillkor](https://www.youtube.com/t/terms) och upphovsrättslagarna i din jurisdiktion. Använd inte Creelbox för att hämta, kopiera eller distribuera innehåll som du inte har rätt att använda. Utvecklarna ansvarar inte för missbruk.",
   footer_credit:
     'GPLv3 · Gjort med omsorg av <a href="https://x.com/OrionusAI">@OrionusAI</a>',
 };

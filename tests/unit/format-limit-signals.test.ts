@@ -55,7 +55,7 @@ describe('assessQualityLimit', () => {
 
 describe('isInfoJsonWriteLine', () => {
 	it('matches only the metadata write line', () => {
-		expect(isInfoJsonWriteLine('[info] Writing video metadata as JSON to: /tmp/x/_arroxy.info.json')).toBe(true)
+		expect(isInfoJsonWriteLine('[info] Writing video metadata as JSON to: /tmp/x/_creelbox.info.json')).toBe(true)
 		expect(isInfoJsonWriteLine('[download] Destination: /tmp/x/video.mp4')).toBe(false)
 	})
 })

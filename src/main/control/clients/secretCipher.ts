@@ -37,7 +37,7 @@ export function safeStorageCipher(safeStorage: SafeStorage, platform: NodeJS.Pla
 	}
 }
 
-const E2E_TEST_MARK = 'arroxy-e2e-test-cipher:'
+const E2E_TEST_MARK = 'creelbox-e2e-test-cipher:'
 
 // NOT ENCRYPTION. Unpackaged E2E runs only: they must never reach the
 // keychain (a dialog on the desktop) and Linux CI has no keyring. A packaged

@@ -107,7 +107,7 @@ describe('private-docs', () => {
 	it('fails an issue that points at the private maintainer docs', () => {
 		expect(failedRules(facts({body: `${BODY}\nPlan: .internal/link-intake-spec.md`}))).toEqual(['private-docs'])
 		expect(failedRules(facts({body: `${BODY}\nSee \`.internal/\`.`}))).toEqual(['private-docs'])
-		expect(failedRules(facts({title: 'Follow-up from arroxy-internal#4'}))).toEqual(['private-docs'])
+		expect(failedRules(facts({title: 'Follow-up from creelbox-internal#4'}))).toEqual(['private-docs'])
 	})
 
 	it('allows the word internal in prose', () => {

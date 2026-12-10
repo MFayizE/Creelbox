@@ -48,8 +48,8 @@ let tempDir: string
 let subtitleInfoJson: string
 
 beforeEach(async () => {
-	outputDir = await mkdtemp(join(tmpdir(), 'arroxy-escalation-'))
-	tempDir = join(outputDir, '.arroxy-temp', 'job-1')
+	outputDir = await mkdtemp(join(tmpdir(), 'creelbox-escalation-'))
+	tempDir = join(outputDir, '.creelbox-temp', 'job-1')
 	await mkdir(tempDir, {recursive: true})
 	subtitleInfoJson = join(outputDir, 'subtitles.info.json')
 	await writeFile(subtitleInfoJson, JSON.stringify({title: 'Video', subtitles: {en: [{ext: 'vtt'}]}, automatic_captions: {}}))
@@ -531,7 +531,7 @@ describe('VideoPhase: a job its site started signed in (ADR 0022)', () => {
 		expect(run.mock.calls[0]?.[0]).not.toHaveProperty('resume')
 	})
 
-	it('leaves a run Arroxy held back alone: no anonymous launch, nothing recorded', async () => {
+	it('leaves a run Creelbox held back alone: no anonymous launch, nothing recorded', async () => {
 		const evidence: string[] = []
 		const held: YtDlpResult = {kind: 'exit-error', exitCode: -1, errorKind: 'unknown', rawError: 'Pacing signed-in requests to this site', stdout: '', stderr: '', heldBeforeLaunch: true}
 		const {ctx, run} = makeCtx({runs: [held], input: SITE_DEFAULT, signedIn: true, evidence})

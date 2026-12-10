@@ -12,17 +12,17 @@ import {isRecord} from './fixtureWorkflow.js'
 //
 // Fixtures: ARX00000001 offers 360p + 720p; the SABR-limited video withholds
 // the 720p format and prints yt-dlp's warning, leaving only 360p.
-// Oracles: the ARROXY_DOWNLOAD_SMOKE_RESULT line, the exit code, and the deny
+// Oracles: the CREELBOX_DOWNLOAD_SMOKE_RESULT line, the exit code, and the deny
 // proxy log (checked by withFixtureYtDlp).
 
-const RESULT_PREFIX = 'ARROXY_DOWNLOAD_SMOKE_RESULT '
+const RESULT_PREFIX = 'CREELBOX_DOWNLOAD_SMOKE_RESULT '
 
 async function runDownloadSmoke(env: Record<string, string>, videoUrl: string): Promise<{exitCode: number | null; report: Record<string, unknown>}> {
 	// A bare Electron launch on a Linux CI runner aborts in Chromium's SUID
 	// sandbox check (chrome-sandbox is not root-owned in node_modules) before
 	// any app code runs. The smoke opens no untrusted content, so skip it there.
 	const sandboxArgs = process.platform === 'linux' ? ['--no-sandbox'] : []
-	const result = await runProcess(electronExecutable(), [...sandboxArgs, path.join(process.cwd(), 'out', 'main', 'index.js')], {env: {...env, ARROXY_SMOKE_KIND: 'download', ARROXY_SMOKE_URL: videoUrl, ARROXY_SMOKE_TIMEOUT_MS: '60000'}, timeoutMs: 90_000})
+	const result = await runProcess(electronExecutable(), [...sandboxArgs, path.join(process.cwd(), 'out', 'main', 'index.js')], {env: {...env, CREELBOX_SMOKE_KIND: 'download', CREELBOX_SMOKE_URL: videoUrl, CREELBOX_SMOKE_TIMEOUT_MS: '60000'}, timeoutMs: 90_000})
 	const line = result.stdout.split(/\r?\n/).findLast(candidate => candidate.startsWith(RESULT_PREFIX))
 	if (!line) throw new Error(`download smoke printed no result line\nstdout:\n${result.stdout}\nstderr:\n${result.stderr}`)
 	const report: unknown = JSON.parse(line.slice(RESULT_PREFIX.length))
@@ -33,7 +33,7 @@ async function runDownloadSmoke(env: Record<string, string>, videoUrl: string): 
 test('download smoke reports the 720p selection for an unrestricted fixture video', async () => {
 	test.setTimeout(120_000)
 
-	await withFixtureYtDlp({userDataPrefix: 'arroxy-download-smoke-user-'}, async ({userDataDir, outputDir, electronEnv, urls}) => {
+	await withFixtureYtDlp({userDataPrefix: 'creelbox-download-smoke-user-'}, async ({userDataDir, outputDir, electronEnv, urls}) => {
 		writeE2eSettings(userDataDir, outputDir)
 		const {exitCode, report} = await runDownloadSmoke(electronEnv, urls.video(FIXTURE_VIDEO_IDS[0]))
 
@@ -45,7 +45,7 @@ test('download smoke reports the 720p selection for an unrestricted fixture vide
 test('download smoke flags the SABR warning when YouTube withholds the 720p format', async () => {
 	test.setTimeout(120_000)
 
-	await withFixtureYtDlp({userDataPrefix: 'arroxy-download-smoke-sabr-user-'}, async ({userDataDir, outputDir, electronEnv, urls}) => {
+	await withFixtureYtDlp({userDataPrefix: 'creelbox-download-smoke-sabr-user-'}, async ({userDataDir, outputDir, electronEnv, urls}) => {
 		writeE2eSettings(userDataDir, outputDir)
 		const {exitCode, report} = await runDownloadSmoke(electronEnv, urls.video(SABR_LIMITED_VIDEO_ID))
 

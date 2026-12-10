@@ -279,7 +279,7 @@ describe('from the wizard error step', () => {
 })
 
 // ADR 0011: Explore reports YouTube's sign-in only, and on any other site a
-// cookie appears on the first visit, so nothing tells Arroxy the user signed
+// cookie appears on the first visit, so nothing tells Creelbox the user signed
 // in there. The offer opens the site in Explore and the user retries; no wait
 // is armed for a YouTube sign-in to set off.
 describe('for a link on another site', () => {

@@ -7,7 +7,7 @@ Internal engineering docs — feature designs, architecture notes, system maps.
 - `readme-src/` — README source of truth (English plus every supported locale; see [readme-pipeline.md](readme-pipeline.md)).
 - `AGENTS.md` (with `CLAUDE.md` as a symlink) — agent operating notes (tracked, but keep detail here and link out).
 
-Site content does not belong here: it lives in `arroxy-site` (see below).
+Site content does not belong here: it lives in `creelbox-site` (see below).
 
 ## Related repositories
 
@@ -15,11 +15,11 @@ This repo is the hub: the others consume what it builds or publishes, and none o
 
 | Repository | Owns | Connection to this repo |
 | --- | --- | --- |
-| `arroxy-site` | The public site at arroxy.com: landing page and its copy in every site language | Its download links point at this repo's `releases/latest/download/<asset>`, so a release needs no step there; it deploys to Cloudflare with its own `bun run deploy` |
-| `arroxy-web` (archived) | The old landing site and blog, replaced by `arroxy-site` | None: nothing new goes there, and releases no longer notify it |
-| `arroxy-runtime-binaries` | Signed runtime manifests (yt-dlp, FFmpeg packages) and FFmpeg package releases | Its scheduled workflow checks out this repo and runs the manifest generator from `main`, so pin changes merged here ship without an app release |
-| `arroxy-internal` (private) | Unbuilt plans, research records, maintainer notes | Linked as a gitignored `.internal/` ([agent-setup.md](agent-setup.md)) |
-| `scoop-bucket`, `homebrew-arroxy`, `winget-pkgs` fork | Package-manager manifests | Written only by the release pipeline here; never edit them by hand |
+| `creelbox-site` | The public site at creelbox.com: landing page and its copy in every site language | Its download links point at this repo's `releases/latest/download/<asset>`, so a release needs no step there; it deploys to Cloudflare with its own `bun run deploy` |
+| `creelbox-web` (archived) | The old landing site and blog, replaced by `creelbox-site` | None: nothing new goes there, and releases no longer notify it |
+| `creelbox-runtime-binaries` | Signed runtime manifests (yt-dlp, FFmpeg packages) and FFmpeg package releases | Its scheduled workflow checks out this repo and runs the manifest generator from `main`, so pin changes merged here ship without an app release |
+| `creelbox-internal` (private) | Unbuilt plans, research records, maintainer notes | Linked as a gitignored `.internal/` ([agent-setup.md](agent-setup.md)) |
+| `scoop-bucket`, `homebrew-creelbox`, `winget-pkgs` fork | Package-manager manifests | Written only by the release pipeline here; never edit them by hand |
 
 The Flatpak repo is not a separate repository: the release pipeline publishes it to this repo's GitHub Pages ([flatpak-repo.md](flatpak-repo.md)).
 
@@ -28,7 +28,7 @@ The Flatpak repo is not a separate repository: the release pipeline publishes it
 - One Markdown file per feature/topic. Kebab-case filename: `share-feature.md`, `release-pipeline.md`.
 - Begin each doc with a "lives in" file table that lists the source paths the doc references. Makes refactor-driven rot easy to spot.
 - Treat these as living documents — when shipping a refactor that touches a file mentioned here, update the doc in the same PR.
-- For one-off design specs and implementation plans that won't outlive the work, keep them out of tracked files so they don't pile up here: put their essentials in the PR description or issue, or in the private `arroxy-internal` repo for maintainer plans. Anything that must outlive the work belongs here or in an ADR instead.
+- For one-off design specs and implementation plans that won't outlive the work, keep them out of tracked files so they don't pile up here: put their essentials in the PR description or issue, or in the private `creelbox-internal` repo for maintainer plans. Anything that must outlive the work belongs here or in an ADR instead.
 
 ## Index
 
@@ -40,13 +40,13 @@ The Flatpak repo is not a separate repository: the release pipeline publishes it
 - [download-smoke.md](download-smoke.md) — Headless download smoke: runs the production download request for one YouTube link with one input varied (cookies, proxy, profile, player clients), stops at format selection, and reports why a quality was picked. Includes the Windows matrix script.
 - [explore-memory.md](explore-memory.md) — Explore idle unload (off by default, a Settings switch): which pages are released after the tab is left and how they come back, what a restore keeps and loses, and native macOS/Windows memory measurements (hidden vs closed, the lingering renderer, reopen cost).
 - [fixture-e2e.md](fixture-e2e.md) — Which test layer owns a behavior and how to choose it, then how to write Fixture Product E2E scenarios: risk groups, what each scenario declares, milestones and oracles, anti-patterns.
-- [ffmpeg-packages.md](ffmpeg-packages.md) — FFmpeg packages: what one is, the version policy, approval, publishing to `arroxy-runtime-binaries`, and the v1/v2 manifests. Pin changes ship without an app release.
-- [flatpak-repo.md](flatpak-repo.md) — Arroxy's own Flatpak repo on GitHub Pages: how releases sign and publish it, the bundle that carries it, the signing key (never rotate casually), and how the banner and `flatpak update` use it.
+- [ffmpeg-packages.md](ffmpeg-packages.md) — FFmpeg packages: what one is, the version policy, approval, publishing to `creelbox-runtime-binaries`, and the v1/v2 manifests. Pin changes ship without an app release.
+- [flatpak-repo.md](flatpak-repo.md) — Creelbox's own Flatpak repo on GitHub Pages: how releases sign and publish it, the bundle that carries it, the signing key (never rotate casually), and how the banner and `flatpak update` use it.
 - [heartbeat.md](heartbeat.md) — Anonymous daily heartbeat to a self-hosted Counterscale on Cloudflare: what is sent, how app fields map onto the dashboard, and the local end-to-end test.
 - [in-app-browser-spec.md](in-app-browser-spec.md) — Explore tab: embedded browser with YouTube sign-in whose session cookies yt-dlp uses only when a job needs an account. Covers the non-negotiable user-agent rule, per-spawn cookie handoff, the measured cross-platform sign-in matrix and cookie-freshness results, and design decisions D1–D6 (on-demand escalation, inline sign-in, on-by-default rollout, `explore` cookie mode, site-adapter seam).
 - [in-app-updates.md](in-app-updates.md) — Update banner: the launch and periodic checks, the per-install-channel action table, IPC and types, and how Flatpak and tar.gz installs get past electron-updater's AppImage gate.
 - [interactive-download.md](interactive-download.md) — Decided spec for single-video Interactive Download: two screens (Format, Review) pre-selected from the active profile, presets retired, "part of video" clips, the must-keep regression checklist, tests and the two-PR delivery.
-- [linux-vm-testing.md](linux-vm-testing.md) — Scripted Linux packaging checks on the Ubuntu ARM64 VM: one-command AppImage in-app update test (loopback-only `ARROXY_UPDATE_FEED_URL`), arm64 Flatpak build from the release manifest, and window identity (`app_id` / `StartupWMClass`) measurement.
+- [linux-vm-testing.md](linux-vm-testing.md) — Scripted Linux packaging checks on the Ubuntu ARM64 VM: one-command AppImage in-app update test (loopback-only `CREELBOX_UPDATE_FEED_URL`), arm64 Flatpak build from the release manifest, and window identity (`app_id` / `StartupWMClass`) measurement.
 - [readme-pipeline.md](readme-pipeline.md) — How the public READMEs are generated from `readme-src/`: per-locale sources, the date stamp and key-parity build, adding a feature line, canonical locale lists, and regenerating the screenshots.
 - [release-flags.md](release-flags.md) — Release flags for work meant for a later release: where they live, how a flag is read, what it may gate, and how it is turned on and removed.
 - [release-pipeline.md](release-pipeline.md) — What a pushed tag runs: job graph, Windows hand-off, immutable releases, secrets, Winget, external repos, shipped assets, pre-releases, NSIS pinning, and the measured-but-deferred download-size options (LZMA DMG, tar.xz, AppImage zstd, locale filtering).

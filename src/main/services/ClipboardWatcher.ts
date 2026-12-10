@@ -74,7 +74,7 @@ export class ClipboardWatcher {
 		}
 	}
 
-	// An arroxy:// link the user just opened outranks whatever the clipboard
+	// An creelbox:// link the user just opened outranks whatever the clipboard
 	// held before it. Bringing the window forward restarts polling, which would
 	// otherwise offer that older copy and replace the opened link.
 	async ignoreCurrentClipboard(): Promise<void> {

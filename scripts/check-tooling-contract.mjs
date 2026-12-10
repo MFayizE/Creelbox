@@ -368,7 +368,7 @@ const bridgeCheckIndex = packagesCheck.indexOf('bridge:check')
 const controlCheckIndex = packagesCheck.indexOf('control:check')
 const mcpCheckIndex = packagesCheck.indexOf('mcp:check')
 const metadataCheckIndex = packagesCheck.indexOf('packages:verify-metadata')
-// Dependency order: the bridge needs ytdlp-errors, arroxy-mcp needs arroxy-control.
+// Dependency order: the bridge needs ytdlp-errors, creelbox-mcp needs creelbox-control.
 assert(
 	[errorsCheckIndex, bridgeCheckIndex, controlCheckIndex, mcpCheckIndex, metadataCheckIndex].every(index => index !== -1) && errorsCheckIndex < bridgeCheckIndex && controlCheckIndex < mcpCheckIndex && bridgeCheckIndex < metadataCheckIndex && mcpCheckIndex < metadataCheckIndex,
 	'packages:check must run errors:check, bridge:check, control:check and mcp:check, then packages:verify-metadata.'
@@ -399,7 +399,7 @@ const antiSlopVitePlusImports = existsSync(repoPath(antiSlopDir)) ? findFilesCon
 assert(antiSlopVitePlusImports.length === 0, `Vendored anti-slop files must import @oxlint/plugins, not the older copy behind vite-plus/lint (revert vp migrate's rewrite): ${antiSlopVitePlusImports.join(', ')}`)
 
 const npmFamilyCommands = findNpmFamilyCommands()
-assert(npmFamilyCommands.length === 0, `Arroxy-owned tooling must not use npm-family commands:\n${npmFamilyCommands.join('\n')}`)
+assert(npmFamilyCommands.length === 0, `Creelbox-owned tooling must not use npm-family commands:\n${npmFamilyCommands.join('\n')}`)
 
 for (const {dir, packageJson} of packageRecords) {
 	assert(!fmtIgnorePatterns.some(pattern => ignoreCoversPackage(pattern, dir)), `${dir} must not be excluded by vite.config.ts fmt.ignorePatterns.`)

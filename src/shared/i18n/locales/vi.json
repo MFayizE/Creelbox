@@ -3,7 +3,7 @@
 		"button": "Giới thiệu",
 		"githubLink": "GitHub",
 		"licenseLine": "GPLv3 · bởi Antonio Orionus",
-		"openTitle": "Giới thiệu về Arroxy",
+		"openTitle": "Giới thiệu về Creelbox",
 		"tagline": "Trình tải xuống nhanh, thân thiện cho YouTube và hơn 2000 trang web khác.",
 		"thirdPartyNotices": "Xem thông báo bên thứ ba",
 		"websiteLink": "Trang web"
@@ -17,7 +17,7 @@
 	},
 	"app": {
 		"feedback": "Phản hồi",
-		"feedbackNudge": "Bạn thích Arroxy không? Tôi rất muốn nghe ý kiến của bạn! 💬",
+		"feedbackNudge": "Bạn thích Creelbox không? Tôi rất muốn nghe ý kiến của bạn! 💬",
 		"logs": "Nhật ký",
 		"saveDiagnostics": "Lưu tệp chẩn đoán",
 		"saveDiagnosticsDescription": "Gom nhật ký và thông tin ứng dụng vào một tệp trong thư mục Tải xuống, sẵn sàng đính kèm vào issue trên GitHub. Tên thư mục người dùng của bạn sẽ được xóa; liên kết và tiêu đề video vẫn được giữ lại.",
@@ -37,21 +37,21 @@
 	},
 	"dialogs": {
 		"closeToTray": {
-			"detail": "Arroxy vẫn tiếp tục chạy và hoàn thành các tải xuống đang hoạt động. Thay đổi điều này sau trong cài đặt Nâng cao.",
+			"detail": "Creelbox vẫn tiếp tục chạy và hoàn thành các tải xuống đang hoạt động. Thay đổi điều này sau trong cài đặt Nâng cao.",
 			"hide": "Ẩn xuống khay",
-			"message": "Ẩn Arroxy xuống khay hệ thống khi đóng?",
+			"message": "Ẩn Creelbox xuống khay hệ thống khi đóng?",
 			"quit": "Thoát",
 			"remember": "Không hỏi lại"
 		},
 		"quitWithActiveDownloads": {
-			"continueDetail": "Hàng đợi của bạn được giữ nguyên, và các lượt tải sẽ tiếp tục từ chỗ đã dừng vào lần tới bạn mở Arroxy.",
+			"continueDetail": "Hàng đợi của bạn được giữ nguyên, và các lượt tải sẽ tiếp tục từ chỗ đã dừng vào lần tới bạn mở Creelbox.",
 			"keep": "Tiếp tục tải xuống",
 			"message_other": "{{count}} tải xuống đang tiến hành",
 			"quit": "Thoát"
 		},
 		"rendererCrashed": {
 			"detail": "Tiến trình renderer bị crash ({{reason}}). Tải lại để thử lại.",
-			"message": "Arroxy đã gặp sự cố",
+			"message": "Creelbox đã gặp sự cố",
 			"quit": "Thoát",
 			"reload": "Tải lại"
 		}
@@ -59,35 +59,35 @@
 	"donate": {
 		"copied": "Đã sao chép!",
 		"copyAddress": "Sao chép địa chỉ",
-		"description": "Arroxy miễn phí và mã nguồn mở, không quảng cáo, không gói trả phí. Quyên góp là tùy chọn và không mang lại ảnh hưởng đến lộ trình phát triển.",
+		"description": "Creelbox miễn phí và mã nguồn mở, không quảng cáo, không gói trả phí. Quyên góp là tùy chọn và không mang lại ảnh hưởng đến lộ trình phát triển.",
 		"footerLabel": "Ủng hộ",
-		"footerTooltip": "Ủng hộ Arroxy",
+		"footerTooltip": "Ủng hộ Creelbox",
 		"qrAlt": "Mã QR địa chỉ quyên góp {{coin}}",
-		"title": "Ủng hộ Arroxy",
+		"title": "Ủng hộ Creelbox",
 		"warning": "Thanh toán bằng tiền mã hóa không thể hoàn lại. Chỉ gửi qua mạng được hiển thị và so sánh toàn bộ địa chỉ."
 	},
 	"errors": {
 		"noSubtitlesIn": "Video này không có phụ đề bằng {{languages}}.",
 		"ytdlp": {
 			"ageRestricted": "Video này bị giới hạn độ tuổi và không thể tải xuống nếu không có tài khoản đã đăng nhập.",
-			"botBlock": "Cơ chế chống bot của trang web đã chặn lượt tải này. Hãy chờ một lúc rồi thử lại, hoặc tải ít video cùng lúc hơn. Nếu vẫn thất bại, đây có thể là thay đổi tạm thời từ phía trang web — Arroxy cập nhật bộ máy tải xuống khi khởi động, vì vậy bản sửa lỗi sẽ tự động áp dụng ngay khi được phát hành.",
-			"chunkTransferFailure": "Máy chủ liên tục ngắt kết nối giữa chừng và Arroxy đã bỏ cuộc sau nhiều lần thử lại. Lỗi này thường xảy ra với các định dạng video lớn nhất (4K HDR / VP9 bitrate cao). Hãy thử lại, đổi mạng/VPN, hoặc chọn định dạng độ phân giải thấp hơn.",
-			"drmProtected": "Video này được bảo vệ bởi DRM. Arroxy không thể gỡ DRM, vì vậy tệp không thể được tải xuống.",
+			"botBlock": "Cơ chế chống bot của trang web đã chặn lượt tải này. Hãy chờ một lúc rồi thử lại, hoặc tải ít video cùng lúc hơn. Nếu vẫn thất bại, đây có thể là thay đổi tạm thời từ phía trang web — Creelbox cập nhật bộ máy tải xuống khi khởi động, vì vậy bản sửa lỗi sẽ tự động áp dụng ngay khi được phát hành.",
+			"chunkTransferFailure": "Máy chủ liên tục ngắt kết nối giữa chừng và Creelbox đã bỏ cuộc sau nhiều lần thử lại. Lỗi này thường xảy ra với các định dạng video lớn nhất (4K HDR / VP9 bitrate cao). Hãy thử lại, đổi mạng/VPN, hoặc chọn định dạng độ phân giải thấp hơn.",
+			"drmProtected": "Video này được bảo vệ bởi DRM. Creelbox không thể gỡ DRM, vì vậy tệp không thể được tải xuống.",
 			"formatUnavailable": "Video này không còn cung cấp định dạng bạn đã chọn. Hãy dán lại liên kết và chọn từ các định dạng hiện có.",
 			"geoBlocked": "Video này không có sẵn ở khu vực của bạn.",
 			"ipBlock": "Trang web đang chặn các yêu cầu từ kết nối này. Hãy thử lại sau.",
 			"loginRequired": "Video này cần một tài khoản đã đăng nhập.",
-			"missingDependency": "Arroxy không tìm thấy FFmpeg hoặc FFprobe. Hãy chạy lại thiết lập hoặc chọn vị trí FFmpeg, rồi thử tải lại.",
+			"missingDependency": "Creelbox không tìm thấy FFmpeg hoặc FFprobe. Hãy chạy lại thiết lập hoặc chọn vị trí FFmpeg, rồi thử tải lại.",
 			"network": "Lỗi mạng. Hãy kiểm tra kết nối và thử lại.",
 			"noSubtitles": "Video này không có phụ đề bằng các ngôn ngữ đã yêu cầu.",
 			"outOfDiskSpace": "Không đủ dung lượng đĩa. Hãy giải phóng dung lượng rồi thử lại.",
-			"outputNotWritable": "Arroxy không thể ghi vào thư mục tải xuống. Thư mục có thể chỉ cho phép đọc, nằm trên ổ đĩa bị khóa, hoặc bị chặn bởi cài đặt quyền riêng tư của hệ thống. Hãy chọn thư mục khác hoặc cho phép truy cập rồi thử lại.",
-			"parse": "Không thể phân tích phản hồi từ trang web. Trang web có thể đã thay đổi cách cung cấp video. Arroxy cập nhật bộ máy tải xuống khi khởi động — hãy thử lại sau vài phút khi bản sửa lỗi được phát hành.",
+			"outputNotWritable": "Creelbox không thể ghi vào thư mục tải xuống. Thư mục có thể chỉ cho phép đọc, nằm trên ổ đĩa bị khóa, hoặc bị chặn bởi cài đặt quyền riêng tư của hệ thống. Hãy chọn thư mục khác hoặc cho phép truy cập rồi thử lại.",
+			"parse": "Không thể phân tích phản hồi từ trang web. Trang web có thể đã thay đổi cách cung cấp video. Creelbox cập nhật bộ máy tải xuống khi khởi động — hãy thử lại sau vài phút khi bản sửa lỗi được phát hành.",
 			"postprocessFailure": "Đã tải xong nhưng quá trình xử lý hậu kỳ (gộp / mux / chuyển đổi) bị lỗi. Thường đây là sự cố tạm thời của ffmpeg — hãy thử lại, và nếu vẫn lỗi thì thử một tổ hợp định dạng khác.",
 			"rateLimit": "Trang web đang giới hạn yêu cầu từ kết nối này.",
 			"unavailable": "Video này không khả dụng — có thể là riêng tư, đã bị xóa hoặc bị chặn theo khu vực.",
 			"unknown": "Tải xuống thất bại. Xem đầu ra thô bên dưới.",
-			"unsupportedUrl": "Arroxy không hỗ trợ URL này. Hãy thử liên kết từ một trang web khác."
+			"unsupportedUrl": "Creelbox không hỗ trợ URL này. Hãy thử liên kết từ một trang web khác."
 		}
 	},
 	"explore": {
@@ -131,9 +131,9 @@
 		"notice": {
 			"body": "Tìm video trên YouTube hoặc bất kỳ trang nào khác và tải xuống ngay tại đây — không cần sao chép liên kết. Đăng nhập vào trang tại đây để tải các video cần tài khoản.",
 			"continue": "Tiếp tục",
-			"riskBody": "Các trang như YouTube có thể gắn cờ — và đôi khi cấm — các tài khoản dùng với công cụ tải xuống như Arroxy. Hãy dùng tài khoản bạn có thể chấp nhận mất, không phải tài khoản chính.",
+			"riskBody": "Các trang như YouTube có thể gắn cờ — và đôi khi cấm — các tài khoản dùng với công cụ tải xuống như Creelbox. Hãy dùng tài khoản bạn có thể chấp nhận mất, không phải tài khoản chính.",
 			"riskTitle": "Đăng nhập bằng tài khoản phụ",
-			"title": "Duyệt web ngay trong Arroxy"
+			"title": "Duyệt web ngay trong Creelbox"
 		},
 		"nudge": {
 			"browser": "Tải xuống dùng cookies của trình duyệt, không dùng đăng nhập Khám phá của bạn.",
@@ -143,7 +143,7 @@
 			"useExplore": "Dùng đăng nhập Khám phá"
 		},
 		"settings": {
-			"description": "Duyệt YouTube hoặc bất kỳ trang nào khác trong Arroxy và đăng nhập để xem các video cần tài khoản.",
+			"description": "Duyệt YouTube hoặc bất kỳ trang nào khác trong Creelbox và đăng nhập để xem các video cần tài khoản.",
 			"idleUnload": "Giải phóng bộ nhớ khi vắng mặt",
 			"idleUnloadDescription": "Sau 5 phút ở thẻ khác, đóng trang chủ hoặc trang tìm kiếm YouTube. Khi quay lại, trang sẽ tải lại, mất vài giây.",
 			"searchEngine": "Công cụ tìm kiếm",
@@ -225,7 +225,7 @@
 			"too-long": "Mẫu quá dài.",
 			"unknown-token": "Thẻ không xác định {{token}}."
 		},
-		"idEndingWarning": "Hãy kết thúc tên bằng [{id}] để Arroxy nhận biết các mục danh sách phát đã tải và tạo danh sách phát .m3u.",
+		"idEndingWarning": "Hãy kết thúc tên bằng [{id}] để Creelbox nhận biết các mục danh sách phát đã tải và tạo danh sách phát .m3u.",
 		"label": "Mẫu tên tệp",
 		"m3uDisabledIdEnding": "Không khả dụng vì mẫu tên tệp của bạn không kết thúc bằng [{id}] hoặc phân loại các lượt tải vào thư mục.",
 		"previewPlaylist": "Trong danh sách phát",
@@ -256,12 +256,12 @@
 		"folderSelectFailed": "Không thể mở trình chọn thư mục.",
 		"hotkey": {
 			"alreadyQueued": "Đã có trong hàng đợi — không thêm bản sao",
-			"cookiesSetup": "Hãy hoàn tất thiết lập cookie trong Arroxy rồi thử lại",
+			"cookiesSetup": "Hãy hoàn tất thiết lập cookie trong Creelbox rồi thử lại",
 			"invalidClipboard": "Không có liên kết nào trong bảng nhớ tạm — hãy sao chép một liên kết trước",
-			"multipleUrls": "Đã sao chép nhiều liên kết — dùng “URL hàng loạt” trong Arroxy",
-			"needsReview": "Liên kết này cần bạn chọn — xem mục Tải xuống trong Arroxy",
+			"multipleUrls": "Đã sao chép nhiều liên kết — dùng “URL hàng loạt” trong Creelbox",
+			"needsReview": "Liên kết này cần bạn chọn — xem mục Tải xuống trong Creelbox",
 			"queued": "Đã thêm tải xuống từ bảng nhớ tạm",
-			"submissionFailed": "Không thể thêm liên kết đó — thử lại trong Arroxy"
+			"submissionFailed": "Không thể thêm liên kết đó — thử lại trong Creelbox"
 		},
 		"playlistFolderRejected": "Không thể dùng thư mục đó cho danh sách phát này.",
 		"queue": {
@@ -418,7 +418,7 @@
 			"statusRunning": "Đang tải",
 			"subtitleLanguagesMissing": "Không có phụ đề bằng {{languages}}",
 			"waitingForSite": "Chờ {{site}} đến {{time}}",
-			"waitingHint": "{{site}} đang giới hạn tốc độ yêu cầu của kết nối này. Arroxy sẽ lấy chi tiết của liên kết này sau {{time}}, để giới hạn có thể được gỡ."
+			"waitingHint": "{{site}} đang giới hạn tốc độ yêu cầu của kết nối này. Creelbox sẽ lấy chi tiết của liên kết này sau {{time}}, để giới hạn có thể được gỡ."
 		},
 		"listOffer": {
 			"dismiss": "Đóng",
@@ -477,7 +477,7 @@
 		"continue": "Tiếp tục",
 		"description": "Bạn đang dùng bản cập nhật mới. Đây là các điểm nổi bật.",
 		"fullNotes": "Ghi chú phát hành đầy đủ ↗",
-		"title": "Có gì mới trong Arroxy {{version}}"
+		"title": "Có gì mới trong Creelbox {{version}}"
 	},
 	"repair": {
 		"actions": {
@@ -496,12 +496,12 @@
 				"title": "Một công cụ không hoạt động đúng"
 			},
 			"blockedOrQuarantined": {
-				"body": "Hãy cho phép Arroxy trong phần mềm diệt virus hoặc SmartScreen, rồi thử lại.",
+				"body": "Hãy cho phép Creelbox trong phần mềm diệt virus hoặc SmartScreen, rồi thử lại.",
 				"title": "Phần mềm diệt virus đã chặn một công cụ"
 			},
 			"downloadFailed": {
 				"body": "Hãy kiểm tra kết nối internet của bạn rồi thử lại.",
-				"title": "Không thể tải về những gì Arroxy cần"
+				"title": "Không thể tải về những gì Creelbox cần"
 			},
 			"extractFailed": {
 				"body": "Hãy thử lại để tải về bản mới.",
@@ -517,7 +517,7 @@
 			},
 			"permissionDenied": {
 				"body": "Hãy thử lại. Nếu vẫn lỗi, hãy chọn một bản mà bạn tin tưởng bên dưới.",
-				"title": "Hệ thống không cho phép Arroxy chạy một công cụ"
+				"title": "Hệ thống không cho phép Creelbox chạy một công cụ"
 			},
 			"spawnFailed": {
 				"body": "Hãy thử lại. Nếu vẫn lỗi, hãy chọn một bản hoạt động tốt bên dưới.",
@@ -546,12 +546,12 @@
 			"winget": "Đang cài đặt bằng WinGet… Việc này có thể mất vài phút."
 		},
 		"manual": {
-			"intro": "Chỉ cho Arroxy những bản bạn đã có, hoặc cài đặt bằng cách khác.",
+			"intro": "Chỉ cho Creelbox những bản bạn đã có, hoặc cài đặt bằng cách khác.",
 			"linuxHint": "Bạn cũng có thể cài yt-dlp và ffmpeg bằng trình quản lý gói, rồi nhấn Thử lại.",
 			"toggle": "Thiết lập thủ công"
 		},
 		"stopped": {
-			"body": "Hãy thử lại, hoặc chỉ cho Arroxy những công cụ bạn đã có bên dưới.",
+			"body": "Hãy thử lại, hoặc chỉ cho Creelbox những công cụ bạn đã có bên dưới.",
 			"title": "Thiết lập đã dừng"
 		},
 		"title": "Thiết lập cần sự giúp đỡ của bạn"
@@ -660,12 +660,12 @@
 	"share": {
 		"copied": "Đã sao chép!",
 		"copyLink": "Sao chép liên kết",
-		"defaultMessage": "Arroxy — trình tải video miễn phí, mã nguồn mở cho Windows, macOS và Linux. Hoạt động với YouTube, Vimeo, Twitch và hơn 2000 trang web.\n4K · HDR · MP3 · Shorts · Subtitles · SponsorBlock",
-		"description": "Arroxy miễn phí và mã nguồn mở. Chia sẻ giúp nhiều người hơn khám phá ra nó.",
+		"defaultMessage": "Creelbox — trình tải video miễn phí, mã nguồn mở cho Windows, macOS và Linux. Hoạt động với YouTube, Vimeo, Twitch và hơn 2000 trang web.\n4K · HDR · MP3 · Shorts · Subtitles · SponsorBlock",
+		"description": "Creelbox miễn phí và mã nguồn mở. Chia sẻ giúp nhiều người hơn khám phá ra nó.",
 		"footerLabel": "Chia sẻ",
-		"footerTooltip": "Chia sẻ Arroxy",
-		"shareAction": "Chia sẻ Arroxy",
-		"title": "Chia sẻ Arroxy"
+		"footerTooltip": "Chia sẻ Creelbox",
+		"shareAction": "Chia sẻ Creelbox",
+		"title": "Chia sẻ Creelbox"
 	},
 	"splash": {
 		"cancel": "Gặp sự cố? Thiết lập thủ công",
@@ -682,7 +682,7 @@
 				"unpackingEngine": "Đang giải nén bộ máy tải xuống"
 			},
 			"title": {
-				"both": "Đang cập nhật công cụ của Arroxy",
+				"both": "Đang cập nhật công cụ của Creelbox",
 				"engine": "Đang cập nhật bộ máy tải xuống",
 				"firstRun": "Thiết lập lần đầu",
 				"media": "Đang cập nhật công cụ đa phương tiện"
@@ -711,7 +711,7 @@
 		"mintingToken": "Đang chuẩn bị tải xuống từ YouTube…",
 		"movingFiles": "Đang di chuyển tệp…",
 		"noSubtitles": "Không có phụ đề bằng {{languages}}",
-		"outputNotWritable": "Không thể lưu vào {{dir}} — Arroxy không được phép ghi vào đó",
+		"outputNotWritable": "Không thể lưu vào {{dir}} — Creelbox không được phép ghi vào đó",
 		"preparingBinaries": "Đang chuẩn bị các tệp nhị phân…",
 		"qualityLimited": "Đã lưu ở {{height}}p — YouTube đã giữ lại các chất lượng cao hơn cho lượt tải này. Thử lại sau có thể sẽ hiệu quả.",
 		"qualityLimitedSubtitlesFailed": "Đã lưu ở {{height}}p — YouTube đã giữ lại các chất lượng cao hơn cho lượt tải này, và không thể tải một số phụ đề. Thử lại sau có thể sẽ hiệu quả.",
@@ -743,12 +743,12 @@
 	"tray": {
 		"menu": {
 			"downloadFromClipboard": "Tải từ bảng nhớ tạm",
-			"open": "Mở Arroxy",
-			"quit": "Thoát Arroxy",
+			"open": "Mở Creelbox",
+			"quit": "Thoát Creelbox",
 			"statusActive_other": "{{count}} đang tải · {{percent}}%",
 			"statusIdle": "Đang chờ"
 		},
-		"tooltip": "Arroxy"
+		"tooltip": "Creelbox"
 	},
 	"update": {
 		"copied": "Đã sao chép lệnh vào bộ nhớ tạm",
@@ -760,11 +760,11 @@
 		"install": "Cài đặt & Khởi động lại",
 		"installFailed": "Cập nhật thất bại",
 		"message": {
-			"generic": "Arroxy {{version}} đã có — bạn đang dùng {{currentVersion}}.",
-			"homebrew": "Arroxy {{version}} đã có — cập nhật bằng Homebrew.",
-			"macosDirect": "Arroxy {{version}} đã có — tải DMG mới.",
-			"macosDirectHomebrew": "Arroxy {{version}} đã có — tải DMG hoặc chuyển sang Homebrew.",
-			"portable": "Arroxy {{version}} đã có — tải bản dựng mới."
+			"generic": "Creelbox {{version}} đã có — bạn đang dùng {{currentVersion}}.",
+			"homebrew": "Creelbox {{version}} đã có — cập nhật bằng Homebrew.",
+			"macosDirect": "Creelbox {{version}} đã có — tải DMG mới.",
+			"macosDirectHomebrew": "Creelbox {{version}} đã có — tải DMG hoặc chuyển sang Homebrew.",
+			"portable": "Creelbox {{version}} đã có — tải bản dựng mới."
 		},
 		"retry": "Thử lại",
 		"runAndRestart": "Chạy & Khởi động lại",
@@ -785,7 +785,7 @@
 	"wizard": {
 		"bulk": {
 			"acceptedCount": "Sẵn sàng",
-			"description": "Dán URL video, danh sách phát, kênh, tìm kiếm hoặc âm thanh. Arroxy sẽ loại bỏ trùng lặp trước khi đưa vào hàng đợi.",
+			"description": "Dán URL video, danh sách phát, kênh, tìm kiếm hoặc âm thanh. Creelbox sẽ loại bỏ trùng lặp trước khi đưa vào hàng đợi.",
 			"emptyPreview": "Dán một hoặc nhiều URL để xem trước lô.",
 			"ignoredCount": "Bị bỏ qua",
 			"needsAtLeastOne": "Thêm ít nhất một URL được hỗ trợ để tiếp tục.",
@@ -884,14 +884,14 @@
 					"heading": "Cookies của Chrome bị chặn bởi mã hóa Windows"
 				},
 				"explanationBrowser": "Cookies được đọc trực tiếp từ trình duyệt. Nếu trình duyệt đang mở, cơ sở dữ liệu cookies có thể bị khóa (Chromium-family). Trình duyệt cũng phải đã đăng nhập vào YouTube. Hãy thử đóng trình duyệt, chuyển sang trình duyệt khác, chuyển sang chế độ Tệp hoặc tắt cookies.",
-				"explanationFile": "Tệp cookies của bạn có thể trống, đã hết hạn hoặc sai định dạng (Arroxy yêu cầu tệp Netscape cookies.txt). Hãy thử xuất lại cookies, chọn tệp khác, chuyển sang chế độ Trình duyệt hoặc tắt cookies.",
+				"explanationFile": "Tệp cookies của bạn có thể trống, đã hết hạn hoặc sai định dạng (Creelbox yêu cầu tệp Netscape cookies.txt). Hãy thử xuất lại cookies, chọn tệp khác, chuyển sang chế độ Trình duyệt hoặc tắt cookies.",
 				"exploreOffer": {
-					"body": "Đăng nhập qua Khám phá và Arroxy sẽ thử lại.",
+					"body": "Đăng nhập qua Khám phá và Creelbox sẽ thử lại.",
 					"cta": "Đăng nhập qua Khám phá",
 					"heading": "Video này có thể cần tài khoản YouTube"
 				},
 				"exploreRefused": {
-					"body": "Arroxy đã thử khi đăng nhập qua Khám phá rồi, nên đăng nhập lại cũng không giúp được. Có thể trang web đang gặp sự cố, hoặc tài khoản này không mở được. Hãy thử lại sau.",
+					"body": "Creelbox đã thử khi đăng nhập qua Khám phá rồi, nên đăng nhập lại cũng không giúp được. Có thể trang web đang gặp sự cố, hoặc tài khoản này không mở được. Hãy thử lại sau.",
 					"heading": "Trang web từ chối dù bạn đã đăng nhập trong Khám phá"
 				},
 				"exploreReuse": {
@@ -900,22 +900,22 @@
 					"heading": "Video này có thể cần tài khoản YouTube"
 				},
 				"exploreSignIn": {
-					"body": "Nếu video này cần tài khoản YouTube, hãy đăng nhập trong Khám phá rồi thử lại. Arroxy chỉ dùng đăng nhập đó khi một lượt tải cần đến.",
+					"body": "Nếu video này cần tài khoản YouTube, hãy đăng nhập trong Khám phá rồi thử lại. Creelbox chỉ dùng đăng nhập đó khi một lượt tải cần đến.",
 					"cta": "Đăng nhập trong Khám phá",
 					"heading": "Video này có thể cần tài khoản YouTube"
 				},
 				"exploreSignedIn": {
-					"body": "Nếu video này cần tài khoản, Arroxy sẽ tự dùng đăng nhập Khám phá của bạn. Video cũng có thể không khả dụng vì lý do khác.",
+					"body": "Nếu video này cần tài khoản, Creelbox sẽ tự dùng đăng nhập Khám phá của bạn. Video cũng có thể không khả dụng vì lý do khác.",
 					"heading": "Đã đăng nhập trong Khám phá"
 				},
 				"exploreSite": {
 					"heading": "Liên kết này có thể cần tài khoản trên {{host}}",
 					"offerBody": "Hãy đăng nhập {{host}} qua Khám phá rồi thử lại.",
-					"signInBody": "Hãy đăng nhập {{host}} trong Khám phá rồi thử lại. Arroxy chỉ dùng đăng nhập đó khi một lượt tải cần đến."
+					"signInBody": "Hãy đăng nhập {{host}} trong Khám phá rồi thử lại. Creelbox chỉ dùng đăng nhập đó khi một lượt tải cần đến."
 				},
 				"heading": "Cookies có thể là nguyên nhân",
 				"needsCookies": {
-					"body": "Arroxy không thể truy cập video này mà không xác thực. Hãy cấu hình cookies trong cài đặt nâng cao — trỏ đến trình duyệt bạn đã đăng nhập, hoặc nhập tệp cookies.txt.",
+					"body": "Creelbox không thể truy cập video này mà không xác thực. Hãy cấu hình cookies trong cài đặt nâng cao — trỏ đến trình duyệt bạn đã đăng nhập, hoặc nhập tệp cookies.txt.",
 					"heading": "Trang web này yêu cầu đăng nhập"
 				},
 				"openSettingsCta": "Mở cài đặt cookies",
@@ -995,7 +995,7 @@
 				"sessionNote": "{{site}} có thể duy trì giới hạn này đến một giờ.",
 				"tryNowCta": "Thử ngay",
 				"waitOver": "Đã hết thời gian chờ, bạn có thể thử lại.",
-				"waitUntil": "Arroxy sẽ chờ đến {{time}} rồi mới hỏi lại {{site}}, để giới hạn kịp gỡ bỏ."
+				"waitUntil": "Creelbox sẽ chờ đến {{time}} rồi mới hỏi lại {{site}}, để giới hạn kịp gỡ bỏ."
 			},
 			"resolutionUnknown": "Không rõ độ phân giải",
 			"savesAs": {
@@ -1140,7 +1140,7 @@
 			"nestedPlaylistBadge": "Danh sách phát",
 			"nestedPlaylistHint_other": "{{count}} trong số này là danh sách phát, không phải video — dán từng liên kết một để tải xuống.",
 			"noSelection": "Chọn ít nhất một video để tiếp tục",
-			"probeLimitAlertDesc": "Arroxy tìm thấy nhiều hơn {{count}} mục, vì vậy giới hạn quét hiện tại đang ẩn phần còn lại.",
+			"probeLimitAlertDesc": "Creelbox tìm thấy nhiều hơn {{count}} mục, vì vậy giới hạn quét hiện tại đang ẩn phần còn lại.",
 			"probeLimitAlertTitle": "Quét playlist đã bị giới hạn",
 			"probeLimitAlertTitleGeneric": "Quét đã bị giới hạn",
 			"rangeApply": "Áp dụng phạm vi",
@@ -1499,12 +1499,12 @@
 				"unit": "mục"
 			},
 			"concurrentProbes": {
-				"description": "Số liên kết mà Arroxy lấy chi tiết cùng lúc, trước khi tải. Ít hơn sẽ nhẹ nhàng hơn với các trang chặn kết nối bận. Liên kết bạn mở trong Tải tương tác luôn được ưu tiên.",
+				"description": "Số liên kết mà Creelbox lấy chi tiết cùng lúc, trước khi tải. Ít hơn sẽ nhẹ nhàng hơn với các trang chặn kết nối bận. Liên kết bạn mở trong Tải tương tác luôn được ưu tiên.",
 				"label": "Số liên kết kiểm tra cùng lúc",
 				"unit": "liên kết"
 			},
 			"cookies": {
-				"banWarning": "Các trang như YouTube có thể gắn cờ — và đôi khi cấm — các tài khoản có cookies được dùng bởi công cụ tải xuống như Arroxy. Hãy dùng tài khoản phụ khi có thể.",
+				"banWarning": "Các trang như YouTube có thể gắn cờ — và đôi khi cấm — các tài khoản có cookies được dùng bởi công cụ tải xuống như Creelbox. Hãy dùng tài khoản phụ khi có thể.",
 				"browserHelp": "Đọc cookies trực tiếp từ trình duyệt. Trình duyệt phải được đóng đối với các trình duyệt thuộc dòng Chromium.",
 				"browserLabel": "Trình duyệt",
 				"browserPlaceholder": "Chọn trình duyệt…",
@@ -1553,7 +1553,7 @@
 					"video": "Video",
 					"videoPlaylist": "Danh sách phát video"
 				},
-				"heading": "Arroxy có thể tải gì",
+				"heading": "Creelbox có thể tải gì",
 				"youtube": {
 					"channel": "Kênh",
 					"heading": "YouTube",
@@ -1572,11 +1572,11 @@
 				"globalLabel": "Phím tắt toàn cục",
 				"recording": "Nhấn phím…",
 				"reset": "Đặt lại về mặc định",
-				"sectionDescription": "Tải xuống bất kỳ liên kết bạn sao chép, từ bất kỳ ứng dụng nào, không cần mở Arroxy.",
+				"sectionDescription": "Tải xuống bất kỳ liên kết bạn sao chép, từ bất kỳ ứng dụng nào, không cần mở Creelbox.",
 				"sectionTitle": "Phím tắt toàn cục",
 				"test": "Kiểm tra",
 				"toggle": "Bật phím tắt toàn cục",
-				"toggleDescriptionDetail": "Sao chép liên kết video ở bất kỳ ứng dụng nào rồi nhấn phím tắt: Arroxy sẽ xếp nó vào hàng đợi bằng hồ sơ đang dùng của bạn, không cần chuyển cửa sổ. Liên kết tới một video trong danh sách phát sẽ tải video đó."
+				"toggleDescriptionDetail": "Sao chép liên kết video ở bất kỳ ứng dụng nào rồi nhấn phím tắt: Creelbox sẽ xếp nó vào hàng đợi bằng hồ sơ đang dùng của bạn, không cần chuyển cửa sổ. Liên kết tới một video trong danh sách phát sẽ tải video đó."
 			},
 			"interactiveDownload": "Tải tương tác",
 			"interactiveDownloadAsks": "Tải tương tác…",
@@ -1591,7 +1591,7 @@
 			},
 			"mascotBusy": "Đang tải xuống trong nền… Tôi có thể làm nhiều việc cùng lúc 😎",
 			"mascotCollection": "Tải nhanh xếp các mục đã tải vào hàng đợi với {{profileName}}. Tải tương tác cho phép bạn xem hoặc chọn các mục trước.",
-			"mascotIdle": "Thả một liên kết và để Arroxy kéo về ✨",
+			"mascotIdle": "Thả một liên kết và để Creelbox kéo về ✨",
 			"mascotSingle": "Tải nhanh bắt đầu một lượt tải với {{profileName}}. Dùng Tải tương tác để thay đổi một lần.",
 			"mascotVideoInList": "Liên kết này nêu cả một video lẫn danh sách chứa nó: chỉ tải video, hoặc tải danh sách.",
 			"nativeAudioPreference": {
@@ -1601,7 +1601,7 @@
 				"surround": "Ưu tiên surround / Dolby"
 			},
 			"networkPacing": {
-				"description": "Thêm khoảng dừng nhỏ trong mỗi lần tải xuống để Arroxy không truy cập trang web quá mức. Giá trị tính bằng giây.",
+				"description": "Thêm khoảng dừng nhỏ trong mỗi lần tải xuống để Creelbox không truy cập trang web quá mức. Giá trị tính bằng giây.",
 				"fields": {
 					"maxSleepInterval": "Dừng trước khi media bắt đầu: tối đa",
 					"sleepInterval": "Dừng trước khi media bắt đầu: tối thiểu",
@@ -1609,7 +1609,7 @@
 					"sleepSubtitles": "Chờ trước tệp phụ đề"
 				},
 				"heading": "Tải xuống nhẹ nhàng",
-				"presetLabel": "Arroxy nên thận trọng mức nào?",
+				"presetLabel": "Creelbox nên thận trọng mức nào?",
 				"presets": {
 					"balanced": "Cân bằng",
 					"careful": "Cẩn thận",
@@ -1622,15 +1622,15 @@
 					"balanced": "Mặc định. Thêm các khoảng dừng ngắn giữa các yêu cầu và trước khi media bắt đầu.",
 					"careful": "Thêm khoảng dừng dài hơn cho danh sách phát lớn hoặc mạng thường xuyên bị giới hạn.",
 					"custom": "Tự điều chỉnh các điều khiển tải xuống nâng cao.",
-					"off": "Chỉ sử dụng các khoảng dừng cơ bản nhỏ mà Arroxy duy trì cho media và phụ đề."
+					"off": "Chỉ sử dụng các khoảng dừng cơ bản nhỏ mà Creelbox duy trì cho media và phụ đề."
 				},
 				"units": {
 					"seconds": "giây"
 				}
 			},
 			"openedLink": {
-				"added": "Đã mở liên kết trong Arroxy",
-				"replaced": "Đã thay bằng liên kết được mở trong Arroxy"
+				"added": "Đã mở liên kết trong Creelbox",
+				"replaced": "Đã thay bằng liên kết được mở trong Creelbox"
 			},
 			"pasteLink": "Dán liên kết",
 			"placeholder": "https://www.youtube.com/watch?v=...",
@@ -1642,7 +1642,7 @@
 				"customDialogSave": "Lưu giới hạn",
 				"customDialogTitle": "Giới hạn quét playlist tùy chỉnh",
 				"customValue": "Tùy chỉnh: {{count}} mục",
-				"description": "Số mục tối đa Arroxy tải khi mở một playlist, kênh hoặc kết quả tìm kiếm.",
+				"description": "Số mục tối đa Creelbox tải khi mở một playlist, kênh hoặc kết quả tìm kiếm.",
 				"invalid": "Nhập số nguyên từ 1 đến 5000",
 				"label": "Số mục playlist cần quét",
 				"option": "{{count}} mục"
@@ -1654,7 +1654,7 @@
 				"applyReload": "Áp dụng và tải lại",
 				"cancel": "Hủy",
 				"change": "Thay đổi",
-				"dialogDescription": "Chọn nội dung Arroxy tải cho danh sách phát này.",
+				"dialogDescription": "Chọn nội dung Creelbox tải cho danh sách phát này.",
 				"dialogTitle": "Phạm vi danh sách phát",
 				"emptyTitle": "Không có video trong phạm vi này",
 				"first": "Đầu tiên",
@@ -1740,7 +1740,7 @@
 			"quickSingleOnly": "Dán URL video, danh sách phát, kênh hoặc tìm kiếm để bắt đầu.",
 			"reports": {
 				"toggle": "Gửi tín hiệu ẩn danh và báo cáo thiết lập",
-				"toggleDescription": "Không theo dõi. Mỗi ngày một lần, một tín hiệu ẩn danh gửi phiên bản ứng dụng, kênh cài đặt, hệ điều hành, ngôn ngữ, quốc gia và khoảng thời gian đã trôi qua kể từ khi cài đặt Arroxy để chúng tôi đếm số người dùng đang hoạt động và người dùng mới. Khi Arroxy thiết lập hoặc cập nhật bộ máy tải xuống hoặc công cụ đa phương tiện, nó cũng báo cáo việc đó có thành công hay không và mất khoảng bao lâu. Không có ID, URL, tiêu đề video hay tên tệp."
+				"toggleDescription": "Không theo dõi. Mỗi ngày một lần, một tín hiệu ẩn danh gửi phiên bản ứng dụng, kênh cài đặt, hệ điều hành, ngôn ngữ, quốc gia và khoảng thời gian đã trôi qua kể từ khi cài đặt Creelbox để chúng tôi đếm số người dùng đang hoạt động và người dùng mới. Khi Creelbox thiết lập hoặc cập nhật bộ máy tải xuống hoặc công cụ đa phương tiện, nó cũng báo cáo việc đó có thành công hay không và mất khoảng bao lâu. Không có ID, URL, tiêu đề video hay tên tệp."
 			},
 			"settings": {
 				"behaviorDescription": "Hành vi toàn cục cũng ảnh hưởng đến các tải xuống do hồ sơ điều khiển.",
@@ -1758,9 +1758,9 @@
 				},
 				"modeDescription": "Cả hai kiểu giao diện đều có bản sáng và tối.",
 				"modeLabel": "Kiểu giao diện",
-				"panelDescription": "Giao diện của Arroxy. Chuyển giữa sáng và tối ở chân trang.",
+				"panelDescription": "Giao diện của Creelbox. Chuyển giữa sáng và tối ở chân trang.",
 				"panelTitle": "Giao diện",
-				"unavailableNotice": "{{style}} cần tăng tốc đồ họa, hiện không khả dụng nên Arroxy đang hiển thị {{fallback}}."
+				"unavailableNotice": "{{style}} cần tăng tốc đồ họa, hiện không khả dụng nên Creelbox đang hiển thị {{fallback}}."
 			},
 			"tabs": {
 				"profiles": "Hồ sơ",

@@ -7,7 +7,7 @@
 import {randomBytes} from 'node:crypto'
 import fs from 'node:fs/promises'
 import path from 'node:path'
-import {CONTROL_DISCOVERY_FILE_NAME, type ControlDiscovery, controlDiscoverySchema} from 'arroxy-control'
+import {CONTROL_DISCOVERY_FILE_NAME, type ControlDiscovery, controlDiscoverySchema} from 'creelbox-control'
 import {errnoCode} from './errnoCode.js'
 import {isOwnSocketDirName} from './socketPaths.js'
 

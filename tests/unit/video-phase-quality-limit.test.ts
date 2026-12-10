@@ -64,7 +64,7 @@ interface ScriptedRun {
 let outputDir: string
 
 beforeEach(async () => {
-	outputDir = await mkdtemp(join(tmpdir(), 'arroxy-quality-limit-'))
+	outputDir = await mkdtemp(join(tmpdir(), 'creelbox-quality-limit-'))
 })
 
 afterEach(async () => {
@@ -83,7 +83,7 @@ function makeCtx(opts: {runs: ScriptedRun[]; usesCookies?: boolean; retry?: Cook
 		if (!script || req.kind !== 'media' || !req.output.tempDirectory) throw new Error('unexpected yt-dlp run')
 		cookieFlags.push(options?.identity !== 'none')
 		identities.push(options?.identity)
-		const infoJsonPath = join(req.output.tempDirectory, '_arroxy.info.json')
+		const infoJsonPath = join(req.output.tempDirectory, '_creelbox.info.json')
 		if (script.withheld && !req.resume) signal?.onStderr?.(SABR_WARNING)
 		signal?.onStdout?.(`[info] Writing video metadata as JSON to: ${infoJsonPath}\n`)
 		if (script.stderrBeforeWrite) signal?.onStderr?.('WARNING: [youtube] abc: unrelated warning\n')
@@ -140,9 +140,9 @@ describe('VideoPhase quality limit detection', () => {
 	})
 
 	it('remembers withheld formats for a resumed run that loads its saved info-json', async () => {
-		const tempDir = join(outputDir, '.arroxy-temp', 'job-qual')
+		const tempDir = join(outputDir, '.creelbox-temp', 'job-qual')
 		await mkdir(tempDir, {recursive: true})
-		await writeFile(join(tempDir, '_arroxy.info.json'), INFO_360)
+		await writeFile(join(tempDir, '_creelbox.info.json'), INFO_360)
 		const {ctx, cookieFlags} = makeCtx({runs: [{withheld: true, infoJson: INFO_360}], active: {tempDir, formatsWithheld: true}})
 		await VideoPhase.run(ctx)
 		expect(cookieFlags).toEqual([true])

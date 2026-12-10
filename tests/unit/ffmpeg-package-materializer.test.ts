@@ -175,7 +175,7 @@ describe('FfmpegPackageMaterializer', () => {
 			const second = await materializer.materialize(n2, {cacheRoot: root})
 			await fs.mkdir(path.join(root, 'packages', 'not-a-package'))
 			// Metadata copied into another version's directory must not vouch for it.
-			await fs.copyFile(path.join(second.rootDir, '.arroxy-package.json'), path.join(root, 'packages', 'not-a-package', '.arroxy-package.json'))
+			await fs.copyFile(path.join(second.rootDir, '.creelbox-package.json'), path.join(root, 'packages', 'not-a-package', '.creelbox-package.json'))
 
 			const installed = await materializer.installed({cacheRoot: root})
 

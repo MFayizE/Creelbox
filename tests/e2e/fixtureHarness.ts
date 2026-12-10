@@ -195,7 +195,7 @@ function bundledFfmpegPath(): string {
 	const arch = process.arch === 'arm64' ? 'arm64' : 'x64'
 	const bundled = path.join(process.cwd(), 'build', 'embedded', `${process.platform}-${arch}`, `ffmpeg${ext}`)
 	if (fs.existsSync(bundled)) return bundled
-	return process.env.ARROXY_FFMPEG_PATH ?? 'ffmpeg'
+	return process.env.CREELBOX_FFMPEG_PATH ?? 'ffmpeg'
 }
 
 function ffmpegEnv(ffmpegPath: string): NodeJS.ProcessEnv {
@@ -208,7 +208,7 @@ function ffmpegEnv(ffmpegPath: string): NodeJS.ProcessEnv {
 }
 
 async function generateSplitMediaBuffers(): Promise<SplitMediaBuffers> {
-	const dir = await fsPromises.mkdtemp(path.join(os.tmpdir(), 'arroxy-fixture-split-media-'))
+	const dir = await fsPromises.mkdtemp(path.join(os.tmpdir(), 'creelbox-fixture-split-media-'))
 	const videoPath = path.join(dir, 'video.mp4')
 	const audioPath = path.join(dir, 'audio.m4a')
 	const ffmpegPath = bundledFfmpegPath()
@@ -228,7 +228,7 @@ const splitMediaBuffers = memoized(generateSplitMediaBuffers)
 // yt-dlp's --add-metadata / --embed-chapters postprocessor remuxes the
 // container and rejects a header-only fake MP4 with "moov atom not found".
 async function generateMuxedMediaBuffer(): Promise<Buffer> {
-	const dir = await fsPromises.mkdtemp(path.join(os.tmpdir(), 'arroxy-fixture-muxed-media-'))
+	const dir = await fsPromises.mkdtemp(path.join(os.tmpdir(), 'creelbox-fixture-muxed-media-'))
 	const outPath = path.join(dir, 'muxed.mp4')
 	const ffmpegPath = bundledFfmpegPath()
 	const env = ffmpegEnv(ffmpegPath)
@@ -599,7 +599,7 @@ export async function startDenyProxy(): Promise<DenyProxy> {
 	const server = http.createServer((req, res) => {
 		requests.push({method: req.method ?? 'GET', target: req.url ?? ''})
 		res.writeHead(502, {'Content-Type': 'text/plain; charset=utf-8'})
-		res.end('External network is disabled for Arroxy fixture E2E')
+		res.end('External network is disabled for Creelbox fixture E2E')
 	})
 	server.on('connect', (req, socket) => {
 		requests.push({method: 'CONNECT', target: req.url ?? ''})
@@ -632,9 +632,9 @@ export function fixtureOverlapPlaylistUrl(): string {
 }
 
 // The fixture playlist on a site other than YouTube: its link does not say it
-// is a list, so Arroxy learns that only from the probe.
+// is a list, so Creelbox learns that only from the probe.
 export function fixtureOtherSiteListUrl(): string {
-	return `https://media.arroxy-fixture.test/lists/${FIXTURE_PLAYLIST_ID}`
+	return `https://media.creelbox-fixture.test/lists/${FIXTURE_PLAYLIST_ID}`
 }
 
 async function canRunYtDlp(candidate: string): Promise<boolean> {
@@ -664,13 +664,13 @@ async function pathCandidate(): Promise<string | null> {
 function appCacheCandidates(): string[] {
 	const exe = process.platform === 'win32' ? 'yt-dlp.exe' : 'yt-dlp'
 	if (process.platform === 'win32') {
-		return [process.env.LOCALAPPDATA, process.env.APPDATA].filter((value): value is string => !!value).map(root => path.join(root, 'arroxy', 'runtime-cache', 'binaries', exe))
+		return [process.env.LOCALAPPDATA, process.env.APPDATA].filter((value): value is string => !!value).map(root => path.join(root, 'creelbox', 'runtime-cache', 'binaries', exe))
 	}
 	if (process.platform === 'darwin') {
-		return [path.join(os.homedir(), 'Library', 'Application Support', 'arroxy', 'runtime-cache', 'binaries', exe)]
+		return [path.join(os.homedir(), 'Library', 'Application Support', 'creelbox', 'runtime-cache', 'binaries', exe)]
 	}
 	const configRoot = process.env.XDG_CONFIG_HOME ?? path.join(os.homedir(), '.config')
-	return [path.join(configRoot, 'arroxy', 'runtime-cache', 'binaries', exe)]
+	return [path.join(configRoot, 'creelbox', 'runtime-cache', 'binaries', exe)]
 }
 
 function ytDlpAssetName(): string {
@@ -745,7 +745,7 @@ export async function installAtomically(destination: string, produce: (staging: 
 }
 
 export async function ensureYtDlpPath(): Promise<string> {
-	const envCandidates = [process.env.ARROXY_YT_DLP_PATH, process.env.YT_DLP_PATH].filter((value): value is string => !!value)
+	const envCandidates = [process.env.CREELBOX_YT_DLP_PATH, process.env.YT_DLP_PATH].filter((value): value is string => !!value)
 	const pathFromPath = await pathCandidate()
 	const candidates = [...envCandidates, ...(pathFromPath ? [pathFromPath] : []), ...appCacheCandidates()]
 	for (const candidate of candidates) {
@@ -753,7 +753,7 @@ export async function ensureYtDlpPath(): Promise<string> {
 	}
 
 	const exe = process.platform === 'win32' ? 'yt-dlp.exe' : 'yt-dlp'
-	const destination = path.join(os.tmpdir(), 'arroxy-e2e-runtime-cache', exe)
+	const destination = path.join(os.tmpdir(), 'creelbox-e2e-runtime-cache', exe)
 	if (await canRunYtDlp(destination)) return destination
 	try {
 		await installAtomically(destination, staging => downloadYtDlp(staging))
@@ -781,27 +781,27 @@ export interface FixtureEnvInput {
 	ytDlpPath: string
 	// Seed file for the Explore partition, written by writeExploreCookies.
 	exploreCookiesPath?: string
-	// A local page the Explore view opens instead of YouTube (ARROXY_E2E_EXPLORE_HOME).
+	// A local page the Explore view opens instead of YouTube (CREELBOX_E2E_EXPLORE_HOME).
 	exploreHomeUrl?: string
-	// A filter list file the Explore ad blocker is built from (ARROXY_E2E_EXPLORE_ADBLOCK_FILTERS).
+	// A filter list file the Explore ad blocker is built from (CREELBOX_E2E_EXPLORE_ADBLOCK_FILTERS).
 	exploreAdBlockFiltersPath?: string
-	// How long Explore waits after the tab is left before releasing the page (ARROXY_E2E_EXPLORE_IDLE_MS).
+	// How long Explore waits after the tab is left before releasing the page (CREELBOX_E2E_EXPLORE_IDLE_MS).
 	exploreIdleUnloadMs?: number
-	// The spec answers each local client's request itself instead of the run allowing every one (ARROXY_E2E_MANUAL_CLIENT_APPROVAL).
+	// The spec answers each local client's request itself instead of the run allowing every one (CREELBOX_E2E_MANUAL_CLIENT_APPROVAL).
 	manualClientApproval?: boolean
-	// The fixture YouTube starts downloads signed in, by its marker cookie (ARROXY_E2E_SIGN_IN_FIRST).
+	// The fixture YouTube starts downloads signed in, by its marker cookie (CREELBOX_E2E_SIGN_IN_FIRST).
 	signInFirst?: boolean
 }
 
 export function buildFixtureEnv(input: FixtureEnvInput): Record<string, string> {
 	const env: Record<string, string> = Object.fromEntries(Object.entries(process.env).filter((entry): entry is [string, string] => typeof entry[1] === 'string'))
-	env.ARROXY_E2E = '1'
+	env.CREELBOX_E2E = '1'
 	env.ELECTRON_USER_DATA = input.userDataDir
-	env.ARROXY_E2E_YTDLP_PLUGIN_DIR = FIXTURE_PLUGIN_ROOT
-	env.ARROXY_E2E_FIXTURE_BASE_URL = input.fixtureServer.baseUrl
-	env.ARROXY_E2E_FIXTURE_CATALOG_PATH = FIXTURE_MEDIA_CATALOG_PATH
-	env.ARROXY_YT_DLP_PATH = input.ytDlpPath
-	env.ARROXY_E2E_DENY_PROXY_URL = input.denyProxy.proxyUrl
+	env.CREELBOX_E2E_YTDLP_PLUGIN_DIR = FIXTURE_PLUGIN_ROOT
+	env.CREELBOX_E2E_FIXTURE_BASE_URL = input.fixtureServer.baseUrl
+	env.CREELBOX_E2E_FIXTURE_CATALOG_PATH = FIXTURE_MEDIA_CATALOG_PATH
+	env.CREELBOX_YT_DLP_PATH = input.ytDlpPath
+	env.CREELBOX_E2E_DENY_PROXY_URL = input.denyProxy.proxyUrl
 	env.HTTP_PROXY = input.denyProxy.proxyUrl
 	env.HTTPS_PROXY = input.denyProxy.proxyUrl
 	env.ALL_PROXY = input.denyProxy.proxyUrl
@@ -812,19 +812,19 @@ export function buildFixtureEnv(input: FixtureEnvInput): Record<string, string> 
 	env.no_proxy = env.NO_PROXY
 	// Hotkey OS notifications post into a sink file instead of the OS so the
 	// hotkey spec can assert them deterministically (see fixture-hotkey.spec).
-	env.ARROXY_E2E_OS_NOTIFIER_SINK_PATH = path.join(input.userDataDir, 'hotkey-os-notifications.log')
-	if (input.exploreCookiesPath) env.ARROXY_E2E_EXPLORE_COOKIES = input.exploreCookiesPath
-	else delete env.ARROXY_E2E_EXPLORE_COOKIES
-	if (input.exploreHomeUrl) env.ARROXY_E2E_EXPLORE_HOME = input.exploreHomeUrl
-	else delete env.ARROXY_E2E_EXPLORE_HOME
-	if (input.exploreAdBlockFiltersPath) env.ARROXY_E2E_EXPLORE_ADBLOCK_FILTERS = input.exploreAdBlockFiltersPath
-	else delete env.ARROXY_E2E_EXPLORE_ADBLOCK_FILTERS
-	if (input.exploreIdleUnloadMs !== undefined) env.ARROXY_E2E_EXPLORE_IDLE_MS = String(input.exploreIdleUnloadMs)
-	else delete env.ARROXY_E2E_EXPLORE_IDLE_MS
-	if (input.manualClientApproval === true) env.ARROXY_E2E_MANUAL_CLIENT_APPROVAL = '1'
-	else delete env.ARROXY_E2E_MANUAL_CLIENT_APPROVAL
-	if (input.signInFirst === true) env.ARROXY_E2E_SIGN_IN_FIRST = '1'
-	else delete env.ARROXY_E2E_SIGN_IN_FIRST
+	env.CREELBOX_E2E_OS_NOTIFIER_SINK_PATH = path.join(input.userDataDir, 'hotkey-os-notifications.log')
+	if (input.exploreCookiesPath) env.CREELBOX_E2E_EXPLORE_COOKIES = input.exploreCookiesPath
+	else delete env.CREELBOX_E2E_EXPLORE_COOKIES
+	if (input.exploreHomeUrl) env.CREELBOX_E2E_EXPLORE_HOME = input.exploreHomeUrl
+	else delete env.CREELBOX_E2E_EXPLORE_HOME
+	if (input.exploreAdBlockFiltersPath) env.CREELBOX_E2E_EXPLORE_ADBLOCK_FILTERS = input.exploreAdBlockFiltersPath
+	else delete env.CREELBOX_E2E_EXPLORE_ADBLOCK_FILTERS
+	if (input.exploreIdleUnloadMs !== undefined) env.CREELBOX_E2E_EXPLORE_IDLE_MS = String(input.exploreIdleUnloadMs)
+	else delete env.CREELBOX_E2E_EXPLORE_IDLE_MS
+	if (input.manualClientApproval === true) env.CREELBOX_E2E_MANUAL_CLIENT_APPROVAL = '1'
+	else delete env.CREELBOX_E2E_MANUAL_CLIENT_APPROVAL
+	if (input.signInFirst === true) env.CREELBOX_E2E_SIGN_IN_FIRST = '1'
+	else delete env.CREELBOX_E2E_SIGN_IN_FIRST
 	delete env.MOCK_BACKEND
 	delete env.ELECTRON_RUN_AS_NODE
 	return env
@@ -854,7 +854,7 @@ export function writeE2eSettings(userDataDir: string, outputDir: string, configu
 	settings.common.writeDescription = false
 	settings.common.writeThumbnail = false
 	settings.common.firstRunCompleted = true
-	// Suppress the "What's new in Arroxy <version>" dialog. shouldShowWhatsNew()
+	// Suppress the "What's new in Creelbox <version>" dialog. shouldShowWhatsNew()
 	// fires whenever lastReleaseNotesVersionShown is unset and launchCount > 1,
 	// and its modal overlay covers the tab strip — which blocks every workflow
 	// test that clicks a tab. A sentinel above any real version keeps this from
@@ -867,7 +867,7 @@ export function writeE2eSettings(userDataDir: string, outputDir: string, configu
 
 /**
  * Writes the cookies the app seeds into its Explore partition at startup
- * (ARROXY_E2E_EXPLORE_COOKIES). The file lives in the run's own userData dir,
+ * (CREELBOX_E2E_EXPLORE_COOKIES). The file lives in the run's own userData dir,
  * so a seeded session never outlives its scenario.
  */
 export function writeExploreCookies(userDataDir: string, cookies: readonly ExploreCookie[]): string {

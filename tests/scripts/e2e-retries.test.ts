@@ -1,7 +1,7 @@
 // Fixture E2E retries a failed test once on pull requests and pushes, where a
 // test that passes on retry is reported as flaky in the job summary; the
 // nightly run on main retries nothing, so a flaky test fails it; a local run
-// retries nothing either. ARROXY_E2E_RUN says which run this is (issue #554).
+// retries nothing either. CREELBOX_E2E_RUN says which run this is (issue #554).
 
 import {readFileSync} from 'node:fs'
 import yaml from 'js-yaml'
@@ -35,7 +35,7 @@ describe('e2eRunSettings', () => {
 	})
 
 	it('refuses a run it does not know rather than guessing its retries', () => {
-		expect(() => e2eRunSettings('CI')).toThrow(/ARROXY_E2E_RUN/)
+		expect(() => e2eRunSettings('CI')).toThrow(/CREELBOX_E2E_RUN/)
 	})
 })
 
@@ -49,10 +49,10 @@ describe('E2E Fixtures workflow', () => {
 		expect(call.run).toEqual({description: expect.any(String), type: 'string', required: true})
 	})
 
-	it.each(suiteJobs)('%s sets ARROXY_E2E_RUN on its suite run and summarizes flaky tests even after a failure', name => {
+	it.each(suiteJobs)('%s sets CREELBOX_E2E_RUN on its suite run and summarizes flaky tests even after a failure', name => {
 		const steps = stepsOf(record(jobs[name], name))
 		const suiteStep = steps.find(step => typeof step.run === 'string' && step.run.startsWith('bun run test:e2e:fixtures:ci'))
-		expect(record(suiteStep?.env, `${name} suite step env`).ARROXY_E2E_RUN).toBe("${{ inputs.run || 'ci' }}")
+		expect(record(suiteStep?.env, `${name} suite step env`).CREELBOX_E2E_RUN).toBe("${{ inputs.run || 'ci' }}")
 		const summary = steps.find(step => typeof step.run === 'string' && step.run.startsWith('bun scripts/e2e-flaky-summary.ts'))
 		expect(summary?.if).toBe('always()')
 		expect(summary?.run).toBe(`bun scripts/e2e-flaky-summary.ts ${E2E_REPORT_FILE}`)

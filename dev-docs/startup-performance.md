@@ -1,6 +1,6 @@
 # Startup performance
 
-Everything measured about why Arroxy takes as long as it does to open, what was changed in 0.4.8, and how to reproduce any of it.
+Everything measured about why Creelbox takes as long as it does to open, what was changed in 0.4.8, and how to reproduce any of it.
 
 ## Lives in
 
@@ -124,16 +124,16 @@ Rules learned the hard way:
 
 - **Snapshot and restore the runtime cache with `ditto`, never `cp -R`.** `cp -R` does not preserve mtime, and `ProbeVerdictCache` keys on it — so a `cp -R` restore silently invalidates the exact cache under test and forces a re-probe. This corrupted the first five "warm" runs of the original investigation.
 - **Strip Homebrew from `PATH`** for a genuine cold start (`PATH=/usr/bin:/bin:/usr/sbin:/sbin`). Otherwise step 5 of the fallback chain finds `/opt/homebrew/bin/yt-dlp` and the managed download never happens.
-- **`ARROXY_E2E=1` is unusable for this work.** It swaps in `MockTokenProvider`, destroying the exact branch being measured, and requires `ARROXY_E2E_YTDLP_PLUGIN_DIR`.
+- **`CREELBOX_E2E=1` is unusable for this work.** It swaps in `MockTokenProvider`, destroying the exact branch being measured, and requires `CREELBOX_E2E_YTDLP_PLUGIN_DIR`.
 - Launching the packaged app steals keyboard focus, and there is no usable headless mode for this measurement. Batch runs and warn whoever is at the keyboard.
 
 Useful environment overrides (see [`runtime-binaries.md`](runtime-binaries.md)):
 
 | Variable | Effect |
 | --- | --- |
-| `ARROXY_RUNTIME_INDEX_URL=off` | Disables the remote index fetch, dropping to the last-known-good manifest when one exists and to the bundled index otherwise. Isolates the ~2s network cost. |
-| `ARROXY_RUNTIME_INDEX_SIG_URL=off` | Same, for the signature. Either variable alone disables the remote fetch. |
-| `ARROXY_RUNTIME_INDEX_FILE` / `_SIG_FILE` / `_PUBLIC_KEY_FILE` | Signed local manifest override. |
+| `CREELBOX_RUNTIME_INDEX_URL=off` | Disables the remote index fetch, dropping to the last-known-good manifest when one exists and to the bundled index otherwise. Isolates the ~2s network cost. |
+| `CREELBOX_RUNTIME_INDEX_SIG_URL=off` | Same, for the signature. Either variable alone disables the remote fetch. |
+| `CREELBOX_RUNTIME_INDEX_FILE` / `_SIG_FILE` / `_PUBLIC_KEY_FILE` | Signed local manifest override. |
 
 ## Startup verification
 

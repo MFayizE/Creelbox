@@ -3,7 +3,7 @@
 		"button": "關於",
 		"githubLink": "GitHub",
 		"licenseLine": "GPLv3 · 作者 Antonio Orionus",
-		"openTitle": "關於 Arroxy",
+		"openTitle": "關於 Creelbox",
 		"tagline": "快速、好用的下載工具，支援 YouTube 與其他 2000 多個網站。",
 		"thirdPartyNotices": "檢視第三方聲明",
 		"websiteLink": "網站"
@@ -17,7 +17,7 @@
 	},
 	"app": {
 		"feedback": "意見回饋",
-		"feedbackNudge": "喜歡 Arroxy 嗎？很期待聽聽你的想法！💬",
+		"feedbackNudge": "喜歡 Creelbox 嗎？很期待聽聽你的想法！💬",
 		"logs": "記錄",
 		"saveDiagnostics": "儲存診斷檔案",
 		"saveDiagnosticsDescription": "將記錄與應用程式詳細資料整理成「下載」資料夾中的單一檔案，可直接附加到 GitHub issue。你的使用者資料夾名稱會被移除；影片連結與標題則會保留。",
@@ -37,21 +37,21 @@
 	},
 	"dialogs": {
 		"closeToTray": {
-			"detail": "Arroxy 會繼續執行並完成進行中的下載。你可以稍後在進階設定中變更此選項。",
+			"detail": "Creelbox 會繼續執行並完成進行中的下載。你可以稍後在進階設定中變更此選項。",
 			"hide": "隱藏到系統匣",
-			"message": "關閉時要將 Arroxy 隱藏到系統匣嗎？",
+			"message": "關閉時要將 Creelbox 隱藏到系統匣嗎？",
 			"quit": "結束",
 			"remember": "不要再詢問"
 		},
 		"quitWithActiveDownloads": {
-			"continueDetail": "你的佇列會被保留，下次開啟 Arroxy 時，下載會從中斷處繼續。",
+			"continueDetail": "你的佇列會被保留，下次開啟 Creelbox 時，下載會從中斷處繼續。",
 			"keep": "繼續下載",
 			"message_other": "有 {{count}} 個下載正在進行",
 			"quit": "結束"
 		},
 		"rendererCrashed": {
 			"detail": "轉譯器程序發生當機（{{reason}}）。請重新載入再試一次。",
-			"message": "Arroxy 發生問題",
+			"message": "Creelbox 發生問題",
 			"quit": "結束",
 			"reload": "重新載入"
 		}
@@ -59,35 +59,35 @@
 	"donate": {
 		"copied": "已複製！",
 		"copyAddress": "複製地址",
-		"description": "Arroxy 免費開源，沒有廣告，也沒有付費方案。捐贈完全自願，不會換取對產品路線圖的任何影響。",
+		"description": "Creelbox 免費開源，沒有廣告，也沒有付費方案。捐贈完全自願，不會換取對產品路線圖的任何影響。",
 		"footerLabel": "捐贈",
-		"footerTooltip": "支持 Arroxy",
+		"footerTooltip": "支持 Creelbox",
 		"qrAlt": "{{coin}} 捐贈地址 QR 碼",
-		"title": "支持 Arroxy",
+		"title": "支持 Creelbox",
 		"warning": "加密貨幣轉帳無法撤銷。請僅透過所示網路傳送，並核對完整地址。"
 	},
 	"errors": {
 		"noSubtitlesIn": "此影片沒有{{languages}}的字幕。",
 		"ytdlp": {
 			"ageRestricted": "此影片有年齡限制，必須登入帳號才能下載。",
-			"botBlock": "該網站的機器人防護阻擋了此次下載。請稍等片刻後重試，或一次少下載幾部影片。如果持續失敗，這可能是網站端暫時性的變動——Arroxy 會在啟動時更新其下載引擎，一旦修正發布，就會自動生效。",
-			"chunkTransferFailure": "伺服器持續在下載途中切斷連線，Arroxy 重試後仍無法完成。這通常發生在最大的影片格式（4K HDR／高位元率 VP9）。請重試、切換網路／VPN，或選擇較低解析度的格式。",
-			"drmProtected": "此影片受 DRM 保護。Arroxy 無法移除 DRM，因此無法下載檔案。",
+			"botBlock": "該網站的機器人防護阻擋了此次下載。請稍等片刻後重試，或一次少下載幾部影片。如果持續失敗，這可能是網站端暫時性的變動——Creelbox 會在啟動時更新其下載引擎，一旦修正發布，就會自動生效。",
+			"chunkTransferFailure": "伺服器持續在下載途中切斷連線，Creelbox 重試後仍無法完成。這通常發生在最大的影片格式（4K HDR／高位元率 VP9）。請重試、切換網路／VPN，或選擇較低解析度的格式。",
+			"drmProtected": "此影片受 DRM 保護。Creelbox 無法移除 DRM，因此無法下載檔案。",
 			"formatUnavailable": "此影片已不再提供您所選的格式。請重新貼上連結，並從目前提供的格式中選擇。",
 			"geoBlocked": "此影片在你的地區無法觀看。",
 			"ipBlock": "該網站正在封鎖來自此連線的請求。請稍後再試。",
 			"loginRequired": "此影片需要已登入的帳號。",
-			"missingDependency": "Arroxy 找不到 FFmpeg 或 FFprobe。請重新執行設定，或指定 FFmpeg 位置，然後重試下載。",
+			"missingDependency": "Creelbox 找不到 FFmpeg 或 FFprobe。請重新執行設定，或指定 FFmpeg 位置，然後重試下載。",
 			"network": "網路錯誤。請檢查連線後重試。",
 			"noSubtitles": "此影片沒有所要求語言的字幕。",
 			"outOfDiskSpace": "磁碟空間不足。請釋放空間後重試。",
-			"outputNotWritable": "Arroxy 無法寫入下載資料夾。該資料夾可能是唯讀的、位於已鎖定的磁碟機上，或被系統的隱私權設定封鎖。請選擇其他資料夾或允許存取，然後重試。",
-			"parse": "無法解析網站的回應。網站可能已變更提供影片的方式。Arroxy 啟動時會更新其下載引擎——請在修正發布幾分鐘後重試。",
+			"outputNotWritable": "Creelbox 無法寫入下載資料夾。該資料夾可能是唯讀的、位於已鎖定的磁碟機上，或被系統的隱私權設定封鎖。請選擇其他資料夾或允許存取，然後重試。",
+			"parse": "無法解析網站的回應。網站可能已變更提供影片的方式。Creelbox 啟動時會更新其下載引擎——請在修正發布幾分鐘後重試。",
 			"postprocessFailure": "下載已完成，但後續處理（合併／多工處理／轉換）失敗。這通常是暫時性的 ffmpeg 問題——請重試；若問題持續，請改用其他格式組合。",
 			"rateLimit": "網站正在限制來自此連線的請求。",
 			"unavailable": "此影片無法使用——它可能是私人影片、已刪除，或受地區限制。",
 			"unknown": "下載失敗。請查看下方的原始輸出。",
-			"unsupportedUrl": "Arroxy 不支援此 URL。請試試其他網站的連結。"
+			"unsupportedUrl": "Creelbox 不支援此 URL。請試試其他網站的連結。"
 		}
 	},
 	"explore": {
@@ -131,9 +131,9 @@
 		"notice": {
 			"body": "在 YouTube 或任何其他網站上尋找影片，不必複製連結，直接在這裡下載。在這裡登入網站，即可下載需要帳戶的影片。",
 			"continue": "繼續",
-			"riskBody": "YouTube 等網站可能會標記、有時甚至封鎖用於 Arroxy 等下載工具的帳戶。請使用可以失去的帳戶，而不是你的主要帳戶。",
+			"riskBody": "YouTube 等網站可能會標記、有時甚至封鎖用於 Creelbox 等下載工具的帳戶。請使用可以失去的帳戶，而不是你的主要帳戶。",
 			"riskTitle": "請使用備用帳戶登入",
-			"title": "在 Arroxy 中直接瀏覽網頁"
+			"title": "在 Creelbox 中直接瀏覽網頁"
 		},
 		"nudge": {
 			"browser": "下載使用的是瀏覽器的 Cookie，而不是你在「探索」中的登入。",
@@ -143,7 +143,7 @@
 			"useExplore": "使用「探索」中的登入"
 		},
 		"settings": {
-			"description": "在 Arroxy 中瀏覽 YouTube 或任何其他網站，並登入以存取需要帳戶的影片。",
+			"description": "在 Creelbox 中瀏覽 YouTube 或任何其他網站，並登入以存取需要帳戶的影片。",
 			"idleUnload": "離開時釋放記憶體",
 			"idleUnloadDescription": "在其他分頁停留 5 分鐘後，關閉 YouTube 首頁或搜尋頁面。返回時會重新載入，需要幾秒鐘。",
 			"searchEngine": "搜尋引擎",
@@ -225,7 +225,7 @@
 			"too-long": "範本太長。",
 			"unknown-token": "未知的權杖 {{token}}。"
 		},
-		"idEndingWarning": "請讓檔名以 [{id}] 結尾，這樣 Arroxy 才能偵測已下載的播放清單項目，並產生 .m3u 播放清單。",
+		"idEndingWarning": "請讓檔名以 [{id}] 結尾，這樣 Creelbox 才能偵測已下載的播放清單項目，並產生 .m3u 播放清單。",
 		"label": "檔名範本",
 		"m3uDisabledIdEnding": "無法使用，因為你的檔名範本沒有以 [{id}] 結尾，或會將下載內容分類到資料夾中。",
 		"previewPlaylist": "在播放清單中",
@@ -256,12 +256,12 @@
 		"folderSelectFailed": "無法開啟資料夾選擇器。",
 		"hotkey": {
 			"alreadyQueued": "已在佇列中——未新增副本",
-			"cookiesSetup": "請先在 Arroxy 中完成 Cookie 設定，然後再試",
+			"cookiesSetup": "請先在 Creelbox 中完成 Cookie 設定，然後再試",
 			"invalidClipboard": "剪貼簿中沒有連結——請先複製一個連結",
-			"multipleUrls": "已複製多個連結——請使用 Arroxy 的「批次 URL」",
-			"needsReview": "此連結需要你來選擇 — 請在 Arroxy 中查看「下載」",
+			"multipleUrls": "已複製多個連結——請使用 Creelbox 的「批次 URL」",
+			"needsReview": "此連結需要你來選擇 — 請在 Creelbox 中查看「下載」",
 			"queued": "已從剪貼簿將下載加入佇列",
-			"submissionFailed": "無法新增該連結——請在 Arroxy 中重試"
+			"submissionFailed": "無法新增該連結——請在 Creelbox 中重試"
 		},
 		"playlistFolderRejected": "此資料夾無法用於這個播放清單。",
 		"queue": {
@@ -418,7 +418,7 @@
 			"statusRunning": "正在下載",
 			"subtitleLanguagesMissing": "沒有{{languages}}的字幕",
 			"waitingForSite": "等待 {{site}}，直到 {{time}}",
-			"waitingHint": "{{site}} 正在限制此連線的請求頻率。Arroxy 會在 {{time}} 後擷取此連結的詳細資料，讓限制得以解除。"
+			"waitingHint": "{{site}} 正在限制此連線的請求頻率。Creelbox 會在 {{time}} 後擷取此連結的詳細資料，讓限制得以解除。"
 		},
 		"listOffer": {
 			"dismiss": "關閉",
@@ -477,7 +477,7 @@
 		"continue": "繼續",
 		"description": "你正在執行剛更新的版本。以下是重點內容。",
 		"fullNotes": "完整版本資訊 ↗",
-		"title": "Arroxy {{version}} 的新功能"
+		"title": "Creelbox {{version}} 的新功能"
 	},
 	"repair": {
 		"actions": {
@@ -496,12 +496,12 @@
 				"title": "某個工具運作不正常"
 			},
 			"blockedOrQuarantined": {
-				"body": "請在防毒軟體或 SmartScreen 中允許 Arroxy，然後再試一次。",
+				"body": "請在防毒軟體或 SmartScreen 中允許 Creelbox，然後再試一次。",
 				"title": "防毒軟體封鎖了某個工具"
 			},
 			"downloadFailed": {
 				"body": "請檢查網路連線，然後再試一次。",
-				"title": "無法下載 Arroxy 所需的內容"
+				"title": "無法下載 Creelbox 所需的內容"
 			},
 			"extractFailed": {
 				"body": "請再試一次，重新下載一次。",
@@ -517,7 +517,7 @@
 			},
 			"permissionDenied": {
 				"body": "請再試一次。如果仍然失敗，請在下方選擇你信任的副本。",
-				"title": "系統不允許 Arroxy 執行某個工具"
+				"title": "系統不允許 Creelbox 執行某個工具"
 			},
 			"spawnFailed": {
 				"body": "請再試一次。如果仍然失敗，請在下方選擇可用的副本。",
@@ -660,12 +660,12 @@
 	"share": {
 		"copied": "已複製！",
 		"copyLink": "複製連結",
-		"defaultMessage": "Arroxy——適用於 Windows、macOS 與 Linux 的免費開放原始碼影片下載器。支援 YouTube、Vimeo、Twitch 與 2000 多個網站。\n4K · HDR · MP3 · Shorts · 字幕 · SponsorBlock",
-		"description": "Arroxy 免費且開放原始碼。分享它能讓更多人發現這款應用程式。",
+		"defaultMessage": "Creelbox——適用於 Windows、macOS 與 Linux 的免費開放原始碼影片下載器。支援 YouTube、Vimeo、Twitch 與 2000 多個網站。\n4K · HDR · MP3 · Shorts · 字幕 · SponsorBlock",
+		"description": "Creelbox 免費且開放原始碼。分享它能讓更多人發現這款應用程式。",
 		"footerLabel": "分享",
-		"footerTooltip": "分享 Arroxy",
-		"shareAction": "分享 Arroxy",
-		"title": "分享 Arroxy"
+		"footerTooltip": "分享 Creelbox",
+		"shareAction": "分享 Creelbox",
+		"title": "分享 Creelbox"
 	},
 	"splash": {
 		"cancel": "遇到問題？手動設定",
@@ -682,7 +682,7 @@
 				"unpackingEngine": "正在解壓縮下載引擎"
 			},
 			"title": {
-				"both": "正在更新 Arroxy 的工具",
+				"both": "正在更新 Creelbox 的工具",
 				"engine": "正在更新下載引擎",
 				"firstRun": "首次設定",
 				"media": "正在更新媒體工具"
@@ -711,7 +711,7 @@
 		"mintingToken": "正在準備 YouTube 下載…",
 		"movingFiles": "正在移動檔案…",
 		"noSubtitles": "沒有{{languages}}的字幕",
-		"outputNotWritable": "無法儲存到 {{dir}}——Arroxy 沒有在該處寫入的權限",
+		"outputNotWritable": "無法儲存到 {{dir}}——Creelbox 沒有在該處寫入的權限",
 		"preparingBinaries": "正在準備執行檔…",
 		"qualityLimited": "已以 {{height}}p 儲存 — YouTube 未提供本次下載的更高畫質。稍後再試可能會有幫助。",
 		"qualityLimitedSubtitlesFailed": "已以 {{height}}p 儲存 — YouTube 未提供本次下載的更高畫質，且部分字幕未能下載。稍後再試可能會有幫助。",
@@ -743,12 +743,12 @@
 	"tray": {
 		"menu": {
 			"downloadFromClipboard": "從剪貼簿下載",
-			"open": "開啟 Arroxy",
-			"quit": "結束 Arroxy",
+			"open": "開啟 Creelbox",
+			"quit": "結束 Creelbox",
 			"statusActive_other": "{{count}} 個下載中 · {{percent}}%",
 			"statusIdle": "閒置"
 		},
-		"tooltip": "Arroxy"
+		"tooltip": "Creelbox"
 	},
 	"update": {
 		"copied": "已將指令複製到剪貼簿",
@@ -760,11 +760,11 @@
 		"install": "安裝並重新啟動",
 		"installFailed": "更新失敗",
 		"message": {
-			"generic": "Arroxy {{version}} 已推出——你目前使用 {{currentVersion}}。",
-			"homebrew": "Arroxy {{version}} 已推出——請使用 Homebrew 更新。",
-			"macosDirect": "Arroxy {{version}} 已推出——請下載新的 DMG。",
-			"macosDirectHomebrew": "Arroxy {{version}} 已推出——請下載 DMG，或改用 Homebrew。",
-			"portable": "Arroxy {{version}} 已推出——請下載新的組建版本。"
+			"generic": "Creelbox {{version}} 已推出——你目前使用 {{currentVersion}}。",
+			"homebrew": "Creelbox {{version}} 已推出——請使用 Homebrew 更新。",
+			"macosDirect": "Creelbox {{version}} 已推出——請下載新的 DMG。",
+			"macosDirectHomebrew": "Creelbox {{version}} 已推出——請下載 DMG，或改用 Homebrew。",
+			"portable": "Creelbox {{version}} 已推出——請下載新的組建版本。"
 		},
 		"retry": "重試",
 		"runAndRestart": "執行並重新啟動",
@@ -785,7 +785,7 @@
 	"wizard": {
 		"bulk": {
 			"acceptedCount": "就緒",
-			"description": "貼上影片、播放清單、頻道、搜尋或音訊 URL。Arroxy 會先清除重複項目，再加入佇列。",
+			"description": "貼上影片、播放清單、頻道、搜尋或音訊 URL。Creelbox 會先清除重複項目，再加入佇列。",
 			"emptyPreview": "貼上一個或多個 URL 以預覽批次。",
 			"ignoredCount": "已忽略",
 			"needsAtLeastOne": "請加入至少一個支援的 URL 才能繼續。",
@@ -884,14 +884,14 @@
 					"heading": "Chrome Cookie 遭 Windows 加密封鎖"
 				},
 				"explanationBrowser": "Cookie 會直接從瀏覽器讀取。如果瀏覽器正在執行，其 Cookie 資料庫可能已被鎖定（Chromium 系列）。瀏覽器也必須已登入 YouTube。請嘗試關閉瀏覽器、切換瀏覽器、改用「檔案」模式，或關閉 Cookie。",
-				"explanationFile": "Cookie 檔案可能是空的、已過期，或格式錯誤（Arroxy 需要 Netscape cookies.txt 檔案）。請嘗試重新匯出 Cookie、選擇其他檔案、切換至「瀏覽器」模式，或關閉 Cookie。",
+				"explanationFile": "Cookie 檔案可能是空的、已過期，或格式錯誤（Creelbox 需要 Netscape cookies.txt 檔案）。請嘗試重新匯出 Cookie、選擇其他檔案、切換至「瀏覽器」模式，或關閉 Cookie。",
 				"exploreOffer": {
-					"body": "透過「探索」登入後，Arroxy 會重試。",
+					"body": "透過「探索」登入後，Creelbox 會重試。",
 					"cta": "透過「探索」登入",
 					"heading": "此影片可能需要 YouTube 帳號"
 				},
 				"exploreRefused": {
-					"body": "Arroxy 已經用你在「探索」中的登入試過了，再次登入也沒有幫助。可能是網站出現問題，或此帳戶無法開啟。請稍後再試。",
+					"body": "Creelbox 已經用你在「探索」中的登入試過了，再次登入也沒有幫助。可能是網站出現問題，或此帳戶無法開啟。請稍後再試。",
 					"heading": "即使已在「探索」中登入，網站仍拒絕了此請求"
 				},
 				"exploreReuse": {
@@ -900,22 +900,22 @@
 					"heading": "此影片可能需要 YouTube 帳號"
 				},
 				"exploreSignIn": {
-					"body": "如果此影片需要 YouTube 帳戶，請在「探索」中登入後再試一次。Arroxy 僅在下載需要時才使用該登入。",
+					"body": "如果此影片需要 YouTube 帳戶，請在「探索」中登入後再試一次。Creelbox 僅在下載需要時才使用該登入。",
 					"cta": "在「探索」中登入",
 					"heading": "此影片可能需要 YouTube 帳戶"
 				},
 				"exploreSignedIn": {
-					"body": "如果此影片需要帳戶，Arroxy 會自動使用你在「探索」中的登入。也可能因其他原因而無法使用。",
+					"body": "如果此影片需要帳戶，Creelbox 會自動使用你在「探索」中的登入。也可能因其他原因而無法使用。",
 					"heading": "已在「探索」中登入"
 				},
 				"exploreSite": {
 					"heading": "此連結可能需要 {{host}} 的帳戶",
 					"offerBody": "請透過「探索」登入 {{host}} 後再試一次。",
-					"signInBody": "請在「探索」中登入 {{host}} 後再試一次。Arroxy 僅在下載需要時才使用該登入。"
+					"signInBody": "請在「探索」中登入 {{host}} 後再試一次。Creelbox 僅在下載需要時才使用該登入。"
 				},
 				"heading": "Cookie 可能是原因",
 				"needsCookies": {
-					"body": "Arroxy 無法在未驗證身分的情況下存取此影片。請在進階設定中設定 Cookie——指向已登入的瀏覽器，或匯入 cookies.txt 檔案。",
+					"body": "Creelbox 無法在未驗證身分的情況下存取此影片。請在進階設定中設定 Cookie——指向已登入的瀏覽器，或匯入 cookies.txt 檔案。",
 					"heading": "此網站需要登入"
 				},
 				"openSettingsCta": "開啟 Cookie 設定",
@@ -995,7 +995,7 @@
 				"sessionNote": "{{site}} 可能會將此限制維持長達一小時。",
 				"tryNowCta": "立即嘗試",
 				"waitOver": "等待時間已過，你可以再試一次。",
-				"waitUntil": "Arroxy 會等到 {{time}} 再向 {{site}} 發出請求，讓限制解除。"
+				"waitUntil": "Creelbox 會等到 {{time}} 再向 {{site}} 發出請求，讓限制解除。"
 			},
 			"resolutionUnknown": "解析度未知",
 			"savesAs": {
@@ -1499,12 +1499,12 @@
 				"unit": "個下載"
 			},
 			"concurrentProbes": {
-				"description": "Arroxy 在下載前同時擷取詳細資料的連結數量。數量越少，對會封鎖繁忙連線的網站越溫和。你在「互動式下載」中開啟的連結一律優先。",
+				"description": "Creelbox 在下載前同時擷取詳細資料的連結數量。數量越少，對會封鎖繁忙連線的網站越溫和。你在「互動式下載」中開啟的連結一律優先。",
 				"label": "同時檢查的連結數",
 				"unit": "個連結"
 			},
 			"cookies": {
-				"banWarning": "YouTube 等網站可能會標記，甚至封鎖 Cookie 遭 Arroxy 等下載工具使用的帳號。可以的話，請使用備用帳號。",
+				"banWarning": "YouTube 等網站可能會標記，甚至封鎖 Cookie 遭 Creelbox 等下載工具使用的帳號。可以的話，請使用備用帳號。",
 				"browserHelp": "直接從瀏覽器讀取 Cookie。Chromium 系列瀏覽器必須關閉。",
 				"browserLabel": "瀏覽器",
 				"browserPlaceholder": "選擇瀏覽器…",
@@ -1553,7 +1553,7 @@
 					"video": "影片",
 					"videoPlaylist": "影片播放清單"
 				},
-				"heading": "Arroxy 可以下載的內容",
+				"heading": "Creelbox 可以下載的內容",
 				"youtube": {
 					"channel": "頻道",
 					"heading": "YouTube",
@@ -1572,11 +1572,11 @@
 				"globalLabel": "全域快捷鍵",
 				"recording": "按下按鍵…",
 				"reset": "重設為預設值",
-				"sectionDescription": "不用開啟 Arroxy，就能下載從任何應用程式複製的連結。",
+				"sectionDescription": "不用開啟 Creelbox，就能下載從任何應用程式複製的連結。",
 				"sectionTitle": "全域快捷鍵",
 				"test": "測試",
 				"toggle": "啟用全域快捷鍵",
-				"toggleDescriptionDetail": "在任何應用程式中複製影片連結並按下快捷鍵：Arroxy 會使用目前的設定檔將它加入佇列，無需切換視窗。播放清單中的影片連結只會下載該影片。"
+				"toggleDescriptionDetail": "在任何應用程式中複製影片連結並按下快捷鍵：Creelbox 會使用目前的設定檔將它加入佇列，無需切換視窗。播放清單中的影片連結只會下載該影片。"
 			},
 			"interactiveDownload": "互動式下載",
 			"interactiveDownloadAsks": "互動式下載…",
@@ -1591,7 +1591,7 @@
 			},
 			"mascotBusy": "正在背景下載…我可以同時處理多項工作 😎",
 			"mascotCollection": "快速下載會以 {{profileName}} 將已載入的項目加入佇列。互動式下載可讓你先檢視或選取項目。",
-			"mascotIdle": "貼上連結，讓 Arroxy 幫你下載 ✨",
+			"mascotIdle": "貼上連結，讓 Creelbox 幫你下載 ✨",
 			"mascotSingle": "快速下載會以 {{profileName}} 開始一次下載。需要一次性調整時，請使用互動式下載。",
 			"mascotVideoInList": "此連結同時指向一部影片及其所在的清單：請選擇只下載該影片，還是下載整個清單。",
 			"nativeAudioPreference": {
@@ -1601,7 +1601,7 @@
 				"surround": "優先使用環繞音效／Dolby"
 			},
 			"networkPacing": {
-				"description": "在每次下載期間加入短暫等待，避免 Arroxy 對網站提出過於頻繁的請求。數值以秒為單位。",
+				"description": "在每次下載期間加入短暫等待，避免 Creelbox 對網站提出過於頻繁的請求。數值以秒為單位。",
 				"fields": {
 					"maxSleepInterval": "媒體開始前暫停：最大",
 					"sleepInterval": "媒體開始前暫停：最小",
@@ -1609,7 +1609,7 @@
 					"sleepSubtitles": "字幕檔案前等待"
 				},
 				"heading": "溫和下載",
-				"presetLabel": "Arroxy 應該多謹慎？",
+				"presetLabel": "Creelbox 應該多謹慎？",
 				"presets": {
 					"balanced": "均衡",
 					"careful": "謹慎",
@@ -1622,15 +1622,15 @@
 					"balanced": "預設。會在請求之間及媒體開始前加入短暫等待。",
 					"careful": "針對大型播放清單或經常遇到限制的網路加入更長的等待。",
 					"custom": "自行調整各下載的進階控制項。",
-					"off": "只使用 Arroxy 為媒體與字幕保留的少量基本等待。"
+					"off": "只使用 Creelbox 為媒體與字幕保留的少量基本等待。"
 				},
 				"units": {
 					"seconds": "秒"
 				}
 			},
 			"openedLink": {
-				"added": "已在 Arroxy 中開啟連結",
-				"replaced": "已替換為在 Arroxy 中開啟的連結"
+				"added": "已在 Creelbox 中開啟連結",
+				"replaced": "已替換為在 Creelbox 中開啟的連結"
 			},
 			"pasteLink": "貼上連結",
 			"placeholder": "https://...",
@@ -1642,7 +1642,7 @@
 				"customDialogSave": "儲存上限",
 				"customDialogTitle": "自訂播放清單掃描上限",
 				"customValue": "自訂：{{count}} 個項目",
-				"description": "Arroxy 開啟播放清單、頻道或搜尋結果時最多載入的項目數。",
+				"description": "Creelbox 開啟播放清單、頻道或搜尋結果時最多載入的項目數。",
 				"invalid": "請使用 1 到 5000 之間的整數",
 				"label": "要掃描的播放清單項目",
 				"option": "{{count}} 個項目"
@@ -1654,7 +1654,7 @@
 				"applyReload": "套用並重新載入",
 				"cancel": "取消",
 				"change": "變更",
-				"dialogDescription": "選擇 Arroxy 要為此播放清單載入的內容。",
+				"dialogDescription": "選擇 Creelbox 要為此播放清單載入的內容。",
 				"dialogTitle": "播放清單範圍",
 				"emptyTitle": "該範圍內沒有影片",
 				"first": "前",
@@ -1740,7 +1740,7 @@
 			"quickSingleOnly": "貼上影片、播放清單、頻道或搜尋 URL 以開始。",
 			"reports": {
 				"toggle": "傳送匿名心跳訊號和設定報告",
-				"toggleDescription": "不追蹤。每天一次，匿名心跳訊號會傳送應用程式版本、安裝管道、作業系統、語言、國家/地區，以及 Arroxy 大約是多久前安裝的，用來統計活躍使用者和新使用者。Arroxy 設定或更新其下載引擎或媒體工具時，也會回報是否成功以及大約耗時。不包含 ID、URL、影片標題或檔名。"
+				"toggleDescription": "不追蹤。每天一次，匿名心跳訊號會傳送應用程式版本、安裝管道、作業系統、語言、國家/地區，以及 Creelbox 大約是多久前安裝的，用來統計活躍使用者和新使用者。Creelbox 設定或更新其下載引擎或媒體工具時，也會回報是否成功以及大約耗時。不包含 ID、URL、影片標題或檔名。"
 			},
 			"settings": {
 				"behaviorDescription": "也會影響設定檔下載的全域行為。",
@@ -1758,9 +1758,9 @@
 				},
 				"modeDescription": "兩種風格都有淺色和深色。",
 				"modeLabel": "風格",
-				"panelDescription": "Arroxy 的外觀。可在底部列切換淺色和深色。",
+				"panelDescription": "Creelbox 的外觀。可在底部列切換淺色和深色。",
 				"panelTitle": "外觀",
-				"unavailableNotice": "{{style}} 需要圖形加速，但目前無法使用，所以 Arroxy 正在顯示{{fallback}}。"
+				"unavailableNotice": "{{style}} 需要圖形加速，但目前無法使用，所以 Creelbox 正在顯示{{fallback}}。"
 			},
 			"tabs": {
 				"profiles": "設定檔",

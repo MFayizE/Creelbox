@@ -1,10 +1,8 @@
 import {lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ComponentType, type Dispatch, type ReactNode, type SetStateAction} from 'react'
 import log from 'electron-log/renderer.js'
 import {Heart, Info, MessageCircle, Share2} from 'lucide-react'
-import IconDiscord from '~icons/simple-icons/discord'
 import {useTranslation} from 'react-i18next'
 import {useShallow} from 'zustand/react/shallow'
-import {DISCORD_URL} from '@shared/constants.js'
 import {ZOOM_MIN, ZOOM_MAX, ZOOM_STEP, type UiTheme} from '@shared/schemas.js'
 import {useAppStore} from './store/useAppStore.js'
 import {subscribeMenuActions} from './lib/menuAction.js'
@@ -21,7 +19,6 @@ import {ThemeToggle} from './components/system/ThemeToggle.js'
 import {StyleToggle} from './components/system/StyleToggle.js'
 import {LanguagePicker} from './components/system/LanguagePicker.js'
 import {AboutDialog} from './components/system/AboutDialog.js'
-import {DonateDialog} from './components/system/DonateDialog.js'
 import {FeedbackDialog} from './components/system/FeedbackDialog.js'
 import {useUpdateChannel} from './components/system/useUpdateChannel.js'
 import {WhatsNewDialog} from './components/system/WhatsNewDialog.js'
@@ -67,10 +64,6 @@ function resolveColorScheme(uiTheme: UiTheme, systemPrefersDark: boolean): Backd
 	return uiTheme === 'dark' || (uiTheme === 'system' && systemPrefersDark) ? 'dark' : 'light'
 }
 
-function openDiscord(): void {
-	void window.appApi.shell.openExternal(DISCORD_URL)
-}
-
 function exitBackdropStage(): void {
 	const url = new URL(window.location.href)
 	url.searchParams.delete('backdrop')
@@ -79,7 +72,7 @@ function exitBackdropStage(): void {
 
 function shouldRenderStartupSplash(): boolean {
 	if (import.meta.env.MODE !== 'browser-mock') return true
-	return window.__arroxyBrowserMockShowStartupSplash === true
+	return window.__creelboxBrowserMockShowStartupSplash === true
 }
 
 function resolveFeedbackNudgeDelay(injectedDelay: number | undefined): number {
@@ -231,7 +224,7 @@ function BackdropStage({colorScheme, onUnavailable}: {colorScheme: BackdropColor
 
 function AppFooter({showNudge, styleHintReady, onFeedback}: {showNudge: boolean; styleHintReady: boolean; onFeedback: () => void}): ReactNode {
 	const {t} = useTranslation()
-	const {uiZoom, setUiZoom, setAboutDialogOpen, setDonateDialogOpen, openShareDialog} = useAppStore(useShallow(state => ({uiZoom: state.uiZoom, setUiZoom: state.setUiZoom, setAboutDialogOpen: state.setAboutDialogOpen, setDonateDialogOpen: state.setDonateDialogOpen, openShareDialog: state.openShareDialog})))
+	const {uiZoom, setUiZoom, setAboutDialogOpen, openShareDialog} = useAppStore(useShallow(state => ({uiZoom: state.uiZoom, setUiZoom: state.setUiZoom, setAboutDialogOpen: state.setAboutDialogOpen, openShareDialog: state.openShareDialog})))
 	// While browsing in Explore's compact layout the footer drops its labels and slims down.
 	const compactChrome = useAppStore(selectCompactChrome)
 	const language = useAppStore(state => state.language)
@@ -275,22 +268,6 @@ function AppFooter({showNudge, styleHintReady, onFeedback}: {showNudge: boolean;
 						<Share2 data-icon="inline-start" aria-hidden />
 						<span className={footerLabelClass} data-testid="btn-share-label">
 							{t('share.footerLabel')}
-						</span>
-					</Button>
-				</Hint>
-				<Hint label={t('donate.footerTooltip')}>
-					<Button type="button" variant="ghost" size="xs" className={footerActionClass} onClick={() => setDonateDialogOpen(true)} data-testid="btn-donate">
-						<Heart data-icon="inline-start" aria-hidden />
-						<span className={footerLabelClass} data-testid="btn-donate-label">
-							{t('donate.footerLabel')}
-						</span>
-					</Button>
-				</Hint>
-				<Hint label="Discord">
-					<Button type="button" variant="ghost" size="xs" className={footerActionClass} onClick={openDiscord} aria-label="Discord" data-testid="btn-discord">
-						<IconDiscord data-icon="inline-start" aria-hidden />
-						<span className={footerLabelClass} data-testid="btn-discord-label">
-							Discord
 						</span>
 					</Button>
 				</Hint>
@@ -382,7 +359,6 @@ export function App(): ReactNode {
 					<WarmupSplash initialized={initialized} warmupBlocking={warmupBlocking} warmupDiagnostics={warmupDiagnostics} warmupProgress={warmupProgress} warmupDownloads={warmupDownloads} showGreeting={shouldShowSplashGreeting(settings)} onDismissed={() => setSplashDismissed(true)} onCancel={cancelWarmup} />
 				)}
 				<AboutDialog />
-				<DonateDialog />
 				{shareDialogOpen ? (
 					<Suspense fallback={null}>
 						<ShareDialog />

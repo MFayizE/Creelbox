@@ -111,7 +111,7 @@ describe('inFlightReserve — the names yt-dlp writes before the finished file',
 	})
 
 	it('charges a subtitles-only job for the subtitles subfolder, not the media temp folder', () => {
-		// Subtitles-only jobs never write into `.arroxy-temp`; the deepest they go
+		// Subtitles-only jobs never write into `.creelbox-temp`; the deepest they go
 		// is the `subtitles/` subfolder (planCallerSubtitlesWorkflow).
 		const reserve = inFlightReserve({formats: [], subtitleLanguages: ['en']})
 		expect(reserve.path).toBe(reserve.component + '/subtitles'.length)
@@ -230,13 +230,13 @@ describe('fitName — the Windows total-path ceiling', () => {
 	it('gives the filename less room inside a deep folder', () => {
 		const pieces: BudgetPiece[] = [tok('title', 'T'.repeat(200)), lit(' ['), tok('id', 'YE7VzlLtp-4'), lit(']')]
 		const shallow = fitName({pieces, outputDir: 'C:\\V', limits: limitsFor('win32'), inFlight: YOUTUBE})
-		const deep = fitName({pieces, outputDir: `C:\\Users\\antonio\\Videos\\Arroxy\\${'sub\\'.repeat(20)}`, limits: limitsFor('win32'), inFlight: YOUTUBE})
+		const deep = fitName({pieces, outputDir: `C:\\Users\\antonio\\Videos\\Creelbox\\${'sub\\'.repeat(20)}`, limits: limitsFor('win32'), inFlight: YOUTUBE})
 		expect(nameOf(deep).length).toBeLessThan(nameOf(shallow).length)
 	})
 
 	it('keeps the whole path within MAX_PATH', () => {
 		const pieces: BudgetPiece[] = [tok('title', 'T'.repeat(300)), lit(' ['), tok('id', 'YE7VzlLtp-4'), lit(']')]
-		const outputDir = 'C:\\Users\\antonio\\Videos\\Arroxy\\Nature Docs'
+		const outputDir = 'C:\\Users\\antonio\\Videos\\Creelbox\\Nature Docs'
 		const result = fitName({pieces, outputDir, limits: limitsFor('win32'), inFlight: YOUTUBE})
 		const fullPath = `${outputDir}\\${nameOf(result)}`
 		expect(measure(fullPath, 'utf16-units') + RESERVE.path).toBeLessThanOrEqual(260)
@@ -281,7 +281,7 @@ describe('fitName — the invariant the whole design exists to hold', () => {
 	it('never returns a name that overruns the component limit, for any input', () => {
 		const titles = ['', 'Big Buck Bunny', 'T'.repeat(500), '日'.repeat(300), '🎬'.repeat(200), 'e\u0301'.repeat(300), 'Song | Official: Video']
 		const uploaders = ['', 'Blender Foundation', 'U'.repeat(200), '日'.repeat(100)]
-		const dirs = ['/v', '/home/antonio/Videos', 'C:\\Users\\antonio\\Videos\\Arroxy']
+		const dirs = ['/v', '/home/antonio/Videos', 'C:\\Users\\antonio\\Videos\\Creelbox']
 		// Counted so the invariant cannot pass vacuously: every case skipping on a
 		// failed fit would otherwise assert nothing at all.
 		let fitted = 0

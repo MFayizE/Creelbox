@@ -33,7 +33,7 @@ graph TD
   URL --> WAND[Interactive wand or Enter]
   URL --> BULK[Bulk URLs dialog]
   CLIP[Clipboard autofill] --> URL
-  LINK[arroxy:// link, behind linkScheme] --> CLIP
+  LINK[creelbox:// link, behind linkScheme] --> CLIP
   PICK[Profile picker] -.-> QBTN
   EXD[Explore Download profile] --> QD
   EXW[Explore wand] --> SU
@@ -82,7 +82,7 @@ picker edge sets the active profile that Quick Download uses.
 | --- | --- | --- | --- |
 | URL | Link field; Enter runs the wizard, not Quick Download | — | `DownloadProfilesHome` |
 | CLIP | Clipboard watch only fills the field, never queues. A clipboard that is exactly one link replaces the field (toast with Undo) once the Download tab is idle; it waits through a probe, a starting quick download, the bulk dialog, another tab or a later wizard step, and the latest copy wins. Several links only hint at Bulk URLs | — | `ClipboardWatcher`, `clipboardLinks.ts`, `copiedLinkIntake.ts`, `clipboardIntake.ts`, `DownloadProfilesHome` |
-| LINK | `arroxy://open?url=<percent-encoded http(s) link>` from another app or a web page, behind the `linkScheme` release flag. Main parses it strictly (one web link, no other parameters; anything else is dropped with a log line), holds it until the renderer listens (macOS `open-url` before `ready`, the launch command line, a `second-instance` command line), brings the window forward and hands it to the copied link, so it behaves exactly like CLIP with its own toast wording. An untrusted caller: it never probes or queues | — | `registerLinkScheme`, `LinkInbox`, `arroxyLink.ts`, `copiedLinkIntake.ts`; registered with the OS only once the flag ships, so until then only a command line carries one |
+| LINK | `creelbox://open?url=<percent-encoded http(s) link>` from another app or a web page, behind the `linkScheme` release flag. Main parses it strictly (one web link, no other parameters; anything else is dropped with a log line), holds it until the renderer listens (macOS `open-url` before `ready`, the launch command line, a `second-instance` command line), brings the window forward and hands it to the copied link, so it behaves exactly like CLIP with its own toast wording. An untrusted caller: it never probes or queues | — | `registerLinkScheme`, `LinkInbox`, `creelboxLink.ts`, `copiedLinkIntake.ts`; registered with the OS only once the flag ships, so until then only a command line carries one |
 | QBTN, PICK | Quick Download with the active profile; the arrow switches it. On a YouTube link that names a video and a list (`videoListKind`), the card splits: This video (quick download, `playlistMode: 'video'`, no question) beside the list button (Download playlist…, Download Mix…), which opens MIX | active profile | `DownloadProfilesHome`, `QuickProfileControl`, `systemSlice.setActiveDownloadProfile` |
 | EXD, EXW | Explore's Download button (quick) and wand (`submitUrl('explore')`, returns to Explore). On a video in a list: This video beside the list segment, as on the URL tab | active profile / wizard | `ExploreTab`, `ExploreToolbar`, `probeOrchestrator` |
 | EXL | Right-click a link in the Explore page: the same Download, profile pick (sets the active profile first) and wand, for the link; a native menu built in main. On a video in a list: Download this video, This video with ▸, From this <list> ▸ with MIX's two one-move answers (`answerVideoListLink`), and the wand, which opens MIX's Interactive form as the URL tab's wand does | active profile / wizard | `exploreLinkMenu.ts`, `exploreLinkActions.ts` |

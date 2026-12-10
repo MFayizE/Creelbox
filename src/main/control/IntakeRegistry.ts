@@ -12,7 +12,7 @@
 import {randomUUID} from 'node:crypto'
 import {isDeepStrictEqual} from 'node:util'
 import log from 'electron-log/main.js'
-import type {IntakeState, IntakeView} from 'arroxy-control'
+import type {IntakeState, IntakeView} from 'creelbox-control'
 import {errorKindMetadata} from 'ytdlp-errors'
 import type {IntakeOutcomeEvent} from '@main/intake/ControlOutcomes.js'
 import {CONTROL_PROBING_INTAKES_PER_CLIENT} from './intakeAdmission.js'

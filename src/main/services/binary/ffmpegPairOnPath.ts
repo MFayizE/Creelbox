@@ -16,7 +16,7 @@ export interface FfmpegPairSearch {
 }
 
 // After a package manager installs FFmpeg, both tools must come from one
-// folder, or Arroxy would be pointed at a mismatched pair: an older ffmpeg
+// folder, or Creelbox would be pointed at a mismatched pair: an older ffmpeg
 // beside the ffprobe just installed.
 export async function ffmpegPairOnPath(installer: string, {preferred = [], extra = []}: FfmpegPairSearch = {}): Promise<FfmpegPairPaths> {
 	const ext = process.platform === 'win32' ? '.exe' : ''

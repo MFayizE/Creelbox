@@ -12,7 +12,7 @@ import {withFixtureProductApp} from './fixtureProductE2E.js'
 // handed to the system browser instead of loading in the view, and a kill
 // switch that hides the tab but leaves the view alive.
 //
-// Fixtures: ARROXY_E2E_EXPLORE_HOME points the view at a static page served
+// Fixtures: CREELBOX_E2E_EXPLORE_HOME points the view at a static page served
 // here on 127.0.0.1. A second local server stands in for another site: it is
 // asked for a page only when the view goes there. The Explore partition does
 // not route through the harness's deny proxy (that guards yt-dlp), so the
@@ -100,7 +100,7 @@ function viewFacts(app: ElectronApplication): Promise<ViewFacts> {
 		const view = children.find(child => child instanceof WebContentsView)
 		if (!(view instanceof WebContentsView)) return {children: children.length, visible: null, url: null, loading: null, userAgent: null, defaultSession: null, explorePartition: null}
 		const wc = view.webContents
-		return {children: children.length, visible: view.getVisible(), url: wc.getURL(), loading: wc.isLoading(), userAgent: wc.getUserAgent(), defaultSession: wc.session === session.defaultSession, explorePartition: wc.session === session.fromPartition('persist:arroxy-explore')}
+		return {children: children.length, visible: view.getVisible(), url: wc.getURL(), loading: wc.isLoading(), userAgent: wc.getUserAgent(), defaultSession: wc.session === session.defaultSession, explorePartition: wc.session === session.fromPartition('persist:creelbox-explore')}
 	})
 }
 
@@ -110,7 +110,7 @@ async function expectHomeLoaded(app: ElectronApplication, homeUrl: string): Prom
 
 // The stub's record, kept in the main process between evaluate calls.
 declare global {
-	var __arroxyE2eOpenExternalCalls: string[] | undefined
+	var __creelboxE2eOpenExternalCalls: string[] | undefined
 }
 
 // The view must never hand a link to shell.openExternal; the test records any
@@ -118,7 +118,7 @@ declare global {
 async function stubOpenExternal(app: ElectronApplication): Promise<void> {
 	await app.evaluate(({shell}) => {
 		const calls: string[] = []
-		globalThis.__arroxyE2eOpenExternalCalls = calls
+		globalThis.__creelboxE2eOpenExternalCalls = calls
 		shell.openExternal = url => {
 			calls.push(url)
 			return Promise.resolve()
@@ -127,7 +127,7 @@ async function stubOpenExternal(app: ElectronApplication): Promise<void> {
 }
 
 async function openExternalCalls(app: ElectronApplication): Promise<string[]> {
-	const calls = await app.evaluate(() => globalThis.__arroxyE2eOpenExternalCalls)
+	const calls = await app.evaluate(() => globalThis.__creelboxE2eOpenExternalCalls)
 	if (!calls) throw new Error('openExternal stub is not installed')
 	return calls
 }
@@ -176,7 +176,7 @@ test('Explore view is created only after the notice, isolated, hidden under dial
 	test.setTimeout(120_000)
 
 	await withExplorePages(async ({home, outside, homeUrl}) => {
-		await withFixtureProductApp({exploreHomeUrl: homeUrl, userDataPrefix: 'arroxy-fixture-explore-shell-user-', outputPrefix: 'arroxy-fixture-explore-shell-out-'}, async ({app, page}) => {
+		await withFixtureProductApp({exploreHomeUrl: homeUrl, userDataPrefix: 'creelbox-fixture-explore-shell-user-', outputPrefix: 'creelbox-fixture-explore-shell-out-'}, async ({app, page}) => {
 			expect((await viewFacts(app)).children).toBe(0)
 
 			await page.locator('.explore-tab-trigger').click()
@@ -249,8 +249,8 @@ test('Explore view loads a link to another site in the view, never the system br
 				settings: settings => {
 					settings.common.exploreNoticeSeen = true
 				},
-				userDataPrefix: 'arroxy-fixture-explore-nav-user-',
-				outputPrefix: 'arroxy-fixture-explore-nav-out-'
+				userDataPrefix: 'creelbox-fixture-explore-nav-user-',
+				outputPrefix: 'creelbox-fixture-explore-nav-out-'
 			},
 			async ({app, page}) => {
 				await page.locator('.explore-tab-trigger').click()
@@ -310,8 +310,8 @@ test('Explore view follows the main window zoom and is muted off the Explore tab
 				settings: settings => {
 					settings.common.exploreNoticeSeen = true
 				},
-				userDataPrefix: 'arroxy-fixture-explore-zoom-user-',
-				outputPrefix: 'arroxy-fixture-explore-zoom-out-'
+				userDataPrefix: 'creelbox-fixture-explore-zoom-user-',
+				outputPrefix: 'creelbox-fixture-explore-zoom-out-'
 			},
 			async ({app, page}) => {
 				await page.locator('.explore-tab-trigger').click()
@@ -359,8 +359,8 @@ test('Explore reopens the last page after an app restart', async () => {
 				settings: settings => {
 					settings.common.exploreNoticeSeen = true
 				},
-				userDataPrefix: 'arroxy-fixture-explore-restore-user-',
-				outputPrefix: 'arroxy-fixture-explore-restore-out-'
+				userDataPrefix: 'creelbox-fixture-explore-restore-user-',
+				outputPrefix: 'creelbox-fixture-explore-restore-out-'
 			},
 			async ({app, page, relaunch}) => {
 				const nextUrl = `${home.origin}/next`
@@ -402,8 +402,8 @@ test('Explore address bar loads a typed address on any site, and refuses one tha
 				settings: settings => {
 					settings.common.exploreNoticeSeen = true
 				},
-				userDataPrefix: 'arroxy-fixture-explore-address-user-',
-				outputPrefix: 'arroxy-fixture-explore-address-out-'
+				userDataPrefix: 'creelbox-fixture-explore-address-user-',
+				outputPrefix: 'creelbox-fixture-explore-address-out-'
 			},
 			async ({app, page}) => {
 				const nextUrl = `${home.origin}/next`

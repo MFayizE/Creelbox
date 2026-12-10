@@ -1,7 +1,7 @@
 // @vitest-environment node
 
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vite-plus/test'
-import {type AppStatus, type ControlEventName, type ControlRule, parseControlEvent, controlEventEnvelopeSchema} from 'arroxy-control'
+import {type AppStatus, type ControlEventName, type ControlRule, parseControlEvent, controlEventEnvelopeSchema} from 'creelbox-control'
 import {ControlEventFeed, type ControlFeedQueue} from '@main/control/ControlEventFeed.js'
 import {CONTROL_FEED_BACKLOG_BYTES, CONTROL_FEED_BACKLOG_EVENTS} from '@main/control/controlFeedOutbox.js'
 import type {ControlFeedSubscription, ControlSink} from '@main/control/controlTypes.js'

@@ -54,7 +54,7 @@ function makeProbeService(mockMode = false, cache?: ProbeInfoJsonCache): ProbeSe
 
 beforeEach(() => {
 	vi.clearAllMocks()
-	vi.mocked(probeElectronNodeRuntime).mockResolvedValue({ok: true, runtime: {kind: 'electron-node', executablePath: '/mock/Arroxy', version: '24.16.0'}, output: 'v24.16.0'})
+	vi.mocked(probeElectronNodeRuntime).mockResolvedValue({ok: true, runtime: {kind: 'electron-node', executablePath: '/mock/Creelbox', version: '24.16.0'}, output: 'v24.16.0'})
 })
 
 describe('ProbeService — mockMode', () => {
@@ -512,7 +512,7 @@ describe('ProbeService — _type: url redirect', () => {
 
 describe('ProbeService — uploader and upload date for filename templates', () => {
 	// Filename templates can name directories after {uploader} and {date}, and
-	// Arroxy renders those itself (it needs the path before the download starts).
+	// Creelbox renders those itself (it needs the path before the download starts).
 	// That only works if the probe carries the fields through.
 	it('carries uploader and uploadDate on a video probe', async () => {
 		const json = JSON.stringify({_type: 'video', id: 'v1', title: 'Clip', uploader: 'Blender Foundation', upload_date: '20260803', extractor: 'youtube', extractor_key: 'Youtube', webpage_url: 'https://www.youtube.com/watch?v=v1', formats: [{format_id: '18', ext: 'mp4', vcodec: 'avc1', acodec: 'mp4a.40.2'}]})
@@ -799,7 +799,7 @@ describe('ProbeService — Explore session escalation', () => {
 
 		// M3: that run went out without the account's cookies, so its info-json is not a signed-in one.
 		it('does not cache the info-json of a kept success that ran without the cookies', async () => {
-			const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'arroxy-probe-rejected-cache-'))
+			const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'creelbox-probe-rejected-cache-'))
 			try {
 				const {service} = makeEscalationService([exitError(AGE_GATE), rejected(success(videoInfo()))], allowed, new ProbeInfoJsonCache(dir), 'unknown')
 				const result = await service.probe(VIDEO_URL, {kind: 'interactive', playlistMode: 'video'})
@@ -811,7 +811,7 @@ describe('ProbeService — Explore session escalation', () => {
 		})
 
 		it('still caches the info-json of the fresh-jar retry that was accepted', async () => {
-			const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'arroxy-probe-retry-cache-'))
+			const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'creelbox-probe-retry-cache-'))
 			try {
 				const {service} = makeEscalationService([exitError(AGE_GATE), rejected(success(videoInfo())), success(videoInfo())], allowed, new ProbeInfoJsonCache(dir), 'signedIn')
 				const result = await service.probe(VIDEO_URL, {kind: 'interactive', playlistMode: 'video'})
@@ -839,7 +839,7 @@ describe('ProbeService — Explore session escalation', () => {
 	})
 
 	it('re-runs a sign-in-required probe with the Explore session and marks the result', async () => {
-		const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'arroxy-probe-escalate-'))
+		const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'creelbox-probe-escalate-'))
 		try {
 			const {service, run, gate} = makeEscalationService([exitError(AGE_GATE), success(videoInfo())], allowed, new ProbeInfoJsonCache(dir))
 
@@ -1089,7 +1089,7 @@ describe('ProbeService — Explore session escalation', () => {
 			expect(evidence).toEqual([])
 		})
 
-		it('leaves a run Arroxy held back alone: no anonymous run, nothing recorded', async () => {
+		it('leaves a run Creelbox held back alone: no anonymous run, nothing recorded', async () => {
 			const held: YtDlpResult = {kind: 'exit-error', exitCode: -1, errorKind: 'unknown', rawError: 'Pacing signed-in requests to this site', stdout: '', stderr: '', heldBeforeLaunch: true}
 			const {service, run, evidence} = makeSiteDefaultService([held])
 			await service.probe(IG_URL, {kind: 'intake', playlistMode: 'video'})
@@ -1276,7 +1276,7 @@ describe('ProbeService — Explore session escalation', () => {
 	})
 
 	it('never escalates a probe that opted out (title backfill), even with an open gate', async () => {
-		const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'arroxy-probe-no-escalate-'))
+		const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'creelbox-probe-no-escalate-'))
 		try {
 			const {service, run, gate} = makeEscalationService([exitError(AGE_GATE), success(videoInfo())], allowed, new ProbeInfoJsonCache(dir))
 

@@ -1,7 +1,7 @@
 // Regenerates the YouTube URL contract snapshot: what a yt-dlp release knows
 // about YouTube links (the URLs in its extractors' test cases and the extractor
 // each goes to, every shape a video can be shared in with a list, and the list
-// ids it accepts). tests/unit/youtube-url-contract.test.ts holds Arroxy's own
+// ids it accepts). tests/unit/youtube-url-contract.test.ts holds Creelbox's own
 // reading of links (cleanUrl, classifyUrlIntent, the list kinds) to it, so a
 // yt-dlp release that changes how it reads a YouTube link fails a test instead
 // of shipping a button that downloads the wrong thing.
@@ -25,7 +25,7 @@ import {findPython, PYTHON_REQUIREMENT} from './selection-parity/python.js'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const SNAPSHOT = path.join(ROOT, 'tests/fixtures/youtube-url-contract/yt-dlp.json')
-const CACHE_DIR = path.join(ROOT, 'node_modules/.cache/arroxy-youtube-url-contract')
+const CACHE_DIR = path.join(ROOT, 'node_modules/.cache/creelbox-youtube-url-contract')
 const EXTRACT = path.join(ROOT, 'scripts/youtube-url-contract/extract.py')
 const RELEASES = 'https://github.com/yt-dlp/yt-dlp/releases'
 const run = promisify(execFile)

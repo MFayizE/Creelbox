@@ -1,7 +1,7 @@
-// Browser script of the feedback log viewer page (public/arroxy/admin/feedback/index.html).
+// Browser script of the feedback log viewer page (public/creelbox/admin/feedback/index.html).
 // wrangler's build step bundles it to viewer.js next to the page.
 
-const API = '/arroxy/api/admin/feedback-log';
+const API = '/creelbox/api/admin/feedback-log';
 
 interface FeedbackLogEntry {
   key: string;

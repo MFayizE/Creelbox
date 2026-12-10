@@ -235,7 +235,7 @@ function maskNonJsxText(src: string): string {
 // Literals exempt from the scan: brand/product names, locale-neutral format examples
 // ("en, uk, pt-br" placeholder shows locale-code syntax, not prose), and dev/test-only
 // surfaces (the ?backdrop isolation stage renders in browser-mock/test builds only).
-const LITERAL_ALLOWLIST = new Set(['Arroxy', 'GitHub', 'Discord', 'YouTube', 'Firefox', 'Chromium', 'Chrome', 'Brave', 'Edge', 'Safari', 'Vivaldi', 'FFmpeg', 'FFprobe', 'yt-dlp', 'SponsorBlock', 'SRT', 'VTT', 'ASS', 'WAV', 'MP3', 'M4A', 'Opus', 'AAC', 'Backdrop render path', 'en, uk, pt-br'])
+const LITERAL_ALLOWLIST = new Set(['Creelbox', 'GitHub', 'Discord', 'YouTube', 'Firefox', 'Chromium', 'Chrome', 'Brave', 'Edge', 'Safari', 'Vivaldi', 'FFmpeg', 'FFprobe', 'yt-dlp', 'SponsorBlock', 'SRT', 'VTT', 'ASS', 'WAV', 'MP3', 'M4A', 'Opus', 'AAC', 'Backdrop render path', 'en, uk, pt-br'])
 
 function collectTsxFiles(dir: string): string[] {
 	const out: string[] = []

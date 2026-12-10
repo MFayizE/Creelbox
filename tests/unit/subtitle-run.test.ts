@@ -20,7 +20,7 @@ const INFO = {title: ' Video ', subtitles: {en: [{ext: 'vtt', name: 'English'}]}
 let dir: string
 let infoJson: string
 beforeEach(async () => {
-	dir = await mkdtemp(join(tmpdir(), 'arroxy-subtitle-run-'))
+	dir = await mkdtemp(join(tmpdir(), 'creelbox-subtitle-run-'))
 	infoJson = join(dir, 'a.info.json')
 	await writeFile(infoJson, JSON.stringify(INFO))
 })
@@ -58,8 +58,8 @@ describe('eagerSubtitleLists', () => {
 describe('saveSubtitleListing', () => {
 	it("saves a listing's stdout in the temp folder for the fetch to load", async () => {
 		const saved = await saveSubtitleListing(JSON.stringify(INFO), dir)
-		expect(saved.kind === 'saved' ? saved.lists.infoJsonPath : saved.kind).toBe(join(dir, '_arroxy.subtitles.info.json'))
-		expect(JSON.parse(await readFile(join(dir, '_arroxy.subtitles.info.json'), 'utf8'))).toEqual(INFO)
+		expect(saved.kind === 'saved' ? saved.lists.infoJsonPath : saved.kind).toBe(join(dir, '_creelbox.subtitles.info.json'))
+		expect(JSON.parse(await readFile(join(dir, '_creelbox.subtitles.info.json'), 'utf8'))).toEqual(INFO)
 	})
 
 	it('saves nothing that is not an info-json', async () => {
@@ -68,8 +68,8 @@ describe('saveSubtitleListing', () => {
 
 	// A full disk or a vanished folder is an answer, not a throw: the phase decides what it costs the job.
 	it('says the listing could not be written instead of throwing', async () => {
-		await mkdir(join(dir, '_arroxy.subtitles.info.json'))
-		expect(await saveSubtitleListing(JSON.stringify(INFO), dir)).toMatchObject({kind: 'unwritable', raw: expect.stringContaining('_arroxy.subtitles.info.json')})
+		await mkdir(join(dir, '_creelbox.subtitles.info.json'))
+		expect(await saveSubtitleListing(JSON.stringify(INFO), dir)).toMatchObject({kind: 'unwritable', raw: expect.stringContaining('_creelbox.subtitles.info.json')})
 	})
 })
 
@@ -124,7 +124,7 @@ describe('subtitleFetchRequest', () => {
 		expect(request).toEqual({
 			kind: 'subtitles',
 			url: 'https://www.youtube.com/watch?v=abc',
-			output: {directory: dir, subtitleMode: 'subfolder', report: {subtitles: join(dir, 'tmp', '_arroxy.subtitles.report.json')}},
+			output: {directory: dir, subtitleMode: 'subfolder', report: {subtitles: join(dir, 'tmp', '_creelbox.subtitles.report.json')}},
 			subtitles: {
 				tracks: [
 					{key: 'en', auto: false},
@@ -153,13 +153,13 @@ describe('readSubtitleReport', () => {
 	// yt-dlp reports a track where it wrote it, in the temp folder, and never
 	// moves one converted from TTML out of it.
 	it('takes each file where it is once out of the temp folder, moving one yt-dlp left there', async () => {
-		const temp = join(dir, '.arroxy-temp', 'job')
+		const temp = join(dir, '.creelbox-temp', 'job')
 		await mkdir(join(temp, 'subtitles'), {recursive: true})
 		await mkdir(join(dir, 'subtitles'), {recursive: true})
 		await writeFile(join(dir, 'subtitles', 'v.en.srt'), 'moved')
 		await writeFile(join(temp, 'subtitles', 'v.de.srt'), 'converted')
 		const report = subtitleReportFile(temp)
-		await writeFile(report, `${JSON.stringify({en: {filepath: './.arroxy-temp/job/subtitles/v.en.srt'}, de: {filepath: './.arroxy-temp/job/subtitles/v.de.srt'}})}\n`)
+		await writeFile(report, `${JSON.stringify({en: {filepath: './.creelbox-temp/job/subtitles/v.en.srt'}, de: {filepath: './.creelbox-temp/job/subtitles/v.de.srt'}})}\n`)
 		expect(await readSubtitleReport(report, {directory: dir, tempDirectory: temp}, 'job')).toEqual({
 			saved: [
 				{key: 'en', path: join(dir, 'subtitles', 'v.en.srt')},
@@ -171,13 +171,13 @@ describe('readSubtitleReport', () => {
 	})
 
 	it('names a track that cannot be moved out of the temp folder apart from the saved ones', async () => {
-		const temp = join(dir, '.arroxy-temp', 'job')
+		const temp = join(dir, '.creelbox-temp', 'job')
 		await mkdir(temp, {recursive: true})
 		await writeFile(join(temp, 'v.en.srt'), 'converted')
 		await writeFile(join(temp, 'v.de.srt'), 'converted')
 		await mkdir(join(dir, 'v.en.srt', 'taken'), {recursive: true})
 		const report = subtitleReportFile(temp)
-		await writeFile(report, `${JSON.stringify({en: {filepath: './.arroxy-temp/job/v.en.srt'}, de: {filepath: './.arroxy-temp/job/v.de.srt'}})}\n`)
+		await writeFile(report, `${JSON.stringify({en: {filepath: './.creelbox-temp/job/v.en.srt'}, de: {filepath: './.creelbox-temp/job/v.de.srt'}})}\n`)
 		expect(await readSubtitleReport(report, {directory: dir, tempDirectory: temp}, 'job')).toEqual({saved: [{key: 'de', path: join(dir, 'v.de.srt')}], unmoved: ['en']})
 	})
 

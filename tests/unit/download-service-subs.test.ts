@@ -170,7 +170,7 @@ describe('DownloadService — sidecar mux after Merger + MoveFiles regressions',
 	let workDir: string
 
 	beforeEach(() => {
-		workDir = mkdtempSync(join(tmpdir(), 'arroxy-merger-move-'))
+		workDir = mkdtempSync(join(tmpdir(), 'creelbox-merger-move-'))
 	})
 
 	afterEach(() => {
@@ -189,7 +189,7 @@ describe('DownloadService — sidecar mux after Merger + MoveFiles regressions',
 
 	it('reports thumbnail and description sidecars with their sizes when the job completes', async () => {
 		const videoPath = join(workDir, 'Title.mp4')
-		const tempThumbPath = join(workDir, '.arroxy-temp', 'Title.webp')
+		const tempThumbPath = join(workDir, '.creelbox-temp', 'Title.webp')
 		const thumbPath = join(workDir, 'Title.webp')
 		const descriptionPath = join(workDir, 'Title.description')
 		vi.mocked(spawnYtDlp).mockImplementation((() =>
@@ -242,8 +242,8 @@ describe('DownloadService — sidecar mux after Merger + MoveFiles regressions',
 		expect(new Set(artifacts.map(artifact => artifact.path))).toEqual(new Set([videoPath]))
 	})
 
-	it('passes the post-MoveFiles final path to ffmpeg, not the .arroxy-temp Merger path', async () => {
-		const tempVideoPath = join(workDir, '.arroxy-temp', 'abc1234', 'Title.mkv')
+	it('passes the post-MoveFiles final path to ffmpeg, not the .creelbox-temp Merger path', async () => {
+		const tempVideoPath = join(workDir, '.creelbox-temp', 'abc1234', 'Title.mkv')
 		const finalVideoPath = join(workDir, 'Title.mkv')
 		const subPath = join(workDir, 'Title.en.srt')
 		vi.mocked(spawnYtDlp).mockImplementation(makeMergerMoveSpawn(tempVideoPath, finalVideoPath, subPath, 'sub-bytes') as never)
@@ -312,7 +312,7 @@ describe('DownloadService — embed+auto muxing after subtitle dedupe', () => {
 	let workDir: string
 
 	beforeEach(() => {
-		workDir = mkdtempSync(join(tmpdir(), 'arroxy-mux-'))
+		workDir = mkdtempSync(join(tmpdir(), 'creelbox-mux-'))
 	})
 
 	afterEach(() => {
@@ -441,7 +441,7 @@ describe('DownloadService — final media path after --remux-video', () => {
 	let workDir: string
 
 	beforeEach(() => {
-		workDir = mkdtempSync(join(tmpdir(), 'arroxy-remux-'))
+		workDir = mkdtempSync(join(tmpdir(), 'creelbox-remux-'))
 	})
 
 	afterEach(() => {
@@ -466,7 +466,7 @@ describe('DownloadService — final media path after --remux-video', () => {
 	}
 
 	function remuxPaths() {
-		const tempDir = join(workDir, '.arroxy-temp', 'abc1234')
+		const tempDir = join(workDir, '.creelbox-temp', 'abc1234')
 		return {tempMp4: join(tempDir, 'Clip.mp4'), tempMkv: join(tempDir, 'Clip.mkv'), finalMkv: join(workDir, 'Clip.mkv'), subPath: join(workDir, 'Clip.en.srt')}
 	}
 

@@ -4,7 +4,7 @@
 // the window's row actions do.
 
 import log from 'electron-log/main.js'
-import type {ControlParams, IntakeView} from 'arroxy-control'
+import type {ControlParams, IntakeView} from 'creelbox-control'
 import {cleanUrl} from '@shared/cleanUrl.js'
 import {rewriteYouTubeChannelRoot} from '@shared/intake/urlIntake.js'
 import {policyForUrlIntent} from '@shared/intake/urlIntentPolicy.js'
@@ -50,7 +50,7 @@ export class ControlIntakes {
 		const {state} = record
 		if (state.state !== 'needsYourChoice') throw controlFailure('invalid_state', `The intake is ${state.state}; only one that needs your choice takes one.`)
 		if (params.take === 'first') {
-			if (state.kind === 'playlistReview') throw controlFailure('desktop_required', 'Picking some videos of a playlist to review happens in the Arroxy window; here it takes all.')
+			if (state.kind === 'playlistReview') throw controlFailure('desktop_required', 'Picking some videos of a playlist to review happens in the Creelbox window; here it takes all.')
 			// Intake takes the videos it loaded; any other count would need a new probe.
 			if (params.count !== state.offered) throw controlFailure('invalid_request', `Take the first ${state.offered}, the number that was loaded, or take all.`)
 		}
@@ -117,7 +117,7 @@ export class ControlIntakes {
 		const site = requestSiteFor(url)
 		const cooldown = this.deps.status.current().cooldowns.find(candidate => candidate.site === site)
 		const retryAfterMs = cooldown ? cooldown.until - this.deps.now() : 0
-		if (retryAfterMs > 0) throw controlFailure('rate_limited', `${site} asked Arroxy to slow down; links to it wait until the cooldown ends.`, {details: {retryAfterMs}})
+		if (retryAfterMs > 0) throw controlFailure('rate_limited', `${site} asked Creelbox to slow down; links to it wait until the cooldown ends.`, {details: {retryAfterMs}})
 	}
 }
 

@@ -56,7 +56,7 @@ interface LocalOptions {
 	envFile: string
 }
 
-// v1 is what Arroxy 0.6.2 and earlier read; it carries yt-dlp only. v2 adds
+// v1 is what Creelbox 0.6.2 and earlier read; it carries yt-dlp only. v2 adds
 // the pinned FFmpeg packages and is what current builds read.
 const MANIFEST_FILE_NAME = 'runtime-index-v1.json'
 const SIGNATURE_FILE_NAME = 'runtime-index-v1.sig'
@@ -182,7 +182,7 @@ export interface GeneratedRuntimeBinaryIndexes {
 }
 
 export async function generateRuntimeBinaryIndexes(options: {cacheRoot?: string} = {}): Promise<GeneratedRuntimeBinaryIndexes> {
-	const cacheRoot = options.cacheRoot ?? (await fsPromises.mkdtemp(path.join(os.tmpdir(), 'arroxy-runtime-manifest-')))
+	const cacheRoot = options.cacheRoot ?? (await fsPromises.mkdtemp(path.join(os.tmpdir(), 'creelbox-runtime-manifest-')))
 	const downloadRoot = path.join(cacheRoot, 'generator-downloads')
 	const cache = new Map<string, Promise<ArtifactMetadata>>()
 	await fsPromises.mkdir(downloadRoot, {recursive: true})
@@ -285,7 +285,7 @@ function hasFlag(args: string[], name: string): boolean {
 }
 
 function defaultCacheRoot(): string {
-	return path.join(os.tmpdir(), 'arroxy-runtime-binary-manifest-cache')
+	return path.join(os.tmpdir(), 'creelbox-runtime-binary-manifest-cache')
 }
 
 function parseGenerateOptions(args: string[]): GenerateOptions {
@@ -304,7 +304,7 @@ function parseValidateOptions(args: string[]): ValidateOptions {
 function parseSignOptions(args: string[]): SignOptions {
 	const manifestPath = optionValue(args, '--manifest') ?? path.join('dist', 'runtime-binaries', MANIFEST_FILE_NAME)
 	const outPath = optionValue(args, '--out') ?? path.join(path.dirname(manifestPath), SIGNATURE_FILE_NAME)
-	return {manifestPath, outPath, privateKeyEnv: optionValue(args, '--private-key-env') ?? 'ARROXY_RUNTIME_INDEX_SIGNING_KEY'}
+	return {manifestPath, outPath, privateKeyEnv: optionValue(args, '--private-key-env') ?? 'CREELBOX_RUNTIME_INDEX_SIGNING_KEY'}
 }
 
 function parseLocalOptions(args: string[]): LocalOptions {
@@ -389,11 +389,11 @@ async function localCommand(args: string[]): Promise<void> {
 	const absoluteSignaturePath = path.resolve(signaturePath)
 	const absolutePublicKeyPath = path.resolve(options.publicKeyPath)
 	const env = [
-		`export ARROXY_RUNTIME_INDEX_FILE=${shellQuote(absoluteManifestPath)}`,
-		`export ARROXY_RUNTIME_INDEX_SIG_FILE=${shellQuote(absoluteSignaturePath)}`,
-		`export ARROXY_RUNTIME_INDEX_PUBLIC_KEY_FILE=${shellQuote(absolutePublicKeyPath)}`,
-		"export ARROXY_RUNTIME_INDEX_URL='off'",
-		"export ARROXY_RUNTIME_INDEX_SIG_URL='off'"
+		`export CREELBOX_RUNTIME_INDEX_FILE=${shellQuote(absoluteManifestPath)}`,
+		`export CREELBOX_RUNTIME_INDEX_SIG_FILE=${shellQuote(absoluteSignaturePath)}`,
+		`export CREELBOX_RUNTIME_INDEX_PUBLIC_KEY_FILE=${shellQuote(absolutePublicKeyPath)}`,
+		"export CREELBOX_RUNTIME_INDEX_URL='off'",
+		"export CREELBOX_RUNTIME_INDEX_SIG_URL='off'"
 	].join('\n')
 	await fsPromises.writeFile(options.envFile, `${env}\n`)
 

@@ -98,7 +98,7 @@ export interface AppApi {
 	}
 	settings: {get(): Promise<Result<AppSettings>>; update(input: SettingsPatch): Promise<Result<AppSettings>>}
 	hotkey: {getState(): Promise<Result<HotkeyState>>; testPress(): Promise<Result<void>>; rendererReady(): Promise<Result<void>>}
-	// The renderer listens for arroxy:// links (onOpenedLink); main holds them until then.
+	// The renderer listens for creelbox:// links (onOpenedLink); main holds them until then.
 	links: {rendererReady(): Promise<Result<void>>}
 	shell: {openFolder(path?: string): Promise<Result<{opened: boolean}>>; openExternal(url: string): Promise<Result<{opened: boolean}>>; openBinariesDir(): Promise<Result<{opened: boolean}>>}
 	logs: {openDir(): Promise<Result<{opened: boolean}>>; uploadFeedbackDiagnostic(input: {reportId: string}): Promise<Result<FeedbackDiagnosticUpload>>; saveDiagnostics(): Promise<Result<{path: string}>>}

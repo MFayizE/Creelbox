@@ -9,7 +9,7 @@
 // dropped events are freed as they go.
 
 import log from 'electron-log/main.js'
-import {CONTROL_EVENTS, type ControlEventData, type ControlEventName} from 'arroxy-control'
+import {CONTROL_EVENTS, type ControlEventData, type ControlEventName} from 'creelbox-control'
 import {PLAYLIST_PROBE_LIMIT_MAX} from '@shared/schemas.js'
 import type {ControlSink} from './controlTypes.js'
 

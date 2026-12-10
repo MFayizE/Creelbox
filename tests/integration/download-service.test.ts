@@ -34,7 +34,7 @@ async function finishMockDownloadTimers(): Promise<void> {
 // An output folder that also holds another download's partial file, such as
 // a browser's in ~/Downloads: no cancel may delete it.
 async function folderWithStrangerPart(): Promise<{outputDir: string; strangerPart: string}> {
-	const outputDir = await mkdtemp(join(tmpdir(), 'arroxy-cancel-folder-'))
+	const outputDir = await mkdtemp(join(tmpdir(), 'creelbox-cancel-folder-'))
 	const strangerPart = join(outputDir, 'browser-download.zip.part')
 	await writeFile(strangerPart, 'someone else')
 	return {outputDir, strangerPart}
@@ -140,7 +140,7 @@ describe('DownloadService (mock mode)', () => {
 		const {service} = makeService()
 		const {outputDir, strangerPart} = await folderWithStrangerPart()
 		try {
-			const tempDir = join(outputDir, '.arroxy-temp', 'paused-j')
+			const tempDir = join(outputDir, '.creelbox-temp', 'paused-j')
 			await mkdir(tempDir, {recursive: true})
 			await writeFile(join(tempDir, 'video.mp4.part'), 'partial')
 			const pausedJobs = seedPausedJob(service, 'paused-job-id', outputDir, tempDir)
@@ -160,7 +160,7 @@ describe('DownloadService (mock mode)', () => {
 		const {service} = makeService()
 		const {outputDir, strangerPart} = await folderWithStrangerPart()
 		try {
-			const tempDir = join(outputDir, '.arroxy-temp', 'paused-k')
+			const tempDir = join(outputDir, '.creelbox-temp', 'paused-k')
 			await mkdir(tempDir, {recursive: true})
 			const pausedJobs = seedPausedJob(service, 'paused-all-id', outputDir, tempDir)
 
@@ -200,8 +200,8 @@ describe('DownloadService (mock mode)', () => {
 
 		// Resume validates the preserved tempDir exists on disk; create one in
 		// the OS temp tree so the stat() check succeeds.
-		const outputDir = await mkdir(join(tmpdir(), `arroxy-resume-${Date.now()}`), {recursive: true}).then(p => p ?? join(tmpdir(), `arroxy-resume-${Date.now()}`))
-		const tempDir = join(outputDir, '.arroxy-temp', 'paused-w')
+		const outputDir = await mkdir(join(tmpdir(), `creelbox-resume-${Date.now()}`), {recursive: true}).then(p => p ?? join(tmpdir(), `creelbox-resume-${Date.now()}`))
+		const tempDir = join(outputDir, '.creelbox-temp', 'paused-w')
 		await mkdir(tempDir, {recursive: true})
 
 		const pausedJob: DownloadJob = {id: 'paused-with-tempdir', url: 'https://youtube.com/watch?v=tdir', outputDir, status: 'running', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString()}
@@ -238,7 +238,7 @@ describe('DownloadService (mock mode)', () => {
 		const {service} = makeService()
 
 		const pausedJob: DownloadJob = {id: 'paused-missing-tempdir', url: 'https://youtube.com/watch?v=mtd', outputDir: '/tmp/mtd-out', status: 'running', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString()}
-		const ghostTempDir = '/tmp/mtd-out/.arroxy-temp/never-existed'
+		const ghostTempDir = '/tmp/mtd-out/.creelbox-temp/never-existed'
 		interface PausedDownload {
 			job: DownloadJob
 			input: {url: string; outputDir: string; job: PreparedJob}

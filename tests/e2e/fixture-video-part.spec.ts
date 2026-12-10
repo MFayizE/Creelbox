@@ -43,7 +43,7 @@ test('Electron downloads one chapter of a video as a suffixed part, and Retry ke
 	const videoId = CHAPTERED_VIDEO_ID
 	const title = 'Fixture Video 16'
 
-	await withFixtureProductApp({behavior: {mediaFailureIds: [videoId]}, userDataPrefix: 'arroxy-fixture-part-user-', outputPrefix: 'arroxy-fixture-part-out-', settings: smallFileWithChapters}, async ({page, userDataDir, outputDir, fixtureServer, urls, queue, files}) => {
+	await withFixtureProductApp({behavior: {mediaFailureIds: [videoId]}, userDataPrefix: 'creelbox-fixture-part-user-', outputPrefix: 'creelbox-fixture-part-out-', settings: smallFileWithChapters}, async ({page, userDataDir, outputDir, fixtureServer, urls, queue, files}) => {
 		await page.locator('[data-testid="profiles-main-input"]').fill(urls.video(videoId))
 		await page.locator('[data-testid="profiles-interactive-download"]').click()
 		await expect(page.locator('[data-testid="step-formats"]')).toBeVisible({timeout: 60_000})

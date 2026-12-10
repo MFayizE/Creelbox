@@ -8,14 +8,14 @@
 // never becomes a trusted client whose secret nobody holds.
 //
 // The label is whatever name the client gave in hello. Any screen shows it as
-// plain text, marked as the client's own name, never as something Arroxy
+// plain text, marked as the client's own name, never as something Creelbox
 // checked.
 //
 // The handshake keys an HMAC with the secret, so the server needs the secret
 // itself, not a hash of it. LocalClientRegistry implements this and keeps the
 // allowed clients between launches.
 
-import type {ControlRule} from 'arroxy-control'
+import type {ControlRule} from 'creelbox-control'
 
 // A client the user allowed, as the handshake and the session see it.
 export interface LocalClient {

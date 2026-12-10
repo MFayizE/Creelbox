@@ -3,12 +3,12 @@
 #
 # The VM is reached through an SSH alias (default `win-vm`), so host, user and
 # key live in ~/.ssh/config and never in this repository. Override the alias
-# with ARROXY_WIN_VM and the checkout location with ARROXY_WIN_VM_DIR.
+# with CREELBOX_WIN_VM and the checkout location with CREELBOX_WIN_VM_DIR.
 
-WIN_VM_HOST="${ARROXY_WIN_VM:-win-vm}"
-WIN_VM_DIR="${ARROXY_WIN_VM_DIR:-C:\\Arroxy}"
+WIN_VM_HOST="${CREELBOX_WIN_VM:-win-vm}"
+WIN_VM_DIR="${CREELBOX_WIN_VM_DIR:-C:\\Creelbox}"
 # Relative to the remote user's home; OpenSSH on Windows starts there.
-WIN_VM_STAGE='.arroxy-vm'
+WIN_VM_STAGE='.creelbox-vm'
 WIN_VM_SCRIPTS="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 win_vm_check() {

@@ -31,7 +31,7 @@ Download only a time range of a video (`START-END`), via yt-dlp
 `--download-sections "*START-END"` (`*` = time-range mode; without it yt-dlp
 reads the value as a chapter-title regex; `inf` = open end).
 
-Arroxy-side code lives in:
+Creelbox-side code lives in:
 
 - `src/shared/schemas.ts` — zod SSOT for job/wizard option enums
 - `src/shared/sanitizeJobOptions.ts` — job-options validator
@@ -55,7 +55,7 @@ Reference implementations (outside this repo, paths may rot):
 
 Two argv entries: `--download-sections "*START-END"`. Omniget builds the range
 in `buildTimeRange()` (`+page.svelte:324-331`, defaults `0`/`inf`) and prepends
-`*` in `downloads.rs:875`. For Arroxy, add `downloadSections` (and optionally
+`*` in `downloads.rs:875`. For Creelbox, add `downloadSections` (and optionally
 `forceKeyframesAtCuts`) to the bridge's caller media request
 (`CallerMediaWorkflowInput`), emit the argv in `planCallerMediaWorkflow`, then
 pass `downloadSections: ["*START-END"]` from the app instead of raw argv. The
@@ -83,7 +83,7 @@ Omniget frontend regex (`+page.svelte:321`,
 `/^(\d+:)?\d{1,2}:\d{1,2}(\.\d+)?$|^\d+(\.\d+)?$/`) is the right shape for
 `[[H:]M:]S[.ms]`-or-seconds. Backend (`downloads.rs:160-170`) is charset-only.
 **Neither side checks `start < end`** — add it (reversed ranges die in ffmpeg
-with a cryptic error). **Neither clamps against duration** — Arroxy has
+with a cryptic error). **Neither clamps against duration** — Creelbox has
 `ProbeService`, so reject `start >= duration` and clamp `end` to
 duration/`inf`.
 
@@ -93,7 +93,7 @@ duration/`inf`.
   `{#if content_type !== "playlist"}` (`+page.svelte:1240`) and never sends
   `timeRange` from the batch path. Do the same: disable outside single/quick
   flows. Note the backend accepts `time_range` + `playlist_items` combined
-  with no guard — add the guard Arroxy-side.
+  with no guard — add the guard Creelbox-side.
 - **Clear on new URL *and* on single→playlist flip.** Omniget clears on new
   input (`handleInput`, `+page.svelte:375-376`) but has a residual leak: a
   range typed before async detection resolves to playlist is still sent
@@ -108,7 +108,7 @@ duration/`inf`.
 - **Composes with audio-only and SponsorBlock-remove** (ranges apply
   per-format in `YoutubeDL.py:3115`; removals are post-processors) — test
   both. **Retry must preserve the range** (omniget stores `custom_ytdlp_args`
-  on the queue item, `queue.rs:189,310,1062`; Arroxy equivalent is the
+  on the queue item, `queue.rs:189,310,1062`; Creelbox equivalent is the
   persisted job options in `QueueStore` + tempDir resume in `VideoPhase`).
 - **Progress parsing**: yt-dlp normalizes ffmpeg-downloader progress lines,
   but run one real section download and watch `ProgressParser` before trusting

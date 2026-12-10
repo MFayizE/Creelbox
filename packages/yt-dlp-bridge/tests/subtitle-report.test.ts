@@ -9,7 +9,7 @@ import {settleReportedSubtitle} from '../src/index.js'
 // without updating the report. A track converted from dfxp, ttml or tt to srt
 // is never registered for the move and stays in the temp folder.
 let directory: string
-const TEMP = '.arroxy-temp/job'
+const TEMP = '.creelbox-temp/job'
 
 async function write(file: string, text: string): Promise<void> {
 	await mkdir(path.dirname(path.join(directory, file)), {recursive: true})

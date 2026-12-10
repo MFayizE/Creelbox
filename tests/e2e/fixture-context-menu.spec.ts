@@ -14,7 +14,7 @@ import {withFixtureProductApp} from './fixtureProductE2E.js'
 
 test('context menu Copy Link and Copy Image Address write to the system clipboard', async () => {
 	test.setTimeout(120_000)
-	await withFixtureProductApp({userDataPrefix: 'arroxy-ctxprobe-'}, async ({app}) => {
+	await withFixtureProductApp({userDataPrefix: 'creelbox-ctxprobe-'}, async ({app}) => {
 		await withClipboardLock(async () => {
 			const result = await app.evaluate(async ({BrowserWindow, Menu, clipboard}) => {
 				const captured: Array<InstanceType<typeof Menu>> = []

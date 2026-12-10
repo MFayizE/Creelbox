@@ -1,4 +1,4 @@
-// Hosts a request Arroxy makes on its own (not one the user typed) must never
+// Hosts a request Creelbox makes on its own (not one the user typed) must never
 // reach: the user's machine and local network.
 
 import {BlockList, isIP} from 'node:net'

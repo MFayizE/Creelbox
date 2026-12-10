@@ -39,7 +39,7 @@ brew install mise
 xcode-select --install
 \`\`\`
 
-Nakon kloniranja u repozitoriju pokrenite \`mise trust && mise install\`. Ako vaša ljuska već koristi \`fnm\`, \`nvm\` ili Bun iz Homebrewa, aktivirajte mise u \`~/.zshrc\` kako bi Arroxy dobio Node.js 24.21.0 i Bun 1.4.2:
+Nakon kloniranja u repozitoriju pokrenite \`mise trust && mise install\`. Ako vaša ljuska već koristi \`fnm\`, \`nvm\` ili Bun iz Homebrewa, aktivirajte mise u \`~/.zshrc\` kako bi Creelbox dobio Node.js 24.21.0 i Bun 1.4.2:
 
 \`\`\`bash
 printf '\n# mise\nif command -v mise >/dev/null 2>&1; then\n  eval "$(mise activate zsh)"\nfi\n' >> ~/.zshrc
@@ -61,8 +61,8 @@ sudo apt install -y xvfb
 ### Kloniranje i pokretanje
 
 \`\`\`bash
-git clone https://github.com/antonio-orionus/Arroxy
-cd Arroxy
+git clone https://github.com/MFayizE/Creelbox
+cd Creelbox
 mise trust
 mise install           # preporučeno; preskočite ako ste ručno aktivirali zadane alate
 bun run bootstrap
@@ -83,8 +83,8 @@ bun run dist:win     # paketi za Windows kad se pokrene na podržanom računalu
 </details>`;
 
 export const hr = {
-  icon_alt: "Maskota Arroxyja",
-  hero_image_alt: "Zalijepite poveznicu ili jednostavno pregledavajte web. Zaslon za unos URL-a i ugrađeni preglednik programa Arroxy s preuzimanjem u tijeku.",
+  icon_alt: "Maskota Creelboxja",
+  hero_image_alt: "Zalijepite poveznicu ili jednostavno pregledavajte web. Zaslon za unos URL-a i ugrađeni preglednik programa Creelbox s preuzimanjem u tijeku.",
   hero_banner_line1: "Zalijepite poveznicu,",
   hero_banner_line2: "ili pregledavajte web.",
   title: "Besplatan program otvorenog koda za preuzimanje s YouTubea i više od 2000 web-mjesta, s ugrađenim preglednikom. Za Windows, macOS i Linux.",
@@ -102,7 +102,7 @@ export const hr = {
   chip_playlists: "Popisi za reprodukciju",
   chip_subtitles: "Podnaslovi",
   chip_sites: "+2000 web-mjesta",
-  privacy_anonymous_reports: "**Bez praćenja.** Arroxy šalje samo anonimna izvješća koja nam pomažu brojati korisnike i rješavati probleme — nikad vaše poveznice, videozapise, datoteke ili podatke o računima. Njima upravljate u postavkama.",
+  privacy_anonymous_reports: "**Bez praćenja.** Creelbox šalje samo anonimna izvješća koja nam pomažu brojati korisnike i rješavati probleme — nikad vaše poveznice, videozapise, datoteke ili podatke o računima. Njima upravljate u postavkama.",
   privacy_explore_sign_ins: "Istraži čuva vlastite prijave odvojeno od vašeg preglednika, a uvijek se prijavljujete na stranici samog web-mjesta. Preuzimanje koristi prijavu samo za to web-mjesto, svaki je put ponovno pročita i nakon toga izbriše svoju kopiju. Odjavom iz kartice Istraži u postavkama brišu se spremljene prijave.",
   chip_browser_encoded: "Ugra%C4%91eni%20preglednik",
   chip_signin_encoded: "Vlastita%20prijava",
@@ -120,14 +120,14 @@ export const hr = {
   badge_i18n_alt: "Jezici",
   discord_badge_text: "Pridružite se zajednici na Discordu",
   discord_badge_encoded: "Pridru%C5%BEite%20se%20zajednici%20na%20Discordu",
-  cta_latest: "↓ Instalirajte Arroxy",
+  cta_latest: "↓ Instalirajte Creelbox",
   cta_website: "Web-mjesto",
-  website_url: "https://arroxy.com/",
-  star_cta: "Ako vam Arroxy štedi vrijeme, ⭐ pomaže drugima da ga pronađu.",
+  website_url: "https://creelbox.com/",
+  star_cta: "Ako vam Creelbox štedi vrijeme, ⭐ pomaže drugima da ga pronađu.",
   ai_notice: "> 🌐 Ovaj je prijevod nastao uz pomoć umjetne inteligencije. [Englesko izdanje README-a](README.md) mjerodavan je izvor. Pronašli ste pogrešku? [Otvorite PR](../../pulls).",
   last_updated: "Zadnje ažuriranje: {{LAST_UPDATED}}.",
   toc_heading: "Sadržaj",
-  why_h2: "Zašto Arroxy",
+  why_h2: "Zašto Creelbox",
   features_h2: "Značajke",
   dl_h2: "Instalacija i prvo pokretanje",
   privacy_h2: "Privatnost",
@@ -146,27 +146,27 @@ export const hr = {
   why_table_note:
     "⚠️ = djelomično ili samo u plaćenoj razini. Prijava unutar aplikacije za privatne videozapise u programu 4K Video Downloader plaćena je značajka; većina besplatnih yt-dlp sučelja prihvaća samo datoteku s kolačićima ili čita kolačiće vašeg web-preglednika.",
   why_summary:
-    "Arroxy je izrađen za jedno: čistu lokalnu datoteku, bilo da zalijepite URL ili pronađete videozapis u Istraži. Bez dodatnog plaćanja, bez prikupljanja podataka.",
+    "Creelbox je izrađen za jedno: čistu lokalnu datoteku, bilo da zalijepite URL ili pronađete videozapis u Istraži. Bez dodatnog plaćanja, bez prikupljanja podataka.",
   why_explore_h3: "Što običan omotač oko yt-dlp-a ne može: kartica Istraži",
   why_explore_intro:
-    "Većina besplatnih programa za preuzimanje s YouTubea samo je okvir za URL povrh yt-dlp-a. Arroxy također koristi yt-dlp, ali ima i **Istraži**, preglednik ugrađen u aplikaciju koji otvara YouTube ili bilo koje drugo web-mjesto. Istraži dodaje ono što okvir za URL ne može:",
+    "Većina besplatnih programa za preuzimanje s YouTubea samo je okvir za URL povrh yt-dlp-a. Creelbox također koristi yt-dlp, ali ima i **Istraži**, preglednik ugrađen u aplikaciju koji otvara YouTube ili bilo koje drugo web-mjesto. Istraži dodaje ono što okvir za URL ne može:",
   why_explore_1:
-    "**Videozapisi koje može gledati vaš račun, bez izvoza kolačića** — vaši privatni videozapisi, vaši popisi Za kasnije i Označeno sa sviđa mi se, videozapisi s dobnim ograničenjem na računu s potvrđenom dobi te stranice na drugim web-mjestima koje zahtijevaju vašu prijavu. Običan omotač treba izvoz cookies.txt ili čita kolačiće vašeg web-preglednika. U Arroxyju se jednom prijavite u Istraži, a ostalo odrađuje on",
+    "**Videozapisi koje može gledati vaš račun, bez izvoza kolačića** — vaši privatni videozapisi, vaši popisi Za kasnije i Označeno sa sviđa mi se, videozapisi s dobnim ograničenjem na računu s potvrđenom dobi te stranice na drugim web-mjestima koje zahtijevaju vašu prijavu. Običan omotač treba izvoz cookies.txt ili čita kolačiće vašeg web-preglednika. U Creelboxju se jednom prijavite u Istraži, a ostalo odrađuje on",
   why_explore_4:
     "**Bez kopiranja poveznica** — pronađite videozapis, popis za reprodukciju ili kanal u Istraži i preuzmite ga jednim klikom ili desnom tipkom miša kliknite bilo koju poveznicu na stranici",
   why_explore_5:
     "**Blokator oglasa kad ga želite** — jedan klik na štit blokira oglase i alate za praćenje na stranicama u Istraži",
-  feat_explore_h3: "Istraži: pregledavajte web unutar Arroxyja",
+  feat_explore_h3: "Istraži: pregledavajte web unutar Creelboxja",
   feat_explore_1:
-    "**Kartica Istraži** — pregledavajte YouTube ili bilo koje drugo web-mjesto unutar Arroxyja i preuzmite što pronađete bez kopiranja poveznica. **Preuzmi · *vaš profil*** stavlja u red videozapis, popis za reprodukciju ili kanal koji gledate; strelica pokraj toga mijenja profile, a čarobni štapić otvara preuzimanje korak po korak za odabir formata, titlova i više",
+    "**Kartica Istraži** — pregledavajte YouTube ili bilo koje drugo web-mjesto unutar Creelboxja i preuzmite što pronađete bez kopiranja poveznica. **Preuzmi · *vaš profil*** stavlja u red videozapis, popis za reprodukciju ili kanal koji gledate; strelica pokraj toga mijenja profile, a čarobni štapić otvara preuzimanje korak po korak za odabir formata, titlova i više",
   feat_explore_6:
     "**Preuzimanje desnom tipkom miša** — desnom tipkom kliknite bilo koju poveznicu na videozapis, popis za reprodukciju ili kanal u Istraži da ga preuzmete sa svojim profilom, odaberite drugi profil u izborniku **Preuzmi s profilom**, otvorite preuzimanje korak po korak ili kopirajte poveznicu. Nije potrebno prvo otvarati svaki videozapis",
   feat_explore_7:
-    "**Kompaktan raspored** — jedan klik na alatnoj traci Istraži premješta Arroxyjeve kartice u nju i daje stranici više prostora",
+    "**Kompaktan raspored** — jedan klik na alatnoj traci Istraži premješta Creelboxjeve kartice u nju i daje stranici više prostora",
   feat_explore_2:
     "**Adresna traka** — upišite pojam za pretraživanje YouTubea ili unesite bilo koju web-adresu da otvorite to web-mjesto",
   feat_explore_3:
-    "**Preuzimanja koja zahtijevaju račun** — jednom se prijavite u Istraži i Arroxy može preuzimati videozapise koje vaš račun može gledati: vaše privatne videozapise, videozapise s dobnim ograničenjem ako je dob računa potvrđena te vaše popise Za kasnije i Označeno sa sviđa mi se. Prijavite se tamo i na druga web-mjesta pa će njihova preuzimanja koristiti tu prijavu kad im zatreba. Arroxy i dalje prvo preuzima bez prijave i koristi vašu prijavu u Istraži samo kad preuzimanje propadne na način koji račun može popraviti",
+    "**Preuzimanja koja zahtijevaju račun** — jednom se prijavite u Istraži i Creelbox može preuzimati videozapise koje vaš račun može gledati: vaše privatne videozapise, videozapise s dobnim ograničenjem ako je dob računa potvrđena te vaše popise Za kasnije i Označeno sa sviđa mi se. Prijavite se tamo i na druga web-mjesta pa će njihova preuzimanja koristiti tu prijavu kad im zatreba. Creelbox i dalje prvo preuzima bez prijave i koristi vašu prijavu u Istraži samo kad preuzimanje propadne na način koji račun može popraviti",
   feat_explore_4:
     "**Koristite sporedni račun** — prvi zaslon Istraži objašnjava zašto: preuzimanje s računom nosi određeni rizik da će taj račun biti ograničen. Odjavite se iz Istraži u postavkama kad god želite zaboraviti svoje prijave",
   feat_explore_5:
@@ -189,13 +189,13 @@ export const hr = {
   feat_privacy_3: "Datoteke se spremaju izravno u mapu koju odaberete",
   feat_workflow_h3: "Tijek rada",
   feat_workflow_12:
-    "**Globalni prečac za preuzimanje** — kopirajte poveznicu u bilo kojoj aplikaciji i pritisnite `Ctrl+Shift+D` (`Cmd+Shift+D` na macOS-u); Arroxy je stavlja u red s vašim aktivnim profilom bez otvaranja prozora, a obavijest to potvrđuje. Uključeno prema zadanim postavkama, prečac se može promijeniti",
+    "**Globalni prečac za preuzimanje** — kopirajte poveznicu u bilo kojoj aplikaciji i pritisnite `Ctrl+Shift+D` (`Cmd+Shift+D` na macOS-u); Creelbox je stavlja u red s vašim aktivnim profilom bez otvaranja prozora, a obavijest to potvrđuje. Uključeno prema zadanim postavkama, prečac se može promijeniti",
   feat_workflow_1:
     "**Fleksibilni načini početka** — odaberite vođeno pojedinačno preuzimanje, birač popisa za reprodukciju/kanala, lijepljenje više URL-ova, brzo preuzimanje sa spremljenim zadanim postavkama ili pregledavanje i preuzimanje iz Istraži",
   feat_workflow_2:
     "**Središnji red za preuzimanje** — svaki pojedinačni, popis, skupni ili brzi zadatak završava na jednom mjestu radi praćenja napretka te upravljanja pauzom, nastavkom, otkazivanjem, ponovnim pokušajem i prioritetom",
   feat_workflow_3:
-    "**Praćenje međuspremnika** — kopirajte poveznicu na videozapis i ona popunjava polje URL-a kad se vratite u Arroxy, uz **Poništi** ako to niste željeli. Dok je Arroxy zauzet, poveznica čeka dok se ne vratite na karticu URL-a (isključite u postavkama)",
+    "**Praćenje međuspremnika** — kopirajte poveznicu na videozapis i ona popunjava polje URL-a kad se vratite u Creelbox, uz **Poništi** ako to niste željeli. Dok je Creelbox zauzet, poveznica čeka dok se ne vratite na karticu URL-a (isključite u postavkama)",
   feat_workflow_4:
     "**Automatsko čišćenje URL-ova** — uklanja parametre praćenja (`si`, `pp`, `utm_*`, `fbclid`, `gclid`) i otkriva poveznice `youtube.com/redirect`",
   feat_workflow_5:
@@ -209,19 +209,19 @@ export const hr = {
   feat_workflow_9:
     "**Predlošci naziva datoteka** — imenujte preuzimanja po svome pomoću `{title}`, `{uploader}`, `{id}`, `{date}`, `{year}`, `{resolution}`, `{site}`, `{categories}`, `{artist}`, `{album}`, `{track}` i `{playlist_index}`, globalno ili po profilu preuzimanja",
   feat_workflow_10:
-    "**Istodobna preuzimanja i automatski ponovni pokušaj** — odaberite koliko preuzimanja iz reda radi istodobno i pustite da Arroxy ponovno pokuša preuzimanje koje je naišlo na mrežni ili poslužiteljski problem, čekajući dulje prije svakog pokušaja",
+    "**Istodobna preuzimanja i automatski ponovni pokušaj** — odaberite koliko preuzimanja iz reda radi istodobno i pustite da Creelbox ponovno pokuša preuzimanje koje je naišlo na mrežni ili poslužiteljski problem, čekajući dulje prije svakog pokušaja",
   feat_workflow_11:
     "**Profili po stavkama popisa za reprodukciju** — svakom videozapisu na popisu za reprodukciju dodijelite vlastiti profil preuzimanja umjesto jedne postavke za cijeli popis, pa jednim prolazom neke možete arhivirati u punoj kvaliteti, a ostale spremiti samo kao zvuk",
   feat_workflow_13:
     "**Brzo preuzimanje radi u pozadini** — poveznica se odmah pojavljuje u Preuzimanjima i tamo se priprema, bilješka s gumbom **Prikaži** to potvrđuje, a polje URL-a se prazni za sljedeću poveznicu. Pokrenite koliko god želite dok se prethodne pripremaju",
   feat_workflow_14:
-    "**Preuzimanja vam kažu što treba vašu pažnju** — ako Arroxy ne može pročitati poveznicu, njezin redak kaže zašto i nudi rješenje: Pokušaj ponovo, uključivanje kolačića ili prijava u Istraži. Kad su kolačići isključeni, **Prijavi se u Istraži** ponovno pokušava umjesto vas čim se prijavite. Popis za reprodukciju dulji od vašeg ograničenja učitavanja čeka u svom retku da odaberete cijeli popis, prvih nekoliko ili pregled. Kartica Preuzimanja broji retke koji čekaju vas",
+    "**Preuzimanja vam kažu što treba vašu pažnju** — ako Creelbox ne može pročitati poveznicu, njezin redak kaže zašto i nudi rješenje: Pokušaj ponovo, uključivanje kolačića ili prijava u Istraži. Kad su kolačići isključeni, **Prijavi se u Istraži** ponovno pokušava umjesto vas čim se prijavite. Popis za reprodukciju dulji od vašeg ograničenja učitavanja čeka u svom retku da odaberete cijeli popis, prvih nekoliko ili pregled. Kartica Preuzimanja broji retke koji čekaju vas",
   feat_workflow_15:
-    "**Preuzmite samo dio videozapisa** — na zaslonu Format odaberite početak i kraj ili poglavlje i Arroxy sprema samo taj raspon, imenovan rasponom iza ID-a videozapisa. Rezovi padaju na najbliži ključni kadar; uključite točan rez da se umjesto toga ponovno kodira",
+    "**Preuzmite samo dio videozapisa** — na zaslonu Format odaberite početak i kraj ili poglavlje i Creelbox sprema samo taj raspon, imenovan rasponom iza ID-a videozapisa. Rezovi padaju na najbliži ključni kadar; uključite točan rez da se umjesto toga ponovno kodira",
   feat_workflow_16:
     "**Uklonite završena preuzimanja** — neobavezno: završeno preuzimanje napušta popis 5 sekundi poslije. Njegove datoteke ostaju na disku, a neuspjela preuzimanja ostaju na popisu",
   feat_workflow_17:
-    "**Veličina i Nedostaje u Preuzimanjima** — stupac **Veličina** koji se može sortirati pokazuje koliko prostora svako preuzimanje zauzima, a **Nedostaje** označava datoteke premještene ili izbrisane izvan Arroxyja",
+    "**Veličina i Nedostaje u Preuzimanjima** — stupac **Veličina** koji se može sortirati pokazuje koliko prostora svako preuzimanje zauzima, a **Nedostaje** označava datoteke premještene ili izbrisane izvan Creelboxja",
   feat_workflow_18:
     "**Aurora ili Minimal, tamno ili svijetlo** — staklene ploče nad pokretnim nebom ili mirne čvrste površine; prebacujte u podnožju. Računala bez grafičkog ubrzanja automatski dobivaju Minimal",
   feat_workflow_19:
@@ -247,7 +247,7 @@ export const hr = {
   feat_sites_3:
     "**Samo audio i titlovi** rade na svakom podržanom web-mjestu, ne samo na YouTubeu",
   feat_sites_4:
-    "Ako se web-mjesto promijeni, yt-dlp tjedno objavljuje ispravke, a Arroxy pri pokretanju automatski ažurira program",
+    "Ako se web-mjesto promijeni, yt-dlp tjedno objavljuje ispravke, a Creelbox pri pokretanju automatski ažurira program",
   shot1_cap:
     "<b>Početni zaslon brzog preuzimanja</b><br/>Zalijepite URL i odmah ga preuzmite s aktivnim profilom",
   shot2_cap:
@@ -261,18 +261,18 @@ export const hr = {
   shot6_cap:
     "<b>Paralelni red za preuzimanje</b><br/>Više preuzimanja odjednom uz napredak uživo",
   hotkey_fig_alt:
-    "Arroxyjev globalni prečac za preuzimanje — Ctrl+Shift+D u sustavima Windows i Linux, Cmd+Shift+D na macOS-u, šalje kopiranu poveznicu izravno u red za preuzimanje",
+    "Creelboxjev globalni prečac za preuzimanje — Ctrl+Shift+D u sustavima Windows i Linux, Cmd+Shift+D na macOS-u, šalje kopiranu poveznicu izravno u red za preuzimanje",
   hotkey_fig_cap:
     "<b>Globalni prečac za preuzimanje</b><br/>Kopirajte poveznicu bilo gdje, pritisnite jednom — završit će u redu i počet će se preuzimati",
   shot7_cap: "<b>Profili po stavkama popisa za reprodukciju</b><br/>Dajte svakom videozapisu vlastiti profil — neke arhivirajte u 4K, a ostale spremite samo kao zvuk",
   shot8_cap:
-    "<b>Istraži</b><br/>Pregledavajte YouTube ili bilo koje drugo web-mjesto unutar Arroxyja i preuzmite stranicu na kojoj se nalazite s aktivnim profilom",
+    "<b>Istraži</b><br/>Pregledavajte YouTube ili bilo koje drugo web-mjesto unutar Creelboxja i preuzmite stranicu na kojoj se nalazite s aktivnim profilom",
   shot9_cap:
     "<b>Prvi zaslon Istraži</b><br/>Kratki pogled na Istraži i zašto je sporedni račun sigurnija prijava",
   shot10_cap:
     "<b>Preuzimanja vam kažu što treba vašu pažnju</b><br/>Poveznice se pripremaju u pozadini; neuspjela nudi svoje rješenje, dugačak popis za reprodukciju čeka vaš odabir",
   shot11_cap:
-    "<b>Preuzmite samo dio videozapisa</b><br/>Odaberite početak i kraj ili poglavlje — Arroxy sprema samo taj raspon",
+    "<b>Preuzmite samo dio videozapisa</b><br/>Odaberite početak i kraj ili poglavlje — Creelbox sprema samo taj raspon",
   shot12_cap:
     "<b>Uređivač profila</b><br/>Podesite profil: vrstu datoteke, razlučivost, titlove, odredište, predložak naziva datoteke i više",
   shot13_cap:
@@ -284,7 +284,7 @@ export const hr = {
   dl_oneline_note:
     "Izdanja su samo za x86_64. Nemate `curl`? Zamijenite `curl -fsSL` s `wget -qO-`.",
   dl_win_scoop:
-    "Više volite Scoop? `scoop bucket add arroxy https://github.com/antonio-orionus/scoop-bucket && scoop install arroxy`",
+    "Više volite Scoop? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`",
   dl_win_format: "Instalacijski program (NSIS) ili prijenosni `.exe`",
   dl_mac_format: "`.dmg` (Intel + Apple Silicon)",
   dl_linux_format: "`.AppImage` ili `.flatpak` (u izoliranom okruženju)",
@@ -311,25 +311,25 @@ export const hr = {
     "**Preporuka:** upotrijebite NSIS instalacijski program za automatska ažuriranja i brže pokretanje. Upotrijebite prijenosni `.exe` ako želite opciju bez instalacije i bez zapisa u registru.",
   dl_win_smartscreen_h4: "Upozorenje Windows SmartScreena",
   dl_win_smartscreen_intro:
-    'Pri prvom pokretanju možda ćete vidjeti **„Windows je zaštitio vaše računalo”** ili **„Nepoznati izdavač”.** To vrijedi i za `Arroxy-win-x64-Setup.exe` i za `Arroxy-win-x64-Portable.exe`. Arroxy je besplatan i otvorenog koda, a Windows izdanja nisu potpisana plaćenim certifikatom, zbog čega ih SmartScreen označava. To **ne** znači automatski da Arroxy nije siguran. Za nastavak:',
+    'Pri prvom pokretanju možda ćete vidjeti **„Windows je zaštitio vaše računalo”** ili **„Nepoznati izdavač”.** To vrijedi i za `Creelbox-win-x64-Setup.exe` i za `Creelbox-win-x64-Portable.exe`. Creelbox je besplatan i otvorenog koda, a Windows izdanja nisu potpisana plaćenim certifikatom, zbog čega ih SmartScreen označava. To **ne** znači automatski da Creelbox nije siguran. Za nastavak:',
   dl_win_smartscreen_step1: "Kliknite **Više informacija**.",
   dl_win_smartscreen_step2: "Kliknite **Svejedno pokreni**.",
   dl_win_smartscreen_official:
-    "Arroxy preuzimajte samo sa službene stranice GitHub Releases. Ako ste datoteku dobili s drugog web-mjesta ili vam ju je netko poslao, izbrišite je i preuzmite novu kopiju iz službenog izvora. Izvorni kod je javan pa ga možete pregledati ili sami izgraditi Arroxy ako to više volite.",
+    "Creelbox preuzimajte samo sa službene stranice GitHub Releases. Ako ste datoteku dobili s drugog web-mjesta ili vam ju je netko poslao, izbrišite je i preuzmite novu kopiju iz službenog izvora. Izvorni kod je javan pa ga možete pregledati ili sami izgraditi Creelbox ako to više volite.",
   dl_macos_h3: "Prvo pokretanje na macOS-u",
   dl_macos_warning:
-    "Arroxy još nije potpisan kodom pa macOS Gatekeeper pri prvom pokretanju može prikazati upozorenje o oštećenoj aplikaciji. To je očekivano — nije znak stvarnog oštećenja datoteke.",
+    "Creelbox još nije potpisan kodom pa macOS Gatekeeper pri prvom pokretanju može prikazati upozorenje o oštećenoj aplikaciji. To je očekivano — nije znak stvarnog oštećenja datoteke.",
   dl_macos_m1_h4: "Metoda putem Terminala:",
-  dl_macos_step1: "Povucite `Arroxy.app` iz montiranog DMG-a u `/Applications`.",
+  dl_macos_step1: "Povucite `Creelbox.app` iz montiranog DMG-a u `/Applications`.",
   dl_macos_step2:
-    "Otvorite Terminal i pokrenite `sudo xattr -dr com.apple.quarantine /Applications/Arroxy.app`.",
-  dl_macos_step3: "Pokrenite `open /Applications/Arroxy.app`.",
+    "Otvorite Terminal i pokrenite `sudo xattr -dr com.apple.quarantine /Applications/Creelbox.app`.",
+  dl_macos_step3: "Pokrenite `open /Applications/Creelbox.app`.",
   dl_macos_step4:
-    "Ako je putanja aplikacije drukčija, zamijenite `/Applications/Arroxy.app` putanjom na koju ste je instalirali.",
+    "Ako je putanja aplikacije drukčija, zamijenite `/Applications/Creelbox.app` putanjom na koju ste je instalirali.",
   dl_macos_step5:
     "Unesite lozinku za Mac ako je `sudo` zatraži.",
   dl_macos_after:
-    "Nakon uklanjanja karantene Arroxy se otvara normalno.",
+    "Nakon uklanjanja karantene Creelbox se otvara normalno.",
   dl_macos_m2_h4: "Metoda putem Terminala:",
   dl_macos_note:
     "macOS izdanja izrađuju se putem CI-ja na Apple Silicon i Intel runnerima. Ako naiđete na probleme, [otvorite prijavu](../../issues) — povratne informacije korisnika macOS-a aktivno oblikuju ciklus testiranja za macOS.",
@@ -345,9 +345,9 @@ export const hr = {
   dl_linux_arch_note: "**Linux preuzimanja na stranici izdanja samo su za x86_64.** Na ARM64 računalima (Raspberry Pi, Asahi Linux) Flatpak se i dalje instalira, ali pri pokretanju propada s `bwrap: execvp ldconfig: Exec format error`.",
   dl_warning_h3: "Zašto možete vidjeti upozorenje",
   dl_warning_p1:
-    "Arroxy je otvorenog koda s licencijom GPLv3. Izdanja za Windows i macOS **nisu potpisana kodom** — certifikati Apple Developer ID i Windows EV za potpisivanje koda koštaju stotine dolara godišnje, što nezavisni projekt plaća iz vlastitog džepa. Bez tih potpisa Windows SmartScreen i macOS Gatekeeper upozorit će vas pri prvom pokretanju. Upozorenja znače da *vaš OS ne prepoznaje izdavača* — ne znače da je Arroxy zlonamjerni softver.",
+    "Creelbox je otvorenog koda s licencijom GPLv3. Izdanja za Windows i macOS **nisu potpisana kodom** — certifikati Apple Developer ID i Windows EV za potpisivanje koda koštaju stotine dolara godišnje, što nezavisni projekt plaća iz vlastitog džepa. Bez tih potpisa Windows SmartScreen i macOS Gatekeeper upozorit će vas pri prvom pokretanju. Upozorenja znače da *vaš OS ne prepoznaje izdavača* — ne znače da je Creelbox zlonamjerni softver.",
   dl_warning_p2:
-    "Tri načina da sami provjerite Arroxy, po rastućoj strogosti:\n\n- **Pročitajte izvorni kod.** Svaki je redak na [GitHubu](https://github.com/antonio-orionus/Arroxy) i možete ga [izgraditi iz izvornog koda](#tech).\n- **Provjerite SHA256.** Usporedite svoju datoteku s objavljenim [`SHA256SUMS`](https://github.com/antonio-orionus/Arroxy/releases/latest/download/SHA256SUMS) — pogledajte [Provjera preuzete datoteke](#verify) u nastavku.\n- **Pokrenite skeniranje treće strane.** Otpremite datoteku na [VirusTotal](https://www.virustotal.com).",
+    "Tri načina da sami provjerite Creelbox, po rastućoj strogosti:\n\n- **Pročitajte izvorni kod.** Svaki je redak na [GitHubu](https://github.com/MFayizE/Creelbox) i možete ga [izgraditi iz izvornog koda](#tech).\n- **Provjerite SHA256.** Usporedite svoju datoteku s objavljenim [`SHA256SUMS`](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) — pogledajte [Provjera preuzete datoteke](#verify) u nastavku.\n- **Pokrenite skeniranje treće strane.** Otpremite datoteku na [VirusTotal](https://www.virustotal.com).",
 
   dl_win_first_h3: "Prvo pokretanje u sustavu Windows",
   shot_smartscreen_more_alt:
@@ -356,29 +356,29 @@ export const hr = {
     'Dijaloški okvir SmartScreena nakon proširivanja opcije Više informacija, s prikazanim gumbom „Svejedno pokreni”',
   dl_win_defender_h4: "Ako Windows Defender označi ili ukloni datoteku",
   dl_win_defender_p:
-    "Heuristika programa Defender ponekad označava nepotpisane NSIS instalacijske programe i Electron prijenosne verzije kao sumnjive. Ako Defender stavi `Arroxy-win-x64-Setup.exe` ili `Arroxy-win-x64-Portable.exe` u karantenu, vratite ga iz **Sigurnost sustava Windows → Zaštita od virusa i prijetnji → Povijest zaštite**, a zatim dodajte izvršnu datoteku Arroxyja kao dopuštenu stavku pod **Upravljanje postavkama → Dodavanje ili uklanjanje izuzimanja**. Kao i kod SmartScreena, okidač je nedostajući potpis izdavača, a ne otkriveni zlonamjerni softver.",
+    "Heuristika programa Defender ponekad označava nepotpisane NSIS instalacijske programe i Electron prijenosne verzije kao sumnjive. Ako Defender stavi `Creelbox-win-x64-Setup.exe` ili `Creelbox-win-x64-Portable.exe` u karantenu, vratite ga iz **Sigurnost sustava Windows → Zaštita od virusa i prijetnji → Povijest zaštite**, a zatim dodajte izvršnu datoteku Creelboxja kao dopuštenu stavku pod **Upravljanje postavkama → Dodavanje ili uklanjanje izuzimanja**. Kao i kod SmartScreena, okidač je nedostajući potpis izdavača, a ne otkriveni zlonamjerni softver.",
 
   dl_macos_first_h3: "Prvo pokretanje na macOS-u",
   dl_macos_intro:
-    "Arroxyjeva macOS izdanja potpisana su ad-hoc, ali ih Apple nije ovjerio (notarizirao), pa Gatekeeper blokira prvo pokretanje porukom *„Arroxy.app” nije otvoren — Apple ne može provjeriti da „Arroxy.app” ne sadrži zlonamjerni softver*. To znači da macOS ne može provjeriti aplikaciju kod Applea, a ne da je nešto u redu s datotekama. Instalacija putem Homebrewa u potpunosti izbjegava ovaj dijalog. Ako ste koristili DMG, jedna naredba u Terminalu to rješava:",
+    "Creelboxjeva macOS izdanja potpisana su ad-hoc, ali ih Apple nije ovjerio (notarizirao), pa Gatekeeper blokira prvo pokretanje porukom *„Creelbox.app” nije otvoren — Apple ne može provjeriti da „Creelbox.app” ne sadrži zlonamjerni softver*. To znači da macOS ne može provjeriti aplikaciju kod Applea, a ne da je nešto u redu s datotekama. Instalacija putem Homebrewa u potpunosti izbjegava ovaj dijalog. Ako ste koristili DMG, jedna naredba u Terminalu to rješava:",
   dl_macos_sequoia_h4: "Rješenje putem Terminala za aktualni macOS",
   dl_macos_sequoia_intro:
-    "Upotrijebite Terminal nakon kopiranja Arroxyja u mapu Applications:",
+    "Upotrijebite Terminal nakon kopiranja Creelboxja u mapu Applications:",
   dl_macos_sequoia_step1:
-    "Povucite `Arroxy.app` iz montiranog DMG-a u `/Applications`.",
+    "Povucite `Creelbox.app` iz montiranog DMG-a u `/Applications`.",
   dl_macos_sequoia_step2:
     "Otvorite Terminal i pokrenite ove dvije naredbe:",
   dl_macos_sequoia_step3:
-    "Pokrenite `open /Applications/Arroxy.app` da biste pokrenuli Arroxy.",
+    "Pokrenite `open /Applications/Creelbox.app` da biste pokrenuli Creelbox.",
   dl_macos_sequoia_step4:
-    "Ako je putanja aplikacije drukčija, zamijenite `/Applications/Arroxy.app` putanjom na koju ste je instalirali.",
+    "Ako je putanja aplikacije drukčija, zamijenite `/Applications/Creelbox.app` putanjom na koju ste je instalirali.",
   dl_macos_sonoma_h4: "Rješenje putem Terminala za stariji macOS",
   dl_macos_sonoma_step1:
-    "Povucite `Arroxy.app` iz montiranog DMG-a u `/Applications`.",
+    "Povucite `Creelbox.app` iz montiranog DMG-a u `/Applications`.",
   dl_macos_sonoma_step2:
-    "Otvorite Terminal i uklonite karantenu s `/Applications/Arroxy.app`.",
+    "Otvorite Terminal i uklonite karantenu s `/Applications/Creelbox.app`.",
   dl_macos_sonoma_step3:
-    "Nakon uklanjanja karantene pokrenite Arroxy iz Terminala ili Findera.",
+    "Nakon uklanjanja karantene pokrenite Creelbox iz Terminala ili Findera.",
   dl_macos_damaged_h4:
     "Uklanjanje Gatekeeperove karantene",
   dl_macos_damaged_p:
@@ -406,9 +406,9 @@ export const hr = {
     "Preuzimanja se dohvaćaju izravno putem [yt-dlp-a](https://github.com/yt-dlp/yt-dlp) s YouTubea u mapu koju odaberete — ništa ne prolazi kroz poslužitelj treće strane. Povijest gledanja, povijest preuzimanja, URL-ovi i sadržaj datoteka ostaju na vašem uređaju.",
   faq_q1: "Je li stvarno besplatno?",
   faq_a1: "Da — licencija GPLv3, bez plaćene razine, bez zaključavanja značajki.",
-  faq_q11: "Po čemu se Arroxy razlikuje od drugih yt-dlp sučelja?",
+  faq_q11: "Po čemu se Creelbox razlikuje od drugih yt-dlp sučelja?",
   faq_a11:
-    "Većina besplatnih yt-dlp sučelja samo su omotači koji primaju poveznicu. Arroxy dodaje **Istraži**, preglednik ugrađen u aplikaciju koji otvara YouTube ili bilo koje drugo web-mjesto: pregledavate i preuzimate bez kopiranja poveznica, a tamo se jednom prijavite da biste preuzimali videozapise koje može gledati vaš račun, poput privatnih videozapisa te svojih popisa Za kasnije i Označeno sa sviđa mi se, bez izvoza kolačića. Pogledajte [Zašto Arroxy](#why).",
+    "Većina besplatnih yt-dlp sučelja samo su omotači koji primaju poveznicu. Creelbox dodaje **Istraži**, preglednik ugrađen u aplikaciju koji otvara YouTube ili bilo koje drugo web-mjesto: pregledavate i preuzimate bez kopiranja poveznica, a tamo se jednom prijavite da biste preuzimali videozapise koje može gledati vaš račun, poput privatnih videozapisa te svojih popisa Za kasnije i Označeno sa sviđa mi se, bez izvoza kolačića. Pogledajte [Zašto Creelbox](#why).",
   faq_q2: "Koje kvalitete videozapisa mogu preuzeti?",
   faq_a2:
     "Sve što YouTube poslužuje: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p te samo audio. Tokovi od 60 sličica u sekundi i HDR zadržavaju se nepromijenjeni, a preuzimanje korak po korak omogućuje odabir AV1, VP9 ili H.264 u svakoj razlučivosti.",
@@ -417,13 +417,13 @@ export const hr = {
     "Da. U izborniku formata odaberite *samo audio* i izaberite MP3, M4A/AAC, Opus ili WAV.",
   faq_q4: "Kako preuzeti videozapise koji zahtijevaju YouTube račun?",
   faq_a4:
-    "Jednom se prijavite na kartici Istraži. Arroxy tada može preuzimati videozapise koje vaš račun može gledati: vaše privatne videozapise, videozapise s dobnim ograničenjem ako je dob računa potvrđena te vaše popise Za kasnije i Označeno sa sviđa mi se. Prijavu koristi samo kad preuzimanje propadne na način koji račun može popraviti; sve ostalo preuzima se kao i prije. To je izbor **Prijava u Istraži**, naveden prvi i označen kao Preporučeno u postavkama kolačića, a Arroxy ga bira umjesto vas kad prvi put otvorite Istraži. Wiki yt-dlp-a navodi da [automatizacija s prijavom može označiti Google račun](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), pa je sporedni račun sigurniji izbor.",
+    "Jednom se prijavite na kartici Istraži. Creelbox tada može preuzimati videozapise koje vaš račun može gledati: vaše privatne videozapise, videozapise s dobnim ograničenjem ako je dob računa potvrđena te vaše popise Za kasnije i Označeno sa sviđa mi se. Prijavu koristi samo kad preuzimanje propadne na način koji račun može popraviti; sve ostalo preuzima se kao i prije. To je izbor **Prijava u Istraži**, naveden prvi i označen kao Preporučeno u postavkama kolačića, a Creelbox ga bira umjesto vas kad prvi put otvorite Istraži. Wiki yt-dlp-a navodi da [automatizacija s prijavom može označiti Google račun](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), pa je sporedni račun sigurniji izbor.",
   faq_q5: "Hoće li nastaviti raditi kad YouTube nešto promijeni?",
   faq_a5:
-    "yt-dlp se pri pokretanju automatski ažurira, a Arroxy brzo objavljuje ispravke kad YouTube nešto promijeni. Kad preuzimanje zahtijeva prijavu, Arroxy koristi vašu prijavu u Istraži ako ste se tamo prijavili, a u postavkama kolačića dostupni su i kolačići iz datoteke ili vašeg preglednika.",
-  faq_q6: "Na kojim je jezicima Arroxy dostupan?",
+    "yt-dlp se pri pokretanju automatski ažurira, a Creelbox brzo objavljuje ispravke kad YouTube nešto promijeni. Kad preuzimanje zahtijeva prijavu, Creelbox koristi vašu prijavu u Istraži ako ste se tamo prijavili, a u postavkama kolačića dostupni su i kolačići iz datoteke ili vašeg preglednika.",
+  faq_q6: "Na kojim je jezicima Creelbox dostupan?",
   faq_a6:
-    "{{LANG_COUNT}} jezika, odmah po instalaciji: {{LANG_NAME_LIST}}. Arroxy pri prvom pokretanju automatski prepoznaje jezik vašeg operacijskog sustava, a možete ga promijeniti u bilo kojem trenutku u biraču jezika na alatnoj traci. JSON datoteke jezika za izvođenje nalaze se u src/shared/i18n/locales/, a PO katalozi za prevoditelje u i18n/locales/ — otvorite PR na GitHubu da pridonesete.",
+    "{{LANG_COUNT}} jezika, odmah po instalaciji: {{LANG_NAME_LIST}}. Creelbox pri prvom pokretanju automatski prepoznaje jezik vašeg operacijskog sustava, a možete ga promijeniti u bilo kojem trenutku u biraču jezika na alatnoj traci. JSON datoteke jezika za izvođenje nalaze se u src/shared/i18n/locales/, a PO katalozi za prevoditelje u i18n/locales/ — otvorite PR na GitHubu da pridonesete.",
   faq_q7: "Moram li instalirati još nešto?",
   faq_a7:
     "Ne. yt-dlp, ffmpeg i ffprobe automatski se preuzimaju pri prvom pokretanju i spremaju na vaše računalo. Nakon toga nije potrebno nikakvo dodatno postavljanje.",
@@ -432,7 +432,7 @@ export const hr = {
     "Da — i jedno i drugo. Zalijepite URL popisa za reprodukciju ili kanala (npr. `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); odaberite koliko unosa treba pregledati, zatim stavite u red cijeli popis ili odaberite određene videozapise. Filtri po rasponu datuma stižu uskoro.",
   faq_q9: 'macOS kaže „aplikacija je oštećena” — što da radim?',
   faq_a9:
-    'To macOS Gatekeeper blokira nepotpisanu aplikaciju, a ne stvarno oštećenje. Pogledajte [Prvo pokretanje na macOS-u](#macos-first-launch) za naredbe u Terminalu koje uklanjaju karantenu i pokreću Arroxy.',
+    'To macOS Gatekeeper blokira nepotpisanu aplikaciju, a ne stvarno oštećenje. Pogledajte [Prvo pokretanje na macOS-u](#macos-first-launch) za naredbe u Terminalu koje uklanjaju karantenu i pokreću Creelbox.',
   faq_q10: "Je li preuzimanje YouTube videozapisa legalno?",
   faq_a10:
     "Ovisi o vašoj državi i o tome što preuzimate. Preuzimajte samo sadržaj koji posjedujete, sadržaj čije je preuzimanje licencirano ili sadržaj koji zakon u vašoj državi dopušta kopirati. Odgovorni ste za pridržavanje YouTubeovih [Uvjeta pružanja usluge](https://www.youtube.com/t/terms) i lokalnih zakona o autorskim pravima. Pogledajte [Uvjete korištenja](#terms).",
@@ -453,15 +453,15 @@ export const hr = {
   plan_r5_name: "**Zakazana preuzimanja**",
   plan_r5_desc: "Pokrenite red u zadano vrijeme (noćna izvođenja)",
   plan_r9_name: "**AUR paket**",
-  plan_r9_desc: "Instalirajte na Arch Linux i Omarchy pomoću `yay -S arroxy-bin`",
+  plan_r9_desc: "Instalirajte na Arch Linux i Omarchy pomoću `yay -S creelbox-bin`",
   plan_cta:
     "Imate ideju za značajku? [Otvorite zahtjev](../../issues) — doprinos zajednice oblikuje prioritete.",
   tech_content: TECH_CONTENT,
-  support_h2: "Podržite Arroxy",
-  support_line: "Arroxy je besplatan i pod licencijom GPLv3 — bez oglasa, bez praćenja, bez plaćene razine. Ako vam štedi vrijeme, razvoj možete podržati Bitcoinom, Tronom ili Ethereumom: adrese su u [DONATE.md](DONATE.md), što je jedini službeni izvor za njih. Arroxy vam nikad neće poslati adresu e-poštom ni izravnom porukom. Označavanje repozitorija zvjezdicom, prijava grešaka i poboljšanje prijevoda pomažu jednako toliko.",
+  support_h2: "Podržite Creelbox",
+  support_line: "Creelbox je besplatan i pod licencijom GPLv3 — bez oglasa, bez praćenja, bez plaćene razine. Ako vam štedi vrijeme, razvoj možete podržati Bitcoinom, Tronom ili Ethereumom: adrese su u [DONATE.md](DONATE.md), što je jedini službeni izvor za njih. Creelbox vam nikad neće poslati adresu e-poštom ni izravnom porukom. Označavanje repozitorija zvjezdicom, prijava grešaka i poboljšanje prijevoda pomažu jednako toliko.",
   tos_h2: "Uvjeti korištenja",
   tos_note:
-    "Arroxy je alat samo za osobnu, privatnu upotrebu. Isključivo ste odgovorni za osiguravanje da su vaša preuzimanja u skladu s YouTubeovim [Uvjetima pružanja usluge](https://www.youtube.com/t/terms) i zakonima o autorskim pravima vaše jurisdikcije. Ne koristite Arroxy za preuzimanje, reproduciranje ili distribuciju sadržaja koji nemate pravo koristiti. Razvojni programeri nisu odgovorni za bilo kakvu zlouporabu.",
+    "Creelbox je alat samo za osobnu, privatnu upotrebu. Isključivo ste odgovorni za osiguravanje da su vaša preuzimanja u skladu s YouTubeovim [Uvjetima pružanja usluge](https://www.youtube.com/t/terms) i zakonima o autorskim pravima vaše jurisdikcije. Ne koristite Creelbox za preuzimanje, reproduciranje ili distribuciju sadržaja koji nemate pravo koristiti. Razvojni programeri nisu odgovorni za bilo kakvu zlouporabu.",
   footer_credit:
     'GPLv3 · Izradio s pažnjom <a href="https://x.com/OrionusAI">@OrionusAI</a>',
 };

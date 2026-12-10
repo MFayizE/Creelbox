@@ -22,7 +22,7 @@ set is also what the app ships as its offline fallback.
 - **Keep embedding FFmpeg.** No first-launch download, but every user pays 50 MB
   on every fresh download for tools that never change between app releases.
 - **A narrower custom FFmpeg build.** Smaller, but yt-dlp invokes FFmpeg beyond
-  Arroxy's own calls, so which codecs are safe to drop cannot be tested
+  Creelbox's own calls, so which codecs are safe to drop cannot be tested
   exhaustively, and we would own a build pipeline.
 - **Prefer an FFmpeg already on the system, and download only when there is
   none.** It would save Homebrew and Linux users one 25–45 MB download, once
@@ -39,12 +39,12 @@ set is also what the app ships as its offline fallback.
 ## Consequences
 
 - A package is an archive we build and publish ourselves, in the
-  `arroxy-runtime-binaries` repository, from the same upstream builds we
+  `creelbox-runtime-binaries` repository, from the same upstream builds we
   embedded before. The FFmpeg version no longer depends on what an upstream
   host still keeps. FFmpeg releases there must never be marked latest:
   every client fetches the manifest through that repository's `/latest`
   release.
-- Arroxy 0.6.2 and earlier reject a manifest containing any entry other than
+- Creelbox 0.6.2 and earlier reject a manifest containing any entry other than
   yt-dlp. So FFmpeg lives in a second manifest (v2), and v1 stays published
   with yt-dlp only for as long as those versions are in use. v2 skips entry kinds
   it does not know, so the next new kind does not repeat this.

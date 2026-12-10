@@ -25,7 +25,7 @@ function pkg(version: string): FfmpegPackageEntry {
 		version,
 		platform,
 		arch,
-		url: `https://github.com/antonio-orionus/arroxy-runtime-binaries/releases/download/ffmpeg-${version}/pkg.tar.br`,
+		url: `https://github.com/MFayizE/creelbox-runtime-binaries/releases/download/ffmpeg-${version}/pkg.tar.br`,
 		mirrors: [],
 		size: 10,
 		sha256: 'a'.repeat(64),
@@ -73,8 +73,8 @@ function stubProbes(mgr: BinaryManager, verdict: (id: DependencyId, source: Depe
 describe('BinaryManager FFmpeg package resolution', () => {
 	beforeEach(() => {
 		Object.assign(app, {isPackaged: true})
-		vi.stubEnv('ARROXY_FFMPEG_PATH', '')
-		vi.stubEnv('ARROXY_FFPROBE_PATH', '')
+		vi.stubEnv('CREELBOX_FFMPEG_PATH', '')
+		vi.stubEnv('CREELBOX_FFPROBE_PATH', '')
 	})
 	afterEach(() => {
 		Object.assign(app, {isPackaged: false})
@@ -225,8 +225,8 @@ describe('BinaryManager FFmpeg package resolution', () => {
 		const materialize = vi.fn(async (entry: FfmpegPackageEntry) => installOf(entry))
 		const mgr = await makeMgr([pkg('N-2')], {materialize, prune: vi.fn(async () => [])})
 		stubProbes(mgr, () => 'ok')
-		vi.stubEnv('ARROXY_FFMPEG_PATH', '/custom/ffmpeg')
-		vi.stubEnv('ARROXY_FFPROBE_PATH', '/custom/ffprobe')
+		vi.stubEnv('CREELBOX_FFMPEG_PATH', '/custom/ffmpeg')
+		vi.stubEnv('CREELBOX_FFPROBE_PATH', '/custom/ffprobe')
 
 		const pair = await mgr.resolveFFmpegPair()
 

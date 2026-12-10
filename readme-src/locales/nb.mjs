@@ -39,7 +39,7 @@ brew install mise
 xcode-select --install
 \`\`\`
 
-Etter kloning kjører du \`mise trust && mise install\` fra det utsjekkede prosjektet. Hvis skallet ditt allerede bruker \`fnm\`, \`nvm\` eller en Bun fra Homebrew, aktiverer du mise i \`~/.zshrc\` slik at Arroxy får Node.js 24.21.0 og Bun 1.4.2:
+Etter kloning kjører du \`mise trust && mise install\` fra det utsjekkede prosjektet. Hvis skallet ditt allerede bruker \`fnm\`, \`nvm\` eller en Bun fra Homebrew, aktiverer du mise i \`~/.zshrc\` slik at Creelbox får Node.js 24.21.0 og Bun 1.4.2:
 
 \`\`\`bash
 printf '\n# mise\nif command -v mise >/dev/null 2>&1; then\n  eval "$(mise activate zsh)"\nfi\n' >> ~/.zshrc
@@ -61,8 +61,8 @@ sudo apt install -y xvfb
 ### Klon og kjør
 
 \`\`\`bash
-git clone https://github.com/antonio-orionus/Arroxy
-cd Arroxy
+git clone https://github.com/MFayizE/Creelbox
+cd Creelbox
 mise trust
 mise install           # recommended; skip if you manually activated the pinned tools
 bun run bootstrap
@@ -84,8 +84,8 @@ bun run dist:win     # package Windows targets when run on a supported host
 
 
 export const nb = {
-  icon_alt: "Arroxy-maskot",
-  hero_image_alt: "Lim inn en lenke, eller bare surf. URL-skjermen og den innebygde nettleseren i Arroxy, med en nedlasting som pågår.",
+  icon_alt: "Creelbox-maskot",
+  hero_image_alt: "Lim inn en lenke, eller bare surf. URL-skjermen og den innebygde nettleseren i Creelbox, med en nedlasting som pågår.",
   hero_banner_line1: "Lim inn en lenke,",
   hero_banner_line2: "eller bare surf.",
   title: "Gratis nedlaster med åpen kildekode for YouTube og over 2000 nettsteder, med innebygd nettleser. For Windows, macOS og Linux.",
@@ -103,7 +103,7 @@ export const nb = {
   chip_playlists: "Spillelister",
   chip_subtitles: "Undertekster",
   chip_sites: "+2000 nettsteder",
-  privacy_anonymous_reports: "**Ingen sporing.** Arroxy sender bare anonyme rapporter som hjelper oss med å telle brukere og løse problemer — aldri lenkene, videoene, filene eller kontoene dine. Du styrer dem i Innstillinger.",
+  privacy_anonymous_reports: "**Ingen sporing.** Creelbox sender bare anonyme rapporter som hjelper oss med å telle brukere og løse problemer — aldri lenkene, videoene, filene eller kontoene dine. Du styrer dem i Innstillinger.",
   privacy_explore_sign_ins: "Utforsk har sine egne pålogginger, atskilt fra nettleseren din, og du logger alltid på via nettstedets egen side. En nedlasting bruker en pålogging bare for det aktuelle nettstedet, leser den på nytt hver gang og sletter kopien sin etterpå. Når du logger av Utforsk i Innstillinger, slettes de lagrede påloggingene.",
   chip_browser_encoded: "Innebygd%20nettleser",
   chip_signin_encoded: "Din%20egen%20p%C3%A5logging",
@@ -121,15 +121,15 @@ export const nb = {
   badge_i18n_alt: "Språk",
   discord_badge_text: "Bli med i Discord-fellesskapet",
   discord_badge_encoded: "Bli%20med%20i%20Discord--fellesskapet",
-  cta_latest: "↓ Installer Arroxy",
+  cta_latest: "↓ Installer Creelbox",
   cta_website: "Nettsted",
-  website_url: "https://arroxy.com/",
-  star_cta: "Hvis Arroxy sparer deg tid, hjelper en ⭐ andre med å finne det.",
+  website_url: "https://creelbox.com/",
+  star_cta: "Hvis Creelbox sparer deg tid, hjelper en ⭐ andre med å finne det.",
   ai_notice:
     "> 🌐 Denne oversettelsen er laget med støtte fra KI. [Den engelske README-filen](README.md) er den overordnede kilden. Fant du en feil? [Åpne en PR](../../pulls).",
   last_updated: "Sist oppdatert: {{LAST_UPDATED}}.",
   toc_heading: "Innhold",
-  why_h2: "Hvorfor Arroxy",
+  why_h2: "Hvorfor Creelbox",
   features_h2: "Funksjoner",
   dl_h2: "Installasjon og første oppstart",
   privacy_h2: "Personvern",
@@ -148,27 +148,27 @@ export const nb = {
   why_table_note:
     "⚠️ = delvis, eller bare i et betalt nivå. Innloggingen i appen for private videoer i 4K Video Downloader er en betalt funksjon; de fleste gratis yt-dlp-grensesnitt godtar bare en informasjonskapselfil eller leser informasjonskapslene fra nettleseren din.",
   why_summary:
-    "Arroxy er bygget for én ting: en ren lokal fil, enten du limer inn en nettadresse eller finner videoen i Utforsk. Ingen oppsalg, ingen datainnsamling.",
+    "Creelbox er bygget for én ting: en ren lokal fil, enten du limer inn en nettadresse eller finner videoen i Utforsk. Ingen oppsalg, ingen datainnsamling.",
   why_explore_h3: "Det en enkel yt-dlp-innpakning ikke kan: fanen Utforsk",
   why_explore_intro:
-    "De fleste gratis YouTube-nedlastere er et nettadressefelt oppå yt-dlp. Arroxy bruker også yt-dlp, men har i tillegg **Utforsk**, en nettleser bygget inn i appen som åpner YouTube eller et hvilket som helst annet nettsted. Utforsk gir det et nettadressefelt ikke kan:",
+    "De fleste gratis YouTube-nedlastere er et nettadressefelt oppå yt-dlp. Creelbox bruker også yt-dlp, men har i tillegg **Utforsk**, en nettleser bygget inn i appen som åpner YouTube eller et hvilket som helst annet nettsted. Utforsk gir det et nettadressefelt ikke kan:",
   why_explore_1:
-    "**Videoer kontoen din kan se, uten å eksportere informasjonskapsler** — de private videoene dine, listene dine Se senere og Likte videoer, videoer med aldersgrense på en aldersverifisert konto og sider på andre nettsteder som krever pålogging. En enkel innpakning trenger en cookies.txt-eksport eller leser informasjonskapslene fra nettleseren din. I Arroxy logger du på én gang i Utforsk, så tar appen seg av resten",
+    "**Videoer kontoen din kan se, uten å eksportere informasjonskapsler** — de private videoene dine, listene dine Se senere og Likte videoer, videoer med aldersgrense på en aldersverifisert konto og sider på andre nettsteder som krever pålogging. En enkel innpakning trenger en cookies.txt-eksport eller leser informasjonskapslene fra nettleseren din. I Creelbox logger du på én gang i Utforsk, så tar appen seg av resten",
   why_explore_4:
     "**Ingen kopiering av lenker** — finn en video, spilleliste eller kanal i Utforsk og last den ned med ett klikk, eller høyreklikk på en hvilken som helst lenke på siden",
   why_explore_5:
     "**Annonseblokkerer når du vil ha den** — ett klikk på skjoldet blokkerer annonser og sporere på sidene i Utforsk",
-  feat_explore_h3: "Utforsk: surf på nettet rett i Arroxy",
+  feat_explore_h3: "Utforsk: surf på nettet rett i Creelbox",
   feat_explore_1:
-    "**Fanen Utforsk** — surf på YouTube eller et hvilket som helst annet nettsted rett i Arroxy, og last ned det du finner uten å kopiere lenker. **Last ned · *profilen din*** legger videoen, spillelisten eller kanalen du ser på i køen; pilen ved siden av bytter profil, og tryllestaven åpner trinn-for-trinn-nedlastingen der du velger formater, undertekster og mer",
+    "**Fanen Utforsk** — surf på YouTube eller et hvilket som helst annet nettsted rett i Creelbox, og last ned det du finner uten å kopiere lenker. **Last ned · *profilen din*** legger videoen, spillelisten eller kanalen du ser på i køen; pilen ved siden av bytter profil, og tryllestaven åpner trinn-for-trinn-nedlastingen der du velger formater, undertekster og mer",
   feat_explore_6:
     "**Høyreklikk for å laste ned** — høyreklikk på en video-, spilleliste- eller kanallenke i Utforsk for å laste den ned med profilen din, velge en annen profil under **Last ned med**, åpne trinn-for-trinn-nedlastingen eller kopiere lenken. Du slipper å åpne hver video først",
   feat_explore_7:
-    "**Kompakt oppsett** — ett klikk i verktøylinjen i Utforsk flytter fanene i Arroxy dit og gir siden mer plass",
+    "**Kompakt oppsett** — ett klikk i verktøylinjen i Utforsk flytter fanene i Creelbox dit og gir siden mer plass",
   feat_explore_2:
     "**Adressefelt** — skriv for å søke på YouTube, eller skriv inn en hvilken som helst nettadresse for å åpne det nettstedet",
   feat_explore_3:
-    "**Nedlastinger som krever en konto** — logg på én gang i Utforsk, så kan Arroxy laste ned videoer kontoen din kan se: de private videoene dine, videoer med aldersgrense hvis kontoen er aldersverifisert, og listene dine Se senere og Likte videoer. Logg på andre nettsteder der også, så bruker nedlastingene fra dem den påloggingen når de trenger den. Arroxy laster fortsatt ned avlogget først og bruker Utforsk-påloggingen din bare når en nedlasting feiler på en måte en konto kan rette opp",
+    "**Nedlastinger som krever en konto** — logg på én gang i Utforsk, så kan Creelbox laste ned videoer kontoen din kan se: de private videoene dine, videoer med aldersgrense hvis kontoen er aldersverifisert, og listene dine Se senere og Likte videoer. Logg på andre nettsteder der også, så bruker nedlastingene fra dem den påloggingen når de trenger den. Creelbox laster fortsatt ned avlogget først og bruker Utforsk-påloggingen din bare når en nedlasting feiler på en måte en konto kan rette opp",
   feat_explore_4:
     "**Bruk en sekundær konto** — den første skjermen i Utforsk forklarer hvorfor: nedlasting med en konto innebærer en viss risiko for at kontoen blir begrenset. Logg av Utforsk fra innstillingene når du vil at påloggingene dine skal glemmes",
   feat_explore_5:
@@ -191,13 +191,13 @@ export const nb = {
   feat_privacy_3: "Filer lagres rett i mappen du velger",
   feat_workflow_h3: "Arbeidsflyt",
   feat_workflow_12:
-    "**Global hurtigtast for nedlasting** — kopier en lenke i en hvilken som helst app og trykk `Ctrl+Shift+D` (`Cmd+Shift+D` på macOS); Arroxy legger den i køen med den aktive profilen din uten å åpne vinduet, og et varsel bekrefter det. På som standard, kan tilordnes på nytt",
+    "**Global hurtigtast for nedlasting** — kopier en lenke i en hvilken som helst app og trykk `Ctrl+Shift+D` (`Cmd+Shift+D` på macOS); Creelbox legger den i køen med den aktive profilen din uten å åpne vinduet, og et varsel bekrefter det. På som standard, kan tilordnes på nytt",
   feat_workflow_1:
     "**Fleksible startmåter** — velg en veiledet enkeltnedlasting, spilleliste-/kanalvelger, innliming av flere nettadresser, Hurtignedlasting med lagrede standarder, eller surf og last ned fra Utforsk",
   feat_workflow_2:
     "**Sentral nedlastingskø** — hver enkeltnedlasting, spilleliste, gruppe eller hurtigjobb havner på ett sted for fremdrift, pause, fortsettelse, avbrytelse, nytt forsøk og prioritering",
   feat_workflow_3:
-    "**Overvåking av utklippstavlen** — kopier en videolenke, så fyller den ut nettadressefeltet når du kommer tilbake til Arroxy, med **Angre** hvis du ikke mente det. Mens Arroxy er opptatt, venter lenken til du er tilbake i fanen for nettadresser (kan slås av i innstillingene)",
+    "**Overvåking av utklippstavlen** — kopier en videolenke, så fyller den ut nettadressefeltet når du kommer tilbake til Creelbox, med **Angre** hvis du ikke mente det. Mens Creelbox er opptatt, venter lenken til du er tilbake i fanen for nettadresser (kan slås av i innstillingene)",
   feat_workflow_4:
     "**Automatisk opprydding av nettadresser** — fjerner sporingsparametere (`si`, `pp`, `utm_*`, `fbclid`, `gclid`) og pakker ut `youtube.com/redirect`-lenker",
   feat_workflow_5:
@@ -211,25 +211,25 @@ export const nb = {
   feat_workflow_9:
     "**Filnavnmaler** — navngi nedlastinger på din måte med `{title}`, `{uploader}`, `{id}`, `{date}`, `{year}`, `{resolution}`, `{site}`, `{categories}`, `{artist}`, `{album}`, `{track}` og `{playlist_index}`, globalt eller per nedlastingsprofil",
   feat_workflow_10:
-    "**Samtidige nedlastinger og automatisk nytt forsøk** — velg hvor mange nedlastinger i køen som kjører samtidig, og la Arroxy prøve en nedlasting på nytt som støtte på et nettverks- eller serverproblem, med lengre ventetid før hvert forsøk",
+    "**Samtidige nedlastinger og automatisk nytt forsøk** — velg hvor mange nedlastinger i køen som kjører samtidig, og la Creelbox prøve en nedlasting på nytt som støtte på et nettverks- eller serverproblem, med lengre ventetid før hvert forsøk",
   feat_workflow_11:
     "**Profiler per spillelisteelement** — gi hver video i en spilleliste sin egen nedlastingsprofil i stedet for én innstilling for hele listen, slik at du i én omgang kan arkivere noen i full kvalitet og lagre resten som bare lyd",
   feat_workflow_13:
     "**Hurtignedlasting jobber i bakgrunnen** — lenken dukker opp i Nedlastinger med en gang og klargjøres der, et varsel med **Vis** bekrefter det, og nettadressefeltet tømmes for neste lenke. Start så mange du vil mens tidligere klargjøres",
   feat_workflow_14:
-    "**Nedlastinger sier fra om hva som trenger deg** — hvis Arroxy ikke kan lese en lenke, forklarer raden hvorfor og tilbyr løsningen: Prøv på nytt, slå på informasjonskapsler eller logg på i Utforsk. Med informasjonskapsler av prøver **Logg på med Utforsk** på nytt for deg når du er pålogget. En spilleliste som er lengre enn innlastingsgrensen din, venter på raden sin på at du velger hele, de første eller en gjennomgang. Fanen Nedlastinger teller radene som venter på deg",
+    "**Nedlastinger sier fra om hva som trenger deg** — hvis Creelbox ikke kan lese en lenke, forklarer raden hvorfor og tilbyr løsningen: Prøv på nytt, slå på informasjonskapsler eller logg på i Utforsk. Med informasjonskapsler av prøver **Logg på med Utforsk** på nytt for deg når du er pålogget. En spilleliste som er lengre enn innlastingsgrensen din, venter på raden sin på at du velger hele, de første eller en gjennomgang. Fanen Nedlastinger teller radene som venter på deg",
   feat_workflow_15:
-    "**Last ned bare en del av en video** — velg start og slutt, eller et kapittel, på Format-skjermen, så lagrer Arroxy bare det området, navngitt med området etter video-ID-en. Kutt havner på nærmeste nøkkelbilde; slå på nøyaktig kutt for å kode om i stedet",
+    "**Last ned bare en del av en video** — velg start og slutt, eller et kapittel, på Format-skjermen, så lagrer Creelbox bare det området, navngitt med området etter video-ID-en. Kutt havner på nærmeste nøkkelbilde; slå på nøyaktig kutt for å kode om i stedet",
   feat_workflow_16:
     "**Fjern fullførte nedlastinger** — valgfritt: en fullført nedlasting forsvinner fra listen 5 sekunder senere. Filene blir liggende på disken, og mislykkede nedlastinger blir stående i listen",
   feat_workflow_17:
-    "**Størrelse og Mangler i Nedlastinger** — en sorterbar kolonne **Størrelse** viser hvor mye plass hver nedlasting tar, og **Mangler** flagger filer som er flyttet eller slettet utenfor Arroxy",
+    "**Størrelse og Mangler i Nedlastinger** — en sorterbar kolonne **Størrelse** viser hvor mye plass hver nedlasting tar, og **Mangler** flagger filer som er flyttet eller slettet utenfor Creelbox",
   feat_workflow_18:
     "**Aurora eller Minimal, mørk eller lys** — glasspaneler over en himmel i bevegelse, eller rolige solide flater; bytt fra bunnlinjen. Datamaskiner uten grafikkakselerasjon får Minimal automatisk",
   feat_workflow_19:
     "**Menylinjen på Mac** — på macOS kan du åpne innstillinger (`Cmd+,`), angi hastighetsgrensen for nedlasting, bytte stil og tema, og åpne logger eller lagre en diagnosefil fra menylinjen",
   feat_workflow_20:
-    "**Endre en profil fra en hvilken som helst nedlasting** — juster en nedlasting, og oppdater deretter profilen den startet fra (med en forhåndsvisning av hva som endres) eller lagre innstillingene som en ny profil. Når du bytter profil, spør Arroxy om endringene dine skal beholdes",
+    "**Endre en profil fra en hvilken som helst nedlasting** — juster en nedlasting, og oppdater deretter profilen den startet fra (med en forhåndsvisning av hva som endres) eller lagre innstillingene som en ny profil. Når du bytter profil, spør Creelbox om endringene dine skal beholdes",
   feat_post_h3: "Undertekster og etterbehandling",
   feat_post_1:
     "**Undertekster** i SRT, VTT eller ASS — manuelle eller automatisk genererte, på alle tilgjengelige språk",
@@ -249,7 +249,7 @@ export const nb = {
   feat_sites_3:
     "**Bare lyd og undertekster** fungerer på alle støttede nettsteder, ikke bare YouTube",
   feat_sites_4:
-    "Hvis et nettsted endrer seg, leverer yt-dlp rettelser hver uke, og Arroxy oppdaterer binærfilen automatisk ved oppstart",
+    "Hvis et nettsted endrer seg, leverer yt-dlp rettelser hver uke, og Creelbox oppdaterer binærfilen automatisk ved oppstart",
   shot1_cap:
     "<b>Startsiden for Hurtignedlasting</b><br/>Lim inn en nettadresse og hent den umiddelbart med den aktive profilen din",
   shot2_cap:
@@ -263,18 +263,18 @@ export const nb = {
   shot6_cap:
     "<b>Parallell nedlastingskø</b><br/>Flere nedlastinger samtidig med fremdrift i sanntid",
   hotkey_fig_alt:
-    "Arroxys globale hurtigtast for nedlasting — Ctrl+Shift+D på Windows og Linux, Cmd+Shift+D på macOS, sender den kopierte lenken rett inn i nedlastingskøen",
+    "Creelboxs globale hurtigtast for nedlasting — Ctrl+Shift+D på Windows og Linux, Cmd+Shift+D på macOS, sender den kopierte lenken rett inn i nedlastingskøen",
   hotkey_fig_cap:
     "<b>Global hurtigtast for nedlasting</b><br/>Kopier en lenke hvor som helst, trykk én gang — den havner i køen og begynner å laste ned",
   shot7_cap: "<b>Profiler per spillelisteelement</b><br/>Gi hver video sin egen profil — arkiver noen i 4K, lagre resten som bare lyd",
   shot8_cap:
-    "<b>Utforsk</b><br/>Surf på YouTube eller et hvilket som helst annet nettsted rett i Arroxy, og last ned siden du er på med den aktive profilen din",
+    "<b>Utforsk</b><br/>Surf på YouTube eller et hvilket som helst annet nettsted rett i Creelbox, og last ned siden du er på med den aktive profilen din",
   shot9_cap:
     "<b>Den første skjermen i Utforsk</b><br/>En rask titt på Utforsk, og hvorfor en sekundær konto er den tryggere påloggingen",
   shot10_cap:
     "<b>Nedlastinger sier fra om hva som trenger deg</b><br/>Lenker klargjøres i bakgrunnen; en som feiler, tilbyr løsningen sin, og en lang spilleliste venter på valget ditt",
   shot11_cap:
-    "<b>Last ned bare en del av en video</b><br/>Velg start og slutt, eller et kapittel — Arroxy lagrer bare det området",
+    "<b>Last ned bare en del av en video</b><br/>Velg start og slutt, eller et kapittel — Creelbox lagrer bare det området",
   shot12_cap:
     "<b>Profilredigering</b><br/>Juster en profil: filtype, oppløsning, undertekster, målmappe, filnavnmal og mer",
   shot13_cap:
@@ -286,7 +286,7 @@ export const nb = {
   dl_oneline_note:
     "Byggene er bare for x86_64. Mangler du `curl`? Bytt `curl -fsSL` med `wget -qO-`.",
   dl_win_scoop:
-    "Foretrekker du Scoop? `scoop bucket add arroxy https://github.com/antonio-orionus/scoop-bucket && scoop install arroxy`",
+    "Foretrekker du Scoop? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`",
   dl_win_format: "Installasjonsprogram (NSIS) eller bærbar `.exe`",
   dl_mac_format: "`.dmg` (Intel + Apple Silicon)",
   dl_linux_format: "`.AppImage` eller `.flatpak` (i sandkasse)",
@@ -313,25 +313,25 @@ export const nb = {
     "**Anbefaling:** bruk NSIS-installasjonsprogrammet for automatiske oppdateringer og raskere oppstart. Bruk den bærbare `.exe`-filen hvis du vil ha et alternativ uten installasjon og uten registeroppføringer.",
   dl_win_smartscreen_h4: "Advarsel fra Windows SmartScreen",
   dl_win_smartscreen_intro:
-    "Ved første oppstart kan du se **«Windows har beskyttet PC-en»** eller **«Ukjent utgiver».** Dette gjelder både `Arroxy-win-x64-Setup.exe` og `Arroxy-win-x64-Portable.exe`. Arroxy er gratis og har åpen kildekode, og Windows-byggene er ikke kodesignert med et betalt sertifikat, og derfor flagger SmartScreen dem. Det betyr **ikke** automatisk at Arroxy er utrygt. Slik fortsetter du:",
+    "Ved første oppstart kan du se **«Windows har beskyttet PC-en»** eller **«Ukjent utgiver».** Dette gjelder både `Creelbox-win-x64-Setup.exe` og `Creelbox-win-x64-Portable.exe`. Creelbox er gratis og har åpen kildekode, og Windows-byggene er ikke kodesignert med et betalt sertifikat, og derfor flagger SmartScreen dem. Det betyr **ikke** automatisk at Creelbox er utrygt. Slik fortsetter du:",
   dl_win_smartscreen_step1: "Klikk på **Mer informasjon**.",
   dl_win_smartscreen_step2: "Klikk på **Kjør likevel**.",
   dl_win_smartscreen_official:
-    "Last bare ned Arroxy fra den offisielle GitHub Releases-siden. Hvis du fikk filen fra et annet nettsted, eller noen sendte den til deg, sletter du den og laster ned en ny kopi fra den offisielle kilden. Kildekoden er offentlig, så du kan undersøke den eller bygge Arroxy selv hvis du foretrekker det.",
+    "Last bare ned Creelbox fra den offisielle GitHub Releases-siden. Hvis du fikk filen fra et annet nettsted, eller noen sendte den til deg, sletter du den og laster ned en ny kopi fra den offisielle kilden. Kildekoden er offentlig, så du kan undersøke den eller bygge Creelbox selv hvis du foretrekker det.",
   dl_macos_h3: "Første oppstart på macOS",
   dl_macos_warning:
-    "Arroxy er ikke kodesignert ennå, så macOS Gatekeeper kan vise advarselen om at appen er skadet ved første oppstart. Dette er forventet — det er ikke et tegn på faktisk filskade.",
+    "Creelbox er ikke kodesignert ennå, så macOS Gatekeeper kan vise advarselen om at appen er skadet ved første oppstart. Dette er forventet — det er ikke et tegn på faktisk filskade.",
   dl_macos_m1_h4: "Terminalmetode:",
-  dl_macos_step1: "Dra `Arroxy.app` fra den monterte DMG-filen til `/Applications`.",
+  dl_macos_step1: "Dra `Creelbox.app` fra den monterte DMG-filen til `/Applications`.",
   dl_macos_step2:
-    "Åpne Terminal og kjør `sudo xattr -dr com.apple.quarantine /Applications/Arroxy.app`.",
-  dl_macos_step3: "Kjør `open /Applications/Arroxy.app`.",
+    "Åpne Terminal og kjør `sudo xattr -dr com.apple.quarantine /Applications/Creelbox.app`.",
+  dl_macos_step3: "Kjør `open /Applications/Creelbox.app`.",
   dl_macos_step4:
-    "Hvis appen ligger et annet sted, erstatter du `/Applications/Arroxy.app` med banen du installerte den til.",
+    "Hvis appen ligger et annet sted, erstatter du `/Applications/Creelbox.app` med banen du installerte den til.",
   dl_macos_step5:
     "Skriv inn Mac-passordet ditt hvis `sudo` ber om det.",
   dl_macos_after:
-    "Når karantenen er fjernet, åpnes Arroxy som vanlig.",
+    "Når karantenen er fjernet, åpnes Creelbox som vanlig.",
   dl_macos_m2_h4: "Terminalmetode:",
   dl_macos_note:
     "macOS-byggene lages via CI på Apple Silicon- og Intel-kjørere. Hvis du støter på problemer, [åpne en sak](../../issues) — tilbakemeldinger fra macOS-brukere former aktivt testsyklusen for macOS.",
@@ -347,9 +347,9 @@ export const nb = {
   dl_linux_arch_note: "**Linux-nedlastingene på utgivelsessiden er bare for x86_64.** På ARM64-maskiner (Raspberry Pi, Asahi Linux) installeres Flatpak fortsatt, men feiler ved oppstart med `bwrap: execvp ldconfig: Exec format error`.",
   dl_warning_h3: "Hvorfor du kan se en advarsel",
   dl_warning_p1:
-    "Arroxy har åpen kildekode og er lisensiert under GPLv3. Windows- og macOS-byggene er **ikke kodesignert** — Apple Developer ID og Windows EV-kodesigneringssertifikater koster hver flere hundre dollar i året, noe et uavhengig prosjekt betaler av egen lomme. Uten disse signaturene advarer Windows SmartScreen og macOS Gatekeeper deg ved første oppstart. Advarslene betyr at *operativsystemet ditt ikke gjenkjenner utgiveren* — de betyr ikke at Arroxy er skadelig programvare.",
+    "Creelbox har åpen kildekode og er lisensiert under GPLv3. Windows- og macOS-byggene er **ikke kodesignert** — Apple Developer ID og Windows EV-kodesigneringssertifikater koster hver flere hundre dollar i året, noe et uavhengig prosjekt betaler av egen lomme. Uten disse signaturene advarer Windows SmartScreen og macOS Gatekeeper deg ved første oppstart. Advarslene betyr at *operativsystemet ditt ikke gjenkjenner utgiveren* — de betyr ikke at Creelbox er skadelig programvare.",
   dl_warning_p2:
-    "Tre måter å verifisere Arroxy selv på, med økende grundighet:\n\n- **Les kildekoden.** Hver linje ligger på [GitHub](https://github.com/antonio-orionus/Arroxy), og du kan [bygge den fra kildekode](#tech).\n- **Kontroller SHA256.** Sammenlign filen din med den publiserte [`SHA256SUMS`](https://github.com/antonio-orionus/Arroxy/releases/latest/download/SHA256SUMS) — se [Verifiser nedlastingen](#verify) nedenfor.\n- **Kjør en tredjepartsskanning.** Last opp filen til [VirusTotal](https://www.virustotal.com).",
+    "Tre måter å verifisere Creelbox selv på, med økende grundighet:\n\n- **Les kildekoden.** Hver linje ligger på [GitHub](https://github.com/MFayizE/Creelbox), og du kan [bygge den fra kildekode](#tech).\n- **Kontroller SHA256.** Sammenlign filen din med den publiserte [`SHA256SUMS`](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) — se [Verifiser nedlastingen](#verify) nedenfor.\n- **Kjør en tredjepartsskanning.** Last opp filen til [VirusTotal](https://www.virustotal.com).",
 
   dl_win_first_h3: "Første oppstart på Windows",
   shot_smartscreen_more_alt:
@@ -358,29 +358,29 @@ export const nb = {
     "SmartScreen-dialogen etter at Mer informasjon er utvidet, med knappen «Kjør likevel»",
   dl_win_defender_h4: "Hvis Windows Defender flagger eller fjerner filen",
   dl_win_defender_p:
-    "Heuristikken i Defender flagger noen ganger usignerte NSIS-installasjonsprogrammer og bærbare Electron-apper som mistenkelige. Hvis Defender setter `Arroxy-win-x64-Setup.exe` eller `Arroxy-win-x64-Portable.exe` i karantene, gjenoppretter du den fra **Windows-sikkerhet → Virus- og trusselbeskyttelse → Beskyttelseshistorikk**, og legger deretter Arroxy-programfilen til som et tillatt element under **Administrer innstillinger → Legg til eller fjern ekskluderinger**. Som med SmartScreen er utløseren den manglende utgiversignaturen, ikke påvist skadelig programvare.",
+    "Heuristikken i Defender flagger noen ganger usignerte NSIS-installasjonsprogrammer og bærbare Electron-apper som mistenkelige. Hvis Defender setter `Creelbox-win-x64-Setup.exe` eller `Creelbox-win-x64-Portable.exe` i karantene, gjenoppretter du den fra **Windows-sikkerhet → Virus- og trusselbeskyttelse → Beskyttelseshistorikk**, og legger deretter Creelbox-programfilen til som et tillatt element under **Administrer innstillinger → Legg til eller fjern ekskluderinger**. Som med SmartScreen er utløseren den manglende utgiversignaturen, ikke påvist skadelig programvare.",
 
   dl_macos_first_h3: "Første oppstart på macOS",
   dl_macos_intro:
-    "Arroxys macOS-bygg er ad hoc-signert, men ikke notarisert av Apple, så Gatekeeper blokkerer den første oppstarten med *«Arroxy.app» ble ikke åpnet — Apple kunne ikke bekrefte at «Arroxy.app» er fri for skadelig programvare*. Det betyr at macOS ikke kan sjekke appen hos Apple, ikke at noe er galt med filene. Hvis du installerer med Homebrew, unngår du denne dialogen helt. Hvis du brukte DMG-filen, løser én Terminal-kommando det:",
+    "Creelboxs macOS-bygg er ad hoc-signert, men ikke notarisert av Apple, så Gatekeeper blokkerer den første oppstarten med *«Creelbox.app» ble ikke åpnet — Apple kunne ikke bekrefte at «Creelbox.app» er fri for skadelig programvare*. Det betyr at macOS ikke kan sjekke appen hos Apple, ikke at noe er galt med filene. Hvis du installerer med Homebrew, unngår du denne dialogen helt. Hvis du brukte DMG-filen, løser én Terminal-kommando det:",
   dl_macos_sequoia_h4: "Terminal-løsning for gjeldende macOS",
   dl_macos_sequoia_intro:
-    "Bruk Terminal etter at du har kopiert Arroxy til Applications:",
+    "Bruk Terminal etter at du har kopiert Creelbox til Applications:",
   dl_macos_sequoia_step1:
-    "Dra `Arroxy.app` fra den monterte DMG-filen til `/Applications`.",
+    "Dra `Creelbox.app` fra den monterte DMG-filen til `/Applications`.",
   dl_macos_sequoia_step2:
     "Åpne Terminal og kjør disse to kommandoene:",
   dl_macos_sequoia_step3:
-    "Kjør `open /Applications/Arroxy.app` for å starte Arroxy.",
+    "Kjør `open /Applications/Creelbox.app` for å starte Creelbox.",
   dl_macos_sequoia_step4:
-    "Hvis appen ligger et annet sted, erstatter du `/Applications/Arroxy.app` med banen du installerte den til.",
+    "Hvis appen ligger et annet sted, erstatter du `/Applications/Creelbox.app` med banen du installerte den til.",
   dl_macos_sonoma_h4: "Terminal-løsning for eldre macOS",
   dl_macos_sonoma_step1:
-    "Dra `Arroxy.app` fra den monterte DMG-filen til `/Applications`.",
+    "Dra `Creelbox.app` fra den monterte DMG-filen til `/Applications`.",
   dl_macos_sonoma_step2:
-    "Åpne Terminal og fjern karantene fra `/Applications/Arroxy.app`.",
+    "Åpne Terminal og fjern karantene fra `/Applications/Creelbox.app`.",
   dl_macos_sonoma_step3:
-    "Start Arroxy fra Terminal eller Finder etter at karantenen er fjernet.",
+    "Start Creelbox fra Terminal eller Finder etter at karantenen er fjernet.",
   dl_macos_damaged_h4:
     "Løsning for Gatekeeper-karantene",
   dl_macos_damaged_p:
@@ -408,9 +408,9 @@ export const nb = {
     "Nedlastinger hentes direkte via [yt-dlp](https://github.com/yt-dlp/yt-dlp) fra YouTube til mappen du velger — ingenting rutes via en tredjepartsserver. Visningshistorikk, nedlastingshistorikk, nettadresser og filinnhold blir på enheten din.",
   faq_q1: "Er det virkelig gratis?",
   faq_a1: "Ja — lisensiert under GPLv3, uten betalt nivå og uten funksjonsbegrensninger.",
-  faq_q11: "Hvordan skiller Arroxy seg fra andre yt-dlp-grensesnitt?",
+  faq_q11: "Hvordan skiller Creelbox seg fra andre yt-dlp-grensesnitt?",
   faq_a11:
-    "De fleste gratis yt-dlp-grensesnitt er innpakninger som bare tar imot en lenke. Arroxy legger til **Utforsk**, en nettleser bygget inn i appen som åpner YouTube eller et hvilket som helst annet nettsted: du surfer og laster ned uten å kopiere lenker, og du logger på der én gang for å laste ned videoer kontoen din kan se, som de private videoene dine og listene dine Se senere og Likte videoer, uten eksport av informasjonskapsler. Se [Hvorfor Arroxy](#why).",
+    "De fleste gratis yt-dlp-grensesnitt er innpakninger som bare tar imot en lenke. Creelbox legger til **Utforsk**, en nettleser bygget inn i appen som åpner YouTube eller et hvilket som helst annet nettsted: du surfer og laster ned uten å kopiere lenker, og du logger på der én gang for å laste ned videoer kontoen din kan se, som de private videoene dine og listene dine Se senere og Likte videoer, uten eksport av informasjonskapsler. Se [Hvorfor Creelbox](#why).",
   faq_q2: "Hvilke videokvaliteter kan jeg laste ned?",
   faq_a2:
     "Alt YouTube leverer: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p, pluss bare lyd. Strømmer med 60 fps og HDR bevares som de er, og trinn-for-trinn-nedlastingen lar deg velge AV1, VP9 eller H.264 i hver oppløsning.",
@@ -419,13 +419,13 @@ export const nb = {
     "Ja. Velg *bare lyd* i formatmenyen og velg MP3, M4A/AAC, Opus eller WAV.",
   faq_q4: "Hvordan laster jeg ned videoer som krever en YouTube-konto?",
   faq_a4:
-    "Logg på én gang i fanen Utforsk. Arroxy kan da laste ned videoer kontoen din kan se: de private videoene dine, videoer med aldersgrense hvis kontoen er aldersverifisert, og listene dine Se senere og Likte videoer. Den bruker påloggingen bare når en nedlasting feiler på en måte en konto kan rette opp; alt annet lastes ned som før. Dette er valget **Utforsk-pålogging**, oppført først og merket Anbefalt i innstillingene for informasjonskapsler, og Arroxy velger det for deg første gang du åpner Utforsk. Wikien til yt-dlp påpeker at [automatisering med pålogging kan føre til at en Google-konto flagges](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), så en sekundær konto er det tryggere valget.",
+    "Logg på én gang i fanen Utforsk. Creelbox kan da laste ned videoer kontoen din kan se: de private videoene dine, videoer med aldersgrense hvis kontoen er aldersverifisert, og listene dine Se senere og Likte videoer. Den bruker påloggingen bare når en nedlasting feiler på en måte en konto kan rette opp; alt annet lastes ned som før. Dette er valget **Utforsk-pålogging**, oppført først og merket Anbefalt i innstillingene for informasjonskapsler, og Creelbox velger det for deg første gang du åpner Utforsk. Wikien til yt-dlp påpeker at [automatisering med pålogging kan føre til at en Google-konto flagges](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), så en sekundær konto er det tryggere valget.",
   faq_q5: "Vil det fortsette å fungere når YouTube endrer noe?",
   faq_a5:
-    "yt-dlp oppdateres automatisk ved oppstart, og Arroxy leverer rettelser raskt når YouTube endrer noe. Når en nedlasting krever pålogging, bruker Arroxy Utforsk-påloggingen din hvis du har logget på der, og informasjonskapsler fra en fil eller nettleseren din er tilgjengelige i innstillingene for informasjonskapsler.",
-  faq_q6: "Hvilke språk er Arroxy tilgjengelig på?",
+    "yt-dlp oppdateres automatisk ved oppstart, og Creelbox leverer rettelser raskt når YouTube endrer noe. Når en nedlasting krever pålogging, bruker Creelbox Utforsk-påloggingen din hvis du har logget på der, og informasjonskapsler fra en fil eller nettleseren din er tilgjengelige i innstillingene for informasjonskapsler.",
+  faq_q6: "Hvilke språk er Creelbox tilgjengelig på?",
   faq_a6:
-    "{{LANG_COUNT}} språk, rett ut av boksen: {{LANG_NAME_LIST}}. Arroxy oppdager språket i operativsystemet ditt automatisk ved første oppstart, og du kan bytte når som helst fra språkvelgeren i verktøylinjen. JSON-filene for språk under kjøring ligger i src/shared/i18n/locales/, og PO-katalogene for oversettere ligger i i18n/locales/ — åpne en PR på GitHub for å bidra.",
+    "{{LANG_COUNT}} språk, rett ut av boksen: {{LANG_NAME_LIST}}. Creelbox oppdager språket i operativsystemet ditt automatisk ved første oppstart, og du kan bytte når som helst fra språkvelgeren i verktøylinjen. JSON-filene for språk under kjøring ligger i src/shared/i18n/locales/, og PO-katalogene for oversettere ligger i i18n/locales/ — åpne en PR på GitHub for å bidra.",
   faq_q7: "Må jeg installere noe annet?",
   faq_a7:
     "Nei. yt-dlp, ffmpeg og ffprobe lastes ned automatisk ved første oppstart og bufres på maskinen din. Etter det trengs ikke noe ekstra oppsett.",
@@ -434,7 +434,7 @@ export const nb = {
     "Ja — begge deler. Lim inn en spilleliste-URL eller en kanal-URL (f.eks. `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); velg hvor mange oppføringer som skal skannes, og legg deretter hele listen i køen eller velg bestemte videoer. Filtre for datoområde kommer snart.",
   faq_q9: "macOS sier at «appen er skadet» — hva gjør jeg?",
   faq_a9:
-    "Det er macOS Gatekeeper som blokkerer en usignert app, ikke faktisk skade. Se [første oppstart på macOS](#macos-first-launch) for Terminal-kommandoene som fjerner karantenen og starter Arroxy.",
+    "Det er macOS Gatekeeper som blokkerer en usignert app, ikke faktisk skade. Se [første oppstart på macOS](#macos-first-launch) for Terminal-kommandoene som fjerner karantenen og starter Creelbox.",
   faq_q10: "Er det lovlig å laste ned YouTube-videoer?",
   faq_a10:
     "Det avhenger av landet ditt og av hva du laster ned. Last bare ned innhold du eier, innhold som er lisensiert for nedlasting, eller innhold loven i landet ditt lar deg kopiere. Du er selv ansvarlig for å overholde YouTubes [bruksvilkår](https://www.youtube.com/t/terms) og de lokale opphavsrettslovene. Se [Bruksvilkår](#terms).",
@@ -455,15 +455,15 @@ export const nb = {
   plan_r5_name: "**Planlagte nedlastinger**",
   plan_r5_desc: "Start en kø til et bestemt tidspunkt (kjøringer over natten)",
   plan_r9_name: "**AUR-pakke**",
-  plan_r9_desc: "Installer på Arch Linux og Omarchy med `yay -S arroxy-bin`",
+  plan_r9_desc: "Installer på Arch Linux og Omarchy med `yay -S creelbox-bin`",
   plan_cta:
     "Har du en funksjon i tankene? [Åpne en forespørsel](../../issues) — innspill fra fellesskapet former prioriteringen.",
   tech_content: TECH_CONTENT,
-  support_h2: "Støtt Arroxy",
-  support_line: "Arroxy er gratis og lisensiert under GPLv3 — ingen reklame, ingen sporing, ingen betalt nivå. Hvis det sparer deg tid, kan du støtte utviklingen med Bitcoin, Tron eller Ethereum: adressene står i [DONATE.md](DONATE.md), som er den eneste offisielle kilden til dem. Arroxy vil aldri sende deg en adresse på e-post eller direktemelding. Å gi repoet en stjerne, rapportere feil og forbedre oversettelser hjelper like mye.",
+  support_h2: "Støtt Creelbox",
+  support_line: "Creelbox er gratis og lisensiert under GPLv3 — ingen reklame, ingen sporing, ingen betalt nivå. Hvis det sparer deg tid, kan du støtte utviklingen med Bitcoin, Tron eller Ethereum: adressene står i [DONATE.md](DONATE.md), som er den eneste offisielle kilden til dem. Creelbox vil aldri sende deg en adresse på e-post eller direktemelding. Å gi repoet en stjerne, rapportere feil og forbedre oversettelser hjelper like mye.",
   tos_h2: "Bruksvilkår",
   tos_note:
-    "Arroxy er et verktøy kun for personlig, privat bruk. Du er alene ansvarlig for at nedlastingene dine overholder YouTubes [bruksvilkår](https://www.youtube.com/t/terms) og opphavsrettslovene i din jurisdiksjon. Ikke bruk Arroxy til å laste ned, gjengi eller distribuere innhold du ikke har rett til å bruke. Utviklerne er ikke ansvarlige for misbruk.",
+    "Creelbox er et verktøy kun for personlig, privat bruk. Du er alene ansvarlig for at nedlastingene dine overholder YouTubes [bruksvilkår](https://www.youtube.com/t/terms) og opphavsrettslovene i din jurisdiksjon. Ikke bruk Creelbox til å laste ned, gjengi eller distribuere innhold du ikke har rett til å bruke. Utviklerne er ikke ansvarlige for misbruk.",
   footer_credit:
     'GPLv3 · Laget med omtanke av <a href="https://x.com/OrionusAI">@OrionusAI</a>',
 };

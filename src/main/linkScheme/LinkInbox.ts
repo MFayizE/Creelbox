@@ -1,4 +1,4 @@
-import {arroxyLinkArgs, parseArroxyLink} from './arroxyLink.js'
+import {creelboxLinkArgs, parseCreelboxLink} from './creelboxLink.js'
 
 export type LinkSource = 'open-url' | 'launch' | 'second-instance'
 
@@ -14,7 +14,7 @@ export interface LinkInboxTarget {
 	deliver(url: string, rendererListening: () => boolean): Promise<boolean>
 }
 
-// Holds an `arroxy://` link until the renderer can take it. macOS sends the
+// Holds an `creelbox://` link until the renderer can take it. macOS sends the
 // link that launched the app before `ready`, and a cold start's command line
 // is read before the window exists, so a link waits for both the window and
 // the renderer's listener; like the copied link, only the newest one waits.
@@ -30,22 +30,22 @@ export class LinkInbox {
 	constructor(private readonly log: LinkInboxLog) {}
 
 	receive(raw: string, via: LinkSource): void {
-		const parsed = parseArroxyLink(raw)
+		const parsed = parseCreelboxLink(raw)
 		if (!parsed.ok) {
-			this.log.warn('arroxy link ignored', {via, reason: parsed.reason})
+			this.log.warn('creelbox link ignored', {via, reason: parsed.reason})
 			return
 		}
-		this.log.info('arroxy link received', {via})
+		this.log.info('creelbox link received', {via})
 		this.received++
 		this.pending = parsed.url
 		this.flush()
 	}
 
 	receiveArgv(argv: readonly string[], via: LinkSource): void {
-		const links = arroxyLinkArgs(argv)
+		const links = creelboxLinkArgs(argv)
 		if (links.length === 0) return
 		if (links.length > 1) {
-			this.log.warn('arroxy link ignored', {via, reason: 'severalLinks'})
+			this.log.warn('creelbox link ignored', {via, reason: 'severalLinks'})
 			return
 		}
 		this.receive(links[0] ?? '', via)
@@ -82,7 +82,7 @@ export class LinkInbox {
 			// A delivery that throws (a disposed frame, a window gone mid-send) drops
 			// the link: keeping it would only retry a failure that is likely to recur.
 			.catch((error: unknown) => {
-				this.log.warn('arroxy link not delivered', {reason: error instanceof Error ? error.message : 'deliveryFailed'})
+				this.log.warn('creelbox link not delivered', {reason: error instanceof Error ? error.message : 'deliveryFailed'})
 			})
 	}
 }

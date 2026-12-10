@@ -64,13 +64,13 @@ describe('firstFailure', () => {
 
 describe('buildWarmupReportHit', () => {
 	it('maps a started report onto Counterscale fields of its own site, with no identifier', () => {
-		expect(buildWarmupReportHit({kind: 'first', stage: 'started', attempt: 1, manifestSource: 'remote'}, CONTEXT)).toEqual({sid: WARMUP_REPORT_SITE_ID, h: 'https://desktop.arroxy', p: '/0.7.4/first/a1/started', r: '', us: 'zh-CN', um: 'win32-x64', uc: 'remote', ut: '', uco: '', ht: '1'})
+		expect(buildWarmupReportHit({kind: 'first', stage: 'started', attempt: 1, manifestSource: 'remote'}, CONTEXT)).toEqual({sid: WARMUP_REPORT_SITE_ID, h: 'https://desktop.creelbox', p: '/0.7.4/first/a1/started', r: '', us: 'zh-CN', um: 'win32-x64', uc: 'remote', ut: '', uco: '', ht: '1'})
 	})
 
 	it('adds duration, failure and throughput to an outcome', () => {
 		expect(buildWarmupReportHit({kind: 'update', stage: 'failed', attempt: 2, manifestSource: 'bundled', elapsedMs: 400_000, failure: 'ffmpeg:timeout', throughput: '0-0.5mbps'}, CONTEXT)).toEqual({
 			sid: WARMUP_REPORT_SITE_ID,
-			h: 'https://desktop.arroxy',
+			h: 'https://desktop.creelbox',
 			p: '/0.7.4/update/a2/failed',
 			r: '5-15m',
 			us: 'zh-CN',

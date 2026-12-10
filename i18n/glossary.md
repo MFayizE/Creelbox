@@ -4,7 +4,7 @@ The release translation sync hands this file to every translator (`dev-docs/rele
 
 ## Product terms
 
-- **Arroxy**: never translated or transliterated.
+- **Creelbox**: never translated or transliterated.
 - **download engine**: what the app calls yt-dlp. Where the English says "download engine", the translation uses the term below, never "yt-dlp".
 - **Explore**: the in-app browser tab. A name: use the locale's term below every time, never the English word.
 - **profile** / **download profile**: a saved set of download settings.

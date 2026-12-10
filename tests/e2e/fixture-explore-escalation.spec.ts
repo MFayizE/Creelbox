@@ -32,7 +32,7 @@ function sessionCookie(name: string, value: string, domain: string): ExploreCook
 	return {name, value, domain, hostOnly: false, path: '/', secure: true, httpOnly: true, session: false, expirationDate: Math.floor(Date.now() / 1000) + 365 * 24 * 3600}
 }
 
-const SIGNED_IN_EXPLORE_SESSION: readonly ExploreCookie[] = [sessionCookie('LOGIN_INFO', 'fixture-login-info', '.youtube.com'), sessionCookie('SAPISID', 'fixture-sapisid', '.youtube.com'), sessionCookie('ARROXY_FIXTURE_AUTH', MARKER, '.youtube.com'), sessionCookie('SID', 'fixture-google-sid', '.google.com')]
+const SIGNED_IN_EXPLORE_SESSION: readonly ExploreCookie[] = [sessionCookie('LOGIN_INFO', 'fixture-login-info', '.youtube.com'), sessionCookie('SAPISID', 'fixture-sapisid', '.youtube.com'), sessionCookie('CREELBOX_FIXTURE_AUTH', MARKER, '.youtube.com'), sessionCookie('SID', 'fixture-google-sid', '.google.com')]
 
 function exploreMode(settings: AppSettings): void {
 	settings.common.cookiesMode = 'explore'
@@ -85,7 +85,7 @@ async function expectRowDone(page: Page, title: string): Promise<void> {
 test('Explore escalation signs in only the download that needs an account', async () => {
 	test.setTimeout(240_000)
 
-	await withFixtureProductApp({settings: exploreMode, exploreCookies: SIGNED_IN_EXPLORE_SESSION, userDataPrefix: 'arroxy-fixture-explore-user-', outputPrefix: 'arroxy-fixture-explore-out-'}, async ({app, page, fixtureServer, userDataDir, urls, files}) => {
+	await withFixtureProductApp({settings: exploreMode, exploreCookies: SIGNED_IN_EXPLORE_SESSION, userDataPrefix: 'creelbox-fixture-explore-user-', outputPrefix: 'creelbox-fixture-explore-out-'}, async ({app, page, fixtureServer, userDataDir, urls, files}) => {
 		await startBulkFromClipboard(page, app, [urls.video(SIGN_IN_VIDEO_ID), urls.video(ORDINARY_VIDEO_ID)].join('\n'))
 		await expect(page.locator('[data-testid="bulk-url-valid-count"]')).toContainText('2')
 		await page.locator('[data-testid="bulk-url-confirm"]').click()
@@ -142,8 +142,8 @@ test('Explore escalation takes over a restored download that hits a sign-in wall
 			settings: exploreMode,
 			exploreCookies: SIGNED_IN_EXPLORE_SESSION,
 			restoredQueue: outputDir => [restoredQueueItem('restored-sign-in', SIGN_IN_VIDEO_ID, SIGN_IN_TITLE, outputDir)],
-			userDataPrefix: 'arroxy-fixture-explore-download-user-',
-			outputPrefix: 'arroxy-fixture-explore-download-out-'
+			userDataPrefix: 'creelbox-fixture-explore-download-user-',
+			outputPrefix: 'creelbox-fixture-explore-download-out-'
 		},
 		async ({page, fixtureServer, userDataDir, urls, files}) => {
 			await openQueueTab(page)
@@ -170,7 +170,7 @@ test('Explore escalated download keeps the session and reports the quality limit
 	test.setTimeout(200_000)
 
 	await withFixtureProductApp(
-		{settings: exploreMode, exploreCookies: SIGNED_IN_EXPLORE_SESSION, restoredQueue: outputDir => [restoredQueueItem('restored-escalated', COOKIE_LIMITED_VIDEO_ID, COOKIE_LIMITED_TITLE, outputDir, 'exploreSession')], userDataPrefix: 'arroxy-fixture-explore-d4-user-', outputPrefix: 'arroxy-fixture-explore-d4-out-'},
+		{settings: exploreMode, exploreCookies: SIGNED_IN_EXPLORE_SESSION, restoredQueue: outputDir => [restoredQueueItem('restored-escalated', COOKIE_LIMITED_VIDEO_ID, COOKIE_LIMITED_TITLE, outputDir, 'exploreSession')], userDataPrefix: 'creelbox-fixture-explore-d4-user-', outputPrefix: 'creelbox-fixture-explore-d4-out-'},
 		async ({page, fixtureServer, userDataDir, urls, files}) => {
 			await expectRowDone(page, COOKIE_LIMITED_TITLE)
 			const notice = queueCardByTitle(page, COOKIE_LIMITED_TITLE).getByTestId('queue-quality-warning')
@@ -215,7 +215,7 @@ async function withExploreHome(run: (homeUrl: string) => Promise<void>): Promise
 // live Explore partition. The view notices the auth cookies as a real sign-in.
 async function signInToExplore(app: ElectronApplication, cookies: readonly ExploreCookie[]): Promise<void> {
 	await app.evaluate(async ({session}, seed) => {
-		const ses = session.fromPartition('persist:arroxy-explore')
+		const ses = session.fromPartition('persist:creelbox-explore')
 		for (const c of seed) {
 			await ses.cookies.set({url: `https://${c.domain.replace(/^\./, '')}${c.path}`, name: c.name, value: c.value, ...(c.hostOnly ? {} : {domain: c.domain}), path: c.path, secure: c.secure, httpOnly: c.httpOnly, ...(c.expirationDate === undefined ? {} : {expirationDate: c.expirationDate})})
 		}
@@ -242,7 +242,7 @@ test('Sign in with Explore on a failed row retries it once Explore is signed in'
 	test.setTimeout(240_000)
 
 	await withExploreHome(async homeUrl => {
-		await withFixtureProductApp({settings: exploreSeenCookiesOff, exploreHomeUrl: homeUrl, userDataPrefix: 'arroxy-fixture-explore-offer-user-', outputPrefix: 'arroxy-fixture-explore-offer-out-'}, async ({app, page, fixtureServer, userDataDir, urls, files}) => {
+		await withFixtureProductApp({settings: exploreSeenCookiesOff, exploreHomeUrl: homeUrl, userDataPrefix: 'creelbox-fixture-explore-offer-user-', outputPrefix: 'creelbox-fixture-explore-offer-out-'}, async ({app, page, fixtureServer, userDataDir, urls, files}) => {
 			const url = urls.video(SIGN_IN_VIDEO_ID)
 			await page.locator('[data-testid="profiles-main-input"]').fill(url)
 			await page.locator('[data-testid="profiles-quick-download"]').click()

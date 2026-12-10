@@ -3,7 +3,7 @@
 	"version": "n9.0.2-17-g2a571b6068",
 	"platform": "linux",
 	"arch": "x64",
-	"url": "https://github.com/antonio-orionus/arroxy-runtime-binaries/releases/download/ffmpeg-2026.10.19.2/arroxy-ffmpeg-linux-x64.tar.br",
+	"url": "https://github.com/MFayizE/creelbox-runtime-binaries/releases/download/ffmpeg-2026.10.19.2/creelbox-ffmpeg-linux-x64.tar.br",
 	"mirrors": [],
 	"size": 50907555,
 	"sha256": "d297ba99a735bddc340579cd0d3366393f9bf40dc72fa09f0c4e6fbe67b7053d",

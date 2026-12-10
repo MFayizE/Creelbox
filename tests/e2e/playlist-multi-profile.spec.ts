@@ -9,7 +9,7 @@
 //    only a real download into two real directories proves it.
 //
 // 2. Fixtures: the 3-video fixture playlist (`FIXTURE_PLAYLIST_VIDEO_IDS`,
-//    playlist id `PLarroxyfixture`). No delays or failures configured — this
+//    playlist id `PLcreelboxfixture`). No delays or failures configured — this
 //    scenario is about routing, not resilience. Settings pin the active
 //    (baseline) profile to the builtin "Small file 480p" and pre-strip embed
 //    metadata/SponsorBlock from both profiles used, so the run stays fast and
@@ -88,7 +88,7 @@ function secondProfileDir(outputDir: string): string {
 test('Electron playlist multi-profile assigns a second profile to a selection and downloads both into their own directories', async () => {
 	test.setTimeout(220_000)
 
-	await withFixtureProductApp({userDataPrefix: 'arroxy-fixture-multi-profile-user-', outputPrefix: 'arroxy-fixture-multi-profile-out-', settings: configureMultiProfileBaseline}, async ({page, outputDir, urls, files}) => {
+	await withFixtureProductApp({userDataPrefix: 'creelbox-fixture-multi-profile-user-', outputPrefix: 'creelbox-fixture-multi-profile-out-', settings: configureMultiProfileBaseline}, async ({page, outputDir, urls, files}) => {
 		await page.locator('[data-testid="profiles-main-input"]').fill(urls.playlist())
 		await page.locator('[data-testid="profiles-interactive-download"]').click()
 		await expect(page.locator('[data-testid="step-playlist-items"]')).toBeVisible({timeout: 60_000})

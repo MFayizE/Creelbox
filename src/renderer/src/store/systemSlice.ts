@@ -441,7 +441,7 @@ export function createSystemSlice(set: SetState, get: GetState): SystemSlice {
 			}
 		},
 
-		// Installs FFmpeg with the machine's package manager, then points Arroxy at
+		// Installs FFmpeg with the machine's package manager, then points Creelbox at
 		// that copy directly. A retry that went through the managed download first
 		// would sit on an unreachable server for a minute before falling back to it.
 		repairFfmpegWithPackageManager: async manager => {

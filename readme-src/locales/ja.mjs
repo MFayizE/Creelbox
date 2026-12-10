@@ -39,7 +39,7 @@ brew install mise
 xcode-select --install
 \`\`\`
 
-clone 後、checkout 内で \`mise trust && mise install\` を実行してください。shell がすでに \`fnm\`、\`nvm\`、または Homebrew の Bun を使っている場合は、Arroxy が Node.js 24.21.0 と Bun 1.4.2 を使うように \`~/.zshrc\` で mise を有効化してください：
+clone 後、checkout 内で \`mise trust && mise install\` を実行してください。shell がすでに \`fnm\`、\`nvm\`、または Homebrew の Bun を使っている場合は、Creelbox が Node.js 24.21.0 と Bun 1.4.2 を使うように \`~/.zshrc\` で mise を有効化してください：
 
 \`\`\`bash
 printf '\n# mise\nif command -v mise >/dev/null 2>&1; then\n  eval "$(mise activate zsh)"\nfi\n' >> ~/.zshrc
@@ -61,8 +61,8 @@ sudo apt install -y xvfb
 ### クローンして実行
 
 \`\`\`bash
-git clone https://github.com/antonio-orionus/Arroxy
-cd Arroxy
+git clone https://github.com/MFayizE/Creelbox
+cd Creelbox
 mise trust
 mise install           # 推奨。固定バージョンのツールを手動で有効化済みならスキップ
 bun run bootstrap
@@ -83,8 +83,8 @@ bun run dist:win     # 対応ホストで Windows ターゲットをパッケー
 </details>`;
 
 export const ja = {
-  icon_alt: "Arroxy マスコット",
-  hero_image_alt: "リンクを貼り付けるか、そのままブラウズしてください。ダウンロード進行中の Arroxy の URL 画面と内蔵ブラウザー。",
+  icon_alt: "Creelbox マスコット",
+  hero_image_alt: "リンクを貼り付けるか、そのままブラウズしてください。ダウンロード進行中の Creelbox の URL 画面と内蔵ブラウザー。",
   hero_banner_line1: "リンクを貼り付けるか、",
   hero_banner_line2: "そのままブラウズ。",
   title: "ブラウザー内蔵の無料・オープンソースのダウンローダー。YouTube と 2000 以上のサイトに対応。Windows、macOS、Linux で使えます。",
@@ -102,7 +102,7 @@ export const ja = {
   chip_playlists: "プレイリスト",
   chip_subtitles: "字幕",
   chip_sites: "2000 以上のサイト",
-  privacy_anonymous_reports: "**追跡はしません。** Arroxy が送信するのは、利用者数の把握や問題の修正に役立つ匿名のレポートだけです。リンク、動画、ファイル、アカウントは一切送信しません。レポートの送信は設定で管理できます。",
+  privacy_anonymous_reports: "**追跡はしません。** Creelbox が送信するのは、利用者数の把握や問題の修正に役立つ匿名のレポートだけです。リンク、動画、ファイル、アカウントは一切送信しません。レポートの送信は設定で管理できます。",
   privacy_explore_sign_ins: "探索はブラウザーとは別にサインイン情報を保持し、サインインは常に各サイトのページ上で行います。ダウンロード時はそのサイトのサインイン情報だけを毎回読み取り、使用後にそのコピーを削除します。設定から探索をサインアウトすると、保存されたサインイン情報は削除されます。",
   chip_browser_encoded: "%E5%86%85%E8%94%B5%E3%83%96%E3%83%A9%E3%82%A6%E3%82%B6%E3%83%BC",
   chip_signin_encoded: "%E8%87%AA%E5%88%86%E3%81%AE%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E3%81%A7%E3%82%B5%E3%82%A4%E3%83%B3%E3%82%A4%E3%83%B3",
@@ -121,16 +121,16 @@ export const ja = {
   discord_badge_text: "Discord コミュニティに参加",
   discord_badge_encoded:
     "Discord%20%E3%82%B3%E3%83%9F%E3%83%A5%E3%83%8B%E3%83%86%E3%82%A3%E3%81%AB%E5%8F%82%E5%8A%A0",
-  cta_latest: "↓ Arroxy をインストール",
+  cta_latest: "↓ Creelbox をインストール",
   cta_website: "ウェブサイト",
-  website_url: "https://arroxy.com/",
+  website_url: "https://creelbox.com/",
   star_cta:
-    "Arroxy が役に立ったなら、⭐ で他のユーザーへの周知を助けてください。",
+    "Creelbox が役に立ったなら、⭐ で他のユーザーへの周知を助けてください。",
   ai_notice:
     "> 🌐 これは AI 翻訳です。[英語版 README](README.md) が情報のソースです。誤りを見つけたら [PR を歓迎します](../../pulls)。",
   last_updated: "最終更新：{{LAST_UPDATED}}。",
   toc_heading: "目次",
-  why_h2: "なぜ Arroxy？",
+  why_h2: "なぜ Creelbox？",
   features_h2: "機能",
   dl_h2: "インストールと初回起動",
   privacy_h2: "プライバシー",
@@ -149,24 +149,24 @@ export const ja = {
   why_table_note:
     "⚠️ = 一部のみ、または有料プランのみ。4K Video Downloader で非公開動画を扱うアプリ内サインインは有料機能です。無料の yt-dlp GUI の多くは、Cookie ファイルを受け付けるか、ウェブブラウザーの Cookie を読み取ることしかできません。",
   why_summary:
-    "Arroxy はひとつのことのために作られています：URL を貼り付けても、Explore で動画を見つけても、クリーンなローカルファイルが手に入ること。アップセルなし、データ収集なし。",
+    "Creelbox はひとつのことのために作られています：URL を貼り付けても、Explore で動画を見つけても、クリーンなローカルファイルが手に入ること。アップセルなし、データ収集なし。",
   why_explore_h3: "単なる yt-dlp ラッパーにはできないこと：Explore タブ",
   why_explore_intro:
-    "無料の YouTube ダウンローダーの多くは、yt-dlp の上に URL 入力欄を載せただけのものです。Arroxy も yt-dlp を使いますが、YouTube やほかのサイトを開けるアプリ組み込みのブラウザー **探索** も備えています。探索は、URL 入力欄だけではできないことを加えます：",
+    "無料の YouTube ダウンローダーの多くは、yt-dlp の上に URL 入力欄を載せただけのものです。Creelbox も yt-dlp を使いますが、YouTube やほかのサイトを開けるアプリ組み込みのブラウザー **探索** も備えています。探索は、URL 入力欄だけではできないことを加えます：",
   why_explore_1:
-    "**Cookie をエクスポートせずに、アカウントで視聴できる動画を** — 非公開動画、「後で見る」や「高く評価した動画」のリスト、年齢確認済みアカウントでの年齢制限付き動画、サインインが必要なほかのサイトのページも。単なるラッパーでは cookies.txt をエクスポートするか、ウェブブラウザーの Cookie を読み取らせる必要があります。Arroxy なら探索で一度サインインするだけで、あとはおまかせです",
+    "**Cookie をエクスポートせずに、アカウントで視聴できる動画を** — 非公開動画、「後で見る」や「高く評価した動画」のリスト、年齢確認済みアカウントでの年齢制限付き動画、サインインが必要なほかのサイトのページも。単なるラッパーでは cookies.txt をエクスポートするか、ウェブブラウザーの Cookie を読み取らせる必要があります。Creelbox なら探索で一度サインインするだけで、あとはおまかせです",
   why_explore_4:
     "**リンクのコピーは不要** — Explore で動画・プレイリスト・チャンネルを見つけてワンクリックでダウンロード。ページ上のリンクを右クリックしてもダウンロードできます",
   why_explore_5: "**広告ブロックは必要なときに** — シールドをワンクリックすると、Explore は自身のページで広告とトラッカーをブロックします",
-  feat_explore_h3: "Explore：Arroxy の中でウェブを閲覧",
+  feat_explore_h3: "Explore：Creelbox の中でウェブを閲覧",
   feat_explore_1:
-    "**Explore タブ** — Arroxy の中で YouTube やほかのサイトを閲覧し、見つけた動画をリンクをコピーせずにダウンロードできます。**ダウンロード · *プロファイル名*** は、表示中の動画・プレイリスト・チャンネルをキューに追加します。隣の矢印でプロファイルを切り替え、魔法の杖アイコンからは形式や字幕などを選べるステップ式のダウンロードを開けます",
+    "**Explore タブ** — Creelbox の中で YouTube やほかのサイトを閲覧し、見つけた動画をリンクをコピーせずにダウンロードできます。**ダウンロード · *プロファイル名*** は、表示中の動画・プレイリスト・チャンネルをキューに追加します。隣の矢印でプロファイルを切り替え、魔法の杖アイコンからは形式や字幕などを選べるステップ式のダウンロードを開けます",
   feat_explore_6: "**右クリックでダウンロード** — Explore で動画・プレイリスト・チャンネルのリンクを右クリックすると、プロファイルでそのままダウンロードしたり、**プロファイルでダウンロード** から別のプロファイルを選んだり、ステップ式のダウンロードを開いたり、リンクをコピーしたりできます。動画を一つずつ開く必要はありません",
-  feat_explore_7: "**コンパクト表示** — Explore のツールバーでワンクリックすると、Arroxy のタブがそこに移り、ページを広く使えます",
+  feat_explore_7: "**コンパクト表示** — Explore のツールバーでワンクリックすると、Creelbox のタブがそこに移り、ページを広く使えます",
   feat_explore_2:
     "**アドレスバー** — 入力して YouTube を検索するか、ウェブアドレスを入力してそのサイトを開きます",
   feat_explore_3:
-    "**アカウントが必要なダウンロード** — 探索で一度サインインすれば、アカウントで視聴できる非公開動画、年齢確認済みアカウントなら年齢制限付き動画、「後で見る」や「高く評価した動画」のリストもダウンロードできます。ほかのサイトにもそこでサインインでき、必要なときはそのサイトのダウンロードにそのサインインが使われます。Arroxy はまずサインアウトの状態でダウンロードし、アカウントで解決できる理由でダウンロードに失敗したときだけ探索のサインインを使います",
+    "**アカウントが必要なダウンロード** — 探索で一度サインインすれば、アカウントで視聴できる非公開動画、年齢確認済みアカウントなら年齢制限付き動画、「後で見る」や「高く評価した動画」のリストもダウンロードできます。ほかのサイトにもそこでサインインでき、必要なときはそのサイトのダウンロードにそのサインインが使われます。Creelbox はまずサインアウトの状態でダウンロードし、アカウントで解決できる理由でダウンロードに失敗したときだけ探索のサインインを使います",
   feat_explore_4:
     "**サブアカウントの利用を推奨** — Explore の最初の画面で理由を説明しています。アカウントを使ってダウンロードすると、そのアカウントが制限される恐れが多少あります。サインインをすべて消したいときは、設定から Explore をサインアウトしてください",
   feat_explore_5:
@@ -188,13 +188,13 @@ export const ja = {
   feat_privacy_2: "ログインなし、Cookie なし、Google アカウント連携なし",
   feat_privacy_3: "選択したフォルダに直接ファイルを保存",
   feat_workflow_h3: "ワークフロー",
-  feat_workflow_12: "**グローバルダウンロードホットキー** — どのアプリでもリンクをコピーして `Ctrl+Shift+D`（macOS では `Cmd+Shift+D`）を押すだけ。Arroxy はウィンドウを開かずにアクティブなプロファイルでキューに追加し、通知で結果を知らせます。既定で有効、キー割り当ては変更可能",
+  feat_workflow_12: "**グローバルダウンロードホットキー** — どのアプリでもリンクをコピーして `Ctrl+Shift+D`（macOS では `Cmd+Shift+D`）を押すだけ。Creelbox はウィンドウを開かずにアクティブなプロファイルでキューに追加し、通知で結果を知らせます。既定で有効、キー割り当ては変更可能",
   feat_workflow_1:
     "**柔軟な開始モード** — ガイド付き単体ダウンロード、プレイリスト/チャンネル選択、URL一括貼り付け、保存済み既定値での Quick Download、または Explore での閲覧とダウンロードを選べます",
   feat_workflow_2:
     "**中央ダウンロードキュー** — 単体、プレイリスト、一括、クイックの各ジョブが一か所に入り、進行状況、一時停止、再開、キャンセル、再試行、優先度を管理できます",
   feat_workflow_3:
-    "**クリップボード監視** — 動画リンクをコピーすると、Arroxy に戻ったときに URL 欄に入力されます。意図しない場合は **元に戻す** で取り消せます。Arroxy が処理中のときは、「URL」タブに戻るまでリンクが待機します（設定でオフにできます）",
+    "**クリップボード監視** — 動画リンクをコピーすると、Creelbox に戻ったときに URL 欄に入力されます。意図しない場合は **元に戻す** で取り消せます。Creelbox が処理中のときは、「URL」タブに戻るまでリンクが待機します（設定でオフにできます）",
   feat_workflow_4:
     "**URL 自動クリーンアップ** — トラッキングパラメータ（`si`、`pp`、`utm_*`、`fbclid`、`gclid`）を除去し、`youtube.com/redirect` リンクを展開",
   feat_workflow_5:
@@ -208,19 +208,19 @@ export const ja = {
   feat_workflow_9:
     "**ファイル名テンプレート** — `{title}`、`{uploader}`、`{id}`、`{date}`、`{year}`、`{resolution}`、`{site}`、`{categories}`、`{artist}`、`{album}`、`{track}`、`{playlist_index}` を使って好きな名前を付けられます。全体にもダウンロードプロファイルごとにも設定可能",
   feat_workflow_10:
-    "**同時ダウンロード数と自動再試行** — キューのダウンロードを同時に何件走らせるか選べます。ネットワークやサーバーの問題が起きたダウンロードは、試行ごとに待ち時間を延ばしながら Arroxy が再試行します",
+    "**同時ダウンロード数と自動再試行** — キューのダウンロードを同時に何件走らせるか選べます。ネットワークやサーバーの問題が起きたダウンロードは、試行ごとに待ち時間を延ばしながら Creelbox が再試行します",
   feat_workflow_11:
     "**プレイリストの動画ごとにプロフィールを指定** — リスト全体に同じ設定を使う代わりに、プレイリスト内の各動画に個別のダウンロードプロフィールを割り当てられます。一度の処理で一部を最高画質で保存し、残りを音声のみで保存できます",
   feat_workflow_13:
     "**Quick Download はバックグラウンドで動作** — リンクはすぐにダウンロードに表示されてそこで準備され、**表示**付きの通知で確認でき、URL 欄は次のリンクのために空になります。前のものを準備している間も、いくつでも開始できます",
   feat_workflow_14:
-    "**対応が必要なものをダウンロードが知らせます** — Arroxy がリンクを読み取れないと、その行に理由と対処法（再試行、Cookie をオン、Explore でサインイン）が表示されます。Cookie がオフのときは、サインイン後に **Explore でサインイン** が自動で再試行します。読み込み上限を超えるプレイリストは、その行で待機し、全件・先頭の数件・確認のいずれかを選べます。ダウンロードタブには、対応待ちの行数が表示されます",
+    "**対応が必要なものをダウンロードが知らせます** — Creelbox がリンクを読み取れないと、その行に理由と対処法（再試行、Cookie をオン、Explore でサインイン）が表示されます。Cookie がオフのときは、サインイン後に **Explore でサインイン** が自動で再試行します。読み込み上限を超えるプレイリストは、その行で待機し、全件・先頭の数件・確認のいずれかを選べます。ダウンロードタブには、対応待ちの行数が表示されます",
   feat_workflow_15:
-    "**動画の一部だけをダウンロード** — 形式画面で開始と終了、またはチャプターを選ぶと、Arroxy はその範囲だけを保存し、動画 ID の後ろに範囲を付けた名前にします。カットは最も近いキーフレームで行われます。正確なカットをオンにすると、代わりに再エンコードします",
+    "**動画の一部だけをダウンロード** — 形式画面で開始と終了、またはチャプターを選ぶと、Creelbox はその範囲だけを保存し、動画 ID の後ろに範囲を付けた名前にします。カットは最も近いキーフレームで行われます。正確なカットをオンにすると、代わりに再エンコードします",
   feat_workflow_16:
     "**完了したダウンロードを自動で削除** — オプション：完了したダウンロードは 5 秒後にリストから消えます。ファイルはディスクに残り、失敗したダウンロードはリストに残ります",
   feat_workflow_17:
-    "**ダウンロードの「サイズ」と「見つかりません」** — 並べ替えできる **サイズ** 列で各ダウンロードの容量が分かり、**見つかりません** は Arroxy の外で移動・削除されたファイルを示します",
+    "**ダウンロードの「サイズ」と「見つかりません」** — 並べ替えできる **サイズ** 列で各ダウンロードの容量が分かり、**見つかりません** は Creelbox の外で移動・削除されたファイルを示します",
   feat_workflow_18:
     "**オーロラかミニマル、ダークかライト** — 動く空の上にガラスのパネルを重ねるか、静かなソリッドの面か。フッターから切り替えられます。グラフィックスアクセラレーションのないコンピューターでは自動的にミニマルになります",
   feat_workflow_19:
@@ -246,7 +246,7 @@ export const ja = {
   feat_sites_3:
     "**音声のみと字幕**は YouTube だけでなく、すべての対応サイトで機能します",
   feat_sites_4:
-    "サイトが変更されても、yt-dlp は毎週修正をリリースし、Arroxy は起動時にバイナリを自動更新します",
+    "サイトが変更されても、yt-dlp は毎週修正をリリースし、Creelbox は起動時にバイナリを自動更新します",
   shot1_cap:
     "<b>クイックダウンロードのホーム</b><br/>URLを貼り付け、アクティブなプロファイルですぐにダウンロード",
   shot2_cap:
@@ -258,17 +258,17 @@ export const ja = {
     "<b>一括URLモード</b><br/>リストを貼り付け、自動で重複を除去し、まとめてキューに追加",
   shot6_cap:
     "<b>並列ダウンロードキュー</b><br/>複数のダウンロードを同時に、進捗をリアルタイム表示",
-  hotkey_fig_alt: "Arroxy のグローバルダウンロードホットキー — Windows と Linux では Ctrl+Shift+D、macOS では Cmd+Shift+D で、コピーしたリンクをそのままダウンロードキューへ送ります",
+  hotkey_fig_alt: "Creelbox のグローバルダウンロードホットキー — Windows と Linux では Ctrl+Shift+D、macOS では Cmd+Shift+D で、コピーしたリンクをそのままダウンロードキューへ送ります",
   hotkey_fig_cap: "<b>グローバルダウンロードホットキー</b><br/>どこでもリンクをコピーして一度押すだけ——キューに入りダウンロードが始まります",
   shot7_cap: "<b>プレイリストの動画ごとのプロフィール</b><br/>各動画に個別のプロフィールを指定——一部は4Kで保存し、残りは音声のみで保存",
   shot8_cap:
-    "<b>Explore</b><br/>Arroxy の中で YouTube やほかのサイトを閲覧し、表示中のページをアクティブなプロファイルでダウンロード",
+    "<b>Explore</b><br/>Creelbox の中で YouTube やほかのサイトを閲覧し、表示中のページをアクティブなプロファイルでダウンロード",
   shot9_cap:
     "<b>Explore の最初の画面</b><br/>Explore の簡単な紹介と、サブアカウントのほうが安全なサインインである理由",
   shot10_cap:
     "<b>対応が必要なものをダウンロードが知らせます</b><br/>リンクはバックグラウンドで準備され、失敗したものは対処法を提示し、長いプレイリストは選択を待ちます",
   shot11_cap:
-    "<b>動画の一部だけをダウンロード</b><br/>開始と終了、またはチャプターを選ぶだけ — Arroxy はその範囲だけを保存します",
+    "<b>動画の一部だけをダウンロード</b><br/>開始と終了、またはチャプターを選ぶだけ — Creelbox はその範囲だけを保存します",
   shot12_cap:
     "<b>プロファイルエディター</b><br/>プロファイルを細かく調整：ファイル形式、解像度、字幕、保存先、ファイル名テンプレートなど",
   shot13_cap:
@@ -279,7 +279,7 @@ export const ja = {
   dl_oneline_note:
     "ビルドは x86_64 のみです。`curl` がない場合は `curl -fsSL` を `wget -qO-` に置き換えてください。",
   dl_win_scoop:
-    "Scoop をお使いですか？ `scoop bucket add arroxy https://github.com/antonio-orionus/scoop-bucket && scoop install arroxy`",
+    "Scoop をお使いですか？ `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`",
   dl_win_format: "インストーラ（NSIS）またはポータブル `.exe`",
   dl_mac_format: "`.dmg`（Intel + Apple Silicon）",
   dl_linux_format: "`.AppImage` または `.flatpak`（サンドボックス）",
@@ -306,25 +306,25 @@ export const ja = {
     "**おすすめ：** 自動アップデートと高速起動には NSIS インストーラを使用。インストール不要・レジストリ非変更のオプションにはポータブル `.exe` を使用。",
   dl_win_smartscreen_h4: "Windows SmartScreen の警告",
   dl_win_smartscreen_intro:
-    "初回起動時に **«Windows protected your PC»** または **«Unknown publisher»** が表示されることがあります。これは `Arroxy-win-x64-Setup.exe` と `Arroxy-win-x64-Portable.exe` の両方に該当します。Arroxy は無料のオープンソースソフトウェアであり、Windows ビルドには有料の証明書によるコード署名がないため、SmartScreen がフラグを立てます。これは Arroxy が危険であることを**自動的に**意味するわけではありません。続行するには：",
+    "初回起動時に **«Windows protected your PC»** または **«Unknown publisher»** が表示されることがあります。これは `Creelbox-win-x64-Setup.exe` と `Creelbox-win-x64-Portable.exe` の両方に該当します。Creelbox は無料のオープンソースソフトウェアであり、Windows ビルドには有料の証明書によるコード署名がないため、SmartScreen がフラグを立てます。これは Creelbox が危険であることを**自動的に**意味するわけではありません。続行するには：",
   dl_win_smartscreen_step1: "**More info** をクリック。",
   dl_win_smartscreen_step2: "**Run anyway** をクリック。",
   dl_win_smartscreen_official:
-    "Arroxy は必ず公式の GitHub Releases ページからダウンロードしてください。他のウェブサイトから入手したファイルや、誰かから送られてきたファイルは削除し、公式ソースから新しいコピーをダウンロードしてください。ソースコードは公開されているため、ご自身で確認したり、Arroxy をビルドしたりすることも可能です。",
+    "Creelbox は必ず公式の GitHub Releases ページからダウンロードしてください。他のウェブサイトから入手したファイルや、誰かから送られてきたファイルは削除し、公式ソースから新しいコピーをダウンロードしてください。ソースコードは公開されているため、ご自身で確認したり、Creelbox をビルドしたりすることも可能です。",
   dl_macos_h3: "macOS の初回起動",
   dl_macos_warning:
-    "Arroxy はまだコード署名されていないため、macOS Gatekeeper が初回起動時に damaged app の警告を表示することがあります。これは想定内であり、ファイルが実際に壊れているという意味ではありません。",
+    "Creelbox はまだコード署名されていないため、macOS Gatekeeper が初回起動時に damaged app の警告を表示することがあります。これは想定内であり、ファイルが実際に壊れているという意味ではありません。",
   dl_macos_m1_h4: "Terminal を使う方法:",
-  dl_macos_step1: "マウントした DMG から `Arroxy.app` を `/Applications` にドラッグします。",
+  dl_macos_step1: "マウントした DMG から `Creelbox.app` を `/Applications` にドラッグします。",
   dl_macos_step2:
-    "Terminal を開き、`sudo xattr -dr com.apple.quarantine /Applications/Arroxy.app` を実行します。",
-  dl_macos_step3: "`open /Applications/Arroxy.app` を実行します。",
+    "Terminal を開き、`sudo xattr -dr com.apple.quarantine /Applications/Creelbox.app` を実行します。",
+  dl_macos_step3: "`open /Applications/Creelbox.app` を実行します。",
   dl_macos_step4:
-    "アプリのパスが異なる場合は、`/Applications/Arroxy.app` を実際のインストール先に置き換えてください。",
+    "アプリのパスが異なる場合は、`/Applications/Creelbox.app` を実際のインストール先に置き換えてください。",
   dl_macos_step5:
     "`sudo` が求めた場合は Mac のパスワードを入力します。",
   dl_macos_after:
-    "quarantine を削除すると、Arroxy は通常どおり開きます。",
+    "quarantine を削除すると、Creelbox は通常どおり開きます。",
   dl_macos_m2_h4: "Terminal を使う方法:",
   dl_macos_note:
     "macOS ビルドは Apple Silicon と Intel の CI ランナーで生成されます。問題が発生した場合は [issue を開いて](../../issues) ください — macOS ユーザーからのフィードバックが macOS のテストサイクルを積極的に形成します。",
@@ -340,9 +340,9 @@ export const ja = {
   dl_linux_arch_note: "**リリースページの Linux ダウンロードは x86_64 のみです。** ARM64 マシン（Raspberry Pi、Asahi Linux）では Flatpak はインストールできますが、起動時に `bwrap: execvp ldconfig: Exec format error` で失敗します。",
   dl_warning_h3: "警告が表示される理由",
   dl_warning_p1:
-    "Arroxy はオープンソースで GPLv3 ライセンスのソフトウェアです。Windows および macOS のビルドは**コード署名されていません** — Apple Developer ID と Windows EV のコード署名証明書はそれぞれ年間数百ドルかかり、個人プロジェクトでは自己負担になります。署名がない場合、Windows SmartScreen と macOS Gatekeeper は初回起動時に警告を表示します。これらの警告は*OS が発行元を認識していない*ことを意味するものであり、Arroxy がマルウェアであることを示すものではありません。",
+    "Creelbox はオープンソースで GPLv3 ライセンスのソフトウェアです。Windows および macOS のビルドは**コード署名されていません** — Apple Developer ID と Windows EV のコード署名証明書はそれぞれ年間数百ドルかかり、個人プロジェクトでは自己負担になります。署名がない場合、Windows SmartScreen と macOS Gatekeeper は初回起動時に警告を表示します。これらの警告は*OS が発行元を認識していない*ことを意味するものであり、Creelbox がマルウェアであることを示すものではありません。",
   dl_warning_p2:
-    "自分で Arroxy を検証する 3 つの方法（厳密さの高い順）：\n\n- **ソースコードを読む。** すべての行は [GitHub](https://github.com/antonio-orionus/Arroxy) にあり、[ソースからビルド](#tech)することもできます。\n- **SHA256 を確認する。** ダウンロードしたファイルを公開済みの [`SHA256SUMS`](../../releases/latest) と照合してください — 下記の[ダウンロードの検証](#verify)を参照。\n- **サードパーティのスキャンを実行する。** [VirusTotal](https://www.virustotal.com) にファイルをアップロード。",
+    "自分で Creelbox を検証する 3 つの方法（厳密さの高い順）：\n\n- **ソースコードを読む。** すべての行は [GitHub](https://github.com/MFayizE/Creelbox) にあり、[ソースからビルド](#tech)することもできます。\n- **SHA256 を確認する。** ダウンロードしたファイルを公開済みの [`SHA256SUMS`](../../releases/latest) と照合してください — 下記の[ダウンロードの検証](#verify)を参照。\n- **サードパーティのスキャンを実行する。** [VirusTotal](https://www.virustotal.com) にファイルをアップロード。",
 
   dl_win_first_h3: "Windows 初回起動",
   shot_smartscreen_more_alt:
@@ -351,33 +351,33 @@ export const ja = {
     'SmartScreen dialog after expanding More info, showing the "Run anyway" button',
   dl_win_defender_h4: "Windows Defender がファイルをフラグまたは削除した場合",
   dl_win_defender_p:
-    "Defender のヒューリスティックは、署名されていない NSIS インストーラーや Electron のポータブル版を不審として検出することがあります。Defender が `Arroxy-win-x64-Setup.exe` または `Arroxy-win-x64-Portable.exe` を隔離した場合は、**Windows Security → Virus & threat protection → Protection history** から復元し、**Manage settings → Add or remove exclusions** で Arroxy の実行ファイルを許可リストに追加してください。SmartScreen と同様に、トリガーとなるのは発行元署名の欠如であり、マルウェアの検出ではありません。",
+    "Defender のヒューリスティックは、署名されていない NSIS インストーラーや Electron のポータブル版を不審として検出することがあります。Defender が `Creelbox-win-x64-Setup.exe` または `Creelbox-win-x64-Portable.exe` を隔離した場合は、**Windows Security → Virus & threat protection → Protection history** から復元し、**Manage settings → Add or remove exclusions** で Creelbox の実行ファイルを許可リストに追加してください。SmartScreen と同様に、トリガーとなるのは発行元署名の欠如であり、マルウェアの検出ではありません。",
 
   dl_macos_first_h3: "macOS 初回起動",
   dl_macos_intro:
-    "Arroxy はまだ macOS 向けにコード署名されていないため、DMG からインストールした後に Gatekeeper が *\"Arroxy.app is damaged and can't be opened\"* という怖いダイアログを表示することがあります。これは macOS が未署名アプリを quarantine したという意味で、アプリのファイルが実際に壊れているわけではありません。現在の macOS では Terminal を使う方法が確実です:",
+    "Creelbox はまだ macOS 向けにコード署名されていないため、DMG からインストールした後に Gatekeeper が *\"Creelbox.app is damaged and can't be opened\"* という怖いダイアログを表示することがあります。これは macOS が未署名アプリを quarantine したという意味で、アプリのファイルが実際に壊れているわけではありません。現在の macOS では Terminal を使う方法が確実です:",
   dl_macos_sequoia_h4: "現在の macOS 向け Terminal 修正",
   dl_macos_sequoia_intro:
-    "Arroxy を Applications にコピーしたあと Terminal を使います:",
+    "Creelbox を Applications にコピーしたあと Terminal を使います:",
   dl_macos_sequoia_step1:
-    "マウントした DMG から `Arroxy.app` を `/Applications` にドラッグ。",
+    "マウントした DMG から `Creelbox.app` を `/Applications` にドラッグ。",
   dl_macos_sequoia_step2:
     "Terminal を開き、次の 2 つのコマンドを実行します:",
   dl_macos_sequoia_step3:
-    "Arroxy を起動するには `open /Applications/Arroxy.app` を実行します。",
+    "Creelbox を起動するには `open /Applications/Creelbox.app` を実行します。",
   dl_macos_sequoia_step4:
-    "アプリのパスが異なる場合は、`/Applications/Arroxy.app` を実際のインストール先に置き換えてください。",
+    "アプリのパスが異なる場合は、`/Applications/Creelbox.app` を実際のインストール先に置き換えてください。",
   dl_macos_sonoma_h4: "古い macOS 向け Terminal 修正",
   dl_macos_sonoma_step1:
-    "マウントした DMG から `Arroxy.app` を `/Applications` にドラッグ。",
+    "マウントした DMG から `Creelbox.app` を `/Applications` にドラッグ。",
   dl_macos_sonoma_step2:
-    "Terminal を開き、`/Applications/Arroxy.app` から quarantine を削除します。",
+    "Terminal を開き、`/Applications/Creelbox.app` から quarantine を削除します。",
   dl_macos_sonoma_step3:
-    "quarantine を削除したら、Terminal または Finder から Arroxy を起動します。",
+    "quarantine を削除したら、Terminal または Finder から Creelbox を起動します。",
   dl_macos_damaged_h4:
     "Gatekeeper quarantine の修正",
   dl_macos_damaged_p:
-    "最初のコマンドは、インストール済みの Arroxy から quarantine 属性を削除します。2 つ目はアプリを起動します。`sudo` は Mac のパスワードを求めることがあります。Terminal は入力中の文字を表示しません。",
+    "最初のコマンドは、インストール済みの Creelbox から quarantine 属性を削除します。2 つ目はアプリを起動します。`sudo` は Mac のパスワードを求めることがあります。Terminal は入力中の文字を表示しません。",
   dl_macos_arch_note:
     "**Apple Silicon vs Intel：** M シリーズ Mac（M1 / M2 / M3 / M4）では `arm64` DMG をダウンロード。Intel Mac では `x64` DMG をダウンロード。誤ったビルドも Rosetta 経由で動作しますが、速度は明らかに遅くなります。",
 
@@ -401,9 +401,9 @@ export const ja = {
     "ダウンロードは [yt-dlp](https://github.com/yt-dlp/yt-dlp) 経由で YouTube から選択したフォルダへ直接取得されます — サードパーティのサーバーは経由しません。視聴履歴、ダウンロード履歴、URL、ファイルの内容はすべてあなたのデバイスに留まります。",
   faq_q1: "本当に無料ですか？",
   faq_a1: "はい — GPLv3 ライセンス、プレミアム層なし、機能ゲートなし。",
-  faq_q11: "Arroxy は他の yt-dlp GUI と何が違いますか？",
+  faq_q11: "Creelbox は他の yt-dlp GUI と何が違いますか？",
   faq_a11:
-    "無料の yt-dlp GUI の多くは、リンクを受け取るだけのラッパーです。Arroxy には、YouTube やほかのサイトを開けるアプリ組み込みのブラウザー **探索** があります。リンクをコピーせずに閲覧しながらダウンロードでき、そこで一度サインインすれば、Cookie をエクスポートすることなく、非公開動画など、アカウントで視聴できる動画や、「後で見る」「高く評価した動画」のリストもダウンロードできます。詳しくは[なぜ Arroxy？](#why)をご覧ください。",
+    "無料の yt-dlp GUI の多くは、リンクを受け取るだけのラッパーです。Creelbox には、YouTube やほかのサイトを開けるアプリ組み込みのブラウザー **探索** があります。リンクをコピーせずに閲覧しながらダウンロードでき、そこで一度サインインすれば、Cookie をエクスポートすることなく、非公開動画など、アカウントで視聴できる動画や、「後で見る」「高く評価した動画」のリストもダウンロードできます。詳しくは[なぜ Creelbox？](#why)をご覧ください。",
   faq_q2: "どの動画品質をダウンロードできますか？",
   faq_a2:
     "YouTube が提供するすべて：8K（4320p）、4K UHD（2160p）、1440p、1080p、720p、480p、360p、音声のみ。60 fps と HDR ストリームはそのまま保存され、ステップ式のダウンロードでは解像度ごとに AV1、VP9、H.264 を選べます。",
@@ -412,13 +412,13 @@ export const ja = {
     "はい。形式メニューで*音声のみ*を選び、MP3、M4A/AAC、Opus、WAV を選択できます。",
   faq_q4: "YouTube アカウントが必要な動画はどうやってダウンロードしますか？",
   faq_a4:
-    "「探索」タブで一度サインインしてください。すると Arroxy は、アカウントで視聴できる非公開動画、年齢確認済みアカウントなら年齢制限付き動画、「後で見る」や「高く評価した動画」のリストもダウンロードできます。サインインはアカウントで解決できる理由でダウンロードに失敗したときだけ使われ、それ以外は従来どおりダウンロードされます。これは Cookie 設定の **探索サインイン** で、先頭に表示され「おすすめ」と示されており、初めて探索を開いたときに Arroxy が自動で選択します。yt-dlp の wiki は [サインイン状態での自動化が Google アカウントにフラグを立てる可能性がある](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies) と注意しているため、サブアカウントの利用が安全です。",
+    "「探索」タブで一度サインインしてください。すると Creelbox は、アカウントで視聴できる非公開動画、年齢確認済みアカウントなら年齢制限付き動画、「後で見る」や「高く評価した動画」のリストもダウンロードできます。サインインはアカウントで解決できる理由でダウンロードに失敗したときだけ使われ、それ以外は従来どおりダウンロードされます。これは Cookie 設定の **探索サインイン** で、先頭に表示され「おすすめ」と示されており、初めて探索を開いたときに Creelbox が自動で選択します。yt-dlp の wiki は [サインイン状態での自動化が Google アカウントにフラグを立てる可能性がある](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies) と注意しているため、サブアカウントの利用が安全です。",
   faq_q5: "YouTube が変更したら使えなくなりますか？",
   faq_a5:
-    "yt-dlp は起動時に自動更新され、YouTube に変更があれば Arroxy も迅速に修正をリリースします。ダウンロードにサインインが必要な場合は、探索でサインインしていれば Arroxy がそのサインインを使い、Cookie 設定ではファイルやブラウザーの Cookie も利用できます。",
-  faq_q6: "Arroxy は何言語に対応していますか？",
+    "yt-dlp は起動時に自動更新され、YouTube に変更があれば Creelbox も迅速に修正をリリースします。ダウンロードにサインインが必要な場合は、探索でサインインしていれば Creelbox がそのサインインを使い、Cookie 設定ではファイルやブラウザーの Cookie も利用できます。",
+  faq_q6: "Creelbox は何言語に対応していますか？",
   faq_a6:
-    "すぐに使える {{LANG_COUNT}} 言語: {{LANG_NAME_LIST}}。 Arroxy は初回起動時にオペレーティング システムの言語を自動検出し、ツールバーの言語ピッカーからいつでも切り替えられます。 Runtime locale JSON は src/shared/i18n/locales/ にあり、翻訳者向けの PO catalog は i18n/locales/ にあります。貢献するには GitHub で PR を開いてください。",
+    "すぐに使える {{LANG_COUNT}} 言語: {{LANG_NAME_LIST}}。 Creelbox は初回起動時にオペレーティング システムの言語を自動検出し、ツールバーの言語ピッカーからいつでも切り替えられます。 Runtime locale JSON は src/shared/i18n/locales/ にあり、翻訳者向けの PO catalog は i18n/locales/ にあります。貢献するには GitHub で PR を開いてください。",
   faq_q7: "他に何かインストールが必要ですか？",
   faq_a7:
     "いいえ。yt-dlp、ffmpeg、ffprobe は初回起動時に自動ダウンロードされ、マシンにキャッシュされます。それ以降は追加のセットアップ不要です。",
@@ -427,7 +427,7 @@ export const ja = {
     "はい、どちらも対応しています。プレイリストまたはチャンネルのURL（例: `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`）を貼り付け、スキャンする件数を選んでから、リスト全体をキューに入れるか特定の動画を選べます。日付範囲フィルターは近日対応予定です。",
   faq_q9: "macOS で「アプリが壊れている」と表示される — どうすれば？",
   faq_a9:
-    "これは macOS Gatekeeper が未署名のアプリをブロックしているだけで、実際の破損ではありません。quarantine を削除して Arroxy を起動する Terminal コマンドは [macOS first launch](#macos-first-launch) を参照してください。",
+    "これは macOS Gatekeeper が未署名のアプリをブロックしているだけで、実際の破損ではありません。quarantine を削除して Creelbox を起動する Terminal コマンドは [macOS first launch](#macos-first-launch) を参照してください。",
   faq_q10: "YouTube の動画をダウンロードするのは合法ですか？",
   faq_a10:
     "お住まいの国やダウンロードする内容によって異なります。ダウンロードしてよいのは、ご自身が権利を持つコンテンツ、ダウンロードが許諾されているコンテンツ、またはお住まいの国の法律で複製が認められているコンテンツだけです。YouTube の[利用規約](https://www.youtube.com/t/terms)およびお住まいの地域の著作権法を守る責任はご自身にあります。[利用規約](#terms)もご覧ください。",
@@ -448,15 +448,15 @@ export const ja = {
   plan_r5_name: "**スケジュールダウンロード**",
   plan_r5_desc: "設定した時刻にキューを開始（夜間実行など）",
   plan_r9_name: "**AUR パッケージ**",
-  plan_r9_desc: "Arch Linux と Omarchy に `yay -S arroxy-bin` でインストール",
+  plan_r9_desc: "Arch Linux と Omarchy に `yay -S creelbox-bin` でインストール",
   plan_cta:
     "機能のアイデアがありますか？[リクエストを開いてください](../../issues) — コミュニティの意見が優先順位を決めます。",
   tech_content: TECH_CONTENT,
-  support_h2: "Arroxy を支援する",
-  support_line: "Arroxy は無料で GPLv3 ライセンスです。広告もトラッキングも有料版もありません。時間の節約に役立っているなら、Bitcoin、Tron、または Ethereum で開発を支援できます。アドレスは [DONATE.md](DONATE.md) に記載しており、これが唯一の公式な情報源です。Arroxy がメールやダイレクトメッセージでアドレスをお送りすることは決してありません。リポジトリへのスター、バグ報告、翻訳の改善も同じくらい助けになります。",
+  support_h2: "Creelbox を支援する",
+  support_line: "Creelbox は無料で GPLv3 ライセンスです。広告もトラッキングも有料版もありません。時間の節約に役立っているなら、Bitcoin、Tron、または Ethereum で開発を支援できます。アドレスは [DONATE.md](DONATE.md) に記載しており、これが唯一の公式な情報源です。Creelbox がメールやダイレクトメッセージでアドレスをお送りすることは決してありません。リポジトリへのスター、バグ報告、翻訳の改善も同じくらい助けになります。",
   tos_h2: "利用規約",
   tos_note:
-    "Arroxy は個人的・私的利用のみを目的としたツールです。ダウンロードが YouTube の[利用規約](https://www.youtube.com/t/terms)およびあなたの法域の著作権法に準拠することはあなた自身の責任です。権利を持たないコンテンツのダウンロード・複製・配布に Arroxy を使用しないでください。開発者は誤用に対して一切の責任を負いません。",
+    "Creelbox は個人的・私的利用のみを目的としたツールです。ダウンロードが YouTube の[利用規約](https://www.youtube.com/t/terms)およびあなたの法域の著作権法に準拠することはあなた自身の責任です。権利を持たないコンテンツのダウンロード・複製・配布に Creelbox を使用しないでください。開発者は誤用に対して一切の責任を負いません。",
   footer_credit:
     'GPLv3 ライセンス · <a href="https://x.com/OrionusAI">@OrionusAI</a> が心を込めて制作',
 };

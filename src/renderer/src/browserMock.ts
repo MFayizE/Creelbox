@@ -29,7 +29,7 @@ import {createExploreMock} from './dev/exploreMock.js'
 import {createSiteRequestsMock} from './dev/siteRequestsMock.js'
 import {showcaseProbe, showcaseQueueItem} from './dev/showcaseContent.js'
 
-const BROWSER_MOCK_LAUNCH_STORAGE_KEY = 'arroxy:browserMockLaunch'
+const BROWSER_MOCK_LAUNCH_STORAGE_KEY = 'creelbox:browserMockLaunch'
 
 function isBrowserMockLaunchMode(value: string | null): value is BrowserMockLaunchMode {
 	return value != null && (BROWSER_MOCK_LAUNCH_MODES as readonly string[]).includes(value)
@@ -114,7 +114,7 @@ export function installBrowserMock(): void {
 	const knobs = readKnobs(location)
 	const launchMode = readBrowserMockLaunchMode()
 	const scenarioState = buildScenarioAppApiState(readBrowserMockScenario(), readUrlParams(location), knobs)
-	window.__arroxyBrowserMockShowStartupSplash = shouldShowBrowserMockStartupSplash({launchMode, warmUp: scenarioState.warmUp})
+	window.__creelboxBrowserMockShowStartupSplash = shouldShowBrowserMockStartupSplash({launchMode, warmUp: scenarioState.warmUp})
 
 	// Apply theme immediately so the first render uses the right colour scheme.
 	applyThemeLive(knobs.theme)
@@ -161,7 +161,7 @@ export function installBrowserMock(): void {
 		siteRequestsMock.hold([0, 1].map(index => ({owner: `probe-waiting-${index}`, site: 'youtube'})))
 	}
 
-	window.__arroxyMockEmitClipboardUrl = url => {
+	window.__creelboxMockEmitClipboardUrl = url => {
 		clipboardUrlListeners.forEach(listener => listener(url))
 	}
 
@@ -512,13 +512,13 @@ export function installBrowserMock(): void {
 			},
 			saveDiagnostics: () => {
 				console.log('[mock] saveDiagnostics')
-				return Promise.resolve({ok: true, data: {path: '/home/user/Downloads/arroxy-diagnostics-mock.txt'}} as const)
+				return Promise.resolve({ok: true, data: {path: '/home/user/Downloads/creelbox-diagnostics-mock.txt'}} as const)
 			}
 		},
 
 		dialog: {
 			chooseFolder: async () => {
-				const paths = ['/home/user/Downloads', '/home/user/Videos', '/home/user/Desktop', '/tmp/arroxy-downloads']
+				const paths = ['/home/user/Downloads', '/home/user/Videos', '/home/user/Desktop', '/tmp/creelbox-downloads']
 				const path = paths[Math.floor(Math.random() * paths.length)]
 				await delay(200)
 				return {ok: true, data: {path}}

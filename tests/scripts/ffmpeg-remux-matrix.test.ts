@@ -120,14 +120,14 @@ describe('remux matrix argv', () => {
 		expect(planInvocation(find('subtitles/vp9-dash+opus.webm'), layout).argv).not.toContain('mov_text')
 	})
 
-	it("runs Arroxy's own subtitle mux on the yt-dlp output", () => {
+	it("runs Creelbox's own subtitle mux on the yt-dlp output", () => {
 		const argv = planInvocation(find('app-subtitles-cover/vp9-hls+aac.mp4'), layout).argv
 		expect(argv.slice(0, 5)).toEqual(['-y', '-i', work('thumbnail__vp9-hls+aac.temp.mp4'), '-i', fx('subtitles.en.srt')])
 		expect(argv).toEqual(expect.arrayContaining(['-attach', work('app-cover-extract__vp9-hls+aac.muxing-cover.jpg'), '-c:s', 'srt']))
 		expect(argv.at(-1)).toBe(work('app-subtitles-cover__vp9-hls+aac.muxing.mkv'))
 	})
 
-	it("names Arroxy's subtitle track as yt-dlp does", () => {
+	it("names Creelbox's subtitle track as yt-dlp does", () => {
 		const argv = planInvocation(find('app-subtitles/vp9-hls+aac.mp4'), layout).argv
 		expect(argv).toEqual(expect.arrayContaining(['-metadata:s:s:0', 'handler_name=English', '-metadata:s:s:0', 'title=English']))
 	})
@@ -223,7 +223,7 @@ describe('remux matrix output checks', () => {
 		expect(verifyProbe(subtitles, probe([vp9, aac, {...movText, tags: {language: 'und'}}]))).toEqual(['expected one mov_text subtitle in eng, got mov_text (und)'])
 	})
 
-	it("checks the title of Arroxy's subtitle track", () => {
+	it("checks the title of Creelbox's subtitle track", () => {
 		const appSubtitles = expectationFor(find('app-subtitles/vp9-hls+aac.mp4'))
 		const subrip = {codec_type: 'subtitle', codec_name: 'subrip', tags: {language: 'eng', title: 'English'}}
 		expect(verifyProbe(appSubtitles, probe([vp9, aac, subrip]))).toEqual([])
@@ -233,8 +233,8 @@ describe('remux matrix output checks', () => {
 	it('checks the title and chapter count, matching tag names in any case', () => {
 		const metadata = expectationFor(find('metadata/vp9-dash+opus.webm'))
 		const opus = {...aac, codec_name: 'opus'}
-		expect(verifyProbe(metadata, probe([vp9, opus], {duration: '2.0', tags: {TITLE: 'Arroxy remux matrix'}}, [{}, {}]))).toEqual([])
-		expect(verifyProbe(metadata, probe([vp9, opus], {duration: '2.0', tags: {title: 'Arroxy remux matrix'}}, [{}]))).toEqual(['1 chapters, expected 2'])
+		expect(verifyProbe(metadata, probe([vp9, opus], {duration: '2.0', tags: {TITLE: 'Creelbox remux matrix'}}, [{}, {}]))).toEqual([])
+		expect(verifyProbe(metadata, probe([vp9, opus], {duration: '2.0', tags: {title: 'Creelbox remux matrix'}}, [{}]))).toEqual(['1 chapters, expected 2'])
 	})
 
 	it('rejects output that is not ffprobe JSON', () => {

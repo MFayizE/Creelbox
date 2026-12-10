@@ -3,7 +3,7 @@
 		"button": "Honi buruz",
 		"githubLink": "GitHub",
 		"licenseLine": "GPLv3 · Antonio Orionus-ek egina",
-		"openTitle": "Arroxy-ri buruz",
+		"openTitle": "Creelbox-ri buruz",
 		"tagline": "YouTube eta beste 2000+ gunetarako deskargatzaile azkar eta atsegina.",
 		"thirdPartyNotices": "Ikusi hirugarrenen oharrak",
 		"websiteLink": "Webgunea"
@@ -17,7 +17,7 @@
 	},
 	"app": {
 		"feedback": "Iritzia",
-		"feedbackNudge": "Arroxy gustatzen zaizu? Zure iritzia entzutea maite nuke! 💬",
+		"feedbackNudge": "Creelbox gustatzen zaizu? Zure iritzia entzutea maite nuke! 💬",
 		"logs": "Erregistroak",
 		"saveDiagnostics": "Gorde diagnostiko-fitxategia",
 		"saveDiagnosticsDescription": "Zure erregistroak eta aplikazioaren xehetasunak fitxategi bakar batean jartzen ditu Deskargak karpetan, GitHub-eko arazo-txosten bati erantsi ahal izateko. Zure erabiltzaile-karpetaren izena kentzen da; bideoen estekak eta izenburuak mantendu egiten dira.",
@@ -37,14 +37,14 @@
 	},
 	"dialogs": {
 		"closeToTray": {
-			"detail": "Arroxy martxan jarraitzen du eta aktibo dauden deskargak amaitzen ditu. Aldaketa hau geroago egin dezakezu Ezarpen aurreratuetan.",
+			"detail": "Creelbox martxan jarraitzen du eta aktibo dauden deskargak amaitzen ditu. Aldaketa hau geroago egin dezakezu Ezarpen aurreratuetan.",
 			"hide": "Ezkutatu erretiluan",
-			"message": "Arroxy sistema-erretiluan ezkutatu nahi duzu itxi egitean?",
+			"message": "Creelbox sistema-erretiluan ezkutatu nahi duzu itxi egitean?",
 			"quit": "Irten",
 			"remember": "Ez galdetu berriro"
 		},
 		"quitWithActiveDownloads": {
-			"continueDetail": "Zure ilara gordetzen da, eta deskargek utzi zuten tokitik jarraitzen dute Arroxy berriro irekitzen duzunean.",
+			"continueDetail": "Zure ilara gordetzen da, eta deskargek utzi zuten tokitik jarraitzen dute Creelbox berriro irekitzen duzunean.",
 			"keep": "Jarraitu deskargatzen",
 			"message_one": "{{count}} deskarga abian",
 			"message_other": "{{count}} deskarga abian",
@@ -52,7 +52,7 @@
 		},
 		"rendererCrashed": {
 			"detail": "Errendatze-prozesuak huts egin du ({{reason}}). Birkargatu berriro saiatzeko.",
-			"message": "Arroxy-k arazo bat izan du",
+			"message": "Creelbox-k arazo bat izan du",
 			"quit": "Irten",
 			"reload": "Birkargatu"
 		}
@@ -60,35 +60,35 @@
 	"donate": {
 		"copied": "Kopiatu da!",
 		"copyAddress": "Kopiatu helbidea",
-		"description": "Arroxy doakoa eta kode irekikoa da, iragarkirik eta ordainpeko mailarik gabe. Dohaintzak aukerakoak dira eta ez dute ibilbide-orrian eragin handiagorik ematen.",
+		"description": "Creelbox doakoa eta kode irekikoa da, iragarkirik eta ordainpeko mailarik gabe. Dohaintzak aukerakoak dira eta ez dute ibilbide-orrian eragin handiagorik ematen.",
 		"footerLabel": "Lagundu",
-		"footerTooltip": "Lagundu Arroxy",
+		"footerTooltip": "Lagundu Creelbox",
 		"qrAlt": "Dohaintza-helbidearen QR kodea ({{coin}})",
-		"title": "Lagundu Arroxy",
+		"title": "Lagundu Creelbox",
 		"warning": "Kriptografiazko ordainketak ezin dira atzera egin. Bidali erakusten den sarean bakarrik, eta konparatu helbide osoa."
 	},
 	"errors": {
 		"noSubtitlesIn": "Bideo honek ez du azpititulurik hizkuntza hauetan: {{languages}}.",
 		"ytdlp": {
 			"ageRestricted": "Bideo honek adin-murrizketa du eta ezin da deskargatu saioa hasita duen konturik gabe.",
-			"botBlock": "Gunearen bot-babesak deskarga hau geldiarazi du. Itxaron pixka bat eta saiatu berriro, edo deskargatu bideo gutxiago aldi berean. Huts egiten jarraitzen badu, gunearen aldetik aldi baterako aldaketa bat izan daiteke — Arroxy-k abioan eguneratzen du bere deskarga-motorra, beraz konponketa automatikoki iristen da argitaratu bezain laster.",
-			"chunkTransferFailure": "Zerbitzariak deskarga erdian eten du behin eta berriz, eta Arroxy-k berriro saiatu ondoren amore eman du. Normalean bideo-formaturik handienetan gertatzen da (4K HDR / bit-tasa altuko VP9). Saiatu berriro, aldatu sarea/VPNa edo aukeratu bereizmen txikiagoko formatu bat.",
-			"drmProtected": "Bideo hau DRM bidez babestuta dago. Arroxy-k ezin du DRMa kendu, beraz fitxategia ezin da deskargatu.",
+			"botBlock": "Gunearen bot-babesak deskarga hau geldiarazi du. Itxaron pixka bat eta saiatu berriro, edo deskargatu bideo gutxiago aldi berean. Huts egiten jarraitzen badu, gunearen aldetik aldi baterako aldaketa bat izan daiteke — Creelbox-k abioan eguneratzen du bere deskarga-motorra, beraz konponketa automatikoki iristen da argitaratu bezain laster.",
+			"chunkTransferFailure": "Zerbitzariak deskarga erdian eten du behin eta berriz, eta Creelbox-k berriro saiatu ondoren amore eman du. Normalean bideo-formaturik handienetan gertatzen da (4K HDR / bit-tasa altuko VP9). Saiatu berriro, aldatu sarea/VPNa edo aukeratu bereizmen txikiagoko formatu bat.",
+			"drmProtected": "Bideo hau DRM bidez babestuta dago. Creelbox-k ezin du DRMa kendu, beraz fitxategia ezin da deskargatu.",
 			"formatUnavailable": "Bideo honek jada ez du aukeratu duzun formatua eskaintzen. Itsatsi esteka berriro eta aukeratu orain eskaintzen dituen formatuen artean.",
 			"geoBlocked": "Bideo hau ez dago eskuragarri zure eskualdean.",
 			"ipBlock": "Gunea konexio honen eskaerak blokeatzen ari da. Saiatu berriro geroago.",
 			"loginRequired": "Bideo honek saioa hasita duen konturen bat behar du.",
-			"missingDependency": "Arroxy-k ezin izan du FFmpeg edo FFprobe aurkitu. Exekutatu konfigurazioa berriro edo ezarri FFmpeg kokalekua, eta saiatu deskarga berriro.",
+			"missingDependency": "Creelbox-k ezin izan du FFmpeg edo FFprobe aurkitu. Exekutatu konfigurazioa berriro edo ezarri FFmpeg kokalekua, eta saiatu deskarga berriro.",
 			"network": "Sare-errorea. Egiaztatu konexioa eta saiatu berriro.",
 			"noSubtitles": "Bideo honek ez du azpititulurik eskatutako hizkuntzetan.",
 			"outOfDiskSpace": "Ez dago diskoan leku nahikorik. Libratu lekua eta saiatu berriro.",
-			"outputNotWritable": "Arroxy-k ezin du deskargen karpetan idatzi. Baliteke irakurtzeko soilik izatea, blokeatutako unitate batean egotea edo sistemaren pribatutasun-ezarpenek blokeatuta egotea. Aukeratu beste karpeta bat edo baimendu sarbidea, eta saiatu berriro.",
-			"parse": "Ezin izan da gunearen erantzuna aztertu. Baliteke gunea bideoak zerbitzatzeko modua aldatu izana. Arroxy-k abioan eguneratzen du deskarga-motorra — saiatu berriro minutu batzuk barru, konponbidea kaleratu ondoren.",
+			"outputNotWritable": "Creelbox-k ezin du deskargen karpetan idatzi. Baliteke irakurtzeko soilik izatea, blokeatutako unitate batean egotea edo sistemaren pribatutasun-ezarpenek blokeatuta egotea. Aukeratu beste karpeta bat edo baimendu sarbidea, eta saiatu berriro.",
+			"parse": "Ezin izan da gunearen erantzuna aztertu. Baliteke gunea bideoak zerbitzatzeko modua aldatu izana. Creelbox-k abioan eguneratzen du deskarga-motorra — saiatu berriro minutu batzuk barru, konponbidea kaleratu ondoren.",
 			"postprocessFailure": "Deskarga amaitu da, baina postprozesuak (batzea / muxing-a / bihurketa) huts egin du. Askotan ffmpeg-eko aldi bateko arazo bat izaten da — saiatu berriro, eta jarraitzen badu, probatu formatu-konbinazio ezberdin bat.",
 			"rateLimit": "Gunea konexio honen eskaerak mugatzen ari da.",
 			"unavailable": "Bideo hau ez dago eskuragarri — baliteke pribatua izatea, ezabatua izatea edo eskualdez blokeatuta egotea.",
 			"unknown": "Deskargak huts egin du. Ikusi beheko irteera gordina.",
-			"unsupportedUrl": "Arroxy-k ez du URL hau onartzen. Probatu beste gune bateko esteka bat."
+			"unsupportedUrl": "Creelbox-k ez du URL hau onartzen. Probatu beste gune bateko esteka bat."
 		}
 	},
 	"explore": {
@@ -132,9 +132,9 @@
 		"notice": {
 			"body": "Bilatu bideo bat YouTube-n edo beste edozein gunetan eta deskargatu hemendik — estekak kopiatu beharrik gabe. Hasi saioa gune batean hemen, kontu bat behar duten bideoak deskargatzeko.",
 			"continue": "Jarraitu",
-			"riskBody": "YouTube bezalako guneek Arroxy bezalako deskarga-tresnekin erabilitako kontuak markatu — eta batzuetan kanporatu — ditzakete. Erabili galtzeko prest zauden kontu bat, ez zure kontu nagusia.",
+			"riskBody": "YouTube bezalako guneek Creelbox bezalako deskarga-tresnekin erabilitako kontuak markatu — eta batzuetan kanporatu — ditzakete. Erabili galtzeko prest zauden kontu bat, ez zure kontu nagusia.",
 			"riskTitle": "Hasi saioa bigarren mailako kontu batekin",
-			"title": "Arakatu weba Arroxy-ren barruan bertan"
+			"title": "Arakatu weba Creelbox-ren barruan bertan"
 		},
 		"nudge": {
 			"browser": "Deskargek zure nabigatzailearen cookie-ak erabiltzen dituzte, ez Esploratu fitxako saioa.",
@@ -144,7 +144,7 @@
 			"useExplore": "Erabili Esploratu fitxako saioa"
 		},
 		"settings": {
-			"description": "Arakatu YouTube edo beste edozein gune Arroxy-ren barruan, eta hasi saioa kontu bat behar duten bideoetarako.",
+			"description": "Arakatu YouTube edo beste edozein gune Creelbox-ren barruan, eta hasi saioa kontu bat behar duten bideoetarako.",
 			"idleUnload": "Libratu memoria kanpoan zaudenean",
 			"idleUnloadDescription": "Beste fitxa batean 5 minutu eman ondoren, YouTube-ren hasiera- edo bilaketa-orria ixten du. Itzultzean birkargatu egiten da, eta segundo batzuk behar ditu.",
 			"searchEngine": "Bilatzailea",
@@ -226,7 +226,7 @@
 			"too-long": "Txantiloia luzeegia da.",
 			"unknown-token": "Token ezezaguna: {{token}}."
 		},
-		"idEndingWarning": "Amaitu izena [{id}] jarrita, Arroxy-k dagoeneko deskargatutako erreprodukzio-zerrendako elementuak antzeman eta .m3u erreprodukzio-zerrendak sor ditzan.",
+		"idEndingWarning": "Amaitu izena [{id}] jarrita, Creelbox-k dagoeneko deskargatutako erreprodukzio-zerrendako elementuak antzeman eta .m3u erreprodukzio-zerrendak sor ditzan.",
 		"label": "Fitxategi-izenaren txantiloia",
 		"m3uDisabledIdEnding": "Ez dago erabilgarri, zure fitxategi-izenaren txantiloiak ez duelako [{id}] amaieran edo deskargak karpetetan sailkatzen dituelako.",
 		"previewPlaylist": "Erreprodukzio-zerrenda batean",
@@ -258,12 +258,12 @@
 		"folderSelectFailed": "Ezin izan da karpeta-hautatzailea ireki.",
 		"hotkey": {
 			"alreadyQueued": "Jada ilaran dago — ez da kopiarik gehitu",
-			"cookiesSetup": "Amaitu Arroxy-n cookie-en konfigurazioa eta saiatu berriro",
+			"cookiesSetup": "Amaitu Creelbox-n cookie-en konfigurazioa eta saiatu berriro",
 			"invalidClipboard": "Ez dago estekarik arbelean — kopiatu bat lehenik",
-			"multipleUrls": "Esteka anitz kopiatu dira — erabili Arroxy-ko URL masiboak",
-			"needsReview": "Esteka horrek zure aukera behar du — ikusi Deskargak Arroxy-n",
+			"multipleUrls": "Esteka anitz kopiatu dira — erabili Creelbox-ko URL masiboak",
+			"needsReview": "Esteka horrek zure aukera behar du — ikusi Deskargak Creelbox-n",
 			"queued": "Deskarga ilaran jarri da arbeletik",
-			"submissionFailed": "Ezin izan da esteka hori gehitu — saiatu berriro Arroxy-n"
+			"submissionFailed": "Ezin izan da esteka hori gehitu — saiatu berriro Creelbox-n"
 		},
 		"playlistFolderRejected": "Karpeta hori ezin da erreprodukzio-zerrenda honetarako erabili.",
 		"queue": {
@@ -430,7 +430,7 @@
 			"statusRunning": "Deskargatzen",
 			"subtitleLanguagesMissing": "Azpititulurik ez hizkuntza hauetan: {{languages}}",
 			"waitingForSite": "{{site}} gunearen zain, {{time}} arte",
-			"waitingHint": "{{site}} gunea konexio honen eskaerak mugatzen ari da. Arroxy-k esteka honen xehetasunak {{time}} ondoren eskuratzen ditu, muga garbitu dadin."
+			"waitingHint": "{{site}} gunea konexio honen eskaerak mugatzen ari da. Creelbox-k esteka honen xehetasunak {{time}} ondoren eskuratzen ditu, muga garbitu dadin."
 		},
 		"listOffer": {
 			"dismiss": "Baztertu",
@@ -489,7 +489,7 @@
 		"continue": "Jarraitu",
 		"description": "Eguneratze berri bat exekutatzen ari zara. Hona hemen nabarmenenak.",
 		"fullNotes": "Bertsio-ohar osoak ↗",
-		"title": "Arroxy-ren berrikuntzak: {{version}}"
+		"title": "Creelbox-ren berrikuntzak: {{version}}"
 	},
 	"repair": {
 		"actions": {
@@ -508,12 +508,12 @@
 				"title": "Tresna bat ez dabil behar bezala"
 			},
 			"blockedOrQuarantined": {
-				"body": "Baimendu Arroxy zure antibirusean edo SmartScreen-en, eta saiatu berriro.",
+				"body": "Baimendu Creelbox zure antibirusean edo SmartScreen-en, eta saiatu berriro.",
 				"title": "Zure antibirusak tresna bat blokeatu du"
 			},
 			"downloadFailed": {
 				"body": "Egiaztatu zure Interneteko konexioa eta saiatu berriro.",
-				"title": "Ezin izan da Arroxy-k behar duena deskargatu"
+				"title": "Ezin izan da Creelbox-k behar duena deskargatu"
 			},
 			"extractFailed": {
 				"body": "Saiatu berriro berriz deskargatzeko.",
@@ -529,7 +529,7 @@
 			},
 			"permissionDenied": {
 				"body": "Saiatu berriro. Jarraitzen badu, aukeratu behean fidagarri jotzen duzun kopia bat.",
-				"title": "Zure sistemak ez dio Arroxy-ri tresna bat exekutatzen uzten"
+				"title": "Zure sistemak ez dio Creelbox-ri tresna bat exekutatzen uzten"
 			},
 			"spawnFailed": {
 				"body": "Saiatu berriro. Jarraitzen badu, aukeratu behean funtzionatzen duen kopia bat.",
@@ -558,12 +558,12 @@
 			"winget": "WinGet-ekin instalatzen… Minutu batzuk behar ditzake."
 		},
 		"manual": {
-			"intro": "Zuzendu Arroxy dagoeneko dituzun kopietara, edo instalatu beste modu batean.",
+			"intro": "Zuzendu Creelbox dagoeneko dituzun kopietara, edo instalatu beste modu batean.",
 			"linuxHint": "yt-dlp eta ffmpeg zure pakete-kudeatzailearekin ere instala ditzakezu, eta gero egin klik «Saiatu berriro» aukeran.",
 			"toggle": "Konfiguratu eskuz"
 		},
 		"stopped": {
-			"body": "Saiatu berriro, edo zuzendu Arroxy behean dagoeneko dituzun tresnetara.",
+			"body": "Saiatu berriro, edo zuzendu Creelbox behean dagoeneko dituzun tresnetara.",
 			"title": "Konfigurazioa gelditu da"
 		},
 		"title": "Konfigurazioak zure laguntza behar du"
@@ -672,12 +672,12 @@
 	"share": {
 		"copied": "Kopiatu da!",
 		"copyLink": "Kopiatu esteka",
-		"defaultMessage": "Arroxy — Windows, macOS eta Linux-erako bideo-deskargatzaile librea eta kode irekikoa. YouTube, Vimeo, Twitch eta 2000+ guneekin funtzionatzen du.\n4K · HDR · MP3 · Shorts · Azpitituluak · SponsorBlock",
-		"description": "Arroxy doakoa eta kode irekikoa da. Partekatzeak jende gehiagok ezagutzen laguntzen du.",
+		"defaultMessage": "Creelbox — Windows, macOS eta Linux-erako bideo-deskargatzaile librea eta kode irekikoa. YouTube, Vimeo, Twitch eta 2000+ guneekin funtzionatzen du.\n4K · HDR · MP3 · Shorts · Azpitituluak · SponsorBlock",
+		"description": "Creelbox doakoa eta kode irekikoa da. Partekatzeak jende gehiagok ezagutzen laguntzen du.",
 		"footerLabel": "Partekatu",
-		"footerTooltip": "Partekatu Arroxy",
-		"shareAction": "Partekatu Arroxy",
-		"title": "Partekatu Arroxy"
+		"footerTooltip": "Partekatu Creelbox",
+		"shareAction": "Partekatu Creelbox",
+		"title": "Partekatu Creelbox"
 	},
 	"splash": {
 		"cancel": "Arazoak dituzu? Konfiguratu eskuz",
@@ -695,7 +695,7 @@
 				"unpackingEngine": "Deskarga-motorra deskonprimatzen"
 			},
 			"title": {
-				"both": "Arroxy-ren tresnak eguneratzen",
+				"both": "Creelbox-ren tresnak eguneratzen",
 				"engine": "Deskarga-motorra eguneratzen",
 				"firstRun": "Lehen aldiko konfigurazioa",
 				"media": "Multimedia-tresnak eguneratzen"
@@ -724,7 +724,7 @@
 		"mintingToken": "YouTube-ko deskarga prestatzen…",
 		"movingFiles": "Fitxategiak mugitzen…",
 		"noSubtitles": "Azpititulurik ez hizkuntza hauetan: {{languages}}",
-		"outputNotWritable": "Ezin da gorde hemen: {{dir}} — Arroxy-k ez du hor idazteko baimenik",
+		"outputNotWritable": "Ezin da gorde hemen: {{dir}} — Creelbox-k ez du hor idazteko baimenik",
 		"preparingBinaries": "Bitarrak prestatzen…",
 		"qualityLimited": "{{height}}p-n gorde da — YouTube-k kalitate handiagoak atxiki ditu deskarga honetarako. Geroago berriro saiatzeak lagun dezake.",
 		"qualityLimitedSubtitlesFailed": "{{height}}p-n gorde da — YouTube-k kalitate handiagoak atxiki ditu deskarga honetarako, eta azpititulu batzuk ezin izan dira deskargatu. Geroago berriro saiatzeak lagun dezake.",
@@ -756,13 +756,13 @@
 	"tray": {
 		"menu": {
 			"downloadFromClipboard": "Deskargatu arbeletik",
-			"open": "Ireki Arroxy",
-			"quit": "Irten Arroxy-tik",
+			"open": "Ireki Creelbox",
+			"quit": "Irten Creelbox-tik",
 			"statusActive_one": "1 deskargatzen · {{percent}}%",
 			"statusActive_other": "{{count}} deskargatzen · {{percent}}%",
 			"statusIdle": "Inaktibo"
 		},
-		"tooltip": "Arroxy"
+		"tooltip": "Creelbox"
 	},
 	"update": {
 		"copied": "Komandoa arbelean kopiatu da",
@@ -774,11 +774,11 @@
 		"install": "Instalatu eta berrabiarazi",
 		"installFailed": "Eguneratzeak huts egin du",
 		"message": {
-			"generic": "Arroxy {{version}} erabilgarri dago — zuk {{currentVersion}} duzu.",
-			"homebrew": "Arroxy {{version}} erabilgarri dago — eguneratu Homebrew-rekin.",
-			"macosDirect": "Arroxy {{version}} erabilgarri dago — deskargatu DMG berria.",
-			"macosDirectHomebrew": "Arroxy {{version}} erabilgarri dago — deskargatu DMG-a edo aldatu Homebrew-ra.",
-			"portable": "Arroxy {{version}} erabilgarri dago — deskargatu bertsio berria."
+			"generic": "Creelbox {{version}} erabilgarri dago — zuk {{currentVersion}} duzu.",
+			"homebrew": "Creelbox {{version}} erabilgarri dago — eguneratu Homebrew-rekin.",
+			"macosDirect": "Creelbox {{version}} erabilgarri dago — deskargatu DMG berria.",
+			"macosDirectHomebrew": "Creelbox {{version}} erabilgarri dago — deskargatu DMG-a edo aldatu Homebrew-ra.",
+			"portable": "Creelbox {{version}} erabilgarri dago — deskargatu bertsio berria."
 		},
 		"retry": "Saiatu berriro",
 		"runAndRestart": "Exekutatu eta berrabiarazi",
@@ -800,7 +800,7 @@
 	"wizard": {
 		"bulk": {
 			"acceptedCount": "Prest",
-			"description": "Itsatsi bideo-, erreprodukzio-zerrenda-, kanal-, bilaketa- edo audio-URLak. Arroxy-k bikoizketak garbituko ditu ilaran jarri aurretik.",
+			"description": "Itsatsi bideo-, erreprodukzio-zerrenda-, kanal-, bilaketa- edo audio-URLak. Creelbox-k bikoizketak garbituko ditu ilaran jarri aurretik.",
 			"emptyPreview": "Itsatsi URL bat edo gehiago multzoaren aurrebista ikusteko.",
 			"ignoredCount": "Ezikusi",
 			"needsAtLeastOne": "Gehitu onartutako URL bat gutxienez jarraitzeko.",
@@ -905,14 +905,14 @@
 					"heading": "Windows-en zifratzeak Chrome-ko cookie-ak blokeatu ditu"
 				},
 				"explanationBrowser": "Cookie-ak zuzenean nabigatzailetik irakurtzen dira. Nabigatzailea martxan badago, baliteke bere cookie-datu-basea blokeatuta egotea (Chromium familia). Gainera, nabigatzailean YouTube-n saioa hasita egon behar da. Saiatu nabigatzailea ixten, beste nabigatzaile bat erabiltzen, Fitxategia modura aldatzen edo cookie-ak desaktibatzen.",
-				"explanationFile": "Baliteke zure cookie-fitxategia hutsik, iraungita edo formatu okerrean egotea (Arroxy-k Netscape cookies.txt fitxategi bat behar du). Saiatu cookie-ak berriro esportatzen, beste fitxategi bat aukeratzen, Nabigatzailea modura aldatzen edo cookie-ak desaktibatzen.",
+				"explanationFile": "Baliteke zure cookie-fitxategia hutsik, iraungita edo formatu okerrean egotea (Creelbox-k Netscape cookies.txt fitxategi bat behar du). Saiatu cookie-ak berriro esportatzen, beste fitxategi bat aukeratzen, Nabigatzailea modura aldatzen edo cookie-ak desaktibatzen.",
 				"exploreOffer": {
-					"body": "Hasi saioa Esploratu fitxan eta Arroxy-k berriro saiatuko da.",
+					"body": "Hasi saioa Esploratu fitxan eta Creelbox-k berriro saiatuko da.",
 					"cta": "Hasi saioa Esploratu fitxan",
 					"heading": "Baliteke bideo honek YouTube kontu bat behar izatea"
 				},
 				"exploreRefused": {
-					"body": "Arroxy-k jada saiatu da Esploratu fitxako saioarekin, beraz berriro saioa hasteak ez du ezer lagunduko. Baliteke gunean arazoren bat egotea, edo kontu honek ezin izatea ireki. Saiatu berriro geroago.",
+					"body": "Creelbox-k jada saiatu da Esploratu fitxako saioarekin, beraz berriro saioa hasteak ez du ezer lagunduko. Baliteke gunean arazoren bat egotea, edo kontu honek ezin izatea ireki. Saiatu berriro geroago.",
 					"heading": "Gunea uko egin dio Esploratu fitxako saioarekin ere"
 				},
 				"exploreReuse": {
@@ -921,22 +921,22 @@
 					"heading": "Baliteke bideo honek YouTube kontu bat behar izatea"
 				},
 				"exploreSignIn": {
-					"body": "Bideo honek YouTube kontu bat behar badu, hasi saioa Esploratu fitxan eta saiatu berriro. Arroxy-k saio hori deskarga batek behar duenean bakarrik erabiltzen du.",
+					"body": "Bideo honek YouTube kontu bat behar badu, hasi saioa Esploratu fitxan eta saiatu berriro. Creelbox-k saio hori deskarga batek behar duenean bakarrik erabiltzen du.",
 					"cta": "Hasi saioa Esploratu fitxan",
 					"heading": "Baliteke bideo honek YouTube kontu bat behar izatea"
 				},
 				"exploreSignedIn": {
-					"body": "Bideo honek konturen bat behar badu, Arroxy-k automatikoki erabiltzen du Esploratu fitxako saioa. Baliteke beste arrazoi batengatik ez egotea eskuragarri.",
+					"body": "Bideo honek konturen bat behar badu, Creelbox-k automatikoki erabiltzen du Esploratu fitxako saioa. Baliteke beste arrazoi batengatik ez egotea eskuragarri.",
 					"heading": "Esploratu fitxan saioa hasita"
 				},
 				"exploreSite": {
 					"heading": "Baliteke esteka honek kontu bat behar izatea hemen: {{host}}",
 					"offerBody": "Hasi saioa Esploratu fitxan hemen: {{host}}, eta saiatu berriro.",
-					"signInBody": "Hasi saioa Esploratu fitxan hemen: {{host}}, eta saiatu berriro. Arroxy-k saio hori deskarga batek behar duenean bakarrik erabiltzen du."
+					"signInBody": "Hasi saioa Esploratu fitxan hemen: {{host}}, eta saiatu berriro. Creelbox-k saio hori deskarga batek behar duenean bakarrik erabiltzen du."
 				},
 				"heading": "Cookie-ak izan daitezke arrazoia",
 				"needsCookies": {
-					"body": "Arroxy-k ezin izan du bideo hau atzitu autentifikaziorik gabe. Konfiguratu cookie-ak ezarpen aurreratuetan — zuzendu saioa hasita duzun nabigatzaile batera, edo inportatu cookies.txt fitxategi bat.",
+					"body": "Creelbox-k ezin izan du bideo hau atzitu autentifikaziorik gabe. Konfiguratu cookie-ak ezarpen aurreratuetan — zuzendu saioa hasita duzun nabigatzaile batera, edo inportatu cookies.txt fitxategi bat.",
 					"heading": "Gune honek saioa hastea eskatzen du"
 				},
 				"openSettingsCta": "Ireki cookie-en ezarpenak",
@@ -1016,7 +1016,7 @@
 				"sessionNote": "Muga honek ordubete arte iraun dezake ({{site}}).",
 				"tryNowCta": "Saiatu orain",
 				"waitOver": "Itxaronaldia amaitu da, beraz berriro saia zaitezke.",
-				"waitUntil": "Arroxy-k {{time}} arte itxarongo du berriro eskatu aurretik ({{site}}), muga gaindi dadin."
+				"waitUntil": "Creelbox-k {{time}} arte itxarongo du berriro eskatu aurretik ({{site}}), muga gaindi dadin."
 			},
 			"resolutionUnknown": "Bereizmen ezezaguna",
 			"savesAs": {
@@ -1534,12 +1534,12 @@
 				"unit": "deskarga"
 			},
 			"concurrentProbes": {
-				"description": "Arroxy-k aldi berean zenbat estekaren xehetasunak eskuratzen dituen, deskargatu aurretik. Gutxiagok leunago tratatzen ditu konexio okupatuak blokeatzen dituzten guneak. Deskarga interaktiboan irekitzen duzun esteka beti lehenengo doa.",
+				"description": "Creelbox-k aldi berean zenbat estekaren xehetasunak eskuratzen dituen, deskargatu aurretik. Gutxiagok leunago tratatzen ditu konexio okupatuak blokeatzen dituzten guneak. Deskarga interaktiboan irekitzen duzun esteka beti lehenengo doa.",
 				"label": "Aldi berean egiaztatutako estekak",
 				"unit": "esteka"
 			},
 			"cookies": {
-				"banWarning": "YouTube bezalako guneek Arroxy bezalako deskarga-tresnek cookie-ak erabiltzen dituzten kontuak markatu — eta batzuetan kanporatu — ditzakete. Ahal bada, erabili behin-behineko kontu bat.",
+				"banWarning": "YouTube bezalako guneek Creelbox bezalako deskarga-tresnek cookie-ak erabiltzen dituzten kontuak markatu — eta batzuetan kanporatu — ditzakete. Ahal bada, erabili behin-behineko kontu bat.",
 				"browserHelp": "Cookie-ak zuzenean nabigatzailetik irakurtzen ditu. Chromium familiako nabigatzaileetan, nabigatzailea itxita egon behar da.",
 				"browserLabel": "Nabigatzailea",
 				"browserPlaceholder": "Aukeratu nabigatzaile bat…",
@@ -1588,7 +1588,7 @@
 					"video": "Bideoak",
 					"videoPlaylist": "Bideo-zerrendak"
 				},
-				"heading": "Arroxy-k deskarga dezakeena",
+				"heading": "Creelbox-k deskarga dezakeena",
 				"youtube": {
 					"channel": "Kanalak",
 					"heading": "YouTube",
@@ -1607,11 +1607,11 @@
 				"globalLabel": "Tekla-lasterbide globala",
 				"recording": "Sakatu teklak…",
 				"reset": "Berrezarri lehenetsia",
-				"sectionDescription": "Deskargatu kopiatzen duzun edozein esteka, edozein aplikaziotatik, Arroxy ireki gabe.",
+				"sectionDescription": "Deskargatu kopiatzen duzun edozein esteka, edozein aplikaziotatik, Creelbox ireki gabe.",
 				"sectionTitle": "Tekla-lasterbide globala",
 				"test": "Probatu",
 				"toggle": "Gaitu tekla-lasterbide globala",
-				"toggleDescriptionDetail": "Kopiatu bideo-esteka bat edozein aplikaziotan eta sakatu lasterbidea: Arroxy-k ilaran jartzen du zure profil aktiboarekin, leihoz aldatu gabe. Erreprodukzio-zerrenda bateko bideo baten esteka batek bideoa deskargatzen du."
+				"toggleDescriptionDetail": "Kopiatu bideo-esteka bat edozein aplikaziotan eta sakatu lasterbidea: Creelbox-k ilaran jartzen du zure profil aktiboarekin, leihoz aldatu gabe. Erreprodukzio-zerrenda bateko bideo baten esteka batek bideoa deskargatzen du."
 			},
 			"interactiveDownload": "Deskarga interaktiboa",
 			"interactiveDownloadAsks": "Deskarga interaktiboa…",
@@ -1626,7 +1626,7 @@
 			},
 			"mascotBusy": "Atzeko planoan deskargatzen… zeregin asko batera egin ditzaket 😎",
 			"mascotCollection": "Deskarga bizkorrak kargatutako elementuak ilaran jartzen ditu profil honekin: {{profileName}}. Interaktiboak elementuak aurretik aztertzen edo hautatzen uzten dizu.",
-			"mascotIdle": "Jaregin esteka bat eta utzi Arroxy-ri deskargatzen ✨",
+			"mascotIdle": "Jaregin esteka bat eta utzi Creelbox-ri deskargatzen ✨",
 			"mascotSingle": "Deskarga bizkorrak deskarga bat hasten du profil honekin: {{profileName}}. Erabili Interaktiboa behin-behineko aldaketetarako.",
 			"mascotVideoInList": "Esteka honek bideo bat eta hura duen zerrenda aipatzen ditu: deskargatu bideoa bakarrik edo zerrenda.",
 			"nativeAudioPreference": {
@@ -1636,7 +1636,7 @@
 				"surround": "Lehenetsi inguruko audioa / Dolby"
 			},
 			"networkPacing": {
-				"description": "Gehitu itxaronaldi txikiak deskarga bakoitzean, Arroxy-k gunea gehiegi ez estutzeko. Balioak segundotan daude.",
+				"description": "Gehitu itxaronaldi txikiak deskarga bakoitzean, Creelbox-k gunea gehiegi ez estutzeko. Balioak segundotan daude.",
 				"fields": {
 					"maxSleepInterval": "Eten multimedia hasi aurretik: gehienez",
 					"sleepInterval": "Eten multimedia hasi aurretik: gutxienez",
@@ -1644,7 +1644,7 @@
 					"sleepSubtitles": "Itxaron azpititulu-fitxategien aurretik"
 				},
 				"heading": "Deskarga leunak",
-				"presetLabel": "Zenbateko kontuz ibili behar du Arroxy-k?",
+				"presetLabel": "Zenbateko kontuz ibili behar du Creelbox-k?",
 				"presets": {
 					"balanced": "Orekatua",
 					"careful": "Zuhurra",
@@ -1657,15 +1657,15 @@
 					"balanced": "Lehenetsia. Eten labur batzuk gehitzen ditu eskaeren artean eta multimedia hasi aurretik.",
 					"careful": "Eten luzeagoak gehitzen ditu erreprodukzio-zerrenda handietarako edo maiz mugetara iristen diren sareetarako.",
 					"custom": "Doitu zuk zeuk deskarga bakoitzeko kontrol aurreratuak.",
-					"off": "Arroxy-k multimedia eta azpitituluetarako gordetzen dituen oinarrizko eten txikiak soilik erabiltzen ditu."
+					"off": "Creelbox-k multimedia eta azpitituluetarako gordetzen dituen oinarrizko eten txikiak soilik erabiltzen ditu."
 				},
 				"units": {
 					"seconds": "s"
 				}
 			},
 			"openedLink": {
-				"added": "Esteka Arroxy aplikazioan ireki da",
-				"replaced": "Arroxy aplikazioan irekitako estekarekin ordezkatu da"
+				"added": "Esteka Creelbox aplikazioan ireki da",
+				"replaced": "Creelbox aplikazioan irekitako estekarekin ordezkatu da"
 			},
 			"pasteLink": "Itsatsi esteka",
 			"placeholder": "https://...",
@@ -1677,7 +1677,7 @@
 				"customDialogSave": "Gorde muga",
 				"customDialogTitle": "Erreprodukzio-zerrendaren azterketa-muga pertsonalizatua",
 				"customValue": "Pertsonalizatua: {{count}} elementu",
-				"description": "Arroxy-k erreprodukzio-zerrenda, kanal edo bilaketa-emaitza bat irekitzean kargatzen duen gehieneko sarrera kopurua.",
+				"description": "Creelbox-k erreprodukzio-zerrenda, kanal edo bilaketa-emaitza bat irekitzean kargatzen duen gehieneko sarrera kopurua.",
 				"invalid": "Erabili 1 eta 5000 arteko zenbaki osoa",
 				"label": "Aztertzeko erreprodukzio-zerrendako elementuak",
 				"option": "{{count}} elementu"
@@ -1689,7 +1689,7 @@
 				"applyReload": "Aplikatu eta birkargatu",
 				"cancel": "Utzi",
 				"change": "Aldatu",
-				"dialogDescription": "Aukeratu Arroxy-k erreprodukzio-zerrenda honetatik zer kargatzen duen.",
+				"dialogDescription": "Aukeratu Creelbox-k erreprodukzio-zerrenda honetatik zer kargatzen duen.",
 				"dialogTitle": "Erreprodukzio-zerrendaren irismena",
 				"emptyTitle": "Ez dago bideorik irismen horretan",
 				"first": "Lehenengoak",
@@ -1775,7 +1775,7 @@
 			"quickSingleOnly": "Itsatsi bideo-, erreprodukzio-zerrenda-, kanal- edo bilaketa-URL bat hasteko.",
 			"reports": {
 				"toggle": "Bidali seinale anonimoa eta konfigurazio-txostenak",
-				"toggleDescription": "Jarraipenik ez. Egunean behin, seinale anonimo batek aplikazioaren bertsioa, instalazio-kanala, sistema eragilea, hizkuntza, herrialdea eta Arroxy gutxi gorabehera noiz instalatu zen bidaltzen ditu, erabiltzaile aktiboak eta berriak zenbatu ahal izateko. Arroxy-k deskarga-motorra edo multimedia-tresnak konfiguratzen edo eguneratzen dituenean, funtzionatu duen eta gutxi gorabehera zenbat denbora behar izan duen ere jakinarazten du. Ez da IDrik, URLrik, bideo-izenbururik edo fitxategi-izenik bidaltzen."
+				"toggleDescription": "Jarraipenik ez. Egunean behin, seinale anonimo batek aplikazioaren bertsioa, instalazio-kanala, sistema eragilea, hizkuntza, herrialdea eta Creelbox gutxi gorabehera noiz instalatu zen bidaltzen ditu, erabiltzaile aktiboak eta berriak zenbatu ahal izateko. Creelbox-k deskarga-motorra edo multimedia-tresnak konfiguratzen edo eguneratzen dituenean, funtzionatu duen eta gutxi gorabehera zenbat denbora behar izan duen ere jakinarazten du. Ez da IDrik, URLrik, bideo-izenbururik edo fitxategi-izenik bidaltzen."
 			},
 			"settings": {
 				"behaviorDescription": "Profiletan oinarritutako deskargei ere eragiten dien portaera orokorra.",
@@ -1793,9 +1793,9 @@
 				},
 				"modeDescription": "Bi estiloak modu argian eta ilunean daude.",
 				"modeLabel": "Estiloa",
-				"panelDescription": "Arroxy-k nolako itxura duen. Aldatu modu argi eta ilunaren artean oinean.",
+				"panelDescription": "Creelbox-k nolako itxura duen. Aldatu modu argi eta ilunaren artean oinean.",
 				"panelTitle": "Itxura",
-				"unavailableNotice": "Hautatutako estiloak ({{style}}) grafiko-azelerazioa behar du, eta ez dago erabilgarri orain, beraz Arroxy-k hau erakusten du: {{fallback}}."
+				"unavailableNotice": "Hautatutako estiloak ({{style}}) grafiko-azelerazioa behar du, eta ez dago erabilgarri orain, beraz Creelbox-k hau erakusten du: {{fallback}}."
 			},
 			"tabs": {
 				"profiles": "Profilak",

@@ -48,12 +48,12 @@ interface FixtureProductOptions {
 	manualClientApproval?: boolean
 	// A queue left by a previous session, restored at startup.
 	restoredQueue?: (outputDir: string) => QueueItem[]
-	// Arguments after the app's entry on the first launch, e.g. an arroxy:// link.
+	// Arguments after the app's entry on the first launch, e.g. an creelbox:// link.
 	launchArgs?: readonly string[]
 	userDataPrefix?: string
 	outputPrefix?: string
 	// The folder the download folder is made in, for this scenario alone; it
-	// stands in for ARROXY_E2E_OUTPUT_ROOT.
+	// stands in for CREELBOX_E2E_OUTPUT_ROOT.
 	outputRoot?: string
 }
 
@@ -97,7 +97,7 @@ export interface FixtureProductContext {
 	queue: QueueHelpers
 	files: FileHelpers
 	relaunch: () => Promise<{app: ElectronApplication; page: Page; queue: QueueHelpers}>
-	// Starts Arroxy again on the same profile, as a second launch from the OS
+	// Starts Creelbox again on the same profile, as a second launch from the OS
 	// does: it hands its arguments to the running app and exits.
 	launchSecondInstance: (args: readonly string[]) => Promise<ProcessResult>
 }
@@ -206,8 +206,8 @@ export async function withFixtureProductApp(options: FixtureProductOptions, run:
 	const ytDlpPath = await prepareFixtureRuntime()
 	const fixtureServer = await startFixtureServer(options.behavior)
 	const denyProxy = await startDenyProxy()
-	const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), options.userDataPrefix ?? 'arroxy-fixture-user-'))
-	const outputDir = makeFixtureOutputDir(options.outputPrefix ?? 'arroxy-fixture-out-', options.outputRoot === undefined ? process.env : {ARROXY_E2E_OUTPUT_ROOT: options.outputRoot})
+	const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), options.userDataPrefix ?? 'creelbox-fixture-user-'))
+	const outputDir = makeFixtureOutputDir(options.outputPrefix ?? 'creelbox-fixture-out-', options.outputRoot === undefined ? process.env : {CREELBOX_E2E_OUTPUT_ROOT: options.outputRoot})
 	writeE2eSettings(userDataDir, outputDir, options.settings)
 	const exploreCookiesPath = options.exploreCookies ? writeExploreCookies(userDataDir, options.exploreCookies) : undefined
 	if (options.restoredQueue) writeRestoredQueue(userDataDir, options.restoredQueue(outputDir))
@@ -256,8 +256,8 @@ export async function withFixtureYtDlp(options: FixtureYtDlpOptions, run: (ctx: 
 	const ytDlpPath = await prepareFixtureRuntime()
 	const fixtureServer = await startFixtureServer(options.behavior)
 	const denyProxy = await startDenyProxy()
-	const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), options.userDataPrefix ?? 'arroxy-fixture-ytdlp-user-'))
-	const outputDir = makeFixtureOutputDir(options.outputPrefix ?? 'arroxy-fixture-ytdlp-out-')
+	const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), options.userDataPrefix ?? 'creelbox-fixture-ytdlp-user-'))
+	const outputDir = makeFixtureOutputDir(options.outputPrefix ?? 'creelbox-fixture-ytdlp-out-')
 	const env = buildFixtureEnv({userDataDir, fixtureServer, denyProxy, ytDlpPath})
 	const electronEnv = buildFixtureElectronEnv({userDataDir, fixtureServer, denyProxy, ytDlpPath})
 

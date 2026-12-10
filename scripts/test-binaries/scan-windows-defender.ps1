@@ -4,7 +4,7 @@
   Fail the build if Windows Defender flags anything under a path.
 
 .DESCRIPTION
-  Gate for the embedded third-party binaries. Arroxy ships ffmpeg/ffprobe built
+  Gate for the embedded third-party binaries. Creelbox ships ffmpeg/ffprobe built
   by BtbN; on 2026-09-01 an upstream autobuild's ffprobe.exe tripped Defender's
   ML classifier as Trojan:Win32/Wacatac.B!ml (a known false positive, see
   BtbN/FFmpeg-Builds#646). Defender quarantines the file on install, which

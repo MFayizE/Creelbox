@@ -2,7 +2,7 @@
 
 import {describe, expect, it, vi} from 'vite-plus/test'
 import {EventEmitter} from 'node:events'
-import {parseControlRequest, type ControlMethod} from 'arroxy-control'
+import {parseControlRequest, type ControlMethod} from 'creelbox-control'
 import {createControlService} from '@main/control/createControlService.js'
 import {controlRowsPerIntake} from '@main/control/intakeAdmission.js'
 import type {ControlFeed, ControlSink} from '@main/control/controlTypes.js'

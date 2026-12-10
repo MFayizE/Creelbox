@@ -14,7 +14,7 @@ export interface DownloadSmokeConfig {
 	profileId: string | null
 	// null = the production player clients; [] = pass none and let yt-dlp choose.
 	youtubePlayerClients: readonly string[] | null
-	// false runs without Arroxy's anonymous PO token, to compare against it.
+	// false runs without Creelbox's anonymous PO token, to compare against it.
 	poToken: boolean
 	// Adds yt-dlp's -v, whose debug lines show whether a token was parsed.
 	verbose: boolean
@@ -39,13 +39,13 @@ function parseCookies(raw: string | undefined): SmokeCookiesOverride | string {
 	if (raw.startsWith(BROWSER_PREFIX)) {
 		const name = raw.slice(BROWSER_PREFIX.length)
 		const browser = cookiesBrowserSchema.safeParse(name)
-		return browser.success ? {kind: 'browser', browser: browser.data} : `ARROXY_SMOKE_COOKIES: unknown browser "${name}" (expected one of ${cookiesBrowserSchema.options.join(', ')})`
+		return browser.success ? {kind: 'browser', browser: browser.data} : `CREELBOX_SMOKE_COOKIES: unknown browser "${name}" (expected one of ${cookiesBrowserSchema.options.join(', ')})`
 	}
 	if (raw.startsWith(FILE_PREFIX)) {
 		const path = raw.slice(FILE_PREFIX.length).trim()
-		return path ? {kind: 'file', path} : 'ARROXY_SMOKE_COOKIES: file: needs a path'
+		return path ? {kind: 'file', path} : 'CREELBOX_SMOKE_COOKIES: file: needs a path'
 	}
-	return `ARROXY_SMOKE_COOKIES: expected off, browser:<name> or file:<path>, got "${raw}"`
+	return `CREELBOX_SMOKE_COOKIES: expected off, browser:<name> or file:<path>, got "${raw}"`
 }
 
 function parsePlayerClients(raw: string | undefined): readonly string[] | null | string {
@@ -55,7 +55,7 @@ function parsePlayerClients(raw: string | undefined): readonly string[] | null |
 		.split(',')
 		.map(s => s.trim())
 		.filter(Boolean)
-	return clients.length > 0 ? clients : 'ARROXY_SMOKE_PLAYER_CLIENTS: expected a comma list of clients or "none"'
+	return clients.length > 0 ? clients : 'CREELBOX_SMOKE_PLAYER_CLIENTS: expected a comma list of clients or "none"'
 }
 
 function parseSwitch(name: string, raw: string | undefined, on: string, off: string, fallback: boolean): boolean | string {
@@ -68,29 +68,29 @@ function parseSwitch(name: string, raw: string | undefined, on: string, off: str
 // Env is an untrusted boundary: every value is parsed here into the typed config
 // the runner consumes. Returns null when download smoke was not requested.
 export function readDownloadSmokeConfig(env: NodeJS.ProcessEnv): DownloadSmokeConfigResult | null {
-	if (trimmed(env.ARROXY_SMOKE_KIND) !== 'download') return null
-	const url = trimmed(env.ARROXY_SMOKE_URL)
-	if (!url || !z.url().safeParse(url).success) return {ok: false, error: 'ARROXY_SMOKE_URL must be a valid URL'}
-	if (siteForUrl(url).id !== 'youtube') return {ok: false, error: 'ARROXY_SMOKE_URL must be a YouTube URL'}
-	const cookies = parseCookies(trimmed(env.ARROXY_SMOKE_COOKIES))
+	if (trimmed(env.CREELBOX_SMOKE_KIND) !== 'download') return null
+	const url = trimmed(env.CREELBOX_SMOKE_URL)
+	if (!url || !z.url().safeParse(url).success) return {ok: false, error: 'CREELBOX_SMOKE_URL must be a valid URL'}
+	if (siteForUrl(url).id !== 'youtube') return {ok: false, error: 'CREELBOX_SMOKE_URL must be a YouTube URL'}
+	const cookies = parseCookies(trimmed(env.CREELBOX_SMOKE_COOKIES))
 	if (typeof cookies === 'string') return {ok: false, error: cookies}
-	const proxyRaw = trimmed(env.ARROXY_SMOKE_PROXY)
+	const proxyRaw = trimmed(env.CREELBOX_SMOKE_PROXY)
 	const proxy: SmokeProxyOverride = proxyRaw === undefined ? {kind: 'settings'} : proxyRaw === 'off' ? {kind: 'off'} : {kind: 'url', url: proxyRaw}
-	const youtubePlayerClients = parsePlayerClients(trimmed(env.ARROXY_SMOKE_PLAYER_CLIENTS))
+	const youtubePlayerClients = parsePlayerClients(trimmed(env.CREELBOX_SMOKE_PLAYER_CLIENTS))
 	if (typeof youtubePlayerClients === 'string') return {ok: false, error: youtubePlayerClients}
-	const poToken = parseSwitch('ARROXY_SMOKE_PO_TOKEN', trimmed(env.ARROXY_SMOKE_PO_TOKEN), 'on', 'off', true)
+	const poToken = parseSwitch('CREELBOX_SMOKE_PO_TOKEN', trimmed(env.CREELBOX_SMOKE_PO_TOKEN), 'on', 'off', true)
 	if (typeof poToken === 'string') return {ok: false, error: poToken}
-	const verbose = parseSwitch('ARROXY_SMOKE_VERBOSE', trimmed(env.ARROXY_SMOKE_VERBOSE), '1', '0', false)
+	const verbose = parseSwitch('CREELBOX_SMOKE_VERBOSE', trimmed(env.CREELBOX_SMOKE_VERBOSE), '1', '0', false)
 	if (typeof verbose === 'string') return {ok: false, error: verbose}
-	const timeoutRaw = trimmed(env.ARROXY_SMOKE_TIMEOUT_MS)
+	const timeoutRaw = trimmed(env.CREELBOX_SMOKE_TIMEOUT_MS)
 	const timeout = z.coerce
 		.number()
 		.int()
 		.positive()
 		.max(MAX_TIMER_DELAY_MS)
 		.safeParse(timeoutRaw ?? DEFAULT_TIMEOUT_MS)
-	if (!timeout.success) return {ok: false, error: `ARROXY_SMOKE_TIMEOUT_MS must be a positive integer up to 2147483647, got "${timeoutRaw}"`}
-	return {ok: true, config: {url, cookies, proxy, profileId: trimmed(env.ARROXY_SMOKE_PROFILE) ?? null, youtubePlayerClients, poToken, verbose, timeoutMs: timeout.data}}
+	if (!timeout.success) return {ok: false, error: `CREELBOX_SMOKE_TIMEOUT_MS must be a positive integer up to 2147483647, got "${timeoutRaw}"`}
+	return {ok: true, config: {url, cookies, proxy, profileId: trimmed(env.CREELBOX_SMOKE_PROFILE) ?? null, youtubePlayerClients, poToken, verbose, timeoutMs: timeout.data}}
 }
 
 function cookiesPatch(cookies: SmokeCookiesOverride): Partial<AppSettings['common']> {

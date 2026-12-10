@@ -23,7 +23,7 @@ describe('TitleBar window controls', () => {
 	it('uses native macOS traffic lights instead of renderer window controls', async () => {
 		await renderTitleBar('darwin')
 
-		expect(screen.getByTestId('title-bar')).toHaveTextContent('Arroxy')
+		expect(screen.getByTestId('title-bar')).toHaveTextContent('Creelbox')
 		expect(screen.getByTestId('native-window-controls-spacer')).toBeInTheDocument()
 		expect(screen.queryByTestId('window-controls-mac')).not.toBeInTheDocument()
 		expect(screen.queryByTestId('wc-close')).not.toBeInTheDocument()

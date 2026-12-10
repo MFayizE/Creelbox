@@ -7,6 +7,6 @@ body:
     attributes:
       label: What do you want and why?
       description: One idea per issue, so each can be tracked on its own. Several ideas? Open an issue for each.
-      placeholder: "It would be great if Arroxy could..."
+      placeholder: "It would be great if Creelbox could..."
     validations:
       required: true

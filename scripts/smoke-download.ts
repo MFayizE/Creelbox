@@ -1,11 +1,11 @@
-// Runs the app's headless download smoke (ARROXY_SMOKE_KIND=download) from a
+// Runs the app's headless download smoke (CREELBOX_SMOKE_KIND=download) from a
 // shell and prints a compact summary. See dev-docs/download-smoke.md.
 //
 // Usage:
 //   bun run build   # the dev launch runs out/main/index.js
 //   bun run smoke:download -- --url https://www.youtube.com/watch?v=... [--cookies off|browser:firefox|file:/path]
 //     [--proxy off|<url>] [--profile balanced] [--clients default,web_embedded|none] [--timeout 180000]
-//     [--po-token on|off] [--verbose] [--exe /path/to/packaged/Arroxy] [--fresh]
+//     [--po-token on|off] [--verbose] [--exe /path/to/packaged/Creelbox] [--fresh]
 //
 // The wrapper exists for the two mistakes a hand-written launch makes:
 //   - An inherited ELECTRON_RUN_AS_NODE=1 (set by any shell spawned from an
@@ -23,7 +23,7 @@ import {join} from 'node:path'
 import {parseArgs} from 'node:util'
 import {resolveSmokeUrl} from './smoke-shared.js'
 
-const RESULT_PREFIX = 'ARROXY_DOWNLOAD_SMOKE_RESULT '
+const RESULT_PREFIX = 'CREELBOX_DOWNLOAD_SMOKE_RESULT '
 
 const {values: flags} = parseArgs({
 	options: {url: {type: 'string'}, cookies: {type: 'string'}, proxy: {type: 'string'}, profile: {type: 'string'}, clients: {type: 'string'}, 'po-token': {type: 'string'}, verbose: {type: 'boolean', default: false}, timeout: {type: 'string'}, exe: {type: 'string'}, fresh: {type: 'boolean', default: false}},
@@ -40,23 +40,23 @@ function electronLaunch(): {file: string; args: string[]} {
 }
 
 function userDataDir(): string {
-	if (flags.fresh) return mkdtempSync(join(tmpdir(), 'arroxy-download-smoke-userdata-'))
-	const dir = join(tmpdir(), 'arroxy-download-smoke-userdata')
+	if (flags.fresh) return mkdtempSync(join(tmpdir(), 'creelbox-download-smoke-userdata-'))
+	const dir = join(tmpdir(), 'creelbox-download-smoke-userdata')
 	mkdirSync(dir, {recursive: true})
 	return dir
 }
 
 function smokeEnv(url: string, userData: string): NodeJS.ProcessEnv {
-	const env: NodeJS.ProcessEnv = {...process.env, ARROXY_SMOKE_KIND: 'download', ARROXY_SMOKE_URL: url, ELECTRON_USER_DATA: userData}
+	const env: NodeJS.ProcessEnv = {...process.env, CREELBOX_SMOKE_KIND: 'download', CREELBOX_SMOKE_URL: url, ELECTRON_USER_DATA: userData}
 	delete env.ELECTRON_RUN_AS_NODE
 	const overrides: Array<[string, string | undefined]> = [
-		['ARROXY_SMOKE_COOKIES', flags.cookies],
-		['ARROXY_SMOKE_PROXY', flags.proxy],
-		['ARROXY_SMOKE_PROFILE', flags.profile],
-		['ARROXY_SMOKE_PLAYER_CLIENTS', flags.clients],
-		['ARROXY_SMOKE_PO_TOKEN', flags['po-token']],
-		['ARROXY_SMOKE_VERBOSE', flags.verbose ? '1' : undefined],
-		['ARROXY_SMOKE_TIMEOUT_MS', flags.timeout]
+		['CREELBOX_SMOKE_COOKIES', flags.cookies],
+		['CREELBOX_SMOKE_PROXY', flags.proxy],
+		['CREELBOX_SMOKE_PROFILE', flags.profile],
+		['CREELBOX_SMOKE_PLAYER_CLIENTS', flags.clients],
+		['CREELBOX_SMOKE_PO_TOKEN', flags['po-token']],
+		['CREELBOX_SMOKE_VERBOSE', flags.verbose ? '1' : undefined],
+		['CREELBOX_SMOKE_TIMEOUT_MS', flags.timeout]
 	]
 	for (const [name, value] of overrides) {
 		if (value === undefined) delete env[name]
@@ -125,7 +125,7 @@ function main(): Promise<number> {
 				return
 			}
 			const payload = resultLine.slice(RESULT_PREFIX.length)
-			const reportPath = join(tmpdir(), 'arroxy-download-smoke-last.json')
+			const reportPath = join(tmpdir(), 'creelbox-download-smoke-last.json')
 			writeFileSync(reportPath, payload)
 			printSummary(JSON.parse(payload), reportPath)
 			resolve(code ?? 1)

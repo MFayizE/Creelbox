@@ -18,7 +18,7 @@ describe('planE2eRun', () => {
 		for (const platform of ['darwin', 'win32'] as const) {
 			const plan = planE2eRun({platform, env: {}, xvfbRunAvailable: false, playwrightArgs: PLAYWRIGHT_ARGS})
 			expect(plan).toMatchObject({kind: 'run', command: 'bunx', args: PLAYWRIGHT_ARGS})
-			if (plan.kind === 'run') expect(plan.env.ARROXY_E2E_HEADLESS).toBe('1')
+			if (plan.kind === 'run') expect(plan.env.CREELBOX_E2E_HEADLESS).toBe('1')
 		}
 	})
 
@@ -26,10 +26,10 @@ describe('planE2eRun', () => {
 	// fade never ends and every Playwright click waits forever for "stable".
 	it('runs a Linux desktop under xvfb with a visible window, not hidden', async () => {
 		const {planE2eRun} = await loadE2eDisplay()
-		const plan = planE2eRun({platform: 'linux', env: {DISPLAY: ':0', WAYLAND_DISPLAY: 'wayland-0', XDG_SESSION_TYPE: 'wayland', ARROXY_E2E_HEADLESS: '1'}, xvfbRunAvailable: true, playwrightArgs: PLAYWRIGHT_ARGS})
+		const plan = planE2eRun({platform: 'linux', env: {DISPLAY: ':0', WAYLAND_DISPLAY: 'wayland-0', XDG_SESSION_TYPE: 'wayland', CREELBOX_E2E_HEADLESS: '1'}, xvfbRunAvailable: true, playwrightArgs: PLAYWRIGHT_ARGS})
 		expect(plan).toMatchObject({kind: 'run', command: 'xvfb-run', args: ['-a', 'bunx', ...PLAYWRIGHT_ARGS]})
 		if (plan.kind !== 'run') return
-		expect(plan.env.ARROXY_E2E_HEADLESS).toBeUndefined()
+		expect(plan.env.CREELBOX_E2E_HEADLESS).toBeUndefined()
 		// Either one left set, Electron picks the desktop's Wayland server over
 		// Xvfb and opens its window on the real screen.
 		expect(plan.env.WAYLAND_DISPLAY).toBeUndefined()
@@ -53,8 +53,8 @@ describe('planE2eRun', () => {
 
 	it('does not modify the environment it was given', async () => {
 		const {planE2eRun} = await loadE2eDisplay()
-		const env = {WAYLAND_DISPLAY: 'wayland-0', ARROXY_E2E_HEADLESS: '1'}
+		const env = {WAYLAND_DISPLAY: 'wayland-0', CREELBOX_E2E_HEADLESS: '1'}
 		planE2eRun({platform: 'linux', env, xvfbRunAvailable: true, playwrightArgs: PLAYWRIGHT_ARGS})
-		expect(env).toEqual({WAYLAND_DISPLAY: 'wayland-0', ARROXY_E2E_HEADLESS: '1'})
+		expect(env).toEqual({WAYLAND_DISPLAY: 'wayland-0', CREELBOX_E2E_HEADLESS: '1'})
 	})
 })

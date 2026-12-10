@@ -351,7 +351,7 @@ export class BinaryManager {
 	}
 
 	getYtDlpPath(): string {
-		return this.resolved['yt-dlp'] ?? process.env.ARROXY_YT_DLP_PATH ?? path.join(this.cacheDir, process.platform === 'win32' ? 'yt-dlp.exe' : 'yt-dlp')
+		return this.resolved['yt-dlp'] ?? process.env.CREELBOX_YT_DLP_PATH ?? path.join(this.cacheDir, process.platform === 'win32' ? 'yt-dlp.exe' : 'yt-dlp')
 	}
 
 	// Probe-and-record helper used by every resolve chain. Runs the binary's
@@ -448,9 +448,9 @@ export class BinaryManager {
 			if (outcome.kind === 'environmentFatal') budget = 'shortLeash'
 		}
 
-		const envPath = process.env.ARROXY_YT_DLP_PATH
+		const envPath = process.env.CREELBOX_YT_DLP_PATH
 		if (envPath) {
-			const source: DependencySource = {kind: 'envOverride', path: envPath, envVar: 'ARROXY_YT_DLP_PATH'}
+			const source: DependencySource = {kind: 'envOverride', path: envPath, envVar: 'CREELBOX_YT_DLP_PATH'}
 			const outcome = await this.probeAndAccept(id, source, envPath, attempts, onProgress, signal, budget)
 			if (outcome.kind === 'accepted') return outcome.diagnostic
 			if (outcome.kind === 'cancelled') return fail()
@@ -682,7 +682,7 @@ export class BinaryManager {
 			ids.map(async id => {
 				const overridePath = overrides?.[id]
 				if (overridePath && (await tryCandidate(id, {kind: 'manualOverride', path: overridePath}, overridePath))) return
-				const envVar = id === 'ffmpeg' ? 'ARROXY_FFMPEG_PATH' : 'ARROXY_FFPROBE_PATH'
+				const envVar = id === 'ffmpeg' ? 'CREELBOX_FFMPEG_PATH' : 'CREELBOX_FFPROBE_PATH'
 				const envPath = process.env[envVar]
 				if (envPath && (await tryCandidate(id, {kind: 'envOverride', path: envPath, envVar}, envPath))) return
 				const devPath = devEmbeddedBinaryPath(id)

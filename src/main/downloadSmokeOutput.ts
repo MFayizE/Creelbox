@@ -16,7 +16,7 @@ export interface DownloadSmokeObservation {
 	playerApiClients: string[]
 	sabrSkippedClients: string[]
 	warnings: string[]
-	// Clients yt-dlp took Arroxy's PO token for. Only seen with -v.
+	// Clients yt-dlp took Creelbox's PO token for. Only seen with -v.
 	poTokenFromConfigClients: string[]
 	poTokenDebug: string[]
 	// yt-dlp announced the info-json write. It prints this before writing, so the

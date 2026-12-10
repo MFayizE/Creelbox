@@ -14,7 +14,7 @@ name: FFmpeg Remux Matrix
 #   the app's own installer (FfmpegPackagePins.ts);
 # - the dev payload fetch-embedded.sh resolves (btbnResolver.ts), which dev
 #   builds and the fixture E2E suites run.
-# Every case runs the exact ffmpeg command yt-dlp or Arroxy would, against
+# Every case runs the exact ffmpeg command yt-dlp or Creelbox would, against
 # committed fixtures; see dev-docs/ffmpeg-packages.md. Not part of
 # `bun run check`, which runs without real FFmpeg builds.
 
@@ -48,7 +48,7 @@ permissions:
 jobs:
   # The filter lists every file the matrix runs, through its own imports: what
   # users install (the pins, the package installer and its download path) and
-  # how ffmpeg runs (the spawn environment and Arroxy's own ffmpeg arguments).
+  # how ffmpeg runs (the spawn environment and Creelbox's own ffmpeg arguments).
   # tests/scripts/ffmpeg-remux-matrix-workflow.test.ts fails when a new import
   # of the matrix falls outside it.
   changes:

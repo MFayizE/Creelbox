@@ -1,7 +1,7 @@
 // Fixture Product E2E — download profile order across a restart.
 //
 // 1. User-facing risk: a user drags download profiles into their own order on
-//    the Profiles tab, quits, and starts Arroxy again. The order must come back
+//    the Profiles tab, quits, and starts Creelbox again. The order must come back
 //    as they left it. Unit and renderer tests cover the order model and the
 //    settings file separately; only a real app proves the drag reaches the
 //    settings file over IPC before quitting and comes back through startup.
@@ -84,7 +84,7 @@ for (const {label, theme, language, dir} of CASES) {
 
 		await withFixtureProductApp(
 			{
-				userDataPrefix: `arroxy-profile-order-${theme}-${language}-user-`,
+				userDataPrefix: `creelbox-profile-order-${theme}-${language}-user-`,
 				settings: settings => {
 					settings.common.uiTheme = theme
 					settings.common.language = language

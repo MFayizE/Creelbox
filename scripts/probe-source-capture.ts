@@ -1,16 +1,16 @@
 // How a probe source is recorded: yt-dlp run the way the app runs it, cut to
-// the fields Arroxy reads. `capture-probe-sources.ts` records the sources in
+// the fields Creelbox reads. `capture-probe-sources.ts` records the sources in
 // `sources.ts`; `sample-probe-intent.ts` probes fresh videos the same way.
 //
 // yt-dlp runs the way the app runs it: the dev profile's own managed yt-dlp
 // (newest in its runtime cache; YT_DLP overrides) with Electron as its
 // JavaScript runtime. Sources marked `signIn` run signed in with the dev
-// profile's Explore session (ARROXY_USER_DATA overrides the profile): its
+// profile's Explore session (CREELBOX_USER_DATA overrides the profile): its
 // YouTube cookies (plus the player client the app uses for signed-in runs) or,
 // for any other site, every cookie but Google's and YouTube's, go to a fresh
 // jar per run, deleted afterwards. Sizes the site leaves out are looked up
 // the way the app looks them up (formatSizeLookup), except on YouTube. Each
-// fixture keeps only the fields Arroxy reads (no stream URLs, headers,
+// fixture keeps only the fields Creelbox reads (no stream URLs, headers,
 // fragments or cookies).
 
 import {execFile} from 'node:child_process'
@@ -27,7 +27,7 @@ import type {ProbeSource} from '../src/renderer/src/dev/probeSources/sources.js'
 const run = promisify(execFile)
 const ROOT = path.resolve(import.meta.dirname, '..')
 export const OUT_DIR = path.join(ROOT, 'src/renderer/src/dev/probeSources')
-const USER_DATA = process.env.ARROXY_USER_DATA ?? path.join(ROOT, '.electron-user-data/dev')
+const USER_DATA = process.env.CREELBOX_USER_DATA ?? path.join(ROOT, '.electron-user-data/dev')
 // Outside Electron, the electron package exports its binary's path.
 const electronModule: unknown = createRequire(import.meta.url)('electron')
 if (typeof electronModule !== 'string') throw new Error('the electron package did not resolve to its binary path')
@@ -143,7 +143,7 @@ export interface ProbeFixture {
 	lookedUpSizes?: Record<string, number>
 }
 
-// A probe as the app would run it, cut to the fields Arroxy reads.
+// A probe as the app would run it, cut to the fields Creelbox reads.
 export async function captureFixture(source: ProbeSource, cookieJar: (scope: SignInScope) => Promise<string>, dir: string): Promise<ProbeFixture> {
 	const {id, url} = source
 	const {stdout: version} = await run(YT_DLP, ['--version'], {env: CHILD_ENV})

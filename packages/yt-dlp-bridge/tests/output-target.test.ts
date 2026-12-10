@@ -4,7 +4,7 @@ import {planWorkflow, templateLiteral, type WorkflowInput, type WorkflowPlanOpti
 import {fillLiteralFields, ytDlpExpandPath, ytDlpExpandTemplate} from './helpers/expansion-model.js'
 
 const URL = 'https://www.youtube.com/watch?v=test'
-const ENV = {HOME: '/home/u', USERPROFILE: 'C:\\Users\\u', USERNAME: 'u', ARROXY_PARITY: 'EXPANDED', 'USERNAME-x': 'dash'}
+const ENV = {HOME: '/home/u', USERPROFILE: 'C:\\Users\\u', USERNAME: 'u', CREELBOX_PARITY: 'EXPANDED', 'USERNAME-x': 'dash'}
 
 function adjacent(args: readonly string[], flag: string, value: string): boolean {
 	return args.some((arg, index) => arg === flag && args[index + 1] === value)
@@ -20,7 +20,7 @@ describe('templateLiteral', () => {
 	// shifts the pairing and `%NAME%` expands. Every run between two `%` here
 	// starts with `(` or `)`, whatever came before.
 	it.each(['', '%(id)s ', '%(id)s %(id)s ', '%(title)s/'])('survives both expanders after %j', prefix => {
-		const titles = ['$HOME', '${HOME}', '$$HOME', 'a $X %USERPROFILE% b', '50%% $USERNAME-x %USERNAME%', '%ARROXY_PARITY%', '~', '~root', '~/x', 'x$', 'Who wants $?', '%%%', '%(title)s', "it's 'q' %HOME%", '100% off ', ' lead']
+		const titles = ['$HOME', '${HOME}', '$$HOME', 'a $X %USERPROFILE% b', '50%% $USERNAME-x %USERNAME%', '%CREELBOX_PARITY%', '~', '~root', '~/x', 'x$', 'Who wants $?', '%%%', '%(title)s', "it's 'q' %HOME%", '100% off ', ' lead']
 		for (const title of titles) {
 			const template = `${prefix}${templateLiteral(title)}.%(ext)s`
 			for (const platform of ['posix', 'nt'] as const) {
@@ -47,15 +47,15 @@ const KINDS: Record<Kind, readonly (readonly [WorkflowInput, WorkflowPlanOptions
 	postprocess: 'writes no files',
 	expert: 'writes no files',
 	media: [
-		[{kind: 'media', url: URL, output: {directory: DIR, tempDirectory: `${DIR}/.arroxy-temp/job`, report: {finalPath: `${DIR}/.arroxy-temp/job/_arroxy.final-path.txt`}}, resume: {loadInfoJsonPath: `${DIR}/.arroxy-temp/job/_arroxy.info.json`}}],
+		[{kind: 'media', url: URL, output: {directory: DIR, tempDirectory: `${DIR}/.creelbox-temp/job`, report: {finalPath: `${DIR}/.creelbox-temp/job/_creelbox.final-path.txt`}}, resume: {loadInfoJsonPath: `${DIR}/.creelbox-temp/job/_creelbox.info.json`}}],
 		[{kind: 'media', url: URL, output: {directory: DIR, template: '%(id)s.%(ext)s'}}],
-		[{kind: 'media', url: URL, output: {directory: DIR, tempDirectory: `${DIR}/.arroxy-temp/job`}, subtitles: {embed: true, languages: ['en']}}],
+		[{kind: 'media', url: URL, output: {directory: DIR, tempDirectory: `${DIR}/.creelbox-temp/job`}, subtitles: {embed: true, languages: ['en']}}],
 		[{kind: 'media', url: URL}, managed]
 	],
 	subtitles: [
-		[{kind: 'subtitles', url: URL, output: {directory: DIR, report: {subtitles: `${DIR}/_arroxy.subtitles.json`}}, subtitles: {languages: ['en'], format: 'srt'}}],
+		[{kind: 'subtitles', url: URL, output: {directory: DIR, report: {subtitles: `${DIR}/_creelbox.subtitles.json`}}, subtitles: {languages: ['en'], format: 'srt'}}],
 		[{kind: 'subtitles', url: URL, output: {directory: DIR, subtitleMode: 'subfolder'}, subtitles: {languages: ['en'], format: 'srt'}}],
-		[{kind: 'subtitles', url: URL, output: {directory: DIR, tempDirectory: `${DIR}/.arroxy-temp/job`}, subtitles: {tracks: [{key: 'en', auto: false}], format: 'srt'}, loadInfoJsonPath: `${DIR}/.arroxy-temp/job/_arroxy.listing.json`}],
+		[{kind: 'subtitles', url: URL, output: {directory: DIR, tempDirectory: `${DIR}/.creelbox-temp/job`}, subtitles: {tracks: [{key: 'en', auto: false}], format: 'srt'}, loadInfoJsonPath: `${DIR}/.creelbox-temp/job/_creelbox.listing.json`}],
 		[{kind: 'subtitles', url: URL, subtitles: {subLangs: 'en'}}, managed]
 	],
 	audio: [[{kind: 'audio', url: URL}, managed]],
@@ -76,26 +76,26 @@ describe('output target: no folder text reaches argv', () => {
 
 describe('output target: relative argv', () => {
 	it('plans media with its temp folder, info-json and final-path report relative to the folder', () => {
-		const plan = planWorkflow({kind: 'media', url: URL, output: {directory: '/out', tempDirectory: '/out/.arroxy-temp/job', report: {finalPath: '/out/.arroxy-temp/job/_arroxy.final-path.txt'}}, selection: {formatId: '18'}})
+		const plan = planWorkflow({kind: 'media', url: URL, output: {directory: '/out', tempDirectory: '/out/.creelbox-temp/job', report: {finalPath: '/out/.creelbox-temp/job/_creelbox.final-path.txt'}}, selection: {formatId: '18'}})
 
 		expect(plan.cwd).toBe('/out')
 		expect(plan.args).not.toContain('home:/out')
-		expect(adjacent(plan.args, '--paths', 'temp:./.arroxy-temp/job/')).toBe(true)
+		expect(adjacent(plan.args, '--paths', 'temp:./.creelbox-temp/job/')).toBe(true)
 		expect(adjacent(plan.args, '-o', '%(title).200B.%(ext)s')).toBe(true)
-		expect(adjacent(plan.args, '-o', 'infojson:.arroxy-temp/job/_arroxy')).toBe(true)
-		expect(plan.args.join('\n')).toContain(['--print-to-file', 'after_move:filepath', '.arroxy-temp/job/_arroxy.final-path.txt'].join('\n'))
+		expect(adjacent(plan.args, '-o', 'infojson:.creelbox-temp/job/_creelbox')).toBe(true)
+		expect(plan.args.join('\n')).toContain(['--print-to-file', 'after_move:filepath', '.creelbox-temp/job/_creelbox.final-path.txt'].join('\n'))
 	})
 
 	it('takes paths already relative to the folder as they are', () => {
-		const plan = planWorkflow({kind: 'media', url: URL, output: {directory: '/out', tempDirectory: '.arroxy-temp/job', report: {finalPath: '.arroxy-temp/job/final.txt'}}, resume: {loadInfoJsonPath: '.arroxy-temp/job/_arroxy.info.json'}})
+		const plan = planWorkflow({kind: 'media', url: URL, output: {directory: '/out', tempDirectory: '.creelbox-temp/job', report: {finalPath: '.creelbox-temp/job/final.txt'}}, resume: {loadInfoJsonPath: '.creelbox-temp/job/_creelbox.info.json'}})
 
-		expect(adjacent(plan.args, '--paths', 'temp:./.arroxy-temp/job/')).toBe(true)
-		expect(adjacent(plan.args, '--load-info-json', './.arroxy-temp/job/_arroxy.info.json')).toBe(true)
-		expect(adjacent(plan.args, 'after_move:filepath', '.arroxy-temp/job/final.txt')).toBe(true)
+		expect(adjacent(plan.args, '--paths', 'temp:./.creelbox-temp/job/')).toBe(true)
+		expect(adjacent(plan.args, '--load-info-json', './.creelbox-temp/job/_creelbox.info.json')).toBe(true)
+		expect(adjacent(plan.args, 'after_move:filepath', '.creelbox-temp/job/final.txt')).toBe(true)
 	})
 
 	it('passes an info-json from outside the folder as given', () => {
-		const plan = planWorkflow({kind: 'media', url: URL, output: {directory: '/out', tempDirectory: '/out/.arroxy-temp/job'}, resume: {loadInfoJsonPath: '/cache/probe.info.json'}})
+		const plan = planWorkflow({kind: 'media', url: URL, output: {directory: '/out', tempDirectory: '/out/.creelbox-temp/job'}, resume: {loadInfoJsonPath: '/cache/probe.info.json'}})
 
 		expect(adjacent(plan.args, '--load-info-json', '/cache/probe.info.json')).toBe(true)
 	})
@@ -114,22 +114,22 @@ describe('output target: relative argv', () => {
 	})
 
 	it('plans subtitles beside the media or in a subfolder, and reports what yt-dlp wrote', () => {
-		const beside = planWorkflow({kind: 'subtitles', url: URL, output: {directory: '/out', report: {subtitles: '/out/.arroxy-temp/job/_arroxy.subtitles.json'}}, subtitles: {languages: ['en'], format: 'srt'}})
+		const beside = planWorkflow({kind: 'subtitles', url: URL, output: {directory: '/out', report: {subtitles: '/out/.creelbox-temp/job/_creelbox.subtitles.json'}}, subtitles: {languages: ['en'], format: 'srt'}})
 		const subfolder = planWorkflow({kind: 'subtitles', url: URL, output: {directory: '/out', template: '%(id)s.%(ext)s', subtitleMode: 'subfolder'}, subtitles: {languages: ['en'], format: 'srt'}})
 
 		expect(beside.cwd).toBe('/out')
 		expect(adjacent(beside.args, '-o', '%(title).200B.%(ext)s')).toBe(true)
-		expect(beside.args.join('\n')).toContain(['--print-to-file', 'after_video:%(requested_subtitles)j', '.arroxy-temp/job/_arroxy.subtitles.json'].join('\n'))
+		expect(beside.args.join('\n')).toContain(['--print-to-file', 'after_video:%(requested_subtitles)j', '.creelbox-temp/job/_creelbox.subtitles.json'].join('\n'))
 		expect(adjacent(subfolder.args, '-o', 'subtitles/%(id)s.%(ext)s')).toBe(true)
 	})
 
 	it('keeps subtitles in progress in the temp folder, beside the media or in a subfolder', () => {
-		const beside = planWorkflow({kind: 'subtitles', url: URL, output: {directory: '/out', tempDirectory: '/out/.arroxy-temp/job'}, subtitles: {languages: ['en'], format: 'srt'}})
-		const subfolder = planWorkflow({kind: 'subtitles', url: URL, output: {directory: '/out', tempDirectory: '.arroxy-temp/job', template: '%(id)s.%(ext)s', subtitleMode: 'subfolder'}, subtitles: {languages: ['en'], format: 'srt'}})
+		const beside = planWorkflow({kind: 'subtitles', url: URL, output: {directory: '/out', tempDirectory: '/out/.creelbox-temp/job'}, subtitles: {languages: ['en'], format: 'srt'}})
+		const subfolder = planWorkflow({kind: 'subtitles', url: URL, output: {directory: '/out', tempDirectory: '.creelbox-temp/job', template: '%(id)s.%(ext)s', subtitleMode: 'subfolder'}, subtitles: {languages: ['en'], format: 'srt'}})
 
-		expect(adjacent(beside.args, '--paths', 'temp:./.arroxy-temp/job/')).toBe(true)
+		expect(adjacent(beside.args, '--paths', 'temp:./.creelbox-temp/job/')).toBe(true)
 		expect(adjacent(beside.args, '-o', '%(title).200B.%(ext)s')).toBe(true)
-		expect(adjacent(subfolder.args, '--paths', 'temp:./.arroxy-temp/job/')).toBe(true)
+		expect(adjacent(subfolder.args, '--paths', 'temp:./.creelbox-temp/job/')).toBe(true)
 		expect(adjacent(subfolder.args, '-o', 'subtitles/%(id)s.%(ext)s')).toBe(true)
 		expect(beside.args).not.toContain('--write-info-json')
 	})
@@ -163,7 +163,7 @@ describe('output target: path flags yt-dlp would expand', () => {
 	}
 
 	it.each(['~', '~/.tmp', '~root/x', ' lead', 'trail ', '~ both '])('keeps a temp folder %j inside the folder on both OSes', name => {
-		const plan = planWorkflow({kind: 'media', url: URL, output: {directory: '/out', tempDirectory: `/out/${name}`}, resume: {loadInfoJsonPath: `/out/${name}/_arroxy.info.json`}})
+		const plan = planWorkflow({kind: 'media', url: URL, output: {directory: '/out', tempDirectory: `/out/${name}`}, resume: {loadInfoJsonPath: `/out/${name}/_creelbox.info.json`}})
 
 		for (const flag of ['--paths', '--load-info-json']) {
 			const value = pathValue(plan.args, flag)
@@ -171,12 +171,12 @@ describe('output target: path flags yt-dlp would expand', () => {
 			expect(value.trim(), flag).toBe(value)
 		}
 		expect(pathValue(plan.args, '--paths')).toBe(`./${name}/`)
-		expect(pathValue(plan.args, '--load-info-json')).toBe(`./${name}/_arroxy.info.json`)
+		expect(pathValue(plan.args, '--load-info-json')).toBe(`./${name}/_creelbox.info.json`)
 	})
 
 	// expandvars acts on `$name` and `${name}` on POSIX, and also on `%name%`,
 	// `%%` and `$$` on Windows. A `%`, or a `$` before no name, is literal on POSIX.
-	const EXPANDS = ['$HOME', 'a $ARROXY_PARITY b', '${HOME}', '$$x', ...(process.platform === 'win32' ? ['%USERPROFILE%', '50%% off', '$$ sign'] : [])]
+	const EXPANDS = ['$HOME', 'a $CREELBOX_PARITY b', '${HOME}', '$$x', ...(process.platform === 'win32' ? ['%USERPROFILE%', '50%% off', '$$ sign'] : [])]
 	const LITERAL = ['100%', '$ sign', 'x$', '${draft', ...(process.platform === 'win32' ? [] : ['%USERPROFILE%', '50%% off', '$$ sign'])]
 
 	it.each(EXPANDS)('refuses an in-folder path %j, since these flags have no escape', name => {

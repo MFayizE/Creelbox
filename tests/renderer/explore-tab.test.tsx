@@ -883,7 +883,7 @@ describe('Explore toolbar', () => {
 		emitState({url: 'https://www.youtube.com/results?search_query=cats'})
 		for (const id of parts) expect(screen.getByTestId(id)).toHaveAttribute('aria-disabled', 'true')
 
-		for (const url of [WATCH_URL, 'https://www.youtube.com/playlist?list=PL1234567890', 'https://www.youtube.com/@arroxy', 'https://www.youtube.com/shorts/abcdefghijk']) {
+		for (const url of [WATCH_URL, 'https://www.youtube.com/playlist?list=PL1234567890', 'https://www.youtube.com/@creelbox', 'https://www.youtube.com/shorts/abcdefghijk']) {
 			emitState({url})
 			for (const id of parts) expect(screen.getByTestId(id)).not.toHaveAttribute('aria-disabled', 'true')
 		}
@@ -1138,11 +1138,11 @@ describe('Explore and the Downloads tab cue', () => {
 
 		act(() => useAppStore.setState({queue: [makeItem({id: 'first', title: 'First', status: 'pending'})]}))
 		expect(screen.queryByTestId('queue-tab-first-run-cue')).not.toBeInTheDocument()
-		expect(localStorage.getItem('arroxy_seen_queue_tab_tip')).toBeNull()
+		expect(localStorage.getItem('creelbox_seen_queue_tab_tip')).toBeNull()
 
 		fireEvent.click(screen.getByRole('tab', {name: /^url/i}))
 		expect(screen.getByTestId('queue-tab-first-run-cue')).toBeInTheDocument()
-		expect(localStorage.getItem('arroxy_seen_queue_tab_tip')).toBe('1')
+		expect(localStorage.getItem('creelbox_seen_queue_tab_tip')).toBe('1')
 	})
 })
 

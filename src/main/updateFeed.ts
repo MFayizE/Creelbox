@@ -1,5 +1,5 @@
 // Where electron-updater looks for releases. Production always reads GitHub
-// Releases; ARROXY_UPDATE_FEED_URL points a build at a local feed so an update
+// Releases; CREELBOX_UPDATE_FEED_URL points a build at a local feed so an update
 // can be exercised end-to-end without publishing anything (see
 // scripts/vm/ubu-update-test.sh). The override is honoured only for loopback
 // hosts, so even a shipped build can never be redirected to a remote server
@@ -23,8 +23,8 @@ function isLoopbackHttpUrl(value: string): boolean {
 }
 
 export function resolveUpdateFeed(env: NodeJS.ProcessEnv, channel: string): ResolvedUpdateFeed {
-	const github: UpdateFeed = {provider: 'github', owner: 'antonio-orionus', repo: 'Arroxy', channel}
-	const override = env.ARROXY_UPDATE_FEED_URL
+	const github: UpdateFeed = {provider: 'github', owner: 'MFayizE', repo: 'Creelbox', channel}
+	const override = env.CREELBOX_UPDATE_FEED_URL
 	if (!override) return {kind: 'github', feed: github}
 	if (!isLoopbackHttpUrl(override)) return {kind: 'rejected', feed: github}
 	return {kind: 'override', feed: {provider: 'generic', url: override, channel}}

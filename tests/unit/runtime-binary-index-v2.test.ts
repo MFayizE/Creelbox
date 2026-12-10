@@ -22,7 +22,7 @@ const ffmpeg: FfmpegPackageEntry = {
 	version: 'N-126342-gf88b741dbf-20260831',
 	platform: 'win32',
 	arch: 'x64',
-	url: 'https://github.com/antonio-orionus/arroxy-runtime-binaries/releases/download/ffmpeg-n126342-1/arroxy-ffmpeg-win32-x64.tar.br',
+	url: 'https://github.com/MFayizE/creelbox-runtime-binaries/releases/download/ffmpeg-n126342-1/creelbox-ffmpeg-win32-x64.tar.br',
 	mirrors: [],
 	size: 42_310_337,
 	sha256: 'b'.repeat(64),
@@ -40,7 +40,7 @@ const ffmpeg: FfmpegPackageEntry = {
 const linuxFfmpeg: FfmpegPackageEntry = {
 	...ffmpeg,
 	platform: 'linux',
-	url: 'https://github.com/antonio-orionus/arroxy-runtime-binaries/releases/download/ffmpeg-n126342-1/arroxy-ffmpeg-linux-x64.tar.br',
+	url: 'https://github.com/MFayizE/creelbox-runtime-binaries/releases/download/ffmpeg-n126342-1/creelbox-ffmpeg-linux-x64.tar.br',
 	ffmpegPath: 'ffmpeg',
 	ffprobePath: 'ffprobe',
 	files: [
@@ -78,9 +78,9 @@ describe('runtime binary index v2', () => {
 		expect(issues(index([ytDlp, {...ffmpeg, size: 0}]))).toContain('entries[1]')
 	})
 
-	it('only trusts FFmpeg packages released from the Arroxy runtime repository', () => {
-		expect(issues(index([{...ffmpeg, url: 'https://github.com/BtbN/FFmpeg-Builds/releases/download/x/ffmpeg.zip'}]))).toContain('arroxy-runtime-binaries')
-		expect(issues(index([{...ffmpeg, url: 'https://github.com/antonio-orionus/arroxy-runtime-binaries/releases/latest/download/arroxy-ffmpeg-win32-x64.tar.br'}]))).toContain('/latest')
+	it('only trusts FFmpeg packages released from the Creelbox runtime repository', () => {
+		expect(issues(index([{...ffmpeg, url: 'https://github.com/BtbN/FFmpeg-Builds/releases/download/x/ffmpeg.zip'}]))).toContain('creelbox-runtime-binaries')
+		expect(issues(index([{...ffmpeg, url: 'https://github.com/MFayizE/creelbox-runtime-binaries/releases/latest/download/creelbox-ffmpeg-win32-x64.tar.br'}]))).toContain('/latest')
 	})
 
 	it('requires both executables to be regular files listed in the package', () => {
@@ -130,13 +130,13 @@ describe('runtime binary index v2', () => {
 describe('reading a published runtime binary index', () => {
 	it('drops entries it cannot use, keeps the rest and reports each dropped entry', () => {
 		const futureFormat = {...ytDlp, sha256: 'c'.repeat(64), format: 'tar.zst'}
-		const otherHost = {...ffmpeg, sha256: 'd'.repeat(64), url: 'https://mirror.example/arroxy-ffmpeg-win32-x64.tar.br'}
+		const otherHost = {...ffmpeg, sha256: 'd'.repeat(64), url: 'https://mirror.example/creelbox-ffmpeg-win32-x64.tar.br'}
 		const result = readRuntimeBinaryIndex(index([futureFormat, ytDlp, otherHost, ffmpeg]), 'win32', 'x64')
 		if (!result.ok) throw new Error(result.issues.join('\n'))
 		expect(result.value.entries).toEqual([ytDlp, ffmpeg])
 		expect(result.dropped).toEqual([
 			{position: 0, id: 'yt-dlp', issues: [expect.stringContaining('format')]},
-			{position: 2, id: 'ffmpeg', issues: [expect.stringContaining('arroxy-runtime-binaries')]}
+			{position: 2, id: 'ffmpeg', issues: [expect.stringContaining('creelbox-runtime-binaries')]}
 		])
 	})
 
@@ -157,7 +157,7 @@ describe('reading a published runtime binary index', () => {
 	})
 })
 
-describe('runtime binary index v1 (read by Arroxy 0.6.2 and earlier)', () => {
+describe('runtime binary index v1 (read by Creelbox 0.6.2 and earlier)', () => {
 	it('still accepts yt-dlp-only indexes', () => {
 		expect(validateRuntimeBinaryIndexV1({schemaVersion: 1, generatedAt: '2026-10-19T00:00:00.000Z', entries: [ytDlp]}).ok).toBe(true)
 	})

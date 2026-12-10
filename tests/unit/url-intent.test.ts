@@ -20,14 +20,14 @@ describe('classifyUrlIntent', () => {
 
 	it.each([
 		['https://www.youtube.com/playlist?list=PLtest', 'playlist'],
-		['https://www.youtube.com/@arroxy', 'channel'],
+		['https://www.youtube.com/@creelbox', 'channel'],
 		['https://www.youtube.com/channel/UC123/videos', 'channel'],
-		['https://www.youtube.com/results?search_query=arroxy', 'search'],
-		['https://www.youtube.com/results/?search_query=arroxy', 'search'],
+		['https://www.youtube.com/results?search_query=creelbox', 'search'],
+		['https://www.youtube.com/results/?search_query=creelbox', 'search'],
 		// yt-dlp's search extractors also take `q=`, `/search` and YouTube Music's search (#638).
-		['https://www.youtube.com/results?q=arroxy', 'search'],
-		['https://www.youtube.com/search?q=arroxy', 'search'],
-		['https://music.youtube.com/search?q=arroxy', 'search']
+		['https://www.youtube.com/results?q=creelbox', 'search'],
+		['https://www.youtube.com/search?q=creelbox', 'search'],
+		['https://music.youtube.com/search?q=creelbox', 'search']
 	] as const)('%s -> obvious collection', (url, collection) => {
 		expect(classifyUrlIntent(url)).toMatchObject({kind: 'obvious-collection', collection, url})
 	})
@@ -69,7 +69,7 @@ describe('classifyUrlIntent', () => {
 		expect(videoListKind(url)).toBe(kind)
 	})
 
-	it.each(['https://www.youtube.com/watch?v=abc123', 'https://www.youtube.com/playlist?list=PLtest', 'https://www.youtube.com/playlist?list=RDabc123', 'https://www.youtube.com/@arroxy', 'https://vimeo.com/123?list=PLtest', 'https://example.com/watch?v=abc&list=PLxyz', 'not a url', ''])(
+	it.each(['https://www.youtube.com/watch?v=abc123', 'https://www.youtube.com/playlist?list=PLtest', 'https://www.youtube.com/playlist?list=RDabc123', 'https://www.youtube.com/@creelbox', 'https://vimeo.com/123?list=PLtest', 'https://example.com/watch?v=abc&list=PLxyz', 'not a url', ''])(
 		'%s names no video in a list',
 		url => {
 			expect(videoListKind(url)).toBeNull()
@@ -102,7 +102,7 @@ describe('classifyUrlIntent', () => {
 		expect(id('https://www.youtube.com/v/ScsahA7OzVo')).toBe('ScsahA7OzVo')
 		expect(id('https://www.youtube.com/e/ScsahA7OzVo')).toBe('ScsahA7OzVo')
 		expect(id('https://www.youtube.com/playlist?list=PLtest')).toBeNull()
-		expect(id('https://www.youtube.com/@arroxy')).toBeNull()
+		expect(id('https://www.youtube.com/@creelbox')).toBeNull()
 	})
 
 	it('does not mistake a clip slug for a video id', () => {

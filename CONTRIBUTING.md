@@ -1,4 +1,4 @@
-# Contributing to Arroxy
+# Contributing to Creelbox
 
 Thanks for thinking about contributing! Bug reports, fixes, and small features are all welcome.
 
@@ -8,7 +8,7 @@ This document covers the essentials. If anything is unclear, open an issue and a
 
 ### Branch policy
 
-Arroxy uses a single long-lived branch, **`main`**. Open contributor PRs against `main`. Feature work happens on short-lived feature branches in your fork and merges into `main` when ready.
+Creelbox uses a single long-lived branch, **`main`**. Open contributor PRs against `main`. Feature work happens on short-lived feature branches in your fork and merges into `main` when ready.
 
 ### Contributor flow
 
@@ -28,13 +28,13 @@ The steps, the optional beta path and the manual fallback are in [`dev-docs/rele
 
 ### Registry package flows
 
-`yt-dlp-bridge` and `ytdlp-errors` live under `packages/` and are published to npmjs.com from this repository. Package PRs use the same Arroxy CI gate as app PRs.
+`yt-dlp-bridge` and `ytdlp-errors` live under `packages/` and are published to npmjs.com from this repository. Package PRs use the same Creelbox CI gate as app PRs.
 
 Maintainers publish `yt-dlp-bridge` by bumping `packages/yt-dlp-bridge/package.json`, merging to `main`, then pushing a tag named `yt-dlp-bridge-vX.Y.Z`.
 
 Maintainers publish `ytdlp-errors` by bumping `packages/ytdlp-errors/package.json`, merging to `main`, then pushing a tag named `ytdlp-errors-vX.Y.Z`.
 
-`arroxy-control` (the Control API schemas) and `arroxy-mcp` (the MCP bridge and command line) are private and never published; they stay in this repo as workspace packages. Each publish workflow (`.github/workflows/publish-*.yml`) can also run by manual `workflow_dispatch`. Pushing to `main` publishes nothing.
+`creelbox-control` (the Control API schemas) and `creelbox-mcp` (the MCP bridge and command line) are private and never published; they stay in this repo as workspace packages. Each publish workflow (`.github/workflows/publish-*.yml`) can also run by manual `workflow_dispatch`. Pushing to `main` publishes nothing.
 
 A package's changelog (`packages/ytdlp-errors/CHANGELOG.md`, the "What changed in X" sections of `packages/yt-dlp-bridge/README.md`) is written only by its `release(packages): <pkg> <version>` PR, from the commits since the last tag; feature PRs leave it alone.
 
@@ -42,11 +42,11 @@ Both registry workflows build tarballs with Bun, then publish through registry t
 
 ## Reporting bugs / requesting features
 
-Use the [issue templates](https://github.com/antonio-orionus/Arroxy/issues/new/choose). For bugs, include:
+Use the [issue templates](https://github.com/MFayizE/Creelbox/issues/new/choose). For bugs, include:
 
 - OS + version (e.g. Windows 11 23H2, macOS 14.4, Ubuntu 24.04)
 - Install channel (NSIS installer, Portable, Scoop, Homebrew, Winget, AppImage, tar.gz, Flatpak, DMG)
-- Arroxy version (visible in the title bar / Settings)
+- Creelbox version (visible in the title bar / Settings)
 - A URL or scenario that reproduces it, plus the failure mode (error text, log line, screenshot)
 
 Maintainers file the bugs, test gaps and code-health items they find as issues too. The `issue-policy` workflow (`scripts/issuePolicy.ts`) asks each of those for one kind label (`bug`, `enhancement`, `tests`, `tech-debt`, `i18n` or `documentation`), one state label while it's open (`ready-for-agent`, `ready-for-human`, `parked` or `question`) and, for the first three kinds, a `path/to/file.ts:123` reference; an issue that misses one gets the `needs-triage` label until it's fixed. Labels and what gets an issue: [`docs/agents/`](docs/agents/issue-tracker.md). A PR that fixes an issue closes it with a `Fixes #N` line.
@@ -71,8 +71,8 @@ Run `bun run doctor` after setup. It reports the specific missing tool or artifa
 brew install mise
 xcode-select --install
 
-git clone https://github.com/antonio-orionus/Arroxy.git
-cd Arroxy
+git clone https://github.com/MFayizE/Creelbox.git
+cd Creelbox
 mise trust
 mise install
 bun run bootstrap
@@ -106,8 +106,8 @@ mise exec -- bun run dev
 ### Cross-platform quick start
 
 ```bash
-git clone https://github.com/antonio-orionus/Arroxy.git
-cd Arroxy
+git clone https://github.com/MFayizE/Creelbox.git
+cd Creelbox
 mise trust
 mise install
 bun run bootstrap
@@ -194,4 +194,4 @@ Typical exceptions: a feature behind a release flag (`No changelog: behind the <
 
 ## Licensing
 
-Arroxy is licensed under the GNU General Public License v3.0 or later (see [`LICENSE`](LICENSE)). By submitting a PR you agree your contribution is licensed under the same terms. The `yt-dlp-bridge` and `ytdlp-errors` packages stay MIT; a contribution to one of them is MIT-licensed. The Arroxy name and logo are covered by [`TRADEMARKS.md`](TRADEMARKS.md).
+Creelbox is licensed under the GNU General Public License v3.0 or later (see [`LICENSE`](LICENSE)). By submitting a PR you agree your contribution is licensed under the same terms. The `yt-dlp-bridge` and `ytdlp-errors` packages stay MIT; a contribution to one of them is MIT-licensed. The Creelbox name and logo are covered by [`TRADEMARKS.md`](TRADEMARKS.md).

@@ -1,6 +1,6 @@
 # Heartbeat — Internal Reference
 
-Arroxy has no telemetry. Release builds report two things, both to a self-hosted [Counterscale](https://github.com/benvinegar/counterscale) on Cloudflare and both turned off by the same Settings switch. One anonymous heartbeat per install per UTC day answers how many people use the app, how many are new, where they are, and on which version, OS, and language. A [warmup report](#warmup-reports), from 0.7.4, says how each warmup that fetches a managed binary ended. Code lives in:
+Creelbox has no telemetry. Release builds report two things, both to a self-hosted [Counterscale](https://github.com/benvinegar/counterscale) on Cloudflare and both turned off by the same Settings switch. One anonymous heartbeat per install per UTC day answers how many people use the app, how many are new, where they are, and on which version, OS, and language. A [warmup report](#warmup-reports), from 0.7.4, says how each warmup that fetches a managed binary ended. Code lives in:
 
 | Path                                        | Role                                                                    |
 | ------------------------------------------- | ----------------------------------------------------------------------- |
@@ -13,7 +13,7 @@ Arroxy has no telemetry. Release builds report two things, both to a self-hosted
 
 One `GET <collector>/collect?...` built by `@counterscale/tracker/server`. No install ID, no IP-derived data from the app, no URLs, titles, or paths. Country is added by Cloudflare at the collector from the request; Counterscale stores the country code, never the IP.
 
-The heartbeat is skipped when **Send anonymous heartbeat and setup reports** is off (`analyticsEnabled`; the key predates this design and is kept so existing opt-outs stay opted out), always in E2E sessions (test runs must never reach a collector), in dev, mock and smoke sessions unless `ARROXY_HEARTBEAT_URL` names one (HTTPS, or plain HTTP only to localhost), whenever `ARROXY_HEARTBEAT_URL=off`, and on any day already recorded in `lastHeartbeatDay`. `off` holds even in a release build: anything that launches a real packaged build for testing (the startup journeys, and the previous release they run for the inherited profile) sets it, since every such heartbeat would count as a new install. Builds older than `off` read it as an invalid URL, which also sends nothing. The day is recorded before the request goes out: a lost heartbeat beats a day counted twice. A session left running in the tray re-checks hourly and sends once on each new UTC day.
+The heartbeat is skipped when **Send anonymous heartbeat and setup reports** is off (`analyticsEnabled`; the key predates this design and is kept so existing opt-outs stay opted out), always in E2E sessions (test runs must never reach a collector), in dev, mock and smoke sessions unless `CREELBOX_HEARTBEAT_URL` names one (HTTPS, or plain HTTP only to localhost), whenever `CREELBOX_HEARTBEAT_URL=off`, and on any day already recorded in `lastHeartbeatDay`. `off` holds even in a release build: anything that launches a real packaged build for testing (the startup journeys, and the previous release they run for the inherited profile) sets it, since every such heartbeat would count as a new install. Builds older than `off` read it as an invalid URL, which also sends nothing. The day is recorded before the request goes out: a lost heartbeat beats a day counted twice. A session left running in the tray re-checks hourly and sends once on each new UTC day.
 
 The heartbeat cannot fail loudly. Network errors and timeouts (5 s) are swallowed by the tracker; any local failure (settings write, snapshot) is logged once at warn as `Heartbeat skipped for today` and not retried until the next UTC day. A heartbeat that goes out is logged at info as `Heartbeat sent` with its UTC day and install age, so `main.log` shows whether today's was sent; because the tracker swallows network errors, that line confirms the send, not delivery. No line on a day means it was already sent earlier that UTC day, or the heartbeat is off. `firstHeartbeatDay` and `lastHeartbeatDay` are read leniently, so a malformed value can never reset the user's settings section.
 
@@ -50,7 +50,7 @@ Counterscale is built for websites, so app fields ride in the slots its dashboar
 | UTM Term       | app UI language     | `uk`           |
 | UTM Content    | OS locale           | `uk-UA`        |
 
-The OS locale is the first of the OS's preferred languages, as the OS names it, so languages Arroxy lacks (`nl-NL`) show up too. Versions up to 0.7.2 sent Chromium's application locale instead, which reads as `en-US` for every language Chromium ships no locale for (Khmer, Burmese, Uzbek, Pashto, Oromo, Nepali and more).
+The OS locale is the first of the OS's preferred languages, as the OS names it, so languages Creelbox lacks (`nl-NL`) show up too. Versions up to 0.7.2 sent Chromium's application locale instead, which reads as `en-US` for every language Chromium ships no locale for (Khmer, Burmese, Uzbek, Pashto, Oromo, Nepali and more).
 
 Values never contain spaces: a collector that decodes `+` and `%20` differently must still store the same value (the local Vite-based Counterscale dev server turned `%20` into `+`).
 
@@ -60,7 +60,7 @@ Browser and Device cards stay empty or constant — ignore them.
 
 ## Warmup reports
 
-A warmup that has to fetch a managed binary (yt-dlp, or the FFmpeg package) sends a warmup report to the same collector under its own site id, `arroxy-warmup` (ADR 0021). A warmup that only verifies sends nothing. It answers how many first setups and updates start, finish, fail, are stopped or are abandoned, how long they take and how fast the downloads run, by country.
+A warmup that has to fetch a managed binary (yt-dlp, or the FFmpeg package) sends a warmup report to the same collector under its own site id, `creelbox-warmup` (ADR 0021). A warmup that only verifies sends nothing. It answers how many first setups and updates start, finish, fail, are stopped or are abandoned, how long they take and how fast the downloads run, by country.
 
 | Path | Role |
 | --- | --- |
@@ -77,7 +77,7 @@ A warmup that has to fetch a managed binary (yt-dlp, or the FFmpeg package) send
 
 **Delivery.** The report is a plain GET in the tracker's query format (the server tracker keeps one global client, already used by the heartbeat). Each report is kept before it is sent and dropped once the collector answers 2xx, so one a quit cuts short is not lost. Whatever is still kept (the newest four) is sent once at the next launch, and dropped after seven days or if that send fails too. The switch is read before every send, so turning it off mid-run stops the rest of that run's reports.
 
-**Rules.** Same switch as the heartbeat (`analyticsEnabled`): off sends nothing and keeps nothing. Same collector and environment rules: never in E2E, nowhere in dev, mock and smoke sessions unless `ARROXY_HEARTBEAT_URL` names a collector, and nowhere with `ARROXY_HEARTBEAT_URL=off`.
+**Rules.** Same switch as the heartbeat (`analyticsEnabled`): off sends nothing and keeps nothing. Same collector and environment rules: never in E2E, nowhere in dev, mock and smoke sessions unless `CREELBOX_HEARTBEAT_URL` names a collector, and nowhere with `CREELBOX_HEARTBEAT_URL=off`.
 
 | Dashboard card | Holds | Example |
 | --- | --- | --- |
@@ -93,7 +93,7 @@ A warmup that has to fetch a managed binary (yt-dlp, or the FFmpeg package) send
 
 **Stalls and slow tools.** Up to 0.7.4, a download that stopped moving was reported as `timeout`, the same kind as a tool too slow to respond on its first run. From the next release a stall is `download_stalled`, and `timeout` means a tool too slow to respond or a wait on another install's lock, so compare the two kinds across versions with that in mind.
 
-**Reading it.** Pick `arroxy-warmup` in the site picker (it appears once it has data). On the Path card, first-try success is `/<v>/first/a1/ok` divided by `/<v>/first/a1/started`; abandonment is started minus all outcomes. Filter Country `CN` (or UTM Source `zh-CN`, which also catches users behind a VPN) and compare with no filter.
+**Reading it.** Pick `creelbox-warmup` in the site picker (it appears once it has data). On the Path card, first-try success is `/<v>/first/a1/ok` divided by `/<v>/first/a1/started`; abandonment is started minus all outcomes. Filter Country `CN` (or UTM Source `zh-CN`, which also catches users behind a VPN) and compare with no filter.
 
 ## Deploy
 
@@ -107,10 +107,10 @@ cd counterscale && pnpm install --frozen-lockfile
 cd packages/server && pnpm exec react-router dev --port 3005 --host 127.0.0.1
 ```
 
-Locally the Analytics Engine write is simulated, so add a temporary `console.log(JSON.stringify(datapoint))` at the top of `writeDataPoint` in `app/analytics/collect.ts` (in the Counterscale clone) to see what would be stored. Then from the Arroxy checkout:
+Locally the Analytics Engine write is simulated, so add a temporary `console.log(JSON.stringify(datapoint))` at the top of `writeDataPoint` in `app/analytics/collect.ts` (in the Counterscale clone) to see what would be stored. Then from the Creelbox checkout:
 
 ```bash
-ARROXY_HEARTBEAT_URL=http://127.0.0.1:3005/collect bun run dev
+CREELBOX_HEARTBEAT_URL=http://127.0.0.1:3005/collect bun run dev
 ```
 
-Expect one data point with index `arroxy` and blobs `/<version>`, install age (as the referrer), channel, platform-arch, OS release, UI language, OS locale. A relaunch on the same UTC day sends nothing; delete `common.lastHeartbeatDay` from `.electron-user-data/dev/settings.json` to send again, and `common.firstHeartbeatDay` as well to send as a first heartbeat: `existing` while `runtime-cache/artifact-cache-v1` beside it holds binaries, `new` once that folder is deleted too.
+Expect one data point with index `creelbox` and blobs `/<version>`, install age (as the referrer), channel, platform-arch, OS release, UI language, OS locale. A relaunch on the same UTC day sends nothing; delete `common.lastHeartbeatDay` from `.electron-user-data/dev/settings.json` to send again, and `common.firstHeartbeatDay` as well to send as a first heartbeat: `existing` while `runtime-cache/artifact-cache-v1` beside it holds binaries, `new` once that folder is deleted too.

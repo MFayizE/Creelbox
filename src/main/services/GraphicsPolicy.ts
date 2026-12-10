@@ -92,7 +92,7 @@ function makePolicy(input: GraphicsPolicyInput, webglBlocked: boolean, fallbackR
 	return {
 		backdrop: {
 			webglBlocked,
-			softwareWebglAllowed: !input.isPackaged && input.env.ARROXY_BACKDROP_SOFTWARE === '1',
+			softwareWebglAllowed: !input.isPackaged && input.env.CREELBOX_BACKDROP_SOFTWARE === '1',
 			...(fallbackReason ? {fallbackReason} : {}),
 			...(renderer ? {renderer} : {}),
 			...(devices.length > 0 ? {devices} : {}),
@@ -111,7 +111,7 @@ export function isGpuAccessDenied(err: unknown): err is Error {
 }
 
 export function buildGraphicsPolicy(input: GraphicsPolicyInput): GraphicsPolicy {
-	const softwareWebglAllowed = !input.isPackaged && input.env.ARROXY_BACKDROP_SOFTWARE === '1'
+	const softwareWebglAllowed = !input.isPackaged && input.env.CREELBOX_BACKDROP_SOFTWARE === '1'
 	const rendererDiagnostics = collectRendererDiagnostics(input.gpuInfo)
 	const featureStatusUsable = input.featureStatusUsable ?? true
 

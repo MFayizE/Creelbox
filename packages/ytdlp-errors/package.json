@@ -1,6 +1,7 @@
 {
 	"name": "ytdlp-errors",
 	"version": "2.0.0",
+	"private": true,
 	"description": "Classify yt-dlp stderr into a closed taxonomy of error kinds (botBlock, ipBlock, rateLimit, ageRestricted, drmProtected, ...). Zero deps, pure regex, ESM + CJS.",
 	"keywords": [
 		"cjs",
@@ -26,15 +27,15 @@
 		"ytdlp",
 		"zero-dependencies"
 	],
-	"homepage": "https://github.com/antonio-orionus/Arroxy/tree/main/packages/ytdlp-errors#readme",
+	"homepage": "https://github.com/MFayizE/Creelbox/tree/main/packages/ytdlp-errors#readme",
 	"bugs": {
-		"url": "https://github.com/antonio-orionus/Arroxy/issues"
+		"url": "https://github.com/MFayizE/Creelbox/issues"
 	},
 	"license": "MIT",
 	"author": "Antonio Orionus",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/antonio-orionus/Arroxy.git",
+		"url": "git+https://github.com/MFayizE/Creelbox.git",
 		"directory": "packages/ytdlp-errors"
 	},
 	"files": [
@@ -60,9 +61,6 @@
 			}
 		},
 		"./package.json": "./package.json"
-	},
-	"publishConfig": {
-		"access": "public"
 	},
 	"scripts": {
 		"typecheck": "tsc --noEmit",

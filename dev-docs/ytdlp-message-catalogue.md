@@ -1,6 +1,6 @@
 # yt-dlp message catalogue
 
-Every message site in the yt-dlp build users run, labelled with what it means for Arroxy, rebuilt daily. It tells us which messages exist, which carry a known failure kind, and what changed with each yt-dlp pin, before a reworded upstream error quietly disables a recovery path.
+Every message site in the yt-dlp build users run, labelled with what it means for Creelbox, rebuilt daily. It tells us which messages exist, which carry a known failure kind, and what changed with each yt-dlp pin, before a reworded upstream error quietly disables a recovery path.
 
 ## What it is
 

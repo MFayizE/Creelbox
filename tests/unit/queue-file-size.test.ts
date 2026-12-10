@@ -12,7 +12,7 @@ describe('queueItemSizeBytes', () => {
 	})
 
 	it('leaves out internal and missing files', () => {
-		expect(queueItemSizeBytes([artifact({path: '/d/a.mp4', sizeBytes: 1000}), artifact({path: '/d/_arroxy.info.json', fileName: '_arroxy.info.json', kind: 'companion', sizeBytes: 50}), artifact({path: '/d/gone.srt', kind: 'subtitle', sizeBytes: 7, missing: true})])).toBe(1000)
+		expect(queueItemSizeBytes([artifact({path: '/d/a.mp4', sizeBytes: 1000}), artifact({path: '/d/_creelbox.info.json', fileName: '_creelbox.info.json', kind: 'companion', sizeBytes: 50}), artifact({path: '/d/gone.srt', kind: 'subtitle', sizeBytes: 7, missing: true})])).toBe(1000)
 	})
 
 	it('is null rather than a partial sum when a file on disk has no known size', () => {
@@ -27,7 +27,7 @@ describe('queueItemSizeBytes', () => {
 
 describe('queueItemFilesMissing', () => {
 	it('is true only when every visible file is gone', () => {
-		expect(queueItemFilesMissing([artifact({missing: true}), artifact({path: '/d/_arroxy.info.json', fileName: '_arroxy.info.json', kind: 'companion'})])).toBe(true)
+		expect(queueItemFilesMissing([artifact({missing: true}), artifact({path: '/d/_creelbox.info.json', fileName: '_creelbox.info.json', kind: 'companion'})])).toBe(true)
 		expect(queueItemFilesMissing([artifact({missing: true}), artifact({path: '/d/a.en.srt', kind: 'subtitle'})])).toBe(false)
 		expect(queueItemFilesMissing([])).toBe(false)
 	})

@@ -36,7 +36,7 @@ describe('Settings: sign-ins that stopped working', () => {
 		expect(rows.map(row => row.dataset.testid)).toEqual(['cookies-not-working-sign-in-instagram', 'cookies-not-working-sign-in-x'])
 		const instagram = screen.getByTestId('cookies-not-working-sign-in-instagram')
 		expect(instagram.textContent).toContain('Instagram stopped working with your sign-in')
-		expect(instagram.textContent).toContain('Downloads from Instagram now run signed out. Sign in to Instagram again in Explore, and Arroxy will use it.')
+		expect(instagram.textContent).toContain('Downloads from Instagram now run signed out. Sign in to Instagram again in Explore, and Creelbox will use it.')
 		// A status, not an alert: opening Settings must not interrupt a screen reader.
 		expect(instagram.getAttribute('role')).toBe('status')
 		expect(within(screen.getByTestId('cookies-not-working-sign-ins')).queryByRole('alert')).toBeNull()

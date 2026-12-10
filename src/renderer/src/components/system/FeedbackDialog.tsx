@@ -18,12 +18,19 @@ export function FeedbackDialog({open, onOpenChange}: FeedbackDialogProps): null 
 	useEffect(() => {
 		if (!open || openingRef.current) return
 		openingRef.current = true
-		const reportId = createReportId()
 		const state = useAppStore.getState()
+		const formId = feedbackFormId(state.language)
+		if (formId === '') {
+			logger.info('No feedback form is configured in this build')
+			openingRef.current = false
+			onOpenChange(false)
+			return
+		}
+		const reportId = createReportId()
 		logger.info('Opening Tally feedback popup', {reportId, source: 'footer'})
 
-		void openTallyPopup(feedbackFormId(state.language), {
-			key: `arroxy-feedback-${reportId}`,
+		void openTallyPopup(formId, {
+			key: `creelbox-feedback-${reportId}`,
 			layout: 'modal',
 			width: 720,
 			overlay: true,

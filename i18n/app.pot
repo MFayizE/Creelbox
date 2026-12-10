@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Arroxy\n"
-"Report-Msgid-Bugs-To: https://github.com/antonio-orionus/Arroxy/issues\n"
+"Project-Id-Version: Creelbox\n"
+"Report-Msgid-Bugs-To: https://github.com/MFayizE/Creelbox/issues\n"
 "mime-version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -19,7 +19,7 @@ msgid "GPLv3 · by Antonio Orionus"
 msgstr ""
 
 msgctxt "about.openTitle"
-msgid "About Arroxy"
+msgid "About Creelbox"
 msgstr ""
 
 msgctxt "about.tagline"
@@ -59,7 +59,7 @@ msgid "Feedback"
 msgstr ""
 
 msgctxt "app.feedbackNudge"
-msgid "Enjoying Arroxy? I'd love to hear from you! 💬"
+msgid "Enjoying Creelbox? I'd love to hear from you! 💬"
 msgstr ""
 
 msgctxt "app.logs"
@@ -119,7 +119,7 @@ msgid "Start over"
 msgstr ""
 
 msgctxt "dialogs.closeToTray.detail"
-msgid "Arroxy keeps running and finishes active downloads. Change this later in Advanced settings."
+msgid "Creelbox keeps running and finishes active downloads. Change this later in Advanced settings."
 msgstr ""
 
 msgctxt "dialogs.closeToTray.hide"
@@ -127,7 +127,7 @@ msgid "Hide to tray"
 msgstr ""
 
 msgctxt "dialogs.closeToTray.message"
-msgid "Hide Arroxy to the system tray when closing?"
+msgid "Hide Creelbox to the system tray when closing?"
 msgstr ""
 
 msgctxt "dialogs.closeToTray.quit"
@@ -139,7 +139,7 @@ msgid "Don't ask again"
 msgstr ""
 
 msgctxt "dialogs.quitWithActiveDownloads.continueDetail"
-msgid "Your queue is kept, and downloads pick up where they stopped the next time you open Arroxy."
+msgid "Your queue is kept, and downloads pick up where they stopped the next time you open Creelbox."
 msgstr ""
 
 msgctxt "dialogs.quitWithActiveDownloads.keep"
@@ -163,7 +163,7 @@ msgid "The renderer process crashed ({{reason}}). Reload to try again."
 msgstr ""
 
 msgctxt "dialogs.rendererCrashed.message"
-msgid "Arroxy encountered a problem"
+msgid "Creelbox encountered a problem"
 msgstr ""
 
 msgctxt "dialogs.rendererCrashed.quit"
@@ -183,7 +183,7 @@ msgid "Copy address"
 msgstr ""
 
 msgctxt "donate.description"
-msgid "Arroxy is free and open-source, with no ads or paid tier. Donations are optional and buy no influence over the roadmap."
+msgid "Creelbox is free and open-source, with no ads or paid tier. Donations are optional and buy no influence over the roadmap."
 msgstr ""
 
 msgctxt "donate.footerLabel"
@@ -191,7 +191,7 @@ msgid "Donate"
 msgstr ""
 
 msgctxt "donate.footerTooltip"
-msgid "Support Arroxy"
+msgid "Support Creelbox"
 msgstr ""
 
 msgctxt "donate.qrAlt"
@@ -199,7 +199,7 @@ msgid "{{coin}} donation address QR code"
 msgstr ""
 
 msgctxt "donate.title"
-msgid "Support Arroxy"
+msgid "Support Creelbox"
 msgstr ""
 
 msgctxt "donate.warning"
@@ -215,15 +215,15 @@ msgid "This video is age-restricted and cannot be downloaded without a signed-in
 msgstr ""
 
 msgctxt "errors.ytdlp.botBlock"
-msgid "The site's bot protection stopped this download. Wait a while and try again, or download fewer videos at once. If it keeps failing, this may be a temporary site-side change — Arroxy updates its download engine on launch, so the fix lands automatically once it ships."
+msgid "The site's bot protection stopped this download. Wait a while and try again, or download fewer videos at once. If it keeps failing, this may be a temporary site-side change — Creelbox updates its download engine on launch, so the fix lands automatically once it ships."
 msgstr ""
 
 msgctxt "errors.ytdlp.chunkTransferFailure"
-msgid "The server kept cutting the download mid-stream, and Arroxy gave up after retrying. This usually hits the largest video formats (4K HDR / high-bitrate VP9). Retry, switch network/VPN, or pick a lower-resolution format."
+msgid "The server kept cutting the download mid-stream, and Creelbox gave up after retrying. This usually hits the largest video formats (4K HDR / high-bitrate VP9). Retry, switch network/VPN, or pick a lower-resolution format."
 msgstr ""
 
 msgctxt "errors.ytdlp.drmProtected"
-msgid "This video is DRM-protected. Arroxy can't remove DRM, so the file can't be downloaded."
+msgid "This video is DRM-protected. Creelbox can't remove DRM, so the file can't be downloaded."
 msgstr ""
 
 msgctxt "errors.ytdlp.formatUnavailable"
@@ -243,7 +243,7 @@ msgid "This video needs a signed-in account."
 msgstr ""
 
 msgctxt "errors.ytdlp.missingDependency"
-msgid "Arroxy could not find FFmpeg or FFprobe. Run setup again or set an FFmpeg location, then retry the download."
+msgid "Creelbox could not find FFmpeg or FFprobe. Run setup again or set an FFmpeg location, then retry the download."
 msgstr ""
 
 msgctxt "errors.ytdlp.network"
@@ -259,11 +259,11 @@ msgid "Not enough disk space. Free up space and retry."
 msgstr ""
 
 msgctxt "errors.ytdlp.outputNotWritable"
-msgid "Arroxy can't write to the download folder. It may be read-only, on a locked drive, or blocked by your system's privacy settings. Choose another folder or allow access, then retry."
+msgid "Creelbox can't write to the download folder. It may be read-only, on a locked drive, or blocked by your system's privacy settings. Choose another folder or allow access, then retry."
 msgstr ""
 
 msgctxt "errors.ytdlp.parse"
-msgid "Couldn't parse the response from the site. The site may have changed how it serves videos. Arroxy updates its download engine on launch — retry in a few minutes once the fix ships."
+msgid "Couldn't parse the response from the site. The site may have changed how it serves videos. Creelbox updates its download engine on launch — retry in a few minutes once the fix ships."
 msgstr ""
 
 msgctxt "errors.ytdlp.postprocessFailure"
@@ -283,7 +283,7 @@ msgid "Download failed. See the raw output below."
 msgstr ""
 
 msgctxt "errors.ytdlp.unsupportedUrl"
-msgid "Arroxy doesn't support this URL. Try a link from a different site."
+msgid "Creelbox doesn't support this URL. Try a link from a different site."
 msgstr ""
 
 msgctxt "explore.error.loadBody"
@@ -403,7 +403,7 @@ msgid "Continue"
 msgstr ""
 
 msgctxt "explore.notice.riskBody"
-msgid "Sites like YouTube may flag — and sometimes ban — accounts used with download tools like Arroxy. Use an account you can afford to lose, not your main one."
+msgid "Sites like YouTube may flag — and sometimes ban — accounts used with download tools like Creelbox. Use an account you can afford to lose, not your main one."
 msgstr ""
 
 msgctxt "explore.notice.riskTitle"
@@ -411,7 +411,7 @@ msgid "Sign in with a secondary account"
 msgstr ""
 
 msgctxt "explore.notice.title"
-msgid "Browse the web right inside Arroxy"
+msgid "Browse the web right inside Creelbox"
 msgstr ""
 
 msgctxt "explore.nudge.browser"
@@ -435,7 +435,7 @@ msgid "Use Explore sign-in"
 msgstr ""
 
 msgctxt "explore.settings.description"
-msgid "Browse YouTube or any other site inside Arroxy, and sign in for videos that need an account."
+msgid "Browse YouTube or any other site inside Creelbox, and sign in for videos that need an account."
 msgstr ""
 
 msgctxt "explore.settings.idleUnload"
@@ -647,7 +647,7 @@ msgid "Unknown token {{token}}."
 msgstr ""
 
 msgctxt "filenameTemplate.idEndingWarning"
-msgid "End the name with [{id}] so Arroxy can detect already-downloaded playlist items and generate .m3u playlists."
+msgid "End the name with [{id}] so Creelbox can detect already-downloaded playlist items and generate .m3u playlists."
 msgstr ""
 
 msgctxt "filenameTemplate.label"
@@ -795,7 +795,7 @@ msgid "Already in the queue — no copy added"
 msgstr ""
 
 msgctxt "notifications.hotkey.cookiesSetup"
-msgid "Finish setting up cookies in Arroxy, then try again"
+msgid "Finish setting up cookies in Creelbox, then try again"
 msgstr ""
 
 msgctxt "notifications.hotkey.invalidClipboard"
@@ -803,11 +803,11 @@ msgid "No link on your clipboard — copy one first"
 msgstr ""
 
 msgctxt "notifications.hotkey.multipleUrls"
-msgid "Multiple links copied — use Bulk URLs in Arroxy"
+msgid "Multiple links copied — use Bulk URLs in Creelbox"
 msgstr ""
 
 msgctxt "notifications.hotkey.needsReview"
-msgid "That link needs your choice — see Downloads in Arroxy"
+msgid "That link needs your choice — see Downloads in Creelbox"
 msgstr ""
 
 msgctxt "notifications.hotkey.queued"
@@ -815,7 +815,7 @@ msgid "Download queued from clipboard"
 msgstr ""
 
 msgctxt "notifications.hotkey.submissionFailed"
-msgid "Could not add that link — try again in Arroxy"
+msgid "Could not add that link — try again in Creelbox"
 msgstr ""
 
 msgctxt "notifications.playlistFolderRejected"
@@ -1339,7 +1339,7 @@ msgid "Waits for {{site}} until {{time}}"
 msgstr ""
 
 msgctxt "queue.item.waitingHint"
-msgid "{{site}} is rate-limiting this connection. Arroxy fetches this link's details after {{time}}, so the limit can clear."
+msgid "{{site}} is rate-limiting this connection. Creelbox fetches this link's details after {{time}}, so the limit can clear."
 msgstr ""
 
 msgctxt "queue.listOffer.dismiss"
@@ -1531,7 +1531,7 @@ msgid "Full release notes ↗"
 msgstr ""
 
 msgctxt "releaseNotes.title"
-msgid "What's new in Arroxy {{version}}"
+msgid "What's new in Creelbox {{version}}"
 msgstr ""
 
 msgctxt "repair.actions.cancel"
@@ -1575,7 +1575,7 @@ msgid "A tool isn't working right"
 msgstr ""
 
 msgctxt "repair.causes.blockedOrQuarantined.body"
-msgid "Allow Arroxy in your antivirus or SmartScreen, then try again."
+msgid "Allow Creelbox in your antivirus or SmartScreen, then try again."
 msgstr ""
 
 msgctxt "repair.causes.blockedOrQuarantined.title"
@@ -1587,7 +1587,7 @@ msgid "Check your internet connection, then try again."
 msgstr ""
 
 msgctxt "repair.causes.downloadFailed.title"
-msgid "Couldn't download what Arroxy needs"
+msgid "Couldn't download what Creelbox needs"
 msgstr ""
 
 msgctxt "repair.causes.extractFailed.body"
@@ -1619,7 +1619,7 @@ msgid "Try again. If it keeps failing, choose a copy you trust below."
 msgstr ""
 
 msgctxt "repair.causes.permissionDenied.title"
-msgid "Your system won't let Arroxy run a tool"
+msgid "Your system won't let Creelbox run a tool"
 msgstr ""
 
 msgctxt "repair.causes.spawnFailed.body"
@@ -1675,7 +1675,7 @@ msgid "Installing with WinGet… This can take a few minutes."
 msgstr ""
 
 msgctxt "repair.manual.intro"
-msgid "Point Arroxy at copies you already have, or install them another way."
+msgid "Point Creelbox at copies you already have, or install them another way."
 msgstr ""
 
 msgctxt "repair.manual.linuxHint"
@@ -1687,7 +1687,7 @@ msgid "Set it up manually"
 msgstr ""
 
 msgctxt "repair.stopped.body"
-msgid "Try again, or point Arroxy at tools you already have below."
+msgid "Try again, or point Creelbox at tools you already have below."
 msgstr ""
 
 msgctxt "repair.stopped.title"
@@ -1904,12 +1904,12 @@ msgstr ""
 
 msgctxt "share.defaultMessage"
 msgid ""
-"Arroxy — free, open-source video downloader for Windows, macOS & Linux. Works with YouTube, Vimeo, Twitch, and 2000+ sites.\n"
+"Creelbox — free, open-source video downloader for Windows, macOS & Linux. Works with YouTube, Vimeo, Twitch, and 2000+ sites.\n"
 "4K · HDR · MP3 · Shorts · Subtitles · SponsorBlock"
 msgstr ""
 
 msgctxt "share.description"
-msgid "Arroxy is free and open-source. Sharing helps more people discover it."
+msgid "Creelbox is free and open-source. Sharing helps more people discover it."
 msgstr ""
 
 msgctxt "share.footerLabel"
@@ -1917,15 +1917,15 @@ msgid "Share"
 msgstr ""
 
 msgctxt "share.footerTooltip"
-msgid "Share Arroxy"
+msgid "Share Creelbox"
 msgstr ""
 
 msgctxt "share.shareAction"
-msgid "Share Arroxy"
+msgid "Share Creelbox"
 msgstr ""
 
 msgctxt "share.title"
-msgid "Share Arroxy"
+msgid "Share Creelbox"
 msgstr ""
 
 msgctxt "splash.cancel"
@@ -1965,7 +1965,7 @@ msgid "Unpacking the download engine"
 msgstr ""
 
 msgctxt "splash.setup.title.both"
-msgid "Updating Arroxy's tools"
+msgid "Updating Creelbox's tools"
 msgstr ""
 
 msgctxt "splash.setup.title.engine"
@@ -2065,7 +2065,7 @@ msgid "No subtitles in {{languages}}"
 msgstr ""
 
 msgctxt "status.outputNotWritable"
-msgid "Can't save to {{dir}} — Arroxy isn't allowed to write there"
+msgid "Can't save to {{dir}} — Creelbox isn't allowed to write there"
 msgstr ""
 
 msgctxt "status.preparingBinaries"
@@ -2165,11 +2165,11 @@ msgid "Download from clipboard"
 msgstr ""
 
 msgctxt "tray.menu.open"
-msgid "Open Arroxy"
+msgid "Open Creelbox"
 msgstr ""
 
 msgctxt "tray.menu.quit"
-msgid "Quit Arroxy"
+msgid "Quit Creelbox"
 msgstr ""
 
 msgctxt "tray.menu.statusActive_one"
@@ -2185,7 +2185,7 @@ msgid "Idle"
 msgstr ""
 
 msgctxt "tray.tooltip"
-msgid "Arroxy"
+msgid "Creelbox"
 msgstr ""
 
 msgctxt "update.copied"
@@ -2221,23 +2221,23 @@ msgid "Update failed"
 msgstr ""
 
 msgctxt "update.message.generic"
-msgid "Arroxy {{version}} is available — you have {{currentVersion}}."
+msgid "Creelbox {{version}} is available — you have {{currentVersion}}."
 msgstr ""
 
 msgctxt "update.message.homebrew"
-msgid "Arroxy {{version}} is available — update with Homebrew."
+msgid "Creelbox {{version}} is available — update with Homebrew."
 msgstr ""
 
 msgctxt "update.message.macosDirect"
-msgid "Arroxy {{version}} is available — download the new DMG."
+msgid "Creelbox {{version}} is available — download the new DMG."
 msgstr ""
 
 msgctxt "update.message.macosDirectHomebrew"
-msgid "Arroxy {{version}} is available — download the DMG or switch to Homebrew."
+msgid "Creelbox {{version}} is available — download the DMG or switch to Homebrew."
 msgstr ""
 
 msgctxt "update.message.portable"
-msgid "Arroxy {{version}} is available — download the new build."
+msgid "Creelbox {{version}} is available — download the new build."
 msgstr ""
 
 msgctxt "update.retry"
@@ -2293,7 +2293,7 @@ msgid "Ready"
 msgstr ""
 
 msgctxt "wizard.bulk.description"
-msgid "Paste video, playlist, channel, search, or audio URLs. Arroxy will clean duplicates before queueing."
+msgid "Paste video, playlist, channel, search, or audio URLs. Creelbox will clean duplicates before queueing."
 msgstr ""
 
 msgctxt "wizard.bulk.emptyPreview"
@@ -2648,11 +2648,11 @@ msgid "Cookies are read directly from the browser. If the browser is currently r
 msgstr ""
 
 msgctxt "wizard.formats.cookiesError.explanationFile"
-msgid "Your cookies file might be empty, expired, or in the wrong format (Arroxy needs a Netscape cookies.txt file). Try re-exporting cookies, picking a different file, switching to Browser mode, or turning cookies off."
+msgid "Your cookies file might be empty, expired, or in the wrong format (Creelbox needs a Netscape cookies.txt file). Try re-exporting cookies, picking a different file, switching to Browser mode, or turning cookies off."
 msgstr ""
 
 msgctxt "wizard.formats.cookiesError.exploreOffer.body"
-msgid "Sign in with Explore and Arroxy will retry it."
+msgid "Sign in with Explore and Creelbox will retry it."
 msgstr ""
 
 msgctxt "wizard.formats.cookiesError.exploreOffer.cta"
@@ -2664,7 +2664,7 @@ msgid "This video may need a YouTube account"
 msgstr ""
 
 msgctxt "wizard.formats.cookiesError.exploreRefused.body"
-msgid "Arroxy already tried it signed in through Explore, so signing in again won't help. The site may be having trouble, or this account can't open it. Try again later."
+msgid "Creelbox already tried it signed in through Explore, so signing in again won't help. The site may be having trouble, or this account can't open it. Try again later."
 msgstr ""
 
 msgctxt "wizard.formats.cookiesError.exploreRefused.heading"
@@ -2684,7 +2684,7 @@ msgid "This video may need a YouTube account"
 msgstr ""
 
 msgctxt "wizard.formats.cookiesError.exploreSignedIn.body"
-msgid "If this video needs an account, Arroxy uses your Explore sign-in automatically. It may be unavailable for another reason."
+msgid "If this video needs an account, Creelbox uses your Explore sign-in automatically. It may be unavailable for another reason."
 msgstr ""
 
 msgctxt "wizard.formats.cookiesError.exploreSignedIn.heading"
@@ -2692,7 +2692,7 @@ msgid "Signed in to Explore"
 msgstr ""
 
 msgctxt "wizard.formats.cookiesError.exploreSignIn.body"
-msgid "If this video needs a YouTube account, sign in in Explore and retry. Arroxy uses that sign-in only when a download needs it."
+msgid "If this video needs a YouTube account, sign in in Explore and retry. Creelbox uses that sign-in only when a download needs it."
 msgstr ""
 
 msgctxt "wizard.formats.cookiesError.exploreSignIn.cta"
@@ -2712,7 +2712,7 @@ msgid "Sign in to {{host}} with Explore, then try again."
 msgstr ""
 
 msgctxt "wizard.formats.cookiesError.exploreSite.signInBody"
-msgid "Sign in to {{host}} in Explore, then try again. Arroxy uses that sign-in only when a download needs it."
+msgid "Sign in to {{host}} in Explore, then try again. Creelbox uses that sign-in only when a download needs it."
 msgstr ""
 
 msgctxt "wizard.formats.cookiesError.heading"
@@ -2720,7 +2720,7 @@ msgid "Cookies might be the cause"
 msgstr ""
 
 msgctxt "wizard.formats.cookiesError.needsCookies.body"
-msgid "Arroxy couldn't access this video without authentication. Configure cookies in advanced settings — point them at a browser you're already signed in to, or import a cookies.txt file."
+msgid "Creelbox couldn't access this video without authentication. Configure cookies in advanced settings — point them at a browser you're already signed in to, or import a cookies.txt file."
 msgstr ""
 
 msgctxt "wizard.formats.cookiesError.needsCookies.heading"
@@ -2972,7 +2972,7 @@ msgid "The wait is over, so you can try again."
 msgstr ""
 
 msgctxt "wizard.formats.rateLimit.waitUntil"
-msgid "Arroxy waits until {{time}} before asking {{site}} again, so the limit can clear."
+msgid "Creelbox waits until {{time}} before asking {{site}} again, so the limit can clear."
 msgstr ""
 
 msgctxt "wizard.formats.resolutionUnknown"
@@ -4484,7 +4484,7 @@ msgid "downloads"
 msgstr ""
 
 msgctxt "wizard.url.concurrentProbes.description"
-msgid "How many links Arroxy fetches details for at the same time, before they download. Fewer is gentler on sites that block busy connections. A link you open in Interactive Download always goes first."
+msgid "How many links Creelbox fetches details for at the same time, before they download. Fewer is gentler on sites that block busy connections. A link you open in Interactive Download always goes first."
 msgstr ""
 
 msgctxt "wizard.url.concurrentProbes.label"
@@ -4496,7 +4496,7 @@ msgid "links"
 msgstr ""
 
 msgctxt "wizard.url.cookies.banWarning"
-msgid "Sites like YouTube may flag — and sometimes ban — accounts whose cookies are used by download tools like Arroxy. Use a throwaway account when possible."
+msgid "Sites like YouTube may flag — and sometimes ban — accounts whose cookies are used by download tools like Creelbox. Use a throwaway account when possible."
 msgstr ""
 
 msgctxt "wizard.url.cookies.browserHelp"
@@ -4652,7 +4652,7 @@ msgid "Video playlists"
 msgstr ""
 
 msgctxt "wizard.url.features.heading"
-msgid "What Arroxy can pull"
+msgid "What Creelbox can pull"
 msgstr ""
 
 msgctxt "wizard.url.features.youtube.channel"
@@ -4712,7 +4712,7 @@ msgid "Reset to default"
 msgstr ""
 
 msgctxt "wizard.url.hotkey.sectionDescription"
-msgid "Download whatever link you copy, from any app, without opening Arroxy."
+msgid "Download whatever link you copy, from any app, without opening Creelbox."
 msgstr ""
 
 msgctxt "wizard.url.hotkey.sectionTitle"
@@ -4728,7 +4728,7 @@ msgid "Enable global hotkey"
 msgstr ""
 
 msgctxt "wizard.url.hotkey.toggleDescriptionDetail"
-msgid "Copy a video link in any app and press the shortcut: Arroxy queues it with your active profile, without switching windows. A link to a video in a playlist downloads the video."
+msgid "Copy a video link in any app and press the shortcut: Creelbox queues it with your active profile, without switching windows. A link to a video in a playlist downloads the video."
 msgstr ""
 
 msgctxt "wizard.url.interactiveDownload"
@@ -4776,7 +4776,7 @@ msgid "Quick queues loaded items with {{profileName}}. Interactive lets you insp
 msgstr ""
 
 msgctxt "wizard.url.mascotIdle"
-msgid "Drop a link and let Arroxy pull it ✨"
+msgid "Drop a link and let Creelbox pull it ✨"
 msgstr ""
 
 msgctxt "wizard.url.mascotSingle"
@@ -4804,7 +4804,7 @@ msgid "Prefer surround / Dolby"
 msgstr ""
 
 msgctxt "wizard.url.networkPacing.description"
-msgid "Add small waits during each download so Arroxy does not hit the site too aggressively. Values are in seconds."
+msgid "Add small waits during each download so Creelbox does not hit the site too aggressively. Values are in seconds."
 msgstr ""
 
 msgctxt "wizard.url.networkPacing.fields.maxSleepInterval"
@@ -4828,7 +4828,7 @@ msgid "Gentle downloads"
 msgstr ""
 
 msgctxt "wizard.url.networkPacing.presetLabel"
-msgid "How cautious should Arroxy be?"
+msgid "How cautious should Creelbox be?"
 msgstr ""
 
 msgctxt "wizard.url.networkPacing.presets.balanced"
@@ -4868,7 +4868,7 @@ msgid "Tune the advanced per-download controls yourself."
 msgstr ""
 
 msgctxt "wizard.url.networkPacing.tooltips.off"
-msgid "Uses only the small baseline pauses Arroxy keeps for media and subtitles."
+msgid "Uses only the small baseline pauses Creelbox keeps for media and subtitles."
 msgstr ""
 
 msgctxt "wizard.url.networkPacing.units.seconds"
@@ -4876,11 +4876,11 @@ msgid "sec"
 msgstr ""
 
 msgctxt "wizard.url.openedLink.added"
-msgid "Link opened in Arroxy"
+msgid "Link opened in Creelbox"
 msgstr ""
 
 msgctxt "wizard.url.openedLink.replaced"
-msgid "Replaced with the link opened in Arroxy"
+msgid "Replaced with the link opened in Creelbox"
 msgstr ""
 
 msgctxt "wizard.url.pasteLink"
@@ -4920,7 +4920,7 @@ msgid "Custom: {{count}} items"
 msgstr ""
 
 msgctxt "wizard.url.playlistProbeLimit.description"
-msgid "Maximum entries Arroxy loads when a playlist, channel, or search result is opened."
+msgid "Maximum entries Creelbox loads when a playlist, channel, or search result is opened."
 msgstr ""
 
 msgctxt "wizard.url.playlistProbeLimit.invalid"
@@ -4960,7 +4960,7 @@ msgid "Change"
 msgstr ""
 
 msgctxt "wizard.url.playlistScope.dialogDescription"
-msgid "Choose what Arroxy loads for this playlist."
+msgid "Choose what Creelbox loads for this playlist."
 msgstr ""
 
 msgctxt "wizard.url.playlistScope.dialogTitle"
@@ -5264,7 +5264,7 @@ msgid "Send anonymous heartbeat and setup reports"
 msgstr ""
 
 msgctxt "wizard.url.reports.toggleDescription"
-msgid "No tracking. Once a day, an anonymous heartbeat sends the app version, install channel, OS, language, country and roughly how long ago Arroxy was installed, so we can count active and new users. When Arroxy sets up or updates its download engine or media tools, it also reports whether that worked and roughly how long it took. No IDs, URLs, video titles or filenames."
+msgid "No tracking. Once a day, an anonymous heartbeat sends the app version, install channel, OS, language, country and roughly how long ago Creelbox was installed, so we can count active and new users. When Creelbox sets up or updates its download engine or media tools, it also reports whether that worked and roughly how long it took. No IDs, URLs, video titles or filenames."
 msgstr ""
 
 msgctxt "wizard.url.settings.behaviorDescription"
@@ -5304,7 +5304,7 @@ msgid "Style"
 msgstr ""
 
 msgctxt "wizard.url.style.panelDescription"
-msgid "How Arroxy looks. Switch between light and dark in the footer."
+msgid "How Creelbox looks. Switch between light and dark in the footer."
 msgstr ""
 
 msgctxt "wizard.url.style.panelTitle"
@@ -5312,7 +5312,7 @@ msgid "Appearance"
 msgstr ""
 
 msgctxt "wizard.url.style.unavailableNotice"
-msgid "{{style}} needs graphics acceleration, which isn't available right now, so Arroxy is showing {{fallback}}."
+msgid "{{style}} needs graphics acceleration, which isn't available right now, so Creelbox is showing {{fallback}}."
 msgstr ""
 
 msgctxt "wizard.url.tabs.profiles"

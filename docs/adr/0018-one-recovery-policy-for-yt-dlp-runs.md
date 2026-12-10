@@ -9,7 +9,7 @@ verification, and the queue's automatic retry. Each was reasonable on its own.
 Together, they relaunch identical commands (two of the three token-ladder steps
 on every YouTube media download carry the same parsed configuration), answer a
 rate limit by retrying within a millisecond, and give no single answer to "why
-did Arroxy stop?". There is also no place where a rate limit seen by one probe
+did Creelbox stop?". There is also no place where a rate limit seen by one probe
 can hold back the next job on the same site.
 
 We will make recovery one pure function. It takes the operation, the identity
@@ -51,7 +51,7 @@ only where it can fix the failure, or where the site's sign-in policy is "first"
 The anonymous token is used first, not only on demand. A bounded live comparison on 2026-10-19 decided this (results in the plan):
 - In 15 completed anonymous runs over 10 videos, three configurations each reached the profile's quality cap with one launch: yt-dlp's defaults, the production clients without the token, and the production clients with it.
 - The token changed no outcome, and it costs no extra launch. Under the decision rule, a tie keeps it first.
-- The comparison also found that on some networks the token was unusable: Arroxy read visitor data from a key YouTube no longer always serves. That is fixed alongside this decision.
+- The comparison also found that on some networks the token was unusable: Creelbox read visitor data from a key YouTube no longer always serves. That is fixed alongside this decision.
 - The run stopped on rate limits after 16 of its planned 60 runs. If withheld-quality reports return with the token effective, rerun it.
 
 ADR 0022 adds to the policy: a job signed in by its site's default gets one

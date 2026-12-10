@@ -5,14 +5,14 @@
 # host, user and key live in ~/.ssh/config and never in this repository.
 # Guest-side work is done by ubu-remote.sh, shipped over ssh on every call.
 #
-#   ARROXY_UBU_VM          ssh alias                    (default ubu-vm)
-#   ARROXY_UBU_CDP_PORT    CDP port, same on both ends  (default 9339)
-#   ARROXY_UBU_FEED_PORT   local update feed port       (default 8765)
+#   CREELBOX_UBU_VM          ssh alias                    (default ubu-vm)
+#   CREELBOX_UBU_CDP_PORT    CDP port, same on both ends  (default 9339)
+#   CREELBOX_UBU_FEED_PORT   local update feed port       (default 8765)
 
-UBU_VM_HOST="${ARROXY_UBU_VM:-ubu-vm}"
-UBU_CDP_PORT="${ARROXY_UBU_CDP_PORT:-9339}"
+UBU_VM_HOST="${CREELBOX_UBU_VM:-ubu-vm}"
+UBU_CDP_PORT="${CREELBOX_UBU_CDP_PORT:-9339}"
 # shellcheck disable=SC2034 # read by the scripts that source this file
-UBU_FEED_PORT="${ARROXY_UBU_FEED_PORT:-8765}"
+UBU_FEED_PORT="${CREELBOX_UBU_FEED_PORT:-8765}"
 UBU_VM_SCRIPTS="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 UBU_REPO_ROOT="$(cd "$UBU_VM_SCRIPTS/../.." && pwd)"
 UBU_TUNNEL_PID=''
@@ -68,8 +68,8 @@ path: $name
 sha512: $sha512
 releaseDate: '$(date -u +%Y-%m-%dT%H:%M:%S.000Z)'
 EOF
-	ssh -o BatchMode=yes "$UBU_VM_HOST" 'mkdir -p .arroxy-vm/feed'
-	rsync -a --delete "$appimage" "$stage/$channel-linux-arm64.yml" "$UBU_VM_HOST:.arroxy-vm/feed/"
+	ssh -o BatchMode=yes "$UBU_VM_HOST" 'mkdir -p .creelbox-vm/feed'
+	rsync -a --delete "$appimage" "$stage/$channel-linux-arm64.yml" "$UBU_VM_HOST:.creelbox-vm/feed/"
 	rm -rf "$stage"
 }
 
@@ -80,7 +80,7 @@ ubu_tunnel_open() {
 	UBU_TUNNEL_PID=$!
 	sleep 1
 	kill -0 "$UBU_TUNNEL_PID" 2>/dev/null || {
-		echo "could not forward local port $UBU_CDP_PORT — is something else listening on it? (set ARROXY_UBU_CDP_PORT)" >&2
+		echo "could not forward local port $UBU_CDP_PORT — is something else listening on it? (set CREELBOX_UBU_CDP_PORT)" >&2
 		exit 1
 	}
 }

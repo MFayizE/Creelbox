@@ -229,7 +229,7 @@ So:
 yt-dlp mechanism: Auto keeps today's arguments. MP4, MKV or WebM pass
 `--merge-output-format <type>` (merged downloads) and `--remux-video <type>`
 (a single muxed stream). yt-dlp ignores `--remux-video` when
-`--recode-video` is present, and Arroxy never passes `--recode-video` in
+`--recode-video` is present, and Creelbox never passes `--recode-video` in
 this design. The exact `-S` strings for the Opus and AAC ranks are
 pinned test-first against yt-dlp, not guessed here.
 

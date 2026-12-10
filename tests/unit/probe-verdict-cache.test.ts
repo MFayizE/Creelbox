@@ -16,7 +16,7 @@ async function writeBinary(contents: string): Promise<void> {
 }
 
 beforeEach(async () => {
-	root = await fs.mkdtemp(path.join(os.tmpdir(), 'arroxy-verdict-'))
+	root = await fs.mkdtemp(path.join(os.tmpdir(), 'creelbox-verdict-'))
 	binaryPath = path.join(root, 'yt-dlp')
 	await writeBinary('#!/bin/sh\n')
 })

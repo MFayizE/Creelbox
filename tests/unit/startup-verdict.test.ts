@@ -5,7 +5,7 @@ import {buildJourneyEnv} from '../../scripts/startup/runJourney.js'
 
 const BASE: StartupJourney = {id: 'test', description: 'test', profile: {kind: 'empty'}, env: {}, expect: 'main-screen', logPolicy: {allowedWarnings: [], allowedErrors: []}, tiers: ['nightly']}
 
-const CTX = {packagedExe: '/app/Arroxy', baseDir: '/tmp/base'}
+const CTX = {packagedExe: '/app/Creelbox', baseDir: '/tmp/base'}
 
 describe('buildJourneyEnv', () => {
 	it('points the app at the provisioned profile', () => {
@@ -35,12 +35,12 @@ describe('buildJourneyEnv', () => {
 	})
 
 	it('keeps the journey launch off the production heartbeat collector', () => {
-		expect(buildJourneyEnv(BASE, CTX, '/tmp/profile').ARROXY_HEARTBEAT_URL).toBe('off')
+		expect(buildJourneyEnv(BASE, CTX, '/tmp/profile').CREELBOX_HEARTBEAT_URL).toBe('off')
 	})
 
 	it('applies journey env overrides', () => {
-		const journey = {...BASE, env: {ARROXY_GPU_MODE: 'software'}}
-		expect(buildJourneyEnv(journey, CTX, '/tmp/profile').ARROXY_GPU_MODE).toBe('software')
+		const journey = {...BASE, env: {CREELBOX_GPU_MODE: 'software'}}
+		expect(buildJourneyEnv(journey, CTX, '/tmp/profile').CREELBOX_GPU_MODE).toBe('software')
 	})
 
 	it('prepends fake tools to the child PATH only when contamination is requested', () => {

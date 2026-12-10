@@ -283,7 +283,7 @@ describe('compileFilenameTemplate', () => {
 		expect(compiled('  {title}  ')).toBe('%(title).40B.%(ext)s')
 	})
 
-	it('compiles only the filename segment — directories are Arroxy-rendered', () => {
+	it('compiles only the filename segment — directories are Creelbox-rendered', () => {
 		expect(compiled('{playlist_title}/{playlist_index} - {title}')).toBe('%(playlist_index|)03d - %(title).40B.%(ext)s')
 	})
 
@@ -416,11 +416,11 @@ describe('bindFilenameTemplate — the names yt-dlp writes mid-download', () => 
 	})
 
 	it('keeps the in-flight path under MAX_PATH inside the job temp folder on Windows', () => {
-		const outputDir = 'C:\\Users\\antonio\\Videos\\Arroxy'
+		const outputDir = 'C:\\Users\\antonio\\Videos\\Creelbox'
 		const ctx: BindContext = {outputDir, platform: 'win32', inFlight: {formats: INSTAGRAM, subtitleLanguages: []}}
 		const name = bound('{title} [{id}]', LONG_TITLE, ctx)
 		for (const {formatId, ext} of INSTAGRAM) {
-			expect(`${outputDir}\\.arroxy-temp\\0123abcd\\${name}.f${formatId}.${ext}.part-Frag999999.part`.length).toBeLessThanOrEqual(260)
+			expect(`${outputDir}\\.creelbox-temp\\0123abcd\\${name}.f${formatId}.${ext}.part-Frag999999.part`.length).toBeLessThanOrEqual(260)
 		}
 	})
 })
@@ -497,7 +497,7 @@ describe('bindFilenameTemplate', () => {
 	// trusted to cap what it expands: `%(title).40B` truncates to 40 bytes and
 	// *then* sanitizes, and sanitizing grows the string — ':', '|', '*', '<',
 	// '>' and their kin become 3-byte full-width forms. A cap it applies before
-	// that pass is advisory, so Arroxy resolves the name itself.
+	// that pass is advisory, so Creelbox resolves the name itself.
 	it('binds every token it knows, leaving only {resolution} for yt-dlp', () => {
 		expect(bound('{uploader} - {title} [{id}] {date} {resolution}', PLAYLIST_META)).toBe('Blender Foundation - Big Buck Bunny [YE7VzlLtp-4] 2026-08-03 {resolution}')
 	})
@@ -636,7 +636,7 @@ describe('templateDirsVaryPerEntry', () => {
 })
 
 describe('render parity between directory and filename position', () => {
-	// A token must mean the same thing wherever it appears. Arroxy renders
+	// A token must mean the same thing wherever it appears. Creelbox renders
 	// directories; yt-dlp renders the filename. These two must not drift.
 	it('formats {date} as YYYY-MM-DD in a directory, matching the compiled strftime', () => {
 		expect(renderTemplateDirs('{date}/{title}', SINGLE_META)).toEqual(['2026-08-03'])

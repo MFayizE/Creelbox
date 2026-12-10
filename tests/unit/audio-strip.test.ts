@@ -28,7 +28,7 @@ function ffmpegRun(stderr: string, exitCode: number) {
 
 const OPTS = {ffmpegPath: '/fake/ffmpeg', videoPath: '/out/clip.mp4', onSpawn: vi.fn(), jobId: 'job-1'}
 
-const SCRATCH = '/out/.arroxy-no-audio-x1'
+const SCRATCH = '/out/.creelbox-no-audio-x1'
 const COPY = join(SCRATCH, 'clip.mp4')
 
 beforeEach(() => {
@@ -87,7 +87,7 @@ describe('dropAudioStreams', () => {
 			.mockReturnValueOnce(ffmpegRun('', 0) as never)
 
 		await dropAudioStreams(OPTS)
-		expect(mkdtemp).toHaveBeenCalledWith(join('/out', '.arroxy-no-audio-'))
+		expect(mkdtemp).toHaveBeenCalledWith(join('/out', '.creelbox-no-audio-'))
 	})
 
 	it('keeps the original when the copy fails', async () => {

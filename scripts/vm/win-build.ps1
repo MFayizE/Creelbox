@@ -1,7 +1,7 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-  bun install + dist:win:dir in a synced checkout; prints the built Arroxy.exe.
+  bun install + dist:win:dir in a synced checkout; prints the built Creelbox.exe.
 
 .DESCRIPTION
   Commands run through cmd so their stderr is plain text: PowerShell 5.1 wraps
@@ -24,8 +24,8 @@ foreach ($step in @('bun install', 'bun run dist:win:dir')) {
 
 $exe = Get-ChildItem (Join-Path $Dir 'dist') -Directory -Filter 'win-*-unpacked' |
   Sort-Object LastWriteTime -Descending |
-  ForEach-Object { Join-Path $_.FullName 'Arroxy.exe' } |
+  ForEach-Object { Join-Path $_.FullName 'Creelbox.exe' } |
   Where-Object { Test-Path $_ } |
   Select-Object -First 1
-if (-not $exe) { throw 'dist:win:dir produced no Arroxy.exe' }
+if (-not $exe) { throw 'dist:win:dir produced no Creelbox.exe' }
 "built: $exe ($((Get-Item $exe).VersionInfo.ProductVersion))"

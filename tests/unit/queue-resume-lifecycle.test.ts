@@ -54,7 +54,7 @@ function makeItem(overrides: Partial<QueueItem> = {}): QueueItem {
 
 describe('QueueResumeLifecycle', () => {
 	it('builds media-transfer retry context only after media evidence exists', () => {
-		const tempDir = '/tmp/arroxy-resume'
+		const tempDir = '/tmp/creelbox-resume'
 		const active = makeActive({tempDir})
 
 		expect(QueueResumeLifecycle.buildResumeContext(active, {kind: 'network', raw: 'reset'})).toBeUndefined()
@@ -65,7 +65,7 @@ describe('QueueResumeLifecycle', () => {
 	})
 
 	it('builds postprocess retry context only after acquired media exists', () => {
-		const tempDir = '/tmp/arroxy-postprocess'
+		const tempDir = '/tmp/creelbox-postprocess'
 		const active = makeActive({tempDir})
 
 		QueueResumeLifecycle.markMediaPostprocessStarted(active)
@@ -76,7 +76,7 @@ describe('QueueResumeLifecycle', () => {
 	})
 
 	it('validates preserved temp dirs and rejects missing ones', async () => {
-		const tempDir = await mkdtemp(join(tmpdir(), 'arroxy-resume-lifecycle-'))
+		const tempDir = await mkdtemp(join(tmpdir(), 'creelbox-resume-lifecycle-'))
 		try {
 			await expect(QueueResumeLifecycle.validateTempDir(tempDir)).resolves.toBe(tempDir)
 			await expect(QueueResumeLifecycle.validateTempDir(join(tempDir, 'missing'))).resolves.toBeUndefined()
@@ -86,8 +86,8 @@ describe('QueueResumeLifecycle', () => {
 	})
 
 	it("cleans only the job's own temp folder, unless the active job owns a matching resume context", async () => {
-		const outputDir = await mkdtemp(join(tmpdir(), 'arroxy-resume-cleanup-'))
-		const tempDir = join(outputDir, '.arroxy-temp', 'job-1')
+		const outputDir = await mkdtemp(join(tmpdir(), 'creelbox-resume-cleanup-'))
+		const tempDir = join(outputDir, '.creelbox-temp', 'job-1')
 		await mkdir(tempDir, {recursive: true})
 		await writeFile(join(outputDir, 'download.part'), 'partial')
 		await writeFile(join(outputDir, 'keep.txt'), 'keep')
@@ -103,8 +103,8 @@ describe('QueueResumeLifecycle', () => {
 		await expect(access(join(outputDir, 'download.part'))).resolves.toBeUndefined()
 		await expect(access(join(outputDir, 'keep.txt'))).resolves.toBeUndefined()
 
-		const preservedOutputDir = await mkdtemp(join(tmpdir(), 'arroxy-resume-preserved-'))
-		const preservedTempDir = join(preservedOutputDir, '.arroxy-temp', 'job-2')
+		const preservedOutputDir = await mkdtemp(join(tmpdir(), 'creelbox-resume-preserved-'))
+		const preservedTempDir = join(preservedOutputDir, '.creelbox-temp', 'job-2')
 		await mkdir(preservedTempDir, {recursive: true})
 		await writeFile(join(preservedTempDir, 'nested.part'), 'partial', {flag: 'w'})
 		const preservedActive = makeActive({tempDir: preservedTempDir, resumeContext: {kind: 'media-retry', tempDir: preservedTempDir, reason: 'media-transfer', failureKind: 'network'}})

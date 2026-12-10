@@ -12,7 +12,7 @@ import {makeItem} from '../shared/fixtures.js'
 class FakeDownloadService extends EventEmitter {
 	start = vi.fn()
 	cancel = vi.fn()
-	pause = vi.fn((jobId: string) => Promise.resolve(ok({paused: true, tempDir: `/out/.arroxy-temp/${jobId}`, jobId})))
+	pause = vi.fn((jobId: string) => Promise.resolve(ok({paused: true, tempDir: `/out/.creelbox-temp/${jobId}`, jobId})))
 	resume = vi.fn()
 }
 
@@ -47,7 +47,7 @@ describe('QueueService.suspendForExit', () => {
 			['done', 'done']
 		])
 		// The partial download stays claimed, so the next start continues it.
-		expect(saved.items.find(i => i.id === 'run')?.tempDir).toBe('/out/.arroxy-temp/job1abcd')
+		expect(saved.items.find(i => i.id === 'run')?.tempDir).toBe('/out/.creelbox-temp/job1abcd')
 		expect(saved.schedulerPaused).toBe(false)
 	})
 
@@ -72,7 +72,7 @@ describe('QueueService.suspendForExit', () => {
 	})
 
 	it('leaves a row the user paused paused', async () => {
-		const {qs, ds, save} = makeService([makeItem({id: 'parked', status: 'paused-active', lastJobId: 'job2abcd', tempDir: '/out/.arroxy-temp/job2abcd'})])
+		const {qs, ds, save} = makeService([makeItem({id: 'parked', status: 'paused-active', lastJobId: 'job2abcd', tempDir: '/out/.creelbox-temp/job2abcd'})])
 		await qs.init()
 
 		await qs.suspendForExit()
@@ -124,7 +124,7 @@ describe('QueueService.suspendForExit', () => {
 	it("saves a row it stopped as pending even when a later row's stop never returns", async () => {
 		const {qs, ds, save} = makeService([makeItem({id: 'first', status: 'running', lastJobId: 'job1abcd'}), makeItem({id: 'second', status: 'running', lastJobId: 'job2abcd'})])
 		// The second pause hangs, as a stuck stop would until the quit budget runs out.
-		ds.pause.mockImplementation((jobId: string) => (jobId === 'job2abcd' ? new Promise(() => undefined) : Promise.resolve(ok({paused: true, tempDir: `/out/.arroxy-temp/${jobId}`, jobId}))))
+		ds.pause.mockImplementation((jobId: string) => (jobId === 'job2abcd' ? new Promise(() => undefined) : Promise.resolve(ok({paused: true, tempDir: `/out/.creelbox-temp/${jobId}`, jobId}))))
 		await qs.init()
 
 		void qs.suspendForExit()

@@ -21,7 +21,7 @@ export async function writeDiagnosticsFile({logPath, outputDir, context, now = n
 	const [oldLog, currentLog] = await Promise.all([readIfPresent(oldLogPath), readIfPresent(logPath)])
 
 	const content = [
-		'Arroxy diagnostics',
+		'Creelbox diagnostics',
 		`Generated: ${now.toISOString()}`,
 		'User folder names and URL secrets are redacted. Video links and titles are kept.',
 		'',
@@ -35,7 +35,7 @@ export async function writeDiagnosticsFile({logPath, outputDir, context, now = n
 		currentLog ?? '(not present)'
 	].join('\n')
 
-	const filePath = path.join(outputDir, `arroxy-diagnostics-${fileStamp(now)}.txt`)
+	const filePath = path.join(outputDir, `creelbox-diagnostics-${fileStamp(now)}.txt`)
 	await fs.writeFile(filePath, redactDiagnosticLog(content), 'utf8')
 	return filePath
 }

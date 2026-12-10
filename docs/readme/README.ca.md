@@ -1,7 +1,7 @@
 <div align="center">
-  <img src="../../build/banners/ca-af97c525e1.jpg" alt="Enganxa un enllaç o simplement navega. La pantalla d’URL i el navegador integrat d’Arroxy, amb una descàrrega en curs." width="1200" />
+  <img src="../../build/banners/ca-af97c525e1.jpg" alt="Enganxa un enllaç o simplement navega. La pantalla d’URL i el navegador integrat d’Creelbox, amb una descàrrega en curs." width="1200" />
 
-# Arroxy
+# Creelbox
 
 Descarregador gratuït i de codi obert per a YouTube i més de 2000 llocs, amb navegador integrat. Per a Windows, macOS i Linux.
 
@@ -21,18 +21,18 @@ Descarregador gratuït i de codi obert per a YouTube i més de 2000 llocs, amb n
   <img src="https://img.shields.io/badge/%2B2000%20llocs-30363d?style=flat" alt="+2000 llocs" height="22" />
 </p>
 
-[**↓ Instal·la Arroxy**](#install) &nbsp;·&nbsp; [**Lloc web**](https://arroxy.com/)
+[**↓ Instal·la Creelbox**](#install) &nbsp;·&nbsp; [**Lloc web**](https://creelbox.com/)
 
 [Primer inici a Windows](#windows-first-launch) · [Primer inici a macOS](#macos-first-launch) · [Primer inici a Linux](#linux-first-launch)
 
-[![Versió](https://img.shields.io/github/v/release/antonio-orionus/Arroxy?label=Release&color=blueviolet)](https://github.com/antonio-orionus/Arroxy/releases/latest) [![Compilació](https://img.shields.io/github/actions/workflow/status/antonio-orionus/Arroxy/release.yml?label=Build)](https://github.com/antonio-orionus/Arroxy/actions/workflows/release.yml) ![Llicència](https://img.shields.io/badge/license-GPLv3-blue) ![Idiomes](https://img.shields.io/badge/i18n-50_languages-blue)
+[![Versió](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=blueviolet)](https://github.com/MFayizE/Creelbox/releases/latest) [![Compilació](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Llicència](https://img.shields.io/badge/license-GPLv3-blue) ![Idiomes](https://img.shields.io/badge/i18n-50_languages-blue)
 
 **Llegeix-ho en:** [Afaan Oromoo](README.om.md) · [Bahasa Indonesia](README.id.md) · **Català** · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Deutsch](README.de.md) · [Eesti](README.et.md) · [English](../../README.md) · [Español](README.es.md) · [Euskara](README.eu.md) · [Français](README.fr.md) · [Galego](README.gl.md) · [Hrvatski](README.hr.md) · [Italiano](README.it.md) · [Kiswahili](README.sw.md) · [Latviešu](README.lv.md) · [Lietuvių](README.lt.md) · [Magyar](README.hu.md) · [Nederlands](README.nl.md) · [Norsk bokmål](README.nb.md) · [O'zbekcha](README.uz.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Română](README.ro.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md) · [Suomi](README.fi.md) · [Svenska](README.sv.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [አማርኛ](README.am.md) · [עברית](README.he.md) · [العربية](README.ar.md) · [اردو](README.ur.md) · [پښتو](README.ps.md) · [فارسی](README.fa.md) · [বাংলা](README.bn.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [မြန်မာဘာသာ](README.my.md) · [ខ្មែរ](README.km.md) · [Ελληνικά](README.el.md) · [Български](README.bg.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [繁體中文](README.zh-Hant.md)
 
 <table>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ca/Main-screenshot.webp" alt="Arroxy — Quick Download home" /></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ca/Explore-browsing-screenshot.webp" alt="Arroxy — Explore tab browsing YouTube, with the Download button for the active profile" /></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ca/Main-screenshot.webp" alt="Creelbox — Quick Download home" /></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ca/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing YouTube, with the Download button for the active profile" /></td>
   </tr>
 </table>
 
@@ -40,7 +40,7 @@ Sense anuncis, límits d'ús ni vendes addicionals.
 
 [![Participa a la comunitat de Discord](https://img.shields.io/badge/Participa%20a%20la%20comunitat%20de%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/ueGvXwQH8y)
 
-Si Arroxy t'estalvia temps, una ⭐ ajuda que altres el trobin.
+Si Creelbox t'estalvia temps, una ⭐ ajuda que altres el trobin.
 
 </div>
 
@@ -65,11 +65,11 @@ _Última actualització: 2026-10-24._
   - [Per què pots veure una advertència](#why-warning)
   - [Primer inici a Linux](#linux-first-launch)
   - [Verifica la teva descàrrega (SHA256)](#verify)
-- [⚖️ Per què Arroxy](#why)
+- [⚖️ Per què Creelbox](#why)
 - [🔒 Privadesa](#privacy)
 - [❓ Preguntes freqüents](#faq)
 - [🗺️ Full de ruta](#roadmap)
-- [💖 Dona suport a Arroxy](#support)
+- [💖 Dona suport a Creelbox](#support)
 - [🛠️ Construït amb](#tech)
 - [📜 Condicions d'ús](#terms)
 
@@ -79,52 +79,52 @@ _Última actualització: 2026-10-24._
 
 <table align="center" width="100%">
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/ca/Explore-browsing-screenshot.webp" alt="Arroxy — Explore tab browsing a video page, with the Download button for the active profile" width="760" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Explora</b><br/>Navega per YouTube o per qualsevol altre lloc dins d'Arroxy i descarrega la pàgina on ets amb el teu perfil actiu</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/ca/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing a video page, with the Download button for the active profile" width="760" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Explora</b><br/>Navega per YouTube o per qualsevol altre lloc dins d'Creelbox i descarrega la pàgina on ets amb el teu perfil actiu</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ca/Explore-screenshot.webp" alt="Arroxy — Explore first-run screen recommending a secondary account" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>La primera pantalla d'Explora</b><br/>Una ullada ràpida a Explora i per què un compte secundari és l'inici de sessió més segur</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ca/Downloads-attention-screenshot.webp" alt="Arroxy — Downloads with a link preparing, a failed link offering Sign in in Explore, and a playlist waiting for a choice" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Descàrregues t'avisa del que et necessita</b><br/>Els enllaços es preparen en segon pla; un de fallit ofereix la solució, una llista llarga espera la teva decisió</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ca/Explore-screenshot.webp" alt="Creelbox — Explore first-run screen recommending a secondary account" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>La primera pantalla d'Explora</b><br/>Una ullada ràpida a Explora i per què un compte secundari és l'inici de sessió més segur</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ca/Downloads-attention-screenshot.webp" alt="Creelbox — Downloads with a link preparing, a failed link offering Sign in in Explore, and a playlist waiting for a choice" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Descàrregues t'avisa del que et necessita</b><br/>Els enllaços es preparen en segon pla; un de fallit ofereix la solució, una llista llarga espera la teva decisió</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/ca/Part-of-video-screenshot.webp" alt="Arroxy — Part of a video: a range bar with start and end times, chapter chips and an exact-cut option" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Descarrega només un fragment d'un vídeo</b><br/>Tria un inici i un final, o un capítol — Arroxy desa només aquest interval</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/ca/Part-of-video-screenshot.webp" alt="Creelbox — Part of a video: a range bar with start and end times, chapter chips and an exact-cut option" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Descarrega només un fragment d'un vídeo</b><br/>Tria un inici i un final, o un capítol — Creelbox desa només aquest interval</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/ca/8K-HDR-video-screenshot.webp" alt="Arroxy — Format screen for an 8K HDR 60 fps video: AV1 and VP9 in HDR10 and SDR, H.264 up to 1080p, Dolby, AAC and Opus audio" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>8K HDR a 60 fps</b><br/>Totes les resolucions, còdecs i fluxos HDR que ofereix un vídeo, un al costat de l'altre</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/ca/8K-HDR-video-screenshot.webp" alt="Creelbox — Format screen for an 8K HDR 60 fps video: AV1 and VP9 in HDR10 and SDR, H.264 up to 1080p, Dolby, AAC and Opus audio" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>8K HDR a 60 fps</b><br/>Totes les resolucions, còdecs i fluxos HDR que ofereix un vídeo, un al costat de l'altre</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/ca/Profile-editor-screenshot.webp" alt="Arroxy — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Editor de perfils</b><br/>Ajusta un perfil: tipus de fitxer, resolució, subtítols, destinació, plantilla de nom de fitxer i més</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/ca/Profile-editor-screenshot.webp" alt="Creelbox — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Editor de perfils</b><br/>Ajusta un perfil: tipus de fitxer, resolució, subtítols, destinació, plantilla de nom de fitxer i més</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/ca/Themes-and-styles-screenshot.webp" alt="Arroxy — the main screen in dark and light, with the Aurora glass style on top and the Minimal solid style below" width="760" /><br/><sub><b>Fosc o clar, vidre o sòlid</b><br/>Quatre aspectes per triar: panells de vidre sobre un cel en moviment o superfícies sòlides i discretes, cadascun en fosc i en clar</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/ca/Themes-and-styles-screenshot.webp" alt="Creelbox — the main screen in dark and light, with the Aurora glass style on top and the Minimal solid style below" width="760" /><br/><sub><b>Fosc o clar, vidre o sòlid</b><br/>Quatre aspectes per triar: panells de vidre sobre un cel en moviment o superfícies sòlides i discretes, cadascun en fosc i en clar</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="Drecera global de descàrrega d'Arroxy — Ctrl+Shift+D a Windows i Linux, Cmd+Shift+D a macOS, que envia l'enllaç copiat directament a la cua de descàrregues" width="760" /></picture><br/><sub><b>Drecera global de descàrrega</b><br/>Copia un enllaç on sigui, prem una vegada — arriba a la cua i comença a descarregar-se</sub></td>
+    <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="Drecera global de descàrrega d'Creelbox — Ctrl+Shift+D a Windows i Linux, Cmd+Shift+D a macOS, que envia l'enllaç copiat directament a la cua de descàrregues" width="760" /></picture><br/><sub><b>Drecera global de descàrrega</b><br/>Copia un enllaç on sigui, prem una vegada — arriba a la cua i comença a descarregar-se</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/ca/Per-item-playlist-profiles-screenshot.webp" alt="Arroxy — Per-item playlist profiles" width="760" /><br/><sub><b>Perfils per element de la llista</b><br/>Dona a cada vídeo el seu propi perfil — arxiva'n alguns en 4K i desa la resta només com a àudio</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/ca/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>Perfils per element de la llista</b><br/>Dona a cada vídeo el seu propi perfil — arxiva'n alguns en 4K i desa la resta només com a àudio</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ca/Main-screenshot.webp" alt="Arroxy — Quick Download home" /><br/><sub><b>Inici de la Descàrrega ràpida</b><br/>Enganxa una URL i descarrega-la a l'instant amb el teu perfil actiu</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ca/Download-profiles-screenshot.webp" alt="Arroxy — Download profiles" /><br/><sub><b>Perfils de descàrrega reutilitzables</b><br/>Desa valors predefinits de format, qualitat i sortida — reutilitza'ls a cada descàrrega</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ca/Main-screenshot.webp" alt="Creelbox — Quick Download home" /><br/><sub><b>Inici de la Descàrrega ràpida</b><br/>Enganxa una URL i descarrega-la a l'instant amb el teu perfil actiu</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ca/Download-profiles-screenshot.webp" alt="Creelbox — Download profiles" /><br/><sub><b>Perfils de descàrrega reutilitzables</b><br/>Desa valors predefinits de format, qualitat i sortida — reutilitza'ls a cada descàrrega</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ca/Multi-lang-audio-support-screenshot.webp" alt="Arroxy — Multi-language audio" /><br/><sub><b>Pistes d'àudio en diversos idiomes</b><br/>Tria l'idioma d'àudio exacte que inclou un vídeo</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ca/Dolby-audio-support-screenshot.webp" alt="Arroxy — Surround / Dolby audio" /><br/><sub><b>Àudio envoltant / Dolby</b><br/>Les pistes 5.1 i Dolby es detecten i es conserven</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ca/Multi-lang-audio-support-screenshot.webp" alt="Creelbox — Multi-language audio" /><br/><sub><b>Pistes d'àudio en diversos idiomes</b><br/>Tria l'idioma d'àudio exacte que inclou un vídeo</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ca/Dolby-audio-support-screenshot.webp" alt="Creelbox — Surround / Dolby audio" /><br/><sub><b>Àudio envoltant / Dolby</b><br/>Les pistes 5.1 i Dolby es detecten i es conserven</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ca/Bulk-urls-mode-screenshot.webp" alt="Arroxy — Bulk URL mode" /><br/><sub><b>Mode d'URL en bloc</b><br/>Enganxa una llista, elimina els duplicats automàticament i posa-ho tot a la cua alhora</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ca/Downloading-in-parallel-screenshot.webp" alt="Arroxy — Parallel download queue" /><br/><sub><b>Cua de descàrregues en paral·lel</b><br/>Diverses descàrregues alhora amb progrés en directe</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ca/Bulk-urls-mode-screenshot.webp" alt="Creelbox — Bulk URL mode" /><br/><sub><b>Mode d'URL en bloc</b><br/>Enganxa una llista, elimina els duplicats automàticament i posa-ho tot a la cua alhora</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ca/Downloading-in-parallel-screenshot.webp" alt="Creelbox — Parallel download queue" /><br/><sub><b>Cua de descàrregues en paral·lel</b><br/>Diverses descàrregues alhora amb progrés en directe</sub></td>
   </tr>
 </table>
 
 <details open>
-<summary><strong>🧭 Explora: navega per la web dins d'Arroxy</strong></summary>
+<summary><strong>🧭 Explora: navega per la web dins d'Creelbox</strong></summary>
 
-- **Pestanya Explora** — navega per YouTube o per qualsevol altre lloc dins d'Arroxy i descarrega el que trobis sense copiar enllaços. **Descarrega · *el teu perfil*** posa a la cua el vídeo, la llista de reproducció o el canal que estàs mirant; la fletxa que hi ha al costat canvia de perfil i la vareta obre la descàrrega pas a pas per triar formats, subtítols i més
+- **Pestanya Explora** — navega per YouTube o per qualsevol altre lloc dins d'Creelbox i descarrega el que trobis sense copiar enllaços. **Descarrega · *el teu perfil*** posa a la cua el vídeo, la llista de reproducció o el canal que estàs mirant; la fletxa que hi ha al costat canvia de perfil i la vareta obre la descàrrega pas a pas per triar formats, subtítols i més
 - **Clic dret per descarregar** — fes clic dret en qualsevol enllaç de vídeo, llista de reproducció o canal a Explora per baixar-lo amb el teu perfil, triar un altre perfil a **Descarrega amb**, obrir la descàrrega pas a pas o copiar l'enllaç. No cal obrir cada vídeo abans
-- **Disseny compacte** — un clic a la barra d'eines d'Explora hi mou les pestanyes d'Arroxy i dona més espai a la pàgina
+- **Disseny compacte** — un clic a la barra d'eines d'Explora hi mou les pestanyes d'Creelbox i dona més espai a la pàgina
 - **Barra d'adreces** — escriu per cercar a YouTube o introdueix qualsevol adreça web per obrir aquest lloc
-- **Descàrregues que requereixen un compte** — inicia la sessió una vegada a Explora i Arroxy podrà baixar els vídeos que el teu compte pot veure: els teus vídeos privats, els vídeos amb restricció d'edat si el compte té l'edat verificada i les teves llistes Mira-ho més tard i M'agrada. Inicia també la sessió en altres llocs i les seves descàrregues faran servir aquest inici de sessió quan el necessitin. Arroxy continua baixant primer sense sessió i només fa servir el teu inici de sessió a Explora quan una descàrrega falla d'una manera que un compte pot resoldre
+- **Descàrregues que requereixen un compte** — inicia la sessió una vegada a Explora i Creelbox podrà baixar els vídeos que el teu compte pot veure: els teus vídeos privats, els vídeos amb restricció d'edat si el compte té l'edat verificada i les teves llistes Mira-ho més tard i M'agrada. Inicia també la sessió en altres llocs i les seves descàrregues faran servir aquest inici de sessió quan el necessitin. Creelbox continua baixant primer sense sessió i només fa servir el teu inici de sessió a Explora quan una descàrrega falla d'una manera que un compte pot resoldre
 - **Fes servir un compte secundari** — la primera pantalla d'Explora n'explica el motiu: descarregar amb un compte comporta cert risc que el compte quedi restringit. Tanca la sessió d'Explora des de la configuració quan vulguis oblidar els teus inicis de sessió
 - **Blocador d'anuncis** — desactivat de manera predeterminada. Un clic a l'escut de la barra d'eines d'Explora bloqueja anuncis i rastrejadors a les seves pàgines, sense afectar les descàrregues. És possible que YouTube posi traves als blocadors d'anuncis als comptes amb la sessió iniciada
 
@@ -154,23 +154,23 @@ _Última actualització: 2026-10-24._
 <details>
 <summary><strong>⚡ Flux de treball</strong></summary>
 
-- **Drecera global de descàrrega** — copia un enllaç en qualsevol aplicació i prem `Ctrl+Shift+D` (`Cmd+Shift+D` a macOS); Arroxy el posa a la cua amb el teu perfil actiu sense obrir la finestra, i una notificació ho confirma. Activada de manera predeterminada i reassignable
+- **Drecera global de descàrrega** — copia un enllaç en qualsevol aplicació i prem `Ctrl+Shift+D` (`Cmd+Shift+D` a macOS); Creelbox el posa a la cua amb el teu perfil actiu sense obrir la finestra, i una notificació ho confirma. Activada de manera predeterminada i reassignable
 - **Modes d'inici flexibles** — tria entre una descàrrega individual guiada, un selector de llista de reproducció/canal, enganxar URL en bloc, Descàrrega ràpida amb valors desats, o navegar i descarregar des d'Explora
 - **Cua de descàrregues central** — cada tasca individual, de llista, en bloc o ràpida arriba a un sol lloc per controlar-ne el progrés, la pausa, la represa, la cancel·lació, el reintent i la prioritat
-- **Vigilància del porta-retalls** — copia l'enllaç d'un vídeo i omple el camp d'URL quan tornes a Arroxy, amb **Desfés** si no ho volies. Mentre Arroxy està ocupat, l'enllaç espera fins que tornis a la pestanya d'URL (desactiva-ho a la configuració)
+- **Vigilància del porta-retalls** — copia l'enllaç d'un vídeo i omple el camp d'URL quan tornes a Creelbox, amb **Desfés** si no ho volies. Mentre Creelbox està ocupat, l'enllaç espera fins que tornis a la pestanya d'URL (desactiva-ho a la configuració)
 - **Neteja automàtica d'URL** — elimina els paràmetres de seguiment (`si`, `pp`, `utm_*`, `fbclid`, `gclid`) i desembolica els enllaços `youtube.com/redirect`
 - **Mode safata** — en tancar la finestra, les descàrregues continuen en segon pla
 - **50 idiomes** — detecta automàticament la configuració regional del sistema i es pot canviar en qualsevol moment
 - **Sincronització de llistes** — torna a examinar una llista de reproducció amb una carpeta local per ometre els vídeos ja baixats; genera un fitxer de llista `.m3u` que s'actualitza a mesura que es baixa cada vídeo
 - **Controls de velocitat i ritme** — limita l'ample de banda de descàrrega, defineix quantes parts d'un vídeo es baixen alhora i afegeix retards entre sol·licituds amb valors predefinits (*Desactivada · Equilibrada · Cautelosa · Personalitzada*)
 - **Plantilles de nom de fitxer** — posa nom a les descàrregues a la teva manera amb `{title}`, `{uploader}`, `{id}`, `{date}`, `{year}`, `{resolution}`, `{site}`, `{categories}`, `{artist}`, `{album}`, `{track}` i `{playlist_index}`, de manera global o per perfil de descàrrega
-- **Descàrregues alhora i reintent automàtic** — tria quantes descàrregues de la cua s'executen al mateix temps i deixa que Arroxy torni a provar una descàrrega que ha topat amb un problema de xarxa o de servidor, esperant més abans de cada intent
+- **Descàrregues alhora i reintent automàtic** — tria quantes descàrregues de la cua s'executen al mateix temps i deixa que Creelbox torni a provar una descàrrega que ha topat amb un problema de xarxa o de servidor, esperant més abans de cada intent
 - **Perfils per element de la llista** — assigna a cada vídeo d'una llista de reproducció el seu propi perfil de descàrrega en lloc d'una sola configuració per a tota la llista, de manera que en una sola passada pots arxivar alguns a màxima qualitat i desar la resta només com a àudio
 - **La Descàrrega ràpida funciona en segon pla** — l'enllaç apareix de seguida a Descàrregues i s'hi prepara, una nota amb **Mostra** ho confirma i el camp d'URL es buida per al proper enllaç. Inicia'n tants com vulguis mentre els anteriors es preparen
-- **Descàrregues t'avisa del que et necessita** — si Arroxy no pot llegir un enllaç, la seva fila diu per què i ofereix la solució: Torna-ho a provar, activar les galetes o iniciar la sessió a Explora. Amb les galetes desactivades, **Inicia la sessió a Explora** ho torna a provar per tu quan hi has iniciat la sessió. Una llista de reproducció més llarga que el teu límit de càrrega espera a la seva fila que triïs tota la llista, els primers elements o una revisió. La pestanya Descàrregues compta les files que t'esperen
-- **Descarrega només un fragment d'un vídeo** — tria un inici i un final, o un capítol, a la pantalla Format i Arroxy desa només aquest interval, amb l'interval al nom després de l'identificador del vídeo. Els talls cauen al fotograma clau més proper; activa el tall exacte per recodificar-lo
+- **Descàrregues t'avisa del que et necessita** — si Creelbox no pot llegir un enllaç, la seva fila diu per què i ofereix la solució: Torna-ho a provar, activar les galetes o iniciar la sessió a Explora. Amb les galetes desactivades, **Inicia la sessió a Explora** ho torna a provar per tu quan hi has iniciat la sessió. Una llista de reproducció més llarga que el teu límit de càrrega espera a la seva fila que triïs tota la llista, els primers elements o una revisió. La pestanya Descàrregues compta les files que t'esperen
+- **Descarrega només un fragment d'un vídeo** — tria un inici i un final, o un capítol, a la pantalla Format i Creelbox desa només aquest interval, amb l'interval al nom després de l'identificador del vídeo. Els talls cauen al fotograma clau més proper; activa el tall exacte per recodificar-lo
 - **Elimina les descàrregues acabades** — opcional: una descàrrega acabada surt de la llista 5 segons després. Els seus fitxers es queden al disc i les descàrregues fallides continuen a la llista
-- **Mida i Falta a Descàrregues** — una columna **Mida** ordenable mostra quant d'espai ocupa cada descàrrega, i **Falta** assenyala els fitxers moguts o suprimits fora d'Arroxy
+- **Mida i Falta a Descàrregues** — una columna **Mida** ordenable mostra quant d'espai ocupa cada descàrrega, i **Falta** assenyala els fitxers moguts o suprimits fora d'Creelbox
 - **Aurora o Minimal, fosc o clar** — panells de vidre sobre un cel en moviment, o superfícies sòlides i discretes; canvia des del peu de pàgina. Els ordinadors sense acceleració gràfica reben Minimal automàticament
 - **Barra de menús del Mac** — a macOS, obre la configuració (`Cmd+,`), defineix el límit de velocitat de descàrrega, canvia l'estil i el tema, i obre els registres o desa un fitxer de diagnòstic des de la barra de menús
 - **Canvia un perfil des de qualsevol descàrrega** — ajusta una descàrrega i després actualitza el perfil del qual ha partit (amb una previsualització del que canvia) o desa la configuració com a perfil nou. En canviar de perfil, es pregunta si vols conservar les teves edicions
@@ -194,7 +194,7 @@ _Última actualització: 2026-10-24._
 - **YouTube, al complet** — Vídeos, Shorts, Canals, Llistes de reproducció, YouTube Music i Pòdcasts tractats com a fonts de primera classe
 - **Més de 2000 llocs més** mitjançant yt-dlp — Twitch, TikTok, Dailymotion, VK, SoundCloud, Bandcamp, archive.org, Streamable i molts més
 - **Només àudio i subtítols** funcionen a tots els llocs compatibles, no només a YouTube
-- Si un lloc canvia, yt-dlp publica correccions cada setmana i Arroxy actualitza el binari automàticament en iniciar-se
+- Si un lloc canvia, yt-dlp publica correccions cada setmana i Creelbox actualitza el binari automàticament en iniciar-se
 
 </details>
 
@@ -207,13 +207,13 @@ _Última actualització: 2026-10-24._
 **Windows**
 
 ```bash
-winget install AntonioOrionus.Arroxy
+winget install AntonioOrionus.Creelbox
 ```
 
 **macOS**
 
 ```bash
-brew install --cask antonio-orionus/arroxy/arroxy
+brew install --cask MFayizE/creelbox/creelbox
 ```
 
 **Linux**
@@ -221,30 +221,30 @@ brew install --cask antonio-orionus/arroxy/arroxy
 AppImage:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/antonio-orionus/Arroxy/main/scripts/install.sh | sh -s -- --appimage
+curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
 ```
 
 Flatpak:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/antonio-orionus/Arroxy/main/scripts/install.sh | sh -s -- --flatpak
+curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
 Les compilacions són només x86_64. No tens `curl`? Canvia `curl -fsSL` per `wget -qO-`.
 
 | Plataforma | Descàrrega directa |
 | --- | --- |
-| Windows | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-win-x64-Portable.exe) |
-| macOS | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-mac-x64.dmg) |
-| Linux | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-linux-x64.tar.gz) |
-| Verify | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/SHA256SUMS) |
+| Windows | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) |
+| macOS | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) |
+| Linux | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) |
+| Verify | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) |
 
-[**Tots els fitxers de la versió →**](https://github.com/antonio-orionus/Arroxy/releases/latest)
+[**Tots els fitxers de la versió →**](https://github.com/MFayizE/Creelbox/releases/latest)
 
 <details>
 <summary><strong><a id="windows-first-launch"></a>🪟 Primer inici a Windows</strong></summary>
 
-En el primer inici potser veuràs **«Windows ha protegit el teu ordinador»** o **«Editor desconegut»**. Això afecta tant `Arroxy-win-x64-Setup.exe` com `Arroxy-win-x64-Portable.exe`. Arroxy és gratuït i de codi obert, i les compilacions de Windows no estan signades amb un certificat de pagament, per això SmartScreen les marca. **No** vol dir automàticament que Arroxy no sigui segur. Per continuar:
+En el primer inici potser veuràs **«Windows ha protegit el teu ordinador»** o **«Editor desconegut»**. Això afecta tant `Creelbox-win-x64-Setup.exe` com `Creelbox-win-x64-Portable.exe`. Creelbox és gratuït i de codi obert, i les compilacions de Windows no estan signades amb un certificat de pagament, per això SmartScreen les marca. **No** vol dir automàticament que Creelbox no sigui segur. Per continuar:
 
 <div align="center">
   <img src="../../build/win-smartscreen-more-info.png" width="46%" alt="Diàleg de SmartScreen «Windows ha protegit el teu ordinador» amb l'enllaç «Més informació» ressaltat" />
@@ -256,29 +256,29 @@ En el primer inici potser veuràs **«Windows ha protegit el teu ordinador»** o
 
 #### Si Windows Defender marca o elimina el fitxer
 
-De vegades, l'heurística de Defender marca com a sospitosos els instal·ladors NSIS sense signar i els Electron portàtils. Si Defender posa en quarantena `Arroxy-win-x64-Setup.exe` o `Arroxy-win-x64-Portable.exe`, restaura'l des de **Seguretat de Windows → Protecció contra virus i amenaces → Historial de protecció** i afegeix després l'executable d'Arroxy com a element permès a **Gestiona la configuració → Afegeix o elimina exclusions**. Igual que amb SmartScreen, el motiu és la falta de signatura de l'editor, no programari maliciós detectat.
+De vegades, l'heurística de Defender marca com a sospitosos els instal·ladors NSIS sense signar i els Electron portàtils. Si Defender posa en quarantena `Creelbox-win-x64-Setup.exe` o `Creelbox-win-x64-Portable.exe`, restaura'l des de **Seguretat de Windows → Protecció contra virus i amenaces → Historial de protecció** i afegeix després l'executable d'Creelbox com a element permès a **Gestiona la configuració → Afegeix o elimina exclusions**. Igual que amb SmartScreen, el motiu és la falta de signatura de l'editor, no programari maliciós detectat.
 
-> Descarrega Arroxy només de la pàgina oficial de versions de GitHub. Si has obtingut el fitxer d'un altre lloc web o te l'ha enviat algú, suprimeix-lo i baixa'n una còpia nova de la font oficial. El codi font és públic, així que el pots inspeccionar o compilar Arroxy tu mateix si ho prefereixes.
+> Descarrega Creelbox només de la pàgina oficial de versions de GitHub. Si has obtingut el fitxer d'un altre lloc web o te l'ha enviat algú, suprimeix-lo i baixa'n una còpia nova de la font oficial. El codi font és públic, així que el pots inspeccionar o compilar Creelbox tu mateix si ho prefereixes.
 
-Prefereixes Scoop? `scoop bucket add arroxy https://github.com/antonio-orionus/scoop-bucket && scoop install arroxy`
+Prefereixes Scoop? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`
 
 </details>
 
 <details>
 <summary><strong><a id="macos-first-launch"></a>🍎 Primer inici a macOS</strong></summary>
 
-Les compilacions d'Arroxy per a macOS estan signades ad hoc però no certificades per Apple, així que Gatekeeper bloqueja el primer inici amb *«Arroxy.app» no s'ha obert — Apple no ha pogut verificar que «Arroxy.app» no contingui programari maliciós*. Això vol dir que macOS no pot comprovar l'aplicació amb Apple, no que hi hagi res malament amb els fitxers. Instal·lar amb Homebrew evita aquest diàleg del tot. Si has fet servir el DMG, una ordre al Terminal ho soluciona:
+Les compilacions d'Creelbox per a macOS estan signades ad hoc però no certificades per Apple, així que Gatekeeper bloqueja el primer inici amb *«Creelbox.app» no s'ha obert — Apple no ha pogut verificar que «Creelbox.app» no contingui programari maliciós*. Això vol dir que macOS no pot comprovar l'aplicació amb Apple, no que hi hagi res malament amb els fitxers. Instal·lar amb Homebrew evita aquest diàleg del tot. Si has fet servir el DMG, una ordre al Terminal ho soluciona:
 
 <div align="center">
-  <img src="../../build/macOS-warning-Arroxy-is-damaged.png" width="42%" alt="macOS dialog saying Arroxy.app is damaged and cannot be opened" />
+  <img src="../../build/macOS-warning-Creelbox-is-damaged.png" width="42%" alt="macOS dialog saying Creelbox.app is damaged and cannot be opened" />
 </div>
 
-1. Arrossega `Arroxy.app` des del DMG muntat fins a `/Applications`.
+1. Arrossega `Creelbox.app` des del DMG muntat fins a `/Applications`.
 2. Obre el Terminal i executa aquestes dues ordres:
 
 ```bash
-xattr -dr com.apple.quarantine /Applications/Arroxy.app
-open /Applications/Arroxy.app
+xattr -dr com.apple.quarantine /Applications/Creelbox.app
+open /Applications/Creelbox.app
 ```
 
 La primera ordre elimina l'atribut de quarantena que macOS va adjuntar quan es va baixar el fitxer; la segona inicia l'aplicació. Normalment no necessites `sudo`, perquè la còpia a `/Applications` és teva — afegeix-lo només si obtens un error de permisos.
@@ -292,12 +292,12 @@ La primera ordre elimina l'atribut de quarantena que macOS va adjuntar quan es v
 <details>
 <summary><strong><a id="why-warning"></a>⚠️ Per què pots veure una advertència</strong></summary>
 
-Arroxy és de codi obert i té llicència GPLv3. Les compilacions de Windows i macOS **no estan signades**: els certificats de signatura Apple Developer ID i Windows EV costen centenars de dòlars l'any, cosa que un projecte independent paga de la seva butxaca. Sense aquestes signatures, Windows SmartScreen i macOS Gatekeeper t'avisaran en el primer inici. Les advertències signifiquen que *el teu sistema operatiu no reconeix l'editor*; no signifiquen que Arroxy sigui programari maliciós.
+Creelbox és de codi obert i té llicència GPLv3. Les compilacions de Windows i macOS **no estan signades**: els certificats de signatura Apple Developer ID i Windows EV costen centenars de dòlars l'any, cosa que un projecte independent paga de la seva butxaca. Sense aquestes signatures, Windows SmartScreen i macOS Gatekeeper t'avisaran en el primer inici. Les advertències signifiquen que *el teu sistema operatiu no reconeix l'editor*; no signifiquen que Creelbox sigui programari maliciós.
 
-Tres maneres de verificar Arroxy tu mateix, per ordre creixent de rigor:
+Tres maneres de verificar Creelbox tu mateix, per ordre creixent de rigor:
 
-- **Llegeix el codi font.** Cada línia és a [GitHub](https://github.com/antonio-orionus/Arroxy) i el pots [compilar des del codi font](#tech).
-- **Comprova el SHA256.** Compara el teu fitxer amb el [`SHA256SUMS`](https://github.com/antonio-orionus/Arroxy/releases/latest/download/SHA256SUMS) publicat — consulta [Verifica la teva descàrrega](#verify) a continuació.
+- **Llegeix el codi font.** Cada línia és a [GitHub](https://github.com/MFayizE/Creelbox) i el pots [compilar des del codi font](#tech).
+- **Comprova el SHA256.** Compara el teu fitxer amb el [`SHA256SUMS`](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) publicat — consulta [Verifica la teva descàrrega](#verify) a continuació.
 - **Fes una anàlisi de tercers.** Puja el fitxer a [VirusTotal](https://www.virustotal.com).
 
 </details>
@@ -312,14 +312,14 @@ Els AppImage s'executen directament, sense instal·lació. Només cal marcar el 
 **Terminal:**
 
 ```bash
-chmod +x Arroxy-linux-x64.AppImage
-./Arroxy-linux-x64.AppImage
+chmod +x Creelbox-linux-x64.AppImage
+./Creelbox-linux-x64.AppImage
 ```
 
 Si l'inici continua fallant, executa'l sense muntar-lo — no cal cap paquet FUSE:
 
 ```bash
-./Arroxy-linux-x64.AppImage --appimage-extract-and-run
+./Creelbox-linux-x64.AppImage --appimage-extract-and-run
 ```
 
 **Integració opcional amb l'escriptori:** instal·la [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher) una vegada i qualsevol AppImage al qual facis doble clic es registrarà automàticament al menú de l'iniciador — sense necessitat de cap fitxer `.desktop` manual.
@@ -329,8 +329,8 @@ Si l'inici continua fallant, executa'l sense muntar-lo — no cal cap paquet FUS
 La compilació `.tar.gz` és la mateixa aplicació sense l'embolcall d'AppImage — extreu-la on vulguis i executa-la. Sense instal·lador i sense cap paquet FUSE.
 
 ```bash
-tar xzf Arroxy-linux-x64.tar.gz
-./Arroxy-linux-x64/arroxy
+tar xzf Creelbox-linux-x64.tar.gz
+./Creelbox-linux-x64/creelbox
 ```
 
 **Les descàrregues de Linux de la pàgina de versions són només x86_64.** En màquines ARM64 (Raspberry Pi, Asahi Linux) el Flatpak s'instal·la igualment, però falla en iniciar-se amb `bwrap: execvp ldconfig: Exec format error`.
@@ -345,19 +345,19 @@ Cada versió publica un fitxer `SHA256SUMS` al costat dels binaris. Per comprova
 **Windows (PowerShell o Símbol del sistema):**
 
 ```powershell
-certutil -hashfile Arroxy-win-x64-Setup.exe SHA256
+certutil -hashfile Creelbox-win-x64-Setup.exe SHA256
 ```
 
 **macOS (Terminal):**
 
 ```bash
-shasum -a 256 Arroxy-mac-arm64.dmg
+shasum -a 256 Creelbox-mac-arm64.dmg
 ```
 
 **Linux (Terminal):**
 
 ```bash
-sha256sum Arroxy-linux-x64.AppImage
+sha256sum Creelbox-linux-x64.AppImage
 ```
 
 Vols una anàlisi de programari maliciós de tercers? Puja el fitxer a [VirusTotal](https://www.virustotal.com). Un grapat d'avisos d'heurística genèrica de motors menors és normal en aplicacions Electron sense signar; deteccions generalitzades de motors importants serien una preocupació real.
@@ -381,11 +381,11 @@ Vols una anàlisi de programari maliciós de tercers? Puja el fitxer a [VirusTot
 
 ---
 
-## <a id="why"></a>⚖️ Per què Arroxy
+## <a id="why"></a>⚖️ Per què Creelbox
 
 Una comparació cara a cara amb les alternatives més habituals:
 
-|            | Arroxy | Typical free yt-dlp GUI | 4K Video Downloader | JDownloader |     Online converters      | Browser extensions |
+|            | Creelbox | Typical free yt-dlp GUI | 4K Video Downloader | JDownloader |     Online converters      | Browser extensions |
 | ---------- | :----: | :---------------------: | :-----------------: | :---------: | :------------------------: | :----------------: |
 | Navegador integrat (navegar, iniciar la sessió, descarregar) |   ✅   |           ❌            |         ⚠️          |     ❌      |             ❌             |        N/A         |
 | Vídeos que el teu propi compte pot veure, sense exportar galetes |   ✅   |           ⚠️            |         ⚠️          |     ⚠️      |             ❌             |         ⚠️         |
@@ -398,13 +398,13 @@ Una comparació cara a cara amb les alternatives més habituals:
 
 ⚠️ = en part, o només en un nivell de pagament. A 4K Video Downloader, l'inici de sessió dins de l'aplicació per als vídeos privats és una funció de pagament; la majoria de les interfícies gràfiques gratuïtes de yt-dlp només accepten un fitxer de galetes o llegeixen les galetes del teu navegador.
 
-Arroxy està pensat per a una sola cosa: un fitxer local net, tant si enganxes una URL com si trobes el vídeo a Explora. Sense vendes addicionals, sense recollida de dades.
+Creelbox està pensat per a una sola cosa: un fitxer local net, tant si enganxes una URL com si trobes el vídeo a Explora. Sense vendes addicionals, sense recollida de dades.
 
 ### <a id="why-explore"></a>🧭 El que un simple embolcall de yt-dlp no pot fer: la pestanya Explora
 
-La majoria de descarregadors gratuïts de YouTube són un quadre d'URL sobre yt-dlp. Arroxy també fa servir yt-dlp, però a més té **Explora**, un navegador integrat a l'aplicació que obre YouTube o qualsevol altre lloc. Explora afegeix el que un quadre d'URL no pot:
+La majoria de descarregadors gratuïts de YouTube són un quadre d'URL sobre yt-dlp. Creelbox també fa servir yt-dlp, però a més té **Explora**, un navegador integrat a l'aplicació que obre YouTube o qualsevol altre lloc. Explora afegeix el que un quadre d'URL no pot:
 
-- **Vídeos que el teu compte pot veure, sense exportar galetes** — els teus vídeos privats, les teves llistes Mira-ho més tard i M'agrada, vídeos amb restricció d'edat en un compte amb l'edat verificada, i pàgines d'altres llocs que necessiten el teu inici de sessió. Un embolcall simple necessita una exportació de cookies.txt o llegeix les galetes del teu navegador web. A Arroxy inicies la sessió una vegada a Explora i ell fa la resta
+- **Vídeos que el teu compte pot veure, sense exportar galetes** — els teus vídeos privats, les teves llistes Mira-ho més tard i M'agrada, vídeos amb restricció d'edat en un compte amb l'edat verificada, i pàgines d'altres llocs que necessiten el teu inici de sessió. Un embolcall simple necessita una exportació de cookies.txt o llegeix les galetes del teu navegador web. A Creelbox inicies la sessió una vegada a Explora i ell fa la resta
 - **Sense copiar enllaços** — troba un vídeo, una llista de reproducció o un canal a Explora i descarrega'l amb un sol clic, o fes clic dret en qualsevol enllaç de la pàgina
 - **Blocador d'anuncis quan el vulguis** — un clic a l'escut bloqueja anuncis i rastrejadors a les pàgines d'Explora
 
@@ -414,7 +414,7 @@ La majoria de descarregadors gratuïts de YouTube són un quadre d'URL sobre yt-
 
 Les descàrregues s'obtenen directament mitjançant [yt-dlp](https://github.com/yt-dlp/yt-dlp) de YouTube a la carpeta que triïs — res no passa per un servidor de tercers. L'historial de reproducció, l'historial de descàrregues, les URL i el contingut dels fitxers es queden al teu dispositiu.
 
-**Sense seguiment.** Arroxy només envia informes anònims que ens ajuden a comptar usuaris i resoldre problemes; mai els teus enllaços, vídeos, fitxers ni comptes. Els pots controlar a la configuració.
+**Sense seguiment.** Creelbox només envia informes anònims que ens ajuden a comptar usuaris i resoldre problemes; mai els teus enllaços, vídeos, fitxers ni comptes. Els pots controlar a la configuració.
 
 Explora conserva els seus propis inicis de sessió, separats del teu navegador, i sempre inicies la sessió a la pàgina del mateix lloc. Cada descàrrega només fa servir l'inici de sessió d'aquell lloc, el llegeix de nou i n'elimina la còpia després. Tancar la sessió d'Explora a la configuració els esborra.
 
@@ -430,9 +430,9 @@ Sí — amb llicència GPLv3, sense nivell premium, sense funcions bloquejades.
 </details>
 
 <details>
-<summary><strong>En què es diferencia Arroxy d'altres interfícies gràfiques de yt-dlp?</strong></summary>
+<summary><strong>En què es diferencia Creelbox d'altres interfícies gràfiques de yt-dlp?</strong></summary>
 
-La majoria d'interfícies gràfiques gratuïtes de yt-dlp són embolcalls que només accepten un enllaç. Arroxy hi afegeix **Explora**, un navegador integrat a l'aplicació que obre YouTube o qualsevol altre lloc: navegues i descarregues sense copiar enllaços, i hi inicies la sessió una vegada per baixar els vídeos que el teu compte pot veure, com els teus vídeos privats i les teves llistes Mira-ho més tard i M'agrada, sense exportar galetes. Consulta [Per què Arroxy](#why).
+La majoria d'interfícies gràfiques gratuïtes de yt-dlp són embolcalls que només accepten un enllaç. Creelbox hi afegeix **Explora**, un navegador integrat a l'aplicació que obre YouTube o qualsevol altre lloc: navegues i descarregues sense copiar enllaços, i hi inicies la sessió una vegada per baixar els vídeos que el teu compte pot veure, com els teus vídeos privats i les teves llistes Mira-ho més tard i M'agrada, sense exportar galetes. Consulta [Per què Creelbox](#why).
 
 </details>
 
@@ -453,21 +453,21 @@ Sí. Tria *només àudio* al menú de formats i selecciona MP3, M4A/AAC, Opus o 
 <details>
 <summary><strong>Com baixo vídeos que requereixen un compte de YouTube?</strong></summary>
 
-Inicia la sessió una vegada a la pestanya Explora. Després Arroxy podrà baixar els vídeos que el teu compte pot veure: els teus vídeos privats, els vídeos amb restricció d'edat si el compte té l'edat verificada i les teves llistes Mira-ho més tard i M'agrada. Fa servir l'inici de sessió només quan una descàrrega falla d'una manera que un compte pot resoldre; tota la resta es baixa com abans. És l'opció **Inici de sessió a Explora**, que apareix primera i marcada com a Recomanada a la configuració de galetes, i Arroxy la tria per tu la primera vegada que obres Explora. La wiki de yt-dlp assenyala que [l'automatització amb sessió iniciada pot fer que es marqui un compte de Google](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), així que un compte secundari és l'opció més segura.
+Inicia la sessió una vegada a la pestanya Explora. Després Creelbox podrà baixar els vídeos que el teu compte pot veure: els teus vídeos privats, els vídeos amb restricció d'edat si el compte té l'edat verificada i les teves llistes Mira-ho més tard i M'agrada. Fa servir l'inici de sessió només quan una descàrrega falla d'una manera que un compte pot resoldre; tota la resta es baixa com abans. És l'opció **Inici de sessió a Explora**, que apareix primera i marcada com a Recomanada a la configuració de galetes, i Creelbox la tria per tu la primera vegada que obres Explora. La wiki de yt-dlp assenyala que [l'automatització amb sessió iniciada pot fer que es marqui un compte de Google](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), així que un compte secundari és l'opció més segura.
 
 </details>
 
 <details>
 <summary><strong>Continuarà funcionant quan YouTube canviï alguna cosa?</strong></summary>
 
-yt-dlp s'actualitza automàticament en iniciar-se, i Arroxy publica correccions de pressa quan YouTube canvia alguna cosa. Quan una descàrrega necessita iniciar la sessió, Arroxy fa servir el teu inici de sessió a Explora si hi has iniciat la sessió, i a la configuració de galetes tens disponibles les galetes d'un fitxer o del teu navegador.
+yt-dlp s'actualitza automàticament en iniciar-se, i Creelbox publica correccions de pressa quan YouTube canvia alguna cosa. Quan una descàrrega necessita iniciar la sessió, Creelbox fa servir el teu inici de sessió a Explora si hi has iniciat la sessió, i a la configuració de galetes tens disponibles les galetes d'un fitxer o del teu navegador.
 
 </details>
 
 <details>
-<summary><strong>En quins idiomes està disponible Arroxy?</strong></summary>
+<summary><strong>En quins idiomes està disponible Creelbox?</strong></summary>
 
-50 idiomes, de sèrie: Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文. Arroxy detecta automàticament l'idioma del teu sistema operatiu en el primer inici i el pots canviar en qualsevol moment des del selector d'idioma de la barra d'eines. Els JSON de configuració regional d'execució són a src/shared/i18n/locales/, i els catàlegs PO per als traductors són a i18n/locales/ — obre una PR a GitHub per contribuir-hi.
+50 idiomes, de sèrie: Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文. Creelbox detecta automàticament l'idioma del teu sistema operatiu en el primer inici i el pots canviar en qualsevol moment des del selector d'idioma de la barra d'eines. Els JSON de configuració regional d'execució són a src/shared/i18n/locales/, i els catàlegs PO per als traductors són a i18n/locales/ — obre una PR a GitHub per contribuir-hi.
 
 </details>
 
@@ -488,7 +488,7 @@ Sí — tots dos. Enganxa l'URL d'una llista de reproducció o d'un canal (p. ex
 <details>
 <summary><strong>macOS diu que «l'aplicació està malmesa» — què faig?</strong></summary>
 
-És macOS Gatekeeper bloquejant una aplicació sense signar, no un dany real. Consulta [Primer inici a macOS](#macos-first-launch) per veure les ordres del Terminal que eliminen la quarantena i inicien Arroxy.
+És macOS Gatekeeper bloquejant una aplicació sense signar, no un dany real. Consulta [Primer inici a macOS](#macos-first-launch) per veure les ordres del Terminal que eliminen la quarantena i inicien Creelbox.
 
 </details>
 
@@ -512,15 +512,15 @@ Encara previst — aproximadament per ordre de prioritat:
 | **Recuperació de reintents més sòlida** | Un nou camí de reintent per a les descàrregues interrompudes per connexions a internet poc fiables o problemàtiques |
 | **Calaix complet del gestor de descàrregues** | Convertir el calaix de la cua en un gestor més complet, inclòs el canvi de les carpetes de destinació dels elements en cua |
 | **Descàrregues programades** | Iniciar una cua a una hora determinada (execucions nocturnes) |
-| **Paquet d'AUR** | Instal·la a Arch Linux i Omarchy amb `yay -S arroxy-bin` |
+| **Paquet d'AUR** | Instal·la a Arch Linux i Omarchy amb `yay -S creelbox-bin` |
 
 Tens alguna funció al cap? [Obre una sol·licitud](../../../../issues) — l'opinió de la comunitat determina la prioritat.
 
 ---
 
-## <a id="support"></a>💖 Dona suport a Arroxy
+## <a id="support"></a>💖 Dona suport a Creelbox
 
-Arroxy és gratuït i amb llicència GPLv3 — sense anuncis, sense seguiment, sense nivell de pagament. Si t'estalvia temps, pots donar suport al desenvolupament amb Bitcoin, Tron o Ethereum: les adreces són a [DONATE.md](../../DONATE.md), que és l'única font oficial. Arroxy mai no t'enviarà una adreça per correu electrònic ni per missatge directe. Donar una estrella al repositori, informar d'errors i millorar les traduccions ajuda igual de bé.
+Creelbox és gratuït i amb llicència GPLv3 — sense anuncis, sense seguiment, sense nivell de pagament. Si t'estalvia temps, pots donar suport al desenvolupament amb Bitcoin, Tron o Ethereum: les adreces són a [DONATE.md](../../DONATE.md), que és l'única font oficial. Creelbox mai no t'enviarà una adreça per correu electrònic ni per missatge directe. Donar una estrella al repositori, informar d'errors i millorar les traduccions ajuda igual de bé.
 
 <a href="../../DONATE.md"><img src="https://img.shields.io/badge/Bitcoin-DONATE.md-F7931A?style=for-the-badge&logo=bitcoin&logoColor=white" alt="Bitcoin donation address" /></a> <a href="../../DONATE.md"><img src="https://img.shields.io/badge/Tron-DONATE.md-EF0027?style=for-the-badge&logo=tron&logoColor=white" alt="Tron donation address" /></a> <a href="../../DONATE.md"><img src="https://img.shields.io/badge/Ethereum-DONATE.md-3C3C3D?style=for-the-badge&logo=ethereum&logoColor=white" alt="Ethereum donation address" /></a>
 
@@ -569,7 +569,7 @@ brew install mise
 xcode-select --install
 ```
 
-Després de clonar, executa `mise trust && mise install` des del checkout. Si el teu shell ja fa servir `fnm`, `nvm` o un Bun instal·lat amb Homebrew, activa mise a `~/.zshrc` perquè Arroxy faci servir Node.js 24.21.0 i Bun 1.4.2:
+Després de clonar, executa `mise trust && mise install` des del checkout. Si el teu shell ja fa servir `fnm`, `nvm` o un Bun instal·lat amb Homebrew, activa mise a `~/.zshrc` perquè Creelbox faci servir Node.js 24.21.0 i Bun 1.4.2:
 
 ```bash
 printf '
@@ -596,8 +596,8 @@ sudo apt install -y xvfb
 ### Clonar i executar
 
 ```bash
-git clone https://github.com/antonio-orionus/Arroxy
-cd Arroxy
+git clone https://github.com/MFayizE/Creelbox
+cd Creelbox
 mise trust
 mise install           # recomanat; omet-ho si has activat manualment les eines fixades
 bun run bootstrap
@@ -624,33 +624,33 @@ bun run dist:win     # empaqueta per a Windows quan s'executa en un amfitrió co
 <details>
 <summary><strong>🖥️ App won't open / no window appears</strong></summary>
 
-The Arroxy process starts but no window shows up. Most often this is a GPU driver hang during startup. Try, in order:
+The Creelbox process starts but no window shows up. Most often this is a GPU driver hang during startup. Try, in order:
 
 **1. Check the log.** It records startup, GPU info, and any crash. Path:
 
 | Platform | Path                             |
 | -------- | -------------------------------- |
-| Windows  | `%APPDATA%\arroxy\logs\main.log` |
-| macOS    | `~/Library/Logs/arroxy/main.log` |
-| Linux    | `~/.config/arroxy/logs/main.log` |
+| Windows  | `%APPDATA%\creelbox\logs\main.log` |
+| macOS    | `~/Library/Logs/creelbox/main.log` |
+| Linux    | `~/.config/creelbox/logs/main.log` |
 
 **2. Launch with hardware acceleration disabled.** Open a terminal / Command Prompt and run the executable with a flag:
 
 ```bash
 # Windows (Portable) — PowerShell, run from the folder containing the exe
-.\Arroxy-win-x64-Portable.exe --disable-gpu
+.\Creelbox-win-x64-Portable.exe --disable-gpu
 
 # Windows (Portable) — Command Prompt (cmd.exe), from the same folder
-Arroxy-win-x64-Portable.exe --disable-gpu
+Creelbox-win-x64-Portable.exe --disable-gpu
 
 # Windows (Installed) — works in both PowerShell and cmd.exe
-"%LOCALAPPDATA%\Programs\Arroxy\Arroxy.exe" --disable-gpu
+"%LOCALAPPDATA%\Programs\Creelbox\Creelbox.exe" --disable-gpu
 
 # macOS
-/Applications/Arroxy.app/Contents/MacOS/Arroxy --disable-gpu
+/Applications/Creelbox.app/Contents/MacOS/Creelbox --disable-gpu
 
 # Linux (AppImage)
-./Arroxy-linux-x64.AppImage --disable-gpu
+./Creelbox-linux-x64.AppImage --disable-gpu
 ```
 
 If that works, the GPU/driver is the cause. Make the change permanent (next step).
@@ -659,12 +659,12 @@ If that works, the GPU/driver is the cause. Make the change permanent (next step
 
 | Platform | Path                                             |
 | -------- | ------------------------------------------------ |
-| Windows  | `%APPDATA%\arroxy\argv.json`                     |
-| macOS    | `~/Library/Application Support/arroxy/argv.json` |
-| Linux    | `~/.config/arroxy/argv.json`                     |
+| Windows  | `%APPDATA%\creelbox\argv.json`                     |
+| macOS    | `~/Library/Application Support/creelbox/argv.json` |
+| Linux    | `~/.config/creelbox/argv.json`                     |
 
 On Flatpak, both `main.log` and `argv.json` live under
-`~/.var/app/io.github.antonio_orionus.Arroxy/config/arroxy/`
+`~/.var/app/io.github.MFayizE.Creelbox/config/creelbox/`
 (for example `logs/main.log`).
 
 With contents:
@@ -673,7 +673,7 @@ With contents:
 { "disable-hardware-acceleration": true }
 ```
 
-Arroxy reads this before opening any window, so it works even when the window never appeared.
+Creelbox reads this before opening any window, so it works even when the window never appeared.
 
 **4. Other flags worth trying** (combine if needed): `--disable-software-rasterizer`, `--disable-gpu-sandbox`, `--in-process-gpu`.
 
@@ -687,15 +687,15 @@ Arroxy reads this before opening any window, so it works even when the window ne
 
 ## <a id="terms"></a>📜 Condicions d'ús
 
-Arroxy és una eina només per a ús personal i privat. Ets l'únic responsable d'assegurar que les teves descàrregues compleixin les [Condicions del servei](https://www.youtube.com/t/terms) de YouTube i les lleis de drets d'autor de la teva jurisdicció. No facis servir Arroxy per descarregar, reproduir ni distribuir contingut que no tinguis dret a utilitzar. Els desenvolupadors no es fan responsables de cap mal ús.
+Creelbox és una eina només per a ús personal i privat. Ets l'únic responsable d'assegurar que les teves descàrregues compleixin les [Condicions del servei](https://www.youtube.com/t/terms) de YouTube i les lleis de drets d'autor de la teva jurisdicció. No facis servir Creelbox per descarregar, reproduir ni distribuir contingut que no tinguis dret a utilitzar. Els desenvolupadors no es fan responsables de cap mal ús.
 
 ## Star History
 
-<a href="https://www.star-history.com/?repos=antonio-orionus%2FArroxy&type=timeline&legend=top-left">
+<a href="https://www.star-history.com/?repos=MFayizE%2FCreelbox&type=timeline&legend=top-left">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=antonio-orionus/Arroxy&type=timeline&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=antonio-orionus/Arroxy&type=timeline&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=antonio-orionus/Arroxy&type=timeline&legend=top-left" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&legend=top-left" />
  </picture>
 </a>
 

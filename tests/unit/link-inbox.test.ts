@@ -1,5 +1,5 @@
 import {afterEach, describe, expect, it, vi, type Mock} from 'vite-plus/test'
-import {buildArroxyLink} from '@main/linkScheme/arroxyLink.js'
+import {buildCreelboxLink} from '@main/linkScheme/creelboxLink.js'
 import {LinkInbox, type LinkInboxLog, type LinkInboxTarget} from '@main/linkScheme/LinkInbox.js'
 import {registerLinkScheme} from '@main/linkScheme/registerLinkScheme.js'
 import {createLinkDelivery, type LinkWindow} from '@main/linkScheme/linkDelivery.js'
@@ -28,7 +28,7 @@ afterEach(() => {
 describe('LinkInbox', () => {
 	it('hands a link to the window as soon as the renderer listens', () => {
 		const {inbox, deliver} = readyInbox()
-		inbox.receive(buildArroxyLink(FIRST), 'open-url')
+		inbox.receive(buildCreelboxLink(FIRST), 'open-url')
 		expect(deliver).toHaveBeenCalledExactlyOnceWith(FIRST, expect.any(Function))
 	})
 
@@ -36,7 +36,7 @@ describe('LinkInbox', () => {
 		const inbox = new LinkInbox(fakeLog())
 		const deliver = vi.fn<LinkInboxTarget['deliver']>(() => Promise.resolve(true))
 		// macOS delivers the link that launched the app before `ready`.
-		inbox.receive(buildArroxyLink(FIRST), 'open-url')
+		inbox.receive(buildCreelboxLink(FIRST), 'open-url')
 		inbox.attach({deliver})
 		expect(deliver).not.toHaveBeenCalled()
 		inbox.rendererReady()
@@ -48,8 +48,8 @@ describe('LinkInbox', () => {
 	it('keeps only the newest link while waiting, the way a newer copy replaces the copied link', () => {
 		const inbox = new LinkInbox(fakeLog())
 		const deliver = vi.fn<LinkInboxTarget['deliver']>(() => Promise.resolve(true))
-		inbox.receive(buildArroxyLink(FIRST), 'open-url')
-		inbox.receive(buildArroxyLink(SECOND), 'open-url')
+		inbox.receive(buildCreelboxLink(FIRST), 'open-url')
+		inbox.receive(buildCreelboxLink(SECOND), 'open-url')
 		inbox.attach({deliver})
 		inbox.rendererReady()
 		expect(deliver).toHaveBeenCalledExactlyOnceWith(SECOND, expect.any(Function))
@@ -58,7 +58,7 @@ describe('LinkInbox', () => {
 	it('holds links again while the renderer reloads', () => {
 		const {inbox, deliver} = readyInbox()
 		inbox.rendererGone()
-		inbox.receive(buildArroxyLink(FIRST), 'second-instance')
+		inbox.receive(buildCreelboxLink(FIRST), 'second-instance')
 		expect(deliver).not.toHaveBeenCalled()
 		inbox.rendererReady()
 		expect(deliver).toHaveBeenCalledExactlyOnceWith(FIRST, expect.any(Function))
@@ -73,64 +73,64 @@ describe('LinkInbox', () => {
 		const unhandled = vi.fn()
 		process.on('unhandledRejection', unhandled)
 		try {
-			inbox.receive(buildArroxyLink(FIRST), 'open-url')
+			inbox.receive(buildCreelboxLink(FIRST), 'open-url')
 			await new Promise(resolve => setTimeout(resolve, 0))
 			expect(unhandled).not.toHaveBeenCalled()
 		} finally {
 			process.off('unhandledRejection', unhandled)
 		}
-		expect(log.warn).toHaveBeenCalledExactlyOnceWith('arroxy link not delivered', {reason: 'Render frame was disposed'})
+		expect(log.warn).toHaveBeenCalledExactlyOnceWith('creelbox link not delivered', {reason: 'Render frame was disposed'})
 		expect(JSON.stringify(log.warn.mock.calls)).not.toContain('youtube')
 		// The failed link is gone: it is not retried.
 		expect(deliver).toHaveBeenCalledOnce()
-		inbox.receive(buildArroxyLink(SECOND), 'open-url')
+		inbox.receive(buildCreelboxLink(SECOND), 'open-url')
 		expect(deliver).toHaveBeenLastCalledWith(SECOND, expect.any(Function))
 	})
 
 	it('drops a malformed link silently, with a log line that names why but not the link', () => {
 		const {inbox, deliver, log} = readyInbox()
-		const raw = `arroxy://open?url=${encodeURIComponent('file:///secret/path')}`
+		const raw = `creelbox://open?url=${encodeURIComponent('file:///secret/path')}`
 		inbox.receive(raw, 'open-url')
 		expect(deliver).not.toHaveBeenCalled()
-		expect(log.warn).toHaveBeenCalledExactlyOnceWith('arroxy link ignored', {via: 'open-url', reason: 'notAWebLink'})
+		expect(log.warn).toHaveBeenCalledExactlyOnceWith('creelbox link ignored', {via: 'open-url', reason: 'notAWebLink'})
 		expect(JSON.stringify(log.warn.mock.calls)).not.toContain('secret')
 	})
 
 	it('takes the link from a launch or second-instance command line', () => {
 		const {inbox, deliver} = readyInbox()
-		inbox.receiveArgv(['/opt/Arroxy/arroxy', '--no-sandbox', buildArroxyLink(FIRST)], 'second-instance')
+		inbox.receiveArgv(['/opt/Creelbox/creelbox', '--no-sandbox', buildCreelboxLink(FIRST)], 'second-instance')
 		expect(deliver).toHaveBeenCalledExactlyOnceWith(FIRST, expect.any(Function))
 	})
 
 	it('ignores a command line without a link, and one with several', () => {
 		const {inbox, deliver, log} = readyInbox()
-		inbox.receiveArgv(['/opt/Arroxy/arroxy', FIRST], 'launch')
+		inbox.receiveArgv(['/opt/Creelbox/creelbox', FIRST], 'launch')
 		expect(log.warn).not.toHaveBeenCalled()
-		inbox.receiveArgv(['/opt/Arroxy/arroxy', buildArroxyLink(FIRST), buildArroxyLink(SECOND)], 'second-instance')
+		inbox.receiveArgv(['/opt/Creelbox/creelbox', buildCreelboxLink(FIRST), buildCreelboxLink(SECOND)], 'second-instance')
 		expect(deliver).not.toHaveBeenCalled()
-		expect(log.warn).toHaveBeenCalledExactlyOnceWith('arroxy link ignored', {via: 'second-instance', reason: 'severalLinks'})
+		expect(log.warn).toHaveBeenCalledExactlyOnceWith('creelbox link ignored', {via: 'second-instance', reason: 'severalLinks'})
 	})
 })
 
 describe('registerLinkScheme', () => {
 	it('listens for macOS open-url events and reads the launch command line', () => {
 		let openUrl: ((url: string) => void) | null = null
-		const inbox = registerLinkScheme({onOpenUrl: listener => (openUrl = listener), onSecondInstance: vi.fn(), argv: ['/opt/Arroxy/arroxy', buildArroxyLink(FIRST)], log: fakeLog()})
+		const inbox = registerLinkScheme({onOpenUrl: listener => (openUrl = listener), onSecondInstance: vi.fn(), argv: ['/opt/Creelbox/creelbox', buildCreelboxLink(FIRST)], log: fakeLog()})
 		expect(inbox).not.toBeNull()
 		expect(openUrl).not.toBeNull()
 		const deliver = vi.fn<LinkInboxTarget['deliver']>(() => Promise.resolve(true))
 		inbox?.attach({deliver})
 		inbox?.rendererReady()
 		expect(deliver).toHaveBeenCalledExactlyOnceWith(FIRST, expect.any(Function))
-		openUrl!(buildArroxyLink(SECOND))
+		openUrl!(buildCreelboxLink(SECOND))
 		expect(deliver).toHaveBeenLastCalledWith(SECOND, expect.any(Function))
 	})
 
 	it('takes the link of a second launch while the app is still starting', () => {
 		let secondInstance: ((argv: readonly string[]) => void) | null = null
-		const inbox = registerLinkScheme({onOpenUrl: vi.fn(), onSecondInstance: listener => (secondInstance = listener), argv: ['/opt/Arroxy/arroxy'], log: fakeLog()})
+		const inbox = registerLinkScheme({onOpenUrl: vi.fn(), onSecondInstance: listener => (secondInstance = listener), argv: ['/opt/Creelbox/creelbox'], log: fakeLog()})
 		// Startup is still awaiting settings and the queue: no window yet.
-		secondInstance!(['/opt/Arroxy/arroxy', '--', buildArroxyLink(SECOND)])
+		secondInstance!(['/opt/Creelbox/creelbox', '--', buildCreelboxLink(SECOND)])
 		const deliver = vi.fn<LinkInboxTarget['deliver']>(() => Promise.resolve(true))
 		inbox?.attach({deliver})
 		inbox?.rendererReady()
@@ -141,7 +141,7 @@ describe('registerLinkScheme', () => {
 		const {registerLinkScheme: register} = await importWithReleaseFlagsOff(() => import('@main/linkScheme/registerLinkScheme.js'))
 		const onOpenUrl = vi.fn()
 		const onSecondInstance = vi.fn()
-		expect(register({onOpenUrl, onSecondInstance, argv: ['/opt/Arroxy/arroxy', buildArroxyLink(FIRST)], log: fakeLog()})).toBeNull()
+		expect(register({onOpenUrl, onSecondInstance, argv: ['/opt/Creelbox/creelbox', buildCreelboxLink(FIRST)], log: fakeLog()})).toBeNull()
 		expect(onOpenUrl).not.toHaveBeenCalled()
 		expect(onSecondInstance).not.toHaveBeenCalled()
 	})
@@ -163,7 +163,7 @@ describe('LinkInbox with a delivery waiting on the clipboard', () => {
 
 	it('keeps a link whose renderer went away during the clipboard wait until the next one listens', async () => {
 		const {inbox, sent, clipboardRead} = wire()
-		inbox.receive(buildArroxyLink(FIRST), 'open-url')
+		inbox.receive(buildCreelboxLink(FIRST), 'open-url')
 		inbox.rendererGone()
 		clipboardRead()
 		await settle()
@@ -180,9 +180,9 @@ describe('LinkInbox with a delivery waiting on the clipboard', () => {
 
 	it('lets a newer link that arrives during the wait replace the one kept back', async () => {
 		const {inbox, sent, clipboardRead} = wire()
-		inbox.receive(buildArroxyLink(FIRST), 'open-url')
+		inbox.receive(buildCreelboxLink(FIRST), 'open-url')
 		inbox.rendererGone()
-		inbox.receive(buildArroxyLink(SECOND), 'second-instance')
+		inbox.receive(buildCreelboxLink(SECOND), 'second-instance')
 		clipboardRead()
 		await settle()
 		inbox.rendererReady()
@@ -193,8 +193,8 @@ describe('LinkInbox with a delivery waiting on the clipboard', () => {
 
 	it('keeps only the newest of two links whose renderer went away during the wait', async () => {
 		const {inbox, sent, clipboardRead} = wire()
-		inbox.receive(buildArroxyLink(FIRST), 'open-url')
-		inbox.receive(buildArroxyLink(SECOND), 'second-instance')
+		inbox.receive(buildCreelboxLink(FIRST), 'open-url')
+		inbox.receive(buildCreelboxLink(SECOND), 'second-instance')
 		inbox.rendererGone()
 		clipboardRead()
 		await settle()
@@ -212,7 +212,7 @@ describe('LinkInbox with a delivery waiting on the clipboard', () => {
 		const window: LinkWindow = {isDestroyed: () => destroyed, isMinimized: () => false, isVisible: () => true, restore: vi.fn(), show: vi.fn(), focus: vi.fn(), sendLink}
 		inbox.attach({deliver: createLinkDelivery({window, clipboard: {ignoreCurrentClipboard: () => new Promise<void>(resolve => (release = resolve))}, headless: false})})
 		inbox.rendererReady()
-		inbox.receive(buildArroxyLink(FIRST), 'open-url')
+		inbox.receive(buildCreelboxLink(FIRST), 'open-url')
 		destroyed = true
 		release()
 		await settle()

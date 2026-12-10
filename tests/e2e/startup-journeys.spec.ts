@@ -26,13 +26,13 @@ import {runJourney, type JourneyVerdict, type RunContext} from '../../scripts/st
 // seeding chain.
 // Verdict accounting — not Playwright test granularity — is the pass signal:
 // `checkVerdicts` below fails unless every declared journey reported.
-// The tier arrives as `ARROXY_STARTUP_TIER` (pr | release | nightly) rather
+// The tier arrives as `CREELBOX_STARTUP_TIER` (pr | release | nightly) rather
 // than a CLI arg so the same spec serves all three workflows.
 test.setTimeout(35 * 60 * 1000)
 
 function tierFromEnv(): StartupTier {
-	const raw = process.env.ARROXY_STARTUP_TIER ?? 'pr'
-	if (!STARTUP_TIERS.includes(raw as StartupTier)) throw new Error(`startup-journeys: ARROXY_STARTUP_TIER="${raw}" is not one of ${STARTUP_TIERS.join(', ')}`)
+	const raw = process.env.CREELBOX_STARTUP_TIER ?? 'pr'
+	if (!STARTUP_TIERS.includes(raw as StartupTier)) throw new Error(`startup-journeys: CREELBOX_STARTUP_TIER="${raw}" is not one of ${STARTUP_TIERS.join(', ')}`)
 	return raw as StartupTier
 }
 
@@ -50,10 +50,10 @@ function writeFakeTools(dir: string): string {
 test('every declared journey reaches its expected end state with clean logs', async () => {
 	const tier = tierFromEnv()
 	const packagedExe = process.env.PACKAGED_EXE
-	if (!packagedExe) throw new Error('startup-journeys: PACKAGED_EXE is required (path to the packaged Arroxy executable)')
+	if (!packagedExe) throw new Error('startup-journeys: PACKAGED_EXE is required (path to the packaged Creelbox executable)')
 
-	const baseDir = fs.mkdtempSync(path.join(process.env.ARROXY_COLD_TMPDIR ?? os.tmpdir(), 'arroxy-startup-'))
-	const archive = process.env.ARROXY_LOG_ARCHIVE
+	const baseDir = fs.mkdtempSync(path.join(process.env.CREELBOX_COLD_TMPDIR ?? os.tmpdir(), 'creelbox-startup-'))
+	const archive = process.env.CREELBOX_LOG_ARCHIVE
 	if (archive) fs.mkdirSync(archive, {recursive: true})
 
 	const journeys = journeysForTier(tier)
@@ -66,7 +66,7 @@ test('every declared journey reaches its expected end state with clean logs', as
 	const warmSources = new Map<string, string>()
 	const seedIds = new Set(journeys.flatMap(journey => (journey.profile.kind === 'warm' ? [journey.profile.from] : [])))
 
-	let inheritedSource = process.env.ARROXY_INHERITED_PROFILE
+	let inheritedSource = process.env.CREELBOX_INHERITED_PROFILE
 	if (!inheritedSource && journeys.some(journey => journey.profile.kind === 'inherited')) {
 		const tags = execFileSync('git', ['tag', '--list', 'v*'], {encoding: 'utf8'}).split('\n').filter(Boolean)
 		const previous = previousStableTag(tags, process.env.GITHUB_REF_NAME ?? `v${process.env.npm_package_version ?? ''}`)

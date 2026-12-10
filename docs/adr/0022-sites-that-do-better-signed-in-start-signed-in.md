@@ -14,7 +14,7 @@ On other sites the rule fails in two ways no list of recognised messages can fix
 - **Some anonymous launches succeed with less.** Vimeo signed out never lists its
   Original file. A success never escalates.
 
-Arroxy keeps a table of the sites it knows, in its code. Each row gives how an engine
+Creelbox keeps a table of the sites it knows, in its code. Each row gives how an engine
 uses the Explore session on that site, its **sign-in policy**: never, when needed
 (escalation), first, or required. The policy belongs to the engine on that site,
 because whether signing in helps depends on the engine. A site moves to "first" only on
@@ -61,7 +61,7 @@ shown:
 The gate knows sites and identities, never engines. It sits between the machine-wide
 limits (downloads and link checks at once) and each engine's own pacing within a launch.
 
-Nothing tells Arroxy that a site's session has stopped working, so downloads find out:
+Nothing tells Creelbox that a site's session has stopped working, so downloads find out:
 
 - **A job signed in by its site's default** gets one anonymous launch when its signed-in
   launch fails with "account required" or an unclassified error. Never after a rate

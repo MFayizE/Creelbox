@@ -53,7 +53,7 @@ test('Quick Download from the URL tab places a probing row at once and finishes 
 	const videoId = FIXTURE_VIDEO_IDS[2]
 	if (!videoId) throw new Error('fixture catalog needs a third video')
 
-	await withFixtureProductApp({behavior: {metadataDelayMs: PROBE_DELAY_MS}, userDataPrefix: 'arroxy-fixture-bg-quick-url-user-', outputPrefix: 'arroxy-fixture-bg-quick-url-out-'}, async ({page, urls, files}) => {
+	await withFixtureProductApp({behavior: {metadataDelayMs: PROBE_DELAY_MS}, userDataPrefix: 'creelbox-fixture-bg-quick-url-user-', outputPrefix: 'creelbox-fixture-bg-quick-url-out-'}, async ({page, urls, files}) => {
 		const url = urls.video(videoId)
 		await quickDownloadFromUrlTab(page, url)
 
@@ -83,7 +83,7 @@ test('starting and leaving an interactive run never fails a quick download still
 	const [first, second] = [FIXTURE_VIDEO_IDS[5], FIXTURE_VIDEO_IDS[6]]
 	if (!first || !second) throw new Error('fixture catalog needs seven videos')
 
-	await withFixtureProductApp({behavior: {metadataDelayMs: PROBE_DELAY_MS}, userDataPrefix: 'arroxy-fixture-bg-quick-wizard-user-', outputPrefix: 'arroxy-fixture-bg-quick-wizard-out-'}, async ({page, urls, files}) => {
+	await withFixtureProductApp({behavior: {metadataDelayMs: PROBE_DELAY_MS}, userDataPrefix: 'creelbox-fixture-bg-quick-wizard-user-', outputPrefix: 'creelbox-fixture-bg-quick-wizard-out-'}, async ({page, urls, files}) => {
 		await quickDownloadFromUrlTab(page, urls.video(first))
 		await expect(toast(page, `Added: ${toastItemName(urls.video(first))}`)).toBeVisible({timeout: 10_000})
 
@@ -123,8 +123,8 @@ test("Bulk URLs' Quick Download places every link in Downloads at once, and a li
 			settings: settings => {
 				settings.common.playlistProbeLimit = 2
 			},
-			userDataPrefix: 'arroxy-fixture-bg-quick-bulk-user-',
-			outputPrefix: 'arroxy-fixture-bg-quick-bulk-out-'
+			userDataPrefix: 'creelbox-fixture-bg-quick-bulk-user-',
+			outputPrefix: 'creelbox-fixture-bg-quick-bulk-out-'
 		},
 		async ({page, urls, files, fixtureServer}) => {
 			const links = [...urls.videos(videoIds), urls.playlist()]
@@ -220,7 +220,7 @@ test('Download from Explore places a probing row at once and finishes in the bac
 	if (!videoId) throw new Error('fixture catalog needs a fourth video')
 	const home = await startExploreHome()
 	try {
-		await withFixtureProductApp({behavior: {metadataDelayMs: PROBE_DELAY_MS}, exploreHomeUrl: home.url, settings: exploreReady, userDataPrefix: 'arroxy-fixture-bg-quick-explore-user-', outputPrefix: 'arroxy-fixture-bg-quick-explore-out-'}, async ({app, page, urls, files}) => {
+		await withFixtureProductApp({behavior: {metadataDelayMs: PROBE_DELAY_MS}, exploreHomeUrl: home.url, settings: exploreReady, userDataPrefix: 'creelbox-fixture-bg-quick-explore-user-', outputPrefix: 'creelbox-fixture-bg-quick-explore-out-'}, async ({app, page, urls, files}) => {
 			await page.locator('.explore-tab-trigger').click()
 			await expect(page.getByTestId('explore-address')).toHaveValue(home.url, {timeout: 30_000})
 			const pageTitle = 'Fixture video page - YouTube'
@@ -268,7 +268,7 @@ test('a link menu profile pick on the home feed makes it the active profile and 
 	if (!videoId) throw new Error('fixture catalog needs an eighth video')
 	const home = await startExploreHome()
 	try {
-		await withFixtureProductApp({exploreHomeUrl: home.url, settings: exploreReady, userDataPrefix: 'arroxy-fixture-bg-quick-link-menu-user-', outputPrefix: 'arroxy-fixture-bg-quick-link-menu-out-'}, async ({app, page, urls, files}) => {
+		await withFixtureProductApp({exploreHomeUrl: home.url, settings: exploreReady, userDataPrefix: 'creelbox-fixture-bg-quick-link-menu-user-', outputPrefix: 'creelbox-fixture-bg-quick-link-menu-out-'}, async ({app, page, urls, files}) => {
 			await page.locator('.explore-tab-trigger').click()
 			await expect(page.getByTestId('explore-address')).toHaveValue(home.url, {timeout: 30_000})
 			// The stand-in home is another site's page, which the bar can grab; that
@@ -305,7 +305,7 @@ test('a failed probe becomes an error row, and Retry from the row succeeds once 
 	const videoId = FIXTURE_VIDEO_IDS[4]
 	if (!videoId) throw new Error('fixture catalog needs a fifth video')
 
-	await withFixtureProductApp({behavior: {metadataFailureIds: [videoId]}, userDataPrefix: 'arroxy-fixture-bg-quick-retry-user-', outputPrefix: 'arroxy-fixture-bg-quick-retry-out-'}, async ({page, fixtureServer, urls, files}) => {
+	await withFixtureProductApp({behavior: {metadataFailureIds: [videoId]}, userDataPrefix: 'creelbox-fixture-bg-quick-retry-user-', outputPrefix: 'creelbox-fixture-bg-quick-retry-out-'}, async ({page, fixtureServer, urls, files}) => {
 		const url = urls.video(videoId)
 		await quickDownloadFromUrlTab(page, url)
 
@@ -345,7 +345,7 @@ test('a row keeps the profile it was placed with across a window reload', async 
 	const videoId = FIXTURE_VIDEO_IDS[1]
 	if (!videoId) throw new Error('fixture catalog needs a second video')
 
-	await withFixtureProductApp({behavior: {metadataFailureIds: [videoId]}, userDataPrefix: 'arroxy-fixture-bg-quick-pinned-user-', outputPrefix: 'arroxy-fixture-bg-quick-pinned-out-'}, async ({page, fixtureServer, userDataDir, urls, files}) => {
+	await withFixtureProductApp({behavior: {metadataFailureIds: [videoId]}, userDataPrefix: 'creelbox-fixture-bg-quick-pinned-user-', outputPrefix: 'creelbox-fixture-bg-quick-pinned-out-'}, async ({page, fixtureServer, userDataDir, urls, files}) => {
 		const url = urls.video(videoId)
 		await quickDownloadFromUrlTab(page, url)
 		await viewFromToast(page, `Couldn't prepare ${toastItemName(url)}`)
@@ -383,8 +383,8 @@ test('a playlist over the load limit waits for a choice on its row, and First N 
 
 	await withFixtureProductApp(
 		{
-			userDataPrefix: 'arroxy-fixture-bg-quick-choice-user-',
-			outputPrefix: 'arroxy-fixture-bg-quick-choice-out-',
+			userDataPrefix: 'creelbox-fixture-bg-quick-choice-user-',
+			outputPrefix: 'creelbox-fixture-bg-quick-choice-out-',
 			settings: settings => {
 				settings.common.playlistProbeLimit = limit
 			}
@@ -427,8 +427,8 @@ test('All answered on a row survives a failed reload, and Retry loads every vide
 
 	await withFixtureProductApp(
 		{
-			userDataPrefix: 'arroxy-fixture-bg-quick-answer-retry-user-',
-			outputPrefix: 'arroxy-fixture-bg-quick-answer-retry-out-',
+			userDataPrefix: 'creelbox-fixture-bg-quick-answer-retry-user-',
+			outputPrefix: 'creelbox-fixture-bg-quick-answer-retry-out-',
 			settings: settings => {
 				settings.common.playlistProbeLimit = limit
 			}
@@ -466,7 +466,7 @@ test("another site's list under the load limit offers All and Review, and All qu
 	test.setTimeout(200_000)
 	const count = FIXTURE_PLAYLIST_VIDEO_IDS.length
 
-	await withFixtureProductApp({userDataPrefix: 'arroxy-fixture-bg-quick-other-list-user-', outputPrefix: 'arroxy-fixture-bg-quick-other-list-out-'}, async ({page, fixtureServer, urls, files}) => {
+	await withFixtureProductApp({userDataPrefix: 'creelbox-fixture-bg-quick-other-list-user-', outputPrefix: 'creelbox-fixture-bg-quick-other-list-out-'}, async ({page, fixtureServer, urls, files}) => {
 		await quickDownloadFromUrlTab(page, urls.otherSiteList())
 
 		const asked = `${count} videos in this list — choose what to download`

@@ -1,7 +1,7 @@
 <div align="center">
-  <img src="../../build/banners/th-0998c59e26.jpg" alt="วางลิงก์ หรือเพียงแค่เรียกดู หน้าจอ URL และเบราว์เซอร์ในตัวของ Arroxy ขณะกำลังดาวน์โหลด" width="1200" />
+  <img src="../../build/banners/th-0998c59e26.jpg" alt="วางลิงก์ หรือเพียงแค่เรียกดู หน้าจอ URL และเบราว์เซอร์ในตัวของ Creelbox ขณะกำลังดาวน์โหลด" width="1200" />
 
-# Arroxy
+# Creelbox
 
 โปรแกรมดาวน์โหลดฟรีและโอเพนซอร์สสำหรับ YouTube และเว็บไซต์กว่า 2000 แห่ง พร้อมเบราว์เซอร์ในตัว สำหรับ Windows, macOS และ Linux
 
@@ -21,18 +21,18 @@
   <img src="https://img.shields.io/badge/%E0%B8%81%E0%B8%A7%E0%B9%88%E0%B8%B2%202000%20%E0%B9%80%E0%B8%A7%E0%B9%87%E0%B8%9A%E0%B9%84%E0%B8%8B%E0%B8%95%E0%B9%8C-30363d?style=flat" alt="กว่า 2000 เว็บไซต์" height="22" />
 </p>
 
-[**↓ ติดตั้ง Arroxy**](#install) &nbsp;·&nbsp; [**เว็บไซต์**](https://arroxy.com/)
+[**↓ ติดตั้ง Creelbox**](#install) &nbsp;·&nbsp; [**เว็บไซต์**](https://creelbox.com/)
 
 [การเปิดครั้งแรกบน Windows](#windows-first-launch) · [การเปิดครั้งแรกบน macOS](#macos-first-launch) · [การเปิดครั้งแรกบน Linux](#linux-first-launch)
 
-[![รุ่น](https://img.shields.io/github/v/release/antonio-orionus/Arroxy?label=Release&color=blueviolet)](https://github.com/antonio-orionus/Arroxy/releases/latest) [![บิลด์](https://img.shields.io/github/actions/workflow/status/antonio-orionus/Arroxy/release.yml?label=Build)](https://github.com/antonio-orionus/Arroxy/actions/workflows/release.yml) ![สัญญาอนุญาต](https://img.shields.io/badge/license-GPLv3-blue) ![ภาษา](https://img.shields.io/badge/i18n-50_languages-blue)
+[![รุ่น](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=blueviolet)](https://github.com/MFayizE/Creelbox/releases/latest) [![บิลด์](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![สัญญาอนุญาต](https://img.shields.io/badge/license-GPLv3-blue) ![ภาษา](https://img.shields.io/badge/i18n-50_languages-blue)
 
 **อ่านในภาษา:** [Afaan Oromoo](README.om.md) · [Bahasa Indonesia](README.id.md) · [Català](README.ca.md) · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Deutsch](README.de.md) · [Eesti](README.et.md) · [English](../../README.md) · [Español](README.es.md) · [Euskara](README.eu.md) · [Français](README.fr.md) · [Galego](README.gl.md) · [Hrvatski](README.hr.md) · [Italiano](README.it.md) · [Kiswahili](README.sw.md) · [Latviešu](README.lv.md) · [Lietuvių](README.lt.md) · [Magyar](README.hu.md) · [Nederlands](README.nl.md) · [Norsk bokmål](README.nb.md) · [O'zbekcha](README.uz.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Română](README.ro.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md) · [Suomi](README.fi.md) · [Svenska](README.sv.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [አማርኛ](README.am.md) · [עברית](README.he.md) · [العربية](README.ar.md) · [اردو](README.ur.md) · [پښتو](README.ps.md) · [فارسی](README.fa.md) · [বাংলা](README.bn.md) · [हिन्दी](README.hi.md) · **ไทย** · [မြန်မာဘာသာ](README.my.md) · [ខ្មែរ](README.km.md) · [Ελληνικά](README.el.md) · [Български](README.bg.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [繁體中文](README.zh-Hant.md)
 
 <table>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/th/Main-screenshot.webp" alt="Arroxy — Quick Download home" /></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/th/Explore-browsing-screenshot.webp" alt="Arroxy — Explore tab browsing YouTube, with the Download button for the active profile" /></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/th/Main-screenshot.webp" alt="Creelbox — Quick Download home" /></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/th/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing YouTube, with the Download button for the active profile" /></td>
   </tr>
 </table>
 
@@ -40,7 +40,7 @@
 
 [![เข้าร่วมชุมชน Discord](https://img.shields.io/badge/%E0%B9%80%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A3%E0%B9%88%E0%B8%A7%E0%B8%A1%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/ueGvXwQH8y)
 
-ถ้า Arroxy ช่วยประหยัดเวลา การกด ⭐ จะช่วยให้คนอื่นค้นพบได้ง่ายขึ้น
+ถ้า Creelbox ช่วยประหยัดเวลา การกด ⭐ จะช่วยให้คนอื่นค้นพบได้ง่ายขึ้น
 
 </div>
 
@@ -65,11 +65,11 @@ _อัปเดตล่าสุด: 2026-10-24._
   - [เหตุผลที่อาจเห็นคำเตือน](#why-warning)
   - [การเปิดครั้งแรกบน Linux](#linux-first-launch)
   - [ตรวจสอบไฟล์ดาวน์โหลด (SHA256)](#verify)
-- [⚖️ เหตุผลที่เลือก Arroxy](#why)
+- [⚖️ เหตุผลที่เลือก Creelbox](#why)
 - [🔒 ความเป็นส่วนตัว](#privacy)
 - [❓ คำถามที่พบบ่อย](#faq)
 - [🗺️ แผนพัฒนา](#roadmap)
-- [💖 สนับสนุน Arroxy](#support)
+- [💖 สนับสนุน Creelbox](#support)
 - [🛠️ สร้างด้วย](#tech)
 - [📜 ข้อกำหนดการใช้งาน](#terms)
 
@@ -79,52 +79,52 @@ _อัปเดตล่าสุด: 2026-10-24._
 
 <table align="center" width="100%">
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/th/Explore-browsing-screenshot.webp" alt="Arroxy — Explore tab browsing a video page, with the Download button for the active profile" width="760" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Explore</b><br/>เรียกดู YouTube หรือเว็บไซต์อื่นใดใน Arroxy แล้วดาวน์โหลดหน้าที่กำลังดูด้วยโปรไฟล์ที่ใช้งานอยู่</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/th/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing a video page, with the Download button for the active profile" width="760" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Explore</b><br/>เรียกดู YouTube หรือเว็บไซต์อื่นใดใน Creelbox แล้วดาวน์โหลดหน้าที่กำลังดูด้วยโปรไฟล์ที่ใช้งานอยู่</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/th/Explore-screenshot.webp" alt="Arroxy — Explore first-run screen recommending a secondary account" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>หน้าแรกของ Explore</b><br/>แนะนำ Explore สั้น ๆ และเหตุผลที่บัญชีสำรองปลอดภัยกว่าสำหรับการเข้าสู่ระบบ</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/th/Downloads-attention-screenshot.webp" alt="Arroxy — Downloads with a link preparing, a failed link offering Sign in in Explore, and a playlist waiting for a choice" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>แท็บดาวน์โหลดบอกว่าอะไรต้องให้คุณจัดการ</b><br/>ลิงก์เตรียมข้อมูลเบื้องหลัง ลิงก์ที่ล้มเหลวจะเสนอวิธีแก้ และเพลย์ลิสต์ยาวจะรอให้คุณเลือก</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/th/Explore-screenshot.webp" alt="Creelbox — Explore first-run screen recommending a secondary account" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>หน้าแรกของ Explore</b><br/>แนะนำ Explore สั้น ๆ และเหตุผลที่บัญชีสำรองปลอดภัยกว่าสำหรับการเข้าสู่ระบบ</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/th/Downloads-attention-screenshot.webp" alt="Creelbox — Downloads with a link preparing, a failed link offering Sign in in Explore, and a playlist waiting for a choice" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>แท็บดาวน์โหลดบอกว่าอะไรต้องให้คุณจัดการ</b><br/>ลิงก์เตรียมข้อมูลเบื้องหลัง ลิงก์ที่ล้มเหลวจะเสนอวิธีแก้ และเพลย์ลิสต์ยาวจะรอให้คุณเลือก</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/th/Part-of-video-screenshot.webp" alt="Arroxy — Part of a video: a range bar with start and end times, chapter chips and an exact-cut option" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>ดาวน์โหลดเฉพาะบางส่วนของวิดีโอ</b><br/>เลือกจุดเริ่มต้นและจุดสิ้นสุด หรือเลือกบท — Arroxy จะบันทึกเฉพาะช่วงนั้น</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/th/Part-of-video-screenshot.webp" alt="Creelbox — Part of a video: a range bar with start and end times, chapter chips and an exact-cut option" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>ดาวน์โหลดเฉพาะบางส่วนของวิดีโอ</b><br/>เลือกจุดเริ่มต้นและจุดสิ้นสุด หรือเลือกบท — Creelbox จะบันทึกเฉพาะช่วงนั้น</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/th/8K-HDR-video-screenshot.webp" alt="Arroxy — Format screen for an 8K HDR 60 fps video: AV1 and VP9 in HDR10 and SDR, H.264 up to 1080p, Dolby, AAC and Opus audio" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>8K HDR ที่ 60 fps</b><br/>ทุกความละเอียด โคเดก และสตรีม HDR ที่วิดีโอมี เรียงเคียงกัน</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/th/8K-HDR-video-screenshot.webp" alt="Creelbox — Format screen for an 8K HDR 60 fps video: AV1 and VP9 in HDR10 and SDR, H.264 up to 1080p, Dolby, AAC and Opus audio" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>8K HDR ที่ 60 fps</b><br/>ทุกความละเอียด โคเดก และสตรีม HDR ที่วิดีโอมี เรียงเคียงกัน</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/th/Profile-editor-screenshot.webp" alt="Arroxy — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>ตัวแก้ไขโปรไฟล์</b><br/>ปรับแต่งโปรไฟล์: ชนิดไฟล์ ความละเอียด คำบรรยาย ปลายทาง เทมเพลตชื่อไฟล์ และอื่น ๆ</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/th/Profile-editor-screenshot.webp" alt="Creelbox — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>ตัวแก้ไขโปรไฟล์</b><br/>ปรับแต่งโปรไฟล์: ชนิดไฟล์ ความละเอียด คำบรรยาย ปลายทาง เทมเพลตชื่อไฟล์ และอื่น ๆ</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/th/Themes-and-styles-screenshot.webp" alt="Arroxy — the main screen in dark and light, with the Aurora glass style on top and the Minimal solid style below" width="760" /><br/><sub><b>มืดหรือสว่าง กระจกหรือเรียบ</b><br/>สี่รูปลักษณ์ให้เลือก: แผงกระจกบนท้องฟ้าที่เคลื่อนไหว หรือพื้นผิวเรียบสงบ ทั้งแบบมืดและสว่าง</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/th/Themes-and-styles-screenshot.webp" alt="Creelbox — the main screen in dark and light, with the Aurora glass style on top and the Minimal solid style below" width="760" /><br/><sub><b>มืดหรือสว่าง กระจกหรือเรียบ</b><br/>สี่รูปลักษณ์ให้เลือก: แผงกระจกบนท้องฟ้าที่เคลื่อนไหว หรือพื้นผิวเรียบสงบ ทั้งแบบมืดและสว่าง</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="ปุ่มลัดดาวน์โหลดทั่วระบบของ Arroxy — Ctrl+Shift+D บน Windows และ Linux, Cmd+Shift+D บน macOS เพื่อส่งลิงก์ที่คัดลอกเข้าคิวโดยตรง" width="760" /></picture><br/><sub><b>ปุ่มลัดดาวน์โหลดทั่วระบบ</b><br/>คัดลอกลิงก์ที่ไหนก็ได้ กดครั้งเดียว แล้วลิงก์จะเข้าคิวและเริ่มดาวน์โหลด</sub></td>
+    <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="ปุ่มลัดดาวน์โหลดทั่วระบบของ Creelbox — Ctrl+Shift+D บน Windows และ Linux, Cmd+Shift+D บน macOS เพื่อส่งลิงก์ที่คัดลอกเข้าคิวโดยตรง" width="760" /></picture><br/><sub><b>ปุ่มลัดดาวน์โหลดทั่วระบบ</b><br/>คัดลอกลิงก์ที่ไหนก็ได้ กดครั้งเดียว แล้วลิงก์จะเข้าคิวและเริ่มดาวน์โหลด</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/th/Per-item-playlist-profiles-screenshot.webp" alt="Arroxy — Per-item playlist profiles" width="760" /><br/><sub><b>โปรไฟล์แยกต่อรายการเพลย์ลิสต์</b><br/>ให้แต่ละวิดีโอใช้โปรไฟล์ของตัวเอง — เก็บบางรายการเป็น 4K และที่เหลือเป็นเฉพาะเสียง</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/th/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>โปรไฟล์แยกต่อรายการเพลย์ลิสต์</b><br/>ให้แต่ละวิดีโอใช้โปรไฟล์ของตัวเอง — เก็บบางรายการเป็น 4K และที่เหลือเป็นเฉพาะเสียง</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/th/Main-screenshot.webp" alt="Arroxy — Quick Download home" /><br/><sub><b>หน้าดาวน์โหลดด่วน</b><br/>วาง URL แล้วดาวน์โหลดทันทีด้วยโปรไฟล์ที่ใช้งานอยู่</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/th/Download-profiles-screenshot.webp" alt="Arroxy — Download profiles" /><br/><sub><b>โปรไฟล์ดาวน์โหลดที่ใช้ซ้ำได้</b><br/>บันทึกรูปแบบ คุณภาพ และปลายทาง แล้วใช้ซ้ำในแต่ละงาน</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/th/Main-screenshot.webp" alt="Creelbox — Quick Download home" /><br/><sub><b>หน้าดาวน์โหลดด่วน</b><br/>วาง URL แล้วดาวน์โหลดทันทีด้วยโปรไฟล์ที่ใช้งานอยู่</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/th/Download-profiles-screenshot.webp" alt="Creelbox — Download profiles" /><br/><sub><b>โปรไฟล์ดาวน์โหลดที่ใช้ซ้ำได้</b><br/>บันทึกรูปแบบ คุณภาพ และปลายทาง แล้วใช้ซ้ำในแต่ละงาน</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/th/Multi-lang-audio-support-screenshot.webp" alt="Arroxy — Multi-language audio" /><br/><sub><b>แทร็กเสียงหลายภาษา</b><br/>เลือกภาษาเสียงที่มากับวิดีโอได้อย่างแม่นยำ</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/th/Dolby-audio-support-screenshot.webp" alt="Arroxy — Surround / Dolby audio" /><br/><sub><b>เสียง surround / Dolby</b><br/>ตรวจพบและเก็บแทร็ก 5.1 กับ Dolby ไว้</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/th/Multi-lang-audio-support-screenshot.webp" alt="Creelbox — Multi-language audio" /><br/><sub><b>แทร็กเสียงหลายภาษา</b><br/>เลือกภาษาเสียงที่มากับวิดีโอได้อย่างแม่นยำ</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/th/Dolby-audio-support-screenshot.webp" alt="Creelbox — Surround / Dolby audio" /><br/><sub><b>เสียง surround / Dolby</b><br/>ตรวจพบและเก็บแทร็ก 5.1 กับ Dolby ไว้</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/th/Bulk-urls-mode-screenshot.webp" alt="Arroxy — Bulk URL mode" /><br/><sub><b>โหมด URL จำนวนมาก</b><br/>วางรายการ ลบรายการซ้ำอัตโนมัติ แล้วเพิ่มทั้งหมดเข้าคิว</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/th/Downloading-in-parallel-screenshot.webp" alt="Arroxy — Parallel download queue" /><br/><sub><b>คิวดาวน์โหลดแบบขนาน</b><br/>ดาวน์โหลดหลายงานพร้อมกันพร้อมความคืบหน้าแบบสด</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/th/Bulk-urls-mode-screenshot.webp" alt="Creelbox — Bulk URL mode" /><br/><sub><b>โหมด URL จำนวนมาก</b><br/>วางรายการ ลบรายการซ้ำอัตโนมัติ แล้วเพิ่มทั้งหมดเข้าคิว</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/th/Downloading-in-parallel-screenshot.webp" alt="Creelbox — Parallel download queue" /><br/><sub><b>คิวดาวน์โหลดแบบขนาน</b><br/>ดาวน์โหลดหลายงานพร้อมกันพร้อมความคืบหน้าแบบสด</sub></td>
   </tr>
 </table>
 
 <details open>
-<summary><strong>🧭 Explore: เรียกดูเว็บใน Arroxy</strong></summary>
+<summary><strong>🧭 Explore: เรียกดูเว็บใน Creelbox</strong></summary>
 
-- **แท็บ Explore** — เรียกดู YouTube หรือเว็บไซต์อื่นใดภายใน Arroxy และดาวน์โหลดสิ่งที่พบโดยไม่ต้องคัดลอกลิงก์ **ดาวน์โหลด · *โปรไฟล์ของคุณ*** จะเข้าคิววิดีโอ เพลย์ลิสต์ หรือช่องที่กำลังดูอยู่ ลูกศรข้างปุ่มใช้สลับโปรไฟล์ ส่วนไม้กายสิทธิ์เปิดการดาวน์โหลดทีละขั้นเพื่อเลือกรูปแบบ คำบรรยาย และอื่น ๆ
+- **แท็บ Explore** — เรียกดู YouTube หรือเว็บไซต์อื่นใดภายใน Creelbox และดาวน์โหลดสิ่งที่พบโดยไม่ต้องคัดลอกลิงก์ **ดาวน์โหลด · *โปรไฟล์ของคุณ*** จะเข้าคิววิดีโอ เพลย์ลิสต์ หรือช่องที่กำลังดูอยู่ ลูกศรข้างปุ่มใช้สลับโปรไฟล์ ส่วนไม้กายสิทธิ์เปิดการดาวน์โหลดทีละขั้นเพื่อเลือกรูปแบบ คำบรรยาย และอื่น ๆ
 - **คลิกขวาเพื่อดาวน์โหลด** — คลิกขวาที่ลิงก์วิดีโอ เพลย์ลิสต์ หรือช่องใดก็ได้ใน Explore เพื่อดาวน์โหลดด้วยโปรไฟล์ของคุณ เลือกโปรไฟล์อื่นจาก **ดาวน์โหลดด้วย** เปิดการดาวน์โหลดทีละขั้น หรือคัดลอกลิงก์ ไม่ต้องเปิดวิดีโอทีละรายการก่อน
-- **เลย์เอาต์แบบกะทัดรัด** — คลิกครั้งเดียวบนแถบเครื่องมือของ Explore เพื่อย้ายแท็บของ Arroxy เข้าไปอยู่ในนั้น และให้หน้ามีพื้นที่มากขึ้น
+- **เลย์เอาต์แบบกะทัดรัด** — คลิกครั้งเดียวบนแถบเครื่องมือของ Explore เพื่อย้ายแท็บของ Creelbox เข้าไปอยู่ในนั้น และให้หน้ามีพื้นที่มากขึ้น
 - **แถบที่อยู่** — พิมพ์เพื่อค้นหาใน YouTube หรือพิมพ์ที่อยู่เว็บใดก็ได้เพื่อเปิดเว็บไซต์นั้น
-- **ดาวน์โหลดที่ต้องใช้บัญชี** — เข้าสู่ระบบใน Explore เพียงครั้งเดียว Arroxy ก็ดาวน์โหลดวิดีโอที่บัญชีของคุณดูได้ ได้แก่ วิดีโอส่วนตัวของคุณ วิดีโอจำกัดอายุหากบัญชียืนยันอายุแล้ว รวมถึงรายการดูภายหลังและวิดีโอที่ถูกใจของคุณ เข้าสู่ระบบเว็บไซต์อื่นที่นั่นได้เช่นกัน และการดาวน์โหลดจากเว็บไซต์เหล่านั้นจะใช้การเข้าสู่ระบบนี้เมื่อจำเป็น โดย Arroxy ยังคงดาวน์โหลดแบบไม่เข้าสู่ระบบก่อน และใช้การเข้าสู่ระบบ Explore ของคุณเฉพาะเมื่อการดาวน์โหลดล้มเหลวด้วยเหตุที่บัญชีแก้ได้
+- **ดาวน์โหลดที่ต้องใช้บัญชี** — เข้าสู่ระบบใน Explore เพียงครั้งเดียว Creelbox ก็ดาวน์โหลดวิดีโอที่บัญชีของคุณดูได้ ได้แก่ วิดีโอส่วนตัวของคุณ วิดีโอจำกัดอายุหากบัญชียืนยันอายุแล้ว รวมถึงรายการดูภายหลังและวิดีโอที่ถูกใจของคุณ เข้าสู่ระบบเว็บไซต์อื่นที่นั่นได้เช่นกัน และการดาวน์โหลดจากเว็บไซต์เหล่านั้นจะใช้การเข้าสู่ระบบนี้เมื่อจำเป็น โดย Creelbox ยังคงดาวน์โหลดแบบไม่เข้าสู่ระบบก่อน และใช้การเข้าสู่ระบบ Explore ของคุณเฉพาะเมื่อการดาวน์โหลดล้มเหลวด้วยเหตุที่บัญชีแก้ได้
 - **ใช้บัญชีสำรอง** — หน้าแรกของ Explore อธิบายเหตุผลไว้ การดาวน์โหลดด้วยบัญชีมีความเสี่ยงอยู่บ้างที่บัญชีนั้นจะถูกจำกัด ออกจากระบบ Explore ได้จากการตั้งค่าทุกเมื่อที่ต้องการให้ลืมการเข้าสู่ระบบทั้งหมด
 - **ตัวบล็อกโฆษณา** — ปิดไว้โดยค่าเริ่มต้น คลิกที่โล่บนแถบเครื่องมือของ Explore ครั้งเดียวก็บล็อกโฆษณาและตัวติดตามบนหน้าของ Explore โดยไม่กระทบการดาวน์โหลด YouTube อาจตอบโต้ตัวบล็อกโฆษณากับบัญชีที่เข้าสู่ระบบอยู่
 
@@ -154,23 +154,23 @@ _อัปเดตล่าสุด: 2026-10-24._
 <details>
 <summary><strong>⚡ ขั้นตอนการทำงาน</strong></summary>
 
-- **ปุ่มลัดดาวน์โหลดทั่วระบบ** — คัดลอกลิงก์ในแอปใดก็ได้แล้วกด `Ctrl+Shift+D` (`Cmd+Shift+D` บน macOS); Arroxy จะเพิ่มเข้าคิวด้วยโปรไฟล์ที่ใช้งานอยู่โดยไม่เปิดหน้าต่าง พร้อมแจ้งเตือนยืนยัน เปิดใช้โดยค่าเริ่มต้นและเปลี่ยนปุ่มได้
+- **ปุ่มลัดดาวน์โหลดทั่วระบบ** — คัดลอกลิงก์ในแอปใดก็ได้แล้วกด `Ctrl+Shift+D` (`Cmd+Shift+D` บน macOS); Creelbox จะเพิ่มเข้าคิวด้วยโปรไฟล์ที่ใช้งานอยู่โดยไม่เปิดหน้าต่าง พร้อมแจ้งเตือนยืนยัน เปิดใช้โดยค่าเริ่มต้นและเปลี่ยนปุ่มได้
 - **วิธีเริ่มที่ยืดหยุ่น** — เลือกดาวน์โหลดไฟล์เดียวแบบมีตัวช่วย ตัวเลือกเพลย์ลิสต์/ช่อง วาง URL จำนวนมาก ดาวน์โหลดด่วนด้วยค่าเริ่มต้นที่บันทึกไว้ หรือเรียกดูและดาวน์โหลดจาก Explore
 - **คิวดาวน์โหลดส่วนกลาง** — งานเดี่ยว เพลย์ลิสต์ แบบกลุ่ม และแบบด่วนอยู่ในที่เดียวสำหรับดูความคืบหน้า หยุดชั่วคราว ทำต่อ ยกเลิก ลองใหม่ และกำหนดลำดับความสำคัญ
-- **เฝ้าดูคลิปบอร์ด** — คัดลอกลิงก์วิดีโอแล้วลิงก์จะถูกกรอกในช่อง URL เมื่อคุณกลับมาที่ Arroxy พร้อม **เลิกทำ** หากคุณไม่ได้ตั้งใจ ระหว่างที่ Arroxy ไม่ว่าง ลิงก์จะรอจนกว่าคุณจะกลับมาที่แท็บ URL (ปิดได้ในการตั้งค่า)
+- **เฝ้าดูคลิปบอร์ด** — คัดลอกลิงก์วิดีโอแล้วลิงก์จะถูกกรอกในช่อง URL เมื่อคุณกลับมาที่ Creelbox พร้อม **เลิกทำ** หากคุณไม่ได้ตั้งใจ ระหว่างที่ Creelbox ไม่ว่าง ลิงก์จะรอจนกว่าคุณจะกลับมาที่แท็บ URL (ปิดได้ในการตั้งค่า)
 - **ล้าง URL อัตโนมัติ** — ตัดพารามิเตอร์ติดตาม (`si`, `pp`, `utm_*`, `fbclid`, `gclid`) และแกะลิงก์ `youtube.com/redirect`
 - **โหมดถาดระบบ** — ปิดหน้าต่างแล้วการดาวน์โหลดยังทำงานเบื้องหลัง
 - **50 ภาษา** — ตรวจหาภาษาระบบอัตโนมัติและเปลี่ยนได้ทุกเมื่อ
 - **ซิงก์เพลย์ลิสต์** — สแกนเพลย์ลิสต์เทียบกับโฟลเดอร์ในเครื่องอีกครั้งเพื่อข้ามวิดีโอที่ดาวน์โหลดแล้ว พร้อมสร้างไฟล์เพลย์ลิสต์ `.m3u` ที่อัปเดตเมื่อดาวน์โหลดแต่ละวิดีโอ
 - **ควบคุมความเร็วและจังหวะ** — จำกัดแบนด์วิดท์ กำหนดจำนวนส่วนของวิดีโอที่ดาวน์โหลดพร้อมกัน และหน่วงคำขอด้วยค่าล่วงหน้า (*ปิด · สมดุล · ระมัดระวัง · กำหนดเอง*)
 - **แม่แบบชื่อไฟล์** — ตั้งชื่อด้วย `{title}`, `{uploader}`, `{id}`, `{date}`, `{year}`, `{resolution}`, `{site}`, `{categories}`, `{artist}`, `{album}`, `{track}` และ `{playlist_index}` ได้ทั้งส่วนกลางหรือแยกตามโปรไฟล์
-- **ดาวน์โหลดพร้อมกันและลองใหม่อัตโนมัติ** — เลือกจำนวนงานในคิวที่ทำพร้อมกัน และให้ Arroxy ลองงานที่พบปัญหาเครือข่ายหรือเซิร์ฟเวอร์ใหม่ โดยรอนานขึ้นในแต่ละครั้ง
+- **ดาวน์โหลดพร้อมกันและลองใหม่อัตโนมัติ** — เลือกจำนวนงานในคิวที่ทำพร้อมกัน และให้ Creelbox ลองงานที่พบปัญหาเครือข่ายหรือเซิร์ฟเวอร์ใหม่ โดยรอนานขึ้นในแต่ละครั้ง
 - **โปรไฟล์แยกสำหรับแต่ละรายการในเพลย์ลิสต์** — กำหนดโปรไฟล์ให้แต่ละวิดีโอแทนการใช้ค่าเดียวทั้งรายการ จึงเก็บบางรายการเต็มคุณภาพและบันทึกที่เหลือเป็นเฉพาะเสียงได้ในรอบเดียว
 - **ดาวน์โหลดด่วนทำงานเบื้องหลัง** — ลิงก์จะแสดงในแท็บดาวน์โหลดทันทีและเตรียมข้อมูลที่นั่น มีการแจ้งเตือนพร้อมปุ่ม **ดู** ยืนยัน และช่อง URL จะถูกล้างเพื่อรอลิงก์ถัดไป เริ่มกี่ลิงก์ก็ได้ระหว่างที่ลิงก์ก่อนหน้ากำลังเตรียม
-- **แท็บดาวน์โหลดบอกว่าอะไรต้องให้คุณจัดการ** — หาก Arroxy อ่านลิงก์ไม่ได้ แถวของลิงก์นั้นจะบอกสาเหตุและเสนอวิธีแก้: ลองอีกครั้ง เปิดคุกกี้ หรือเข้าสู่ระบบใน Explore เมื่อปิดคุกกี้ไว้ **เข้าสู่ระบบด้วย Explore** จะลองให้อีกครั้งหลังคุณเข้าสู่ระบบแล้ว เพลย์ลิสต์ที่ยาวเกินขีดจำกัดการโหลดจะรอบนแถวให้คุณเลือกทั้งหมด เฉพาะไม่กี่รายการแรก หรือตรวจดูก่อน แท็บดาวน์โหลดจะนับจำนวนแถวที่รอคุณอยู่
-- **ดาวน์โหลดเพียงบางส่วนของวิดีโอ** — เลือกจุดเริ่มและจุดสิ้นสุด หรือเลือกบท ที่หน้ารูปแบบ แล้ว Arroxy จะบันทึกเฉพาะช่วงนั้น โดยตั้งชื่อไฟล์ให้มีช่วงเวลาต่อท้ายรหัสวิดีโอ การตัดจะอยู่ที่คีย์เฟรมที่ใกล้ที่สุด เปิดตัวเลือกตัดแม่นยำเพื่อเข้ารหัสใหม่แทน
+- **แท็บดาวน์โหลดบอกว่าอะไรต้องให้คุณจัดการ** — หาก Creelbox อ่านลิงก์ไม่ได้ แถวของลิงก์นั้นจะบอกสาเหตุและเสนอวิธีแก้: ลองอีกครั้ง เปิดคุกกี้ หรือเข้าสู่ระบบใน Explore เมื่อปิดคุกกี้ไว้ **เข้าสู่ระบบด้วย Explore** จะลองให้อีกครั้งหลังคุณเข้าสู่ระบบแล้ว เพลย์ลิสต์ที่ยาวเกินขีดจำกัดการโหลดจะรอบนแถวให้คุณเลือกทั้งหมด เฉพาะไม่กี่รายการแรก หรือตรวจดูก่อน แท็บดาวน์โหลดจะนับจำนวนแถวที่รอคุณอยู่
+- **ดาวน์โหลดเพียงบางส่วนของวิดีโอ** — เลือกจุดเริ่มและจุดสิ้นสุด หรือเลือกบท ที่หน้ารูปแบบ แล้ว Creelbox จะบันทึกเฉพาะช่วงนั้น โดยตั้งชื่อไฟล์ให้มีช่วงเวลาต่อท้ายรหัสวิดีโอ การตัดจะอยู่ที่คีย์เฟรมที่ใกล้ที่สุด เปิดตัวเลือกตัดแม่นยำเพื่อเข้ารหัสใหม่แทน
 - **ลบการดาวน์โหลดที่เสร็จแล้วอัตโนมัติ** — ตัวเลือกเสริม: การดาวน์โหลดที่เสร็จแล้วจะหายไปจากรายการหลังจาก 5 วินาที ไฟล์ยังอยู่ในดิสก์ และการดาวน์โหลดที่ล้มเหลวจะยังคงอยู่ในรายการ
-- **ขนาดและไม่มีไฟล์ในดาวน์โหลด** — คอลัมน์ **ขนาด** ที่เรียงลำดับได้แสดงว่าแต่ละรายการใช้พื้นที่เท่าไร และ **ไม่มี** ทำเครื่องหมายไฟล์ที่ถูกย้ายหรือลบนอก Arroxy
+- **ขนาดและไม่มีไฟล์ในดาวน์โหลด** — คอลัมน์ **ขนาด** ที่เรียงลำดับได้แสดงว่าแต่ละรายการใช้พื้นที่เท่าไร และ **ไม่มี** ทำเครื่องหมายไฟล์ที่ถูกย้ายหรือลบนอก Creelbox
 - **Aurora หรือ มินิมอล มืดหรือสว่าง** — แผงกระจกเหนือท้องฟ้าที่เคลื่อนไหว หรือพื้นผิวทึบที่เรียบง่าย สลับได้จากส่วนท้าย คอมพิวเตอร์ที่ไม่มีการเร่งความเร็วกราฟิกจะได้มินิมอลโดยอัตโนมัติ
 - **เมนูบาร์ของ Mac** — บน macOS เปิดการตั้งค่า (`Cmd+,`) ตั้งขีดจำกัดความเร็วดาวน์โหลด สลับสไตล์และธีม และเปิดบันทึกหรือบันทึกไฟล์การวินิจฉัยได้จากเมนูบาร์
 - **เปลี่ยนโปรไฟล์จากการดาวน์โหลดใดก็ได้** — ปรับแต่งการดาวน์โหลด แล้วอัปเดตโปรไฟล์ที่ใช้เริ่มต้น (พร้อมตัวอย่างสิ่งที่จะเปลี่ยน) หรือบันทึกการตั้งค่าเป็นโปรไฟล์ใหม่ การสลับโปรไฟล์จะถามว่าจะเก็บการแก้ไขของคุณไว้หรือไม่
@@ -194,7 +194,7 @@ _อัปเดตล่าสุด: 2026-10-24._
 - **รองรับ YouTube ครบถ้วน** — วิดีโอ Shorts ช่อง เพลย์ลิสต์ YouTube Music และพอดแคสต์เป็นแหล่งข้อมูลหลักทั้งหมด
 - **เว็บไซต์อื่นกว่า 2000 แห่ง** ผ่าน yt-dlp — Twitch, TikTok, Dailymotion, VK, SoundCloud, Bandcamp, archive.org, Streamable และอีกมาก
 - **เฉพาะเสียงและคำบรรยาย** ใช้ได้กับทุกเว็บไซต์ที่รองรับ ไม่ใช่แค่ YouTube
-- เมื่อเว็บไซต์เปลี่ยน yt-dlp จะออกการแก้ไขทุกสัปดาห์ และ Arroxy อัปเดตไบนารีอัตโนมัติเมื่อเปิดแอป
+- เมื่อเว็บไซต์เปลี่ยน yt-dlp จะออกการแก้ไขทุกสัปดาห์ และ Creelbox อัปเดตไบนารีอัตโนมัติเมื่อเปิดแอป
 
 </details>
 
@@ -207,13 +207,13 @@ _อัปเดตล่าสุด: 2026-10-24._
 **Windows**
 
 ```bash
-winget install AntonioOrionus.Arroxy
+winget install AntonioOrionus.Creelbox
 ```
 
 **macOS**
 
 ```bash
-brew install --cask antonio-orionus/arroxy/arroxy
+brew install --cask MFayizE/creelbox/creelbox
 ```
 
 **Linux**
@@ -221,30 +221,30 @@ brew install --cask antonio-orionus/arroxy/arroxy
 AppImage:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/antonio-orionus/Arroxy/main/scripts/install.sh | sh -s -- --appimage
+curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
 ```
 
 Flatpak:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/antonio-orionus/Arroxy/main/scripts/install.sh | sh -s -- --flatpak
+curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
 บิลด์มีเฉพาะ x86_64 ไม่มี `curl` ใช่ไหม เปลี่ยน `curl -fsSL` เป็น `wget -qO-`
 
 | แพลตฟอร์ม | ดาวน์โหลดโดยตรง |
 | --- | --- |
-| Windows | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-win-x64-Portable.exe) |
-| macOS | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-mac-x64.dmg) |
-| Linux | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-linux-x64.tar.gz) |
-| Verify | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/SHA256SUMS) |
+| Windows | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) |
+| macOS | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) |
+| Linux | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) |
+| Verify | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) |
 
-[**ไฟล์ทั้งหมดของรุ่น →**](https://github.com/antonio-orionus/Arroxy/releases/latest)
+[**ไฟล์ทั้งหมดของรุ่น →**](https://github.com/MFayizE/Creelbox/releases/latest)
 
 <details>
 <summary><strong><a id="windows-first-launch"></a>🪟 การเปิดครั้งแรกบน Windows</strong></summary>
 
-เมื่อเปิดครั้งแรก คุณอาจเห็น **"Windows protected your PC"** หรือ **"Unknown publisher"** ทั้ง `Arroxy-win-x64-Setup.exe` และ `Arroxy-win-x64-Portable.exe` เป็นเช่นนี้ Arroxy ฟรีและโอเพนซอร์ส แต่บิลด์ Windows ไม่ได้ลงนามด้วยใบรับรองแบบชำระเงิน SmartScreen จึงแจ้งเตือน ซึ่ง **ไม่ได้** หมายความว่า Arroxy ไม่ปลอดภัยโดยอัตโนมัติ หากต้องการดำเนินการต่อ:
+เมื่อเปิดครั้งแรก คุณอาจเห็น **"Windows protected your PC"** หรือ **"Unknown publisher"** ทั้ง `Creelbox-win-x64-Setup.exe` และ `Creelbox-win-x64-Portable.exe` เป็นเช่นนี้ Creelbox ฟรีและโอเพนซอร์ส แต่บิลด์ Windows ไม่ได้ลงนามด้วยใบรับรองแบบชำระเงิน SmartScreen จึงแจ้งเตือน ซึ่ง **ไม่ได้** หมายความว่า Creelbox ไม่ปลอดภัยโดยอัตโนมัติ หากต้องการดำเนินการต่อ:
 
 <div align="center">
   <img src="../../build/win-smartscreen-more-info.png" width="46%" alt="กล่อง SmartScreen ข้อความ Windows protected your PC ที่เน้นลิงก์ More info" />
@@ -256,29 +256,29 @@ curl -fsSL https://raw.githubusercontent.com/antonio-orionus/Arroxy/main/scripts
 
 #### หาก Windows Defender แจ้งเตือนหรือลบไฟล์
 
-การตรวจแบบฮิวริสติกของ Defender บางครั้งมองตัวติดตั้ง NSIS และแอป Electron แบบพกพาที่ไม่ได้ลงนามว่าน่าสงสัย หาก Defender กัก `Arroxy-win-x64-Setup.exe` หรือ `Arroxy-win-x64-Portable.exe` ให้กู้คืนจาก **Windows Security → Virus & threat protection → Protection history** แล้วเพิ่มไฟล์ Arroxy เป็นรายการที่อนุญาตใน **Manage settings → Add or remove exclusions** เช่นเดียวกับ SmartScreen สาเหตุคือลายเซ็นผู้เผยแพร่หายไป ไม่ใช่การตรวจพบมัลแวร์
+การตรวจแบบฮิวริสติกของ Defender บางครั้งมองตัวติดตั้ง NSIS และแอป Electron แบบพกพาที่ไม่ได้ลงนามว่าน่าสงสัย หาก Defender กัก `Creelbox-win-x64-Setup.exe` หรือ `Creelbox-win-x64-Portable.exe` ให้กู้คืนจาก **Windows Security → Virus & threat protection → Protection history** แล้วเพิ่มไฟล์ Creelbox เป็นรายการที่อนุญาตใน **Manage settings → Add or remove exclusions** เช่นเดียวกับ SmartScreen สาเหตุคือลายเซ็นผู้เผยแพร่หายไป ไม่ใช่การตรวจพบมัลแวร์
 
-> ดาวน์โหลด Arroxy จากหน้า GitHub Releases ทางการเท่านั้น หากได้ไฟล์จากเว็บไซต์อื่นหรือมีคนส่งมา ให้ลบแล้วดาวน์โหลดสำเนาใหม่จากแหล่งทางการ โค้ดเป็นสาธารณะ คุณจึงตรวจสอบหรือสร้าง Arroxy เองได้
+> ดาวน์โหลด Creelbox จากหน้า GitHub Releases ทางการเท่านั้น หากได้ไฟล์จากเว็บไซต์อื่นหรือมีคนส่งมา ให้ลบแล้วดาวน์โหลดสำเนาใหม่จากแหล่งทางการ โค้ดเป็นสาธารณะ คุณจึงตรวจสอบหรือสร้าง Creelbox เองได้
 
-ชอบ Scoop มากกว่าหรือไม่ `scoop bucket add arroxy https://github.com/antonio-orionus/scoop-bucket && scoop install arroxy`
+ชอบ Scoop มากกว่าหรือไม่ `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`
 
 </details>
 
 <details>
 <summary><strong><a id="macos-first-launch"></a>🍎 การเปิดครั้งแรกบน macOS</strong></summary>
 
-บิลด์ macOS ของ Arroxy ลงนามแบบ ad-hoc แต่ยังไม่ได้ notarize โดย Apple ดังนั้น Gatekeeper จะบล็อกครั้งแรกพร้อมข้อความ *"Arroxy.app" Not Opened — Apple could not verify "Arroxy.app" is free of malware* หมายความว่า macOS ตรวจแอปกับ Apple ไม่ได้ ไม่ใช่ว่าไฟล์เสีย การติดตั้งผ่าน Homebrew จะไม่พบกล่องนี้ หากใช้ DMG ให้ใช้คำสั่ง Terminal หนึ่งชุด:
+บิลด์ macOS ของ Creelbox ลงนามแบบ ad-hoc แต่ยังไม่ได้ notarize โดย Apple ดังนั้น Gatekeeper จะบล็อกครั้งแรกพร้อมข้อความ *"Creelbox.app" Not Opened — Apple could not verify "Creelbox.app" is free of malware* หมายความว่า macOS ตรวจแอปกับ Apple ไม่ได้ ไม่ใช่ว่าไฟล์เสีย การติดตั้งผ่าน Homebrew จะไม่พบกล่องนี้ หากใช้ DMG ให้ใช้คำสั่ง Terminal หนึ่งชุด:
 
 <div align="center">
-  <img src="../../build/macOS-warning-Arroxy-is-damaged.png" width="42%" alt="macOS dialog saying Arroxy.app is damaged and cannot be opened" />
+  <img src="../../build/macOS-warning-Creelbox-is-damaged.png" width="42%" alt="macOS dialog saying Creelbox.app is damaged and cannot be opened" />
 </div>
 
-1. ลาก `Arroxy.app` จาก DMG ที่เปิดอยู่ไปยัง `/Applications`
+1. ลาก `Creelbox.app` จาก DMG ที่เปิดอยู่ไปยัง `/Applications`
 2. เปิด Terminal แล้วเรียกใช้สองคำสั่งนี้:
 
 ```bash
-xattr -dr com.apple.quarantine /Applications/Arroxy.app
-open /Applications/Arroxy.app
+xattr -dr com.apple.quarantine /Applications/Creelbox.app
+open /Applications/Creelbox.app
 ```
 
 คำสั่งแรกนำแอตทริบิวต์กักกันที่ macOS ใส่ไว้ตอนดาวน์โหลดออก คำสั่งที่สองเปิดแอป ปกติไม่ต้องใช้ `sudo` เพราะสำเนาใน `/Applications` เป็นของคุณ — เพิ่มเฉพาะเมื่อพบข้อผิดพลาดด้านสิทธิ์
@@ -292,12 +292,12 @@ open /Applications/Arroxy.app
 <details>
 <summary><strong><a id="why-warning"></a>⚠️ เหตุผลที่อาจเห็นคำเตือน</strong></summary>
 
-Arroxy เป็นโอเพนซอร์สภายใต้ GPLv3 บิลด์ Windows และ macOS **ไม่ได้ลงนามโค้ด** — ใบรับรอง Apple Developer ID และ Windows EV แต่ละอย่างมีค่าใช้จ่ายหลายร้อยดอลลาร์ต่อปี ซึ่งโครงการอิสระต้องออกเอง หากไม่มีลายเซ็น Windows SmartScreen และ macOS Gatekeeper จะเตือนเมื่อเปิดครั้งแรก คำเตือนหมายถึง *ระบบปฏิบัติการไม่รู้จักผู้เผยแพร่* ไม่ได้หมายความว่า Arroxy เป็นมัลแวร์
+Creelbox เป็นโอเพนซอร์สภายใต้ GPLv3 บิลด์ Windows และ macOS **ไม่ได้ลงนามโค้ด** — ใบรับรอง Apple Developer ID และ Windows EV แต่ละอย่างมีค่าใช้จ่ายหลายร้อยดอลลาร์ต่อปี ซึ่งโครงการอิสระต้องออกเอง หากไม่มีลายเซ็น Windows SmartScreen และ macOS Gatekeeper จะเตือนเมื่อเปิดครั้งแรก คำเตือนหมายถึง *ระบบปฏิบัติการไม่รู้จักผู้เผยแพร่* ไม่ได้หมายความว่า Creelbox เป็นมัลแวร์
 
-สามวิธีตรวจสอบ Arroxy ด้วยตนเอง เรียงจากง่ายไปเข้มงวด:
+สามวิธีตรวจสอบ Creelbox ด้วยตนเอง เรียงจากง่ายไปเข้มงวด:
 
-- **อ่านซอร์สโค้ด** ทุกบรรทัดอยู่บน [GitHub](https://github.com/antonio-orionus/Arroxy) และคุณ [สร้างจากซอร์ส](#tech) ได้
-- **ตรวจ SHA256** เปรียบเทียบไฟล์กับ [`SHA256SUMS`](https://github.com/antonio-orionus/Arroxy/releases/latest/download/SHA256SUMS) ที่เผยแพร่ — ดู [ตรวจสอบไฟล์ดาวน์โหลด](#verify) ด้านล่าง
+- **อ่านซอร์สโค้ด** ทุกบรรทัดอยู่บน [GitHub](https://github.com/MFayizE/Creelbox) และคุณ [สร้างจากซอร์ส](#tech) ได้
+- **ตรวจ SHA256** เปรียบเทียบไฟล์กับ [`SHA256SUMS`](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) ที่เผยแพร่ — ดู [ตรวจสอบไฟล์ดาวน์โหลด](#verify) ด้านล่าง
 - **สแกนกับผู้ให้บริการภายนอก** อัปโหลดไฟล์ไปยัง [VirusTotal](https://www.virustotal.com)
 
 </details>
@@ -312,14 +312,14 @@ AppImage เรียกใช้ได้โดยตรงโดยไม่�
 **เทอร์มินัล:**
 
 ```bash
-chmod +x Arroxy-linux-x64.AppImage
-./Arroxy-linux-x64.AppImage
+chmod +x Creelbox-linux-x64.AppImage
+./Creelbox-linux-x64.AppImage
 ```
 
 หากยังเปิดไม่ได้ ให้เรียกใช้โดยไม่ mount — ไม่ต้องติดตั้งแพ็กเกจ FUSE:
 
 ```bash
-./Arroxy-linux-x64.AppImage --appimage-extract-and-run
+./Creelbox-linux-x64.AppImage --appimage-extract-and-run
 ```
 
 **การผสานกับเดสก์ท็อปแบบเลือกได้:** ติดตั้ง [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher) ครั้งเดียว แล้ว AppImage ที่ดับเบิลคลิกจะลงทะเบียนในเมนูแอปอัตโนมัติ — ไม่ต้องสร้างไฟล์ `.desktop` เอง
@@ -329,8 +329,8 @@ chmod +x Arroxy-linux-x64.AppImage
 บิลด์ `.tar.gz` คือแอปเดียวกันแต่ไม่มีตัวห่อ AppImage — แตกไฟล์ไว้ที่ใดก็ได้แล้วเรียกใช้ ไม่ต้องใช้ตัวติดตั้งหรือ FUSE
 
 ```bash
-tar xzf Arroxy-linux-x64.tar.gz
-./Arroxy-linux-x64/arroxy
+tar xzf Creelbox-linux-x64.tar.gz
+./Creelbox-linux-x64/creelbox
 ```
 
 **ไฟล์ Linux ในหน้าเผยแพร่มีเฉพาะ x86_64** บนเครื่อง ARM64 (Raspberry Pi, Asahi Linux) Flatpak ยังติดตั้งได้ แต่จะเปิดไม่สำเร็จด้วย `bwrap: execvp ldconfig: Exec format error`
@@ -345,19 +345,19 @@ tar xzf Arroxy-linux-x64.tar.gz
 **Windows (PowerShell หรือ Command Prompt):**
 
 ```powershell
-certutil -hashfile Arroxy-win-x64-Setup.exe SHA256
+certutil -hashfile Creelbox-win-x64-Setup.exe SHA256
 ```
 
 **macOS (Terminal):**
 
 ```bash
-shasum -a 256 Arroxy-mac-arm64.dmg
+shasum -a 256 Creelbox-mac-arm64.dmg
 ```
 
 **Linux (Terminal):**
 
 ```bash
-sha256sum Arroxy-linux-x64.AppImage
+sha256sum Creelbox-linux-x64.AppImage
 ```
 
 ต้องการสแกนมัลแวร์โดยบริการภายนอกหรือไม่ อัปโหลดไฟล์ไปยัง [VirusTotal](https://www.virustotal.com) การแจ้งเตือนฮิวริสติกทั่วไปไม่กี่รายการจากเอนจินขนาดเล็กเป็นเรื่องปกติสำหรับแอป Electron ที่ไม่ได้ลงนาม แต่หากเอนจินหลักจำนวนมากตรวจพบจึงเป็นเรื่องน่ากังวลจริง
@@ -381,11 +381,11 @@ sha256sum Arroxy-linux-x64.AppImage
 
 ---
 
-## <a id="why"></a>⚖️ เหตุผลที่เลือก Arroxy
+## <a id="why"></a>⚖️ เหตุผลที่เลือก Creelbox
 
 เปรียบเทียบกับทางเลือกยอดนิยมแบบหัวข้อต่อหัวข้อ:
 
-|            | Arroxy | Typical free yt-dlp GUI | 4K Video Downloader | JDownloader |     Online converters      | Browser extensions |
+|            | Creelbox | Typical free yt-dlp GUI | 4K Video Downloader | JDownloader |     Online converters      | Browser extensions |
 | ---------- | :----: | :---------------------: | :-----------------: | :---------: | :------------------------: | :----------------: |
 | เบราว์เซอร์ในตัว (เรียกดู เข้าสู่ระบบ ดาวน์โหลด) |   ✅   |           ❌            |         ⚠️          |     ❌      |             ❌             |        N/A         |
 | วิดีโอที่บัญชีของคุณเองดูได้ โดยไม่ต้องส่งออกคุกกี้ |   ✅   |           ⚠️            |         ⚠️          |     ⚠️      |             ❌             |         ⚠️         |
@@ -398,13 +398,13 @@ sha256sum Arroxy-linux-x64.AppImage
 
 ⚠️ = ได้บางส่วน หรือเฉพาะแพ็กเกจแบบชำระเงิน การเข้าสู่ระบบในแอปของ 4K Video Downloader สำหรับวิดีโอส่วนตัวเป็นฟีเจอร์แบบชำระเงิน ส่วน GUI ของ yt-dlp แบบฟรีส่วนใหญ่รับได้แค่ไฟล์คุกกี้ หรืออ่านคุกกี้จากเว็บเบราว์เซอร์ของคุณ
 
-Arroxy ถูกสร้างมาเพื่อสิ่งเดียว: ไฟล์สะอาดในเครื่อง ไม่ว่าคุณจะวาง URL หรือหาวิดีโอเจอใน Explore ไม่มีการขายเพิ่ม และไม่มีการเก็บข้อมูล
+Creelbox ถูกสร้างมาเพื่อสิ่งเดียว: ไฟล์สะอาดในเครื่อง ไม่ว่าคุณจะวาง URL หรือหาวิดีโอเจอใน Explore ไม่มีการขายเพิ่ม และไม่มีการเก็บข้อมูล
 
 ### <a id="why-explore"></a>🧭 สิ่งที่ตัวครอบ yt-dlp ธรรมดาทำไม่ได้: แท็บ Explore
 
-โปรแกรมดาวน์โหลด YouTube แบบฟรีส่วนใหญ่เป็นแค่ช่องใส่ URL ที่ครอบ yt-dlp ไว้ Arroxy ก็ใช้ yt-dlp เช่นกัน แต่ยังมี **Explore** ซึ่งเป็นเบราว์เซอร์ที่สร้างไว้ในแอปและเปิด YouTube หรือเว็บไซต์อื่นใดก็ได้ Explore เพิ่มสิ่งที่ช่องใส่ URL ทำไม่ได้:
+โปรแกรมดาวน์โหลด YouTube แบบฟรีส่วนใหญ่เป็นแค่ช่องใส่ URL ที่ครอบ yt-dlp ไว้ Creelbox ก็ใช้ yt-dlp เช่นกัน แต่ยังมี **Explore** ซึ่งเป็นเบราว์เซอร์ที่สร้างไว้ในแอปและเปิด YouTube หรือเว็บไซต์อื่นใดก็ได้ Explore เพิ่มสิ่งที่ช่องใส่ URL ทำไม่ได้:
 
-- **วิดีโอที่บัญชีของคุณดูได้ โดยไม่ต้องส่งออกคุกกี้** — วิดีโอส่วนตัวของคุณ รายการดูภายหลังและวิดีโอที่ถูกใจ วิดีโอจำกัดอายุในบัญชีที่ยืนยันอายุแล้ว และหน้าบนเว็บไซต์อื่นที่ต้องเข้าสู่ระบบ ตัวครอบธรรมดาต้องใช้ไฟล์ cookies.txt ที่ส่งออกมา หรืออ่านคุกกี้จากเว็บเบราว์เซอร์ของคุณ ใน Arroxy คุณแค่เข้าสู่ระบบใน Explore ครั้งเดียว ที่เหลือแอปจัดการให้
+- **วิดีโอที่บัญชีของคุณดูได้ โดยไม่ต้องส่งออกคุกกี้** — วิดีโอส่วนตัวของคุณ รายการดูภายหลังและวิดีโอที่ถูกใจ วิดีโอจำกัดอายุในบัญชีที่ยืนยันอายุแล้ว และหน้าบนเว็บไซต์อื่นที่ต้องเข้าสู่ระบบ ตัวครอบธรรมดาต้องใช้ไฟล์ cookies.txt ที่ส่งออกมา หรืออ่านคุกกี้จากเว็บเบราว์เซอร์ของคุณ ใน Creelbox คุณแค่เข้าสู่ระบบใน Explore ครั้งเดียว ที่เหลือแอปจัดการให้
 - **ไม่ต้องคัดลอกลิงก์** — หาวิดีโอ เพลย์ลิสต์ หรือช่องใน Explore แล้วดาวน์โหลดได้ด้วยคลิกเดียว หรือคลิกขวาที่ลิงก์ใดก็ได้บนหน้า
 - **ตัวบล็อกโฆษณาเมื่อคุณต้องการ** — คลิกที่โล่ครั้งเดียวก็บล็อกโฆษณาและตัวติดตามบนหน้าของ Explore
 
@@ -414,7 +414,7 @@ Arroxy ถูกสร้างมาเพื่อสิ่งเดียว:
 
 [yt-dlp](https://github.com/yt-dlp/yt-dlp) ดึงไฟล์ตรงจาก YouTube ไปยังโฟลเดอร์ที่คุณเลือก โดยไม่ผ่านเซิร์ฟเวอร์ภายนอก ประวัติการดูและดาวน์โหลด URL และเนื้อหาไฟล์อยู่บนอุปกรณ์ของคุณ
 
-**ไม่มีการติดตาม** Arroxy ส่งเฉพาะรายงานที่ไม่ระบุตัวตนเพื่อช่วยนับจำนวนผู้ใช้และแก้ไขปัญหา โดยไม่ส่งลิงก์ วิดีโอ ไฟล์ หรือบัญชีของคุณเด็ดขาด คุณควบคุมรายงานเหล่านี้ได้ในการตั้งค่า
+**ไม่มีการติดตาม** Creelbox ส่งเฉพาะรายงานที่ไม่ระบุตัวตนเพื่อช่วยนับจำนวนผู้ใช้และแก้ไขปัญหา โดยไม่ส่งลิงก์ วิดีโอ ไฟล์ หรือบัญชีของคุณเด็ดขาด คุณควบคุมรายงานเหล่านี้ได้ในการตั้งค่า
 
 สำรวจเก็บข้อมูลการเข้าสู่ระบบของตัวเองแยกจากเบราว์เซอร์ของคุณ และคุณจะเข้าสู่ระบบบนหน้าเว็บของเว็บไซต์นั้นโดยตรงเสมอ การดาวน์โหลดจะใช้ข้อมูลการเข้าสู่ระบบเฉพาะสำหรับเว็บไซต์นั้น โดยอ่านข้อมูลใหม่ทุกครั้งและลบสำเนาหลังใช้งาน การออกจากระบบสำรวจในการตั้งค่าจะลบข้อมูลการเข้าสู่ระบบที่บันทึกไว้
 
@@ -430,9 +430,9 @@ Arroxy ถูกสร้างมาเพื่อสิ่งเดียว:
 </details>
 
 <details>
-<summary><strong>Arroxy ต่างจาก GUI ของ yt-dlp ตัวอื่นอย่างไร</strong></summary>
+<summary><strong>Creelbox ต่างจาก GUI ของ yt-dlp ตัวอื่นอย่างไร</strong></summary>
 
-GUI ของ yt-dlp แบบฟรีส่วนใหญ่เป็นตัวครอบที่รับได้แค่ลิงก์ Arroxy เพิ่ม **Explore** ซึ่งเป็นเบราว์เซอร์ที่สร้างไว้ในแอปและเปิด YouTube หรือเว็บไซต์อื่นใดก็ได้ คุณเรียกดูและดาวน์โหลดได้โดยไม่ต้องคัดลอกลิงก์ และเข้าสู่ระบบที่นั่นเพียงครั้งเดียวเพื่อดาวน์โหลดวิดีโอที่บัญชีของคุณดูได้ เช่น วิดีโอส่วนตัวและรายการดูภายหลังกับวิดีโอที่ถูกใจของคุณ โดยไม่ต้องส่งออกคุกกี้ ดู [เหตุผลที่เลือก Arroxy](#why)
+GUI ของ yt-dlp แบบฟรีส่วนใหญ่เป็นตัวครอบที่รับได้แค่ลิงก์ Creelbox เพิ่ม **Explore** ซึ่งเป็นเบราว์เซอร์ที่สร้างไว้ในแอปและเปิด YouTube หรือเว็บไซต์อื่นใดก็ได้ คุณเรียกดูและดาวน์โหลดได้โดยไม่ต้องคัดลอกลิงก์ และเข้าสู่ระบบที่นั่นเพียงครั้งเดียวเพื่อดาวน์โหลดวิดีโอที่บัญชีของคุณดูได้ เช่น วิดีโอส่วนตัวและรายการดูภายหลังกับวิดีโอที่ถูกใจของคุณ โดยไม่ต้องส่งออกคุกกี้ ดู [เหตุผลที่เลือก Creelbox](#why)
 
 </details>
 
@@ -453,21 +453,21 @@ GUI ของ yt-dlp แบบฟรีส่วนใหญ่เป็นต�
 <details>
 <summary><strong>จะดาวน์โหลดวิดีโอที่ต้องใช้บัญชี YouTube ได้อย่างไร</strong></summary>
 
-เข้าสู่ระบบครั้งเดียวในแท็บ Explore จากนั้น Arroxy จะดาวน์โหลดวิดีโอที่บัญชีของคุณดูได้ ได้แก่ วิดีโอส่วนตัวของคุณ วิดีโอจำกัดอายุหากบัญชียืนยันอายุแล้ว รวมถึงรายการดูภายหลังและวิดีโอที่ถูกใจของคุณ โดยจะใช้การเข้าสู่ระบบนี้เฉพาะเมื่อการดาวน์โหลดล้มเหลวด้วยเหตุที่บัญชีแก้ได้ ส่วนอย่างอื่นดาวน์โหลดเหมือนเดิม นี่คือตัวเลือก **การเข้าสู่ระบบ Explore** ซึ่งอยู่อันดับแรกและมีป้ายแนะนำในการตั้งค่าคุกกี้ และ Arroxy จะเลือกให้เองเมื่อคุณเปิด Explore ครั้งแรก วิกิ yt-dlp ระบุว่า [ระบบอัตโนมัติที่เข้าสู่ระบบอาจทำให้บัญชี Google ถูกทำเครื่องหมาย](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies) การใช้บัญชีสำรองจึงปลอดภัยกว่า
+เข้าสู่ระบบครั้งเดียวในแท็บ Explore จากนั้น Creelbox จะดาวน์โหลดวิดีโอที่บัญชีของคุณดูได้ ได้แก่ วิดีโอส่วนตัวของคุณ วิดีโอจำกัดอายุหากบัญชียืนยันอายุแล้ว รวมถึงรายการดูภายหลังและวิดีโอที่ถูกใจของคุณ โดยจะใช้การเข้าสู่ระบบนี้เฉพาะเมื่อการดาวน์โหลดล้มเหลวด้วยเหตุที่บัญชีแก้ได้ ส่วนอย่างอื่นดาวน์โหลดเหมือนเดิม นี่คือตัวเลือก **การเข้าสู่ระบบ Explore** ซึ่งอยู่อันดับแรกและมีป้ายแนะนำในการตั้งค่าคุกกี้ และ Creelbox จะเลือกให้เองเมื่อคุณเปิด Explore ครั้งแรก วิกิ yt-dlp ระบุว่า [ระบบอัตโนมัติที่เข้าสู่ระบบอาจทำให้บัญชี Google ถูกทำเครื่องหมาย](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies) การใช้บัญชีสำรองจึงปลอดภัยกว่า
 
 </details>
 
 <details>
 <summary><strong>ยังใช้ได้หรือไม่เมื่อ YouTube เปลี่ยนแปลง</strong></summary>
 
-yt-dlp อัปเดตอัตโนมัติเมื่อเปิดแอป และ Arroxy ออกการแก้ไขอย่างรวดเร็วเมื่อ YouTube เปลี่ยน เมื่อการดาวน์โหลดต้องเข้าสู่ระบบ Arroxy จะใช้การเข้าสู่ระบบ Explore ของคุณหากคุณเข้าสู่ระบบไว้ และในการตั้งค่าคุกกี้ยังใช้คุกกี้จากไฟล์หรือเบราว์เซอร์ได้
+yt-dlp อัปเดตอัตโนมัติเมื่อเปิดแอป และ Creelbox ออกการแก้ไขอย่างรวดเร็วเมื่อ YouTube เปลี่ยน เมื่อการดาวน์โหลดต้องเข้าสู่ระบบ Creelbox จะใช้การเข้าสู่ระบบ Explore ของคุณหากคุณเข้าสู่ระบบไว้ และในการตั้งค่าคุกกี้ยังใช้คุกกี้จากไฟล์หรือเบราว์เซอร์ได้
 
 </details>
 
 <details>
-<summary><strong>Arroxy มีภาษาใดบ้าง</strong></summary>
+<summary><strong>Creelbox มีภาษาใดบ้าง</strong></summary>
 
-พร้อมใช้ 50 ภาษา: Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文 Arroxy ตรวจหาภาษาระบบปฏิบัติการในการเปิดครั้งแรกและเปลี่ยนได้ทุกเมื่อจากตัวเลือกภาษาบนแถบเครื่องมือ JSON ภาษาที่ใช้ขณะทำงานอยู่ใน src/shared/i18n/locales/ และแค็ตตาล็อก PO สำหรับผู้แปลอยู่ใน i18n/locales/ — เปิด PR บน GitHub เพื่อร่วมพัฒนา
+พร้อมใช้ 50 ภาษา: Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文 Creelbox ตรวจหาภาษาระบบปฏิบัติการในการเปิดครั้งแรกและเปลี่ยนได้ทุกเมื่อจากตัวเลือกภาษาบนแถบเครื่องมือ JSON ภาษาที่ใช้ขณะทำงานอยู่ใน src/shared/i18n/locales/ และแค็ตตาล็อก PO สำหรับผู้แปลอยู่ใน i18n/locales/ — เปิด PR บน GitHub เพื่อร่วมพัฒนา
 
 </details>
 
@@ -488,7 +488,7 @@ yt-dlp อัปเดตอัตโนมัติเมื่อเปิด�
 <details>
 <summary><strong>macOS บอกว่า "แอปเสียหาย" ต้องทำอย่างไร</strong></summary>
 
-นั่นคือ macOS Gatekeeper บล็อกแอปที่ไม่ได้ลงนาม ไม่ใช่ไฟล์เสียจริง ดูคำสั่ง Terminal สำหรับล้าง quarantine และเปิด Arroxy ที่ [การเปิดครั้งแรกบน macOS](#macos-first-launch)
+นั่นคือ macOS Gatekeeper บล็อกแอปที่ไม่ได้ลงนาม ไม่ใช่ไฟล์เสียจริง ดูคำสั่ง Terminal สำหรับล้าง quarantine และเปิด Creelbox ที่ [การเปิดครั้งแรกบน macOS](#macos-first-launch)
 
 </details>
 
@@ -512,15 +512,15 @@ yt-dlp อัปเดตอัตโนมัติเมื่อเปิด�
 | **การกู้คืนด้วยการลองใหม่ที่แข็งแรงขึ้น** | เส้นทางลองใหม่สำหรับงานที่ถูกขัดจังหวะโดยการเชื่อมต่ออินเทอร์เน็ตไม่เสถียรหรือมีปัญหา |
 | **แผงตัวจัดการดาวน์โหลดแบบเต็ม** | ขยายแผงคิวเป็นตัวจัดการเต็มรูปแบบ รวมถึงเปลี่ยนโฟลเดอร์ปลายทางของรายการในคิว |
 | **ดาวน์โหลดตามกำหนดเวลา** | เริ่มคิวตามเวลาที่กำหนด เช่น ทำงานข้ามคืน |
-| **แพ็กเกจ AUR** | ติดตั้งบน Arch Linux และ Omarchy ด้วย `yay -S arroxy-bin` |
+| **แพ็กเกจ AUR** | ติดตั้งบน Arch Linux และ Omarchy ด้วย `yay -S creelbox-bin` |
 
 มีความสามารถที่อยากได้หรือไม่ [เปิดคำขอ](../../../../issues) — ความเห็นของชุมชนช่วยกำหนดลำดับความสำคัญ
 
 ---
 
-## <a id="support"></a>💖 สนับสนุน Arroxy
+## <a id="support"></a>💖 สนับสนุน Creelbox
 
-Arroxy ฟรีและใช้ GPLv3 — ไม่มีโฆษณา ไม่มีการติดตาม และไม่มีระดับแบบชำระเงิน ถ้าช่วยประหยัดเวลา คุณสนับสนุนการพัฒนาด้วย Bitcoin, Tron หรือ Ethereum ได้ ที่อยู่ระบุไว้ใน [DONATE.md](../../DONATE.md) ซึ่งเป็นแหล่งทางการเพียงแห่งเดียว Arroxy จะไม่ส่งที่อยู่ให้ทางอีเมลหรือข้อความส่วนตัว การกดดาวให้ repository รายงานบั๊ก และปรับปรุงคำแปลก็ช่วยได้มากเช่นกัน
+Creelbox ฟรีและใช้ GPLv3 — ไม่มีโฆษณา ไม่มีการติดตาม และไม่มีระดับแบบชำระเงิน ถ้าช่วยประหยัดเวลา คุณสนับสนุนการพัฒนาด้วย Bitcoin, Tron หรือ Ethereum ได้ ที่อยู่ระบุไว้ใน [DONATE.md](../../DONATE.md) ซึ่งเป็นแหล่งทางการเพียงแห่งเดียว Creelbox จะไม่ส่งที่อยู่ให้ทางอีเมลหรือข้อความส่วนตัว การกดดาวให้ repository รายงานบั๊ก และปรับปรุงคำแปลก็ช่วยได้มากเช่นกัน
 
 <a href="../../DONATE.md"><img src="https://img.shields.io/badge/Bitcoin-DONATE.md-F7931A?style=for-the-badge&logo=bitcoin&logoColor=white" alt="Bitcoin donation address" /></a> <a href="../../DONATE.md"><img src="https://img.shields.io/badge/Tron-DONATE.md-EF0027?style=for-the-badge&logo=tron&logoColor=white" alt="Tron donation address" /></a> <a href="../../DONATE.md"><img src="https://img.shields.io/badge/Ethereum-DONATE.md-3C3C3D?style=for-the-badge&logo=ethereum&logoColor=white" alt="Ethereum donation address" /></a>
 
@@ -569,7 +569,7 @@ brew install mise
 xcode-select --install
 ```
 
-หลัง clone ให้เรียกใช้ `mise trust && mise install` ใน checkout หาก shell ใช้ `fnm`, `nvm` หรือ Bun จาก Homebrew อยู่แล้ว ให้เปิดใช้ mise ใน `~/.zshrc` เพื่อให้ Arroxy ใช้ Node.js 24.21.0 และ Bun 1.4.2:
+หลัง clone ให้เรียกใช้ `mise trust && mise install` ใน checkout หาก shell ใช้ `fnm`, `nvm` หรือ Bun จาก Homebrew อยู่แล้ว ให้เปิดใช้ mise ใน `~/.zshrc` เพื่อให้ Creelbox ใช้ Node.js 24.21.0 และ Bun 1.4.2:
 
 ```bash
 printf '
@@ -596,8 +596,8 @@ sudo apt install -y xvfb
 ### Clone และเรียกใช้
 
 ```bash
-git clone https://github.com/antonio-orionus/Arroxy
-cd Arroxy
+git clone https://github.com/MFayizE/Creelbox
+cd Creelbox
 mise trust
 mise install           # แนะนำ; ข้ามได้หากเปิดใช้รุ่นที่กำหนดไว้ด้วยตนเองแล้ว
 bun run bootstrap
@@ -624,33 +624,33 @@ bun run dist:win     # เป้าหมาย Windows เมื่อทำง
 <details>
 <summary><strong>🖥️ App won't open / no window appears</strong></summary>
 
-The Arroxy process starts but no window shows up. Most often this is a GPU driver hang during startup. Try, in order:
+The Creelbox process starts but no window shows up. Most often this is a GPU driver hang during startup. Try, in order:
 
 **1. Check the log.** It records startup, GPU info, and any crash. Path:
 
 | Platform | Path                             |
 | -------- | -------------------------------- |
-| Windows  | `%APPDATA%\arroxy\logs\main.log` |
-| macOS    | `~/Library/Logs/arroxy/main.log` |
-| Linux    | `~/.config/arroxy/logs/main.log` |
+| Windows  | `%APPDATA%\creelbox\logs\main.log` |
+| macOS    | `~/Library/Logs/creelbox/main.log` |
+| Linux    | `~/.config/creelbox/logs/main.log` |
 
 **2. Launch with hardware acceleration disabled.** Open a terminal / Command Prompt and run the executable with a flag:
 
 ```bash
 # Windows (Portable) — PowerShell, run from the folder containing the exe
-.\Arroxy-win-x64-Portable.exe --disable-gpu
+.\Creelbox-win-x64-Portable.exe --disable-gpu
 
 # Windows (Portable) — Command Prompt (cmd.exe), from the same folder
-Arroxy-win-x64-Portable.exe --disable-gpu
+Creelbox-win-x64-Portable.exe --disable-gpu
 
 # Windows (Installed) — works in both PowerShell and cmd.exe
-"%LOCALAPPDATA%\Programs\Arroxy\Arroxy.exe" --disable-gpu
+"%LOCALAPPDATA%\Programs\Creelbox\Creelbox.exe" --disable-gpu
 
 # macOS
-/Applications/Arroxy.app/Contents/MacOS/Arroxy --disable-gpu
+/Applications/Creelbox.app/Contents/MacOS/Creelbox --disable-gpu
 
 # Linux (AppImage)
-./Arroxy-linux-x64.AppImage --disable-gpu
+./Creelbox-linux-x64.AppImage --disable-gpu
 ```
 
 If that works, the GPU/driver is the cause. Make the change permanent (next step).
@@ -659,12 +659,12 @@ If that works, the GPU/driver is the cause. Make the change permanent (next step
 
 | Platform | Path                                             |
 | -------- | ------------------------------------------------ |
-| Windows  | `%APPDATA%\arroxy\argv.json`                     |
-| macOS    | `~/Library/Application Support/arroxy/argv.json` |
-| Linux    | `~/.config/arroxy/argv.json`                     |
+| Windows  | `%APPDATA%\creelbox\argv.json`                     |
+| macOS    | `~/Library/Application Support/creelbox/argv.json` |
+| Linux    | `~/.config/creelbox/argv.json`                     |
 
 On Flatpak, both `main.log` and `argv.json` live under
-`~/.var/app/io.github.antonio_orionus.Arroxy/config/arroxy/`
+`~/.var/app/io.github.MFayizE.Creelbox/config/creelbox/`
 (for example `logs/main.log`).
 
 With contents:
@@ -673,7 +673,7 @@ With contents:
 { "disable-hardware-acceleration": true }
 ```
 
-Arroxy reads this before opening any window, so it works even when the window never appeared.
+Creelbox reads this before opening any window, so it works even when the window never appeared.
 
 **4. Other flags worth trying** (combine if needed): `--disable-software-rasterizer`, `--disable-gpu-sandbox`, `--in-process-gpu`.
 
@@ -687,15 +687,15 @@ Arroxy reads this before opening any window, so it works even when the window ne
 
 ## <a id="terms"></a>📜 ข้อกำหนดการใช้งาน
 
-Arroxy เป็นเครื่องมือสำหรับการใช้งานส่วนตัวแบบไม่เผยแพร่เท่านั้น คุณมีหน้าที่แต่เพียงผู้เดียวในการทำให้การดาวน์โหลดเป็นไปตาม [ข้อกำหนดในการให้บริการ](https://www.youtube.com/t/terms) ของ YouTube และกฎหมายลิขสิทธิ์ในเขตอำนาจของคุณ อย่าใช้ Arroxy ดาวน์โหลด ทำซ้ำ หรือเผยแพร่เนื้อหาที่คุณไม่มีสิทธิ์ใช้ ผู้พัฒนาไม่รับผิดชอบต่อการใช้งานในทางที่ผิด
+Creelbox เป็นเครื่องมือสำหรับการใช้งานส่วนตัวแบบไม่เผยแพร่เท่านั้น คุณมีหน้าที่แต่เพียงผู้เดียวในการทำให้การดาวน์โหลดเป็นไปตาม [ข้อกำหนดในการให้บริการ](https://www.youtube.com/t/terms) ของ YouTube และกฎหมายลิขสิทธิ์ในเขตอำนาจของคุณ อย่าใช้ Creelbox ดาวน์โหลด ทำซ้ำ หรือเผยแพร่เนื้อหาที่คุณไม่มีสิทธิ์ใช้ ผู้พัฒนาไม่รับผิดชอบต่อการใช้งานในทางที่ผิด
 
 ## Star History
 
-<a href="https://www.star-history.com/?repos=antonio-orionus%2FArroxy&type=timeline&legend=top-left">
+<a href="https://www.star-history.com/?repos=MFayizE%2FCreelbox&type=timeline&legend=top-left">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=antonio-orionus/Arroxy&type=timeline&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=antonio-orionus/Arroxy&type=timeline&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=antonio-orionus/Arroxy&type=timeline&legend=top-left" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&legend=top-left" />
  </picture>
 </a>
 

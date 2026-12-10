@@ -3,7 +3,7 @@
 		"button": "Tietoja",
 		"githubLink": "GitHub",
 		"licenseLine": "GPLv3 · tekijä Antonio Orionus",
-		"openTitle": "Tietoja Arroxysta",
+		"openTitle": "Tietoja Creelboxsta",
 		"tagline": "Nopea ja helppokäyttöinen lataaja YouTubelle ja yli 2000 muulle sivustolle.",
 		"thirdPartyNotices": "Näytä kolmannen osapuolen ilmoitukset",
 		"websiteLink": "Verkkosivusto"
@@ -17,7 +17,7 @@
 	},
 	"app": {
 		"feedback": "Palaute",
-		"feedbackNudge": "Pidätkö Arroxysta? Kuulisin mielelläni palautettasi! 💬",
+		"feedbackNudge": "Pidätkö Creelboxsta? Kuulisin mielelläni palautettasi! 💬",
 		"logs": "Lokit",
 		"saveDiagnostics": "Tallenna diagnostiikkatiedosto",
 		"saveDiagnosticsDescription": "Kokoaa lokit ja sovelluksen tiedot yhteen tiedostoon Lataukset-kansioon, valmiina liitettäväksi GitHub-ongelmailmoitukseen. Käyttäjäkansiosi nimi poistetaan; videoiden linkit ja nimet säilyvät.",
@@ -37,14 +37,14 @@
 	},
 	"dialogs": {
 		"closeToTray": {
-			"detail": "Arroxy jatkaa toimintaansa ja viimeistelee käynnissä olevat lataukset. Voit muuttaa tämän myöhemmin lisäasetuksista.",
+			"detail": "Creelbox jatkaa toimintaansa ja viimeistelee käynnissä olevat lataukset. Voit muuttaa tämän myöhemmin lisäasetuksista.",
 			"hide": "Piilota ilmaisinalueelle",
-			"message": "Piilotetaanko Arroxy ilmaisinalueelle suljettaessa?",
+			"message": "Piilotetaanko Creelbox ilmaisinalueelle suljettaessa?",
 			"quit": "Lopeta",
 			"remember": "Älä kysy uudelleen"
 		},
 		"quitWithActiveDownloads": {
-			"continueDetail": "Jonosi säilyy, ja lataukset jatkuvat siitä, mihin ne jäivät, kun avaat Arroxyn seuraavan kerran.",
+			"continueDetail": "Jonosi säilyy, ja lataukset jatkuvat siitä, mihin ne jäivät, kun avaat Creelboxn seuraavan kerran.",
 			"keep": "Jatka latausta",
 			"message_one": "{{count}} lataus käynnissä",
 			"message_other": "{{count}} latausta käynnissä",
@@ -52,7 +52,7 @@
 		},
 		"rendererCrashed": {
 			"detail": "Renderöintiprosessi kaatui ({{reason}}). Yritä uudelleen lataamalla sovellus uudelleen.",
-			"message": "Arroxy kohtasi ongelman",
+			"message": "Creelbox kohtasi ongelman",
 			"quit": "Lopeta",
 			"reload": "Lataa uudelleen"
 		}
@@ -60,35 +60,35 @@
 	"donate": {
 		"copied": "Kopioitu!",
 		"copyAddress": "Kopioi osoite",
-		"description": "Arroxy on ilmainen ja avoimen lähdekoodin sovellus, jossa ei ole mainoksia eikä maksullista tasoa. Lahjoitukset ovat vapaaehtoisia, eivätkä ne anna vaikutusvaltaa kehityssuunnitelmaan.",
+		"description": "Creelbox on ilmainen ja avoimen lähdekoodin sovellus, jossa ei ole mainoksia eikä maksullista tasoa. Lahjoitukset ovat vapaaehtoisia, eivätkä ne anna vaikutusvaltaa kehityssuunnitelmaan.",
 		"footerLabel": "Lahjoita",
-		"footerTooltip": "Tue Arroxya",
+		"footerTooltip": "Tue Creelboxa",
 		"qrAlt": "{{coin}}-lahjoitusosoitteen QR-koodi",
-		"title": "Tue Arroxya",
+		"title": "Tue Creelboxa",
 		"warning": "Kryptovaluuttamaksut ovat peruuttamattomia. Lähetä vain näytetyssä verkossa ja vertaa koko osoite."
 	},
 	"errors": {
 		"noSubtitlesIn": "Tällä videolla ei ole tekstityksiä kielillä: {{languages}}.",
 		"ytdlp": {
 			"ageRestricted": "Tämä video on ikärajoitettu, eikä sitä voi ladata ilman sisäänkirjautunutta tiliä.",
-			"botBlock": "Sivuston bottisuojaus pysäytti tämän latauksen. Odota hetki ja yritä uudelleen tai lataa kerralla vähemmän videoita. Jos se epäonnistuu edelleen, kyseessä voi olla sivuston tilapäinen muutos – Arroxy päivittää latausmoottorin käynnistyessään, joten korjaus tulee automaattisesti heti, kun se julkaistaan.",
-			"chunkTransferFailure": "Palvelin katkaisi latauksen toistuvasti kesken siirron, ja Arroxy luovutti uudelleenyritysten jälkeen. Tämä koskee yleensä suurimpia videomuotoja (4K HDR / suuren bittinopeuden VP9). Yritä uudelleen, vaihda verkkoa tai VPN:ää tai valitse pienemmän tarkkuuden muoto.",
-			"drmProtected": "Tämä video on DRM-suojattu. Arroxy ei voi poistaa DRM-suojausta, joten tiedostoa ei voi ladata.",
+			"botBlock": "Sivuston bottisuojaus pysäytti tämän latauksen. Odota hetki ja yritä uudelleen tai lataa kerralla vähemmän videoita. Jos se epäonnistuu edelleen, kyseessä voi olla sivuston tilapäinen muutos – Creelbox päivittää latausmoottorin käynnistyessään, joten korjaus tulee automaattisesti heti, kun se julkaistaan.",
+			"chunkTransferFailure": "Palvelin katkaisi latauksen toistuvasti kesken siirron, ja Creelbox luovutti uudelleenyritysten jälkeen. Tämä koskee yleensä suurimpia videomuotoja (4K HDR / suuren bittinopeuden VP9). Yritä uudelleen, vaihda verkkoa tai VPN:ää tai valitse pienemmän tarkkuuden muoto.",
+			"drmProtected": "Tämä video on DRM-suojattu. Creelbox ei voi poistaa DRM-suojausta, joten tiedostoa ei voi ladata.",
 			"formatUnavailable": "Tämä video ei enää tarjoa valitsemaasi muotoa. Liitä linkki uudelleen ja valitse muoto niistä, joita se nyt tarjoaa.",
 			"geoBlocked": "Tämä video ei ole saatavilla alueellasi.",
 			"ipBlock": "Sivusto estää tämän yhteyden pyynnöt. Yritä myöhemmin uudelleen.",
 			"loginRequired": "Tämä video vaatii sisäänkirjautuneen tilin.",
-			"missingDependency": "Arroxy ei löytänyt FFmpegiä tai FFprobea. Suorita asennus uudelleen tai määritä FFmpegin sijainti ja yritä latausta uudelleen.",
+			"missingDependency": "Creelbox ei löytänyt FFmpegiä tai FFprobea. Suorita asennus uudelleen tai määritä FFmpegin sijainti ja yritä latausta uudelleen.",
 			"network": "Verkkovirhe. Tarkista yhteytesi ja yritä uudelleen.",
 			"noSubtitles": "Tällä videolla ei ole tekstityksiä pyydetyillä kielillä.",
 			"outOfDiskSpace": "Levytila ei riitä. Vapauta tilaa ja yritä uudelleen.",
-			"outputNotWritable": "Arroxy ei voi kirjoittaa latauskansioon. Se voi olla vain luku -tilassa, lukitulla asemalla tai järjestelmäsi tietosuoja-asetusten estämä. Valitse toinen kansio tai salli käyttöoikeus ja yritä uudelleen.",
-			"parse": "Sivuston vastausta ei voitu jäsentää. Sivusto on voinut muuttaa tapaansa tarjota videoita. Arroxy päivittää latausmoottorinsa käynnistyessään – yritä uudelleen muutaman minuutin kuluttua, kun korjaus on julkaistu.",
+			"outputNotWritable": "Creelbox ei voi kirjoittaa latauskansioon. Se voi olla vain luku -tilassa, lukitulla asemalla tai järjestelmäsi tietosuoja-asetusten estämä. Valitse toinen kansio tai salli käyttöoikeus ja yritä uudelleen.",
+			"parse": "Sivuston vastausta ei voitu jäsentää. Sivusto on voinut muuttaa tapaansa tarjota videoita. Creelbox päivittää latausmoottorinsa käynnistyessään – yritä uudelleen muutaman minuutin kuluttua, kun korjaus on julkaistu.",
 			"postprocessFailure": "Lataus valmistui, mutta jälkikäsittely (yhdistäminen / muunnos) epäonnistui. Usein kyseessä on tilapäinen ffmpeg-ongelma – yritä uudelleen, ja jos ongelma jatkuu, kokeile toista muotoyhdistelmää.",
 			"rateLimit": "Sivusto rajoittaa tämän yhteyden pyyntöjä.",
 			"unavailable": "Tämä video ei ole saatavilla – se voi olla yksityinen, poistettu tai alueeseen lukittu.",
 			"unknown": "Lataus epäonnistui. Katso raakatuloste alta.",
-			"unsupportedUrl": "Arroxy ei tue tätä URL-osoitetta. Kokeile toisen sivuston linkkiä."
+			"unsupportedUrl": "Creelbox ei tue tätä URL-osoitetta. Kokeile toisen sivuston linkkiä."
 		}
 	},
 	"explore": {
@@ -132,9 +132,9 @@
 		"notice": {
 			"body": "Etsi video YouTubesta tai miltä tahansa muulta sivustolta ja lataa se tästä – linkkejä ei tarvitse kopioida. Kirjaudu sivustolle täällä ladataksesi videoita, jotka vaativat tilin.",
 			"continue": "Jatka",
-			"riskBody": "Sivustot kuten YouTube voivat merkitä – ja joskus estää – tilejä, joita käytetään Arroxyn kaltaisten latausohjelmien kanssa. Käytä tiliä, jonka menettäminen ei haittaa, älä pääasiallista tiliäsi.",
+			"riskBody": "Sivustot kuten YouTube voivat merkitä – ja joskus estää – tilejä, joita käytetään Creelboxn kaltaisten latausohjelmien kanssa. Käytä tiliä, jonka menettäminen ei haittaa, älä pääasiallista tiliäsi.",
 			"riskTitle": "Kirjaudu toissijaisella tilillä",
-			"title": "Selaa verkkoa suoraan Arroxyssa"
+			"title": "Selaa verkkoa suoraan Creelboxssa"
 		},
 		"nudge": {
 			"browser": "Lataukset käyttävät selaimesi evästeitä, eivät Tutki-kirjautumistasi.",
@@ -144,7 +144,7 @@
 			"useExplore": "Käytä Tutki-kirjautumista"
 		},
 		"settings": {
-			"description": "Selaa YouTubea tai mitä tahansa muuta sivustoa Arroxyn sisällä ja kirjaudu sisään videoita varten, jotka vaativat tilin.",
+			"description": "Selaa YouTubea tai mitä tahansa muuta sivustoa Creelboxn sisällä ja kirjaudu sisään videoita varten, jotka vaativat tilin.",
 			"idleUnload": "Vapauta muistia poissa ollessa",
 			"idleUnloadDescription": "Kun olet ollut 5 minuuttia toisella välilehdellä, YouTuben etusivu tai hakusivu suljetaan. Kun palaat, se latautuu uudelleen, mikä kestää muutaman sekunnin.",
 			"searchEngine": "Hakukone",
@@ -226,7 +226,7 @@
 			"too-long": "Malli on liian pitkä.",
 			"unknown-token": "Tuntematon tunniste {{token}}."
 		},
-		"idEndingWarning": "Lopeta nimi merkkijonoon [{id}], jotta Arroxy voi tunnistaa jo ladatut soittolistan kohteet ja luoda .m3u-soittolistoja.",
+		"idEndingWarning": "Lopeta nimi merkkijonoon [{id}], jotta Creelbox voi tunnistaa jo ladatut soittolistan kohteet ja luoda .m3u-soittolistoja.",
 		"label": "Tiedostonimen malli",
 		"m3uDisabledIdEnding": "Ei käytettävissä, koska tiedostonimimallisi ei joko pääty merkkijonoon [{id}] tai lajittelee lataukset kansioihin.",
 		"previewPlaylist": "Soittolistassa",
@@ -258,12 +258,12 @@
 		"folderSelectFailed": "Kansionvalitsinta ei voitu avata.",
 		"hotkey": {
 			"alreadyQueued": "On jo jonossa – kopiota ei lisätty",
-			"cookiesSetup": "Viimeistele evästeiden määritys Arroxyssa ja yritä sitten uudelleen",
+			"cookiesSetup": "Viimeistele evästeiden määritys Creelboxssa ja yritä sitten uudelleen",
 			"invalidClipboard": "Leikepöydällä ei ole linkkiä – kopioi ensin yksi",
-			"multipleUrls": "Useita linkkejä kopioitu – käytä Arroxyssa Useita URL-osoitteita -toimintoa",
-			"needsReview": "Tämä linkki tarvitsee valintasi – katso Lataukset Arroxyssa",
+			"multipleUrls": "Useita linkkejä kopioitu – käytä Creelboxssa Useita URL-osoitteita -toimintoa",
+			"needsReview": "Tämä linkki tarvitsee valintasi – katso Lataukset Creelboxssa",
 			"queued": "Lataus lisätty jonoon leikepöydältä",
-			"submissionFailed": "Linkkiä ei voitu lisätä – yritä uudelleen Arroxyssa"
+			"submissionFailed": "Linkkiä ei voitu lisätä – yritä uudelleen Creelboxssa"
 		},
 		"playlistFolderRejected": "Tätä kansiota ei voi käyttää tälle soittolistalle.",
 		"queue": {
@@ -430,7 +430,7 @@
 			"statusRunning": "Ladataan",
 			"subtitleLanguagesMissing": "Ei tekstityksiä kielillä: {{languages}}",
 			"waitingForSite": "Odottaa sivustoa {{site}} kello {{time}} asti",
-			"waitingHint": "Sivusto {{site}} rajoittaa tämän yhteyden pyyntöjä. Arroxy hakee tämän linkin tiedot kello {{time}} jälkeen, jotta rajoitus ehtii purkautua."
+			"waitingHint": "Sivusto {{site}} rajoittaa tämän yhteyden pyyntöjä. Creelbox hakee tämän linkin tiedot kello {{time}} jälkeen, jotta rajoitus ehtii purkautua."
 		},
 		"listOffer": {
 			"dismiss": "Hylkää",
@@ -489,7 +489,7 @@
 		"continue": "Jatka",
 		"description": "Käytössäsi on tuore päivitys. Tässä tärkeimmät uudet asiat.",
 		"fullNotes": "Kaikki julkaisutiedot ↗",
-		"title": "Uutta Arroxyn versiossa {{version}}"
+		"title": "Uutta Creelboxn versiossa {{version}}"
 	},
 	"repair": {
 		"actions": {
@@ -508,12 +508,12 @@
 				"title": "Työkalu ei toimi oikein"
 			},
 			"blockedOrQuarantined": {
-				"body": "Salli Arroxy virustorjunnassasi tai SmartScreenissä ja yritä uudelleen.",
+				"body": "Salli Creelbox virustorjunnassasi tai SmartScreenissä ja yritä uudelleen.",
 				"title": "Virustorjunta esti työkalun"
 			},
 			"downloadFailed": {
 				"body": "Tarkista internetyhteytesi ja yritä uudelleen.",
-				"title": "Arroxyn tarvitsemaa ei voitu ladata"
+				"title": "Creelboxn tarvitsemaa ei voitu ladata"
 			},
 			"extractFailed": {
 				"body": "Yritä uudelleen, niin se ladataan alusta.",
@@ -529,7 +529,7 @@
 			},
 			"permissionDenied": {
 				"body": "Yritä uudelleen. Jos virhe toistuu, valitse alta luotettava kopio.",
-				"title": "Järjestelmäsi ei salli Arroxyn suorittaa työkalua"
+				"title": "Järjestelmäsi ei salli Creelboxn suorittaa työkalua"
 			},
 			"spawnFailed": {
 				"body": "Yritä uudelleen. Jos virhe toistuu, valitse toimiva kopio alta.",
@@ -558,7 +558,7 @@
 			"winget": "Asennetaan WinGet-ohjelmalla… Tämä voi kestää muutaman minuutin."
 		},
 		"manual": {
-			"intro": "Valitse Arroxylle kopiot, jotka sinulla jo on, tai asenna ne muulla tavalla.",
+			"intro": "Valitse Creelboxlle kopiot, jotka sinulla jo on, tai asenna ne muulla tavalla.",
 			"linuxHint": "Voit myös asentaa yt-dlp:n ja ffmpegin paketinhallinnalla ja napsauttaa sitten Yritä uudelleen.",
 			"toggle": "Määritä manuaalisesti"
 		},
@@ -672,12 +672,12 @@
 	"share": {
 		"copied": "Kopioitu!",
 		"copyLink": "Kopioi linkki",
-		"defaultMessage": "Arroxy – ilmainen avoimen lähdekoodin videolataaja Windowsille, macOS:lle ja Linuxille. Toimii YouTuben, Vimeon, Twitchin ja yli 2000 sivuston kanssa.\n4K · HDR · MP3 · Shorts · Tekstitykset · SponsorBlock",
-		"description": "Arroxy on ilmainen ja avoimen lähdekoodin sovellus. Jakaminen auttaa useampia löytämään sen.",
+		"defaultMessage": "Creelbox – ilmainen avoimen lähdekoodin videolataaja Windowsille, macOS:lle ja Linuxille. Toimii YouTuben, Vimeon, Twitchin ja yli 2000 sivuston kanssa.\n4K · HDR · MP3 · Shorts · Tekstitykset · SponsorBlock",
+		"description": "Creelbox on ilmainen ja avoimen lähdekoodin sovellus. Jakaminen auttaa useampia löytämään sen.",
 		"footerLabel": "Jaa",
-		"footerTooltip": "Jaa Arroxy",
-		"shareAction": "Jaa Arroxy",
-		"title": "Jaa Arroxy"
+		"footerTooltip": "Jaa Creelbox",
+		"shareAction": "Jaa Creelbox",
+		"title": "Jaa Creelbox"
 	},
 	"splash": {
 		"cancel": "Ongelmia? Määritä manuaalisesti",
@@ -695,7 +695,7 @@
 				"unpackingEngine": "Puretaan latausmoottoria"
 			},
 			"title": {
-				"both": "Päivitetään Arroxyn työkaluja",
+				"both": "Päivitetään Creelboxn työkaluja",
 				"engine": "Päivitetään latausmoottoria",
 				"firstRun": "Ensimmäisen käyttökerran asennus",
 				"media": "Päivitetään mediatyökaluja"
@@ -724,7 +724,7 @@
 		"mintingToken": "Valmistellaan YouTube-latausta…",
 		"movingFiles": "Siirretään tiedostoja…",
 		"noSubtitles": "Ei tekstityksiä kielillä: {{languages}}",
-		"outputNotWritable": "Tallennus kansioon {{dir}} ei onnistu – Arroxylla ei ole kirjoitusoikeutta sinne",
+		"outputNotWritable": "Tallennus kansioon {{dir}} ei onnistu – Creelboxlla ei ole kirjoitusoikeutta sinne",
 		"preparingBinaries": "Valmistellaan binäärejä…",
 		"qualityLimited": "Tallennettu tarkkuudella {{height}}p – YouTube pidätti korkeampia laatuja tältä lataukselta. Uusi yritys myöhemmin voi auttaa.",
 		"qualityLimitedSubtitlesFailed": "Tallennettu tarkkuudella {{height}}p – YouTube pidätti korkeampia laatuja tältä lataukselta, eikä joitakin tekstityksiä voitu ladata. Uusi yritys myöhemmin voi auttaa.",
@@ -756,13 +756,13 @@
 	"tray": {
 		"menu": {
 			"downloadFromClipboard": "Lataa leikepöydältä",
-			"open": "Avaa Arroxy",
-			"quit": "Lopeta Arroxy",
+			"open": "Avaa Creelbox",
+			"quit": "Lopeta Creelbox",
 			"statusActive_one": "1 latautuu · {{percent}} %",
 			"statusActive_other": "{{count}} latautuu · {{percent}} %",
 			"statusIdle": "Ei toimintaa"
 		},
-		"tooltip": "Arroxy"
+		"tooltip": "Creelbox"
 	},
 	"update": {
 		"copied": "Komento kopioitu leikepöydälle",
@@ -774,11 +774,11 @@
 		"install": "Asenna ja käynnistä uudelleen",
 		"installFailed": "Päivitys epäonnistui",
 		"message": {
-			"generic": "Arroxy {{version}} on saatavilla – sinulla on {{currentVersion}}.",
-			"homebrew": "Arroxy {{version}} on saatavilla – päivitä Homebrew-ohjelmalla.",
-			"macosDirect": "Arroxy {{version}} on saatavilla – lataa uusi DMG.",
-			"macosDirectHomebrew": "Arroxy {{version}} on saatavilla – lataa DMG tai siirry käyttämään Homebrew-ohjelmaa.",
-			"portable": "Arroxy {{version}} on saatavilla – lataa uusi versio."
+			"generic": "Creelbox {{version}} on saatavilla – sinulla on {{currentVersion}}.",
+			"homebrew": "Creelbox {{version}} on saatavilla – päivitä Homebrew-ohjelmalla.",
+			"macosDirect": "Creelbox {{version}} on saatavilla – lataa uusi DMG.",
+			"macosDirectHomebrew": "Creelbox {{version}} on saatavilla – lataa DMG tai siirry käyttämään Homebrew-ohjelmaa.",
+			"portable": "Creelbox {{version}} on saatavilla – lataa uusi versio."
 		},
 		"retry": "Yritä uudelleen",
 		"runAndRestart": "Suorita ja käynnistä uudelleen",
@@ -800,7 +800,7 @@
 	"wizard": {
 		"bulk": {
 			"acceptedCount": "Valmiit",
-			"description": "Liitä video-, soittolista-, kanava-, haku- tai ääni-URL-osoitteita. Arroxy poistaa kaksoiskappaleet ennen jonoon lisäämistä.",
+			"description": "Liitä video-, soittolista-, kanava-, haku- tai ääni-URL-osoitteita. Creelbox poistaa kaksoiskappaleet ennen jonoon lisäämistä.",
 			"emptyPreview": "Liitä yksi tai useampi URL-osoite nähdäksesi erän esikatselun.",
 			"ignoredCount": "Ohitetut",
 			"needsAtLeastOne": "Lisää vähintään yksi tuettu URL-osoite jatkaaksesi.",
@@ -905,14 +905,14 @@
 					"heading": "Windowsin salaus esti Chromen evästeet"
 				},
 				"explanationBrowser": "Evästeet luetaan suoraan selaimesta. Jos selain on parhaillaan käynnissä, sen evästetietokanta voi olla lukittu (Chromium-pohjaiset selaimet). Selaimen on myös oltava kirjautuneena YouTubeen. Kokeile sulkea selain, vaihtaa toiseen selaimeen, vaihtaa Tiedosto-tilaan tai poistaa evästeet käytöstä.",
-				"explanationFile": "Evästetiedostosi voi olla tyhjä, vanhentunut tai väärässä muodossa (Arroxy tarvitsee Netscape-muotoisen cookies.txt-tiedoston). Kokeile viedä evästeet uudelleen, valita toinen tiedosto, vaihtaa Selain-tilaan tai poistaa evästeet käytöstä.",
+				"explanationFile": "Evästetiedostosi voi olla tyhjä, vanhentunut tai väärässä muodossa (Creelbox tarvitsee Netscape-muotoisen cookies.txt-tiedoston). Kokeile viedä evästeet uudelleen, valita toinen tiedosto, vaihtaa Selain-tilaan tai poistaa evästeet käytöstä.",
 				"exploreOffer": {
-					"body": "Kirjaudu sisään Tutki-näkymässä, niin Arroxy yrittää sitä uudelleen.",
+					"body": "Kirjaudu sisään Tutki-näkymässä, niin Creelbox yrittää sitä uudelleen.",
 					"cta": "Kirjaudu Tutki-näkymässä",
 					"heading": "Tämä video voi vaatia YouTube-tilin"
 				},
 				"exploreRefused": {
-					"body": "Arroxy yritti jo sisäänkirjautuneena Tutki-näkymän kautta, joten uusi kirjautuminen ei auta. Sivustolla voi olla ongelmia, tai tämä tili ei voi avata sitä. Yritä myöhemmin uudelleen.",
+					"body": "Creelbox yritti jo sisäänkirjautuneena Tutki-näkymän kautta, joten uusi kirjautuminen ei auta. Sivustolla voi olla ongelmia, tai tämä tili ei voi avata sitä. Yritä myöhemmin uudelleen.",
 					"heading": "Sivusto kieltäytyi tästä Tutki-kirjautumisesta huolimatta"
 				},
 				"exploreReuse": {
@@ -921,22 +921,22 @@
 					"heading": "Tämä video voi vaatia YouTube-tilin"
 				},
 				"exploreSignIn": {
-					"body": "Jos tämä video vaatii YouTube-tilin, kirjaudu sisään Tutki-näkymässä ja yritä uudelleen. Arroxy käyttää tuota kirjautumista vain, kun lataus sitä tarvitsee.",
+					"body": "Jos tämä video vaatii YouTube-tilin, kirjaudu sisään Tutki-näkymässä ja yritä uudelleen. Creelbox käyttää tuota kirjautumista vain, kun lataus sitä tarvitsee.",
 					"cta": "Kirjaudu Tutki-näkymässä",
 					"heading": "Tämä video voi vaatia YouTube-tilin"
 				},
 				"exploreSignedIn": {
-					"body": "Jos tämä video vaatii tilin, Arroxy käyttää Tutki-kirjautumistasi automaattisesti. Video voi olla poissa käytöstä jostain muusta syystä.",
+					"body": "Jos tämä video vaatii tilin, Creelbox käyttää Tutki-kirjautumistasi automaattisesti. Video voi olla poissa käytöstä jostain muusta syystä.",
 					"heading": "Kirjautunut Tutki-näkymään"
 				},
 				"exploreSite": {
 					"heading": "Tämä linkki voi vaatia tilin sivustolla {{host}}",
 					"offerBody": "Kirjaudu sivustolle {{host}} Tutki-näkymässä ja yritä sitten uudelleen.",
-					"signInBody": "Kirjaudu sivustolle {{host}} Tutki-näkymässä ja yritä sitten uudelleen. Arroxy käyttää tuota kirjautumista vain, kun lataus sitä tarvitsee."
+					"signInBody": "Kirjaudu sivustolle {{host}} Tutki-näkymässä ja yritä sitten uudelleen. Creelbox käyttää tuota kirjautumista vain, kun lataus sitä tarvitsee."
 				},
 				"heading": "Evästeet voivat olla syynä",
 				"needsCookies": {
-					"body": "Arroxy ei päässyt käsiksi tähän videoon ilman todennusta. Määritä evästeet lisäasetuksissa – osoita selain, johon olet jo kirjautunut, tai tuo cookies.txt-tiedosto.",
+					"body": "Creelbox ei päässyt käsiksi tähän videoon ilman todennusta. Määritä evästeet lisäasetuksissa – osoita selain, johon olet jo kirjautunut, tai tuo cookies.txt-tiedosto.",
 					"heading": "Tämä sivusto vaatii kirjautumisen"
 				},
 				"openSettingsCta": "Avaa evästeasetukset",
@@ -1016,7 +1016,7 @@
 				"sessionNote": "Sivusto {{site}} voi pitää tämän rajoituksen voimassa jopa tunnin.",
 				"tryNowCta": "Yritä nyt",
 				"waitOver": "Odotus on ohi, joten voit yrittää uudelleen.",
-				"waitUntil": "Arroxy odottaa kello {{time}} asti, ennen kuin ottaa uudelleen yhteyttä sivustoon {{site}}, jotta rajoitus ehtii purkautua."
+				"waitUntil": "Creelbox odottaa kello {{time}} asti, ennen kuin ottaa uudelleen yhteyttä sivustoon {{site}}, jotta rajoitus ehtii purkautua."
 			},
 			"resolutionUnknown": "Tuntematon tarkkuus",
 			"savesAs": {
@@ -1534,12 +1534,12 @@
 				"unit": "latausta"
 			},
 			"concurrentProbes": {
-				"description": "Kuinka monen linkin tiedot Arroxy hakee samaan aikaan ennen lataamista. Pienempi määrä on hellävaraisempi sivustoille, jotka estävät kuormitetut yhteydet. Ohjatussa latauksessa avaamasi linkki menee aina ensimmäisenä.",
+				"description": "Kuinka monen linkin tiedot Creelbox hakee samaan aikaan ennen lataamista. Pienempi määrä on hellävaraisempi sivustoille, jotka estävät kuormitetut yhteydet. Ohjatussa latauksessa avaamasi linkki menee aina ensimmäisenä.",
 				"label": "Samanaikaisesti tarkistettavat linkit",
 				"unit": "linkkiä"
 			},
 			"cookies": {
-				"banWarning": "Sivustot kuten YouTube voivat merkitä – ja joskus estää – tilejä, joiden evästeitä Arroxyn kaltaiset latausohjelmat käyttävät. Käytä mahdollisuuksien mukaan kertakäyttötiliä.",
+				"banWarning": "Sivustot kuten YouTube voivat merkitä – ja joskus estää – tilejä, joiden evästeitä Creelboxn kaltaiset latausohjelmat käyttävät. Käytä mahdollisuuksien mukaan kertakäyttötiliä.",
 				"browserHelp": "Lukee evästeet suoraan selaimesta. Selaimen on oltava suljettuna Chromium-pohjaisilla selaimilla.",
 				"browserLabel": "Selain",
 				"browserPlaceholder": "Valitse selain…",
@@ -1588,7 +1588,7 @@
 					"video": "Videot",
 					"videoPlaylist": "Videosoittolistat"
 				},
-				"heading": "Mitä Arroxy voi ladata",
+				"heading": "Mitä Creelbox voi ladata",
 				"youtube": {
 					"channel": "Kanavat",
 					"heading": "YouTube",
@@ -1607,11 +1607,11 @@
 				"globalLabel": "Yleinen pikanäppäin",
 				"recording": "Paina näppäimiä…",
 				"reset": "Palauta oletus",
-				"sectionDescription": "Lataa mikä tahansa kopioimasi linkki mistä tahansa sovelluksesta avaamatta Arroxya.",
+				"sectionDescription": "Lataa mikä tahansa kopioimasi linkki mistä tahansa sovelluksesta avaamatta Creelboxa.",
 				"sectionTitle": "Yleinen pikanäppäin",
 				"test": "Testaa",
 				"toggle": "Ota yleinen pikanäppäin käyttöön",
-				"toggleDescriptionDetail": "Kopioi videolinkki missä tahansa sovelluksessa ja paina pikanäppäintä: Arroxy lisää sen jonoon aktiivisella profiililla ilman ikkunan vaihtamista. Soittolistan videoon osoittava linkki lataa videon."
+				"toggleDescriptionDetail": "Kopioi videolinkki missä tahansa sovelluksessa ja paina pikanäppäintä: Creelbox lisää sen jonoon aktiivisella profiililla ilman ikkunan vaihtamista. Soittolistan videoon osoittava linkki lataa videon."
 			},
 			"interactiveDownload": "Ohjattu lataus",
 			"interactiveDownloadAsks": "Ohjattu lataus…",
@@ -1626,7 +1626,7 @@
 			},
 			"mascotBusy": "Ladataan taustalla… osaan tehdä montaa asiaa yhtä aikaa 😎",
 			"mascotCollection": "Pikalataus lisää ladatut kohteet jonoon profiililla {{profileName}}. Ohjatussa voit ensin tarkastella tai valita kohteita.",
-			"mascotIdle": "Pudota linkki ja anna Arroxyn hoitaa loput ✨",
+			"mascotIdle": "Pudota linkki ja anna Creelboxn hoitaa loput ✨",
 			"mascotSingle": "Pikalataus aloittaa yhden latauksen profiililla {{profileName}}. Käytä Ohjattua kertaluonteisiin muutoksiin.",
 			"mascotVideoInList": "Tämä linkki osoittaa videoon ja listaan, jossa se on: lataa vain video tai lista.",
 			"nativeAudioPreference": {
@@ -1636,7 +1636,7 @@
 				"surround": "Suosi surroundia / Dolbya"
 			},
 			"networkPacing": {
-				"description": "Lisää pieniä odotuksia jokaisen latauksen aikana, jotta Arroxy ei kuormita sivustoa liian aggressiivisesti. Arvot ovat sekunteja.",
+				"description": "Lisää pieniä odotuksia jokaisen latauksen aikana, jotta Creelbox ei kuormita sivustoa liian aggressiivisesti. Arvot ovat sekunteja.",
 				"fields": {
 					"maxSleepInterval": "Tauko ennen median alkua: enintään",
 					"sleepInterval": "Tauko ennen median alkua: vähintään",
@@ -1644,7 +1644,7 @@
 					"sleepSubtitles": "Odotus ennen tekstitystiedostoja"
 				},
 				"heading": "Hellävaraiset lataukset",
-				"presetLabel": "Kuinka varovainen Arroxyn pitäisi olla?",
+				"presetLabel": "Kuinka varovainen Creelboxn pitäisi olla?",
 				"presets": {
 					"balanced": "Tasapainoinen",
 					"careful": "Varovainen",
@@ -1657,15 +1657,15 @@
 					"balanced": "Oletus. Lisää lyhyitä taukoja pyyntöjen välille ja ennen median alkua.",
 					"careful": "Lisää pidempiä taukoja suurille soittolistoille tai verkoille, jotka törmäävät usein rajoituksiin.",
 					"custom": "Säädä latauskohtaiset lisäasetukset itse.",
-					"off": "Käyttää vain pieniä perustaukoja, jotka Arroxy pitää mediaa ja tekstityksiä varten."
+					"off": "Käyttää vain pieniä perustaukoja, jotka Creelbox pitää mediaa ja tekstityksiä varten."
 				},
 				"units": {
 					"seconds": "s"
 				}
 			},
 			"openedLink": {
-				"added": "Linkki avattu Arroxyssa",
-				"replaced": "Korvattu Arroxyssa avatulla linkillä"
+				"added": "Linkki avattu Creelboxssa",
+				"replaced": "Korvattu Creelboxssa avatulla linkillä"
 			},
 			"pasteLink": "Liitä linkki",
 			"placeholder": "https://...",
@@ -1677,7 +1677,7 @@
 				"customDialogSave": "Tallenna raja",
 				"customDialogTitle": "Mukautettu soittolistan tarkistusraja",
 				"customValue": "Mukautettu: {{count}} kohdetta",
-				"description": "Enimmäismäärä kohteita, jotka Arroxy lataa, kun soittolista, kanava tai hakutulos avataan.",
+				"description": "Enimmäismäärä kohteita, jotka Creelbox lataa, kun soittolista, kanava tai hakutulos avataan.",
 				"invalid": "Käytä kokonaislukua väliltä 1–5000",
 				"label": "Tarkistettavat soittolistan kohteet",
 				"option": "{{count}} kohdetta"
@@ -1689,7 +1689,7 @@
 				"applyReload": "Käytä ja lataa uudelleen",
 				"cancel": "Peruuta",
 				"change": "Muuta",
-				"dialogDescription": "Valitse, mitä Arroxy lataa tästä soittolistasta.",
+				"dialogDescription": "Valitse, mitä Creelbox lataa tästä soittolistasta.",
 				"dialogTitle": "Soittolistan rajaus",
 				"emptyTitle": "Tässä rajauksessa ei ole videoita",
 				"first": "Ensimmäiset",
@@ -1775,7 +1775,7 @@
 			"quickSingleOnly": "Aloita liittämällä video-, soittolista-, kanava- tai haku-URL.",
 			"reports": {
 				"toggle": "Lähetä nimettömiä sykeraportteja ja asennusraportteja",
-				"toggleDescription": "Ei seurantaa. Kerran päivässä nimetön syke lähettää sovellusversion, asennuskanavan, käyttöjärjestelmän, kielen, maan ja suunnilleen sen, kuinka kauan sitten Arroxy asennettiin, jotta voimme laskea aktiiviset ja uudet käyttäjät. Kun Arroxy asentaa tai päivittää latausmoottorin tai mediatyökalut, se raportoi myös, onnistuiko se ja suunnilleen kuinka kauan se kesti. Ei tunnuksia, URL-osoitteita, videoiden nimiä eikä tiedostonimiä."
+				"toggleDescription": "Ei seurantaa. Kerran päivässä nimetön syke lähettää sovellusversion, asennuskanavan, käyttöjärjestelmän, kielen, maan ja suunnilleen sen, kuinka kauan sitten Creelbox asennettiin, jotta voimme laskea aktiiviset ja uudet käyttäjät. Kun Creelbox asentaa tai päivittää latausmoottorin tai mediatyökalut, se raportoi myös, onnistuiko se ja suunnilleen kuinka kauan se kesti. Ei tunnuksia, URL-osoitteita, videoiden nimiä eikä tiedostonimiä."
 			},
 			"settings": {
 				"behaviorDescription": "Yleinen toiminta, joka vaikuttaa myös profiilipohjaisiin latauksiin.",
@@ -1793,9 +1793,9 @@
 				},
 				"modeDescription": "Molemmat tyylit ovat saatavilla vaaleina ja tummina.",
 				"modeLabel": "Tyyli",
-				"panelDescription": "Arroxyn ulkoasu. Vaihda vaalean ja tumman välillä alatunnisteessa.",
+				"panelDescription": "Creelboxn ulkoasu. Vaihda vaalean ja tumman välillä alatunnisteessa.",
 				"panelTitle": "Ulkoasu",
-				"unavailableNotice": "{{style}} vaatii grafiikkakiihdytyksen, joka ei ole nyt käytettävissä, joten Arroxy näyttää tyylin {{fallback}}."
+				"unavailableNotice": "{{style}} vaatii grafiikkakiihdytyksen, joka ei ole nyt käytettävissä, joten Creelbox näyttää tyylin {{fallback}}."
 			},
 			"tabs": {
 				"profiles": "Profiilit",

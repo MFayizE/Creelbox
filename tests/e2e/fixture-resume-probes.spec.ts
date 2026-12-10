@@ -61,8 +61,8 @@ test('links still being checked at quit are checked again on the next launch, tw
 			settings: settings => {
 				settings.common.concurrentProbes = LIMIT
 			},
-			userDataPrefix: 'arroxy-fixture-resume-probes-user-',
-			outputPrefix: 'arroxy-fixture-resume-probes-out-'
+			userDataPrefix: 'creelbox-fixture-resume-probes-user-',
+			outputPrefix: 'creelbox-fixture-resume-probes-out-'
 		},
 		async ({page, urls, fixtureServer, files, relaunch}) => {
 			for (const id of videoIds) await quickDownloadFromUrlTab(page, urls.video(id))

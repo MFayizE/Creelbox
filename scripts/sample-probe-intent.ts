@@ -53,7 +53,7 @@ async function freshUrls(): Promise<string[]> {
 const {urls: given, keepDir} = parseSampleArgs(process.argv.slice(2))
 const urls = given.length > 0 ? given.slice(0, MAX_PROBES) : await freshUrls()
 
-const privateDir = await mkdtemp(path.join(tmpdir(), 'arroxy-probe-intent-'))
+const privateDir = await mkdtemp(path.join(tmpdir(), 'creelbox-probe-intent-'))
 const noSignIn = (): Promise<string> => Promise.reject(new Error('sampled videos are probed signed out'))
 let broken = 0
 let failed = 0

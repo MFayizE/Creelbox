@@ -7,12 +7,12 @@ import {internalCheckoutDir, internalRepoUrl, linkInternalDir, worktreePaths} fr
 
 describe('internalRepoUrl', () => {
 	it('keeps the SSH host alias and owner of the public remote', () => {
-		expect(internalRepoUrl('git@github-orionus:antonio-orionus/Arroxy.git')).toBe('git@github-orionus:antonio-orionus/arroxy-internal.git')
+		expect(internalRepoUrl('git@github-orionus:MFayizE/Creelbox.git')).toBe('git@github-orionus:MFayizE/creelbox-internal.git')
 	})
 
 	it('handles HTTPS remotes with or without the .git suffix', () => {
-		expect(internalRepoUrl('https://github.com/antonio-orionus/Arroxy.git')).toBe('https://github.com/antonio-orionus/arroxy-internal.git')
-		expect(internalRepoUrl('https://github.com/antonio-orionus/Arroxy')).toBe('https://github.com/antonio-orionus/arroxy-internal.git')
+		expect(internalRepoUrl('https://github.com/MFayizE/Creelbox.git')).toBe('https://github.com/MFayizE/creelbox-internal.git')
+		expect(internalRepoUrl('https://github.com/MFayizE/Creelbox')).toBe('https://github.com/MFayizE/creelbox-internal.git')
 	})
 
 	it('returns null for a remote it cannot parse', () => {
@@ -22,8 +22,8 @@ describe('internalRepoUrl', () => {
 
 describe('worktreePaths', () => {
 	it('lists every worktree in git worktree list --porcelain output', () => {
-		const porcelain = 'worktree /code/arroxy\nHEAD abc\nbranch refs/heads/main\n\nworktree /code/arroxy/.worktrees/a b\nHEAD def\ndetached\n'
-		expect(worktreePaths(porcelain)).toEqual(['/code/arroxy', '/code/arroxy/.worktrees/a b'])
+		const porcelain = 'worktree /code/creelbox\nHEAD abc\nbranch refs/heads/main\n\nworktree /code/creelbox/.worktrees/a b\nHEAD def\ndetached\n'
+		expect(worktreePaths(porcelain)).toEqual(['/code/creelbox', '/code/creelbox/.worktrees/a b'])
 	})
 })
 
@@ -32,7 +32,7 @@ describe('internalCheckoutDir', () => {
 	// returned filesystem path does.
 	it('puts the clone next to the main checkout, whichever worktree asks', () => {
 		const owner = join(tmpdir(), 'code', 'owner')
-		expect(internalCheckoutDir(join(owner, 'arroxy', '.git'))).toBe(join(owner, 'arroxy-internal'))
+		expect(internalCheckoutDir(join(owner, 'creelbox', '.git'))).toBe(join(owner, 'creelbox-internal'))
 	})
 })
 
@@ -43,7 +43,7 @@ describe('linkInternalDir', () => {
 	beforeEach(async () => {
 		const base = await mkdtemp(join(tmpdir(), 'internal-docs-'))
 		root = join(base, 'checkout')
-		target = join(base, 'arroxy-internal')
+		target = join(base, 'creelbox-internal')
 		await mkdir(root)
 		await mkdir(target)
 	})

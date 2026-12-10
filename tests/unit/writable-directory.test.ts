@@ -10,7 +10,7 @@ const canDenyWrites = process.platform !== 'win32' && process.getuid?.() !== 0
 let root: string
 
 beforeEach(async () => {
-	root = await mkdtemp(join(tmpdir(), 'arroxy-writable-'))
+	root = await mkdtemp(join(tmpdir(), 'creelbox-writable-'))
 })
 
 afterEach(async () => {

@@ -10,7 +10,7 @@ export const SUBTITLE_SOURCE_LABEL_KEYS = {
 } as const satisfies Record<DownloadProfileSubtitleSource, string>
 
 // An `-orig` key is YouTube's caption of the spoken language, the only
-// automatic caption Arroxy keeps there. yt-dlp names it "English (Original)",
+// automatic caption Creelbox keeps there. yt-dlp names it "English (Original)",
 // which next to the Auto badge reads as the uploaded track, so it never takes
 // that name.
 const ORIGINAL_CAPTION_SUFFIX = '-orig'

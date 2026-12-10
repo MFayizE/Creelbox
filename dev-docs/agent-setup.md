@@ -1,6 +1,6 @@
 # Agent setup
 
-How to run Arroxy with any coding agent without the repo depending on one.
+How to run Creelbox with any coding agent without the repo depending on one.
 
 | Lives in | Role |
 | --- | --- |
@@ -8,7 +8,7 @@ How to run Arroxy with any coding agent without the repo depending on one.
 | `.agents/skills/`, `skills-lock.json` | Project-owned skills (tracked) and third-party skills (restored) |
 | `.agents/mcp.json` | MCP servers, declared once |
 | `scripts/agents-sync.ts` | Generates the per-tool adapters below |
-| `scripts/internal-docs.ts` | Links `.internal` to the maintainer-only `arroxy-internal` clone (`internal:sync`, `internal:save`) |
+| `scripts/internal-docs.ts` | Links `.internal` to the maintainer-only `creelbox-internal` clone (`internal:sync`, `internal:save`) |
 
 ## Layers
 
@@ -23,7 +23,7 @@ How to run Arroxy with any coding agent without the repo depending on one.
    | `.internal/AGENTS.md` (untracked) | `CLAUDE.local.md` symlink | copied into `developer_instructions` in `.codex/config.toml` | `instructions` in `opencode.jsonc` |
    | `.internal/skills/*` (untracked) | links in `.agents/skills/`, then `.claude/skills/` | read through `.agents/skills/` | read through `.agents/skills/` |
 
-   `.internal/AGENTS.md` is the maintainer's personal layer: how he works on Arroxy, kept in the private repo so it changes without a PR, and loaded at session start like `AGENTS.md`. Its private skills, if any, are linked in beside the tracked ones; a tracked skill of the same name wins. The repo never depends on it, and without it these adapters are simply not written. Codex cannot include a file, so it gets a copy: `internal:sync` and `internal:save` rerun `agents:sync` to refresh it.
+   `.internal/AGENTS.md` is the maintainer's personal layer: how he works on Creelbox, kept in the private repo so it changes without a PR, and loaded at session start like `AGENTS.md`. Its private skills, if any, are linked in beside the tracked ones; a tracked skill of the same name wins. The repo never depends on it, and without it these adapters are simply not written. Codex cannot include a file, so it gets a copy: `internal:sync` and `internal:save` rerun `agents:sync` to refresh it.
 
    OpenCode also scans `.claude/skills/`, so it logs a harmless `duplicate skill name` warning for skills reached both ways.
 

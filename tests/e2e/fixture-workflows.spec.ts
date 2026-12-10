@@ -46,8 +46,8 @@ test('Electron download keeps a title and folder full of expansion characters as
 
 	await withFixtureProductApp(
 		{
-			userDataPrefix: 'arroxy-fixture-literal-user-',
-			outputPrefix: 'arroxy-fixture-literal-out-',
+			userDataPrefix: 'creelbox-fixture-literal-user-',
+			outputPrefix: 'creelbox-fixture-literal-out-',
 			settings: settings => {
 				const folder = path.join(settings.common.defaultOutputDir, folderName)
 				fs.mkdirSync(folder, {recursive: true})
@@ -77,8 +77,8 @@ test('Electron quick download applies the active Download Profile to a fixture v
 
 	await withFixtureProductApp(
 		{
-			userDataPrefix: 'arroxy-fixture-profile-quick-user-',
-			outputPrefix: 'arroxy-fixture-profile-quick-out-',
+			userDataPrefix: 'creelbox-fixture-profile-quick-user-',
+			outputPrefix: 'creelbox-fixture-profile-quick-out-',
 			settings: settings => {
 				configureSmallFileQuickProfile(settings)
 			}
@@ -102,7 +102,7 @@ test('Electron quick download applies the active Download Profile to a fixture v
 })
 
 // Risk: yt-dlp reads a yt-dlp.conf from the download folder it is handed and
-// applies it on top of Arroxy's own flags. One planted there (here: simulate,
+// applies it on top of Creelbox's own flags. One planted there (here: simulate,
 // so nothing is saved) must not change the download.
 test('Electron quick download ignores a yt-dlp.conf in the download folder', async () => {
 	test.setTimeout(140_000)
@@ -110,8 +110,8 @@ test('Electron quick download ignores a yt-dlp.conf in the download folder', asy
 
 	await withFixtureProductApp(
 		{
-			userDataPrefix: 'arroxy-fixture-planted-config-user-',
-			outputPrefix: 'arroxy-fixture-planted-config-out-',
+			userDataPrefix: 'creelbox-fixture-planted-config-user-',
+			outputPrefix: 'creelbox-fixture-planted-config-out-',
 			settings: settings => {
 				configureSmallFileQuickProfile(settings)
 			}
@@ -138,8 +138,8 @@ test('Electron quick download remuxes into the profile file type', async () => {
 
 	await withFixtureProductApp(
 		{
-			userDataPrefix: 'arroxy-fixture-profile-file-type-user-',
-			outputPrefix: 'arroxy-fixture-profile-file-type-out-',
+			userDataPrefix: 'creelbox-fixture-profile-file-type-user-',
+			outputPrefix: 'creelbox-fixture-profile-file-type-out-',
 			settings: settings => {
 				configureSmallFileQuickProfile(settings)
 				const [profile] = settings.profiles.overrides
@@ -166,7 +166,7 @@ test('Electron Interactive Download from the Format screen matches the profile Q
 	test.setTimeout(140_000)
 	const videoId = FIXTURE_VIDEO_IDS[7]
 
-	await withFixtureProductApp({userDataPrefix: 'arroxy-fixture-format-download-user-', outputPrefix: 'arroxy-fixture-format-download-out-', settings: configureSmallFileQuickProfile}, async ({page, outputDir, fixtureServer, urls, queue, files}) => {
+	await withFixtureProductApp({userDataPrefix: 'creelbox-fixture-format-download-user-', outputPrefix: 'creelbox-fixture-format-download-out-', settings: configureSmallFileQuickProfile}, async ({page, outputDir, fixtureServer, urls, queue, files}) => {
 		await page.locator('[data-testid="profiles-main-input"]').fill(urls.video(videoId))
 		await page.locator('[data-testid="profiles-interactive-download"]').click()
 		await expect(page.locator('[data-testid="step-formats"]')).toBeVisible({timeout: 60_000})
@@ -189,7 +189,7 @@ test('Electron Interactive Download saves as the file type chosen on the Format 
 	test.setTimeout(140_000)
 	const videoId = FIXTURE_VIDEO_IDS[7]
 
-	await withFixtureProductApp({userDataPrefix: 'arroxy-fixture-saves-as-user-', outputPrefix: 'arroxy-fixture-saves-as-out-', settings: configureSmallFileQuickProfile}, async ({page, userDataDir, outputDir, urls, queue, files}) => {
+	await withFixtureProductApp({userDataPrefix: 'creelbox-fixture-saves-as-user-', outputPrefix: 'creelbox-fixture-saves-as-out-', settings: configureSmallFileQuickProfile}, async ({page, userDataDir, outputDir, urls, queue, files}) => {
 		await page.locator('[data-testid="profiles-main-input"]').fill(urls.video(videoId))
 		await page.locator('[data-testid="profiles-interactive-download"]').click()
 		await expect(page.locator('[data-testid="step-formats"]')).toBeVisible({timeout: 60_000})
@@ -221,7 +221,7 @@ test('Electron Review edits apply to one download and can be saved as a profile'
 	test.setTimeout(160_000)
 	const videoId = FIXTURE_VIDEO_IDS[6]
 
-	await withFixtureProductApp({userDataPrefix: 'arroxy-fixture-review-save-user-', outputPrefix: 'arroxy-fixture-review-save-out-'}, async ({page, userDataDir, queue, files}) => {
+	await withFixtureProductApp({userDataPrefix: 'creelbox-fixture-review-save-user-', outputPrefix: 'creelbox-fixture-review-save-out-'}, async ({page, userDataDir, queue, files}) => {
 		await prepareSingleReview(page, videoId)
 		await page.locator('[data-testid="review-row-fileName-toggle"]').click()
 		await page.locator('[data-testid="review-filename-input"]').fill('{title} edited')
@@ -248,7 +248,7 @@ test('Electron Review edits apply to one download and can be saved as a profile'
 test('Electron Quick Download playlist queues entries and writes an ordered M3U', async () => {
 	test.setTimeout(220_000)
 
-	await withFixtureProductApp({userDataPrefix: 'arroxy-fixture-quick-playlist-user-', outputPrefix: 'arroxy-fixture-quick-playlist-out-', settings: configureSmallFileQuickProfile}, async ({page, outputDir, urls, files}) => {
+	await withFixtureProductApp({userDataPrefix: 'creelbox-fixture-quick-playlist-user-', outputPrefix: 'creelbox-fixture-quick-playlist-out-', settings: configureSmallFileQuickProfile}, async ({page, outputDir, urls, files}) => {
 		await page.locator('[data-testid="profiles-main-input"]').fill(urls.playlist())
 		await page.locator('[data-testid="profiles-quick-download"]').click()
 
@@ -268,7 +268,7 @@ test('Electron Quick Download playlist queues entries and writes an ordered M3U'
 test('Electron Quick Download playlist that repeats a video queues it once', async () => {
 	test.setTimeout(220_000)
 
-	await withFixtureProductApp({userDataPrefix: 'arroxy-fixture-quick-repeat-user-', outputPrefix: 'arroxy-fixture-quick-repeat-out-', settings: configureSmallFileQuickProfile}, async ({page, outputDir, urls, files}) => {
+	await withFixtureProductApp({userDataPrefix: 'creelbox-fixture-quick-repeat-user-', outputPrefix: 'creelbox-fixture-quick-repeat-out-', settings: configureSmallFileQuickProfile}, async ({page, outputDir, urls, files}) => {
 		expect(FIXTURE_REPEATED_PLAYLIST_VIDEO_IDS.length).toBeGreaterThan(FIXTURE_REPEATED_PLAYLIST_UNIQUE_VIDEO_IDS.length)
 		await page.locator('[data-testid="profiles-main-input"]').fill(urls.repeatedPlaylist())
 		await page.locator('[data-testid="profiles-quick-download"]').click()
@@ -297,7 +297,7 @@ test('Electron Quick Download of a playlist that overlaps the queue adds only th
 	expect(skippedCount).toBe(2)
 	expect(newVideoIds).toHaveLength(1)
 
-	await withFixtureProductApp({userDataPrefix: 'arroxy-fixture-quick-overlap-user-', outputPrefix: 'arroxy-fixture-quick-overlap-out-', settings: configureSmallFileQuickProfile}, async ({page, outputDir, urls, files}) => {
+	await withFixtureProductApp({userDataPrefix: 'creelbox-fixture-quick-overlap-user-', outputPrefix: 'creelbox-fixture-quick-overlap-out-', settings: configureSmallFileQuickProfile}, async ({page, outputDir, urls, files}) => {
 		const rows = page.locator('[data-testid^="queue-manager-row-"]')
 		await page.locator('[data-testid="profiles-main-input"]').fill(urls.playlist())
 		await page.locator('[data-testid="profiles-quick-download"]').click()
@@ -336,8 +336,8 @@ test('Electron Quick Download of a capped playlist queues every video when the r
 
 	await withFixtureProductApp(
 		{
-			userDataPrefix: 'arroxy-fixture-quick-playlist-cap-retry-user-',
-			outputPrefix: 'arroxy-fixture-quick-playlist-cap-retry-out-',
+			userDataPrefix: 'creelbox-fixture-quick-playlist-cap-retry-user-',
+			outputPrefix: 'creelbox-fixture-quick-playlist-cap-retry-out-',
 			settings: settings => {
 				configureSmallFileQuickProfile(settings)
 				settings.common.playlistProbeLimit = 2
@@ -364,7 +364,7 @@ test('Electron full single-video wizard completes media and sidecar subtitles', 
 	test.setTimeout(180_000)
 	const videoId = FIXTURE_VIDEO_IDS[8]
 
-	await withFixtureProductApp({userDataPrefix: 'arroxy-fixture-full-single-user-', outputPrefix: 'arroxy-fixture-full-single-out-'}, async ({page, fixtureServer, queue, files}) => {
+	await withFixtureProductApp({userDataPrefix: 'creelbox-fixture-full-single-user-', outputPrefix: 'creelbox-fixture-full-single-out-'}, async ({page, fixtureServer, queue, files}) => {
 		await prepareSingleReview(page, videoId, 'english')
 		await page.locator('[data-testid="btn-download"]').click()
 		await queue.expectStatus('Fixture Video 9', 'done', 140_000)
@@ -381,7 +381,7 @@ test('Electron full single-video wizard completes media and sidecar subtitles', 
 test('Electron true playlist URL queues entries and writes an ordered M3U', async () => {
 	test.setTimeout(220_000)
 
-	await withFixtureProductApp({userDataPrefix: 'arroxy-fixture-playlist-user-', outputPrefix: 'arroxy-fixture-playlist-out-'}, async ({page, outputDir, urls, files}) => {
+	await withFixtureProductApp({userDataPrefix: 'creelbox-fixture-playlist-user-', outputPrefix: 'creelbox-fixture-playlist-out-'}, async ({page, outputDir, urls, files}) => {
 		await preparePlaylistConfirm(page, urls.playlist())
 		await expect(page.locator('[data-testid="confirm-playlist"]')).toContainText('Fixture Playlist')
 		await expect(page.locator('[data-testid="confirm-items"]')).toContainText(String(FIXTURE_PLAYLIST_VIDEO_IDS.length))
@@ -405,7 +405,7 @@ test('Electron true playlist URL queues entries and writes an ordered M3U', asyn
 test('Electron bulk list expands a pasted playlist URL instead of queueing it whole', async () => {
 	test.setTimeout(240_000)
 
-	await withFixtureProductApp({userDataPrefix: 'arroxy-fixture-bulk-playlist-user-', outputPrefix: 'arroxy-fixture-bulk-playlist-out-'}, async ({app, page, outputDir, urls, files}) => {
+	await withFixtureProductApp({userDataPrefix: 'creelbox-fixture-bulk-playlist-user-', outputPrefix: 'creelbox-fixture-bulk-playlist-out-'}, async ({app, page, outputDir, urls, files}) => {
 		await startBulkFromClipboard(page, app, urls.playlist())
 		await expect(page.locator('[data-testid="bulk-url-valid-count"]')).toContainText('1')
 		await page.locator('[data-testid="bulk-url-confirm"]').click()
@@ -450,8 +450,8 @@ test('Electron bulk review cuts a pasted list at the load limit and says so', as
 
 	await withFixtureProductApp(
 		{
-			userDataPrefix: 'arroxy-fixture-bulk-capped-user-',
-			outputPrefix: 'arroxy-fixture-bulk-capped-out-',
+			userDataPrefix: 'creelbox-fixture-bulk-capped-user-',
+			outputPrefix: 'creelbox-fixture-bulk-capped-out-',
 			settings: settings => {
 				settings.common.playlistProbeLimit = limit
 			}
@@ -472,7 +472,7 @@ test('Electron bulk review cuts a pasted list at the load limit and says so', as
 test('Electron bulk metadata concurrency and back/next navigation reach completed queue files', async () => {
 	test.setTimeout(240_000)
 
-	await withFixtureProductApp({behavior: {metadataDelayMs: 2_000}, userDataPrefix: 'arroxy-fixture-electron-user-', outputPrefix: 'arroxy-fixture-electron-out-'}, async ({app, page, fixtureServer, urls, files}) => {
+	await withFixtureProductApp({behavior: {metadataDelayMs: 2_000}, userDataPrefix: 'creelbox-fixture-electron-user-', outputPrefix: 'creelbox-fixture-electron-out-'}, async ({app, page, fixtureServer, urls, files}) => {
 		const rawBulkText = [...urls.videos(FIXTURE_VIDEO_IDS), urls.video(FIXTURE_VIDEO_IDS[0])].join('\n')
 		await startBulkFromClipboard(page, app, rawBulkText)
 		await expect(page.locator('[data-testid="bulk-url-valid-count"]')).toContainText('10')
@@ -518,7 +518,7 @@ test('Electron bulk list downloads subtitles only when the Subtitles type is cho
 	test.setTimeout(180_000)
 	const videoIds = [FIXTURE_VIDEO_IDS[2], FIXTURE_VIDEO_IDS[3]] as const
 
-	await withFixtureProductApp({userDataPrefix: 'arroxy-fixture-bulk-subs-user-', outputPrefix: 'arroxy-fixture-bulk-subs-out-'}, async ({app, page, fixtureServer, urls, files}) => {
+	await withFixtureProductApp({userDataPrefix: 'creelbox-fixture-bulk-subs-user-', outputPrefix: 'creelbox-fixture-bulk-subs-out-'}, async ({app, page, fixtureServer, urls, files}) => {
 		await startBulkFromClipboard(page, app, urls.videos(videoIds).join('\n'))
 		await expect(page.locator('[data-testid="bulk-url-valid-count"]')).toContainText('2')
 		await page.locator('[data-testid="bulk-url-confirm"]').click()
@@ -567,7 +567,7 @@ for (const {source, button, expectedText, expectedTrack, unexpectedTrack} of [
 		test.setTimeout(180_000)
 		const videoIds = [FIXTURE_VIDEO_IDS[4], FIXTURE_VIDEO_IDS[5]] as const
 
-		await withFixtureProductApp({userDataPrefix: `arroxy-fixture-bulk-subs-${source}-user-`, outputPrefix: `arroxy-fixture-bulk-subs-${source}-out-`}, async ({app, page, fixtureServer, urls, files}) => {
+		await withFixtureProductApp({userDataPrefix: `creelbox-fixture-bulk-subs-${source}-user-`, outputPrefix: `creelbox-fixture-bulk-subs-${source}-out-`}, async ({app, page, fixtureServer, urls, files}) => {
 			await startBulkFromClipboard(page, app, urls.videos(videoIds).join('\n'))
 			await expect(page.locator('[data-testid="bulk-url-valid-count"]')).toContainText('2')
 			await page.locator('[data-testid="bulk-url-confirm"]').click()
@@ -611,8 +611,8 @@ test('Electron custom filename template names the downloaded file and never writ
 
 	await withFixtureProductApp(
 		{
-			userDataPrefix: 'arroxy-fixture-filename-template-user-',
-			outputPrefix: 'arroxy-fixture-filename-template-out-',
+			userDataPrefix: 'creelbox-fixture-filename-template-user-',
+			outputPrefix: 'creelbox-fixture-filename-template-out-',
 			settings: settings => {
 				configureSmallFileQuickProfile(settings)
 				// {date} is deliberately included: the fixture extractor supplies no
@@ -628,7 +628,7 @@ test('Electron custom filename template names the downloaded file and never writ
 
 			const profileOutputDir = smallFileProfileDir(outputDir)
 			const produced = files.mediaFiles('mp4', profileOutputDir).map(file => path.basename(file))
-			expect(produced).toEqual(['Arroxy Fixtures - Fixture Video 8.mp4'])
+			expect(produced).toEqual(['Creelbox Fixtures - Fixture Video 8.mp4'])
 		}
 	)
 })
@@ -647,8 +647,8 @@ test('Electron writes a filesystem-legal name for a title the filesystem cannot 
 
 	await withFixtureProductApp(
 		{
-			userDataPrefix: 'arroxy-fixture-awkward-title-user-',
-			outputPrefix: 'arroxy-fixture-awkward-title-out-',
+			userDataPrefix: 'creelbox-fixture-awkward-title-user-',
+			outputPrefix: 'creelbox-fixture-awkward-title-out-',
 			settings: settings => {
 				configureSmallFileQuickProfile(settings)
 				settings.common.filenameTemplate = '{title} [{id}]'
@@ -681,7 +681,7 @@ test('Electron writes a filesystem-legal name for a title the filesystem cannot 
 			// silently — the shrink ladder must spend the title, never the id.
 			expect(name).toContain(`[${AWKWARD_TITLE_VIDEO_ID}]`)
 
-			// Arroxy sanitized these before yt-dlp ever saw them, so the growing
+			// Creelbox sanitized these before yt-dlp ever saw them, so the growing
 			// substitutions never ran. Neither the raw characters nor the
 			// full-width forms yt-dlp would have produced appear on disk.
 			expect(name).not.toMatch(/[:|]/)
@@ -701,8 +701,8 @@ test('Electron filename template without {id} skips the M3U it could never match
 
 	await withFixtureProductApp(
 		{
-			userDataPrefix: 'arroxy-fixture-no-id-template-user-',
-			outputPrefix: 'arroxy-fixture-no-id-template-out-',
+			userDataPrefix: 'creelbox-fixture-no-id-template-user-',
+			outputPrefix: 'creelbox-fixture-no-id-template-out-',
 			settings: settings => {
 				settings.common.filenameTemplate = '{title}'
 			}
@@ -729,10 +729,10 @@ test('Electron nesting filename template sorts a playlist into folders without d
 
 	await withFixtureProductApp(
 		{
-			userDataPrefix: 'arroxy-fixture-nested-template-user-',
-			outputPrefix: 'arroxy-fixture-nested-template-out-',
+			userDataPrefix: 'creelbox-fixture-nested-template-user-',
+			outputPrefix: 'creelbox-fixture-nested-template-out-',
 			settings: settings => {
-				// The exact shape the feature request asked for, in Arroxy token syntax.
+				// The exact shape the feature request asked for, in Creelbox token syntax.
 				settings.common.filenameTemplate = '{playlist_title}/{playlist_index} - {title} [{id}]'
 			}
 		},
@@ -771,11 +771,11 @@ test('Electron filename template names a folder after the uploader for a single 
 
 	await withFixtureProductApp(
 		{
-			userDataPrefix: 'arroxy-fixture-uploader-dir-user-',
-			outputPrefix: 'arroxy-fixture-uploader-dir-out-',
+			userDataPrefix: 'creelbox-fixture-uploader-dir-user-',
+			outputPrefix: 'creelbox-fixture-uploader-dir-out-',
 			settings: settings => {
 				configureSmallFileQuickProfile(settings)
-				// {uploader} is resolved by Arroxy here, not yt-dlp, because it names a
+				// {uploader} is resolved by Creelbox here, not yt-dlp, because it names a
 				// directory the app must know before the download starts.
 				settings.common.filenameTemplate = '{uploader}/{title}'
 			}
@@ -785,7 +785,7 @@ test('Electron filename template names a folder after the uploader for a single 
 			await page.locator('[data-testid="profiles-quick-download"]').click()
 			await queue.expectStatus('Fixture Video 8', 'done', 120_000)
 
-			const uploaderDir = path.join(smallFileProfileDir(outputDir), 'Arroxy Fixtures')
+			const uploaderDir = path.join(smallFileProfileDir(outputDir), 'Creelbox Fixtures')
 			const produced = files.mediaFiles('mp4', uploaderDir).map(file => path.basename(file))
 			expect(produced).toEqual(['Fixture Video 8.mp4'])
 		}
@@ -793,14 +793,14 @@ test('Electron filename template names a folder after the uploader for a single 
 })
 
 test('Electron files a music video by site, year, category and credits', async () => {
-	// Arroxy renders the folders from the probe, and binds the music fields into
+	// Creelbox renders the folders from the probe, and binds the music fields into
 	// the name; only a real download proves both land where the template says.
 	test.setTimeout(140_000)
 
 	await withFixtureProductApp(
 		{
-			userDataPrefix: 'arroxy-fixture-media-tokens-user-',
-			outputPrefix: 'arroxy-fixture-media-tokens-out-',
+			userDataPrefix: 'creelbox-fixture-media-tokens-user-',
+			outputPrefix: 'creelbox-fixture-media-tokens-out-',
 			settings: settings => {
 				configureSmallFileQuickProfile(settings)
 				settings.common.filenameTemplate = '{site}/{year}/{categories}/{artist} - {album} - {track} [{id}]'
@@ -823,8 +823,8 @@ test('Electron nesting template collapses the folder when the flat playlist prob
 
 	await withFixtureProductApp(
 		{
-			userDataPrefix: 'arroxy-fixture-collapse-user-',
-			outputPrefix: 'arroxy-fixture-collapse-out-',
+			userDataPrefix: 'creelbox-fixture-collapse-user-',
+			outputPrefix: 'creelbox-fixture-collapse-out-',
 			settings: settings => {
 				// The fixture playlist supplies no per-entry uploader — the real sparse
 				// case. The folder must collapse rather than become 'NA' or empty.
@@ -839,7 +839,7 @@ test('Electron nesting template collapses the folder when the flat playlist prob
 			await expect(page.locator('[data-testid^="queue-manager-row-"][data-status="done"]')).toHaveCount(FIXTURE_PLAYLIST_VIDEO_IDS.length, {timeout: 160_000})
 
 			files.expectMp4Count(FIXTURE_PLAYLIST_VIDEO_IDS.length, outputDir)
-			for (const stray of ['NA', 'Arroxy Fixtures', 'Playlist']) {
+			for (const stray of ['NA', 'Creelbox Fixtures', 'Playlist']) {
 				expect(fs.existsSync(path.join(outputDir, stray))).toBe(false)
 			}
 		}

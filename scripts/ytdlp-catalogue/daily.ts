@@ -21,7 +21,7 @@ const CATALOGUE = 'ytdlp-catalogue.json'
 
 const README = `# yt-dlp message catalogue
 
-Written by \`.github/workflows/ytdlp-catalogue.yml\` on Arroxy's \`main\`; never edit by hand.
+Written by \`.github/workflows/ytdlp-catalogue.yml\` on Creelbox's \`main\`; never edit by hand.
 
 - \`ytdlp-catalogue.json\`: every message site in the yt-dlp commit the runtime manifest pins, with its labels and the rule behind each (one site per line).
 - \`coverage/<version>.md\`: what is labelled, what changed since the previous pin, and what drifts.

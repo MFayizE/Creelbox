@@ -23,7 +23,7 @@ import {probeElectronNodeRuntime} from '@main/services/ytDlpJsRuntime.js'
 
 const URL = 'https://www.youtube.com/watch?v=test'
 const OUTPUT_DIR = '/downloads'
-const TEMP_DIR = '/downloads/.arroxy-temp/abcd1234'
+const TEMP_DIR = '/downloads/.creelbox-temp/abcd1234'
 
 function makeFakeProcess(exitCode = 0) {
 	const proc = Object.assign(new EventEmitter(), {stdout: new EventEmitter(), stderr: new EventEmitter(), kill: vi.fn()})
@@ -52,7 +52,7 @@ function subtitleRequest(format: 'srt' | 'vtt'): YtDlpRequest {
 
 beforeEach(() => {
 	vi.clearAllMocks()
-	vi.mocked(probeElectronNodeRuntime).mockResolvedValue({ok: true, runtime: {kind: 'electron-node', executablePath: '/mock/Arroxy', version: '24.16.0'}, output: 'v24.16.0'})
+	vi.mocked(probeElectronNodeRuntime).mockResolvedValue({ok: true, runtime: {kind: 'electron-node', executablePath: '/mock/Creelbox', version: '24.16.0'}, output: 'v24.16.0'})
 	vi.mocked(spawnYtDlp).mockReturnValue(makeFakeProcess(0) as never)
 })
 
@@ -64,7 +64,7 @@ describe('YtDlp — --paths temp dir (video)', () => {
 
 		expect(args.filter(arg => arg.startsWith('home:'))).toEqual([])
 		const tempIdx = args.indexOf('--paths')
-		expect(args[tempIdx + 1]).toBe('temp:./.arroxy-temp/abcd1234/')
+		expect(args[tempIdx + 1]).toBe('temp:./.creelbox-temp/abcd1234/')
 	})
 
 	it('when tempDir provided: -o template has no directory prefix', async () => {
@@ -95,7 +95,7 @@ describe('YtDlp — --paths temp dir (video+embed)', () => {
 		await makeYtDlp().run(mediaRequest({tempDir: TEMP_DIR, subtitleLanguages: ['en']}))
 		const args = getArgs()
 		expect(args.filter(arg => arg.startsWith('home:'))).toEqual([])
-		expect(args[args.indexOf('--paths') + 1]).toBe('temp:./.arroxy-temp/abcd1234/')
+		expect(args[args.indexOf('--paths') + 1]).toBe('temp:./.creelbox-temp/abcd1234/')
 	})
 })
 

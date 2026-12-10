@@ -1,6 +1,6 @@
-# Arroxy
+# Creelbox
 
-Arroxy's coding standards, commands and gotchas, for anyone working in this repository — human or agent.
+Creelbox's coding standards, commands and gotchas, for anyone working in this repository — human or agent.
 
 ## Engineering Principles
 
@@ -13,7 +13,7 @@ Arroxy's coding standards, commands and gotchas, for anyone working in this repo
 
 ## Monorepo
 
-`src/` is the Electron app. `packages/*` are consumed via `workspace:*`, never cloned separately: `yt-dlp-bridge` and `ytdlp-errors` are published to npmjs.com **from this repo**; `arroxy-control` and `arroxy-mcp` are private, in-repo only. After touching one, run its gate (`bun run errors:check`, `bridge:check`, `control:check`, `mcp:check`). Each published one publishes on its own `<pkg>-v*` tag, never with the app or a push to `main`, so keep a package change off the critical path of an app fix that doesn't need it. Only the `release(packages): <pkg> <version>` PR writes a package's changelog.
+`src/` is the Electron app. `packages/*` are consumed via `workspace:*`, never cloned separately: `yt-dlp-bridge` and `ytdlp-errors` are published to npmjs.com **from this repo**; `creelbox-control` and `creelbox-mcp` are private, in-repo only. After touching one, run its gate (`bun run errors:check`, `bridge:check`, `control:check`, `mcp:check`). Each published one publishes on its own `<pkg>-v*` tag, never with the app or a push to `main`, so keep a package change off the critical path of an app fix that doesn't need it. Only the `release(packages): <pkg> <version>` PR writes a package's changelog.
 
 Sibling repos (site, runtime binaries, private notes, package-manager manifests) consume what this hub builds and hold no app code: [`dev-docs/README.md`](dev-docs/README.md#related-repositories).
 
@@ -42,7 +42,7 @@ Sibling repos (site, runtime binaries, private notes, package-manager manifests)
 
 ## Agent setup
 
-- **`.internal/`** (gitignored link to the private `arroxy-internal` repo, when you have access): read its `README.md`; edits ship with `bun run internal:save`, never in a PR, and tracked files never link into it.
+- **`.internal/`** (gitignored link to the private `creelbox-internal` repo, when you have access): read its `README.md`; edits ship with `bun run internal:save`, never in a PR, and tracked files never link into it.
 - **Issues** are public GitHub issues: what gets one and how, in [`docs/agents/issue-tracker.md`](docs/agents/issue-tracker.md); kind and state labels, mapped to the `triage` skill's roles, in [`docs/agents/triage-labels.md`](docs/agents/triage-labels.md).
 - **Agent config** is edited only in `AGENTS.md`, `GLOSSARY.md`, `.agents/` and `skills-lock.json`, then `bun run agents:sync`. Third-party skills come through the Skills CLI, never committed; tracked files never depend on a harness plugin. [`dev-docs/agent-setup.md`](dev-docs/agent-setup.md).
 
@@ -52,11 +52,11 @@ Sibling repos (site, runtime binaries, private notes, package-manager manifests)
 - **Vite+ (`vp`)** owns format, lint, tests, packaging, hooks and `check`; electron-vite owns Electron dev and build. Read `node_modules/vite-plus/docs` rather than guessing flags; contract and banned tools in [`dev-docs/tooling-contract.md`](dev-docs/tooling-contract.md).
 - **`bun run bootstrap` after any fresh clone or worktree;** `bun run doctor` shows readiness and dev URLs.
 - **`bun run test`, never `bun test`** (Bun's runner ignores the Vitest config). Single file, imports, mock gotchas: [tooling-contract.md#tests](dev-docs/tooling-contract.md#tests).
-- **Electron E2E opens a focus-stealing window:** on macOS and Windows always set `ARROXY_E2E_HEADLESS=1` (Linux uses `xvfb-run`), after `bun run build`, since suites launch `out/main/index.js`: `ARROXY_E2E_HEADLESS=1 bunx playwright test [spec] --config playwright.config.ts --workers=1`. [fixture-e2e.md#running-headless](dev-docs/fixture-e2e.md#running-headless).
+- **Electron E2E opens a focus-stealing window:** on macOS and Windows always set `CREELBOX_E2E_HEADLESS=1` (Linux uses `xvfb-run`), after `bun run build`, since suites launch `out/main/index.js`: `CREELBOX_E2E_HEADLESS=1 bunx playwright test [spec] --config playwright.config.ts --workers=1`. [fixture-e2e.md#running-headless](dev-docs/fixture-e2e.md#running-headless).
 
 ## Testing architecture
 
-A bug found through real user actions (paste, metadata, wizard, queue controls, pause/resume/cancel, file output) is verified through **Fixture Product E2E** (`ARROXY_E2E=1`), the acceptance owner for user workflows; component tests never stand in for it. Pure rules go to fast logic tests, visual states to the Scenario Workbench, boot/preload to Mock Electron smoke tests, live YouTube only to a tiny drift smoke. Read [`dev-docs/fixture-e2e.md`](dev-docs/fixture-e2e.md) before adding or reshaping a test.
+A bug found through real user actions (paste, metadata, wizard, queue controls, pause/resume/cancel, file output) is verified through **Fixture Product E2E** (`CREELBOX_E2E=1`), the acceptance owner for user workflows; component tests never stand in for it. Pure rules go to fast logic tests, visual states to the Scenario Workbench, boot/preload to Mock Electron smoke tests, live YouTube only to a tiny drift smoke. Read [`dev-docs/fixture-e2e.md`](dev-docs/fixture-e2e.md) before adding or reshaping a test.
 
 ## Visual debugging
 
@@ -64,7 +64,7 @@ Renderer-only: `bun run dev:mock`, URL from `bun run doctor`, `?scenario=<id>` f
 
 ## UI
 
-- **shadcn/ui (`base-nova`) first:** reuse or add a component (`bunx shadcn@latest add <name>`) and compose primitives (`Field`, `ToggleGroup`, `Card`, `Alert`, `Empty`, `Badge`…) before raw styled markup; custom primitives only when nothing fits or the behaviour is Arroxy-specific.
+- **shadcn/ui (`base-nova`) first:** reuse or add a component (`bunx shadcn@latest add <name>`) and compose primitives (`Field`, `ToggleGroup`, `Card`, `Alert`, `Empty`, `Badge`…) before raw styled markup; custom primitives only when nothing fits or the behaviour is Creelbox-specific.
 - **Never add Radix** (`@radix-ui/*`) or hand-roll `@base-ui/react/*` wrappers.
 - **Tokens and variants, never arbitrary values** (a ratchet test lets one-off counts only fall). One primary action per view is `<Button variant="glow">`, secondary actions `variant="outline"`, font Poppins only. Tokens, toggles, breakpoints: [`DESIGN.md`](DESIGN.md) §7.
 
@@ -96,4 +96,4 @@ Release builds bundle no third-party binaries: yt-dlp is fetched and updated at 
 
 ## READMEs
 
-`README.md` and `docs/readme/README.{lang}.md` are generated from `readme-src/`: never edit them or their `Last updated:` stamp. A PR adds strings to `en.mjs` only and never hardcodes the locale list or count; site copy lives in `arroxy-site`. [`dev-docs/readme-pipeline.md`](dev-docs/readme-pipeline.md).
+`README.md` and `docs/readme/README.{lang}.md` are generated from `readme-src/`: never edit them or their `Last updated:` stamp. A PR adds strings to `en.mjs` only and never hardcodes the locale list or count; site copy lives in `creelbox-site`. [`dev-docs/readme-pipeline.md`](dev-docs/readme-pipeline.md).

@@ -8,7 +8,7 @@ const firstExecutableMock = vi.hoisted(() => vi.fn())
 vi.mock('node:child_process', () => ({execFile: execFileMock}))
 vi.mock('@main/services/binary/BinaryProbe.js', () => ({whereOnPath: whereOnPathMock, firstExecutable: firstExecutableMock}))
 
-import {canMoveUnderHomebrew, installArroxyWithHomebrew, installFfmpegWithHomebrew, upgradeArroxyWithHomebrew} from '@main/services/binary/HomebrewRepair.js'
+import {canMoveUnderHomebrew, installCreelboxWithHomebrew, installFfmpegWithHomebrew, upgradeCreelboxWithHomebrew} from '@main/services/binary/HomebrewRepair.js'
 
 type ExecCallback = (err: Error | null, out?: {stdout: string; stderr: string}) => void
 
@@ -18,7 +18,7 @@ function stubPlatform(platform: NodeJS.Platform): void {
 
 // Stands in for brew: the install/upgrade command succeeds, and `brew list
 // --versions` reports whatever the cask looks like after it ran.
-function fakeBrew({installed = 'arroxy 0.5.3\n'}: {installed?: string} = {}): void {
+function fakeBrew({installed = 'creelbox 0.5.3\n'}: {installed?: string} = {}): void {
 	execFileMock.mockImplementation((_file: string, args: string[], _opts: unknown, cb: ExecCallback) => cb(null, {stdout: args[0] === 'list' ? installed : '', stderr: ''}))
 }
 
@@ -44,7 +44,7 @@ afterEach(() => {
 // (Downloads, ~/Applications) would be left behind and a relaunch would reopen
 // the stale one, so the switch is offered only to /Applications installs.
 describe('canMoveUnderHomebrew', () => {
-	const inApplications = '/Applications/Arroxy.app/Contents/MacOS/Arroxy'
+	const inApplications = '/Applications/Creelbox.app/Contents/MacOS/Creelbox'
 
 	it('is true for an /Applications install on a Mac with brew', async () => {
 		await expect(canMoveUnderHomebrew(inApplications)).resolves.toBe(true)
@@ -56,7 +56,7 @@ describe('canMoveUnderHomebrew', () => {
 		await expect(canMoveUnderHomebrew(inApplications)).resolves.toBe(false)
 	})
 
-	it.each(['/Users/me/Downloads/Arroxy.app/Contents/MacOS/Arroxy', '/Users/me/Applications/Arroxy.app/Contents/MacOS/Arroxy', '/Volumes/Arroxy/Arroxy.app/Contents/MacOS/Arroxy'])('is false for a copy running from %s, without looking for brew', async execPath => {
+	it.each(['/Users/me/Downloads/Creelbox.app/Contents/MacOS/Creelbox', '/Users/me/Applications/Creelbox.app/Contents/MacOS/Creelbox', '/Volumes/Creelbox/Creelbox.app/Contents/MacOS/Creelbox'])('is false for a copy running from %s, without looking for brew', async execPath => {
 		await expect(canMoveUnderHomebrew(execPath)).resolves.toBe(false)
 		expect(whereOnPathMock).not.toHaveBeenCalled()
 	})
@@ -71,11 +71,11 @@ describe('canMoveUnderHomebrew', () => {
 // `--adopt` cannot work for an update: it demands the installed app be
 // identical to the cask's. `--force` overwrites the old DMG-installed bundle
 // and registers the cask, so later updates run through Homebrew.
-describe('installArroxyWithHomebrew', () => {
-	it('runs `brew install --cask --force antonio-orionus/arroxy/arroxy` non-interactively with a fixed argv', async () => {
-		await installArroxyWithHomebrew('0.5.3')
+describe('installCreelboxWithHomebrew', () => {
+	it('runs `brew install --cask --force MFayizE/creelbox/creelbox` non-interactively with a fixed argv', async () => {
+		await installCreelboxWithHomebrew('0.5.3')
 
-		expect(commandCalls()).toEqual([['install', '--cask', '--force', 'antonio-orionus/arroxy/arroxy']])
+		expect(commandCalls()).toEqual([['install', '--cask', '--force', 'MFayizE/creelbox/creelbox']])
 		const [file, , opts] = execFileMock.mock.calls[0]
 		expect(file).toBe('/opt/homebrew/bin/brew')
 		expect(opts).toMatchObject({env: expect.objectContaining({NONINTERACTIVE: '1', HOMEBREW_NO_ANALYTICS: '1'})})
@@ -84,25 +84,25 @@ describe('installArroxyWithHomebrew', () => {
 	it('fails with guidance when Homebrew is not installed', async () => {
 		firstExecutableMock.mockResolvedValue(null)
 
-		await expect(installArroxyWithHomebrew('0.5.3')).rejects.toThrow(/Homebrew was not found/)
+		await expect(installCreelboxWithHomebrew('0.5.3')).rejects.toThrow(/Homebrew was not found/)
 		expect(execFileMock).not.toHaveBeenCalled()
 	})
 
 	it('refuses to run outside macOS', async () => {
 		stubPlatform('linux')
 
-		await expect(installArroxyWithHomebrew('0.5.3')).rejects.toThrow(/only available on macOS/)
+		await expect(installCreelboxWithHomebrew('0.5.3')).rejects.toThrow(/only available on macOS/)
 	})
 })
 
-describe('upgradeArroxyWithHomebrew', () => {
+describe('upgradeCreelboxWithHomebrew', () => {
 	// Homebrew refuses a cask from an untrusted tap by its short name; the
 	// fully qualified name trusts it first, so a cask installed before tap
 	// trust existed still upgrades.
-	it('runs `brew upgrade --cask antonio-orionus/arroxy/arroxy` non-interactively with a fixed argv', async () => {
-		await upgradeArroxyWithHomebrew('0.5.3')
+	it('runs `brew upgrade --cask MFayizE/creelbox/creelbox` non-interactively with a fixed argv', async () => {
+		await upgradeCreelboxWithHomebrew('0.5.3')
 
-		expect(commandCalls()).toEqual([['upgrade', '--cask', 'antonio-orionus/arroxy/arroxy']])
+		expect(commandCalls()).toEqual([['upgrade', '--cask', 'MFayizE/creelbox/creelbox']])
 		const [file, , opts] = execFileMock.mock.calls[0]
 		expect(file).toBe('/opt/homebrew/bin/brew')
 		expect(opts).toMatchObject({env: expect.objectContaining({NONINTERACTIVE: '1', HOMEBREW_NO_ANALYTICS: '1'}), timeout: expect.any(Number)})
@@ -111,21 +111,21 @@ describe('upgradeArroxyWithHomebrew', () => {
 	it('fails with guidance when Homebrew is not installed', async () => {
 		firstExecutableMock.mockResolvedValue(null)
 
-		await expect(upgradeArroxyWithHomebrew('0.5.3')).rejects.toThrow(/Homebrew was not found/)
+		await expect(upgradeCreelboxWithHomebrew('0.5.3')).rejects.toThrow(/Homebrew was not found/)
 		expect(execFileMock).not.toHaveBeenCalled()
 	})
 
 	it('refuses to run outside macOS', async () => {
 		stubPlatform('linux')
 
-		await expect(upgradeArroxyWithHomebrew('0.5.3')).rejects.toThrow(/only available on macOS/)
+		await expect(upgradeCreelboxWithHomebrew('0.5.3')).rejects.toThrow(/only available on macOS/)
 		expect(execFileMock).not.toHaveBeenCalled()
 	})
 
 	it('surfaces brew failures to the caller', async () => {
-		execFileMock.mockImplementation((_file: string, _args: string[], _opts: unknown, cb: ExecCallback) => cb(new Error('Error: Cask arroxy is not installed')))
+		execFileMock.mockImplementation((_file: string, _args: string[], _opts: unknown, cb: ExecCallback) => cb(new Error('Error: Cask creelbox is not installed')))
 
-		await expect(upgradeArroxyWithHomebrew('0.5.3')).rejects.toThrow(/not installed/)
+		await expect(upgradeCreelboxWithHomebrew('0.5.3')).rejects.toThrow(/not installed/)
 	})
 })
 
@@ -134,8 +134,8 @@ describe('upgradeArroxyWithHomebrew', () => {
 // cask, and `brew upgrade` then exits 0 with "latest version is already
 // installed": the app would relaunch into the version it was already on.
 describe.each([
-	['upgradeArroxyWithHomebrew', upgradeArroxyWithHomebrew],
-	['installArroxyWithHomebrew', installArroxyWithHomebrew]
+	['upgradeCreelboxWithHomebrew', upgradeCreelboxWithHomebrew],
+	['installCreelboxWithHomebrew', installCreelboxWithHomebrew]
 ])('%s freshness', (_name, run) => {
 	it('forces a tap refresh instead of trusting the 24 h throttle', async () => {
 		await run('0.5.3')
@@ -148,17 +148,17 @@ describe.each([
 		await run('0.5.3')
 
 		const listCall = execFileMock.mock.calls.find(call => (call[1] as string[])[0] === 'list')
-		expect(listCall?.[1]).toEqual(['list', '--cask', '--versions', 'arroxy'])
+		expect(listCall?.[1]).toEqual(['list', '--cask', '--versions', 'creelbox'])
 	})
 
 	it('accepts a cask that is already newer than the announced version', async () => {
-		fakeBrew({installed: 'arroxy 0.5.4\n'})
+		fakeBrew({installed: 'creelbox 0.5.4\n'})
 
 		await expect(run('0.5.3')).resolves.toBeUndefined()
 	})
 
 	it('rejects when brew succeeded but the cask is still older, so the app is not relaunched into it', async () => {
-		fakeBrew({installed: 'arroxy 0.5.2\n'})
+		fakeBrew({installed: 'creelbox 0.5.2\n'})
 
 		await expect(run('0.5.3')).rejects.toThrow(/0\.5\.2.*0\.5\.3|0\.5\.3.*0\.5\.2/)
 	})
@@ -170,13 +170,13 @@ describe.each([
 	})
 
 	it('compares versions numerically, not as text', async () => {
-		fakeBrew({installed: 'arroxy 0.5.10\n'})
+		fakeBrew({installed: 'creelbox 0.5.10\n'})
 
 		await expect(run('0.5.9')).resolves.toBeUndefined()
 	})
 
 	it('takes the newest of several listed cask versions', async () => {
-		fakeBrew({installed: 'arroxy 0.5.4 0.5.2\n'})
+		fakeBrew({installed: 'creelbox 0.5.4 0.5.2\n'})
 
 		await expect(run('0.5.3')).resolves.toBeUndefined()
 	})
@@ -187,10 +187,10 @@ describe.each([
 		['0.5.3.1', '0.5.3', true],
 		['0.5.2.9', '0.5.3', false]
 	])('compares a cask version %s that is not three-part against %s', async (installed, expected, accepted) => {
-		fakeBrew({installed: `arroxy ${installed}\n`})
+		fakeBrew({installed: `creelbox ${installed}\n`})
 
 		if (accepted) await expect(run(expected)).resolves.toBeUndefined()
-		else await expect(run(expected)).rejects.toThrow(`Homebrew has Arroxy ${installed} but ${expected}`)
+		else await expect(run(expected)).rejects.toThrow(`Homebrew has Creelbox ${installed} but ${expected}`)
 	})
 })
 
@@ -223,7 +223,7 @@ describe('installFfmpegWithHomebrew', () => {
 		await expect(installFfmpegWithHomebrew()).resolves.toEqual({ffmpegPath: BREW_FFMPEG, ffprobePath: BREW_FFPROBE})
 	})
 
-	// Pointing Arroxy at an ffmpeg without its matching ffprobe would leave the
+	// Pointing Creelbox at an ffmpeg without its matching ffprobe would leave the
 	// pair broken, so a half-found install is an error.
 	it('fails when brew leaves no ffprobe beside ffmpeg', async () => {
 		onPath({ffmpeg: BREW_FFMPEG})

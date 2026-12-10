@@ -44,11 +44,11 @@ jobs:
         shell: bash
         run: |
           if [ "$RUNNER_OS" = "macOS" ]; then
-            exe=$(find dist -name "Arroxy" -path "*/MacOS/Arroxy" | head -1)
+            exe=$(find dist -name "Creelbox" -path "*/MacOS/Creelbox" | head -1)
           elif [ "$RUNNER_OS" = "Windows" ]; then
-            exe="dist/win-unpacked/Arroxy.exe"
+            exe="dist/win-unpacked/Creelbox.exe"
           else
-            exe="dist/linux-unpacked/arroxy"
+            exe="dist/linux-unpacked/creelbox"
           fi
           echo "PACKAGED_EXE=$GITHUB_WORKSPACE/$exe" >> "$GITHUB_ENV"
       - run: bunx playwright install chromium --with-deps
@@ -58,9 +58,9 @@ jobs:
           # The test setup fetches the dev FFmpeg through the GitHub API, which
           # rate-limits unauthenticated calls from shared runners (403).
           BTBN_GITHUB_TOKEN: ${{ github.token }}
-          ARROXY_STARTUP_TIER: nightly
-          ARROXY_COLD_TMPDIR: ${{ runner.temp }}
-          ARROXY_LOG_ARCHIVE: ${{ runner.temp }}/arroxy-startup-logs
+          CREELBOX_STARTUP_TIER: nightly
+          CREELBOX_COLD_TMPDIR: ${{ runner.temp }}
+          CREELBOX_LOG_ARCHIVE: ${{ runner.temp }}/creelbox-startup-logs
         run: |
           if [ "$RUNNER_OS" = "Linux" ]; then
             xvfb-run -a bun run verify:startup
@@ -72,7 +72,7 @@ jobs:
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
           name: startup-nightly-${{ matrix.label }}
-          path: ${{ runner.temp }}/arroxy-startup-logs
+          path: ${{ runner.temp }}/creelbox-startup-logs
           if-no-files-found: error
           retention-days: 14
   notify:

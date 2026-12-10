@@ -25,7 +25,7 @@ describe('findExternalMainImports', () => {
 	})
 
 	it('flags absolute paths that would break once the app is packaged', () => {
-		expect(findExternalMainImports('import x from "/Users/dev/arroxy/node_modules/zod/index.js";').map(item => item.specifier)).toEqual(['/Users/dev/arroxy/node_modules/zod/index.js'])
+		expect(findExternalMainImports('import x from "/Users/dev/creelbox/node_modules/zod/index.js";').map(item => item.specifier)).toEqual(['/Users/dev/creelbox/node_modules/zod/index.js'])
 	})
 
 	it('ignores import and require text inside strings and comments', () => {

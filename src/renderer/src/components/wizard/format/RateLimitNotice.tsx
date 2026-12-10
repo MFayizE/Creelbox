@@ -21,7 +21,7 @@ interface RateLimitAlertProps {
 	density?: GuidanceDensity
 }
 
-// The site is rate-limiting this connection: says so, says when Arroxy asks it
+// The site is rate-limiting this connection: says so, says when Creelbox asks it
 // again, and offers "Try now" while the cooldown runs. Never cookie advice —
 // no cookie or account can lift a rate limit.
 export function RateLimitAlert({guidance, site, onRetry, density = 'full'}: RateLimitAlertProps): JSX.Element | null {

@@ -1,8 +1,8 @@
 // The app's status as a Control API client sees it, from the sources that
-// own each part: the binaries, the queue's scheduler and the sites Arroxy is
+// own each part: the binaries, the queue's scheduler and the sites Creelbox is
 // holding off. The event feed sends it again whenever one of them changes.
 
-import type {AppStatus} from 'arroxy-control'
+import type {AppStatus} from 'creelbox-control'
 import type {SiteCooldown} from '@shared/types.js'
 
 type Unsubscribe = () => void

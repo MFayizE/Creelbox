@@ -1,7 +1,7 @@
 // @vitest-environment node
 
 import {describe, expect, it} from 'vite-plus/test'
-import {intakeViewSchema, profileViewSchema, queueItemViewSchema, type QueueItemStatus} from 'arroxy-control'
+import {intakeViewSchema, profileViewSchema, queueItemViewSchema, type QueueItemStatus} from 'creelbox-control'
 import {intakeView, profileView, queueItemView, type ItemProjection} from '@main/control/controlProjections.js'
 import {BUILTIN_DOWNLOAD_PROFILES} from '@shared/downloadProfiles.js'
 import type {QueueItemStatus as InternalStatus} from '@shared/schemas.js'
@@ -85,7 +85,7 @@ describe('queueItemView', () => {
 		const artifacts: QueueItem['artifacts'] = [
 			{id: 'a1', kind: 'media', path: '/Videos/clip.mp4', fileName: 'clip.mp4', discoveredAt: '2026-01-01T00:00:00.000Z'},
 			{id: 'a2', kind: 'subtitle', path: '/Videos/clip.en.vtt', fileName: 'clip.en.vtt', discoveredAt: '2026-01-01T00:00:00.000Z', missing: true},
-			{id: 'a3', kind: 'unknown', path: '/tmp/arroxy-x/info.json', fileName: 'info.json', discoveredAt: '2026-01-01T00:00:00.000Z', internal: true}
+			{id: 'a3', kind: 'unknown', path: '/tmp/creelbox-x/info.json', fileName: 'info.json', discoveredAt: '2026-01-01T00:00:00.000Z', internal: true}
 		]
 		const item = makeItem({id: 'd', status: 'done', artifacts})
 		expect(view(item)).not.toHaveProperty('artifacts')
@@ -93,7 +93,7 @@ describe('queueItemView', () => {
 	})
 
 	it('never carries internal fields', () => {
-		const projected = view(makeItem({id: 'p', status: 'paused-active', tempDir: '/tmp/arroxy-part', lastJobId: 'job-1', outputDir: '/Videos'}))
+		const projected = view(makeItem({id: 'p', status: 'paused-active', tempDir: '/tmp/creelbox-part', lastJobId: 'job-1', outputDir: '/Videos'}))
 		expect(Object.keys(projected).sort()).toEqual(['error', 'id', 'intakeId', 'lane', 'origin', 'progress', 'site', 'status', 'title'])
 	})
 })

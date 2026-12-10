@@ -3,7 +3,7 @@
 // behind events.subscribe is a seam, so ControlService stays free of how
 // events are coalesced and written.
 
-import type {ControlRule} from 'arroxy-control'
+import type {ControlRule} from 'creelbox-control'
 import type {YtDlpErrorKind} from 'ytdlp-errors'
 import type {IntakeService} from '@main/intake/IntakeService.js'
 import type {Result} from '@shared/result.js'

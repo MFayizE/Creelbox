@@ -12,11 +12,11 @@ import {withFixtureProductApp} from './fixtureProductE2E.js'
 // that holds more than its URL (a watch page), and a sign-out that a released
 // page's saved history quietly undoes.
 //
-// Fixtures: ARROXY_E2E_EXPLORE_HOME points the view at pages served here on
+// Fixtures: CREELBOX_E2E_EXPLORE_HOME points the view at pages served here on
 // 127.0.0.1, laid out like the site: home at /, search results at /results,
 // a video at /watch. Every page sets a cookie and stamps a random marker per
 // document, so a reload is told apart from the same page kept in memory.
-// ARROXY_E2E_EXPLORE_IDLE_MS shortens the wait after leaving the tab.
+// CREELBOX_E2E_EXPLORE_IDLE_MS shortens the wait after leaving the tab.
 
 const IDLE_MS = 1_500
 const POLL = {timeout: 20_000}
@@ -138,7 +138,7 @@ test('Explore releases an idle search page only once turned on, and brings it ba
 		const home = `${site.origin}/`
 		const searchA = `${site.origin}/results?search_query=a`
 		const searchB = `${site.origin}/results?search_query=b`
-		await withFixtureProductApp({exploreHomeUrl: home, exploreIdleUnloadMs: IDLE_MS, settings: s => Object.assign(s.common, SEEN), userDataPrefix: 'arroxy-fixture-explore-idle-user-', outputPrefix: 'arroxy-fixture-explore-idle-out-'}, async ({app, page}) => {
+		await withFixtureProductApp({exploreHomeUrl: home, exploreIdleUnloadMs: IDLE_MS, settings: s => Object.assign(s.common, SEEN), userDataPrefix: 'creelbox-fixture-explore-idle-user-', outputPrefix: 'creelbox-fixture-explore-idle-out-'}, async ({app, page}) => {
 			await openExplore(page)
 			await settled(app, home)
 			await typeAddress(page, searchA)
@@ -189,7 +189,7 @@ test('Explore keeps the page under a dialog and keeps a watch page while away', 
 	await withSite(async site => {
 		const home = `${site.origin}/`
 		const watch = `${site.origin}/watch?v=fixture`
-		await withFixtureProductApp({exploreHomeUrl: home, exploreIdleUnloadMs: IDLE_MS, settings: s => Object.assign(s.common, ON), userDataPrefix: 'arroxy-fixture-explore-idle-keep-user-', outputPrefix: 'arroxy-fixture-explore-idle-keep-out-'}, async ({app, page}) => {
+		await withFixtureProductApp({exploreHomeUrl: home, exploreIdleUnloadMs: IDLE_MS, settings: s => Object.assign(s.common, ON), userDataPrefix: 'creelbox-fixture-explore-idle-keep-user-', outputPrefix: 'creelbox-fixture-explore-idle-keep-out-'}, async ({app, page}) => {
 			await openExplore(page)
 			const opened = await settled(app, home)
 
@@ -229,7 +229,7 @@ test('Explore sign-out while the page is released forgets its history', async ()
 	await withSite(async site => {
 		const home = `${site.origin}/`
 		const search = `${site.origin}/results?search_query=account`
-		await withFixtureProductApp({exploreHomeUrl: home, exploreIdleUnloadMs: IDLE_MS, exploreCookies: SIGNED_IN, settings: s => Object.assign(s.common, ON), userDataPrefix: 'arroxy-fixture-explore-idle-out-user-', outputPrefix: 'arroxy-fixture-explore-idle-out-out-'}, async ({app, page}) => {
+		await withFixtureProductApp({exploreHomeUrl: home, exploreIdleUnloadMs: IDLE_MS, exploreCookies: SIGNED_IN, settings: s => Object.assign(s.common, ON), userDataPrefix: 'creelbox-fixture-explore-idle-out-user-', outputPrefix: 'creelbox-fixture-explore-idle-out-out-'}, async ({app, page}) => {
 			await openExplore(page)
 			await settled(app, home)
 			await typeAddress(page, search)

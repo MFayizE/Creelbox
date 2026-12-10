@@ -1,6 +1,6 @@
-# Arroxy Domain Context
+# Creelbox Domain Context
 
-The canonical glossary for Arroxy. Every entry below is a domain term you can use
+The canonical glossary for Creelbox. Every entry below is a domain term you can use
 to explain how the app works — in a PR, a support reply, or a translation note —
 without any code detail. It is a glossary and nothing else: no module names, no
 function names, no constants, no decisions. Implementation lives in the code (the
@@ -23,7 +23,7 @@ One step inside a running job — fetching the media, merging audio and video, e
 _Avoid_: stage, step
 
 **Download connections**:
-How many parts of one video Arroxy fetches in parallel. Off means a single connection. Independent of pacing, which spaces requests out in time rather than widening them. Distinct from **downloads at once**, which is about queue items.
+How many parts of one video Creelbox fetches in parallel. Off means a single connection. Independent of pacing, which spaces requests out in time rather than widening them. Distinct from **downloads at once**, which is about queue items.
 _Avoid_: fragments, threads, parallel downloads, concurrent fragments
 
 **Downloads at once**:
@@ -31,11 +31,11 @@ How many queue items download simultaneously. Sets the normal-lane cap; the prio
 _Avoid_: concurrency, parallel jobs, simultaneous downloads
 
 **Automatic retry**:
-Arroxy restarting a failed item on its own, after a growing delay, for transient transport failures only. Blocked and permanently-failed downloads always wait for the user. Distinct from **resume context**, which is what makes a retry pick up partial files instead of starting over.
+Creelbox restarting a failed item on its own, after a growing delay, for transient transport failures only. Blocked and permanently-failed downloads always wait for the user. Distinct from **resume context**, which is what makes a retry pick up partial files instead of starting over.
 _Avoid_: auto-resume, self-heal, backoff retry
 
 **Rate-limit cooldown**:
-The wait Arroxy imposes on new requests to a site after that site rate-limits this connection, one per site and network route. Probes, queued downloads and automatic retries all wait it out; **Try now** lets one request through. A rate limit never brings in an account, because sites rate-limit signed-in accounts too.
+The wait Creelbox imposes on new requests to a site after that site rate-limits this connection, one per site and network route. Probes, queued downloads and automatic retries all wait it out; **Try now** lets one request through. A rate limit never brings in an account, because sites rate-limit signed-in accounts too.
 _Avoid_: backoff, throttle, ban
 
 **Launch gate**:
@@ -67,7 +67,7 @@ A file produced by a queue item, such as media, sidecar subtitles, a thumbnail, 
 _Avoid_: payload, attachment
 
 **Copied link**:
-The latest single link the clipboard watch saw while Arroxy was in front: a clipboard holding exactly one web link and nothing else. It replaces the URL field without asking, with an Undo, as soon as the Download tab is idle; until then it waits, and a newer copy takes its place.
+The latest single link the clipboard watch saw while Creelbox was in front: a clipboard holding exactly one web link and nothing else. It replaces the URL field without asking, with an Undo, as soon as the Download tab is idle; until then it waits, and a newer copy takes its place.
 _Avoid_: pending link, clipboard candidate, suggested link
 
 ### Queue
@@ -155,11 +155,11 @@ A one-time card in the page flow that points to a capability people may not have
 _Avoid_: tip, hint, alert, nudge, onboarding, coach mark
 
 **URL intent**:
-The classification of a pasted URL, from its shape alone, as a single video, a playlist, a mixed URL, or unknown. Arroxy recognises only YouTube's shapes, so a link from any other site is unknown until its probe shows what it holds.
+The classification of a pasted URL, from its shape alone, as a single video, a playlist, a mixed URL, or unknown. Creelbox recognises only YouTube's shapes, so a link from any other site is unknown until its probe shows what it holds.
 _Avoid_: URL type, URL kind
 
 **Playlist**:
-A source URL that expands into multiple videos queued together — including a channel or a search, which Arroxy treats as playlists. The URL classifier may still tag the source as playlist, channel, or search for routing.
+A source URL that expands into multiple videos queued together — including a channel or a search, which Creelbox treats as playlists. The URL classifier may still tag the source as playlist, channel, or search for routing.
 _Avoid_: collection, batch
 
 **List kind**:
@@ -167,7 +167,7 @@ What kind of list a link names, read from the link itself: playlist, Mix, album,
 _Avoid_: list type, collection type
 
 **Load limit**:
-The most entries Arroxy loads from one playlist before going on; a playlist that runs past it is capped, and its count is only a lower bound. The user sets it.
+The most entries Creelbox loads from one playlist before going on; a playlist that runs past it is capped, and its count is only a lower bound. The user sets it.
 _Avoid_: scan limit, probe limit, playlist cap
 
 **Mixed URL**:
@@ -285,19 +285,19 @@ _Avoid_: subtitle type, caption mode
 ### Binaries and runtime
 
 **Dependency**:
-One of the external programs Arroxy drives to do its work — the downloader and the media tools it relies on.
+One of the external programs Creelbox drives to do its work — the downloader and the media tools it relies on.
 _Avoid_: binary, tool, executable
 
 **Download engine**:
-What the user sees the downloader called. On-screen copy says "Arroxy" when it describes what the app did, and "the download engine" only for the updatable part underneath. The tool's real name appears only where the user needs it: installing it by hand, searching an error, or a link to its own pages.
+What the user sees the downloader called. On-screen copy says "Creelbox" when it describes what the app did, and "the download engine" only for the updatable part underneath. The tool's real name appears only where the user needs it: installing it by hand, searching an error, or a link to its own pages.
 _Avoid_: naming the downloader in on-screen copy elsewhere
 
 **Binary manifest**:
-The versioned list that tells Arroxy which managed binary build to fetch for the current platform.
+The versioned list that tells Creelbox which managed binary build to fetch for the current platform.
 _Avoid_: index, build list
 
 **Managed binary**:
-A dependency Arroxy downloads and caches itself, as opposed to one found already installed on the system. Release builds bundle no dependency; both the downloader and the media tools are managed.
+A dependency Creelbox downloads and caches itself, as opposed to one found already installed on the system. Release builds bundle no dependency; both the downloader and the media tools are managed.
 _Avoid_: downloaded binary, fetched binary
 
 **FFmpeg package**:
@@ -409,15 +409,15 @@ _Avoid_: theme, mode, sky (sky is design-doc shorthand for one style in one sche
 ### Outside control
 
 **Control API**:
-The one way programs outside the Arroxy window use the app: add a link, read the queue and download profiles, and pause, resume, cancel or retry. It is versioned, separate from the window's own private connection to the app, and never asks a question: anything that needs a decision, such as a row that needs your choice, becomes state the client reads and answers.
+The one way programs outside the Creelbox window use the app: add a link, read the queue and download profiles, and pause, resume, cancel or retry. It is versioned, separate from the window's own private connection to the app, and never asks a question: anything that needs a decision, such as a row that needs your choice, becomes state the client reads and answers.
 _Avoid_: remote API, agent API, MCP (one way of speaking it), public IPC
 
 **Client**:
-A program outside the Arroxy window that the user has allowed to use the Control API, such as a paired phone, an AI agent or a script. Each one has its own identity, shows in the user's list of devices and apps, and stops working the moment it is removed.
+A program outside the Creelbox window that the user has allowed to use the Control API, such as a paired phone, an AI agent or a script. Each one has its own identity, shows in the user's list of devices and apps, and stops working the moment it is removed.
 _Avoid_: integration, consumer, connected app, remote
 
 **Local client**:
-A client on the same computer as Arroxy, such as an AI agent or a script, that reaches it over the local connection. Local clients are kept in their own list, apart from paired phones; the list shows when each was first and last seen and whether it is connected now.
+A client on the same computer as Creelbox, such as an AI agent or a script, that reaches it over the local connection. Local clients are kept in their own list, apart from paired phones; the list shows when each was first and last seen and whether it is connected now.
 _Avoid_: local app, desktop client, agent (one kind of local client)
 
 **Approval request**:
@@ -425,21 +425,21 @@ What a program's first connection raises: the question, shown to the user under 
 _Avoid_: pairing (phones pair), permission prompt, consent
 
 **Entry point**:
-A way work reaches Arroxy: inside the window (the link field, a copied link, Explore, the global hotkey) or from outside it (a phone, the local connection agents and scripts use, an `arroxy://` link). An outside entry point only checks who is calling and passes the Control API message on; it decides nothing itself.
+A way work reaches Creelbox: inside the window (the link field, a copied link, Explore, the global hotkey) or from outside it (a phone, the local connection agents and scripts use, an `creelbox://` link). An outside entry point only checks who is calling and passes the Control API message on; it decides nothing itself.
 _Avoid_: adapter (a shell's answer to a port), endpoint, transport, integration
 
 **Intake handle**:
-What a client gets back the instant it hands Arroxy a link, before the probe has answered, to ask about that link later. It ends as queued items, a row that needs your choice, a failed probe, nothing new, or cancelled; it names the link's intake rather than a queue item, because one link can become many queue items or none. A mixed URL means its video unless the client asks for the playlist, as with the global hotkey.
+What a client gets back the instant it hands Creelbox a link, before the probe has answered, to ask about that link later. It ends as queued items, a row that needs your choice, a failed probe, nothing new, or cancelled; it names the link's intake rather than a queue item, because one link can become many queue items or none. A mixed URL means its video unless the client asks for the playlist, as with the global hotkey.
 _Avoid_: job id (no job exists yet), ticket, request id
 
 ### Architecture
 
 **Core**:
-The part of Arroxy that does the work — resolving a link, choosing a format, running a job, keeping the queue. It has no opinion about how a person reaches it.
+The part of Creelbox that does the work — resolving a link, choosing a format, running a job, keeping the queue. It has no opinion about how a person reaches it.
 _Avoid_: engine, backend, daemon, domain layer
 
 **Shell**:
-The part that presents core to a person and supplies whatever the surrounding system provides — a window on a desktop, or a server on a network. Each way of reaching Arroxy has its own shell; core has none.
+The part that presents core to a person and supplies whatever the surrounding system provides — a window on a desktop, or a server on a network. Each way of reaching Creelbox has its own shell; core has none.
 _Avoid_: host, frontend, platform layer, wrapper
 
 **Port**:

@@ -5,10 +5,10 @@ import type {DownloadProfile, MediaTags, PlaylistEntry, PlaylistSelection, Video
 import {requestedSubtitles} from '@shared/subtitleTracks.js'
 
 /**
- * Effective Arroxy filename template for a job: profile override > global >
+ * Effective Creelbox filename template for a job: profile override > global >
  * built-in default.
  *
- * This deliberately stays in Arroxy token syntax. Compiling to a yt-dlp output
+ * This deliberately stays in Creelbox token syntax. Compiling to a yt-dlp output
  * template happens in the main process, so a compromised renderer cannot hand
  * yt-dlp an arbitrary `-o` containing absolute paths or `../`.
  */

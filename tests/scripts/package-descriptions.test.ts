@@ -1,4 +1,4 @@
-// Package managers describe Arroxy from sources in this repo: package.json
+// Package managers describe Creelbox from sources in this repo: package.json
 // (Scoop, and the Linux desktop entry electron-builder writes), the Homebrew
 // cask that publish-homebrew rewrites on every release, and the Flatpak
 // metainfo and desktop entry. They say what the app does today, in one voice,
@@ -20,8 +20,8 @@ function record(value: unknown, what: string): Record<string, unknown> {
 const pkg = record(JSON.parse(readFileSync('package.json', 'utf8')), 'package.json')
 const release = record(yaml.load(readFileSync('.github/workflows/release.yml', 'utf8')), 'release.yml')
 const jobs = record(release.jobs, 'jobs')
-const metainfo = readFileSync('flatpak/io.github.antonio_orionus.Arroxy.metainfo.xml.in', 'utf8')
-const desktop = readFileSync('flatpak/io.github.antonio_orionus.Arroxy.desktop', 'utf8')
+const metainfo = readFileSync('flatpak/io.github.MFayizE.Creelbox.metainfo.xml.in', 'utf8')
+const desktop = readFileSync('flatpak/io.github.MFayizE.Creelbox.desktop', 'utf8')
 
 function runs(jobName: string): string {
 	const steps = record(jobs[jobName], jobName).steps
@@ -58,7 +58,7 @@ describe('package-manager descriptions', () => {
 		expect(typeof pkg.description).toBe('string')
 		expect(pkg.description).not.toMatch(ENGINE)
 		expect(pkg.description).not.toMatch(LANGUAGE_COUNT)
-		expect(pkg.description).not.toMatch(/^Arroxy\b/)
+		expect(pkg.description).not.toMatch(/^Creelbox\b/)
 	})
 
 	it('Scoop takes its description from the tagged package.json, like its license', () => {
@@ -70,7 +70,7 @@ describe('package-manager descriptions', () => {
 	it('the Homebrew desc follows Homebrew style', () => {
 		const desc = caskDesc()
 		expect(desc.length).toBeLessThanOrEqual(80)
-		expect(desc).not.toMatch(/^(Arroxy|A|An|The)\b/)
+		expect(desc).not.toMatch(/^(Creelbox|A|An|The)\b/)
 		expect(desc).not.toMatch(/\.$/)
 		expect(desc).not.toMatch(ENGINE)
 	})

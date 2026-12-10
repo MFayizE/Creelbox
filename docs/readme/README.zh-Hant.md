@@ -1,7 +1,7 @@
 <div align="center">
-  <img src="../../build/banners/zh-Hant-2a1e023d49.jpg" alt="貼上連結，或隨意瀏覽。Arroxy 的網址畫面與內建瀏覽器，正在進行下載。" width="1200" />
+  <img src="../../build/banners/zh-Hant-2a1e023d49.jpg" alt="貼上連結，或隨意瀏覽。Creelbox 的網址畫面與內建瀏覽器，正在進行下載。" width="1200" />
 
-# Arroxy
+# Creelbox
 
 適用於 YouTube 和 2000 多個網站的免費開源下載工具，內建瀏覽器。支援 Windows、macOS 和 Linux。
 
@@ -21,18 +21,18 @@
   <img src="https://img.shields.io/badge/2000%20%E5%A4%9A%E5%80%8B%E7%B6%B2%E7%AB%99-30363d?style=flat" alt="2000 多個網站" height="22" />
 </p>
 
-[**↓ 安裝 Arroxy**](#install) &nbsp;·&nbsp; [**官網**](https://arroxy.com/)
+[**↓ 安裝 Creelbox**](#install) &nbsp;·&nbsp; [**官網**](https://creelbox.com/)
 
 [Windows 首次啟動](#windows-first-launch) · [macOS 首次啟動](#macos-first-launch) · [Linux 首次啟動](#linux-first-launch)
 
-[![釋出](https://img.shields.io/github/v/release/antonio-orionus/Arroxy?label=Release&color=blueviolet)](https://github.com/antonio-orionus/Arroxy/releases/latest) [![建置](https://img.shields.io/github/actions/workflow/status/antonio-orionus/Arroxy/release.yml?label=Build)](https://github.com/antonio-orionus/Arroxy/actions/workflows/release.yml) ![授權條款](https://img.shields.io/badge/license-GPLv3-blue) ![語言](https://img.shields.io/badge/i18n-50_languages-blue)
+[![釋出](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=blueviolet)](https://github.com/MFayizE/Creelbox/releases/latest) [![建置](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![授權條款](https://img.shields.io/badge/license-GPLv3-blue) ![語言](https://img.shields.io/badge/i18n-50_languages-blue)
 
 **閱讀語言：** [Afaan Oromoo](README.om.md) · [Bahasa Indonesia](README.id.md) · [Català](README.ca.md) · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Deutsch](README.de.md) · [Eesti](README.et.md) · [English](../../README.md) · [Español](README.es.md) · [Euskara](README.eu.md) · [Français](README.fr.md) · [Galego](README.gl.md) · [Hrvatski](README.hr.md) · [Italiano](README.it.md) · [Kiswahili](README.sw.md) · [Latviešu](README.lv.md) · [Lietuvių](README.lt.md) · [Magyar](README.hu.md) · [Nederlands](README.nl.md) · [Norsk bokmål](README.nb.md) · [O'zbekcha](README.uz.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Română](README.ro.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md) · [Suomi](README.fi.md) · [Svenska](README.sv.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [አማርኛ](README.am.md) · [עברית](README.he.md) · [العربية](README.ar.md) · [اردو](README.ur.md) · [پښتو](README.ps.md) · [فارسی](README.fa.md) · [বাংলা](README.bn.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [မြန်မာဘာသာ](README.my.md) · [ខ្មែរ](README.km.md) · [Ελληνικά](README.el.md) · [Български](README.bg.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **繁體中文**
 
 <table>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/zh-Hant/Main-screenshot.webp" alt="Arroxy — Quick Download home" /></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/zh-Hant/Explore-browsing-screenshot.webp" alt="Arroxy — Explore tab browsing YouTube, with the Download button for the active profile" /></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/zh-Hant/Main-screenshot.webp" alt="Creelbox — Quick Download home" /></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/zh-Hant/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing YouTube, with the Download button for the active profile" /></td>
   </tr>
 </table>
 
@@ -40,7 +40,7 @@
 
 [![加入 Discord 社群](https://img.shields.io/badge/%E5%8A%A0%E5%85%A5%20Discord%20%E7%A4%BE%E7%BE%A4-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/ueGvXwQH8y)
 
-如果 Arroxy 幫你節省了時間，點個 ⭐ 讓更多人發現它。
+如果 Creelbox 幫你節省了時間，點個 ⭐ 讓更多人發現它。
 
 </div>
 
@@ -65,11 +65,11 @@ _最後更新：2026-10-24。_
   - [為什麼可能會看到警告](#why-warning)
   - [Linux 首次啟動](#linux-first-launch)
   - [驗證你的下載（SHA256）](#verify)
-- [⚖️ 為什麼選 Arroxy](#why)
+- [⚖️ 為什麼選 Creelbox](#why)
 - [🔒 隱私](#privacy)
 - [❓ 常見問題](#faq)
 - [🗺️ 開發藍圖](#roadmap)
-- [💖 支援 Arroxy](#support)
+- [💖 支援 Creelbox](#support)
 - [🛠️ 技術堆疊](#tech)
 - [📜 使用條款](#terms)
 
@@ -79,52 +79,52 @@ _最後更新：2026-10-24。_
 
 <table align="center" width="100%">
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/zh-Hant/Explore-browsing-screenshot.webp" alt="Arroxy — Explore tab browsing a video page, with the Download button for the active profile" width="760" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Explore</b><br/>在 Arroxy 內瀏覽 YouTube 或任何其他網站，用目前設定下載你正在看的頁面</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/zh-Hant/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing a video page, with the Download button for the active profile" width="760" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Explore</b><br/>在 Creelbox 內瀏覽 YouTube 或任何其他網站，用目前設定下載你正在看的頁面</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/zh-Hant/Explore-screenshot.webp" alt="Arroxy — Explore first-run screen recommending a secondary account" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Explore 首屏</b><br/>快速了解 Explore，以及為什麼用備用帳號登入更安全</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/zh-Hant/Downloads-attention-screenshot.webp" alt="Arroxy — Downloads with a link preparing, a failed link offering Sign in in Explore, and a playlist waiting for a choice" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>「下載」告訴你哪些需要處理</b><br/>連結在背景準備；失敗的會提供解決辦法，較長的播放清單則等你選擇</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/zh-Hant/Explore-screenshot.webp" alt="Creelbox — Explore first-run screen recommending a secondary account" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Explore 首屏</b><br/>快速了解 Explore，以及為什麼用備用帳號登入更安全</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/zh-Hant/Downloads-attention-screenshot.webp" alt="Creelbox — Downloads with a link preparing, a failed link offering Sign in in Explore, and a playlist waiting for a choice" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>「下載」告訴你哪些需要處理</b><br/>連結在背景準備；失敗的會提供解決辦法，較長的播放清單則等你選擇</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/zh-Hant/Part-of-video-screenshot.webp" alt="Arroxy — Part of a video: a range bar with start and end times, chapter chips and an exact-cut option" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>只下載影片的一部分</b><br/>選擇開始與結束時間，或某個章節 — Arroxy 只會儲存該範圍</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/zh-Hant/Part-of-video-screenshot.webp" alt="Creelbox — Part of a video: a range bar with start and end times, chapter chips and an exact-cut option" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>只下載影片的一部分</b><br/>選擇開始與結束時間，或某個章節 — Creelbox 只會儲存該範圍</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/zh-Hant/8K-HDR-video-screenshot.webp" alt="Arroxy — Format screen for an 8K HDR 60 fps video: AV1 and VP9 in HDR10 and SDR, H.264 up to 1080p, Dolby, AAC and Opus audio" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>8K HDR 60 幀</b><br/>影片提供的每種解析度、編碼與 HDR 串流，並排呈現</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/zh-Hant/8K-HDR-video-screenshot.webp" alt="Creelbox — Format screen for an 8K HDR 60 fps video: AV1 and VP9 in HDR10 and SDR, H.264 up to 1080p, Dolby, AAC and Opus audio" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>8K HDR 60 幀</b><br/>影片提供的每種解析度、編碼與 HDR 串流，並排呈現</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/zh-Hant/Profile-editor-screenshot.webp" alt="Arroxy — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>設定檔編輯器</b><br/>細部調整設定檔：檔案類型、解析度、字幕、儲存位置、檔名範本等</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/zh-Hant/Profile-editor-screenshot.webp" alt="Creelbox — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>設定檔編輯器</b><br/>細部調整設定檔：檔案類型、解析度、字幕、儲存位置、檔名範本等</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/zh-Hant/Themes-and-styles-screenshot.webp" alt="Arroxy — the main screen in dark and light, with the Aurora glass style on top and the Minimal solid style below" width="760" /><br/><sub><b>深色或淺色，玻璃或純色</b><br/>四種外觀任你選：動態天空上的玻璃面板，或安靜的純色介面，皆提供深色與淺色</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/zh-Hant/Themes-and-styles-screenshot.webp" alt="Creelbox — the main screen in dark and light, with the Aurora glass style on top and the Minimal solid style below" width="760" /><br/><sub><b>深色或淺色，玻璃或純色</b><br/>四種外觀任你選：動態天空上的玻璃面板，或安靜的純色介面，皆提供深色與淺色</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="Arroxy 全域下載快速鍵 — Windows 和 Linux 上按 Ctrl+Shift+D，macOS 上按 Cmd+Shift+D，把複製的連結直接送入下載佇列" width="760" /></picture><br/><sub><b>全域下載快速鍵</b><br/>隨處複製連結，按一次——立即進入佇列並開始下載</sub></td>
+    <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="Creelbox 全域下載快速鍵 — Windows 和 Linux 上按 Ctrl+Shift+D，macOS 上按 Cmd+Shift+D，把複製的連結直接送入下載佇列" width="760" /></picture><br/><sub><b>全域下載快速鍵</b><br/>隨處複製連結，按一次——立即進入佇列並開始下載</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/zh-Hant/Per-item-playlist-profiles-screenshot.webp" alt="Arroxy — Per-item playlist profiles" width="760" /><br/><sub><b>播放清單逐項設定</b><br/>為每個影片指定各自的設定——部分存為 4K，其餘僅存為音訊</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/zh-Hant/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>播放清單逐項設定</b><br/>為每個影片指定各自的設定——部分存為 4K，其餘僅存為音訊</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/zh-Hant/Main-screenshot.webp" alt="Arroxy — Quick Download home" /><br/><sub><b>快速下載首頁</b><br/>貼上網址，用目前設定一鍵下載</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/zh-Hant/Download-profiles-screenshot.webp" alt="Arroxy — Download profiles" /><br/><sub><b>可重複使用的下載設定</b><br/>將格式、畫質和輸出儲存為預設——每次下載重複使用</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/zh-Hant/Main-screenshot.webp" alt="Creelbox — Quick Download home" /><br/><sub><b>快速下載首頁</b><br/>貼上網址，用目前設定一鍵下載</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/zh-Hant/Download-profiles-screenshot.webp" alt="Creelbox — Download profiles" /><br/><sub><b>可重複使用的下載設定</b><br/>將格式、畫質和輸出儲存為預設——每次下載重複使用</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/zh-Hant/Multi-lang-audio-support-screenshot.webp" alt="Arroxy — Multi-language audio" /><br/><sub><b>多語言音軌</b><br/>精確選擇影片自帶的音訊語言</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/zh-Hant/Dolby-audio-support-screenshot.webp" alt="Arroxy — Surround / Dolby audio" /><br/><sub><b>環繞聲 / Dolby 音訊</b><br/>識別並保留 5.1 和 Dolby 音軌</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/zh-Hant/Multi-lang-audio-support-screenshot.webp" alt="Creelbox — Multi-language audio" /><br/><sub><b>多語言音軌</b><br/>精確選擇影片自帶的音訊語言</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/zh-Hant/Dolby-audio-support-screenshot.webp" alt="Creelbox — Surround / Dolby audio" /><br/><sub><b>環繞聲 / Dolby 音訊</b><br/>識別並保留 5.1 和 Dolby 音軌</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/zh-Hant/Bulk-urls-mode-screenshot.webp" alt="Arroxy — Bulk URL mode" /><br/><sub><b>批次網址模式</b><br/>貼上清單，自動去重，一次全部加入佇列</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/zh-Hant/Downloading-in-parallel-screenshot.webp" alt="Arroxy — Parallel download queue" /><br/><sub><b>並行下載佇列</b><br/>多個下載同時進行，即時顯示進度</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/zh-Hant/Bulk-urls-mode-screenshot.webp" alt="Creelbox — Bulk URL mode" /><br/><sub><b>批次網址模式</b><br/>貼上清單，自動去重，一次全部加入佇列</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/zh-Hant/Downloading-in-parallel-screenshot.webp" alt="Creelbox — Parallel download queue" /><br/><sub><b>並行下載佇列</b><br/>多個下載同時進行，即時顯示進度</sub></td>
   </tr>
 </table>
 
 <details open>
-<summary><strong>🧭 Explore：在 Arroxy 內瀏覽網頁</strong></summary>
+<summary><strong>🧭 Explore：在 Creelbox 內瀏覽網頁</strong></summary>
 
-- **Explore 分頁** — 在 Arroxy 內瀏覽 YouTube 或任何其他網站，不必複製連結就能下載你找到的內容。**下載 · *你的設定*** 會把你正在看的影片、播放清單或頻道加入佇列；旁邊的箭頭可切換設定，魔術棒則開啟逐步下載，讓你選擇格式、字幕等
+- **Explore 分頁** — 在 Creelbox 內瀏覽 YouTube 或任何其他網站，不必複製連結就能下載你找到的內容。**下載 · *你的設定*** 會把你正在看的影片、播放清單或頻道加入佇列；旁邊的箭頭可切換設定，魔術棒則開啟逐步下載，讓你選擇格式、字幕等
 - **按右鍵下載** — 在 Explore 中對任何影片、播放清單或頻道連結按右鍵，即可用你的設定下載、從 **使用設定檔下載** 選擇其他設定、開啟逐步下載，或複製連結。不必先逐一開啟影片
-- **精簡版面** — 在 Explore 工具列按一下，就會把 Arroxy 的分頁移進去，讓頁面有更多空間
+- **精簡版面** — 在 Explore 工具列按一下，就會把 Creelbox 的分頁移進去，讓頁面有更多空間
 - **位址列** — 輸入文字即可搜尋 YouTube，或輸入任何網址開啟該網站
-- **需要帳號的下載** — 在 Explore 登入一次，Arroxy 就能下載你的帳號可觀看的影片：你的私人影片、已通過年齡驗證的帳號可看的年齡限制影片，以及你的「稍後觀看」和「喜歡的影片」清單。你也可以在 Explore 登入其他網站，這些網站的下載在需要時會使用該登入。Arroxy 仍預設先在未登入狀態下下載，只有當下載因帳號可解決的原因失敗時才會使用你在 Explore 的登入
+- **需要帳號的下載** — 在 Explore 登入一次，Creelbox 就能下載你的帳號可觀看的影片：你的私人影片、已通過年齡驗證的帳號可看的年齡限制影片，以及你的「稍後觀看」和「喜歡的影片」清單。你也可以在 Explore 登入其他網站，這些網站的下載在需要時會使用該登入。Creelbox 仍預設先在未登入狀態下下載，只有當下載因帳號可解決的原因失敗時才會使用你在 Explore 的登入
 - **建議使用備用帳號** — Explore 的首屏會說明原因：使用帳號下載有一定風險，該帳號可能被限制。想清除所有登入時，隨時可在設定中登出 Explore
 - **廣告攔截** — 預設關閉。點一下 Explore 工具列上的盾牌，即可攔截其頁面上的廣告和追蹤器，不影響下載。對已登入的帳號，YouTube 可能會抵制廣告攔截
 
@@ -154,23 +154,23 @@ _最後更新：2026-10-24。_
 <details>
 <summary><strong>⚡ 工作流程</strong></summary>
 
-- **全域下載快速鍵** — 在任意應用中複製連結後按 `Ctrl+Shift+D`（macOS 為 `Cmd+Shift+D`），Arroxy 會用目前設定直接加入佇列，無需開啟視窗，並以通知確認。預設開啟，可重新繫結
+- **全域下載快速鍵** — 在任意應用中複製連結後按 `Ctrl+Shift+D`（macOS 為 `Cmd+Shift+D`），Creelbox 會用目前設定直接加入佇列，無需開啟視窗，並以通知確認。預設開啟，可重新繫結
 - **靈活的開始模式** — 選擇引導式單個下載、播放清單/頻道選擇器、批次貼上 URL、使用已儲存預設值的 Quick Download，或在 Explore 中瀏覽並下載
 - **中央下載佇列** — 單個、播放清單、批次或快速任務都會進入同一個地方，用於查看進度、暫停、繼續、取消、重試和控制優先順序
-- **剪貼簿監控** — 複製影片連結後，回到 Arroxy 時會自動填入 URL 輸入框；若不是你想要的，可以按 **復原**。Arroxy 忙碌時，連結會等你回到「URL」分頁再填入（可在設定中關閉）
+- **剪貼簿監控** — 複製影片連結後，回到 Creelbox 時會自動填入 URL 輸入框；若不是你想要的，可以按 **復原**。Creelbox 忙碌時，連結會等你回到「URL」分頁再填入（可在設定中關閉）
 - **自動清理 URL** — 剝除追蹤參數（`si`、`pp`、`utm_*`、`fbclid`、`gclid`）並展開 `youtube.com/redirect` 跳轉連結
 - **托盤模式** — 關閉視窗後下載在後臺繼續執行
 - **50 種語言** — 自動檢測系統語系，可隨時切換
 - **播放清單同步** — 將播放清單與本機資料夾重新比對，跳過已下載的影片；建立一個 `.m3u` 播放清單檔案，並在每個影片下載後更新
 - **速度和節奏控制** — 限制下載頻寬、設定同時取得影片的分段數量，並用預設新增請求延遲（*關閉 · 平衡 · 謹慎 · 自訂*）
 - **檔名模板** — 使用 `{title}`、`{uploader}`、`{id}`、`{date}`、`{year}`、`{resolution}`、`{site}`、`{categories}`、`{artist}`、`{album}`、`{track}` 和 `{playlist_index}` 依你的方式命名下載檔案，可全域設定或按下載設定分別設定
-- **同時下載數與自動重試** — 選擇佇列中同時進行的下載數量，讓遇到網路或伺服器問題的下載由 Arroxy 自動重試，每次嘗試前等待更久
+- **同時下載數與自動重試** — 選擇佇列中同時進行的下載數量，讓遇到網路或伺服器問題的下載由 Creelbox 自動重試，每次嘗試前等待更久
 - **播放清單逐項設定** — 為播放清單中的每個影片分配各自的下載設定，而不是整份清單用同一套設定，一次即可將部分影片存為完整畫質、其餘僅存為音訊
 - **Quick Download 在背景執行** — 連結會立即出現在「下載」中並在那裡準備，附有 **檢視** 的提示加以確認，URL 輸入框隨即清空，方便貼上下一個連結。前面的還在準備時，可以繼續開始任意多個
-- **「下載」會告訴你哪些需要處理** — Arroxy 讀取不了某個連結時，該列會說明原因並提供解決辦法：重試、開啟 Cookie，或在 Explore 登入。Cookie 關閉時，登入後點選 **使用 Explore 登入** 會幫你重試。超過載入上限的播放清單會在其所在列等你選擇：全部、前幾個，或先檢閱。「下載」分頁會顯示等你處理的列數
-- **只下載影片的一部分** — 在「Format」畫面選擇開始與結束時間或某個章節，Arroxy 就只儲存該範圍，檔名會在影片 ID 後加上該範圍。剪輯點會落在最近的關鍵影格上；開啟精確剪輯則改為重新編碼
+- **「下載」會告訴你哪些需要處理** — Creelbox 讀取不了某個連結時，該列會說明原因並提供解決辦法：重試、開啟 Cookie，或在 Explore 登入。Cookie 關閉時，登入後點選 **使用 Explore 登入** 會幫你重試。超過載入上限的播放清單會在其所在列等你選擇：全部、前幾個，或先檢閱。「下載」分頁會顯示等你處理的列數
+- **只下載影片的一部分** — 在「Format」畫面選擇開始與結束時間或某個章節，Creelbox 就只儲存該範圍，檔名會在影片 ID 後加上該範圍。剪輯點會落在最近的關鍵影格上；開啟精確剪輯則改為重新編碼
 - **自動移除已完成的下載** — 選用：已完成的下載會在 5 秒後從清單中消失。檔案仍保留在磁碟上，失敗的下載則會留在清單中
-- **「下載」中的大小與缺少** — 可排序的 **大小** 欄顯示每個下載佔用多少空間，**缺少** 則標示在 Arroxy 之外被移動或刪除的檔案
+- **「下載」中的大小與缺少** — 可排序的 **大小** 欄顯示每個下載佔用多少空間，**缺少** 則標示在 Creelbox 之外被移動或刪除的檔案
 - **Aurora 或極簡，深色或淺色** — 在流動天空上的玻璃面板，或安靜的純色表面；可從頁尾切換。沒有圖形加速的電腦會自動使用極簡
 - **Mac 選單列** — 在 macOS 上，可從選單列開啟設定（`Cmd+,`）、設定下載速度限制、切換樣式與主題，並開啟記錄或儲存診斷檔案
 - **從任何下載修改設定檔** — 調整某個下載後，可以更新它所依據的設定檔（附變更預覽），或將這些設定另存為新設定檔。切換設定檔時會詢問是否保留你的修改
@@ -194,7 +194,7 @@ _最後更新：2026-10-24。_
 - **YouTube，全面支援** — 影片、Shorts、頻道、播放清單、YouTube Music 和Podcast作為一等來源處理
 - **透過 yt-dlp 支援 2000+ 個其他網站** — Twitch、TikTok、Dailymotion、VK、SoundCloud、Bandcamp、archive.org、Streamable 等眾多網站
 - **僅音訊和字幕**在所有支援的網站上均可使用，不限於 YouTube
-- 若某個網站發生變化，yt-dlp 每週釋出修復，Arroxy 在啟動時自動更新二進位檔
+- 若某個網站發生變化，yt-dlp 每週釋出修復，Creelbox 在啟動時自動更新二進位檔
 
 </details>
 
@@ -207,13 +207,13 @@ _最後更新：2026-10-24。_
 **Windows**
 
 ```bash
-winget install AntonioOrionus.Arroxy
+winget install AntonioOrionus.Creelbox
 ```
 
 **macOS**
 
 ```bash
-brew install --cask antonio-orionus/arroxy/arroxy
+brew install --cask MFayizE/creelbox/creelbox
 ```
 
 **Linux**
@@ -221,30 +221,30 @@ brew install --cask antonio-orionus/arroxy/arroxy
 AppImage:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/antonio-orionus/Arroxy/main/scripts/install.sh | sh -s -- --appimage
+curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
 ```
 
 Flatpak:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/antonio-orionus/Arroxy/main/scripts/install.sh | sh -s -- --flatpak
+curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
 僅提供 x86_64 版本。沒有 `curl`？請將 `curl -fsSL` 換成 `wget -qO-`。
 
 | 平台 | 格式 |
 | --- | --- |
-| Windows | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-win-x64-Portable.exe) |
-| macOS | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-mac-x64.dmg) |
-| Linux | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-linux-x64.tar.gz) |
-| Verify | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/SHA256SUMS) |
+| Windows | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) |
+| macOS | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) |
+| Linux | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) |
+| Verify | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) |
 
-[**取得最新版本 →**](https://github.com/antonio-orionus/Arroxy/releases/latest)
+[**取得最新版本 →**](https://github.com/MFayizE/Creelbox/releases/latest)
 
 <details>
 <summary><strong><a id="windows-first-launch"></a>🪟 Windows 首次啟動</strong></summary>
 
-首次啟動時，您可能會看到 **«Windows protected your PC»** 或 **«Unknown publisher»**。這適用於 `Arroxy-win-x64-Setup.exe` 和 `Arroxy-win-x64-Portable.exe`。Arroxy 是免費開源軟體，Windows 版本未使用付費憑證籤名，這正是 SmartScreen 將它們標示的原因。這**不**代表 Arroxy 自動就是不安全的。要繼續操作：
+首次啟動時，您可能會看到 **«Windows protected your PC»** 或 **«Unknown publisher»**。這適用於 `Creelbox-win-x64-Setup.exe` 和 `Creelbox-win-x64-Portable.exe`。Creelbox 是免費開源軟體，Windows 版本未使用付費憑證籤名，這正是 SmartScreen 將它們標示的原因。這**不**代表 Creelbox 自動就是不安全的。要繼續操作：
 
 <div align="center">
   <img src="../../build/win-smartscreen-more-info.png" width="46%" alt="SmartScreen "Windows protected your PC" dialog with the "More info" link highlighted" />
@@ -256,32 +256,32 @@ curl -fsSL https://raw.githubusercontent.com/antonio-orionus/Arroxy/main/scripts
 
 #### 如果 Windows Defender 標記或刪除了檔案
 
-Defender 啟發式規則有時會將未簽名的 NSIS 安裝套件和 Electron 可攜版標記為可疑。如果 Defender 隔離了 `Arroxy-win-x64-Setup.exe` 或 `Arroxy-win-x64-Portable.exe`，請從 **Windows Security → Virus & threat protection → Protection history** 還原，然後在 **Manage settings → Add or remove exclusions** 中將 Arroxy 可執行檔案新增為允許項。與 SmartScreen 一樣，觸發原因是缺少釋出者簽名，而非檢測到惡意軟體。
+Defender 啟發式規則有時會將未簽名的 NSIS 安裝套件和 Electron 可攜版標記為可疑。如果 Defender 隔離了 `Creelbox-win-x64-Setup.exe` 或 `Creelbox-win-x64-Portable.exe`，請從 **Windows Security → Virus & threat protection → Protection history** 還原，然後在 **Manage settings → Add or remove exclusions** 中將 Creelbox 可執行檔案新增為允許項。與 SmartScreen 一樣，觸發原因是缺少釋出者簽名，而非檢測到惡意軟體。
 
-> 請僅從官方 GitHub Releases 頁面下載 Arroxy。如果您從其他網站取得了該檔案，或有人傳送給您，請刪除它並從官方來源重新下載。原始碼是公開的，如果您願意，可以自行審查或編譯 Arroxy。
+> 請僅從官方 GitHub Releases 頁面下載 Creelbox。如果您從其他網站取得了該檔案，或有人傳送給您，請刪除它並從官方來源重新下載。原始碼是公開的，如果您願意，可以自行審查或編譯 Creelbox。
 
-更喜歡 Scoop？ `scoop bucket add arroxy https://github.com/antonio-orionus/scoop-bucket && scoop install arroxy`
+更喜歡 Scoop？ `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`
 
 </details>
 
 <details>
 <summary><strong><a id="macos-first-launch"></a>🍎 macOS 首次啟動</strong></summary>
 
-Arroxy 還沒有為 macOS 進行程式碼簽名，所以從 DMG 安裝後，Gatekeeper 可能會顯示嚇人的 *"Arroxy.app is damaged and can't be opened"* 對話方塊。這個提示表示 macOS 將未簽名應用放入了 quarantine；並不表示應用檔案真的損壞。目前 macOS 上可靠的修復方式是 Terminal：
+Creelbox 還沒有為 macOS 進行程式碼簽名，所以從 DMG 安裝後，Gatekeeper 可能會顯示嚇人的 *"Creelbox.app is damaged and can't be opened"* 對話方塊。這個提示表示 macOS 將未簽名應用放入了 quarantine；並不表示應用檔案真的損壞。目前 macOS 上可靠的修復方式是 Terminal：
 
 <div align="center">
-  <img src="../../build/macOS-warning-Arroxy-is-damaged.png" width="42%" alt="macOS dialog saying Arroxy.app is damaged and cannot be opened" />
+  <img src="../../build/macOS-warning-Creelbox-is-damaged.png" width="42%" alt="macOS dialog saying Creelbox.app is damaged and cannot be opened" />
 </div>
 
-1. 將 `Arroxy.app` 從掛載的 DMG 拖入 `/Applications`。
+1. 將 `Creelbox.app` 從掛載的 DMG 拖入 `/Applications`。
 2. 開啟 Terminal，執行這兩條指令：
 
 ```bash
-xattr -dr com.apple.quarantine /Applications/Arroxy.app
-open /Applications/Arroxy.app
+xattr -dr com.apple.quarantine /Applications/Creelbox.app
+open /Applications/Creelbox.app
 ```
 
-第一條指令會從已安裝的 Arroxy 副本中移除 quarantine 屬性。第二條指令會啟動應用。`sudo` 可能會要求輸入你的 Mac 密碼；Terminal 在輸入時不會顯示字元。
+第一條指令會從已安裝的 Creelbox 副本中移除 quarantine 屬性。第二條指令會啟動應用。`sudo` 可能會要求輸入你的 Mac 密碼；Terminal 在輸入時不會顯示字元。
 
 **Apple Silicon vs Intel：** 在搭載 M 系列晶片（M1 / M2 / M3 / M4）的 Mac 上，請下載 `arm64` DMG。在 Intel Mac 上，請下載 `x64` DMG。執行錯誤版本仍可透過 Rosetta 啟動，但速度會明顯變慢。
 
@@ -292,11 +292,11 @@ open /Applications/Arroxy.app
 <details>
 <summary><strong><a id="why-warning"></a>⚠️ 為什麼可能會看到警告</strong></summary>
 
-Arroxy 是開源軟體，採用 GPLv3 授權條款。Windows 和 macOS 版本**未經程式碼簽名** — Apple Developer ID 和 Windows EV 程式碼簽名憑證每年各需數百美元，對於獨立專案來說完全自掏腰包。沒有這些簽名，Windows SmartScreen 和 macOS Gatekeeper 在首次啟動時會向你發出警告。這些警告的意思是*你的系統不認識該釋出者* — 並不意味著 Arroxy 是惡意軟體。
+Creelbox 是開源軟體，採用 GPLv3 授權條款。Windows 和 macOS 版本**未經程式碼簽名** — Apple Developer ID 和 Windows EV 程式碼簽名憑證每年各需數百美元，對於獨立專案來說完全自掏腰包。沒有這些簽名，Windows SmartScreen 和 macOS Gatekeeper 在首次啟動時會向你發出警告。這些警告的意思是*你的系統不認識該釋出者* — 並不意味著 Creelbox 是惡意軟體。
 
-三種自行驗證 Arroxy 的方式，按嚴格程度遞增：
+三種自行驗證 Creelbox 的方式，按嚴格程度遞增：
 
-- **查看原始碼。** 每一行都在 [GitHub](https://github.com/antonio-orionus/Arroxy) 上，你也可以[從原始碼建置](#tech)。
+- **查看原始碼。** 每一行都在 [GitHub](https://github.com/MFayizE/Creelbox) 上，你也可以[從原始碼建置](#tech)。
 - **驗證 SHA256。** 將你的檔案與釋出的 [`SHA256SUMS`](../../../../releases/latest) 對比 — 見下方[驗證你的下載](#verify)。
 - **執行第三方掃描。** 將檔案上傳至 [VirusTotal](https://www.virustotal.com)。
 
@@ -312,14 +312,14 @@ AppImage 直接執行 — 無需安裝。只需將檔案標記為可執行。
 **終端：**
 
 ```bash
-chmod +x Arroxy-linux-x64.AppImage
-./Arroxy-linux-x64.AppImage
+chmod +x Creelbox-linux-x64.AppImage
+./Creelbox-linux-x64.AppImage
 ```
 
 如果仍無法啟動，可以不掛載直接執行 — 無需 FUSE 軟體包：
 
 ```bash
-./Arroxy-linux-x64.AppImage --appimage-extract-and-run
+./Creelbox-linux-x64.AppImage --appimage-extract-and-run
 ```
 
 **可選桌面整合：** 安裝一次 [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher)，此後雙擊任意 AppImage 即可自動註冊到啟動器選單 — 無需手動建立 `.desktop` 檔案。
@@ -329,8 +329,8 @@ chmod +x Arroxy-linux-x64.AppImage
 `.tar.gz` 版本就是去掉 AppImage 外殼的同一個應用 — 解壓到任意位置直接執行。無需安裝程式，也無需 FUSE 軟體包。
 
 ```bash
-tar xzf Arroxy-linux-x64.tar.gz
-./Arroxy-linux-x64/arroxy
+tar xzf Creelbox-linux-x64.tar.gz
+./Creelbox-linux-x64/creelbox
 ```
 
 **釋出頁面上的 Linux 下載僅提供 x86_64。** 在 ARM64 裝置（樹莓派、Asahi Linux）上 Flatpak 可以安裝，但啟動時會失敗並報 `bwrap: execvp ldconfig: Exec format error`。
@@ -345,19 +345,19 @@ tar xzf Arroxy-linux-x64.tar.gz
 **Windows (PowerShell or Command Prompt):**
 
 ```powershell
-certutil -hashfile Arroxy-win-x64-Setup.exe SHA256
+certutil -hashfile Creelbox-win-x64-Setup.exe SHA256
 ```
 
 **macOS (Terminal):**
 
 ```bash
-shasum -a 256 Arroxy-mac-arm64.dmg
+shasum -a 256 Creelbox-mac-arm64.dmg
 ```
 
 **Linux (Terminal):**
 
 ```bash
-sha256sum Arroxy-linux-x64.AppImage
+sha256sum Creelbox-linux-x64.AppImage
 ```
 
 想要第三方惡意軟體掃描？將檔案上傳到 [VirusTotal](https://www.virustotal.com)。小型引擎給出少量通用啟發式標記對於未簽名的 Electron 應用程式來說屬於正常；主流引擎大面積檢測才是真正值得警惕的情況。
@@ -381,11 +381,11 @@ sha256sum Arroxy-linux-x64.AppImage
 
 ---
 
-## <a id="why"></a>⚖️ 為什麼選 Arroxy
+## <a id="why"></a>⚖️ 為什麼選 Creelbox
 
 與最常見的替代方案逐項比較：
 
-|            | Arroxy | Typical free yt-dlp GUI | 4K Video Downloader | JDownloader |     Online converters      | Browser extensions |
+|            | Creelbox | Typical free yt-dlp GUI | 4K Video Downloader | JDownloader |     Online converters      | Browser extensions |
 | ---------- | :----: | :---------------------: | :-----------------: | :---------: | :------------------------: | :----------------: |
 | 內建瀏覽器（瀏覽、登入、下載） |   ✅   |           ❌            |         ⚠️          |     ❌      |             ❌             |        N/A         |
 | 不必匯出 Cookie，就能下載你的帳號可觀看的影片 |   ✅   |           ⚠️            |         ⚠️          |     ⚠️      |             ❌             |         ⚠️         |
@@ -398,13 +398,13 @@ sha256sum Arroxy-linux-x64.AppImage
 
 ⚠️ = 部分支援，或僅限付費版。4K Video Downloader 用於私人影片的應用程式內登入是付費功能；多數免費的 yt-dlp 圖形介面只接受 Cookie 檔案，或讀取你網頁瀏覽器中的 Cookie。
 
-Arroxy 只做一件事：無論你是貼上連結，還是在 Explore 中找到影片，都能取得乾淨的本機檔案。無付費推銷、無資料收集。
+Creelbox 只做一件事：無論你是貼上連結，還是在 Explore 中找到影片，都能取得乾淨的本機檔案。無付費推銷、無資料收集。
 
 ### <a id="why-explore"></a>🧭 單純的 yt-dlp 包裝程式做不到的事：Explore 分頁
 
-多數免費的 YouTube 下載器只是在 yt-dlp 之上加一個網址輸入框。Arroxy 同樣使用 yt-dlp，但它還有 **Explore**，一個內建於應用程式中的瀏覽器，可開啟 YouTube 或任何其他網站。Explore 補上了網址輸入框做不到的功能：
+多數免費的 YouTube 下載器只是在 yt-dlp 之上加一個網址輸入框。Creelbox 同樣使用 yt-dlp，但它還有 **Explore**，一個內建於應用程式中的瀏覽器，可開啟 YouTube 或任何其他網站。Explore 補上了網址輸入框做不到的功能：
 
-- **不必匯出 Cookie，就能下載你的帳號可觀看的影片** — 你的私人影片、你的「稍後觀看」和「喜歡的影片」清單、已通過年齡驗證的帳號上的年齡限制影片，以及其他網站上需要你登入的頁面。單純的包裝程式需要你匯出 cookies.txt，或讀取你網頁瀏覽器中的 Cookie。在 Arroxy 中，你只要在 Explore 登入一次，其餘的都交給它處理
+- **不必匯出 Cookie，就能下載你的帳號可觀看的影片** — 你的私人影片、你的「稍後觀看」和「喜歡的影片」清單、已通過年齡驗證的帳號上的年齡限制影片，以及其他網站上需要你登入的頁面。單純的包裝程式需要你匯出 cookies.txt，或讀取你網頁瀏覽器中的 Cookie。在 Creelbox 中，你只要在 Explore 登入一次，其餘的都交給它處理
 - **不必複製連結** — 在 Explore 中找到影片、播放清單或頻道，一鍵即可下載，或對頁面上的任何連結按右鍵
 - **需要時再開啟廣告攔截** — 點一下盾牌，Explore 就會攔截其頁面上的廣告和追蹤器
 
@@ -414,7 +414,7 @@ Arroxy 只做一件事：無論你是貼上連結，還是在 Explore 中找到�
 
 下載透過 [yt-dlp](https://github.com/yt-dlp/yt-dlp) 直接從 YouTube 取得到你選擇的資料夾 — 不經過任何第三方伺服器。觀看歷史、下載歷史、URL 和檔案內容均保留在你的裝置上。
 
-**不進行追蹤。** Arroxy 只傳送匿名報告，用於統計使用者人數和修正問題，絕不會傳送你的連結、影片、檔案或帳號。你可以在設定中控制這些報告。
+**不進行追蹤。** Creelbox 只傳送匿名報告，用於統計使用者人數和修正問題，絕不會傳送你的連結、影片、檔案或帳號。你可以在設定中控制這些報告。
 
 探索單獨儲存登入資訊，與瀏覽器分開，登入一律在網站自己的頁面上完成。每次下載只會使用對應網站的登入資訊，使用時重新讀取，並在結束後刪除其副本。在設定中登出探索後，儲存的登入資訊也會被清除。
 
@@ -430,9 +430,9 @@ Arroxy 只做一件事：無論你是貼上連結，還是在 Explore 中找到�
 </details>
 
 <details>
-<summary><strong>Arroxy 和其他 yt-dlp 圖形介面有什麼不同？</strong></summary>
+<summary><strong>Creelbox 和其他 yt-dlp 圖形介面有什麼不同？</strong></summary>
 
-多數免費的 yt-dlp 圖形介面只是接收連結的包裝程式。Arroxy 加入了 **Explore**，一個內建於應用程式中的瀏覽器，可開啟 YouTube 或任何其他網站：你可以邊瀏覽邊下載，無需複製連結；只要在其中登入一次，就能下載你的帳號可觀看的影片，例如你的私人影片，以及你的「稍後觀看」和「喜歡的影片」清單，無需匯出 Cookie。參見[為什麼選 Arroxy](#why)。
+多數免費的 yt-dlp 圖形介面只是接收連結的包裝程式。Creelbox 加入了 **Explore**，一個內建於應用程式中的瀏覽器，可開啟 YouTube 或任何其他網站：你可以邊瀏覽邊下載，無需複製連結；只要在其中登入一次，就能下載你的帳號可觀看的影片，例如你的私人影片，以及你的「稍後觀看」和「喜歡的影片」清單，無需匯出 Cookie。參見[為什麼選 Creelbox](#why)。
 
 </details>
 
@@ -453,21 +453,21 @@ YouTube 提供的都行：8K（4320p）、4K UHD（2160p）、1440p、1080p、72
 <details>
 <summary><strong>如何下載需要 YouTube 帳號的影片？</strong></summary>
 
-在 Explore 分頁中登入一次。之後 Arroxy 就能下載你的帳號可觀看的影片：你的私人影片、已通過年齡驗證的帳號可看的年齡限制影片，以及你的「稍後觀看」和「喜歡的影片」清單。只有當下載因帳號可解決的原因失敗時才會使用該登入，其他下載與之前一樣。這就是 Cookie 設定中的 **Explore 登入** 選項，排在第一位並標有「推薦」，首次開啟 Explore 時 Arroxy 會為你選取它。yt-dlp 的 wiki 指出[已登入狀態下的自動化可能會標記 Google 帳號](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies)，因此使用備用帳號是更安全的選擇。
+在 Explore 分頁中登入一次。之後 Creelbox 就能下載你的帳號可觀看的影片：你的私人影片、已通過年齡驗證的帳號可看的年齡限制影片，以及你的「稍後觀看」和「喜歡的影片」清單。只有當下載因帳號可解決的原因失敗時才會使用該登入，其他下載與之前一樣。這就是 Cookie 設定中的 **Explore 登入** 選項，排在第一位並標有「推薦」，首次開啟 Explore 時 Creelbox 會為你選取它。yt-dlp 的 wiki 指出[已登入狀態下的自動化可能會標記 Google 帳號](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies)，因此使用備用帳號是更安全的選擇。
 
 </details>
 
 <details>
 <summary><strong>YouTube 更新後還能繼續使用嗎？</strong></summary>
 
-yt-dlp 在啟動時自動更新，YouTube 一旦發生變化，Arroxy 會及時釋出修復。當下載需要登入時，如果你已在 Explore 中登入，Arroxy 會使用該登入；Cookie 設定中還可使用來自檔案或瀏覽器的 Cookie。
+yt-dlp 在啟動時自動更新，YouTube 一旦發生變化，Creelbox 會及時釋出修復。當下載需要登入時，如果你已在 Explore 中登入，Creelbox 會使用該登入；Cookie 設定中還可使用來自檔案或瀏覽器的 Cookie。
 
 </details>
 
 <details>
-<summary><strong>Arroxy 支援哪些語言？</strong></summary>
+<summary><strong>Creelbox 支援哪些語言？</strong></summary>
 
-立即可用的 50 種語言：Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文。 Arroxy 會在首次啟動時自動檢測作業系統語言，你也可以隨時從工具列的語言選擇器切換。Runtime locale JSON 位於 src/shared/i18n/locales/，面向譯者的 PO catalog 位於 i18n/locales/ — 歡迎在 GitHub 上建立 PR 貢獻。
+立即可用的 50 種語言：Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文。 Creelbox 會在首次啟動時自動檢測作業系統語言，你也可以隨時從工具列的語言選擇器切換。Runtime locale JSON 位於 src/shared/i18n/locales/，面向譯者的 PO catalog 位於 i18n/locales/ — 歡迎在 GitHub 上建立 PR 貢獻。
 
 </details>
 
@@ -488,7 +488,7 @@ yt-dlp 在啟動時自動更新，YouTube 一旦發生變化，Arroxy 會及時�
 <details>
 <summary><strong>macOS 提示"應用已損壞" — 怎麼處理？</strong></summary>
 
-這是 macOS Gatekeeper 在攔截未簽名應用，並非真正損壞。請查看 [macOS first launch](#macos-first-launch)，其中有移除 quarantine 並啟動 Arroxy 的 Terminal 指令。
+這是 macOS Gatekeeper 在攔截未簽名應用，並非真正損壞。請查看 [macOS first launch](#macos-first-launch)，其中有移除 quarantine 並啟動 Creelbox 的 Terminal 指令。
 
 </details>
 
@@ -512,15 +512,15 @@ yt-dlp 在啟動時自動更新，YouTube 一旦發生變化，Arroxy 會及時�
 | **更強的重試恢復** | 為不穩定或有問題的網路連線中斷的下載提供新的重試路徑 |
 | **完整下載管理器面板** | 將佇列面板擴充套件為更完整的管理器，包括為排隊專案更改目標資料夾 |
 | **定時下載** | 在設定時間啟動佇列（適合連夜批次下載） |
-| **AUR 套件** | 在 Arch Linux 與 Omarchy 上以 `yay -S arroxy-bin` 安裝 |
+| **AUR 套件** | 在 Arch Linux 與 Omarchy 上以 `yay -S creelbox-bin` 安裝 |
 
 有想法？[提交請求](../../../../issues) — 社羣意見決定優先順序。
 
 ---
 
-## <a id="support"></a>💖 支援 Arroxy
+## <a id="support"></a>💖 支援 Creelbox
 
-Arroxy 完全免費並採用 GPLv3 授權條款 —— 沒有廣告、沒有追蹤、沒有付費版本。如果它為你節省了時間，你可以透過 Bitcoin、Tron 或 Ethereum 支持它的開發：位址見 [DONATE.md](../../DONATE.md)，這是唯一的官方來源。Arroxy 絕不會透過電子郵件或私訊向你傳送位址。為儲存庫加星、回報問題和改進翻譯同樣有幫助。
+Creelbox 完全免費並採用 GPLv3 授權條款 —— 沒有廣告、沒有追蹤、沒有付費版本。如果它為你節省了時間，你可以透過 Bitcoin、Tron 或 Ethereum 支持它的開發：位址見 [DONATE.md](../../DONATE.md)，這是唯一的官方來源。Creelbox 絕不會透過電子郵件或私訊向你傳送位址。為儲存庫加星、回報問題和改進翻譯同樣有幫助。
 
 <a href="../../DONATE.md"><img src="https://img.shields.io/badge/Bitcoin-DONATE.md-F7931A?style=for-the-badge&logo=bitcoin&logoColor=white" alt="Bitcoin donation address" /></a> <a href="../../DONATE.md"><img src="https://img.shields.io/badge/Tron-DONATE.md-EF0027?style=for-the-badge&logo=tron&logoColor=white" alt="Tron donation address" /></a> <a href="../../DONATE.md"><img src="https://img.shields.io/badge/Ethereum-DONATE.md-3C3C3D?style=for-the-badge&logo=ethereum&logoColor=white" alt="Ethereum donation address" /></a>
 
@@ -569,7 +569,7 @@ brew install mise
 xcode-select --install
 ```
 
-克隆後，在 checkout 中執行 `mise trust && mise install`。如果你的 shell 已經使用 `fnm`、`nvm` 或 Homebrew Bun，請在 `~/.zshrc` 中啟用 mise，讓 Arroxy 使用 Node.js 24.21.0 和 Bun 1.4.2：
+克隆後，在 checkout 中執行 `mise trust && mise install`。如果你的 shell 已經使用 `fnm`、`nvm` 或 Homebrew Bun，請在 `~/.zshrc` 中啟用 mise，讓 Creelbox 使用 Node.js 24.21.0 和 Bun 1.4.2：
 
 ```bash
 printf '
@@ -596,8 +596,8 @@ sudo apt install -y xvfb
 ### 克隆並執行
 
 ```bash
-git clone https://github.com/antonio-orionus/Arroxy
-cd Arroxy
+git clone https://github.com/MFayizE/Creelbox
+cd Creelbox
 mise trust
 mise install           # 推薦；如果已手動啟用固定版本工具，可跳過
 bun run bootstrap
@@ -624,33 +624,33 @@ bun run dist:win     # 在受支援的主機上打包 Windows 目標
 <details>
 <summary><strong>🖥️ App won't open / no window appears</strong></summary>
 
-The Arroxy process starts but no window shows up. Most often this is a GPU driver hang during startup. Try, in order:
+The Creelbox process starts but no window shows up. Most often this is a GPU driver hang during startup. Try, in order:
 
 **1. Check the log.** It records startup, GPU info, and any crash. Path:
 
 | Platform | Path                             |
 | -------- | -------------------------------- |
-| Windows  | `%APPDATA%\arroxy\logs\main.log` |
-| macOS    | `~/Library/Logs/arroxy/main.log` |
-| Linux    | `~/.config/arroxy/logs/main.log` |
+| Windows  | `%APPDATA%\creelbox\logs\main.log` |
+| macOS    | `~/Library/Logs/creelbox/main.log` |
+| Linux    | `~/.config/creelbox/logs/main.log` |
 
 **2. Launch with hardware acceleration disabled.** Open a terminal / Command Prompt and run the executable with a flag:
 
 ```bash
 # Windows (Portable) — PowerShell, run from the folder containing the exe
-.\Arroxy-win-x64-Portable.exe --disable-gpu
+.\Creelbox-win-x64-Portable.exe --disable-gpu
 
 # Windows (Portable) — Command Prompt (cmd.exe), from the same folder
-Arroxy-win-x64-Portable.exe --disable-gpu
+Creelbox-win-x64-Portable.exe --disable-gpu
 
 # Windows (Installed) — works in both PowerShell and cmd.exe
-"%LOCALAPPDATA%\Programs\Arroxy\Arroxy.exe" --disable-gpu
+"%LOCALAPPDATA%\Programs\Creelbox\Creelbox.exe" --disable-gpu
 
 # macOS
-/Applications/Arroxy.app/Contents/MacOS/Arroxy --disable-gpu
+/Applications/Creelbox.app/Contents/MacOS/Creelbox --disable-gpu
 
 # Linux (AppImage)
-./Arroxy-linux-x64.AppImage --disable-gpu
+./Creelbox-linux-x64.AppImage --disable-gpu
 ```
 
 If that works, the GPU/driver is the cause. Make the change permanent (next step).
@@ -659,12 +659,12 @@ If that works, the GPU/driver is the cause. Make the change permanent (next step
 
 | Platform | Path                                             |
 | -------- | ------------------------------------------------ |
-| Windows  | `%APPDATA%\arroxy\argv.json`                     |
-| macOS    | `~/Library/Application Support/arroxy/argv.json` |
-| Linux    | `~/.config/arroxy/argv.json`                     |
+| Windows  | `%APPDATA%\creelbox\argv.json`                     |
+| macOS    | `~/Library/Application Support/creelbox/argv.json` |
+| Linux    | `~/.config/creelbox/argv.json`                     |
 
 On Flatpak, both `main.log` and `argv.json` live under
-`~/.var/app/io.github.antonio_orionus.Arroxy/config/arroxy/`
+`~/.var/app/io.github.MFayizE.Creelbox/config/creelbox/`
 (for example `logs/main.log`).
 
 With contents:
@@ -673,7 +673,7 @@ With contents:
 { "disable-hardware-acceleration": true }
 ```
 
-Arroxy reads this before opening any window, so it works even when the window never appeared.
+Creelbox reads this before opening any window, so it works even when the window never appeared.
 
 **4. Other flags worth trying** (combine if needed): `--disable-software-rasterizer`, `--disable-gpu-sandbox`, `--in-process-gpu`.
 
@@ -687,15 +687,15 @@ Arroxy reads this before opening any window, so it works even when the window ne
 
 ## <a id="terms"></a>📜 使用條款
 
-Arroxy 僅供個人私人使用。你需要自行確保下載行為符合 YouTube 的[服務條款](https://www.youtube.com/t/terms)及你所在地區的版權法律。請勿使用 Arroxy 下載、複製或分發你不享有權利的內容。開發者對任何濫用行為不承擔責任。
+Creelbox 僅供個人私人使用。你需要自行確保下載行為符合 YouTube 的[服務條款](https://www.youtube.com/t/terms)及你所在地區的版權法律。請勿使用 Creelbox 下載、複製或分發你不享有權利的內容。開發者對任何濫用行為不承擔責任。
 
 ## Star History
 
-<a href="https://www.star-history.com/?repos=antonio-orionus%2FArroxy&type=timeline&legend=top-left">
+<a href="https://www.star-history.com/?repos=MFayizE%2FCreelbox&type=timeline&legend=top-left">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=antonio-orionus/Arroxy&type=timeline&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=antonio-orionus/Arroxy&type=timeline&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=antonio-orionus/Arroxy&type=timeline&legend=top-left" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&legend=top-left" />
  </picture>
 </a>
 

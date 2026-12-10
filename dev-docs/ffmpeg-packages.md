@@ -11,13 +11,13 @@
 
 Release builds ship without FFmpeg. On first launch the app installs the
 approved **FFmpeg package** for its platform from a release of
-`antonio-orionus/arroxy-runtime-binaries`, and reuses it across app updates
+`MFayizE/creelbox-runtime-binaries`, and reuses it across app updates
 until a different package is approved. Development builds and the fixture E2E
 suites keep using `build/embedded/<platform>-<arch>/` and never download one.
 
 ## What a package is
 
-One `arroxy-ffmpeg-<platform>-<arch>.tar.br` per supported target: a tar of
+One `creelbox-ffmpeg-<platform>-<arch>.tar.br` per supported target: a tar of
 `ffmpeg`, `ffprobe`, the shared libraries they load (Windows DLLs, Linux
 `libav*.so*` with their soname symlinks) and `NOTICE.txt`, compressed with
 brotli at quality 11 with a 1 GiB window. The tar has fixed timestamps and
@@ -61,7 +61,7 @@ Rules the resolver keeps:
 - **A download is announced only once it starts,** after the installed copy
   is ruled out. Warm launches never show the setup screen.
 - **A system FFmpeg comes last.** An FFmpeg on `PATH` can be too old, built
-  without what Arroxy needs, or mismatched, and `-version` cannot tell. So it is
+  without what Creelbox needs, or mismatched, and `-version` cannot tell. So it is
   used only when no approved package can be installed, or when the user picks
   it (see below). ADR 0010 records why.
 
@@ -92,7 +92,7 @@ reruns setup. "Set it up manually" opens:
 - **Choose executable**, per tool. FFmpeg and FFprobe must be set together.
 - **Install with Homebrew** (macOS) or **Install with WinGet** (Windows) for
   the media tools. Homebrew installs `ffmpeg`; WinGet installs `Gyan.FFmpeg`.
-  Afterwards Arroxy takes ffmpeg and ffprobe from the first folder that holds
+  Afterwards Creelbox takes ffmpeg and ffprobe from the first folder that holds
   both, and saves them as the user's chosen paths.
   - `Gyan.FFmpeg` adds its `bin` folder to the PATH saved in the registry
     instead of linking into `WinGet\Links`. The running app still has its old
@@ -105,7 +105,7 @@ reruns setup. "Set it up manually" opens:
 
 Every pin is a release build, never a master or nightly build. A June master
 build from Martin Riedl crashed the MP4 muxer when it merged VP9 video and AAC
-audio, which is Arroxy's most common merge. Neither yt-dlp nor its FFmpeg
+audio, which is Creelbox's most common merge. Neither yt-dlp nor its FFmpeg
 fork tests FFmpeg, so the pins are the only gate.
 
 - **Release builds only, on one major/minor everywhere.** Today that is 9.0.
@@ -122,10 +122,10 @@ fork tests FFmpeg, so the pins are the only gate.
   release that will replace it, and switch back to a release build as soon
   as that release is out.
 - **Every pin change passes the FFmpeg remux matrix on every platform before
-  it merges.** The matrix runs Arroxy's real merge, cut and embed commands
+  it merges.** The matrix runs Creelbox's real merge, cut and embed commands
   against each new build. Its `FFmpeg remux gate` check runs on every PR: it
   passes at once when no file the matrix runs changed (the pins, the package
-  installer and its download path, the ffmpeg spawn environment, Arroxy's
+  installer and its download path, the ffmpeg spawn environment, Creelbox's
   ffmpeg arguments), and otherwise waits for and reports the matrix. The
   matrix also runs weekly, re-checking every published pin URL and the
   known-bad control.
@@ -144,7 +144,7 @@ Only under the version policy above; nothing tracks upstream automatically.
    (`ffmpeg.exe` on Windows). It runs the binary locally, so each build can
    only be tested on a host of its own platform and architecture; the CI
    workflow covers the other targets.
-   The matrix runs every ffmpeg command yt-dlp and Arroxy issue (merge, time-range cut,
+   The matrix runs every ffmpeg command yt-dlp and Creelbox issue (merge, time-range cut,
    SponsorBlock removal, metadata and chapters, thumbnail, subtitles) against
    committed fixtures in YouTube's DASH, WebM and HLS-fMP4 shapes
    (`scripts/ffmpeg-matrix/generate-fixtures.ts`). A build that fails any case
@@ -182,14 +182,14 @@ pre-release latest.
 
 ```bash
 gh release create <tag> dist/ffmpeg-packages/*.tar.br <source and license assets> \
-  --repo antonio-orionus/arroxy-runtime-binaries \
+  --repo MFayizE/creelbox-runtime-binaries \
   --prerelease \
   --latest=false \
   --title "FFmpeg packages <tag>" \
   --notes-file <notes listing upstream builds, versions and source assets>
 
-gh api repos/antonio-orionus/arroxy-runtime-binaries/releases/latest --jq '.tag_name'   # must still be runtime-*
-curl -fsIL https://github.com/antonio-orionus/arroxy-runtime-binaries/releases/latest/download/runtime-index-v1.json >/dev/null && echo ok
+gh api repos/MFayizE/creelbox-runtime-binaries/releases/latest --jq '.tag_name'   # must still be runtime-*
+curl -fsIL https://github.com/MFayizE/creelbox-runtime-binaries/releases/latest/download/runtime-index-v1.json >/dev/null && echo ok
 ```
 
 Once `FfmpegPackagePins.ts` holds the new entries (step 6), verify that every
@@ -202,8 +202,8 @@ bun scripts/build/ffmpegPackage.ts install --all --cache-root "$(mktemp -d)"
 
 ## The manifest publishing workflow (other repository)
 
-`arroxy-runtime-binaries/.github/workflows/publish-runtime-manifest.yml` checks
-out Arroxy and runs the generator, daily and on demand. v1 and v2 are both
+`creelbox-runtime-binaries/.github/workflows/publish-runtime-manifest.yml` checks
+out Creelbox and runs the generator, daily and on demand. v1 and v2 are both
 required: a run that does not produce both fails before uploading anything.
 After publishing, it checks that the latest release is the `runtime-*` release
 it just published. Its schedule and inputs are in

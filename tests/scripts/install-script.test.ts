@@ -15,7 +15,7 @@ afterEach(async () => {
 // fake `uname` reporting macOS so a flag that parses stops at the OS check
 // instead of installing anything.
 async function runInstallScript(flag: string): Promise<{status: number | null; stderr: string}> {
-	const binDir = await fs.mkdtemp(path.join(os.tmpdir(), 'arroxy-install-script-'))
+	const binDir = await fs.mkdtemp(path.join(os.tmpdir(), 'creelbox-install-script-'))
 	tempDirs.push(binDir)
 	await fs.writeFile(path.join(binDir, 'uname'), '#!/bin/sh\necho Darwin\n', {mode: 0o755})
 	const result = spawnSync('sh', ['-s', '--', flag], {input: await fs.readFile(SCRIPT, 'utf8'), env: {...process.env, PATH: `${binDir}${path.delimiter}${process.env.PATH ?? ''}`}, encoding: 'utf8'})

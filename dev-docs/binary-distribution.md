@@ -1,12 +1,12 @@
 # Binary distribution
 
-How Arroxy gets ffmpeg/ffprobe and yt-dlp, and keeps them licensed and verified. Both are managed at runtime: release builds bundle neither. yt-dlp's manifest is in [`runtime-binaries.md`](runtime-binaries.md); FFmpeg packages, their approval and publishing are in [`ffmpeg-packages.md`](ffmpeg-packages.md). The decisions are ADR 0003 (yt-dlp) and ADR 0010 (FFmpeg).
+How Creelbox gets ffmpeg/ffprobe and yt-dlp, and keeps them licensed and verified. Both are managed at runtime: release builds bundle neither. yt-dlp's manifest is in [`runtime-binaries.md`](runtime-binaries.md); FFmpeg packages, their approval and publishing are in [`ffmpeg-packages.md`](ffmpeg-packages.md). The decisions are ADR 0003 (yt-dlp) and ADR 0010 (FFmpeg).
 
 ## Strategy
 
 | Binary | Strategy | Source | Why |
 | --- | --- | --- | --- |
-| ffmpeg + ffprobe | **Managed package**, installed once per machine and kept across app updates | Our `arroxy-runtime-binaries` releases, built from BtbN GPL (Win/Linux) and Martin Riedl GPL (macOS) | 28% smaller Windows download; changes only through a reviewed pin |
+| ffmpeg + ffprobe | **Managed package**, installed once per machine and kept across app updates | Our `creelbox-runtime-binaries` releases, built from BtbN GPL (Win/Linux) and Martin Riedl GPL (macOS) | 28% smaller Windows download; changes only through a reviewed pin |
 | yt-dlp | Runtime-fetched and updated | GitHub `yt-dlp/yt-dlp(-nightly-builds)`, SourceForge mirror | Ships fixes about weekly with YouTube's bot-protection cycle |
 
 **Electron as Node.** `electron-builder.json5` keeps the `runAsNode` fuse enabled because the packaged Electron executable is yt-dlp's Node runtime. `ELECTRON_RUN_AS_NODE=1` goes only into the yt-dlp child-process environment, never `process.env` or persisted config. Packaged runtime smoke tests assert the fuse, Node >=22, child-env isolation, managed yt-dlp selection and bundled EJS availability.
@@ -26,7 +26,7 @@ How Arroxy gets ffmpeg/ffprobe and yt-dlp, and keeps them licensed and verified.
 
 ## License attribution
 
-`THIRD_PARTY_NOTICES.txt` ships at `<resources>/` via top-level `extraResources` and covers yt-dlp (Unlicense) and the ad blocker libraries; it points to the FFmpeg package for FFmpeg. Each package carries its own `NOTICE.txt` (GPLv3), and its release must carry the corresponding source; see [`ffmpeg-packages.md`](ffmpeg-packages.md#redistribution). Arroxy itself is GPL-3.0-or-later (ADR 0012), but that is a choice, not a consequence: spawning ffmpeg is not linking, so the FFmpeg packages impose nothing on our code.
+`THIRD_PARTY_NOTICES.txt` ships at `<resources>/` via top-level `extraResources` and covers yt-dlp (Unlicense) and the ad blocker libraries; it points to the FFmpeg package for FFmpeg. Each package carries its own `NOTICE.txt` (GPLv3), and its release must carry the corresponding source; see [`ffmpeg-packages.md`](ffmpeg-packages.md#redistribution). Creelbox itself is GPL-3.0-or-later (ADR 0012), but that is a choice, not a consequence: spawning ffmpeg is not linking, so the FFmpeg packages impose nothing on our code.
 
 ## Smoke parity
 

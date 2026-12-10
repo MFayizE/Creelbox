@@ -41,8 +41,8 @@ const {DEFAULT_UA, userData, fakeSession, partitions, windows, FakeBrowserWindow
 	return {
 		FakeBrowserWindow,
 		windows,
-		DEFAULT_UA: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Electron/43.7.7 Arroxy/0.4.25 Safari/537.36',
-		userData: fs.mkdtempSync(path.join(os.tmpdir(), 'arroxy-explore-svc-')),
+		DEFAULT_UA: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Electron/43.7.7 Creelbox/0.4.25 Safari/537.36',
+		userData: fs.mkdtempSync(path.join(os.tmpdir(), 'creelbox-explore-svc-')),
 		partitions: [] as string[],
 		fakeSession: {cookies: {get: vi.fn(), set: vi.fn()}, setUserAgent: vi.fn(), setProxy: vi.fn(), setPermissionRequestHandler: vi.fn(), setPermissionCheckHandler: vi.fn(), on: vi.fn(), clearStorageData: vi.fn(), closeAllConnections: vi.fn()}
 	}
@@ -50,7 +50,7 @@ const {DEFAULT_UA, userData, fakeSession, partitions, windows, FakeBrowserWindow
 
 vi.mock('electron', () => ({
 	BrowserWindow: FakeBrowserWindow,
-	app: {getPath: () => userData, userAgentFallback: DEFAULT_UA, getName: () => 'Arroxy'},
+	app: {getPath: () => userData, userAgentFallback: DEFAULT_UA, getName: () => 'Creelbox'},
 	session: {
 		fromPartition: vi.fn((partition: string) => {
 			partitions.push(partition)
@@ -112,10 +112,10 @@ describe('ExploreSessionService session', () => {
 		const service = makeService()
 		service.getSession()
 		expect(partitions).toEqual([EXPLORE_PARTITION])
-		expect(EXPLORE_PARTITION).toBe('persist:arroxy-explore')
+		expect(EXPLORE_PARTITION).toBe('persist:creelbox-explore')
 		const ua = fakeSession.setUserAgent.mock.calls[0][0] as string
 		expect(ua).toContain('Desktop/1.0')
-		expect(ua).not.toMatch(/Electron\/|Arroxy\//)
+		expect(ua).not.toMatch(/Electron\/|Creelbox\//)
 		expect(service.getUserAgent()).toBe(ua)
 	})
 
@@ -144,7 +144,7 @@ describe('ExploreSessionService session', () => {
 		settings.uaToken = undefined
 		service.getSession()
 		const ua = fakeSession.setUserAgent.mock.calls[1][0] as string
-		expect(ua).toBe(DEFAULT_UA.replace(' Electron/43.7.7 Arroxy/0.4.25 Safari/', ' Desktop/1.0 Safari/'))
+		expect(ua).toBe(DEFAULT_UA.replace(' Electron/43.7.7 Creelbox/0.4.25 Safari/', ' Desktop/1.0 Safari/'))
 		expect(app.userAgentFallback).toBe(ua)
 	})
 

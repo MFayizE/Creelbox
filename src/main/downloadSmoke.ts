@@ -1,7 +1,7 @@
 // Headless download smoke: runs the production media request for one URL with
 // one input varied (cookies / proxy / profile / player clients), stops once
 // yt-dlp has chosen formats, and prints a JSON report. Triggered by
-// ARROXY_SMOKE_KIND=download. Never persists settings.
+// CREELBOX_SMOKE_KIND=download. Never persists settings.
 import {resolveHdrSetting} from '@shared/hdrSetting.js'
 import {readFileSync} from 'node:fs'
 import {mkdir, mkdtemp, readFile, rm} from 'node:fs/promises'
@@ -36,7 +36,7 @@ function infoJsonReadable(path: string): boolean {
 }
 
 // Must match the info-json base name the bridge writes into the temp directory.
-const INFO_JSON_NAME = '_arroxy.info.json'
+const INFO_JSON_NAME = '_creelbox.info.json'
 
 function out(line: string): void {
 	process.stdout.write(line + '\n')
@@ -102,7 +102,7 @@ export async function runDownloadSmokeMode(deps: {config: DownloadSmokeConfig; b
 	const nativeAudioPreference = settings.common.nativeAudioPreference ?? DEFAULTS.nativeAudioPreference
 	// A headless smoke run has no screen, so Auto reads as SDR.
 	const hdrPreference = resolveHdrSetting(settings.common.hdrPreference ?? DEFAULTS.hdrPreference, false).preference
-	const tempRoot = await mkdtemp(join(tmpdir(), 'arroxy-download-smoke-'))
+	const tempRoot = await mkdtemp(join(tmpdir(), 'creelbox-download-smoke-'))
 	try {
 		if (!profile) {
 			report.error = `unknown profile "${config.profileId}"`

@@ -50,7 +50,7 @@ describe('RepairPanel', () => {
 
 		render(<RepairPanel diagnostics={offline} blocking={ALL} />)
 
-		expect(screen.getByTestId('repair-cause')).toHaveTextContent("Couldn't download what Arroxy needs")
+		expect(screen.getByTestId('repair-cause')).toHaveTextContent("Couldn't download what Creelbox needs")
 		expect(screen.getByTestId('repair-cause')).toHaveTextContent('Download engine')
 		expect(screen.getByTestId('repair-cause')).toHaveTextContent('Media tools')
 		expect(screen.getByTestId('repair-cause')).not.toHaveTextContent('FFmpeg')
@@ -150,6 +150,6 @@ describe('RepairPanel', () => {
 		const causes = screen.getByTestId('repair-causes')
 		expect(causes.querySelectorAll('[data-cause]')).toHaveLength(2)
 		expect(causes).toHaveTextContent('Your antivirus blocked a tool')
-		expect(causes).toHaveTextContent("Couldn't download what Arroxy needs")
+		expect(causes).toHaveTextContent("Couldn't download what Creelbox needs")
 	})
 })

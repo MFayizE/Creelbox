@@ -75,7 +75,7 @@ function fontsFor(code, sources) {
 }
 
 mkdirSync(OUT, {recursive: true});
-const work = await mkdtemp(path.join(tmpdir(), 'arroxy-banners-'));
+const work = await mkdtemp(path.join(tmpdir(), 'creelbox-banners-'));
 const manifest = {};
 const browser = await chromium.launch();
 try {

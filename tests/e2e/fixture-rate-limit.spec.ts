@@ -4,7 +4,7 @@ import {restoredQueueItem, withFixtureProductApp} from './fixtureProductE2E.js'
 import {openQueueTab, queueCardByTitle} from './fixtureWorkflow.js'
 
 // Rate-limit risk group: a site answering HTTP 429, or YouTube's session rate
-// limit. yt-dlp never retries a 429 and reads no Retry-After, so Arroxy owns the
+// limit. yt-dlp never retries a 429 and reads no Retry-After, so Creelbox owns the
 // wait: a probe keeps a usable result without relaunching, and every new request
 // to the site (probes, queued starts, automatic retries) waits out one shared
 // cooldown, unless the user asks for one request through ("Try now"). The
@@ -43,7 +43,7 @@ async function openInteractive(page: Page, url: string): Promise<void> {
 test('A probe that succeeds with a 429 warning keeps its formats, launches once, and "Try now" launches exactly once more', async () => {
 	test.setTimeout(120_000)
 
-	await withFixtureProductApp({behavior: {extractionScript: {[VIDEO_ID]: [{warnings: [RATE_LIMIT_WARNING]}]}}, userDataPrefix: 'arroxy-fixture-ratelimit-probe-user-', outputPrefix: 'arroxy-fixture-ratelimit-probe-out-'}, async ({page, fixtureServer, urls}) => {
+	await withFixtureProductApp({behavior: {extractionScript: {[VIDEO_ID]: [{warnings: [RATE_LIMIT_WARNING]}]}}, userDataPrefix: 'creelbox-fixture-ratelimit-probe-user-', outputPrefix: 'creelbox-fixture-ratelimit-probe-out-'}, async ({page, fixtureServer, urls}) => {
 		await openInteractive(page, urls.video(VIDEO_ID))
 		await expect(page.locator('[data-testid="step-formats"]')).toBeVisible({timeout: 60_000})
 
@@ -70,7 +70,7 @@ test('A probe that succeeds with a 429 warning keeps its formats, launches once,
 test('A fatal 429 holds the next probe without launching, and "Try now" launches exactly once', async () => {
 	test.setTimeout(120_000)
 
-	await withFixtureProductApp({behavior: {extractionScript: {[VIDEO_ID]: [{error: RATE_LIMIT_ERROR}]}}, userDataPrefix: 'arroxy-fixture-ratelimit-fatal-user-', outputPrefix: 'arroxy-fixture-ratelimit-fatal-out-'}, async ({page, fixtureServer, urls}) => {
+	await withFixtureProductApp({behavior: {extractionScript: {[VIDEO_ID]: [{error: RATE_LIMIT_ERROR}]}}, userDataPrefix: 'creelbox-fixture-ratelimit-fatal-user-', outputPrefix: 'creelbox-fixture-ratelimit-fatal-out-'}, async ({page, fixtureServer, urls}) => {
 		await openInteractive(page, urls.video(VIDEO_ID))
 		const alert = page.locator('[data-testid="step-error"] [data-testid="rate-limit-notice"]')
 		await expect(alert).toHaveAttribute('data-variant', 'failed', {timeout: 60_000})
@@ -110,8 +110,8 @@ test('A 429 burst across queued jobs: once the first meets the limit, the rest w
 				settings.common.autoRetryAttempts = 0
 			},
 			restoredQueue: outputDir => videoIds.map((id, index) => restoredQueueItem(`restored-burst-${index + 1}`, id, titles[index], outputDir)),
-			userDataPrefix: 'arroxy-fixture-ratelimit-burst-user-',
-			outputPrefix: 'arroxy-fixture-ratelimit-burst-out-'
+			userDataPrefix: 'creelbox-fixture-ratelimit-burst-user-',
+			outputPrefix: 'creelbox-fixture-ratelimit-burst-out-'
 		},
 		async ({page, fixtureServer, files}) => {
 			await openQueueTab(page)

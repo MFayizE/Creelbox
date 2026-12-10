@@ -53,7 +53,7 @@ export async function dropAudioStreams(opts: {ffmpegPath: string; videoPath: str
 
 	let scratchDir: string
 	try {
-		scratchDir = await mkdtemp(join(dirname(videoPath), '.arroxy-no-audio-'))
+		scratchDir = await mkdtemp(join(dirname(videoPath), '.creelbox-no-audio-'))
 	} catch (err) {
 		logger.error('audio strip: no room for the copy beside the video', {jobId, message: err instanceof Error ? err.message : String(err)})
 		return {ok: false, dropped: false}

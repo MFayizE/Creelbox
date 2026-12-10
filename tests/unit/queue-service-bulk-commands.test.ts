@@ -60,7 +60,7 @@ describe('QueueService — bulk commands', () => {
 		await vi.waitFor(() => expect(ds.cancel).toHaveBeenCalledWith('job-a'))
 
 		// Sweep 2 starts and finishes while sweep 1 is still parked.
-		const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'arroxy-bulk-'))
+		const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'creelbox-bulk-'))
 		tempDirs.push(dir)
 		const move = await qs.changeOutputTarget(['c'], dir)
 		expect(move.ok).toBe(true)

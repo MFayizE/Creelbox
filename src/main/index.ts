@@ -130,7 +130,7 @@ const e2eMode = ((): ReturnType<typeof resolveE2eHarnessMode> => {
 		throw err
 	}
 })()
-const gpuMode = process.env.ARROXY_GPU_MODE
+const gpuMode = process.env.CREELBOX_GPU_MODE
 
 for (const commandLineSwitch of e2eMode.commandLineSwitches) {
 	app.commandLine.appendSwitch(commandLineSwitch)
@@ -156,7 +156,7 @@ if (gpuMode === 'force') {
 	app.disableHardwareAcceleration()
 	log.info('gpu mode applied', {mode: gpuMode})
 } else if (gpuMode && gpuMode !== 'auto') {
-	log.warn('unknown ARROXY_GPU_MODE ignored', {value: gpuMode})
+	log.warn('unknown CREELBOX_GPU_MODE ignored', {value: gpuMode})
 }
 
 // Pre-flight runtime args. Lets users recover from GPU/driver hangs that prevent
@@ -169,7 +169,7 @@ try {
 		const cfg = JSON.parse(raw) as {'disable-hardware-acceleration'?: boolean}
 		if (cfg['disable-hardware-acceleration']) {
 			if (gpuMode === 'force' || gpuMode === 'swiftshader') {
-				log.info('argv.json hardware acceleration disable ignored because ARROXY_GPU_MODE overrides it', {mode: gpuMode})
+				log.info('argv.json hardware acceleration disable ignored because CREELBOX_GPU_MODE overrides it', {mode: gpuMode})
 			} else {
 				app.disableHardwareAcceleration()
 				log.info('argv.json applied', {'disable-hardware-acceleration': true})
@@ -183,7 +183,7 @@ try {
 // Windows toast notifications are matched against the AUMID the process
 // declares, not the bundle metadata. Without this, Electron runs under the
 // implicit executable-derived id while the NSIS installer registered the Start
-// Menu shortcut under `com.arroxy.app`, so the ids never match and the OS drops
+// Menu shortcut under `com.creelbox.app`, so the ids never match and the OS drops
 // every toast without raising an error. Must run before the first Notification;
 // safe pre-`whenReady`, and a no-op off Windows.
 if (process.platform === 'win32') {
@@ -248,7 +248,7 @@ function createMainWindow(backgroundColor: string, systemLanguage: SupportedLang
 		height: winState.height,
 		minWidth: WINDOW_MIN_WIDTH,
 		minHeight: WINDOW_MIN_HEIGHT,
-		title: 'Arroxy',
+		title: 'Creelbox',
 		frame: false,
 		titleBarStyle: 'hidden',
 		autoHideMenuBar: true,
@@ -323,7 +323,7 @@ if (hasSingleInstanceLock) {
 		if (e2eMode.enabled && (e2eShouldDisableClipboardWatch || initialSettings.common.analyticsEnabled !== false)) {
 			initialSettings = await settingsStore.update({common: {clipboardWatchEnabled: e2eMode.allowClipboardWatch ? initialSettings.common.clipboardWatchEnabled : false, analyticsEnabled: false}})
 		}
-		const isDev = !!process.env.ELECTRON_RENDERER_URL || isMockBackend || e2eMode.enabled || !!process.env.ARROXY_SMOKE_URL || readRuntimeSmokeEnabled()
+		const isDev = !!process.env.ELECTRON_RENDERER_URL || isMockBackend || e2eMode.enabled || !!process.env.CREELBOX_SMOKE_URL || readRuntimeSmokeEnabled()
 		// The OS's own preference list, not app.getLocale(): Chromium clamps that to the
 		// locales it ships, so km, my, uz, ps and om all read as en-US.
 		const systemLanguage = pickSystemLanguage(app.getPreferredSystemLanguages())
@@ -419,7 +419,7 @@ if (hasSingleInstanceLock) {
 		}
 
 		await settingsStore.recordLaunch()
-		const collectorUrl = heartbeatUrl({isPackaged: app.isPackaged, isDev, envUrl: process.env.ARROXY_HEARTBEAT_URL})
+		const collectorUrl = heartbeatUrl({isPackaged: app.isPackaged, isDev, envUrl: process.env.CREELBOX_HEARTBEAT_URL})
 		if (collectorUrl && !e2eMode.disableAnalytics) {
 			const installChannel = detectInstallChannel(app.getName())
 			const heartbeat = createHeartbeat({
@@ -638,7 +638,7 @@ if (hasSingleInstanceLock) {
 		if (e2eMode.enabled) {
 			// Lets the hotkey spec drive the registered-chord path directly —
 			// the OS owns real chords and contested-chord coverage stays manual.
-			;(globalThis as Record<string, unknown>).__arroxyHotkeyService = hotkeyService
+			;(globalThis as Record<string, unknown>).__creelboxHotkeyService = hotkeyService
 		}
 		// Keeps the tray item in sync with the chord's registration state; the
 		// tray may not exist yet (it is created later), hence the lazy read.
@@ -719,7 +719,7 @@ if (hasSingleInstanceLock) {
 			registerUpdaterHandlers(mainWindow, quitGate)
 		}
 
-		// Agent control (release flag agentControl): the local socket arroxy-mcp drives the app through.
+		// Agent control (release flag agentControl): the local socket creelbox-mcp drives the app through.
 		// Building the store and cipher touches nothing; with the flag off neither is used.
 		const controlGate = {e2eHarness: e2eMode.enabled, isPackaged: app.isPackaged}
 		const clientCipher = localClientCipher(controlGate, () => safeStorageCipher(safeStorage, process.platform))

@@ -126,7 +126,7 @@ function stripToYoutubeHlsLayout(hlsDir: string, fragments: readonly string[]): 
 }
 
 // The subtitles yt-dlp would have written next to the video: WebVTT is what
-// YouTube serves, SRT what Arroxy converts to before muxing it itself.
+// YouTube serves, SRT what Creelbox converts to before muxing it itself.
 const SUBTITLE_VTT = `WEBVTT
 
 00:00:00.200 --> 00:00:00.900

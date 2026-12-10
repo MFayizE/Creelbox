@@ -65,7 +65,7 @@ describe('FileLocalClientStore', () => {
 		const dir = await tempDir()
 		const {cipher} = fakeCipher()
 		const {store, filePath} = await storeIn(dir, cipher)
-		const records = [record(), record({clientId: 'client-2', label: 'arroxy-mcp', pathsRead: true, secret: 'another-plain-secret'})]
+		const records = [record(), record({clientId: 'client-2', label: 'creelbox-mcp', pathsRead: true, secret: 'another-plain-secret'})]
 		await store.save(records)
 		const text = await fs.readFile(filePath, 'utf8')
 		expect(text).not.toContain('the-plain-secret-value')

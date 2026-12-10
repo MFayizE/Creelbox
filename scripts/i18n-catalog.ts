@@ -88,7 +88,7 @@ function runMsgmerge(lang: SupportedLang): void {
 	}
 
 	// msgmerge reads the template from a file; a per-locale one carries that locale's plural categories.
-	const templateDir = mkdtempSync(join(tmpdir(), 'arroxy-pot-'))
+	const templateDir = mkdtempSync(join(tmpdir(), 'creelbox-pot-'))
 	let result: SpawnSyncReturns<string>
 	try {
 		const templatePath = join(templateDir, `${lang}.pot`)

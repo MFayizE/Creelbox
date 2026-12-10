@@ -269,7 +269,7 @@ describe('active profile tile', () => {
 })
 
 describe('destination line', () => {
-	const destination = '/Users/me/Downloads/Arroxy/Balanced 720p'
+	const destination = '/Users/me/Downloads/Creelbox/Balanced 720p'
 	const detail = 'Using global destination + profile subfolder'
 
 	it('reads "Saves to" and the path, with nothing to click', () => {

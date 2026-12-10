@@ -3,7 +3,7 @@
 		"button": "Om",
 		"githubLink": "GitHub",
 		"licenseLine": "GPLv3 · af Antonio Orionus",
-		"openTitle": "Om Arroxy",
+		"openTitle": "Om Creelbox",
 		"tagline": "Hurtig og venlig downloader til YouTube og over 2000 andre websteder.",
 		"thirdPartyNotices": "Vis tredjepartsmeddelelser",
 		"websiteLink": "Websted"
@@ -17,7 +17,7 @@
 	},
 	"app": {
 		"feedback": "Feedback",
-		"feedbackNudge": "Kan du lide Arroxy? Jeg vil meget gerne høre fra dig! 💬",
+		"feedbackNudge": "Kan du lide Creelbox? Jeg vil meget gerne høre fra dig! 💬",
 		"logs": "Logfiler",
 		"saveDiagnostics": "Gem diagnosticeringsfil",
 		"saveDiagnosticsDescription": "Samler dine logfiler og appoplysninger i én fil i Downloads, klar til at vedhæfte til et GitHub-issue. Navnet på din brugermappe fjernes; videolinks og titler bevares.",
@@ -37,14 +37,14 @@
 	},
 	"dialogs": {
 		"closeToTray": {
-			"detail": "Arroxy kører videre og færdiggør aktive downloads. Du kan ændre dette senere under Avancerede indstillinger.",
+			"detail": "Creelbox kører videre og færdiggør aktive downloads. Du kan ændre dette senere under Avancerede indstillinger.",
 			"hide": "Skjul i systembakken",
-			"message": "Skal Arroxy skjules i systembakken, når du lukker?",
+			"message": "Skal Creelbox skjules i systembakken, når du lukker?",
 			"quit": "Afslut",
 			"remember": "Spørg ikke igen"
 		},
 		"quitWithActiveDownloads": {
-			"continueDetail": "Din kø bevares, og downloads fortsætter, hvor de slap, næste gang du åbner Arroxy.",
+			"continueDetail": "Din kø bevares, og downloads fortsætter, hvor de slap, næste gang du åbner Creelbox.",
 			"keep": "Fortsæt download",
 			"message_one": "{{count}} download i gang",
 			"message_other": "{{count}} downloads i gang",
@@ -52,7 +52,7 @@
 		},
 		"rendererCrashed": {
 			"detail": "Renderingsprocessen er gået ned ({{reason}}). Genindlæs for at prøve igen.",
-			"message": "Arroxy stødte på et problem",
+			"message": "Creelbox stødte på et problem",
 			"quit": "Afslut",
 			"reload": "Genindlæs"
 		}
@@ -60,35 +60,35 @@
 	"donate": {
 		"copied": "Kopieret!",
 		"copyAddress": "Kopiér adresse",
-		"description": "Arroxy er gratis og open source, uden reklamer og uden betalt niveau. Donationer er frivillige og giver ingen indflydelse på køreplanen.",
+		"description": "Creelbox er gratis og open source, uden reklamer og uden betalt niveau. Donationer er frivillige og giver ingen indflydelse på køreplanen.",
 		"footerLabel": "Donér",
-		"footerTooltip": "Støt Arroxy",
+		"footerTooltip": "Støt Creelbox",
 		"qrAlt": "QR-kode til {{coin}}-donationsadressen",
-		"title": "Støt Arroxy",
+		"title": "Støt Creelbox",
 		"warning": "Kryptobetalinger kan ikke fortrydes. Send kun på det viste netværk, og sammenlign hele adressen."
 	},
 	"errors": {
 		"noSubtitlesIn": "Denne video har ingen undertekster på {{languages}}.",
 		"ytdlp": {
 			"ageRestricted": "Denne video er aldersbegrænset og kan ikke downloades uden en konto, du er logget ind på.",
-			"botBlock": "Webstedets botbeskyttelse stoppede dette download. Vent lidt og prøv igen, eller download færre videoer ad gangen. Hvis det bliver ved med at fejle, kan det være en midlertidig ændring på webstedets side — Arroxy opdaterer sin download-motor ved start, så rettelsen kommer automatisk, så snart den er udgivet.",
-			"chunkTransferFailure": "Serveren blev ved med at afbryde downloadet midt i overførslen, og Arroxy gav op efter flere forsøg. Det rammer som regel de største videoformater (4K HDR / VP9 med høj bitrate). Prøv igen, skift netværk/VPN, eller vælg et format med lavere opløsning.",
-			"drmProtected": "Denne video er DRM-beskyttet. Arroxy kan ikke fjerne DRM, så filen kan ikke downloades.",
+			"botBlock": "Webstedets botbeskyttelse stoppede dette download. Vent lidt og prøv igen, eller download færre videoer ad gangen. Hvis det bliver ved med at fejle, kan det være en midlertidig ændring på webstedets side — Creelbox opdaterer sin download-motor ved start, så rettelsen kommer automatisk, så snart den er udgivet.",
+			"chunkTransferFailure": "Serveren blev ved med at afbryde downloadet midt i overførslen, og Creelbox gav op efter flere forsøg. Det rammer som regel de største videoformater (4K HDR / VP9 med høj bitrate). Prøv igen, skift netværk/VPN, eller vælg et format med lavere opløsning.",
+			"drmProtected": "Denne video er DRM-beskyttet. Creelbox kan ikke fjerne DRM, så filen kan ikke downloades.",
 			"formatUnavailable": "Denne video tilbyder ikke længere det format, du valgte. Indsæt linket igen, og vælg blandt de formater, den tilbyder nu.",
 			"geoBlocked": "Denne video er ikke tilgængelig i dit område.",
 			"ipBlock": "Webstedet blokerer anmodninger fra denne forbindelse. Prøv igen senere.",
 			"loginRequired": "Denne video kræver en konto, du er logget ind på.",
-			"missingDependency": "Arroxy kunne ikke finde FFmpeg eller FFprobe. Kør opsætningen igen, eller angiv en FFmpeg-placering, og prøv derefter at downloade igen.",
+			"missingDependency": "Creelbox kunne ikke finde FFmpeg eller FFprobe. Kør opsætningen igen, eller angiv en FFmpeg-placering, og prøv derefter at downloade igen.",
 			"network": "Netværksfejl. Tjek din forbindelse, og prøv igen.",
 			"noSubtitles": "Denne video har ingen undertekster på de ønskede sprog.",
 			"outOfDiskSpace": "Der er ikke nok diskplads. Frigør plads, og prøv igen.",
-			"outputNotWritable": "Arroxy kan ikke skrive til download-mappen. Den kan være skrivebeskyttet, ligge på et låst drev eller være blokeret af dit systems indstillinger for beskyttelse af personlige oplysninger. Vælg en anden mappe, eller giv adgang, og prøv igen.",
-			"parse": "Svaret fra webstedet kunne ikke fortolkes. Webstedet kan have ændret måden, det leverer videoer på. Arroxy opdaterer sin download-motor ved start — prøv igen om et par minutter, når rettelsen er udgivet.",
+			"outputNotWritable": "Creelbox kan ikke skrive til download-mappen. Den kan være skrivebeskyttet, ligge på et låst drev eller være blokeret af dit systems indstillinger for beskyttelse af personlige oplysninger. Vælg en anden mappe, eller giv adgang, og prøv igen.",
+			"parse": "Svaret fra webstedet kunne ikke fortolkes. Webstedet kan have ændret måden, det leverer videoer på. Creelbox opdaterer sin download-motor ved start — prøv igen om et par minutter, når rettelsen er udgivet.",
 			"postprocessFailure": "Downloadet blev gennemført, men efterbehandlingen (sammenfletning / mux / konvertering) mislykkedes. Det er ofte et midlertidigt ffmpeg-problem — prøv igen, og hvis det fortsætter, så prøv en anden formatkombination.",
 			"rateLimit": "Webstedet begrænser antallet af anmodninger fra denne forbindelse.",
 			"unavailable": "Denne video er ikke tilgængelig — den kan være privat, slettet eller låst til bestemte områder.",
 			"unknown": "Downloadet mislykkedes. Se det rå output nedenfor.",
-			"unsupportedUrl": "Arroxy understøtter ikke denne URL. Prøv et link fra et andet websted."
+			"unsupportedUrl": "Creelbox understøtter ikke denne URL. Prøv et link fra et andet websted."
 		}
 	},
 	"explore": {
@@ -132,9 +132,9 @@
 		"notice": {
 			"body": "Find en video på YouTube eller et andet websted, og download den herfra — uden at kopiere links. Log ind på et websted her for at downloade videoer, der kræver en konto.",
 			"continue": "Fortsæt",
-			"riskBody": "Websteder som YouTube kan markere — og nogle gange udelukke — konti, der bruges sammen med download-værktøjer som Arroxy. Brug en konto, du kan undvære, ikke din primære.",
+			"riskBody": "Websteder som YouTube kan markere — og nogle gange udelukke — konti, der bruges sammen med download-værktøjer som Creelbox. Brug en konto, du kan undvære, ikke din primære.",
 			"riskTitle": "Log ind med en sekundær konto",
-			"title": "Surf på nettet direkte i Arroxy"
+			"title": "Surf på nettet direkte i Creelbox"
 		},
 		"nudge": {
 			"browser": "Downloads bruger din browsers cookies, ikke dit login i Udforsk.",
@@ -144,7 +144,7 @@
 			"useExplore": "Brug login i Udforsk"
 		},
 		"settings": {
-			"description": "Surf på YouTube eller et andet websted i Arroxy, og log ind for at få adgang til videoer, der kræver en konto.",
+			"description": "Surf på YouTube eller et andet websted i Creelbox, og log ind for at få adgang til videoer, der kræver en konto.",
 			"idleUnload": "Frigør hukommelse, når du er væk",
 			"idleUnloadDescription": "Efter 5 minutter på en anden fane lukkes YouTubes startside eller søgeside. Når du vender tilbage, indlæses den igen, hvilket tager et par sekunder.",
 			"searchEngine": "Søgemaskine",
@@ -226,7 +226,7 @@
 			"too-long": "Skabelonen er for lang.",
 			"unknown-token": "Ukendt mærke {{token}}."
 		},
-		"idEndingWarning": "Lad navnet ende på [{id}], så Arroxy kan genkende allerede downloadede elementer i afspilningslister og oprette .m3u-afspilningslister.",
+		"idEndingWarning": "Lad navnet ende på [{id}], så Creelbox kan genkende allerede downloadede elementer i afspilningslister og oprette .m3u-afspilningslister.",
 		"label": "Skabelon til filnavne",
 		"m3uDisabledIdEnding": "Ikke tilgængelig, fordi din filnavnsskabelon enten ikke ender på [{id}] eller sorterer downloads i mapper.",
 		"previewPlaylist": "I en afspilningsliste",
@@ -258,12 +258,12 @@
 		"folderSelectFailed": "Kunne ikke åbne mappevælgeren.",
 		"hotkey": {
 			"alreadyQueued": "Allerede i køen — ingen kopi tilføjet",
-			"cookiesSetup": "Færdiggør opsætningen af cookies i Arroxy, og prøv derefter igen",
+			"cookiesSetup": "Færdiggør opsætningen af cookies i Creelbox, og prøv derefter igen",
 			"invalidClipboard": "Intet link i udklipsholderen — kopiér et først",
-			"multipleUrls": "Flere links kopieret — brug Bulk-URL'er i Arroxy",
-			"needsReview": "Det link kræver dit valg — se Downloads i Arroxy",
+			"multipleUrls": "Flere links kopieret — brug Bulk-URL'er i Creelbox",
+			"needsReview": "Det link kræver dit valg — se Downloads i Creelbox",
 			"queued": "Download sat i kø fra udklipsholderen",
-			"submissionFailed": "Kunne ikke tilføje det link — prøv igen i Arroxy"
+			"submissionFailed": "Kunne ikke tilføje det link — prøv igen i Creelbox"
 		},
 		"playlistFolderRejected": "Den mappe kan ikke bruges til denne afspilningsliste.",
 		"queue": {
@@ -430,7 +430,7 @@
 			"statusRunning": "Downloader",
 			"subtitleLanguagesMissing": "Ingen undertekster på {{languages}}",
 			"waitingForSite": "Venter på {{site}} til {{time}}",
-			"waitingHint": "{{site}} begrænser denne forbindelse. Arroxy henter oplysningerne om dette link efter {{time}}, så grænsen kan ophæves."
+			"waitingHint": "{{site}} begrænser denne forbindelse. Creelbox henter oplysningerne om dette link efter {{time}}, så grænsen kan ophæves."
 		},
 		"listOffer": {
 			"dismiss": "Luk",
@@ -489,7 +489,7 @@
 		"continue": "Fortsæt",
 		"description": "Du kører en ny opdatering. Her er højdepunkterne.",
 		"fullNotes": "Fuldstændige udgivelsesnoter ↗",
-		"title": "Nyheder i Arroxy {{version}}"
+		"title": "Nyheder i Creelbox {{version}}"
 	},
 	"repair": {
 		"actions": {
@@ -508,12 +508,12 @@
 				"title": "Et værktøj fungerer ikke korrekt"
 			},
 			"blockedOrQuarantined": {
-				"body": "Tillad Arroxy i dit antivirusprogram eller SmartScreen, og prøv derefter igen.",
+				"body": "Tillad Creelbox i dit antivirusprogram eller SmartScreen, og prøv derefter igen.",
 				"title": "Dit antivirusprogram blokerede et værktøj"
 			},
 			"downloadFailed": {
 				"body": "Tjek din internetforbindelse, og prøv igen.",
-				"title": "Det, Arroxy har brug for, kunne ikke downloades"
+				"title": "Det, Creelbox har brug for, kunne ikke downloades"
 			},
 			"extractFailed": {
 				"body": "Prøv igen for at downloade det på ny.",
@@ -529,7 +529,7 @@
 			},
 			"permissionDenied": {
 				"body": "Prøv igen. Hvis det bliver ved med at fejle, så vælg en kopi, du har tillid til, nedenfor.",
-				"title": "Dit system tillader ikke, at Arroxy kører et værktøj"
+				"title": "Dit system tillader ikke, at Creelbox kører et værktøj"
 			},
 			"spawnFailed": {
 				"body": "Prøv igen. Hvis det bliver ved med at fejle, så vælg en fungerende kopi nedenfor.",
@@ -558,12 +558,12 @@
 			"winget": "Installerer med WinGet… Det kan tage et par minutter."
 		},
 		"manual": {
-			"intro": "Peg Arroxy mod kopier, du allerede har, eller installer dem på anden måde.",
+			"intro": "Peg Creelbox mod kopier, du allerede har, eller installer dem på anden måde.",
 			"linuxHint": "Du kan også installere yt-dlp og ffmpeg med din pakkehåndtering og derefter klikke på Prøv igen.",
 			"toggle": "Konfigurer manuelt"
 		},
 		"stopped": {
-			"body": "Prøv igen, eller peg Arroxy mod værktøjer, du allerede har, nedenfor.",
+			"body": "Prøv igen, eller peg Creelbox mod værktøjer, du allerede har, nedenfor.",
 			"title": "Opsætningen stoppede"
 		},
 		"title": "Opsætningen har brug for din hjælp"
@@ -672,12 +672,12 @@
 	"share": {
 		"copied": "Kopieret!",
 		"copyLink": "Kopiér link",
-		"defaultMessage": "Arroxy — gratis og open source videodownloader til Windows, macOS og Linux. Virker med YouTube, Vimeo, Twitch og 2000+ websteder.\n4K · HDR · MP3 · Shorts · Undertekster · SponsorBlock",
-		"description": "Arroxy er gratis og open source. Når du deler den, hjælper du flere med at finde den.",
+		"defaultMessage": "Creelbox — gratis og open source videodownloader til Windows, macOS og Linux. Virker med YouTube, Vimeo, Twitch og 2000+ websteder.\n4K · HDR · MP3 · Shorts · Undertekster · SponsorBlock",
+		"description": "Creelbox er gratis og open source. Når du deler den, hjælper du flere med at finde den.",
 		"footerLabel": "Del",
-		"footerTooltip": "Del Arroxy",
-		"shareAction": "Del Arroxy",
-		"title": "Del Arroxy"
+		"footerTooltip": "Del Creelbox",
+		"shareAction": "Del Creelbox",
+		"title": "Del Creelbox"
 	},
 	"splash": {
 		"cancel": "Problemer? Konfigurer manuelt",
@@ -695,7 +695,7 @@
 				"unpackingEngine": "Udpakker download-motoren"
 			},
 			"title": {
-				"both": "Opdaterer Arroxys værktøjer",
+				"both": "Opdaterer Creelboxs værktøjer",
 				"engine": "Opdaterer download-motoren",
 				"firstRun": "Førstegangsopsætning",
 				"media": "Opdaterer medieværktøjerne"
@@ -724,7 +724,7 @@
 		"mintingToken": "Forbereder YouTube-download…",
 		"movingFiles": "Flytter filer…",
 		"noSubtitles": "Ingen undertekster på {{languages}}",
-		"outputNotWritable": "Kan ikke gemme i {{dir}} — Arroxy har ikke tilladelse til at skrive der",
+		"outputNotWritable": "Kan ikke gemme i {{dir}} — Creelbox har ikke tilladelse til at skrive der",
 		"preparingBinaries": "Klargør binærfiler…",
 		"qualityLimited": "Gemt i {{height}}p — YouTube tilbageholdt højere kvaliteter til dette download. Det kan hjælpe at prøve igen senere.",
 		"qualityLimitedSubtitlesFailed": "Gemt i {{height}}p — YouTube tilbageholdt højere kvaliteter til dette download, og nogle undertekster kunne ikke downloades. Det kan hjælpe at prøve igen senere.",
@@ -756,13 +756,13 @@
 	"tray": {
 		"menu": {
 			"downloadFromClipboard": "Download fra udklipsholderen",
-			"open": "Åbn Arroxy",
-			"quit": "Afslut Arroxy",
+			"open": "Åbn Creelbox",
+			"quit": "Afslut Creelbox",
 			"statusActive_one": "1 downloader · {{percent}} %",
 			"statusActive_other": "{{count}} downloader · {{percent}} %",
 			"statusIdle": "Inaktiv"
 		},
-		"tooltip": "Arroxy"
+		"tooltip": "Creelbox"
 	},
 	"update": {
 		"copied": "Kommando kopieret til udklipsholderen",
@@ -774,11 +774,11 @@
 		"install": "Installer og genstart",
 		"installFailed": "Opdateringen mislykkedes",
 		"message": {
-			"generic": "Arroxy {{version}} er tilgængelig — du har {{currentVersion}}.",
-			"homebrew": "Arroxy {{version}} er tilgængelig — opdater med Homebrew.",
-			"macosDirect": "Arroxy {{version}} er tilgængelig — download den nye DMG.",
-			"macosDirectHomebrew": "Arroxy {{version}} er tilgængelig — download DMG'en, eller skift til Homebrew.",
-			"portable": "Arroxy {{version}} er tilgængelig — download det nye build."
+			"generic": "Creelbox {{version}} er tilgængelig — du har {{currentVersion}}.",
+			"homebrew": "Creelbox {{version}} er tilgængelig — opdater med Homebrew.",
+			"macosDirect": "Creelbox {{version}} er tilgængelig — download den nye DMG.",
+			"macosDirectHomebrew": "Creelbox {{version}} er tilgængelig — download DMG'en, eller skift til Homebrew.",
+			"portable": "Creelbox {{version}} er tilgængelig — download det nye build."
 		},
 		"retry": "Prøv igen",
 		"runAndRestart": "Kør og genstart",
@@ -800,7 +800,7 @@
 	"wizard": {
 		"bulk": {
 			"acceptedCount": "Klar",
-			"description": "Indsæt URL'er til videoer, afspilningslister, kanaler, søgninger eller lyd. Arroxy fjerner dubletter, før de sættes i kø.",
+			"description": "Indsæt URL'er til videoer, afspilningslister, kanaler, søgninger eller lyd. Creelbox fjerner dubletter, før de sættes i kø.",
 			"emptyPreview": "Indsæt en eller flere URL'er for at få vist et eksempel på partiet.",
 			"ignoredCount": "Ignoreret",
 			"needsAtLeastOne": "Tilføj mindst én understøttet URL for at fortsætte.",
@@ -905,14 +905,14 @@
 					"heading": "Chrome-cookies blokeret af Windows-kryptering"
 				},
 				"explanationBrowser": "Cookies læses direkte fra browseren. Hvis browseren kører i øjeblikket, kan dens cookiedatabase være låst (Chromium-familien). Browseren skal også være logget ind på YouTube. Prøv at lukke browseren, skifte til en anden browser, skifte til tilstanden Fil eller slå cookies fra.",
-				"explanationFile": "Din cookiefil kan være tom, udløbet eller i det forkerte format (Arroxy skal bruge en Netscape cookies.txt-fil). Prøv at eksportere cookies igen, vælge en anden fil, skifte til tilstanden Browser eller slå cookies fra.",
+				"explanationFile": "Din cookiefil kan være tom, udløbet eller i det forkerte format (Creelbox skal bruge en Netscape cookies.txt-fil). Prøv at eksportere cookies igen, vælge en anden fil, skifte til tilstanden Browser eller slå cookies fra.",
 				"exploreOffer": {
-					"body": "Log ind i Udforsk, så prøver Arroxy igen.",
+					"body": "Log ind i Udforsk, så prøver Creelbox igen.",
 					"cta": "Log ind i Udforsk",
 					"heading": "Denne video kræver måske en YouTube-konto"
 				},
 				"exploreRefused": {
-					"body": "Arroxy har allerede prøvet det med dit login via Udforsk, så det hjælper ikke at logge ind igen. Webstedet kan have problemer, eller også kan denne konto ikke åbne det. Prøv igen senere.",
+					"body": "Creelbox har allerede prøvet det med dit login via Udforsk, så det hjælper ikke at logge ind igen. Webstedet kan have problemer, eller også kan denne konto ikke åbne det. Prøv igen senere.",
 					"heading": "Webstedet afviste det, selv med dit login i Udforsk"
 				},
 				"exploreReuse": {
@@ -921,22 +921,22 @@
 					"heading": "Denne video kræver måske en YouTube-konto"
 				},
 				"exploreSignIn": {
-					"body": "Hvis denne video kræver en YouTube-konto, så log ind i Udforsk, og prøv igen. Arroxy bruger kun det login, når et download har brug for det.",
+					"body": "Hvis denne video kræver en YouTube-konto, så log ind i Udforsk, og prøv igen. Creelbox bruger kun det login, når et download har brug for det.",
 					"cta": "Log ind i Udforsk",
 					"heading": "Denne video kræver måske en YouTube-konto"
 				},
 				"exploreSignedIn": {
-					"body": "Hvis denne video kræver en konto, bruger Arroxy automatisk dit login i Udforsk. Den kan være utilgængelig af en anden årsag.",
+					"body": "Hvis denne video kræver en konto, bruger Creelbox automatisk dit login i Udforsk. Den kan være utilgængelig af en anden årsag.",
 					"heading": "Logget ind i Udforsk"
 				},
 				"exploreSite": {
 					"heading": "Dette link kræver måske en konto på {{host}}",
 					"offerBody": "Log ind på {{host}} via Udforsk, og prøv igen.",
-					"signInBody": "Log ind på {{host}} i Udforsk, og prøv igen. Arroxy bruger kun det login, når et download har brug for det."
+					"signInBody": "Log ind på {{host}} i Udforsk, og prøv igen. Creelbox bruger kun det login, når et download har brug for det."
 				},
 				"heading": "Cookies kan være årsagen",
 				"needsCookies": {
-					"body": "Arroxy kunne ikke få adgang til denne video uden godkendelse. Konfigurer cookies under avancerede indstillinger — peg på en browser, du allerede er logget ind i, eller importer en cookies.txt-fil.",
+					"body": "Creelbox kunne ikke få adgang til denne video uden godkendelse. Konfigurer cookies under avancerede indstillinger — peg på en browser, du allerede er logget ind i, eller importer en cookies.txt-fil.",
 					"heading": "Dette websted kræver login"
 				},
 				"openSettingsCta": "Åbn cookieindstillinger",
@@ -1016,7 +1016,7 @@
 				"sessionNote": "{{site}} kan opretholde denne begrænsning i op til en time.",
 				"tryNowCta": "Prøv nu",
 				"waitOver": "Ventetiden er slut, så du kan prøve igen.",
-				"waitUntil": "Arroxy venter til {{time}}, før det spørger {{site}} igen, så begrænsningen kan ophæves."
+				"waitUntil": "Creelbox venter til {{time}}, før det spørger {{site}} igen, så begrænsningen kan ophæves."
 			},
 			"resolutionUnknown": "Ukendt opløsning",
 			"savesAs": {
@@ -1534,12 +1534,12 @@
 				"unit": "downloads"
 			},
 			"concurrentProbes": {
-				"description": "Hvor mange links Arroxy henter oplysninger om ad gangen, før de downloades. Færre er skånsommere over for websteder, der blokerer travle forbindelser. Et link, du åbner i Interaktiv download, kommer altid først.",
+				"description": "Hvor mange links Creelbox henter oplysninger om ad gangen, før de downloades. Færre er skånsommere over for websteder, der blokerer travle forbindelser. Et link, du åbner i Interaktiv download, kommer altid først.",
 				"label": "Links kontrolleret ad gangen",
 				"unit": "links"
 			},
 			"cookies": {
-				"banWarning": "Websteder som YouTube kan markere — og nogle gange udelukke — konti, hvis cookies bruges af download-værktøjer som Arroxy. Brug om muligt en engangskonto.",
+				"banWarning": "Websteder som YouTube kan markere — og nogle gange udelukke — konti, hvis cookies bruges af download-værktøjer som Creelbox. Brug om muligt en engangskonto.",
 				"browserHelp": "Læser cookies direkte fra browseren. Browseren skal være lukket for browsere i Chromium-familien.",
 				"browserLabel": "Browser",
 				"browserPlaceholder": "Vælg en browser…",
@@ -1588,7 +1588,7 @@
 					"video": "Videoer",
 					"videoPlaylist": "Videoafspilningslister"
 				},
-				"heading": "Hvad Arroxy kan hente",
+				"heading": "Hvad Creelbox kan hente",
 				"youtube": {
 					"channel": "Kanaler",
 					"heading": "YouTube",
@@ -1607,11 +1607,11 @@
 				"globalLabel": "Global genvej",
 				"recording": "Tryk på taster…",
 				"reset": "Nulstil til standard",
-				"sectionDescription": "Download det link, du kopierer, fra en hvilken som helst app uden at åbne Arroxy.",
+				"sectionDescription": "Download det link, du kopierer, fra en hvilken som helst app uden at åbne Creelbox.",
 				"sectionTitle": "Global genvejstast",
 				"test": "Test",
 				"toggle": "Aktivér global genvejstast",
-				"toggleDescriptionDetail": "Kopiér et videolink i en vilkårlig app, og tryk på genvejen: Arroxy sætter det i kø med din aktive profil uden at skifte vindue. Et link til en video i en afspilningsliste downloader videoen."
+				"toggleDescriptionDetail": "Kopiér et videolink i en vilkårlig app, og tryk på genvejen: Creelbox sætter det i kø med din aktive profil uden at skifte vindue. Et link til en video i en afspilningsliste downloader videoen."
 			},
 			"interactiveDownload": "Interaktiv download",
 			"interactiveDownloadAsks": "Interaktiv download…",
@@ -1626,7 +1626,7 @@
 			},
 			"mascotBusy": "Downloader i baggrunden… Jeg kan multitaske 😎",
 			"mascotCollection": "Hurtig sætter indlæste elementer i kø med {{profileName}}. Med Interaktiv kan du først gennemse eller vælge elementer.",
-			"mascotIdle": "Smid et link, og lad Arroxy hente det ✨",
+			"mascotIdle": "Smid et link, og lad Creelbox hente det ✨",
 			"mascotSingle": "Hurtig starter ét download med {{profileName}}. Brug Interaktiv til engangsændringer.",
 			"mascotVideoInList": "Dette link nævner en video og den liste, den ligger i: download kun videoen, eller listen.",
 			"nativeAudioPreference": {
@@ -1636,7 +1636,7 @@
 				"surround": "Foretræk surround / Dolby"
 			},
 			"networkPacing": {
-				"description": "Tilføj små pauser under hvert download, så Arroxy ikke belaster webstedet for aggressivt. Værdierne er i sekunder.",
+				"description": "Tilføj små pauser under hvert download, så Creelbox ikke belaster webstedet for aggressivt. Værdierne er i sekunder.",
 				"fields": {
 					"maxSleepInterval": "Pause før medier starter: maks.",
 					"sleepInterval": "Pause før medier starter: min.",
@@ -1644,7 +1644,7 @@
 					"sleepSubtitles": "Vent før undertekstfiler"
 				},
 				"heading": "Skånsomme downloads",
-				"presetLabel": "Hvor forsigtig skal Arroxy være?",
+				"presetLabel": "Hvor forsigtig skal Creelbox være?",
 				"presets": {
 					"balanced": "Afbalanceret",
 					"careful": "Forsigtig",
@@ -1657,15 +1657,15 @@
 					"balanced": "Standard. Tilføjer korte pauser mellem anmodninger og før medier starter.",
 					"careful": "Tilføjer længere pauser til store afspilningslister eller netværk, der ofte rammer grænser.",
 					"custom": "Finjustér de avancerede kontroller for hvert download selv.",
-					"off": "Bruger kun de små grundpauser, som Arroxy holder for medier og undertekster."
+					"off": "Bruger kun de små grundpauser, som Creelbox holder for medier og undertekster."
 				},
 				"units": {
 					"seconds": "sek."
 				}
 			},
 			"openedLink": {
-				"added": "Link åbnet i Arroxy",
-				"replaced": "Erstattet med linket åbnet i Arroxy"
+				"added": "Link åbnet i Creelbox",
+				"replaced": "Erstattet med linket åbnet i Creelbox"
 			},
 			"pasteLink": "Indsæt link",
 			"placeholder": "https://...",
@@ -1677,7 +1677,7 @@
 				"customDialogSave": "Gem grænse",
 				"customDialogTitle": "Brugerdefineret grænse for scanning af afspilningslister",
 				"customValue": "Brugerdefineret: {{count}} elementer",
-				"description": "Maksimalt antal elementer, Arroxy indlæser, når en afspilningsliste, en kanal eller et søgeresultat åbnes.",
+				"description": "Maksimalt antal elementer, Creelbox indlæser, når en afspilningsliste, en kanal eller et søgeresultat åbnes.",
 				"invalid": "Brug et helt tal fra 1 til 5000",
 				"label": "Elementer i afspilningslister, der skal scannes",
 				"option": "{{count}} elementer"
@@ -1689,7 +1689,7 @@
 				"applyReload": "Anvend og genindlæs",
 				"cancel": "Annuller",
 				"change": "Skift",
-				"dialogDescription": "Vælg, hvad Arroxy indlæser for denne afspilningsliste.",
+				"dialogDescription": "Vælg, hvad Creelbox indlæser for denne afspilningsliste.",
 				"dialogTitle": "Omfang af afspilningsliste",
 				"emptyTitle": "Ingen videoer i det omfang",
 				"first": "Første",
@@ -1775,7 +1775,7 @@
 			"quickSingleOnly": "Indsæt en URL til en video, afspilningsliste, kanal eller søgning for at komme i gang.",
 			"reports": {
 				"toggle": "Send anonyme livstegn og opsætningsrapporter",
-				"toggleDescription": "Ingen sporing. Én gang om dagen sender et anonymt livstegn appversion, installationskanal, operativsystem, sprog, land og omtrent hvor længe siden Arroxy blev installeret, så vi kan tælle aktive og nye brugere. Når Arroxy opsætter eller opdaterer sin download-motor eller sine medieværktøjer, rapporterer den også, om det lykkedes, og omtrent hvor lang tid det tog. Ingen id'er, URL'er, videotitler eller filnavne."
+				"toggleDescription": "Ingen sporing. Én gang om dagen sender et anonymt livstegn appversion, installationskanal, operativsystem, sprog, land og omtrent hvor længe siden Creelbox blev installeret, så vi kan tælle aktive og nye brugere. Når Creelbox opsætter eller opdaterer sin download-motor eller sine medieværktøjer, rapporterer den også, om det lykkedes, og omtrent hvor lang tid det tog. Ingen id'er, URL'er, videotitler eller filnavne."
 			},
 			"settings": {
 				"behaviorDescription": "Global adfærd, der også påvirker profilstyrede downloads.",
@@ -1793,9 +1793,9 @@
 				},
 				"modeDescription": "Begge stilarter fås i lys og mørk.",
 				"modeLabel": "Stil",
-				"panelDescription": "Sådan ser Arroxy ud. Skift mellem lys og mørk i sidefoden.",
+				"panelDescription": "Sådan ser Creelbox ud. Skift mellem lys og mørk i sidefoden.",
 				"panelTitle": "Udseende",
-				"unavailableNotice": "{{style}} kræver grafikacceleration, som ikke er tilgængelig lige nu, så Arroxy viser {{fallback}}."
+				"unavailableNotice": "{{style}} kræver grafikacceleration, som ikke er tilgængelig lige nu, så Creelbox viser {{fallback}}."
 			},
 			"tabs": {
 				"profiles": "Profiler",

@@ -72,7 +72,7 @@ function spawnCwd(): string | undefined {
 beforeEach(() => {
 	vi.clearAllMocks()
 	planCwd = undefined
-	workDir = fs.mkdtempSync(path.join(os.tmpdir(), 'arroxy-run-cwd-'))
+	workDir = fs.mkdtempSync(path.join(os.tmpdir(), 'creelbox-run-cwd-'))
 	vi.mocked(probeElectronNodeRuntime).mockResolvedValue({ok: true, runtime: {kind: 'electron-node', executablePath: process.execPath, version: '24.16.0'}, output: 'v24.16.0'})
 	vi.mocked(spawnYtDlp).mockImplementation(() => makeFakeProcess() as never)
 })

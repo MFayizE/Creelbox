@@ -2,14 +2,14 @@
 
 [![registry version](https://img.shields.io/npm/v/yt-dlp-bridge.svg)](https://www.npmjs.com/package/yt-dlp-bridge)
 [![registry downloads](https://img.shields.io/npm/dm/yt-dlp-bridge.svg)](https://www.npmjs.com/package/yt-dlp-bridge)
-[![CI](https://github.com/antonio-orionus/Arroxy/actions/workflows/ci.yml/badge.svg)](https://github.com/antonio-orionus/Arroxy/actions/workflows/ci.yml)
+[![CI](https://github.com/MFayizE/Creelbox/actions/workflows/ci.yml/badge.svg)](https://github.com/MFayizE/Creelbox/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 TypeScript library for safe, no-shell `yt-dlp` integration in Node.js services: workflow planning, argv generation, command facts, environment checks, process execution, output parsing, secret redaction, filesystem policy, and structured errors.
 
-`yt-dlp-bridge` is intentionally app-agnostic. It is used by Arroxy and `yt-dlp-mcp-server`, but it does not own Electron token minting, binary resolution, retries, queue lifecycle, settings stores, plugin installation, or UI progress policy.
+`yt-dlp-bridge` is intentionally app-agnostic. It is used by Creelbox and `yt-dlp-mcp-server`, but it does not own Electron token minting, binary resolution, retries, queue lifecycle, settings stores, plugin installation, or UI progress policy.
 
-Source and contributions live in the Arroxy monorepo at [`packages/yt-dlp-bridge`](https://github.com/antonio-orionus/Arroxy/tree/main/packages/yt-dlp-bridge).
+Source and contributions live in the Creelbox monorepo at [`packages/yt-dlp-bridge`](https://github.com/MFayizE/Creelbox/tree/main/packages/yt-dlp-bridge).
 
 - [Install](#install)
 - [Features](#features)
@@ -388,8 +388,8 @@ import { redactArgs } from "yt-dlp-bridge/redaction";
 ## Development
 
 ```bash
-git clone https://github.com/antonio-orionus/Arroxy.git
-cd Arroxy
+git clone https://github.com/MFayizE/Creelbox.git
+cd Creelbox
 mise install           # recommended; skip if you manually activated the pinned tools
 bun run bootstrap
 ```
@@ -401,7 +401,7 @@ bun run bootstrap
 | `bun run --filter yt-dlp-bridge typecheck` | TypeScript check without emitting. |
 | `bun run --filter yt-dlp-bridge generate:options` | Regenerate the option catalog from Python `yt_dlp`. |
 | `bun run --filter yt-dlp-bridge verify:options` | Verify the catalog matches Python `yt_dlp`. |
-| `bun run bridge:check` | Run the package gate used by Arroxy CI and registry publishing. |
+| `bun run bridge:check` | Run the package gate used by Creelbox CI and registry publishing. |
 
 ## Troubleshooting
 
@@ -413,7 +413,7 @@ bun run bootstrap
 
 **`outputTemplate must not contain parent-directory traversal`** - Relative templates cannot contain `..` segments unless `YTDLP_MCP_ALLOW_ARBITRARY_OUTPUT_PATHS=true`.
 
-Bugs and feature requests: [GitHub Issues](https://github.com/antonio-orionus/Arroxy/issues).
+Bugs and feature requests: [GitHub Issues](https://github.com/MFayizE/Creelbox/issues).
 
 ## License
 

@@ -43,7 +43,7 @@ interface FfmpegPackageMetadata {
 // again: a running ffmpeg keeps its DLLs locked on Windows, so replacing files
 // in place could break a job mid-run or leave a half-updated install.
 const PACKAGES_DIR = 'packages'
-const METADATA_FILE = '.arroxy-package.json'
+const METADATA_FILE = '.creelbox-package.json'
 // The active version plus one previous one, so an approved rollback or an
 // offline launch after a failed update still has a working install on disk.
 const KEEP_PREVIOUS_VERSIONS = 1

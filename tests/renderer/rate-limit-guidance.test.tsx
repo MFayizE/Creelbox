@@ -11,7 +11,7 @@ import type {AppSettings, ProbeError, SiteCooldown} from '@shared/types.js'
 import {buildMockAppApi} from '../shared/mockAppApi.js'
 
 // A rate limit is lifted by waiting, never by cookies or an account (YouTube
-// rate-limits accounts too). Its alert says when Arroxy asks the site again
+// rate-limits accounts too). Its alert says when Creelbox asks the site again
 // and replaces the immediate Retry with "Try now", which lets one request
 // through main's cooldown; once the cooldown is over, a plain Retry.
 
@@ -72,7 +72,7 @@ describe('the error step on a rate limit', () => {
 
 		expect(screen.getByTestId('rate-limit-notice')).toHaveAttribute('data-variant', 'failed')
 		expect(screen.getByTestId('rate-limit-notice')).toHaveTextContent('YouTube is rate-limiting this connection')
-		expect(screen.getByTestId('rate-limit-notice').textContent).toMatch(/Arroxy waits until .+ before asking YouTube again/)
+		expect(screen.getByTestId('rate-limit-notice').textContent).toMatch(/Creelbox waits until .+ before asking YouTube again/)
 		expectNoCookieAdvice()
 		expect(screen.queryByTestId('btn-retry')).not.toBeInTheDocument()
 		expect(screen.getByTestId('rate-limit-try-now')).toBeInTheDocument()

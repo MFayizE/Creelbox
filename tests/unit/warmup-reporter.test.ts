@@ -173,14 +173,14 @@ describe('WarmupReporter', () => {
 	})
 
 	it('drops a kept report older than seven days without sending it', async () => {
-		const {reporter, hits, state} = makeReporter({state: {attempt: 0, firstPending: false, kept: [{hit: {sid: 'arroxy-warmup', h: 'h', p: '/0.7.3/first/a1/ok', r: '', us: '', um: '', uc: '', ut: '', uco: '', ht: '1'}, at: START - 8 * DAY}]}})
+		const {reporter, hits, state} = makeReporter({state: {attempt: 0, firstPending: false, kept: [{hit: {sid: 'creelbox-warmup', h: 'h', p: '/0.7.3/first/a1/ok', r: '', us: '', um: '', uc: '', ut: '', uco: '', ht: '1'}, at: START - 8 * DAY}]}})
 		await reporter.retryUndelivered()
 		expect(hits).toEqual([])
 		expect(state().kept).toEqual([])
 	})
 
 	it('sends nothing, and keeps nothing, while reports are turned off', async () => {
-		const {reporter, hits, state} = makeReporter({enabled: () => false, state: {attempt: 0, firstPending: false, kept: [{hit: {sid: 'arroxy-warmup', h: 'h', p: '/0.7.4/first/a1/ok', r: '', us: '', um: '', uc: '', ut: '', uco: '', ht: '1'}, at: START}]}})
+		const {reporter, hits, state} = makeReporter({enabled: () => false, state: {attempt: 0, firstPending: false, kept: [{hit: {sid: 'creelbox-warmup', h: 'h', p: '/0.7.4/first/a1/ok', r: '', us: '', um: '', uc: '', ut: '', uco: '', ht: '1'}, at: START}]}})
 		await reporter.retryUndelivered()
 		const run = reporter.runStarted()
 		run.progress({binary: 'yt-dlp', phase: 'downloading', bytesDownloaded: 0})

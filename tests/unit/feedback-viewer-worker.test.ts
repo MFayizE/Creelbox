@@ -11,7 +11,7 @@ function makeEnv(overrides: Partial<Pick<ViewerEnv, 'CF_ACCESS_AUD' | 'CF_ACCESS
 	return {ASSETS: assets as unknown as Fetcher, CF_ACCESS_TEAM_DOMAIN: 'https://team.cloudflareaccess.com', CF_ACCESS_AUD: 'aud', ...overrides}
 }
 
-const LOG_URL = 'https://orionus.dev/arroxy/api/admin/feedback-log?report_id=11111111-1111-4111-8111-111111111111'
+const LOG_URL = 'https://orionus.dev/creelbox/api/admin/feedback-log?report_id=11111111-1111-4111-8111-111111111111'
 const REPORT_ID = '0f7559ce-10de-4122-801a-97d39a366fa4'
 
 // An R2 bucket holding `objects` by key; get() answers what readFeedback reads.
@@ -31,7 +31,7 @@ const STORED_ANSWERS = {
 	reportId: REPORT_ID,
 	submissionId: 'OQqzjXk',
 	formId: 'Ek6M8B',
-	formName: 'Arroxy feedback or bug report',
+	formName: 'Creelbox feedback or bug report',
 	submittedAt: '2026-10-23T09:38:55.000Z',
 	answers: [
 		{label: 'app_version', type: 'HIDDEN_FIELDS', value: '0.7.4'},
@@ -58,11 +58,11 @@ describe('feedback viewer Worker', () => {
 	})
 
 	it('answers unknown API paths with a JSON 404 and serves other paths from assets', async () => {
-		const unknown = await worker.fetch(new Request('https://orionus.dev/arroxy/api/admin/other'), makeEnv())
+		const unknown = await worker.fetch(new Request('https://orionus.dev/creelbox/api/admin/other'), makeEnv())
 		expect(unknown.status).toBe(404)
 		expect(await unknown.json()).toEqual({error: 'not_found'})
 
-		const asset = await worker.fetch(new Request('https://orionus.dev/arroxy/admin/feedback/'), makeEnv())
+		const asset = await worker.fetch(new Request('https://orionus.dev/creelbox/admin/feedback/'), makeEnv())
 		expect(await asset.text()).toBe('asset')
 	})
 })
@@ -92,7 +92,7 @@ describe('feedback log reading', () => {
 		const found = await readFeedback(bucketWith({[`feedback/by-report/${REPORT_ID}.answers.json`]: JSON.stringify(STORED_ANSWERS)}), REPORT_ID, null)
 
 		expect(found.log).toBeNull()
-		expect(found.answers).toMatchObject({submission: {formName: 'Arroxy feedback or bug report'}})
+		expect(found.answers).toMatchObject({submission: {formName: 'Creelbox feedback or bug report'}})
 	})
 
 	it('reports an answers file it cannot read as unreadable, and logs it', async () => {

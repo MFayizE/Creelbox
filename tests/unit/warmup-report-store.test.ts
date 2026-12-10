@@ -5,7 +5,7 @@ import path from 'node:path'
 import {describe, expect, it} from 'vite-plus/test'
 import {parseWarmupReportState, WarmupReportStore} from '@main/stores/WarmupReportStore.js'
 
-const HIT = {sid: 'arroxy-warmup', h: 'https://desktop.arroxy', p: '/0.7.4/first/a1/ok', r: '10-30s', us: 'zh-CN', um: 'win32-x64', uc: 'remote', ut: 'none', uco: '2-10mbps', ht: '1'}
+const HIT = {sid: 'creelbox-warmup', h: 'https://desktop.creelbox', p: '/0.7.4/first/a1/ok', r: '10-30s', us: 'zh-CN', um: 'win32-x64', uc: 'remote', ut: 'none', uco: '2-10mbps', ht: '1'}
 
 describe('WarmupReportStore', () => {
 	it('starts empty and round-trips its state', async () => {

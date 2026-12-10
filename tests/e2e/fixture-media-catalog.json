@@ -1,9 +1,9 @@
 {
-	"playlist": {"id": "PLarroxyfixture", "title": "Fixture Playlist", "videoIds": ["ARX00000001", "ARX00000002", "ARX00000003"]},
-	"repeatedPlaylist": {"id": "PLarroxyrepeats", "title": "Fixture Repeats", "videoIds": ["ARX00000001", "ARX00000002", "ARX00000001", "ARX00000003"]},
-	"overlapPlaylist": {"id": "PLarroxyoverlap", "title": "Fixture Overlap", "videoIds": ["ARX00000002", "ARX00000003", "ARX00000004"]},
+	"playlist": {"id": "PLcreelboxfixture", "title": "Fixture Playlist", "videoIds": ["ARX00000001", "ARX00000002", "ARX00000003"]},
+	"repeatedPlaylist": {"id": "PLcreelboxrepeats", "title": "Fixture Repeats", "videoIds": ["ARX00000001", "ARX00000002", "ARX00000001", "ARX00000003"]},
+	"overlapPlaylist": {"id": "PLcreelboxoverlap", "title": "Fixture Overlap", "videoIds": ["ARX00000002", "ARX00000003", "ARX00000004"]},
 	"mixPlaylist": {"id": "RDARX00000001", "title": "Fixture Mix", "videoIds": ["ARX00000001", "ARX00000003", "ARX00000004"]},
-	"musicPlaylist": {"id": "RDCLAK5uy_arroxyfixture", "title": "Fixture Music Playlist", "videoIds": ["ARX00000002", "ARX00000004"]},
+	"musicPlaylist": {"id": "RDCLAK5uy_creelboxfixture", "title": "Fixture Music Playlist", "videoIds": ["ARX00000002", "ARX00000004"]},
 	"videos": [
 		{"id": "ARX00000001", "number": 1, "formatSet": "muxed"},
 		{"id": "ARX00000002", "number": 2, "formatSet": "muxed"},
@@ -51,7 +51,7 @@
 		},
 		{"id": "ARX00000017", "number": 17, "formatSet": "muxed", "title": "~$HOME pays 100%(id)s"},
 		{"id": "ARX00000018", "number": 18, "formatSet": "muxed", "mediaTags": {"uploadDate": "20010312", "categories": ["Music"], "artist": "Fixture Artist", "album": "Fixture Album", "track": "Fixture Track"}},
-		{"id": "ARX00000019", "number": 19, "formatSet": "muxed", "title": "A fixture video whose plain title runs far longer than any deep download folder leaves room for, so Arroxy has to shorten it to keep the whole path under the operating system limit while its id stays"},
+		{"id": "ARX00000019", "number": 19, "formatSet": "muxed", "title": "A fixture video whose plain title runs far longer than any deep download folder leaves room for, so Creelbox has to shorten it to keep the whole path under the operating system limit while its id stays"},
 		{
 			"id": "ARX00000020",
 			"number": 20,

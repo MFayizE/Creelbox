@@ -3,7 +3,7 @@
 		"button": "O programu",
 		"githubLink": "GitHub",
 		"licenseLine": "GPLv3 · avtor Antonio Orionus",
-		"openTitle": "O programu Arroxy",
+		"openTitle": "O programu Creelbox",
 		"tagline": "Hiter in prijazen prenosnik za YouTube in več kot 2000 drugih spletnih mest.",
 		"thirdPartyNotices": "Ogled obvestil tretjih oseb",
 		"websiteLink": "Spletno mesto"
@@ -17,7 +17,7 @@
 	},
 	"app": {
 		"feedback": "Povratne informacije",
-		"feedbackNudge": "Vam je Arroxy všeč? Rad bi slišal vaše mnenje! 💬",
+		"feedbackNudge": "Vam je Creelbox všeč? Rad bi slišal vaše mnenje! 💬",
 		"logs": "Dnevniki",
 		"saveDiagnostics": "Shrani datoteko z diagnostiko",
 		"saveDiagnosticsDescription": "Dnevnike in podatke o aplikaciji združi v eno datoteko v mapi Prenosi, pripravljeno za pripenjanje na težavo na GitHubu. Ime vaše uporabniške mape je odstranjeno; povezave in naslovi videoposnetkov ostanejo.",
@@ -37,14 +37,14 @@
 	},
 	"dialogs": {
 		"closeToTray": {
-			"detail": "Arroxy deluje naprej in dokonča aktivne prenose. To lahko pozneje spremenite v naprednih nastavitvah.",
+			"detail": "Creelbox deluje naprej in dokonča aktivne prenose. To lahko pozneje spremenite v naprednih nastavitvah.",
 			"hide": "Skrij v sistemsko vrstico",
-			"message": "Naj se ob zapiranju Arroxy skrije v sistemsko vrstico?",
+			"message": "Naj se ob zapiranju Creelbox skrije v sistemsko vrstico?",
 			"quit": "Zapri program",
 			"remember": "Ne sprašuj več"
 		},
 		"quitWithActiveDownloads": {
-			"continueDetail": "Vaša vrsta se ohrani, prenosi pa se ob naslednjem odprtju Arroxy nadaljujejo tam, kjer so se ustavili.",
+			"continueDetail": "Vaša vrsta se ohrani, prenosi pa se ob naslednjem odprtju Creelbox nadaljujejo tam, kjer so se ustavili.",
 			"keep": "Nadaljuj s prenosom",
 			"message_few": "{{count}} prenosi potekajo",
 			"message_one": "{{count}} prenos poteka",
@@ -54,7 +54,7 @@
 		},
 		"rendererCrashed": {
 			"detail": "Proces upodabljanja se je zrušil ({{reason}}). Znova naložite in poskusite znova.",
-			"message": "V programu Arroxy je prišlo do težave",
+			"message": "V programu Creelbox je prišlo do težave",
 			"quit": "Zapri program",
 			"reload": "Znova naloži"
 		}
@@ -62,35 +62,35 @@
 	"donate": {
 		"copied": "Kopirano!",
 		"copyAddress": "Kopiraj naslov",
-		"description": "Arroxy je brezplačen in odprtokoden, brez oglasov in plačljive različice. Donacije so neobvezne in ne dajejo vpliva na razvojni načrt.",
+		"description": "Creelbox je brezplačen in odprtokoden, brez oglasov in plačljive različice. Donacije so neobvezne in ne dajejo vpliva na razvojni načrt.",
 		"footerLabel": "Doniraj",
-		"footerTooltip": "Podprite Arroxy",
+		"footerTooltip": "Podprite Creelbox",
 		"qrAlt": "QR-koda naslova za donacije v {{coin}}",
-		"title": "Podprite Arroxy",
+		"title": "Podprite Creelbox",
 		"warning": "Plačila s kriptovalutami so nepovratna. Pošiljajte samo v prikazanem omrežju in primerjajte celoten naslov."
 	},
 	"errors": {
 		"noSubtitlesIn": "Ta videoposnetek nima podnapisov v jezikih: {{languages}}.",
 		"ytdlp": {
 			"ageRestricted": "Ta videoposnetek je starostno omejen in ga ni mogoče prenesti brez prijavljenega računa.",
-			"botBlock": "Zaščita spletnega mesta pred boti je ustavila ta prenos. Počakajte nekaj časa in poskusite znova ali prenesite manj videoposnetkov hkrati. Če še vedno ne deluje, gre morda za začasno spremembo na strani spletnega mesta — Arroxy ob zagonu posodobi svoj mehanizem za prenos, zato bo popravek samodejno prispel, ko bo izdan.",
-			"chunkTransferFailure": "Strežnik je med prenosom večkrat prekinil povezavo, Arroxy pa je po ponovnih poskusih obupal. To se najpogosteje zgodi pri največjih video formatih (4K HDR / VP9 z visoko bitno hitrostjo). Poskusite znova, zamenjajte omrežje ali VPN oziroma izberite format z nižjo ločljivostjo.",
-			"drmProtected": "Ta videoposnetek je zaščiten z DRM. Arroxy ne more odstraniti DRM, zato datoteke ni mogoče prenesti.",
+			"botBlock": "Zaščita spletnega mesta pred boti je ustavila ta prenos. Počakajte nekaj časa in poskusite znova ali prenesite manj videoposnetkov hkrati. Če še vedno ne deluje, gre morda za začasno spremembo na strani spletnega mesta — Creelbox ob zagonu posodobi svoj mehanizem za prenos, zato bo popravek samodejno prispel, ko bo izdan.",
+			"chunkTransferFailure": "Strežnik je med prenosom večkrat prekinil povezavo, Creelbox pa je po ponovnih poskusih obupal. To se najpogosteje zgodi pri največjih video formatih (4K HDR / VP9 z visoko bitno hitrostjo). Poskusite znova, zamenjajte omrežje ali VPN oziroma izberite format z nižjo ločljivostjo.",
+			"drmProtected": "Ta videoposnetek je zaščiten z DRM. Creelbox ne more odstraniti DRM, zato datoteke ni mogoče prenesti.",
 			"formatUnavailable": "Ta videoposnetek ne ponuja več formata, ki ste ga izbrali. Znova prilepite povezavo in izberite med formati, ki jih ponuja zdaj.",
 			"geoBlocked": "Ta videoposnetek v vaši regiji ni na voljo.",
 			"ipBlock": "Spletno mesto blokira zahteve s te povezave. Poskusite znova pozneje.",
 			"loginRequired": "Ta videoposnetek zahteva prijavljen račun.",
-			"missingDependency": "Arroxy ni našel programa FFmpeg ali FFprobe. Znova zaženite namestitev ali nastavite mesto programa FFmpeg, nato znova poskusite prenos.",
+			"missingDependency": "Creelbox ni našel programa FFmpeg ali FFprobe. Znova zaženite namestitev ali nastavite mesto programa FFmpeg, nato znova poskusite prenos.",
 			"network": "Omrežna napaka. Preverite povezavo in poskusite znova.",
 			"noSubtitles": "Ta videoposnetek nima podnapisov v zahtevanih jezikih.",
 			"outOfDiskSpace": "Na disku ni dovolj prostora. Sprostite prostor in poskusite znova.",
-			"outputNotWritable": "Arroxy ne more pisati v mapo za prenose. Morda je samo za branje, na zaklenjenem pogonu ali blokirana z nastavitvami zasebnosti vašega sistema. Izberite drugo mapo ali dovolite dostop, nato poskusite znova.",
-			"parse": "Odgovora spletnega mesta ni bilo mogoče razčleniti. Spletno mesto je morda spremenilo način ponujanja videoposnetkov. Arroxy ob zagonu posodobi svoj mehanizem za prenos — poskusite znova čez nekaj minut, ko bo popravek izdan.",
+			"outputNotWritable": "Creelbox ne more pisati v mapo za prenose. Morda je samo za branje, na zaklenjenem pogonu ali blokirana z nastavitvami zasebnosti vašega sistema. Izberite drugo mapo ali dovolite dostop, nato poskusite znova.",
+			"parse": "Odgovora spletnega mesta ni bilo mogoče razčleniti. Spletno mesto je morda spremenilo način ponujanja videoposnetkov. Creelbox ob zagonu posodobi svoj mehanizem za prenos — poskusite znova čez nekaj minut, ko bo popravek izdan.",
 			"postprocessFailure": "Prenos je končan, vendar poobdelava (združevanje / multipleksiranje / pretvorba) ni uspela. Pogosto gre za začasno težavo s programom ffmpeg — poskusite znova, če pa se ponavlja, izberite drugo kombinacijo formatov.",
 			"rateLimit": "Spletno mesto omejuje število zahtev s te povezave.",
 			"unavailable": "Ta videoposnetek ni na voljo — morda je zaseben, izbrisan ali omejen na določeno regijo.",
 			"unknown": "Prenos ni uspel. Glejte neobdelan izpis spodaj.",
-			"unsupportedUrl": "Arroxy tega naslova URL ne podpira. Poskusite s povezavo z drugega spletnega mesta."
+			"unsupportedUrl": "Creelbox tega naslova URL ne podpira. Poskusite s povezavo z drugega spletnega mesta."
 		}
 	},
 	"explore": {
@@ -134,9 +134,9 @@
 		"notice": {
 			"body": "Poiščite videoposnetek na YouTubu ali katerem koli drugem spletnem mestu in ga prenesite kar tukaj — brez kopiranja povezav. Tu se prijavite v spletno mesto, da lahko prenesete videoposnetke, ki zahtevajo račun.",
 			"continue": "Naprej",
-			"riskBody": "Spletna mesta, kot je YouTube, lahko račune, ki se uporabljajo z orodji za prenos, kot je Arroxy, označijo in jih včasih tudi prepovejo. Uporabite račun, ki si ga lahko privoščite izgubiti, ne glavnega.",
+			"riskBody": "Spletna mesta, kot je YouTube, lahko račune, ki se uporabljajo z orodji za prenos, kot je Creelbox, označijo in jih včasih tudi prepovejo. Uporabite račun, ki si ga lahko privoščite izgubiti, ne glavnega.",
 			"riskTitle": "Prijavite se s sekundarnim računom",
-			"title": "Brskajte po spletu kar v programu Arroxy"
+			"title": "Brskajte po spletu kar v programu Creelbox"
 		},
 		"nudge": {
 			"browser": "Prenosi uporabljajo piškotke vašega brskalnika, ne prijave v Razišči.",
@@ -146,7 +146,7 @@
 			"useExplore": "Uporabi prijavo v Razišči"
 		},
 		"settings": {
-			"description": "Brskajte po YouTubu ali katerem koli drugem spletnem mestu v programu Arroxy in se prijavite za videoposnetke, ki zahtevajo račun.",
+			"description": "Brskajte po YouTubu ali katerem koli drugem spletnem mestu v programu Creelbox in se prijavite za videoposnetke, ki zahtevajo račun.",
 			"idleUnload": "Sprosti pomnilnik ob odsotnosti",
 			"idleUnloadDescription": "Po 5 minutah na drugem zavihku zapre domačo stran ali stran z iskanjem na YouTubu. Ob vrnitvi se znova naloži, kar traja nekaj sekund.",
 			"searchEngine": "Iskalnik",
@@ -228,7 +228,7 @@
 			"too-long": "Predloga je predolga.",
 			"unknown-token": "Neznani žeton {{token}}."
 		},
-		"idEndingWarning": "Ime naj se konča z [{id}], da lahko Arroxy prepozna že prenesene elemente seznama predvajanja in ustvari sezname predvajanja .m3u.",
+		"idEndingWarning": "Ime naj se konča z [{id}], da lahko Creelbox prepozna že prenesene elemente seznama predvajanja in ustvari sezname predvajanja .m3u.",
 		"label": "Predloga imena datoteke",
 		"m3uDisabledIdEnding": "Ni na voljo, ker se vaša predloga imena datoteke ne konča z [{id}] ali razvršča prenose v mape.",
 		"previewPlaylist": "V seznamu predvajanja",
@@ -262,12 +262,12 @@
 		"folderSelectFailed": "Izbirnika map ni bilo mogoče odpreti.",
 		"hotkey": {
 			"alreadyQueued": "Že v vrsti — kopija ni dodana",
-			"cookiesSetup": "Dokončajte nastavitev piškotkov v programu Arroxy in poskusite znova",
+			"cookiesSetup": "Dokončajte nastavitev piškotkov v programu Creelbox in poskusite znova",
 			"invalidClipboard": "V odložišču ni povezave — najprej jo kopirajte",
-			"multipleUrls": "Kopiranih je več povezav — uporabite Več naslovov URL v programu Arroxy",
-			"needsReview": "Ta povezava potrebuje vašo izbiro — glejte Prenosi v programu Arroxy",
+			"multipleUrls": "Kopiranih je več povezav — uporabite Več naslovov URL v programu Creelbox",
+			"needsReview": "Ta povezava potrebuje vašo izbiro — glejte Prenosi v programu Creelbox",
 			"queued": "Prenos iz odložišča dodan v vrsto",
-			"submissionFailed": "Povezave ni bilo mogoče dodati — poskusite znova v programu Arroxy"
+			"submissionFailed": "Povezave ni bilo mogoče dodati — poskusite znova v programu Creelbox"
 		},
 		"playlistFolderRejected": "Ta mapa se ne more uporabiti za ta seznam predvajanja.",
 		"queue": {
@@ -454,7 +454,7 @@
 			"statusRunning": "Prenos poteka",
 			"subtitleLanguagesMissing": "Ni podnapisov v jezikih: {{languages}}",
 			"waitingForSite": "Čaka na {{site}} do {{time}}",
-			"waitingHint": "{{site}} omejuje število zahtev s te povezave. Arroxy pridobi podrobnosti te povezave po {{time}}, da se lahko omejitev sprosti."
+			"waitingHint": "{{site}} omejuje število zahtev s te povezave. Creelbox pridobi podrobnosti te povezave po {{time}}, da se lahko omejitev sprosti."
 		},
 		"listOffer": {
 			"dismiss": "Opusti",
@@ -513,7 +513,7 @@
 		"continue": "Naprej",
 		"description": "Uporabljate svežo posodobitev. Tu so glavne novosti.",
 		"fullNotes": "Celotne opombe ob izdaji ↗",
-		"title": "Novosti v programu Arroxy {{version}}"
+		"title": "Novosti v programu Creelbox {{version}}"
 	},
 	"repair": {
 		"actions": {
@@ -532,12 +532,12 @@
 				"title": "Orodje ne deluje pravilno"
 			},
 			"blockedOrQuarantined": {
-				"body": "Dovolite Arroxy v protivirusnem programu ali SmartScreen, nato poskusite znova.",
+				"body": "Dovolite Creelbox v protivirusnem programu ali SmartScreen, nato poskusite znova.",
 				"title": "Protivirusni program je blokiral orodje"
 			},
 			"downloadFailed": {
 				"body": "Preverite internetno povezavo in poskusite znova.",
-				"title": "Ni bilo mogoče prenesti, kar Arroxy potrebuje"
+				"title": "Ni bilo mogoče prenesti, kar Creelbox potrebuje"
 			},
 			"extractFailed": {
 				"body": "Poskusite znova, da ga prenesete na novo.",
@@ -553,7 +553,7 @@
 			},
 			"permissionDenied": {
 				"body": "Poskusite znova. Če še vedno ne deluje, spodaj izberite kopijo, ki ji zaupate.",
-				"title": "Vaš sistem Arroxy ne dovoli zagnati orodja"
+				"title": "Vaš sistem Creelbox ne dovoli zagnati orodja"
 			},
 			"spawnFailed": {
 				"body": "Poskusite znova. Če še vedno ne deluje, spodaj izberite delujočo kopijo.",
@@ -582,12 +582,12 @@
 			"winget": "Nameščanje z WinGet … To lahko traja nekaj minut."
 		},
 		"manual": {
-			"intro": "Arroxy usmerite na kopije, ki jih že imate, ali pa ju namestite na drug način.",
+			"intro": "Creelbox usmerite na kopije, ki jih že imate, ali pa ju namestite na drug način.",
 			"linuxHint": "yt-dlp in ffmpeg lahko namestite tudi z upraviteljem paketov, nato kliknite Poskusi znova.",
 			"toggle": "Nastavi ročno"
 		},
 		"stopped": {
-			"body": "Poskusite znova ali Arroxy spodaj usmerite na orodja, ki jih že imate.",
+			"body": "Poskusite znova ali Creelbox spodaj usmerite na orodja, ki jih že imate.",
 			"title": "Namestitev se je ustavila"
 		},
 		"title": "Namestitev potrebuje vašo pomoč"
@@ -696,12 +696,12 @@
 	"share": {
 		"copied": "Kopirano!",
 		"copyLink": "Kopiraj povezavo",
-		"defaultMessage": "Arroxy — brezplačen odprtokodni prenosnik videoposnetkov za Windows, macOS in Linux. Deluje z YouTubom, Vimeom, Twitchem in več kot 2000 spletnimi mesti.\n4K · HDR · MP3 · Shorts · Podnapisi · SponsorBlock",
-		"description": "Arroxy je brezplačen in odprtokoden. Z deljenjem ga odkrije več ljudi.",
+		"defaultMessage": "Creelbox — brezplačen odprtokodni prenosnik videoposnetkov za Windows, macOS in Linux. Deluje z YouTubom, Vimeom, Twitchem in več kot 2000 spletnimi mesti.\n4K · HDR · MP3 · Shorts · Podnapisi · SponsorBlock",
+		"description": "Creelbox je brezplačen in odprtokoden. Z deljenjem ga odkrije več ljudi.",
 		"footerLabel": "Deli",
-		"footerTooltip": "Delite Arroxy",
-		"shareAction": "Delite Arroxy",
-		"title": "Delite Arroxy"
+		"footerTooltip": "Delite Creelbox",
+		"shareAction": "Delite Creelbox",
+		"title": "Delite Creelbox"
 	},
 	"splash": {
 		"cancel": "Težave? Nastavite ročno",
@@ -721,7 +721,7 @@
 				"unpackingEngine": "Razpakiranje mehanizma za prenos"
 			},
 			"title": {
-				"both": "Posodabljanje orodij Arroxy",
+				"both": "Posodabljanje orodij Creelbox",
 				"engine": "Posodabljanje mehanizma za prenos",
 				"firstRun": "Prva nastavitev",
 				"media": "Posodabljanje medijskih orodij"
@@ -750,7 +750,7 @@
 		"mintingToken": "Priprava prenosa z YouTuba …",
 		"movingFiles": "Premikanje datotek …",
 		"noSubtitles": "Ni podnapisov v jezikih: {{languages}}",
-		"outputNotWritable": "Shranjevanje v {{dir}} ni mogoče — Arroxy tam ne sme pisati",
+		"outputNotWritable": "Shranjevanje v {{dir}} ni mogoče — Creelbox tam ne sme pisati",
 		"preparingBinaries": "Priprava izvedljivih datotek …",
 		"qualityLimited": "Shranjeno pri {{height}}p — YouTube je za ta prenos zadržal višje kakovosti. Pomagati utegne ponovni poskus pozneje.",
 		"qualityLimitedSubtitlesFailed": "Shranjeno pri {{height}}p — YouTube je za ta prenos zadržal višje kakovosti, nekaterih podnapisov pa ni bilo mogoče prenesti. Pomagati utegne ponovni poskus pozneje.",
@@ -782,15 +782,15 @@
 	"tray": {
 		"menu": {
 			"downloadFromClipboard": "Prenesi iz odložišča",
-			"open": "Odpri Arroxy",
-			"quit": "Zapri Arroxy",
+			"open": "Odpri Creelbox",
+			"quit": "Zapri Creelbox",
 			"statusActive_few": "{{count}} prenosi · {{percent}} %",
 			"statusActive_one": "1 prenos · {{percent}} %",
 			"statusActive_other": "{{count}} prenosov · {{percent}} %",
 			"statusActive_two": "{{count}} prenosa · {{percent}} %",
 			"statusIdle": "Mirovanje"
 		},
-		"tooltip": "Arroxy"
+		"tooltip": "Creelbox"
 	},
 	"update": {
 		"copied": "Ukaz kopiran v odložišče",
@@ -802,11 +802,11 @@
 		"install": "Namesti in znova zaženi",
 		"installFailed": "Posodobitev ni uspela",
 		"message": {
-			"generic": "Na voljo je Arroxy {{version}} — imate {{currentVersion}}.",
-			"homebrew": "Na voljo je Arroxy {{version}} — posodobite s Homebrew.",
-			"macosDirect": "Na voljo je Arroxy {{version}} — prenesite novi DMG.",
-			"macosDirectHomebrew": "Na voljo je Arroxy {{version}} — prenesite DMG ali preklopite na Homebrew.",
-			"portable": "Na voljo je Arroxy {{version}} — prenesite novo gradnjo."
+			"generic": "Na voljo je Creelbox {{version}} — imate {{currentVersion}}.",
+			"homebrew": "Na voljo je Creelbox {{version}} — posodobite s Homebrew.",
+			"macosDirect": "Na voljo je Creelbox {{version}} — prenesite novi DMG.",
+			"macosDirectHomebrew": "Na voljo je Creelbox {{version}} — prenesite DMG ali preklopite na Homebrew.",
+			"portable": "Na voljo je Creelbox {{version}} — prenesite novo gradnjo."
 		},
 		"retry": "Poskusi znova",
 		"runAndRestart": "Zaženi in znova zaženi",
@@ -830,7 +830,7 @@
 	"wizard": {
 		"bulk": {
 			"acceptedCount": "Pripravljeno",
-			"description": "Prilepite naslove URL videoposnetkov, seznamov predvajanja, kanalov, iskanj ali zvoka. Arroxy bo pred dodajanjem v vrsto odstranil dvojnike.",
+			"description": "Prilepite naslove URL videoposnetkov, seznamov predvajanja, kanalov, iskanj ali zvoka. Creelbox bo pred dodajanjem v vrsto odstranil dvojnike.",
 			"emptyPreview": "Prilepite enega ali več naslovov URL za predogled paketa.",
 			"ignoredCount": "Prezrto",
 			"needsAtLeastOne": "Za nadaljevanje dodajte vsaj en podprt naslov URL.",
@@ -947,14 +947,14 @@
 					"heading": "Šifriranje Windows blokira piškotke Chroma"
 				},
 				"explanationBrowser": "Piškotki se berejo neposredno iz brskalnika. Če brskalnik trenutno teče, je njegova zbirka piškotkov morda zaklenjena (družina Chromium). Brskalnik mora biti tudi prijavljen v YouTube. Poskusite zapreti brskalnik, preklopiti na drug brskalnik, preklopiti na način Datoteka ali izklopiti piškotke.",
-				"explanationFile": "Vaša datoteka s piškotki je morda prazna, potekla ali v napačnem formatu (Arroxy potrebuje datoteko cookies.txt v formatu Netscape). Poskusite znova izvoziti piškotke, izbrati drugo datoteko, preklopiti na način Brskalnik ali izklopiti piškotke.",
+				"explanationFile": "Vaša datoteka s piškotki je morda prazna, potekla ali v napačnem formatu (Creelbox potrebuje datoteko cookies.txt v formatu Netscape). Poskusite znova izvoziti piškotke, izbrati drugo datoteko, preklopiti na način Brskalnik ali izklopiti piškotke.",
 				"exploreOffer": {
-					"body": "Prijavite se v Razišči in Arroxy bo poskusil znova.",
+					"body": "Prijavite se v Razišči in Creelbox bo poskusil znova.",
 					"cta": "Prijava v Razišči",
 					"heading": "Ta videoposnetek morda zahteva račun YouTube"
 				},
 				"exploreRefused": {
-					"body": "Arroxy je že poskusil prijavljen prek Razišči, zato ponovna prijava ne bo pomagala. Spletno mesto ima morda težave ali pa ta račun videoposnetka ne more odpreti. Poskusite znova pozneje.",
+					"body": "Creelbox je že poskusil prijavljen prek Razišči, zato ponovna prijava ne bo pomagala. Spletno mesto ima morda težave ali pa ta račun videoposnetka ne more odpreti. Poskusite znova pozneje.",
 					"heading": "Spletno mesto je to zavrnilo tudi z vašo prijavo v Razišči"
 				},
 				"exploreReuse": {
@@ -963,22 +963,22 @@
 					"heading": "Ta videoposnetek morda zahteva račun YouTube"
 				},
 				"exploreSignIn": {
-					"body": "Če ta videoposnetek zahteva račun YouTube, se prijavite v Razišči in poskusite znova. Arroxy to prijavo uporabi samo, kadar jo prenos potrebuje.",
+					"body": "Če ta videoposnetek zahteva račun YouTube, se prijavite v Razišči in poskusite znova. Creelbox to prijavo uporabi samo, kadar jo prenos potrebuje.",
 					"cta": "Prijava v Razišči",
 					"heading": "Ta videoposnetek morda zahteva račun YouTube"
 				},
 				"exploreSignedIn": {
-					"body": "Če ta videoposnetek zahteva račun, Arroxy samodejno uporabi vašo prijavo v Razišči. Morda ni na voljo iz drugega razloga.",
+					"body": "Če ta videoposnetek zahteva račun, Creelbox samodejno uporabi vašo prijavo v Razišči. Morda ni na voljo iz drugega razloga.",
 					"heading": "Prijavljeni v Razišči"
 				},
 				"exploreSite": {
 					"heading": "Ta povezava morda zahteva račun na {{host}}",
 					"offerBody": "Prijavite se v {{host}} z Razišči, nato poskusite znova.",
-					"signInBody": "Prijavite se v {{host}} v Razišči, nato poskusite znova. Arroxy to prijavo uporabi samo, kadar jo prenos potrebuje."
+					"signInBody": "Prijavite se v {{host}} v Razišči, nato poskusite znova. Creelbox to prijavo uporabi samo, kadar jo prenos potrebuje."
 				},
 				"heading": "Vzrok so morda piškotki",
 				"needsCookies": {
-					"body": "Arroxy do tega videoposnetka brez overitve ni mogel dostopati. Nastavite piškotke v naprednih nastavitvah — usmerite jih na brskalnik, v katerega ste že prijavljeni, ali uvozite datoteko cookies.txt.",
+					"body": "Creelbox do tega videoposnetka brez overitve ni mogel dostopati. Nastavite piškotke v naprednih nastavitvah — usmerite jih na brskalnik, v katerega ste že prijavljeni, ali uvozite datoteko cookies.txt.",
 					"heading": "To spletno mesto zahteva prijavo"
 				},
 				"openSettingsCta": "Odpri nastavitve piškotkov",
@@ -1058,7 +1058,7 @@
 				"sessionNote": "{{site}} lahko to omejitev ohrani do eno uro.",
 				"tryNowCta": "Poskusi zdaj",
 				"waitOver": "Čakanja je konec, zato lahko poskusite znova.",
-				"waitUntil": "Arroxy počaka do {{time}}, preden znova vpraša {{site}}, da se lahko omejitev izteče."
+				"waitUntil": "Creelbox počaka do {{time}}, preden znova vpraša {{site}}, da se lahko omejitev izteče."
 			},
 			"resolutionUnknown": "Neznana ločljivost",
 			"savesAs": {
@@ -1604,12 +1604,12 @@
 				"unit": "prenosov"
 			},
 			"concurrentProbes": {
-				"description": "Za koliko povezav hkrati Arroxy pridobiva podrobnosti, preden se začnejo prenašati. Manj je prizanesljivejše do spletnih mest, ki blokirajo zasedene povezave. Povezava, ki jo odprete v Interaktivnem prenosu, je vedno prva.",
+				"description": "Za koliko povezav hkrati Creelbox pridobiva podrobnosti, preden se začnejo prenašati. Manj je prizanesljivejše do spletnih mest, ki blokirajo zasedene povezave. Povezava, ki jo odprete v Interaktivnem prenosu, je vedno prva.",
 				"label": "Hkrati preverjene povezave",
 				"unit": "povezav"
 			},
 			"cookies": {
-				"banWarning": "Spletna mesta, kot je YouTube, lahko račune, katerih piškotke uporabljajo orodja za prenos, kot je Arroxy, označijo in jih včasih tudi prepovejo. Če je mogoče, uporabite začasni račun.",
+				"banWarning": "Spletna mesta, kot je YouTube, lahko račune, katerih piškotke uporabljajo orodja za prenos, kot je Creelbox, označijo in jih včasih tudi prepovejo. Če je mogoče, uporabite začasni račun.",
 				"browserHelp": "Piškotke bere neposredno iz brskalnika. Pri brskalnikih družine Chromium mora biti brskalnik zaprt.",
 				"browserLabel": "Brskalnik",
 				"browserPlaceholder": "Izberite brskalnik …",
@@ -1658,7 +1658,7 @@
 					"video": "Videoposnetki",
 					"videoPlaylist": "Video seznami predvajanja"
 				},
-				"heading": "Kaj lahko prenese Arroxy",
+				"heading": "Kaj lahko prenese Creelbox",
 				"youtube": {
 					"channel": "Kanali",
 					"heading": "YouTube",
@@ -1677,11 +1677,11 @@
 				"globalLabel": "Splošna bližnjica",
 				"recording": "Pritisnite tipke …",
 				"reset": "Ponastavi na privzeto",
-				"sectionDescription": "Prenesite katero koli kopirano povezavo iz katere koli aplikacije, ne da bi odprli Arroxy.",
+				"sectionDescription": "Prenesite katero koli kopirano povezavo iz katere koli aplikacije, ne da bi odprli Creelbox.",
 				"sectionTitle": "Splošna bližnjica",
 				"test": "Preizkusi",
 				"toggle": "Omogoči splošno bližnjico",
-				"toggleDescriptionDetail": "Kopirajte povezavo do videoposnetka v kateri koli aplikaciji in pritisnite bližnjico: Arroxy jo doda v vrsto z vašim aktivnim profilom, ne da bi preklopili okno. Povezava do videoposnetka na seznamu predvajanja prenese videoposnetek."
+				"toggleDescriptionDetail": "Kopirajte povezavo do videoposnetka v kateri koli aplikaciji in pritisnite bližnjico: Creelbox jo doda v vrsto z vašim aktivnim profilom, ne da bi preklopili okno. Povezava do videoposnetka na seznamu predvajanja prenese videoposnetek."
 			},
 			"interactiveDownload": "Interaktivni prenos",
 			"interactiveDownloadAsks": "Interaktivni prenos …",
@@ -1696,7 +1696,7 @@
 			},
 			"mascotBusy": "Prenašam v ozadju … Zmorem več opravil hkrati 😎",
 			"mascotCollection": "Hitri prenos doda v vrsto naložene elemente s profilom {{profileName}}. Interaktivni vam omogoča, da elemente najprej pregledate ali izberete.",
-			"mascotIdle": "Spustite povezavo in pustite, da jo Arroxy prenese ✨",
+			"mascotIdle": "Spustite povezavo in pustite, da jo Creelbox prenese ✨",
 			"mascotSingle": "Hitri prenos začne en prenos s profilom {{profileName}}. Za enkratne spremembe uporabite Interaktivni.",
 			"mascotVideoInList": "Ta povezava navaja videoposnetek in seznam, v katerem je: prenesite samo videoposnetek ali seznam.",
 			"nativeAudioPreference": {
@@ -1706,7 +1706,7 @@
 				"surround": "Prednost prostorski zvok / Dolby"
 			},
 			"networkPacing": {
-				"description": "Med vsakim prenosom doda kratka čakanja, da Arroxy ne obremenjuje spletnega mesta preveč agresivno. Vrednosti so v sekundah.",
+				"description": "Med vsakim prenosom doda kratka čakanja, da Creelbox ne obremenjuje spletnega mesta preveč agresivno. Vrednosti so v sekundah.",
 				"fields": {
 					"maxSleepInterval": "Premor pred začetkom medija: največ",
 					"sleepInterval": "Premor pred začetkom medija: najmanj",
@@ -1714,7 +1714,7 @@
 					"sleepSubtitles": "Čakanje pred datotekami s podnapisi"
 				},
 				"heading": "Nežno prenašanje",
-				"presetLabel": "Kako previden naj bo Arroxy?",
+				"presetLabel": "Kako previden naj bo Creelbox?",
 				"presets": {
 					"balanced": "Uravnoteženo",
 					"careful": "Previdno",
@@ -1727,15 +1727,15 @@
 					"balanced": "Privzeto. Doda kratke premore med zahtevami in pred začetkom medija.",
 					"careful": "Doda daljše premore za velike sezname predvajanja ali omrežja, ki pogosto dosežejo omejitve.",
 					"custom": "Sami prilagodite napredne kontrolnike za posamezen prenos.",
-					"off": "Uporabi samo majhne osnovne premore, ki jih Arroxy ohranja za medije in podnapise."
+					"off": "Uporabi samo majhne osnovne premore, ki jih Creelbox ohranja za medije in podnapise."
 				},
 				"units": {
 					"seconds": "s"
 				}
 			},
 			"openedLink": {
-				"added": "Povezava odprta v Arroxy",
-				"replaced": "Zamenjano s povezavo, odprto v Arroxy"
+				"added": "Povezava odprta v Creelbox",
+				"replaced": "Zamenjano s povezavo, odprto v Creelbox"
 			},
 			"pasteLink": "Prilepite povezavo",
 			"placeholder": "https://...",
@@ -1747,7 +1747,7 @@
 				"customDialogSave": "Shrani omejitev",
 				"customDialogTitle": "Omejitev pregleda seznama predvajanja po meri",
 				"customValue": "Po meri: {{count}} elementov",
-				"description": "Največje število vnosov, ki jih Arroxy naloži ob odprtju seznama predvajanja, kanala ali rezultata iskanja.",
+				"description": "Največje število vnosov, ki jih Creelbox naloži ob odprtju seznama predvajanja, kanala ali rezultata iskanja.",
 				"invalid": "Uporabite celo število od 1 do 5000",
 				"label": "Elementi seznama predvajanja za pregled",
 				"option": "{{count}} elementov"
@@ -1759,7 +1759,7 @@
 				"applyReload": "Uporabi in znova naloži",
 				"cancel": "Prekliči",
 				"change": "Spremeni",
-				"dialogDescription": "Izberite, kaj Arroxy naloži za ta seznam predvajanja.",
+				"dialogDescription": "Izberite, kaj Creelbox naloži za ta seznam predvajanja.",
 				"dialogTitle": "Obseg seznama predvajanja",
 				"emptyTitle": "V tem obsegu ni videoposnetkov",
 				"first": "Prvih",
@@ -1845,7 +1845,7 @@
 			"quickSingleOnly": "Za začetek prilepite URL videoposnetka, seznama predvajanja, kanala ali iskanja.",
 			"reports": {
 				"toggle": "Pošiljaj anonimne signale delovanja in poročila o nastavitvi",
-				"toggleDescription": "Brez sledenja. Enkrat na dan anonimni signal delovanja pošlje različico aplikacije, kanal namestitve, OS, jezik, državo in približno, kako dolgo nazaj je bil Arroxy nameščen, da lahko štejemo aktivne in nove uporabnike. Ko Arroxy nastavi ali posodobi svoj mehanizem za prenos ali medijska orodja, sporoči tudi, ali je uspelo, in približno, koliko časa je trajalo. Brez ID-jev, naslovov URL, naslovov videoposnetkov ali imen datotek."
+				"toggleDescription": "Brez sledenja. Enkrat na dan anonimni signal delovanja pošlje različico aplikacije, kanal namestitve, OS, jezik, državo in približno, kako dolgo nazaj je bil Creelbox nameščen, da lahko štejemo aktivne in nove uporabnike. Ko Creelbox nastavi ali posodobi svoj mehanizem za prenos ali medijska orodja, sporoči tudi, ali je uspelo, in približno, koliko časa je trajalo. Brez ID-jev, naslovov URL, naslovov videoposnetkov ali imen datotek."
 			},
 			"settings": {
 				"behaviorDescription": "Splošno vedenje, ki vpliva tudi na prenose, vodene s profili.",
@@ -1863,9 +1863,9 @@
 				},
 				"modeDescription": "Oba sloga sta na voljo v svetli in temni različici.",
 				"modeLabel": "Slog",
-				"panelDescription": "Kako Arroxy izgleda. Med svetlo in temno različico preklopite v nogi.",
+				"panelDescription": "Kako Creelbox izgleda. Med svetlo in temno različico preklopite v nogi.",
 				"panelTitle": "Videz",
-				"unavailableNotice": "{{style}} zahteva grafično pospeševanje, ki trenutno ni na voljo, zato Arroxy prikazuje {{fallback}}."
+				"unavailableNotice": "{{style}} zahteva grafično pospeševanje, ki trenutno ni na voljo, zato Creelbox prikazuje {{fallback}}."
 			},
 			"tabs": {
 				"profiles": "Profili",

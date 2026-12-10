@@ -5,7 +5,7 @@ set -euo pipefail
 # It uploads versionless aliases to the current latest release without
 # modifying existing versioned assets or latest*.yml updater metadata.
 
-repo="${REPO:-antonio-orionus/Arroxy}"
+repo="${REPO:-MFayizE/Creelbox}"
 tag="${1:-}"
 
 if [[ -z "$tag" ]]; then
@@ -19,16 +19,16 @@ trap 'rm -rf "$tmp"' EXIT
 assets="$(gh release view "$tag" --repo "$repo" --json assets --jq '.assets[].name')"
 
 pairs=(
-  "Arroxy-Setup-${version}.exe|Arroxy-win-x64-Setup.exe"
-  "Arroxy-Setup-${version}.exe.blockmap|Arroxy-win-x64-Setup.exe.blockmap"
-  "Arroxy-Portable-${version}.exe|Arroxy-win-x64-Portable.exe"
-  "Arroxy-${version}-arm64.dmg|Arroxy-mac-arm64.dmg"
-  "Arroxy-${version}-arm64.dmg.blockmap|Arroxy-mac-arm64.dmg.blockmap"
-  "Arroxy-${version}-x64.dmg|Arroxy-mac-x64.dmg"
-  "Arroxy-${version}-x64.dmg.blockmap|Arroxy-mac-x64.dmg.blockmap"
-  "Arroxy-${version}.AppImage|Arroxy-linux-x64.AppImage"
-  "Arroxy-${version}.tar.gz|Arroxy-linux-x64.tar.gz"
-  "Arroxy-${version}.flatpak|Arroxy-linux-x64.flatpak"
+  "Creelbox-Setup-${version}.exe|Creelbox-win-x64-Setup.exe"
+  "Creelbox-Setup-${version}.exe.blockmap|Creelbox-win-x64-Setup.exe.blockmap"
+  "Creelbox-Portable-${version}.exe|Creelbox-win-x64-Portable.exe"
+  "Creelbox-${version}-arm64.dmg|Creelbox-mac-arm64.dmg"
+  "Creelbox-${version}-arm64.dmg.blockmap|Creelbox-mac-arm64.dmg.blockmap"
+  "Creelbox-${version}-x64.dmg|Creelbox-mac-x64.dmg"
+  "Creelbox-${version}-x64.dmg.blockmap|Creelbox-mac-x64.dmg.blockmap"
+  "Creelbox-${version}.AppImage|Creelbox-linux-x64.AppImage"
+  "Creelbox-${version}.tar.gz|Creelbox-linux-x64.tar.gz"
+  "Creelbox-${version}.flatpak|Creelbox-linux-x64.flatpak"
 )
 
 uploaded=0

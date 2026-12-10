@@ -1,6 +1,6 @@
 // Rules for whether a download profile's picks match what the user asked
-// for, judged from a probe's raw yt-dlp data, never from Arroxy's own output.
-// Parity checks prove Arroxy and yt-dlp agree; these prove the answer is the
+// for, judged from a probe's raw yt-dlp data, never from Creelbox's own output.
+// Parity checks prove Creelbox and yt-dlp agree; these prove the answer is the
 // one the user wanted. `tests/unit/probe-intent.test.ts` runs them on every
 // recorded probe, and `sample-probe-intent.ts` on fresh videos. Each rule
 // returns what is wrong, one line per violation.

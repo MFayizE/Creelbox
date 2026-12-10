@@ -17,7 +17,7 @@ async function applyConfiguredFuses(context) {
 
 // macOS: give the bundle a real ad-hoc signature under our own bundle id.
 //
-// Why: Arroxy ships unsigned (mac.identity is null), which leaves the prebuilt
+// Why: Creelbox ships unsigned (mac.identity is null), which leaves the prebuilt
 // Electron binary carrying only the *linker's* ad-hoc signature. That signature
 // declares `Identifier=Electron` and does not cover Info.plist, so the declared
 // CFBundleIdentifier is untrusted metadata. macOS attributes notifications by

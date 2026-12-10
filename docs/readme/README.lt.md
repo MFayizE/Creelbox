@@ -1,7 +1,7 @@
 <div align="center">
-  <img src="../../build/banners/lt-5e30b3bb43.jpg" alt="Įklijuokite nuorodą arba tiesiog naršykite. Arroxy URL ekranas ir integruota naršyklė su vykstančiu atsisiuntimu." width="1200" />
+  <img src="../../build/banners/lt-5e30b3bb43.jpg" alt="Įklijuokite nuorodą arba tiesiog naršykite. Creelbox URL ekranas ir integruota naršyklė su vykstančiu atsisiuntimu." width="1200" />
 
-# Arroxy
+# Creelbox
 
 Nemokama atvirojo kodo atsisiuntimo programa YouTube ir daugiau nei 2000 svetainių su integruota naršykle. Skirta Windows, macOS ir Linux.
 
@@ -21,18 +21,18 @@ Nemokama atvirojo kodo atsisiuntimo programa YouTube ir daugiau nei 2000 svetain
   <img src="https://img.shields.io/badge/%2B2000%20svetaini%C5%B3-30363d?style=flat" alt="+2000 svetainių" height="22" />
 </p>
 
-[**↓ Įdiegti Arroxy**](#install) &nbsp;·&nbsp; [**Svetainė**](https://arroxy.com/)
+[**↓ Įdiegti Creelbox**](#install) &nbsp;·&nbsp; [**Svetainė**](https://creelbox.com/)
 
 [Pirmasis paleidimas Windows sistemoje](#windows-first-launch) · [Pirmasis paleidimas macOS sistemoje](#macos-first-launch) · [Pirmasis paleidimas Linux sistemoje](#linux-first-launch)
 
-[![Laida](https://img.shields.io/github/v/release/antonio-orionus/Arroxy?label=Release&color=blueviolet)](https://github.com/antonio-orionus/Arroxy/releases/latest) [![Kūrinys](https://img.shields.io/github/actions/workflow/status/antonio-orionus/Arroxy/release.yml?label=Build)](https://github.com/antonio-orionus/Arroxy/actions/workflows/release.yml) ![Licencija](https://img.shields.io/badge/license-GPLv3-blue) ![Kalbos](https://img.shields.io/badge/i18n-50_languages-blue)
+[![Laida](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=blueviolet)](https://github.com/MFayizE/Creelbox/releases/latest) [![Kūrinys](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Licencija](https://img.shields.io/badge/license-GPLv3-blue) ![Kalbos](https://img.shields.io/badge/i18n-50_languages-blue)
 
 **Skaityti kalba:** [Afaan Oromoo](README.om.md) · [Bahasa Indonesia](README.id.md) · [Català](README.ca.md) · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Deutsch](README.de.md) · [Eesti](README.et.md) · [English](../../README.md) · [Español](README.es.md) · [Euskara](README.eu.md) · [Français](README.fr.md) · [Galego](README.gl.md) · [Hrvatski](README.hr.md) · [Italiano](README.it.md) · [Kiswahili](README.sw.md) · [Latviešu](README.lv.md) · **Lietuvių** · [Magyar](README.hu.md) · [Nederlands](README.nl.md) · [Norsk bokmål](README.nb.md) · [O'zbekcha](README.uz.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Română](README.ro.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md) · [Suomi](README.fi.md) · [Svenska](README.sv.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [አማርኛ](README.am.md) · [עברית](README.he.md) · [العربية](README.ar.md) · [اردو](README.ur.md) · [پښتو](README.ps.md) · [فارسی](README.fa.md) · [বাংলা](README.bn.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [မြန်မာဘာသာ](README.my.md) · [ខ្មែរ](README.km.md) · [Ελληνικά](README.el.md) · [Български](README.bg.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [繁體中文](README.zh-Hant.md)
 
 <table>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/lt/Main-screenshot.webp" alt="Arroxy — Quick Download home" /></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/lt/Explore-browsing-screenshot.webp" alt="Arroxy — Explore tab browsing YouTube, with the Download button for the active profile" /></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/lt/Main-screenshot.webp" alt="Creelbox — Quick Download home" /></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/lt/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing YouTube, with the Download button for the active profile" /></td>
   </tr>
 </table>
 
@@ -40,7 +40,7 @@ Be reklamų, naudojimo apribojimų ir siūlymų mokėti daugiau.
 
 [![Prisijunkite prie Discord bendruomenės](https://img.shields.io/badge/Prisijunkite%20prie%20Discord%20bendruomen%C4%97s-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/ueGvXwQH8y)
 
-Jei Arroxy taupo jūsų laiką, ⭐ padės kitiems ją rasti.
+Jei Creelbox taupo jūsų laiką, ⭐ padės kitiems ją rasti.
 
 </div>
 
@@ -65,11 +65,11 @@ _Paskutinį kartą atnaujinta: 2026-10-24._
   - [Kodėl galite pamatyti įspėjimą](#why-warning)
   - [Pirmasis paleidimas Linux sistemoje](#linux-first-launch)
   - [Patikrinkite savo atsisiuntimą (SHA256)](#verify)
-- [⚖️ Kodėl Arroxy](#why)
+- [⚖️ Kodėl Creelbox](#why)
 - [🔒 Privatumas](#privacy)
 - [❓ DUK](#faq)
 - [🗺️ Plėtros planas](#roadmap)
-- [💖 Paremkite Arroxy](#support)
+- [💖 Paremkite Creelbox](#support)
 - [🛠️ Technologijos](#tech)
 - [📜 Naudojimo sąlygos](#terms)
 
@@ -79,52 +79,52 @@ _Paskutinį kartą atnaujinta: 2026-10-24._
 
 <table align="center" width="100%">
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/lt/Explore-browsing-screenshot.webp" alt="Arroxy — Explore tab browsing a video page, with the Download button for the active profile" width="760" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Naršymas</b><br/>Naršykite YouTube ar bet kurią kitą svetainę Arroxy viduje ir atsisiųskite puslapį, kuriame esate, su savo aktyviu profiliu</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/lt/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing a video page, with the Download button for the active profile" width="760" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Naršymas</b><br/>Naršykite YouTube ar bet kurią kitą svetainę Creelbox viduje ir atsisiųskite puslapį, kuriame esate, su savo aktyviu profiliu</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/lt/Explore-screenshot.webp" alt="Arroxy — Explore first-run screen recommending a secondary account" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Pirmasis Naršymo ekranas</b><br/>Trumpa Naršymo apžvalga ir paaiškinimas, kodėl antrinė paskyra yra saugesnis prisijungimas</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/lt/Downloads-attention-screenshot.webp" alt="Arroxy — Downloads with a link preparing, a failed link offering Sign in in Explore, and a playlist waiting for a choice" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Atsisiuntimai parodo, ko iš jūsų reikia</b><br/>Nuorodos ruošiamos fone; nepavykusi pasiūlo sprendimą, ilgas grojaraštis laukia jūsų pasirinkimo</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/lt/Explore-screenshot.webp" alt="Creelbox — Explore first-run screen recommending a secondary account" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Pirmasis Naršymo ekranas</b><br/>Trumpa Naršymo apžvalga ir paaiškinimas, kodėl antrinė paskyra yra saugesnis prisijungimas</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/lt/Downloads-attention-screenshot.webp" alt="Creelbox — Downloads with a link preparing, a failed link offering Sign in in Explore, and a playlist waiting for a choice" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Atsisiuntimai parodo, ko iš jūsų reikia</b><br/>Nuorodos ruošiamos fone; nepavykusi pasiūlo sprendimą, ilgas grojaraštis laukia jūsų pasirinkimo</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/lt/Part-of-video-screenshot.webp" alt="Arroxy — Part of a video: a range bar with start and end times, chapter chips and an exact-cut option" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Atsisiųskite tik vaizdo įrašo dalį</b><br/>Pasirinkite pradžią ir pabaigą arba skyrių — Arroxy įrašo tik tą intervalą</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/lt/Part-of-video-screenshot.webp" alt="Creelbox — Part of a video: a range bar with start and end times, chapter chips and an exact-cut option" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Atsisiųskite tik vaizdo įrašo dalį</b><br/>Pasirinkite pradžią ir pabaigą arba skyrių — Creelbox įrašo tik tą intervalą</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/lt/8K-HDR-video-screenshot.webp" alt="Arroxy — Format screen for an 8K HDR 60 fps video: AV1 and VP9 in HDR10 and SDR, H.264 up to 1080p, Dolby, AAC and Opus audio" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>8K HDR esant 60 kadrų/s</b><br/>Kiekviena skiriamoji geba, kodekas ir HDR srautas, kurį siūlo vaizdo įrašas, greta</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/lt/8K-HDR-video-screenshot.webp" alt="Creelbox — Format screen for an 8K HDR 60 fps video: AV1 and VP9 in HDR10 and SDR, H.264 up to 1080p, Dolby, AAC and Opus audio" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>8K HDR esant 60 kadrų/s</b><br/>Kiekviena skiriamoji geba, kodekas ir HDR srautas, kurį siūlo vaizdo įrašas, greta</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/lt/Profile-editor-screenshot.webp" alt="Arroxy — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Profilio redaktorius</b><br/>Sureguliuokite profilį: failo tipą, skiriamąją gebą, subtitrus, paskirtį, failo pavadinimo šabloną ir dar daugiau</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/lt/Profile-editor-screenshot.webp" alt="Creelbox — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Profilio redaktorius</b><br/>Sureguliuokite profilį: failo tipą, skiriamąją gebą, subtitrus, paskirtį, failo pavadinimo šabloną ir dar daugiau</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/lt/Themes-and-styles-screenshot.webp" alt="Arroxy — the main screen in dark and light, with the Aurora glass style on top and the Minimal solid style below" width="760" /><br/><sub><b>Tamsus ar šviesus, stiklinis ar vientisas</b><br/>Keturi stiliai: stikliniai skydeliai virš judančio dangaus arba ramūs vientisi paviršiai, kiekvienas tamsus ir šviesus</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/lt/Themes-and-styles-screenshot.webp" alt="Creelbox — the main screen in dark and light, with the Aurora glass style on top and the Minimal solid style below" width="760" /><br/><sub><b>Tamsus ar šviesus, stiklinis ar vientisas</b><br/>Keturi stiliai: stikliniai skydeliai virš judančio dangaus arba ramūs vientisi paviršiai, kiekvienas tamsus ir šviesus</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="Arroxy visuotinis atsisiuntimo spartusis klavišas — Ctrl+Shift+D Windows ir Linux, Cmd+Shift+D macOS sistemoje, nukopijuotą nuorodą siunčia tiesiai į atsisiuntimų eilę" width="760" /></picture><br/><sub><b>Visuotinis atsisiuntimo spartusis klavišas</b><br/>Nukopijuokite nuorodą bet kur, paspauskite vieną kartą — ji patenka į eilę ir pradedama atsisiųsti</sub></td>
+    <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="Creelbox visuotinis atsisiuntimo spartusis klavišas — Ctrl+Shift+D Windows ir Linux, Cmd+Shift+D macOS sistemoje, nukopijuotą nuorodą siunčia tiesiai į atsisiuntimų eilę" width="760" /></picture><br/><sub><b>Visuotinis atsisiuntimo spartusis klavišas</b><br/>Nukopijuokite nuorodą bet kur, paspauskite vieną kartą — ji patenka į eilę ir pradedama atsisiųsti</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/lt/Per-item-playlist-profiles-screenshot.webp" alt="Arroxy — Per-item playlist profiles" width="760" /><br/><sub><b>Kiekvieno grojaraščio elemento profiliai</b><br/>Suteikite kiekvienam vaizdo įrašui savo profilį — kai kuriuos užarchyvuokite 4K, likusius išsaugokite tik kaip garsą</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/lt/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>Kiekvieno grojaraščio elemento profiliai</b><br/>Suteikite kiekvienam vaizdo įrašui savo profilį — kai kuriuos užarchyvuokite 4K, likusius išsaugokite tik kaip garsą</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/lt/Main-screenshot.webp" alt="Arroxy — Quick Download home" /><br/><sub><b>Greitojo atsisiuntimo pradžia</b><br/>Įklijuokite URL ir iškart atsisiųskite su aktyviu profiliu</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/lt/Download-profiles-screenshot.webp" alt="Arroxy — Download profiles" /><br/><sub><b>Pakartotinai naudojami atsisiuntimo profiliai</b><br/>Įrašykite formato, kokybės ir išvesties šablonus — naudokite kiekvienam atsisiuntimui</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/lt/Main-screenshot.webp" alt="Creelbox — Quick Download home" /><br/><sub><b>Greitojo atsisiuntimo pradžia</b><br/>Įklijuokite URL ir iškart atsisiųskite su aktyviu profiliu</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/lt/Download-profiles-screenshot.webp" alt="Creelbox — Download profiles" /><br/><sub><b>Pakartotinai naudojami atsisiuntimo profiliai</b><br/>Įrašykite formato, kokybės ir išvesties šablonus — naudokite kiekvienam atsisiuntimui</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/lt/Multi-lang-audio-support-screenshot.webp" alt="Arroxy — Multi-language audio" /><br/><sub><b>Kelių kalbų garso takeliai</b><br/>Pasirinkite tikslią vaizdo įrašo garso kalbą</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/lt/Dolby-audio-support-screenshot.webp" alt="Arroxy — Surround / Dolby audio" /><br/><sub><b>Erdvinis / Dolby garsas</b><br/>5.1 ir Dolby takeliai aptinkami ir išsaugomi</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/lt/Multi-lang-audio-support-screenshot.webp" alt="Creelbox — Multi-language audio" /><br/><sub><b>Kelių kalbų garso takeliai</b><br/>Pasirinkite tikslią vaizdo įrašo garso kalbą</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/lt/Dolby-audio-support-screenshot.webp" alt="Creelbox — Surround / Dolby audio" /><br/><sub><b>Erdvinis / Dolby garsas</b><br/>5.1 ir Dolby takeliai aptinkami ir išsaugomi</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/lt/Bulk-urls-mode-screenshot.webp" alt="Arroxy — Bulk URL mode" /><br/><sub><b>Kelių URL režimas</b><br/>Įklijuokite sąrašą, automatiškai pašalinkite dublikatus, įtraukite viską į eilę vienu metu</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/lt/Downloading-in-parallel-screenshot.webp" alt="Arroxy — Parallel download queue" /><br/><sub><b>Lygiagreti atsisiuntimų eilė</b><br/>Keli atsisiuntimai vienu metu su gyva eiga</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/lt/Bulk-urls-mode-screenshot.webp" alt="Creelbox — Bulk URL mode" /><br/><sub><b>Kelių URL režimas</b><br/>Įklijuokite sąrašą, automatiškai pašalinkite dublikatus, įtraukite viską į eilę vienu metu</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/lt/Downloading-in-parallel-screenshot.webp" alt="Creelbox — Parallel download queue" /><br/><sub><b>Lygiagreti atsisiuntimų eilė</b><br/>Keli atsisiuntimai vienu metu su gyva eiga</sub></td>
   </tr>
 </table>
 
 <details open>
-<summary><strong>🧭 Naršymas: naršykite internete Arroxy viduje</strong></summary>
+<summary><strong>🧭 Naršymas: naršykite internete Creelbox viduje</strong></summary>
 
-- **Skirtukas „Naršymas“** — naršykite YouTube ar bet kurią kitą svetainę Arroxy viduje ir atsisiųskite rastą turinį nekopijuodami nuorodų. **Atsisiųsti · *jūsų profilis*** įtraukia į eilę vaizdo įrašą, grojaraštį ar kanalą, kurį žiūrite; šalia esanti rodyklė perjungia profilius, o lazdelė atveria žingsnis po žingsnio atsisiuntimą, kuriame renkamasi formatai, subtitrai ir dar daugiau
+- **Skirtukas „Naršymas“** — naršykite YouTube ar bet kurią kitą svetainę Creelbox viduje ir atsisiųskite rastą turinį nekopijuodami nuorodų. **Atsisiųsti · *jūsų profilis*** įtraukia į eilę vaizdo įrašą, grojaraštį ar kanalą, kurį žiūrite; šalia esanti rodyklė perjungia profilius, o lazdelė atveria žingsnis po žingsnio atsisiuntimą, kuriame renkamasi formatai, subtitrai ir dar daugiau
 - **Atsisiuntimas dešiniuoju pelės mygtuku** — spustelėkite dešiniuoju mygtuku bet kurią vaizdo įrašo, grojaraščio ar kanalo nuorodą Naršyme, kad atsisiųstumėte ją su savo profiliu, pasirinktumėte kitą profilį skiltyje **Atsisiųsti naudojant**, atvertumėte žingsnis po žingsnio atsisiuntimą arba nukopijuotumėte nuorodą. Nereikia pirmiausia atverti kiekvieno vaizdo įrašo
-- **Kompaktiškas išdėstymas** — vienas spustelėjimas Naršymo įrankių juostoje perkelia Arroxy skirtukus į ją ir suteikia puslapiui daugiau vietos
+- **Kompaktiškas išdėstymas** — vienas spustelėjimas Naršymo įrankių juostoje perkelia Creelbox skirtukus į ją ir suteikia puslapiui daugiau vietos
 - **Adreso juosta** — rašykite, kad ieškotumėte YouTube, arba įveskite bet kurį interneto adresą, kad atvertumėte tą svetainę
-- **Atsisiuntimai, kuriems reikia paskyros** — prisijunkite vieną kartą Naršyme, ir Arroxy galės atsisiųsti vaizdo įrašus, kuriuos gali žiūrėti jūsų paskyra: jūsų privačius vaizdo įrašus, amžiaus apribojimą turinčius vaizdo įrašus, jei paskyra patvirtinta pagal amžių, bei jūsų „Žiūrėti vėliau“ ir „Patikę“ sąrašus. Ten taip pat galite prisijungti prie kitų svetainių, ir jų atsisiuntimai naudos tą prisijungimą, kai reikės. Arroxy vis tiek pirmiausia atsisiunčia neprisijungusi ir jūsų prisijungimą per Naršymą naudoja tik tada, kai atsisiuntimas nepavyksta dėl priežasties, kurią gali ištaisyti paskyra
+- **Atsisiuntimai, kuriems reikia paskyros** — prisijunkite vieną kartą Naršyme, ir Creelbox galės atsisiųsti vaizdo įrašus, kuriuos gali žiūrėti jūsų paskyra: jūsų privačius vaizdo įrašus, amžiaus apribojimą turinčius vaizdo įrašus, jei paskyra patvirtinta pagal amžių, bei jūsų „Žiūrėti vėliau“ ir „Patikę“ sąrašus. Ten taip pat galite prisijungti prie kitų svetainių, ir jų atsisiuntimai naudos tą prisijungimą, kai reikės. Creelbox vis tiek pirmiausia atsisiunčia neprisijungusi ir jūsų prisijungimą per Naršymą naudoja tik tada, kai atsisiuntimas nepavyksta dėl priežasties, kurią gali ištaisyti paskyra
 - **Naudokite antrinę paskyrą** — pirmasis Naršymo ekranas paaiškina kodėl: atsisiuntimas su paskyra kelia tam tikrą riziką, kad ta paskyra bus apribota. Kai tik norite pamiršti savo prisijungimus, atsijunkite nuo Naršymo parametruose
 - **Skelbimų blokatorius** — pagal numatytuosius parametrus išjungtas. Vienas spustelėjimas ant skydo Naršymo įrankių juostoje blokuoja skelbimus ir sekimo priemones jo puslapiuose, nepaveikdamas atsisiuntimų. YouTube gali priešintis skelbimų blokatoriams prisijungusiose paskyrose
 
@@ -154,23 +154,23 @@ _Paskutinį kartą atnaujinta: 2026-10-24._
 <details>
 <summary><strong>⚡ Darbo eiga</strong></summary>
 
-- **Visuotinis atsisiuntimo spartusis klavišas** — nukopijuokite nuorodą bet kurioje programoje ir paspauskite `Ctrl+Shift+D` (`Cmd+Shift+D` macOS sistemoje); Arroxy įtraukia ją į eilę su jūsų aktyviu profiliu neatverdama lango, o pranešimas tai patvirtina. Įjungta pagal numatytuosius parametrus, galima pakeisti
+- **Visuotinis atsisiuntimo spartusis klavišas** — nukopijuokite nuorodą bet kurioje programoje ir paspauskite `Ctrl+Shift+D` (`Cmd+Shift+D` macOS sistemoje); Creelbox įtraukia ją į eilę su jūsų aktyviu profiliu neatverdama lango, o pranešimas tai patvirtina. Įjungta pagal numatytuosius parametrus, galima pakeisti
 - **Lankstūs paleidimo režimai** — rinkitės vedamą atskirą atsisiuntimą, grojaraščio / kanalo parinkiklį, kelių URL įklijavimą, greitąjį atsisiuntimą su įrašytais numatytaisiais parametrais arba naršykite ir atsisiųskite iš Naršymo
 - **Centrinė atsisiuntimų eilė** — kiekviena atskira, grojaraščio, kelių nuorodų ar greitoji užduotis patenka į vieną vietą, kur galima stebėti eigą, pristabdyti, tęsti, atšaukti, kartoti ir valdyti prioritetą
-- **Iškarpinės stebėjimas** — nukopijuokite vaizdo įrašo nuorodą, ir ji užpildys URL lauką, kai grįšite į Arroxy; yra **Anuliuoti**, jei to nenorėjote. Kol Arroxy užimta, nuoroda laukia, kol grįšite į URL skirtuką (išjunkite parametruose)
+- **Iškarpinės stebėjimas** — nukopijuokite vaizdo įrašo nuorodą, ir ji užpildys URL lauką, kai grįšite į Creelbox; yra **Anuliuoti**, jei to nenorėjote. Kol Creelbox užimta, nuoroda laukia, kol grįšite į URL skirtuką (išjunkite parametruose)
 - **Automatinis URL valymas** — pašalina sekimo parametrus (`si`, `pp`, `utm_*`, `fbclid`, `gclid`) ir išskleidžia `youtube.com/redirect` nuorodas
 - **Dėklo režimas** — uždarius langą atsisiuntimai toliau vyksta fone
 - **50 kalbų** — automatiškai aptinka sistemos kalbą, galima bet kada perjungti
 - **Grojaraščio sinchronizavimas** — iš naujo nuskaitykite grojaraštį pagal vietinį aplanką, kad praleistumėte jau atsisiųstus vaizdo įrašus; sukuria `.m3u` grojaraščio failą, atnaujinamą atsisiunčiant kiekvieną vaizdo įrašą
 - **Greičio ir tempo valdymas** — apribokite atsisiuntimo pralaidumą, nustatykite, kiek vaizdo įrašo dalių atsisiunčiama vienu metu, ir pridėkite užklausų delsą su šablonais (*Išjungta · Subalansuota · Atsargi · Pasirinktinė*)
 - **Failų pavadinimų šablonai** — pavadinkite atsisiuntimus savo būdu naudodami `{title}`, `{uploader}`, `{id}`, `{date}`, `{year}`, `{resolution}`, `{site}`, `{categories}`, `{artist}`, `{album}`, `{track}` ir `{playlist_index}`, bendrai arba pagal atsisiuntimo profilį
-- **Atsisiuntimai vienu metu ir automatinis kartojimas** — pasirinkite, kiek eilės atsisiuntimų vykdoma tuo pačiu metu, ir leiskite Arroxy kartoti atsisiuntimą, kuris susidūrė su tinklo ar serverio problema, prieš kiekvieną bandymą laukiant ilgiau
+- **Atsisiuntimai vienu metu ir automatinis kartojimas** — pasirinkite, kiek eilės atsisiuntimų vykdoma tuo pačiu metu, ir leiskite Creelbox kartoti atsisiuntimą, kuris susidūrė su tinklo ar serverio problema, prieš kiekvieną bandymą laukiant ilgiau
 - **Kiekvieno grojaraščio elemento profiliai** — priskirkite kiekvienam grojaraščio vaizdo įrašui savo atsisiuntimo profilį, užuot taikę vieną parametrą visam sąrašui, kad per vieną praėjimą kai kuriuos užarchyvuotumėte aukščiausia kokybe, o likusius išsaugotumėte tik kaip garsą
 - **Greitasis atsisiuntimas veikia fone** — nuoroda iškart atsiranda sąraše „Atsisiuntimai“ ir ten ruošiama, pranešimas su **Rodyti** tai patvirtina, o URL laukas išvalomas kitai nuorodai. Pradėkite kiek norite, kol ankstesnės ruošiamos
-- **Atsisiuntimai parodo, ko iš jūsų reikia** — jei Arroxy negali perskaityti nuorodos, jos eilutė paaiškina kodėl ir pasiūlo sprendimą: bandyti dar kartą, įjungti slapukus arba prisijungti per Naršymą. Kai slapukai išjungti, **Prisijungti per Naršymą** pakartoja bandymą už jus, kai tik prisijungiate. Už jūsų įkėlimo ribos ilgesnis grojaraštis savo eilutėje laukia, kol pasirinksite visą, pirmuosius elementus arba peržiūrą. Skirtukas „Atsisiuntimai“ suskaičiuoja jūsų laukiančias eilutes
-- **Atsisiųskite tik vaizdo įrašo dalį** — ekrane „Formatas“ pasirinkite pradžią ir pabaigą arba skyrių, ir Arroxy įrašys tik tą intervalą, pavadintą su intervalu po vaizdo įrašo ID. Pjūviai patenka į artimiausią pagrindinį kadrą; įjunkite tikslų pjūvį, kad vietoj to būtų perkoduojama
+- **Atsisiuntimai parodo, ko iš jūsų reikia** — jei Creelbox negali perskaityti nuorodos, jos eilutė paaiškina kodėl ir pasiūlo sprendimą: bandyti dar kartą, įjungti slapukus arba prisijungti per Naršymą. Kai slapukai išjungti, **Prisijungti per Naršymą** pakartoja bandymą už jus, kai tik prisijungiate. Už jūsų įkėlimo ribos ilgesnis grojaraštis savo eilutėje laukia, kol pasirinksite visą, pirmuosius elementus arba peržiūrą. Skirtukas „Atsisiuntimai“ suskaičiuoja jūsų laukiančias eilutes
+- **Atsisiųskite tik vaizdo įrašo dalį** — ekrane „Formatas“ pasirinkite pradžią ir pabaigą arba skyrių, ir Creelbox įrašys tik tą intervalą, pavadintą su intervalu po vaizdo įrašo ID. Pjūviai patenka į artimiausią pagrindinį kadrą; įjunkite tikslų pjūvį, kad vietoj to būtų perkoduojama
 - **Šalinti baigtus atsisiuntimus** — neprivaloma: baigtas atsisiuntimas palieka sąrašą po 5 sekundžių. Jo failai lieka diske, o nepavykę atsisiuntimai lieka sąraše
-- **Dydis ir Trūksta sąraše „Atsisiuntimai“** — rikiuojamas stulpelis **Dydis** rodo, kiek vietos užima kiekvienas atsisiuntimas, o **Trūksta** pažymi failus, perkeltus ar ištrintus ne per Arroxy
+- **Dydis ir Trūksta sąraše „Atsisiuntimai“** — rikiuojamas stulpelis **Dydis** rodo, kiek vietos užima kiekvienas atsisiuntimas, o **Trūksta** pažymi failus, perkeltus ar ištrintus ne per Creelbox
 - **Aurora ar Minimalistinis, tamsus ar šviesus** — stikliniai skydeliai virš judančio dangaus arba ramūs vientisi paviršiai; perjunkite poraštėje. Kompiuteriai be grafikos spartinimo automatiškai gauna Minimalistinį
 - **Mac meniu juosta** — macOS sistemoje atverkite parametrus (`Cmd+,`), nustatykite atsisiuntimo greičio ribą, perjunkite stilių ir temą bei atverkite žurnalus ar įrašykite diagnostikos failą iš meniu juostos
 - **Keiskite profilį iš bet kurio atsisiuntimo** — pakoreguokite atsisiuntimą, tada atnaujinkite profilį, nuo kurio jis prasidėjo (su pakeitimų peržiūra), arba įrašykite parametrus kaip naują profilį. Perjungiant profilį paklausiama, ar išlaikyti jūsų pakeitimus
@@ -194,7 +194,7 @@ _Paskutinį kartą atnaujinta: 2026-10-24._
 - **YouTube visa apimtimi** — vaizdo įrašai, Shorts, kanalai, grojaraščiai, YouTube Music ir tinklalaidės traktuojami kaip pilnaverčiai šaltiniai
 - **2000+ kitų svetainių** per yt-dlp — Twitch, TikTok, Dailymotion, VK, SoundCloud, Bandcamp, archive.org, Streamable ir daugybė kitų
 - **Tik garsas ir subtitrai** veikia visose palaikomose svetainėse, ne tik YouTube
-- Jei svetainė pasikeičia, yt-dlp kas savaitę išleidžia pataisas, o Arroxy paleidžiant automatiškai atnaujina vykdomąjį failą
+- Jei svetainė pasikeičia, yt-dlp kas savaitę išleidžia pataisas, o Creelbox paleidžiant automatiškai atnaujina vykdomąjį failą
 
 </details>
 
@@ -207,13 +207,13 @@ _Paskutinį kartą atnaujinta: 2026-10-24._
 **Windows**
 
 ```bash
-winget install AntonioOrionus.Arroxy
+winget install AntonioOrionus.Creelbox
 ```
 
 **macOS**
 
 ```bash
-brew install --cask antonio-orionus/arroxy/arroxy
+brew install --cask MFayizE/creelbox/creelbox
 ```
 
 **Linux**
@@ -221,30 +221,30 @@ brew install --cask antonio-orionus/arroxy/arroxy
 AppImage:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/antonio-orionus/Arroxy/main/scripts/install.sh | sh -s -- --appimage
+curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
 ```
 
 Flatpak:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/antonio-orionus/Arroxy/main/scripts/install.sh | sh -s -- --flatpak
+curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
 Versijos tik x86_64. Neturite `curl`? Pakeiskite `curl -fsSL` į `wget -qO-`.
 
 | Platforma | Tiesioginis atsisiuntimas |
 | --- | --- |
-| Windows | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-win-x64-Portable.exe) |
-| macOS | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-mac-x64.dmg) |
-| Linux | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/Arroxy-linux-x64.tar.gz) |
-| Verify | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/antonio-orionus/Arroxy/releases/latest/download/SHA256SUMS) |
+| Windows | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) |
+| macOS | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) |
+| Linux | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) |
+| Verify | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) |
 
-[**Visi laidos failai →**](https://github.com/antonio-orionus/Arroxy/releases/latest)
+[**Visi laidos failai →**](https://github.com/MFayizE/Creelbox/releases/latest)
 
 <details>
 <summary><strong><a id="windows-first-launch"></a>🪟 Pirmasis paleidimas Windows sistemoje</strong></summary>
 
-Pirmą kartą paleidus galite pamatyti **„Windows apsaugojo jūsų kompiuterį“** arba **„Nežinomas leidėjas“**. Tai taikoma ir `Arroxy-win-x64-Setup.exe`, ir `Arroxy-win-x64-Portable.exe`. Arroxy yra nemokama ir atvirojo kodo, o Windows versijos nėra pasirašytos mokamu sertifikatu, todėl SmartScreen jas pažymi. Tai **nebūtinai** reiškia, kad Arroxy nesaugi. Norėdami tęsti:
+Pirmą kartą paleidus galite pamatyti **„Windows apsaugojo jūsų kompiuterį“** arba **„Nežinomas leidėjas“**. Tai taikoma ir `Creelbox-win-x64-Setup.exe`, ir `Creelbox-win-x64-Portable.exe`. Creelbox yra nemokama ir atvirojo kodo, o Windows versijos nėra pasirašytos mokamu sertifikatu, todėl SmartScreen jas pažymi. Tai **nebūtinai** reiškia, kad Creelbox nesaugi. Norėdami tęsti:
 
 <div align="center">
   <img src="../../build/win-smartscreen-more-info.png" width="46%" alt="SmartScreen dialogo langas „Windows apsaugojo jūsų kompiuterį“ su paryškinta nuoroda „Daugiau informacijos“" />
@@ -256,29 +256,29 @@ Pirmą kartą paleidus galite pamatyti **„Windows apsaugojo jūsų kompiuterį
 
 #### Jei Windows Defender pažymi arba pašalina failą
 
-Defender euristika kartais pažymi nepasirašytas NSIS diegimo programas ir Electron nešiojamąsias versijas kaip įtartinas. Jei Defender perkelia `Arroxy-win-x64-Setup.exe` arba `Arroxy-win-x64-Portable.exe` į karantiną, atkurkite jį iš **Windows sauga → Apsauga nuo virusų ir grėsmių → Apsaugos istorija**, tada pridėkite Arroxy vykdomąjį failą kaip leidžiamą elementą skiltyje **Tvarkyti parametrus → Pridėti arba šalinti išimtis**. Kaip ir su SmartScreen, priežastis yra trūkstamas leidėjo parašas, o ne aptikta kenkėjiška programa.
+Defender euristika kartais pažymi nepasirašytas NSIS diegimo programas ir Electron nešiojamąsias versijas kaip įtartinas. Jei Defender perkelia `Creelbox-win-x64-Setup.exe` arba `Creelbox-win-x64-Portable.exe` į karantiną, atkurkite jį iš **Windows sauga → Apsauga nuo virusų ir grėsmių → Apsaugos istorija**, tada pridėkite Creelbox vykdomąjį failą kaip leidžiamą elementą skiltyje **Tvarkyti parametrus → Pridėti arba šalinti išimtis**. Kaip ir su SmartScreen, priežastis yra trūkstamas leidėjo parašas, o ne aptikta kenkėjiška programa.
 
-> Atsisiųskite Arroxy tik iš oficialaus GitHub Releases puslapio. Jei failą gavote iš kitos svetainės arba jį kas nors atsiuntė, ištrinkite jį ir atsisiųskite šviežią kopiją iš oficialaus šaltinio. Šaltinio kodas viešas, todėl galite jį patikrinti arba, jei norite, patys sukompiliuoti Arroxy.
+> Atsisiųskite Creelbox tik iš oficialaus GitHub Releases puslapio. Jei failą gavote iš kitos svetainės arba jį kas nors atsiuntė, ištrinkite jį ir atsisiųskite šviežią kopiją iš oficialaus šaltinio. Šaltinio kodas viešas, todėl galite jį patikrinti arba, jei norite, patys sukompiliuoti Creelbox.
 
-Mėgstate Scoop? `scoop bucket add arroxy https://github.com/antonio-orionus/scoop-bucket && scoop install arroxy`
+Mėgstate Scoop? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`
 
 </details>
 
 <details>
 <summary><strong><a id="macos-first-launch"></a>🍎 Pirmasis paleidimas macOS sistemoje</strong></summary>
 
-Arroxy macOS versijos pasirašytos ad hoc, bet Apple jų nepatvirtino (notarizavo), todėl Gatekeeper užblokuoja pirmąjį paleidimą pranešimu *„Arroxy.app“ neatidaryta — „Apple“ negalėjo patikrinti, ar „Arroxy.app“ be kenkėjiškos programinės įrangos*. Tai reiškia, kad macOS negali patikrinti programos per Apple, o ne kad su failais kas nors negerai. Diegiant per Homebrew šio dialogo išvengiama visiškai. Jei naudojote DMG, vienos Terminalo komandos pakanka jam pašalinti:
+Creelbox macOS versijos pasirašytos ad hoc, bet Apple jų nepatvirtino (notarizavo), todėl Gatekeeper užblokuoja pirmąjį paleidimą pranešimu *„Creelbox.app“ neatidaryta — „Apple“ negalėjo patikrinti, ar „Creelbox.app“ be kenkėjiškos programinės įrangos*. Tai reiškia, kad macOS negali patikrinti programos per Apple, o ne kad su failais kas nors negerai. Diegiant per Homebrew šio dialogo išvengiama visiškai. Jei naudojote DMG, vienos Terminalo komandos pakanka jam pašalinti:
 
 <div align="center">
-  <img src="../../build/macOS-warning-Arroxy-is-damaged.png" width="42%" alt="macOS dialog saying Arroxy.app is damaged and cannot be opened" />
+  <img src="../../build/macOS-warning-Creelbox-is-damaged.png" width="42%" alt="macOS dialog saying Creelbox.app is damaged and cannot be opened" />
 </div>
 
-1. Nuvilkite `Arroxy.app` iš prijungto DMG į `/Applications`.
+1. Nuvilkite `Creelbox.app` iš prijungto DMG į `/Applications`.
 2. Atverkite Terminalą ir paleiskite šias dvi komandas:
 
 ```bash
-xattr -dr com.apple.quarantine /Applications/Arroxy.app
-open /Applications/Arroxy.app
+xattr -dr com.apple.quarantine /Applications/Creelbox.app
+open /Applications/Creelbox.app
 ```
 
 Pirmoji komanda pašalina karantino atributą, kurį macOS pridėjo atsisiuntus failą; antroji paleidžia programą. Paprastai `sudo` nereikia, nes kopija `/Applications` priklauso jums — pridėkite jį tik jei gaunate leidimų klaidą.
@@ -292,12 +292,12 @@ Pirmoji komanda pašalina karantino atributą, kurį macOS pridėjo atsisiuntus 
 <details>
 <summary><strong><a id="why-warning"></a>⚠️ Kodėl galite pamatyti įspėjimą</strong></summary>
 
-Arroxy yra atvirojo kodo ir licencijuota pagal GPLv3. Windows ir macOS versijos **nepasirašytos kodo parašu** — Apple Developer ID ir Windows EV kodo pasirašymo sertifikatai kainuoja šimtus dolerių per metus, o nepriklausomas projektas moka iš savo kišenės. Be tų parašų Windows SmartScreen ir macOS Gatekeeper pirmą kartą paleidus įspėja jus. Įspėjimai reiškia, kad *jūsų OS neatpažįsta leidėjo* — jie nereiškia, kad Arroxy yra kenkėjiška programa.
+Creelbox yra atvirojo kodo ir licencijuota pagal GPLv3. Windows ir macOS versijos **nepasirašytos kodo parašu** — Apple Developer ID ir Windows EV kodo pasirašymo sertifikatai kainuoja šimtus dolerių per metus, o nepriklausomas projektas moka iš savo kišenės. Be tų parašų Windows SmartScreen ir macOS Gatekeeper pirmą kartą paleidus įspėja jus. Įspėjimai reiškia, kad *jūsų OS neatpažįsta leidėjo* — jie nereiškia, kad Creelbox yra kenkėjiška programa.
 
-Trys būdai pačiam patikrinti Arroxy, didėjančio kruopštumo tvarka:
+Trys būdai pačiam patikrinti Creelbox, didėjančio kruopštumo tvarka:
 
-- **Perskaitykite šaltinio kodą.** Kiekviena eilutė yra [GitHub](https://github.com/antonio-orionus/Arroxy), o [sukompiliuoti iš šaltinio](#tech) galite patys.
-- **Patikrinkite SHA256.** Palyginkite savo failą su paskelbtu [`SHA256SUMS`](https://github.com/antonio-orionus/Arroxy/releases/latest/download/SHA256SUMS) — žr. [Patikrinkite savo atsisiuntimą](#verify) žemiau.
+- **Perskaitykite šaltinio kodą.** Kiekviena eilutė yra [GitHub](https://github.com/MFayizE/Creelbox), o [sukompiliuoti iš šaltinio](#tech) galite patys.
+- **Patikrinkite SHA256.** Palyginkite savo failą su paskelbtu [`SHA256SUMS`](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) — žr. [Patikrinkite savo atsisiuntimą](#verify) žemiau.
 - **Paleiskite trečiosios šalies patikrą.** Įkelkite failą į [VirusTotal](https://www.virustotal.com).
 
 </details>
@@ -312,14 +312,14 @@ AppImage paleidžiami tiesiogiai — be diegimo. Tereikia failą pažymėti kaip
 **Terminalas:**
 
 ```bash
-chmod +x Arroxy-linux-x64.AppImage
-./Arroxy-linux-x64.AppImage
+chmod +x Creelbox-linux-x64.AppImage
+./Creelbox-linux-x64.AppImage
 ```
 
 Jei paleisti vis tiek nepavyksta, paleiskite nemontuodami — FUSE paketo nereikia:
 
 ```bash
-./Arroxy-linux-x64.AppImage --appimage-extract-and-run
+./Creelbox-linux-x64.AppImage --appimage-extract-and-run
 ```
 
 **Neprivaloma integracija su darbalaukiu:** vieną kartą įdiekite [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher), ir kiekvienas dukart spustelėtas AppImage bus automatiškai užregistruotas jūsų paleidiklio meniu — `.desktop` failo kurti rankiniu būdu nereikia.
@@ -329,8 +329,8 @@ Jei paleisti vis tiek nepavyksta, paleiskite nemontuodami — FUSE paketo nereik
 `.tar.gz` versija yra ta pati programa be AppImage apvalkalo — išskleiskite ją bet kur ir paleiskite. Diegimo programos ir FUSE paketo nereikia.
 
 ```bash
-tar xzf Arroxy-linux-x64.tar.gz
-./Arroxy-linux-x64/arroxy
+tar xzf Creelbox-linux-x64.tar.gz
+./Creelbox-linux-x64/creelbox
 ```
 
 **Linux atsisiuntimai laidos puslapyje yra tik x86_64.** ARM64 kompiuteriuose (Raspberry Pi, Asahi Linux) Flatpak vis tiek įsidiegia, bet paleidžiant nepavyksta su `bwrap: execvp ldconfig: Exec format error`.
@@ -345,19 +345,19 @@ Kiekviena laida kartu su vykdomaisiais failais paskelbia `SHA256SUMS` failą. No
 **Windows (PowerShell arba komandų eilutė):**
 
 ```powershell
-certutil -hashfile Arroxy-win-x64-Setup.exe SHA256
+certutil -hashfile Creelbox-win-x64-Setup.exe SHA256
 ```
 
 **macOS (Terminalas):**
 
 ```bash
-shasum -a 256 Arroxy-mac-arm64.dmg
+shasum -a 256 Creelbox-mac-arm64.dmg
 ```
 
 **Linux (Terminalas):**
 
 ```bash
-sha256sum Arroxy-linux-x64.AppImage
+sha256sum Creelbox-linux-x64.AppImage
 ```
 
 Norite trečiosios šalies kenkėjiškų programų patikros? Įkelkite failą į [VirusTotal](https://www.virustotal.com). Keli bendrosios euristikos pažymėjimai iš nedidelių variklių nepasirašytoms Electron programoms yra normalu; plačiai paplitę didžiųjų variklių aptikimai būtų tikras rūpestis.
@@ -381,11 +381,11 @@ Norite trečiosios šalies kenkėjiškų programų patikros? Įkelkite failą į
 
 ---
 
-## <a id="why"></a>⚖️ Kodėl Arroxy
+## <a id="why"></a>⚖️ Kodėl Creelbox
 
 Palyginimas su dažniausiai pasitaikančiomis alternatyvomis:
 
-|            | Arroxy | Typical free yt-dlp GUI | 4K Video Downloader | JDownloader |     Online converters      | Browser extensions |
+|            | Creelbox | Typical free yt-dlp GUI | 4K Video Downloader | JDownloader |     Online converters      | Browser extensions |
 | ---------- | :----: | :---------------------: | :-----------------: | :---------: | :------------------------: | :----------------: |
 | Integruota naršyklė (naršymas, prisijungimas, atsisiuntimas) |   ✅   |           ❌            |         ⚠️          |     ❌      |             ❌             |        N/A         |
 | Vaizdo įrašai, kuriuos gali žiūrėti jūsų pačių paskyra, be slapukų eksportavimo |   ✅   |           ⚠️            |         ⚠️          |     ⚠️      |             ❌             |         ⚠️         |
@@ -398,13 +398,13 @@ Palyginimas su dažniausiai pasitaikančiomis alternatyvomis:
 
 ⚠️ = iš dalies arba tik mokamame plane. 4K Video Downloader prisijungimas programoje privatiems vaizdo įrašams yra mokama funkcija; dauguma nemokamų yt-dlp sąsajų priima tik slapukų failą arba skaito jūsų naršyklės slapukus.
 
-Arroxy sukurta vienam dalykui: švariam vietiniam failui — nesvarbu, ar įklijuojate URL, ar vaizdo įrašą randate Naršyme. Jokio priverstinio pardavimo, jokio duomenų rinkimo.
+Creelbox sukurta vienam dalykui: švariam vietiniam failui — nesvarbu, ar įklijuojate URL, ar vaizdo įrašą randate Naršyme. Jokio priverstinio pardavimo, jokio duomenų rinkimo.
 
 ### <a id="why-explore"></a>🧭 Ko paprasta yt-dlp apvalkalo programa negali: skirtukas „Naršymas“
 
-Dauguma nemokamų YouTube atsisiuntimo programų yra tiesiog URL laukelis virš yt-dlp. Arroxy taip pat naudoja yt-dlp, bet turi ir **Naršymą** — programoje integruotą naršyklę, atverančią YouTube ar bet kurią kitą svetainę. Naršymas prideda tai, ko URL laukelis negali:
+Dauguma nemokamų YouTube atsisiuntimo programų yra tiesiog URL laukelis virš yt-dlp. Creelbox taip pat naudoja yt-dlp, bet turi ir **Naršymą** — programoje integruotą naršyklę, atverančią YouTube ar bet kurią kitą svetainę. Naršymas prideda tai, ko URL laukelis negali:
 
-- **Vaizdo įrašai, kuriuos gali žiūrėti jūsų paskyra, be slapukų eksportavimo** — jūsų privatūs vaizdo įrašai, jūsų „Žiūrėti vėliau“ ir „Patikę“ sąrašai, amžiaus apribojimą turintys vaizdo įrašai su amžių patvirtinusia paskyra ir kitų svetainių puslapiai, kuriems reikia jūsų prisijungimo. Paprastam apvalkalui reikia cookies.txt eksporto arba jis skaito jūsų žiniatinklio naršyklės slapukus. Arroxy prisijungiate vieną kartą Naršyme, o visa kita ji padaro pati
+- **Vaizdo įrašai, kuriuos gali žiūrėti jūsų paskyra, be slapukų eksportavimo** — jūsų privatūs vaizdo įrašai, jūsų „Žiūrėti vėliau“ ir „Patikę“ sąrašai, amžiaus apribojimą turintys vaizdo įrašai su amžių patvirtinusia paskyra ir kitų svetainių puslapiai, kuriems reikia jūsų prisijungimo. Paprastam apvalkalui reikia cookies.txt eksporto arba jis skaito jūsų žiniatinklio naršyklės slapukus. Creelbox prisijungiate vieną kartą Naršyme, o visa kita ji padaro pati
 - **Nereikia kopijuoti nuorodų** — raskite vaizdo įrašą, grojaraštį ar kanalą Naršyme ir atsisiųskite vienu spustelėjimu arba spustelėję dešiniuoju pelės mygtuku bet kurią puslapio nuorodą
 - **Skelbimų blokatorius, kai jo norite** — vienas spustelėjimas ant skydo blokuoja skelbimus ir sekimo priemones Naršymo puslapiuose
 
@@ -414,7 +414,7 @@ Dauguma nemokamų YouTube atsisiuntimo programų yra tiesiog URL laukelis virš 
 
 Atsisiuntimai gaunami tiesiogiai per [yt-dlp](https://github.com/yt-dlp/yt-dlp) iš YouTube į jūsų pasirinktą aplanką — nieko nenukreipiant per trečiosios šalies serverį. Žiūrėjimo istorija, atsisiuntimų istorija, URL ir failų turinys lieka jūsų įrenginyje.
 
-**Jokio sekimo.** Arroxy siunčia tik anonimines ataskaitas, kurios padeda mums suskaičiuoti naudotojus ir spręsti problemas — niekada nesiunčia jūsų nuorodų, vaizdo įrašų, failų ar paskyrų duomenų. Jas valdote Parametruose.
+**Jokio sekimo.** Creelbox siunčia tik anonimines ataskaitas, kurios padeda mums suskaičiuoti naudotojus ir spręsti problemas — niekada nesiunčia jūsų nuorodų, vaizdo įrašų, failų ar paskyrų duomenų. Jas valdote Parametruose.
 
 Naršymas saugo savo prisijungimus atskirai nuo jūsų naršyklės, o prisijungiate visada pačios svetainės puslapyje. Atsisiuntimas naudoja prisijungimą tik tai svetainei, kiekvieną kartą jį nuskaito iš naujo ir po to ištrina savo kopiją. Atsijungus nuo Naršymo Parametruose, išsaugoti prisijungimai pašalinami.
 
@@ -430,9 +430,9 @@ Taip — licencija GPLv3, jokio mokamo plano, jokių funkcijų apribojimų.
 </details>
 
 <details>
-<summary><strong>Kuo Arroxy skiriasi nuo kitų yt-dlp sąsajų?</strong></summary>
+<summary><strong>Kuo Creelbox skiriasi nuo kitų yt-dlp sąsajų?</strong></summary>
 
-Dauguma nemokamų yt-dlp sąsajų yra apvalkalai, priimantys tik nuorodą. Arroxy prideda **Naršymą** — programoje integruotą naršyklę, atverančią YouTube ar bet kurią kitą svetainę: naršote ir atsisiunčiate nekopijuodami nuorodų, o prisijungiate ten vieną kartą, kad atsisiųstumėte vaizdo įrašus, kuriuos gali žiūrėti jūsų paskyra, pavyzdžiui, savo privačius vaizdo įrašus bei „Žiūrėti vėliau“ ir „Patikę“ sąrašus, be slapukų eksportavimo. Žr. [Kodėl Arroxy](#why).
+Dauguma nemokamų yt-dlp sąsajų yra apvalkalai, priimantys tik nuorodą. Creelbox prideda **Naršymą** — programoje integruotą naršyklę, atverančią YouTube ar bet kurią kitą svetainę: naršote ir atsisiunčiate nekopijuodami nuorodų, o prisijungiate ten vieną kartą, kad atsisiųstumėte vaizdo įrašus, kuriuos gali žiūrėti jūsų paskyra, pavyzdžiui, savo privačius vaizdo įrašus bei „Žiūrėti vėliau“ ir „Patikę“ sąrašus, be slapukų eksportavimo. Žr. [Kodėl Creelbox](#why).
 
 </details>
 
@@ -453,21 +453,21 @@ Taip. Formatų meniu pasirinkite *tik garsas* ir rinkitės MP3, M4A/AAC, Opus ar
 <details>
 <summary><strong>Kaip atsisiųsti vaizdo įrašus, kuriems reikia YouTube paskyros?</strong></summary>
 
-Vieną kartą prisijunkite skirtuke Naršymas. Tada Arroxy galės atsisiųsti vaizdo įrašus, kuriuos gali žiūrėti jūsų paskyra: jūsų privačius vaizdo įrašus, amžiaus apribojimą turinčius vaizdo įrašus, jei paskyra patvirtinta pagal amžių, ir jūsų „Žiūrėti vėliau“ bei „Patikę“ sąrašus. Prisijungimas naudojamas tik tada, kai atsisiuntimas nepavyksta dėl priežasties, kurią gali ištaisyti paskyra; viskas kita atsisiunčiama kaip anksčiau. Tai yra pasirinkimas **Prisijungimas per Naršymą**, slapukų parametruose išvardytas pirmas ir pažymėtas Rekomenduojama, o Arroxy jį pasirenka už jus, kai pirmą kartą atveriate Naršymą. yt-dlp wiki pažymi, kad [automatizavimas su prisijungimu gali pažymėti Google paskyrą](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), todėl antrinė paskyra yra saugesnis pasirinkimas.
+Vieną kartą prisijunkite skirtuke Naršymas. Tada Creelbox galės atsisiųsti vaizdo įrašus, kuriuos gali žiūrėti jūsų paskyra: jūsų privačius vaizdo įrašus, amžiaus apribojimą turinčius vaizdo įrašus, jei paskyra patvirtinta pagal amžių, ir jūsų „Žiūrėti vėliau“ bei „Patikę“ sąrašus. Prisijungimas naudojamas tik tada, kai atsisiuntimas nepavyksta dėl priežasties, kurią gali ištaisyti paskyra; viskas kita atsisiunčiama kaip anksčiau. Tai yra pasirinkimas **Prisijungimas per Naršymą**, slapukų parametruose išvardytas pirmas ir pažymėtas Rekomenduojama, o Creelbox jį pasirenka už jus, kai pirmą kartą atveriate Naršymą. yt-dlp wiki pažymi, kad [automatizavimas su prisijungimu gali pažymėti Google paskyrą](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), todėl antrinė paskyra yra saugesnis pasirinkimas.
 
 </details>
 
 <details>
 <summary><strong>Ar ji toliau veiks, kai YouTube kažką pakeis?</strong></summary>
 
-yt-dlp atnaujinamas automatiškai paleidžiant, o Arroxy greitai išleidžia pataisas, kai YouTube kažką pakeičia. Kai atsisiuntimui reikia prisijungimo, Arroxy naudoja jūsų prisijungimą per Naršymą, jei ten prisijungėte, o slapukai iš failo ar jūsų naršyklės yra pasiekiami slapukų parametruose.
+yt-dlp atnaujinamas automatiškai paleidžiant, o Creelbox greitai išleidžia pataisas, kai YouTube kažką pakeičia. Kai atsisiuntimui reikia prisijungimo, Creelbox naudoja jūsų prisijungimą per Naršymą, jei ten prisijungėte, o slapukai iš failo ar jūsų naršyklės yra pasiekiami slapukų parametruose.
 
 </details>
 
 <details>
-<summary><strong>Kuriomis kalbomis prieinama Arroxy?</strong></summary>
+<summary><strong>Kuriomis kalbomis prieinama Creelbox?</strong></summary>
 
-50 kalbų iškart po diegimo: Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文. Arroxy pirmą kartą paleidus automatiškai aptinka jūsų operacinės sistemos kalbą, o perjungti galite bet kada kalbos parinkikliu įrankių juostoje. Vykdymo metu naudojami lokalės JSON failai yra src/shared/i18n/locales/, o vertėjams skirti PO katalogai — i18n/locales/ — atverkite PR GitHub, kad prisidėtumėte.
+50 kalbų iškart po diegimo: Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文. Creelbox pirmą kartą paleidus automatiškai aptinka jūsų operacinės sistemos kalbą, o perjungti galite bet kada kalbos parinkikliu įrankių juostoje. Vykdymo metu naudojami lokalės JSON failai yra src/shared/i18n/locales/, o vertėjams skirti PO katalogai — i18n/locales/ — atverkite PR GitHub, kad prisidėtumėte.
 
 </details>
 
@@ -488,7 +488,7 @@ Taip — ir vienus, ir kitus. Įklijuokite grojaraščio arba kanalo URL (pvz., 
 <details>
 <summary><strong>macOS rašo „programa pažeista“ — ką daryti?</strong></summary>
 
-Tai macOS Gatekeeper blokuoja nepasirašytą programą, o ne tikras pažeidimas. Terminalo komandas, kurios pašalina karantiną ir paleidžia Arroxy, rasite skyriuje [Pirmasis paleidimas macOS sistemoje](#macos-first-launch).
+Tai macOS Gatekeeper blokuoja nepasirašytą programą, o ne tikras pažeidimas. Terminalo komandas, kurios pašalina karantiną ir paleidžia Creelbox, rasite skyriuje [Pirmasis paleidimas macOS sistemoje](#macos-first-launch).
 
 </details>
 
@@ -512,15 +512,15 @@ Dar planuojama — maždaug pagal prioritetą:
 | **Patikimesnis atsigavimas po klaidų** | Naujas pakartojimo kelias atsisiuntimams, nutrūkusiems dėl nepatikimo ar problemų turinčio interneto ryšio |
 | **Visavertė atsisiuntimų tvarkyklė** | Paverskite eilės skydelį visavertiškesne tvarkykle, įskaitant eilėje esančių elementų paskirties aplankų keitimą |
 | **Suplanuoti atsisiuntimai** | Pradėkite eilę nustatytu laiku (naktiniai paleidimai) |
-| **AUR paketas** | Diegimas Arch Linux ir Omarchy su `yay -S arroxy-bin` |
+| **AUR paketas** | Diegimas Arch Linux ir Omarchy su `yay -S creelbox-bin` |
 
 Turite funkcijos idėją? [Pateikite prašymą](../../../../issues) — bendruomenės nuomonė lemia prioritetą.
 
 ---
 
-## <a id="support"></a>💖 Paremkite Arroxy
+## <a id="support"></a>💖 Paremkite Creelbox
 
-Arroxy yra nemokama ir licencijuota pagal GPLv3 — be reklamų, be sekimo, be mokamo plano. Jei ji taupo jūsų laiką, kūrimą galite paremti Bitcoin, Tron ar Ethereum: adresai yra [DONATE.md](../../DONATE.md), kuris yra vienintelis oficialus jų šaltinis. Arroxy niekada nesiųs jums adreso el. paštu ar tiesioginiu pranešimu. Saugyklos pažymėjimas žvaigždute, klaidų pranešimas ir vertimų gerinimas padeda ne mažiau.
+Creelbox yra nemokama ir licencijuota pagal GPLv3 — be reklamų, be sekimo, be mokamo plano. Jei ji taupo jūsų laiką, kūrimą galite paremti Bitcoin, Tron ar Ethereum: adresai yra [DONATE.md](../../DONATE.md), kuris yra vienintelis oficialus jų šaltinis. Creelbox niekada nesiųs jums adreso el. paštu ar tiesioginiu pranešimu. Saugyklos pažymėjimas žvaigždute, klaidų pranešimas ir vertimų gerinimas padeda ne mažiau.
 
 <a href="../../DONATE.md"><img src="https://img.shields.io/badge/Bitcoin-DONATE.md-F7931A?style=for-the-badge&logo=bitcoin&logoColor=white" alt="Bitcoin donation address" /></a> <a href="../../DONATE.md"><img src="https://img.shields.io/badge/Tron-DONATE.md-EF0027?style=for-the-badge&logo=tron&logoColor=white" alt="Tron donation address" /></a> <a href="../../DONATE.md"><img src="https://img.shields.io/badge/Ethereum-DONATE.md-3C3C3D?style=for-the-badge&logo=ethereum&logoColor=white" alt="Ethereum donation address" /></a>
 
@@ -569,7 +569,7 @@ brew install mise
 xcode-select --install
 ```
 
-Nuklonavę saugyklą, joje paleiskite `mise trust && mise install`. Jei jūsų apvalkalas jau naudoja `fnm`, `nvm` arba Homebrew Bun, aktyvuokite mise faile `~/.zshrc`, kad Arroxy gautų Node.js 24.21.0 ir Bun 1.4.2:
+Nuklonavę saugyklą, joje paleiskite `mise trust && mise install`. Jei jūsų apvalkalas jau naudoja `fnm`, `nvm` arba Homebrew Bun, aktyvuokite mise faile `~/.zshrc`, kad Creelbox gautų Node.js 24.21.0 ir Bun 1.4.2:
 
 ```bash
 printf '
@@ -596,8 +596,8 @@ sudo apt install -y xvfb
 ### Klonavimas ir paleidimas
 
 ```bash
-git clone https://github.com/antonio-orionus/Arroxy
-cd Arroxy
+git clone https://github.com/MFayizE/Creelbox
+cd Creelbox
 mise trust
 mise install           # rekomenduojama; praleiskite, jei rankiniu būdu aktyvavote prisegtus įrankius
 bun run bootstrap
@@ -624,33 +624,33 @@ bun run dist:win     # Windows paketai palaikomame kompiuteryje
 <details>
 <summary><strong>🖥️ App won't open / no window appears</strong></summary>
 
-The Arroxy process starts but no window shows up. Most often this is a GPU driver hang during startup. Try, in order:
+The Creelbox process starts but no window shows up. Most often this is a GPU driver hang during startup. Try, in order:
 
 **1. Check the log.** It records startup, GPU info, and any crash. Path:
 
 | Platform | Path                             |
 | -------- | -------------------------------- |
-| Windows  | `%APPDATA%\arroxy\logs\main.log` |
-| macOS    | `~/Library/Logs/arroxy/main.log` |
-| Linux    | `~/.config/arroxy/logs/main.log` |
+| Windows  | `%APPDATA%\creelbox\logs\main.log` |
+| macOS    | `~/Library/Logs/creelbox/main.log` |
+| Linux    | `~/.config/creelbox/logs/main.log` |
 
 **2. Launch with hardware acceleration disabled.** Open a terminal / Command Prompt and run the executable with a flag:
 
 ```bash
 # Windows (Portable) — PowerShell, run from the folder containing the exe
-.\Arroxy-win-x64-Portable.exe --disable-gpu
+.\Creelbox-win-x64-Portable.exe --disable-gpu
 
 # Windows (Portable) — Command Prompt (cmd.exe), from the same folder
-Arroxy-win-x64-Portable.exe --disable-gpu
+Creelbox-win-x64-Portable.exe --disable-gpu
 
 # Windows (Installed) — works in both PowerShell and cmd.exe
-"%LOCALAPPDATA%\Programs\Arroxy\Arroxy.exe" --disable-gpu
+"%LOCALAPPDATA%\Programs\Creelbox\Creelbox.exe" --disable-gpu
 
 # macOS
-/Applications/Arroxy.app/Contents/MacOS/Arroxy --disable-gpu
+/Applications/Creelbox.app/Contents/MacOS/Creelbox --disable-gpu
 
 # Linux (AppImage)
-./Arroxy-linux-x64.AppImage --disable-gpu
+./Creelbox-linux-x64.AppImage --disable-gpu
 ```
 
 If that works, the GPU/driver is the cause. Make the change permanent (next step).
@@ -659,12 +659,12 @@ If that works, the GPU/driver is the cause. Make the change permanent (next step
 
 | Platform | Path                                             |
 | -------- | ------------------------------------------------ |
-| Windows  | `%APPDATA%\arroxy\argv.json`                     |
-| macOS    | `~/Library/Application Support/arroxy/argv.json` |
-| Linux    | `~/.config/arroxy/argv.json`                     |
+| Windows  | `%APPDATA%\creelbox\argv.json`                     |
+| macOS    | `~/Library/Application Support/creelbox/argv.json` |
+| Linux    | `~/.config/creelbox/argv.json`                     |
 
 On Flatpak, both `main.log` and `argv.json` live under
-`~/.var/app/io.github.antonio_orionus.Arroxy/config/arroxy/`
+`~/.var/app/io.github.MFayizE.Creelbox/config/creelbox/`
 (for example `logs/main.log`).
 
 With contents:
@@ -673,7 +673,7 @@ With contents:
 { "disable-hardware-acceleration": true }
 ```
 
-Arroxy reads this before opening any window, so it works even when the window never appeared.
+Creelbox reads this before opening any window, so it works even when the window never appeared.
 
 **4. Other flags worth trying** (combine if needed): `--disable-software-rasterizer`, `--disable-gpu-sandbox`, `--in-process-gpu`.
 
@@ -687,15 +687,15 @@ Arroxy reads this before opening any window, so it works even when the window ne
 
 ## <a id="terms"></a>📜 Naudojimo sąlygos
 
-Arroxy yra įrankis tik asmeniniam, privačiam naudojimui. Esate vienintelis atsakingas už tai, kad jūsų atsisiuntimai atitiktų YouTube [paslaugų teikimo sąlygas](https://www.youtube.com/t/terms) ir jūsų jurisdikcijos autorių teisių įstatymus. Nenaudokite Arroxy atsisiųsti, atkurti ar platinti turinio, kurio neturite teisės naudoti. Kūrėjai neprisiima atsakomybės už netinkamą naudojimą.
+Creelbox yra įrankis tik asmeniniam, privačiam naudojimui. Esate vienintelis atsakingas už tai, kad jūsų atsisiuntimai atitiktų YouTube [paslaugų teikimo sąlygas](https://www.youtube.com/t/terms) ir jūsų jurisdikcijos autorių teisių įstatymus. Nenaudokite Creelbox atsisiųsti, atkurti ar platinti turinio, kurio neturite teisės naudoti. Kūrėjai neprisiima atsakomybės už netinkamą naudojimą.
 
 ## Star History
 
-<a href="https://www.star-history.com/?repos=antonio-orionus%2FArroxy&type=timeline&legend=top-left">
+<a href="https://www.star-history.com/?repos=MFayizE%2FCreelbox&type=timeline&legend=top-left">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=antonio-orionus/Arroxy&type=timeline&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=antonio-orionus/Arroxy&type=timeline&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=antonio-orionus/Arroxy&type=timeline&legend=top-left" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&legend=top-left" />
  </picture>
 </a>
 

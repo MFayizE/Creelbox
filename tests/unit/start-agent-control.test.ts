@@ -5,7 +5,7 @@ import fs from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import {afterEach, describe, expect, it, vi} from 'vite-plus/test'
-import {CONTROL_DISCOVERY_FILE_NAME} from 'arroxy-control'
+import {CONTROL_DISCOVERY_FILE_NAME} from 'creelbox-control'
 import {LocalClientRegistry} from '@main/control/clients/LocalClientRegistry.js'
 import {type LocalClientRecord, type LocalClientStore, MemoryLocalClientStore} from '@main/control/clients/localClientStore.js'
 import {e2eTestSecretCipher, type SecretCipher} from '@main/control/clients/secretCipher.js'
@@ -73,7 +73,7 @@ const knownRecord: LocalClientRecord = {clientId: 'known-1', label: 'Claude Code
 describe('startAgentControl', () => {
 	it('composes the service and starts the socket with it', async () => {
 		const {service, compose} = fakeCompose()
-		const {socket} = fakeSocket('/run/user/1000/arroxy-abcdef/control.sock')
+		const {socket} = fakeSocket('/run/user/1000/creelbox-abcdef/control.sock')
 		const startSocket = vi.fn((_options: ControlSocketOptions) => Promise.resolve(socket))
 		const control = await startAgentControl(deps({compose, startSocket}))
 		expect(control).not.toBeNull()
@@ -284,7 +284,7 @@ describe('startAgentControl', () => {
 	})
 
 	it('never checks a named pipe', async () => {
-		const startSocket = vi.fn((_options: ControlSocketOptions) => Promise.resolve(fakeSocket('\\\\.\\pipe\\arroxy-control-0123456789abcdef').socket))
+		const startSocket = vi.fn((_options: ControlSocketOptions) => Promise.resolve(fakeSocket('\\\\.\\pipe\\creelbox-control-0123456789abcdef').socket))
 		const control = await startAgentControl(deps({platform: 'win32', compose: fakeCompose().compose, startSocket, socketCheckIntervalMs: 10}))
 		await new Promise(resolve => setTimeout(resolve, 50))
 		expect(startSocket).toHaveBeenCalledTimes(1)
@@ -418,7 +418,7 @@ describe('startAgentControl in a release build', () => {
 		const {startAgentControl: startInRelease} = await importWithReleaseFlagsOff(() => import('@main/control/startAgentControl.js'))
 		const runtimeDir = await tempDir()
 		const userDataDir = await tempDir()
-		const stale = JSON.stringify({socketPath: path.posix.join(runtimeDir, 'arroxy-abcdef', 'control.sock'), token: 't', version: '1', startedAt: 1})
+		const stale = JSON.stringify({socketPath: path.posix.join(runtimeDir, 'creelbox-abcdef', 'control.sock'), token: 't', version: '1', startedAt: 1})
 		await fs.writeFile(path.join(userDataDir, CONTROL_DISCOVERY_FILE_NAME), stale)
 		const {compose} = fakeCompose()
 		const clientStore = {load: vi.fn<LocalClientStore['load']>(), save: vi.fn<LocalClientStore['save']>()}
@@ -443,7 +443,7 @@ describe('startAgentControl in a release build', () => {
 		const userDataDir = await tempDir()
 		const control = await startAgentControl(deps({userDataDir, env: {XDG_RUNTIME_DIR: runtimeDir}, compose: fakeCompose().compose}))
 		expect(control).not.toBeNull()
-		expect(await fs.readdir(runtimeDir)).toEqual([expect.stringMatching(/^arroxy-/)])
+		expect(await fs.readdir(runtimeDir)).toEqual([expect.stringMatching(/^creelbox-/)])
 		expect(await fs.readdir(userDataDir)).toEqual([CONTROL_DISCOVERY_FILE_NAME])
 		await control?.stop()
 		expect(await fs.readdir(runtimeDir)).toEqual([])

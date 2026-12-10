@@ -2,7 +2,7 @@
 //
 // 1. User-facing risk: a user downloads into a deeply nested folder. Windows
 //    refuses any path past 260 characters, so a full title would not fit under
-//    such a folder. Arroxy must shorten the name to keep every path it and
+//    such a folder. Creelbox must shorten the name to keep every path it and
 //    yt-dlp write under the limit, and the file must land. Unit tests own the
 //    arithmetic (`nameBudget`); only a real download proves the paths written
 //    on the way (the job's temp folder, `.part` files, the move out of it) all
@@ -34,12 +34,12 @@ import {withFixtureProductApp} from './fixtureProductE2E.js'
 import {openQueueTab} from './fixtureWorkflow.js'
 
 // Room left under the limit once the download folder is counted. Out of it come
-// the default profile's subfolder (`Balanced 720p`, 14), the room Arroxy keeps
+// the default profile's subfolder (`Balanced 720p`, 14), the room Creelbox keeps
 // for yt-dlp's in-flight names and the job's temp folder (52 for this video's
 // formats) and the name itself, whose title keeps at least 40 characters. 140
 // leaves the title about 60 characters of its 199: shortened, with room to spare.
 const HEADROOM = 140
-const OUTPUT_PREFIX = 'arroxy-fixture-deep-out-'
+const OUTPUT_PREFIX = 'creelbox-fixture-deep-out-'
 // mkdtemp's random suffix.
 const MKDTEMP_SUFFIX = 6
 const SEGMENT_MAX = 200
@@ -68,12 +68,12 @@ function makeDeepRoot(base: string, outputDirLength: number, unit: LengthUnit): 
 test('Electron downloads into a folder near the path limit with a shortened name', {tag: '@path-limit'}, async () => {
 	test.setTimeout(150_000)
 	const limits = limitsFor(process.platform)
-	const base = fs.mkdtempSync(path.join(os.tmpdir(), 'arroxy-deep-'))
+	const base = fs.mkdtempSync(path.join(os.tmpdir(), 'creelbox-deep-'))
 
 	try {
 		const outputRoot = makeDeepRoot(base, limits.pathMax - HEADROOM, limits.pathUnit)
 
-		await withFixtureProductApp({userDataPrefix: 'arroxy-fixture-deep-user-', outputPrefix: OUTPUT_PREFIX, outputRoot}, async ({page, outputDir, urls, files}) => {
+		await withFixtureProductApp({userDataPrefix: 'creelbox-fixture-deep-user-', outputPrefix: OUTPUT_PREFIX, outputRoot}, async ({page, outputDir, urls, files}) => {
 			expect(measure(outputDir, limits.pathUnit)).toBe(limits.pathMax - HEADROOM)
 			// The renderer logs each `filename-budget-failed` it hears from main.
 			const budgetFailures: string[] = []

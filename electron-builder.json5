@@ -1,6 +1,6 @@
 {
-  "appId": "com.arroxy.app",
-  "productName": "Arroxy",
+  "appId": "com.creelbox.app",
+  "productName": "Creelbox",
   "afterPack": "./build/afterPack.mjs",
   "beforeBuild": "./build/beforeBuild.mjs",
   "toolsets": {
@@ -58,7 +58,7 @@
     "identity": null,
     "target": [{ "target": "dmg", "arch": ["arm64", "x64"] }],
     "extendInfo": {
-      "NSBluetoothAlwaysUsageDescription": "Arroxy uses Bluetooth so you can sign in to Explore with a security key (passkey)."
+      "NSBluetoothAlwaysUsageDescription": "Creelbox uses Bluetooth so you can sign in to Explore with a security key (passkey)."
     },
     "artifactName": "${productName}-mac-${arch}.${ext}"
   },
@@ -72,7 +72,7 @@
   },
   "publish": {
     "provider": "github",
-    "owner": "antonio-orionus",
-    "repo": "Arroxy"
+    "owner": "MFayizE",
+    "repo": "Creelbox"
   }
 }

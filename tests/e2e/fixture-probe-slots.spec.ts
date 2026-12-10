@@ -64,8 +64,8 @@ test('links are checked as many at a time as the saved setting, the window probe
 			settings: settings => {
 				settings.common.concurrentProbes = LIMIT
 			},
-			userDataPrefix: 'arroxy-fixture-probe-slots-user-',
-			outputPrefix: 'arroxy-fixture-probe-slots-out-'
+			userDataPrefix: 'creelbox-fixture-probe-slots-user-',
+			outputPrefix: 'creelbox-fixture-probe-slots-out-'
 		},
 		async ({page, urls, fixtureServer, files}) => {
 			for (const id of background) await quickDownloadFromUrlTab(page, urls.video(id))

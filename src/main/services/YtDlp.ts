@@ -89,7 +89,7 @@ export type YtDlpResult =
 			// The site's signed-in pacing held this run longer than its wait budget
 			// allows, until then; nothing spawned (a background probe waits again).
 			pacedUntil?: number
-			// Arroxy held this run back (pacing, a slot wait, the spawn cap, a
+			// Creelbox held this run back (pacing, a slot wait, the spawn cap, a
 			// cooldown, a refused session, a stop): yt-dlp never ran, so the
 			// result says nothing about the site or the account.
 			heldBeforeLaunch?: true
@@ -131,8 +131,8 @@ type RetryStrategy = {kind: 'pot'; reMint: boolean} | {kind: 'fallback'} | {kind
 
 // yt-dlp otherwise reads a yt-dlp.conf from the download folder (or its working
 // directory) and the user's own config, and loads plugins from the user's
-// folders: any of them could change a run Arroxy planned, or add an --exec.
-// Arroxy ships no plugins; the E2E harness loads its fixture extractor only.
+// folders: any of them could change a run Creelbox planned, or add an --exec.
+// Creelbox ships no plugins; the E2E harness loads its fixture extractor only.
 function isolatedFromUserYtDlp(e2eMode: E2eHarnessMode | undefined): Pick<WorkflowPlanOptions, 'configFiles' | 'plugins'> {
 	const pluginDirs = e2eMode?.ytDlpPluginDirs ?? []
 	return {configFiles: {mode: 'disabled'}, plugins: pluginDirs.length > 0 ? {mode: 'explicit', dirs: [...pluginDirs]} : {mode: 'disabled'}}

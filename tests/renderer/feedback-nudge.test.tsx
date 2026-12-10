@@ -34,7 +34,7 @@ const mockAppApi = {
 	shell: {openFolder: vi.fn().mockResolvedValue(ok({opened: true})), openExternal: mockOpenExternal, openBinariesDir: vi.fn().mockResolvedValue(ok({opened: true}))},
 	logs: {
 		openDir: vi.fn().mockResolvedValue(ok({opened: true})),
-		saveDiagnostics: vi.fn().mockResolvedValue(ok({path: '/tmp/arroxy-diagnostics.txt'})),
+		saveDiagnostics: vi.fn().mockResolvedValue(ok({path: '/tmp/creelbox-diagnostics.txt'})),
 		uploadFeedbackDiagnostic: vi.fn(async ({reportId}: {reportId: string}) => ok({reportId, diagnosticUrl: null, rawBytes: 42, compressedBytes: 31, truncated: false, sha256: 'a'.repeat(64)}))
 	},
 	dialog: {chooseFolder: vi.fn().mockResolvedValue(ok({path: '/tmp'})), chooseFile: vi.fn().mockResolvedValue(ok({path: null})), chooseBrowserProfileFolder: vi.fn().mockResolvedValue(ok({path: null})), chooseExecutable: vi.fn().mockResolvedValue(ok({path: null}))},
@@ -151,7 +151,7 @@ describe('Feedback nudge', () => {
 		})
 
 		expect(screen.getByTestId('feedback-nudge')).toBeInTheDocument()
-		expect(screen.getByText("Enjoying Arroxy? I'd love to hear from you! 💬")).toBeInTheDocument()
+		expect(screen.getByText("Enjoying Creelbox? I'd love to hear from you! 💬")).toBeInTheDocument()
 		expect(mockTallyOpenPopup).not.toHaveBeenCalled()
 	})
 

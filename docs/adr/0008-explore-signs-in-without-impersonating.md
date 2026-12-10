@@ -14,7 +14,7 @@ and Chromium version real so they agree with the client hints. That token
 asserts nothing checkable, and Google's `GlifWebSignIn` flow accepts it.
 Impersonating a real browser is brittle, because every mismatch is a new
 rejection to chase, and dishonest, because the page is told something false. It
-is also not naming Arroxy: that passes too, but identifies the downloader,
+is also not naming Creelbox: that passes too, but identifies the downloader,
 which makes it a blocklist target.
 
 The second is when cookies are used. A signed-in session is not strictly

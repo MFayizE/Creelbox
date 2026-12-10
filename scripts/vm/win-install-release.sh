@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Install a published Arroxy release on the Windows test VM, so there is a
+# Install a published Creelbox release on the Windows test VM, so there is a
 # current baseline to compare a branch build against without building anything.
 # Downloads the x64 NSIS installer on the VM (it runs under x64 emulation on the
 # ARM64 guest), checks it against the release's SHA256SUMS, and installs it
-# silently to %LOCALAPPDATA%\Programs\arroxy.
+# silently to %LOCALAPPDATA%\Programs\creelbox.
 #
 # Usage: scripts/vm/win-install-release.sh [tag]    # default: latest stable
 set -euo pipefail

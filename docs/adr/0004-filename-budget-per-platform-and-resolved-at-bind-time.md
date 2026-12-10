@@ -1,4 +1,4 @@
-# Filenames are budgeted per platform, at bind time, by Arroxy rather than yt-dlp
+# Filenames are budgeted per platform, at bind time, by Creelbox rather than yt-dlp
 
 A filename template says nothing about how long its output will be, so the
 length budget is resolved **per download**, once the real title, uploader, id,
@@ -19,28 +19,28 @@ truncate differently across platforms, because the alternative — clamping
 everyone to the strictest unit — takes length away from users whose filesystem
 never asked for it.
 
-**Arroxy resolves the name itself instead of delegating to yt-dlp.** yt-dlp's
+**Creelbox resolves the name itself instead of delegating to yt-dlp.** yt-dlp's
 `%(title).150B` truncates to a byte budget and *then* sanitizes, and sanitizing
 grows the string: `:` becomes `" -"` (one character to two) and `|`, `*`, `<`,
 `>` become full-width forms (one byte to three). Any cap handed to yt-dlp is
-therefore advisory, not binding. Arroxy binds every token it knows to sanitized
+therefore advisory, not binding. Creelbox binds every token it knows to sanitized
 literal text sized to fit, and leaves only fields it genuinely cannot know.
 
 **Windows `MAX_PATH` is budgeted around, not engineered away.** The 260-character
 ceiling lifts only when the registry sets `LongPathsEnabled` *and* the executable
 declares `longPathAware`. yt-dlp's binary is long-path aware (PyInstaller ships
 that in its default manifest) but Electron's is not, and libuv never adds the
-`\\?\` prefix itself — so Arroxy's own filesystem work is capped regardless.
+`\\?\` prefix itself — so Creelbox's own filesystem work is capped regardless.
 Shipping a manifest change would still depend on a registry value we cannot set,
 so we subtract the resolved output directory from 260 and give the remainder to
 the filename.
 
 ## Consequences
 
-A token Arroxy has no value for stays a token rather than binding to empty,
-because Arroxy's metadata is not always richer than yt-dlp's — binding an absent
+A token Creelbox has no value for stays a token rather than binding to empty,
+because Creelbox's metadata is not always richer than yt-dlp's — binding an absent
 id would turn `{title} [{id}]` into `Title []` for an extractor whose id yt-dlp
-could still resolve. Playlist fields are exempt: Arroxy queues each entry as its
+could still resolve. Playlist fields are exempt: Creelbox queues each entry as its
 own single-video job, so yt-dlp has no playlist context and empty is the correct
 answer there.
 
@@ -61,7 +61,7 @@ name: yt-dlp writes `<name>.f<format_id>.<ext>.part` for split video/audio, and
 `.part-Frag<N>.part` on top for each fragment of a DASH/HLS stream. Format ids
 have no maximum (a recorded DASH id is 22 characters, a Vimeo audio id that ends
 in its track's name 63), so a fixed reserve overflowed. The reserve comes from
-the probe's formats wherever Arroxy has one, a playlist row's own hydration probe
+the probe's formats wherever Creelbox has one, a playlist row's own hydration probe
 included; only for a flat playlist row does an allowance stand in, with
 yt-dlp's longest permitted extension. The total-path reserve also covers the job
 temp folder that media downloads into. `check:filename-parity` downloads real
@@ -79,5 +79,5 @@ output folder, so no folder text reaches its argv, and bound names keep their
 ASCII signs: the compiled `-o` escapes each `%`, `$` and `~` as an absent field
 defaulting to that sign, which expansion cannot see through. The escape changes
 nothing on disk, so the budget measures the name as typed.
-`bun run check:filename-parity` compares Arroxy's predicted paths with real
+`bun run check:filename-parity` compares Creelbox's predicted paths with real
 yt-dlp's over a corpus of such titles and folders.

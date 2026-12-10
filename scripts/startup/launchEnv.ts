@@ -9,16 +9,16 @@ const HEARTBEAT_OFF = 'off'
 // unmocked, and it must never be counted as an install on the production
 // heartbeat dashboard: CI runs these on every PR.
 export function packagedLaunchEnv(profileDir: string, overrides: Readonly<Record<string, string>> = {}): NodeJS.ProcessEnv {
-	const env: NodeJS.ProcessEnv = {...process.env, ARROXY_HEARTBEAT_URL: HEARTBEAT_OFF, ...overrides, ELECTRON_USER_DATA: profileDir}
+	const env: NodeJS.ProcessEnv = {...process.env, CREELBOX_HEARTBEAT_URL: HEARTBEAT_OFF, ...overrides, ELECTRON_USER_DATA: profileDir}
 
 	// ELECTRON_RUN_AS_NODE turns the app into a bare Node process — it must never
 	// reach the app itself, only yt-dlp's child env (see AGENTS.md).
 	delete env.ELECTRON_RUN_AS_NODE
 
-	// ARROXY_E2E would swap in MockTokenProvider and the fixture yt-dlp plugin,
+	// CREELBOX_E2E would swap in MockTokenProvider and the fixture yt-dlp plugin,
 	// mocking away the very branches these launches exist to verify; MOCK_BACKEND
 	// would stub the backend the same way.
-	delete env.ARROXY_E2E
+	delete env.CREELBOX_E2E
 	delete env.MOCK_BACKEND
 
 	return env

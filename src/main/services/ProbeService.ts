@@ -59,7 +59,7 @@ interface ProbeRunAs {
 	// How a run that its site's default started decides again on a redirect to
 	// another site (ADR 0022). Absent: the identity holds across redirects.
 	readonly restart?: (url: string) => RunIdentity
-	// The last run never reached the site: Arroxy held it back (pacing, a slot
+	// The last run never reached the site: Creelbox held it back (pacing, a slot
 	// wait, a cooldown) or yt-dlp failed to spawn.
 	heldBeforeLaunch: boolean
 	// The last run's session was refused before launch (YtDlpResult.signedInRefused).

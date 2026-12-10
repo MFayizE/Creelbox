@@ -12,25 +12,25 @@ function makeInfo(overrides: Partial<UpdateAvailablePayload> = {}): UpdateAvaila
 
 describe('resolveAction', () => {
 	it('scoop → copy-only command regardless of platform', () => {
-		expect(resolveAction('scoop', 'win32')).toEqual({kind: 'command', cmd: 'scoop update arroxy', runnable: false})
-		expect(resolveAction('scoop', 'darwin')).toEqual({kind: 'command', cmd: 'scoop update arroxy', runnable: false})
+		expect(resolveAction('scoop', 'win32')).toEqual({kind: 'command', cmd: 'scoop update creelbox', runnable: false})
+		expect(resolveAction('scoop', 'darwin')).toEqual({kind: 'command', cmd: 'scoop update creelbox', runnable: false})
 	})
 
 	// Homebrew is the one package manager the app can drive itself: replacing
 	// the .app bundle of a running macOS app is safe, then the app relaunches.
 	it('homebrew → runnable command regardless of platform', () => {
-		expect(resolveAction('homebrew', 'darwin')).toEqual({kind: 'command', cmd: 'brew upgrade --cask antonio-orionus/arroxy/arroxy', runnable: true})
-		expect(resolveAction('homebrew', 'linux')).toEqual({kind: 'command', cmd: 'brew upgrade --cask antonio-orionus/arroxy/arroxy', runnable: true})
+		expect(resolveAction('homebrew', 'darwin')).toEqual({kind: 'command', cmd: 'brew upgrade --cask MFayizE/creelbox/creelbox', runnable: true})
+		expect(resolveAction('homebrew', 'linux')).toEqual({kind: 'command', cmd: 'brew upgrade --cask MFayizE/creelbox/creelbox', runnable: true})
 	})
 
 	// `brew install --cask --adopt` cannot work here: adopt demands the installed
 	// app be identical to the cask's, and an update is by definition pending.
 	// --force overwrites the old bundle and registers the cask in one go. The cask
-	// lives in Arroxy's own tap, which a DMG user has not tapped: only the fully
+	// lives in Creelbox's own tap, which a DMG user has not tapped: only the fully
 	// qualified name makes Homebrew tap it on the fly (the short name would fail
 	// with "No Cask with this name exists").
 	it('direct on darwin with Homebrew present → download plus a runnable force-install command', () => {
-		expect(resolveAction('direct', 'darwin', true)).toEqual({kind: 'download', homebrewCommand: 'brew install --cask --force antonio-orionus/arroxy/arroxy'})
+		expect(resolveAction('direct', 'darwin', true)).toEqual({kind: 'download', homebrewCommand: 'brew install --cask --force MFayizE/creelbox/creelbox'})
 	})
 
 	it('direct on darwin without Homebrew → plain download', () => {
@@ -70,10 +70,10 @@ describe('resolveAction', () => {
 		expect(resolveAction('portable', 'win32')).toEqual({kind: 'download'})
 	})
 
-	// Flatpak installs update from Arroxy's Flatpak repo; the app cannot replace
+	// Flatpak installs update from Creelbox's Flatpak repo; the app cannot replace
 	// its own sandboxed files, so the banner hands the user the command.
 	it('flatpak → copy-command for flatpak update', () => {
-		expect(resolveAction('flatpak', 'linux')).toEqual({kind: 'command', cmd: 'flatpak update io.github.antonio_orionus.Arroxy', runnable: false})
+		expect(resolveAction('flatpak', 'linux')).toEqual({kind: 'command', cmd: 'flatpak update io.github.MFayizE.Creelbox', runnable: false})
 	})
 })
 
@@ -81,8 +81,8 @@ describe('resolveDownloadUrl', () => {
 	// The release page of the announced version, not /releases/latest: GitHub
 	// resolves that to the newest stable, which is older than a beta's update.
 	it('sends a tarball install to the GitHub release of the announced version', () => {
-		expect(resolveDownloadUrl(makeInfo({installChannel: 'tarball', version: '0.7.0'}))).toBe('https://github.com/antonio-orionus/Arroxy/releases/tag/v0.7.0')
-		expect(resolveDownloadUrl(makeInfo({installChannel: 'tarball', version: '0.7.0-beta.2'}))).toBe('https://github.com/antonio-orionus/Arroxy/releases/tag/v0.7.0-beta.2')
+		expect(resolveDownloadUrl(makeInfo({installChannel: 'tarball', version: '0.7.0'}))).toBe('https://github.com/MFayizE/Creelbox/releases/tag/v0.7.0')
+		expect(resolveDownloadUrl(makeInfo({installChannel: 'tarball', version: '0.7.0-beta.2'}))).toBe('https://github.com/MFayizE/Creelbox/releases/tag/v0.7.0-beta.2')
 	})
 
 	it('sends every other download to the website', () => {
@@ -110,7 +110,7 @@ describe('useUpdateChannel', () => {
 
 		act(() => result.current.download())
 
-		expect(api.openExternal).toHaveBeenCalledWith('https://github.com/antonio-orionus/Arroxy/releases/tag/v0.7.0')
+		expect(api.openExternal).toHaveBeenCalledWith('https://github.com/MFayizE/Creelbox/releases/tag/v0.7.0')
 		expect(result.current.info).toBeNull()
 	})
 
@@ -138,7 +138,7 @@ describe('UpdateBanner', () => {
 
 	it('renders both version numbers', () => {
 		render(<UpdateBanner info={makeInfo()} installing={false} installError={null} onInstall={vi.fn()} onDownload={vi.fn()} onDismiss={vi.fn()} />)
-		expect(screen.getByTestId('update-banner-message')).toHaveTextContent('Arroxy 1.2.0 is available — you have 0.0.1.')
+		expect(screen.getByTestId('update-banner-message')).toHaveTextContent('Creelbox 1.2.0 is available — you have 0.0.1.')
 	})
 
 	it('shows Install & Restart for direct channel on linux', () => {
@@ -151,7 +151,7 @@ describe('UpdateBanner', () => {
 	it('shows manual DMG copy and Download DMG for direct channel on darwin', () => {
 		window.platform = 'darwin'
 		render(<UpdateBanner info={makeInfo({installChannel: 'direct'})} installing={false} installError={null} onInstall={vi.fn()} onDownload={vi.fn()} onDismiss={vi.fn()} />)
-		expect(screen.getByTestId('update-banner-message')).toHaveTextContent('Arroxy 1.2.0 is available — download the new DMG.')
+		expect(screen.getByTestId('update-banner-message')).toHaveTextContent('Creelbox 1.2.0 is available — download the new DMG.')
 		expect(screen.getByRole('button', {name: 'Download DMG ↗'})).toBeInTheDocument()
 		expect(screen.queryByRole('button', {name: 'Install & Restart'})).not.toBeInTheDocument()
 	})
@@ -162,8 +162,8 @@ describe('UpdateBanner', () => {
 		const onDownload = vi.fn()
 		render(<UpdateBanner info={makeInfo({installChannel: 'direct', homebrewAvailable: true})} installing={false} installError={null} onInstall={onInstall} onDownload={onDownload} onDismiss={vi.fn()} />)
 
-		expect(screen.getByTestId('update-banner-message')).toHaveTextContent('Arroxy 1.2.0 is available — download the DMG or switch to Homebrew.')
-		expect(screen.getByTestId('update-command')).toHaveTextContent('brew install --cask --force antonio-orionus/arroxy/arroxy')
+		expect(screen.getByTestId('update-banner-message')).toHaveTextContent('Creelbox 1.2.0 is available — download the DMG or switch to Homebrew.')
+		expect(screen.getByTestId('update-command')).toHaveTextContent('brew install --cask --force MFayizE/creelbox/creelbox')
 		expect(screen.getByRole('button', {name: /Copy command/i})).toBeInTheDocument()
 
 		fireEvent.click(screen.getByRole('button', {name: 'Run & Restart'}))
@@ -180,7 +180,7 @@ describe('UpdateBanner', () => {
 			fireEvent.click(screen.getByRole('button', {name: /Copy command/i}))
 		})
 
-		expect(navigator.clipboard.writeText).toHaveBeenCalledWith('brew install --cask --force antonio-orionus/arroxy/arroxy')
+		expect(navigator.clipboard.writeText).toHaveBeenCalledWith('brew install --cask --force MFayizE/creelbox/creelbox')
 	})
 
 	it('shows no Homebrew controls for a DMG install without brew', () => {
@@ -195,7 +195,7 @@ describe('UpdateBanner', () => {
 	it('shows manual build copy for portable channel', () => {
 		window.platform = 'win32'
 		render(<UpdateBanner info={makeInfo({installChannel: 'portable'})} installing={false} installError={null} onInstall={vi.fn()} onDownload={vi.fn()} onDismiss={vi.fn()} />)
-		expect(screen.getByTestId('update-banner-message')).toHaveTextContent('Arroxy 1.2.0 is available — download the new build.')
+		expect(screen.getByTestId('update-banner-message')).toHaveTextContent('Creelbox 1.2.0 is available — download the new build.')
 		expect(screen.getByRole('button', {name: 'Download ↗'})).toBeInTheDocument()
 		expect(screen.queryByRole('button', {name: 'Install & Restart'})).not.toBeInTheDocument()
 	})
@@ -210,13 +210,13 @@ describe('UpdateBanner', () => {
 		window.platform = 'win32'
 		const onDismiss = vi.fn()
 		render(<UpdateBanner info={makeInfo({installChannel: 'scoop'})} installing={false} installError={null} onInstall={vi.fn()} onDownload={vi.fn()} onDismiss={onDismiss} />)
-		expect(screen.getByTestId('update-command')).toHaveTextContent('scoop update arroxy')
+		expect(screen.getByTestId('update-command')).toHaveTextContent('scoop update creelbox')
 
 		await act(async () => {
 			fireEvent.click(screen.getByRole('button', {name: /Copy command/i}))
 		})
 
-		expect(navigator.clipboard.writeText).toHaveBeenCalledWith('scoop update arroxy')
+		expect(navigator.clipboard.writeText).toHaveBeenCalledWith('scoop update creelbox')
 		expect(screen.getByTestId('update-banner')).toBeInTheDocument()
 		expect(onDismiss).not.toHaveBeenCalled()
 	})
@@ -224,14 +224,14 @@ describe('UpdateBanner', () => {
 	it('renders homebrew command + copy button; clipboard receives the command', async () => {
 		window.platform = 'darwin'
 		render(<UpdateBanner info={makeInfo({installChannel: 'homebrew'})} installing={false} installError={null} onInstall={vi.fn()} onDownload={vi.fn()} onDismiss={vi.fn()} />)
-		expect(screen.getByTestId('update-banner-message')).toHaveTextContent('Arroxy 1.2.0 is available — update with Homebrew.')
-		expect(screen.getByTestId('update-command')).toHaveTextContent('brew upgrade --cask antonio-orionus/arroxy/arroxy')
+		expect(screen.getByTestId('update-banner-message')).toHaveTextContent('Creelbox 1.2.0 is available — update with Homebrew.')
+		expect(screen.getByTestId('update-command')).toHaveTextContent('brew upgrade --cask MFayizE/creelbox/creelbox')
 
 		await act(async () => {
 			fireEvent.click(screen.getByRole('button', {name: /Copy command/i}))
 		})
 
-		expect(navigator.clipboard.writeText).toHaveBeenCalledWith('brew upgrade --cask antonio-orionus/arroxy/arroxy')
+		expect(navigator.clipboard.writeText).toHaveBeenCalledWith('brew upgrade --cask MFayizE/creelbox/creelbox')
 	})
 
 	it('offers Run & Restart next to Copy for homebrew; clicking it calls onInstall', () => {
@@ -260,7 +260,7 @@ describe('UpdateBanner', () => {
 		render(<UpdateBanner info={makeInfo({installChannel: 'homebrew'})} installing={false} installError={'Homebrew was not found.'} onInstall={onInstall} onDownload={vi.fn()} onDismiss={vi.fn()} />)
 
 		expect(screen.getByTestId('update-banner-message').textContent).toMatch(/Update failed.*Homebrew was not found/)
-		expect(screen.getByTestId('update-command')).toHaveTextContent('brew upgrade --cask antonio-orionus/arroxy/arroxy')
+		expect(screen.getByTestId('update-command')).toHaveTextContent('brew upgrade --cask MFayizE/creelbox/creelbox')
 		fireEvent.click(screen.getByRole('button', {name: 'Retry'}))
 		expect(onInstall).toHaveBeenCalledOnce()
 	})

@@ -2,7 +2,7 @@
 // field by field, never spread from internal types, so a new internal field
 // can never leak: no temp dirs, job options, raw stderr or output folders.
 
-import type {IntakeView, ProfileMediaKind, ProfileView, QueueItemOrigin, QueueItemStatus, QueueItemView} from 'arroxy-control'
+import type {IntakeView, ProfileMediaKind, ProfileView, QueueItemOrigin, QueueItemStatus, QueueItemView} from 'creelbox-control'
 import {errorKindMetadata, type YtDlpErrorKind} from 'ytdlp-errors'
 import {downloadProfileRefFor} from '@shared/downloadProfiles.js'
 import {requestSiteFor} from '@shared/sites/index.js'

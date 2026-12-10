@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Manual control of Arroxy on the Ubuntu ARM64 test VM, for poking at a build
+# Manual control of Creelbox on the Ubuntu ARM64 test VM, for poking at a build
 # by hand with the same plumbing ubu-update-test.sh uses.
 #
 #   scripts/vm/ubu-vm.sh launch <arm64.AppImage> [--wayland-debug]
@@ -10,7 +10,7 @@
 #        start the Flatpak installed by ubu-flatpak-build.sh --install, same tunnel
 #   scripts/vm/ubu-vm.sh buttons | screenshot <file.png>   inspect the running window
 #   scripts/vm/ubu-vm.sh app-id     Wayland app_id of the last launch (needs --wayland-debug)
-#   scripts/vm/ubu-vm.sh window-match   which launcher GNOME Shell matched each Arroxy window to
+#   scripts/vm/ubu-vm.sh window-match   which launcher GNOME Shell matched each Creelbox window to
 #   scripts/vm/ubu-vm.sh gnome-unsafe-mode   one-time VM setup that window-match needs (applies at next login)
 #   scripts/vm/ubu-vm.sh stop | clean                     stop the app / remove everything staged
 set -euo pipefail

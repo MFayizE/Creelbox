@@ -1,7 +1,7 @@
 // @vitest-environment node
 
 import {afterEach, describe, expect, it} from 'vite-plus/test'
-import {controlResponseEnvelopeSchema, HANDSHAKE_MAX_FRAME_BYTES, handshakeClientProof, parseControlResult} from 'arroxy-control'
+import {controlResponseEnvelopeSchema, HANDSHAKE_MAX_FRAME_BYTES, handshakeClientProof, parseControlResult} from 'creelbox-control'
 import {CONTROL_IN_FLIGHT_MAX} from '@main/control/socket/controlConnection.js'
 import {allowedClient, delayWriteCallbacks, handshake, hello, nonce, RawClient, secretProof, silentLog, type SocketHarness, startHarness, tokenProof} from '../helpers/controlSocketHarness.js'
 

@@ -1,4 +1,4 @@
-// The FFmpeg remux matrix: every ffmpeg command yt-dlp and Arroxy run on a
+// The FFmpeg remux matrix: every ffmpeg command yt-dlp and Creelbox run on a
 // download, crossed with the media shapes YouTube serves. Pure: the cases,
 // their argv and what their output must contain. run.ts executes them.
 //
@@ -12,7 +12,7 @@
 // - thumbnail(-convert): FFmpegThumbnailsConvertorPP (--convert-thumbnails
 //                    jpg) and EmbedThumbnailPP's ffmpeg paths
 // - subtitles:       FFmpegEmbedSubtitlePP (--embed-subs)
-// - app-*:           Arroxy's own phase-2 subtitle mux, from its argv builders
+// - app-*:           Creelbox's own phase-2 subtitle mux, from its argv builders
 import path from 'node:path'
 import {buildCoverExtractArgs, buildSubtitleEmbedArgs} from '../../src/main/services/subtitleEmbedArgs.js'
 
@@ -78,11 +78,11 @@ const CHAPTERS = [
 ]
 
 const METADATA = {
-	title: 'Arroxy remux matrix',
+	title: 'Creelbox remux matrix',
 	uploadDate: '20260101',
 	description: 'First line\nSecond line',
-	webpageUrl: 'https://www.youtube.com/watch?v=arroxyremux',
-	uploader: 'Arroxy',
+	webpageUrl: 'https://www.youtube.com/watch?v=creelboxremux',
+	uploader: 'Creelbox',
 	// What YouTube reports for the audio format, mapped like yt-dlp does.
 	audioLanguage: 'eng'
 }
@@ -284,7 +284,7 @@ export function planInvocation(matrixCase: MatrixCase, layout: Layout): Invocati
 				output,
 				files: [
 					{path: meta, content: chapterMetadataFile(CHAPTERS)},
-					{path: infoJson, content: `${JSON.stringify({id: 'arroxyremux', title: METADATA.title})}\n`}
+					{path: infoJson, content: `${JSON.stringify({id: 'creelboxremux', title: METADATA.title})}\n`}
 				],
 				argv: postProcessorArgv([{path: merged}, {path: meta}], {path: output, opts: [...streamCopyOpts(), ...metadataOpts(container, infoJson)]})
 			}
@@ -296,7 +296,7 @@ export function planInvocation(matrixCase: MatrixCase, layout: Layout): Invocati
 			if (container === 'mkv') {
 				return {output, files: [], argv: postProcessorArgv([{path: merged}], {path: output, opts: [...streamCopyOpts(), '-attach', fileArg(jpg), '-metadata:s:2', 'mimetype=image/jpeg', '-metadata:s:2', 'filename=cover.jpg']})}
 			}
-			// Arroxy's yt-dlp embeds MP4 covers with mutagen; this is the path yt-dlp
+			// Creelbox's yt-dlp embeds MP4 covers with mutagen; this is the path yt-dlp
 			// falls back to without it, and the one that tests ffmpeg.
 			return {output, files: [], argv: postProcessorArgv([{path: merged}, {path: jpg}], {path: output, opts: [...streamCopyOpts(), '-map', '1', '-disposition:2', 'attached_pic']})}
 		}

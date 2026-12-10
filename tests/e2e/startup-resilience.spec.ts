@@ -12,7 +12,7 @@ function buildEnv(userDataDir: string, ytDlpPath: string): Record<string, string
 	// MOCK_BACKEND still runs the real runtime warmup. Without a runnable yt-dlp
 	// a fresh profile downloads one behind the first-time setup splash, which
 	// covers the shell. The global setup has already warmed this one.
-	env.ARROXY_YT_DLP_PATH = ytDlpPath
+	env.CREELBOX_YT_DLP_PATH = ytDlpPath
 	delete env.ELECTRON_RUN_AS_NODE
 	return env
 }
@@ -22,7 +22,7 @@ async function launchApp(userDataDir: string): Promise<ElectronApplication> {
 }
 
 test('corrupted settings.json → app still reaches shell', async () => {
-	const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'arroxy-e2e-corrupt-settings-'))
+	const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'creelbox-e2e-corrupt-settings-'))
 	fs.writeFileSync(path.join(userDataDir, 'settings.json'), 'not valid json', 'utf-8')
 
 	const app = await launchApp(userDataDir)
@@ -36,7 +36,7 @@ test('corrupted settings.json → app still reaches shell', async () => {
 })
 
 test('corrupted queue.json → app still reaches shell', async () => {
-	const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'arroxy-e2e-corrupt-queue-'))
+	const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'creelbox-e2e-corrupt-queue-'))
 	fs.writeFileSync(path.join(userDataDir, 'queue.json'), '{ broken', 'utf-8')
 
 	const app = await launchApp(userDataDir)
@@ -49,7 +49,7 @@ test('corrupted queue.json → app still reaches shell', async () => {
 })
 
 test('seeded pending queue → Queue Manager hydrates from persisted store', async () => {
-	const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'arroxy-e2e-seeded-queue-'))
+	const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'creelbox-e2e-seeded-queue-'))
 
 	// Write a queue.json that has one pending item — simulates an unfinished
 	// download from a previous session. The app should re-hydrate it in Queue

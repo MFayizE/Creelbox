@@ -1,8 +1,8 @@
 #!/bin/sh
-# Arroxy Linux installer.
+# Creelbox Linux installer.
 #
-#   curl -fsSL https://raw.githubusercontent.com/antonio-orionus/Arroxy/main/scripts/install.sh | sh
-#   wget -qO- https://raw.githubusercontent.com/antonio-orionus/Arroxy/main/scripts/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh
+#   wget -qO- https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh
 #
 # Options go after `sh -s --`, needed because the script arrives on stdin:
 #   curl -fsSL <url> | sh -s -- --appimage     install the AppImage (the default)
@@ -10,11 +10,11 @@
 #   curl -fsSL <url> | sh -s -- --uninstall    remove the AppImage install
 #
 # --appimage, or no option: downloads the latest AppImage, verifies it against the release's
-# published SHA256SUMS, and adds a desktop entry so Arroxy shows up in the
+# published SHA256SUMS, and adds a desktop entry so Creelbox shows up in the
 # applications menu. Everything lands under $HOME — no sudo, no system paths.
 #
 # --flatpak: installs Flatpak itself if it is missing (the one step that needs
-# sudo), then installs Arroxy for the current user from Arroxy's own Flatpak
+# sudo), then installs Creelbox for the current user from Creelbox's own Flatpak
 # repo, so `flatpak update` and GNOME Software keep it current. Flatpak checks
 # the repo's GPG signature on every install and update. A copy installed from an
 # older .flatpak bundle (no update source) is replaced; its settings stay.
@@ -24,13 +24,13 @@
 
 set -eu
 
-REPO="antonio-orionus/Arroxy"
+REPO="MFayizE/Creelbox"
 RAW="https://raw.githubusercontent.com/${REPO}/main"
 LATEST="https://github.com/${REPO}/releases/latest/download"
-APPIMAGE="Arroxy-linux-x64.AppImage"
+APPIMAGE="Creelbox-linux-x64.AppImage"
 
 DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
-APP_DIR="$DATA_HOME/arroxy"
+APP_DIR="$DATA_HOME/creelbox"
 BIN_DIR="$HOME/.local/bin"
 DESKTOP_DIR="$DATA_HOME/applications"
 ICON_DIR="$DATA_HOME/icons/hicolor/256x256/apps"
@@ -40,15 +40,15 @@ info() { printf '\033[36m==>\033[0m %s\n' "$*"; }
 warn() { printf '\033[33mwarning:\033[0m %s\n' "$*" >&2; }
 
 uninstall() {
-  info "Removing Arroxy"
+  info "Removing Creelbox"
   rm -rf "$APP_DIR"
-  rm -f "$BIN_DIR/arroxy" \
-        "$DESKTOP_DIR/arroxy.desktop" \
-        "$ICON_DIR/arroxy.png"
+  rm -f "$BIN_DIR/creelbox" \
+        "$DESKTOP_DIR/creelbox.desktop" \
+        "$ICON_DIR/creelbox.png"
   if command -v update-desktop-database >/dev/null 2>&1; then
     update-desktop-database "$DESKTOP_DIR" >/dev/null 2>&1 || true
   fi
-  info "Done. Your downloads and settings in ~/.config/Arroxy were left alone."
+  info "Done. Your downloads and settings in ~/.config/Creelbox were left alone."
   exit 0
 }
 
@@ -67,22 +67,22 @@ case "$os" in
   Linux) ;;
   Darwin)
     die "This script is for Linux. On macOS install with:
-    brew install --cask antonio-orionus/arroxy/arroxy" ;;
+    brew install --cask MFayizE/creelbox/creelbox" ;;
   *) die "Unsupported OS: $os" ;;
 esac
 
-# ARROXY_FLATPAKREF points --flatpak at another repo; the test VM uses it for a
+# CREELBOX_FLATPAKREF points --flatpak at another repo; the test VM uses it for a
 # local arm64 repo, which is also why it lifts the x86_64-only check.
-FLATPAK_ID="io.github.antonio_orionus.Arroxy"
-FLATPAKREF="${ARROXY_FLATPAKREF:-https://antonio-orionus.github.io/Arroxy/flatpak/${FLATPAK_ID}.flatpakref}"
+FLATPAK_ID="io.github.MFayizE.Creelbox"
+FLATPAKREF="${CREELBOX_FLATPAKREF:-https://MFayizE.github.io/Creelbox/flatpak/${FLATPAK_ID}.flatpakref}"
 FLATPAK_REPO_URL="${FLATPAKREF%/*}/repo/"
 
 arch="$(uname -m)"
 case "$arch" in
   x86_64|amd64) ;;
   aarch64|arm64)
-    if [ "$mode" = appimage ] || [ -z "${ARROXY_FLATPAKREF:-}" ]; then
-      die "Arroxy publishes x86_64 Linux builds only, and this machine is $arch.
+    if [ "$mode" = appimage ] || [ -z "${CREELBOX_FLATPAKREF:-}" ]; then
+      die "Creelbox publishes x86_64 Linux builds only, and this machine is $arch.
     An x86_64 build cannot run here, so nothing was installed.
     Track ARM64 support: https://github.com/${REPO}/issues"
     fi ;;
@@ -139,7 +139,7 @@ install_flatpak() {
 
   # This installs for the current user; a system-wide copy would make two.
   if flatpak info --system "$FLATPAK_ID" >/dev/null 2>&1; then
-    die "Arroxy is already installed system-wide. Installing it for your user too would leave two copies.
+    die "Creelbox is already installed system-wide. Installing it for your user too would leave two copies.
     Remove the system copy first (your settings stay), then re-run:
       sudo flatpak uninstall --system $FLATPAK_ID"
   fi
@@ -148,7 +148,7 @@ install_flatpak() {
     origin="$(flatpak info --user --show-origin "$FLATPAK_ID")"
     origin_url="$(flatpak remotes --user --columns=name,url | awk -v r="$origin" '$1 == r {print $2}')"
     if [ "$origin_url" = "$FLATPAK_REPO_URL" ]; then
-      info "Arroxy is already installed from its Flatpak repo; updating it"
+      info "Creelbox is already installed from its Flatpak repo; updating it"
       flatpak update --user --noninteractive -y "$FLATPAK_ID"
       info "Done. From now on: flatpak update (or GNOME Software)."
       exit 0
@@ -158,27 +158,27 @@ install_flatpak() {
     # ("already installed", even with --reinstall). Pointing that remote at
     # the repo moves it in place: nothing is removed first, so a failed
     # download leaves the current copy working, and a re-run picks up here.
-    info "Moving the copy from an older .flatpak onto Arroxy's Flatpak repo (nothing is removed)"
-    key="$(fetch_out "${FLATPAKREF%/*}/arroxy.flatpakrepo" | sed -n 's/^GPGKey=//p')" || key=""
-    [ -n "$key" ] || die "Could not read the repo's signing key. Your current Arroxy is untouched; check your connection and re-run."
+    info "Moving the copy from an older .flatpak onto Creelbox's Flatpak repo (nothing is removed)"
+    key="$(fetch_out "${FLATPAKREF%/*}/creelbox.flatpakrepo" | sed -n 's/^GPGKey=//p')" || key=""
+    [ -n "$key" ] || die "Could not read the repo's signing key. Your current Creelbox is untouched; check your connection and re-run."
     printf '%s' "$key" | base64 -d | flatpak remote-modify --user --url="$FLATPAK_REPO_URL" --gpg-import=- --gpg-verify --enable "$origin" \
-      || die "Could not point the existing copy at the repo. Your current Arroxy is untouched."
+      || die "Could not point the existing copy at the repo. Your current Creelbox is untouched."
     flatpak update --user --noninteractive -y "$FLATPAK_ID" \
-      || die "The update from the repo failed. Your current Arroxy still works; re-run to try again."
+      || die "The update from the repo failed. Your current Creelbox still works; re-run to try again."
     info "Done. Your settings stayed, and from now on: flatpak update (or GNOME Software)."
     exit 0
   fi
 
-  info "Installing Arroxy from its Flatpak repo"
+  info "Installing Creelbox from its Flatpak repo"
   # The .flatpakref names Flathub as the runtime source; Flatpak adds it if
   # it is missing.
   flatpak install --user --noninteractive -y "$FLATPAKREF" \
     || die "Flatpak install failed. Check your connection and re-run, or install the .flatpak from:
     https://github.com/${REPO}/releases/latest"
 
-  info "Arroxy installed. It updates with: flatpak update (or GNOME Software)"
+  info "Creelbox installed. It updates with: flatpak update (or GNOME Software)"
   if [ "$fresh_flatpak" -eq 1 ]; then
-    warn "Flatpak was just installed: log out and back in for Arroxy to appear in your applications menu.
+    warn "Flatpak was just installed: log out and back in for Creelbox to appear in your applications menu.
     Until then, start it with:  flatpak run $FLATPAK_ID"
   else
     info "Launch it from your applications menu, or run: flatpak run $FLATPAK_ID"
@@ -226,24 +226,24 @@ info "Checksum OK"
 # --- install -----------------------------------------------------------------
 
 mkdir -p "$APP_DIR" "$BIN_DIR" "$DESKTOP_DIR" "$ICON_DIR"
-mv "$tmp/$APPIMAGE" "$APP_DIR/Arroxy.AppImage"
-chmod +x "$APP_DIR/Arroxy.AppImage"
-ln -sf "$APP_DIR/Arroxy.AppImage" "$BIN_DIR/arroxy"
+mv "$tmp/$APPIMAGE" "$APP_DIR/Creelbox.AppImage"
+chmod +x "$APP_DIR/Creelbox.AppImage"
+ln -sf "$APP_DIR/Creelbox.AppImage" "$BIN_DIR/creelbox"
 
 # Non-fatal: a missing icon costs a menu picture, not a working app.
 if fetch "$RAW/flatpak/icons/256x256.png" "$tmp/icon.png" 2>/dev/null; then
-  mv "$tmp/icon.png" "$ICON_DIR/arroxy.png"
+  mv "$tmp/icon.png" "$ICON_DIR/creelbox.png"
 else
   warn "Could not fetch the icon; the menu entry will use a generic one."
 fi
 
-cat > "$DESKTOP_DIR/arroxy.desktop" <<EOF
+cat > "$DESKTOP_DIR/creelbox.desktop" <<EOF
 [Desktop Entry]
 Type=Application
-Name=Arroxy
+Name=Creelbox
 Comment=Video and audio downloader for YouTube and 2000+ other sites
-Exec=$APP_DIR/Arroxy.AppImage %U
-Icon=arroxy
+Exec=$APP_DIR/Creelbox.AppImage %U
+Icon=creelbox
 Categories=Network;AudioVideo;
 Keywords=youtube;video;audio;download;media;mp4;mkv;subtitle;playlist;
 Terminal=false
@@ -253,7 +253,7 @@ if command -v update-desktop-database >/dev/null 2>&1; then
   update-desktop-database "$DESKTOP_DIR" >/dev/null 2>&1 || true
 fi
 
-info "Arroxy installed to $APP_DIR"
+info "Creelbox installed to $APP_DIR"
 
 # AppImages mount themselves through FUSE. fuse3 is enough (verified against
 # this AppImage's runtime) and ships by default on current desktop distros, so
@@ -264,13 +264,13 @@ if ! command -v fusermount3 >/dev/null 2>&1 && ! command -v fusermount >/dev/nul
     Install it:  sudo apt install fuse3   (Debian/Ubuntu)
                  sudo dnf install fuse3   (Fedora)
                  sudo pacman -S fuse3     (Arch)
-    Or run without mounting:  $APP_DIR/Arroxy.AppImage --appimage-extract-and-run"
+    Or run without mounting:  $APP_DIR/Creelbox.AppImage --appimage-extract-and-run"
 fi
 
 case ":${PATH}:" in
   *":$BIN_DIR:"*) ;;
-  *) warn "$BIN_DIR is not in your PATH — the \`arroxy\` command will not resolve.
+  *) warn "$BIN_DIR is not in your PATH — the \`creelbox\` command will not resolve.
     Add it with:  echo 'export PATH=\"\$HOME/.local/bin:\$PATH\"' >> ~/.profile" ;;
 esac
 
-info "Launch it from your applications menu, or run: arroxy"
+info "Launch it from your applications menu, or run: creelbox"

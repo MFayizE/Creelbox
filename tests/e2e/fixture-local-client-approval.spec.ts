@@ -4,10 +4,10 @@ import net from 'node:net'
 import path from 'node:path'
 import {expect, type Page, test} from '@playwright/test'
 import type {LocalClientsSnapshot} from '../../src/shared/localClients.js'
-import {CONTROL_DISCOVERY_FILE_NAME, type ControlDiscovery, controlDiscoverySchema, controlResponseEnvelopeSchema, handshakeClientProof, handshakeServerProof, parseControlResult} from '../../packages/arroxy-control/src/index.js'
+import {CONTROL_DISCOVERY_FILE_NAME, type ControlDiscovery, controlDiscoverySchema, controlResponseEnvelopeSchema, handshakeClientProof, handshakeServerProof, parseControlResult} from '../../packages/creelbox-control/src/index.js'
 import {withFixtureProductApp} from './fixtureProductE2E.js'
 
-// Risk: a program on this computer asks to use Arroxy, and only the user's
+// Risk: a program on this computer asks to use Creelbox, and only the user's
 // Allow lets it in; removing it later shuts it out at once. The run does not
 // allow clients on its own here: the spec answers through the window's own
 // IPC (window.appApi.localClients), as the approval screen will.
@@ -112,7 +112,7 @@ test('a local client waits for Allow, works once allowed, and is shut out once r
 	test.setTimeout(180_000)
 	let socketDir: string | null = null
 	try {
-		await withFixtureProductApp({manualClientApproval: true, userDataPrefix: 'arroxy-fixture-approval-user-', outputPrefix: 'arroxy-fixture-approval-out-'}, async ({page, userDataDir}) => {
+		await withFixtureProductApp({manualClientApproval: true, userDataPrefix: 'creelbox-fixture-approval-user-', outputPrefix: 'creelbox-fixture-approval-out-'}, async ({page, userDataDir}) => {
 			const discoveryFile = path.join(userDataDir, CONTROL_DISCOVERY_FILE_NAME)
 			await expect.poll(() => fs.existsSync(discoveryFile), {timeout: 30_000}).toBe(true)
 			const discovery = controlDiscoverySchema.parse(JSON.parse(fs.readFileSync(discoveryFile, 'utf8')))

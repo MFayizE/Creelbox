@@ -1,7 +1,7 @@
 // @vitest-environment node
 
 import {beforeEach, describe, expect, it} from 'vite-plus/test'
-import {CONTROL_METHOD_NAMES, type ControlMethod} from 'arroxy-control'
+import {CONTROL_METHOD_NAMES, type ControlMethod} from 'creelbox-control'
 import {makeItem} from '../shared/fixtures.js'
 import {context, errorOf, harness, resultOf, type Harness} from '../helpers/controlServiceHarness.js'
 

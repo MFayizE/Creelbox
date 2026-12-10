@@ -261,7 +261,7 @@ export interface FormatOption {
 	// What yt-dlp's notes say about the stream (AI-upscaled, damaged, 360°...).
 	markers?: FormatMarker[]
 	// yt-dlp's `preference`: the site marks a stream down (damaged, watermarked,
-	// a fallback copy). yt-dlp ranks it above everything else; so does Arroxy.
+	// a fallback copy). yt-dlp ranks it above everything else; so does Creelbox.
 	preference?: number
 	// yt-dlp's `quality`: how the site rates copies of the same height (Twitch's
 	// portrait crops are -2). Breaks ties at one height, as in yt-dlp's sort.
@@ -442,7 +442,7 @@ export interface PlaylistEntry {
 	// Inherited from the playlist probe, or set by this row's own hydration probe.
 	auth?: JobAuth
 	// Filename templates can name directories after {uploader} / {date}, and
-	// Arroxy renders those itself because it needs the path before downloading.
+	// Creelbox renders those itself because it needs the path before downloading.
 	// Sparse on flat playlist probes — an absent value collapses the folder.
 	uploader?: string // uploader → channel → creator → uploader_id, resolved at probe time
 	uploadDate?: string // raw yt-dlp upload_date (YYYYMMDD)
@@ -473,7 +473,7 @@ export interface ProbeInput {
 	// forces playlist enumeration.
 	playlistMode?: ProbePlaylistMode
 	// Probe-time scope for playlist/channel/search enumeration. Downloads still
-	// split into Arroxy queue items after this filtered flat probe.
+	// split into Creelbox queue items after this filtered flat probe.
 	playlistScope?: PlaylistScope
 	// Optional cancellation key: lets the caller abort exactly this probe
 	// later (probeCancel(key)) without touching other in-flight probes —

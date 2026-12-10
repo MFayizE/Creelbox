@@ -116,7 +116,7 @@ grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-7
 All share URLs use `encodeURIComponent`. Default share text comes from `i18next.t('share.defaultMessage')`. The shared URL is `WEBSITE_URL` from `@shared/constants`:
 
 ```ts
-import {WEBSITE_URL} from '@shared/constants.js' // 'https://arroxy.com/'
+import {WEBSITE_URL} from '@shared/constants.js' // 'https://creelbox.com/'
 ```
 
 External open uses `window.appApi.shell.openExternal(url)` (Electron IPC → OS default browser/handler) — **not** `window.open`.
@@ -135,7 +135,7 @@ Uses `navigator.clipboard.writeText(WEBSITE_URL)`. Renders `Copy` ↔ `CopyCheck
 | About dialog Share button (closes About on click) | `AboutDialog.tsx`   | `about-link-share`        | manual    |
 | Milestone modal (3rd / 25th / 100th download)     | `systemSlice.ts`    | (dialog renders directly) | automatic |
 
-The per-completed-item Share2 button was removed — beside a downloaded file the icon read as "share this file" rather than "share Arroxy".
+The per-completed-item Share2 button was removed — beside a downloaded file the icon read as "share this file" rather than "share Creelbox".
 
 ---
 
@@ -152,7 +152,7 @@ None. Share surfaces send no events; the app reports nothing but the daily anony
 Keys:
 
 ```
-share.title                  // dialog header — "Share Arroxy"
+share.title                  // dialog header — "Share Creelbox"
 share.description            // dialog subtitle
 share.copyLink               // copy-link button label
 share.copied                 // copy-link button label after click
@@ -167,7 +167,7 @@ Brand/platform names are **not** in the i18n machinery. Hardcoded in `SOCIAL_DES
 Default English message (line break preserved on Telegram/WhatsApp/Email/Mastodon/Bluesky/Threads; collapsed to space on X/Reddit/Facebook/LinkedIn):
 
 ```
-Arroxy — free, open-source video downloader for Windows, macOS & Linux. Works with YouTube, Vimeo, Twitch, and 2000+ sites.
+Creelbox — free, open-source video downloader for Windows, macOS & Linux. Works with YouTube, Vimeo, Twitch, and 2000+ sites.
 4K · HDR · MP3 · Shorts · Subtitles · SponsorBlock
 ```
 

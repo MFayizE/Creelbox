@@ -4,7 +4,7 @@ import fs from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import {afterEach, describe, expect, it} from 'vite-plus/test'
-import {CONTROL_DISCOVERY_FILE_NAME} from 'arroxy-control'
+import {CONTROL_DISCOVERY_FILE_NAME} from 'creelbox-control'
 import {readDiscoveryFile, writeDiscoveryFile} from '@main/control/socket/discoveryFile.js'
 import {startControlSocket} from '@main/control/socket/startControlSocket.js'
 import {fakeService, handshake, memoryRegistry, RawClient, silentLog, type SocketHarness, startHarness, tokenProof} from '../helpers/controlSocketHarness.js'
@@ -48,13 +48,13 @@ describe('startControlSocket', () => {
 
 	it.runIf(isWindows)('listens on a random named pipe', async () => {
 		const harness = await start()
-		expect(harness.socket.socketPath).toMatch(/^\\\\\.\\pipe\\arroxy-control-[0-9a-f]{16}$/)
+		expect(harness.socket.socketPath).toMatch(/^\\\\\.\\pipe\\creelbox-control-[0-9a-f]{16}$/)
 	})
 
 	it.skipIf(isWindows)('listens in a fresh owner-only folder under /tmp, the socket 0600', async () => {
 		const harness = await start()
 		const {socketPath} = harness.socket
-		expect(socketPath).toMatch(/^\/tmp\/arroxy-[A-Za-z0-9]{6}\/control\.sock$/)
+		expect(socketPath).toMatch(/^\/tmp\/creelbox-[A-Za-z0-9]{6}\/control\.sock$/)
 		expect((await fs.stat(path.dirname(socketPath))).mode & 0o777).toBe(0o700)
 		expect((await fs.lstat(socketPath)).mode & 0o777).toBe(0o600)
 		expect((await fs.stat(path.join(harness.userDataDir, CONTROL_DISCOVERY_FILE_NAME))).mode & 0o777).toBe(0o600)
@@ -74,7 +74,7 @@ describe('startControlSocket', () => {
 
 	it.skipIf(isWindows)('removes the folder a crashed launch left, then starts afresh', async () => {
 		const userDataDir = await tempDir()
-		const staleDir = await fs.mkdtemp('/tmp/arroxy-')
+		const staleDir = await fs.mkdtemp('/tmp/creelbox-')
 		cleanups.push(() => fs.rm(staleDir, {recursive: true, force: true}))
 		await fs.writeFile(path.join(staleDir, 'control.sock'), '')
 		await writeDiscoveryFile(userDataDir, {socketPath: path.join(staleDir, 'control.sock'), token: 'old', version: '1.0.0', startedAt: 1})
@@ -111,7 +111,7 @@ describe('startControlSocket', () => {
 
 	it('refuses to start where no socket can be reached, writing nothing', async () => {
 		const userDataDir = await tempDir()
-		const socket = await startControlSocket({userDataDir, appVersion: '9.9.9', platform: 'linux', env: {FLATPAK_ID: 'io.github.antonio_orionus.Arroxy'}, service: fakeService(), approvals: await memoryRegistry(), bootId: 'b', log: silentLog()})
+		const socket = await startControlSocket({userDataDir, appVersion: '9.9.9', platform: 'linux', env: {FLATPAK_ID: 'io.github.MFayizE.Creelbox'}, service: fakeService(), approvals: await memoryRegistry(), bootId: 'b', log: silentLog()})
 		expect(socket).toBeNull()
 		expect(await fs.readdir(userDataDir)).toEqual([])
 	})

@@ -16,7 +16,7 @@ test('Electron queue controls handle hold, priority, cancel, pause queue, and re
 	test.setTimeout(180_000)
 	const [firstId, secondId, thirdId] = FIXTURE_VIDEO_IDS
 
-	await withFixtureProductApp({behavior: {mediaSlowIds: [firstId, secondId, thirdId]}, userDataPrefix: 'arroxy-fixture-controls-user-', outputPrefix: 'arroxy-fixture-controls-out-'}, async ({app, page, fixtureServer, urls, queue, files}) => {
+	await withFixtureProductApp({behavior: {mediaSlowIds: [firstId, secondId, thirdId]}, userDataPrefix: 'creelbox-fixture-controls-user-', outputPrefix: 'creelbox-fixture-controls-out-'}, async ({app, page, fixtureServer, urls, queue, files}) => {
 		await startBulkFromClipboard(page, app, [firstId, secondId, thirdId].map(urls.video).join('\n'))
 		await expect(page.locator('[data-testid="bulk-url-valid-count"]')).toContainText('3')
 		await page.locator('[data-testid="bulk-url-confirm"]').click()
@@ -60,7 +60,7 @@ test('Electron metadata failure surfaces retry and recovers', async () => {
 	test.setTimeout(120_000)
 	const videoId = FIXTURE_VIDEO_IDS[3]
 
-	await withFixtureProductApp({behavior: {metadataFailureIds: [videoId]}, userDataPrefix: 'arroxy-fixture-metadata-retry-user-', outputPrefix: 'arroxy-fixture-metadata-retry-out-'}, async ({page, fixtureServer, urls}) => {
+	await withFixtureProductApp({behavior: {metadataFailureIds: [videoId]}, userDataPrefix: 'creelbox-fixture-metadata-retry-user-', outputPrefix: 'creelbox-fixture-metadata-retry-out-'}, async ({page, fixtureServer, urls}) => {
 		await page.locator('[data-testid="profiles-main-input"]').fill(urls.video(videoId))
 		await page.locator('[data-testid="profiles-interactive-download"]').click()
 		await expect(page.locator('[data-testid="step-error"]')).toBeVisible({timeout: 60_000})
@@ -80,7 +80,7 @@ test('Electron media failure can be retried to a completed output file', async (
 	test.setTimeout(160_000)
 	const videoId = FIXTURE_VIDEO_IDS[4]
 
-	await withFixtureProductApp({behavior: {mediaFailureIds: [videoId]}, userDataPrefix: 'arroxy-fixture-media-retry-user-', outputPrefix: 'arroxy-fixture-media-retry-out-'}, async ({page, fixtureServer, queue, files}) => {
+	await withFixtureProductApp({behavior: {mediaFailureIds: [videoId]}, userDataPrefix: 'creelbox-fixture-media-retry-user-', outputPrefix: 'creelbox-fixture-media-retry-out-'}, async ({page, fixtureServer, queue, files}) => {
 		await prepareSingleReview(page, videoId)
 		await page.locator('[data-testid="btn-download"]').click()
 		await queue.expectStatus('Fixture Video 5', 'error', 90_000)
@@ -106,13 +106,13 @@ test('Electron download into a read-only folder fails before transfer and retrie
 	test.setTimeout(160_000)
 	const videoId = FIXTURE_VIDEO_IDS[6]
 
-	await withFixtureProductApp({userDataPrefix: 'arroxy-fixture-readonly-user-', outputPrefix: 'arroxy-fixture-readonly-out-'}, async ({page, outputDir, fixtureServer, queue, files}) => {
+	await withFixtureProductApp({userDataPrefix: 'creelbox-fixture-readonly-user-', outputPrefix: 'creelbox-fixture-readonly-out-'}, async ({page, outputDir, fixtureServer, queue, files}) => {
 		await prepareSingleReview(page, videoId)
 		fs.chmodSync(outputDir, 0o555)
 		try {
 			await page.locator('[data-testid="btn-download"]').click()
 			await queue.expectStatus('Fixture Video 7', 'error', 90_000)
-			await expect(queue.cardByTitle('Fixture Video 7').getByTestId('queue-error-msg')).toContainText("Arroxy can't write to the download folder")
+			await expect(queue.cardByTitle('Fixture Video 7').getByTestId('queue-error-msg')).toContainText("Creelbox can't write to the download folder")
 			expect(fixtureServer.telemetry().requests.some(request => isMediaRequestFor(videoId, request))).toBe(false)
 			expect(files.listRecursive()).toEqual([])
 		} finally {
@@ -127,7 +127,7 @@ test('Electron download into a read-only folder fails before transfer and retrie
 
 // Risk: yt-dlp expands `$NAME`, `${NAME}`, `%NAME%` and `~` in every path it
 // is given, and --paths has no escape on POSIX, so a download folder named
-// after a set variable sent the files to another folder while Arroxy looked
+// after a set variable sent the files to another folder while Creelbox looked
 // for them in this one. yt-dlp now runs inside the folder and no folder text
 // reaches its argv: the download must land here, under the name as typed.
 // PATH and HOME are set on every platform the suite runs on.
@@ -135,7 +135,7 @@ test('Electron download into a folder named after variables lands in that folder
 	test.setTimeout(120_000)
 	const videoId = FIXTURE_VIDEO_IDS[7]
 
-	await withFixtureProductApp({userDataPrefix: 'arroxy-fixture-expand-user-', outputPrefix: 'arroxy-fixture-${PATH} $HOME %PATH% ~u-out-'}, async ({page, outputDir, queue, files}) => {
+	await withFixtureProductApp({userDataPrefix: 'creelbox-fixture-expand-user-', outputPrefix: 'creelbox-fixture-${PATH} $HOME %PATH% ~u-out-'}, async ({page, outputDir, queue, files}) => {
 		expect(path.basename(outputDir)).toContain('${PATH} $HOME %PATH% ~u')
 		await prepareSingleReview(page, videoId)
 		await page.locator('[data-testid="btn-download"]').click()
@@ -149,7 +149,7 @@ test('Electron split media failure preserves temp artifacts and retries from res
 	const videoId = SPLIT_MEDIA_VIDEO_ID
 	const title = 'Fixture Video 11'
 
-	await withFixtureProductApp({behavior: {mediaFormatTruncateIds: [`${videoId}:140`]}, userDataPrefix: 'arroxy-fixture-split-resume-user-', outputPrefix: 'arroxy-fixture-split-resume-out-'}, async ({page, fixtureServer, queue, files}) => {
+	await withFixtureProductApp({behavior: {mediaFormatTruncateIds: [`${videoId}:140`]}, userDataPrefix: 'creelbox-fixture-split-resume-user-', outputPrefix: 'creelbox-fixture-split-resume-out-'}, async ({page, fixtureServer, queue, files}) => {
 		await prepareSingleReview(page, videoId)
 		await page.locator('[data-testid="btn-download"]').click()
 		await queue.expectStatus(title, 'error', 120_000)
@@ -194,7 +194,7 @@ test('Electron sidecar subtitle failure completes the video with a subtitle warn
 	test.setTimeout(160_000)
 	const videoId = FIXTURE_VIDEO_IDS[5]
 
-	await withFixtureProductApp({behavior: {subtitleFailureIds: [videoId]}, userDataPrefix: 'arroxy-fixture-subtitle-soft-user-', outputPrefix: 'arroxy-fixture-subtitle-soft-out-'}, async ({page, fixtureServer, queue, files}) => {
+	await withFixtureProductApp({behavior: {subtitleFailureIds: [videoId]}, userDataPrefix: 'creelbox-fixture-subtitle-soft-user-', outputPrefix: 'creelbox-fixture-subtitle-soft-out-'}, async ({page, fixtureServer, queue, files}) => {
 		await prepareSingleReview(page, videoId, 'english')
 		await page.locator('[data-testid="btn-download"]').click()
 		await queue.expectStatus('Fixture Video 6', 'done', 120_000)
@@ -215,7 +215,7 @@ test('Electron quick download flags a download YouTube limited below the profile
 	test.setTimeout(160_000)
 	const controlId = FIXTURE_VIDEO_IDS[8]
 
-	await withFixtureProductApp({userDataPrefix: 'arroxy-fixture-quality-limit-user-', outputPrefix: 'arroxy-fixture-quality-limit-out-'}, async ({page, fixtureServer, urls, queue, files}) => {
+	await withFixtureProductApp({userDataPrefix: 'creelbox-fixture-quality-limit-user-', outputPrefix: 'creelbox-fixture-quality-limit-out-'}, async ({page, fixtureServer, urls, queue, files}) => {
 		await expect(page.locator('[data-testid="profiles-active-profile-card"]')).toContainText('720p')
 		const quickDownload = page.locator('[data-testid="profiles-quick-download"]')
 		for (const videoId of [SABR_LIMITED_VIDEO_ID, controlId]) {
@@ -245,7 +245,7 @@ test('Electron quick download flags a download YouTube limited below the profile
 // withholds 720p for ARX14 only when yt-dlp got cookies, and for ARX13 always.
 test('Electron quick download retries a cookie-limited download without cookies and remembers the verdict', async () => {
 	test.setTimeout(200_000)
-	const cookiesDir = fs.mkdtempSync(path.join(os.tmpdir(), 'arroxy-fixture-cookies-'))
+	const cookiesDir = fs.mkdtempSync(path.join(os.tmpdir(), 'creelbox-fixture-cookies-'))
 	const cookiesPath = path.join(cookiesDir, 'cookies.txt')
 	fs.writeFileSync(cookiesPath, '# Netscape HTTP Cookie File\n')
 	try {
@@ -255,8 +255,8 @@ test('Electron quick download retries a cookie-limited download without cookies 
 					settings.common.cookiesMode = 'file'
 					settings.common.cookiesPath = cookiesPath
 				},
-				userDataPrefix: 'arroxy-fixture-cookieless-user-',
-				outputPrefix: 'arroxy-fixture-cookieless-out-'
+				userDataPrefix: 'creelbox-fixture-cookieless-user-',
+				outputPrefix: 'creelbox-fixture-cookieless-out-'
 			},
 			async ({page, fixtureServer, urls, queue, files}) => {
 				const quickDownload = page.locator('[data-testid="profiles-quick-download"]')
@@ -301,7 +301,7 @@ test('Electron paused active fixture download resumes after app relaunch', async
 	test.setTimeout(180_000)
 	const videoId = FIXTURE_VIDEO_IDS[6]
 
-	await withFixtureProductApp({behavior: {mediaSlowIds: [videoId]}, userDataPrefix: 'arroxy-fixture-restart-user-', outputPrefix: 'arroxy-fixture-restart-out-'}, async ({page, fixtureServer, queue, files, relaunch}) => {
+	await withFixtureProductApp({behavior: {mediaSlowIds: [videoId]}, userDataPrefix: 'creelbox-fixture-restart-user-', outputPrefix: 'creelbox-fixture-restart-out-'}, async ({page, fixtureServer, queue, files, relaunch}) => {
 		await prepareSingleReview(page, videoId)
 		await page.locator('[data-testid="btn-download"]').click()
 		await queue.expectStatus('Fixture Video 7', 'running', 60_000)
@@ -328,13 +328,13 @@ for (const when of ['running', 'paused-active'] as const) {
 		const videoId = FIXTURE_VIDEO_IDS[when === 'running' ? 7 : 8]
 		const title = `Fixture Video ${when === 'running' ? 8 : 9}`
 
-		await withFixtureProductApp({behavior: {mediaSlowIds: [videoId]}, userDataPrefix: 'arroxy-fixture-cancel-part-user-', outputPrefix: 'arroxy-fixture-cancel-part-out-'}, async ({page, queue, files}) => {
+		await withFixtureProductApp({behavior: {mediaSlowIds: [videoId]}, userDataPrefix: 'creelbox-fixture-cancel-part-user-', outputPrefix: 'creelbox-fixture-cancel-part-out-'}, async ({page, queue, files}) => {
 			await prepareSingleReview(page, videoId)
 			await page.locator('[data-testid="btn-download"]').click()
 			await queue.expectStatus(title, 'running', 60_000)
 
 			// The job's folder (a profile may add a subfolder) is the one holding its temp folder.
-			const tempMarker = `${path.sep}.arroxy-temp${path.sep}`
+			const tempMarker = `${path.sep}.creelbox-temp${path.sep}`
 			let jobFolder = ''
 			await expect
 				.poll(
@@ -377,8 +377,8 @@ for (const kind of ['video', 'subtitles-only'] as const) {
 		await withFixtureProductApp(
 			{
 				behavior: {subtitleSlowIds: [videoId]},
-				userDataPrefix: 'arroxy-fixture-cancel-subs-user-',
-				outputPrefix: 'arroxy-fixture-cancel-subs-out-',
+				userDataPrefix: 'creelbox-fixture-cancel-subs-user-',
+				outputPrefix: 'creelbox-fixture-cancel-subs-out-',
 				settings: settings => {
 					if (kind === 'subtitles-only') {
 						settings.profiles.active = {kind: 'builtin', id: 'subtitles-only'}
@@ -397,13 +397,13 @@ for (const kind of ['video', 'subtitles-only'] as const) {
 				// The track in progress sits in the job's temp folder.
 				const partial = () => files.listRecursive().find(file => file.endsWith('.vtt.part'))
 				await expect.poll(partial, {timeout: 120_000}).toBeDefined()
-				expect(partial()).toContain(`${path.sep}.arroxy-temp${path.sep}`)
+				expect(partial()).toContain(`${path.sep}.creelbox-temp${path.sep}`)
 
 				await queue.action(title, 'cancel')
 				await queue.expectStatus(title, 'cancelled', 60_000)
 
 				// No partial file and no temp folder is left, nor any subtitle file.
-				await expect.poll(() => files.listRecursive().filter(file => file.endsWith('.part') || file.includes(`${path.sep}.arroxy-temp${path.sep}`) || /\.(vtt|srt)$/.test(file)), {timeout: 30_000}).toEqual([])
+				await expect.poll(() => files.listRecursive().filter(file => file.endsWith('.part') || file.includes(`${path.sep}.creelbox-temp${path.sep}`) || /\.(vtt|srt)$/.test(file)), {timeout: 30_000}).toEqual([])
 			}
 		)
 	})

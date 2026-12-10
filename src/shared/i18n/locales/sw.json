@@ -3,7 +3,7 @@
 		"button": "Kuhusu",
 		"githubLink": "GitHub",
 		"licenseLine": "GPLv3 · na Antonio Orionus",
-		"openTitle": "Kuhusu Arroxy",
+		"openTitle": "Kuhusu Creelbox",
 		"tagline": "Kipakua cha haraka na rahisi kwa YouTube na tovuti nyingine 2000+.",
 		"thirdPartyNotices": "Tazama notisi za wengine",
 		"websiteLink": "Tovuti"
@@ -17,7 +17,7 @@
 	},
 	"app": {
 		"feedback": "Maoni",
-		"feedbackNudge": "Unafurahia Arroxy? Ningependa kusikia kutoka kwako! 💬",
+		"feedbackNudge": "Unafurahia Creelbox? Ningependa kusikia kutoka kwako! 💬",
 		"logs": "Kumbukumbu",
 		"saveDiagnostics": "Hifadhi faili la uchunguzi",
 		"saveDiagnosticsDescription": "Huweka kumbukumbu na maelezo ya programu katika faili moja ndani ya folda ya Downloads, tayari kuambatishwa kwenye issue ya GitHub. Jina la folda yako ya mtumiaji huondolewa; viungo na majina ya video hubaki.",
@@ -37,14 +37,14 @@
 	},
 	"dialogs": {
 		"closeToTray": {
-			"detail": "Arroxy inaendelea kufanya kazi na kukamilisha vipakuzi vinavyofanya kazi. Badilisha hii baadaye katika mipangilio ya Hali ya juu.",
+			"detail": "Creelbox inaendelea kufanya kazi na kukamilisha vipakuzi vinavyofanya kazi. Badilisha hii baadaye katika mipangilio ya Hali ya juu.",
 			"hide": "Ficha kwenye tray",
-			"message": "Ficha Arroxy kwenye tray ya mfumo ukifunga?",
+			"message": "Ficha Creelbox kwenye tray ya mfumo ukifunga?",
 			"quit": "Toka",
 			"remember": "Usiulize tena"
 		},
 		"quitWithActiveDownloads": {
-			"continueDetail": "Foleni yako huhifadhiwa, na vipakuliwa huendelea ulipoishia utakapofungua Arroxy tena.",
+			"continueDetail": "Foleni yako huhifadhiwa, na vipakuliwa huendelea ulipoishia utakapofungua Creelbox tena.",
 			"keep": "Endelea Kupakua",
 			"message_one": "Upakuaji {{count}} unaendelea",
 			"message_other": "Vipakuzi {{count}} vinavyoendelea",
@@ -52,7 +52,7 @@
 		},
 		"rendererCrashed": {
 			"detail": "Mchakato wa uonyeshaji umeanguka ({{reason}}). Pakia upya ujaribu tena.",
-			"message": "Arroxy imekutana na tatizo",
+			"message": "Creelbox imekutana na tatizo",
 			"quit": "Toka",
 			"reload": "Pakia upya"
 		}
@@ -60,35 +60,35 @@
 	"donate": {
 		"copied": "Imenakiliwa!",
 		"copyAddress": "Nakili anwani",
-		"description": "Arroxy ni bure na chanzo huria, bila matangazo wala mpango wa kulipia. Michango ni ya hiari na haitoi ushawishi wowote kwenye ramani ya maendeleo.",
+		"description": "Creelbox ni bure na chanzo huria, bila matangazo wala mpango wa kulipia. Michango ni ya hiari na haitoi ushawishi wowote kwenye ramani ya maendeleo.",
 		"footerLabel": "Changia",
-		"footerTooltip": "Saidia Arroxy",
+		"footerTooltip": "Saidia Creelbox",
 		"qrAlt": "Msimbo wa QR wa anwani ya mchango ya {{coin}}",
-		"title": "Saidia Arroxy",
+		"title": "Saidia Creelbox",
 		"warning": "Malipo ya kripto hayawezi kurudishwa. Tuma kwa mtandao ulioonyeshwa pekee na linganisha anwani nzima."
 	},
 	"errors": {
 		"noSubtitlesIn": "Video hii haina manukuu katika lugha: {{languages}}.",
 		"ytdlp": {
 			"ageRestricted": "Video hii ina kikwazo cha umri na haiwezi kupakuliwa bila akaunti iliyoingia.",
-			"botBlock": "Ulinzi wa boti wa tovuti umesimamisha upakuaji huu. Subiri kidogo kisha ujaribu tena, au pakua video chache kwa wakati mmoja. Ikiwa itaendelea kushindwa, hii inaweza kuwa mabadiliko ya muda upande wa tovuti — Arroxy husasisha injini yake ya upakuaji wakati wa uzinduzi, kwa hivyo marekebisho yatafika kiotomatiki mara yakitolewa.",
-			"chunkTransferFailure": "Seva iliendelea kukatiza upakuaji katikati, na Arroxy ilikata tamaa baada ya kujaribu tena. Hii hutokea zaidi kwa muundo mkubwa wa video (4K HDR / VP9 ya bitrate ya juu). Jaribu tena, badilisha mtandao/VPN, au chagua muundo wa ubora wa chini.",
-			"drmProtected": "Video hii inalindwa na DRM. Arroxy haiwezi kuondoa DRM, kwa hivyo faili haiwezi kupakuliwa.",
+			"botBlock": "Ulinzi wa boti wa tovuti umesimamisha upakuaji huu. Subiri kidogo kisha ujaribu tena, au pakua video chache kwa wakati mmoja. Ikiwa itaendelea kushindwa, hii inaweza kuwa mabadiliko ya muda upande wa tovuti — Creelbox husasisha injini yake ya upakuaji wakati wa uzinduzi, kwa hivyo marekebisho yatafika kiotomatiki mara yakitolewa.",
+			"chunkTransferFailure": "Seva iliendelea kukatiza upakuaji katikati, na Creelbox ilikata tamaa baada ya kujaribu tena. Hii hutokea zaidi kwa muundo mkubwa wa video (4K HDR / VP9 ya bitrate ya juu). Jaribu tena, badilisha mtandao/VPN, au chagua muundo wa ubora wa chini.",
+			"drmProtected": "Video hii inalindwa na DRM. Creelbox haiwezi kuondoa DRM, kwa hivyo faili haiwezi kupakuliwa.",
 			"formatUnavailable": "Video hii haitoi tena umbizo ulilochagua. Bandika kiungo tena na uchague kutoka kwenye miundo inayotolewa sasa.",
 			"geoBlocked": "Video hii haipatikani katika eneo lako.",
 			"ipBlock": "Tovuti inazuia maombi kutoka kwa muunganisho huu. Jaribu tena baadaye.",
 			"loginRequired": "Video hii inahitaji akaunti iliyoingia.",
-			"missingDependency": "Arroxy haikuweza kupata FFmpeg wala FFprobe. Endesha usanidi tena au weka eneo la FFmpeg, kisha jaribu kupakua tena.",
+			"missingDependency": "Creelbox haikuweza kupata FFmpeg wala FFprobe. Endesha usanidi tena au weka eneo la FFmpeg, kisha jaribu kupakua tena.",
 			"network": "Hitilafu ya mtandao. Angalia muunganisho wako na ujaribu tena.",
 			"noSubtitles": "Video hii haina manukuu katika lugha zilizoombwa.",
 			"outOfDiskSpace": "Nafasi ya diski haitoshi. Futa nafasi na ujaribu tena.",
-			"outputNotWritable": "Arroxy haiwezi kuandika kwenye folda ya vipakuliwa. Huenda ni ya kusoma tu, iko kwenye diski iliyofungwa, au imezuiwa na mipangilio ya faragha ya mfumo wako. Chagua folda nyingine au ruhusu ufikiaji, kisha ujaribu tena.",
-			"parse": "Haikuwezekana kuchanganua jibu kutoka tovuti. Tovuti inaweza kuwa imebadilisha jinsi inavyotoa video. Arroxy husasisha injini yake ya upakuaji wakati wa uzinduzi — jaribu tena baada ya dakika chache marekebisho yatakapotolewa.",
+			"outputNotWritable": "Creelbox haiwezi kuandika kwenye folda ya vipakuliwa. Huenda ni ya kusoma tu, iko kwenye diski iliyofungwa, au imezuiwa na mipangilio ya faragha ya mfumo wako. Chagua folda nyingine au ruhusu ufikiaji, kisha ujaribu tena.",
+			"parse": "Haikuwezekana kuchanganua jibu kutoka tovuti. Tovuti inaweza kuwa imebadilisha jinsi inavyotoa video. Creelbox husasisha injini yake ya upakuaji wakati wa uzinduzi — jaribu tena baada ya dakika chache marekebisho yatakapotolewa.",
 			"postprocessFailure": "Upakuaji ulimalizika, lakini uchakataji wa baadaye (kuunganisha / mux / kubadilisha) ulishindwa. Mara nyingi hili ni tatizo la muda la ffmpeg — jaribu tena, na ikiendelea, jaribu mchanganyiko tofauti wa muundo.",
 			"rateLimit": "Tovuti inazuia maombi kutoka kwa muunganisho huu.",
 			"unavailable": "Video hii haipatikani — inaweza kuwa ya kibinafsi, imefutwa, au imezuiwa kwa mkoa.",
 			"unknown": "Upakuaji umeshindwa. Tazama matokeo ghafi hapa chini.",
-			"unsupportedUrl": "Arroxy haitumii URL hii. Jaribu kiungo kutoka tovuti nyingine."
+			"unsupportedUrl": "Creelbox haitumii URL hii. Jaribu kiungo kutoka tovuti nyingine."
 		}
 	},
 	"explore": {
@@ -132,9 +132,9 @@
 		"notice": {
 			"body": "Tafuta video kwenye YouTube au tovuti nyingine yoyote na uipakue kutoka hapa — bila kunakili viungo. Ingia kwenye tovuti hapa ili kupakua video zinazohitaji akaunti.",
 			"continue": "Endelea",
-			"riskBody": "Tovuti kama YouTube zinaweza kuweka alama — na wakati mwingine kupiga marufuku — akaunti zinazotumiwa na zana za kupakua kama Arroxy. Tumia akaunti usiyojali kuipoteza, si akaunti yako kuu.",
+			"riskBody": "Tovuti kama YouTube zinaweza kuweka alama — na wakati mwingine kupiga marufuku — akaunti zinazotumiwa na zana za kupakua kama Creelbox. Tumia akaunti usiyojali kuipoteza, si akaunti yako kuu.",
 			"riskTitle": "Ingia kwa akaunti ya pili",
-			"title": "Vinjari wavuti ndani ya Arroxy"
+			"title": "Vinjari wavuti ndani ya Creelbox"
 		},
 		"nudge": {
 			"browser": "Upakuaji hutumia vidakuzi vya kivinjari chako, si kuingia kwako kwenye Gundua.",
@@ -144,7 +144,7 @@
 			"useExplore": "Tumia kuingia kwenye Gundua"
 		},
 		"settings": {
-			"description": "Vinjari YouTube au tovuti nyingine yoyote ndani ya Arroxy, na uingie kwa video zinazohitaji akaunti.",
+			"description": "Vinjari YouTube au tovuti nyingine yoyote ndani ya Creelbox, na uingie kwa video zinazohitaji akaunti.",
 			"idleUnload": "Achilia kumbukumbu ukiwa mbali",
 			"idleUnloadDescription": "Baada ya dakika 5 kwenye kichupo kingine, hufunga ukurasa wa mwanzo au wa utafutaji wa YouTube. Ukirudi, hupakiwa upya, jambo linalochukua sekunde chache.",
 			"searchEngine": "Injini ya utafutaji",
@@ -226,7 +226,7 @@
 			"too-long": "Kiolezo ni kirefu mno.",
 			"unknown-token": "Tokeni isiyojulikana {{token}}."
 		},
-		"idEndingWarning": "Malizia jina kwa [{id}] ili Arroxy iweze kutambua vipengee vya playlist vilivyopakuliwa tayari na kutengeneza orodha za .m3u.",
+		"idEndingWarning": "Malizia jina kwa [{id}] ili Creelbox iweze kutambua vipengee vya playlist vilivyopakuliwa tayari na kutengeneza orodha za .m3u.",
 		"label": "Kiolezo cha jina la faili",
 		"m3uDisabledIdEnding": "Haipatikani kwa sababu kiolezo chako cha jina la faili hakiishii kwa [{id}] au kinapanga vipakuliwa katika folda.",
 		"previewPlaylist": "Katika orodha ya kucheza",
@@ -258,12 +258,12 @@
 		"folderSelectFailed": "Haikuweza kufungua kichagua folda.",
 		"hotkey": {
 			"alreadyQueued": "Tayari lipo kwenye foleni — hakuna nakala iliyooongezwa",
-			"cookiesSetup": "Maliza kusanidi vidakuzi katika Arroxy, kisha jaribu tena",
+			"cookiesSetup": "Maliza kusanidi vidakuzi katika Creelbox, kisha jaribu tena",
 			"invalidClipboard": "Hakuna kiungo kwenye ubao wa kunakili — nakili moja kwanza",
-			"multipleUrls": "Viungo vingi vimenakiliwa — tumia “URL nyingi” katika Arroxy",
-			"needsReview": "Kiungo hicho kinahitaji chaguo lako — tazama Vipakuliwa katika Arroxy",
+			"multipleUrls": "Viungo vingi vimenakiliwa — tumia “URL nyingi” katika Creelbox",
+			"needsReview": "Kiungo hicho kinahitaji chaguo lako — tazama Vipakuliwa katika Creelbox",
 			"queued": "Pakio limeongezwa kutoka kwenye ubao wa kunakili",
-			"submissionFailed": "Kiungo hicho hakiweza kuongezwa — jaribu tena katika Arroxy"
+			"submissionFailed": "Kiungo hicho hakiweza kuongezwa — jaribu tena katika Creelbox"
 		},
 		"playlistFolderRejected": "Folda hiyo haiwezi kutumika kwa orodha hii ya kucheza.",
 		"queue": {
@@ -430,7 +430,7 @@
 			"statusRunning": "Inapakua",
 			"subtitleLanguagesMissing": "Hakuna manukuu katika lugha: {{languages}}",
 			"waitingForSite": "Inasubiri {{site}} hadi {{time}}",
-			"waitingHint": "{{site}} inabana maombi kutoka kwa muunganisho huu. Arroxy itapata maelezo ya kiungo hiki baada ya {{time}}, ili kikomo kiondoke."
+			"waitingHint": "{{site}} inabana maombi kutoka kwa muunganisho huu. Creelbox itapata maelezo ya kiungo hiki baada ya {{time}}, ili kikomo kiondoke."
 		},
 		"listOffer": {
 			"dismiss": "Funga",
@@ -489,7 +489,7 @@
 		"continue": "Endelea",
 		"description": "Unatumia sasisho jipya. Haya ndiyo mambo muhimu.",
 		"fullNotes": "Maelezo kamili ya toleo ↗",
-		"title": "Nini kipya katika Arroxy {{version}}"
+		"title": "Nini kipya katika Creelbox {{version}}"
 	},
 	"repair": {
 		"actions": {
@@ -508,12 +508,12 @@
 				"title": "Zana haifanyi kazi vizuri"
 			},
 			"blockedOrQuarantined": {
-				"body": "Ruhusu Arroxy kwenye antivirus au SmartScreen yako, kisha jaribu tena.",
+				"body": "Ruhusu Creelbox kwenye antivirus au SmartScreen yako, kisha jaribu tena.",
 				"title": "Antivirus yako imezuia zana"
 			},
 			"downloadFailed": {
 				"body": "Angalia muunganisho wako wa intaneti, kisha jaribu tena.",
-				"title": "Imeshindwa kupakua kinachohitajika na Arroxy"
+				"title": "Imeshindwa kupakua kinachohitajika na Creelbox"
 			},
 			"extractFailed": {
 				"body": "Jaribu tena ili kuipakua upya.",
@@ -529,7 +529,7 @@
 			},
 			"permissionDenied": {
 				"body": "Jaribu tena. Ikiendelea kushindwa, chagua nakala unayoiamini hapa chini.",
-				"title": "Mfumo wako hauruhusu Arroxy kuendesha zana"
+				"title": "Mfumo wako hauruhusu Creelbox kuendesha zana"
 			},
 			"spawnFailed": {
 				"body": "Jaribu tena. Ikiendelea kushindwa, chagua nakala inayofanya kazi hapa chini.",
@@ -558,12 +558,12 @@
 			"winget": "Inasakinisha kwa WinGet… Hii inaweza kuchukua dakika chache."
 		},
 		"manual": {
-			"intro": "Elekeza Arroxy kwenye nakala ulizonazo tayari, au zisakinishe kwa njia nyingine.",
+			"intro": "Elekeza Creelbox kwenye nakala ulizonazo tayari, au zisakinishe kwa njia nyingine.",
 			"linuxHint": "Unaweza pia kusakinisha yt-dlp na ffmpeg kwa kidhibiti cha vifurushi, kisha ubofye Jaribu tena.",
 			"toggle": "Sanidi mwenyewe"
 		},
 		"stopped": {
-			"body": "Jaribu tena, au elekeza Arroxy kwenye zana ulizonazo tayari hapa chini.",
+			"body": "Jaribu tena, au elekeza Creelbox kwenye zana ulizonazo tayari hapa chini.",
 			"title": "Usanidi umesimamishwa"
 		},
 		"title": "Usanidi unahitaji msaada wako"
@@ -672,12 +672,12 @@
 	"share": {
 		"copied": "Imenakiliwa!",
 		"copyLink": "Nakili kiungo",
-		"defaultMessage": "Arroxy — Kipakuzi cha video cha chanzo wazi cha bure kwa Windows, macOS na Linux. Hufanya kazi na YouTube, Vimeo, Twitch na tovuti 2000+.\n4K · HDR · MP3 · Shorts · Subtitles · SponsorBlock",
-		"description": "Arroxy ni ya bure na chanzo wazi. Kushiriki husaidia watu wengi zaidi kuigundua.",
+		"defaultMessage": "Creelbox — Kipakuzi cha video cha chanzo wazi cha bure kwa Windows, macOS na Linux. Hufanya kazi na YouTube, Vimeo, Twitch na tovuti 2000+.\n4K · HDR · MP3 · Shorts · Subtitles · SponsorBlock",
+		"description": "Creelbox ni ya bure na chanzo wazi. Kushiriki husaidia watu wengi zaidi kuigundua.",
 		"footerLabel": "Shiriki",
-		"footerTooltip": "Shiriki Arroxy",
-		"shareAction": "Shiriki Arroxy",
-		"title": "Shiriki Arroxy"
+		"footerTooltip": "Shiriki Creelbox",
+		"shareAction": "Shiriki Creelbox",
+		"title": "Shiriki Creelbox"
 	},
 	"splash": {
 		"cancel": "Una tatizo? Sanidi mwenyewe",
@@ -695,7 +695,7 @@
 				"unpackingEngine": "Inafungua injini ya upakuaji"
 			},
 			"title": {
-				"both": "Inasasisha zana za Arroxy",
+				"both": "Inasasisha zana za Creelbox",
 				"engine": "Inasasisha injini ya upakuaji",
 				"firstRun": "Usanidi wa mara ya kwanza",
 				"media": "Inasasisha zana za midia"
@@ -724,7 +724,7 @@
 		"mintingToken": "Inaandaa upakuaji wa YouTube…",
 		"movingFiles": "Inahamisha faili…",
 		"noSubtitles": "Hakuna manukuu katika lugha: {{languages}}",
-		"outputNotWritable": "Haiwezekani kuhifadhi kwenye {{dir}} — Arroxy hairuhusiwi kuandika hapo",
+		"outputNotWritable": "Haiwezekani kuhifadhi kwenye {{dir}} — Creelbox hairuhusiwi kuandika hapo",
 		"preparingBinaries": "Inaandaa faili za binary…",
 		"qualityLimited": "Imehifadhiwa kwa {{height}}p — YouTube ilizuia ubora wa juu zaidi kwa upakuaji huu. Kujaribu tena baadaye kunaweza kusaidia.",
 		"qualityLimitedSubtitlesFailed": "Imehifadhiwa kwa {{height}}p — YouTube ilizuia ubora wa juu zaidi kwa upakuaji huu, na baadhi ya manukuu hayakuweza kupakuliwa. Kujaribu tena baadaye kunaweza kusaidia.",
@@ -756,13 +756,13 @@
 	"tray": {
 		"menu": {
 			"downloadFromClipboard": "Pakia kutoka kwenye ubao wa kunakili",
-			"open": "Fungua Arroxy",
-			"quit": "Funga Arroxy",
+			"open": "Fungua Creelbox",
+			"quit": "Funga Creelbox",
 			"statusActive_one": "1 inapakua · {{percent}}%",
 			"statusActive_other": "{{count}} zinapakua · {{percent}}%",
 			"statusIdle": "Tulivu"
 		},
-		"tooltip": "Arroxy"
+		"tooltip": "Creelbox"
 	},
 	"update": {
 		"copied": "Amri imenakiliwa kwenye ubao wa kunakili",
@@ -774,11 +774,11 @@
 		"install": "Sakinisha na Uanzishe Upya",
 		"installFailed": "Sasisho limeshindwa",
 		"message": {
-			"generic": "Arroxy {{version}} inapatikana — una {{currentVersion}}.",
-			"homebrew": "Arroxy {{version}} inapatikana — sasisha kwa Homebrew.",
-			"macosDirect": "Arroxy {{version}} inapatikana — pakua DMG mpya.",
-			"macosDirectHomebrew": "Arroxy {{version}} inapatikana — pakua DMG au hamia Homebrew.",
-			"portable": "Arroxy {{version}} inapatikana — pakua build mpya."
+			"generic": "Creelbox {{version}} inapatikana — una {{currentVersion}}.",
+			"homebrew": "Creelbox {{version}} inapatikana — sasisha kwa Homebrew.",
+			"macosDirect": "Creelbox {{version}} inapatikana — pakua DMG mpya.",
+			"macosDirectHomebrew": "Creelbox {{version}} inapatikana — pakua DMG au hamia Homebrew.",
+			"portable": "Creelbox {{version}} inapatikana — pakua build mpya."
 		},
 		"retry": "Jaribu tena",
 		"runAndRestart": "Endesha na Uanzishe Upya",
@@ -800,7 +800,7 @@
 	"wizard": {
 		"bulk": {
 			"acceptedCount": "Tayari",
-			"description": "Bandika URL za video, orodha ya kucheza, kituo, utafutaji, au sauti. Arroxy itaondoa nakala kabla ya kuweka kwenye foleni.",
+			"description": "Bandika URL za video, orodha ya kucheza, kituo, utafutaji, au sauti. Creelbox itaondoa nakala kabla ya kuweka kwenye foleni.",
 			"emptyPreview": "Bandika URL moja au zaidi ili kuona kundi.",
 			"ignoredCount": "Zimepuuzwa",
 			"needsAtLeastOne": "Ongeza angalau URL moja inayotumika ili kuendelea.",
@@ -905,14 +905,14 @@
 					"heading": "Vidakuzi vya Chrome vimezuiwa na usimbaji fiche wa Windows"
 				},
 				"explanationBrowser": "Vidakuzi vinasomwa moja kwa moja kutoka kwenye kivinjari. Ikiwa kivinjari kinaendesha sasa hivi, hifadhidata yake ya vidakuzi inaweza kufungwa (familia ya Chromium). Kivinjari pia lazima kiingie katika YouTube. Jaribu kufunga kivinjari, ubadilishe hadi kivinjari tofauti, ubadilishe hadi hali ya Faili, au uzime vidakuzi.",
-				"explanationFile": "Faili yako ya vidakuzi inaweza kuwa tupu, imeisha muda wake, au iko katika umbizo lisilo sahihi (Arroxy inahitaji faili ya Netscape cookies.txt). Jaribu kusafirisha vidakuzi tena, chagua faili tofauti, ubadilishe hadi hali ya Kivinjari, au uzime vidakuzi.",
+				"explanationFile": "Faili yako ya vidakuzi inaweza kuwa tupu, imeisha muda wake, au iko katika umbizo lisilo sahihi (Creelbox inahitaji faili ya Netscape cookies.txt). Jaribu kusafirisha vidakuzi tena, chagua faili tofauti, ubadilishe hadi hali ya Kivinjari, au uzime vidakuzi.",
 				"exploreOffer": {
-					"body": "Ingia kwenye Gundua na Arroxy itajaribu tena.",
+					"body": "Ingia kwenye Gundua na Creelbox itajaribu tena.",
 					"cta": "Ingia kwenye Gundua",
 					"heading": "Video hii inaweza kuhitaji akaunti ya YouTube"
 				},
 				"exploreRefused": {
-					"body": "Arroxy tayari ilijaribu ukiwa umeingia kupitia Gundua, kwa hivyo kuingia tena hakutasaidia. Huenda tovuti ina hitilafu, au akaunti hii haiwezi kuifungua. Jaribu tena baadaye.",
+					"body": "Creelbox tayari ilijaribu ukiwa umeingia kupitia Gundua, kwa hivyo kuingia tena hakutasaidia. Huenda tovuti ina hitilafu, au akaunti hii haiwezi kuifungua. Jaribu tena baadaye.",
 					"heading": "Tovuti imekataa hili hata ukiwa umeingia kwenye Gundua"
 				},
 				"exploreReuse": {
@@ -921,22 +921,22 @@
 					"heading": "Video hii inaweza kuhitaji akaunti ya YouTube"
 				},
 				"exploreSignIn": {
-					"body": "Ikiwa video hii inahitaji akaunti ya YouTube, ingia kwenye Gundua kisha ujaribu tena. Arroxy hutumia kuingia huko tu pale upakuaji unapohitaji.",
+					"body": "Ikiwa video hii inahitaji akaunti ya YouTube, ingia kwenye Gundua kisha ujaribu tena. Creelbox hutumia kuingia huko tu pale upakuaji unapohitaji.",
 					"cta": "Ingia kwenye Gundua",
 					"heading": "Video hii inaweza kuhitaji akaunti ya YouTube"
 				},
 				"exploreSignedIn": {
-					"body": "Ikiwa video hii inahitaji akaunti, Arroxy hutumia kuingia kwako kwenye Gundua kiotomatiki. Huenda isipatikane kwa sababu nyingine.",
+					"body": "Ikiwa video hii inahitaji akaunti, Creelbox hutumia kuingia kwako kwenye Gundua kiotomatiki. Huenda isipatikane kwa sababu nyingine.",
 					"heading": "Umeingia kwenye Gundua"
 				},
 				"exploreSite": {
 					"heading": "Kiungo hiki kinaweza kuhitaji akaunti kwenye {{host}}",
 					"offerBody": "Ingia kwenye {{host}} katika Gundua kisha ujaribu tena.",
-					"signInBody": "Ingia kwenye {{host}} katika Gundua kisha ujaribu tena. Arroxy hutumia kuingia huko tu pale upakuaji unapohitaji."
+					"signInBody": "Ingia kwenye {{host}} katika Gundua kisha ujaribu tena. Creelbox hutumia kuingia huko tu pale upakuaji unapohitaji."
 				},
 				"heading": "Vidakuzi vinaweza kuwa sababu",
 				"needsCookies": {
-					"body": "Arroxy haikuweza kufikia video hii bila uthibitisho. Sanidi vidakuzi katika mipangilio ya hali ya juu — ielekeze kwenye kivinjari ambacho tayari umeingia, au ingiza faili ya cookies.txt.",
+					"body": "Creelbox haikuweza kufikia video hii bila uthibitisho. Sanidi vidakuzi katika mipangilio ya hali ya juu — ielekeze kwenye kivinjari ambacho tayari umeingia, au ingiza faili ya cookies.txt.",
 					"heading": "Tovuti hii inahitaji kuingia"
 				},
 				"openSettingsCta": "Fungua mipangilio ya vidakuzi",
@@ -1016,7 +1016,7 @@
 				"sessionNote": "{{site}} inaweza kudumisha kizuizi hiki hadi saa moja.",
 				"tryNowCta": "Jaribu sasa",
 				"waitOver": "Muda wa kusubiri umekwisha, unaweza kujaribu tena.",
-				"waitUntil": "Arroxy inasubiri hadi {{time}} kabla ya kuuliza {{site}} tena, ili kizuizi kiondoke."
+				"waitUntil": "Creelbox inasubiri hadi {{time}} kabla ya kuuliza {{site}} tena, ili kizuizi kiondoke."
 			},
 			"resolutionUnknown": "Azimio halijulikani",
 			"savesAs": {
@@ -1168,7 +1168,7 @@
 			"nestedPlaylistHint_one": "{{count}} kati ya hizi ni orodha ya kucheza, si video — bandika kiungo chake peke yake ili kuipakua.",
 			"nestedPlaylistHint_other": "{{count}} kati ya hizi ni orodha za kucheza, si video — bandika viungo vyake kimoja baada ya kingine ili kuzipakua.",
 			"noSelection": "Chagua angalau video moja ili kuendelea",
-			"probeLimitAlertDesc": "Arroxy imepata zaidi ya vipande {{count}}, kwa hivyo kikomo cha skani cha sasa kinaficha vilivyobaki.",
+			"probeLimitAlertDesc": "Creelbox imepata zaidi ya vipande {{count}}, kwa hivyo kikomo cha skani cha sasa kinaficha vilivyobaki.",
 			"probeLimitAlertTitle": "Skani ya playlist imefungwa",
 			"probeLimitAlertTitleGeneric": "Uchanganuzi umewekewa kikomo",
 			"rangeApply": "Tumia masafa",
@@ -1534,12 +1534,12 @@
 				"unit": "upakuaji"
 			},
 			"concurrentProbes": {
-				"description": "Viungo vingapi ambavyo Arroxy hupata maelezo yake kwa wakati mmoja, kabla ya kupakuliwa. Vichache ni laini zaidi kwa tovuti zinazozuia miunganisho yenye shughuli nyingi. Kiungo unachofungua kwenye Upakuaji shirikishi huenda kwanza kila wakati.",
+				"description": "Viungo vingapi ambavyo Creelbox hupata maelezo yake kwa wakati mmoja, kabla ya kupakuliwa. Vichache ni laini zaidi kwa tovuti zinazozuia miunganisho yenye shughuli nyingi. Kiungo unachofungua kwenye Upakuaji shirikishi huenda kwanza kila wakati.",
 				"label": "Viungo vinavyokaguliwa kwa wakati mmoja",
 				"unit": "viungo"
 			},
 			"cookies": {
-				"banWarning": "Tovuti kama YouTube zinaweza kuweka alama — na wakati mwingine kupiga marufuku — akaunti ambazo vidakuzi vyake vinatumiwa na zana za kupakua kama Arroxy. Tumia akaunti ya majaribio iwezekanavyo.",
+				"banWarning": "Tovuti kama YouTube zinaweza kuweka alama — na wakati mwingine kupiga marufuku — akaunti ambazo vidakuzi vyake vinatumiwa na zana za kupakua kama Creelbox. Tumia akaunti ya majaribio iwezekanavyo.",
 				"browserHelp": "Inasoma vidakuzi moja kwa moja kutoka kwenye kivinjari. Kivinjari lazima kifungwe kwa vivinjari vya familia ya Chromium.",
 				"browserLabel": "Kivinjari",
 				"browserPlaceholder": "Chagua kivinjari…",
@@ -1588,7 +1588,7 @@
 					"video": "Video",
 					"videoPlaylist": "Playlists za video"
 				},
-				"heading": "Arroxy inaweza kupakua nini",
+				"heading": "Creelbox inaweza kupakua nini",
 				"youtube": {
 					"channel": "Vituo",
 					"heading": "YouTube",
@@ -1607,11 +1607,11 @@
 				"globalLabel": "Njia ya mkato ya kimataifa",
 				"recording": "Bonyeza vitufe…",
 				"reset": "Rejesha chaguo-msingi",
-				"sectionDescription": "Pakua kiungo chochote unachonakili, kutoka programu yoyote, bila kufungua Arroxy.",
+				"sectionDescription": "Pakua kiungo chochote unachonakili, kutoka programu yoyote, bila kufungua Creelbox.",
 				"sectionTitle": "Njia ya mkato ya kimataifa",
 				"test": "Jaribu",
 				"toggle": "Washa njia ya mkato ya kimataifa",
-				"toggleDescriptionDetail": "Nakili kiungo cha video katika programu yoyote kisha bonyeza njia ya mkato: Arroxy huiweka kwenye foleni kwa wasifu wako unaotumika, bila kubadilisha madirisha. Kiungo cha video iliyo kwenye playlist hupakua video hiyo."
+				"toggleDescriptionDetail": "Nakili kiungo cha video katika programu yoyote kisha bonyeza njia ya mkato: Creelbox huiweka kwenye foleni kwa wasifu wako unaotumika, bila kubadilisha madirisha. Kiungo cha video iliyo kwenye playlist hupakua video hiyo."
 			},
 			"interactiveDownload": "Upakuaji shirikishi",
 			"interactiveDownloadAsks": "Upakuaji shirikishi…",
@@ -1626,7 +1626,7 @@
 			},
 			"mascotBusy": "Inapakua nyuma ya pazia… Ninaweza kufanya mambo mengi kwa wakati mmoja 😎",
 			"mascotCollection": "Upakuaji wa haraka huweka vipengee vilivyopakiwa kwenye foleni kwa kutumia {{profileName}}. Upakuaji shirikishi hukuruhusu kukagua au kuchagua vipengee kwanza.",
-			"mascotIdle": "Weka kiungo, Arroxy aipakue ✨",
+			"mascotIdle": "Weka kiungo, Creelbox aipakue ✨",
 			"mascotSingle": "Upakuaji wa haraka huanzisha upakuaji mmoja kwa kutumia {{profileName}}. Tumia upakuaji shirikishi kwa mabadiliko ya mara moja.",
 			"mascotVideoInList": "Kiungo hiki kinataja video na orodha iliyomo: pakua video pekee, au orodha.",
 			"nativeAudioPreference": {
@@ -1636,7 +1636,7 @@
 				"surround": "Pendelea surround / Dolby"
 			},
 			"networkPacing": {
-				"description": "Inaongeza mapumziko madogo wakati wa kila upakuaji ili Arroxy isishambue tovuti. Maadili ni sekunde.",
+				"description": "Inaongeza mapumziko madogo wakati wa kila upakuaji ili Creelbox isishambue tovuti. Maadili ni sekunde.",
 				"fields": {
 					"maxSleepInterval": "Pumzika kabla ya media kuanza: kiwango cha juu",
 					"sleepInterval": "Pumzika kabla ya media kuanza: kiwango cha chini",
@@ -1644,7 +1644,7 @@
 					"sleepSubtitles": "Pumzika kabla ya faili za manukuu"
 				},
 				"heading": "Upakuaji wa taratibu",
-				"presetLabel": "Arroxy iwe makini kiasi gani?",
+				"presetLabel": "Creelbox iwe makini kiasi gani?",
 				"presets": {
 					"balanced": "Uwiano",
 					"careful": "Uangalifu",
@@ -1657,15 +1657,15 @@
 					"balanced": "Chaguo-msingi. Inaongeza mapumziko mafupi kati ya maombi na kabla ya media kuanza.",
 					"careful": "Inaongeza mapumziko marefu kwa playlists kubwa au mitandao inayofikia vikwazo mara kwa mara.",
 					"custom": "Rekebisha mwenyewe udhibiti wa hali ya juu wa kila upakuaji.",
-					"off": "Inatumia mapumziko madogo ya msingi tu ambayo Arroxy inayashikilia kwa media na manukuu."
+					"off": "Inatumia mapumziko madogo ya msingi tu ambayo Creelbox inayashikilia kwa media na manukuu."
 				},
 				"units": {
 					"seconds": "sek"
 				}
 			},
 			"openedLink": {
-				"added": "Kiungo kimefunguliwa katika Arroxy",
-				"replaced": "Kimebadilishwa na kiungo kilichofunguliwa katika Arroxy"
+				"added": "Kiungo kimefunguliwa katika Creelbox",
+				"replaced": "Kimebadilishwa na kiungo kilichofunguliwa katika Creelbox"
 			},
 			"pasteLink": "Bandika kiungo",
 			"placeholder": "https://www.youtube.com/watch?v=...",
@@ -1677,7 +1677,7 @@
 				"customDialogSave": "Hifadhi kikomo",
 				"customDialogTitle": "Kikomo maalum cha skani ya playlist",
 				"customValue": "Maalum: vipande {{count}}",
-				"description": "Idadi ya juu ya maingizo ambayo Arroxy hupakia wakati playlist, kituo, au matokeo ya utafutaji yanafunguliwa.",
+				"description": "Idadi ya juu ya maingizo ambayo Creelbox hupakia wakati playlist, kituo, au matokeo ya utafutaji yanafunguliwa.",
 				"invalid": "Tumia nambari nzima kutoka 1 hadi 5000",
 				"label": "Vipande vya playlist vya kuskanisha",
 				"option": "Vipande {{count}}"
@@ -1689,7 +1689,7 @@
 				"applyReload": "Tekeleza na upakie upya",
 				"cancel": "Ghairi",
 				"change": "Badilisha",
-				"dialogDescription": "Chagua kile ambacho Arroxy inapakia kwa playlist hii.",
+				"dialogDescription": "Chagua kile ambacho Creelbox inapakia kwa playlist hii.",
 				"dialogTitle": "Wigo wa orodha ya kucheza",
 				"emptyTitle": "Hakuna video katika wigo huo",
 				"first": "Za kwanza",
@@ -1775,7 +1775,7 @@
 			"quickSingleOnly": "Bandika URL ya video, orodha ya kucheza, kituo au utafutaji ili kuanza.",
 			"reports": {
 				"toggle": "Tuma ishara isiyo na jina na ripoti za usanidi",
-				"toggleDescription": "Hakuna ufuatiliaji. Mara moja kwa siku, ishara isiyo na jina hutuma toleo la programu, njia ya usakinishaji, mfumo wa uendeshaji, lugha, nchi na takriban muda uliopita tangu Arroxy iliposakinishwa, ili tuweze kuhesabu watumiaji hai na wapya. Arroxy inaposanidi au kusasisha injini yake ya upakuaji au zana za midia, pia huripoti kama ilifanikiwa na takriban ilichukua muda gani. Hakuna vitambulisho, URL, majina ya video wala majina ya faili."
+				"toggleDescription": "Hakuna ufuatiliaji. Mara moja kwa siku, ishara isiyo na jina hutuma toleo la programu, njia ya usakinishaji, mfumo wa uendeshaji, lugha, nchi na takriban muda uliopita tangu Creelbox iliposakinishwa, ili tuweze kuhesabu watumiaji hai na wapya. Creelbox inaposanidi au kusasisha injini yake ya upakuaji au zana za midia, pia huripoti kama ilifanikiwa na takriban ilichukua muda gani. Hakuna vitambulisho, URL, majina ya video wala majina ya faili."
 			},
 			"settings": {
 				"behaviorDescription": "Tabia ya jumla inayothibiti pia upakuaji unaotumia wasifu.",
@@ -1793,9 +1793,9 @@
 				},
 				"modeDescription": "Mitindo yote miwili ina toleo la mwanga na la giza.",
 				"modeLabel": "Mtindo",
-				"panelDescription": "Jinsi Arroxy inavyoonekana. Badilisha kati ya mwanga na giza chini ya dirisha.",
+				"panelDescription": "Jinsi Creelbox inavyoonekana. Badilisha kati ya mwanga na giza chini ya dirisha.",
 				"panelTitle": "Mwonekano",
-				"unavailableNotice": "{{style}} inahitaji uongezaji kasi wa michoro, ambao haupatikani sasa hivi, kwa hiyo Arroxy inaonyesha {{fallback}}."
+				"unavailableNotice": "{{style}} inahitaji uongezaji kasi wa michoro, ambao haupatikani sasa hivi, kwa hiyo Creelbox inaonyesha {{fallback}}."
 			},
 			"tabs": {
 				"profiles": "Wasifu",

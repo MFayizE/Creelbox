@@ -3,7 +3,7 @@
 		"button": "ስለ",
 		"githubLink": "GitHub",
 		"licenseLine": "GPLv3 · በ Antonio Orionus",
-		"openTitle": "ስለ Arroxy",
+		"openTitle": "ስለ Creelbox",
 		"tagline": "ለYouTube እና ለ2000+ ሌሎች ጣቢያዎች ፈጣን እና ምቹ አውርጅ።",
 		"thirdPartyNotices": "የሦስተኛ ወገን ማስታወቂያዎችን ይመልከቱ",
 		"websiteLink": "ድረ-ገጽ"
@@ -17,7 +17,7 @@
 	},
 	"app": {
 		"feedback": "አስተያየት",
-		"feedbackNudge": "Arroxy ደስ ይለዎታል? አስተያየትዎን ማካፈል ይፈልጋሉ! 💬",
+		"feedbackNudge": "Creelbox ደስ ይለዎታል? አስተያየትዎን ማካፈል ይፈልጋሉ! 💬",
 		"logs": "ምዝግቦች",
 		"saveDiagnostics": "የምርመራ ፋይል አስቀምጥ",
 		"saveDiagnosticsDescription": "ምዝግቦችዎን እና የመተግበሪያ ዝርዝሮችን በDownloads አቃፊ ውስጥ ወዳለ አንድ ፋይል ያስቀምጣል፤ ከGitHub issue ጋር ለማያያዝ ዝግጁ ነው። የተጠቃሚ አቃፊዎ ስም ይወገዳል፤ የቪዲዮ አገናኞች እና ርዕሶች ይቀራሉ።",
@@ -37,14 +37,14 @@
 	},
 	"dialogs": {
 		"closeToTray": {
-			"detail": "Arroxy ይሰራ ይቆያል ዳውንሎዶቹንም ያጠናቅቃል። ይህን ወደ ኋላ በከፍተኛ ቅንብሮች ይቀይሩ።",
+			"detail": "Creelbox ይሰራ ይቆያል ዳውንሎዶቹንም ያጠናቅቃል። ይህን ወደ ኋላ በከፍተኛ ቅንብሮች ይቀይሩ።",
 			"hide": "ወደ ትሬ ደብቅ",
-			"message": "Arroxy ሲዘጋ ወደ ትሬ ደብቅ?",
+			"message": "Creelbox ሲዘጋ ወደ ትሬ ደብቅ?",
 			"quit": "ዝጋ",
 			"remember": "እንደገና አትጠይቅ"
 		},
 		"quitWithActiveDownloads": {
-			"continueDetail": "ወረፋዎ ተጠብቆ ይቆያል፤ Arroxyን በሚቀጥለው ጊዜ ሲከፍቱ ውርዶች ካቆሙበት ይቀጥላሉ።",
+			"continueDetail": "ወረፋዎ ተጠብቆ ይቆያል፤ Creelboxን በሚቀጥለው ጊዜ ሲከፍቱ ውርዶች ካቆሙበት ይቀጥላሉ።",
 			"keep": "ዳውንሎዱን ቀጥል",
 			"message_one": "{{count}} ዳውንሎድ እየሄደ ነው",
 			"message_other": "{{count}} ዳውንሎዶች እየሄዱ ናቸው",
@@ -52,7 +52,7 @@
 		},
 		"rendererCrashed": {
 			"detail": "የተቀጣጣሪ ሂደት ተቋርጧል ({{reason}})። ለማደስ ዳግም ጫን።",
-			"message": "Arroxy ችግር አጋጥሟል",
+			"message": "Creelbox ችግር አጋጥሟል",
 			"quit": "ዝጋ",
 			"reload": "ዳግም ጫን"
 		}
@@ -60,35 +60,35 @@
 	"donate": {
 		"copied": "ተቀድቷል!",
 		"copyAddress": "አድራሻውን ቅዳ",
-		"description": "Arroxy ነፃ እና ክፍት ምንጭ ነው፤ ምንም ማስታወቂያ ወይም የክፍያ ዕቅድ የለውም። ልገሳ በፈቃድ ነው፤ በፍኖተ ካርታው ላይ ምንም ተጽዕኖ አይሰጥም።",
+		"description": "Creelbox ነፃ እና ክፍት ምንጭ ነው፤ ምንም ማስታወቂያ ወይም የክፍያ ዕቅድ የለውም። ልገሳ በፈቃድ ነው፤ በፍኖተ ካርታው ላይ ምንም ተጽዕኖ አይሰጥም።",
 		"footerLabel": "ይለግሱ",
-		"footerTooltip": "Arroxyን ይደግፉ",
+		"footerTooltip": "Creelboxን ይደግፉ",
 		"qrAlt": "የ{{coin}} መለገሻ አድራሻ QR ኮድ",
-		"title": "Arroxyን ይደግፉ",
+		"title": "Creelboxን ይደግፉ",
 		"warning": "የክሪፕቶ ክፍያዎች ሊመለሱ አይችሉም። በታየው አውታረ መረብ ብቻ ይላኩ እና አድራሻውን ሙሉ በሙሉ ያመሳስሉ።"
 	},
 	"errors": {
 		"noSubtitlesIn": "ይህ ቪዲዮ በእነዚህ ቋንቋዎች ንዑስ ርዕሶች የሉትም፦ {{languages}}።",
 		"ytdlp": {
 			"ageRestricted": "ይህ ቪዲዮ ዕድሜ-ተገደቧል ያለ የገቡ መለያ ሊዳውንሎድ አይችልም።",
-			"botBlock": "የጣቢያው የቦት መከላከያ ይህን ውርድ አቆመው። ትንሽ ቆይተው እንደገና ይሞክሩ፣ ወይም በአንድ ጊዜ ጥቂት ቪዲዮዎችን ያውርዱ። አሁንም ካልሰራ፣ ይህ ጊዜያዊ የጣቢያ ወገን ለውጥ ሊሆን ይችላል — Arroxy በጅምር የማውረጃ ሞተሩን ያዘምናል፣ ስለዚህ ማስተካከያው ሲወጣ ራሱ ይደርሳል።",
-			"chunkTransferFailure": "አገልጋዩ ውርዱን በመካከል ደጋግሞ አቋረጠ፣ Arroxy ደግሞ እንደገና ከሞከረ በኋላ ተወው። ይህ ብዙ ጊዜ ትልቁን የቪዲዮ ቅርጸቶች (4K HDR / ከፍተኛ bitrate VP9) ይነካል። እንደገና ሞክሩ፣ አውታረ መረብ/VPN ይቀይሩ፣ ወይም ዝቅተኛ ጥራት ቅርጸት ይምረጡ።",
-			"drmProtected": "ይህ ቪዲዮ DRM የተጠበቀ ነው። Arroxy DRM ን ማስወገድ አይችልም፣ ስለዚህ ፋይሉ ሊወርድ አይችልም።",
+			"botBlock": "የጣቢያው የቦት መከላከያ ይህን ውርድ አቆመው። ትንሽ ቆይተው እንደገና ይሞክሩ፣ ወይም በአንድ ጊዜ ጥቂት ቪዲዮዎችን ያውርዱ። አሁንም ካልሰራ፣ ይህ ጊዜያዊ የጣቢያ ወገን ለውጥ ሊሆን ይችላል — Creelbox በጅምር የማውረጃ ሞተሩን ያዘምናል፣ ስለዚህ ማስተካከያው ሲወጣ ራሱ ይደርሳል።",
+			"chunkTransferFailure": "አገልጋዩ ውርዱን በመካከል ደጋግሞ አቋረጠ፣ Creelbox ደግሞ እንደገና ከሞከረ በኋላ ተወው። ይህ ብዙ ጊዜ ትልቁን የቪዲዮ ቅርጸቶች (4K HDR / ከፍተኛ bitrate VP9) ይነካል። እንደገና ሞክሩ፣ አውታረ መረብ/VPN ይቀይሩ፣ ወይም ዝቅተኛ ጥራት ቅርጸት ይምረጡ።",
+			"drmProtected": "ይህ ቪዲዮ DRM የተጠበቀ ነው። Creelbox DRM ን ማስወገድ አይችልም፣ ስለዚህ ፋይሉ ሊወርድ አይችልም።",
 			"formatUnavailable": "ይህ ቪዲዮ የመረጡትን ቅርጸት ከእንግዲህ አያቀርብም። አገናኙን እንደገና ይለጥፉ እና አሁን ከሚቀርቡት ቅርጸቶች ይምረጡ።",
 			"geoBlocked": "ይህ ቪዲዮ በክልልዎ አይገኝም።",
 			"ipBlock": "ጣቢያው ከዚህ ግንኙነት የሚመጡ ጥያቄዎችን እየከለከለ ነው። ቆይተው እንደገና ይሞክሩ።",
 			"loginRequired": "ይህ ቪዲዮ የገባ መለያ ያስፈልገዋል።",
-			"missingDependency": "Arroxy FFmpeg ወይም FFprobe ማግኘት አልቻለም። ማዋቀሩን እንደገና ያሂዱ ወይም የFFmpeg ቦታ ያዘጋጁ፣ ከዚያ ማውረዱን እንደገና ይሞክሩ።",
+			"missingDependency": "Creelbox FFmpeg ወይም FFprobe ማግኘት አልቻለም። ማዋቀሩን እንደገና ያሂዱ ወይም የFFmpeg ቦታ ያዘጋጁ፣ ከዚያ ማውረዱን እንደገና ይሞክሩ።",
 			"network": "የአውታረ መረብ ስህተት። ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።",
 			"noSubtitles": "ይህ ቪዲዮ በተጠየቁት ቋንቋዎች ንዑስ ርዕሶች የሉትም።",
 			"outOfDiskSpace": "በቂ ዲስክ ቦታ የለም። ቦታ ፍቱ እና እንደገና ሞክሩ።",
-			"outputNotWritable": "Arroxy ወደ ማውረጃ አቃፊው መጻፍ አልቻለም። አቃፊው ለንባብ ብቻ የሆነ፣ በተቆለፈ ድራይቭ ላይ ያለ ወይም በሲስተምዎ የግላዊነት ቅንብሮች የታገደ ሊሆን ይችላል። ሌላ አቃፊ ይምረጡ ወይም መዳረሻ ይፍቀዱ፣ ከዚያ እንደገና ይሞክሩ።",
-			"parse": "ከጣቢያው የተመለሰውን ምላሽ መተንተን አልተቻለም። ጣቢያው ቪዲዮዎችን የሚያቀርብበትን መንገድ ቀይሮ ሊሆን ይችላል። Arroxy በሚነሳበት ጊዜ የማውረጃ ሞተሩን ያዘምናል — ማስተካከያው ሲወጣ በጥቂት ደቂቃዎች ውስጥ እንደገና ሞክሩ።",
+			"outputNotWritable": "Creelbox ወደ ማውረጃ አቃፊው መጻፍ አልቻለም። አቃፊው ለንባብ ብቻ የሆነ፣ በተቆለፈ ድራይቭ ላይ ያለ ወይም በሲስተምዎ የግላዊነት ቅንብሮች የታገደ ሊሆን ይችላል። ሌላ አቃፊ ይምረጡ ወይም መዳረሻ ይፍቀዱ፣ ከዚያ እንደገና ይሞክሩ።",
+			"parse": "ከጣቢያው የተመለሰውን ምላሽ መተንተን አልተቻለም። ጣቢያው ቪዲዮዎችን የሚያቀርብበትን መንገድ ቀይሮ ሊሆን ይችላል። Creelbox በሚነሳበት ጊዜ የማውረጃ ሞተሩን ያዘምናል — ማስተካከያው ሲወጣ በጥቂት ደቂቃዎች ውስጥ እንደገና ሞክሩ።",
 			"postprocessFailure": "ማውረዱ ተጠናቅቋል ነገር ግን ድህረ-ሂደት (merge / mux / convert) አልተሳካም። ብዙውን ጊዜ ይህ ጊዜያዊ የffmpeg ችግር ነው — እንደገና ሞክሩ፣ ችግሩ ከቀጠለ ሌላ የቅርጸት ጥምረት ሞክሩ።",
 			"rateLimit": "ጣቢያው ከዚህ ግንኙነት የሚመጡ ጥያቄዎችን እየገደበ ነው።",
 			"unavailable": "ይህ ቪዲዮ አይገኝም — ምናልባት የግል፣ ተሰርዟል ወይም ክልል-ተዘግቷል።",
 			"unknown": "ማውረድ አልተሳካም። ከታች ያለውን raw output ይመልከቱ።",
-			"unsupportedUrl": "Arroxy ይህን URL አይደግፍም። ከሌላ ጣቢያ አገናኝ ይሞክሩ።"
+			"unsupportedUrl": "Creelbox ይህን URL አይደግፍም። ከሌላ ጣቢያ አገናኝ ይሞክሩ።"
 		}
 	},
 	"explore": {
@@ -132,9 +132,9 @@
 		"notice": {
 			"body": "በYouTube ወይም በማንኛውም ሌላ ጣቢያ ላይ ቪዲዮ ያግኙና ከዚህ ያውርዱ — አገናኞችን መቅዳት አያስፈልግም። መለያ የሚያስፈልጋቸውን ቪዲዮዎች ለማውረድ እዚህ ወደ ጣቢያ ይግቡ።",
 			"continue": "ቀጥል",
-			"riskBody": "እንደ YouTube ያሉ ጣቢያዎች እንደ Arroxy ካሉ የማውረጃ መሣሪያዎች ጋር የሚጠቀሙ መለያዎችን ሊጠቁሙ — እና አንዳንድ ጊዜ ሊያግዱ — ይችላሉ። ማጣት የማይከብድዎትን መለያ ይጠቀሙ፣ ዋና መለያዎን አይደለም።",
+			"riskBody": "እንደ YouTube ያሉ ጣቢያዎች እንደ Creelbox ካሉ የማውረጃ መሣሪያዎች ጋር የሚጠቀሙ መለያዎችን ሊጠቁሙ — እና አንዳንድ ጊዜ ሊያግዱ — ይችላሉ። ማጣት የማይከብድዎትን መለያ ይጠቀሙ፣ ዋና መለያዎን አይደለም።",
 			"riskTitle": "በሁለተኛ መለያ ይግቡ",
-			"title": "ድሩን በArroxy ውስጥ ያስሱ"
+			"title": "ድሩን በCreelbox ውስጥ ያስሱ"
 		},
 		"nudge": {
 			"browser": "ውርዶች የአሳሽዎን cookies ይጠቀማሉ፣ የዳሰሳ መግቢያዎን አይደለም።",
@@ -144,7 +144,7 @@
 			"useExplore": "የዳሰሳ መግቢያ ተጠቀም"
 		},
 		"settings": {
-			"description": "YouTubeን ወይም ማንኛውንም ሌላ ጣቢያ በArroxy ውስጥ ያስሱ፣ መለያ ለሚያስፈልጋቸው ቪዲዮዎችም ይግቡ።",
+			"description": "YouTubeን ወይም ማንኛውንም ሌላ ጣቢያ በCreelbox ውስጥ ያስሱ፣ መለያ ለሚያስፈልጋቸው ቪዲዮዎችም ይግቡ።",
 			"idleUnload": "በሌሉበት ጊዜ ማህደረ ትውስታን ነጻ አድርግ",
 			"idleUnloadDescription": "በሌላ ትር ላይ ከ5 ደቂቃ በኋላ የYouTube መነሻ ወይም የፍለጋ ገጽን ይዘጋል። ሲመለሱ እንደገና ይጫናል፣ ይህም ጥቂት ሰከንዶች ይወስዳል።",
 			"searchEngine": "የፍለጋ ሞተር",
@@ -226,7 +226,7 @@
 			"too-long": "አብነቱ በጣም ረጅም ነው።",
 			"unknown-token": "ያልታወቀ ምልክት {{token}}።"
 		},
-		"idEndingWarning": "Arroxy አስቀድመው የወረዱ የዝርዝር ንጥሎችን እንዲለይና .m3u ዝርዝሮችን እንዲፈጥር ስሙን በ[{id}] ያጠናቅቁ።",
+		"idEndingWarning": "Creelbox አስቀድመው የወረዱ የዝርዝር ንጥሎችን እንዲለይና .m3u ዝርዝሮችን እንዲፈጥር ስሙን በ[{id}] ያጠናቅቁ።",
 		"label": "የፋይል ስም አብነት",
 		"m3uDisabledIdEnding": "አይገኝም ምክንያቱም የፋይል ስም አብነትዎ በ[{id}] አያልቅም ወይም ውርዶችን በአቃፊዎች ይደረድራል።",
 		"previewPlaylist": "በአጫዋች ዝርዝር ውስጥ",
@@ -258,12 +258,12 @@
 		"folderSelectFailed": "የአቃፊ መምረጫን መክፈት አልተቻለም።",
 		"hotkey": {
 			"alreadyQueued": "ቀድሞ በወረፋ ውስጥ ነው — ቅጂ አልተጨመረም",
-			"cookiesSetup": "በArroxy ውስጥ የCookies ማዋቀሩን ይጨርሱ፣ ከዚያ እንደገና ይሞክሩ",
+			"cookiesSetup": "በCreelbox ውስጥ የCookies ማዋቀሩን ይጨርሱ፣ ከዚያ እንደገና ይሞክሩ",
 			"invalidClipboard": "በቅጂ ሰሌዳ ላይ አገናኝ የለም — መጀመሪያ አንዱን ይቅዱ",
-			"multipleUrls": "ብዙ አገናኞች ተቀድተዋል — በArroxy ውስጥ «ብዙ URLዎች»ን ይጠቀሙ",
-			"needsReview": "ይህ አገናኝ ምርጫዎን ይፈልጋል — በArroxy ውስጥ «ዳውንሎዶች»ን ይመልከቱ",
+			"multipleUrls": "ብዙ አገናኞች ተቀድተዋል — በCreelbox ውስጥ «ብዙ URLዎች»ን ይጠቀሙ",
+			"needsReview": "ይህ አገናኝ ምርጫዎን ይፈልጋል — በCreelbox ውስጥ «ዳውንሎዶች»ን ይመልከቱ",
 			"queued": "ከቅጂ ሰሌዳ ማውረጃ ተጨምሯል",
-			"submissionFailed": "ያ አገናኝ ማከል አልተቻለም — በArroxy ውስጥ እንደገና ይሞክሩ"
+			"submissionFailed": "ያ አገናኝ ማከል አልተቻለም — በCreelbox ውስጥ እንደገና ይሞክሩ"
 		},
 		"playlistFolderRejected": "ያ አቃፊ ለዚህ የአጫዋች ዝርዝር መጠቀም አይቻልም።",
 		"queue": {
@@ -430,7 +430,7 @@
 			"statusRunning": "በማውረድ ላይ",
 			"subtitleLanguagesMissing": "ንዑስ ርዕሶች የሉም፦ {{languages}}",
 			"waitingForSite": "{{site}}ን እስከ {{time}} ይጠብቃል",
-			"waitingHint": "{{site}} የዚህን ግንኙነት ጥያቄዎች እየገደበ ነው። ገደቡ እንዲነሳ Arroxy የዚህን አገናኝ ዝርዝሮች ከ{{time}} በኋላ ያመጣል።"
+			"waitingHint": "{{site}} የዚህን ግንኙነት ጥያቄዎች እየገደበ ነው። ገደቡ እንዲነሳ Creelbox የዚህን አገናኝ ዝርዝሮች ከ{{time}} በኋላ ያመጣል።"
 		},
 		"listOffer": {
 			"dismiss": "ዝጋ",
@@ -489,7 +489,7 @@
 		"continue": "ቀጥል",
 		"description": "አዲስ ዝማኔ እያስኬዱ ነው። ዋና ዋና ነጥቦቹ እነሆ።",
 		"fullNotes": "ሙሉ የልቀት ማስታወሻዎች ↗",
-		"title": "በArroxy {{version}} ውስጥ ምን አዲስ ነገር አለ"
+		"title": "በCreelbox {{version}} ውስጥ ምን አዲስ ነገር አለ"
 	},
 	"repair": {
 		"actions": {
@@ -508,12 +508,12 @@
 				"title": "አንድ መሣሪያ በትክክል እየሠራ አይደለም"
 			},
 			"blockedOrQuarantined": {
-				"body": "Arroxyን በፀረ-ቫይረስዎ ወይም በSmartScreen ውስጥ ይፍቀዱ፣ ከዚያ እንደገና ይሞክሩ።",
+				"body": "Creelboxን በፀረ-ቫይረስዎ ወይም በSmartScreen ውስጥ ይፍቀዱ፣ ከዚያ እንደገና ይሞክሩ።",
 				"title": "ፀረ-ቫይረስዎ አንድ መሣሪያ አግዷል"
 			},
 			"downloadFailed": {
 				"body": "የኢንተርኔት ግንኙነትዎን ያረጋግጡ፣ ከዚያ እንደገና ይሞክሩ።",
-				"title": "Arroxy የሚፈልገውን ማውረድ አልተቻለም"
+				"title": "Creelbox የሚፈልገውን ማውረድ አልተቻለም"
 			},
 			"extractFailed": {
 				"body": "እንደገና አዲስ ለማውረድ ይሞክሩ።",
@@ -529,7 +529,7 @@
 			},
 			"permissionDenied": {
 				"body": "እንደገና ይሞክሩ። አሁንም ካልሰራ፣ ከታች የሚያምኑትን ቅጂ ይምረጡ።",
-				"title": "ሲስተምዎ Arroxy አንድ መሣሪያ እንዲያሄድ አይፈቅድም"
+				"title": "ሲስተምዎ Creelbox አንድ መሣሪያ እንዲያሄድ አይፈቅድም"
 			},
 			"spawnFailed": {
 				"body": "እንደገና ይሞክሩ። አሁንም ካልሰራ፣ ከታች የሚሰራ ቅጂ ይምረጡ።",
@@ -558,12 +558,12 @@
 			"winget": "በWinGet በመጫን ላይ… ይህ ጥቂት ደቂቃዎችን ሊወስድ ይችላል።"
 		},
 		"manual": {
-			"intro": "Arroxyን አስቀድመው ወዳሉዎት ቅጂዎች ያመልክቱ፣ ወይም በሌላ መንገድ ይጫኗቸው።",
+			"intro": "Creelboxን አስቀድመው ወዳሉዎት ቅጂዎች ያመልክቱ፣ ወይም በሌላ መንገድ ይጫኗቸው።",
 			"linuxHint": "በተጨማሪም yt-dlp እና ffmpegን በጥቅል አስተዳዳሪዎ መጫን ይችላሉ፣ ከዚያ እንደገና ሞክር የሚለውን ይጫኑ።",
 			"toggle": "በእጅ ያዋቅሩት"
 		},
 		"stopped": {
-			"body": "እንደገና ይሞክሩ፣ ወይም Arroxyን ከታች አስቀድመው ወዳሉዎት መሣሪያዎች ያመልክቱ።",
+			"body": "እንደገና ይሞክሩ፣ ወይም Creelboxን ከታች አስቀድመው ወዳሉዎት መሣሪያዎች ያመልክቱ።",
 			"title": "ማዋቀሩ ቆሟል"
 		},
 		"title": "ማዋቀሩ እርዳታዎን ይፈልጋል"
@@ -672,12 +672,12 @@
 	"share": {
 		"copied": "ተቀድቷል!",
 		"copyLink": "ሊንክ ቅዳ",
-		"defaultMessage": "Arroxy — ነፃ እና ክፍት-ምንጭ የቪዲዮ አውራጅ ለ Windows፣ macOS እና Linux። ከ YouTube፣ Vimeo፣ Twitch እና ከ2000+ ሌሎች ጣቢያዎች ጋር ይሰራል።\n4K · HDR · MP3 · Shorts · Subtitles · SponsorBlock",
-		"description": "Arroxy ነፃ እና ክፍት ምንጭ ነው። ማጋራት ብዙ ሰዎች እንዲያገኙት ይረዳቸዋል።",
+		"defaultMessage": "Creelbox — ነፃ እና ክፍት-ምንጭ የቪዲዮ አውራጅ ለ Windows፣ macOS እና Linux። ከ YouTube፣ Vimeo፣ Twitch እና ከ2000+ ሌሎች ጣቢያዎች ጋር ይሰራል።\n4K · HDR · MP3 · Shorts · Subtitles · SponsorBlock",
+		"description": "Creelbox ነፃ እና ክፍት ምንጭ ነው። ማጋራት ብዙ ሰዎች እንዲያገኙት ይረዳቸዋል።",
 		"footerLabel": "አጋራ",
-		"footerTooltip": "Arroxy አጋራ",
-		"shareAction": "Arroxy አጋራ",
-		"title": "Arroxy ያጋሩ"
+		"footerTooltip": "Creelbox አጋራ",
+		"shareAction": "Creelbox አጋራ",
+		"title": "Creelbox ያጋሩ"
 	},
 	"splash": {
 		"cancel": "ችግር አለ? በእጅ ያዋቅሩት",
@@ -695,7 +695,7 @@
 				"unpackingEngine": "የማውረጃ ሞተሩን በመክፈት ላይ"
 			},
 			"title": {
-				"both": "የ Arroxy መሣሪያዎችን በማዘመን ላይ",
+				"both": "የ Creelbox መሣሪያዎችን በማዘመን ላይ",
 				"engine": "የማውረጃ ሞተሩን በማዘመን ላይ",
 				"firstRun": "የመጀመሪያ ጊዜ ማዋቀር",
 				"media": "የሚዲያ መሣሪያዎችን በማዘመን ላይ"
@@ -724,7 +724,7 @@
 		"mintingToken": "የYouTube ውርድን በማዘጋጀት ላይ…",
 		"movingFiles": "ፋይሎችን እያዘዋወሩ…",
 		"noSubtitles": "ንዑስ ርዕሶች የሉም፦ {{languages}}",
-		"outputNotWritable": "ወደ {{dir}} ማስቀመጥ አይቻልም — Arroxy እዚያ እንዲጽፍ አልተፈቀደለትም",
+		"outputNotWritable": "ወደ {{dir}} ማስቀመጥ አይቻልም — Creelbox እዚያ እንዲጽፍ አልተፈቀደለትም",
 		"preparingBinaries": "ሁለዮሽ ፋይሎችን እያዘጋጁ…",
 		"qualityLimited": "በ{{height}}p ተቀምጧል — YouTube ለዚህ ማውረድ ከፍተኛ ጥራቶችን ከልክሏል። ቆይተው እንደገና መሞከር ሊረዳ ይችላል።",
 		"qualityLimitedSubtitlesFailed": "በ{{height}}p ተቀምጧል — YouTube ለዚህ ማውረድ ከፍተኛ ጥራቶችን ከልክሏል፣ እና አንዳንድ ንዑስ ርዕሶች ሊወርዱ አልቻሉም። ቆይተው እንደገና መሞከር ሊረዳ ይችላል።",
@@ -756,13 +756,13 @@
 	"tray": {
 		"menu": {
 			"downloadFromClipboard": "ከቅጂ ሰሌዳ ይውረዱ",
-			"open": "Arroxy ክፈት",
-			"quit": "Arroxy ዝጋ",
+			"open": "Creelbox ክፈት",
+			"quit": "Creelbox ዝጋ",
 			"statusActive_one": "1 እያወረደ · {{percent}}%",
 			"statusActive_other": "{{count}} እያወረዱ · {{percent}}%",
 			"statusIdle": "ሥራ አልባ"
 		},
-		"tooltip": "Arroxy"
+		"tooltip": "Creelbox"
 	},
 	"update": {
 		"copied": "ትዕዛዝ ወደ ቅጂ ሰሌዳ ተቀድቷል",
@@ -774,11 +774,11 @@
 		"install": "ጫን እና ዳግም ጀምር",
 		"installFailed": "ዝማኔ አልተሳካም",
 		"message": {
-			"generic": "Arroxy {{version}} ይገኛል — {{currentVersion}} አለዎት።",
-			"homebrew": "Arroxy {{version}} ይገኛል — በHomebrew ያዘምኑ።",
-			"macosDirect": "Arroxy {{version}} ይገኛል — አዲሱን DMG ያውርዱ።",
-			"macosDirectHomebrew": "Arroxy {{version}} ይገኛል — DMG ያውርዱ ወይም ወደ Homebrew ይቀይሩ።",
-			"portable": "Arroxy {{version}} ይገኛል — አዲሱን build ያውርዱ።"
+			"generic": "Creelbox {{version}} ይገኛል — {{currentVersion}} አለዎት።",
+			"homebrew": "Creelbox {{version}} ይገኛል — በHomebrew ያዘምኑ።",
+			"macosDirect": "Creelbox {{version}} ይገኛል — አዲሱን DMG ያውርዱ።",
+			"macosDirectHomebrew": "Creelbox {{version}} ይገኛል — DMG ያውርዱ ወይም ወደ Homebrew ይቀይሩ።",
+			"portable": "Creelbox {{version}} ይገኛል — አዲሱን build ያውርዱ።"
 		},
 		"retry": "እንደገና ሞክር",
 		"runAndRestart": "አሂድ እና ዳግም ጀምር",
@@ -800,7 +800,7 @@
 	"wizard": {
 		"bulk": {
 			"acceptedCount": "ዝግጁ",
-			"description": "የቪዲዮ፣ የplaylist፣ የchannel፣ የፍለጋ፣ ወይም የድምጽ URLዎችን ለጥፍ። Arroxy ወደ ወረፋ ከማከል በፊት ተደጋጋሚዎችን ያጸዳል።",
+			"description": "የቪዲዮ፣ የplaylist፣ የchannel፣ የፍለጋ፣ ወይም የድምጽ URLዎችን ለጥፍ። Creelbox ወደ ወረፋ ከማከል በፊት ተደጋጋሚዎችን ያጸዳል።",
 			"emptyPreview": "ቡድኑን ለማየት አንድ ወይም ከዚያ በላይ URLዎች ለጥፍ።",
 			"ignoredCount": "ተተው",
 			"needsAtLeastOne": "ለመቀጠል ቢያንስ አንድ የሚደገፍ URL ጨምር።",
@@ -905,14 +905,14 @@
 					"heading": "Chrome cookies በ Windows ምስጠራ ታግደዋል"
 				},
 				"explanationBrowser": "Cookies ቀጥታ ከአሳሹ ይነበባሉ። አሳሹ አሁን እየሰራ ከሆነ፣ የ cookie ዳታቤዝ ተቆልፎ ሊሆን ይችላል (Chromium-ቤተሰብ)። አሳሹ ወደ YouTube ገብቶ መሆን አለበት። አሳሹን ለመዝጋት፣ ወደ ሌላ አሳሽ ለመቀየር፣ ወደ ፋይል ሁነታ ለመቀየር፣ ወይም Cookies ለማጥፋት ይሞክሩ።",
-				"explanationFile": "የ Cookies ፋይልዎ ባዶ፣ ጊዜው ያለፈ፣ ወይም ትክክለኛ ቅርጸት ላይሆን ይችላል (Arroxy Netscape cookies.txt ፋይል ይፈልጋል)። Cookies ዳግም ወደ ውጭ ለማሳደር፣ ሌላ ፋይል ለመምረጥ፣ ወደ አሳሽ ሁነታ ለመቀየር፣ ወይም Cookies ለማጥፋት ይሞክሩ።",
+				"explanationFile": "የ Cookies ፋይልዎ ባዶ፣ ጊዜው ያለፈ፣ ወይም ትክክለኛ ቅርጸት ላይሆን ይችላል (Creelbox Netscape cookies.txt ፋይል ይፈልጋል)። Cookies ዳግም ወደ ውጭ ለማሳደር፣ ሌላ ፋይል ለመምረጥ፣ ወደ አሳሽ ሁነታ ለመቀየር፣ ወይም Cookies ለማጥፋት ይሞክሩ።",
 				"exploreOffer": {
-					"body": "በዳሰሳ ይግቡ፣ Arroxy ደግሞ እንደገና ይሞክረዋል።",
+					"body": "በዳሰሳ ይግቡ፣ Creelbox ደግሞ እንደገና ይሞክረዋል።",
 					"cta": "በዳሰሳ ይግቡ",
 					"heading": "ይህ ቪዲዮ የYouTube መለያ ሊፈልግ ይችላል"
 				},
 				"exploreRefused": {
-					"body": "Arroxy አስቀድሞ በዳሰሳ በኩል ገብቶ ሞክሯል፣ ስለዚህ እንደገና መግባት አይረዳም። ጣቢያው ችግር ላይ ሊሆን ይችላል፣ ወይም ይህ መለያ ሊከፍተው አይችልም። ቆይተው እንደገና ይሞክሩ።",
+					"body": "Creelbox አስቀድሞ በዳሰሳ በኩል ገብቶ ሞክሯል፣ ስለዚህ እንደገና መግባት አይረዳም። ጣቢያው ችግር ላይ ሊሆን ይችላል፣ ወይም ይህ መለያ ሊከፍተው አይችልም። ቆይተው እንደገና ይሞክሩ።",
 					"heading": "ጣቢያው በዳሰሳ ውስጥ በገቡበት መግቢያም ይህን አልተቀበለም"
 				},
 				"exploreReuse": {
@@ -921,22 +921,22 @@
 					"heading": "ይህ ቪዲዮ የYouTube መለያ ሊፈልግ ይችላል"
 				},
 				"exploreSignIn": {
-					"body": "ይህ ቪዲዮ የYouTube መለያ የሚያስፈልገው ከሆነ በዳሰሳ ውስጥ ይግቡና እንደገና ይሞክሩ። Arroxy ይህን መግቢያ የሚጠቀመው ውርድ ሲፈልገው ብቻ ነው።",
+					"body": "ይህ ቪዲዮ የYouTube መለያ የሚያስፈልገው ከሆነ በዳሰሳ ውስጥ ይግቡና እንደገና ይሞክሩ። Creelbox ይህን መግቢያ የሚጠቀመው ውርድ ሲፈልገው ብቻ ነው።",
 					"cta": "በዳሰሳ ውስጥ ይግቡ",
 					"heading": "ይህ ቪዲዮ የYouTube መለያ ሊያስፈልገው ይችላል"
 				},
 				"exploreSignedIn": {
-					"body": "ይህ ቪዲዮ መለያ የሚያስፈልገው ከሆነ Arroxy የዳሰሳ መግቢያዎን በራስ-ሰር ይጠቀማል። በሌላ ምክንያት ላይገኝ ይችላል።",
+					"body": "ይህ ቪዲዮ መለያ የሚያስፈልገው ከሆነ Creelbox የዳሰሳ መግቢያዎን በራስ-ሰር ይጠቀማል። በሌላ ምክንያት ላይገኝ ይችላል።",
 					"heading": "ወደ ዳሰሳ ገብተዋል"
 				},
 				"exploreSite": {
 					"heading": "ይህ አገናኝ {{host}} ላይ መለያ ሊፈልግ ይችላል",
 					"offerBody": "{{host}} ላይ በዳሰሳ ይግቡና እንደገና ይሞክሩ።",
-					"signInBody": "{{host}} ላይ በዳሰሳ ውስጥ ይግቡና እንደገና ይሞክሩ። Arroxy ይህን መግቢያ የሚጠቀመው ውርድ ሲፈልገው ብቻ ነው።"
+					"signInBody": "{{host}} ላይ በዳሰሳ ውስጥ ይግቡና እንደገና ይሞክሩ። Creelbox ይህን መግቢያ የሚጠቀመው ውርድ ሲፈልገው ብቻ ነው።"
 				},
 				"heading": "Cookies ምክንያቱ ሊሆን ይችላል",
 				"needsCookies": {
-					"body": "Arroxy ያለ ማረጋገጫ ይህን ቪዲዮ ማግኘት አልቻለም። Cookies በከፍተኛ ቅንብሮች ያዋቅሩ — አስቀድመው ወደ ገቡበት አሳሽ ያመልክቱ ወይም cookies.txt ፋይል ያስመጡ።",
+					"body": "Creelbox ያለ ማረጋገጫ ይህን ቪዲዮ ማግኘት አልቻለም። Cookies በከፍተኛ ቅንብሮች ያዋቅሩ — አስቀድመው ወደ ገቡበት አሳሽ ያመልክቱ ወይም cookies.txt ፋይል ያስመጡ።",
 					"heading": "ይህ ጣቢያ መግባትን ያስፈልጋል"
 				},
 				"openSettingsCta": "የ Cookies ቅንብሮችን ክፈት",
@@ -1016,7 +1016,7 @@
 				"sessionNote": "{{site}} ይህን ገደብ እስከ አንድ ሰዓት ሊያቆየው ይችላል።",
 				"tryNowCta": "አሁን ሞክር",
 				"waitOver": "መጠበቁ አልቋል፣ ስለዚህ እንደገና መሞከር ይችላሉ።",
-				"waitUntil": "ገደቡ እንዲነሳ Arroxy {{site}}ን እንደገና ከመጠየቁ በፊት እስከ {{time}} ይጠብቃል።"
+				"waitUntil": "ገደቡ እንዲነሳ Creelbox {{site}}ን እንደገና ከመጠየቁ በፊት እስከ {{time}} ይጠብቃል።"
 			},
 			"resolutionUnknown": "ጥራት መጠን አይታወቅም",
 			"savesAs": {
@@ -1168,7 +1168,7 @@
 			"nestedPlaylistHint_one": "ከእነዚህ ውስጥ {{count}} የቪዲዮ ዝርዝር ነው፣ ቪዲዮ አይደለም — ለማውረድ አገናኙን ብቻውን ይለጥፉ።",
 			"nestedPlaylistHint_other": "ከእነዚህ ውስጥ {{count}} የቪዲዮ ዝርዝሮች ናቸው፣ ቪዲዮዎች አይደሉም — ለማውረድ አገናኞቻቸውን አንድ በአንድ ይለጥፉ።",
 			"noSelection": "ለመቀጠል ቢያንስ አንድ ቪዲዮ ምረጥ",
-			"probeLimitAlertDesc": "Arroxy ከ {{count}} በላይ ንጥሎችን አግኝቷል፣ ስለዚህ የአሁኑ ቃኝት ገደብ የቀሩትን እየደበቀ ነው።",
+			"probeLimitAlertDesc": "Creelbox ከ {{count}} በላይ ንጥሎችን አግኝቷል፣ ስለዚህ የአሁኑ ቃኝት ገደብ የቀሩትን እየደበቀ ነው።",
 			"probeLimitAlertTitle": "የ Playlist ቃኝት ተገድቧል",
 			"probeLimitAlertTitleGeneric": "ፍተሻው ተገድቧል",
 			"rangeApply": "ክልል ተጠቀም",
@@ -1534,12 +1534,12 @@
 				"unit": "ዳውንሎዶች"
 			},
 			"concurrentProbes": {
-				"description": "Arroxy ከመውረዳቸው በፊት በአንድ ጊዜ ለስንት አገናኞች ዝርዝር እንደሚያመጣ። ያነሰ ቁጥር ስራ የበዛባቸውን ግንኙነቶች ለሚከለክሉ ጣቢያዎች የተሻለ ነው። በበይነተገናኝ ማውረድ የከፈቱት አገናኝ ሁልጊዜ ቀድሞ ይሄዳል።",
+				"description": "Creelbox ከመውረዳቸው በፊት በአንድ ጊዜ ለስንት አገናኞች ዝርዝር እንደሚያመጣ። ያነሰ ቁጥር ስራ የበዛባቸውን ግንኙነቶች ለሚከለክሉ ጣቢያዎች የተሻለ ነው። በበይነተገናኝ ማውረድ የከፈቱት አገናኝ ሁልጊዜ ቀድሞ ይሄዳል።",
 				"label": "በአንድ ጊዜ የሚፈተሹ አገናኞች",
 				"unit": "አገናኞች"
 			},
 			"cookies": {
-				"banWarning": "እንደ YouTube ያሉ ጣቢያዎች Cookies-ቸው እንደ Arroxy ባሉ የማውረጃ መሣሪያዎች የሚጠቀሙባቸውን መለያዎች ሊጠቁሙ — እና አንዳንድ ጊዜ ሊያግዱ — ይችላሉ። ከተቻለ የሚጣል መለያ ይጠቀሙ።",
+				"banWarning": "እንደ YouTube ያሉ ጣቢያዎች Cookies-ቸው እንደ Creelbox ባሉ የማውረጃ መሣሪያዎች የሚጠቀሙባቸውን መለያዎች ሊጠቁሙ — እና አንዳንድ ጊዜ ሊያግዱ — ይችላሉ። ከተቻለ የሚጣል መለያ ይጠቀሙ።",
 				"browserHelp": "Cookies ቀጥታ ከአሳሹ ያነባል። Chromium-ቤተሰብ አሳሾች ሲጠቀሙ አሳሹ ዝጋ።",
 				"browserLabel": "አሳሽ",
 				"browserPlaceholder": "አሳሽ ምረጥ…",
@@ -1588,7 +1588,7 @@
 					"video": "ቪዲዮዎች",
 					"videoPlaylist": "የቪዲዮ playlists"
 				},
-				"heading": "Arroxy ምን ሊያወርድ ይችላል",
+				"heading": "Creelbox ምን ሊያወርድ ይችላል",
 				"youtube": {
 					"channel": "ቻናሎች",
 					"heading": "YouTube",
@@ -1607,11 +1607,11 @@
 				"globalLabel": "አለም አቀፍ አቋራጭ",
 				"recording": "ቁልፎችን ይታጠፉ…",
 				"reset": "ወደ ነባሪ መልስ",
-				"sectionDescription": "የተቀዱትን አገናኞች ከማንኛውም መተግበሪያ ያለ Arroxy መክፈት ያውርዱ።",
+				"sectionDescription": "የተቀዱትን አገናኞች ከማንኛውም መተግበሪያ ያለ Creelbox መክፈት ያውርዱ።",
 				"sectionTitle": "አለም አቀፍ ፈጣን ቁልፍ",
 				"test": "ፈትሽ",
 				"toggle": "አለም አቀፍ ፈጣን ቁልፍ አንቃ",
-				"toggleDescriptionDetail": "በማንኛውም መተግበሪያ ውስጥ የቪዲዮ አገናኝ ይቅዱ እና አቋራጩን ይጫኑ፦ Arroxy መስኮቶችን ሳይቀይሩ ከነቃው መገለጫዎ ጋር ወደ ወረፋ ያስገባዋል። በቪዲዮ ዝርዝር ውስጥ ያለ ቪዲዮ አገናኝ ቪዲዮውን ያወርዳል።"
+				"toggleDescriptionDetail": "በማንኛውም መተግበሪያ ውስጥ የቪዲዮ አገናኝ ይቅዱ እና አቋራጩን ይጫኑ፦ Creelbox መስኮቶችን ሳይቀይሩ ከነቃው መገለጫዎ ጋር ወደ ወረፋ ያስገባዋል። በቪዲዮ ዝርዝር ውስጥ ያለ ቪዲዮ አገናኝ ቪዲዮውን ያወርዳል።"
 			},
 			"interactiveDownload": "በይነተገናኝ ማውረድ",
 			"interactiveDownloadAsks": "በይነተገናኝ ማውረድ…",
@@ -1626,7 +1626,7 @@
 			},
 			"mascotBusy": "በዳራ ዳውንሎድ እያደረጉ ነው… ብዙ ስራ አሰራ 😎",
 			"mascotCollection": "ፈጣን ማውረድ የተጫኑትን ንጥሎች {{profileName}} በመጠቀም ወደ ወረፋ ያስገባል። በይነተገናኝ ማውረድ መጀመሪያ ንጥሎችን እንዲመረምሩ ወይም እንዲመርጡ ያስችልዎታል።",
-			"mascotIdle": "አገናኝ ጣል፣ Arroxy እንዲያወርደው ተወው ✨",
+			"mascotIdle": "አገናኝ ጣል፣ Creelbox እንዲያወርደው ተወው ✨",
 			"mascotSingle": "ፈጣን ማውረድ {{profileName}} በመጠቀም አንድ ማውረድ ይጀምራል። ለአንድ ጊዜ ለውጦች በይነተገናኝ ማውረድ ይጠቀሙ።",
 			"mascotVideoInList": "ይህ አገናኝ ቪዲዮውንና የያዘውን ዝርዝር ይጠቅሳል፦ ቪዲዮውን ብቻ ያውርዱ፣ ወይም ዝርዝሩን።",
 			"nativeAudioPreference": {
@@ -1636,7 +1636,7 @@
 				"surround": "surround / Dolby ን ይመርጡ"
 			},
 			"networkPacing": {
-				"description": "Arroxy ጣቢያን ከልክ ያለፈ ጥያቄ እንዳያደርግ እያንዳንዱ ዳውንሎድ ላይ ትናንሽ መጠበቂያዎችን ያክላል። ዋጋዎች በሰከንድ ናቸው።",
+				"description": "Creelbox ጣቢያን ከልክ ያለፈ ጥያቄ እንዳያደርግ እያንዳንዱ ዳውንሎድ ላይ ትናንሽ መጠበቂያዎችን ያክላል። ዋጋዎች በሰከንድ ናቸው።",
 				"fields": {
 					"maxSleepInterval": "ሚዲያ ከመጀመሩ በፊት እረፍት: ከፍ.",
 					"sleepInterval": "ሚዲያ ከመጀመሩ በፊት እረፍት: ዝቅ.",
@@ -1644,7 +1644,7 @@
 					"sleepSubtitles": "ከንዑስ ጽሑፍ ፋይሎች በፊት ጠብቅ"
 				},
 				"heading": "ለዝቅ ያሉ ዳውንሎዶች",
-				"presetLabel": "Arroxy ምን ያህል ጥንቃቄ ያድርግ?",
+				"presetLabel": "Creelbox ምን ያህል ጥንቃቄ ያድርግ?",
 				"presets": {
 					"balanced": "ሚዛናዊ",
 					"careful": "ጥንቁቅ",
@@ -1657,15 +1657,15 @@
 					"balanced": "ነባሪ። በጥያቄዎች መካከል እና ሚዲያ ከመጀመሩ በፊት አጫጭር እረፍቶችን ያክላል።",
 					"careful": "ለትልልቅ playlists ወይም ቶሎ ቶሎ ገደብ ለሚያጋጥማቸው አውታሮች ረዥም እረፍቶችን ያክላል።",
 					"custom": "የከፍተኛ ዳውንሎድ መቆጣጠሪያዎችን እራስዎ ያስተካክሉ።",
-					"off": "Arroxy ለሚዲያ እና ንዑስ ርዕሶች የሚያቆየውን ትንሽ መሰረታዊ እረፍት ብቻ ይጠቀማል።"
+					"off": "Creelbox ለሚዲያ እና ንዑስ ርዕሶች የሚያቆየውን ትንሽ መሰረታዊ እረፍት ብቻ ይጠቀማል።"
 				},
 				"units": {
 					"seconds": "ሰከንድ"
 				}
 			},
 			"openedLink": {
-				"added": "አገናኝ በArroxy ተከፍቷል",
-				"replaced": "በArroxy በተከፈተው አገናኝ ተተክቷል"
+				"added": "አገናኝ በCreelbox ተከፍቷል",
+				"replaced": "በCreelbox በተከፈተው አገናኝ ተተክቷል"
 			},
 			"pasteLink": "አገናኝ ይለጥፉ",
 			"placeholder": "https://www.youtube.com/watch?v=...",
@@ -1677,7 +1677,7 @@
 				"customDialogSave": "ገደብ አስቀምጥ",
 				"customDialogTitle": "ብጁ የ Playlist ቃኝት ገደብ",
 				"customValue": "ብጁ: {{count}} ንጥሎች",
-				"description": "Arroxy playlist፣ ቻናል፣ ወይም የፍለጋ ውጤት ሲከፍት የሚጭነው ከፍተኛ ቁጥር።",
+				"description": "Creelbox playlist፣ ቻናል፣ ወይም የፍለጋ ውጤት ሲከፍት የሚጭነው ከፍተኛ ቁጥር።",
 				"invalid": "ከ1 እስከ 5000 ሙሉ ቁጥር ይጠቀሙ",
 				"label": "ሊቃኙ የ Playlist ንጥሎች",
 				"option": "{{count}} ንጥሎች"
@@ -1689,7 +1689,7 @@
 				"applyReload": "ተግብር እና ዳግም ጫን",
 				"cancel": "ሰርዝ",
 				"change": "ቀይር",
-				"dialogDescription": "Arroxy ለዚህ playlist የሚጭነውን ይምረጡ።",
+				"dialogDescription": "Creelbox ለዚህ playlist የሚጭነውን ይምረጡ።",
 				"dialogTitle": "የ Playlist ወሰን",
 				"emptyTitle": "በዚህ ወሰን ውስጥ ምንም ቪዲዮ የለም",
 				"first": "የመጀመሪያ",
@@ -1775,7 +1775,7 @@
 			"quickSingleOnly": "ለመጀመር የቪዲዮ፣ playlist፣ channel ወይም ፍለጋ URL ይለጥፉ።",
 			"reports": {
 				"toggle": "ስም-አልባ ምልክትና የማዋቀር ሪፖርቶችን መላክ",
-				"toggleDescription": "ክትትል የለም። በቀን አንድ ጊዜ ስም-አልባ ምልክት የመተግበሪያውን ስሪት፣ የመጫኛ ቻናል፣ OS፣ ቋንቋ፣ ሀገር እና Arroxy ከተጫነ ወዲህ በግምት ምን ያህል ጊዜ እንደሆነ ይልካል፤ ንቁና አዲስ ተጠቃሚዎችን ለመቁጠር። Arroxy የማውረጃ ሞተሩን ወይም የሚዲያ መሣሪያዎችን ሲያዋቅር ወይም ሲያዘምን፣ ስኬታማ መሆን አለመሆኑንና በግምት ምን ያህል ጊዜ እንደወሰደ ያሳውቃል። ምንም መታወቂያ፣ URL፣ የቪዲዮ ርዕሶች ወይም የፋይል ስሞች የሉም።"
+				"toggleDescription": "ክትትል የለም። በቀን አንድ ጊዜ ስም-አልባ ምልክት የመተግበሪያውን ስሪት፣ የመጫኛ ቻናል፣ OS፣ ቋንቋ፣ ሀገር እና Creelbox ከተጫነ ወዲህ በግምት ምን ያህል ጊዜ እንደሆነ ይልካል፤ ንቁና አዲስ ተጠቃሚዎችን ለመቁጠር። Creelbox የማውረጃ ሞተሩን ወይም የሚዲያ መሣሪያዎችን ሲያዋቅር ወይም ሲያዘምን፣ ስኬታማ መሆን አለመሆኑንና በግምት ምን ያህል ጊዜ እንደወሰደ ያሳውቃል። ምንም መታወቂያ፣ URL፣ የቪዲዮ ርዕሶች ወይም የፋይል ስሞች የሉም።"
 			},
 			"settings": {
 				"behaviorDescription": "ከመገለጫዎች ጋር የሙመና ዳውንሎዶችን የሚጨብጥ ዓለም አቀሚ ባህሪ.",
@@ -1793,9 +1793,9 @@
 				},
 				"modeDescription": "ሁለቱም ዘይቤዎች በብርሃን እና በጨለማ ይገኛሉ።",
 				"modeLabel": "ዘይቤ",
-				"panelDescription": "Arroxy እንዴት እንደሚታይ። በግርጌው ውስጥ በብርሃን እና በጨለማ መካከል ይቀያይሩ።",
+				"panelDescription": "Creelbox እንዴት እንደሚታይ። በግርጌው ውስጥ በብርሃን እና በጨለማ መካከል ይቀያይሩ።",
 				"panelTitle": "ገጽታ",
-				"unavailableNotice": "{{style}} የግራፊክስ ማፍጠኛ ያስፈልገዋል፣ እሱ ግን አሁን አይገኝም። ስለዚህ Arroxy {{fallback}}ን እያሳየ ነው።"
+				"unavailableNotice": "{{style}} የግራፊክስ ማፍጠኛ ያስፈልገዋል፣ እሱ ግን አሁን አይገኝም። ስለዚህ Creelbox {{fallback}}ን እያሳየ ነው።"
 			},
 			"tabs": {
 				"profiles": "መገለጫዎች",

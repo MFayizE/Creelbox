@@ -119,7 +119,7 @@ describe('changelog CLI', () => {
 	const ENV = {...process.env, GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t', GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1'}
 
 	async function repo(files: Record<string, string>): Promise<{root: string; cli: (...args: string[]) => ReturnType<typeof spawnSync>}> {
-		const root = await fs.mkdtemp(path.join(os.tmpdir(), 'arroxy-changelog-'))
+		const root = await fs.mkdtemp(path.join(os.tmpdir(), 'creelbox-changelog-'))
 		tempDirs.push(root)
 		for (const [file, contents] of Object.entries(files)) {
 			await fs.mkdir(path.dirname(path.join(root, file)), {recursive: true})

@@ -8,7 +8,7 @@ export function isQueueTableColumnId(value: unknown): value is QueueTableColumnI
 	return queueTableColumnIdSchema.safeParse(value).success
 }
 
-const STORAGE_KEY = 'arroxy.queueTablePreferences.v1'
+const STORAGE_KEY = 'creelbox.queueTablePreferences.v1'
 
 // Persisted lists keep their valid items: a bad item is dropped, not the list.
 function lenientList<T extends z.ZodType>(item: T): z.ZodType<Array<NonNullable<z.output<T>>>> {

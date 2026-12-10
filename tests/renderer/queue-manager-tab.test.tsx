@@ -877,7 +877,7 @@ describe('QueueManagerTab', () => {
 					status: 'done',
 					artifacts: [
 						{id: 'artifact:/downloads/video.info.json', kind: 'companion', path: '/downloads/video.info.json', fileName: 'video.info.json', discoveredAt: '2026-06-18T10:00:00.000Z'},
-						{id: 'artifact:/downloads/.arroxy-temp/item/_arroxy.info.json', kind: 'companion', path: '/downloads/.arroxy-temp/item/_arroxy.info.json', fileName: '_arroxy.info.json', discoveredAt: '2026-06-18T10:00:00.000Z'},
+						{id: 'artifact:/downloads/.creelbox-temp/item/_creelbox.info.json', kind: 'companion', path: '/downloads/.creelbox-temp/item/_creelbox.info.json', fileName: '_creelbox.info.json', discoveredAt: '2026-06-18T10:00:00.000Z'},
 						{id: 'artifact:/internal/probe.info.json', kind: 'companion', path: '/internal/probe.info.json', fileName: 'probe.info.json', discoveredAt: '2026-06-18T10:00:00.000Z', internal: true}
 					]
 				})
@@ -889,7 +889,7 @@ describe('QueueManagerTab', () => {
 		fireEvent.click(within(row).getByRole('button', {name: /show artifacts/i}))
 
 		expect(screen.getByTestId('queue-artifacts-done')).toHaveTextContent('video.info.json')
-		expect(screen.getByTestId('queue-artifacts-done')).not.toHaveTextContent('_arroxy.info.json')
+		expect(screen.getByTestId('queue-artifacts-done')).not.toHaveTextContent('_creelbox.info.json')
 		expect(screen.getByTestId('queue-artifacts-done')).not.toHaveTextContent('probe.info.json')
 	})
 

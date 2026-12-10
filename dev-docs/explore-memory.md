@@ -19,7 +19,7 @@ With it on, five minutes after the user leaves the Explore tab (another tab, or 
 
 The close waits for the page's `beforeunload`, and Electron honors a veto for a `WebContentsView`; a vetoed page stays as it was. Coming back builds a new view on the same partition and restores the history with `navigationHistory.restore()`, after the ad blocker start and the proxy gate, like any first load. Sign-in, consent, interstitial and blank entries are dropped whole, and every entry is re-checked, because a restore is a browser-started load the navigation guards never see. Sign-out, turning Explore off and closing the window forget the history; it is kept in main-process memory only.
 
-`ARROXY_E2E_EXPLORE_IDLE_MS` shortens the delay under the E2E harness; it is ignored otherwise.
+`CREELBOX_E2E_EXPLORE_IDLE_MS` shortens the delay under the E2E harness; it is ignored otherwise.
 
 ## What restore keeps (Electron 44.6.0)
 
@@ -62,4 +62,4 @@ Reading them:
 
 ## Reproducing
 
-The trial script is not kept in the repo. To repeat it: launch `out/main/index.js` from a small Electron entry script with `ARROXY_E2E=1`, `ARROXY_E2E_HEADLESS=1`, a fresh `ELECTRON_USER_DATA` with the notice seen and the Minimal style, `ARROXY_YT_DLP_PATH` pointing at a local yt-dlp (otherwise the splash waits for the download), and `ARROXY_E2E_EXPLORE_IDLE_MS` set. Drive the tabs through the main window's `executeJavaScript`, sample `app.getAppMetrics()` PIDs (on macOS read `ri_phys_footprint` per PID; on Windows use `memory.privateBytes`), and leave at least 45 s after a close before reading the result.
+The trial script is not kept in the repo. To repeat it: launch `out/main/index.js` from a small Electron entry script with `CREELBOX_E2E=1`, `CREELBOX_E2E_HEADLESS=1`, a fresh `ELECTRON_USER_DATA` with the notice seen and the Minimal style, `CREELBOX_YT_DLP_PATH` pointing at a local yt-dlp (otherwise the splash waits for the download), and `CREELBOX_E2E_EXPLORE_IDLE_MS` set. Drive the tabs through the main window's `executeJavaScript`, sample `app.getAppMetrics()` PIDs (on macOS read `ri_phys_footprint` per PID; on Windows use `memory.privateBytes`), and leave at least 45 s after a close before reading the result.

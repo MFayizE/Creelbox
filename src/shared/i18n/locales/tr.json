@@ -3,7 +3,7 @@
 		"button": "Hakkında",
 		"githubLink": "GitHub",
 		"licenseLine": "GPLv3 · Antonio Orionus tarafından",
-		"openTitle": "Arroxy Hakkında",
+		"openTitle": "Creelbox Hakkında",
 		"tagline": "YouTube ve 2000+ diğer site için hızlı, dost canlısı indirici.",
 		"thirdPartyNotices": "Üçüncü taraf bildirimlerini görüntüle",
 		"websiteLink": "Web sitesi"
@@ -17,7 +17,7 @@
 	},
 	"app": {
 		"feedback": "Geri bildirim",
-		"feedbackNudge": "Arroxy hoşuna gidiyor mu? Senden haber almak isterim! 💬",
+		"feedbackNudge": "Creelbox hoşuna gidiyor mu? Senden haber almak isterim! 💬",
 		"logs": "Günlükler",
 		"saveDiagnostics": "Tanılama dosyasını kaydet",
 		"saveDiagnosticsDescription": "Günlükleri ve uygulama bilgilerini İndirilenler klasöründe tek bir dosyada toplar; dosya bir GitHub issue'suna eklenmeye hazırdır. Kullanıcı klasörünüzün adı kaldırılır; video bağlantıları ve başlıkları korunur.",
@@ -37,14 +37,14 @@
 	},
 	"dialogs": {
 		"closeToTray": {
-			"detail": "Arroxy çalışmaya devam eder ve etkin indirmeleri bitirir. Bunu daha sonra Gelişmiş ayarlardan değiştirebilirsin.",
+			"detail": "Creelbox çalışmaya devam eder ve etkin indirmeleri bitirir. Bunu daha sonra Gelişmiş ayarlardan değiştirebilirsin.",
 			"hide": "Tepsiye gizle",
-			"message": "Kapatırken Arroxy sistem tepsisine gizlensin mi?",
+			"message": "Kapatırken Creelbox sistem tepsisine gizlensin mi?",
 			"quit": "Çık",
 			"remember": "Bir daha sorma"
 		},
 		"quitWithActiveDownloads": {
-			"continueDetail": "Kuyruğun korunur; indirmeler, Arroxy’yi bir sonraki açışında kaldıkları yerden devam eder.",
+			"continueDetail": "Kuyruğun korunur; indirmeler, Creelbox’yi bir sonraki açışında kaldıkları yerden devam eder.",
 			"keep": "İndirmeye Devam Et",
 			"message_one": "{{count}} indirme sürüyor",
 			"message_other": "{{count}} indirme sürüyor",
@@ -52,7 +52,7 @@
 		},
 		"rendererCrashed": {
 			"detail": "Renderer süreci çöktü ({{reason}}). Tekrar denemek için yeniden yükle.",
-			"message": "Arroxy bir sorunla karşılaştı",
+			"message": "Creelbox bir sorunla karşılaştı",
 			"quit": "Çık",
 			"reload": "Yeniden yükle"
 		}
@@ -60,35 +60,35 @@
 	"donate": {
 		"copied": "Kopyalandı!",
 		"copyAddress": "Adresi kopyala",
-		"description": "Arroxy ücretsiz ve açık kaynaklıdır; reklam ve ücretli plan yoktur. Bağışlar isteğe bağlıdır ve yol haritası üzerinde etki sağlamaz.",
+		"description": "Creelbox ücretsiz ve açık kaynaklıdır; reklam ve ücretli plan yoktur. Bağışlar isteğe bağlıdır ve yol haritası üzerinde etki sağlamaz.",
 		"footerLabel": "Bağış yap",
-		"footerTooltip": "Arroxy'yi destekle",
+		"footerTooltip": "Creelbox'yi destekle",
 		"qrAlt": "{{coin}} bağış adresi QR kodu",
-		"title": "Arroxy'yi destekle",
+		"title": "Creelbox'yi destekle",
 		"warning": "Kripto ödemeleri geri alınamaz. Yalnızca gösterilen ağ üzerinden gönderin ve adresin tamamını karşılaştırın."
 	},
 	"errors": {
 		"noSubtitlesIn": "Bu videoda {{languages}} altyazı yok.",
 		"ytdlp": {
 			"ageRestricted": "Bu video yaş kısıtlamalı ve oturum açılmış hesap olmadan indirilemez.",
-			"botBlock": "Sitenin bot koruması bu indirmeyi durdurdu. Bir süre bekleyip yeniden dene ya da aynı anda daha az video indir. Sorun sürerse bu geçici bir site tarafı değişikliği olabilir — Arroxy açılışta indirme motorunu günceller, bu yüzden düzeltme yayınlandığında çözüm otomatik gelir.",
-			"chunkTransferFailure": "Sunucu indirmeyi akış ortasında kesmeye devam etti ve Arroxy tekrar denemelerden sonra vazgeçti. Bu genelde en büyük video biçimlerinde görülür (4K HDR / yüksek bit hızlı VP9). Tekrar dene, ağı/VPN’i değiştir veya daha düşük çözünürlük seç.",
-			"drmProtected": "Bu video DRM korumalı. Arroxy DRM’i kaldıramaz, bu yüzden dosya indirilemez.",
+			"botBlock": "Sitenin bot koruması bu indirmeyi durdurdu. Bir süre bekleyip yeniden dene ya da aynı anda daha az video indir. Sorun sürerse bu geçici bir site tarafı değişikliği olabilir — Creelbox açılışta indirme motorunu günceller, bu yüzden düzeltme yayınlandığında çözüm otomatik gelir.",
+			"chunkTransferFailure": "Sunucu indirmeyi akış ortasında kesmeye devam etti ve Creelbox tekrar denemelerden sonra vazgeçti. Bu genelde en büyük video biçimlerinde görülür (4K HDR / yüksek bit hızlı VP9). Tekrar dene, ağı/VPN’i değiştir veya daha düşük çözünürlük seç.",
+			"drmProtected": "Bu video DRM korumalı. Creelbox DRM’i kaldıramaz, bu yüzden dosya indirilemez.",
 			"formatUnavailable": "Bu video artık seçtiğin biçimi sunmuyor. Bağlantıyı tekrar yapıştır ve şu anda sunulan biçimlerden birini seç.",
 			"geoBlocked": "Bu video bölgenizde kullanılamıyor.",
 			"ipBlock": "Site bu bağlantıdan gelen istekleri engelliyor. Daha sonra yeniden dene.",
 			"loginRequired": "Bu video, oturum açılmış bir hesap gerektiriyor.",
-			"missingDependency": "Arroxy, FFmpeg veya FFprobe’u bulamadı. Kurulumu yeniden çalıştır ya da bir FFmpeg konumu belirle, ardından indirmeyi tekrar dene.",
+			"missingDependency": "Creelbox, FFmpeg veya FFprobe’u bulamadı. Kurulumu yeniden çalıştır ya da bir FFmpeg konumu belirle, ardından indirmeyi tekrar dene.",
 			"network": "Ağ hatası. Bağlantını kontrol edip tekrar dene.",
 			"noSubtitles": "Bu videoda istenen dillerde altyazı yok.",
 			"outOfDiskSpace": "Yeterli disk alanı yok. Yer açıp tekrar dene.",
-			"outputNotWritable": "Arroxy indirme klasörüne yazamıyor. Klasör salt okunur olabilir, kilitli bir sürücüde olabilir ya da sisteminin gizlilik ayarları tarafından engelleniyor olabilir. Başka bir klasör seç veya erişime izin ver, sonra tekrar dene.",
-			"parse": "Siteden gelen yanıt ayrıştırılamadı. Site videoları sunma biçimini değiştirmiş olabilir. Arroxy açılışta indirme motorunu günceller — düzeltme yayınlandıktan birkaç dakika sonra tekrar dene.",
+			"outputNotWritable": "Creelbox indirme klasörüne yazamıyor. Klasör salt okunur olabilir, kilitli bir sürücüde olabilir ya da sisteminin gizlilik ayarları tarafından engelleniyor olabilir. Başka bir klasör seç veya erişime izin ver, sonra tekrar dene.",
+			"parse": "Siteden gelen yanıt ayrıştırılamadı. Site videoları sunma biçimini değiştirmiş olabilir. Creelbox açılışta indirme motorunu günceller — düzeltme yayınlandıktan birkaç dakika sonra tekrar dene.",
 			"postprocessFailure": "İndirme tamamlandı ama son işleme (birleştirme / mux / dönüştürme) başarısız oldu. Çoğu zaman geçici bir ffmpeg sorunudur — tekrar dene; sürerse farklı bir biçim kombinasyonu dene.",
 			"rateLimit": "Site bu bağlantıdan gelen istekleri sınırlıyor.",
 			"unavailable": "Bu video kullanılamıyor — özel, silinmiş veya bölge kilitli olabilir.",
 			"unknown": "İndirme başarısız oldu. Aşağıdaki ham çıktıya bak.",
-			"unsupportedUrl": "Arroxy bu URL’yi desteklemiyor. Farklı bir siteden bir bağlantı dene."
+			"unsupportedUrl": "Creelbox bu URL’yi desteklemiyor. Farklı bir siteden bir bağlantı dene."
 		}
 	},
 	"explore": {
@@ -132,9 +132,9 @@
 		"notice": {
 			"body": "YouTube'da veya başka herhangi bir sitede bir video bul ve buradan indir — bağlantı kopyalamadan. Hesap gerektiren videoları indirmek için burada bir sitede oturum aç.",
 			"continue": "Devam et",
-			"riskBody": "YouTube gibi siteler, Arroxy gibi indirme araçlarıyla kullanılan hesapları işaretleyebilir ve bazen yasaklayabilir. Ana hesabını değil, kaybetmeyi göze alabileceğin bir hesap kullan.",
+			"riskBody": "YouTube gibi siteler, Creelbox gibi indirme araçlarıyla kullanılan hesapları işaretleyebilir ve bazen yasaklayabilir. Ana hesabını değil, kaybetmeyi göze alabileceğin bir hesap kullan.",
 			"riskTitle": "İkincil bir hesapla oturum aç",
-			"title": "Web'de doğrudan Arroxy içinde gez"
+			"title": "Web'de doğrudan Creelbox içinde gez"
 		},
 		"nudge": {
 			"browser": "İndirmeler Keşfet oturumunu değil, tarayıcının çerezlerini kullanır.",
@@ -144,7 +144,7 @@
 			"useExplore": "Keşfet oturumunu kullan"
 		},
 		"settings": {
-			"description": "YouTube'da veya başka herhangi bir sitede Arroxy içinde gez ve hesap gerektiren videolar için oturum aç.",
+			"description": "YouTube'da veya başka herhangi bir sitede Creelbox içinde gez ve hesap gerektiren videolar için oturum aç.",
 			"idleUnload": "Uzaktayken belleği boşalt",
 			"idleUnloadDescription": "Başka bir sekmede 5 dakika geçince YouTube ana sayfasını veya arama sayfasını kapatır. Geri döndüğünde yeniden yüklenir, bu birkaç saniye sürer.",
 			"searchEngine": "Arama motoru",
@@ -226,7 +226,7 @@
 			"too-long": "Şablon çok uzun.",
 			"unknown-token": "Bilinmeyen belirteç {{token}}."
 		},
-		"idEndingWarning": "Arroxy’nin daha önce indirilmiş oynatma listesi öğelerini algılayıp .m3u oynatma listeleri oluşturabilmesi için adı [{id}] ile bitir.",
+		"idEndingWarning": "Creelbox’nin daha önce indirilmiş oynatma listesi öğelerini algılayıp .m3u oynatma listeleri oluşturabilmesi için adı [{id}] ile bitir.",
 		"label": "Dosya adı şablonu",
 		"m3uDisabledIdEnding": "Kullanılamıyor çünkü dosya adı şablonun [{id}] ile bitmiyor ya da indirmeleri klasörlere ayırıyor.",
 		"previewPlaylist": "Oynatma listesinde",
@@ -258,12 +258,12 @@
 		"folderSelectFailed": "Klasör seçici açılamadı.",
 		"hotkey": {
 			"alreadyQueued": "Zaten kuyrukta — kopya eklenmedi",
-			"cookiesSetup": "Arroxy'de çerez kurulumunu bitir, sonra yeniden dene",
+			"cookiesSetup": "Creelbox'de çerez kurulumunu bitir, sonra yeniden dene",
 			"invalidClipboard": "Panoda bağlantı yok — önce bir tane kopyalayın",
-			"multipleUrls": "Birden fazla bağlantı kopyalandı — Arroxy'de Toplu URL'leri kullanın",
-			"needsReview": "Bu bağlantı için seçim yapman gerekiyor — Arroxy'de İndirmeler'e bak",
+			"multipleUrls": "Birden fazla bağlantı kopyalandı — Creelbox'de Toplu URL'leri kullanın",
+			"needsReview": "Bu bağlantı için seçim yapman gerekiyor — Creelbox'de İndirmeler'e bak",
 			"queued": "İndirme panodan eklendi",
-			"submissionFailed": "Bu bağlantı eklenemedi — Arroxy'de yeniden deneyin"
+			"submissionFailed": "Bu bağlantı eklenemedi — Creelbox'de yeniden deneyin"
 		},
 		"playlistFolderRejected": "Bu klasör bu oynatma listesi için kullanılamaz.",
 		"queue": {
@@ -430,7 +430,7 @@
 			"statusRunning": "İndiriliyor",
 			"subtitleLanguagesMissing": "{{languages}} altyazı yok",
 			"waitingForSite": "{{site}} için {{time}} saatine kadar bekliyor",
-			"waitingHint": "{{site}} bu bağlantıdan gelen istekleri sınırlıyor. Sınırın kalkabilmesi için Arroxy bu bağlantının ayrıntılarını {{time}} sonrasında alır."
+			"waitingHint": "{{site}} bu bağlantıdan gelen istekleri sınırlıyor. Sınırın kalkabilmesi için Creelbox bu bağlantının ayrıntılarını {{time}} sonrasında alır."
 		},
 		"listOffer": {
 			"dismiss": "Kapat",
@@ -489,7 +489,7 @@
 		"continue": "Devam et",
 		"description": "Yeni bir güncelleme kullanıyorsun. Öne çıkanlar burada.",
 		"fullNotes": "Tam sürüm notları ↗",
-		"title": "Arroxy {{version}} sürümündeki yenilikler"
+		"title": "Creelbox {{version}} sürümündeki yenilikler"
 	},
 	"repair": {
 		"actions": {
@@ -508,12 +508,12 @@
 				"title": "Bir araç düzgün çalışmıyor"
 			},
 			"blockedOrQuarantined": {
-				"body": "Virüsten koruma yazılımınızda veya SmartScreen'de Arroxy'ye izin verin, ardından tekrar deneyin.",
+				"body": "Virüsten koruma yazılımınızda veya SmartScreen'de Creelbox'ye izin verin, ardından tekrar deneyin.",
 				"title": "Virüsten koruma yazılımınız bir aracı engelledi"
 			},
 			"downloadFailed": {
 				"body": "İnternet bağlantınızı kontrol edin, ardından tekrar deneyin.",
-				"title": "Arroxy'nin ihtiyacı olanlar indirilemedi"
+				"title": "Creelbox'nin ihtiyacı olanlar indirilemedi"
 			},
 			"extractFailed": {
 				"body": "Yeniden indirmek için tekrar deneyin.",
@@ -529,7 +529,7 @@
 			},
 			"permissionDenied": {
 				"body": "Tekrar deneyin. Yine olmazsa aşağıdan güvendiğiniz bir kopya seçin.",
-				"title": "Sisteminiz Arroxy'nin bir aracı çalıştırmasına izin vermiyor"
+				"title": "Sisteminiz Creelbox'nin bir aracı çalıştırmasına izin vermiyor"
 			},
 			"spawnFailed": {
 				"body": "Tekrar deneyin. Yine olmazsa aşağıdan çalışan bir kopya seçin.",
@@ -558,12 +558,12 @@
 			"winget": "WinGet ile kuruluyor… Bu birkaç dakika sürebilir."
 		},
 		"manual": {
-			"intro": "Arroxy'yi zaten sahip olduğunuz kopyalara yönlendirin veya başka bir yolla kurun.",
+			"intro": "Creelbox'yi zaten sahip olduğunuz kopyalara yönlendirin veya başka bir yolla kurun.",
 			"linuxHint": "yt-dlp ve ffmpeg'i paket yöneticinizle de kurabilir, ardından Tekrar dene'ye tıklayabilirsiniz.",
 			"toggle": "Elle kur"
 		},
 		"stopped": {
-			"body": "Tekrar deneyin veya aşağıdan Arroxy'yi zaten sahip olduğunuz araçlara yönlendirin.",
+			"body": "Tekrar deneyin veya aşağıdan Creelbox'yi zaten sahip olduğunuz araçlara yönlendirin.",
 			"title": "Kurulum durduruldu"
 		},
 		"title": "Kurulum yardımına ihtiyaç duyuyor"
@@ -672,12 +672,12 @@
 	"share": {
 		"copied": "Kopyalandı!",
 		"copyLink": "Bağlantıyı kopyala",
-		"defaultMessage": "Arroxy — Windows, macOS ve Linux için ücretsiz, açık kaynaklı video indirici. YouTube, Vimeo, Twitch ve 2000+ siteyle çalışır.\n4K · HDR · MP3 · Shorts · Altyazılar · SponsorBlock",
-		"description": "Arroxy ücretsiz ve açık kaynaklıdır. Paylaşmak daha fazla kişinin keşfetmesine yardımcı olur.",
+		"defaultMessage": "Creelbox — Windows, macOS ve Linux için ücretsiz, açık kaynaklı video indirici. YouTube, Vimeo, Twitch ve 2000+ siteyle çalışır.\n4K · HDR · MP3 · Shorts · Altyazılar · SponsorBlock",
+		"description": "Creelbox ücretsiz ve açık kaynaklıdır. Paylaşmak daha fazla kişinin keşfetmesine yardımcı olur.",
 		"footerLabel": "Paylaş",
-		"footerTooltip": "Arroxy’yi paylaş",
-		"shareAction": "Arroxy’yi paylaş",
-		"title": "Arroxy’yi paylaş"
+		"footerTooltip": "Creelbox’yi paylaş",
+		"shareAction": "Creelbox’yi paylaş",
+		"title": "Creelbox’yi paylaş"
 	},
 	"splash": {
 		"cancel": "Sorun mu var? Elle kurun",
@@ -695,7 +695,7 @@
 				"unpackingEngine": "İndirme motoru açılıyor"
 			},
 			"title": {
-				"both": "Arroxy’nin araçları güncelleniyor",
+				"both": "Creelbox’nin araçları güncelleniyor",
 				"engine": "İndirme motoru güncelleniyor",
 				"firstRun": "İlk kurulum",
 				"media": "Medya araçları güncelleniyor"
@@ -724,7 +724,7 @@
 		"mintingToken": "YouTube indirmesi hazırlanıyor…",
 		"movingFiles": "Dosyalar taşınıyor…",
 		"noSubtitles": "{{languages}} altyazı yok",
-		"outputNotWritable": "{{dir}} konumuna kaydedilemiyor — Arroxy'nin oraya yazma izni yok",
+		"outputNotWritable": "{{dir}} konumuna kaydedilemiyor — Creelbox'nin oraya yazma izni yok",
 		"preparingBinaries": "İkili dosyalar hazırlanıyor…",
 		"qualityLimited": "{{height}}p olarak kaydedildi — YouTube bu indirme için daha yüksek kaliteleri vermedi. Daha sonra yeniden denemek işe yarayabilir.",
 		"qualityLimitedSubtitlesFailed": "{{height}}p olarak kaydedildi — YouTube bu indirme için daha yüksek kaliteleri vermedi ve bazı altyazılar indirilemedi. Daha sonra yeniden denemek işe yarayabilir.",
@@ -756,13 +756,13 @@
 	"tray": {
 		"menu": {
 			"downloadFromClipboard": "Panodan indir",
-			"open": "Arroxy’yi aç",
-			"quit": "Arroxy’den çık",
+			"open": "Creelbox’yi aç",
+			"quit": "Creelbox’den çık",
 			"statusActive_one": "1 indiriliyor · {{percent}}%",
 			"statusActive_other": "{{count}} indiriliyor · {{percent}}%",
 			"statusIdle": "Boşta"
 		},
-		"tooltip": "Arroxy"
+		"tooltip": "Creelbox"
 	},
 	"update": {
 		"copied": "Komut panoya kopyalandı",
@@ -774,11 +774,11 @@
 		"install": "Yükle ve Yeniden Başlat",
 		"installFailed": "Güncelleme başarısız oldu",
 		"message": {
-			"generic": "Arroxy {{version}} kullanılabilir — sende {{currentVersion}} var.",
-			"homebrew": "Arroxy {{version}} kullanılabilir — Homebrew ile güncelle.",
-			"macosDirect": "Arroxy {{version}} kullanılabilir — yeni DMG’yi indir.",
-			"macosDirectHomebrew": "Arroxy {{version}} kullanılabilir — DMG’yi indir veya Homebrew’a geç.",
-			"portable": "Arroxy {{version}} kullanılabilir — yeni derlemeyi indir."
+			"generic": "Creelbox {{version}} kullanılabilir — sende {{currentVersion}} var.",
+			"homebrew": "Creelbox {{version}} kullanılabilir — Homebrew ile güncelle.",
+			"macosDirect": "Creelbox {{version}} kullanılabilir — yeni DMG’yi indir.",
+			"macosDirectHomebrew": "Creelbox {{version}} kullanılabilir — DMG’yi indir veya Homebrew’a geç.",
+			"portable": "Creelbox {{version}} kullanılabilir — yeni derlemeyi indir."
 		},
 		"retry": "Tekrar dene",
 		"runAndRestart": "Çalıştır ve Yeniden Başlat",
@@ -800,7 +800,7 @@
 	"wizard": {
 		"bulk": {
 			"acceptedCount": "Hazır",
-			"description": "Video, oynatma listesi, kanal, arama veya ses URL’leri yapıştır. Arroxy kuyruğa almadan önce yinelenenleri temizler.",
+			"description": "Video, oynatma listesi, kanal, arama veya ses URL’leri yapıştır. Creelbox kuyruğa almadan önce yinelenenleri temizler.",
 			"emptyPreview": "Toplu listeyi önizlemek için bir veya daha fazla URL yapıştır.",
 			"ignoredCount": "Yoksayıldı",
 			"needsAtLeastOne": "Devam etmek için en az bir desteklenen URL ekle.",
@@ -905,14 +905,14 @@
 					"heading": "Chrome çerezleri Windows şifrelemesi tarafından engellendi"
 				},
 				"explanationBrowser": "Çerezler doğrudan tarayıcıdan okunur. Tarayıcı şu anda çalışıyorsa çerez veritabanı kilitli olabilir (Chromium ailesi). Tarayıcıda YouTube oturumu da açık olmalıdır. Tarayıcıyı kapatmayı, farklı bir tarayıcıya geçmeyi, Dosya moduna geçmeyi veya çerezleri kapatmayı dene.",
-				"explanationFile": "Çerez dosyan boş, süresi dolmuş veya yanlış biçimde olabilir (Arroxy bir Netscape cookies.txt dosyasına ihtiyaç duyar). Çerezleri yeniden dışa aktarmayı, farklı bir dosya seçmeyi, Tarayıcı moduna geçmeyi veya çerezleri kapatmayı dene.",
+				"explanationFile": "Çerez dosyan boş, süresi dolmuş veya yanlış biçimde olabilir (Creelbox bir Netscape cookies.txt dosyasına ihtiyaç duyar). Çerezleri yeniden dışa aktarmayı, farklı bir dosya seçmeyi, Tarayıcı moduna geçmeyi veya çerezleri kapatmayı dene.",
 				"exploreOffer": {
-					"body": "Keşfet'te oturum aç, Arroxy yeniden denesin.",
+					"body": "Keşfet'te oturum aç, Creelbox yeniden denesin.",
 					"cta": "Keşfet'te oturum aç",
 					"heading": "Bu video bir YouTube hesabı gerektirebilir"
 				},
 				"exploreRefused": {
-					"body": "Arroxy bunu Keşfet üzerinden oturum açmış halde zaten denedi, bu yüzden tekrar oturum açmak işe yaramaz. Sitede sorun olabilir ya da bu hesap içeriği açamıyor olabilir. Daha sonra tekrar dene.",
+					"body": "Creelbox bunu Keşfet üzerinden oturum açmış halde zaten denedi, bu yüzden tekrar oturum açmak işe yaramaz. Sitede sorun olabilir ya da bu hesap içeriği açamıyor olabilir. Daha sonra tekrar dene.",
 					"heading": "Site, Keşfet'teki oturumunla bile bunu reddetti"
 				},
 				"exploreReuse": {
@@ -921,22 +921,22 @@
 					"heading": "Bu video bir YouTube hesabı gerektirebilir"
 				},
 				"exploreSignIn": {
-					"body": "Bu video bir YouTube hesabı gerektiriyorsa Keşfet'te oturum aç ve tekrar dene. Arroxy bu oturumu yalnızca bir indirme gerektirdiğinde kullanır.",
+					"body": "Bu video bir YouTube hesabı gerektiriyorsa Keşfet'te oturum aç ve tekrar dene. Creelbox bu oturumu yalnızca bir indirme gerektirdiğinde kullanır.",
 					"cta": "Keşfet'te oturum aç",
 					"heading": "Bu video bir YouTube hesabı gerektirebilir"
 				},
 				"exploreSignedIn": {
-					"body": "Bu video hesap gerektiriyorsa Arroxy, Keşfet oturumunu otomatik olarak kullanır. Başka bir nedenle kullanılamıyor olabilir.",
+					"body": "Bu video hesap gerektiriyorsa Creelbox, Keşfet oturumunu otomatik olarak kullanır. Başka bir nedenle kullanılamıyor olabilir.",
 					"heading": "Keşfet'te oturum açıldı"
 				},
 				"exploreSite": {
 					"heading": "Bu bağlantı {{host}} sitesinde bir hesap gerektirebilir",
 					"offerBody": "Keşfet'te {{host}} sitesinde oturum aç ve tekrar dene.",
-					"signInBody": "Keşfet'te {{host}} sitesinde oturum aç ve tekrar dene. Arroxy bu oturumu yalnızca bir indirme gerektirdiğinde kullanır."
+					"signInBody": "Keşfet'te {{host}} sitesinde oturum aç ve tekrar dene. Creelbox bu oturumu yalnızca bir indirme gerektirdiğinde kullanır."
 				},
 				"heading": "Neden çerezler olabilir",
 				"needsCookies": {
-					"body": "Arroxy bu videoya kimlik doğrulaması olmadan erişemedi. Gelişmiş ayarlarda çerezleri yapılandır — zaten oturum açtığın bir tarayıcıyı göster veya bir cookies.txt dosyası içe aktar.",
+					"body": "Creelbox bu videoya kimlik doğrulaması olmadan erişemedi. Gelişmiş ayarlarda çerezleri yapılandır — zaten oturum açtığın bir tarayıcıyı göster veya bir cookies.txt dosyası içe aktar.",
 					"heading": "Bu site oturum açmayı gerektiriyor"
 				},
 				"openSettingsCta": "Çerez ayarlarını aç",
@@ -1016,7 +1016,7 @@
 				"sessionNote": "{{site}} bu sınırı bir saate kadar sürdürebilir.",
 				"tryNowCta": "Şimdi dene",
 				"waitOver": "Bekleme bitti, yeniden deneyebilirsin.",
-				"waitUntil": "Arroxy, sınırın kalkması için {{site}} sitesine yeniden sormadan önce {{time}} saatine kadar bekler."
+				"waitUntil": "Creelbox, sınırın kalkması için {{site}} sitesine yeniden sormadan önce {{time}} saatine kadar bekler."
 			},
 			"resolutionUnknown": "Boyut bilinmiyor",
 			"savesAs": {
@@ -1534,12 +1534,12 @@
 				"unit": "indirme"
 			},
 			"concurrentProbes": {
-				"description": "Arroxy’nin indirmeden önce aynı anda kaç bağlantının ayrıntılarını aldığı. Daha az olması, yoğun bağlantıları engelleyen sitelere karşı daha nazik. Etkileşimli İndirme’de açtığın bağlantı her zaman öne geçer.",
+				"description": "Creelbox’nin indirmeden önce aynı anda kaç bağlantının ayrıntılarını aldığı. Daha az olması, yoğun bağlantıları engelleyen sitelere karşı daha nazik. Etkileşimli İndirme’de açtığın bağlantı her zaman öne geçer.",
 				"label": "Aynı anda kontrol edilen bağlantı",
 				"unit": "bağlantı"
 			},
 			"cookies": {
-				"banWarning": "YouTube gibi siteler, çerezleri Arroxy gibi indirme araçları tarafından kullanılan hesapları işaretleyebilir ve bazen yasaklayabilir. Mümkünse geçici bir hesap kullan.",
+				"banWarning": "YouTube gibi siteler, çerezleri Creelbox gibi indirme araçları tarafından kullanılan hesapları işaretleyebilir ve bazen yasaklayabilir. Mümkünse geçici bir hesap kullan.",
 				"browserHelp": "Çerezleri doğrudan tarayıcıdan okur. Chromium ailesi tarayıcılar için tarayıcı kapalı olmalıdır.",
 				"browserLabel": "Tarayıcı",
 				"browserPlaceholder": "Bir tarayıcı seç…",
@@ -1588,7 +1588,7 @@
 					"video": "Videolar",
 					"videoPlaylist": "Video oynatma listeleri"
 				},
-				"heading": "Arroxy neleri çekebilir",
+				"heading": "Creelbox neleri çekebilir",
 				"youtube": {
 					"channel": "Kanallar",
 					"heading": "YouTube",
@@ -1607,11 +1607,11 @@
 				"globalLabel": "Genel kısayol",
 				"recording": "Tuşlara basın…",
 				"reset": "Varsayılana sıfırla",
-				"sectionDescription": "Kopyaladığınız bağlantıyı, Arroxy’yi açmadan herhangi bir uygulamadan indirin.",
+				"sectionDescription": "Kopyaladığınız bağlantıyı, Creelbox’yi açmadan herhangi bir uygulamadan indirin.",
 				"sectionTitle": "Genel kısayol",
 				"test": "Test et",
 				"toggle": "Genel kısayolu etkinleştir",
-				"toggleDescriptionDetail": "Herhangi bir uygulamada bir video bağlantısı kopyalayın ve kısayola basın: Arroxy onu etkin profilinizle kuyruğa ekler, pencere değiştirmeniz gerekmez. Bir oynatma listesindeki videonun bağlantısı videoyu indirir."
+				"toggleDescriptionDetail": "Herhangi bir uygulamada bir video bağlantısı kopyalayın ve kısayola basın: Creelbox onu etkin profilinizle kuyruğa ekler, pencere değiştirmeniz gerekmez. Bir oynatma listesindeki videonun bağlantısı videoyu indirir."
 			},
 			"interactiveDownload": "Etkileşimli İndirme",
 			"interactiveDownloadAsks": "Etkileşimli İndirme…",
@@ -1626,7 +1626,7 @@
 			},
 			"mascotBusy": "Arka planda indiriliyor… Aynı anda birkaç işi halledebilirim 😎",
 			"mascotCollection": "Hızlı İndirme, yüklenen öğeleri {{profileName}} profiliyle kuyruğa ekler. Etkileşimli İndirme ise öğeleri önce incelemeni veya seçmeni sağlar.",
-			"mascotIdle": "Bir bağlantı bırak, Arroxy onu çeksin ✨",
+			"mascotIdle": "Bir bağlantı bırak, Creelbox onu çeksin ✨",
 			"mascotSingle": "Hızlı İndirme, {{profileName}} profiliyle tek bir indirme başlatır. Tek seferlik değişiklikler için Etkileşimli İndirme'yi kullan.",
 			"mascotVideoInList": "Bu bağlantı hem bir videoyu hem de içinde olduğu listeyi belirtiyor: yalnızca videoyu indir ya da listeyi.",
 			"nativeAudioPreference": {
@@ -1636,7 +1636,7 @@
 				"surround": "Surround / Dolby tercih et"
 			},
 			"networkPacing": {
-				"description": "Arroxy’nin siteye fazla agresif davranmaması için her indirme sırasında küçük beklemeler ekle. Değerler saniye cinsindendir.",
+				"description": "Creelbox’nin siteye fazla agresif davranmaması için her indirme sırasında küçük beklemeler ekle. Değerler saniye cinsindendir.",
 				"fields": {
 					"maxSleepInterval": "Medya başlamadan önce duraklama: maks",
 					"sleepInterval": "Medya başlamadan önce duraklama: min",
@@ -1644,7 +1644,7 @@
 					"sleepSubtitles": "Altyazı dosyalarından önce bekle"
 				},
 				"heading": "Nazik indirmeler",
-				"presetLabel": "Arroxy ne kadar temkinli olsun?",
+				"presetLabel": "Creelbox ne kadar temkinli olsun?",
 				"presets": {
 					"balanced": "Dengeli",
 					"careful": "Temkinli",
@@ -1657,15 +1657,15 @@
 					"balanced": "Varsayılan. İstekler arasında ve medya başlamadan önce kısa duraklamalar ekler.",
 					"careful": "Büyük oynatma listeleri veya sık sınırla karşılaşan ağlar için daha uzun duraklamalar ekler.",
 					"custom": "Gelişmiş indirme başına kontrolleri kendin ayarla.",
-					"off": "Arroxy’nin medya ve altyazılar için tuttuğu küçük temel duraklamaları kullanır."
+					"off": "Creelbox’nin medya ve altyazılar için tuttuğu küçük temel duraklamaları kullanır."
 				},
 				"units": {
 					"seconds": "sn"
 				}
 			},
 			"openedLink": {
-				"added": "Bağlantı Arroxy’de açıldı",
-				"replaced": "Arroxy’de açılan bağlantıyla değiştirildi"
+				"added": "Bağlantı Creelbox’de açıldı",
+				"replaced": "Creelbox’de açılan bağlantıyla değiştirildi"
 			},
 			"pasteLink": "Bağlantıyı yapıştır",
 			"placeholder": "https://...",
@@ -1677,7 +1677,7 @@
 				"customDialogSave": "Sınırı kaydet",
 				"customDialogTitle": "Özel oynatma listesi tarama sınırı",
 				"customValue": "Özel: {{count}} öğe",
-				"description": "Bir oynatma listesi, kanal veya arama sonucu açıldığında Arroxy’nin yükleyeceği en fazla kayıt sayısı.",
+				"description": "Bir oynatma listesi, kanal veya arama sonucu açıldığında Creelbox’nin yükleyeceği en fazla kayıt sayısı.",
 				"invalid": "1 ile 5000 arasında bir tam sayı kullan",
 				"label": "Taranacak oynatma listesi öğeleri",
 				"option": "{{count}} öğe"
@@ -1689,7 +1689,7 @@
 				"applyReload": "Uygula ve yeniden yükle",
 				"cancel": "İptal",
 				"change": "Değiştir",
-				"dialogDescription": "Arroxy’nin bu oynatma listesi için neyi yükleyeceğini seç.",
+				"dialogDescription": "Creelbox’nin bu oynatma listesi için neyi yükleyeceğini seç.",
 				"dialogTitle": "Oynatma listesi kapsamı",
 				"emptyTitle": "Bu kapsamda video yok",
 				"first": "İlk",
@@ -1775,7 +1775,7 @@
 			"quickSingleOnly": "Başlamak için bir video, oynatma listesi, kanal veya arama URL’si yapıştır.",
 			"reports": {
 				"toggle": "Anonim sinyal ve kurulum raporları gönder",
-				"toggleDescription": "Takip yok. Günde bir kez anonim bir sinyal, uygulama sürümünü, kurulum kanalını, işletim sistemini, dili, ülkeyi ve Arroxy’nin yaklaşık ne kadar önce kurulduğunu gönderir; böylece etkin ve yeni kullanıcıları sayabiliriz. Arroxy indirme motorunu veya medya araçlarını kurduğunda ya da güncellediğinde bunun işe yarayıp yaramadığını ve yaklaşık ne kadar sürdüğünü de bildirir. Kimlik, URL, video başlığı veya dosya adı gönderilmez."
+				"toggleDescription": "Takip yok. Günde bir kez anonim bir sinyal, uygulama sürümünü, kurulum kanalını, işletim sistemini, dili, ülkeyi ve Creelbox’nin yaklaşık ne kadar önce kurulduğunu gönderir; böylece etkin ve yeni kullanıcıları sayabiliriz. Creelbox indirme motorunu veya medya araçlarını kurduğunda ya da güncellediğinde bunun işe yarayıp yaramadığını ve yaklaşık ne kadar sürdüğünü de bildirir. Kimlik, URL, video başlığı veya dosya adı gönderilmez."
 			},
 			"settings": {
 				"behaviorDescription": "Profil kaynaklı indirmeleri de etkileyen genel davranış.",
@@ -1793,9 +1793,9 @@
 				},
 				"modeDescription": "İki stil de açık ve koyu modda gelir.",
 				"modeLabel": "Stil",
-				"panelDescription": "Arroxy'nin görünümü. Açık ve koyu mod arasında alt bilgi alanından geçiş yapabilirsiniz.",
+				"panelDescription": "Creelbox'nin görünümü. Açık ve koyu mod arasında alt bilgi alanından geçiş yapabilirsiniz.",
 				"panelTitle": "Görünüm",
-				"unavailableNotice": "{{style}} grafik hızlandırma gerektirir, ama şu an kullanılamıyor; bu yüzden Arroxy {{fallback}} gösteriyor."
+				"unavailableNotice": "{{style}} grafik hızlandırma gerektirir, ama şu an kullanılamıyor; bu yüzden Creelbox {{fallback}} gösteriyor."
 			},
 			"tabs": {
 				"profiles": "Profiller",

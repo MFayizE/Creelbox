@@ -1,9 +1,9 @@
-// Arroxy decides where a download lands before yt-dlp runs: it renders the
+// Creelbox decides where a download lands before yt-dlp runs: it renders the
 // template's folders itself and binds the title into the `-o` template as
 // literal text (filenameTemplate.ts), because playlist dedupe, folder scans and
 // the M3U writer all need the path in advance. This check runs real yt-dlp over
 // a corpus of awkward titles and uploaders and fails on any path that differs
-// from Arroxy's prediction, so a yt-dlp rule Arroxy has not ported — shell
+// from Creelbox's prediction, so a yt-dlp rule Creelbox has not ported — shell
 // expansion of `$HOME` in literal text, say — cannot go unnoticed.
 //
 //   bun run check:filename-parity            # fail on any difference
@@ -21,7 +21,7 @@
 // A second set of cases checks the names yt-dlp writes while downloading, which
 // are longer than the finished one (`.f<format_id>`, `.part`, fragments; see
 // nameBudget.ts). Each really downloads, from streams the oracle serves on
-// 127.0.0.1, and every file yt-dlp wrote must fit within the reserve Arroxy
+// 127.0.0.1, and every file yt-dlp wrote must fit within the reserve Creelbox
 // budgeted the name with.
 
 import {execFile} from 'node:child_process'
@@ -40,12 +40,12 @@ import {findPython, PYTHON_REQUIREMENT, type PythonCommand} from './selection-pa
 const YT_DLP = {version: '2026.08.19', sha256: '1fa6733c37ea6fb51c99ad8fe785e7b7e5f3246c9b980230329d4fb72ed8d4d6'}
 
 const ROOT = path.resolve(import.meta.dirname, '..')
-const CACHE_DIR = path.join(ROOT, 'node_modules/.cache/arroxy-filename-parity')
+const CACHE_DIR = path.join(ROOT, 'node_modules/.cache/creelbox-filename-parity')
 const ORACLE = path.join(ROOT, 'scripts/filename-parity/oracle.py')
 const run = promisify(execFile)
 
-// Set in yt-dlp's environment so `$ARROXY_PARITY` expands on any machine.
-const PARITY_VAR = {ARROXY_PARITY: 'EXPANDED'}
+// Set in yt-dlp's environment so `$CREELBOX_PARITY` expands on any machine.
+const PARITY_VAR = {CREELBOX_PARITY: 'EXPANDED'}
 // What Windows would have set, so the ntpath pass has real variables to expand.
 const WINDOWS_ENV = {USERNAME: 'parity', USERPROFILE: 'C:\\Users\\parity', TEMP: 'C:\\Users\\parity\\AppData\\Local\\Temp'}
 
@@ -80,11 +80,11 @@ const TITLES = [
 	'Why $HOME rules',
 	'$$HOME doubled',
 	'${USER} in braces',
-	'$ARROXY_PARITY',
+	'$CREELBOX_PARITY',
 	'Who wants $?',
 	"It's $HOME's turn",
 	'I spent $100 on a $ sign $',
-	'100% off %ARROXY_PARITY% and 50%% more',
+	'100% off %CREELBOX_PARITY% and 50%% more',
 	// ntpath pairs `%` signs: a field before an escaped `%%` shifts the pairs.
 	'$X then %USERPROFILE% after a field',
 	'%(id)s looks like a field',
@@ -96,13 +96,13 @@ const TITLES = [
 	'CON',
 	`Long $HOME title ${'é'.repeat(300)}`
 ]
-const UPLOADERS = ['$USER', 'Who wants $?', '%ARROXY_PARITY%', '~root', '100%% Club', '$$ Bills', 'Ordinary Channel']
+const UPLOADERS = ['$USER', 'Who wants $?', '%CREELBOX_PARITY%', '~root', '100%% Club', '$$ Bills', 'Ordinary Channel']
 const TEMPLATES = ['{title} [{id}]', '{uploader}/{title} [{id}]', '$HOME {title} [{id}]', '~{title} [{id}]']
 const PROBE = 'youtube-2005'
 // The folder the user picked, with everything yt-dlp would expand or strip in
 // a path: a set variable on both OSes, a field, a leading `~` in a segment and
 // a trailing space. yt-dlp runs inside it, so none of it reaches argv.
-const DOWNLOAD_FOLDER = 'Downloads 100% %(id)s $ARROXY_PARITY %USERPROFILE% ~u '
+const DOWNLOAD_FOLDER = 'Downloads 100% %(id)s $CREELBOX_PARITY %USERPROFILE% ~u '
 
 // The fixture's info dict as yt-dlp would load it, renamed: every format needs
 // a URL to be chosen, and the fixtures keep none.
@@ -128,10 +128,10 @@ const LONG_TITLE = `A playlist entry whose title runs on ${'and on '.repeat(50)}
 const NON_ASCII_TITLE = '日本語のタイトル 🎉 Привет, мир — ünïcödé '.repeat(12)
 // Every character yt-dlp writes as a 3-byte full-width look-alike.
 const SEPARATOR_TITLE = '"*:<>?|/\\'.repeat(40)
-// `probed`: whether Arroxy knew the formats when it bound the name, as for one
+// `probed`: whether Creelbox knew the formats when it bound the name, as for one
 // probed video or a hydrated playlist row; a flat playlist row did not. `late`:
-// Arroxy did not know the title, so yt-dlp fills it in. `temp`: the temp folder
-// below the download folder, `.arroxy-temp/<job id>` as setupTempDir names it
+// Creelbox did not know the title, so yt-dlp fills it in. `temp`: the temp folder
+// below the download folder, `.creelbox-temp/<job id>` as setupTempDir names it
 // unless given.
 const DOWNLOADS: readonly {label: string; title: string; streams: StreamPair; probed: boolean; late?: true; temp?: string}[] = [
 	{label: 'long title, flat playlist row', title: LONG_TITLE, streams: YOUTUBE_STREAMS, probed: false},
@@ -223,7 +223,7 @@ try {
 	process.exit(0)
 }
 
-const work = realpathSync(mkdtempSync(path.join(tmpdir(), 'arroxy-filename-parity-')))
+const work = realpathSync(mkdtempSync(path.join(tmpdir(), 'creelbox-filename-parity-')))
 const cases: Case[] = []
 try {
 	for (const [index, title] of TITLES.entries()) {
@@ -242,7 +242,7 @@ try {
 			const output = {directory: outputDir, template: compiled.template}
 			// The media phase has a temp folder; the subtitle phases write beside
 			// the media. Both run inside the folder.
-			const media = planWorkflow({kind: 'media', url: 'https://parity.invalid', output: {...output, tempDirectory: path.join(outputDir, '.arroxy-tmp')}, resume: {loadInfoJsonPath: infoPath}})
+			const media = planWorkflow({kind: 'media', url: 'https://parity.invalid', output: {...output, tempDirectory: path.join(outputDir, '.creelbox-tmp')}, resume: {loadInfoJsonPath: infoPath}})
 			const subtitles = planWorkflow({kind: 'subtitles', url: 'https://parity.invalid', output: {...output, subtitleMode: 'sidecar'}, subtitles: {languages: ['en'], format: 'srt'}})
 			for (const [shape, plan] of [['media', media] as const, ['subtitles', subtitles] as const]) {
 				cases.push({label: `${shape} · ${template} · ${JSON.stringify(title.slice(0, 40))} by ${JSON.stringify(uploader)}`, cwd: planCwd(plan), expected: path.join(outputDir, bound.template), infoJson: infoPath, outputArgs: outputArgs(plan.args)})
@@ -254,10 +254,10 @@ try {
 		// report file sits in a folder whose name needs the same escape.
 		const directory = path.join(work, DOWNLOAD_FOLDER)
 		const name = `${templateLiteral(title)} [%(id)s].%(ext)s`
-		const media = planWorkflow({kind: 'media', url: 'https://parity.invalid', output: {directory, template: name, tempDirectory: path.join(directory, '.arroxy-tmp'), report: {finalPath: path.join(directory, '.arroxy-tmp', `${title.slice(0, 20)}.txt`)}}})
+		const media = planWorkflow({kind: 'media', url: 'https://parity.invalid', output: {directory, template: name, tempDirectory: path.join(directory, '.creelbox-tmp'), report: {finalPath: path.join(directory, '.creelbox-tmp', `${title.slice(0, 20)}.txt`)}}})
 		const subtitles = planWorkflow({kind: 'subtitles', url: 'https://parity.invalid', output: {directory, template: name, subtitleMode: 'subfolder'}, subtitles: {languages: ['en'], format: 'srt'}})
 		const label = `literal · ${JSON.stringify(title.slice(0, 40))}`
-		cases.push({label: `${label} · media`, cwd: planCwd(media), expected: path.join(directory, `${title} [${id}]`), infoJson: infoPath, outputArgs: outputArgs(media.args), report: path.join(directory, '.arroxy-tmp', `${title.slice(0, 20)}.txt`)})
+		cases.push({label: `${label} · media`, cwd: planCwd(media), expected: path.join(directory, `${title} [${id}]`), infoJson: infoPath, outputArgs: outputArgs(media.args), report: path.join(directory, '.creelbox-tmp', `${title.slice(0, 20)}.txt`)})
 		cases.push({label: `${label} · subtitles in a subfolder`, cwd: planCwd(subtitles), expected: path.join(directory, 'subtitles', `${title} [${id}]`), infoJson: infoPath, outputArgs: outputArgs(subtitles.args)})
 	}
 	const downloads: Download[] = DOWNLOADS.map(({label, title, streams, probed, late = false, temp}, index) => {
@@ -278,7 +278,7 @@ try {
 		const compiled = compileFilenameTemplate(bound.template)
 		if (!compiled.ok) throw new Error(`${label}: compile failed (${compiled.code})`)
 		const format = `${streams.video.format_id}+${streams.audio.format_id}`
-		const plan = planWorkflow({kind: 'media', url: 'https://parity.invalid', format: {format}, output: {directory: outputDir, template: compiled.template, tempDirectory: path.join(outputDir, temp ?? '.arroxy-temp/parity01')}, resume: {loadInfoJsonPath: infoPath}})
+		const plan = planWorkflow({kind: 'media', url: 'https://parity.invalid', format: {format}, output: {directory: outputDir, template: compiled.template, tempDirectory: path.join(outputDir, temp ?? '.creelbox-temp/parity01')}, resume: {loadInfoJsonPath: infoPath}})
 		return {label: `download · ${label}`, cwd: planCwd(plan), infoJson: infoPath, format, outputArgs: outputArgs(plan.args), outputDir, name: bound.template, reserve: inFlightReserve(inFlight), late}
 	})
 	for (const testCase of [...cases, ...downloads]) mkdirSync(testCase.cwd, {recursive: true})

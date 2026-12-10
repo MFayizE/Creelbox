@@ -4,7 +4,7 @@ import fs from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import {afterEach, describe, expect, it} from 'vite-plus/test'
-import {CONTROL_DISCOVERY_FILE_NAME, type ControlDiscovery} from 'arroxy-control'
+import {CONTROL_DISCOVERY_FILE_NAME, type ControlDiscovery} from 'creelbox-control'
 import {deleteDiscoveryFile, readDiscoveryFile, removeStaleSocketDir, writeDiscoveryFile} from '@main/control/socket/discoveryFile.js'
 
 // control.json in userData, and the start-up cleanup of the socket folder an
@@ -24,7 +24,7 @@ async function tempRoot(base = isWindows ? os.tmpdir() : '/tmp'): Promise<string
 	return root
 }
 
-const DISCOVERY: ControlDiscovery = {socketPath: '/tmp/arroxy-Ab12Cd/control.sock', token: 'tok', version: '1.2.3', startedAt: 1_700_000_000_000}
+const DISCOVERY: ControlDiscovery = {socketPath: '/tmp/creelbox-Ab12Cd/control.sock', token: 'tok', version: '1.2.3', startedAt: 1_700_000_000_000}
 
 describe('discovery file', () => {
 	it('writes control.json that reads back, with nothing else left in the folder', async () => {
@@ -56,7 +56,7 @@ describe('discovery file', () => {
 	it('deletes the file only while it still names this launch socket', async () => {
 		const userData = await tempRoot(os.tmpdir())
 		await writeDiscoveryFile(userData, DISCOVERY)
-		await deleteDiscoveryFile(userData, '/tmp/arroxy-Zz99Yy/control.sock')
+		await deleteDiscoveryFile(userData, '/tmp/creelbox-Zz99Yy/control.sock')
 		expect(await readDiscoveryFile(userData)).toEqual(DISCOVERY)
 		await deleteDiscoveryFile(userData, DISCOVERY.socketPath)
 		expect(await readDiscoveryFile(userData)).toBeNull()
@@ -68,7 +68,7 @@ describe.skipIf(isWindows)('removeStaleSocketDir', () => {
 	const uid = process.getuid?.() ?? 0
 
 	async function staleDir(base: string): Promise<string> {
-		const dir = await fs.mkdtemp(path.join(base, 'arroxy-'))
+		const dir = await fs.mkdtemp(path.join(base, 'creelbox-'))
 		await fs.writeFile(path.join(dir, 'control.sock'), '')
 		return dir
 	}
@@ -82,7 +82,7 @@ describe.skipIf(isWindows)('removeStaleSocketDir', () => {
 
 	it('reports a folder that is already gone', async () => {
 		const base = await tempRoot()
-		expect(await removeStaleSocketDir(path.join(base, 'arroxy-Ab12Cd', 'control.sock'), base, uid)).toEqual({status: 'gone'})
+		expect(await removeStaleSocketDir(path.join(base, 'creelbox-Ab12Cd', 'control.sock'), base, uid)).toEqual({status: 'gone'})
 	})
 
 	it('refuses a folder outside the base or with another name', async () => {
@@ -101,7 +101,7 @@ describe.skipIf(isWindows)('removeStaleSocketDir', () => {
 		const base = await tempRoot()
 		const target = await tempRoot()
 		await fs.writeFile(path.join(target, 'keep'), 'x')
-		const link = path.join(base, 'arroxy-Ab12Cd')
+		const link = path.join(base, 'creelbox-Ab12Cd')
 		await fs.symlink(target, link)
 		expect((await removeStaleSocketDir(path.join(link, 'control.sock'), base, uid)).status).toBe('refused')
 		expect(await fs.readFile(path.join(target, 'keep'), 'utf8')).toBe('x')

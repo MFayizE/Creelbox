@@ -22,7 +22,7 @@ export function bindCopiedLinks(set: SetState): () => void {
 	})
 }
 
-// An arroxy:// link main accepted becomes the copied link: it fills the URL
+// An creelbox:// link main accepted becomes the copied link: it fills the URL
 // field like a copy would, and nothing starts until the user acts. Main holds
 // links until this listener tells it the renderer is ready.
 export function bindOpenedLinks(set: SetState): () => void {

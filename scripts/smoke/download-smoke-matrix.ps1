@@ -1,21 +1,21 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-  Run the Arroxy download smoke for a grid of cases and print one row per case.
+  Run the Creelbox download smoke for a grid of cases and print one row per case.
 
 .DESCRIPTION
-  Each case launches Arroxy headless with ARROXY_SMOKE_KIND=download and changes
+  Each case launches Creelbox headless with CREELBOX_SMOKE_KIND=download and changes
   one input at a time (cookies, proxy, YouTube player clients). The app runs the
   production download request, stops once yt-dlp has chosen formats, and prints
-  an ARROXY_DOWNLOAD_SMOKE_RESULT line that this script tabulates.
+  an CREELBOX_DOWNLOAD_SMOKE_RESULT line that this script tabulates.
 
   Every case uses an isolated ELECTRON_USER_DATA under %TEMP%, so the real
-  settings, queue, and logs of the Arroxy install are never read or changed.
+  settings, queue, and logs of the Creelbox install are never read or changed.
   Browser cookies are still read from the real browser profile.
 
 .EXAMPLE
   powershell -NoProfile -ExecutionPolicy Bypass -File download-smoke-matrix.ps1 `
-    -Exe "$env:LOCALAPPDATA\Programs\arroxy\Arroxy.exe" `
+    -Exe "$env:LOCALAPPDATA\Programs\creelbox\Creelbox.exe" `
     -Url https://www.youtube.com/watch?v=z1NNgSu8hTI -Browser firefox -Proxy http://127.0.0.1:10808
 #>
 param(
@@ -29,8 +29,8 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$resultPrefix = 'ARROXY_DOWNLOAD_SMOKE_RESULT '
-$work = Join-Path $env:TEMP 'arroxy-download-smoke'
+$resultPrefix = 'CREELBOX_DOWNLOAD_SMOKE_RESULT '
+$work = Join-Path $env:TEMP 'creelbox-download-smoke'
 $userData = Join-Path $work 'userdata'
 New-Item -ItemType Directory -Force -Path $userData | Out-Null
 
@@ -45,11 +45,11 @@ if ($Proxy) {
   $cases.Add(@{Name = 'no-cookies-no-proxy'; Cookies = 'off'; Proxy = 'off'; Clients = $null })
 }
 
-$smokeVars = 'ARROXY_SMOKE_KIND', 'ARROXY_SMOKE_URL', 'ARROXY_SMOKE_COOKIES', 'ARROXY_SMOKE_PROXY', 'ARROXY_SMOKE_PROFILE', 'ARROXY_SMOKE_PLAYER_CLIENTS', 'ARROXY_SMOKE_TIMEOUT_MS', 'ELECTRON_USER_DATA'
+$smokeVars = 'CREELBOX_SMOKE_KIND', 'CREELBOX_SMOKE_URL', 'CREELBOX_SMOKE_COOKIES', 'CREELBOX_SMOKE_PROXY', 'CREELBOX_SMOKE_PROFILE', 'CREELBOX_SMOKE_PLAYER_CLIENTS', 'CREELBOX_SMOKE_TIMEOUT_MS', 'ELECTRON_USER_DATA'
 function Clear-SmokeEnv {
   foreach ($name in $smokeVars) { Remove-Item "Env:$name" -ErrorAction SilentlyContinue }
 }
-# Inherited from a shell started by an Electron app, this makes Arroxy.exe run
+# Inherited from a shell started by an Electron app, this makes Creelbox.exe run
 # as plain Node and every case report nothing. Never wanted here, so it is not
 # restored afterwards.
 Remove-Item Env:ELECTRON_RUN_AS_NODE -ErrorAction SilentlyContinue
@@ -57,13 +57,13 @@ Remove-Item Env:ELECTRON_RUN_AS_NODE -ErrorAction SilentlyContinue
 $rows = foreach ($case in $cases) {
   Clear-SmokeEnv
   $env:ELECTRON_USER_DATA = $userData
-  $env:ARROXY_SMOKE_KIND = 'download'
-  $env:ARROXY_SMOKE_URL = $Url
-  $env:ARROXY_SMOKE_COOKIES = $case.Cookies
-  $env:ARROXY_SMOKE_PROXY = $case.Proxy
-  $env:ARROXY_SMOKE_TIMEOUT_MS = "$TimeoutMs"
-  if ($ProfileId) { $env:ARROXY_SMOKE_PROFILE = $ProfileId }
-  if ($case.Clients) { $env:ARROXY_SMOKE_PLAYER_CLIENTS = $case.Clients }
+  $env:CREELBOX_SMOKE_KIND = 'download'
+  $env:CREELBOX_SMOKE_URL = $Url
+  $env:CREELBOX_SMOKE_COOKIES = $case.Cookies
+  $env:CREELBOX_SMOKE_PROXY = $case.Proxy
+  $env:CREELBOX_SMOKE_TIMEOUT_MS = "$TimeoutMs"
+  if ($ProfileId) { $env:CREELBOX_SMOKE_PROFILE = $ProfileId }
+  if ($case.Clients) { $env:CREELBOX_SMOKE_PLAYER_CLIENTS = $case.Clients }
 
   $out = Join-Path $work "$($case.Name).out.txt"
   $err = Join-Path $work "$($case.Name).err.txt"
