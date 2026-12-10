@@ -4,7 +4,7 @@ Forked from https://github.com/Arroxy/Arroxy at `6df64a06` (v0.7.4, 2026-11-07).
 Upstream licence: GPL-3.0-or-later. This fork stays GPL-3.0-or-later.
 
 `upstream` remote points at Arroxy/Arroxy with its push URL disabled.
-No `origin` is set yet.
+`origin` is https://github.com/MFayizE/Creelbox — public since 2026-12-10, GPL-3.0-or-later.
 
 ## Done
 
