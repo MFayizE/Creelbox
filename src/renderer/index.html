@@ -64,9 +64,9 @@
         min-height: 100vh;
       }
 
-      /* Laid out as the app's splash is (.splash-overlay): the mascot, the name
-         and a line held for the setup heading sit in the middle row, and the
-         status hangs below, so nothing moves when the app's splash takes over. */
+      /* Laid out as the app's splash is (.splash-overlay): the name and a line
+         held for the setup heading sit in the middle row, and the status hangs
+         below, so nothing moves when the app's splash takes over. */
       #boot-splash {
         position: fixed;
         inset: 0;
@@ -98,13 +98,6 @@
         flex-direction: column;
         align-items: center;
         gap: 2px;
-      }
-
-      .boot-splash__mascot {
-        width: 132px;
-        height: 132px;
-        margin-bottom: 6px;
-        object-fit: contain;
       }
 
       .boot-splash__heading {
@@ -183,7 +176,6 @@
     <div id="root">
       <div id="boot-splash" role="status" aria-live="polite" aria-label="Starting Creelbox">
         <div class="boot-splash__anchor">
-          <img src="/mascot-main.png" alt="" class="boot-splash__mascot" />
           <p class="boot-splash__brand">Creelbox</p>
           <div class="boot-splash__heading"></div>
         </div>

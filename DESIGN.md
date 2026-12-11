@@ -108,7 +108,7 @@ The system ships **two complete skies**. Dark is the canvas it was born for; lig
 
 The system is unapologetically branded. It rejects the flat gray SaaS dashboard, the cookie-cutter card grid, and above all the ad-choked sketchy-downloader look that Creelbox exists to replace. Where a generic tool would ship neutral chrome, Creelbox commits to a single saturated identity (deep aurora teal + luminous teal) and lets restraint come from *discipline*, not from desaturation: glow is reserved for things that are live, primary, or changing state. Glass is reserved for surfaces that float above the void. Used everywhere, both become slop; used as signal, they become the brand.
 
-Navigation lives in a horizontal tab bar at the top (URL / Profiles / Settings), under a slim title bar. The primary screen is a vertical flow, not a grid: URL input → split Quick Download/profile control → Interactive / Bulk rows → mascot helper with capability matrix. The mascot appears at rest, never as decoration competing with content.
+Navigation lives in a horizontal tab bar at the top (URL / Profiles / Settings), under a slim title bar. The primary screen is a vertical flow, not a grid: URL input → split Quick Download/profile control → Interactive / Bulk rows → helper card with capability matrix. Guidance sits under the heading it belongs to, never as decoration competing with content.
 
 **Key Characteristics:**
 - Dark-default, but a true light mode too; the void inverts to a luminous field, the signal stays.
@@ -187,7 +187,7 @@ A single deep teal carries identity across two skies, a deep aurora-teal void (d
 
 Depth is **glass over an aurora-lit canvas, lit at the edges**. Not flat tonal layering, not soft drop-shadow lift. Two glass materials, both translucent so the bloom reads through, both edged with a luminous teal ring:
 
-- **`glow-panel`** — the outermost / standalone surface (the Download input panel, the mascot helper card, a manage card). Owns the backdrop blur (`--glass-blur`, 14px: frosted, so the aurora's shapes still read through; not opaque), a diagonal inner sheen, a gradient teal/cyan edge, a top highlight, and a soft outer bloom (`--panel-glow`).
+- **`glow-panel`** — the outermost / standalone surface (the Download input panel, the helper card, a manage card). Owns the backdrop blur (`--glass-blur`, 14px: frosted, so the aurora's shapes still read through; not opaque), a diagonal inner sheen, a gradient teal/cyan edge, a top highlight, and a soft outer bloom (`--panel-glow`).
 - **`glow-tile`** — a tile that lives *inside* a glow-panel (the URL field and secondary action rows). Same lit edge + gradient, **no backdrop blur of its own** (the parent already blurred the canvas; re-blurring blurred content only muddies it). One blur layer per stack.
 - **`quick-profile-cluster`** — the signature split Quick Download/profile control. The outer cluster owns the hot gradient edge and shared bloom; `quick-profile-action` is the saturated primary half, and `quick-profile-selector` is the raised active-profile half. This is the main screen's primary treatment.
 
@@ -242,7 +242,7 @@ Glow carries meaning at two intensities: the soft edge gradient says "this is a 
 ### Navigation
 
 - **Style:** Horizontal top tab bar (URL / Downloads / Profiles / Settings) with a leading icon per tab, under a slim custom title bar (window controls + share/min/max). Active tab: Ink label + pill highlight + subtle glow; inactive: Ink Muted, no glow. Tabs are the only top-level nav; no left sidebar.
-- **Title bar:** Draggable region, frameless-window controls, app name + mascot lockup at the leading edge.
+- **Title bar:** Draggable region, frameless-window controls, app icon + name lockup at the leading edge.
 
 ### Quick Download / Profile Control (signature)
 
@@ -267,12 +267,12 @@ Glow carries meaning at two intensities: the soft edge gradient says "this is a 
 
 ### Speech Bubble and Icon Tile
 
-- `SpeechBubble` is the mascot's one voice: popover surface, strong border, a tail on any side (RTL-aware). `MascotBubble` pairs it with the mascot.
+- `SpeechBubble` is how the app speaks to the user: popover surface, strong border, a tail on any side (RTL-aware).
 - `IconTile` carries one icon before a title: `lit` (the gradient Aurora tile, home entry points) or `soft` (primary tint, headers and cards).
 
 ### Tip / Helper card (signature)
 
-- A friendly, low-stakes glass card with the mascot, a short contextual title/body, three checkmarked helper bullets, and a capability matrix. The matrix names YouTube and 2000+ sites, using recognizable site logos and tooltip badges for details. Warm, human, never a modal. It teaches without blocking.
+- A friendly, low-stakes glass card with a short contextual title/body, three checkmarked helper bullets, and a capability matrix. The matrix names YouTube and 2000+ sites, using recognizable site logos and tooltip badges for details. Warm, human, never a modal. It teaches without blocking.
 
 ### Queue (signature)
 

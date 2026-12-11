@@ -109,7 +109,7 @@ describe('DownloadProfilesHome downloads tab', () => {
 		expect(screen.getByRole('tab', {name: /^downloads/i})).toHaveAttribute('data-queue-active', 'true')
 	})
 
-	it('shows the Downloads tab mascot cue the first time a queue item appears', () => {
+	it('shows the Downloads tab first-run cue the first time a queue item appears', () => {
 		useAppStore.setState({queue: []})
 		render(<DownloadProfilesHome />)
 
@@ -121,7 +121,7 @@ describe('DownloadProfilesHome downloads tab', () => {
 		expect(localStorage.getItem('creelbox_seen_queue_tab_tip')).toBe('1')
 	})
 
-	it('shows the Downloads tab mascot cue on launch when existing queue items are present', () => {
+	it('shows the Downloads tab first-run cue on launch when existing queue items are present', () => {
 		render(<DownloadProfilesHome />)
 
 		expect(screen.getByTestId('queue-tab-first-run-cue')).toHaveTextContent('Downloads tab')
@@ -171,7 +171,7 @@ describe('DownloadProfilesHome downloads tab', () => {
 })
 
 // A link that names a video and a list splits the card: This video beside the
-// list button. The mascot's line for it waits in the heading's hint.
+// list button. The guidance line for it waits in the heading's hint.
 describe('DownloadProfilesHome URL tab on a video in a list', () => {
 	const MIX = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1'
 	const PLAIN = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
@@ -191,11 +191,11 @@ describe('DownloadProfilesHome URL tab on a video in a list', () => {
 		expect(screen.getByTestId('profiles-interactive-download')).toHaveTextContent('Interactive Download…')
 	})
 
-	it("moves the mascot line into the heading's hint", async () => {
+	it("moves the guidance line into the heading's hint", async () => {
 		useAppStore.setState({wizardUrl: MIX})
 		render(<DownloadProfilesHome />)
-		expect(screen.queryByTestId('profiles-mascot-copy')).toBeNull()
-		await expectHint(screen.getByTestId('profiles-mascot-copy-hint'), 'This link names a video and the list it’s in')
+		expect(screen.queryByTestId('profiles-guidance')).toBeNull()
+		await expectHint(screen.getByTestId('profiles-guidance-hint'), 'This link names a video and the list it’s in')
 	})
 
 	it('This video queues the video alone, and the list button asks', () => {
@@ -210,13 +210,13 @@ describe('DownloadProfilesHome URL tab on a video in a list', () => {
 		expect(quickDownload).toHaveBeenLastCalledWith({url: MIX, entry: 'url-tab'})
 	})
 
-	it("keeps a plain link's card, mascot line and Interactive Download as they were", () => {
+	it("keeps a plain link's card, guidance line and Interactive Download as they were", () => {
 		useAppStore.setState({wizardUrl: PLAIN})
 		render(<DownloadProfilesHome />)
 		expect(screen.queryByTestId('profiles-quick-download-video')).toBeNull()
 		expect(visibleText(screen.getByTestId('profiles-quick-download'))).toBe('Quick Download')
 		expect(visibleText(screen.getByTestId('profiles-interactive-download'))).toBe('Interactive Download')
-		expect(screen.getByTestId('profiles-mascot-copy')).toHaveTextContent('Quick starts one download')
+		expect(screen.getByTestId('profiles-guidance')).toHaveTextContent('Quick starts one download')
 	})
 })
 

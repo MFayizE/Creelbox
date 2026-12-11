@@ -771,15 +771,6 @@ tbody:has(> .queue-manager-row-selected) > .queue-row-continuation {
 }
 
 /* ── Warmup splash ─────────────────────────────────────── */
-@keyframes splash-float {
-	0%,
-	100% {
-		transform: translateY(0px);
-	}
-	50% {
-		transform: translateY(-6px);
-	}
-}
 .splash-overlay {
 	position: fixed;
 	inset: 0;
@@ -788,7 +779,7 @@ tbody:has(> .queue-manager-row-selected) > .queue-row-continuation {
 	flex-direction: column;
 	align-items: center;
 	/* `safe`: when repair cards outgrow the window, start at the top and scroll
-	   instead of centering the overflow off-screen (which hid the mascot and title). */
+	   instead of centering the overflow off-screen (which hid the name and title). */
 	justify-content: safe center;
 	overflow-y: auto;
 	gap: 16px;
@@ -800,9 +791,9 @@ tbody:has(> .queue-manager-row-selected) > .queue-row-continuation {
 	transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 	pointer-events: none;
 }
-/* Outside the repair state the mascot and heading sit in the middle row and
-   the lines below hang under them, so a line appearing or going away below
-   never moves the heading. */
+/* Outside the repair state the name and heading sit in the middle row and the
+   lines below hang under them, so a line appearing or going away below never
+   moves the heading. */
 .splash-overlay:not([data-state='blocked']) {
 	display: grid;
 	grid-template-rows: 1fr auto 1fr;
@@ -824,9 +815,6 @@ tbody:has(> .queue-manager-row-selected) > .queue-row-continuation {
 	flex-direction: column;
 	align-items: center;
 	gap: 2px;
-}
-.splash-anchor .splash-mascot {
-	margin-bottom: 6px;
 }
 /* The greeting and the setup heading share one cell under the name, so the
    slot keeps the taller one's height and the two crossfade in place. */
@@ -869,12 +857,6 @@ tbody:has(> .queue-manager-row-selected) > .queue-row-continuation {
 		animation: none;
 		transition: none;
 	}
-}
-.splash-mascot {
-	width: 132px;
-	height: 132px;
-	object-fit: contain;
-	animation: splash-float 2.4s ease-in-out infinite;
 }
 .splash-text {
 	display: flex;

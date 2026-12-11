@@ -12,7 +12,6 @@ import {Tooltip, TooltipTrigger, TooltipContent} from '../ui/tooltip.js'
 import {WizardFooter} from './WizardFooter.js'
 import {VideoSummaryCard} from '../shared/VideoSummaryCard.js'
 import {PROFILE_ICONS} from './downloadProfileVisuals.js'
-import loveImg from '../../assets/Love.png'
 import {createTranslationPort} from '../../lib/translation.js'
 import {SectionLabel} from '../shared/SectionLabel.js'
 import {Card} from '../ui/card.js'
@@ -30,21 +29,18 @@ export function StepConfirm(): ReactNode {
 		<div className="wizard-step wizard-step-column flex flex-col gap-4" data-testid="step-confirm">
 			{!review.inBatch && <VideoSummaryCard thumbnail={state.wizardThumbnail} title={state.wizardTitle} duration={state.wizardDuration} resolution={state.selectedVideoFormatId !== '' ? review.videoResolution : undefined} webpageUrl={state.wizardWebpageUrl} />}
 
-			{/* Mascot banner */}
-			<div className="flex shrink-0 items-center gap-4 rounded-lg border border-primary/20 bg-primary/12 p-4">
-				<img src={loveImg} alt="" aria-hidden className="size-16 shrink-0 object-contain" />
-				<div>
-					<p className="text-sm font-semibold text-foreground">{t('wizard.confirm.readyHeadline')}</p>
-					<p className="text-xs text-muted-foreground mt-1">
-						{review.inMultiProfile ? (
-							t('wizard.confirm.landInMultiProfile', {count: profileBreakdown.length})
-						) : (
-							<>
-								{t('wizard.confirm.landIn')} <code className="font-mono text-foreground">{review.shortPath}</code>
-							</>
-						)}
-					</p>
-				</div>
+			{/* Where the download will land */}
+			<div className="shrink-0 rounded-lg border border-primary/20 bg-primary/12 p-4">
+				<p className="text-sm font-semibold text-foreground">{t('wizard.confirm.readyHeadline')}</p>
+				<p className="text-xs text-muted-foreground mt-1">
+					{review.inMultiProfile ? (
+						t('wizard.confirm.landInMultiProfile', {count: profileBreakdown.length})
+					) : (
+						<>
+							{t('wizard.confirm.landIn')} <code className="font-mono text-foreground">{review.shortPath}</code>
+						</>
+					)}
+				</p>
 			</div>
 
 			{/* Summary table */}
