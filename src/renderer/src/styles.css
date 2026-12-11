@@ -319,8 +319,25 @@ body {
 }
 
 /* The surface and the "new" dot live here rather than as arbitrary values in
-   the markup: the ratchet asks for tokens, and this is where tokens belong. */
+   the markup: the ratchet asks for tokens, and this is where tokens belong.
+
+   The height is here, and shouts, for a duller reason. The Tabs primitive sets
+   `group-data-vertical/tabs:h-fit` on its list, and that variant's selector
+   outranks anything this file can say politely -- so the rail sized itself to
+   its five icons and stopped partway down the window, with page background
+   below it. A rail runs the height of what it sits beside, and the spacer that
+   holds Settings apart from the four places you work only means something once
+   it does. The retired pill bar leaned on `!important` against the same
+   variants.
+
+   It has to be `auto` and a stretch, not `100%`. The list's parent takes its
+   height from `flex: 1 1 0%`, which this engine will not treat as a definite
+   containing block, so a percentage falls back to the content height -- and
+   naming any height at all is itself what switches the stretch off. Asking for
+   100% therefore produced exactly the stumpy rail it was meant to fix. */
 .console-rail {
+	height: auto !important;
+	align-self: stretch !important;
 	background: var(--surface-raised);
 }
 
