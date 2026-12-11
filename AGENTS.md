@@ -66,7 +66,7 @@ Renderer-only: `bun run dev:mock`, URL from `bun run doctor`, `?scenario=<id>` f
 
 - **shadcn/ui (`base-nova`) first:** reuse or add a component (`bunx shadcn@latest add <name>`) and compose primitives (`Field`, `ToggleGroup`, `Card`, `Alert`, `Empty`, `Badge`…) before raw styled markup; custom primitives only when nothing fits or the behaviour is Creelbox-specific.
 - **Never add Radix** (`@radix-ui/*`) or hand-roll `@base-ui/react/*` wrappers.
-- **Tokens and variants, never arbitrary values** (a ratchet test lets one-off counts only fall). One primary action per view is `<Button variant="glow">`, secondary actions `variant="outline"`, font Poppins only. Tokens, toggles, breakpoints: [`DESIGN.md`](DESIGN.md) §7.
+- **Tokens and variants, never arbitrary values** (a ratchet test lets one-off counts only fall). One primary action per view is `<Button variant="glow">`, secondary actions `variant="outline"`, font Inter only. Tokens, toggles, breakpoints: [`DESIGN.md`](DESIGN.md) §7.
 
 ## Subtitle pipeline
 

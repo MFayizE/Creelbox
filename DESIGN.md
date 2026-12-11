@@ -17,31 +17,31 @@ colors:
   status-error: "#ff385d"
 typography:
   display:
-    fontFamily: "Poppins, sans-serif"
+    fontFamily: "Inter, sans-serif"
     fontSize: "1.5rem"
     fontWeight: 700
     lineHeight: 1.2
     letterSpacing: "-0.02em"
   headline:
-    fontFamily: "Poppins, sans-serif"
+    fontFamily: "Inter, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 600
     lineHeight: 1.3
     letterSpacing: "-0.01em"
   title:
-    fontFamily: "Poppins, sans-serif"
+    fontFamily: "Inter, sans-serif"
     fontSize: "0.9375rem"
     fontWeight: 600
     lineHeight: 1.4
     letterSpacing: "normal"
   body:
-    fontFamily: "Poppins, sans-serif"
+    fontFamily: "Inter, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: "normal"
   label:
-    fontFamily: "Poppins, sans-serif"
+    fontFamily: "Inter, sans-serif"
     fontSize: "0.6875rem"
     fontWeight: 600
     lineHeight: 1.2
@@ -115,7 +115,7 @@ Navigation lives in a horizontal tab bar at the top (URL / Profiles / Settings),
 - One deep-teal brand signal; color = state, not decoration.
 - Glass surfaces float above an aurora-lit teal void.
 - Generous rounding (16-28px on panels) reads soft, modern, approachable.
-- Poppins throughout; JetBrains Mono for live numbers and codes (progress, ETA, codec tags). Static sizes in choice chips stay Poppins with `tabular-nums`.
+- Inter throughout; JetBrains Mono for live numbers and codes (progress, ETA, codec tags). Static sizes in choice chips stay Inter with `tabular-nums`.
 - Friendly, human copy ("Pull it! ↓", "Fetch formats →"), never corporate.
 
 ## 2. Colors
@@ -164,10 +164,10 @@ A single deep teal carries identity across two skies, a deep aurora-teal void (d
 
 ## 3. Typography
 
-**Display / Body Font:** Poppins (with `sans-serif` fallback). One family, weight-driven hierarchy.
+**Display / Body Font:** Inter (with `sans-serif` fallback). One family, weight-driven hierarchy.
 **Mono Font:** JetBrains Mono (with `monospace`). Filesizes, byte counts, format codes, resolutions, percentages, durations.
 
-**Character:** Poppins is geometric, round, and friendly, the typographic half of "approachable." Its circular bowls echo the generous panel rounding. JetBrains Mono handles anything tabular so numbers don't jitter as they tick. Do not reintroduce Outfit or Geist; do not add a third UI family.
+**Character:** Inter was drawn for interface text: a tall x-height and open apertures that hold their shape at the 12-13px the dense rows use, where a geometric face blurs. It replaced Poppins, whose circular bowls read well at display sizes but lost definition small. JetBrains Mono handles anything tabular so numbers don't jitter as they tick. Do not reintroduce Poppins, Outfit or Geist; do not add a third UI family.
 
 ### Hierarchy
 - **Display** (700, 1.5rem/24px, -0.02em): Screen-level titles ("Download input"). One per view.
@@ -252,7 +252,7 @@ Glow carries meaning at two intensities: the soft edge gradient says "this is a 
 ### Choice Surfaces (signature)
 
 - **One look for "selectable", one for "selected", everywhere.** The `choice-surface` utility: a dark glass fill with a soft lit edge at rest; selected adds the teal tint and the full glow-gradient edge. Selection is driven by the control's own state (a checked radio or checkbox inside, a pressed toggle, or `data-selected`), never by per-screen classes. Selected text uses `text-selected-foreground` (icy teal in dark, deep teal in light), never `text-primary`: Deep Teal measures about 5.3:1 on the light sky but only 3.3:1 on the dark one, so a teal label made the chosen option read as the muted one wherever it fell short. The teal lives in the fill, edge, and control; the label gets brighter, not dimmer.
-- **Format chips:** the Format screen's Video and Audio lists, as grids of `RadioGroupChip`s held by one `RadioGroup`, so arrow keys move across both. Video is one row per resolution tier ("2160p 4K", rounded from the probe's size) by one column per dynamic range (HDR formats, then SDR); Audio is one column per codec, best bitrate first, with a language picker and its count when a video has several tracks, and DRC twins folded into one "Even out loudness" switch. Columns are as wide as their widest chip and pack to the start; from `lg` the two lists sit side by side at their own width, and below it a grid of two or more columns stacks each chip's size under its label. A chip says only what sets it apart (codec, an odd frame rate, 5.1, E-AC-3); its hover hint and spoken name carry every fact. The chosen chip is a flat teal tint and edge, the profile's pick a small teal dot explained once on the "Pre-selected from" line. Sizes in chips are Poppins with `tabular-nums`: static values that line up by column, not live numbers. The audio quality meter takes the chip's ink, never status colours.
+- **Format chips:** the Format screen's Video and Audio lists, as grids of `RadioGroupChip`s held by one `RadioGroup`, so arrow keys move across both. Video is one row per resolution tier ("2160p 4K", rounded from the probe's size) by one column per dynamic range (HDR formats, then SDR); Audio is one column per codec, best bitrate first, with a language picker and its count when a video has several tracks, and DRC twins folded into one "Even out loudness" switch. Columns are as wide as their widest chip and pack to the start; from `lg` the two lists sit side by side at their own width, and below it a grid of two or more columns stacks each chip's size under its label. A chip says only what sets it apart (codec, an odd frame rate, 5.1, E-AC-3); its hover hint and spoken name carry every fact. The chosen chip is a flat teal tint and edge, the profile's pick a small teal dot explained once on the "Pre-selected from" line. Sizes in chips are Inter with `tabular-nums`: static values that line up by column, not live numbers. The audio quality meter takes the chip's ink, never status colours.
 - **CheckRow:** the checkbox sibling for multi-select grids (SponsorBlock categories, subtitle languages).
 - **OptionCard:** a `ToggleGroupItem` card, vertical (icon over title over description: download type, playlist tiers) or horizontal (icon, title, end meta: save location).
 - **Profile cards** use the same surface with `data-selected`.
