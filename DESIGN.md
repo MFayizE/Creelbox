@@ -1,9 +1,9 @@
 ---
 name: Creelbox
-description: Free, open-source desktop downloader for YouTube + 2000 sites. Dark + light aurora modes, electric-blue signal, glass panels.
+description: Free, open-source desktop downloader for YouTube + 2000 sites. Dark + light modes, deep-teal signal, glass panels.
 colors:
-  brand: "#1f69ff"
-  brand-hover: "#4d88ff"
+  brand: "#157584"
+  brand-hover: "#105e6a"
   bg-base: "#070a12"
   surface-glass: "#121621"
   surface-raised: "#171c2b"
@@ -102,49 +102,49 @@ components:
 
 **Creative North Star: "The Aurora Console"**
 
-Creelbox is a console where one electric-blue signal does all the talking. In its native dark mode the window opens onto a near-black navy void with a soft aurora bloom drifting through the top corners; everything the user touches, the URL field, the split Quick Download/profile control, the action rows, sits on glass that catches that blue light along its edges. The mood is cinematic but never loud: color arrives as *signal*, a glowing primary action, a status pulse, a selected option, not as wallpaper. This is the friendly front of "friendly front, expert core": a non-technical user pastes a link into a calm, beautiful surface and feels like the machinery behind it is powerful and in control.
+Creelbox is a console where one deep-teal signal does all the talking. In its native dark mode the window opens onto a near-black teal void with a soft aurora bloom drifting through the top corners; everything the user touches, the URL field, the split Quick Download/profile control, the action rows, sits on glass that catches that teal light along its edges. The mood is cinematic but never loud: color arrives as *signal*, a glowing primary action, a status pulse, a selected option, not as wallpaper. This is the friendly front of "friendly front, expert core": a non-technical user pastes a link into a calm, beautiful surface and feels like the machinery behind it is powerful and in control.
 
-The system ships **two complete skies**. Dark is the canvas it was born for; light is a true peer, not an afterthought. In light mode the void inverts to a luminous cool-blue *ocean field*, glass becomes frosted white with the same blue-lit edges, and the aurora bloom becomes cloud, horizon, and water wash. The same electric-blue signal and the same status colors carry across both; only the neutrals flip. A user toggling modes should feel the same product, lit differently, never two different apps.
+The system ships **two complete skies**. Dark is the canvas it was born for; light is a true peer, not an afterthought. In light mode the void inverts to a luminous cool-teal *ocean field*, glass becomes frosted white with the same teal-lit edges, and the aurora bloom becomes cloud, horizon, and water wash. The same deep-teal signal and the same status colors carry across both; only the neutrals flip. A user toggling modes should feel the same product, lit differently, never two different apps.
 
-The system is unapologetically branded. It rejects the flat gray SaaS dashboard, the cookie-cutter card grid, and above all the ad-choked sketchy-downloader look that Creelbox exists to replace. Where a generic tool would ship neutral chrome, Creelbox commits to a single saturated identity (deep aurora navy + electric blue) and lets restraint come from *discipline*, not from desaturation: glow is reserved for things that are live, primary, or changing state. Glass is reserved for surfaces that float above the void. Used everywhere, both become slop; used as signal, they become the brand.
+The system is unapologetically branded. It rejects the flat gray SaaS dashboard, the cookie-cutter card grid, and above all the ad-choked sketchy-downloader look that Creelbox exists to replace. Where a generic tool would ship neutral chrome, Creelbox commits to a single saturated identity (deep aurora teal + luminous teal) and lets restraint come from *discipline*, not from desaturation: glow is reserved for things that are live, primary, or changing state. Glass is reserved for surfaces that float above the void. Used everywhere, both become slop; used as signal, they become the brand.
 
 Navigation lives in a horizontal tab bar at the top (URL / Profiles / Settings), under a slim title bar. The primary screen is a vertical flow, not a grid: URL input → split Quick Download/profile control → Interactive / Bulk rows → mascot helper with capability matrix. The mascot appears at rest, never as decoration competing with content.
 
 **Key Characteristics:**
 - Dark-default, but a true light mode too; the void inverts to a luminous field, the signal stays.
-- One electric-blue brand signal; color = state, not decoration.
-- Glass surfaces float above an aurora-lit navy void.
+- One deep-teal brand signal; color = state, not decoration.
+- Glass surfaces float above an aurora-lit teal void.
 - Generous rounding (16-28px on panels) reads soft, modern, approachable.
 - Poppins throughout; JetBrains Mono for live numbers and codes (progress, ETA, codec tags). Static sizes in choice chips stay Poppins with `tabular-nums`.
 - Friendly, human copy ("Pull it! ↓", "Fetch formats →"), never corporate.
 
 ## 2. Colors
 
-A single electric blue carries identity across two skies, a deep aurora-navy void (dark) and a luminous cool-blue field (light); status colors (green / amber / red) speak only for queue state in both.
+A single deep teal carries identity across two skies, a deep aurora-teal void (dark) and a luminous cool-teal field (light); status colors (green / amber / red) speak only for queue state in both.
 
 ### Primary (constant across modes)
-- **Electric Blue** (`#1f69ff`, `hsl(220 100% 56%)`): The one voice. Primary action fills (Quick Download, Pull it!), the active-profile selection, focus rings, progress fill, selected radio options, and the aurora bloom's core hue. The only saturated color a user sees on a calm screen. Identical in both modes.
-- **Blue Lift** (`#4d88ff`, `hsl(220 100% 65%)`): Hover/active state of the primary; the lighter end of the progress-bar gradient. Brightens on interaction so the press feels lit.
+- **Deep Teal** (`#157584`, `hsl(188 72% 30%)`): The one voice. Primary action fills (Quick Download, Pull it!), the active-profile selection, focus rings, progress fill, selected radio options, and the aurora bloom's core hue. The only saturated color a user sees on a calm screen. Identical in both modes.
+- **Teal Deepen** (`#105e6a`, `hsl(188 74% 24%)`): Hover/active state of the primary; the deeper end of the progress-bar gradient. Deepens on interaction, rather than brightening: the fill carries near-white label text, and lightening it drops that pairing under WCAG AA.
 
 ### Neutral — Dark (the void)
-- **Void** (`#070a12`, `hsl(225 45% 5%)`): App background. Near-black navy, not pure black, so the aurora has something to tint. Deeper than the old `hsl(240 20% 6%)`.
-- **Glass Surface** (`#121621`, `hsl(225 30% 10%)` at ~85% opacity): Default panel material. Translucent with backdrop blur so the aurora reads through.
-- **Raised Glass** (`#171c2b`, `hsl(225 28% 13%)`): Popovers, dropdowns, the active-profile card. Floats above another glass surface.
-- **Ink** (`#f1f1f9`, `hsl(240 40% 96%)`): Primary text.
-- **Ink Muted** (`#9aa3c4`, `hsl(228 24% 69%)`): Secondary text. Verified ≥4.5:1 on Void and Glass Surface.
-- **Ink Subtle** (`#6b738f`, `hsl(228 15% 49%)`): Labels, placeholders, metadata. Label sizes / large text only.
+- **Void** (`#071012`, `hsl(193 45% 5%)`): App background. Near-black teal, not pure black, so the aurora has something to tint. Deeper than the old `hsl(240 20% 6%)`.
+- **Glass Surface** (`#121e21`, `hsl(193 30% 10%)` at ~85% opacity): Default panel material. Translucent with backdrop blur so the aurora reads through.
+- **Raised Glass** (`#18262a`, `hsl(193 28% 13%)`): Popovers, dropdowns, the active-profile card. Floats above another glass surface.
+- **Ink** (`#f1f7f9`, `hsl(193 40% 96%)`): Primary text.
+- **Ink Muted** (`#9dbbc3`, `hsl(193 24% 69%)`): Secondary text. Verified ≥4.5:1 on Void and Glass Surface.
+- **Ink Subtle** (`#6a8890`, `hsl(193 15% 49%)`): Labels, placeholders, metadata. Label sizes / large text only.
 - **Hairline** (`#ffffff14`, `hsla(0 0% 100% / 0.08)`): Border on glass. A whisper.
-- **Glow Border** (`#1f69ff66`, `hsl(220 100% 56% / 0.4)`): The lit edge on active/primary/focused surfaces.
+- **Glow Border** (`#1b94a766`, `hsl(188 72% 38% / 0.4)`): The lit edge on active/primary/focused surfaces.
 
 ### Neutral — Light (the field)
-- **Field** (`#f1f3f9`, `hsl(225 40% 96%)`): App background. A cool, faintly blue near-white, never warm cream. The aurora is a pale blue-violet wash in the corners, not a glow.
+- **Field** (`#f1f7f9`, `hsl(193 40% 96%)`): App background. A cool, faintly teal near-white, never warm cream. The aurora is a pale teal wash in the corners, not a glow.
 - **Glass Surface** (`#ffffff` at ~70% opacity over the field, blurred): Default panel material. Frosted white; the field shows through softly.
 - **Raised Glass** (`#ffffff`, opaque): Popovers, dropdowns, the active-profile card.
-- **Ink** (`#141429`, `hsl(240 35% 12%)`): Primary text. Deep navy, not pure black.
-- **Ink Muted** (`#5b5b7b`, `hsl(240 15% 42%)`): Secondary text. Verified ≥4.5:1 on Field and white glass.
-- **Ink Subtle** (`#9a9aac`, `hsl(240 10% 64%)`): Labels, placeholders, metadata. Label sizes / large text only; never body prose.
-- **Hairline** (`#dbdee6`, `hsl(220 18% 88%)`): Border on glass. A soft cool-gray line.
-- **Glow Border** (`#1f69ff40`, `hsl(220 100% 56% / 0.25)`): Same blue edge, slightly softer alpha so it reads against the bright field.
+- **Ink** (`#142529`, `hsl(193 35% 12%)`): Primary text. Deep teal, not pure black.
+- **Ink Muted** (`#5b747b`, `hsl(193 15% 42%)`): Secondary text. Verified ≥4.5:1 on Field and white glass.
+- **Ink Subtle** (`#9aa8ac`, `hsl(193 10% 64%)`): Labels, placeholders, metadata. Label sizes / large text only; never body prose.
+- **Hairline** (`#dbe4e6`, `hsl(193 18% 88%)`): Border on glass. A soft cool-gray line.
+- **Glow Border** (`#15758440`, `hsl(188 72% 30% / 0.25)`): Same teal edge, slightly softer alpha so it reads against the bright field.
 
 ### Tertiary (status only)
 - **Done Green** (`#1ec87b`, `hsl(153 74% 45%)`): Completed jobs. Paired with `hsl(153 74% 45% / 0.05)` glow.
@@ -152,11 +152,11 @@ A single electric blue carries identity across two skies, a deep aurora-navy voi
 - **Error Red** (`#ff385d`, `hsl(349 100% 61%)`): Failed jobs, destructive actions, invalid input. Always paired with an icon and text; never color-alone.
 
 ### Named Rules
-**The Two-Sky Rule.** Every style (§8) has exactly two skies, dark and light; for Aurora they are the dark **void** and the light **field**. The electric-blue signal and the status colors are identical in both, and in every style; only the neutrals and the material flip. Toggling mode must feel like the same product lit differently, never a recolored second app. The light field is cool-blue, never warm cream/sand/beige.
+**The Two-Sky Rule.** Every style (§8) has exactly two skies, dark and light; for Aurora they are the dark **void** and the light **field**. The deep-teal signal and the status colors are identical in both, and in every style; only the neutrals and the material flip. Toggling mode must feel like the same product lit differently, never a recolored second app. The light field is cool-teal, never warm cream/sand/beige.
 
-**The Lit-Edge Rule.** Glass panels catch the blue light along their edges: a luminous gradient edge is the *default* panel finish, not an exception. This is the Aurora Console look. What's rationed is **intensity**, not presence: secondary panels get a soft edge gradient; the primary split control gets the hottest edge plus a real outer bloom. Two things may both glow; only one may glow *brightest*.
+**The Lit-Edge Rule.** Glass panels catch the teal light along their edges: a luminous gradient edge is the *default* panel finish, not an exception. This is the Aurora Console look. What's rationed is **intensity**, not presence: secondary panels get a soft edge gradient; the primary split control gets the hottest edge plus a real outer bloom. Two things may both glow; only one may glow *brightest*.
 
-**The One Voice Rule.** Electric Blue is the only saturated non-status hue anywhere, the edge light, the bloom, the aurora core, the primary fill, the selection. No second accent competes. Saturated *fill* (as opposed to an edge ring) stays reserved for the primary action and the current selection.
+**The One Voice Rule.** Deep Teal is the only saturated non-status hue anywhere, the edge light, the bloom, the aurora core, the primary fill, the selection. No second accent competes. Saturated *fill* (as opposed to an edge ring) stays reserved for the primary action and the current selection.
 
 **The Aurora-Is-Intentional Rule.** The background bloom is deliberate atmosphere, a real light source the glass floats on, not stray decoration. It is bright and present (a nebula top-right, a violet wash left), never a faint afterthought. It lives only on the fixed canvas behind content; never blurred, never painted onto a scrolling surface.
 
@@ -185,9 +185,9 @@ A single electric blue carries identity across two skies, a deep aurora-navy voi
 
 ## 4. Elevation
 
-Depth is **glass over an aurora-lit canvas, lit at the edges**. Not flat tonal layering, not soft drop-shadow lift. Two glass materials, both translucent so the bloom reads through, both edged with a luminous blue ring:
+Depth is **glass over an aurora-lit canvas, lit at the edges**. Not flat tonal layering, not soft drop-shadow lift. Two glass materials, both translucent so the bloom reads through, both edged with a luminous teal ring:
 
-- **`glow-panel`** — the outermost / standalone surface (the Download input panel, the mascot helper card, a manage card). Owns the backdrop blur (`--glass-blur`, 14px: frosted, so the aurora's shapes still read through; not opaque), a diagonal inner sheen, a gradient blue/cyan/violet edge, a top highlight, and a soft outer bloom (`--panel-glow`).
+- **`glow-panel`** — the outermost / standalone surface (the Download input panel, the mascot helper card, a manage card). Owns the backdrop blur (`--glass-blur`, 14px: frosted, so the aurora's shapes still read through; not opaque), a diagonal inner sheen, a gradient teal/cyan edge, a top highlight, and a soft outer bloom (`--panel-glow`).
 - **`glow-tile`** — a tile that lives *inside* a glow-panel (the URL field and secondary action rows). Same lit edge + gradient, **no backdrop blur of its own** (the parent already blurred the canvas; re-blurring blurred content only muddies it). One blur layer per stack.
 - **`quick-profile-cluster`** — the signature split Quick Download/profile control. The outer cluster owns the hot gradient edge and shared bloom; `quick-profile-action` is the saturated primary half, and `quick-profile-selector` is the raised active-profile half. This is the main screen's primary treatment.
 
@@ -197,7 +197,7 @@ Glow carries meaning at two intensities: the soft edge gradient says "this is a 
 
 - **Panel glow** (`--panel-glow`): the ambient bloom under every glow-panel/tile. Mode-aware.
 - **Primary bloom** (`--quick-action-shadow` / `--quick-cluster-shadow`): only the Quick Download side and its containing split control. The lit-from-within hero.
-- **Edge gradient** (`var(--glow-gradient)` / `var(--glow-gradient-hot)`): the luminous cyan-to-blue-to-violet border on glass surfaces.
+- **Edge gradient** (`var(--glow-gradient)` / `var(--glow-gradient-hot)`): the luminous cyan-to-teal border on glass surfaces.
 - **Focus ring** (`box-shadow: 0 0 0 3px var(--ring)/0.5`): keyboard focus on any control.
 - **Primary glow** (`shadow-glow`, `0 4px 14px var(--brand-glow)`): under the one `glow` button per view.
 - **Selection ring** (`shadow-selected`, `0 0 0 2px var(--brand-dim)`): reserved; selected options use the choice surface instead (see Components).
@@ -205,7 +205,7 @@ Glow carries meaning at two intensities: the soft edge gradient says "this is a 
 
 ### Named Rules
 
-**The Glass-Floats, Background-Recedes Rule.** Only floating/elevated surfaces are glass. The background, void in dark, field in light, is never glass and never blurred; it is the solid canvas the aurora lives in. Glass is frosted white (~60%) in light, translucent navy (~55%) in dark, both lit at the edge.
+**The Glass-Floats, Background-Recedes Rule.** Only floating/elevated surfaces are glass. The background, void in dark, field in light, is never glass and never blurred; it is the solid canvas the aurora lives in. Glass is frosted white (~60%) in light, translucent teal (~55%) in dark, both lit at the edge.
 
 **The One-Blur Rule.** Exactly one element in any nested stack owns the backdrop blur (the `glow-panel`); tiles inside it use `glow-tile` or quick-profile classes (no blur). Never stack backdrop-blurs, blurring already-blurred glass turns it to mud and costs frames. Edge gradients and glow may nest freely; blur may not.
 
@@ -218,7 +218,7 @@ Glow carries meaning at two intensities: the soft edge gradient says "this is a 
 ### Buttons
 
 - **Shape:** 16px radius (`{rounded.lg}`), compact 32px height. Icon buttons are square at the same height.
-- **Primary:** `variant="glow"`: Electric Blue fill with `shadow-glow` beneath. Exactly one per view (Continue, + Queue, Save profile). It always sits last in a button row. Hover lifts to Blue Lift; disabled drops the glow. The Quick Download half of the split control is the home screen's own primary.
+- **Primary:** `variant="glow"`: Deep Teal fill with `shadow-glow` beneath. Exactly one per view (Continue, + Queue, Save profile). It always sits last in a button row. Hover deepens to Teal Deepen; disabled drops the glow. The Quick Download half of the split control is the home screen's own primary.
 - **Hover / Focus:** All buttons transition `all` ~150-200ms. Focus-visible draws the 3px brand ring.
 - **Secondary / Outline / Ghost:** `outline` (strong border) carries Back, Skip, and every other secondary action; ghost is text-only until hover; `link` with `size="inline"` sits inside running text. Never restate a button's size, colour, or shadow at the call site.
 - **Destructive:** Low-alpha Error Red fill (`destructive/10`) with Error Red text, not a solid red block. Hover deepens the alpha.
@@ -251,8 +251,8 @@ Glow carries meaning at two intensities: the soft edge gradient says "this is a 
 
 ### Choice Surfaces (signature)
 
-- **One look for "selectable", one for "selected", everywhere.** The `choice-surface` utility: a dark glass fill with a soft lit edge at rest; selected adds the blue tint and the full glow-gradient edge. Selection is driven by the control's own state (a checked radio or checkbox inside, a pressed toggle, or `data-selected`), never by per-screen classes. Selected text uses `text-selected-foreground` (icy blue in dark, deep blue in light), never `text-primary`: Electric Blue is ~3:1 on either sky, so a blue label made the chosen option read as the muted one. The blue lives in the fill, edge, and control; the label gets brighter, not dimmer.
-- **Format chips:** the Format screen's Video and Audio lists, as grids of `RadioGroupChip`s held by one `RadioGroup`, so arrow keys move across both. Video is one row per resolution tier ("2160p 4K", rounded from the probe's size) by one column per dynamic range (HDR formats, then SDR); Audio is one column per codec, best bitrate first, with a language picker and its count when a video has several tracks, and DRC twins folded into one "Even out loudness" switch. Columns are as wide as their widest chip and pack to the start; from `lg` the two lists sit side by side at their own width, and below it a grid of two or more columns stacks each chip's size under its label. A chip says only what sets it apart (codec, an odd frame rate, 5.1, E-AC-3); its hover hint and spoken name carry every fact. The chosen chip is a flat blue tint and edge, the profile's pick a small blue dot explained once on the "Pre-selected from" line. Sizes in chips are Poppins with `tabular-nums`: static values that line up by column, not live numbers. The audio quality meter takes the chip's ink, never status colours.
+- **One look for "selectable", one for "selected", everywhere.** The `choice-surface` utility: a dark glass fill with a soft lit edge at rest; selected adds the teal tint and the full glow-gradient edge. Selection is driven by the control's own state (a checked radio or checkbox inside, a pressed toggle, or `data-selected`), never by per-screen classes. Selected text uses `text-selected-foreground` (icy teal in dark, deep teal in light), never `text-primary`: Deep Teal measures about 5.3:1 on the light sky but only 3.3:1 on the dark one, so a teal label made the chosen option read as the muted one wherever it fell short. The teal lives in the fill, edge, and control; the label gets brighter, not dimmer.
+- **Format chips:** the Format screen's Video and Audio lists, as grids of `RadioGroupChip`s held by one `RadioGroup`, so arrow keys move across both. Video is one row per resolution tier ("2160p 4K", rounded from the probe's size) by one column per dynamic range (HDR formats, then SDR); Audio is one column per codec, best bitrate first, with a language picker and its count when a video has several tracks, and DRC twins folded into one "Even out loudness" switch. Columns are as wide as their widest chip and pack to the start; from `lg` the two lists sit side by side at their own width, and below it a grid of two or more columns stacks each chip's size under its label. A chip says only what sets it apart (codec, an odd frame rate, 5.1, E-AC-3); its hover hint and spoken name carry every fact. The chosen chip is a flat teal tint and edge, the profile's pick a small teal dot explained once on the "Pre-selected from" line. Sizes in chips are Poppins with `tabular-nums`: static values that line up by column, not live numbers. The audio quality meter takes the chip's ink, never status colours.
 - **CheckRow:** the checkbox sibling for multi-select grids (SponsorBlock categories, subtitle languages).
 - **OptionCard:** a `ToggleGroupItem` card, vertical (icon over title over description: download type, playlist tiers) or horizontal (icon, title, end meta: save location).
 - **Profile cards** use the same surface with `data-selected`.
@@ -285,12 +285,12 @@ Glow carries meaning at two intensities: the soft edge gradient says "this is a 
 ## 6. Do's and Don'ts
 
 ### Do:
-- **Do** keep Electric Blue as the One Voice: one primary glow per calm screen, color for state only.
+- **Do** keep Deep Teal as the One Voice: one primary glow per calm screen, color for state only.
 - **Do** make glass float above the solid void; backdrop-blur the panels, never the background.
 - **Do** tie every glow to a state (primary / focused / live / status). If it doesn't mean something, delete it.
 - **Do** render live numbers in JetBrains Mono with `tabular-nums`.
 - **Do** pair every status color with an icon and text (color blindness + every supported locale incl. RTL).
-- **Do** ship both skies as peers: dark void and light cool-blue field, same blue signal, same status colors, only neutrals flip.
+- **Do** ship both skies as peers: dark void and light cool-teal field, same teal signal, same status colors, only neutrals flip.
 - **Do** use big rounding (16-28px) on hero panels for the friendly, approachable read.
 - **Do** honor `prefers-reduced-motion`: glows stay (they're static state), but slide/float/shimmer/pulse animations collapse to instant or crossfade.
 - **Do** keep copy human and plain ("Pull it! ↓", "Fetch formats →"), verb + object on every button.
@@ -303,7 +303,7 @@ Glow carries meaning at two intensities: the soft edge gradient says "this is a 
 - **Don't** make it a **bloated legacy media suite**: no modal stacks, no clutter. Exhaust inline/progressive before reaching for a modal.
 - **Don't** blur the background canvas or stack backdrop-blurs (One-Blur Rule). Blurring blurred glass turns it to mud and costs frames.
 - **Don't** give three+ surfaces a strong *outer bloom*; the bright bloom belongs to the primary split control. Everything else gets the soft edge gradient (Bloom-Is-Rationed).
-- **Don't** make the light field warm: no cream / sand / beige / parchment near-white. The light sky is cool-blue, the dark sky's inverse, never a warm-neutral default.
+- **Don't** make the light field warm: no cream / sand / beige / parchment near-white. The light sky is cool-teal, the dark sky's inverse, never a warm-neutral default.
 - **Don't** treat light mode as a second-class recolor; both skies are designed peers.
 - **Don't** use side-stripe borders (`border-left`/`right` > 1px as a colored accent), gradient text (`background-clip: text`), or all-caps body copy.
 - **Don't** reintroduce Outfit or Geist, or add a third UI font family.
@@ -329,7 +329,7 @@ Creelbox ships more than one **style**, Aurora and Minimal, and each style comes
 
 ### Three token tiers
 
-1. **Identity: the same in every style.** Brand blue (`--primary`, `--brand`, `--brand-hover`, `--brand-dim`), status hues (`--success`, `--warning`, `--destructive`, `--info`), fonts and type scale, spacing, radii, border widths and motion durations. A style cannot change them; changing one is a brand decision, not a new style.
+1. **Identity: the same in every style.** Brand teal (`--primary`, `--brand`, `--brand-hover`, `--brand-dim`), status hues (`--success`, `--warning`, `--destructive`, `--info`), fonts and type scale, spacing, radii, border widths and motion durations. A style cannot change them; changing one is a brand decision, not a new style.
 2. **The style contract: what every style must define, for light and dark.**
    - *Ink and surface* (shadcn names): `--background`, `--foreground`, `--card`, `--card-foreground`, `--popover`, `--popover-foreground`, `--secondary`, `--secondary-foreground`, `--muted`, `--muted-foreground`, `--accent`, `--accent-foreground`, `--border`, `--border-strong`, `--input`, `--ring`, `--text-subtle`, `--selected-foreground`.
    - *Surfaces*: `--surface-stage` (the one stage per view), `--surface-tile` (fields and rows inside a stage), `--surface-raised` (popovers, the active-profile half), `--surface-bar` (sticky bars, a gradient image), `--surface-filter` (the stage's backdrop filter, `none` for no blur; applied only while a hardware backdrop runs).
@@ -342,7 +342,7 @@ Creelbox ships more than one **style**, Aurora and Minimal, and each style comes
 
 **The One-Contract Rule.** Every style defines every contract token, in both schemes, and nothing else. A style's stylesheet contains only custom-property declarations under `:root[data-style="<id>"]` and `:root[data-style="<id>"].dark`: no component selectors, no keyframes, no pseudo-elements. When a style needs a value the contract lacks, add a contract token and give every style a value for it; never reach past the contract into a component.
 
-**The Minimal-Is-Base Rule.** `styles/minimal.css` holds Minimal's values under `:root` and `.dark`, and its token set is the contract. Every other style is a layer over Minimal, so a missing or unknown style renders as Minimal, never unstyled. Minimal is solid fills, hairline edges, no sheen, no bloom, no blur, no backdrop, and the one blue as a flat fill.
+**The Minimal-Is-Base Rule.** `styles/minimal.css` holds Minimal's values under `:root` and `.dark`, and its token set is the contract. Every other style is a layer over Minimal, so a missing or unknown style renders as Minimal, never unstyled. Minimal is solid fills, hairline edges, no sheen, no bloom, no blur, no backdrop, and the one teal as a flat fill.
 
 **The Ask-Capabilities Rule.** Code never asks which style is active. No `[data-style]` selector outside style stylesheets and no comparison against a style id in TypeScript. What differs in behavior, such as a backdrop scene per scheme and whether it needs hardware WebGL, is declared in the style registry and read as a capability.
 
@@ -350,7 +350,7 @@ Creelbox ships more than one **style**, Aurora and Minimal, and each style comes
 
 **The Same-Layout Rule.** Switching style never moves a pixel of layout. No contract token sets a size, spacing, radius, border width or font (`--radius` is identity, set in `styles.css`). Screenshot, overflow and translation-width tests therefore run once, not once per style.
 
-**The Every-Pair-Passes Rule.** Every style in both schemes meets WCAG AA (body 4.5:1, large 3:1) and the One Voice Rule (electric blue is the only saturated non-status hue). The contrast test iterates the style registry, so a style is gated the moment it is registered.
+**The Every-Pair-Passes Rule.** Every style in both schemes meets WCAG AA (body 4.5:1, large 3:1) and the One Voice Rule (deep teal is the only saturated non-status hue). The contrast test iterates the style registry, so a style is gated the moment it is registered.
 
 ### Adding a style
 

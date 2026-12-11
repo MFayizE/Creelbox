@@ -29,8 +29,8 @@ function RadioGroupItem({className, ...props}: RadioPrimitive.Root.Props): React
 
 // A radio drawn as a chip: the chip is the control, so a dense grid of options
 // needs no circles. Quiet at rest (a faint fill, no edge) so a screen of chips
-// does not read as a wall of pills; the chosen one gets a blue fill and edge. Its
-// label brightens rather than turning blue (Electric Blue is ~3:1 on either sky).
+// does not read as a wall of pills; the chosen one gets a teal fill and edge. Its
+// label brightens rather than turning teal (Deep Teal is ~3.3:1 on the dark sky).
 function RadioGroupChip({className, ...props}: RadioPrimitive.Root.Props): ReactNode {
 	return (
 		<RadioPrimitive.Root

@@ -7,10 +7,28 @@ import {installCanvasMocks} from '../shared/mockWebgl.js'
 import {armQueue} from '../shared/quickDownloadHarness.js'
 import {expectHint} from '../shared/hint.js'
 import {DEFAULTS, defaultAppSettings} from '@shared/constants.js'
-import {BASE_STYLE} from '@renderer/styles/registry.js'
+import {BASE_STYLE, STYLES} from '@renderer/styles/registry.js'
+import {UI_STYLES, type UiStyle} from '@shared/schemas.js'
 import {BUILTIN_DOWNLOAD_PROFILES} from '@shared/downloadProfiles.js'
 import {ok} from '@shared/result.js'
 import type {GraphicsPolicy} from '@shared/types.js'
+
+// A style that paints a WebGL backdrop. The default style is the base one,
+// which has none, so these tests state the premise instead of leaning on
+// DEFAULTS.uiStyle. Read from the registry, never by naming a style: the
+// registry is where code learns what a style can do.
+function backdropStyle(): UiStyle {
+	const style = UI_STYLES.find(name => STYLES[name].backdrop !== null)
+	if (!style) throw new Error('no registered style paints a WebGL backdrop')
+	return style
+}
+
+// Initialization reads the saved style out of settings and writes it over the
+// store, so seeding the store alone does not survive the first render.
+function apiWithStyle(uiStyle: UiStyle): ReturnType<typeof buildMockAppApi> {
+	const settings = defaultAppSettings('/tmp')
+	return buildMockAppApi({settings: {...settings, common: {...settings.common, uiStyle}}})
+}
 
 const mockAppApi = buildMockAppApi()
 
@@ -103,17 +121,20 @@ describe('App renderer', () => {
 
 	it('paints the chosen style over its backdrop while the graphics policy allows WebGL', async () => {
 		installCanvasMocks()
+		const chosen = backdropStyle()
+		window.appApi = apiWithStyle(chosen)
 
 		render(<App />)
 
 		await waitFor(() => expect(document.body).toHaveClass('backdrop-webgl-active'))
-		expect(document.documentElement.dataset.style).toBe(DEFAULTS.uiStyle)
+		expect(document.documentElement.dataset.style).toBe(chosen)
 		expect(useAppStore.getState().backdropFailed).toBe(false)
 		vi.restoreAllMocks()
 	})
 
 	it('paints the base style without a backdrop when the graphics policy blocks WebGL', async () => {
-		const api = buildMockAppApi()
+		const chosen = backdropStyle()
+		const api = apiWithStyle(chosen)
 		vi.mocked(api.app.getGraphicsPolicy).mockResolvedValue(ok(WEBGL_BLOCKED_GRAPHICS_POLICY))
 		window.appApi = api
 
@@ -121,15 +142,18 @@ describe('App renderer', () => {
 
 		await waitFor(() => expect(document.documentElement.dataset.style).toBe(BASE_STYLE))
 		expect(document.querySelector('canvas[data-backdrop-layer="webgl"]')).toBeNull()
-		expect(useAppStore.getState().uiStyle).toBe(DEFAULTS.uiStyle)
+		expect(useAppStore.getState().uiStyle).toBe(chosen)
 	})
 
 	it('paints the base style once the backdrop cannot draw, keeping the saved choice', async () => {
+		const chosen = backdropStyle()
+		window.appApi = apiWithStyle(chosen)
+
 		render(<App />)
 
 		await waitFor(() => expect(useAppStore.getState().backdropFailed).toBe(true))
 		expect(document.documentElement.dataset.style).toBe(BASE_STYLE)
-		expect(useAppStore.getState().uiStyle).toBe(DEFAULTS.uiStyle)
+		expect(useAppStore.getState().uiStyle).toBe(chosen)
 	})
 
 	it('renders the backdrop isolation stage from the browser-mock query param', async () => {

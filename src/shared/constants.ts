@@ -52,7 +52,7 @@ export const DEFAULTS: {
 	sponsorBlockCategories: ['sponsor', 'selfpromo'],
 	uiZoom: 1,
 	uiTheme: 'system',
-	uiStyle: 'aurora',
+	uiStyle: 'minimal',
 	videoCodecFilter: 'all',
 	nativeAudioPreference: 'compatible',
 	hdrPreference: 'auto',
