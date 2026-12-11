@@ -1095,17 +1095,17 @@ tbody:has(> .queue-manager-row-selected) > .queue-row-continuation {
 :root {
 	color-scheme: light;
 	--primary: hsl(188, 72%, 30%);
-	--primary-foreground: hsl(240, 40%, 96%);
+	--primary-foreground: hsl(193, 40%, 96%);
 	--destructive: hsl(349, 100%, 55%);
 	/* Status hues darkened in the light scheme so text and icons clear 4.5:1. */
 	--success: hsl(155, 80%, 29%);
 	--warning: hsl(32, 95%, 36%);
 	--info: var(--primary);
 	/* Off switch track: a solid slate, so off reads as a choice and stays distinct from disabled. */
-	--switch-off: hsl(222, 20%, 64%);
+	--switch-off: hsl(193, 20%, 64%);
 	--ring: hsl(188, 72%, 38%);
 	--radius: 1rem;
-	--splash-progress-track: hsl(220 18% 58% / 0.24);
+	--splash-progress-track: hsl(193 18% 58% / 0.24);
 	--icon-tile-ink: var(--selected-foreground);
 
 	--brand-glow: color-mix(in srgb, var(--glow) 32%, transparent);
