@@ -1,0 +1,1 @@
+**Creelbox has its own colours.** The interface moves off the placeholder teal onto the brand greens, with the lime reserved for the one action that matters on each screen. Dark and light both carry it, and the boot splash no longer flashes blue before the app appears.
