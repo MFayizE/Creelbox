@@ -193,8 +193,7 @@ test('Explore keeps the page under a dialog and keeps a watch page while away', 
 			await openExplore(page)
 			const opened = await settled(app, home)
 
-			await page.getByTestId('btn-about').click()
-			await expect(page.getByTestId('about-dialog')).toBeVisible()
+			await openAboutFromMenu(app, page)
 			await pastTheDeadline(page)
 			await page.keyboard.press('Escape')
 			await expect(page.getByTestId('about-dialog')).toHaveCount(0)
@@ -249,3 +248,16 @@ test('Explore sign-out while the page is released forgets its history', async ()
 		})
 	})
 })
+
+// About is on the app menu, which is reachable from Explore; its button lives
+// in Settings, and going there would leave Explore, which is the very thing
+// under test. So fire the action as main does when the menu item is picked —
+// the native menu itself cannot be driven from a test.
+async function openAboutFromMenu(app: ElectronApplication, page: Page): Promise<void> {
+	await app.evaluate(({BrowserWindow}) => {
+		const win = BrowserWindow.getAllWindows().find(candidate => candidate.webContents.getURL().startsWith('file:'))
+		if (!win) throw new Error('main window not found')
+		win.webContents.send('events:menuAction', {kind: 'about'})
+	})
+	await expect(page.getByTestId('about-dialog')).toBeVisible()
+}

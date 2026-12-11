@@ -213,8 +213,7 @@ test('Explore view is created only after the notice, isolated, hidden under dial
 			// A page on a site other than YouTube can be handed to the download flow.
 			for (const id of ['explore-download', 'explore-profile-trigger', 'explore-interactive']) await expect(page.getByTestId(id)).toBeEnabled()
 
-			await page.getByTestId('btn-about').click()
-			await expect(page.getByTestId('about-dialog')).toBeVisible()
+			await openAboutFromMenu(app, page)
 			await expect.poll(async () => (await viewFacts(app)).visible, POLL).toBe(false)
 			await page.keyboard.press('Escape')
 			await expect(page.getByTestId('about-dialog')).toHaveCount(0)
@@ -443,3 +442,16 @@ test('Explore address bar loads a typed address on any site, and refuses one tha
 		)
 	})
 })
+
+// About is on the app menu, which is reachable from Explore; its button lives
+// in Settings, and going there would leave Explore, which is the very thing
+// under test. So fire the action as main does when the menu item is picked —
+// the native menu itself cannot be driven from a test.
+async function openAboutFromMenu(app: ElectronApplication, page: Page): Promise<void> {
+	await app.evaluate(({BrowserWindow}) => {
+		const win = BrowserWindow.getAllWindows().find(candidate => candidate.webContents.getURL().startsWith('file:'))
+		if (!win) throw new Error('main window not found')
+		win.webContents.send('events:menuAction', {kind: 'about'})
+	})
+	await expect(page.getByTestId('about-dialog')).toBeVisible()
+}
