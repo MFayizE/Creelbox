@@ -68,6 +68,7 @@ runs:
             - '!CLAUDE.md'
             - '!CONTRIBUTING.md'
             - '!DESIGN.md'
+            - '!FORK_SETUP.md'
             - '!GLOSSARY.md'
             - '!PRODUCT.md'
             - '!README.md'
