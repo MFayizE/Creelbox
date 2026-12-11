@@ -115,7 +115,7 @@ export default defineConfig({
 		env: {browser: true, builtin: true, node: true},
 		plugins: ['eslint', 'typescript', 'react', 'jsx-a11y', 'import'],
 		options: {typeAware: true, typeCheck: true, respectEslintDisableDirectives: true, reportUnusedDisableDirectives: 'warn'},
-		settings: {react: {version: '19.2.6'}},
+		settings: {react: {version: '19.3.1'}},
 		ignorePatterns: [
 			'dist/**',
 			'out/**',
