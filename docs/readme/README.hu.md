@@ -42,7 +42,7 @@ Ingyenes, nyílt forráskódú letöltő a YouTube-hoz és több mint 2000 webhe
 
 Reklámok, használati korlátok és kéretlen fizetős ajánlatok nélkül.
 
-[![Csatlakozzon a Discord--közösséghez](https://img.shields.io/badge/Csatlakozzon%20a%20Discord--k%C3%B6z%C3%B6ss%C3%A9ghez-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/ueGvXwQH8y)
+[![Ask a question or report a bug](https://img.shields.io/badge/Ask%20a%20question%20or%20report%20a%20bug-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/issues)
 
 Ha az Creelbox időt spórol Önnek, egy ⭐ segít másoknak megtalálni.
 
@@ -208,11 +208,7 @@ _Utolsó frissítés: 2026-12-11._
 
 **Követelmények:** Windows 10/11 · macOS 13+ (Intel vagy Apple Silicon) · Linux (AppImage, Flatpak vagy tar.gz).
 
-**Windows**
-
-```bash
-winget install AntonioOrionus.Creelbox
-```
+**Windows** — download the installer or the portable build from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
 
 **macOS**
 
@@ -263,8 +259,6 @@ Az első indításkor megjelenhet a **„A Windows megvédte a számítógépét
 A Defender heurisztikái olykor gyanúsként jelölik az aláíratlan NSIS-telepítőket és az Electron hordozható változatokat. Ha a Defender karanténba helyezi az `Creelbox-win-x64-Setup.exe` vagy az `Creelbox-win-x64-Portable.exe` fájlt, állítsa vissza a **Windows-biztonság → Vírus- és fenyegetésvédelem → Védelmi előzmények** részből, majd adja hozzá az Creelbox végrehajtható fájlját engedélyezett elemként a **Beállítások kezelése → Kizárások hozzáadása vagy eltávolítása** menüpontban. A SmartScreenhez hasonlóan itt is a hiányzó közzétevői aláírás a kiváltó ok, nem észlelt kártevő.
 
 > Az Creelboxt csak a hivatalos GitHub Releases oldalról töltse le. Ha a fájlt másik webhelyről szerezte, vagy valaki elküldte Önnek, törölje, és töltsön le egy friss példányt a hivatalos forrásból. A forráskód nyilvános, így megvizsgálhatja, vagy ha szeretné, maga is lefordíthatja az Creelboxt.
-
-Inkább a Scoopot szereti? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`
 
 </details>
 
@@ -700,7 +694,7 @@ Az Creelbox kizárólag személyes, privát használatra szánt eszköz. Kizár�
 </a>
 
 <div align="center">
-  <sub>GPLv3 · Gondosan készítette: <a href="https://x.com/OrionusAI">@OrionusAI</a></sub>
+  <sub>GPLv3 · Gondosan készítette: <a href="https://github.com/MFayizE">@MFayizE</a></sub>
 </div>
 
 ## Changes from upstream

@@ -42,7 +42,7 @@ Kipakuzi cha bure na chanzo wazi cha YouTube na zaidi ya tovuti 2000, chenye kiv
 
 Hakuna matangazo, vikomo vya matumizi, wala ushawishi wa kununua vipengele vya ziada.
 
-[![Jiunge na jumuiya ya Discord](https://img.shields.io/badge/Jiunge%20na%20jumuiya%20ya%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/ueGvXwQH8y)
+[![Ask a question or report a bug](https://img.shields.io/badge/Ask%20a%20question%20or%20report%20a%20bug-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/issues)
 
 Ikiwa Creelbox inakuokoa muda, ⭐ inasaidia wengine kuipata.
 
@@ -206,11 +206,7 @@ _Imesasishwa mara ya mwisho: 2026-12-11._
 
 **Mahitaji:** Windows 10/11 · macOS 13+ (Intel au Apple Silicon) · Linux (AppImage, Flatpak, au tar.gz).
 
-**Windows**
-
-```bash
-winget install AntonioOrionus.Creelbox
-```
+**Windows** — download the installer or the portable build from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
 
 **macOS**
 
@@ -261,8 +257,6 @@ Wakati wa uzinduzi wa kwanza unaweza kuona **"Windows protected your PC"** au **
 Heuristics za Defender wakati mwingine huweka bendera kwenye visanidi visivyosainiwa vya NSIS na portable za Electron kama zinazoshukiwa. Ikiwa Defender inaweka karantini `Creelbox-win-x64-Setup.exe` au `Creelbox-win-x64-Portable.exe`, irudishe kutoka **Windows Security → Virus & threat protection → Protection history**, kisha ongeza faili inayoweza kutekelezwa ya Creelbox kama kipengele kinachoruhusiwa chini ya **Manage settings → Add or remove exclusions**. Kama ilivyo na SmartScreen, kisababishi ni saini ya mchapishaji inayokosekana, si programu hasidi iliyogunduliwa.
 
 > Pakua Creelbox tu kutoka ukurasa rasmi wa GitHub Releases. Ukipata faili kutoka tovuti nyingine au mtu akikutumia, ifute na upakue nakala mpya kutoka chanzo rasmi. Msimbo wa chanzo ni wa umma, hivyo unaweza kuukagua au kuijenga Creelbox mwenyewe ukitaka.
-
-Unapendelea Scoop? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`
 
 </details>
 
@@ -698,7 +692,7 @@ Creelbox ni zana ya matumizi ya kibinafsi na ya faragha tu. Unawajibika peke yak
 </a>
 
 <div align="center">
-  <sub>Leseni ya GPLv3 · Imetengenezwa kwa uangalifu na <a href="https://x.com/OrionusAI">@OrionusAI</a></sub>
+  <sub>Leseni ya GPLv3 · Imetengenezwa kwa uangalifu na <a href="https://github.com/MFayizE">@MFayizE</a></sub>
 </div>
 
 ## Changes from upstream

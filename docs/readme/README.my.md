@@ -42,7 +42,7 @@ YouTube နှင့် ဝဘ်ဆိုက် 2000 ကျော်အတွ�
 
 ကြော်ငြာ၊ အသုံးပြုမှုပမာဏ ကန့်သတ်ချက် သို့မဟုတ် အခပေးဗားရှင်း ဝယ်ရန် တိုက်တွန်းမှု မရှိပါ။
 
-[![Discord အသိုင်းအဝိုင်းတွင် ပါဝင်ပါ](https://img.shields.io/badge/Discord%20%E1%80%A1%E1%80%9E%E1%80%AD%E1%80%AF%E1%80%84%E1%80%BA%E1%80%B8%E1%80%A1%E1%80%9D%E1%80%AD%E1%80%AF%E1%80%84%E1%80%BA%E1%80%B8%E1%80%90%E1%80%BD%E1%80%84%E1%80%BA%20%E1%80%95%E1%80%AB%E1%80%9D%E1%80%84%E1%80%BA%E1%80%95%E1%80%AB-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/ueGvXwQH8y)
+[![Ask a question or report a bug](https://img.shields.io/badge/Ask%20a%20question%20or%20report%20a%20bug-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/issues)
 
 Creelbox သည် သင့်အချိန်ကို သက်သာစေပါက ⭐ တစ်ချက်က အခြားသူများ ရှာတွေ့ရန် ကူညီပါသည်။
 
@@ -206,11 +206,7 @@ _နောက်ဆုံးအပ်ဒိတ်: 2026-12-11။_
 
 **လိုအပ်ချက်များ:** Windows 10/11 · macOS 13+ (Intel သို့မဟုတ် Apple Silicon) · Linux (AppImage၊ Flatpak သို့မဟုတ် tar.gz)။
 
-**Windows**
-
-```bash
-winget install AntonioOrionus.Creelbox
-```
+**Windows** — download the installer or the portable build from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
 
 **macOS**
 
@@ -261,8 +257,6 @@ Build များမှာ x86_64 အတွက်သာ ဖြစ်သည်�
 Defender heuristics သည် တစ်ခါတစ်ရံ unsigned NSIS installers နှင့် Electron portables ကို သံသယဖြစ်ဖွယ်ဟု flag လုပ်တတ်သည်။ Defender က `Creelbox-win-x64-Setup.exe` သို့မဟုတ် `Creelbox-win-x64-Portable.exe` ကို quarantine ထည့်ပါက **Windows Security → Virus & threat protection → Protection history** မှ ပြန်ယူပြီး Creelbox executable ကို **Manage settings → Add or remove exclusions** အောက်တွင် ခွင့်ပြုထားသောအရာအဖြစ် ထည့်သွင်းပါ။ SmartScreen ကဲ့သို့ပင် trigger သည် ပျောက်ဆုံးသော publisher signature ဖြစ်ပြီး malware တွေ့ရှိမှုမဟုတ်ပါ။
 
 > Creelbox ကို တရားဝင် GitHub Releases စာမျက်နှာမှသာ ဒေါင်းလုဒ်ဆွဲပါ။ ဖိုင်ကို အခြား website မှ ရရှိပါက သို့မဟုတ် တစ်ယောက်ယောက်က ပေးပို့ပါက ၎င်းကို ဖျက်ပြီး တရားဝင် source မှ အသစ် download ဆင်းပါ။ source code ကို public တင်ထားသောကြောင့် သင်ကြိုက်ပါက ကိုယ်တိုင် စစ်ဆေးနိုင်သည် သို့မဟုတ် Creelbox ကိုယ်တိုင် build လုပ်နိုင်သည်။
-
-Scoop ကို ပိုနှစ်သက်ပါသလား။ `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`
 
 </details>
 
@@ -698,7 +692,7 @@ Creelbox သည် ကိုယ်ရေးကိုယ်တာ သုံးစ
 </a>
 
 <div align="center">
-  <sub>GPLv3 · <a href="https://x.com/OrionusAI">@OrionusAI</a> မှ ဂရုတစိုက်ဖန်တီးထားသည်</sub>
+  <sub>GPLv3 · <a href="https://github.com/MFayizE">@MFayizE</a> မှ ဂရုတစိုက်ဖန်တီးထားသည်</sub>
 </div>
 
 ## Changes from upstream

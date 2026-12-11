@@ -42,7 +42,7 @@
 
 بدون تبلیغات، محدودیت استفاده یا پیشنهاد خرید نسخهٔ گران‌تر.
 
-[![به انجمن Discord بپیوندید](https://img.shields.io/badge/%D8%A8%D9%87%20%D8%A7%D9%86%D8%AC%D9%85%D9%86%20Discord%20%D8%A8%D9%BE%DB%8C%D9%88%D9%86%D8%AF%DB%8C%D8%AF-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/ueGvXwQH8y)
+[![Ask a question or report a bug](https://img.shields.io/badge/Ask%20a%20question%20or%20report%20a%20bug-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/issues)
 
 اگر Creelbox در وقت شما صرفه‌جویی می‌کند، یک ⭐ کمک می‌کند دیگران هم آن را پیدا کنند.
 
@@ -208,11 +208,7 @@ _آخرین به‌روزرسانی: 2026-12-11._
 
 **پیش‌نیازها:** Windows 10/11 · macOS 13+ (Intel یا Apple Silicon) · Linux (AppImage، Flatpak یا tar.gz).
 
-**Windows**
-
-```bash
-winget install AntonioOrionus.Creelbox
-```
+**Windows** — download the installer or the portable build from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
 
 **macOS**
 
@@ -263,8 +259,6 @@ curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/insta
 روش‌های اکتشافی Defender گاهی نصاب NSIS و نسخهٔ همراه Electron بدون امضا را مشکوک می‌دانند. اگر `Creelbox-win-x64-Setup.exe` یا `Creelbox-win-x64-Portable.exe` قرنطینه شد، آن را از **Windows Security → Virus & threat protection → Protection history** بازیابی کنید و سپس فایل اجرایی Creelbox را در **Manage settings → Add or remove exclusions** به موارد مجاز بیفزایید. مانند SmartScreen، علت نبود امضای ناشر است، نه شناسایی بدافزار.
 
 > Creelbox را فقط از صفحهٔ رسمی GitHub Releases دانلود کنید. اگر فایل را از سایت دیگری گرفته‌اید یا کسی برایتان فرستاده است، آن را حذف کنید و نسخه‌ای تازه از منبع رسمی بگیرید. کد منبع عمومی است؛ می‌توانید آن را بررسی کنید یا خودتان Creelbox را بسازید.
-
-Scoop را ترجیح می‌دهید؟ `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`
 
 </details>
 
@@ -700,7 +694,7 @@ Creelbox ابزاری فقط برای استفادهٔ شخصی و خصوصی ا
 </a>
 
 <div align="center">
-  <sub>مجوز GPLv3 · ساخته‌شده با دقت توسط <a href="https://x.com/OrionusAI">@OrionusAI</a></sub>
+  <sub>مجوز GPLv3 · ساخته‌شده با دقت توسط <a href="https://github.com/MFayizE">@MFayizE</a></sub>
 </div>
 
 ## Changes from upstream

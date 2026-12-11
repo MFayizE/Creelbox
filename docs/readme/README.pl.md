@@ -42,7 +42,7 @@ Bezpłatny program z otwartym kodem do pobierania z YouTube i ponad 2000 serwis�
 
 Bez reklam, limitów użytkowania i namawiania do zakupu.
 
-[![Dołącz do społeczności Discord](https://img.shields.io/badge/Do%C5%82%C4%85cz%20do%20spo%C5%82eczno%C5%9Bci%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/ueGvXwQH8y)
+[![Ask a question or report a bug](https://img.shields.io/badge/Ask%20a%20question%20or%20report%20a%20bug-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/issues)
 
 Jeśli Creelbox oszczędza Ci czas, ⭐ pomoże innym je znaleźć.
 
@@ -208,11 +208,7 @@ _Ostatnia aktualizacja: 2026-12-11._
 
 **Wymagania:** Windows 10/11 · macOS 13+ (Intel lub Apple Silicon) · Linux (AppImage, Flatpak lub tar.gz).
 
-**Windows**
-
-```bash
-winget install AntonioOrionus.Creelbox
-```
+**Windows** — download the installer or the portable build from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
 
 **macOS**
 
@@ -263,8 +259,6 @@ Przy pierwszym uruchomieniu możesz zobaczyć **„System Windows ochronił ten 
 Heurystyka Defendera czasem uznaje niepodpisane instalatory NSIS i przenośne aplikacje Electron za podejrzane. Jeśli Defender podda kwarantannie `Creelbox-win-x64-Setup.exe` lub `Creelbox-win-x64-Portable.exe`, przywróć go w **Zabezpieczenia Windows → Ochrona przed wirusami i zagrożeniami → Historia ochrony**, a następnie dodaj plik wykonywalny Creelbox jako dozwolony element w **Zarządzaj ustawieniami → Dodaj lub usuń wykluczenia**. Tak jak w SmartScreen, powodem jest brak podpisu wydawcy, nie wykryte złośliwe oprogramowanie.
 
 > Pobieraj Creelbox wyłącznie z oficjalnej strony wydań GitHub. Jeśli plik pochodzi z innej witryny albo został przesłany przez kogoś, usuń go i pobierz świeżą kopię z oficjalnego źródła. Kod jest publiczny, więc możesz go sprawdzić lub samodzielnie zbudować Creelbox.
-
-Wolisz Scoop? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`
 
 </details>
 
@@ -700,7 +694,7 @@ Creelbox jest narzędziem wyłącznie do użytku osobistego i prywatnego. Tylko 
 </a>
 
 <div align="center">
-  <sub>Licencja GPLv3 · Stworzone z troską przez <a href="https://x.com/OrionusAI">@OrionusAI</a></sub>
+  <sub>Licencja GPLv3 · Stworzone z troską przez <a href="https://github.com/MFayizE">@MFayizE</a></sub>
 </div>
 
 ## Changes from upstream

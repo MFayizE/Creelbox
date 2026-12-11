@@ -42,7 +42,7 @@ Program gratuit și cu sursă deschisă pentru descărcări de pe YouTube și pe
 
 Fără reclame, limite de utilizare sau oferte insistente de upgrade.
 
-[![Alăturați-vă comunității Discord](https://img.shields.io/badge/Al%C4%83tura%C8%9Bi-v%C4%83%20comunit%C4%83%C8%9Bii%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/ueGvXwQH8y)
+[![Ask a question or report a bug](https://img.shields.io/badge/Ask%20a%20question%20or%20report%20a%20bug-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/issues)
 
 Dacă Creelbox vă economisește timp, un ⭐ îi ajută pe alții să-l găsească.
 
@@ -208,11 +208,7 @@ _Ultima actualizare: 2026-12-11._
 
 **Cerințe:** Windows 10/11 · macOS 13+ (Intel sau Apple Silicon) · Linux (AppImage, Flatpak sau tar.gz).
 
-**Windows**
-
-```bash
-winget install AntonioOrionus.Creelbox
-```
+**Windows** — download the installer or the portable build from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
 
 **macOS**
 
@@ -263,8 +259,6 @@ La prima pornire puteți vedea **„Windows a protejat computerul”** sau **„
 Euristicile Defender semnalează uneori drept suspecte programele de instalare NSIS nesemnate și variantele portabile Electron. Dacă Defender pune în carantină `Creelbox-win-x64-Setup.exe` sau `Creelbox-win-x64-Portable.exe`, restaurați-l din **Securitate Windows → Protecție împotriva virușilor și amenințărilor → Istoric protecție**, apoi adăugați executabilul Creelbox ca element permis la **Gestionați setările → Adăugați sau eliminați excluderi**. Ca și la SmartScreen, cauza este lipsa semnăturii editorului, nu un malware detectat.
 
 > Descărcați Creelbox doar de pe pagina oficială GitHub Releases. Dacă ați primit fișierul de pe alt site sau vi l-a trimis cineva, ștergeți-l și descărcați o copie nouă din sursa oficială. Codul sursă este public, deci îl puteți inspecta sau puteți compila singur Creelbox, dacă preferați.
-
-Preferați Scoop? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`
 
 </details>
 
@@ -700,7 +694,7 @@ Creelbox este un instrument destinat exclusiv uzului personal, privat. Sunteți 
 </a>
 
 <div align="center">
-  <sub>GPLv3 · Făcut cu grijă de <a href="https://x.com/OrionusAI">@OrionusAI</a></sub>
+  <sub>GPLv3 · Făcut cu grijă de <a href="https://github.com/MFayizE">@MFayizE</a></sub>
 </div>
 
 ## Changes from upstream

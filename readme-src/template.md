@@ -42,7 +42,7 @@
 
 {{hero_promise}}
 
-[![{{discord_badge_text}}](https://img.shields.io/badge/{{discord_badge_encoded}}-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/ueGvXwQH8y)
+[![{{issues_badge_text}}](https://img.shields.io/badge/{{issues_badge_encoded}}-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/issues)
 
 {{star_cta}}
 
@@ -208,11 +208,7 @@ _{{last_updated}}_
 
 {{dl_requirements}}
 
-**Windows**
-
-```bash
-winget install AntonioOrionus.Creelbox
-```
+**Windows** — download the installer or the portable build from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
 
 **macOS**
 
@@ -263,8 +259,6 @@ curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/insta
 {{dl_win_defender_p}}
 
 > {{dl_win_smartscreen_official}}
-
-{{dl_win_scoop}}
 
 </details>
 

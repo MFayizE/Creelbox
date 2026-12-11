@@ -42,7 +42,7 @@ Brezplačen odprtokodni program za prenos z YouTuba in več kot 2000 spletnih me
 
 Brez oglasov, omejitev uporabe ali vsiljevanja plačljivih nadgradenj.
 
-[![Pridružite se skupnosti Discord](https://img.shields.io/badge/Pridru%C5%BEite%20se%20skupnosti%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/ueGvXwQH8y)
+[![Ask a question or report a bug](https://img.shields.io/badge/Ask%20a%20question%20or%20report%20a%20bug-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/issues)
 
 Če vam Creelbox prihrani čas, ⭐ pomaga drugim, da ga najdejo.
 
@@ -208,11 +208,7 @@ _Zadnja posodobitev: 2026-12-11._
 
 **Zahteve:** Windows 10/11 · macOS 13+ (Intel ali Apple Silicon) · Linux (AppImage, Flatpak ali tar.gz).
 
-**Windows**
-
-```bash
-winget install AntonioOrionus.Creelbox
-```
+**Windows** — download the installer or the portable build from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
 
 **macOS**
 
@@ -263,8 +259,6 @@ Ob prvem zagonu boste morda videli **„Windows je zaščitil vaš računalnik�
 Hevristika programa Defender včasih nepodpisane namestitvene programe NSIS in prenosne Electron aplikacije označi kot sumljive. Če Defender v karanteno premakne `Creelbox-win-x64-Setup.exe` ali `Creelbox-win-x64-Portable.exe`, jo obnovite v **Varnost sistema Windows → Zaščita pred virusi in grožnjami → Zgodovina zaščite**, nato izvedljivo datoteko Creelbox dodajte kot dovoljen element v **Upravljanje nastavitev → Dodajanje ali odstranjevanje izjem**. Tako kot pri SmartScreen je sprožilec manjkajoči podpis založnika, ne zaznana zlonamerna programska oprema.
 
 > Creelbox prenesite samo z uradne strani GitHub Releases. Če ste datoteko dobili z drugega spletnega mesta ali vam jo je nekdo poslal, jo izbrišite in iz uradnega vira prenesite novo kopijo. Izvorna koda je javna, zato jo lahko pregledate ali, če želite, Creelbox zgradite sami.
-
-Raje Scoop? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`
 
 </details>
 
@@ -700,7 +694,7 @@ Creelbox je orodje samo za osebno, zasebno uporabo. Izključno vi ste odgovorni,
 </a>
 
 <div align="center">
-  <sub>GPLv3 · Narejeno s skrbjo, <a href="https://x.com/OrionusAI">@OrionusAI</a></sub>
+  <sub>GPLv3 · Narejeno s skrbjo, <a href="https://github.com/MFayizE">@MFayizE</a></sub>
 </div>
 
 ## Changes from upstream

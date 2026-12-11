@@ -463,5 +463,5 @@ export const lv = {
   tos_note:
     "Creelbox ir rīks tikai personīgai, privātai lietošanai. Jūs esat vienīgi atbildīgs par to, lai jūsu lejupielādes atbilstu YouTube [pakalpojumu sniegšanas noteikumiem](https://www.youtube.com/t/terms) un jūsu jurisdikcijas autortiesību likumiem. Neizmantojiet Creelbox, lai lejupielādētu, reproducētu vai izplatītu saturu, ko jums nav tiesību izmantot. Izstrādātāji nav atbildīgi par ļaunprātīgu izmantošanu.",
   footer_credit:
-    'GPLv3 · Izveidots ar rūpību: <a href="https://x.com/OrionusAI">@OrionusAI</a>',
+    'GPLv3 · Izveidots ar rūpību: <a href="https://github.com/MFayizE">@MFayizE</a>',
 };

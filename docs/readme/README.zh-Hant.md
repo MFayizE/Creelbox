@@ -42,7 +42,7 @@
 
 無廣告、無使用限制，也不會誘導你付費升級。
 
-[![加入 Discord 社群](https://img.shields.io/badge/%E5%8A%A0%E5%85%A5%20Discord%20%E7%A4%BE%E7%BE%A4-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/ueGvXwQH8y)
+[![Ask a question or report a bug](https://img.shields.io/badge/Ask%20a%20question%20or%20report%20a%20bug-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/issues)
 
 如果 Creelbox 幫你節省了時間，點個 ⭐ 讓更多人發現它。
 
@@ -208,11 +208,7 @@ _最後更新：2026-12-11。_
 
 **系統需求：** Windows 10/11 · macOS 13+（Intel 或 Apple Silicon）· Linux（AppImage、Flatpak 或 tar.gz）。
 
-**Windows**
-
-```bash
-winget install AntonioOrionus.Creelbox
-```
+**Windows** — download the installer or the portable build from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
 
 **macOS**
 
@@ -263,8 +259,6 @@ curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/insta
 Defender 啟發式規則有時會將未簽名的 NSIS 安裝套件和 Electron 可攜版標記為可疑。如果 Defender 隔離了 `Creelbox-win-x64-Setup.exe` 或 `Creelbox-win-x64-Portable.exe`，請從 **Windows Security → Virus & threat protection → Protection history** 還原，然後在 **Manage settings → Add or remove exclusions** 中將 Creelbox 可執行檔案新增為允許項。與 SmartScreen 一樣，觸發原因是缺少釋出者簽名，而非檢測到惡意軟體。
 
 > 請僅從官方 GitHub Releases 頁面下載 Creelbox。如果您從其他網站取得了該檔案，或有人傳送給您，請刪除它並從官方來源重新下載。原始碼是公開的，如果您願意，可以自行審查或編譯 Creelbox。
-
-更喜歡 Scoop？ `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`
 
 </details>
 
@@ -700,7 +694,7 @@ Creelbox 僅供個人私人使用。你需要自行確保下載行為符合 YouT
 </a>
 
 <div align="center">
-  <sub>GPLv3 授權條款 · 由 <a href="https://x.com/OrionusAI">@OrionusAI</a> 用心打造</sub>
+  <sub>GPLv3 授權條款 · 由 <a href="https://github.com/MFayizE">@MFayizE</a> 用心打造</sub>
 </div>
 
 ## Changes from upstream

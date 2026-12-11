@@ -42,7 +42,7 @@
 
 कोई विज्ञापन, उपयोग की सीमा या महँगा संस्करण खरीदने का दबाव नहीं।
 
-[![Discord समुदाय से जुड़ें](https://img.shields.io/badge/Discord%20%E0%A4%B8%E0%A4%AE%E0%A5%81%E0%A4%A6%E0%A4%BE%E0%A4%AF%20%E0%A4%B8%E0%A5%87%20%E0%A4%9C%E0%A5%81%E0%A4%A1%E0%A4%BC%E0%A5%87%E0%A4%82-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/ueGvXwQH8y)
+[![Ask a question or report a bug](https://img.shields.io/badge/Ask%20a%20question%20or%20report%20a%20bug-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/issues)
 
 अगर Creelbox आपका समय बचाता है, तो ⭐ दूसरों को इसे खोजने में मदद करती है।
 
@@ -208,11 +208,7 @@ _अंतिम अपडेट: 2026-12-11।_
 
 **आवश्यकताएँ:** Windows 10/11 · macOS 13+ (Intel या Apple Silicon) · Linux (AppImage, Flatpak या tar.gz)।
 
-**Windows**
-
-```bash
-winget install AntonioOrionus.Creelbox
-```
+**Windows** — download the installer or the portable build from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
 
 **macOS**
 
@@ -263,8 +259,6 @@ curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/insta
 Defender की heuristics कभी-कभी बिना साइन के NSIS इंस्टॉलर और Electron portables को संदिग्ध मान लेती है। अगर Defender `Creelbox-win-x64-Setup.exe` या `Creelbox-win-x64-Portable.exe` को quarantine करे, तो **Windows Security → Virus & threat protection → Protection history** से रिस्टोर करें, फिर Creelbox एक्ज़ीक्यूटेबल को **Manage settings → Add or remove exclusions** के तहत अनुमत आइटम के रूप में जोड़ें। SmartScreen की तरह ही, ट्रिगर ग़ायब publisher signature है, न कि कोई मैलवेयर।
 
 > Creelbox केवल आधिकारिक GitHub Releases पेज से डाउनलोड करें। अगर फ़ाइल किसी दूसरी वेबसाइट से मिली हो या किसी ने भेजी हो, तो उसे डिलीट करें और आधिकारिक स्रोत से नई कॉपी डाउनलोड करें। सोर्स कोड सार्वजनिक है, इसलिए आप चाहें तो ख़ुद जाँच सकते हैं या Creelbox ख़ुद बना सकते हैं।
-
-Scoop पसंद करते हैं? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`
 
 </details>
 
@@ -700,7 +694,7 @@ Creelbox केवल पर्सनल, प्राइवेट इस्त�
 </a>
 
 <div align="center">
-  <sub>GPLv3 लाइसेंस · <a href="https://x.com/OrionusAI">@OrionusAI</a> द्वारा प्यार से बनाया गया</sub>
+  <sub>GPLv3 लाइसेंस · <a href="https://github.com/MFayizE">@MFayizE</a> द्वारा प्यार से बनाया गया</sub>
 </div>
 
 ## Changes from upstream

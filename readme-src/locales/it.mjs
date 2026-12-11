@@ -359,5 +359,5 @@ export const it = {
   support_line: "Creelbox è gratuito e distribuito con licenza GPLv3 — niente pubblicità, niente tracciamento, nessun piano a pagamento. Se ti fa risparmiare tempo, puoi sostenere lo sviluppo con Bitcoin, Tron o Ethereum: gli indirizzi si trovano in [DONATE.md](DONATE.md), l'unica fonte ufficiale. Creelbox non ti invierà mai un indirizzo tramite e-mail o messaggio diretto. Mettere una stella al repository, segnalare errori e migliorare le traduzioni è altrettanto utile.",
   tos_h2: "Condizioni d'uso",
   tos_note: "Creelbox è uno strumento destinato esclusivamente all'uso personale e privato. Sei l'unico responsabile di verificare che i download rispettino i [Termini di servizio](https://www.youtube.com/t/terms) di YouTube e le leggi sul diritto d'autore della tua giurisdizione. Non usare Creelbox per scaricare, riprodurre o distribuire contenuti che non hai il diritto di utilizzare. Gli sviluppatori non rispondono di eventuali usi impropri.",
-  footer_credit: 'Licenza GPLv3 · Realizzato con cura da <a href="https://x.com/OrionusAI">@OrionusAI</a>',
+  footer_credit: 'Licenza GPLv3 · Realizzato con cura da <a href="https://github.com/MFayizE">@MFayizE</a>',
 };

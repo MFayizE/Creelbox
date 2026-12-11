@@ -42,7 +42,7 @@ Bezplatný nástroj s otvoreným zdrojovým kódom na sťahovanie z YouTube a vi
 
 Bez reklám, limitov používania a ponúk platených vylepšení.
 
-[![Pripojte sa ku komunite na Discorde](https://img.shields.io/badge/Pripojte%20sa%20ku%20komunite%20na%20Discorde-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/ueGvXwQH8y)
+[![Ask a question or report a bug](https://img.shields.io/badge/Ask%20a%20question%20or%20report%20a%20bug-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/issues)
 
 Ak vám Creelbox ušetrí čas, ⭐ pomôže ostatným, aby ho našli.
 
@@ -208,11 +208,7 @@ _Posledná aktualizácia: 2026-12-11._
 
 **Požiadavky:** Windows 10/11 · macOS 13+ (Intel alebo Apple Silicon) · Linux (AppImage, Flatpak alebo tar.gz).
 
-**Windows**
-
-```bash
-winget install AntonioOrionus.Creelbox
-```
+**Windows** — download the installer or the portable build from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
 
 **macOS**
 
@@ -263,8 +259,6 @@ Pri prvom spustení sa môže zobraziť **„Systém Windows ochránil váš po�
 Heuristika programu Defender niekedy označí nepodpísané inštalátory NSIS a prenosné aplikácie Electron ako podozrivé. Ak Defender dá `Creelbox-win-x64-Setup.exe` alebo `Creelbox-win-x64-Portable.exe` do karantény, obnovte ho cez **Zabezpečenie Windows → Ochrana pred vírusmi a hrozbami → História ochrany** a potom pridajte spustiteľný súbor Creelbox ako povolenú položku v časti **Spravovať nastavenia → Pridať alebo odstrániť vylúčenia**. Rovnako ako pri SmartScreen je príčinou chýbajúci podpis vydavateľa, nie zistený malvér.
 
 > Creelbox sťahujte iba z oficiálnej stránky vydaní na GitHube. Ak ste súbor získali z iného webu alebo vám ho niekto poslal, odstráňte ho a stiahnite si čerstvú kópiu z oficiálneho zdroja. Zdrojový kód je verejný, takže ho môžete skontrolovať alebo si Creelbox zostaviť sami.
-
-Uprednostňujete Scoop? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`
 
 </details>
 
@@ -700,7 +694,7 @@ Creelbox je nástroj iba na osobné, súkromné použitie. Ste výhradne zodpove
 </a>
 
 <div align="center">
-  <sub>GPLv3 · Vytvorené s láskou od <a href="https://x.com/OrionusAI">@OrionusAI</a></sub>
+  <sub>GPLv3 · Vytvorené s láskou od <a href="https://github.com/MFayizE">@MFayizE</a></sub>
 </div>
 
 ## Changes from upstream

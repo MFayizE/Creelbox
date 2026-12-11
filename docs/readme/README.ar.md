@@ -42,7 +42,7 @@
 
 بلا إعلانات أو حدود للاستخدام أو عروض للترقية المدفوعة.
 
-[![انضم إلى مجتمع Discord](https://img.shields.io/badge/%D8%A7%D9%86%D8%B6%D9%85%20%D8%A5%D9%84%D9%89%20%D9%85%D8%AC%D8%AA%D9%85%D8%B9%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/ueGvXwQH8y)
+[![Ask a question or report a bug](https://img.shields.io/badge/Ask%20a%20question%20or%20report%20a%20bug-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/issues)
 
 إذا وفّر لك Creelbox الوقت، فإن ⭐ يساعد الآخرين على اكتشافه.
 
@@ -206,11 +206,7 @@ _آخر تحديث: 2026-12-11._
 
 **المتطلبات:** Windows 10/11 · macOS 13+ (Intel أو Apple Silicon) · Linux (AppImage أو Flatpak أو tar.gz).
 
-**Windows**
-
-```bash
-winget install AntonioOrionus.Creelbox
-```
+**Windows** — download the installer or the portable build from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
 
 **macOS**
 
@@ -261,8 +257,6 @@ curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/insta
 أحياناً تُعلِّم خوارزميات Defender التجريبية مثبّتات NSIS غير الموقَّعة وNSIS Electron المحمولة باعتبارها مشبوهة. إذا عزل Defender ملف `Creelbox-win-x64-Setup.exe` أو `Creelbox-win-x64-Portable.exe`، فاستعده من **Windows Security → Virus & threat protection → Protection history**، ثم أضف ملف Creelbox التنفيذي كعنصر مسموح به ضمن **Manage settings → Add or remove exclusions**. كما هو الحال مع SmartScreen، السبب هو غياب توقيع الناشر لا وجود برنامج خبيث.
 
 > حمِّل Creelbox من صفحة GitHub Releases الرسمية فقط. إذا حصلت على الملف من موقع آخر أو أرسله إليك أحد، احذفه وحمِّل نسخة جديدة من المصدر الرسمي. الكود المصدري عام ويمكنك مراجعته أو بناء Creelbox بنفسك إن أردت.
-
-تفضّل Scoop؟ `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`
 
 </details>
 
@@ -698,7 +692,7 @@ Creelbox أداة للاستخدام الشخصي الخاص فقط. أنت مس
 </a>
 
 <div align="center">
-  <sub>ترخيص GPLv3 · صُنع بعناية بواسطة <a href="https://x.com/OrionusAI">@OrionusAI</a></sub>
+  <sub>ترخيص GPLv3 · صُنع بعناية بواسطة <a href="https://github.com/MFayizE">@MFayizE</a></sub>
 </div>
 
 ## Changes from upstream

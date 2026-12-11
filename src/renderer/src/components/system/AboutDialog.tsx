@@ -33,7 +33,7 @@ export function AboutDialog(): ReactNode {
 					<DialogTitle className="text-lg">Creelbox</DialogTitle>
 					<span className="text-xs text-muted-foreground tabular-nums">v{window.appVersion}</span>
 					<DialogDescription className="text-center">{t('about.tagline')}</DialogDescription>
-					<span className="text-xs text-muted-foreground text-center">A fork of Arroxy. Not Arroxy, and not endorsed by its maintainer.</span>
+					<span className="text-xs text-muted-foreground text-center">{t('about.forkNotice')}</span>
 				</DialogHeader>
 
 				<div className="flex flex-wrap gap-2 justify-center">

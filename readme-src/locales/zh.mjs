@@ -431,5 +431,5 @@ export const zh = {
   tos_note:
     "Creelbox 仅供个人私人使用。你需要自行确保下载行为符合 YouTube 的[服务条款](https://www.youtube.com/t/terms)及你所在地区的版权法律。请勿使用 Creelbox 下载、复制或分发你不享有权利的内容。开发者对任何滥用行为不承担责任。",
   footer_credit:
-    'GPLv3 许可证 · 由 <a href="https://x.com/OrionusAI">@OrionusAI</a> 用心打造',
+    'GPLv3 许可证 · 由 <a href="https://github.com/MFayizE">@MFayizE</a> 用心打造',
 };

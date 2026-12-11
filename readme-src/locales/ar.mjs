@@ -460,5 +460,5 @@ export const ar = {
   tos_note:
     "Creelbox أداة للاستخدام الشخصي الخاص فقط. أنت مسؤول مسؤولية كاملة عن ضمان امتثال تنزيلاتك لـ [شروط خدمة](https://www.youtube.com/t/terms) يوتيوب وقوانين حقوق النشر في ولايتك القضائية. لا تستخدم Creelbox لتنزيل أو إعادة إنتاج أو توزيع محتوى ليس لديك حق استخدامه. المطوّرون غير مسؤولين عن أي إساءة استخدام.",
   footer_credit:
-    'ترخيص GPLv3 · صُنع بعناية بواسطة <a href="https://x.com/OrionusAI">@OrionusAI</a>',
+    'ترخيص GPLv3 · صُنع بعناية بواسطة <a href="https://github.com/MFayizE">@MFayizE</a>',
 };

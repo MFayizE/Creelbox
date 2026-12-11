@@ -463,5 +463,5 @@ export const sl = {
   tos_note:
     "Creelbox je orodje samo za osebno, zasebno uporabo. Izključno vi ste odgovorni, da so vaši prenosi skladni z YouTubovimi [Pogoji uporabe](https://www.youtube.com/t/terms) in zakoni o avtorskih pravicah vaše jurisdikcije. Creelbox ne uporabljajte za prenos, razmnoževanje ali razširjanje vsebine, ki je nimate pravice uporabljati. Razvijalci ne odgovarjajo za nobeno zlorabo.",
   footer_credit:
-    'GPLv3 · Narejeno s skrbjo, <a href="https://x.com/OrionusAI">@OrionusAI</a>',
+    'GPLv3 · Narejeno s skrbjo, <a href="https://github.com/MFayizE">@MFayizE</a>',
 };

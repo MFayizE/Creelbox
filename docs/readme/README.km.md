@@ -42,7 +42,7 @@
 
 គ្មានការផ្សាយពាណិជ្ជកម្ម ដែនកំណត់ការប្រើប្រាស់ ឬការជំរុញឱ្យទិញកំណែបង់ប្រាក់។
 
-[![ចូលរួមសហគមន៍ Discord](https://img.shields.io/badge/%E1%9E%85%E1%9E%BC%E1%9E%9B%E1%9E%9A%E1%9E%BD%E1%9E%98%E1%9E%9F%E1%9E%A0%E1%9E%82%E1%9E%98%E1%9E%93%E1%9F%8D%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/ueGvXwQH8y)
+[![Ask a question or report a bug](https://img.shields.io/badge/Ask%20a%20question%20or%20report%20a%20bug-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/issues)
 
 ប្រសិនបើ Creelbox ជួយសន្សំពេលវេលារបស់អ្នក ⭐ មួយជួយឱ្យអ្នកដទៃរកឃើញវា។
 
@@ -206,11 +206,7 @@ _ធ្វើបច្ចុប្បន្នភាពចុងក្រោយ�
 
 **តម្រូវការ៖** Windows 10/11 · macOS 13+ (Intel ឬ Apple Silicon) · Linux (AppImage, Flatpak ឬ tar.gz)។
 
-**Windows**
-
-```bash
-winget install AntonioOrionus.Creelbox
-```
+**Windows** — download the installer or the portable build from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
 
 **macOS**
 
@@ -261,8 +257,6 @@ Build មានតែ x86_64 ប៉ុណ្ណោះ។ គ្មាន `curl`?
 Defender heuristics ពេលខ្លះសម្គាល់កម្មវិធីដំឡើង NSIS និង Electron ចល័តដែលមិនបានចុះហត្ថលេខាថាគួរឱ្យសង្ស័យ។ ប្រសិនបើ Defender ដាក់ `Creelbox-win-x64-Setup.exe` ឬ `Creelbox-win-x64-Portable.exe` ក្នុង quarantine សូមស្តារវាពី **Windows Security → Virus & threat protection → Protection history** បន្ទាប់មកបន្ថែមឯកសារដំណើរការ Creelbox ជាធាតុដែលបានអនុញ្ញាតនៅក្រោម **Manage settings → Add or remove exclusions**។ ដូចគ្នានឹង SmartScreen មូលហេតុគឺការខ្វះហត្ថលេខាអ្នកបោះពុម្ព មិនមែនមេរោគដែលបានរកឃើញទេ។
 
 > ទាញយក Creelbox តែពីទំព័រ GitHub Releases ផ្លូវការប៉ុណ្ណោះ។ ប្រសិនបើអ្នកទទួលបានឯកសារពីគេហទំព័រផ្សេង ឬមាននរណាម្នាក់ផ្ញើវាមកអ្នក សូមលុបវា ហើយទាញយកច្បាប់ចម្លងថ្មីពីប្រភពផ្លូវការ។ កូដប្រភពជាសាធារណៈ ដូច្នេះអ្នកអាចត្រួតពិនិត្យវា ឬ build Creelbox ដោយខ្លួនឯងប្រសិនបើអ្នកចូលចិត្ត។
-
-ចូលចិត្ត Scoop? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`
 
 </details>
 
@@ -698,7 +692,7 @@ Creelbox គឺជាឧបករណ៍សម្រាប់ការប្រ�
 </a>
 
 <div align="center">
-  <sub>អាជ្ញាប័ណ្ណ GPLv3 · បង្កើតដោយយកចិត្តទុកដាក់ដោយ <a href="https://x.com/OrionusAI">@OrionusAI</a></sub>
+  <sub>អាជ្ញាប័ណ្ណ GPLv3 · បង្កើតដោយយកចិត្តទុកដាក់ដោយ <a href="https://github.com/MFayizE">@MFayizE</a></sub>
 </div>
 
 ## Changes from upstream

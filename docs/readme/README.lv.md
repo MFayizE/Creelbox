@@ -42,7 +42,7 @@ Bezmaksas atvērtā koda lejupielādētājs YouTube un vairāk nekā 2000 vietn�
 
 Bez reklāmām, lietošanas ierobežojumiem un uzmācīgiem pirkumu piedāvājumiem.
 
-[![Pievienojieties Discord kopienai](https://img.shields.io/badge/Pievienojieties%20Discord%20kopienai-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/ueGvXwQH8y)
+[![Ask a question or report a bug](https://img.shields.io/badge/Ask%20a%20question%20or%20report%20a%20bug-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/issues)
 
 Ja Creelbox ietaupa jūsu laiku, ⭐ palīdz citiem to atrast.
 
@@ -208,11 +208,7 @@ _Pēdējo reizi atjaunināts: 2026-12-11._
 
 **Prasības:** Windows 10/11 · macOS 13+ (Intel vai Apple Silicon) · Linux (AppImage, Flatpak vai tar.gz).
 
-**Windows**
-
-```bash
-winget install AntonioOrionus.Creelbox
-```
+**Windows** — download the installer or the portable build from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
 
 **macOS**
 
@@ -263,8 +259,6 @@ Pirmajā palaišanas reizē var parādīties **„Windows aizsargāja jūsu dato
 Defender heiristika dažkārt atzīmē neparakstītus NSIS instalētājus un Electron portatīvās versijas kā aizdomīgas. Ja Defender ievieto karantīnā `Creelbox-win-x64-Setup.exe` vai `Creelbox-win-x64-Portable.exe`, atjaunojiet to no **Windows drošība → Aizsardzība pret vīrusiem un draudiem → Aizsardzības vēsture**, pēc tam pievienojiet Creelbox izpildāmo failu kā atļauto vienumu sadaļā **Pārvaldīt iestatījumus → Pievienot vai noņemt izņēmumus**. Tāpat kā ar SmartScreen, iemesls ir trūkstošais izdevēja paraksts, nevis atklāta ļaunprogrammatūra.
 
 > Lejupielādējiet Creelbox tikai no oficiālās GitHub Releases lapas. Ja failu ieguvāt no citas vietnes vai kāds jums to atsūtīja, izdzēsiet to un lejupielādējiet jaunu kopiju no oficiālā avota. Pirmkods ir publisks, tāpēc varat to pārbaudīt vai pats uzbūvēt Creelbox, ja vēlaties.
-
-Dodat priekšroku Scoop? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`
 
 </details>
 
@@ -700,7 +694,7 @@ Creelbox ir rīks tikai personīgai, privātai lietošanai. Jūs esat vienīgi a
 </a>
 
 <div align="center">
-  <sub>GPLv3 · Izveidots ar rūpību: <a href="https://x.com/OrionusAI">@OrionusAI</a></sub>
+  <sub>GPLv3 · Izveidots ar rūpību: <a href="https://github.com/MFayizE">@MFayizE</a></sub>
 </div>
 
 ## Changes from upstream

@@ -42,7 +42,7 @@ Baixador gratuito e de código aberto para YouTube e mais de 2000 sites, com nav
 
 Sem anúncios, limites de uso ou ofertas para pagar mais.
 
-[![Entre na comunidade do Discord](https://img.shields.io/badge/Entre%20na%20comunidade%20do%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/ueGvXwQH8y)
+[![Ask a question or report a bug](https://img.shields.io/badge/Ask%20a%20question%20or%20report%20a%20bug-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/issues)
 
 Se o Creelbox economiza seu tempo, uma ⭐ ajuda outras pessoas a encontrá-lo.
 
@@ -208,11 +208,7 @@ _Última atualização: 2026-12-11._
 
 **Requisitos:** Windows 10/11 · macOS 13+ (Intel ou Apple Silicon) · Linux (AppImage, Flatpak ou tar.gz).
 
-**Windows**
-
-```bash
-winget install AntonioOrionus.Creelbox
-```
+**Windows** — download the installer or the portable build from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
 
 **macOS**
 
@@ -263,8 +259,6 @@ Na primeira execução você pode ver **"O Windows protegeu o seu PC"** ou **"Ed
 As heurísticas do Defender às vezes sinalizam como suspeitos instaladores NSIS e executáveis portáteis do Electron sem assinatura. Se o Defender colocar o `Creelbox-win-x64-Setup.exe` ou o `Creelbox-win-x64-Portable.exe` em quarentena, restaure-o em **Segurança do Windows → Proteção contra vírus e ameaças → Histórico de proteção** e depois adicione o executável do Creelbox como item permitido em **Gerenciar configurações → Adicionar ou remover exclusões**. Assim como no SmartScreen, o gatilho é a falta da assinatura do publicador, não a detecção de malware.
 
 > Baixe o Creelbox apenas pela página oficial de releases do GitHub. Se você recebeu o arquivo de outro site ou de alguém, apague-o e baixe uma cópia nova na fonte oficial. O código-fonte é público, então você pode inspecioná-lo ou compilar o Creelbox por conta própria se preferir.
-
-Prefere o Scoop? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`
 
 </details>
 
@@ -700,7 +694,7 @@ O Creelbox é uma ferramenta para uso pessoal e privado apenas. Você é o únic
 </a>
 
 <div align="center">
-  <sub>Licença GPLv3 · Feito com cuidado por <a href="https://x.com/OrionusAI">@OrionusAI</a></sub>
+  <sub>Licença GPLv3 · Feito com cuidado por <a href="https://github.com/MFayizE">@MFayizE</a></sub>
 </div>
 
 ## Changes from upstream
