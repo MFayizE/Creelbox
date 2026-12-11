@@ -20,7 +20,11 @@ const STYLES_DIR = path.join(RENDERER, 'styles')
 const SCHEMES = ['light', 'dark'] as const
 type Scheme = (typeof SCHEMES)[number]
 type Tokens = Map<string, string>
-interface Sheet {name: string; isBase: boolean; tokens: Record<Scheme, Tokens>}
+interface Sheet {
+	name: string
+	isBase: boolean
+	tokens: Record<Scheme, Tokens>
+}
 
 function readCss(file: string): Root {
 	return postcss.parse(readFileSync(file, 'utf8'), {from: file})
