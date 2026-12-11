@@ -1,6 +1,12 @@
 # Changelog
 
-All notable user-facing changes to Arroxy.
+All notable user-facing changes to Creelbox.
+
+**Creelbox is a fork of [Arroxy](https://github.com/Arroxy/Arroxy), and is not
+Arroxy.** Every section below was released by Arroxy before the fork. They are
+kept so the project's history stays readable, and they describe Arroxy's
+releases and its decisions, not Creelbox's — which is why they say "Arroxy".
+Creelbox's own releases will be added above them, newest first.
 
 This file is the source of truth for release notes. The release workflow reads the section matching the pushed tag (e.g. `## 0.3.5-beta.1`) and posts it as the GitHub Release body. Auto-generated "What's Changed" PR list + Full Changelog link is appended automatically.
 
