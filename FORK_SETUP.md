@@ -31,7 +31,7 @@ Kept deliberately, because licences require it:
 
 | # | Item | Notes |
 |---|------|-------|
-| 1b | Real icon | `build/icon.*`, `src/renderer/src/assets/App-icon-HQ.png` and `src/renderer/public/favicon.ico` are a generated placeholder (arrow into a creel) |
+| ~~1b~~ | ~~Real icon~~ | **Done.** Built from the official kit's lime master: `build/icon.{png,ico,icns}`, `build/icon-tray.png`, `src/renderer/public/favicon.ico`, `src/renderer/src/assets/App-icon-HQ.png`. Lime rather than the dark master because a dark plate vanishes into a dark taskbar; see `brand/README.md` |
 | 2 | Regenerate banners | Needs screenshots first, then `bun run build:readme:banners`. The hero image is stripped from `readme-src/template.md` and all 49 translated READMEs until then |
 | 3 | Regenerate screenshots | `bun run screenshots:readme` — needs the app to run first |
 | 4 | yt-dlp pins | FFmpeg now comes from this fork's own `creelbox-runtime-binaries`, mirrored byte for byte from upstream's bucket with upstream kept in `mirrors`. yt-dlp still resolves by provider, which is upstream's arrangement and not a per-repo dependency |

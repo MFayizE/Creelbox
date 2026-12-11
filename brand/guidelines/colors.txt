@@ -1,0 +1,59 @@
+# Creelbox — Authoritative Brand Color Palette
+# Source of Truth: Creelbox Brand Identity System Reference
+
+## Core Palette
+- Ink        | HEX: #071B18 | RGB: (7, 27, 24) | HSL: (171°, 59%, 7%) | CMYK: (92, 46, 63, 81) | Darkest background & dark mark
+- Primary    | HEX: #0A1F1B | RGB: (10, 31, 27) | HSL: (169°, 51%, 8%) | CMYK: (90, 44, 62, 77) | Main brand green
+- Secondary  | HEX: #0E3D2E | RGB: (14, 61, 46) | HSL: (161°, 63%, 15%) | CMYK: (89, 32, 71, 56) | Secondary green gradient
+- Accent     | HEX: #A7FF00 | RGB: (167, 255, 0) | HSL: (81°, 100%, 50%) | CMYK: (38, 0, 100, 0) | Lime flow accent & x highlight
+- Subtle     | HEX: #E7FFE9 | RGB: (231, 255, 233) | HSL: (125°, 100%, 95%) | CMYK: (10, 0, 11, 0) | Light mint surface
+- Surface    | HEX: #F8FAF8 | RGB: (248, 250, 248) | HSL: (120°, 17%, 98%) | CMYK: (2, 1, 2, 0) | Light surface canvas
+
+## CSS Custom Properties (:root)
+:root {
+  --creelbox-ink: #071B18;
+  --creelbox-primary: #0A1F1B;
+  --creelbox-secondary: #0E3D2E;
+  --creelbox-accent: #A7FF00;
+  --creelbox-subtle: #E7FFE9;
+  --creelbox-surface: #F8FAF8;
+  --creelbox-gradient-dark: linear-gradient(135deg, #071B18 0%, #0A1F1B 52%, #0E3D2E 100%);
+  --creelbox-gradient-teal-lime: linear-gradient(135deg, #0B3B48 0%, #147C54 48%, #A7FF00 100%);
+}
+
+## Tailwind CSS Configuration (tailwind.config.js)
+module.exports = {
+  theme: {
+    extend: {
+      colors: {
+        creelbox: {
+          ink: '#071B18',
+          primary: '#0A1F1B',
+          secondary: '#0E3D2E',
+          accent: '#A7FF00',
+          subtle: '#E7FFE9',
+          surface: '#F8FAF8',
+        },
+      },
+      fontFamily: {
+        sans: ['"Inter Tight"', 'system-ui', '-apple-system', 'sans-serif'],
+      },
+    },
+  },
+};
+
+## Tailwind CSS v4 (@theme)
+@theme {
+  --color-creelbox-ink: #071B18;
+  --color-creelbox-primary: #0A1F1B;
+  --color-creelbox-secondary: #0E3D2E;
+  --color-creelbox-accent: #A7FF00;
+  --color-creelbox-subtle: #E7FFE9;
+  --color-creelbox-surface: #F8FAF8;
+  --font-sans: "Inter Tight", system-ui, sans-serif;
+}
+
+## Approved Light & Dark Combinations
+- Dark UI Canvas (#071B18 / #0A1F1B): White (#FFFFFF) primary text, #C6DDD6 muted text, #A7FF00 accent & active CTA.
+- Light UI Canvas (#FFFFFF / #F8FAF8): Ink (#071B18) primary text, #4B645C secondary text, #0E3D2E links, #E7FFE9 subtle badge fill.
+- Lime Accent Surface (#A7FF00): Always pair with solid Ink (#071B18) text and icons.
