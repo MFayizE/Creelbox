@@ -229,7 +229,7 @@ async function tabPaintGaps(page: Page): Promise<TabPaintGaps> {
 		}
 		const rail = document.querySelector<HTMLElement>('[data-testid="console-rail"]')
 		if (!rail) return {gaps: [], boxGaps: [], painted: ['rail missing']}
-		const rects = [...rail.querySelectorAll<HTMLElement>('[data-slot="tabs-trigger"]')]
+		const rects = [...rail.querySelectorAll<HTMLElement>('[data-rail-destination]')]
 			.map(trigger => {
 				const box = trigger.getBoundingClientRect()
 				const style = getComputedStyle(trigger)
@@ -292,27 +292,14 @@ async function expectEvenTabSpacing(page: Page): Promise<void> {
 	expect(boxGaps.at(-1), where).toBeGreaterThanOrEqual(Math.max(...betweenWork))
 }
 
-// uiZoom is CSS `zoom` on the content wrapper, so the window keeps its real
-// size while content lays out in fewer CSS px. Driven through the Settings
-// control (the second button is zoom in), exactly as a user does -- it moved
-// there from the footer, which the Console replaced with a status strip.
-async function setUiZoom(page: Page, zoom: number): Promise<void> {
-	const returnTo = await page.evaluate(() => window.location.hash)
-	await page.getByTestId('home-tab-settings').click()
-	const steps = Math.round((zoom - 1) / 0.05)
-	for (let i = 0; i < steps; i++) await page.locator('[data-testid="setting-zoom"] button').nth(1).click()
-	await expect(page.getByText(`${Math.round(zoom * 100)}%`, {exact: true})).toBeVisible()
-	// An empty hash is the download screen, not 'stay on Settings'.
-	const destination = returnTo.replace('#', '') || 'download'
-	if (destination !== 'settings') await page.getByTestId(`home-tab-${destination}`).click()
-	await page.evaluate(async () => document.fonts.ready)
-}
-
-// Same mechanism the app uses (CSS `zoom` on the content wrapper), set directly so it also works
-// on screens that open a modal dialog at load, which blocks the Settings zoom buttons.
+// Same mechanism the app uses: CSS `zoom` on the wrapper that holds the whole
+// chassis, rail included. Set directly rather than through the control, which
+// now lives in Settings -- navigating there and back would discard the very
+// scenario each of these tests pins the screen to. What they measure is the
+// layout at a zoom, not the control; a renderer test covers the control.
 async function applyUiZoomToWrapper(page: Page, zoom: number): Promise<void> {
 	await page.evaluate(value => {
-		const wrapper = document.querySelector('[data-testid="wizard-scrollport"]')?.parentElement
+		const wrapper = document.querySelector<HTMLElement>('[data-testid="ui-zoom"]')
 		if (!wrapper) throw new Error('content wrapper not found')
 		wrapper.style.zoom = String(value)
 	}, zoom)
@@ -330,7 +317,7 @@ for (const zoom of ZOOM_LEVELS) {
 			test(`[min-window][uiZoom ${zoom}][${locale}] ${screen.name}: the tab bar fits the zoomed window`, async ({page}) => {
 				await page.setViewportSize({width: 720, height: 680})
 				await openScreen(page, screen, locale)
-				await setUiZoom(page, zoom)
+				await applyUiZoomToWrapper(page, zoom)
 				expect(await overflowingTabs(page)).toEqual([])
 				expect(await railOutsideBounds(page)).toEqual([])
 				await expectEvenTabSpacing(page)
@@ -357,7 +344,7 @@ for (const viewport of SPACING_VIEWPORTS) {
 			test(`[${viewport.width}x${viewport.height}][uiZoom ${zoom}][${locale}] the rail destinations are evenly spaced, badges and rings included`, async ({page}) => {
 				await page.setViewportSize(viewport)
 				await openScreen(page, {name: 'queue-parallel', query: 'scenario=queue-parallel', hash: '', ready: '[data-testid="console-rail"]'}, locale)
-				if (zoom !== 1) await setUiZoom(page, zoom)
+				if (zoom !== 1) await applyUiZoomToWrapper(page, zoom)
 				await expectEvenTabSpacing(page)
 
 				await page.locator('.explore-tab-trigger').click()
@@ -450,7 +437,7 @@ for (const viewport of VIEWPORTS) {
 				await page.setViewportSize({width: viewport.width, height: viewport.height})
 				await openScreen(page, screen, locale)
 				// The real UI zoom, through the footer, as a user sets it.
-				if ('zoom' in viewport) await setUiZoom(page, viewport.zoom)
+				if ('zoom' in viewport) await applyUiZoomToWrapper(page, viewport.zoom)
 				expect(await overflowingToolbar(page)).toEqual([])
 				const download = page.getByTestId('explore-download')
 				// The label names no profile; hovering names it whole, after the label, in a tooltip
@@ -523,7 +510,7 @@ for (const viewport of [
 			if (!NOTICE_SCREEN) throw new Error('explore-notice screen missing')
 			await page.setViewportSize({width: viewport.width, height: viewport.height})
 			await openScreen(page, NOTICE_SCREEN, locale)
-			if (viewport.zoom !== 1) await setUiZoom(page, viewport.zoom)
+			if (viewport.zoom !== 1) await applyUiZoomToWrapper(page, viewport.zoom)
 			await expect(page.getByTestId('explore-preview')).toHaveAttribute('aria-hidden', 'true')
 			expect(await overflowingNoticePreview(page)).toEqual([])
 			// At UI zoom 1 the whole notice, Continue included, is in view without
@@ -540,10 +527,11 @@ test('the focused home tab keeps an outline under forced colours', async ({page}
 	await page.setViewportSize({width: 900, height: 760})
 	await openScreen(page, {name: 'explore-browsing', query: 'scenario=explore-browsing', hash: '', ready: '[data-testid="explore-toolbar"]'}, 'en')
 	await page.locator('.explore-tab-trigger').click()
-	await page.keyboard.press('ArrowLeft')
+	// The rail stacks, so its roving focus is Up/Down rather than Left/Right.
+	await page.keyboard.press('ArrowUp')
 	const focus = await page.evaluate(() => {
 		const active = document.activeElement
-		if (!(active instanceof HTMLElement) || active.dataset.slot !== 'tabs-trigger') return null
+		if (!(active instanceof HTMLElement) || active.dataset.railDestination === undefined) return null
 		const style = getComputedStyle(active)
 		return {focusVisible: active.matches(':focus-visible'), outlineStyle: style.outlineStyle, outlineWidth: style.outlineWidth}
 	})

@@ -61,7 +61,12 @@ export function WizardPanel(): ReactNode {
 		// bar is flush to the work column's edge and the padding sits inside it.
 		<section className={cn('flex min-h-0 min-w-0 flex-1 flex-col', isBackward ? 'wizard-backward' : 'wizard-forward')} data-testid="wizard-panel">
 			{isDownloadHome ? null : <TopBar heading={t('wizard.title')} />}
-			<div className={cn('flex min-h-0 min-w-0 flex-1 flex-col', isDownloadHome ? '' : 'overflow-y-auto px-6 pt-3 pb-4')}>
+			{/* No bottom padding: the stage's footer is meant to rest on the bottom of
+			    the scrollport, and padding inside the scrolling box holds it 16px off.
+			    The scrollport, named only when it is the one that scrolls: on the home
+			    the scroll belongs to the home's own region, which carries the name
+			    there. One element answers to it at a time, either way. */}
+			<div className={cn('flex min-h-0 min-w-0 flex-1 flex-col', isDownloadHome ? '' : 'overflow-y-auto px-6 pt-3')} data-testid={isDownloadHome ? undefined : 'wizard-scrollport'}>
 				<WizardStage enabled={!isDownloadHome}>
 					{wizardStep !== 'error' && !isDownloadHome && (
 						<div className="flex items-center mb-4" aria-hidden data-testid="step-indicator">

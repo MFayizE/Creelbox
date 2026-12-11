@@ -193,7 +193,7 @@ export function App(): ReactNode {
 				{update.info && <UpdateBanner info={update.info} installing={update.installing} installError={update.error} onInstall={update.install} onDownload={update.download} onDismiss={update.dismiss} />}
 
 				<div className="flex min-h-0 flex-1 flex-col overflow-hidden" data-testid="app-content">
-					<div className="flex min-h-0 flex-1 flex-col overflow-hidden" style={{zoom: uiZoom}}>
+					<div className="flex min-h-0 flex-1 flex-col overflow-hidden" style={{zoom: uiZoom}} data-testid="ui-zoom">
 						<AppShell showNudge={showNudge}>
 							<WizardPanel />
 						</AppShell>

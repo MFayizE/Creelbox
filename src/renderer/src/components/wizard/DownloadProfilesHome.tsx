@@ -94,7 +94,7 @@ export function DownloadProfilesHome(): ReactNode {
 
 			{/* The scroll is here, not around the whole shell: the rail and the status
 			    strip have to stay put while a long screen moves under them. */}
-			<div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden" data-testid="wizard-scrollport">
+			<div className="flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden" data-testid="wizard-scrollport">
 				<Tabs orientation="vertical" value={activeTab} onValueChange={handleTabChange} className="flex min-h-0 w-full flex-1 gap-0">
 					<div data-testid="home-content" className={cn('mx-auto flex min-h-0 w-full min-w-0 flex-col gap-4 px-6', TAB_MAX_WIDTH[activeTab], FILLS_HEIGHT.has(activeTab) && 'flex-1', compact ? 'pb-2' : 'pb-5')}>
 						<TabsContent value="download" className="flex flex-col gap-4">

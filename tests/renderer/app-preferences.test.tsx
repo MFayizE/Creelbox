@@ -1,4 +1,4 @@
-import {render, screen, fireEvent, waitFor} from '@testing-library/react'
+import {render, screen, fireEvent, waitFor, within} from '@testing-library/react'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vite-plus/test'
 import {App} from '@renderer/App.js'
 import {useAppStore} from '@renderer/store/useAppStore.js'
@@ -147,6 +147,22 @@ describe('App preference controls', () => {
 		for (const id of ['setting-theme', 'setting-zoom', 'setting-language', 'btn-about', 'btn-share']) {
 			expect(screen.getByTestId(id)).toBeInTheDocument()
 		}
+	})
+
+	// The browser layout specs set uiZoom directly on the wrapper, so this is the
+	// one place the control itself is exercised.
+	it('zooms the interface from Settings', async () => {
+		render(<App />)
+		fireEvent.click(await screen.findByTestId('home-tab-settings'))
+		const zoom = await screen.findByTestId('setting-zoom')
+		expect(useAppStore.getState().uiZoom).toBe(1)
+
+		fireEvent.click(within(zoom).getByRole('button', {name: 'Zoom in'}))
+		expect(useAppStore.getState().uiZoom).toBeCloseTo(1.05)
+		expect(zoom).toHaveTextContent('105%')
+
+		fireEvent.click(within(zoom).getByRole('button', {name: 'Zoom out'}))
+		expect(useAppStore.getState().uiZoom).toBeCloseTo(1)
 	})
 
 	it('hides the debug-only buttons, and feedback while no form is configured', async () => {
