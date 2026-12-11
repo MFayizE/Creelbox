@@ -42,7 +42,7 @@
 
 Без рекламы, ограничений использования и навязывания платных функций.
 
-[![Присоединиться к Discord-сообществу](https://img.shields.io/badge/%D0%9F%D1%80%D0%B8%D1%81%D0%BE%D0%B5%D0%B4%D0%B8%D0%BD%D0%B8%D1%82%D1%8C%D1%81%D1%8F%20%D0%BA%20Discord%2D%D1%81%D0%BE%D0%BE%D0%B1%D1%89%D0%B5%D1%81%D1%82%D0%B2%D1%83-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/ueGvXwQH8y)
+[![Ask a question or report a bug](https://img.shields.io/badge/Ask%20a%20question%20or%20report%20a%20bug-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/issues)
 
 Если Creelbox экономит вам время — ⭐ поможет другим его найти.
 
@@ -208,11 +208,7 @@ _Последнее обновление: 2026-12-11._
 
 **Требования:** Windows 10/11 · macOS 13+ (Intel или Apple Silicon) · Linux (AppImage, Flatpak или tar.gz).
 
-**Windows**
-
-```bash
-winget install AntonioOrionus.Creelbox
-```
+**Windows** — download the installer or the portable build from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
 
 **macOS**
 
@@ -263,8 +259,6 @@ curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/insta
 Эвристика Defender иногда помечает неподписанные установщики NSIS и портативные версии Electron как подозрительные. Если Defender поместил в карантин `Creelbox-win-x64-Setup.exe` или `Creelbox-win-x64-Portable.exe`, восстановите файл из **Windows Security → Virus & threat protection → Protection history**, а затем добавьте исполняемый файл Creelbox в список разрешённых элементов в разделе **Manage settings → Add or remove exclusions**. Как и в случае со SmartScreen, причиной является отсутствие подписи издателя, а не обнаружение вредоносного ПО.
 
 > Скачивайте Creelbox только с официальной страницы GitHub Releases. Если вы получили файл с другого сайта или он был вам прислан — удалите его и загрузите свежую копию из официального источника. Исходный код открыт, поэтому при желании вы можете проверить его или собрать Creelbox самостоятельно.
-
-Предпочитаете Scoop? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`
 
 </details>
 
@@ -700,7 +694,7 @@ Creelbox — инструмент исключительно для личног
 </a>
 
 <div align="center">
-  <sub>Лицензия GPLv3 · Сделано с заботой <a href="https://x.com/OrionusAI">@OrionusAI</a></sub>
+  <sub>Лицензия GPLv3 · Сделано с заботой <a href="https://github.com/MFayizE">@MFayizE</a></sub>
 </div>
 
 ## Changes from upstream

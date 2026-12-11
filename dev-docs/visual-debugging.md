@@ -91,7 +91,7 @@ import {chromium} from 'playwright'
 const browser = await chromium.launch()
 const context = await browser.newContext({locale: 'hi-IN', timezoneId: 'Asia/Kolkata', extraHTTPHeaders: {'Accept-Language': 'hi-IN,hi;q=0.9,en;q=0.5'}})
 const page = await context.newPage()
-await page.goto('https://orionus.dev/creelbox/')
+await page.goto('https://creelbox.com/') // this fork's site; the domain is not registered yet (FORK_SETUP.md)
 await page.waitForTimeout(1500) // let the inline redirect script fire
 console.log({url: page.url(), title: await page.title()})
 await browser.close()

@@ -445,5 +445,5 @@ export const am = {
   tos_note:
     "Creelbox ለግል፣ ሚስጥራዊ አጠቃቀም ብቻ ሶፍትዌር ነው። ማውረዶቹ የ YouTube [የአገልግሎት ደንቦቹን](https://www.youtube.com/t/terms) እና የቦታዎ የቅጂ መብት ሕጎቹን ማክበር ሙሉ ኃላፊነትዎ ነው። Creelbox ን ለማውረድ፣ ለማባዛት ወይም ሊጠቀሙበት የማይፈቅዱ ይዘቶችን ለማሰራጨት አይጠቀሙ። ገንቢዎቹ ለምን ዓይነት አላግባብ አጠቃቀም ኃላፊነት አይወስዱም።",
   footer_credit:
-    'GPLv3 · Made with care by <a href="https://x.com/OrionusAI">@OrionusAI</a>',
+    'GPLv3 · Made with care by <a href="https://github.com/MFayizE">@MFayizE</a>',
 };

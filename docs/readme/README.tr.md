@@ -42,7 +42,7 @@ Yerleşik tarayıcısıyla YouTube ve 2000'den fazla siteden indirme yapabilen �
 
 Reklam, kullanım sınırı veya ücretli yükseltme baskısı yok.
 
-[![Discord Topluluğuna Katıl](https://img.shields.io/badge/Discord%20Toplulu%C4%9Funa%20Kat%C4%B1l-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/ueGvXwQH8y)
+[![Ask a question or report a bug](https://img.shields.io/badge/Ask%20a%20question%20or%20report%20a%20bug-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/issues)
 
 Creelbox sana zaman kazandırıyorsa, bir ⭐ başkalarının onu bulmasına yardım eder.
 
@@ -208,11 +208,7 @@ _Son güncelleme: 2026-12-11._
 
 **Gereksinimler:** Windows 10/11 · macOS 13+ (Intel veya Apple Silicon) · Linux (AppImage, Flatpak veya tar.gz).
 
-**Windows**
-
-```bash
-winget install AntonioOrionus.Creelbox
-```
+**Windows** — download the installer or the portable build from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
 
 **macOS**
 
@@ -263,8 +259,6 @@ Sürümler yalnızca x86_64'tür. `curl` yok mu? `curl -fsSL` yerine `wget -qO-`
 Defender sezgisel kuralları bazen imzasız NSIS kurucuları ve Electron taşınabilirlerini şüpheli olarak işaretler. Defender `Creelbox-win-x64-Setup.exe` veya `Creelbox-win-x64-Portable.exe` dosyasını karantinaya alırsa **Windows Güvenliği → Virüs ve tehdit koruması → Koruma geçmişi** içinden geri yükle, sonra Creelbox yürütülebilir dosyasını **Ayarları yönet → Dışlamalar ekle veya kaldır** altında izin verilen öğe olarak ekle. SmartScreen'de olduğu gibi tetikleyici eksik yayımcı imzasıdır, tespit edilmiş kötü amaçlı yazılım değil.
 
 > Creelbox'yi yalnızca resmi GitHub Releases sayfasından indir. Dosyayı başka bir web sitesinden aldıysan veya biri sana gönderdiyse sil ve resmi kaynaktan yeni kopya indir. Kaynak kodu herkese açık; istersen inceleyebilir veya Creelbox'yi kendin derleyebilirsin.
-
-Scoop mu tercih edersiniz? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`
 
 </details>
 
@@ -700,7 +694,7 @@ Creelbox yalnızca kişisel, özel kullanım için bir araçtır. İndirmelerini
 </a>
 
 <div align="center">
-  <sub>GPLv3 Lisansı · Özenle geliştiren <a href="https://x.com/OrionusAI">@OrionusAI</a></sub>
+  <sub>GPLv3 Lisansı · Özenle geliştiren <a href="https://github.com/MFayizE">@MFayizE</a></sub>
 </div>
 
 ## Changes from upstream

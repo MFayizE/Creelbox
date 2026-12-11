@@ -458,5 +458,5 @@ export const ja = {
   tos_note:
     "Creelbox は個人的・私的利用のみを目的としたツールです。ダウンロードが YouTube の[利用規約](https://www.youtube.com/t/terms)およびあなたの法域の著作権法に準拠することはあなた自身の責任です。権利を持たないコンテンツのダウンロード・複製・配布に Creelbox を使用しないでください。開発者は誤用に対して一切の責任を負いません。",
   footer_credit:
-    'GPLv3 ライセンス · <a href="https://x.com/OrionusAI">@OrionusAI</a> が心を込めて制作',
+    'GPLv3 ライセンス · <a href="https://github.com/MFayizE">@MFayizE</a> が心を込めて制作',
 };

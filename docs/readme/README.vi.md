@@ -42,7 +42,7 @@ Trình tải miễn phí, mã nguồn mở cho YouTube và hơn 2000 trang web, 
 
 Không quảng cáo, giới hạn sử dụng hay chào mời nâng cấp trả phí.
 
-[![Tham gia cộng đồng Discord](https://img.shields.io/badge/Tham%20gia%20c%E1%BB%99ng%20%C4%91%E1%BB%93ng%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/ueGvXwQH8y)
+[![Ask a question or report a bug](https://img.shields.io/badge/Ask%20a%20question%20or%20report%20a%20bug-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/issues)
 
 Nếu Creelbox giúp bạn tiết kiệm thời gian, một ⭐ sẽ giúp người khác tìm thấy nó.
 
@@ -206,11 +206,7 @@ _Cập nhật lần cuối: 2026-12-11._
 
 **Yêu cầu:** Windows 10/11 · macOS 13+ (Intel hoặc Apple Silicon) · Linux (AppImage, Flatpak hoặc tar.gz).
 
-**Windows**
-
-```bash
-winget install AntonioOrionus.Creelbox
-```
+**Windows** — download the installer or the portable build from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
 
 **macOS**
 
@@ -261,8 +257,6 @@ Khi khởi động lần đầu, bạn có thể thấy **"Windows protected you
 Heuristic của Defender đôi khi gắn cờ các trình cài đặt NSIS không được ký và Electron portable là đáng ngờ. Nếu Defender cách ly `Creelbox-win-x64-Setup.exe` hoặc `Creelbox-win-x64-Portable.exe`, hãy khôi phục nó từ **Windows Security → Virus & threat protection → Protection history**, sau đó thêm file thực thi Creelbox làm mục được phép trong **Manage settings → Add or remove exclusions**. Cũng giống SmartScreen, nguyên nhân là thiếu chữ ký nhà phát hành, không phải phần mềm độc hại bị phát hiện.
 
 > Chỉ tải Creelbox từ trang GitHub Releases chính thức. Nếu bạn tải file từ trang web khác hoặc ai đó gửi cho bạn, hãy xóa nó và tải bản sao mới từ nguồn chính thức. Mã nguồn là công khai, vì vậy bạn có thể tự kiểm tra hoặc tự build Creelbox nếu muốn.
-
-Bạn thích Scoop hơn? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`
 
 </details>
 
@@ -698,7 +692,7 @@ Creelbox là công cụ chỉ dành cho mục đích sử dụng cá nhân, riê
 </a>
 
 <div align="center">
-  <sub>Giấy phép GPLv3 · Được tạo ra với tâm huyết bởi <a href="https://x.com/OrionusAI">@OrionusAI</a></sub>
+  <sub>Giấy phép GPLv3 · Được tạo ra với tâm huyết bởi <a href="https://github.com/MFayizE">@MFayizE</a></sub>
 </div>
 
 ## Changes from upstream

@@ -42,7 +42,7 @@
 
 কোনো বিজ্ঞাপন, ব্যবহারের সীমা বা বেশি দামের সংস্করণ কেনার চাপ নেই।
 
-[![Discord কমিউনিটিতে যোগ দিন](https://img.shields.io/badge/Discord%20%E0%A6%95%E0%A6%AE%E0%A6%BF%E0%A6%89%E0%A6%A8%E0%A6%BF%E0%A6%9F%E0%A6%BF%E0%A6%A4%E0%A7%87%20%E0%A6%AF%E0%A7%8B%E0%A6%97%20%E0%A6%A6%E0%A6%BF%E0%A6%A8-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/ueGvXwQH8y)
+[![Ask a question or report a bug](https://img.shields.io/badge/Ask%20a%20question%20or%20report%20a%20bug-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/issues)
 
 Creelbox যদি আপনার সময় বাঁচায়, তাহলে একটি ⭐ অন্যদের খুঁজে পেতে সাহায্য করে।
 
@@ -206,11 +206,7 @@ _সর্বশেষ আপডেট: 2026-12-11।_
 
 **সিস্টেমের প্রয়োজনীয়তা:** Windows 10/11 · macOS 13+ (Intel অথবা Apple Silicon) · Linux (AppImage, Flatpak অথবা tar.gz)।
 
-**Windows**
-
-```bash
-winget install AntonioOrionus.Creelbox
-```
+**Windows** — download the installer or the portable build from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
 
 **macOS**
 
@@ -261,8 +257,6 @@ curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/insta
 Defender হিউরিস্টিক্স কখনো কখনো আনসাইনড NSIS ইনস্টলার এবং Electron পোর্টেবলগুলোকে সন্দেহজনক হিসেবে চিহ্নিত করে। যদি Defender `Creelbox-win-x64-Setup.exe` বা `Creelbox-win-x64-Portable.exe` কোয়ারেন্টিনে রাখে, **Windows Security → Virus & threat protection → Protection history** থেকে পুনরুদ্ধার করুন, তারপর **Manage settings → Add or remove exclusions** এর অধীনে Creelbox এক্সিকিউটেবলটিকে অনুমোদিত আইটেম হিসেবে যোগ করুন। SmartScreen-এর মতোই, ট্রিগারটি হলো অনুপস্থিত প্রকাশক সিগনেচার, কোনো ম্যালওয়্যার শনাক্তি নয়।
 
 > শুধুমাত্র অফিশিয়াল GitHub Releases পেজ থেকে Creelbox ডাউনলোড করুন। অন্য ওয়েবসাইট থেকে পেলে বা কেউ পাঠালে সেটি মুছে ফেলুন এবং অফিশিয়াল সোর্স থেকে নতুন করে ডাউনলোড করুন। সোর্স কোড পাবলিক, তাই ইচ্ছে করলে আপনি নিজে পরীক্ষা করতে বা Creelbox বিল্ড করতে পারবেন।
-
-Scoop পছন্দ করেন? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`
 
 </details>
 
@@ -698,7 +692,7 @@ Creelbox শুধুমাত্র ব্যক্তিগত, ব্যক�
 </a>
 
 <div align="center">
-  <sub>GPLv3 লাইসেন্স · <a href="https://x.com/OrionusAI">@OrionusAI</a>-এর যত্ন দিয়ে তৈরি</sub>
+  <sub>GPLv3 লাইসেন্স · <a href="https://github.com/MFayizE">@MFayizE</a>-এর যত্ন দিয়ে তৈরি</sub>
 </div>
 
 ## Changes from upstream

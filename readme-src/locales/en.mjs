@@ -116,8 +116,8 @@ export const en = {
   badge_build_alt: "Build",
   badge_license_alt: "License",
   badge_i18n_alt: "Languages",
-  discord_badge_text: "Join the Discord Community",
-  discord_badge_encoded: "Join%20the%20Discord%20Community",
+  issues_badge_text: "Ask a question or report a bug",
+  issues_badge_encoded: "Ask%20a%20question%20or%20report%20a%20bug",
   cta_latest: "↓ Install Creelbox",
   cta_website: "Website",
   website_url: "https://creelbox.com/",
@@ -281,8 +281,6 @@ export const en = {
   dl_format_col: "Direct download",
   dl_oneline_note:
     "Builds are x86_64 only. No `curl`? Swap `curl -fsSL` for `wget -qO-`.",
-  dl_win_scoop:
-    "Prefer Scoop? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`",
   dl_win_format: "Installer (NSIS) or Portable `.exe`",
   dl_mac_format: "`.dmg` (Intel + Apple Silicon)",
   dl_linux_format: "`.AppImage` or `.flatpak` (sandboxed)",
@@ -465,5 +463,5 @@ export const en = {
   tos_note:
     "Creelbox is a tool for personal, private use only. You are solely responsible for ensuring your downloads comply with YouTube's [Terms of Service](https://www.youtube.com/t/terms) and the copyright laws of your jurisdiction. Do not use Creelbox to download, reproduce, or distribute content you do not have the right to use. The developers are not liable for any misuse.",
   footer_credit:
-    'GPLv3 · Made with care by <a href="https://x.com/OrionusAI">@OrionusAI</a>',
+    'GPLv3 · Made with care by <a href="https://github.com/MFayizE">@MFayizE</a>',
 };

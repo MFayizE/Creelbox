@@ -267,6 +267,6 @@ export const id = {
   "support_line": "Creelbox gratis dan berlisensi GPLv3 — tanpa iklan, tanpa pelacakan, tanpa versi berbayar. Jika Creelbox menghemat waktu Anda, Anda bisa mendukung pengembangannya dengan Bitcoin, Tron, atau Ethereum: alamatnya ada di [DONATE.md](DONATE.md), satu-satunya sumber resmi untuk alamat tersebut. Creelbox tidak akan pernah mengirimi Anda alamat lewat email atau pesan langsung. Memberi bintang pada repo, melaporkan bug, dan memperbaiki terjemahan sama besar bantuannya.",
   "tos_h2": "Ketentuan penggunaan",
   "tos_note": "Creelbox adalah alat untuk penggunaan pribadi dan privat saja. Anda bertanggung jawab penuh untuk memastikan unduhan Anda mematuhi [Ketentuan Layanan](https://www.youtube.com/t/terms) YouTube dan undang-undang hak cipta di yurisdiksi Anda. Jangan gunakan Creelbox untuk mengunduh, mereproduksi, atau mendistribusikan konten yang tidak berhak Anda gunakan. Pengembang tidak bertanggung jawab atas penyalahgunaan apa pun.",
-  "footer_credit": "Lisensi GPLv3 · Dibuat dengan hati-hati oleh <a href=\"https://x.com/OrionusAI\">@OrionusAI</a>",
+  "footer_credit": "Lisensi GPLv3 · Dibuat dengan hati-hati oleh <a href=\"https://github.com/MFayizE\">@MFayizE</a>",
   "discord_badge_encoded": "Bergabunglah%20dengan%20Komunitas%20Discord"
 };

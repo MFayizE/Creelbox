@@ -42,7 +42,7 @@ Bezplatný stahovač s otevřeným zdrojovým kódem pro YouTube a více než 20
 
 Bez reklam, limitů používání a vnucování placených verzí.
 
-[![Připojte se na Discord](https://img.shields.io/badge/P%C5%99ipojte%20se%20na%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/ueGvXwQH8y)
+[![Ask a question or report a bug](https://img.shields.io/badge/Ask%20a%20question%20or%20report%20a%20bug-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/issues)
 
 Pokud vám Creelbox šetří čas, ⭐ pomůže ostatním ho najít.
 
@@ -208,11 +208,7 @@ _Poslední aktualizace: 2026-12-11._
 
 **Požadavky:** Windows 10/11 · macOS 13+ (Intel nebo Apple Silicon) · Linux (AppImage, Flatpak nebo tar.gz).
 
-**Windows**
-
-```bash
-winget install AntonioOrionus.Creelbox
-```
+**Windows** — download the installer or the portable build from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
 
 **macOS**
 
@@ -263,8 +259,6 @@ Při prvním spuštění se může zobrazit **„Systém Windows ochránil váš
 Heuristika Defenderu někdy označí nepodepsané instalátory NSIS a přenosné verze Electronu jako podezřelé. Pokud Defender přesune `Creelbox-win-x64-Setup.exe` nebo `Creelbox-win-x64-Portable.exe` do karantény, obnovte jej v části **Zabezpečení Windows → Ochrana před viry a hrozbami → Historie ochrany** a poté přidejte spustitelný soubor Creelbox jako povolenou položku v části **Spravovat nastavení → Přidat nebo odebrat vyloučení**. Stejně jako u SmartScreen je příčinou chybějící podpis vydavatele, ne zjištěný malware.
 
 > Creelbox stahujte jen z oficiální stránky GitHub Releases. Pokud jste soubor získali z jiného webu nebo vám ho někdo poslal, smažte ho a stáhněte si čerstvou kopii z oficiálního zdroje. Zdrojový kód je veřejný, takže jej můžete zkontrolovat nebo si Creelbox sami sestavit.
-
-Dáváte přednost Scoop? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`
 
 </details>
 
@@ -700,7 +694,7 @@ Creelbox je nástroj určený výhradně k osobnímu, soukromému použití. Sam
 </a>
 
 <div align="center">
-  <sub>GPLv3 · Vytvořeno s péčí uživatelem <a href="https://x.com/OrionusAI">@OrionusAI</a></sub>
+  <sub>GPLv3 · Vytvořeno s péčí uživatelem <a href="https://github.com/MFayizE">@MFayizE</a></sub>
 </div>
 
 ## Changes from upstream

@@ -1,0 +1,1 @@
+The About window now says who maintains Creelbox as well as who wrote the app it came from, and says it in your language rather than always in English. The README no longer points at a chat server that belongs to another project, and the Windows install line no longer installs that project's package instead of this one.

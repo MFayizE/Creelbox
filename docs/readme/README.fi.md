@@ -42,7 +42,7 @@ Ilmainen avoimen lähdekoodin lataaja YouTubelle ja yli 2000 sivustolle, sisää
 
 Ei mainoksia, käyttörajoituksia tai lisämyyntiä.
 
-[![Liity Discordin yhteisöön](https://img.shields.io/badge/Liity%20Discordin%20yhteis%C3%B6%C3%B6n-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/ueGvXwQH8y)
+[![Ask a question or report a bug](https://img.shields.io/badge/Ask%20a%20question%20or%20report%20a%20bug-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/issues)
 
 Jos Creelbox säästää aikaasi, ⭐ auttaa muita löytämään sen.
 
@@ -208,11 +208,7 @@ _Päivitetty viimeksi: 2026-12-11._
 
 **Vaatimukset:** Windows 10/11 · macOS 13+ (Intel tai Apple Silicon) · Linux (AppImage, Flatpak tai tar.gz).
 
-**Windows**
-
-```bash
-winget install AntonioOrionus.Creelbox
-```
+**Windows** — download the installer or the portable build from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
 
 **macOS**
 
@@ -263,8 +259,6 @@ Ensimmäisellä käynnistyksellä saatat nähdä **”Windows suojasi tietokonee
 Defenderin heuristiikka merkitsee joskus allekirjoittamattomat NSIS-asennusohjelmat ja Electron-kannettavat epäilyttäviksi. Jos Defender asettaa tiedoston `Creelbox-win-x64-Setup.exe` tai `Creelbox-win-x64-Portable.exe` karanteeniin, palauta se kohdasta **Windows-suojaus → Virus- ja uhkien torjunta → Suojaushistoria** ja lisää sitten Creelboxn suoritettava tiedosto sallituksi kohteeksi kohdassa **Hallitse asetuksia → Lisää tai poista poissulkemisia**. Kuten SmartScreenin kohdalla, laukaisijana on puuttuva julkaisijan allekirjoitus, ei havaittu haittaohjelma.
 
 > Lataa Creelbox vain viralliselta GitHub Releases -sivulta. Jos sait tiedoston toiselta verkkosivustolta tai joku lähetti sen sinulle, poista se ja lataa uusi kopio virallisesta lähteestä. Lähdekoodi on julkinen, joten voit tarkastaa sen tai koota Creelboxn itse, jos haluat.
-
-Käytätkö mieluummin Scoopia? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`
 
 </details>
 
@@ -700,7 +694,7 @@ Creelbox on työkalu, joka on tarkoitettu vain henkilökohtaiseen, yksityiseen k
 </a>
 
 <div align="center">
-  <sub>GPLv3 · Tehty huolella, tekijä <a href="https://x.com/OrionusAI">@OrionusAI</a></sub>
+  <sub>GPLv3 · Tehty huolella, tekijä <a href="https://github.com/MFayizE">@MFayizE</a></sub>
 </div>
 
 ## Changes from upstream

@@ -463,5 +463,5 @@ export const hu = {
   tos_note:
     "Az Creelbox kizárólag személyes, privát használatra szánt eszköz. Kizárólag Ön felel azért, hogy a letöltései megfeleljenek a YouTube [Szolgáltatási feltételeinek](https://www.youtube.com/t/terms) és a joghatósága szerzői jogi törvényeinek. Ne használja az Creelboxt olyan tartalom letöltésére, sokszorosítására vagy terjesztésére, amelynek felhasználására nincs joga. A fejlesztők nem felelnek a visszaélésekért.",
   footer_credit:
-    'GPLv3 · Gondosan készítette: <a href="https://x.com/OrionusAI">@OrionusAI</a>',
+    'GPLv3 · Gondosan készítette: <a href="https://github.com/MFayizE">@MFayizE</a>',
 };

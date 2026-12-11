@@ -2,7 +2,8 @@
 	"about": {
 		"button": "About",
 		"githubLink": "GitHub",
-		"licenseLine": "GPLv3 · by Antonio Orionus",
+		"forkNotice": "A fork of Arroxy by Antonio Orionus. Not Arroxy, and not endorsed by its maintainer.",
+		"licenseLine": "GPLv3 · by Mohamed Fayis Elayodath",
 		"openTitle": "About Creelbox",
 		"tagline": "Fast, friendly downloader for YouTube and 2000+ other sites.",
 		"thirdPartyNotices": "View third-party notices",

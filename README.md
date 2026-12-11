@@ -42,7 +42,7 @@ Free, open-source downloader for YouTube and 2000+ sites, with a built-in browse
 
 No ads, usage limits, or upsells.
 
-[![Join the Discord Community](https://img.shields.io/badge/Join%20the%20Discord%20Community-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/ueGvXwQH8y)
+[![Ask a question or report a bug](https://img.shields.io/badge/Ask%20a%20question%20or%20report%20a%20bug-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/issues)
 
 If Creelbox saves you time, a ⭐ helps others find it.
 
@@ -206,11 +206,7 @@ _Last updated: 2026-12-11._
 
 **Requirements:** Windows 10/11 · macOS 13+ (Intel or Apple Silicon) · Linux (AppImage, Flatpak, or tar.gz).
 
-**Windows**
-
-```bash
-winget install AntonioOrionus.Creelbox
-```
+**Windows** — download the installer or the portable build from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
 
 **macOS**
 
@@ -261,8 +257,6 @@ On first launch you may see **"Windows protected your PC"** or **"Unknown publis
 Defender heuristics sometimes flag unsigned NSIS installers and Electron portables as suspicious. If Defender quarantines `Creelbox-win-x64-Setup.exe` or `Creelbox-win-x64-Portable.exe`, restore it from **Windows Security → Virus & threat protection → Protection history**, then add the Creelbox executable as an allowed item under **Manage settings → Add or remove exclusions**. As with SmartScreen, the trigger is the missing publisher signature, not detected malware.
 
 > Only download Creelbox from the official GitHub Releases page. If you got the file from another website or someone sent it to you, delete it and download a fresh copy from the official source. The source code is public, so you can inspect it or build Creelbox yourself if you prefer.
-
-Prefer Scoop? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`
 
 </details>
 
@@ -698,7 +692,7 @@ Creelbox is a tool for personal, private use only. You are solely responsible fo
 </a>
 
 <div align="center">
-  <sub>GPLv3 · Made with care by <a href="https://x.com/OrionusAI">@OrionusAI</a></sub>
+  <sub>GPLv3 · Made with care by <a href="https://github.com/MFayizE">@MFayizE</a></sub>
 </div>
 
 ## Changes from upstream

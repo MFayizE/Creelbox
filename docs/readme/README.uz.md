@@ -42,7 +42,7 @@ YouTube va 2000 dan ortiq saytdan yuklab olish uchun ichki brauzerga ega bepul, 
 
 Reklama, foydalanish cheklovlari va pulli imkoniyatlarni tiqishtirish yo'q.
 
-[![Discord hamjamiyatiga qo'shiling](https://img.shields.io/badge/Discord%20hamjamiyatiga%20qo%27shiling-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/ueGvXwQH8y)
+[![Ask a question or report a bug](https://img.shields.io/badge/Ask%20a%20question%20or%20report%20a%20bug-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/issues)
 
 Agar Creelbox vaqtingizni tejasa, ⭐ boshqalarga topishga yordam beradi.
 
@@ -206,11 +206,7 @@ _Oxirgi yangilanish: 2026-12-11._
 
 **Talablar:** Windows 10/11 · macOS 13+ (Intel yoki Apple Silicon) · Linux (AppImage, Flatpak yoki tar.gz).
 
-**Windows**
-
-```bash
-winget install AntonioOrionus.Creelbox
-```
+**Windows** — download the installer or the portable build from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
 
 **macOS**
 
@@ -261,8 +257,6 @@ Birinchi ishga tushirishda **"Windows protected your PC"** yoki **"Unknown publi
 Defender evristikasi ba'zida imzalanmagan NSIS o'rnatuvchilari va Electron portableni shubhali deb belgilaydi. Agar Defender `Creelbox-win-x64-Setup.exe` yoki `Creelbox-win-x64-Portable.exe` ni karantinga olsa, uni **Windows Security → Virus & threat protection → Protection history** dan qayta tiklang, so'ng Creelbox bajariladigan faylini **Manage settings → Add or remove exclusions** ostida ruxsat etilgan element sifatida qo'shing. SmartScreen singari, bu ham aniqlanmagan zararli dastur emas, balki etishmayotgan nashriyotchi imzosi sababli yuzaga keladi.
 
 > Creelbox'ni faqat rasmiy GitHub Releases sahifasidan yuklab oling. Agar faylni boshqa saytdan olgan bo'lsangiz yoki kimdir sizga yuborgan bo'lsa, uni o'chirib, rasmiy manbadan yangi nusxa yuklab oling. Manba kodi ommaviy, shuning uchun xohlasangiz o'zingiz tekshirishingiz yoki Creelbox'ni mustaqil qurishingiz mumkin.
-
-Scoop'ni afzal ko'rasizmi? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`
 
 </details>
 
@@ -698,7 +692,7 @@ Creelbox faqat shaxsiy, xususiy foydalanish uchun mo'ljallangan vosita. Siz yukl
 </a>
 
 <div align="center">
-  <sub>GPLv3 Litsenziyasi · <a href="https://x.com/OrionusAI">@OrionusAI</a> tomonidan mehnat bilan yaratilgan</sub>
+  <sub>GPLv3 Litsenziyasi · <a href="https://github.com/MFayizE">@MFayizE</a> tomonidan mehnat bilan yaratilgan</sub>
 </div>
 
 ## Changes from upstream

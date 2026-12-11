@@ -42,7 +42,7 @@ Pengunduh gratis dan bersumber terbuka untuk YouTube dan lebih dari 2000 situs, 
 
 Tanpa iklan, batas penggunaan, atau desakan membeli fitur berbayar.
 
-[![Bergabunglah dengan Komunitas Discord](https://img.shields.io/badge/Bergabunglah%20dengan%20Komunitas%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/ueGvXwQH8y)
+[![Ask a question or report a bug](https://img.shields.io/badge/Ask%20a%20question%20or%20report%20a%20bug-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/issues)
 
 Jika Creelbox menghemat waktu Anda, ⭐ membantu orang lain menemukannya.
 
@@ -208,11 +208,7 @@ _Terakhir diperbarui: 2026-12-11._
 
 **Persyaratan:** Windows 10/11 · macOS 13+ (Intel atau Apple Silicon) · Linux (AppImage, Flatpak, atau tar.gz).
 
-**Windows**
-
-```bash
-winget install AntonioOrionus.Creelbox
-```
+**Windows** — download the installer or the portable build from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
 
 **macOS**
 
@@ -263,8 +259,6 @@ Pada peluncuran pertama Anda mungkin melihat **"Windows melindungi PC Anda"** at
 Heuristik pembela terkadang menandai penginstal NSIS yang tidak ditandatangani dan perangkat portabel Electron sebagai mencurigakan. Jika Defender mengkarantina `Creelbox-win-x64-Setup.exe` atau `Creelbox-win-x64-Portable.exe`, pulihkan dari **Keamanan Windows → Perlindungan virus & ancaman → Riwayat perlindungan**, lalu tambahkan Creelbox yang dapat dieksekusi sebagai item yang diizinkan di **Kelola pengaturan → Tambahkan atau hapus pengecualian**. Seperti halnya SmartScreen, pemicunya adalah tanda tangan penerbit yang hilang, bukan malware yang terdeteksi.
 
 > Hanya unduh Creelbox dari halaman resmi Rilis GitHub. Jika Anda mendapatkan file dari situs web lain atau seseorang mengirimkannya kepada Anda, hapus file tersebut dan unduh salinan baru dari sumber resmi. Kode sumbernya bersifat publik, jadi Anda dapat memeriksanya atau membuat sendiri Creelbox jika Anda mau.
-
-Lebih suka Scoop? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`
 
 </details>
 
@@ -700,7 +694,7 @@ Creelbox adalah alat untuk penggunaan pribadi dan privat saja. Anda bertanggung 
 </a>
 
 <div align="center">
-  <sub>Lisensi GPLv3 · Dibuat dengan hati-hati oleh <a href="https://x.com/OrionusAI">@OrionusAI</a></sub>
+  <sub>Lisensi GPLv3 · Dibuat dengan hati-hati oleh <a href="https://github.com/MFayizE">@MFayizE</a></sub>
 </div>
 
 ## Changes from upstream

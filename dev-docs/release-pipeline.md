@@ -22,7 +22,7 @@ Windows is built separately via a dedicated Windows Installer workflow (smoke-te
 
 Creelbox uses GitHub immutable releases for release asset integrity and the GitHub release asset verification UI. The workflow finishes all mutable release work while the release is still a draft, then publishes/undrafts as the last step. `actions/attest` is intentionally not used for release assets; immutable releases create release attestations for the published assets, while workflow provenance attestations are a separate SLSA/build-chain concern. Keep `SHA256SUMS` for package-manager hashes and offline verification; keep updater metadata (`latest*.yml`) and blockmaps outside the checksum contract.
 
-`.github/workflows/release_to_winget.yml` triggers on the `released` event: once `publish-release` un-drafts the release, the SHA-pinned `vedantmgoyal9/winget-releaser` action runs `komac update AntonioOrionus.Creelbox --submit` → opens a PR against `microsoft/winget-pkgs`. Microsoft reviewers merge within hours-to-a-day. Keep that third-party action pinned to a full commit SHA because it receives `WINGET_TOKEN`.
+This fork does not publish to winget, and has no `release_to_winget.yml`. Upstream's workflow bumped `AntonioOrionus.Creelbox`, a package identifier under its author's publisher namespace: this fork cannot push to it, and should not. Publishing here would mean a one-time `komac new` under this fork's own publisher identifier first, then a workflow of its own; the third-party action it would use takes a `WINGET_TOKEN`, so pin it to a full commit SHA.
 
 ## Required GitHub repo secret
 
@@ -33,11 +33,9 @@ Creelbox uses GitHub immutable releases for release asset integrity and the GitH
 
 Despite the name, this single token authenticates Scoop, Homebrew, **and** Winget pushes (needs `public_repo` to push to external bucket/tap repos and to fork `microsoft/winget-pkgs`). Rotate every 90 days.
 
-## Initial Winget submission (one-time, done)
+## Winget, if this fork ever wants it
 
-The `vedantmgoyal9/winget-releaser` action can only **update** an existing winget package, not create one. For Creelbox this was done once via [komac](https://github.com/russellbanks/Komac) (`komac new AntonioOrionus.Creelbox …`) → submitted PR [microsoft/winget-pkgs#365414](https://github.com/microsoft/winget-pkgs/pull/365414). Future tag pushes auto-bump the existing manifest with no manual work.
-
-If we ever change the PackageIdentifier, repeat that one-time submission for the new identifier and update `release_to_winget.yml`.
+The `vedantmgoyal9/winget-releaser` action can only **update** an existing winget package, not create one. Upstream's identifier belongs to its publisher namespace, so the first step here is a one-time [komac](https://github.com/russellbanks/Komac) `komac new` under an identifier this fork owns, submitted as a PR to `microsoft/winget-pkgs`. Only then is a release workflow worth adding.
 
 ### The `--winget` installer switch
 
@@ -54,7 +52,6 @@ which WinGet passes on every `winget install` and `winget upgrade`; `build/insta
 
 - [`MFayizE/scoop-bucket`](https://github.com/MFayizE/scoop-bucket) — single `bucket/creelbox.json` manifest, auto-bumped per release
 - [`MFayizE/homebrew-creelbox`](https://github.com/MFayizE/homebrew-creelbox) — single `Casks/creelbox.rb` cask with `on_arm`/`on_intel` stanzas, auto-bumped per release
-- [`microsoft/winget-pkgs`](https://github.com/microsoft/winget-pkgs) — community repo; PRs land at `manifests/a/AntonioOrionus/Creelbox/<version>/`
 - This repo's GitHub Pages — Creelbox's Flatpak repo at https://MFayizE.github.io/Creelbox/flatpak/, replaced by every stable release (`publish-flatpak-repo`). See [`flatpak-repo.md`](flatpak-repo.md); never rotate its signing key casually — installed copies reject updates signed by another key.
 
 GitHub Releases ships: NSIS installer, portable `.exe`, arm64 DMG, x64 DMG, AppImage, tar.gz source, and a Flatpak bundle (stable bundles carry the Flatpak repo as their remote, so `flatpak update` works after installing one). No Snap. An AUR `creelbox-bin` package (repackaging the x64 tar.gz, auto-published like Scoop/Homebrew) is on the roadmap for Arch/Omarchy users, blocked until AUR reopens new-account registration (closed as of 2026-10).

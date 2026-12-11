@@ -463,5 +463,5 @@ export const fi = {
   tos_note:
     "Creelbox on työkalu, joka on tarkoitettu vain henkilökohtaiseen, yksityiseen käyttöön. Olet yksin vastuussa siitä, että lataamasi sisältö noudattaa YouTuben [käyttöehtoja](https://www.youtube.com/t/terms) ja lainkäyttöalueesi tekijänoikeuslainsäädäntöä. Älä käytä Creelboxa sisällön lataamiseen, jäljentämiseen tai levittämiseen, jota sinulla ei ole oikeutta käyttää. Kehittäjät eivät vastaa väärinkäytöstä.",
   footer_credit:
-    'GPLv3 · Tehty huolella, tekijä <a href="https://x.com/OrionusAI">@OrionusAI</a>',
+    'GPLv3 · Tehty huolella, tekijä <a href="https://github.com/MFayizE">@MFayizE</a>',
 };

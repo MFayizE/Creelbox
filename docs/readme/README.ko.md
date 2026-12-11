@@ -42,7 +42,7 @@
 
 광고, 사용량 제한, 유료 업그레이드 유도가 없습니다.
 
-[![Discord 커뮤니티 참여](https://img.shields.io/badge/Discord%20%EC%BB%A4%EB%AE%A4%EB%8B%88%ED%8B%B0%20%EC%B0%B8%EC%97%AC-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/ueGvXwQH8y)
+[![Ask a question or report a bug](https://img.shields.io/badge/Ask%20a%20question%20or%20report%20a%20bug-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/issues)
 
 Creelbox로 시간을 절약했다면 ⭐를 눌러 다른 사람도 찾을 수 있게 해 주세요.
 
@@ -208,11 +208,7 @@ _최종 업데이트: 2026-12-11._
 
 **시스템 요구 사항:** Windows 10/11 · macOS 13+ (Intel 또는 Apple Silicon) · Linux (AppImage, Flatpak 또는 tar.gz).
 
-**Windows**
-
-```bash
-winget install AntonioOrionus.Creelbox
-```
+**Windows** — download the installer or the portable build from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
 
 **macOS**
 
@@ -263,8 +259,6 @@ curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/insta
 Defender 휴리스틱은 서명되지 않은 NSIS 설치 프로그램과 Electron 포터블을 의심스러운 것으로 표시할 때가 있습니다. Defender가 `Creelbox-win-x64-Setup.exe` 또는 `Creelbox-win-x64-Portable.exe`를 격리했다면 **Windows 보안 → 바이러스 및 위협 방지 → 보호 기록**에서 복원한 후 **설정 관리 → 제외 추가 또는 제거**에서 Creelbox 실행 파일을 허용 항목으로 추가하세요. SmartScreen과 마찬가지로 원인은 게시자 서명이 없기 때문이지 악성 코드가 감지되었기 때문이 아닙니다.
 
 > 공식 GitHub Releases 페이지에서만 Creelbox를 다운로드하세요. 다른 웹사이트에서 받았거나 누군가가 보낸 파일이라면 삭제하고 공식 출처에서 새로 받으세요. 소스 코드는 공개되어 있으므로 직접 살펴보거나 Creelbox를 빌드할 수 있습니다.
-
-Scoop을 선호하나요? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`
 
 </details>
 
@@ -700,7 +694,7 @@ Creelbox는 개인적이고 비공개인 용도로만 사용하는 도구입니�
 </a>
 
 <div align="center">
-  <sub>GPLv3 라이선스 · <a href="https://x.com/OrionusAI">@OrionusAI</a>가 정성껏 제작</sub>
+  <sub>GPLv3 라이선스 · <a href="https://github.com/MFayizE">@MFayizE</a>가 정성껏 제작</sub>
 </div>
 
 ## Changes from upstream

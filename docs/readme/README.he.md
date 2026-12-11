@@ -42,7 +42,7 @@
 
 בלי פרסומות, מגבלות שימוש או הצעות לשדרוג בתשלום.
 
-[![הצטרפו לקהילת Discord](https://img.shields.io/badge/%D7%94%D7%A6%D7%98%D7%A8%D7%A4%D7%95%20%D7%9C%D7%A7%D7%94%D7%99%D7%9C%D7%AA%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/ueGvXwQH8y)
+[![Ask a question or report a bug](https://img.shields.io/badge/Ask%20a%20question%20or%20report%20a%20bug-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/issues)
 
 אם Creelbox חוסך לכם זמן, ⭐ עוזר לאחרים למצוא אותו.
 
@@ -208,11 +208,7 @@ _עודכן לאחרונה: 2026-12-11._
 
 **דרישות:** Windows 10/11 · macOS 13+ (Intel או Apple Silicon) · Linux (AppImage, Flatpak או tar.gz).
 
-**Windows**
-
-```bash
-winget install AntonioOrionus.Creelbox
-```
+**Windows** — download the installer or the portable build from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
 
 **macOS**
 
@@ -263,8 +259,6 @@ curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/insta
 היוריסטיקות של Defender מסמנות לעיתים מתקיני NSIS לא חתומים וקובצי Electron ניידים כחשודים. אם Defender שם בהסגר את `Creelbox-win-x64-Setup.exe` או את `Creelbox-win-x64-Portable.exe`, שחזרו אותו דרך **אבטחת Windows ← הגנה מפני וירוסים ואיומים ← היסטוריית הגנה**, ואז הוסיפו את קובץ ההפעלה של Creelbox כפריט מותר תחת **ניהול הגדרות ← הוספה או הסרה של החרגות**. בדומה ל-SmartScreen, הגורם הוא חתימת המפרסם החסרה, לא נוזקה שזוהתה.
 
 > הורידו את Creelbox רק מעמוד GitHub Releases הרשמי. אם קיבלתם את הקובץ מאתר אחר או שמישהו שלח לכם אותו, מחקו אותו והורידו עותק חדש מהמקור הרשמי. קוד המקור פומבי, כך שאפשר לבדוק אותו או לבנות את Creelbox בעצמכם אם תעדיפו.
-
-מעדיפים Scoop? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`
 
 </details>
 
@@ -700,7 +694,7 @@ Creelbox הוא כלי לשימוש אישי ופרטי בלבד. האחריות
 </a>
 
 <div align="center">
-  <sub>GPLv3 · נוצר בהקפדה על ידי <a href="https://x.com/OrionusAI">@OrionusAI</a></sub>
+  <sub>GPLv3 · נוצר בהקפדה על ידי <a href="https://github.com/MFayizE">@MFayizE</a></sub>
 </div>
 
 ## Changes from upstream

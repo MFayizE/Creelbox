@@ -448,5 +448,5 @@ export const uz = {
   tos_note:
     "Creelbox faqat shaxsiy, xususiy foydalanish uchun mo'ljallangan vosita. Siz yuklab olishlaringiz YouTube ning [Foydalanish Shartlari](https://www.youtube.com/t/terms) va yurisdiktsiyangizning mualliflik huquqi qonunlariga muvofiqligini ta'minlash uchun yagona javobgarsiz. Creelbox ni foydalanish huquqingiz bo'lmagan kontentni yuklab olish, ko'paytirish yoki tarqatish uchun ishlatmang. Ishlab chiquvchilar har qanday suiiste'mollik uchun javobgar emas.",
   footer_credit:
-    'GPLv3 Litsenziyasi · <a href="https://x.com/OrionusAI">@OrionusAI</a> tomonidan mehnat bilan yaratilgan',
+    'GPLv3 Litsenziyasi · <a href="https://github.com/MFayizE">@MFayizE</a> tomonidan mehnat bilan yaratilgan',
 };

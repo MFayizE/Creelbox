@@ -42,7 +42,7 @@ Tasuta avatud lähtekoodiga allalaadija YouTube’i ja enam kui 2000 saidi jaoks
 
 Ilma reklaamide, kasutuspiirangute ja tasuliste lisade pealesurumiseta.
 
-[![Liitu Discordi kogukonnaga](https://img.shields.io/badge/Liitu%20Discordi%20kogukonnaga-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/ueGvXwQH8y)
+[![Ask a question or report a bug](https://img.shields.io/badge/Ask%20a%20question%20or%20report%20a%20bug-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/issues)
 
 Kui Creelbox säästab teie aega, aitab ⭐ teistel seda leida.
 
@@ -208,11 +208,7 @@ _Viimati uuendatud: 2026-12-11._
 
 **Nõuded:** Windows 10/11 · macOS 13+ (Intel või Apple Silicon) · Linux (AppImage, Flatpak või tar.gz).
 
-**Windows**
-
-```bash
-winget install AntonioOrionus.Creelbox
-```
+**Windows** — download the installer or the portable build from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
 
 **macOS**
 
@@ -263,8 +259,6 @@ Esmakäivitusel võite näha teadet **„Windows kaitses teie arvutit“** või 
 Defenderi heuristika märgistab vahel allkirjastamata NSIS-installereid ja Electroni kaasaskantavaid rakendusi kahtlastena. Kui Defender paneb faili `Creelbox-win-x64-Setup.exe` või `Creelbox-win-x64-Portable.exe` karantiini, taastage see jaotisest **Windowsi turve → Viiruste ja ohtude kaitse → Kaitseajalugu**, seejärel lisage Creelbox käivitusfail lubatud üksusena jaotises **Sätete haldamine → Välistuste lisamine või eemaldamine**. Nagu SmartScreeni puhul, on põhjus puuduv väljaandja allkiri, mitte tuvastatud pahavara.
 
 > Laadige Creelbox alla ainult ametlikult GitHubi väljalaskeleheküljelt. Kui saite faili mõnelt teiselt veebisaidilt või kui selle saatis teile keegi, kustutage see ja laadige ametlikust allikast alla uus koopia. Lähtekood on avalik, seega saate seda vaadata või soovi korral Creelbox ise ehitada.
-
-Eelistate Scoopi? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`
 
 </details>
 
@@ -700,7 +694,7 @@ Creelbox on tööriist ainult isiklikuks, privaatseks kasutamiseks. Vastutate ü
 </a>
 
 <div align="center">
-  <sub>GPLv3 · Tehtud hoolega, autor <a href="https://x.com/OrionusAI">@OrionusAI</a></sub>
+  <sub>GPLv3 · Tehtud hoolega, autor <a href="https://github.com/MFayizE">@MFayizE</a></sub>
 </div>
 
 ## Changes from upstream
