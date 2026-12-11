@@ -1,8 +1,8 @@
 @import 'tailwindcss';
-@import '@fontsource/poppins/400.css';
-@import '@fontsource/poppins/500.css';
-@import '@fontsource/poppins/600.css';
-@import '@fontsource/poppins/700.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
 @import '@fontsource/jetbrains-mono/400.css';
 @import '@fontsource/jetbrains-mono/500.css';
 @import '@fontsource/noto-sans-khmer/400.css';
@@ -22,8 +22,10 @@
 @custom-variant profile-why (:root:has([data-profile-why]:is(:hover, :focus-visible)) &);
 
 @theme {
-	/* Poppins and JetBrains Mono have no Khmer glyphs, so Khmer text falls through to Noto Sans Khmer. */
-	--font-sans: 'Poppins', 'Noto Sans Khmer', sans-serif;
+	/* Inter and JetBrains Mono have no Khmer glyphs, so Khmer text falls through to Noto Sans Khmer.
+	   Scripts neither family covers (Arabic, CJK, Devanagari, Thai and the rest) fall through to the
+	   platform sans-serif, as they did before: Khmer is bundled because that fallback served it badly. */
+	--font-sans: 'Inter', 'Noto Sans Khmer', sans-serif;
 	--font-mono: 'JetBrains Mono', 'Noto Sans Khmer', monospace;
 	--text-display: 1.5rem;
 	--text-display--line-height: 1.2;
