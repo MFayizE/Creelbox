@@ -53,11 +53,11 @@ typography:
     lineHeight: 1.4
     letterSpacing: "normal"
 rounded:
-  sm: "10px"
-  md: "13px"
-  lg: "16px"
-  xl: "22px"
-  2xl: "28px"
+  sm: "6px"
+  md: "8px"
+  lg: "10px"
+  xl: "14px"
+  2xl: "18px"
 spacing:
   xs: "4px"
   sm: "8px"
@@ -114,7 +114,7 @@ Navigation lives in a horizontal tab bar at the top (URL / Profiles / Settings),
 - Dark-default, but a true light mode too; the void inverts to a luminous field, the signal stays.
 - One deep-teal brand signal; color = state, not decoration.
 - Glass surfaces float above an aurora-lit teal void.
-- Generous rounding (16-28px on panels) reads soft, modern, approachable.
+- Tight rounding (10-18px on panels) reads precise and built, not soft. Every step of the scale lands on a whole pixel, which a 16px base did not.
 - Inter throughout; JetBrains Mono for live numbers and codes (progress, ETA, codec tags). Static sizes in choice chips stay Inter with `tabular-nums`.
 - Friendly, human copy ("Pull it! ↓", "Fetch formats →"), never corporate.
 
