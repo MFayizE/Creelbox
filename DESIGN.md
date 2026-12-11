@@ -108,7 +108,7 @@ The system ships **two complete skies**. Dark is the canvas it was born for; lig
 
 The system is unapologetically branded. It rejects the flat gray SaaS dashboard, the cookie-cutter card grid, and above all the ad-choked sketchy-downloader look that Creelbox exists to replace. Where a generic tool would ship neutral chrome, Creelbox commits to a single saturated identity (deep aurora teal + luminous teal) and lets restraint come from *discipline*, not from desaturation: glow is reserved for things that are live, primary, or changing state. Glass is reserved for surfaces that float above the void. Used everywhere, both become slop; used as signal, they become the brand.
 
-Navigation lives in a horizontal tab bar at the top (URL / Profiles / Settings), under a slim title bar. The primary screen is a vertical flow, not a grid: URL input → split Quick Download/profile control → Interactive / Bulk rows → helper card with capability matrix. Guidance sits under the heading it belongs to, never as decoration competing with content.
+Navigation lives in a vertical rail down the left edge (URL / Explore / Downloads / Profiles / Settings), under a slim title bar. Beside it the work column carries a top bar naming the screen and, along its foot, a status strip reporting the queue. The rail belongs to the app rather than to any one screen, so it stays put inside the download wizard. The primary screen is a vertical flow, not a grid: URL input → split Quick Download/profile control → Interactive / Bulk rows → helper card with capability matrix. Guidance sits under the heading it belongs to, never as decoration competing with content.
 
 **Key Characteristics:**
 - Dark-default, but a true light mode too; the void inverts to a luminous field, the signal stays.
@@ -241,7 +241,7 @@ Glow carries meaning at two intensities: the soft edge gradient says "this is a 
 
 ### Navigation
 
-- **Style:** Horizontal top tab bar (URL / Downloads / Profiles / Settings) with a leading icon per tab, under a slim custom title bar (window controls + share/min/max). Active tab: Ink label + pill highlight + subtle glow; inactive: Ink Muted, no glow. Tabs are the only top-level nav; no left sidebar.
+- **Style:** Vertical icon rail down the left edge (URL / Explore / Downloads / Profiles / Settings), under a slim custom title bar (window controls + min/max). Each destination is icon-only with its name in a hover hint; the active one takes a filled shape and a marker on its inline end, and carries `aria-current="page"`. The rail is the only top-level nav; there is no top tab bar and no control footer. Theme cycles from a button at the foot of the rail; everything else that used to sit in the footer is in Settings.
 - **Title bar:** Draggable region, frameless-window controls, app icon + name lockup at the leading edge.
 
 ### Quick Download / Profile Control (signature)

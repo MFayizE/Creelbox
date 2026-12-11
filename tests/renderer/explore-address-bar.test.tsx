@@ -1,11 +1,11 @@
-import {act, fireEvent, render, screen, waitFor} from '@testing-library/react'
+import {act, fireEvent, screen, waitFor} from '@testing-library/react'
 import {beforeEach, describe, expect, it, vi} from 'vite-plus/test'
-import {DownloadProfilesHome} from '@renderer/components/wizard/DownloadProfilesHome.js'
 import {useAppStore} from '@renderer/store/useAppStore.js'
 import {defaultAppSettings} from '@shared/constants.js'
 import {fail, ok} from '@shared/result.js'
 import type {ExploreNavigateCommand, ExploreViewState} from '@shared/types.js'
 import {buildMockAppApi} from '../shared/mockAppApi.js'
+import {renderHome} from '../shared/renderHome.js'
 
 // Explore's address bar is an omnibox that searches the chosen engine
 // (DuckDuckGo unless another is picked). It shows the
@@ -25,7 +25,7 @@ function navigateCalls(): ExploreNavigateCommand[] {
 
 async function renderExplore(): Promise<HTMLInputElement> {
 	window.history.replaceState(null, '', '#explore')
-	render(<DownloadProfilesHome />)
+	renderHome()
 	await waitFor(() => expect(stateListener).not.toBeNull())
 	act(() => stateListener?.(PAGE))
 	const input = screen.getByTestId('explore-address')
@@ -143,9 +143,9 @@ describe('Explore address bar', () => {
 		typeAndEnter(input, 'javascript:alert(1)')
 		await screen.findByTestId('explore-address-hint')
 
-		fireEvent.click(screen.getByRole('tab', {name: 'Settings'}))
+		fireEvent.click(screen.getByTestId('home-tab-settings'))
 		expect(useAppStore.getState().exploreAddressHint).toBeNull()
-		fireEvent.click(screen.getByRole('tab', {name: /Explore/}))
+		fireEvent.click(screen.getByTestId('home-tab-explore'))
 		expect(await screen.findByTestId('explore-address')).toHaveValue(PAGE.url)
 		expect(screen.queryByTestId('explore-address-hint')).toBeNull()
 	})
@@ -155,8 +155,8 @@ describe('Explore address bar', () => {
 		fireEvent.focus(input)
 		fireEvent.change(input, {target: {value: 'half-typed'}})
 
-		fireEvent.click(screen.getByRole('tab', {name: 'Settings'}))
-		fireEvent.click(screen.getByRole('tab', {name: /Explore/}))
+		fireEvent.click(screen.getByTestId('home-tab-settings'))
+		fireEvent.click(screen.getByTestId('home-tab-explore'))
 		expect(await screen.findByTestId('explore-address')).toHaveValue(PAGE.url)
 	})
 
@@ -243,7 +243,7 @@ describe('Explore address bar', () => {
 		typeAndEnter(input, 'vimeo.com/123')
 		await waitFor(() => expect(navigateCalls()).toHaveLength(1))
 
-		fireEvent.click(screen.getByRole('tab', {name: 'Settings'}))
+		fireEvent.click(screen.getByTestId('home-tab-settings'))
 		await act(async () => answer(fail({code: 'validation', message: 'Explore does not load that address'})))
 		expect(useAppStore.getState().exploreAddressHint).toBeNull()
 	})

@@ -293,17 +293,23 @@ async function expectEvenTabSpacing(page: Page): Promise<void> {
 }
 
 // uiZoom is CSS `zoom` on the content wrapper, so the window keeps its real
-// size while content lays out in fewer CSS px. Driven through the footer
-// buttons (the first two are zoom out / zoom in), exactly as a user does.
+// size while content lays out in fewer CSS px. Driven through the Settings
+// control (the second button is zoom in), exactly as a user does -- it moved
+// there from the footer, which the Console replaced with a status strip.
 async function setUiZoom(page: Page, zoom: number): Promise<void> {
+	const returnTo = await page.evaluate(() => window.location.hash)
+	await page.getByTestId('home-tab-settings').click()
 	const steps = Math.round((zoom - 1) / 0.05)
-	for (let i = 0; i < steps; i++) await page.locator('[data-testid="footer-left-controls"] button').nth(1).click()
+	for (let i = 0; i < steps; i++) await page.locator('[data-testid="setting-zoom"] button').nth(1).click()
 	await expect(page.getByText(`${Math.round(zoom * 100)}%`, {exact: true})).toBeVisible()
+	// An empty hash is the download screen, not 'stay on Settings'.
+	const destination = returnTo.replace('#', '') || 'download'
+	if (destination !== 'settings') await page.getByTestId(`home-tab-${destination}`).click()
 	await page.evaluate(async () => document.fonts.ready)
 }
 
 // Same mechanism the app uses (CSS `zoom` on the content wrapper), set directly so it also works
-// on screens that open a modal dialog at load, which blocks the footer zoom buttons.
+// on screens that open a modal dialog at load, which blocks the Settings zoom buttons.
 async function applyUiZoomToWrapper(page: Page, zoom: number): Promise<void> {
 	await page.evaluate(value => {
 		const wrapper = document.querySelector('[data-testid="wizard-scrollport"]')?.parentElement

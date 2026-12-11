@@ -221,7 +221,7 @@ describe('App renderer', () => {
 
 	it('shows Downloads as a top-level tab', async () => {
 		render(<App />)
-		fireEvent.click(await screen.findByRole('tab', {name: /^downloads/i}))
+		fireEvent.click(await screen.findByTestId('home-tab-queue'))
 		expect(await screen.findByTestId('queue-manager-tab')).toBeInTheDocument()
 	})
 

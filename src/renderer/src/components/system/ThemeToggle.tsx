@@ -6,6 +6,7 @@ import {type UiTheme, uiThemeSchema} from '@shared/schemas.js'
 import {ToggleGroup, ToggleGroupItem} from '../ui/toggle-group.js'
 import {useAppStore} from '../../store/useAppStore.js'
 import {Hint} from '../shared/Hint.js'
+import {Button} from '../ui/button.js'
 
 const UI_THEMES = new Set<string>(uiThemeSchema.options)
 
@@ -25,6 +26,38 @@ function syncThemeToUrl(theme: UiTheme): void {
 	const url = new URL(window.location.href)
 	url.searchParams.set('theme', theme)
 	window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`)
+}
+
+// The rail has room for one square, not a three-way group, and the prototype
+// draws a single button there. Cycling rather than flipping is what keeps the
+// system option: a flip would have to drop it, and "follow the OS" is the
+// default, so dropping it would strand anyone who never changed the setting.
+// The three-way control still exists in full, in Settings.
+export function ThemeCycleButton({className}: {className?: string}): React.JSX.Element {
+	const {t} = useTranslation()
+	const {uiTheme, setUiTheme} = useAppStore(useShallow(state => ({uiTheme: state.uiTheme, setUiTheme: state.setUiTheme})))
+	const order: readonly UiTheme[] = ['light', 'dark', 'system']
+	const next = order[(order.indexOf(uiTheme) + 1) % order.length] ?? 'system'
+	const Icon = uiTheme === 'light' ? Sun : uiTheme === 'dark' ? Moon : Monitor
+	const label = t(uiTheme === 'light' ? 'theme.light' : uiTheme === 'dark' ? 'theme.dark' : 'theme.system')
+	return (
+		<Hint label={label}>
+			<Button
+				type="button"
+				variant="ghost"
+				size="icon"
+				className={className}
+				data-testid="rail-theme-toggle"
+				aria-label={label}
+				onClick={() => {
+					setUiTheme(next)
+					syncThemeToUrl(next)
+				}}
+			>
+				<Icon aria-hidden />
+			</Button>
+		</Hint>
+	)
 }
 
 export function ThemeToggle(): React.JSX.Element {

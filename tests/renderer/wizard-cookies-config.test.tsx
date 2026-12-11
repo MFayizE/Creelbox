@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import {fireEvent, render, screen, waitFor, within} from '@testing-library/react'
 import {beforeEach, describe, expect, it, vi} from 'vite-plus/test'
+import {AppShell} from '@renderer/components/layout/AppShell.js'
 import {StepUrlInput} from '@renderer/components/wizard/StepUrlInput.js'
 import {MixedUrlPromptDialog} from '@renderer/components/wizard/MixedUrlPromptDialog.js'
 import {TooltipProvider} from '@renderer/components/ui/tooltip.js'
@@ -87,7 +88,7 @@ beforeEach(() => {
 })
 
 function openSettingsTab(): void {
-	fireEvent.click(screen.getByRole('tab', {name: 'Settings'}))
+	fireEvent.click(screen.getByTestId('home-tab-settings'))
 }
 
 function enterUrlAndStartInteractiveDownload(): void {
@@ -97,7 +98,11 @@ function enterUrlAndStartInteractiveDownload(): void {
 
 describe('advanced network settings', () => {
 	it('renders and saves the playlist probe limit control', async () => {
-		render(<StepUrlInput />)
+		render(
+			<AppShell>
+				<StepUrlInput />
+			</AppShell>
+		)
 		openSettingsTab()
 
 		expect(screen.getByTestId('network-pacing-section')).toBeInTheDocument()
@@ -114,7 +119,11 @@ describe('advanced network settings', () => {
 	})
 
 	it('saves an edited filename template', async () => {
-		render(<StepUrlInput />)
+		render(
+			<AppShell>
+				<StepUrlInput />
+			</AppShell>
+		)
 		openSettingsTab()
 
 		fireEvent.change(screen.getByTestId('filename-template-input'), {target: {value: '{uploader} - {title}'}})
@@ -125,7 +134,11 @@ describe('advanced network settings', () => {
 	})
 
 	it('inserts a token when its chip is clicked', async () => {
-		render(<StepUrlInput />)
+		render(
+			<AppShell>
+				<StepUrlInput />
+			</AppShell>
+		)
 		openSettingsTab()
 
 		fireEvent.change(screen.getByTestId('filename-template-input'), {target: {value: ''}})
@@ -137,7 +150,11 @@ describe('advanced network settings', () => {
 	})
 
 	it('shows one preview when a template resolves identically for a single video and a playlist', async () => {
-		render(<StepUrlInput />)
+		render(
+			<AppShell>
+				<StepUrlInput />
+			</AppShell>
+		)
 		openSettingsTab()
 
 		fireEvent.change(screen.getByTestId('filename-template-input'), {target: {value: '{title} [{id}]'}})
@@ -152,7 +169,11 @@ describe('advanced network settings', () => {
 		// The whole point of the second preview: `{playlist_title}/` builds a folder
 		// for playlist items and none at all for a standalone video, and the user
 		// should see that before downloading rather than after.
-		render(<StepUrlInput />)
+		render(
+			<AppShell>
+				<StepUrlInput />
+			</AppShell>
+		)
 		openSettingsTab()
 
 		fireEvent.change(screen.getByTestId('filename-template-input'), {target: {value: '{playlist_title}/{title} [{id}]'}})
@@ -164,7 +185,11 @@ describe('advanced network settings', () => {
 	})
 
 	it('rejects {resolution} as a folder and explains why', async () => {
-		render(<StepUrlInput />)
+		render(
+			<AppShell>
+				<StepUrlInput />
+			</AppShell>
+		)
 		openSettingsTab()
 
 		fireEvent.change(screen.getByTestId('filename-template-input'), {target: {value: '{resolution}/{title}'}})
@@ -176,7 +201,11 @@ describe('advanced network settings', () => {
 	})
 
 	it('offers the playlist folder token as a chip', async () => {
-		render(<StepUrlInput />)
+		render(
+			<AppShell>
+				<StepUrlInput />
+			</AppShell>
+		)
 		openSettingsTab()
 
 		fireEvent.change(screen.getByTestId('filename-template-input'), {target: {value: ''}})
@@ -188,7 +217,11 @@ describe('advanced network settings', () => {
 	})
 
 	it('saves the global native audio preference', async () => {
-		render(<StepUrlInput />)
+		render(
+			<AppShell>
+				<StepUrlInput />
+			</AppShell>
+		)
 		openSettingsTab()
 
 		expect(screen.getByTestId('native-audio-preference')).toHaveTextContent('Compatible stereo')
@@ -201,7 +234,11 @@ describe('advanced network settings', () => {
 	})
 
 	it('saves the global HDR video preference, Auto by default', async () => {
-		render(<StepUrlInput />)
+		render(
+			<AppShell>
+				<StepUrlInput />
+			</AppShell>
+		)
 		openSettingsTab()
 
 		expect(screen.getByTestId('hdr-preference-auto')).toHaveAttribute('aria-pressed', 'true')
@@ -268,7 +305,11 @@ describe('advanced network settings', () => {
 describe('incomplete cookies config guard', () => {
 	it('shows cookie export help and the cookies.txt risk only in file mode', () => {
 		resetStore(buildSettings({cookiesMode: 'file'}))
-		render(<StepUrlInput />)
+		render(
+			<AppShell>
+				<StepUrlInput />
+			</AppShell>
+		)
 		openSettingsTab()
 
 		expect(screen.getByTestId('cookies-help-link')).toBeInTheDocument()
@@ -279,7 +320,11 @@ describe('incomplete cookies config guard', () => {
 
 	it.each(['explore', 'browser', 'off'] as const)('hides cookie export help and the cookies.txt risk in %s mode', cookiesMode => {
 		resetStore(buildSettings({cookiesMode, cookiesBrowser: 'firefox'}))
-		render(<StepUrlInput />)
+		render(
+			<AppShell>
+				<StepUrlInput />
+			</AppShell>
+		)
 		openSettingsTab()
 
 		expect(screen.queryByTestId('cookies-help-link')).not.toBeInTheDocument()
@@ -290,7 +335,11 @@ describe('incomplete cookies config guard', () => {
 
 	it('blocks fetch and opens a modal when file mode has no path', async () => {
 		resetStore(buildSettings({cookiesMode: 'file', cookiesPath: '   '}))
-		render(<StepUrlInput />)
+		render(
+			<AppShell>
+				<StepUrlInput />
+			</AppShell>
+		)
 
 		enterUrlAndStartInteractiveDownload()
 
@@ -302,7 +351,11 @@ describe('incomplete cookies config guard', () => {
 
 	it('blocks fetch and opens a modal when browser mode has no browser', async () => {
 		resetStore(buildSettings({cookiesMode: 'browser'}))
-		render(<StepUrlInput />)
+		render(
+			<AppShell>
+				<StepUrlInput />
+			</AppShell>
+		)
 
 		enterUrlAndStartInteractiveDownload()
 
@@ -313,7 +366,11 @@ describe('incomplete cookies config guard', () => {
 
 	it('opens the Advanced cookies section from the modal primary action', async () => {
 		resetStore(buildSettings({cookiesMode: 'file', cookiesPath: ''}))
-		render(<StepUrlInput />)
+		render(
+			<AppShell>
+				<StepUrlInput />
+			</AppShell>
+		)
 
 		enterUrlAndStartInteractiveDownload()
 		expect(screen.queryByTestId('profiles-settings-tab')).not.toBeInTheDocument()
@@ -329,7 +386,11 @@ describe('incomplete cookies config guard', () => {
 
 	it('clears the dialog issue when dismissed via Cancel and re-blocks submit until config is fixed', async () => {
 		resetStore(buildSettings({cookiesMode: 'file', cookiesPath: ''}))
-		render(<StepUrlInput />)
+		render(
+			<AppShell>
+				<StepUrlInput />
+			</AppShell>
+		)
 
 		enterUrlAndStartInteractiveDownload()
 
@@ -353,7 +414,11 @@ describe('incomplete cookies config guard', () => {
 
 	it('clears the dialog issue when dismissed via ESC and keeps submit blocked', async () => {
 		resetStore(buildSettings({cookiesMode: 'browser'}))
-		render(<StepUrlInput />)
+		render(
+			<AppShell>
+				<StepUrlInput />
+			</AppShell>
+		)
 
 		enterUrlAndStartInteractiveDownload()
 

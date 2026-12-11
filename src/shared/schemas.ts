@@ -33,6 +33,12 @@ export const FORMAT_MODES = formatModeSchema.options
 // Single source for the wizard step list — previously duplicated by hand as
 // `WizardStep` (renderer store/types.ts), `WizardStepName` (shared/types.ts,
 // crosses the logStep IPC boundary) and `WIZARD_STEPS` (wizardStepGraph.ts).
+// The home screen's destinations, which the navigation rail lists. Here
+// rather than beside the rail because the store routes to them too, and a
+// store that imports from a component is the wrong way round.
+export const profilesTabSchema = z.enum(['download', 'explore', 'queue', 'profiles', 'settings'])
+export type ProfilesTab = z.infer<typeof profilesTabSchema>
+
 export const wizardStepNameSchema = z.enum(['url', 'playlistItems', 'playlistPresets', 'playlistProfiles', 'formats', 'sponsorblock', 'output', 'folder', 'confirm', 'error'])
 export type WizardStepName = z.infer<typeof wizardStepNameSchema>
 

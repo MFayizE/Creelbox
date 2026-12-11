@@ -108,7 +108,7 @@ function toolbarButton(page: Page, name: 'Back' | 'Forward') {
 }
 
 async function leaveExplore(page: Page): Promise<void> {
-	await page.getByRole('tab', {name: 'Settings'}).click()
+	await page.getByTestId('home-tab-settings').click()
 	await expect(page.getByTestId('explore-viewport')).toHaveCount(0)
 }
 

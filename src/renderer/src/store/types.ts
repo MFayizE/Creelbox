@@ -51,7 +51,7 @@ import type {
 	WizardStepName
 } from '@shared/types.js'
 import type {Result} from '@shared/result.js'
-import type {AudioSelection, ExploreSearchEngine, FormatMode, QuickProbeTake, VideoCodecFilter, VideoFileType, WizardMediaKind} from '@shared/schemas.js'
+import type {AudioSelection, ExploreSearchEngine, FormatMode, QuickProbeTake, VideoCodecFilter, VideoFileType, WizardMediaKind, ProfilesTab} from '@shared/schemas.js'
 import type {FitNotice} from '@shared/profileSelection.js'
 import type {SelectionOrder} from '@shared/selectionOrder.js'
 import type {VideoPartFields} from '@shared/videoPart.js'
@@ -399,6 +399,7 @@ export interface WizardDialogsSlice {
 	setAdvancedAutoOpen: (open: boolean, target?: AdvancedSettingsTarget) => void
 	cancelMixedPrompt: () => void
 	dismissCookiesConfigDialog: () => void
+	openHomeTab: (tab: ProfilesTab) => void
 	openSettings: () => void
 	openAdvancedSettings: (target: AdvancedSettingsTarget) => void
 }
@@ -464,6 +465,9 @@ export interface UiSlice {
 	// The hardware backdrop failed at runtime (context lost, shader rejected), so
 	// a style that needs it renders as the base style until restart.
 	aboutDialogOpen: boolean
+	// Lifted out of App so the Settings screen can open it: the feedback
+	// button moved there when the control footer was retired.
+	feedbackDialogOpen: boolean
 	exploreAddressHint: ExploreAddressHint | null
 	// The Explore browser is on screen (its tab is active, past the first-run notice).
 	exploreBrowsing: boolean
@@ -474,6 +478,7 @@ export interface UiSlice {
 	setUiZoom: (zoom: number) => void
 	setUiTheme: (theme: UiTheme) => void
 	setAboutDialogOpen: (open: boolean) => void
+	setFeedbackDialogOpen: (open: boolean) => void
 	setExploreAddressHint: (hint: ExploreAddressHint | null) => void
 	setExploreBrowsing: (browsing: boolean) => void
 	takeExplorePendingAddress: () => string | null

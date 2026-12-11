@@ -341,6 +341,36 @@ body {
 	background: var(--surface-raised);
 }
 
+/* The rest of the Console chassis. The top bar and the status strip carry the
+   same raised surface as the rail, so the work column reads as a panel inset
+   into the window, which is what the prototype draws. */
+.console-top,
+.console-status {
+	background: var(--surface-raised);
+}
+.console-count {
+	background: color-mix(in srgb, var(--primary) 14%, transparent);
+	color: var(--muted-foreground);
+	letter-spacing: 0.04em;
+}
+.console-status {
+	color: var(--muted-foreground);
+}
+/* Lit while anything is queued or running, grey when the app is at rest. A
+   colour alone would be the only signal, so the strip says it in words too.
+   Deliberately not --color-status-info, which the Explore "New" dot above
+   also names: that custom property is defined nowhere, so it resolves to
+   nothing. Left alone here -- it is a separate bug, not this change's. */
+.console-status-dot {
+	background: var(--primary);
+}
+.console-status-dot-idle {
+	background: var(--border);
+}
+.console-rail [data-rail-destination]:hover {
+	color: var(--foreground);
+}
+
 .console-rail .explore-new-dot {
 	background: var(--color-status-info);
 }
@@ -349,7 +379,7 @@ body {
    raised surface. The active marker is the Tabs primitive's own -- vertical
    orientation already puts it on the inline end -- so all this adds is the
    filled shape behind a destination and the pulse on a working queue. */
-.console-rail [data-slot='tabs-trigger']::before {
+.console-rail [data-rail-destination]::before {
 	content: '';
 	position: absolute;
 	inset: 0;
@@ -360,12 +390,12 @@ body {
 	transition: opacity 140ms ease;
 }
 
-.console-rail [data-slot='tabs-trigger']:hover::before,
-.console-rail [data-slot='tabs-trigger']:focus-visible::before {
+.console-rail [data-rail-destination]:hover::before,
+.console-rail [data-rail-destination]:focus-visible::before {
 	opacity: 1;
 }
 
-.console-rail [data-slot='tabs-trigger'][data-active]::before {
+.console-rail [data-rail-destination][data-active]::before {
 	opacity: 1;
 	background: color-mix(in srgb, var(--primary) 14%, transparent);
 }

@@ -23,7 +23,7 @@ async function settleAnimations(page: Page): Promise<void> {
 
 async function openQueueScenario(page: Page, scenario: string): Promise<void> {
 	await openScenario(page, scenario)
-	await page.getByRole('tab', {name: /^downloads/i}).click()
+	await page.getByTestId('home-tab-queue').click()
 	await expect(page.getByTestId('queue-manager-tab')).toBeVisible()
 }
 
@@ -169,7 +169,7 @@ test('on a wide window the URL tab keeps the wizard width while Downloads grows 
 	const urlPanel = await page.getByTestId('profiles-download-panel').boundingBox()
 	expect(urlPanel?.width).toBeLessThanOrEqual(72 * 16)
 
-	await page.getByRole('tab', {name: /^downloads/i}).click()
+	await page.getByTestId('home-tab-queue').click()
 	await settleAnimations(page)
 	const queuePanel = await page.getByTestId('queue-manager-tab').boundingBox()
 	expect(queuePanel?.width).toBeGreaterThan(92 * 16)

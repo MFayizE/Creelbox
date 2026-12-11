@@ -221,7 +221,7 @@ test('Explore view is created only after the notice, isolated, hidden under dial
 			await expect.poll(async () => (await viewFacts(app)).visible, POLL).toBe(true)
 
 			expect((await viewFacts(app)).children).toBe(1)
-			await page.getByRole('tab', {name: 'Settings'}).click()
+			await page.getByTestId('home-tab-settings').click()
 			const enabled = page.getByTestId('explore-settings-enabled')
 			await expect(enabled).toBeChecked()
 			await enabled.click()
@@ -334,7 +334,7 @@ test('Explore view follows the main window zoom and is muted off the Explore tab
 						.toBe(true)
 				}
 
-				await page.getByRole('tab', {name: 'Settings'}).click()
+				await page.getByTestId('home-tab-settings').click()
 				await expect.poll(async () => (await zoomFacts(app)).muted, POLL).toBe(true)
 			}
 		)
