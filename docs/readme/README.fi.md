@@ -54,7 +54,7 @@ Jos Creelbox säästää aikaasi, ⭐ auttaa muita löytämään sen.
 
 Kirjaudu kerran kullekin sivustolle ladataksesi sisältöä, johon tililläsi on pääsy, kuten yksityisiä videoita sekä Katso myöhemmin- ja Tykätyt videot -listoja. Evästeitä ei tarvitse viedä. [Lisätietoja Tutki-välilehdestä](#why-explore).
 
-_Päivitetty viimeksi: 2026-12-10._
+_Päivitetty viimeksi: 2026-12-11._
 
 > 🌐 Tämä käännös on tehty tekoälyn avulla. [Englanninkielinen README](../../README.md) on ensisijainen lähde. Löysitkö virheen? [Avaa PR](../../../../pulls).
 
@@ -99,7 +99,7 @@ _Päivitetty viimeksi: 2026-12-10._
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Profile-editor-screenshot.webp" alt="Creelbox — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Profiilieditori</b><br/>Säädä profiilia: tiedostotyyppi, tarkkuus, tekstitykset, kohde, tiedostonimen malli ja paljon muuta</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-and-styles-screenshot.webp" alt="Creelbox — the main screen in dark and light, with the Aurora glass style on top and the Minimal solid style below" width="760" /><br/><sub><b>Tumma tai vaalea, lasi tai tasainen</b><br/>Neljä ulkoasua: lasipaneeleja liikkuvan taivaan päällä tai rauhallisia tasaisia pintoja, kumpikin tummana ja vaaleana</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-screenshot.webp" alt="Creelbox — the main screen side by side in dark and light" width="760" /><br/><sub><b>Tumma tai vaalea, lasi tai tasainen</b><br/>Neljä ulkoasua: lasipaneeleja liikkuvan taivaan päällä tai rauhallisia tasaisia pintoja, kumpikin tummana ja vaaleana</sub></td>
   </tr>
   <tr>
     <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="Creelboxn yleinen lataus-pikanäppäin — Ctrl+Shift+D Windowsissa ja Linuxissa, Cmd+Shift+D macOS:ssä, lähettää kopioidun linkin suoraan latausjonoon" width="760" /></picture><br/><sub><b>Yleinen lataus-pikanäppäin</b><br/>Kopioi linkki mistä tahansa, paina kerran — se päätyy jonoon ja alkaa latautua</sub></td>

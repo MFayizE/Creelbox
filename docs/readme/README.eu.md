@@ -54,7 +54,7 @@ Creelbox-k denbora aurrezten badizu, ⭐ batek besteei aurkitzen laguntzen die.
 
 Hasi saioa behin gune bakoitzean zure kontuak atzi dezakeen edukia deskargatzeko, bideo pribatuak eta Geroago ikusteko eta Gustuko dituzun bideoak zerrendak barne. Ez dago cookie-ak esportatu beharrik. [Esploraturi buruz gehiago](#why-explore).
 
-_Azken eguneratzea: 2026-12-10._
+_Azken eguneratzea: 2026-12-11._
 
 > 🌐 Itzulpen hau adimen artifizialaren laguntzaz egin da. [README ingelesa](../../README.md) da iturri nagusia. Akatsen bat aurkitu duzu? [Ireki PR bat](../../../../pulls).
 
@@ -99,7 +99,7 @@ _Azken eguneratzea: 2026-12-10._
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Profile-editor-screenshot.webp" alt="Creelbox — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Profil-editorea</b><br/>Doitu profil bat: fitxategi-mota, bereizmena, azpitituluak, helburua, fitxategi-izenaren txantiloia eta gehiago</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-and-styles-screenshot.webp" alt="Creelbox — the main screen in dark and light, with the Aurora glass style on top and the Minimal solid style below" width="760" /><br/><sub><b>Iluna edo argia, beira edo solidoa</b><br/>Lau itxura aukeran: beirazko panelak zeru higikor baten gainean edo gainazal solido lasaiak, bakoitza ilunean eta argian</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-screenshot.webp" alt="Creelbox — the main screen side by side in dark and light" width="760" /><br/><sub><b>Iluna edo argia, beira edo solidoa</b><br/>Lau itxura aukeran: beirazko panelak zeru higikor baten gainean edo gainazal solido lasaiak, bakoitza ilunean eta argian</sub></td>
   </tr>
   <tr>
     <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="Creelbox-ren deskarga-lasterbide globala — Ctrl+Shift+D Windows eta Linux-en, Cmd+Shift+D macOS-en, kopiatutako esteka zuzenean deskarga-ilarara bidaliz" width="760" /></picture><br/><sub><b>Deskarga-lasterbide globala</b><br/>Kopiatu esteka bat edonon, sakatu behin — ilaran sartzen da eta deskargatzen hasten da</sub></td>

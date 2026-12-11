@@ -639,10 +639,7 @@ export function applyElectronLauncherEnv(env: NodeJS.ProcessEnv, options: Launch
 	childEnv.YTDLP_MCP_UNREDACTED ??= '1'
 
 	if (options.gpu === 'force') childEnv.CREELBOX_GPU_MODE = 'force'
-	if (options.gpu === 'swiftshader') {
-		childEnv.CREELBOX_GPU_MODE = 'swiftshader'
-		childEnv.CREELBOX_BACKDROP_SOFTWARE = '1'
-	}
+	if (options.gpu === 'swiftshader') childEnv.CREELBOX_GPU_MODE = 'swiftshader'
 
 	return childEnv
 }

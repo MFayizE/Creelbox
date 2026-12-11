@@ -54,7 +54,7 @@ Dacă Creelbox vă economisește timp, un ⭐ îi ajută pe alții să-l găseas
 
 Conectați-vă o singură dată pe fiecare site pentru a descărca conținut la care contul dvs. are acces — inclusiv videoclipuri private și listele Redă mai târziu și Videoclipurile apreciate. Fără export de cookie-uri. [Mai multe despre Explorare](#why-explore).
 
-_Ultima actualizare: 2026-12-10._
+_Ultima actualizare: 2026-12-11._
 
 > 🌐 Această traducere a fost realizată cu sprijinul IA. [README-ul în engleză](../../README.md) este sursa de referință. Ați găsit o greșeală? [Deschideți un PR](../../../../pulls).
 
@@ -99,7 +99,7 @@ _Ultima actualizare: 2026-12-10._
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Profile-editor-screenshot.webp" alt="Creelbox — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Editorul de profil</b><br/>Reglați un profil: tipul de fișier, rezoluția, subtitrările, destinația, șablonul de nume de fișier și altele</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-and-styles-screenshot.webp" alt="Creelbox — the main screen in dark and light, with the Aurora glass style on top and the Minimal solid style below" width="760" /><br/><sub><b>Întunecat sau luminos, sticlă sau plin</b><br/>Patru aspecte la alegere: panouri de sticlă peste un cer în mișcare sau suprafețe pline, discrete, fiecare în variantă întunecată și luminoasă</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-screenshot.webp" alt="Creelbox — the main screen side by side in dark and light" width="760" /><br/><sub><b>Întunecat sau luminos, sticlă sau plin</b><br/>Patru aspecte la alegere: panouri de sticlă peste un cer în mișcare sau suprafețe pline, discrete, fiecare în variantă întunecată și luminoasă</sub></td>
   </tr>
   <tr>
     <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="Comanda rapidă globală de descărcare Creelbox — Ctrl+Shift+D în Windows și Linux, Cmd+Shift+D în macOS, trimițând linkul copiat direct în coada de descărcare" width="760" /></picture><br/><sub><b>Comandă rapidă globală de descărcare</b><br/>Copiați un link oriunde, apăsați o dată — ajunge în coadă și începe să se descarce</sub></td>

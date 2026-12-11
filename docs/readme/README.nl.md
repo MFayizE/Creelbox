@@ -54,7 +54,7 @@ Bespaart Creelbox je tijd? Met een ⭐ help je anderen het te vinden.
 
 Meld je één keer aan op elke site om inhoud te downloaden waartoe je account toegang heeft, waaronder privévideo’s en de lijsten Later bekijken en Video's die ik leuk vind. Je hoeft geen cookies te exporteren. [Meer over Verkennen](#why-explore).
 
-_Laatst bijgewerkt: 2026-12-10._
+_Laatst bijgewerkt: 2026-12-11._
 
 > 🌐 Deze vertaling is tot stand gekomen met behulp van AI. De [Engelse README](../../README.md) is de leidende bron. Een fout gevonden? [Open een PR](../../../../pulls).
 
@@ -99,7 +99,7 @@ _Laatst bijgewerkt: 2026-12-10._
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Profile-editor-screenshot.webp" alt="Creelbox — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Profieleditor</b><br/>Stem een profiel af: bestandstype, resolutie, ondertitels, bestemming, sjabloon voor bestandsnaam en meer</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-and-styles-screenshot.webp" alt="Creelbox — the main screen in dark and light, with the Aurora glass style on top and the Minimal solid style below" width="760" /><br/><sub><b>Donker of licht, glas of effen</b><br/>Vier uiterlijken om uit te kiezen: glazen panelen boven een bewegende hemel of rustige effen vlakken, elk in donker en licht</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-screenshot.webp" alt="Creelbox — the main screen side by side in dark and light" width="760" /><br/><sub><b>Donker of licht, glas of effen</b><br/>Vier uiterlijken om uit te kiezen: glazen panelen boven een bewegende hemel of rustige effen vlakken, elk in donker en licht</sub></td>
   </tr>
   <tr>
     <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="Algemene downloadsneltoets van Creelbox — Ctrl+Shift+D op Windows en Linux, Cmd+Shift+D op macOS, die de gekopieerde link direct in de downloadwachtrij zet" width="760" /></picture><br/><sub><b>Algemene downloadsneltoets</b><br/>Kopieer overal een link, druk één keer — hij komt in de wachtrij en begint met downloaden</sub></td>

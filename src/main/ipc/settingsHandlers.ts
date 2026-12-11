@@ -100,7 +100,7 @@ export function registerSettingsHandlers(deps: SettingsHandlerDeps): void {
 		if (data.common?.uiTheme !== undefined) {
 			onThemeChanged?.(data.common.uiTheme)
 		}
-		if (data.common?.uiStyle !== undefined || data.common?.uiTheme !== undefined || data.common?.limitRate !== undefined) {
+		if (data.common?.uiTheme !== undefined || data.common?.limitRate !== undefined) {
 			onMenuStateChanged?.()
 		}
 		return ok(updated)

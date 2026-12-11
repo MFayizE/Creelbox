@@ -5,7 +5,7 @@ import type {AppSettings} from '@shared/types.js'
 // picks are newer than what the read returns. Recording the picks themselves,
 // not a before/after diff, keeps one that happens to equal the store's starting
 // value, or that goes A → B → A.
-export type StartupPicks = Partial<Pick<AppSettings['common'], 'language' | 'uiTheme' | 'uiStyle'>>
+export type StartupPicks = Partial<Pick<AppSettings['common'], 'language' | 'uiTheme'>>
 
 let picks: StartupPicks | null = null
 

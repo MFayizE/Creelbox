@@ -1,7 +1,6 @@
 import {app, nativeTheme, type BrowserWindow} from 'electron'
 import type {SupportedLang} from '@shared/i18n/types.js'
 import {currentRuntimeFacts, describeSessionContext} from '@main/utils/sessionContext.js'
-import type {GraphicsPolicy} from '@shared/types.js'
 import type {DownloadService} from '@main/services/DownloadService.js'
 import type {ProbeService} from '@main/services/ProbeService.js'
 import type {BinaryManager} from '@main/services/BinaryManager.js'
@@ -51,7 +50,6 @@ export interface IpcDependencies {
 	launchGate: Pick<LaunchGate, 'snapshot' | 'onChange' | 'allowOnce' | 'routeChanged'>
 	probeSlots: ProbeSlots
 	suspectSignIns: Pick<SuspectSignIns, 'list' | 'useAgain' | 'onChange'>
-	graphicsPolicyProvider: () => Promise<GraphicsPolicy>
 	intakeService: IntakeService
 	// Rebuilds the native application menu (macOS) after a language, style, theme, or speed-limit change.
 	refreshAppMenu?: () => void
@@ -64,10 +62,10 @@ let activeQueueBridge: QueueEventBridge | null = null
 let activeProbeBridge: ProbeEventBridge | null = null
 
 export function registerIpcHandlers(deps: IpcDependencies): void {
-	const {mainWindow, downloadService, probeService, settingsStore, queueService, binaryManager, tokenService, languageRef, clipboardWatcher, hotkeyService, playlistManifestStore, exploreView, launchGate, probeSlots, suspectSignIns, graphicsPolicyProvider, intakeService, refreshAppMenu, warmupObserver} = deps
+	const {mainWindow, downloadService, probeService, settingsStore, queueService, binaryManager, tokenService, languageRef, clipboardWatcher, hotkeyService, playlistManifestStore, exploreView, launchGate, probeSlots, suspectSignIns, intakeService, refreshAppMenu, warmupObserver} = deps
 
 	const warmupService = new WarmupService({binaryManager, tokenService, window: mainWindow, observer: warmupObserver})
-	registerAppHandlers({warmupService, binaryManager, languageRef, graphicsPolicyProvider, onLanguageChanged: refreshAppMenu})
+	registerAppHandlers({warmupService, binaryManager, languageRef, onLanguageChanged: refreshAppMenu})
 	registerWindowHandlers(mainWindow)
 	registerDownloadHandlers({downloadService, probeService, settingsStore})
 	registerSettingsHandlers({

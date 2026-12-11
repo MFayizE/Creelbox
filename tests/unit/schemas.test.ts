@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vite-plus/test'
 import {queueArraySchema} from '@shared/queueItemSchema.js'
-import {audioConvertSchema, MAX_SUBTITLE_LANGUAGES, updateSettingsSchema, PLAYLIST_VIDEO_TIERS, probeSchema, FILENAME_TEMPLATE_MAX, UI_STYLES} from '@shared/schemas.js'
+import {audioConvertSchema, MAX_SUBTITLE_LANGUAGES, updateSettingsSchema, PLAYLIST_VIDEO_TIERS, probeSchema, FILENAME_TEMPLATE_MAX} from '@shared/schemas.js'
 import {startDownloadSchema} from '@shared/preparedJob.js'
 import {DEFAULTS} from '@shared/constants.js'
 
@@ -240,13 +240,20 @@ describe('updateSettingsSchema — common.filenameTemplate', () => {
 	})
 })
 
-describe('updateSettingsSchema — common.uiStyle', () => {
-	it.each(UI_STYLES)('accepts uiStyle=%s', value => {
-		expect(updateSettingsSchema.safeParse({common: {uiStyle: value}}).success).toBe(true)
+// The app no longer has a style picker. `commonSettingsPatchSchema` is not
+// strict on purpose (see the note beside it), so a stale caller naming the
+// retired key has it dropped rather than losing the rest of its patch.
+describe('updateSettingsSchema — the retired common.uiStyle', () => {
+	it('drops uiStyle and keeps the rest of the patch', () => {
+		const parsed = updateSettingsSchema.safeParse({common: {uiStyle: 'aurora', language: 'de'}})
+		expect(parsed.success).toBe(true)
+		if (!parsed.success) return
+		expect(parsed.data.common?.language).toBe('de')
+		expect(parsed.data.common && 'uiStyle' in parsed.data.common).toBe(false)
 	})
 
-	it('rejects an unknown style', () => {
-		expect(updateSettingsSchema.safeParse({common: {uiStyle: 'neon'}}).success).toBe(false)
+	it('rejects a patch whose only field was the retired style', () => {
+		expect(updateSettingsSchema.safeParse({common: {uiStyle: 'aurora'}}).success).toBe(false)
 	})
 })
 

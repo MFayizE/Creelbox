@@ -103,8 +103,6 @@
 		"test:browser": "bun scripts/dev-env.ts run browser-test",
 		"test:browser:smoke": "bun scripts/dev-env.ts run browser-smoke",
 		"screenshots:readme": "bun scripts/dev-env.ts run screenshots",
-		"profile:backdrop": "node scripts/profile-backdrop.mjs",
-		"profile:backdrop:weak": "node scripts/profile-backdrop.mjs --weak-cpu --quick",
 		"build:readme": "node readme-src/banners.mjs --check && bun readme-src/build.mjs",
 		"check:readme": "node readme-src/banners.mjs --check && bun readme-src/build.mjs --strict",
 		"i18n:extract": "bun scripts/i18n-catalog.ts extract",

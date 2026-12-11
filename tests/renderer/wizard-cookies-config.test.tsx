@@ -8,15 +8,13 @@ import {useAppStore} from '@renderer/store/useAppStore.js'
 import {buildMockAppApi} from '../shared/mockAppApi.js'
 import {defaultAppSettings} from '@shared/constants.js'
 import type {AppApi, SettingsPatch} from '@shared/api.js'
-import type {AppSettings, GraphicsPolicy} from '@shared/types.js'
+import type {AppSettings} from '@shared/types.js'
 import {ok} from '../shared/fixtures.js'
 
 const SINGLE_URL = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
 const MIXED_URL = `${SINGLE_URL}&list=PLrAXtmErZgOeiKm4sgNOknGvNjby9efdf`
 
 let mockApi: AppApi
-
-const WEBGL_BLOCKED_GRAPHICS_POLICY: GraphicsPolicy = {backdrop: {webglBlocked: true, softwareWebglAllowed: false, fallbackReason: 'gpu-feature-disabled'}}
 
 function buildSettings(common: Partial<AppSettings['common']> = {}): AppSettings {
 	const base = defaultAppSettings('/tmp')
@@ -71,10 +69,7 @@ function resetStore(settings: AppSettings): void {
 		playlistIsMultiVideo: false,
 		cookiesConfigDialogIssue: null,
 		playlistSelection: null,
-		queue: [],
-		graphicsPolicy: null,
-		uiStyle: 'aurora',
-		backdropFailed: false
+		queue: []
 	})
 }
 
@@ -217,41 +212,6 @@ describe('advanced network settings', () => {
 		await waitFor(() => {
 			expect(mockApi.settings.update).toHaveBeenCalledWith({common: {hdrPreference: 'hdr'}})
 		})
-	})
-
-	it('lists every style and saves the one picked', async () => {
-		render(<StepUrlInput />)
-		openSettingsTab()
-
-		const options = within(screen.getByTestId('profiles-settings-style')).getAllByRole('button')
-		expect(options.map(option => option.textContent)).toEqual([expect.stringContaining('Aurora'), expect.stringContaining('Minimal')])
-		expect(screen.getByTestId('profiles-settings-style-aurora')).toHaveAttribute('aria-pressed', 'true')
-		expect(screen.queryByTestId('profiles-settings-style-fallback')).not.toBeInTheDocument()
-
-		fireEvent.click(screen.getByTestId('profiles-settings-style-minimal'))
-		await waitFor(() => {
-			expect(mockApi.settings.update).toHaveBeenCalledWith({common: {uiStyle: 'minimal'}})
-		})
-		expect(useAppStore.getState().uiStyle).toBe('minimal')
-	})
-
-	it('explains why a style that needs the GPU is showing the base style instead', async () => {
-		useAppStore.setState({graphicsPolicy: WEBGL_BLOCKED_GRAPHICS_POLICY})
-
-		render(<StepUrlInput />)
-		openSettingsTab()
-
-		expect(screen.getByTestId('profiles-settings-style-fallback')).toHaveTextContent("Aurora needs graphics acceleration, which isn't available right now, so Creelbox is showing Minimal.")
-		expect(screen.getByTestId('profiles-settings-style-aurora')).toHaveAttribute('aria-pressed', 'true')
-	})
-
-	it('shows no fallback notice for a style that needs no GPU', async () => {
-		useAppStore.setState({graphicsPolicy: WEBGL_BLOCKED_GRAPHICS_POLICY, uiStyle: 'minimal'})
-
-		render(<StepUrlInput />)
-		openSettingsTab()
-
-		expect(screen.queryByTestId('profiles-settings-style-fallback')).not.toBeInTheDocument()
 	})
 
 	it('mixed URL dialog shows the load limit inside the list option and changes it inline', async () => {

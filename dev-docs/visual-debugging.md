@@ -8,7 +8,6 @@ How to look at Creelbox's UI: the browser-mock renderer, the real Electron rende
 | `src/renderer/src/browserMock.ts` | `window.appApi` stub for `browser-mock` mode |
 | `src/renderer/src/dev/browserMockScenarios.ts` | Scenario Workbench states (`?scenario=<id>`) |
 | `src/renderer/src/dev/probeSources/` | Real probes of many sites; the "Real sites" group (`?scenario=source-<id>`) |
-| `src/renderer/src/components/layout/background/` | `AppBackdrop`, `CanvasSceneHost`, scene fallbacks |
 
 ## Renderer and Electron
 
@@ -98,25 +97,21 @@ console.log({url: page.url(), title: await page.title()})
 await browser.close()
 ```
 
-## Electron GPU / Backdrop debugging
+## Electron GPU debugging
 
-`bun run dev:mock` proves renderer visuals in the browser, **not** Electron GPU behavior. Host Chrome can show the WebGL backdrop while `bun run dev` falls back because Electron runs inside the VM / Electron Chromium stack.
+`bun run dev:mock` proves renderer visuals in the browser, **not** Electron GPU behavior: host Chrome and Electron inside the VM do not get the same GPU stack.
+
+Creelbox no longer draws a WebGL backdrop (ADR 0023), so none of this gates the look any more. It still matters for compositing, video and startup on machines with a broken or absent GL backend.
 
 When Electron logs `webgl: disabled_off` and `glImplementationParts: '(gl=none,angle=none)'`, the renderer has no usable GL/ANGLE backend. If `bun run gpu:probe:force` still reports the same values, do not keep tweaking `ignore-gpu-blocklist` — the blocker is VM/driver/sandbox level.
-
-Use the probes before changing backdrop code:
 
 ```bash
 bun run gpu:probe          # Electron default GPU status
 bun run gpu:probe:force    # adds ignore-gpu-blocklist + enable-gpu-rasterization
 bun run gpu:probe:swiftshader # forces SwiftShader and checks a real hidden WebGL canvas
-bun run profile:backdrop     # browser-side FPS / fallback profiler
-bun run profile:backdrop:weak # forced software + 2 reported cores + 4x CPU throttle
 ```
 
-On the Ubuntu VMware dev VM observed on 2026-06-09, Xorg had VMware DRI2/DRI3 direct rendering enabled, but Electron/Chrome still logged `MESA-LOADER: failed to open dri_gbm.so: Permission denied` and `WebGL1 blocklisted`. `gpu:probe:force` stayed `gl=none`, while `gpu:probe:swiftshader` enabled WebGL through `ANGLE ... SwiftShader`. Use `bun run dev:swiftshader` only for VM visual iteration; it is CPU WebGL and intentionally opt-in via `CREELBOX_BACKDROP_SOFTWARE=1`.
-
-Backdrop availability is adaptive, not screenshot-based: `AppBackdrop` draws the scene for the painted style and color scheme, and `CanvasSceneHost` probes WebGL on a scratch canvas first, rejecting software renderers unless `backdropSoftware=1` / `CREELBOX_BACKDROP_SOFTWARE=1` opts in. When WebGL is unavailable or rejected, or the main-process graphics policy blocks it, or the context is lost, the host reports it and the app paints the base style (Minimal) instead; there is no CSS imitation of the backdrop (DESIGN.md §8, the Hardware-Or-Base Rule, ADR 0009). In browser-mock, preview a style with `?style=aurora|minimal` and the blocked-GPU fallback with `?gpu=blocked`. Use `backdropDebug=1` or `localStorage.backdropDebug = '1'` to log the decisions.
+On the Ubuntu VMware dev VM observed on 2026-06-09, Xorg had VMware DRI2/DRI3 direct rendering enabled, but Electron/Chrome still logged `MESA-LOADER: failed to open dri_gbm.so: Permission denied` and `WebGL1 blocklisted`. `gpu:probe:force` stayed `gl=none`, while `gpu:probe:swiftshader` enabled WebGL through `ANGLE ... SwiftShader`. Use `bun run dev:swiftshader` only for VM iteration; it is CPU WebGL.
 
 If testing Electron sandbox as the GPU blocker, the local Electron helper may need setuid before `bun run gpu:probe:sandbox` / `bun run dev:sandbox`:
 

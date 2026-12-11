@@ -221,9 +221,9 @@ export const en = {
   feat_workflow_17:
     "**Size and Missing in Downloads** — a sortable **Size** column shows how much space each download takes, and **Missing** flags files moved or deleted outside Creelbox",
   feat_workflow_18:
-    "**Aurora or Minimal, dark or light** — glass panels over a moving sky, or quiet solid surfaces; switch from the footer. Computers without graphics acceleration get Minimal automatically",
+    "**Dark or light** — quiet, solid surfaces either way; follow your system or pick one from the footer",
   feat_workflow_19:
-    "**Mac menu bar** — on macOS, open Settings (`Cmd+,`), set the download speed limit, switch style and theme, and open logs or save a diagnostics file from the menu bar",
+    "**Mac menu bar** — on macOS, open Settings (`Cmd+,`), set the download speed limit, switch theme, and open logs or save a diagnostics file from the menu bar",
   feat_workflow_20:
     "**Change a profile from any download** — tweak a download, then update the profile it started from (with a preview of what changes) or save the settings as a new profile. Switching profile asks whether to keep your edits",
   feat_post_h3: "Subtitles & post-processing",
@@ -274,7 +274,7 @@ export const en = {
   shot12_cap:
     "<b>Profile editor</b><br/>Tune a profile: file type, resolution, subtitles, destination, filename template and more",
   shot13_cap:
-    "<b>Dark or light, glass or solid</b><br/>Four looks to choose from: glass panels over a moving sky or quiet solid surfaces, each in dark and light",
+    "<b>Dark or light</b><br/>One quiet, solid look, in the theme you prefer — or whichever your system is set to",
   shot14_cap:
     "<b>8K HDR at 60 fps</b><br/>Every resolution, codec and HDR stream a video offers, side by side",
   dl_platform_col: "Platform",

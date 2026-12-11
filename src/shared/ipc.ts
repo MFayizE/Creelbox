@@ -1,7 +1,6 @@
 export const IPC_CHANNELS = {
 	appWarmUp: 'app:warmUp',
 	appCancelWarmup: 'app:cancelWarmup',
-	appGetGraphicsPolicy: 'app:getGraphicsPolicy',
 	appInstallYtDlpHomebrew: 'app:installYtDlpHomebrew',
 	appInstallYtDlpWinget: 'app:installYtDlpWinget',
 	appInstallFfmpegHomebrew: 'app:installFfmpegHomebrew',

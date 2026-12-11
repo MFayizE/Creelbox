@@ -1,20 +1,13 @@
 import {useEffect, type ReactNode} from 'react'
 import {useShallow} from 'zustand/react/shallow'
 import {useTranslation} from 'react-i18next'
-import {AlertTriangle} from 'lucide-react'
-import {UI_STYLES, uiStyleSchema} from '@shared/schemas.js'
-import {BASE_STYLE, STYLES} from '../../styles/registry.js'
-import {selectBackdropAvailability} from '../../store/uiSlice.js'
 import {useAppStore} from '../../store/useAppStore.js'
 import type {AdvancedSettingsTarget} from '../../store/types.js'
-import {Alert, AlertDescription} from '../ui/alert.js'
 import {Card} from '../ui/card.js'
 import {Field, FieldContent, FieldDescription, FieldGroup, FieldLabel, FieldTitle} from '../ui/field.js'
 import {InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput} from '../ui/input-group.js'
-import {ToggleGroup} from '../ui/toggle-group.js'
 import {SettingSwitch} from '../shared/SettingSwitch.js'
 import {Panel} from '../shared/Panel.js'
-import {OptionCard} from '../shared/OptionCard.js'
 import {HotkeySettingsSection} from './HotkeySettingsSection.js'
 import {PlaylistProbeLimitSelector} from './PlaylistProbeLimitSelector.js'
 import {ExploreSettingsPanel} from '../explore/ExploreSettingsPanel.js'
@@ -37,8 +30,6 @@ export function DownloadProfilesSettingsTab(): ReactNode {
 			</Panel>
 
 			<BehaviorSettingsPanel />
-
-			<StyleSettingsPanel />
 		</Card>
 	)
 }
@@ -102,44 +93,5 @@ function ProxyUrlField(): ReactNode {
 				</InputGroupAddon>
 			</InputGroup>
 		</Field>
-	)
-}
-
-function StyleSettingsPanel(): ReactNode {
-	const {t} = useTranslation()
-	const {uiStyle, setUiStyle} = useAppStore(useShallow(state => ({uiStyle: state.uiStyle, setUiStyle: state.setUiStyle})))
-	const backdropAvailability = useAppStore(selectBackdropAvailability)
-	const styleFallsBack = STYLES[uiStyle].backdrop !== null && backdropAvailability === 'blocked'
-	return (
-		<Panel title={t('wizard.url.style.panelTitle')} description={t('wizard.url.style.panelDescription')}>
-			<Field className="gap-2">
-				<FieldContent className="gap-0.5">
-					<FieldTitle id="profiles-settings-style-label">{t('wizard.url.style.modeLabel')}</FieldTitle>
-					<FieldDescription>{t('wizard.url.style.modeDescription')}</FieldDescription>
-				</FieldContent>
-				<ToggleGroup
-					variant="outline"
-					value={[uiStyle]}
-					onValueChange={value => {
-						const next = uiStyleSchema.safeParse(value[0])
-						if (next.success) setUiStyle(next.data)
-					}}
-					spacing={1}
-					className="grid w-full grid-cols-[repeat(auto-fit,minmax(10.5rem,1fr))] gap-2"
-					aria-labelledby="profiles-settings-style-label"
-					data-testid="profiles-settings-style"
-				>
-					{UI_STYLES.map(style => (
-						<OptionCard key={style} value={style} title={t(STYLES[style].labelKey)} description={t(STYLES[style].descriptionKey)} className="w-full" data-testid={`profiles-settings-style-${style}`} />
-					))}
-				</ToggleGroup>
-				{styleFallsBack ? (
-					<Alert size="sm" data-testid="profiles-settings-style-fallback">
-						<AlertTriangle className="size-4" aria-hidden />
-						<AlertDescription>{t('wizard.url.style.unavailableNotice', {style: t(STYLES[uiStyle].labelKey), fallback: t(STYLES[BASE_STYLE].labelKey)})}</AlertDescription>
-					</Alert>
-				) : null}
-			</Field>
-		</Panel>
 	)
 }

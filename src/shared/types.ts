@@ -31,9 +31,7 @@ export type {
 	SponsorBlockCategory,
 	SupportedLang,
 	UiTheme,
-	UiStyle,
 	VideoCodecFilter,
-	GraphicsPolicyBackdropReason,
 	QueueItemStatus,
 	QueueLane,
 	QueueArtifactKind,
@@ -85,9 +83,7 @@ import type {
 	SponsorBlockCategory,
 	SupportedLang,
 	UiTheme,
-	UiStyle,
 	VideoCodecFilter,
-	GraphicsPolicyBackdropReason,
 	StatusKey,
 	CookiesMode,
 	JobAuth,
@@ -121,10 +117,6 @@ export interface AppError {
 // and still failed with the session's cookies in effect: another sign-in would not help.
 export type ProbeError = {kind: 'ytdlp'; error: LocalizedError; auth?: JobAuth} | {kind: 'other'; code: ProbeOtherErrorCode; message: string; details?: string}
 
-export interface GraphicsPolicy {
-	backdrop: {webglBlocked: boolean; softwareWebglAllowed: boolean; fallbackReason?: GraphicsPolicyBackdropReason; renderer?: string; devices?: string[]; featureStatus?: Record<string, string>}
-}
-
 // Mode-independent prefs and infrastructure config. Anything that applies
 // regardless of single-vs-playlist flow lives here.
 export interface CommonSettings {
@@ -142,7 +134,6 @@ export interface CommonSettings {
 	builtinProfileNamesMigrated?: true
 	uiZoom?: number
 	uiTheme?: UiTheme
-	uiStyle?: UiStyle
 	videoCodecFilter?: VideoCodecFilter
 	language?: SupportedLang
 	commonPaths?: {downloads: string | null; videos: string | null; desktop: string | null; music: string | null; documents: string | null; pictures: string | null; home: string | null}
@@ -198,7 +189,6 @@ export interface CommonSettings {
 	successfulDownloadCount?: number
 	shareInlineCardDismissed?: boolean
 	shareHighValueBannerDismissed?: boolean
-	styleHintDismissed?: boolean
 	videoPartCalloutDismissed?: boolean
 	exploreLinkCalloutDismissed?: boolean
 	formatProfileCalloutDismissed?: boolean

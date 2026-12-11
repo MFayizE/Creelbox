@@ -1,38 +1,14 @@
-import {act, render, screen, fireEvent, waitFor} from '@testing-library/react'
+import {render, screen, fireEvent, waitFor} from '@testing-library/react'
 import {beforeEach, describe, expect, it, vi} from 'vite-plus/test'
 import {App} from '@renderer/App.js'
 import {useAppStore} from '@renderer/store/useAppStore.js'
 import {buildMockAppApi} from '../shared/mockAppApi.js'
-import {installCanvasMocks} from '../shared/mockWebgl.js'
 import {armQueue} from '../shared/quickDownloadHarness.js'
 import {expectHint} from '../shared/hint.js'
-import {DEFAULTS, defaultAppSettings} from '@shared/constants.js'
-import {BASE_STYLE, STYLES} from '@renderer/styles/registry.js'
-import {UI_STYLES, type UiStyle} from '@shared/schemas.js'
+import {defaultAppSettings} from '@shared/constants.js'
 import {BUILTIN_DOWNLOAD_PROFILES} from '@shared/downloadProfiles.js'
-import {ok} from '@shared/result.js'
-import type {GraphicsPolicy} from '@shared/types.js'
-
-// A style that paints a WebGL backdrop. The default style is the base one,
-// which has none, so these tests state the premise instead of leaning on
-// DEFAULTS.uiStyle. Read from the registry, never by naming a style: the
-// registry is where code learns what a style can do.
-function backdropStyle(): UiStyle {
-	const style = UI_STYLES.find(name => STYLES[name].backdrop !== null)
-	if (!style) throw new Error('no registered style paints a WebGL backdrop')
-	return style
-}
-
-// Initialization reads the saved style out of settings and writes it over the
-// store, so seeding the store alone does not survive the first render.
-function apiWithStyle(uiStyle: UiStyle): ReturnType<typeof buildMockAppApi> {
-	const settings = defaultAppSettings('/tmp')
-	return buildMockAppApi({settings: {...settings, common: {...settings.common, uiStyle}}})
-}
 
 const mockAppApi = buildMockAppApi()
-
-const WEBGL_BLOCKED_GRAPHICS_POLICY: GraphicsPolicy = {backdrop: {webglBlocked: true, softwareWebglAllowed: false, fallbackReason: 'gpu-feature-disabled'}}
 
 async function openProfileMenu(): Promise<void> {
 	const profileMenuTrigger = await screen.findByRole('button', {name: 'Switch download profile: Balanced 720p'})
@@ -69,10 +45,7 @@ describe('App renderer', () => {
 			wizardOutputDir: '',
 			wizardError: null,
 			wizardErrorOrigin: null,
-			queue: [],
-			graphicsPolicy: null,
-			uiStyle: DEFAULTS.uiStyle,
-			backdropFailed: false
+			queue: []
 		})
 
 		window.appApi = mockAppApi
@@ -87,101 +60,6 @@ describe('App renderer', () => {
 		expect(await screen.findByTestId('title-bar')).toHaveTextContent('Creelbox')
 		expect(await screen.findByText('Download from URL')).toBeInTheDocument()
 		expect(await screen.findByTestId('profiles-main-input')).toBeInTheDocument()
-	})
-
-	it('does not mount a WebGL canvas before settings and graphics policy resolve', async () => {
-		let resolveSettings!: (value: Awaited<ReturnType<typeof mockAppApi.settings.get>>) => void
-		let resolveGraphicsPolicy!: (value: Awaited<ReturnType<typeof mockAppApi.app.getGraphicsPolicy>>) => void
-		const api = buildMockAppApi()
-		vi.mocked(api.settings.get).mockReturnValue(
-			new Promise(resolve => {
-				resolveSettings = resolve
-			})
-		)
-		vi.mocked(api.app.getGraphicsPolicy).mockReturnValue(
-			new Promise(resolve => {
-				resolveGraphicsPolicy = resolve
-			})
-		)
-		window.appApi = api
-
-		render(<App />)
-
-		expect(document.querySelector('canvas[data-backdrop-layer="webgl"]')).toBeNull()
-
-		await act(async () => {
-			resolveSettings(ok(defaultAppSettings('/tmp')))
-		})
-		expect(document.querySelector('canvas[data-backdrop-layer="webgl"]')).toBeNull()
-
-		await act(async () => {
-			resolveGraphicsPolicy(ok(WEBGL_BLOCKED_GRAPHICS_POLICY))
-		})
-	})
-
-	it('paints the chosen style over its backdrop while the graphics policy allows WebGL', async () => {
-		installCanvasMocks()
-		const chosen = backdropStyle()
-		window.appApi = apiWithStyle(chosen)
-
-		render(<App />)
-
-		await waitFor(() => expect(document.body).toHaveClass('backdrop-webgl-active'))
-		expect(document.documentElement.dataset.style).toBe(chosen)
-		expect(useAppStore.getState().backdropFailed).toBe(false)
-		vi.restoreAllMocks()
-	})
-
-	it('paints the base style without a backdrop when the graphics policy blocks WebGL', async () => {
-		const chosen = backdropStyle()
-		const api = apiWithStyle(chosen)
-		vi.mocked(api.app.getGraphicsPolicy).mockResolvedValue(ok(WEBGL_BLOCKED_GRAPHICS_POLICY))
-		window.appApi = api
-
-		render(<App />)
-
-		await waitFor(() => expect(document.documentElement.dataset.style).toBe(BASE_STYLE))
-		expect(document.querySelector('canvas[data-backdrop-layer="webgl"]')).toBeNull()
-		expect(useAppStore.getState().uiStyle).toBe(chosen)
-	})
-
-	it('paints the base style once the backdrop cannot draw, keeping the saved choice', async () => {
-		const chosen = backdropStyle()
-		window.appApi = apiWithStyle(chosen)
-
-		render(<App />)
-
-		await waitFor(() => expect(useAppStore.getState().backdropFailed).toBe(true))
-		expect(document.documentElement.dataset.style).toBe(BASE_STYLE)
-		expect(useAppStore.getState().uiStyle).toBe(chosen)
-	})
-
-	it('renders the backdrop isolation stage from the browser-mock query param', async () => {
-		window.history.replaceState(null, '', '/?backdrop=1')
-
-		render(<App />)
-
-		expect(await screen.findByTestId('backdrop-stage')).toBeInTheDocument()
-		expect(screen.queryByTestId('title-bar')).not.toBeInTheDocument()
-	})
-
-	it('syncs backdrop isolation theme changes into the URL', async () => {
-		window.history.replaceState(null, '', '/?backdrop=1')
-
-		render(<App />)
-
-		fireEvent.click(await screen.findByRole('button', {name: 'Dark mode'}))
-		let url = new URL(window.location.href)
-		expect(url.searchParams.get('theme')).toBe('dark')
-		expect(url.searchParams.get('backdrop')).toBe('1')
-
-		fireEvent.click(screen.getByRole('button', {name: 'Light mode'}))
-		url = new URL(window.location.href)
-		expect(url.searchParams.get('theme')).toBe('light')
-
-		fireEvent.click(screen.getByRole('button', {name: 'System default'}))
-		url = new URL(window.location.href)
-		expect(url.searchParams.get('theme')).toBe('system')
 	})
 
 	it('shows the action rows by name, with what each does only in its hint', async () => {

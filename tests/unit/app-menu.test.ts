@@ -6,7 +6,7 @@ import {buildAppMenuTemplate, type AppMenuDeps} from '@main/appMenu.js'
 
 function makeDeps(overrides: Partial<AppMenuDeps> = {}): AppMenuDeps & {sent: MenuAction[]} {
 	const sent: MenuAction[] = []
-	return {appName: 'Creelbox', t: key => `«${key}»`, language: 'en', style: 'aurora', theme: 'system', limitRate: undefined, send: action => sent.push(action), sent, ...overrides}
+	return {appName: 'Creelbox', t: key => `«${key}»`, language: 'en', theme: 'system', limitRate: undefined, send: action => sent.push(action), sent, ...overrides}
 }
 
 function submenuOf(template: MenuItemConstructorOptions[], label: string): MenuItemConstructorOptions[] {
@@ -32,21 +32,6 @@ describe('buildAppMenuTemplate', () => {
 		const about = find(submenuOf(buildAppMenuTemplate(deps), 'Creelbox'), '«about.openTitle»')
 		about.click?.({} as never, undefined, {})
 		expect(deps.sent).toEqual([{kind: 'about'}])
-	})
-
-	it('lists both styles as a radio group with the current one checked', () => {
-		const items = submenuOf(submenuOf(buildAppMenuTemplate(makeDeps({style: 'minimal'})), 'View'), '«wizard.url.style.modeLabel»')
-		expect(items.map(item => [item.label, item.type, item.checked])).toEqual([
-			['«wizard.url.style.aurora.label»', 'radio', false],
-			['«wizard.url.style.minimal.label»', 'radio', true]
-		])
-	})
-
-	it('sends the picked style to the renderer', () => {
-		const deps = makeDeps()
-		const style = submenuOf(submenuOf(buildAppMenuTemplate(deps), 'View'), '«wizard.url.style.modeLabel»')
-		find(style, '«wizard.url.style.minimal.label»').click?.({} as never, undefined, {})
-		expect(deps.sent).toEqual([{kind: 'style', style: 'minimal'}])
 	})
 
 	it('lists light, system and dark as a radio group with the current theme checked', () => {

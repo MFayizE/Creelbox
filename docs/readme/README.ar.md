@@ -54,7 +54,7 @@
 
 سجّل الدخول إلى الموقع مرة واحدة لتنزيل المحتوى الذي يستطيع حسابك الوصول إليه، بما فيه فيديوهاتك الخاصة وقائمتا «المشاهدة لاحقًا» و«الفيديوهات المُعجَب بها». لا حاجة لتصدير ملفات تعريف الارتباط. [المزيد عن استكشاف](#why-explore).
 
-_آخر تحديث: 2026-12-10._
+_آخر تحديث: 2026-12-11._
 
 ---
 
@@ -97,7 +97,7 @@ _آخر تحديث: 2026-12-10._
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Profile-editor-screenshot.webp" alt="Creelbox — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>محرّر الملفات الشخصية</b><br/>اضبط ملفًا شخصيًا: نوع الملف والدقة والترجمات والوجهة وقالب اسم الملف وغير ذلك</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-and-styles-screenshot.webp" alt="Creelbox — the main screen in dark and light, with the Aurora glass style on top and the Minimal solid style below" width="760" /><br/><sub><b>داكن أو فاتح، زجاجي أو صلب</b><br/>أربعة أشكال للاختيار: ألواح زجاجية فوق سماء متحركة أو أسطح صلبة هادئة، كلٌّ منها بالوضع الداكن والفاتح</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-screenshot.webp" alt="Creelbox — the main screen side by side in dark and light" width="760" /><br/><sub><b>داكن أو فاتح، زجاجي أو صلب</b><br/>أربعة أشكال للاختيار: ألواح زجاجية فوق سماء متحركة أو أسطح صلبة هادئة، كلٌّ منها بالوضع الداكن والفاتح</sub></td>
   </tr>
   <tr>
     <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="اختصار التنزيل العام في Creelbox — Ctrl+Shift+D على Windows وLinux، وCmd+Shift+D على macOS، يرسل الرابط المنسوخ مباشرة إلى طابور التنزيل" width="760" /></picture><br/><sub><b>اختصار تنزيل عام</b><br/>انسخ رابطاً في أي مكان واضغط مرة واحدة — يدخل الطابور ويبدأ التنزيل</sub></td>

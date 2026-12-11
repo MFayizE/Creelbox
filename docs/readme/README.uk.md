@@ -54,7 +54,7 @@
 
 Увійди один раз на кожному сайті, щоб завантажувати вміст, доступний твоєму акаунту, — зокрема приватні відео та списки «Дивитися пізніше» й «Вподобані відео». Експортувати файли cookie не потрібно. [Докладніше про «Огляд»](#why-explore).
 
-_Останнє оновлення: 2026-12-10._
+_Останнє оновлення: 2026-12-11._
 
 > 🌐 Це переклад за допомогою ШІ. [README англійською](../../README.md) — основне джерело істини. Помітили помилку? [PR вітаються](../../../../pulls).
 
@@ -99,7 +99,7 @@ _Останнє оновлення: 2026-12-10._
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Profile-editor-screenshot.webp" alt="Creelbox — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Редактор профілів</b><br/>Налаштуйте профіль: тип файлу, роздільна здатність, субтитри, тека, шаблон імені файлу та більше</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-and-styles-screenshot.webp" alt="Creelbox — the main screen in dark and light, with the Aurora glass style on top and the Minimal solid style below" width="760" /><br/><sub><b>Темна чи світла, скло чи однотонна</b><br/>Чотири вигляди на вибір: скляні панелі на рухомому небі або спокійні однотонні поверхні, кожен у темній і світлій темі</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-screenshot.webp" alt="Creelbox — the main screen side by side in dark and light" width="760" /><br/><sub><b>Темна чи світла, скло чи однотонна</b><br/>Чотири вигляди на вибір: скляні панелі на рухомому небі або спокійні однотонні поверхні, кожен у темній і світлій темі</sub></td>
   </tr>
   <tr>
     <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="Глобальна гаряча клавіша завантаження Creelbox — Ctrl+Shift+D у Windows і Linux, Cmd+Shift+D у macOS, надсилає скопійоване посилання просто до черги завантажень" width="760" /></picture><br/><sub><b>Глобальна гаряча клавіша завантаження</b><br/>Скопіюйте посилання будь-де, натисніть один раз — воно потрапляє в чергу й починає завантажуватися</sub></td>

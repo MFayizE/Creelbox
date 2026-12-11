@@ -21,7 +21,6 @@
 		"logs": "Logs",
 		"saveDiagnostics": "Save diagnostics file",
 		"saveDiagnosticsDescription": "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay.",
-		"styleHint": "New: choose Aurora or Minimal here",
 		"theme": "Theme",
 		"zoomIn": "Zoom in",
 		"zoomOut": "Zoom out"
@@ -1786,21 +1785,6 @@
 				"behaviorDescription": "Global behavior that affects profile-driven downloads too.",
 				"behaviorHeading": "Download behavior",
 				"inputHeading": "Input"
-			},
-			"style": {
-				"aurora": {
-					"description": "Glass panels over a moving sky. Needs graphics acceleration.",
-					"label": "Aurora"
-				},
-				"minimal": {
-					"description": "Solid, quiet surfaces. Runs light on any computer.",
-					"label": "Minimal"
-				},
-				"modeDescription": "Both styles come in light and dark.",
-				"modeLabel": "Style",
-				"panelDescription": "How Creelbox looks. Switch between light and dark in the footer.",
-				"panelTitle": "Appearance",
-				"unavailableNotice": "{{style}} needs graphics acceleration, which isn't available right now, so Creelbox is showing {{fallback}}."
 			},
 			"tabs": {
 				"profiles": "Profiles",

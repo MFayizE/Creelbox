@@ -17,7 +17,7 @@ function shouldSyncThemeToUrl(): boolean {
 	if (import.meta.env.MODE === 'browser-mock') return true
 	if (import.meta.env.MODE !== 'test') return false
 	const params = new URLSearchParams(window.location.search)
-	return params.has('backdrop') || params.has('theme')
+	return params.has('theme')
 }
 
 function syncThemeToUrl(theme: UiTheme): void {

@@ -1,4 +1,4 @@
-import type {SubtitleMode, SubtitleFormat, SponsorBlockMode, SponsorBlockCategory, UiTheme, UiStyle, VideoCodecFilter, NetworkPacingPreset, NativeAudioPreference, HdrSetting, HotkeyAccelerator} from './schemas.js'
+import type {SubtitleMode, SubtitleFormat, SponsorBlockMode, SponsorBlockCategory, UiTheme, VideoCodecFilter, NetworkPacingPreset, NativeAudioPreference, HdrSetting, HotkeyAccelerator} from './schemas.js'
 import type {AppSettings} from './types.js'
 import {DEFAULT_FILENAME_TEMPLATE} from './filenameTemplate.js'
 
@@ -32,7 +32,6 @@ export const DEFAULTS: {
 	sponsorBlockCategories: SponsorBlockCategory[]
 	uiZoom: number
 	uiTheme: UiTheme
-	uiStyle: UiStyle
 	videoCodecFilter: VideoCodecFilter
 	nativeAudioPreference: NativeAudioPreference
 	hdrPreference: HdrSetting
@@ -52,7 +51,6 @@ export const DEFAULTS: {
 	sponsorBlockCategories: ['sponsor', 'selfpromo'],
 	uiZoom: 1,
 	uiTheme: 'system',
-	uiStyle: 'minimal',
 	videoCodecFilter: 'all',
 	nativeAudioPreference: 'compatible',
 	hdrPreference: 'auto',
@@ -86,7 +84,6 @@ export function defaultAppSettings(downloadsDir: string): AppSettings {
 			hotkeyAccelerator: DEFAULTS.hotkeyAccelerator,
 			analyticsEnabled: false,
 			filenameTemplate: DEFAULTS.filenameTemplate,
-			uiStyle: DEFAULTS.uiStyle,
 			nativeAudioPreference: DEFAULTS.nativeAudioPreference,
 			hdrPreference: DEFAULTS.hdrPreference
 		},

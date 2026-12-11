@@ -1,5 +1,9 @@
 # Styles are token layers over a Minimal base, and Minimal is the no-GPU fallback
 
+Superseded by ADR 0023: Creelbox ships one look. The token contract and its
+contrast gate survive this decision; the second style, the registry and the
+WebGL backdrop do not.
+
 Some users want a quieter, less colourful app than the Aurora look. Creelbox therefore
 ships more than one style. A style is a set of values for one shared token contract,
 in light and dark, and switching style changes paint only, never layout or behavior.

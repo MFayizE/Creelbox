@@ -318,16 +318,6 @@ describe('registerIpcHandlers', () => {
 			expect(result).toEqual({ok: true, data: {installedPath: '/opt/homebrew/bin/yt-dlp'}})
 		})
 
-		it('app:getGraphicsPolicy returns the runtime graphics policy', async () => {
-			const deps = makeDeps()
-			registerIpcHandlers(deps)
-
-			const handler = findCall(IPC_CHANNELS.appGetGraphicsPolicy)!.fn
-			const result = await handler(null, undefined)
-
-			expect(result).toEqual({ok: true, data: {backdrop: {webglBlocked: false, softwareWebglAllowed: false}}})
-		})
-
 		it('app:installYtDlpWinget invokes the binary manager repair action', async () => {
 			const deps = makeDeps()
 			registerIpcHandlers(deps)
