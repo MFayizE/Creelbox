@@ -16,7 +16,7 @@ import {Hint} from '../../shared/Hint.js'
 // A chip never collapses below its widest fact (`min-w-auto` beats the base
 // `min-w-0`, so a grid track can't shrink under it); when the column still can't
 // give it one line, the size drops under the label instead of spilling out.
-const CHIP_FIT = 'h-auto min-h-9 min-w-auto flex-wrap justify-between gap-x-4 gap-y-0 py-1'
+const CHIP_FIT = 'h-auto min-h-9 min-w-0 flex-wrap justify-between gap-x-4 gap-y-0 py-1'
 const STACKED_CHIP = 'flex-col items-start gap-0 py-1.5'
 const TAG = 'shrink-0 text-caption text-subtle-foreground group-data-checked/radio-chip:text-selected-foreground'
 
