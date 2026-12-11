@@ -32,12 +32,12 @@ Kept deliberately, because licences require it:
 | # | Item | Notes |
 |---|------|-------|
 | ~~1b~~ | ~~Real icon~~ | **Done.** Built from the official kit's lime master: `build/icon.{png,ico,icns}`, `build/icon-tray.png`, `src/renderer/public/favicon.ico`, `src/renderer/src/assets/App-icon-HQ.png`. Lime rather than the dark master because a dark plate vanishes into a dark taskbar; see `brand/README.md` |
-| 2 | Regenerate banners | Needs screenshots first, then `bun run build:readme:banners`. The hero image is stripped from `readme-src/template.md` and all 49 translated READMEs until then |
-| 3 | Regenerate screenshots | `bun run screenshots:readme` — needs the app to run first |
+| 2 | Regenerate banners | **Unblocked.** Screenshots now exist (item 3), so `bun run build:readme:banners` can run. The hero image is still stripped from `readme-src/template.md` and all 49 translated READMEs until it does |
+| ~~3~~ | ~~Regenerate screenshots~~ | **Done.** `bun run screenshots:readme --locales en` wrote 16 WebP files to `build/screenshots/en/` for the READMEs and 5 English PNGs to `build/` for the AppStream metainfo, which takes no WebP. The other 49 locales fall back to the English images |
 | 4 | yt-dlp pins | FFmpeg now comes from this fork's own `creelbox-runtime-binaries`, mirrored byte for byte from upstream's bucket with upstream kept in `mirrors`. yt-dlp still resolves by provider, which is upstream's arrangement and not a per-repo dependency |
 | 5 | Runtime manifest key | `RuntimeBinaryTrust.ts` bundles upstream's public key. `bun run runtime-manifest:local` makes your own for dev |
 | 6 | `release.yml` publish targets | Not broken: the deleted `flatpak.yml` was a standalone validation workflow, and `build-flatpak` lives inside `release.yml`. But its publish jobs want a Flatpak GPG key, a Scoop bucket and a Homebrew tap this fork has none of. Tag-triggered, so it is a first-release decision |
-| 7 | Translated READMEs | `docs/readme/*` reference deleted images; rebuild with `bun run build:readme` |
+| ~~7~~ | ~~Translated READMEs~~ | **Done.** All 16 image references resolve across `README.md` and `docs/readme/*`. Two that no harness can take -- the composed global-hotkey figure and a macOS Gatekeeper dialog from a signed build this fork does not produce -- were removed rather than faked |
 | 8 | Trademark search | npm, GitHub and DNS are clear for "Creelbox"; USPTO/EUIPO not checked |
 | 9 | Website | `WEBSITE_URL` is `https://creelbox.com/`, which is unregistered |
 | 10 | Feedback | No destination. Either add your own Tally form ids in `src/renderer/src/components/system/feedbackForms.ts` and set `FEEDBACK_CONFIGURED` true, or point the button at this repo's GitHub issues. The nudge's timing and Tally tests are in history at `ce01463a~1` |
