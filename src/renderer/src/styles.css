@@ -11,10 +11,10 @@
 @import '@fontsource/noto-sans-khmer/700.css';
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
-/* Styles (DESIGN.md §8): Minimal is the base and defines the contract; every
-   other style overrides exactly that contract, scoped to its own style id. */
+/* The look (DESIGN.md §8): one stylesheet, holding the token contract for light
+   and dark. A second would be imported here too, overriding exactly that
+   contract under its own style id. */
 @import './styles/minimal.css';
-@import './styles/aurora.css';
 
 @custom-variant dark (&:is(.dark *));
 /* While the Profile tag is hovered or focused, the chips it explains answer.
@@ -1288,18 +1288,14 @@ tbody:has(> .queue-manager-row-selected) > .queue-row-continuation {
 	color: var(--foreground);
 }
 
-/* Backdrop blur only while a hardware backdrop draws the sky (the
-   No-GPU-No-Blur Rule): over a solid canvas it costs frames and shows nothing.
-   A style without a backdrop sets --surface-filter to none anyway. */
-body.backdrop-webgl-active :is(.glass, .glow-panel, .chrome-glass, .download-home-tabs, .wizard-footer-surface) {
+/* --surface-filter is the only control on glass blur now: the look sets it, and
+   today it is `none` in both schemes. This used to be gated on a WebGL backdrop
+   running, because blur over an animated canvas was charged every frame (the
+   old No-GPU-No-Blur Rule); nothing moves behind glass any more, so the token
+   decides alone and a future look can switch blur on without touching this. */
+:is(.glass, .glow-panel, .chrome-glass, .download-home-tabs, .wizard-footer-surface) {
 	backdrop-filter: var(--surface-filter);
 	-webkit-backdrop-filter: var(--surface-filter);
-}
-
-/* The canvas is opaque and black until its first frame: while the shader
-   compiles in the background, the style's own background shows instead. */
-body:not(.backdrop-webgl-active) [data-backdrop-layer='webgl'] {
-	visibility: hidden;
 }
 
 /* Inside the wizard stage the footer is the stage's bottom bar: the stage's
