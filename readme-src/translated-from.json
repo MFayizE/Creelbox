@@ -186,8 +186,6 @@
   "hero_banner_line2": "or just browse.",
   "hero_image_alt": "Paste a link, or just browse. Creelbox's URL screen and built-in browser, with a download in progress.",
   "hero_promise": "No ads, usage limits, or upsells.",
-  "hotkey_fig_alt": "Creelbox global download hotkey — Ctrl+Shift+D on Windows and Linux, Cmd+Shift+D on macOS, sending the copied link straight into the download queue",
-  "hotkey_fig_cap": "<b>Global download hotkey</b><br/>Copy a link anywhere, press once — it lands in the queue and starts downloading",
   "icon_alt": "Creelbox mascot",
   "intro_signin": "Sign in to a site once to download content your account can access—including private videos, Watch Later, and Liked lists. No cookie export needed. [More about Explore](#why-explore).",
   "intro_workflow": "**Paste a link, or browse inside the app.** Use the Explore tab to download the video, playlist, or channel you’re browsing, or right-click a link to download it.",

@@ -258,10 +258,6 @@ export const en = {
     "<b>Bulk URL mode</b><br/>Paste a list, auto-dedupe, queue them all at once",
   shot6_cap:
     "<b>Parallel download queue</b><br/>Several downloads at once with live progress",
-  hotkey_fig_alt:
-    "Creelbox global download hotkey — Ctrl+Shift+D on Windows and Linux, Cmd+Shift+D on macOS, sending the copied link straight into the download queue",
-  hotkey_fig_cap:
-    "<b>Global download hotkey</b><br/>Copy a link anywhere, press once — it lands in the queue and starts downloading",
   shot7_cap: "<b>Per-item playlist profiles</b><br/>Give each video its own profile — archive some in 4K, save the rest as audio only",
   shot8_cap:
     "<b>Explore</b><br/>Browse YouTube or any other site inside Creelbox and download the page you're on with your active profile",

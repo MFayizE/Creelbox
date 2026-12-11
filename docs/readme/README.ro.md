@@ -102,9 +102,6 @@ _Ultima actualizare: 2026-12-11._
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-screenshot.webp" alt="Creelbox — the main screen side by side in dark and light" width="760" /><br/><sub><b>Întunecat sau luminos, sticlă sau plin</b><br/>Patru aspecte la alegere: panouri de sticlă peste un cer în mișcare sau suprafețe pline, discrete, fiecare în variantă întunecată și luminoasă</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="Comanda rapidă globală de descărcare Creelbox — Ctrl+Shift+D în Windows și Linux, Cmd+Shift+D în macOS, trimițând linkul copiat direct în coada de descărcare" width="760" /></picture><br/><sub><b>Comandă rapidă globală de descărcare</b><br/>Copiați un link oriunde, apăsați o dată — ajunge în coadă și începe să se descarce</sub></td>
-  </tr>
-  <tr>
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>Profiluri pe element în listele de redare</b><br/>Dați fiecărui videoclip propriul profil — arhivați unele în 4K, salvați restul doar ca audio</sub></td>
   </tr>
   <tr>
@@ -266,10 +263,6 @@ Euristicile Defender semnalează uneori drept suspecte programele de instalare N
 <summary><strong><a id="macos-first-launch"></a>🍎 Prima pornire în macOS</strong></summary>
 
 Versiunile Creelbox pentru macOS sunt semnate ad-hoc, dar nu sunt notarizate de Apple, deci Gatekeeper blochează prima pornire cu mesajul *„Creelbox.app” nu a fost deschis — Apple nu a putut verifica dacă „Creelbox.app” este lipsit de malware*. Asta înseamnă că macOS nu poate verifica aplicația cu Apple, nu că ar fi ceva în neregulă cu fișierele. Instalarea cu Homebrew evită complet această fereastră. Dacă ați folosit DMG-ul, o singură comandă în Terminal o rezolvă:
-
-<div align="center">
-  <img src="../../build/macOS-warning-Creelbox-is-damaged.png" width="42%" alt="macOS dialog saying Creelbox.app is damaged and cannot be opened" />
-</div>
 
 1. Trageți `Creelbox.app` din DMG-ul montat în `/Applications`.
 2. Deschideți Terminal și rulați aceste două comenzi:

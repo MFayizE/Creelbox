@@ -100,9 +100,6 @@ _Oxirgi yangilanish: 2026-12-11._
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-screenshot.webp" alt="Creelbox — the main screen side by side in dark and light" width="760" /><br/><sub><b>Qorong'i yoki yorug', shisha yoki oddiy</b><br/>Tanlash uchun to'rt ko'rinish: harakatlanuvchi osmon ustidagi shisha panellar yoki sokin oddiy sirtlar, har biri qorong'i va yorug' rejimda</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="Creelbox global yuklab olish tezkor tugmasi — Windows va Linux'da Ctrl+Shift+D, macOS'da Cmd+Shift+D, nusxalangan havolani to'g'ridan-to'g'ri yuklab olish navbatiga yuboradi" width="760" /></picture><br/><sub><b>Global yuklab olish tezkor tugmasi</b><br/>Istalgan joyda havolani nusxalang, bir marta bosing — u navbatga tushadi va yuklab olina boshlaydi</sub></td>
-  </tr>
-  <tr>
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>Har bir video uchun pleylist profillari</b><br/>Har bir videoga o'z profilini bering — ba'zilarini 4K'da arxivlang, qolganini faqat audio sifatida saqlang</sub></td>
   </tr>
   <tr>
@@ -264,10 +261,6 @@ Defender evristikasi ba'zida imzalanmagan NSIS o'rnatuvchilari va Electron porta
 <summary><strong><a id="macos-first-launch"></a>🍎 macOS da birinchi ishga tushirish</strong></summary>
 
 Creelbox hali macOS uchun kod imzolanmagan, shuning uchun Gatekeeper DMG dan o'rnatgandan keyin qo'rqinchli *"Creelbox.app is damaged and can't be opened"* dialogini ko'rsatishi mumkin. Bu xabar macOS imzolanmagan appni quarantine qilganini anglatadi; app fayllari haqiqatan shikastlanganini anglatmaydi. Hozirgi macOSlarda ishonchli tuzatish Terminal orqali:
-
-<div align="center">
-  <img src="../../build/macOS-warning-Creelbox-is-damaged.png" width="42%" alt="macOS dialog saying Creelbox.app is damaged and cannot be opened" />
-</div>
 
 1. O'rnatilgan DMG dan `Creelbox.app` ni `/Applications` ga torting.
 2. Terminalni ochib ushbu ikki buyruqni bajaring:

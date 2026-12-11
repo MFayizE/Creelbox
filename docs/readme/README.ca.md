@@ -102,9 +102,6 @@ _Última actualització: 2026-12-11._
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-screenshot.webp" alt="Creelbox — the main screen side by side in dark and light" width="760" /><br/><sub><b>Fosc o clar, vidre o sòlid</b><br/>Quatre aspectes per triar: panells de vidre sobre un cel en moviment o superfícies sòlides i discretes, cadascun en fosc i en clar</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="Drecera global de descàrrega d'Creelbox — Ctrl+Shift+D a Windows i Linux, Cmd+Shift+D a macOS, que envia l'enllaç copiat directament a la cua de descàrregues" width="760" /></picture><br/><sub><b>Drecera global de descàrrega</b><br/>Copia un enllaç on sigui, prem una vegada — arriba a la cua i comença a descarregar-se</sub></td>
-  </tr>
-  <tr>
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>Perfils per element de la llista</b><br/>Dona a cada vídeo el seu propi perfil — arxiva'n alguns en 4K i desa la resta només com a àudio</sub></td>
   </tr>
   <tr>
@@ -266,10 +263,6 @@ De vegades, l'heurística de Defender marca com a sospitosos els instal·ladors 
 <summary><strong><a id="macos-first-launch"></a>🍎 Primer inici a macOS</strong></summary>
 
 Les compilacions d'Creelbox per a macOS estan signades ad hoc però no certificades per Apple, així que Gatekeeper bloqueja el primer inici amb *«Creelbox.app» no s'ha obert — Apple no ha pogut verificar que «Creelbox.app» no contingui programari maliciós*. Això vol dir que macOS no pot comprovar l'aplicació amb Apple, no que hi hagi res malament amb els fitxers. Instal·lar amb Homebrew evita aquest diàleg del tot. Si has fet servir el DMG, una ordre al Terminal ho soluciona:
-
-<div align="center">
-  <img src="../../build/macOS-warning-Creelbox-is-damaged.png" width="42%" alt="macOS dialog saying Creelbox.app is damaged and cannot be opened" />
-</div>
 
 1. Arrossega `Creelbox.app` des del DMG muntat fins a `/Applications`.
 2. Obre el Terminal i executa aquestes dues ordres:

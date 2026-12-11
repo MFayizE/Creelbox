@@ -100,9 +100,6 @@ _Last updated: 2026-12-11._
     <td colspan="2" valign="top" align="center"><img src="build/screenshots/en/Themes-screenshot.webp" alt="Creelbox — the main screen side by side in dark and light" width="760" /><br/><sub><b>Dark or light</b><br/>One quiet, solid look, in the theme you prefer — or whichever your system is set to</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="build/Global-hotkey-dark.png" /><img src="build/Global-hotkey.png" alt="Creelbox global download hotkey — Ctrl+Shift+D on Windows and Linux, Cmd+Shift+D on macOS, sending the copied link straight into the download queue" width="760" /></picture><br/><sub><b>Global download hotkey</b><br/>Copy a link anywhere, press once — it lands in the queue and starts downloading</sub></td>
-  </tr>
-  <tr>
     <td colspan="2" valign="top" align="center"><img src="build/screenshots/en/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>Per-item playlist profiles</b><br/>Give each video its own profile — archive some in 4K, save the rest as audio only</sub></td>
   </tr>
   <tr>
@@ -264,10 +261,6 @@ Defender heuristics sometimes flag unsigned NSIS installers and Electron portabl
 <summary><strong><a id="macos-first-launch"></a>🍎 macOS first launch</strong></summary>
 
 Creelbox's macOS builds are ad-hoc signed but not notarized by Apple, so Gatekeeper blocks the first launch with *"Creelbox.app" Not Opened — Apple could not verify "Creelbox.app" is free of malware*. That means macOS cannot check the app with Apple, not that anything is wrong with the files. Installing with Homebrew avoids this dialog entirely. If you used the DMG, one Terminal command clears it:
-
-<div align="center">
-  <img src="build/macOS-warning-Creelbox-is-damaged.png" width="42%" alt="macOS dialog saying Creelbox.app is damaged and cannot be opened" />
-</div>
 
 1. Drag `Creelbox.app` from the mounted DMG into `/Applications`.
 2. Open Terminal and run these two commands:

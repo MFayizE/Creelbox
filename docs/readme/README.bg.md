@@ -102,9 +102,6 @@ _Последна актуализация: 2026-12-11._
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-screenshot.webp" alt="Creelbox — the main screen side by side in dark and light" width="760" /><br/><sub><b>Тъмен или светъл, стъкло или плътен</b><br/>Четири вида външен вид: стъклени панели върху движещо се небе или спокойни плътни повърхности, всеки в тъмен и светъл вариант</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="Глобален пряк път за изтегляне на Creelbox — Ctrl+Shift+D в Windows и Linux, Cmd+Shift+D в macOS, който праща копираната връзка направо в опашката за изтегляне" width="760" /></picture><br/><sub><b>Глобален пряк път за изтегляне</b><br/>Копирайте връзка навсякъде, натиснете веднъж — тя влиза в опашката и започва да се изтегля</sub></td>
-  </tr>
-  <tr>
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>Профили за отделни елементи от плейлист</b><br/>Дайте на всяко видео собствен профил — някои архивирайте в 4K, а останалите запазете само като аудио</sub></td>
   </tr>
   <tr>
@@ -266,10 +263,6 @@ curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/insta
 <summary><strong><a id="macos-first-launch"></a>🍎 Първо стартиране в macOS</strong></summary>
 
 Изданията на Creelbox за macOS са подписани ad-hoc, но не са нотаризирани от Apple, затова Gatekeeper блокира първото стартиране със съобщението *„Creelbox.app“ не е отворено — Apple не можа да потвърди, че „Creelbox.app“ не съдържа зловреден софтуер*. Това означава, че macOS не може да провери приложението при Apple, а не че нещо не е наред с файловете. Инсталирането с Homebrew избягва този диалог напълно. Ако сте използвали DMG, една команда в Терминал го премахва:
-
-<div align="center">
-  <img src="../../build/macOS-warning-Creelbox-is-damaged.png" width="42%" alt="macOS dialog saying Creelbox.app is damaged and cannot be opened" />
-</div>
 
 1. Плъзнете `Creelbox.app` от монтирания DMG в `/Applications`.
 2. Отворете Терминал и изпълнете тези две команди:

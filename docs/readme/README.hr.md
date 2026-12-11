@@ -102,9 +102,6 @@ _Zadnje ažuriranje: 2026-12-11._
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-screenshot.webp" alt="Creelbox — the main screen side by side in dark and light" width="760" /><br/><sub><b>Tamno ili svijetlo, staklo ili čvrsto</b><br/>Četiri izgleda za izbor: staklene ploče nad pokretnim nebom ili mirne čvrste površine, svaka u tamnoj i svijetloj verziji</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="Creelboxjev globalni prečac za preuzimanje — Ctrl+Shift+D u sustavima Windows i Linux, Cmd+Shift+D na macOS-u, šalje kopiranu poveznicu izravno u red za preuzimanje" width="760" /></picture><br/><sub><b>Globalni prečac za preuzimanje</b><br/>Kopirajte poveznicu bilo gdje, pritisnite jednom — završit će u redu i počet će se preuzimati</sub></td>
-  </tr>
-  <tr>
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>Profili po stavkama popisa za reprodukciju</b><br/>Dajte svakom videozapisu vlastiti profil — neke arhivirajte u 4K, a ostale spremite samo kao zvuk</sub></td>
   </tr>
   <tr>
@@ -266,10 +263,6 @@ Heuristika programa Defender ponekad označava nepotpisane NSIS instalacijske pr
 <summary><strong><a id="macos-first-launch"></a>🍎 Prvo pokretanje na macOS-u</strong></summary>
 
 Creelboxjeva macOS izdanja potpisana su ad-hoc, ali ih Apple nije ovjerio (notarizirao), pa Gatekeeper blokira prvo pokretanje porukom *„Creelbox.app” nije otvoren — Apple ne može provjeriti da „Creelbox.app” ne sadrži zlonamjerni softver*. To znači da macOS ne može provjeriti aplikaciju kod Applea, a ne da je nešto u redu s datotekama. Instalacija putem Homebrewa u potpunosti izbjegava ovaj dijalog. Ako ste koristili DMG, jedna naredba u Terminalu to rješava:
-
-<div align="center">
-  <img src="../../build/macOS-warning-Creelbox-is-damaged.png" width="42%" alt="macOS dialog saying Creelbox.app is damaged and cannot be opened" />
-</div>
 
 1. Povucite `Creelbox.app` iz montiranog DMG-a u `/Applications`.
 2. Otvorite Terminal i pokrenite ove dvije naredbe:

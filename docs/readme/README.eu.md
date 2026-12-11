@@ -102,9 +102,6 @@ _Azken eguneratzea: 2026-12-11._
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-screenshot.webp" alt="Creelbox — the main screen side by side in dark and light" width="760" /><br/><sub><b>Iluna edo argia, beira edo solidoa</b><br/>Lau itxura aukeran: beirazko panelak zeru higikor baten gainean edo gainazal solido lasaiak, bakoitza ilunean eta argian</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="Creelbox-ren deskarga-lasterbide globala — Ctrl+Shift+D Windows eta Linux-en, Cmd+Shift+D macOS-en, kopiatutako esteka zuzenean deskarga-ilarara bidaliz" width="760" /></picture><br/><sub><b>Deskarga-lasterbide globala</b><br/>Kopiatu esteka bat edonon, sakatu behin — ilaran sartzen da eta deskargatzen hasten da</sub></td>
-  </tr>
-  <tr>
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>Erreprodukzio-zerrendako elementu bakoitzeko profilak</b><br/>Eman bideo bakoitzari bere profila — artxibatu batzuk 4K-n, gorde gainerakoak audio soilik gisa</sub></td>
   </tr>
   <tr>
@@ -266,10 +263,6 @@ Defender-en heuristikek batzuetan sinatu gabeko NSIS instalatzaileak eta Electro
 <summary><strong><a id="macos-first-launch"></a>🍎 macOS-en lehen abioa</strong></summary>
 
 Creelbox-ren macOS eraikinak ad-hoc sinatuta daude baina Apple-k ez ditu notarizatu, beraz Gatekeeper-ek lehen abioa blokeatzen du *«Creelbox.app» Not Opened — Apple could not verify «Creelbox.app» is free of malware* mezuarekin. Horrek esan nahi du macOS-ek ezin duela aplikazioa Apple-rekin egiaztatu, ez fitxategiekin zerbait gaizki dagoenik. Homebrew-rekin instalatzeak elkarrizketa-koadro hau guztiz saihesten du. DMG erabili baduzu, Terminaleko komando batek garbitzen du:
-
-<div align="center">
-  <img src="../../build/macOS-warning-Creelbox-is-damaged.png" width="42%" alt="macOS dialog saying Creelbox.app is damaged and cannot be opened" />
-</div>
 
 1. Arrastatu `Creelbox.app` muntatutako DMG-tik `/Applications` karpetara.
 2. Ireki Terminala eta exekutatu bi komando hauek:

@@ -102,9 +102,6 @@ _Posledná aktualizácia: 2026-12-11._
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-screenshot.webp" alt="Creelbox — the main screen side by side in dark and light" width="760" /><br/><sub><b>Tmavý alebo svetlý, sklenený alebo plný</b><br/>Štyri vzhľady na výber: sklenené panely nad pohyblivou oblohou alebo pokojné plné plochy, každý v tmavom aj svetlom režime</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="Globálna klávesová skratka na sťahovanie v Creelbox — Ctrl+Shift+D vo Windows a Linuxe, Cmd+Shift+D v macOS, ktorá pošle skopírovaný odkaz priamo do radu sťahovania" width="760" /></picture><br/><sub><b>Globálna klávesová skratka na sťahovanie</b><br/>Skopírujte odkaz kdekoľvek, raz stlačte — pristane v rade a začne sa sťahovať</sub></td>
-  </tr>
-  <tr>
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>Profily pre jednotlivé položky zoznamu skladieb</b><br/>Dajte každému videu vlastný profil — niektoré archivujte v 4K, ostatné uložte iba ako zvuk</sub></td>
   </tr>
   <tr>
@@ -266,10 +263,6 @@ Heuristika programu Defender niekedy označí nepodpísané inštalátory NSIS a
 <summary><strong><a id="macos-first-launch"></a>🍎 Prvé spustenie v macOS</strong></summary>
 
 Zostavy Creelbox pre macOS sú podpísané ad-hoc, ale nie sú notarizované spoločnosťou Apple, takže Gatekeeper zablokuje prvé spustenie hlásením *„Creelbox.app“ sa nepodarilo otvoriť — Apple nemohol overiť, že „Creelbox.app“ neobsahuje malvér*. To znamená, že macOS nedokáže aplikáciu overiť u Apple, nie že so súbormi niečo nie je v poriadku. Inštalácia cez Homebrew sa tomuto dialógu úplne vyhne. Ak ste použili DMG, vyrieši to jeden príkaz v Termináli:
-
-<div align="center">
-  <img src="../../build/macOS-warning-Creelbox-is-damaged.png" width="42%" alt="macOS dialog saying Creelbox.app is damaged and cannot be opened" />
-</div>
 
 1. Presuňte `Creelbox.app` z pripojeného obrazu DMG do `/Applications`.
 2. Otvorte Terminál a spustite tieto dva príkazy:

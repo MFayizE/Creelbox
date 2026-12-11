@@ -102,9 +102,6 @@ _Pēdējo reizi atjaunināts: 2026-12-11._
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-screenshot.webp" alt="Creelbox — the main screen side by side in dark and light" width="760" /><br/><sub><b>Tumšs vai gaišs, stikls vai vienlaidu</b><br/>Četri izskati izvēlei: stikla paneļi virs kustīgām debesīm vai mierīgas vienlaidu virsmas, katrs tumšā un gaišā variantā</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="Creelbox globālais lejupielādes īsinājumtaustiņš — Ctrl+Shift+D sistēmās Windows un Linux, Cmd+Shift+D sistēmā macOS, nosūta nokopēto saiti tieši lejupielāžu rindā" width="760" /></picture><br/><sub><b>Globālais lejupielādes īsinājumtaustiņš</b><br/>Nokopējiet saiti jebkur, nospiediet vienreiz — tā nonāk rindā un sāk lejupielādēties</sub></td>
-  </tr>
-  <tr>
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>Atskaņošanas saraksta profili katram vienumam</b><br/>Piešķiriet katram video savu profilu — daļu arhivējiet 4K, pārējo saglabājiet tikai kā audio</sub></td>
   </tr>
   <tr>
@@ -266,10 +263,6 @@ Defender heiristika dažkārt atzīmē neparakstītus NSIS instalētājus un Ele
 <summary><strong><a id="macos-first-launch"></a>🍎 macOS pirmā palaišana</strong></summary>
 
 Creelbox macOS būvējumi ir parakstīti ad-hoc, bet Apple nav apstiprinājis (notarized), tāpēc Gatekeeper bloķē pirmo palaišanu ar ziņojumu *„Creelbox.app” nav atvērts — Apple nevarēja pārbaudīt, vai „Creelbox.app” nesatur ļaunprogrammatūru*. Tas nozīmē, ka macOS nevar pārbaudīt lietotni ar Apple, nevis ka ar failiem kaut kas nav kārtībā. Instalēšana ar Homebrew šo dialogu pilnībā novērš. Ja izmantojāt DMG, to novērš viena Termināļa komanda:
-
-<div align="center">
-  <img src="../../build/macOS-warning-Creelbox-is-damaged.png" width="42%" alt="macOS dialog saying Creelbox.app is damaged and cannot be opened" />
-</div>
 
 1. Velciet `Creelbox.app` no pievienotā DMG uz `/Applications`.
 2. Atveriet Termināli un izpildiet šīs divas komandas:
