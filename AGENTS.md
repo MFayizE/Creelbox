@@ -60,7 +60,7 @@ A bug found through real user actions (paste, metadata, wizard, queue controls, 
 
 ## Visual debugging
 
-Renderer-only: `bun run dev:mock`, URL from `bun run doctor`, `?scenario=<id>` for a Scenario Workbench state, `?kit` for the UI kit. Electron-specific behaviour (preload, IPC, GPU) needs the real app over CDP; backdrop or WebGL problems: `bun run gpu:probe` before touching backdrop code. Which browser, recipes, ports, locales: [`dev-docs/visual-debugging.md`](dev-docs/visual-debugging.md).
+Renderer-only: `bun run dev:mock`, URL from `bun run doctor`, `?scenario=<id>` for a Scenario Workbench state, `?kit` for the UI kit. Electron-specific behaviour (preload, IPC, GPU) needs the real app over CDP; GPU or rendering problems: `bun run gpu:probe`. Which browser, recipes, ports, locales: [`dev-docs/visual-debugging.md`](dev-docs/visual-debugging.md).
 
 ## UI
 

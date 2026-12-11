@@ -54,7 +54,7 @@
 
 یک بار به حساب خود در یک سایت وارد شوید تا محتوایی را که حسابتان به آن دسترسی دارد دانلود کنید؛ از جمله ویدیوهای خصوصی، فهرست «بعداً تماشا شود» و ویدیوهای پسندیده‌شدهٔ خودتان. نیازی به خروجی گرفتن از کوکی‌ها نیست. [بیشتر دربارهٔ کاوش](#why-explore).
 
-_آخرین به‌روزرسانی: 2026-12-10._
+_آخرین به‌روزرسانی: 2026-12-11._
 
 > 🌐 این ترجمه با کمک هوش مصنوعی تهیه شده است. [README انگلیسی](../../README.md) منبع معتبر است. خطایی پیدا کردید؟ [یک PR باز کنید](../../../../pulls).
 
@@ -99,7 +99,7 @@ _آخرین به‌روزرسانی: 2026-12-10._
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Profile-editor-screenshot.webp" alt="Creelbox — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>ویرایشگر پروفایل</b><br/>یک پروفایل را تنظیم کنید: نوع فایل، وضوح، زیرنویس، مقصد، الگوی نام فایل و موارد دیگر</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-and-styles-screenshot.webp" alt="Creelbox — the main screen in dark and light, with the Aurora glass style on top and the Minimal solid style below" width="760" /><br/><sub><b>تیره یا روشن، شیشه‌ای یا ساده</b><br/>چهار ظاهر برای انتخاب: پنل‌های شیشه‌ای روی آسمانی متحرک یا سطوح ساده و آرام، هرکدام در حالت تیره و روشن</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-screenshot.webp" alt="Creelbox — the main screen side by side in dark and light" width="760" /><br/><sub><b>تیره یا روشن، شیشه‌ای یا ساده</b><br/>چهار ظاهر برای انتخاب: پنل‌های شیشه‌ای روی آسمانی متحرک یا سطوح ساده و آرام، هرکدام در حالت تیره و روشن</sub></td>
   </tr>
   <tr>
     <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="میان‌بر سراسری دانلود Creelbox — Ctrl+Shift+D در Windows و Linux و Cmd+Shift+D در macOS که پیوند کپی‌شده را مستقیم به صف می‌فرستد" width="760" /></picture><br/><sub><b>میان‌بر سراسری دانلود</b><br/>هرجا پیوندی را کپی و یک بار کلیدها را بزنید؛ به صف می‌رود و دانلود آغاز می‌شود</sub></td>

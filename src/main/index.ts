@@ -4,7 +4,6 @@ import os from 'node:os'
 import {app, BrowserWindow, clipboard, dialog, Menu, nativeTheme, powerMonitor, safeStorage} from 'electron'
 import log from 'electron-log/main.js'
 import {IPC_CHANNELS} from '@shared/ipc.js'
-import type {GraphicsPolicy} from '@shared/types.js'
 import {TrayManager} from '@main/services/TrayManager.js'
 import {mainT} from '@main/i18n.js'
 import {installAppMenu} from '@main/installAppMenu.js'
@@ -20,7 +19,6 @@ import {sharedQuitHooks} from '@main/sharedQuitHooks.js'
 import {detectInstallChannel} from '@main/installChannel.js'
 import {installChannelArg, systemLanguageArg} from '@shared/runtimeInfo.js'
 import {BinaryManager} from '@main/services/BinaryManager.js'
-import {buildGraphicsPolicy, isGpuAccessDenied} from '@main/services/GraphicsPolicy.js'
 import {DownloadService} from '@main/services/DownloadService.js'
 import {ExploreSessionService} from '@main/services/ExploreSessionService.js'
 import {ExploreViewHost} from '@main/services/explore/ExploreViewHost.js'
@@ -80,7 +78,6 @@ import {registerResponsivenessDiagnostics} from '@main/windowResponsiveness.js'
 import {isHeadlessWindowRequested, resolveE2eHarnessMode} from '@main/e2eHarness.js'
 import {attachLinkInbox} from '@main/linkScheme/attachLinkInbox.js'
 import {registerLinkScheme} from '@main/linkScheme/registerLinkScheme.js'
-import {watchInitialGpuInfoUpdate} from '@main/gpuInfoReadiness.js'
 import {applyChromiumSwitches, applyChromiumSwitchesFromEnv, chromiumSwitchesForRuntime, chromiumSwitchLogSummary} from '@main/chromiumSwitches.js'
 import contextMenu from 'electron-context-menu'
 import windowStateKeeper from 'electron-window-state'
@@ -218,13 +215,7 @@ const linkInbox = hasSingleInstanceLock
 		})
 	: null
 
-const GPU_INFO_BUDGET_MS = 2_500
 const HEARTBEAT_CHECK_INTERVAL_MS = 60 * 60 * 1000
-
-// Attach now so an early `gpu-info-update` cannot be missed; the budget only
-// starts at app-ready (see whenReady below) so it measures Chromium's reporting
-// latency rather than however long the main process took to boot.
-const gpuInfoReadiness = hasSingleInstanceLock ? watchInitialGpuInfoUpdate(app) : null
 
 function createMainWindow(backgroundColor: string, systemLanguage: SupportedLang): BrowserWindow {
 	const winState = windowStateKeeper({defaultWidth: WINDOW_DEFAULT_WIDTH, defaultHeight: WINDOW_DEFAULT_HEIGHT})
@@ -289,33 +280,7 @@ if (hasSingleInstanceLock) {
 
 	void app.whenReady().then(async () => {
 		lifecyclePhase = 'ready'
-		gpuInfoReadiness?.startBudget(GPU_INFO_BUDGET_MS)
 		log.info('Session started', sessionContext())
-		let graphicsPolicyPromise: Promise<GraphicsPolicy> | null = null
-		const graphicsPolicyProvider = async (): Promise<GraphicsPolicy> => {
-			graphicsPolicyPromise ??= (async () => {
-				const gpuInfoUpdated = (await gpuInfoReadiness?.whenUpdated) ?? false
-				const gpuFeatureStatus: Partial<Record<string, string>> = {}
-				for (const [feature, status] of Object.entries(app.getGPUFeatureStatus())) {
-					if (typeof status === 'string') gpuFeatureStatus[feature] = status
-				}
-				log.info('gpu features', {gpuInfoUpdated, status: gpuFeatureStatus})
-				let gpuInfo: unknown
-				try {
-					gpuInfo = await app.getGPUInfo('basic')
-					log.info('gpu info', gpuInfo)
-				} catch (err: unknown) {
-					if (isGpuAccessDenied(err)) log.info('gpu info unavailable', {reason: err.message})
-					else log.warn('gpu info failed', err)
-					gpuInfo = undefined
-				}
-				const policy = buildGraphicsPolicy({isPackaged: app.isPackaged, env: process.env, featureStatus: gpuFeatureStatus, featureStatusUsable: gpuInfoUpdated, gpuInfo, gpuInfoUnavailable: gpuInfo === undefined})
-				log.info('graphics policy', policy)
-				return policy
-			})()
-			return graphicsPolicyPromise
-		}
-
 		const baseSettings = defaultAppSettings(app.getPath('downloads'))
 		const settingsStore = new SettingsStore(userDataPath, e2eMode.applyAppSettingsDefaults(baseSettings))
 		let initialSettings = await settingsStore.get()
@@ -709,7 +674,6 @@ if (hasSingleInstanceLock) {
 			launchGate,
 			probeSlots,
 			suspectSignIns: signIns.suspects,
-			graphicsPolicyProvider,
 			intakeService,
 			refreshAppMenu: appMenu.refresh,
 			warmupObserver: warmupReporter

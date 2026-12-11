@@ -54,7 +54,7 @@ YouTube اور 2000+ سائٹس کے لیے بلٹ اِن براؤزر کے سا
 
 کسی سائٹ پر ایک بار سائن ان کر کے وہ مواد ڈاؤن لوڈ کریں جس تک آپ کے اکاؤنٹ کو رسائی ہے، بشمول آپ کی نجی ویڈیوز، “بعد میں دیکھیں” اور پسندیدہ ویڈیوز کی فہرستیں۔ کوکیز ایکسپورٹ کرنے کی ضرورت نہیں۔ [دریافت کے بارے میں مزید](#why-explore)۔
 
-_آخری تازہ کاری: 2026-12-10۔_
+_آخری تازہ کاری: 2026-12-11۔_
 
 > 🌐 یہ AI کی مدد سے کیا گیا ترجمہ ہے۔ [انگریزی README](../../README.md) سچائی کا ماخذ ہے۔ کوئی غلطی نظر آئی؟ [PR کا خیر مقدم ہے](../../../../pulls)۔
 
@@ -99,7 +99,7 @@ _آخری تازہ کاری: 2026-12-10۔_
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Profile-editor-screenshot.webp" alt="Creelbox — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>پروفائل ایڈیٹر</b><br/>پروفائل کو ترتیب دیں: فائل کی قسم، ریزولوشن، سب ٹائٹلز، منزل، فائل نام کا سانچہ اور مزید</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-and-styles-screenshot.webp" alt="Creelbox — the main screen in dark and light, with the Aurora glass style on top and the Minimal solid style below" width="760" /><br/><sub><b>گہرا یا روشن، شیشہ یا سادہ</b><br/>منتخب کرنے کے لیے چار انداز: چلتے آسمان پر شیشے کے پینل یا پرسکون سادہ سطحیں، ہر ایک گہرے اور روشن موڈ میں</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-screenshot.webp" alt="Creelbox — the main screen side by side in dark and light" width="760" /><br/><sub><b>گہرا یا روشن، شیشہ یا سادہ</b><br/>منتخب کرنے کے لیے چار انداز: چلتے آسمان پر شیشے کے پینل یا پرسکون سادہ سطحیں، ہر ایک گہرے اور روشن موڈ میں</sub></td>
   </tr>
   <tr>
     <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="Creelbox کی عالمی ڈاؤن لوڈ ہاٹ کی — Windows اور Linux پر Ctrl+Shift+D، macOS پر Cmd+Shift+D، کاپی کیا گیا لنک سیدھا ڈاؤن لوڈ قطار میں بھیجتی ہے" width="760" /></picture><br/><sub><b>عالمی ڈاؤن لوڈ ہاٹ کی</b><br/>کہیں بھی لنک کاپی کریں، ایک بار دبائیں — یہ قطار میں آ جاتا ہے اور ڈاؤن لوڈ شروع ہو جاتا ہے</sub></td>

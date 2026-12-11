@@ -1,0 +1,1 @@
+Creelbox now has one look instead of two. The Aurora style and its moving background are gone, and the style picker has left Settings and the macOS menu bar; what remains is the quieter look Creelbox already used by default, still in light and dark. Your other settings are untouched, and machines without graphics acceleration no longer get a different app from everyone else.

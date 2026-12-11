@@ -25,7 +25,6 @@ export function buildMockAppApi(options: BuildMockOptions = {}): AppApi {
 		app: {
 			warmUp: vi.fn().mockResolvedValue(ok(defaultWarmUp)),
 			cancelWarmup: vi.fn().mockResolvedValue(undefined),
-			getGraphicsPolicy: vi.fn().mockResolvedValue(ok({backdrop: {webglBlocked: false, softwareWebglAllowed: false}})),
 			installYtDlpWithHomebrew: vi.fn().mockResolvedValue(ok({installedPath: '/opt/homebrew/bin/yt-dlp'})),
 			installYtDlpWithWinget: vi.fn().mockResolvedValue(ok({installedPath: 'C:\\Users\\mock\\AppData\\Local\\Microsoft\\WinGet\\Links\\yt-dlp.exe'})),
 			installFfmpegWithHomebrew: vi.fn().mockResolvedValue(ok({ffmpegPath: '/opt/homebrew/bin/ffmpeg', ffprobePath: '/opt/homebrew/bin/ffprobe'})),

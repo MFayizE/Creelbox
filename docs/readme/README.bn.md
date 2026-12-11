@@ -54,7 +54,7 @@ Creelbox যদি আপনার সময় বাঁচায়, তাহ
 
 কোনো সাইটে একবার সাইন ইন করে আপনার অ্যাকাউন্টে দেখা যায় এমন কনটেন্ট ডাউনলোড করুন—আপনার ব্যক্তিগত ভিডিও, “পরে দেখুন” ও পছন্দের ভিডিওর তালিকাও। কুকি এক্সপোর্ট করার দরকার নেই। [অন্বেষণ সম্পর্কে আরও জানুন](#why-explore)।
 
-_সর্বশেষ আপডেট: 2026-12-10।_
+_সর্বশেষ আপডেট: 2026-12-11।_
 
 ---
 
@@ -97,7 +97,7 @@ _সর্বশেষ আপডেট: 2026-12-10।_
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Profile-editor-screenshot.webp" alt="Creelbox — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>প্রোফাইল এডিটর</b><br/>প্রোফাইল ঠিক করুন: ফাইলের ধরন, রেজোলিউশন, সাবটাইটেল, গন্তব্য, ফাইলনেম টেমপ্লেট এবং আরও অনেক কিছু</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-and-styles-screenshot.webp" alt="Creelbox — the main screen in dark and light, with the Aurora glass style on top and the Minimal solid style below" width="760" /><br/><sub><b>ডার্ক বা লাইট, গ্লাস বা সলিড</b><br/>বেছে নেওয়ার মতো চারটি লুক: চলমান আকাশের উপর কাচের প্যানেল বা শান্ত সলিড সারফেস, প্রতিটিই ডার্ক ও লাইটে</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-screenshot.webp" alt="Creelbox — the main screen side by side in dark and light" width="760" /><br/><sub><b>ডার্ক বা লাইট, গ্লাস বা সলিড</b><br/>বেছে নেওয়ার মতো চারটি লুক: চলমান আকাশের উপর কাচের প্যানেল বা শান্ত সলিড সারফেস, প্রতিটিই ডার্ক ও লাইটে</sub></td>
   </tr>
   <tr>
     <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="Creelbox-এর গ্লোবাল ডাউনলোড হটকি — Windows ও Linux-এ Ctrl+Shift+D, macOS-এ Cmd+Shift+D, কপি করা লিংক সরাসরি ডাউনলোড সারিতে পাঠায়" width="760" /></picture><br/><sub><b>গ্লোবাল ডাউনলোড হটকি</b><br/>যেকোনো জায়গায় লিংক কপি করুন, একবার চাপুন — সারিতে ঢুকে ডাউনলোড শুরু</sub></td>

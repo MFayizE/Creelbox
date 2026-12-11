@@ -2,7 +2,7 @@ import type {ReactNode} from 'react'
 import {cn} from '@renderer/lib/utils.js'
 
 const TONES = {
-	// The lit gradient tile of the Aurora Console: primary entry points on the home stage.
+	// The lit gradient tile: primary entry points on the home stage.
 	lit: 'icon-tile',
 	// Calm tinted tile: section headers, cards, dialogs.
 	soft: 'border border-primary/30 bg-primary/12 text-primary'

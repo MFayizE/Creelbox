@@ -406,10 +406,6 @@ export function installBrowserMock(): void {
 			cancelWarmup: async () => {
 				/* no-op in browser */
 			},
-			getGraphicsPolicy: async () => {
-				await Promise.resolve()
-				return {ok: true, data: {backdrop: {webglBlocked: knobs.gpuBlocked, softwareWebglAllowed: knobs.backdropSoftware}}}
-			},
 			installYtDlpWithHomebrew: async () => {
 				await delay(800)
 				return {ok: true, data: {installedPath: '/opt/homebrew/bin/yt-dlp'}}

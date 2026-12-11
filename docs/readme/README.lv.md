@@ -54,7 +54,7 @@ Ja Creelbox ietaupa jūsu laiku, ⭐ palīdz citiem to atrast.
 
 Vienreiz pierakstieties katrā vietnē, lai lejupielādētu jūsu kontam pieejamu saturu, tostarp privātos videoklipus un sarakstus Skatīties vēlāk un Videoklipi, kas patīk. Sīkfaili nav jāeksportē. [Vairāk par Izpēti](#why-explore).
 
-_Pēdējo reizi atjaunināts: 2026-12-10._
+_Pēdējo reizi atjaunināts: 2026-12-11._
 
 > 🌐 Šis tulkojums tapis ar mākslīgā intelekta atbalstu. [Angļu valodas README](../../README.md) ir primārais avots. Atradāt kļūdu? [Atveriet PR](../../../../pulls).
 
@@ -99,7 +99,7 @@ _Pēdējo reizi atjaunināts: 2026-12-10._
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Profile-editor-screenshot.webp" alt="Creelbox — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Profilu redaktors</b><br/>Pielāgojiet profilu: faila tipu, izšķirtspēju, subtitrus, galamērķi, faila nosaukuma veidni un citu</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-and-styles-screenshot.webp" alt="Creelbox — the main screen in dark and light, with the Aurora glass style on top and the Minimal solid style below" width="760" /><br/><sub><b>Tumšs vai gaišs, stikls vai vienlaidu</b><br/>Četri izskati izvēlei: stikla paneļi virs kustīgām debesīm vai mierīgas vienlaidu virsmas, katrs tumšā un gaišā variantā</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-screenshot.webp" alt="Creelbox — the main screen side by side in dark and light" width="760" /><br/><sub><b>Tumšs vai gaišs, stikls vai vienlaidu</b><br/>Četri izskati izvēlei: stikla paneļi virs kustīgām debesīm vai mierīgas vienlaidu virsmas, katrs tumšā un gaišā variantā</sub></td>
   </tr>
   <tr>
     <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="Creelbox globālais lejupielādes īsinājumtaustiņš — Ctrl+Shift+D sistēmās Windows un Linux, Cmd+Shift+D sistēmā macOS, nosūta nokopēto saiti tieši lejupielāžu rindā" width="760" /></picture><br/><sub><b>Globālais lejupielādes īsinājumtaustiņš</b><br/>Nokopējiet saiti jebkur, nospiediet vienreiz — tā nonāk rindā un sāk lejupielādēties</sub></td>

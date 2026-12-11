@@ -1,4 +1,4 @@
-import {lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ComponentType, type Dispatch, type ReactNode, type SetStateAction} from 'react'
+import {lazy, Suspense, useEffect, useRef, useState, type ComponentType, type Dispatch, type ReactNode, type SetStateAction} from 'react'
 import log from 'electron-log/renderer.js'
 import {Info, MessageCircle, Share2} from 'lucide-react'
 import {useTranslation} from 'react-i18next'
@@ -6,8 +6,6 @@ import {useShallow} from 'zustand/react/shallow'
 import {ZOOM_MIN, ZOOM_MAX, ZOOM_STEP, type UiTheme} from '@shared/schemas.js'
 import {useAppStore} from './store/useAppStore.js'
 import {subscribeMenuActions} from './lib/menuAction.js'
-import {AppBackdrop} from './components/layout/background/AppBackdrop.js'
-import type {BackdropColorScheme, BackdropScene} from './components/layout/background/types.js'
 import {TitleBar} from './components/layout/TitleBar.js'
 import {WizardPanel} from './components/layout/WizardPanel.js'
 import {WarmupSplash} from './components/system/WarmupSplash.js'
@@ -16,7 +14,6 @@ import {UpdateBanner} from './components/system/UpdateBanner.js'
 import {Toaster} from './components/ui/sonner.js'
 import {useToastSink} from './lib/toastSink.js'
 import {ThemeToggle} from './components/system/ThemeToggle.js'
-import {StyleToggle} from './components/system/StyleToggle.js'
 import {LanguagePicker} from './components/system/LanguagePicker.js'
 import {AboutDialog} from './components/system/AboutDialog.js'
 import {FeedbackDialog} from './components/system/FeedbackDialog.js'
@@ -29,8 +26,7 @@ import {Button} from './components/ui/button.js'
 import {ButtonGroup} from './components/ui/button-group.js'
 import {TooltipProvider} from './components/ui/tooltip.js'
 import {cn} from './lib/utils.js'
-import {selectBackdropAvailability, selectCompactChrome, selectEffectiveStyle} from './store/uiSlice.js'
-import {STYLES} from './styles/registry.js'
+import {selectCompactChrome} from './store/uiSlice.js'
 import changelogText from '../../../CHANGELOG.md?raw'
 import {Hint} from './components/shared/Hint.js'
 import {useOverflowCollapse} from './components/shared/useOverflowCollapse.js'
@@ -57,18 +53,10 @@ function exitUiKitStage(): void {
 	window.location.assign(`${url.pathname}${url.search}${url.hash}`)
 }
 
-function isBackdropOnlyStage(): boolean {
-	return (import.meta.env.MODE === 'browser-mock' || import.meta.env.MODE === 'test') && new URLSearchParams(window.location.search).has('backdrop')
-}
+type ColorScheme = 'light' | 'dark'
 
-function resolveColorScheme(uiTheme: UiTheme, systemPrefersDark: boolean): BackdropColorScheme {
+function resolveColorScheme(uiTheme: UiTheme, systemPrefersDark: boolean): ColorScheme {
 	return uiTheme === 'dark' || (uiTheme === 'system' && systemPrefersDark) ? 'dark' : 'light'
-}
-
-function exitBackdropStage(): void {
-	const url = new URL(window.location.href)
-	url.searchParams.delete('backdrop')
-	window.location.assign(`${url.pathname}${url.search}${url.hash}`)
 }
 
 function shouldRenderStartupSplash(): boolean {
@@ -80,23 +68,9 @@ function resolveFeedbackNudgeDelay(injectedDelay: number | undefined): number {
 	return typeof injectedDelay === 'number' && Number.isFinite(injectedDelay) && injectedDelay >= 0 ? injectedDelay : DEFAULT_FEEDBACK_NUDGE_DELAY_MS
 }
 
-interface AppBackdropConfig {
-	scenes: Readonly<Record<BackdropColorScheme, BackdropScene>> | null
-	softwareWebglAllowed: boolean
-	onUnavailable: () => void
-}
-
-function useAppBackdropConfig(): AppBackdropConfig {
-	const graphicsPolicy = useAppStore(state => state.graphicsPolicy)
-	const setBackdropFailed = useAppStore(state => state.setBackdropFailed)
-	const effectiveStyle = useAppStore(selectEffectiveStyle)
-	const backdropAvailability = useAppStore(selectBackdropAvailability)
-	return {scenes: backdropAvailability === 'available' ? STYLES[effectiveStyle].backdrop : null, softwareWebglAllowed: graphicsPolicy?.backdrop.softwareWebglAllowed ?? false, onUnavailable: () => setBackdropFailed(true)}
-}
-
 // Applies the resolved light/dark class to <html> and follows the OS while the theme is 'system'.
-function useDocumentColorScheme(uiTheme: UiTheme): BackdropColorScheme {
-	const [colorScheme, setColorScheme] = useState<BackdropColorScheme>(() => (document.documentElement.classList.contains('dark') ? 'dark' : 'light'))
+function useDocumentColorScheme(uiTheme: UiTheme): ColorScheme {
+	const [colorScheme, setColorScheme] = useState<ColorScheme>(() => (document.documentElement.classList.contains('dark') ? 'dark' : 'light'))
 
 	useEffect(() => {
 		const html = document.documentElement
@@ -140,18 +114,8 @@ function useFeedbackNudge(): {showNudge: boolean; hideNudge: () => void} {
 
 // The native application menu (macOS) asks for the same things the footer does.
 function useNativeMenuActions(setFeedbackDialogOpen: Dispatch<SetStateAction<boolean>>): void {
-	const {setAboutDialogOpen, openShareDialog, setUiStyle, setUiTheme, setLanguage, openLogs, saveDiagnostics, setLimitRate, openSettings} = useAppStore(
-		useShallow(state => ({
-			setAboutDialogOpen: state.setAboutDialogOpen,
-			openShareDialog: state.openShareDialog,
-			setUiStyle: state.setUiStyle,
-			setUiTheme: state.setUiTheme,
-			setLanguage: state.setLanguage,
-			openLogs: state.openLogs,
-			saveDiagnostics: state.saveDiagnostics,
-			setLimitRate: state.setLimitRate,
-			openSettings: state.openSettings
-		}))
+	const {setAboutDialogOpen, openShareDialog, setUiTheme, setLanguage, openLogs, saveDiagnostics, setLimitRate, openSettings} = useAppStore(
+		useShallow(state => ({setAboutDialogOpen: state.setAboutDialogOpen, openShareDialog: state.openShareDialog, setUiTheme: state.setUiTheme, setLanguage: state.setLanguage, openLogs: state.openLogs, saveDiagnostics: state.saveDiagnostics, setLimitRate: state.setLimitRate, openSettings: state.openSettings}))
 	)
 
 	useEffect(
@@ -179,9 +143,6 @@ function useNativeMenuActions(setFeedbackDialogOpen: Dispatch<SetStateAction<boo
 					case 'speedLimit':
 						void setLimitRate(action.limitRate)
 						break
-					case 'style':
-						setUiStyle(action.style)
-						break
 					case 'theme':
 						setUiTheme(action.theme)
 						break
@@ -190,15 +151,14 @@ function useNativeMenuActions(setFeedbackDialogOpen: Dispatch<SetStateAction<boo
 						break
 				}
 			}),
-		[setAboutDialogOpen, openShareDialog, setUiStyle, setUiTheme, setLanguage, openLogs, saveDiagnostics, setLimitRate, openSettings, setFeedbackDialogOpen]
+		[setAboutDialogOpen, openShareDialog, setUiTheme, setLanguage, openLogs, saveDiagnostics, setLimitRate, openSettings, setFeedbackDialogOpen]
 	)
 }
 
-function UiKitStage({kit: Kit, backdrop, colorScheme}: {kit: ComponentType<{onExit: () => void}>; backdrop: AppBackdropConfig; colorScheme: BackdropColorScheme}): ReactNode {
+function UiKitStage({kit: Kit}: {kit: ComponentType<{onExit: () => void}>}): ReactNode {
 	return (
 		<TooltipProvider>
 			<div className="relative h-screen w-screen overflow-hidden">
-				<AppBackdrop scenes={backdrop.scenes} colorScheme={colorScheme} softwareWebglAllowed={backdrop.softwareWebglAllowed} onUnavailable={backdrop.onUnavailable} />
 				<Suspense fallback={null}>
 					<Kit onExit={exitUiKitStage} />
 				</Suspense>
@@ -207,23 +167,7 @@ function UiKitStage({kit: Kit, backdrop, colorScheme}: {kit: ComponentType<{onEx
 	)
 }
 
-// Backdrop isolation stage (browser-mock only): strips all chrome so the animated
-// background can be tuned on its own. Reach it via `?backdrop=1` or the gallery button.
-function BackdropStage({colorScheme, onUnavailable}: {colorScheme: BackdropColorScheme; onUnavailable: () => void}): ReactNode {
-	return (
-		<div className="relative h-screen w-screen overflow-hidden" data-testid="backdrop-stage">
-			<AppBackdrop scenes={STYLES.aurora.backdrop} colorScheme={colorScheme} softwareWebglAllowed onUnavailable={onUnavailable} />
-			<div className="fixed bottom-4 left-4 z-10 flex max-w-[calc(100vw-2rem)] flex-wrap items-center gap-2 rounded-md border border-border-strong bg-background/80 px-2 py-1.5 backdrop-blur">
-				<ThemeToggle />
-				<button type="button" onClick={exitBackdropStage} className="text-xs font-medium text-muted-foreground hover:text-foreground" data-testid="backdrop-stage-exit">
-					← exit
-				</button>
-			</div>
-		</div>
-	)
-}
-
-function AppFooter({showNudge, styleHintReady, onFeedback}: {showNudge: boolean; styleHintReady: boolean; onFeedback: () => void}): ReactNode {
+function AppFooter({showNudge, onFeedback}: {showNudge: boolean; onFeedback: () => void}): ReactNode {
 	const {t} = useTranslation()
 	const {uiZoom, setUiZoom, setAboutDialogOpen, openShareDialog} = useAppStore(useShallow(state => ({uiZoom: state.uiZoom, setUiZoom: state.setUiZoom, setAboutDialogOpen: state.setAboutDialogOpen, openShareDialog: state.openShareDialog})))
 	// While browsing in Explore's compact layout the footer drops its labels and slims down.
@@ -251,7 +195,6 @@ function AppFooter({showNudge, styleHintReady, onFeedback}: {showNudge: boolean;
 				<span className="w-8 text-center text-sm text-muted-foreground tabular-nums">{Math.round(uiZoom * 100)}%</span>
 				<div className="mx-1 h-3 w-px bg-border" aria-hidden />
 				<ThemeToggle />
-				<StyleToggle hintReady={styleHintReady} />
 				<div className="mx-1 h-3 w-px bg-border" aria-hidden />
 				<div className="min-w-0 [&_[data-slot=select-trigger]]:max-w-[6rem] [&_[data-slot=select-value]]:truncate sm:[&_[data-slot=select-trigger]]:max-w-none" data-testid="footer-language-picker">
 					<LanguagePicker />
@@ -314,14 +257,6 @@ export function App(): ReactNode {
 	const showStartupSplash = shouldRenderStartupSplash()
 	const startupReady = !showStartupSplash || splashDismissed
 	const whatsNew = useWhatsNewDialog(changelogText, {startupReady})
-	const effectiveStyle = useAppStore(selectEffectiveStyle)
-	const backdrop = useAppBackdropConfig()
-
-	// Before paint, so a style switch never shows a frame of the old paint.
-	useLayoutEffect(() => {
-		document.documentElement.dataset.style = effectiveStyle
-	}, [effectiveStyle])
-
 	useEffect(() => {
 		void initialize()
 	}, [initialize])
@@ -336,14 +271,11 @@ export function App(): ReactNode {
 		setFeedbackDialogOpen(true)
 	}
 
-	if (UiKit && isUiKitStage()) return <UiKitStage kit={UiKit} backdrop={backdrop} colorScheme={colorScheme} />
-
-	if (isBackdropOnlyStage()) return <BackdropStage colorScheme={colorScheme} onUnavailable={backdrop.onUnavailable} />
+	if (UiKit && isUiKitStage()) return <UiKitStage kit={UiKit} />
 
 	return (
 		<TooltipProvider>
 			<div className="relative flex flex-col h-screen w-screen overflow-hidden" data-testid="app-root">
-				<AppBackdrop scenes={backdrop.scenes} colorScheme={colorScheme} softwareWebglAllowed={backdrop.softwareWebglAllowed} onUnavailable={backdrop.onUnavailable} />
 				<TitleBar />
 
 				{update.info && <UpdateBanner info={update.info} installing={update.installing} installError={update.error} onInstall={update.install} onDownload={update.download} onDismiss={update.dismiss} />}
@@ -356,7 +288,7 @@ export function App(): ReactNode {
 					</div>
 				</div>
 
-				<AppFooter showNudge={showNudge} styleHintReady={startupReady && !whatsNew.open} onFeedback={openFeedbackFromFooter} />
+				<AppFooter showNudge={showNudge} onFeedback={openFeedbackFromFooter} />
 
 				{showStartupSplash && (
 					<WarmupSplash initialized={initialized} warmupBlocking={warmupBlocking} warmupDiagnostics={warmupDiagnostics} warmupProgress={warmupProgress} warmupDownloads={warmupDownloads} showGreeting={shouldShowSplashGreeting(settings)} onDismissed={() => setSplashDismissed(true)} onCancel={cancelWarmup} />

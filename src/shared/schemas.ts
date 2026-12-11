@@ -375,14 +375,6 @@ export type HotkeyState = z.infer<typeof hotkeyStateSchema>
 export const hotkeyRegistrationStatusSchema = z.enum(['off', 'pending', 'registered', 'conflict'])
 export type HotkeyRegistrationStatus = z.infer<typeof hotkeyRegistrationStatusSchema>
 
-// How surfaces are painted (DESIGN.md §8). Independent of the light/dark color scheme.
-export const uiStyleSchema = z.enum(['aurora', 'minimal'])
-export type UiStyle = z.infer<typeof uiStyleSchema>
-export const UI_STYLES = uiStyleSchema.options
-
-export const graphicsPolicyBackdropReasonSchema = z.enum(['gpu-feature-disabled', 'gpu-feature-software', 'virtual-or-software-renderer', 'gpu-info-unavailable'])
-export type GraphicsPolicyBackdropReason = z.infer<typeof graphicsPolicyBackdropReasonSchema>
-
 export const wizardModeSchema = z.enum(['single', 'playlist', 'bulk'])
 export type WizardMode = z.infer<typeof wizardModeSchema>
 
@@ -659,7 +651,6 @@ export const menuActionSchema = z.discriminatedUnion('kind', [
 	z.object({kind: z.literal('logs')}),
 	z.object({kind: z.literal('diagnostics')}),
 	z.object({kind: z.literal('speedLimit'), limitRate: limitRateSchema.optional()}),
-	z.object({kind: z.literal('style'), style: uiStyleSchema}),
 	z.object({kind: z.literal('theme'), theme: uiThemeSchema}),
 	z.object({kind: z.literal('language'), language: supportedLangSchema})
 ])
@@ -683,7 +674,6 @@ const commonSettingsSchema = z.object({
 	lastHeartbeatDay: z.string().optional(),
 	uiZoom: z.number().min(ZOOM_MIN).max(ZOOM_MAX).optional(),
 	uiTheme: uiThemeSchema.optional(),
-	uiStyle: uiStyleSchema.optional(),
 	videoCodecFilter: videoCodecFilterSchema.optional(),
 	language: supportedLangSchema.optional(),
 	commonPaths: commonPathsSchema.optional(),
@@ -745,7 +735,6 @@ const commonSettingsSchema = z.object({
 	successfulDownloadCount: z.number().int().nonnegative().optional(),
 	shareInlineCardDismissed: z.boolean().optional(),
 	shareHighValueBannerDismissed: z.boolean().optional(),
-	styleHintDismissed: z.boolean().optional(),
 	videoPartCalloutDismissed: z.boolean().optional(),
 	exploreLinkCalloutDismissed: z.boolean().optional(),
 	formatProfileCalloutDismissed: z.boolean().optional(),

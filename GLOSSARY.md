@@ -399,7 +399,7 @@ _Avoid_: setup report outside on-screen copy (Setup is also the Windows installe
 ### Appearance
 
 **Style**:
-The overall look of the app — how surfaces, edges and the background are painted. Aurora (glass over a moving sky) and Minimal (solid, quiet surfaces) are styles. Every style comes in both color schemes; switching style never moves anything or changes what the app does.
+The overall look of the app — how surfaces, edges and the background are painted. Creelbox has one, in both color schemes. It shipped two once, Aurora and Minimal; [ADR 0023](docs/adr/0023-creelbox-has-one-look.md) says why only one remains.
 _Avoid_: theme, skin, look, visual mode
 
 **Color scheme**:

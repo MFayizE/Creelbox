@@ -37,7 +37,6 @@ export function createPreloadApi(ipcRenderer: PreloadIpcRenderer): AppApi {
 		app: {
 			warmUp: input => ipcRenderer.invoke(IPC_CHANNELS.appWarmUp, input ?? {}),
 			cancelWarmup: () => ipcRenderer.invoke(IPC_CHANNELS.appCancelWarmup),
-			getGraphicsPolicy: () => ipcRenderer.invoke(IPC_CHANNELS.appGetGraphicsPolicy),
 			installYtDlpWithHomebrew: () => ipcRenderer.invoke(IPC_CHANNELS.appInstallYtDlpHomebrew),
 			installYtDlpWithWinget: () => ipcRenderer.invoke(IPC_CHANNELS.appInstallYtDlpWinget),
 			installFfmpegWithHomebrew: () => ipcRenderer.invoke(IPC_CHANNELS.appInstallFfmpegHomebrew),

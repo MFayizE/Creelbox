@@ -54,7 +54,7 @@
 
 התחברו לאתר פעם אחת כדי להוריד תוכן שהחשבון שלכם יכול לגשת אליו, כולל הסרטונים הפרטיים שלכם ורשימות «לצפייה בהמשך» והסרטונים שאהבתם. אין צורך לייצא קובצי Cookie. [מידע נוסף על גילוי](#why-explore).
 
-_עודכן לאחרונה: 2026-12-10._
+_עודכן לאחרונה: 2026-12-11._
 
 > 🌐 תרגום זה נוצר בסיוע AI. [ה-README באנגלית](../../README.md) הוא המקור המחייב. מצאתם שגיאה? [פתחו PR](../../../../pulls).
 
@@ -99,7 +99,7 @@ _עודכן לאחרונה: 2026-12-10._
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Profile-editor-screenshot.webp" alt="Creelbox — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>עורך הפרופילים</b><br/>כווננו פרופיל: סוג קובץ, רזולוציה, כתוביות, יעד, תבנית שם קובץ ועוד</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-and-styles-screenshot.webp" alt="Creelbox — the main screen in dark and light, with the Aurora glass style on top and the Minimal solid style below" width="760" /><br/><sub><b>כהה או בהיר, זכוכית או אחיד</b><br/>ארבעה מראות לבחירה: לוחות זכוכית מעל שמיים נעים או משטחים אחידים ושקטים, כל אחד בכהה ובבהיר</sub></td>
+    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-screenshot.webp" alt="Creelbox — the main screen side by side in dark and light" width="760" /><br/><sub><b>כהה או בהיר, זכוכית או אחיד</b><br/>ארבעה מראות לבחירה: לוחות זכוכית מעל שמיים נעים או משטחים אחידים ושקטים, כל אחד בכהה ובבהיר</sub></td>
   </tr>
   <tr>
     <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="מקש קיצור גלובלי להורדה ב-Creelbox — Ctrl+Shift+D ב-Windows וב-Linux, Cmd+Shift+D ב-macOS, ששולח את הקישור שהועתק ישירות לתור ההורדות" width="760" /></picture><br/><sub><b>מקש קיצור גלובלי להורדה</b><br/>העתיקו קישור בכל מקום, הקישו פעם אחת — הוא נוסף לתור ומתחיל להיות מורד</sub></td>

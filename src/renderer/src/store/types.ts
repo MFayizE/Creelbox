@@ -16,7 +16,6 @@ import type {
 	DownloadProfileRef,
 	ExploreViewState,
 	FormatOption,
-	GraphicsPolicy,
 	HotkeyAccelerator,
 	HotkeyRegistrationStatus,
 	NativeAudioPreference,
@@ -46,7 +45,6 @@ import type {
 	SponsorBlockMode,
 	SponsorBlockCategory,
 	SupportedLang,
-	UiStyle,
 	UiTheme,
 	VideoChapter,
 	WizardMode,
@@ -463,10 +461,8 @@ export type ExploreAddressHint = {kind: 'refused'} | {kind: 'search-too-long'}
 export interface UiSlice {
 	uiZoom: number
 	uiTheme: UiTheme
-	uiStyle: UiStyle
 	// The hardware backdrop failed at runtime (context lost, shader rejected), so
 	// a style that needs it renders as the base style until restart.
-	backdropFailed: boolean
 	aboutDialogOpen: boolean
 	exploreAddressHint: ExploreAddressHint | null
 	// The Explore browser is on screen (its tab is active, past the first-run notice).
@@ -477,8 +473,6 @@ export interface UiSlice {
 
 	setUiZoom: (zoom: number) => void
 	setUiTheme: (theme: UiTheme) => void
-	setUiStyle: (style: UiStyle) => void
-	setBackdropFailed: (failed: boolean) => void
 	setAboutDialogOpen: (open: boolean) => void
 	setExploreAddressHint: (hint: ExploreAddressHint | null) => void
 	setExploreBrowsing: (browsing: boolean) => void
@@ -505,7 +499,6 @@ export interface SystemSlice {
 	copiedLink: CopiedLink | null
 	settings: AppSettings | null
 	hotkeyRegistration: HotkeyRegistrationStatus
-	graphicsPolicy: GraphicsPolicy | null
 	language: SupportedLang
 	commonPaths: AppSettings['common']['commonPaths']
 	shareDialogOpen: boolean
@@ -571,7 +564,6 @@ export interface SystemSlice {
 	closeShareDialog: () => void
 	setShareInlineCardDismissed: () => Promise<void>
 	setShareHighValueBannerDismissed: () => Promise<void>
-	dismissStyleHint: () => Promise<void>
 	dismissVideoPartCallout: () => Promise<void>
 	dismissExploreLinkCallout: () => Promise<void>
 	dismissFormatProfileCallout: () => Promise<void>

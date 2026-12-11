@@ -219,6 +219,9 @@ const LATIN_ONLY_ALLOWED_KEYS: ReadonlySet<string> = new Set([
 	'wizard.url.placeholder',
 	...KEPT_AS_WRITTEN_KEYS,
 	'wizard.url.proxy.placeholder',
+	// English dropped this key with the style picker (ADR 0023), but the other
+	// locales keep it until the release sync, and 'Aurora' stays Latin in every
+	// script. Without this the latin-only rule flags all 50 of them.
 	'wizard.url.style.aurora.label'
 ])
 const PLACEHOLDER = /\{\{[^}]*\}\}/g

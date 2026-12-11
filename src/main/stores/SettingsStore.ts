@@ -6,7 +6,7 @@ import type {ZodError, ZodType} from 'zod'
 import type {AppSettings, CommonSettings, DownloadProfile, DownloadProfileRef, DownloadProfilesPrefs} from '@shared/types.js'
 import type {SettingsPatch} from '@shared/api.js'
 import {BUILTIN_DOWNLOAD_PROFILES, DEFAULT_DOWNLOAD_PROFILE_REF, isBuiltinDownloadProfileId, withRunnableSubtitleMode} from '@shared/downloadProfiles.js'
-import {appSettingsSchema, customDownloadProfileSchema, downloadProfileRefSchema, downloadProfileSchema, UI_STYLES} from '@shared/schemas.js'
+import {appSettingsSchema, customDownloadProfileSchema, downloadProfileRefSchema, downloadProfileSchema} from '@shared/schemas.js'
 import {isShippedBuiltinProfileName} from './shippedBuiltinProfileNames.js'
 
 export type {SettingsPatch}
@@ -18,7 +18,6 @@ const COMMON_FLAT_KEYS = [
 	'rememberLastOutputDir',
 	'uiZoom',
 	'uiTheme',
-	'uiStyle',
 	'language',
 	'commonPaths',
 	'cookiesPath',
@@ -141,16 +140,15 @@ function migrateCookiesMode(common: Record<string, unknown>): Record<string, unk
 	return {...rest, cookiesMode: mode}
 }
 
-// A style that is retired leaves its name written in settings files that are
-// already on disk. `common` is parsed as one block below, so a name the enum no
-// longer knows would take the language, theme, output directory and hotkeys
-// down with it. Dropping it reads as "no style chosen", and the default applies.
-// Only reads are lenient: `updateSettingsSchema` still rejects a style a caller
-// tries to write, so a typo in an IPC payload is still an error.
-function migrateRetiredUiStyle(common: Record<string, unknown>): Record<string, unknown> {
+// This app had a style picker once, so a settings file written by an older
+// build still carries `uiStyle`. `common` is parsed as one block below, so a
+// key the schema no longer knows would take the language, theme, output
+// directory and hotkeys down with it. Dropping it leaves the rest intact, as
+// `migrateCookiesMode` does for its own retired field.
+function dropRetiredUiStyle(common: Record<string, unknown>): Record<string, unknown> {
 	const style = common.uiStyle
-	if (style === undefined || (UI_STYLES as readonly unknown[]).includes(style)) return common
-	logger.warn('Persisted UI style is not one this build has; using the default', {style})
+	if (style === undefined) return common
+	logger.warn('Persisted settings name a UI style; this build has none, so dropping it', {style})
 	const {uiStyle: _drop, ...rest} = common
 	return rest
 }
@@ -165,7 +163,7 @@ interface PersistedSettingsLoad {
 
 function normalizeCommon(value: unknown): unknown {
 	const common = asRecord(value)
-	return common ? migrateRetiredUiStyle(migrateCookiesMode(common)) : value
+	return common ? dropRetiredUiStyle(migrateCookiesMode(common)) : value
 }
 
 function parsePersistedSettings(raw: Record<string, unknown>, defaults: AppSettings): PersistedSettingsLoad {

@@ -205,7 +205,6 @@ export function createSystemSlice(set: SetState, get: GetState): SystemSlice {
 		copiedLink: null,
 		settings: null,
 		hotkeyRegistration: 'off',
-		graphicsPolicy: null,
 		// initialize() reassigns from settingsResult.common.language when one is saved.
 		language: systemLanguage(),
 		commonPaths: undefined,
@@ -299,13 +298,12 @@ export function createSystemSlice(set: SetState, get: GetState): SystemSlice {
 
 			set({warmupRunning: true, warmupCancellable: true})
 			const settingsPromise = window.appApi.settings.get()
-			const graphicsPolicyPromise = window.appApi.app.getGraphicsPolicy()
 			const warmUpPromise = window.appApi.app.warmUp()
 			const snapshotPromise = window.appApi.queue.cmd.getSnapshot()
-			// The native menu works over the splash: a language, theme or style
-			// picked during these reads is newer than what they return.
+			// The native menu works over the splash: a language or theme picked
+			// during these reads is newer than what they return.
 			watchStartupPicks()
-			const [settingsResult, graphicsPolicyResult] = await Promise.all([settingsPromise, graphicsPolicyPromise])
+			const settingsResult = await settingsPromise
 			const picked = takeStartupPicks()
 
 			if (settingsResult.ok) {
@@ -324,13 +322,9 @@ export function createSystemSlice(set: SetState, get: GetState): SystemSlice {
 				document.documentElement.lang = nextLanguage
 				document.documentElement.dir = isRtl(nextLanguage) ? 'rtl' : 'ltr'
 				void window.appApi.app.setLanguage(nextLanguage)
-				set({settings, hotkeyRegistration: common.hotkeyEnabled ? 'pending' : 'off', wizardOutputDir: common.defaultOutputDir, commonPaths: common.commonPaths, uiZoom: zoom, uiTheme: theme, uiStyle: common.uiStyle ?? DEFAULTS.uiStyle, language: nextLanguage})
+				set({settings, hotkeyRegistration: common.hotkeyEnabled ? 'pending' : 'off', wizardOutputDir: common.defaultOutputDir, commonPaths: common.commonPaths, uiZoom: zoom, uiTheme: theme, language: nextLanguage})
 				if (common.hotkeyEnabled) void refreshHotkeyRegistration(get, set)
 				else ++hotkeyStatusRequest
-			}
-
-			if (graphicsPolicyResult.ok) {
-				set({graphicsPolicy: graphicsPolicyResult.data})
 			}
 
 			const snapshotResult = await snapshotPromise
@@ -694,10 +688,6 @@ export function createSystemSlice(set: SetState, get: GetState): SystemSlice {
 
 		setShareHighValueBannerDismissed: async () => {
 			await applyCommonPatchAsync(get, set, 'shareHighValueBannerDismissed', {shareHighValueBannerDismissed: true})
-		},
-
-		dismissStyleHint: async () => {
-			await applyCommonPatchAsync(get, set, 'styleHintDismissed', {styleHintDismissed: true})
 		},
 
 		dismissReviewCallout: async () => {

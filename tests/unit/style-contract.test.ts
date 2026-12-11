@@ -92,6 +92,16 @@ describe('style contract completeness', () => {
 		expect(SHEETS.filter(sheet => sheet.isBase).map(sheet => sheet.name)).toHaveLength(1)
 	})
 
+	// A sheet nobody imports is dead, and an import with no sheet behind it stops
+	// the bundle dead -- a deleted stylesheet left `@import './styles/aurora.css'`
+	// in styles.css and every build job failed on it. Neither shows up above:
+	// this test reads the sheets straight off disk, and jsdom stubs CSS imports,
+	// so the bundler was the only thing that knew. Now this knows too.
+	it('imports every stylesheet from styles.css, and imports nothing that is missing', () => {
+		const imported = [...readFileSync(path.join(RENDERER, 'styles.css'), 'utf8').matchAll(/@import\s+'\.\/styles\/([^']+)\.css'/g)].map(match => match[1])
+		expect(imported.sort()).toEqual(SHEETS.map(sheet => sheet.name).sort())
+	})
+
 	it('has a non-empty contract that the base defines for both schemes', () => {
 		expect(CONTRACT.length).toBeGreaterThan(0)
 		expect([...BASE.tokens.dark.keys()].sort()).toEqual(CONTRACT)

@@ -14,7 +14,6 @@ import type {
 	ExploreViewBounds,
 	ExploreViewState,
 	FeedbackDiagnosticUpload,
-	GraphicsPolicy,
 	HotkeyOutcomeEvent,
 	HotkeyState,
 	KeptProbe,
@@ -80,7 +79,6 @@ export interface AppApi {
 	app: {
 		warmUp(input?: {force?: boolean}): Promise<Result<WarmUpOutput>>
 		cancelWarmup(): Promise<void>
-		getGraphicsPolicy(): Promise<Result<GraphicsPolicy>>
 		installYtDlpWithHomebrew(): Promise<Result<{installedPath: string}>>
 		installYtDlpWithWinget(): Promise<Result<{installedPath: string}>>
 		installFfmpegWithHomebrew(): Promise<Result<{ffmpegPath: string; ffprobePath: string}>>
