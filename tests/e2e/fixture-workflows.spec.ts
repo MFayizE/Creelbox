@@ -309,7 +309,7 @@ test('Electron Quick Download of a playlist that overlaps the queue adds only th
 		await expect(page.locator('[data-testid^="queue-manager-row-"][data-status="running"]')).toHaveCount(0, {timeout: 30_000})
 
 		// Back on the Quick Download tab, add the overlapping playlist.
-		await page.getByTestId('profiles-tabs').getByRole('tab').first().click()
+		await page.getByTestId('console-rail').getByRole('tab').first().click()
 		await page.locator('[data-testid="profiles-main-input"]').fill(urls.overlapPlaylist())
 		await page.locator('[data-testid="profiles-quick-download"]').click()
 

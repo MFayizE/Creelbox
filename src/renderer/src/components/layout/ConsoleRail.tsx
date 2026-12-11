@@ -14,6 +14,12 @@ const QUEUE_TAB_TIP_VISIBLE_MS = 5_000
 // rather than drawn. That is the whole reason the rail can be this narrow, and
 // why every destination needs a Hint -- without one the button is unlabelled to
 // anyone using a pointer.
+//
+// The gap above (gap-4) is set by what the squares paint, not by the squares.
+// Selection and focus each draw a ring about 3px beyond the box, arrow keys can
+// put the two on neighbours, and the spacing test asks for 8px of clear air
+// between painted edges. The old pills were inset far enough to hold their own
+// rings; these fill the button, so the room comes from the gap instead.
 const RAIL_BUTTON = 'size-11 shrink-0 flex-none justify-center rounded-lg p-0 [&_svg:not([class*=size-])]:size-5'
 
 interface ConsoleRailProps {
@@ -31,7 +37,7 @@ interface ConsoleRailProps {
 export function ConsoleRail({queueCue, exploreEnabled, exploreNoticeSeen, queueCount, attentionCount, queueIsActive}: ConsoleRailProps): ReactNode {
 	const {t} = useTranslation()
 	return (
-		<TabsList variant="line" className="console-rail h-full w-14 shrink-0 flex-col justify-start gap-1 border-e border-border py-3" aria-label={t('wizard.tabsNavAria')} data-testid="console-rail">
+		<TabsList variant="line" className="console-rail h-full w-14 shrink-0 flex-col justify-start gap-4 border-e border-border py-3" aria-label={t('wizard.tabsNavAria')} data-testid="console-rail">
 			<RailDestination value="download" icon={Link2} label={t('wizard.steps.url')} />
 			{exploreEnabled ? <ExploreDestination exploreNoticeSeen={exploreNoticeSeen} /> : null}
 			{/* The cue is anchored here, not on the rail: which row the queue is on

@@ -201,31 +201,34 @@ async function clippedWithoutEllipsis(page: Page): Promise<OverflowReport[]> {
 interface TabPaintGaps {
 	// Painted gap between each pair of neighbouring triggers, in screen px.
 	gaps: number[]
+	// The same gap between the trigger boxes, ignoring what they paint.
+	boxGaps: number[]
 	// What each trigger paints, for a failure message.
 	painted: string[]
 }
 
-// What each home tab trigger paints, in screen px: its pill (the `::before`,
-// inset from the trigger box) widened by any outward shadow or ring it shows,
+// What each rail destination paints, in screen px: its pill (the `::before`,
+// inset from the trigger box) grown by any outward shadow or ring it shows,
 // and the trigger's own focus ring or outline. A pill that is not shown
 // (opacity 0) still marks where one would paint, without its shadow. The gap
-// is measured between those outer edges, in reading order on screen.
+// is measured between those outer edges, down the rail.
 async function tabPaintGaps(page: Page): Promise<TabPaintGaps> {
 	return page.evaluate(() => {
-		// Horizontal reach of the outward layers of a computed box-shadow list.
+		// Vertical reach of the outward layers of a computed box-shadow list: the
+		// rail stacks, so it is the y offset that can carry a glow into a neighbour.
 		function shadowReach(value: string): number {
 			if (value === 'none' || value === '') return 0
 			let reach = 0
 			for (const layer of value.split(/,(?![^(]*\))/)) {
 				if (/\binset\b/.test(layer)) continue
 				const lengths = [...layer.replace(/\w+\([^)]*\)/g, '').matchAll(/-?[\d.]+px/g)].map(match => parseFloat(match[0]))
-				const [x = 0, , blur = 0, spread = 0] = lengths
-				reach = Math.max(reach, Math.abs(x) + blur + spread)
+				const [, y = 0, blur = 0, spread = 0] = lengths
+				reach = Math.max(reach, Math.abs(y) + blur + spread)
 			}
 			return reach
 		}
-		const rail = document.querySelector<HTMLElement>('[data-testid="profiles-tabs"]')
-		if (!rail) return {gaps: [], painted: ['rail missing']}
+		const rail = document.querySelector<HTMLElement>('[data-testid="console-rail"]')
+		if (!rail) return {gaps: [], boxGaps: [], painted: ['rail missing']}
 		const rects = [...rail.querySelectorAll<HTMLElement>('[data-slot="tabs-trigger"]')]
 			.map(trigger => {
 				const box = trigger.getBoundingClientRect()
@@ -235,21 +238,29 @@ async function tabPaintGaps(page: Page): Promise<TabPaintGaps> {
 				const pill = getComputedStyle(trigger, '::before')
 				const pillShown = pill.content !== 'none' && parseFloat(pill.opacity) > 0
 				const pillReach = pillShown ? shadowReach(pill.boxShadow) : 0
-				const left = box.left + (parseFloat(pill.left) - pillReach) * zoom
-				const right = box.right - (parseFloat(pill.right) - pillReach) * zoom
+				const top = box.top + (parseFloat(pill.top) - pillReach) * zoom
+				const bottom = box.bottom - (parseFloat(pill.bottom) - pillReach) * zoom
 				const outline = style.outlineStyle === 'none' ? 0 : parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset)
 				const ring = Math.max(shadowReach(style.boxShadow), outline) * zoom
 				// A ring around the trigger box counts only while it shows.
-				return ring > 0 ? {label: (trigger.textContent ?? '').trim(), left: Math.min(left, box.left - ring), right: Math.max(right, box.right + ring)} : {label: (trigger.textContent ?? '').trim(), left, right}
+				const label = (trigger.textContent ?? '').trim()
+				return ring > 0 ? {label, top: Math.min(top, box.top - ring), bottom: Math.max(bottom, box.bottom + ring), boxTop: box.top, boxBottom: box.bottom} : {label, top, bottom, boxTop: box.top, boxBottom: box.bottom}
 			})
-			.sort((a, b) => a.left - b.left)
-		const gaps = rects.slice(1).map((rect, i) => Math.round((rect.left - (rects[i]?.right ?? 0)) * 10) / 10)
-		return {gaps, painted: rects.map(rect => `${rect.label}: ${Math.round(rect.left)}-${Math.round(rect.right)}`)}
+			.sort((a, b) => a.top - b.top)
+		const round = (n: number): number => Math.round(n * 10) / 10
+		const gaps = rects.slice(1).map((rect, i) => round(rect.top - (rects[i]?.bottom ?? 0)))
+		const boxGaps = rects.slice(1).map((rect, i) => round(rect.boxTop - (rects[i]?.boxBottom ?? 0)))
+		return {gaps, boxGaps, painted: rects.map(rect => `${rect.label}: ${Math.round(rect.top)}-${Math.round(rect.bottom)}`)}
 	})
 }
 
-// Even spacing on the home tab bar: no painted pill, glow or ring reaches its
+// Even spacing down the rail: no painted pill, glow or ring reaches its
 // neighbour, and every neighbouring pair is as far apart as every other.
+//
+// The locale dimension below outlived its reason. It was there because long
+// labels widened the old pills until they collided; the rail's labels are
+// sr-only, so a destination is the same square in every language. Kept because
+// it still proves that, cheaply.
 async function expectEvenTabSpacing(page: Page): Promise<void> {
 	// The selected pill fades and scales in; measure once finite animations settle.
 	// Spinners loop forever, so only animations that end are awaited.
@@ -261,14 +272,24 @@ async function expectEvenTabSpacing(page: Page): Promise<void> {
 				.map(animation => animation.finished.catch(() => undefined))
 		)
 	)
-	const {gaps, painted} = await tabPaintGaps(page)
+	const {gaps, boxGaps, painted} = await tabPaintGaps(page)
 	const zoom = await page.evaluate(() => {
-		const rail = document.querySelector<HTMLElement>('[data-testid="profiles-tabs"]')
+		const rail = document.querySelector<HTMLElement>('[data-testid="console-rail"]')
 		return rail ? rail.getBoundingClientRect().height / parseFloat(getComputedStyle(rail).height) : 1
 	})
-	expect(gaps.length, painted.join(' | ')).toBeGreaterThan(0)
-	expect(Math.min(...gaps), painted.join(' | ')).toBeGreaterThanOrEqual(8 * zoom)
-	expect(Math.max(...gaps) - Math.min(...gaps), painted.join(' | ')).toBeLessThanOrEqual(1)
+	const where = painted.join(' | ')
+	expect(gaps.length, where).toBeGreaterThan(0)
+
+	// Nothing a destination paints reaches its neighbour.
+	expect(Math.min(...gaps), where).toBeGreaterThanOrEqual(8 * zoom)
+
+	// Evenness is of the boxes, not of what they paint. Selection and focus draw
+	// a ring past the box, so a destination wearing one is taller than its
+	// neighbours by design; the old pills hid that inside an inset. Settings is
+	// held apart from the four places you work, so the last gap is the odd one.
+	const betweenWork = boxGaps.slice(0, -1)
+	expect(Math.max(...betweenWork) - Math.min(...betweenWork), where).toBeLessThanOrEqual(1)
+	expect(boxGaps.at(-1), where).toBeGreaterThanOrEqual(Math.max(...betweenWork))
 }
 
 // uiZoom is CSS `zoom` on the content wrapper, so the window keeps its real
@@ -327,9 +348,9 @@ const SPACING_ZOOMS = [1, 1.25, 1.5] as const
 for (const viewport of SPACING_VIEWPORTS) {
 	for (const zoom of SPACING_ZOOMS) {
 		for (const locale of ['en', ...LONG_LOCALES]) {
-			test(`[${viewport.width}x${viewport.height}][uiZoom ${zoom}][${locale}] the home tabs are evenly spaced, badges and rings included`, async ({page}) => {
+			test(`[${viewport.width}x${viewport.height}][uiZoom ${zoom}][${locale}] the rail destinations are evenly spaced, badges and rings included`, async ({page}) => {
 				await page.setViewportSize(viewport)
-				await openScreen(page, {name: 'queue-parallel', query: 'scenario=queue-parallel', hash: '', ready: '[data-testid="profiles-tabs"]'}, locale)
+				await openScreen(page, {name: 'queue-parallel', query: 'scenario=queue-parallel', hash: '', ready: '[data-testid="console-rail"]'}, locale)
 				if (zoom !== 1) await setUiZoom(page, zoom)
 				await expectEvenTabSpacing(page)
 
@@ -337,8 +358,8 @@ for (const viewport of SPACING_VIEWPORTS) {
 				await expect(page.getByTestId('explore-notice')).toBeVisible()
 				await expectEvenTabSpacing(page)
 
-				// Keyboard focus moves to the URL tab, beside the selected Explore pill.
-				await page.keyboard.press('ArrowLeft')
+				// Keyboard focus moves to the URL destination, above the selected Explore one.
+				await page.keyboard.press('ArrowUp')
 				await expectEvenTabSpacing(page)
 
 				await page.getByTestId('explore-notice-continue').click()

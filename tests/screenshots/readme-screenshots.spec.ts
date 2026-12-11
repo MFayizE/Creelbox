@@ -157,7 +157,7 @@ async function settle(page: Page, query: string, ready: string, options: {locale
 	await page.addStyleTag({content: `${HIDE.join(',')}{display:none!important}`})
 	if (prepare) {
 		// Probe scenarios land on their step only after the mock's probe delay.
-		await page.waitForSelector('[data-testid="profiles-tabs"], [data-testid="wizard-panel"] [data-testid^="step-"]')
+		await page.waitForSelector('[data-testid="console-rail"], [data-testid="wizard-panel"] [data-testid^="step-"]')
 		await prepare(page)
 	}
 	await page.waitForSelector(ready)
