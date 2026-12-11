@@ -27,7 +27,9 @@ describe('DownloadProfilesHome action rows', () => {
 		const actionRows = screen.getByTestId('profiles-action-rows')
 
 		// The tab keeps the wizard's reading width, so the two rows share it evenly.
-		expect(screen.getByTestId('download-profiles-home')).toHaveClass('max-w-6xl')
+		// The width is the column beside the rail, not the whole home: the rail is
+		// flush to the window edge and sits outside what gets centred.
+		expect(screen.getByTestId('home-content')).toHaveClass('max-w-6xl')
 		expect(actionRows).toHaveClass('w-full')
 		expect(actionRows).toHaveClass('sm:grid-cols-2')
 	})

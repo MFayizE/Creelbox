@@ -1,7 +1,7 @@
 import {act, render, renderHook} from '@testing-library/react'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vite-plus/test'
 import {useQueueTabTip} from '@renderer/components/wizard/homeTabRoute.js'
-import {QueueTabFirstRunCue} from '@renderer/components/wizard/DownloadHomeTabs.js'
+import {QueueTabFirstRunCue} from '@renderer/components/layout/ConsoleRail.js'
 import {useAppStore} from '@renderer/store/useAppStore.js'
 import {makeItem} from '../shared/fixtures.js'
 

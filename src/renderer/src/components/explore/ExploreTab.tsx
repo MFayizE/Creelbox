@@ -26,7 +26,7 @@ const NO_PAGE_AD_BLOCK_ON: ExploreViewState = {...NO_PAGE, adBlock: 'starting'}
 
 // Edit, New and Manage in the profile menu belong to the home (its editor and
 // tabs). In compact layout the home's icon-only tab list rides in the toolbar.
-type ExploreTabProps = Omit<ExploreProfileMenuActions, 'onPickProfile'> & {compactTabs: ReactNode}
+type ExploreTabProps = Omit<ExploreProfileMenuActions, 'onPickProfile'>
 
 export function ExploreTab(props: ExploreTabProps): ReactNode {
 	const noticeSeen = useAppStore(state => state.settings?.common?.exploreNoticeSeen === true)
@@ -43,7 +43,7 @@ function navigate(command: ExploreNavigateCommand): void {
 	void window.appApi.explore.navigate(command)
 }
 
-function ExploreBrowser({compactTabs, onEditProfile, onNewProfile, onManageProfiles}: ExploreTabProps): ReactNode {
+function ExploreBrowser({onEditProfile, onNewProfile, onManageProfiles}: ExploreTabProps): ReactNode {
 	const view = useAppStore(s => s.exploreView)
 	const adBlockOn = useAppStore(s => isExploreAdBlockOn(s.settings?.common ?? {}))
 	const searchEngine = useAppStore(s => exploreSearchEngineOf(s.settings?.common ?? {}))
@@ -108,7 +108,6 @@ function ExploreBrowser({compactTabs, onEditProfile, onNewProfile, onManageProfi
 				zoom={zoom}
 				onZoomChange={setExploreZoom}
 				compact={compact}
-				leading={compactTabs}
 				onToggleCompact={next => void setExploreCompactChrome(next)}
 			/>
 			{addressHint ? <ExploreAddressHint hint={addressHint} onDismiss={() => setAddressHint(null)} /> : null}
