@@ -1,6 +1,19 @@
+import {readdirSync, readFileSync} from 'node:fs'
+import path from 'node:path'
 import {describe, expect, it} from 'vite-plus/test'
 import {UI_STYLES} from '@shared/schemas.js'
 import {BASE_STYLE, resolveEffectiveStyle, STYLES} from '../../src/renderer/src/styles/registry.js'
+
+const RENDERER = path.resolve(__dirname, '../../src/renderer/src')
+const STYLES_DIR = path.join(RENDERER, 'styles')
+
+function walkFiles(dir: string, accept: (file: string) => boolean): string[] {
+	return readdirSync(dir, {withFileTypes: true}).flatMap(entry => {
+		const full = path.join(dir, entry.name)
+		if (entry.isDirectory()) return walkFiles(full, accept)
+		return accept(full) ? [full] : []
+	})
+}
 
 describe('style registry', () => {
 	it('registers every style in the enum', () => {
@@ -9,6 +22,23 @@ describe('style registry', () => {
 
 	it('has a base style that never needs a backdrop', () => {
 		expect(STYLES[BASE_STYLE].backdrop).toBeNull()
+	})
+
+	// Both of these moved here from style-contract.test.ts. They are claims about
+	// the registry -- that each registered style has a sheet, and that no renderer
+	// code names a style id -- so they belong with it and retire with it. The
+	// contract test now reads the stylesheets alone and outlives the registry.
+	it('has one stylesheet per registered style and nothing else', () => {
+		const sheets = readdirSync(STYLES_DIR)
+			.filter(name => name.endsWith('.css'))
+			.map(name => name.replace(/\.css$/, ''))
+		expect(sheets.sort()).toEqual([...UI_STYLES].sort())
+	})
+
+	it('never compares against a style id in renderer code outside the registry', () => {
+		const idLiteral = new RegExp(`['"\`](${UI_STYLES.join('|')})['"\`]`)
+		const offenders = walkFiles(RENDERER, file => /\.(ts|tsx)$/.test(file) && file !== path.join(STYLES_DIR, 'registry.ts')).filter(file => idLiteral.test(readFileSync(file, 'utf8')))
+		expect(offenders.map(file => path.relative(RENDERER, file))).toEqual([])
 	})
 
 	it('gives every backdrop style a scene for both color schemes', () => {

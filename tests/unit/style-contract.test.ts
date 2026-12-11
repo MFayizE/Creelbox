@@ -3,53 +3,77 @@ import path from 'node:path'
 import postcss, {type Root, type Rule} from 'postcss'
 import {converter, parse, wcagContrast, type Color, type Rgb} from 'culori'
 import {describe, expect, it} from 'vite-plus/test'
-import {UI_STYLES, type UiStyle} from '@shared/schemas.js'
-import {BASE_STYLE} from '../../src/renderer/src/styles/registry.js'
 
-// Enforces DESIGN.md §8: one contract, defined by the base style's stylesheet;
-// every other style sets exactly that contract in both schemes and nothing else;
-// nothing outside the style stylesheets touches it; every pair keeps AA contrast.
+// Enforces DESIGN.md §8: one contract, defined by the base stylesheet; every
+// other stylesheet sets exactly that contract in both schemes and nothing else;
+// nothing outside them touches it; every pair keeps AA contrast.
+//
+// Read from disk, not from the style registry. A stylesheet says which it is by
+// the selectors it uses -- `:root`/`.dark` for the base, `[data-style='x']` for
+// an overlay -- so this holds whether the app ships one appearance or several,
+// and keeps checking contrast after the registry is gone. What the registry
+// promises (a sheet per registered style, no renderer code naming a style id)
+// is the registry's own claim and is asserted in style-registry.test.ts.
 
 const RENDERER = path.resolve(__dirname, '../../src/renderer/src')
 const STYLES_DIR = path.join(RENDERER, 'styles')
 const SCHEMES = ['light', 'dark'] as const
 type Scheme = (typeof SCHEMES)[number]
 type Tokens = Map<string, string>
+interface Sheet {name: string; isBase: boolean; tokens: Record<Scheme, Tokens>}
 
 function readCss(file: string): Root {
 	return postcss.parse(readFileSync(file, 'utf8'), {from: file})
 }
 
-function selectorsFor(style: UiStyle): Record<Scheme, string> {
-	if (style === BASE_STYLE) return {light: ':root', dark: '.dark'}
-	return {light: `:root[data-style='${style}']`, dark: `:root[data-style='${style}'].dark`}
+const baseSelectors: Record<Scheme, string> = {light: ':root', dark: '.dark'}
+function overlaySelectors(name: string): Record<Scheme, string> {
+	return {light: `:root[data-style='${name}']`, dark: `:root[data-style='${name}'].dark`}
 }
 
-// Each style stylesheet: exactly one rule per scheme, holding only custom properties.
-function readStyle(style: UiStyle): Record<Scheme, Tokens> {
-	const root = readCss(path.join(STYLES_DIR, `${style}.css`))
-	const selectors = selectorsFor(style)
+// Each stylesheet: exactly one rule per scheme, holding only custom properties.
+// That shape is what makes the contract and the contrast below checkable at all.
+function readSheet(name: string): Sheet {
+	const root = readCss(path.join(STYLES_DIR, `${name}.css`))
 	const tokens: Record<Scheme, Tokens> = {light: new Map(), dark: new Map()}
 	const seen: string[] = []
+	const rules: Rule[] = []
 	root.each(node => {
 		if (node.type === 'comment') return
-		if (node.type !== 'rule') throw new Error(`${style}.css: only rules are allowed, found ${node.type}`)
-		const rule: Rule = node
-		seen.push(rule.selector)
+		if (node.type !== 'rule') throw new Error(`${name}.css: only rules are allowed, found ${node.type}`)
+		rules.push(node)
+		seen.push(node.selector)
+	})
+
+	const overlay = overlaySelectors(name)
+	const matches = (shape: Record<Scheme, string>): boolean => [...seen].sort().join('|') === [shape.light, shape.dark].sort().join('|')
+	const isBase = matches(baseSelectors)
+	if (!isBase && !matches(overlay)) {
+		throw new Error(`${name}.css: selectors ${seen.join(', ')} are neither the base pair (${baseSelectors.light}, ${baseSelectors.dark}) nor this sheet's own (${overlay.light}, ${overlay.dark})`)
+	}
+	const selectors = isBase ? baseSelectors : overlay
+
+	for (const rule of rules) {
 		const scheme = SCHEMES.find(candidate => selectors[candidate] === rule.selector)
-		if (!scheme) throw new Error(`${style}.css: unexpected selector ${rule.selector}`)
+		if (!scheme) throw new Error(`${name}.css: unexpected selector ${rule.selector}`)
 		rule.each(child => {
 			if (child.type === 'comment') return
-			if (child.type !== 'decl' || !child.prop.startsWith('--')) throw new Error(`${style}.css: only custom properties are allowed, found ${child.toString()}`)
+			if (child.type !== 'decl' || !child.prop.startsWith('--')) throw new Error(`${name}.css: only custom properties are allowed, found ${child.toString()}`)
 			tokens[scheme].set(child.prop, child.value)
 		})
-	})
-	expect(seen.sort()).toEqual([selectors.light, selectors.dark].sort())
-	return tokens
+	}
+	return {name, isBase, tokens}
 }
 
-const STYLE_TOKENS = Object.fromEntries(UI_STYLES.map(style => [style, readStyle(style)])) as Record<UiStyle, Record<Scheme, Tokens>>
-const CONTRACT = [...STYLE_TOKENS[BASE_STYLE].light.keys()].sort()
+const SHEETS: Sheet[] = readdirSync(STYLES_DIR)
+	.filter(entry => entry.endsWith('.css'))
+	.map(entry => entry.replace(/\.css$/, ''))
+	.sort()
+	.map(readSheet)
+
+const BASE = SHEETS.find(sheet => sheet.isBase)
+if (!BASE) throw new Error(`no base stylesheet in ${STYLES_DIR}: exactly one must use ${baseSelectors.light} and ${baseSelectors.dark}`)
+const CONTRACT = [...BASE.tokens.light.keys()].sort()
 
 function walkFiles(dir: string, accept: (file: string) => boolean): string[] {
 	return readdirSync(dir, {withFileTypes: true}).flatMap(entry => {
@@ -60,22 +84,20 @@ function walkFiles(dir: string, accept: (file: string) => boolean): string[] {
 }
 
 describe('style contract completeness', () => {
-	it('has a non-empty contract that the base style defines for both schemes', () => {
+	it('has exactly one base stylesheet', () => {
+		expect(SHEETS.filter(sheet => sheet.isBase).map(sheet => sheet.name)).toHaveLength(1)
+	})
+
+	it('has a non-empty contract that the base defines for both schemes', () => {
 		expect(CONTRACT.length).toBeGreaterThan(0)
-		expect([...STYLE_TOKENS[BASE_STYLE].dark.keys()].sort()).toEqual(CONTRACT)
+		expect([...BASE.tokens.dark.keys()].sort()).toEqual(CONTRACT)
 	})
 
-	it.each(UI_STYLES)('%s sets exactly the contract in both schemes', style => {
+	it.each(SHEETS.map(sheet => sheet.name))('%s sets exactly the contract in both schemes', name => {
+		const sheet = SHEETS.find(candidate => candidate.name === name)!
 		for (const scheme of SCHEMES) {
-			expect([...STYLE_TOKENS[style][scheme].keys()].sort(), `${style} ${scheme}`).toEqual(CONTRACT)
+			expect([...sheet.tokens[scheme].keys()].sort(), `${name} ${scheme}`).toEqual(CONTRACT)
 		}
-	})
-
-	it('has one stylesheet per registered style and nothing else', () => {
-		const sheets = readdirSync(STYLES_DIR)
-			.filter(name => name.endsWith('.css'))
-			.map(name => name.replace(/\.css$/, ''))
-		expect(sheets.sort()).toEqual([...UI_STYLES].sort())
 	})
 })
 
@@ -97,12 +119,6 @@ describe('style isolation', () => {
 	it('never selects on a style outside the style stylesheets', () => {
 		const files = [...otherCss, ...walkFiles(RENDERER, file => /\.(ts|tsx)$/.test(file))]
 		const offenders = files.filter(file => readFileSync(file, 'utf8').includes('[data-style'))
-		expect(offenders.map(file => path.relative(RENDERER, file))).toEqual([])
-	})
-
-	it('never compares against a style id in renderer code outside the registry', () => {
-		const idLiteral = new RegExp(`['"\`](${UI_STYLES.join('|')})['"\`]`)
-		const offenders = walkFiles(RENDERER, file => /\.(ts|tsx)$/.test(file) && file !== path.join(STYLES_DIR, 'registry.ts')).filter(file => idLiteral.test(readFileSync(file, 'utf8')))
 		expect(offenders.map(file => path.relative(RENDERER, file))).toEqual([])
 	})
 })
@@ -142,10 +158,10 @@ describe('style contrast (WCAG AA)', () => {
 		{text: '--muted-foreground', surface: '--surface-stage'}
 	]
 
-	const cases = UI_STYLES.flatMap(style => SCHEMES.flatMap(scheme => PAIRS.map(pair => ({style, scheme, ...pair}))))
+	const cases = SHEETS.flatMap(sheet => SCHEMES.flatMap(scheme => PAIRS.map(pair => ({style: sheet.name, scheme, ...pair}))))
 
 	it.each(cases)('$style $scheme: $text on $surface is at least 4.5:1', ({style, scheme, text, surface}) => {
-		const tokens = STYLE_TOKENS[style][scheme]
+		const tokens = SHEETS.find(sheet => sheet.name === style)!.tokens[scheme]
 		const read = (token: string): Rgb => resolveColor(tokens, `var(${token})`)
 		const canvas = read('--background')
 		const surfaceColor = over(read(surface), canvas)
