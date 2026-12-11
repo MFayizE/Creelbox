@@ -1,7 +1,10 @@
-// NOTE (Creelbox fork): these URLs deliberately keep upstream's names. They are
-// real release assets in Arroxy's public arroxy-runtime-binaries repository, so
-// renaming them would break every FFmpeg download. Publish your own runtime
-// binaries and repin here to stop depending on upstream's bucket.
+// NOTE (Creelbox fork): these packages are served from this fork's own bucket,
+// creelbox-runtime-binaries, and mirrored byte for byte from Arroxy's — not
+// rebuilt. The `sha256` of each is the one upstream's build produced and the
+// one these pins have always carried; only the host changed. Upstream's URL
+// stays in `mirrors`, so the original still serves if this bucket is away.
+// The file names keep upstream's `arroxy-` prefix because the mirror is a copy:
+// they change when this fork builds packages of its own.
 import type {FfmpegPackageEntry} from '@shared/types.js'
 
 // The approved FFmpeg packages, one per platform. Arroxy installs whichever
@@ -20,8 +23,8 @@ export const FFMPEG_PACKAGE_PINS: readonly FfmpegPackageEntry[] = [
 		version: 'n9.0.2-17-g2a571b6068',
 		platform: 'win32',
 		arch: 'x64',
-		url: 'https://github.com/antonio-orionus/arroxy-runtime-binaries/releases/download/ffmpeg-2026.10.19.2/arroxy-ffmpeg-win32-x64.tar.br',
-		mirrors: [],
+		url: 'https://github.com/MFayizE/creelbox-runtime-binaries/releases/download/ffmpeg-2026.10.19.2/arroxy-ffmpeg-win32-x64.tar.br',
+		mirrors: ['https://github.com/antonio-orionus/arroxy-runtime-binaries/releases/download/ffmpeg-2026.10.19.2/arroxy-ffmpeg-win32-x64.tar.br'],
 		size: 47997184,
 		sha256: '5e574d7b4316b8cbdffe62fa6f56f3d73145efc71a4e6bac1eb11817cda7f2d6',
 		format: 'tar.br',
@@ -46,8 +49,8 @@ export const FFMPEG_PACKAGE_PINS: readonly FfmpegPackageEntry[] = [
 		version: '9.0.2',
 		platform: 'darwin',
 		arch: 'x64',
-		url: 'https://github.com/antonio-orionus/arroxy-runtime-binaries/releases/download/ffmpeg-2026.10.19/arroxy-ffmpeg-darwin-x64.tar.br',
-		mirrors: [],
+		url: 'https://github.com/MFayizE/creelbox-runtime-binaries/releases/download/ffmpeg-2026.10.19/arroxy-ffmpeg-darwin-x64.tar.br',
+		mirrors: ['https://github.com/antonio-orionus/arroxy-runtime-binaries/releases/download/ffmpeg-2026.10.19/arroxy-ffmpeg-darwin-x64.tar.br'],
 		size: 27573341,
 		sha256: '2d08bdd83fc755792ce73dc47f50568a8fd819c025f3e900ec24181e0f37af22',
 		format: 'tar.br',
@@ -65,8 +68,8 @@ export const FFMPEG_PACKAGE_PINS: readonly FfmpegPackageEntry[] = [
 		version: '9.0.2',
 		platform: 'darwin',
 		arch: 'arm64',
-		url: 'https://github.com/antonio-orionus/arroxy-runtime-binaries/releases/download/ffmpeg-2026.10.19/arroxy-ffmpeg-darwin-arm64.tar.br',
-		mirrors: [],
+		url: 'https://github.com/MFayizE/creelbox-runtime-binaries/releases/download/ffmpeg-2026.10.19/arroxy-ffmpeg-darwin-arm64.tar.br',
+		mirrors: ['https://github.com/antonio-orionus/arroxy-runtime-binaries/releases/download/ffmpeg-2026.10.19/arroxy-ffmpeg-darwin-arm64.tar.br'],
 		size: 22453678,
 		sha256: 'f5b663baf2842eee491e6342dbbb70e573b545e0672bc0031afb872da3e1da3e',
 		format: 'tar.br',
@@ -84,8 +87,8 @@ export const FFMPEG_PACKAGE_PINS: readonly FfmpegPackageEntry[] = [
 		version: 'n9.0.2-17-g2a571b6068',
 		platform: 'linux',
 		arch: 'x64',
-		url: 'https://github.com/antonio-orionus/arroxy-runtime-binaries/releases/download/ffmpeg-2026.10.19.2/arroxy-ffmpeg-linux-x64.tar.br',
-		mirrors: [],
+		url: 'https://github.com/MFayizE/creelbox-runtime-binaries/releases/download/ffmpeg-2026.10.19.2/arroxy-ffmpeg-linux-x64.tar.br',
+		mirrors: ['https://github.com/antonio-orionus/arroxy-runtime-binaries/releases/download/ffmpeg-2026.10.19.2/arroxy-ffmpeg-linux-x64.tar.br'],
 		size: 50907555,
 		sha256: 'd297ba99a735bddc340579cd0d3366393f9bf40dc72fa09f0c4e6fbe67b7053d',
 		format: 'tar.br',
@@ -125,8 +128,8 @@ export const FFMPEG_PACKAGE_PINS: readonly FfmpegPackageEntry[] = [
 		version: 'n9.0.2-17-g2a571b6068',
 		platform: 'linux',
 		arch: 'arm64',
-		url: 'https://github.com/antonio-orionus/arroxy-runtime-binaries/releases/download/ffmpeg-2026.10.19.2/arroxy-ffmpeg-linux-arm64.tar.br',
-		mirrors: [],
+		url: 'https://github.com/MFayizE/creelbox-runtime-binaries/releases/download/ffmpeg-2026.10.19.2/arroxy-ffmpeg-linux-arm64.tar.br',
+		mirrors: ['https://github.com/antonio-orionus/arroxy-runtime-binaries/releases/download/ffmpeg-2026.10.19.2/arroxy-ffmpeg-linux-arm64.tar.br'],
 		size: 44671961,
 		sha256: '54d5e87c98e2b5afe390675374d315e07e3ca07bf8245840fc4f6c72ffec8d7a',
 		format: 'tar.br',
