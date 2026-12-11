@@ -4,7 +4,6 @@ import {Compass, Inbox, Link2, Settings, Users, type LucideIcon} from 'lucide-re
 import {cn} from '@renderer/lib/utils.js'
 import {Badge} from '../ui/badge.js'
 import {TabsList, TabsTrigger} from '../ui/tabs.js'
-import downloadingImg from '../../assets/Downloading.png'
 import {SpeechBubble} from '../shared/SpeechBubble.js'
 import {Hint} from '../shared/Hint.js'
 import type {ProfilesTab} from './homeTabRoute.js'
@@ -114,8 +113,7 @@ export function QueueTabFirstRunCue({onDismiss, persistent = false}: {onDismiss:
 
 	return (
 		<div className="pointer-events-none absolute left-1/2 top-full z-20 mt-2 flex -translate-x-1/2 justify-center px-3" data-testid="queue-tab-first-run-cue">
-			<div className="nudge-in pointer-events-auto flex max-w-[min(20rem,calc(100vw-2rem))] items-end gap-2">
-				<img src={downloadingImg} alt="" aria-hidden draggable={false} className="size-10 shrink-0 object-contain" />
+			<div className="nudge-in pointer-events-auto max-w-[min(20rem,calc(100vw-2rem))]">
 				<SpeechBubble tail="top">{t('queue.tabTip')}</SpeechBubble>
 			</div>
 		</div>

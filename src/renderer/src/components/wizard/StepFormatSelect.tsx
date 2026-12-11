@@ -7,7 +7,6 @@ import {formatMode} from '../../store/wizard/formatMode.js'
 import {VideoSummaryCard} from '../shared/VideoSummaryCard.js'
 import {Spinner} from '../ui/spinner.js'
 import {Button} from '../ui/button.js'
-import downloadingImg from '../../assets/Downloading.png'
 import {VideoColumn} from './format/VideoColumn.js'
 import {BotWallNotice} from './format/BotWallNotice.js'
 import {RateLimitNotice} from './format/RateLimitNotice.js'
@@ -39,9 +38,6 @@ function FormatsLoading({onCancel}: {onCancel: () => void}): ReactNode {
 	const cancelShown = useShownAfter(import.meta.env.DEV ? 0 : CANCEL_DELAY_MS)
 	return (
 		<div className="wizard-step flex flex-col items-center gap-4 py-8">
-			<div className="rounded-2xl bg-primary/12 p-4 shadow-glow">
-				<img src={downloadingImg} alt="" aria-hidden className="size-28 object-contain" />
-			</div>
 			<SpeechBubble tail="top" className="max-w-64 text-center text-sm text-muted-foreground">
 				{t('wizard.formats.sniffing')}
 			</SpeechBubble>

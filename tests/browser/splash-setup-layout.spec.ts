@@ -5,8 +5,8 @@ import type {Page} from '@playwright/test'
 // its bar: the name keeps its place, the setup heading takes the greeting's
 // slot, and the status line holds its height while it has nothing to say. The
 // static boot splash in index.html lays out the same way, so the app's splash
-// taking over moves nothing either. (The mascot floats, so the name is the
-// fixed point measured.)
+// taking over moves nothing either. The name is the fixed point measured: it
+// is the first thing in the anchor, and both splashes place it identically.
 
 const WINDOW = {width: 800, height: 760}
 

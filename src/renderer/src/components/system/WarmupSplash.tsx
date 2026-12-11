@@ -1,6 +1,5 @@
 import {useState, useEffect, useMemo, type CSSProperties, type JSX, type ReactNode} from 'react'
 import {useTranslation} from 'react-i18next'
-import mainImg from '../../assets/Main.png'
 import type {DependencyDiagnostic, DependencyId, WarmupProgressEvent} from '@shared/types.js'
 import {Button} from '../ui/button.js'
 import {RepairPanel} from './RepairPanel.js'
@@ -214,11 +213,10 @@ export function WarmupSplash({initialized, warmupBlocking, warmupDiagnostics, wa
 				onDismissed?.()
 			}}
 		>
-			{/* The mascot, the name and the heading hold their place from the first
-			    frame to the last: the setup heading fades in where the greeting
-			    was, and only the lines below it change. */}
+			{/* The name and the heading hold their place from the first frame to
+			    the last: the setup heading fades in where the greeting was, and
+			    only the lines below it change. */}
 			<div className="splash-anchor">
-				<img src={mainImg} alt="" className="splash-mascot" />
 				<p className="splash-brand">Creelbox</p>
 				<div className="splash-head" data-testid="splash-head" data-setup={setupShown}>
 					{showGreeting && (

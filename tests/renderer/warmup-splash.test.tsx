@@ -317,7 +317,7 @@ describe('WarmupSplash', () => {
 		expect(overlay).not.toHaveTextContent('yt-dlp')
 	})
 
-	// The name stays under the mascot, and the setup heading takes the
+	// The name holds the top of the anchor, and the setup heading takes the
 	// greeting's place in the same slot, so the change into the setup screen
 	// moves nothing above the bar.
 	it('puts the setup heading in the slot the greeting held, under the name', () => {

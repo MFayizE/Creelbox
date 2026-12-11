@@ -87,7 +87,7 @@ test('Electron quick download applies the active Download Profile to a fixture v
 			await expect(page.locator('[data-testid="profiles-active-profile-card"]')).toContainText('Small file 480p')
 			await page.locator('[data-testid="profiles-main-input"]').fill(urls.video(videoId))
 			await page.locator('[data-testid="profiles-quick-download"]').click()
-			// No intermediate mascot-copy assertion: the queued-state body reads
+			// No intermediate guidance-copy assertion: the queued-state body reads
 			// "The queue is handling this download" (never "queued") and it reverts
 			// to idle within the poll window, so it's both wrong and racy. The queue
 			// status below is the real oracle.

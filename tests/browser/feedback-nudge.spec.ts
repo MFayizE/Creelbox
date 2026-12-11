@@ -14,7 +14,7 @@ test.beforeEach(async ({page}) => {
 	await page.waitForSelector('[data-testid="app-root"]')
 })
 
-test('feedback nudge appears after delay and shows mascot + message', async ({page}) => {
+test('feedback nudge appears after delay and shows its message', async ({page}) => {
 	// Should not exist yet
 	await expect(page.getByTestId('feedback-nudge')).not.toBeVisible()
 

@@ -1,4 +1,4 @@
-import {existsSync, readFileSync} from 'node:fs'
+import {readFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {describe, expect, it} from 'vite-plus/test'
 
@@ -10,7 +10,6 @@ describe('renderer startup shell', () => {
 
 		expect(html).toContain('id="boot-splash"')
 		expect(html).toContain('Creelbox')
-		expect(html).toContain('/mascot-main.png')
 		expect(html).toContain('Starting Creelbox')
 		expect(html).not.toContain('Creelbox is warming up')
 		expect(html).toContain('id="root"')
@@ -42,11 +41,13 @@ describe('renderer startup shell', () => {
 		expect(css.indexOf(unlayeredBackgroundOverride)).toBeLessThan(css.indexOf('@layer base'))
 	})
 
-	it('references a packaged-safe mascot asset', () => {
+	// The boot splash paints before anything is bundled, so an image here is
+	// both a packaging risk (it has to be copied into `public/` by hand) and a
+	// request standing between launch and the first frame. Text and CSS only.
+	it('paints without loading an image', () => {
 		const html = readFileSync(join(root, 'src/renderer/index.html'), 'utf8')
-		const match = /src="\/([^"]*mascot[^"]*)"/.exec(html)
+		const bootSplash = html.slice(html.indexOf('id="boot-splash"'))
 
-		expect(match?.[1]).toBe('mascot-main.png')
-		expect(existsSync(join(root, 'src/renderer/public', match?.[1] ?? ''))).toBe(true)
+		expect(bootSplash.slice(0, bootSplash.indexOf('</div>'))).not.toContain('<img')
 	})
 })

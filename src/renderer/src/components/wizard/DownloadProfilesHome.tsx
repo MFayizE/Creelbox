@@ -29,8 +29,6 @@ import {isProfilesTab, selectProfilesTab, useProfilesTabRoute, useQueueTabSummar
 import {useBulkUrlDialog, useCopiedLinkIntake} from './downloadHomeIntake.js'
 import {ProfileEditorDialog} from './ProfileEditorDialog.js'
 import {useProfileEditor} from './useProfileEditor.js'
-import hiImg from '../../assets/Hi.png'
-import downloadingImg from '../../assets/Downloading.png'
 import {IconTile} from '../shared/IconTile.js'
 import {Hint} from '../shared/Hint.js'
 
@@ -42,27 +40,27 @@ function browserMockScenarioId(): string | null {
 	}
 }
 
-// What the mascot says under the heading: what Quick Download will do with the
-// link in the field.
+// The line under the heading: what Quick Download will do with the link in the
+// field.
 // `inHint`: the buttons already say what the link offers, so the line waits in the heading's hint.
-function downloadMascotHelp({activeProfileName, hasActiveDownloads, hasInput, inputType, t}: {activeProfileName: string; hasActiveDownloads: boolean; hasInput: boolean; inputType: DownloadInputType | null; t: TFunction}): {body: string; image: string; inHint?: boolean} {
+function downloadGuidance({activeProfileName, hasActiveDownloads, hasInput, inputType, t}: {activeProfileName: string; hasActiveDownloads: boolean; hasInput: boolean; inputType: DownloadInputType | null; t: TFunction}): {body: string; inHint?: boolean} {
 	if (!hasInput) {
-		return hasActiveDownloads ? {body: t('wizard.url.mascotBusy'), image: downloadingImg} : {body: t('wizard.url.mascotIdle'), image: hiImg}
+		return {body: hasActiveDownloads ? t('wizard.url.mascotBusy') : t('wizard.url.mascotIdle')}
 	}
 
 	if (inputType === 'Playlist URL' || inputType === 'Channel URL' || inputType === 'Search URL') {
-		return {body: t('wizard.url.mascotCollection', {profileName: activeProfileName}), image: hiImg}
+		return {body: t('wizard.url.mascotCollection', {profileName: activeProfileName})}
 	}
 
 	if (inputType === 'Mixed URL') {
-		return {body: t('wizard.url.mascotVideoInList'), image: hiImg, inHint: true}
+		return {body: t('wizard.url.mascotVideoInList'), inHint: true}
 	}
 
 	if (inputType === 'Single URL') {
-		return {body: t('wizard.url.mascotSingle', {profileName: activeProfileName}), image: hiImg}
+		return {body: t('wizard.url.mascotSingle', {profileName: activeProfileName})}
 	}
 
-	return {body: t('wizard.url.quickSingleOnly'), image: hiImg}
+	return {body: t('wizard.url.quickSingleOnly')}
 }
 
 // How wide each tab may grow. The URL tab is a short form, so it keeps the
@@ -168,7 +166,7 @@ function DownloadTabPanel({view, initialBrowserMockScenario, onEditProfile, onMa
 		<Card variant="glass" data-testid="profiles-download-panel">
 			<CardHeader className="px-5 pt-5 md:px-6 md:pt-5">
 				<div className="min-w-0">
-					<DownloadMascotHeader view={view} />
+					<DownloadPanelHeader view={view} />
 					<DownloadUrlInput view={view} onPasteBulk={onPasteBulk} />
 				</div>
 			</CardHeader>
@@ -197,36 +195,32 @@ function DownloadTabPanel({view, initialBrowserMockScenario, onEditProfile, onMa
 	)
 }
 
-function DownloadMascotHeader({view}: {view: DownloadHomeView}): ReactNode {
+function DownloadPanelHeader({view}: {view: DownloadHomeView}): ReactNode {
 	const {t} = useTranslation()
 	const {activeProfile, hasActiveDownloads, hasInput, inputType} = view
 	const nameOf = useProfileDisplayName()
-	const mascotHelp = downloadMascotHelp({activeProfileName: nameOf(activeProfile), hasActiveDownloads, hasInput, inputType, t})
-	const showMascotHelp = inputType !== 'Unknown URL' && inputType !== 'Unsupported URL'
-	const mascotHeaderBody = showMascotHelp ? mascotHelp.body : t('wizard.url.quickSingleOnly')
-	const mascotHeaderImage = showMascotHelp ? mascotHelp.image : hiImg
+	const guidance = downloadGuidance({activeProfileName: nameOf(activeProfile), hasActiveDownloads, hasInput, inputType, t})
+	const showGuidance = inputType !== 'Unknown URL' && inputType !== 'Unsupported URL'
+	const body = showGuidance ? guidance.body : t('wizard.url.quickSingleOnly')
 	// The buttons say what a video-in-a-list link offers; the why waits in the heading's hint.
-	const bodyInHint = showMascotHelp && mascotHelp.inHint === true
+	const bodyInHint = showGuidance && guidance.inHint === true
 	const title = <CardTitle className="text-display">{t('wizard.url.heading')}</CardTitle>
 	return (
-		<div className="flex min-w-0 items-start gap-3" data-testid="profiles-mascot-header">
-			<img src={mascotHeaderImage} alt="" aria-hidden className="mt-0.5 size-12 shrink-0 object-contain sm:size-14" draggable={false} />
-			<div className="min-w-0 flex-1">
-				{bodyInHint ? (
-					<Hint label={<span className="block max-w-xs">{mascotHeaderBody}</span>}>
-						<span className="inline-block" data-testid="profiles-mascot-copy-hint">
-							{title}
-						</span>
-					</Hint>
-				) : (
-					<>
+		<div className="min-w-0" data-testid="profiles-heading">
+			{bodyInHint ? (
+				<Hint label={<span className="block max-w-xs">{body}</span>}>
+					<span className="inline-block" data-testid="profiles-guidance-hint">
 						{title}
-						<CardDescription className="mt-1.5 text-body text-subtle-foreground" data-testid="profiles-mascot-copy">
-							{mascotHeaderBody}
-						</CardDescription>
-					</>
-				)}
-			</div>
+					</span>
+				</Hint>
+			) : (
+				<>
+					{title}
+					<CardDescription className="mt-1.5 text-body text-subtle-foreground" data-testid="profiles-guidance">
+						{body}
+					</CardDescription>
+				</>
+			)}
 		</div>
 	)
 }

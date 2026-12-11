@@ -43,7 +43,7 @@ describe('DownloadProfilesHome action rows', () => {
 		expect(screen.queryByText('2000+ sites')).not.toBeInTheDocument()
 	})
 
-	it('uses the mascot as dynamic URL-panel guidance instead of a separate helper block', () => {
+	it('uses dynamic URL-panel guidance instead of a separate helper block', () => {
 		render(
 			<TooltipProvider>
 				<StepUrlInput />
@@ -52,10 +52,10 @@ describe('DownloadProfilesHome action rows', () => {
 
 		const panel = screen.getByTestId('profiles-download-panel')
 
-		expect(within(panel).getByTestId('profiles-mascot-header')).toBeInTheDocument()
-		expect(within(panel).getByTestId('profiles-mascot-copy')).toHaveTextContent('Drop a link and let Creelbox pull it ✨')
+		expect(within(panel).getByTestId('profiles-heading')).toBeInTheDocument()
+		expect(within(panel).getByTestId('profiles-guidance')).toHaveTextContent('Drop a link and let Creelbox pull it ✨')
 		expect(within(panel).queryByText('Paste a video, playlist, channel, or search URL to get started.')).not.toBeInTheDocument()
-		expect(screen.queryByTestId('profiles-mascot-help')).not.toBeInTheDocument()
+		expect(screen.queryByTestId('profiles-guidance-help')).not.toBeInTheDocument()
 	})
 })
 
