@@ -10,6 +10,8 @@ import type {ProfilesTab} from '../wizard/homeTabRoute.js'
 
 const QUEUE_TAB_TIP_VISIBLE_MS = 5_000
 
+// The rail's full height is set in styles.css, not here -- see the note there.
+//
 // A rail destination is a square: the icon carries it and the label is read out
 // rather than drawn. That is the whole reason the rail can be this narrow, and
 // why every destination needs a Hint -- without one the button is unlabelled to
@@ -37,7 +39,7 @@ interface ConsoleRailProps {
 export function ConsoleRail({queueCue, exploreEnabled, exploreNoticeSeen, queueCount, attentionCount, queueIsActive}: ConsoleRailProps): ReactNode {
 	const {t} = useTranslation()
 	return (
-		<TabsList variant="line" className="console-rail h-full w-14 shrink-0 flex-col justify-start gap-4 border-e border-border py-3" aria-label={t('wizard.tabsNavAria')} data-testid="console-rail">
+		<TabsList variant="line" className="console-rail w-14 shrink-0 flex-col justify-start gap-4 border-e border-border py-3" aria-label={t('wizard.tabsNavAria')} data-testid="console-rail">
 			<RailDestination value="download" icon={Link2} label={t('wizard.steps.url')} />
 			{exploreEnabled ? <ExploreDestination exploreNoticeSeen={exploreNoticeSeen} /> : null}
 			{/* The cue is anchored here, not on the rail: which row the queue is on
