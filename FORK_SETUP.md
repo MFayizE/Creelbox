@@ -34,7 +34,7 @@ Kept deliberately, because licences require it:
 | 1b | Real icon | `build/icon.*`, `src/renderer/src/assets/App-icon-HQ.png` and `src/renderer/public/favicon.ico` are a generated placeholder (arrow into a creel) |
 | 2 | Regenerate banners | Needs screenshots first, then `bun run build:readme:banners`. The hero image is stripped from `readme-src/template.md` and all 49 translated READMEs until then |
 | 3 | Regenerate screenshots | `bun run screenshots:readme` — needs the app to run first |
-| 4 | FFmpeg / yt-dlp pins | `src/main/services/binary/FfmpegPackagePins.ts` still resolves to `arroxy-runtime-binaries` releases. Works, but it is upstream's bucket |
+| 4 | yt-dlp pins | FFmpeg now comes from this fork's own `creelbox-runtime-binaries`, mirrored byte for byte from upstream's bucket with upstream kept in `mirrors`. yt-dlp still resolves by provider, which is upstream's arrangement and not a per-repo dependency |
 | 5 | Runtime manifest key | `RuntimeBinaryTrust.ts` bundles upstream's public key. `bun run runtime-manifest:local` makes your own for dev |
 | 6 | `release.yml` publish targets | Not broken: the deleted `flatpak.yml` was a standalone validation workflow, and `build-flatpak` lives inside `release.yml`. But its publish jobs want a Flatpak GPG key, a Scoop bucket and a Homebrew tap this fork has none of. Tag-triggered, so it is a first-release decision |
 | 7 | Translated READMEs | `docs/readme/*` reference deleted images; rebuild with `bun run build:readme` |
