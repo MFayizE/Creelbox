@@ -10,7 +10,6 @@ import {cn} from '@renderer/lib/utils.js'
 import {Button} from '../ui/button.js'
 import {ButtonGroup} from '../ui/button-group.js'
 import {Popover, PopoverTrigger} from '../ui/popover.js'
-import {Separator} from '../ui/separator.js'
 import {Hint} from '../shared/Hint.js'
 import {NativeViewPointerEntries} from '../shared/nativeViewPointerEntries.js'
 import {Spinner} from '../ui/spinner.js'
@@ -52,8 +51,6 @@ interface ExploreToolbarProps {
 	onZoomChange: (zoom: number) => Promise<void>
 	// Compact app chrome: an icon-only tab bar and a slim footer, for more page.
 	compact: boolean
-	// Shown first in the row (the home's compact tab list).
-	leading?: ReactNode
 	onToggleCompact: (compact: boolean) => void
 }
 
@@ -101,7 +98,7 @@ function CompactToggle({compact, onToggle}: {compact: boolean; onToggle: (compac
 // stays focusable (`focusableWhenDisabled`, so aria-disabled instead of
 // disabled): the browser fires no hover on a disabled button, and that is when
 // its tooltip has to say why.
-export function ExploreToolbar({state, pointerEntries, grabbable, listKind, profiles, profileMenu, onNavigate, searchEngine, onSubmitAddress, onAddressEdit, onDownload, onDownloadVideo, onInteractive, onToggleAdBlock, zoom, onZoomChange, compact, leading, onToggleCompact}: ExploreToolbarProps): ReactNode {
+export function ExploreToolbar({state, pointerEntries, grabbable, listKind, profiles, profileMenu, onNavigate, searchEngine, onSubmitAddress, onAddressEdit, onDownload, onDownloadVideo, onInteractive, onToggleAdBlock, zoom, onZoomChange, compact, onToggleCompact}: ExploreToolbarProps): ReactNode {
 	const {t} = useTranslation()
 	const nameOf = useProfileDisplayName()
 	const [menuOpen, setMenuOpen] = useState(false)
@@ -123,12 +120,6 @@ export function ExploreToolbar({state, pointerEntries, grabbable, listKind, prof
 		<NativeViewPointerEntries value={pointerEntries}>
 			{/* Compact keeps one row wherever it fits (the address bar and the Download label shrink first); a very narrow or zoomed card still wraps. */}
 			<div role="toolbar" aria-label={t('explore.toolbar.aria')} className={cn('flex min-w-0 flex-wrap items-center gap-2', compact && '@xl:flex-nowrap')} data-testid="explore-toolbar">
-				{leading ? (
-					<>
-						{leading}
-						<Separator orientation="vertical" className="my-1.5" />
-					</>
-				) : null}
 				<ButtonGroup>
 					<Hint label={t('explore.toolbar.back')}>
 						<Button type="button" variant="outline" size="icon-sm" aria-label={t('explore.toolbar.back')} disabled={!state.canGoBack} focusableWhenDisabled onClick={() => onNavigate({kind: 'back'})}>

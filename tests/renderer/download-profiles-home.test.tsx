@@ -61,7 +61,7 @@ describe('DownloadProfilesHome downloads tab', () => {
 	it('keeps every home tab a tabs-trigger slot', () => {
 		render(<DownloadProfilesHome />)
 
-		for (const tab of within(screen.getByTestId('profiles-tabs')).getAllByRole('tab')) expect(tab).toHaveAttribute('data-slot', 'tabs-trigger')
+		for (const tab of within(screen.getByTestId('console-rail')).getAllByRole('tab')) expect(tab).toHaveAttribute('data-slot', 'tabs-trigger')
 	})
 
 	it('uses the localized Downloads tab label', () => {

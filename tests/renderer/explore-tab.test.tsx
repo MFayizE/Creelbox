@@ -120,7 +120,7 @@ describe('Explore tab trigger', () => {
 	it('sits right after the URL tab and owns the #explore hash', () => {
 		render(<DownloadProfilesHome />)
 
-		const names = within(screen.getByTestId('profiles-tabs'))
+		const names = within(screen.getByTestId('console-rail'))
 			.getAllByRole('tab')
 			.map(tab => tab.textContent)
 		expect(names[0]).toMatch(/^URL/)
@@ -141,12 +141,12 @@ describe('Explore tab trigger', () => {
 	it('shows the New badge until the notice is acknowledged', () => {
 		seedSettings({exploreNoticeSeen: false})
 		const {unmount} = render(<DownloadProfilesHome />)
-		expect(within(screen.getByRole('tab', {name: /^explore/i})).getByText('New')).toBeInTheDocument()
+		expect(within(screen.getByRole('tab', {name: /^explore/i})).getByLabelText('New')).toBeInTheDocument()
 		unmount()
 
 		seedSettings({exploreNoticeSeen: true})
 		render(<DownloadProfilesHome />)
-		expect(within(screen.getByRole('tab', {name: /^explore/i})).queryByText('New')).not.toBeInTheDocument()
+		expect(within(screen.getByRole('tab', {name: /^explore/i})).queryByLabelText('New')).not.toBeInTheDocument()
 	})
 
 	it('is absent when Explore is turned off, and #explore falls back to the URL tab', () => {
@@ -447,68 +447,61 @@ describe('Explore page zoom', () => {
 describe('Explore width', () => {
 	it('has no width cap, so the browser grows with the window', () => {
 		renderExplore()
-		expect(screen.getByTestId('download-profiles-home')).toHaveClass('max-w-none')
-		expect(screen.getByTestId('download-profiles-home')).not.toHaveClass('max-w-[92rem]')
+		expect(screen.getByTestId('home-content')).toHaveClass('max-w-none')
+		expect(screen.getByTestId('home-content')).not.toHaveClass('max-w-[92rem]')
 	})
 })
 
+// The rail replaced the tab bar this setting used to shrink: navigation is
+// always icons, always in the same place, and never moves into this toolbar.
+// What the toggle still does is compact Explore's own controls, so that is
+// what these check.
 describe('Explore compact layout', () => {
-	function tabsRail(): HTMLElement {
-		return screen.getByTestId('profiles-tabs')
-	}
-
-	it('shrinks the tab bar to icons from the toolbar toggle and remembers the choice', async () => {
+	it('compacts the toolbar from its own toggle and remembers the choice', async () => {
 		renderExplore()
-		expect(tabsRail()).not.toHaveAttribute('data-compact')
-
 		const toggle = screen.getByTestId('explore-compact-toggle')
 		expect(toggle).toHaveAttribute('aria-pressed', 'false')
+
 		fireEvent.click(toggle)
 
-		await waitFor(() => expect(tabsRail()).toHaveAttribute('data-compact', 'true'))
+		await waitFor(() => expect(screen.getByTestId('explore-compact-toggle')).toHaveAttribute('aria-pressed', 'true'))
 		expect(settingsWrites()).toContainEqual({common: {exploreCompactChrome: true}})
-		// The icons join Explore's toolbar; the row above goes away.
-		expect(screen.getByTestId('explore-toolbar')).toContainElement(tabsRail())
-		expect(screen.getAllByRole('tablist')).toHaveLength(1)
-		expect(screen.getByTestId('explore-compact-toggle')).toHaveAttribute('aria-pressed', 'true')
-		// Labels leave the screen, not the accessibility tree; the icon's hint names the tab.
-		const exploreTab = screen.getByRole('tab', {name: /^explore/i})
-		expect(exploreTab).not.toHaveAttribute('title')
-		fireEvent.mouseEnter(exploreTab)
-		expect(await findTip()).toHaveTextContent('Explore')
-		expect(within(exploreTab).getByText('Explore')).toHaveClass('sr-only')
+		expect(screen.getByTestId('explore-toolbar')).toHaveClass('@xl:flex-nowrap')
 	})
 
 	it('expands again from the same toggle', async () => {
 		seedSettings({exploreNoticeSeen: true, exploreModeAutoSwitched: true, cookiesMode: 'explore', exploreCompactChrome: true})
 		renderExplore()
-		expect(tabsRail()).toHaveAttribute('data-compact', 'true')
+		expect(screen.getByTestId('explore-toolbar')).toHaveClass('@xl:flex-nowrap')
 
 		fireEvent.click(screen.getByTestId('explore-compact-toggle'))
 
-		await waitFor(() => expect(tabsRail()).not.toHaveAttribute('data-compact'))
-		expect(screen.getByTestId('explore-toolbar')).not.toContainElement(tabsRail())
+		await waitFor(() => expect(screen.getByTestId('explore-toolbar')).not.toHaveClass('@xl:flex-nowrap'))
 		expect(settingsWrites()).toContainEqual({common: {exploreCompactChrome: false}})
-		expect(screen.getByRole('tab', {name: /^explore/i})).not.toHaveAttribute('title')
 	})
 
-	it('applies only on the Explore tab', () => {
+	it('leaves the rail alone, wherever you are and whatever the setting says', () => {
 		seedSettings({exploreNoticeSeen: true, exploreModeAutoSwitched: true, cookiesMode: 'explore', exploreCompactChrome: true})
 		render(<DownloadProfilesHome />)
-		expect(tabsRail()).not.toHaveAttribute('data-compact')
+		const rail = screen.getByTestId('console-rail')
 
 		fireEvent.click(screen.getByRole('tab', {name: /^explore/i}))
-		expect(tabsRail()).toHaveAttribute('data-compact', 'true')
+		expect(screen.getByTestId('console-rail')).toBe(rail)
+		expect(screen.getByTestId('explore-toolbar')).not.toContainElement(rail)
 
 		fireEvent.click(screen.getByRole('tab', {name: /^downloads/i}))
-		expect(tabsRail()).not.toHaveAttribute('data-compact')
+		expect(screen.getByTestId('console-rail')).toBe(rail)
 		expect(useAppStore.getState().exploreBrowsing).toBe(false)
 	})
 
-	it('keeps the full bar over the first-run notice', () => {
-		seedSettings({exploreNoticeSeen: false, exploreModeAutoSwitched: true, cookiesMode: 'explore', exploreCompactChrome: true})
+	it('names every destination for a pointer, since the rail never shows a label', async () => {
 		renderExplore()
-		expect(tabsRail()).not.toHaveAttribute('data-compact')
+		const exploreTab = screen.getByRole('tab', {name: /^explore/i})
+
+		expect(within(exploreTab).getByText('Explore')).toHaveClass('sr-only')
+		expect(exploreTab).not.toHaveAttribute('title')
+		fireEvent.mouseEnter(exploreTab)
+		expect(await findTip()).toHaveTextContent('Explore')
 	})
 })
 
