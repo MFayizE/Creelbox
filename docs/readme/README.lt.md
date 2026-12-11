@@ -102,9 +102,6 @@ _Paskutinį kartą atnaujinta: 2026-12-11._
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-screenshot.webp" alt="Creelbox — the main screen side by side in dark and light" width="760" /><br/><sub><b>Tamsus ar šviesus, stiklinis ar vientisas</b><br/>Keturi stiliai: stikliniai skydeliai virš judančio dangaus arba ramūs vientisi paviršiai, kiekvienas tamsus ir šviesus</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="Creelbox visuotinis atsisiuntimo spartusis klavišas — Ctrl+Shift+D Windows ir Linux, Cmd+Shift+D macOS sistemoje, nukopijuotą nuorodą siunčia tiesiai į atsisiuntimų eilę" width="760" /></picture><br/><sub><b>Visuotinis atsisiuntimo spartusis klavišas</b><br/>Nukopijuokite nuorodą bet kur, paspauskite vieną kartą — ji patenka į eilę ir pradedama atsisiųsti</sub></td>
-  </tr>
-  <tr>
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>Kiekvieno grojaraščio elemento profiliai</b><br/>Suteikite kiekvienam vaizdo įrašui savo profilį — kai kuriuos užarchyvuokite 4K, likusius išsaugokite tik kaip garsą</sub></td>
   </tr>
   <tr>
@@ -266,10 +263,6 @@ Defender euristika kartais pažymi nepasirašytas NSIS diegimo programas ir Elec
 <summary><strong><a id="macos-first-launch"></a>🍎 Pirmasis paleidimas macOS sistemoje</strong></summary>
 
 Creelbox macOS versijos pasirašytos ad hoc, bet Apple jų nepatvirtino (notarizavo), todėl Gatekeeper užblokuoja pirmąjį paleidimą pranešimu *„Creelbox.app“ neatidaryta — „Apple“ negalėjo patikrinti, ar „Creelbox.app“ be kenkėjiškos programinės įrangos*. Tai reiškia, kad macOS negali patikrinti programos per Apple, o ne kad su failais kas nors negerai. Diegiant per Homebrew šio dialogo išvengiama visiškai. Jei naudojote DMG, vienos Terminalo komandos pakanka jam pašalinti:
-
-<div align="center">
-  <img src="../../build/macOS-warning-Creelbox-is-damaged.png" width="42%" alt="macOS dialog saying Creelbox.app is damaged and cannot be opened" />
-</div>
 
 1. Nuvilkite `Creelbox.app` iš prijungto DMG į `/Applications`.
 2. Atverkite Terminalą ir paleiskite šias dvi komandas:

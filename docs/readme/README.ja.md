@@ -102,9 +102,6 @@ _最終更新：2026-12-11。_
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-screenshot.webp" alt="Creelbox — the main screen side by side in dark and light" width="760" /><br/><sub><b>ダークかライトか、ガラスかソリッドか</b><br/>選べる4つのデザイン：動く空に浮かぶガラスのパネル、または落ち着いたソリッドな画面。それぞれダークとライトに対応</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="Creelbox のグローバルダウンロードホットキー — Windows と Linux では Ctrl+Shift+D、macOS では Cmd+Shift+D で、コピーしたリンクをそのままダウンロードキューへ送ります" width="760" /></picture><br/><sub><b>グローバルダウンロードホットキー</b><br/>どこでもリンクをコピーして一度押すだけ——キューに入りダウンロードが始まります</sub></td>
-  </tr>
-  <tr>
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>プレイリストの動画ごとのプロフィール</b><br/>各動画に個別のプロフィールを指定——一部は4Kで保存し、残りは音声のみで保存</sub></td>
   </tr>
   <tr>
@@ -266,10 +263,6 @@ Defender のヒューリスティックは、署名されていない NSIS イ�
 <summary><strong><a id="macos-first-launch"></a>🍎 macOS 初回起動</strong></summary>
 
 Creelbox はまだ macOS 向けにコード署名されていないため、DMG からインストールした後に Gatekeeper が *"Creelbox.app is damaged and can't be opened"* という怖いダイアログを表示することがあります。これは macOS が未署名アプリを quarantine したという意味で、アプリのファイルが実際に壊れているわけではありません。現在の macOS では Terminal を使う方法が確実です:
-
-<div align="center">
-  <img src="../../build/macOS-warning-Creelbox-is-damaged.png" width="42%" alt="macOS dialog saying Creelbox.app is damaged and cannot be opened" />
-</div>
 
 1. マウントした DMG から `Creelbox.app` を `/Applications` にドラッグ。
 2. Terminal を開き、次の 2 つのコマンドを実行します:

@@ -100,9 +100,6 @@ _Последње ажурирање: 2026-12-11._
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-screenshot.webp" alt="Creelbox — the main screen side by side in dark and light" width="760" /><br/><sub><b>Тамно или светло, стакло или једноставно</b><br/>Четири изгледа за избор: стаклени панели преко покретног неба или мирне једнобојне површине, сваки у тамној и светлој теми</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="Глобална пречица за преузимање у Creelbox — Ctrl+Shift+D на Windows и Linux, Cmd+Shift+D на macOS, шаље копирани линк право у ред за преузимање" width="760" /></picture><br/><sub><b>Глобална пречица за преузимање</b><br/>Копирајте линк било где, притисните једном — улази у ред и преузимање почиње</sub></td>
-  </tr>
-  <tr>
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>Профили по ставкама плејлисте</b><br/>Дајте сваком видеу сопствени профил — неке архивирајте у 4K, а остале сачувајте само као звук</sub></td>
   </tr>
   <tr>
@@ -264,10 +261,6 @@ Defender хеуристика понекад означава непотписа
 <summary><strong><a id="macos-first-launch"></a>🍎 macOS: прво покретање</strong></summary>
 
 Creelbox још увек није потписан кодом за macOS, па Gatekeeper након инсталације из DMG-а може приказати застрашујући дијалог *"Creelbox.app is damaged and can't be opened"*. Та порука значи да је macOS ставио непотписану апликацију у quarantine; не значи да су фајлови апликације стварно оштећени. На актуелном macOS-у поуздано решење је Terminal:
-
-<div align="center">
-  <img src="../../build/macOS-warning-Creelbox-is-damaged.png" width="42%" alt="macOS dialog saying Creelbox.app is damaged and cannot be opened" />
-</div>
 
 1. Превуците `Creelbox.app` са монтираног DMG у `/Applications`.
 2. Отворите Terminal и покрените ове две команде:

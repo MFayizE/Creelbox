@@ -102,9 +102,6 @@ _{{last_updated}}_
     <td colspan="2" valign="top" align="center"><img src="build/screenshots/en/Themes-screenshot.webp" alt="Creelbox — the main screen side by side in dark and light" width="760" /><br/><sub>{{shot13_cap}}</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="build/Global-hotkey-dark.png" /><img src="build/Global-hotkey.png" alt="{{hotkey_fig_alt}}" width="760" /></picture><br/><sub>{{hotkey_fig_cap}}</sub></td>
-  </tr>
-  <tr>
     <td colspan="2" valign="top" align="center"><img src="build/screenshots/en/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub>{{shot7_cap}}</sub></td>
   </tr>
   <tr>
@@ -266,10 +263,6 @@ curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/insta
 <summary><strong><a id="macos-first-launch"></a>🍎 {{dl_macos_first_h3}}</strong></summary>
 
 {{dl_macos_intro}}
-
-<div align="center">
-  <img src="build/macOS-warning-Creelbox-is-damaged.png" width="42%" alt="macOS dialog saying Creelbox.app is damaged and cannot be opened" />
-</div>
 
 1. {{dl_macos_sequoia_step1}}
 2. {{dl_macos_sequoia_step2}}

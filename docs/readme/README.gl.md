@@ -102,9 +102,6 @@ _Última actualización: 2026-12-11._
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-screenshot.webp" alt="Creelbox — the main screen side by side in dark and light" width="760" /><br/><sub><b>Escuro ou claro, vidro ou sólido</b><br/>Catro aspectos entre os que escoller: paneis de vidro sobre un ceo en movemento ou superficies sólidas e tranquilas, cada un en escuro e claro</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="Atallo global de descarga de Creelbox — Ctrl+Shift+D en Windows e Linux, Cmd+Shift+D en macOS, que envía a ligazón copiada directamente á cola de descargas" width="760" /></picture><br/><sub><b>Atallo global de descarga</b><br/>Copia unha ligazón en calquera lugar e preme unha vez — entra na cola e comeza a descargarse</sub></td>
-  </tr>
-  <tr>
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>Perfís por elemento da lista</b><br/>Dálle a cada vídeo o seu propio perfil — arquiva algúns en 4K e garda o resto só como audio</sub></td>
   </tr>
   <tr>
@@ -266,10 +263,6 @@ A heurística de Defender ás veces marca como sospeitosos os instaladores NSIS 
 <summary><strong><a id="macos-first-launch"></a>🍎 Primeiro inicio en macOS</strong></summary>
 
 As compilacións de Creelbox para macOS están asinadas ad hoc pero non notarizadas por Apple, así que Gatekeeper bloquea o primeiro inicio con *«Creelbox.app» non se abriu — Apple non puido verificar que «Creelbox.app» estea libre de malware*. Isto significa que macOS non pode comprobar a aplicación con Apple, non que haxa algo mal cos ficheiros. Instalar con Homebrew evita este diálogo por completo. Se usaches o DMG, un comando de Terminal soluciónao:
-
-<div align="center">
-  <img src="../../build/macOS-warning-Creelbox-is-damaged.png" width="42%" alt="macOS dialog saying Creelbox.app is damaged and cannot be opened" />
-</div>
 
 1. Arrastra `Creelbox.app` desde o DMG montado a `/Applications`.
 2. Abre o Terminal e executa estes dous comandos:

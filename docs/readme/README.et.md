@@ -102,9 +102,6 @@ _Viimati uuendatud: 2026-12-11._
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-screenshot.webp" alt="Creelbox — the main screen side by side in dark and light" width="760" /><br/><sub><b>Tume või hele, klaas või ühtlane</b><br/>Neli ilmet valida: klaaspaneelid liikuva taeva kohal või vaiksed ühtlased pinnad, kumbki tumedana ja heledana</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="Creelbox globaalne allalaadimise kiirklahv — Ctrl+Shift+D Windowsis ja Linuxis, Cmd+Shift+D macOS-is, saadab kopeeritud lingi otse allalaadimisjärjekorda" width="760" /></picture><br/><sub><b>Globaalne allalaadimise kiirklahv</b><br/>Kopeerige link kus tahes, vajutage üks kord — see jõuab järjekorda ja allalaadimine algab</sub></td>
-  </tr>
-  <tr>
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>Esitusloendi üksuste profiilid</b><br/>Andke igale videole oma profiil — arhiveerige mõned 4K-s, ülejäänud salvestage ainult helina</sub></td>
   </tr>
   <tr>
@@ -266,10 +263,6 @@ Defenderi heuristika märgistab vahel allkirjastamata NSIS-installereid ja Elect
 <summary><strong><a id="macos-first-launch"></a>🍎 macOS-i esmakäivitus</strong></summary>
 
 Creelbox macOS-i ehitused on ad hoc allkirjastatud, kuid Apple’i poolt notariaalselt kinnitamata, mistõttu Gatekeeper blokeerib esmakäivituse teatega *„Creelbox.app“ ei avatud — Apple ei saanud kontrollida, et „Creelbox.app“ oleks pahavarast vaba*. See tähendab, et macOS ei saa rakendust Apple’iga kontrollida, mitte seda, et failidega oleks midagi valesti. Homebrew’ga installimine väldib seda dialoogi täielikult. Kui kasutasite DMG-d, kustutab selle üks Terminali käsk:
-
-<div align="center">
-  <img src="../../build/macOS-warning-Creelbox-is-damaged.png" width="42%" alt="macOS dialog saying Creelbox.app is damaged and cannot be opened" />
-</div>
 
 1. Lohistage `Creelbox.app` ühendatud DMG-st kausta `/Applications`.
 2. Avage Terminal ja käivitage need kaks käsku:

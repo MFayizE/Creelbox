@@ -102,9 +102,6 @@ _Päivitetty viimeksi: 2026-12-11._
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-screenshot.webp" alt="Creelbox — the main screen side by side in dark and light" width="760" /><br/><sub><b>Tumma tai vaalea, lasi tai tasainen</b><br/>Neljä ulkoasua: lasipaneeleja liikkuvan taivaan päällä tai rauhallisia tasaisia pintoja, kumpikin tummana ja vaaleana</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="Creelboxn yleinen lataus-pikanäppäin — Ctrl+Shift+D Windowsissa ja Linuxissa, Cmd+Shift+D macOS:ssä, lähettää kopioidun linkin suoraan latausjonoon" width="760" /></picture><br/><sub><b>Yleinen lataus-pikanäppäin</b><br/>Kopioi linkki mistä tahansa, paina kerran — se päätyy jonoon ja alkaa latautua</sub></td>
-  </tr>
-  <tr>
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>Soittolistan kohdekohtaiset profiilit</b><br/>Anna jokaiselle videolle oma profiili — arkistoi osa 4K:na, tallenna loput pelkkänä äänenä</sub></td>
   </tr>
   <tr>
@@ -266,10 +263,6 @@ Defenderin heuristiikka merkitsee joskus allekirjoittamattomat NSIS-asennusohjel
 <summary><strong><a id="macos-first-launch"></a>🍎 macOS:n ensimmäinen käynnistys</strong></summary>
 
 Creelboxn macOS-koonnokset on allekirjoitettu ad hoc -menetelmällä, mutta Apple ei ole notarisoinut niitä, joten Gatekeeper estää ensimmäisen käynnistyksen ilmoituksella *”Creelbox.app” ei avattu — Apple ei voinut vahvistaa, että ”Creelbox.app” on vapaa haittaohjelmista*. Se tarkoittaa, ettei macOS voi tarkistaa sovellusta Applen kanssa, ei sitä, että tiedostoissa olisi jotain vikaa. Asennus Homebrew-ohjelmalla välttää tämän ikkunan kokonaan. Jos käytit DMG:tä, yksi Pääte-komento poistaa sen:
-
-<div align="center">
-  <img src="../../build/macOS-warning-Creelbox-is-damaged.png" width="42%" alt="macOS dialog saying Creelbox.app is damaged and cannot be opened" />
-</div>
 
 1. Vedä `Creelbox.app` liitetystä DMG:stä kansioon `/Applications`.
 2. Avaa Pääte ja suorita nämä kaksi komentoa:

@@ -102,9 +102,6 @@ _עודכן לאחרונה: 2026-12-11._
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-screenshot.webp" alt="Creelbox — the main screen side by side in dark and light" width="760" /><br/><sub><b>כהה או בהיר, זכוכית או אחיד</b><br/>ארבעה מראות לבחירה: לוחות זכוכית מעל שמיים נעים או משטחים אחידים ושקטים, כל אחד בכהה ובבהיר</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="מקש קיצור גלובלי להורדה ב-Creelbox — Ctrl+Shift+D ב-Windows וב-Linux, Cmd+Shift+D ב-macOS, ששולח את הקישור שהועתק ישירות לתור ההורדות" width="760" /></picture><br/><sub><b>מקש קיצור גלובלי להורדה</b><br/>העתיקו קישור בכל מקום, הקישו פעם אחת — הוא נוסף לתור ומתחיל להיות מורד</sub></td>
-  </tr>
-  <tr>
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>פרופילים לכל פריט ברשימת השמעה</b><br/>תנו לכל סרטון פרופיל משלו — ארכבו חלק ב-4K ושמרו את השאר כשמע בלבד</sub></td>
   </tr>
   <tr>
@@ -266,10 +263,6 @@ curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/insta
 <summary><strong><a id="macos-first-launch"></a>🍎 הפעלה ראשונה ב-macOS</strong></summary>
 
 גרסאות macOS של Creelbox חתומות ad-hoc אך לא אושרו (notarized) על ידי Apple, ולכן Gatekeeper חוסם את ההפעלה הראשונה עם ההודעה *“Creelbox.app” Not Opened — Apple could not verify “Creelbox.app” is free of malware*. פירוש הדבר ש-macOS אינו יכול לבדוק את היישום מול Apple, לא שיש משהו שגוי בקבצים. התקנה באמצעות Homebrew מדלגת על תיבת הדו-שיח הזו לחלוטין. אם השתמשתם ב-DMG, פקודת Terminal אחת מנקה אותה:
-
-<div align="center">
-  <img src="../../build/macOS-warning-Creelbox-is-damaged.png" width="42%" alt="macOS dialog saying Creelbox.app is damaged and cannot be opened" />
-</div>
 
 1. גררו את `Creelbox.app` מתוך ה-DMG המחובר אל `/Applications`.
 2. פתחו את Terminal והריצו את שתי הפקודות האלה:

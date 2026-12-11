@@ -100,9 +100,6 @@ _ធ្វើបច្ចុប្បន្នភាពចុងក្រោយ�
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-screenshot.webp" alt="Creelbox — the main screen side by side in dark and light" width="760" /><br/><sub><b>ងងឹត ឬភ្លឺ កញ្ចក់ ឬរាបស្មើ</b><br/>រូបរាងបួនឲ្យជ្រើសរើស៖ ផ្ទាំងកញ្ចក់លើមេឃដែលកំពុងរំកិល ឬផ្ទៃរាបស្មើស្ងប់ស្ងាត់ ម្យ៉ាងៗមានទាំងងងឹត និងភ្លឺ</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="គ្រាប់ចុចផ្លូវកាត់ទាញយកសកលរបស់ Creelbox — Ctrl+Shift+D លើ Windows និង Linux, Cmd+Shift+D លើ macOS ផ្ញើតំណដែលបានចម្លងដោយផ្ទាល់ទៅជួរទាញយក" width="760" /></picture><br/><sub><b>គ្រាប់ចុចផ្លូវកាត់ទាញយកសកល</b><br/>ចម្លងតំណពីកន្លែងណាក៏ដោយ ចុចម្តង — វាចូលជួរ ហើយចាប់ផ្តើមទាញយក</sub></td>
-  </tr>
-  <tr>
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>ប្រវត្តិរូបបញ្ជីចាក់តាមធាតុនីមួយៗ</b><br/>ផ្តល់ប្រវត្តិរូបផ្ទាល់ខ្លួនដល់វីដេអូនីមួយៗ — រក្សាទុកខ្លះជា 4K ហើយរក្សាទុកនៅសល់ជាតែសំឡេង</sub></td>
   </tr>
   <tr>
@@ -264,10 +261,6 @@ Defender heuristics ពេលខ្លះសម្គាល់កម្មវិ
 <summary><strong><a id="macos-first-launch"></a>🍎 ការបើកលើកដំបូងលើ macOS</strong></summary>
 
 Build macOS របស់ Creelbox ត្រូវបានចុះហត្ថលេខា ad-hoc ប៉ុន្តែមិនត្រូវបាន notarize ដោយ Apple ទេ ដូច្នេះ Gatekeeper ទប់ស្កាត់ការបើកលើកដំបូងជាមួយ *"Creelbox.app" Not Opened — Apple could not verify "Creelbox.app" is free of malware*។ នោះមានន័យថា macOS មិនអាចពិនិត្យកម្មវិធីជាមួយ Apple បាន មិនមែនថាមានអ្វីខុសជាមួយឯកសារនោះទេ។ ការដំឡើងជាមួយ Homebrew ជៀសវាងប្រអប់នេះទាំងស្រុង។ ប្រសិនបើអ្នកបានប្រើ DMG ពាក្យបញ្ជា Terminal មួយសម្អាតវា៖
-
-<div align="center">
-  <img src="../../build/macOS-warning-Creelbox-is-damaged.png" width="42%" alt="macOS dialog saying Creelbox.app is damaged and cannot be opened" />
-</div>
 
 1. អូស `Creelbox.app` ពី DMG ដែលបាន mount ទៅក្នុង `/Applications`។
 2. បើក Terminal ហើយរត់ពាក្យបញ្ជាទាំងពីរនេះ៖

@@ -102,9 +102,6 @@ _Laatst bijgewerkt: 2026-12-11._
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-screenshot.webp" alt="Creelbox — the main screen side by side in dark and light" width="760" /><br/><sub><b>Donker of licht, glas of effen</b><br/>Vier uiterlijken om uit te kiezen: glazen panelen boven een bewegende hemel of rustige effen vlakken, elk in donker en licht</sub></td>
   </tr>
   <tr>
-    <td colspan="2" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../../build/Global-hotkey-dark.png" /><img src="../../build/Global-hotkey.png" alt="Algemene downloadsneltoets van Creelbox — Ctrl+Shift+D op Windows en Linux, Cmd+Shift+D op macOS, die de gekopieerde link direct in de downloadwachtrij zet" width="760" /></picture><br/><sub><b>Algemene downloadsneltoets</b><br/>Kopieer overal een link, druk één keer — hij komt in de wachtrij en begint met downloaden</sub></td>
-  </tr>
-  <tr>
     <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>Profielen per afspeellijstitem</b><br/>Geef elke video een eigen profiel — archiveer sommige in 4K, bewaar de rest alleen als audio</sub></td>
   </tr>
   <tr>
@@ -266,10 +263,6 @@ De heuristiek van Defender markeert niet-ondertekende NSIS-installatieprogramma�
 <summary><strong><a id="macos-first-launch"></a>🍎 Eerste start op macOS</strong></summary>
 
 De macOS-builds van Creelbox zijn ad-hoc ondertekend maar niet door Apple genotariseerd, dus Gatekeeper blokkeert de eerste start met *„Creelbox.app” is niet geopend — Apple kan niet controleren of „Creelbox.app” vrij is van malware*. Dat betekent dat macOS de app niet bij Apple kan controleren, niet dat er iets mis is met de bestanden. Installeren met Homebrew voorkomt deze dialoog volledig. Als je de DMG hebt gebruikt, lost één Terminal-opdracht het op:
-
-<div align="center">
-  <img src="../../build/macOS-warning-Creelbox-is-damaged.png" width="42%" alt="macOS dialog saying Creelbox.app is damaged and cannot be opened" />
-</div>
 
 1. Sleep `Creelbox.app` uit de gekoppelde DMG naar `/Applications`.
 2. Open Terminal en voer deze twee opdrachten uit:
