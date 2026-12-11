@@ -28,7 +28,8 @@ async function bootstrap(): Promise<void> {
 	await ensureAppBridge({mode, userAgent, hasAppApi: () => 'appApi' in window, installBrowserMock: () => undefined})
 
 	const lang = systemLanguage()
-	initI18n(lang)
+	// Before createRoot below: the catalogue must be loaded by the first paint.
+	await initI18n(lang)
 	document.documentElement.lang = lang
 	document.documentElement.dir = isRtl(lang) ? 'rtl' : 'ltr'
 

@@ -3,7 +3,7 @@ import {configure} from '@testing-library/dom'
 import {vi} from 'vite-plus/test'
 import {initI18n} from '@shared/i18n/index.js'
 
-initI18n('en')
+await initI18n('en')
 
 // findBy*/waitFor give up after 1s by default. A lazy chunk (the profile editor)
 // loads in milliseconds locally but took longer than that on a loaded Windows

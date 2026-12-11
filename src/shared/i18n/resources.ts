@@ -1,6 +1,9 @@
-// The i18next setup both processes share: the same catalogs, fallback and
-// interpolation rules. React-free so the main process can load it without
-// pulling in react-i18next.
+// Every catalogue, imported eagerly, for the main process: mainT(lang, key)
+// answers for any language synchronously, so it cannot wait on a load. React-free
+// so main can import it without pulling in react-i18next.
+//
+// The renderer must NOT import this file -- that is what put 5.0 MB of JSON in
+// its entry chunk. It loads one catalogue at a time through lazyLocales.ts.
 import om from './locales/om.json' with {type: 'json'}
 import id from './locales/id.json' with {type: 'json'}
 import ca from './locales/ca.json' with {type: 'json'}
@@ -51,9 +54,9 @@ import zh from './locales/zh.json' with {type: 'json'}
 import ja from './locales/ja.json' with {type: 'json'}
 import ko from './locales/ko.json' with {type: 'json'}
 import zhHant from './locales/zh-Hant.json' with {type: 'json'}
-import type {InitOptions} from 'i18next'
-import {SUPPORTED_LANGS, type LocaleResource, type SupportedLang} from './types.js'
+import {I18NEXT_BASE_OPTIONS} from './options.js'
+import {type LocaleResource, type SupportedLang} from './types.js'
 
 const RESOURCES: Record<SupportedLang, LocaleResource> = {om, id, ca, cs, da, de, et, en, es, eu, fr, gl, hr, it, sw, lv, lt, hu, nl, nb, uz, pl, pt, ro, sk, sl, fi, sv, vi, tr, am, he, ar, ur, ps, fa, bn, hi, th, my, km, el, bg, ru, sr, uk, zh, ja, ko, 'zh-Hant': zhHant}
 
-export const I18NEXT_OPTIONS = {fallbackLng: 'en', supportedLngs: SUPPORTED_LANGS, defaultNS: 'translation', ns: ['translation'], resources: Object.fromEntries(Object.entries(RESOURCES).map(([lang, translation]) => [lang, {translation}])), interpolation: {escapeValue: false}, returnNull: false} satisfies InitOptions
+export const I18NEXT_OPTIONS = {...I18NEXT_BASE_OPTIONS, resources: Object.fromEntries(Object.entries(RESOURCES).map(([lang, translation]) => [lang, {translation}]))}
