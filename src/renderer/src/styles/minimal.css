@@ -1,80 +1,88 @@
 /* Minimal: the base style and the style contract (DESIGN.md §8).
    Every token declared here is a contract token: every other style must set
    each of them, in both schemes, and nothing else. Solid fills, hairline
-   edges, no tint, sheen, glow or blur, and the one blue as a flat fill. */
+   edges, no tint, sheen, glow or blur, and the brand lime as a flat fill.
+
+   Colours are the official kit (brand/guidelines/colors.txt): Ink #071B18,
+   Primary #0A1F1B, Secondary #0E3D2E, Accent #A7FF00, Subtle #E7FFE9,
+   Surface #F8FAF8. Neutrals carry the same green cast rather than a grey one,
+   so a hairline border beside a brand fill does not read as two families. */
 
 :root {
-	--background: hsl(193 16% 96%);
-	--foreground: hsl(193 28% 11%);
+	--background: hsl(120 17% 98%);
+	--foreground: hsl(171 59% 7%);
 	--card: hsl(0 0% 100%);
-	--card-foreground: hsl(193 28% 11%);
+	--card-foreground: hsl(171 59% 7%);
 	--popover: hsl(0 0% 100%);
-	--popover-foreground: hsl(193 28% 11%);
-	--secondary: hsl(193 16% 94%);
-	--secondary-foreground: hsl(193 28% 11%);
-	--muted: hsl(193 16% 94%);
-	--muted-foreground: hsl(193 12% 36%);
-	--accent: hsl(193 16% 92%);
-	--accent-foreground: hsl(193 28% 11%);
-	--border: hsl(193 14% 88%);
-	--border-strong: hsl(193 12% 79%);
-	--input: hsl(193 14% 86%);
-	--text-subtle: hsl(193 10% 39%);
-	--selected-foreground: hsl(190 80% 28%);
-	--line: hsl(193 12% 80%);
+	--popover-foreground: hsl(171 59% 7%);
+	--secondary: hsl(150 14% 95%);
+	--secondary-foreground: hsl(171 59% 7%);
+	--muted: hsl(150 14% 95%);
+	--muted-foreground: hsl(162 14% 34%);
+	--accent: hsl(150 14% 93%);
+	--accent-foreground: hsl(171 59% 7%);
+	--border: hsl(150 12% 88%);
+	--border-strong: hsl(150 10% 78%);
+	--input: hsl(150 12% 86%);
+	--text-subtle: hsl(162 13% 38%);
+	/* Secondary green, not the lime: lime text on a white card is 1.24:1 and
+	   the kit prohibits it. The lime carries ink, never the other way round. */
+	--selected-foreground: hsl(161 63% 15%);
+	--line: hsl(150 10% 80%);
 	--surface-stage: hsl(0 0% 100%);
-	--surface-tile: hsl(193 16% 97%);
+	--surface-tile: hsl(120 17% 98%);
 	--surface-raised: hsl(0 0% 100%);
 	--surface-bar: linear-gradient(hsl(0 0% 100%), hsl(0 0% 100%));
 	--surface-filter: none;
-	--edge-soft: linear-gradient(hsl(193 14% 88%), hsl(193 14% 88%));
-	--edge: linear-gradient(hsl(193 14% 88%), hsl(193 14% 88%));
-	--edge-hot: linear-gradient(hsl(193 12% 79%), hsl(193 12% 79%));
-	--edge-selected: linear-gradient(hsl(193 14% 88%), hsl(193 14% 88%));
+	--edge-soft: linear-gradient(hsl(150 12% 88%), hsl(150 12% 88%));
+	--edge: linear-gradient(hsl(150 12% 88%), hsl(150 12% 88%));
+	--edge-hot: linear-gradient(hsl(150 10% 78%), hsl(150 10% 78%));
+	--edge-selected: linear-gradient(hsl(161 63% 15%), hsl(161 63% 15%));
 	--tint-start: transparent;
 	--tint-end: transparent;
 	--sheen: transparent;
 	--glow: transparent;
 	--shade: transparent;
-	--primary-fill: linear-gradient(hsl(189 78% 30%), hsl(189 78% 30%));
+	--primary-fill: linear-gradient(hsl(81 100% 50%), hsl(81 100% 50%));
 	--selected-fill: linear-gradient(transparent, transparent);
 	--hover-brightness: 0.94;
 }
 
 .dark {
-	--background: hsl(193 14% 7%);
-	--foreground: hsl(193 25% 94%);
-	--card: hsl(193 13% 10%);
-	--card-foreground: hsl(193 25% 94%);
-	--popover: hsl(193 12% 13%);
-	--popover-foreground: hsl(193 25% 94%);
-	--secondary: hsl(193 12% 13%);
-	--secondary-foreground: hsl(193 25% 94%);
-	--muted: hsl(193 12% 13%);
-	--muted-foreground: hsl(193 12% 70%);
-	--accent: hsl(193 12% 16%);
-	--accent-foreground: hsl(193 25% 94%);
+	--background: hsl(171 59% 7%);
+	--foreground: hsl(0 0% 100%);
+	--card: hsl(169 51% 8%);
+	--card-foreground: hsl(0 0% 100%);
+	--popover: hsl(169 45% 11%);
+	--popover-foreground: hsl(0 0% 100%);
+	--secondary: hsl(169 45% 11%);
+	--secondary-foreground: hsl(0 0% 100%);
+	--muted: hsl(169 45% 11%);
+	--muted-foreground: hsl(162 22% 82%);
+	--accent: hsl(167 40% 14%);
+	--accent-foreground: hsl(0 0% 100%);
 	--border: hsl(0 0% 100% / 0.08);
 	--border-strong: hsl(0 0% 100% / 0.15);
 	--input: hsl(0 0% 100% / 0.1);
-	--text-subtle: hsl(193 9% 64%);
-	--selected-foreground: hsl(188 75% 70%);
+	--text-subtle: hsl(162 18% 72%);
+	/* The lime reads as text only on the dark canvas, where it is 13.84:1. */
+	--selected-foreground: hsl(81 100% 50%);
 	--line: hsl(0 0% 100% / 0.14);
-	--surface-stage: hsl(193 13% 10%);
-	--surface-tile: hsl(193 14% 7%);
-	--surface-raised: hsl(193 12% 13%);
-	--surface-bar: linear-gradient(hsl(193 13% 10%), hsl(193 13% 10%));
+	--surface-stage: hsl(169 51% 8%);
+	--surface-tile: hsl(171 59% 7%);
+	--surface-raised: hsl(169 45% 11%);
+	--surface-bar: linear-gradient(hsl(169 51% 8%), hsl(169 51% 8%));
 	--surface-filter: none;
 	--edge-soft: linear-gradient(hsl(0 0% 100% / 0.08), hsl(0 0% 100% / 0.08));
 	--edge: linear-gradient(hsl(0 0% 100% / 0.08), hsl(0 0% 100% / 0.08));
 	--edge-hot: linear-gradient(hsl(0 0% 100% / 0.15), hsl(0 0% 100% / 0.15));
-	--edge-selected: linear-gradient(hsl(188 72% 38%), hsl(188 72% 38%));
+	--edge-selected: linear-gradient(hsl(81 100% 50%), hsl(81 100% 50%));
 	--tint-start: transparent;
 	--tint-end: transparent;
 	--sheen: transparent;
 	--glow: transparent;
 	--shade: transparent;
-	--primary-fill: linear-gradient(hsl(189 78% 30%), hsl(189 78% 30%));
+	--primary-fill: linear-gradient(hsl(81 100% 50%), hsl(81 100% 50%));
 	--selected-fill: linear-gradient(transparent, transparent);
 	--hover-brightness: 1.12;
 }
