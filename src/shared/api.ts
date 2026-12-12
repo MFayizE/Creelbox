@@ -89,6 +89,7 @@ export interface AppApi {
 	downloads: {
 		probe(input: ProbeInput): Promise<Result<ProbeResult, ProbeError>>
 		probeCancel(): Promise<void>
+		probeCancelOwned(ownerKey: string): Promise<void>
 		start(input: StartDownloadInput): Promise<Result<StartDownloadOutput>>
 		cancel(input?: CancelDownloadInput): Promise<Result<CancelDownloadOutput>>
 		pause(input?: PauseDownloadInput): Promise<Result<PauseDownloadOutput>>

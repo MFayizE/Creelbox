@@ -1,4 +1,4 @@
-import {useEffect, useMemo, useRef, useState, type ClipboardEvent, type KeyboardEvent, type ReactNode} from 'react'
+import {useEffect, useLayoutEffect, useMemo, useRef, useState, type ClipboardEvent, type KeyboardEvent, type ReactNode} from 'react'
 import type {TFunction} from 'i18next'
 import {useTranslation} from 'react-i18next'
 import {Check, ChevronDown, ClipboardPaste, Download, Link2, PenLine, Wand2, X} from 'lucide-react'
@@ -70,6 +70,7 @@ export function UrlStreamDeck({view, onEditProfile, onManageProfiles, offeredLin
 	const nameOf = useProfileDisplayName()
 	const model = buildDownloadProfileActionModel(profilesPrefs)
 	const inputRef = useRef<HTMLTextAreaElement>(null)
+
 	const [menuOpen, setMenuOpen] = useState(false)
 	const profileName = nameOf(activeProfile)
 
@@ -101,6 +102,18 @@ export function UrlStreamDeck({view, onEditProfile, onManageProfiles, offeredLin
 	const batch = batchAsked || lines.length > 1 || preview.accepted.length + preview.rejected.length > 1
 	const listKind = batch ? null : videoListKind(wizardUrl.trim())
 	const ready = batch ? preview.canConfirm : urlReady
+
+	// The field is as tall as what it holds, up to the cap its class sets: a
+	// link long enough to wrap must show every line, and a batch must scroll
+	// rather than push the deck's own controls off the screen. Measured after
+	// each change, because a textarea does not grow on its own.
+	useLayoutEffect(() => {
+		const field = inputRef.current
+		if (!field) return
+		field.style.height = 'auto'
+		const cap = Number.parseFloat(getComputedStyle(field).maxHeight)
+		field.style.height = `${Number.isFinite(cap) ? Math.min(field.scrollHeight, cap) : field.scrollHeight}px`
+	}, [wizardUrl, batch])
 
 	useEffect(() => {
 		// Only a link that is one video is looked at. A playlist, channel or

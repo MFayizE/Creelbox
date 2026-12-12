@@ -68,6 +68,7 @@
 			"geoBlocked": "This video is not available in your region.",
 			"ipBlock": "The site is blocking requests from this connection. Try again later.",
 			"loginRequired": "This video needs a signed-in account.",
+			"mediaUrlRefused": "The site refused the media link after reading the page, which usually means the link expired or the extractor is out of date. Retry to fetch a fresh one; if it keeps failing, update yt-dlp in Settings.",
 			"missingDependency": "Creelbox could not find FFmpeg or FFprobe. Run setup again or set an FFmpeg location, then retry the download.",
 			"network": "Network error. Check your connection and retry.",
 			"noSubtitles": "This video has no subtitles in the requested languages.",
@@ -1471,13 +1472,13 @@
 				"subtitlesOnly": "This profile queues subtitle files only. Video, audio, SponsorBlock, and media conversion are skipped."
 			},
 			"panel": {
-				"advanced": {
-					"description": "Profiles inherit the global destination unless you set a profile override.",
-					"title": "Advanced options"
-				},
 				"downloadType": {
 					"description": "Choose the primary way you want to download.",
 					"title": "Download type"
+				},
+				"extras": {
+					"description": "The extra files this profile writes, and the parts it skips.",
+					"title": "Extras"
 				},
 				"identity": {
 					"description": "Name and icon shown in Quick Download, Bulk URLs, and profile lists.",
@@ -1487,6 +1488,10 @@
 					"enabledCount_one": "{{count}} enabled",
 					"enabledCount_other": "{{count}} enabled",
 					"title": "Output options"
+				},
+				"saving": {
+					"description": "Where this profile saves, and the name each file takes.",
+					"title": "Where it saves"
 				},
 				"sponsorBlock": {
 					"title": "SponsorBlock"

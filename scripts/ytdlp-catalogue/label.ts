@@ -37,6 +37,7 @@ const KIND_DEFAULTS: Record<FailureKind, {accountHelps: AccountHelps; action: Us
 	botBlock: {accountHelps: 'yes', action: 'signIn'},
 	ipBlock: {accountHelps: 'no', action: 'changeNetwork'},
 	rateLimit: {accountHelps: 'no', action: 'retryLater'},
+	mediaUrlRefused: {accountHelps: 'no', action: 'retryLater'},
 	ageRestricted: {accountHelps: 'yes', action: 'signIn'},
 	unavailable: {accountHelps: 'maybe', action: 'none'},
 	formatUnavailable: {accountHelps: 'no', action: 'chooseAnotherFormat'},

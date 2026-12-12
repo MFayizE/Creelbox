@@ -4,7 +4,7 @@ import {QUEUE_STATUS} from '@shared/schemas.js'
 import type {Disposable, ActiveJob} from '../phases/types.js'
 import {cleanupTempDirByPath} from './cleanup.js'
 
-const RESUMABLE_MEDIA_FAILURES: ReadonlySet<YtDlpErrorKind> = new Set(['chunkTransferFailure', 'network', 'rateLimit', 'postprocessFailure', 'outOfDiskSpace'])
+const RESUMABLE_MEDIA_FAILURES: ReadonlySet<YtDlpErrorKind> = new Set(['chunkTransferFailure', 'network', 'rateLimit', 'postprocessFailure', 'outOfDiskSpace', 'mediaUrlRefused'])
 
 function hasMediaTransferStarted(active: ActiveJob): boolean {
 	return active.mediaDownloadStarted === true || (active.mediaComponentPaths?.length ?? 0) > 0

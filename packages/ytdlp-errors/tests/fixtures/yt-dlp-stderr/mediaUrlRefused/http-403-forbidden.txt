@@ -1,0 +1,3 @@
+[youtube] 1aTt5Ro: Downloading webpage
+[download] Destination: audio.m4a
+ERROR: unable to download video data: HTTP Error 403: Forbidden

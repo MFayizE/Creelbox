@@ -34,6 +34,7 @@ export function buildMockAppApi(options: BuildMockOptions = {}): AppApi {
 		window: {minimize: vi.fn().mockResolvedValue(undefined), maximize: vi.fn().mockResolvedValue(undefined), close: vi.fn().mockResolvedValue(undefined), isMaximized: vi.fn().mockResolvedValue(false), onMaximizedChange: vi.fn().mockReturnValue(() => undefined)},
 		downloads: {
 			probeCancel: vi.fn().mockResolvedValue(undefined),
+			probeCancelOwned: vi.fn().mockResolvedValue(undefined),
 			probe: vi
 				.fn()
 				.mockResolvedValue(

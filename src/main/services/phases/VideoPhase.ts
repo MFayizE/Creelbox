@@ -136,7 +136,9 @@ function hasMediaTransferStarted(active: PhaseContext['active']): boolean {
 // ladder there.
 function canRecoverWithNewSession(result: YtDlpResult, site: Site): boolean {
 	if (!site.needsPotToken) return false
-	return result.kind === 'exit-error' && (result.errorKind === 'network' || result.errorKind === 'chunkTransferFailure')
+	// A refused media URL is the clearest case for a new session: the edge host
+	// keyed to the old identity is exactly what handed back the 403.
+	return result.kind === 'exit-error' && (result.errorKind === 'network' || result.errorKind === 'chunkTransferFailure' || result.errorKind === 'mediaUrlRefused')
 }
 
 // The path yt-dlp printed once the file reached its final place wins over the

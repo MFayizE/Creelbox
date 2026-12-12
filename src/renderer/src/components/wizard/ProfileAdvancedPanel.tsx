@@ -39,13 +39,14 @@ interface ProfileAdvancedPanelProps {
 	onAction: (action: DownloadProfileDraftAction) => void
 }
 
-// The profile editor's Advanced panel: where files go and what they are
-// named, the extra output files, and SponsorBlock.
-export function ProfileAdvancedPanel({draft, validation, commonPaths, globalDestination, globalFilenameTemplate, destinationControls, onAction}: ProfileAdvancedPanelProps): ReactNode {
+// Where a profile's files land: the folder it saves to, the subfolder inside
+// it, and the name each file takes. Its own panel rather than a section of
+// "Advanced options", because it is the part of a profile people come to change.
+export function ProfileSavingPanel({draft, validation, commonPaths, globalDestination, globalFilenameTemplate, destinationControls, onAction}: ProfileAdvancedPanelProps): ReactNode {
 	const {t} = useTranslation()
 
 	return (
-		<Panel title={t('wizard.profileEditor.panel.advanced.title')} description={t('wizard.profileEditor.panel.advanced.description')} className="lg:self-start">
+		<Panel title={t('wizard.profileEditor.panel.saving.title')} description={t('wizard.profileEditor.panel.saving.description')} className="lg:self-start">
 			<FieldGroup className="gap-3">
 				<ProfileDestinationPolicy draft={draft} commonPaths={commonPaths} globalDestination={globalDestination} controls={destinationControls} />
 
@@ -60,7 +61,18 @@ export function ProfileAdvancedPanel({draft, validation, commonPaths, globalDest
 					placeholder={globalFilenameTemplate}
 					testId="profiles-editor-filename-template"
 				/>
+			</FieldGroup>
+		</Panel>
+	)
+}
 
+// What a profile keeps besides the video itself, and the parts it skips.
+export function ProfileExtrasPanel({draft, onAction}: Pick<ProfileAdvancedPanelProps, 'draft' | 'onAction'>): ReactNode {
+	const {t} = useTranslation()
+
+	return (
+		<Panel title={t('wizard.profileEditor.panel.extras.title')} description={t('wizard.profileEditor.panel.extras.description')} className="lg:self-start">
+			<FieldGroup className="gap-3">
 				<ProfileOutputSection draft={draft} onAction={onAction} />
 
 				<ProfileSponsorBlockSection mediaMode={draft.mediaMode} sponsorBlockMode={draft.sponsorBlockMode} sponsorBlockCategories={draft.sponsorBlockCategories} onAction={onAction} />

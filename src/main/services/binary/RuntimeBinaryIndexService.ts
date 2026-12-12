@@ -7,6 +7,17 @@ import type {BinaryManifestSource} from '@shared/schemas.js'
 import type {FfmpegPackageEntry, RuntimeBinaryId, RuntimeBinaryIndex, RuntimeBinaryIndexEntry, RuntimeBinaryManifestEntry} from '@shared/types.js'
 import {downloadText} from './BinaryDownloader.js'
 import {BUNDLED_RUNTIME_BINARY_INDEX} from './BundledRuntimeBinaryIndex.js'
+import {UpstreamYtDlpIndexSource} from './UpstreamYtDlpIndex.js'
+
+// The yt-dlp an index pins for this machine, so the upstream check can tell
+// whether a newer release is worth taking.
+function pinnedYtDlpVersion(index: RuntimeBinaryIndex): string {
+	return index.entries.find(entry => entry.id === 'yt-dlp')?.version ?? ''
+}
+
+function unique(index: RuntimeBinaryIndex, at: number, all: RuntimeBinaryIndex[]): boolean {
+	return all.indexOf(index) === at
+}
 import {RUNTIME_BINARY_INDEX_FILE_NAME, RUNTIME_BINARY_INDEX_PUBLIC_KEY_PEM, RUNTIME_BINARY_INDEX_SIGNATURE_FILE_NAME, RUNTIME_BINARY_INDEX_SIGNATURE_URL, RUNTIME_BINARY_INDEX_URL} from './RuntimeBinaryTrust.js'
 
 const defaultLogger = log.scope('runtime-binary-index')
@@ -44,6 +55,7 @@ export interface RuntimeBinaryIndexServiceOptions {
 	publicKeyPem?: string
 	bundledIndex?: RuntimeBinaryIndex
 	fetchText?: FetchText
+	upstream?: UpstreamYtDlpIndexSource
 	logger?: RuntimeBinaryIndexLogger
 }
 
@@ -104,6 +116,7 @@ export class RuntimeBinaryIndexService implements RuntimeBinaryIndexProvider {
 	private readonly publicKeyPem: string
 	private readonly bundledIndex: RuntimeBinaryIndex
 	private readonly fetchText: FetchText
+	private readonly upstream: UpstreamYtDlpIndexSource
 	private readonly logger: RuntimeBinaryIndexLogger
 	private loaded: Promise<LoadedIndexes> | null = null
 
@@ -120,6 +133,7 @@ export class RuntimeBinaryIndexService implements RuntimeBinaryIndexProvider {
 		this.bundledIndex = options.bundledIndex ?? BUNDLED_RUNTIME_BINARY_INDEX
 		this.fetchText = options.fetchText ?? downloadText
 		this.logger = options.logger ?? defaultLogger
+		this.upstream = options.upstream ?? new UpstreamYtDlpIndexSource(this.manifestDir, this.fetchText, this.logger)
 	}
 
 	async candidatesFor(id: RuntimeBinaryId, signal?: AbortSignal): Promise<RuntimeBinaryManifestEntry[]> {
@@ -183,6 +197,12 @@ export class RuntimeBinaryIndexService implements RuntimeBinaryIndexProvider {
 			}
 			return this.selectIndexes({primary: remote.index, fallbacks: [previous?.index, this.bundledIndex].filter((index): index is RuntimeBinaryIndex => Boolean(index)), source: 'remote'})
 		}
+		// No signed index reached us. Rather than sit on the build this app
+		// shipped with until it stops working, take yt-dlp's own latest release,
+		// which is pinned to the checksums that release publishes.
+		const fallbackPrimary = previous?.index ?? this.bundledIndex
+		const upstream = await this.upstream.load(pinnedYtDlpVersion(fallbackPrimary), signal)
+		if (upstream) return this.selectIndexes({primary: upstream, fallbacks: [fallbackPrimary, this.bundledIndex].filter(unique), source: 'upstream'})
 		if (previous) return this.selectIndexes({primary: previous.index, fallbacks: [this.bundledIndex], source: 'last-known-good'})
 		return this.selectIndexes({primary: this.bundledIndex, fallbacks: [], source: 'bundled'})
 	}

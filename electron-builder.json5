@@ -23,6 +23,10 @@
       "to": "icon-tray.png"
     },
     {
+      "from": "build/icon.png",
+      "to": "icon.png"
+    },
+    {
       "from": "THIRD_PARTY_NOTICES.txt",
       "to": "THIRD_PARTY_NOTICES.txt"
     }

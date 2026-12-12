@@ -9,6 +9,7 @@
 		"geoBlocked": "YTDLP_GEO_BLOCKED",
 		"ipBlock": "YTDLP_IP_BLOCK",
 		"loginRequired": "YTDLP_LOGIN_REQUIRED",
+		"mediaUrlRefused": "YTDLP_MEDIA_URL_REFUSED",
 		"missingDependency": "YTDLP_MISSING_DEPENDENCY",
 		"network": "YTDLP_NETWORK",
 		"noSubtitles": "YTDLP_NO_SUBTITLES",

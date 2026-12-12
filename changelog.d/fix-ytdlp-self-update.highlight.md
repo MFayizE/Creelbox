@@ -1,0 +1,1 @@
+**Creelbox keeps its downloader current.** When no signed index is reachable, it reads yt-dlp's own latest release and pins it to the checksums that release publishes, so the app no longer sits on the build it shipped with while sites move on. A link refused after a good read is retried with a fresh one rather than reported as a network fault.

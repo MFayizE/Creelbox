@@ -40,6 +40,13 @@ export function registerDownloadHandlers(deps: DownloadHandlerDeps): void {
 		probeService.cancelInFlight()
 	})
 
+	// One owner's probe, left alone by the sweep above: the URL screen's look at
+	// a link is cancelled the moment a download is asked for, so it cannot
+	// answer a question the wizard asked in another mode.
+	handleRaw(IPC_CHANNELS.downloadsProbeCancelOwned, (_event, ownerKey: unknown) => {
+		if (typeof ownerKey === 'string' && ownerKey.length > 0) probeService.cancelProbe(ownerKey)
+	})
+
 	handle(IPC_CHANNELS.downloadsStart, startDownloadSchema, async data => {
 		const settings = await settingsStore.get()
 		const validationFailure = getCookiesValidationFailure(settings)
