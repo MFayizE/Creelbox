@@ -35,6 +35,11 @@ const QUEUE_TAB_TIP_VISIBLE_MS = 5_000
 // Selection and focus each draw a ring about 3px beyond the box, arrow keys can
 // put the two on neighbours, and the spacing test asks for 8px of clear air
 // between painted edges.
+//
+// The sheet's rail sets this gap at 6px, and a sheet has no focus state to
+// draw: at 6px, or at the 8px this briefly used, two rings on neighbouring
+// destinations all but touch. The column's width and padding follow the sheet;
+// this one number cannot.
 const RAIL_BUTTON = 'relative size-[42px] shrink-0 flex-none grid place-items-center rounded-rail border-0 bg-transparent text-muted-foreground cursor-pointer [&_svg]:size-5'
 
 export interface ConsoleRailProps {
@@ -76,7 +81,7 @@ export function ConsoleRail({activeTab, queueCue, settingsCue, settingsNudging, 
 	}, [])
 
 	return (
-		<nav ref={railRef} className="console-rail flex w-16 shrink-0 flex-col items-center gap-2 border-e border-border py-3.5" aria-label={t('wizard.tabsNavAria')} data-testid="console-rail">
+		<nav ref={railRef} className="console-rail flex w-16 shrink-0 flex-col items-center gap-4 border-e border-border py-3.5" aria-label={t('wizard.tabsNavAria')} data-testid="console-rail">
 			{/* The mark is the prototype's, and it is not a destination: clicking it
 			    would either do nothing or duplicate Download. It is decoration with a
 			    name, so it is hidden from the reading order. */}
