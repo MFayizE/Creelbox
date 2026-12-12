@@ -167,9 +167,10 @@ body {
 	}
 }
 
-/* ── Icon tile: a small chip on the brand tint. Aurora lights it (tinted
-   radials, a top highlight, a soft glow ring); without tints it stays a flat
-   brand-tinted square. */
+/* ── Icon tile: a small chip on the brand tint. The tint, highlight and glow
+   tokens it reads are all `transparent` in the one style the app ships, so it
+   renders as a flat brand-tinted square; the tokens stay because the style
+   contract declares them. */
 @utility icon-tile {
 	position: relative;
 	overflow: hidden;

@@ -1,0 +1,1 @@
+Every README leads with a hero banner again, rendered under this brand from this fork's own screenshots and icon rather than inherited from upstream. A locale with no screenshots of its own uses the English ones, which is what the README build already did.

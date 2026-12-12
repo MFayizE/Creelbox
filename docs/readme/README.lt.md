@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="../../build/banners/lt-7910bd9aed.jpg" alt="Įklijuokite nuorodą arba tiesiog naršykite. Creelbox URL ekranas ir integruota naršyklė su vykstančiu atsisiuntimu." width="1200" />
 
 # Creelbox
 
@@ -54,7 +55,7 @@ Jei Creelbox taupo jūsų laiką, ⭐ padės kitiems ją rasti.
 
 Vieną kartą prisijunkite prie kiekvienos svetainės, kad atsisiųstumėte paskyrai prieinamą turinį, įskaitant privačius vaizdo įrašus ir sąrašus „Žiūrėti vėliau“ bei „Patikę vaizdo įrašai“. Slapukų eksportuoti nereikia. [Daugiau apie Naršymą](#why-explore).
 
-_Paskutinį kartą atnaujinta: 2026-12-11._
+_Paskutinį kartą atnaujinta: 2026-12-12._
 
 > 🌐 Šis vertimas parengtas padedant DI. [Angliškas README](../../README.md) yra pagrindinis šaltinis. Radote klaidą? [Atverkite PR](../../../../pulls).
 
@@ -510,6 +511,8 @@ Turite funkcijos idėją? [Pateikite prašymą](../../../../issues) — bendruom
 ---
 
 ## <a id="support"></a>💖 Paremkite Creelbox
+
+
 
 ---
 

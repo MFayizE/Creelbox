@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="../../build/banners/zh-025189c46c.jpg" alt="粘贴链接，或随意浏览。Creelbox 的网址界面和内置浏览器，正在进行下载。" width="1200" />
 
 # Creelbox
 
@@ -54,7 +55,7 @@
 
 在某个网站登录一次，即可下载你的账号有权访问的内容，包括私享视频、“稍后观看”和“赞过的视频”列表。无需导出 Cookie。[进一步了解探索](#why-explore)。
 
-_最后更新：2026-12-11。_
+_最后更新：2026-12-12。_
 
 > 🌐 这是 AI 辅助翻译。[英文 README](../../README.md) 是真实来源。发现错误？欢迎 [提交 PR](../../../../pulls)。
 
@@ -510,6 +511,8 @@ yt-dlp 在启动时自动更新，YouTube 一旦发生变化，Creelbox 会及�
 ---
 
 ## <a id="support"></a>💖 支持 Creelbox
+
+
 
 ---
 

@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="../../build/banners/lv-9f8bcc6bb4.jpg" alt="Ielīmējiet saiti vai vienkārši pārlūkojiet. Creelbox URL ekrāns un iebūvētais pārlūks ar notiekošu lejupielādi." width="1200" />
 
 # Creelbox
 
@@ -54,7 +55,7 @@ Ja Creelbox ietaupa jūsu laiku, ⭐ palīdz citiem to atrast.
 
 Vienreiz pierakstieties katrā vietnē, lai lejupielādētu jūsu kontam pieejamu saturu, tostarp privātos videoklipus un sarakstus Skatīties vēlāk un Videoklipi, kas patīk. Sīkfaili nav jāeksportē. [Vairāk par Izpēti](#why-explore).
 
-_Pēdējo reizi atjaunināts: 2026-12-11._
+_Pēdējo reizi atjaunināts: 2026-12-12._
 
 > 🌐 Šis tulkojums tapis ar mākslīgā intelekta atbalstu. [Angļu valodas README](../../README.md) ir primārais avots. Atradāt kļūdu? [Atveriet PR](../../../../pulls).
 
@@ -510,6 +511,8 @@ Ir ideja par iespēju? [Atveriet pieprasījumu](../../../../issues) — kopienas
 ---
 
 ## <a id="support"></a>💖 Atbalstiet Creelbox
+
+
 
 ---
 

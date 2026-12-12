@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="../../build/banners/fi-dfb2d3efd0.jpg" alt="Liitä linkki tai selaa vain. Creelboxn URL-näkymä ja sisäänrakennettu selain, jossa lataus on käynnissä." width="1200" />
 
 # Creelbox
 
@@ -54,7 +55,7 @@ Jos Creelbox säästää aikaasi, ⭐ auttaa muita löytämään sen.
 
 Kirjaudu kerran kullekin sivustolle ladataksesi sisältöä, johon tililläsi on pääsy, kuten yksityisiä videoita sekä Katso myöhemmin- ja Tykätyt videot -listoja. Evästeitä ei tarvitse viedä. [Lisätietoja Tutki-välilehdestä](#why-explore).
 
-_Päivitetty viimeksi: 2026-12-11._
+_Päivitetty viimeksi: 2026-12-12._
 
 > 🌐 Tämä käännös on tehty tekoälyn avulla. [Englanninkielinen README](../../README.md) on ensisijainen lähde. Löysitkö virheen? [Avaa PR](../../../../pulls).
 
@@ -510,6 +511,8 @@ Onko sinulla ominaisuusideaa? [Avaa pyyntö](../../../../issues) — yhteisön p
 ---
 
 ## <a id="support"></a>💖 Tue Creelboxa
+
+
 
 ---
 

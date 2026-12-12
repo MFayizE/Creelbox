@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="../../build/banners/cs-690f6f7835.jpg" alt="Vložte odkaz nebo jen procházejte web. Obrazovka pro zadání URL a vestavěný prohlížeč aplikace Creelbox s probíhajícím stahováním." width="1200" />
 
 # Creelbox
 
@@ -54,7 +55,7 @@ Pokud vám Creelbox šetří čas, ⭐ pomůže ostatním ho najít.
 
 Přihlaste se jednou na každém webu a stahujte obsah, ke kterému má váš účet přístup, včetně soukromých videí a seznamů Podívat se později a Označeno „To se mi líbí“. Export cookies není potřeba. [Více o Procházení](#why-explore).
 
-_Poslední aktualizace: 2026-12-11._
+_Poslední aktualizace: 2026-12-12._
 
 > 🌐 Tento překlad vznikl za pomoci AI. [Anglické README](../../README.md) je nadřazeným zdrojem. Našli jste chybu? [Otevřete PR](../../../../pulls).
 
@@ -510,6 +511,8 @@ Máte nápad na funkci? [Otevřete požadavek](../../../../issues) — názory k
 ---
 
 ## <a id="support"></a>💖 Podpořte Creelbox
+
+
 
 ---
 

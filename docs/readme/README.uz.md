@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="../../build/banners/uz-329bda2d4c.jpg" alt="Havolani joylashtiring yoki shunchaki saytlarni ko'rib chiqing. Creelbox dasturining URL ekrani va o'rnatilgan brauzeri, yuklab olish davom etmoqda." width="1200" />
 
 # Creelbox
 
@@ -54,7 +55,9 @@ Agar Creelbox vaqtingizni tejasa, ⭐ boshqalarga topishga yordam beradi.
 
 Hisobingizga ruxsat etilgan kontentni, jumladan, shaxsiy videolaringiz va “Keyinroq ko'rish” hamda “Yoqtirgan videolar” ro'yxatlarini yuklab olish uchun har bir saytga bir marta kiring. Cookie fayllarini eksport qilish shart emas. [Kashfiyot haqida ko'proq](#why-explore).
 
-_Oxirgi yangilanish: 2026-12-11._
+_Oxirgi yangilanish: 2026-12-12._
+
+
 
 ---
 
@@ -508,6 +511,8 @@ Xayyolizda xususiyat bormi? [So'rov yuboring](../../../../issues) — jamiyat is
 ---
 
 ## <a id="support"></a>💖 Creelbox'ni qo'llab-quvvatlash
+
+
 
 ---
 

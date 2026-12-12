@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="../../build/banners/om-18f54e1635.jpg" alt="Geessituu maxxansi, yookaan salphaatti daawwadhu. Iskiriinii URL fi ilaalaa keessaa Creelbox, buufanni adeemaa jiru waliin." width="1200" />
 
 # Creelbox
 
@@ -54,7 +55,9 @@ Creelbox yeroo si oolfate, ⭐ tokko kan biroo argachuu isaaniif gargaara.
 
 Qabiyyee akkaawuntiin kee argachuu danda'u buufachuuf marsariitii tokkoon tokkootti al tokko seeni — viidiyoowwan dhuunfaa kee fi tarreewwan “Booda ilaali” fi “Viidiyoowwan ati jaalatte” dabalatee. Kuukkii alatti baasuun hin barbaachisu. [Waa'ee Daawwannaa bal'inaan](#why-explore).
 
-_Yeroo dhumaa haaromfame: 2026-12-11._
+_Yeroo dhumaa haaromfame: 2026-12-12._
+
+
 
 ---
 
@@ -508,6 +511,8 @@ Amala yaaddetee jirtaa? [Gaaffii bani](../../../../issues) — galchiin hawaasaa
 ---
 
 ## <a id="support"></a>💖 Creelbox Deggeri
+
+
 
 ---
 

@@ -89,12 +89,21 @@ try {
   const page = await context.newPage();
   for (const {code, strings} of LOCALES) {
     const sources = new Set(['readme-src/banner.html', 'readme-src/banners.mjs', 'src/renderer/src/assets/App-icon-HQ.png']);
-    for (const name of ['Main', 'Explore-browsing']) {
-      const file = `build/screenshots/${code}/${name}-screenshot.webp`;
-      if (!existsSync(path.join(ROOT, file))) throw new Error(`${code}: missing ${file}; run screenshots:readme`);
-      sources.add(file);
-    }
-    sources.add(`build/screenshots/${code}/Download-row.webp`);
+    // A locale that has no screenshots of its own uses the English ones, which
+    // is what the README build does with the same files. Refusing to draw any
+    // banner until all fifty locales have been shot meant no locale had one,
+    // English included.
+    const shot = (name) => {
+      const own = `build/screenshots/${code}/${name}`;
+      if (existsSync(path.join(ROOT, own))) return own;
+      const fallback = `build/screenshots/en/${name}`;
+      if (!existsSync(path.join(ROOT, fallback))) throw new Error(`${code}: missing ${own} and ${fallback}; run screenshots:readme`);
+      return fallback;
+    };
+    const mainShot = shot('Main-screenshot.webp');
+    const exploreShot = shot('Explore-browsing-screenshot.webp');
+    const rowShot = shot('Download-row.webp');
+    for (const file of [mainShot, exploreShot, rowShot]) sources.add(file);
     const font = SCRIPT_FONTS[code] ?? 'noto-sans';
     const family = font === 'poppins' ? 'Poppins' : FONT_FAMILIES[font];
     if (!family) throw new Error(`${code}: missing font family`);
@@ -105,9 +114,9 @@ try {
       .replace('{{FONT_CSS}}', fontsFor(code, sources)).replace('{{FAMILY}}', `${SCRIPT_FONTS[code] ? `"${family}", Poppins` : `Poppins, "${family}"`}, sans-serif`)
       .replace('{{MASCOT}}', url('src/renderer/src/assets/App-icon-HQ.png'))
       .replace('{{HEAD}}', `${escapeHtml(first)}<br><em>${escapeHtml(second)}</em>`)
-      .replace('{{URL_SHOT}}', url(`build/screenshots/${code}/Main-screenshot.webp`))
-      .replace('{{EXPLORE_SHOT}}', url(`build/screenshots/${code}/Explore-browsing-screenshot.webp`))
-      .replace('{{ROW_SHOT}}', url(`build/screenshots/${code}/Download-row.webp`));
+      .replace('{{URL_SHOT}}', url(mainShot))
+      .replace('{{EXPLORE_SHOT}}', url(exploreShot))
+      .replace('{{ROW_SHOT}}', url(rowShot));
     const file = path.join(work, `${code}.html`);
     writeFileSync(file, html);
     await page.goto(pathToFileURL(file).href);

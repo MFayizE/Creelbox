@@ -459,5 +459,5 @@ export const en = {
   tos_note:
     "Creelbox is a tool for personal, private use only. You are solely responsible for ensuring your downloads comply with YouTube's [Terms of Service](https://www.youtube.com/t/terms) and the copyright laws of your jurisdiction. Do not use Creelbox to download, reproduce, or distribute content you do not have the right to use. The developers are not liable for any misuse.",
   footer_credit:
-    'GPLv3 · Made with care by <a href="https://github.com/MFayizE">@MFayizE</a>',
+    'GPLv3 · Forked with care by <a href="https://github.com/MFayizE">@MFayizE</a> from <a href="https://github.com/Arroxy/Arroxy">Arroxy</a> by Antonio Orionus',
 };

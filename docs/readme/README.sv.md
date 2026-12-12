@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="../../build/banners/sv-2fc8b481e6.jpg" alt="Klistra in en länk eller surfa bara. Creelboxs URL-vy och inbyggda webbläsare, med en pågående hämtning." width="1200" />
 
 # Creelbox
 
@@ -54,7 +55,7 @@ Om Creelbox sparar tid åt dig hjälper en ⭐ andra att hitta det.
 
 Logga in en gång på varje webbplats för att hämta innehåll som ditt konto har tillgång till — inklusive privata videor och listorna Titta senare och Gillade videor. Du behöver inte exportera cookies. [Mer om Utforska](#why-explore).
 
-_Senast uppdaterad: 2026-12-11._
+_Senast uppdaterad: 2026-12-12._
 
 > 🌐 Den här översättningen har tagits fram med hjälp av AI. Den [engelska README-filen](../../README.md) är den överordnade källan. Hittat ett fel? [Öppna en PR](../../../../pulls).
 
@@ -510,6 +511,8 @@ Har du en funktion i åtanke? [Öppna en förfrågan](../../../../issues) — in
 ---
 
 ## <a id="support"></a>💖 Stöd Creelbox
+
+
 
 ---
 

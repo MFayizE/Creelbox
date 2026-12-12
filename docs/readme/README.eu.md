@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="../../build/banners/eu-284227c6a0.jpg" alt="Itsatsi esteka bat edo, besterik gabe, nabigatu. Creelbox-ren URL pantaila eta nabigatzaile integratua, deskarga bat abian dela." width="1200" />
 
 # Creelbox
 
@@ -54,7 +55,7 @@ Creelbox-k denbora aurrezten badizu, ⭐ batek besteei aurkitzen laguntzen die.
 
 Hasi saioa behin gune bakoitzean zure kontuak atzi dezakeen edukia deskargatzeko, bideo pribatuak eta Geroago ikusteko eta Gustuko dituzun bideoak zerrendak barne. Ez dago cookie-ak esportatu beharrik. [Esploraturi buruz gehiago](#why-explore).
 
-_Azken eguneratzea: 2026-12-11._
+_Azken eguneratzea: 2026-12-12._
 
 > 🌐 Itzulpen hau adimen artifizialaren laguntzaz egin da. [README ingelesa](../../README.md) da iturri nagusia. Akatsen bat aurkitu duzu? [Ireki PR bat](../../../../pulls).
 
@@ -510,6 +511,8 @@ Eginbide baten ideia duzu? [Ireki eskaera bat](../../../../issues) — komunitat
 ---
 
 ## <a id="support"></a>💖 Lagundu Creelbox
+
+
 
 ---
 
