@@ -32,6 +32,10 @@ export function createUrlPeekSlice(set: SetState, get: GetState): UrlPeekSlice {
 			peekToken += 1
 			if (peekTimer) clearTimeout(peekTimer)
 			peekTimer = null
+			// A look already with yt-dlp is stopped too, not just one still
+			// waiting on the debounce: left running it answers after the user has
+			// moved on, and the wizard's own probe has to queue behind it.
+			void window.appApi.downloads.probeCancelOwned?.(PEEK_KEY)
 			set({urlPeek: EMPTY_URL_PEEK})
 		},
 

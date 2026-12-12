@@ -3,6 +3,17 @@ import {AUTO_RETRY_BACKOFF_MS, autoRetryDelayMs, decideAutoRetry} from '@shared/
 import type {YtDlpErrorKind} from '@shared/types.js'
 
 describe('decideAutoRetry', () => {
+	// A refused media link is the one failure the app creates for itself: the
+	// signed URL expired between extraction and fetch, and the retry re-extracts.
+	it('retries a refused media link, which comes back with a fresh URL', () => {
+		expect(decideAutoRetry('mediaUrlRefused', 0, 2)).toEqual({retry: true, attempt: 1, delayMs: AUTO_RETRY_BACKOFF_MS[0]})
+	})
+
+	it('still leaves the walls and the full disk alone', () => {
+		expect(decideAutoRetry('botBlock', 0, 2).retry).toBe(false)
+		expect(decideAutoRetry('outOfDiskSpace', 0, 2).retry).toBe(false)
+	})
+
 	it('never retries when the setting is off', () => {
 		expect(decideAutoRetry('network', 0, 0).retry).toBe(false)
 	})

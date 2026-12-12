@@ -21,7 +21,10 @@ import type {YtDlpErrorKind} from './types.js'
 //     phase drops the probe's info-json after a failure), so a queue retry
 //     would relaunch the same command, and waiting does not change which
 //     formats a player client lists.
-const AUTO_RETRY_ERROR_KINDS: ReadonlySet<YtDlpErrorKind> = new Set(['network', 'chunkTransferFailure', 'postprocessFailure', 'rateLimit'])
+//   - mediaUrlRefused is included: the link yt-dlp was handed had expired or
+//     was refused, and a retry re-extracts (the media phase drops the probe's
+//     info-json after a failure), so the next attempt asks for a fresh one.
+const AUTO_RETRY_ERROR_KINDS: ReadonlySet<YtDlpErrorKind> = new Set(['network', 'chunkTransferFailure', 'postprocessFailure', 'rateLimit', 'mediaUrlRefused'])
 
 // Backoff before each attempt, indexed by retries already consumed. Growing
 // delays give a rate-limit window time to roll over; the last entry repeats

@@ -337,7 +337,7 @@ export type DependencyFailureKind = z.infer<typeof dependencyFailureKindSchema>
 export const DEPENDENCY_FAILURE_KINDS = dependencyFailureKindSchema.options
 
 // Where the binary manifest a warmup used came from.
-export const binaryManifestSourceSchema = z.enum(['local', 'remote', 'last-known-good', 'bundled'])
+export const binaryManifestSourceSchema = z.enum(['local', 'remote', 'upstream', 'last-known-good', 'bundled'])
 export type BinaryManifestSource = z.infer<typeof binaryManifestSourceSchema>
 
 export const closeBehaviorSchema = z.enum(['ask', 'tray', 'quit'])

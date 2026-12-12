@@ -445,6 +445,9 @@ export function installBrowserMock(): void {
 			probeCancel: async () => {
 				/* no-op in browser */
 			},
+			probeCancelOwned: async () => {
+				/* no-op in browser */
+			},
 			probe: async input => {
 				const result = await probeMock(input)
 				return knobs.showcase && result.ok ? {ok: true, data: showcaseProbe(result.data)} : result

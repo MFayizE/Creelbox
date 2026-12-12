@@ -11,6 +11,7 @@ export const IPC_CHANNELS = {
 	downloadsResume: 'downloads:resume',
 	downloadsProbe: 'downloads:probe',
 	downloadsProbeCancel: 'downloads:probeCancel',
+	downloadsProbeCancelOwned: 'downloads:probeCancelOwned',
 	downloadsProbeProgress: 'downloads:probeProgress',
 	chooseFolder: 'dialog:chooseFolder',
 	chooseFile: 'dialog:chooseFile',
