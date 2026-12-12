@@ -29,7 +29,7 @@ const HDR_LABEL_KEYS = {auto: 'hdrPreference.auto', sdr: 'hdrPreference.sdr', hd
 export function BehaviorSettingsPanel(): ReactNode {
 	const {t} = useTranslation()
 	return (
-		<Panel title={t('wizard.url.settings.behaviorHeading')} description={t('wizard.url.settings.behaviorDescription')}>
+		<Panel testId="behavior-settings-section" title={t('wizard.url.settings.behaviorHeading')} description={t('wizard.url.settings.behaviorDescription')}>
 			<FieldGroup className="gap-4">
 				<LimitRateField />
 				<DownloadTransferFields />

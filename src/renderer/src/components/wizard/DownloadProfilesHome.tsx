@@ -63,9 +63,9 @@ function downloadGuidance({activeProfileName, hasActiveDownloads, hasInput, inpu
 // extra rem; Explore is a browser and takes the whole window.
 const TAB_MAX_WIDTH: Record<ProfilesTab, string> = {download: 'max-w-6xl', explore: 'max-w-none', queue: 'max-w-[120rem]', profiles: 'max-w-[92rem]', settings: 'max-w-[92rem]'}
 
-// Explore's browser and the Downloads table fill the remaining height; the
-// other tabs size to their content.
-const FILLS_HEIGHT: ReadonlySet<ProfilesTab> = new Set<ProfilesTab>(['explore', 'queue'])
+// Explore's browser, the Downloads table and Settings fill the remaining
+// height; the other tabs size to their content.
+const FILLS_HEIGHT: ReadonlySet<ProfilesTab> = new Set<ProfilesTab>(['explore', 'queue', 'settings'])
 
 export function DownloadProfilesHome(): ReactNode {
 	const {t} = useTranslation()
@@ -123,7 +123,7 @@ export function DownloadProfilesHome(): ReactNode {
 								profilesPrefs={profilesPrefs}
 							/>
 						</TabsContent>
-						<TabsContent value="settings">
+						<TabsContent value="settings" className="flex min-h-0 flex-col">
 							<DownloadProfilesSettingsTab />
 						</TabsContent>
 					</div>

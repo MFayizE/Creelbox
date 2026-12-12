@@ -243,5 +243,5 @@ finished app, banners need screenshots, and translated READMEs need banners.
 | Defect | Where | Step |
 |---|---|---|
 | Every button loses its focus marker under forced colours | `button.variants.ts` | E1 |
-| `--color-status-info` is defined nowhere, so `.explore-new-dot` renders transparent | `styles.css` | C4 |
+| ~~`--color-status-info` is defined nowhere, so `.explore-new-dot` renders transparent~~ fixed in C4: it names `--color-info` now | `styles.css` | done |
 | The full browser sweep is not in CI | `.github/workflows` | with E2 |

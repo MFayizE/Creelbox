@@ -1,8 +1,10 @@
 import {useRef, useState, type KeyboardEvent, type ReactNode} from 'react'
 import {useTranslation} from 'react-i18next'
+import {Globe, Lock, ShieldOff} from 'lucide-react'
 import type {ExploreSearchEngine} from '@shared/schemas.js'
 import {exploreSearchEngineName} from '@shared/sites/exploreSearch.js'
-import {Input} from '../ui/input.js'
+import {InputGroup, InputGroupAddon, InputGroupInput} from '../ui/input-group.js'
+import {Hint} from '../shared/Hint.js'
 
 interface ExploreAddressBarProps {
 	// The page's address, shown whenever the user is not editing.
@@ -52,36 +54,66 @@ export function ExploreAddressBar({url, searchEngine, onSubmit, onEdit}: Explore
 		}
 	}
 
+	const scheme = schemeOf(url)
+	const {Icon, key, tone} = SCHEME_MARK[scheme]
+
 	return (
-		<Input
-			value={draft ?? url}
-			placeholder={t('explore.toolbar.addressPlaceholder', {engine: exploreSearchEngineName(searchEngine)})}
-			aria-label={t('explore.toolbar.addressAria')}
-			dir="ltr"
-			spellCheck={false}
-			autoComplete="off"
-			enterKeyHint="go"
-			onFocus={event => {
-				keepSelectionRef.current = true
-				setDraft(url)
-				event.currentTarget.select()
-			}}
-			onMouseUp={event => {
-				if (!keepSelectionRef.current) return
-				keepSelectionRef.current = false
-				event.preventDefault()
-			}}
-			onBlur={() => {
-				keepSelectionRef.current = false
-				setDraft(null)
-			}}
-			onChange={event => {
-				setDraft(event.target.value)
-				onEdit()
-			}}
-			onKeyDown={onKeyDown}
-			className="h-7 min-w-16 flex-1 basis-40 font-mono text-xs text-muted-foreground focus:text-foreground md:text-xs"
-			data-testid="explore-address"
-		/>
+		// The address is a pill with its scheme on the lead edge: an unencrypted
+		// page is worth noticing before typing into it, and "http" at the start of
+		// a long address is not something anyone reads.
+		<InputGroup className="h-7 min-w-24 flex-1 basis-40">
+			<InputGroupAddon align="inline-start">
+				<Hint label={t(key)}>
+					<span className={tone} data-testid="explore-address-scheme" data-scheme={scheme}>
+						<Icon aria-hidden className="size-3.5" />
+						<span className="sr-only">{t(key)}</span>
+					</span>
+				</Hint>
+			</InputGroupAddon>
+			<InputGroupInput
+				value={draft ?? url}
+				placeholder={t('explore.toolbar.addressPlaceholder', {engine: exploreSearchEngineName(searchEngine)})}
+				aria-label={t('explore.toolbar.addressAria')}
+				dir="ltr"
+				spellCheck={false}
+				autoComplete="off"
+				enterKeyHint="go"
+				onFocus={event => {
+					keepSelectionRef.current = true
+					setDraft(url)
+					event.currentTarget.select()
+				}}
+				onMouseUp={event => {
+					if (!keepSelectionRef.current) return
+					keepSelectionRef.current = false
+					event.preventDefault()
+				}}
+				onBlur={() => {
+					keepSelectionRef.current = false
+					setDraft(null)
+				}}
+				onChange={event => {
+					setDraft(event.target.value)
+					onEdit()
+				}}
+				onKeyDown={onKeyDown}
+				className="font-mono text-xs text-muted-foreground focus:text-foreground md:text-xs"
+				data-testid="explore-address"
+			/>
+		</InputGroup>
 	)
+}
+
+type AddressScheme = 'secure' | 'insecure' | 'none'
+
+const SCHEME_MARK = {secure: {Icon: Lock, key: 'explore.toolbar.scheme.secure', tone: 'text-subtle-foreground'}, insecure: {Icon: ShieldOff, key: 'explore.toolbar.scheme.insecure', tone: 'text-warning'}, none: {Icon: Globe, key: 'explore.toolbar.scheme.none', tone: 'text-subtle-foreground'}} as const satisfies Record<
+	AddressScheme,
+	{Icon: typeof Lock; key: string; tone: string}
+>
+
+// Only the two schemes a page can be served over are judged; anything else
+// (about:, a blank bar) is neither safe nor unsafe to say so about.
+function schemeOf(url: string): AddressScheme {
+	if (url.startsWith('https://')) return 'secure'
+	return url.startsWith('http://') ? 'insecure' : 'none'
 }

@@ -23,6 +23,8 @@ export interface SectionNavProps<T extends string> {
 	label: string
 	// The small uppercase caption above the list. Omit for no caption.
 	heading?: string
+	// What the current item is: a step of a flow, or a place in the screen.
+	currentAs?: 'step' | 'page'
 	testId?: string
 	className?: string
 }
@@ -35,7 +37,7 @@ export interface SectionNavProps<T extends string> {
 // what makes a long list usable from the keyboard. The handler sits on each
 // button rather than the `nav`, because keys only reach something focusable,
 // and a listener on a non-interactive container is a genuine a11y smell.
-export function SectionNav<T extends string>({items, current, onSelect, label, heading, testId, className}: SectionNavProps<T>): ReactNode {
+export function SectionNav<T extends string>({items, current, onSelect, label, heading, currentAs = 'step', testId, className}: SectionNavProps<T>): ReactNode {
 	const onKeyDown = useCallback((event: KeyboardEvent<HTMLElement>) => {
 		const keys = ['ArrowDown', 'ArrowUp', 'Home', 'End']
 		if (!keys.includes(event.key)) return
@@ -62,7 +64,7 @@ export function SectionNav<T extends string>({items, current, onSelect, label, h
 						variant="ghost"
 						data-section-nav-item=""
 						data-done={item.done ? '' : undefined}
-						aria-current={isCurrent ? 'step' : undefined}
+						aria-current={isCurrent ? currentAs : undefined}
 						disabled={item.disabled}
 						onKeyDown={onKeyDown}
 						onClick={() => onSelect(item.value)}

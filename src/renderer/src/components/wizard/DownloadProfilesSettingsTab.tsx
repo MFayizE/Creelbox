@@ -1,9 +1,10 @@
-import {useEffect, type ReactNode} from 'react'
+import {useCallback, useEffect, useRef, useState, type ReactNode} from 'react'
 import {useShallow} from 'zustand/react/shallow'
 import {useTranslation} from 'react-i18next'
+import {Keyboard, Palette, Compass, SlidersHorizontal, TextCursorInput, type LucideIcon} from 'lucide-react'
 import {useAppStore} from '../../store/useAppStore.js'
 import type {AdvancedSettingsTarget} from '../../store/types.js'
-import {Card} from '../ui/card.js'
+import {SectionNav} from '../console/SectionNav.js'
 import {Field, FieldContent, FieldDescription, FieldGroup, FieldLabel, FieldTitle} from '../ui/field.js'
 import {InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput} from '../ui/input-group.js'
 import {SettingSwitch} from '../shared/SettingSwitch.js'
@@ -17,24 +18,99 @@ import {AppPreferencesPanel} from '../system/AppPreferencesPanel.js'
 
 const ADVANCED_SETTINGS_TARGET_TEST_IDS: Record<AdvancedSettingsTarget, string> = {cookies: 'cookies-source', network: 'network-pacing-section', hotkey: 'hotkey-section'}
 
+// The sections in the order the screen lists them; the nav is this list, and so
+// is the scroll spy, so neither can fall out of step with what is on screen. The
+// nav names each in a word or two, where the section's own heading has room to
+// say more -- a truncated nav is worse than a short one.
+const SECTIONS = [
+	{value: 'appearance', testId: 'app-preferences-section', labelKey: 'settings.nav.appearance', icon: Palette},
+	{value: 'input', testId: 'input-settings-section', labelKey: 'settings.nav.input', icon: TextCursorInput},
+	{value: 'explore', testId: 'explore-settings', labelKey: 'settings.nav.explore', icon: Compass},
+	{value: 'hotkey', testId: 'hotkey-section', labelKey: 'settings.nav.hotkey', icon: Keyboard},
+	{value: 'behavior', testId: 'behavior-settings-section', labelKey: 'settings.nav.behavior', icon: SlidersHorizontal}
+] as const satisfies readonly {value: string; testId: string; labelKey: string; icon: LucideIcon}[]
+
+type SettingsSection = (typeof SECTIONS)[number]['value']
+
 export function DownloadProfilesSettingsTab(): ReactNode {
 	const {t} = useTranslation()
+	const scrollportRef = useRef<HTMLDivElement>(null)
 	useAdvancedSettingsAutoScroll()
+	const {current, goTo} = useSectionSpy(scrollportRef)
+
 	return (
-		<Card variant="glass" className="mx-auto w-full max-w-2xl gap-4 px-4" data-testid="profiles-settings-tab">
-			<AppPreferencesPanel />
+		<section className="console-two grid min-h-0 w-full flex-1" data-testid="profiles-settings-tab">
+			<SectionNav label={t('settings.nav.label')} heading={t('settings.nav.heading')} currentAs="page" testId="settings-sections" current={current} onSelect={goTo} items={SECTIONS.map(section => ({value: section.value, label: t(section.labelKey), icon: section.icon}))} />
+			<div ref={scrollportRef} className="min-h-0 overflow-y-auto px-4 py-3" data-testid="settings-scrollport">
+				<div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
+					<AppPreferencesPanel />
 
-			<InputSettingsPanel />
+					<InputSettingsPanel />
 
-			<ExploreSettingsPanel />
+					<ExploreSettingsPanel />
 
-			<Panel testId="hotkey-section" title={t('wizard.url.hotkey.sectionTitle')} description={t('wizard.url.hotkey.sectionDescription')}>
-				<HotkeySettingsSection />
-			</Panel>
+					<Panel testId="hotkey-section" title={t('wizard.url.hotkey.sectionTitle')} description={t('wizard.url.hotkey.sectionDescription')}>
+						<HotkeySettingsSection />
+					</Panel>
 
-			<BehaviorSettingsPanel />
-		</Card>
+					<BehaviorSettingsPanel />
+				</div>
+			</div>
+		</section>
 	)
+}
+
+// Which section the nav marks, and what clicking one does. The mark follows the
+// scroll rather than the last click: a click that lands near the foot of the
+// screen cannot scroll its section to the top, and a nav that then claimed it
+// was there would be lying about where the reader is.
+function useSectionSpy(scrollportRef: {current: HTMLDivElement | null}): {current: SettingsSection; goTo: (value: SettingsSection) => void} {
+	const [current, setCurrent] = useState<SettingsSection>('appearance')
+
+	const sync = useCallback(() => {
+		const scrollport = scrollportRef.current
+		if (!scrollport) return
+		const top = scrollport.getBoundingClientRect().top
+		// The last section whose heading has reached the top of the scrollport;
+		// the first one wins until any has, so the nav is never blank.
+		let reached: SettingsSection = SECTIONS[0].value
+		for (const section of SECTIONS) {
+			const element = scrollport.querySelector(`[data-testid="${section.testId}"]`)
+			if (element && element.getBoundingClientRect().top - top <= 12) reached = section.value
+		}
+		setCurrent(reached)
+	}, [scrollportRef])
+
+	useEffect(() => {
+		const scrollport = scrollportRef.current
+		if (!scrollport) return
+		let frame = 0
+		const onScroll = (): void => {
+			cancelAnimationFrame(frame)
+			frame = requestAnimationFrame(sync)
+		}
+		sync()
+		scrollport.addEventListener('scroll', onScroll, {passive: true})
+		return () => {
+			cancelAnimationFrame(frame)
+			scrollport.removeEventListener('scroll', onScroll)
+		}
+	}, [scrollportRef, sync])
+
+	const goTo = useCallback(
+		(value: SettingsSection) => {
+			const scrollport = scrollportRef.current
+			const section = SECTIONS.find(candidate => candidate.value === value)
+			const element = section ? scrollport?.querySelector(`[data-testid="${section.testId}"]`) : null
+			if (!scrollport || !(element instanceof HTMLElement)) return
+			// `scrollIntoView` would scroll every ancestor too, moving the whole screen.
+			scrollport.scrollTo({top: scrollport.scrollTop + element.getBoundingClientRect().top - scrollport.getBoundingClientRect().top, behavior: 'smooth'})
+			setCurrent(value)
+		},
+		[scrollportRef]
+	)
+
+	return {current, goTo}
 }
 
 // A request to open the advanced settings at a target scrolls that section into
@@ -57,7 +133,7 @@ function InputSettingsPanel(): ReactNode {
 	const {t} = useTranslation()
 	const {settings, setClipboardWatchEnabled} = useAppStore(useShallow(state => ({settings: state.settings, setClipboardWatchEnabled: state.setClipboardWatchEnabled})))
 	return (
-		<Panel title={t('wizard.url.settings.inputHeading')} description={t('wizard.url.advanced')}>
+		<Panel testId="input-settings-section" title={t('wizard.url.settings.inputHeading')} description={t('wizard.url.advanced')}>
 			<FieldGroup className="gap-4">
 				<SettingSwitch id="profiles-settings-clipboard" label={t('wizard.url.clipboard.toggle')} description={t('wizard.url.clipboard.toggleDescription')} checked={settings?.common?.clipboardWatchEnabled ?? false} onCheckedChange={checked => void setClipboardWatchEnabled(checked)} />
 

@@ -358,9 +358,8 @@ body {
 }
 /* Lit while anything is queued or running, grey when the app is at rest. A
    colour alone would be the only signal, so the strip says it in words too.
-   Deliberately not --color-status-info, which the Explore "New" dot above
-   also names: that custom property is defined nowhere, so it resolves to
-   nothing. Left alone here -- it is a separate bug, not this change's. */
+   The accent, not --color-info: in the dark scheme they are the same hue, and
+   in the light one this dot is a brand mark rather than a notice. */
 .console-status-dot {
 	background: var(--primary);
 }
@@ -459,6 +458,22 @@ body {
 	}
 }
 
+/* Settings: its sections down the inside edge, the sections themselves beside
+   them. Below 900px the nav folds away and the sections run on, each under its
+   own heading, which is navigation enough at that width. */
+.console-two {
+	grid-template-columns: 208px minmax(0, 1fr);
+	min-height: 0;
+}
+@media (width < 900px) {
+	.console-two {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.console-two > .console-nav {
+		display: none;
+	}
+}
+
 .console-split {
 	grid-template-columns: minmax(0, 1fr) 348px;
 	min-height: 0;
@@ -487,7 +502,7 @@ body {
 	text-transform: uppercase;
 	color: var(--subtle-foreground);
 }
-.console-nav-item[aria-current='step'] {
+.console-nav-item[aria-current] {
 	background: var(--primary);
 	color: var(--primary-foreground);
 	font-weight: 600;
@@ -500,12 +515,12 @@ body {
 	align-items: center;
 	color: var(--primary);
 }
-.console-nav-item[aria-current='step'] .console-nav-badge {
+.console-nav-item[aria-current] .console-nav-badge {
 	color: var(--primary-foreground);
 }
 
 .console-rail .explore-new-dot {
-	background: var(--color-status-info);
+	background: var(--color-info);
 }
 
 /* ── The rail: the app's one navigation, a column of square destinations on a

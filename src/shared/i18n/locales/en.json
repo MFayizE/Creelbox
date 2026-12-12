@@ -172,6 +172,11 @@
 			"interactiveHint": "Interactive Download: choose format, subtitles and more…",
 			"refusedHint": "Explore can't open that address.",
 			"reload": "Reload",
+			"scheme": {
+				"insecure": "Not encrypted",
+				"none": "No page loaded",
+				"secure": "Encrypted connection"
+			},
 			"searchTooLong": "That search is too long.",
 			"thisVideo": "This video",
 			"thisVideoHint": "Download just this video with {{profileName}}",
@@ -707,6 +712,15 @@
 			"title": "Appearance and app",
 			"zoom": "Interface size",
 			"zoomDesc": "Scales every screen."
+		},
+		"nav": {
+			"appearance": "Appearance",
+			"behavior": "Downloads",
+			"explore": "Explore",
+			"heading": "Settings",
+			"hotkey": "Global hotkey",
+			"input": "Input",
+			"label": "Settings sections"
 		}
 	},
 	"share": {
