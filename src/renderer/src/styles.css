@@ -371,6 +371,76 @@ body {
 	color: var(--foreground);
 }
 
+/* ── Console primitives ────────────────────────────────────────── */
+
+/* A reading, not a decoration: the tone sorts readings apart at a glance, and
+   every pill also says its reading in words, so colour is never the signal. */
+.console-state {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	white-space: nowrap;
+	padding: 4px 9px;
+	border-radius: 999px;
+	font: var(--text-label);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+.console-state-run {
+	background: color-mix(in srgb, var(--primary) 14%, transparent);
+	color: var(--foreground);
+}
+.console-state-wait {
+	background: var(--muted);
+	color: var(--muted-foreground);
+}
+.console-state-done {
+	background: transparent;
+	color: var(--subtle-foreground);
+	border: 1px solid var(--border);
+}
+.console-state-stop {
+	background: color-mix(in srgb, var(--destructive) 16%, transparent);
+	color: var(--destructive);
+}
+
+.console-kv-list {
+	display: flex;
+	flex-direction: column;
+}
+.console-kv {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 9px 0;
+	border-bottom: 1px solid var(--border);
+	font-size: 13px;
+}
+.console-kv:last-child {
+	border-bottom: 0;
+}
+
+/* The queue's two columns: the table takes what is left, the inspector is a
+   fixed reading width. Under 1100px the inspector would squeeze the table past
+   usefulness, so it folds away and the row's own expander carries the detail. */
+.console-split {
+	grid-template-columns: minmax(0, 1fr) 348px;
+	min-height: 0;
+}
+@media (width < 1100px) {
+	.console-split {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.console-split > .console-side {
+		display: none;
+	}
+}
+
+.console-side {
+	border-inline-start: 1px solid var(--border);
+	background: var(--surface-raised);
+}
+
 .console-rail .explore-new-dot {
 	background: var(--color-status-info);
 }

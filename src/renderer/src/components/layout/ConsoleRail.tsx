@@ -23,15 +23,8 @@ const QUEUE_TAB_TIP_VISIBLE_MS = 5_000
 // What Tabs gave away has to be paid for here: `aria-current`, and the roving
 // below.
 //
-// Focus draws an outline rather than a ring. A ring is a box-shadow, and
-// forced colours throws shadows away: under a high-contrast theme the
-// keyboard user would have had no focus marker at all on the one control
-// that moves them around the app.
-//
-// `outline-solid` is not decoration: the Button primitive sets `outline-none`,
-// which in Tailwind v4 leaves `--tw-outline-style: none`, so a width alone
-// draws nothing. The whole app's buttons share that, and fixing it there is
-// its own change.
+// Focus is marked by the Button primitive, which draws an outline as well as
+// a ring so the marker survives forced colours.
 //
 // A rail destination is a square: the icon carries it and the label is read out
 // rather than drawn. That is the whole reason the rail can be this narrow, and
@@ -42,7 +35,7 @@ const QUEUE_TAB_TIP_VISIBLE_MS = 5_000
 // Selection and focus each draw a ring about 3px beyond the box, arrow keys can
 // put the two on neighbours, and the spacing test asks for 8px of clear air
 // between painted edges.
-const RAIL_BUTTON = 'relative size-11 shrink-0 flex-none grid place-items-center rounded-lg border-0 bg-transparent text-muted-foreground cursor-pointer focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&_svg]:size-5'
+const RAIL_BUTTON = 'relative size-11 shrink-0 flex-none grid place-items-center rounded-lg border-0 bg-transparent text-muted-foreground cursor-pointer [&_svg]:size-5'
 
 export interface ConsoleRailProps {
 	activeTab: ProfilesTab
