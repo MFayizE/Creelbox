@@ -199,10 +199,17 @@ describe('dev-env pure helpers', () => {
 	})
 
 	it('forwards dev-only Chromium switches to Electron', () => {
-		const env = applyElectronLauncherEnv({ELECTRON_DISABLE_SANDBOX: '0', CREELBOX_CHROMIUM_SWITCHES: 'disable-features=AudioServiceOutOfProcess,AutoplayIgnoreWebAudio'}, {})
+		const env = applyElectronLauncherEnv({CREELBOX_CHROMIUM_SWITCHES: 'disable-features=AudioServiceOutOfProcess,AutoplayIgnoreWebAudio'}, {})
 
-		expect(env.ELECTRON_DISABLE_SANDBOX).toBe('1')
 		expect(env.CREELBOX_CHROMIUM_SWITCHES).toBe('disable-features=AudioServiceOutOfProcess,AutoplayIgnoreWebAudio')
+	})
+
+	// The app enables the sandbox itself; a dev run that disables it dies
+	// seconds after startup, so the launcher clears the variable by default.
+	it('keeps the sandbox on unless a run asks for it off', () => {
+		expect(applyElectronLauncherEnv({ELECTRON_DISABLE_SANDBOX: '1'}, {}).ELECTRON_DISABLE_SANDBOX).toBeUndefined()
+		expect(applyElectronLauncherEnv({}, {sandbox: true}).ELECTRON_DISABLE_SANDBOX).toBeUndefined()
+		expect(applyElectronLauncherEnv({}, {sandbox: false}).ELECTRON_DISABLE_SANDBOX).toBe('1')
 	})
 
 	it('electron launcher opts dev runs out of yt-dlp arg redaction unless the caller already chose', () => {

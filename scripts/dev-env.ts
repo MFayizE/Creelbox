@@ -608,6 +608,10 @@ function parseElectronLauncherOptions(args: string[]): LauncherEnvOptions & {fre
 			options.sandbox = true
 			continue
 		}
+		if (arg === '--no-sandbox') {
+			options.sandbox = false
+			continue
+		}
 		if (arg === '--fresh') {
 			options.fresh = true
 			continue
@@ -631,8 +635,12 @@ function parseElectronLauncherOptions(args: string[]): LauncherEnvOptions & {fre
 
 export function applyElectronLauncherEnv(env: NodeJS.ProcessEnv, options: LauncherEnvOptions): NodeJS.ProcessEnv {
 	const childEnv = {...env}
-	if (options.sandbox) delete childEnv.ELECTRON_DISABLE_SANDBOX
-	else childEnv.ELECTRON_DISABLE_SANDBOX = '1'
+	// The app calls app.enableSandbox() before any window exists. Asking the
+	// environment for the opposite kills the main process moments after it
+	// starts (exit 5 on Windows, SIGSEGV elsewhere), so a dev run keeps the
+	// sandbox unless `--no-sandbox` asks for it.
+	if (options.sandbox === false) childEnv.ELECTRON_DISABLE_SANDBOX = '1'
+	else delete childEnv.ELECTRON_DISABLE_SANDBOX
 
 	// Local dev logs show full yt-dlp argv (tokens, proxy credentials) for
 	// debugging. Packaged builds never pass through this launcher.
