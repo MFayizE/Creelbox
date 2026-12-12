@@ -60,7 +60,7 @@
 	--secondary-foreground: hsl(0 0% 100%);
 	--muted: hsl(169 45% 11%);
 	--muted-foreground: hsl(162 22% 82%);
-	--accent: color-mix(in srgb, hsl(81 100% 50%) 14%, transparent);
+	--accent: hsl(81 100% 50% / 0.14);
 	--accent-foreground: hsl(0 0% 100%);
 	--border: hsl(164 41% 15%);
 	--border-strong: hsl(165 44% 24%);

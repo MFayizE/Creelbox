@@ -1,0 +1,1 @@
+Scrolling a long queue is smooth again. The soft accent was written as a colour mix against transparent, and every element that reads that token re-resolved the mix; with a screenful of virtual rows that cost most of the frame. It is the same colour, written as plain alpha.
