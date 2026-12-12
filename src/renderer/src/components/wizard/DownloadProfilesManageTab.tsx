@@ -247,7 +247,9 @@ function ManagedProfileCard({t, profile, active, profilesPrefs, canToggleOff, pi
 								<span data-testid={`profiles-manage-card-${profile.id}-title`}>{name}</span>
 							</Button>
 						</Hint>
-						{active ? <ProfileTag tone="lime">{t('wizard.url.profile.active')}</ProfileTag> : null}
+						<span className={cn(active ? undefined : 'invisible')} aria-hidden={!active}>
+							<ProfileTag tone="lime">{t('wizard.url.profile.active')}</ProfileTag>
+						</span>
 						{isCustom ? <ProfileTag tone="accent">{t('wizard.url.profile.custom')}</ProfileTag> : null}
 						{!isCustom && origin.overridden ? <ProfileTag tone="accent">{t('wizard.url.profile.modified')}</ProfileTag> : null}
 						{!profile.enabled ? <ProfileTag tone="muted">{t('wizard.url.profile.hidden')}</ProfileTag> : null}
@@ -286,12 +288,12 @@ function ManagedProfileCard({t, profile, active, profilesPrefs, canToggleOff, pi
 			<div className={cn('flex items-center justify-between gap-2', list && 'shrink-0')}>
 				<div className="flex items-center gap-1.5">
 					{active ? (
-						<span className="inline-flex items-center gap-1.5 rounded-deck-inner border border-primary bg-accent px-2.5 py-[5px] text-deck-meta font-semibold text-selected" data-testid={`profiles-manage-card-${profile.id}-selected`}>
+						<span className="inline-flex min-w-[5.75rem] items-center justify-center gap-1.5 rounded-deck-inner border border-primary bg-accent px-2.5 py-[5px] text-deck-meta font-semibold text-selected" data-testid={`profiles-manage-card-${profile.id}-selected`}>
 							<Check aria-hidden className="size-3.5" data-testid={`profiles-manage-card-${profile.id}-check`} />
 							{t('wizard.url.profile.selected')}
 						</span>
 					) : (
-						<Button type="button" variant="outline" size="sm" onClick={() => onPick(profile)} data-testid={`profiles-manage-card-${profile.id}-use`}>
+						<Button type="button" variant="outline" size="sm" className="min-w-[5.75rem]" onClick={() => onPick(profile)} data-testid={`profiles-manage-card-${profile.id}-use`}>
 							{t('wizard.url.profile.use')}
 						</Button>
 					)}
