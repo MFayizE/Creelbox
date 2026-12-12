@@ -1,0 +1,1 @@
+The localized README banners are set in Inter, the type this fork actually uses. They still called for Poppins, which left the repo when the interface moved to Inter, so building them failed on any clean install. Hindi gains Noto Sans Devanagari, the script Poppins had been carrying.

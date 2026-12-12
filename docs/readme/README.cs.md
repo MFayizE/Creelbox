@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="../../build/banners/cs-690f6f7835.jpg" alt="Vložte odkaz nebo jen procházejte web. Obrazovka pro zadání URL a vestavěný prohlížeč aplikace Creelbox s probíhajícím stahováním." width="1200" />
+  <img src="../../build/banners/cs-500aa6b7e4.jpg" alt="Vložte odkaz nebo jen procházejte web. Obrazovka pro zadání URL a vestavěný prohlížeč aplikace Creelbox s probíhajícím stahováním." width="1200" />
 
 # Creelbox
 
@@ -511,8 +511,6 @@ Máte nápad na funkci? [Otevřete požadavek](../../../../issues) — názory k
 ---
 
 ## <a id="support"></a>💖 Podpořte Creelbox
-
-
 
 ---
 

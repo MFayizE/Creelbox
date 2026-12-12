@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="../../build/banners/nb-2c3c8bc717.jpg" alt="Lim inn en lenke, eller bare surf. URL-skjermen og den innebygde nettleseren i Creelbox, med en nedlasting som pågår." width="1200" />
+  <img src="../../build/banners/nb-70c599a084.jpg" alt="Lim inn en lenke, eller bare surf. URL-skjermen og den innebygde nettleseren i Creelbox, med en nedlasting som pågår." width="1200" />
 
 # Creelbox
 
@@ -511,8 +511,6 @@ Har du en funksjon i tankene? [Åpne en forespørsel](../../../../issues) — in
 ---
 
 ## <a id="support"></a>💖 Støtt Creelbox
-
-
 
 ---
 

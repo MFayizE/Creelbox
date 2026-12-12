@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="../../build/banners/sv-2fc8b481e6.jpg" alt="Klistra in en länk eller surfa bara. Creelboxs URL-vy och inbyggda webbläsare, med en pågående hämtning." width="1200" />
+  <img src="../../build/banners/sv-774db9e98d.jpg" alt="Klistra in en länk eller surfa bara. Creelboxs URL-vy och inbyggda webbläsare, med en pågående hämtning." width="1200" />
 
 # Creelbox
 
@@ -511,8 +511,6 @@ Har du en funktion i åtanke? [Öppna en förfrågan](../../../../issues) — in
 ---
 
 ## <a id="support"></a>💖 Stöd Creelbox
-
-
 
 ---
 

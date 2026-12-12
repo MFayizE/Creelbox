@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="../../build/banners/pl-c2115e31b7.jpg" alt="Wklej link lub po prostu przeglądaj strony. Ekran adresu URL i wbudowana przeglądarka Creelbox z trwającym pobieraniem." width="1200" />
+  <img src="../../build/banners/pl-4759c5969a.jpg" alt="Wklej link lub po prostu przeglądaj strony. Ekran adresu URL i wbudowana przeglądarka Creelbox z trwającym pobieraniem." width="1200" />
 
 # Creelbox
 
@@ -511,8 +511,6 @@ Masz pomysł na funkcję? [Otwórz propozycję](../../../../issues) — opinie s
 ---
 
 ## <a id="support"></a>💖 Wesprzyj Creelbox
-
-
 
 ---
 

@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="../../build/banners/lt-7910bd9aed.jpg" alt="Įklijuokite nuorodą arba tiesiog naršykite. Creelbox URL ekranas ir integruota naršyklė su vykstančiu atsisiuntimu." width="1200" />
+  <img src="../../build/banners/lt-e80bb845b1.jpg" alt="Įklijuokite nuorodą arba tiesiog naršykite. Creelbox URL ekranas ir integruota naršyklė su vykstančiu atsisiuntimu." width="1200" />
 
 # Creelbox
 
@@ -511,8 +511,6 @@ Turite funkcijos idėją? [Pateikite prašymą](../../../../issues) — bendruom
 ---
 
 ## <a id="support"></a>💖 Paremkite Creelbox
-
-
 
 ---
 

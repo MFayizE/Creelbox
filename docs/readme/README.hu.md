@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="../../build/banners/hu-43adfab8f8.jpg" alt="Illesszen be egy hivatkozást, vagy egyszerűen böngésszen. Az Creelbox URL-képernyője és beépített böngészője, folyamatban lévő letöltéssel." width="1200" />
+  <img src="../../build/banners/hu-7736a73716.jpg" alt="Illesszen be egy hivatkozást, vagy egyszerűen böngésszen. Az Creelbox URL-képernyője és beépített böngészője, folyamatban lévő letöltéssel." width="1200" />
 
 # Creelbox
 
@@ -511,8 +511,6 @@ Van egy ötlete egy funkcióhoz? [Nyisson egy kérést](../../../../issues) — 
 ---
 
 ## <a id="support"></a>💖 Az Creelbox támogatása
-
-
 
 ---
 

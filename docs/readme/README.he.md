@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="../../build/banners/he-12e54692d6.jpg" alt="הדביקו קישור, או פשוט גלשו. מסך כתובת ה-URL והדפדפן המובנה של Creelbox, עם הורדה שמתבצעת." width="1200" />
+  <img src="../../build/banners/he-b38321c4a4.jpg" alt="הדביקו קישור, או פשוט גלשו. מסך כתובת ה-URL והדפדפן המובנה של Creelbox, עם הורדה שמתבצעת." width="1200" />
 
 # Creelbox
 
@@ -511,8 +511,6 @@ yt-dlp מתעדכן אוטומטית בהפעלה, ו-Creelbox מפרסם תיק
 ---
 
 ## <a id="support"></a>💖 תמיכה ב-Creelbox
-
-
 
 ---
 

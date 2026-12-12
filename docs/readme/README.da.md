@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="../../build/banners/da-e9f72598d9.jpg" alt="Indsæt et link, eller gå bare på opdagelse. Creelboxs URL-skærm og indbyggede browser med en igangværende download." width="1200" />
+  <img src="../../build/banners/da-fffbe8f72d.jpg" alt="Indsæt et link, eller gå bare på opdagelse. Creelboxs URL-skærm og indbyggede browser med en igangværende download." width="1200" />
 
 # Creelbox
 
@@ -511,8 +511,6 @@ Har du en funktion i tankerne? [Opret en anmodning](../../../../issues) — inpu
 ---
 
 ## <a id="support"></a>💖 Støt Creelbox
-
-
 
 ---
 

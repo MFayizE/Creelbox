@@ -21,7 +21,8 @@ import notoTraditionalChinese from '@fontsource/noto-sans-tc/metadata.json' with
 import notoJapanese from '@fontsource/noto-sans-jp/metadata.json' with {type: 'json'};
 import notoKorean from '@fontsource/noto-sans-kr/metadata.json' with {type: 'json'};
 import notoKhmer from '@fontsource/noto-sans-khmer/metadata.json' with {type: 'json'};
-const FONT_FAMILIES = Object.fromEntries([notoSans, notoArabic, notoNaskh, notoHebrew, notoBengali, notoThai, notoMyanmar, notoEthiopic, notoChinese, notoTraditionalChinese, notoJapanese, notoKorean, notoKhmer].map(font => { const parsed = z.object({id: z.string(), family: z.string()}).parse(font); return [parsed.id, parsed.family]; }));
+import notoDevanagari from '@fontsource/noto-sans-devanagari/metadata.json' with {type: 'json'};
+const FONT_FAMILIES = Object.fromEntries([notoSans, notoArabic, notoNaskh, notoHebrew, notoBengali, notoThai, notoMyanmar, notoEthiopic, notoChinese, notoTraditionalChinese, notoJapanese, notoKorean, notoKhmer, notoDevanagari].map(font => { const parsed = z.object({id: z.string(), family: z.string()}).parse(font); return [parsed.id, parsed.family]; }));
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'build/banners');
@@ -32,7 +33,7 @@ const escapeHtml = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
 const SCRIPT_FONTS = {
   am: 'noto-sans-ethiopic', ar: 'noto-sans-arabic', ur: 'noto-naskh-arabic',
   fa: 'noto-sans-arabic', ps: 'noto-naskh-arabic', he: 'noto-sans-hebrew',
-  bn: 'noto-sans-bengali', hi: 'poppins', th: 'noto-sans-thai',
+  bn: 'noto-sans-bengali', hi: 'noto-sans-devanagari', th: 'noto-sans-thai',
   my: 'noto-sans-myanmar', km: 'noto-sans-khmer', zh: 'noto-sans-sc',
   'zh-Hant': 'noto-sans-tc', ja: 'noto-sans-jp', ko: 'noto-sans-kr',
   ru: 'noto-sans', uk: 'noto-sans', bg: 'noto-sans', sr: 'noto-sans',
@@ -66,11 +67,11 @@ if (process.argv.includes('--check')) {
 }
 
 function fontsFor(code, sources) {
-  return [...new Set(['poppins', SCRIPT_FONTS[code] ?? 'noto-sans'])].map(font => {
+  return [...new Set(['inter', SCRIPT_FONTS[code] ?? 'noto-sans'])].map(font => {
     return [600, 700].map(weight => {
       const cssPath = `node_modules/@fontsource/${font}/${weight}.css`;
       sources.add(cssPath);
-      if (font !== 'poppins') sources.add(`node_modules/@fontsource/${font}/metadata.json`);
+      if (font !== 'inter') sources.add(`node_modules/@fontsource/${font}/metadata.json`);
       return readFileSync(path.join(ROOT, cssPath), 'utf8').replace(/url\(['"]?(\.\/files\/[^)'"\s]+)['"]?\)/g, (_, rel) => {
         const file = `node_modules/@fontsource/${font}/${rel.slice(2)}`;
         sources.add(file);
@@ -105,13 +106,13 @@ try {
     const rowShot = shot('Download-row.webp');
     for (const file of [mainShot, exploreShot, rowShot]) sources.add(file);
     const font = SCRIPT_FONTS[code] ?? 'noto-sans';
-    const family = font === 'poppins' ? 'Poppins' : FONT_FAMILIES[font];
+    const family = FONT_FAMILIES[font];
     if (!family) throw new Error(`${code}: missing font family`);
     const first = strings.hero_banner_line1;
     const second = strings.hero_banner_line2;
     if (!first || !second) throw new Error(`${code}: missing translated banner headline`);
     const html = template.replaceAll('{{LANG}}', code).replaceAll('{{DIR}}', RTL.has(code) ? 'rtl' : 'ltr')
-      .replace('{{FONT_CSS}}', fontsFor(code, sources)).replace('{{FAMILY}}', `${SCRIPT_FONTS[code] ? `"${family}", Poppins` : `Poppins, "${family}"`}, sans-serif`)
+      .replace('{{FONT_CSS}}', fontsFor(code, sources)).replace('{{FAMILY}}', `${SCRIPT_FONTS[code] ? `"${family}", Inter` : `Inter, "${family}"`}, sans-serif`)
       .replace('{{MASCOT}}', url('src/renderer/src/assets/App-icon-HQ.png'))
       .replace('{{HEAD}}', `${escapeHtml(first)}<br><em>${escapeHtml(second)}</em>`)
       .replace('{{URL_SHOT}}', url(mainShot))

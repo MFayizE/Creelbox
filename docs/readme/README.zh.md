@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="../../build/banners/zh-025189c46c.jpg" alt="粘贴链接，或随意浏览。Creelbox 的网址界面和内置浏览器，正在进行下载。" width="1200" />
+  <img src="../../build/banners/zh-fa11458ac4.jpg" alt="粘贴链接，或随意浏览。Creelbox 的网址界面和内置浏览器，正在进行下载。" width="1200" />
 
 # Creelbox
 
@@ -511,8 +511,6 @@ yt-dlp 在启动时自动更新，YouTube 一旦发生变化，Creelbox 会及�
 ---
 
 ## <a id="support"></a>💖 支持 Creelbox
-
-
 
 ---
 

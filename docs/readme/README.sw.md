@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="../../build/banners/sw-b1243e2233.jpg" alt="Bandika kiungo, au vinjari tu. Skrini ya URL na kivinjari kilichojengewa ndani cha Creelbox, pamoja na upakuaji unaoendelea." width="1200" />
+  <img src="../../build/banners/sw-a018e7cd35.jpg" alt="Bandika kiungo, au vinjari tu. Skrini ya URL na kivinjari kilichojengewa ndani cha Creelbox, pamoja na upakuaji unaoendelea." width="1200" />
 
 # Creelbox
 
@@ -56,8 +56,6 @@ Ikiwa Creelbox inakuokoa muda, ⭐ inasaidia wengine kuipata.
 Ingia mara moja kwenye kila tovuti ili kupakua maudhui ambayo akaunti yako inaweza kufikia — yakiwemo video zako za faragha na orodha za Tazama Baadaye na Video Ulizopenda. Huhitaji kuhamisha vidakuzi. [Zaidi kuhusu Gundua](#why-explore).
 
 _Imesasishwa mara ya mwisho: 2026-12-12._
-
-
 
 ---
 
@@ -511,8 +509,6 @@ Una kipengele unachofikiria? [Fungua ombi](../../../../issues) — maoni ya jami
 ---
 
 ## <a id="support"></a>💖 Saidia Creelbox
-
-
 
 ---
 

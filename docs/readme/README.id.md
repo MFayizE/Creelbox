@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="../../build/banners/id-4f85c377c0.jpg" alt="Tempel tautan, atau cukup jelajahi. Layar URL dan peramban bawaan Creelbox, dengan unduhan yang sedang berlangsung." width="1200" />
+  <img src="../../build/banners/id-48c625c379.jpg" alt="Tempel tautan, atau cukup jelajahi. Layar URL dan peramban bawaan Creelbox, dengan unduhan yang sedang berlangsung." width="1200" />
 
 # Creelbox
 
@@ -511,8 +511,6 @@ Punya ide fitur? [Buka permintaan](../../../../issues) — masukan komunitas mem
 ---
 
 ## <a id="support"></a>💖 Dukung Creelbox
-
-
 
 ---
 

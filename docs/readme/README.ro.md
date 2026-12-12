@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="../../build/banners/ro-2ce4601937.jpg" alt="Lipiți un link sau pur și simplu navigați. Ecranul URL și browserul încorporat din Creelbox, cu o descărcare în curs." width="1200" />
+  <img src="../../build/banners/ro-4db6d3c3a7.jpg" alt="Lipiți un link sau pur și simplu navigați. Ecranul URL și browserul încorporat din Creelbox, cu o descărcare în curs." width="1200" />
 
 # Creelbox
 
@@ -511,8 +511,6 @@ Aveți în minte o funcționalitate? [Deschideți o cerere](../../../../issues) 
 ---
 
 ## <a id="support"></a>💖 Susțineți Creelbox
-
-
 
 ---
 

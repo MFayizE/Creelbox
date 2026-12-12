@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="../../build/banners/ja-2fa6d966ca.jpg" alt="リンクを貼り付けるか、そのままブラウズしてください。ダウンロード進行中の Creelbox の URL 画面と内蔵ブラウザー。" width="1200" />
+  <img src="../../build/banners/ja-59a780e580.jpg" alt="リンクを貼り付けるか、そのままブラウズしてください。ダウンロード進行中の Creelbox の URL 画面と内蔵ブラウザー。" width="1200" />
 
 # Creelbox
 
@@ -511,8 +511,6 @@ yt-dlp は起動時に自動更新され、YouTube に変更があれば Creelbo
 ---
 
 ## <a id="support"></a>💖 Creelbox を支援する
-
-
 
 ---
 

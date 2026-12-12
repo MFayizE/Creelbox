@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="../../build/banners/pt-909ec46fd3.jpg" alt="Cole um link ou simplesmente navegue. A tela de URL e o navegador integrado do Creelbox, com um download em andamento." width="1200" />
+  <img src="../../build/banners/pt-0f8b8c2138.jpg" alt="Cole um link ou simplesmente navegue. A tela de URL e o navegador integrado do Creelbox, com um download em andamento." width="1200" />
 
 # Creelbox
 
@@ -511,8 +511,6 @@ Tem um recurso em mente? [Abra um pedido](../../../../issues) — a participaç�
 ---
 
 ## <a id="support"></a>💖 Apoie o Creelbox
-
-
 
 ---
 

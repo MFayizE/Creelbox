@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="../../build/banners/hr-9a39fdc1f5.jpg" alt="Zalijepite poveznicu ili jednostavno pregledavajte web. Zaslon za unos URL-a i ugrađeni preglednik programa Creelbox s preuzimanjem u tijeku." width="1200" />
+  <img src="../../build/banners/hr-7243b8be99.jpg" alt="Zalijepite poveznicu ili jednostavno pregledavajte web. Zaslon za unos URL-a i ugrađeni preglednik programa Creelbox s preuzimanjem u tijeku." width="1200" />
 
 # Creelbox
 
@@ -511,8 +511,6 @@ Imate ideju za značajku? [Otvorite zahtjev](../../../../issues) — doprinos za
 ---
 
 ## <a id="support"></a>💖 Podržite Creelbox
-
-
 
 ---
 

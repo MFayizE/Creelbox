@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="../../build/banners/sl-ba920d67d4.jpg" alt="Prilepite povezavo ali preprosto brskajte. Zaslon za URL in vgrajeni brskalnik programa Creelbox s prenosom v teku." width="1200" />
+  <img src="../../build/banners/sl-aaa085868b.jpg" alt="Prilepite povezavo ali preprosto brskajte. Zaslon za URL in vgrajeni brskalnik programa Creelbox s prenosom v teku." width="1200" />
 
 # Creelbox
 
@@ -511,8 +511,6 @@ Imate v mislih funkcijo? [Odprite zahtevo](../../../../issues) — prednosti obl
 ---
 
 ## <a id="support"></a>💖 Podprite Creelbox
-
-
 
 ---
 

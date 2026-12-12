@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="../../build/banners/et-54c8b59c33.jpg" alt="Kleepige link või lihtsalt sirvige. Creelbox URL-i vaade ja sisseehitatud brauser koos poolelioleva allalaadimisega." width="1200" />
+  <img src="../../build/banners/et-f152c9e314.jpg" alt="Kleepige link või lihtsalt sirvige. Creelbox URL-i vaade ja sisseehitatud brauser koos poolelioleva allalaadimisega." width="1200" />
 
 # Creelbox
 
@@ -511,8 +511,6 @@ On teil funktsioon meeles? [Avage taotlus](../../../../issues) — kogukonna sis
 ---
 
 ## <a id="support"></a>💖 Toeta Creelboxt
-
-
 
 ---
 

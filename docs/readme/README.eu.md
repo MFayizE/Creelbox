@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="../../build/banners/eu-284227c6a0.jpg" alt="Itsatsi esteka bat edo, besterik gabe, nabigatu. Creelbox-ren URL pantaila eta nabigatzaile integratua, deskarga bat abian dela." width="1200" />
+  <img src="../../build/banners/eu-7a2f016dc6.jpg" alt="Itsatsi esteka bat edo, besterik gabe, nabigatu. Creelbox-ren URL pantaila eta nabigatzaile integratua, deskarga bat abian dela." width="1200" />
 
 # Creelbox
 
@@ -511,8 +511,6 @@ Eginbide baten ideia duzu? [Ireki eskaera bat](../../../../issues) — komunitat
 ---
 
 ## <a id="support"></a>💖 Lagundu Creelbox
-
-
 
 ---
 

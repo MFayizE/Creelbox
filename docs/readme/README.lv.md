@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="../../build/banners/lv-9f8bcc6bb4.jpg" alt="Ielīmējiet saiti vai vienkārši pārlūkojiet. Creelbox URL ekrāns un iebūvētais pārlūks ar notiekošu lejupielādi." width="1200" />
+  <img src="../../build/banners/lv-4c63537ba9.jpg" alt="Ielīmējiet saiti vai vienkārši pārlūkojiet. Creelbox URL ekrāns un iebūvētais pārlūks ar notiekošu lejupielādi." width="1200" />
 
 # Creelbox
 
@@ -511,8 +511,6 @@ Ir ideja par iespēju? [Atveriet pieprasījumu](../../../../issues) — kopienas
 ---
 
 ## <a id="support"></a>💖 Atbalstiet Creelbox
-
-
 
 ---
 

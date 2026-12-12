@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="../../build/banners/tr-febe16440a.jpg" alt="Bir bağlantı yapıştır ya da sadece göz at. Creelbox'nin URL ekranı ve dahili tarayıcısı, devam eden bir indirmeyle birlikte." width="1200" />
+  <img src="../../build/banners/tr-938708d476.jpg" alt="Bir bağlantı yapıştır ya da sadece göz at. Creelbox'nin URL ekranı ve dahili tarayıcısı, devam eden bir indirmeyle birlikte." width="1200" />
 
 # Creelbox
 
@@ -511,8 +511,6 @@ Aklında bir özellik mi var? [İstek aç](../../../../issues) — topluluk gird
 ---
 
 ## <a id="support"></a>💖 Creelbox'yi destekle
-
-
 
 ---
 

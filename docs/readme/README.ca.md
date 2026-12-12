@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="../../build/banners/ca-1544e22452.jpg" alt="Enganxa un enllaç o simplement navega. La pantalla d’URL i el navegador integrat d’Creelbox, amb una descàrrega en curs." width="1200" />
+  <img src="../../build/banners/ca-784389b3a7.jpg" alt="Enganxa un enllaç o simplement navega. La pantalla d’URL i el navegador integrat d’Creelbox, amb una descàrrega en curs." width="1200" />
 
 # Creelbox
 
@@ -511,8 +511,6 @@ Tens alguna funció al cap? [Obre una sol·licitud](../../../../issues) — l'op
 ---
 
 ## <a id="support"></a>💖 Dona suport a Creelbox
-
-
 
 ---
 

@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="../../build/banners/fi-dfb2d3efd0.jpg" alt="Liitä linkki tai selaa vain. Creelboxn URL-näkymä ja sisäänrakennettu selain, jossa lataus on käynnissä." width="1200" />
+  <img src="../../build/banners/fi-012b25f5fc.jpg" alt="Liitä linkki tai selaa vain. Creelboxn URL-näkymä ja sisäänrakennettu selain, jossa lataus on käynnissä." width="1200" />
 
 # Creelbox
 
@@ -511,8 +511,6 @@ Onko sinulla ominaisuusideaa? [Avaa pyyntö](../../../../issues) — yhteisön p
 ---
 
 ## <a id="support"></a>💖 Tue Creelboxa
-
-
 
 ---
 

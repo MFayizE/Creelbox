@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="../../build/banners/nl-c71f98e3ac.jpg" alt="Plak een link of surf gewoon rond. Het URL-scherm en de ingebouwde browser van Creelbox, met een download die bezig is." width="1200" />
+  <img src="../../build/banners/nl-69f016a0d8.jpg" alt="Plak een link of surf gewoon rond. Het URL-scherm en de ingebouwde browser van Creelbox, met een download die bezig is." width="1200" />
 
 # Creelbox
 
@@ -511,8 +511,6 @@ Een functie in gedachten? [Dien een verzoek in](../../../../issues) — input ui
 ---
 
 ## <a id="support"></a>💖 Steun Creelbox
-
-
 
 ---
 

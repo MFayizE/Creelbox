@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="../../build/banners/es-a26ecf146d.jpg" alt="Pega un enlace o simplemente navega. La pantalla de URL y el navegador integrado de Creelbox, con una descarga en curso." width="1200" />
+  <img src="../../build/banners/es-7f181313e6.jpg" alt="Pega un enlace o simplemente navega. La pantalla de URL y el navegador integrado de Creelbox, con una descarga en curso." width="1200" />
 
 # Creelbox
 
@@ -511,8 +511,6 @@ Todavía planeado — aproximadamente por orden de prioridad:
 ---
 
 ## <a id="support"></a>💖 Apoyar a Creelbox
-
-
 
 ---
 

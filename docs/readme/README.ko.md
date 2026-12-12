@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="../../build/banners/ko-76c301db68.jpg" alt="링크를 붙여넣거나 자유롭게 둘러보세요. 다운로드가 진행 중인 Creelbox의 URL 화면과 내장 브라우저입니다." width="1200" />
+  <img src="../../build/banners/ko-2675496b96.jpg" alt="링크를 붙여넣거나 자유롭게 둘러보세요. 다운로드가 진행 중인 Creelbox의 URL 화면과 내장 브라우저입니다." width="1200" />
 
 # Creelbox
 
@@ -511,8 +511,6 @@ yt-dlp는 시작할 때 자동 업데이트되고 YouTube 변경 시 Creelbox가
 ---
 
 ## <a id="support"></a>💖 Creelbox 후원
-
-
 
 ---
 

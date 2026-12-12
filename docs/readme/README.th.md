@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="../../build/banners/th-3fda28168b.jpg" alt="วางลิงก์ หรือเพียงแค่เรียกดู หน้าจอ URL และเบราว์เซอร์ในตัวของ Creelbox ขณะกำลังดาวน์โหลด" width="1200" />
+  <img src="../../build/banners/th-bc5fbbd321.jpg" alt="วางลิงก์ หรือเพียงแค่เรียกดู หน้าจอ URL และเบราว์เซอร์ในตัวของ Creelbox ขณะกำลังดาวน์โหลด" width="1200" />
 
 # Creelbox
 
@@ -511,8 +511,6 @@ yt-dlp อัปเดตอัตโนมัติเมื่อเปิด�
 ---
 
 ## <a id="support"></a>💖 สนับสนุน Creelbox
-
-
 
 ---
 
