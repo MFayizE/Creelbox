@@ -1,0 +1,1 @@
+The URL screen is laid out around the link it asks for: one centred column that uses the height of the pane, a taller field, a badge naming what the link is (video, playlist, channel, search), and the two secondary actions saying what they do on the tile rather than only in a tooltip.

@@ -281,7 +281,10 @@ function ProfileMenu({
 		<Popover open={menuOpen} onOpenChange={setMenuOpen}>
 			<div
 				className={cn(
-					'quick-profile-selector relative flex min-w-0 flex-1 flex-col whitespace-normal rounded-lg text-left',
+					// The profile side carries a name, a destination path and two buttons
+					// against the download's one word, so an even split truncates the
+					// name while there is still room beside it.
+					'quick-profile-selector relative flex min-w-0 flex-1 flex-col whitespace-normal rounded-lg text-left md:flex-[1.35]',
 					compact
 						? 'm-1.5 min-h-[4.25rem] p-1.5 md:basis-[48%]'
 						: split
@@ -314,7 +317,7 @@ function ProfileMenu({
 									<span className={cn('icon-tile grid shrink-0 place-items-center rounded-xl', compact ? 'size-10 [&_svg]:size-5' : split ? 'size-9 [&_svg]:size-4 lg:size-11 lg:[&_svg]:size-5 xl:size-14 xl:[&_svg]:size-7' : 'size-11 md:size-14 [&_svg]:size-5 md:[&_svg]:size-7')}>
 										<ActiveIcon aria-hidden />
 									</span>
-									<span className={cn('quick-profile-selector-title block min-w-0 flex-1 truncate', compact ? 'text-title' : split ? SPLIT_TITLE : 'text-title md:text-headline')}>{nameOf(activeProfile)}</span>
+									<span className={cn('quick-profile-selector-title block min-w-0 flex-1 truncate', compact ? 'text-title' : split ? SPLIT_TITLE : 'text-title')}>{nameOf(activeProfile)}</span>
 									<span className={cn('quick-profile-chevron grid shrink-0 place-items-center rounded-full', compact ? 'size-9' : split ? 'size-8 lg:size-9 xl:size-10' : 'size-10')}>
 										<ChevronDown aria-hidden className="size-5 transition-transform duration-200 group-aria-expanded/button:rotate-180" />
 									</span>

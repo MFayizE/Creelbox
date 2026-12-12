@@ -220,7 +220,7 @@ describe('DownloadProfilesHome URL tab on a video in a list', () => {
 		renderHome()
 		expect(screen.queryByTestId('profiles-quick-download-video')).toBeNull()
 		expect(visibleText(screen.getByTestId('profiles-quick-download'))).toBe('Quick Download')
-		expect(visibleText(screen.getByTestId('profiles-interactive-download'))).toBe('Interactive Download')
+		expect(visibleText(screen.getByTestId('profiles-interactive-download'))).toBe('Interactive DownloadStep-by-step wizard. Choose format, quality, and more.')
 		expect(screen.getByTestId('profiles-guidance')).toHaveTextContent('Quick starts one download')
 	})
 })

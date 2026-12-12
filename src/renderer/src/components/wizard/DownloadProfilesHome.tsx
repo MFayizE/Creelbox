@@ -11,8 +11,9 @@ import {cn} from '@renderer/lib/utils.js'
 import {notify} from '@renderer/lib/notify.js'
 import {useProfileDisplayName} from '@renderer/lib/profileName.js'
 import {useDownloadHomeView, type DownloadHomeView, type DownloadInputType} from '../../store/downloadHomeView.js'
+import {Badge} from '../ui/badge.js'
 import {Button} from '../ui/button.js'
-import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '../ui/card.js'
+import {Card, CardContent, CardDescription, CardTitle} from '../ui/card.js'
 import {InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput} from '../ui/input-group.js'
 import {Tabs, TabsContent} from '../ui/tabs.js'
 import {Tooltip, TooltipContent, TooltipTrigger} from '../ui/tooltip.js'
@@ -149,6 +150,27 @@ interface DownloadTabPanelProps {
 	onPasteBulk: (raw: string) => void
 }
 
+const URL_KIND_KEYS = {'Single URL': 'wizard.url.kind.single', 'Playlist URL': 'wizard.url.kind.playlist', 'Channel URL': 'wizard.url.kind.channel', 'Search URL': 'wizard.url.kind.search', 'Mixed URL': 'wizard.url.kind.mixed', 'Unsupported URL': 'wizard.url.kind.unsupported'} as const satisfies Partial<
+	Record<DownloadInputType, string>
+>
+
+function hasKindLabel(inputType: DownloadInputType): inputType is keyof typeof URL_KIND_KEYS {
+	return inputType in URL_KIND_KEYS
+}
+
+// What the field is holding, in a word, beside the heading. The buttons below
+// say what will happen to it; this says what it is, which is the part a reader
+// cannot get from a long link.
+function UrlKindBadge({hasInput, inputType}: {hasInput: boolean; inputType: DownloadInputType | null}): ReactNode {
+	const {t} = useTranslation()
+	if (!hasInput || inputType === null || !hasKindLabel(inputType)) return null
+	return (
+		<Badge variant={inputType === 'Unsupported URL' ? 'warning' : 'secondary'} data-testid="url-kind-badge">
+			{t(URL_KIND_KEYS[inputType])}
+		</Badge>
+	)
+}
+
 // The URL tab: paste a link, then download it with the active profile, review
 // it in the wizard, or open the bulk dialog.
 function DownloadTabPanel({view, initialBrowserMockScenario, onEditProfile, onManageProfiles, onOpenBulk, onPasteBulk}: DownloadTabPanelProps): ReactNode {
@@ -159,14 +181,13 @@ function DownloadTabPanel({view, initialBrowserMockScenario, onEditProfile, onMa
 		void setActiveDownloadProfile(ref)
 	}
 	return (
-		<Card variant="glass" data-testid="profiles-download-panel">
-			<CardHeader className="px-5 pt-5 md:px-6 md:pt-5">
-				<div className="min-w-0">
-					<DownloadPanelHeader view={view} />
-					<DownloadUrlInput view={view} onPasteBulk={onPasteBulk} />
-				</div>
-			</CardHeader>
-			<CardContent className="@container px-5 pb-4 md:px-6">
+		<Card variant="glass" className="flex h-full flex-col justify-center" data-testid="profiles-download-panel">
+			{/* One column, centred and capped: the pane is far wider than a link
+			    needs, and a field stretched across all of it reads as a form to
+			    fill in rather than the one thing this screen asks for. */}
+			<CardContent className="@container mx-auto flex w-full max-w-3xl flex-col gap-5 px-5 py-6 md:px-8 md:py-9">
+				<DownloadPanelHeader view={view} />
+				<DownloadUrlInput view={view} onPasteBulk={onPasteBulk} />
 				<QuickProfileControl
 					defaultProfileMenuOpen={initialBrowserMockScenario === 'profiles-split-menu' || initialBrowserMockScenario === 'profiles-picker-origins'}
 					destination={activeProfileDestination}
@@ -182,7 +203,7 @@ function DownloadTabPanel({view, initialBrowserMockScenario, onEditProfile, onMa
 					profilesPrefs={profilesPrefs}
 				/>
 
-				<div className="mt-3 grid w-full gap-2 sm:grid-cols-2" data-testid="profiles-action-rows">
+				<div className="grid w-full gap-2 @md:grid-cols-2" data-testid="profiles-action-rows">
 					<ActionRow disabled={!urlReady} icon={Wand2} title={listKind ? t('wizard.url.interactiveDownloadAsks') : t('wizard.url.interactiveDownload')} description={t('wizard.url.fetchFormatsTooltip')} onClick={() => void submitUrl()} testId="profiles-interactive-download" />
 					<ActionRow icon={ListPlus} title={t('wizard.url.bulkButton')} description={t('wizard.url.bulkTooltip')} onClick={onOpenBulk} testId="profiles-bulk-urls" />
 				</div>
@@ -200,7 +221,12 @@ function DownloadPanelHeader({view}: {view: DownloadHomeView}): ReactNode {
 	const body = showGuidance ? guidance.body : t('wizard.url.quickSingleOnly')
 	// The buttons say what a video-in-a-list link offers; the why waits in the heading's hint.
 	const bodyInHint = showGuidance && guidance.inHint === true
-	const title = <CardTitle className="text-display">{t('wizard.url.heading')}</CardTitle>
+	const title = (
+		<div className="flex flex-wrap items-center gap-2.5">
+			<CardTitle className="text-display">{t('wizard.url.heading')}</CardTitle>
+			<UrlKindBadge hasInput={hasInput} inputType={inputType} />
+		</div>
+	)
 	return (
 		<div className="min-w-0" data-testid="profiles-heading">
 			{bodyInHint ? (
@@ -271,7 +297,7 @@ function DownloadUrlInput({view, onPasteBulk}: {view: DownloadHomeView; onPasteB
 	}
 
 	return (
-		<InputGroup className="glow-tile mt-4 h-11 rounded-xl border-transparent px-1">
+		<InputGroup className="glow-tile h-14 rounded-2xl border-transparent px-1.5">
 			<InputGroupAddon align="inline-start">
 				<Link2 aria-hidden />
 			</InputGroupAddon>
@@ -297,7 +323,9 @@ function DownloadUrlInput({view, onPasteBulk}: {view: DownloadHomeView; onPasteB
 }
 
 function ActionRow({description, disabled = false, icon: Icon, onClick, testId, title}: {description: string; disabled?: boolean; icon: LucideIcon; onClick: () => void; testId: string; title: string}): ReactNode {
-	// The name only; what it does is the hint. Focusable when disabled, so the hint still shows.
+	// The name and what it does, both on the tile. These two sat behind a tooltip,
+	// which hides the difference between them exactly when a reader is choosing
+	// between the two. Focusable when disabled, so a disabled tile still answers.
 	return (
 		<Hint label={description}>
 			<Button
@@ -308,12 +336,15 @@ function ActionRow({description, disabled = false, icon: Icon, onClick, testId, 
 				aria-description={description}
 				onClick={onClick}
 				data-testid={testId}
-				className="glow-tile h-auto min-h-14 justify-start gap-3 whitespace-normal rounded-lg border-transparent px-4 py-2 text-left transition-[filter,transform] duration-200 hover:bg-transparent hover:brightness-(--hover-brightness) active:translate-y-px"
+				className="glow-tile h-auto min-h-16 justify-start gap-3 whitespace-normal rounded-xl border-transparent px-4 py-3 text-left transition-[filter,transform] duration-200 hover:bg-transparent hover:brightness-(--hover-brightness) active:translate-y-px"
 			>
 				<IconTile tone="lit">
 					<Icon />
 				</IconTile>
-				<span className="min-w-0 flex-1 text-title">{title}</span>
+				<span className="min-w-0 flex-1">
+					<span className="block text-title">{title}</span>
+					<span className="block text-caption text-subtle-foreground">{description}</span>
+				</span>
 				<ChevronRight className="ms-auto text-muted-foreground" aria-hidden />
 			</Button>
 		</Hint>
