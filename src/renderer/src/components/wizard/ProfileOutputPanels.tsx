@@ -41,11 +41,15 @@ interface ProfileAdvancedPanelProps {
 
 // The profile editor's Advanced panel: where files go and what they are
 // named, the extra output files, and SponsorBlock.
-export function ProfileAdvancedPanel({draft, validation, commonPaths, globalDestination, globalFilenameTemplate, destinationControls, onAction}: ProfileAdvancedPanelProps): ReactNode {
+// Where the file lands: the destination it inherits or overrides, the folder
+// it may sit in, and what it is called. These three travelled under "Advanced
+// options" with the extras below, which put the most-asked setting in a panel
+// named for the least-asked one.
+export function ProfileSavingPanel({draft, validation, commonPaths, globalDestination, globalFilenameTemplate, destinationControls, onAction}: ProfileAdvancedPanelProps): ReactNode {
 	const {t} = useTranslation()
 
 	return (
-		<Panel title={t('wizard.profileEditor.panel.advanced.title')} description={t('wizard.profileEditor.panel.advanced.description')} className="lg:self-start">
+		<Panel title={t('wizard.profileEditor.panel.saving.title')} description={t('wizard.profileEditor.panel.saving.description')}>
 			<FieldGroup className="gap-3">
 				<ProfileDestinationPolicy draft={draft} commonPaths={commonPaths} globalDestination={globalDestination} controls={destinationControls} />
 
@@ -60,7 +64,18 @@ export function ProfileAdvancedPanel({draft, validation, commonPaths, globalDest
 					placeholder={globalFilenameTemplate}
 					testId="profiles-editor-filename-template"
 				/>
+			</FieldGroup>
+		</Panel>
+	)
+}
 
+// What is kept beside the download, and what is cut out of it.
+export function ProfileExtrasPanel({draft, onAction}: Pick<ProfileAdvancedPanelProps, 'draft' | 'onAction'>): ReactNode {
+	const {t} = useTranslation()
+
+	return (
+		<Panel title={t('wizard.profileEditor.panel.extras.title')} description={t('wizard.profileEditor.panel.extras.description')}>
+			<FieldGroup className="gap-3">
 				<ProfileOutputSection draft={draft} onAction={onAction} />
 
 				<ProfileSponsorBlockSection mediaMode={draft.mediaMode} sponsorBlockMode={draft.sponsorBlockMode} sponsorBlockCategories={draft.sponsorBlockCategories} onAction={onAction} />

@@ -402,6 +402,8 @@ describe('StepPlaylistProfiles', () => {
 			renderStep()
 			editFromRowMenu('b', 'Archive 4K')
 			await screen.findByTestId('profiles-editor-dialog')
+			// The destination lives behind the editor's Saving tab.
+			fireEvent.click(screen.getByTestId('profiles-editor-tab-saving'))
 			expect(screen.getByRole('button', {name: 'Change global destination'})).not.toHaveAttribute('aria-disabled', 'true')
 		})
 
