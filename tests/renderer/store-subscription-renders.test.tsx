@@ -7,7 +7,7 @@ import {applyQueueProjectionBatch} from '@renderer/store/queueProjection.js'
 import {TooltipProvider} from '@renderer/components/ui/tooltip.js'
 import {AboutDialog} from '@renderer/components/system/AboutDialog.js'
 import {ThemeToggle} from '@renderer/components/system/ThemeToggle.js'
-import {BehaviorSettingsPanel} from '@renderer/components/wizard/BehaviorSettingsPanel.js'
+import {AppBehaviorFields, ConcurrencyFields, FailureFields} from '@renderer/components/settings/DownloadSettingsFields.js'
 import {CookiesSettingsFields} from '@renderer/components/wizard/CookiesSettingsFields.js'
 import {DownloadProfilesSettingsTab} from '@renderer/components/wizard/DownloadProfilesSettingsTab.js'
 import {MixedUrlPromptDialog} from '@renderer/components/wizard/MixedUrlPromptDialog.js'
@@ -39,7 +39,9 @@ import {buildAppSettings} from '../shared/settingsFixtures.js'
 const SCREENS: readonly [string, () => ReactNode][] = [
 	['AboutDialog', () => <AboutDialog />],
 	['ThemeToggle', () => <ThemeToggle />],
-	['BehaviorSettingsPanel', () => <BehaviorSettingsPanel />],
+	['ConcurrencyFields', () => <ConcurrencyFields />],
+	['FailureFields', () => <FailureFields />],
+	['AppBehaviorFields', () => <AppBehaviorFields />],
 	['CookiesSettingsFields', () => <CookiesSettingsFields />],
 	['DownloadProfilesSettingsTab', () => <DownloadProfilesSettingsTab />],
 	['MixedUrlPromptDialog', () => <MixedUrlPromptDialog />],

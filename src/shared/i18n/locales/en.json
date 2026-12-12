@@ -714,14 +714,86 @@
 			"zoom": "Interface size",
 			"zoomDesc": "Scales every screen."
 		},
-		"nav": {
+		"groups": {
+			"about": "About Creelbox",
 			"appearance": "Appearance",
-			"behavior": "Downloads",
+			"atOnce": "At the same time",
+			"connection": "Connection",
+			"cookies": "Cookies",
 			"explore": "Explore",
+			"failures": "When something goes wrong",
+			"files": "Names and folders",
+			"media": "Media preferences",
+			"pacing": "Pacing",
+			"playlists": "Playlists",
+			"shortcut": "Shortcut",
+			"speed": "Speed",
+			"whileRunning": "While it runs"
+		},
+		"nav": {
+			"about": "About",
+			"appearance": "Appearance",
+			"behavior": "Behaviour",
+			"cookies": "Cookies",
+			"downloads": "Downloads",
+			"explore": "Explore",
+			"files": "Files and folders",
 			"heading": "Settings",
-			"hotkey": "Global hotkey",
-			"input": "Input",
-			"label": "Settings sections"
+			"label": "Settings sections",
+			"network": "Network",
+			"playlists": "Playlists",
+			"profiles": "Profiles"
+		},
+		"search": {
+			"clear": "Clear",
+			"empty": "Nothing in settings matches “{{query}}”.",
+			"placeholder": "Search settings"
+		},
+		"sections": {
+			"about": {
+				"lede": "What this is, and how to tell us something about it.",
+				"title": "About"
+			},
+			"appearance": {
+				"lede": "How the window looks and what language it speaks.",
+				"title": "Appearance"
+			},
+			"behavior": {
+				"lede": "What the app does while it runs, and what it leaves behind.",
+				"title": "Behaviour"
+			},
+			"cookies": {
+				"lede": "How Creelbox proves to a site that you are signed in.",
+				"title": "Cookies"
+			},
+			"downloads": {
+				"lede": "How many things run at once, and what happens when one fails.",
+				"title": "Downloads"
+			},
+			"explore": {
+				"lede": "The browser built into Creelbox, and the sign-in it keeps.",
+				"title": "Explore"
+			},
+			"files": {
+				"lede": "What a finished download is called and where it lands.",
+				"title": "Files and folders"
+			},
+			"network": {
+				"lede": "How requests leave this machine, and how fast they go out.",
+				"title": "Network"
+			},
+			"playlists": {
+				"lede": "How much of a long list Creelbox looks at before you choose.",
+				"title": "Playlists"
+			},
+			"profiles": {
+				"lede": "Which track and which picture Creelbox reaches for first.",
+				"title": "Profiles"
+			}
+		},
+		"stepper": {
+			"decrease": "Fewer: {{label}}",
+			"increase": "More: {{label}}"
 		}
 	},
 	"share": {

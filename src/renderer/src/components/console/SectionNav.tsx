@@ -16,7 +16,9 @@ export interface SectionNavItem<T extends string> {
 
 export interface SectionNavProps<T extends string> {
 	items: readonly SectionNavItem<T>[]
-	current: T
+	// Undefined marks nothing, for a screen that is showing something other
+	// than one of these sections -- Settings while a search is open.
+	current: T | undefined
 	onSelect: (value: T) => void
 	// Names the nav for a screen reader. Two navs on one screen (the wizard has
 	// the rail and its steps) are indistinguishable without it.

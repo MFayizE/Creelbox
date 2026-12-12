@@ -405,6 +405,24 @@ body {
 
 /* The format table: a quiet header that stays legible against the rows, and
    rows tight enough that a long format list is still one screenful. */
+/* A settings group owns the shape of its rows, whatever they are built from:
+   the app's settings were written as `Field`s and switches long before the
+   group existed, and making the group's padding and dividers theirs is what
+   lets the two live together without rewriting every setting. */
+/* Search hides what it does not match, rows and whole groups alike. */
+.settings-group-rows > [data-filtered-out],
+.settings-group[data-filtered-out] {
+	display: none;
+}
+
+.settings-group-rows > * {
+	padding: 13px 16px;
+}
+
+.settings-group-rows > * + * {
+	border-top: 1px solid var(--border);
+}
+
 .console-format-table thead tr {
 	background: var(--surface-raised);
 }
