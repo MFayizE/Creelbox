@@ -109,7 +109,7 @@ function applyUiKitStage(): void {
 function applyBootSplashPreview(): void {
 	const url = new URL(window.location.href)
 	// Keep theme/locale/platform knobs; drop app scenario state.
-	for (const p of ['backdrop', 'bootSplash', 'playlist', 'probeError', 'probeErrorTarget', 'mockStep']) url.searchParams.delete(p)
+	for (const p of ['bootSplash', 'playlist', 'probeError', 'probeErrorTarget', 'mockStep']) url.searchParams.delete(p)
 	url.searchParams.set('scenario', 'boot-splash')
 	window.location.assign(`${url.pathname}${url.search}${url.hash}`)
 }

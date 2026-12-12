@@ -45,7 +45,13 @@ export function VideoPartSwitch(): ReactNode {
 				}}
 				disabled={unavailable !== null}
 				aria-label={t('wizard.part.switchLabel')}
-				className="shrink-0"
+				// `shrink-0` here let the two labels run past the group's own
+				// right edge once they stopped fitting side by side: the group is
+				// capped at the card's width, so what cannot shrink spills. The
+				// long locales (Burmese at 150% zoom) hit that first. Wrapping to
+				// a second line is what the chapter chips and the download-type
+				// group already do.
+				className="flex-wrap"
 				data-testid="video-part-switch"
 			>
 				<ToggleGroupItem value="whole" data-testid="video-part-whole">

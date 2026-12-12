@@ -31,7 +31,7 @@ describe('DownloadProfilesHome action rows', () => {
 		// flush to the window edge and sits outside what gets centred.
 		expect(screen.getByTestId('home-content')).toHaveClass('max-w-6xl')
 		expect(actionRows).toHaveClass('w-full')
-		expect(actionRows).toHaveClass('sm:grid-cols-2')
+		expect(actionRows).toHaveClass('@md:grid-cols-2')
 	})
 
 	it('keeps static supported-site proof out of the main URL workflow', () => {

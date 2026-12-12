@@ -59,22 +59,20 @@ test('scenario gallery is available in browser-mock mode', async ({page}) => {
 	await expect(page.getByTestId('scenario-button-playlist-multi-profile-scale')).toBeVisible()
 })
 
-test('backdrop-only gallery action preserves environment knobs', async ({page}) => {
+test('a gallery action that clears scenario state preserves environment knobs', async ({page}) => {
 	await openWithParams(page, 'theme=light&locale=uk&platform=darwin&scenario=queue-active&playlist=101&mockStep=confirm')
 
 	await page.getByTestId('scenario-gallery-toggle').click()
-	await page.getByTestId('scenario-backdrop-only').click()
-	await page.waitForURL(/backdrop=1/)
+	await page.getByTestId('scenario-boot-splash').click()
+	await page.waitForURL(/scenario=boot-splash/)
 
 	const url = new URL(page.url())
-	expect(url.searchParams.get('backdrop')).toBe('1')
+	expect(url.searchParams.get('scenario')).toBe('boot-splash')
 	expect(url.searchParams.get('theme')).toBe('light')
 	expect(url.searchParams.get('locale')).toBe('uk')
 	expect(url.searchParams.get('platform')).toBe('darwin')
-	expect(url.searchParams.get('scenario')).toBeNull()
 	expect(url.searchParams.get('playlist')).toBeNull()
 	expect(url.searchParams.get('mockStep')).toBeNull()
-	await expect(page.getByTestId('backdrop-stage')).toBeVisible()
 })
 
 test('startup launch modes keep the browser-mock splash available', async ({page}) => {
@@ -112,11 +110,16 @@ test('screen preset scenarios land on their natural screens', async ({page}) => 
 })
 
 test('audio track quality scenarios render quality bars, languages and channel layouts', async ({page}) => {
-	// A chip's quality bars are decoration; its spoken name and hint say the grade.
-	const chipWith = (quality: string) =>
+	// The channel layout rides in the details cell behind its codec ("E-AC-3 · 5.1"),
+	// so it is the tail of that cell rather than a cell of its own.
+	const surroundDetail = /\u00b7 5\.1$/
+	// The quality bars are decoration in a cell of their own; the row's radio is
+	// what speaks the grade, so the row is what ties the two together.
+	const trackWith = (quality: string) =>
 		page
-			.getByRole('radio')
+			.getByRole('row')
 			.filter({has: page.getByTestId(`audio-quality-${quality}`)})
+			.getByRole('radio')
 			.first()
 
 	await openScenario(page, 'probe-audio-multilingual')
@@ -124,7 +127,7 @@ test('audio track quality scenarios render quality bars, languages and channel l
 	// One language at a time, named in the UI language and picked from a list that says how many there are.
 	await expect(page.getByTestId('audio-language')).toContainText('English · Original')
 	await expect(page.getByText(/^\d+ languages$/)).toBeVisible()
-	await expect(chipWith('medium')).toHaveAttribute('aria-label', /Medium quality/)
+	await expect(trackWith('medium')).toHaveAttribute('aria-label', /Medium quality/)
 	await expect(page.getByRole('radio', {name: /^Spanish/})).toHaveCount(0)
 	await page.getByTestId('audio-language').click()
 	await page.getByRole('option', {name: 'Spanish', exact: true}).click()
@@ -133,13 +136,13 @@ test('audio track quality scenarios render quality bars, languages and channel l
 
 	await openScenario(page, 'probe-audio-surround')
 	await expect(page.getByTestId('step-formats')).toBeVisible({timeout: 6_000})
-	await expect(page.getByText('5.1', {exact: true}).first()).toBeVisible()
-	await expect(chipWith('high')).toHaveAttribute('aria-label', /High quality/)
+	await expect(page.getByText(surroundDetail).first()).toBeVisible()
+	await expect(trackWith('high')).toHaveAttribute('aria-label', /High quality/)
 
 	await openScenario(page, 'probe-audio-stereo')
 	await expect(page.getByTestId('step-formats')).toBeVisible({timeout: 6_000})
 	await expect(page.getByTestId('audio-language')).toHaveCount(0)
-	await expect(page.getByText('5.1', {exact: true})).toHaveCount(0)
+	await expect(page.getByText(surroundDetail)).toHaveCount(0)
 	await expect(page.getByTestId('audio-quality-low').first()).toBeVisible()
 })
 
