@@ -168,6 +168,7 @@ export function UrlStreamDeck({view, onEditProfile, onManageProfiles, offeredLin
 
 	function runQuick(): void {
 		if (!ready) return
+		if (urlPeek.status !== 'ready') clearUrlPeek()
 		if (batch) {
 			void bulkQuickDownload(buildBulkUrlPreview(wizardUrl).acceptedUrls)
 			return
@@ -178,15 +179,20 @@ export function UrlStreamDeck({view, onEditProfile, onManageProfiles, offeredLin
 	// The one video out of a list it sits in, rather than the list.
 	function runThisVideo(): void {
 		if (!ready) return
+		if (urlPeek.status !== 'ready') clearUrlPeek()
 		void quickDownload({url: wizardUrl, entry: 'url-tab', playlistMode: 'video'})
 	}
 
 	function runInteractive(): void {
 		if (!ready) return
 		if (batch) {
+			clearUrlPeek()
 			startBulkUrls(buildBulkUrlPreview(wizardUrl).acceptedUrls)
 			return
 		}
+		// A look that has not started is dropped rather than raced: once the
+		// download is asked for, it owns the probe.
+		if (urlPeek.status !== 'ready') clearUrlPeek()
 		void submitUrl()
 	}
 

@@ -476,7 +476,7 @@ test('Electron bulk metadata concurrency and back/next navigation reach complete
 		const rawBulkText = [...urls.videos(FIXTURE_VIDEO_IDS), urls.video(FIXTURE_VIDEO_IDS[0])].join('\n')
 		await startBulkFromClipboard(page, app, rawBulkText)
 		await expect(page.locator('[data-testid="deck-batch-ready"]')).toContainText('10')
-		await expect(page.locator('[data-testid="bulk-url-ignored-count"]')).toContainText('1')
+		await expect(page.locator('[data-testid="deck-batch-dedupe"]')).toContainText('1')
 		await page.locator('[data-testid="profiles-interactive-download"]').click()
 
 		await expect(page.locator('[data-testid="step-playlist-items"]')).toBeVisible()
