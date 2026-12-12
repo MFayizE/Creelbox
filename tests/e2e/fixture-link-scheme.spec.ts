@@ -36,7 +36,7 @@ test('a link on the launch command line fills the URL field and queues nothing',
 	})
 })
 
-test('a second launch hands its link to the running app, which replaces the field with Undo', async () => {
+test('a second launch hands its link to the running app, which offers it over what is typed', async () => {
 	test.setTimeout(120_000)
 	await withFixtureProductApp({userDataPrefix: 'creelbox-fixture-link-second-user-', outputPrefix: 'creelbox-fixture-link-second-out-'}, async ({page, urls, queue, userDataDir, launchSecondInstance}) => {
 		const input = page.getByTestId('profiles-main-input')
@@ -46,11 +46,13 @@ test('a second launch hands its link to the running app, which replaces the fiel
 		const second = await launchSecondInstance([buildCreelboxLink(videoUrl)])
 		expect(second.exitCode).toBe(0)
 
-		await expect(input).toHaveValue(videoUrl, {timeout: 10_000})
-		const replacedToast = page.locator('[data-sonner-toast]', {hasText: 'Replaced with the link opened in Creelbox'})
-		await expect(replacedToast).toBeVisible()
-		await replacedToast.getByRole('button', {name: 'Undo'}).click()
+		// The deck shows what arrived and waits: the field keeps what was typed
+		// until the offer is taken.
+		await expect(page.getByTestId('deck-clipboard-url')).toHaveText(videoUrl, {timeout: 10_000})
 		await expect(input).toHaveValue('https://example.com/already-here')
+		await page.getByTestId('deck-clipboard-use').click()
+		await expect(input).toHaveValue(videoUrl)
+		await input.fill('https://example.com/already-here')
 
 		// A malformed link is dropped with a log line, and the field keeps what the user typed.
 		const rejected = await launchSecondInstance([`creelbox://open?url=${encodeURIComponent(videoUrl)}&folder=%2Ftmp`])

@@ -52,18 +52,23 @@ export function createUrlPeekSlice(set: SetState, get: GetState): UrlPeekSlice {
 			}
 			set({urlPeek: {...EMPTY_URL_PEEK, url: trimmed, status: 'loading'}})
 			peekTimer = setTimeout(() => {
-				window.appApi.downloads.probe({url: trimmed, ownerKey: PEEK_KEY}).then(
-					result => {
-						// A newer link has already taken over: let it have the field.
-						if (token !== peekToken) return
-						set({urlPeek: result.ok ? peekFromProbe(trimmed, result.data) : {...EMPTY_URL_PEEK, url: trimmed, status: 'error'}})
-					},
-					(error: unknown) => {
-						if (token !== peekToken) return
-						console.warn('[url-peek] probe failed', error)
-						set({urlPeek: {...EMPTY_URL_PEEK, url: trimmed, status: 'error'}})
-					}
-				)
+				window.appApi.downloads
+					// A look at the link, not at what it belongs to: a video inside a
+					// playlist is read as that video, so the peek never enumerates a
+					// list the user has not asked for.
+					.probe({url: trimmed, playlistMode: 'video', ownerKey: PEEK_KEY})
+					.then(
+						result => {
+							// A newer link has already taken over: let it have the field.
+							if (token !== peekToken) return
+							set({urlPeek: result.ok ? peekFromProbe(trimmed, result.data) : {...EMPTY_URL_PEEK, url: trimmed, status: 'error'}})
+						},
+						(error: unknown) => {
+							if (token !== peekToken) return
+							console.warn('[url-peek] probe failed', error)
+							set({urlPeek: {...EMPTY_URL_PEEK, url: trimmed, status: 'error'}})
+						}
+					)
 			}, PEEK_DEBOUNCE_MS)
 		}
 	}

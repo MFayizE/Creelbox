@@ -192,11 +192,11 @@ test('hotkey acknowledges every hidden-window attempt through the OS channel onl
 			await pressHotkey(app)
 			await expectSinkLine(sink, 'Could not add that link')
 
-			// Multi-URL clipboard: hint copy, no dialog opens.
+			// Multi-URL clipboard: hint copy, and nothing is pasted for the user.
 			await writeClipboard(app, `${url}\n${urls.video(FIXTURE_VIDEO_IDS[1])}`)
 			await pressHotkey(app)
 			await expectSinkLine(sink, 'Multiple links copied — use Bulk URLs')
-			await expect(page.locator('[data-testid="profiles-main-input"]')).toHaveValue('')
+			await expect(page.locator('[data-testid="deck-batch"]')).toHaveCount(0)
 
 			// Empty clipboard: acknowledged, not silent.
 			await writeClipboard(app, '   ')

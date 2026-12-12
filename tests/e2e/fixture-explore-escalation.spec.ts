@@ -87,8 +87,8 @@ test('Explore escalation signs in only the download that needs an account', asyn
 
 	await withFixtureProductApp({settings: exploreMode, exploreCookies: SIGNED_IN_EXPLORE_SESSION, userDataPrefix: 'creelbox-fixture-explore-user-', outputPrefix: 'creelbox-fixture-explore-out-'}, async ({app, page, fixtureServer, userDataDir, urls, files}) => {
 		await startBulkFromClipboard(page, app, [urls.video(SIGN_IN_VIDEO_ID), urls.video(ORDINARY_VIDEO_ID)].join('\n'))
-		await expect(page.locator('[data-testid="bulk-url-valid-count"]')).toContainText('2')
-		await page.locator('[data-testid="bulk-url-confirm"]').click()
+		await expect(page.locator('[data-testid="deck-batch-ready"]')).toContainText('2')
+		await page.locator('[data-testid="profiles-interactive-download"]').click()
 
 		const rows = page.locator('[data-testid^="playlist-item-row-"]')
 		await expect(page.locator('[data-testid="step-playlist-items"]')).toBeVisible({timeout: 60_000})

@@ -15,8 +15,12 @@ export function UrlBatchList({preview, onRemove}: {preview: BulkUrlPreview; onRe
 		<div className="border-t border-border px-[18px] py-3" data-testid="deck-batch">
 			<div className="flex flex-wrap items-center justify-between gap-2 pb-2 text-deck-meta" data-testid="deck-batch-summary">
 				<span className="flex items-center gap-2">
-					<strong>{t('wizard.url.deck.batchReady', {count: preview.accepted.length})}</strong>
-					{preview.rejected.length > 0 ? <span className="rounded-md bg-accent px-2 py-0.5 text-deck-micro font-semibold text-selected">{t('wizard.url.deck.dedupe', {count: preview.rejected.length})}</span> : null}
+					<strong data-testid="deck-batch-ready">{t('wizard.url.deck.batchReady', {count: preview.accepted.length})}</strong>
+					{preview.rejected.length > 0 ? (
+						<span className="rounded-md bg-accent px-2 py-0.5 text-deck-micro font-semibold text-selected" data-testid="deck-batch-dedupe">
+							{t('wizard.url.deck.dedupe', {count: preview.rejected.length})}
+						</span>
+					) : null}
 				</span>
 				<span className="text-subtle-foreground">{t('wizard.url.deck.batchScope')}</span>
 			</div>
