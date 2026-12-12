@@ -527,6 +527,15 @@ body {
    raised surface. The active marker is the Tabs primitive's own -- vertical
    orientation already puts it on the inline end -- so all this adds is the
    filled shape behind a destination and the pulse on a working queue. */
+/* `isolation` is what makes the marker visible at all. The pill is a `z-index:
+   -1` child, so without a stacking context on the destination itself it is
+   painted behind the nearest ancestor that has one -- and the rail carries an
+   opaque raised surface, which swallowed it. Selection and hover were being
+   drawn under the rail's own background this whole time. */
+.console-rail [data-rail-destination] {
+	isolation: isolate;
+}
+
 .console-rail [data-rail-destination]::before {
 	content: '';
 	position: absolute;
@@ -543,9 +552,25 @@ body {
 	opacity: 1;
 }
 
+/* The chosen destination is a solid accent square with ink on it, as the
+   prototype draws it -- a tint of the accent reads as a hover state, which is
+   what this used to be mistaken for. The marker is the fill, so the icon has
+   to leave the muted grey it wears everywhere else. */
+.console-rail [data-rail-destination][data-active] {
+	color: var(--primary-foreground);
+}
+
 .console-rail [data-rail-destination][data-active]::before {
 	opacity: 1;
-	background: color-mix(in srgb, var(--primary) 14%, transparent);
+	background: var(--primary);
+}
+
+/* On the filled square the badge swaps its colours round, so it stays legible
+   against the accent instead of vanishing into it. */
+.console-rail [data-rail-destination][data-active] [data-slot='badge'] {
+	background: var(--primary-foreground);
+	color: var(--primary);
+	border-color: var(--primary);
 }
 
 .console-rail .download-count-badge {
@@ -555,7 +580,7 @@ body {
 
 /* A queue that is working says so from wherever you are, since the rail is
    always on screen. */
-.console-rail .queue-tab-working::before {
+.console-rail .queue-tab-working:not([data-active])::before {
 	opacity: 1;
 	background: color-mix(in srgb, var(--primary) 12%, transparent);
 }
@@ -565,7 +590,7 @@ body {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	.console-rail .queue-tab-working::before {
+	.console-rail .queue-tab-working:not([data-active])::before {
 		animation: queue-tab-working-pulse 1.9s ease-in-out infinite;
 	}
 }

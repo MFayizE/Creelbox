@@ -2,11 +2,11 @@ import {useCallback, useEffect, useRef, type ReactNode} from 'react'
 import {useTranslation} from 'react-i18next'
 import {Compass, Inbox, Link2, Settings, Users, type LucideIcon} from 'lucide-react'
 import {cn} from '@renderer/lib/utils.js'
-import appIcon from '@renderer/assets/App-icon-HQ.png'
 import {Badge} from '../ui/badge.js'
 import {Button} from '../ui/button.js'
 import {SpeechBubble} from '../shared/SpeechBubble.js'
 import {Hint} from '../shared/Hint.js'
+import {BrandMark} from '../shared/BrandMark.js'
 import {ThemeCycleButton} from '../system/ThemeToggle.js'
 import type {ProfilesTab} from '@shared/schemas.js'
 import {useAppStore} from '../../store/useAppStore.js'
@@ -35,7 +35,7 @@ const QUEUE_TAB_TIP_VISIBLE_MS = 5_000
 // Selection and focus each draw a ring about 3px beyond the box, arrow keys can
 // put the two on neighbours, and the spacing test asks for 8px of clear air
 // between painted edges.
-const RAIL_BUTTON = 'relative size-11 shrink-0 flex-none grid place-items-center rounded-lg border-0 bg-transparent text-muted-foreground cursor-pointer [&_svg]:size-5'
+const RAIL_BUTTON = 'relative size-[42px] shrink-0 flex-none grid place-items-center rounded-[11px] border-0 bg-transparent text-muted-foreground cursor-pointer [&_svg]:size-5'
 
 export interface ConsoleRailProps {
 	activeTab: ProfilesTab
@@ -76,11 +76,11 @@ export function ConsoleRail({activeTab, queueCue, settingsCue, settingsNudging, 
 	}, [])
 
 	return (
-		<nav ref={railRef} className="console-rail flex w-14 shrink-0 flex-col items-center gap-4 border-e border-border py-3" aria-label={t('wizard.tabsNavAria')} data-testid="console-rail">
+		<nav ref={railRef} className="console-rail flex w-16 shrink-0 flex-col items-center gap-2 border-e border-border py-3.5" aria-label={t('wizard.tabsNavAria')} data-testid="console-rail">
 			{/* The mark is the prototype's, and it is not a destination: clicking it
 			    would either do nothing or duplicate Download. It is decoration with a
 			    name, so it is hidden from the reading order. */}
-			<img src={appIcon} alt="" aria-hidden className="mb-2 size-7 shrink-0 rounded-md" data-testid="rail-mark" />
+			<BrandMark className="mb-2 w-[38px]" testId="rail-mark" />
 
 			<RailDestination value="download" activeTab={activeTab} icon={Link2} label={t('wizard.steps.url')} onKeyDown={onKeyDown} />
 			{exploreEnabled ? <ExploreDestination activeTab={activeTab} exploreNoticeSeen={exploreNoticeSeen} onKeyDown={onKeyDown} /> : null}
