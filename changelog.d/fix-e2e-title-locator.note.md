@@ -1,0 +1,1 @@
+The resilience test asked for the video's title without saying where. The format step shows it twice now — once in the column that identifies the video, once in the summary that confirms the choice — so the assertion names the column it meant.
