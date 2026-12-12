@@ -120,47 +120,77 @@ Navigation lives in a vertical rail down the left edge (URL / Explore / Download
 
 ## 2. Colors
 
-A single deep teal carries identity across two skies, a deep aurora-teal void (dark) and a luminous cool-teal field (light); status colors (green / amber / red) speak only for queue state in both.
+One brand lime on a deep green ground, in two schemes. The kit
+(`brand/guidelines/colors.txt`) names six: Ink `#071B18`, Primary `#0A1F1B`,
+Secondary `#0E3D2E`, Accent `#A7FF00`, Subtle `#E7FFE9`, Surface `#F8FAF8`.
+Every neutral carries the same green cast, so a hairline beside a brand fill
+never reads as a second family.
 
-### Primary (constant across modes)
-- **Deep Teal** (`#157584`, `hsl(188 72% 30%)`): The one voice. Primary action fills (Quick Download, Pull it!), the active-profile selection, focus rings, progress fill, selected radio options, and the aurora bloom's core hue. The only saturated color a user sees on a calm screen. Identical in both modes.
-- **Teal Deepen** (`#105e6a`, `hsl(188 74% 24%)`): Hover/active state of the primary; the deeper end of the progress-bar gradient. Deepens on interaction, rather than brightening: the fill carries near-white label text, and lightening it drops that pairing under WCAG AA.
+### Where the palette lives
 
-### Neutral — Dark (the void)
-- **Void** (`#071012`, `hsl(193 45% 5%)`): App background. Near-black teal, not pure black, so the aurora has something to tint. Deeper than the old `hsl(240 20% 6%)`.
-- **Glass Surface** (`#121e21`, `hsl(193 30% 10%)` at ~85% opacity): Default panel material. Translucent with backdrop blur so the aurora reads through.
-- **Raised Glass** (`#18262a`, `hsl(193 28% 13%)`): Popovers, dropdowns, the active-profile card. Floats above another glass surface.
-- **Ink** (`#f1f7f9`, `hsl(193 40% 96%)`): Primary text.
-- **Ink Muted** (`#9dbbc3`, `hsl(193 24% 69%)`): Secondary text. Verified ≥4.5:1 on Void and Glass Surface.
-- **Ink Subtle** (`#6a8890`, `hsl(193 15% 49%)`): Labels, placeholders, metadata. Label sizes / large text only.
-- **Hairline** (`#ffffff14`, `hsla(0 0% 100% / 0.08)`): Border on glass. A whisper.
-- **Glow Border** (`#1b94a766`, `hsl(188 72% 38% / 0.4)`): The lit edge on active/primary/focused surfaces.
+Colour lives in exactly two places, and nowhere else:
 
-### Neutral — Light (the field)
-- **Field** (`#f1f7f9`, `hsl(193 40% 96%)`): App background. A cool, faintly teal near-white, never warm cream. The aurora is a pale teal wash in the corners, not a glow.
-- **Glass Surface** (`#ffffff` at ~70% opacity over the field, blurred): Default panel material. Frosted white; the field shows through softly.
-- **Raised Glass** (`#ffffff`, opaque): Popovers, dropdowns, the active-profile card.
-- **Ink** (`#142529`, `hsl(193 35% 12%)`): Primary text. Deep teal, not pure black.
-- **Ink Muted** (`#5b747b`, `hsl(193 15% 42%)`): Secondary text. Verified ≥4.5:1 on Field and white glass.
-- **Ink Subtle** (`#9aa8ac`, `hsl(193 10% 64%)`): Labels, placeholders, metadata. Label sizes / large text only; never body prose.
-- **Hairline** (`#dbe4e6`, `hsl(193 18% 88%)`): Border on glass. A soft cool-gray line.
-- **Glow Border** (`#15758440`, `hsl(188 72% 30% / 0.25)`): Same teal edge, slightly softer alpha so it reads against the bright field.
+1. **`src/renderer/src/styles.css`** — what every style shares and no style may
+   override: the brand lime (`--primary`), the ink it carries, the status hues,
+   the focus ring, `--radius`. Change the brand here and it changes everywhere.
+2. **`src/renderer/src/styles/minimal.css`** — the surfaces, twice: once under
+   `:root` (light) and once under `.dark`. This is the file to edit to restyle
+   the app.
 
-### Tertiary (status only)
-- **Done Green** (`#1ec87b`, `hsl(153 74% 45%)`): Completed jobs. Paired with `hsl(153 74% 45% / 0.05)` glow.
-- **Paused Amber** (`#ffc042`, `hsl(40 100% 63%)`): Paused jobs, warnings (e.g. unsigned-build splash note).
-- **Error Red** (`#ff385d`, `hsl(349 100% 61%)`): Failed jobs, destructive actions, invalid input. Always paired with an icon and text; never color-alone.
+`tests/unit/style-contract.test.ts` fails if a token is set in one scheme and
+not the other, or if a text/background pair drops under WCAG AA 4.5:1.
 
-### Named Rules
-**The Two-Sky Rule.** The look (§8) has exactly two skies, dark and light: the dark **void** and the light **field**. The brand signal and the status colors are identical in both; only the neutrals and the material flip. Toggling scheme must feel like the same product lit differently, never a recolored second app.
+| Token | Light | Dark | Draws |
+| --- | --- | --- | --- |
+| `--background` | `#f8faf8` | `#071b18` | The window behind everything |
+| `--card` | `#ffffff` | `#0b221e` | Cards, sheets, the unpicked option |
+| `--secondary` | `#f2f7f4` | `#0f2c26` | A panel one step in from a card |
+| `--popover` | `#ffffff` | `#0b221e` | Menus and popovers |
+| `--primary` | `#a7ff00` | `#a7ff00` | The one fill: Quick Download, the picked size (in `styles.css`) |
+| `--primary-foreground` | `hsl(171 59% 7%)` | same | Ink on that fill (in `styles.css`) |
+| `--accent` | `#e7ffe9` | `rgb(167 255 0 / 0.12)` | The picked option's wash |
+| `--selected-foreground` | `#0e3d2e` | `#a7ff00` | Text on that wash |
+| `--active-card-fill` | lime→white gradient | lime→green gradient | The card in force on a shelf of cards |
+| `--border` / `--border-strong` | `#dfeae3` / `#c6dbd0` | 9% / 16% `#e7ffe9` | Hairlines |
+| `--muted-foreground` | `#4b665d` | `#9ab7ad` | Secondary text (AA on card and canvas) |
+| `--text-subtle` | `#5f7970` | `#6e8c82` | Labels and metadata |
 
-**The Lit-Edge Rule.** Glass panels catch the teal light along their edges: a luminous gradient edge is the *default* panel finish, not an exception. This is the Aurora Console look. What's rationed is **intensity**, not presence: secondary panels get a soft edge gradient; the primary split control gets the hottest edge plus a real outer bloom. Two things may both glow; only one may glow *brightest*.
+Two deviations from the drawing are deliberate and tested: the subtle greys are
+lifted until they clear AA (`#7a948b` measures 3.3:1), and lime is never text
+on a light surface (1.24:1) — there the picked option speaks in Secondary.
 
-**The One Voice Rule.** Deep Teal is the only saturated non-status hue anywhere, the edge light, the bloom, the aurora core, the primary fill, the selection. No second accent competes. Saturated *fill* (as opposed to an edge ring) stays reserved for the primary action and the current selection.
+### The scale
 
-**The Aurora-Is-Intentional Rule.** The background bloom is deliberate atmosphere, a real light source the glass floats on, not stray decoration. It is bright and present (a nebula top-right, a violet wash left), never a faint afterthought. It lives only on the fixed canvas behind content; never blurred, never painted onto a scrolling surface.
+`src/renderer/src/styles.css` holds the sizes, in one `@theme` block: the
+`--text-deck-*` type ramp (hero 1.75rem through micro 0.71875rem), the
+`--radius-deck-*` ramp (card 20px, tile 14px, panel 13px, control 10px, chip
+9px, inner 7px), and the `--shadow-*` set. A name added there must also be
+registered in `extendTailwindMerge` in `src/renderer/src/lib/utils.ts`, or
+`tests/unit/cn-design-tokens.test.ts` fails: tailwind-merge cannot dedupe a
+class it does not know. The dev kit (`/dev` → UI kit) renders both ramps, so a
+change to either is visible before it reaches a screen.
 
-**The Status-Plus-Icon Rule.** Done / Paused / Error never communicate by color alone. Every status color ships with an icon and a text label, because color blindness and locale both have to read it.
+### Status (never alone)
+
+- **Done** `--success`: a finished pull.
+- **Paused** `--warning`: a held pull, an unsigned build.
+- **Error** `--destructive`: a failed pull, a destructive action, invalid input.
+
+### Named rules
+
+**One voice.** Lime is the only saturated hue that is not status. It arrives as
+a flat fill or a 12% wash, never a gradient sheen, and one thing on a screen
+carries it at full strength.
+
+**Two schemes, one product.** Dark and light share the brand and the status
+colours; only the neutrals flip. Switching must feel like the same room lit
+differently.
+
+**Ink on lime, never lime on white.** The lime fill carries `#071c19`. On a
+light surface the picked thing speaks in Secondary green instead.
+
+**Status plus icon.** Done, paused and failed always ship an icon and a word.
+Colour alone is not a message.
 
 ## 3. Typography
 

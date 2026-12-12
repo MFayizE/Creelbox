@@ -1,7 +1,7 @@
 import {useEffect, useMemo, useRef, useState, type ClipboardEvent, type KeyboardEvent, type ReactNode} from 'react'
 import type {TFunction} from 'i18next'
 import {useTranslation} from 'react-i18next'
-import {Check, ChevronDown, ClipboardPaste, Download, FolderOpen, Link2, PenLine, Wand2, X} from 'lucide-react'
+import {Check, ChevronDown, ClipboardPaste, Download, Link2, PenLine, Wand2, X} from 'lucide-react'
 import {cleanUrl} from '@shared/cleanUrl.js'
 import {classifyPastedText} from '@shared/clipboardLinks.js'
 import {videoListKind} from '@shared/urlIntent.js'
@@ -19,6 +19,8 @@ import {DEFAULT_FILENAME_TEMPLATE, renderFilenameTemplate, templateSite, type Te
 import {buildBulkUrlPreview} from './bulkUrlPreview.js'
 import {pinnedProfileOptions} from './pinnedProfiles.js'
 import {profileSpecLabel} from './profileSpecLabel.js'
+import {DeckAutoDownloadRow} from './DeckAutoDownloadRow.js'
+import {DeckDestinationMenu} from './DeckDestinationMenu.js'
 import {ClipboardRadar} from './ClipboardRadar.js'
 import {DeckPullsTray} from './DeckPullsTray.js'
 import {UrlBatchList} from './UrlBatchList.js'
@@ -62,11 +64,31 @@ export function UrlStreamDeck({view, onEditProfile, onManageProfiles, offeredLin
 	const startBulkUrls = useAppStore(state => state.startBulkUrls)
 	const queue = useAppStore(state => state.queue)
 	const clearCompleted = useAppStore(state => state.clearCompleted)
+	const autoDownload = useAppStore(state => state.settings?.common.clipboardAutoDownload ?? false)
+	const setClipboardAutoDownload = useAppStore(state => state.setClipboardAutoDownload)
+	const saveDownloadProfile = useAppStore(state => state.saveDownloadProfile)
 	const nameOf = useProfileDisplayName()
 	const model = buildDownloadProfileActionModel(profilesPrefs)
 	const inputRef = useRef<HTMLTextAreaElement>(null)
 	const [menuOpen, setMenuOpen] = useState(false)
 	const profileName = nameOf(activeProfile)
+
+	// The deck writes to the same override the editor writes to, so a folder
+	// picked here is the profile's folder everywhere, not a one-off for today.
+	async function chooseDestination(): Promise<void> {
+		const current = activeProfile.output.kind === 'fixed' ? activeProfile.output.dir : undefined
+		const result = await window.appApi.dialog.chooseFolder(current)
+		if (!result.ok) {
+			notify.folderPickerFailed(result.error)
+			return
+		}
+		if (!result.data.path) return
+		await saveDownloadProfile({...activeProfile, output: {kind: 'fixed', dir: result.data.path}})
+	}
+
+	async function resetDestination(): Promise<void> {
+		await saveDownloadProfile({...activeProfile, output: {kind: 'default'}})
+	}
 
 	// Where the deck morphs: one line is a link, more than one is a batch. The
 	// text decides, so nothing has to be switched by hand.
@@ -292,31 +314,7 @@ export function UrlStreamDeck({view, onEditProfile, onManageProfiles, offeredLin
 									<PenLine aria-hidden />
 								</DeckIconButton>
 							</span>
-							{activeProfileDestination.trim() ? (
-								// Read-only here: the profile owns where it saves, so the hint
-								// says which rule produced this path and where to change it.
-								<Hint
-									label={
-										<span className="flex max-w-xs flex-col gap-1" data-testid="profiles-profile-destination-hint">
-											<span className="wrap-anywhere font-mono text-xs">{activeProfileDestination}</span>
-											<span className="text-muted-foreground">{t(activeProfileDestinationDetailKey)}</span>
-											<span>{t('wizard.url.profile.destinationEditHint')}</span>
-										</span>
-									}
-								>
-									<Button
-										type="button"
-										variant="ghost"
-										onClick={() => onEditProfile(activeProfile)}
-										className="inline-flex min-w-0 shrink items-center gap-1.5 rounded-deck-chip border border-transparent px-2.5 py-[7px] text-deck-meta font-medium text-muted-foreground transition-colors hover:border-border hover:text-foreground"
-										data-testid="profiles-profile-destination"
-									>
-										<FolderOpen aria-hidden className="size-4 shrink-0" />
-										<span className="sr-only">{t('wizard.url.profile.savesTo')}</span>
-										<span className="truncate font-mono text-deck-micro">{activeProfileDestination}</span>
-									</Button>
-								</Hint>
-							) : null}
+							{activeProfileDestination.trim() ? <DeckDestinationMenu profile={activeProfile} destination={activeProfileDestination} detail={t(activeProfileDestinationDetailKey)} onPick={chooseDestination} onReset={resetDestination} /> : null}
 						</div>
 						<div className="ms-auto flex shrink-0 items-center gap-2">
 							{listKind ? (
@@ -377,6 +375,8 @@ export function UrlStreamDeck({view, onEditProfile, onManageProfiles, offeredLin
 						))}
 					</div>
 				</section>
+
+				<DeckAutoDownloadRow enabled={autoDownload} profileName={profileName} onToggle={enabled => void setClipboardAutoDownload(enabled)} />
 
 				<DeckPullsTray items={queue} onClearCompleted={() => void clearCompleted()} onOpenQueue={onOpenQueue} />
 

@@ -65,7 +65,31 @@ const TOKENS = [
 	['warning', 'bg-warning'],
 	['destructive', 'bg-destructive'],
 	['border', 'bg-border'],
-	['border-strong', 'bg-border-strong']
+	['border-strong', 'bg-border-strong'],
+	['secondary', 'bg-secondary'],
+	['accent', 'bg-accent'],
+	['selected-fill', 'bg-selected-fill'],
+	['active-card-fill', 'card-active-fill']
+] as const
+
+// The deck's own scale, so a change to it is visible here before it is visible
+// on a screen. Each row is the token name and the class that draws it.
+const DECK_TYPE = [
+	['deck-hero', 'text-deck-hero'],
+	['deck-lead', 'text-deck-lead'],
+	['deck-body', 'text-deck-body'],
+	['deck-action', 'text-deck-action'],
+	['deck-meta', 'text-deck-meta'],
+	['deck-micro', 'text-deck-micro']
+] as const
+
+const DECK_RADII = [
+	['deck-card', 'rounded-deck-card'],
+	['deck-tile', 'rounded-deck-tile'],
+	['deck-panel', 'rounded-deck-panel'],
+	['deck-control', 'rounded-deck-control'],
+	['deck-chip', 'rounded-deck-chip'],
+	['deck-inner', 'rounded-deck-inner']
 ] as const
 // A Greek label is among the longest the app ships; it proves the wrap contract.
 const LONG_LABEL = 'Συμβατότητα με έξυπνη τηλεόραση'
@@ -140,6 +164,25 @@ export function UiKit({onExit}: {onExit: () => void}): ReactNode {
 						<p className="text-caption text-muted-foreground">Caption: timestamps, counts, hints</p>
 						<p className="text-label text-subtle-foreground uppercase">Label: section eyebrow</p>
 						<p className="font-mono text-sm tabular-nums">Mono: 1080p · 2.2 GB · 42%</p>
+					</Section>
+
+					<Section title="Deck scale">
+						<div className="flex flex-col gap-1.5">
+							{DECK_TYPE.map(([name, cls]) => (
+								<p key={name} className={cls}>
+									<span className="font-mono text-deck-micro text-subtle-foreground">{name}</span> Drop a link, pull it clean.
+								</p>
+							))}
+						</div>
+						<Separator />
+						<div className="grid grid-cols-3 gap-3 sm:grid-cols-6">
+							{DECK_RADII.map(([name, cls]) => (
+								<div key={name} className="flex flex-col gap-1.5">
+									<div className={`h-10 border border-border-strong bg-secondary ${cls}`} />
+									<span className="font-mono text-deck-micro text-muted-foreground">{name}</span>
+								</div>
+							))}
+						</div>
 					</Section>
 
 					<Section title="Colour tokens">

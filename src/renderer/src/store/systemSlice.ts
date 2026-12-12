@@ -669,8 +669,13 @@ export function createSystemSlice(set: SetState, get: GetState): SystemSlice {
 			await applyProfilesPatchAsync(get, set, 'downloadProfile.enabled', profiles)
 		},
 
+		// Nothing can start from the clipboard unless the clipboard is being
+		// watched, so turning this on turns that on with it. Turning it off
+		// leaves the watcher alone: the copied link goes back to waiting on
+		// the deck, which is the ordinary behaviour.
 		setClipboardAutoDownload: async (enabled: boolean) => {
-			await applyCommonPatchAsync(get, set, 'clipboardAutoDownload', {clipboardAutoDownload: enabled})
+			const patch = enabled ? {clipboardAutoDownload: true, clipboardWatchEnabled: true} : {clipboardAutoDownload: false}
+			await applyCommonPatchAsync(get, set, 'clipboardAutoDownload', patch)
 		},
 
 		setPinnedDownloadProfiles: async (pinned: string[]) => {

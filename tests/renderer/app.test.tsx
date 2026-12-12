@@ -1,4 +1,4 @@
-import {render, screen, fireEvent, waitFor} from '@testing-library/react'
+import {render, screen, fireEvent, waitFor, within} from '@testing-library/react'
 import {beforeEach, describe, expect, it, vi} from 'vite-plus/test'
 import {App} from '@renderer/App.js'
 import {useAppStore} from '@renderer/store/useAppStore.js'
@@ -187,7 +187,14 @@ describe('App renderer', () => {
 
 		const destination = await screen.findByTestId('profiles-profile-destination')
 		expect(destination).toHaveTextContent('/mnt/archive/Lectures')
-		await expectHint(destination, 'Using profile override + profile subfolder')
+
+		// Which rule produced the path, and the way to change it, are one click
+		// away on the screen that starts the download.
+		fireEvent.click(destination)
+		const menu = await screen.findByTestId('deck-destination-menu')
+		expect(menu).toHaveTextContent('Using profile override + profile subfolder')
+		expect(within(menu).getByTestId('deck-destination-choose')).toBeInTheDocument()
+		expect(within(menu).getByTestId('deck-destination-reset')).toBeInTheDocument()
 	})
 
 	it('closes the profile picker when opening the new profile editor', async () => {

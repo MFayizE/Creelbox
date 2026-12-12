@@ -74,6 +74,10 @@ export const notify = {
 		console.error(`[warmup] ${reason}`, error)
 		emit('error', i18next.t('notifications.warmupFailed'), 'warmup')
 	},
+	folderPickerFailed(error: unknown): void {
+		console.error('[dialog] folder picker failed', error)
+		emit('error', i18next.t('notifications.folderPickerFailed'), 'folder-picker')
+	},
 	shellActionFailed(action: string, error: unknown): void {
 		console.error(`[shell] ${action} failed`, error)
 		emit('error', i18next.t('notifications.shellActionFailed'), `shell-${action}`)

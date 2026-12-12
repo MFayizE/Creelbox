@@ -252,6 +252,7 @@
 		"exploreSignOutFailed": "Could not sign out of Explore. Try again.",
 		"filenameFolderTooDeep": "This folder is too deep for your system. The download may still fail — pick a shorter folder.",
 		"filenameTemplateCannotFit": "This video's name can't fit every part of your template, so the default name was used.",
+		"folderPickerFailed": "Could not open the folder picker.",
 		"folderSelectFailed": "Could not open the folder picker.",
 		"hotkey": {
 			"alreadyQueued": "Already in the queue — no copy added",
@@ -1727,6 +1728,8 @@
 			},
 			"deck": {
 				"allProfiles": "All {{count}} profiles & custom",
+				"autoDownloadHint": "A link you copy starts straight away with {{profileName}}",
+				"autoDownloadTitle": "Auto-download copied links",
 				"batchPlaceholder": "Paste multiple URLs (one per line) — Creelbox automatically removes duplicates…",
 				"batchPull_one": "Pull {{count}} URL",
 				"batchPull_other": "Pull {{count}} URLs",
@@ -1932,6 +1935,7 @@
 					"subtitles-only": "Subtitles only"
 				},
 				"changeGlobalDestination": "Change global destination",
+				"chooseFolder": "Choose another folder…",
 				"custom": "Custom",
 				"density": {
 					"grid": "Grid view",
@@ -1990,6 +1994,7 @@
 				"unpinAria": "Unpin {{profileName}} from the URL screen",
 				"urlSlot": "URL #{{index}}",
 				"use": "Use",
+				"useGlobalFolder": "Use the global folder",
 				"visible": "Visible",
 				"visibleBadge": "{{visible}} visible • {{pinned}} pinned to URL"
 			},
