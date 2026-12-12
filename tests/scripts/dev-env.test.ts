@@ -199,10 +199,25 @@ describe('dev-env pure helpers', () => {
 	})
 
 	it('forwards dev-only Chromium switches to Electron', () => {
-		const env = applyElectronLauncherEnv({ELECTRON_DISABLE_SANDBOX: '0', CREELBOX_CHROMIUM_SWITCHES: 'disable-features=AudioServiceOutOfProcess,AutoplayIgnoreWebAudio'}, {})
+		const env = applyElectronLauncherEnv({ELECTRON_DISABLE_SANDBOX: '0', CREELBOX_CHROMIUM_SWITCHES: 'disable-features=AudioServiceOutOfProcess,AutoplayIgnoreWebAudio'}, {platform: 'linux'})
 
 		expect(env.ELECTRON_DISABLE_SANDBOX).toBe('1')
 		expect(env.CREELBOX_CHROMIUM_SWITCHES).toBe('disable-features=AudioServiceOutOfProcess,AutoplayIgnoreWebAudio')
+	})
+
+	it('keeps the Chromium sandbox on for Windows dev runs', () => {
+		expect(applyElectronLauncherEnv({}, {platform: 'win32'}).ELECTRON_DISABLE_SANDBOX).toBeUndefined()
+		expect(applyElectronLauncherEnv({ELECTRON_DISABLE_SANDBOX: '1'}, {platform: 'win32'}).ELECTRON_DISABLE_SANDBOX).toBeUndefined()
+	})
+
+	it('still drops the sandbox on POSIX dev runs, where it needs a setuid helper', () => {
+		expect(applyElectronLauncherEnv({}, {platform: 'linux'}).ELECTRON_DISABLE_SANDBOX).toBe('1')
+		expect(applyElectronLauncherEnv({}, {platform: 'darwin'}).ELECTRON_DISABLE_SANDBOX).toBe('1')
+	})
+
+	it('lets either side of the sandbox default be asked for explicitly', () => {
+		expect(applyElectronLauncherEnv({}, {platform: 'linux', sandbox: true}).ELECTRON_DISABLE_SANDBOX).toBeUndefined()
+		expect(applyElectronLauncherEnv({}, {platform: 'win32', sandbox: false}).ELECTRON_DISABLE_SANDBOX).toBe('1')
 	})
 
 	it('electron launcher opts dev runs out of yt-dlp arg redaction unless the caller already chose', () => {

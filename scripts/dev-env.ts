@@ -130,6 +130,7 @@ interface EmbeddedPayloadStatus {
 interface LauncherEnvOptions {
 	sandbox?: boolean
 	gpu?: 'force' | 'swiftshader'
+	platform?: NodeJS.Platform
 }
 
 type LauncherName = 'electron' | 'mock' | 'browser-test' | 'browser-smoke' | 'screenshots'
@@ -608,6 +609,10 @@ function parseElectronLauncherOptions(args: string[]): LauncherEnvOptions & {fre
 			options.sandbox = true
 			continue
 		}
+		if (arg === '--no-sandbox') {
+			options.sandbox = false
+			continue
+		}
 		if (arg === '--fresh') {
 			options.fresh = true
 			continue
@@ -631,7 +636,13 @@ function parseElectronLauncherOptions(args: string[]): LauncherEnvOptions & {fre
 
 export function applyElectronLauncherEnv(env: NodeJS.ProcessEnv, options: LauncherEnvOptions): NodeJS.ProcessEnv {
 	const childEnv = {...env}
-	if (options.sandbox) delete childEnv.ELECTRON_DISABLE_SANDBOX
+
+	// POSIX dev runs drop the sandbox because it wants a setuid helper the
+	// checkout has no reason to own. Windows needs the opposite: Electron 45
+	// takes an access violation during startup when the sandbox is off, so the
+	// window never appears. `--sandbox` / `--no-sandbox` override either way.
+	const sandbox = options.sandbox ?? (options.platform ?? process.platform) === 'win32'
+	if (sandbox) delete childEnv.ELECTRON_DISABLE_SANDBOX
 	else childEnv.ELECTRON_DISABLE_SANDBOX = '1'
 
 	// Local dev logs show full yt-dlp argv (tokens, proxy credentials) for
