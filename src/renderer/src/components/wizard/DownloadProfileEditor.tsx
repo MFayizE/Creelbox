@@ -13,7 +13,7 @@ import {Hint} from '../shared/Hint.js'
 import {ProfileIdentityPanel} from './ProfileIdentityPanel.js'
 import {ProfileDownloadTypePanel, ProfileMediaPanels} from './ProfileMediaPanels.js'
 import {ProfileSubtitlesPanel} from './ProfileSubtitlesPanel.js'
-import {ProfileAdvancedPanel} from './ProfileAdvancedPanel.js'
+import {ProfileExtrasPanel, ProfileSavingPanel} from './ProfileAdvancedPanel.js'
 import {useProfileDestinationControls} from './useProfileDestinationControls.js'
 import {subtitleCodeForLanguage} from '@renderer/lib/subtitleLanguageCatalog.js'
 
@@ -174,7 +174,9 @@ export function DownloadProfileEditor({
 							<ProfileSubtitlesPanel draft={draft} subtitleLanguagesMissing={subtitleLanguagesMissing} onAction={updateDraft} />
 						</div>
 
-						<ProfileAdvancedPanel draft={draft} validation={validation} commonPaths={commonPaths} globalDestination={globalDestination} globalFilenameTemplate={globalFilenameTemplate} destinationControls={destinationControls} onAction={updateDraft} />
+						<ProfileSavingPanel draft={draft} validation={validation} commonPaths={commonPaths} globalDestination={globalDestination} globalFilenameTemplate={globalFilenameTemplate} destinationControls={destinationControls} onAction={updateDraft} />
+
+						<ProfileExtrasPanel draft={draft} onAction={updateDraft} />
 					</div>
 				</ScrollArea>
 				<ProfileEditorFooter resetProfile={resetProfile} saveDisabled={saving || subfolderInvalid || filenameTemplateError !== null || subtitleLanguagesMissing} onReset={resetProfileOverride} onCancel={() => onOpenChange(false)} onSave={saveProfile} />

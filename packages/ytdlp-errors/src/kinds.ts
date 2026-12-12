@@ -19,6 +19,11 @@ export const YT_DLP_ERROR_KINDS = [
 	'outOfDiskSpace',
 	'outputNotWritable',
 	'chunkTransferFailure',
+	// The extraction succeeded and then the media URL itself was refused
+	// (403/401). The link yt-dlp was handed is signed and short-lived, so this
+	// is usually a stale extractor or a URL that expired between extraction and
+	// download — not the user's connection, which is what it used to be called.
+	'mediaUrlRefused',
 	'missingDependency',
 	'postprocessFailure',
 	'parse',

@@ -63,6 +63,7 @@ import {autoAllowsClients, localClientCipher, startAgentControl, stopAgentContro
 import {HiddenWindowTokenProvider} from '@main/token/providers/HiddenWindowTokenProvider.js'
 import {configureLogFile, mainLogPath} from '@main/utils/logFile.js'
 import {applyUserDataOverride} from '@main/userDataOverride.js'
+import {resolveAppIconPath} from '@main/appIcon.js'
 import {currentRuntimeFacts, describeSessionContext} from '@main/utils/sessionContext.js'
 import {MockTokenProvider} from '@main/token/providers/MockTokenProvider.js'
 import {DEFAULT_CONCURRENT_PROBES, defaultAppSettings, DEFAULTS, NORMAL_LANE_CAP, WINDOW_MIN_WIDTH, WINDOW_MIN_HEIGHT, WINDOW_DEFAULT_WIDTH, WINDOW_DEFAULT_HEIGHT, WINDOWS_APP_USER_MODEL_ID} from '@shared/constants.js'
@@ -231,6 +232,7 @@ function createMainWindow(backgroundColor: string, systemLanguage: SupportedLang
 	// specs hide() mid-run — with throttling on, the starved runner stalls the
 	// renderer pipeline past any sane assertion window.
 	const headless = isHeadlessWindowRequested(process.env)
+	const appIconPath = resolveAppIconPath()
 
 	const mainWindow = new BrowserWindow({
 		x: winState.x,
@@ -240,6 +242,9 @@ function createMainWindow(backgroundColor: string, systemLanguage: SupportedLang
 		minWidth: WINDOW_MIN_WIDTH,
 		minHeight: WINDOW_MIN_HEIGHT,
 		title: 'Creelbox',
+		// Windows and macOS take a packaged build's icon from the executable;
+		// a dev run and a Linux build have only what the window names.
+		...(appIconPath ? {icon: appIconPath} : {}),
 		frame: false,
 		titleBarStyle: 'hidden',
 		autoHideMenuBar: true,

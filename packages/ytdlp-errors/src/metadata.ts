@@ -43,6 +43,7 @@ export const ERROR_KIND_METADATA: Record<YtDlpErrorKind, KindMetadata> = {
 	missingDependency: {code: 'YTDLP_MISSING_DEPENDENCY', recoverable: true, userActionable: true, suggestedFlags: ['--ffmpeg-location'], docsUrl: `${WIKI}/FFmpeg`},
 	postprocessFailure: {code: 'YTDLP_POSTPROCESS_FAILURE', recoverable: true, userActionable: false, suggestedFlags: ['--ffmpeg-location']},
 	parse: {code: 'YTDLP_PARSE_FAILURE', recoverable: false, userActionable: false},
+	mediaUrlRefused: {code: 'YTDLP_MEDIA_URL_REFUSED', recoverable: true, userActionable: false, docsUrl: `${WIKI}/FAQ#http-error-403-forbidden`},
 	network: {code: 'YTDLP_NETWORK', recoverable: true, userActionable: false, suggestedFlags: ['--retries', '--socket-timeout']},
 	noSubtitles: {code: 'YTDLP_NO_SUBTITLES', recoverable: false, userActionable: true, suggestedFlags: ['--list-subs']},
 	unsupportedUrl: {code: 'YTDLP_UNSUPPORTED_URL', recoverable: false, userActionable: true, docsUrl: 'https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md'},

@@ -110,6 +110,12 @@ export const ERROR_PATTERNS: Record<ClassifierKind, RegExp> = {
 	// ProbeService / dump-json parse failures.
 	parse: /failed to parse (?:json|probe output)|unexpected token|schema validation|invalid json|json (?:parse|decode)/i,
 
+	// The media fetch was refused after a good extraction: yt-dlp says "unable
+	// to download video data" with the HTTP status. Checked before `network`,
+	// which matches the same opening words, because the cause and the cure are
+	// different: a fresh extraction, not a look at the connection.
+	mediaUrlRefused: /unable to download video data:\s*HTTP Error (?:401|403)/i,
+
 	// Transport-level failures. Not perfectly disjoint from
 	// `chunkTransferFailure` — that one fires on retry-exhaustion specifically;
 	// this one on bare transport errors. Order matters: chunkTransferFailure
