@@ -58,13 +58,13 @@ test('Electron clipboard watcher fills an empty field, offers a link over a full
 					// A link copied over a field that already holds something is
 					// offered on the deck's radar, never pasted over the text: the
 					// field only changes when the offer is taken.
-					await input.fill('https://example.com/already-here')
+					await input.fill(urls.video(FIXTURE_VIDEO_IDS[4]))
 					const offeredUrl = urls.video(FIXTURE_VIDEO_IDS[3])
 					await writeClipboard(app, offeredUrl)
 					const radar = page.locator('[data-testid="deck-clipboard-radar"]')
 					await expect(radar).toBeVisible({timeout: 5_000})
 					await expect(page.locator('[data-testid="deck-clipboard-url"]')).toHaveText(offeredUrl)
-					await expect(input).toHaveValue('https://example.com/already-here')
+					await expect(input).toHaveValue(urls.video(FIXTURE_VIDEO_IDS[4]))
 
 					await page.locator('[data-testid="deck-clipboard-use"]').click()
 					await expect(input).toHaveValue(offeredUrl)

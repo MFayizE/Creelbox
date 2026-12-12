@@ -4,7 +4,7 @@ import {useTranslation} from 'react-i18next'
 import {Check, ChevronDown, ClipboardPaste, Download, Link2, PenLine, Wand2, X} from 'lucide-react'
 import {cleanUrl} from '@shared/cleanUrl.js'
 import {classifyPastedText} from '@shared/clipboardLinks.js'
-import {videoListKind} from '@shared/urlIntent.js'
+import {classifyUrlIntent, videoListKind} from '@shared/urlIntent.js'
 import type {DownloadProfile} from '@shared/types.js'
 import {cn} from '@renderer/lib/utils.js'
 import {notify} from '@renderer/lib/notify.js'
@@ -103,7 +103,10 @@ export function UrlStreamDeck({view, onEditProfile, onManageProfiles, offeredLin
 	const ready = batch ? preview.canConfirm : urlReady
 
 	useEffect(() => {
-		if (batch || !urlReady) {
+		// Only a link that is one video is looked at. A playlist, channel or
+		// search is a question the deck answers with a badge, and probing it here
+		// would enumerate a collection nobody asked for.
+		if (batch || !urlReady || classifyUrlIntent(wizardUrl.trim()).kind === 'obvious-collection') {
 			clearUrlPeek()
 			return
 		}

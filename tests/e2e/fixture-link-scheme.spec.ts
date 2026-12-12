@@ -40,7 +40,10 @@ test('a second launch hands its link to the running app, which offers it over wh
 	test.setTimeout(120_000)
 	await withFixtureProductApp({userDataPrefix: 'creelbox-fixture-link-second-user-', outputPrefix: 'creelbox-fixture-link-second-out-'}, async ({page, urls, queue, userDataDir, launchSecondInstance}) => {
 		const input = page.getByTestId('profiles-main-input')
-		await input.fill('https://example.com/already-here')
+		// A fixture link, not example.com: the deck looks at whatever the field
+		// holds, and that look must stay inside the fixture server.
+		const typed = urls.video(FIXTURE_VIDEO_IDS[1])
+		await input.fill(typed)
 		const videoUrl = urls.video(FIXTURE_VIDEO_IDS[0])
 
 		const second = await launchSecondInstance([buildCreelboxLink(videoUrl)])
@@ -49,16 +52,16 @@ test('a second launch hands its link to the running app, which offers it over wh
 		// The deck shows what arrived and waits: the field keeps what was typed
 		// until the offer is taken.
 		await expect(page.getByTestId('deck-clipboard-url')).toHaveText(videoUrl, {timeout: 10_000})
-		await expect(input).toHaveValue('https://example.com/already-here')
+		await expect(input).toHaveValue(typed)
 		await page.getByTestId('deck-clipboard-use').click()
 		await expect(input).toHaveValue(videoUrl)
-		await input.fill('https://example.com/already-here')
+		await input.fill(typed)
 
 		// A malformed link is dropped with a log line, and the field keeps what the user typed.
 		const rejected = await launchSecondInstance([`creelbox://open?url=${encodeURIComponent(videoUrl)}&folder=%2Ftmp`])
 		expect(rejected.exitCode).toBe(0)
 		await expect.poll(() => mainLog(userDataDir).match(/creelbox link ignored.*wrongParams/g)?.length ?? 0, {timeout: 10_000}).toBe(1)
-		await expect(input).toHaveValue('https://example.com/already-here')
+		await expect(input).toHaveValue(typed)
 
 		await expect(page.getByTestId('step-formats')).toHaveCount(0)
 		await queue.open()
