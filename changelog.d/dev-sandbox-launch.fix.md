@@ -1,3 +1,1 @@
-`bun run dev` starts again: the launcher no longer asks the environment to
-disable the sandbox the app itself enables, which killed the main process a
-moment after startup. Pass `--no-sandbox` for the old behaviour.
+Windows dev runs keep Chromium's sandbox on. Electron takes an access violation during startup when the sandbox is off, so `bun run dev` built the app and then exited without ever showing a window. POSIX runs still drop it, and `--sandbox` / `--no-sandbox` override either way.

@@ -130,6 +130,7 @@ interface EmbeddedPayloadStatus {
 interface LauncherEnvOptions {
 	sandbox?: boolean
 	gpu?: 'force' | 'swiftshader'
+	platform?: NodeJS.Platform
 }
 
 type LauncherName = 'electron' | 'mock' | 'browser-test' | 'browser-smoke' | 'screenshots'
@@ -635,12 +636,15 @@ function parseElectronLauncherOptions(args: string[]): LauncherEnvOptions & {fre
 
 export function applyElectronLauncherEnv(env: NodeJS.ProcessEnv, options: LauncherEnvOptions): NodeJS.ProcessEnv {
 	const childEnv = {...env}
-	// The app calls app.enableSandbox() before any window exists. Asking the
-	// environment for the opposite kills the main process moments after it
-	// starts (exit 5 on Windows, SIGSEGV elsewhere), so a dev run keeps the
-	// sandbox unless `--no-sandbox` asks for it.
-	if (options.sandbox === false) childEnv.ELECTRON_DISABLE_SANDBOX = '1'
-	else delete childEnv.ELECTRON_DISABLE_SANDBOX
+	// POSIX dev runs drop the sandbox because it wants a setuid helper the
+	// checkout has no reason to own. Windows needs the opposite: the app calls
+	// app.enableSandbox() before any window exists, and Electron 45 takes an
+	// access violation during startup when the environment asks for the
+	// opposite, so the window never appears. `--sandbox` / `--no-sandbox`
+	// override either way.
+	const sandbox = options.sandbox ?? (options.platform ?? process.platform) === 'win32'
+	if (sandbox) delete childEnv.ELECTRON_DISABLE_SANDBOX
+	else childEnv.ELECTRON_DISABLE_SANDBOX = '1'
 
 	// Local dev logs show full yt-dlp argv (tokens, proxy credentials) for
 	// debugging. Packaged builds never pass through this launcher.
