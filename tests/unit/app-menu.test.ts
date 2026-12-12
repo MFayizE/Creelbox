@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vite-plus/test'
 import type {MenuItemConstructorOptions} from 'electron'
-import type {MenuAction} from '@shared/schemas.js'
+import type {MenuAction} from '@shared/menuSchemas.js'
 import {LANGUAGE_NATIVE_NAMES, SUPPORTED_LANGS} from '@shared/i18n/index.js'
 import {buildAppMenuTemplate, type AppMenuDeps} from '@main/appMenu.js'
 

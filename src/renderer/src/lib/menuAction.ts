@@ -1,4 +1,4 @@
-import {menuActionSchema, type MenuAction} from '@shared/schemas.js'
+import {menuActionSchema, type MenuAction} from '@shared/menuSchemas.js'
 
 // The preload bridge cannot bundle zod, so the menu action crosses it as
 // `unknown` and is parsed here, where the renderer first consumes it.
