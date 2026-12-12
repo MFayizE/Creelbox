@@ -1,8 +1,9 @@
 @import 'tailwindcss';
-@import '@fontsource/inter/400.css';
-@import '@fontsource/inter/500.css';
-@import '@fontsource/inter/600.css';
-@import '@fontsource/inter/700.css';
+@import '@fontsource/inter-tight/400.css';
+@import '@fontsource/inter-tight/500.css';
+@import '@fontsource/inter-tight/600.css';
+@import '@fontsource/inter-tight/700.css';
+@import '@fontsource/inter-tight/800.css';
 @import '@fontsource/jetbrains-mono/400.css';
 @import '@fontsource/jetbrains-mono/500.css';
 @import '@fontsource/noto-sans-khmer/400.css';
@@ -25,7 +26,7 @@
 	/* Inter and JetBrains Mono have no Khmer glyphs, so Khmer text falls through to Noto Sans Khmer.
 	   Scripts neither family covers (Arabic, CJK, Devanagari, Thai and the rest) fall through to the
 	   platform sans-serif, as they did before: Khmer is bundled because that fallback served it badly. */
-	--font-sans: 'Inter', 'Noto Sans Khmer', sans-serif;
+	--font-sans: 'Inter Tight', 'Noto Sans Khmer', sans-serif;
 	--font-mono: 'JetBrains Mono', 'Noto Sans Khmer', monospace;
 	--text-display: 1.5rem;
 	--text-display--line-height: 1.2;
@@ -309,7 +310,7 @@ body {
 }
 
 .chrome-glass {
-	background: linear-gradient(180deg, color-mix(in srgb, var(--glow) 8%, transparent), transparent 64%), color-mix(in srgb, var(--background) 82%, transparent);
+	background: var(--surface-chrome);
 	box-shadow: inset 0 1px 0 var(--glass-sheen);
 }
 
@@ -339,20 +340,35 @@ body {
 .console-rail {
 	height: auto !important;
 	align-self: stretch !important;
-	background: var(--surface-raised);
+	background: var(--surface-rail);
 }
 
-/* The rest of the Console chassis. The top bar and the status strip carry the
-   same raised surface as the rail, so the work column reads as a panel inset
-   into the window, which is what the prototype draws. */
-.console-top,
+/* The composer and its siblings: one raised card over the lit canvas. */
+.stream-deck-card {
+	box-shadow: var(--shadow-deck);
+}
+
+/* The work column behind the deck. Two soft washes -- lime from the top, the
+   deep secondary from the bottom right -- over the window colour, so the
+   middle of the screen is lit and the edges fall away. */
+.console-canvas {
+	background: var(--canvas-wash), var(--background);
+}
+
+/* The rest of the Console chassis. The title bar and the status strip are the
+   window's own chrome and sit a shade off the canvas; the rail is its own
+   surface between the two, so the work column reads as a panel inset into the
+   window, which is what the prototype draws. */
+.console-top {
+	background: var(--surface-rail);
+}
 .console-status {
-	background: var(--surface-raised);
+	background: var(--surface-chrome);
 }
 .console-count {
-	background: color-mix(in srgb, var(--primary) 14%, transparent);
+	background: var(--card);
+	border: 1px solid var(--border);
 	color: var(--muted-foreground);
-	letter-spacing: 0.04em;
 }
 .console-status {
 	color: var(--muted-foreground);

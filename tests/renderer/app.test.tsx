@@ -13,7 +13,7 @@ const mockAppApi = buildMockAppApi()
 async function openProfileMenu(): Promise<void> {
 	const profileMenuTrigger = await screen.findByRole('button', {name: 'Switch download profile: Balanced 720p'})
 	fireEvent.click(profileMenuTrigger)
-	expect(await screen.findByText('Switch profile')).toBeInTheDocument()
+	expect(await screen.findByTestId('profiles-profile-menu')).toBeInTheDocument()
 }
 
 function expectProfileMenuClosed(): void {
@@ -58,7 +58,7 @@ describe('App renderer', () => {
 	it('renders the app heading and URL input', async () => {
 		render(<App />)
 		expect(await screen.findByTestId('title-bar')).toHaveTextContent('Creelbox')
-		expect(await screen.findByText('Download from URL')).toBeInTheDocument()
+		expect(await screen.findByRole('heading', {level: 1, name: 'URL stream deck'})).toBeInTheDocument()
 		expect(await screen.findByTestId('profiles-main-input')).toBeInTheDocument()
 	})
 
@@ -66,17 +66,17 @@ describe('App renderer', () => {
 		render(<App />)
 
 		const interactive = await screen.findByTestId('profiles-interactive-download')
-		const bulk = screen.getByTestId('profiles-bulk-urls')
 		expect(interactive.textContent).toBe('Interactive Download')
-		expect(bulk.textContent).toBe('Bulk URLs')
-		expect(interactive).toHaveAttribute('aria-description', 'Step-by-step wizard. Choose format, quality, and more.')
-		expect(bulk).toHaveAttribute('aria-description', 'Add and queue multiple URLs.')
 
 		// With no link yet, Interactive is disabled but stays focusable, so its hint still shows.
 		expect(interactive).toHaveAttribute('aria-disabled', 'true')
 		expect(interactive).not.toHaveAttribute('disabled')
 		await expectHint(interactive, 'Step-by-step wizard. Choose format, quality, and more.')
-		await expectHint(bulk, 'Add and queue multiple URLs.')
+
+		// Several links are lines in the same field, not a dialog of their own.
+		expect(screen.queryByTestId('profiles-bulk-urls')).toBeNull()
+		fireEvent.change(screen.getByTestId('profiles-main-input'), {target: {value: 'https://youtu.be/aqz-KE-bpKQ\nhttps://youtu.be/dQw4w9WgXcQ'}})
+		expect(await screen.findByTestId('deck-batch-summary')).toHaveTextContent('Ready 2')
 	})
 
 	it('submits URL probes through the preload API', async () => {
@@ -110,7 +110,6 @@ describe('App renderer', () => {
 		expect(quick.textContent).toMatch(/Quick download/i)
 		// Names only on the card: the profile Quick Download uses is in its hint.
 		expect(quick).not.toHaveTextContent('Will download using')
-		expect(screen.getByTestId('profiles-quick-preview')).toHaveAttribute('data-linked-control', 'quick-profile')
 		expect(screen.getByTestId('profiles-active-profile-card')).toHaveTextContent('Balanced 720p')
 		expect(screen.getByTestId('profiles-active-profile-card')).not.toHaveTextContent('Active profile')
 		// Names only on the card; what the profile does is in its hint.
@@ -131,8 +130,7 @@ describe('App renderer', () => {
 		expect(quick).toHaveAttribute('aria-disabled', 'true')
 
 		fireEvent.click(profileMenuTrigger)
-		expect(await screen.findByText('Switch profile')).toBeInTheDocument()
-		const profileMenu = screen.getByTestId('profiles-profile-menu')
+		const profileMenu = await screen.findByTestId('profiles-profile-menu')
 		expect(profileMenu).toBeInTheDocument()
 		expect(profileMenu).toHaveClass('w-[min(50rem,calc(100vw-2rem))]')
 		const profileGrid = screen.getByTestId('profiles-profile-menu-grid')

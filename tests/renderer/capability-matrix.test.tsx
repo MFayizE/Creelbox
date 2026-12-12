@@ -17,25 +17,21 @@ describe('DownloadProfilesHome action rows', () => {
 		vi.clearAllMocks()
 	})
 
-	it('keeps the URL tab and its secondary actions to the reading width', () => {
+	it('keeps the deck to its reading width, centred in the work column', () => {
 		render(
 			<TooltipProvider>
 				<StepUrlInput />
 			</TooltipProvider>
 		)
 
-		const actionRows = screen.getByTestId('profiles-action-rows')
-
-		// The tab keeps the wizard's reading width. The width is the column beside
-		// the rail, not the whole home: the rail is flush to the window edge and
-		// sits outside what gets centred.
-		expect(screen.getByTestId('home-content')).toHaveClass('max-w-6xl')
-		// The two secondary ways in are text under the link bar, centred with it
-		// and wrapping when they must, rather than a pair of full-width tiles.
-		expect(actionRows).toHaveClass('justify-center')
-		expect(actionRows).toHaveClass('flex-wrap')
-		expect(actionRows).not.toHaveClass('w-full')
-		expect(screen.getByTestId('url-command-bar')).toHaveClass('max-w-2xl')
+		// The deck fills the column and does its own centring, so the home's
+		// shared wrapper neither narrows it nor pads it.
+		expect(screen.getByTestId('home-content')).toHaveClass('max-w-none')
+		const deck = screen.getByTestId('url-stream-deck')
+		expect(deck).toHaveClass('items-center')
+		// One column down the middle: the deck is read at one width whatever the
+		// window does, and every row in it shares that width.
+		expect(deck.firstElementChild).toHaveClass('max-w-[52.5rem]')
 	})
 
 	it('keeps static supported-site proof out of the main URL workflow', () => {
@@ -59,7 +55,7 @@ describe('DownloadProfilesHome action rows', () => {
 		const panel = screen.getByTestId('profiles-download-panel')
 
 		expect(within(panel).getByTestId('profiles-heading')).toBeInTheDocument()
-		expect(within(panel).getByTestId('profiles-guidance')).toHaveTextContent('Drop a link and let Creelbox pull it ✨')
+		expect(within(panel).getByTestId('profiles-guidance')).toHaveTextContent('Paste a single video, playlist, or multiple URLs')
 		expect(within(panel).queryByText('Paste a video, playlist, channel, or search URL to get started.')).not.toBeInTheDocument()
 		expect(screen.queryByTestId('profiles-guidance-help')).not.toBeInTheDocument()
 	})

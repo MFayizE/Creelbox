@@ -1,20 +1,19 @@
-import {useState, type ReactNode} from 'react'
+import {useEffect, useState, type ReactNode} from 'react'
 import {useTranslation} from 'react-i18next'
 import {downloadProfileRefFor} from '@shared/downloadProfiles.js'
 import type {DownloadProfile} from '@shared/types.js'
 import {cn} from '@renderer/lib/utils.js'
 import {useDownloadHomeView, type DownloadHomeView} from '../../store/downloadHomeView.js'
-import {Card, CardContent} from '../ui/card.js'
+import {Button} from '../ui/button.js'
 import {Tabs, TabsContent} from '../ui/tabs.js'
-import {BulkUrlDialog} from './BulkUrlDialog.js'
 import {DownloadProfilesSettingsTab, SettingsTopActions} from './DownloadProfilesSettingsTab.js'
 import {ProfilesManageTab} from './DownloadProfilesManageTab.js'
 import {IncompleteCookiesConfigDialog} from './IncompleteCookiesConfigDialog.js'
-import {UrlCommandBar} from './UrlCommandBar.js'
+import {UrlStreamDeck} from './UrlStreamDeck.js'
 import {QueueManagerTab} from '../queue/QueueManagerTab.js'
 import {ExploreTab} from '../explore/ExploreTab.js'
 import {isProfilesTab, selectProfilesTab, useProfilesTabRoute, useQueueTabSummary, type ProfilesTab} from './homeTabRoute.js'
-import {useBulkUrlDialog, useCopiedLinkIntake} from './downloadHomeIntake.js'
+import {browserMockBulkInitialRaw, useCopiedLinkIntake} from './downloadHomeIntake.js'
 import {ProfileEditorDialog} from './ProfileEditorDialog.js'
 import {useProfileEditor} from './useProfileEditor.js'
 import {TopBar} from '../layout/TopBar.js'
@@ -26,11 +25,11 @@ const HOME_TAB_TITLE = {download: 'wizard.steps.url', explore: 'explore.tabLabel
 // How wide each tab may grow. The URL tab is a short form, so it keeps the
 // wizard's reading width; the Downloads table gains a column of text with every
 // extra rem; Explore is a browser and takes the whole window.
-const TAB_MAX_WIDTH: Record<ProfilesTab, string> = {download: 'max-w-6xl', explore: 'max-w-none', queue: 'max-w-[120rem]', profiles: 'max-w-[92rem]', settings: 'max-w-[92rem]'}
+const TAB_MAX_WIDTH: Record<ProfilesTab, string> = {download: 'max-w-none', explore: 'max-w-none', queue: 'max-w-[120rem]', profiles: 'max-w-[92rem]', settings: 'max-w-[92rem]'}
 
 // Explore's browser, the Downloads table and Settings fill the remaining
 // height; the other tabs size to their content.
-const FILLS_HEIGHT: ReadonlySet<ProfilesTab> = new Set<ProfilesTab>(['explore', 'queue', 'settings'])
+const FILLS_HEIGHT: ReadonlySet<ProfilesTab> = new Set<ProfilesTab>(['download', 'explore', 'queue', 'settings'])
 
 export function DownloadProfilesHome(): ReactNode {
 	const {t} = useTranslation()
@@ -39,8 +38,13 @@ export function DownloadProfilesHome(): ReactNode {
 	const initialBrowserMockScenario = browserMockScenarioId()
 	const {activeTab, exploreEnabled, compact} = useProfilesTabRoute()
 	const {queueCount} = useQueueTabSummary()
-	const bulkDialog = useBulkUrlDialog(initialBrowserMockScenario)
-	useCopiedLinkIntake({bulkOpen: bulkDialog.bulkOpen, downloadTabActive: activeTab === 'download', setWizardUrl})
+	// A batch is lines in the deck's own field now, so a scenario that used to
+	// raise the bulk dialog seeds that field instead.
+	const [mockBulkRaw] = useState(() => browserMockBulkInitialRaw(initialBrowserMockScenario))
+	useEffect(() => {
+		if (mockBulkRaw) setWizardUrl(mockBulkRaw)
+	}, [mockBulkRaw, setWizardUrl])
+	useCopiedLinkIntake({bulkOpen: false, downloadTabActive: activeTab === 'download', setWizardUrl})
 	const editor = useProfileEditor({initialBrowserMockScenario, profilesPrefs, removeDownloadProfile})
 	const {openEditor} = editor
 	// Settings' search lives up here because the box it types into is in the top
@@ -58,15 +62,27 @@ export function DownloadProfilesHome(): ReactNode {
 
 	return (
 		<div className="wizard-step flex min-h-0 w-full flex-1 flex-col" data-testid="download-profiles-home">
-			<TopBar heading={t(HOME_TAB_TITLE[activeTab])} count={activeTab === 'queue' && queueCount > 0 ? queueCount : undefined} actions={activeTab === 'settings' ? <SettingsTopActions query={settingsQuery} onQueryChange={setSettingsQuery} /> : undefined} />
+			<TopBar
+				heading={activeTab === 'download' ? t('wizard.url.deck.title') : t(HOME_TAB_TITLE[activeTab])}
+				count={activeTab === 'download' ? t('wizard.url.deck.ready') : activeTab === 'queue' && queueCount > 0 ? queueCount : undefined}
+				actions={
+					activeTab === 'settings' ? (
+						<SettingsTopActions query={settingsQuery} onQueryChange={setSettingsQuery} />
+					) : activeTab === 'download' ? (
+						<Button type="button" variant="outline" size="sm" onClick={manageProfiles} className="rounded-full text-[11.5px] font-semibold" data-testid="deck-switch-profile">
+							{t('wizard.url.deck.switchProfile')}
+						</Button>
+					) : undefined
+				}
+			/>
 
 			{/* The scroll is here, not around the whole shell: the rail and the status
 			    strip have to stay put while a long screen moves under them. */}
 			<div className="flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden" data-testid="wizard-scrollport">
 				<Tabs orientation="vertical" value={activeTab} onValueChange={handleTabChange} className="flex min-h-0 w-full flex-1 gap-0">
-					<div data-testid="home-content" className={cn('mx-auto flex min-h-0 w-full min-w-0 flex-col gap-4 px-6', TAB_MAX_WIDTH[activeTab], FILLS_HEIGHT.has(activeTab) && 'flex-1', compact ? 'pb-2' : 'pb-5')}>
-						<TabsContent value="download" className="flex flex-col gap-4">
-							<DownloadTabPanel view={view} initialBrowserMockScenario={initialBrowserMockScenario} onEditProfile={openEditor} onManageProfiles={manageProfiles} onOpenBulk={bulkDialog.openBulkDialog} onPasteBulk={bulkDialog.openBulkDialogWith} />
+					<div data-testid="home-content" className={cn('mx-auto flex min-h-0 w-full min-w-0 flex-col gap-4', TAB_MAX_WIDTH[activeTab], FILLS_HEIGHT.has(activeTab) && 'flex-1', activeTab === 'download' ? 'px-0 pb-0' : cn('px-6', compact ? 'pb-2' : 'pb-5'))}>
+						<TabsContent value="download" className="flex min-h-0 flex-1 flex-col">
+							<DownloadTabPanel view={view} onEditProfile={openEditor} onManageProfiles={manageProfiles} />
 						</TabsContent>
 
 						{exploreEnabled ? (
@@ -98,7 +114,6 @@ export function DownloadProfilesHome(): ReactNode {
 				</Tabs>
 			</div>
 
-			{bulkDialog.bulkOpen ? <BulkUrlDialog open={bulkDialog.bulkOpen} onOpenChange={bulkDialog.handleBulkOpenChange} initialRaw={bulkDialog.bulkInitialRaw} onEditProfile={() => openEditor(activeProfile)} onManageProfiles={manageProfiles} onNewProfile={() => openEditor(null)} /> : null}
 			<ProfileEditorDialog editor={editor} view={view} />
 			<IncompleteCookiesConfigDialog issue={cookiesConfigDialogIssue} onDismiss={dismissCookiesConfigDialog} onOpenSettings={openCookiesSettings} />
 		</div>
@@ -107,21 +122,16 @@ export function DownloadProfilesHome(): ReactNode {
 
 interface DownloadTabPanelProps {
 	view: DownloadHomeView
-	initialBrowserMockScenario: string | null
 	onEditProfile: (profile: DownloadProfile | null) => void
 	onManageProfiles: () => void
-	onOpenBulk: () => void
-	onPasteBulk: (raw: string) => void
 }
 
 // The URL tab: paste a link, then download it with the active profile, review
 // it in the wizard, or open the bulk dialog.
-function DownloadTabPanel({view, initialBrowserMockScenario, onEditProfile, onManageProfiles, onOpenBulk, onPasteBulk}: DownloadTabPanelProps): ReactNode {
+function DownloadTabPanel({view, onEditProfile, onManageProfiles}: DownloadTabPanelProps): ReactNode {
 	return (
-		<Card variant="glass" className="flex h-full flex-col justify-center" data-testid="profiles-download-panel">
-			<CardContent className="@container w-full px-5 py-6 md:px-8 md:py-9">
-				<UrlCommandBar view={view} defaultProfileMenuOpen={initialBrowserMockScenario === 'profiles-split-menu' || initialBrowserMockScenario === 'profiles-picker-origins'} onEditProfile={onEditProfile} onManageProfiles={onManageProfiles} onOpenBulk={onOpenBulk} onPasteBulk={onPasteBulk} />
-			</CardContent>
-		</Card>
+		<div className="flex h-full min-h-0 flex-col" data-testid="profiles-download-panel">
+			<UrlStreamDeck view={view} onEditProfile={onEditProfile} onManageProfiles={onManageProfiles} />
+		</div>
 	)
 }

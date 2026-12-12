@@ -22,6 +22,8 @@ export function untranslatedWords(element: HTMLElement, userData: readonly strin
 	const copy = element.cloneNode(true)
 	if (!(copy instanceof HTMLElement)) throw new Error('expected an element')
 	for (const keyCap of copy.querySelectorAll('kbd')) keyCap.remove()
+	// A textarea's value lands in its text, and what the user typed is not copy.
+	for (const field of copy.querySelectorAll('textarea')) field.remove()
 	// Innermost first: a translated value interpolated into another nests its brackets.
 	let text = copy.textContent ?? ''
 	for (let previous = ''; previous !== text;) {

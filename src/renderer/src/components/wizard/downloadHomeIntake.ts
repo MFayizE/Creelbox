@@ -4,11 +4,11 @@ import {notify} from '@renderer/lib/notify.js'
 import {useAppStore} from '../../store/useAppStore.js'
 import {canApplyCopiedLink, canUndoCopiedLink, resolveCopiedLink} from './clipboardIntake.js'
 
-function isBrowserMockBulkDialogScenario(scenario: string | null): boolean {
+export function isBrowserMockBulkDialogScenario(scenario: string | null): boolean {
 	return scenario === 'profiles-bulk' || scenario === 'profiles-bulk-huge-input'
 }
 
-function browserMockBulkInitialRaw(scenario: string | null): string {
+export function browserMockBulkInitialRaw(scenario: string | null): string {
 	if (scenario !== 'profiles-bulk-huge-input') return ''
 	return [
 		'vite v8.0.16 building ssr environment for development...',

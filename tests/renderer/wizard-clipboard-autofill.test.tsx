@@ -164,20 +164,6 @@ describe('wizard clipboard auto-fill', () => {
 		expect(useAppStore.getState().wizardUrl).toBe(FRESH_URL)
 	})
 
-	it('waits while the bulk URL dialog is open without touching its textarea', () => {
-		render(<StepUrlInput />)
-		fireEvent.click(screen.getByTestId('profiles-bulk-urls'))
-
-		copy(FRESH_URL)
-
-		expect(useAppStore.getState().wizardUrl).toBe('')
-		expect(screen.getByTestId('bulk-url-textarea')).toHaveValue('')
-
-		fireEvent.keyDown(screen.getByTestId('bulk-url-textarea'), {key: 'Escape'})
-		expect(screen.queryByTestId('bulk-url-dialog')).not.toBeInTheDocument()
-		expect(useAppStore.getState().wizardUrl).toBe(FRESH_URL)
-	})
-
 	it('waits while another home tab is shown', () => {
 		render(<StepUrlInput />)
 		act(() => selectProfilesTab('queue'))
@@ -261,48 +247,44 @@ describe('URL input clear icon', () => {
 	})
 })
 
-describe('bulk URL dialog', () => {
-	it('opens from the bulk button', () => {
+describe('several links in the deck', () => {
+	it('reads links separated by commas as a batch, not one link', () => {
 		render(<StepUrlInput />)
 
-		fireEvent.click(screen.getByTestId('profiles-bulk-urls'))
+		fireEvent.change(screen.getByTestId('profiles-main-input'), {target: {value: 'https://example.com/one, https://example.com/two'}})
 
-		expect(screen.getByTestId('bulk-url-dialog')).toBeInTheDocument()
-		expect(screen.getByTestId('bulk-url-textarea')).toBeInTheDocument()
+		expect(screen.getByTestId('deck-batch-summary')).toHaveTextContent('Ready 2')
+		expect(screen.getByTestId('deck-mode-batch')).toHaveAttribute('aria-selected', 'true')
 	})
 
-	it('updates the preview from pasted URLs', () => {
+	it('counts what it will pull and says what it dropped', () => {
 		render(<StepUrlInput />)
-		fireEvent.click(screen.getByTestId('profiles-bulk-urls'))
 
-		fireEvent.change(screen.getByTestId('bulk-url-textarea'), {target: {value: 'https://example.com/one, https://example.com/two'}})
+		fireEvent.change(screen.getByTestId('profiles-main-input'), {target: {value: 'https://example.com/one\nhttps://example.com/two\nhttps://example.com/two'}})
 
-		expect(screen.getByTestId('bulk-url-valid-count')).toHaveTextContent('2')
-		expect(screen.getByText('https://example.com/one')).toBeInTheDocument()
-		expect(screen.getByText('https://example.com/two')).toBeInTheDocument()
+		const summary = screen.getByTestId('deck-batch-summary')
+		expect(summary).toHaveTextContent('Ready 2')
+		expect(summary).toHaveTextContent('1 duplicate cleaned')
 	})
 
-	it('keeps actions disabled for zero accepted URLs and enables them for one accepted URL', () => {
+	it('keeps both actions out of reach until a link is accepted', () => {
 		render(<StepUrlInput />)
-		fireEvent.click(screen.getByTestId('profiles-bulk-urls'))
 
-		const confirm = screen.getByTestId('bulk-url-confirm')
-		const quickConfirm = screen.getByTestId('bulk-quick-download')
-		expect(confirm).toBeDisabled()
-		expect(quickConfirm).toHaveAttribute('aria-disabled', 'true')
+		const quick = screen.getByTestId('profiles-quick-download')
+		expect(quick).toHaveAttribute('aria-disabled', 'true')
 
-		fireEvent.change(screen.getByTestId('bulk-url-textarea'), {target: {value: 'https://example.com/one'}})
+		fireEvent.change(screen.getByTestId('profiles-main-input'), {target: {value: 'not a link at all'}})
+		expect(quick).toHaveAttribute('aria-disabled', 'true')
 
-		expect(confirm).toBeEnabled()
-		expect(quickConfirm).toHaveAttribute('aria-disabled', 'false')
+		fireEvent.change(screen.getByTestId('profiles-main-input'), {target: {value: 'https://example.com/one'}})
+		expect(quick).toHaveAttribute('aria-disabled', 'false')
 	})
 
-	it('confirm populates selectable bulk rows', () => {
+	it('hands a batch to the picker as selectable rows', () => {
 		render(<StepUrlInput />)
-		fireEvent.click(screen.getByTestId('profiles-bulk-urls'))
-		fireEvent.change(screen.getByTestId('bulk-url-textarea'), {target: {value: 'https://example.com/one\nhttps://example.com/two'}})
+		fireEvent.change(screen.getByTestId('profiles-main-input'), {target: {value: 'https://example.com/one\nhttps://example.com/two'}})
 
-		fireEvent.click(screen.getByTestId('bulk-url-confirm'))
+		fireEvent.click(screen.getByTestId('profiles-interactive-download'))
 
 		const state = useAppStore.getState()
 		expect(state.wizardStep).toBe('playlistItems')
