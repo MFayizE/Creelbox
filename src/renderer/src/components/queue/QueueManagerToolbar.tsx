@@ -1,9 +1,9 @@
 import type {ReactNode} from 'react'
 import type {Column} from '@tanstack/react-table'
 import type {TFunction} from 'i18next'
-import {Columns3, Inbox, Pause, Play, RotateCcw, Trash2, X} from 'lucide-react'
-import type {QueueItem} from '@shared/types.js'
 import {cn} from '@renderer/lib/utils.js'
+import {Columns3, Pause, Play, RotateCcw, Trash2, X} from 'lucide-react'
+import type {QueueItem} from '@shared/types.js'
 import {Button} from '../ui/button.js'
 import {ButtonGroup} from '../ui/button-group.js'
 import {Label} from '../ui/label.js'
@@ -17,7 +17,6 @@ import type {QueueTableColumnId} from './queueTablePreferences.js'
 import type {QueueTableFeatures} from './queueTableFeatures.js'
 import {Hint} from '../shared/Hint.js'
 import {SectionLabel} from '../shared/SectionLabel.js'
-import {IconTile} from '../shared/IconTile.js'
 import {ToggleGroup, ToggleGroupItem} from '../ui/toggle-group.js'
 
 interface QueueManagerToolbarProps {
@@ -42,35 +41,23 @@ interface QueueManagerToolbarProps {
 export function QueueManagerToolbar({t, queue, selectedItems, selectedCount, filter, columns, onFilterChange, onSelectedAction, schedulerPaused, onPauseAll, onResumeAll, onCancelAll, onClearCompleted, autoRemoveCompleted, onAutoRemoveCompletedChange, onResetColumns}: QueueManagerToolbarProps): ReactNode {
 	return (
 		<>
-			<div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/70 pb-3">
-				<div className="flex min-w-0 items-center gap-2.5">
-					<IconTile>
-						<Inbox />
-					</IconTile>
-					<div className="min-w-0">
-						<h2 className="text-headline">{t('queue.header')}</h2>
-						<p className="text-xs text-muted-foreground" data-testid="queue-selection-summary">
-							{t('queue.selectionSummary', {selected: selectedCount, total: queue.length})}
-						</p>
-					</div>
-					<Separator orientation="vertical" className="mx-1 h-6" />
-					<Hint label={t('queue.autoRemoveCompleted.hint')}>
-						<Label htmlFor="queue-auto-remove-completed" className="cursor-pointer gap-1.5 text-caption font-normal text-muted-foreground">
-							<Switch id="queue-auto-remove-completed" size="sm" checked={autoRemoveCompleted} onCheckedChange={onAutoRemoveCompletedChange} data-testid="queue-auto-remove-toggle" />
-							{t('queue.autoRemoveCompleted.label')}
-						</Label>
-					</Hint>
-				</div>
-				<div className={cn('flex flex-wrap items-center justify-end gap-1 rounded-xl border border-border/70 bg-background/25 p-1.5 transition-opacity', selectedCount === 0 && 'opacity-55')} data-testid="queue-selected-actions">
-					<ButtonGroup className="flex-wrap items-center justify-end" aria-label={t('queue.selectedActionsLabel')}>
-						<SectionLabel render={<span />} className="px-1">
-							{t('queue.selectedActionsLabel')}
-						</SectionLabel>
-						{SELECTED_ACTIONS.map(action => (
-							<QueueActionButton key={action.id} action={action} disabled={actionButtonDisabled(action.id, selectedItems)} onClick={() => onSelectedAction(action.id)} />
-						))}
-					</ButtonGroup>
-				</div>
+			{/* The screen's name and its count belong to the top bar, where every
+			    screen's do. Repeating them here, under a tile and a heading of
+			    their own, is what made the queue read as two headers stacked on
+			    one another. What is left is one quiet line: what is selected,
+			    and what can be done to it. */}
+			<div className="flex flex-wrap items-center justify-between gap-3">
+				<p className="text-caption text-subtle-foreground" data-testid="queue-selection-summary">
+					{t('queue.selectionSummary', {selected: selectedCount, total: queue.length})}
+				</p>
+				<ButtonGroup className={cn('flex-wrap items-center justify-end gap-1 transition-opacity', selectedCount === 0 && 'opacity-55')} aria-label={t('queue.selectedActionsLabel')} data-testid="queue-selected-actions">
+					<SectionLabel render={<span />} className="px-1">
+						{t('queue.selectedActionsLabel')}
+					</SectionLabel>
+					{SELECTED_ACTIONS.map(action => (
+						<QueueActionButton key={action.id} action={action} disabled={actionButtonDisabled(action.id, selectedItems)} onClick={() => onSelectedAction(action.id)} />
+					))}
+				</ButtonGroup>
 			</div>
 
 			<div className="flex flex-wrap items-center justify-between gap-2 py-3">
@@ -101,6 +88,13 @@ export function QueueManagerToolbar({t, queue, selectedItems, selectedCount, fil
 					})}
 				</ToggleGroup>
 				<div className="flex flex-wrap items-center gap-2">
+					<Hint label={t('queue.autoRemoveCompleted.hint')}>
+						<Label htmlFor="queue-auto-remove-completed" className="cursor-pointer gap-1.5 text-caption font-normal text-muted-foreground">
+							<Switch id="queue-auto-remove-completed" size="sm" checked={autoRemoveCompleted} onCheckedChange={onAutoRemoveCompletedChange} data-testid="queue-auto-remove-toggle" />
+							{t('queue.autoRemoveCompleted.label')}
+						</Label>
+					</Hint>
+					<Separator orientation="vertical" className="mx-0.5 h-5" />
 					<DropdownMenu>
 						<Hint label={t('queue.table.columns')}>
 							<DropdownMenuTrigger

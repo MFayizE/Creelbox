@@ -1,0 +1,1 @@
+The dark scheme now paints the kit's own colours. The rail, the top bar and the status strip sat two steps lighter than Primary, hairlines were white at low alpha rather than a green, and the soft accent behind count pills and callouts was a dark green instead of a wash of the lime -- so the window read greener and flatter than the design it was drawn from.
