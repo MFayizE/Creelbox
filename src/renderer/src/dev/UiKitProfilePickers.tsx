@@ -156,7 +156,7 @@ export function UiKitProfilePickers(): ReactNode {
 			</Variant>
 
 			<Variant title="Editor · Profiles tab" rule="Stays an editor (every profile, hidden ones dimmed, drag to reorder) and shares the profile card with the pickers: icon, name, badges, check and summary hint.">
-				<ProfilesManageTab activeProfile={ACTIVE} profiles={allDownloadProfiles(PREFS)} profilesPrefs={PREFS} onEdit={noop} onMove={noop} onPick={noop} onRemove={noop} onToggleEnabled={noop} />
+				<ProfilesManageTab activeProfile={ACTIVE} profiles={allDownloadProfiles(PREFS)} profilesPrefs={PREFS} onEdit={noop} onMove={noop} onPick={noop} onRemove={noop} onToggleEnabled={noop} onTogglePinned={() => undefined} />
 			</Variant>
 		</div>
 	)

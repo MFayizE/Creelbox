@@ -669,6 +669,10 @@ export function createSystemSlice(set: SetState, get: GetState): SystemSlice {
 			await applyProfilesPatchAsync(get, set, 'downloadProfile.enabled', profiles)
 		},
 
+		setPinnedDownloadProfiles: async (pinned: string[]) => {
+			await applyProfilesPatchAsync(get, set, 'downloadProfile.pinned', {...currentProfiles(get().settings), pinned})
+		},
+
 		moveDownloadProfile: async (id: string, targetId: string) => {
 			const profiles = moveProfileInPrefs(currentProfiles(get().settings), id, targetId)
 			await applyProfilesPatchAsync(get, set, 'downloadProfile.order', profiles)

@@ -1662,8 +1662,6 @@
 				"label": "Retry failed downloads",
 				"unit": "times"
 			},
-			"bulkButton": "Bulk URLs",
-			"bulkTooltip": "Add and queue multiple URLs.",
 			"clearAria": "Clear URL",
 			"clipboard": {
 				"autofilledLink": "Link added from clipboard",
@@ -1727,12 +1725,12 @@
 			"deck": {
 				"allProfiles": "All {{count}} profiles & custom",
 				"batchPlaceholder": "Paste multiple URLs (one per line) — Creelbox automatically removes duplicates…",
+				"batchPull_one": "Pull {{count}} URL",
+				"batchPull_other": "Pull {{count}} URLs",
 				"batchReady_one": "Ready {{count}} URL",
 				"batchReady_other": "Ready {{count}} URLs",
+				"batchRemove": "Remove {{url}}",
 				"batchScope": "Applies the active profile to every item",
-				"clipboardDismiss": "Dismiss",
-				"clipboardTitle": "Link on clipboard",
-				"clipboardUse": "Use link",
 				"dedupe_one": "{{count}} duplicate cleaned",
 				"dedupe_other": "{{count}} duplicates cleaned",
 				"headingAccent": "pull it clean.",
@@ -1741,6 +1739,16 @@
 				"modeLabel": "One link or a list",
 				"modeSmart": "Smart URL",
 				"output": "Output",
+				"peekEntries_one": "{{count}} item",
+				"peekEntries_other": "{{count}} items",
+				"peekFailed": "Could not read this link. The buttons below still work.",
+				"peekLooking": "Reading the link…",
+				"peekPickTracks": "Pick tracks",
+				"peekSizeApprox": "~{{size}} est.",
+				"peekWillPull": "Will pull: {{what}}",
+				"pinnedDockCount": "{{used}} / {{total}} pinned",
+				"pinnedDockMeta": "Pin any profile below to put it here",
+				"pinnedDockTitle": "URL quick profiles — 1-click switch",
 				"placeholder": "Paste any URL — or multiple links (one per line)…",
 				"quickProfiles": "Quick profiles — 1-click switch",
 				"ready": "YouTube & 2,000+ sites ready",
@@ -1814,9 +1822,7 @@
 				"label": "Download speed limit",
 				"off": "Off"
 			},
-			"mascotBusy": "Downloading in the background… I can multitask 😎",
 			"mascotCollection": "Quick queues loaded items with {{profileName}}. Interactive lets you inspect or select items first.",
-			"mascotIdle": "Drop a link and let Creelbox pull it ✨",
 			"mascotSingle": "Quick starts one download with {{profileName}}. Use Interactive for one-off changes.",
 			"mascotVideoInList": "This link names a video and the list it’s in: download just the video, or the list.",
 			"nativeAudioPreference": {
@@ -1858,7 +1864,6 @@
 				"replaced": "Replaced with the link opened in Creelbox"
 			},
 			"pasteLink": "Paste link",
-			"placeholder": "https://...",
 			"playlistProbeLimit": {
 				"current": "Current limit: {{count}} items",
 				"custom": "Custom…",
@@ -1943,12 +1948,17 @@
 				"outputMissing": "This profile saves to a folder that isn't set. Choose a folder in the profile, or set it back to the default.",
 				"panelDescription": "Create, select, edit, or remove reusable download setups.",
 				"panelTitle": "Download Profiles",
+				"pin": "Pin to URL",
+				"pinAria": "Pin {{profileName}} to the URL screen",
+				"pinnedFull": "The URL screen shows {{count}} at a time. Pin more and they wait for a free slot.",
 				"remove": "Remove",
 				"reorderHint": "Drag a profile to move it. Every profile picker follows this order.",
 				"reset": "Reset",
 				"savesTo": "Saves to",
 				"switchAria": "Switch download profile: {{profileName}}",
-				"switchTitle": "Switch download profile"
+				"switchTitle": "Switch download profile",
+				"unpin": "Unpin from URL",
+				"unpinAria": "Unpin {{profileName}} from the URL screen"
 			},
 			"proxy": {
 				"clear": "Clear",

@@ -1,0 +1,1 @@
+The URL screen now reads a pasted link before anything is queued: the deck shows the picture, title, channel and duration, what the active profile will take from it, and the name the file will land as. Several links get a row each, with the site they come from and a way to drop one, and the button says how many it will pull.

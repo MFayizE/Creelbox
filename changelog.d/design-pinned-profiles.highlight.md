@@ -1,0 +1,1 @@
+Pin the profiles you actually use. The Profiles screen now opens with the strip the URL screen shows, and every profile card can pin itself into it or take itself out — up to five, in the order you pinned them. Pin a sixth and it waits; unpin one and it moves up.

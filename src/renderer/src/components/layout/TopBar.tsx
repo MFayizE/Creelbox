@@ -18,11 +18,11 @@ import {cn} from '@renderer/lib/utils.js'
 export function TopBar({heading, count, actions, className}: {heading: ReactNode; count?: ReactNode; actions?: ReactNode; className?: string}): ReactNode {
 	return (
 		<header className={cn('console-top flex h-[52px] shrink-0 items-center gap-3 border-b border-border px-7', className)} data-testid="console-top-bar">
-			<h1 className="truncate text-[15px] font-bold tracking-[-0.01em]" data-testid="console-top-title">
+			<h1 className="truncate text-title font-bold" data-testid="console-top-title">
 				{heading}
 			</h1>
 			{count === undefined || count === null ? null : (
-				<span className="console-count shrink-0 rounded-full px-2.5 py-[3px] text-[11.5px] font-semibold" data-testid="console-top-count">
+				<span className="console-count shrink-0 rounded-full px-2.5 py-[3px] text-deck-micro font-semibold" data-testid="console-top-count">
 					{count}
 				</span>
 			)}

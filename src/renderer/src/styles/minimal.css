@@ -15,16 +15,18 @@
 	--card-foreground: #071b18;
 	--popover: #ffffff;
 	--popover-foreground: #071b18;
-	--secondary: #f3f8f5;
+	--secondary: #f2f7f4;
 	--secondary-foreground: #071b18;
 	--muted: #f3f8f5;
-	--muted-foreground: #4a665d;
+	--muted-foreground: #4b665d;
 	--accent: #e7ffe9;
 	--accent-foreground: #071b18;
 	--border: #dfeae3;
-	--border-strong: #c8dcd0;
+	--border-strong: #c6dbd0;
 	--input: #c8dcd0;
-	--text-subtle: #7a948b;
+	/* The prototype's #7a948b reads at 3.3:1 on a white card; this is the same
+	   hue taken far enough to clear AA against it. */
+	--text-subtle: #5f7970;
 	/* Secondary green, not the lime: lime text on a white card is 1.24:1 and
 	   the kit prohibits it. The lime carries ink, never the other way round. */
 	--selected-foreground: #0e3d2e;
@@ -50,6 +52,7 @@
 	--shade: transparent;
 	--primary-fill: linear-gradient(hsl(81 100% 50%), hsl(81 100% 50%));
 	--selected-fill: linear-gradient(transparent, transparent);
+	--backdrop: rgba(7, 27, 24, 0.34);
 	--shadow-deck: 0 20px 54px rgba(7, 27, 24, 0.08), 0 0 0 1px rgba(7, 27, 24, 0.06);
 	--splash-wash: linear-gradient(135deg, #f8faf8, #e7ffe9);
 	--hover-brightness: 0.94;
@@ -60,7 +63,7 @@
 	--foreground: #f2faf6;
 	--card: #0b221e;
 	--card-foreground: #f2faf6;
-	--popover: #11352c;
+	--popover: #0b221e;
 	--popover-foreground: #f2faf6;
 	--secondary: #0f2c26;
 	--secondary-foreground: #f2faf6;
@@ -71,7 +74,9 @@
 	--border: rgba(231, 255, 233, 0.09);
 	--border-strong: rgba(231, 255, 233, 0.16);
 	--input: rgba(231, 255, 233, 0.16);
-	--text-subtle: #638278;
+	/* As in the light scheme: the prototype's #638278 is 4.0:1 on the dark
+	   card, so the same hue is lifted until it clears AA. */
+	--text-subtle: #6e8c82;
 	/* The lime reads as text only on the dark canvas, where it is 13.84:1. */
 	--selected-foreground: #a7ff00;
 	--line: rgba(231, 255, 233, 0.16);
@@ -96,6 +101,7 @@
 	--shade: transparent;
 	--primary-fill: linear-gradient(hsl(81 100% 50%), hsl(81 100% 50%));
 	--selected-fill: linear-gradient(transparent, transparent);
+	--backdrop: rgba(3, 12, 10, 0.66);
 	--shadow-deck: 0 24px 64px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(231, 255, 233, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 	--splash-wash: linear-gradient(135deg, #071b18 0%, #0b221e 52%, #0e3d2e 100%);
 	--hover-brightness: 1.12;

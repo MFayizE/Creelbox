@@ -1,4 +1,4 @@
-import {useMemo, useRef, useState, type ClipboardEvent, type KeyboardEvent, type ReactNode} from 'react'
+import {useEffect, useMemo, useRef, useState, type ClipboardEvent, type KeyboardEvent, type ReactNode} from 'react'
 import type {TFunction} from 'i18next'
 import {useTranslation} from 'react-i18next'
 import {Check, ChevronDown, ClipboardPaste, Download, FolderOpen, Link2, PenLine, Wand2, X} from 'lucide-react'
@@ -12,9 +12,14 @@ import {useProfileDisplayName} from '@renderer/lib/profileName.js'
 import type {DownloadHomeView, DownloadInputType} from '../../store/downloadHomeView.js'
 import {useAppStore} from '../../store/useAppStore.js'
 import {Button} from '../ui/button.js'
+import {Textarea} from '../ui/textarea.js'
 import {Popover, PopoverTrigger} from '../ui/popover.js'
 import {Hint} from '../shared/Hint.js'
+import {DEFAULT_FILENAME_TEMPLATE, renderFilenameTemplate, templateSite, type TemplateMetadata} from '@shared/filenameTemplate.js'
 import {buildBulkUrlPreview} from './bulkUrlPreview.js'
+import {pinnedProfileOptions} from './pinnedProfiles.js'
+import {UrlBatchList} from './UrlBatchList.js'
+import {UrlPeekCard} from './UrlPeekCard.js'
 import {buildDownloadProfileActionModel} from './downloadProfileActions.js'
 import {ProfilePickerMenu} from './ProfilePicker.js'
 import {ProfileSummaryContent} from './ProfileSummaryContent.js'
@@ -32,10 +37,6 @@ function deckGuidance({activeProfileName, hasInput, inputType, t}: {activeProfil
 	return t('wizard.url.quickSingleOnly')
 }
 
-// How many profiles the one-click strip holds before the rest wait behind
-// "all profiles": five across is the widest row that keeps a name on one line.
-const STRIP_SIZE = 5
-
 interface UrlStreamDeckProps {
 	view: DownloadHomeView
 	onEditProfile: (profile: DownloadProfile | null) => void
@@ -49,6 +50,9 @@ export function UrlStreamDeck({view, onEditProfile, onManageProfiles}: UrlStream
 	const {t} = useTranslation()
 	const {activeProfile, activeProfileDestination, activeProfileDestinationDetailKey, hasInput, inputType, profilesPrefs, quickDownload, setActiveDownloadProfile, setWizardUrl, submitUrl, urlReady, wizardUrl} = view
 	const bulkQuickDownload = useAppStore(state => state.bulkQuickDownload)
+	const urlPeek = useAppStore(state => state.urlPeek)
+	const peekUrl = useAppStore(state => state.peekUrl)
+	const clearUrlPeek = useAppStore(state => state.clearUrlPeek)
 	const startBulkUrls = useAppStore(state => state.startBulkUrls)
 	const nameOf = useProfileDisplayName()
 	const model = buildDownloadProfileActionModel(profilesPrefs)
@@ -64,6 +68,14 @@ export function UrlStreamDeck({view, onEditProfile, onManageProfiles}: UrlStream
 	const batch = lines.length > 1 || preview.accepted.length + preview.rejected.length > 1
 	const listKind = batch ? null : videoListKind(wizardUrl.trim())
 	const ready = batch ? preview.canConfirm : urlReady
+
+	useEffect(() => {
+		if (batch || !urlReady) {
+			clearUrlPeek()
+			return
+		}
+		peekUrl(wizardUrl.trim())
+	}, [batch, clearUrlPeek, peekUrl, urlReady, wizardUrl])
 
 	function clearUrl(): void {
 		setWizardUrl('')
@@ -108,6 +120,16 @@ export function UrlStreamDeck({view, onEditProfile, onManageProfiles}: UrlStream
 		setWizardUrl(wizardUrl.slice(0, start) + cleaned + wizardUrl.slice(end))
 	}
 
+	// A link dropped from the batch leaves the field as well: the text is the
+	// record of what will be pulled, so nothing lingers once it is gone.
+	function removeFromBatch(url: string): void {
+		const kept = wizardUrl
+			.split('\n')
+			.filter(line => line.trim() !== url)
+			.join('\n')
+		setWizardUrl(kept)
+	}
+
 	function runQuick(): void {
 		if (!ready) return
 		if (batch) {
@@ -132,7 +154,19 @@ export function UrlStreamDeck({view, onEditProfile, onManageProfiles}: UrlStream
 		void submitUrl()
 	}
 
-	const quickLabel = listKind ? t(DOWNLOAD_LIST_KEY[listKind]) : t('wizard.url.quickDownload')
+	// The file this link would land as, once the link has been read: the
+	// profile's own template, bound to what came back, so the name on screen is
+	// the name on disk rather than a sample.
+	const outputFilename = useMemo(() => {
+		const probe = urlPeek.status === 'ready' ? urlPeek.video : null
+		if (!probe) return null
+		const meta: TemplateMetadata = {title: probe.title, id: probe.videoId ?? undefined, uploader: probe.uploader, uploadDate: probe.uploadDate, site: templateSite(probe.webpageUrl)}
+		return renderFilenameTemplate(activeProfile.filename.kind === 'custom' ? activeProfile.filename.template : DEFAULT_FILENAME_TEMPLATE, meta, profileExtension(activeProfile))?.file ?? null
+	}, [activeProfile, urlPeek])
+
+	const pinned = pinnedProfileOptions(profilesPrefs, model.options)
+
+	const quickLabel = batch ? t('wizard.url.deck.batchPull', {count: preview.accepted.length}) : listKind ? t(DOWNLOAD_LIST_KEY[listKind]) : t('wizard.url.quickDownload')
 	const QuickIcon = listKind ? LIST_KIND_ICONS[listKind] : Download
 
 	return (
@@ -140,25 +174,26 @@ export function UrlStreamDeck({view, onEditProfile, onManageProfiles}: UrlStream
 			<div className="my-auto flex w-full max-w-[52.5rem] flex-col gap-[18px]">
 				<header className="flex flex-col gap-4 px-1 py-0.5 @3xl:flex-row @3xl:items-end @3xl:justify-between" data-testid="profiles-heading">
 					<div>
-						<h1 className="text-[28px] font-extrabold leading-[1.1] tracking-[-0.03em]">
+						<h1 className="text-deck-hero font-extrabold ">
 							{t('wizard.url.deck.headingLead')} <span className="text-selected">{t('wizard.url.deck.headingAccent')}</span>
 						</h1>
-						<p className="mt-[5px] text-[14px] text-muted-foreground" data-testid="profiles-guidance">
+						<p className="mt-[5px] text-deck-body text-muted-foreground" data-testid="profiles-guidance">
 							{deckGuidance({activeProfileName: profileName, hasInput, inputType, t})}
 						</p>
 					</div>
-					<div className="inline-flex w-fit shrink-0 gap-[2px] rounded-[10px] border border-border bg-card p-[3px]" role="tablist" aria-label={t('wizard.url.deck.modeLabel')} data-testid="deck-modes">
+					<div className="inline-flex w-fit shrink-0 gap-[2px] rounded-deck-control border border-border bg-card p-[3px]" role="tablist" aria-label={t('wizard.url.deck.modeLabel')} data-testid="deck-modes">
 						<ModeTab active={!batch} label={t('wizard.url.deck.modeSmart')} testId="deck-mode-smart" />
 						<ModeTab active={batch} label={t('wizard.url.deck.modeBatch')} testId="deck-mode-batch" />
 					</div>
 				</header>
 
-				<div className="stream-deck-card overflow-hidden rounded-[20px] border-border-strong bg-card [border-width:1.5px] transition-colors focus-within:border-primary" data-testid="deck-composer">
+				<div className="stream-deck-card overflow-hidden rounded-deck-card border-border-strong bg-card [border-width:1.5px] transition-colors focus-within:border-primary" data-testid="deck-composer">
 					<div className="flex items-start gap-3 px-[18px] pb-3 pt-4">
-						<span className="mt-px grid size-[38px] shrink-0 place-items-center rounded-[11px] bg-accent text-[color:var(--selected-foreground)]">
+						<span className="mt-px grid size-[38px] shrink-0 place-items-center rounded-deck-control bg-accent text-selected">
 							<Link2 aria-hidden className="size-[18px]" />
 						</span>
-						<textarea
+						<Textarea
+							variant="bare"
 							ref={inputRef}
 							rows={batch ? 4 : 1}
 							value={wizardUrl}
@@ -168,7 +203,7 @@ export function UrlStreamDeck({view, onEditProfile, onManageProfiles}: UrlStream
 							placeholder={batch ? t('wizard.url.deck.batchPlaceholder') : t('wizard.url.deck.placeholder')}
 							spellCheck={false}
 							aria-label={t('wizard.url.heading')}
-							className="max-h-40 min-h-9 w-full flex-1 resize-none bg-transparent text-[16px] font-medium leading-[1.45] outline-none placeholder:text-subtle-foreground"
+							className="max-h-40 min-h-9 flex-1 text-deck-lead font-medium"
 							data-testid="profiles-main-input"
 						/>
 						<span className="flex shrink-0 gap-1.5">
@@ -184,15 +219,7 @@ export function UrlStreamDeck({view, onEditProfile, onManageProfiles}: UrlStream
 						</span>
 					</div>
 
-					{batch ? (
-						<div className="flex items-center justify-between gap-2 border-t border-border px-[18px] py-2.5 text-[12.5px]" data-testid="deck-batch-summary">
-							<span className="flex items-center gap-2">
-								<strong>{t('wizard.url.deck.batchReady', {count: preview.accepted.length})}</strong>
-								{preview.rejected.length > 0 ? <span className="rounded-md bg-accent px-2 py-0.5 text-[11.5px] font-semibold text-selected">{t('wizard.url.deck.dedupe', {count: preview.rejected.length})}</span> : null}
-							</span>
-							<span className="text-subtle-foreground">{t('wizard.url.deck.batchScope')}</span>
-						</div>
-					) : null}
+					{batch ? <UrlBatchList preview={preview} onRemove={removeFromBatch} /> : <UrlPeekCard peek={urlPeek} profile={activeProfile} onPickTracks={runInteractive} />}
 
 					<div className="flex flex-wrap items-center gap-3 border-t border-border bg-secondary px-4 py-3 @2xl:flex-nowrap" data-testid="deck-dock">
 						<div className="flex min-w-0 flex-wrap items-center gap-2 @2xl:flex-nowrap">
@@ -209,17 +236,18 @@ export function UrlStreamDeck({view, onEditProfile, onManageProfiles}: UrlStream
 									>
 										<PopoverTrigger
 											render={
-												<button
+												<Button
 													type="button"
-													className="inline-flex items-center gap-2 rounded-[10px] border border-border-strong bg-card px-[11px] py-[7px] text-[13px] font-bold transition-colors hover:border-primary"
+													variant="ghost"
+													className="inline-flex items-center gap-2 rounded-deck-control border border-border-strong bg-card px-[11px] py-[7px] text-deck-action font-bold transition-colors hover:border-primary"
 													aria-label={t('wizard.url.profile.switchAria', {profileName})}
 													data-testid="profiles-active-profile-trigger"
 												>
 													<ActiveProfileIcon profile={activeProfile} />
 													<span className="max-w-44 shrink-0 truncate">{profileName}</span>
-													<span className="hidden shrink-0 text-[11.5px] font-medium text-subtle-foreground @xl:inline">{profileSpec(activeProfile, t)}</span>
+													<span className="hidden shrink-0 text-deck-micro font-medium text-subtle-foreground @xl:inline">{profileSpec(activeProfile, t)}</span>
 													<ChevronDown aria-hidden className="size-3.5 text-subtle-foreground" />
-												</button>
+												</Button>
 											}
 										/>
 									</Hint>
@@ -254,71 +282,75 @@ export function UrlStreamDeck({view, onEditProfile, onManageProfiles}: UrlStream
 										</span>
 									}
 								>
-									<button
+									<Button
 										type="button"
+										variant="ghost"
 										onClick={() => onEditProfile(activeProfile)}
-										className="inline-flex min-w-0 items-center gap-1.5 rounded-[9px] border border-transparent px-2.5 py-[7px] text-[12.5px] font-medium text-muted-foreground transition-colors hover:border-border hover:text-foreground"
+										className="inline-flex min-w-0 items-center gap-1.5 rounded-deck-chip border border-transparent px-2.5 py-[7px] text-deck-meta font-medium text-muted-foreground transition-colors hover:border-border hover:text-foreground"
 										data-testid="profiles-profile-destination"
 									>
 										<FolderOpen aria-hidden className="size-4 shrink-0" />
 										<span className="sr-only">{t('wizard.url.profile.savesTo')}</span>
-										<span className="truncate font-mono text-[11.5px]">{activeProfileDestination}</span>
-									</button>
+										<span className="truncate font-mono text-deck-micro">{activeProfileDestination}</span>
+									</Button>
 								</Hint>
 							) : null}
 						</div>
 						<div className="ms-auto flex shrink-0 items-center gap-2">
 							{listKind ? (
 								<Hint label={t('wizard.url.thisVideoTooltip', {profileName})}>
-									<button
+									<Button
 										type="button"
+										variant="ghost"
 										aria-disabled={!ready}
 										onClick={runThisVideo}
-										className={cn('inline-flex items-center gap-[7px] rounded-[10px] border border-border-strong bg-card px-3.5 py-[9px] text-[13px] font-semibold transition-colors hover:border-primary', !ready && 'cursor-default opacity-50')}
+										className={cn('inline-flex items-center gap-[7px] rounded-deck-control border border-border-strong bg-card px-3.5 py-[9px] text-deck-action font-semibold transition-colors hover:border-primary', !ready && 'cursor-default opacity-50')}
 										data-testid="profiles-quick-download-video"
 									>
 										{t('wizard.url.thisVideo')}
-									</button>
+									</Button>
 								</Hint>
 							) : null}
 							<Hint label={t('wizard.url.fetchFormatsTooltip')}>
-								<button
+								<Button
 									type="button"
+									variant="ghost"
 									aria-disabled={!ready}
 									onClick={runInteractive}
-									className={cn('inline-flex items-center gap-[7px] rounded-[10px] border border-border-strong bg-card px-3.5 py-[9px] text-[13px] font-semibold transition-colors hover:border-primary', !ready && 'cursor-default opacity-50')}
+									className={cn('inline-flex items-center gap-[7px] rounded-deck-control border border-border-strong bg-card px-3.5 py-[9px] text-deck-action font-semibold transition-colors hover:border-primary', !ready && 'cursor-default opacity-50')}
 									data-testid="profiles-interactive-download"
 								>
 									<Wand2 aria-hidden className="size-4" />
 									{listKind ? t('wizard.url.interactiveDownloadAsks') : t('wizard.url.interactiveDownload')}
-								</button>
+								</Button>
 							</Hint>
 							<Hint label={t('wizard.url.quickDownloadTooltip', {profileName})}>
-								<button
+								<Button
 									type="button"
+									variant="ghost"
 									aria-disabled={!ready}
 									onClick={runQuick}
-									className={cn('inline-flex items-center gap-[7px] rounded-[10px] bg-primary px-[18px] py-[9px] text-[13.5px] font-extrabold text-primary-foreground shadow-[0_6px_22px_rgba(167,255,0,0.28)] transition-transform hover:-translate-y-px', !ready && 'cursor-default opacity-50 hover:translate-y-0')}
+									className={cn('inline-flex items-center gap-[7px] rounded-deck-control bg-primary px-[18px] py-[9px] text-deck-action font-extrabold text-primary-foreground shadow-accent transition-transform hover:-translate-y-px', !ready && 'cursor-default opacity-50 hover:translate-y-0')}
 									data-testid="profiles-quick-download"
 									data-list-kind={listKind ?? undefined}
 								>
 									<QuickIcon aria-hidden className="size-4" />
 									{quickLabel}
-								</button>
+								</Button>
 							</Hint>
 						</div>
 					</div>
 				</div>
 
 				<section className="flex flex-col gap-2.5" data-testid="deck-profile-strip-section">
-					<div className="flex items-center justify-between px-1 text-[12px] font-bold uppercase tracking-[0.08em] text-subtle-foreground">
+					<div className="flex items-center justify-between px-1 text-deck-meta font-bold uppercase tracking-widest text-subtle-foreground">
 						<span>{t('wizard.url.deck.quickProfiles')}</span>
-						<button type="button" onClick={onManageProfiles} className="uppercase tracking-[0.08em] transition-colors hover:text-foreground" data-testid="deck-all-profiles">
+						<Button type="button" variant="ghost" onClick={onManageProfiles} className="uppercase tracking-widest transition-colors hover:text-foreground" data-testid="deck-all-profiles">
 							{t('wizard.url.deck.allProfiles', {count: model.options.length})}
-						</button>
+						</Button>
 					</div>
 					<div className="grid grid-cols-2 gap-2.5 @2xl:grid-cols-3 @4xl:grid-cols-5" data-testid="deck-profile-strip">
-						{model.options.slice(0, STRIP_SIZE).map(option => (
+						{pinned.map(option => (
 							<ProfileStripCard key={option.profile.id} profile={option.profile} current={option.current} name={nameOf(option.profile)} spec={profileSpec(option.profile, t)} onPick={() => void setActiveDownloadProfile(option.ref)} />
 						))}
 					</div>
@@ -326,10 +358,15 @@ export function UrlStreamDeck({view, onEditProfile, onManageProfiles}: UrlStream
 
 				{/* What the next pull will produce, before it is asked for: the folder
 				    the active profile resolves to, and the file that lands in it. */}
-				<div className="flex flex-wrap items-center justify-between gap-3 rounded-[13px] border border-dashed border-border-strong bg-card px-4 py-[11px] text-[12.5px]" data-testid="deck-blueprint">
+				<div className="flex flex-wrap items-center justify-between gap-3 rounded-deck-panel border border-dashed border-border-strong bg-card px-4 py-[11px] text-deck-meta" data-testid="deck-blueprint">
 					<span className="flex min-w-0 flex-wrap items-center gap-2">
-						<span className="text-[11.5px] font-bold uppercase tracking-[0.06em] text-muted-foreground">{t('wizard.url.deck.output')}</span>
-						<span className="truncate font-mono text-[12px] text-muted-foreground">{activeProfileDestination}</span>
+						<span className="text-deck-micro font-bold uppercase tracking-wider text-muted-foreground">{t('wizard.url.deck.output')}</span>
+						<span className="truncate font-mono text-deck-meta text-muted-foreground">{activeProfileDestination}</span>
+						{outputFilename ? (
+							<span className="truncate rounded-md bg-accent px-2 py-0.5 font-mono text-deck-meta font-semibold text-selected" data-testid="deck-blueprint-file">
+								{outputFilename}
+							</span>
+						) : null}
 					</span>
 				</div>
 			</div>
@@ -345,7 +382,7 @@ function ActiveProfileIcon({profile}: {profile: DownloadProfile}): ReactNode {
 function ModeTab({active, label, testId}: {active: boolean; label: string; testId: string}): ReactNode {
 	// Which shape the text already is, not a switch: the deck follows the lines.
 	return (
-		<span role="tab" aria-selected={active} className={cn('inline-flex items-center gap-1.5 rounded-[7px] px-3 py-1.5 text-[12.5px] font-semibold transition-colors', active ? 'bg-popover text-selected' : 'text-muted-foreground')} data-testid={testId}>
+		<span role="tab" aria-selected={active} className={cn('inline-flex items-center gap-1.5 rounded-deck-inner px-3 py-1.5 text-deck-meta font-semibold transition-colors', active ? 'bg-popover text-selected' : 'text-muted-foreground')} data-testid={testId}>
 			{label}
 		</span>
 	)
@@ -354,7 +391,7 @@ function ModeTab({active, label, testId}: {active: boolean; label: string; testI
 function DeckIconButton({children, label, onClick, testId}: {children: ReactNode; label: string; onClick: () => void; testId: string}): ReactNode {
 	return (
 		<Hint label={label}>
-			<Button type="button" variant="outline" size="icon" aria-label={label} onClick={onClick} className="size-[34px] rounded-[9px] border-border text-muted-foreground [background-color:var(--card)] [&_svg]:size-4" data-testid={testId}>
+			<Button type="button" variant="outline" size="icon" aria-label={label} onClick={onClick} className="size-[34px] rounded-deck-chip border-border text-muted-foreground [background-color:var(--card)] [&_svg]:size-4" data-testid={testId}>
 				{children}
 			</Button>
 		</Hint>
@@ -363,6 +400,18 @@ function DeckIconButton({children, label, onClick, testId}: {children: ReactNode
 
 // What a profile does, in the words the editor already uses for it: the codec
 // pair for video, and for the other two what they fetch at all.
+// What the file ends up as, as far as the profile fixes it: a profile that
+// names a container says so, and one that leaves it to the site gets the
+// site's own, which only the pull knows.
+function profileExtension(profile: DownloadProfile): string | undefined {
+	if (profile.media.kind === 'subtitles-only') return profile.subtitles.format
+	// 'best' leaves the container to the site; m4a is what the pull lands as
+	// often enough to name, and the file itself settles it either way.
+	if (profile.media.kind === 'audio-only') return profile.media.audio.format === 'best' ? 'm4a' : profile.media.audio.format
+	// 'auto' leaves the container to the site, so the name is shown without one.
+	return profile.media.fileType === 'auto' ? undefined : profile.media.fileType
+}
+
 function profileSpec(profile: DownloadProfile, t: TFunction): string {
 	if (profile.media.kind === 'audio-only') return t('wizard.formats.kind.audio')
 	if (profile.media.kind === 'subtitles-only') return t('wizard.formats.kind.subtitles')
@@ -372,11 +421,12 @@ function profileSpec(profile: DownloadProfile, t: TFunction): string {
 function ProfileStripCard({current, name, onPick, profile, spec}: {current: boolean; name: string; onPick: () => void; profile: DownloadProfile; spec: string}): ReactNode {
 	const Icon = PROFILE_ICONS[profile.icon]
 	return (
-		<button
+		<Button
 			type="button"
+			variant="ghost"
 			aria-pressed={current}
 			onClick={onPick}
-			className={cn('relative flex flex-col gap-2 rounded-[14px] border p-[13px] text-left transition-all hover:-translate-y-px', current ? 'border-primary bg-accent shadow-[0_8px_24px_rgba(167,255,0,0.12)]' : 'border-border bg-card hover:border-border-strong')}
+			className={cn('relative flex flex-col gap-2 rounded-deck-tile border p-[13px] text-left transition-all hover:-translate-y-px', current ? 'border-primary bg-accent shadow-accent-soft' : 'border-border bg-card hover:border-border-strong')}
 			data-testid={`deck-profile-${profile.id}`}
 		>
 			<span className="flex items-center justify-between">
@@ -386,9 +436,9 @@ function ProfileStripCard({current, name, onPick, profile, spec}: {current: bool
 				{current ? <Check aria-hidden className="size-4 text-selected" /> : null}
 			</span>
 			<span className="flex flex-col gap-0.5">
-				<span className="truncate text-[13px] font-bold leading-[1.2]">{name}</span>
-				<span className="truncate text-[11.5px] text-muted-foreground">{spec}</span>
+				<span className="truncate text-deck-action font-bold ">{name}</span>
+				<span className="truncate text-deck-micro text-muted-foreground">{spec}</span>
 			</span>
-		</button>
+		</Button>
 	)
 }

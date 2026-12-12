@@ -48,7 +48,8 @@ import type {
 	UiTheme,
 	VideoChapter,
 	WizardMode,
-	WizardStepName
+	WizardStepName,
+	VideoProbeResult
 } from '@shared/types.js'
 import type {Result} from '@shared/result.js'
 import type {AudioSelection, ExploreSearchEngine, FormatMode, QuickProbeTake, VideoCodecFilter, VideoFileType, WizardMediaKind, ProfilesTab} from '@shared/schemas.js'
@@ -571,6 +572,8 @@ export interface SystemSlice {
 	removeDownloadProfile: (id: string) => Promise<boolean>
 	setDownloadProfileEnabled: (id: string, enabled: boolean) => Promise<void>
 	moveDownloadProfile: (id: string, targetId: string) => Promise<void>
+	// The profiles the URL screen keeps one click away, in the order shown.
+	setPinnedDownloadProfiles: (pinned: string[]) => Promise<void>
 	openShareDialog: () => void
 	closeShareDialog: () => void
 	setShareInlineCardDismissed: () => Promise<void>
@@ -607,4 +610,28 @@ export interface SiteCooldownSlice {
 	reuseSignIn: (site: string) => Promise<void>
 }
 
-export type AppState = ProbeOrchestratorSlice & FormatPickerSlice & VideoPartSlice & OutputConfigSlice & WizardDialogsSlice & QueueSlice & QuickDownloadSlice & UiSlice & SystemSlice & SiteCooldownSlice
+export type AppState = ProbeOrchestratorSlice & FormatPickerSlice & VideoPartSlice & OutputConfigSlice & WizardDialogsSlice & QueueSlice & QuickDownloadSlice & UiSlice & SystemSlice & SiteCooldownSlice & UrlPeekSlice
+
+// What the deck knows about the link in its field, asked for on its own and
+// kept apart from the wizard's own probe state.
+export interface UrlPeek {
+	url: string
+	status: 'idle' | 'loading' | 'ready' | 'error'
+	kind: 'video' | 'playlist' | null
+	title: string
+	thumbnail: string
+	uploader: string
+	durationSeconds: number | null
+	extractor: string
+	entryCount: number | null
+	// The video probe as it came back, kept whole so the deck can work out what
+	// the active profile would take -- and work it out again when that profile
+	// changes -- without asking the site a second time.
+	video: VideoProbeResult | null
+}
+
+export interface UrlPeekSlice {
+	urlPeek: UrlPeek
+	peekUrl: (url: string) => void
+	clearUrlPeek: () => void
+}

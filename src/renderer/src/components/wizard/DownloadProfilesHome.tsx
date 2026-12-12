@@ -1,4 +1,5 @@
 import {useEffect, useState, type ReactNode} from 'react'
+import {useAppStore} from '../../store/useAppStore.js'
 import {useTranslation} from 'react-i18next'
 import {downloadProfileRefFor} from '@shared/downloadProfiles.js'
 import type {DownloadProfile} from '@shared/types.js'
@@ -14,6 +15,8 @@ import {QueueManagerTab} from '../queue/QueueManagerTab.js'
 import {ExploreTab} from '../explore/ExploreTab.js'
 import {isProfilesTab, selectProfilesTab, useProfilesTabRoute, useQueueTabSummary, type ProfilesTab} from './homeTabRoute.js'
 import {browserMockBulkInitialRaw, useCopiedLinkIntake} from './downloadHomeIntake.js'
+import {buildDownloadProfileActionModel} from './downloadProfileActions.js'
+import {pinnedProfileOptions, togglePinnedProfile} from './pinnedProfiles.js'
 import {ProfileEditorDialog} from './ProfileEditorDialog.js'
 import {useProfileEditor} from './useProfileEditor.js'
 import {TopBar} from '../layout/TopBar.js'
@@ -40,6 +43,17 @@ export function DownloadProfilesHome(): ReactNode {
 	const {queueCount} = useQueueTabSummary()
 	// A batch is lines in the deck's own field now, so a scenario that used to
 	// raise the bulk dialog seeds that field instead.
+	const setPinnedDownloadProfiles = useAppStore(state => state.setPinnedDownloadProfiles)
+	const model = buildDownloadProfileActionModel(profilesPrefs)
+
+	// Pinning writes the list the URL screen reads. With nothing pinned yet the
+	// screen shows the first few profiles, so the first pin starts from those
+	// rather than from an empty strip.
+	function togglePinned(id: string): void {
+		const fallback = pinnedProfileOptions(profilesPrefs, model.options).map(option => option.profile.id)
+		void setPinnedDownloadProfiles(togglePinnedProfile(profilesPrefs, id, fallback))
+	}
+
 	const [mockBulkRaw] = useState(() => browserMockBulkInitialRaw(initialBrowserMockScenario))
 	useEffect(() => {
 		if (mockBulkRaw) setWizardUrl(mockBulkRaw)
@@ -69,7 +83,7 @@ export function DownloadProfilesHome(): ReactNode {
 					activeTab === 'settings' ? (
 						<SettingsTopActions query={settingsQuery} onQueryChange={setSettingsQuery} />
 					) : activeTab === 'download' ? (
-						<Button type="button" variant="outline" size="sm" onClick={manageProfiles} className="rounded-full text-[11.5px] font-semibold" data-testid="deck-switch-profile">
+						<Button type="button" variant="outline" size="sm" onClick={manageProfiles} className="rounded-full text-deck-micro font-semibold" data-testid="deck-switch-profile">
 							{t('wizard.url.deck.switchProfile')}
 						</Button>
 					) : undefined
@@ -103,6 +117,7 @@ export function DownloadProfilesHome(): ReactNode {
 								onPick={activateProfile}
 								onRemove={profile => void removeDownloadProfile(profile.id)}
 								onToggleEnabled={(id, enabled) => void setDownloadProfileEnabled(id, enabled)}
+								onTogglePinned={togglePinned}
 								profiles={profiles}
 								profilesPrefs={profilesPrefs}
 							/>
