@@ -282,7 +282,7 @@ test('Electron quick download retries a cookie-limited download without cookies 
 				// Having helped, the session starts the next download without cookies.
 				// This video is limited regardless, so it lands at 360p with the notice.
 				// The queue checks switched tabs; the download tab is the first one.
-				await page.getByRole('tab').first().click()
+				await page.locator('[data-rail-destination]').first().click()
 				await quickDownloadVideo(SABR_LIMITED_VIDEO_ID)
 				await queue.expectStatus('Fixture Video 13', 'done', 120_000)
 				await expect(queue.cardByTitle('Fixture Video 13').getByTestId('queue-quality-warning')).toContainText('360p')

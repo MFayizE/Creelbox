@@ -2,9 +2,10 @@ import {useCallback, useEffect, useRef, useState, useSyncExternalStore} from 're
 import {selectCompactChrome} from '../../store/uiSlice.js'
 import {useAppStore} from '../../store/useAppStore.js'
 import {needsAttention} from '../queue/queueAttention.js'
+import {profilesTabSchema, type ProfilesTab} from '@shared/schemas.js'
 
-export type ProfilesTab = 'download' | 'explore' | 'queue' | 'profiles' | 'settings'
-const PROFILE_TABS = ['download', 'explore', 'queue', 'profiles', 'settings'] as const satisfies readonly ProfilesTab[]
+export type {ProfilesTab}
+const PROFILE_TABS = profilesTabSchema.options
 const QUEUE_TAB_TIP_STORAGE_KEY = 'creelbox_seen_queue_tab_tip'
 
 function tabFromHash(hash = window.location.hash): ProfilesTab {

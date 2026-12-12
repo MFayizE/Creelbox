@@ -1,35 +1,25 @@
-import {lazy, Suspense, useEffect, useRef, useState, type ComponentType, type Dispatch, type ReactNode, type SetStateAction} from 'react'
-import log from 'electron-log/renderer.js'
-import {Info, MessageCircle, Share2} from 'lucide-react'
-import {useTranslation} from 'react-i18next'
+import {lazy, Suspense, useEffect, useState, type ComponentType, type ReactNode} from 'react'
 import {useShallow} from 'zustand/react/shallow'
-import {ZOOM_MIN, ZOOM_MAX, ZOOM_STEP, type UiTheme} from '@shared/schemas.js'
+import {type UiTheme} from '@shared/schemas.js'
 import {useAppStore} from './store/useAppStore.js'
 import {subscribeMenuActions} from './lib/menuAction.js'
 import {TitleBar} from './components/layout/TitleBar.js'
+import {AppShell} from './components/layout/AppShell.js'
+import {isFeedbackConfigured} from './components/system/feedbackForms.js'
+import {resolveFeedbackNudgeDelay} from './components/layout/feedbackNudgeDelay.js'
 import {WizardPanel} from './components/layout/WizardPanel.js'
 import {WarmupSplash} from './components/system/WarmupSplash.js'
-import {FeedbackNudge} from './components/system/FeedbackNudge.js'
 import {UpdateBanner} from './components/system/UpdateBanner.js'
 import {Toaster} from './components/ui/sonner.js'
 import {useToastSink} from './lib/toastSink.js'
-import {ThemeToggle} from './components/system/ThemeToggle.js'
-import {LanguagePicker} from './components/system/LanguagePicker.js'
 import {AboutDialog} from './components/system/AboutDialog.js'
 import {FeedbackDialog} from './components/system/FeedbackDialog.js'
-import {isFeedbackConfigured} from './components/system/feedbackForms.js'
 import {useUpdateChannel} from './components/system/useUpdateChannel.js'
 import {WhatsNewDialog} from './components/system/WhatsNewDialog.js'
 import {useWhatsNewDialog} from './components/system/useWhatsNewDialog.js'
 import {shouldShowSplashGreeting} from './components/system/splashGreeting.js'
-import {Button} from './components/ui/button.js'
-import {ButtonGroup} from './components/ui/button-group.js'
 import {TooltipProvider} from './components/ui/tooltip.js'
-import {cn} from './lib/utils.js'
-import {selectCompactChrome} from './store/uiSlice.js'
 import changelogText from '../../../CHANGELOG.md?raw'
-import {Hint} from './components/shared/Hint.js'
-import {useOverflowCollapse} from './components/shared/useOverflowCollapse.js'
 
 const SHOW_SCENARIO_GALLERY = import.meta.env.MODE === 'browser-mock'
 const ShareDialog = lazy(() => import('./components/system/ShareDialog.js').then(module => ({default: module.ShareDialog})))
@@ -37,10 +27,6 @@ const ShareDialog = lazy(() => import('./components/system/ShareDialog.js').then
 // from production builds instead of shipping them unreachable.
 const ScenarioGallery = SHOW_SCENARIO_GALLERY ? lazy(() => import('./dev/ScenarioGallery.js').then(module => ({default: module.ScenarioGallery}))) : null
 const UiKit = import.meta.env.MODE === 'browser-mock' ? lazy(() => import('./dev/UiKit.js').then(module => ({default: module.UiKit}))) : null
-const FOOTER_ACTION_BUTTON_CLASS = 'footer-action-button h-6 rounded-md px-1.5 text-sm text-muted-foreground max-sm:size-6 max-sm:px-0'
-const FOOTER_COMPACT_LABEL_CLASS = 'max-sm:sr-only'
-const feedbackLogger = log.scope('feedback')
-const DEFAULT_FEEDBACK_NUDGE_DELAY_MS = 45_000
 
 // Design-system sheet (browser-mock only): every primitive in every variant. Reach it via `?kit`.
 function isUiKitStage(): boolean {
@@ -62,10 +48,6 @@ function resolveColorScheme(uiTheme: UiTheme, systemPrefersDark: boolean): Color
 function shouldRenderStartupSplash(): boolean {
 	if (import.meta.env.MODE !== 'browser-mock') return true
 	return window.__creelboxBrowserMockShowStartupSplash === true
-}
-
-function resolveFeedbackNudgeDelay(injectedDelay: number | undefined): number {
-	return typeof injectedDelay === 'number' && Number.isFinite(injectedDelay) && injectedDelay >= 0 ? injectedDelay : DEFAULT_FEEDBACK_NUDGE_DELAY_MS
 }
 
 // Applies the resolved light/dark class to <html> and follows the OS while the theme is 'system'.
@@ -93,27 +75,26 @@ function useDocumentColorScheme(uiTheme: UiTheme): ColorScheme {
 	return colorScheme
 }
 
-// The feedback nudge appears once after a delay and hides itself again after a few seconds.
-function useFeedbackNudge(): {showNudge: boolean; hideNudge: () => void} {
+// The native application menu (macOS) asks for the same things the footer does.
+// The feedback nudge appears once after a delay and hides itself again. The
+// timer belongs here rather than in the shell: it starts when the app does,
+// not when the shell mounts behind the splash.
+function useFeedbackNudge(): boolean {
 	const [showNudge, setShowNudge] = useState(false)
-
 	useEffect(() => {
 		const delay = resolveFeedbackNudgeDelay(window.__NUDGE_DELAY_MS)
-		const t = setTimeout(() => setShowNudge(true), delay)
-		return () => clearTimeout(t)
+		const timeout = setTimeout(() => setShowNudge(true), delay)
+		return () => clearTimeout(timeout)
 	}, [])
-
 	useEffect(() => {
-		if (!showNudge) return
-		const t = setTimeout(() => setShowNudge(false), 8_000)
-		return () => clearTimeout(t)
+		if (!showNudge) return undefined
+		const timeout = setTimeout(() => setShowNudge(false), 8_000)
+		return () => clearTimeout(timeout)
 	}, [showNudge])
-
-	return {showNudge, hideNudge: () => setShowNudge(false)}
+	return showNudge
 }
 
-// The native application menu (macOS) asks for the same things the footer does.
-function useNativeMenuActions(setFeedbackDialogOpen: Dispatch<SetStateAction<boolean>>): void {
+function useNativeMenuActions(setFeedbackDialogOpen: (open: boolean) => void): void {
 	const {setAboutDialogOpen, openShareDialog, setUiTheme, setLanguage, openLogs, saveDiagnostics, setLimitRate, openSettings} = useAppStore(
 		useShallow(state => ({setAboutDialogOpen: state.setAboutDialogOpen, openShareDialog: state.openShareDialog, setUiTheme: state.setUiTheme, setLanguage: state.setLanguage, openLogs: state.openLogs, saveDiagnostics: state.saveDiagnostics, setLimitRate: state.setLimitRate, openSettings: state.openSettings}))
 	)
@@ -167,73 +148,6 @@ function UiKitStage({kit: Kit}: {kit: ComponentType<{onExit: () => void}>}): Rea
 	)
 }
 
-function AppFooter({showNudge, onFeedback}: {showNudge: boolean; onFeedback: () => void}): ReactNode {
-	const {t} = useTranslation()
-	const {uiZoom, setUiZoom, setAboutDialogOpen, openShareDialog} = useAppStore(useShallow(state => ({uiZoom: state.uiZoom, setUiZoom: state.setUiZoom, setAboutDialogOpen: state.setAboutDialogOpen, openShareDialog: state.openShareDialog})))
-	// While browsing in Explore's compact layout the footer drops its labels and slims down.
-	const compactChrome = useAppStore(selectCompactChrome)
-	const language = useAppStore(state => state.language)
-	// The action labels also give way, to their icons, before the settings on the left get cut off.
-	const footerRef = useRef<HTMLElement>(null)
-	const leftControlsRef = useRef<HTMLDivElement>(null)
-	const labelsCollapsed = useOverflowCollapse(footerRef, leftControlsRef, `${language}:${compactChrome}`)
-	const iconsOnly = compactChrome || labelsCollapsed
-	const footerLabelClass = iconsOnly ? 'sr-only' : FOOTER_COMPACT_LABEL_CLASS
-	const footerActionClass = cn(FOOTER_ACTION_BUTTON_CLASS, iconsOnly && 'size-6 px-0')
-
-	return (
-		<footer ref={footerRef} className={cn('chrome-glass shrink-0 flex min-w-0 items-center justify-between gap-2 border-t border-border px-4 max-sm:px-2', compactChrome ? 'h-7' : 'h-8')} data-compact={compactChrome ? 'true' : undefined} data-testid="app-footer">
-			<div ref={leftControlsRef} className="flex min-w-0 flex-1 items-center gap-1 overflow-hidden" data-testid="footer-left-controls">
-				<ButtonGroup>
-					<Button type="button" variant="ghost" size="icon-xs" onClick={() => setUiZoom(uiZoom - ZOOM_STEP)} disabled={uiZoom <= ZOOM_MIN} className="size-5 text-base leading-none text-muted-foreground" aria-label={t('app.zoomOut')}>
-						−
-					</Button>
-					<Button type="button" variant="ghost" size="icon-xs" onClick={() => setUiZoom(uiZoom + ZOOM_STEP)} disabled={uiZoom >= ZOOM_MAX} className="size-5 text-base leading-none text-muted-foreground" aria-label={t('app.zoomIn')}>
-						+
-					</Button>
-				</ButtonGroup>
-				<span className="w-8 text-center text-sm text-muted-foreground tabular-nums">{Math.round(uiZoom * 100)}%</span>
-				<div className="mx-1 h-3 w-px bg-border" aria-hidden />
-				<ThemeToggle />
-				<div className="mx-1 h-3 w-px bg-border" aria-hidden />
-				<div className="min-w-0 [&_[data-slot=select-trigger]]:max-w-[6rem] [&_[data-slot=select-value]]:truncate sm:[&_[data-slot=select-trigger]]:max-w-none" data-testid="footer-language-picker">
-					<LanguagePicker />
-				</div>
-			</div>
-			<div className="flex shrink-0 items-center gap-0.5 sm:gap-1" data-testid="footer-actions">
-				<Hint label={t('about.openTitle')}>
-					<Button type="button" variant="ghost" size="xs" className={cn(footerActionClass, 'max-sm:hidden')} onClick={() => setAboutDialogOpen(true)} data-testid="btn-about">
-						<Info data-icon="inline-start" aria-hidden />
-						<span className={cn(iconsOnly && 'sr-only')}>{t('about.button')}</span>
-					</Button>
-				</Hint>
-				<Hint label={t('share.footerTooltip')}>
-					<Button type="button" variant="ghost" size="xs" className={footerActionClass} onClick={() => openShareDialog()} data-testid="btn-share">
-						<Share2 data-icon="inline-start" aria-hidden />
-						<span className={footerLabelClass} data-testid="btn-share-label">
-							{t('share.footerLabel')}
-						</span>
-					</Button>
-				</Hint>
-				{isFeedbackConfigured(language) && (
-					<div className="relative inline-flex h-6 items-center">
-						<FeedbackNudge visible={showNudge} message={t('app.feedbackNudge')} />
-						{/* No hint while the nudge is up: it would open over the nudge's message. */}
-						<Hint label={showNudge ? '' : t('app.feedback')}>
-							<Button type="button" variant="ghost" size="xs" className={cn(footerActionClass, showNudge && 'feedback-btn-nudging')} onClick={onFeedback} aria-label={t('app.feedback')} data-testid="btn-feedback">
-								<MessageCircle data-icon="inline-start" aria-hidden />
-								<span className={footerLabelClass} data-testid="btn-feedback-label">
-									{t('app.feedback')}
-								</span>
-							</Button>
-						</Hint>
-					</div>
-				)}
-			</div>
-		</footer>
-	)
-}
-
 export function App(): ReactNode {
 	const {initialized, initialize, setSplashDismissed, splashDismissed, cancelWarmup, warmupBlocking, warmupDiagnostics, warmupProgress, warmupDownloads, settings} = useAppStore(
 		useShallow(state => ({
@@ -253,7 +167,6 @@ export function App(): ReactNode {
 	const update = useUpdateChannel()
 	// Routes notify.ts to the toast surface for as long as the app is mounted.
 	useToastSink()
-	const [feedbackDialogOpen, setFeedbackDialogOpen] = useState(false)
 	const showStartupSplash = shouldRenderStartupSplash()
 	const startupReady = !showStartupSplash || splashDismissed
 	const whatsNew = useWhatsNewDialog(changelogText, {startupReady})
@@ -262,14 +175,13 @@ export function App(): ReactNode {
 	}, [initialize])
 
 	const colorScheme = useDocumentColorScheme(uiTheme)
-	const {showNudge, hideNudge} = useFeedbackNudge()
+	const {feedbackDialogOpen, setFeedbackDialogOpen} = useAppStore(useShallow(state => ({feedbackDialogOpen: state.feedbackDialogOpen, setFeedbackDialogOpen: state.setFeedbackDialogOpen})))
 	useNativeMenuActions(setFeedbackDialogOpen)
-
-	function openFeedbackFromFooter(): void {
-		feedbackLogger.info('Feedback button clicked', {source: 'footer', nudgeVisible: showNudge})
-		hideNudge()
-		setFeedbackDialogOpen(true)
-	}
+	// Gated exactly as the footer's feedback button was: with no form to send to,
+	// there is nothing for the nudge to ask.
+	const language = useAppStore(state => state.language)
+	const nudgeReady = useFeedbackNudge()
+	const showNudge = nudgeReady && isFeedbackConfigured(language)
 
 	if (UiKit && isUiKitStage()) return <UiKitStage kit={UiKit} />
 
@@ -281,14 +193,12 @@ export function App(): ReactNode {
 				{update.info && <UpdateBanner info={update.info} installing={update.installing} installError={update.error} onInstall={update.install} onDownload={update.download} onDismiss={update.dismiss} />}
 
 				<div className="flex min-h-0 flex-1 flex-col overflow-hidden" data-testid="app-content">
-					<div className="flex min-h-0 flex-1 flex-col overflow-hidden" style={{zoom: uiZoom}}>
-						<div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden" data-testid="wizard-scrollport">
+					<div className="flex min-h-0 flex-1 flex-col overflow-hidden" style={{zoom: uiZoom}} data-testid="ui-zoom">
+						<AppShell showNudge={showNudge}>
 							<WizardPanel />
-						</div>
+						</AppShell>
 					</div>
 				</div>
-
-				<AppFooter showNudge={showNudge} onFeedback={openFeedbackFromFooter} />
 
 				{showStartupSplash && (
 					<WarmupSplash initialized={initialized} warmupBlocking={warmupBlocking} warmupDiagnostics={warmupDiagnostics} warmupProgress={warmupProgress} warmupDownloads={warmupDownloads} showGreeting={shouldShowSplashGreeting(settings)} onDismissed={() => setSplashDismissed(true)} onCancel={cancelWarmup} />

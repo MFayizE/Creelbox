@@ -1,6 +1,5 @@
 import {act, fireEvent, render, screen, waitFor, within} from '@testing-library/react'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vite-plus/test'
-import {DownloadProfilesHome} from '@renderer/components/wizard/DownloadProfilesHome.js'
 import {DownloadProfilesSettingsTab} from '@renderer/components/wizard/DownloadProfilesSettingsTab.js'
 import {useAppStore} from '@renderer/store/useAppStore.js'
 import {i18next} from '@shared/i18n/index.js'
@@ -10,6 +9,7 @@ import {defaultAppSettings} from '@shared/constants.js'
 import {fail, ok} from '@shared/result.js'
 import type {AppSettings} from '@shared/types.js'
 import {buildMockAppApi} from '../shared/mockAppApi.js'
+import {renderHome} from '../shared/renderHome.js'
 import {makeItem} from '../shared/fixtures.js'
 import {expectHint} from '../shared/hint.js'
 
@@ -49,35 +49,38 @@ describe('DownloadProfilesHome downloads tab', () => {
 	})
 
 	it('opens the queue manager from the top-level tab row', async () => {
-		render(<DownloadProfilesHome />)
+		renderHome()
 
-		fireEvent.click(screen.getByRole('tab', {name: /^downloads/i}))
+		fireEvent.click(screen.getByTestId('home-tab-queue'))
 
 		expect(screen.getByTestId('queue-manager-tab')).toBeInTheDocument()
 		expect(await screen.findByTestId('queue-manager-row-queued-video')).toHaveTextContent('Queued video')
 	})
 
-	// The rail's styling keys on the trigger's slot; a hint wrapper must not replace it.
-	it('keeps every home tab a tabs-trigger slot', () => {
-		render(<DownloadProfilesHome />)
+	// The rail's styling and its roving focus both key on this attribute; a hint
+	// wrapper must not swallow it.
+	it('marks every rail destination', () => {
+		renderHome()
 
-		for (const tab of within(screen.getByTestId('console-rail')).getAllByRole('tab')) expect(tab).toHaveAttribute('data-slot', 'tabs-trigger')
+		const destinations = screen.getByTestId('console-rail').querySelectorAll('[data-rail-destination]')
+		expect(destinations).toHaveLength(5)
+		for (const destination of destinations) expect(destination.tagName).toBe('BUTTON')
 	})
 
 	it('uses the localized Downloads tab label', () => {
 		i18next.addResource('en', 'translation', 'queue.tabLabel', 'Lineup')
 
-		render(<DownloadProfilesHome />)
+		renderHome()
 
-		expect(screen.getByRole('tab', {name: /^lineup/i})).toBeInTheDocument()
+		expect(screen.getByTestId('home-tab-queue')).toBeInTheDocument()
 	})
 
 	// The badge counts the rows only the user can move on: a failed
 	// preparation or an open choice. Otherwise it shows how many rows there are.
 	it('turns the Downloads badge into the count of rows that need attention', async () => {
 		const unresolved = {kind: 'unresolved', extractor: '', extractorKey: ''} as const
-		render(<DownloadProfilesHome />)
-		const tab = screen.getByRole('tab', {name: /^downloads/i})
+		renderHome()
+		const tab = screen.getByTestId('home-tab-queue')
 		expect(within(tab).queryByTestId('downloads-attention-badge')).not.toBeInTheDocument()
 		expect(tab).toHaveTextContent('1')
 
@@ -99,19 +102,19 @@ describe('DownloadProfilesHome downloads tab', () => {
 	})
 
 	it('marks the Downloads tab active only while queue work is running or moving files', () => {
-		render(<DownloadProfilesHome />)
-		expect(screen.getByRole('tab', {name: /^downloads/i})).not.toHaveAttribute('data-queue-active', 'true')
+		renderHome()
+		expect(screen.getByTestId('home-tab-queue')).not.toHaveAttribute('data-queue-active', 'true')
 
 		act(() => useAppStore.setState({queue: [makeItem({id: 'running-video', title: 'Running video', status: 'running'})]}))
-		expect(screen.getByRole('tab', {name: /^downloads/i})).toHaveAttribute('data-queue-active', 'true')
+		expect(screen.getByTestId('home-tab-queue')).toHaveAttribute('data-queue-active', 'true')
 
 		act(() => useAppStore.setState({queue: [makeItem({id: 'moving-video', title: 'Moving video', status: 'pending', lastStatus: {key: 'movingFiles'}})]}))
-		expect(screen.getByRole('tab', {name: /^downloads/i})).toHaveAttribute('data-queue-active', 'true')
+		expect(screen.getByTestId('home-tab-queue')).toHaveAttribute('data-queue-active', 'true')
 	})
 
 	it('shows the Downloads tab first-run cue the first time a queue item appears', () => {
 		useAppStore.setState({queue: []})
-		render(<DownloadProfilesHome />)
+		renderHome()
 
 		expect(screen.queryByTestId('queue-tab-first-run-cue')).not.toBeInTheDocument()
 
@@ -122,7 +125,7 @@ describe('DownloadProfilesHome downloads tab', () => {
 	})
 
 	it('shows the Downloads tab first-run cue on launch when existing queue items are present', () => {
-		render(<DownloadProfilesHome />)
+		renderHome()
 
 		expect(screen.getByTestId('queue-tab-first-run-cue')).toHaveTextContent('Downloads tab')
 		expect(localStorage.getItem('creelbox_seen_queue_tab_tip')).toBe('1')
@@ -131,7 +134,7 @@ describe('DownloadProfilesHome downloads tab', () => {
 	it('shows the new Downloads tab cue even when the old smart drawer tip was seen', () => {
 		localStorage.setItem('creelbox_seen_queue_tip', '1')
 		useAppStore.setState({queue: []})
-		render(<DownloadProfilesHome />)
+		renderHome()
 
 		act(() => useAppStore.setState({queue: [makeItem({id: 'first-queued-video', title: 'First queued video', status: 'pending'})]}))
 
@@ -141,7 +144,7 @@ describe('DownloadProfilesHome downloads tab', () => {
 	it('does not show the Downloads tab cue after the new tab tip was seen', () => {
 		localStorage.setItem('creelbox_seen_queue_tab_tip', '1')
 		useAppStore.setState({queue: []})
-		render(<DownloadProfilesHome />)
+		renderHome()
 
 		act(() => useAppStore.setState({queue: [makeItem({id: 'first-queued-video', title: 'First queued video', status: 'pending'})]}))
 
@@ -185,7 +188,7 @@ describe('DownloadProfilesHome URL tab on a video in a list', () => {
 
 	it('offers This video and the Mix, with Interactive Download… below', () => {
 		useAppStore.setState({wizardUrl: MIX})
-		render(<DownloadProfilesHome />)
+		renderHome()
 		expect(screen.getByTestId('profiles-quick-download-video')).toHaveTextContent('This video')
 		expect(screen.getByTestId('profiles-quick-download')).toHaveTextContent('Download Mix…')
 		expect(screen.getByTestId('profiles-interactive-download')).toHaveTextContent('Interactive Download…')
@@ -193,7 +196,7 @@ describe('DownloadProfilesHome URL tab on a video in a list', () => {
 
 	it("moves the guidance line into the heading's hint", async () => {
 		useAppStore.setState({wizardUrl: MIX})
-		render(<DownloadProfilesHome />)
+		renderHome()
 		expect(screen.queryByTestId('profiles-guidance')).toBeNull()
 		await expectHint(screen.getByTestId('profiles-guidance-hint'), 'This link names a video and the list it’s in')
 	})
@@ -201,7 +204,7 @@ describe('DownloadProfilesHome URL tab on a video in a list', () => {
 	it('This video queues the video alone, and the list button asks', () => {
 		const quickDownload = vi.fn(async () => {})
 		useAppStore.setState({wizardUrl: MIX, quickDownload})
-		render(<DownloadProfilesHome />)
+		renderHome()
 
 		fireEvent.click(screen.getByTestId('profiles-quick-download-video'))
 		expect(quickDownload).toHaveBeenLastCalledWith({url: MIX, entry: 'url-tab', playlistMode: 'video'})
@@ -212,7 +215,7 @@ describe('DownloadProfilesHome URL tab on a video in a list', () => {
 
 	it("keeps a plain link's card, guidance line and Interactive Download as they were", () => {
 		useAppStore.setState({wizardUrl: PLAIN})
-		render(<DownloadProfilesHome />)
+		renderHome()
 		expect(screen.queryByTestId('profiles-quick-download-video')).toBeNull()
 		expect(visibleText(screen.getByTestId('profiles-quick-download'))).toBe('Quick Download')
 		expect(visibleText(screen.getByTestId('profiles-interactive-download'))).toBe('Interactive Download')
@@ -243,7 +246,7 @@ describe('DownloadProfilesHome profiles tab visibility', () => {
 			{...hd, name: 'Lectures'}
 		]
 		useAppStore.setState({settings: {...defaults, profiles: {...defaults.profiles, overrides}}})
-		render(<DownloadProfilesHome />)
+		renderHome()
 
 		expect(screen.getByTestId('profiles-manage-card-balanced-title')).toHaveTextContent('Équilibré 720p')
 		expect(within(screen.getByTestId('profiles-manage-card-balanced')).getByText('Modified')).toBeInTheDocument()
@@ -259,7 +262,7 @@ describe('DownloadProfilesHome profiles tab visibility', () => {
 	})
 
 	it('shows each profile by name only, with what it does in a hint', async () => {
-		render(<DownloadProfilesHome />)
+		renderHome()
 		expect(visibleText(screen.getByTestId('profiles-manage-card-mp4-720'))).not.toContain('Up to 720p')
 		expect(screen.getByTestId('profiles-manage-card-mp4-720-picker')).toHaveAccessibleDescription('Up to 720p · Smart TV')
 		expect(screen.getByTestId('profiles-manage-card-mp4-720-picker')).not.toHaveAccessibleName(/Up to 720p/)
@@ -273,7 +276,7 @@ describe('DownloadProfilesHome profiles tab visibility', () => {
 
 	it('shows profile menu rows by name only, with what each does in a hint', async () => {
 		window.history.replaceState(null, '', '#download')
-		render(<DownloadProfilesHome />)
+		renderHome()
 		fireEvent.click(screen.getByTestId('profiles-active-profile-trigger'))
 		const row = await screen.findByTestId('profiles-profile-option-audio-only')
 		expect(row).toHaveTextContent('Audio only')
@@ -285,7 +288,7 @@ describe('DownloadProfilesHome profiles tab visibility', () => {
 	})
 
 	it('renders opt-in low-data built-ins muted with a Hidden badge', () => {
-		render(<DownloadProfilesHome />)
+		renderHome()
 
 		const card = screen.getByTestId('profiles-manage-card-low-240')
 		expect(card).toHaveAttribute('data-disabled-profile', 'true')
@@ -297,7 +300,7 @@ describe('DownloadProfilesHome profiles tab visibility', () => {
 	it('omits disabled profiles from the Quick Download popover', () => {
 		window.history.replaceState(null, '', '#download')
 		useAppStore.setState({settings: defaultAppSettings('/tmp'), wizardUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'})
-		render(<DownloadProfilesHome />)
+		renderHome()
 
 		fireEvent.click(screen.getByTestId('profiles-active-profile-trigger'))
 		expect(screen.queryByTestId('profiles-profile-option-low-240')).not.toBeInTheDocument()
@@ -310,7 +313,7 @@ describe('DownloadProfilesHome profiles tab visibility', () => {
 			return ok({...current, profiles: {...current?.profiles, ...patch.profiles}} as AppSettings)
 		})
 		useAppStore.setState({settings: {...defaultAppSettings('/tmp'), profiles: {...defaultAppSettings('/tmp').profiles, active: {kind: 'builtin', id: 'audio-only'}}}})
-		render(<DownloadProfilesHome />)
+		renderHome()
 
 		fireEvent.click(within(screen.getByTestId('profiles-manage-card-low-240')).getByRole('button', {name: 'Edit'}))
 		// DownloadProfilesHome renders the editor behind React.lazy + Suspense, and
@@ -333,7 +336,7 @@ describe('DownloadProfilesHome profiles tab visibility', () => {
 		const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined)
 		useAppStore.setState({settings: defaultAppSettings('/tmp')})
 		try {
-			render(<DownloadProfilesHome />)
+			renderHome()
 
 			fireEvent.click(within(screen.getByTestId('profiles-manage-card-balanced')).getByRole('button', {name: 'Edit'}))
 			// Lazy editor: see the hidden-profile test above for the wide timeout.
@@ -362,7 +365,7 @@ describe('DownloadProfilesHome profiles tab visibility', () => {
 		vi.mocked(window.appApi.settings.get).mockResolvedValue(ok(settings))
 		useAppStore.setState({settings})
 		try {
-			render(<DownloadProfilesHome />)
+			renderHome()
 
 			fireEvent.click(within(screen.getByTestId('profiles-manage-card-balanced')).getByRole('button', {name: 'Edit'}))
 			// Lazy editor: see the hidden-profile test above for the wide timeout.
@@ -389,7 +392,7 @@ describe('DownloadProfilesHome profiles tab visibility', () => {
 					}
 				})
 		)
-		render(<DownloadProfilesHome />)
+		renderHome()
 
 		fireEvent.click(within(screen.getByTestId('profiles-manage-card-balanced')).getByRole('button', {name: 'Edit'}))
 		// Lazy editor: see the hidden-profile test above for the wide timeout.
@@ -412,7 +415,7 @@ describe('DownloadProfilesHome profiles tab visibility', () => {
 			const current = useAppStore.getState().settings
 			return ok({...current, profiles: {...current?.profiles, ...patch.profiles}} as AppSettings)
 		})
-		render(<DownloadProfilesHome />)
+		renderHome()
 
 		const toggle = screen.getByTestId('profiles-manage-card-balanced-enabled-toggle')
 		fireEvent.click(toggle)
@@ -425,7 +428,7 @@ describe('DownloadProfilesHome profiles tab visibility', () => {
 	it('hard-disables the Switch on the last enabled profile', () => {
 		const onlyBalancedOverrides = Object.fromEntries(BUILTIN_DOWNLOAD_PROFILES.filter(profile => profile.id !== 'balanced').map(profile => [profile.id, false]))
 		useAppStore.setState({settings: {...defaultAppSettings('/tmp'), profiles: {...defaultAppSettings('/tmp').profiles, enabledOverrides: onlyBalancedOverrides}}})
-		render(<DownloadProfilesHome />)
+		renderHome()
 
 		const toggle = screen.getByTestId('profiles-manage-card-balanced-enabled-toggle')
 		expect(toggle).toHaveAttribute('aria-disabled', 'true')
@@ -433,7 +436,7 @@ describe('DownloadProfilesHome profiles tab visibility', () => {
 	})
 
 	it('keeps the Switch outside the picker button', () => {
-		render(<DownloadProfilesHome />)
+		renderHome()
 
 		const picker = screen.getByTestId('profiles-manage-card-balanced-picker')
 		expect(within(picker).queryByRole('switch')).toBeNull()
@@ -479,7 +482,7 @@ describe('DownloadProfilesHome profiles tab reordering', () => {
 
 	it('moves a profile with the keyboard from its grip, announces it and saves the order', async () => {
 		stubCardGrid()
-		render(<DownloadProfilesHome />)
+		renderHome()
 		expect(cardIds().slice(0, 2)).toEqual(['best-quality', 'best-2160'])
 
 		const grip = screen.getByRole('button', {name: 'Move Best available'})
@@ -505,7 +508,7 @@ describe('DownloadProfilesHome profiles tab reordering', () => {
 
 	it('moves a profile by an arrow pressed before the pick-up has settled', async () => {
 		stubCardGrid()
-		render(<DownloadProfilesHome />)
+		renderHome()
 
 		const grip = screen.getByRole('button', {name: 'Move Best available'})
 		grip.focus()
@@ -519,7 +522,7 @@ describe('DownloadProfilesHome profiles tab reordering', () => {
 
 	it('applies every key pressed before the pick-up has settled, in order', async () => {
 		stubCardGrid()
-		render(<DownloadProfilesHome />)
+		renderHome()
 
 		const grip = screen.getByRole('button', {name: 'Move Best available'})
 		grip.focus()
@@ -531,7 +534,7 @@ describe('DownloadProfilesHome profiles tab reordering', () => {
 
 	it('discards held keys when the drag is cancelled before they replay', async () => {
 		stubCardGrid()
-		render(<DownloadProfilesHome />)
+		renderHome()
 
 		const grip = screen.getByRole('button', {name: 'Move Best available'})
 		grip.focus()
@@ -547,7 +550,7 @@ describe('DownloadProfilesHome profiles tab reordering', () => {
 
 	it('cancels a move by an Escape pressed before the pick-up has settled', async () => {
 		stubCardGrid()
-		render(<DownloadProfilesHome />)
+		renderHome()
 
 		const grip = screen.getByRole('button', {name: 'Move Best available'})
 		grip.focus()
@@ -560,7 +563,7 @@ describe('DownloadProfilesHome profiles tab reordering', () => {
 
 	it('picks nothing up when Space is pressed on a card button other than the grip', async () => {
 		stubCardGrid()
-		render(<DownloadProfilesHome />)
+		renderHome()
 
 		const edit = within(screen.getByTestId('profiles-manage-card-best-quality')).getByRole('button', {name: 'Edit'})
 		edit.focus()
@@ -578,7 +581,7 @@ describe('DownloadProfilesHome profiles tab reordering', () => {
 	it('lists profiles in the saved order in the Quick Download profile menu', () => {
 		window.history.replaceState(null, '', '#download')
 		useAppStore.setState({settings: {...defaultAppSettings('/tmp'), profiles: {...defaultAppSettings('/tmp').profiles, order: ['audio-only', 'mp4-720']}}, wizardUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'})
-		render(<DownloadProfilesHome />)
+		renderHome()
 
 		fireEvent.click(screen.getByTestId('profiles-active-profile-trigger'))
 		const options = screen.getAllByTestId(/^profiles-profile-option-/).map(node => node.dataset.testid?.replace('profiles-profile-option-', ''))

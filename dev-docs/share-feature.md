@@ -7,7 +7,8 @@ Shipping reference for the in-app **Share** feature: dialog, all entry points, p
 - `src/renderer/src/store/types.ts` — slice signature
 - `src/renderer/src/store/systemSlice.ts` — state, helpers, actions
 - `src/renderer/src/components/system/ShareDialog.tsx` — the dialog (25 destinations, popularity-sorted, brand icons via `unplugin-icons` + Iconify `logos:*` / `simple-icons:*`)
-- `src/renderer/src/App.tsx` — footer button + dialog mount
+- `src/renderer/src/App.tsx` — dialog mount
+- `src/renderer/src/components/system/AppPreferencesPanel.tsx` — the Share button, in Settings under **Appearance and app**
 - `src/renderer/src/components/system/AboutDialog.tsx` — about-dialog button
 - `src/shared/i18n/locales/*.json` — generated runtime locale resources
 - `i18n/locales/*.po` — translation catalogs, edited only by the release translation sync
@@ -28,13 +29,13 @@ All three are `.optional()` in `commonSettingsPatchSchema`. No default values �
 
 The two dismiss fields are still persisted and still validated, but no UI reads them: a grep of `src/` finds them only in `schemas.ts`, `types.ts`, the store type, and the unused store actions. They can be deleted together with those actions.
 
-`shareAutoPromptDisabled` and `shareLastAutoPromptAt` were removed when the global "Don't ask again" footer was dropped — milestones cap at 3 lifetime events, so a global kill switch is unnecessary.
+`shareAutoPromptDisabled` and `shareLastAutoPromptAt` were removed when the global "Don't ask again" control was dropped — milestones cap at 3 lifetime events, so a global kill switch is unnecessary.
 
 ---
 
 ## 2. Trigger System
 
-Entry points: the footer button, the About dialog button, and download milestones. Every one sets `shareDialogOpen: true`; the store does not record which surface opened the dialog.
+Entry points: the Settings button, the About dialog button, and download milestones. Every one sets `shareDialogOpen: true`; the store does not record which surface opened the dialog.
 
 Removed entry points: the `time` trigger (a 20-minute recurring modal), the per-completed-item `queue-item` button, the title-bar button, the wizard URL-step inline card, and the SmartDrawer high-value banner (with `isHighValueDownload`).
 
@@ -42,7 +43,7 @@ Removed entry points: the `time` trigger (a 20-minute recurring modal), the per-
 
 | Trigger     | Source                      | Kind                 |
 | ----------- | --------------------------- | -------------------- |
-| `footer`    | App footer Share button     | manual               |
+| `footer`    | Settings Share button (the key predates the Console, which has no footer) | manual |
 | `about`     | About dialog → Share        | manual               |
 | `milestone` | 3rd / 25th / 100th download | **automatic modal**  |
 
@@ -157,8 +158,8 @@ share.description            // dialog subtitle
 share.copyLink               // copy-link button label
 share.copied                 // copy-link button label after click
 share.defaultMessage         // share text appended to share intents
-share.footerTooltip          // tooltip on the footer button
-share.footerLabel            // text label on the footer button
+share.footerTooltip          // tooltip on the Settings button
+share.footerLabel            // text label on the Settings button
 share.shareAction            // About-dialog Share button label
 ```
 
@@ -201,7 +202,7 @@ bun run doctor
 
 Drive it in a browser (the Claude desktop app's built-in browser, `agent-browser`, or by hand):
 
-1. Click footer share → dialog opens, no Don't-ask button. Close it, reopen, click Copy → the icon swaps to a check for ~1.5 s.
+1. Click Settings share → dialog opens, no Don't-ask button. Close it, reopen, click Copy → the icon swaps to a check for ~1.5 s.
 2. Open About → click Share → About closes, dialog opens.
 3. Drive a download to completion → confirm the queue-item card renders no `Share2` icon (only `FolderOpen` for `done` items).
 4. Drive 3 mock completions → on the 3rd success, the dialog opens. No "Don't ask again" button. Close the dialog. Confirm 4th–24th completions do **not** re-open the dialog. Drive completion #25 → modal re-opens. Same again at #100. After #100 the modal never fires again.

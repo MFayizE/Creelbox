@@ -3,6 +3,7 @@ import {act, fireEvent, render, screen, waitFor, within} from '@testing-library/
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vite-plus/test'
 import {hasBlockingOverlay} from '@renderer/components/explore/exploreLayout.js'
 import {TooltipProvider} from '@renderer/components/ui/tooltip.js'
+import {AppShell} from '@renderer/components/layout/AppShell.js'
 import {DownloadProfilesHome} from '@renderer/components/wizard/DownloadProfilesHome.js'
 import {useAppStore} from '@renderer/store/useAppStore.js'
 import {defaultAppSettings} from '@shared/constants.js'
@@ -12,6 +13,7 @@ import {fail, ok} from '@shared/result.js'
 import type {SettingsPatch} from '@shared/api.js'
 import type {AppSettings, CookiesMode, ExploreViewState, ProbeError} from '@shared/types.js'
 import {buildMockAppApi} from '../shared/mockAppApi.js'
+import {renderHome} from '../shared/renderHome.js'
 import {armQueue} from '../shared/quickDownloadHarness.js'
 import {makeItem} from '../shared/fixtures.js'
 
@@ -79,7 +81,9 @@ function renderExplore(): ReturnType<typeof render> {
 	// The app's provider owns the tooltip delay.
 	return render(
 		<TooltipProvider>
-			<DownloadProfilesHome />
+			<AppShell>
+				<DownloadProfilesHome />
+			</AppShell>
 		</TooltipProvider>
 	)
 }
@@ -118,42 +122,40 @@ afterEach(() => {
 
 describe('Explore tab trigger', () => {
 	it('sits right after the URL tab and owns the #explore hash', () => {
-		render(<DownloadProfilesHome />)
+		renderHome()
 
-		const names = within(screen.getByTestId('console-rail'))
-			.getAllByRole('tab')
-			.map(tab => tab.textContent)
+		const names = [...screen.getByTestId('console-rail').querySelectorAll('[data-rail-destination]')].map(destination => destination.textContent)
 		expect(names[0]).toMatch(/^URL/)
 		expect(names[1]).toMatch(/^Explore/)
 		expect(names[2]).toMatch(/^Downloads/)
 
-		fireEvent.click(screen.getByRole('tab', {name: /^explore/i}))
+		fireEvent.click(screen.getByTestId('home-tab-explore'))
 		expect(window.location.hash).toBe('#explore')
-		expect(screen.getByRole('tab', {name: /^explore/i})).toHaveAttribute('aria-selected', 'true')
+		expect(screen.getByTestId('home-tab-explore')).toHaveAttribute('aria-current', 'page')
 	})
 
 	it('opens on Explore when the hash says so', () => {
 		renderExplore()
-		expect(screen.getByRole('tab', {name: /^explore/i})).toHaveAttribute('aria-selected', 'true')
+		expect(screen.getByTestId('home-tab-explore')).toHaveAttribute('aria-current', 'page')
 		expect(screen.getByTestId('explore-tab')).toBeInTheDocument()
 	})
 
 	it('shows the New badge until the notice is acknowledged', () => {
 		seedSettings({exploreNoticeSeen: false})
-		const {unmount} = render(<DownloadProfilesHome />)
-		expect(within(screen.getByRole('tab', {name: /^explore/i})).getByLabelText('New')).toBeInTheDocument()
+		const {unmount} = renderHome()
+		expect(within(screen.getByTestId('home-tab-explore')).getByLabelText('New')).toBeInTheDocument()
 		unmount()
 
 		seedSettings({exploreNoticeSeen: true})
-		render(<DownloadProfilesHome />)
-		expect(within(screen.getByRole('tab', {name: /^explore/i})).queryByLabelText('New')).not.toBeInTheDocument()
+		renderHome()
+		expect(within(screen.getByTestId('home-tab-explore')).queryByLabelText('New')).not.toBeInTheDocument()
 	})
 
 	it('is absent when Explore is turned off, and #explore falls back to the URL tab', () => {
 		seedSettings({exploreEnabled: false, exploreNoticeSeen: true})
 		renderExplore()
 
-		expect(screen.queryByRole('tab', {name: /^explore/i})).not.toBeInTheDocument()
+		expect(screen.queryByTestId('home-tab-explore')).not.toBeInTheDocument()
 		expect(screen.getByTestId('profiles-download-panel')).toBeInTheDocument()
 		expect(window.appApi.explore.setVisible).not.toHaveBeenCalled()
 	})
@@ -482,21 +484,21 @@ describe('Explore compact layout', () => {
 
 	it('leaves the rail alone, wherever you are and whatever the setting says', () => {
 		seedSettings({exploreNoticeSeen: true, exploreModeAutoSwitched: true, cookiesMode: 'explore', exploreCompactChrome: true})
-		render(<DownloadProfilesHome />)
+		renderHome()
 		const rail = screen.getByTestId('console-rail')
 
-		fireEvent.click(screen.getByRole('tab', {name: /^explore/i}))
+		fireEvent.click(screen.getByTestId('home-tab-explore'))
 		expect(screen.getByTestId('console-rail')).toBe(rail)
 		expect(screen.getByTestId('explore-toolbar')).not.toContainElement(rail)
 
-		fireEvent.click(screen.getByRole('tab', {name: /^downloads/i}))
+		fireEvent.click(screen.getByTestId('home-tab-queue'))
 		expect(screen.getByTestId('console-rail')).toBe(rail)
 		expect(useAppStore.getState().exploreBrowsing).toBe(false)
 	})
 
 	it('names every destination for a pointer, since the rail never shows a label', async () => {
 		renderExplore()
-		const exploreTab = screen.getByRole('tab', {name: /^explore/i})
+		const exploreTab = screen.getByTestId('home-tab-explore')
 
 		expect(within(exploreTab).getByText('Explore')).toHaveClass('sr-only')
 		expect(exploreTab).not.toHaveAttribute('title')
@@ -515,7 +517,7 @@ describe('Explore viewport', () => {
 		const visibleOrder = vi.mocked(window.appApi.explore.setVisible).mock.invocationCallOrder[0] ?? -Infinity
 		expect(boundsOrder).toBeLessThan(visibleOrder)
 
-		fireEvent.click(screen.getByRole('tab', {name: /^url/i}))
+		fireEvent.click(screen.getByTestId('home-tab-download'))
 		expect(visibilityCalls()).toEqual([true, false])
 	})
 
@@ -630,7 +632,9 @@ describe('Explore viewport', () => {
 		window.history.replaceState(null, '', '#explore')
 		render(
 			<>
-				<DownloadProfilesHome />
+				<AppShell>
+					<DownloadProfilesHome />
+				</AppShell>
 				<OpensDialogBeforeObservers />
 			</>
 		)
@@ -692,7 +696,7 @@ describe('Explore audio follows the tab (P2-R32)', () => {
 		renderExplore()
 		await waitFor(() => expect(activeCalls()).toEqual([true]))
 
-		fireEvent.click(screen.getByRole('tab', {name: /^url/i}))
+		fireEvent.click(screen.getByTestId('home-tab-download'))
 
 		await waitFor(() => expect(activeCalls()).toEqual([true, false]))
 	})
@@ -1133,7 +1137,7 @@ describe('Explore and the Downloads tab cue', () => {
 		expect(screen.queryByTestId('queue-tab-first-run-cue')).not.toBeInTheDocument()
 		expect(localStorage.getItem('creelbox_seen_queue_tab_tip')).toBeNull()
 
-		fireEvent.click(screen.getByRole('tab', {name: /^url/i}))
+		fireEvent.click(screen.getByTestId('home-tab-download'))
 		expect(screen.getByTestId('queue-tab-first-run-cue')).toBeInTheDocument()
 		expect(localStorage.getItem('creelbox_seen_queue_tab_tip')).toBe('1')
 	})
@@ -1199,8 +1203,8 @@ describe('Explore opened to sign in on another site', () => {
 		expect(shownOrder).toBeLessThan(navigateOrder)
 		expect(useAppStore.getState().explorePendingAddress).toBeNull()
 
-		fireEvent.click(screen.getByRole('tab', {name: /^url/i}))
-		fireEvent.click(screen.getByRole('tab', {name: /explore/i}))
+		fireEvent.click(screen.getByTestId('home-tab-download'))
+		fireEvent.click(screen.getByTestId('home-tab-explore'))
 		await waitFor(() => expect(visibilityCalls()).toEqual([true, false, true]))
 		expect(navigations()).toEqual([{kind: 'address', url: VIMEO}])
 	})

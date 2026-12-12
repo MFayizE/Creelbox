@@ -449,6 +449,12 @@
 		"resumeQueueAction": "Resume queue",
 		"selectedActionsLabel": "Selected items",
 		"selectionSummary": "{{selected}} selected · {{total}} total",
+		"statusStrip": {
+			"done": "{{count}} finished",
+			"idle": "Nothing downloading",
+			"paused": "{{count}} paused",
+			"working": "{{running}} downloading · {{queued}} waiting"
+		},
 		"tabLabel": "Downloads",
 		"tabTip": "Downloads live in the Downloads tab now — open it anytime to track progress.",
 		"table": {
@@ -663,6 +669,20 @@
 		},
 		"whyLabel": "Why this one?",
 		"whyTitle": "Why the profile picked this"
+	},
+	"settings": {
+		"appearance": {
+			"aboutDesc": "Version and licence, sharing, and telling us what is wrong.",
+			"aboutTitle": "About Creelbox",
+			"description": "How Creelbox looks, and what it says about itself.",
+			"language": "Language",
+			"languageDesc": "Creelbox speaks fifty.",
+			"theme": "Theme",
+			"themeDesc": "Follow the system, or pick light or dark. The rail button cycles the same setting.",
+			"title": "Appearance and app",
+			"zoom": "Interface size",
+			"zoomDesc": "Scales every screen."
+		}
 	},
 	"share": {
 		"copied": "Copied!",
@@ -1496,6 +1516,7 @@
 			"sectionManual": "Manual"
 		},
 		"tabsNavAria": "Download profile navigation",
+		"title": "Download",
 		"url": {
 			"advanced": "Advanced",
 			"autoRemoveCompleted": {

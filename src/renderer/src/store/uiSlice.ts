@@ -8,6 +8,7 @@ export function createUiSlice(set: SetState, get: GetState): UiSlice {
 		uiZoom: DEFAULTS.uiZoom,
 		uiTheme: DEFAULTS.uiTheme,
 		aboutDialogOpen: false,
+		feedbackDialogOpen: false,
 		exploreAddressHint: null,
 		exploreBrowsing: false,
 		explorePendingAddress: null,
@@ -30,6 +31,7 @@ export function createUiSlice(set: SetState, get: GetState): UiSlice {
 		},
 
 		setAboutDialogOpen: open => set({aboutDialogOpen: open}),
+		setFeedbackDialogOpen: open => set({feedbackDialogOpen: open}),
 
 		setExploreAddressHint: hint => set({exploreAddressHint: hint}),
 

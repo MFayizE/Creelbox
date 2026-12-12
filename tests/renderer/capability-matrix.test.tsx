@@ -74,6 +74,8 @@ describe('About capabilities', () => {
 	it('moves the static supported-site proof into the About dialog', async () => {
 		render(<App />)
 
+		// About moved to Settings with the rest of the old footer's controls.
+		fireEvent.click(await screen.findByTestId('home-tab-settings'))
 		fireEvent.click(await screen.findByTestId('btn-about'))
 
 		const about = await screen.findByTestId('about-dialog')

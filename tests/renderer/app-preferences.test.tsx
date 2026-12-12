@@ -1,8 +1,7 @@
-import {act, render, screen, fireEvent, waitFor} from '@testing-library/react'
+import {render, screen, fireEvent, waitFor, within} from '@testing-library/react'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vite-plus/test'
 import {App} from '@renderer/App.js'
 import {useAppStore} from '@renderer/store/useAppStore.js'
-import {defaultAppSettings} from '@shared/constants.js'
 
 function ok<T>(data: T) {
 	return Promise.resolve({ok: true as const, data})
@@ -34,7 +33,7 @@ const mockAppApi = {
 		pause: vi.fn().mockResolvedValue(ok({paused: true})),
 		resume: vi.fn().mockResolvedValue(ok({resumed: false}))
 	},
-	settings: {get: vi.fn().mockResolvedValue(ok({defaultOutputDir: '/tmp', rememberLastOutputDir: true})), update: vi.fn()},
+	settings: {get: vi.fn().mockResolvedValue(ok({defaultOutputDir: '/tmp', rememberLastOutputDir: true})), update: vi.fn().mockResolvedValue(ok({saved: true}))},
 	hotkey: {getState: vi.fn().mockResolvedValue({ok: true, data: {accelerator: 'CommandOrControl+Shift+D', registered: true}}), testPress: vi.fn().mockResolvedValue(ok(undefined)), rendererReady: vi.fn().mockResolvedValue(ok(undefined))},
 	links: {rendererReady: vi.fn().mockResolvedValue(ok(undefined))},
 	shell: {openFolder: vi.fn().mockResolvedValue(ok({opened: true})), openExternal: mockOpenExternal, openBinariesDir: vi.fn().mockResolvedValue(ok({opened: true}))},
@@ -120,7 +119,7 @@ function resetStore() {
 	})
 }
 
-describe('Footer feedback controls', () => {
+describe('App preference controls', () => {
 	beforeEach(() => {
 		resetStore()
 		window.appApi = mockAppApi
@@ -136,50 +135,50 @@ describe('Footer feedback controls', () => {
 		delete (window as unknown as {Tally?: unknown}).Tally
 	})
 
-	it('renders footer utility buttons', async () => {
+	// The control footer is gone: the Console's bottom edge reports rather than
+	// controls, so these moved to Settings. The rail keeps only the theme button.
+	it('puts the app controls in Settings and leaves no footer behind', async () => {
 		render(<App />)
-		await screen.findByTestId('app-footer')
+		await screen.findByTestId('console-rail')
+		expect(screen.queryByTestId('app-footer')).not.toBeInTheDocument()
+
+		fireEvent.click(screen.getByTestId('home-tab-settings'))
+		expect(await screen.findByTestId('app-preferences-section')).toBeInTheDocument()
+		for (const id of ['setting-theme', 'setting-zoom', 'setting-language', 'btn-about', 'btn-share']) {
+			expect(screen.getByTestId(id)).toBeInTheDocument()
+		}
+	})
+
+	// The browser layout specs set uiZoom directly on the wrapper, so this is the
+	// one place the control itself is exercised.
+	it('zooms the interface from Settings', async () => {
+		render(<App />)
+		fireEvent.click(await screen.findByTestId('home-tab-settings'))
+		const zoom = await screen.findByTestId('setting-zoom')
+		expect(useAppStore.getState().uiZoom).toBe(1)
+
+		fireEvent.click(within(zoom).getByRole('button', {name: 'Zoom in'}))
+		expect(useAppStore.getState().uiZoom).toBeCloseTo(1.05)
+		expect(zoom).toHaveTextContent('105%')
+
+		fireEvent.click(within(zoom).getByRole('button', {name: 'Zoom out'}))
+		expect(useAppStore.getState().uiZoom).toBeCloseTo(1)
+	})
+
+	it('hides the debug-only buttons, and feedback while no form is configured', async () => {
+		render(<App />)
+		fireEvent.click(await screen.findByTestId('home-tab-settings'))
+		await screen.findByTestId('app-preferences-section')
+
 		expect(screen.queryByTestId('btn-debug')).not.toBeInTheDocument()
 		expect(screen.queryByTestId('btn-about-version')).not.toBeInTheDocument()
 		// No feedback form is configured in this fork, so its button stays hidden.
 		expect(screen.queryByTestId('btn-feedback')).not.toBeInTheDocument()
-		expect(screen.queryByTestId('btn-logs')).not.toBeInTheDocument()
-	})
-
-	it('goes compact while Explore is browsing in compact layout', async () => {
-		render(<App />)
-		const footer = await screen.findByTestId('app-footer')
-		expect(footer).not.toHaveAttribute('data-compact')
-
-		act(() => {
-			const settings = defaultAppSettings('/tmp')
-			useAppStore.setState({exploreBrowsing: true, settings: {...settings, common: {...settings.common, exploreCompactChrome: true}}})
-		})
-
-		expect(footer).toHaveAttribute('data-compact', 'true')
-		expect(screen.getByTestId('btn-share-label')).toHaveClass('sr-only')
-
-		act(() => useAppStore.setState({exploreBrowsing: false}))
-		expect(footer).not.toHaveAttribute('data-compact')
-	})
-
-	it('uses compact footer classes so mobile widths do not clip utility actions', async () => {
-		render(<App />)
-
-		const footer = await screen.findByTestId('app-footer')
-		expect(footer.className).toContain('min-w-0')
-		expect(footer.className).toContain('max-sm:px-2')
-
-		expect(screen.getByTestId('footer-left-controls').className).toContain('min-w-0')
-		expect(screen.getByTestId('footer-language-picker').className).toContain('[&_[data-slot=select-trigger]]:max-w-[6rem]')
-		expect(screen.getByTestId('footer-actions').className).toContain('shrink-0')
-		expect(screen.getByTestId('btn-about').className).toContain('max-sm:hidden')
-		expect(screen.getByTestId('btn-share-label').className).toContain('max-sm:sr-only')
 	})
 
 	it('Settings Logs button opens the log directory', async () => {
 		render(<App />)
-		fireEvent.click(await screen.findByText('Settings'))
+		fireEvent.click(await screen.findByTestId('home-tab-settings'))
 		fireEvent.click(await screen.findByTestId('btn-logs'))
 		await waitFor(() => {
 			expect(mockOpenLogsDir).toHaveBeenCalledOnce()
@@ -188,7 +187,7 @@ describe('Footer feedback controls', () => {
 
 	it('Settings Save diagnostics file button writes the diagnostics file', async () => {
 		render(<App />)
-		fireEvent.click(await screen.findByText('Settings'))
+		fireEvent.click(await screen.findByTestId('home-tab-settings'))
 		const button = await screen.findByTestId('btn-save-diagnostics')
 		expect(button).toHaveTextContent('Save diagnostics file')
 

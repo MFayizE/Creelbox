@@ -1,6 +1,7 @@
 import {act, fireEvent, render, screen, waitFor} from '@testing-library/react'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vite-plus/test'
 import {TooltipProvider} from '@renderer/components/ui/tooltip.js'
+import {AppShell} from '@renderer/components/layout/AppShell.js'
 import {DownloadProfilesHome} from '@renderer/components/wizard/DownloadProfilesHome.js'
 import {useAppStore} from '@renderer/store/useAppStore.js'
 import {defaultAppSettings} from '@shared/constants.js'
@@ -29,7 +30,9 @@ function renderExplore(): ReturnType<typeof render> {
 	window.history.replaceState(null, '', '#explore')
 	return render(
 		<TooltipProvider>
-			<DownloadProfilesHome />
+			<AppShell>
+				<DownloadProfilesHome />
+			</AppShell>
 		</TooltipProvider>
 	)
 }
@@ -149,7 +152,7 @@ describe('Explore link menu picks', () => {
 		renderExplore()
 		await waitFor(() => expect(linkListener).not.toBeNull())
 
-		fireEvent.click(screen.getByRole('tab', {name: /^url/i}))
+		fireEvent.click(screen.getByTestId('home-tab-download'))
 
 		expect(linkListener).toBeNull()
 	})

@@ -1,0 +1,1 @@
+**The whole app now sits in one frame.** Navigation runs down a rail on the left edge, each screen names itself in a bar across the top, and a strip along the bottom says what the queue is doing. The frame no longer belongs to the home screen, so it stays put while a download is being set up — the rail is there to leave the wizard with, instead of hunting for a Back button.

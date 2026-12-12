@@ -185,7 +185,7 @@ test('profile scenarios render their seeded browser-mock states', async ({page})
 
 	// A quick download's failure lands on its row in Downloads, with the guidance.
 	await openWithParams(page, 'probeError=botBlock&probeErrorTarget=quick-download')
-	await page.getByRole('tab', {name: /^downloads/i}).click()
+	await page.getByTestId('home-tab-queue').click()
 	const failed = page.locator('[data-testid^="queue-attention-"]').first()
 	await expect(failed.getByTestId('quick-download-feedback')).toBeVisible()
 	await expect(failed.getByTestId('quick-download-retry')).toBeVisible()
@@ -237,7 +237,7 @@ test('queue scenarios hydrate manager states', async ({page}) => {
 		['queue-artifacts', 'done']
 	] as const) {
 		await openScenario(page, scenario)
-		await page.getByRole('tab', {name: /^downloads/i}).click()
+		await page.getByTestId('home-tab-queue').click()
 		await expect(page.getByTestId('queue-manager-tab')).toBeVisible()
 		await expect(page.locator('[data-testid^="queue-manager-row-"]').first()).toHaveAttribute('data-status', status)
 	}
@@ -245,7 +245,7 @@ test('queue scenarios hydrate manager states', async ({page}) => {
 
 test('queue attention scenario shows the rows that need the user and the badge counting them', async ({page}) => {
 	await openScenario(page, 'queue-attention')
-	await page.getByRole('tab', {name: /^downloads/i}).click()
+	await page.getByTestId('home-tab-queue').click()
 	await expect(page.getByTestId('downloads-attention-badge')).toHaveText('2')
 	await expect(page.getByTestId('queue-manager-row-qa-preparing')).toHaveAttribute('data-status', 'probing')
 	await expect(page.getByTestId('queue-attention-qa-failed').getByRole('button', {name: 'Sign in in Explore'})).toBeVisible()

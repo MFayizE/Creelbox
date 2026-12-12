@@ -6,6 +6,7 @@ import {buildWizardStepGraph, visibleWizardSteps} from '../../store/wizard/wizar
 import {StepError} from '../wizard/StepError.js'
 import {MixedUrlPromptDialog} from '../wizard/MixedUrlPromptDialog.js'
 import {cn} from '@renderer/lib/utils.js'
+import {TopBar} from './TopBar.js'
 import {collectionKindForWizardUrls} from '../../store/wizard/collectionKind.js'
 import {Check} from 'lucide-react'
 import {Card} from '../ui/card.js'
@@ -55,40 +56,49 @@ export function WizardPanel(): ReactNode {
 	}, [activeIndex])
 
 	return (
-		// The home draws the rail flush to the window edge, so it takes the
-		// horizontal padding on itself rather than inheriting it here.
-		<section className={cn('flex min-h-full min-w-0 flex-col', isDownloadHome ? 'pt-4' : 'px-6 pt-3 pb-4', isBackward ? 'wizard-backward' : 'wizard-forward')} data-testid="wizard-panel">
-			<WizardStage enabled={!isDownloadHome}>
-				{wizardStep !== 'error' && !isDownloadHome && (
-					<div className="flex items-center mb-4" aria-hidden data-testid="step-indicator">
-						{visibleSteps.map((stepKey, i) => {
-							const isDone = i < activeIndex
-							const isActive = i === activeIndex
-							return (
-								<div key={stepKey} className="flex items-center flex-1 last:flex-none">
-									<div className="flex flex-col items-center gap-1">
-										<div
-											className={cn(
-												'flex size-6 items-center justify-center rounded-full border text-xs font-bold transition-all duration-300',
-												isActive && 'border-primary bg-primary/12 text-selected-foreground ring-3 ring-primary/12',
-												isDone && 'border-transparent bg-primary text-primary-foreground',
-												!isActive && !isDone && 'border-border-strong bg-card text-muted-foreground'
-											)}
-										>
-											{isDone ? <Check className="size-3.5" strokeWidth={3} aria-hidden /> : i + 1}
+		// The home brings its own top bar, because its title changes with the
+		// destination; the wizard's is fixed, so it is drawn here. Either way the
+		// bar is flush to the work column's edge and the padding sits inside it.
+		<section className={cn('flex min-h-0 min-w-0 flex-1 flex-col', isBackward ? 'wizard-backward' : 'wizard-forward')} data-testid="wizard-panel">
+			{isDownloadHome ? null : <TopBar heading={t('wizard.title')} />}
+			{/* No bottom padding: the stage's footer is meant to rest on the bottom of
+			    the scrollport, and padding inside the scrolling box holds it 16px off.
+			    The scrollport, named only when it is the one that scrolls: on the home
+			    the scroll belongs to the home's own region, which carries the name
+			    there. One element answers to it at a time, either way. */}
+			<div className={cn('flex min-h-0 min-w-0 flex-1 flex-col', isDownloadHome ? '' : 'overflow-y-auto px-6 pt-3')} data-testid={isDownloadHome ? undefined : 'wizard-scrollport'}>
+				<WizardStage enabled={!isDownloadHome}>
+					{wizardStep !== 'error' && !isDownloadHome && (
+						<div className="flex items-center mb-4" aria-hidden data-testid="step-indicator">
+							{visibleSteps.map((stepKey, i) => {
+								const isDone = i < activeIndex
+								const isActive = i === activeIndex
+								return (
+									<div key={stepKey} className="flex items-center flex-1 last:flex-none">
+										<div className="flex flex-col items-center gap-1">
+											<div
+												className={cn(
+													'flex size-6 items-center justify-center rounded-full border text-xs font-bold transition-all duration-300',
+													isActive && 'border-primary bg-primary/12 text-selected-foreground ring-3 ring-primary/12',
+													isDone && 'border-transparent bg-primary text-primary-foreground',
+													!isActive && !isDone && 'border-border-strong bg-card text-muted-foreground'
+												)}
+											>
+												{isDone ? <Check className="size-3.5" strokeWidth={3} aria-hidden /> : i + 1}
+											</div>
+											<span className={cn('text-label uppercase', isActive ? 'text-selected-foreground' : 'text-subtle-foreground')}>{t(stepLabelKey(stepKey))}</span>
 										</div>
-										<span className={cn('text-label uppercase', isActive ? 'text-selected-foreground' : 'text-subtle-foreground')}>{t(stepLabelKey(stepKey))}</span>
+										{i < visibleSteps.length - 1 && <div className={cn('mx-1 mb-4 h-0.5 flex-1 rounded-full transition-all duration-500', isDone ? 'bg-primary' : 'bg-border-strong')} />}
 									</div>
-									{i < visibleSteps.length - 1 && <div className={cn('mx-1 mb-4 h-0.5 flex-1 rounded-full transition-all duration-500', isDone ? 'bg-primary' : 'bg-border-strong')} />}
-								</div>
-							)
-						})}
-					</div>
-				)}
+								)
+							})}
+						</div>
+					)}
 
-				{wizardStep === 'error' ? <StepError /> : activeDescriptor ? <Suspense fallback={<WizardStepFallback />}>{activeDescriptor.render()}</Suspense> : null}
-			</WizardStage>
-			<MixedUrlPromptDialog />
+					{wizardStep === 'error' ? <StepError /> : activeDescriptor ? <Suspense fallback={<WizardStepFallback />}>{activeDescriptor.render()}</Suspense> : null}
+				</WizardStage>
+				<MixedUrlPromptDialog />
+			</div>
 		</section>
 	)
 }

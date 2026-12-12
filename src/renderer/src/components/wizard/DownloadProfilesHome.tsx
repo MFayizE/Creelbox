@@ -10,7 +10,6 @@ import type {DownloadProfile, DownloadProfileRef} from '@shared/types.js'
 import {cn} from '@renderer/lib/utils.js'
 import {notify} from '@renderer/lib/notify.js'
 import {useProfileDisplayName} from '@renderer/lib/profileName.js'
-import {useAppStore} from '../../store/useAppStore.js'
 import {useDownloadHomeView, type DownloadHomeView, type DownloadInputType} from '../../store/downloadHomeView.js'
 import {Button} from '../ui/button.js'
 import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '../ui/card.js'
@@ -24,21 +23,17 @@ import {IncompleteCookiesConfigDialog} from './IncompleteCookiesConfigDialog.js'
 import {QuickProfileControl} from './QuickProfileControl.js'
 import {QueueManagerTab} from '../queue/QueueManagerTab.js'
 import {ExploreTab} from '../explore/ExploreTab.js'
-import {ConsoleRail, QueueTabFirstRunCue} from '../layout/ConsoleRail.js'
-import {isProfilesTab, selectProfilesTab, useProfilesTabRoute, useQueueTabSummary, useQueueTabTip, type ProfilesTab} from './homeTabRoute.js'
+import {isProfilesTab, selectProfilesTab, useProfilesTabRoute, useQueueTabSummary, type ProfilesTab} from './homeTabRoute.js'
 import {useBulkUrlDialog, useCopiedLinkIntake} from './downloadHomeIntake.js'
 import {ProfileEditorDialog} from './ProfileEditorDialog.js'
 import {useProfileEditor} from './useProfileEditor.js'
 import {IconTile} from '../shared/IconTile.js'
 import {Hint} from '../shared/Hint.js'
+import {TopBar} from '../layout/TopBar.js'
+import {browserMockScenarioId} from '../../lib/browserMockScenario.js'
 
-function browserMockScenarioId(): string | null {
-	try {
-		return new URLSearchParams(window.location.search).get('scenario')
-	} catch {
-		return null
-	}
-}
+// Each destination names the screen in its own words; the shell only draws it.
+const HOME_TAB_TITLE = {download: 'wizard.steps.url', explore: 'explore.tabLabel', queue: 'queue.tabLabel', profiles: 'wizard.url.tabs.profiles', settings: 'wizard.url.tabs.settings'} as const satisfies Record<ProfilesTab, string>
 
 // The line under the heading: what Quick Download will do with the link in the
 // field.
@@ -73,14 +68,13 @@ const TAB_MAX_WIDTH: Record<ProfilesTab, string> = {download: 'max-w-6xl', explo
 const FILLS_HEIGHT: ReadonlySet<ProfilesTab> = new Set<ProfilesTab>(['explore', 'queue'])
 
 export function DownloadProfilesHome(): ReactNode {
+	const {t} = useTranslation()
 	const view = useDownloadHomeView()
 	const {activeProfile, cookiesConfigDialogIssue, dismissCookiesConfigDialog, moveDownloadProfile, openCookiesSettings, profiles, profilesPrefs, removeDownloadProfile, setActiveDownloadProfile, setDownloadProfileEnabled, setWizardUrl} = view
 	const initialBrowserMockScenario = browserMockScenarioId()
 	const {activeTab, exploreEnabled, compact} = useProfilesTabRoute()
-	const exploreNoticeSeen = useAppStore(state => state.settings?.common?.exploreNoticeSeen === true)
-	const {queueCount, attentionCount, queueIsActive} = useQueueTabSummary()
+	const {queueCount} = useQueueTabSummary()
 	const bulkDialog = useBulkUrlDialog(initialBrowserMockScenario)
-	const {queueTabTipVisible, dismissQueueTabTip} = useQueueTabTip({activeTab, initialBrowserMockScenario})
 	useCopiedLinkIntake({bulkOpen: bulkDialog.bulkOpen, downloadTabActive: activeTab === 'download', setWizardUrl})
 	const editor = useProfileEditor({initialBrowserMockScenario, profilesPrefs, removeDownloadProfile})
 	const {openEditor} = editor
@@ -95,52 +89,46 @@ export function DownloadProfilesHome(): ReactNode {
 	}
 
 	return (
-		<div className="wizard-step flex min-h-0 w-full flex-1" data-testid="download-profiles-home">
-			{/* Vertical: base-ui then rovers the rail with Up/Down and puts the active
-			    marker on the rail's inline end, which is what a rail wants. */}
-			<Tabs orientation="vertical" value={activeTab} onValueChange={handleTabChange} className="flex min-h-0 w-full flex-1 gap-0">
-				<ConsoleRail
-					queueCue={queueTabTipVisible ? <QueueTabFirstRunCue persistent={initialBrowserMockScenario === 'queue-tab-tip'} onDismiss={dismissQueueTabTip} /> : null}
-					exploreEnabled={exploreEnabled}
-					exploreNoticeSeen={exploreNoticeSeen}
-					queueCount={queueCount}
-					attentionCount={attentionCount}
-					queueIsActive={queueIsActive}
-				/>
+		<div className="wizard-step flex min-h-0 w-full flex-1 flex-col" data-testid="download-profiles-home">
+			<TopBar heading={t(HOME_TAB_TITLE[activeTab])} count={activeTab === 'queue' && queueCount > 0 ? queueCount : undefined} />
 
-				{/* The rail is flush to the edge; only what sits beside it is centred. */}
-				<div data-testid="home-content" className={cn('mx-auto flex min-h-0 w-full min-w-0 flex-col gap-4 px-6', TAB_MAX_WIDTH[activeTab], FILLS_HEIGHT.has(activeTab) && 'flex-1', compact ? 'pb-2' : 'pb-5')}>
-					<TabsContent value="download" className="flex flex-col gap-4">
-						<DownloadTabPanel view={view} initialBrowserMockScenario={initialBrowserMockScenario} onEditProfile={openEditor} onManageProfiles={manageProfiles} onOpenBulk={bulkDialog.openBulkDialog} onPasteBulk={bulkDialog.openBulkDialogWith} />
-					</TabsContent>
-
-					{exploreEnabled ? (
-						<TabsContent value="explore" className="flex min-h-0 flex-col">
-							<ExploreTab onEditProfile={openEditor} onNewProfile={() => openEditor(null)} onManageProfiles={manageProfiles} />
+			{/* The scroll is here, not around the whole shell: the rail and the status
+			    strip have to stay put while a long screen moves under them. */}
+			<div className="flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden" data-testid="wizard-scrollport">
+				<Tabs orientation="vertical" value={activeTab} onValueChange={handleTabChange} className="flex min-h-0 w-full flex-1 gap-0">
+					<div data-testid="home-content" className={cn('mx-auto flex min-h-0 w-full min-w-0 flex-col gap-4 px-6', TAB_MAX_WIDTH[activeTab], FILLS_HEIGHT.has(activeTab) && 'flex-1', compact ? 'pb-2' : 'pb-5')}>
+						<TabsContent value="download" className="flex flex-col gap-4">
+							<DownloadTabPanel view={view} initialBrowserMockScenario={initialBrowserMockScenario} onEditProfile={openEditor} onManageProfiles={manageProfiles} onOpenBulk={bulkDialog.openBulkDialog} onPasteBulk={bulkDialog.openBulkDialogWith} />
 						</TabsContent>
-					) : null}
 
-					<TabsContent value="queue" className="flex min-h-0 flex-col">
-						<QueueManagerTab />
-					</TabsContent>
+						{exploreEnabled ? (
+							<TabsContent value="explore" className="flex min-h-0 flex-col">
+								<ExploreTab onEditProfile={openEditor} onNewProfile={() => openEditor(null)} onManageProfiles={manageProfiles} />
+							</TabsContent>
+						) : null}
 
-					<TabsContent value="profiles">
-						<ProfilesManageTab
-							activeProfile={activeProfile}
-							onEdit={openEditor}
-							onMove={(id, targetId) => void moveDownloadProfile(id, targetId)}
-							onPick={activateProfile}
-							onRemove={profile => void removeDownloadProfile(profile.id)}
-							onToggleEnabled={(id, enabled) => void setDownloadProfileEnabled(id, enabled)}
-							profiles={profiles}
-							profilesPrefs={profilesPrefs}
-						/>
-					</TabsContent>
-					<TabsContent value="settings">
-						<DownloadProfilesSettingsTab />
-					</TabsContent>
-				</div>
-			</Tabs>
+						<TabsContent value="queue" className="flex min-h-0 flex-col">
+							<QueueManagerTab />
+						</TabsContent>
+
+						<TabsContent value="profiles">
+							<ProfilesManageTab
+								activeProfile={activeProfile}
+								onEdit={openEditor}
+								onMove={(id, targetId) => void moveDownloadProfile(id, targetId)}
+								onPick={activateProfile}
+								onRemove={profile => void removeDownloadProfile(profile.id)}
+								onToggleEnabled={(id, enabled) => void setDownloadProfileEnabled(id, enabled)}
+								profiles={profiles}
+								profilesPrefs={profilesPrefs}
+							/>
+						</TabsContent>
+						<TabsContent value="settings">
+							<DownloadProfilesSettingsTab />
+						</TabsContent>
+					</div>
+				</Tabs>
+			</div>
 
 			{bulkDialog.bulkOpen ? <BulkUrlDialog open={bulkDialog.bulkOpen} onOpenChange={bulkDialog.handleBulkOpenChange} initialRaw={bulkDialog.bulkInitialRaw} onEditProfile={() => openEditor(activeProfile)} onManageProfiles={manageProfiles} onNewProfile={() => openEditor(null)} /> : null}
 			<ProfileEditorDialog editor={editor} view={view} />

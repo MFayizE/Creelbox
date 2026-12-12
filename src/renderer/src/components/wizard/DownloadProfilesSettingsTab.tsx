@@ -13,6 +13,7 @@ import {PlaylistProbeLimitSelector} from './PlaylistProbeLimitSelector.js'
 import {ExploreSettingsPanel} from '../explore/ExploreSettingsPanel.js'
 import {BehaviorSettingsPanel} from './BehaviorSettingsPanel.js'
 import {CookiesSettingsFields} from './CookiesSettingsFields.js'
+import {AppPreferencesPanel} from '../system/AppPreferencesPanel.js'
 
 const ADVANCED_SETTINGS_TARGET_TEST_IDS: Record<AdvancedSettingsTarget, string> = {cookies: 'cookies-source', network: 'network-pacing-section', hotkey: 'hotkey-section'}
 
@@ -21,6 +22,8 @@ export function DownloadProfilesSettingsTab(): ReactNode {
 	useAdvancedSettingsAutoScroll()
 	return (
 		<Card variant="glass" className="mx-auto w-full max-w-2xl gap-4 px-4" data-testid="profiles-settings-tab">
+			<AppPreferencesPanel />
+
 			<InputSettingsPanel />
 
 			<ExploreSettingsPanel />

@@ -12,7 +12,7 @@ async function openLargeQueue(page: Page): Promise<void> {
 	await page.setViewportSize({width: 1280, height: 900})
 	await page.goto('/?scenario=queue-large')
 	await page.waitForSelector('[data-testid="app-root"]')
-	await page.getByRole('tab', {name: /^downloads/i}).click()
+	await page.getByTestId('home-tab-queue').click()
 	await expect(page.getByTestId('queue-manager-tab')).toBeVisible()
 }
 

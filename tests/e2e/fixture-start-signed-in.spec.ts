@@ -106,11 +106,11 @@ test('a sign-in that keeps failing gets one anonymous run per download, and is m
 			expect(markers(fixtureServer, FIRST_ID)).toEqual([MARKER, null])
 			expect(markers(fixtureServer, SECOND_ID)).toEqual([MARKER, null])
 
-			await page.getByRole('tab', {name: 'Settings'}).click()
+			await page.getByTestId('home-tab-settings').click()
 			await expect(notWorkingRow(page)).toContainText('YouTube stopped working with your sign-in')
 
 			const next = await relaunch()
-			await next.page.getByRole('tab', {name: 'Settings'}).click()
+			await next.page.getByTestId('home-tab-settings').click()
 			await expect(notWorkingRow(next.page)).toBeVisible({timeout: 30_000})
 			await notWorkingRow(next.page).getByRole('button', {name: 'Use my sign-in again'}).click()
 			await expect(notWorkingRow(next.page)).toHaveCount(0)
@@ -139,7 +139,7 @@ async function signInToExplore(app: ElectronApplication, cookies: readonly Explo
 
 // Quick Download from the URL tab, as a user pastes a link.
 async function quickDownload(page: Page, url: string): Promise<void> {
-	await page.getByRole('tab', {name: 'URL'}).click()
+	await page.getByTestId('home-tab-download').click()
 	await page.locator('[data-testid="profiles-main-input"]').fill(url)
 	await page.locator('[data-testid="profiles-quick-download"]').click()
 }
@@ -154,7 +154,7 @@ async function rowId(page: Page, videoId: string): Promise<string> {
 }
 
 async function openSettings(page: Page): Promise<void> {
-	await page.getByRole('tab', {name: 'Settings'}).click()
+	await page.getByTestId('home-tab-settings').click()
 }
 
 // The whole life of a sign-in, as a user meets it, one Quick Download per step:

@@ -1,6 +1,7 @@
 import {act, fireEvent, render, screen, waitFor} from '@testing-library/react'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vite-plus/test'
 import {TooltipProvider} from '@renderer/components/ui/tooltip.js'
+import {AppShell} from '@renderer/components/layout/AppShell.js'
 import {DownloadProfilesHome} from '@renderer/components/wizard/DownloadProfilesHome.js'
 import {useAppStore} from '@renderer/store/useAppStore.js'
 import {defaultAppSettings} from '@shared/constants.js'
@@ -30,7 +31,9 @@ async function renderOn(url: string): Promise<void> {
 	window.history.replaceState(null, '', '#explore')
 	render(
 		<TooltipProvider>
-			<DownloadProfilesHome />
+			<AppShell>
+				<DownloadProfilesHome />
+			</AppShell>
 		</TooltipProvider>
 	)
 	await waitFor(() => expect(stateListener).not.toBeNull())
