@@ -1,12 +1,8 @@
-import {useEffect, useState} from 'react'
+import {useEffect} from 'react'
 import {useTranslation} from 'react-i18next'
 import {notify} from '@renderer/lib/notify.js'
 import {useAppStore} from '../../store/useAppStore.js'
 import {canApplyCopiedLink, resolveCopiedLink} from './clipboardIntake.js'
-
-export function isBrowserMockBulkDialogScenario(scenario: string | null): boolean {
-	return scenario === 'profiles-bulk' || scenario === 'profiles-bulk-huge-input'
-}
 
 export function browserMockBulkInitialRaw(scenario: string | null): string {
 	if (scenario !== 'profiles-bulk-huge-input') return ''
@@ -33,35 +29,6 @@ export function browserMockBulkInitialRaw(scenario: string | null): string {
 			return `17:20:${seconds}.${String(index).padStart(3, '0')}          > gpu features { 2d_canvas: 'disabled_software', direct_rendering_display_compositor: 'disabled_off_ok', gpu_compositing: 'disabled_software', multiple_raster_threads: 'enabled_on', opengl: 'disabled_off', rasterization: 'disabled_software', video_decode: 'disabled_software', vulkan: 'disabled_off' }`
 		})
 	].join('\n')
-}
-
-export interface BulkUrlDialogState {
-	bulkOpen: boolean
-	bulkInitialRaw: string
-	openBulkDialog: () => void
-	openBulkDialogWith: (raw: string) => void
-	handleBulkOpenChange: (next: boolean) => void
-}
-
-export function useBulkUrlDialog(initialBrowserMockScenario: string | null): BulkUrlDialogState {
-	const [bulkOpen, setBulkOpen] = useState(() => isBrowserMockBulkDialogScenario(initialBrowserMockScenario))
-	const [bulkInitialRaw, setBulkInitialRaw] = useState(() => browserMockBulkInitialRaw(initialBrowserMockScenario))
-
-	function openBulkDialogWith(raw: string): void {
-		setBulkInitialRaw(raw)
-		setBulkOpen(true)
-	}
-
-	function openBulkDialog(): void {
-		openBulkDialogWith('')
-	}
-
-	function handleBulkOpenChange(next: boolean): void {
-		setBulkOpen(next)
-		if (!next) setBulkInitialRaw('')
-	}
-
-	return {bulkOpen, bulkInitialRaw, openBulkDialog, openBulkDialogWith, handleBulkOpenChange}
 }
 
 // The copied link reaches the URL field once the Download tab is idle: it

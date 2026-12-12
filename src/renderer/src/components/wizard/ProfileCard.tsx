@@ -7,7 +7,7 @@
 // as a label only, in a right-click menu), and a card on the Profiles tab,
 // where the tab adds a drag handle, Edit and Remove, and the enable switch.
 
-import type {ComponentProps, ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {useTranslation} from 'react-i18next'
 import {Check} from 'lucide-react'
 import type {DownloadProfileOrigin} from '@shared/downloadProfiles.js'
@@ -131,30 +131,4 @@ function ProfilePick({profile, origin, hidden, size, current, pickable, onPick, 
 // A profile as one option of a picker: a tile in the grid, a row in the list.
 export function ProfileCardPick(props: ProfileCardPickProps): ReactNode {
 	return <ProfilePick {...props} pickable />
-}
-
-export interface ProfileCardProps extends ProfileIdentity, Omit<ComponentProps<'article'>, 'children' | 'hidden'> {
-	current: boolean
-	onPick: () => void
-	testId: string
-	// The tab's own controls, in the row under the pick.
-	handle: ReactNode
-	actions: ReactNode
-	toggle: ReactNode
-}
-
-// A profile on the Profiles tab: the pick, and under it the drag handle, the
-// actions and the enable switch. A hidden profile is dimmed and cannot be
-// picked as the active one until it is turned back on.
-export function ProfileCard({profile, origin, hidden, current, onPick, testId, handle, actions, toggle, className, ...article}: ProfileCardProps): ReactNode {
-	return (
-		<article {...article} data-active={current ? 'true' : undefined} data-selected={current || undefined} data-disabled-profile={hidden ? 'true' : undefined} className={cn('choice-surface relative rounded-lg p-3', hidden && 'opacity-60 saturate-[0.7]', className)} data-testid={testId}>
-			<ProfilePick profile={profile} origin={origin} hidden={hidden} size="card" current={current} pickable={!hidden} onPick={onPick} testId={`${testId}-picker`} partTestId={testId} />
-			<div className="mt-3 flex items-center gap-2" data-testid={`${testId}-actions`}>
-				{handle}
-				<div className="grid flex-1 grid-cols-2 gap-2">{actions}</div>
-				{toggle}
-			</div>
-		</article>
-	)
 }
