@@ -486,10 +486,34 @@ body {
 }
 @media (width < 900px) {
 	.console-two {
+		grid-template-rows: auto minmax(0, 1fr);
 		grid-template-columns: minmax(0, 1fr);
 	}
 	.console-two > .console-nav {
+		flex-direction: row;
+		gap: 2px;
+		overflow-x: auto;
+		overflow-y: hidden;
+		border-inline-end: 0;
+		border-block-end: 1px solid var(--border);
+		padding: 8px 10px;
+		scrollbar-width: none;
+	}
+	.console-two > .console-nav::-webkit-scrollbar {
 		display: none;
+	}
+	/* The caption names a column; lying down it would just eat the row. */
+	.console-two > .console-nav > .console-nav-heading {
+		display: none;
+	}
+	.console-two > .console-nav > .console-nav-item {
+		width: auto;
+		flex: none;
+		padding-block: 6px;
+	}
+	.console-two > .console-nav > .console-nav-item > span {
+		flex: none;
+		overflow: visible;
 	}
 }
 

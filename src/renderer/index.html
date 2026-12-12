@@ -117,11 +117,47 @@
       }
 
       .boot-splash__brand {
-        margin: 0;
-        font-size: 20px;
-        font-weight: 700;
-        line-height: 1.4;
-        letter-spacing: 0;
+        display: block;
+        width: 200px;
+        max-width: 62vw;
+        height: auto;
+        margin: 0 0 4px;
+      }
+
+      .boot-splash__brand > img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .boot-splash__brand > .boot-splash__brand--light {
+        display: none;
+      }
+
+      @media (prefers-color-scheme: light) {
+        .boot-splash__brand > .boot-splash__brand--light {
+          display: block;
+        }
+
+        .boot-splash__brand > .boot-splash__brand--dark {
+          display: none;
+        }
+      }
+
+      html[data-boot-splash-theme='dark'] .boot-splash__brand > .boot-splash__brand--light {
+        display: none;
+      }
+
+      html[data-boot-splash-theme='dark'] .boot-splash__brand > .boot-splash__brand--dark {
+        display: block;
+      }
+
+      html[data-boot-splash-theme='light'] .boot-splash__brand > .boot-splash__brand--light {
+        display: block;
+      }
+
+      html[data-boot-splash-theme='light'] .boot-splash__brand > .boot-splash__brand--dark {
+        display: none;
       }
 
       .boot-splash__status {
@@ -176,7 +212,9 @@
     <div id="root">
       <div id="boot-splash" role="status" aria-live="polite" aria-label="Starting Creelbox">
         <div class="boot-splash__anchor">
-          <p class="boot-splash__brand">Creelbox</p>
+          <span class="boot-splash__brand" role="img" aria-label="Creelbox"
+            ><img src="/wordmark-reversed.svg" alt="" class="boot-splash__brand--dark" /><img src="/wordmark-primary.svg" alt="" class="boot-splash__brand--light"
+          /></span>
           <div class="boot-splash__heading"></div>
         </div>
         <div class="boot-splash__text">

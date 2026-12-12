@@ -14,6 +14,9 @@ interface Screen {
 	query: string
 	hash: string
 	ready: string
+	// Settings shows one section at a time, so a control that lives in another
+	// section never appears. Picked before the readiness wait.
+	section?: string
 	open?: {trigger: string; wait: string}
 }
 
@@ -30,8 +33,8 @@ const VIEWPORTS = [
 
 const SCREENS: readonly Screen[] = [
 	{name: 'profile-editor', query: 'scenario=profiles-editor', hash: '', ready: '[data-testid="profiles-editor-name"]'},
-	{name: 'settings', query: '', hash: 'settings', ready: '[data-testid="native-audio-preference"]'},
-	{name: 'settings-limit-rate', query: '', hash: 'settings', ready: '[data-testid="profiles-settings-limit-rate-trigger"]', open: {trigger: '[data-testid="profiles-settings-limit-rate-trigger"]', wait: '[data-testid="limit-rate-picker"]'}},
+	{name: 'settings', query: '', hash: 'settings', ready: '[data-testid="native-audio-preference"]', section: 'downloads'},
+	{name: 'settings-limit-rate', query: '', hash: 'settings', ready: '[data-testid="profiles-settings-limit-rate-trigger"]', section: 'downloads', open: {trigger: '[data-testid="profiles-settings-limit-rate-trigger"]', wait: '[data-testid="limit-rate-picker"]'}},
 	{name: 'wizard-formats', query: 'scenario=single-normal&mockStep=formats', hash: '', ready: '[data-testid="step-formats"]'},
 	{name: 'wizard-formats-multilingual-audio', query: 'scenario=probe-audio-multilingual', hash: '', ready: '[data-testid="step-formats"]'},
 	{name: 'wizard-review', query: 'scenario=single-normal&mockStep=confirm', hash: '', ready: '[data-testid="step-review"]'},
@@ -56,6 +59,9 @@ function urlFor(screen: Screen, locale: string): string {
 
 async function openScreen(page: Page, screen: Screen, locale: string): Promise<void> {
 	await page.goto(urlFor(screen, locale))
+	if (screen.section) {
+		await page.click(`[data-testid="settings-sections-${screen.section}"]`)
+	}
 	await page.waitForSelector(screen.ready, {timeout: 15_000})
 	// The persisted language lands after the async settings bootstrap. Without
 	// this barrier the sweep measures the English first paint and passes blind.

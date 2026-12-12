@@ -6,9 +6,9 @@ async function openSettings(page: Page): Promise<void> {
 	await page.waitForSelector('[data-testid="settings-sections"], [data-testid="profiles-settings-tab"]')
 }
 
-// The nav is a column beside the sections, not a row above them, and it stays
-// put: the sections scroll under it rather than the whole screen moving.
-test('Settings keeps its sections beside a nav that stays put', async ({page}) => {
+// The nav is a column beside the section, not a row above it, and it stays
+// put: the section scrolls under it rather than the whole screen moving.
+test('Settings keeps its section beside a nav that stays put', async ({page}) => {
 	await page.setViewportSize({width: 1400, height: 900})
 	await openSettings(page)
 
@@ -18,44 +18,52 @@ test('Settings keeps its sections beside a nav that stays put', async ({page}) =
 		if (!nav || !scrollport) return null
 		const navRect = nav.getBoundingClientRect()
 		const portRect = scrollport.getBoundingClientRect()
-		return {navWidth: Math.round(navRect.width), sideBySide: portRect.left >= navRect.right - 1, scrolls: scrollport.scrollHeight > scrollport.clientHeight}
+		return {navWidth: Math.round(navRect.width), sideBySide: portRect.left >= navRect.right - 1}
 	})
 	expect(box).not.toBeNull()
 	expect(box?.navWidth).toBe(208)
 	expect(box?.sideBySide).toBe(true)
-	expect(box?.scrolls).toBe(true)
 })
 
-// Picking a section brings it to the top of the sections column; the nav then
-// marks it, because the mark follows the scroll rather than the click.
-test('picking a section brings it to the top and marks it', async ({page}) => {
+// One section at a time: picking one marks it in the nav and puts its groups
+// on screen, and the section that was showing goes away.
+test('picking a section shows it alone and marks it', async ({page}) => {
 	await page.setViewportSize({width: 1400, height: 900})
 	await openSettings(page)
 
+	await expect(page.getByTestId('app-preferences-section')).toBeVisible()
+
 	await page.getByTestId('settings-sections-behavior').click()
 	await expect(page.getByTestId('settings-sections-behavior')).toHaveAttribute('aria-current', 'page')
-
-	// The scroll is smooth, so the section arrives over several frames.
-	await expect
-		.poll(async () =>
-			page.evaluate(() => {
-				const scrollport = document.querySelector('[data-testid="settings-scrollport"]')
-				const section = document.querySelector('[data-testid="behavior-settings-section"]')
-				if (!scrollport || !section) return null
-				return Math.round(Math.abs(section.getBoundingClientRect().top - scrollport.getBoundingClientRect().top))
-			})
-		)
-		.toBeLessThanOrEqual(2)
+	await expect(page.getByTestId('behavior-settings-section')).toBeVisible()
+	await expect(page.getByTestId('app-preferences-section')).toBeHidden()
 })
 
-// Narrow enough and the nav folds away; every section is still there, each
-// under its own heading, which is navigation enough at that width.
-test('at a narrow window the nav folds and no section goes with it', async ({page}) => {
+// Every name in the nav reaches a section. A list that can point at nothing is
+// worse than no list, and with ten of them that is easy to let happen.
+test('every section in the nav has something to show', async ({page}) => {
+	await page.setViewportSize({width: 1400, height: 900})
+	await openSettings(page)
+
+	const sections = ['appearance', 'downloads', 'network', 'playlists', 'cookies', 'explore', 'profiles', 'files', 'behavior', 'about']
+	for (const section of sections) {
+		await page.getByTestId(`settings-sections-${section}`).click()
+		await expect(page.locator(`[data-settings-section="${section}"] .settings-group`).first()).toBeVisible()
+	}
+})
+
+// A column of sections does not fit beside the body at this width, so the nav
+// lies down into a row that scrolls. It must not simply go away: one section
+// shows at a time, so losing the nav would strand the user in it.
+test('at a narrow window the nav lies down and still reaches every section', async ({page}) => {
 	await page.setViewportSize({width: 760, height: 900})
 	await openSettings(page)
 
-	await expect(page.getByTestId('settings-sections')).toBeHidden()
-	for (const testId of ['app-preferences-section', 'input-settings-section', 'explore-settings', 'hotkey-section', 'behavior-settings-section']) {
-		await expect(page.getByTestId(testId)).toBeAttached()
-	}
+	const nav = page.getByTestId('settings-sections')
+	await expect(nav).toBeVisible()
+	expect(await nav.evaluate(element => getComputedStyle(element).flexDirection)).toBe('row')
+
+	await nav.getByTestId('settings-sections-cookies').click()
+	await expect(page.getByTestId('settings-sections-cookies')).toHaveAttribute('aria-current', 'page')
+	await expect(page.locator('[data-settings-section="cookies"] .settings-group').first()).toBeVisible()
 })
