@@ -393,6 +393,7 @@
 		},
 		"clearTitle": "Clear completed downloads",
 		"empty": "Queued downloads will appear here",
+		"emptyDescription": "Downloads you start from the URL box, from Explore, or with the global hotkey land here.",
 		"filterAll": "All",
 		"filtersLabel": "Queue status filters",
 		"globalActionsLabel": "All items",

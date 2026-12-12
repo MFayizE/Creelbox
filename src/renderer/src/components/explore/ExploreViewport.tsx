@@ -202,7 +202,7 @@ function ExploreError({error, onRetry, onOpenSettings}: {error: NonNullable<Expl
 	const {t} = useTranslation()
 	const proxy = error === 'proxy'
 	return (
-		<Empty role="alert" data-testid="explore-error" data-error={error}>
+		<Empty variant="stage" role="alert" data-testid="explore-error" data-error={error}>
 			<EmptyHeader>
 				<EmptyMedia variant="icon">{proxy ? <ShieldAlert aria-hidden /> : <CloudOff aria-hidden />}</EmptyMedia>
 				<EmptyTitle>{proxy ? t('explore.error.proxyTitle') : t('explore.error.loadTitle')}</EmptyTitle>

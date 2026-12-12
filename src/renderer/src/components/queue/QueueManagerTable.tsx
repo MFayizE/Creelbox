@@ -3,6 +3,7 @@ import type {Row, Table} from '@tanstack/react-table'
 import type {VirtualItem} from '@tanstack/react-virtual'
 import {useTranslation} from 'react-i18next'
 import type {TFunction} from 'i18next'
+import {ListVideo} from 'lucide-react'
 import type {QueueItem} from '@shared/types.js'
 import {cn} from '@renderer/lib/utils.js'
 import {ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuShortcut} from '../ui/context-menu.js'
@@ -117,6 +118,8 @@ export function QueueManagerTable({
 			interactions={interactions}
 			getRowId={row => row.original.id}
 			emptyLabel={t('queue.empty')}
+			emptyDescription={t('queue.emptyDescription')}
+			emptyMedia={<ListVideo aria-hidden />}
 			scrollTestId="queue-manager-scroll"
 			// Size containment keeps the rows out of the page height, so the table takes
 			// the height the card has left: it grows with the window and scrolls inside

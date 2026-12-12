@@ -155,7 +155,7 @@ function BulkMetadataProgress(): ReactNode {
 function PlaylistItemsEmpty(): ReactNode {
 	const {t} = useTranslation()
 	return (
-		<Empty className="flex-1 py-10" data-testid="playlist-items-empty">
+		<Empty variant="stage" className="flex-1 py-10" data-testid="playlist-items-empty">
 			<EmptyHeader>
 				<EmptyTitle>{t('wizard.playlist.allRemovedTitle')}</EmptyTitle>
 				<EmptyDescription>{t('wizard.playlist.allRemovedDescription')}</EmptyDescription>

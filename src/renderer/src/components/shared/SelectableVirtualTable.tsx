@@ -24,6 +24,7 @@ import type {VirtualItem} from '@tanstack/react-virtual'
 import {Fragment, type KeyboardEvent, type ReactNode, type RefObject} from 'react'
 import {cn} from '@renderer/lib/utils.js'
 import {ContextMenu, ContextMenuTrigger} from '../ui/context-menu.js'
+import {Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle} from '../ui/empty.js'
 import {Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from '../ui/table.js'
 import type {RowSelectionInteractions} from './useRowSelectionInteractions.js'
 import {SectionLabel} from './SectionLabel.js'
@@ -44,6 +45,10 @@ export interface SelectableVirtualTableProps<TFeatures extends TableFeatures, T 
 	interactions: RowSelectionInteractions
 	getRowId: (row: Row<TFeatures, T>) => string
 	emptyLabel: string
+	// Said under the label when the table is empty, and the icon above it: a
+	// table with no rows is a good place to say what would put one there.
+	emptyDescription?: ReactNode
+	emptyMedia?: ReactNode
 	renderContextMenu: (rowId: string) => ReactNode
 	renderExtraRows?: (row: Row<TFeatures, T>) => ReactNode
 	rowTestId: (rowId: string) => string
@@ -80,6 +85,8 @@ export function SelectableVirtualTable<TFeatures extends TableFeatures, T extend
 	interactions,
 	getRowId,
 	emptyLabel,
+	emptyDescription,
+	emptyMedia,
 	renderContextMenu,
 	renderExtraRows,
 	rowTestId,
@@ -112,8 +119,14 @@ export function SelectableVirtualTable<TFeatures extends TableFeatures, T extend
 				{rows.length === 0 ? (
 					<TableBody>
 						<TableRow>
-							<TableCell colSpan={renderedColumnCount} className="h-36 text-center text-sm text-muted-foreground">
-								{emptyLabel}
+							<TableCell colSpan={renderedColumnCount} className="p-3">
+								<Empty variant="stage" className="min-h-36" data-testid="table-empty">
+									<EmptyHeader>
+										{emptyMedia ? <EmptyMedia variant="icon">{emptyMedia}</EmptyMedia> : null}
+										<EmptyTitle>{emptyLabel}</EmptyTitle>
+										{emptyDescription ? <EmptyDescription>{emptyDescription}</EmptyDescription> : null}
+									</EmptyHeader>
+								</Empty>
 							</TableCell>
 						</TableRow>
 					</TableBody>
