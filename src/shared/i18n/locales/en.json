@@ -481,9 +481,11 @@
 		"selectedActionsLabel": "Selected items",
 		"selectionSummary": "{{selected}} selected · {{total}} total",
 		"statusStrip": {
+			"build": "Creelbox {{version}}",
 			"done": "{{count}} finished",
 			"idle": "Nothing downloading",
 			"paused": "{{count}} paused",
+			"profile": "Profile: {{name}}",
 			"working": "{{running}} downloading · {{queued}} waiting"
 		},
 		"tabLabel": "Downloads",

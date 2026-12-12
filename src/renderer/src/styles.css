@@ -1210,7 +1210,7 @@ tbody:has(> .queue-manager-row-selected) > .queue-row-continuation {
 	--primary-foreground: hsl(171 59% 7%);
 	--destructive: hsl(349, 100%, 55%);
 	/* Status hues darkened in the light scheme so text and icons clear 4.5:1. */
-	--success: hsl(155, 80%, 29%);
+	--success: hsl(155, 80%, 24%);
 	--warning: hsl(32, 95%, 36%);
 	/* Secondary green rather than the lime: 17 info controls all wearing the
 	   accent would drown the one action that should. */
