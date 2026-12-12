@@ -2,7 +2,7 @@ import {useEffect, useState} from 'react'
 import {useTranslation} from 'react-i18next'
 import {notify} from '@renderer/lib/notify.js'
 import {useAppStore} from '../../store/useAppStore.js'
-import {canApplyCopiedLink, canUndoCopiedLink, resolveCopiedLink} from './clipboardIntake.js'
+import {canApplyCopiedLink, resolveCopiedLink} from './clipboardIntake.js'
 
 export function isBrowserMockBulkDialogScenario(scenario: string | null): boolean {
 	return scenario === 'profiles-bulk' || scenario === 'profiles-bulk-huge-input'
@@ -65,8 +65,10 @@ export function useBulkUrlDialog(initialBrowserMockScenario: string | null): Bul
 }
 
 // The copied link reaches the URL field once the Download tab is idle: it
-// fills an empty field and replaces anything else, with Undo on the toast.
-export function useCopiedLinkIntake({bulkOpen, downloadTabActive, setWizardUrl}: {bulkOpen: boolean; downloadTabActive: boolean; setWizardUrl: (url: string) => void}): void {
+// fills an empty field, and a link that would replace what is already there is
+// handed to `onOffer` instead: the deck shows it and waits. Nothing the user
+// typed is ever taken away, so there is nothing to undo.
+export function useCopiedLinkIntake({bulkOpen, downloadTabActive, setWizardUrl, onOffer}: {bulkOpen: boolean; downloadTabActive: boolean; setWizardUrl: (url: string) => void; onOffer: (url: string) => void}): void {
 	const {t} = useTranslation()
 	const copiedLink = useAppStore(state => state.copiedLink)
 	const formatsLoading = useAppStore(state => state.formatsLoading)
@@ -76,16 +78,11 @@ export function useCopiedLinkIntake({bulkOpen, downloadTabActive, setWizardUrl}:
 		useAppStore.setState({copiedLink: null})
 		const action = resolveCopiedLink(copiedLink.url, useAppStore.getState().wizardUrl)
 		if (action.kind === 'none') return
-		setWizardUrl(action.url)
-		const opened = copiedLink.from === 'link'
-		if (action.kind === 'fill') {
-			notify.clipboard(opened ? t('wizard.url.openedLink.added') : t('wizard.url.clipboard.autofilledLink'))
+		if (action.kind === 'replace') {
+			onOffer(copiedLink.url)
 			return
 		}
-		const undo = (): void => {
-			const state = useAppStore.getState()
-			if (canUndoCopiedLink({wizardStep: state.wizardStep, wizardUrl: state.wizardUrl, formatsLoading: state.formatsLoading}, action.url)) setWizardUrl(action.previous)
-		}
-		notify.clipboard(opened ? t('wizard.url.openedLink.replaced') : t('wizard.url.clipboard.replacedLink'), [{label: t('wizard.url.clipboard.undo'), onClick: undo}])
-	}, [bulkOpen, copiedLink, downloadTabActive, formatsLoading, setWizardUrl, t])
+		setWizardUrl(action.url)
+		notify.clipboard(copiedLink.from === 'link' ? t('wizard.url.openedLink.added') : t('wizard.url.clipboard.autofilledLink'))
+	}, [bulkOpen, copiedLink, downloadTabActive, formatsLoading, onOffer, setWizardUrl, t])
 }

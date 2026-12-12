@@ -12,7 +12,7 @@ import {draftSelectionOrder, SMART_TV_MP4_BLOCKED_TIERS, type DownloadProfileDra
 import {Button} from '../ui/button.js'
 import {Collapsible, CollapsibleContent, CollapsibleTrigger} from '../ui/collapsible.js'
 import {FieldDescription, Field, FieldGroup, FieldTitle} from '../ui/field.js'
-import {ToggleGroup} from '../ui/toggle-group.js'
+import {ToggleGroup, ToggleGroupItem} from '../ui/toggle-group.js'
 import {OptionCard} from '../shared/OptionCard.js'
 import {Panel} from '../shared/Panel.js'
 import {ProfileSelect} from './ProfileSelect.js'
@@ -63,7 +63,17 @@ export function ProfileVideoPanel({draft, globalNativeAudioPreference, globalHdr
 	const aiUpscaledOptions: SelectOption<AiUpscaled>[] = AI_UPSCALED_CHOICES.map(value => ({value, labelKey: AI_UPSCALED_LABEL_KEYS[value]}))
 
 	return (
-		<Panel title={t('playlistPresets.type.video')} className="sm:col-span-2">
+		<Panel
+			title={t('playlistPresets.type.video')}
+			className="sm:col-span-2"
+			action={
+				// What the choices below add up to, kept beside the title so the
+				// answer is visible while they are being changed.
+				<span className="text-deck-meta font-semibold text-muted-foreground" data-testid="profiles-editor-video-summary">
+					{t(`playlistPresets.tier.${resolution}`)} · {t(GOAL_META[goal].nameKey)}
+				</span>
+			}
+		>
 			<FieldGroup className="gap-3">
 				<Field className="gap-1.5">
 					<FieldTitle id="profile-video-goal">{t('wizard.profileEditor.field.goal')}</FieldTitle>
@@ -84,7 +94,28 @@ export function ProfileVideoPanel({draft, globalNativeAudioPreference, globalHdr
 					</ToggleGroup>
 					<FieldDescription>{t(GOAL_META[goal].descriptionKey)}</FieldDescription>
 				</Field>
-				<ProfileSelect label={t('wizard.profileEditor.field.resolution')} value={resolution} options={resolutionOptions} onValueChange={next => onAction({type: 'set-resolution', resolution: next})} testId="profiles-editor-video-resolution" />
+				{/* Every size at once, as a keypad: picking one is a glance and a
+				    click, and the sizes this goal cannot reach are simply absent. */}
+				<Field className="gap-1.5">
+					<FieldTitle id="profile-video-resolution">{t('wizard.profileEditor.field.resolution')}</FieldTitle>
+					<ToggleGroup
+						aria-labelledby="profile-video-resolution"
+						value={[resolution]}
+						onValueChange={value => {
+							if (value[0]) onAction({type: 'set-resolution', resolution: value[0] as PlaylistVideoTier})
+						}}
+						spacing={2}
+						variant="ladder"
+						className="grid w-full grid-cols-2 gap-2 @sm:grid-cols-4"
+						data-testid="profiles-editor-video-resolution"
+					>
+						{resolutionOptions.map(option => (
+							<ToggleGroupItem key={option.value} value={option.value} className="h-9 rounded-deck-chip text-deck-action font-semibold" data-testid={`profiles-editor-video-resolution-${option.value}`}>
+								{t(option.labelKey)}
+							</ToggleGroupItem>
+						))}
+					</ToggleGroup>
+				</Field>
 				<Collapsible open={advancedOpen} onOpenChange={setAdvancedOpen} className="flex flex-col gap-2">
 					<CollapsibleTrigger
 						render={

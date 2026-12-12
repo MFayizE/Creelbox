@@ -573,7 +573,9 @@ export interface SystemSlice {
 	setDownloadProfileEnabled: (id: string, enabled: boolean) => Promise<void>
 	moveDownloadProfile: (id: string, targetId: string) => Promise<void>
 	// The profiles the URL screen keeps one click away, in the order shown.
+	setClipboardAutoDownload: (enabled: boolean) => Promise<void>
 	setPinnedDownloadProfiles: (pinned: string[]) => Promise<void>
+	resetDownloadProfileOrder: () => Promise<void>
 	openShareDialog: () => void
 	closeShareDialog: () => void
 	setShareInlineCardDismissed: () => Promise<void>

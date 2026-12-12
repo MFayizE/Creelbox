@@ -54,7 +54,7 @@ beforeEach(() => {
 	window.appApi = mockApi
 	window.platform = 'linux'
 	resetStore()
-	unbindCopiedLinks = bindCopiedLinks(useAppStore.setState)
+	unbindCopiedLinks = bindCopiedLinks(useAppStore.setState, useAppStore.getState)
 })
 
 afterEach(() => {
@@ -90,56 +90,47 @@ describe('wizard clipboard auto-fill', () => {
 		expect(toastSpy).toHaveBeenCalledExactlyOnceWith('Link added from clipboard')
 	})
 
-	it('replaces a link already in the field without asking, and Undo restores it', () => {
+	it('offers a link copied over a field that already holds one, and leaves the field alone', () => {
 		useAppStore.setState({wizardUrl: OLD_URL})
 		render(<StepUrlInput />)
 
 		copy(FRESH_URL)
 
-		expect(useAppStore.getState().wizardUrl).toBe(FRESH_URL)
-		expect(screen.queryByTestId('clipboard-pending')).not.toBeInTheDocument()
-		const [message, actions] = toastSpy.mock.calls[0] ?? []
-		expect(message).toBe('Replaced with copied link')
-		expect(actions?.[0].label).toBe('Undo')
+		expect(useAppStore.getState().wizardUrl).toBe(OLD_URL)
+		expect(screen.getByTestId('deck-clipboard-url')).toHaveTextContent(FRESH_URL)
+		expect(toastSpy).not.toHaveBeenCalled()
+	})
 
-		act(() => actions?.[0].onClick())
+	it('takes the offered link into the field when it is used', () => {
+		useAppStore.setState({wizardUrl: OLD_URL})
+		render(<StepUrlInput />)
+		copy(FRESH_URL)
+
+		fireEvent.click(screen.getByTestId('deck-clipboard-use'))
+
+		expect(useAppStore.getState().wizardUrl).toBe(FRESH_URL)
+		expect(screen.queryByTestId('deck-clipboard-radar')).not.toBeInTheDocument()
+	})
+
+	it('drops the offer when it is dismissed, keeping what was typed', () => {
+		useAppStore.setState({wizardUrl: OLD_URL})
+		render(<StepUrlInput />)
+		copy(FRESH_URL)
+
+		fireEvent.click(screen.getByTestId('deck-clipboard-dismiss'))
+
+		expect(screen.queryByTestId('deck-clipboard-radar')).not.toBeInTheDocument()
 		expect(useAppStore.getState().wizardUrl).toBe(OLD_URL)
 	})
 
-	it('Undo leaves the field alone once the user has changed it again', () => {
-		useAppStore.setState({wizardUrl: OLD_URL})
-		render(<StepUrlInput />)
-		copy(FRESH_URL)
-		const actions = toastSpy.mock.calls[0]?.[1]
-
-		act(() => useAppStore.getState().setWizardUrl('typed-after'))
-		act(() => actions?.[0].onClick())
-
-		expect(useAppStore.getState().wizardUrl).toBe('typed-after')
-	})
-
-	it('Undo does nothing once the copied link was submitted', () => {
-		useAppStore.setState({wizardUrl: OLD_URL})
-		render(<StepUrlInput />)
-		copy(FRESH_URL)
-		const actions = toastSpy.mock.calls[0]?.[1]
-
-		act(() => useAppStore.setState({formatsLoading: true}))
-		act(() => actions?.[0].onClick())
-		expect(useAppStore.getState().wizardUrl).toBe(FRESH_URL)
-
-		act(() => useAppStore.setState({formatsLoading: false, wizardStep: 'formats'}))
-		act(() => actions?.[0].onClick())
-		expect(useAppStore.getState().wizardUrl).toBe(FRESH_URL)
-	})
-
-	it('replaces each time a new link is copied', () => {
+	it('offers the newest link each time one is copied over a filled field', () => {
 		render(<StepUrlInput />)
 
 		copy(OLD_URL)
 		copy(FRESH_URL)
 
-		expect(useAppStore.getState().wizardUrl).toBe(FRESH_URL)
+		expect(useAppStore.getState().wizardUrl).toBe(OLD_URL)
+		expect(screen.getByTestId('deck-clipboard-url')).toHaveTextContent(FRESH_URL)
 	})
 
 	it('ignores a link inside other text', () => {
@@ -152,16 +143,16 @@ describe('wizard clipboard auto-fill', () => {
 		expect(toastSpy).not.toHaveBeenCalled()
 	})
 
-	it('waits while a probe is in flight, then applies the latest copied link', () => {
+	it('waits while a probe is in flight, then offers the latest copied link', () => {
 		useAppStore.setState({wizardUrl: OLD_URL, formatsLoading: true})
 		render(<StepUrlInput />)
 
 		copy('https://www.youtube.com/watch?v=older')
 		copy(FRESH_URL)
-		expect(useAppStore.getState().wizardUrl).toBe(OLD_URL)
+		expect(screen.queryByTestId('deck-clipboard-radar')).not.toBeInTheDocument()
 
 		act(() => useAppStore.setState({formatsLoading: false}))
-		expect(useAppStore.getState().wizardUrl).toBe(FRESH_URL)
+		expect(screen.getByTestId('deck-clipboard-url')).toHaveTextContent(FRESH_URL)
 	})
 
 	it('waits while another home tab is shown', () => {

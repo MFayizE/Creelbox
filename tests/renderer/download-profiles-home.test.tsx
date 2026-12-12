@@ -265,17 +265,16 @@ describe('DownloadProfilesHome profiles tab visibility', () => {
 		expect(name).toHaveAttribute('placeholder', 'Équilibré 720p')
 	})
 
-	it('shows each profile by name only, with what it does in a hint', async () => {
+	// The card says what the profile does, rather than keeping it in a hint:
+	// the library is read by scanning it, so every card carries its own spec.
+	it('shows what each profile does on its own card', () => {
 		renderHome()
-		expect(visibleText(screen.getByTestId('profiles-manage-card-mp4-720'))).not.toContain('Up to 720p')
+		expect(visibleText(screen.getByTestId('profiles-manage-card-mp4-720-spec'))).toContain('Up to 720p')
 		expect(screen.getByTestId('profiles-manage-card-mp4-720-picker')).toHaveAccessibleDescription('Up to 720p · Smart TV')
 		expect(screen.getByTestId('profiles-manage-card-mp4-720-picker')).not.toHaveAccessibleName(/Up to 720p/)
 
-		hover(screen.getByTestId('profiles-manage-card-mp4-720-picker'))
-		const hint = await screen.findByTestId('profile-summary-mp4-720', undefined, {timeout: 2000})
-		expect(hint).toHaveTextContent('Smart TV 720p')
-		expect(hint).toHaveTextContent('Up to 720p · Smart TV')
-		expect(hint).toHaveTextContent('Default downloads folder / Smart TV MP4 HD 720p')
+		// And where it will save, on the card too.
+		expect(visibleText(screen.getByTestId('profiles-manage-card-mp4-720'))).toContain('Smart TV MP4 HD 720p')
 	})
 
 	it('shows profile menu rows by name only, with what each does in a hint', async () => {
@@ -297,8 +296,9 @@ describe('DownloadProfilesHome profiles tab visibility', () => {
 		const card = screen.getByTestId('profiles-manage-card-low-240')
 		expect(card).toHaveAttribute('data-disabled-profile', 'true')
 		expect(card.className).toMatch(/opacity-60/)
-		expect(within(card).getByText('Hidden')).toBeInTheDocument()
-		expect(within(card).getByText('Built-in')).toBeInTheDocument()
+		// The badge says it is hidden, and so does the switch beside it.
+		expect(within(card).getAllByText('Hidden')).toHaveLength(2)
+		expect(within(card).getByTestId('profiles-manage-card-low-240-visibility')).toHaveTextContent('Hidden')
 	})
 
 	it('omits disabled profiles from the Quick Download popover', () => {

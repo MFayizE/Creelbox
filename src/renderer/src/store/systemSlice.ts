@@ -281,7 +281,7 @@ export function createSystemSlice(set: SetState, get: GetState): SystemSlice {
 
 			// Lifetime-bound: a link copied on any step waits for the Download tab.
 			unbindCopiedLinks?.()
-			unbindCopiedLinks = bindCopiedLinks(set)
+			unbindCopiedLinks = bindCopiedLinks(set, get)
 			unbindOpenedLinks?.()
 			unbindOpenedLinks = bindOpenedLinks(set)
 
@@ -669,8 +669,18 @@ export function createSystemSlice(set: SetState, get: GetState): SystemSlice {
 			await applyProfilesPatchAsync(get, set, 'downloadProfile.enabled', profiles)
 		},
 
+		setClipboardAutoDownload: async (enabled: boolean) => {
+			await applyCommonPatchAsync(get, set, 'clipboardAutoDownload', {clipboardAutoDownload: enabled})
+		},
+
 		setPinnedDownloadProfiles: async (pinned: string[]) => {
 			await applyProfilesPatchAsync(get, set, 'downloadProfile.pinned', {...currentProfiles(get().settings), pinned})
+		},
+
+		// Clearing the order is what restores the default one: built-ins first,
+		// in their own order, then custom profiles.
+		resetDownloadProfileOrder: async () => {
+			await applyProfilesPatchAsync(get, set, 'downloadProfile.order', {...currentProfiles(get().settings), order: []})
 		},
 
 		moveDownloadProfile: async (id: string, targetId: string) => {

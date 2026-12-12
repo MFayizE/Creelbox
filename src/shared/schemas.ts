@@ -673,6 +673,9 @@ const binaryOverridesSchema = z.object({ytDlp: z.string().min(1).optional(), ffm
 const commonSettingsSchema = z.object({
 	defaultOutputDir: z.string().min(1),
 	rememberLastOutputDir: z.boolean(),
+	// Start a copied link downloading on its own, with whichever profile is
+	// active. Off by default: a copy is not a request to download.
+	clipboardAutoDownload: z.boolean(),
 	lastSubfolderEnabled: z.boolean().optional(),
 	lastSubfolder: subfolderNameSchema.optional(),
 	// Lenient on read: a malformed value only means "not sent today" or "age

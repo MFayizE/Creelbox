@@ -758,6 +758,12 @@ body {
    profile cards). One look for "selectable" and one for "selected" across the
    app. Selected is driven by the control's own state: a checked radio inside
    (`:has([data-checked])`) or a pressed toggle (`[data-pressed]`). */
+/* The card that is in force, on a shelf of cards that are not: a lime wash
+   falling into deep green, lit from its own top-left corner. */
+@utility card-active-fill {
+	background-image: var(--active-card-fill);
+}
+
 @utility choice-surface {
 	border: 1px solid transparent !important;
 	background:
@@ -1378,9 +1384,9 @@ tbody:has(> .queue-manager-row-selected) > .queue-row-continuation {
 	--wizard-summary-edge: var(--edge);
 	--wizard-summary-sheen: linear-gradient(110deg, color-mix(in srgb, var(--sheen) 46%, transparent), transparent 34%), radial-gradient(90% 130% at 100% 120%, color-mix(in srgb, var(--tint-end) 12%, transparent), transparent 58%);
 	--wizard-summary-shadow: inset 0 1px 0 color-mix(in srgb, var(--sheen) 72%, transparent), inset 0 -18px 42px -30px color-mix(in srgb, var(--tint-end) 20%, transparent), 0 0 28px -20px var(--brand-glow);
-	--wizard-choice-fill: linear-gradient(180deg, color-mix(in srgb, var(--popover) 86%, transparent), color-mix(in srgb, var(--popover) 74%, transparent));
+	--wizard-choice-fill: linear-gradient(var(--card), var(--card));
 	--wizard-choice-edge: var(--edge-soft);
-	--wizard-choice-hover-fill: linear-gradient(180deg, color-mix(in srgb, var(--popover) 92%, transparent), color-mix(in srgb, var(--accent) 70%, transparent));
+	--wizard-choice-hover-fill: linear-gradient(color-mix(in srgb, var(--card) 92%, var(--accent)), color-mix(in srgb, var(--card) 92%, var(--accent)));
 	--wizard-choice-hover-edge: var(--edge);
 	--wizard-choice-selected-fill: var(--selected-fill);
 	--wizard-choice-shadow: inset 0 1px 0 color-mix(in srgb, var(--sheen) 72%, transparent), inset 0 -14px 34px -30px color-mix(in srgb, var(--tint-end) 20%, transparent);
@@ -1452,8 +1458,8 @@ tbody:has(> .queue-manager-row-selected) > .queue-row-continuation {
 	--wizard-footer-shadow: inset 0 1px 0 color-mix(in srgb, var(--sheen) 16%, transparent), inset 0 18px 42px -34px color-mix(in srgb, var(--tint-start) 18%, transparent), 0 -18px 42px -32px color-mix(in srgb, var(--shade) 92%, transparent);
 	--wizard-summary-sheen: linear-gradient(110deg, color-mix(in srgb, var(--sheen) 12%, transparent), transparent 34%), radial-gradient(90% 130% at 100% 120%, color-mix(in srgb, var(--tint-end) 14%, transparent), transparent 58%);
 	--wizard-summary-shadow: inset 0 1px 0 color-mix(in srgb, var(--sheen) 16%, transparent), inset 0 -22px 46px -34px color-mix(in srgb, var(--tint-end) 22%, transparent), 0 0 34px -22px var(--brand-glow);
-	--wizard-choice-fill: linear-gradient(180deg, color-mix(in srgb, var(--popover) 74%, transparent), color-mix(in srgb, var(--popover) 62%, transparent));
-	--wizard-choice-hover-fill: linear-gradient(180deg, color-mix(in srgb, var(--accent) 86%, transparent), color-mix(in srgb, var(--popover) 72%, transparent));
+	--wizard-choice-fill: linear-gradient(var(--card), var(--card));
+	--wizard-choice-hover-fill: linear-gradient(color-mix(in srgb, var(--card) 88%, var(--accent)), color-mix(in srgb, var(--card) 88%, var(--accent)));
 	--wizard-choice-shadow: inset 0 1px 0 color-mix(in srgb, var(--sheen) 12%, transparent), inset 0 -16px 36px -32px color-mix(in srgb, var(--tint-end) 16%, transparent);
 	--wizard-choice-hover-shadow: inset 0 1px 0 color-mix(in srgb, var(--sheen) 16%, transparent), inset 0 -18px 40px -32px color-mix(in srgb, var(--tint-end) 22%, transparent), 0 0 24px -18px var(--brand-glow);
 	--wizard-choice-selected-shadow: inset 0 1px 0 color-mix(in srgb, var(--sheen) 18%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--sheen) 12%, transparent), 0 0 30px -18px var(--brand-glow);

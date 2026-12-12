@@ -1,6 +1,7 @@
 import {useEffect, useState, type ReactNode} from 'react'
 import {useAppStore} from '../../store/useAppStore.js'
 import {useTranslation} from 'react-i18next'
+import {Plus} from 'lucide-react'
 import {downloadProfileRefFor} from '@shared/downloadProfiles.js'
 import type {DownloadProfile} from '@shared/types.js'
 import {cn} from '@renderer/lib/utils.js'
@@ -15,8 +16,7 @@ import {QueueManagerTab} from '../queue/QueueManagerTab.js'
 import {ExploreTab} from '../explore/ExploreTab.js'
 import {isProfilesTab, selectProfilesTab, useProfilesTabRoute, useQueueTabSummary, type ProfilesTab} from './homeTabRoute.js'
 import {browserMockBulkInitialRaw, useCopiedLinkIntake} from './downloadHomeIntake.js'
-import {buildDownloadProfileActionModel} from './downloadProfileActions.js'
-import {pinnedProfileOptions, togglePinnedProfile} from './pinnedProfiles.js'
+import {usePinnedProfiles} from './usePinnedProfiles.js'
 import {ProfileEditorDialog} from './ProfileEditorDialog.js'
 import {useProfileEditor} from './useProfileEditor.js'
 import {TopBar} from '../layout/TopBar.js'
@@ -43,22 +43,16 @@ export function DownloadProfilesHome(): ReactNode {
 	const {queueCount} = useQueueTabSummary()
 	// A batch is lines in the deck's own field now, so a scenario that used to
 	// raise the bulk dialog seeds that field instead.
-	const setPinnedDownloadProfiles = useAppStore(state => state.setPinnedDownloadProfiles)
-	const model = buildDownloadProfileActionModel(profilesPrefs)
+	const pins = usePinnedProfiles()
+	const resetDownloadProfileOrder = useAppStore(state => state.resetDownloadProfileOrder)
 
-	// Pinning writes the list the URL screen reads. With nothing pinned yet the
-	// screen shows the first few profiles, so the first pin starts from those
-	// rather than from an empty strip.
-	function togglePinned(id: string): void {
-		const fallback = pinnedProfileOptions(profilesPrefs, model.options).map(option => option.profile.id)
-		void setPinnedDownloadProfiles(togglePinnedProfile(profilesPrefs, id, fallback))
-	}
-
+	// A copied link the deck is offering, rather than pasting over what is there.
+	const [offeredLink, setOfferedLink] = useState<string | null>(null)
 	const [mockBulkRaw] = useState(() => browserMockBulkInitialRaw(initialBrowserMockScenario))
 	useEffect(() => {
 		if (mockBulkRaw) setWizardUrl(mockBulkRaw)
 	}, [mockBulkRaw, setWizardUrl])
-	useCopiedLinkIntake({bulkOpen: false, downloadTabActive: activeTab === 'download', setWizardUrl})
+	useCopiedLinkIntake({bulkOpen: false, downloadTabActive: activeTab === 'download', setWizardUrl, onOffer: setOfferedLink})
 	const editor = useProfileEditor({initialBrowserMockScenario, profilesPrefs, removeDownloadProfile})
 	const {openEditor} = editor
 	// Settings' search lives up here because the box it types into is in the top
@@ -77,11 +71,21 @@ export function DownloadProfilesHome(): ReactNode {
 	return (
 		<div className="wizard-step flex min-h-0 w-full flex-1 flex-col" data-testid="download-profiles-home">
 			<TopBar
-				heading={activeTab === 'download' ? t('wizard.url.deck.title') : t(HOME_TAB_TITLE[activeTab])}
-				count={activeTab === 'download' ? t('wizard.url.deck.ready') : activeTab === 'queue' && queueCount > 0 ? queueCount : undefined}
+				heading={activeTab === 'download' ? t('wizard.url.deck.title') : activeTab === 'profiles' ? t('wizard.url.profile.panelTitle') : t(HOME_TAB_TITLE[activeTab])}
+				count={activeTab === 'download' ? t('wizard.url.deck.ready') : activeTab === 'profiles' ? t('wizard.url.profile.visibleBadge', {visible: profiles.filter(profile => profile.enabled).length, pinned: pins.count}) : activeTab === 'queue' && queueCount > 0 ? queueCount : undefined}
 				actions={
 					activeTab === 'settings' ? (
 						<SettingsTopActions query={settingsQuery} onQueryChange={setSettingsQuery} />
+					) : activeTab === 'profiles' ? (
+						<span className="flex items-center gap-2">
+							<Button type="button" variant="outline" size="sm" onClick={() => void resetDownloadProfileOrder()} data-testid="profiles-reset-order">
+								{t('wizard.url.profile.resetOrder')}
+							</Button>
+							<Button type="button" variant="glow" size="sm" onClick={() => editor.openEditor(null)} data-testid="profiles-new-profile">
+								<Plus data-icon="inline-start" />
+								{t('wizard.url.profile.newProfile')}
+							</Button>
+						</span>
 					) : activeTab === 'download' ? (
 						<Button type="button" variant="outline" size="sm" onClick={manageProfiles} className="rounded-full text-deck-micro font-semibold" data-testid="deck-switch-profile">
 							{t('wizard.url.deck.switchProfile')}
@@ -96,7 +100,7 @@ export function DownloadProfilesHome(): ReactNode {
 				<Tabs orientation="vertical" value={activeTab} onValueChange={handleTabChange} className="flex min-h-0 w-full flex-1 gap-0">
 					<div data-testid="home-content" className={cn('mx-auto flex min-h-0 w-full min-w-0 flex-col gap-4', TAB_MAX_WIDTH[activeTab], FILLS_HEIGHT.has(activeTab) && 'flex-1', activeTab === 'download' ? 'px-0 pb-0' : cn('px-6', compact ? 'pb-2' : 'pb-5'))}>
 						<TabsContent value="download" className="flex min-h-0 flex-1 flex-col">
-							<DownloadTabPanel view={view} onEditProfile={openEditor} onManageProfiles={manageProfiles} />
+							<DownloadTabPanel view={view} onEditProfile={openEditor} onManageProfiles={manageProfiles} offeredLink={offeredLink} onOfferedLink={setOfferedLink} onOpenQueue={() => selectProfilesTab('queue')} />
 						</TabsContent>
 
 						{exploreEnabled ? (
@@ -111,13 +115,15 @@ export function DownloadProfilesHome(): ReactNode {
 
 						<TabsContent value="profiles">
 							<ProfilesManageTab
+								onReorderPinned={pins.reorder}
+								onPreviewUrl={() => selectProfilesTab('download')}
 								activeProfile={activeProfile}
 								onEdit={openEditor}
 								onMove={(id, targetId) => void moveDownloadProfile(id, targetId)}
 								onPick={activateProfile}
 								onRemove={profile => void removeDownloadProfile(profile.id)}
 								onToggleEnabled={(id, enabled) => void setDownloadProfileEnabled(id, enabled)}
-								onTogglePinned={togglePinned}
+								onTogglePinned={pins.toggle}
 								profiles={profiles}
 								profilesPrefs={profilesPrefs}
 							/>
@@ -139,14 +145,17 @@ interface DownloadTabPanelProps {
 	view: DownloadHomeView
 	onEditProfile: (profile: DownloadProfile | null) => void
 	onManageProfiles: () => void
+	offeredLink: string | null
+	onOfferedLink: (url: string | null) => void
+	onOpenQueue: () => void
 }
 
 // The URL tab: paste a link, then download it with the active profile, review
 // it in the wizard, or open the bulk dialog.
-function DownloadTabPanel({view, onEditProfile, onManageProfiles}: DownloadTabPanelProps): ReactNode {
+function DownloadTabPanel({view, onEditProfile, onManageProfiles, offeredLink, onOfferedLink, onOpenQueue}: DownloadTabPanelProps): ReactNode {
 	return (
 		<div className="flex h-full min-h-0 flex-col" data-testid="profiles-download-panel">
-			<UrlStreamDeck view={view} onEditProfile={onEditProfile} onManageProfiles={onManageProfiles} />
+			<UrlStreamDeck view={view} onEditProfile={onEditProfile} onManageProfiles={onManageProfiles} offeredLink={offeredLink} onOfferedLink={onOfferedLink} onOpenQueue={onOpenQueue} />
 		</div>
 	)
 }

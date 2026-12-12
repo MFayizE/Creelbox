@@ -202,7 +202,7 @@ describe('subtitles-only batch review', () => {
 		const rows = multiProfileBreakdown(
 			state({
 				multiProfileMode: true,
-				settings: {common: {defaultOutputDir: '/downloads', rememberLastOutputDir: false, clipboardWatchEnabled: false, hotkeyEnabled: false}, playlist: {}, profiles: {active: {kind: 'builtin', id: 'balanced'}, custom: [lectures], overrides: [], enabledOverrides: {}}},
+				settings: {common: {defaultOutputDir: '/downloads', rememberLastOutputDir: false, clipboardAutoDownload: false, clipboardWatchEnabled: false, hotkeyEnabled: false}, playlist: {}, profiles: {active: {kind: 'builtin', id: 'balanced'}, custom: [lectures], overrides: [], enabledOverrides: {}}},
 				playlistProfileAssignments: {a: {kind: 'custom', id: 'lectures'}}
 			})
 		)

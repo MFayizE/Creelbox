@@ -78,6 +78,7 @@ export function defaultAppSettings(downloadsDir: string): AppSettings {
 		common: {
 			defaultOutputDir: downloadsDir,
 			rememberLastOutputDir: true,
+			clipboardAutoDownload: false,
 			networkPacingPreset: 'balanced',
 			clipboardWatchEnabled: true,
 			hotkeyEnabled: DEFAULTS.hotkeyEnabled,

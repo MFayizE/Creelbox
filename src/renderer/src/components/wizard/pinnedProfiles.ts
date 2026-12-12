@@ -35,3 +35,16 @@ export function togglePinnedProfile(prefs: DownloadProfilesPrefs | undefined, pr
 	const current = prefs?.pinned ?? [...fallback]
 	return current.includes(profileId) ? current.filter(id => id !== profileId) : [...current, profileId]
 }
+
+// Moving a pin moves it against the pins the screen is showing, then keeps
+// whatever waits past the strip in the order it was pinned.
+export function reorderPinnedProfiles(prefs: DownloadProfilesPrefs | undefined, shown: readonly string[], id: string, targetId: string): string[] {
+	const from = shown.indexOf(id)
+	const to = shown.indexOf(targetId)
+	if (from === -1 || to === -1 || from === to) return [...(prefs?.pinned ?? shown)]
+	const next = [...shown]
+	next.splice(from, 1)
+	next.splice(to, 0, id)
+	const waiting = (prefs?.pinned ?? []).filter(pin => !shown.includes(pin))
+	return [...next, ...waiting]
+}

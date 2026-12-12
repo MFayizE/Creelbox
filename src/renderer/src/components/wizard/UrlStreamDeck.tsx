@@ -18,6 +18,9 @@ import {Hint} from '../shared/Hint.js'
 import {DEFAULT_FILENAME_TEMPLATE, renderFilenameTemplate, templateSite, type TemplateMetadata} from '@shared/filenameTemplate.js'
 import {buildBulkUrlPreview} from './bulkUrlPreview.js'
 import {pinnedProfileOptions} from './pinnedProfiles.js'
+import {profileSpecLabel} from './profileSpecLabel.js'
+import {ClipboardRadar} from './ClipboardRadar.js'
+import {DeckPullsTray} from './DeckPullsTray.js'
 import {UrlBatchList} from './UrlBatchList.js'
 import {UrlPeekCard} from './UrlPeekCard.js'
 import {buildDownloadProfileActionModel} from './downloadProfileActions.js'
@@ -41,12 +44,15 @@ interface UrlStreamDeckProps {
 	view: DownloadHomeView
 	onEditProfile: (profile: DownloadProfile | null) => void
 	onManageProfiles: () => void
+	offeredLink: string | null
+	onOfferedLink: (url: string | null) => void
+	onOpenQueue: () => void
 }
 
 // One deck down the middle of the canvas: what you pasted, what will happen to
 // it, and where it lands. A batch is the same deck with more lines in it, so
 // there is no second screen and no dialog for it.
-export function UrlStreamDeck({view, onEditProfile, onManageProfiles}: UrlStreamDeckProps): ReactNode {
+export function UrlStreamDeck({view, onEditProfile, onManageProfiles, offeredLink, onOfferedLink, onOpenQueue}: UrlStreamDeckProps): ReactNode {
 	const {t} = useTranslation()
 	const {activeProfile, activeProfileDestination, activeProfileDestinationDetailKey, hasInput, inputType, profilesPrefs, quickDownload, setActiveDownloadProfile, setWizardUrl, submitUrl, urlReady, wizardUrl} = view
 	const bulkQuickDownload = useAppStore(state => state.bulkQuickDownload)
@@ -54,6 +60,8 @@ export function UrlStreamDeck({view, onEditProfile, onManageProfiles}: UrlStream
 	const peekUrl = useAppStore(state => state.peekUrl)
 	const clearUrlPeek = useAppStore(state => state.clearUrlPeek)
 	const startBulkUrls = useAppStore(state => state.startBulkUrls)
+	const queue = useAppStore(state => state.queue)
+	const clearCompleted = useAppStore(state => state.clearCompleted)
 	const nameOf = useProfileDisplayName()
 	const model = buildDownloadProfileActionModel(profilesPrefs)
 	const inputRef = useRef<HTMLTextAreaElement>(null)
@@ -65,7 +73,10 @@ export function UrlStreamDeck({view, onEditProfile, onManageProfiles}: UrlStream
 	const preview = useMemo(() => buildBulkUrlPreview(wizardUrl), [wizardUrl])
 	const lines = wizardUrl.split('\n').filter(line => line.trim().length > 0)
 	// More than one link, however they were separated -- lines, commas, spaces.
-	const batch = lines.length > 1 || preview.accepted.length + preview.rejected.length > 1
+	// The deck follows what was pasted, and the tabs can also ask for a shape:
+	// Batch Paste opens the taller field before there is anything in it.
+	const [batchAsked, setBatchAsked] = useState(false)
+	const batch = batchAsked || lines.length > 1 || preview.accepted.length + preview.rejected.length > 1
 	const listKind = batch ? null : videoListKind(wizardUrl.trim())
 	const ready = batch ? preview.canConfirm : urlReady
 
@@ -172,6 +183,17 @@ export function UrlStreamDeck({view, onEditProfile, onManageProfiles}: UrlStream
 	return (
 		<div className="@container flex min-h-0 flex-1 flex-col items-center overflow-y-auto px-7 pb-8 pt-[26px]" data-testid="url-stream-deck">
 			<div className="my-auto flex w-full max-w-[52.5rem] flex-col gap-[18px]">
+				{/* A link copied elsewhere waits here until it is asked for. */}
+				{offeredLink === null ? null : (
+					<ClipboardRadar
+						url={offeredLink}
+						onUse={() => {
+							setWizardUrl(offeredLink)
+							onOfferedLink(null)
+						}}
+						onDismiss={() => onOfferedLink(null)}
+					/>
+				)}
 				<header className="flex flex-col gap-4 px-1 py-0.5 @3xl:flex-row @3xl:items-end @3xl:justify-between" data-testid="profiles-heading">
 					<div>
 						<h1 className="text-deck-hero font-extrabold ">
@@ -182,8 +204,8 @@ export function UrlStreamDeck({view, onEditProfile, onManageProfiles}: UrlStream
 						</p>
 					</div>
 					<div className="inline-flex w-fit shrink-0 gap-[2px] rounded-deck-control border border-border bg-card p-[3px]" role="tablist" aria-label={t('wizard.url.deck.modeLabel')} data-testid="deck-modes">
-						<ModeTab active={!batch} label={t('wizard.url.deck.modeSmart')} testId="deck-mode-smart" />
-						<ModeTab active={batch} label={t('wizard.url.deck.modeBatch')} testId="deck-mode-batch" />
+						<ModeTab active={!batch} label={t('wizard.url.deck.modeSmart')} onSelect={() => setBatchAsked(false)} testId="deck-mode-smart" />
+						<ModeTab active={batch} label={t('wizard.url.deck.modeBatch')} onSelect={() => setBatchAsked(true)} testId="deck-mode-batch" />
 					</div>
 				</header>
 
@@ -203,7 +225,7 @@ export function UrlStreamDeck({view, onEditProfile, onManageProfiles}: UrlStream
 							placeholder={batch ? t('wizard.url.deck.batchPlaceholder') : t('wizard.url.deck.placeholder')}
 							spellCheck={false}
 							aria-label={t('wizard.url.heading')}
-							className="max-h-40 min-h-9 flex-1 text-deck-lead font-medium"
+							className="max-h-40 min-h-[38px] flex-1 py-[7px] text-deck-lead font-medium"
 							data-testid="profiles-main-input"
 						/>
 						<span className="flex shrink-0 gap-1.5">
@@ -245,7 +267,7 @@ export function UrlStreamDeck({view, onEditProfile, onManageProfiles}: UrlStream
 												>
 													<ActiveProfileIcon profile={activeProfile} />
 													<span className="max-w-44 shrink-0 truncate">{profileName}</span>
-													<span className="hidden shrink-0 text-deck-micro font-medium text-subtle-foreground @xl:inline">{profileSpec(activeProfile, t)}</span>
+													<span className="hidden shrink-0 text-deck-micro font-medium text-subtle-foreground @xl:inline">{profileSpecLabel(activeProfile, t)}</span>
 													<ChevronDown aria-hidden className="size-3.5 text-subtle-foreground" />
 												</Button>
 											}
@@ -286,7 +308,7 @@ export function UrlStreamDeck({view, onEditProfile, onManageProfiles}: UrlStream
 										type="button"
 										variant="ghost"
 										onClick={() => onEditProfile(activeProfile)}
-										className="inline-flex min-w-0 items-center gap-1.5 rounded-deck-chip border border-transparent px-2.5 py-[7px] text-deck-meta font-medium text-muted-foreground transition-colors hover:border-border hover:text-foreground"
+										className="inline-flex min-w-0 shrink items-center gap-1.5 rounded-deck-chip border border-transparent px-2.5 py-[7px] text-deck-meta font-medium text-muted-foreground transition-colors hover:border-border hover:text-foreground"
 										data-testid="profiles-profile-destination"
 									>
 										<FolderOpen aria-hidden className="size-4 shrink-0" />
@@ -351,10 +373,12 @@ export function UrlStreamDeck({view, onEditProfile, onManageProfiles}: UrlStream
 					</div>
 					<div className="grid grid-cols-2 gap-2.5 @2xl:grid-cols-3 @4xl:grid-cols-5" data-testid="deck-profile-strip">
 						{pinned.map(option => (
-							<ProfileStripCard key={option.profile.id} profile={option.profile} current={option.current} name={nameOf(option.profile)} spec={profileSpec(option.profile, t)} onPick={() => void setActiveDownloadProfile(option.ref)} />
+							<ProfileStripCard key={option.profile.id} profile={option.profile} current={option.current} name={nameOf(option.profile)} spec={profileSpecLabel(option.profile, t)} onPick={() => void setActiveDownloadProfile(option.ref)} />
 						))}
 					</div>
 				</section>
+
+				<DeckPullsTray items={queue} onClearCompleted={() => void clearCompleted()} onOpenQueue={onOpenQueue} />
 
 				{/* What the next pull will produce, before it is asked for: the folder
 				    the active profile resolves to, and the file that lands in it. */}
@@ -379,12 +403,13 @@ function ActiveProfileIcon({profile}: {profile: DownloadProfile}): ReactNode {
 	return <Icon aria-hidden className="size-4 shrink-0 text-selected" />
 }
 
-function ModeTab({active, label, testId}: {active: boolean; label: string; testId: string}): ReactNode {
-	// Which shape the text already is, not a switch: the deck follows the lines.
+function ModeTab({active, label, onSelect, testId}: {active: boolean; label: string; onSelect: () => void; testId: string}): ReactNode {
+	// Both a reading and a control: it shows which shape the text already is,
+	// and asks for the other one when clicked.
 	return (
-		<span role="tab" aria-selected={active} className={cn('inline-flex items-center gap-1.5 rounded-deck-inner px-3 py-1.5 text-deck-meta font-semibold transition-colors', active ? 'bg-popover text-selected' : 'text-muted-foreground')} data-testid={testId}>
+		<Button type="button" variant="ghost" size="sm" role="tab" aria-selected={active} onClick={onSelect} className={cn('rounded-deck-inner px-3 py-1.5 text-deck-meta font-semibold transition-colors', active ? 'bg-popover text-selected' : 'text-muted-foreground')} data-testid={testId}>
 			{label}
-		</span>
+		</Button>
 	)
 }
 
@@ -412,21 +437,16 @@ function profileExtension(profile: DownloadProfile): string | undefined {
 	return profile.media.fileType === 'auto' ? undefined : profile.media.fileType
 }
 
-function profileSpec(profile: DownloadProfile, t: TFunction): string {
-	if (profile.media.kind === 'audio-only') return t('wizard.formats.kind.audio')
-	if (profile.media.kind === 'subtitles-only') return t('wizard.formats.kind.subtitles')
-	return profile.media.goal === 'smart-tv' ? t('wizard.profileEditor.goal.smartTv.tag') : t('wizard.profileEditor.goal.bestPicture.tag')
-}
-
 function ProfileStripCard({current, name, onPick, profile, spec}: {current: boolean; name: string; onPick: () => void; profile: DownloadProfile; spec: string}): ReactNode {
 	const Icon = PROFILE_ICONS[profile.icon]
 	return (
 		<Button
 			type="button"
 			variant="ghost"
+			size="card"
 			aria-pressed={current}
 			onClick={onPick}
-			className={cn('relative flex flex-col gap-2 rounded-deck-tile border p-[13px] text-left transition-all hover:-translate-y-px', current ? 'border-primary bg-accent shadow-accent-soft' : 'border-border bg-card hover:border-border-strong')}
+			className={cn('relative rounded-deck-tile border transition-all hover:-translate-y-px', current ? 'card-active-fill border-primary shadow-accent-soft' : 'border-border bg-card hover:border-border-strong')}
 			data-testid={`deck-profile-${profile.id}`}
 		>
 			<span className="flex items-center justify-between">

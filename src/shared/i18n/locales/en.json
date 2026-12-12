@@ -159,6 +159,10 @@
 			"addressAria": "Address",
 			"addressPlaceholder": "Search {{engine}} or open any site (Vimeo, Instagram…)",
 			"aria": "Explore browser controls",
+			"autoDownload": {
+				"aria": "Auto-download copied links",
+				"hint": "Auto-download copied links with {{profileName}}"
+			},
 			"back": "Back",
 			"compactLayout": "Compact layout",
 			"download": "Download",
@@ -1363,7 +1367,6 @@
 			"action": {
 				"changeGlobalShort": "Change global",
 				"chooseFolder": "Choose destination folder",
-				"chooseIcon": "Choose profile icon",
 				"removeLanguage": "Remove {{code}}",
 				"reset": "Reset profile",
 				"resetDisabledHint": "This profile already uses built-in settings",
@@ -1403,6 +1406,7 @@
 			},
 			"dialogDescription": "One reusable setup for Quick Download, Bulk URLs, and playlists.",
 			"dialogTitle": "Download Profile",
+			"dialogTitleNamed": "Edit profile — {{profileName}}",
 			"error": {
 				"changeGlobalDestination": "Could not change global destination.",
 				"folderPicker": "Could not open folder picker. Enter a path manually.",
@@ -1415,10 +1419,11 @@
 				"goal": "Optimize for",
 				"icon": "Profile icon",
 				"languages": "Languages",
-				"name": "Profile name",
 				"nameAndIcon": "Profile name and icon",
 				"nativeAudio": "Native audio",
 				"overridePath": "Profile override path",
+				"pinToUrl": "Pin to URL quick profiles",
+				"pinToUrlHint": "Show in the 1-click switch bar on the URL screen (max {{count}})",
 				"quality": "Quality",
 				"resolution": "Resolution",
 				"source": "Source",
@@ -1671,10 +1676,8 @@
 				},
 				"noLink": "No link in the clipboard",
 				"readFailed": "Couldn't read the clipboard — paste the link into the field instead",
-				"replacedLink": "Replaced with copied link",
 				"toggle": "Watch clipboard",
-				"toggleDescription": "Auto-fill the URL field when you copy a video link.",
-				"undo": "Undo"
+				"toggleDescription": "Auto-fill the URL field when you copy a video link."
 			},
 			"closeToTray": {
 				"toggle": "Hide to tray on close",
@@ -1731,6 +1734,9 @@
 				"batchReady_other": "Ready {{count}} URLs",
 				"batchRemove": "Remove {{url}}",
 				"batchScope": "Applies the active profile to every item",
+				"clipboardDismiss": "Dismiss",
+				"clipboardTitle": "Link on clipboard",
+				"clipboardUse": "Use link",
 				"dedupe_one": "{{count}} duplicate cleaned",
 				"dedupe_other": "{{count}} duplicates cleaned",
 				"headingAccent": "pull it clean.",
@@ -1747,9 +1753,13 @@
 				"peekSizeApprox": "~{{size}} est.",
 				"peekWillPull": "Will pull: {{what}}",
 				"pinnedDockCount": "{{used}} / {{total}} pinned",
-				"pinnedDockMeta": "Pin any profile below to put it here",
+				"pinnedDockMeta": "Drag cards here to reorder • Click pin on any profile below",
 				"pinnedDockTitle": "URL quick profiles — 1-click switch",
 				"placeholder": "Paste any URL — or multiple links (one per line)…",
+				"pullsClear": "Clear completed",
+				"pullsMore_one": "{{count}} more in Downloads",
+				"pullsMore_other": "{{count}} more in Downloads",
+				"pullsTitle": "Active & recent pulls",
 				"quickProfiles": "Quick profiles — 1-click switch",
 				"ready": "YouTube & 2,000+ sites ready",
 				"subtitle": "Paste a single video, playlist, or multiple URLs — Creelbox adapts automatically.",
@@ -1860,8 +1870,7 @@
 				}
 			},
 			"openedLink": {
-				"added": "Link opened in Creelbox",
-				"replaced": "Replaced with the link opened in Creelbox"
+				"added": "Link opened in Creelbox"
 			},
 			"pasteLink": "Paste link",
 			"playlistProbeLimit": {
@@ -1900,11 +1909,13 @@
 				"to": "to"
 			},
 			"profile": {
+				"active": "Active",
 				"activeLabel": "Active profile",
 				"badgeBuiltIn": "Built-in",
 				"badgeCustom": "Custom",
 				"badgeDisabled": "Hidden",
 				"badgeModified": "Modified",
+				"builtin": "Built-in",
 				"builtinName": {
 					"audio-only": "Audio only",
 					"balanced": "Balanced 720p",
@@ -1921,6 +1932,11 @@
 					"subtitles-only": "Subtitles only"
 				},
 				"changeGlobalDestination": "Change global destination",
+				"custom": "Custom",
+				"density": {
+					"grid": "Grid view",
+					"list": "Compact list"
+				},
 				"destinationDetail": {
 					"global": "Using global destination",
 					"globalSubfolder": "Using global destination + profile subfolder",
@@ -1931,12 +1947,24 @@
 				"destinationFallback": "Destination",
 				"edit": "Edit",
 				"editActive": "Edit active profile",
-				"enableHint": "Hidden profiles stay here but disappear from every profile picker.",
 				"enableToggleAria": "Show profile in pickers: {{profileName}}",
+				"filter": {
+					"all": "All",
+					"pinned": "Pinned to URL",
+					"video": "Video",
+					"audio": "Audio & subs",
+					"custom": "Custom",
+					"hidden": "Hidden"
+				},
+				"hidden": "Hidden",
+				"hiddenToggle": "Hidden",
 				"lastEnabledHint": "Keep at least one profile available.",
+				"libraryEmpty": "No profile matches that.",
+				"libraryEmptyClear": "Clear search and filter",
 				"manageProfiles": "Manage profiles",
 				"menuDescription": "Change the active profile for Quick Download, Bulk URLs, and playlists.",
 				"menuTitle": "Switch profile",
+				"modified": "Modified",
 				"movableProfile": "movable profile",
 				"moveCancelled": "Move cancelled. {{profileName}} stays in position {{position}} of {{count}}.",
 				"moveDropped": "Dropped {{profileName}} in position {{position}} of {{count}}.",
@@ -1946,19 +1974,24 @@
 				"movePickedUp": "Picked up {{profileName}}. It is in position {{position}} of {{count}}.",
 				"newProfile": "New profile",
 				"outputMissing": "This profile saves to a folder that isn't set. Choose a folder in the profile, or set it back to the default.",
-				"panelDescription": "Create, select, edit, or remove reusable download setups.",
 				"panelTitle": "Download Profiles",
-				"pin": "Pin to URL",
 				"pinAria": "Pin {{profileName}} to the URL screen",
 				"pinnedFull": "The URL screen shows {{count}} at a time. Pin more and they wait for a free slot.",
+				"previewOnUrl": "Preview on URL screen",
 				"remove": "Remove",
-				"reorderHint": "Drag a profile to move it. Every profile picker follows this order.",
 				"reset": "Reset",
+				"resetOrder": "Reset order",
 				"savesTo": "Saves to",
+				"searchLabel": "Search profiles",
+				"searchPlaceholder": "Search profiles, 4K, H.264…",
+				"selected": "Selected",
 				"switchAria": "Switch download profile: {{profileName}}",
 				"switchTitle": "Switch download profile",
-				"unpin": "Unpin from URL",
-				"unpinAria": "Unpin {{profileName}} from the URL screen"
+				"unpinAria": "Unpin {{profileName}} from the URL screen",
+				"urlSlot": "URL #{{index}}",
+				"use": "Use",
+				"visible": "Visible",
+				"visibleBadge": "{{visible}} visible • {{pinned}} pinned to URL"
 			},
 			"proxy": {
 				"clear": "Clear",

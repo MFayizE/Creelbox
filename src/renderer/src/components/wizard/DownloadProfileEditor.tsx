@@ -1,5 +1,6 @@
 import {useRef, useState, type ReactNode} from 'react'
 import {useTranslation} from 'react-i18next'
+import {useProfileDisplayName} from '@renderer/lib/profileName.js'
 import {RotateCcw} from 'lucide-react'
 import {DEFAULTS} from '@shared/constants.js'
 import type {CommonSettings, DownloadProfile, HdrSetting, NativeAudioPreference} from '@shared/types.js'
@@ -34,6 +35,10 @@ interface DownloadProfileEditorProps {
 	onSave?: (profile: DownloadProfile) => void | Promise<void>
 	open: boolean
 	resetProfile?: ResetProfileAction
+	// Whether this profile sits in the URL screen's strip, and how to put it
+	// there or take it out. Absent while a profile is still being created.
+	pinned?: boolean
+	onTogglePinned?: (id: string) => void
 }
 
 function createProfileId(): string {
@@ -120,11 +125,19 @@ export function DownloadProfileEditor({
 	onOpenChange,
 	onSave,
 	open,
-	resetProfile
+	resetProfile,
+	pinned = false,
+	onTogglePinned
 }: DownloadProfileEditorProps): ReactNode {
 	const {t, i18n} = useTranslation()
+	const profileDisplayName = useProfileDisplayName()
 	const [draft, setDraft] = useState(() => createDownloadProfileDraft(initialProfile, {fallbackName: t('wizard.profileEditor.defaultName'), subtitleLanguage: subtitleCodeForLanguage(i18n.language)}))
-	const [profileIconPickerOpen, setProfileIconPickerOpen] = useState(false)
+	const profileIdForPin = draft.profileId
+	// The same name the field shows: what the user typed, else the built-in's
+	// own name from the catalogue, else the name a new profile would save under.
+	const typedName = draft.profileName?.trim() ?? ''
+	const catalogueName = initialProfile ? profileDisplayName(initialProfile) : ''
+	const editorTitleName = typedName !== '' ? typedName : catalogueName !== '' ? catalogueName : draft.fallbackName
 	const validation = validateDownloadProfileDraft(draft)
 	const {subfolderInvalid, filenameTemplateError, subtitleLanguagesMissing} = validation
 
@@ -141,7 +154,7 @@ export function DownloadProfileEditor({
 			    the screen behind is using, and that screen stays in view. */}
 			<SheetContent className="gap-0" data-testid="profiles-editor-dialog">
 				<SheetHeader>
-					<SheetTitle>{t('wizard.profileEditor.dialogTitle')}</SheetTitle>
+					<SheetTitle>{initialProfile ? t('wizard.profileEditor.dialogTitleNamed', {profileName: editorTitleName}) : t('wizard.profileEditor.dialogTitle')}</SheetTitle>
 					<SheetDescription>{t('wizard.profileEditor.dialogDescription')}</SheetDescription>
 				</SheetHeader>
 				<ScrollArea className="min-h-0 flex-1">
@@ -152,7 +165,7 @@ export function DownloadProfileEditor({
 							</Alert>
 						) : null}
 						<div className="flex flex-col gap-3">
-							<ProfileIdentityPanel profileId={draft.profileId} profileName={draft.profileName} fallbackName={draft.fallbackName} profileIcon={draft.profileIcon} iconPickerOpen={profileIconPickerOpen} onIconPickerOpenChange={setProfileIconPickerOpen} onAction={updateDraft} />
+							<ProfileIdentityPanel profileId={draft.profileId} profileName={draft.profileName} fallbackName={draft.fallbackName} profileIcon={draft.profileIcon} pinned={pinned} onTogglePinned={profileIdForPin === null || !onTogglePinned ? undefined : () => onTogglePinned(profileIdForPin)} onAction={updateDraft} />
 
 							<ProfileDownloadTypePanel mediaMode={draft.mediaMode} onAction={updateDraft} />
 
