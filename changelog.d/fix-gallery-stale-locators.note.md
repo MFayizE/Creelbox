@@ -1,0 +1,1 @@
+The scenario-gallery browser tests follow the screens as they are now: the retired backdrop preview no longer has a test of its own, and the audio assertions read the format table instead of the chips it replaced.
