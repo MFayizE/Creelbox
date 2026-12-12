@@ -1194,6 +1194,10 @@ tbody:has(> .queue-manager-row-selected) > .queue-row-continuation {
 	--radius-2xl: calc(var(--radius) * 1.8);
 	--radius-3xl: calc(var(--radius) * 2.2);
 	--radius-4xl: calc(var(--radius) * 2.6);
+	/* The rail's destination square, which the design sheet draws at 11px --
+	   between `md` and `lg` on the scale above, and a shape of its own rather
+	   than a one-off number in a class. */
+	--radius-rail: 11px;
 }
 
 /* ── Per-scheme tokens. Two kinds live here, never style contract tokens:

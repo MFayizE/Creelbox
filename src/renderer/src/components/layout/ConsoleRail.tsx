@@ -35,7 +35,7 @@ const QUEUE_TAB_TIP_VISIBLE_MS = 5_000
 // Selection and focus each draw a ring about 3px beyond the box, arrow keys can
 // put the two on neighbours, and the spacing test asks for 8px of clear air
 // between painted edges.
-const RAIL_BUTTON = 'relative size-[42px] shrink-0 flex-none grid place-items-center rounded-[11px] border-0 bg-transparent text-muted-foreground cursor-pointer [&_svg]:size-5'
+const RAIL_BUTTON = 'relative size-[42px] shrink-0 flex-none grid place-items-center rounded-rail border-0 bg-transparent text-muted-foreground cursor-pointer [&_svg]:size-5'
 
 export interface ConsoleRailProps {
 	activeTab: ProfilesTab
