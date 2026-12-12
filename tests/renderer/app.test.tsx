@@ -62,13 +62,13 @@ describe('App renderer', () => {
 		expect(await screen.findByTestId('profiles-main-input')).toBeInTheDocument()
 	})
 
-	it('shows the action rows by name and by what each does', async () => {
+	it('shows the action rows by name, with what each does spoken', async () => {
 		render(<App />)
 
 		const interactive = await screen.findByTestId('profiles-interactive-download')
 		const bulk = screen.getByTestId('profiles-bulk-urls')
-		expect(interactive.textContent).toBe('Interactive DownloadStep-by-step wizard. Choose format, quality, and more.')
-		expect(bulk.textContent).toBe('Bulk URLsAdd and queue multiple URLs.')
+		expect(interactive.textContent).toBe('Interactive Download')
+		expect(bulk.textContent).toBe('Bulk URLs')
 		expect(interactive).toHaveAttribute('aria-description', 'Step-by-step wizard. Choose format, quality, and more.')
 		expect(bulk).toHaveAttribute('aria-description', 'Add and queue multiple URLs.')
 

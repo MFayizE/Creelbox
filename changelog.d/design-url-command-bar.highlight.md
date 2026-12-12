@@ -1,0 +1,1 @@
+The URL screen is built around one line: paste a link and the action sits inside the field with it. What the link is, which profile takes it and where it saves read as a single row beneath, and the two other ways in are text rather than tiles.

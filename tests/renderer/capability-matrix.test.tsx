@@ -17,7 +17,7 @@ describe('DownloadProfilesHome action rows', () => {
 		vi.clearAllMocks()
 	})
 
-	it('keeps the URL tab and its secondary actions compact on wide windows', () => {
+	it('keeps the URL tab and its secondary actions to the reading width', () => {
 		render(
 			<TooltipProvider>
 				<StepUrlInput />
@@ -26,12 +26,16 @@ describe('DownloadProfilesHome action rows', () => {
 
 		const actionRows = screen.getByTestId('profiles-action-rows')
 
-		// The tab keeps the wizard's reading width, so the two rows share it evenly.
-		// The width is the column beside the rail, not the whole home: the rail is
-		// flush to the window edge and sits outside what gets centred.
+		// The tab keeps the wizard's reading width. The width is the column beside
+		// the rail, not the whole home: the rail is flush to the window edge and
+		// sits outside what gets centred.
 		expect(screen.getByTestId('home-content')).toHaveClass('max-w-6xl')
-		expect(actionRows).toHaveClass('w-full')
-		expect(actionRows).toHaveClass('@md:grid-cols-2')
+		// The two secondary ways in are text under the link bar, centred with it
+		// and wrapping when they must, rather than a pair of full-width tiles.
+		expect(actionRows).toHaveClass('justify-center')
+		expect(actionRows).toHaveClass('flex-wrap')
+		expect(actionRows).not.toHaveClass('w-full')
+		expect(screen.getByTestId('url-command-bar')).toHaveClass('max-w-2xl')
 	})
 
 	it('keeps static supported-site proof out of the main URL workflow', () => {
