@@ -50,7 +50,7 @@ describe('profile editor copy', () => {
 	})
 
 	it.each([
-		['a video profile', customProfile('balanced'), ['profiles-editor-video-resolution', 'profiles-editor-video-file-type', 'profiles-editor-video-codec', 'profiles-editor-hdr', 'profiles-editor-ai-upscaled', 'profiles-editor-native-audio', 'profiles-editor-subtitle-source']],
+		['a video profile', customProfile('balanced'), ['profiles-editor-video-file-type', 'profiles-editor-video-codec', 'profiles-editor-hdr', 'profiles-editor-ai-upscaled', 'profiles-editor-native-audio', 'profiles-editor-subtitle-source']],
 		['an audio profile', customProfile('audio-only', {media: {kind: 'audio-only', audio: {format: 'mp3', bitrateKbps: 192}}}), ['profiles-editor-audio-format', 'profiles-editor-audio-quality']]
 	])('translates the menus of %s', async (_case, profile, selects) => {
 		const body = await renderEditor({...profile, subtitles: {...profile.subtitles, enabled: true, languages: ['en']}})

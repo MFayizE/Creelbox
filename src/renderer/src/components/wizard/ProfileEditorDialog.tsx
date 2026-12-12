@@ -4,6 +4,7 @@ import {useAppStore} from '../../store/useAppStore.js'
 import type {DownloadHomeView} from '../../store/downloadHomeView.js'
 import {Spinner} from '../ui/spinner.js'
 import type {ProfileEditorState} from './useProfileEditor.js'
+import {usePinnedProfiles} from './usePinnedProfiles.js'
 
 const DownloadProfileEditor = lazy(() => import('./DownloadProfileEditor.js').then(module => ({default: module.DownloadProfileEditor})))
 
@@ -16,6 +17,7 @@ export function ProfileEditorDialog({editor, view}: ProfileEditorDialogProps): R
 	const {t} = useTranslation()
 	const nativeAudioPreference = useAppStore(state => state.settings?.common?.nativeAudioPreference)
 	const hdrPreference = useAppStore(state => state.settings?.common?.hdrPreference)
+	const pins = usePinnedProfiles()
 	if (!editor.editorOpen) return null
 	const sessionId = editor.editorSessionId
 	return (
@@ -42,6 +44,8 @@ export function ProfileEditorDialog({editor, view}: ProfileEditorDialogProps): R
 					if (!(await view.saveDownloadProfile(profile))) throw new Error('Profile settings were not saved')
 				}}
 				resetProfile={editor.editorResetProfile}
+				pinned={editor.editingProfile ? pins.isPinned(editor.editingProfile.id) : false}
+				onTogglePinned={pins.toggle}
 			/>
 		</Suspense>
 	)

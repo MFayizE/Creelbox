@@ -13,7 +13,7 @@ interface RectSnapshot {
 }
 
 // A card shows a profile's name only; what it downloads is in a hint beside the card.
-const PROFILE_LAYOUT_PARTS = ['card', 'picker', 'summary', 'title-row', 'title', 'actions', 'check'] as const
+const PROFILE_LAYOUT_PARTS = ['card', 'picker', 'title', 'spec', 'slot', 'edit'] as const
 type ProfileLayoutPart = (typeof PROFILE_LAYOUT_PARTS)[number]
 type ProfileLayoutSnapshot = Record<ProfileLayoutPart, RectSnapshot>
 

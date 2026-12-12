@@ -57,7 +57,6 @@ export type {
 	BulkMetadataStatus,
 	BulkMetadataItemStatus,
 	BulkMetadataCancelReason,
-	BulkUrlRejectReason,
 	RuntimeBinaryId,
 	RuntimeBinaryChannel,
 	RuntimeBinaryProvider,
@@ -122,6 +121,8 @@ export type ProbeError = {kind: 'ytdlp'; error: LocalizedError; auth?: JobAuth} 
 export interface CommonSettings {
 	defaultOutputDir: string
 	rememberLastOutputDir: boolean
+	// Start a copied link downloading on its own, with the active profile.
+	clipboardAutoDownload: boolean
 	lastSubfolderEnabled?: boolean
 	lastSubfolder?: string
 	// UTC days (YYYY-MM-DD) of the first and last anonymous heartbeat: the last

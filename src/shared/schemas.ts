@@ -294,7 +294,11 @@ export const downloadProfilesPrefsSchema = z.object({
 	enabledOverrides: z.record(z.string(), z.boolean()).default({}),
 	// The user's order for every profile list, built-ins and custom mixed, by id.
 	// Absent = never reordered: built-ins first, then custom profiles.
-	order: z.array(z.string()).optional()
+	order: z.array(z.string()).optional(),
+	// The profiles the URL screen keeps one click away, in the order they sit
+	// there. Absent = never pinned anything, and the screen falls back to the
+	// first few in `order`, so the strip is never empty on a fresh install.
+	pinned: z.array(z.string()).optional()
 })
 export type DownloadProfilesPrefs = z.infer<typeof downloadProfilesPrefsSchema>
 
@@ -646,22 +650,6 @@ export const resumeSchema = z.object({jobId: z.string().min(1)})
 // applies `nonEmpty(value.trim())` so empty / whitespace yields no flag.
 export const limitRateSchema = z.string().regex(/^(|\s*|\d+(\.\d+)?[KM])$/i, 'Use a number followed by K or M (e.g. 500K, 1.5M)')
 
-// What the native application menu asks the renderer to do. The renderer owns
-// UI state, so a menu pick is a request, applied through the same store actions
-// as the footer controls. A speed limit left out means no limit.
-export const menuActionSchema = z.discriminatedUnion('kind', [
-	z.object({kind: z.literal('about')}),
-	z.object({kind: z.literal('share')}),
-	z.object({kind: z.literal('feedback')}),
-	z.object({kind: z.literal('settings')}),
-	z.object({kind: z.literal('logs')}),
-	z.object({kind: z.literal('diagnostics')}),
-	z.object({kind: z.literal('speedLimit'), limitRate: limitRateSchema.optional()}),
-	z.object({kind: z.literal('theme'), theme: uiThemeSchema}),
-	z.object({kind: z.literal('language'), language: supportedLangSchema})
-])
-export type MenuAction = z.infer<typeof menuActionSchema>
-
 const commonPathsSchema = z.object({downloads: z.string().nullable(), videos: z.string().nullable(), desktop: z.string().nullable(), music: z.string().nullable(), documents: z.string().nullable(), pictures: z.string().nullable(), home: z.string().nullable()})
 
 const binaryOverridesSchema = z.object({ytDlp: z.string().min(1).optional(), ffmpeg: z.string().min(1).optional(), ffprobe: z.string().min(1).optional()}).partial()
@@ -669,6 +657,9 @@ const binaryOverridesSchema = z.object({ytDlp: z.string().min(1).optional(), ffm
 const commonSettingsSchema = z.object({
 	defaultOutputDir: z.string().min(1),
 	rememberLastOutputDir: z.boolean(),
+	// Start a copied link downloading on its own, with whichever profile is
+	// active. Off by default: a copy is not a request to download.
+	clipboardAutoDownload: z.boolean(),
 	lastSubfolderEnabled: z.boolean().optional(),
 	lastSubfolder: subfolderNameSchema.optional(),
 	// Lenient on read: a malformed value only means "not sent today" or "age
@@ -776,7 +767,14 @@ const commonSettingsPatchSchema = commonSettingsSchema
 // doesn't actually distinguish from undefined.
 const playlistPrefsPatchSchema = z.object({lastPlaylistSelection: playlistSelectionSchema.optional()})
 
-const downloadProfilesPrefsPatchSchema = z.object({active: downloadProfileRefSchema.optional(), custom: z.array(customDownloadProfileSchema).optional(), overrides: z.array(downloadProfileSchema).optional(), enabledOverrides: z.record(z.string(), z.boolean()).optional(), order: z.array(z.string()).optional()})
+const downloadProfilesPrefsPatchSchema = z.object({
+	active: downloadProfileRefSchema.optional(),
+	custom: z.array(customDownloadProfileSchema).optional(),
+	overrides: z.array(downloadProfileSchema).optional(),
+	enabledOverrides: z.record(z.string(), z.boolean()).optional(),
+	order: z.array(z.string()).optional(),
+	pinned: z.array(z.string()).optional()
+})
 
 export const updateSettingsSchema = z.object({common: commonSettingsPatchSchema.optional(), playlist: playlistPrefsPatchSchema.optional(), profiles: downloadProfilesPrefsPatchSchema.optional()}).refine(
 	patch => {

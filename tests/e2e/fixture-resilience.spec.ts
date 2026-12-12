@@ -18,8 +18,8 @@ test('Electron queue controls handle hold, priority, cancel, pause queue, and re
 
 	await withFixtureProductApp({behavior: {mediaSlowIds: [firstId, secondId, thirdId]}, userDataPrefix: 'creelbox-fixture-controls-user-', outputPrefix: 'creelbox-fixture-controls-out-'}, async ({app, page, fixtureServer, urls, queue, files}) => {
 		await startBulkFromClipboard(page, app, [firstId, secondId, thirdId].map(urls.video).join('\n'))
-		await expect(page.locator('[data-testid="bulk-url-valid-count"]')).toContainText('3')
-		await page.locator('[data-testid="bulk-url-confirm"]').click()
+		await expect(page.locator('[data-testid="deck-batch-ready"]')).toContainText('3')
+		await page.locator('[data-testid="profiles-interactive-download"]').click()
 		await expect(page.getByText('Fixture Video 1')).toBeVisible({timeout: 45_000})
 		await expect(page.getByText('Fixture Video 2')).toBeVisible()
 		await expect(page.getByText('Fixture Video 3')).toBeVisible()

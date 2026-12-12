@@ -41,7 +41,7 @@ export function AppShell({children, showNudge = false}: {children: ReactNode; sh
 				settingsCue={showNudge ? <FeedbackNudge visible message={t('app.feedbackNudge')} /> : null}
 				queueCue={queueTabTipVisible ? <QueueTabFirstRunCue persistent={initialBrowserMockScenario === 'queue-tab-tip'} onDismiss={dismissQueueTabTip} /> : null}
 			/>
-			<div className="flex min-h-0 min-w-0 flex-1 flex-col" data-testid="console-work">
+			<div className="console-canvas flex min-h-0 min-w-0 flex-1 flex-col" data-testid="console-work">
 				<div className="flex min-h-0 min-w-0 flex-1 flex-col" data-testid="console-work-area">
 					{children}
 				</div>

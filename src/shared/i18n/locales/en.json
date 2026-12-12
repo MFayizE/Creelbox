@@ -159,6 +159,10 @@
 			"addressAria": "Address",
 			"addressPlaceholder": "Search {{engine}} or open any site (Vimeo, Instagram…)",
 			"aria": "Explore browser controls",
+			"autoDownload": {
+				"aria": "Auto-download copied links",
+				"hint": "Auto-download copied links with {{profileName}}"
+			},
 			"back": "Back",
 			"compactLayout": "Compact layout",
 			"download": "Download",
@@ -248,6 +252,7 @@
 		"exploreSignOutFailed": "Could not sign out of Explore. Try again.",
 		"filenameFolderTooDeep": "This folder is too deep for your system. The download may still fail — pick a shorter folder.",
 		"filenameTemplateCannotFit": "This video's name can't fit every part of your template, so the default name was used.",
+		"folderPickerFailed": "Could not open the folder picker.",
 		"folderSelectFailed": "Could not open the folder picker.",
 		"hotkey": {
 			"alreadyQueued": "Already in the queue — no copy added",
@@ -924,16 +929,6 @@
 	},
 	"wizard": {
 		"bulk": {
-			"acceptedCount": "Ready",
-			"description": "Paste video, playlist, channel, search, or audio URLs. Creelbox will clean duplicates before queueing.",
-			"emptyPreview": "Paste one or more URLs to preview the batch.",
-			"ignoredCount": "Ignored",
-			"needsAtLeastOne": "Add at least one supported URL to continue.",
-			"reject": {
-				"duplicate": "Duplicate"
-			},
-			"textareaLabel": "URL list",
-			"textareaPlaceholder": "https://example.com/video-1\nhttps://example.com/video-2\nhttps://example.com/video-3",
 			"title": "Bulk URLs"
 		},
 		"confirm": {
@@ -1363,7 +1358,6 @@
 			"action": {
 				"changeGlobalShort": "Change global",
 				"chooseFolder": "Choose destination folder",
-				"chooseIcon": "Choose profile icon",
 				"removeLanguage": "Remove {{code}}",
 				"reset": "Reset profile",
 				"resetDisabledHint": "This profile already uses built-in settings",
@@ -1403,6 +1397,7 @@
 			},
 			"dialogDescription": "One reusable setup for Quick Download, Bulk URLs, and playlists.",
 			"dialogTitle": "Download Profile",
+			"dialogTitleNamed": "Edit profile — {{profileName}}",
 			"error": {
 				"changeGlobalDestination": "Could not change global destination.",
 				"folderPicker": "Could not open folder picker. Enter a path manually.",
@@ -1415,10 +1410,11 @@
 				"goal": "Optimize for",
 				"icon": "Profile icon",
 				"languages": "Languages",
-				"name": "Profile name",
 				"nameAndIcon": "Profile name and icon",
 				"nativeAudio": "Native audio",
 				"overridePath": "Profile override path",
+				"pinToUrl": "Pin to URL quick profiles",
+				"pinToUrlHint": "Show in the 1-click switch bar on the URL screen (max {{count}})",
 				"quality": "Quality",
 				"resolution": "Resolution",
 				"source": "Source",
@@ -1662,8 +1658,6 @@
 				"label": "Retry failed downloads",
 				"unit": "times"
 			},
-			"bulkButton": "Bulk URLs",
-			"bulkTooltip": "Add and queue multiple URLs.",
 			"clearAria": "Clear URL",
 			"clipboard": {
 				"autofilledLink": "Link added from clipboard",
@@ -1673,10 +1667,8 @@
 				},
 				"noLink": "No link in the clipboard",
 				"readFailed": "Couldn't read the clipboard — paste the link into the field instead",
-				"replacedLink": "Replaced with copied link",
 				"toggle": "Watch clipboard",
-				"toggleDescription": "Auto-fill the URL field when you copy a video link.",
-				"undo": "Undo"
+				"toggleDescription": "Auto-fill the URL field when you copy a video link."
 			},
 			"closeToTray": {
 				"toggle": "Hide to tray on close",
@@ -1723,6 +1715,49 @@
 				"sourceOff": "Off",
 				"toggleDescription": "Helps with videos your own account can watch, like your private videos.",
 				"useSignInAgain": "Use my sign-in again"
+			},
+			"deck": {
+				"allProfiles": "All {{count}} profiles & custom",
+				"autoDownloadHint": "A link you copy starts straight away with {{profileName}}",
+				"autoDownloadTitle": "Auto-download copied links",
+				"batchPlaceholder": "Paste multiple URLs (one per line) — Creelbox automatically removes duplicates…",
+				"batchPull_one": "Pull {{count}} URL",
+				"batchPull_other": "Pull {{count}} URLs",
+				"batchReady_one": "Ready {{count}} URL",
+				"batchReady_other": "Ready {{count}} URLs",
+				"batchRemove": "Remove {{url}}",
+				"batchScope": "Applies the active profile to every item",
+				"clipboardDismiss": "Dismiss",
+				"clipboardTitle": "Link on clipboard",
+				"clipboardUse": "Use link",
+				"dedupe_one": "{{count}} duplicate cleaned",
+				"dedupe_other": "{{count}} duplicates cleaned",
+				"headingAccent": "pull it clean.",
+				"headingLead": "Drop a link,",
+				"modeBatch": "Batch Paste",
+				"modeLabel": "One link or a list",
+				"modeSmart": "Smart URL",
+				"output": "Output",
+				"peekEntries_one": "{{count}} item",
+				"peekEntries_other": "{{count}} items",
+				"peekFailed": "Could not read this link. The buttons below still work.",
+				"peekLooking": "Reading the link…",
+				"peekPickTracks": "Pick tracks",
+				"peekSizeApprox": "~{{size}} est.",
+				"peekWillPull": "Will pull: {{what}}",
+				"pinnedDockCount": "{{used}} / {{total}} pinned",
+				"pinnedDockMeta": "Drag cards here to reorder • Click pin on any profile below",
+				"pinnedDockTitle": "URL quick profiles — 1-click switch",
+				"placeholder": "Paste any URL — or multiple links (one per line)…",
+				"pullsClear": "Clear completed",
+				"pullsMore_one": "{{count}} more in Downloads",
+				"pullsMore_other": "{{count}} more in Downloads",
+				"pullsTitle": "Active & recent pulls",
+				"quickProfiles": "Quick profiles — 1-click switch",
+				"ready": "YouTube & 2,000+ sites ready",
+				"subtitle": "Paste a single video, playlist, or multiple URLs — Creelbox adapts automatically.",
+				"switchProfile": "Switch profile",
+				"title": "URL stream deck"
 			},
 			"downloadConnections": {
 				"description": "Speeds up large downloads by fetching several parts of a video at once. Higher values raise the chance a site limits you.",
@@ -1782,9 +1817,7 @@
 				"label": "Download speed limit",
 				"off": "Off"
 			},
-			"mascotBusy": "Downloading in the background… I can multitask 😎",
 			"mascotCollection": "Quick queues loaded items with {{profileName}}. Interactive lets you inspect or select items first.",
-			"mascotIdle": "Drop a link and let Creelbox pull it ✨",
 			"mascotSingle": "Quick starts one download with {{profileName}}. Use Interactive for one-off changes.",
 			"mascotVideoInList": "This link names a video and the list it’s in: download just the video, or the list.",
 			"nativeAudioPreference": {
@@ -1822,11 +1855,9 @@
 				}
 			},
 			"openedLink": {
-				"added": "Link opened in Creelbox",
-				"replaced": "Replaced with the link opened in Creelbox"
+				"added": "Link opened in Creelbox"
 			},
 			"pasteLink": "Paste link",
-			"placeholder": "https://...",
 			"playlistProbeLimit": {
 				"current": "Current limit: {{count}} items",
 				"custom": "Custom…",
@@ -1863,11 +1894,13 @@
 				"to": "to"
 			},
 			"profile": {
+				"active": "Active",
 				"activeLabel": "Active profile",
 				"badgeBuiltIn": "Built-in",
 				"badgeCustom": "Custom",
 				"badgeDisabled": "Hidden",
 				"badgeModified": "Modified",
+				"builtin": "Built-in",
 				"builtinName": {
 					"audio-only": "Audio only",
 					"balanced": "Balanced 720p",
@@ -1884,6 +1917,12 @@
 					"subtitles-only": "Subtitles only"
 				},
 				"changeGlobalDestination": "Change global destination",
+				"chooseFolder": "Choose another folder…",
+				"custom": "Custom",
+				"density": {
+					"grid": "Grid view",
+					"list": "Compact list"
+				},
 				"destinationDetail": {
 					"global": "Using global destination",
 					"globalSubfolder": "Using global destination + profile subfolder",
@@ -1894,12 +1933,24 @@
 				"destinationFallback": "Destination",
 				"edit": "Edit",
 				"editActive": "Edit active profile",
-				"enableHint": "Hidden profiles stay here but disappear from every profile picker.",
 				"enableToggleAria": "Show profile in pickers: {{profileName}}",
+				"filter": {
+					"all": "All",
+					"audio": "Audio & subs",
+					"custom": "Custom",
+					"hidden": "Hidden",
+					"pinned": "Pinned to URL",
+					"video": "Video"
+				},
+				"hidden": "Hidden",
+				"hiddenToggle": "Hidden",
 				"lastEnabledHint": "Keep at least one profile available.",
+				"libraryEmpty": "No profile matches that.",
+				"libraryEmptyClear": "Clear search and filter",
 				"manageProfiles": "Manage profiles",
 				"menuDescription": "Change the active profile for Quick Download, Bulk URLs, and playlists.",
 				"menuTitle": "Switch profile",
+				"modified": "Modified",
 				"movableProfile": "movable profile",
 				"moveCancelled": "Move cancelled. {{profileName}} stays in position {{position}} of {{count}}.",
 				"moveDropped": "Dropped {{profileName}} in position {{position}} of {{count}}.",
@@ -1909,14 +1960,25 @@
 				"movePickedUp": "Picked up {{profileName}}. It is in position {{position}} of {{count}}.",
 				"newProfile": "New profile",
 				"outputMissing": "This profile saves to a folder that isn't set. Choose a folder in the profile, or set it back to the default.",
-				"panelDescription": "Create, select, edit, or remove reusable download setups.",
 				"panelTitle": "Download Profiles",
+				"pinAria": "Pin {{profileName}} to the URL screen",
+				"pinnedFull": "The URL screen shows {{count}} at a time. Pin more and they wait for a free slot.",
+				"previewOnUrl": "Preview on URL screen",
 				"remove": "Remove",
-				"reorderHint": "Drag a profile to move it. Every profile picker follows this order.",
 				"reset": "Reset",
+				"resetOrder": "Reset order",
 				"savesTo": "Saves to",
+				"searchLabel": "Search profiles",
+				"searchPlaceholder": "Search profiles, 4K, H.264…",
+				"selected": "Selected",
 				"switchAria": "Switch download profile: {{profileName}}",
-				"switchTitle": "Switch download profile"
+				"switchTitle": "Switch download profile",
+				"unpinAria": "Unpin {{profileName}} from the URL screen",
+				"urlSlot": "URL #{{index}}",
+				"use": "Use",
+				"useGlobalFolder": "Use the global folder",
+				"visible": "Visible",
+				"visibleBadge": "{{visible}} visible • {{pinned}} pinned to URL"
 			},
 			"proxy": {
 				"clear": "Clear",
@@ -1940,15 +2002,7 @@
 				"settings": "Settings"
 			},
 			"thisVideo": "This video",
-			"thisVideoTooltip": "Downloads just this video with {{profileName}}",
-			"kind": {
-				"channel": "Channel",
-				"mixed": "Video in a list",
-				"playlist": "Playlist",
-				"search": "Search",
-				"single": "Video",
-				"unsupported": "Not supported"
-			}
+			"thisVideoTooltip": "Downloads just this video with {{profileName}}"
 		}
 	}
 }

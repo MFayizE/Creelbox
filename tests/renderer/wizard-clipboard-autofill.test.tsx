@@ -54,7 +54,7 @@ beforeEach(() => {
 	window.appApi = mockApi
 	window.platform = 'linux'
 	resetStore()
-	unbindCopiedLinks = bindCopiedLinks(useAppStore.setState)
+	unbindCopiedLinks = bindCopiedLinks(useAppStore.setState, useAppStore.getState)
 })
 
 afterEach(() => {
@@ -90,56 +90,47 @@ describe('wizard clipboard auto-fill', () => {
 		expect(toastSpy).toHaveBeenCalledExactlyOnceWith('Link added from clipboard')
 	})
 
-	it('replaces a link already in the field without asking, and Undo restores it', () => {
+	it('offers a link copied over a field that already holds one, and leaves the field alone', () => {
 		useAppStore.setState({wizardUrl: OLD_URL})
 		render(<StepUrlInput />)
 
 		copy(FRESH_URL)
 
-		expect(useAppStore.getState().wizardUrl).toBe(FRESH_URL)
-		expect(screen.queryByTestId('clipboard-pending')).not.toBeInTheDocument()
-		const [message, actions] = toastSpy.mock.calls[0] ?? []
-		expect(message).toBe('Replaced with copied link')
-		expect(actions?.[0].label).toBe('Undo')
+		expect(useAppStore.getState().wizardUrl).toBe(OLD_URL)
+		expect(screen.getByTestId('deck-clipboard-url')).toHaveTextContent(FRESH_URL)
+		expect(toastSpy).not.toHaveBeenCalled()
+	})
 
-		act(() => actions?.[0].onClick())
+	it('takes the offered link into the field when it is used', () => {
+		useAppStore.setState({wizardUrl: OLD_URL})
+		render(<StepUrlInput />)
+		copy(FRESH_URL)
+
+		fireEvent.click(screen.getByTestId('deck-clipboard-use'))
+
+		expect(useAppStore.getState().wizardUrl).toBe(FRESH_URL)
+		expect(screen.queryByTestId('deck-clipboard-radar')).not.toBeInTheDocument()
+	})
+
+	it('drops the offer when it is dismissed, keeping what was typed', () => {
+		useAppStore.setState({wizardUrl: OLD_URL})
+		render(<StepUrlInput />)
+		copy(FRESH_URL)
+
+		fireEvent.click(screen.getByTestId('deck-clipboard-dismiss'))
+
+		expect(screen.queryByTestId('deck-clipboard-radar')).not.toBeInTheDocument()
 		expect(useAppStore.getState().wizardUrl).toBe(OLD_URL)
 	})
 
-	it('Undo leaves the field alone once the user has changed it again', () => {
-		useAppStore.setState({wizardUrl: OLD_URL})
-		render(<StepUrlInput />)
-		copy(FRESH_URL)
-		const actions = toastSpy.mock.calls[0]?.[1]
-
-		act(() => useAppStore.getState().setWizardUrl('typed-after'))
-		act(() => actions?.[0].onClick())
-
-		expect(useAppStore.getState().wizardUrl).toBe('typed-after')
-	})
-
-	it('Undo does nothing once the copied link was submitted', () => {
-		useAppStore.setState({wizardUrl: OLD_URL})
-		render(<StepUrlInput />)
-		copy(FRESH_URL)
-		const actions = toastSpy.mock.calls[0]?.[1]
-
-		act(() => useAppStore.setState({formatsLoading: true}))
-		act(() => actions?.[0].onClick())
-		expect(useAppStore.getState().wizardUrl).toBe(FRESH_URL)
-
-		act(() => useAppStore.setState({formatsLoading: false, wizardStep: 'formats'}))
-		act(() => actions?.[0].onClick())
-		expect(useAppStore.getState().wizardUrl).toBe(FRESH_URL)
-	})
-
-	it('replaces each time a new link is copied', () => {
+	it('offers the newest link each time one is copied over a filled field', () => {
 		render(<StepUrlInput />)
 
 		copy(OLD_URL)
 		copy(FRESH_URL)
 
-		expect(useAppStore.getState().wizardUrl).toBe(FRESH_URL)
+		expect(useAppStore.getState().wizardUrl).toBe(OLD_URL)
+		expect(screen.getByTestId('deck-clipboard-url')).toHaveTextContent(FRESH_URL)
 	})
 
 	it('ignores a link inside other text', () => {
@@ -152,30 +143,16 @@ describe('wizard clipboard auto-fill', () => {
 		expect(toastSpy).not.toHaveBeenCalled()
 	})
 
-	it('waits while a probe is in flight, then applies the latest copied link', () => {
+	it('waits while a probe is in flight, then offers the latest copied link', () => {
 		useAppStore.setState({wizardUrl: OLD_URL, formatsLoading: true})
 		render(<StepUrlInput />)
 
 		copy('https://www.youtube.com/watch?v=older')
 		copy(FRESH_URL)
-		expect(useAppStore.getState().wizardUrl).toBe(OLD_URL)
+		expect(screen.queryByTestId('deck-clipboard-radar')).not.toBeInTheDocument()
 
 		act(() => useAppStore.setState({formatsLoading: false}))
-		expect(useAppStore.getState().wizardUrl).toBe(FRESH_URL)
-	})
-
-	it('waits while the bulk URL dialog is open without touching its textarea', () => {
-		render(<StepUrlInput />)
-		fireEvent.click(screen.getByTestId('profiles-bulk-urls'))
-
-		copy(FRESH_URL)
-
-		expect(useAppStore.getState().wizardUrl).toBe('')
-		expect(screen.getByTestId('bulk-url-textarea')).toHaveValue('')
-
-		fireEvent.keyDown(screen.getByTestId('bulk-url-textarea'), {key: 'Escape'})
-		expect(screen.queryByTestId('bulk-url-dialog')).not.toBeInTheDocument()
-		expect(useAppStore.getState().wizardUrl).toBe(FRESH_URL)
+		expect(screen.getByTestId('deck-clipboard-url')).toHaveTextContent(FRESH_URL)
 	})
 
 	it('waits while another home tab is shown', () => {
@@ -213,7 +190,7 @@ describe('wizard clipboard auto-fill', () => {
 		copy('Grab https://example.com/one, https://example.com/two')
 
 		expect(useAppStore.getState().wizardUrl).toBe(OLD_URL)
-		expect(screen.queryByTestId('bulk-url-dialog')).not.toBeInTheDocument()
+		expect(screen.queryByTestId('deck-batch')).not.toBeInTheDocument()
 		expect(toastSpy).toHaveBeenCalledExactlyOnceWith('Multiple links copied — use Bulk URLs to add them')
 	})
 
@@ -261,48 +238,44 @@ describe('URL input clear icon', () => {
 	})
 })
 
-describe('bulk URL dialog', () => {
-	it('opens from the bulk button', () => {
+describe('several links in the deck', () => {
+	it('reads links separated by commas as a batch, not one link', () => {
 		render(<StepUrlInput />)
 
-		fireEvent.click(screen.getByTestId('profiles-bulk-urls'))
+		fireEvent.change(screen.getByTestId('profiles-main-input'), {target: {value: 'https://example.com/one, https://example.com/two'}})
 
-		expect(screen.getByTestId('bulk-url-dialog')).toBeInTheDocument()
-		expect(screen.getByTestId('bulk-url-textarea')).toBeInTheDocument()
+		expect(screen.getByTestId('deck-batch-summary')).toHaveTextContent('Ready 2')
+		expect(screen.getByTestId('deck-mode-batch')).toHaveAttribute('aria-selected', 'true')
 	})
 
-	it('updates the preview from pasted URLs', () => {
+	it('counts what it will pull and says what it dropped', () => {
 		render(<StepUrlInput />)
-		fireEvent.click(screen.getByTestId('profiles-bulk-urls'))
 
-		fireEvent.change(screen.getByTestId('bulk-url-textarea'), {target: {value: 'https://example.com/one, https://example.com/two'}})
+		fireEvent.change(screen.getByTestId('profiles-main-input'), {target: {value: 'https://example.com/one\nhttps://example.com/two\nhttps://example.com/two'}})
 
-		expect(screen.getByTestId('bulk-url-valid-count')).toHaveTextContent('2')
-		expect(screen.getByText('https://example.com/one')).toBeInTheDocument()
-		expect(screen.getByText('https://example.com/two')).toBeInTheDocument()
+		const summary = screen.getByTestId('deck-batch-summary')
+		expect(summary).toHaveTextContent('Ready 2')
+		expect(summary).toHaveTextContent('1 duplicate cleaned')
 	})
 
-	it('keeps actions disabled for zero accepted URLs and enables them for one accepted URL', () => {
+	it('keeps both actions out of reach until a link is accepted', () => {
 		render(<StepUrlInput />)
-		fireEvent.click(screen.getByTestId('profiles-bulk-urls'))
 
-		const confirm = screen.getByTestId('bulk-url-confirm')
-		const quickConfirm = screen.getByTestId('bulk-quick-download')
-		expect(confirm).toBeDisabled()
-		expect(quickConfirm).toHaveAttribute('aria-disabled', 'true')
+		const quick = screen.getByTestId('profiles-quick-download')
+		expect(quick).toHaveAttribute('aria-disabled', 'true')
 
-		fireEvent.change(screen.getByTestId('bulk-url-textarea'), {target: {value: 'https://example.com/one'}})
+		fireEvent.change(screen.getByTestId('profiles-main-input'), {target: {value: 'not a link at all'}})
+		expect(quick).toHaveAttribute('aria-disabled', 'true')
 
-		expect(confirm).toBeEnabled()
-		expect(quickConfirm).toHaveAttribute('aria-disabled', 'false')
+		fireEvent.change(screen.getByTestId('profiles-main-input'), {target: {value: 'https://example.com/one'}})
+		expect(quick).toHaveAttribute('aria-disabled', 'false')
 	})
 
-	it('confirm populates selectable bulk rows', () => {
+	it('hands a batch to the picker as selectable rows', () => {
 		render(<StepUrlInput />)
-		fireEvent.click(screen.getByTestId('profiles-bulk-urls'))
-		fireEvent.change(screen.getByTestId('bulk-url-textarea'), {target: {value: 'https://example.com/one\nhttps://example.com/two'}})
+		fireEvent.change(screen.getByTestId('profiles-main-input'), {target: {value: 'https://example.com/one\nhttps://example.com/two'}})
 
-		fireEvent.click(screen.getByTestId('bulk-url-confirm'))
+		fireEvent.click(screen.getByTestId('profiles-interactive-download'))
 
 		const state = useAppStore.getState()
 		expect(state.wizardStep).toBe('playlistItems')

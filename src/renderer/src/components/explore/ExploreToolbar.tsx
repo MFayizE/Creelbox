@@ -1,6 +1,6 @@
 import {useState, type ReactNode} from 'react'
 import {useTranslation} from 'react-i18next'
-import {ArrowLeft, ArrowRight, ChevronDown, House, Maximize2, Minimize2, Play, RotateCw, ShieldAlert, ShieldCheck, ShieldEllipsis, ShieldOff, WandSparkles, type LucideIcon} from 'lucide-react'
+import {ArrowLeft, ArrowRight, ChevronDown, House, Maximize2, Minimize2, Play, RotateCw, ShieldAlert, ShieldCheck, ShieldEllipsis, ShieldOff, WandSparkles, Zap, type LucideIcon} from 'lucide-react'
 import type {ExploreAdBlockStatus, ExploreSearchEngine, ListKind} from '@shared/schemas.js'
 import type {DownloadProfile, DownloadProfileRef, ExploreNavigateCommand, ExploreViewState} from '@shared/types.js'
 import type {DownloadProfileActionModel} from '../wizard/downloadProfileActions.js'
@@ -46,6 +46,9 @@ interface ExploreToolbarProps {
 	onDownloadVideo: () => void
 	onInteractive: () => void
 	onToggleAdBlock: (enabled: boolean) => void
+	autoDownload: boolean
+	autoDownloadProfileName: string
+	onToggleAutoDownload: (enabled: boolean) => void
 	// The page's zoom factor (1 = 100%) and its change.
 	zoom: number
 	onZoomChange: (zoom: number) => Promise<void>
@@ -79,6 +82,20 @@ function AdBlockToggle({status, onToggle}: {status: ExploreAdBlockStatus; onTogg
 	)
 }
 
+// Pressed while a copied link should start downloading by itself, with the
+// profile the URL screen has active. The hint names that profile, because the
+// press is otherwise a promise with no visible terms.
+function AutoDownloadToggle({enabled, profileName, onToggle}: {enabled: boolean; profileName: string; onToggle: (enabled: boolean) => void}): ReactNode {
+	const {t} = useTranslation()
+	return (
+		<Hint label={t('explore.toolbar.autoDownload.hint', {profileName})}>
+			<Toggle variant="outline" size="icon-sm" pressed={enabled} onPressedChange={onToggle} aria-label={t('explore.toolbar.autoDownload.aria')} data-testid="explore-auto-download">
+				<Zap aria-hidden />
+			</Toggle>
+		</Hint>
+	)
+}
+
 // Pressed while the app chrome is compact; the icon shows what a press does.
 function CompactToggle({compact, onToggle}: {compact: boolean; onToggle: (compact: boolean) => void}): ReactNode {
 	const {t} = useTranslation()
@@ -98,7 +115,29 @@ function CompactToggle({compact, onToggle}: {compact: boolean; onToggle: (compac
 // stays focusable (`focusableWhenDisabled`, so aria-disabled instead of
 // disabled): the browser fires no hover on a disabled button, and that is when
 // its tooltip has to say why.
-export function ExploreToolbar({state, pointerEntries, grabbable, listKind, profiles, profileMenu, onNavigate, searchEngine, onSubmitAddress, onAddressEdit, onDownload, onDownloadVideo, onInteractive, onToggleAdBlock, zoom, onZoomChange, compact, onToggleCompact}: ExploreToolbarProps): ReactNode {
+export function ExploreToolbar({
+	state,
+	pointerEntries,
+	grabbable,
+	listKind,
+	profiles,
+	profileMenu,
+	onNavigate,
+	searchEngine,
+	onSubmitAddress,
+	onAddressEdit,
+	onDownload,
+	onDownloadVideo,
+	onInteractive,
+	onToggleAdBlock,
+	autoDownload,
+	autoDownloadProfileName,
+	onToggleAutoDownload,
+	zoom,
+	onZoomChange,
+	compact,
+	onToggleCompact
+}: ExploreToolbarProps): ReactNode {
 	const {t} = useTranslation()
 	const nameOf = useProfileDisplayName()
 	const [menuOpen, setMenuOpen] = useState(false)
@@ -147,6 +186,7 @@ export function ExploreToolbar({state, pointerEntries, grabbable, listKind, prof
 					</ButtonGroup>
 					<ExploreAddressBar url={state.url} searchEngine={searchEngine} onSubmit={onSubmitAddress} onEdit={onAddressEdit} />
 					<AdBlockToggle status={state.adBlock} onToggle={onToggleAdBlock} />
+					<AutoDownloadToggle enabled={autoDownload} profileName={autoDownloadProfileName} onToggle={onToggleAutoDownload} />
 				</div>
 
 				<div className="flex min-w-0 flex-wrap items-center justify-end gap-2" data-testid="explore-action-row">

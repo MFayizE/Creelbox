@@ -4,7 +4,12 @@ import {Input as InputPrimitive} from '@base-ui/react/input'
 
 import {cn} from '@renderer/lib/utils.js'
 
-function Input({className, type, ...props}: React.ComponentProps<'input'>): ReactNode {
+// `bare` is for a field whose wrapper already draws the control, as the
+// profile search box does: the chrome would otherwise be drawn twice.
+function Input({className, type, variant = 'default', ...props}: React.ComponentProps<'input'> & {variant?: 'default' | 'bare'}): ReactNode {
+	if (variant === 'bare') {
+		return <InputPrimitive type={type} data-slot="input" className={cn('w-full min-w-0 bg-transparent outline-none placeholder:text-subtle-foreground', className)} {...props} />
+	}
 	return (
 		<InputPrimitive
 			type={type}

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import {afterEach, beforeEach, describe, expect, it, vi, type MockInstance} from 'vite-plus/test'
-import {render, act} from '@testing-library/react'
+import {render, act, screen} from '@testing-library/react'
 import {useAppStore} from '@renderer/store/useAppStore.js'
 import {StepUrlInput} from '@renderer/components/wizard/StepUrlInput.js'
 import {notify} from '@renderer/lib/notify.js'
@@ -85,18 +85,16 @@ describe('a link opened in Creelbox', () => {
 		expect(mockApi.downloads.probe).not.toHaveBeenCalled()
 	})
 
-	it('replaces the field with Undo, like a copied link', () => {
+	it('is offered over a field that already holds a link, like a copied one', () => {
 		useAppStore.setState({wizardUrl: OLD_URL})
 		unbind = bindOpenedLinks(useAppStore.setState)
 		render(<StepUrlInput />)
 
 		open(OPENED_URL)
 
-		expect(useAppStore.getState().wizardUrl).toBe(OPENED_URL)
-		const [message, actions] = toastSpy.mock.calls[0] ?? []
-		expect(message).toBe('Replaced with the link opened in Creelbox')
-		act(() => actions?.[0].onClick())
 		expect(useAppStore.getState().wizardUrl).toBe(OLD_URL)
+		expect(screen.getByTestId('deck-clipboard-url')).toHaveTextContent(OPENED_URL)
+		expect(toastSpy).not.toHaveBeenCalled()
 	})
 
 	it('waits for the Download tab', () => {

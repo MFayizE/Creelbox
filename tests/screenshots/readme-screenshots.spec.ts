@@ -100,10 +100,10 @@ const SHOTS: readonly Shot[] = [
 		name: 'Bulk URLs',
 		file: 'Bulk-urls-mode-screenshot',
 		query: 'scenario=profiles-bulk',
-		ready: '[data-testid="bulk-url-rejected"]',
+		ready: '[data-testid="deck-batch"]',
 		prepare: async page => {
 			// The repeated first link shows duplicate detection.
-			await page.getByTestId('bulk-url-textarea').fill([...SAMPLE_URLS, SAMPLE_URLS[0]].join('\n'))
+			await page.getByTestId('profiles-main-input').fill([...SAMPLE_URLS, SAMPLE_URLS[0]].join('\n'))
 		}
 	},
 	{name: 'Profile editor', file: 'Profile-editor-screenshot', appstream: true, query: 'scenario=profiles-editor', width: 1100, height: 1000, ready: '[data-testid="profiles-editor-dialog"]', prepare: page => page.getByTestId('profiles-editor-video-advanced-toggle').click()},

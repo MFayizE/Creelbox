@@ -42,7 +42,7 @@ function PlaylistProbeSkeletonRows({showThumbnail}: {showThumbnail: boolean}): R
 		<div className="min-h-[12rem] flex-1 overflow-hidden rounded-md border border-border" data-testid="playlist-probe-loading-list" aria-hidden>
 			{PLAYLIST_PROBE_SKELETON_ROWS.map(row => (
 				<div key={row.id} className="flex h-14 items-center gap-2 border-b border-border/45 px-3 py-2 last:border-b-0" data-testid="playlist-probe-skeleton-row">
-					<div className="thumb-shimmer size-4 shrink-0 rounded-[4px] opacity-75" />
+					<div className="thumb-shimmer size-4 shrink-0 rounded-sm opacity-75" />
 					{showThumbnail ? <div className="thumb-shimmer h-8 w-[56px] shrink-0 rounded-sm opacity-75" /> : null}
 					<div className="min-w-0 flex-1 space-y-1.5">
 						<div className={`thumb-shimmer h-2.5 rounded-full ${row.width}`} />

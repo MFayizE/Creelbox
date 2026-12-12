@@ -1,12 +1,13 @@
 import {useRef, useState, type ReactNode} from 'react'
 import {useTranslation} from 'react-i18next'
+import {useProfileDisplayName} from '@renderer/lib/profileName.js'
 import {RotateCcw} from 'lucide-react'
 import {DEFAULTS} from '@shared/constants.js'
 import type {CommonSettings, DownloadProfile, HdrSetting, NativeAudioPreference} from '@shared/types.js'
 import {createDownloadProfileDraft, downloadProfileFromDraft, type DownloadProfileDraft, type DownloadProfileDraftAction, updateDownloadProfileDraft, validateDownloadProfileDraft} from '../../store/wizard/downloadProfileDraft.js'
 import {Alert, AlertDescription} from '../ui/alert.js'
 import {Button} from '../ui/button.js'
-import {Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle} from '../ui/dialog.js'
+import {Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle} from '../ui/sheet.js'
 import {ScrollArea} from '../ui/scroll-area.js'
 import {Hint} from '../shared/Hint.js'
 import {ProfileIdentityPanel} from './ProfileIdentityPanel.js'
@@ -34,6 +35,10 @@ interface DownloadProfileEditorProps {
 	onSave?: (profile: DownloadProfile) => void | Promise<void>
 	open: boolean
 	resetProfile?: ResetProfileAction
+	// Whether this profile sits in the URL screen's strip, and how to put it
+	// there or take it out. Absent while a profile is still being created.
+	pinned?: boolean
+	onTogglePinned?: (id: string) => void
 }
 
 function createProfileId(): string {
@@ -120,11 +125,19 @@ export function DownloadProfileEditor({
 	onOpenChange,
 	onSave,
 	open,
-	resetProfile
+	resetProfile,
+	pinned = false,
+	onTogglePinned
 }: DownloadProfileEditorProps): ReactNode {
 	const {t, i18n} = useTranslation()
+	const profileDisplayName = useProfileDisplayName()
 	const [draft, setDraft] = useState(() => createDownloadProfileDraft(initialProfile, {fallbackName: t('wizard.profileEditor.defaultName'), subtitleLanguage: subtitleCodeForLanguage(i18n.language)}))
-	const [profileIconPickerOpen, setProfileIconPickerOpen] = useState(false)
+	const profileIdForPin = draft.profileId
+	// The same name the field shows: what the user typed, else the built-in's
+	// own name from the catalogue, else the name a new profile would save under.
+	const typedName = draft.profileName?.trim() ?? ''
+	const catalogueName = initialProfile ? profileDisplayName(initialProfile) : ''
+	const editorTitleName = typedName !== '' ? typedName : catalogueName !== '' ? catalogueName : draft.fallbackName
 	const validation = validateDownloadProfileDraft(draft)
 	const {subfolderInvalid, filenameTemplateError, subtitleLanguagesMissing} = validation
 
@@ -136,21 +149,23 @@ export function DownloadProfileEditor({
 	const destinationControls = useProfileDestinationControls({initialProfile, destination: draft.destination, onAction: updateDraft, onActionError: setProfileActionError, onChangeGlobalDestination})
 
 	return (
-		<Dialog open={open} onOpenChange={onOpenChange}>
-			<DialogContent className="sm:max-w-[58rem]" data-testid="profiles-editor-dialog">
-				<DialogHeader>
-					<DialogTitle>{t('wizard.profileEditor.dialogTitle')}</DialogTitle>
-					<DialogDescription>{t('wizard.profileEditor.dialogDescription')}</DialogDescription>
-				</DialogHeader>
-				{profileActionError ? (
-					<Alert variant="destructive" size="sm">
-						<AlertDescription>{profileActionError}</AlertDescription>
-					</Alert>
-				) : null}
-				<ScrollArea className="max-h-[min(78vh,46rem)]">
-					<div className="grid gap-4 p-1 pr-3 lg:grid-cols-[minmax(0,1fr)_minmax(19rem,0.85fr)]">
+		<Sheet open={open} onOpenChange={onOpenChange}>
+			{/* A sheet, not a centred dialog: the profile being edited is the one
+			    the screen behind is using, and that screen stays in view. */}
+			<SheetContent className="gap-0" data-testid="profiles-editor-dialog">
+				<SheetHeader>
+					<SheetTitle>{initialProfile ? t('wizard.profileEditor.dialogTitleNamed', {profileName: editorTitleName}) : t('wizard.profileEditor.dialogTitle')}</SheetTitle>
+					<SheetDescription>{t('wizard.profileEditor.dialogDescription')}</SheetDescription>
+				</SheetHeader>
+				<ScrollArea className="min-h-0 flex-1">
+					<div className="grid gap-3.5 px-[22px] py-[18px]">
+						{profileActionError ? (
+							<Alert variant="destructive" size="sm">
+								<AlertDescription>{profileActionError}</AlertDescription>
+							</Alert>
+						) : null}
 						<div className="flex flex-col gap-3">
-							<ProfileIdentityPanel profileId={draft.profileId} profileName={draft.profileName} fallbackName={draft.fallbackName} profileIcon={draft.profileIcon} iconPickerOpen={profileIconPickerOpen} onIconPickerOpenChange={setProfileIconPickerOpen} onAction={updateDraft} />
+							<ProfileIdentityPanel profileId={draft.profileId} profileName={draft.profileName} fallbackName={draft.fallbackName} profileIcon={draft.profileIcon} pinned={pinned} onTogglePinned={profileIdForPin === null || !onTogglePinned ? undefined : () => onTogglePinned(profileIdForPin)} onAction={updateDraft} />
 
 							<ProfileDownloadTypePanel mediaMode={draft.mediaMode} onAction={updateDraft} />
 
@@ -163,8 +178,8 @@ export function DownloadProfileEditor({
 					</div>
 				</ScrollArea>
 				<ProfileEditorFooter resetProfile={resetProfile} saveDisabled={saving || subfolderInvalid || filenameTemplateError !== null || subtitleLanguagesMissing} onReset={resetProfileOverride} onCancel={() => onOpenChange(false)} onSave={saveProfile} />
-			</DialogContent>
-		</Dialog>
+			</SheetContent>
+		</Sheet>
 	)
 }
 
@@ -180,7 +195,7 @@ function ProfileEditorFooter({resetProfile, saveDisabled, onReset, onCancel, onS
 	const {t} = useTranslation()
 
 	return (
-		<DialogFooter className="sm:justify-between">
+		<SheetFooter>
 			<div className="flex min-w-0 flex-1">
 				{resetProfile ? (
 					<Hint label={t(resetProfile.enabled ? 'wizard.profileEditor.action.resetHint' : 'wizard.profileEditor.action.resetDisabledHint')}>
@@ -199,6 +214,6 @@ function ProfileEditorFooter({resetProfile, saveDisabled, onReset, onCancel, onS
 					{t('wizard.profileEditor.action.save')}
 				</Button>
 			</div>
-		</DialogFooter>
+		</SheetFooter>
 	)
 }

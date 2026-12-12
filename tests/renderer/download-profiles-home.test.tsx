@@ -196,11 +196,12 @@ describe('DownloadProfilesHome URL tab on a video in a list', () => {
 		expect(screen.getByTestId('profiles-interactive-download')).toHaveTextContent('Interactive Download…')
 	})
 
-	it("moves the guidance line into the heading's hint", async () => {
+	it('says plainly what a video-in-a-list link is', () => {
 		useAppStore.setState({wizardUrl: MIX})
 		renderHome()
-		expect(screen.queryByTestId('profiles-guidance')).toBeNull()
-		await expectHint(screen.getByTestId('profiles-guidance-hint'), 'This link names a video and the list it’s in')
+		// The old card had to hide this one behind a hint on the heading for want
+		// of a line to put it on. This screen has the line.
+		expect(screen.getByTestId('profiles-guidance')).toHaveTextContent('This link names a video and the list it’s in')
 	})
 
 	it('This video queues the video alone, and the list button asks', () => {
@@ -215,12 +216,13 @@ describe('DownloadProfilesHome URL tab on a video in a list', () => {
 		expect(quickDownload).toHaveBeenLastCalledWith({url: MIX, entry: 'url-tab'})
 	})
 
-	it("keeps a plain link's card, guidance line and Interactive Download as they were", () => {
+	it('leaves a plain link with one action and a line saying what it does', () => {
 		useAppStore.setState({wizardUrl: PLAIN})
 		renderHome()
 		expect(screen.queryByTestId('profiles-quick-download-video')).toBeNull()
 		expect(visibleText(screen.getByTestId('profiles-quick-download'))).toBe('Quick Download')
-		expect(visibleText(screen.getByTestId('profiles-interactive-download'))).toBe('Interactive DownloadStep-by-step wizard. Choose format, quality, and more.')
+		// Names on the face, what each does in the hint beside it.
+		expect(visibleText(screen.getByTestId('profiles-interactive-download'))).toBe('Interactive Download')
 		expect(screen.getByTestId('profiles-guidance')).toHaveTextContent('Quick starts one download')
 	})
 })
@@ -263,17 +265,16 @@ describe('DownloadProfilesHome profiles tab visibility', () => {
 		expect(name).toHaveAttribute('placeholder', 'Équilibré 720p')
 	})
 
-	it('shows each profile by name only, with what it does in a hint', async () => {
+	// The card says what the profile does, rather than keeping it in a hint:
+	// the library is read by scanning it, so every card carries its own spec.
+	it('shows what each profile does on its own card', () => {
 		renderHome()
-		expect(visibleText(screen.getByTestId('profiles-manage-card-mp4-720'))).not.toContain('Up to 720p')
+		expect(visibleText(screen.getByTestId('profiles-manage-card-mp4-720-spec'))).toContain('Up to 720p')
 		expect(screen.getByTestId('profiles-manage-card-mp4-720-picker')).toHaveAccessibleDescription('Up to 720p · Smart TV')
 		expect(screen.getByTestId('profiles-manage-card-mp4-720-picker')).not.toHaveAccessibleName(/Up to 720p/)
 
-		hover(screen.getByTestId('profiles-manage-card-mp4-720-picker'))
-		const hint = await screen.findByTestId('profile-summary-mp4-720', undefined, {timeout: 2000})
-		expect(hint).toHaveTextContent('Smart TV 720p')
-		expect(hint).toHaveTextContent('Up to 720p · Smart TV')
-		expect(hint).toHaveTextContent('Default downloads folder / Smart TV MP4 HD 720p')
+		// And where it will save, on the card too.
+		expect(visibleText(screen.getByTestId('profiles-manage-card-mp4-720'))).toContain('Smart TV MP4 HD 720p')
 	})
 
 	it('shows profile menu rows by name only, with what each does in a hint', async () => {
@@ -295,8 +296,9 @@ describe('DownloadProfilesHome profiles tab visibility', () => {
 		const card = screen.getByTestId('profiles-manage-card-low-240')
 		expect(card).toHaveAttribute('data-disabled-profile', 'true')
 		expect(card.className).toMatch(/opacity-60/)
-		expect(within(card).getByText('Hidden')).toBeInTheDocument()
-		expect(within(card).getByText('Built-in')).toBeInTheDocument()
+		// The badge says it is hidden, and so does the switch beside it.
+		expect(within(card).getAllByText('Hidden')).toHaveLength(2)
+		expect(within(card).getByTestId('profiles-manage-card-low-240-visibility')).toHaveTextContent('Hidden')
 	})
 
 	it('omits disabled profiles from the Quick Download popover', () => {

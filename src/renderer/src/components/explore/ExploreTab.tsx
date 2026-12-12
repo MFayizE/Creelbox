@@ -16,6 +16,7 @@ import {ExploreLinkCallout} from './ExploreLinkCallout.js'
 import {ExploreModeNudge, type NudgeMode} from './ExploreModeNudge.js'
 import {submitExploreAddress} from './exploreAddress.js'
 import {ExploreNotice} from './ExploreNotice.js'
+import {useProfileDisplayName} from '@renderer/lib/profileName.js'
 import {buildDownloadProfileActionModel} from '../wizard/downloadProfileActions.js'
 import {ExploreToolbar, type ExploreProfileMenuActions} from './ExploreToolbar.js'
 import {ExploreViewport} from './ExploreViewport.js'
@@ -53,12 +54,16 @@ function ExploreBrowser({onEditProfile, onNewProfile, onManageProfiles}: Explore
 	const profilesPrefs = useAppStore(s => s.settings?.profiles)
 	const setActiveDownloadProfile = useAppStore(s => s.setActiveDownloadProfile)
 	const setExploreAdBlock = useAppStore(s => s.setExploreAdBlock)
+	const autoDownload = useAppStore(s => s.settings?.common.clipboardAutoDownload ?? false)
+	const setClipboardAutoDownload = useAppStore(s => s.setClipboardAutoDownload)
 	const zoom = useAppStore(s => exploreZoomOf(s.settings?.common ?? {}))
 	const setExploreZoom = useAppStore(s => s.setExploreZoom)
 	const compact = useAppStore(selectCompactChrome)
 	const setExploreCompactChrome = useAppStore(s => s.setExploreCompactChrome)
 	const {addressHint, setAddressHint} = useAppStore(useShallow(s => ({addressHint: s.exploreAddressHint, setAddressHint: s.setExploreAddressHint})))
 	const profiles = buildDownloadProfileActionModel(profilesPrefs)
+	const profileName = useProfileDisplayName()
+	const autoDownloadProfileName = profileName(profiles.activeProfile)
 	const mountedRef = useExploreTabActive()
 	const nudgeMode = useExploreModeNudge()
 	useExploreLinkActions()
@@ -105,6 +110,9 @@ function ExploreBrowser({onEditProfile, onNewProfile, onManageProfiles}: Explore
 				onDownloadVideo={grabVideo}
 				onInteractive={() => openExploreInteractive(state.url)}
 				onToggleAdBlock={enabled => void setExploreAdBlock(enabled)}
+				autoDownload={autoDownload}
+				autoDownloadProfileName={autoDownloadProfileName}
+				onToggleAutoDownload={enabled => void setClipboardAutoDownload(enabled)}
 				zoom={zoom}
 				onZoomChange={setExploreZoom}
 				compact={compact}

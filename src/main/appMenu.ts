@@ -2,7 +2,8 @@ import type {MenuItemConstructorOptions} from 'electron'
 import {FEEDBACK_CONFIGURED} from '@shared/constants.js'
 import {LANGUAGE_NATIVE_NAMES, SUPPORTED_LANGS} from '@shared/i18n/types.js'
 import {formatLimitRateLabel, isLimitRatePreset, LIMIT_RATE_PRESETS} from '@shared/limitRate.js'
-import {type MenuAction, type SupportedLang, type UiTheme} from '@shared/schemas.js'
+import {type SupportedLang, type UiTheme} from '@shared/schemas.js'
+import {type MenuAction} from '@shared/menuSchemas.js'
 
 export interface AppMenuDeps {
 	appName: string

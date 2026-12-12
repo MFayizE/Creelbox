@@ -255,58 +255,62 @@ export function QueueManagerTab(): ReactNode {
 	return (
 		<section className="console-split grid min-h-0 w-full flex-1" data-testid="queue-manager-tab">
 			<div className="flex min-h-0 min-w-0 flex-col gap-0 p-3" data-testid="queue-manager-main">
-				<QueueManagerToolbar
-					t={t}
-					queue={queue}
-					selectedItems={selectedItems}
-					selectedCount={selectedCount}
-					filter={filter}
-					columns={table.getAllLeafColumns()}
-					onFilterChange={filter => dispatch({type: 'set-filter', filter})}
-					onSelectedAction={action => runSelectedAction(action)}
-					schedulerPaused={schedulerPaused}
-					onPauseAll={() => void pauseAll()}
-					onResumeAll={() => void resumeAll()}
-					onCancelAll={() => void cancelAll()}
-					onClearCompleted={() => void clearCompleted()}
-					autoRemoveCompleted={autoRemoveCompleted}
-					onAutoRemoveCompletedChange={enabled => void setAutoRemoveCompleted(enabled)}
-					onResetColumns={resetColumns}
-				/>
+				{/* One panel, as on the URL screen: the toolbar and the table share a
+				    card rather than floating on the window. */}
+				<div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-deck-card border border-border bg-card" data-testid="queue-manager-panel">
+					<QueueManagerToolbar
+						t={t}
+						queue={queue}
+						selectedItems={selectedItems}
+						selectedCount={selectedCount}
+						filter={filter}
+						columns={table.getAllLeafColumns()}
+						onFilterChange={filter => dispatch({type: 'set-filter', filter})}
+						onSelectedAction={action => runSelectedAction(action)}
+						schedulerPaused={schedulerPaused}
+						onPauseAll={() => void pauseAll()}
+						onResumeAll={() => void resumeAll()}
+						onCancelAll={() => void cancelAll()}
+						onClearCompleted={() => void clearCompleted()}
+						autoRemoveCompleted={autoRemoveCompleted}
+						onAutoRemoveCompletedChange={enabled => void setAutoRemoveCompleted(enabled)}
+						onResetColumns={resetColumns}
+					/>
 
-				{schedulerPaused && hasWaitingItems && (
-					<Alert variant="warning" className="mb-2" data-testid="queue-paused-banner">
-						<CirclePause aria-hidden />
-						<AlertTitle>{t('queue.pausedBanner')}</AlertTitle>
-						<AlertAction>
-							<Button type="button" variant="outline" size="xs" data-testid="queue-resume-from-banner" onClick={() => void resumeAll()}>
-								{t('queue.resumeQueueAction')}
-							</Button>
-						</AlertAction>
-					</Alert>
-				)}
+					{schedulerPaused && hasWaitingItems && (
+						<Alert variant="warning" className="mb-2" data-testid="queue-paused-banner">
+							<CirclePause aria-hidden />
+							<AlertTitle>{t('queue.pausedBanner')}</AlertTitle>
+							<AlertAction>
+								<Button type="button" variant="outline" size="xs" data-testid="queue-resume-from-banner" onClick={() => void resumeAll()}>
+									{t('queue.resumeQueueAction')}
+								</Button>
+							</AlertAction>
+						</Alert>
+					)}
 
-				<QueueManagerTable
-					t={t}
-					table={table}
-					rows={rows}
-					virtualRows={virtualRows}
-					scrollRef={scrollRef}
-					measureElement={rowVirtualizer.measureElement}
-					topVirtualPadding={topVirtualPadding}
-					bottomVirtualPadding={bottomVirtualPadding}
-					renderedColumnCount={renderedColumnCount}
-					renderedColumnIds={renderedColumnIds}
-					columnWidths={tablePreferences.columnWidths}
-					onColumnWidthsChange={setColumnWidths}
-					onMoveColumn={moveColumn}
-					contextItems={contextItems}
-					expandedIds={expandedIds}
-					selectedIds={selectedIds}
-					interactions={interactions}
-					highlightedId={highlightedId}
-					onContextAction={runSelectedAction}
-				/>
+					<QueueManagerTable
+						t={t}
+						table={table}
+						rows={rows}
+						virtualRows={virtualRows}
+						scrollRef={scrollRef}
+						measureElement={rowVirtualizer.measureElement}
+						topVirtualPadding={topVirtualPadding}
+						bottomVirtualPadding={bottomVirtualPadding}
+						renderedColumnCount={renderedColumnCount}
+						renderedColumnIds={renderedColumnIds}
+						columnWidths={tablePreferences.columnWidths}
+						onColumnWidthsChange={setColumnWidths}
+						onMoveColumn={moveColumn}
+						contextItems={contextItems}
+						expandedIds={expandedIds}
+						selectedIds={selectedIds}
+						interactions={interactions}
+						highlightedId={highlightedId}
+						onContextAction={runSelectedAction}
+					/>
+				</div>
 			</div>
 			<QueueInspector item={inspected} onRemove={item => runSelectedAction('remove', [item])} />
 		</section>

@@ -174,13 +174,15 @@ test('profile scenarios render their seeded browser-mock states', async ({page})
 	await expect(page.getByTestId('profiles-main-input')).toHaveValue('https://www.youtube.com/watch?v=dQw4w9WgXcQ')
 
 	await openScenario(page, 'profiles-split-menu')
+	// The deck opens its picker from the dock rather than on load.
+	await page.getByTestId('profiles-active-profile-trigger').click()
 	await expect(page.getByTestId('profiles-profile-menu')).toBeVisible()
 
 	await openScenario(page, 'profiles-editor')
 	await expect(page.getByTestId('profiles-editor-dialog')).toBeVisible()
 
 	await openScenario(page, 'profiles-bulk')
-	await expect(page.getByTestId('bulk-url-dialog')).toBeVisible()
+	await expect(page.getByTestId('deck-mode-batch')).toHaveAttribute('aria-selected', 'true')
 
 	// Settings opens at the global hotkey, which another app owns.
 	await openScenario(page, 'hotkey-conflict')
@@ -362,9 +364,10 @@ test('screenshots - bulk URL dialog huge input keeps chrome visible', async ({pa
 	]) {
 		await page.setViewportSize(viewport)
 		await openScenario(page, 'profiles-bulk-huge-input')
-		await expect(page.getByTestId('bulk-url-dialog')).toBeVisible({timeout: 6_000})
-		await expect(page.getByTestId('bulk-url-textarea')).toHaveValue(/vite v8\.0\.16 building ssr environment for development/)
+		await expect(page.getByTestId('profiles-main-input')).toHaveValue(/vite v8\.0\.16 building ssr environment for development/, {timeout: 6_000})
 
+		// A paste far longer than the pane must scroll inside the composer
+		// rather than push the deck's own controls off the screen.
 		const metrics = await page.evaluate(() => {
 			const bounds = (selector: string) => {
 				const element = document.querySelector<HTMLElement>(selector)
@@ -372,14 +375,10 @@ test('screenshots - bulk URL dialog huge input keeps chrome visible', async ({pa
 				const rect = element.getBoundingClientRect()
 				return {bottom: rect.bottom, clientHeight: element.clientHeight, overflowY: getComputedStyle(element).overflowY, scrollHeight: element.scrollHeight, top: rect.top}
 			}
-			return {body: bounds('[data-testid="bulk-url-dialog-body"]'), dialog: bounds('[data-testid="bulk-url-dialog"]'), footer: bounds('[data-slot="dialog-footer"]'), header: bounds('[data-slot="dialog-header"]'), textarea: bounds('[data-testid="bulk-url-textarea"]'), viewportHeight: window.innerHeight}
+			return {composer: bounds('[data-testid="deck-composer"]'), textarea: bounds('[data-testid="profiles-main-input"]'), viewportHeight: window.innerHeight}
 		})
 
-		expect(metrics.dialog.top).toBeGreaterThanOrEqual(0)
-		expect(metrics.footer.bottom).toBeLessThanOrEqual(metrics.viewportHeight)
-		expect(metrics.header.top).toBeGreaterThanOrEqual(metrics.dialog.top)
-		expect(metrics.dialog.overflowY).toBe('hidden')
-		expect(metrics.body.overflowY).toBe('auto')
+		expect(metrics.composer.top).toBeGreaterThanOrEqual(0)
 		expect(metrics.textarea.overflowY).toBe('auto')
 		expect(metrics.textarea.scrollHeight).toBeGreaterThan(metrics.textarea.clientHeight)
 

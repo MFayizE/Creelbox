@@ -290,10 +290,9 @@ test('Bulk URLs keeps a video in a Mix one video', async () => {
 	if (!plain || !inMix) throw new Error('fixture catalog needs a sixth video and a Mix of two')
 
 	await withFixtureProductApp({userDataPrefix: 'creelbox-fixture-intake-bulk-user-', outputPrefix: 'creelbox-fixture-intake-bulk-out-'}, async ({page, fixtureServer, files}) => {
-		await page.getByTestId('profiles-bulk-urls').click()
-		await expect(page.getByTestId('bulk-url-dialog')).toBeVisible()
-		await page.getByTestId('bulk-url-textarea').fill(`${fixtureUrl(plain)}\n${fixtureUrl(inMix)}&list=${FIXTURE_MIX_ID}&start_radio=1`)
-		await page.getByTestId('bulk-quick-download').click()
+		await page.getByTestId('deck-mode-batch').click()
+		await page.getByTestId('profiles-main-input').fill(`${fixtureUrl(plain)}\n${fixtureUrl(inMix)}&list=${FIXTURE_MIX_ID}&start_radio=1`)
+		await page.getByTestId('profiles-quick-download').click()
 
 		await expect(page.getByTestId('mixed-prompt-title')).toHaveCount(0)
 		await expect(page.getByTestId('step-playlist-items')).toHaveCount(0)
@@ -319,9 +318,9 @@ test('Bulk URLs asks on its row about a video in a playlist, and This video down
 
 	await withFixtureProductApp({userDataPrefix: 'creelbox-fixture-intake-bulk-ask-user-', outputPrefix: 'creelbox-fixture-intake-bulk-ask-out-'}, async ({page, urls, fixtureServer, files}) => {
 		const mixed = urls.videoInPlaylist(inList)
-		await page.getByTestId('profiles-bulk-urls').click()
-		await page.getByTestId('bulk-url-textarea').fill(`${urls.video(plain)}\n${mixed}`)
-		await page.getByTestId('bulk-quick-download').click()
+		await page.getByTestId('deck-mode-batch').click()
+		await page.getByTestId('profiles-main-input').fill(`${urls.video(plain)}\n${mixed}`)
+		await page.getByTestId('profiles-quick-download').click()
 
 		await expect(page.getByTestId('step-playlist-items')).toHaveCount(0)
 		await page.locator('.downloads-tab-trigger').click()
@@ -364,9 +363,9 @@ test('Bulk URLs: The playlist loads the list in the background, and past the lim
 		},
 		async ({page, urls, fixtureServer}) => {
 			const mixed = urls.videoInPlaylist(inList)
-			await page.getByTestId('profiles-bulk-urls').click()
-			await page.getByTestId('bulk-url-textarea').fill(mixed)
-			await page.getByTestId('bulk-quick-download').click()
+			await page.getByTestId('deck-mode-batch').click()
+			await page.getByTestId('profiles-main-input').fill(mixed)
+			await page.getByTestId('profiles-quick-download').click()
 			await page.locator('.downloads-tab-trigger').click()
 			const row = rows(page).first()
 			await expect(row).toHaveAttribute('data-status', 'needs-choice', {timeout: 10_000})

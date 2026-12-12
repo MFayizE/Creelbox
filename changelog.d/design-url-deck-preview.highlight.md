@@ -1,0 +1,1 @@
+**The deck reads a link before it pulls it.** The URL screen now shows the picture, title, channel and duration of what you pasted, what the active profile will take from it, and the name the file will land as. Several links get a row each, with the site they come from and a way to drop one, and the button says how many it will pull.

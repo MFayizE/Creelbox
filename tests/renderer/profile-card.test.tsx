@@ -41,6 +41,9 @@ function badgesOf(card: HTMLElement): string[] {
 }
 
 const EXPECTED_BADGES: Record<string, string[]> = {balanced: ['Modified'], podcast: ['Custom'], 'hd-1080': ['Built-in'], lectures: ['Custom', 'Hidden'], 'best-1440': ['Built-in', 'Hidden']}
+// On a library card "Built-in" is the default and goes unsaid; what a card
+// says is only what sets it apart.
+const EXPECTED_CARD_BADGES: Record<string, string[]> = {balanced: ['Modified'], podcast: ['Custom'], 'hd-1080': [], lectures: ['Custom', 'Hidden'], 'best-1440': ['Hidden']}
 
 afterEach(() => {
 	cleanup()
@@ -49,23 +52,25 @@ afterEach(() => {
 
 describe('profile card on the Profiles tab', () => {
 	function renderTab(onPick = vi.fn()): ReturnType<typeof vi.fn> {
-		render(<ProfilesManageTab activeProfile={saved('balanced')} profiles={SAVED} profilesPrefs={PREFS} onEdit={vi.fn()} onMove={vi.fn()} onPick={onPick} onRemove={vi.fn()} onToggleEnabled={vi.fn()} />)
+		render(<ProfilesManageTab activeProfile={saved('balanced')} profiles={SAVED} profilesPrefs={PREFS} onEdit={vi.fn()} onMove={vi.fn()} onPick={onPick} onRemove={vi.fn()} onToggleEnabled={vi.fn()} onReorderPinned={vi.fn()} onTogglePinned={vi.fn()} />)
 		return onPick
 	}
 
 	it('badges each profile by where it comes from, and Hidden when turned off', () => {
 		renderTab()
-		for (const [id, badges] of Object.entries(EXPECTED_BADGES)) expect(badgesOf(screen.getByTestId(`profiles-manage-card-${id}`)), id).toEqual(badges)
+		for (const [id, badges] of Object.entries(EXPECTED_CARD_BADGES)) expect(badgesOf(screen.getByTestId(`profiles-manage-card-${id}`)), id).toEqual(badges)
 	})
 
 	it('checks the active profile only', () => {
 		renderTab()
 		expect(screen.getByTestId('profiles-manage-card-balanced')).toHaveAttribute('data-active', 'true')
 		expect(screen.getByTestId('profiles-manage-card-balanced-picker')).toHaveAttribute('aria-pressed', 'true')
-		expect(screen.getByTestId('profiles-manage-card-balanced-check')).toHaveClass('opacity-100')
+		// The active card says so in words, where the others offer "Use".
+		expect(screen.getByTestId('profiles-manage-card-balanced-check')).toBeInTheDocument()
 		expect(screen.getByTestId('profiles-manage-card-podcast')).not.toHaveAttribute('data-active')
 		expect(screen.getByTestId('profiles-manage-card-podcast-picker')).toHaveAttribute('aria-pressed', 'false')
-		expect(screen.getByTestId('profiles-manage-card-podcast-check')).toHaveClass('opacity-0')
+		expect(screen.queryByTestId('profiles-manage-card-podcast-check')).not.toBeInTheDocument()
+		expect(screen.getByTestId('profiles-manage-card-podcast-use')).toBeInTheDocument()
 	})
 
 	it('picks an enabled profile', () => {

@@ -189,7 +189,12 @@ async function runProbe(url: string, playlistMode: ProbePlaylistMode, set: SetSt
 async function finishProbe(url: string, playlistMode: ProbePlaylistMode, set: SetState, get: GetState, firstProbe: boolean): Promise<void> {
 	const playlistScope = probeScopeFor(get().playlistScope, get())
 	const run = wizardProbeRun
-	const result = await window.appApi.downloads.probe({url, playlistMode, ...(playlistMode === 'video' ? {} : {playlistScope})})
+	// The deck already looked at this link to draw its card. That look is a
+	// full probe of the same video, so the download reuses it instead of
+	// asking yt-dlp the same question twice.
+	const peek = get().urlPeek
+	const peeked = playlistMode === 'video' && peek.status === 'ready' && peek.kind === 'video' && peek.url === url ? peek.video : null
+	const result = peeked ? ({ok: true, data: peeked} as const) : await window.appApi.downloads.probe({url, playlistMode, ...(playlistMode === 'video' ? {} : {playlistScope})})
 	if (run !== wizardProbeRun) return
 	if (!result.ok) {
 		set(projectProbeFailure(result.error))

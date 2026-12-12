@@ -407,8 +407,8 @@ test('Electron bulk list expands a pasted playlist URL instead of queueing it wh
 
 	await withFixtureProductApp({userDataPrefix: 'creelbox-fixture-bulk-playlist-user-', outputPrefix: 'creelbox-fixture-bulk-playlist-out-'}, async ({app, page, outputDir, urls, files}) => {
 		await startBulkFromClipboard(page, app, urls.playlist())
-		await expect(page.locator('[data-testid="bulk-url-valid-count"]')).toContainText('1')
-		await page.locator('[data-testid="bulk-url-confirm"]').click()
+		await expect(page.locator('[data-testid="deck-batch-ready"]')).toContainText('1')
+		await page.locator('[data-testid="profiles-interactive-download"]').click()
 
 		// One pasted URL, but one row per entry. A single row here is the bug.
 		await expect(page.locator('[data-testid="step-playlist-items"]')).toBeVisible({timeout: 90_000})
@@ -458,7 +458,7 @@ test('Electron bulk review cuts a pasted list at the load limit and says so', as
 		},
 		async ({app, page, urls}) => {
 			await startBulkFromClipboard(page, app, `${urls.video(videoId)}\n${urls.playlist()}`)
-			await page.locator('[data-testid="bulk-url-confirm"]').click()
+			await page.locator('[data-testid="profiles-interactive-download"]').click()
 
 			await expect(page.locator('[data-testid="step-playlist-items"]')).toBeVisible({timeout: 90_000})
 			await expect(page.locator('[data-testid^="playlist-item-row-"]')).toHaveCount(1 + limit, {timeout: 90_000})
@@ -475,9 +475,9 @@ test('Electron bulk metadata concurrency and back/next navigation reach complete
 	await withFixtureProductApp({behavior: {metadataDelayMs: 2_000}, userDataPrefix: 'creelbox-fixture-electron-user-', outputPrefix: 'creelbox-fixture-electron-out-'}, async ({app, page, fixtureServer, urls, files}) => {
 		const rawBulkText = [...urls.videos(FIXTURE_VIDEO_IDS), urls.video(FIXTURE_VIDEO_IDS[0])].join('\n')
 		await startBulkFromClipboard(page, app, rawBulkText)
-		await expect(page.locator('[data-testid="bulk-url-valid-count"]')).toContainText('10')
-		await expect(page.locator('[data-testid="bulk-url-ignored-count"]')).toContainText('1')
-		await page.locator('[data-testid="bulk-url-confirm"]').click()
+		await expect(page.locator('[data-testid="deck-batch-ready"]')).toContainText('10')
+		await expect(page.locator('[data-testid="deck-batch-dedupe"]')).toContainText('1')
+		await page.locator('[data-testid="profiles-interactive-download"]').click()
 
 		await expect(page.locator('[data-testid="step-playlist-items"]')).toBeVisible()
 		await expect.poll(() => fixtureServer.telemetry().maxActiveProbes, {timeout: 10_000}).toBe(2)
@@ -520,8 +520,8 @@ test('Electron bulk list downloads subtitles only when the Subtitles type is cho
 
 	await withFixtureProductApp({userDataPrefix: 'creelbox-fixture-bulk-subs-user-', outputPrefix: 'creelbox-fixture-bulk-subs-out-'}, async ({app, page, fixtureServer, urls, files}) => {
 		await startBulkFromClipboard(page, app, urls.videos(videoIds).join('\n'))
-		await expect(page.locator('[data-testid="bulk-url-valid-count"]')).toContainText('2')
-		await page.locator('[data-testid="bulk-url-confirm"]').click()
+		await expect(page.locator('[data-testid="deck-batch-ready"]')).toContainText('2')
+		await page.locator('[data-testid="profiles-interactive-download"]').click()
 
 		await expect(page.locator('[data-testid="step-playlist-items"]')).toBeVisible()
 		await clickContinue(page)
@@ -569,8 +569,8 @@ for (const {source, button, expectedText, expectedTrack, unexpectedTrack} of [
 
 		await withFixtureProductApp({userDataPrefix: `creelbox-fixture-bulk-subs-${source}-user-`, outputPrefix: `creelbox-fixture-bulk-subs-${source}-out-`}, async ({app, page, fixtureServer, urls, files}) => {
 			await startBulkFromClipboard(page, app, urls.videos(videoIds).join('\n'))
-			await expect(page.locator('[data-testid="bulk-url-valid-count"]')).toContainText('2')
-			await page.locator('[data-testid="bulk-url-confirm"]').click()
+			await expect(page.locator('[data-testid="deck-batch-ready"]')).toContainText('2')
+			await page.locator('[data-testid="profiles-interactive-download"]').click()
 
 			await expect(page.locator('[data-testid="step-playlist-items"]')).toBeVisible()
 			await clickContinue(page)

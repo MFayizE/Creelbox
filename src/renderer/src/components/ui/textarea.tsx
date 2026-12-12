@@ -3,7 +3,12 @@ import * as React from 'react'
 
 import {cn} from '@renderer/lib/utils.js'
 
-function Textarea({className, ...props}: React.ComponentProps<'textarea'>): ReactNode {
+// `bare` is for a field whose surrounding card already draws the control, as
+// the URL composer's does: the chrome would otherwise be drawn twice.
+function Textarea({className, variant = 'default', ...props}: React.ComponentProps<'textarea'> & {variant?: 'default' | 'bare'}): ReactNode {
+	if (variant === 'bare') {
+		return <textarea data-slot="textarea" className={cn('w-full resize-none bg-transparent outline-none placeholder:text-subtle-foreground', className)} {...props} />
+	}
 	return (
 		<textarea
 			data-slot="textarea"

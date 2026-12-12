@@ -17,7 +17,14 @@ export const toggleVariants = cva(
 	"group/toggle inline-flex min-w-0 items-center justify-center gap-1 rounded-lg border border-transparent bg-clip-padding text-sm font-medium wrap-anywhere transition-all outline-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 aria-pressed:border-primary aria-pressed:bg-primary/12 aria-pressed:text-selected-foreground aria-pressed:inset-ring aria-pressed:inset-ring-primary/12 data-[state=on]:border-primary data-[state=on]:bg-primary/12 data-[state=on]:text-selected-foreground data-[state=on]:inset-ring data-[state=on]:inset-ring-primary/12 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
 	{
 		variants: {
-			variant: {default: 'bg-transparent', outline: 'border-[var(--field-border)] bg-[var(--field-bg)] shadow-[inset_0_1px_0_var(--field-highlight)] hover:border-primary hover:bg-primary/12'},
+			variant: {
+				default: 'bg-transparent',
+				// A rung on a ladder of sizes: unpicked ones sit a shade below the
+				// panel, the picked one is filled solid so the row reads at a glance.
+				ladder:
+					'border-border bg-card text-muted-foreground hover:border-primary/40 hover:bg-card hover:text-foreground aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:inset-ring-transparent data-[state=on]:border-primary data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:inset-ring-transparent',
+				outline: 'border-[var(--field-border)] bg-[var(--field-bg)] shadow-[inset_0_1px_0_var(--field-highlight)] hover:border-primary hover:bg-primary/12'
+			},
 			size: {
 				// Filter pills (extensions, subtitle formats): pair with shape="chip".
 				xs: "min-h-6 rounded-full px-2 text-xs [&_svg:not([class*='size-'])]:size-3",

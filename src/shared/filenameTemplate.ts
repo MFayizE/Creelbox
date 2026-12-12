@@ -532,6 +532,21 @@ export function templateEndsWithBracketedId(template: string): boolean {
 }
 
 /**
+ * The directories and filename this template produces for one real link's
+ * metadata, for a screen that can name the file before it is pulled. Kept
+ * apart rather than joined, because a title may hold a slash of its own and
+ * joining would make it look like a folder. `ext` omitted leaves the name
+ * bare, for a profile that lets the site decide the container. Null when the
+ * template is invalid; the caller then shows nothing rather than a guess.
+ */
+export function renderFilenameTemplate(template: string, meta: TemplateMetadata, ext?: string): {dirs: string[]; file: string} | null {
+	const parsed = parse(template)
+	if (!parsed.ok) return null
+	const name = renderSegment(parsed.file, meta)
+	return {dirs: renderTemplateDirs(template, meta), file: ext ? `${name}.${ext}` : name}
+}
+
+/**
  * Sample-rendered path for live UI preview. Null when the template is invalid.
  *
  * The two samples differ where it matters: a playlist template collapses to a

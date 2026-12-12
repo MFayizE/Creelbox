@@ -1,0 +1,50 @@
+import type {ReactNode} from 'react'
+import {useTranslation} from 'react-i18next'
+import type {QueueItem} from '@shared/types.js'
+import {cn} from '@renderer/lib/utils.js'
+import {Button} from '../ui/button.js'
+import {Progress} from '../ui/progress.js'
+
+// What is being pulled right now, on the screen the pull was asked for: the
+// deck would otherwise go quiet the moment it did its job. Only the few most
+// recent rows; the queue screen holds the rest.
+const TRAY_ROWS = 4
+
+export function DeckPullsTray({items, onClearCompleted, onOpenQueue}: {items: readonly QueueItem[]; onClearCompleted: () => void; onOpenQueue: () => void}): ReactNode {
+	const {t} = useTranslation()
+	if (items.length === 0) return null
+	const shown = items.slice(0, TRAY_ROWS)
+	const done = items.filter(item => item.status === 'done').length
+
+	return (
+		<section className="flex flex-col gap-2.5 rounded-deck-panel border border-border bg-card p-3.5" data-testid="deck-pulls-tray">
+			<div className="flex flex-wrap items-center justify-between gap-2">
+				<span className="text-label uppercase text-muted-foreground">{t('wizard.url.deck.pullsTitle')}</span>
+				<span className="flex items-center gap-2">
+					{done > 0 ? (
+						<Button type="button" variant="ghost" size="sm" onClick={onClearCompleted} className="text-deck-micro" data-testid="deck-pulls-clear">
+							{t('wizard.url.deck.pullsClear')}
+						</Button>
+					) : null}
+					{items.length > shown.length ? (
+						<Button type="button" variant="ghost" size="sm" onClick={onOpenQueue} className="text-deck-micro" data-testid="deck-pulls-more">
+							{t('wizard.url.deck.pullsMore', {count: items.length - shown.length})}
+						</Button>
+					) : null}
+				</span>
+			</div>
+			<ul className="flex flex-col gap-2">
+				{shown.map(item => (
+					<li key={item.id} className="flex items-center gap-3 rounded-deck-chip border border-border bg-secondary px-3 py-2" data-testid={`deck-pull-${item.id}`}>
+						<span className="min-w-0 flex-1">
+							<span className="block truncate text-deck-action font-semibold">{item.title}</span>
+							<span className="block truncate text-deck-micro text-subtle-foreground">{item.progressDetail ?? item.formatLabel}</span>
+						</span>
+						<Progress value={item.progressPercent} className={cn('h-1.5 w-28 shrink-0', item.status === 'done' && 'opacity-60')} />
+						<span className="w-10 shrink-0 text-end font-mono text-deck-micro text-muted-foreground">{Math.round(item.progressPercent)}%</span>
+					</li>
+				))}
+			</ul>
+		</section>
+	)
+}

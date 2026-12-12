@@ -110,14 +110,15 @@ export async function waitForStartupSplashToLeave(page: Page, timeout: number): 
 }
 
 export async function startBulkFromClipboard(page: Page, app: ElectronApplication, rawUrls: string): Promise<void> {
-	await page.locator('[data-testid="profiles-bulk-urls"]').click()
-	await expect(page.locator('[data-testid="bulk-url-dialog"]')).toBeVisible()
+	// The deck takes a batch in the field it already shows: Batch Paste opens
+	// the taller composer, and the links are lines in it.
+	await page.locator('[data-testid="deck-mode-batch"]').click()
 	// Write-then-paste is not atomic, and the clipboard is one machine-wide
 	// resource. Held across both steps so a parallel worker cannot substitute its
 	// own text between them.
 	await withClipboardLock(async () => {
 		await writeClipboard(app, rawUrls)
-		const bulkTextarea = page.locator('[data-testid="bulk-url-textarea"]')
+		const bulkTextarea = page.locator('[data-testid="profiles-main-input"]')
 		await bulkTextarea.click()
 		await page.keyboard.press(process.platform === 'darwin' ? 'Meta+V' : 'Control+V')
 	})

@@ -281,7 +281,7 @@ export function createSystemSlice(set: SetState, get: GetState): SystemSlice {
 
 			// Lifetime-bound: a link copied on any step waits for the Download tab.
 			unbindCopiedLinks?.()
-			unbindCopiedLinks = bindCopiedLinks(set)
+			unbindCopiedLinks = bindCopiedLinks(set, get)
 			unbindOpenedLinks?.()
 			unbindOpenedLinks = bindOpenedLinks(set)
 
@@ -667,6 +667,25 @@ export function createSystemSlice(set: SetState, get: GetState): SystemSlice {
 		setDownloadProfileEnabled: async (id: string, enabled: boolean) => {
 			const profiles = setProfileEnabledInPrefs(currentProfiles(get().settings), id, enabled)
 			await applyProfilesPatchAsync(get, set, 'downloadProfile.enabled', profiles)
+		},
+
+		// Nothing can start from the clipboard unless the clipboard is being
+		// watched, so turning this on turns that on with it. Turning it off
+		// leaves the watcher alone: the copied link goes back to waiting on
+		// the deck, which is the ordinary behaviour.
+		setClipboardAutoDownload: async (enabled: boolean) => {
+			const patch = enabled ? {clipboardAutoDownload: true, clipboardWatchEnabled: true} : {clipboardAutoDownload: false}
+			await applyCommonPatchAsync(get, set, 'clipboardAutoDownload', patch)
+		},
+
+		setPinnedDownloadProfiles: async (pinned: string[]) => {
+			await applyProfilesPatchAsync(get, set, 'downloadProfile.pinned', {...currentProfiles(get().settings), pinned})
+		},
+
+		// Clearing the order is what restores the default one: built-ins first,
+		// in their own order, then custom profiles.
+		resetDownloadProfileOrder: async () => {
+			await applyProfilesPatchAsync(get, set, 'downloadProfile.order', {...currentProfiles(get().settings), order: []})
 		},
 
 		moveDownloadProfile: async (id: string, targetId: string) => {

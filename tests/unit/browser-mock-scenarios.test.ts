@@ -282,7 +282,7 @@ describe('browser mock scenarios', () => {
 		expect(store.submitUrl).not.toHaveBeenCalled()
 		expect(vi.mocked(store.setState).mock.calls[0]?.[0]).toMatchObject({wizardStep: 'url', wizardUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'})
 
-		expect(getScenario('profiles-bulk-huge-input')).toMatchObject({title: 'Bulk URLs huge input', kind: 'profile'})
+		expect(getScenario('profiles-bulk-huge-input')).toMatchObject({title: 'Batch paste, huge input', kind: 'profile'})
 	})
 
 	it('flags only scoped playlist reloads for the empty-scope scenario', () => {

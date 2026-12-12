@@ -82,18 +82,17 @@ describe('DownloadProfileEditor', () => {
 
 		render(<DownloadProfileEditor initialProfile={profile} open onOpenChange={() => undefined} />)
 
-		expect(await screen.findByTestId('profiles-editor-video-resolution')).toHaveTextContent('Up to 1080p')
-		fireEvent.click(screen.getByTestId('profiles-editor-video-resolution'))
+		expect(await screen.findByTestId('profiles-editor-video-resolution-1080')).toHaveAttribute('aria-pressed', 'true')
 
-		expect(await screen.findByTestId('profiles-editor-video-resolution-option-1080')).toBeInTheDocument()
-		expect(screen.getByTestId('profiles-editor-video-resolution-option-720')).toBeInTheDocument()
-		expect(screen.getByTestId('profiles-editor-video-resolution-option-480')).toBeInTheDocument()
-		expect(screen.getByTestId('profiles-editor-video-resolution-option-360')).toBeInTheDocument()
-		expect(screen.getByTestId('profiles-editor-video-resolution-option-240')).toBeInTheDocument()
-		expect(screen.getByTestId('profiles-editor-video-resolution-option-144')).toBeInTheDocument()
-		expect(screen.queryByTestId('profiles-editor-video-resolution-option-best')).not.toBeInTheDocument()
-		expect(screen.queryByTestId('profiles-editor-video-resolution-option-1440')).not.toBeInTheDocument()
-		expect(screen.queryByTestId('profiles-editor-video-resolution-option-2160')).not.toBeInTheDocument()
+		expect(await screen.findByTestId('profiles-editor-video-resolution-1080')).toBeInTheDocument()
+		expect(screen.getByTestId('profiles-editor-video-resolution-720')).toBeInTheDocument()
+		expect(screen.getByTestId('profiles-editor-video-resolution-480')).toBeInTheDocument()
+		expect(screen.getByTestId('profiles-editor-video-resolution-360')).toBeInTheDocument()
+		expect(screen.getByTestId('profiles-editor-video-resolution-240')).toBeInTheDocument()
+		expect(screen.getByTestId('profiles-editor-video-resolution-144')).toBeInTheDocument()
+		expect(screen.queryByTestId('profiles-editor-video-resolution-best')).not.toBeInTheDocument()
+		expect(screen.queryByTestId('profiles-editor-video-resolution-1440')).not.toBeInTheDocument()
+		expect(screen.queryByTestId('profiles-editor-video-resolution-2160')).not.toBeInTheDocument()
 	})
 
 	it('offers low-data resolutions for best native video profiles', async () => {
@@ -102,10 +101,8 @@ describe('DownloadProfileEditor', () => {
 
 		render(<DownloadProfileEditor initialProfile={profile} open onOpenChange={() => undefined} />)
 
-		fireEvent.click(await screen.findByTestId('profiles-editor-video-resolution'))
-
-		expect(await screen.findByTestId('profiles-editor-video-resolution-option-240')).toBeInTheDocument()
-		expect(screen.getByTestId('profiles-editor-video-resolution-option-144')).toBeInTheDocument()
+		expect(await screen.findByTestId('profiles-editor-video-resolution-240')).toBeInTheDocument()
+		expect(screen.getByTestId('profiles-editor-video-resolution-144')).toBeInTheDocument()
 	})
 
 	it('sends the file type back to Auto when the goal becomes Smart TV', async () => {

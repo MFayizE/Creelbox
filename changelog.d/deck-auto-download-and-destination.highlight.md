@@ -1,0 +1,1 @@
+**Copy a link and let it download itself.** A switch on the URL screen, off until you ask for it, starts a copied link straight away with the profile it names. The folder the next pull lands in is now one click away on the same screen, instead of inside the profile editor.
