@@ -2,6 +2,7 @@ import http from 'node:http'
 import {expect, test, type ElectronApplication, type Page} from '@playwright/test'
 import type {ExploreCookie} from '../../src/shared/sites/types.js'
 import {withFixtureProductApp} from './fixtureProductE2E.js'
+import {openSettingsSection} from './fixtureWorkflow.js'
 
 // Explore idle unload risk group: a while after the user leaves the Explore
 // tab, the page is released to free its memory, and coming back must bring it
@@ -108,7 +109,8 @@ function toolbarButton(page: Page, name: 'Back' | 'Forward') {
 }
 
 async function leaveExplore(page: Page): Promise<void> {
-	await page.getByTestId('home-tab-settings').click()
+	// Settings holds Explore's own switches, and shows one section at a time.
+	await openSettingsSection(page, 'explore')
 	await expect(page.getByTestId('explore-viewport')).toHaveCount(0)
 }
 

@@ -134,7 +134,6 @@
 			"useExplore": "Use Explore sign-in"
 		},
 		"settings": {
-			"description": "Browse YouTube or any other site inside Creelbox, and sign in for videos that need an account.",
 			"idleUnload": "Free memory while away",
 			"idleUnloadDescription": "After 5 minutes on another tab, closes the YouTube home or search page. Coming back reloads it, which takes a few seconds.",
 			"searchEngine": "Search engine",
@@ -145,8 +144,7 @@
 			"signOutConfirm": "Sign out",
 			"signOutConfirmBody": "This clears your sign-ins and browsing data in Explore, on every site. Downloads that need an account will fail until you sign in again.",
 			"signOutConfirmTitle": "Sign out of Explore?",
-			"signOutDescription": "Clears your sign-ins and browsing data in Explore, on every site.",
-			"title": "Explore"
+			"signOutDescription": "Clears your sign-ins and browsing data in Explore, on every site."
 		},
 		"tabLabel": "Explore",
 		"toolbar": {
@@ -397,7 +395,6 @@
 		"filterAll": "All",
 		"filtersLabel": "Queue status filters",
 		"globalActionsLabel": "All items",
-		"header": "Downloads",
 		"inspector": {
 			"added": "Added",
 			"copied": "Copied",
@@ -707,12 +704,10 @@
 		"appearance": {
 			"aboutDesc": "Version and licence, sharing, and telling us what is wrong.",
 			"aboutTitle": "About Creelbox",
-			"description": "How Creelbox looks, and what it says about itself.",
 			"language": "Language",
 			"languageDesc": "Creelbox speaks fifty.",
 			"theme": "Theme",
 			"themeDesc": "Follow the system, or pick light or dark. The rail button cycles the same setting.",
-			"title": "Appearance and app",
 			"zoom": "Interface size",
 			"zoomDesc": "Scales every screen."
 		},
@@ -1658,7 +1653,6 @@
 		"tabsNavAria": "Download profile navigation",
 		"title": "Download",
 		"url": {
-			"advanced": "Advanced",
 			"autoRemoveCompleted": {
 				"description": "Takes a download off the Downloads list a few seconds after it finishes. The files stay in your folder; failed and cancelled downloads stay in the list.",
 				"label": "Remove finished downloads"
@@ -1773,8 +1767,6 @@
 				"globalLabel": "Global shortcut",
 				"recording": "Press keys…",
 				"reset": "Reset to default",
-				"sectionDescription": "Download whatever link you copy, from any app, without opening Creelbox.",
-				"sectionTitle": "Global hotkey",
 				"test": "Test",
 				"toggle": "Enable global hotkey",
 				"toggleDescriptionDetail": "Copy a video link in any app and press the shortcut: Creelbox queues it with your active profile, without switching windows. A link to a video in a playlist downloads the video."
@@ -1942,11 +1934,6 @@
 			"reports": {
 				"toggle": "Send anonymous heartbeat and setup reports",
 				"toggleDescription": "No tracking. Once a day, an anonymous heartbeat sends the app version, install channel, OS, language, country and roughly how long ago Creelbox was installed, so we can count active and new users. When Creelbox sets up or updates its download engine or media tools, it also reports whether that worked and roughly how long it took. No IDs, URLs, video titles or filenames."
-			},
-			"settings": {
-				"behaviorDescription": "Global behavior that affects profile-driven downloads too.",
-				"behaviorHeading": "Download behavior",
-				"inputHeading": "Input"
 			},
 			"tabs": {
 				"profiles": "Profiles",

@@ -164,6 +164,16 @@ export function queueCardByTitle(page: Page, title: string): Locator {
 	return page.locator('[data-testid^="queue-manager-row-"]').filter({hasText: title}).first()
 }
 
+export type SettingsSection = 'appearance' | 'downloads' | 'network' | 'playlists' | 'cookies' | 'explore' | 'profiles' | 'files' | 'behavior' | 'about'
+
+// Settings shows one section at a time, so a control is in the document but
+// hidden until its section is the current one. Reaching a setting means saying
+// which section holds it, the way a user picks it from the list on the left.
+export async function openSettingsSection(page: Page, section: SettingsSection): Promise<void> {
+	await page.getByTestId('home-tab-settings').click()
+	await page.getByTestId(`settings-sections-${section}`).click()
+}
+
 export async function openQueueTab(page: Page): Promise<void> {
 	// Anchored on the trigger's own class, not its label: the tab reads
 	// "Downloads" (queue.tabLabel), so a /^queue/i name match never resolves and

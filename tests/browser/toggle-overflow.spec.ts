@@ -33,7 +33,7 @@ const VIEWPORTS = [
 
 const SCREENS: readonly Screen[] = [
 	{name: 'profile-editor', query: 'scenario=profiles-editor', hash: '', ready: '[data-testid="profiles-editor-name"]'},
-	{name: 'settings', query: '', hash: 'settings', ready: '[data-testid="native-audio-preference"]', section: 'downloads'},
+	{name: 'settings', query: '', hash: 'settings', ready: '[data-testid="native-audio-preference"]', section: 'profiles'},
 	{name: 'settings-limit-rate', query: '', hash: 'settings', ready: '[data-testid="profiles-settings-limit-rate-trigger"]', section: 'downloads', open: {trigger: '[data-testid="profiles-settings-limit-rate-trigger"]', wait: '[data-testid="limit-rate-picker"]'}},
 	{name: 'wizard-formats', query: 'scenario=single-normal&mockStep=formats', hash: '', ready: '[data-testid="step-formats"]'},
 	{name: 'wizard-formats-multilingual-audio', query: 'scenario=probe-audio-multilingual', hash: '', ready: '[data-testid="step-formats"]'},
@@ -279,9 +279,18 @@ async function expectEvenTabSpacing(page: Page): Promise<void> {
 		)
 	)
 	const {gaps, boxGaps, painted} = await tabPaintGaps(page)
+	// Multiply the zoom each ancestor applies, rather than dividing the painted
+	// height by the computed one: getComputedStyle rounds its height to three
+	// decimals, so a rail whose height is not a round multiple of the zoom gave
+	// a ratio a few millionths over, and the floor below it asked for more than
+	// the browser can paint.
 	const zoom = await page.evaluate(() => {
-		const rail = document.querySelector<HTMLElement>('[data-testid="console-rail"]')
-		return rail ? rail.getBoundingClientRect().height / parseFloat(getComputedStyle(rail).height) : 1
+		let scale = 1
+		for (let node = document.querySelector<HTMLElement>('[data-testid="console-rail"]'); node; node = node.parentElement) {
+			const own = Number.parseFloat(getComputedStyle(node).zoom || '1')
+			if (!Number.isNaN(own)) scale *= own
+		}
+		return scale
 	})
 	const where = painted.join(' | ')
 	expect(gaps.length, where).toBeGreaterThan(0)
