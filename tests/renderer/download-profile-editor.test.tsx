@@ -10,6 +10,13 @@ import {i18next} from '@shared/i18n/index.js'
 
 const LINUX_COMMON_PATHS = {desktop: '/home/user/Desktop', documents: '/home/user/Documents', downloads: '/home/user/Downloads', home: '/home/user', music: '/home/user/Music', pictures: '/home/user/Pictures', videos: '/home/user/Videos'}
 
+// The editor asks its four questions one tab at a time, so a control is in the
+// document but hidden until its tab is the current one. Reaching one means
+// naming the tab that holds it, the way a user picks it.
+async function openEditorTab(tab: 'download' | 'saving' | 'subtitles' | 'extras'): Promise<void> {
+	fireEvent.click(await screen.findByTestId(`profiles-editor-tab-${tab}`))
+}
+
 describe('DownloadProfileEditor', () => {
 	it('marks the Best picture goal for best native video profiles', async () => {
 		const profile = BUILTIN_DOWNLOAD_PROFILES.find(item => item.id === 'best-1440')
@@ -301,6 +308,7 @@ describe('DownloadProfileEditor', () => {
 
 		render(<DownloadProfileEditor initialProfile={profile} open onOpenChange={() => undefined} onSave={onSave} />)
 
+		await openEditorTab('subtitles')
 		fireEvent.click(await screen.findByRole('button', {name: 'Remove English'}))
 		expect(await screen.findByText('Choose at least one language, or turn subtitle downloads off.')).toBeInTheDocument()
 		expect(screen.getByRole('button', {name: 'Save profile'})).toBeDisabled()
@@ -321,6 +329,7 @@ describe('DownloadProfileEditor', () => {
 		const onSave = vi.fn<(saved: DownloadProfile) => void>()
 		const {unmount} = render(<DownloadProfileEditor initialProfile={balanced} open onOpenChange={() => undefined} onSave={onSave} />)
 
+		await openEditorTab('subtitles')
 		const toggle = await screen.findByRole('switch', {name: 'Subtitle downloads'})
 		expect(toggle).toHaveAttribute('aria-checked', 'false')
 		fireEvent.click(toggle)
@@ -333,6 +342,7 @@ describe('DownloadProfileEditor', () => {
 		const subtitlesOnly = BUILTIN_DOWNLOAD_PROFILES.find(item => item.id === 'subtitles-only')
 		expect(subtitlesOnly).toBeDefined()
 		render(<DownloadProfileEditor initialProfile={subtitlesOnly} open onOpenChange={() => undefined} />)
+		await openEditorTab('subtitles')
 		const locked = await screen.findByRole('switch', {name: 'Subtitle downloads'})
 		expect(locked).toHaveAttribute('aria-checked', 'true')
 		expect(locked).toHaveAttribute('aria-disabled', 'true')
@@ -346,6 +356,7 @@ describe('DownloadProfileEditor', () => {
 		const embedding: DownloadProfile = {...balanced!, subtitles: {enabled: true, languages: ['en'], source: 'manual-first', mode: 'embed', format: 'ass'}}
 		render(<DownloadProfileEditor initialProfile={embedding} open onOpenChange={() => undefined} />)
 
+		await openEditorTab('subtitles')
 		const delivery = await screen.findByRole('group', {name: 'Delivery'})
 		expect(within(delivery).getByRole('button', {name: 'Embed into video'})).toHaveAttribute('aria-pressed', 'true')
 		expect(
@@ -358,6 +369,7 @@ describe('DownloadProfileEditor', () => {
 
 		fireEvent.click(screen.getByText('Subtitles only'))
 
+		await openEditorTab('subtitles')
 		const noVideo = await screen.findByRole('group', {name: 'Delivery'})
 		expect(within(noVideo).queryByRole('button', {name: 'Embed into video'})).not.toBeInTheDocument()
 		expect(within(noVideo).getByRole('button', {name: 'In the download folder'})).toHaveAttribute('aria-pressed', 'true')
@@ -371,6 +383,7 @@ describe('DownloadProfileEditor', () => {
 		const profile: DownloadProfile = {...builtin!, subtitles: {...builtin!.subtitles, enabled: true, languages: ['en']}}
 		render(<DownloadProfileEditor initialProfile={profile} open onOpenChange={() => undefined} />)
 
+		await openEditorTab('subtitles')
 		const delivery = await screen.findByRole('group', {name: 'Delivery'})
 		expect(
 			within(delivery)
@@ -471,6 +484,7 @@ describe('DownloadProfileEditor', () => {
 		expect(screen.getByTestId('profiles-editor-profile-override')).toHaveTextContent('No override set')
 		expect(screen.getByTestId('profiles-editor-final-destination')).toHaveTextContent('~/Downloads/Balanced 720p')
 
+		await openEditorTab('saving')
 		fireEvent.click(screen.getByRole('button', {name: 'Change global destination'}))
 		expect(onChangeGlobalDestination).toHaveBeenCalled()
 
@@ -490,6 +504,7 @@ describe('DownloadProfileEditor', () => {
 		try {
 			render(<DownloadProfileEditor initialProfile={profile} open onOpenChange={() => undefined} globalDestination="/home/user/Downloads" commonPaths={LINUX_COMMON_PATHS} onChangeGlobalDestination={onChangeGlobalDestination} />)
 
+			await openEditorTab('saving')
 			fireEvent.click(screen.getByRole('button', {name: 'Change global destination'}))
 
 			expect(await screen.findByText('Could not change global destination.')).toBeInTheDocument()
@@ -529,6 +544,7 @@ describe('DownloadProfileEditor', () => {
 
 		render(<DownloadProfileEditor initialProfile={profile} open onOpenChange={() => undefined} onSave={onSave} globalDestination="/home/user/Downloads" commonPaths={LINUX_COMMON_PATHS} />)
 
+		await openEditorTab('saving')
 		fireEvent.click(screen.getByRole('button', {name: 'Set profile override'}))
 
 		const destination = await screen.findByLabelText('Profile override path')
@@ -564,6 +580,7 @@ describe('DownloadProfileEditor', () => {
 		try {
 			render(<DownloadProfileEditor initialProfile={profile} open onOpenChange={() => undefined} />)
 
+			await openEditorTab('saving')
 			fireEvent.click(screen.getByRole('button', {name: 'Set profile override'}))
 
 			expect(await screen.findByText('Could not open folder picker. Enter a path manually.')).toBeInTheDocument()
@@ -587,6 +604,7 @@ describe('DownloadProfileEditor', () => {
 		try {
 			render(<DownloadProfileEditor initialProfile={profile} open onOpenChange={() => undefined} />)
 
+			await openEditorTab('saving')
 			fireEvent.click(screen.getByRole('button', {name: 'Set profile override'}))
 			await waitFor(() => expect(api.dialog.chooseFolder).toHaveBeenCalledTimes(1))
 			expect(screen.queryByText('Could not open folder picker. Enter a path manually.')).not.toBeInTheDocument()

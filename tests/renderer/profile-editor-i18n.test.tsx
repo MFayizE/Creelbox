@@ -83,6 +83,8 @@ describe('profile editor copy', () => {
 		const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined)
 		try {
 			const body = await renderEditor(customProfile('balanced'))
+			// The destination lives behind the editor's Saving tab.
+			fireEvent.click(screen.getByTestId('profiles-editor-tab-saving'))
 			fireEvent.click(within(screen.getByTestId('profiles-editor-profile-override')).getByRole('button'))
 			await waitFor(() => expect(consoleError).toHaveBeenCalled())
 

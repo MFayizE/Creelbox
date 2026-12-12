@@ -8,11 +8,12 @@ import {Alert, AlertDescription} from '../ui/alert.js'
 import {Button} from '../ui/button.js'
 import {Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle} from '../ui/dialog.js'
 import {ScrollArea} from '../ui/scroll-area.js'
+import {Tabs, TabsContent, TabsList, TabsTrigger} from '../ui/tabs.js'
 import {Hint} from '../shared/Hint.js'
 import {ProfileIdentityPanel} from './ProfileIdentityPanel.js'
 import {ProfileDownloadTypePanel, ProfileMediaPanels} from './ProfileMediaPanels.js'
 import {ProfileSubtitlesPanel} from './ProfileSubtitlesPanel.js'
-import {ProfileAdvancedPanel} from './ProfileAdvancedPanel.js'
+import {ProfileExtrasPanel, ProfileSavingPanel} from './ProfileOutputPanels.js'
 import {useProfileDestinationControls} from './useProfileDestinationControls.js'
 import {subtitleCodeForLanguage} from '@renderer/lib/subtitleLanguageCatalog.js'
 
@@ -147,21 +148,50 @@ export function DownloadProfileEditor({
 						<AlertDescription>{profileActionError}</AlertDescription>
 					</Alert>
 				) : null}
-				<ScrollArea className="max-h-[min(78vh,46rem)]">
-					<div className="grid gap-4 p-1 pr-3 lg:grid-cols-[minmax(0,1fr)_minmax(19rem,0.85fr)]">
-						<div className="flex flex-col gap-3">
-							<ProfileIdentityPanel profileId={draft.profileId} profileName={draft.profileName} fallbackName={draft.fallbackName} profileIcon={draft.profileIcon} iconPickerOpen={profileIconPickerOpen} onIconPickerOpenChange={setProfileIconPickerOpen} onAction={updateDraft} />
+				{/* The name belongs to the whole profile, so it stays above the tabs
+				    rather than living in one of them. The rest is four questions --
+				    what to download, where it lands, subtitles, extras -- asked one
+				    at a time instead of as two columns of panels to scan. The panels
+				    stay mounted: a draft is edited across tabs and saved once. */}
+				<ProfileIdentityPanel profileId={draft.profileId} profileName={draft.profileName} fallbackName={draft.fallbackName} profileIcon={draft.profileIcon} iconPickerOpen={profileIconPickerOpen} onIconPickerOpenChange={setProfileIconPickerOpen} onAction={updateDraft} />
 
-							<ProfileDownloadTypePanel mediaMode={draft.mediaMode} onAction={updateDraft} />
+				<Tabs defaultValue="download">
+					<TabsList data-testid="profiles-editor-tabs">
+						<TabsTrigger value="download" className="whitespace-nowrap" data-testid="profiles-editor-tab-download">
+							{t('wizard.profileEditor.tab.download')}
+						</TabsTrigger>
+						<TabsTrigger value="saving" className="whitespace-nowrap" data-testid="profiles-editor-tab-saving">
+							{t('wizard.profileEditor.tab.saving')}
+						</TabsTrigger>
+						<TabsTrigger value="subtitles" className="whitespace-nowrap" data-testid="profiles-editor-tab-subtitles">
+							{t('wizard.profileEditor.tab.subtitles')}
+						</TabsTrigger>
+						<TabsTrigger value="extras" className="whitespace-nowrap" data-testid="profiles-editor-tab-extras">
+							{t('wizard.profileEditor.tab.extras')}
+						</TabsTrigger>
+					</TabsList>
+					<ScrollArea className="max-h-[min(62vh,38rem)]">
+						<div className="p-1 pr-3">
+							<TabsContent value="download" keepMounted className="flex flex-col gap-3">
+								<ProfileDownloadTypePanel mediaMode={draft.mediaMode} onAction={updateDraft} />
 
-							<ProfileMediaPanels draft={draft} globalNativeAudioPreference={globalNativeAudioPreference} globalHdrSetting={globalHdrSetting} onAction={updateDraft} />
+								<ProfileMediaPanels draft={draft} globalNativeAudioPreference={globalNativeAudioPreference} globalHdrSetting={globalHdrSetting} onAction={updateDraft} />
+							</TabsContent>
 
-							<ProfileSubtitlesPanel draft={draft} subtitleLanguagesMissing={subtitleLanguagesMissing} onAction={updateDraft} />
+							<TabsContent value="saving" keepMounted>
+								<ProfileSavingPanel draft={draft} validation={validation} commonPaths={commonPaths} globalDestination={globalDestination} globalFilenameTemplate={globalFilenameTemplate} destinationControls={destinationControls} onAction={updateDraft} />
+							</TabsContent>
+
+							<TabsContent value="subtitles" keepMounted>
+								<ProfileSubtitlesPanel draft={draft} subtitleLanguagesMissing={subtitleLanguagesMissing} onAction={updateDraft} />
+							</TabsContent>
+
+							<TabsContent value="extras" keepMounted>
+								<ProfileExtrasPanel draft={draft} onAction={updateDraft} />
+							</TabsContent>
 						</div>
-
-						<ProfileAdvancedPanel draft={draft} validation={validation} commonPaths={commonPaths} globalDestination={globalDestination} globalFilenameTemplate={globalFilenameTemplate} destinationControls={destinationControls} onAction={updateDraft} />
-					</div>
-				</ScrollArea>
+					</ScrollArea>
+				</Tabs>
 				<ProfileEditorFooter resetProfile={resetProfile} saveDisabled={saving || subfolderInvalid || filenameTemplateError !== null || subtitleLanguagesMissing} onReset={resetProfileOverride} onCancel={() => onOpenChange(false)} onSave={saveProfile} />
 			</DialogContent>
 		</Dialog>

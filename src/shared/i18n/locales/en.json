@@ -1475,13 +1475,13 @@
 				"subtitlesOnly": "This profile queues subtitle files only. Video, audio, SponsorBlock, and media conversion are skipped."
 			},
 			"panel": {
-				"advanced": {
-					"description": "Profiles inherit the global destination unless you set a profile override.",
-					"title": "Advanced options"
-				},
 				"downloadType": {
 					"description": "Choose the primary way you want to download.",
 					"title": "Download type"
+				},
+				"extras": {
+					"description": "Files kept beside the download, and the parts to skip.",
+					"title": "Extras"
 				},
 				"identity": {
 					"description": "Name and icon shown in Quick Download, Bulk URLs, and profile lists.",
@@ -1491,6 +1491,10 @@
 					"enabledCount_one": "{{count}} enabled",
 					"enabledCount_other": "{{count}} enabled",
 					"title": "Output options"
+				},
+				"saving": {
+					"description": "Profiles inherit the global destination unless you set a profile override.",
+					"title": "Where it saves"
 				},
 				"sponsorBlock": {
 					"title": "SponsorBlock"
@@ -1515,6 +1519,12 @@
 				"manualAndAuto": "Manual and auto",
 				"manualFirst": "Manual first, then auto",
 				"manualOnly": "Manual only"
+			},
+			"tab": {
+				"download": "Download",
+				"extras": "Extras",
+				"saving": "Saving",
+				"subtitles": "Subtitles"
 			}
 		},
 		"profileSwitchRow": {

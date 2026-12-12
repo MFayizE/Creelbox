@@ -1,0 +1,1 @@
+The profile editor asks four questions one at a time — what to download, where it saves, subtitles, extras — with the profile's name and icon above them. The destination no longer hides under a panel called "Advanced options".
