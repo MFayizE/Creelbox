@@ -17,7 +17,7 @@ async function withClipboardWatchEnabled(run: () => Promise<void>): Promise<void
 	}
 }
 
-test('Electron clipboard watcher fills and replaces single links with undo, and hints at bulk links', async () => {
+test('Electron clipboard watcher fills an empty field, offers a link over a full one, and hints at bulk links', async () => {
 	test.setTimeout(90_000)
 	// ClipboardWatcher only polls while the window is focused AND visible, so the
 	// behavior under test cannot exist in a hidden window. This is a real product
@@ -50,22 +50,25 @@ test('Electron clipboard watcher fills and replaces single links with undo, and 
 
 					const bulkRaw = [FIXTURE_VIDEO_IDS[1], FIXTURE_VIDEO_IDS[2]].map(urls.video).join('\n')
 					await writeClipboard(app, bulkRaw)
-					// ca33d7d: multi-URL clipboards only produce a hint toast —
-					// automation never opens dialogs, so the watcher must not
-					// auto-open the Bulk dialog on the watcher's behalf.
+					// ca33d7d: multi-URL clipboards only produce a hint toast — the
+					// watcher never fills the deck with a batch on its own.
 					await expect(page.locator('[data-sonner-toast]', {hasText: 'Multiple links copied — use Bulk URLs'})).toBeVisible({timeout: 5_000})
-					await expect(page.locator('[data-testid="bulk-url-dialog"]')).toHaveCount(0)
+					await expect(input).toHaveValue('')
 
-					// One rule: a copied link replaces whatever the field holds, and
-					// the toast's Undo puts the previous text back.
+					// A link copied over a field that already holds something is
+					// offered on the deck's radar, never pasted over the text: the
+					// field only changes when the offer is taken.
 					await input.fill('https://example.com/already-here')
-					const replacingUrl = urls.video(FIXTURE_VIDEO_IDS[3])
-					await writeClipboard(app, replacingUrl)
-					await expect(input).toHaveValue(replacingUrl, {timeout: 5_000})
-					const replacedToast = page.locator('[data-sonner-toast]', {hasText: 'Replaced with copied link'})
-					await expect(replacedToast).toBeVisible()
-					await replacedToast.getByRole('button', {name: 'Undo'}).click()
+					const offeredUrl = urls.video(FIXTURE_VIDEO_IDS[3])
+					await writeClipboard(app, offeredUrl)
+					const radar = page.locator('[data-testid="deck-clipboard-radar"]')
+					await expect(radar).toBeVisible({timeout: 5_000})
+					await expect(page.locator('[data-testid="deck-clipboard-url"]')).toHaveText(offeredUrl)
 					await expect(input).toHaveValue('https://example.com/already-here')
+
+					await page.locator('[data-testid="deck-clipboard-use"]').click()
+					await expect(input).toHaveValue(offeredUrl)
+					await expect(radar).toHaveCount(0)
 				}
 			)
 		})
@@ -118,8 +121,9 @@ test('Paste button takes the copied link again after the watcher used it, and se
 					const bulkRaw = [FIXTURE_VIDEO_IDS[1], FIXTURE_VIDEO_IDS[2]].map(urls.video).join('\n')
 					await writeClipboard(app, bulkRaw)
 					await pasteButton.click()
-					await expect(page.locator('[data-testid="bulk-url-dialog"]')).toBeVisible()
-					await expect(page.locator('[data-testid="bulk-url-textarea"]')).toHaveValue(bulkRaw)
+					// A batch is lines in the deck's own field; no dialog opens.
+					await expect(input).toHaveValue(bulkRaw)
+					await expect(page.locator('[data-testid="deck-mode-batch"]')).toHaveAttribute('aria-selected', 'true')
 				}
 			)
 		})

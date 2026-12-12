@@ -128,11 +128,10 @@ test("Bulk URLs' Quick Download places every link in Downloads at once, and a li
 		},
 		async ({page, urls, files, fixtureServer}) => {
 			const links = [...urls.videos(videoIds), urls.playlist()]
-			await page.getByTestId('profiles-bulk-urls').click()
-			await page.getByTestId('bulk-url-textarea').fill(links.join('\n'))
-			await page.getByTestId('bulk-quick-download').click()
+			await page.getByTestId('deck-mode-batch').click()
+			await page.getByTestId('profiles-main-input').fill(links.join('\n'))
+			await page.getByTestId('profiles-quick-download').click()
 
-			await expect(page.getByTestId('bulk-url-dialog')).toHaveCount(0)
 			await expectNoModal(page)
 			await expect(toast(page, 'Added 3 links to Downloads')).toBeVisible({timeout: 10_000})
 			await viewFromToast(page, 'Added 3 links to Downloads')

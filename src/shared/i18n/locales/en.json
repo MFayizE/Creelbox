@@ -929,16 +929,6 @@
 	},
 	"wizard": {
 		"bulk": {
-			"acceptedCount": "Ready",
-			"description": "Paste video, playlist, channel, search, or audio URLs. Creelbox will clean duplicates before queueing.",
-			"emptyPreview": "Paste one or more URLs to preview the batch.",
-			"ignoredCount": "Ignored",
-			"needsAtLeastOne": "Add at least one supported URL to continue.",
-			"reject": {
-				"duplicate": "Duplicate"
-			},
-			"textareaLabel": "URL list",
-			"textareaPlaceholder": "https://example.com/video-1\nhttps://example.com/video-2\nhttps://example.com/video-3",
 			"title": "Bulk URLs"
 		},
 		"confirm": {

@@ -190,7 +190,7 @@ describe('wizard clipboard auto-fill', () => {
 		copy('Grab https://example.com/one, https://example.com/two')
 
 		expect(useAppStore.getState().wizardUrl).toBe(OLD_URL)
-		expect(screen.queryByTestId('bulk-url-dialog')).not.toBeInTheDocument()
+		expect(screen.queryByTestId('deck-batch')).not.toBeInTheDocument()
 		expect(toastSpy).toHaveBeenCalledExactlyOnceWith('Multiple links copied — use Bulk URLs to add them')
 	})
 

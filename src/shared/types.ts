@@ -57,7 +57,6 @@ export type {
 	BulkMetadataStatus,
 	BulkMetadataItemStatus,
 	BulkMetadataCancelReason,
-	BulkUrlRejectReason,
 	RuntimeBinaryId,
 	RuntimeBinaryChannel,
 	RuntimeBinaryProvider,

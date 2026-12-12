@@ -196,7 +196,7 @@ test('hotkey acknowledges every hidden-window attempt through the OS channel onl
 			await writeClipboard(app, `${url}\n${urls.video(FIXTURE_VIDEO_IDS[1])}`)
 			await pressHotkey(app)
 			await expectSinkLine(sink, 'Multiple links copied — use Bulk URLs')
-			await expect(page.locator('[data-testid="bulk-url-dialog"]')).toHaveCount(0)
+			await expect(page.locator('[data-testid="profiles-main-input"]')).toHaveValue('')
 
 			// Empty clipboard: acknowledged, not silent.
 			await writeClipboard(app, '   ')
