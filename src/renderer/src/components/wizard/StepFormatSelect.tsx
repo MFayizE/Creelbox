@@ -108,17 +108,12 @@ export function StepFormatSelect(): ReactNode {
 				) : wizardMediaKind === 'audio' ? (
 					<AudioColumn view={view.audio} mode={view.mode} audioSelection={audioSelection} onSelect={setAudioSelection} />
 				) : (
-					// Video keeps its chips' width; Audio sits beside it while 18rem are left, else under it. A grid split the
-					// width instead, and a video with many codec columns (8K HDR) spilled over the other list.
-					<div className="flex flex-wrap items-start gap-5 lg:gap-x-12">
-						<div className="max-w-full flex-none">
-							<VideoColumn view={view.video} selectedVideoFormatId={selectedVideoFormatId} onSelect={setSelectedVideoFormatId} onFilter={filter => void setVideoCodecFilter(filter)} />
-						</div>
-						{silent ? null : (
-							<div className="max-w-full min-w-72 flex-1 basis-0">
-								<AudioColumn view={view.audio} mode={view.mode} audioSelection={audioSelection} onSelect={setAudioSelection} />
-							</div>
-						)}
+					// One table under the other, each the full width of the step: a table
+					// reads down its columns, and two of them side by side would give
+					// neither enough width to hold Size and Bitrate without scrolling.
+					<div className="flex min-w-0 flex-col gap-6">
+						<VideoColumn view={view.video} selectedVideoFormatId={selectedVideoFormatId} onSelect={setSelectedVideoFormatId} onFilter={filter => void setVideoCodecFilter(filter)} />
+						{silent ? null : <AudioColumn view={view.audio} mode={view.mode} audioSelection={audioSelection} onSelect={setAudioSelection} />}
 					</div>
 				)}
 			</div>

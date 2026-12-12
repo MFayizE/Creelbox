@@ -1072,6 +1072,18 @@
 			"skipToConfirm": "Skip to confirm",
 			"skipToConfirmTooltip": "Uses your saved preferences for all remaining steps. To change a setting, continue step by step instead — your choice will be saved for next time.",
 			"sniffing": "Sniffing out the best formats for you…",
+			"table": {
+				"bitrate": "Bitrate",
+				"choose": "Choose a stream",
+				"codec": "Codec",
+				"details": "Details",
+				"fps": "FPS",
+				"notes": "Notes",
+				"quality": "Quality",
+				"range": "Range",
+				"resolution": "Resolution",
+				"size": "Size"
+			},
 			"total": "Total",
 			"video": "Video",
 			"withAudio": "with audio"

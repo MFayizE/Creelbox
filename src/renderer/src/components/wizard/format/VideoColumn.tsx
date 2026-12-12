@@ -1,11 +1,12 @@
-import {Fragment, type ReactNode} from 'react'
+import {useMemo, type ReactNode} from 'react'
 import {useTranslation} from 'react-i18next'
 import {videoCodecFilterSchema, type VideoCodecFilter} from '@shared/schemas.js'
 import type {FormatSelectionView, VideoFormatRow, VideoLine} from '../../../store/formatSelectionView.js'
-import {RadioGroup} from '../../ui/radio-group.js'
 import {ToggleGroup, ToggleGroupItem} from '../../ui/toggle-group.js'
 import {SectionLabel} from '../../shared/SectionLabel.js'
-import {FormatChip, FormatLineName} from './FormatLine.js'
+import {Hint} from '../../shared/Hint.js'
+import {FormatLineName, MarkerIcon, ProfileDot} from './FormatLine.js'
+import {FormatTable, type FormatTableColumn, type FormatTableRow} from './FormatTable.js'
 
 interface VideoColumnProps {
 	view: FormatSelectionView['video']
@@ -20,15 +21,78 @@ function streamName(line: VideoLine, row: VideoFormatRow, profileLabel: string |
 	return [resolution, row.codec, row.ext, row.fps ? `${row.fps} fps` : null, row.range, ...row.markers.map(view => view.label), row.bitrate, row.size, profileLabel].flatMap(part => (part ? [part] : [])).join(' · ')
 }
 
-// One row per resolution; columns per dynamic range (HDR formats, then SDR) and,
-// inside each, per codec: HDR or SDR reads across the header instead of as a tag
-// on every chip, and a codec sits in the same column on every line. Columns are
-// as wide as their widest chip and pack to the start, so an SDR-only video with
-// one codec is one compact column rather than chips stretched across the screen.
+// One row per stream: resolution, codec, frame rate, size and bitrate each get
+// a column, so two streams are compared by reading down rather than by hovering
+// a chip. Dynamic range is a column only when the video has more than one --
+// an SDR-only video would otherwise spend a column saying SDR all the way down.
 export function VideoColumn({view, selectedVideoFormatId, onSelect, onFilter}: VideoColumnProps): ReactNode {
 	const {t} = useTranslation()
 	const profileLabel = t(view.profilePickIsFallback ? 'wizard.formats.profile.closestTag' : 'wizard.formats.profile.tag')
-	const columns = {gridTemplateColumns: `max-content repeat(${view.columns.length}, auto)`}
+	// A column earns its width only when a stream fills it: an SDR-only video
+	// would otherwise spend one saying SDR all the way down, and a site that
+	// reports no bitrates would spend one on a column of dashes.
+	const has = (pick: (row: VideoFormatRow) => unknown): boolean => view.lines.some(line => line.variants.some(row => pick(row) !== null && pick(row) !== undefined))
+	const showRange = view.ranges.length > 1
+	const showFps = has(row => row.fps)
+	const showBitrate = has(row => row.bitrate)
+	const showSize = has(row => row.size)
+
+	const columns = useMemo((): FormatTableColumn[] => {
+		const base: FormatTableColumn[] = [
+			{key: 'resolution', label: t('wizard.formats.table.resolution')},
+			{key: 'codec', label: t('wizard.formats.table.codec')}
+		]
+		if (showFps) base.push({key: 'fps', label: t('wizard.formats.table.fps'), numeric: true})
+		if (showRange) base.push({key: 'range', label: t('wizard.formats.table.range')})
+		if (showSize) base.push({key: 'size', label: t('wizard.formats.table.size'), numeric: true})
+		if (showBitrate) base.push({key: 'bitrate', label: t('wizard.formats.table.bitrate'), numeric: true})
+		base.push({key: 'notes', label: t('wizard.formats.table.notes')})
+		return base
+	}, [showBitrate, showFps, showRange, showSize, t])
+
+	// The lines hold the streams in the order the list shows them; a line's name
+	// is said once per stream here, because a table row has to stand on its own.
+	const rows = useMemo(
+		(): FormatTableRow[] =>
+			view.lines.flatMap(line =>
+				line.variants.map(row => ({
+					value: row.formatId,
+					name: streamName(line, row, row.isProfilePick ? profileLabel : null),
+					cells: {
+						resolution: row.hint ? (
+							<Hint label={row.hint}>
+								<span className="inline-flex cursor-help">
+									<FormatLineName name={line.name} alias={line.alias} />
+								</span>
+							</Hint>
+						) : (
+							<FormatLineName name={line.name} alias={line.alias} />
+						),
+						codec: <span className="font-medium">{row.codec ?? row.ext}</span>,
+						fps: row.fps ?? <span className="text-subtle-foreground">—</span>,
+						range: <span className="text-subtle-foreground">{row.range}</span>,
+						size: row.size ?? <span className="text-subtle-foreground">—</span>,
+						bitrate: row.bitrate ?? <span className="text-subtle-foreground">—</span>,
+						notes: (
+							<span className="flex items-center gap-2 text-caption text-subtle-foreground">
+								{row.markers.map(marker => (
+									<MarkerIcon key={marker.marker} {...marker} />
+								))}
+								{row.hasAudio && view.mixedAudio ? <span>{t('wizard.formats.withAudio')}</span> : null}
+								{row.isProfilePick ? (
+									<Hint label={profileLabel}>
+										<span className="inline-flex cursor-help items-center">
+											<ProfileDot className="transition profile-why:scale-150 profile-why:ring-4 profile-why:ring-primary/40" />
+										</span>
+									</Hint>
+								) : null}
+							</span>
+						)
+					}
+				}))
+			),
+		[profileLabel, t, view.lines, view.mixedAudio]
+	)
 
 	return (
 		<div className="flex min-w-0 flex-col" data-testid="video-column">
@@ -58,46 +122,7 @@ export function VideoColumn({view, selectedVideoFormatId, onSelect, onFilter}: V
 				) : null}
 			</div>
 
-			{/* The step scrolls down; the list scrolls sideways only when the step is narrower than its chips (many
-			    codec columns in a zoomed minimum window), rather than run past the step's edge. Its padding keeps the
-			    profile dot and focus ring inside the scroller's clip. A scroller still reports its chips' full width,
-			    so Audio moves under Video rather than squeeze it.
-			    A disabled column shows nothing as chosen, even though the store keeps a selection.
-			    The range header shares the chips' grid, so each header sits over its own column. It shows
-			    even for SDR alone, so the first chips sit level with Audio's under its codec header. */}
-			<RadioGroup value={view.disabled ? null : selectedVideoFormatId} onValueChange={value => onSelect(String(value))} disabled={view.disabled} aria-label={t('wizard.formats.video')} className="items-center justify-start gap-x-2 gap-y-1.5 overflow-x-auto pt-1 pe-1.5 pb-1" style={columns}>
-				<span aria-hidden />
-				{view.ranges.map(range => (
-					<span key={range} aria-hidden className="px-3 text-caption text-subtle-foreground" style={{gridColumn: `span ${view.columns.filter(column => column.range === range).length}`}}>
-						{range}
-					</span>
-				))}
-				{view.lines.map(line => (
-					<Fragment key={line.id}>
-						<FormatLineName name={line.name} alias={line.alias} />
-						{view.columns.map(({range, codec}) => {
-							const row = line.variants.find(variant => variant.range === range && variant.codec === codec)
-							return row ? (
-								<FormatChip
-									key={`${range}|${codec}`}
-									value={row.formatId}
-									name={streamName(line, row, row.isProfilePick ? profileLabel : null)}
-									hint={row.hint}
-									label={row.chipLabel}
-									markers={row.markers}
-									tags={row.hasAudio && view.mixedAudio ? [...row.chipTags, t('wizard.formats.withAudio')] : row.chipTags}
-									size={row.size}
-									profilePick={row.isProfilePick}
-									disabled={view.disabled}
-									stacked
-								/>
-							) : (
-								<span key={`${range}|${codec}`} />
-							)
-						})}
-					</Fragment>
-				))}
-			</RadioGroup>
+			<FormatTable label={t('wizard.formats.video')} chooseLabel={t('wizard.formats.table.choose')} columns={columns} rows={rows} value={selectedVideoFormatId} onValueChange={onSelect} disabled={view.disabled} testId="video-table" />
 		</div>
 	)
 }

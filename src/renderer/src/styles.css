@@ -404,6 +404,17 @@ body {
 	color: var(--destructive);
 }
 
+/* The format table: a quiet header that stays legible against the rows, and
+   rows tight enough that a long format list is still one screenful. */
+.console-format-table thead tr {
+	background: var(--surface-raised);
+}
+
+.console-format-table th,
+.console-format-table td {
+	padding-block: 7px;
+}
+
 .console-kv-list {
 	display: flex;
 	flex-direction: column;

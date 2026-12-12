@@ -26,7 +26,7 @@ const TAG = 'shrink-0 text-caption text-subtle-foreground group-data-checked/rad
 const MARKER_ICONS = {'ai-upscaled': Sparkles, 'enhanced-bitrate': Gauge, damaged: TriangleAlert, watermarked: Stamp, 'spatial-audio': Headphones} as const satisfies Record<StreamMarker, LucideIcon>
 const MARKER_HINT_DELAY_MS = 300
 
-function MarkerIcon({marker, label}: StreamMarkerView): ReactNode {
+export function MarkerIcon({marker, label}: StreamMarkerView): ReactNode {
 	const Icon = MARKER_ICONS[marker]
 	return (
 		<Hint label={label} delay={MARKER_HINT_DELAY_MS}>

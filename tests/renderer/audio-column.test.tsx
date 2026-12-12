@@ -30,7 +30,8 @@ describe('AudioColumn', () => {
 
 		const streams = screen.getAllByRole('radio').filter(radio => radio.getAttribute('aria-label')?.startsWith('English'))
 		expect(streams.map(radio => radio.getAttribute('aria-label'))).toEqual(['English · mp4 · High quality', 'English · mp4 · Low quality'])
-		expect(streams.map(radio => radio.textContent)).toEqual([expect.stringContaining('High quality'), expect.stringContaining('Low quality')])
+		// The grade is said in the row's Quality column, not only in the radio's name.
+		expect(streams.map(radio => radio.closest('tr')?.textContent)).toEqual([expect.stringContaining('High quality'), expect.stringContaining('Low quality')])
 	})
 
 	it('names the languages in the UI language, with the original marked', async () => {
