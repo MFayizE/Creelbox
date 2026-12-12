@@ -1,6 +1,7 @@
 import {useState, useEffect, useMemo, type CSSProperties, type JSX, type ReactNode} from 'react'
 import {useTranslation} from 'react-i18next'
 import type {DependencyDiagnostic, DependencyId, WarmupProgressEvent} from '@shared/types.js'
+import {BrandMark} from '../shared/BrandMark.js'
 import {Button} from '../ui/button.js'
 import {RepairPanel} from './RepairPanel.js'
 import {SplashSetup} from './SplashSetup.js'
@@ -217,7 +218,10 @@ export function WarmupSplash({initialized, warmupBlocking, warmupDiagnostics, wa
 			    the last: the setup heading fades in where the greeting was, and
 			    only the lines below it change. */}
 			<div className="splash-anchor">
-				<p className="splash-brand">Creelbox</p>
+				{/* The wordmark itself, not its name set in the interface font:
+				    the one screen that exists to say whose app this is should
+				    say it in the brand's own letters. */}
+				<BrandMark kind="wordmark" className="splash-brand" label="Creelbox" testId="splash-brand" />
 				<div className="splash-head" data-testid="splash-head" data-setup={setupShown}>
 					{showGreeting && (
 						<p className="splash-greeting" data-testid="splash-greeting" aria-hidden={setupShown || undefined}>

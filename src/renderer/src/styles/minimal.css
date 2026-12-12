@@ -45,6 +45,7 @@
 	--shade: transparent;
 	--primary-fill: linear-gradient(hsl(81 100% 50%), hsl(81 100% 50%));
 	--selected-fill: linear-gradient(transparent, transparent);
+	--splash-wash: linear-gradient(135deg, hsl(120 17% 98%), hsl(127 100% 95%));
 	--hover-brightness: 0.94;
 }
 
@@ -84,5 +85,6 @@
 	--shade: transparent;
 	--primary-fill: linear-gradient(hsl(81 100% 50%), hsl(81 100% 50%));
 	--selected-fill: linear-gradient(transparent, transparent);
+	--splash-wash: linear-gradient(135deg, hsl(171 58% 7%) 0%, hsl(169 51% 8%) 52%, hsl(159 62% 15%) 100%);
 	--hover-brightness: 1.12;
 }
