@@ -423,6 +423,31 @@ body {
 /* The queue's two columns: the table takes what is left, the inspector is a
    fixed reading width. Under 1100px the inspector would squeeze the table past
    usefulness, so it folds away and the row's own expander carries the detail. */
+/* The wizard's three columns: the steps you are walking, the step itself, and
+   what the run will do. Below 1280px the summary folds away (the Review step
+   says the same thing in full), and below 1000px the steps fold too -- the
+   step's own Back button is the way out at that width. */
+.console-three {
+	grid-template-columns: 208px minmax(0, 1fr) 320px;
+	min-height: 0;
+}
+@media (width < 1280px) {
+	.console-three {
+		grid-template-columns: 208px minmax(0, 1fr);
+	}
+	.console-three > .console-side {
+		display: none;
+	}
+}
+@media (width < 1000px) {
+	.console-three {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.console-three > .console-nav {
+		display: none;
+	}
+}
+
 .console-split {
 	grid-template-columns: minmax(0, 1fr) 348px;
 	min-height: 0;
@@ -439,6 +464,33 @@ body {
 .console-side {
 	border-inline-start: 1px solid var(--border);
 	background: var(--surface-raised);
+}
+
+.console-nav {
+	border-inline-end: 1px solid var(--border);
+	background: var(--surface-raised);
+}
+.console-nav-heading {
+	font: var(--text-label);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--subtle-foreground);
+}
+.console-nav-item[aria-current='step'] {
+	background: var(--primary);
+	color: var(--primary-foreground);
+	font-weight: 600;
+}
+.console-nav-item[data-done] {
+	color: var(--foreground);
+}
+.console-nav-badge {
+	display: inline-flex;
+	align-items: center;
+	color: var(--primary);
+}
+.console-nav-item[aria-current='step'] .console-nav-badge {
+	color: var(--primary-foreground);
 }
 
 .console-rail .explore-new-dot {

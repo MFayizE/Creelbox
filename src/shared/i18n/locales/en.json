@@ -1517,6 +1517,8 @@
 			"subtitles": "Subtitles",
 			"url": "URL"
 		},
+		"stepsHeading": "Steps",
+		"stepsNav": "Download steps",
 		"subtitles": {
 			"autoAssNote": "Auto-captions will be saved as SRT instead of ASS — for YouTube videos they're cleaned of rolling-cue duplication, which our ASS converter can't replicate yet.",
 			"autoBadge": "Auto",
@@ -1539,6 +1541,18 @@
 			"searchPlaceholder": "Search languages…",
 			"sectionAuto": "Auto-generated",
 			"sectionManual": "Manual"
+		},
+		"summary": {
+			"estimated": "Estimated",
+			"extras": "Extras",
+			"format": "Format",
+			"label": "What this download will do",
+			"notSet": "Not set",
+			"savingTo": "Saving to",
+			"sponsorBlock": "SponsorBlock",
+			"subtitles": "Subtitles",
+			"unknownSize": "Not known",
+			"untitled": "Not probed yet"
 		},
 		"tabsNavAria": "Download profile navigation",
 		"title": "Download",

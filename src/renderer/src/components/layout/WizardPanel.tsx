@@ -9,6 +9,8 @@ import {cn} from '@renderer/lib/utils.js'
 import {TopBar} from './TopBar.js'
 import {collectionKindForWizardUrls} from '../../store/wizard/collectionKind.js'
 import {Check} from 'lucide-react'
+import {SectionNav} from '../console/SectionNav.js'
+import {WizardSummary} from '../wizard/WizardSummary.js'
 import {Card} from '../ui/card.js'
 
 // The wizard lives on the same glass stage as the tabs. Overflow stays visible
@@ -35,6 +37,7 @@ export function WizardPanel(): ReactNode {
 	const playlistSelection = useAppStore(s => s.playlistSelection)
 	const wizardExtractor = useAppStore(s => s.wizardExtractor)
 	const multiProfileMode = useAppStore(s => s.multiProfileMode)
+	const goToStep = useAppStore(s => s.goToStep)
 
 	const graph = useMemo(() => buildWizardStepGraph({wizardStep, wizardMode, playlistSelection, wizardExtractor, multiProfileMode}), [wizardStep, wizardMode, playlistSelection, wizardExtractor, multiProfileMode])
 
@@ -66,39 +69,39 @@ export function WizardPanel(): ReactNode {
 			    The scrollport, named only when it is the one that scrolls: on the home
 			    the scroll belongs to the home's own region, which carries the name
 			    there. One element answers to it at a time, either way. */}
-			<div className={cn('flex min-h-0 min-w-0 flex-1 flex-col', isDownloadHome ? '' : 'overflow-y-auto px-6 pt-3')} data-testid={isDownloadHome ? undefined : 'wizard-scrollport'}>
-				<WizardStage enabled={!isDownloadHome}>
-					{wizardStep !== 'error' && !isDownloadHome && (
-						<div className="flex items-center mb-4" aria-hidden data-testid="step-indicator">
-							{visibleSteps.map((stepKey, i) => {
-								const isDone = i < activeIndex
-								const isActive = i === activeIndex
-								return (
-									<div key={stepKey} className="flex items-center flex-1 last:flex-none">
-										<div className="flex flex-col items-center gap-1">
-											<div
-												className={cn(
-													'flex size-6 items-center justify-center rounded-full border text-xs font-bold transition-all duration-300',
-													isActive && 'border-primary bg-primary/12 text-selected-foreground ring-3 ring-primary/12',
-													isDone && 'border-transparent bg-primary text-primary-foreground',
-													!isActive && !isDone && 'border-border-strong bg-card text-muted-foreground'
-												)}
-											>
-												{isDone ? <Check className="size-3.5" strokeWidth={3} aria-hidden /> : i + 1}
-											</div>
-											<span className={cn('text-label uppercase', isActive ? 'text-selected-foreground' : 'text-subtle-foreground')}>{t(stepLabelKey(stepKey))}</span>
-										</div>
-										{i < visibleSteps.length - 1 && <div className={cn('mx-1 mb-4 h-0.5 flex-1 rounded-full transition-all duration-500', isDone ? 'bg-primary' : 'bg-border-strong')} />}
-									</div>
-								)
-							})}
-						</div>
+			{isDownloadHome ? (
+				<div className="flex min-h-0 min-w-0 flex-1 flex-col">
+					<WizardStage enabled={false}>{wizardStep === 'error' ? <StepError /> : activeDescriptor ? <Suspense fallback={<WizardStepFallback />}>{activeDescriptor.render()}</Suspense> : null}</WizardStage>
+					<MixedUrlPromptDialog />
+				</div>
+			) : (
+				// Three columns, as the prototype has them: the steps you are walking,
+				// the step itself, and what the run will do once you are done. The steps
+				// used to be a horizontal indicator that could only be read, never used;
+				// `goToStep` already refuses anything ahead of the current step, so the
+				// nav is a way back to a decision without losing the ones after it.
+				<div className="console-three grid min-h-0 min-w-0 flex-1">
+					{wizardStep === 'error' ? null : (
+						<SectionNav
+							label={t('wizard.stepsNav')}
+							heading={t('wizard.stepsHeading')}
+							testId="wizard-steps"
+							current={visibleSteps[activeIndex] ?? visibleSteps[0] ?? 'url'}
+							onSelect={step => goToStep(step)}
+							items={visibleSteps.map((stepKey, index) => ({value: stepKey, label: t(stepLabelKey(stepKey)), done: index < activeIndex, disabled: index >= activeIndex, badge: index < activeIndex ? <Check aria-hidden className="size-4" /> : undefined}))}
+						/>
 					)}
 
-					{wizardStep === 'error' ? <StepError /> : activeDescriptor ? <Suspense fallback={<WizardStepFallback />}>{activeDescriptor.render()}</Suspense> : null}
-				</WizardStage>
-				<MixedUrlPromptDialog />
-			</div>
+					{/* No bottom padding: the stage's footer is meant to rest on the bottom
+					    of the scrollport, and padding inside the scrolling box holds it off. */}
+					<div className="flex min-h-0 min-w-0 flex-col overflow-y-auto px-6 pt-3" data-testid="wizard-scrollport">
+						<WizardStage enabled>{wizardStep === 'error' ? <StepError /> : activeDescriptor ? <Suspense fallback={<WizardStepFallback />}>{activeDescriptor.render()}</Suspense> : null}</WizardStage>
+						<MixedUrlPromptDialog />
+					</div>
+
+					{wizardStep === 'error' ? null : <WizardSummary />}
+				</div>
+			)}
 		</section>
 	)
 }
