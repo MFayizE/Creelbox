@@ -1,0 +1,1 @@
+The status strip's right-hand end now names the profile in force and the build, as the design sheet draws it. Total throughput, the yt-dlp and FFmpeg versions and free disk space still wait on main-process plumbing.

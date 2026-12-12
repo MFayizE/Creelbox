@@ -1,0 +1,1 @@
+The rail carries the Creelbox monogram, in the pair the brand guidelines call for: the reversed mark on the dark surface and the primary mark on the light one, swapped with the theme rather than fixed to one image.

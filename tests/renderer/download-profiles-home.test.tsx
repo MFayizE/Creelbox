@@ -151,7 +151,7 @@ describe('DownloadProfilesHome downloads tab', () => {
 		expect(screen.queryByTestId('queue-tab-first-run-cue')).not.toBeInTheDocument()
 	})
 
-	it('scrolls the hotkey panel into view when settings open with the hotkey target', () => {
+	it('scrolls the hotkey panel into view when settings open with the hotkey target', async () => {
 		const scrolledTargets: HTMLElement[] = []
 		const originalDescriptor = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'scrollIntoView')
 		Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', {
@@ -164,8 +164,10 @@ describe('DownloadProfilesHome downloads tab', () => {
 			useAppStore.setState({advancedAutoOpen: true, advancedAutoTarget: 'hotkey'})
 			render(<DownloadProfilesSettingsTab />)
 
-			const panel = screen.getByTestId('hotkey-section')
-			expect(scrolledTargets).toContain(panel)
+			// Settings shows one section at a time, so the target's section has to
+			// be on screen before the target can be found in it -- the scroll waits
+			// a frame for that.
+			await waitFor(() => expect(scrolledTargets).toContain(screen.getByTestId('hotkey-section')))
 		} finally {
 			if (originalDescriptor) Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', originalDescriptor)
 			else Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', {configurable: true, value: undefined})

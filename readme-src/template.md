@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="{{BANNER_IMAGE}}" alt="{{hero_image_alt}}" width="1200" />
 
 # Creelbox
 

@@ -1,0 +1,1 @@
+**The startup screen now carries the wordmark itself.** It used to set the name in the interface font, on the plain window background; it is now the brand's own letters on the kit's gradient -- white and lime on ink in the dark scheme, dark ink and lime on a mint wash in the light one -- with the setup line and progress bar beneath, as the design sheet draws it.

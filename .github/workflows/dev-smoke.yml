@@ -120,11 +120,68 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
+  # The whole browser suite, not the smoke subset. Around forty minutes, so it
+  # runs on Linux alone rather than across the matrix: the smoke job is what
+  # covers the three platforms, and what this one adds is breadth, not another
+  # operating system.
+  browser-sweep:
+    name: Browser sweep (linux)
+    needs: changes
+    if: ${{ needs.changes.outputs.run == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .node-version
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+
+      - name: Cache bun dependencies
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ~/.bun/install/cache
+          key: ubuntu-latest-bun-${{ hashFiles('bun.lock') }}
+          restore-keys: ubuntu-latest-bun-
+
+      - name: Restore embedded ffmpeg
+        id: embedded-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: build/embedded
+          key: ${{ runner.os }}-${{ runner.arch }}-embedded-${{ hashFiles('scripts/build/embeddedPin.ts', 'scripts/build/btbnResolver.ts', 'scripts/build/fetch-embedded.sh') }}
+
+      - name: Bootstrap checkout
+        env:
+          BTBN_GITHUB_TOKEN: ${{ github.token }}
+        run: bun run bootstrap
+
+      - name: Run the browser suite
+        run: bun run test:browser
+
+      - name: Upload browser sweep artifacts
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: browser-sweep-playwright
+          path: |
+            test-results
+            tests/browser/screenshots
+          if-no-files-found: ignore
+          retention-days: 7
+
   # The required check: passes only when the filter ran and, if the suite had
   # to run, every job above passed (see .github/actions/suite-gate).
   gate:
     name: Dev smoke gate
-    needs: [changes, dev-smoke]
+    needs: [changes, dev-smoke, browser-sweep]
     if: ${{ always() }}
     runs-on: ubuntu-latest
     steps:

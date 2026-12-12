@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="../../build/banners/hu-7736a73716.jpg" alt="Illesszen be egy hivatkozást, vagy egyszerűen böngésszen. Az Creelbox URL-képernyője és beépített böngészője, folyamatban lévő letöltéssel." width="1200" />
 
 # Creelbox
 
@@ -54,7 +55,7 @@ Ha az Creelbox időt spórol Önnek, egy ⭐ segít másoknak megtalálni.
 
 Jelentkezzen be egyszer minden webhelyre, hogy letölthesse a fiókja számára hozzáférhető tartalmakat, köztük a privát videókat, a Megnézendő és a Kedvelt videók listáit. Nincs szükség a sütik exportálására. [További információ a Felfedezésről](#why-explore).
 
-_Utolsó frissítés: 2026-12-11._
+_Utolsó frissítés: 2026-12-12._
 
 > 🌐 Ez a fordítás MI támogatásával készült. Az [angol README](../../README.md) az irányadó forrás. Hibát talált? [Nyisson egy PR-t](../../../../pulls).
 

@@ -9,13 +9,13 @@ import {cn} from '@renderer/lib/utils.js'
 // one place no matter which screen is up. Screens render their own content
 // headings at h2 and below.
 //
-// No actions slot yet: the prototype puts a search box and buttons up here on
-// the queue, and they arrive with that screen's own work rather than as an
-// empty hole nothing fills.
+// `actions` is the end of the bar, where the prototype puts a screen's search
+// box and its buttons. The screen fills it, since the shell has no idea what a
+// screen can do.
 //
 // The prop is `heading`, not `title`: a prop named `title` reads as the native
 // tooltip attribute, which this app bans in favour of Hint.
-export function TopBar({heading, count, className}: {heading: ReactNode; count?: ReactNode; className?: string}): ReactNode {
+export function TopBar({heading, count, actions, className}: {heading: ReactNode; count?: ReactNode; actions?: ReactNode; className?: string}): ReactNode {
 	return (
 		<header className={cn('console-top flex shrink-0 items-center gap-3 border-b border-border px-4 py-2.5', className)} data-testid="console-top-bar">
 			<h1 className="truncate text-base font-semibold" data-testid="console-top-title">
@@ -27,6 +27,11 @@ export function TopBar({heading, count, className}: {heading: ReactNode; count?:
 				</span>
 			)}
 			<div className="flex-1" aria-hidden />
+			{actions ? (
+				<div className="flex min-w-0 shrink items-center gap-2" data-testid="console-top-actions">
+					{actions}
+				</div>
+			) : null}
 		</header>
 	)
 }

@@ -2,21 +2,26 @@ import type {ReactNode} from 'react'
 import {useTranslation} from 'react-i18next'
 import {useShallow} from 'zustand/react/shallow'
 import {cn} from '@renderer/lib/utils.js'
+import {resolveActiveDownloadProfile} from '@shared/downloadProfiles.js'
+import {profileDisplayName} from '@renderer/lib/profileName.js'
 import {useAppStore} from '../../store/useAppStore.js'
 
 // The work column's foot: what the app is doing, without having to look at the
 // queue.
 //
-// The prototype's strip also carries total throughput, the yt-dlp and FFmpeg
-// versions and free disk space. None of those four are things the renderer can
-// work out today: the renderer is sent queue snapshots, never the progress
-// events that carry `speedBps`, and no channel reports binary versions or disk
-// space at all. Each needs main-process plumbing that has nothing to do with
-// layout, so they are a follow-up rather than a stub -- this strip shows only
-// figures that are genuinely known, counted from the queue the
-// renderer already holds.
+// Its right-hand end names the profile in force and the build, as the design
+// sheet does.
+//
+// The sheet also puts total throughput, the yt-dlp and FFmpeg versions and
+// free disk space there. None of those four are things the renderer can work
+// out today: it is sent queue snapshots, never the progress events that carry
+// `speedBps`, and no channel reports binary versions or disk space at all.
+// Each needs main-process plumbing that has nothing to do with layout, so they
+// are a follow-up rather than a stub -- this strip shows only figures that are
+// genuinely known.
 export function StatusStrip({className}: {className?: string}): ReactNode {
 	const {t} = useTranslation()
+	const profileName = useAppStore(state => profileDisplayName(resolveActiveDownloadProfile(state.settings?.profiles).profile))
 	const {running, queued, done, paused} = useAppStore(
 		useShallow(state => {
 			let running = 0
@@ -42,6 +47,10 @@ export function StatusStrip({className}: {className?: string}): ReactNode {
 			<div className="flex-1" aria-hidden />
 			{paused > 0 ? <span className="tabular-nums">{t('queue.statusStrip.paused', {count: paused})}</span> : null}
 			{done > 0 ? <span className="tabular-nums">{t('queue.statusStrip.done', {count: done})}</span> : null}
+			<span data-testid="console-status-profile">{t('queue.statusStrip.profile', {name: profileName})}</span>
+			<span className="tabular-nums" data-testid="console-status-version">
+				{t('queue.statusStrip.build', {version: window.appVersion})}
+			</span>
 		</footer>
 	)
 }

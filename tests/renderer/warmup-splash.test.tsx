@@ -334,7 +334,8 @@ describe('WarmupSplash', () => {
 		expect(slot).toHaveAttribute('data-setup', 'true')
 		expect(screen.getByTestId('splash-greeting')).toHaveAttribute('aria-hidden', 'true')
 		expect(screen.getByTestId('splash-setup-title')).not.toHaveAttribute('aria-hidden')
-		expect(screen.getByText('Creelbox')).toBeVisible()
+		// The name is the wordmark now, so it is an image with that label.
+		expect(screen.getByRole('img', {name: 'Creelbox'})).toBeVisible()
 	})
 
 	it('says the time left once the store has measured a stable rate', () => {

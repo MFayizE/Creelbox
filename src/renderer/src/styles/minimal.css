@@ -19,24 +19,24 @@
 	--secondary-foreground: hsl(171 59% 7%);
 	--muted: hsl(150 14% 95%);
 	--muted-foreground: hsl(162 14% 34%);
-	--accent: hsl(150 14% 93%);
+	--accent: hsl(127 100% 95%);
 	--accent-foreground: hsl(171 59% 7%);
-	--border: hsl(150 12% 88%);
-	--border-strong: hsl(150 10% 78%);
+	--border: hsl(143 16% 90%);
+	--border-strong: hsl(154 16% 82%);
 	--input: hsl(150 12% 86%);
 	--text-subtle: hsl(162 13% 38%);
 	/* Secondary green, not the lime: lime text on a white card is 1.24:1 and
 	   the kit prohibits it. The lime carries ink, never the other way round. */
 	--selected-foreground: hsl(161 63% 15%);
-	--line: hsl(150 10% 80%);
+	--line: hsl(154 16% 82%);
 	--surface-stage: hsl(0 0% 100%);
-	--surface-tile: hsl(120 17% 98%);
+	--surface-tile: hsl(150 15% 95%);
 	--surface-raised: hsl(0 0% 100%);
 	--surface-bar: linear-gradient(hsl(0 0% 100%), hsl(0 0% 100%));
 	--surface-filter: none;
-	--edge-soft: linear-gradient(hsl(150 12% 88%), hsl(150 12% 88%));
-	--edge: linear-gradient(hsl(150 12% 88%), hsl(150 12% 88%));
-	--edge-hot: linear-gradient(hsl(150 10% 78%), hsl(150 10% 78%));
+	--edge-soft: linear-gradient(hsl(143 16% 90%), hsl(143 16% 90%));
+	--edge: linear-gradient(hsl(143 16% 90%), hsl(143 16% 90%));
+	--edge-hot: linear-gradient(hsl(154 16% 82%), hsl(154 16% 82%));
 	--edge-selected: linear-gradient(hsl(161 63% 15%), hsl(161 63% 15%));
 	--tint-start: transparent;
 	--tint-end: transparent;
@@ -45,6 +45,7 @@
 	--shade: transparent;
 	--primary-fill: linear-gradient(hsl(81 100% 50%), hsl(81 100% 50%));
 	--selected-fill: linear-gradient(transparent, transparent);
+	--splash-wash: linear-gradient(135deg, hsl(120 17% 98%), hsl(127 100% 95%));
 	--hover-brightness: 0.94;
 }
 
@@ -59,23 +60,23 @@
 	--secondary-foreground: hsl(0 0% 100%);
 	--muted: hsl(169 45% 11%);
 	--muted-foreground: hsl(162 22% 82%);
-	--accent: hsl(167 40% 14%);
+	--accent: hsl(81 100% 50% / 0.14);
 	--accent-foreground: hsl(0 0% 100%);
-	--border: hsl(0 0% 100% / 0.08);
-	--border-strong: hsl(0 0% 100% / 0.15);
+	--border: hsl(164 41% 15%);
+	--border-strong: hsl(165 44% 24%);
 	--input: hsl(0 0% 100% / 0.1);
 	--text-subtle: hsl(162 18% 72%);
 	/* The lime reads as text only on the dark canvas, where it is 13.84:1. */
 	--selected-foreground: hsl(81 100% 50%);
-	--line: hsl(0 0% 100% / 0.14);
+	--line: hsl(165 44% 24%);
 	--surface-stage: hsl(169 51% 8%);
-	--surface-tile: hsl(171 59% 7%);
-	--surface-raised: hsl(169 45% 11%);
+	--surface-tile: hsl(168 50% 4%);
+	--surface-raised: hsl(169 51% 8%);
 	--surface-bar: linear-gradient(hsl(169 51% 8%), hsl(169 51% 8%));
 	--surface-filter: none;
-	--edge-soft: linear-gradient(hsl(0 0% 100% / 0.08), hsl(0 0% 100% / 0.08));
-	--edge: linear-gradient(hsl(0 0% 100% / 0.08), hsl(0 0% 100% / 0.08));
-	--edge-hot: linear-gradient(hsl(0 0% 100% / 0.15), hsl(0 0% 100% / 0.15));
+	--edge-soft: linear-gradient(hsl(164 41% 15%), hsl(164 41% 15%));
+	--edge: linear-gradient(hsl(164 41% 15%), hsl(164 41% 15%));
+	--edge-hot: linear-gradient(hsl(165 44% 24%), hsl(165 44% 24%));
 	--edge-selected: linear-gradient(hsl(81 100% 50%), hsl(81 100% 50%));
 	--tint-start: transparent;
 	--tint-end: transparent;
@@ -84,5 +85,6 @@
 	--shade: transparent;
 	--primary-fill: linear-gradient(hsl(81 100% 50%), hsl(81 100% 50%));
 	--selected-fill: linear-gradient(transparent, transparent);
+	--splash-wash: linear-gradient(135deg, hsl(171 58% 7%) 0%, hsl(169 51% 8%) 52%, hsl(159 62% 15%) 100%);
 	--hover-brightness: 1.12;
 }

@@ -5,12 +5,12 @@ interface FormatBox {
 	hasScrollArea: boolean
 	pageScrolls: boolean
 	pageScrollsSideways: boolean
-	chipsPastEdge: number
+	tablesPastEdge: number
 }
 
 async function openFormats(page: Page, scenario: string): Promise<void> {
 	await page.goto(`/?scenario=${scenario}&mockStep=formats&theme=light&style=minimal`)
-	await page.waitForSelector('[data-testid="step-formats"] [data-slot="radio-group-chip"]')
+	await page.waitForSelector('[data-testid="step-formats"] [data-format-row]')
 }
 
 async function formatBox(page: Page): Promise<FormatBox | null> {
@@ -19,13 +19,16 @@ async function formatBox(page: Page): Promise<FormatBox | null> {
 		const panel = document.querySelector('[data-testid="wizard-panel"]')?.parentElement
 		if (!step || !panel) return null
 		const edge = panel.getBoundingClientRect().right
-		const chips = [...step.querySelectorAll('[data-slot="radio-group-chip"]')]
-		return {hasScrollArea: step.querySelector('[data-slot="scroll-area"]') !== null, pageScrolls: panel.scrollHeight > panel.clientHeight, pageScrollsSideways: panel.scrollWidth > panel.clientWidth, chipsPastEdge: chips.filter(chip => chip.getBoundingClientRect().right > edge + 0.5).length}
+		// A format table scrolls sideways inside itself when a window is too
+		// narrow for its columns; what it must never do is reach past the panel
+		// and make the whole screen scroll.
+		const tables = [...step.querySelectorAll('[data-slot="table-container"]')]
+		return {hasScrollArea: step.querySelector('[data-slot="scroll-area"]') !== null, pageScrolls: panel.scrollHeight > panel.clientHeight, pageScrollsSideways: panel.scrollWidth > panel.clientWidth, tablesPastEdge: tables.filter(table => table.getBoundingClientRect().right > edge + 0.5).length}
 	})
 }
 
 // The lists are as tall as their streams: no box of their own scrolls ahead of
-// time, and the default window holds a whole two-column video with room to spare.
+// time, and the default window holds a whole video table with room to spare.
 test('in Audio mode the list grows with its streams instead of scrolling inside a box', async ({page}) => {
 	await page.setViewportSize({width: 1024, height: 860})
 	await openFormats(page, 'single-normal')
@@ -37,16 +40,16 @@ test('in Audio mode the list grows with its streams instead of scrolling inside 
 	expect(box?.pageScrolls).toBe(false)
 })
 
-// The narrowest window stacks each chip's size under its label, so HDR and SDR
-// columns beside a column of codecs still fit without scrolling sideways.
-test('at the minimum window, HDR and SDR columns fit without sideways scrolling', async ({page}) => {
+// The narrowest window keeps the table inside the panel: a column it cannot fit
+// scrolls within the table's own box, never by dragging the whole screen along.
+test('at the minimum window, the format table stays inside the panel', async ({page}) => {
 	await page.setViewportSize({width: 720, height: 760})
 	await openFormats(page, 'single-codec-mix')
 
 	const box = await formatBox(page)
 	expect(box).not.toBeNull()
 	expect(box?.pageScrollsSideways).toBe(false)
-	expect(box?.chipsPastEdge).toBe(0)
+	expect(box?.tablesPastEdge).toBe(0)
 })
 
 test('the Review format strip centres its thumbnail instead of treating it as a card cover', async ({page}) => {

@@ -32,7 +32,7 @@ Kept deliberately, because licences require it:
 | # | Item | Notes |
 |---|------|-------|
 | ~~1b~~ | ~~Real icon~~ | **Done.** Built from the official kit's lime master: `build/icon.{png,ico,icns}`, `build/icon-tray.png`, `src/renderer/public/favicon.ico`, `src/renderer/src/assets/App-icon-HQ.png`. Lime rather than the dark master because a dark plate vanishes into a dark taskbar; see `brand/README.md` |
-| 2 | Regenerate banners | **Unblocked.** Screenshots now exist (item 3), so `bun run build:readme:banners` can run. The hero image is still stripped from `readme-src/template.md` and all 49 translated READMEs until it does |
+| ~~2~~ | ~~Regenerate banners~~ | **Done.** `build/banners/` holds 50 banners and the hero image is back in `readme-src/template.md`, so every README leads with one again. The banner script used to demand screenshots for all fifty locales, which meant no locale got a banner, English included; it now falls back to the English screenshots for a locale that has none, as the README build already did |
 | ~~3~~ | ~~Regenerate screenshots~~ | **Done.** `bun run screenshots:readme --locales en` wrote 16 WebP files to `build/screenshots/en/` for the READMEs and 5 English PNGs to `build/` for the AppStream metainfo, which takes no WebP. The other 49 locales fall back to the English images |
 | 4 | yt-dlp pins | FFmpeg now comes from this fork's own `creelbox-runtime-binaries`, mirrored byte for byte from upstream's bucket with upstream kept in `mirrors`. yt-dlp still resolves by provider, which is upstream's arrangement and not a per-repo dependency |
 | 5 | Runtime manifest key | `RuntimeBinaryTrust.ts` bundles upstream's public key. `bun run runtime-manifest:local` makes your own for dev |

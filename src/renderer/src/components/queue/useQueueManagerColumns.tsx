@@ -17,6 +17,7 @@ import {queueItemFilesMissing, queueItemSizeBytes} from './queueFileSize.js'
 import {Hint} from '../shared/Hint.js'
 import {QueueDateCell} from './QueueDateCell.js'
 import {QueueProgressCell} from './QueueProgressCell.js'
+import {QueueRowThumbnail} from './QueueRowThumbnail.js'
 import {QueueMetadataCell} from './QueueMetadataCell.js'
 import {QUEUE_STATUS_LABEL_KEYS} from './queueManagerActions.js'
 import {requestSiteFor} from '@shared/sites/index.js'
@@ -139,7 +140,7 @@ export function useQueueManagerColumns({expandedIds, onToggleExpanded, onCancelP
 						const item = info.row.original
 						return (
 							<div className="flex min-w-0 items-center gap-2">
-								<div className="size-11 shrink-0 overflow-hidden rounded-md bg-secondary">{item.thumbnail ? <img src={item.thumbnail} alt="" aria-hidden referrerPolicy="no-referrer" className="size-full object-cover" /> : <div className="thumb-shimmer size-full" aria-hidden />}</div>
+								<QueueRowThumbnail item={item} />
 								<div className="min-w-0">
 									<p className="truncate text-sm font-semibold text-foreground" data-testid="queue-title">
 										{item.title}

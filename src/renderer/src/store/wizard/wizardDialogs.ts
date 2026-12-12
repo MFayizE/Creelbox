@@ -20,6 +20,9 @@ export function createWizardDialogsSlice(set: SetState, _get: GetState): WizardD
 		advancedAutoOpen: false,
 		advancedAutoTarget: 'cookies',
 		cookiesConfigDialogIssue: null,
+		settingsSection: 'appearance',
+
+		setSettingsSection: section => set({settingsSection: section}),
 
 		setAdvancedAutoOpen: (open, target = 'cookies') => set({advancedAutoOpen: open, advancedAutoTarget: target}),
 

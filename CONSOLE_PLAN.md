@@ -89,6 +89,10 @@ them.
 
 ## 3. C3 · Download wizard
 
+**Done.** Three columns (step nav, step, running summary) and the format picker
+rebuilt as a table, video and audio both.
+
+
 `grid-template-columns: 208px 1fr 320px`.
 
 **Left — steps.** The 7 prototype steps map onto the app's 11 step components;
@@ -117,6 +121,11 @@ cookies configuration, the advanced auto-open behaviour.
 
 ## 4. C4 · Explore
 
+**Done.** The toolbar is two rows (address row, then action row), the address
+field carries its scheme on the lead edge, and the dead `--color-status-info`
+is gone. **Not done:** the right-click menu is a native Electron menu drawn by
+the OS, so the renderer cannot restyle it; only the browser-mock copy is DOM.
+
 Top bar: title, "Right-click to download" count pill, zoom group, Explore
 settings. Address row below it: back, forward, reload, a pill-shaped URL field
 with a lock, search icon. The view fills what is left.
@@ -134,6 +143,14 @@ address-refused state, the idle-unload behaviour, cookie import.
 ---
 
 ## 5. C5 · Settings
+
+**Done.** `grid-template-columns: 208px 1fr` with a `SectionNav` down the inside
+edge, a scroll spy that marks where the reader is, and the sections themselves
+in the width that was going spare. **Not done, and deliberately:** regrouping
+today's five panels into the prototype's eight sections moves controls between
+panels, which is a content decision rather than a design one; row search and
+"Reset section" are new features, not redesigns of existing ones. `Stepper` for
+the three numeric inputs is still to come.
 
 `grid-template-columns: 200px 1fr`, body capped at 760px.
 
@@ -153,6 +170,15 @@ Feedback) — that becomes the About section's neighbour, not a deletion.
 ---
 
 ## 6. C6 · States
+
+**Done:** the empty states. `Empty` asked for a dashed border and never set a
+width, so it had never drawn one; it is a variant now (`stage` draws the frame,
+`plain` does not), the Downloads table answers an empty queue with an icon and
+a line about where downloads come from, and Explore's load error and the two
+playlist screens take the frame. **Not done:** probing, needs cookies,
+finished, update ready and splash were left as they are -- they already use
+Alert and Progress correctly, and restyling them further is polish rather than
+the Console structure.
 
 Eight screens: empty queue, first run, probing, needs cookies, Explore load
 failed, finished, update ready, splash. Each already exists in the app; this is
@@ -243,5 +269,5 @@ finished app, banners need screenshots, and translated READMEs need banners.
 | Defect | Where | Step |
 |---|---|---|
 | Every button loses its focus marker under forced colours | `button.variants.ts` | E1 |
-| `--color-status-info` is defined nowhere, so `.explore-new-dot` renders transparent | `styles.css` | C4 |
+| ~~`--color-status-info` is defined nowhere, so `.explore-new-dot` renders transparent~~ fixed in C4: it names `--color-info` now | `styles.css` | done |
 | The full browser sweep is not in CI | `.github/workflows` | with E2 |

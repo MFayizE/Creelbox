@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="../../build/banners/pl-4759c5969a.jpg" alt="Wklej link lub po prostu przeglądaj strony. Ekran adresu URL i wbudowana przeglądarka Creelbox z trwającym pobieraniem." width="1200" />
 
 # Creelbox
 
@@ -54,7 +55,7 @@ Jeśli Creelbox oszczędza Ci czas, ⭐ pomoże innym je znaleźć.
 
 Zaloguj się raz w danym serwisie, aby pobierać treści dostępne dla Twojego konta — w tym prywatne filmy oraz listy „Do obejrzenia” i „Polubione filmy”. Bez eksportowania plików cookie. [Więcej o karcie Odkrywaj](#why-explore).
 
-_Ostatnia aktualizacja: 2026-12-11._
+_Ostatnia aktualizacja: 2026-12-12._
 
 > 🌐 To tłumaczenie powstało przy wsparciu AI. [Angielski README](../../README.md) jest źródłem nadrzędnym. Znalazłeś błąd? [Otwórz PR](../../../../pulls).
 

@@ -146,7 +146,7 @@ export function BulkUrlDialog({open, onOpenChange, initialRaw = '', onEditProfil
 
 					<div className="max-h-60 overflow-y-auto rounded-md border border-border bg-secondary/50" data-testid="bulk-url-preview">
 						{preview.accepted.length === 0 && preview.rejected.length === 0 ? (
-							<Empty className="min-h-28 rounded-none border-0 p-4">
+							<Empty className="min-h-28 rounded-none p-4">
 								<EmptyHeader>
 									<EmptyTitle>{t('wizard.bulk.emptyPreview')}</EmptyTitle>
 									<EmptyDescription>{t('wizard.bulk.needsAtLeastOne')}</EmptyDescription>

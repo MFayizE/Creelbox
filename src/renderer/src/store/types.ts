@@ -395,7 +395,13 @@ export interface WizardDialogsSlice {
 	advancedAutoOpen: boolean
 	advancedAutoTarget: AdvancedSettingsTarget
 	cookiesConfigDialogIssue: IncompleteCookiesConfigIssue | null
+	// Which Settings section is on screen. It lives here rather than in the tab
+	// because the tab is not the only thing that chooses it: an "Open advanced
+	// settings" link names a setting, and the section holding it has to be the
+	// one that comes up.
+	settingsSection: string
 
+	setSettingsSection: (section: string) => void
 	setAdvancedAutoOpen: (open: boolean, target?: AdvancedSettingsTarget) => void
 	cancelMixedPrompt: () => void
 	dismissCookiesConfigDialog: () => void

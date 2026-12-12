@@ -1,0 +1,1 @@
+CI now runs the whole browser suite, not only the smoke subset. It runs on Linux alone, as its own job: the three-platform smoke job is what covers the operating systems, and what this adds is breadth.

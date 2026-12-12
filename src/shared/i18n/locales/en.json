@@ -134,7 +134,6 @@
 			"useExplore": "Use Explore sign-in"
 		},
 		"settings": {
-			"description": "Browse YouTube or any other site inside Creelbox, and sign in for videos that need an account.",
 			"idleUnload": "Free memory while away",
 			"idleUnloadDescription": "After 5 minutes on another tab, closes the YouTube home or search page. Coming back reloads it, which takes a few seconds.",
 			"searchEngine": "Search engine",
@@ -145,8 +144,7 @@
 			"signOutConfirm": "Sign out",
 			"signOutConfirmBody": "This clears your sign-ins and browsing data in Explore, on every site. Downloads that need an account will fail until you sign in again.",
 			"signOutConfirmTitle": "Sign out of Explore?",
-			"signOutDescription": "Clears your sign-ins and browsing data in Explore, on every site.",
-			"title": "Explore"
+			"signOutDescription": "Clears your sign-ins and browsing data in Explore, on every site."
 		},
 		"tabLabel": "Explore",
 		"toolbar": {
@@ -172,6 +170,11 @@
 			"interactiveHint": "Interactive Download: choose format, subtitles and more…",
 			"refusedHint": "Explore can't open that address.",
 			"reload": "Reload",
+			"scheme": {
+				"insecure": "Not encrypted",
+				"none": "No page loaded",
+				"secure": "Encrypted connection"
+			},
 			"searchTooLong": "That search is too long.",
 			"thisVideo": "This video",
 			"thisVideoHint": "Download just this video with {{profileName}}",
@@ -388,10 +391,10 @@
 		},
 		"clearTitle": "Clear completed downloads",
 		"empty": "Queued downloads will appear here",
+		"emptyDescription": "Downloads you start from the URL box, from Explore, or with the global hotkey land here.",
 		"filterAll": "All",
 		"filtersLabel": "Queue status filters",
 		"globalActionsLabel": "All items",
-		"header": "Downloads",
 		"inspector": {
 			"added": "Added",
 			"copied": "Copied",
@@ -475,9 +478,11 @@
 		"selectedActionsLabel": "Selected items",
 		"selectionSummary": "{{selected}} selected · {{total}} total",
 		"statusStrip": {
+			"build": "Creelbox {{version}}",
 			"done": "{{count}} finished",
 			"idle": "Nothing downloading",
 			"paused": "{{count}} paused",
+			"profile": "Profile: {{name}}",
 			"working": "{{running}} downloading · {{queued}} waiting"
 		},
 		"tabLabel": "Downloads",
@@ -699,14 +704,93 @@
 		"appearance": {
 			"aboutDesc": "Version and licence, sharing, and telling us what is wrong.",
 			"aboutTitle": "About Creelbox",
-			"description": "How Creelbox looks, and what it says about itself.",
 			"language": "Language",
 			"languageDesc": "Creelbox speaks fifty.",
 			"theme": "Theme",
 			"themeDesc": "Follow the system, or pick light or dark. The rail button cycles the same setting.",
-			"title": "Appearance and app",
 			"zoom": "Interface size",
 			"zoomDesc": "Scales every screen."
+		},
+		"groups": {
+			"about": "About Creelbox",
+			"appearance": "Appearance",
+			"atOnce": "At the same time",
+			"connection": "Connection",
+			"cookies": "Cookies",
+			"explore": "Explore",
+			"failures": "When something goes wrong",
+			"files": "Names and folders",
+			"media": "Media preferences",
+			"pacing": "Pacing",
+			"playlists": "Playlists",
+			"shortcut": "Shortcut",
+			"speed": "Speed",
+			"whileRunning": "While it runs"
+		},
+		"nav": {
+			"about": "About",
+			"appearance": "Appearance",
+			"behavior": "Behaviour",
+			"cookies": "Cookies",
+			"downloads": "Downloads",
+			"explore": "Explore",
+			"files": "Files and folders",
+			"heading": "Settings",
+			"label": "Settings sections",
+			"network": "Network",
+			"playlists": "Playlists",
+			"profiles": "Profiles"
+		},
+		"search": {
+			"clear": "Clear",
+			"empty": "Nothing in settings matches “{{query}}”.",
+			"placeholder": "Search settings"
+		},
+		"sections": {
+			"about": {
+				"lede": "What this is, and how to tell us something about it.",
+				"title": "About"
+			},
+			"appearance": {
+				"lede": "How the window looks and what language it speaks.",
+				"title": "Appearance"
+			},
+			"behavior": {
+				"lede": "What the app does while it runs, and what it leaves behind.",
+				"title": "Behaviour"
+			},
+			"cookies": {
+				"lede": "How Creelbox proves to a site that you are signed in.",
+				"title": "Cookies"
+			},
+			"downloads": {
+				"lede": "How many things run at once, and what happens when one fails.",
+				"title": "Downloads"
+			},
+			"explore": {
+				"lede": "The browser built into Creelbox, and the sign-in it keeps.",
+				"title": "Explore"
+			},
+			"files": {
+				"lede": "What a finished download is called and where it lands.",
+				"title": "Files and folders"
+			},
+			"network": {
+				"lede": "How requests leave this machine, and how fast they go out.",
+				"title": "Network"
+			},
+			"playlists": {
+				"lede": "How much of a long list Creelbox looks at before you choose.",
+				"title": "Playlists"
+			},
+			"profiles": {
+				"lede": "Which track and which picture Creelbox reaches for first.",
+				"title": "Profiles"
+			}
+		},
+		"stepper": {
+			"decrease": "Fewer: {{label}}",
+			"increase": "More: {{label}}"
 		}
 	},
 	"share": {
@@ -1072,6 +1156,18 @@
 			"skipToConfirm": "Skip to confirm",
 			"skipToConfirmTooltip": "Uses your saved preferences for all remaining steps. To change a setting, continue step by step instead — your choice will be saved for next time.",
 			"sniffing": "Sniffing out the best formats for you…",
+			"table": {
+				"bitrate": "Bitrate",
+				"choose": "Choose a stream",
+				"codec": "Codec",
+				"details": "Details",
+				"fps": "FPS",
+				"notes": "Notes",
+				"quality": "Quality",
+				"range": "Range",
+				"resolution": "Resolution",
+				"size": "Size"
+			},
 			"total": "Total",
 			"video": "Video",
 			"withAudio": "with audio"
@@ -1517,6 +1613,8 @@
 			"subtitles": "Subtitles",
 			"url": "URL"
 		},
+		"stepsHeading": "Steps",
+		"stepsNav": "Download steps",
 		"subtitles": {
 			"autoAssNote": "Auto-captions will be saved as SRT instead of ASS — for YouTube videos they're cleaned of rolling-cue duplication, which our ASS converter can't replicate yet.",
 			"autoBadge": "Auto",
@@ -1540,10 +1638,21 @@
 			"sectionAuto": "Auto-generated",
 			"sectionManual": "Manual"
 		},
+		"summary": {
+			"estimated": "Estimated",
+			"extras": "Extras",
+			"format": "Format",
+			"label": "What this download will do",
+			"notSet": "Not set",
+			"savingTo": "Saving to",
+			"sponsorBlock": "SponsorBlock",
+			"subtitles": "Subtitles",
+			"unknownSize": "Not known",
+			"untitled": "Not probed yet"
+		},
 		"tabsNavAria": "Download profile navigation",
 		"title": "Download",
 		"url": {
-			"advanced": "Advanced",
 			"autoRemoveCompleted": {
 				"description": "Takes a download off the Downloads list a few seconds after it finishes. The files stay in your folder; failed and cancelled downloads stay in the list.",
 				"label": "Remove finished downloads"
@@ -1658,8 +1767,6 @@
 				"globalLabel": "Global shortcut",
 				"recording": "Press keys…",
 				"reset": "Reset to default",
-				"sectionDescription": "Download whatever link you copy, from any app, without opening Creelbox.",
-				"sectionTitle": "Global hotkey",
 				"test": "Test",
 				"toggle": "Enable global hotkey",
 				"toggleDescriptionDetail": "Copy a video link in any app and press the shortcut: Creelbox queues it with your active profile, without switching windows. A link to a video in a playlist downloads the video."
@@ -1827,11 +1934,6 @@
 			"reports": {
 				"toggle": "Send anonymous heartbeat and setup reports",
 				"toggleDescription": "No tracking. Once a day, an anonymous heartbeat sends the app version, install channel, OS, language, country and roughly how long ago Creelbox was installed, so we can count active and new users. When Creelbox sets up or updates its download engine or media tools, it also reports whether that worked and roughly how long it took. No IDs, URLs, video titles or filenames."
-			},
-			"settings": {
-				"behaviorDescription": "Global behavior that affects profile-driven downloads too.",
-				"behaviorHeading": "Download behavior",
-				"inputHeading": "Input"
 			},
 			"tabs": {
 				"profiles": "Profiles",

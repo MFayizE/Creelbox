@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="../../build/banners/sl-aaa085868b.jpg" alt="Prilepite povezavo ali preprosto brskajte. Zaslon za URL in vgrajeni brskalnik programa Creelbox s prenosom v teku." width="1200" />
 
 # Creelbox
 
@@ -54,7 +55,7 @@ Brez oglasov, omejitev uporabe ali vsiljevanja plačljivih nadgradenj.
 
 V vsako spletno mesto se prijavite enkrat in prenesite vsebino, do katere ima dostop vaš račun — tudi zasebne videoposnetke ter seznama »Ogled pozneje« in »Videoposnetki, ki so vam všeč«. Izvoz piškotkov ni potreben. [Več o zavihku Razišči](#why-explore).
 
-_Zadnja posodobitev: 2026-12-11._
+_Zadnja posodobitev: 2026-12-12._
 
 > 🌐 Ta prevod je nastal s pomočjo umetne inteligence. [Angleški README](../../README.md) je nadrejeni vir. Ste našli napako? [Odprite PR](../../../../pulls).
 

@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="../../build/banners/et-f152c9e314.jpg" alt="Kleepige link või lihtsalt sirvige. Creelbox URL-i vaade ja sisseehitatud brauser koos poolelioleva allalaadimisega." width="1200" />
 
 # Creelbox
 
@@ -54,7 +55,7 @@ Kui Creelbox säästab teie aega, aitab ⭐ teistel seda leida.
 
 Logige igale saidile üks kord sisse, et laadida alla sisu, millele Teie kontol on juurdepääs, sealhulgas privaatsed videod ning loendid Vaata hiljem ja Meeldinud videod. Küpsiseid pole vaja eksportida. [Lisateave Avasta kohta](#why-explore).
 
-_Viimati uuendatud: 2026-12-11._
+_Viimati uuendatud: 2026-12-12._
 
 > 🌐 See tõlge valmis tehisintellekti toel. [Ingliskeelne README](../../README.md) on esmane allikas. Leidsite vea? [Avage PR](../../../../pulls).
 

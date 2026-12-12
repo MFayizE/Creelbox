@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="../../build/banners/tr-938708d476.jpg" alt="Bir bağlantı yapıştır ya da sadece göz at. Creelbox'nin URL ekranı ve dahili tarayıcısı, devam eden bir indirmeyle birlikte." width="1200" />
 
 # Creelbox
 
@@ -54,7 +55,7 @@ Creelbox sana zaman kazandırıyorsa, bir ⭐ başkalarının onu bulmasına yar
 
 Her sitede bir kez giriş yaparak hesabının erişebildiği içerikleri indir — özel videoların, Daha Sonra İzle ve Beğenilen videolar listelerin dahil. Çerezleri dışa aktarmana gerek yok. [Keşfet hakkında daha fazla bilgi](#why-explore).
 
-_Son güncelleme: 2026-12-11._
+_Son güncelleme: 2026-12-12._
 
 > 🌐 Bu, yapay zeka destekli bir çeviridir. [İngilizce README](../../README.md) gerçek kaynak kabul edilir. Hata mı gördün? [PR'lar memnuniyetle karşılanır](../../../../pulls).
 

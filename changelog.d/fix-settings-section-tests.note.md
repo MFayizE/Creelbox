@@ -1,0 +1,1 @@
+The checks follow Settings onto one section at a time. Tests that reached a control now say which section holds it, the unused-key gate knows the screen picks its heading by section id, and the rail's spacing check measures zoom exactly instead of inferring it from a rounded height.

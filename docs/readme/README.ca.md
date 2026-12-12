@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="../../build/banners/ca-784389b3a7.jpg" alt="Enganxa un enllaç o simplement navega. La pantalla d’URL i el navegador integrat d’Creelbox, amb una descàrrega en curs." width="1200" />
 
 # Creelbox
 
@@ -54,7 +55,7 @@ Si Creelbox t'estalvia temps, una ⭐ ajuda que altres el trobin.
 
 Inicia la sessió una vegada en cada lloc per descarregar contingut al qual el teu compte tingui accés, inclosos els vídeos privats i les llistes Mira-ho més tard i M'agrada. No cal exportar galetes. [Més sobre Explora](#why-explore).
 
-_Última actualització: 2026-12-11._
+_Última actualització: 2026-12-12._
 
 > 🌐 Aquesta traducció s'ha fet amb ajuda de la IA. El [README en anglès](../../README.md) és la font principal. Has trobat un error? [Obre una PR](../../../../pulls).
 

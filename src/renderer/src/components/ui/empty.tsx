@@ -4,8 +4,14 @@ import type * as React from 'react'
 
 import {cn} from '@renderer/lib/utils.js'
 
-function Empty({className, ...props}: React.ComponentProps<'div'>): ReactNode {
-	return <div data-slot="empty" className={cn('flex w-full min-w-0 flex-1 flex-col items-center justify-center gap-4 rounded-xl border-dashed p-6 text-center text-balance', className)} {...props} />
+// `stage` draws the dashed frame: it is for an empty that stands in for a whole
+// screen or table, where the frame says "this is where things will be". Inside a
+// panel or a popover the frame would be a box within a box, so `plain` has none.
+// The base class carried `border-dashed` with no width, which drew nothing.
+const emptyVariants = cva('flex w-full min-w-0 flex-1 flex-col items-center justify-center gap-4 rounded-xl p-6 text-center text-balance', {variants: {variant: {plain: '', stage: 'border border-dashed border-border-strong'}}, defaultVariants: {variant: 'plain'}})
+
+function Empty({className, variant = 'plain', ...props}: React.ComponentProps<'div'> & VariantProps<typeof emptyVariants>): ReactNode {
+	return <div data-slot="empty" data-variant={variant} className={cn(emptyVariants({variant, className}))} {...props} />
 }
 
 function EmptyHeader({className, ...props}: React.ComponentProps<'div'>): ReactNode {

@@ -118,82 +118,89 @@ export function ExploreToolbar({state, pointerEntries, grabbable, listKind, prof
 	const interactiveHint = t('explore.toolbar.interactiveHint')
 	return (
 		<NativeViewPointerEntries value={pointerEntries}>
-			{/* Compact keeps one row wherever it fits (the address bar and the Download label shrink first); a very narrow or zoomed card still wraps. */}
-			<div role="toolbar" aria-label={t('explore.toolbar.aria')} className={cn('flex min-w-0 flex-wrap items-center gap-2', compact && '@xl:flex-nowrap')} data-testid="explore-toolbar">
-				<ButtonGroup>
-					<Hint label={t('explore.toolbar.back')}>
-						<Button type="button" variant="outline" size="icon-sm" aria-label={t('explore.toolbar.back')} disabled={!state.canGoBack} focusableWhenDisabled onClick={() => onNavigate({kind: 'back'})}>
-							<ArrowLeft className="rtl:rotate-180" aria-hidden />
-						</Button>
-					</Hint>
-					<Hint label={t('explore.toolbar.forward')}>
-						<Button type="button" variant="outline" size="icon-sm" aria-label={t('explore.toolbar.forward')} disabled={!state.canGoForward} focusableWhenDisabled onClick={() => onNavigate({kind: 'forward'})}>
-							<ArrowRight className="rtl:rotate-180" aria-hidden />
-						</Button>
-					</Hint>
-					<Hint label={t('explore.toolbar.reload')}>
-						<Button type="button" variant="outline" size="icon-sm" aria-label={t('explore.toolbar.reload')} onClick={() => onNavigate({kind: 'reload'})}>
-							{state.loading ? <Spinner aria-hidden /> : <RotateCw aria-hidden />}
-						</Button>
-					</Hint>
-					<Hint label={t('explore.toolbar.home')}>
-						<Button type="button" variant="outline" size="icon-sm" aria-label={t('explore.toolbar.home')} onClick={() => onNavigate({kind: 'home'})}>
-							<House aria-hidden />
-						</Button>
-					</Hint>
-				</ButtonGroup>
-				<ExploreAddressBar url={state.url} searchEngine={searchEngine} onSubmit={onSubmitAddress} onEdit={onAddressEdit} />
-				<AdBlockToggle status={state.adBlock} onToggle={onToggleAdBlock} />
-				<ExploreZoomControl zoom={zoom} onChange={onZoomChange} />
-				{/* On a row of its own (narrow or zoomed windows) the cluster shrinks and the Download label truncates. */}
-				<div className="flex min-w-0 max-w-full items-center gap-2" data-testid="explore-download-cluster">
-					<Popover open={menuOpen} onOpenChange={setMenuOpen}>
-						<ButtonGroup className="min-w-0">
-							{/* This video grows to the left, into the address bar's room: the filled segment and ▾ keep their place. */}
-							{listKind ? (
-								<Hint label={grabHint ?? thisVideoHint}>
-									<Button type="button" size={iconsOnly ? 'icon-sm' : 'sm'} variant="outline" disabled={blocked} focusableWhenDisabled aria-label={iconsOnly ? thisVideoLabel : undefined} aria-description={grabHint ?? thisVideoHint} onClick={onDownloadVideo} className="shrink-0" data-testid="explore-download-video">
-										<Play data-icon={iconsOnly ? undefined : 'inline-start'} aria-hidden />
-										{iconsOnly ? null : <span>{thisVideoLabel}</span>}
+			{/* Two rows, as a browser has them: where you are, then what you do with
+			    it. Compact folds them back into one wherever that still fits -- it
+			    exists to give the page back its height. */}
+			<div role="toolbar" aria-label={t('explore.toolbar.aria')} className={cn('flex min-w-0 gap-2', compact ? 'flex-wrap items-center @xl:flex-nowrap' : 'flex-col')} data-testid="explore-toolbar">
+				<div className="flex min-w-0 flex-1 items-center gap-2" data-testid="explore-address-row">
+					<ButtonGroup>
+						<Hint label={t('explore.toolbar.back')}>
+							<Button type="button" variant="outline" size="icon-sm" aria-label={t('explore.toolbar.back')} disabled={!state.canGoBack} focusableWhenDisabled onClick={() => onNavigate({kind: 'back'})}>
+								<ArrowLeft className="rtl:rotate-180" aria-hidden />
+							</Button>
+						</Hint>
+						<Hint label={t('explore.toolbar.forward')}>
+							<Button type="button" variant="outline" size="icon-sm" aria-label={t('explore.toolbar.forward')} disabled={!state.canGoForward} focusableWhenDisabled onClick={() => onNavigate({kind: 'forward'})}>
+								<ArrowRight className="rtl:rotate-180" aria-hidden />
+							</Button>
+						</Hint>
+						<Hint label={t('explore.toolbar.reload')}>
+							<Button type="button" variant="outline" size="icon-sm" aria-label={t('explore.toolbar.reload')} onClick={() => onNavigate({kind: 'reload'})}>
+								{state.loading ? <Spinner aria-hidden /> : <RotateCw aria-hidden />}
+							</Button>
+						</Hint>
+						<Hint label={t('explore.toolbar.home')}>
+							<Button type="button" variant="outline" size="icon-sm" aria-label={t('explore.toolbar.home')} onClick={() => onNavigate({kind: 'home'})}>
+								<House aria-hidden />
+							</Button>
+						</Hint>
+					</ButtonGroup>
+					<ExploreAddressBar url={state.url} searchEngine={searchEngine} onSubmit={onSubmitAddress} onEdit={onAddressEdit} />
+					<AdBlockToggle status={state.adBlock} onToggle={onToggleAdBlock} />
+				</div>
+
+				<div className="flex min-w-0 flex-wrap items-center justify-end gap-2" data-testid="explore-action-row">
+					<ExploreZoomControl zoom={zoom} onChange={onZoomChange} />
+					{/* On a row of its own (narrow or zoomed windows) the cluster shrinks and the Download label truncates. */}
+					<div className="flex min-w-0 max-w-full items-center gap-2 sm:me-auto" data-testid="explore-download-cluster">
+						<Popover open={menuOpen} onOpenChange={setMenuOpen}>
+							<ButtonGroup className="min-w-0">
+								{/* This video grows to the left, into the address bar's room: the filled segment and ▾ keep their place. */}
+								{listKind ? (
+									<Hint label={grabHint ?? thisVideoHint}>
+										<Button type="button" size={iconsOnly ? 'icon-sm' : 'sm'} variant="outline" disabled={blocked} focusableWhenDisabled aria-label={iconsOnly ? thisVideoLabel : undefined} aria-description={grabHint ?? thisVideoHint} onClick={onDownloadVideo} className="shrink-0" data-testid="explore-download-video">
+											<Play data-icon={iconsOnly ? undefined : 'inline-start'} aria-hidden />
+											{iconsOnly ? null : <span>{thisVideoLabel}</span>}
+										</Button>
+									</Hint>
+								) : null}
+								<Hint label={grabHint ?? downloadHint}>
+									<Button
+										type="button"
+										size={iconsOnly ? 'icon-sm' : 'sm'}
+										disabled={blocked}
+										focusableWhenDisabled
+										aria-label={iconsOnly ? downloadLabel : undefined}
+										aria-description={grabHint ?? downloadHint}
+										onClick={onDownload}
+										className={cn('shrink', !iconsOnly && 'min-w-8')}
+										data-testid="explore-download"
+										data-list-kind={listKind ?? undefined}
+									>
+										<DownloadIcon data-icon={iconsOnly ? undefined : 'inline-start'} aria-hidden />
+										{iconsOnly ? null : <span className="min-w-0 truncate">{downloadLabel}</span>}
 									</Button>
 								</Hint>
-							) : null}
-							<Hint label={grabHint ?? downloadHint}>
-								<Button
-									type="button"
-									size={iconsOnly ? 'icon-sm' : 'sm'}
-									disabled={blocked}
-									focusableWhenDisabled
-									aria-label={iconsOnly ? downloadLabel : undefined}
-									aria-description={grabHint ?? downloadHint}
-									onClick={onDownload}
-									className={cn('shrink', !iconsOnly && 'min-w-8')}
-									data-testid="explore-download"
-									data-list-kind={listKind ?? undefined}
-								>
-									<DownloadIcon data-icon={iconsOnly ? undefined : 'inline-start'} aria-hidden />
-									{iconsOnly ? null : <span className="min-w-0 truncate">{downloadLabel}</span>}
-								</Button>
-							</Hint>
-							<Hint label={grabHint ?? t('wizard.url.profile.switchTitle')}>
-								<PopoverTrigger
-									render={
-										<Button type="button" size="icon-sm" disabled={blocked} focusableWhenDisabled aria-description={grabHint} aria-label={t('wizard.url.profile.switchAria', {profileName})} className="border-s-primary-foreground/25" data-testid="explore-profile-trigger">
-											<ChevronDown aria-hidden />
-										</Button>
-									}
-								/>
-							</Hint>
-						</ButtonGroup>
-						<ProfilePickerMenu layout="grid" options={profiles.options} editProfile={activeProfile} onClose={() => setMenuOpen(false)} testIdPrefix="explore" {...profileMenu} />
-					</Popover>
-					<Hint label={grabHint ?? interactiveHint}>
-						<Button type="button" size="icon-sm" variant="outline" aria-label={interactiveHint} aria-description={grabHint} disabled={blocked} focusableWhenDisabled onClick={onInteractive} data-testid="explore-interactive">
-							<WandSparkles aria-hidden />
-						</Button>
-					</Hint>
+								<Hint label={grabHint ?? t('wizard.url.profile.switchTitle')}>
+									<PopoverTrigger
+										render={
+											<Button type="button" size="icon-sm" disabled={blocked} focusableWhenDisabled aria-description={grabHint} aria-label={t('wizard.url.profile.switchAria', {profileName})} className="border-s-primary-foreground/25" data-testid="explore-profile-trigger">
+												<ChevronDown aria-hidden />
+											</Button>
+										}
+									/>
+								</Hint>
+							</ButtonGroup>
+							<ProfilePickerMenu layout="grid" options={profiles.options} editProfile={activeProfile} onClose={() => setMenuOpen(false)} testIdPrefix="explore" {...profileMenu} />
+						</Popover>
+						<Hint label={grabHint ?? interactiveHint}>
+							<Button type="button" size="icon-sm" variant="outline" aria-label={interactiveHint} aria-description={grabHint} disabled={blocked} focusableWhenDisabled onClick={onInteractive} data-testid="explore-interactive">
+								<WandSparkles aria-hidden />
+							</Button>
+						</Hint>
+					</div>
+					<CompactToggle compact={compact} onToggle={onToggleCompact} />
 				</div>
-				<CompactToggle compact={compact} onToggle={onToggleCompact} />
 			</div>
 		</NativeViewPointerEntries>
 	)

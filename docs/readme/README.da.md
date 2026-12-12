@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="../../build/banners/da-fffbe8f72d.jpg" alt="Indsæt et link, eller gå bare på opdagelse. Creelboxs URL-skærm og indbyggede browser med en igangværende download." width="1200" />
 
 # Creelbox
 
@@ -54,7 +55,7 @@ Hvis Creelbox sparer dig tid, hjælper en ⭐ andre med at finde den.
 
 Log ind én gang på hvert websted for at downloade indhold, din konto har adgang til, herunder private videoer og listerne Se senere og Videoer, du kan lide. Ingen eksport af cookies nødvendig. [Mere om Udforsk](#why-explore).
 
-_Sidst opdateret: 2026-12-11._
+_Sidst opdateret: 2026-12-12._
 
 > 🌐 Denne oversættelse er lavet med hjælp fra AI. [Den engelske README](../../README.md) er den gældende kilde. Fundet en fejl? [Åbn en PR](../../../../pulls).
 

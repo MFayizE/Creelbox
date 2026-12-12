@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="../../build/banners/ro-4db6d3c3a7.jpg" alt="Lipiți un link sau pur și simplu navigați. Ecranul URL și browserul încorporat din Creelbox, cu o descărcare în curs." width="1200" />
 
 # Creelbox
 
@@ -54,7 +55,7 @@ Dacă Creelbox vă economisește timp, un ⭐ îi ajută pe alții să-l găseas
 
 Conectați-vă o singură dată pe fiecare site pentru a descărca conținut la care contul dvs. are acces — inclusiv videoclipuri private și listele Redă mai târziu și Videoclipurile apreciate. Fără export de cookie-uri. [Mai multe despre Explorare](#why-explore).
 
-_Ultima actualizare: 2026-12-11._
+_Ultima actualizare: 2026-12-12._
 
 > 🌐 Această traducere a fost realizată cu sprijinul IA. [README-ul în engleză](../../README.md) este sursa de referință. Ați găsit o greșeală? [Deschideți un PR](../../../../pulls).
 

@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="../../build/banners/hr-7243b8be99.jpg" alt="Zalijepite poveznicu ili jednostavno pregledavajte web. Zaslon za unos URL-a i ugrađeni preglednik programa Creelbox s preuzimanjem u tijeku." width="1200" />
 
 # Creelbox
 
@@ -54,7 +55,7 @@ Ako vam Creelbox štedi vrijeme, ⭐ pomaže drugima da ga pronađu.
 
 Prijavite se jednom na svako web-mjesto da biste preuzimali sadržaj kojem vaš račun ima pristup, uključujući privatne videozapise i popise Gledat ću kasnije i Videozapisi koji mi se sviđaju. Izvoz kolačića nije potreban. [Više o kartici Istraži](#why-explore).
 
-_Zadnje ažuriranje: 2026-12-11._
+_Zadnje ažuriranje: 2026-12-12._
 
 > 🌐 Ovaj je prijevod nastao uz pomoć umjetne inteligencije. [Englesko izdanje README-a](../../README.md) mjerodavan je izvor. Pronašli ste pogrešku? [Otvorite PR](../../../../pulls).
 

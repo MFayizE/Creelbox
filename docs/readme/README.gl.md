@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="../../build/banners/gl-afd492a6a4.jpg" alt="Pega unha ligazón ou simplemente navega. A pantalla de URL e o navegador integrado de Creelbox, cunha descarga en curso." width="1200" />
 
 # Creelbox
 
@@ -54,7 +55,7 @@ Se Creelbox che aforra tempo, unha ⭐ axuda a que outros o atopen.
 
 Inicia sesión unha vez en cada sitio para descargar contido ao que a túa conta teña acceso, incluídos os vídeos privados e as listas Ver máis tarde e Vídeos que che gustan. Non é necesario exportar cookies. [Máis sobre Explorar](#why-explore).
 
-_Última actualización: 2026-12-11._
+_Última actualización: 2026-12-12._
 
 > 🌐 Esta tradución fíxose co apoio da IA. O [README en inglés](../../README.md) é a fonte de referencia. Atopaches un erro? [Abre un PR](../../../../pulls).
 

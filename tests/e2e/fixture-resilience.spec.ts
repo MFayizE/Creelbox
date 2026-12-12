@@ -69,7 +69,7 @@ test('Electron metadata failure surfaces retry and recovers', async () => {
 		fixtureServer.setBehavior({})
 		await page.locator('[data-testid="btn-retry"]').click()
 		await expect(page.locator('[data-testid="step-formats"]')).toBeVisible({timeout: 60_000})
-		await expect(page.getByText('Fixture Video 4')).toBeVisible()
+		await expect(page.getByTestId('step-formats').getByText('Fixture Video 4')).toBeVisible()
 
 		const failedProbe = fixtureServer.telemetry().requests.find(request => request.kind === 'probe-end' && request.videoId === videoId && request.status === 503)
 		expect(failedProbe).toBeTruthy()

@@ -1,4 +1,4 @@
-import {useRef, type ClipboardEvent, type KeyboardEvent, type ReactNode} from 'react'
+import {useRef, useState, type ClipboardEvent, type KeyboardEvent, type ReactNode} from 'react'
 import type {TFunction} from 'i18next'
 import {useTranslation} from 'react-i18next'
 import {ChevronRight, ClipboardPaste, Link2, ListPlus, Wand2, X, type LucideIcon} from 'lucide-react'
@@ -17,7 +17,7 @@ import {InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput} from '..
 import {Tabs, TabsContent} from '../ui/tabs.js'
 import {Tooltip, TooltipContent, TooltipTrigger} from '../ui/tooltip.js'
 import {BulkUrlDialog} from './BulkUrlDialog.js'
-import {DownloadProfilesSettingsTab} from './DownloadProfilesSettingsTab.js'
+import {DownloadProfilesSettingsTab, SettingsTopActions} from './DownloadProfilesSettingsTab.js'
 import {ProfilesManageTab} from './DownloadProfilesManageTab.js'
 import {IncompleteCookiesConfigDialog} from './IncompleteCookiesConfigDialog.js'
 import {QuickProfileControl} from './QuickProfileControl.js'
@@ -63,9 +63,9 @@ function downloadGuidance({activeProfileName, hasActiveDownloads, hasInput, inpu
 // extra rem; Explore is a browser and takes the whole window.
 const TAB_MAX_WIDTH: Record<ProfilesTab, string> = {download: 'max-w-6xl', explore: 'max-w-none', queue: 'max-w-[120rem]', profiles: 'max-w-[92rem]', settings: 'max-w-[92rem]'}
 
-// Explore's browser and the Downloads table fill the remaining height; the
-// other tabs size to their content.
-const FILLS_HEIGHT: ReadonlySet<ProfilesTab> = new Set<ProfilesTab>(['explore', 'queue'])
+// Explore's browser, the Downloads table and Settings fill the remaining
+// height; the other tabs size to their content.
+const FILLS_HEIGHT: ReadonlySet<ProfilesTab> = new Set<ProfilesTab>(['explore', 'queue', 'settings'])
 
 export function DownloadProfilesHome(): ReactNode {
 	const {t} = useTranslation()
@@ -78,6 +78,9 @@ export function DownloadProfilesHome(): ReactNode {
 	useCopiedLinkIntake({bulkOpen: bulkDialog.bulkOpen, downloadTabActive: activeTab === 'download', setWizardUrl})
 	const editor = useProfileEditor({initialBrowserMockScenario, profilesPrefs, removeDownloadProfile})
 	const {openEditor} = editor
+	// Settings' search lives up here because the box it types into is in the top
+	// bar, which belongs to the shell, while what it filters is in the tab.
+	const [settingsQuery, setSettingsQuery] = useState('')
 	const manageProfiles = (): void => selectProfilesTab('profiles')
 	const activateProfile = (profile: DownloadProfile): void => {
 		void setActiveDownloadProfile(downloadProfileRefFor(profile, profilesPrefs))
@@ -90,7 +93,7 @@ export function DownloadProfilesHome(): ReactNode {
 
 	return (
 		<div className="wizard-step flex min-h-0 w-full flex-1 flex-col" data-testid="download-profiles-home">
-			<TopBar heading={t(HOME_TAB_TITLE[activeTab])} count={activeTab === 'queue' && queueCount > 0 ? queueCount : undefined} />
+			<TopBar heading={t(HOME_TAB_TITLE[activeTab])} count={activeTab === 'queue' && queueCount > 0 ? queueCount : undefined} actions={activeTab === 'settings' ? <SettingsTopActions query={settingsQuery} onQueryChange={setSettingsQuery} /> : undefined} />
 
 			{/* The scroll is here, not around the whole shell: the rail and the status
 			    strip have to stay put while a long screen moves under them. */}
@@ -123,8 +126,8 @@ export function DownloadProfilesHome(): ReactNode {
 								profilesPrefs={profilesPrefs}
 							/>
 						</TabsContent>
-						<TabsContent value="settings">
-							<DownloadProfilesSettingsTab />
+						<TabsContent value="settings" className="flex min-h-0 flex-col">
+							<DownloadProfilesSettingsTab query={settingsQuery} onQueryChange={setSettingsQuery} />
 						</TabsContent>
 					</div>
 				</Tabs>

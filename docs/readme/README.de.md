@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="../../build/banners/de-bbc2d84b79.jpg" alt="Füge einen Link ein oder surfe einfach los. Creelboxs URL-Ansicht und integrierter Browser mit einem laufenden Download." width="1200" />
 
 # Creelbox
 
@@ -54,7 +55,7 @@ Wenn Creelbox dir Zeit spart, hilft ein ⭐ anderen, es zu finden.
 
 Melde dich auf jeder Seite einmal an, um Inhalte herunterzuladen, auf die dein Konto zugreifen darf – darunter private Videos sowie die Listen „Später ansehen“ und „Videos, die ich mag“. Kein Cookie-Export nötig. [Mehr über Entdecken](#why-explore).
 
-_Zuletzt aktualisiert: 2026-12-11._
+_Zuletzt aktualisiert: 2026-12-12._
 
 > 🌐 Dies ist eine KI-gestützte Übersetzung. Die [englische README](../../README.md) ist die maßgebliche Quelle. Fehler entdeckt? [PRs sind willkommen](../../../../pulls).
 

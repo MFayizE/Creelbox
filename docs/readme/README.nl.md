@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="../../build/banners/nl-69f016a0d8.jpg" alt="Plak een link of surf gewoon rond. Het URL-scherm en de ingebouwde browser van Creelbox, met een download die bezig is." width="1200" />
 
 # Creelbox
 
@@ -54,7 +55,7 @@ Bespaart Creelbox je tijd? Met een ⭐ help je anderen het te vinden.
 
 Meld je één keer aan op elke site om inhoud te downloaden waartoe je account toegang heeft, waaronder privévideo’s en de lijsten Later bekijken en Video's die ik leuk vind. Je hoeft geen cookies te exporteren. [Meer over Verkennen](#why-explore).
 
-_Laatst bijgewerkt: 2026-12-11._
+_Laatst bijgewerkt: 2026-12-12._
 
 > 🌐 Deze vertaling is tot stand gekomen met behulp van AI. De [Engelse README](../../README.md) is de leidende bron. Een fout gevonden? [Open een PR](../../../../pulls).
 

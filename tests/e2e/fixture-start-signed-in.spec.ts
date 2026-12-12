@@ -4,7 +4,7 @@ import type {AppSettings, JobAuth, QueueItem} from '../../src/shared/types.js'
 import {FIXTURE_VIDEO_IDS, type FixtureServer, type FixtureServerRequest} from './fixtureHarness.js'
 import {SIGN_IN_VIDEO_ID} from './fixtureMediaCatalog.js'
 import {readPersistedQueue, restoredQueueItem, withFixtureProductApp} from './fixtureProductE2E.js'
-import {openQueueTab, queueCardByTitle} from './fixtureWorkflow.js'
+import {openQueueTab, openSettingsSection, queueCardByTitle, type SettingsSection} from './fixtureWorkflow.js'
 
 // Sites that do better signed in start signed in (ADR 0022). The fixture
 // YouTube stands in for Instagram and X: under CREELBOX_E2E_SIGN_IN_FIRST its
@@ -106,11 +106,11 @@ test('a sign-in that keeps failing gets one anonymous run per download, and is m
 			expect(markers(fixtureServer, FIRST_ID)).toEqual([MARKER, null])
 			expect(markers(fixtureServer, SECOND_ID)).toEqual([MARKER, null])
 
-			await page.getByTestId('home-tab-settings').click()
+			await openSettingsSection(page, 'cookies')
 			await expect(notWorkingRow(page)).toContainText('YouTube stopped working with your sign-in')
 
 			const next = await relaunch()
-			await next.page.getByTestId('home-tab-settings').click()
+			await openSettingsSection(next.page, 'cookies')
 			await expect(notWorkingRow(next.page)).toBeVisible({timeout: 30_000})
 			await notWorkingRow(next.page).getByRole('button', {name: 'Use my sign-in again'}).click()
 			await expect(notWorkingRow(next.page)).toHaveCount(0)
@@ -153,8 +153,8 @@ async function rowId(page: Page, videoId: string): Promise<string> {
 	return ((await queueCardByTitle(page, videoId).getAttribute('data-testid')) ?? '').replace('queue-manager-row-', '')
 }
 
-async function openSettings(page: Page): Promise<void> {
-	await page.getByTestId('home-tab-settings').click()
+async function openSettings(page: Page, section: SettingsSection): Promise<void> {
+	await openSettingsSection(page, section)
 }
 
 // The whole life of a sign-in, as a user meets it, one Quick Download per step:
@@ -178,7 +178,7 @@ test('a sign-in from signed in, through a checkpoint and a fresh sign-in, to sig
 		await quickDownload(page, urls.video(first))
 		await expectRow(page, first, 'done')
 		expect(markers(fixtureServer, first).every(marker => marker === MARKER)).toBe(true)
-		await openSettings(page)
+		await openSettings(page, 'cookies')
 		await expect(page.getByTestId('cookies-source')).toBeVisible()
 		await expect(notWorking(page)).toHaveCount(0)
 
@@ -186,7 +186,7 @@ test('a sign-in from signed in, through a checkpoint and a fresh sign-in, to sig
 		fixtureServer.setBehavior({extractionScript: {[walled]: [{error: 'checkpoint_required'}]}})
 		await quickDownload(page, urls.video(walled))
 		await expectRow(page, walled, 'error')
-		await openSettings(page)
+		await openSettings(page, 'cookies')
 		await expect(page.getByTestId('cookies-not-working-sign-in-youtube')).toContainText('YouTube stopped working with your sign-in')
 		await openQueueTab(page)
 		const walledRow = page.getByTestId(`queue-attention-${await rowId(page, walled)}`)
@@ -205,21 +205,21 @@ test('a sign-in from signed in, through a checkpoint and a fresh sign-in, to sig
 
 		// 3. A fresh sign-in in Explore.
 		await signInToExplore(app, [sessionCookie('CREELBOX_FIXTURE_AUTH', 'e2e-again')])
-		await openSettings(page)
+		await openSettings(page, 'cookies')
 		await expect(notWorking(page)).toHaveCount(0, {timeout: 15_000})
 		await quickDownload(page, urls.video(afterSignIn))
 		await expectRow(page, afterSignIn, 'done')
 		expect(markers(fixtureServer, afterSignIn).every(marker => marker === 'e2e-again')).toBe(true)
 
 		// 4. Signed out of Explore.
-		await openSettings(page)
+		await openSettings(page, 'explore')
 		await page.getByTestId('explore-settings-sign-out').click()
 		await page.getByTestId('explore-sign-out-confirm').click()
 		await expect(page.getByTestId('explore-sign-out-dialog')).toHaveCount(0)
 		await quickDownload(page, urls.video(afterSignOut))
 		await expectRow(page, afterSignOut, 'done')
 		expect(markers(fixtureServer, afterSignOut).every(marker => marker === null)).toBe(true)
-		await openSettings(page)
+		await openSettings(page, 'cookies')
 		await expect(notWorking(page)).toHaveCount(0)
 
 		await quickDownload(page, urls.video(SIGN_IN_VIDEO_ID))

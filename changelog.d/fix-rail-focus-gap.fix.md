@@ -1,0 +1,1 @@
+Moving along the navigation rail with the arrow keys no longer presses two destinations together. The gap had been narrowed to 8px while the selection and focus rings still reached about 3px past each square, leaving them almost touching.

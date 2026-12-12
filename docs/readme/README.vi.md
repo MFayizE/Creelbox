@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="../../build/banners/vi-858a3c6306.jpg" alt="Dán một liên kết hoặc chỉ cần duyệt web. Màn hình URL và trình duyệt tích hợp của Creelbox, với một lượt tải xuống đang diễn ra." width="1200" />
 
 # Creelbox
 
@@ -54,7 +55,7 @@ Nếu Creelbox giúp bạn tiết kiệm thời gian, một ⭐ sẽ giúp ngư�
 
 Đăng nhập một lần vào từng trang để tải nội dung mà tài khoản của bạn có quyền truy cập — bao gồm video riêng tư, danh sách Xem sau và Video đã thích. Không cần xuất cookie. [Tìm hiểu thêm về Khám phá](#why-explore).
 
-_Cập nhật lần cuối: 2026-12-11._
+_Cập nhật lần cuối: 2026-12-12._
 
 ---
 

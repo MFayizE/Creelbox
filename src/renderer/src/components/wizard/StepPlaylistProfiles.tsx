@@ -280,7 +280,7 @@ export function StepPlaylistProfiles(): ReactNode {
 				<PlaylistProfileFilterChips options={chipOptions} counts={counts} totalCount={items.length} filter={filter} onFilterChange={next => dispatch({type: 'set-filter', filter: next})} />
 
 				{allRemoved ? (
-					<Empty className="flex-1 py-10" data-testid="playlist-profile-empty">
+					<Empty variant="stage" className="flex-1 py-10" data-testid="playlist-profile-empty">
 						<EmptyHeader>
 							<EmptyTitle>{t('wizard.playlist.allRemovedTitle')}</EmptyTitle>
 							<EmptyDescription>{t('wizard.playlist.allRemovedDescription')}</EmptyDescription>

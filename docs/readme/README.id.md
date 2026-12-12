@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="../../build/banners/id-48c625c379.jpg" alt="Tempel tautan, atau cukup jelajahi. Layar URL dan peramban bawaan Creelbox, dengan unduhan yang sedang berlangsung." width="1200" />
 
 # Creelbox
 
@@ -54,7 +55,7 @@ Jika Creelbox menghemat waktu Anda, ⭐ membantu orang lain menemukannya.
 
 Masuk sekali di setiap situs untuk mengunduh konten yang dapat diakses akun Anda — termasuk video pribadi, daftar Tonton nanti, dan Video yang disukai. Tidak perlu mengekspor cookie. [Selengkapnya tentang Jelajahi](#why-explore).
 
-_Terakhir diperbarui: 2026-12-11._
+_Terakhir diperbarui: 2026-12-12._
 
 > 🌐 Ini adalah terjemahan dengan bantuan AI. [README bahasa Inggris](../../README.md) adalah sumber kebenaran. Menemukan kesalahan? [PR diterima](../../../../pulls).
 

@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="build/banners/en-cf32ed8fa9.jpg" alt="Paste a link, or just browse. Creelbox's URL screen and built-in browser, with a download in progress." width="1200" />
 
 # Creelbox
 
@@ -54,7 +55,7 @@ If Creelbox saves you time, a ⭐ helps others find it.
 
 Sign in to a site once to download content your account can access—including private videos, Watch Later, and Liked lists. No cookie export needed. [More about Explore](#why-explore).
 
-_Last updated: 2026-12-11._
+_Last updated: 2026-12-12._
 
 ---
 
@@ -685,7 +686,7 @@ Creelbox is a tool for personal, private use only. You are solely responsible fo
 </a>
 
 <div align="center">
-  <sub>GPLv3 · Made with care by <a href="https://github.com/MFayizE">@MFayizE</a></sub>
+  <sub>GPLv3 · Forked with care by <a href="https://github.com/MFayizE">@MFayizE</a> from <a href="https://github.com/Arroxy/Arroxy">Arroxy</a> by Antonio Orionus</sub>
 </div>
 
 ## Changes from upstream

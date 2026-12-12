@@ -1,0 +1,1 @@
+At a narrow window the Settings nav used to disappear. With one section showing at a time that stranded you in whichever section you were on; it now lies down into a row that scrolls, and every section stays reachable.

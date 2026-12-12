@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="../../build/banners/nb-70c599a084.jpg" alt="Lim inn en lenke, eller bare surf. URL-skjermen og den innebygde nettleseren i Creelbox, med en nedlasting som pågår." width="1200" />
 
 # Creelbox
 
@@ -54,7 +55,7 @@ Hvis Creelbox sparer deg tid, hjelper en ⭐ andre med å finne det.
 
 Logg på én gang på hvert nettsted for å laste ned innhold kontoen din har tilgang til, blant annet private videoer og listene Se senere og Likte videoer. Du trenger ikke å eksportere informasjonskapsler. [Mer om Utforsk](#why-explore).
 
-_Sist oppdatert: 2026-12-11._
+_Sist oppdatert: 2026-12-12._
 
 > 🌐 Denne oversettelsen er laget med støtte fra KI. [Den engelske README-filen](../../README.md) er den overordnede kilden. Fant du en feil? [Åpne en PR](../../../../pulls).
 

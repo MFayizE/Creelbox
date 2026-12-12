@@ -1,14 +1,17 @@
 import {useState, type ReactNode} from 'react'
+import type {TFunction} from 'i18next'
 import {useTranslation} from 'react-i18next'
 import type {AudioBitrate, AudioConvertTarget} from '@shared/types.js'
 import {AUDIO_BITRATES, type AudioTrackQuality} from '@shared/schemas.js'
 import type {AudioSelection} from '../../../store/types.js'
-import {AUDIO_QUALITY_LABEL_KEYS, type AudioLine, type FormatSelectionView, type NativeAudioRow} from '../../../store/formatSelectionView.js'
+import {AUDIO_QUALITY_LABEL_KEYS, type FormatSelectionView, type NativeAudioRow} from '../../../store/formatSelectionView.js'
 import {ToggleGroup, ToggleGroupItem} from '../../ui/toggle-group.js'
 import {RadioGroup} from '../../ui/radio-group.js'
 import {cn} from '@renderer/lib/utils.js'
 import {SectionLabel} from '../../shared/SectionLabel.js'
-import {FormatChip, FormatLine, FormatLineName} from './FormatLine.js'
+import {FormatChip, FormatLine, FormatLineName, MarkerIcon, ProfileDot} from './FormatLine.js'
+import {FormatTableBody, type FormatTableColumn, type FormatTableRow} from './FormatTable.js'
+import {Hint} from '../../shared/Hint.js'
 import {Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue} from '../../ui/select.js'
 import {SettingSwitch} from '../../shared/SettingSwitch.js'
 import {conversionSource, selectedConversionSource} from '@shared/audioConversionSource.js'
@@ -241,43 +244,72 @@ function NoAudioChip({view}: {view: AudioView}): ReactNode {
 	return <FormatChip value="none" name={`${t('wizard.formats.keepAudio')} · ${t('wizard.formats.keepAudioMeta')}`} label={t('wizard.formats.keepAudio')} tags={[t('wizard.formats.keepAudioMeta')]} disabled={view.noAudioDisabled} />
 }
 
-function NativeStreamChip({row, trackName, disabled}: {row: NativeAudioRow; trackName: string | undefined; disabled: boolean}): ReactNode {
-	const {t} = useTranslation()
+// One stream, as a row of the Audio table. `trackName` is the language's own
+// name, for the spoken name only: the picker above already says which language
+// the list is showing, so no column repeats it.
+function nativeRow(row: NativeAudioRow, trackName: string | undefined, t: TFunction, disabled: boolean): FormatTableRow {
 	const qualityLabel = row.quality ? t(AUDIO_QUALITY_LABEL_KEYS[row.quality]) : null
 	const drcTag = t('wizard.formats.drc.tag')
-	return (
-		<FormatChip
-			value={`native:${row.formatId}`}
-			name={streamName(row, trackName, [qualityLabel, row.isProfilePick ? t('wizard.formats.profile.tag') : null])}
-			// The chip shows its bitrate (or grade), details and size; the quality meter has no words.
-			hint={[row.chipLabel === row.ext ? null : row.ext, qualityLabel === row.chipLabel ? null : qualityLabel].flatMap(part => (part ? [part] : [])).join(' · ')}
-			label={row.chipLabel}
-			tags={row.chipTags.map(tag => (tag === 'DRC' ? drcTag : tag))}
-			markers={row.markers}
-			size={row.size}
-			adornment={row.quality ? <QualityMeter quality={row.quality} /> : null}
-			profilePick={row.isProfilePick}
-			disabled={disabled}
-			stacked
-		/>
-	)
+	const details = row.details.map(detail => (detail === 'DRC' ? drcTag : detail))
+	const missing = <span className="text-subtle-foreground">&mdash;</span>
+	return {
+		value: `native:${row.formatId}`,
+		name: streamName(row, trackName, [qualityLabel, row.isProfilePick ? t('wizard.formats.profile.tag') : null]),
+		disabled,
+		cells: {
+			codec: <span className="font-medium">{row.codec ?? row.ext}</span>,
+			quality: row.quality ? (
+				<span className="flex items-center gap-2">
+					<QualityMeter quality={row.quality} />
+					<span className="text-caption text-subtle-foreground">{qualityLabel}</span>
+				</span>
+			) : (
+				missing
+			),
+			bitrate: row.bitrate ?? missing,
+			details: details.length > 0 ? <span className="text-caption text-subtle-foreground">{details.join(' \u00b7 ')}</span> : missing,
+			size: row.size ?? missing,
+			notes: (
+				<span className="flex items-center gap-2">
+					{row.markers.map(marker => (
+						<MarkerIcon key={marker.marker} {...marker} />
+					))}
+					{row.isProfilePick ? (
+						<Hint label={t('wizard.formats.profile.tag')}>
+							<span className="inline-flex cursor-help items-center">
+								<ProfileDot className="transition profile-why:scale-150 profile-why:ring-4 profile-why:ring-primary/40" />
+							</span>
+						</Hint>
+					) : null}
+				</span>
+			)
+		}
+	}
 }
 
-interface CodecColumn {
-	line: AudioLine
-	rows: NativeAudioRow[]
+// A column only when a stream fills it: most sites report either a grade or a
+// bitrate, never both, and a column of dashes says nothing.
+function audioColumns(t: TFunction, rows: readonly NativeAudioRow[]): FormatTableColumn[] {
+	const has = (pick: (row: NativeAudioRow) => unknown): boolean => rows.some(row => pick(row) !== null && pick(row) !== undefined)
+	const columns: FormatTableColumn[] = [{key: 'codec', label: t('wizard.formats.table.codec')}]
+	if (has(row => row.quality)) columns.push({key: 'quality', label: t('wizard.formats.table.quality')})
+	if (has(row => row.bitrate)) columns.push({key: 'bitrate', label: t('wizard.formats.table.bitrate'), numeric: true})
+	if (rows.some(row => row.details.length > 0)) columns.push({key: 'details', label: t('wizard.formats.table.details')})
+	if (has(row => row.size)) columns.push({key: 'size', label: t('wizard.formats.table.size'), numeric: true})
+	columns.push({key: 'notes', label: t('wizard.formats.table.notes')})
+	return columns
 }
 
 interface AudioStreamListProps {
 	view: AudioView
-	codecColumns: readonly CodecColumn[]
+	shownRows: readonly NativeAudioRow[]
 	subtitleOnly: boolean
 	audioSelection: AudioSelection
 	onSelect: (sel: AudioSelection) => void
 	convertSourceFor: (target: AudioConvertTarget) => string | undefined
 }
 
-function AudioStreamList({view, codecColumns, subtitleOnly, audioSelection, onSelect, convertSourceFor}: AudioStreamListProps): ReactNode {
+function AudioStreamList({view, shownRows, subtitleOnly, audioSelection, onSelect, convertSourceFor}: AudioStreamListProps): ReactNode {
 	const {t} = useTranslation()
 	// A disabled chip never reads as chosen, even though the store keeps the selection.
 	const selectedChipDisabled = audioSelection.kind === 'none' ? view.noAudioDisabled : subtitleOnly
@@ -301,19 +333,9 @@ function AudioStreamList({view, codecColumns, subtitleOnly, audioSelection, onSe
 				</div>
 			) : null}
 
-			{codecColumns.length > 0 ? (
-				// One block per codec, wrapping onto the next line when the column is too narrow for them side by side.
-				<div className="flex flex-wrap items-start justify-start gap-x-2 gap-y-3 pt-1 pe-1.5">
-					{codecColumns.map(({line, rows}) => (
-						<div key={line.name} className="flex flex-col items-start gap-y-1.5">
-							<span aria-hidden className="px-3 text-caption text-subtle-foreground">
-								{line.name}
-							</span>
-							{rows.map(row => (
-								<NativeStreamChip key={row.formatId} row={row} trackName={view.trackNames[row.track]} disabled={subtitleOnly} />
-							))}
-						</div>
-					))}
+			{shownRows.length > 0 ? (
+				<div className="pt-1">
+					<FormatTableBody columns={audioColumns(t, shownRows)} rows={shownRows.map(row => nativeRow(row, view.trackNames[row.track], t, subtitleOnly))} value={selectedChipDisabled ? null : selectionValue(audioSelection)} onValueChange={selectValue} chooseLabel={t('wizard.formats.table.choose')} testId="audio-table" />
 				</div>
 			) : null}
 
@@ -335,8 +357,8 @@ export function AudioColumn({view, mode, audioSelection, onSelect}: AudioColumnP
 	// The stream the conversion starts from: copied as-is when it is in the target codec (no bitrate applies), and its own bitrate otherwise.
 	const convertingFrom = audioSelection.kind === 'convert-lossy' ? selectedConversionSource(view.conversionSelection, audioSelection.target, audioSelection.sourceFormatId) : undefined
 
-	// One column per codec, best bitrate first.
-	const codecColumns = view.lines.map(line => ({line, rows: line.variants.filter(shown)})).filter(column => column.rows.length > 0)
+	// Every stream the filters leave, grouped by codec as the lines already are.
+	const shownRows = view.lines.flatMap(line => line.variants.filter(shown))
 
 	return (
 		// As tall as its lines, in every mode: the step scrolls, never this list on its own.
@@ -346,9 +368,9 @@ export function AudioColumn({view, mode, audioSelection, onSelect}: AudioColumnP
 				{view.tracks.length > 0 ? <AudioLanguageSelect tracks={view.tracks} trackNames={view.trackNames} trackTags={view.trackTags} track={track} onChange={switchTrack} /> : null}
 			</div>
 
-			{/* As wide as the chips: the rows below match the grid instead of the whole column. */}
-			<div className="flex w-fit max-w-full flex-col">
-				<AudioStreamList view={view} codecColumns={codecColumns} subtitleOnly={subtitleOnly} audioSelection={audioSelection} onSelect={onSelect} convertSourceFor={convertSourceFor} />
+			{/* The table takes the column; the rows under it (bitrate, DRC) line up with its edges. */}
+			<div className="flex min-w-0 flex-col">
+				<AudioStreamList view={view} shownRows={shownRows} subtitleOnly={subtitleOnly} audioSelection={audioSelection} onSelect={onSelect} convertSourceFor={convertSourceFor} />
 
 				{/* Bitrate belongs to a lossy conversion, so it shows only once one is picked. */}
 				{audioSelection.kind === 'convert-lossy' && !view.bitrateStrip.hidden ? (

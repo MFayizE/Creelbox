@@ -99,17 +99,17 @@ test('Electron playlist multi-profile assigns a second profile to a selection an
 		await page.locator('[data-testid="enter-multi-profile"]').click()
 		await expect(page.locator('[data-testid="step-playlist-profiles"]')).toBeVisible()
 
-		// Milestone: the stepper collapsed. Multi-profile mode replaces
+		// Milestone: the step nav collapsed. Multi-profile mode replaces
 		// Quality/SponsorBlock/Output/Save with the single Profiles step, so
 		// the visible step count drops to 4 (url, playlist, profiles, confirm)
 		// and none of the collapsed labels render.
-		const stepIndicator = page.locator('[data-testid="step-indicator"]')
-		await expect(stepIndicator.locator('> div')).toHaveCount(4)
-		await expect(stepIndicator).toContainText('Profiles')
-		await expect(stepIndicator).not.toContainText('Quality')
-		await expect(stepIndicator).not.toContainText('SponsorBlock')
-		await expect(stepIndicator).not.toContainText('Output')
-		await expect(stepIndicator).not.toContainText('Save')
+		const steps = page.locator('[data-testid="wizard-steps"]')
+		await expect(steps.locator('[data-section-nav-item]')).toHaveCount(4)
+		await expect(steps).toContainText('Profiles')
+		await expect(steps).not.toContainText('Quality')
+		await expect(steps).not.toContainText('SponsorBlock')
+		await expect(steps).not.toContainText('Output')
+		await expect(steps).not.toContainText('Save')
 
 		const rows = page.locator('[data-testid^="profile-row-"]')
 		await expect(rows).toHaveCount(3)

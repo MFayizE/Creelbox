@@ -2,6 +2,7 @@ import http from 'node:http'
 import {expect, test, type ElectronApplication, type Page} from '@playwright/test'
 import {exploreViewStateSchema} from '../../src/shared/schemas.js'
 import {withFixtureProductApp} from './fixtureProductE2E.js'
+import {openSettingsSection} from './fixtureWorkflow.js'
 
 // Explore shell risk group: the native browser view is the one part of the app
 // that renders the open web, so its shell guarantees are checked in the real
@@ -220,7 +221,7 @@ test('Explore view is created only after the notice, isolated, hidden under dial
 			await expect.poll(async () => (await viewFacts(app)).visible, POLL).toBe(true)
 
 			expect((await viewFacts(app)).children).toBe(1)
-			await page.getByTestId('home-tab-settings').click()
+			await openSettingsSection(page, 'explore')
 			const enabled = page.getByTestId('explore-settings-enabled')
 			await expect(enabled).toBeChecked()
 			await enabled.click()

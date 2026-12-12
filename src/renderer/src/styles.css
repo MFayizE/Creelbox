@@ -167,9 +167,10 @@ body {
 	}
 }
 
-/* ── Icon tile: a small chip on the brand tint. Aurora lights it (tinted
-   radials, a top highlight, a soft glow ring); without tints it stays a flat
-   brand-tinted square. */
+/* ── Icon tile: a small chip on the brand tint. The tint, highlight and glow
+   tokens it reads are all `transparent` in the one style the app ships, so it
+   renders as a flat brand-tinted square; the tokens stay because the style
+   contract declares them. */
 @utility icon-tile {
 	position: relative;
 	overflow: hidden;
@@ -358,9 +359,8 @@ body {
 }
 /* Lit while anything is queued or running, grey when the app is at rest. A
    colour alone would be the only signal, so the strip says it in words too.
-   Deliberately not --color-status-info, which the Explore "New" dot above
-   also names: that custom property is defined nowhere, so it resolves to
-   nothing. Left alone here -- it is a separate bug, not this change's. */
+   The accent, not --color-info: in the dark scheme they are the same hue, and
+   in the light one this dot is a brand mark rather than a notice. */
 .console-status-dot {
 	background: var(--primary);
 }
@@ -404,6 +404,35 @@ body {
 	color: var(--destructive);
 }
 
+/* The format table: a quiet header that stays legible against the rows, and
+   rows tight enough that a long format list is still one screenful. */
+/* A settings group owns the shape of its rows, whatever they are built from:
+   the app's settings were written as `Field`s and switches long before the
+   group existed, and making the group's padding and dividers theirs is what
+   lets the two live together without rewriting every setting. */
+/* Search hides what it does not match, rows and whole groups alike. */
+.settings-group-rows > [data-filtered-out],
+.settings-group[data-filtered-out] {
+	display: none;
+}
+
+.settings-group-rows > * {
+	padding: 13px 16px;
+}
+
+.settings-group-rows > * + * {
+	border-top: 1px solid var(--border);
+}
+
+.console-format-table thead tr {
+	background: var(--surface-raised);
+}
+
+.console-format-table th,
+.console-format-table td {
+	padding-block: 7px;
+}
+
 .console-kv-list {
 	display: flex;
 	flex-direction: column;
@@ -423,6 +452,71 @@ body {
 /* The queue's two columns: the table takes what is left, the inspector is a
    fixed reading width. Under 1100px the inspector would squeeze the table past
    usefulness, so it folds away and the row's own expander carries the detail. */
+/* The wizard's three columns: the steps you are walking, the step itself, and
+   what the run will do. Below 1280px the summary folds away (the Review step
+   says the same thing in full), and below 1000px the steps fold too -- the
+   step's own Back button is the way out at that width. */
+.console-three {
+	grid-template-columns: 208px minmax(0, 1fr) 320px;
+	min-height: 0;
+}
+@media (width < 1280px) {
+	.console-three {
+		grid-template-columns: 208px minmax(0, 1fr);
+	}
+	.console-three > .console-side {
+		display: none;
+	}
+}
+@media (width < 1000px) {
+	.console-three {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.console-three > .console-nav {
+		display: none;
+	}
+}
+
+/* Settings: its sections down the inside edge, the sections themselves beside
+   them. Below 900px the nav folds away and the sections run on, each under its
+   own heading, which is navigation enough at that width. */
+.console-two {
+	grid-template-columns: 208px minmax(0, 1fr);
+	min-height: 0;
+}
+@media (width < 900px) {
+	.console-two {
+		grid-template-rows: auto minmax(0, 1fr);
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.console-two > .console-nav {
+		flex-direction: row;
+		gap: 2px;
+		overflow-x: auto;
+		overflow-y: hidden;
+		border-inline-end: 0;
+		border-block-end: 1px solid var(--border);
+		padding: 8px 10px;
+		scrollbar-width: none;
+	}
+	.console-two > .console-nav::-webkit-scrollbar {
+		display: none;
+	}
+	/* The caption names a column; lying down it would just eat the row. */
+	.console-two > .console-nav > .console-nav-heading {
+		display: none;
+	}
+	.console-two > .console-nav > .console-nav-item {
+		width: auto;
+		flex: none;
+		padding-block: 6px;
+	}
+	.console-two > .console-nav > .console-nav-item > span {
+		flex: none;
+		overflow: visible;
+	}
+}
+
 .console-split {
 	grid-template-columns: minmax(0, 1fr) 348px;
 	min-height: 0;
@@ -441,14 +535,50 @@ body {
 	background: var(--surface-raised);
 }
 
+.console-nav {
+	border-inline-end: 1px solid var(--border);
+	background: var(--surface-raised);
+}
+.console-nav-heading {
+	font: var(--text-label);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--subtle-foreground);
+}
+.console-nav-item[aria-current] {
+	background: var(--primary);
+	color: var(--primary-foreground);
+	font-weight: 600;
+}
+.console-nav-item[data-done] {
+	color: var(--foreground);
+}
+.console-nav-badge {
+	display: inline-flex;
+	align-items: center;
+	color: var(--primary);
+}
+.console-nav-item[aria-current] .console-nav-badge {
+	color: var(--primary-foreground);
+}
+
 .console-rail .explore-new-dot {
-	background: var(--color-status-info);
+	background: var(--color-info);
 }
 
 /* ── The rail: the app's one navigation, a column of square destinations on a
    raised surface. The active marker is the Tabs primitive's own -- vertical
    orientation already puts it on the inline end -- so all this adds is the
    filled shape behind a destination and the pulse on a working queue. */
+/* `isolation` is what makes the marker visible at all. The pill is a `z-index:
+   -1` child, so without a stacking context on the destination itself it is
+   painted behind the nearest ancestor that has one -- and the rail carries an
+   opaque raised surface, which swallowed it. Selection and hover were being
+   drawn under the rail's own background this whole time. */
+.console-rail [data-rail-destination] {
+	isolation: isolate;
+}
+
 .console-rail [data-rail-destination]::before {
 	content: '';
 	position: absolute;
@@ -465,9 +595,25 @@ body {
 	opacity: 1;
 }
 
+/* The chosen destination is a solid accent square with ink on it, as the
+   prototype draws it -- a tint of the accent reads as a hover state, which is
+   what this used to be mistaken for. The marker is the fill, so the icon has
+   to leave the muted grey it wears everywhere else. */
+.console-rail [data-rail-destination][data-active] {
+	color: var(--primary-foreground);
+}
+
 .console-rail [data-rail-destination][data-active]::before {
 	opacity: 1;
-	background: color-mix(in srgb, var(--primary) 14%, transparent);
+	background: var(--primary);
+}
+
+/* On the filled square the badge swaps its colours round, so it stays legible
+   against the accent instead of vanishing into it. */
+.console-rail [data-rail-destination][data-active] [data-slot='badge'] {
+	background: var(--primary-foreground);
+	color: var(--primary);
+	border-color: var(--primary);
 }
 
 .console-rail .download-count-badge {
@@ -477,7 +623,7 @@ body {
 
 /* A queue that is working says so from wherever you are, since the rail is
    always on screen. */
-.console-rail .queue-tab-working::before {
+.console-rail .queue-tab-working:not([data-active])::before {
 	opacity: 1;
 	background: color-mix(in srgb, var(--primary) 12%, transparent);
 }
@@ -487,7 +633,7 @@ body {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	.console-rail .queue-tab-working::before {
+	.console-rail .queue-tab-working:not([data-active])::before {
 		animation: queue-tab-working-pulse 1.9s ease-in-out infinite;
 	}
 }
@@ -788,7 +934,7 @@ tbody:has(> .queue-manager-row-selected) > .queue-row-continuation {
 	gap: 16px;
 	min-height: 100vh;
 	padding: 24px;
-	background: var(--background);
+	background: var(--splash-wash);
 	color: var(--foreground);
 	isolation: isolate;
 	transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
@@ -884,10 +1030,10 @@ tbody:has(> .queue-manager-row-selected) > .queue-row-continuation {
 	text-wrap: balance;
 }
 .splash-brand {
-	font-size: var(--text-xl);
-	font-weight: 700;
-	line-height: var(--text-xl--line-height);
-	color: var(--foreground);
+	width: 200px;
+	max-width: 62vw;
+	height: auto;
+	margin-bottom: 4px;
 }
 .splash-name {
 	font-size: var(--text-xs);
@@ -1072,6 +1218,10 @@ tbody:has(> .queue-manager-row-selected) > .queue-row-continuation {
 	--radius-2xl: calc(var(--radius) * 1.8);
 	--radius-3xl: calc(var(--radius) * 2.2);
 	--radius-4xl: calc(var(--radius) * 2.6);
+	/* The rail's destination square, which the design sheet draws at 11px --
+	   between `md` and `lg` on the scale above, and a shape of its own rather
+	   than a one-off number in a class. */
+	--radius-rail: 11px;
 }
 
 /* ── Per-scheme tokens. Two kinds live here, never style contract tokens:
@@ -1089,7 +1239,7 @@ tbody:has(> .queue-manager-row-selected) > .queue-row-continuation {
 	--primary-foreground: hsl(171 59% 7%);
 	--destructive: hsl(349, 100%, 55%);
 	/* Status hues darkened in the light scheme so text and icons clear 4.5:1. */
-	--success: hsl(155, 80%, 29%);
+	--success: hsl(155, 80%, 24%);
 	--warning: hsl(32, 95%, 36%);
 	/* Secondary green rather than the lime: 17 info controls all wearing the
 	   accent would drown the one action that should. */
