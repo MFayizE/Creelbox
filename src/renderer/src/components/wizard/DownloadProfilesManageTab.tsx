@@ -4,7 +4,7 @@ import {useTranslation} from 'react-i18next'
 import {DndContext, PointerSensor, closestCenter, useSensor, useSensors, type Announcements, type DragEndEvent, type UniqueIdentifier} from '@dnd-kit/core'
 import {SortableContext, rectSortingStrategy, sortableKeyboardCoordinates, useSortable} from '@dnd-kit/sortable'
 import {CSS} from '@dnd-kit/utilities'
-import {GripVertical, PenLine, Plus, X} from 'lucide-react'
+import {GripVertical, PenLine, Pin, Plus, X} from 'lucide-react'
 import {downloadProfileOrigin} from '@shared/downloadProfiles.js'
 import type {DownloadProfile, DownloadProfilesPrefs} from '@shared/types.js'
 import {KeyboardSortSensor} from '@renderer/lib/keyboardSortSensor.js'
@@ -14,6 +14,9 @@ import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '../ui/c
 import {Switch} from '../ui/switch.js'
 import {Tooltip, TooltipContent, TooltipTrigger} from '../ui/tooltip.js'
 import {useProfileDisplayName} from '@renderer/lib/profileName.js'
+import {pinnedProfileOptions} from './pinnedProfiles.js'
+import {profilePickerOptions} from './profilePickerOptions.js'
+import {PinnedProfileDock} from './PinnedProfileDock.js'
 import {ProfileCard} from './ProfileCard.js'
 
 interface ProfilesManageTabProps {
@@ -23,15 +26,23 @@ interface ProfilesManageTabProps {
 	onPick: (profile: DownloadProfile) => void
 	onRemove: (profile: DownloadProfile) => void
 	onToggleEnabled: (id: string, enabled: boolean) => void
+	onTogglePinned: (id: string) => void
 	profiles: DownloadProfile[]
 	profilesPrefs: DownloadProfilesPrefs | undefined
 }
 
 // A card drags from anywhere on it with the pointer; the keyboard picks it up
 // from its grip only, so Space and Enter on its other controls keep working.
-export function ProfilesManageTab({activeProfile, onEdit, onMove, onPick, onRemove, onToggleEnabled, profiles, profilesPrefs}: ProfilesManageTabProps): ReactNode {
+export function ProfilesManageTab({activeProfile, onEdit, onMove, onPick, onRemove, onToggleEnabled, onTogglePinned, profiles, profilesPrefs}: ProfilesManageTabProps): ReactNode {
 	const {t} = useTranslation()
 	const enabledCount = profiles.filter(profile => profile.enabled).length
+	const pinned = pinnedProfileOptions(profilesPrefs, profilePickerOptions(profilesPrefs, {current: activeProfile}))
+	// What the URL screen actually shows, pins or the fallback it stands in
+	// for: a card must not offer to pin a profile that is already up there.
+	const pinnedIds = new Set(pinned.map(option => option.profile.id))
+	// Pins past the strip's slots are kept, not refused: say so rather than
+	// letting the sixth pin look like it did nothing.
+	const waiting = Math.max((profilesPrefs?.pinned?.length ?? 0) - pinned.length, 0)
 	// A drop that ends over the card it started on would also click what is under the pointer.
 	const suppressClickRef = useRef(false)
 	const sensors = useSensors(useSensor(PointerSensor, {activationConstraint: {distance: 6}}), useSensor(KeyboardSortSensor, {coordinateGetter: sortableKeyboardCoordinates}))
@@ -71,41 +82,47 @@ export function ProfilesManageTab({activeProfile, onEdit, onMove, onPick, onRemo
 	}
 
 	return (
-		<Card variant="glass" data-testid="profiles-manage-tab">
-			<CardHeader className="flex-row flex-wrap items-center justify-between gap-3">
-				<div>
-					<CardTitle className="text-xl font-semibold leading-tight">{t('wizard.url.profile.panelTitle')}</CardTitle>
-					<CardDescription className="mt-1 text-xs text-subtle-foreground">{t('wizard.url.profile.panelDescription')}</CardDescription>
-					<p className="mt-1 text-caption text-subtle-foreground">{t('wizard.url.profile.enableHint')}</p>
-					<p className="text-caption text-subtle-foreground">{t('wizard.url.profile.reorderHint')}</p>
-				</div>
-				<Button variant="glow" type="button" onClick={() => onEdit(null)}>
-					<Plus data-icon="inline-start" />
-					{t('wizard.url.profile.newProfile')}
-				</Button>
-			</CardHeader>
-			<DndContext sensors={sensors} collisionDetection={closestCenter} accessibility={{announcements, screenReaderInstructions: {draggable: t('wizard.url.profile.moveInstructions')}, container: document.body}} onDragEnd={onDragEnd} onDragCancel={endDrag}>
-				<SortableContext items={profiles.map(profile => profile.id)} strategy={rectSortingStrategy}>
-					<CardContent className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-						{profiles.map(profile => (
-							<ManagedProfileCard
-								key={profile.id}
-								t={t}
-								profile={profile}
-								active={activeProfile.id === profile.id}
-								profilesPrefs={profilesPrefs}
-								canToggleOff={profile.enabled ? enabledCount > 1 : true}
-								suppressClickRef={suppressClickRef}
-								onEdit={onEdit}
-								onPick={onPick}
-								onRemove={onRemove}
-								onToggleEnabled={onToggleEnabled}
-							/>
-						))}
-					</CardContent>
-				</SortableContext>
-			</DndContext>
-		</Card>
+		<div className="@container flex flex-col gap-4">
+			{/* What the URL screen will show, above the list that decides it. */}
+			<PinnedProfileDock pinned={pinned} waiting={waiting} onUnpin={onTogglePinned} />
+			<Card variant="glass" data-testid="profiles-manage-tab">
+				<CardHeader className="flex-row flex-wrap items-center justify-between gap-3">
+					<div>
+						<CardTitle className="text-xl font-semibold leading-tight">{t('wizard.url.profile.panelTitle')}</CardTitle>
+						<CardDescription className="mt-1 text-xs text-subtle-foreground">{t('wizard.url.profile.panelDescription')}</CardDescription>
+						<p className="mt-1 text-caption text-subtle-foreground">{t('wizard.url.profile.enableHint')}</p>
+						<p className="text-caption text-subtle-foreground">{t('wizard.url.profile.reorderHint')}</p>
+					</div>
+					<Button variant="glow" type="button" onClick={() => onEdit(null)}>
+						<Plus data-icon="inline-start" />
+						{t('wizard.url.profile.newProfile')}
+					</Button>
+				</CardHeader>
+				<DndContext sensors={sensors} collisionDetection={closestCenter} accessibility={{announcements, screenReaderInstructions: {draggable: t('wizard.url.profile.moveInstructions')}, container: document.body}} onDragEnd={onDragEnd} onDragCancel={endDrag}>
+					<SortableContext items={profiles.map(profile => profile.id)} strategy={rectSortingStrategy}>
+						<CardContent className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+							{profiles.map(profile => (
+								<ManagedProfileCard
+									key={profile.id}
+									t={t}
+									profile={profile}
+									active={activeProfile.id === profile.id}
+									profilesPrefs={profilesPrefs}
+									canToggleOff={profile.enabled ? enabledCount > 1 : true}
+									suppressClickRef={suppressClickRef}
+									onEdit={onEdit}
+									onPick={onPick}
+									onRemove={onRemove}
+									onToggleEnabled={onToggleEnabled}
+									pinned={pinnedIds.has(profile.id)}
+									onTogglePinned={onTogglePinned}
+								/>
+							))}
+						</CardContent>
+					</SortableContext>
+				</DndContext>
+			</Card>
+		</div>
 	)
 }
 
@@ -120,9 +137,11 @@ interface ManagedProfileCardProps {
 	onPick: (profile: DownloadProfile) => void
 	onRemove: (profile: DownloadProfile) => void
 	onToggleEnabled: (id: string, enabled: boolean) => void
+	pinned: boolean
+	onTogglePinned: (id: string) => void
 }
 
-function ManagedProfileCard({t, profile, active, profilesPrefs, canToggleOff, suppressClickRef, onEdit, onPick, onRemove, onToggleEnabled}: ManagedProfileCardProps): ReactNode {
+function ManagedProfileCard({t, profile, active, profilesPrefs, canToggleOff, pinned, suppressClickRef, onEdit, onPick, onRemove, onToggleEnabled, onTogglePinned}: ManagedProfileCardProps): ReactNode {
 	const nameOf = useProfileDisplayName()
 	const {attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging} = useSortable({id: profile.id, attributes: {roleDescription: t('wizard.url.profile.movableProfile')}})
 	const origin = downloadProfileOrigin(profile, profilesPrefs)
@@ -162,6 +181,20 @@ function ManagedProfileCard({t, profile, active, profilesPrefs, canToggleOff, su
 			}
 			actions={
 				<>
+					{/* The URL screen's strip is made here: pinning is what puts a
+					    profile there, and the pin says which way it goes. */}
+					<Button
+						type="button"
+						variant={pinned ? 'default' : 'outline'}
+						size="sm"
+						onClick={() => onTogglePinned(profile.id)}
+						aria-pressed={pinned}
+						aria-label={t(pinned ? 'wizard.url.profile.unpinAria' : 'wizard.url.profile.pinAria', {profileName: nameOf(profile)})}
+						data-testid={`profiles-manage-card-${profile.id}-pin`}
+					>
+						<Pin data-icon="inline-start" />
+						{t(pinned ? 'wizard.url.profile.unpin' : 'wizard.url.profile.pin')}
+					</Button>
 					<Button type="button" variant="outline" size="sm" onClick={() => onEdit(profile)}>
 						<PenLine data-icon="inline-start" />
 						{t('wizard.url.profile.edit')}

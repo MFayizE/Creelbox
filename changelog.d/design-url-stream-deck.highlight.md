@@ -1,0 +1,1 @@
+The URL screen is now a stream deck: one column down the middle of a lit canvas, with the link field, the profile it will use, where it saves and the one-click profile strip all in a single card stack. Several links are lines in that same field, so a batch no longer opens a dialog of its own.

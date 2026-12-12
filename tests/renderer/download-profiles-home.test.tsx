@@ -196,11 +196,12 @@ describe('DownloadProfilesHome URL tab on a video in a list', () => {
 		expect(screen.getByTestId('profiles-interactive-download')).toHaveTextContent('Interactive Download…')
 	})
 
-	it("moves the guidance line into the heading's hint", async () => {
+	it('says plainly what a video-in-a-list link is', () => {
 		useAppStore.setState({wizardUrl: MIX})
 		renderHome()
-		expect(screen.queryByTestId('profiles-guidance')).toBeNull()
-		await expectHint(screen.getByTestId('profiles-guidance-hint'), 'This link names a video and the list it’s in')
+		// The old card had to hide this one behind a hint on the heading for want
+		// of a line to put it on. This screen has the line.
+		expect(screen.getByTestId('profiles-guidance')).toHaveTextContent('This link names a video and the list it’s in')
 	})
 
 	it('This video queues the video alone, and the list button asks', () => {
@@ -215,12 +216,13 @@ describe('DownloadProfilesHome URL tab on a video in a list', () => {
 		expect(quickDownload).toHaveBeenLastCalledWith({url: MIX, entry: 'url-tab'})
 	})
 
-	it("keeps a plain link's card, guidance line and Interactive Download as they were", () => {
+	it('leaves a plain link with one action and a line saying what it does', () => {
 		useAppStore.setState({wizardUrl: PLAIN})
 		renderHome()
 		expect(screen.queryByTestId('profiles-quick-download-video')).toBeNull()
 		expect(visibleText(screen.getByTestId('profiles-quick-download'))).toBe('Quick Download')
-		expect(visibleText(screen.getByTestId('profiles-interactive-download'))).toBe('Interactive DownloadStep-by-step wizard. Choose format, quality, and more.')
+		// Names on the face, what each does in the hint beside it.
+		expect(visibleText(screen.getByTestId('profiles-interactive-download'))).toBe('Interactive Download')
 		expect(screen.getByTestId('profiles-guidance')).toHaveTextContent('Quick starts one download')
 	})
 })

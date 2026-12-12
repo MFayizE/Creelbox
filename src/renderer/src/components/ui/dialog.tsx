@@ -26,7 +26,7 @@ function DialogClose({...props}: DialogPrimitive.Close.Props): ReactNode {
 }
 
 function DialogOverlay({className, ...props}: DialogPrimitive.Backdrop.Props): ReactNode {
-	return <DialogPrimitive.Backdrop data-slot="dialog-overlay" className={cn('fixed inset-0 isolate z-50 bg-black/20 backdrop-blur-sm duration-100 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0', className)} {...props} />
+	return <DialogPrimitive.Backdrop data-slot="dialog-overlay" className={cn('dialog-backdrop fixed inset-0 isolate z-50 duration-100 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0', className)} {...props} />
 }
 
 function DialogContent({className, children, showCloseButton = true, ...props}: DialogPrimitive.Popup.Props & {showCloseButton?: boolean}): ReactNode {

@@ -17,12 +17,12 @@ import {cn} from '@renderer/lib/utils.js'
 // tooltip attribute, which this app bans in favour of Hint.
 export function TopBar({heading, count, actions, className}: {heading: ReactNode; count?: ReactNode; actions?: ReactNode; className?: string}): ReactNode {
 	return (
-		<header className={cn('console-top flex shrink-0 items-center gap-3 border-b border-border px-4 py-2.5', className)} data-testid="console-top-bar">
-			<h1 className="truncate text-base font-semibold" data-testid="console-top-title">
+		<header className={cn('console-top flex h-[52px] shrink-0 items-center gap-3 border-b border-border px-7', className)} data-testid="console-top-bar">
+			<h1 className="truncate text-title font-bold" data-testid="console-top-title">
 				{heading}
 			</h1>
 			{count === undefined || count === null ? null : (
-				<span className="console-count shrink-0 rounded-full px-2.5 py-1 text-xs font-medium tracking-wide uppercase" data-testid="console-top-count">
+				<span className="console-count shrink-0 rounded-full px-2.5 py-[3px] text-deck-micro font-semibold" data-testid="console-top-count">
 					{count}
 				</span>
 			)}

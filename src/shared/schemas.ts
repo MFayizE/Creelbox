@@ -294,7 +294,11 @@ export const downloadProfilesPrefsSchema = z.object({
 	enabledOverrides: z.record(z.string(), z.boolean()).default({}),
 	// The user's order for every profile list, built-ins and custom mixed, by id.
 	// Absent = never reordered: built-ins first, then custom profiles.
-	order: z.array(z.string()).optional()
+	order: z.array(z.string()).optional(),
+	// The profiles the URL screen keeps one click away, in the order they sit
+	// there. Absent = never pinned anything, and the screen falls back to the
+	// first few in `order`, so the strip is never empty on a fresh install.
+	pinned: z.array(z.string()).optional()
 })
 export type DownloadProfilesPrefs = z.infer<typeof downloadProfilesPrefsSchema>
 
@@ -776,7 +780,14 @@ const commonSettingsPatchSchema = commonSettingsSchema
 // doesn't actually distinguish from undefined.
 const playlistPrefsPatchSchema = z.object({lastPlaylistSelection: playlistSelectionSchema.optional()})
 
-const downloadProfilesPrefsPatchSchema = z.object({active: downloadProfileRefSchema.optional(), custom: z.array(customDownloadProfileSchema).optional(), overrides: z.array(downloadProfileSchema).optional(), enabledOverrides: z.record(z.string(), z.boolean()).optional(), order: z.array(z.string()).optional()})
+const downloadProfilesPrefsPatchSchema = z.object({
+	active: downloadProfileRefSchema.optional(),
+	custom: z.array(customDownloadProfileSchema).optional(),
+	overrides: z.array(downloadProfileSchema).optional(),
+	enabledOverrides: z.record(z.string(), z.boolean()).optional(),
+	order: z.array(z.string()).optional(),
+	pinned: z.array(z.string()).optional()
+})
 
 export const updateSettingsSchema = z.object({common: commonSettingsPatchSchema.optional(), playlist: playlistPrefsPatchSchema.optional(), profiles: downloadProfilesPrefsPatchSchema.optional()}).refine(
 	patch => {

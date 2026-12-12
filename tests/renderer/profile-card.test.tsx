@@ -49,7 +49,7 @@ afterEach(() => {
 
 describe('profile card on the Profiles tab', () => {
 	function renderTab(onPick = vi.fn()): ReturnType<typeof vi.fn> {
-		render(<ProfilesManageTab activeProfile={saved('balanced')} profiles={SAVED} profilesPrefs={PREFS} onEdit={vi.fn()} onMove={vi.fn()} onPick={onPick} onRemove={vi.fn()} onToggleEnabled={vi.fn()} />)
+		render(<ProfilesManageTab activeProfile={saved('balanced')} profiles={SAVED} profilesPrefs={PREFS} onEdit={vi.fn()} onMove={vi.fn()} onPick={onPick} onRemove={vi.fn()} onToggleEnabled={vi.fn()} onTogglePinned={vi.fn()} />)
 		return onPick
 	}
 
