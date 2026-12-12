@@ -1818,14 +1818,6 @@
 			},
 			"interactiveDownload": "Interactive Download",
 			"interactiveDownloadAsks": "Interactive Download…",
-			"kind": {
-				"channel": "Channel",
-				"mixed": "Video in a list",
-				"playlist": "Playlist",
-				"search": "Search",
-				"single": "Video",
-				"unsupported": "Not supported"
-			},
 			"limitRate": {
 				"activeWarning": "Active downloads keep their current limit. Pause + Resume to apply changes.",
 				"custom": "Custom…",
