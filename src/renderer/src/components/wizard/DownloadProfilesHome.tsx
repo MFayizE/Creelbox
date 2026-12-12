@@ -1,4 +1,4 @@
-import {useEffect, useState, type ReactNode} from 'react'
+import {useState, type ReactNode} from 'react'
 import {useAppStore} from '../../store/useAppStore.js'
 import {useTranslation} from 'react-i18next'
 import {Plus} from 'lucide-react'
@@ -15,7 +15,7 @@ import {UrlStreamDeck} from './UrlStreamDeck.js'
 import {QueueManagerTab} from '../queue/QueueManagerTab.js'
 import {ExploreTab} from '../explore/ExploreTab.js'
 import {isProfilesTab, selectProfilesTab, useProfilesTabRoute, useQueueTabSummary, type ProfilesTab} from './homeTabRoute.js'
-import {browserMockBulkInitialRaw, useCopiedLinkIntake} from './downloadHomeIntake.js'
+import {useCopiedLinkIntake} from './downloadHomeIntake.js'
 import {usePinnedProfiles} from './usePinnedProfiles.js'
 import {ProfileEditorDialog} from './ProfileEditorDialog.js'
 import {useProfileEditor} from './useProfileEditor.js'
@@ -48,10 +48,6 @@ export function DownloadProfilesHome(): ReactNode {
 
 	// A copied link the deck is offering, rather than pasting over what is there.
 	const [offeredLink, setOfferedLink] = useState<string | null>(null)
-	const [mockBulkRaw] = useState(() => browserMockBulkInitialRaw(initialBrowserMockScenario))
-	useEffect(() => {
-		if (mockBulkRaw) setWizardUrl(mockBulkRaw)
-	}, [mockBulkRaw, setWizardUrl])
 	useCopiedLinkIntake({bulkOpen: false, downloadTabActive: activeTab === 'download', setWizardUrl, onOffer: setOfferedLink})
 	const editor = useProfileEditor({initialBrowserMockScenario, profilesPrefs, removeDownloadProfile})
 	const {openEditor} = editor

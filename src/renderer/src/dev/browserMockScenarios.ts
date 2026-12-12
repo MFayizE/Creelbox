@@ -406,6 +406,32 @@ function buildAppVersion(scenario: BrowserMockScenario): string {
 }
 
 const PROFILE_SINGLE_URL = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
+// A pasted build log, far taller than any pane: the composer must scroll it
+// rather than grow without end.
+const BULK_HUGE_INPUT = [
+	'vite v8.0.16 building ssr environment for development...',
+	'4 modules transformed.',
+	'out/preload/index.cjs  9.02 kB',
+	'',
+	'built in 14ms',
+	'',
+	'electron preload scripts built successfully',
+	'',
+	'-----',
+	'',
+	'dev server running for the electron renderer process at:',
+	'',
+	'  -> Local:   http://localhost:5173/',
+	'  -> Network: use --host to expose',
+	'',
+	'starting electron app...',
+	'',
+	...Array.from({length: 180}, (_, index) => {
+		const seconds = String(index % 60).padStart(2, '0')
+		return `17:20:${seconds}.${String(index).padStart(3, '0')}          > gpu features { 2d_canvas: 'disabled_software', direct_rendering_display_compositor: 'disabled_off_ok', gpu_compositing: 'disabled_software', multiple_raster_threads: 'enabled_on', opengl: 'disabled_off', rasterization: 'disabled_software', video_decode: 'disabled_software', vulkan: 'disabled_off' }`
+	})
+].join('\n')
+
 const PROFILE_BULK_URLS = ['https://www.youtube.com/watch?v=dQw4w9WgXcQ', 'https://www.youtube.com/watch?v=jNQXAC9IVRw', 'https://www.youtube.com/watch?v=oHg5SJYRHA0'] as const
 
 function withMockProbeError(url: string, kind: YtDlpErrorKind): string {
@@ -419,6 +445,8 @@ function profileScenarioPatch(scenario: BrowserMockScenario): Partial<AppState> 
 	if (scenario.id === 'cookies-browser-profile' || scenario.id === 'explore-signin-not-working') return {wizardStep: 'url', wizardUrl: '', advancedAutoOpen: true, advancedAutoTarget: 'cookies'}
 	if (scenario.id === 'profiles-home-clipboard-single') return {wizardStep: 'url', wizardUrl: PROFILE_SINGLE_URL}
 	if (scenario.id === 'profiles-home-clipboard-bulk') return {wizardStep: 'url', wizardUrl: PROFILE_BULK_URLS[0]}
+	if (scenario.id === 'profiles-bulk') return {wizardStep: 'url', wizardUrl: PROFILE_BULK_URLS.join('\n')}
+	if (scenario.id === 'profiles-bulk-huge-input') return {wizardStep: 'url', wizardUrl: BULK_HUGE_INPUT}
 	if (scenario.id === 'profiles-split-menu') return {wizardStep: 'url', wizardUrl: PROFILE_SINGLE_URL}
 	if (scenario.id === 'profiles-plain-link') return {wizardStep: 'url', wizardUrl: PROFILE_SINGLE_URL}
 	if (scenario.id === 'profiles-video-in-playlist') return {wizardStep: 'url', wizardUrl: `${PROFILE_SINGLE_URL}&list=PLrAXtmErZgOeiKm4sgNOknGvNjby9efdf`}

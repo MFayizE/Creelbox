@@ -213,7 +213,7 @@ export function UrlStreamDeck({view, onEditProfile, onManageProfiles, offeredLin
 
 	return (
 		<div className="@container flex min-h-0 flex-1 flex-col items-center overflow-y-auto px-7 pb-8 pt-[26px]" data-testid="url-stream-deck">
-			<div className="my-auto flex w-full max-w-[52.5rem] flex-col gap-[18px]">
+			<div className="my-auto flex w-full max-w-[52.5rem] flex-col gap-[18px]" data-testid="deck-column">
 				{/* A link copied elsewhere waits here until it is asked for. */}
 				{offeredLink === null ? null : (
 					<ClipboardRadar

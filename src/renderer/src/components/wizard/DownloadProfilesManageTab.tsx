@@ -21,6 +21,8 @@ import {ProfileLibraryToolbar} from './ProfileLibraryToolbar.js'
 import {matchesProfileFilter, matchesProfileSearch, profileFilterCounts, profileSearchText, type ProfileDensity, type ProfileFilter} from './profileLibraryFilter.js'
 import {profileFormatLabel} from '@shared/profileFormatLabel.js'
 import {PROFILE_ICONS} from './downloadProfileVisuals.js'
+import {Hint} from '../shared/Hint.js'
+import {ProfileSummaryContent} from './ProfileSummaryContent.js'
 import {useProfileDestinations} from './useProfileDestinations.js'
 import {profileSpecLabel} from './profileSpecLabel.js'
 
@@ -237,9 +239,14 @@ function ManagedProfileCard({t, profile, active, profilesPrefs, canToggleOff, pi
 				</span>
 				<span className="min-w-0 flex-1">
 					<span className="flex flex-wrap items-center gap-1.5">
-						<Button type="button" variant="ghost" size="sm" aria-pressed={active} aria-description={description} disabled={!profile.enabled} focusableWhenDisabled className="h-auto p-0 text-title font-bold" onClick={() => onPick(profile)} data-testid={`profiles-manage-card-${profile.id}-picker`}>
-							<span data-testid={`profiles-manage-card-${profile.id}-title`}>{name}</span>
-						</Button>
+						{/* The card says what the profile does in a line; the rest of it
+						    waits in a hint beside the card, which opens without moving
+						    anything on the card itself. */}
+						<Hint label={<ProfileSummaryContent profile={profile} />} delay={600} side="inline-end">
+							<Button type="button" variant="ghost" size="sm" aria-pressed={active} aria-description={description} disabled={!profile.enabled} focusableWhenDisabled className="h-auto p-0 text-title font-bold" onClick={() => onPick(profile)} data-testid={`profiles-manage-card-${profile.id}-picker`}>
+								<span data-testid={`profiles-manage-card-${profile.id}-title`}>{name}</span>
+							</Button>
+						</Hint>
 						{active ? <ProfileTag tone="lime">{t('wizard.url.profile.active')}</ProfileTag> : null}
 						{isCustom ? <ProfileTag tone="accent">{t('wizard.url.profile.custom')}</ProfileTag> : null}
 						{!isCustom && origin.overridden ? <ProfileTag tone="accent">{t('wizard.url.profile.modified')}</ProfileTag> : null}

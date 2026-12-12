@@ -166,7 +166,9 @@ test('on a wide window the URL tab keeps the wizard width while Downloads grows 
 	await openScenario(page, 'queue-large')
 	await settleAnimations(page)
 
-	const urlPanel = await page.getByTestId('profiles-download-panel').boundingBox()
+	// The deck's column keeps its width however wide the window gets; only the
+	// canvas behind it grows.
+	const urlPanel = await page.getByTestId('deck-column').boundingBox()
 	expect(urlPanel?.width).toBeLessThanOrEqual(72 * 16)
 
 	await page.getByTestId('home-tab-queue').click()

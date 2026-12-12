@@ -174,6 +174,8 @@ test('profile scenarios render their seeded browser-mock states', async ({page})
 	await expect(page.getByTestId('profiles-main-input')).toHaveValue('https://www.youtube.com/watch?v=dQw4w9WgXcQ')
 
 	await openScenario(page, 'profiles-split-menu')
+	// The deck opens its picker from the dock rather than on load.
+	await page.getByTestId('profiles-active-profile-trigger').click()
 	await expect(page.getByTestId('profiles-profile-menu')).toBeVisible()
 
 	await openScenario(page, 'profiles-editor')
