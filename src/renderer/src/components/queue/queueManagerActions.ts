@@ -1,11 +1,9 @@
 import {ChevronsUp, Copy, FolderOpen, MapPin, Pause, Play, RotateCcw, Trash2, X} from 'lucide-react'
 import type {ComponentType} from 'react'
 import type {TFunction} from 'i18next'
-import {queueItemStatusSchema} from '@shared/schemas.js'
 import type {QueueItem, QueueItemStatus, QueueSelectionAction} from '@shared/types.js'
 import {canApplyQueueActionToItem, isNeverStartedPendingItem, type QueueOutputTargetAction} from '@shared/queueActions.js'
 import type {QueueTableColumnId} from './queueTablePreferences.js'
-import type {QueueStatusFilter} from './queueManagerState.js'
 
 export type QueueSelectedAction = QueueSelectionAction | QueueOutputTargetAction | 'copy-link' | 'open-destination-folder'
 
@@ -43,9 +41,8 @@ export const QUEUE_STATUS_LABEL_KEYS: Record<QueueItemStatus, QueueStatusLabelKe
 }
 
 // One chip per status, in lifecycle order, so the counts always add up to All.
-export const STATUS_FILTERS: {id: QueueStatusFilter; labelKey: 'queue.filterAll' | QueueStatusLabelKey}[] = [{id: 'all', labelKey: 'queue.filterAll'}, ...queueItemStatusSchema.options.map(status => ({id: status, labelKey: QUEUE_STATUS_LABEL_KEYS[status]}))]
 
-export const COLUMN_LABEL_KEYS: Record<QueueTableColumnId, 'queue.table.title' | 'queue.table.status' | 'queue.table.progress' | 'queue.table.format' | 'queue.table.outputTarget' | 'queue.table.artifacts' | 'queue.table.size' | 'queue.table.added' | 'queue.table.finished'> = {
+export const COLUMN_LABEL_KEYS: Record<QueueTableColumnId, 'queue.table.title' | 'queue.table.status' | 'queue.table.progress' | 'queue.table.format' | 'queue.table.outputTarget' | 'queue.table.artifacts' | 'queue.table.size' | 'queue.table.added' | 'queue.table.finished' | 'queue.table.actions'> = {
 	title: 'queue.table.title',
 	status: 'queue.table.status',
 	progressPercent: 'queue.table.progress',
@@ -54,7 +51,8 @@ export const COLUMN_LABEL_KEYS: Record<QueueTableColumnId, 'queue.table.title' |
 	artifacts: 'queue.table.artifacts',
 	fileSize: 'queue.table.size',
 	addedAt: 'queue.table.added',
-	finishedAt: 'queue.table.finished'
+	finishedAt: 'queue.table.finished',
+	actions: 'queue.table.actions'
 }
 
 function canApplySelectedAction(action: QueueSelectedAction, item: QueueItem): boolean {
@@ -71,8 +69,4 @@ export function actionButtonDisabled(action: QueueSelectedAction, selectedItems:
 
 export function actionDisabledTooltip(action: QueueSelectedAction, disabled: boolean, t: TFunction): string | undefined {
 	return action === 'change-output-target' && disabled ? t('queue.item.setLocationHint') : undefined
-}
-
-export function queueStatusFilterCount(filter: QueueStatusFilter, queue: QueueItem[]): number {
-	return filter === 'all' ? queue.length : queue.filter(item => item.status === filter).length
 }

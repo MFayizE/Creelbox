@@ -4,7 +4,7 @@ import {DEFAULT_QUEUE_TABLE_PREFERENCES, loadQueueTablePreferences, saveQueueTab
 describe('queue table preferences', () => {
 	it('defaults Added visible and Finished hidden', () => {
 		expect(DEFAULT_QUEUE_TABLE_PREFERENCES.columnVisibility).toMatchObject({title: true, status: true, addedAt: true, finishedAt: false})
-		expect(DEFAULT_QUEUE_TABLE_PREFERENCES.columnOrder).toEqual(['title', 'status', 'progressPercent', 'formatLabel', 'outputDir', 'artifacts', 'fileSize', 'addedAt', 'finishedAt'])
+		expect(DEFAULT_QUEUE_TABLE_PREFERENCES.columnOrder).toEqual(['title', 'status', 'progressPercent', 'formatLabel', 'outputDir', 'artifacts', 'fileSize', 'addedAt', 'finishedAt', 'actions'])
 		expect(DEFAULT_QUEUE_TABLE_PREFERENCES.sorting).toEqual([{id: 'addedAt', desc: true}])
 	})
 
@@ -22,8 +22,8 @@ describe('queue table preferences', () => {
 		).toEqual({
 			version: 1,
 			sorting: [{id: 'finishedAt', desc: true}],
-			columnOrder: ['finishedAt', 'title', 'status', 'progressPercent', 'formatLabel', 'outputDir', 'artifacts', 'fileSize', 'addedAt'],
-			columnVisibility: {title: true, status: true, progressPercent: true, formatLabel: false, outputDir: true, artifacts: true, fileSize: true, addedAt: true, finishedAt: false},
+			columnOrder: ['finishedAt', 'title', 'status', 'progressPercent', 'formatLabel', 'outputDir', 'artifacts', 'fileSize', 'addedAt', 'actions'],
+			columnVisibility: {title: true, status: true, progressPercent: true, formatLabel: false, outputDir: true, artifacts: true, fileSize: true, addedAt: true, finishedAt: false, actions: true},
 			columnWidths: DEFAULT_QUEUE_TABLE_PREFERENCES.columnWidths
 		})
 	})
@@ -48,7 +48,7 @@ describe('queue table preferences', () => {
 				{id: 'status', desc: false},
 				{id: 'fileSize', desc: true}
 			],
-			columnOrder: ['status', 'title', 'progressPercent', 'formatLabel', 'outputDir', 'artifacts', 'fileSize', 'addedAt', 'finishedAt'],
+			columnOrder: ['status', 'title', 'progressPercent', 'formatLabel', 'outputDir', 'artifacts', 'fileSize', 'addedAt', 'finishedAt', 'actions'],
 			columnVisibility: {...DEFAULT_QUEUE_TABLE_PREFERENCES.columnVisibility, finishedAt: true, fileSize: false},
 			columnWidths: DEFAULT_QUEUE_TABLE_PREFERENCES.columnWidths
 		})

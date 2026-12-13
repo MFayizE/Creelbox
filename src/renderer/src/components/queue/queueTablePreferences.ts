@@ -29,10 +29,18 @@ const lockedVisible = z
 	.catch(true)
 	.transform((): boolean => true)
 const shownByDefault = z.boolean().catch(true)
-const columnVisibilityFieldsSchema = z.object({title: lockedVisible, status: lockedVisible, progressPercent: shownByDefault, formatLabel: shownByDefault, outputDir: shownByDefault, artifacts: shownByDefault, fileSize: shownByDefault, addedAt: shownByDefault, finishedAt: z.boolean().catch(false)} satisfies Record<
-	QueueTableColumnId,
-	z.ZodType<boolean, unknown>
->)
+const columnVisibilityFieldsSchema = z.object({
+	title: lockedVisible,
+	status: lockedVisible,
+	progressPercent: shownByDefault,
+	formatLabel: shownByDefault,
+	outputDir: shownByDefault,
+	artifacts: shownByDefault,
+	fileSize: shownByDefault,
+	addedAt: shownByDefault,
+	finishedAt: z.boolean().catch(false),
+	actions: shownByDefault
+} satisfies Record<QueueTableColumnId, z.ZodType<boolean, unknown>>)
 const columnVisibilitySchema = columnVisibilityFieldsSchema.catch(() => columnVisibilityFieldsSchema.parse({}))
 
 // Widths are shares of the table (see queueColumnWidths), so any positive number is valid.
@@ -46,7 +54,8 @@ const columnWidthFieldsSchema = z.object({
 	artifacts: width('artifacts'),
 	fileSize: width('fileSize'),
 	addedAt: width('addedAt'),
-	finishedAt: width('finishedAt')
+	finishedAt: width('finishedAt'),
+	actions: width('actions')
 } satisfies Record<QueueTableColumnId, z.ZodType<number, unknown>>)
 const columnWidthsSchema = columnWidthFieldsSchema.catch(() => columnWidthFieldsSchema.parse({}))
 

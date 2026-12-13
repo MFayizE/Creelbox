@@ -67,7 +67,9 @@ export type {BulkMetadataCancelReason, BulkMetadataItemStatus, BulkMetadataStatu
 export type WizardStep = WizardStepName
 export type AdvancedSettingsTarget = 'cookies' | 'network' | 'hotkey'
 // `url-tab` / `explore`: a quick download asked, and its answer places the row.
-export type MixedUrlPromptSource = 'wizard' | 'url-tab' | 'explore'
+// Where a link naming both a video and a list was given, so the question can be
+// asked in the same place. `downloads` is the Downloads screen's own quick add.
+export type MixedUrlPromptSource = 'wizard' | 'url-tab' | 'explore' | 'downloads'
 // What was answered for a link that names a video and a list: the video alone,
 // the list in the background (its row asks past the load limit), exactly the
 // first N, or the wizard's picker.
@@ -238,7 +240,9 @@ export interface ProbeOrchestratorSlice {
 export interface QuickDownloadSlice {
 	// The URL tab's Quick Download and Explore's Download. `playlistMode` is the
 	// answer to the mixed-URL prompt; without it the intake policy decides.
-	quickDownload: (request: {url: string; entry: Exclude<InAppQuickDownloadEntry, 'downloads'>; title?: string; playlistMode?: Extract<ProbePlaylistMode, 'video' | 'playlist'>; take?: QuickProbeTake}) => Promise<void>
+	// `downloads` is the Downloads screen's own quick add: it raises no "added"
+	// toast, because the row appearing in front of you is the answer.
+	quickDownload: (request: {url: string; entry: InAppQuickDownloadEntry; title?: string; playlistMode?: Extract<ProbePlaylistMode, 'video' | 'playlist'>; take?: QuickProbeTake}) => Promise<void>
 	// Bulk URLs' Quick Download: every accepted link placed through intake, one
 	// toast for the batch. True when the dialog's work is done (something was
 	// placed, or the batch went to Bulk's review); false keeps the dialog open.
@@ -497,8 +501,19 @@ export interface UiSlice {
 	setExploreBrowsing: (browsing: boolean) => void
 	exploreFocusMode: boolean
 	setExploreFocusMode: (focus: boolean) => void
+	// Whether the Downloads inspector is showing. A view choice, like the
+	// Explore rail's, so it lives beside the others rather than in the queue's
+	// own table preferences, which are about the table.
+	queueInspectorOpen: boolean
+	setQueueInspectorOpen: (open: boolean) => void
+	// Downloads as a table or as cards. A table compares rows against each
+	// other; a card takes one in on its own, and reads in a narrow window.
+	queueView: QueueView
+	setQueueView: (view: QueueView) => void
 	takeExplorePendingAddress: () => string | null
 }
+
+export type QueueView = 'table' | 'cards'
 
 export interface SystemSlice {
 	initialized: boolean
