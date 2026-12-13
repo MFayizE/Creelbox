@@ -5,7 +5,7 @@ import type {ExploreSniff, ExploreSniffItem, ExploreSniffSlice, GetState, SetSta
 // mix becomes a row each, a single video becomes one row. The drawer picks
 // from it, so nobody has to right-click every card to take a page.
 
-export const EMPTY_EXPLORE_SNIFF: ExploreSniff = {url: '', status: 'idle', items: [], selected: []}
+const EMPTY_EXPLORE_SNIFF: ExploreSniff = {url: '', status: 'idle', items: [], selected: []}
 
 function itemsFrom(url: string, probe: ProbeResult): ExploreSniffItem[] {
 	if (probe.kind === 'playlist') {
@@ -59,4 +59,4 @@ export function createExploreSniffSlice(set: SetState, get: GetState): ExploreSn
 }
 
 // The drawer's own probe, cancellable without touching the wizard's.
-export const EXPLORE_SNIFF_KEY = 'explore-sniff'
+const EXPLORE_SNIFF_KEY = 'explore-sniff'
