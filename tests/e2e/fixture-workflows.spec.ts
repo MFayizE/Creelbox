@@ -304,7 +304,7 @@ test('Electron Quick Download of a playlist that overlaps the queue adds only th
 
 		await openQueueTab(page)
 		await expect(rows).toHaveCount(FIXTURE_PLAYLIST_VIDEO_IDS.length, {timeout: 60_000})
-		await page.getByTestId('btn-pause-all').click()
+		await page.getByTestId('queue-pause-all').click()
 		await expect(page.getByTestId('queue-paused-banner')).toBeVisible()
 		await expect(page.locator('[data-testid^="queue-manager-row-"][data-status="running"]')).toHaveCount(0, {timeout: 30_000})
 

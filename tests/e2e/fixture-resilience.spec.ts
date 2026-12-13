@@ -43,11 +43,11 @@ test('Electron queue controls handle hold, priority, cancel, pause queue, and re
 		await queue.action('Fixture Video 3', 'cancel')
 		await queue.expectStatus('Fixture Video 3', 'cancelled')
 
-		await page.getByTestId('btn-pause-all').click()
+		await page.getByTestId('queue-pause-all').click()
 		await queue.expectStatus('Fixture Video 1', 'paused-active')
-		await expect(page.getByTestId('btn-resume-first')).toBeVisible()
+		await expect(page.getByTestId('queue-resume-all')).toBeVisible()
 		fixtureServer.releaseSlowMedia()
-		await page.getByTestId('btn-resume-first').click()
+		await page.getByTestId('queue-resume-all').click()
 
 		await expect(page.locator('[data-testid^="queue-manager-row-"][data-status="done"]')).toHaveCount(2, {timeout: 150_000})
 		await queue.expectStatus('Fixture Video 3', 'cancelled')

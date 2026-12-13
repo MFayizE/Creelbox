@@ -29,7 +29,7 @@ test('Electron pause-all banner is visible over real IPC, survives restart, and 
 		await expect(page.locator('[data-testid^="queue-manager-row-"]')).toHaveCount(FIXTURE_PLAYLIST_VIDEO_IDS.length, {timeout: 60_000})
 
 		// Pause the whole queue through the real toolbar control.
-		const pauseAll = page.getByTestId('btn-pause-all')
+		const pauseAll = page.getByTestId('queue-pause-all')
 		await expect(pauseAll).toBeEnabled()
 		await pauseAll.click()
 
