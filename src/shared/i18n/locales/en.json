@@ -162,6 +162,22 @@
 			"signOutConfirmTitle": "Sign out of Explore?",
 			"signOutDescription": "Clears your sign-ins and browsing data in Explore, on every site."
 		},
+		"sniffer": {
+			"activeProfile": "Active profile",
+			"detected_one": "{{count}} detected",
+			"detected_other": "{{count}} detected",
+			"empty": "Nothing playable found on this page.",
+			"failed": "Could not read this page.",
+			"found_one": "{{count}} playable stream on this page",
+			"found_other": "{{count}} playable streams on this page",
+			"open": "Streams on this page",
+			"pickSome": "Pick a stream above",
+			"pullOne": "Download {{title}}",
+			"pullSelected_one": "Download {{count}} selected",
+			"pullSelected_other": "Download {{count}} selected",
+			"reading": "Reading the page…",
+			"title": "Detected on page"
+		},
 		"tabLabel": "Explore",
 		"toolbar": {
 			"adBlock": {

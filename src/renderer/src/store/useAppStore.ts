@@ -10,6 +10,7 @@ import {createUiSlice} from './uiSlice.js'
 import {createSystemSlice} from './systemSlice.js'
 import {createSiteCooldownSlice} from './siteCooldownSlice.js'
 import {createUrlPeekSlice} from './urlPeekSlice.js'
+import {createExploreSniffSlice} from './exploreSniffSlice.js'
 import {watchExploreRetryTargets} from './quickDownload/exploreSignInRetry.js'
 import {watchIntakeWindowContext} from './quickDownload/intakeWindowContext.js'
 import {watchVideoCodecFilter} from './videoCodecFilter.js'
@@ -29,7 +30,8 @@ export const useAppStore = create<AppState>()((set, get) => ({
 	...createQueueSlice(set, get),
 	...createQuickDownloadSlice(set, get),
 	...createSiteCooldownSlice(set, get),
-	...createUrlPeekSlice(set, get)
+	...createUrlPeekSlice(set, get),
+	...createExploreSniffSlice(set, get)
 }))
 
 // "Sign in with Explore" retries the failed items once Explore reports the sign-in.

@@ -21,6 +21,7 @@ import {buildDownloadProfileActionModel} from '../wizard/downloadProfileActions.
 import {ExploreToolbar, type ExploreProfileMenuActions} from './ExploreToolbar.js'
 import {ExploreViewport} from './ExploreViewport.js'
 import {ExploreHome} from './ExploreHome.js'
+import {ExploreSniffer} from './ExploreSniffer.js'
 
 const NO_PAGE: ExploreViewState = {url: '', title: '', canGoBack: false, canGoForward: false, loading: false, signedIn: false, error: null, adBlock: 'off', adBlockCount: 0}
 
@@ -63,6 +64,18 @@ function ExploreBrowser({onEditProfile, onNewProfile, onManageProfiles}: Explore
 	const [muted, setMuted] = useState(false)
 	// Explore opens on its own shelf, and the Home button comes back to it.
 	const [atHome, setAtHome] = useState(false)
+	const sniff = useAppStore(s => s.exploreSniff)
+	const snifferOpen = useAppStore(s => s.exploreSniffOpen)
+	const setExploreSniffOpen = useAppStore(s => s.setExploreSniffOpen)
+	const sniffExplorePage = useAppStore(s => s.sniffExplorePage)
+	const toggleExploreSniffItem = useAppStore(s => s.toggleExploreSniffItem)
+	const clearExploreSniff = useAppStore(s => s.clearExploreSniff)
+	const quickDownload = useAppStore(s => s.quickDownload)
+
+	// The list belongs to the page it was read from: another address drops it.
+	useEffect(() => {
+		if (sniff.url !== '' && sniff.url !== state.url) clearExploreSniff()
+	}, [clearExploreSniff, sniff.url, state.url])
 
 	// Escape leaves cinema focus, the way it leaves anything else that took the
 	// screen. Bound while focus is on, so it never swallows Escape otherwise.
@@ -137,6 +150,11 @@ function ExploreBrowser({onEditProfile, onNewProfile, onManageProfiles}: Explore
 				onDownloadVideo={grabVideo}
 				onInteractive={() => openExploreInteractive(state.url)}
 				onToggleAdBlock={enabled => void setExploreAdBlock(enabled)}
+				sniffCount={sniff.url === state.url && sniff.status === 'ready' ? sniff.items.length : null}
+				onSniff={() => {
+					if (sniff.url === state.url && sniff.status === 'ready') setExploreSniffOpen(!snifferOpen)
+					else void sniffExplorePage(state.url)
+				}}
 				muted={muted}
 				onToggleMuted={next => {
 					setMuted(next)
@@ -157,16 +175,32 @@ function ExploreBrowser({onEditProfile, onNewProfile, onManageProfiles}: Explore
 			{/* Home takes the viewport's place rather than covering it: unmounting
 			    the viewport is what hides the native view, so the page underneath is
 			    never left running behind a page of ours. */}
-			{atHome ? (
-				<ExploreHome
-					onOpen={entry => {
-						setAtHome(false)
-						void navigate({kind: 'address', url: entry.url})
-					}}
-				/>
-			) : (
-				<ExploreViewport error={state.error} onRetry={() => navigate({kind: 'reload'})} onOpenSettings={() => replaceHash('settings')} />
-			)}
+			<div className="flex min-h-0 flex-1" data-testid="explore-stage">
+				{atHome ? (
+					<ExploreHome
+						onOpen={entry => {
+							setAtHome(false)
+							void navigate({kind: 'address', url: entry.url})
+						}}
+					/>
+				) : (
+					<ExploreViewport error={state.error} onRetry={() => navigate({kind: 'reload'})} onOpenSettings={() => replaceHash('settings')} />
+				)}
+				{snifferOpen ? (
+					<ExploreSniffer
+						sniff={sniff}
+						profileName={autoDownloadProfileName}
+						onClose={() => setExploreSniffOpen(false)}
+						onToggle={toggleExploreSniffItem}
+						onDownloadOne={item => void quickDownload({url: item.url, entry: 'explore'})}
+						onDownloadSelected={() => {
+							const chosen = sniff.items.filter(item => sniff.selected.includes(item.id))
+							for (const item of chosen) void quickDownload({url: item.url, entry: 'explore'})
+							setExploreSniffOpen(false)
+						}}
+					/>
+				) : null}
+			</div>
 		</Card>
 	)
 }

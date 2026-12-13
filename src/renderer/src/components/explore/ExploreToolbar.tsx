@@ -46,6 +46,8 @@ interface ExploreToolbarProps {
 	onDownloadVideo: () => void
 	onInteractive: () => void
 	onToggleAdBlock: (enabled: boolean) => void
+	sniffCount: number | null
+	onSniff: () => void
 	muted: boolean
 	onToggleMuted: (muted: boolean) => void
 	focusMode: boolean
@@ -163,6 +165,8 @@ export function ExploreToolbar({
 	onDownloadVideo,
 	onInteractive,
 	onToggleAdBlock,
+	sniffCount,
+	onSniff,
 	muted,
 	onToggleMuted,
 	focusMode,
@@ -222,6 +226,14 @@ export function ExploreToolbar({
 						</Hint>
 					</ButtonGroup>
 					<ExploreAddressBar url={state.url} searchEngine={searchEngine} onSubmit={onSubmitAddress} onEdit={onAddressEdit} />
+					{grabbable ? (
+						<Hint label={t('explore.sniffer.open')}>
+							<Button type="button" variant="outline" size="sm" onClick={onSniff} className="shrink-0 gap-1.5 rounded-deck-control border-primary bg-accent text-deck-micro font-bold text-selected" data-testid="explore-sniff-pill">
+								<span className="size-1.5 shrink-0 rounded-full bg-current" aria-hidden />
+								{sniffCount === null ? t('explore.sniffer.title') : t('explore.sniffer.detected', {count: sniffCount})}
+							</Button>
+						</Hint>
+					) : null}
 				</div>
 
 				<div className="flex min-w-0 flex-wrap items-center justify-end gap-2" data-testid="explore-action-row">

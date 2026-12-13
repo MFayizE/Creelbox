@@ -614,7 +614,7 @@ export interface SiteCooldownSlice {
 	reuseSignIn: (site: string) => Promise<void>
 }
 
-export type AppState = ProbeOrchestratorSlice & FormatPickerSlice & VideoPartSlice & OutputConfigSlice & WizardDialogsSlice & QueueSlice & QuickDownloadSlice & UiSlice & SystemSlice & SiteCooldownSlice & UrlPeekSlice
+export type AppState = ProbeOrchestratorSlice & FormatPickerSlice & VideoPartSlice & OutputConfigSlice & WizardDialogsSlice & QueueSlice & QuickDownloadSlice & UiSlice & SystemSlice & SiteCooldownSlice & UrlPeekSlice & ExploreSniffSlice
 
 // What the deck knows about the link in its field, asked for on its own and
 // kept apart from the wizard's own probe state.
@@ -632,6 +632,33 @@ export interface UrlPeek {
 	// the active profile would take -- and work it out again when that profile
 	// changes -- without asking the site a second time.
 	video: VideoProbeResult | null
+}
+
+// What the page open in Explore is playing, read once and listed.
+export interface ExploreSniffItem {
+	id: string
+	title: string
+	url: string
+	thumbnail: string
+	durationSeconds: number | null
+}
+
+export interface ExploreSniff {
+	// The address the list belongs to; another page empties it.
+	url: string
+	status: 'idle' | 'loading' | 'ready' | 'error'
+	items: readonly ExploreSniffItem[]
+	// Rows the user wants. Starts as everything the page offered.
+	selected: readonly string[]
+}
+
+export interface ExploreSniffSlice {
+	exploreSniff: ExploreSniff
+	exploreSniffOpen: boolean
+	setExploreSniffOpen: (open: boolean) => void
+	sniffExplorePage: (url: string) => Promise<void>
+	toggleExploreSniffItem: (id: string) => void
+	clearExploreSniff: () => void
 }
 
 export interface UrlPeekSlice {

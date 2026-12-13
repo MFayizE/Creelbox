@@ -11,10 +11,10 @@ import {resolveActiveDownloadProfile} from '@shared/downloadProfiles.js'
 import {profileDisplayName} from '@renderer/lib/profileName.js'
 import {fail, ok} from '@shared/result.js'
 import type {SettingsPatch} from '@shared/api.js'
-import type {AppSettings, CookiesMode, ExploreViewState, ProbeError} from '@shared/types.js'
+import type {AppSettings, CookiesMode, ExploreViewState, PlaylistEntry, ProbeError, ProbeResult} from '@shared/types.js'
 import {buildMockAppApi} from '../shared/mockAppApi.js'
 import {renderHome} from '../shared/renderHome.js'
-import {armQueue} from '../shared/quickDownloadHarness.js'
+import {armQueue, VIDEO} from '../shared/quickDownloadHarness.js'
 import {makeItem} from '../shared/fixtures.js'
 
 vi.mock('@tanstack/react-virtual', () => ({
@@ -1158,6 +1158,53 @@ describe('Explore profile menu', () => {
 		fireEvent.click(within(menu).getByRole('button', {name: 'Manage profiles'}))
 
 		expect(window.location.hash).toBe('#profiles')
+	})
+})
+
+// The drawer reads the page once and lists what it will play, so a page can be
+// taken without right-clicking every card on it.
+describe('Explore page sniffer', () => {
+	const entry = (id: string, title: string): PlaylistEntry => ({id, url: `https://www.youtube.com/watch?v=${id}`, title, thumbnail: '', playlistIndex: 1, videoId: id})
+
+	const probedUrls = (): string[] => vi.mocked(window.appApi.downloads.probe).mock.calls.map(([input]) => input.url)
+
+	// The page reads as a list; each row of it reads as the video it is.
+	function armSniff(): void {
+		vi.mocked(window.appApi.downloads.probe).mockImplementation(({url}) => Promise.resolve(ok(url === WATCH_URL ? ({kind: 'playlist', isMultiVideo: true, playlistId: 'PL1', playlistTitle: 'A list', entries: [entry('a1', 'First'), entry('a2', 'Second')]} as ProbeResult) : VIDEO)))
+	}
+
+	it('lists what the page will play and pulls the ones left ticked', async () => {
+		armSniff()
+		armQueue(window.appApi)
+		renderExplore()
+		emitState({url: WATCH_URL})
+
+		fireEvent.click(await screen.findByTestId('explore-sniff-pill'))
+
+		await waitFor(() => expect(screen.getByTestId('explore-sniffer-item-a1')).toBeInTheDocument())
+		expect(screen.getByTestId('explore-sniffer-count')).toHaveTextContent('2 playable streams on this page')
+
+		// Everything the page offered starts ticked; untick one and it is left.
+		fireEvent.click(screen.getByTestId('explore-sniffer-check-a2'))
+		fireEvent.click(screen.getByTestId('explore-sniffer-pull-selected'))
+
+		// The kept row is the one that goes down; the unticked one is left alone.
+		await waitFor(() => expect(probedUrls()).toContain('https://www.youtube.com/watch?v=a1'))
+		expect(probedUrls()).not.toContain('https://www.youtube.com/watch?v=a2')
+		expect(screen.queryByTestId('explore-sniffer')).toBeNull()
+	})
+
+	// The list belongs to the page it was read from.
+	it('drops the list when the page changes', async () => {
+		armSniff()
+		renderExplore()
+		emitState({url: WATCH_URL})
+		fireEvent.click(await screen.findByTestId('explore-sniff-pill'))
+		await waitFor(() => expect(screen.getByTestId('explore-sniffer')).toBeInTheDocument())
+
+		emitState({url: 'https://www.youtube.com/watch?v=another'})
+
+		await waitFor(() => expect(screen.queryByTestId('explore-sniffer')).toBeNull())
 	})
 })
 
