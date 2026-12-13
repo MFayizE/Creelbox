@@ -601,9 +601,9 @@
 		"totalCount_one": "{{count}} total",
 		"totalCount_other": "{{count}} total",
 		"view": {
+			"cards": "Show as cards",
 			"label": "How downloads are shown",
-			"table": "Show as a table",
-			"cards": "Show as cards"
+			"table": "Show as a table"
 		}
 	},
 	"releaseNotes": {
