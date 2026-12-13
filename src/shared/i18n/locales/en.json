@@ -446,20 +446,20 @@
 		"filterAll": "All",
 		"filtersLabel": "Queue status filters",
 		"find": {
-			"placeholder": "Search title, URL, format…",
-			"clear": "Clear",
-			"mediaLabel": "Filter by what it saves",
-			"siteLabel": "Filter by site",
 			"allSites": "All sites",
+			"clear": "Clear",
 			"media": {
 				"all": "All types",
-				"video": "Video",
 				"audio": "Audio only",
-				"subtitles": "Subtitles"
+				"subtitles": "Subtitles",
+				"video": "Video"
 			},
+			"mediaLabel": "Filter by what it saves",
 			"noMatches": "No downloads match your filters",
 			"noMatchesDescription": "Try clearing the search or switching back to All.",
-			"reset": "Reset filters"
+			"placeholder": "Search title, URL, format…",
+			"reset": "Reset filters",
+			"siteLabel": "Filter by site"
 		},
 		"globalActionsLabel": "All items",
 		"inspector": {
@@ -494,9 +494,11 @@
 			"cancel": "Cancel",
 			"defaultError": "Download failed",
 			"openDestinationFolder": "Open destination folder",
+			"openDestinationFolderShort": "Reveal",
 			"pause": "Pause",
 			"pendingOnly": "Pending only",
 			"pullNow": "Pull now — skip the queue",
+			"pullNowShort": "Prioritize",
 			"qualityLimited": "Limited to {{height}}p",
 			"qualityLimitedSubtitlesFailed": "Limited to {{height}}p · some subtitles failed",
 			"remove": "Remove",
@@ -545,14 +547,20 @@
 		"resumeQueueAction": "Resume queue",
 		"retryFailed_one": "Retry failed ({{count}})",
 		"retryFailed_other": "Retry failed ({{count}})",
-		"selectedActionsLabel": "Selected items",
+		"select": {
+			"all": "Select every download shown",
+			"clear": "Clear",
+			"count_one": "{{count}} selected",
+			"count_other": "{{count}} selected",
+			"row": "Select {{title}}"
+		},
 		"selectionSummary": "{{selected}} selected · {{total}} total",
 		"statusGroup": {
-			"all": "All",
 			"active": "Active",
-			"paused": "Paused",
+			"all": "All",
 			"done": "Completed",
-			"error": "Error"
+			"error": "Error",
+			"paused": "Paused"
 		},
 		"statusStrip": {
 			"build": "Creelbox {{version}}",

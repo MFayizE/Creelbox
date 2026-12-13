@@ -710,22 +710,23 @@ describe('QueueManagerTab', () => {
 
 		render(<QueueManagerTab />)
 		fireEvent.click(screen.getByTestId('queue-manager-row-pending'))
-		fireEvent.click(screen.getByTestId('queue-action-pause'))
+		fireEvent.click(screen.getByTestId('queue-batch-pause'))
 
 		expect(actions.applyQueueSelectionAction).toHaveBeenCalledWith('pause', ['pending'])
 		expect(screen.getByTestId('queue-selection-summary')).toHaveTextContent('1 selected')
 	})
 
-	it('renders selected actions as compact icon buttons with disabled location explanation', async () => {
+	// The actions are named now rather than icon-only: they appear only when
+	// something is ticked, so there is room to say what each one does.
+	it('names each action on the bar, and says why a disabled one is off', async () => {
 		useAppStore.setState({queue: [makeItem({id: 'done', title: 'Finished video', status: 'done', outputDir: '/downloads'})]})
 
 		render(<QueueManagerTab />)
 		fireEvent.click(screen.getByTestId('queue-manager-row-done'))
 
-		const toolbar = screen.getByTestId('queue-selected-actions')
-		expect(within(toolbar).getByTestId('queue-action-pause')).toHaveAccessibleName('Pause')
-		expect(within(toolbar).getByTestId('queue-action-pause').textContent).toBe('')
-		const setLocation = within(toolbar).getByTestId('queue-action-change-output-target')
+		const toolbar = screen.getByTestId('queue-batch-actions')
+		expect(within(toolbar).getByTestId('queue-batch-pause')).toHaveTextContent('Pause')
+		const setLocation = within(toolbar).getByTestId('queue-batch-change-output-target')
 		expect(setLocation).toHaveAttribute('aria-disabled', 'true')
 		expect(setLocation).not.toHaveAttribute('title')
 		await expectHint(setLocation, 'Select pending items to set location.')
@@ -736,7 +737,7 @@ describe('QueueManagerTab', () => {
 
 		render(<QueueManagerTab />)
 		fireEvent.click(screen.getByTestId('queue-manager-row-pending'))
-		fireEvent.click(screen.getByRole('button', {name: /pull now/i}))
+		fireEvent.click(screen.getByTestId('queue-batch-pull-now'))
 
 		expect(actions.applyQueueSelectionAction).toHaveBeenCalledWith('pull-now', ['pending'])
 	})
@@ -965,7 +966,7 @@ describe('QueueManagerTab', () => {
 		render(<QueueManagerTab />)
 		fireEvent.click(screen.getByTestId('queue-manager-row-pending'))
 		expect(screen.getByRole('button', {name: /set location/i})).not.toHaveAttribute('aria-disabled', 'true')
-		fireEvent.click(screen.getByTestId('queue-action-change-output-target'))
+		fireEvent.click(screen.getByTestId('queue-batch-change-output-target'))
 
 		await waitFor(() => expect(actions.changeQueueOutputTarget).toHaveBeenCalledWith(['pending'], '/archive'))
 		expect(window.appApi.dialog.chooseFolder).toHaveBeenCalledWith('/downloads')
@@ -979,7 +980,7 @@ describe('QueueManagerTab', () => {
 
 		const setLocation = screen.getByRole('button', {name: /set location/i})
 		expect(setLocation).toHaveAttribute('aria-disabled', 'true')
-		expect(screen.getByTestId('queue-selected-actions')).not.toHaveTextContent('Select pending items to set location.')
+		expect(screen.getByTestId('queue-batch-actions')).not.toHaveTextContent('Select pending items to set location.')
 		await expectHint(setLocation, 'Select pending items to set location.')
 	})
 
@@ -1089,14 +1090,44 @@ describe('QueueManagerTab', () => {
 		expect(screen.queryByTestId('btn-resume-first')).toBeNull()
 	})
 
-	it('titles the selection actions as applying to the selected items', () => {
-		useAppStore.setState({queue: [makeItem({id: 'pending', title: 'Waiting video', status: 'pending'})]})
+	// The bar is not on screen until something is ticked, and says how much.
+	it('shows the actions only once a row is ticked, and counts what is ticked', () => {
+		useAppStore.setState({queue: [makeItem({id: 'pending', title: 'Waiting video', status: 'pending'}), makeItem({id: 'other', title: 'Another video', status: 'pending'})]})
 
 		render(<QueueManagerTab />)
+		expect(screen.queryByTestId('queue-batch-bar')).toBeNull()
 
-		const group = screen.getByRole('group', {name: 'Selected items'})
-		expect(group).toHaveTextContent('Selected items')
-		expect(within(group).getByTestId('queue-action-pause')).toHaveAccessibleName('Pause')
+		fireEvent.click(screen.getByTestId('queue-select-pending'))
+		expect(screen.getByTestId('queue-batch-count')).toHaveTextContent('1 selected')
+		expect(screen.getByTestId('queue-batch-pause')).toHaveTextContent('Pause')
+
+		fireEvent.click(screen.getByTestId('queue-select-other'))
+		expect(screen.getByTestId('queue-batch-count')).toHaveTextContent('2 selected')
+
+		fireEvent.click(screen.getByTestId('queue-batch-clear'))
+		expect(screen.queryByTestId('queue-batch-bar')).toBeNull()
+	})
+
+	it('ticks and unticks every row shown from the head of the table', () => {
+		useAppStore.setState({queue: [makeItem({id: 'a', title: 'A video', status: 'pending'}), makeItem({id: 'b', title: 'B video', status: 'done'})]})
+
+		render(<QueueManagerTab />)
+		fireEvent.click(screen.getByTestId('queue-select-all'))
+		expect(screen.getByTestId('queue-batch-count')).toHaveTextContent('2 selected')
+
+		fireEvent.click(screen.getByTestId('queue-select-all'))
+		expect(screen.queryByTestId('queue-batch-bar')).toBeNull()
+	})
+
+	// Ticking the head gathers what the filters leave, not the whole queue.
+	it('gathers only the rows the filters leave', () => {
+		useAppStore.setState({queue: [makeItem({id: 'a', title: 'Nordic reel', status: 'pending'}), makeItem({id: 'b', title: 'Berlin set', status: 'done'})]})
+
+		render(<QueueManagerTab />)
+		fireEvent.change(screen.getByTestId('queue-search'), {target: {value: 'nordic'}})
+		fireEvent.click(screen.getByTestId('queue-select-all'))
+
+		expect(screen.getByTestId('queue-batch-count')).toHaveTextContent('1 selected')
 	})
 
 	it('offers a switch that removes finished downloads automatically, off by default', () => {

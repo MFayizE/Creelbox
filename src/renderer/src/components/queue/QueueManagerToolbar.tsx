@@ -10,8 +10,8 @@ import {Label} from '../ui/label.js'
 import {Separator} from '../ui/separator.js'
 import {DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger} from '../ui/dropdown-menu.js'
 import {Switch} from '../ui/switch.js'
-import {QueueActionButton, TooltipIconButton} from './QueueManagerButtons.js'
-import {COLUMN_LABEL_KEYS, SELECTED_ACTIONS, actionButtonDisabled, type QueueSelectedAction} from './queueManagerActions.js'
+import {TooltipIconButton} from './QueueManagerButtons.js'
+import {COLUMN_LABEL_KEYS} from './queueManagerActions.js'
 import {QUEUE_STATUS_GROUPS, queueGroupCounts, queueSites, type QueueSearchFilters, type QueueStatusGroup} from './queueFiltering.js'
 
 const GROUP_LABEL_KEYS = {all: 'queue.statusGroup.all', active: 'queue.statusGroup.active', paused: 'queue.statusGroup.paused', done: 'queue.statusGroup.done', error: 'queue.statusGroup.error'} as const satisfies Record<QueueStatusGroup, string>
@@ -25,12 +25,10 @@ import {ToggleGroup, ToggleGroupItem} from '../ui/toggle-group.js'
 interface QueueManagerToolbarProps {
 	t: TFunction
 	queue: QueueItem[]
-	selectedItems: QueueItem[]
 	selectedCount: number
 	filters: QueueSearchFilters
 	columns: Column<QueueTableFeatures, QueueItem, unknown>[]
 	onFiltersChange: (filters: Partial<QueueSearchFilters>) => void
-	onSelectedAction: (action: QueueSelectedAction) => void
 	onCancelAll: () => void
 	onClearCompleted: () => void
 	autoRemoveCompleted: boolean
@@ -38,7 +36,7 @@ interface QueueManagerToolbarProps {
 	onResetColumns: () => void
 }
 
-export function QueueManagerToolbar({t, queue, selectedItems, selectedCount, filters, columns, onFiltersChange, onSelectedAction, onCancelAll, onClearCompleted, autoRemoveCompleted, onAutoRemoveCompletedChange, onResetColumns}: QueueManagerToolbarProps): ReactNode {
+export function QueueManagerToolbar({t, queue, selectedCount, filters, columns, onFiltersChange, onCancelAll, onClearCompleted, autoRemoveCompleted, onAutoRemoveCompletedChange, onResetColumns}: QueueManagerToolbarProps): ReactNode {
 	const counts = queueGroupCounts(queue)
 	const sites = queueSites(queue)
 
@@ -49,18 +47,13 @@ export function QueueManagerToolbar({t, queue, selectedItems, selectedCount, fil
 			    their own, is what made the queue read as two headers stacked on
 			    one another. What is left is one quiet line: what is selected,
 			    and what can be done to it. */}
+			{/* What is selected, said plainly. What can be done to it now lives in
+			    the bar that appears when something is -- not greyed out here,
+			    waiting for a selection the reader has not made. */}
 			<div className="flex flex-wrap items-center justify-between gap-3">
 				<p className="text-caption text-subtle-foreground" data-testid="queue-selection-summary">
 					{t('queue.selectionSummary', {selected: selectedCount, total: queue.length})}
 				</p>
-				<ButtonGroup className={cn('flex-wrap items-center justify-end gap-1 transition-opacity', selectedCount === 0 && 'opacity-55')} aria-label={t('queue.selectedActionsLabel')} data-testid="queue-selected-actions">
-					<SectionLabel render={<span />} className="px-1">
-						{t('queue.selectedActionsLabel')}
-					</SectionLabel>
-					{SELECTED_ACTIONS.map(action => (
-						<QueueActionButton key={action.id} action={action} disabled={actionButtonDisabled(action.id, selectedItems)} onClick={() => onSelectedAction(action.id)} />
-					))}
-				</ButtonGroup>
 			</div>
 
 			<div className="flex flex-wrap items-center justify-between gap-2 py-3">

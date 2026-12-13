@@ -8,6 +8,7 @@ import {visibleQueueArtifacts} from '@shared/queueArtifacts.js'
 import {compactSize} from '@shared/format.js'
 import {i18next} from '@shared/i18n/index.js'
 import {cn} from '@renderer/lib/utils.js'
+import {QueueRowCheckbox, QueueSelectAllCheckbox} from './queueSelectionContext.js'
 import {formatLocalizedError, formatStatus, useAppStore} from '../../store/useAppStore.js'
 import {formatLanguageList} from '@renderer/lib/subtitleLabel.js'
 import {Badge} from '../ui/badge.js'
@@ -134,12 +135,21 @@ export function useQueueManagerColumns({expandedIds, onToggleExpanded, onCancelP
 		() =>
 			columnHelper.columns([
 				columnHelper.accessor('title', {
-					header: ({column}) => sortableHeader(t('queue.table.title'), column, t),
+					header: ({column}) => (
+						<span className="flex items-center gap-2">
+							<QueueSelectAllCheckbox />
+							{sortableHeader(t('queue.table.title'), column, t)}
+						</span>
+					),
 					enableHiding: false,
 					cell: info => {
 						const item = info.row.original
 						return (
 							<div className="flex min-w-0 items-center gap-2">
+								{/* The tick leads the row, as the prototype's own column does. It
+								    is not a column of its own: the table's columns can be hidden,
+								    moved and resized, and this one must do none of those. */}
+								<QueueRowCheckbox itemId={item.id} title={item.title} />
 								<QueueRowThumbnail item={item} />
 								<div className="min-w-0">
 									<p className="truncate text-sm font-semibold text-foreground" data-testid="queue-title">

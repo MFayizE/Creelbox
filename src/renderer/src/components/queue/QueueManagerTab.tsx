@@ -17,7 +17,9 @@ import type {QueueColumnWidths} from './queueColumnWidths.js'
 import {createQueueManagerState, queueManagerReducer} from './queueManagerState.js'
 import {filterQueue, queueFiltersAreEmpty} from './queueFiltering.js'
 import {actionButtonDisabled, type QueueSelectedAction} from './queueManagerActions.js'
+import {QueueBatchBar} from './QueueBatchBar.js'
 import {QueueManagerToolbar} from './QueueManagerToolbar.js'
+import {QueueSelectionProvider, type QueueSelectionColumn} from './queueSelectionContext.js'
 import {QueueManagerTable} from './QueueManagerTable.js'
 import {useQueueManagerColumns} from './useQueueManagerColumns.js'
 import {useQueueItemsWithIds} from './useQueueItemsWithIds.js'
@@ -193,6 +195,14 @@ export function QueueManagerTab(): ReactNode {
 	}, [updateTablePreferences])
 
 	const cancelProbing = useCallback((itemId: string): void => void cancelItemDownload(itemId), [cancelItemDownload])
+	// Select-all means every row the filters leave, not every row in the queue:
+	// ticking the box should only ever gather what is in front of you.
+	const shownIds = useMemo(() => filteredQueue.map(item => item.id), [filteredQueue])
+	const allChecked = shownIds.length > 0 && shownIds.every(id => selectedIds.has(id))
+	const selectionColumn = useMemo<QueueSelectionColumn>(
+		() => ({isChecked: itemId => selectedIds.has(itemId), onToggle: itemId => dispatchSelection({type: 'toggle', id: itemId}), onToggleAll: () => dispatchSelection(allChecked ? {type: 'clear'} : {type: 'set', ids: shownIds}), allChecked, someChecked: shownIds.some(id => selectedIds.has(id))}),
+		[allChecked, dispatchSelection, selectedIds, shownIds]
+	)
 	const columns = useQueueManagerColumns({expandedIds, onToggleExpanded: toggleExpanded, onCancelProbing: cancelProbing, t})
 
 	const table = useTable({
@@ -263,18 +273,18 @@ export function QueueManagerTab(): ReactNode {
 					<QueueManagerToolbar
 						t={t}
 						queue={queue}
-						selectedItems={selectedItems}
 						selectedCount={selectedCount}
 						filters={filters}
 						columns={table.getAllLeafColumns()}
 						onFiltersChange={filters => dispatch({type: 'set-filters', filters})}
-						onSelectedAction={action => runSelectedAction(action)}
 						onCancelAll={() => void cancelAll()}
 						onClearCompleted={() => void clearCompleted()}
 						autoRemoveCompleted={autoRemoveCompleted}
 						onAutoRemoveCompletedChange={enabled => void setAutoRemoveCompleted(enabled)}
 						onResetColumns={resetColumns}
 					/>
+
+					<QueueBatchBar t={t} selectedItems={selectedItems} onAction={action => runSelectedAction(action)} onClear={() => dispatchSelection({type: 'clear'})} />
 
 					{schedulerPaused && hasWaitingItems && (
 						<Alert variant="warning" className="mb-2" data-testid="queue-paused-banner">
@@ -288,29 +298,31 @@ export function QueueManagerTab(): ReactNode {
 						</Alert>
 					)}
 
-					<QueueManagerTable
-						t={t}
-						filtered={!queueFiltersAreEmpty(filters)}
-						onResetFilters={() => dispatch({type: 'clear-filters'})}
-						table={table}
-						rows={rows}
-						virtualRows={virtualRows}
-						scrollRef={scrollRef}
-						measureElement={rowVirtualizer.measureElement}
-						topVirtualPadding={topVirtualPadding}
-						bottomVirtualPadding={bottomVirtualPadding}
-						renderedColumnCount={renderedColumnCount}
-						renderedColumnIds={renderedColumnIds}
-						columnWidths={tablePreferences.columnWidths}
-						onColumnWidthsChange={setColumnWidths}
-						onMoveColumn={moveColumn}
-						contextItems={contextItems}
-						expandedIds={expandedIds}
-						selectedIds={selectedIds}
-						interactions={interactions}
-						highlightedId={highlightedId}
-						onContextAction={runSelectedAction}
-					/>
+					<QueueSelectionProvider selection={selectionColumn}>
+						<QueueManagerTable
+							t={t}
+							filtered={!queueFiltersAreEmpty(filters)}
+							onResetFilters={() => dispatch({type: 'clear-filters'})}
+							table={table}
+							rows={rows}
+							virtualRows={virtualRows}
+							scrollRef={scrollRef}
+							measureElement={rowVirtualizer.measureElement}
+							topVirtualPadding={topVirtualPadding}
+							bottomVirtualPadding={bottomVirtualPadding}
+							renderedColumnCount={renderedColumnCount}
+							renderedColumnIds={renderedColumnIds}
+							columnWidths={tablePreferences.columnWidths}
+							onColumnWidthsChange={setColumnWidths}
+							onMoveColumn={moveColumn}
+							contextItems={contextItems}
+							expandedIds={expandedIds}
+							selectedIds={selectedIds}
+							interactions={interactions}
+							highlightedId={highlightedId}
+							onContextAction={runSelectedAction}
+						/>
+					</QueueSelectionProvider>
 				</div>
 			</div>
 			{inspectorOpen ? <QueueInspector item={inspected} onRemove={item => runSelectedAction('remove', [item])} /> : null}
