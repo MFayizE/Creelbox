@@ -59,7 +59,10 @@ test('cancel all on a paused queue clears the scheduler pause state', async ({pa
 	await openQueueScenario(page, 'queue-scheduler-paused')
 	await expect(page.getByTestId('queue-pause-all')).toBeDisabled()
 
-	await page.getByRole('button', {name: 'Cancel all active and pending downloads'}).click()
+	// Cancel all and Clear completed live in the toolbar's menu now: the design
+	// sheet gives them no place of their own beside the filters.
+	await page.getByTestId('queue-queue-menu').click()
+	await page.getByTestId('queue-cancel-all').click()
 
 	await expect(page.getByTestId('queue-paused-banner')).toBeHidden()
 	await expect(page.getByTestId('queue-pause-all')).toBeEnabled()
@@ -68,13 +71,16 @@ test('cancel all on a paused queue clears the scheduler pause state', async ({pa
 test('"Clear completed" button appears for completed scenario items', async ({page}) => {
 	await openQueueScenario(page, 'queue-artifacts')
 
+	await page.getByTestId('queue-queue-menu').click()
 	await expect(page.getByTestId('btn-clear-completed')).toBeVisible()
+	await page.keyboard.press('Escape')
 	await expect(page.locator('[data-testid^="queue-manager-row-"]').first()).toHaveAttribute('data-status', 'done')
 })
 
 test('"Clear completed" removes terminal scenario items and keeps queue manager open', async ({page}) => {
 	await openQueueScenario(page, 'queue-artifacts')
 
+	await page.getByTestId('queue-queue-menu').click()
 	await page.getByTestId('btn-clear-completed').click()
 
 	await expect(page.getByTestId('queue-manager-tab')).toBeVisible()
@@ -91,6 +97,7 @@ test('screenshot - Clear button in queue manager toolbar for completed scenario'
 		throw new Error('Expected queue manager bounding box before queue-clear-button screenshot capture')
 	}
 	await page.screenshot({path: 'tests/browser/screenshots/queue-clear-button.png', clip: {x: box.x, y: box.y, width: box.width, height: box.height}})
+	await page.getByTestId('queue-queue-menu').click()
 	await expect(page.getByTestId('btn-clear-completed')).toBeVisible()
 })
 
