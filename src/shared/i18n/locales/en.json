@@ -469,6 +469,7 @@
 			"details": "Details",
 			"emptyDescription": "Pick a row to see where it came from, what it is saving and which files it made.",
 			"emptyTitle": "Nothing selected",
+			"errorTitle": "Couldn't complete this download",
 			"files": "Files ({{count}})",
 			"finished": "Finished",
 			"format": "Format",
