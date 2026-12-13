@@ -15,20 +15,22 @@ import {cn} from '@renderer/lib/utils.js'
 //
 // The prop is `heading`, not `title`: a prop named `title` reads as the native
 // tooltip attribute, which this app bans in favour of Hint.
-export function TopBar({heading, count, actions, className}: {heading: ReactNode; count?: ReactNode; actions?: ReactNode; className?: string}): ReactNode {
+export function TopBar({heading, count, telemetry, actions, className}: {heading: ReactNode; count?: ReactNode; telemetry?: ReactNode; actions?: ReactNode; className?: string}): ReactNode {
 	return (
-		<header className={cn('console-top flex h-[52px] shrink-0 items-center gap-3 border-b border-border px-7', className)} data-testid="console-top-bar">
-			<h1 className="truncate text-title font-bold" data-testid="console-top-title">
-				{heading}
-			</h1>
-			{count === undefined || count === null ? null : (
-				<span className="console-count shrink-0 rounded-full px-2.5 py-[3px] text-deck-micro font-semibold" data-testid="console-top-count">
-					{count}
-				</span>
-			)}
-			<div className="flex-1" aria-hidden />
+		<header className={cn('console-top flex min-h-14 shrink-0 flex-wrap items-center gap-x-3 gap-y-2 border-b border-border px-3 py-2 sm:px-5', className)} data-testid="console-top-bar">
+			<div className="flex min-w-0 flex-wrap items-center gap-2.5">
+				<h1 className="truncate text-base font-extrabold tracking-tight" data-testid="console-top-title">
+					{heading}
+				</h1>
+				{count === undefined || count === null ? null : (
+					<span className="console-count shrink-0 whitespace-nowrap rounded-full px-2.5 py-[3px] text-deck-micro font-semibold" data-testid="console-top-count">
+						{count}
+					</span>
+				)}
+				{telemetry}
+			</div>
 			{actions ? (
-				<div className="flex min-w-0 shrink items-center gap-2" data-testid="console-top-actions">
+				<div className="ms-auto flex min-w-0 max-w-full flex-wrap items-center justify-end gap-2" data-testid="console-top-actions">
 					{actions}
 				</div>
 			) : null}

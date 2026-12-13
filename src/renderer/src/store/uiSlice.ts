@@ -12,7 +12,7 @@ export function createUiSlice(set: SetState, get: GetState): UiSlice {
 		exploreAddressHint: null,
 		exploreBrowsing: false,
 		exploreFocusMode: false,
-		queueInspectorOpen: true,
+		queueInspectorOpen: typeof window !== 'undefined' && typeof window.matchMedia === 'function' ? !window.matchMedia('(max-width: 1099px)').matches : true,
 		queueView: 'table',
 		explorePendingAddress: null,
 

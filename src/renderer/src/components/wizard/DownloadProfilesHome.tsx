@@ -30,7 +30,7 @@ const HOME_TAB_TITLE = {download: 'wizard.steps.url', explore: 'explore.tabLabel
 // How wide each tab may grow. The URL tab is a short form, so it keeps the
 // wizard's reading width; the Downloads table gains a column of text with every
 // extra rem; Explore is a browser and takes the whole window.
-const TAB_MAX_WIDTH: Record<ProfilesTab, string> = {download: 'max-w-none', explore: 'max-w-none', queue: 'max-w-[120rem]', profiles: 'max-w-[92rem]', settings: 'max-w-[92rem]'}
+const TAB_MAX_WIDTH: Record<ProfilesTab, string> = {download: 'max-w-none', explore: 'max-w-none', queue: 'max-w-none', profiles: 'max-w-[92rem]', settings: 'max-w-[92rem]'}
 
 // Explore's browser, the Downloads table and Settings fill the remaining
 // height; the other tabs size to their content.
@@ -70,18 +70,8 @@ export function DownloadProfilesHome(): ReactNode {
 		<div className="wizard-step flex min-h-0 w-full flex-1 flex-col" data-testid="download-profiles-home">
 			<TopBar
 				heading={activeTab === 'download' ? t('wizard.url.deck.title') : activeTab === 'profiles' ? t('wizard.url.profile.panelTitle') : t(HOME_TAB_TITLE[activeTab])}
-				count={
-					activeTab === 'queue' ? (
-						<span className="flex items-center gap-3">
-							{t('queue.totalCount', {count: queueCount})}
-							<QueueTransferPill />
-						</span>
-					) : activeTab === 'download' ? (
-						t('wizard.url.deck.ready')
-					) : activeTab === 'profiles' ? (
-						t('wizard.url.profile.visibleBadge', {visible: profiles.filter(profile => profile.enabled).length, pinned: pins.count})
-					) : undefined
-				}
+				count={activeTab === 'download' ? t('wizard.url.deck.ready') : activeTab === 'profiles' ? t('wizard.url.profile.visibleBadge', {visible: profiles.filter(profile => profile.enabled).length, pinned: pins.count}) : activeTab === 'queue' ? t('queue.totalCount', {count: queueCount}) : undefined}
+				telemetry={activeTab === 'queue' ? <QueueTransferPill /> : undefined}
 				actions={
 					activeTab === 'settings' ? (
 						<SettingsTopActions query={settingsQuery} onQueryChange={setSettingsQuery} />
@@ -109,7 +99,7 @@ export function DownloadProfilesHome(): ReactNode {
 			    strip have to stay put while a long screen moves under them. */}
 			<div className="flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden" data-testid="wizard-scrollport">
 				<Tabs orientation="vertical" value={activeTab} onValueChange={handleTabChange} className="flex min-h-0 w-full flex-1 gap-0">
-					<div data-testid="home-content" className={cn('mx-auto flex min-h-0 w-full min-w-0 flex-col gap-4', TAB_MAX_WIDTH[activeTab], FILLS_HEIGHT.has(activeTab) && 'flex-1', activeTab === 'download' ? 'px-0 pb-0' : cn('px-6', compact ? 'pb-2' : 'pb-5'))}>
+					<div data-testid="home-content" className={cn('mx-auto flex min-h-0 w-full min-w-0 flex-col gap-4', TAB_MAX_WIDTH[activeTab], FILLS_HEIGHT.has(activeTab) && 'flex-1', activeTab === 'download' || activeTab === 'queue' ? 'px-0 pb-0' : cn('px-2.5 sm:px-6', compact ? 'pb-2' : 'pb-2 sm:pb-5'))}>
 						<TabsContent value="download" className="flex min-h-0 flex-1 flex-col">
 							<DownloadTabPanel view={view} onEditProfile={openEditor} onManageProfiles={manageProfiles} offeredLink={offeredLink} onOfferedLink={setOfferedLink} onOpenQueue={() => selectProfilesTab('queue')} />
 						</TabsContent>

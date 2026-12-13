@@ -41,37 +41,40 @@ export function StatusStrip({className}: {className?: string}): ReactNode {
 	const idle = active === 0 && paused === 0
 
 	return (
-		<footer className={cn('console-status flex shrink-0 items-center gap-4 border-t border-border px-4 py-1.5 text-xs', className)} data-testid="console-status-strip">
-			<span className={cn('console-status-dot size-[7px] shrink-0 rounded-full', idle && 'console-status-dot-idle')} aria-hidden />
-			<span className="tabular-nums" data-testid="console-status-summary">
-				{t('queue.summaryBar', {active, paused, done, error})}
+		<footer className={cn('console-status flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-t border-border px-3 py-1.5 text-xs sm:px-4', className)} data-testid="console-status-strip">
+			<span className="flex min-w-0 items-center gap-2">
+				<span className={cn('console-status-dot size-[7px] shrink-0 rounded-full', idle && 'console-status-dot-idle')} aria-hidden />
+				<span className="tabular-nums" data-testid="console-status-summary">
+					{t('queue.summaryBar', {active, paused, done, error})}
+				</span>
 			</span>
-			<div className="flex-1" aria-hidden />
 			{/* The profile in force is also where you change it: the status bar is
 			    on screen wherever you are, which is the one place a switch is always
 			    a click away. */}
-			<Popover open={menuOpen} onOpenChange={setMenuOpen}>
-				<PopoverTrigger
-					render={
-						<Button type="button" variant="ghost" size="sm" className="h-auto px-1.5 py-0.5 text-xs font-normal" aria-label={t('queue.statusStrip.switchProfile', {name: profileName})} data-testid="console-status-profile">
-							{t('queue.statusStrip.profile', {name: profileName})}
-						</Button>
-					}
-				/>
-				<ProfilePickerMenu
-					layout="list"
-					options={profiles.options}
-					editProfile={profiles.activeProfile}
-					onClose={() => setMenuOpen(false)}
-					onPickProfile={ref => void setActiveDownloadProfile(ref)}
-					onEditProfile={() => replaceHash('profiles')}
-					onNewProfile={() => replaceHash('profiles')}
-					onManageProfiles={() => replaceHash('profiles')}
-					testIdPrefix="status"
-				/>
-			</Popover>
-			<span className="tabular-nums" data-testid="console-status-version">
-				{t('queue.statusStrip.build', {version: window.appVersion})}
+			<span className="ms-auto flex min-w-0 items-center gap-2.5 sm:gap-4">
+				<Popover open={menuOpen} onOpenChange={setMenuOpen}>
+					<PopoverTrigger
+						render={
+							<Button type="button" variant="ghost" size="sm" className="h-auto max-w-44 truncate px-1.5 py-0.5 text-xs font-normal sm:max-w-none" aria-label={t('queue.statusStrip.switchProfile', {name: profileName})} data-testid="console-status-profile">
+								{t('queue.statusStrip.profile', {name: profileName})}
+							</Button>
+						}
+					/>
+					<ProfilePickerMenu
+						layout="list"
+						options={profiles.options}
+						editProfile={profiles.activeProfile}
+						onClose={() => setMenuOpen(false)}
+						onPickProfile={ref => void setActiveDownloadProfile(ref)}
+						onEditProfile={() => replaceHash('profiles')}
+						onNewProfile={() => replaceHash('profiles')}
+						onManageProfiles={() => replaceHash('profiles')}
+						testIdPrefix="status"
+					/>
+				</Popover>
+				<span className="shrink-0 whitespace-nowrap tabular-nums" data-testid="console-status-version">
+					{t('queue.statusStrip.build', {version: window.appVersion})}
+				</span>
 			</span>
 		</footer>
 	)

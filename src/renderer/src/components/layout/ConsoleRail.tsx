@@ -81,11 +81,16 @@ export function ConsoleRail({activeTab, queueCue, settingsCue, settingsNudging, 
 	}, [])
 
 	return (
-		<nav ref={railRef} className="console-rail flex w-16 shrink-0 flex-col items-center gap-4 border-e border-border py-3.5" aria-label={t('wizard.tabsNavAria')} data-testid="console-rail">
+		<nav
+			ref={railRef}
+			className="console-rail flex w-16 shrink-0 flex-col items-center gap-4 border-e border-border py-3.5 max-sm:h-13 max-sm:w-full max-sm:flex-row max-sm:justify-around max-sm:gap-1 max-sm:border-e-0 max-sm:border-t max-sm:px-2 max-sm:py-1"
+			aria-label={t('wizard.tabsNavAria')}
+			data-testid="console-rail"
+		>
 			{/* The mark is the prototype's, and it is not a destination: clicking it
 			    would either do nothing or duplicate Download. It is decoration with a
 			    name, so it is hidden from the reading order. */}
-			<BrandMark className="mb-2 w-[38px]" testId="rail-mark" />
+			<BrandMark className="mb-2 hidden w-[38px] sm:block" testId="rail-mark" />
 
 			<RailDestination value="download" activeTab={activeTab} icon={Link2} label={t('wizard.steps.url')} onKeyDown={onKeyDown} />
 			{exploreEnabled ? <ExploreDestination activeTab={activeTab} exploreNoticeSeen={exploreNoticeSeen} onKeyDown={onKeyDown} /> : null}
@@ -99,7 +104,7 @@ export function ConsoleRail({activeTab, queueCue, settingsCue, settingsNudging, 
 
 			{/* Settings sits apart from the four places you work, as the prototype has
 			    it, with the theme button above it. */}
-			<div className="flex-1" aria-hidden />
+			<div className="hidden flex-1 sm:block" aria-hidden />
 			<ThemeCycleButton className={RAIL_BUTTON} />
 			<div className="relative flex">
 				<RailDestination
