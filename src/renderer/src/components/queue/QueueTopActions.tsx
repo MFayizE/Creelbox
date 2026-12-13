@@ -52,16 +52,21 @@ export function QueueTopActions(): ReactNode {
 					<span className="max-lg:sr-only">{t('queue.retryFailed', {count: failed.length})}</span>
 				</Button>
 			)}
-			{/* Still reachable while the queue is paused, as the queue's other
-			    disabled controls are, so its tooltip can say why it is off. */}
-			<Button type="button" variant="outline" size="sm" disabled={schedulerPaused} focusableWhenDisabled onClick={() => void pauseAll()} data-testid="queue-pause-all">
-				<Pause data-icon="inline-start" aria-hidden />
-				<span className="max-lg:sr-only">{t('queue.pauseAllTitle')}</span>
-			</Button>
-			<Button type="button" variant="outline" size="sm" onClick={() => void resumeAll()} data-testid="queue-resume-all">
-				<Play data-icon="inline-start" aria-hidden />
-				<span className="max-lg:sr-only">{t('queue.resumeAllTitle')}</span>
-			</Button>
+			{/* The long sentences in the catalogue were written as tooltips for icon
+			    buttons; they are the hint here, not the label. Still reachable while
+			    the queue is paused, so the tooltip can say why it is off. */}
+			<Hint label={t('queue.pauseAllTitle')}>
+				<Button type="button" variant="outline" size="sm" disabled={schedulerPaused} focusableWhenDisabled onClick={() => void pauseAll()} data-testid="queue-pause-all">
+					<Pause data-icon="inline-start" aria-hidden />
+					<span className="max-lg:sr-only">{t('queue.pauseAll')}</span>
+				</Button>
+			</Hint>
+			<Hint label={t('queue.resumeAllTitle')}>
+				<Button type="button" variant="outline" size="sm" onClick={() => void resumeAll()} data-testid="queue-resume-all">
+					<Play data-icon="inline-start" aria-hidden />
+					<span className="max-lg:sr-only">{t('queue.resumeAll')}</span>
+				</Button>
+			</Hint>
 			<Button type="button" variant="glow" size="sm" onClick={() => setQuickAddOpen(true)} data-testid="queue-add-url">
 				<Plus data-icon="inline-start" aria-hidden />
 				<span className="max-lg:sr-only">{t('queue.addUrl')}</span>

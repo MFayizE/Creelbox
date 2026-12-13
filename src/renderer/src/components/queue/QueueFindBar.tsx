@@ -4,6 +4,31 @@ import {Search} from 'lucide-react'
 import {InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput} from '../ui/input-group.js'
 import {Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue} from '../ui/select.js'
 import {QUEUE_MEDIA_KINDS, type QueueMediaKind, type QueueSearchFilters} from './queueFiltering.js'
+import type {QueueTableColumnId} from './queueTablePreferences.js'
+
+// The five orders the prototype offers, each one a column the table can already
+// sort by, so the list and the column headers say the same thing.
+const SORTS = [
+	{id: 'addedAt', desc: true, labelKey: 'queue.sort.addedDesc'},
+	{id: 'progressPercent', desc: true, labelKey: 'queue.sort.progressDesc'},
+	{id: 'fileSize', desc: true, labelKey: 'queue.sort.sizeDesc'},
+	{id: 'title', desc: false, labelKey: 'queue.sort.titleAsc'},
+	{id: 'status', desc: false, labelKey: 'queue.sort.statusAsc'}
+] as const satisfies readonly {id: QueueTableColumnId; desc: boolean; labelKey: string}[]
+
+const SORT_LABEL_KEYS: Partial<Record<QueueTableColumnId, 'queue.sort.addedDesc' | 'queue.sort.progressDesc' | 'queue.sort.sizeDesc' | 'queue.sort.titleAsc' | 'queue.sort.statusAsc'>> = {
+	addedAt: 'queue.sort.addedDesc',
+	progressPercent: 'queue.sort.progressDesc',
+	fileSize: 'queue.sort.sizeDesc',
+	title: 'queue.sort.titleAsc',
+	status: 'queue.sort.statusAsc'
+}
+
+function sortLabelKey(value: unknown): 'queue.sort.addedDesc' | 'queue.sort.progressDesc' | 'queue.sort.sizeDesc' | 'queue.sort.titleAsc' | 'queue.sort.statusAsc' {
+	if (typeof value !== 'string') return 'queue.sort.addedDesc'
+	const id = value.split(':')[0]
+	return (id === undefined ? undefined : SORT_LABEL_KEYS[id as QueueTableColumnId]) ?? 'queue.sort.addedDesc'
+}
 
 // Spelled out rather than built from the kind, so every key the screen asks for
 // is one the translation files can be checked against.
@@ -16,7 +41,21 @@ const MEDIA_LABEL_KEYS = {all: 'queue.find.media.all', video: 'queue.find.media.
  * The site list is built from the queue itself rather than a fixed list of
  * sites, so it only ever offers somewhere a row actually came from.
  */
-export function QueueFindBar({t, filters, sites, onFiltersChange}: {t: TFunction; filters: QueueSearchFilters; sites: readonly string[]; onFiltersChange: (filters: Partial<QueueSearchFilters>) => void}): ReactNode {
+export function QueueFindBar({
+	t,
+	filters,
+	sites,
+	sort,
+	onSortChange,
+	onFiltersChange
+}: {
+	t: TFunction
+	filters: QueueSearchFilters
+	sites: readonly string[]
+	sort: {id: string; desc: boolean} | null
+	onSortChange: (id: QueueTableColumnId, desc: boolean) => void
+	onFiltersChange: (filters: Partial<QueueSearchFilters>) => void
+}): ReactNode {
 	const searchRef = useRef<HTMLInputElement>(null)
 
 	// Ctrl+F reaches the search box from anywhere on the screen, as it does in a
@@ -57,6 +96,30 @@ export function QueueFindBar({t, filters, sites, onFiltersChange}: {t: TFunction
 						{QUEUE_MEDIA_KINDS.map(kind => (
 							<SelectItem key={kind} value={kind}>
 								{t(MEDIA_LABEL_KEYS[kind])}
+							</SelectItem>
+						))}
+					</SelectGroup>
+				</SelectContent>
+			</Select>
+
+			{/* The same five orders the column headers give, in one place. */}
+			<Select
+				value={sort ? `${sort.id}:${sort.desc ? 'desc' : 'asc'}` : ''}
+				onValueChange={value => {
+					if (typeof value !== 'string') return
+					const [id, direction] = value.split(':')
+					const picked = SORTS.find(entry => entry.id === id)
+					if (picked) onSortChange(picked.id, direction === 'desc')
+				}}
+			>
+				<SelectTrigger size="sm" className="min-w-32" aria-label={t('queue.sort.label')} data-testid="queue-sort">
+					<SelectValue>{value => t(sortLabelKey(value))}</SelectValue>
+				</SelectTrigger>
+				<SelectContent align="start">
+					<SelectGroup>
+						{SORTS.map(entry => (
+							<SelectItem key={entry.id} value={`${entry.id}:${entry.desc ? 'desc' : 'asc'}`}>
+								{t(entry.labelKey)}
 							</SelectItem>
 						))}
 					</SelectGroup>

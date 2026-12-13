@@ -11,15 +11,17 @@ describe('QueueTopActions', () => {
 	// The store is one object for the whole run, so an action stubbed here is
 	// stubbed for every suite after it: put the real one back.
 	let realRetry: (itemId: string) => Promise<void>
+	let realQuickDownload: ReturnType<typeof useAppStore.getState>['quickDownload']
 
 	beforeEach(async () => {
 		await i18next.init({lng: 'en', resources: {en: {translation: en}}})
 		realRetry = useAppStore.getState().retryQueueItem
+		realQuickDownload = useAppStore.getState().quickDownload
 		useAppStore.setState({queue: [], schedulerPaused: false, queueInspectorOpen: true})
 	})
 
 	afterEach(() => {
-		useAppStore.setState({queue: [], schedulerPaused: false, queueInspectorOpen: true, retryQueueItem: realRetry})
+		useAppStore.setState({queue: [], schedulerPaused: false, queueInspectorOpen: true, retryQueueItem: realRetry, quickDownload: realQuickDownload})
 	})
 
 	it('counts the queue-wide actions it shows when nothing has failed', () => {
@@ -41,7 +43,7 @@ describe('QueueTopActions', () => {
 
 		render(<QueueTopActions />)
 		const retry = screen.getByTestId('queue-retry-failed')
-		expect(retry).toHaveTextContent('Retry failed (2)')
+		expect(retry).toHaveTextContent('Retry Failed (2)')
 
 		fireEvent.click(retry)
 		expect(retryQueueItem.mock.calls.map(call => call[0])).toEqual(['a', 'b'])

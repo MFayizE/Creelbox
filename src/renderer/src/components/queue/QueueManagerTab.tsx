@@ -294,6 +294,8 @@ export function QueueManagerTab(): ReactNode {
 						onFiltersChange={filters => dispatch({type: 'set-filters', filters})}
 						view={view}
 						onViewChange={setQueueView}
+						sort={tablePreferences.sorting[0] ?? null}
+						onSortChange={(id, desc) => setSorting([{id, desc}])}
 						onCancelAll={() => void cancelAll()}
 						onClearCompleted={() => void clearCompleted()}
 						autoRemoveCompleted={autoRemoveCompleted}

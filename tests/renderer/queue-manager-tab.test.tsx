@@ -1082,17 +1082,20 @@ describe('QueueManagerTab', () => {
 	})
 
 	// Pause all, resume all and retry are in the top bar now, beside the screen's
-	// name and count. What acts on the rows the table shows stays here.
-	it('labels the queue-wide actions it keeps as applying to all items', () => {
+	// name and count. The two that empty the queue of rows fold into a menu, which
+	// is where the prototype leaves room for them.
+	it('keeps the queue-wide actions it has room for in a menu', () => {
 		useAppStore.setState({queue: [makeItem({id: 'pending', title: 'Waiting video', status: 'pending'})]})
 
 		render(<QueueManagerTab />)
 
-		const group = screen.getByRole('group', {name: 'All items'})
-		expect(group).toHaveTextContent('All items')
-		expect(screen.getByTestId('btn-clear-completed')).toHaveAccessibleName('Clear completed downloads')
 		expect(screen.queryByTestId('btn-pause-all')).toBeNull()
 		expect(screen.queryByTestId('btn-resume-first')).toBeNull()
+		expect(screen.queryByTestId('btn-clear-completed')).toBeNull()
+
+		fireEvent.click(screen.getByTestId('queue-queue-menu'))
+		expect(screen.getByTestId('btn-clear-completed')).toHaveTextContent('Clear completed downloads')
+		expect(screen.getByTestId('queue-cancel-all')).toBeInTheDocument()
 	})
 
 	// The bar is not on screen until something is ticked, and says how much.
@@ -1222,7 +1225,7 @@ describe('QueueManagerTab', () => {
 		render(<QueueManagerTab />)
 
 		const toggle = screen.getByTestId('queue-auto-remove-toggle')
-		expect(toggle).toHaveAccessibleName('Auto-clear done')
+		expect(toggle).toHaveAccessibleName('Auto-clear')
 		expect(toggle).not.toBeChecked()
 
 		fireEvent.click(toggle)

@@ -21,7 +21,7 @@ describe('Queue inspector', () => {
 		render(<QueueInspector item={item} />)
 
 		const card = screen.getByTestId('queue-inspector-error')
-		expect(card).toHaveTextContent("Couldn't complete this download")
+		expect(card).toHaveTextContent("Couldn't complete transfer")
 		fireEvent.click(screen.getByTestId('queue-inspector-error-retry'))
 		expect(retryQueueItem).toHaveBeenCalledWith('bad')
 	})

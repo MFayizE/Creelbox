@@ -410,7 +410,7 @@
 		"attentionBadge_other": "{{count}} downloads need your attention",
 		"autoRemoveCompleted": {
 			"hint": "Remove each download from the list a few seconds after it finishes. Files stay in your folder.",
-			"label": "Auto-clear done"
+			"label": "Auto-clear"
 		},
 		"cancelAllTitle": "Cancel all active and pending downloads",
 		"choice": {
@@ -469,7 +469,7 @@
 			"details": "Details",
 			"emptyDescription": "Pick a row to see where it came from, what it is saving and which files it made.",
 			"emptyTitle": "Nothing selected",
-			"errorTitle": "Couldn't complete this download",
+			"errorTitle": "Couldn't complete transfer",
 			"files": "Files ({{count}})",
 			"finished": "Finished",
 			"format": "Format",
@@ -481,6 +481,7 @@
 			"openFolder": "Open",
 			"progress": "Progress",
 			"remove": "Remove",
+			"retryNow": "Retry Now",
 			"savingTo": "Saving to",
 			"source": "Source",
 			"sponsorBlock": "SponsorBlock",
@@ -542,6 +543,7 @@
 			},
 			"hint": "Adds the list as its own row. This video is left out."
 		},
+		"pauseAll": "Pause All",
 		"pauseAllTitle": "Pause every active download and stop new ones from starting",
 		"pausedBanner": "The queue is paused — waiting items won't start until you resume it",
 		"quickAdd": {
@@ -553,10 +555,11 @@
 			"title": "Add a link to the queue",
 			"urlLabel": "Link"
 		},
+		"resumeAll": "Resume All",
 		"resumeAllTitle": "Resume paused downloads and let the queue keep going",
 		"resumeQueueAction": "Resume queue",
-		"retryFailed_one": "Retry failed ({{count}})",
-		"retryFailed_other": "Retry failed ({{count}})",
+		"retryFailed_one": "Retry Failed ({{count}})",
+		"retryFailed_other": "Retry Failed ({{count}})",
 		"select": {
 			"all": "Select every download shown",
 			"clear": "Clear",
@@ -565,6 +568,14 @@
 			"row": "Select {{title}}"
 		},
 		"selectionSummary": "{{selected}} selected · {{total}} total",
+		"sort": {
+			"addedDesc": "Newest first",
+			"label": "Sort the queue",
+			"progressDesc": "Progress",
+			"sizeDesc": "Largest size",
+			"statusAsc": "Status",
+			"titleAsc": "Title A–Z"
+		},
 		"statusGroup": {
 			"active": "Active",
 			"all": "All",
@@ -574,13 +585,10 @@
 		},
 		"statusStrip": {
 			"build": "Creelbox {{version}}",
-			"done": "{{count}} finished",
-			"idle": "Nothing downloading",
-			"paused": "{{count}} paused",
 			"profile": "Profile: {{name}}",
-			"switchProfile": "Change the profile in force: {{name}}",
-			"working": "{{running}} downloading · {{queued}} waiting"
+			"switchProfile": "Change the profile in force: {{name}}"
 		},
+		"summaryBar": "{{active}} active • {{paused}} paused • {{done}} completed • {{error}} errors",
 		"tabLabel": "Downloads",
 		"tabTip": "Downloads live in the Downloads tab now — open it anytime to track progress.",
 		"table": {

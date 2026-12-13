@@ -139,7 +139,7 @@ export function QueueInspector({item, onRemove}: {item: QueueItem | null; onRemo
 					<p className="m-0 text-sm leading-snug text-foreground">{formatLocalizedError(item.error) || t('queue.item.defaultError')}</p>
 					<Button type="button" variant="glow" size="sm" className="self-start" onClick={() => void retryQueueItem(item.id)} data-testid="queue-inspector-error-retry">
 						<RotateCcw aria-hidden />
-						{t('queue.item.retry')}
+						{t('queue.inspector.retryNow')}
 					</Button>
 				</div>
 			) : null}

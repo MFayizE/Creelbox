@@ -2,15 +2,13 @@ import type {ReactNode} from 'react'
 import type {Column} from '@tanstack/react-table'
 import type {TFunction} from 'i18next'
 import {cn} from '@renderer/lib/utils.js'
-import {Columns3, LayoutGrid, RotateCcw, Rows3, Trash2, X} from 'lucide-react'
+import {Columns3, LayoutGrid, MoreHorizontal, RotateCcw, Rows3, Trash2, X} from 'lucide-react'
 import type {QueueItem} from '@shared/types.js'
 import {Button} from '../ui/button.js'
-import {ButtonGroup} from '../ui/button-group.js'
 import {Label} from '../ui/label.js'
 import {Separator} from '../ui/separator.js'
 import {DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger} from '../ui/dropdown-menu.js'
 import {Switch} from '../ui/switch.js'
-import {TooltipIconButton} from './QueueManagerButtons.js'
 import {COLUMN_LABEL_KEYS} from './queueManagerActions.js'
 import {QUEUE_STATUS_GROUPS, queueGroupCounts, queueSites, type QueueSearchFilters, type QueueStatusGroup} from './queueFiltering.js'
 
@@ -20,7 +18,6 @@ import type {QueueTableColumnId} from './queueTablePreferences.js'
 import type {QueueTableFeatures} from './queueTableFeatures.js'
 import type {QueueView} from '../../store/types.js'
 import {Hint} from '../shared/Hint.js'
-import {SectionLabel} from '../shared/SectionLabel.js'
 import {ToggleGroup, ToggleGroupItem} from '../ui/toggle-group.js'
 
 interface QueueManagerToolbarProps {
@@ -32,6 +29,8 @@ interface QueueManagerToolbarProps {
 	onFiltersChange: (filters: Partial<QueueSearchFilters>) => void
 	view: QueueView
 	onViewChange: (view: QueueView) => void
+	sort: {id: string; desc: boolean} | null
+	onSortChange: (id: QueueTableColumnId, desc: boolean) => void
 	onCancelAll: () => void
 	onClearCompleted: () => void
 	autoRemoveCompleted: boolean
@@ -39,7 +38,7 @@ interface QueueManagerToolbarProps {
 	onResetColumns: () => void
 }
 
-export function QueueManagerToolbar({t, queue, selectedCount, filters, columns, onFiltersChange, view, onViewChange, onCancelAll, onClearCompleted, autoRemoveCompleted, onAutoRemoveCompletedChange, onResetColumns}: QueueManagerToolbarProps): ReactNode {
+export function QueueManagerToolbar({t, queue, selectedCount, filters, columns, onFiltersChange, view, onViewChange, sort, onSortChange, onCancelAll, onClearCompleted, autoRemoveCompleted, onAutoRemoveCompletedChange, onResetColumns}: QueueManagerToolbarProps): ReactNode {
 	const counts = queueGroupCounts(queue)
 	const sites = queueSites(queue)
 
@@ -76,14 +75,14 @@ export function QueueManagerToolbar({t, queue, selectedCount, filters, columns, 
 					    readable at a glance -- including a zero, which is itself an
 					    answer when you are looking for something that failed. */}
 					{QUEUE_STATUS_GROUPS.map(group => (
-						<ToggleGroupItem key={group} value={group} shape="chip" className={cn('uppercase', group === 'error' && counts.error > 0 && 'border-destructive/45 text-destructive')} data-testid={`queue-filter-${group}`}>
+						<ToggleGroupItem key={group} value={group} shape="chip" className={cn(group === 'error' && counts.error > 0 && 'border-destructive/45 text-destructive')} data-testid={`queue-filter-${group}`}>
 							{t(GROUP_LABEL_KEYS[group])}
 							<span className="font-mono opacity-70">{counts[group]}</span>
 						</ToggleGroupItem>
 					))}
 				</ToggleGroup>
 				<div className="flex min-w-0 flex-wrap items-center gap-2">
-					<QueueFindBar t={t} filters={filters} sites={sites} onFiltersChange={onFiltersChange} />
+					<QueueFindBar t={t} filters={filters} sites={sites} sort={sort} onSortChange={onSortChange} onFiltersChange={onFiltersChange} />
 					<Hint label={t('queue.autoRemoveCompleted.hint')}>
 						<Label htmlFor="queue-auto-remove-completed" className="cursor-pointer gap-1.5 text-caption font-normal text-muted-foreground">
 							<Switch id="queue-auto-remove-completed" size="sm" checked={autoRemoveCompleted} onCheckedChange={onAutoRemoveCompletedChange} data-testid="queue-auto-remove-toggle" />
@@ -114,11 +113,8 @@ export function QueueManagerToolbar({t, queue, selectedCount, filters, columns, 
 							</DropdownMenuItem>
 						</DropdownMenuContent>
 					</DropdownMenu>
-					{/* Pause all, resume all and retry moved to the top bar, beside the
-					    screen's name and count. What is left here empties the queue of
-					    rows rather than driving what is running, so it stays with the
-					    table it acts on. */}
-					{/* Which shape the same downloads are read in. */}
+					{/* Which shape the same downloads are read in, as the prototype's own
+					    pair of buttons at the end of the row. */}
 					<ToggleGroup
 						size="xs"
 						variant="outline"
@@ -136,13 +132,32 @@ export function QueueManagerToolbar({t, queue, selectedCount, filters, columns, 
 							<LayoutGrid aria-hidden />
 						</ToggleGroupItem>
 					</ToggleGroup>
-					<ButtonGroup className="flex-wrap items-center gap-1 rounded-xl border border-border/60 bg-background/25 px-1 py-0.5" aria-label={t('queue.globalActionsLabel')}>
-						<SectionLabel render={<span />} className="px-1">
-							{t('queue.globalActionsLabel')}
-						</SectionLabel>
-						<TooltipIconButton Icon={X} label={t('queue.cancelAllTitle')} onClick={onCancelAll} />
-						<TooltipIconButton Icon={Trash2} label={t('queue.clearTitle')} testId="btn-clear-completed" onClick={onClearCompleted} />
-					</ButtonGroup>
+
+					{/* Pause all, resume all and retry are in the top bar. These two empty
+					    the queue of rows rather than driving what is running, and the
+					    prototype gives them no place of their own, so they fold into a
+					    menu instead of a labelled group beside the filters. */}
+					<DropdownMenu>
+						<Hint label={t('queue.globalActionsLabel')}>
+							<DropdownMenuTrigger
+								render={
+									<Button type="button" variant="ghost" size="icon-sm" aria-label={t('queue.globalActionsLabel')} data-testid="queue-queue-menu">
+										<MoreHorizontal aria-hidden />
+									</Button>
+								}
+							/>
+						</Hint>
+						<DropdownMenuContent align="end">
+							<DropdownMenuItem onClick={onCancelAll} className="text-xs" data-testid="queue-cancel-all">
+								<X aria-hidden />
+								{t('queue.cancelAllTitle')}
+							</DropdownMenuItem>
+							<DropdownMenuItem onClick={onClearCompleted} className="text-xs" data-testid="btn-clear-completed">
+								<Trash2 aria-hidden />
+								{t('queue.clearTitle')}
+							</DropdownMenuItem>
+						</DropdownMenuContent>
+					</DropdownMenu>
 				</div>
 			</div>
 		</>
