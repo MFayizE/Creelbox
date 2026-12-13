@@ -162,6 +162,7 @@ export function createPreloadApi(ipcRenderer: PreloadIpcRenderer): AppApi {
 				resume: (input: {itemId: string}) => ipcRenderer.invoke(IPC_CHANNELS.queueCmdResume, input),
 				cancel: (input: {itemId: string | null}) => ipcRenderer.invoke(IPC_CHANNELS.queueCmdCancel, input),
 				retry: (input: {itemId: string}) => ipcRenderer.invoke(IPC_CHANNELS.queueCmdRetry, input),
+				getLog: (input: {itemId: string}) => ipcRenderer.invoke(IPC_CHANNELS.queueCmdGetLog, input),
 				clearCompleted: () => ipcRenderer.invoke(IPC_CHANNELS.queueCmdClearCompleted),
 				remove: (input: {itemId: string}) => ipcRenderer.invoke(IPC_CHANNELS.queueCmdRemove, input),
 				replaceProbing: (input: {itemId: string; items: QueueItem[]}) => ipcRenderer.invoke(IPC_CHANNELS.queueCmdReplaceProbing, input),

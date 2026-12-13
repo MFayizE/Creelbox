@@ -1316,7 +1316,8 @@ tbody:has(> .queue-manager-row-selected) > .queue-row-continuation {
 	   outline and 44 ghost. */
 	--primary: hsl(81 100% 50%);
 	--primary-foreground: hsl(171 59% 7%);
-	--destructive: hsl(349, 100%, 55%);
+	/* #DC2626, the design sheet's error red for the light scheme. */
+	--destructive: hsl(0, 72%, 51%);
 	/* Status hues darkened in the light scheme so text and icons clear 4.5:1. */
 	--success: hsl(155, 80%, 24%);
 	--warning: hsl(32, 95%, 36%);
@@ -1414,7 +1415,9 @@ tbody:has(> .queue-manager-row-selected) > .queue-row-continuation {
 
 .dark {
 	color-scheme: dark;
-	--destructive: hsl(349, 100%, 61%);
+	/* #FB7185, the sheet's dark-scheme error red: a lighter rose, because the
+	   light scheme's red is too dark to read on a near-black card. */
+	--destructive: hsl(351, 95%, 71%);
 	--success: hsl(153, 74%, 45%);
 	--warning: hsl(40, 100%, 63%);
 	--switch-off: hsla(0, 0%, 100%, 0.2);

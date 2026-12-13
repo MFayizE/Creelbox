@@ -1,0 +1,66 @@
+import {useEffect, useState, type ReactNode} from 'react'
+import {useTranslation} from 'react-i18next'
+import {Copy} from 'lucide-react'
+import type {QueueItem} from '@shared/types.js'
+import {useCopyFeedback} from '../shared/useCopyFeedback.js'
+import {Button} from '../ui/button.js'
+
+const COPIED_MS = 1600
+
+/**
+ * What this download has said, as it said it.
+ *
+ * Asked for when the tab is opened rather than streamed: a log is read when
+ * something has gone wrong, which is rare, and the lines are already in the
+ * main process. It is not kept across restarts, so a row that has not run in
+ * this session says so rather than showing an empty box.
+ */
+export function QueueInspectorLogs({item}: {item: QueueItem}): ReactNode {
+	const {t} = useTranslation()
+	const [lines, setLines] = useState<string[] | null>(null)
+	const {copied, markCopied} = useCopyFeedback(COPIED_MS)
+
+	// Keyed on the row: React remounts this on a different one, so the lines
+	// never belong to the row before it.
+	useEffect(() => {
+		let live = true
+		void window.appApi.queue.cmd.getLog({itemId: item.id}).then(result => {
+			if (live) setLines(result.ok ? result.data : [])
+		})
+		return () => {
+			live = false
+		}
+	}, [item.id])
+
+	if (lines === null) return <p className="m-0 text-sm text-subtle-foreground" data-testid="queue-inspector-logs-loading" />
+
+	if (lines.length === 0) {
+		return (
+			<p className="m-0 text-sm text-subtle-foreground" data-testid="queue-inspector-no-logs">
+				{t('queue.inspector.noLogs')}
+			</p>
+		)
+	}
+
+	return (
+		<div className="flex min-h-0 flex-col gap-2.5">
+			<pre className="m-0 max-h-80 overflow-auto rounded-deck-control border border-border bg-input p-3 font-mono text-caption leading-relaxed break-all whitespace-pre-wrap text-muted-foreground" data-testid="queue-inspector-logs">
+				{lines.join('\n')}
+			</pre>
+			<Button
+				type="button"
+				variant="outline"
+				size="sm"
+				className="justify-center"
+				onClick={() => {
+					void navigator.clipboard.writeText(lines.join('\n'))
+					markCopied(true)
+				}}
+				data-testid="queue-inspector-copy-logs"
+			>
+				<Copy aria-hidden />
+				{copied ? t('queue.inspector.copied') : t('queue.inspector.copyLogs')}
+			</Button>
+		</div>
+	)
+}

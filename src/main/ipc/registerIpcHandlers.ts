@@ -7,6 +7,8 @@ import type {BinaryManager} from '@main/services/BinaryManager.js'
 import type {TokenService} from '@main/services/TokenService.js'
 import type {SettingsStore} from '@main/stores/SettingsStore.js'
 import type {QueueService} from '@main/services/QueueService.js'
+import {QueueJobLog} from '@main/services/download/queueJobLog.js'
+import type {ProgressEvent} from '@shared/types.js'
 import type {ClipboardWatcher} from '@main/services/ClipboardWatcher.js'
 import type {HotkeyService} from '@main/services/HotkeyService.js'
 import type {ExploreViewHost} from '@main/services/explore/ExploreViewHost.js'
@@ -61,6 +63,9 @@ export interface IpcDependencies {
 let activeDownloadBridge: DownloadEventBridge | null = null
 let activeQueueBridge: QueueEventBridge | null = null
 let activeQueueTransferBridge: QueueTransferBridge | null = null
+// One log for the window's lifetime; its listener is replaced with the window.
+const jobLog = new QueueJobLog()
+let activeJobLogListener: ((event: ProgressEvent) => void) | null = null
 let activeProbeBridge: ProbeEventBridge | null = null
 
 export function registerIpcHandlers(deps: IpcDependencies): void {
@@ -83,7 +88,7 @@ export function registerIpcHandlers(deps: IpcDependencies): void {
 	})
 	registerFileHandlers(mainWindow, binaryManager, () => describeSessionContext(currentRuntimeFacts(app.getVersion()), settingsStore.getSync(), tokenService.lastWarmUp()))
 	registerHotkeyHandlers({hotkeyService})
-	registerQueueHandlers(queueService, probeService)
+	registerQueueHandlers(queueService, probeService, jobLog)
 	registerDiagnosticsHandlers()
 	registerPlaylistHandlers(playlistManifestStore, settingsStore)
 	registerExploreHandlers({exploreView})
@@ -103,7 +108,13 @@ export function registerIpcHandlers(deps: IpcDependencies): void {
 	activeQueueBridge = new QueueEventBridge(queueService, mainWindow)
 	activeQueueBridge.attach()
 
+	if (activeJobLogListener) downloadService.off('progress', activeJobLogListener)
+	jobLog.clear()
 	activeQueueTransferBridge?.detach()
 	activeQueueTransferBridge = new QueueTransferBridge(downloadService, queueService, mainWindow)
+	// Every line a job writes, kept in memory for as long as its row is around,
+	// so the details panel can show what happened without a channel of its own.
+	activeJobLogListener = (event: ProgressEvent) => jobLog.record(event.jobId, event.line)
+	downloadService.on('progress', activeJobLogListener)
 	activeQueueTransferBridge.attach()
 }

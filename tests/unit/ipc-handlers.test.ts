@@ -141,12 +141,12 @@ describe('registerIpcHandlers', () => {
 			expect(ds.listenerCount('status')).toBe(1)
 			// DownloadEventBridge forwards the raw events; QueueTransferBridge
 			// reads the rate out of the same stream.
-			expect(ds.listenerCount('progress')).toBe(2)
+			expect(ds.listenerCount('progress')).toBe(3)
 
 			registerIpcHandlers(deps)
 			// Second register must drop prior bridges before adding the new ones.
 			expect(ds.listenerCount('status')).toBe(1)
-			expect(ds.listenerCount('progress')).toBe(2)
+			expect(ds.listenerCount('progress')).toBe(3)
 		})
 
 		it('pre-existing DownloadService listeners survive bridge re-attachment', () => {

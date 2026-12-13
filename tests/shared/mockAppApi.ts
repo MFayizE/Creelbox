@@ -105,7 +105,8 @@ export function buildMockAppApi(options: BuildMockOptions = {}): AppApi {
 				applySelectionAction: vi.fn().mockResolvedValue(ok({action: 'pause', appliedIds: [], skipped: []})),
 				changeOutputTarget: vi.fn().mockResolvedValue(ok({outputDir: '/tmp', items: [], skipped: []})),
 				pauseAll: vi.fn().mockResolvedValue(ok({scheduler: 'paused', done: [], failed: []})),
-				resumeAll: vi.fn().mockResolvedValue(ok({scheduler: 'running', done: [], failed: []}))
+				resumeAll: vi.fn().mockResolvedValue(ok({scheduler: 'running', done: [], failed: []})),
+				getLog: vi.fn().mockResolvedValue(ok([]))
 			},
 			events: {
 				onSnapshot: vi.fn().mockReturnValue(() => undefined),

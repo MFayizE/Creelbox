@@ -3,6 +3,7 @@ import {beforeEach, describe, expect, it, vi} from 'vite-plus/test'
 import {QueueInspector} from '@renderer/components/queue/QueueInspector.js'
 import {useAppStore} from '@renderer/store/useAppStore.js'
 import {makeItem} from '../shared/fixtures.js'
+import {buildMockAppApi} from '../shared/mockAppApi.js'
 
 // The inspector reports the selected row from the queue snapshot the renderer
 // already holds. A fact the snapshot does not carry says so rather than
@@ -36,6 +37,45 @@ describe('Queue inspector', () => {
 		expect(screen.getByTestId('queue-inspector-open')).toBeInTheDocument()
 		expect(screen.queryByTestId('queue-inspector-retry')).toBeNull()
 		expect(screen.queryByTestId('queue-inspector-error')).toBeNull()
+	})
+
+	// The log covers the run you are in; it is not kept across restarts.
+	it('shows what the download said, and offers to copy it', async () => {
+		const getLog = vi.fn().mockResolvedValue({ok: true, data: ['[creelbox] Resolving https://example.com/v', '[ERROR]    the site refused the download']})
+		const api = buildMockAppApi()
+		api.queue.cmd.getLog = getLog
+		window.appApi = api
+
+		render(<QueueInspector item={makeItem({id: 'bad', title: 'Broken', status: 'error'})} />)
+		fireEvent.click(screen.getByTestId('queue-inspector-tab-logs'))
+
+		expect(await screen.findByTestId('queue-inspector-logs')).toHaveTextContent('the site refused the download')
+		expect(getLog).toHaveBeenCalledWith({itemId: 'bad'})
+		expect(screen.getByTestId('queue-inspector-copy-logs')).toBeInTheDocument()
+	})
+
+	it('says so when a row has written nothing this session', async () => {
+		const getLog = vi.fn().mockResolvedValue({ok: true, data: []})
+		const api = buildMockAppApi()
+		api.queue.cmd.getLog = getLog
+		window.appApi = api
+
+		render(<QueueInspector item={makeItem({id: 'old', title: 'From before', status: 'done'})} />)
+		fireEvent.click(screen.getByTestId('queue-inspector-tab-logs'))
+
+		expect(await screen.findByTestId('queue-inspector-no-logs')).toBeInTheDocument()
+	})
+
+	it('sends a failed row from its error card to the logs', async () => {
+		const getLog = vi.fn().mockResolvedValue({ok: true, data: ['[ERROR] nope']})
+		const api = buildMockAppApi()
+		api.queue.cmd.getLog = getLog
+		window.appApi = api
+
+		render(<QueueInspector item={makeItem({id: 'bad', title: 'Broken', status: 'error'})} />)
+		fireEvent.click(screen.getByTestId('queue-inspector-inspect-logs'))
+
+		expect(await screen.findByTestId('queue-inspector-logs')).toHaveTextContent('nope')
 	})
 
 	it('asks for a selection when there is none', () => {

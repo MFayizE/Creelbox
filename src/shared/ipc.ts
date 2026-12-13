@@ -48,6 +48,7 @@ export const IPC_CHANNELS = {
 	queueCmdChangeOutputTarget: 'queue:cmd:changeOutputTarget',
 	queueCmdPauseAll: 'queue:cmd:pauseAll',
 	queueCmdResumeAll: 'queue:cmd:resumeAll',
+	queueCmdGetLog: 'queue:cmd:getLog',
 	// Queue events — main → renderer. `snapshot` fires once on window create
 	// (initial hydration); the others stream incremental diffs. `scheduler`
 	// mirrors the global scheduler-pause flag so the UI can show why pending
