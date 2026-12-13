@@ -6,7 +6,7 @@ interface ScenarioLike {
 }
 
 // The ad blocker is off by default; only `explore-adblock-on` and `explore-adblock-unavailable` turn it on.
-const BLANK_VIEW: ExploreViewState = {url: '', title: '', canGoBack: false, canGoForward: false, loading: false, signedIn: false, error: null, adBlock: 'off'}
+const BLANK_VIEW: ExploreViewState = {url: '', title: '', canGoBack: false, canGoForward: false, loading: false, signedIn: false, error: null, adBlock: 'off', adBlockCount: 0}
 
 const SAMPLE_PAGE: ExploreViewState = {...BLANK_VIEW, url: 'https://www.youtube.com/@sample-travel-films/videos', title: 'Sample page', canGoBack: true, signedIn: true}
 
@@ -36,9 +36,9 @@ export function buildExploreView(scenario: ScenarioLike): ExploreViewState {
 		case 'explore-video-in-watch-later':
 			return {...SAMPLE_PAGE, url: VIDEO_IN_LIST_URL[scenario.id] ?? SAMPLE_PAGE.url, title: 'Sample video'}
 		case 'explore-adblock-on':
-			return {...SAMPLE_PAGE, adBlock: 'on'}
+			return {...SAMPLE_PAGE, adBlock: 'on', adBlockCount: 0}
 		case 'explore-adblock-unavailable':
-			return {...SAMPLE_PAGE, adBlock: 'unavailable'}
+			return {...SAMPLE_PAGE, adBlock: 'unavailable', adBlockCount: 0}
 		case 'explore-proxy-error':
 			return {...BLANK_VIEW, url: 'https://www.youtube.com/', title: 'Sample page', error: 'proxy'}
 		default:

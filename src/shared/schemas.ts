@@ -444,7 +444,7 @@ export const EXPLORE_SEARCH_ENGINES = exploreSearchEngineSchema.options
 // What the renderer is told about the Explore view. Carries no cookie data: `signedIn` is a presence
 // flag, never the cookies behind it. The schema is also the outbound filter, so a field added to the
 // host's state cannot reach the renderer until it is listed here.
-export const exploreViewStateSchema = z.object({url: z.string(), title: z.string(), canGoBack: z.boolean(), canGoForward: z.boolean(), loading: z.boolean(), signedIn: z.boolean(), error: exploreViewErrorSchema.nullable(), adBlock: exploreAdBlockStatusSchema})
+export const exploreViewStateSchema = z.object({url: z.string(), title: z.string(), canGoBack: z.boolean(), canGoForward: z.boolean(), loading: z.boolean(), signedIn: z.boolean(), error: exploreViewErrorSchema.nullable(), adBlock: exploreAdBlockStatusSchema, adBlockCount: z.number().int().nonnegative()})
 export type ExploreViewState = z.infer<typeof exploreViewStateSchema>
 
 export const cookiesBrowserSchema = z.enum(['firefox', 'chromium', 'chrome', 'brave', 'edge', 'opera', 'safari', 'vivaldi', 'whale'])

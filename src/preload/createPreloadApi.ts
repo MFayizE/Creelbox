@@ -213,6 +213,7 @@ export function createPreloadApi(ipcRenderer: PreloadIpcRenderer): AppApi {
 			setBounds: rect => ipcRenderer.invoke(IPC_CHANNELS.exploreSetBounds, rect),
 			setVisible: visible => ipcRenderer.invoke(IPC_CHANNELS.exploreSetVisible, {visible}),
 			setActive: active => ipcRenderer.invoke(IPC_CHANNELS.exploreSetActive, {active}),
+			setMuted: muted => ipcRenderer.invoke(IPC_CHANNELS.exploreSetMuted, {muted}),
 			signOut: () => ipcRenderer.invoke(IPC_CHANNELS.exploreSignOut),
 			getState: () => ipcRenderer.invoke(IPC_CHANNELS.exploreGetState),
 			capture: () => ipcRenderer.invoke(IPC_CHANNELS.exploreCapture),

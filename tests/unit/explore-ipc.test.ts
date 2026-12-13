@@ -25,9 +25,9 @@ import type {ExploreViewState} from '@shared/types.js'
 import {EXPLORE_ADDRESS_MAX, exploreAddressScope} from '@shared/sites/exploreAddress.js'
 import {youtubeSite} from '@shared/sites/youtube.js'
 
-const STATE: ExploreViewState = {url: 'https://www.youtube.com/', title: 'YouTube', canGoBack: false, canGoForward: false, loading: false, signedIn: true, error: null, adBlock: 'off'}
+const STATE: ExploreViewState = {url: 'https://www.youtube.com/', title: 'YouTube', canGoBack: false, canGoForward: false, loading: false, signedIn: true, error: null, adBlock: 'off', adBlockCount: 0}
 // The whole renderer-visible surface. A cookie, token or header field must never join this list.
-const ALLOWED_STATE_KEYS = ['adBlock', 'canGoBack', 'canGoForward', 'error', 'loading', 'signedIn', 'title', 'url']
+const ALLOWED_STATE_KEYS = ['adBlock', 'adBlockCount', 'canGoBack', 'canGoForward', 'error', 'loading', 'signedIn', 'title', 'url']
 
 function makeHost() {
 	if (!youtubeSite.explore) throw new Error('youtube has no Explore capability')
@@ -38,6 +38,7 @@ function makeHost() {
 		setBounds: vi.fn(),
 		setVisible: vi.fn().mockResolvedValue(undefined),
 		setActive: vi.fn(),
+		setMuted: vi.fn(),
 		signOut: vi.fn().mockResolvedValue(undefined),
 		getState: vi.fn().mockReturnValue(STATE),
 		capture: vi.fn<() => Promise<string | null>>().mockResolvedValue(null),
@@ -224,7 +225,7 @@ describe('explore IPC handlers', () => {
 
 	it('re-registering does not stack handlers', () => {
 		registerExploreHandlers({exploreView: host})
-		expect(handlers.size).toBe(7)
+		expect(handlers.size).toBe(8)
 	})
 })
 

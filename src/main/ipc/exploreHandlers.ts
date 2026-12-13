@@ -1,6 +1,6 @@
 import {IPC_CHANNELS} from '@shared/ipc.js'
 import {exploreViewStateSchema} from '@shared/schemas.js'
-import {exploreNavigateCommandSchema, exploreSetActiveSchema, exploreSetVisibleSchema, exploreSnapshotSchema, exploreViewBoundsSchema} from '@shared/exploreSchemas.js'
+import {exploreNavigateCommandSchema, exploreSetActiveSchema, exploreSetMutedSchema, exploreSetVisibleSchema, exploreSnapshotSchema, exploreViewBoundsSchema} from '@shared/exploreSchemas.js'
 import {fail, ok} from '@shared/result.js'
 import {EXPLORE_ADDRESS_MAX, isExploreAddress, type ExploreAddressScope} from '@shared/sites/exploreAddress.js'
 import log from 'electron-log/main.js'
@@ -12,7 +12,7 @@ import {handle} from './utils.js'
 const logger = log.scope('explore-ipc')
 
 export interface ExploreHandlerDeps {
-	exploreView: Pick<ExploreViewHost, 'addressScope' | 'navigate' | 'setBounds' | 'setVisible' | 'setActive' | 'signOut' | 'getState' | 'capture'>
+	exploreView: Pick<ExploreViewHost, 'addressScope' | 'navigate' | 'setBounds' | 'setVisible' | 'setActive' | 'setMuted' | 'signOut' | 'getState' | 'capture'>
 }
 
 // A typed address the view may load: a web page, never a sign-in, account or
@@ -48,6 +48,10 @@ export function registerExploreHandlers({exploreView}: ExploreHandlerDeps): void
 	})
 	handle(IPC_CHANNELS.exploreSetBounds, exploreViewBoundsSchema, rect => {
 		exploreView.setBounds(rect)
+		return Promise.resolve(ok(undefined))
+	})
+	handle(IPC_CHANNELS.exploreSetMuted, exploreSetMutedSchema, ({muted}) => {
+		exploreView.setMuted(muted)
 		return Promise.resolve(ok(undefined))
 	})
 	handle(IPC_CHANNELS.exploreSetVisible, exploreSetVisibleSchema, async ({visible}) => {

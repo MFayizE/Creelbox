@@ -11,7 +11,7 @@ import type {SettingsPatch} from '@shared/api.js'
 import type {AppSettings, ExploreViewState} from '@shared/types.js'
 import {buildMockAppApi} from '../shared/mockAppApi.js'
 
-const SIGNED_OUT: ExploreViewState = {url: '', title: '', canGoBack: false, canGoForward: false, loading: false, signedIn: false, error: null, adBlock: 'off'}
+const SIGNED_OUT: ExploreViewState = {url: '', title: '', canGoBack: false, canGoForward: false, loading: false, signedIn: false, error: null, adBlock: 'off', adBlockCount: 0}
 const SIGNED_IN: ExploreViewState = {...SIGNED_OUT, signedIn: true}
 
 let stateListener: ((state: ExploreViewState) => void) | null = null

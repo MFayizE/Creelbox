@@ -152,6 +152,8 @@
 			"adBlock": {
 				"accountNote": "YouTube may push back on ad blockers for signed-in accounts.",
 				"aria": "Ad blocker",
+				"blocked_one": "{{count}} request blocked on this page",
+				"blocked_other": "{{count}} requests blocked on this page",
 				"off": "Ad blocker: off — click to turn on",
 				"on": "Ad blocker: on — click to turn off",
 				"starting": "Ad blocker: starting — click to turn off",
@@ -168,11 +170,14 @@
 			"compactLayout": "Compact layout",
 			"download": "Download",
 			"downloadWithProfile": "Download · {{profileName}}",
+			"focus": "Cinema focus",
+			"focusExit": "Leave cinema focus",
 			"forward": "Forward",
 			"fullLayout": "Show full layout",
 			"grabUnavailable": "Open a video, playlist, or channel to download it",
 			"home": "YouTube home",
 			"interactiveHint": "Interactive Download: choose format, subtitles and more…",
+			"mute": "Mute this page",
 			"refusedHint": "Explore can't open that address.",
 			"reload": "Reload",
 			"scheme": {
@@ -183,6 +188,7 @@
 			"searchTooLong": "That search is too long.",
 			"thisVideo": "This video",
 			"thisVideoHint": "Download just this video with {{profileName}}",
+			"unmute": "Unmute this page",
 			"zoom": {
 				"hint": "Page zoom: {{percent}}%",
 				"in": "Zoom in",

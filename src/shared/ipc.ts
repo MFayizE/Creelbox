@@ -63,6 +63,7 @@ export const IPC_CHANNELS = {
 	exploreSetBounds: 'explore:setBounds',
 	exploreSetVisible: 'explore:setVisible',
 	exploreSetActive: 'explore:setActive',
+	exploreSetMuted: 'explore:setMuted',
 	exploreSignOut: 'explore:signOut',
 	exploreGetState: 'explore:getState',
 	exploreCapture: 'explore:capture',

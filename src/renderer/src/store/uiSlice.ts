@@ -11,6 +11,7 @@ export function createUiSlice(set: SetState, get: GetState): UiSlice {
 		feedbackDialogOpen: false,
 		exploreAddressHint: null,
 		exploreBrowsing: false,
+		exploreFocusMode: false,
 		explorePendingAddress: null,
 
 		setUiZoom: zoom => {
@@ -35,7 +36,10 @@ export function createUiSlice(set: SetState, get: GetState): UiSlice {
 
 		setExploreAddressHint: hint => set({exploreAddressHint: hint}),
 
-		setExploreBrowsing: browsing => set({exploreBrowsing: browsing}),
+		setExploreBrowsing: browsing => set({exploreBrowsing: browsing, ...(browsing ? {} : {exploreFocusMode: false})}),
+		// Cinema focus is a this-session thing, never a setting: it hides the rail
+		// while you watch, and leaving Explore puts the chrome back.
+		setExploreFocusMode: focus => set({exploreFocusMode: focus}),
 
 		takeExplorePendingAddress: () => {
 			const address = get().explorePendingAddress

@@ -14,7 +14,7 @@ import {buildMockAppApi} from '../shared/mockAppApi.js'
 // only, and probed again once Explore reports the sign-in — exactly once, and
 // never after the row is gone, the cookie mode moved on, or the app restarted.
 
-const VIEW: ExploreViewState = {url: '', title: '', canGoBack: false, canGoForward: false, loading: false, signedIn: false, error: null, adBlock: 'off'}
+const VIEW: ExploreViewState = {url: '', title: '', canGoBack: false, canGoForward: false, loading: false, signedIn: false, error: null, adBlock: 'off', adBlockCount: 0}
 const UNRESOLVED: QueueItem['job'] = {kind: 'unresolved', extractor: '', extractorKey: ''}
 const ERROR = {kind: 'loginRequired', raw: 'Sign in to view this video'} as const
 const YOUTUBE_SIGN_IN = {kind: 'youtube'} as const

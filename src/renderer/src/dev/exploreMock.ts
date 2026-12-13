@@ -18,6 +18,7 @@ export interface ExploreMockCalls {
 	setBounds: ExploreViewBounds[]
 	setVisible: boolean[]
 	setActive: boolean[]
+	setMuted: boolean[]
 	capture: number
 }
 
@@ -34,7 +35,7 @@ declare global {
 // blocker is unavailable stays unavailable while it is on.
 export function createExploreMock(initial: ExploreViewState): {api: AppApi['explore']; setAdBlock: (enabled: boolean) => void} {
 	const listeners = new Set<(state: ExploreViewState) => void>()
-	const calls: ExploreMockCalls = {setBounds: [], setVisible: [], setActive: [], capture: 0}
+	const calls: ExploreMockCalls = {setBounds: [], setVisible: [], setActive: [], setMuted: [], capture: 0}
 	window.__exploreMockCalls = calls
 	// A page that can go back starts with an earlier entry behind it.
 	let history: string[] = initial.url ? (initial.canGoBack ? [HOME_URL, initial.url] : [initial.url]) : []
@@ -43,7 +44,7 @@ export function createExploreMock(initial: ExploreViewState): {api: AppApi['expl
 	let signedIn = initial.signedIn
 	let adBlock = initial.adBlock
 
-	const state = (): ExploreViewState => ({url: history[index] ?? '', title: history[index] ? initial.title || 'Sample page' : '', canGoBack: index > 0, canGoForward: index >= 0 && index < history.length - 1, loading: initial.loading, signedIn, error: initial.error, adBlock})
+	const state = (): ExploreViewState => ({url: history[index] ?? '', title: history[index] ? initial.title || 'Sample page' : '', canGoBack: index > 0, canGoForward: index >= 0 && index < history.length - 1, loading: initial.loading, signedIn, error: initial.error, adBlock, adBlockCount: initial.adBlockCount})
 	const publish = (): void => {
 		const snapshot = state()
 		for (const listener of listeners) listener(snapshot)
@@ -95,6 +96,10 @@ export function createExploreMock(initial: ExploreViewState): {api: AppApi['expl
 				visit(HOME_URL)
 				publish()
 			}
+			return done
+		},
+		setMuted: muted => {
+			calls.setMuted.push(muted)
 			return done
 		},
 		setActive: active => {

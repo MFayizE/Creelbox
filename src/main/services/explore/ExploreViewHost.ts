@@ -63,7 +63,7 @@ function hostOf(raw: string): string {
 	}
 }
 
-const NO_PAGE: ExploreViewState = {url: '', title: '', canGoBack: false, canGoForward: false, loading: false, signedIn: false, error: null, adBlock: 'off'}
+const NO_PAGE: ExploreViewState = {url: '', title: '', canGoBack: false, canGoForward: false, loading: false, signedIn: false, error: null, adBlock: 'off', adBlockCount: 0}
 
 export interface ExploreViewHostDeps {
 	window: BrowserWindow
@@ -71,7 +71,7 @@ export interface ExploreViewHostDeps {
 	settings: () => CommonSettings
 	// Stores (or, with undefined, forgets) the last page the view showed.
 	saveLastPage: (url: string | undefined) => void
-	adBlock: Pick<ExploreAdBlocker, 'apply' | 'getStatus' | 'onStatusChange'>
+	adBlock: Pick<ExploreAdBlocker, 'apply' | 'getStatus' | 'onStatusChange' | 'blockedCount' | 'resetBlockedCount'>
 	// E2E only: opened instead of the site's home; its origin's pages are the ones kept and reopened.
 	homeUrlOverride?: string
 	isPackaged: boolean
@@ -116,6 +116,7 @@ export class ExploreViewHost {
 	private readonly lastPage: LastPageRecorder
 	private readonly idleUnloadRule: IdleUnloadRule
 	private view: WebContentsView | null = null
+	private muted = false
 	private bounds: ExploreViewBounds | null = null
 	private visible = false
 	// The Explore tab is the active tab: only then may the page play sound.
@@ -190,7 +191,7 @@ export class ExploreViewHost {
 	setActive(active: boolean): void {
 		this.active = active
 		const wc = this.view?.webContents
-		if (wc && !wc.isDestroyed()) wc.setAudioMuted(!active)
+		if (wc && !wc.isDestroyed()) wc.setAudioMuted(this.silent(active))
 		if (active) this.cancelIdleUnload()
 		else this.armIdleUnload()
 	}
@@ -219,6 +220,24 @@ export class ExploreViewHost {
 		// refused) gets another try now, before the page comes back.
 		if (isExploreAdBlockOn(this.deps.settings()) && this.deps.adBlock.getStatus() === 'unavailable') await this.startAdBlock(view)
 		if (this.view === view && this.proxyRefused) await (this.resumeUrl === null ? this.openStart() : this.load(this.resumeUrl))
+	}
+
+	// A page off screen is silent whatever the user chose, and a page the user
+	// muted stays silent while they watch it.
+	private silent(active: boolean): boolean {
+		return !active || this.muted
+	}
+
+	// Silence the page without pausing it, the way a browser's tab mute does.
+	// Kept on the host so a reload or a fresh view inherits the choice.
+	setMuted(muted: boolean): void {
+		this.muted = muted
+		const wc = this.view?.webContents
+		if (wc && !wc.isDestroyed()) wc.setAudioMuted(this.silent(this.active))
+	}
+
+	isMuted(): boolean {
+		return this.muted
 	}
 
 	async setVisible(visible: boolean): Promise<void> {
@@ -307,8 +326,9 @@ export class ExploreViewHost {
 		const wc = this.view?.webContents
 		// A blanked page is no page: nothing to show in the address bar or to download.
 		const adBlock = this.adBlockStatus()
-		if (!wc || wc.isDestroyed() || this.proxyRefused) return {...NO_PAGE, signedIn: this.signedIn, error: this.error, adBlock}
-		return {url: displayUrl(wc.getURL()), title: wc.getTitle(), canGoBack: wc.navigationHistory.canGoBack(), canGoForward: wc.navigationHistory.canGoForward(), loading: wc.isLoading(), signedIn: this.signedIn, error: this.error, adBlock}
+		const adBlockCount = this.deps.adBlock.blockedCount()
+		if (!wc || wc.isDestroyed() || this.proxyRefused) return {...NO_PAGE, signedIn: this.signedIn, error: this.error, adBlock, adBlockCount}
+		return {url: displayUrl(wc.getURL()), title: wc.getTitle(), canGoBack: wc.navigationHistory.canGoBack(), canGoForward: wc.navigationHistory.canGoForward(), loading: wc.isLoading(), signedIn: this.signedIn, error: this.error, adBlock, adBlockCount}
 	}
 
 	// P2-R35: the shown page as a JPEG data URL, for the renderer to put in the
@@ -543,7 +563,7 @@ export class ExploreViewHost {
 		this.pointerInView = false
 		this.wire(view.webContents)
 		this.watchClose(view)
-		view.webContents.setAudioMuted(!this.active)
+		view.webContents.setAudioMuted(this.silent(this.active))
 		this.applyZoomSetting()
 		this.watchCookies(ses)
 		this.deps.window.contentView.addChildView(view)
@@ -601,6 +621,8 @@ export class ExploreViewHost {
 		})
 		wc.on('did-navigate', (_event, url) => {
 			this.mediaPlaying = false
+			// The shield's tally is per page: a new page starts it again.
+			this.deps.adBlock.resetBlockedCount()
 			dropBlankEntryBehind(wc)
 			this.applyZoomSetting()
 			this.lastPage.record(url)

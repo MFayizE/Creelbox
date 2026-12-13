@@ -12,7 +12,7 @@ import {renderHome} from '../shared/renderHome.js'
 // page's address until focused, routes Enter (a link on any site, a search,
 // or the "can't open that address" hint), and never judges text mid-typing.
 
-const PAGE: ExploreViewState = {url: 'https://www.youtube.com/watch?v=page0000001', title: 'A page', canGoBack: false, canGoForward: false, loading: false, signedIn: true, error: null, adBlock: 'off'}
+const PAGE: ExploreViewState = {url: 'https://www.youtube.com/watch?v=page0000001', title: 'A page', canGoBack: false, canGoForward: false, loading: false, signedIn: true, error: null, adBlock: 'off', adBlockCount: 0}
 const HINT = "Explore can't open that address."
 // What main refuses in this harness: the renderer cannot tell it apart from any other link.
 const MAIN_REFUSES = 'refused.example'
