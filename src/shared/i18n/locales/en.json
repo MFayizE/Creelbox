@@ -533,6 +533,7 @@
 			"idle": "Nothing downloading",
 			"paused": "{{count}} paused",
 			"profile": "Profile: {{name}}",
+			"switchProfile": "Change the profile in force: {{name}}",
 			"working": "{{running}} downloading · {{queued}} waiting"
 		},
 		"tabLabel": "Downloads",
