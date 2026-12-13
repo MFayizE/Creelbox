@@ -30,7 +30,10 @@ import {QueueInspector} from './QueueInspector.js'
 // How long a row shown by a View command stays highlighted.
 const FOCUS_HIGHLIGHT_MS = 2_400
 
-const RESPONSIVE_COLUMN_HIDE_MAX_WIDTH: Partial<Record<QueueTableColumnId, number>> = {formatLabel: 820, outputDir: 1040, fileSize: 960, addedAt: 900, finishedAt: 900}
+// The row's own actions go with the other columns a narrow window has no room
+// for: the selection bar, the context menu and the details panel all still
+// offer the same actions, and the status badge needs the width more.
+const RESPONSIVE_COLUMN_HIDE_MAX_WIDTH: Partial<Record<QueueTableColumnId, number>> = {formatLabel: 820, outputDir: 1040, fileSize: 960, addedAt: 900, finishedAt: 900, actions: 820}
 const RESPONSIVE_COLUMN_BREAKPOINTS = Object.values(RESPONSIVE_COLUMN_HIDE_MAX_WIDTH).filter(width => width !== undefined)
 
 function resolveUpdater<T>(updater: Updater<T>, previous: T): T {
