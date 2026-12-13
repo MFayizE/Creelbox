@@ -445,6 +445,22 @@
 		"emptyDescription": "Downloads you start from the URL box, from Explore, or with the global hotkey land here.",
 		"filterAll": "All",
 		"filtersLabel": "Queue status filters",
+		"find": {
+			"placeholder": "Search title, URL, format…",
+			"clear": "Clear",
+			"mediaLabel": "Filter by what it saves",
+			"siteLabel": "Filter by site",
+			"allSites": "All sites",
+			"media": {
+				"all": "All types",
+				"video": "Video",
+				"audio": "Audio only",
+				"subtitles": "Subtitles"
+			},
+			"noMatches": "No downloads match your filters",
+			"noMatchesDescription": "Try clearing the search or switching back to All.",
+			"reset": "Reset filters"
+		},
 		"globalActionsLabel": "All items",
 		"inspector": {
 			"added": "Added",
@@ -531,6 +547,13 @@
 		"retryFailed_other": "Retry failed ({{count}})",
 		"selectedActionsLabel": "Selected items",
 		"selectionSummary": "{{selected}} selected · {{total}} total",
+		"statusGroup": {
+			"all": "All",
+			"active": "Active",
+			"paused": "Paused",
+			"done": "Completed",
+			"error": "Error"
+		},
 		"statusStrip": {
 			"build": "Creelbox {{version}}",
 			"done": "{{count}} finished",

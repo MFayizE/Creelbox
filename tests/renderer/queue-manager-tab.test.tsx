@@ -577,7 +577,10 @@ describe('QueueManagerTab', () => {
 		expect(screen.getByTestId('queue-manager-row-done')).toHaveTextContent('Finished video')
 	})
 
-	it('gives every queue status a filter, so the status counts add up to All', () => {
+	// Nine statuses, five pills: the queue's own states say how a row got where
+	// it is, which is a poor way to find one. Every row still lands under exactly
+	// one pill.
+	it('puts every queue status under one of the five pills, which add up to All', () => {
 		const statuses = queueItemStatusSchema.options
 		const unresolved: QueueItem['job'] = {kind: 'unresolved', extractor: '', extractorKey: ''}
 		const placeholder = {probing: {job: unresolved, probeMode: 'video'}, 'needs-choice': {job: unresolved, probeMode: 'playlist', choice: {kind: 'list-size', loaded: 3, capped: false}}} as const
@@ -586,30 +589,79 @@ describe('QueueManagerTab', () => {
 		render(<QueueManagerTab />)
 
 		expect(screen.getByTestId('queue-filter-all')).toHaveTextContent(String(statuses.length))
-		for (const status of statuses) expect(screen.getByTestId(`queue-filter-${status}`)).toHaveTextContent('1')
-		fireEvent.click(screen.getByTestId('queue-filter-needs-choice'))
-		expect(screen.getByTestId('queue-filter-needs-choice')).toHaveTextContent('Needs your choice')
-		expect(screen.getByTestId('queue-manager-row-needs-choice')).toBeInTheDocument()
+		// probing + pending + running
+		expect(screen.getByTestId('queue-filter-active')).toHaveTextContent('3')
+		// needs-choice + paused-held + paused-active: all of them yours to move
+		expect(screen.getByTestId('queue-filter-paused')).toHaveTextContent('3')
+		// done + cancelled: both over with
+		expect(screen.getByTestId('queue-filter-done')).toHaveTextContent('2')
+		expect(screen.getByTestId('queue-filter-error')).toHaveTextContent('1')
+
+		fireEvent.click(screen.getByTestId('queue-filter-error'))
+		expect(screen.getByTestId('queue-manager-row-error')).toBeInTheDocument()
 		expect(screen.queryByTestId('queue-manager-row-pending')).not.toBeInTheDocument()
 	})
 
-	it('shows a chip only for a status with items, All always, and the chip in use even once it empties', () => {
+	it('finds a row by its title, its address or its format', () => {
+		useAppStore.setState({queue: [makeItem({id: 'reel', title: 'Nordic reel', status: 'running', url: 'https://vimeo.com/892410231'}), makeItem({id: 'set', title: 'Berlin modular set', status: 'done', url: 'https://soundcloud.com/klangwerk/set', formatLabel: 'Audio only'})]})
+
+		render(<QueueManagerTab />)
+		fireEvent.change(screen.getByTestId('queue-search'), {target: {value: 'nordic'}})
+
+		expect(screen.getByTestId('queue-manager-row-reel')).toBeInTheDocument()
+		expect(screen.queryByTestId('queue-manager-row-set')).not.toBeInTheDocument()
+
+		fireEvent.change(screen.getByTestId('queue-search'), {target: {value: 'soundcloud'}})
+		expect(screen.getByTestId('queue-manager-row-set')).toBeInTheDocument()
+
+		fireEvent.change(screen.getByTestId('queue-search'), {target: {value: 'audio only'}})
+		expect(screen.getByTestId('queue-manager-row-set')).toBeInTheDocument()
+	})
+
+	it('says nothing matched, and offers to put the filters back', () => {
+		useAppStore.setState({queue: [makeItem({id: 'reel', title: 'Nordic reel', status: 'running'})]})
+
+		render(<QueueManagerTab />)
+		fireEvent.change(screen.getByTestId('queue-search'), {target: {value: 'nothing here'}})
+
+		expect(screen.getByText('No downloads match your filters')).toBeInTheDocument()
+		fireEvent.click(screen.getByTestId('queue-reset-filters'))
+
+		expect(screen.getByTestId('queue-manager-row-reel')).toBeInTheDocument()
+		expect(screen.getByTestId<HTMLInputElement>('queue-search').value).toBe('')
+	})
+
+	// An empty queue has nothing to find, which is a different thing to say.
+	it('keeps the empty queue own words when no filter is on', () => {
+		useAppStore.setState({queue: []})
+
+		render(<QueueManagerTab />)
+
+		expect(screen.queryByTestId('queue-reset-filters')).toBeNull()
+	})
+
+	it('offers a site to filter by only once there is more than one', () => {
+		useAppStore.setState({queue: [makeItem({id: 'a', title: 'A', status: 'done', url: 'https://youtube.com/watch?v=a'})]})
+		const {unmount} = render(<QueueManagerTab />)
+		expect(screen.queryByTestId('queue-filter-site')).toBeNull()
+		unmount()
+
+		useAppStore.setState({queue: [makeItem({id: 'a', title: 'A', status: 'done', url: 'https://youtube.com/watch?v=a'}), makeItem({id: 'b', title: 'B', status: 'done', url: 'https://vimeo.com/1'})]})
+		render(<QueueManagerTab />)
+		expect(screen.getByTestId('queue-filter-site')).toBeInTheDocument()
+	})
+
+	it('shows every pill with its count, a zero included', () => {
 		useAppStore.setState({queue: [makeItem({id: 'pending', title: 'Waiting video', status: 'pending'}), makeItem({id: 'done', title: 'Finished video', status: 'done'})]})
 
 		render(<QueueManagerTab />)
 
 		expect(screen.getByTestId('queue-filter-all')).toHaveTextContent('2')
-		expect(screen.getByTestId('queue-filter-pending')).toHaveTextContent('1')
-		expect(screen.queryByTestId('queue-filter-running')).not.toBeInTheDocument()
-		expect(screen.queryByTestId('queue-filter-error')).not.toBeInTheDocument()
-
-		fireEvent.click(screen.getByTestId('queue-filter-done'))
-		act(() => useAppStore.setState({queue: [makeItem({id: 'pending', title: 'Waiting video', status: 'pending'})]}))
-
-		// The selected chip stays, with no "0" on it; an empty All shows no count either.
-		expect(screen.getByTestId('queue-filter-done').textContent).toMatch(/^Done$/i)
-		act(() => useAppStore.setState({queue: []}))
-		expect(screen.getByTestId('queue-filter-all')).not.toHaveTextContent('0')
+		expect(screen.getByTestId('queue-filter-active')).toHaveTextContent('1')
+		expect(screen.getByTestId('queue-filter-done')).toHaveTextContent('1')
+		// A zero is an answer too, when what you are looking for is a failure.
+		expect(screen.getByTestId('queue-filter-error')).toHaveTextContent('0')
+		expect(screen.getByTestId('queue-filter-paused')).toHaveTextContent('0')
 	})
 
 	it('keeps filter, selection, expanded artifacts, and column preferences independent', () => {
@@ -622,7 +674,7 @@ describe('QueueManagerTab', () => {
 
 		render(<QueueManagerTab />)
 
-		fireEvent.click(screen.getByTestId('queue-filter-pending'))
+		fireEvent.click(screen.getByTestId('queue-filter-active'))
 		fireEvent.click(screen.getByTestId('queue-manager-row-pending'))
 		fireEvent.click(screen.getByRole('button', {name: /show artifacts for waiting video/i}))
 		fireEvent.click(screen.getByRole('button', {name: /columns/i}))
@@ -635,7 +687,7 @@ describe('QueueManagerTab', () => {
 	})
 
 	it('uses localized Queue Manager chrome and artifact labels', () => {
-		i18next.addResource('en', 'translation', 'queue.filterAll', 'Everything')
+		i18next.addResource('en', 'translation', 'queue.statusGroup.all', 'Everything')
 		i18next.addResource('en', 'translation', 'queue.selectionSummary', '{{selected}} chosen · {{total}} queued')
 		i18next.addResource('en', 'translation', 'queue.table.sortBy', 'Order by {{label}}')
 		i18next.addResource('en', 'translation', 'queue.table.showArtifactsFor', 'Reveal artifacts for {{title}}')

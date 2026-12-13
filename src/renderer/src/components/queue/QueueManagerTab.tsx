@@ -15,6 +15,7 @@ import {useWidthBreakpoint} from '../shared/useWidthBreakpoint.js'
 import {DEFAULT_QUEUE_TABLE_PREFERENCES, isQueueTableColumnId, saveQueueTablePreferences, sanitizeQueueTablePreferences, type QueueTableColumnId, type QueueTablePreferences} from './queueTablePreferences.js'
 import type {QueueColumnWidths} from './queueColumnWidths.js'
 import {createQueueManagerState, queueManagerReducer} from './queueManagerState.js'
+import {filterQueue, queueFiltersAreEmpty} from './queueFiltering.js'
 import {actionButtonDisabled, type QueueSelectedAction} from './queueManagerActions.js'
 import {QueueManagerToolbar} from './QueueManagerToolbar.js'
 import {QueueManagerTable} from './QueueManagerTable.js'
@@ -57,7 +58,7 @@ export function QueueManagerTab(): ReactNode {
 	const clearQueueFocus = useAppStore(state => state.clearQueueFocus)
 	const [highlightedId, setHighlightedId] = useState<string | null>(null)
 	const [state, dispatch] = useReducer(queueManagerReducer, undefined, createQueueManagerState)
-	const {filter, selection, expandedIds, tablePreferences} = state
+	const {filters, selection, expandedIds, tablePreferences} = state
 	const widthBreakpoint = useWidthBreakpoint(RESPONSIVE_COLUMN_BREAKPOINTS)
 	const {selectedIds, contextIds} = selection
 	const dispatchSelection = useCallback((action: ListSelectionAction): void => {
@@ -65,7 +66,7 @@ export function QueueManagerTab(): ReactNode {
 	}, [])
 	const scrollRef = useRef<HTMLDivElement>(null)
 
-	const filteredQueue = useMemo(() => (filter === 'all' ? queue : queue.filter(item => item.status === filter)), [filter, queue])
+	const filteredQueue = useMemo(() => filterQueue(queue, filters), [filters, queue])
 	// The scheduler-pause flag has no per-item symptom (pending rows simply stay
 	// "Waiting"), so the banner is the only feedback surface — show it while the
 	// queue is globally paused and anything is actually waiting for it.
@@ -226,13 +227,14 @@ export function QueueManagerTab(): ReactNode {
 		const index = rows.findIndex(row => row.original.id === queueFocus.itemId)
 		if (index < 0) {
 			if (!queue.some(item => item.id === queueFocus.itemId)) clearQueueFocus(queueFocus.seq)
-			else if (filter !== 'all') dispatch({type: 'set-filter', filter: 'all'})
+			// Any of the filters can be what hides it, so a View command clears them all.
+			else if (!queueFiltersAreEmpty(filters)) dispatch({type: 'clear-filters'})
 			return
 		}
 		rowVirtualizer.scrollToIndex(index, {align: 'center'})
 		setHighlightedId(queueFocus.itemId)
 		clearQueueFocus(queueFocus.seq)
-	}, [clearQueueFocus, filter, queue, queueFocus, rowVirtualizer, rows])
+	}, [clearQueueFocus, filters, queue, queueFocus, rowVirtualizer, rows])
 
 	useEffect(() => {
 		if (!highlightedId) return undefined
@@ -263,9 +265,9 @@ export function QueueManagerTab(): ReactNode {
 						queue={queue}
 						selectedItems={selectedItems}
 						selectedCount={selectedCount}
-						filter={filter}
+						filters={filters}
 						columns={table.getAllLeafColumns()}
-						onFilterChange={filter => dispatch({type: 'set-filter', filter})}
+						onFiltersChange={filters => dispatch({type: 'set-filters', filters})}
 						onSelectedAction={action => runSelectedAction(action)}
 						onCancelAll={() => void cancelAll()}
 						onClearCompleted={() => void clearCompleted()}
@@ -288,6 +290,8 @@ export function QueueManagerTab(): ReactNode {
 
 					<QueueManagerTable
 						t={t}
+						filtered={!queueFiltersAreEmpty(filters)}
+						onResetFilters={() => dispatch({type: 'clear-filters'})}
 						table={table}
 						rows={rows}
 						virtualRows={virtualRows}

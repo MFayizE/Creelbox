@@ -11,8 +11,11 @@ import {Separator} from '../ui/separator.js'
 import {DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger} from '../ui/dropdown-menu.js'
 import {Switch} from '../ui/switch.js'
 import {QueueActionButton, TooltipIconButton} from './QueueManagerButtons.js'
-import {COLUMN_LABEL_KEYS, SELECTED_ACTIONS, STATUS_FILTERS, actionButtonDisabled, queueStatusFilterCount, type QueueSelectedAction} from './queueManagerActions.js'
-import type {QueueStatusFilter} from './queueManagerState.js'
+import {COLUMN_LABEL_KEYS, SELECTED_ACTIONS, actionButtonDisabled, type QueueSelectedAction} from './queueManagerActions.js'
+import {QUEUE_STATUS_GROUPS, queueGroupCounts, queueSites, type QueueSearchFilters, type QueueStatusGroup} from './queueFiltering.js'
+
+const GROUP_LABEL_KEYS = {all: 'queue.statusGroup.all', active: 'queue.statusGroup.active', paused: 'queue.statusGroup.paused', done: 'queue.statusGroup.done', error: 'queue.statusGroup.error'} as const satisfies Record<QueueStatusGroup, string>
+import {QueueFindBar} from './QueueFindBar.js'
 import type {QueueTableColumnId} from './queueTablePreferences.js'
 import type {QueueTableFeatures} from './queueTableFeatures.js'
 import {Hint} from '../shared/Hint.js'
@@ -24,9 +27,9 @@ interface QueueManagerToolbarProps {
 	queue: QueueItem[]
 	selectedItems: QueueItem[]
 	selectedCount: number
-	filter: QueueStatusFilter
+	filters: QueueSearchFilters
 	columns: Column<QueueTableFeatures, QueueItem, unknown>[]
-	onFilterChange: (filter: QueueStatusFilter) => void
+	onFiltersChange: (filters: Partial<QueueSearchFilters>) => void
 	onSelectedAction: (action: QueueSelectedAction) => void
 	onCancelAll: () => void
 	onClearCompleted: () => void
@@ -35,7 +38,10 @@ interface QueueManagerToolbarProps {
 	onResetColumns: () => void
 }
 
-export function QueueManagerToolbar({t, queue, selectedItems, selectedCount, filter, columns, onFilterChange, onSelectedAction, onCancelAll, onClearCompleted, autoRemoveCompleted, onAutoRemoveCompletedChange, onResetColumns}: QueueManagerToolbarProps): ReactNode {
+export function QueueManagerToolbar({t, queue, selectedItems, selectedCount, filters, columns, onFiltersChange, onSelectedAction, onCancelAll, onClearCompleted, autoRemoveCompleted, onAutoRemoveCompletedChange, onResetColumns}: QueueManagerToolbarProps): ReactNode {
+	const counts = queueGroupCounts(queue)
+	const sites = queueSites(queue)
+
 	return (
 		<>
 			{/* The screen's name and its count belong to the top bar, where every
@@ -62,29 +68,26 @@ export function QueueManagerToolbar({t, queue, selectedItems, selectedCount, fil
 					size="xs"
 					variant="outline"
 					spacing={1}
-					value={[filter]}
+					value={[filters.group]}
 					onValueChange={value => {
-						const next = STATUS_FILTERS.find(statusFilter => statusFilter.id === value[0])
-						if (next) onFilterChange(next.id)
+						const next = QUEUE_STATUS_GROUPS.find(group => group === value[0])
+						if (next) onFiltersChange({group: next})
 					}}
-					className="max-w-full flex-wrap gap-1"
+					className="min-w-0 max-w-full flex-wrap gap-1"
 					aria-label={t('queue.filtersLabel')}
 				>
-					{STATUS_FILTERS.map(statusFilter => {
-						// An empty status has no chip: All always shows, and so does the chip
-						// in use, so a filter that empties out does not vanish under the user.
-						// No chip shows a "0".
-						const count = queueStatusFilterCount(statusFilter.id, queue)
-						if (count === 0 && statusFilter.id !== 'all' && statusFilter.id !== filter) return null
-						return (
-							<ToggleGroupItem key={statusFilter.id} value={statusFilter.id} shape="chip" className="uppercase" data-testid={`queue-filter-${statusFilter.id}`}>
-								{t(statusFilter.labelKey)}
-								{count > 0 ? <span className="font-mono opacity-70">{count}</span> : null}
-							</ToggleGroupItem>
-						)
-					})}
+					{/* Every pill shows, with its count, so the shape of the queue is
+					    readable at a glance -- including a zero, which is itself an
+					    answer when you are looking for something that failed. */}
+					{QUEUE_STATUS_GROUPS.map(group => (
+						<ToggleGroupItem key={group} value={group} shape="chip" className={cn('uppercase', group === 'error' && counts.error > 0 && 'border-destructive/45 text-destructive')} data-testid={`queue-filter-${group}`}>
+							{t(GROUP_LABEL_KEYS[group])}
+							<span className="font-mono opacity-70">{counts[group]}</span>
+						</ToggleGroupItem>
+					))}
 				</ToggleGroup>
-				<div className="flex flex-wrap items-center gap-2">
+				<div className="flex min-w-0 flex-wrap items-center gap-2">
+					<QueueFindBar t={t} filters={filters} sites={sites} onFiltersChange={onFiltersChange} />
 					<Hint label={t('queue.autoRemoveCompleted.hint')}>
 						<Label htmlFor="queue-auto-remove-completed" className="cursor-pointer gap-1.5 text-caption font-normal text-muted-foreground">
 							<Switch id="queue-auto-remove-completed" size="sm" checked={autoRemoveCompleted} onCheckedChange={onAutoRemoveCompletedChange} data-testid="queue-auto-remove-toggle" />
