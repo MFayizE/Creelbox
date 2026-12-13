@@ -1,12 +1,12 @@
-import type {ReactNode} from 'react'
+import {useState, type ReactNode} from 'react'
 import {useTranslation} from 'react-i18next'
 import {PanelRight, Pause, Play, Plus, RotateCcw} from 'lucide-react'
 import {QUEUE_STATUS} from '@shared/schemas.js'
-import {replaceHash} from '@renderer/lib/navigation.js'
 import {cn} from '@renderer/lib/utils.js'
 import {useAppStore} from '../../store/useAppStore.js'
 import {Button} from '../ui/button.js'
 import {Hint} from '../shared/Hint.js'
+import {QueueQuickAddDialog} from './QueueQuickAddDialog.js'
 
 /**
  * What the Downloads screen offers from the top bar: the state of the whole
@@ -28,6 +28,7 @@ export function QueueTopActions(): ReactNode {
 	const retryQueueItem = useAppStore(state => state.retryQueueItem)
 	const inspectorOpen = useAppStore(state => state.queueInspectorOpen)
 	const setInspectorOpen = useAppStore(state => state.setQueueInspectorOpen)
+	const [quickAddOpen, setQuickAddOpen] = useState(false)
 
 	const failed = queue.filter(item => item.status === QUEUE_STATUS.error)
 
@@ -61,7 +62,7 @@ export function QueueTopActions(): ReactNode {
 				<Play data-icon="inline-start" aria-hidden />
 				<span className="max-lg:sr-only">{t('queue.resumeAllTitle')}</span>
 			</Button>
-			<Button type="button" variant="glow" size="sm" onClick={() => replaceHash('url')} data-testid="queue-add-url">
+			<Button type="button" variant="glow" size="sm" onClick={() => setQuickAddOpen(true)} data-testid="queue-add-url">
 				<Plus data-icon="inline-start" aria-hidden />
 				<span className="max-lg:sr-only">{t('queue.addUrl')}</span>
 			</Button>
@@ -70,6 +71,7 @@ export function QueueTopActions(): ReactNode {
 					<PanelRight aria-hidden />
 				</Button>
 			</Hint>
+			<QueueQuickAddDialog open={quickAddOpen} onOpenChange={setQuickAddOpen} />
 		</span>
 	)
 }

@@ -65,4 +65,37 @@ describe('QueueTopActions', () => {
 		expect(useAppStore.getState().queueInspectorOpen).toBe(false)
 		expect(screen.getByTestId('queue-inspector-toggle')).toHaveAttribute('aria-pressed', 'false')
 	})
+
+	// One link into the queue without leaving it. The URL screen is still where a
+	// download is set up in full.
+	it('queues a link from the quick add, and refuses what is not a link', () => {
+		const quickDownload = vi.fn(async (_request: {url: string; entry: string}) => {})
+		useAppStore.setState({quickDownload: quickDownload})
+
+		render(<QueueTopActions />)
+		fireEvent.click(screen.getByTestId('queue-add-url'))
+
+		const field = screen.getByTestId('queue-quick-add-url')
+		fireEvent.change(field, {target: {value: 'not a link'}})
+		expect(screen.getByTestId('queue-quick-add-confirm')).toHaveAttribute('aria-disabled', 'true')
+
+		fireEvent.change(field, {target: {value: 'https://www.youtube.com/watch?v=abc'}})
+		fireEvent.click(screen.getByTestId('queue-quick-add-confirm'))
+
+		expect(quickDownload).toHaveBeenCalledWith({url: 'https://www.youtube.com/watch?v=abc', entry: 'downloads'})
+		expect(screen.queryByTestId('queue-quick-add')).toBeNull()
+	})
+
+	it('closes the quick add without queuing anything', () => {
+		const quickDownload = vi.fn(async (_request: {url: string; entry: string}) => {})
+		useAppStore.setState({quickDownload: quickDownload})
+
+		render(<QueueTopActions />)
+		fireEvent.click(screen.getByTestId('queue-add-url'))
+		fireEvent.change(screen.getByTestId('queue-quick-add-url'), {target: {value: 'https://example.com/video'}})
+		fireEvent.click(screen.getByTestId('queue-quick-add-cancel'))
+
+		expect(quickDownload).not.toHaveBeenCalled()
+		expect(screen.queryByTestId('queue-quick-add')).toBeNull()
+	})
 })

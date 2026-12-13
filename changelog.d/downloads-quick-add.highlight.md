@@ -1,0 +1,1 @@
+**Add a link without leaving Downloads.** The Add URL button on the Downloads screen now opens a small dialog that takes a link and queues it with the profile in force, instead of sending you to the URL screen.
