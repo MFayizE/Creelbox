@@ -545,13 +545,13 @@
 		"pauseAllTitle": "Pause every active download and stop new ones from starting",
 		"pausedBanner": "The queue is paused — waiting items won't start until you resume it",
 		"quickAdd": {
-			"title": "Add a link to the queue",
+			"cancel": "Cancel",
+			"confirm": "Add to queue",
 			"description": "Downloads it with the profile in force. The URL screen is where a download is set up in full.",
-			"urlLabel": "Link",
 			"placeholder": "https://www.youtube.com/watch?v=…",
 			"profileLabel": "Downloads with",
-			"cancel": "Cancel",
-			"confirm": "Add to queue"
+			"title": "Add a link to the queue",
+			"urlLabel": "Link"
 		},
 		"resumeAllTitle": "Resume paused downloads and let the queue keep going",
 		"resumeQueueAction": "Resume queue",
@@ -611,9 +611,9 @@
 		"totalCount_one": "{{count}} total",
 		"totalCount_other": "{{count}} total",
 		"view": {
+			"cards": "Show as cards",
 			"label": "How downloads are shown",
-			"table": "Show as a table",
-			"cards": "Show as cards"
+			"table": "Show as a table"
 		}
 	},
 	"releaseNotes": {
