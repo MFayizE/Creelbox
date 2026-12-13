@@ -1161,6 +1161,48 @@ describe('Explore profile menu', () => {
 	})
 })
 
+// The strip holds several pages. One view is live, so leaving a tab remembers
+// where it was and coming back loads it again.
+describe('Explore pages', () => {
+	const pages = (): HTMLElement[] => within(screen.getByTestId('explore-tab-strip')).getAllByRole('tab')
+
+	it('opens a page on the shelf and comes back to where the first one was', async () => {
+		renderExplore()
+		emitState({url: WATCH_URL, title: 'A video'})
+		await waitFor(() => expect(pages()).toHaveLength(1))
+
+		fireEvent.click(screen.getByTestId('explore-tab-open'))
+
+		// The new page opens on the shelf, and the first one keeps its name.
+		await waitFor(() => expect(screen.getByTestId('explore-home')).toBeInTheDocument())
+		expect(pages()).toHaveLength(2)
+		expect(pages()[0]).toHaveTextContent('A video')
+
+		fireEvent.click(pages()[0])
+
+		await waitFor(() => expect(window.appApi.explore.navigate).toHaveBeenCalledWith({kind: 'address', url: WATCH_URL}))
+	})
+
+	it('closes a page and lands on its neighbour', async () => {
+		renderExplore()
+		emitState({url: WATCH_URL, title: 'A video'})
+		fireEvent.click(await screen.findByTestId('explore-tab-open'))
+		await waitFor(() => expect(pages()).toHaveLength(2))
+
+		fireEvent.click(within(screen.getByTestId('explore-tab-strip')).getAllByRole('button', {name: 'Close this page'})[1])
+
+		await waitFor(() => expect(pages()).toHaveLength(1))
+		expect(pages()[0]).toHaveTextContent('A video')
+	})
+
+	// A lone page has no close button: the browser would have nothing left.
+	it('offers no close on the only page', async () => {
+		renderExplore()
+		await waitFor(() => expect(pages()).toHaveLength(1))
+		expect(within(screen.getByTestId('explore-tab-strip')).queryByRole('button', {name: 'Close this page'})).toBeNull()
+	})
+})
+
 // The drawer reads the page once and lists what it will play, so a page can be
 // taken without right-clicking every card on it.
 describe('Explore page sniffer', () => {

@@ -180,6 +180,12 @@
 			"title": "Detected on page"
 		},
 		"tabLabel": "Explore",
+		"tabs": {
+			"aria": "Open pages",
+			"close": "Close this page",
+			"open": "New page",
+			"untitled": "New page"
+		},
 		"toolbar": {
 			"adBlock": {
 				"accountNote": "YouTube may push back on ad blockers for signed-in accounts.",
