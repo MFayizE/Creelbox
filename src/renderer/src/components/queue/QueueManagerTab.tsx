@@ -18,6 +18,7 @@ import {createQueueManagerState, queueManagerReducer} from './queueManagerState.
 import {filterQueue, queueFiltersAreEmpty} from './queueFiltering.js'
 import {actionButtonDisabled, type QueueSelectedAction} from './queueManagerActions.js'
 import {QueueBatchBar} from './QueueBatchBar.js'
+import {QueueCards} from './QueueCards.js'
 import {QueueManagerToolbar} from './QueueManagerToolbar.js'
 import {QueueSelectionProvider, type QueueSelectionColumn} from './queueSelectionContext.js'
 import {QueueManagerTable} from './QueueManagerTable.js'
@@ -51,6 +52,8 @@ export function QueueManagerTab(): ReactNode {
 	const openItemFolder = useAppStore(state => state.openItemFolder)
 	const resumeAll = useAppStore(state => state.resumeAll)
 	const inspectorOpen = useAppStore(state => state.queueInspectorOpen)
+	const view = useAppStore(state => state.queueView)
+	const setQueueView = useAppStore(state => state.setQueueView)
 	const cancelAll = useAppStore(state => state.cancelAll)
 	const clearCompleted = useAppStore(state => state.clearCompleted)
 	const autoRemoveCompleted = useAppStore(state => state.settings?.common.autoRemoveCompleted ?? false)
@@ -69,6 +72,7 @@ export function QueueManagerTab(): ReactNode {
 	const scrollRef = useRef<HTMLDivElement>(null)
 
 	const filteredQueue = useMemo(() => filterQueue(queue, filters), [filters, queue])
+	const queueIsFiltered = !queueFiltersAreEmpty(filters)
 	// The scheduler-pause flag has no per-item symptom (pending rows simply stay
 	// "Waiting"), so the banner is the only feedback surface — show it while the
 	// queue is globally paused and anything is actually waiting for it.
@@ -288,6 +292,8 @@ export function QueueManagerTab(): ReactNode {
 						filters={filters}
 						columns={table.getAllLeafColumns()}
 						onFiltersChange={filters => dispatch({type: 'set-filters', filters})}
+						view={view}
+						onViewChange={setQueueView}
 						onCancelAll={() => void cancelAll()}
 						onClearCompleted={() => void clearCompleted()}
 						autoRemoveCompleted={autoRemoveCompleted}
@@ -310,29 +316,50 @@ export function QueueManagerTab(): ReactNode {
 					)}
 
 					<QueueSelectionProvider selection={selectionColumn}>
-						<QueueManagerTable
-							t={t}
-							filtered={!queueFiltersAreEmpty(filters)}
-							onResetFilters={() => dispatch({type: 'clear-filters'})}
-							table={table}
-							rows={rows}
-							virtualRows={virtualRows}
-							scrollRef={scrollRef}
-							measureElement={rowVirtualizer.measureElement}
-							topVirtualPadding={topVirtualPadding}
-							bottomVirtualPadding={bottomVirtualPadding}
-							renderedColumnCount={renderedColumnCount}
-							renderedColumnIds={renderedColumnIds}
-							columnWidths={tablePreferences.columnWidths}
-							onColumnWidthsChange={setColumnWidths}
-							onMoveColumn={moveColumn}
-							contextItems={contextItems}
-							expandedIds={expandedIds}
-							selectedIds={selectedIds}
-							interactions={interactions}
-							highlightedId={highlightedId}
-							onContextAction={runSelectedAction}
-						/>
+						{view === 'cards' ? (
+							<QueueCards
+								items={rows.map(row => row.original)}
+								selectedIds={selectedIds}
+								onSelectRow={itemId => dispatchSelection({type: 'replace', id: itemId})}
+								emptyLabel={queueIsFiltered ? t('queue.find.noMatches') : t('queue.empty')}
+								emptyDescription={
+									queueIsFiltered ? (
+										<span className="flex flex-col items-center gap-2">
+											{t('queue.find.noMatchesDescription')}
+											<Button type="button" variant="outline" size="sm" onClick={() => dispatch({type: 'clear-filters'})} data-testid="queue-reset-filters">
+												{t('queue.find.reset')}
+											</Button>
+										</span>
+									) : (
+										t('queue.emptyDescription')
+									)
+								}
+							/>
+						) : (
+							<QueueManagerTable
+								t={t}
+								filtered={queueIsFiltered}
+								onResetFilters={() => dispatch({type: 'clear-filters'})}
+								table={table}
+								rows={rows}
+								virtualRows={virtualRows}
+								scrollRef={scrollRef}
+								measureElement={rowVirtualizer.measureElement}
+								topVirtualPadding={topVirtualPadding}
+								bottomVirtualPadding={bottomVirtualPadding}
+								renderedColumnCount={renderedColumnCount}
+								renderedColumnIds={renderedColumnIds}
+								columnWidths={tablePreferences.columnWidths}
+								onColumnWidthsChange={setColumnWidths}
+								onMoveColumn={moveColumn}
+								contextItems={contextItems}
+								expandedIds={expandedIds}
+								selectedIds={selectedIds}
+								interactions={interactions}
+								highlightedId={highlightedId}
+								onContextAction={runSelectedAction}
+							/>
+						)}
 					</QueueSelectionProvider>
 				</div>
 			</div>

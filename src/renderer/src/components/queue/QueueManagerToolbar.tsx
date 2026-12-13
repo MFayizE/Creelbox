@@ -2,7 +2,7 @@ import type {ReactNode} from 'react'
 import type {Column} from '@tanstack/react-table'
 import type {TFunction} from 'i18next'
 import {cn} from '@renderer/lib/utils.js'
-import {Columns3, RotateCcw, Trash2, X} from 'lucide-react'
+import {Columns3, LayoutGrid, RotateCcw, Rows3, Trash2, X} from 'lucide-react'
 import type {QueueItem} from '@shared/types.js'
 import {Button} from '../ui/button.js'
 import {ButtonGroup} from '../ui/button-group.js'
@@ -18,6 +18,7 @@ const GROUP_LABEL_KEYS = {all: 'queue.statusGroup.all', active: 'queue.statusGro
 import {QueueFindBar} from './QueueFindBar.js'
 import type {QueueTableColumnId} from './queueTablePreferences.js'
 import type {QueueTableFeatures} from './queueTableFeatures.js'
+import type {QueueView} from '../../store/types.js'
 import {Hint} from '../shared/Hint.js'
 import {SectionLabel} from '../shared/SectionLabel.js'
 import {ToggleGroup, ToggleGroupItem} from '../ui/toggle-group.js'
@@ -29,6 +30,8 @@ interface QueueManagerToolbarProps {
 	filters: QueueSearchFilters
 	columns: Column<QueueTableFeatures, QueueItem, unknown>[]
 	onFiltersChange: (filters: Partial<QueueSearchFilters>) => void
+	view: QueueView
+	onViewChange: (view: QueueView) => void
 	onCancelAll: () => void
 	onClearCompleted: () => void
 	autoRemoveCompleted: boolean
@@ -36,7 +39,7 @@ interface QueueManagerToolbarProps {
 	onResetColumns: () => void
 }
 
-export function QueueManagerToolbar({t, queue, selectedCount, filters, columns, onFiltersChange, onCancelAll, onClearCompleted, autoRemoveCompleted, onAutoRemoveCompletedChange, onResetColumns}: QueueManagerToolbarProps): ReactNode {
+export function QueueManagerToolbar({t, queue, selectedCount, filters, columns, onFiltersChange, view, onViewChange, onCancelAll, onClearCompleted, autoRemoveCompleted, onAutoRemoveCompletedChange, onResetColumns}: QueueManagerToolbarProps): ReactNode {
 	const counts = queueGroupCounts(queue)
 	const sites = queueSites(queue)
 
@@ -115,6 +118,24 @@ export function QueueManagerToolbar({t, queue, selectedCount, filters, columns, 
 					    screen's name and count. What is left here empties the queue of
 					    rows rather than driving what is running, so it stays with the
 					    table it acts on. */}
+					{/* Which shape the same downloads are read in. */}
+					<ToggleGroup
+						size="xs"
+						variant="outline"
+						spacing={1}
+						value={[view]}
+						onValueChange={value => {
+							if (value[0] === 'table' || value[0] === 'cards') onViewChange(value[0])
+						}}
+						aria-label={t('queue.view.label')}
+					>
+						<ToggleGroupItem value="table" aria-label={t('queue.view.table')} data-testid="queue-view-table">
+							<Rows3 aria-hidden />
+						</ToggleGroupItem>
+						<ToggleGroupItem value="cards" aria-label={t('queue.view.cards')} data-testid="queue-view-cards">
+							<LayoutGrid aria-hidden />
+						</ToggleGroupItem>
+					</ToggleGroup>
 					<ButtonGroup className="flex-wrap items-center gap-1 rounded-xl border border-border/60 bg-background/25 px-1 py-0.5" aria-label={t('queue.globalActionsLabel')}>
 						<SectionLabel render={<span />} className="px-1">
 							{t('queue.globalActionsLabel')}

@@ -495,8 +495,14 @@ export interface UiSlice {
 	// own table preferences, which are about the table.
 	queueInspectorOpen: boolean
 	setQueueInspectorOpen: (open: boolean) => void
+	// Downloads as a table or as cards. A table compares rows against each
+	// other; a card takes one in on its own, and reads in a narrow window.
+	queueView: QueueView
+	setQueueView: (view: QueueView) => void
 	takeExplorePendingAddress: () => string | null
 }
+
+export type QueueView = 'table' | 'cards'
 
 export interface SystemSlice {
 	initialized: boolean

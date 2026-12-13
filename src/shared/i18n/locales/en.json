@@ -599,7 +599,12 @@
 			"title": "Title"
 		},
 		"totalCount_one": "{{count}} total",
-		"totalCount_other": "{{count}} total"
+		"totalCount_other": "{{count}} total",
+		"view": {
+			"label": "How downloads are shown",
+			"table": "Show as a table",
+			"cards": "Show as cards"
+		}
 	},
 	"releaseNotes": {
 		"continue": "Continue",

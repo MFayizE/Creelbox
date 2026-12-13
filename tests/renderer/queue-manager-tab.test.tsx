@@ -104,7 +104,9 @@ beforeEach(() => {
 	const api = buildMockAppApi()
 	vi.mocked(api.dialog.chooseFolder).mockResolvedValue(ok({path: '/archive'}))
 	window.appApi = api
-	useAppStore.setState({queue: [], queueFocus: null, ...actions})
+	// The store is one object for the whole run: a view or a panel left switched
+	// by one test is still switched for the next.
+	useAppStore.setState({queue: [], queueFocus: null, queueView: 'table', queueInspectorOpen: true, ...actions})
 })
 
 afterEach(() => {
@@ -1094,6 +1096,48 @@ describe('QueueManagerTab', () => {
 	})
 
 	// The bar is not on screen until something is ticked, and says how much.
+	// The same downloads, read as cards rather than a table.
+	it('reads the queue as cards when asked, and back again', () => {
+		useAppStore.setState({queue: [makeItem({id: 'one', title: 'A video', status: 'running', progressPercent: 42})]})
+
+		render(<QueueManagerTab />)
+		expect(screen.getByTestId('queue-manager-row-one')).toBeInTheDocument()
+
+		fireEvent.click(screen.getByTestId('queue-view-cards'))
+		expect(screen.getByTestId('queue-card-one')).toBeInTheDocument()
+		expect(screen.queryByTestId('queue-manager-row-one')).toBeNull()
+
+		fireEvent.click(screen.getByTestId('queue-view-table'))
+		expect(screen.getByTestId('queue-manager-row-one')).toBeInTheDocument()
+	})
+
+	it('keeps the ticks, the actions and the filters working on cards', () => {
+		useAppStore.setState({queue: [makeItem({id: 'broken', title: 'Broken video', status: 'error'}), makeItem({id: 'other', title: 'Other video', status: 'done'})], queueView: 'cards'})
+
+		render(<QueueManagerTab />)
+
+		expect(screen.getByTestId('queue-card-broken')).toHaveAttribute('data-status', 'error')
+		expect(screen.getByTestId('queue-row-retry-broken')).toBeInTheDocument()
+
+		fireEvent.click(screen.getByTestId('queue-select-broken'))
+		expect(screen.getByTestId('queue-batch-count')).toHaveTextContent('1 selected')
+
+		fireEvent.change(screen.getByTestId('queue-search'), {target: {value: 'other'}})
+		expect(screen.queryByTestId('queue-card-broken')).toBeNull()
+		expect(screen.getByTestId('queue-card-other')).toBeInTheDocument()
+	})
+
+	it('says nothing matched on cards too, and offers the way back', () => {
+		useAppStore.setState({queue: [makeItem({id: 'one', title: 'A video', status: 'done'})], queueView: 'cards'})
+
+		render(<QueueManagerTab />)
+		fireEvent.change(screen.getByTestId('queue-search'), {target: {value: 'nothing here'}})
+
+		expect(screen.getByTestId('queue-cards-empty')).toHaveTextContent('No downloads match your filters')
+		fireEvent.click(screen.getByTestId('queue-reset-filters'))
+		expect(screen.getByTestId('queue-card-one')).toBeInTheDocument()
+	})
+
 	// The row offers the one thing its own state calls for, then copy and remove.
 	it('offers each row the action its state calls for', () => {
 		useAppStore.setState({
