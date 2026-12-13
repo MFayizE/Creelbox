@@ -15,12 +15,18 @@ export function ExploreTabStrip({tabs, activeId, onSelect, onClose, onOpen}: {ta
 		<div role="tablist" aria-label={t('explore.tabs.aria')} className="flex min-w-0 items-end gap-1 overflow-x-auto" data-testid="explore-tab-strip">
 			{tabs.map(tab => {
 				const active = tab.id === activeId
+				// A button does not shrink on its own, so a long page name would run
+				// past the tab and over its neighbour: this one may shrink, and the
+				// tab clips whatever is still too wide.
 				return (
 					<span
 						key={tab.id}
-						className={cn('group/tab flex h-8 max-w-[14rem] min-w-0 shrink-0 items-center gap-1.5 rounded-t-deck-control border border-b-0 px-3 text-deck-meta font-semibold transition-colors', active ? 'border-border bg-card text-foreground' : 'border-transparent text-muted-foreground hover:bg-secondary')}
+						className={cn(
+							'group/tab flex h-8 max-w-[14rem] min-w-0 shrink-0 items-center gap-1.5 overflow-hidden rounded-t-deck-control border border-b-0 px-3 text-deck-meta font-semibold transition-colors',
+							active ? 'border-border bg-card text-foreground' : 'border-transparent text-muted-foreground hover:bg-secondary'
+						)}
 					>
-						<Button type="button" variant="ghost" size="sm" role="tab" aria-selected={active} onClick={() => onSelect(tab.id)} className="h-auto min-w-0 gap-1.5 p-0 text-deck-meta font-semibold" data-testid={`explore-tab-${tab.id}`}>
+						<Button type="button" variant="ghost" size="sm" role="tab" aria-selected={active} onClick={() => onSelect(tab.id)} className="h-auto min-w-0 shrink gap-1.5 p-0 text-deck-meta font-semibold" data-testid={`explore-tab-${tab.id}`}>
 							<span className="size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
 							<span className="min-w-0 truncate">{tab.title === '' ? t('explore.tabs.untitled') : tab.title}</span>
 						</Button>

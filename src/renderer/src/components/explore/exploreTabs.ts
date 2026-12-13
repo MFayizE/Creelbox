@@ -26,3 +26,17 @@ export function tabAfterClose(tabs: readonly ExplorePageTab[], closingId: string
 	const next = left[Math.min(index, left.length - 1)]
 	return {tabs: left, activeId: next?.id ?? left[0]?.id ?? activeId}
 }
+
+/**
+ * Arriving at a tab. The page it remembers is the one to load; a tab that
+ * remembers nothing -- one never used, or closed back onto -- goes to the shelf
+ * rather than leaving whoever was on screen before it under the new tab's name.
+ *
+ * Pure, so the caller navigates: a state updater can run twice.
+ */
+export function tabArrival(tabs: readonly ExplorePageTab[], id: string): {tabs: ExplorePageTab[]; load: string | null} {
+	const target = tabs.find(tab => tab.id === id)
+	if (!target || target.atHome) return {tabs: [...tabs], load: null}
+	if (target.url === '') return {tabs: tabs.map(tab => (tab.id === id ? {...tab, atHome: true} : tab)), load: null}
+	return {tabs: [...tabs], load: target.url}
+}
