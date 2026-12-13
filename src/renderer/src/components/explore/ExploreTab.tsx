@@ -22,6 +22,8 @@ import {ExploreToolbar, type ExploreProfileMenuActions} from './ExploreToolbar.j
 import {ExploreViewport} from './ExploreViewport.js'
 import {ExploreHome} from './ExploreHome.js'
 import {ExploreSniffer} from './ExploreSniffer.js'
+import {ExploreTabStrip} from './ExploreTabStrip.js'
+import {newExploreTab, tabAfterClose, type ExplorePageTab} from './exploreTabs.js'
 
 const NO_PAGE: ExploreViewState = {url: '', title: '', canGoBack: false, canGoForward: false, loading: false, signedIn: false, error: null, adBlock: 'off', adBlockCount: 0}
 
@@ -62,8 +64,55 @@ function ExploreBrowser({onEditProfile, onNewProfile, onManageProfiles}: Explore
 	const setExploreFocusMode = useAppStore(s => s.setExploreFocusMode)
 	// The page's own mute lives for the session, like a browser tab's.
 	const [muted, setMuted] = useState(false)
-	// Explore opens on its own shelf, and the Home button comes back to it.
-	const [atHome, setAtHome] = useState(false)
+	// The pages Explore has open. The browser holds one live view, so the page
+	// you are on is the live one and the rest are remembered by address: coming
+	// back to a tab loads it again.
+	// Explore opens where it left off, so the first page is a page. A tab opened
+	// afterwards starts on the shelf, as a browser's new tab does.
+	const [tabs, setTabs] = useState<ExplorePageTab[]>(() => [{...newExploreTab(), atHome: false}])
+	const [activeTabId, setActiveTabId] = useState(() => tabs[0]?.id ?? '')
+	const activeTab = tabs.find(tab => tab.id === activeTabId) ?? tabs[0]
+	const atHome = activeTab?.atHome ?? true
+	const setAtHome = (next: boolean): void => {
+		setTabs(current => current.map(tab => (tab.id === activeTabId ? {...tab, atHome: next} : tab)))
+	}
+
+	// The page you are on is the live one, so the strip reads its name from the
+	// view rather than from a copy kept in step with it. A tab only remembers
+	// where it was once you leave it.
+	const strip = tabs.map(tab => (tab.id === activeTabId ? {...tab, title: atHome ? '' : state.title, url: atHome ? '' : state.url} : tab))
+	const remembered = (current: ExplorePageTab[]): ExplorePageTab[] => current.map(tab => (tab.id === activeTabId ? {...tab, title: state.title, url: state.url} : tab))
+
+	function openTab(): void {
+		const tab = newExploreTab()
+		setTabs(current => [...remembered(current), tab])
+		setActiveTabId(tab.id)
+		clearExploreSniff()
+	}
+
+	function selectTab(id: string): void {
+		if (id === activeTabId) return
+		const target = tabs.find(tab => tab.id === id)
+		setTabs(remembered)
+		setActiveTabId(id)
+		clearExploreSniff()
+		// A remembered page comes back by loading it again; a tab left on the
+		// shelf stays on the shelf.
+		if (target && !target.atHome && target.url !== '') void navigate({kind: 'address', url: target.url})
+	}
+
+	function closeTab(id: string): void {
+		const next = tabAfterClose(tabs, id, activeTabId)
+		if (next.activeId === activeTabId) {
+			setTabs(next.tabs)
+			return
+		}
+		const target = next.tabs.find(tab => tab.id === next.activeId)
+		setTabs(next.tabs)
+		setActiveTabId(next.activeId)
+		clearExploreSniff()
+		if (target && !target.atHome && target.url !== '') void navigate({kind: 'address', url: target.url})
+	}
 	const sniff = useAppStore(s => s.exploreSniff)
 	const snifferOpen = useAppStore(s => s.exploreSniffOpen)
 	const setExploreSniffOpen = useAppStore(s => s.setExploreSniffOpen)
@@ -126,6 +175,7 @@ function ExploreBrowser({onEditProfile, onNewProfile, onManageProfiles}: Explore
 		<Card variant="glass" size="sm" className="@container min-h-0 flex-1 px-3" data-testid="explore-tab">
 			{nudgeMode ? <ExploreModeNudge mode={nudgeMode} onUseExplore={() => void setCookiesMode('explore')} onDismiss={() => void dismissExploreModeNudge(nudgeMode)} /> : null}
 			{!nudgeMode && linkCalloutPending ? <ExploreLinkCallout onDismiss={() => void dismissExploreLinkCallout()} /> : null}
+			<ExploreTabStrip tabs={strip} activeId={activeTabId} onSelect={selectTab} onClose={closeTab} onOpen={openTab} />
 			<ExploreToolbar
 				state={state}
 				pointerEntries={pointerEntries}
