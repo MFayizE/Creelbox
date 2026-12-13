@@ -20,6 +20,7 @@ import {useProfileDisplayName} from '@renderer/lib/profileName.js'
 import {buildDownloadProfileActionModel} from '../wizard/downloadProfileActions.js'
 import {ExploreToolbar, type ExploreProfileMenuActions} from './ExploreToolbar.js'
 import {ExploreViewport} from './ExploreViewport.js'
+import {ExploreHome} from './ExploreHome.js'
 
 const NO_PAGE: ExploreViewState = {url: '', title: '', canGoBack: false, canGoForward: false, loading: false, signedIn: false, error: null, adBlock: 'off', adBlockCount: 0}
 
@@ -60,6 +61,8 @@ function ExploreBrowser({onEditProfile, onNewProfile, onManageProfiles}: Explore
 	const setExploreFocusMode = useAppStore(s => s.setExploreFocusMode)
 	// The page's own mute lives for the session, like a browser tab's.
 	const [muted, setMuted] = useState(false)
+	// Explore opens on its own shelf, and the Home button comes back to it.
+	const [atHome, setAtHome] = useState(false)
 
 	// Escape leaves cinema focus, the way it leaves anything else that took the
 	// screen. Bound while focus is on, so it never swallows Escape otherwise.
@@ -117,7 +120,16 @@ function ExploreBrowser({onEditProfile, onNewProfile, onManageProfiles}: Explore
 				listKind={videoListKind(state.url)}
 				profiles={profiles}
 				profileMenu={{onPickProfile: ref => void setActiveDownloadProfile(ref), onEditProfile, onNewProfile, onManageProfiles}}
-				onNavigate={navigate}
+				onNavigate={command => {
+					// Home is a page of ours, not an address: it takes the viewport's
+					// place. Anything else leaves it and goes to the web.
+					if (command.kind === 'home') {
+						setAtHome(true)
+						return
+					}
+					setAtHome(false)
+					void navigate(command)
+				}}
 				searchEngine={searchEngine}
 				onSubmitAddress={submitAddress}
 				onAddressEdit={() => setAddressHint(null)}
@@ -142,7 +154,19 @@ function ExploreBrowser({onEditProfile, onNewProfile, onManageProfiles}: Explore
 			/>
 			{addressHint ? <ExploreAddressHint hint={addressHint} onDismiss={() => setAddressHint(null)} /> : null}
 			<ExploreAddressHintLive hint={addressHint} />
-			<ExploreViewport error={state.error} onRetry={() => navigate({kind: 'reload'})} onOpenSettings={() => replaceHash('settings')} />
+			{/* Home takes the viewport's place rather than covering it: unmounting
+			    the viewport is what hides the native view, so the page underneath is
+			    never left running behind a page of ours. */}
+			{atHome ? (
+				<ExploreHome
+					onOpen={entry => {
+						setAtHome(false)
+						void navigate({kind: 'address', url: entry.url})
+					}}
+				/>
+			) : (
+				<ExploreViewport error={state.error} onRetry={() => navigate({kind: 'reload'})} onOpenSettings={() => replaceHash('settings')} />
+			)}
 		</Card>
 	)
 }
