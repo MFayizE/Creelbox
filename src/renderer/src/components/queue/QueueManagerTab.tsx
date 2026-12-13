@@ -267,7 +267,6 @@ export function QueueManagerTab(): ReactNode {
 		return () => window.clearTimeout(timeout)
 	}, [highlightedId])
 
-	const selectedCount = selectedItems.length
 	const visibleColumns = table.getVisibleLeafColumns()
 	const renderedColumnIds = visibleColumns
 		.map(column => column.id)
@@ -288,7 +287,6 @@ export function QueueManagerTab(): ReactNode {
 					<QueueManagerToolbar
 						t={t}
 						queue={queue}
-						selectedCount={selectedCount}
 						filters={filters}
 						columns={table.getAllLeafColumns()}
 						onFiltersChange={filters => dispatch({type: 'set-filters', filters})}

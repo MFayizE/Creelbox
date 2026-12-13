@@ -23,7 +23,6 @@ import {ToggleGroup, ToggleGroupItem} from '../ui/toggle-group.js'
 interface QueueManagerToolbarProps {
 	t: TFunction
 	queue: QueueItem[]
-	selectedCount: number
 	filters: QueueSearchFilters
 	columns: Column<QueueTableFeatures, QueueItem, unknown>[]
 	onFiltersChange: (filters: Partial<QueueSearchFilters>) => void
@@ -38,7 +37,7 @@ interface QueueManagerToolbarProps {
 	onResetColumns: () => void
 }
 
-export function QueueManagerToolbar({t, queue, selectedCount, filters, columns, onFiltersChange, view, onViewChange, sort, onSortChange, onCancelAll, onClearCompleted, autoRemoveCompleted, onAutoRemoveCompletedChange, onResetColumns}: QueueManagerToolbarProps): ReactNode {
+export function QueueManagerToolbar({t, queue, filters, columns, onFiltersChange, view, onViewChange, sort, onSortChange, onCancelAll, onClearCompleted, autoRemoveCompleted, onAutoRemoveCompletedChange, onResetColumns}: QueueManagerToolbarProps): ReactNode {
 	const counts = queueGroupCounts(queue)
 	const sites = queueSites(queue)
 
@@ -49,16 +48,10 @@ export function QueueManagerToolbar({t, queue, selectedCount, filters, columns, 
 			    their own, is what made the queue read as two headers stacked on
 			    one another. What is left is one quiet line: what is selected,
 			    and what can be done to it. */}
-			{/* What is selected, said plainly. What can be done to it now lives in
-			    the bar that appears when something is -- not greyed out here,
-			    waiting for a selection the reader has not made. */}
-			<div className="flex flex-wrap items-center justify-between gap-3">
-				<p className="text-caption text-subtle-foreground" data-testid="queue-selection-summary">
-					{t('queue.selectionSummary', {selected: selectedCount, total: queue.length})}
-				</p>
-			</div>
-
-			<div className="flex flex-wrap items-center justify-between gap-2 py-3">
+			{/* Inset from the card's edge, as the sheet insets its queue pane. The
+			    count and what is selected are said in the top bar and in the
+			    selection bar; a third line here only repeated them. */}
+			<div className="flex flex-wrap items-center justify-between gap-2 px-3 py-3">
 				<ToggleGroup
 					size="xs"
 					variant="outline"

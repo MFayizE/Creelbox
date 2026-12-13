@@ -270,7 +270,13 @@ export function useQueueManagerColumns({expandedIds, onToggleExpanded, onCancelP
 				// What a single row is usually for, without ticking it first. Last, as
 				// the prototype has it, and a column like any other: it can be hidden,
 				// moved and resized.
-				columnHelper.display({id: 'actions', header: () => <span className="block text-end">{t('queue.table.actions')}</span>, cell: info => <QueueRowActions item={info.row.original} />})
+				columnHelper.display({
+					id: 'actions',
+					// normal-case: the head cell uppercases, and the other headers escape
+					// it only because a button does not inherit text-transform.
+					header: () => <span className="block text-end normal-case">{t('queue.table.actions')}</span>,
+					cell: info => <QueueRowActions item={info.row.original} />
+				})
 			]),
 		[expandedIds, heldProbes, onCancelProbing, onToggleExpanded, schedulerPaused, siteCooldowns, t]
 	)

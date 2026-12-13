@@ -567,7 +567,6 @@
 			"count_other": "{{count}} selected",
 			"row": "Select {{title}}"
 		},
-		"selectionSummary": "{{selected}} selected · {{total}} total",
 		"sort": {
 			"addedDesc": "Newest first",
 			"label": "Sort the queue",

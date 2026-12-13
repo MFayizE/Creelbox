@@ -459,7 +459,7 @@ describe('QueueManagerTab', () => {
 
 		render(<QueueManagerTab />)
 
-		expect(screen.getByTestId('queue-selection-summary')).toHaveTextContent('5000 total')
+		expect(screen.getByTestId('queue-manager-panel')).toBeInTheDocument()
 		expect(screen.getAllByTestId(/^queue-manager-row-/)).toHaveLength(12)
 		expect(screen.getByTestId('queue-manager-row-item-5000')).toBeInTheDocument()
 		expect(screen.queryByTestId('queue-manager-row-item-4988')).not.toBeInTheDocument()
@@ -693,7 +693,6 @@ describe('QueueManagerTab', () => {
 
 	it('uses localized Queue Manager chrome and artifact labels', () => {
 		i18next.addResource('en', 'translation', 'queue.statusGroup.all', 'Everything')
-		i18next.addResource('en', 'translation', 'queue.selectionSummary', '{{selected}} chosen · {{total}} queued')
 		i18next.addResource('en', 'translation', 'queue.table.sortBy', 'Order by {{label}}')
 		i18next.addResource('en', 'translation', 'queue.table.showArtifactsFor', 'Reveal artifacts for {{title}}')
 		i18next.addResource('en', 'translation', 'queue.artifact.media', 'Video file')
@@ -702,7 +701,6 @@ describe('QueueManagerTab', () => {
 
 		render(<QueueManagerTab />)
 
-		expect(screen.getByTestId('queue-selection-summary')).toHaveTextContent('0 chosen · 1 queued')
 		expect(screen.getByTestId('queue-filter-all')).toHaveTextContent('Everything')
 		expect(screen.getByRole('button', {name: 'Order by Title'})).toBeInTheDocument()
 		fireEvent.click(screen.getByRole('button', {name: 'Reveal artifacts for Finished video'}))
@@ -718,7 +716,7 @@ describe('QueueManagerTab', () => {
 		fireEvent.click(screen.getByTestId('queue-batch-pause'))
 
 		expect(actions.applyQueueSelectionAction).toHaveBeenCalledWith('pause', ['pending'])
-		expect(screen.getByTestId('queue-selection-summary')).toHaveTextContent('1 selected')
+		expect(screen.getByTestId('queue-batch-count')).toHaveTextContent('1 selected')
 	})
 
 	// The actions are named now rather than icon-only: they appear only when
@@ -752,12 +750,12 @@ describe('QueueManagerTab', () => {
 
 		render(<QueueManagerTab />)
 		fireEvent.click(screen.getByTestId('queue-manager-row-done'))
-		expect(screen.getByTestId('queue-selection-summary')).toHaveTextContent('1 selected')
+		expect(screen.getByTestId('queue-batch-count')).toHaveTextContent('1 selected')
 
 		useAppStore.setState({queue: []})
 
-		await waitFor(() => expect(screen.getByTestId('queue-selection-summary')).toHaveTextContent('0 selected'))
-		expect(screen.getByTestId('queue-selection-summary')).toHaveTextContent('0 total')
+		// Nothing ticked, so the bar that counts it is gone with the rows.
+		await waitFor(() => expect(screen.queryByTestId('queue-batch-bar')).toBeNull())
 	})
 
 	it('supports keyboard row selection with Space', () => {
@@ -768,7 +766,7 @@ describe('QueueManagerTab', () => {
 		row.focus()
 		fireEvent.keyDown(row, {key: ' '})
 
-		expect(screen.getByTestId('queue-selection-summary')).toHaveTextContent('1 selected')
+		expect(screen.getByTestId('queue-batch-count')).toHaveTextContent('1 selected')
 	})
 
 	it('supports keyboard row selection with Enter', () => {
@@ -779,7 +777,7 @@ describe('QueueManagerTab', () => {
 		row.focus()
 		fireEvent.keyDown(row, {key: 'Enter'})
 
-		expect(screen.getByTestId('queue-selection-summary')).toHaveTextContent('1 selected')
+		expect(screen.getByTestId('queue-batch-count')).toHaveTextContent('1 selected')
 	})
 
 	it('plain-clicking a row replaces the previous row selection', () => {
@@ -792,7 +790,7 @@ describe('QueueManagerTab', () => {
 		expect(screen.getByTestId('queue-manager-row-first')).not.toHaveAttribute('aria-selected', 'true')
 		expect(screen.getByTestId('queue-manager-row-second')).toHaveAttribute('aria-selected', 'true')
 		expect(screen.getByTestId('queue-manager-row-second')).toHaveClass('queue-manager-row-selected')
-		expect(screen.getByTestId('queue-selection-summary')).toHaveTextContent('1 selected')
+		expect(screen.getByTestId('queue-batch-count')).toHaveTextContent('1 selected')
 	})
 
 	it('Ctrl-click toggles a row while preserving the rest of the selection', () => {
