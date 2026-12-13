@@ -102,6 +102,8 @@ export function createQueueSlice(set: SetState, get: GetState): QueueSlice {
 		schedulerPaused: false,
 		isSubmittingToQueue: false,
 		queueFocus: null,
+		// Filled by the transfer feed (queue:event:transfer), never by a command.
+		queueTransfers: {},
 
 		// "+ Queue" → normal lane: respects cap=1, waits for the active slot.
 		// "Pull it!" → priority lane: spawns alongside running normal items,

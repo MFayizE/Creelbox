@@ -35,6 +35,7 @@ import type {
 	QueueLane,
 	QueueSnapshotPayload,
 	QueueSchedulerEventPayload,
+	QueueTransferEventPayload,
 	StartDownloadInput,
 	StartDownloadOutput,
 	StatusEvent,
@@ -142,6 +143,10 @@ export interface AppApi {
 			onUpdated(listener: (event: {item: QueueItem}) => void): () => void
 			onRemoved(listener: (event: {itemId: string}) => void): () => void
 			onScheduler(listener: (event: QueueSchedulerEventPayload) => void): () => void
+			// Transfer rates for the running rows, whole on every event: a row that
+			// stopped reporting is absent, so a reading never freezes. See
+			// QueueTransferBridge.
+			onTransfer(listener: (event: QueueTransferEventPayload) => void): () => void
 		}
 	}
 	// Link intake runs in main. `requestId` names each call; the outcomes it

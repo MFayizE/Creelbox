@@ -74,7 +74,14 @@ function buildMockApi(settingsOverrides: Record<string, unknown> = {}, probeResu
 				clearCompleted: vi.fn().mockResolvedValue({ok: true, data: undefined}),
 				remove: vi.fn().mockResolvedValue({ok: true, data: undefined})
 			},
-			events: {onSnapshot: vi.fn().mockReturnValue(() => undefined), onAdded: vi.fn().mockReturnValue(() => undefined), onUpdated: vi.fn().mockReturnValue(() => undefined), onRemoved: vi.fn().mockReturnValue(() => undefined), onScheduler: vi.fn().mockReturnValue(() => undefined)}
+			events: {
+				onSnapshot: vi.fn().mockReturnValue(() => undefined),
+				onAdded: vi.fn().mockReturnValue(() => undefined),
+				onUpdated: vi.fn().mockReturnValue(() => undefined),
+				onRemoved: vi.fn().mockReturnValue(() => undefined),
+				onScheduler: vi.fn().mockReturnValue(() => undefined),
+				onTransfer: vi.fn().mockReturnValue(() => undefined)
+			}
 		},
 		siteRequests: {
 			getCooldowns: vi.fn().mockResolvedValue({ok: true, data: []}),

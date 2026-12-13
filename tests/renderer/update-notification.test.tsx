@@ -46,7 +46,14 @@ function makeApi(overrides: {onUpdateAvailable?: (listener: UpdateListener) => (
 				clearCompleted: vi.fn().mockResolvedValue({ok: true, data: undefined}),
 				remove: vi.fn().mockResolvedValue({ok: true, data: undefined})
 			},
-			events: {onSnapshot: vi.fn().mockReturnValue(() => undefined), onAdded: vi.fn().mockReturnValue(() => undefined), onUpdated: vi.fn().mockReturnValue(() => undefined), onRemoved: vi.fn().mockReturnValue(() => undefined), onScheduler: vi.fn().mockReturnValue(() => undefined)}
+			events: {
+				onSnapshot: vi.fn().mockReturnValue(() => undefined),
+				onAdded: vi.fn().mockReturnValue(() => undefined),
+				onUpdated: vi.fn().mockReturnValue(() => undefined),
+				onRemoved: vi.fn().mockReturnValue(() => undefined),
+				onScheduler: vi.fn().mockReturnValue(() => undefined),
+				onTransfer: vi.fn().mockReturnValue(() => undefined)
+			}
 		},
 		explore: {
 			navigate: vi.fn().mockResolvedValue(ok(undefined)),
