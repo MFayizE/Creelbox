@@ -15,11 +15,11 @@ function Progress({className, children, value, ...props}: ProgressPrimitive.Root
 }
 
 function ProgressTrack({className, ...props}: ProgressPrimitive.Track.Props): ReactNode {
-	return <ProgressPrimitive.Track className={cn('relative flex h-1 w-full items-center overflow-x-hidden rounded-full bg-foreground/10', className)} data-slot="progress-track" {...props} />
+	return <ProgressPrimitive.Track className={cn('relative flex h-1 w-full items-center overflow-x-hidden rounded-full bg-secondary', className)} data-slot="progress-track" {...props} />
 }
 
 function ProgressIndicator({className, ...props}: ProgressPrimitive.Indicator.Props): ReactNode {
-	return <ProgressPrimitive.Indicator data-slot="progress-indicator" className={cn('h-full bg-primary transition-all', className)} {...props} />
+	return <ProgressPrimitive.Indicator data-slot="progress-indicator" className={cn('h-full rounded-full bg-linear-to-r from-[#16A34A] to-primary transition-all', className)} {...props} />
 }
 
 function ProgressLabel({className, ...props}: ProgressPrimitive.Label.Props): ReactNode {
