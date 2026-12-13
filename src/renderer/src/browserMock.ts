@@ -1,7 +1,7 @@
 import type {AppApi} from '@shared/api.js'
-import {isYouTubeHostname} from '@shared/sites/youtubeHost.js'
 import type {AppSettings, DependencyDiagnostic, DependencyId, ProbeProgressEvent, ProgressEvent, QueueActionSkippedItem, QueueItem, QueueOutputTargetChangeItemResult, QueueSchedulerEventPayload, QueueSnapshotPayload, StatusEvent, UpdateAvailablePayload, WarmUpOutput, WarmupProgressEvent} from '@shared/types.js'
-import {QUEUE_STATUS, STATUS_KEY, YT_DLP_ERROR_KINDS, type YtDlpErrorKind} from '@shared/schemas.js'
+import {QUEUE_STATUS, STATUS_KEY} from '@shared/schemas.js'
+import {looksLikeUrl, mockPlaylistItemCount, mockProbeErrorKind, shouldMockPlaylistProbe} from './dev/browserMockUrls.js'
 import {admitAgainstLive, canApplyQueueActionToItem} from '@shared/queueActions.js'
 import {illegalTransition, transition, type QueueEvent} from '@shared/queueTransition.js'
 import type {Result} from '@shared/result.js'
@@ -56,51 +56,6 @@ function readBrowserMockScenario(): BrowserMockScenario {
 		return getScenario(readScenarioIdFromUrl(window.location))
 	} catch {
 		return getScenario(null)
-	}
-}
-
-function looksLikeUrl(input: string): boolean {
-	try {
-		const u = new URL(input)
-		return u.protocol === 'http:' || u.protocol === 'https:'
-	} catch {
-		return false
-	}
-}
-
-function shouldMockPlaylistProbe(input: {url: string; playlistMode?: 'auto' | 'video' | 'playlist'}): boolean {
-	if (input.playlistMode === 'playlist') return true
-	if (input.playlistMode === 'video') return false
-	try {
-		const url = new URL(input.url)
-		const host = url.hostname.toLowerCase().replace(/^www\./, '')
-		if (url.searchParams.get('playlist') === '1') return true
-		if (isYouTubeHostname(host)) {
-			if (url.pathname.startsWith('/playlist')) return true
-			if (!url.searchParams.has('v') && url.searchParams.has('list')) return true
-		}
-		return false
-	} catch {
-		return false
-	}
-}
-
-function mockPlaylistItemCount(url: string): number {
-	try {
-		const raw = new URL(url).searchParams.get('items')
-		const parsed = Number(raw)
-		return Number.isInteger(parsed) && parsed > 0 ? parsed : 12
-	} catch {
-		return 12
-	}
-}
-
-function mockProbeErrorKind(url: string): YtDlpErrorKind | null {
-	try {
-		const raw = new URL(url).searchParams.get('mockProbeError')
-		return raw !== null && (YT_DLP_ERROR_KINDS as readonly string[]).includes(raw) ? (raw as YtDlpErrorKind) : null
-	} catch {
-		return null
 	}
 }
 
@@ -707,6 +662,13 @@ export function installBrowserMock(): void {
 						done.push(item.id)
 					}
 					return Promise.resolve({ok: true, data: {scheduler: 'paused', done, failed: []}} as const)
+				},
+				// Enough lines to read like a real run, so the Logs tab can be built
+				// and looked at without Electron.
+				getLog: ({itemId}: {itemId: string}) => {
+					const item = queueItems.find(candidate => candidate.id === itemId)
+					if (!item) return Promise.resolve({ok: true, data: []} as const)
+					return Promise.resolve({ok: true, data: [`[creelbox] Resolving ${item.url}`, `[profile]  ${item.formatLabel} -> ${item.outputDir}`, ...(item.status === QUEUE_STATUS.error ? ['[ERROR]    the site refused the download'] : [`[download] ${Math.round(item.progressPercent)}% of this video`])]} as const)
 				},
 				resumeAll: () => {
 					mockSchedulerPaused = false

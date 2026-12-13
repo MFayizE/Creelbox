@@ -124,6 +124,9 @@ export interface AppApi {
 			resume(input: {itemId: string}): Promise<Result<void>>
 			cancel(input: {itemId: string | null}): Promise<Result<void>>
 			retry(input: {itemId: string}): Promise<Result<void>>
+			// What the row's current run has said so far, oldest line first. Empty
+			// for a row that has not run in this session: the log is not persisted.
+			getLog(input: {itemId: string}): Promise<Result<string[]>>
 			clearCompleted(): Promise<Result<void>>
 			remove(input: {itemId: string}): Promise<Result<void>>
 			// Atomic probe-stage swap: replaces a live placeholder (probing or

@@ -4,6 +4,7 @@ import {queueLaneSchema, queueSelectionActionSchema} from '@shared/schemas.js'
 import {queueArraySchema} from '@shared/queueItemSchema.js'
 import {ok} from '@shared/result.js'
 import type {QueueService} from '@main/services/QueueService.js'
+import type {QueueJobLog} from '@main/services/download/queueJobLog.js'
 import type {ProbeService} from '@main/services/ProbeService.js'
 import {titleBackfillProbe} from '@main/services/download/titleBackfillProbe.js'
 import {handle, handleRaw, toUnknownFailure} from './utils.js'
@@ -15,7 +16,7 @@ const applySelectionActionInputSchema = z.object({action: queueSelectionActionSc
 const changeOutputTargetInputSchema = z.object({itemIds: z.array(z.string()), outputDir: z.string().refine(dir => dir.trim().length > 0)})
 const replaceProbingInputSchema = z.object({itemId: z.string().min(1), items: queueArraySchema})
 
-export function registerQueueHandlers(queueService: QueueService, probeService: ProbeService): void {
+export function registerQueueHandlers(queueService: QueueService, probeService: ProbeService, jobLog: QueueJobLog): void {
 	// A probing item's cancellation aborts exactly its own probe — never the
 	// wizard's in-flight probe (keyed owners in ProbeService).
 	queueService.onProbeAbort(itemId => probeService.cancelProbe(itemId))
@@ -84,6 +85,13 @@ export function registerQueueHandlers(queueService: QueueService, probeService: 
 		} catch (err) {
 			return toUnknownFailure(err)
 		}
+	})
+
+	// Read on demand rather than streamed: a log is looked at when something has
+	// gone wrong, which is rare, and the lines are already in memory.
+	handle(IPC_CHANNELS.queueCmdGetLog, itemIdSchema, ({itemId}) => {
+		const item = queueService.snapshot().find(candidate => candidate.id === itemId)
+		return Promise.resolve(ok(jobLog.read(item?.lastJobId)))
 	})
 
 	handleRaw(IPC_CHANNELS.queueCmdGetSnapshot, () => {

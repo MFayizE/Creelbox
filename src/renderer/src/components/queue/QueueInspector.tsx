@@ -11,6 +11,7 @@ import {KeyValue, KeyValueList} from '../console/KeyValue.js'
 import {StatePill, type StateTone} from '../console/StatePill.js'
 import {useCopyFeedback} from '../shared/useCopyFeedback.js'
 import {formatLocalizedError, useAppStore} from '../../store/useAppStore.js'
+import {QueueInspectorLogs} from './QueueInspectorLogs.js'
 import {QUEUE_STATUS_LABEL_KEYS} from './queueManagerActions.js'
 import {humanSize} from '@shared/format.js'
 import {requestedSubtitles} from '@shared/subtitleTracks.js'
@@ -48,7 +49,7 @@ function sponsorBlockSummary(item: QueueItem, off: string): string | null {
 // snapshot does not carry says so rather than showing a plausible blank.
 export function QueueInspector({item, onRemove}: {item: QueueItem | null; onRemove?: (item: QueueItem) => void}): ReactNode {
 	const {t} = useTranslation()
-	const [tab, setTab] = useState<'details' | 'files'>('details')
+	const [tab, setTab] = useState<'details' | 'files' | 'logs'>('details')
 	const openItemFolder = useAppStore(state => state.openItemFolder)
 	const retryQueueItem = useAppStore(state => state.retryQueueItem)
 	const {copied, markCopied} = useCopyFeedback(COPIED_MS)
@@ -117,7 +118,7 @@ export function QueueInspector({item, onRemove}: {item: QueueItem | null; onRemo
 				value={[tab]}
 				onValueChange={next => {
 					const picked = next[0]
-					if (picked === 'details' || picked === 'files') setTab(picked)
+					if (picked === 'details' || picked === 'files' || picked === 'logs') setTab(picked)
 				}}
 				className="mb-3.5 w-full"
 				data-testid="queue-inspector-tabs"
@@ -128,19 +129,29 @@ export function QueueInspector({item, onRemove}: {item: QueueItem | null; onRemo
 				<ToggleGroupItem value="files" className="flex-1" data-testid="queue-inspector-tab-files">
 					{t('queue.inspector.files', {count: files.length})}
 				</ToggleGroupItem>
+				<ToggleGroupItem value="logs" className="flex-1" data-testid="queue-inspector-tab-logs">
+					{t('queue.inspector.logs')}
+				</ToggleGroupItem>
 			</ToggleGroup>
 
 			{/* What went wrong, said once and at the top, where it is read before
 			    the ten rows of detail under it. The row already carries the same
 			    message in one line; this is the room to say it whole. */}
+			{tab === 'logs' ? <QueueInspectorLogs key={item.id} item={item} /> : null}
+
 			{tab === 'details' && item.status === 'error' ? (
 				<div className="mb-3.5 flex flex-col gap-2 rounded-deck-control border border-destructive/35 bg-destructive/12 p-3" data-testid="queue-inspector-error">
 					<p className="m-0 text-caption font-bold text-destructive uppercase">{t('queue.inspector.errorTitle')}</p>
 					<p className="m-0 text-sm leading-snug text-foreground">{formatLocalizedError(item.error) || t('queue.item.defaultError')}</p>
-					<Button type="button" variant="glow" size="sm" className="self-start" onClick={() => void retryQueueItem(item.id)} data-testid="queue-inspector-error-retry">
-						<RotateCcw aria-hidden />
-						{t('queue.inspector.retryNow')}
-					</Button>
+					<span className="flex flex-wrap items-center gap-2">
+						<Button type="button" variant="glow" size="sm" onClick={() => void retryQueueItem(item.id)} data-testid="queue-inspector-error-retry">
+							<RotateCcw aria-hidden />
+							{t('queue.inspector.retryNow')}
+						</Button>
+						<Button type="button" variant="outline" size="sm" onClick={() => setTab('logs')} data-testid="queue-inspector-inspect-logs">
+							{t('queue.inspector.inspectLogs')}
+						</Button>
+					</span>
 				</div>
 			) : null}
 

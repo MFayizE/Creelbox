@@ -68,7 +68,8 @@ const mockAppApi = {
 			applySelectionAction: vi.fn().mockResolvedValue({ok: true, data: {action: 'pause', appliedIds: [], skipped: []}}),
 			changeOutputTarget: vi.fn().mockResolvedValue({ok: true, data: {outputDir: '/tmp', items: [], skipped: []}}),
 			pauseAll: vi.fn().mockResolvedValue({ok: true, data: {scheduler: 'paused', done: [], failed: []}}),
-			resumeAll: vi.fn().mockResolvedValue({ok: true, data: {scheduler: 'running', done: [], failed: []}})
+			resumeAll: vi.fn().mockResolvedValue({ok: true, data: {scheduler: 'running', done: [], failed: []}}),
+			getLog: vi.fn().mockResolvedValue({ok: true, data: []})
 		},
 		events: {
 			onSnapshot: vi.fn().mockReturnValue(() => undefined),

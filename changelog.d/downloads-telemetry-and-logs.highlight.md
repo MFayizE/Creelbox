@@ -1,0 +1,1 @@
+**Downloads says how fast it is going, and what went wrong.** The screen's header carries the queue's live transfer rate with a sparkline and the speed cap, each running row shows its own rate, and the details panel gained a Logs tab holding what the download actually said — with the error red matched to the design sheet in both schemes.
