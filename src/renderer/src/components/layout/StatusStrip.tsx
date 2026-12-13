@@ -1,10 +1,9 @@
 import type {ReactNode} from 'react'
 import {useTranslation} from 'react-i18next'
-import {useShallow} from 'zustand/react/shallow'
 import {cn} from '@renderer/lib/utils.js'
 import {resolveActiveDownloadProfile} from '@shared/downloadProfiles.js'
 import {profileDisplayName} from '@renderer/lib/profileName.js'
-import {useState} from 'react'
+import {useMemo, useState} from 'react'
 import {Button} from '../ui/button.js'
 import {Popover, PopoverTrigger} from '../ui/popover.js'
 import {ProfilePickerMenu} from '../wizard/ProfilePicker.js'
@@ -33,14 +32,11 @@ export function StatusStrip({className}: {className?: string}): ReactNode {
 	const setActiveDownloadProfile = useAppStore(state => state.setActiveDownloadProfile)
 	const profiles = buildDownloadProfileActionModel(profilesPrefs)
 	const [menuOpen, setMenuOpen] = useState(false)
-	const {active, paused, done, error} = useAppStore(
-		useShallow(state => {
-			// The same four readings the status pills give, so the bar and the pills
-			// never disagree about how the queue is doing.
-			const counts = queueGroupCounts(state.queue)
-			return {active: counts.active, paused: counts.paused, done: counts.done, error: counts.error}
-		})
-	)
+	// The queue itself, counted once when it changes. Counting inside the selector
+	// would walk every row on every store event, and the transfer feed raises one
+	// twice a second while anything is downloading.
+	const queue = useAppStore(state => state.queue)
+	const {active, paused, done, error} = useMemo(() => queueGroupCounts(queue), [queue])
 
 	const idle = active === 0 && paused === 0
 
