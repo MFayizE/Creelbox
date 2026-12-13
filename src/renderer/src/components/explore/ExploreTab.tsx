@@ -23,7 +23,7 @@ import {ExploreViewport} from './ExploreViewport.js'
 import {ExploreHome} from './ExploreHome.js'
 import {ExploreSniffer} from './ExploreSniffer.js'
 import {ExploreTabStrip} from './ExploreTabStrip.js'
-import {newExploreTab, tabAfterClose, type ExplorePageTab} from './exploreTabs.js'
+import {newExploreTab, tabAfterClose, tabArrival, type ExplorePageTab} from './exploreTabs.js'
 
 const NO_PAGE: ExploreViewState = {url: '', title: '', canGoBack: false, canGoForward: false, loading: false, signedIn: false, error: null, adBlock: 'off', adBlockCount: 0}
 
@@ -92,13 +92,7 @@ function ExploreBrowser({onEditProfile, onNewProfile, onManageProfiles}: Explore
 
 	function selectTab(id: string): void {
 		if (id === activeTabId) return
-		const target = tabs.find(tab => tab.id === id)
-		setTabs(remembered)
-		setActiveTabId(id)
-		clearExploreSniff()
-		// A remembered page comes back by loading it again; a tab left on the
-		// shelf stays on the shelf.
-		if (target && !target.atHome && target.url !== '') void navigate({kind: 'address', url: target.url})
+		arriveAt(remembered(tabs), id)
 	}
 
 	function closeTab(id: string): void {
@@ -107,11 +101,17 @@ function ExploreBrowser({onEditProfile, onNewProfile, onManageProfiles}: Explore
 			setTabs(next.tabs)
 			return
 		}
-		const target = next.tabs.find(tab => tab.id === next.activeId)
-		setTabs(next.tabs)
-		setActiveTabId(next.activeId)
+		arriveAt(next.tabs, next.activeId)
+	}
+
+	// Going to a tab: the list first, then the page it remembers. Navigating here
+	// rather than inside the update, which React may run more than once.
+	function arriveAt(list: ExplorePageTab[], id: string): void {
+		const arrival = tabArrival(list, id)
+		setTabs(arrival.tabs)
+		setActiveTabId(id)
 		clearExploreSniff()
-		if (target && !target.atHome && target.url !== '') void navigate({kind: 'address', url: target.url})
+		if (arrival.load !== null) navigate({kind: 'address', url: arrival.load})
 	}
 	const sniff = useAppStore(s => s.exploreSniff)
 	const snifferOpen = useAppStore(s => s.exploreSniffOpen)
