@@ -16,6 +16,7 @@ import type {ProbeSlots} from '@main/services/ProbeSlots.js'
 import type {IntakeService} from '@main/intake/IntakeService.js'
 import {DownloadEventBridge} from '@main/services/DownloadEventBridge.js'
 import {QueueEventBridge} from '@main/services/QueueEventBridge.js'
+import {QueueTransferBridge} from '@main/services/QueueTransferBridge.js'
 import {ProbeEventBridge} from '@main/services/ProbeEventBridge.js'
 import {WarmupService, type WarmupRunObserver} from '@main/services/WarmupService.js'
 import {applyNativeThemeSource} from '@main/windowPresentation.js'
@@ -59,6 +60,7 @@ export interface IpcDependencies {
 
 let activeDownloadBridge: DownloadEventBridge | null = null
 let activeQueueBridge: QueueEventBridge | null = null
+let activeQueueTransferBridge: QueueTransferBridge | null = null
 let activeProbeBridge: ProbeEventBridge | null = null
 
 export function registerIpcHandlers(deps: IpcDependencies): void {
@@ -100,4 +102,8 @@ export function registerIpcHandlers(deps: IpcDependencies): void {
 	activeQueueBridge?.detach()
 	activeQueueBridge = new QueueEventBridge(queueService, mainWindow)
 	activeQueueBridge.attach()
+
+	activeQueueTransferBridge?.detach()
+	activeQueueTransferBridge = new QueueTransferBridge(downloadService, queueService, mainWindow)
+	activeQueueTransferBridge.attach()
 }

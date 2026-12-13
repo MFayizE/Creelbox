@@ -2,7 +2,24 @@ import {IPC_CHANNELS} from '@shared/ipc.js'
 import type {AppApi, LocalClientsApi} from '@shared/api.js'
 import type {LocalClientsSnapshot} from '@shared/localClients.js'
 import {isReleaseFlagOn} from '@shared/releaseFlags.js'
-import type {ExploreLinkAction, ExploreViewState, HeldProbe, HotkeyOutcomeEvent, ProbeProgressEvent, ProgressEvent, QueueItem, QueueLane, QueueSelectionAction, QueueSchedulerEventPayload, QueueSnapshotPayload, SiteCooldown, StatusEvent, UpdateAvailablePayload, WarmupProgressEvent} from '@shared/types.js'
+import type {
+	ExploreLinkAction,
+	ExploreViewState,
+	HeldProbe,
+	HotkeyOutcomeEvent,
+	ProbeProgressEvent,
+	ProgressEvent,
+	QueueItem,
+	QueueLane,
+	QueueSelectionAction,
+	QueueSchedulerEventPayload,
+	QueueSnapshotPayload,
+	QueueTransferEventPayload,
+	SiteCooldown,
+	StatusEvent,
+	UpdateAvailablePayload,
+	WarmupProgressEvent
+} from '@shared/types.js'
 import type {IntakeEvent} from '@shared/intake/intakeEvents.js'
 
 // Minimal IpcRenderer shape — only what the api factory uses, no electron dep.
@@ -188,6 +205,13 @@ export function createPreloadApi(ipcRenderer: PreloadIpcRenderer): AppApi {
 					ipcRenderer.on(IPC_CHANNELS.queueEventScheduler, wrapped)
 					return () => {
 						ipcRenderer.removeListener(IPC_CHANNELS.queueEventScheduler, wrapped)
+					}
+				},
+				onTransfer: listener => {
+					const wrapped = (_: unknown, event: QueueTransferEventPayload): void => listener(event)
+					ipcRenderer.on(IPC_CHANNELS.queueEventTransfer, wrapped)
+					return () => {
+						ipcRenderer.removeListener(IPC_CHANNELS.queueEventTransfer, wrapped)
 					}
 				}
 			}
