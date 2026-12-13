@@ -54,11 +54,14 @@ export interface SelectableVirtualTableProps<TFeatures extends TableFeatures, T 
 	rowTestId: (rowId: string) => string
 	rowDataAttributes?: (row: Row<TFeatures, T>) => Record<string, string>
 	columnClassName?: (columnId: string) => string | undefined
+	// When set, only cells whose column id is in this list render (matching a responsive header row).
+	renderedColumnIds?: readonly string[]
 	// Replaces the default header row, e.g. with movable, resizable headers.
 	renderHeaderRow?: (headers: Header<TFeatures, T, unknown>[]) => ReactNode
 	scrollTestId: string
 	// Height of the scroll box. The wizard panel sizes to its content, so a flex-fill has nothing to fill: callers size it from the viewport instead.
 	scrollClassName?: string
+	tableClassName?: string
 }
 
 // Keydown listeners on a row also see keydowns that bubble up from an
@@ -92,16 +95,19 @@ export function SelectableVirtualTable<TFeatures extends TableFeatures, T extend
 	rowTestId,
 	rowDataAttributes,
 	columnClassName,
+	renderedColumnIds,
 	renderHeaderRow,
 	scrollTestId,
-	scrollClassName = DEFAULT_SCROLL_HEIGHT
+	scrollClassName = DEFAULT_SCROLL_HEIGHT,
+	tableClassName
 }: SelectableVirtualTableProps<TFeatures, T>): ReactNode {
 	const columnClass = columnClassName ?? ((): undefined => undefined)
+	const renderedColumnSet = renderedColumnIds ? new Set(renderedColumnIds) : null
 	return (
-		<div ref={scrollRef} className={cn('min-h-0 overflow-auto rounded-xl border border-border-strong bg-background/25', scrollClassName)} data-testid={scrollTestId}>
+		<div ref={scrollRef} className={cn('min-h-0 overflow-auto rounded-deck-tile border border-border bg-card', scrollClassName)} data-testid={scrollTestId}>
 			{/* The default container scrolls on x, which makes it the nearest scrollport of the sticky header; letting it overflow pins the header to the scroll box above. */}
-			<Table className="w-full table-fixed" containerClassName="overflow-visible">
-				<TableHeader className="sticky top-0 z-10 bg-card/95">
+			<Table className={cn('w-full table-fixed', tableClassName)} containerClassName="overflow-visible">
+				<TableHeader className="sticky top-0 z-10 bg-secondary">
 					{table.getHeaderGroups().map(headerGroup =>
 						renderHeaderRow ? (
 							<Fragment key={headerGroup.id}>{renderHeaderRow(headerGroup.headers)}</Fragment>
@@ -118,9 +124,9 @@ export function SelectableVirtualTable<TFeatures extends TableFeatures, T extend
 				</TableHeader>
 				{rows.length === 0 ? (
 					<TableBody>
-						<TableRow>
-							<TableCell colSpan={renderedColumnCount} className="p-3">
-								<Empty variant="stage" className="min-h-36" data-testid="table-empty">
+						<TableRow className="hover:bg-transparent">
+							<TableCell colSpan={renderedColumnCount} className="p-6">
+								<Empty variant="plain" className="min-h-60" data-testid="table-empty">
 									<EmptyHeader>
 										{emptyMedia ? <EmptyMedia variant="icon">{emptyMedia}</EmptyMedia> : null}
 										<EmptyTitle>{emptyLabel}</EmptyTitle>
@@ -164,11 +170,13 @@ export function SelectableVirtualTable<TFeatures extends TableFeatures, T extend
 													onPointerEnter={event => interactions.onRowPointerEnter(rowId, event)}
 													className={cn('group/row cursor-pointer border-border/60 hover:bg-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring', selected && 'queue-manager-row-selected')}
 												>
-													{row_getVisibleCells(row).map(cell => (
-														<TableCell key={cell.id} className={cn('min-w-0 overflow-hidden px-3 py-2', columnClass(cell.column.id))}>
-															{flexRender(cell.column.columnDef.cell, cell.getContext())}
-														</TableCell>
-													))}
+													{row_getVisibleCells(row)
+														.filter(cell => !renderedColumnSet || renderedColumnSet.has(cell.column.id))
+														.map(cell => (
+															<TableCell key={cell.id} className={cn('min-w-0 overflow-hidden px-3 py-2', columnClass(cell.column.id))}>
+																{flexRender(cell.column.columnDef.cell, cell.getContext())}
+															</TableCell>
+														))}
 												</TableRow>
 											}
 										/>

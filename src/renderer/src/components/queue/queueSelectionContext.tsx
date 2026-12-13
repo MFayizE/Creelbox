@@ -68,7 +68,7 @@ export const QueueRowActions = memo(function QueueRowActions({item}: {item: Queu
 	return (
 		<div className="flex items-center justify-end gap-0.5" data-testid={`queue-row-actions-${item.id}`}>
 			{item.status === QUEUE_STATUS.error ? (
-				<Button type="button" variant="outline" size="xs" className="h-7 gap-1 border-destructive/45 bg-destructive/12 px-2 text-caption text-destructive" onClick={stop('retry')} data-testid={`queue-row-retry-${item.id}`}>
+				<Button type="button" variant="outline" size="xs" className="h-6 gap-1 border-destructive/45 bg-destructive/12 px-1.5 text-caption text-destructive" onClick={stop('retry')} data-testid={`queue-row-retry-${item.id}`}>
 					<RotateCcw aria-hidden />
 					{t('queue.item.retry')}
 				</Button>
@@ -98,7 +98,7 @@ export const QueueRowActions = memo(function QueueRowActions({item}: {item: Queu
 function RowAction({label, testId, onClick, children}: {label: string; testId: string; onClick: (event: {stopPropagation: () => void}) => void; children: ReactNode}): ReactNode {
 	return (
 		<Hint label={label}>
-			<Button type="button" variant="ghost" size="icon-sm" className="size-7" aria-label={label} onClick={onClick} data-testid={testId}>
+			<Button type="button" variant="ghost" size="icon-xs" aria-label={label} onClick={onClick} data-testid={testId}>
 				{children}
 			</Button>
 		</Hint>

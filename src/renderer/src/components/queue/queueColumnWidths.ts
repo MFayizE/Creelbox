@@ -9,7 +9,7 @@ import type {QueueTableColumnId} from '@shared/schemas.js'
 export type QueueColumnWidths = Record<QueueTableColumnId, number>
 
 // The default visible set (all but Finished) adds up to 100.
-export const DEFAULT_QUEUE_COLUMN_WIDTHS: QueueColumnWidths = {title: 19, status: 17, progressPercent: 8, formatLabel: 14, outputDir: 11, artifacts: 7, fileSize: 9, addedAt: 8, finishedAt: 9, actions: 7}
+export const DEFAULT_QUEUE_COLUMN_WIDTHS: QueueColumnWidths = {title: 19, status: 13, progressPercent: 13, formatLabel: 10, outputDir: 9, artifacts: 7, fileSize: 7, addedAt: 8, finishedAt: 8, actions: 14}
 
 // Narrow enough to hide most of a label, wide enough to grab again.
 const MIN_COLUMN_PX = 48

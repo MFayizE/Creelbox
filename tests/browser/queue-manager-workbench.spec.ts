@@ -183,3 +183,99 @@ test('on a wide window the URL tab keeps the wizard width while Downloads grows 
 	const queuePanel = await page.getByTestId('queue-manager-tab').boundingBox()
 	expect(queuePanel?.width).toBeGreaterThan(92 * 16)
 })
+
+for (const viewport of [
+	{width: 1440, height: 900},
+	{width: 1100, height: 768},
+	{width: 1024, height: 768},
+	{width: 820, height: 700},
+	{width: 700, height: 700},
+	{width: 480, height: 800},
+	{width: 375, height: 812}
+]) {
+	test(`Downloads chrome and actions fit cleanly at ${viewport.width}x${viewport.height}`, async ({page}) => {
+		await page.setViewportSize(viewport)
+		await openQueueScenario(page, 'queue-mixed-selection')
+		await settleAnimations(page)
+
+		const metrics = await page.evaluate(() => {
+			const topBar = document.querySelector<HTMLElement>('[data-testid="console-top-bar"]')!
+			const strip = document.querySelector<HTMLElement>('[data-testid="console-status-strip"]')!
+			const topActions = [...document.querySelectorAll<HTMLElement>('[data-testid="queue-top-actions"] button')]
+			const headers = document.querySelectorAll('table thead th').length
+			const firstRow = document.querySelector<HTMLElement>('[data-testid^="queue-manager-row-"]')!
+			const firstRowCells = firstRow.querySelectorAll('td').length
+			const actionsBox = firstRow.querySelector<HTMLElement>('[data-testid^="queue-row-actions-"]')?.getBoundingClientRect()
+			const cellBox = firstRow.querySelector<HTMLElement>('td:last-child')?.getBoundingClientRect()
+			const scrollEl = document.querySelector<HTMLElement>('[data-testid="queue-manager-scroll"]')!
+
+			return {
+				docOverflow: document.documentElement.scrollWidth - window.innerWidth,
+				topBarRight: topBar.getBoundingClientRect().right,
+				stripRight: strip.getBoundingClientRect().right,
+				clippedTopAction: topActions.some(btn => btn.getBoundingClientRect().right > window.innerWidth + 1),
+				headers,
+				firstRowCells,
+				tableOverflowX: scrollEl.scrollWidth - scrollEl.clientWidth,
+				actionOverflowCell: actionsBox && cellBox ? actionsBox.left < cellBox.left - 1 || actionsBox.right > cellBox.right + 1 : false
+			}
+		})
+
+		expect(metrics.docOverflow).toBeLessThanOrEqual(1)
+		expect(metrics.topBarRight).toBeLessThanOrEqual(viewport.width + 1)
+		expect(metrics.stripRight).toBeLessThanOrEqual(viewport.width + 1)
+		expect(metrics.clippedTopAction).toBe(false)
+		expect(metrics.firstRowCells).toBe(metrics.headers)
+		if (viewport.width >= 700) {
+			expect(metrics.tableOverflowX).toBeLessThanOrEqual(1)
+			expect(metrics.actionOverflowCell).toBe(false)
+		}
+	})
+}
+
+test('Card view fits 375x812 with error buttons inside cards, and overlay Inspector drawer opens/closes below 1100px', async ({page}) => {
+	await page.setViewportSize({width: 375, height: 812})
+	await openQueueScenario(page, 'queue-errors')
+	await settleAnimations(page)
+
+	await expect(page.getByTestId('queue-inspector')).toBeHidden()
+	await page.getByTestId('queue-inspector-toggle').click()
+	await expect(page.getByTestId('queue-inspector')).toBeVisible()
+	await page.getByTestId('queue-inspector-close').click()
+	await expect(page.getByTestId('queue-inspector')).toBeHidden()
+
+	await page.getByTestId('queue-view-cards').click()
+	const cardMetrics = await page.evaluate(() => {
+		const card = document.querySelector<HTMLElement>('[data-testid^="queue-card-"]')!
+		const cardBox = card.getBoundingClientRect()
+		const buttons = [...card.querySelectorAll<HTMLElement>('button')]
+		return {docOverflow: document.documentElement.scrollWidth - window.innerWidth, cardRight: cardBox.right, buttonOverflow: buttons.some(btn => btn.getBoundingClientRect().right > cardBox.right + 1)}
+	})
+
+	expect(cardMetrics.docOverflow).toBeLessThanOrEqual(1)
+	expect(cardMetrics.cardRight).toBeLessThanOrEqual(376)
+	expect(cardMetrics.buttonOverflow).toBe(false)
+})
+
+test('Downloads and Inspector fill an ultra-wide window edge-to-edge when Inspector is open or closed', async ({page}) => {
+	await page.setViewportSize({width: 2200, height: 1000})
+	await openQueueScenario(page, 'queue-mixed-selection')
+	await settleAnimations(page)
+
+	const openLayout = await page.evaluate(() => {
+		const inspector = document.querySelector<HTMLElement>('[data-testid="queue-inspector"]')!.getBoundingClientRect()
+		const topBar = document.querySelector<HTMLElement>('[data-testid="console-top-bar"]')!.getBoundingClientRect()
+		const strip = document.querySelector<HTMLElement>('[data-testid="console-status-strip"]')!.getBoundingClientRect()
+		return {inspectorRight: inspector.right, inspectorTop: inspector.top, inspectorBottom: inspector.bottom, topBarBottom: topBar.bottom, stripTop: strip.top}
+	})
+
+	expect(openLayout.inspectorRight).toBeGreaterThanOrEqual(2199)
+	expect(Math.abs(openLayout.inspectorTop - openLayout.topBarBottom)).toBeLessThanOrEqual(1)
+	expect(Math.abs(openLayout.inspectorBottom - openLayout.stripTop)).toBeLessThanOrEqual(1)
+
+	await page.getByTestId('queue-inspector-toggle').click()
+	await expect(page.getByTestId('queue-inspector')).toBeHidden()
+
+	const closedMainRight = await page.evaluate(() => document.querySelector<HTMLElement>('[data-testid="queue-manager-main"]')!.getBoundingClientRect().right)
+	expect(closedMainRight).toBeGreaterThanOrEqual(2199)
+})

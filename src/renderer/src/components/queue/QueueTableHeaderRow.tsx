@@ -15,7 +15,6 @@ import type {QueueItem} from '@shared/types.js'
 import {KeyboardSortSensor} from '@renderer/lib/keyboardSortSensor.js'
 import {cn} from '@renderer/lib/utils.js'
 import {TableHead, TableRow} from '../ui/table.js'
-import {SectionLabel} from '../shared/SectionLabel.js'
 import {COLUMN_LABEL_KEYS} from './queueManagerActions.js'
 import {columnWidthPercents, resizeColumnPair, type QueueColumnWidths} from './queueColumnWidths.js'
 import {isQueueTableColumnId, type QueueTableColumnId} from './queueTablePreferences.js'
@@ -134,8 +133,8 @@ function SortableHeaderCell({t, columnId, label, widthPercent, className, suppre
 		[setNodeRef, setActivatorNodeRef]
 	)
 	return (
-		<SectionLabel
-			render={<TableHead ref={setHeaderRef} />}
+		<TableHead
+			ref={setHeaderRef}
 			{...attributes}
 			{...listeners}
 			style={{width: `${widthPercent}%`, transform: CSS.Translate.toString(transform), transition}}
@@ -144,13 +143,13 @@ function SortableHeaderCell({t, columnId, label, widthPercent, className, suppre
 				event.preventDefault()
 				event.stopPropagation()
 			}}
-			className={cn('group/head relative cursor-grab px-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset', isDragging && 'z-20 cursor-grabbing bg-card shadow-md', className)}
+			className={cn('group/head relative cursor-grab px-3 text-caption font-bold text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset', isDragging && 'z-20 cursor-grabbing bg-card shadow-md', className)}
 			// Named explicitly: from content, the name would also take in the resize handle's label.
 			aria-label={label}
 			data-column-id={columnId}
 		>
 			{children}
-		</SectionLabel>
+		</TableHead>
 	)
 }
 
