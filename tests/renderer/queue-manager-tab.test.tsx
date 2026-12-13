@@ -171,7 +171,9 @@ describe('QueueManagerTab', () => {
 		expect(screen.getByRole('columnheader', {name: /artifacts/i})).toBeInTheDocument()
 		expect(screen.getByRole('columnheader', {name: /added/i})).toBeInTheDocument()
 		expect(screen.queryByRole('columnheader', {name: /finished/i})).not.toBeInTheDocument()
-		expect(screen.queryByRole('columnheader', {name: /actions/i})).not.toBeInTheDocument()
+		// The row's own quick actions live in a column of their own now, as the
+		// prototype has them; the selection bar still does the same jobs in bulk.
+		expect(screen.getByRole('columnheader', {name: /actions/i})).toBeInTheDocument()
 		expect(screen.getByTestId('queue-manager-row-pending')).toHaveTextContent('Waiting video')
 		expect(screen.getByTestId('queue-manager-row-running')).toHaveTextContent('42%')
 		expect(screen.getByTestId('queue-manager-row-pending')).toHaveAttribute('data-status', 'pending')
@@ -237,8 +239,9 @@ describe('QueueManagerTab', () => {
 
 		render(<QueueManagerTab />)
 
-		expect(screen.queryByRole('separator', {name: 'Resize Added column'})).not.toBeInTheDocument()
-		expect(screen.getByRole('separator', {name: 'Resize Size column'})).toBeInTheDocument()
+		// Actions is last now, so it is the one with nothing to trade width with.
+		expect(screen.queryByRole('separator', {name: 'Resize Actions column'})).not.toBeInTheDocument()
+		expect(screen.getByRole('separator', {name: 'Resize Added column'})).toBeInTheDocument()
 	})
 
 	it('sorts from the keyboard instead of picking the column up', () => {
@@ -903,7 +906,7 @@ describe('QueueManagerTab', () => {
 		const row = screen.getByTestId('queue-manager-row-done')
 		fireEvent.click(within(row).getByRole('button', {name: /show artifacts/i}))
 
-		expect(screen.getByTestId('queue-artifacts-done').querySelector('td')).toHaveAttribute('colspan', '5')
+		expect(screen.getByTestId('queue-artifacts-done').querySelector('td')).toHaveAttribute('colspan', '6')
 	})
 
 	it('re-aligns expanded artifacts when the window crosses a column breakpoint', () => {
@@ -912,13 +915,13 @@ describe('QueueManagerTab', () => {
 		render(<QueueManagerTab />)
 		fireEvent.click(within(screen.getByTestId('queue-manager-row-done')).getByRole('button', {name: /show artifacts/i}))
 		const artifactsCell = (): Element | null => screen.getByTestId('queue-artifacts-done').querySelector('td')
-		expect(artifactsCell()).toHaveAttribute('colspan', '8')
+		expect(artifactsCell()).toHaveAttribute('colspan', '9')
 
 		act(() => resizeViewport(840))
-		expect(artifactsCell()).toHaveAttribute('colspan', '5')
+		expect(artifactsCell()).toHaveAttribute('colspan', '6')
 
 		act(() => resizeViewport(1280))
-		expect(artifactsCell()).toHaveAttribute('colspan', '8')
+		expect(artifactsCell()).toHaveAttribute('colspan', '9')
 	})
 
 	it('hides internal artifacts from inline artifacts', () => {
@@ -1091,6 +1094,45 @@ describe('QueueManagerTab', () => {
 	})
 
 	// The bar is not on screen until something is ticked, and says how much.
+	// The row offers the one thing its own state calls for, then copy and remove.
+	it('offers each row the action its state calls for', () => {
+		useAppStore.setState({
+			queue: [makeItem({id: 'broken', title: 'Broken video', status: 'error'}), makeItem({id: 'finished', title: 'Finished video', status: 'done', outputDir: '/downloads'}), makeItem({id: 'going', title: 'Active video', status: 'running'}), makeItem({id: 'held', title: 'Paused video', status: 'paused-active'})]
+		})
+
+		render(<QueueManagerTab />)
+
+		expect(screen.getByTestId('queue-row-retry-broken')).toHaveTextContent('Retry')
+		expect(screen.getByTestId('queue-row-folder-finished')).toBeInTheDocument()
+		expect(screen.getByTestId('queue-row-pause-going')).toBeInTheDocument()
+		expect(screen.getByTestId('queue-row-resume-held')).toBeInTheDocument()
+		// A row that failed is not also offered a pause.
+		expect(screen.queryByTestId('queue-row-pause-broken')).toBeNull()
+		for (const id of ['broken', 'finished', 'going', 'held']) {
+			expect(screen.getByTestId(`queue-row-copy-${id}`)).toBeInTheDocument()
+			expect(screen.getByTestId(`queue-row-remove-${id}`)).toBeInTheDocument()
+		}
+	})
+
+	it('acts on the row it was pressed on, whatever is ticked', () => {
+		useAppStore.setState({queue: [makeItem({id: 'broken', title: 'Broken video', status: 'error'}), makeItem({id: 'other', title: 'Other video', status: 'pending'})]})
+
+		render(<QueueManagerTab />)
+		fireEvent.click(screen.getByTestId('queue-select-other'))
+		fireEvent.click(screen.getByTestId('queue-row-retry-broken'))
+
+		expect(actions.applyQueueSelectionAction).toHaveBeenCalledWith('retry', ['broken'])
+	})
+
+	it('does not change the selection when a row action is pressed', () => {
+		useAppStore.setState({queue: [makeItem({id: 'broken', title: 'Broken video', status: 'error'})]})
+
+		render(<QueueManagerTab />)
+		fireEvent.click(screen.getByTestId('queue-row-copy-broken'))
+
+		expect(screen.queryByTestId('queue-batch-bar')).toBeNull()
+	})
+
 	it('shows the actions only once a row is ticked, and counts what is ticked', () => {
 		useAppStore.setState({queue: [makeItem({id: 'pending', title: 'Waiting video', status: 'pending'}), makeItem({id: 'other', title: 'Another video', status: 'pending'})]})
 

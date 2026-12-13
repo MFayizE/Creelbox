@@ -521,7 +521,7 @@ export type QueueActionSkippedItem = z.infer<typeof queueActionSkippedItemSchema
 export const queueSchedulerStateSchema = z.enum(['paused', 'running'])
 export type QueueSchedulerState = z.infer<typeof queueSchedulerStateSchema>
 
-export const queueTableColumnIdSchema = z.enum(['title', 'status', 'progressPercent', 'formatLabel', 'outputDir', 'artifacts', 'fileSize', 'addedAt', 'finishedAt'])
+export const queueTableColumnIdSchema = z.enum(['title', 'status', 'progressPercent', 'formatLabel', 'outputDir', 'artifacts', 'fileSize', 'addedAt', 'finishedAt', 'actions'])
 export type QueueTableColumnId = z.infer<typeof queueTableColumnIdSchema>
 export const QUEUE_TABLE_COLUMN_IDS = queueTableColumnIdSchema.options
 

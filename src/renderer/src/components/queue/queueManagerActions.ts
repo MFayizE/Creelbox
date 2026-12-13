@@ -42,7 +42,7 @@ export const QUEUE_STATUS_LABEL_KEYS: Record<QueueItemStatus, QueueStatusLabelKe
 
 // One chip per status, in lifecycle order, so the counts always add up to All.
 
-export const COLUMN_LABEL_KEYS: Record<QueueTableColumnId, 'queue.table.title' | 'queue.table.status' | 'queue.table.progress' | 'queue.table.format' | 'queue.table.outputTarget' | 'queue.table.artifacts' | 'queue.table.size' | 'queue.table.added' | 'queue.table.finished'> = {
+export const COLUMN_LABEL_KEYS: Record<QueueTableColumnId, 'queue.table.title' | 'queue.table.status' | 'queue.table.progress' | 'queue.table.format' | 'queue.table.outputTarget' | 'queue.table.artifacts' | 'queue.table.size' | 'queue.table.added' | 'queue.table.finished' | 'queue.table.actions'> = {
 	title: 'queue.table.title',
 	status: 'queue.table.status',
 	progressPercent: 'queue.table.progress',
@@ -51,7 +51,8 @@ export const COLUMN_LABEL_KEYS: Record<QueueTableColumnId, 'queue.table.title' |
 	artifacts: 'queue.table.artifacts',
 	fileSize: 'queue.table.size',
 	addedAt: 'queue.table.added',
-	finishedAt: 'queue.table.finished'
+	finishedAt: 'queue.table.finished',
+	actions: 'queue.table.actions'
 }
 
 function canApplySelectedAction(action: QueueSelectedAction, item: QueueItem): boolean {

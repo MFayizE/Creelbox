@@ -51,7 +51,18 @@ interface QueueManagerTableProps {
 // Widths come from the header row (see QueueTableHeaderRow): the table has a
 // fixed layout, so its first row sizes every column. These hide the columns a
 // narrow window has no room for, in step with RESPONSIVE_COLUMN_HIDE_MAX_WIDTH.
-const COLUMN_CLASS_NAMES: Record<QueueTableColumnId, string> = {title: 'min-w-0', status: '', progressPercent: '', formatLabel: 'max-[820px]:hidden', outputDir: 'max-[1040px]:hidden', artifacts: 'text-center', fileSize: 'max-[960px]:hidden', addedAt: 'max-[900px]:hidden', finishedAt: 'max-[900px]:hidden'}
+const COLUMN_CLASS_NAMES: Record<QueueTableColumnId, string> = {
+	title: 'min-w-0',
+	status: '',
+	progressPercent: '',
+	formatLabel: 'max-[820px]:hidden',
+	outputDir: 'max-[1040px]:hidden',
+	artifacts: 'text-center',
+	fileSize: 'max-[960px]:hidden',
+	addedAt: 'max-[900px]:hidden',
+	finishedAt: 'max-[900px]:hidden',
+	actions: 'text-end'
+}
 
 function columnClassName(columnId: string): string {
 	return isQueueTableColumnId(columnId) ? COLUMN_CLASS_NAMES[columnId] : ''

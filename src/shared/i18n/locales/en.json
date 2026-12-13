@@ -574,6 +574,7 @@
 		"tabLabel": "Downloads",
 		"tabTip": "Downloads live in the Downloads tab now — open it anytime to track progress.",
 		"table": {
+			"actions": "Actions",
 			"added": "Added",
 			"artifacts": "Artifacts",
 			"columnDropped": "Dropped the {{column}} column.",

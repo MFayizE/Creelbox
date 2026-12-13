@@ -8,7 +8,7 @@ import {visibleQueueArtifacts} from '@shared/queueArtifacts.js'
 import {compactSize} from '@shared/format.js'
 import {i18next} from '@shared/i18n/index.js'
 import {cn} from '@renderer/lib/utils.js'
-import {QueueRowCheckbox, QueueSelectAllCheckbox} from './queueSelectionContext.js'
+import {QueueRowActions, QueueRowCheckbox, QueueSelectAllCheckbox} from './queueSelectionContext.js'
 import {formatLocalizedError, formatStatus, useAppStore} from '../../store/useAppStore.js'
 import {formatLanguageList} from '@renderer/lib/subtitleLabel.js'
 import {Badge} from '../ui/badge.js'
@@ -149,7 +149,7 @@ export function useQueueManagerColumns({expandedIds, onToggleExpanded, onCancelP
 								{/* The tick leads the row, as the prototype's own column does. It
 								    is not a column of its own: the table's columns can be hidden,
 								    moved and resized, and this one must do none of those. */}
-								<QueueRowCheckbox itemId={item.id} title={item.title} />
+								<QueueRowCheckbox itemId={item.id} itemTitle={item.title} />
 								<QueueRowThumbnail item={item} />
 								<div className="min-w-0">
 									<p className="truncate text-sm font-semibold text-foreground" data-testid="queue-title">
@@ -266,7 +266,11 @@ export function useQueueManagerColumns({expandedIds, onToggleExpanded, onCancelP
 					}
 				}),
 				columnHelper.accessor('addedAt', {header: ({column}) => sortableHeader(t('queue.table.added'), column, t), cell: info => <QueueDateCell value={info.getValue()} t={t} />}),
-				columnHelper.accessor('finishedAt', {header: ({column}) => sortableHeader(t('queue.table.finished'), column, t), cell: info => <QueueDateCell value={info.getValue()} t={t} />})
+				columnHelper.accessor('finishedAt', {header: ({column}) => sortableHeader(t('queue.table.finished'), column, t), cell: info => <QueueDateCell value={info.getValue()} t={t} />}),
+				// What a single row is usually for, without ticking it first. Last, as
+				// the prototype has it, and a column like any other: it can be hidden,
+				// moved and resized.
+				columnHelper.display({id: 'actions', header: () => <span className="block text-end">{t('queue.table.actions')}</span>, cell: info => <QueueRowActions item={info.row.original} />})
 			]),
 		[expandedIds, heldProbes, onCancelProbing, onToggleExpanded, schedulerPaused, siteCooldowns, t]
 	)

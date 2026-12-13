@@ -200,8 +200,19 @@ export function QueueManagerTab(): ReactNode {
 	const shownIds = useMemo(() => filteredQueue.map(item => item.id), [filteredQueue])
 	const allChecked = shownIds.length > 0 && shownIds.every(id => selectedIds.has(id))
 	const selectionColumn = useMemo<QueueSelectionColumn>(
-		() => ({isChecked: itemId => selectedIds.has(itemId), onToggle: itemId => dispatchSelection({type: 'toggle', id: itemId}), onToggleAll: () => dispatchSelection(allChecked ? {type: 'clear'} : {type: 'set', ids: shownIds}), allChecked, someChecked: shownIds.some(id => selectedIds.has(id))}),
-		[allChecked, dispatchSelection, selectedIds, shownIds]
+		() => ({
+			isChecked: itemId => selectedIds.has(itemId),
+			onToggle: itemId => dispatchSelection({type: 'toggle', id: itemId}),
+			onToggleAll: () => dispatchSelection(allChecked ? {type: 'clear'} : {type: 'set', ids: shownIds}),
+			allChecked,
+			someChecked: shownIds.some(id => selectedIds.has(id)),
+			onRowAction: (action, itemId) =>
+				runSelectedAction(
+					action,
+					queue.filter(item => item.id === itemId)
+				)
+		}),
+		[allChecked, dispatchSelection, queue, runSelectedAction, selectedIds, shownIds]
 	)
 	const columns = useQueueManagerColumns({expandedIds, onToggleExpanded: toggleExpanded, onCancelProbing: cancelProbing, t})
 
