@@ -60,6 +60,20 @@ function menuText(text: string): string {
 // video in a list gets this video's items, then the list's one-move answers in
 // a submenu (a native menu holds no number picker: the count is the load
 // limit), then Interactive, which asks how many to load as the URL tab does.
+// Which link the menu is about, the way the drawing captions its own: the
+// host and the path it names, short enough to read at a glance and never
+// clickable.
+function caption(url: string): MenuItemConstructorOptions {
+	let text = url
+	try {
+		const parsed = new URL(url)
+		text = `${parsed.hostname.replace(/^www\./, '')}${parsed.pathname}`
+	} catch {
+		// Not parseable: the raw link is still the best caption there is.
+	}
+	return {label: menuText(text.length > 52 ? `${text.slice(0, 51)}…` : text), enabled: false}
+}
+
 export function exploreLinkMenuTemplate(linkURL: string, deps: ExploreLinkMenuDeps): MenuItemConstructorOptions[] | null {
 	const link = webLink(linkURL)
 	if (link === null) return null
@@ -83,9 +97,12 @@ export function exploreLinkMenuTemplate(linkURL: string, deps: ExploreLinkMenuDe
 	if (listKind) {
 		const answers: MenuItemConstructorOptions[] = [
 			{label: mainT(lang, BACKGROUND_KEY[listKind]), click: () => deps.send({kind: 'list', url, answer: 'background'})},
-			{label: mainT(lang, 'explore.linkMenu.downloadFirst', {count: deps.playlistLimit()}), click: () => deps.send({kind: 'list', url, answer: 'first'})}
+			{label: mainT(lang, 'explore.linkMenu.downloadFirst', {count: deps.playlistLimit()}), click: () => deps.send({kind: 'list', url, answer: 'first'})},
+			{label: mainT(lang, 'explore.linkMenu.chooseFromList'), click: () => deps.send({kind: 'list', url, answer: 'pick'})}
 		]
 		return [
+			caption(url),
+			{type: 'separator'},
 			{label: menuText(mainT(lang, 'explore.linkMenu.downloadThisVideo', {profileName: nameOf(active.profile)})), click: () => deps.send({kind: 'download-video', url})},
 			{label: mainT(lang, 'explore.linkMenu.thisVideoWith'), submenu: profiles(profile => ({kind: 'download-video', url, profile}))},
 			{type: 'separator'},
@@ -97,6 +114,8 @@ export function exploreLinkMenuTemplate(linkURL: string, deps: ExploreLinkMenuDe
 		]
 	}
 	return [
+		caption(url),
+		{type: 'separator'},
 		{label: menuText(mainT(lang, 'explore.toolbar.downloadWithProfile', {profileName: nameOf(active.profile)})), click: () => deps.send({kind: 'download', url})},
 		{label: mainT(lang, 'explore.linkMenu.downloadWith'), submenu: profiles(profile => ({kind: 'download', url, profile}))},
 		{type: 'separator'},
