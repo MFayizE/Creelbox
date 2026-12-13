@@ -52,6 +52,8 @@ describe('Queue inspector', () => {
 		expect(await screen.findByTestId('queue-inspector-logs')).toHaveTextContent('the site refused the download')
 		expect(getLog).toHaveBeenCalledWith({itemId: 'bad'})
 		expect(screen.getByTestId('queue-inspector-copy-logs')).toBeInTheDocument()
+		expect(screen.queryByTestId('queue-inspector-files')).toBeNull()
+		expect(screen.queryByTestId('queue-inspector-no-files')).toBeNull()
 	})
 
 	it('says so when a row has written nothing this session', async () => {
@@ -107,5 +109,19 @@ describe('Queue inspector', () => {
 		fireEvent.click(screen.getByTestId('queue-inspector-tab-files'))
 
 		expect(screen.getByTestId('queue-inspector-no-files')).toBeInTheDocument()
+	})
+
+	it('shows the total artifact size, live transfer speed, and close button in Details', () => {
+		const onClose = vi.fn()
+		const item = makeItem({id: 'run', title: 'Running', status: 'running', progressPercent: 48, artifacts: [{id: 'f1', kind: 'media', path: '/out/Run.mp4', fileName: 'Run.mp4', sizeBytes: 1024 * 1024, discoveredAt: '2026-01-01T00:00:00.000Z'}]})
+		useAppStore.setState({queueTransfers: {run: {speedBps: 5 * 1024 * 1024}}})
+
+		render(<QueueInspector item={item} onClose={onClose} />)
+
+		const details = screen.getByTestId('queue-inspector-details')
+		expect(details).toHaveTextContent('48% • 5.0 MiB/s')
+		expect(details).toHaveTextContent('1 MiB')
+		fireEvent.click(screen.getByTestId('queue-inspector-close'))
+		expect(onClose).toHaveBeenCalledOnce()
 	})
 })

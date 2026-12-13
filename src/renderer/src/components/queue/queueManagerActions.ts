@@ -42,6 +42,13 @@ export const QUEUE_STATUS_LABEL_KEYS: Record<QueueItemStatus, QueueStatusLabelKe
 
 // One chip per status, in lifecycle order, so the counts always add up to All.
 
+export const QUEUE_PROGRESS_TRACK_TONE: Partial<Record<QueueItemStatus, string>> = {
+	error: '[&_[data-slot=progress-indicator]]:bg-none [&_[data-slot=progress-indicator]]:bg-destructive',
+	cancelled: '[&_[data-slot=progress-indicator]]:bg-none [&_[data-slot=progress-indicator]]:bg-muted-foreground',
+	'paused-active': '[&_[data-slot=progress-indicator]]:bg-none [&_[data-slot=progress-indicator]]:bg-warning',
+	'paused-held': '[&_[data-slot=progress-indicator]]:bg-none [&_[data-slot=progress-indicator]]:bg-warning'
+}
+
 export const COLUMN_LABEL_KEYS: Record<QueueTableColumnId, 'queue.table.title' | 'queue.table.status' | 'queue.table.progress' | 'queue.table.format' | 'queue.table.outputTarget' | 'queue.table.artifacts' | 'queue.table.size' | 'queue.table.added' | 'queue.table.finished' | 'queue.table.actions'> = {
 	title: 'queue.table.title',
 	status: 'queue.table.status',

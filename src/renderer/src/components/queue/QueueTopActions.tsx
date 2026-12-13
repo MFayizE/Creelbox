@@ -36,13 +36,13 @@ export function QueueTopActions(): ReactNode {
 	// labels go and the icons carry the meaning. They stay in the accessible
 	// name rather than disappearing, so nothing is lost to a screen reader.
 	return (
-		<span className="flex items-center justify-end gap-2" data-testid="queue-top-actions">
+		<span className="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2" data-testid="queue-top-actions">
 			{failed.length === 0 ? null : (
 				<Button
 					type="button"
 					variant="outline"
-					size="sm"
-					className="border-destructive/45 bg-destructive/12 text-destructive hover:bg-destructive/20"
+					size="default"
+					className="border-destructive/45 bg-destructive/12 font-semibold text-destructive hover:bg-destructive/20"
 					onClick={() => {
 						for (const item of failed) void retryQueueItem(item.id)
 					}}
@@ -56,23 +56,23 @@ export function QueueTopActions(): ReactNode {
 			    buttons; they are the hint here, not the label. Still reachable while
 			    the queue is paused, so the tooltip can say why it is off. */}
 			<Hint label={t('queue.pauseAllTitle')}>
-				<Button type="button" variant="outline" size="sm" disabled={schedulerPaused} focusableWhenDisabled onClick={() => void pauseAll()} data-testid="queue-pause-all">
+				<Button type="button" variant="outline" size="default" className="bg-card font-semibold" disabled={schedulerPaused} focusableWhenDisabled onClick={() => void pauseAll()} data-testid="queue-pause-all">
 					<Pause data-icon="inline-start" aria-hidden />
 					<span className="max-lg:sr-only">{t('queue.pauseAll')}</span>
 				</Button>
 			</Hint>
 			<Hint label={t('queue.resumeAllTitle')}>
-				<Button type="button" variant="outline" size="sm" onClick={() => void resumeAll()} data-testid="queue-resume-all">
+				<Button type="button" variant="outline" size="default" className="bg-card font-semibold" onClick={() => void resumeAll()} data-testid="queue-resume-all">
 					<Play data-icon="inline-start" aria-hidden />
 					<span className="max-lg:sr-only">{t('queue.resumeAll')}</span>
 				</Button>
 			</Hint>
-			<Button type="button" variant="glow" size="sm" onClick={() => setQuickAddOpen(true)} data-testid="queue-add-url">
+			<Button type="button" variant="glow" size="default" className="px-3 font-extrabold" onClick={() => setQuickAddOpen(true)} data-testid="queue-add-url">
 				<Plus data-icon="inline-start" aria-hidden />
 				<span className="max-lg:sr-only">{t('queue.addUrl')}</span>
 			</Button>
 			<Hint label={t('queue.inspectorToggle')}>
-				<Button type="button" variant="outline" size="icon-sm" aria-pressed={inspectorOpen} className={cn(inspectorOpen && 'border-primary/45 bg-accent text-selected')} onClick={() => setInspectorOpen(!inspectorOpen)} data-testid="queue-inspector-toggle">
+				<Button type="button" variant="outline" size="icon" aria-pressed={inspectorOpen} className={cn('bg-card', inspectorOpen && 'border-accent-border bg-accent text-selected-foreground')} onClick={() => setInspectorOpen(!inspectorOpen)} data-testid="queue-inspector-toggle">
 					<PanelRight aria-hidden />
 				</Button>
 			</Hint>
