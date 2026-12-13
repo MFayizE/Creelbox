@@ -446,20 +446,20 @@
 		"filterAll": "All",
 		"filtersLabel": "Queue status filters",
 		"find": {
-			"placeholder": "Search title, URL, format…",
-			"clear": "Clear",
-			"mediaLabel": "Filter by what it saves",
-			"siteLabel": "Filter by site",
 			"allSites": "All sites",
+			"clear": "Clear",
 			"media": {
 				"all": "All types",
-				"video": "Video",
 				"audio": "Audio only",
-				"subtitles": "Subtitles"
+				"subtitles": "Subtitles",
+				"video": "Video"
 			},
+			"mediaLabel": "Filter by what it saves",
 			"noMatches": "No downloads match your filters",
 			"noMatchesDescription": "Try clearing the search or switching back to All.",
-			"reset": "Reset filters"
+			"placeholder": "Search title, URL, format…",
+			"reset": "Reset filters",
+			"siteLabel": "Filter by site"
 		},
 		"globalActionsLabel": "All items",
 		"inspector": {
@@ -548,11 +548,11 @@
 		"selectedActionsLabel": "Selected items",
 		"selectionSummary": "{{selected}} selected · {{total}} total",
 		"statusGroup": {
-			"all": "All",
 			"active": "Active",
-			"paused": "Paused",
+			"all": "All",
 			"done": "Completed",
-			"error": "Error"
+			"error": "Error",
+			"paused": "Paused"
 		},
 		"statusStrip": {
 			"build": "Creelbox {{version}}",
