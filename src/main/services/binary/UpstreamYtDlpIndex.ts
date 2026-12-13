@@ -101,8 +101,11 @@ export class UpstreamYtDlpIndexSource {
 			)
 		} catch (error) {
 			// Offline, rate-limited or a changed payload: the caller keeps whatever
-			// it already had, which is what shipped with the app at worst.
-			this.logger.warn('Upstream yt-dlp release unavailable', {error: error instanceof Error ? error.message : String(error)})
+			// it already had, which is what shipped with the app at worst. Noted
+			// rather than warned about -- a first launch with no network reaches
+			// here every time, and the index this stands behind has already said
+			// it could not be read.
+			this.logger.info('Upstream yt-dlp release unavailable', {error: error instanceof Error ? error.message : String(error)})
 			return null
 		}
 	}
