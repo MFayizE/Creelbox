@@ -67,7 +67,7 @@ describe('Explore link menu', () => {
 		const active = resolveActiveDownloadProfile(undefined).profile
 		const template = exploreLinkMenuTemplate(WATCH, deps)
 
-		expect(template?.map(entry => entry.label ?? entry.type)).toEqual([`Download · ${englishProfileName(active)}`, 'Download with', 'separator', 'Interactive Download…', 'separator', 'Copy link'])
+		expect(template?.map(entry => entry.label ?? entry.type)).toEqual(['youtube.com/watch', 'separator', `Download · ${englishProfileName(active)}`, 'Download with', 'separator', 'Interactive Download…', 'separator', 'Copy link'])
 	})
 
 	it('Download sends the link with the active profile', () => {
@@ -185,9 +185,9 @@ describe('Explore link menu on a video in a list', () => {
 		const active = englishProfileName(resolveActiveDownloadProfile(undefined).profile)
 		const template = exploreLinkMenuTemplate(link, deps)
 
-		expect(labels(template)).toEqual([`Download this video · ${active}`, 'This video with', 'separator', fromList, 'separator', 'Interactive Download…', 'separator', 'Copy link'])
+		expect(labels(template)).toEqual([link.includes('music.youtube') ? 'music.youtube.com/watch' : 'youtube.com/watch', 'separator', `Download this video · ${active}`, 'This video with', 'separator', fromList, 'separator', 'Interactive Download…', 'separator', 'Copy link'])
 		// The background item names the list: a native menu shows no hint on Windows or Linux.
-		expect(labels(submenu(item(template, fromList)))).toEqual([background, 'Download the first 100'])
+		expect(labels(submenu(item(template, fromList)))).toEqual([background, 'Download the first 100', 'Choose what to download…'])
 	})
 
 	it('names the load limit in Download the first N', () => {
@@ -244,7 +244,7 @@ describe('Explore link menu on a video in a list', () => {
 	it('keeps an ampersand in the profile name of Download this video as written', () => {
 		const prefs: DownloadProfilesPrefs = {...DEFAULT_DOWNLOAD_PROFILES_PREFS, custom: [customProfile('Talks & Q&A')], active: {kind: 'custom', id: 'custom-Talks & Q&A'}}
 		const {deps} = harness(prefs)
-		expect(labels(exploreLinkMenuTemplate(IN_PLAYLIST, deps))[0]).toBe('Download this video · Talks && Q&&A')
+		expect(labels(exploreLinkMenuTemplate(IN_PLAYLIST, deps))[2]).toBe('Download this video · Talks && Q&&A')
 	})
 })
 
@@ -256,6 +256,7 @@ describe('exploreLinkActionSchema', () => {
 		{kind: 'download-video', url: WATCH, profile: {kind: 'custom', id: 'custom-x'}},
 		{kind: 'list', url: WATCH, answer: 'background'},
 		{kind: 'list', url: WATCH, answer: 'first'},
+		{kind: 'list', url: WATCH, answer: 'pick'},
 		{kind: 'interactive', url: WATCH}
 	])('accepts %o', action => {
 		expect(exploreLinkActionSchema.safeParse(action).success).toBe(true)
@@ -263,7 +264,6 @@ describe('exploreLinkActionSchema', () => {
 
 	it.each([
 		{kind: 'list', url: WATCH, answer: 'all'},
-		{kind: 'list', url: WATCH, answer: 'pick'},
 		{kind: 'list', url: WATCH},
 		{kind: 'list', url: WATCH, answer: 'first', count: 5},
 		{kind: 'download-video', url: WATCH, playlistMode: 'video'},

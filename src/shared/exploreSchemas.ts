@@ -36,7 +36,7 @@ const exploreLinkUrlSchema = z.string().min(1).max(EXPLORE_ADDRESS_MAX)
 export const exploreLinkActionSchema = z.discriminatedUnion('kind', [
 	z.strictObject({kind: z.literal('download'), url: exploreLinkUrlSchema, profile: downloadProfileRefSchema.optional()}),
 	z.strictObject({kind: z.literal('download-video'), url: exploreLinkUrlSchema, profile: downloadProfileRefSchema.optional()}),
-	z.strictObject({kind: z.literal('list'), url: exploreLinkUrlSchema, answer: z.enum(['background', 'first'])}),
+	z.strictObject({kind: z.literal('list'), url: exploreLinkUrlSchema, answer: z.enum(['background', 'first', 'pick'])}),
 	z.strictObject({kind: z.literal('interactive'), url: exploreLinkUrlSchema})
 ])
 export type ExploreLinkAction = z.infer<typeof exploreLinkActionSchema>

@@ -119,6 +119,7 @@
 				"uploads": "Download the uploads in the background",
 				"watchLater": "Download Watch later in the background"
 			},
+			"chooseFromList": "Choose what to download…",
 			"copyLink": "Copy link",
 			"downloadFirst": "Download the first {{count}}",
 			"downloadThisVideo": "Download this video · {{profileName}}",
