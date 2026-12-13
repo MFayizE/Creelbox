@@ -27,6 +27,7 @@ import {createHotkeyMock} from './dev/hotkeyMock.js'
 import {buildProbeErrorForKind} from './dev/scenarios/probeScenarios.js'
 import {createExploreMock} from './dev/exploreMock.js'
 import {createSiteRequestsMock} from './dev/siteRequestsMock.js'
+import {createQueueTransferMock} from './dev/queueTransferMock.js'
 import {showcaseProbe, showcaseQueueItem} from './dev/showcaseContent.js'
 
 const BROWSER_MOCK_LAUNCH_STORAGE_KEY = 'creelbox:browserMockLaunch'
@@ -152,6 +153,7 @@ export function installBrowserMock(): void {
 	let settings: AppSettings = scenarioState.settings
 	const exploreMock = createExploreMock(scenarioState.explore)
 	const siteRequestsMock = createSiteRequestsMock()
+	const onQueueTransfer = createQueueTransferMock(() => queueItems)
 	// The Explore sign-ins downloads marked as not working; "Use my sign-in again" clears one.
 	let notWorkingSignIns: string[] = scenarioState.scenario.id === 'explore-signin-not-working' ? ['instagram', 'x'] : []
 	const notWorkingListeners = new Set<(sites: string[]) => void>()
@@ -739,7 +741,8 @@ export function installBrowserMock(): void {
 				onScheduler: listener => {
 					queueSchedulerListeners.add(listener)
 					return () => queueSchedulerListeners.delete(listener)
-				}
+				},
+				onTransfer: onQueueTransfer
 			}
 		},
 

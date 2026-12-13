@@ -72,7 +72,14 @@ const mockAppApi = {
 			pauseAll: vi.fn().mockResolvedValue({ok: true, data: {scheduler: 'paused', done: [], failed: []}}),
 			resumeAll: vi.fn().mockResolvedValue({ok: true, data: {scheduler: 'running', done: [], failed: []}})
 		},
-		events: {onSnapshot: vi.fn().mockReturnValue(() => undefined), onAdded: vi.fn().mockReturnValue(() => undefined), onUpdated: vi.fn().mockReturnValue(() => undefined), onRemoved: vi.fn().mockReturnValue(() => undefined), onScheduler: vi.fn().mockReturnValue(() => undefined)}
+		events: {
+			onSnapshot: vi.fn().mockReturnValue(() => undefined),
+			onAdded: vi.fn().mockReturnValue(() => undefined),
+			onUpdated: vi.fn().mockReturnValue(() => undefined),
+			onRemoved: vi.fn().mockReturnValue(() => undefined),
+			onScheduler: vi.fn().mockReturnValue(() => undefined),
+			onTransfer: vi.fn().mockReturnValue(() => undefined)
+		}
 	},
 	explore: {
 		navigate: vi.fn(),

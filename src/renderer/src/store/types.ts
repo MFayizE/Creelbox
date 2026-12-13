@@ -38,6 +38,7 @@ import type {
 	QueueOutputTargetChangeResult,
 	QueueSelectionAction,
 	QueueSelectionCommandResult,
+	QueueTransferSample,
 	MediaTags,
 	SubtitleFormat,
 	SubtitleMap,
@@ -433,6 +434,12 @@ export interface QueueSlice {
 	// A one-shot command for the Downloads tab, raised by a toast's View: show
 	// this row. The tab consumes it once the row is on screen.
 	queueFocus: QueueFocus | null
+	// Live transfer rates for the rows that are moving bytes, keyed by item id,
+	// as the last queue:event:transfer carried them. Replaced whole on every
+	// event and never persisted, so a row that stopped reporting drops out
+	// instead of keeping its last number. Read it through the selectors in
+	// `queueTransfers.ts`.
+	queueTransfers: Record<string, QueueTransferSample>
 
 	addToQueue: () => Promise<void>
 	addAndDownloadImmediately: () => Promise<void>

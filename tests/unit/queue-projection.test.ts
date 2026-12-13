@@ -1,17 +1,17 @@
 import {describe, expect, it, vi} from 'vite-plus/test'
 import {applyQueueProjectionBatch, bindQueueProjection, projectQueueSnapshot, type QueueProjectionBindings} from '@renderer/store/queueProjection.js'
-import type {QueueItem, QueueSchedulerEventPayload, QueueSnapshotPayload} from '@shared/types.js'
+import type {QueueItem, QueueSchedulerEventPayload, QueueSnapshotPayload, QueueTransferEventPayload, QueueTransferSample} from '@shared/types.js'
 import {makeItem} from '../shared/fixtures.js'
 
-function state(queue: QueueItem[] = []): {queue: QueueItem[]; schedulerPaused: boolean} {
-	return {queue, schedulerPaused: false}
+function state(queue: QueueItem[] = [], queueTransfers: Record<string, QueueTransferSample> = {}): {queue: QueueItem[]; schedulerPaused: boolean; queueTransfers: Record<string, QueueTransferSample>} {
+	return {queue, schedulerPaused: false, queueTransfers}
 }
 
 describe('QueueProjection', () => {
 	it('projects snapshots', () => {
 		const patch = projectQueueSnapshot({items: [makeItem({id: 'q1', status: 'done'})], schedulerPaused: false})
 
-		expect(patch).toEqual({queue: [expect.objectContaining({id: 'q1', status: 'done'})], schedulerPaused: false})
+		expect(patch).toEqual({queue: [expect.objectContaining({id: 'q1', status: 'done'})], schedulerPaused: false, queueTransfers: {}})
 	})
 
 	it('projects the scheduler-paused flag into state', () => {
@@ -58,7 +58,8 @@ describe('QueueProjection', () => {
 			onScheduler: listener => {
 				listeners.scheduler = listener
 				return vi.fn()
-			}
+			},
+			onTransfer: () => vi.fn()
 		}
 		let current = {...state([makeItem({id: 'q1', status: 'running'})]), settings: {common: {successfulDownloadCount: 2}}}
 		const scheduled: (() => void)[] = []
@@ -99,7 +100,8 @@ describe('QueueProjection', () => {
 				listeners.removed = listener
 				return vi.fn()
 			},
-			onScheduler: () => vi.fn()
+			onScheduler: () => vi.fn(),
+			onTransfer: () => vi.fn()
 		}
 		let current = {...state([makeItem({id: 'q1', status: 'running'}), makeItem({id: 'q2', status: 'done'})]), settings: {common: {successfulDownloadCount: 2}}}
 		const scheduled: (() => void)[] = []
@@ -128,7 +130,8 @@ describe('QueueProjection', () => {
 			onScheduler: listener => {
 				listeners.scheduler = listener
 				return vi.fn()
-			}
+			},
+			onTransfer: () => vi.fn()
 		}
 		let current = {...state([makeItem({id: 'q1', status: 'pending'})]), settings: {common: {successfulDownloadCount: 0}}}
 
@@ -183,7 +186,8 @@ describe('QueueProjection', () => {
 				listeners.removed = listener
 				return vi.fn()
 			},
-			onScheduler: () => vi.fn()
+			onScheduler: () => vi.fn(),
+			onTransfer: () => vi.fn()
 		}
 		const placeholder = makeItem({id: 'x', status: 'probing', job: {kind: 'unresolved', extractor: '', extractorKey: ''}, probeMode: 'video'})
 		let current = {...state([placeholder]), settings: {common: {successfulDownloadCount: 0}}}
@@ -214,7 +218,8 @@ describe('QueueProjection', () => {
 				listeners.removed = listener
 				return vi.fn()
 			},
-			onScheduler: () => vi.fn()
+			onScheduler: () => vi.fn(),
+			onTransfer: () => vi.fn()
 		}
 		let current = {...state([]), settings: {common: {successfulDownloadCount: 0}}}
 		const scheduled: (() => void)[] = []
@@ -225,5 +230,62 @@ describe('QueueProjection', () => {
 		for (const flush of scheduled) flush()
 
 		expect(current.queue).toEqual([])
+	})
+
+	it('binds transfer events to the queueTransfers state field, whole each time', () => {
+		const listeners: Partial<{transfer: (event: QueueTransferEventPayload) => void}> = {}
+		const events: QueueProjectionBindings = {
+			onSnapshot: () => vi.fn(),
+			onAdded: () => vi.fn(),
+			onUpdated: () => vi.fn(),
+			onRemoved: () => vi.fn(),
+			onScheduler: () => vi.fn(),
+			onTransfer: listener => {
+				listeners.transfer = listener
+				return vi.fn()
+			}
+		}
+		let current = {...state([makeItem({id: 'q1', status: 'running'}), makeItem({id: 'q2', status: 'running'})]), settings: {common: {successfulDownloadCount: 0}}}
+
+		bindQueueProjection({events, get: () => current, set: patcher => (current = {...current, ...patcher(current)}), schedule: callback => callback(), readSuccessfulDownloadCount: () => 0, onDoneIncrements: vi.fn()})
+
+		listeners.transfer?.({items: {q1: {speedBps: 1_000, etaSeconds: 4}, q2: {speedBps: 500}}})
+		expect(current.queueTransfers).toEqual({q1: {speedBps: 1_000, etaSeconds: 4}, q2: {speedBps: 500}})
+
+		// q2 stopped reporting: it is absent from the payload, so it is gone from
+		// state rather than left on its last reading.
+		listeners.transfer?.({items: {q1: {speedBps: 1_200}}})
+		expect(current.queueTransfers).toEqual({q1: {speedBps: 1_200}})
+
+		listeners.transfer?.({items: {}})
+		expect(current.queueTransfers).toEqual({})
+	})
+
+	it('a snapshot drops the rates read before it', () => {
+		expect(projectQueueSnapshot({items: [makeItem({id: 'q1', status: 'running'})], schedulerPaused: false}).queueTransfers).toEqual({})
+	})
+
+	it('transfer events stop reaching state once the projection unbinds', () => {
+		const listeners: Partial<{transfer: (event: QueueTransferEventPayload) => void}> = {}
+		const unbindTransfer = vi.fn()
+		const events: QueueProjectionBindings = {
+			onSnapshot: () => vi.fn(),
+			onAdded: () => vi.fn(),
+			onUpdated: () => vi.fn(),
+			onRemoved: () => vi.fn(),
+			onScheduler: () => vi.fn(),
+			onTransfer: listener => {
+				listeners.transfer = listener
+				return unbindTransfer
+			}
+		}
+		let current = {...state([makeItem({id: 'q1', status: 'running'})]), settings: {common: {successfulDownloadCount: 0}}}
+
+		const unbind = bindQueueProjection({events, get: () => current, set: patcher => (current = {...current, ...patcher(current)}), schedule: callback => callback(), readSuccessfulDownloadCount: () => 0, onDoneIncrements: vi.fn()})
+		unbind()
+
+		expect(unbindTransfer).toHaveBeenCalledOnce()
+		listeners.transfer?.({items: {q1: {speedBps: 9}}})
+		expect(current.queueTransfers).toEqual({})
 	})
 })

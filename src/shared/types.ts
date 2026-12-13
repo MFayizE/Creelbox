@@ -399,6 +399,21 @@ export interface QueueSchedulerEventPayload {
 	paused: boolean
 }
 
+// One running row's live transfer reading. Live-only by construction: it never
+// joins QueueItem, so nothing here can reach the queue file on disk.
+export interface QueueTransferSample {
+	speedBps: number
+	etaSeconds?: number
+}
+
+// Wire format for queue:event:transfer — every running row that reported a
+// rate recently, keyed by queue item id, sent on its own cadence apart from
+// the snapshot and whole each time: a row that stopped reporting is absent
+// from the next payload, so a reading decays instead of freezing.
+export interface QueueTransferEventPayload {
+	items: Record<string, QueueTransferSample>
+}
+
 export interface QueueResumeContext {
 	kind: 'media-retry'
 	tempDir: string

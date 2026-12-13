@@ -54,7 +54,14 @@ function buildMockApi(settingsOverrides: Record<string, unknown> = {}) {
 				clearCompleted: vi.fn().mockResolvedValue(ok(undefined)),
 				remove: vi.fn().mockResolvedValue(ok(undefined))
 			},
-			events: {onSnapshot: vi.fn().mockReturnValue(() => undefined), onAdded: vi.fn().mockReturnValue(() => undefined), onUpdated: vi.fn().mockReturnValue(() => undefined), onRemoved: vi.fn().mockReturnValue(() => undefined), onScheduler: vi.fn().mockReturnValue(() => undefined)}
+			events: {
+				onSnapshot: vi.fn().mockReturnValue(() => undefined),
+				onAdded: vi.fn().mockReturnValue(() => undefined),
+				onUpdated: vi.fn().mockReturnValue(() => undefined),
+				onRemoved: vi.fn().mockReturnValue(() => undefined),
+				onScheduler: vi.fn().mockReturnValue(() => undefined),
+				onTransfer: vi.fn().mockReturnValue(() => undefined)
+			}
 		},
 		explore: {getState: vi.fn().mockResolvedValue(ok({url: '', title: '', canGoBack: false, canGoForward: false, loading: false, signedIn: false, error: null})), onStateChanged: vi.fn().mockReturnValue(() => undefined), onPointerInView: vi.fn().mockReturnValue(() => undefined)},
 		siteRequests: {
