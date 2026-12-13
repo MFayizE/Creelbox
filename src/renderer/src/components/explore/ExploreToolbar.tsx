@@ -228,9 +228,10 @@ export function ExploreToolbar({
 					<ExploreAddressBar url={state.url} searchEngine={searchEngine} onSubmit={onSubmitAddress} onEdit={onAddressEdit} />
 					{grabbable ? (
 						<Hint label={t('explore.sniffer.open')}>
-							<Button type="button" variant="outline" size="sm" onClick={onSniff} className="shrink-0 gap-1.5 rounded-deck-control border-primary bg-accent text-deck-micro font-bold text-selected" data-testid="explore-sniff-pill">
+							{/* The dot holds its size; the words give way first, so the pill still fits a narrow or zoomed window. */}
+							<Button type="button" variant="outline" size="sm" onClick={onSniff} className="min-w-0 shrink gap-1.5 rounded-deck-control border-primary bg-accent text-deck-micro font-bold text-selected" data-testid="explore-sniff-pill">
 								<span className="size-1.5 shrink-0 rounded-full bg-current" aria-hidden />
-								{sniffCount === null ? t('explore.sniffer.title') : t('explore.sniffer.detected', {count: sniffCount})}
+								<span className="truncate">{sniffCount === null ? t('explore.sniffer.title') : t('explore.sniffer.detected', {count: sniffCount})}</span>
 							</Button>
 						</Hint>
 					) : null}
