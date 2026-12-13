@@ -35,6 +35,8 @@ export function QueueSelectionProvider({selection, children}: {selection: QueueS
 	return <QueueSelectionContext value={selection}>{children}</QueueSelectionContext>
 }
 
+// `itemTitle`, not `title`: the repo bans the native title attribute in favour
+// of Hint, and the guard that enforces it reads prop names.
 export function QueueRowCheckbox({itemId, itemTitle}: {itemId: string; itemTitle: string}): ReactNode {
 	const {t} = useTranslation()
 	const selection = useContext(QueueSelectionContext)
