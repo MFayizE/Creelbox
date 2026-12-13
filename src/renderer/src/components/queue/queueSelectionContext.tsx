@@ -1,4 +1,4 @@
-import {createContext, useContext, type ReactNode} from 'react'
+import {createContext, memo, useContext, type ReactNode} from 'react'
 import {useTranslation} from 'react-i18next'
 import {Copy, FolderOpen, Pause, Play, RotateCcw, Trash2} from 'lucide-react'
 import {QUEUE_STATUS} from '@shared/schemas.js'
@@ -37,11 +37,11 @@ export function QueueSelectionProvider({selection, children}: {selection: QueueS
 
 // `itemTitle`, not `title`: the repo bans the native title attribute in favour
 // of Hint, and the guard that enforces it reads prop names.
-export function QueueRowCheckbox({itemId, itemTitle}: {itemId: string; itemTitle: string}): ReactNode {
+export const QueueRowCheckbox = memo(function QueueRowCheckbox({itemId, itemTitle}: {itemId: string; itemTitle: string}): ReactNode {
 	const {t} = useTranslation()
 	const selection = useContext(QueueSelectionContext)
 	return <Checkbox checked={selection.isChecked(itemId)} onCheckedChange={() => selection.onToggle(itemId)} onClick={event => event.stopPropagation()} aria-label={t('queue.select.row', {title: itemTitle})} data-testid={`queue-select-${itemId}`} />
-}
+})
 
 export function QueueSelectAllCheckbox(): ReactNode {
 	const {t} = useTranslation()
@@ -57,7 +57,7 @@ export function QueueSelectAllCheckbox(): ReactNode {
  * most needs an answer. A finished one offers its folder. Anything still going
  * offers the pause or the resume, whichever applies.
  */
-export function QueueRowActions({item}: {item: QueueItem}): ReactNode {
+export const QueueRowActions = memo(function QueueRowActions({item}: {item: QueueItem}): ReactNode {
 	const {t} = useTranslation()
 	const {onRowAction} = useContext(QueueSelectionContext)
 	const stop = (action: QueueSelectedAction) => (event: {stopPropagation: () => void}) => {
@@ -93,7 +93,7 @@ export function QueueRowActions({item}: {item: QueueItem}): ReactNode {
 			</RowAction>
 		</div>
 	)
-}
+})
 
 function RowAction({label, testId, onClick, children}: {label: string; testId: string; onClick: (event: {stopPropagation: () => void}) => void; children: ReactNode}): ReactNode {
 	return (
