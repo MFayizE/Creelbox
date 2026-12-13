@@ -91,6 +91,21 @@
 			"proxyTitle": "Explore can't connect through your proxy",
 			"retry": "Retry"
 		},
+		"home": {
+			"body": "Browse ad-free inside Creelbox. Right-click any video, playlist or Short to pull it with your active profile.",
+			"dial": {
+				"archive": "Films, concerts and talks",
+				"bandcamp": "Full albums and FLAC",
+				"dailymotion": "HD broadcast streams",
+				"reddit": "Video with its audio merged",
+				"soundcloud": "Sets, mixes and lossless",
+				"twitch": "Past broadcasts and clips",
+				"vimeo": "4K ProRes and cinema",
+				"youtube": "Videos, Shorts and mixes"
+			},
+			"titleAccent": "2,000+ supported sites",
+			"titleLead": "Explore"
+		},
 		"linkCallout": {
 			"body": "Right-click any video, playlist or channel link on the page to download it with your active profile, pick another profile, or open the step-by-step flow.",
 			"title": "Right-click a link to download it"
@@ -175,7 +190,7 @@
 			"forward": "Forward",
 			"fullLayout": "Show full layout",
 			"grabUnavailable": "Open a video, playlist, or channel to download it",
-			"home": "YouTube home",
+			"home": "Explore home",
 			"interactiveHint": "Interactive Download: choose format, subtitles and more…",
 			"mute": "Mute this page",
 			"refusedHint": "Explore can't open that address.",

@@ -518,6 +518,23 @@ describe('Explore compact layout', () => {
 		expect(useAppStore.getState().exploreFocusMode).toBe(false)
 	})
 
+	// Home is a page of ours: it takes the viewport's place rather than covering
+	// it, so the native view is unmounted and the page behind stops.
+	it('opens its own shelf from Home, and a card goes to that site', async () => {
+		renderExplore()
+		expect(screen.queryByTestId('explore-home')).toBeNull()
+
+		fireEvent.click(screen.getByRole('button', {name: 'Explore home'}))
+
+		await waitFor(() => expect(screen.getByTestId('explore-home')).toBeInTheDocument())
+		expect(screen.queryByTestId('explore-preview')).toBeNull()
+
+		fireEvent.click(screen.getByTestId('explore-home-dial-vimeo'))
+
+		await waitFor(() => expect(screen.queryByTestId('explore-home')).toBeNull())
+		expect(window.appApi.explore.navigate).toHaveBeenCalledWith({kind: 'address', url: 'https://vimeo.com/'})
+	})
+
 	it('leaves the rail alone, wherever you are and whatever the setting says', () => {
 		seedSettings({exploreNoticeSeen: true, exploreModeAutoSwitched: true, cookiesMode: 'explore', exploreCompactChrome: true})
 		renderHome()
@@ -822,9 +839,9 @@ describe('Explore toolbar', () => {
 		fireEvent.click(screen.getByRole('button', {name: 'Back'}))
 		fireEvent.click(screen.getByRole('button', {name: 'Forward'}))
 		fireEvent.click(screen.getByRole('button', {name: 'Reload'}))
-		fireEvent.click(screen.getByRole('button', {name: 'YouTube home'}))
 
-		expect(vi.mocked(window.appApi.explore.navigate).mock.calls.map(([command]) => command)).toEqual([{kind: 'back'}, {kind: 'forward'}, {kind: 'reload'}, {kind: 'home'}])
+		// Home is Creelbox's own shelf now, so it never reaches the view.
+		expect(vi.mocked(window.appApi.explore.navigate).mock.calls.map(([command]) => command)).toEqual([{kind: 'back'}, {kind: 'forward'}, {kind: 'reload'}])
 	})
 
 	// P2-R36: the shield's state is in its pressed state, its icon and its
@@ -997,7 +1014,7 @@ describe('Explore toolbar tooltips', () => {
 		['Back', 'Back'],
 		['Forward', 'Forward'],
 		['Reload', 'Reload'],
-		['YouTube home', 'YouTube home']
+		['Explore home', 'Explore home']
 	] as const)('shows %s on hover', async (name, text) => {
 		await renderOn(WATCH_URL)
 		emitState({url: WATCH_URL, canGoBack: true, canGoForward: true})

@@ -758,6 +758,13 @@ body {
    profile cards). One look for "selectable" and one for "selected" across the
    app. Selected is driven by the control's own state: a checked radio inside
    (`:has([data-checked])`) or a pressed toggle (`[data-pressed]`). */
+/* Explore's own first page: the lime falls from the top edge, as on the deck's
+   canvas, so the shelf of sites sits in Creelbox's light rather than on a flat
+   panel. */
+@utility explore-home {
+	background-image: radial-gradient(800px 360px at 50% 0%, color-mix(in srgb, var(--primary) 11%, transparent), transparent 65%);
+}
+
 /* The card that is in force, on a shelf of cards that are not: a lime wash
    falling into deep green, lit from its own top-left corner. */
 @utility card-active-fill {

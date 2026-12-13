@@ -1,0 +1,1 @@
+**Explore opens on its own shelf.** Home is a page of Creelbox's rather than one site's: the mark, what the browser can reach, and one click each to YouTube, Vimeo, Twitch, SoundCloud, Bandcamp, Dailymotion, Reddit and the Internet Archive. The address bar always took any site; now the first page says so.
