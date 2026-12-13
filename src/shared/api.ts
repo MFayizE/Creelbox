@@ -166,6 +166,7 @@ export interface AppApi {
 		setBounds(rect: ExploreViewBounds): Promise<Result<void>>
 		setVisible(visible: boolean): Promise<Result<void>>
 		setActive(active: boolean): Promise<Result<void>>
+		setMuted(muted: boolean): Promise<Result<void>>
 		signOut(): Promise<Result<void>>
 		getState(): Promise<Result<ExploreViewState>>
 		// A JPEG data URL of the shown page, or null when there is none to take.

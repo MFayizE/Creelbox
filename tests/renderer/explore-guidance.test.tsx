@@ -11,7 +11,7 @@ import {buildMockAppApi} from '../shared/mockAppApi.js'
 
 const SINGLE_URL = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
 const BOT_BLOCK: ProbeError = {kind: 'ytdlp', error: {kind: 'botBlock', raw: "Sign in to confirm you're not a bot"}}
-const VIEW: ExploreViewState = {url: '', title: '', canGoBack: false, canGoForward: false, loading: false, signedIn: false, error: null, adBlock: 'off'}
+const VIEW: ExploreViewState = {url: '', title: '', canGoBack: false, canGoForward: false, loading: false, signedIn: false, error: null, adBlock: 'off', adBlockCount: 0}
 
 function seed(common: Partial<AppSettings['common']>, signedIn: boolean | null): void {
 	const base = defaultAppSettings('/tmp')

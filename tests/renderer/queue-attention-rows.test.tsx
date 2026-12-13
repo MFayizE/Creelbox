@@ -26,7 +26,7 @@ vi.mock('@tanstack/react-virtual', () => ({
 const UNRESOLVED: QueueItem['job'] = {kind: 'unresolved', extractor: '', extractorKey: ''}
 const URL = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
 const BOT_BLOCK: LocalizedError = {kind: 'botBlock', raw: "Sign in to confirm you're not a bot"}
-const VIEW: ExploreViewState = {url: '', title: '', canGoBack: false, canGoForward: false, loading: false, signedIn: false, error: null, adBlock: 'off'}
+const VIEW: ExploreViewState = {url: '', title: '', canGoBack: false, canGoForward: false, loading: false, signedIn: false, error: null, adBlock: 'off', adBlockCount: 0}
 
 const actions = {retryQuickDownloadRow: vi.fn(), retryQuickDownloadRowWithCookies: vi.fn(), chooseQuickDownloadRow: vi.fn(), cancelItemDownload: vi.fn(), retryQueueItem: vi.fn(), takeListOffer: vi.fn(), dismissListOffer: vi.fn()}
 

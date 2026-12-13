@@ -48,6 +48,8 @@ export function makeHarness(opts: {settings?: Partial<CommonSettings>; isPackage
 	const adBlock = {
 		apply: vi.fn((_enabled: boolean): Promise<boolean> => Promise.resolve(false)),
 		getStatus: vi.fn(() => adBlockStatus),
+		blockedCount: vi.fn(() => 0),
+		resetBlockedCount: vi.fn(),
 		onStatusChange: vi.fn((listener: (status: ExploreAdBlockStatus) => void) => {
 			adBlockListeners.add(listener)
 			return () => adBlockListeners.delete(listener)

@@ -1,4 +1,4 @@
-import {useEffect, useRef, type ReactNode, type RefObject} from 'react'
+import {useState, useEffect, useRef, type ReactNode, type RefObject} from 'react'
 import {useShallow} from 'zustand/react/shallow'
 import type {ExploreNavigateCommand, ExploreViewState} from '@shared/types.js'
 import {isExploreAdBlockOn} from '@shared/exploreAdBlock.js'
@@ -21,9 +21,9 @@ import {buildDownloadProfileActionModel} from '../wizard/downloadProfileActions.
 import {ExploreToolbar, type ExploreProfileMenuActions} from './ExploreToolbar.js'
 import {ExploreViewport} from './ExploreViewport.js'
 
-const NO_PAGE: ExploreViewState = {url: '', title: '', canGoBack: false, canGoForward: false, loading: false, signedIn: false, error: null, adBlock: 'off'}
+const NO_PAGE: ExploreViewState = {url: '', title: '', canGoBack: false, canGoForward: false, loading: false, signedIn: false, error: null, adBlock: 'off', adBlockCount: 0}
 
-const NO_PAGE_AD_BLOCK_ON: ExploreViewState = {...NO_PAGE, adBlock: 'starting'}
+const NO_PAGE_AD_BLOCK_ON: ExploreViewState = {...NO_PAGE, adBlock: 'starting', adBlockCount: 0}
 
 // Edit, New and Manage in the profile menu belong to the home (its editor and
 // tabs). In compact layout the home's icon-only tab list rides in the toolbar.
@@ -56,6 +56,21 @@ function ExploreBrowser({onEditProfile, onNewProfile, onManageProfiles}: Explore
 	const setExploreAdBlock = useAppStore(s => s.setExploreAdBlock)
 	const autoDownload = useAppStore(s => s.settings?.common.clipboardAutoDownload ?? false)
 	const setClipboardAutoDownload = useAppStore(s => s.setClipboardAutoDownload)
+	const focusMode = useAppStore(s => s.exploreFocusMode)
+	const setExploreFocusMode = useAppStore(s => s.setExploreFocusMode)
+	// The page's own mute lives for the session, like a browser tab's.
+	const [muted, setMuted] = useState(false)
+
+	// Escape leaves cinema focus, the way it leaves anything else that took the
+	// screen. Bound while focus is on, so it never swallows Escape otherwise.
+	useEffect(() => {
+		if (!focusMode) return
+		const onKey = (event: KeyboardEvent): void => {
+			if (event.key === 'Escape') setExploreFocusMode(false)
+		}
+		window.addEventListener('keydown', onKey)
+		return () => window.removeEventListener('keydown', onKey)
+	}, [focusMode, setExploreFocusMode])
 	const zoom = useAppStore(s => exploreZoomOf(s.settings?.common ?? {}))
 	const setExploreZoom = useAppStore(s => s.setExploreZoom)
 	const compact = useAppStore(selectCompactChrome)
@@ -110,6 +125,13 @@ function ExploreBrowser({onEditProfile, onNewProfile, onManageProfiles}: Explore
 				onDownloadVideo={grabVideo}
 				onInteractive={() => openExploreInteractive(state.url)}
 				onToggleAdBlock={enabled => void setExploreAdBlock(enabled)}
+				muted={muted}
+				onToggleMuted={next => {
+					setMuted(next)
+					void window.appApi.explore.setMuted(next)
+				}}
+				focusMode={focusMode}
+				onToggleFocusMode={setExploreFocusMode}
 				autoDownload={autoDownload}
 				autoDownloadProfileName={autoDownloadProfileName}
 				onToggleAutoDownload={enabled => void setClipboardAutoDownload(enabled)}

@@ -17,7 +17,7 @@ import {buildMockAppApi} from '../shared/mockAppApi.js'
 // Interactive. The link comes from a web page, so it is checked again.
 
 const INITIAL_STORE = useAppStore.getState()
-const HOME: ExploreViewState = {url: 'https://www.youtube.com/', title: 'YouTube', canGoBack: false, canGoForward: false, loading: false, signedIn: false, error: null, adBlock: 'off'}
+const HOME: ExploreViewState = {url: 'https://www.youtube.com/', title: 'YouTube', canGoBack: false, canGoForward: false, loading: false, signedIn: false, error: null, adBlock: 'off', adBlockCount: 0}
 const WATCH_URL = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
 
 let linkListener: ((action: ExploreLinkAction) => void) | null = null

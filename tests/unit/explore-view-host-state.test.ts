@@ -106,8 +106,8 @@ describe('ExploreViewHost state', () => {
 		await vi.waitFor(() => expect(lastState(h.emit).signedIn).toBe(true))
 
 		const state = lastState(h.emit)
-		expect(state).toEqual({url: 'https://www.youtube.com/watch?v=abc', title: 'A video - YouTube', canGoBack: true, canGoForward: false, loading: false, signedIn: true, error: null, adBlock: 'off'})
-		expect(Object.keys(state).sort()).toEqual(['adBlock', 'canGoBack', 'canGoForward', 'error', 'loading', 'signedIn', 'title', 'url'])
+		expect(state).toEqual({url: 'https://www.youtube.com/watch?v=abc', title: 'A video - YouTube', canGoBack: true, canGoForward: false, loading: false, signedIn: true, error: null, adBlock: 'off', adBlockCount: 0})
+		expect(Object.keys(state).sort()).toEqual(['adBlock', 'adBlockCount', 'canGoBack', 'canGoForward', 'error', 'loading', 'signedIn', 'title', 'url'])
 		expect(JSON.stringify(h.emit.mock.calls)).not.toMatch(/secret-value|SID|SAPISID|cookie/i)
 	})
 

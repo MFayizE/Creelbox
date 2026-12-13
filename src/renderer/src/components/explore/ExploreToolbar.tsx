@@ -1,6 +1,6 @@
 import {useState, type ReactNode} from 'react'
 import {useTranslation} from 'react-i18next'
-import {ArrowLeft, ArrowRight, ChevronDown, House, Maximize2, Minimize2, Play, RotateCw, ShieldAlert, ShieldCheck, ShieldEllipsis, ShieldOff, WandSparkles, Zap, type LucideIcon} from 'lucide-react'
+import {ArrowLeft, ArrowRight, ChevronDown, House, Maximize2, Minimize2, Play, RotateCw, ShieldAlert, ShieldCheck, ShieldEllipsis, ShieldOff, Shrink, Expand, Volume2, VolumeX, WandSparkles, Zap, type LucideIcon} from 'lucide-react'
 import type {ExploreAdBlockStatus, ExploreSearchEngine, ListKind} from '@shared/schemas.js'
 import type {DownloadProfile, DownloadProfileRef, ExploreNavigateCommand, ExploreViewState} from '@shared/types.js'
 import type {DownloadProfileActionModel} from '../wizard/downloadProfileActions.js'
@@ -46,6 +46,10 @@ interface ExploreToolbarProps {
 	onDownloadVideo: () => void
 	onInteractive: () => void
 	onToggleAdBlock: (enabled: boolean) => void
+	muted: boolean
+	onToggleMuted: (muted: boolean) => void
+	focusMode: boolean
+	onToggleFocusMode: (focus: boolean) => void
 	autoDownload: boolean
 	autoDownloadProfileName: string
 	onToggleAutoDownload: (enabled: boolean) => void
@@ -62,7 +66,7 @@ const AD_BLOCK_STATUS_KEY = {off: 'explore.toolbar.adBlock.off', starting: 'expl
 
 // P2-R36: pressed while the setting is on, whatever came of it; the icon and
 // the tooltip say which.
-function AdBlockToggle({status, onToggle}: {status: ExploreAdBlockStatus; onToggle: (enabled: boolean) => void}): ReactNode {
+function AdBlockToggle({status, blocked, onToggle}: {status: ExploreAdBlockStatus; blocked: number; onToggle: (enabled: boolean) => void}): ReactNode {
 	const {t} = useTranslation()
 	const Icon = AD_BLOCK_ICONS[status]
 	const enabled = status !== 'off'
@@ -71,12 +75,41 @@ function AdBlockToggle({status, onToggle}: {status: ExploreAdBlockStatus; onTogg
 			label={
 				<div className="flex flex-col gap-0.5">
 					<span>{t(AD_BLOCK_STATUS_KEY[status])}</span>
+					{enabled && blocked > 0 ? <span>{t('explore.toolbar.adBlock.blocked', {count: blocked})}</span> : null}
 					<span>{t('explore.toolbar.adBlock.accountNote')}</span>
 				</div>
 			}
 		>
 			<Toggle variant="outline" size="icon-sm" pressed={enabled} onPressedChange={onToggle} aria-label={t('explore.toolbar.adBlock.aria')} data-adblock={status} data-testid="explore-adblock">
 				<Icon className={status === 'unavailable' ? 'text-warning' : undefined} aria-hidden />
+			</Toggle>
+		</Hint>
+	)
+}
+
+// Pressed while the page is silenced. A page off screen is silent anyway; this
+// is the one the user asked for, and it survives a reload.
+function MuteToggle({muted, onToggle}: {muted: boolean; onToggle: (muted: boolean) => void}): ReactNode {
+	const {t} = useTranslation()
+	const Icon = muted ? VolumeX : Volume2
+	return (
+		<Hint label={muted ? t('explore.toolbar.unmute') : t('explore.toolbar.mute')}>
+			<Toggle variant="outline" size="icon-sm" pressed={muted} onPressedChange={onToggle} aria-label={t('explore.toolbar.mute')} data-testid="explore-mute">
+				<Icon aria-hidden />
+			</Toggle>
+		</Hint>
+	)
+}
+
+// Cinema focus: the rail steps out and the page takes its width. Escape, or
+// pressing it again, puts the chrome back.
+function FocusToggle({focus, onToggle}: {focus: boolean; onToggle: (focus: boolean) => void}): ReactNode {
+	const {t} = useTranslation()
+	const Icon = focus ? Shrink : Expand
+	return (
+		<Hint label={focus ? t('explore.toolbar.focusExit') : t('explore.toolbar.focus')}>
+			<Toggle variant="outline" size="icon-sm" pressed={focus} onPressedChange={onToggle} aria-label={t('explore.toolbar.focus')} data-testid="explore-focus">
+				<Icon aria-hidden />
 			</Toggle>
 		</Hint>
 	)
@@ -130,6 +163,10 @@ export function ExploreToolbar({
 	onDownloadVideo,
 	onInteractive,
 	onToggleAdBlock,
+	muted,
+	onToggleMuted,
+	focusMode,
+	onToggleFocusMode,
 	autoDownload,
 	autoDownloadProfileName,
 	onToggleAutoDownload,
@@ -157,10 +194,10 @@ export function ExploreToolbar({
 	const interactiveHint = t('explore.toolbar.interactiveHint')
 	return (
 		<NativeViewPointerEntries value={pointerEntries}>
-			{/* Two rows, as a browser has them: where you are, then what you do with
-			    it. Compact folds them back into one wherever that still fits -- it
-			    exists to give the page back its height. */}
-			<div role="toolbar" aria-label={t('explore.toolbar.aria')} className={cn('flex min-w-0 gap-2', compact ? 'flex-wrap items-center @xl:flex-nowrap' : 'flex-col')} data-testid="explore-toolbar">
+			{/* One bar, as a browser has it: where you are, what you do with it, and
+			    what the page itself is allowed to do. Everything the two rows held
+			    sits on this line, so the page keeps the height the second row took. */}
+			<div role="toolbar" aria-label={t('explore.toolbar.aria')} className="flex min-w-0 flex-wrap items-center gap-2 @3xl:flex-nowrap" data-testid="explore-toolbar">
 				<div className="flex min-w-0 flex-1 items-center gap-2" data-testid="explore-address-row">
 					<ButtonGroup>
 						<Hint label={t('explore.toolbar.back')}>
@@ -185,12 +222,9 @@ export function ExploreToolbar({
 						</Hint>
 					</ButtonGroup>
 					<ExploreAddressBar url={state.url} searchEngine={searchEngine} onSubmit={onSubmitAddress} onEdit={onAddressEdit} />
-					<AdBlockToggle status={state.adBlock} onToggle={onToggleAdBlock} />
-					<AutoDownloadToggle enabled={autoDownload} profileName={autoDownloadProfileName} onToggle={onToggleAutoDownload} />
 				</div>
 
 				<div className="flex min-w-0 flex-wrap items-center justify-end gap-2" data-testid="explore-action-row">
-					<ExploreZoomControl zoom={zoom} onChange={onZoomChange} />
 					{/* On a row of its own (narrow or zoomed windows) the cluster shrinks and the Download label truncates. */}
 					<div className="flex min-w-0 max-w-full items-center gap-2 sm:me-auto" data-testid="explore-download-cluster">
 						<Popover open={menuOpen} onOpenChange={setMenuOpen}>
@@ -239,6 +273,12 @@ export function ExploreToolbar({
 							</Button>
 						</Hint>
 					</div>
+					<span className="mx-0.5 hidden h-5 w-px shrink-0 bg-border @3xl:block" aria-hidden />
+					<AdBlockToggle status={state.adBlock} blocked={state.adBlockCount} onToggle={onToggleAdBlock} />
+					<MuteToggle muted={muted} onToggle={onToggleMuted} />
+					<FocusToggle focus={focusMode} onToggle={onToggleFocusMode} />
+					<AutoDownloadToggle enabled={autoDownload} profileName={autoDownloadProfileName} onToggle={onToggleAutoDownload} />
+					<ExploreZoomControl zoom={zoom} onChange={onZoomChange} />
 					<CompactToggle compact={compact} onToggle={onToggleCompact} />
 				</div>
 			</div>

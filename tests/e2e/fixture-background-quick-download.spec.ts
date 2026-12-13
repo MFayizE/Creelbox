@@ -223,7 +223,7 @@ test('Download from Explore places a probing row at once and finishes in the bac
 			await page.locator('.explore-tab-trigger').click()
 			await expect(page.getByTestId('explore-address')).toHaveValue(home.url, {timeout: 30_000})
 			const pageTitle = 'Fixture video page - YouTube'
-			await reportExplorePage(app, {url: urls.video(videoId), title: pageTitle, canGoBack: false, canGoForward: false, loading: false, signedIn: false, error: null, adBlock: 'off'})
+			await reportExplorePage(app, {url: urls.video(videoId), title: pageTitle, canGoBack: false, canGoForward: false, loading: false, signedIn: false, error: null, adBlock: 'off', adBlockCount: 0})
 			await expect(page.getByTestId('explore-address')).toHaveValue(urls.video(videoId))
 
 			const download = page.getByTestId('explore-download')

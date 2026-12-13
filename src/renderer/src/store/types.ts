@@ -488,6 +488,8 @@ export interface UiSlice {
 	setFeedbackDialogOpen: (open: boolean) => void
 	setExploreAddressHint: (hint: ExploreAddressHint | null) => void
 	setExploreBrowsing: (browsing: boolean) => void
+	exploreFocusMode: boolean
+	setExploreFocusMode: (focus: boolean) => void
 	takeExplorePendingAddress: () => string | null
 }
 

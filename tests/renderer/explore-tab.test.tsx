@@ -25,7 +25,7 @@ vi.mock('@tanstack/react-virtual', () => ({
 }))
 
 const INITIAL_STORE = useAppStore.getState()
-const HOME: ExploreViewState = {url: 'https://www.youtube.com/', title: 'YouTube', canGoBack: false, canGoForward: false, loading: false, signedIn: false, error: null, adBlock: 'off'}
+const HOME: ExploreViewState = {url: 'https://www.youtube.com/', title: 'YouTube', canGoBack: false, canGoForward: false, loading: false, signedIn: false, error: null, adBlock: 'off', adBlockCount: 0}
 const WATCH_URL = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
 const INTERACTIVE_HINT = 'Interactive Download: choose format, subtitles and more…'
 
@@ -468,18 +468,54 @@ describe('Explore compact layout', () => {
 
 		await waitFor(() => expect(screen.getByTestId('explore-compact-toggle')).toHaveAttribute('aria-pressed', 'true'))
 		expect(settingsWrites()).toContainEqual({common: {exploreCompactChrome: true}})
-		expect(screen.getByTestId('explore-toolbar')).toHaveClass('@xl:flex-nowrap')
 	})
 
 	it('expands again from the same toggle', async () => {
 		seedSettings({exploreNoticeSeen: true, exploreModeAutoSwitched: true, cookiesMode: 'explore', exploreCompactChrome: true})
 		renderExplore()
-		expect(screen.getByTestId('explore-toolbar')).toHaveClass('@xl:flex-nowrap')
+		expect(screen.getByTestId('explore-compact-toggle')).toHaveAttribute('aria-pressed', 'true')
 
 		fireEvent.click(screen.getByTestId('explore-compact-toggle'))
 
-		await waitFor(() => expect(screen.getByTestId('explore-toolbar')).not.toHaveClass('@xl:flex-nowrap'))
+		await waitFor(() => expect(screen.getByTestId('explore-compact-toggle')).toHaveAttribute('aria-pressed', 'false'))
 		expect(settingsWrites()).toContainEqual({common: {exploreCompactChrome: false}})
+	})
+
+	it('silences the page from the toolbar, and says so while it is silent', async () => {
+		renderExplore()
+		const mute = screen.getByTestId('explore-mute')
+		expect(mute).toHaveAttribute('aria-pressed', 'false')
+
+		fireEvent.click(mute)
+
+		await waitFor(() => expect(screen.getByTestId('explore-mute')).toHaveAttribute('aria-pressed', 'true'))
+		expect(window.appApi.explore.setMuted).toHaveBeenCalledWith(true)
+	})
+
+	// Cinema focus takes the rail out of the layout so the page has its width.
+	it('hides the rail in cinema focus and puts it back on Escape', async () => {
+		renderExplore()
+		expect(screen.getByTestId('console-rail')).toBeInTheDocument()
+
+		fireEvent.click(screen.getByTestId('explore-focus'))
+
+		await waitFor(() => expect(screen.queryByTestId('console-rail')).toBeNull())
+		expect(useAppStore.getState().exploreFocusMode).toBe(true)
+
+		fireEvent.keyDown(window, {key: 'Escape'})
+
+		await waitFor(() => expect(screen.getByTestId('console-rail')).toBeInTheDocument())
+	})
+
+	// Leaving Explore puts the chrome back: focus is a place, not a setting.
+	it('drops cinema focus when Explore is left', () => {
+		renderExplore()
+		fireEvent.click(screen.getByTestId('explore-focus'))
+		expect(useAppStore.getState().exploreFocusMode).toBe(true)
+
+		act(() => useAppStore.getState().setExploreBrowsing(false))
+
+		expect(useAppStore.getState().exploreFocusMode).toBe(false)
 	})
 
 	it('leaves the rail alone, wherever you are and whatever the setting says', () => {

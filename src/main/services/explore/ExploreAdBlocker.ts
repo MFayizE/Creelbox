@@ -75,6 +75,16 @@ export class ExploreAdBlocker {
 	private status: ExploreAdBlockStatus = 'off'
 	private wanted = false
 	private hooked: Hooked | null = null
+	// Requests stopped since the page last changed; the view host zeroes it.
+	private blocked = 0
+
+	blockedCount(): number {
+		return this.blocked
+	}
+
+	resetBlockedCount(): void {
+		this.blocked = 0
+	}
 	// The engine once loaded; a load that found nothing is retried at the next turn-on.
 	private engine: Promise<AdBlockEngine | null> | null = null
 	private ipcRegistered = false
@@ -145,7 +155,14 @@ export class ExploreAdBlocker {
 		ses.webRequest.onBeforeRequest({urls: ['<all_urls>']}, (details, callback) => {
 			const current = this.hooked?.engine
 			if (!current || this.onSignInPage(details)) callback({})
-			else current.onBeforeRequest(details, callback)
+			else {
+				// Count what the shield actually stops, so the toolbar can say how
+				// much work it did on this page rather than only that it is on.
+				current.onBeforeRequest(details, response => {
+					if (response.cancel === true || typeof response.redirectURL === 'string') this.blocked += 1
+					callback(response)
+				})
+			}
 		})
 		ses.webRequest.onHeadersReceived({urls: ['<all_urls>']}, (details, callback) => {
 			const current = this.hooked?.engine

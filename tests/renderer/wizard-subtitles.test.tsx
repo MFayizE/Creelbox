@@ -85,7 +85,7 @@ function buildMockApi(settingsOverrides: Record<string, unknown> = {}, probeResu
 		},
 		signIns: {getNotWorking: vi.fn().mockResolvedValue({ok: true, data: []}), useAgain: vi.fn().mockResolvedValue({ok: true, data: undefined}), onNotWorkingChanged: vi.fn().mockReturnValue(() => undefined)},
 		updater: {onUpdateAvailable: vi.fn().mockReturnValue(() => undefined), install: vi.fn()},
-		explore: {getState: vi.fn().mockResolvedValue(ok({url: '', title: '', canGoBack: false, canGoForward: false, loading: false, signedIn: false, error: null, adBlock: 'off'})), onStateChanged: vi.fn().mockReturnValue(() => undefined), onPointerInView: vi.fn().mockReturnValue(() => undefined)},
+		explore: {getState: vi.fn().mockResolvedValue(ok({url: '', title: '', canGoBack: false, canGoForward: false, loading: false, signedIn: false, error: null, adBlock: 'off', adBlockCount: 0})), onStateChanged: vi.fn().mockReturnValue(() => undefined), onPointerInView: vi.fn().mockReturnValue(() => undefined)},
 		diagnostics: {logWizardStep: vi.fn()}
 	}
 }

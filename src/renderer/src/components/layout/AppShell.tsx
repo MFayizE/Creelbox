@@ -26,21 +26,27 @@ export function AppShell({children, showNudge = false}: {children: ReactNode; sh
 	const initialBrowserMockScenario = browserMockScenarioId()
 	const {queueTabTipVisible, dismissQueueTabTip} = useQueueTabTip({activeTab, initialBrowserMockScenario})
 	const exploreNoticeSeen = useAppStore(state => state.settings?.common?.exploreNoticeSeen === true)
+	const focusMode = useAppStore(state => state.exploreFocusMode)
 	const {t} = useTranslation()
 
 	return (
 		<div className="flex min-h-0 w-full flex-1" data-testid="app-shell">
-			<ConsoleRail
-				activeTab={activeTab}
-				exploreEnabled={exploreEnabled}
-				exploreNoticeSeen={exploreNoticeSeen}
-				queueCount={queueCount}
-				attentionCount={attentionCount}
-				queueIsActive={queueIsActive}
-				settingsNudging={showNudge}
-				settingsCue={showNudge ? <FeedbackNudge visible message={t('app.feedbackNudge')} /> : null}
-				queueCue={queueTabTipVisible ? <QueueTabFirstRunCue persistent={initialBrowserMockScenario === 'queue-tab-tip'} onDismiss={dismissQueueTabTip} /> : null}
-			/>
+			{/* Cinema focus gives the page the rail's width back. The rail is taken
+			    out of the layout rather than hidden, so the Explore view measures the
+			    room it actually has. */}
+			{focusMode ? null : (
+				<ConsoleRail
+					activeTab={activeTab}
+					exploreEnabled={exploreEnabled}
+					exploreNoticeSeen={exploreNoticeSeen}
+					queueCount={queueCount}
+					attentionCount={attentionCount}
+					queueIsActive={queueIsActive}
+					settingsNudging={showNudge}
+					settingsCue={showNudge ? <FeedbackNudge visible message={t('app.feedbackNudge')} /> : null}
+					queueCue={queueTabTipVisible ? <QueueTabFirstRunCue persistent={initialBrowserMockScenario === 'queue-tab-tip'} onDismiss={dismissQueueTabTip} /> : null}
+				/>
+			)}
 			<div className="console-canvas flex min-h-0 min-w-0 flex-1 flex-col" data-testid="console-work">
 				<div className="flex min-h-0 min-w-0 flex-1 flex-col" data-testid="console-work-area">
 					{children}

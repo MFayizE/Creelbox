@@ -389,7 +389,7 @@ describe('a failed probe', () => {
 	it('offers Sign in in Explore as the main action where the guidance does', async () => {
 		const probe = deferredProbe()
 		const settings = defaultAppSettings('/tmp')
-		useAppStore.setState({settings: {...settings, common: {...settings.common, cookiesMode: 'explore', exploreEnabled: true}}, exploreView: {url: '', title: '', canGoBack: false, canGoForward: false, loading: false, signedIn: false, error: null, adBlock: 'off'}})
+		useAppStore.setState({settings: {...settings, common: {...settings.common, cookiesMode: 'explore', exploreEnabled: true}}, exploreView: {url: '', title: '', canGoBack: false, canGoForward: false, loading: false, signedIn: false, error: null, adBlock: 'off', adBlockCount: 0}})
 		await useAppStore.getState().quickDownload({url: VIDEO_URL, entry: 'url-tab'})
 		probe.resolve(fail({kind: 'ytdlp', error: {kind: 'loginRequired', raw: 'Sign in'}}))
 
@@ -403,7 +403,7 @@ describe('a failed probe', () => {
 	it('offers only Retry while a wizard run is open', async () => {
 		const probe = deferredProbe()
 		const settings = defaultAppSettings('/tmp')
-		useAppStore.setState({settings: {...settings, common: {...settings.common, cookiesMode: 'explore', exploreEnabled: true}}, exploreView: {url: '', title: '', canGoBack: false, canGoForward: false, loading: false, signedIn: false, error: null, adBlock: 'off'}})
+		useAppStore.setState({settings: {...settings, common: {...settings.common, cookiesMode: 'explore', exploreEnabled: true}}, exploreView: {url: '', title: '', canGoBack: false, canGoForward: false, loading: false, signedIn: false, error: null, adBlock: 'off', adBlockCount: 0}})
 		await useAppStore.getState().quickDownload({url: VIDEO_URL, entry: 'url-tab'})
 		useAppStore.setState({wizardStep: 'formats'})
 		probe.resolve(fail({kind: 'ytdlp', error: {kind: 'loginRequired', raw: 'Sign in'}}))
@@ -423,7 +423,7 @@ describe('a failed probe', () => {
 	it('retries instead of signing in when a wizard run started after the toast', async () => {
 		const probe = deferredProbe()
 		const settings = defaultAppSettings('/tmp')
-		useAppStore.setState({settings: {...settings, common: {...settings.common, cookiesMode: 'explore', exploreEnabled: true}}, exploreView: {url: '', title: '', canGoBack: false, canGoForward: false, loading: false, signedIn: false, error: null, adBlock: 'off'}})
+		useAppStore.setState({settings: {...settings, common: {...settings.common, cookiesMode: 'explore', exploreEnabled: true}}, exploreView: {url: '', title: '', canGoBack: false, canGoForward: false, loading: false, signedIn: false, error: null, adBlock: 'off', adBlockCount: 0}})
 		await useAppStore.getState().quickDownload({url: VIDEO_URL, entry: 'url-tab'})
 		const id = queue()[0]?.id ?? ''
 		probe.resolve(fail({kind: 'ytdlp', error: {kind: 'loginRequired', raw: 'Sign in'}}))
@@ -508,7 +508,7 @@ describe('a failed probe', () => {
 // Explore — except that, while a wizard run is open, it never navigates (P2-R41).
 describe('a failed probe under the off cookie mode with Explore enabled', () => {
 	const LOGIN_REQUIRED: ProbeError = {kind: 'ytdlp', error: {kind: 'loginRequired', raw: 'Sign in'}}
-	const VIEW = {url: '', title: '', canGoBack: false, canGoForward: false, loading: false, error: null, adBlock: 'off'} as const
+	const VIEW = {url: '', title: '', canGoBack: false, canGoForward: false, loading: false, error: null, adBlock: 'off', adBlockCount: 0} as const
 
 	function failureToast(): Toast | undefined {
 		return toasts.find(toast => toast.level === 'error')

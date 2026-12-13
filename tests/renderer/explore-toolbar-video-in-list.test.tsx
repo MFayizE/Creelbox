@@ -17,7 +17,7 @@ import {buildMockAppApi} from '../shared/mockAppApi.js'
 // profile is in the hints.
 
 const INITIAL_STORE = useAppStore.getState()
-const HOME: ExploreViewState = {url: 'https://www.youtube.com/', title: 'YouTube', canGoBack: false, canGoForward: false, loading: false, signedIn: true, error: null, adBlock: 'off'}
+const HOME: ExploreViewState = {url: 'https://www.youtube.com/', title: 'YouTube', canGoBack: false, canGoForward: false, loading: false, signedIn: true, error: null, adBlock: 'off', adBlockCount: 0}
 const VIDEO = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
 
 let stateListener: ((state: ExploreViewState) => void) | null = null

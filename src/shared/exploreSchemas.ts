@@ -24,6 +24,7 @@ export type ExploreNavigateCommand = z.infer<typeof exploreNavigateCommandSchema
 export const exploreSetVisibleSchema = z.object({visible: z.boolean()})
 // Whether the Explore tab is the active tab (the view is muted while it is not).
 export const exploreSetActiveSchema = z.object({active: z.boolean()})
+export const exploreSetMutedSchema = z.object({muted: z.boolean()})
 // A pick in the Explore page's link menu, for the link right-clicked (main
 // builds and shows the menu): `download` queues it with `profile` made the
 // active profile first, or with the active one; `download-video` the same for

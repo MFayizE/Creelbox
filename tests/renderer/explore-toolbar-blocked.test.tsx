@@ -15,7 +15,7 @@ import {buildMockAppApi} from '../shared/mockAppApi.js'
 // straight from its button onto the view (the renderer gets no mouseleave then).
 
 const INITIAL_STORE = useAppStore.getState()
-const HOME: ExploreViewState = {url: 'https://www.youtube.com/', title: 'YouTube', canGoBack: false, canGoForward: false, loading: false, signedIn: false, error: null, adBlock: 'off'}
+const HOME: ExploreViewState = {url: 'https://www.youtube.com/', title: 'YouTube', canGoBack: false, canGoForward: false, loading: false, signedIn: false, error: null, adBlock: 'off', adBlockCount: 0}
 const WATCH_URL = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
 const GRAB_HINT = 'Open a video, playlist, or channel to download it'
 const BLOCKABLE = ['explore-download', 'explore-profile-trigger', 'explore-interactive'] as const
