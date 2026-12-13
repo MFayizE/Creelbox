@@ -1,9 +1,10 @@
 import {describe, expect, it} from 'vite-plus/test'
 import {queueManagerReducer, type QueueManagerState} from '@renderer/components/queue/queueManagerState.js'
+import {EMPTY_QUEUE_FILTERS} from '@renderer/components/queue/queueFiltering.js'
 import {DEFAULT_QUEUE_TABLE_PREFERENCES} from '@renderer/components/queue/queueTablePreferences.js'
 
 function selectedState(): QueueManagerState {
-	return {filter: 'all', selection: {selectedIds: new Set(['a', 'b']), anchorId: 'b', contextIds: ['a', 'b']}, expandedIds: new Set(['a', 'b']), tablePreferences: DEFAULT_QUEUE_TABLE_PREFERENCES}
+	return {filters: EMPTY_QUEUE_FILTERS, selection: {selectedIds: new Set(['a', 'b']), anchorId: 'b', contextIds: ['a', 'b']}, expandedIds: new Set(['a', 'b']), tablePreferences: DEFAULT_QUEUE_TABLE_PREFERENCES}
 }
 
 describe('queue manager selection cleanup', () => {

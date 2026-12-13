@@ -8,6 +8,7 @@ import {visibleQueueArtifacts} from '@shared/queueArtifacts.js'
 import {compactSize} from '@shared/format.js'
 import {i18next} from '@shared/i18n/index.js'
 import {cn} from '@renderer/lib/utils.js'
+import {QueueRowActions, QueueRowCheckbox, QueueSelectAllCheckbox} from './queueSelectionContext.js'
 import {formatLocalizedError, formatStatus, useAppStore} from '../../store/useAppStore.js'
 import {formatLanguageList} from '@renderer/lib/subtitleLabel.js'
 import {Badge} from '../ui/badge.js'
@@ -134,12 +135,21 @@ export function useQueueManagerColumns({expandedIds, onToggleExpanded, onCancelP
 		() =>
 			columnHelper.columns([
 				columnHelper.accessor('title', {
-					header: ({column}) => sortableHeader(t('queue.table.title'), column, t),
+					header: ({column}) => (
+						<span className="flex items-center gap-2">
+							<QueueSelectAllCheckbox />
+							{sortableHeader(t('queue.table.title'), column, t)}
+						</span>
+					),
 					enableHiding: false,
 					cell: info => {
 						const item = info.row.original
 						return (
 							<div className="flex min-w-0 items-center gap-2">
+								{/* The tick leads the row, as the prototype's own column does. It
+								    is not a column of its own: the table's columns can be hidden,
+								    moved and resized, and this one must do none of those. */}
+								<QueueRowCheckbox itemId={item.id} itemTitle={item.title} />
 								<QueueRowThumbnail item={item} />
 								<div className="min-w-0">
 									<p className="truncate text-sm font-semibold text-foreground" data-testid="queue-title">
@@ -206,7 +216,7 @@ export function useQueueManagerColumns({expandedIds, onToggleExpanded, onCancelP
 						)
 					}
 				}),
-				columnHelper.accessor('progressPercent', {header: ({column}) => sortableHeader(t('queue.table.progress'), column, t), cell: info => <QueueProgressCell value={info.getValue()} />}),
+				columnHelper.accessor('progressPercent', {header: ({column}) => sortableHeader(t('queue.table.progress'), column, t), cell: info => <QueueProgressCell value={info.getValue()} status={info.row.original.status} />}),
 				columnHelper.accessor('formatLabel', {header: ({column}) => sortableHeader(t('queue.table.format'), column, t), cell: info => <QueueMetadataCell value={info.getValue()} className="block truncate text-xs text-muted-foreground" />}),
 				columnHelper.accessor('outputDir', {header: ({column}) => sortableHeader(t('queue.table.outputTarget'), column, t), cell: info => <QueueMetadataCell value={info.getValue()} className="block max-w-56 truncate font-mono text-caption text-muted-foreground" />}),
 				columnHelper.accessor('artifacts', {
@@ -256,7 +266,17 @@ export function useQueueManagerColumns({expandedIds, onToggleExpanded, onCancelP
 					}
 				}),
 				columnHelper.accessor('addedAt', {header: ({column}) => sortableHeader(t('queue.table.added'), column, t), cell: info => <QueueDateCell value={info.getValue()} t={t} />}),
-				columnHelper.accessor('finishedAt', {header: ({column}) => sortableHeader(t('queue.table.finished'), column, t), cell: info => <QueueDateCell value={info.getValue()} t={t} />})
+				columnHelper.accessor('finishedAt', {header: ({column}) => sortableHeader(t('queue.table.finished'), column, t), cell: info => <QueueDateCell value={info.getValue()} t={t} />}),
+				// What a single row is usually for, without ticking it first. Last, as
+				// the prototype has it, and a column like any other: it can be hidden,
+				// moved and resized.
+				columnHelper.display({
+					id: 'actions',
+					// normal-case: the head cell uppercases, and the other headers escape
+					// it only because a button does not inherit text-transform.
+					header: () => <span className="block text-end normal-case">{t('queue.table.actions')}</span>,
+					cell: info => <QueueRowActions item={info.row.original} />
+				})
 			]),
 		[expandedIds, heldProbes, onCancelProbing, onToggleExpanded, schedulerPaused, siteCooldowns, t]
 	)

@@ -1,16 +1,16 @@
 import type {ReactNode} from 'react'
 import {useTranslation} from 'react-i18next'
-import {useShallow} from 'zustand/react/shallow'
 import {cn} from '@renderer/lib/utils.js'
 import {resolveActiveDownloadProfile} from '@shared/downloadProfiles.js'
 import {profileDisplayName} from '@renderer/lib/profileName.js'
-import {useState} from 'react'
+import {useMemo, useState} from 'react'
 import {Button} from '../ui/button.js'
 import {Popover, PopoverTrigger} from '../ui/popover.js'
 import {ProfilePickerMenu} from '../wizard/ProfilePicker.js'
 import {buildDownloadProfileActionModel} from '../wizard/downloadProfileActions.js'
 import {replaceHash} from '@renderer/lib/navigation.js'
 import {useAppStore} from '../../store/useAppStore.js'
+import {queueGroupCounts} from '../queue/queueFiltering.js'
 
 // The work column's foot: what the app is doing, without having to look at the
 // queue.
@@ -32,31 +32,21 @@ export function StatusStrip({className}: {className?: string}): ReactNode {
 	const setActiveDownloadProfile = useAppStore(state => state.setActiveDownloadProfile)
 	const profiles = buildDownloadProfileActionModel(profilesPrefs)
 	const [menuOpen, setMenuOpen] = useState(false)
-	const {running, queued, done, paused} = useAppStore(
-		useShallow(state => {
-			let running = 0
-			let queued = 0
-			let done = 0
-			let paused = 0
-			for (const item of state.queue) {
-				if (item.status === 'running') running += 1
-				else if (item.status === 'pending' || item.status === 'probing' || item.status === 'needs-choice') queued += 1
-				else if (item.status === 'done') done += 1
-				else if (item.status === 'paused-held' || item.status === 'paused-active') paused += 1
-			}
-			return {running, queued, done, paused}
-		})
-	)
+	// The queue itself, counted once when it changes. Counting inside the selector
+	// would walk every row on every store event, and the transfer feed raises one
+	// twice a second while anything is downloading.
+	const queue = useAppStore(state => state.queue)
+	const {active, paused, done, error} = useMemo(() => queueGroupCounts(queue), [queue])
 
-	const idle = running === 0 && queued === 0 && paused === 0
+	const idle = active === 0 && paused === 0
 
 	return (
 		<footer className={cn('console-status flex shrink-0 items-center gap-4 border-t border-border px-4 py-1.5 text-xs', className)} data-testid="console-status-strip">
 			<span className={cn('console-status-dot size-[7px] shrink-0 rounded-full', idle && 'console-status-dot-idle')} aria-hidden />
-			<span data-testid="console-status-summary">{idle ? t('queue.statusStrip.idle') : t('queue.statusStrip.working', {running, queued})}</span>
+			<span className="tabular-nums" data-testid="console-status-summary">
+				{t('queue.summaryBar', {active, paused, done, error})}
+			</span>
 			<div className="flex-1" aria-hidden />
-			{paused > 0 ? <span className="tabular-nums">{t('queue.statusStrip.paused', {count: paused})}</span> : null}
-			{done > 0 ? <span className="tabular-nums">{t('queue.statusStrip.done', {count: done})}</span> : null}
 			{/* The profile in force is also where you change it: the status bar is
 			    on screen wherever you are, which is the one place a switch is always
 			    a click away. */}

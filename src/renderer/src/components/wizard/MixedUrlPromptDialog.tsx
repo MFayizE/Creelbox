@@ -81,7 +81,9 @@ export function MixedUrlPromptDialog(): ReactNode {
 	const [shown, setShown] = useState({url: mixedUrlPending, source: mixedUrlPromptSource})
 	if (mixedUrlPending && (shown.url !== mixedUrlPending || shown.source !== mixedUrlPromptSource)) setShown({url: mixedUrlPending, source: mixedUrlPromptSource})
 	const kind = (shown.url ? listKindForUrl(shown.url) : null) ?? 'playlist'
-	const isQuick = shown.source === 'url-tab' || shown.source === 'explore'
+	// Asked away from the wizard: the answer places the download rather than
+	// walking a step, whichever screen it came from.
+	const isQuick = shown.source === 'url-tab' || shown.source === 'explore' || shown.source === 'downloads'
 	const profileName = profileNameOf(resolveActiveDownloadProfile(settings?.profiles).profile)
 	const count = resolvePlaylistProbeLimit(settings?.common)
 

@@ -13,7 +13,7 @@ import type {ProgressEvent, QueueItem} from '@shared/types.js'
 // buffering. Without this gate, the late progress event would re-populate
 // `progressDetail` and the UI would flip from "Merging formats…" back to
 // "downloading at X MB/s" — visible regression on every fast job.
-const POST_DOWNLOAD_PHASES: ReadonlySet<StatusKey> = new Set([STATUS_KEY.mergingFormats, STATUS_KEY.extractingAudio, STATUS_KEY.convertingVideo, STATUS_KEY.embeddingMetadata, STATUS_KEY.movingFiles])
+export const POST_DOWNLOAD_PHASES: ReadonlySet<StatusKey> = new Set([STATUS_KEY.mergingFormats, STATUS_KEY.extractingAudio, STATUS_KEY.convertingVideo, STATUS_KEY.embeddingMetadata, STATUS_KEY.movingFiles])
 
 function partSeconds(job: PreparedJob): number | null {
 	if (job.kind !== 'single-format' && job.kind !== 'audio-convert') return null

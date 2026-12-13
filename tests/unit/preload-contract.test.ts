@@ -238,6 +238,25 @@ describe('event listeners — strip Electron event wrapper', () => {
 		expect(listener).toHaveBeenCalledWith([{id: 'q1'}])
 	})
 
+	it('queue.events.onTransfer: listener receives the rates payload on the transfer channel', () => {
+		const api = createPreloadApi(ipc.ipcRenderer)
+		const listener = vi.fn()
+		api.queue.events.onTransfer(listener)
+
+		const [channel, wrapped] = ipc.on.mock.calls[0] as [string, (e: unknown, payload: unknown) => void]
+		expect(channel).toBe(IPC_CHANNELS.queueEventTransfer)
+		wrapped({}, {items: {q1: {speedBps: 1024, etaSeconds: 3}}})
+
+		expect(listener).toHaveBeenCalledWith({items: {q1: {speedBps: 1024, etaSeconds: 3}}})
+	})
+
+	it('queue.events.onTransfer unsubscribe removes the correct channel', () => {
+		const api = createPreloadApi(ipc.ipcRenderer)
+		api.queue.events.onTransfer(vi.fn())()
+
+		expect(ipc.removeListener).toHaveBeenCalledWith(IPC_CHANNELS.queueEventTransfer, expect.any(Function))
+	})
+
 	it('window.onMaximizedChange: listener receives boolean', () => {
 		const api = createPreloadApi(ipc.ipcRenderer)
 		const listener = vi.fn()

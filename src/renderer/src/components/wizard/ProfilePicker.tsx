@@ -19,7 +19,7 @@ import {ProfileCardLabel, ProfileCardPick} from './ProfileCard.js'
 import {profileFormatLabel} from '@shared/profileFormatLabel.js'
 
 export type ProfilePickerLayout = 'grid' | 'list'
-export type ProfilePickerTestIdPrefix = 'profiles' | 'bulk' | 'explore' | 'wizard' | 'playlist' | 'playlist-row' | 'kit' | 'status'
+export type ProfilePickerTestIdPrefix = 'profiles' | 'bulk' | 'explore' | 'wizard' | 'playlist' | 'playlist-row' | 'kit' | 'status' | 'quick-add'
 
 interface ProfilePickerOptionsProps {
 	options: readonly ProfilePickerOption[]

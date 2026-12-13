@@ -1,6 +1,6 @@
 import {useState, type ReactNode} from 'react'
 import {useTranslation} from 'react-i18next'
-import {Copy, FolderOpen} from 'lucide-react'
+import {Copy, FolderOpen, RotateCcw} from 'lucide-react'
 import type {QueueItem} from '@shared/types.js'
 import type {QueueItemStatus} from '@shared/schemas.js'
 import {Button} from '../ui/button.js'
@@ -10,7 +10,7 @@ import {Inspector} from '../console/Inspector.js'
 import {KeyValue, KeyValueList} from '../console/KeyValue.js'
 import {StatePill, type StateTone} from '../console/StatePill.js'
 import {useCopyFeedback} from '../shared/useCopyFeedback.js'
-import {useAppStore} from '../../store/useAppStore.js'
+import {formatLocalizedError, useAppStore} from '../../store/useAppStore.js'
 import {QUEUE_STATUS_LABEL_KEYS} from './queueManagerActions.js'
 import {humanSize} from '@shared/format.js'
 import {requestedSubtitles} from '@shared/subtitleTracks.js'
@@ -50,6 +50,7 @@ export function QueueInspector({item, onRemove}: {item: QueueItem | null; onRemo
 	const {t} = useTranslation()
 	const [tab, setTab] = useState<'details' | 'files'>('details')
 	const openItemFolder = useAppStore(state => state.openItemFolder)
+	const retryQueueItem = useAppStore(state => state.retryQueueItem)
 	const {copied, markCopied} = useCopyFeedback(COPIED_MS)
 
 	if (!item) {
@@ -77,10 +78,19 @@ export function QueueInspector({item, onRemove}: {item: QueueItem | null; onRemo
 			testId="queue-inspector"
 			footer={
 				<>
-					<Button type="button" variant="outline" size="sm" className="flex-1" onClick={() => void openItemFolder(item.id)} data-testid="queue-inspector-open">
-						<FolderOpen aria-hidden />
-						{t('queue.inspector.openFolder')}
-					</Button>
+					{/* A failed download leads with the answer to it; anything else
+					    leads with where it was saved. */}
+					{item.status === 'error' ? (
+						<Button type="button" variant="glow" size="sm" className="flex-1" onClick={() => void retryQueueItem(item.id)} data-testid="queue-inspector-retry">
+							<RotateCcw aria-hidden />
+							{t('queue.item.retry')}
+						</Button>
+					) : (
+						<Button type="button" variant="outline" size="sm" className="flex-1" onClick={() => void openItemFolder(item.id)} data-testid="queue-inspector-open">
+							<FolderOpen aria-hidden />
+							{t('queue.inspector.openFolder')}
+						</Button>
+					)}
 					<Button
 						type="button"
 						variant="outline"
@@ -119,6 +129,20 @@ export function QueueInspector({item, onRemove}: {item: QueueItem | null; onRemo
 					{t('queue.inspector.files', {count: files.length})}
 				</ToggleGroupItem>
 			</ToggleGroup>
+
+			{/* What went wrong, said once and at the top, where it is read before
+			    the ten rows of detail under it. The row already carries the same
+			    message in one line; this is the room to say it whole. */}
+			{tab === 'details' && item.status === 'error' ? (
+				<div className="mb-3.5 flex flex-col gap-2 rounded-deck-control border border-destructive/35 bg-destructive/12 p-3" data-testid="queue-inspector-error">
+					<p className="m-0 text-caption font-bold text-destructive uppercase">{t('queue.inspector.errorTitle')}</p>
+					<p className="m-0 text-sm leading-snug text-foreground">{formatLocalizedError(item.error) || t('queue.item.defaultError')}</p>
+					<Button type="button" variant="glow" size="sm" className="self-start" onClick={() => void retryQueueItem(item.id)} data-testid="queue-inspector-error-retry">
+						<RotateCcw aria-hidden />
+						{t('queue.inspector.retryNow')}
+					</Button>
+				</div>
+			) : null}
 
 			{tab === 'details' ? (
 				<KeyValueList testId="queue-inspector-details">

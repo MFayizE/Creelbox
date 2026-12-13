@@ -12,6 +12,8 @@ export function createUiSlice(set: SetState, get: GetState): UiSlice {
 		exploreAddressHint: null,
 		exploreBrowsing: false,
 		exploreFocusMode: false,
+		queueInspectorOpen: true,
+		queueView: 'table',
 		explorePendingAddress: null,
 
 		setUiZoom: zoom => {
@@ -40,6 +42,8 @@ export function createUiSlice(set: SetState, get: GetState): UiSlice {
 		// Cinema focus is a this-session thing, never a setting: it hides the rail
 		// while you watch, and leaving Explore puts the chrome back.
 		setExploreFocusMode: focus => set({exploreFocusMode: focus}),
+		setQueueInspectorOpen: open => set({queueInspectorOpen: open}),
+		setQueueView: view => set({queueView: view}),
 
 		takeExplorePendingAddress: () => {
 			const address = get().explorePendingAddress

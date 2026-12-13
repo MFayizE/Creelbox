@@ -396,6 +396,7 @@
 		}
 	},
 	"queue": {
+		"addUrl": "Add URL",
 		"artifact": {
 			"companion": "Companion",
 			"description": "Description",
@@ -409,7 +410,7 @@
 		"attentionBadge_other": "{{count}} downloads need your attention",
 		"autoRemoveCompleted": {
 			"hint": "Remove each download from the list a few seconds after it finishes. Files stay in your folder.",
-			"label": "Auto-clear done"
+			"label": "Auto-clear"
 		},
 		"cancelAllTitle": "Cancel all active and pending downloads",
 		"choice": {
@@ -444,6 +445,22 @@
 		"emptyDescription": "Downloads you start from the URL box, from Explore, or with the global hotkey land here.",
 		"filterAll": "All",
 		"filtersLabel": "Queue status filters",
+		"find": {
+			"allSites": "All sites",
+			"clear": "Clear",
+			"media": {
+				"all": "All types",
+				"audio": "Audio only",
+				"subtitles": "Subtitles",
+				"video": "Video"
+			},
+			"mediaLabel": "Filter by what it saves",
+			"noMatches": "No downloads match your filters",
+			"noMatchesDescription": "Try clearing the search or switching back to All.",
+			"placeholder": "Search title, URL, format…",
+			"reset": "Reset filters",
+			"siteLabel": "Filter by site"
+		},
 		"globalActionsLabel": "All items",
 		"inspector": {
 			"added": "Added",
@@ -452,6 +469,7 @@
 			"details": "Details",
 			"emptyDescription": "Pick a row to see where it came from, what it is saving and which files it made.",
 			"emptyTitle": "Nothing selected",
+			"errorTitle": "Couldn't complete transfer",
 			"files": "Files ({{count}})",
 			"finished": "Finished",
 			"format": "Format",
@@ -463,6 +481,7 @@
 			"openFolder": "Open",
 			"progress": "Progress",
 			"remove": "Remove",
+			"retryNow": "Retry Now",
 			"savingTo": "Saving to",
 			"source": "Source",
 			"sponsorBlock": "SponsorBlock",
@@ -470,15 +489,18 @@
 			"subtitles": "Subtitles",
 			"unknown": "Unknown"
 		},
+		"inspectorToggle": "Show or hide the details panel",
 		"item": {
 			"audioKept": "Sound not removed",
 			"audioKeptSubtitlesFailed": "Sound not removed · some subtitles failed",
 			"cancel": "Cancel",
 			"defaultError": "Download failed",
 			"openDestinationFolder": "Open destination folder",
+			"openDestinationFolderShort": "Reveal",
 			"pause": "Pause",
 			"pendingOnly": "Pending only",
 			"pullNow": "Pull now — skip the queue",
+			"pullNowShort": "Prioritize",
 			"qualityLimited": "Limited to {{height}}p",
 			"qualityLimitedSubtitlesFailed": "Limited to {{height}}p · some subtitles failed",
 			"remove": "Remove",
@@ -521,24 +543,55 @@
 			},
 			"hint": "Adds the list as its own row. This video is left out."
 		},
+		"pauseAll": "Pause All",
 		"pauseAllTitle": "Pause every active download and stop new ones from starting",
 		"pausedBanner": "The queue is paused — waiting items won't start until you resume it",
+		"quickAdd": {
+			"cancel": "Cancel",
+			"confirm": "Add to queue",
+			"description": "Downloads it with the profile in force. The URL screen is where a download is set up in full.",
+			"placeholder": "https://www.youtube.com/watch?v=…",
+			"profileLabel": "Downloads with",
+			"title": "Add a link to the queue",
+			"urlLabel": "Link"
+		},
+		"resumeAll": "Resume All",
 		"resumeAllTitle": "Resume paused downloads and let the queue keep going",
 		"resumeQueueAction": "Resume queue",
-		"selectedActionsLabel": "Selected items",
-		"selectionSummary": "{{selected}} selected · {{total}} total",
+		"retryFailed_one": "Retry Failed ({{count}})",
+		"retryFailed_other": "Retry Failed ({{count}})",
+		"select": {
+			"all": "Select every download shown",
+			"clear": "Clear",
+			"count_one": "{{count}} selected",
+			"count_other": "{{count}} selected",
+			"row": "Select {{title}}"
+		},
+		"sort": {
+			"addedDesc": "Newest first",
+			"label": "Sort the queue",
+			"progressDesc": "Progress",
+			"sizeDesc": "Largest size",
+			"statusAsc": "Status",
+			"titleAsc": "Title A–Z"
+		},
+		"statusGroup": {
+			"active": "Active",
+			"all": "All",
+			"done": "Completed",
+			"error": "Error",
+			"paused": "Paused"
+		},
 		"statusStrip": {
 			"build": "Creelbox {{version}}",
-			"done": "{{count}} finished",
-			"idle": "Nothing downloading",
-			"paused": "{{count}} paused",
 			"profile": "Profile: {{name}}",
-			"switchProfile": "Change the profile in force: {{name}}",
-			"working": "{{running}} downloading · {{queued}} waiting"
+			"switchProfile": "Change the profile in force: {{name}}"
 		},
+		"summaryBar": "{{active}} active • {{paused}} paused • {{done}} completed • {{error}} errors",
 		"tabLabel": "Downloads",
 		"tabTip": "Downloads live in the Downloads tab now — open it anytime to track progress.",
 		"table": {
+			"actions": "Actions",
 			"added": "Added",
 			"artifacts": "Artifacts",
 			"columnDropped": "Dropped the {{column}} column.",
@@ -561,6 +614,13 @@
 			"sortBy": "Sort by {{label}}",
 			"status": "Status",
 			"title": "Title"
+		},
+		"totalCount_one": "{{count}} total",
+		"totalCount_other": "{{count}} total",
+		"view": {
+			"cards": "Show as cards",
+			"label": "How downloads are shown",
+			"table": "Show as a table"
 		}
 	},
 	"releaseNotes": {

@@ -650,6 +650,47 @@ describe('QueueService — progress coalescing', () => {
 	})
 })
 
+// A rate is a reading, not queue state: QueueTransferBridge keeps it, so there
+// is no speed-shaped field on a QueueItem for a save to carry to disk.
+describe('QueueService — transfer rates stay out of the queue', () => {
+	const RATE_FIELDS = ['speedBps', 'etaSeconds', 'speedBytesPerSecond', 'transfer', 'queueTransfers']
+
+	it('a progress event carrying a rate leaves the row and the saved queue without one', async () => {
+		vi.useFakeTimers()
+		const store = fakeStore()
+		try {
+			const ds = new FakeDownloadService()
+			const qs = new QueueService(store, ds as unknown as DownloadService)
+			qs.add([makeItem({id: 'q-1', status: 'running', lastJobId: 'job-1'})])
+
+			ds.emit('progress', {...progressEvent('job-1', 42), speedBps: 1_048_576, etaSeconds: 7})
+			vi.advanceTimersByTime(100)
+
+			const [item] = qs.snapshot()
+			expect(item.progressPercent).toBeCloseTo(42, 1)
+			for (const field of RATE_FIELDS) expect(item).not.toHaveProperty(field)
+			for (const call of vi.mocked(store.save).mock.calls) {
+				for (const saved of call[0] as {id: string}[]) {
+					for (const field of RATE_FIELDS) expect(saved).not.toHaveProperty(field)
+				}
+			}
+		} finally {
+			vi.useRealTimers()
+		}
+	})
+
+	it('the snapshot the renderer hydrates from carries no rate either', () => {
+		const {qs, ds} = makeService()
+		qs.add([makeItem({id: 'q-1', status: 'running', lastJobId: 'job-1'})])
+
+		ds.emit('progress', {...progressEvent('job-1', 10), speedBps: 2_000, etaSeconds: 3})
+		qs.flushPendingProgressForTests()
+
+		expect(Object.keys(qs.snapshotPayload())).toEqual(['items', 'schedulerPaused'])
+		for (const field of RATE_FIELDS) expect(qs.snapshotPayload().items[0]).not.toHaveProperty(field)
+	})
+})
+
 describe('QueueService — bulk persist coalescing', () => {
 	it('cancelAll persists once regardless of item count', async () => {
 		const store = fakeStore()

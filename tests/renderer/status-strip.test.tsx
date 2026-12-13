@@ -12,27 +12,26 @@ describe('Console status strip', () => {
 		useAppStore.setState({queue: []})
 	})
 
-	it('says the app is at rest when nothing is queued', () => {
+	// One line, in the same four readings the status pills give.
+	it('reads the whole queue at a glance, zeroes included', () => {
 		render(<StatusStrip />)
 
-		expect(screen.getByTestId('console-status-summary')).toHaveTextContent('Nothing downloading')
+		expect(screen.getByTestId('console-status-summary')).toHaveTextContent('0 active • 0 paused • 0 completed • 0 errors')
 	})
 
-	it('counts what is running and what is waiting', () => {
+	it('counts a waiting row as active, as the pills do', () => {
 		useAppStore.setState({queue: [makeItem({id: 'a', title: 'A', status: 'running'}), makeItem({id: 'b', title: 'B', status: 'running'}), makeItem({id: 'c', title: 'C', status: 'pending'})]})
 
 		render(<StatusStrip />)
 
-		expect(screen.getByTestId('console-status-summary')).toHaveTextContent('2 downloading · 1 waiting')
+		expect(screen.getByTestId('console-status-summary')).toHaveTextContent('3 active • 0 paused • 0 completed • 0 errors')
 	})
 
-	it('reports paused and finished work alongside the summary', () => {
-		useAppStore.setState({queue: [makeItem({id: 'a', title: 'A', status: 'paused-held'}), makeItem({id: 'b', title: 'B', status: 'done'}), makeItem({id: 'c', title: 'C', status: 'done'})]})
+	it('reports paused, finished and failed work in the one line', () => {
+		useAppStore.setState({queue: [makeItem({id: 'a', title: 'A', status: 'paused-held'}), makeItem({id: 'b', title: 'B', status: 'done'}), makeItem({id: 'c', title: 'C', status: 'done'}), makeItem({id: 'd', title: 'D', status: 'error'})]})
 
 		render(<StatusStrip />)
 
-		const strip = screen.getByTestId('console-status-strip')
-		expect(strip).toHaveTextContent('1 paused')
-		expect(strip).toHaveTextContent('2 finished')
+		expect(screen.getByTestId('console-status-summary')).toHaveTextContent('0 active • 1 paused • 2 completed • 1 errors')
 	})
 })

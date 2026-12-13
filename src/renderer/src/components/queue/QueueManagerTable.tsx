@@ -16,11 +16,16 @@ import {hasListOffer, isDownloadErrorRow, needsAttention} from './queueAttention
 import type {QueueTableFeatures} from './queueTableFeatures.js'
 import {isQueueTableColumnId, type QueueTableColumnId} from './queueTablePreferences.js'
 import type {QueueColumnWidths} from './queueColumnWidths.js'
+import {Button} from '../ui/button.js'
 import {QueueTableHeaderRow} from './QueueTableHeaderRow.js'
 import {SELECTED_ACTIONS, actionButtonDisabled, actionDisabledTooltip, type QueueSelectedAction} from './queueManagerActions.js'
 
 interface QueueManagerTableProps {
 	t: TFunction
+	// Whether the queue has rows that the filters are hiding. An empty table
+	// means something different then: nothing matched, rather than nothing to do.
+	filtered: boolean
+	onResetFilters: () => void
 	table: Table<QueueTableFeatures, QueueItem>
 	rows: Row<QueueTableFeatures, QueueItem>[]
 	virtualRows: VirtualItem[]
@@ -46,7 +51,18 @@ interface QueueManagerTableProps {
 // Widths come from the header row (see QueueTableHeaderRow): the table has a
 // fixed layout, so its first row sizes every column. These hide the columns a
 // narrow window has no room for, in step with RESPONSIVE_COLUMN_HIDE_MAX_WIDTH.
-const COLUMN_CLASS_NAMES: Record<QueueTableColumnId, string> = {title: 'min-w-0', status: '', progressPercent: '', formatLabel: 'max-[820px]:hidden', outputDir: 'max-[1040px]:hidden', artifacts: 'text-center', fileSize: 'max-[960px]:hidden', addedAt: 'max-[900px]:hidden', finishedAt: 'max-[900px]:hidden'}
+const COLUMN_CLASS_NAMES: Record<QueueTableColumnId, string> = {
+	title: 'min-w-0',
+	status: '',
+	progressPercent: '',
+	formatLabel: 'max-[820px]:hidden',
+	outputDir: 'max-[1040px]:hidden',
+	artifacts: 'text-center',
+	fileSize: 'max-[960px]:hidden',
+	addedAt: 'max-[900px]:hidden',
+	finishedAt: 'max-[900px]:hidden',
+	actions: 'text-end'
+}
 
 function columnClassName(columnId: string): string {
 	return isQueueTableColumnId(columnId) ? COLUMN_CLASS_NAMES[columnId] : ''
@@ -85,6 +101,8 @@ const QueueContextMenuItems = memo(function QueueContextMenuItems({items, onActi
 
 export function QueueManagerTable({
 	t,
+	filtered,
+	onResetFilters,
 	table,
 	rows,
 	virtualRows,
@@ -117,8 +135,19 @@ export function QueueManagerTable({
 			selectedIds={selectedIds}
 			interactions={interactions}
 			getRowId={row => row.original.id}
-			emptyLabel={t('queue.empty')}
-			emptyDescription={t('queue.emptyDescription')}
+			emptyLabel={filtered ? t('queue.find.noMatches') : t('queue.empty')}
+			emptyDescription={
+				filtered ? (
+					<span className="flex flex-col items-center gap-2">
+						{t('queue.find.noMatchesDescription')}
+						<Button type="button" variant="outline" size="sm" onClick={onResetFilters} data-testid="queue-reset-filters">
+							{t('queue.find.reset')}
+						</Button>
+					</span>
+				) : (
+					t('queue.emptyDescription')
+				)
+			}
 			emptyMedia={<ListVideo aria-hidden />}
 			scrollTestId="queue-manager-scroll"
 			// Size containment keeps the rows out of the page height, so the table takes

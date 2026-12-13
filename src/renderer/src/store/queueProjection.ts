@@ -1,8 +1,9 @@
-import type {QueueItem, QueueSchedulerEventPayload, QueueSnapshotPayload} from '@shared/types.js'
+import type {QueueItem, QueueSchedulerEventPayload, QueueSnapshotPayload, QueueTransferEventPayload, QueueTransferSample} from '@shared/types.js'
 import {QUEUE_STATUS} from '@shared/schemas.js'
 interface QueueProjectionState {
 	queue: QueueItem[]
 	schedulerPaused: boolean
+	queueTransfers: Record<string, QueueTransferSample>
 }
 
 interface QueueProjectionBatch {
@@ -17,8 +18,10 @@ export interface QueueProjectionResult {
 	patch: Partial<QueueProjectionState>
 }
 
+// A snapshot re-hydrates the queue, so any rate read before it is from the
+// window's previous life: dropped, and the transfer feed fills it again.
 export function projectQueueSnapshot(snapshot: QueueSnapshotPayload): Partial<QueueProjectionState> {
-	return {queue: snapshot.items, schedulerPaused: snapshot.schedulerPaused}
+	return {queue: snapshot.items, schedulerPaused: snapshot.schedulerPaused, queueTransfers: {}}
 }
 
 export function applyQueueProjectionBatch(state: QueueProjectionState, batch: QueueProjectionBatch): QueueProjectionResult {
@@ -64,6 +67,7 @@ export interface QueueProjectionBindings {
 	onUpdated(listener: (event: {item: QueueItem}) => void): () => void
 	onRemoved(listener: (event: {itemId: string}) => void): () => void
 	onScheduler(listener: (event: QueueSchedulerEventPayload) => void): () => void
+	onTransfer(listener: (event: QueueTransferEventPayload) => void): () => void
 }
 
 export interface BindQueueProjectionInput<State extends QueueProjectionState> {
@@ -116,6 +120,13 @@ export function bindQueueProjection<State extends QueueProjectionState>({events,
 		if (!active) return
 		set(() => projectQueueSnapshot(snapshot) as Partial<State>)
 	})
+	// Rates replace wholesale and never batch with the queue diffs: the payload
+	// already holds every row still reporting, so the ones it leaves out are the
+	// ones that must stop showing a number.
+	const unbindTransfer = events.onTransfer(({items}) => {
+		if (!active) return
+		set(() => ({queueTransfers: items}) as Partial<State>)
+	})
 	const unbindScheduler = events.onScheduler(({paused}) => {
 		if (!active || get().schedulerPaused === paused) return
 		set(() => ({schedulerPaused: paused}) as Partial<State>)
@@ -151,5 +162,6 @@ export function bindQueueProjection<State extends QueueProjectionState>({events,
 		unbindUpdated()
 		unbindRemoved()
 		unbindScheduler()
+		unbindTransfer()
 	}
 }

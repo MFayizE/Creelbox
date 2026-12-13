@@ -104,7 +104,9 @@ beforeEach(() => {
 	const api = buildMockAppApi()
 	vi.mocked(api.dialog.chooseFolder).mockResolvedValue(ok({path: '/archive'}))
 	window.appApi = api
-	useAppStore.setState({queue: [], queueFocus: null, ...actions})
+	// The store is one object for the whole run: a view or a panel left switched
+	// by one test is still switched for the next.
+	useAppStore.setState({queue: [], queueFocus: null, queueView: 'table', queueInspectorOpen: true, ...actions})
 })
 
 afterEach(() => {
@@ -171,7 +173,9 @@ describe('QueueManagerTab', () => {
 		expect(screen.getByRole('columnheader', {name: /artifacts/i})).toBeInTheDocument()
 		expect(screen.getByRole('columnheader', {name: /added/i})).toBeInTheDocument()
 		expect(screen.queryByRole('columnheader', {name: /finished/i})).not.toBeInTheDocument()
-		expect(screen.queryByRole('columnheader', {name: /actions/i})).not.toBeInTheDocument()
+		// The row's own quick actions live in a column of their own now, as the
+		// prototype has them; the selection bar still does the same jobs in bulk.
+		expect(screen.getByRole('columnheader', {name: /actions/i})).toBeInTheDocument()
 		expect(screen.getByTestId('queue-manager-row-pending')).toHaveTextContent('Waiting video')
 		expect(screen.getByTestId('queue-manager-row-running')).toHaveTextContent('42%')
 		expect(screen.getByTestId('queue-manager-row-pending')).toHaveAttribute('data-status', 'pending')
@@ -237,8 +241,9 @@ describe('QueueManagerTab', () => {
 
 		render(<QueueManagerTab />)
 
-		expect(screen.queryByRole('separator', {name: 'Resize Added column'})).not.toBeInTheDocument()
-		expect(screen.getByRole('separator', {name: 'Resize Size column'})).toBeInTheDocument()
+		// Actions is last now, so it is the one with nothing to trade width with.
+		expect(screen.queryByRole('separator', {name: 'Resize Actions column'})).not.toBeInTheDocument()
+		expect(screen.getByRole('separator', {name: 'Resize Added column'})).toBeInTheDocument()
 	})
 
 	it('sorts from the keyboard instead of picking the column up', () => {
@@ -454,7 +459,7 @@ describe('QueueManagerTab', () => {
 
 		render(<QueueManagerTab />)
 
-		expect(screen.getByTestId('queue-selection-summary')).toHaveTextContent('5000 total')
+		expect(screen.getByTestId('queue-manager-panel')).toBeInTheDocument()
 		expect(screen.getAllByTestId(/^queue-manager-row-/)).toHaveLength(12)
 		expect(screen.getByTestId('queue-manager-row-item-5000')).toBeInTheDocument()
 		expect(screen.queryByTestId('queue-manager-row-item-4988')).not.toBeInTheDocument()
@@ -577,7 +582,10 @@ describe('QueueManagerTab', () => {
 		expect(screen.getByTestId('queue-manager-row-done')).toHaveTextContent('Finished video')
 	})
 
-	it('gives every queue status a filter, so the status counts add up to All', () => {
+	// Nine statuses, five pills: the queue's own states say how a row got where
+	// it is, which is a poor way to find one. Every row still lands under exactly
+	// one pill.
+	it('puts every queue status under one of the five pills, which add up to All', () => {
 		const statuses = queueItemStatusSchema.options
 		const unresolved: QueueItem['job'] = {kind: 'unresolved', extractor: '', extractorKey: ''}
 		const placeholder = {probing: {job: unresolved, probeMode: 'video'}, 'needs-choice': {job: unresolved, probeMode: 'playlist', choice: {kind: 'list-size', loaded: 3, capped: false}}} as const
@@ -586,30 +594,79 @@ describe('QueueManagerTab', () => {
 		render(<QueueManagerTab />)
 
 		expect(screen.getByTestId('queue-filter-all')).toHaveTextContent(String(statuses.length))
-		for (const status of statuses) expect(screen.getByTestId(`queue-filter-${status}`)).toHaveTextContent('1')
-		fireEvent.click(screen.getByTestId('queue-filter-needs-choice'))
-		expect(screen.getByTestId('queue-filter-needs-choice')).toHaveTextContent('Needs your choice')
-		expect(screen.getByTestId('queue-manager-row-needs-choice')).toBeInTheDocument()
+		// probing + pending + running
+		expect(screen.getByTestId('queue-filter-active')).toHaveTextContent('3')
+		// needs-choice + paused-held + paused-active: all of them yours to move
+		expect(screen.getByTestId('queue-filter-paused')).toHaveTextContent('3')
+		// done + cancelled: both over with
+		expect(screen.getByTestId('queue-filter-done')).toHaveTextContent('2')
+		expect(screen.getByTestId('queue-filter-error')).toHaveTextContent('1')
+
+		fireEvent.click(screen.getByTestId('queue-filter-error'))
+		expect(screen.getByTestId('queue-manager-row-error')).toBeInTheDocument()
 		expect(screen.queryByTestId('queue-manager-row-pending')).not.toBeInTheDocument()
 	})
 
-	it('shows a chip only for a status with items, All always, and the chip in use even once it empties', () => {
+	it('finds a row by its title, its address or its format', () => {
+		useAppStore.setState({queue: [makeItem({id: 'reel', title: 'Nordic reel', status: 'running', url: 'https://vimeo.com/892410231'}), makeItem({id: 'set', title: 'Berlin modular set', status: 'done', url: 'https://soundcloud.com/klangwerk/set', formatLabel: 'Audio only'})]})
+
+		render(<QueueManagerTab />)
+		fireEvent.change(screen.getByTestId('queue-search'), {target: {value: 'nordic'}})
+
+		expect(screen.getByTestId('queue-manager-row-reel')).toBeInTheDocument()
+		expect(screen.queryByTestId('queue-manager-row-set')).not.toBeInTheDocument()
+
+		fireEvent.change(screen.getByTestId('queue-search'), {target: {value: 'soundcloud'}})
+		expect(screen.getByTestId('queue-manager-row-set')).toBeInTheDocument()
+
+		fireEvent.change(screen.getByTestId('queue-search'), {target: {value: 'audio only'}})
+		expect(screen.getByTestId('queue-manager-row-set')).toBeInTheDocument()
+	})
+
+	it('says nothing matched, and offers to put the filters back', () => {
+		useAppStore.setState({queue: [makeItem({id: 'reel', title: 'Nordic reel', status: 'running'})]})
+
+		render(<QueueManagerTab />)
+		fireEvent.change(screen.getByTestId('queue-search'), {target: {value: 'nothing here'}})
+
+		expect(screen.getByText('No downloads match your filters')).toBeInTheDocument()
+		fireEvent.click(screen.getByTestId('queue-reset-filters'))
+
+		expect(screen.getByTestId('queue-manager-row-reel')).toBeInTheDocument()
+		expect(screen.getByTestId<HTMLInputElement>('queue-search').value).toBe('')
+	})
+
+	// An empty queue has nothing to find, which is a different thing to say.
+	it('keeps the empty queue own words when no filter is on', () => {
+		useAppStore.setState({queue: []})
+
+		render(<QueueManagerTab />)
+
+		expect(screen.queryByTestId('queue-reset-filters')).toBeNull()
+	})
+
+	it('offers a site to filter by only once there is more than one', () => {
+		useAppStore.setState({queue: [makeItem({id: 'a', title: 'A', status: 'done', url: 'https://youtube.com/watch?v=a'})]})
+		const {unmount} = render(<QueueManagerTab />)
+		expect(screen.queryByTestId('queue-filter-site')).toBeNull()
+		unmount()
+
+		useAppStore.setState({queue: [makeItem({id: 'a', title: 'A', status: 'done', url: 'https://youtube.com/watch?v=a'}), makeItem({id: 'b', title: 'B', status: 'done', url: 'https://vimeo.com/1'})]})
+		render(<QueueManagerTab />)
+		expect(screen.getByTestId('queue-filter-site')).toBeInTheDocument()
+	})
+
+	it('shows every pill with its count, a zero included', () => {
 		useAppStore.setState({queue: [makeItem({id: 'pending', title: 'Waiting video', status: 'pending'}), makeItem({id: 'done', title: 'Finished video', status: 'done'})]})
 
 		render(<QueueManagerTab />)
 
 		expect(screen.getByTestId('queue-filter-all')).toHaveTextContent('2')
-		expect(screen.getByTestId('queue-filter-pending')).toHaveTextContent('1')
-		expect(screen.queryByTestId('queue-filter-running')).not.toBeInTheDocument()
-		expect(screen.queryByTestId('queue-filter-error')).not.toBeInTheDocument()
-
-		fireEvent.click(screen.getByTestId('queue-filter-done'))
-		act(() => useAppStore.setState({queue: [makeItem({id: 'pending', title: 'Waiting video', status: 'pending'})]}))
-
-		// The selected chip stays, with no "0" on it; an empty All shows no count either.
-		expect(screen.getByTestId('queue-filter-done').textContent).toMatch(/^Done$/i)
-		act(() => useAppStore.setState({queue: []}))
-		expect(screen.getByTestId('queue-filter-all')).not.toHaveTextContent('0')
+		expect(screen.getByTestId('queue-filter-active')).toHaveTextContent('1')
+		expect(screen.getByTestId('queue-filter-done')).toHaveTextContent('1')
+		// A zero is an answer too, when what you are looking for is a failure.
+		expect(screen.getByTestId('queue-filter-error')).toHaveTextContent('0')
+		expect(screen.getByTestId('queue-filter-paused')).toHaveTextContent('0')
 	})
 
 	it('keeps filter, selection, expanded artifacts, and column preferences independent', () => {
@@ -622,7 +679,7 @@ describe('QueueManagerTab', () => {
 
 		render(<QueueManagerTab />)
 
-		fireEvent.click(screen.getByTestId('queue-filter-pending'))
+		fireEvent.click(screen.getByTestId('queue-filter-active'))
 		fireEvent.click(screen.getByTestId('queue-manager-row-pending'))
 		fireEvent.click(screen.getByRole('button', {name: /show artifacts for waiting video/i}))
 		fireEvent.click(screen.getByRole('button', {name: /columns/i}))
@@ -635,8 +692,7 @@ describe('QueueManagerTab', () => {
 	})
 
 	it('uses localized Queue Manager chrome and artifact labels', () => {
-		i18next.addResource('en', 'translation', 'queue.filterAll', 'Everything')
-		i18next.addResource('en', 'translation', 'queue.selectionSummary', '{{selected}} chosen · {{total}} queued')
+		i18next.addResource('en', 'translation', 'queue.statusGroup.all', 'Everything')
 		i18next.addResource('en', 'translation', 'queue.table.sortBy', 'Order by {{label}}')
 		i18next.addResource('en', 'translation', 'queue.table.showArtifactsFor', 'Reveal artifacts for {{title}}')
 		i18next.addResource('en', 'translation', 'queue.artifact.media', 'Video file')
@@ -645,7 +701,6 @@ describe('QueueManagerTab', () => {
 
 		render(<QueueManagerTab />)
 
-		expect(screen.getByTestId('queue-selection-summary')).toHaveTextContent('0 chosen · 1 queued')
 		expect(screen.getByTestId('queue-filter-all')).toHaveTextContent('Everything')
 		expect(screen.getByRole('button', {name: 'Order by Title'})).toBeInTheDocument()
 		fireEvent.click(screen.getByRole('button', {name: 'Reveal artifacts for Finished video'}))
@@ -658,22 +713,23 @@ describe('QueueManagerTab', () => {
 
 		render(<QueueManagerTab />)
 		fireEvent.click(screen.getByTestId('queue-manager-row-pending'))
-		fireEvent.click(screen.getByTestId('queue-action-pause'))
+		fireEvent.click(screen.getByTestId('queue-batch-pause'))
 
 		expect(actions.applyQueueSelectionAction).toHaveBeenCalledWith('pause', ['pending'])
-		expect(screen.getByTestId('queue-selection-summary')).toHaveTextContent('1 selected')
+		expect(screen.getByTestId('queue-batch-count')).toHaveTextContent('1 selected')
 	})
 
-	it('renders selected actions as compact icon buttons with disabled location explanation', async () => {
+	// The actions are named now rather than icon-only: they appear only when
+	// something is ticked, so there is room to say what each one does.
+	it('names each action on the bar, and says why a disabled one is off', async () => {
 		useAppStore.setState({queue: [makeItem({id: 'done', title: 'Finished video', status: 'done', outputDir: '/downloads'})]})
 
 		render(<QueueManagerTab />)
 		fireEvent.click(screen.getByTestId('queue-manager-row-done'))
 
-		const toolbar = screen.getByTestId('queue-selected-actions')
-		expect(within(toolbar).getByTestId('queue-action-pause')).toHaveAccessibleName('Pause')
-		expect(within(toolbar).getByTestId('queue-action-pause').textContent).toBe('')
-		const setLocation = within(toolbar).getByTestId('queue-action-change-output-target')
+		const toolbar = screen.getByTestId('queue-batch-actions')
+		expect(within(toolbar).getByTestId('queue-batch-pause')).toHaveTextContent('Pause')
+		const setLocation = within(toolbar).getByTestId('queue-batch-change-output-target')
 		expect(setLocation).toHaveAttribute('aria-disabled', 'true')
 		expect(setLocation).not.toHaveAttribute('title')
 		await expectHint(setLocation, 'Select pending items to set location.')
@@ -684,7 +740,7 @@ describe('QueueManagerTab', () => {
 
 		render(<QueueManagerTab />)
 		fireEvent.click(screen.getByTestId('queue-manager-row-pending'))
-		fireEvent.click(screen.getByRole('button', {name: /pull now/i}))
+		fireEvent.click(screen.getByTestId('queue-batch-pull-now'))
 
 		expect(actions.applyQueueSelectionAction).toHaveBeenCalledWith('pull-now', ['pending'])
 	})
@@ -694,12 +750,12 @@ describe('QueueManagerTab', () => {
 
 		render(<QueueManagerTab />)
 		fireEvent.click(screen.getByTestId('queue-manager-row-done'))
-		expect(screen.getByTestId('queue-selection-summary')).toHaveTextContent('1 selected')
+		expect(screen.getByTestId('queue-batch-count')).toHaveTextContent('1 selected')
 
 		useAppStore.setState({queue: []})
 
-		await waitFor(() => expect(screen.getByTestId('queue-selection-summary')).toHaveTextContent('0 selected'))
-		expect(screen.getByTestId('queue-selection-summary')).toHaveTextContent('0 total')
+		// Nothing ticked, so the bar that counts it is gone with the rows.
+		await waitFor(() => expect(screen.queryByTestId('queue-batch-bar')).toBeNull())
 	})
 
 	it('supports keyboard row selection with Space', () => {
@@ -710,7 +766,7 @@ describe('QueueManagerTab', () => {
 		row.focus()
 		fireEvent.keyDown(row, {key: ' '})
 
-		expect(screen.getByTestId('queue-selection-summary')).toHaveTextContent('1 selected')
+		expect(screen.getByTestId('queue-batch-count')).toHaveTextContent('1 selected')
 	})
 
 	it('supports keyboard row selection with Enter', () => {
@@ -721,7 +777,7 @@ describe('QueueManagerTab', () => {
 		row.focus()
 		fireEvent.keyDown(row, {key: 'Enter'})
 
-		expect(screen.getByTestId('queue-selection-summary')).toHaveTextContent('1 selected')
+		expect(screen.getByTestId('queue-batch-count')).toHaveTextContent('1 selected')
 	})
 
 	it('plain-clicking a row replaces the previous row selection', () => {
@@ -734,7 +790,7 @@ describe('QueueManagerTab', () => {
 		expect(screen.getByTestId('queue-manager-row-first')).not.toHaveAttribute('aria-selected', 'true')
 		expect(screen.getByTestId('queue-manager-row-second')).toHaveAttribute('aria-selected', 'true')
 		expect(screen.getByTestId('queue-manager-row-second')).toHaveClass('queue-manager-row-selected')
-		expect(screen.getByTestId('queue-selection-summary')).toHaveTextContent('1 selected')
+		expect(screen.getByTestId('queue-batch-count')).toHaveTextContent('1 selected')
 	})
 
 	it('Ctrl-click toggles a row while preserving the rest of the selection', () => {
@@ -850,7 +906,7 @@ describe('QueueManagerTab', () => {
 		const row = screen.getByTestId('queue-manager-row-done')
 		fireEvent.click(within(row).getByRole('button', {name: /show artifacts/i}))
 
-		expect(screen.getByTestId('queue-artifacts-done').querySelector('td')).toHaveAttribute('colspan', '5')
+		expect(screen.getByTestId('queue-artifacts-done').querySelector('td')).toHaveAttribute('colspan', '6')
 	})
 
 	it('re-aligns expanded artifacts when the window crosses a column breakpoint', () => {
@@ -859,13 +915,13 @@ describe('QueueManagerTab', () => {
 		render(<QueueManagerTab />)
 		fireEvent.click(within(screen.getByTestId('queue-manager-row-done')).getByRole('button', {name: /show artifacts/i}))
 		const artifactsCell = (): Element | null => screen.getByTestId('queue-artifacts-done').querySelector('td')
-		expect(artifactsCell()).toHaveAttribute('colspan', '8')
+		expect(artifactsCell()).toHaveAttribute('colspan', '9')
 
 		act(() => resizeViewport(840))
-		expect(artifactsCell()).toHaveAttribute('colspan', '5')
+		expect(artifactsCell()).toHaveAttribute('colspan', '6')
 
 		act(() => resizeViewport(1280))
-		expect(artifactsCell()).toHaveAttribute('colspan', '8')
+		expect(artifactsCell()).toHaveAttribute('colspan', '9')
 	})
 
 	it('hides internal artifacts from inline artifacts', () => {
@@ -913,7 +969,7 @@ describe('QueueManagerTab', () => {
 		render(<QueueManagerTab />)
 		fireEvent.click(screen.getByTestId('queue-manager-row-pending'))
 		expect(screen.getByRole('button', {name: /set location/i})).not.toHaveAttribute('aria-disabled', 'true')
-		fireEvent.click(screen.getByTestId('queue-action-change-output-target'))
+		fireEvent.click(screen.getByTestId('queue-batch-change-output-target'))
 
 		await waitFor(() => expect(actions.changeQueueOutputTarget).toHaveBeenCalledWith(['pending'], '/archive'))
 		expect(window.appApi.dialog.chooseFolder).toHaveBeenCalledWith('/downloads')
@@ -927,7 +983,7 @@ describe('QueueManagerTab', () => {
 
 		const setLocation = screen.getByRole('button', {name: /set location/i})
 		expect(setLocation).toHaveAttribute('aria-disabled', 'true')
-		expect(screen.getByTestId('queue-selected-actions')).not.toHaveTextContent('Select pending items to set location.')
+		expect(screen.getByTestId('queue-batch-actions')).not.toHaveTextContent('Select pending items to set location.')
 		await expectHint(setLocation, 'Select pending items to set location.')
 	})
 
@@ -1023,27 +1079,142 @@ describe('QueueManagerTab', () => {
 		expect(cellCount()).toBe(screen.getAllByRole('columnheader').length)
 	})
 
-	it('labels global queue actions as applying to all items', () => {
+	// Pause all, resume all and retry are in the top bar now, beside the screen's
+	// name and count. The two that empty the queue of rows fold into a menu, which
+	// is where the prototype leaves room for them.
+	it('keeps the queue-wide actions it has room for in a menu', () => {
 		useAppStore.setState({queue: [makeItem({id: 'pending', title: 'Waiting video', status: 'pending'})]})
 
 		render(<QueueManagerTab />)
 
-		const group = screen.getByRole('group', {name: 'All items'})
-		expect(group).toHaveTextContent('All items')
-		expect(screen.getByTestId('btn-pause-all')).toHaveAccessibleName('Pause every active download and stop new ones from starting')
-		expect(screen.getByTestId('btn-pause-all').textContent).toBe('')
-		expect(screen.getByTestId('btn-resume-first')).toHaveAccessibleName('Resume paused downloads and let the queue keep going')
-		expect(screen.getByTestId('btn-clear-completed')).toHaveAccessibleName('Clear completed downloads')
+		expect(screen.queryByTestId('btn-pause-all')).toBeNull()
+		expect(screen.queryByTestId('btn-resume-first')).toBeNull()
+		expect(screen.queryByTestId('btn-clear-completed')).toBeNull()
+
+		fireEvent.click(screen.getByTestId('queue-queue-menu'))
+		expect(screen.getByTestId('btn-clear-completed')).toHaveTextContent('Clear completed downloads')
+		expect(screen.getByTestId('queue-cancel-all')).toBeInTheDocument()
 	})
 
-	it('titles the selection actions as applying to the selected items', () => {
-		useAppStore.setState({queue: [makeItem({id: 'pending', title: 'Waiting video', status: 'pending'})]})
+	// The bar is not on screen until something is ticked, and says how much.
+	// The same downloads, read as cards rather than a table.
+	it('reads the queue as cards when asked, and back again', () => {
+		useAppStore.setState({queue: [makeItem({id: 'one', title: 'A video', status: 'running', progressPercent: 42})]})
+
+		render(<QueueManagerTab />)
+		expect(screen.getByTestId('queue-manager-row-one')).toBeInTheDocument()
+
+		fireEvent.click(screen.getByTestId('queue-view-cards'))
+		expect(screen.getByTestId('queue-card-one')).toBeInTheDocument()
+		expect(screen.queryByTestId('queue-manager-row-one')).toBeNull()
+
+		fireEvent.click(screen.getByTestId('queue-view-table'))
+		expect(screen.getByTestId('queue-manager-row-one')).toBeInTheDocument()
+	})
+
+	it('keeps the ticks, the actions and the filters working on cards', () => {
+		useAppStore.setState({queue: [makeItem({id: 'broken', title: 'Broken video', status: 'error'}), makeItem({id: 'other', title: 'Other video', status: 'done'})], queueView: 'cards'})
 
 		render(<QueueManagerTab />)
 
-		const group = screen.getByRole('group', {name: 'Selected items'})
-		expect(group).toHaveTextContent('Selected items')
-		expect(within(group).getByTestId('queue-action-pause')).toHaveAccessibleName('Pause')
+		expect(screen.getByTestId('queue-card-broken')).toHaveAttribute('data-status', 'error')
+		expect(screen.getByTestId('queue-row-retry-broken')).toBeInTheDocument()
+
+		fireEvent.click(screen.getByTestId('queue-select-broken'))
+		expect(screen.getByTestId('queue-batch-count')).toHaveTextContent('1 selected')
+
+		fireEvent.change(screen.getByTestId('queue-search'), {target: {value: 'other'}})
+		expect(screen.queryByTestId('queue-card-broken')).toBeNull()
+		expect(screen.getByTestId('queue-card-other')).toBeInTheDocument()
+	})
+
+	it('says nothing matched on cards too, and offers the way back', () => {
+		useAppStore.setState({queue: [makeItem({id: 'one', title: 'A video', status: 'done'})], queueView: 'cards'})
+
+		render(<QueueManagerTab />)
+		fireEvent.change(screen.getByTestId('queue-search'), {target: {value: 'nothing here'}})
+
+		expect(screen.getByTestId('queue-cards-empty')).toHaveTextContent('No downloads match your filters')
+		fireEvent.click(screen.getByTestId('queue-reset-filters'))
+		expect(screen.getByTestId('queue-card-one')).toBeInTheDocument()
+	})
+
+	// The row offers the one thing its own state calls for, then copy and remove.
+	it('offers each row the action its state calls for', () => {
+		useAppStore.setState({
+			queue: [makeItem({id: 'broken', title: 'Broken video', status: 'error'}), makeItem({id: 'finished', title: 'Finished video', status: 'done', outputDir: '/downloads'}), makeItem({id: 'going', title: 'Active video', status: 'running'}), makeItem({id: 'held', title: 'Paused video', status: 'paused-active'})]
+		})
+
+		render(<QueueManagerTab />)
+
+		expect(screen.getByTestId('queue-row-retry-broken')).toHaveTextContent('Retry')
+		expect(screen.getByTestId('queue-row-folder-finished')).toBeInTheDocument()
+		expect(screen.getByTestId('queue-row-pause-going')).toBeInTheDocument()
+		expect(screen.getByTestId('queue-row-resume-held')).toBeInTheDocument()
+		// A row that failed is not also offered a pause.
+		expect(screen.queryByTestId('queue-row-pause-broken')).toBeNull()
+		for (const id of ['broken', 'finished', 'going', 'held']) {
+			expect(screen.getByTestId(`queue-row-copy-${id}`)).toBeInTheDocument()
+			expect(screen.getByTestId(`queue-row-remove-${id}`)).toBeInTheDocument()
+		}
+	})
+
+	it('acts on the row it was pressed on, whatever is ticked', () => {
+		useAppStore.setState({queue: [makeItem({id: 'broken', title: 'Broken video', status: 'error'}), makeItem({id: 'other', title: 'Other video', status: 'pending'})]})
+
+		render(<QueueManagerTab />)
+		fireEvent.click(screen.getByTestId('queue-select-other'))
+		fireEvent.click(screen.getByTestId('queue-row-retry-broken'))
+
+		expect(actions.applyQueueSelectionAction).toHaveBeenCalledWith('retry', ['broken'])
+	})
+
+	it('does not change the selection when a row action is pressed', () => {
+		useAppStore.setState({queue: [makeItem({id: 'broken', title: 'Broken video', status: 'error'})]})
+
+		render(<QueueManagerTab />)
+		fireEvent.click(screen.getByTestId('queue-row-copy-broken'))
+
+		expect(screen.queryByTestId('queue-batch-bar')).toBeNull()
+	})
+
+	it('shows the actions only once a row is ticked, and counts what is ticked', () => {
+		useAppStore.setState({queue: [makeItem({id: 'pending', title: 'Waiting video', status: 'pending'}), makeItem({id: 'other', title: 'Another video', status: 'pending'})]})
+
+		render(<QueueManagerTab />)
+		expect(screen.queryByTestId('queue-batch-bar')).toBeNull()
+
+		fireEvent.click(screen.getByTestId('queue-select-pending'))
+		expect(screen.getByTestId('queue-batch-count')).toHaveTextContent('1 selected')
+		expect(screen.getByTestId('queue-batch-pause')).toHaveTextContent('Pause')
+
+		fireEvent.click(screen.getByTestId('queue-select-other'))
+		expect(screen.getByTestId('queue-batch-count')).toHaveTextContent('2 selected')
+
+		fireEvent.click(screen.getByTestId('queue-batch-clear'))
+		expect(screen.queryByTestId('queue-batch-bar')).toBeNull()
+	})
+
+	it('ticks and unticks every row shown from the head of the table', () => {
+		useAppStore.setState({queue: [makeItem({id: 'a', title: 'A video', status: 'pending'}), makeItem({id: 'b', title: 'B video', status: 'done'})]})
+
+		render(<QueueManagerTab />)
+		fireEvent.click(screen.getByTestId('queue-select-all'))
+		expect(screen.getByTestId('queue-batch-count')).toHaveTextContent('2 selected')
+
+		fireEvent.click(screen.getByTestId('queue-select-all'))
+		expect(screen.queryByTestId('queue-batch-bar')).toBeNull()
+	})
+
+	// Ticking the head gathers what the filters leave, not the whole queue.
+	it('gathers only the rows the filters leave', () => {
+		useAppStore.setState({queue: [makeItem({id: 'a', title: 'Nordic reel', status: 'pending'}), makeItem({id: 'b', title: 'Berlin set', status: 'done'})]})
+
+		render(<QueueManagerTab />)
+		fireEvent.change(screen.getByTestId('queue-search'), {target: {value: 'nordic'}})
+		fireEvent.click(screen.getByTestId('queue-select-all'))
+
+		expect(screen.getByTestId('queue-batch-count')).toHaveTextContent('1 selected')
 	})
 
 	it('offers a switch that removes finished downloads automatically, off by default', () => {
@@ -1052,7 +1223,7 @@ describe('QueueManagerTab', () => {
 		render(<QueueManagerTab />)
 
 		const toggle = screen.getByTestId('queue-auto-remove-toggle')
-		expect(toggle).toHaveAccessibleName('Auto-clear done')
+		expect(toggle).toHaveAccessibleName('Auto-clear')
 		expect(toggle).not.toBeChecked()
 
 		fireEvent.click(toggle)
@@ -1090,13 +1261,12 @@ describe('QueueManagerTab', () => {
 		expect(screen.queryByTestId('queue-paused-banner')).not.toBeInTheDocument()
 	})
 
-	it('disables pause-all while the queue is already paused', () => {
-		useAppStore.setState({queue: [makeItem({id: 'pending', title: 'Waiting video', status: 'pending'})], schedulerPaused: true})
+	it('hides the inspector when the top bar toggle is off', () => {
+		useAppStore.setState({queue: [makeItem({id: 'pending', title: 'Waiting video', status: 'pending'})], queueInspectorOpen: false})
 
 		render(<QueueManagerTab />)
 
-		expect(screen.getByTestId('btn-pause-all')).toHaveAttribute('aria-disabled', 'true')
-		expect(screen.getByTestId('btn-resume-first')).not.toHaveAttribute('aria-disabled', 'true')
+		expect(screen.queryByTestId('queue-inspector')).toBeNull()
 	})
 
 	it('persists sorting across remounts', () => {

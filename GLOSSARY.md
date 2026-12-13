@@ -104,6 +104,10 @@ _Avoid_: queued pause, idle pause
 A queue item paused after its download had already begun. Resuming continues from its partial files, even across an app restart.
 _Avoid_: live pause, running pause
 
+**Transfer rate**:
+How fast a running queue item is moving bytes right now, and the time left at that rate. A live reading only: it is never part of a queue item and never saved, and a row that stops reporting loses it rather than keeping the last number.
+_Avoid_: speed stat, throughput, telemetry
+
 **Quit gate**:
 The one place every way of quitting passes, from the window's close button to the end of the OS session. Quitting never cancels the queue: running items stop as an active pause would, links still being checked stop too, everything is saved, and the next launch continues it on its own, checking those links again. It asks first only when you quit while downloads run.
 _Avoid_: shutdown cancel

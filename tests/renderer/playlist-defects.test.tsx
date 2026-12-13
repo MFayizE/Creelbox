@@ -64,7 +64,14 @@ function buildMockApi(settingsUpdateMock?: ReturnType<typeof vi.fn>) {
 				clearCompleted: vi.fn().mockResolvedValue({ok: true, data: undefined}),
 				remove: vi.fn().mockResolvedValue({ok: true, data: undefined})
 			},
-			events: {onSnapshot: vi.fn().mockReturnValue(() => undefined), onAdded: vi.fn().mockReturnValue(() => undefined), onUpdated: vi.fn().mockReturnValue(() => undefined), onRemoved: vi.fn().mockReturnValue(() => undefined), onScheduler: vi.fn().mockReturnValue(() => undefined)}
+			events: {
+				onSnapshot: vi.fn().mockReturnValue(() => undefined),
+				onAdded: vi.fn().mockReturnValue(() => undefined),
+				onUpdated: vi.fn().mockReturnValue(() => undefined),
+				onRemoved: vi.fn().mockReturnValue(() => undefined),
+				onScheduler: vi.fn().mockReturnValue(() => undefined),
+				onTransfer: vi.fn().mockReturnValue(() => undefined)
+			}
 		},
 		signIns: {getNotWorking: vi.fn().mockResolvedValue({ok: true, data: []}), useAgain: vi.fn().mockResolvedValue({ok: true, data: undefined}), onNotWorkingChanged: vi.fn().mockReturnValue(() => undefined)},
 		siteRequests: {

@@ -57,6 +57,9 @@ export const IPC_CHANNELS = {
 	queueEventUpdated: 'queue:event:updated',
 	queueEventRemoved: 'queue:event:removed',
 	queueEventScheduler: 'queue:event:scheduler',
+	// Transfer rates for the running rows, on their own cadence and never
+	// persisted: see QueueTransferBridge.
+	queueEventTransfer: 'queue:event:transfer',
 	// Explore view — a native WebContentsView hosted in main. Renderer commands in,
 	// state out; cookies never cross these channels.
 	exploreNavigate: 'explore:navigate',
