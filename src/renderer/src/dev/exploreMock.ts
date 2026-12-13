@@ -2,7 +2,7 @@ import type {AppApi} from '@shared/api.js'
 import {fail} from '@shared/result.js'
 import {exploreAddressScope, isExploreAddress} from '@shared/sites/exploreAddress.js'
 import {youtubeSite} from '@shared/sites/youtube.js'
-import type {ExploreLinkAction, ExploreViewBounds, ExploreViewState} from '@shared/types.js'
+import type {ExploreLinkAction, ExploreTabsState, ExploreViewBounds, ExploreViewState} from '@shared/types.js'
 
 const HOME_URL = 'https://www.youtube.com/'
 
@@ -28,31 +28,63 @@ declare global {
 	}
 }
 
+interface MockTabEntry {
+	id: string
+	history: string[]
+	index: number
+	title: string
+	atHome: boolean
+	muted: boolean
+}
+
+function titleForMockUrl(url: string, fallback: string): string {
+	if (!url) return ''
+	try {
+		const parsed = new URL(url)
+		if (parsed.pathname === '/watch') return 'Sample watch page'
+		if (parsed.pathname.startsWith('/@')) return 'Sample channel'
+		return fallback || 'Sample page'
+	} catch {
+		return fallback || 'Sample page'
+	}
+}
+
 // browser-mock stand-in for the native Explore view: no page is ever loaded,
-// but the address, history and signed-in flag behave enough to drive the toolbar.
-// `initial` is the state a scenario starts in (a loaded page, an error, ...).
-// `setAdBlock` follows the mock settings' ad blocker toggle; a scenario whose
-// blocker is unavailable stays unavailable while it is on.
+// but the address, history, multi-tab strip and signed-in flag drive the UI.
 export function createExploreMock(initial: ExploreViewState): {api: AppApi['explore']; setAdBlock: (enabled: boolean) => void} {
 	const listeners = new Set<(state: ExploreViewState) => void>()
+	const tabsListeners = new Set<(tabs: ExploreTabsState) => void>()
 	const calls: ExploreMockCalls = {setBounds: [], setVisible: [], setActive: [], setMuted: [], capture: 0}
 	window.__exploreMockCalls = calls
-	// A page that can go back starts with an earlier entry behind it.
-	let history: string[] = initial.url ? (initial.canGoBack ? [HOME_URL, initial.url] : [initial.url]) : []
-	let index = history.length - 1
+	const initialHistory = initial.url ? (initial.canGoBack ? [HOME_URL, initial.url] : [initial.url]) : []
+	let tabSeq = 1
+	let tabs: MockTabEntry[] = [{id: 'tab-1', history: initialHistory, index: initialHistory.length - 1, title: initial.url ? initial.title || 'Sample page' : '', atHome: false, muted: false}]
+	let activeTabId = 'tab-1'
 	let visible = false
 	let signedIn = initial.signedIn
 	let adBlock = initial.adBlock
 
-	const state = (): ExploreViewState => ({url: history[index] ?? '', title: history[index] ? initial.title || 'Sample page' : '', canGoBack: index > 0, canGoForward: index >= 0 && index < history.length - 1, loading: initial.loading, signedIn, error: initial.error, adBlock, adBlockCount: initial.adBlockCount})
+	const activeTab = (): MockTabEntry => tabs.find(tab => tab.id === activeTabId) ?? tabs[0]
+	const state = (): ExploreViewState => {
+		const tab = activeTab()
+		if (tab.atHome) return {url: '', title: '', canGoBack: false, canGoForward: false, loading: false, signedIn, error: null, adBlock, adBlockCount: initial.adBlockCount}
+		const url = tab.history[tab.index] ?? ''
+		return {url, title: url ? tab.title || 'Sample page' : '', canGoBack: tab.index > 0, canGoForward: tab.index >= 0 && tab.index < tab.history.length - 1, loading: initial.loading, signedIn, error: initial.error, adBlock, adBlockCount: initial.adBlockCount}
+	}
+	const tabsSnapshot = (): ExploreTabsState => ({tabs: tabs.map(tab => ({id: tab.id, title: tab.title, url: tab.history[tab.index] ?? '', atHome: tab.atHome, muted: tab.muted})), activeTabId})
 	const publish = (): void => {
-		const snapshot = state()
-		for (const listener of listeners) listener(snapshot)
+		const viewState = state()
+		const tabState = tabsSnapshot()
+		for (const listener of tabsListeners) listener(tabState)
+		for (const listener of listeners) listener(viewState)
 	}
-	const visit = (url: string): void => {
-		history = [...history.slice(0, index + 1), url]
-		index = history.length - 1
+	const visit = (tab: MockTabEntry, url: string): void => {
+		tab.history = [...tab.history.slice(0, tab.index + 1), url]
+		tab.index = tab.history.length - 1
+		tab.title = titleForMockUrl(url, initial.title)
+		tab.atHome = false
 	}
+	const canLoad = (url: string): boolean => youtubeSite.explore !== undefined && isExploreAddress(url, exploreAddressScope(youtubeSite.explore))
 
 	const done = Promise.resolve({ok: true as const, data: undefined})
 
@@ -63,27 +95,60 @@ export function createExploreMock(initial: ExploreViewState): {api: AppApi['expl
 
 	const api: AppApi['explore'] = {
 		navigate: command => {
-			if (!visible) return done
+			const tab = activeTab()
+			if (!visible && !(tab.atHome && command.kind === 'address')) return done
 			switch (command.kind) {
 				case 'home':
-					visit(HOME_URL)
+					visit(tab, HOME_URL)
 					break
 				case 'back':
-					index = Math.max(0, index - 1)
+					tab.atHome = false
+					tab.index = Math.max(0, tab.index - 1)
 					break
 				case 'forward':
-					index = Math.min(history.length - 1, index + 1)
+					tab.atHome = false
+					tab.index = Math.min(tab.history.length - 1, tab.index + 1)
 					break
 				case 'reload':
+					tab.atHome = false
 					break
 				case 'address':
-					// Main's rule: any web page, never a sign-in or consent page.
-					if (youtubeSite.explore === undefined || !isExploreAddress(command.url, exploreAddressScope(youtubeSite.explore))) return Promise.resolve(fail({code: 'validation', message: 'Explore does not load that address'}))
-					visit(command.url)
+					if (!canLoad(command.url)) return Promise.resolve(fail({code: 'validation', message: 'Explore does not load that address'}))
+					visit(tab, command.url)
 					break
 			}
 			publish()
 			return done
+		},
+		tabCommand: command => {
+			switch (command.kind) {
+				case 'open': {
+					if (command.url !== undefined && !canLoad(command.url)) return Promise.resolve(fail({code: 'validation', message: 'Explore does not load that address'}))
+					const next: MockTabEntry = {id: `tab-${++tabSeq}`, history: command.url ? [command.url] : [], index: command.url ? 0 : -1, title: command.url ? titleForMockUrl(command.url, initial.title) : '', atHome: command.url === undefined, muted: false}
+					tabs = [...tabs, next]
+					activeTabId = next.id
+					break
+				}
+				case 'select': {
+					if (tabs.some(tab => tab.id === command.tabId)) activeTabId = command.tabId
+					break
+				}
+				case 'close': {
+					const idx = tabs.findIndex(tab => tab.id === command.tabId)
+					if (idx >= 0 && tabs.length > 1) {
+						const remaining = tabs.filter(tab => tab.id !== command.tabId)
+						tabs = remaining
+						if (activeTabId === command.tabId) activeTabId = remaining[Math.min(idx, remaining.length - 1)].id
+					}
+					break
+				}
+				case 'home': {
+					activeTab().atHome = true
+					break
+				}
+			}
+			publish()
+			return Promise.resolve({ok: true as const, data: tabsSnapshot()})
 		},
 		setBounds: rect => {
 			calls.setBounds.push(rect)
@@ -92,14 +157,17 @@ export function createExploreMock(initial: ExploreViewState): {api: AppApi['expl
 		setVisible: next => {
 			calls.setVisible.push(next)
 			visible = next
-			if (next && history.length === 0) {
-				visit(HOME_URL)
+			const tab = activeTab()
+			if (next && !tab.atHome && tab.history.length === 0) {
+				visit(tab, HOME_URL)
 				publish()
 			}
 			return done
 		},
 		setMuted: muted => {
 			calls.setMuted.push(muted)
+			activeTab().muted = muted
+			publish()
 			return done
 		},
 		setActive: active => {
@@ -112,7 +180,7 @@ export function createExploreMock(initial: ExploreViewState): {api: AppApi['expl
 			return done
 		},
 		getState: () => Promise.resolve({ok: true, data: state()}),
-		// No native view to picture: the placeholder already shows the stand-in page.
+		getTabs: () => Promise.resolve({ok: true, data: tabsSnapshot()}),
 		capture: () => {
 			calls.capture += 1
 			return Promise.resolve({ok: true, data: null})
@@ -123,7 +191,12 @@ export function createExploreMock(initial: ExploreViewState): {api: AppApi['expl
 				listeners.delete(listener)
 			}
 		},
-		// The mock page is renderer DOM: the pointer never enters a native view.
+		onTabsChanged: listener => {
+			tabsListeners.add(listener)
+			return () => {
+				tabsListeners.delete(listener)
+			}
+		},
 		onPointerInView: () => () => undefined,
 		onLinkAction: listener => {
 			linkActionListeners.add(listener)

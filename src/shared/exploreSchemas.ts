@@ -21,6 +21,14 @@ export const exploreNavigateCommandSchema = z.discriminatedUnion('kind', [
 	z.strictObject({kind: z.literal('address'), url: z.string().min(1).max(EXPLORE_ADDRESS_MAX)})
 ])
 export type ExploreNavigateCommand = z.infer<typeof exploreNavigateCommandSchema>
+
+export const exploreTabCommandSchema = z.discriminatedUnion('kind', [
+	z.strictObject({kind: z.literal('open'), url: z.string().min(1).max(EXPLORE_ADDRESS_MAX).optional()}),
+	z.strictObject({kind: z.literal('select'), tabId: z.string().min(1).max(64)}),
+	z.strictObject({kind: z.literal('close'), tabId: z.string().min(1).max(64)}),
+	z.strictObject({kind: z.literal('home')})
+])
+export type ExploreTabCommand = z.infer<typeof exploreTabCommandSchema>
 export const exploreSetVisibleSchema = z.object({visible: z.boolean()})
 // Whether the Explore tab is the active tab (the view is muted while it is not).
 export const exploreSetActiveSchema = z.object({active: z.boolean()})

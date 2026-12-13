@@ -36,6 +36,7 @@ function activeProfileName(): string {
 type ExploreCommon = Pick<AppSettings['common'], 'exploreEnabled' | 'exploreNoticeSeen' | 'exploreModeAutoSwitched' | 'exploreModeNudgeDismissedFor' | 'cookiesMode' | 'exploreAdBlock' | 'exploreCompactChrome' | 'exploreZoom'>
 
 let stateListener: ((state: ExploreViewState) => void) | null = null
+let tabsListener: ((tabs: import('@shared/types.js').ExploreTabsState) => void) | null = null
 let viewportRect = {x: 24, y: 180, width: 640, height: 360}
 
 function seedSettings(common: ExploreCommon): void {
@@ -92,15 +93,22 @@ beforeEach(() => {
 	window.appApi = buildMockAppApi()
 	echoSettingsWrites()
 	stateListener = null
+	tabsListener = null
 	vi.mocked(window.appApi.explore.onStateChanged).mockImplementation(listener => {
 		stateListener = listener
 		return () => {
 			stateListener = null
 		}
 	})
+	vi.mocked(window.appApi.explore.onTabsChanged).mockImplementation(listener => {
+		tabsListener = listener
+		return () => {
+			tabsListener = null
+		}
+	})
 	vi.mocked(window.appApi.explore.getState).mockResolvedValue(ok(HOME))
 	// The store holds the one subscription (bound by initialize() in the app).
-	useAppStore.setState({exploreView: null})
+	useAppStore.setState({exploreView: null, exploreTabs: null})
 	useAppStore.getState().bindExploreView()
 	viewportRect = {x: 24, y: 180, width: 640, height: 360}
 	vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
@@ -482,6 +490,10 @@ describe('Explore compact layout', () => {
 	})
 
 	it('silences the page from the toolbar, and says so while it is silent', async () => {
+		vi.mocked(window.appApi.explore.setMuted).mockImplementation(async muted => {
+			tabsListener?.({tabs: [{id: 'tab-1', title: HOME.title, url: HOME.url, atHome: false, muted}], activeTabId: 'tab-1'})
+			return ok(undefined)
+		})
 		renderExplore()
 		const mute = screen.getByTestId('explore-mute')
 		expect(mute).toHaveAttribute('aria-pressed', 'false')
@@ -521,6 +533,20 @@ describe('Explore compact layout', () => {
 	// Home is a page of ours: it takes the viewport's place rather than covering
 	// it, so the native view is unmounted and the page behind stops.
 	it('opens its own shelf from Home, and a card goes to that site', async () => {
+		vi.mocked(window.appApi.explore.tabCommand).mockImplementationOnce(async command => {
+			if (command.kind === 'home') {
+				const atHome = {tabs: [{id: 'tab-1', title: '', url: '', atHome: true, muted: false}], activeTabId: 'tab-1'}
+				tabsListener?.(atHome)
+				return ok(atHome)
+			}
+			return ok({tabs: [{id: 'tab-1', title: '', url: '', atHome: false, muted: false}], activeTabId: 'tab-1'})
+		})
+		vi.mocked(window.appApi.explore.navigate).mockImplementationOnce(async command => {
+			if (command.kind === 'address') {
+				tabsListener?.({tabs: [{id: 'tab-1', title: 'Vimeo', url: command.url, atHome: false, muted: false}], activeTabId: 'tab-1'})
+			}
+			return ok(undefined)
+		})
 		renderExplore()
 		expect(screen.queryByTestId('explore-home')).toBeNull()
 
@@ -1161,37 +1187,61 @@ describe('Explore profile menu', () => {
 	})
 })
 
-// The strip holds several pages. One view is live, so leaving a tab remembers
-// where it was and coming back loads it again.
+// The strip holds several pages owned by main. Clicking tabs sends tabCommand
+// and reflects main's ExploreTabsState updates without stale React copies.
 describe('Explore pages', () => {
 	const pages = (): HTMLElement[] => within(screen.getByTestId('explore-tab-strip')).getAllByRole('tab')
 
-	it('opens a page on the shelf and comes back to where the first one was', async () => {
+	it('opens a page on the shelf and forwards tab selection commands to main', async () => {
+		const initialTabs = {tabs: [{id: 'tab-1', title: 'A video', url: WATCH_URL, atHome: false, muted: false}], activeTabId: 'tab-1'}
+		const twoTabsShelf = {
+			tabs: [
+				{id: 'tab-1', title: 'A video', url: WATCH_URL, atHome: false, muted: false},
+				{id: 'tab-2', title: '', url: '', atHome: true, muted: false}
+			],
+			activeTabId: 'tab-2'
+		}
+		const backToFirst = {tabs: twoTabsShelf.tabs, activeTabId: 'tab-1'}
+		vi.mocked(window.appApi.explore.tabCommand).mockResolvedValueOnce(ok(twoTabsShelf)).mockResolvedValueOnce(ok(backToFirst))
+
 		renderExplore()
 		emitState({url: WATCH_URL, title: 'A video'})
+		act(() => tabsListener?.(initialTabs))
 		await waitFor(() => expect(pages()).toHaveLength(1))
 
 		fireEvent.click(screen.getByTestId('explore-tab-open'))
 
-		// The new page opens on the shelf, and the first one keeps its name.
 		await waitFor(() => expect(screen.getByTestId('explore-home')).toBeInTheDocument())
+		expect(window.appApi.explore.tabCommand).toHaveBeenCalledWith({kind: 'open'})
 		expect(pages()).toHaveLength(2)
 		expect(pages()[0]).toHaveTextContent('A video')
 
 		fireEvent.click(pages()[0])
 
-		await waitFor(() => expect(window.appApi.explore.navigate).toHaveBeenCalledWith({kind: 'address', url: WATCH_URL}))
+		await waitFor(() => expect(window.appApi.explore.tabCommand).toHaveBeenLastCalledWith({kind: 'select', tabId: 'tab-1'}))
+		expect(screen.getByTestId('explore-viewport')).toBeInTheDocument()
 	})
 
-	it('closes a page and lands on its neighbour', async () => {
+	it('closes a page via main and lands on its neighbour', async () => {
+		const twoTabs = {
+			tabs: [
+				{id: 'tab-1', title: 'A video', url: WATCH_URL, atHome: false, muted: false},
+				{id: 'tab-2', title: '', url: '', atHome: true, muted: false}
+			],
+			activeTabId: 'tab-2'
+		}
+		const oneTab = {tabs: [twoTabs.tabs[0]], activeTabId: 'tab-1'}
+		vi.mocked(window.appApi.explore.tabCommand).mockResolvedValueOnce(ok(oneTab))
+
 		renderExplore()
 		emitState({url: WATCH_URL, title: 'A video'})
-		fireEvent.click(await screen.findByTestId('explore-tab-open'))
+		act(() => tabsListener?.(twoTabs))
 		await waitFor(() => expect(pages()).toHaveLength(2))
 
 		fireEvent.click(within(screen.getByTestId('explore-tab-strip')).getAllByRole('button', {name: 'Close this page'})[1])
 
 		await waitFor(() => expect(pages()).toHaveLength(1))
+		expect(window.appApi.explore.tabCommand).toHaveBeenCalledWith({kind: 'close', tabId: 'tab-2'})
 		expect(pages()[0]).toHaveTextContent('A video')
 	})
 

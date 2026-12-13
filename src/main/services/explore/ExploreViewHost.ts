@@ -1,75 +1,50 @@
-import {WebContentsView, type BrowserWindow, type Cookie, type InputEvent, type Session, type WebContents} from 'electron'
+import {WebContentsView, type BrowserWindow, type Cookie, type Session, type WebContents} from 'electron'
 import log from 'electron-log/main.js'
 import {isExploreAdBlockOn} from '@shared/exploreAdBlock.js'
 import {isExploreIdleUnloadOn} from '@shared/exploreIdleUnload.js'
 import {exploreZoomOf} from '@shared/exploreZoom.js'
 import {hostMatches} from '@shared/sites/hostRules.js'
-import {exploreAddressScope, isExploreAddress, type ExploreAddressScope} from '@shared/sites/exploreAddress.js'
+import {exploreAddressScope, type ExploreAddressScope} from '@shared/sites/exploreAddress.js'
 import {siteById} from '@shared/sites/index.js'
 import type {ExploreCookieScope} from '@shared/sites/exploreCookieScope.js'
 import type {HostRule, SiteExplore, SiteId} from '@shared/sites/types.js'
-import type {CommonSettings, ExploreNavigateCommand, ExploreViewBounds, ExploreViewState} from '@shared/types.js'
+import type {CommonSettings, ExploreNavigateCommand, ExploreTabCommand, ExploreTabsState, ExploreViewBounds, ExploreViewState} from '@shared/types.js'
 import type {ExploreAdBlockStatus, ExploreViewError} from '@shared/schemas.js'
 import type {ExploreSessionService} from '../ExploreSessionService.js'
 import type {ExploreAdBlocker} from './ExploreAdBlocker.js'
-import {buildIdleUnloadSnapshot, idleUnloadKeepReason, type IdleUnloadRule, type IdleUnloadSnapshot} from './exploreIdleUnload.js'
+import {buildIdleUnloadSnapshot, type IdleUnloadRule, type IdleUnloadSnapshot} from './exploreIdleUnload.js'
 import {LastPageRecorder, startPage, type LastPageScope} from './exploreLastPage.js'
 import {decideNavigation} from './exploreNavigationPolicy.js'
-import {NO_PAGE, displayUrl, hostOf, sameState} from './exploreViewState.js'
-import {answerProxyLogins, blankPage, dropBlankEntryBehind, pageLoadFailure} from './exploreWebContents.js'
+import {NO_PAGE, displayUrl, sameState} from './exploreViewState.js'
+import {blankPage} from './exploreWebContents.js'
+import {applyThemeToHostTabs, createHostTab, isExploreDarkTheme, nextActiveTabAfterClose, raceWithTimeout, reconcileTabLastPage, resolveAllowedAddress, resolveExploreViewBackgroundColor, sameTabsState, toPublicTab, unloadIdleHostTabs, waitForSessionProxy, type ExploreHostTab} from './exploreTabHost.js'
+import {logBlockedPopup, wireTabViewEvents} from './exploreTabWiring.js'
 
 const logger = log.scope('explore-view')
 
-// The site Explore opens on, searches and reports the sign-in of; any other
-// web page loads too.
 const SITE_ID: SiteId = 'youtube'
 const SITE_SCOPE: ExploreCookieScope = {kind: 'site', siteId: SITE_ID}
-// Cookie churn (YouTube rotates several on every page) settles into one presence read.
 const SIGNED_IN_DEBOUNCE_MS = 500
-// How long after a click or key press a navigation still counts as the user's
-// own. Electron's navigation events carry no gesture flag, so the view's input
-// stands in for it; a link click navigates within milliseconds.
 const USER_ACTIVATION_MS = 1_000
-// What counts as the user's input: a popup loads only within one (routeWindowOpen).
-const ACTIVATING_INPUT: ReadonlySet<InputEvent['type']> = new Set<InputEvent['type']>(['mouseDown', 'mouseUp', 'keyDown', 'rawKeyDown', 'gestureTap', 'touchEnd'])
-// Sign-in pages (accounts.google.*, accounts.youtube.com) carry session material in their query and fragment.
-// The overlay snapshot's JPEG quality: text stays crisp, encoding stays fast.
 const SNAPSHOT_JPEG_QUALITY = 85
-// How long a new view's first page waits for the ad blocker to start (lists
-// from the cache take a moment; a refresh over a slow network can take far
-// longer). A blocker that starts later reloads the page instead.
 const AD_BLOCK_START_WAIT_MS = 3_000
-// How long the user is away from the tab before an eligible page is released
-// (idle unload, when the user turned it on). Long enough for a round trip
-// through the download wizard.
 const IDLE_UNLOAD_DELAY_MS = 300_000
-
-// The address the renderer may see: a sign-in page's query and fragment are dropped.
 
 export interface ExploreViewHostDeps {
 	window: BrowserWindow
 	session: Pick<ExploreSessionService, 'getSession' | 'whenReady' | 'hasAuthCookies' | 'verifySignedIn' | 'signOut'>
 	settings: () => CommonSettings
-	// Stores (or, with undefined, forgets) the last page the view showed.
 	saveLastPage: (url: string | undefined) => void
 	adBlock: Pick<ExploreAdBlocker, 'apply' | 'getStatus' | 'onStatusChange' | 'blockedCount' | 'resetBlockedCount'>
-	// E2E only: opened instead of the site's home; its origin's pages are the ones kept and reopened.
 	homeUrlOverride?: string
 	isPackaged: boolean
 	emit: (state: ExploreViewState) => void
-	// The pointer just entered the view: the renderer may never see the toolbar's mouseleave.
+	emitTabs?: (tabs: ExploreTabsState) => void
+	shouldUseDarkColors?: () => boolean
+	onThemeUpdated?: (listener: () => void) => () => void
 	pointerEntered: () => void
-	// A right-click in the page, with the link under the pointer ('' for none).
 	linkMenu: (linkURL: string) => void
-	// Overrides IDLE_UNLOAD_DELAY_MS (tests, and the E2E harness).
 	idleUnloadDelayMs?: number
-}
-
-// Electron's navigation events, as far as the policy needs them.
-interface NavigationEvent {
-	url: string
-	isMainFrame: boolean
-	preventDefault(): void
 }
 
 function requireExplore(siteId: SiteId): SiteExplore {
@@ -78,13 +53,12 @@ function requireExplore(siteId: SiteId): SiteExplore {
 	return explore
 }
 
-// The Explore browser: one WebContentsView on the Explore partition, attached
-// to the main window and created the first time it is shown. Every navigation
-// goes through the navigation policy, and nothing loads until the session's
-// proxy is in effect. The renderer only ever sees ExploreViewState.
+// The Explore browser: manages one WebContentsView per live tab on the Explore
+// partition, attaching only the active non-home tab's view to the main window.
+// Every navigation goes through the navigation policy and waits for proxy
+// readiness; closing a tab destroys its WebContents immediately.
 export class ExploreViewHost {
 	private readonly explore = requireExplore(SITE_ID)
-	// Where an address typed in the bar may load (checked again in navigate()).
 	readonly addressScope: ExploreAddressScope
 	private readonly cookieHosts: readonly HostRule[]
 	private readonly homeUrl: string
@@ -92,137 +66,156 @@ export class ExploreViewHost {
 	private readonly lastPageScope: LastPageScope
 	private readonly lastPage: LastPageRecorder
 	private readonly idleUnloadRule: IdleUnloadRule
-	private view: WebContentsView | null = null
-	private muted = false
+	private tabSeq = 1
+	private tabs: ExploreHostTab[] = [createHostTab('tab-1', {atHome: false})]
+	private activeTabId = 'tab-1'
+	private attachedView: WebContentsView | null = null
 	private bounds: ExploreViewBounds | null = null
 	private visible = false
-	// The Explore tab is the active tab: only then may the page play sound.
 	private active = false
 	private windowClosed = false
-	private error: ExploreViewError | null = null
-	// The proxy setting was refused: the session still routes the old way, so
-	// the page is blanked and nothing loads until a setting applies. The page it
-	// was on comes back then.
-	private proxyRefused = false
-	// Bumped by every navigation: lets a delayed start load see it was overtaken.
-	private navigationSeq = 0
-	private resumeUrl: string | null = null
 	private signedIn = false
-	// A download's session check found the site signed out: cookie presence no
-	// longer proves anything until the site itself says signed in again.
 	private verifiedSignedOut = false
 	private signedInRead = 0
 	private cookieTimer: NodeJS.Timeout | undefined
 	private detachCookies: (() => void) | null = null
+	private cookiesWatched = false
+	private detachTheme: (() => void) | null = null
+	private lastResolvedDark: boolean | null = null
 	private lastActivationAt = Number.NEGATIVE_INFINITY
 	private lastEmitted: ExploreViewState | null = null
-	// Whether the pointer is over the view; the renderer hears only the transitions in.
+	private lastEmittedTabs: ExploreTabsState | null = null
 	private pointerInView = false
-	// Idle unload: the deadline armed by leaving the tab, whether the page plays
-	// media, the view whose close the page has not answered yet, and the
-	// history the next view comes back with. Main-process memory only.
 	private idleTimer: NodeJS.Timeout | undefined
-	private mediaPlaying = false
-	private closing: WebContentsView | null = null
-	private snapshot: IdleUnloadSnapshot | null = null
 
 	constructor(private readonly deps: ExploreViewHostDeps) {
 		this.cookieHosts = this.explore.cookieDomains.map(domain => ({kind: 'suffix', domain}))
 		this.homeUrl = deps.homeUrlOverride ?? this.explore.homeUrl
 		this.overrideOrigin = deps.homeUrlOverride === undefined ? undefined : new URL(deps.homeUrlOverride).origin
 		this.addressScope = exploreAddressScope(this.explore)
-		// The E2E override wins: under it, only its own origin's pages are kept or reopened.
 		this.lastPageScope = this.overrideOrigin === undefined ? {kind: 'site', hosts: this.cookieHosts} : {kind: 'origin', origin: this.overrideOrigin}
 		this.lastPage = new LastPageRecorder({scope: this.lastPageScope, read: () => deps.settings().exploreLastUrl, write: url => deps.saveLastPage(url)})
 		this.idleUnloadRule = {scope: this.lastPageScope, paths: this.explore.idleUnloadPaths}
+		this.lastResolvedDark = this.resolveDark()
 		deps.adBlock.onStatusChange(() => this.emitState())
+		this.detachTheme = deps.onThemeUpdated?.(() => this.applyThemeSetting()) ?? null
 		deps.window.on('closed', () => {
 			this.windowClosed = true
+			this.detachTheme?.()
+			this.detachTheme = null
 			this.destroy()
 		})
-		// A reload of the main window's renderer (Cmd+R, the crash dialog's
-		// Reload) runs no cleanup there: the view would stay painted over the
-		// splash, with sound. The renderer that comes back shows it again.
-		// Keyed on the commit, not the start: the main window cancels every
-		// navigation its renderer starts, and those must leave the page alone.
-		// did-navigate fires for main-frame, cross-document commits only.
 		deps.window.webContents.on('did-navigate', () => {
 			void this.setVisible(false)
 			this.setActive(false)
 		})
 	}
 
-	// Renderer CSS px; the main window's zoom factor (the default menu's
-	// Cmd/Ctrl +/-/0) scales them to the DIP the view is placed in.
+	private activeTab(): ExploreHostTab {
+		return this.tabs.find(tab => tab.id === this.activeTabId) ?? this.tabs[0]
+	}
+
+	private resolveDark(): boolean {
+		return isExploreDarkTheme(this.deps.settings().uiTheme, this.deps.shouldUseDarkColors?.() ?? false)
+	}
+
+	private applyViewBackground(view: WebContentsView, dark = this.resolveDark()): void {
+		view.setBackgroundColor?.(resolveExploreViewBackgroundColor(dark))
+	}
+
 	setBounds(rect: ExploreViewBounds): void {
 		const zoom = this.deps.window.webContents.getZoomFactor()
 		const x = Math.round(rect.x * zoom)
 		const y = Math.round(rect.y * zoom)
 		this.bounds = {x, y, width: Math.max(0, Math.round((rect.x + rect.width) * zoom) - x), height: Math.max(0, Math.round((rect.y + rect.height) * zoom) - y)}
-		this.view?.setBounds(this.bounds)
+		this.attachedView?.setBounds(this.bounds)
 	}
 
-	// Sound follows the tab, not visibility: a dialog over the page hides the
-	// view but keeps a video playing aloud; leaving the tab mutes it. Leaving
-	// also starts the idle unload deadline, and coming back cancels it.
 	setActive(active: boolean): void {
 		this.active = active
-		const wc = this.view?.webContents
-		if (wc && !wc.isDestroyed()) wc.setAudioMuted(this.silent(active))
+		this.syncAudioAll()
 		if (active) this.cancelIdleUnload()
 		else this.armIdleUnload()
 	}
 
-	// Whether `wc` is this view's page (for the app-wide crash accounting).
 	ownsWebContents(wc: WebContents): boolean {
-		return this.view !== null && this.view.webContents === wc
+		return this.tabs.some(tab => tab.view !== null && tab.view.webContents === wc)
 	}
 
-	// A changed proxy setting: the partition re-applies it now, so an open page
-	// is not left on the old route until the next load, and a refused setting
-	// shows the proxy error at once. Without a view, the next load applies it.
 	async applyProxySetting(): Promise<void> {
-		const view = this.view
-		if (!view) return
+		const live = this.tabs.filter((tab): tab is ExploreHostTab & {view: WebContentsView} => tab.view !== null)
+		if (live.length === 0) return
 		try {
 			await this.deps.session.whenReady()
 		} catch (err) {
-			if (this.view !== view) return
 			logger.warn('explore view proxy setting refused', {error: err instanceof Error ? err.message : String(err)})
-			this.refuseProxy(view)
+			for (const tab of live) {
+				if (tab.view) this.refuseProxy(tab, tab.view)
+			}
 			return
 		}
-		if (this.view !== view) return
-		// A blocker whose lists could not be fetched (the old proxy was down, or
-		// refused) gets another try now, before the page comes back.
-		if (isExploreAdBlockOn(this.deps.settings()) && this.deps.adBlock.getStatus() === 'unavailable') await this.startAdBlock(view)
-		if (this.view === view && this.proxyRefused) await (this.resumeUrl === null ? this.openStart() : this.load(this.resumeUrl))
+		const currentActive = this.activeTab()
+		if (currentActive.view && isExploreAdBlockOn(this.deps.settings()) && this.deps.adBlock.getStatus() === 'unavailable') {
+			await this.startAdBlock(currentActive, currentActive.view)
+		}
+		for (const tab of this.tabs) {
+			if (!tab.view || !tab.proxyRefused) continue
+			if (tab === currentActive) await (tab.resumeUrl === null ? this.openStart(tab) : this.loadInTab(tab, tab.resumeUrl))
+			else {
+				tab.proxyRefused = false
+				tab.error = null
+				if (tab.resumeUrl !== null) tab.url = tab.resumeUrl
+				tab.needsThemeReload = true
+			}
+		}
 	}
 
-	// A page off screen is silent whatever the user chose, and a page the user
-	// muted stays silent while they watch it.
-	private silent(active: boolean): boolean {
-		return !active || this.muted
+	private silent(tab: ExploreHostTab): boolean {
+		return !this.active || tab.id !== this.activeTabId || tab.atHome || tab.muted
 	}
 
-	// Silence the page without pausing it, the way a browser's tab mute does.
-	// Kept on the host so a reload or a fresh view inherits the choice.
+	private syncAudio(tab: ExploreHostTab): void {
+		const wc = tab.view?.webContents
+		if (wc && !wc.isDestroyed()) wc.setAudioMuted(this.silent(tab))
+	}
+
+	private syncAudioAll(): void {
+		for (const tab of this.tabs) this.syncAudio(tab)
+	}
+
 	setMuted(muted: boolean): void {
-		this.muted = muted
-		const wc = this.view?.webContents
-		if (wc && !wc.isDestroyed()) wc.setAudioMuted(this.silent(this.active))
+		const tab = this.activeTab()
+		tab.muted = muted
+		this.syncAudio(tab)
+		this.emitTabs()
 	}
 
 	isMuted(): boolean {
-		return this.muted
+		return this.activeTab().muted
+	}
+
+	private syncAttachedView(): void {
+		const active = this.activeTab()
+		const target = active.atHome ? null : active.view
+		if (this.attachedView && this.attachedView !== target) {
+			if (!this.deps.window.isDestroyed()) this.deps.window.contentView.removeChildView(this.attachedView)
+			this.attachedView.setVisible(false)
+			this.attachedView = null
+		}
+		if (!target || this.deps.window.isDestroyed()) return
+		if (this.attachedView !== target) {
+			this.deps.window.contentView.addChildView(target)
+			this.attachedView = target
+		}
+		if (this.bounds) target.setBounds(this.bounds)
+		target.setVisible(this.visible)
 	}
 
 	async setVisible(visible: boolean): Promise<void> {
-		// A hidden view may never see the pointer leave: the next entry signals again.
 		this.pointerInView = false
 		if (!visible) {
 			this.visible = false
-			this.view?.setVisible(false)
+			this.attachedView?.setVisible(false)
 			return
 		}
 		if (!this.isEnabled()) {
@@ -231,36 +224,64 @@ export class ExploreViewHost {
 		}
 		if (this.windowClosed) return
 		this.visible = true
-		if (this.view) {
-			this.view.setVisible(true)
+		const tab = this.activeTab()
+		if (tab.atHome) {
+			this.syncAttachedView()
 			return
 		}
-		const view = this.createView()
-		const seq = this.navigationSeq
-		await this.startAdBlock(view)
-		// A page the user navigated to during the ad block start wait stays.
-		if (this.view !== view || this.navigationSeq !== seq) return
-		await this.openStart()
+		await this.activateTabContent(tab, true)
 	}
 
-	// The idle unload setting changed: turned on while the user is away, the
-	// full delay starts now; turned off, a running deadline is dropped.
+	private async activateTabContent(tab: ExploreHostTab, bootBlankIfEmpty: boolean): Promise<void> {
+		if (tab.view) {
+			this.syncAttachedView()
+			this.applyViewBackground(tab.view)
+			if (tab.needsThemeReload && !tab.proxyRefused && tab.view.webContents.getURL() !== '') {
+				tab.needsThemeReload = false
+				await this.whenProxyReady(tab, tab.view, wc => wc.reload())
+			}
+			return
+		}
+		if (!bootBlankIfEmpty && tab.snapshot === null && tab.url === '') return
+		const initialUrl = tab.snapshot !== null ? undefined : tab.url || undefined
+		await this.bootTabView(tab, initialUrl)
+	}
+
+	private async bootTabView(tab: ExploreHostTab, initialUrl?: string): Promise<void> {
+		const view = this.createViewForTab(tab)
+		const seq = tab.navigationSeq
+		await this.startAdBlock(tab, view)
+		if (tab.view !== view || tab.navigationSeq !== seq || !this.tabs.includes(tab)) return
+		if (initialUrl !== undefined) await this.loadInTab(tab, initialUrl)
+		else await this.openStart(tab)
+	}
+
 	applyIdleUnloadSetting(): void {
 		this.cancelIdleUnload()
 		if (!this.active) this.armIdleUnload()
 	}
 
-	// The page's zoom follows the setting. Chromium keeps zoom per host, so a
-	// page on another host starts at 100% until this runs again (did-navigate).
 	applyZoomSetting(): void {
-		const wc = this.view?.webContents
-		if (wc && !wc.isDestroyed()) wc.setZoomFactor(exploreZoomOf(this.deps.settings()))
+		const factor = exploreZoomOf(this.deps.settings())
+		for (const tab of this.tabs) {
+			const wc = tab.view?.webContents
+			if (wc && !wc.isDestroyed()) wc.setZoomFactor(factor)
+		}
 	}
 
-	// A changed ad blocker setting. Without a view nothing starts: the next
-	// view applies it before its first page.
+	applyThemeSetting(): void {
+		const dark = this.resolveDark()
+		const changed = this.lastResolvedDark !== null && this.lastResolvedDark !== dark
+		this.lastResolvedDark = dark
+		applyThemeToHostTabs(this.tabs, this.activeTabId, this.visible, dark, changed, (tab, view) => {
+			void this.whenProxyReady(tab, view, contents => contents.reload())
+		})
+	}
+
 	async applyAdBlockSetting(): Promise<void> {
-		if (this.view) await this.syncAdBlock(this.view)
+		const tab = this.activeTab()
+		if (tab.view) await this.syncAdBlock(tab, tab.view)
+		else if (this.tabs.some(candidate => candidate.view !== null)) await this.deps.adBlock.apply(isExploreAdBlockOn(this.deps.settings()))
 		else this.emitState()
 	}
 
@@ -269,53 +290,165 @@ export class ExploreViewHost {
 			this.destroy()
 			return
 		}
-		const view = this.view
+		const tab = this.activeTab()
+		if (command.kind === 'address' || command.kind === 'home' || command.kind === 'reload') {
+			if (!tab.view) {
+				// While on Speed Dial (`tab.atHome`), ExploreViewport is unmounted so `this.visible` is false;
+				// clicking a dial card or submitting an address still leaves Home and boots the tab's view.
+				const canBootFromHome = tab.atHome && command.kind === 'address'
+				if (!this.visible && !canBootFromHome) return
+				if (command.kind === 'address') {
+					const targetUrl = resolveAllowedAddress(command.url, this.addressScope)
+					if (targetUrl === null) return
+					tab.atHome = false
+					tab.url = displayUrl(targetUrl)
+					tab.title = ''
+					this.syncAudio(tab)
+					this.emitTabs()
+					this.emitState()
+					await this.bootTabView(tab, targetUrl)
+					return
+				}
+				if (command.kind === 'home') {
+					tab.atHome = false
+					this.syncAudio(tab)
+					this.emitTabs()
+					await this.bootTabView(tab, this.homeUrl)
+					return
+				}
+				return
+			}
+			if (tab.atHome) {
+				tab.atHome = false
+				const nextUrl = command.kind === 'address' ? resolveAllowedAddress(command.url, this.addressScope) : null
+				if (nextUrl !== null) {
+					tab.url = displayUrl(nextUrl)
+					tab.title = ''
+				}
+				this.syncAttachedView()
+				this.syncAudio(tab)
+				this.emitTabs()
+				this.emitState()
+				if (tab.needsThemeReload && tab.view && !tab.proxyRefused && tab.view.webContents.getURL() !== '') {
+					tab.needsThemeReload = false
+					if (command.kind !== 'home' && command.kind !== 'address') await this.whenProxyReady(tab, tab.view, wc => wc.reload())
+				}
+			}
+		}
+		const view = tab.view
 		if (!view) return
-		this.navigationSeq++
+		tab.navigationSeq++
 		switch (command.kind) {
 			case 'home':
-				return this.load(this.homeUrl)
+				return this.loadInTab(tab, this.homeUrl)
 			case 'reload':
-				// A page blanked by a refused proxy comes back; with nothing loaded yet
-				// (the proxy refused the first load), a retry opens the start page.
-				if (this.proxyRefused || view.webContents.getURL() === '') return this.resumeUrl === null ? this.openStart() : this.load(this.resumeUrl)
-				return this.whenProxyReady(view, wc => wc.reload())
+				if (tab.proxyRefused || view.webContents.getURL() === '') return tab.resumeUrl === null ? this.openStart(tab) : this.loadInTab(tab, tab.resumeUrl)
+				return this.whenProxyReady(tab, view, wc => wc.reload())
 			case 'back':
-				return this.whenProxyReady(view, wc => wc.navigationHistory.goBack())
+				return this.whenProxyReady(tab, view, wc => wc.navigationHistory.goBack())
 			case 'forward':
-				return this.whenProxyReady(view, wc => wc.navigationHistory.goForward())
+				return this.whenProxyReady(tab, view, wc => wc.navigationHistory.goForward())
 			case 'address':
-				return this.loadTypedAddress(command.url)
+				return this.loadTypedAddress(tab, command.url)
 		}
 	}
 
-	// Checked here as well as in IPC: any web page, never a sign-in or consent page.
-	private loadTypedAddress(url: string): Promise<void> {
-		if (!isExploreAddress(url, this.addressScope)) {
-			logger.info('explore view refused a typed address', {host: hostOf(url) || '(none)'})
-			return Promise.resolve()
+	async tabCommand(command: ExploreTabCommand): Promise<ExploreTabsState> {
+		if (!this.isEnabled()) {
+			this.destroy()
+			return this.getTabs()
 		}
-		// The parsed form, never the raw string: what loads is what was checked.
-		return this.load(new URL(url).href)
+		switch (command.kind) {
+			case 'open': {
+				let targetUrl: string | undefined
+				if (command.url !== undefined) {
+					const resolved = resolveAllowedAddress(command.url, this.addressScope)
+					if (resolved === null) return this.getTabs()
+					targetUrl = resolved
+				}
+				const previous = this.activeTab()
+				const tab = createHostTab(`tab-${++this.tabSeq}`, {url: targetUrl, atHome: targetUrl === undefined})
+				this.tabs = [...this.tabs, tab]
+				this.activeTabId = tab.id
+				this.syncAudio(previous)
+				this.syncAttachedView()
+				this.emitTabs()
+				this.emitState()
+				if (targetUrl !== undefined && this.visible) await this.bootTabView(tab, targetUrl)
+				return this.getTabs()
+			}
+			case 'select': {
+				const target = this.tabs.find(tab => tab.id === command.tabId)
+				if (!target || target.id === this.activeTabId) return this.getTabs()
+				const previous = this.activeTab()
+				this.activeTabId = target.id
+				this.syncAudio(previous)
+				this.syncAudio(target)
+				this.syncAttachedView()
+				this.recordActiveTabLastPage(target)
+				this.emitTabs()
+				this.emitState()
+				if (!target.atHome && this.visible) await this.activateTabContent(target, false)
+				return this.getTabs()
+			}
+			case 'close': {
+				const outcome = nextActiveTabAfterClose(this.tabs, command.tabId, this.activeTabId)
+				if (!outcome) return this.getTabs()
+				const closingTab = this.tabs.find(tab => tab.id === command.tabId)
+				this.tabs = outcome.remaining
+				const switched = outcome.nextActiveId !== this.activeTabId
+				this.activeTabId = outcome.nextActiveId
+				if (closingTab) this.destroyTabView(closingTab)
+				const nextActive = this.activeTab()
+				this.syncAttachedView()
+				this.syncAudio(nextActive)
+				reconcileTabLastPage(this.lastPage, this.lastPageScope, this.deps.settings().exploreLastUrl, closingTab?.url, nextActive)
+				this.emitTabs()
+				this.emitState()
+				if (switched && !nextActive.atHome && this.visible) await this.activateTabContent(nextActive, false)
+				return this.getTabs()
+			}
+			case 'home': {
+				const tab = this.activeTab()
+				tab.atHome = true
+				this.syncAudio(tab)
+				this.syncAttachedView()
+				this.emitTabs()
+				this.emitState()
+				return this.getTabs()
+			}
+		}
+	}
+
+	getTabs(): ExploreTabsState {
+		return {tabs: this.tabs.map(toPublicTab), activeTabId: this.activeTabId}
+	}
+
+	private recordActiveTabLastPage(tab: ExploreHostTab): void {
+		if (tab.atHome || tab.url === '') return
+		this.lastPage.record(tab.url)
+	}
+
+	private loadTypedAddress(tab: ExploreHostTab, url: string): Promise<void> {
+		const targetUrl = resolveAllowedAddress(url, this.addressScope)
+		return targetUrl === null ? Promise.resolve() : this.loadInTab(tab, targetUrl)
 	}
 
 	getState(): ExploreViewState {
-		const wc = this.view?.webContents
-		// A blanked page is no page: nothing to show in the address bar or to download.
+		const tab = this.activeTab()
+		const wc = tab.view?.webContents
 		const adBlock = this.adBlockStatus()
 		const adBlockCount = this.deps.adBlock.blockedCount()
-		if (!wc || wc.isDestroyed() || this.proxyRefused) return {...NO_PAGE, signedIn: this.signedIn, error: this.error, adBlock, adBlockCount}
-		return {url: displayUrl(wc.getURL()), title: wc.getTitle(), canGoBack: wc.navigationHistory.canGoBack(), canGoForward: wc.navigationHistory.canGoForward(), loading: wc.isLoading(), signedIn: this.signedIn, error: this.error, adBlock, adBlockCount}
+		if (tab.atHome || !wc || wc.isDestroyed() || tab.proxyRefused) {
+			return {...NO_PAGE, signedIn: this.signedIn, error: tab.atHome ? null : tab.error, adBlock, adBlockCount}
+		}
+		return {url: displayUrl(wc.getURL()), title: wc.getTitle(), canGoBack: wc.navigationHistory.canGoBack(), canGoForward: wc.navigationHistory.canGoForward(), loading: wc.isLoading(), signedIn: this.signedIn, error: tab.error, adBlock, adBlockCount}
 	}
 
-	// P2-R35: the shown page as a JPEG data URL, for the renderer to put in the
-	// view's place while an overlay hides it; null when no page is shown.
-	// capturePage returns device pixels (the display's scale factor), kept as
-	// they are so the picture is sharp on HiDPI. JPEG, not PNG: a full-size PNG
-	// takes ~300 ms to encode, a quality-85 JPEG ~15 ms. Never logged.
 	async capture(): Promise<string | null> {
-		const wc = this.view?.webContents
-		if (!wc || wc.isDestroyed() || !this.visible || this.error !== null) return null
+		const tab = this.activeTab()
+		const wc = tab.view?.webContents
+		if (tab.atHome || !wc || wc.isDestroyed() || !this.visible || tab.error !== null) return null
 		try {
 			const image = await wc.capturePage()
 			if (image.isEmpty()) return null
@@ -325,13 +458,8 @@ export class ExploreViewHost {
 		}
 	}
 
-	// A sign-in outlives the app, but the view (which watches it) is built only
-	// at the first Explore open: until then this one presence read of the stored
-	// cookies gives the renderer the flag. Loads no page. Done with the kill
-	// switch on too: Settings' sign-out works without the tab and needs the flag.
-	// Skipped only when Explore was never opened (nothing to be signed in to).
 	readSignedIn(): void {
-		if (this.view || this.deps.settings().exploreNoticeSeen !== true) return
+		if (this.tabs.some(tab => tab.view !== null) || this.deps.settings().exploreNoticeSeen !== true) return
 		this.refreshSignedIn()
 	}
 
@@ -339,70 +467,78 @@ export class ExploreViewHost {
 		try {
 			await this.deps.session.signOut()
 		} finally {
-			// The account's pages go with it: the last page, and the one a refused
-			// proxy would bring back. After the await, because the page keeps
-			// committing navigations while the storage is cleared.
 			this.lastPage.clear()
-			this.resumeUrl = null
-			this.snapshot = null
+			for (const tab of this.tabs) {
+				tab.resumeUrl = null
+				tab.snapshot = null
+			}
 		}
 		this.verifiedSignedOut = false
 		this.setSignedIn(false)
-		if (this.view) await this.load(this.homeUrl)
+		const active = this.activeTab()
+		if (active.view && !active.atHome) await this.loadInTab(active, this.homeUrl)
 	}
 
-	// Re-checked at once, so a mark that turns out wrong clears itself instead of
-	// waiting for a page load. The download's own check has settled by now, so
-	// this is one more hidden page load per verified sign-out (only a check
-	// still in flight would be shared); it never repeats on its own.
 	markSignedOutAfterVerify(): void {
 		this.verifiedSignedOut = true
 		this.setSignedIn(false)
 		this.recheckVerifiedSignOut()
 	}
 
-	// Kill switch and window close. Idempotent; a later setVisible(true) builds
-	// a fresh view unless the window is gone. An idle unload's history goes too.
 	destroy(): void {
 		this.cancelIdleUnload()
-		this.closing = null
-		this.snapshot = null
 		this.unwatch()
-		const view = this.view
-		if (!view) return
+		const hadView = this.tabs.some(tab => tab.view !== null)
+		for (const tab of this.tabs) this.destroyTabView(tab)
+		this.tabs = [createHostTab(`tab-${++this.tabSeq}`, {atHome: false})]
+		this.activeTabId = this.tabs[0].id
 		this.visible = false
-		this.release(view)
-		logger.info('explore view destroyed', {windowClosed: this.windowClosed})
+		this.attachedView = null
+		if (hadView) logger.info('explore view destroyed', {windowClosed: this.windowClosed})
+		this.emitTabs()
 		this.emitState()
 	}
 
-	// What a view watches outside itself: none of it outlives the view.
 	private unwatch(): void {
 		this.lastPage.flush()
-		// Off the partition too: no request hooks or page script without the tab.
 		void this.deps.adBlock.apply(false)
 		clearTimeout(this.cookieTimer)
 		this.cookieTimer = undefined
 		this.detachCookies?.()
 		this.detachCookies = null
+		this.cookiesWatched = false
 	}
 
-	private release(view: WebContentsView): void {
-		this.view = null
-		this.error = null
-		this.proxyRefused = false
-		this.resumeUrl = null
-		this.mediaPlaying = false
-		if (!this.deps.window.isDestroyed()) this.deps.window.contentView.removeChildView(view)
-		// Typed as always there, but Electron may drop the contents before their
-		// 'destroyed' event reaches contentsGone: then there is nothing to close.
+	private destroyTabView(tab: ExploreHostTab): void {
+		tab.closing = false
+		tab.snapshot = null
+		const view = tab.view
+		if (!view) return
+		this.release(tab, view)
+		if (!this.tabs.some(candidate => candidate.view !== null && candidate !== tab)) this.unwatch()
+	}
+
+	private release(tab: ExploreHostTab, view: WebContentsView): void {
+		tab.view = null
+		tab.error = null
+		tab.proxyRefused = false
+		tab.resumeUrl = null
+		tab.mediaPlaying = false
+		tab.needsThemeReload = false
+		if (this.attachedView === view) {
+			if (!this.deps.window.isDestroyed()) this.deps.window.contentView.removeChildView(view)
+			this.attachedView = null
+		}
 		const wc: WebContents | undefined = view.webContents
-		if (wc && !wc.isDestroyed()) wc.close()
+		if (wc && !wc.isDestroyed()) {
+			wc.setAudioMuted(true)
+			wc.stop()
+			wc.close()
+		}
 	}
 
-	// One deadline per leave: a repeated inactive notice does not push it back.
 	private armIdleUnload(): void {
-		if (!this.view || this.idleTimer !== undefined || !isExploreIdleUnloadOn(this.deps.settings())) return
+		if (!this.tabs.some(tab => tab.view !== null) || this.idleTimer !== undefined || !isExploreIdleUnloadOn(this.deps.settings())) return
 		this.idleTimer = setTimeout(() => {
 			this.idleTimer = undefined
 			this.idleUnload()
@@ -414,85 +550,47 @@ export class ExploreViewHost {
 		this.idleTimer = undefined
 	}
 
-	// The user has been away long enough: an eligible page is asked to close.
-	// It may refuse (beforeunload), and until it answers the view stays as it is.
-	// An ineligible page stays until the user leaves the tab again.
 	private idleUnload(): void {
-		const view = this.view
-		if (!view || this.active || this.closing !== null || !isExploreIdleUnloadOn(this.deps.settings())) return
-		const wc = view.webContents
-		if (wc.isDestroyed()) return
-		const keep = idleUnloadKeepReason({url: wc.getURL(), loading: wc.isLoading(), error: this.error !== null, proxyRefused: this.proxyRefused, mediaPlaying: this.mediaPlaying}, this.idleUnloadRule)
-		if (keep !== null) {
-			logger.info('explore view kept while away', {reason: keep})
-			return
-		}
-		const built = buildIdleUnloadSnapshot(wc.navigationHistory.getAllEntries(), wc.navigationHistory.getActiveIndex(), this.lastPageScope)
-		if (built.kind === 'keep') {
-			logger.info('explore view kept while away', {reason: built.reason})
-			return
-		}
-		this.snapshot = built.snapshot
-		this.closing = view
-		logger.info('explore view unloading', {entries: built.snapshot.entries.length, dropped: built.dropped})
-		wc.close({waitForBeforeUnload: true})
+		if (this.active || !isExploreIdleUnloadOn(this.deps.settings())) return
+		unloadIdleHostTabs(this.tabs, this.idleUnloadRule, this.lastPageScope)
 	}
 
-	private watchClose(view: WebContentsView): void {
-		const wc = view.webContents
-		// Not prevented: the page's own beforeunload decides, and Electron honors it for a view.
-		wc.on('will-prevent-unload', () => {
-			if (this.closing !== view) return
-			this.closing = null
-			this.snapshot = null
-			logger.info('explore view kept while away', {reason: 'beforeunload'})
-		})
-		wc.on('destroyed', () => this.contentsGone(view))
-	}
-
-	// The page's contents are gone: an idle unload the page let through, or the
-	// page closing itself (window.close()) or Electron destroying them. Either
-	// way the view is released and the next visit opens a fresh one; while the
-	// tab is shown, that is now. A crashed renderer keeps its contents: the page
-	// error's Retry reloads it in place.
-	private contentsGone(view: WebContentsView): void {
-		const idle = this.closing === view
-		if (idle) this.closing = null
-		if (this.view !== view) return
-		this.cancelIdleUnload()
-		this.unwatch()
-		this.release(view)
+	private contentsGone(tab: ExploreHostTab, view: WebContentsView): void {
+		const idle = tab.closing && tab.view === view
+		if (idle) tab.closing = false
+		if (!this.tabs.includes(tab) || tab.view !== view) return
+		this.release(tab, view)
+		if (!this.tabs.some(candidate => candidate.view !== null)) {
+			this.cancelIdleUnload()
+			this.unwatch()
+		}
 		logger.info(idle ? 'explore view unloaded' : 'explore view contents gone')
-		this.emitState()
-		if (this.visible) void this.setVisible(true)
+		if (tab === this.activeTab()) {
+			this.emitState()
+			if (this.visible && !tab.atHome) void this.setVisible(true)
+		}
 	}
 
-	// A new view's first page: the unloaded history when there is one, else the start page.
-	private openStart(): Promise<void> {
-		return this.snapshot === null ? this.load(this.startUrl()) : this.restore(this.snapshot)
+	private openStart(tab: ExploreHostTab): Promise<void> {
+		return tab.snapshot === null ? this.loadInTab(tab, this.startUrl()) : this.restore(tab, tab.snapshot)
 	}
 
-	// Restoring a history is a load started by the browser, so the navigation
-	// guards never see it: every entry is checked again here. Failures come
-	// through did-fail-load like any load's; restore()'s own rejection (a page
-	// aborting its first load counts) says nothing more.
-	private restore(snapshot: IdleUnloadSnapshot): Promise<void> {
-		const view = this.view
+	private restore(tab: ExploreHostTab, snapshot: IdleUnloadSnapshot): Promise<void> {
+		const view = tab.view
 		if (!view) return Promise.resolve()
 		const built = buildIdleUnloadSnapshot(snapshot.entries, snapshot.index, this.lastPageScope)
 		if (built.kind === 'keep') {
-			this.snapshot = null
-			return this.load(this.startUrl())
+			tab.snapshot = null
+			return this.loadInTab(tab, this.startUrl())
 		}
-		const seq = ++this.navigationSeq
-		return this.whenProxyReady(view, wc => {
-			if (this.navigationSeq !== seq) return
-			this.snapshot = null
+		const seq = ++tab.navigationSeq
+		return this.whenProxyReady(tab, view, wc => {
+			if (tab.navigationSeq !== seq) return
+			tab.snapshot = null
 			wc.navigationHistory.restore(built.snapshot).catch(() => undefined)
 		})
 	}
 
-	// Where a new view (or a retry with nothing loaded) opens.
 	private startUrl(): string {
 		return startPage(this.deps.settings().exploreLastUrl, this.lastPageScope, this.homeUrl)
 	}
@@ -501,161 +599,88 @@ export class ExploreViewHost {
 		return this.deps.settings().exploreEnabled !== false
 	}
 
-	// With a view, the blocker's own status. Without one the blocker is
-	// unhooked, so the setting decides: off, or starting (it starts with the
-	// next view, before its first page).
 	private adBlockStatus(): ExploreAdBlockStatus {
-		if (this.view) return this.deps.adBlock.getStatus()
+		if (this.tabs.some(tab => tab.view !== null)) return this.deps.adBlock.getStatus()
 		return isExploreAdBlockOn(this.deps.settings()) ? 'starting' : 'off'
 	}
 
-	// The first page waits for the blocker, within reason.
-	private async startAdBlock(view: WebContentsView): Promise<void> {
-		let timer: NodeJS.Timeout | undefined
-		const waited = new Promise<void>(resolve => {
-			timer = setTimeout(resolve, AD_BLOCK_START_WAIT_MS)
-		})
-		try {
-			await Promise.race([this.syncAdBlock(view), waited])
-		} finally {
-			clearTimeout(timer)
-		}
+	private startAdBlock(tab: ExploreHostTab, view: WebContentsView): Promise<void> {
+		return raceWithTimeout(this.syncAdBlock(tab, view), AD_BLOCK_START_WAIT_MS)
 	}
 
-	// Brings the blocker in line with the setting; a page already shown reloads
-	// so the change takes effect. Never while a refused proxy blanks the page.
-	private async syncAdBlock(view: WebContentsView): Promise<void> {
+	private async syncAdBlock(tab: ExploreHostTab, view: WebContentsView): Promise<void> {
 		const changed = await this.deps.adBlock.apply(isExploreAdBlockOn(this.deps.settings()))
-		if (!changed || this.view !== view || this.proxyRefused || view.webContents.getURL() === '') return
-		await this.whenProxyReady(view, wc => wc.reload())
+		if (!changed || tab.view !== view || tab.proxyRefused || view.webContents.getURL() === '') return
+		await this.whenProxyReady(tab, view, wc => wc.reload())
 	}
 
-	private createView(): WebContentsView {
+	private createViewForTab(tab: ExploreHostTab): WebContentsView {
 		const ses = this.deps.session.getSession()
-		// No Creelbox preload: the page gets nothing beyond what a plain browser tab
-		// has. The only script added is the ad blocker's cosmetic preload, set on
-		// the session (not here) while the user has the blocker on.
 		const view = new WebContentsView({webPreferences: {session: ses, sandbox: true, contextIsolation: true, nodeIntegration: false, devTools: !this.deps.isPackaged, backgroundThrottling: true}})
-		this.view = view
+		tab.view = view
 		this.pointerInView = false
-		this.wire(view.webContents)
-		this.watchClose(view)
-		view.webContents.setAudioMuted(this.silent(this.active))
-		this.applyZoomSetting()
-		this.watchCookies(ses)
-		this.deps.window.contentView.addChildView(view)
-		if (this.bounds) view.setBounds(this.bounds)
-		view.setVisible(this.visible)
+		this.applyViewBackground(view)
+		wireTabViewEvents(tab, view, {
+			isCurrentTabView: (candidate, candidateView) => this.tabs.includes(candidate) && candidate.view === candidateView,
+			isActiveTab: candidate => candidate === this.activeTab(),
+			isOnSite: url => this.isOnSite(url),
+			getSettings: () => this.deps.settings(),
+			onPointerLeft: () => {
+				this.pointerInView = false
+			},
+			onPointerActiveCheck: () => this.pointerInView,
+			onPointerEntered: () => {
+				this.pointerInView = true
+				this.deps.pointerEntered()
+			},
+			onUserActivation: () => {
+				this.lastActivationAt = performance.now()
+			},
+			onLinkMenu: linkURL => this.deps.linkMenu(linkURL),
+			onWindowOpen: (candidate, url) => this.routeWindowOpen(candidate, url),
+			onPageError: (candidate, error) => this.setPageError(candidate, error),
+			onRecordLastPage: (candidate, url) => {
+				if (candidate === this.activeTab()) this.lastPage.record(url)
+			},
+			onResetBlockedCount: () => this.deps.adBlock.resetBlockedCount(),
+			onRefreshSignedIn: verify => this.refreshSignedIn({verify}),
+			onEmitTabs: () => this.emitTabs(),
+			onEmitStateIfActive: candidate => {
+				if (candidate === this.activeTab()) this.emitState()
+			},
+			onTabClosingBeforeUnloadRejected: () => logger.info('explore view kept while away', {reason: 'beforeunload'}),
+			onContentsDestroyed: (candidate, candidateView) => this.contentsGone(candidate, candidateView)
+		})
+		this.syncAudio(tab)
+		view.webContents.setZoomFactor(exploreZoomOf(this.deps.settings()))
+		if (!this.cookiesWatched) {
+			this.watchCookies(ses)
+			this.cookiesWatched = true
+		}
+		this.syncAttachedView()
 		logger.info('explore view created')
 		this.refreshSignedIn()
-		this.emitState()
+		if (tab === this.activeTab()) this.emitState()
 		return view
 	}
 
-	private wire(wc: WebContents): void {
-		wc.setWindowOpenHandler(details => {
-			this.routeWindowOpen(details.url)
-			return {action: 'deny'}
-		})
-		wc.on('before-mouse-event', (_event, mouse) => {
-			if (mouse.type === 'mouseLeave') {
-				this.pointerInView = false
-				return
-			}
-			// mouseEnter is always an entry, even when a leave went unseen.
-			if (this.pointerInView && mouse.type !== 'mouseEnter') return
-			this.pointerInView = true
-			this.deps.pointerEntered()
-		})
-		wc.on('input-event', (_event, input) => {
-			if (ACTIVATING_INPUT.has(input.type)) this.lastActivationAt = performance.now()
-		})
-		// Only the link's address crosses: the page's text and media stay out of it.
-		wc.on('context-menu', (_event, params) => {
-			if (!this.proxyRefused) this.deps.linkMenu(params.linkURL)
-		})
-		// will-frame-navigate fires first for a main frame; when it lets a
-		// navigation through, will-navigate re-asks and gets the same answer.
-		wc.on('will-frame-navigate', details => this.guard(details, 'navigation'))
-		wc.on('will-navigate', details => this.guard(details, 'navigation'))
-		wc.on('will-redirect', details => this.guard(details, 'redirect'))
-		answerProxyLogins(wc, () => this.deps.settings().proxyUrl)
-		wc.on('did-fail-load', (_event, code, description, _url, isMainFrame) => {
-			const failure = pageLoadFailure(code, description, isMainFrame)
-			if (failure === null) return
-			logger.warn('explore view page failed to load', {code, failure})
-			this.setPageError(failure)
-		})
-		wc.on('render-process-gone', (_event, details) => {
-			logger.warn('explore view renderer gone', {reason: details.reason})
-			this.setPageError('load')
-		})
-		wc.on('media-started-playing', () => {
-			this.mediaPlaying = true
-		})
-		wc.on('media-paused', () => {
-			this.mediaPlaying = false
-		})
-		wc.on('did-navigate', (_event, url) => {
-			this.mediaPlaying = false
-			// The shield's tally is per page: a new page starts it again.
-			this.deps.adBlock.resetBlockedCount()
-			dropBlankEntryBehind(wc)
-			this.applyZoomSetting()
-			this.lastPage.record(url)
-			// Only a proxy that applies clears a refusal (whenProxyReady).
-			if (!this.proxyRefused) this.error = null
-			this.refreshSignedIn({verify: this.isOnSite(url)})
-			this.emitState()
-		})
-		wc.on('did-navigate-in-page', (_event, url, isMainFrame) => {
-			if (!isMainFrame) return
-			// YouTube is a single-page app: most of its page changes are in-page.
-			this.lastPage.record(url)
-			this.refreshSignedIn()
-			this.emitState()
-		})
-		wc.on('did-start-loading', () => this.emitState())
-		wc.on('did-stop-loading', () => this.emitState())
-		wc.on('page-title-updated', () => this.emitState())
-	}
-
-	// Subframes are not filtered (spec: like subresources, they are not policed in v1),
-	// so embedded sign-in widgets such as reCAPTCHA keep working.
-	private guard(details: NavigationEvent, via: 'navigation' | 'redirect'): void {
-		if (!details.isMainFrame) return
-		// Fail closed: the session still routes the way the refused setting replaced.
-		if (this.proxyRefused) {
-			details.preventDefault()
-			return
-		}
-		const decision = decideNavigation(details.url)
-		if (decision.kind === 'allow') return
-		details.preventDefault()
-		// Logs the host only: a URL's path and query can carry session material.
-		logger.info('explore view blocked a navigation', {host: decision.host || '(none)', via})
-	}
-
-	// The page never gets a window: a web target loads in this view, and only on
-	// the user's click, so a script or a subframe cannot replace the page on its own.
-	private routeWindowOpen(url: string): void {
+	private routeWindowOpen(tab: ExploreHostTab, url: string): void {
 		const decision = decideNavigation(url)
 		if (decision.kind !== 'allow') {
 			logger.info('explore view blocked a navigation', {host: decision.host || '(none)', via: 'window-open'})
 			return
 		}
 		if (this.hasUserActivation()) {
-			void this.load(url)
+			void this.loadInTab(tab, url)
 			return
 		}
-		logger.info('explore view blocked a popup without user input', {host: hostOf(url)})
+		logBlockedPopup(url)
 	}
 
 	private hasUserActivation(): boolean {
 		return performance.now() - this.lastActivationAt <= USER_ACTIVATION_MS
 	}
 
-	// The site's own pages, not a sign-in or consent hop on the way back to it.
 	private isOnSite(url: string): boolean {
 		try {
 			return hostMatches(new URL(url).hostname, this.cookieHosts)
@@ -664,68 +689,53 @@ export class ExploreViewHost {
 		}
 	}
 
-	private load(url: string): Promise<void> {
-		const view = this.view
+	private loadInTab(tab: ExploreHostTab, url: string): Promise<void> {
+		const view = tab.view
 		if (!view) return Promise.resolve()
-		this.navigationSeq++
-		// A page the user asked for replaces any unloaded history still waiting.
-		this.snapshot = null
-		// Failures (and YouTube's benign self-abort) arrive through did-fail-load.
-		return this.whenProxyReady(view, wc => void wc.loadURL(url).catch(() => undefined))
+		tab.navigationSeq++
+		tab.snapshot = null
+		return this.whenProxyReady(tab, view, wc => void wc.loadURL(url).catch(() => undefined))
 	}
 
-	// Fail closed: nothing reaches the network until the partition's proxy is in effect.
-	private async whenProxyReady(view: WebContentsView, go: (wc: WebContents) => void): Promise<void> {
+	private async whenProxyReady(tab: ExploreHostTab, view: WebContentsView, go: (wc: WebContents) => void): Promise<void> {
 		let ready = true
 		try {
-			// The session replaces its readiness on every proxy change: a wait that
-			// outlived its promise must not apply a route a newer setting refused.
-			let awaited: Promise<void>
-			do {
-				awaited = this.deps.session.whenReady()
-				await awaited
-			} while (awaited !== this.deps.session.whenReady())
+			await waitForSessionProxy(() => this.deps.session.whenReady())
 		} catch (err) {
 			ready = false
 			logger.warn('explore view loads nothing: proxy not ready', {error: err instanceof Error ? err.message : String(err)})
 		}
-		if (this.view !== view) return
+		if (tab.view !== view || !this.tabs.includes(tab)) return
 		if (!ready) {
-			this.refuseProxy(view)
+			this.refuseProxy(tab, view)
 			return
 		}
-		this.error = null
-		this.proxyRefused = false
-		this.resumeUrl = null
+		tab.error = null
+		tab.proxyRefused = false
+		tab.resumeUrl = null
 		go(view.webContents)
-		this.emitState()
+		if (tab === this.activeTab()) this.emitState()
 	}
 
-	// A refused proxy's error stays until a setting applies (whenProxyReady):
-	// the blanked page failing or crashing behind it says nothing new.
-	private setPageError(error: ExploreViewError): void {
-		if (this.proxyRefused) return
-		this.error = error
-		this.emitState()
+	private setPageError(tab: ExploreHostTab, error: ExploreViewError): void {
+		if (tab.proxyRefused) return
+		tab.error = error
+		if (tab === this.activeTab()) this.emitState()
 	}
 
-	// Fail closed on a proxy the session refused: the page it was on is stopped
-	// and blanked (kept in memory only, to come back once a setting applies), and
-	// the error stays until then.
-	private refuseProxy(view: WebContentsView): void {
+	private refuseProxy(tab: ExploreHostTab, view: WebContentsView): void {
 		const wc = view.webContents
 		const url = wc.getURL()
-		if (!this.proxyRefused && url !== '') {
-			this.resumeUrl = url
+		if (!tab.proxyRefused && url !== '') {
+			tab.resumeUrl = url
 			blankPage(wc)
 		}
-		this.proxyRefused = true
-		this.error = 'proxy'
-		this.emitState()
+		tab.proxyRefused = true
+		tab.error = 'proxy'
+		if (tab === this.activeTab()) this.emitState()
 	}
 
 	private watchCookies(ses: Session): void {
-		// Only the cookie's domain is read: names and values never leave Electron here.
 		const onChanged = (_event: unknown, cookie: Cookie): void => {
 			if (!hostMatches((cookie.domain ?? '').replace(/^\./, ''), this.cookieHosts)) return
 			clearTimeout(this.cookieTimer)
@@ -735,9 +745,6 @@ export class ExploreViewHost {
 		this.detachCookies = () => ses.cookies.off('changed', onChanged)
 	}
 
-	// Presence of the auth cookies, unless a download verified the session
-	// signed out: then only the site's own answer clears it — asked when the mark
-	// is set and again on each full page load of the site itself.
 	private refreshSignedIn(opts: {verify?: boolean} = {}): void {
 		const read = ++this.signedInRead
 		if (this.verifiedSignedOut) {
@@ -753,7 +760,6 @@ export class ExploreViewHost {
 	}
 
 	private recheckVerifiedSignOut(): void {
-		// verifySignedIn answers `unknown` rather than rejecting; the handler is only a guard.
 		this.deps.session.verifySignedIn(SITE_SCOPE).then(
 			state => {
 				if (state !== 'signedIn' || !this.verifiedSignedOut) return
@@ -765,7 +771,6 @@ export class ExploreViewHost {
 	}
 
 	private setSignedIn(signedIn: boolean): void {
-		// Supersedes any presence read still in flight.
 		this.signedInRead++
 		this.signedIn = signedIn
 		this.emitState()
@@ -777,5 +782,13 @@ export class ExploreViewHost {
 		if (this.lastEmitted && sameState(this.lastEmitted, state)) return
 		this.lastEmitted = state
 		this.deps.emit({...state})
+	}
+
+	private emitTabs(): void {
+		if (this.windowClosed) return
+		const tabs = this.getTabs()
+		if (this.lastEmittedTabs && sameTabsState(this.lastEmittedTabs, tabs)) return
+		this.lastEmittedTabs = tabs
+		this.deps.emitTabs?.(tabs)
 	}
 }

@@ -1,4 +1,4 @@
-import {useState, useEffect, useRef, type ReactNode, type RefObject} from 'react'
+import {useEffect, useRef, type ReactNode, type RefObject} from 'react'
 import {useShallow} from 'zustand/react/shallow'
 import type {ExploreNavigateCommand, ExploreViewState} from '@shared/types.js'
 import {isExploreAdBlockOn} from '@shared/exploreAdBlock.js'
@@ -9,7 +9,6 @@ import {exploreSearchEngineOf} from '@shared/sites/exploreSearch.js'
 import {replaceHash} from '@renderer/lib/navigation.js'
 import {selectCompactChrome} from '../../store/uiSlice.js'
 import {useAppStore} from '../../store/useAppStore.js'
-import {Card} from '../ui/card.js'
 import {ExploreAddressHint, ExploreAddressHintLive} from './ExploreAddressHint.js'
 import {openExploreInteractive, useExploreLinkActions} from './exploreLinkActions.js'
 import {ExploreLinkCallout} from './ExploreLinkCallout.js'
@@ -22,8 +21,7 @@ import {ExploreToolbar, type ExploreProfileMenuActions} from './ExploreToolbar.j
 import {ExploreViewport} from './ExploreViewport.js'
 import {ExploreHome} from './ExploreHome.js'
 import {ExploreSniffer} from './ExploreSniffer.js'
-import {ExploreTabStrip} from './ExploreTabStrip.js'
-import {newExploreTab, tabAfterClose, tabArrival, type ExplorePageTab} from './exploreTabs.js'
+import {resolveExploreTabsState, sendExploreTabCommand} from './exploreTabs.js'
 
 const NO_PAGE: ExploreViewState = {url: '', title: '', canGoBack: false, canGoForward: false, loading: false, signedIn: false, error: null, adBlock: 'off', adBlockCount: 0}
 
@@ -50,6 +48,7 @@ function navigate(command: ExploreNavigateCommand): void {
 
 function ExploreBrowser({onEditProfile, onNewProfile, onManageProfiles}: ExploreTabProps): ReactNode {
 	const view = useAppStore(s => s.exploreView)
+	const exploreTabs = useAppStore(s => s.exploreTabs)
 	const adBlockOn = useAppStore(s => isExploreAdBlockOn(s.settings?.common ?? {}))
 	const searchEngine = useAppStore(s => exploreSearchEngineOf(s.settings?.common ?? {}))
 	// Until main reports the view, the shield follows the setting (on unless turned off).
@@ -62,57 +61,10 @@ function ExploreBrowser({onEditProfile, onNewProfile, onManageProfiles}: Explore
 	const setClipboardAutoDownload = useAppStore(s => s.setClipboardAutoDownload)
 	const focusMode = useAppStore(s => s.exploreFocusMode)
 	const setExploreFocusMode = useAppStore(s => s.setExploreFocusMode)
-	// The page's own mute lives for the session, like a browser tab's.
-	const [muted, setMuted] = useState(false)
-	// The pages Explore has open. The browser holds one live view, so the page
-	// you are on is the live one and the rest are remembered by address: coming
-	// back to a tab loads it again.
-	// Explore opens where it left off, so the first page is a page. A tab opened
-	// afterwards starts on the shelf, as a browser's new tab does.
-	const [tabs, setTabs] = useState<ExplorePageTab[]>(() => [{...newExploreTab(), atHome: false}])
-	const [activeTabId, setActiveTabId] = useState(() => tabs[0]?.id ?? '')
-	const activeTab = tabs.find(tab => tab.id === activeTabId) ?? tabs[0]
-	const atHome = activeTab?.atHome ?? true
-	const setAtHome = (next: boolean): void => {
-		setTabs(current => current.map(tab => (tab.id === activeTabId ? {...tab, atHome: next} : tab)))
-	}
-
-	// The page you are on is the live one, so the strip reads its name from the
-	// view rather than from a copy kept in step with it. A tab only remembers
-	// where it was once you leave it.
-	const strip = tabs.map(tab => (tab.id === activeTabId ? {...tab, title: atHome ? '' : state.title, url: atHome ? '' : state.url} : tab))
-	const remembered = (current: ExplorePageTab[]): ExplorePageTab[] => current.map(tab => (tab.id === activeTabId ? {...tab, title: state.title, url: state.url} : tab))
-
-	function openTab(): void {
-		const tab = newExploreTab()
-		setTabs(current => [...remembered(current), tab])
-		setActiveTabId(tab.id)
-		clearExploreSniff()
-	}
-
-	function selectTab(id: string): void {
-		if (id === activeTabId) return
-		arriveAt(remembered(tabs), id)
-	}
-
-	function closeTab(id: string): void {
-		const next = tabAfterClose(tabs, id, activeTabId)
-		if (next.activeId === activeTabId) {
-			setTabs(next.tabs)
-			return
-		}
-		arriveAt(next.tabs, next.activeId)
-	}
-
-	// Going to a tab: the list first, then the page it remembers. Navigating here
-	// rather than inside the update, which React may run more than once.
-	function arriveAt(list: ExplorePageTab[], id: string): void {
-		const arrival = tabArrival(list, id)
-		setTabs(arrival.tabs)
-		setActiveTabId(id)
-		clearExploreSniff()
-		if (arrival.load !== null) navigate({kind: 'address', url: arrival.load})
-	}
+	const tabsState = resolveExploreTabsState(exploreTabs, view)
+	const activeTab = tabsState.tabs.find(tab => tab.id === tabsState.activeTabId) ?? tabsState.tabs[0]
+	const atHome = activeTab?.atHome ?? false
+	const muted = activeTab?.muted ?? false
 	const sniff = useAppStore(s => s.exploreSniff)
 	const snifferOpen = useAppStore(s => s.exploreSniffOpen)
 	const setExploreSniffOpen = useAppStore(s => s.setExploreSniffOpen)
@@ -172,10 +124,7 @@ function ExploreBrowser({onEditProfile, onNewProfile, onManageProfiles}: Explore
 	}
 
 	return (
-		<Card variant="glass" size="sm" className="@container min-h-0 flex-1 px-3" data-testid="explore-tab">
-			{nudgeMode ? <ExploreModeNudge mode={nudgeMode} onUseExplore={() => void setCookiesMode('explore')} onDismiss={() => void dismissExploreModeNudge(nudgeMode)} /> : null}
-			{!nudgeMode && linkCalloutPending ? <ExploreLinkCallout onDismiss={() => void dismissExploreLinkCallout()} /> : null}
-			<ExploreTabStrip tabs={strip} activeId={activeTabId} onSelect={selectTab} onClose={closeTab} onOpen={openTab} />
+		<div className="@container flex min-h-0 flex-1 flex-col" data-testid="explore-tab">
 			<ExploreToolbar
 				state={state}
 				pointerEntries={pointerEntries}
@@ -184,14 +133,11 @@ function ExploreBrowser({onEditProfile, onNewProfile, onManageProfiles}: Explore
 				profiles={profiles}
 				profileMenu={{onPickProfile: ref => void setActiveDownloadProfile(ref), onEditProfile, onNewProfile, onManageProfiles}}
 				onNavigate={command => {
-					// Home is a page of ours, not an address: it takes the viewport's
-					// place. Anything else leaves it and goes to the web.
 					if (command.kind === 'home') {
-						setAtHome(true)
+						void sendExploreTabCommand({kind: 'home'})
 						return
 					}
-					setAtHome(false)
-					void navigate(command)
+					navigate(command)
 				}}
 				searchEngine={searchEngine}
 				onSubmitAddress={submitAddress}
@@ -206,10 +152,7 @@ function ExploreBrowser({onEditProfile, onNewProfile, onManageProfiles}: Explore
 					else void sniffExplorePage(state.url)
 				}}
 				muted={muted}
-				onToggleMuted={next => {
-					setMuted(next)
-					void window.appApi.explore.setMuted(next)
-				}}
+				onToggleMuted={next => void window.appApi.explore.setMuted(next)}
 				focusMode={focusMode}
 				onToggleFocusMode={setExploreFocusMode}
 				autoDownload={autoDownload}
@@ -220,22 +163,12 @@ function ExploreBrowser({onEditProfile, onNewProfile, onManageProfiles}: Explore
 				compact={compact}
 				onToggleCompact={next => void setExploreCompactChrome(next)}
 			/>
+			{nudgeMode ? <ExploreModeNudge mode={nudgeMode} onUseExplore={() => void setCookiesMode('explore')} onDismiss={() => void dismissExploreModeNudge(nudgeMode)} /> : null}
+			{!nudgeMode && linkCalloutPending ? <ExploreLinkCallout onDismiss={() => void dismissExploreLinkCallout()} /> : null}
 			{addressHint ? <ExploreAddressHint hint={addressHint} onDismiss={() => setAddressHint(null)} /> : null}
 			<ExploreAddressHintLive hint={addressHint} />
-			{/* Home takes the viewport's place rather than covering it: unmounting
-			    the viewport is what hides the native view, so the page underneath is
-			    never left running behind a page of ours. */}
-			<div className="flex min-h-0 flex-1" data-testid="explore-stage">
-				{atHome ? (
-					<ExploreHome
-						onOpen={entry => {
-							setAtHome(false)
-							void navigate({kind: 'address', url: entry.url})
-						}}
-					/>
-				) : (
-					<ExploreViewport error={state.error} onRetry={() => navigate({kind: 'reload'})} onOpenSettings={() => replaceHash('settings')} />
-				)}
+			<div className="relative flex min-h-0 flex-1 overflow-hidden" data-testid="explore-stage">
+				{atHome ? <ExploreHome onOpen={entry => navigate({kind: 'address', url: entry.url})} /> : <ExploreViewport error={state.error} onRetry={() => navigate({kind: 'reload'})} onOpenSettings={() => replaceHash('settings')} />}
 				{snifferOpen ? (
 					<ExploreSniffer
 						sniff={sniff}
@@ -251,7 +184,7 @@ function ExploreBrowser({onEditProfile, onNewProfile, onManageProfiles}: Explore
 					/>
 				) : null}
 			</div>
-		</Card>
+		</div>
 	)
 }
 

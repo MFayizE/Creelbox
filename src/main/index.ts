@@ -475,6 +475,12 @@ if (hasSingleInstanceLock) {
 			idleUnloadDelayMs: e2eMode.exploreIdleUnloadMs,
 			isPackaged: app.isPackaged,
 			emit: state => exploreEvents.emit(state),
+			emitTabs: tabs => exploreEvents.emitTabs(tabs),
+			shouldUseDarkColors: () => nativeTheme.shouldUseDarkColors,
+			onThemeUpdated: listener => {
+				nativeTheme.on('updated', listener)
+				return () => nativeTheme.off('updated', listener)
+			},
 			pointerEntered: () => exploreEvents.pointerInView(),
 			// Native, so it paints over the page; a link the flow cannot take only copies.
 			linkMenu: linkURL => {

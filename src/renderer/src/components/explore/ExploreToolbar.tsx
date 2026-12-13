@@ -198,51 +198,53 @@ export function ExploreToolbar({
 	const interactiveHint = t('explore.toolbar.interactiveHint')
 	return (
 		<NativeViewPointerEntries value={pointerEntries}>
-			{/* One bar, as a browser has it: where you are, what you do with it, and
-			    what the page itself is allowed to do. Everything the two rows held
-			    sits on this line, so the page keeps the height the second row took. */}
-			<div role="toolbar" aria-label={t('explore.toolbar.aria')} className="flex min-w-0 flex-wrap items-center gap-2 @3xl:flex-nowrap" data-testid="explore-toolbar">
-				<div className="flex min-w-0 flex-1 items-center gap-2" data-testid="explore-address-row">
-					<ButtonGroup>
+			{/* Unified omnibar + contextual download dock matching the browser toolbar layout. */}
+			<div role="toolbar" aria-label={t('explore.toolbar.aria')} className="flex min-w-0 flex-wrap items-center gap-2 border-b border-border bg-card px-3 py-2 @4xl:flex-nowrap" data-testid="explore-toolbar">
+				<div className="flex min-w-0 flex-1 basis-full items-center gap-1.5 @4xl:basis-0" data-testid="explore-address-row">
+					<div className="flex shrink-0 items-center gap-0.5">
 						<Hint label={t('explore.toolbar.back')}>
-							<Button type="button" variant="outline" size="icon-sm" aria-label={t('explore.toolbar.back')} disabled={!state.canGoBack} focusableWhenDisabled onClick={() => onNavigate({kind: 'back'})}>
+							<Button type="button" variant="ghost" size="icon-sm" aria-label={t('explore.toolbar.back')} disabled={!state.canGoBack} focusableWhenDisabled onClick={() => onNavigate({kind: 'back'})}>
 								<ArrowLeft className="rtl:rotate-180" aria-hidden />
 							</Button>
 						</Hint>
 						<Hint label={t('explore.toolbar.forward')}>
-							<Button type="button" variant="outline" size="icon-sm" aria-label={t('explore.toolbar.forward')} disabled={!state.canGoForward} focusableWhenDisabled onClick={() => onNavigate({kind: 'forward'})}>
+							<Button type="button" variant="ghost" size="icon-sm" aria-label={t('explore.toolbar.forward')} disabled={!state.canGoForward} focusableWhenDisabled onClick={() => onNavigate({kind: 'forward'})}>
 								<ArrowRight className="rtl:rotate-180" aria-hidden />
 							</Button>
 						</Hint>
 						<Hint label={t('explore.toolbar.reload')}>
-							<Button type="button" variant="outline" size="icon-sm" aria-label={t('explore.toolbar.reload')} onClick={() => onNavigate({kind: 'reload'})}>
+							<Button type="button" variant="ghost" size="icon-sm" aria-label={t('explore.toolbar.reload')} onClick={() => onNavigate({kind: 'reload'})}>
 								{state.loading ? <Spinner aria-hidden /> : <RotateCw aria-hidden />}
 							</Button>
 						</Hint>
 						<Hint label={t('explore.toolbar.home')}>
-							<Button type="button" variant="outline" size="icon-sm" aria-label={t('explore.toolbar.home')} onClick={() => onNavigate({kind: 'home'})}>
+							<Button type="button" variant="ghost" size="icon-sm" aria-label={t('explore.toolbar.home')} onClick={() => onNavigate({kind: 'home'})}>
 								<House aria-hidden />
 							</Button>
 						</Hint>
-					</ButtonGroup>
-					<ExploreAddressBar url={state.url} searchEngine={searchEngine} onSubmit={onSubmitAddress} onEdit={onAddressEdit} />
-					{grabbable ? (
-						<Hint label={t('explore.sniffer.open')}>
-							{/* The dot holds its size; the words give way first, so the pill still fits a narrow or zoomed window. */}
-							<Button type="button" variant="outline" size="sm" onClick={onSniff} className="min-w-0 shrink gap-1.5 rounded-deck-control border-primary bg-accent text-deck-micro font-bold text-selected" data-testid="explore-sniff-pill">
-								<span className="size-1.5 shrink-0 rounded-full bg-current" aria-hidden />
-								<span className="truncate">{sniffCount === null ? t('explore.sniffer.title') : t('explore.sniffer.detected', {count: sniffCount})}</span>
-							</Button>
-						</Hint>
-					) : null}
+					</div>
+					<ExploreAddressBar
+						url={state.url}
+						searchEngine={searchEngine}
+						onSubmit={onSubmitAddress}
+						onEdit={onAddressEdit}
+						trailing={
+							grabbable ? (
+								<Hint label={t('explore.sniffer.open')}>
+									<Button type="button" variant="outline" size="xs" onClick={onSniff} className="explore-sniff-pill max-w-28 min-w-0 shrink gap-1.5 rounded-deck-inner text-deck-micro font-bold @sm:max-w-44" data-testid="explore-sniff-pill">
+										<span className="size-1.5 shrink-0 rounded-full bg-current" aria-hidden />
+										<span className="truncate">{sniffCount === null ? t('explore.sniffer.title') : t('explore.sniffer.detected', {count: sniffCount})}</span>
+									</Button>
+								</Hint>
+							) : null
+						}
+					/>
 				</div>
 
-				<div className="flex min-w-0 flex-wrap items-center justify-end gap-2" data-testid="explore-action-row">
-					{/* On a row of its own (narrow or zoomed windows) the cluster shrinks and the Download label truncates. */}
-					<div className="flex min-w-0 max-w-full items-center gap-2 sm:me-auto" data-testid="explore-download-cluster">
+				<div className="flex min-w-0 flex-1 basis-full flex-wrap items-center justify-end gap-1.5 @4xl:flex-none @4xl:basis-auto" data-testid="explore-action-row">
+					<div className="flex min-w-0 max-w-full items-center gap-1.5 sm:me-auto" data-testid="explore-download-cluster">
 						<Popover open={menuOpen} onOpenChange={setMenuOpen}>
-							<ButtonGroup className="min-w-0">
-								{/* This video grows to the left, into the address bar's room: the filled segment and ▾ keep their place. */}
+							<ButtonGroup className="explore-split-cta min-w-0 rounded-deck-control" data-grabbable={grabbable || undefined}>
 								{listKind ? (
 									<Hint label={grabHint ?? thisVideoHint}>
 										<Button type="button" size={iconsOnly ? 'icon-sm' : 'sm'} variant="outline" disabled={blocked} focusableWhenDisabled aria-label={iconsOnly ? thisVideoLabel : undefined} aria-description={grabHint ?? thisVideoHint} onClick={onDownloadVideo} className="shrink-0" data-testid="explore-download-video">
@@ -255,12 +257,13 @@ export function ExploreToolbar({
 									<Button
 										type="button"
 										size={iconsOnly ? 'icon-sm' : 'sm'}
+										variant={blocked ? 'outline' : 'default'}
 										disabled={blocked}
 										focusableWhenDisabled
 										aria-label={iconsOnly ? downloadLabel : undefined}
 										aria-description={grabHint ?? downloadHint}
 										onClick={onDownload}
-										className={cn('shrink', !iconsOnly && 'min-w-8')}
+										className={cn('shrink font-extrabold', !iconsOnly && 'min-w-8')}
 										data-testid="explore-download"
 										data-list-kind={listKind ?? undefined}
 									>
@@ -271,7 +274,18 @@ export function ExploreToolbar({
 								<Hint label={grabHint ?? t('wizard.url.profile.switchTitle')}>
 									<PopoverTrigger
 										render={
-											<Button type="button" size="icon-sm" disabled={blocked} focusableWhenDisabled aria-description={grabHint} aria-label={t('wizard.url.profile.switchAria', {profileName})} className="border-s-primary-foreground/25" data-testid="explore-profile-trigger">
+											<Button
+												type="button"
+												size="icon-sm"
+												variant={blocked ? 'outline' : 'default'}
+												disabled={blocked}
+												focusableWhenDisabled
+												aria-description={grabHint}
+												aria-label={t('wizard.url.profile.switchAria', {profileName})}
+												className="explore-split-drop"
+												data-grabbable={grabbable || undefined}
+												data-testid="explore-profile-trigger"
+											>
 												<ChevronDown aria-hidden />
 											</Button>
 										}
@@ -286,7 +300,7 @@ export function ExploreToolbar({
 							</Button>
 						</Hint>
 					</div>
-					<span className="mx-0.5 hidden h-5 w-px shrink-0 bg-border @3xl:block" aria-hidden />
+					<span className="mx-0.5 hidden h-5 w-px shrink-0 bg-border @4xl:block" aria-hidden />
 					<AdBlockToggle status={state.adBlock} blocked={state.adBlockCount} onToggle={onToggleAdBlock} />
 					<MuteToggle muted={muted} onToggle={onToggleMuted} />
 					<FocusToggle focus={focusMode} onToggle={onToggleFocusMode} />

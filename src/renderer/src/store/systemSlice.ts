@@ -21,6 +21,7 @@ let unbindOpenedLinks: (() => void) | null = null
 let unbindHotkeyOutcome: (() => void) | null = null
 let unbindProbeProgress: (() => void) | null = null
 let unbindExploreView: (() => void) | null = null
+let unbindExploreTabs: (() => void) | null = null
 let unbindExplorePointer: (() => void) | null = null
 let exploreViewBinding = 0
 let hotkeyStatusRequest = 0
@@ -210,18 +211,26 @@ export function createSystemSlice(set: SetState, get: GetState): SystemSlice {
 		commonPaths: undefined,
 		shareDialogOpen: false,
 		exploreView: null,
+		exploreTabs: null,
 		explorePointerEntries: 0,
 
 		bindExploreView: () => {
 			// The view lives in main; the renderer mirrors what main last reported.
 			// A pushed state always wins over the initial read, which may answer late.
 			unbindExploreView?.()
+			unbindExploreTabs?.()
 			const binding = ++exploreViewBinding
 			let pushed = false
+			let pushedTabs = false
 			unbindExploreView = window.appApi.explore.onStateChanged(state => {
 				pushed = true
 				set({exploreView: state})
 			})
+			unbindExploreTabs =
+				window.appApi.explore.onTabsChanged?.(tabs => {
+					pushedTabs = true
+					set({exploreTabs: tabs})
+				}) ?? null
 			unbindExplorePointer?.()
 			unbindExplorePointer = window.appApi.explore.onPointerInView(() => set(state => ({explorePointerEntries: state.explorePointerEntries + 1})))
 			// A failed read leaves the state unknown (null) until main pushes one.
@@ -234,6 +243,13 @@ export function createSystemSlice(set: SetState, get: GetState): SystemSlice {
 					if (binding === exploreViewBinding && !pushed) set({exploreView: result.data})
 				},
 				(err: unknown) => console.warn('[explore] initial state read failed', err)
+			)
+			window.appApi.explore.getTabs?.().then(
+				result => {
+					if (!result.ok) return
+					if (binding === exploreViewBinding && !pushedTabs) set({exploreTabs: result.data})
+				},
+				() => undefined
 			)
 		},
 

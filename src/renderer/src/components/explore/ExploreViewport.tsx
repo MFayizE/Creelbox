@@ -151,7 +151,7 @@ export function ExploreViewport({error, onRetry, onOpenSettings}: ExploreViewpor
 	}, [pendingAddress, visible, overlayOpen, error])
 
 	return (
-		<div ref={placeholderRef} className="relative flex min-h-64 flex-1 flex-col overflow-hidden rounded-lg bg-background/12 ring-1 ring-border-strong" data-testid="explore-viewport">
+		<div ref={placeholderRef} className="relative flex min-h-64 flex-1 flex-col overflow-hidden bg-background" data-testid="explore-viewport">
 			{error ? <ExploreError error={error} onRetry={onRetry} onOpenSettings={onOpenSettings} /> : null}
 			{/* Where the view was: its top-left corner, at the view's width. A view
 			    shortened for a toast gives a shorter picture, as it was on screen. */}

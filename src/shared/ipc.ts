@@ -64,14 +64,17 @@ export const IPC_CHANNELS = {
 	// Explore view — a native WebContentsView hosted in main. Renderer commands in,
 	// state out; cookies never cross these channels.
 	exploreNavigate: 'explore:navigate',
+	exploreTabCommand: 'explore:tabCommand',
 	exploreSetBounds: 'explore:setBounds',
 	exploreSetVisible: 'explore:setVisible',
 	exploreSetActive: 'explore:setActive',
 	exploreSetMuted: 'explore:setMuted',
 	exploreSignOut: 'explore:signOut',
 	exploreGetState: 'explore:getState',
+	exploreGetTabs: 'explore:getTabs',
 	exploreCapture: 'explore:capture',
 	exploreStateChanged: 'explore:stateChanged',
+	exploreTabsChanged: 'explore:tabsChanged',
 	explorePointerInView: 'explore:pointerInView',
 	exploreLinkAction: 'explore:linkAction',
 	// Rate-limit cooldowns — main owns them; the renderer shows them and can ask

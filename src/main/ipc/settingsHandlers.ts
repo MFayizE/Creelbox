@@ -35,7 +35,7 @@ interface SettingsHandlerDeps {
 	hotkeyService: HotkeyService
 	// The kill switch: turning Explore off tears the native view down. A new
 	// proxy setting, or a toggled ad blocker, is applied to an open view at once.
-	exploreView: Pick<ExploreViewHost, 'destroy' | 'applyProxySetting' | 'applyAdBlockSetting' | 'applyIdleUnloadSetting' | 'applyZoomSetting'>
+	exploreView: Pick<ExploreViewHost, 'destroy' | 'applyProxySetting' | 'applyAdBlockSetting' | 'applyIdleUnloadSetting' | 'applyZoomSetting' | 'applyThemeSetting'>
 	// Rate-limit cooldowns are kept per network route, so a new proxy setting
 	// changes which ones hold requests.
 	onProxyChanged?: () => void
@@ -99,6 +99,7 @@ export function registerSettingsHandlers(deps: SettingsHandlerDeps): void {
 		}
 		if (data.common?.uiTheme !== undefined) {
 			onThemeChanged?.(data.common.uiTheme)
+			exploreView.applyThemeSetting()
 		}
 		if (data.common?.uiTheme !== undefined || data.common?.limitRate !== undefined) {
 			onMenuStateChanged?.()

@@ -1,12 +1,15 @@
-// A page Explore has open. Only the active one is live -- the browser holds a
-// single view -- so the others are remembered by their address and come back
-// when their tab does.
+import type {ExploreTabCommand, ExploreTabItem, ExploreTabsState, ExploreViewState} from '@shared/types.js'
+import {useAppStore} from '../../store/useAppStore.js'
+
+// A page Explore has open. Main owns one WebContentsView per tab so switching
+// or closing never leaves stale listeners or audio running.
 export interface ExplorePageTab {
 	id: string
 	title: string
 	url: string
 	// Opened on the shelf rather than on a page, and still there.
 	atHome: boolean
+	muted?: boolean
 }
 
 let nextTabId = 0
@@ -27,16 +30,21 @@ export function tabAfterClose(tabs: readonly ExplorePageTab[], closingId: string
 	return {tabs: left, activeId: next?.id ?? left[0]?.id ?? activeId}
 }
 
-/**
- * Arriving at a tab. The page it remembers is the one to load; a tab that
- * remembers nothing -- one never used, or closed back onto -- goes to the shelf
- * rather than leaving whoever was on screen before it under the new tab's name.
- *
- * Pure, so the caller navigates: a state updater can run twice.
- */
 export function tabArrival(tabs: readonly ExplorePageTab[], id: string): {tabs: ExplorePageTab[]; load: string | null} {
 	const target = tabs.find(tab => tab.id === id)
 	if (!target || target.atHome) return {tabs: [...tabs], load: null}
 	if (target.url === '') return {tabs: tabs.map(tab => (tab.id === id ? {...tab, atHome: true} : tab)), load: null}
 	return {tabs: [...tabs], load: target.url}
+}
+
+export function resolveExploreTabsState(exploreTabs: ExploreTabsState | null, view: ExploreViewState | null): ExploreTabsState {
+	if (exploreTabs && exploreTabs.tabs.length > 0) return exploreTabs
+	const fallback: ExploreTabItem = {id: 'tab-1', title: view?.title ?? '', url: view?.url ?? '', atHome: false, muted: false}
+	return {tabs: [fallback], activeTabId: fallback.id}
+}
+
+export async function sendExploreTabCommand(command: ExploreTabCommand): Promise<void> {
+	if (command.kind !== 'home') useAppStore.getState().clearExploreSniff()
+	const result = await window.appApi.explore.tabCommand?.(command)
+	if (result?.ok) useAppStore.setState({exploreTabs: result.data})
 }

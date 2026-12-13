@@ -11,7 +11,7 @@ export function ExploreHome({onOpen}: {onOpen: (entry: ExploreSpeedDialEntry) =>
 	const {t} = useTranslation()
 
 	return (
-		<div className="@container explore-home flex min-h-0 flex-1 flex-col items-center gap-6 overflow-y-auto px-4 py-7 @md:px-7 @md:py-[42px]" data-testid="explore-home">
+		<div className="@container explore-home flex min-h-0 flex-1 flex-col items-center gap-6 overflow-y-auto px-4 py-6 @md:px-7 @md:py-10" data-testid="explore-home">
 			<div className="flex max-w-[35rem] flex-col items-center gap-1.5 text-center">
 				<BrandMark className="mb-3.5 h-9 w-[54px]" />
 				<h1 className="text-deck-hero font-extrabold">
@@ -20,14 +20,14 @@ export function ExploreHome({onOpen}: {onOpen: (entry: ExploreSpeedDialEntry) =>
 				<p className="text-deck-body text-muted-foreground">{t('explore.home.body')}</p>
 			</div>
 
-			<div className="grid w-full max-w-[48.75rem] grid-cols-1 gap-3 @sm:grid-cols-2 @5xl:grid-cols-4" data-testid="explore-home-dial">
+			<div className="grid w-full max-w-[48.75rem] grid-cols-1 gap-3 @sm:grid-cols-2 @4xl:grid-cols-4" data-testid="explore-home-dial">
 				{EXPLORE_SPEED_DIAL.map(entry => (
 					<Button
 						key={entry.id}
 						type="button"
 						variant="ghost"
 						onClick={() => onOpen(entry)}
-						className="h-auto items-center justify-start gap-3 rounded-deck-tile border border-border bg-card p-4 text-start whitespace-normal transition-all hover:-translate-y-px hover:border-primary"
+						className="explore-home-card h-auto items-center justify-start gap-2.5 rounded-deck-tile border border-border bg-card px-3.5 py-3.5 text-start whitespace-normal transition-all hover:-translate-y-0.5"
 						data-testid={`explore-home-dial-${entry.id}`}
 					>
 						{/* The badge wears the site's own colours, carried as data: they
@@ -37,7 +37,7 @@ export function ExploreHome({onOpen}: {onOpen: (entry: ExploreSpeedDialEntry) =>
 						</span>
 						<span className="min-w-0">
 							<span className="block truncate text-deck-body font-bold">{entry.name}</span>
-							<span className="block truncate text-deck-micro text-muted-foreground">{t(entry.blurbKey)}</span>
+							<span className="block line-clamp-2 text-deck-micro leading-snug text-muted-foreground">{t(entry.blurbKey)}</span>
 						</span>
 					</Button>
 				))}

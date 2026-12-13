@@ -1,0 +1,1 @@
+**Explore keeps every tab alive.** Each page now has a view of its own in the background, so returning to a tab finds it where you left it — scrolled and playing — instead of loading it again, and a tab muted or left on the shelf stays that way.

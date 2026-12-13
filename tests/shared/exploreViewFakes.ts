@@ -109,6 +109,7 @@ export class FakeView {
 	readonly webContents = new FakeWebContents()
 	readonly setBounds = vi.fn()
 	readonly setVisible = vi.fn()
+	readonly setBackgroundColor = vi.fn()
 	constructor(readonly options: {webPreferences: Record<string, unknown>}) {
 		views.push(this)
 	}

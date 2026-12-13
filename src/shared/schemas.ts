@@ -447,6 +447,12 @@ export const EXPLORE_SEARCH_ENGINES = exploreSearchEngineSchema.options
 export const exploreViewStateSchema = z.object({url: z.string(), title: z.string(), canGoBack: z.boolean(), canGoForward: z.boolean(), loading: z.boolean(), signedIn: z.boolean(), error: exploreViewErrorSchema.nullable(), adBlock: exploreAdBlockStatusSchema, adBlockCount: z.number().int().nonnegative()})
 export type ExploreViewState = z.infer<typeof exploreViewStateSchema>
 
+export const exploreTabItemSchema = z.object({id: z.string().min(1).max(64), title: z.string(), url: z.string(), atHome: z.boolean(), muted: z.boolean()})
+export type ExploreTabItem = z.infer<typeof exploreTabItemSchema>
+
+export const exploreTabsStateSchema = z.object({tabs: z.array(exploreTabItemSchema).min(1), activeTabId: z.string().min(1).max(64)})
+export type ExploreTabsState = z.infer<typeof exploreTabsStateSchema>
+
 export const cookiesBrowserSchema = z.enum(['firefox', 'chromium', 'chrome', 'brave', 'edge', 'opera', 'safari', 'vivaldi', 'whale'])
 export type CookiesBrowser = z.infer<typeof cookiesBrowserSchema>
 

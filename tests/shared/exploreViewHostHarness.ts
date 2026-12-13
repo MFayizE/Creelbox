@@ -1,7 +1,7 @@
 import {EventEmitter} from 'node:events'
 import {expect, vi} from 'vite-plus/test'
 import type {BrowserWindow, Session} from 'electron'
-import type {CommonSettings, ExploreViewState} from '@shared/types.js'
+import type {CommonSettings, ExploreTabsState, ExploreViewState} from '@shared/types.js'
 import type {ExploreAdBlockStatus, ExploreSignInState} from '@shared/schemas.js'
 import {ExploreViewHost, type ExploreViewHostDeps} from '@main/services/explore/ExploreViewHost.js'
 import type {ExploreCookieScope} from '@shared/sites/exploreCookieScope.js'
@@ -17,7 +17,7 @@ export interface NavEvent {
 	preventDefault: ReturnType<typeof vi.fn>
 }
 
-export function makeHarness(opts: {settings?: Partial<CommonSettings>; isPackaged?: boolean; homeUrlOverride?: string; idleUnloadDelayMs?: number} = {}) {
+export function makeHarness(opts: {settings?: Partial<CommonSettings>; isPackaged?: boolean; homeUrlOverride?: string; idleUnloadDelayMs?: number; systemDark?: boolean} = {}) {
 	const cookieListeners = new Set<(...args: unknown[]) => void>()
 	const fakeSession = {cookies: {on: vi.fn((_event: string, listener: (...args: unknown[]) => void) => cookieListeners.add(listener)), off: vi.fn((_event: string, listener: (...args: unknown[]) => void) => cookieListeners.delete(listener))}}
 	const closedListeners: Array<() => void> = []
@@ -56,8 +56,11 @@ export function makeHarness(opts: {settings?: Partial<CommonSettings>; isPackage
 		})
 	}
 	const emit = vi.fn<(state: ExploreViewState) => void>()
+	const emitTabs = vi.fn<(tabs: ExploreTabsState) => void>()
 	const pointerEntered = vi.fn<() => void>()
 	const linkMenu = vi.fn<(linkURL: string) => void>()
+	let systemDark = opts.systemDark ?? true
+	const themeListeners = new Set<() => void>()
 	// Main stores the last page in the settings; the fake keeps it where settings() reads it.
 	const saveLastPage = vi.fn((url: string | undefined) => {
 		settings = {...settings, exploreLastUrl: url}
@@ -70,6 +73,12 @@ export function makeHarness(opts: {settings?: Partial<CommonSettings>; isPackage
 		adBlock,
 		isPackaged: opts.isPackaged ?? false,
 		emit,
+		emitTabs,
+		shouldUseDarkColors: () => systemDark,
+		onThemeUpdated: listener => {
+			themeListeners.add(listener)
+			return () => themeListeners.delete(listener)
+		},
 		pointerEntered,
 		linkMenu,
 		...(opts.homeUrlOverride === undefined ? {} : {homeUrlOverride: opts.homeUrlOverride}),
@@ -81,6 +90,12 @@ export function makeHarness(opts: {settings?: Partial<CommonSettings>; isPackage
 		window,
 		session,
 		emit,
+		emitTabs,
+		setSystemDark: (dark: boolean) => {
+			systemDark = dark
+			for (const listener of themeListeners) listener()
+		},
+		themeListenerCount: () => themeListeners.size,
 		pointerEntered,
 		linkMenu,
 		saveLastPage,
