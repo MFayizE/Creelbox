@@ -28,10 +28,12 @@ export function QueueSelectionProvider({selection, children}: {selection: QueueS
 	return <QueueSelectionContext value={selection}>{children}</QueueSelectionContext>
 }
 
-export function QueueRowCheckbox({itemId, title}: {itemId: string; title: string}): ReactNode {
+// `itemTitle`, not `title`: the repo bans the native title attribute in favour
+// of Hint, and the guard that enforces it reads prop names.
+export function QueueRowCheckbox({itemId, itemTitle}: {itemId: string; itemTitle: string}): ReactNode {
 	const {t} = useTranslation()
 	const selection = useContext(QueueSelectionContext)
-	return <Checkbox checked={selection.isChecked(itemId)} onCheckedChange={() => selection.onToggle(itemId)} onClick={event => event.stopPropagation()} aria-label={t('queue.select.row', {title})} data-testid={`queue-select-${itemId}`} />
+	return <Checkbox checked={selection.isChecked(itemId)} onCheckedChange={() => selection.onToggle(itemId)} onClick={event => event.stopPropagation()} aria-label={t('queue.select.row', {title: itemTitle})} data-testid={`queue-select-${itemId}`} />
 }
 
 export function QueueSelectAllCheckbox(): ReactNode {

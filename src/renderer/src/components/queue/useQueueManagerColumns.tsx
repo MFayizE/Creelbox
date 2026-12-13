@@ -149,7 +149,7 @@ export function useQueueManagerColumns({expandedIds, onToggleExpanded, onCancelP
 								{/* The tick leads the row, as the prototype's own column does. It
 								    is not a column of its own: the table's columns can be hidden,
 								    moved and resized, and this one must do none of those. */}
-								<QueueRowCheckbox itemId={item.id} title={item.title} />
+								<QueueRowCheckbox itemId={item.id} itemTitle={item.title} />
 								<QueueRowThumbnail item={item} />
 								<div className="min-w-0">
 									<p className="truncate text-sm font-semibold text-foreground" data-testid="queue-title">
