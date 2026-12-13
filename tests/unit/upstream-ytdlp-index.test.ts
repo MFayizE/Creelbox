@@ -75,8 +75,10 @@ describe('UpstreamYtDlpIndexSource', () => {
 		expect(await source.load('2026.12.06')).toBeNull()
 	})
 
-	// Offline, rate-limited or a payload we cannot read: the caller keeps what it has.
-	it('returns nothing when the release cannot be read', async () => {
+	// Offline, rate-limited or a payload we cannot read: the caller keeps what it
+	// has, and says so without warning -- a first launch with no network reaches
+	// this every time, and a clean startup must log no warnings.
+	it('returns nothing when the release cannot be read, and does not warn about it', async () => {
 		const logger = quiet()
 		const source = new UpstreamYtDlpIndexSource(
 			await manifestDir(),
@@ -86,7 +88,8 @@ describe('UpstreamYtDlpIndexSource', () => {
 		)
 
 		expect(await source.load('2026.06.09')).toBeNull()
-		expect(logger.warn).toHaveBeenCalledWith('Upstream yt-dlp release unavailable', expect.objectContaining({error: 'offline'}))
+		expect(logger.info).toHaveBeenCalledWith('Upstream yt-dlp release unavailable', expect.objectContaining({error: 'offline'}))
+		expect(logger.warn).not.toHaveBeenCalled()
 	})
 
 	it('reads the cache instead of GitHub for a day, then looks again', async () => {
