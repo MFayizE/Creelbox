@@ -46,8 +46,8 @@ export function QueueManagerTab(): ReactNode {
 	const applyQueueSelectionAction = useAppStore(state => state.applyQueueSelectionAction)
 	const changeQueueOutputTarget = useAppStore(state => state.changeQueueOutputTarget)
 	const openItemFolder = useAppStore(state => state.openItemFolder)
-	const pauseAll = useAppStore(state => state.pauseAll)
 	const resumeAll = useAppStore(state => state.resumeAll)
+	const inspectorOpen = useAppStore(state => state.queueInspectorOpen)
 	const cancelAll = useAppStore(state => state.cancelAll)
 	const clearCompleted = useAppStore(state => state.clearCompleted)
 	const autoRemoveCompleted = useAppStore(state => state.settings?.common.autoRemoveCompleted ?? false)
@@ -267,9 +267,6 @@ export function QueueManagerTab(): ReactNode {
 						columns={table.getAllLeafColumns()}
 						onFilterChange={filter => dispatch({type: 'set-filter', filter})}
 						onSelectedAction={action => runSelectedAction(action)}
-						schedulerPaused={schedulerPaused}
-						onPauseAll={() => void pauseAll()}
-						onResumeAll={() => void resumeAll()}
 						onCancelAll={() => void cancelAll()}
 						onClearCompleted={() => void clearCompleted()}
 						autoRemoveCompleted={autoRemoveCompleted}
@@ -312,7 +309,7 @@ export function QueueManagerTab(): ReactNode {
 					/>
 				</div>
 			</div>
-			<QueueInspector item={inspected} onRemove={item => runSelectedAction('remove', [item])} />
+			{inspectorOpen ? <QueueInspector item={inspected} onRemove={item => runSelectedAction('remove', [item])} /> : null}
 		</section>
 	)
 }

@@ -490,6 +490,11 @@ export interface UiSlice {
 	setExploreBrowsing: (browsing: boolean) => void
 	exploreFocusMode: boolean
 	setExploreFocusMode: (focus: boolean) => void
+	// Whether the Downloads inspector is showing. A view choice, like the
+	// Explore rail's, so it lives beside the others rather than in the queue's
+	// own table preferences, which are about the table.
+	queueInspectorOpen: boolean
+	setQueueInspectorOpen: (open: boolean) => void
 	takeExplorePendingAddress: () => string | null
 }
 

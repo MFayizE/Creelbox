@@ -1023,17 +1023,18 @@ describe('QueueManagerTab', () => {
 		expect(cellCount()).toBe(screen.getAllByRole('columnheader').length)
 	})
 
-	it('labels global queue actions as applying to all items', () => {
+	// Pause all, resume all and retry are in the top bar now, beside the screen's
+	// name and count. What acts on the rows the table shows stays here.
+	it('labels the queue-wide actions it keeps as applying to all items', () => {
 		useAppStore.setState({queue: [makeItem({id: 'pending', title: 'Waiting video', status: 'pending'})]})
 
 		render(<QueueManagerTab />)
 
 		const group = screen.getByRole('group', {name: 'All items'})
 		expect(group).toHaveTextContent('All items')
-		expect(screen.getByTestId('btn-pause-all')).toHaveAccessibleName('Pause every active download and stop new ones from starting')
-		expect(screen.getByTestId('btn-pause-all').textContent).toBe('')
-		expect(screen.getByTestId('btn-resume-first')).toHaveAccessibleName('Resume paused downloads and let the queue keep going')
 		expect(screen.getByTestId('btn-clear-completed')).toHaveAccessibleName('Clear completed downloads')
+		expect(screen.queryByTestId('btn-pause-all')).toBeNull()
+		expect(screen.queryByTestId('btn-resume-first')).toBeNull()
 	})
 
 	it('titles the selection actions as applying to the selected items', () => {
@@ -1090,13 +1091,12 @@ describe('QueueManagerTab', () => {
 		expect(screen.queryByTestId('queue-paused-banner')).not.toBeInTheDocument()
 	})
 
-	it('disables pause-all while the queue is already paused', () => {
-		useAppStore.setState({queue: [makeItem({id: 'pending', title: 'Waiting video', status: 'pending'})], schedulerPaused: true})
+	it('hides the inspector when the top bar toggle is off', () => {
+		useAppStore.setState({queue: [makeItem({id: 'pending', title: 'Waiting video', status: 'pending'})], queueInspectorOpen: false})
 
 		render(<QueueManagerTab />)
 
-		expect(screen.getByTestId('btn-pause-all')).toHaveAttribute('aria-disabled', 'true')
-		expect(screen.getByTestId('btn-resume-first')).not.toHaveAttribute('aria-disabled', 'true')
+		expect(screen.queryByTestId('queue-inspector')).toBeNull()
 	})
 
 	it('persists sorting across remounts', () => {

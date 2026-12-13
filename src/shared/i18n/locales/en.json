@@ -396,6 +396,7 @@
 		}
 	},
 	"queue": {
+		"addUrl": "Add URL",
 		"artifact": {
 			"companion": "Companion",
 			"description": "Description",
@@ -470,6 +471,7 @@
 			"subtitles": "Subtitles",
 			"unknown": "Unknown"
 		},
+		"inspectorToggle": "Show or hide the details panel",
 		"item": {
 			"audioKept": "Sound not removed",
 			"audioKeptSubtitlesFailed": "Sound not removed · some subtitles failed",
@@ -525,6 +527,8 @@
 		"pausedBanner": "The queue is paused — waiting items won't start until you resume it",
 		"resumeAllTitle": "Resume paused downloads and let the queue keep going",
 		"resumeQueueAction": "Resume queue",
+		"retryFailed_one": "Retry failed ({{count}})",
+		"retryFailed_other": "Retry failed ({{count}})",
 		"selectedActionsLabel": "Selected items",
 		"selectionSummary": "{{selected}} selected · {{total}} total",
 		"statusStrip": {
@@ -561,7 +565,9 @@
 			"sortBy": "Sort by {{label}}",
 			"status": "Status",
 			"title": "Title"
-		}
+		},
+		"totalCount_one": "{{count}} total",
+		"totalCount_other": "{{count}} total"
 	},
 	"releaseNotes": {
 		"continue": "Continue",

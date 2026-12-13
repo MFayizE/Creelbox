@@ -2,7 +2,7 @@ import type {ReactNode} from 'react'
 import type {Column} from '@tanstack/react-table'
 import type {TFunction} from 'i18next'
 import {cn} from '@renderer/lib/utils.js'
-import {Columns3, Pause, Play, RotateCcw, Trash2, X} from 'lucide-react'
+import {Columns3, RotateCcw, Trash2, X} from 'lucide-react'
 import type {QueueItem} from '@shared/types.js'
 import {Button} from '../ui/button.js'
 import {ButtonGroup} from '../ui/button-group.js'
@@ -28,9 +28,6 @@ interface QueueManagerToolbarProps {
 	columns: Column<QueueTableFeatures, QueueItem, unknown>[]
 	onFilterChange: (filter: QueueStatusFilter) => void
 	onSelectedAction: (action: QueueSelectedAction) => void
-	schedulerPaused: boolean
-	onPauseAll: () => void
-	onResumeAll: () => void
 	onCancelAll: () => void
 	onClearCompleted: () => void
 	autoRemoveCompleted: boolean
@@ -38,7 +35,7 @@ interface QueueManagerToolbarProps {
 	onResetColumns: () => void
 }
 
-export function QueueManagerToolbar({t, queue, selectedItems, selectedCount, filter, columns, onFilterChange, onSelectedAction, schedulerPaused, onPauseAll, onResumeAll, onCancelAll, onClearCompleted, autoRemoveCompleted, onAutoRemoveCompletedChange, onResetColumns}: QueueManagerToolbarProps): ReactNode {
+export function QueueManagerToolbar({t, queue, selectedItems, selectedCount, filter, columns, onFilterChange, onSelectedAction, onCancelAll, onClearCompleted, autoRemoveCompleted, onAutoRemoveCompletedChange, onResetColumns}: QueueManagerToolbarProps): ReactNode {
 	return (
 		<>
 			{/* The screen's name and its count belong to the top bar, where every
@@ -118,12 +115,14 @@ export function QueueManagerToolbar({t, queue, selectedItems, selectedCount, fil
 							</DropdownMenuItem>
 						</DropdownMenuContent>
 					</DropdownMenu>
+					{/* Pause all, resume all and retry moved to the top bar, beside the
+					    screen's name and count. What is left here empties the queue of
+					    rows rather than driving what is running, so it stays with the
+					    table it acts on. */}
 					<ButtonGroup className="flex-wrap items-center gap-1 rounded-xl border border-border/60 bg-background/25 px-1 py-0.5" aria-label={t('queue.globalActionsLabel')}>
 						<SectionLabel render={<span />} className="px-1">
 							{t('queue.globalActionsLabel')}
 						</SectionLabel>
-						<TooltipIconButton Icon={Pause} label={t('queue.pauseAllTitle')} testId="btn-pause-all" disabled={schedulerPaused} onClick={onPauseAll} />
-						<TooltipIconButton Icon={Play} label={t('queue.resumeAllTitle')} testId="btn-resume-first" onClick={onResumeAll} />
 						<TooltipIconButton Icon={X} label={t('queue.cancelAllTitle')} onClick={onCancelAll} />
 						<TooltipIconButton Icon={Trash2} label={t('queue.clearTitle')} testId="btn-clear-completed" onClick={onClearCompleted} />
 					</ButtonGroup>

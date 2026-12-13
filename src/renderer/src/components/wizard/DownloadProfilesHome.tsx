@@ -13,6 +13,7 @@ import {ProfilesManageTab} from './DownloadProfilesManageTab.js'
 import {IncompleteCookiesConfigDialog} from './IncompleteCookiesConfigDialog.js'
 import {UrlStreamDeck} from './UrlStreamDeck.js'
 import {QueueManagerTab} from '../queue/QueueManagerTab.js'
+import {QueueTopActions} from '../queue/QueueTopActions.js'
 import {ExploreTab} from '../explore/ExploreTab.js'
 import {isProfilesTab, selectProfilesTab, useProfilesTabRoute, useQueueTabSummary, type ProfilesTab} from './homeTabRoute.js'
 import {useCopiedLinkIntake} from './downloadHomeIntake.js'
@@ -68,10 +69,12 @@ export function DownloadProfilesHome(): ReactNode {
 		<div className="wizard-step flex min-h-0 w-full flex-1 flex-col" data-testid="download-profiles-home">
 			<TopBar
 				heading={activeTab === 'download' ? t('wizard.url.deck.title') : activeTab === 'profiles' ? t('wizard.url.profile.panelTitle') : t(HOME_TAB_TITLE[activeTab])}
-				count={activeTab === 'download' ? t('wizard.url.deck.ready') : activeTab === 'profiles' ? t('wizard.url.profile.visibleBadge', {visible: profiles.filter(profile => profile.enabled).length, pinned: pins.count}) : activeTab === 'queue' && queueCount > 0 ? queueCount : undefined}
+				count={activeTab === 'download' ? t('wizard.url.deck.ready') : activeTab === 'profiles' ? t('wizard.url.profile.visibleBadge', {visible: profiles.filter(profile => profile.enabled).length, pinned: pins.count}) : activeTab === 'queue' ? t('queue.totalCount', {count: queueCount}) : undefined}
 				actions={
 					activeTab === 'settings' ? (
 						<SettingsTopActions query={settingsQuery} onQueryChange={setSettingsQuery} />
+					) : activeTab === 'queue' ? (
+						<QueueTopActions />
 					) : activeTab === 'profiles' ? (
 						<span className="flex items-center gap-2">
 							<Button type="button" variant="outline" size="sm" onClick={() => void resetDownloadProfileOrder()} data-testid="profiles-reset-order">
