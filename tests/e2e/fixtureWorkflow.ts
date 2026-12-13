@@ -199,14 +199,14 @@ export type QueueRowAction = 'pause' | 'resume' | 'pull-now' | 'cancel' | 'retry
  * item, then apply the action to the selection. A plain row click replaces the
  * selection outright, so this is idempotent and safe to repeat.
  *
- * Asserting the button is enabled first is a real oracle — the toolbar disables
+ * Asserting the button is enabled first is a real oracle — the bar disables
  * actions that don't apply to the selected item's status, so a passing click
  * also proves the item was in a state where the action was legal.
  */
 export async function applyQueueAction(page: Page, title: string, action: QueueRowAction): Promise<void> {
 	await openQueueTab(page)
 	await queueCardByTitle(page, title).click()
-	const button = page.getByTestId(`queue-action-${action}`)
+	const button = page.getByTestId(`queue-batch-${action}`)
 	await expect(button).toBeEnabled()
 	await button.click()
 }
