@@ -63,7 +63,7 @@ export function DownloadProfilesSettingsTab({query: externalQuery, onQueryChange
 	)
 
 	const {settings, uiTheme} = useAppStore(useShallow(state => ({settings: state.settings, uiTheme: state.uiTheme})))
-	const appVersion = window.appVersion || '0.7.4'
+	const appVersion = window.appVersion || '1.0.0'
 
 	const onNavKeyDown = useCallback((event: ReactKeyboardEvent<HTMLElement>) => {
 		const keys = ['ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft', 'Home', 'End']

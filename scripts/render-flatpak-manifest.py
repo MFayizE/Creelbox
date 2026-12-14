@@ -23,6 +23,14 @@ def render_template(
     output_path.write_text(content, encoding="utf-8")
 
 
+def is_creelbox_tag(tag: str) -> bool:
+    core = tag.lstrip("v").split("-", 1)[0]
+    parts = core.split(".")
+    if len(parts) != 3 or not all(p.isdigit() for p in parts):
+        return False
+    return tuple(int(p) for p in parts) >= (1, 0, 0)
+
+
 def collect_releases() -> list[tuple[str, str]]:
     cmd = [
         "git",
@@ -39,7 +47,8 @@ def collect_releases() -> list[tuple[str, str]]:
             f"  stdout: {result.stdout!r}\n"
             f"  stderr: {result.stderr!r}"
         )
-    pairs: list[tuple[str, str]] = []
+    creelbox_pairs: list[tuple[str, str]] = []
+    fallback_pairs: list[tuple[str, str]] = []
     for line in result.stdout.splitlines():
         if not line.strip():
             continue
@@ -47,9 +56,13 @@ def collect_releases() -> list[tuple[str, str]]:
         date = tagger_date.strip() or committer_date.strip()
         if not date:
             continue
-        pairs.append((tag, date))
-        if len(pairs) >= MAX_RELEASES:
-            break
+        if is_creelbox_tag(tag):
+            creelbox_pairs.append((tag, date))
+            if len(creelbox_pairs) >= MAX_RELEASES:
+                break
+        elif len(fallback_pairs) < MAX_RELEASES:
+            fallback_pairs.append((tag, date))
+    pairs = creelbox_pairs or fallback_pairs
     if not pairs:
         raise SystemExit("No v* tags found — cannot render <releases> block.")
     return pairs
