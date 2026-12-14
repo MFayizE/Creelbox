@@ -366,7 +366,7 @@ describe('registerIpcHandlers', () => {
 			const handler = findCall(IPC_CHANNELS.queueCmdAdd)!.fn
 			const validItem = {
 				id: 'a',
-				url: 'u',
+				url: 'https://www.youtube.com/watch?v=test',
 				title: 't',
 				thumbnail: '',
 				outputDir: '/tmp',

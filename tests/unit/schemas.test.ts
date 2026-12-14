@@ -123,7 +123,7 @@ describe('queueArraySchema', () => {
 	const EMBED_OFF = {chapters: false, metadata: false, thumbnail: false, description: false, thumbnailSidecar: false}
 	const valid = {
 		id: 'a',
-		url: 'u',
+		url: 'https://www.youtube.com/watch?v=test',
 		title: 't',
 		thumbnail: '',
 		outputDir: '/tmp',

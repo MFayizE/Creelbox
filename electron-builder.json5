@@ -11,7 +11,7 @@
   },
   "electronFuses": {
     "runAsNode": true,
-    "enableNodeCliInspectArguments": false,
+    // Keep inspect arguments enabled so Playwright's `_electron.launch()` (`--inspect=0`) can attach during packaged cold-start verification.
     "enableNodeOptionsEnvironmentVariable": false,
     "onlyLoadAppFromAsar": true,
     "enableEmbeddedAsarIntegrityValidation": true,
