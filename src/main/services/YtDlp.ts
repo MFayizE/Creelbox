@@ -24,6 +24,7 @@ import type {ExploreGateDecision} from './exploreEscalation.js'
 import type {SettingsStore} from '@main/stores/SettingsStore.js'
 import type {Launch, LaunchGate} from './LaunchGate.js'
 import {applyJsRuntimeEnv, buildYtDlpJsRuntimeArgs, probeElectronNodeRuntime, summarizeYtDlpJsRuntimeForLog, type YtDlpJsRuntime, type YtDlpJsRuntimeLogSummary} from './ytDlpJsRuntime.js'
+import {appendOutputStreams} from './ytDlpOutputBuffer.js'
 
 type StatusReporter = (statusKey: StatusKey, params?: Record<string, string | number>) => void
 
@@ -346,8 +347,7 @@ async function spawnCollect(opts: InvokeOptions, strategy: RetryStrategy, cookie
 	const runtime = opts.jsRuntime
 	return new Promise<YtDlpResult>(resolve => {
 		const proc = spawnYtDlp(opts.ytDlpPath, args, opts.ffmpegPath, {e2eMode: opts.e2eMode, ...(runtime ? {transformEnv: env => applyJsRuntimeEnv(env, runtime)} : {}), ...(opts.cwd === undefined ? {} : {cwd: opts.cwd})})
-		let stdout = ''
-		let stderr = ''
+		const streams = {stdout: '', stderr: ''}
 		let settled = false
 
 		// Decode + reframe both pipes before anyone parses them. Raw chunks split
@@ -358,10 +358,9 @@ async function spawnCollect(opts: InvokeOptions, strategy: RetryStrategy, cookie
 		const stderrReader = createStreamTextReader()
 		const drainStreams = (): void => {
 			const out = stdoutReader.flush()
-			stdout += out.text
-			if (out.lines) opts.signal?.onStdout?.(out.lines)
 			const err = stderrReader.flush()
-			stderr += err.text
+			appendOutputStreams(streams, out.text, err.text)
+			if (out.lines) opts.signal?.onStdout?.(out.lines)
 			if (err.lines) opts.signal?.onStderr?.(err.lines)
 		}
 
@@ -422,31 +421,31 @@ async function spawnCollect(opts: InvokeOptions, strategy: RetryStrategy, cookie
 		}
 
 		// Force-kill the tree if the process exceeds opts.timeoutMs.
-		const timer = opts.timeoutMs ? setTimeout(() => stop(() => ({kind: 'exit-error', exitCode: -1, errorKind: 'unknown', rawError: PROBE_TIMEOUT_MESSAGE, stdout, stderr})), opts.timeoutMs) : null
+		const timer = opts.timeoutMs ? setTimeout(() => stop(() => ({kind: 'exit-error', exitCode: -1, errorKind: 'unknown', rawError: PROBE_TIMEOUT_MESSAGE, stdout: streams.stdout, stderr: streams.stderr})), opts.timeoutMs) : null
 
 		// Caller-driven cancel — kill the child and resolve with a Cancelled
 		// exit-error so the wider probe pipeline can categorize and exit cleanly
 		// rather than waiting for natural completion.
-		const onAbort = abortSignal ? (): void => stop(() => ({kind: 'exit-error', exitCode: -1, errorKind: 'unknown', rawError: 'Cancelled', stdout, stderr})) : null
+		const onAbort = abortSignal ? (): void => stop(() => ({kind: 'exit-error', exitCode: -1, errorKind: 'unknown', rawError: 'Cancelled', stdout: streams.stdout, stderr: streams.stderr})) : null
 		if (abortSignal && onAbort) abortSignal.addEventListener('abort', onAbort, {once: true})
 
 		opts.signal?.onSpawn?.(proc, opts.cwd)
 
 		proc.stdout.on('data', (chunk: Buffer) => {
 			const {text, lines} = stdoutReader.push(chunk)
-			stdout += text
+			appendOutputStreams(streams, text, '')
 			if (lines) opts.signal?.onStdout?.(lines)
 		})
 
 		proc.stderr.on('data', (chunk: Buffer) => {
 			const {text, lines} = stderrReader.push(chunk)
-			stderr += text
+			appendOutputStreams(streams, '', text)
 			if (lines) opts.signal?.onStderr?.(lines)
 		})
 
 		proc.on('error', error => {
 			drainStreams()
-			finish(stopped ?? {kind: 'spawn-error', error, stdout, stderr})
+			finish(stopped ?? {kind: 'spawn-error', error, stdout: streams.stdout, stderr: streams.stderr})
 		})
 
 		proc.on('close', code => {
@@ -458,15 +457,15 @@ async function spawnCollect(opts: InvokeOptions, strategy: RetryStrategy, cookie
 			if (code === 0) {
 				finish({
 					kind: 'success',
-					stdout,
-					stderr,
+					stdout: streams.stdout,
+					stderr: streams.stderr,
 					// 'fallback' is the YouTube degraded-success path (no PoT). The non-YouTube
 					// vanilla path ('noExtractorArgs') is not a fallback — the user sees nothing.
 					usedExtractorFallback: strategy.kind === 'fallback' || (strategy.kind === 'noExtractorArgs' && strategy.usedExtractorFallback === true)
 				})
 				return
 			}
-			finish({kind: 'exit-error', exitCode: code ?? -1, errorKind: classifyYtDlpStderr(stderr).kind, rawError: extractLastError(stderr), stdout, stderr})
+			finish({kind: 'exit-error', exitCode: code ?? -1, errorKind: classifyYtDlpStderr(streams.stderr).kind, rawError: extractLastError(streams.stderr), stdout: streams.stdout, stderr: streams.stderr})
 		})
 	})
 }

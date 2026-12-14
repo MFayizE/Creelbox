@@ -53,7 +53,6 @@ function ExploreBrowser({onEditProfile, onNewProfile, onManageProfiles}: Explore
 	const searchEngine = useAppStore(s => exploreSearchEngineOf(s.settings?.common ?? {}))
 	// Until main reports the view, the shield follows the setting (on unless turned off).
 	const state = view ?? (adBlockOn ? NO_PAGE_AD_BLOCK_ON : NO_PAGE)
-	const pointerEntries = useAppStore(s => s.explorePointerEntries)
 	const profilesPrefs = useAppStore(s => s.settings?.profiles)
 	const setActiveDownloadProfile = useAppStore(s => s.setActiveDownloadProfile)
 	const setExploreAdBlock = useAppStore(s => s.setExploreAdBlock)
@@ -127,7 +126,6 @@ function ExploreBrowser({onEditProfile, onNewProfile, onManageProfiles}: Explore
 		<div className="@container flex min-h-0 flex-1 flex-col" data-testid="explore-tab">
 			<ExploreToolbar
 				state={state}
-				pointerEntries={pointerEntries}
 				grabbable={isExploreGrabbable(state.url)}
 				listKind={videoListKind(state.url)}
 				profiles={profiles}

@@ -222,6 +222,24 @@ function mapProbeAttempt(attempt: ProbeAttemptResult, url: string, logContext: R
 	return {kind: 'video', result, video: info, final}
 }
 
+function safeHttpUrl(value: string): string | null {
+	try {
+		const parsed = new URL(value)
+		return parsed.protocol === 'http:' || parsed.protocol === 'https:' ? parsed.toString() : null
+	} catch {
+		return null
+	}
+}
+
+function safeUrlForLog(value: string): string {
+	try {
+		const parsed = new URL(value)
+		return `${parsed.origin}${parsed.pathname}`
+	} catch {
+		return '<invalid-url>'
+	}
+}
+
 export class ProbeService extends EventEmitter {
 	// The unkeyed (wizard) probes' controllers, so cancelInFlight() can abort
 	// them all at once. probe() registers + deregisters its controller.
@@ -563,9 +581,14 @@ export class ProbeService extends EventEmitter {
 			if (!isUrlRedirect(info)) return attempt
 			const next = info.url
 			if (!next || next === currentUrl) return attempt
-			logger.info('Probe redirect', {from: currentUrl, to: next, depth, playlistMode, playlistScope: playlistScopeRequestForLog(playlistScope)})
-			if (as.restart && requestSiteFor(next) !== requestSiteFor(currentUrl)) as.identity = as.restart(next)
-			currentUrl = next
+			const safeNext = safeHttpUrl(next)
+			if (!safeNext) {
+				logger.warn('Probe redirect blocked — non-http(s) target', {from: safeUrlForLog(currentUrl), depth})
+				return attempt
+			}
+			logger.info('Probe redirect', {from: safeUrlForLog(currentUrl), to: safeUrlForLog(safeNext), depth, playlistMode, playlistScope: playlistScopeRequestForLog(playlistScope)})
+			if (as.restart && requestSiteFor(safeNext) !== requestSiteFor(currentUrl)) as.identity = as.restart(safeNext)
+			currentUrl = safeNext
 		}
 		// Fell through both attempts; return whatever we got — caller surfaces as
 		// 'redirected too many times' if still a url_redirect.
@@ -578,10 +601,10 @@ export class ProbeService extends EventEmitter {
 		// next attempt often succeeds (observed repeatedly on throttled routes).
 		// Exactly one retry — a second timeout is reported as the failure.
 		if (initial.kind === 'failure' && isProbeTimeoutFailure(initial) && !signal.aborted) {
-			logger.info('Probe timed out — retrying once', {url, playlistMode, playlistScope: playlistScopeRequestForLog(playlistScope)})
+			logger.info('Probe timed out — retrying once', {url: safeUrlForLog(url), playlistMode, playlistScope: playlistScopeRequestForLog(playlistScope)})
 			const retry = await this.runProbeAttempt(url, 'retry', playlistMode, playlistScope, signal, as, timeoutMs)
 			if (retry.kind === 'failure') {
-				logger.info('Probe timeout retry failed; reporting failure', {url, playlistMode, playlistScope: playlistScopeRequestForLog(playlistScope)})
+				logger.info('Probe timeout retry failed; reporting failure', {url: safeUrlForLog(url), playlistMode, playlistScope: playlistScopeRequestForLog(playlistScope)})
 				return retry
 			}
 			initial = retry

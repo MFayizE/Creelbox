@@ -31,7 +31,7 @@ describe('DownloadProfilesHome action rows', () => {
 		expect(deck).toHaveClass('items-center')
 		// One column down the middle: the deck is read at one width whatever the
 		// window does, and every row in it shares that width.
-		expect(deck.firstElementChild).toHaveClass('max-w-[52.5rem]')
+		expect(deck.firstElementChild).toHaveClass('max-w-210')
 	})
 
 	it('keeps static supported-site proof out of the main URL workflow', () => {

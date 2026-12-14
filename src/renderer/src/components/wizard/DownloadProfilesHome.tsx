@@ -1,6 +1,6 @@
 import {useState, type ReactNode} from 'react'
-import {DownloadProfilesSettingsTab} from './DownloadProfilesSettingsTab.js'
-import {ProfilesManageTab} from './DownloadProfilesManageTab.js'
+import {Suspense} from 'react'
+import {resolveHomeTabComponents} from './homeTabsLazy.js'
 import {IncompleteCookiesConfigDialog} from './IncompleteCookiesConfigDialog.js'
 import {useAppStore} from '../../store/useAppStore.js'
 import {useTranslation} from 'react-i18next'
@@ -12,10 +12,8 @@ import {useDownloadHomeView, type DownloadHomeView} from '../../store/downloadHo
 import {Button} from '../ui/button.js'
 import {Tabs, TabsContent} from '../ui/tabs.js'
 import {UrlStreamDeck} from './UrlStreamDeck.js'
-import {QueueManagerTab} from '../queue/QueueManagerTab.js'
 import {QueueTopActions} from '../queue/QueueTopActions.js'
 import {QueueTransferPill} from '../queue/QueueTransferPill.js'
-import {ExploreTab} from '../explore/ExploreTab.js'
 import {ExploreTabStrip} from '../explore/ExploreTabStrip.js'
 import {resolveExploreTabsState, sendExploreTabCommand} from '../explore/exploreTabs.js'
 import {isProfilesTab, selectProfilesTab, useProfilesTabRoute, useQueueTabSummary, type ProfilesTab} from './homeTabRoute.js'
@@ -63,6 +61,8 @@ export function DownloadProfilesHome(): ReactNode {
 	const activateProfile = (profile: DownloadProfile): void => {
 		void setActiveDownloadProfile(downloadProfileRefFor(profile, profilesPrefs))
 	}
+
+	const {ActiveExploreTab, ActiveQueueManagerTab, ActiveProfilesManageTab, ActiveSettingsTab} = resolveHomeTabComponents()
 
 	function handleTabChange(value: unknown): void {
 		if (!isProfilesTab(value)) return
@@ -120,31 +120,39 @@ export function DownloadProfilesHome(): ReactNode {
 
 						{exploreEnabled ? (
 							<TabsContent value="explore" className="flex min-h-0 flex-col">
-								<ExploreTab onEditProfile={openEditor} onNewProfile={() => openEditor(null)} onManageProfiles={manageProfiles} />
+								<Suspense fallback={null}>
+									<ActiveExploreTab onEditProfile={openEditor} onNewProfile={() => openEditor(null)} onManageProfiles={manageProfiles} />
+								</Suspense>
 							</TabsContent>
 						) : null}
 
 						<TabsContent value="queue" className="flex min-h-0 flex-col">
-							<QueueManagerTab />
+							<Suspense fallback={null}>
+								<ActiveQueueManagerTab />
+							</Suspense>
 						</TabsContent>
 
 						<TabsContent value="profiles">
-							<ProfilesManageTab
-								onReorderPinned={pins.reorder}
-								onPreviewUrl={() => selectProfilesTab('download')}
-								activeProfile={activeProfile}
-								onEdit={openEditor}
-								onMove={(id, targetId) => void moveDownloadProfile(id, targetId)}
-								onPick={activateProfile}
-								onRemove={profile => void removeDownloadProfile(profile.id)}
-								onToggleEnabled={(id, enabled) => void setDownloadProfileEnabled(id, enabled)}
-								onTogglePinned={pins.toggle}
-								profiles={profiles}
-								profilesPrefs={profilesPrefs}
-							/>
+							<Suspense fallback={null}>
+								<ActiveProfilesManageTab
+									onReorderPinned={pins.reorder}
+									onPreviewUrl={() => selectProfilesTab('download')}
+									activeProfile={activeProfile}
+									onEdit={openEditor}
+									onMove={(id, targetId) => void moveDownloadProfile(id, targetId)}
+									onPick={activateProfile}
+									onRemove={profile => void removeDownloadProfile(profile.id)}
+									onToggleEnabled={(id, enabled) => void setDownloadProfileEnabled(id, enabled)}
+									onTogglePinned={pins.toggle}
+									profiles={profiles}
+									profilesPrefs={profilesPrefs}
+								/>
+							</Suspense>
 						</TabsContent>
 						<TabsContent value="settings" className="flex min-h-0 flex-col">
-							<DownloadProfilesSettingsTab />
+							<Suspense fallback={null}>
+								<ActiveSettingsTab />
+							</Suspense>
 						</TabsContent>
 					</div>
 				</Tabs>

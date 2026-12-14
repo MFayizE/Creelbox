@@ -1,5 +1,6 @@
 import {act, fireEvent, screen, waitFor} from '@testing-library/react'
-import {beforeEach, describe, expect, it, vi} from 'vite-plus/test'
+import {beforeAll, beforeEach, describe, expect, it, vi} from 'vite-plus/test'
+import {preloadHomeTabs} from '@renderer/components/wizard/homeTabsLazy.js'
 import {useAppStore} from '@renderer/store/useAppStore.js'
 import {defaultAppSettings} from '@shared/constants.js'
 import {fail, ok} from '@shared/result.js'
@@ -38,6 +39,8 @@ function typeAndEnter(input: HTMLInputElement, text: string): void {
 	fireEvent.change(input, {target: {value: text}})
 	fireEvent.keyDown(input, {key: 'Enter'})
 }
+
+beforeAll(() => preloadHomeTabs())
 
 beforeEach(() => {
 	window.appApi = buildMockAppApi()

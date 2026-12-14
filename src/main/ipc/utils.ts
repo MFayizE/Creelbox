@@ -29,9 +29,22 @@ export function buildCommonPaths(): CommonPaths {
 	return {downloads: safeAppPath('downloads'), videos: safeAppPath('videos'), music: safeAppPath('music'), ...(isFlatpak ? {} : {desktop: safeAppPath('desktop'), documents: safeAppPath('documents'), pictures: safeAppPath('pictures'), home: safeAppPath('home')})}
 }
 
+export function isTrustedIpcSender(event: unknown): boolean {
+	if (!event || typeof event !== 'object' || !('sender' in event)) return true
+	const sender = (event as {sender?: {mainFrame?: unknown}}).sender
+	const senderFrame = (event as {senderFrame?: {url?: string} | null}).senderFrame
+	if (!sender || !senderFrame) return false
+	if (senderFrame !== sender.mainFrame) return false
+	const frameUrl = senderFrame.url ?? ''
+	return frameUrl === '' || frameUrl.startsWith('file://') || frameUrl.startsWith('http://127.0.0.1:') || frameUrl.startsWith('http://localhost:')
+}
+
 export function handle<T, R, E = AppError>(channel: string, schema: ZodType<T>, fn: (data: T) => Promise<Result<R, E>>): void {
 	ipcMain.removeHandler(channel)
-	ipcMain.handle(channel, async (_, payload: unknown) => {
+	ipcMain.handle(channel, async (event, payload: unknown) => {
+		if (!isTrustedIpcSender(event)) {
+			return toIpcFailure('Untrusted IPC sender')
+		}
 		const parsed = schema.safeParse(payload ?? {})
 		if (!parsed.success) {
 			return fail(zodToError(parsed.error.issues[0]?.message ?? `Invalid ${channel} payload`))
@@ -44,7 +57,14 @@ export function handle<T, R, E = AppError>(channel: string, schema: ZodType<T>, 
 	})
 }
 
-export function handleRaw(channel: string, listener: Parameters<typeof ipcMain.handle>[1]): void {
+export type RawIpcListener = (event: Electron.IpcMainInvokeEvent, ...args: unknown[]) => unknown
+
+export function handleRaw(channel: string, listener: RawIpcListener): void {
 	ipcMain.removeHandler(channel)
-	ipcMain.handle(channel, listener)
+	ipcMain.handle(channel, (event, ...args: unknown[]) => {
+		if (!isTrustedIpcSender(event)) {
+			return toIpcFailure('Untrusted IPC sender')
+		}
+		return listener(event, ...args)
+	})
 }

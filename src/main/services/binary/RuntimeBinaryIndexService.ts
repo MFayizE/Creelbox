@@ -57,6 +57,7 @@ export interface RuntimeBinaryIndexServiceOptions {
 	fetchText?: FetchText
 	upstream?: UpstreamYtDlpIndexSource
 	logger?: RuntimeBinaryIndexLogger
+	allowEnvOverrides?: boolean
 }
 
 function envUrl(name: string, fallback: string): string | null {
@@ -123,12 +124,13 @@ export class RuntimeBinaryIndexService implements RuntimeBinaryIndexProvider {
 	private lastSource: BinaryManifestSource | null = null
 
 	constructor(userDataPath: string, options: RuntimeBinaryIndexServiceOptions = {}) {
+		const allowEnv = options.allowEnvOverrides ?? true
 		this.manifestDir = path.join(userDataPath, 'runtime-cache', 'manifests')
-		this.localIndexPath = options.localIndexPath === undefined ? envPath('CREELBOX_RUNTIME_INDEX_FILE') : options.localIndexPath
-		this.localSignaturePath = options.localSignaturePath === undefined ? envPath('CREELBOX_RUNTIME_INDEX_SIG_FILE') : options.localSignaturePath
-		this.localPublicKeyPath = options.localPublicKeyPath === undefined ? envPath('CREELBOX_RUNTIME_INDEX_PUBLIC_KEY_FILE') : options.localPublicKeyPath
-		this.remoteIndexUrl = options.remoteIndexUrl === undefined ? envUrl('CREELBOX_RUNTIME_INDEX_URL', RUNTIME_BINARY_INDEX_URL) : options.remoteIndexUrl
-		this.remoteSignatureUrl = options.remoteSignatureUrl === undefined ? envUrl('CREELBOX_RUNTIME_INDEX_SIG_URL', RUNTIME_BINARY_INDEX_SIGNATURE_URL) : options.remoteSignatureUrl
+		this.localIndexPath = options.localIndexPath === undefined ? (allowEnv ? envPath('CREELBOX_RUNTIME_INDEX_FILE') : null) : options.localIndexPath
+		this.localSignaturePath = options.localSignaturePath === undefined ? (allowEnv ? envPath('CREELBOX_RUNTIME_INDEX_SIG_FILE') : null) : options.localSignaturePath
+		this.localPublicKeyPath = options.localPublicKeyPath === undefined ? (allowEnv ? envPath('CREELBOX_RUNTIME_INDEX_PUBLIC_KEY_FILE') : null) : options.localPublicKeyPath
+		this.remoteIndexUrl = options.remoteIndexUrl === undefined ? (allowEnv ? envUrl('CREELBOX_RUNTIME_INDEX_URL', RUNTIME_BINARY_INDEX_URL) : RUNTIME_BINARY_INDEX_URL) : options.remoteIndexUrl
+		this.remoteSignatureUrl = options.remoteSignatureUrl === undefined ? (allowEnv ? envUrl('CREELBOX_RUNTIME_INDEX_SIG_URL', RUNTIME_BINARY_INDEX_SIGNATURE_URL) : RUNTIME_BINARY_INDEX_SIGNATURE_URL) : options.remoteSignatureUrl
 		this.publicKeyPem = options.publicKeyPem ?? RUNTIME_BINARY_INDEX_PUBLIC_KEY_PEM
 		this.bundledIndex = options.bundledIndex ?? BUNDLED_RUNTIME_BINARY_INDEX
 		this.fetchText = options.fetchText ?? downloadText
@@ -268,7 +270,8 @@ export class RuntimeBinaryIndexService implements RuntimeBinaryIndexProvider {
 		await fsPromises.mkdir(this.manifestDir, {recursive: true})
 		const jsonPath = path.join(this.manifestDir, RUNTIME_BINARY_INDEX_FILE_NAME)
 		const sigPath = path.join(this.manifestDir, RUNTIME_BINARY_INDEX_SIGNATURE_FILE_NAME)
-		await Promise.all([fsPromises.writeFile(`${jsonPath}.tmp`, raw), fsPromises.writeFile(`${sigPath}.tmp`, signature)])
-		await Promise.all([fsPromises.rename(`${jsonPath}.tmp`, jsonPath), fsPromises.rename(`${sigPath}.tmp`, sigPath)])
+		const suffix = `.${process.pid}.tmp`
+		await Promise.all([fsPromises.writeFile(`${jsonPath}${suffix}`, raw), fsPromises.writeFile(`${sigPath}${suffix}`, signature)])
+		await Promise.all([fsPromises.rename(`${jsonPath}${suffix}`, jsonPath), fsPromises.rename(`${sigPath}${suffix}`, sigPath)])
 	}
 }

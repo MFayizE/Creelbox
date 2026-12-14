@@ -60,7 +60,7 @@ export function ExploreSniffer({sniff, profileName, onClose, onToggle, onDownloa
 								>
 									{taken ? <Check aria-hidden className="size-3" /> : null}
 								</Button>
-								{item.thumbnail ? <img src={item.thumbnail} alt="" className="h-10 w-16 shrink-0 rounded-deck-inner object-cover" /> : <span className="h-10 w-16 shrink-0 rounded-deck-inner bg-muted" aria-hidden />}
+								{item.thumbnail ? <img src={item.thumbnail} alt="" referrerPolicy="no-referrer" className="h-10 w-16 shrink-0 rounded-deck-inner object-cover" /> : <span className="h-10 w-16 shrink-0 rounded-deck-inner bg-muted" aria-hidden />}
 								<span className="min-w-0 flex-1">
 									<span className="block truncate text-deck-meta font-bold">{item.title}</span>
 									{item.durationSeconds === null ? null : <span className="block font-mono text-deck-micro text-subtle-foreground">{formatDuration(item.durationSeconds)}</span>}

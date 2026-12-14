@@ -23,7 +23,7 @@ export function SubtitleLanguagePicker({id, value, onValueChange, invalid = fals
 
 	// Ranked by the catalog rather than the combobox's substring filter, so `he`
 	// finds Hebrew (`iw`) and exact codes outrank name matches.
-	const items = subtitleLanguageChoices(options, query)
+	const items = useMemo(() => subtitleLanguageChoices(options, query), [options, query])
 	const labelFor = (code: string): string => optionsByCode.get(code)?.label ?? code
 
 	return (

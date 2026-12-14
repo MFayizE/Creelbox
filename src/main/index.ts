@@ -5,7 +5,7 @@ import {app, BrowserWindow, clipboard, dialog, Menu, nativeTheme, powerMonitor, 
 import log from 'electron-log/main.js'
 import {IPC_CHANNELS} from '@shared/ipc.js'
 import {TrayManager} from '@main/services/TrayManager.js'
-import {mainT} from '@main/i18n.js'
+import {ensureMainLocale, mainT} from '@main/i18n.js'
 import {installAppMenu} from '@main/installAppMenu.js'
 import {pickLanguage, pickSystemLanguage} from '@shared/i18n/language.js'
 import type {SupportedLang} from '@shared/i18n/types.js'
@@ -36,6 +36,7 @@ import {LaunchGate} from '@main/services/LaunchGate.js'
 import {createExploreSignIns} from '@main/services/exploreSignIns.js'
 import {QueueService} from '@main/services/QueueService.js'
 import {ProbeService} from '@main/services/ProbeService.js'
+import {defaultVhxTitleFetcher} from '@main/services/vhxTitleRecovery.js'
 import {fetchHeadLength, lookUpMissingSizes} from '@main/services/formatSizeLookup.js'
 import {nonEmpty} from '@shared/format.js'
 import type {YtDlpFormat} from 'yt-dlp-bridge/info'
@@ -298,12 +299,12 @@ if (hasSingleInstanceLock) {
 		// locales it ships, so km, my, uz, ps and om all read as en-US.
 		const systemLanguage = pickSystemLanguage(app.getPreferredSystemLanguages())
 		const languageRef: {current: SupportedLang} = {current: pickLanguage(initialSettings.common.language ?? systemLanguage)}
+		const mainLocaleReady = ensureMainLocale(languageRef.current)
 		const recentJobsStore = new RecentJobsStore(userDataPath)
 		const queueStore = new QueueStore(userDataPath, {playlistLoadLimit: () => resolvePlaylistProbeLimit(settingsStore.getSync().common)})
 		const playlistManifestStore = new PlaylistManifestStore(userDataPath)
 		const probeInfoJsonCache = new ProbeInfoJsonCache(userDataPath)
-		await probeInfoJsonCache.sweepExpired()
-		const binaryManager = new BinaryManager(userDataPath, {overridesProvider: () => settingsStore.getSync().common.binaryOverrides})
+		const binaryManager = new BinaryManager(userDataPath, {overridesProvider: () => settingsStore.getSync().common.binaryOverrides, allowRuntimeIndexEnvOverrides: !app.isPackaged || e2eMode.enabled})
 
 		// Packaged runtime smoke mode — exercises Electron-as-Node and managed
 		// yt-dlp before any renderer window or queue lifecycle can interfere.
@@ -355,9 +356,19 @@ if (hasSingleInstanceLock) {
 		// Sizes a site leaves out come from one HEAD request per file. Not through a
 		// proxy (these requests would bypass it) and not under the E2E harness.
 		const formatSizes = isMockBackend || e2eMode.enabled ? undefined : (formats: readonly YtDlpFormat[], signal: AbortSignal) => (nonEmpty(settingsStore.getSync().common.proxyUrl?.trim()) ? Promise.resolve(new Map<string, number>()) : lookUpMissingSizes(formats, fetchHeadLength, signal))
+		const vhxTitleFetcher = isMockBackend || e2eMode.enabled ? undefined : (url: string, signal: AbortSignal) => (nonEmpty(settingsStore.getSync().common.proxyUrl?.trim()) ? Promise.resolve(null) : defaultVhxTitleFetcher(url, signal))
 		// How many probes run at once: background ones wait their turn and wait out their site's cooldown.
 		const probeSlots = new ProbeSlots({backgroundLimit: initialSettings.common.concurrentProbes ?? DEFAULT_CONCURRENT_PROBES, cooldown: launchGate})
-		const probeService = new ProbeService(ytDlp, isMockBackend, probeInfoJsonCache, {exploreGate, exploreSession, slots: probeSlots, listingCharges: launchGate, startIdentity: signIns.decideStart, signInEvidence: signIns.recordEvidence, ...(formatSizes ? {formatSizes} : {})})
+		const probeService = new ProbeService(ytDlp, isMockBackend, probeInfoJsonCache, {
+			exploreGate,
+			exploreSession,
+			slots: probeSlots,
+			listingCharges: launchGate,
+			startIdentity: signIns.decideStart,
+			signInEvidence: signIns.recordEvidence,
+			...(formatSizes ? {formatSizes} : {}),
+			...(vhxTitleFetcher ? {vhxTitleFetcher} : {})
+		})
 		const queueService = new QueueService(queueStore, downloadService, undefined, undefined, {manifestStore: playlistManifestStore, writeM3u: writePlaylistM3u}, probeInfoJsonCache, launchGate, {decide: signIns.decideStart, onChange: listener => void signIns.onStartChange(listener)})
 		// Apply the persisted concurrency before init() runs its boot-time spawn
 		// pass, so a restart honors the user's limit instead of falling back to
@@ -388,8 +399,8 @@ if (hasSingleInstanceLock) {
 			return
 		}
 
-		await settingsStore.recordLaunch()
 		const collectorUrl = heartbeatUrl({isPackaged: app.isPackaged, isDev, envUrl: process.env.CREELBOX_HEARTBEAT_URL})
+		let startHeartbeat: (() => void) | undefined
 		if (collectorUrl && !e2eMode.disableAnalytics) {
 			const installChannel = detectInstallChannel(app.getName())
 			const heartbeat = createHeartbeat({
@@ -411,9 +422,11 @@ if (hasSingleInstanceLock) {
 				onError: error => log.warn('Heartbeat skipped for today', {error: error instanceof Error ? error.message : String(error)}),
 				onSent: sent => log.info('Heartbeat sent', sent)
 			})
-			void heartbeat.maybeSend()
-			// Hourly re-check: a session left running in the tray is counted on each new UTC day.
-			setInterval(() => void heartbeat.maybeSend(), HEARTBEAT_CHECK_INTERVAL_MS).unref()
+			startHeartbeat = () => {
+				void heartbeat.maybeSend()
+				// Hourly re-check: a session left running in the tray is counted on each new UTC day.
+				setInterval(() => void heartbeat.maybeSend(), HEARTBEAT_CHECK_INTERVAL_MS).unref()
+			}
 		}
 		const warmupCollectorUrl = e2eMode.disableAnalytics ? undefined : warmupReportCollector(collectorUrl)
 		const warmupReporter = warmupCollectorUrl
@@ -667,6 +680,7 @@ if (hasSingleInstanceLock) {
 		mainWindow.on('query-session-end', () => quitGate.sessionEnding())
 		mainWindow.on('session-end', () => quitGate.sessionEnding())
 
+		await mainLocaleReady
 		const appMenu = installAppMenu({settingsStore, languageRef, getWindow: () => mainWindow})
 
 		registerIpcHandlers({
@@ -693,6 +707,11 @@ if (hasSingleInstanceLock) {
 		if (!e2eMode.disableUpdater) {
 			registerUpdaterHandlers(mainWindow, quitGate)
 		}
+
+		// Non-critical startup housekeeping runs after the window exists and IPC is live.
+		void probeInfoJsonCache.sweepExpired().catch(err => log.warn('Probe info cache sweep failed', {error: err instanceof Error ? err.message : String(err)}))
+		void settingsStore.recordLaunch().catch(err => log.warn('Launch timestamp update failed', {error: err instanceof Error ? err.message : String(err)}))
+		startHeartbeat?.()
 
 		// Agent control (release flag agentControl): the local socket creelbox-mcp drives the app through.
 		// Building the store and cipher touches nothing; with the flag off neither is used.

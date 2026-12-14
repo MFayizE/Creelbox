@@ -78,8 +78,7 @@ export class QueueTransferBridge {
 			this.stop()
 			return
 		}
-		const byJobId = new Map(this.queueService.snapshot().flatMap(item => (item.lastJobId ? [[item.lastJobId, item] as const] : [])))
-		const items = this.samples.collect(Date.now(), jobId => byJobId.get(jobId) ?? null)
+		const items = this.samples.collect(Date.now(), jobId => this.queueService.findByJobId(jobId) ?? null)
 		const empty = Object.keys(items).length === 0
 		// Nothing to report and nothing on screen to clear: go quiet without
 		// putting an empty payload on the wire.

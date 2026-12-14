@@ -6,10 +6,6 @@
 @import '@fontsource/inter-tight/800.css';
 @import '@fontsource/jetbrains-mono/400.css';
 @import '@fontsource/jetbrains-mono/500.css';
-@import '@fontsource/noto-sans-khmer/400.css';
-@import '@fontsource/noto-sans-khmer/500.css';
-@import '@fontsource/noto-sans-khmer/600.css';
-@import '@fontsource/noto-sans-khmer/700.css';
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
 /* The look (DESIGN.md §8): one stylesheet, holding the token contract for light
@@ -478,6 +474,11 @@ body {
    group existed, and making the group's padding and dividers theirs is what
    lets the two live together without rewriting every setting. */
 /* Search hides what it does not match, rows and whole groups alike. */
+.settings-group:not([data-filtered-out]) {
+	content-visibility: auto;
+	contain-intrinsic-size: auto 220px;
+}
+
 .settings-group-rows > [data-filtered-out],
 .settings-group[data-filtered-out] {
 	display: none;
@@ -692,11 +693,9 @@ body {
 @keyframes queue-tab-working-pulse {
 	0%,
 	100% {
-		filter: saturate(1);
-		opacity: 0.7;
+		opacity: 0.55;
 	}
 	50% {
-		filter: saturate(1.35);
 		opacity: 1;
 	}
 }
@@ -946,30 +945,41 @@ tbody:has(> .queue-manager-row-selected) > .queue-row-continuation {
 /* ── Thumbnail shimmer ─────────────────────────────────── */
 @keyframes shimmer {
 	0% {
-		background-position: -200% 0;
+		transform: translateX(-100%);
 	}
 	100% {
-		background-position: 200% 0;
+		transform: translateX(100%);
 	}
 }
 .thumb-shimmer {
-	background: linear-gradient(90deg, var(--muted) 25%, var(--secondary) 50%, var(--muted) 75%);
-	background-size: 200% 100%;
+	position: relative;
+	overflow: hidden;
+	background: var(--muted);
+}
+.thumb-shimmer::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(90deg, transparent, var(--secondary), transparent);
 	animation: shimmer 1.4s ease infinite;
+	will-change: transform;
 }
 
 /* ── Error icon pulse ──────────────────────────────────── */
 @keyframes pulse-danger {
 	0%,
 	100% {
-		box-shadow: 0 0 0 0 var(--color-status-error-glow);
+		transform: scale(1);
+		opacity: 0.85;
 	}
 	50% {
-		box-shadow: 0 0 0 6px hsl(349 100% 61% / 0);
+		transform: scale(1.06);
+		opacity: 1;
 	}
 }
 .error-icon-pulse {
 	animation: pulse-danger 2s ease infinite;
+	will-change: transform, opacity;
 }
 
 /* ── Progress bar glow ─────────────────────────────────── */
@@ -1238,13 +1248,14 @@ tbody:has(> .queue-manager-row-selected) > .queue-row-continuation {
 @keyframes feedback-btn-pulse {
 	0%,
 	100% {
-		color: var(--muted-foreground);
+		opacity: 0.55;
 	}
 	50% {
-		color: var(--brand);
+		opacity: 1;
 	}
 }
 .feedback-btn-nudging {
+	color: var(--brand);
 	animation: feedback-btn-pulse 1.4s ease-in-out infinite;
 }
 

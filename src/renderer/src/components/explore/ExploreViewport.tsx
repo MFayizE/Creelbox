@@ -13,8 +13,35 @@ import {afterNextPaint, captureExploreView, decodeSnapshot} from './exploreSnaps
 // dynamic import keeps the dev chunk out of production builds.
 const ExploreMockPage = import.meta.env.MODE === 'browser-mock' ? lazy(() => import('../../dev/ExploreMockPage.js').then(module => ({default: module.ExploreMockPage}))) : null
 
+const OVERLAY_OR_TOAST_SELECTOR = '[data-sonner-toast], [data-sonner-toaster], [role="dialog"], [role="alertdialog"], [role="listbox"], [role="menu"], .splash-overlay, .tally-popup'
+
+function mutationAffectsOverlayOrBounds(mutation: MutationRecord, placeholder: HTMLElement | null): boolean {
+	if (mutation.type === 'attributes') {
+		return mutation.target instanceof Element && (mutation.target.matches(OVERLAY_OR_TOAST_SELECTOR) || mutation.target.querySelector(OVERLAY_OR_TOAST_SELECTOR) !== null || mutation.target.contains(placeholder))
+	}
+	if (mutation.target === document.body) return true
+	if (mutation.target instanceof Element && (mutation.target.matches(OVERLAY_OR_TOAST_SELECTOR) || mutation.target.contains(placeholder))) {
+		return true
+	}
+	for (const nodes of [mutation.addedNodes, mutation.removedNodes]) {
+		for (const node of nodes) {
+			if (node instanceof Element && (node.matches(OVERLAY_OR_TOAST_SELECTOR) || node.querySelector(OVERLAY_OR_TOAST_SELECTOR) !== null)) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
 function subscribeOverlays(onChange: () => void): () => void {
-	const observer = new MutationObserver(onChange)
+	const observer = new MutationObserver(mutations => {
+		for (const mutation of mutations) {
+			if (mutationAffectsOverlayOrBounds(mutation, null)) {
+				onChange()
+				return
+			}
+		}
+	})
 	observer.observe(document.body, {subtree: true, childList: true, attributes: true, attributeFilter: ['role', 'hidden']})
 	return () => observer.disconnect()
 }
@@ -82,8 +109,15 @@ export function ExploreViewport({error, onRetry, onOpenSettings}: ExploreViewpor
 
 	useEffect(() => {
 		const element = placeholderRef.current
-		// Any DOM change can add or retire a toast, or move the placeholder without resizing it.
-		const mutations = new MutationObserver(scheduleBounds)
+		// React only to overlay/toast changes or ancestor container changes affecting placeholder bounds.
+		const mutations = new MutationObserver(records => {
+			for (const mutation of records) {
+				if (mutationAffectsOverlayOrBounds(mutation, placeholderRef.current)) {
+					scheduleBounds()
+					return
+				}
+			}
+		})
 		mutations.observe(document.body, {subtree: true, childList: true, attributes: true, attributeFilter: ['role', 'hidden', 'data-visible', 'data-removed', 'data-mounted', 'data-expanded']})
 		const resize = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(scheduleBounds)
 		if (element) resize?.observe(element)

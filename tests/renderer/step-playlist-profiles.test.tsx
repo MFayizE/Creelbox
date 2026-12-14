@@ -402,6 +402,7 @@ describe('StepPlaylistProfiles', () => {
 			renderStep()
 			editFromRowMenu('b', 'Archive 4K')
 			await screen.findByTestId('profiles-editor-dialog')
+			fireEvent.click(screen.getByTestId('profiles-editor-tab-save'))
 			expect(screen.getByRole('button', {name: 'Change global destination'})).not.toHaveAttribute('aria-disabled', 'true')
 		})
 

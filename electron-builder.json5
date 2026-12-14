@@ -10,7 +10,12 @@
     "artifactName": "${productName}-linux-x64.${ext}"
   },
   "electronFuses": {
-    "runAsNode": true
+    "runAsNode": true,
+    "enableNodeCliInspectArguments": false,
+    "enableNodeOptionsEnvironmentVariable": false,
+    "onlyLoadAppFromAsar": true,
+    "enableEmbeddedAsarIntegrityValidation": true,
+    "enableCookieEncryption": true
   },
   "directories": {
     "output": "dist",

@@ -12,6 +12,7 @@ import {ButtonGroup} from '../ui/button-group.js'
 import {Popover, PopoverTrigger} from '../ui/popover.js'
 import {Hint} from '../shared/Hint.js'
 import {NativeViewPointerEntries} from '../shared/nativeViewPointerEntries.js'
+import {useAppStore} from '../../store/useAppStore.js'
 import {Spinner} from '../ui/spinner.js'
 import {Toggle} from '../ui/toggle.js'
 import {ExploreAddressBar} from './ExploreAddressBar.js'
@@ -28,8 +29,9 @@ export interface ExploreProfileMenuActions {
 
 interface ExploreToolbarProps {
 	state: ExploreViewState
-	// How many times the pointer entered the native view (main reports each entry).
-	pointerEntries: number
+	// Optional override for tests; production subscribes directly inside the toolbar
+	// so pointer-entry increments never re-render the parent Explore tab or viewport.
+	pointerEntries?: number
 	grabbable: boolean
 	// The kind of list the page's link names beside its video; null for a plain link.
 	listKind: ListKind | null
@@ -180,6 +182,8 @@ export function ExploreToolbar({
 	onToggleCompact
 }: ExploreToolbarProps): ReactNode {
 	const {t} = useTranslation()
+	const storePointerEntries = useAppStore(s => s.explorePointerEntries)
+	const resolvedPointerEntries = pointerEntries ?? storePointerEntries
 	const nameOf = useProfileDisplayName()
 	const [menuOpen, setMenuOpen] = useState(false)
 	const {activeProfile, ActiveIcon} = profiles
@@ -197,7 +201,7 @@ export function ExploreToolbar({
 	const iconsOnly = compact && listKind !== null
 	const interactiveHint = t('explore.toolbar.interactiveHint')
 	return (
-		<NativeViewPointerEntries value={pointerEntries}>
+		<NativeViewPointerEntries value={resolvedPointerEntries}>
 			{/* Unified omnibar + contextual download dock matching the browser toolbar layout. */}
 			<div role="toolbar" aria-label={t('explore.toolbar.aria')} className="flex min-w-0 flex-wrap items-center gap-2 border-b border-border bg-card px-3 py-2 @4xl:flex-nowrap" data-testid="explore-toolbar">
 				<div className="flex min-w-0 flex-1 basis-full items-center gap-1.5 @4xl:basis-0" data-testid="explore-address-row">

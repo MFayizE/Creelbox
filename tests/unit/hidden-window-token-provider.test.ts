@@ -142,14 +142,14 @@ describe('HiddenWindowTokenProvider proxy', () => {
 		expect(partitionSession.setProxy).toHaveBeenCalledWith({mode: 'system'})
 	})
 
-	it('falls back to the system proxy and says so when the setting is unusable', async () => {
+	it('fails closed when the proxy setting is unusable', async () => {
 		const provider = new HiddenWindowTokenProvider(() => 'ftp://proxy.example:21')
 		provider.acquireWindow()
 
-		await provider.ensureReady()
+		await expect(provider.ensureReady()).rejects.toThrow(/usable proxy/i)
 
-		expect(partitionSession.setProxy).toHaveBeenCalledWith({mode: 'system'})
-		expect(log.warn).toHaveBeenCalledWith('PoT scrape: proxy setting is not a usable proxy URL — using the system proxy')
+		expect(partitionSession.setProxy).toHaveBeenCalledWith({mode: 'fixed_servers', proxyRules: 'http=127.0.0.1:0;https=127.0.0.1:0'})
+		expect(log.warn).toHaveBeenCalledWith('PoT scrape: proxy setting is not a usable proxy URL — failing closed')
 	})
 
 	it('reloads the page through the new proxy after the setting changes', async () => {

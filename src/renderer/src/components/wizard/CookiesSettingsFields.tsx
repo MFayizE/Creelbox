@@ -10,6 +10,7 @@ import {knownSiteSignIn, siteKeyLabel} from '@shared/sites/siteKeys.js'
 import {exploreSignInSiteFor} from '../../store/exploreSignInSite.js'
 import {useAppStore} from '../../store/useAppStore.js'
 import {Alert, AlertDescription, AlertTitle} from '../ui/alert.js'
+import {Badge} from '../ui/badge.js'
 import {Button} from '../ui/button.js'
 import {Field, FieldContent, FieldDescription, FieldLabel, FieldTitle} from '../ui/field.js'
 import {InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput} from '../ui/input-group.js'
@@ -69,7 +70,9 @@ function CookiesSourceField({cookiesMode}: {cookiesMode: CookiesMode}): ReactNod
 			>
 				<ToggleGroupItem value="explore" className="gap-1.5 border-0 px-2.5 font-bold">
 					{t('wizard.url.cookies.sourceExplore')}
-					<span className="rounded-full bg-primary px-1.5 py-0.5 text-label font-extrabold text-primary-foreground">{t('wizard.url.cookies.recommended')}</span>
+					<Badge size="sm" className="h-auto py-0.5 text-label font-extrabold">
+						{t('wizard.url.cookies.recommended')}
+					</Badge>
 				</ToggleGroupItem>
 				<ToggleGroupItem value="off" className="border-0 px-2.5 font-bold">
 					{t('wizard.url.cookies.sourceOff')}

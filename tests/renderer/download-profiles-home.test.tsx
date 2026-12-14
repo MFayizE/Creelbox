@@ -1,5 +1,6 @@
 import {act, fireEvent, render, screen, waitFor, within} from '@testing-library/react'
-import {afterEach, beforeEach, describe, expect, it, vi} from 'vite-plus/test'
+import {afterEach, beforeAll, beforeEach, describe, expect, it, vi} from 'vite-plus/test'
+import {preloadHomeTabs} from '@renderer/components/wizard/homeTabsLazy.js'
 import {DownloadProfilesSettingsTab} from '@renderer/components/wizard/DownloadProfilesSettingsTab.js'
 import {useAppStore} from '@renderer/store/useAppStore.js'
 import {i18next} from '@shared/i18n/index.js'
@@ -36,6 +37,7 @@ function hover(element: HTMLElement): void {
 }
 
 describe('DownloadProfilesHome downloads tab', () => {
+	beforeAll(() => preloadHomeTabs())
 	beforeEach(() => {
 		window.appApi = buildMockAppApi()
 		window.history.replaceState(null, '', '#download')

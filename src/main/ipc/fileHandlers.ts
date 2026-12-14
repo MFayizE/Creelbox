@@ -57,6 +57,10 @@ export function registerFileHandlers(mainWindow: BrowserWindow, binaryManager: B
 		try {
 			const requestedPath = typeof payload === 'string' && payload.length > 0 ? payload : null
 			const target = requestedPath ?? app.getPath('downloads')
+			const stat = await fsPromises.stat(target).catch(() => null)
+			if (!stat?.isDirectory()) {
+				return toIpcFailure('Folder path does not exist or is not a directory')
+			}
 			const response = await shell.openPath(target)
 			if (response) return toIpcFailure(response)
 			return ok({opened: true})
@@ -67,10 +71,19 @@ export function registerFileHandlers(mainWindow: BrowserWindow, binaryManager: B
 
 	handleRaw(IPC_CHANNELS.shellOpenExternal, async (_, payload: unknown) => {
 		try {
-			if (typeof payload !== 'string' || !payload.startsWith('http')) {
+			if (typeof payload !== 'string') {
 				return toIpcFailure('Invalid URL for openExternal')
 			}
-			await shell.openExternal(payload)
+			let parsed: URL
+			try {
+				parsed = new URL(payload)
+			} catch {
+				return toIpcFailure('Invalid URL for openExternal')
+			}
+			if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+				return toIpcFailure('Invalid URL for openExternal')
+			}
+			await shell.openExternal(parsed.toString())
 			return ok({opened: true})
 		} catch (error) {
 			return toUnknownFailure(error)

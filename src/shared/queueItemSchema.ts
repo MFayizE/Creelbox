@@ -4,7 +4,7 @@
 
 import {z} from 'zod'
 import {intakeOriginSchema, pinnedDownloadProfileSchema} from './intake/intakeSchemas.js'
-import {QUEUE_STATUS, jobAuthSchema, probePlaylistModeSchema, quickProbeTakeSchema, queueArtifactKindSchema, queueChoiceSchema, queueItemStatusSchema, queueLaneSchema, statusKeySchema, ytDlpErrorKindSchema} from './schemas.js'
+import {QUEUE_STATUS, jobAuthSchema, probePlaylistModeSchema, quickProbeTakeSchema, queueArtifactKindSchema, queueChoiceSchema, queueItemStatusSchema, queueLaneSchema, statusKeySchema, webUrlSchema, ytDlpErrorKindSchema} from './schemas.js'
 import {authBasisSchema} from './signInSchemas.js'
 import {preparedJobSchema} from './preparedJob.js'
 
@@ -22,7 +22,7 @@ const queueArtifactSchema = z.object({id: z.string().min(1), kind: queueArtifact
 export const queueItemSchema = z
 	.object({
 		id: z.string(),
-		url: z.string(),
+		url: webUrlSchema,
 		title: z.string(),
 		// Fabricated flat-playlist row title (`Untitled · #N`) — see QueueItem.
 		titleIsPlaceholder: z.literal(true).optional(),

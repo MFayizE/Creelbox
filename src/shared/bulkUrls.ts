@@ -30,8 +30,9 @@ export interface BulkUrlParseResult {
 // link after it: one before a space, a closer or a separator ends the link
 // (`'https://a','title'`), and a possessive `'s` ending it is the sentence's.
 const URL_RE = /https?:\/\/(?:[^\s,;|<>"'`]|'(?=[^\s,;|<>"'`)\]])|[,;](?!\s*['"]?https?:\/\/))+/gi
-const TRAILING_PUNCTUATION_RE = /[)\].,;:']+$/
+const TRAILING_PUNCTUATION_CHARS = new Set([')', ']', '.', ',', ';', ':', "'"])
 const TRAILING_POSSESSIVE_RE = /'s$/i
+const MAX_BULK_URL_INPUT_CHARS = 512 * 1024
 // `!` and `?` end a sentence, but also a query value (`?token=abc!`).
 const TRAILING_SENTENCE_MARKS_RE = /[!?]+$/
 const OBVIOUS_NON_MEDIA_FILE_EXTENSIONS = new Set([
@@ -114,13 +115,17 @@ function isYouTubeIdLink(url: string): boolean {
 	}
 }
 
+function hasTrailingPunctuation(token: string): boolean {
+	return token.length > 0 && TRAILING_PUNCTUATION_CHARS.has(token[token.length - 1])
+}
+
 // A final `'s` is the sentence's possessive, except in a YouTube search's query
 // value (`?search_query=it's`).
 function trimPossessive(token: string): string {
 	const possessive = TRAILING_POSSESSIVE_RE.exec(token)
 	if (!possessive) return token
 	const rest = token.slice(0, possessive.index)
-	return isYouTubeSearchLink(rest) && endsInQueryValue(rest) && !TRAILING_PUNCTUATION_RE.test(rest) ? token : rest
+	return isYouTubeSearchLink(rest) && endsInQueryValue(rest) && !hasTrailingPunctuation(rest) ? token : rest
 }
 
 // A `!` or `?` run after a link is the sentence's, unless it ends a query value
@@ -130,7 +135,7 @@ function trimSentenceMarks(token: string): string {
 	const marks = TRAILING_SENTENCE_MARKS_RE.exec(token)
 	if (!marks) return token
 	const rest = token.slice(0, marks.index)
-	return endsInQueryValue(rest) && !TRAILING_PUNCTUATION_RE.test(rest) && !isYouTubeIdLink(rest) ? token : rest
+	return endsInQueryValue(rest) && !hasTrailingPunctuation(rest) && !isYouTubeIdLink(rest) ? token : rest
 }
 
 // An apostrophe ends a YouTube link other than a search. The whole token decides
@@ -140,10 +145,16 @@ function cutYouTubeAtApostrophe(token: string): string {
 	return apostrophe >= 0 && isYouTubeIdLink(token.slice(0, apostrophe)) && !isYouTubeSearchLink(token) ? token.slice(0, apostrophe) : token
 }
 
+function stripTrailingPunctuation(value: string): string {
+	let end = value.length
+	while (end > 0 && TRAILING_PUNCTUATION_CHARS.has(value[end - 1])) end--
+	return end === value.length ? value : value.slice(0, end)
+}
+
 function trimUrlToken(token: string): string {
 	let trimmed = cutYouTubeAtApostrophe(token)
 	for (;;) {
-		const next = trimSentenceMarks(trimPossessive(trimmed.replace(TRAILING_PUNCTUATION_RE, '')))
+		const next = trimSentenceMarks(trimPossessive(stripTrailingPunctuation(trimmed)))
 		if (next === trimmed) return trimmed
 		trimmed = next
 	}
@@ -185,6 +196,7 @@ export function deriveBulkUrlLabel(url: string): string | null {
 }
 
 export function parseBulkUrls(raw: string): BulkUrlParseResult {
+	const bounded = raw.length > MAX_BULK_URL_INPUT_CHARS ? raw.slice(0, MAX_BULK_URL_INPUT_CHARS) : raw
 	const accepted: BulkUrlAccepted[] = []
 	const rejected: BulkUrlRejected[] = []
 	const seen = new Set<string>()
@@ -193,7 +205,7 @@ export function parseBulkUrls(raw: string): BulkUrlParseResult {
 	let invalidCount = 0
 	let rejectedIndex = 0
 
-	for (const match of raw.matchAll(URL_RE)) {
+	for (const match of bounded.matchAll(URL_RE)) {
 		const cleaned = cleanUrl(trimUrlToken(match[0]))
 
 		if (!URL.canParse(cleaned)) {

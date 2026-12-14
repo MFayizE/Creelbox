@@ -62,7 +62,6 @@ export function UrlStreamDeck({view, onEditProfile, onManageProfiles, offeredLin
 	const peekUrl = useAppStore(state => state.peekUrl)
 	const clearUrlPeek = useAppStore(state => state.clearUrlPeek)
 	const startBulkUrls = useAppStore(state => state.startBulkUrls)
-	const queue = useAppStore(state => state.queue)
 	const clearCompleted = useAppStore(state => state.clearCompleted)
 	const autoDownload = useAppStore(state => state.settings?.common.clipboardAutoDownload ?? false)
 	const setClipboardAutoDownload = useAppStore(state => state.setClipboardAutoDownload)
@@ -108,12 +107,22 @@ export function UrlStreamDeck({view, onEditProfile, onManageProfiles, offeredLin
 	// link long enough to wrap must show every line, and a batch must scroll
 	// rather than push the deck's own controls off the screen. Measured after
 	// each change, because a textarea does not grow on its own.
+	// Cached cap per layout mode so typing never forces synchronous getComputedStyle reflows.
+	const cachedMaxHeightRef = useRef<{batch: boolean; cap: number} | null>(null)
 	useLayoutEffect(() => {
 		const field = inputRef.current
 		if (!field) return
-		field.style.height = 'auto'
-		const cap = Number.parseFloat(getComputedStyle(field).maxHeight)
-		field.style.height = `${Number.isFinite(cap) ? Math.min(field.scrollHeight, cap) : field.scrollHeight}px`
+		const frame = requestAnimationFrame(() => {
+			if (!field.isConnected) return
+			field.style.height = 'auto'
+			if (!cachedMaxHeightRef.current || cachedMaxHeightRef.current.batch !== batch) {
+				const parsedCap = Number.parseFloat(getComputedStyle(field).maxHeight)
+				cachedMaxHeightRef.current = {batch, cap: Number.isFinite(parsedCap) ? parsedCap : Number.POSITIVE_INFINITY}
+			}
+			const cap = cachedMaxHeightRef.current.cap
+			field.style.height = `${Number.isFinite(cap) ? Math.min(field.scrollHeight, cap) : field.scrollHeight}px`
+		})
+		return () => cancelAnimationFrame(frame)
 	}, [wizardUrl, batch])
 
 	useEffect(() => {
@@ -409,7 +418,7 @@ export function UrlStreamDeck({view, onEditProfile, onManageProfiles, offeredLin
 
 				<DeckAutoDownloadRow enabled={autoDownload} profileName={profileName} onToggle={enabled => void setClipboardAutoDownload(enabled)} />
 
-				<DeckPullsTray items={queue} onClearCompleted={() => void clearCompleted()} onOpenQueue={onOpenQueue} />
+				<DeckPullsTray onClearCompleted={() => void clearCompleted()} onOpenQueue={onOpenQueue} />
 
 				{/* What the next pull will produce, before it is asked for: the folder
 				    the active profile resolves to, and the file that lands in it. */}

@@ -21,7 +21,7 @@
 import {flexRender, type Header, type Row, type RowData, type Table as TanstackTable, type TableFeatures} from '@tanstack/react-table'
 import {row_getVisibleCells} from '@tanstack/react-table/static-functions'
 import type {VirtualItem} from '@tanstack/react-virtual'
-import {Fragment, type KeyboardEvent, type ReactNode, type RefObject} from 'react'
+import {Fragment, useState, type KeyboardEvent, type ReactNode, type RefObject} from 'react'
 import {cn} from '@renderer/lib/utils.js'
 import {ContextMenu, ContextMenuTrigger} from '../ui/context-menu.js'
 import {Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle} from '../ui/empty.js'
@@ -103,99 +103,106 @@ export function SelectableVirtualTable<TFeatures extends TableFeatures, T extend
 }: SelectableVirtualTableProps<TFeatures, T>): ReactNode {
 	const columnClass = columnClassName ?? ((): undefined => undefined)
 	const renderedColumnSet = renderedColumnIds ? new Set(renderedColumnIds) : null
+	const [contextRowId, setContextRowId] = useState<string | null>(null)
 	return (
 		<div ref={scrollRef} className={cn('min-h-0 overflow-auto rounded-deck-tile border border-border bg-card', scrollClassName)} data-testid={scrollTestId}>
-			{/* The default container scrolls on x, which makes it the nearest scrollport of the sticky header; letting it overflow pins the header to the scroll box above. */}
-			<Table className={cn('w-full table-fixed', tableClassName)} containerClassName="overflow-visible">
-				<TableHeader className="sticky top-0 z-10 bg-secondary">
-					{table.getHeaderGroups().map(headerGroup =>
-						renderHeaderRow ? (
-							<Fragment key={headerGroup.id}>{renderHeaderRow(headerGroup.headers)}</Fragment>
-						) : (
-							<TableRow key={headerGroup.id} className="hover:bg-transparent">
-								{headerGroup.headers.map(header => (
-									<SectionLabel key={header.id} render={<TableHead />} className={cn('px-3', columnClass(header.column.id))}>
-										{header.isPlaceholder ? null : flexRender(header.column.columnDef.header, header.getContext())}
-									</SectionLabel>
-								))}
-							</TableRow>
-						)
-					)}
-				</TableHeader>
-				{rows.length === 0 ? (
-					<TableBody>
-						<TableRow className="hover:bg-transparent">
-							<TableCell colSpan={renderedColumnCount} className="p-6">
-								<Empty variant="plain" className="min-h-60" data-testid="table-empty">
-									<EmptyHeader>
-										{emptyMedia ? <EmptyMedia variant="icon">{emptyMedia}</EmptyMedia> : null}
-										<EmptyTitle>{emptyLabel}</EmptyTitle>
-										{emptyDescription ? <EmptyDescription>{emptyDescription}</EmptyDescription> : null}
-									</EmptyHeader>
-								</Empty>
-							</TableCell>
-						</TableRow>
-					</TableBody>
-				) : (
-					<>
-						{topVirtualPadding > 0 ? (
-							<TableBody>
-								<TableRow aria-hidden="true" className="border-0 hover:bg-transparent">
-									<TableCell colSpan={renderedColumnCount} className="p-0" style={{height: topVirtualPadding}} />
-								</TableRow>
-							</TableBody>
-						) : null}
-						{virtualRows.map(virtualRow => {
-							const row = rows[virtualRow.index]
-							if (!row) return null
-							const rowId = getRowId(row)
-							const selected = selectedIds.has(rowId)
-							return (
-								// A plain row group: TableBody drops the border of its last row, which here
-								// is only right for the table's last row.
-								<tbody key={row.id} ref={measureElement} data-index={virtualRow.index} data-slot="table-body" className="last:[&_tr:last-child]:border-0">
-									<ContextMenu>
-										<ContextMenuTrigger
-											render={
-												<TableRow
-													aria-selected={selected}
-													data-state={selected ? 'selected' : undefined}
-													data-testid={rowTestId(rowId)}
-													{...(rowDataAttributes?.(row) ?? {})}
-													tabIndex={0}
-													onClick={event => interactions.onRowClick(rowId, event)}
-													onContextMenu={() => interactions.openContextMenuForRow(rowId)}
-													onKeyDown={event => runRowKeyboardToggle(event, () => interactions.onKeyboardToggle(rowId))}
-													onPointerDown={event => interactions.onRowPointerDown(rowId, event)}
-													onPointerEnter={event => interactions.onRowPointerEnter(rowId, event)}
-													className={cn('group/row cursor-pointer border-border/60 hover:bg-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring', selected && 'queue-manager-row-selected')}
-												>
-													{row_getVisibleCells(row)
-														.filter(cell => !renderedColumnSet || renderedColumnSet.has(cell.column.id))
-														.map(cell => (
-															<TableCell key={cell.id} className={cn('min-w-0 overflow-hidden px-3 py-2', columnClass(cell.column.id))}>
-																{flexRender(cell.column.columnDef.cell, cell.getContext())}
-															</TableCell>
-														))}
+			{/* Single shared context menu for all virtualized rows rather than mounting one Root/Trigger per row. */}
+			<ContextMenu>
+				<ContextMenuTrigger
+					render={
+						<div className="min-w-full">
+							{/* The default container scrolls on x, which makes it the nearest scrollport of the sticky header; letting it overflow pins the header to the scroll box above. */}
+							<Table className={cn('w-full table-fixed', tableClassName)} containerClassName="overflow-visible">
+								<TableHeader className="sticky top-0 z-10 bg-secondary" onContextMenu={event => event.stopPropagation()}>
+									{table.getHeaderGroups().map(headerGroup =>
+										renderHeaderRow ? (
+											<Fragment key={headerGroup.id}>{renderHeaderRow(headerGroup.headers)}</Fragment>
+										) : (
+											<TableRow key={headerGroup.id} className="hover:bg-transparent">
+												{headerGroup.headers.map(header => (
+													<SectionLabel key={header.id} render={<TableHead />} className={cn('px-3', columnClass(header.column.id))}>
+														{header.isPlaceholder ? null : flexRender(header.column.columnDef.header, header.getContext())}
+													</SectionLabel>
+												))}
+											</TableRow>
+										)
+									)}
+								</TableHeader>
+								{rows.length === 0 ? (
+									<TableBody onContextMenu={event => event.stopPropagation()}>
+										<TableRow className="hover:bg-transparent">
+											<TableCell colSpan={renderedColumnCount} className="p-6">
+												<Empty variant="plain" className="min-h-60" data-testid="table-empty">
+													<EmptyHeader>
+														{emptyMedia ? <EmptyMedia variant="icon">{emptyMedia}</EmptyMedia> : null}
+														<EmptyTitle>{emptyLabel}</EmptyTitle>
+														{emptyDescription ? <EmptyDescription>{emptyDescription}</EmptyDescription> : null}
+													</EmptyHeader>
+												</Empty>
+											</TableCell>
+										</TableRow>
+									</TableBody>
+								) : (
+									<>
+										{topVirtualPadding > 0 ? (
+											<TableBody onContextMenu={event => event.stopPropagation()}>
+												<TableRow aria-hidden="true" className="border-0 hover:bg-transparent">
+													<TableCell colSpan={renderedColumnCount} className="p-0" style={{height: topVirtualPadding}} />
 												</TableRow>
-											}
-										/>
-										{renderContextMenu(rowId)}
-									</ContextMenu>
-									{renderExtraRows?.(row)}
-								</tbody>
-							)
-						})}
-						{bottomVirtualPadding > 0 ? (
-							<TableBody>
-								<TableRow aria-hidden="true" className="border-0 hover:bg-transparent">
-									<TableCell colSpan={renderedColumnCount} className="p-0" style={{height: bottomVirtualPadding}} />
-								</TableRow>
-							</TableBody>
-						) : null}
-					</>
-				)}
-			</Table>
+											</TableBody>
+										) : null}
+										{virtualRows.map(virtualRow => {
+											const row = rows[virtualRow.index]
+											if (!row) return null
+											const rowId = getRowId(row)
+											const selected = selectedIds.has(rowId)
+											return (
+												// A plain row group: TableBody drops the border of its last row, which here
+												// is only right for the table's last row.
+												<tbody key={row.id} ref={measureElement} data-index={virtualRow.index} data-slot="table-body" className="last:[&_tr:last-child]:border-0">
+													<TableRow
+														aria-selected={selected}
+														data-state={selected ? 'selected' : undefined}
+														data-testid={rowTestId(rowId)}
+														{...(rowDataAttributes?.(row) ?? {})}
+														tabIndex={0}
+														onClick={event => interactions.onRowClick(rowId, event)}
+														onContextMenu={() => {
+															interactions.openContextMenuForRow(rowId)
+															setContextRowId(rowId)
+														}}
+														onKeyDown={event => runRowKeyboardToggle(event, () => interactions.onKeyboardToggle(rowId))}
+														onPointerDown={event => interactions.onRowPointerDown(rowId, event)}
+														onPointerEnter={event => interactions.onRowPointerEnter(rowId, event)}
+														className={cn('group/row cursor-pointer border-border/60 hover:bg-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring', selected && 'queue-manager-row-selected')}
+													>
+														{row_getVisibleCells(row)
+															.filter(cell => !renderedColumnSet || renderedColumnSet.has(cell.column.id))
+															.map(cell => (
+																<TableCell key={cell.id} className={cn('min-w-0 overflow-hidden px-3 py-2', columnClass(cell.column.id))}>
+																	{flexRender(cell.column.columnDef.cell, cell.getContext())}
+																</TableCell>
+															))}
+													</TableRow>
+													{renderExtraRows?.(row)}
+												</tbody>
+											)
+										})}
+										{bottomVirtualPadding > 0 ? (
+											<TableBody onContextMenu={event => event.stopPropagation()}>
+												<TableRow aria-hidden="true" className="border-0 hover:bg-transparent">
+													<TableCell colSpan={renderedColumnCount} className="p-0" style={{height: bottomVirtualPadding}} />
+												</TableRow>
+											</TableBody>
+										) : null}
+									</>
+								)}
+							</Table>
+						</div>
+					}
+				/>
+				{contextRowId !== null ? renderContextMenu(contextRowId) : null}
+			</ContextMenu>
 		</div>
 	)
 }

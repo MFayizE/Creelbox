@@ -1,6 +1,7 @@
 import type {ReactNode} from 'react'
 import {useTranslation} from 'react-i18next'
 import type {QueueItem} from '@shared/types.js'
+import {useAppStore} from '../../store/useAppStore.js'
 import {cn} from '@renderer/lib/utils.js'
 import {Button} from '../ui/button.js'
 import {Progress} from '../ui/progress.js'
@@ -10,8 +11,10 @@ import {Progress} from '../ui/progress.js'
 // recent rows; the queue screen holds the rest.
 const TRAY_ROWS = 4
 
-export function DeckPullsTray({items, onClearCompleted, onOpenQueue}: {items: readonly QueueItem[]; onClearCompleted: () => void; onOpenQueue: () => void}): ReactNode {
+export function DeckPullsTray({items: itemsOverride, onClearCompleted, onOpenQueue}: {items?: readonly QueueItem[]; onClearCompleted: () => void; onOpenQueue: () => void}): ReactNode {
 	const {t} = useTranslation()
+	const storeQueue = useAppStore(state => (itemsOverride ? null : state.queue))
+	const items = itemsOverride ?? storeQueue ?? []
 	if (items.length === 0) return null
 	const shown = items.slice(0, TRAY_ROWS)
 	const done = items.filter(item => item.status === 'done').length
