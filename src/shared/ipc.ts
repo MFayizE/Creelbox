@@ -95,6 +95,10 @@ export const IPC_CHANNELS = {
 	localClientsRemove: 'localClients:remove',
 	localClientsChanged: 'localClients:changed',
 	updaterAvailable: 'updater:available',
+	updaterProgress: 'updater:progress',
+	updaterStatusChanged: 'updater:statusChanged',
+	updaterCheck: 'updater:check',
+	updaterGetState: 'updater:getState',
 	updaterInstall: 'updater:install',
 	eventsClipboardUrl: 'events:clipboardUrl',
 	// An creelbox:// link main parsed; the renderer treats it as a copied link.

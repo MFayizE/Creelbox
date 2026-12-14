@@ -74,7 +74,14 @@ function makeApi(overrides: {onUpdateAvailable?: (listener: UpdateListener) => (
 			getHeldProbes: vi.fn().mockResolvedValue({ok: true, data: []}),
 			onHeldProbesChanged: vi.fn().mockReturnValue(() => undefined)
 		},
-		updater: {onUpdateAvailable: overrides.onUpdateAvailable ?? (() => () => undefined), install: overrides.install ?? (vi.fn().mockResolvedValue({ok: true}) as () => Promise<{ok: true}>)}
+		updater: {
+			onUpdateAvailable: overrides.onUpdateAvailable ?? (() => () => undefined),
+			onProgress: vi.fn().mockReturnValue(() => undefined),
+			onStatusChanged: vi.fn().mockReturnValue(() => undefined),
+			getState: vi.fn().mockResolvedValue({kind: 'idle'}),
+			check: vi.fn().mockResolvedValue({kind: 'upToDate', checkedAt: 0}),
+			install: overrides.install ?? (vi.fn().mockResolvedValue({ok: true}) as () => Promise<{ok: true}>)
+		}
 	} as unknown as AppApi
 }
 
@@ -220,7 +227,7 @@ describe('UpdateBanner integration in App', () => {
 			fireEvent.click(screen.getByRole('button', {name: 'Download DMG ↗'}))
 		})
 
-		expect(openExternal).toHaveBeenCalledWith('https://creelbox.com/')
+		expect(openExternal).toHaveBeenCalledWith('https://github.com/MFayizE/Creelbox/releases/tag/v2.0.0')
 	})
 
 	it('Download DMG ↗ dismisses the banner after clicking', async () => {
@@ -330,5 +337,30 @@ describe('UpdateBanner integration in App', () => {
 
 		unmount()
 		expect(unsubscribe).toHaveBeenCalledOnce()
+	})
+
+	it('shows a small status-strip pill after dismissing the update banner and reopens it on click', async () => {
+		let capturedListener: UpdateListener | null = null
+		const onUpdateAvailable = (listener: UpdateListener) => {
+			capturedListener = listener
+			return () => undefined
+		}
+		window.appApi = makeApi({onUpdateAvailable})
+
+		render(<App />)
+		await act(async () => {})
+
+		act(() => {
+			capturedListener!({version: '2.0.0', currentVersion: '1.0.0', installChannel: 'direct', homebrewAvailable: false})
+		})
+		expect(screen.getByTestId('update-banner')).toBeInTheDocument()
+
+		fireEvent.click(screen.getByRole('button', {name: 'Dismiss update banner'}))
+		expect(screen.queryByTestId('update-banner')).not.toBeInTheDocument()
+
+		const reopenPill = screen.getByTestId('console-status-update')
+		expect(reopenPill).toHaveTextContent('v2.0.0 ready')
+		fireEvent.click(reopenPill)
+		expect(screen.getByTestId('update-banner')).toBeInTheDocument()
 	})
 })

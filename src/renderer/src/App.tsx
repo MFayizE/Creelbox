@@ -188,7 +188,7 @@ export function App(): ReactNode {
 			<div className="relative flex flex-col h-screen w-screen overflow-hidden" data-testid="app-root">
 				<TitleBar />
 
-				{update.info && <UpdateBanner info={update.info} installing={update.installing} installError={update.error} onInstall={update.install} onDownload={update.download} onDismiss={update.dismiss} />}
+				{update.info && <UpdateBanner info={update.info} installing={update.installing} installError={update.error} progress={update.progress} onInstall={update.install} onDownload={update.download} onDismiss={update.dismiss} />}
 
 				<div className="flex min-h-0 flex-1 flex-col overflow-hidden" data-testid="app-content">
 					<div className="flex min-h-0 flex-1 flex-col overflow-hidden" style={{zoom: uiZoom}} data-testid="ui-zoom">

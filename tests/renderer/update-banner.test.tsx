@@ -3,7 +3,7 @@ import {afterEach, beforeEach, describe, expect, it, vi} from 'vite-plus/test'
 import {UpdateBanner} from '@renderer/components/system/UpdateBanner.js'
 import {resolveAction, resolveDownloadUrl} from '@renderer/components/system/updateBannerAction.js'
 import {useUpdateChannel} from '@renderer/components/system/useUpdateChannel.js'
-import {WEBSITE_URL} from '@shared/constants.js'
+import {RELEASES_URL} from '@shared/constants.js'
 import type {UpdateAvailablePayload} from '@shared/types.js'
 
 function makeInfo(overrides: Partial<UpdateAvailablePayload> = {}): UpdateAvailablePayload {
@@ -85,9 +85,9 @@ describe('resolveDownloadUrl', () => {
 		expect(resolveDownloadUrl(makeInfo({installChannel: 'tarball', version: '0.7.0-beta.2'}))).toBe('https://github.com/MFayizE/Creelbox/releases/tag/v0.7.0-beta.2')
 	})
 
-	it('sends every other download to the website', () => {
-		expect(resolveDownloadUrl(makeInfo({installChannel: 'portable'}))).toBe(WEBSITE_URL)
-		expect(resolveDownloadUrl(makeInfo({installChannel: 'direct'}))).toBe(WEBSITE_URL)
+	it('sends fallback downloads to the announced version release page (not an unregistered site)', () => {
+		expect(resolveDownloadUrl(makeInfo({installChannel: 'portable', version: '1.2.0'}))).toBe(`${RELEASES_URL}/tag/v1.2.0`)
+		expect(resolveDownloadUrl(makeInfo({installChannel: 'direct', version: '1.2.0'}))).toBe(`${RELEASES_URL}/tag/v1.2.0`)
 	})
 })
 
@@ -114,14 +114,14 @@ describe('useUpdateChannel', () => {
 		expect(result.current.info).toBeNull()
 	})
 
-	it('opens the website for a portable install', () => {
+	it('opens the announced release for a portable install', () => {
 		const api = stubAppApi()
 		const {result} = renderHook(() => useUpdateChannel())
-		api.announce(makeInfo({installChannel: 'portable'}))
+		api.announce(makeInfo({installChannel: 'portable', version: '1.2.0'}))
 
 		act(() => result.current.download())
 
-		expect(api.openExternal).toHaveBeenCalledWith(WEBSITE_URL)
+		expect(api.openExternal).toHaveBeenCalledWith(`${RELEASES_URL}/tag/v1.2.0`)
 	})
 })
 
@@ -146,6 +146,21 @@ describe('UpdateBanner', () => {
 		render(<UpdateBanner info={makeInfo({installChannel: 'direct'})} installing={false} installError={null} onInstall={vi.fn()} onDownload={vi.fn()} onDismiss={vi.fn()} />)
 		expect(screen.getByRole('button', {name: 'Install & Restart'})).toBeInTheDocument()
 		expect(screen.queryByText('Download ↗')).not.toBeInTheDocument()
+	})
+
+	it('shows Install & Restart on darwin direct installs when macSelfUpdateAvailable is true', () => {
+		window.platform = 'darwin'
+		render(<UpdateBanner info={makeInfo({installChannel: 'direct', macSelfUpdateAvailable: true})} installing={false} installError={null} onInstall={vi.fn()} onDownload={vi.fn()} onDismiss={vi.fn()} />)
+		expect(screen.getByTestId('update-banner-message')).toHaveTextContent('Creelbox 1.2.0 is available — you have 0.0.1.')
+		expect(screen.getByRole('button', {name: 'Install & Restart'})).toBeInTheDocument()
+		expect(screen.queryByRole('button', {name: 'Download DMG ↗'})).not.toBeInTheDocument()
+	})
+
+	it('renders download percentage and progress bar while installing with progress', () => {
+		window.platform = 'win32'
+		render(<UpdateBanner info={makeInfo({installChannel: 'direct'})} installing={true} installError={null} progress={{percent: 42.6, bytesPerSecond: 1000, transferred: 426, total: 1000}} onInstall={vi.fn()} onDownload={vi.fn()} onDismiss={vi.fn()} />)
+		expect(screen.getByRole('button', {name: /Downloading 43%/})).toBeDisabled()
+		expect(screen.getByTestId('update-banner-progress')).toBeInTheDocument()
 	})
 
 	it('shows manual DMG copy and Download DMG for direct channel on darwin', () => {

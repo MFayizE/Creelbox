@@ -2,6 +2,7 @@ import type {ReactNode} from 'react'
 import {Copy, CopyCheck, X} from 'lucide-react'
 import {useTranslation} from 'react-i18next'
 import type {UpdateAvailablePayload} from '@shared/types.js'
+import type {UpdateProgressPayload} from '@shared/updaterTypes.js'
 import {Button} from '../ui/button.js'
 import {ButtonGroup} from '../ui/button-group.js'
 import {Spinner} from '../ui/spinner.js'
@@ -12,14 +13,15 @@ interface Props {
 	info: UpdateAvailablePayload
 	installing: boolean
 	installError: string | null
+	progress?: UpdateProgressPayload | null
 	onInstall: () => void
 	onDownload: () => void
 	onDismiss: () => void
 }
 
-export function UpdateBanner({info, installing, installError, onInstall, onDownload, onDismiss}: Props): ReactNode {
+export function UpdateBanner({info, installing, installError, progress = null, onInstall, onDownload, onDismiss}: Props): ReactNode {
 	const {t} = useTranslation()
-	const action = resolveAction(info.installChannel, window.platform, info.homebrewAvailable)
+	const action = resolveAction(info.installChannel, window.platform, info.homebrewAvailable, info.macSelfUpdateAvailable)
 	const copy = resolveBannerCopy(info, window.platform)
 	const {copied, markCopied} = useCopyFeedback(2_000)
 
@@ -28,11 +30,14 @@ export function UpdateBanner({info, installing, installError, onInstall, onDownl
 		markCopied(true)
 	}
 
+	const roundedPercent = progress && progress.percent > 0 ? Math.min(100, Math.round(progress.percent)) : null
+	const downloadLabel = roundedPercent !== null && roundedPercent < 100 ? t('update.downloadingPercent', {percent: roundedPercent}) : t('update.downloading')
+
 	// Next to a download the Run button is secondary: Download stays the primary action.
 	function renderCommand(cmd: string, runnable: boolean, runVariant: 'default' | 'outline'): ReactNode {
 		return (
 			<>
-				<code className="font-mono text-xs px-1.5 py-0.5 rounded bg-muted text-foreground" data-testid="update-command">
+				<code className="hidden md:inline font-mono text-xs px-1.5 py-0.5 rounded bg-muted text-foreground" data-testid="update-command">
 					{cmd}
 				</code>
 				<Button type="button" variant="ghost" size="icon-xs" onClick={() => void handleCopy(cmd)} aria-label={copied ? t('update.copied') : t('update.copy')}>
@@ -49,8 +54,8 @@ export function UpdateBanner({info, installing, installError, onInstall, onDownl
 	}
 
 	return (
-		<div className="banner-slide-in flex h-9 shrink-0 items-center justify-between gap-3 border-b border-border bg-primary/12 px-4" data-testid="update-banner">
-			<span className="text-sm text-foreground/80 truncate" data-testid="update-banner-message">
+		<div className="banner-slide-in relative flex h-9 shrink-0 items-center justify-between gap-3 border-b border-border bg-primary/12 px-4" data-testid="update-banner">
+			<span className="min-w-0 flex-1 text-sm text-foreground/80 truncate" data-testid="update-banner-message">
 				{installError ? (
 					<span className="text-destructive font-medium">
 						{t('update.installFailed')}: {installError}
@@ -64,7 +69,7 @@ export function UpdateBanner({info, installing, installError, onInstall, onDownl
 				{action.kind === 'install' && (
 					<Button type="button" onClick={onInstall} disabled={installing} size="sm">
 						{installing ? <Spinner data-icon="inline-start" /> : null}
-						{installing ? t('update.downloading') : installError ? t('update.retry') : t('update.install')}
+						{installing ? downloadLabel : installError ? t('update.retry') : t('update.install')}
 					</Button>
 				)}
 
@@ -83,6 +88,12 @@ export function UpdateBanner({info, installing, installError, onInstall, onDownl
 					<X aria-hidden />
 				</Button>
 			</ButtonGroup>
+
+			{installing && roundedPercent !== null ? (
+				<div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 bg-primary/20" data-testid="update-banner-progress">
+					<div className="h-full bg-primary transition-[width] duration-150" style={{width: `${roundedPercent}%`}} />
+				</div>
+			) : null}
 		</div>
 	)
 }

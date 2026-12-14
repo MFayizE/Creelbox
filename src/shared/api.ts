@@ -47,6 +47,7 @@ import type {
 	WarmupProgressEvent,
 	WizardStepSnapshot
 } from './types.js'
+import type {UpdateCheckStatus, UpdateProgressPayload} from './updaterTypes.js'
 import type {PlaylistManifest} from './playlistManifest.js'
 import type {IntakeAddInput, IntakeTake, IntakeWindowContext} from './intake/intakeSchemas.js'
 import type {IntakeEvent, IntakePlacement} from './intake/intakeEvents.js'
@@ -209,7 +210,14 @@ export interface AppApi {
 	}
 	// Only while the agentControl release flag is on.
 	localClients?: LocalClientsApi
-	updater: {onUpdateAvailable(listener: (info: UpdateAvailablePayload) => void): () => void; install(): Promise<UpdateInstallResult>}
+	updater: {
+		onUpdateAvailable(listener: (info: UpdateAvailablePayload) => void): () => void
+		onProgress(listener: (progress: UpdateProgressPayload) => void): () => void
+		onStatusChanged(listener: (status: UpdateCheckStatus) => void): () => void
+		getState(): Promise<UpdateCheckStatus>
+		check(): Promise<UpdateCheckStatus>
+		install(): Promise<UpdateInstallResult>
+	}
 	diagnostics: {logWizardStep(snapshot: WizardStepSnapshot): void}
 	playlist: {scanFolder(input: {outputDir: string; videoIds: string[]}): Promise<Result<{matchedIds: string[]}>>; registerManifest(manifest: PlaylistManifest): Promise<Result<void>>}
 }

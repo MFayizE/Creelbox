@@ -7,6 +7,7 @@ import {SourceCapabilityStrip} from '../shared/SourceCapabilityStrip.js'
 import {Button} from '../ui/button.js'
 import {Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle} from '../ui/dialog.js'
 import {useAppStore} from '../../store/useAppStore.js'
+import {UpdateCheckControl} from './UpdateCheckControl.js'
 import appIcon from '../../assets/App-icon-HQ.png'
 
 const GITHUB_URL = 'https://github.com/MFayizE/Creelbox'
@@ -52,6 +53,10 @@ export function AboutDialog(): ReactNode {
 				</div>
 
 				<SourceCapabilityStrip testId="about-capabilities" className="mx-auto w-full" />
+
+				<div className="flex justify-center">
+					<UpdateCheckControl className="justify-center" />
+				</div>
 
 				<div className="flex flex-col items-center gap-2 text-xs text-muted-foreground">
 					<span>{t('about.licenseLine')}</span>

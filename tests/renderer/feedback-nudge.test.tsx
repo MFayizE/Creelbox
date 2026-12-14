@@ -104,7 +104,14 @@ const mockAppApi = {
 		onHeldProbesChanged: vi.fn().mockReturnValue(() => undefined)
 	},
 	signIns: {getNotWorking: vi.fn().mockResolvedValue({ok: true, data: []}), useAgain: vi.fn().mockResolvedValue({ok: true, data: undefined}), onNotWorkingChanged: vi.fn().mockReturnValue(() => undefined)},
-	updater: {onUpdateAvailable: vi.fn().mockReturnValue(() => undefined), install: vi.fn().mockResolvedValue(undefined)},
+	updater: {
+		onUpdateAvailable: vi.fn().mockReturnValue(() => undefined),
+		onProgress: vi.fn().mockReturnValue(() => undefined),
+		onStatusChanged: vi.fn().mockReturnValue(() => undefined),
+		getState: vi.fn().mockResolvedValue({kind: 'idle'}),
+		check: vi.fn().mockResolvedValue({kind: 'upToDate', checkedAt: 0}),
+		install: vi.fn().mockResolvedValue({ok: true})
+	},
 	diagnostics: {logWizardStep: vi.fn()},
 	playlist: {scanFolder: vi.fn().mockResolvedValue({ok: true, data: {matchedIds: []}}), registerManifest: vi.fn().mockResolvedValue({ok: true, data: undefined})}
 }

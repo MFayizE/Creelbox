@@ -738,6 +738,10 @@ export function installBrowserMock(): void {
 					if (timer !== undefined) window.clearTimeout(timer)
 				}
 			},
+			onProgress: () => () => undefined,
+			onStatusChanged: () => () => undefined,
+			getState: () => Promise.resolve(scenarioState.update ? {kind: 'available' as const, info: scenarioState.update} : {kind: 'idle' as const}),
+			check: () => Promise.resolve(scenarioState.update ? {kind: 'available' as const, info: scenarioState.update} : {kind: 'upToDate' as const, checkedAt: Date.now()}),
 			install: async () => {
 				await delay(2_000)
 				console.log('[mock] updater: install complete (would quit in real app)')

@@ -1034,12 +1034,17 @@
 		"tooltip": "Creelbox"
 	},
 	"update": {
+		"availablePill": "v{{version}} ready",
+		"checkFailed": "Could not check for updates",
+		"checkForUpdates": "Check for updates",
+		"checking": "Checking…",
 		"copied": "Copied command to clipboard",
 		"copy": "Copy command to clipboard",
 		"dismiss": "Dismiss update banner",
 		"download": "Download ↗",
 		"downloadDmg": "Download DMG ↗",
 		"downloading": "Downloading…",
+		"downloadingPercent": "Downloading {{percent}}%",
 		"install": "Install & Restart",
 		"installFailed": "Update failed",
 		"message": {
@@ -1051,6 +1056,7 @@
 		},
 		"retry": "Retry",
 		"runAndRestart": "Run & Restart",
+		"upToDate": "Up to date",
 		"upgrading": "Upgrading…"
 	},
 	"videoCard": {
