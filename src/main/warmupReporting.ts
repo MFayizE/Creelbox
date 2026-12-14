@@ -1,5 +1,4 @@
 import log from 'electron-log/main.js'
-import {isReleaseFlagOn} from '@shared/releaseFlags.js'
 import type {QuitHooks} from '@main/sharedQuitHooks.js'
 import type {BinaryManager} from '@main/services/BinaryManager.js'
 import {WarmupReporter} from '@main/services/WarmupReporter.js'
@@ -11,12 +10,10 @@ const logger = log.scope('warmup-report')
 // The longest a quit waits for the report of a warmup it interrupts.
 export const WARMUP_REPORT_QUIT_BUDGET_MS = 1_000
 
-// Warmup reports go to the heartbeat's collector, under the same rules (off in
-// E2E, dev and mock unless one is named, `CREELBOX_HEARTBEAT_URL=off`), and only
-// once the release flag is on: the public wording still promises one heartbeat
-// a day.
+// Warmup reports share the heartbeat collector URL and its opt-out rules (off in
+// E2E, dev and mock unless named, or when `CREELBOX_HEARTBEAT_URL=off`).
 export function warmupReportCollector(heartbeatCollectorUrl: string | undefined): string | undefined {
-	return isReleaseFlagOn('warmupReport') ? heartbeatCollectorUrl : undefined
+	return heartbeatCollectorUrl
 }
 
 // Starts the quit report as the quit begins, then holds the quit at will-quit

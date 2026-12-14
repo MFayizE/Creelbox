@@ -60,7 +60,7 @@ export function AppearanceFields(): ReactNode {
 export function AboutActionsFields(): ReactNode {
 	const {t} = useTranslation()
 	const {setAboutDialogOpen, openShareDialog, setFeedbackDialogOpen, language} = useAppStore(useShallow(state => ({setAboutDialogOpen: state.setAboutDialogOpen, openShareDialog: state.openShareDialog, setFeedbackDialogOpen: state.setFeedbackDialogOpen, language: state.language})))
-	const version = window.appVersion || '0.7.4'
+	const version = window.appVersion || '1.0.0'
 
 	return (
 		<>
