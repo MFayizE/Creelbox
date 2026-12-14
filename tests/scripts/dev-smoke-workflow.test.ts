@@ -21,13 +21,12 @@ describe('dev smoke workflow', () => {
 		// every push to main, where the release script verifies required checks.
 		expect(workflow).toMatch(/^on:\n  push:\n    branches: \[main\]\n  pull_request:\n  workflow_dispatch:/m)
 		expect(workflow).toContain('fail-fast: false')
-		expect(workflow).toContain('max-parallel: 3')
+		expect(workflow).toContain('max-parallel: 2')
 		expect(workflow).toContain('os: windows-latest')
 		expect(workflow).toContain('label: windows')
-		expect(workflow).toContain('os: macos-latest')
-		expect(workflow).toContain('label: macos-arm64')
 		expect(workflow).toContain('os: ubuntu-latest')
 		expect(workflow).toContain('label: linux')
+		expect(workflow).not.toContain('macos-latest')
 		expect(workflow).toContain('node-version-file: .node-version')
 		expect(workflow).toContain('bun-version: ${{ env.BUN_VERSION }}')
 		expect(workflow).toContain('Cache bun dependencies')
@@ -38,8 +37,8 @@ describe('dev smoke workflow', () => {
 		expect(workflow).toContain('name: dev-smoke-playwright-${{ matrix.label }}')
 	})
 
-	// The macOS leg fetches ffmpeg from ffmpeg.martin-riedl.de, outside GitHub.
-	// Cached, an outage there fails only a run whose pin changed, not every PR.
+	// Embedded ffmpeg payloads fetched by bootstrap stay cached cleanly on the
+	// matrix runners across PRs when the pin has not changed.
 	it('caches the embedded ffmpeg payload around bootstrap, keyed on its pin', async () => {
 		const workflow = await readOptionalWorkflow('.github/workflows/dev-smoke.yml')
 		const restore = workflow.indexOf('uses: actions/cache/restore@')
