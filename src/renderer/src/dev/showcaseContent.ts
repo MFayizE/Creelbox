@@ -27,19 +27,16 @@ const SAMPLE_TITLES = [
 	'Rain on the Workshop Roof'
 ] as const
 
-// Creelbox's own: the app's ink and greens, lifted by the accent. Deliberately
-// not a stock sunset gradient -- the artwork should read as this app's, even in
-// a thumbnail two centimetres wide.
+// Creelbox's own: deep forest ink and emerald tones lifted by lime and sage accents.
+// Deliberately atmospheric and cohesive so thumbnails read as calm editorial frames
+// at both 36px queue-row size and full Explore card size.
 const PALETTES = [
-	['#071B18', '#0E3D2E', '#A7FF00'],
-	['#061714', '#13382F', '#7FD4A8'],
-	['#0A1F1B', '#1B5E38', '#D4FF7A'],
-	['#071B18', '#0B4F4A', '#38BDF8'],
-	['#0B221E', '#2A5B3C', '#A7FF00'],
-	['#061714', '#154E4A', '#5EEAD4'],
-	['#0A1F1B', '#3B5E1F', '#D9F99D'],
-	['#071B18', '#124C3A', '#86EFAC'],
-	['#0B221E', '#0E3D2E', '#BEF264']
+	['#061815', '#0D352B', '#185442', '#A7FF00'],
+	['#071B18', '#0E3D2E', '#1C624A', '#7FD4A8'],
+	['#081E1A', '#134232', '#266B47', '#D4FF7A'],
+	['#061613', '#0B332C', '#14584C', '#9EE6B8'],
+	['#09201B', '#174835', '#2E7245', '#BEF264'],
+	['#071A17', '#103B34', '#1E6656', '#A7FF00']
 ] as const
 
 // A fixture title that came from the workbench rather than a real-world name.
@@ -59,18 +56,77 @@ export function showcaseTitle(seed: string): string {
 	return SAMPLE_TITLES[hash(seed) % SAMPLE_TITLES.length]
 }
 
+function buildShowcaseScene(kind: number, value: number, palette: readonly [string, string, string, string]): string {
+	const [ink, deep, mid, accent] = palette
+	const glowX = 24 + (value % 52)
+	const stars = Array.from({length: 7}, (_, index) => {
+		const sx = 42 + (((value >> (index * 3)) * 53 + index * 67) % 396)
+		const sy = 18 + (((value >> (index * 2)) * 29 + index * 37) % 108)
+		const r = (index % 3) * 0.45 + 0.9
+		return `<circle cx="${sx}" cy="${sy}" r="${r.toFixed(1)}" fill="${accent}" opacity="${index % 2 === 0 ? '.55' : '.28'}"/>`
+	}).join('')
+
+	switch (kind % 4) {
+		case 0: {
+			// Layered coastal fjord silhouettes over luminous water ripples.
+			const horizon = 166 + (value % 14)
+			const orbY = 66 + ((value >> 3) % 24)
+			return [
+				`<circle cx="${Math.round((glowX / 100) * 480)}" cy="${orbY}" r="34" fill="${accent}" opacity=".16"/>`,
+				`<circle cx="${Math.round((glowX / 100) * 480)}" cy="${orbY}" r="14" fill="${accent}" opacity=".45"/>`,
+				stars,
+				`<path d="M0 ${horizon + 8} Q115 ${horizon - 42} 236 ${horizon - 14} T480 ${horizon - 26} L480 270 L0 270 Z" fill="${mid}" opacity=".68"/>`,
+				`<path d="M0 ${horizon + 24} Q140 ${horizon - 8} 290 ${horizon + 12} T480 ${horizon + 2} L480 270 L0 270 Z" fill="${deep}" opacity=".88"/>`,
+				`<path d="M0 ${horizon + 44} Q180 ${horizon + 26} 350 ${horizon + 38} T480 ${horizon + 30} L480 270 L0 270 Z" fill="${ink}" opacity=".94"/>`,
+				`<path d="M90 ${horizon + 48} Q240 ${horizon + 42} 390 ${horizon + 48}" stroke="${accent}" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".32"/>`
+			].join('')
+		}
+		case 1: {
+			// Smooth auroral wave ribbons across a dark forest backdrop.
+			const lift = (value % 24) - 12
+			return [
+				stars,
+				`<path d="M-20 ${200 + lift} C110 ${110 - lift} 240 ${235 + lift} 500 ${125 - lift} L500 270 L-20 270 Z" fill="${mid}" opacity=".48"/>`,
+				`<path d="M-20 ${218 - lift} C135 ${148 + lift} 300 ${245 - lift} 500 ${160 + lift} L500 270 L-20 270 Z" fill="${deep}" opacity=".76"/>`,
+				`<path d="M-20 ${200 + lift} C110 ${110 - lift} 240 ${235 + lift} 500 ${125 - lift}" stroke="${accent}" stroke-width="2.2" fill="none" opacity=".58"/>`,
+				`<path d="M-20 ${228 - lift} C150 ${178 + lift} 310 ${252 - lift} 500 ${192 + lift}" stroke="${accent}" stroke-width="1.2" fill="none" opacity=".26"/>`
+			].join('')
+		}
+		case 2: {
+			// Twilight ridge and soft directional beam.
+			const beamX = 120 + (value % 240)
+			const spread = 130 + ((value >> 3) % 70)
+			return [
+				stars,
+				`<polygon points="${beamX},38 ${Math.max(0, beamX - spread)},270 ${Math.min(480, beamX + spread)},270" fill="${accent}" opacity=".11"/>`,
+				`<circle cx="${beamX}" cy="58" r="10" fill="${accent}" opacity=".55"/>`,
+				`<path d="M0 210 L118 152 L226 192 L348 134 L480 184 L480 270 L0 270 Z" fill="${mid}" opacity=".62"/>`,
+				`<path d="M0 232 L148 186 L278 214 L395 174 L480 206 L480 270 L0 270 Z" fill="${ink}" opacity=".94"/>`
+			].join('')
+		}
+		default: {
+			// Studio cinema aperture rings with subtle organic contour foreground.
+			const cx = 240 + ((value % 60) - 30)
+			const cy = 126 + (((value >> 3) % 24) - 12)
+			return [
+				stars,
+				`<circle cx="${cx}" cy="${cy}" r="88" stroke="${accent}" stroke-width="1.5" fill="none" opacity=".18"/>`,
+				`<circle cx="${cx}" cy="${cy}" r="58" stroke="${accent}" stroke-width="1.5" fill="${mid}" fill-opacity=".22" opacity=".36"/>`,
+				`<circle cx="${cx}" cy="${cy}" r="26" fill="${accent}" opacity=".16"/>`,
+				`<path d="M0 218 Q160 176 310 212 T480 198 L480 270 L0 270 Z" fill="${ink}" opacity=".92"/>`
+			].join('')
+		}
+	}
+}
+
 export function showcaseArtwork(seed: string): string {
 	const value = hash(seed)
-	const [ink, deep, accent] = PALETTES[value % PALETTES.length]
-	// A level meter, not a landscape: bars rising from the floor, lit from one
-	// side, which says "a thing that plays" at any size.
-	const bars = Array.from({length: 11}, (_, index) => {
-		const height = 28 + ((value >> (index % 12)) % 118)
-		const x = 34 + index * 38
-		const dim = index % 3 === 1 ? '.55' : index % 3 === 2 ? '.78' : '1'
-		return `<rect x="${x}" y="${232 - height}" width="22" height="${height}" rx="7" fill="${accent}" opacity="${dim}"/>`
-	}).join('')
-	const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="270" viewBox="0 0 480 270"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${deep}"/><stop offset="1" stop-color="${ink}"/></linearGradient><radialGradient id="h" cx="22%" cy="14%" r="72%"><stop offset="0" stop-color="${accent}" stop-opacity=".30"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/></radialGradient></defs><rect width="480" height="270" fill="url(#g)"/><rect width="480" height="270" fill="url(#h)"/>${bars}<rect x="0" y="236" width="480" height="34" fill="${ink}" opacity=".55"/></svg>`
+	const palette = PALETTES[value % PALETTES.length]
+	const [ink, deep, , accent] = palette
+	const glowX = 24 + (value % 52)
+	const glowY = 20 + ((value >> 4) % 34)
+	const scene = buildShowcaseScene(value, value, palette)
+	const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="270" viewBox="0 0 480 270"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${deep}"/><stop offset="1" stop-color="${ink}"/></linearGradient><radialGradient id="h" cx="${glowX}%" cy="${glowY}%" r="72%"><stop offset="0" stop-color="${accent}" stop-opacity=".26"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/></radialGradient><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${ink}" stop-opacity="0"/><stop offset="1" stop-color="${ink}" stop-opacity=".72"/></linearGradient></defs><rect width="480" height="270" fill="url(#g)"/><rect width="480" height="270" fill="url(#h)"/>${scene}<rect x="0" y="196" width="480" height="74" fill="url(#s)"/></svg>`
 	return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`
 }
 

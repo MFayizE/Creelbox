@@ -47,8 +47,8 @@ interface Shot {
 const SAMPLE_URLS = ['https://www.youtube.com/watch?v=aurora4k01', 'https://www.youtube.com/watch?v=reefdoc002', 'https://www.youtube.com/watch?v=nighttrain3']
 
 const SHOTS: readonly Shot[] = [
-	{name: 'Quick Download home', file: 'Main-screenshot', appstream: true, query: 'scenario=profiles-home-clipboard-single', ready: '[data-testid="profiles-quick-download"]:not([aria-disabled="true"])'},
-	{name: 'Download profiles', file: 'Download-profiles-screenshot', query: 'scenario=default', ready: '[data-testid="profiles-manage-tab"]', prepare: page => openTab(page, 'profiles')},
+	{name: 'Quick Download home', file: 'Main-screenshot', appstream: true, query: 'scenario=profiles-home-clipboard-single', width: 1160, height: 820, ready: '[data-testid="profiles-quick-download"]:not([aria-disabled="true"])'},
+	{name: 'Download profiles', file: 'Download-profiles-screenshot', query: 'scenario=default', width: 1160, height: 875, ready: '[data-testid="profiles-manage-tab"]', prepare: page => openTab(page, 'profiles')},
 	{
 		name: 'Per-item playlist profiles',
 		file: 'Per-item-playlist-profiles-screenshot',
@@ -97,10 +97,22 @@ const SHOTS: readonly Shot[] = [
 	},
 	{name: 'Profile editor', file: 'Profile-editor-screenshot', appstream: true, query: 'scenario=profiles-editor', width: 1100, height: 1000, ready: '[data-testid="profiles-editor-dialog"]', prepare: page => page.getByTestId('profiles-editor-video-advanced-toggle').click()},
 	{name: 'Part of video', file: 'Part-of-video-screenshot', query: 'scenario=single-part', height: 1100, ready: '[data-testid="video-part-panel"]', spotlight: ['[data-testid="video-part-panel"]']},
-	{name: 'Explore', file: 'Explore-screenshot', query: 'scenario=explore-notice', ready: '[data-testid="explore-notice"]'},
-	{name: 'Explore browsing', file: 'Explore-browsing-screenshot', query: 'scenario=explore-browsing', ready: '[data-testid="explore-mock-page"] img'},
-	{name: 'Downloads attention', file: 'Downloads-attention-screenshot', query: 'scenario=queue-attention', height: 980, ready: '[data-testid="queue-attention-qa-capped"]', prepare: page => openTab(page, 'queue')},
-	{name: 'Parallel downloads', file: 'Downloading-in-parallel-screenshot', appstream: true, query: 'scenario=queue-parallel', ready: '[data-testid="queue-manager-row-queue-parallel-6"]', prepare: page => openTab(page, 'queue')}
+	{name: 'Explore', file: 'Explore-screenshot', query: 'scenario=explore-notice', width: 1160, height: 780, ready: '[data-testid="explore-notice"]'},
+	{name: 'Explore browsing', file: 'Explore-browsing-screenshot', query: 'scenario=explore-browsing', width: 1160, height: 780, ready: '[data-testid="explore-mock-page"] img'},
+	{name: 'Downloads attention', file: 'Downloads-attention-screenshot', query: 'scenario=queue-attention', width: 1200, height: 960, ready: '[data-testid="queue-attention-qa-capped"]', prepare: page => openTab(page, 'queue')},
+	{
+		name: 'Parallel downloads',
+		file: 'Downloading-in-parallel-screenshot',
+		appstream: true,
+		query: 'scenario=queue-parallel',
+		width: 1360,
+		height: 760,
+		ready: '[data-testid="queue-manager-row-queue-parallel-6"]',
+		prepare: async page => {
+			await openTab(page, 'queue')
+			await page.getByTestId('queue-manager-row-queue-parallel-5').click()
+		}
+	}
 ]
 
 // Chrome that belongs to the workbench or to first-run moments, not to the feature being shown.
@@ -193,7 +205,7 @@ async function spotlight(page: Page, selectors: readonly string[]): Promise<void
 for (const locale of LOCALES) {
 	for (const shot of SHOTS) {
 		test(titled(shot.name, locale), async ({page}) => {
-			if (shot.height || shot.width) await page.setViewportSize({width: shot.width ?? 900, height: shot.height ?? 760})
+			if (shot.height || shot.width) await page.setViewportSize({width: shot.width ?? 1160, height: shot.height ?? 800})
 			const open = async (): Promise<void> => {
 				await settle(page, shot.query, shot.ready, {locale, prepare: shot.prepare})
 				if (shot.spotlight) await spotlight(page, shot.spotlight)
@@ -207,7 +219,7 @@ for (const locale of LOCALES) {
 				if (!row) throw new Error(`${locale}: first download row is missing`)
 				const metadata = await sharp(image).metadata()
 				if (!metadata.width) throw new Error(`${locale}: screenshot has no width`)
-				const scale = metadata.width / (page.viewportSize()?.width ?? 900)
+				const scale = metadata.width / (page.viewportSize()?.width ?? 1160)
 				const crop = await sharp(image)
 					.extract({left: Math.round(row.x * scale), top: Math.round(row.y * scale), width: Math.round(row.width * scale), height: Math.round(row.height * scale)})
 					.png()

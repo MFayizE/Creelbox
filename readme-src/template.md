@@ -1,156 +1,164 @@
 <div align="center">
-  <img src="{{BANNER_IMAGE}}" alt="{{hero_image_alt}}" width="1200" />
 
-# Creelbox
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/logo/wordmark-reversed.svg">
+  <source media="(prefers-color-scheme: light)" srcset="brand/logo/wordmark-primary.svg">
+  <img alt="Creelbox" src="brand/logo/wordmark-primary.svg" height="58">
+</picture>
 
 {{title}}
 
 **{{tagline}}**
 
-[**{{cta_latest}}**](#install) &nbsp;·&nbsp; [{{cta_source}}](#under-the-hood)
+[![{{badge_release_alt}}](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![{{badge_build_alt}}](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![{{badge_platforms_alt}}](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![{{badge_license_alt}}](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](LICENSE) ![{{badge_i18n_alt}}](https://img.shields.io/badge/languages-{{LANG_COUNT}}-A7FF00?labelColor=071B18)
 
-[![{{badge_release_alt}}](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![{{badge_build_alt}}](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![{{badge_license_alt}}](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18) ![{{badge_i18n_alt}}](https://img.shields.io/badge/languages-{{LANG_COUNT}}-A7FF00?labelColor=071B18)
+[**{{cta_latest}}**](#install) &nbsp;·&nbsp; [{{cta_screens}}](#the-four-screens) &nbsp;·&nbsp; [{{cta_source}}](#under-the-hood) &nbsp;·&nbsp; [{{cta_issue}}](https://github.com/MFayizE/Creelbox/issues)
 
-**{{read_in_label}}** {{LANG_NAV}}
+<img src="{{BANNER_IMAGE}}" alt="{{hero_image_alt}}" width="1200" />
+
+[{{nav_start}}](#three-ways-to-start-a-download) · [{{nav_screens}}](#the-four-screens) · [{{nav_can}}](#what-it-can-fetch) · [{{nav_sites}}](#sites) · [{{nav_install}}](#install) · [{{nav_privacy}}](#privacy) · [{{nav_faq}}](#questions) · [{{nav_tech}}](#under-the-hood)
 
 </div>
 
-<table>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="build/screenshots/en/Main-screenshot.webp" alt="Creelbox — the URL screen with a link ready to download" /></td>
-    <td width="50%" valign="top" align="center"><img src="build/screenshots/en/Explore-browsing-screenshot.webp" alt="Creelbox — Explore browsing a video page, with the download button for the active profile" /></td>
-  </tr>
-</table>
+<details>
+<summary>🌐 {{read_in_summary}}</summary>
 
-## {{toc_heading}}
+<br/>
 
-- [{{start_h2}}](#three-ways-to-start-a-download)
-- [{{screens_h2}}](#the-four-screens)
-- [{{can_h2}}](#what-it-can-fetch)
-- [{{sites_h2}}](#sites)
-- [{{dl_h2}}](#install)
-- [{{privacy_h2}}](#privacy)
-- [{{faq_h2}}](#questions)
-- [{{trouble_h2}}](#when-something-goes-wrong)
-- [{{tech_h2}}](#under-the-hood)
-- [{{contrib_h2}}](#contributing)
-- [{{tos_h2}}](#terms-of-use) · [{{license_h2}}](#licence)
+{{LANG_NAV}}
+
+</details>
+
+---
 
 ## <a id="three-ways-to-start-a-download"></a>{{start_h2}}
 
-| | |
-| --- | --- |
-| **{{start_paste_h3}}** | {{start_paste}} |
-| **{{start_browse_h3}}** | {{start_browse}} |
-| **{{start_hotkey_h3}}** | {{start_hotkey}} |
+| 📋 {{start_paste_h3}} | 🧭 {{start_browse_h3}} | ⚡ {{start_hotkey_h3}} |
+| :--- | :--- | :--- |
+| {{start_paste}} | {{start_browse}} | {{start_hotkey}} |
 
 ## <a id="the-four-screens"></a>{{screens_h2}}
 
-### {{screen_url_h3}}
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>1. {{screen_url_h3}} — {{screen_url_subtitle}}</h3>
+      <p>{{screen_url}}</p>
+      <img src="build/screenshots/en/Main-screenshot.webp" alt="Creelbox — URL stream deck with link ready to download" />
+    </td>
+    <td width="50%" valign="top">
+      <h3>2. {{screen_explore_h3}} — {{screen_explore_subtitle}}</h3>
+      <p>{{screen_explore}}</p>
+      <img src="build/screenshots/en/Explore-browsing-screenshot.webp" alt="Creelbox — Explore built-in browser" />
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>3. {{screen_downloads_h3}} — {{screen_downloads_subtitle}}</h3>
+      <p>{{screen_downloads}}</p>
+      <img src="build/screenshots/en/Downloading-in-parallel-screenshot.webp" alt="Creelbox — Downloads queue and live inspector" />
+    </td>
+    <td width="50%" valign="top">
+      <h3>4. {{screen_profiles_h3}} — {{screen_profiles_subtitle}}</h3>
+      <p>{{screen_profiles}}</p>
+      <img src="build/screenshots/en/Download-profiles-screenshot.webp" alt="Creelbox — Download Profiles studio" />
+    </td>
+  </tr>
+</table>
 
-{{screen_url}}
+<details>
+<summary>📸 {{more_screenshots_summary}}</summary>
 
-<div align="center"><img src="build/screenshots/en/Bulk-urls-mode-screenshot.webp" alt="Creelbox — several links pasted at once, each with its own row" width="820" /></div>
-
-### {{screen_explore_h3}}
-
-{{screen_explore}}
-
-<div align="center"><img src="build/screenshots/en/Explore-screenshot.webp" alt="Creelbox — Explore, suggesting a secondary account before you sign in" width="820" /></div>
-
-### {{screen_downloads_h3}}
-
-{{screen_downloads}}
-
-<div align="center"><img src="build/screenshots/en/Downloading-in-parallel-screenshot.webp" alt="Creelbox — the Downloads screen with several transfers running" width="820" /></div>
-
-### {{screen_profiles_h3}}
-
-{{screen_profiles}}
+<br/>
 
 <table>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="build/screenshots/en/Download-profiles-screenshot.webp" alt="Creelbox — the profiles a download can use" /></td>
-    <td width="50%" valign="top" align="center"><img src="build/screenshots/en/Profile-editor-screenshot.webp" alt="Creelbox — editing a profile: format, quality, subtitles, destination and filename" /></td>
+    <td width="33.3%" align="center" valign="top">
+      <img src="build/screenshots/en/Bulk-urls-mode-screenshot.webp" alt="{{shot_bulk_cap}}" /><br/>
+      <sub>{{shot_bulk_cap}}</sub>
+    </td>
+    <td width="33.3%" align="center" valign="top">
+      <img src="build/screenshots/en/Profile-editor-screenshot.webp" alt="{{shot_editor_cap}}" /><br/>
+      <sub>{{shot_editor_cap}}</sub>
+    </td>
+    <td width="33.3%" align="center" valign="top">
+      <img src="build/screenshots/en/Explore-screenshot.webp" alt="{{shot_explore_cap}}" /><br/>
+      <sub>{{shot_explore_cap}}</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="33.3%" align="center" valign="top">
+      <img src="build/screenshots/en/8K-HDR-video-screenshot.webp" alt="{{shot_8k_cap}}" /><br/>
+      <sub>{{shot_8k_cap}}</sub>
+    </td>
+    <td width="33.3%" align="center" valign="top">
+      <img src="build/screenshots/en/Multi-lang-audio-support-screenshot.webp" alt="{{shot_audio_cap}}" /><br/>
+      <sub>{{shot_audio_cap}}</sub>
+    </td>
+    <td width="33.3%" align="center" valign="top">
+      <img src="build/screenshots/en/Part-of-video-screenshot.webp" alt="{{shot_part_cap}}" /><br/>
+      <sub>{{shot_part_cap}}</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="build/screenshots/en/Per-item-playlist-profiles-screenshot.webp" alt="{{shot_per_item_cap}}" /><br/>
+      <sub>{{shot_per_item_cap}}</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="build/screenshots/en/Themes-screenshot.webp" alt="{{shot_themes_cap}}" /><br/>
+      <sub>{{shot_themes_cap}}</sub>
+    </td>
   </tr>
 </table>
+
+</details>
 
 ## <a id="what-it-can-fetch"></a>{{can_h2}}
 
-### {{can_quality_h3}}
-
-- {{can_quality_1}}
-- {{can_quality_2}}
-- {{can_quality_3}}
-- {{can_quality_4}}
-- {{can_quality_5}}
-- {{can_quality_6}}
-
-<table>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="build/screenshots/en/8K-HDR-video-screenshot.webp" alt="Creelbox — the format picker for an 8K HDR 60fps video" /></td>
-    <td width="50%" valign="top" align="center"><img src="build/screenshots/en/Multi-lang-audio-support-screenshot.webp" alt="Creelbox — choosing between several audio languages on one video" /></td>
-  </tr>
-</table>
-
-### {{can_pick_h3}}
-
-- {{can_pick_1}}
-- {{can_pick_2}}
-- {{can_pick_3}}
-- {{can_pick_4}}
-- {{can_pick_5}}
-
-<div align="center"><img src="build/screenshots/en/Part-of-video-screenshot.webp" alt="Creelbox — taking part of a video, with a range bar and chapter chips" width="640" /></div>
-
-### {{can_where_h3}}
-
-- {{can_where_1}}
-- {{can_where_2}}
-- {{can_where_3}}
-- {{can_where_4}}
-
-<div align="center"><img src="build/screenshots/en/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — giving individual playlist items their own profile" width="820" /></div>
+| 🎬 {{can_quality_h3}} | 🎯 {{can_pick_h3}} | 📁 {{can_where_h3}} |
+| :--- | :--- | :--- |
+| {{can_quality_summary}} | {{can_pick_summary}} | {{can_where_summary}} |
 
 ## <a id="sites"></a>{{sites_h2}}
 
 {{sites_line}}
 
-## <a id="install"></a>{{dl_h2}}
+## <a id="install"></a>📥 {{dl_h2}}
 
 {{dl_requirements}}
 
-**Windows** — the installer or the portable build, from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
+| {{dl_platform_col}} | {{dl_format_col}} | {{dl_notes_col}} |
+| :--- | :--- | :--- |
+| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | {{dl_win_package_note}} |
+| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | {{dl_mac_package_note}} |
+| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | {{dl_linux_package_note}} |
+| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**{{dl_grab}}**](https://github.com/MFayizE/Creelbox/releases/latest) |
 
-**macOS**
+<details>
+<summary><strong>{{dl_cli_summary}}</strong></summary>
+
+<br/>
 
 ```bash
+# macOS (Homebrew)
 brew install --cask MFayizE/creelbox/creelbox
-```
 
-**Linux**
-
-```bash
-# AppImage
+# Linux — AppImage
 curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
 
-# Flatpak
+# Linux — Flatpak
 curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
 {{dl_oneline_note}}
 
-| {{dl_platform_col}} | {{dl_format_col}} |
-| --- | --- |
-| Windows | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) |
-| macOS | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) |
-| Linux | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) |
-| Verify | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) |
-
-[**{{dl_grab}}**](https://github.com/MFayizE/Creelbox/releases/latest)
+</details>
 
 <details>
 <summary><strong><a id="windows-first-launch"></a>{{dl_win_first_h3}}</strong></summary>
+
+<br/>
 
 {{dl_win_smartscreen_intro}}
 
@@ -164,6 +172,8 @@ curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/insta
 <details>
 <summary><strong><a id="macos-first-launch"></a>{{dl_macos_first_h3}}</strong></summary>
 
+<br/>
+
 {{dl_macos_first}}
 
 ```bash
@@ -174,6 +184,8 @@ xattr -dr com.apple.quarantine /Applications/Creelbox.app
 
 <details>
 <summary><strong><a id="linux-first-launch"></a>{{dl_linux_first_h3}}</strong></summary>
+
+<br/>
 
 {{dl_linux_first}}
 
@@ -186,25 +198,75 @@ chmod +x Creelbox-linux-x64.AppImage
 
 ## <a id="privacy"></a>{{privacy_h2}}
 
+> [!TIP]
+> **{{privacy_tip_title}}** {{privacy_tip_body}}
+
 - {{privacy_1}}
 - {{privacy_2}}
 - {{privacy_3}}
 - {{privacy_4}}
 
+> [!WARNING]
+> **{{privacy_warn_title}}** {{privacy_warn_body}}
+
 ## <a id="questions"></a>{{faq_h2}}
 
-<details><summary><strong>{{faq_q1}}</strong></summary><br/>{{faq_a1}}</details>
-<details><summary><strong>{{faq_q2}}</strong></summary><br/>{{faq_a2}}</details>
-<details><summary><strong>{{faq_q3}}</strong></summary><br/>{{faq_a3}}</details>
-<details><summary><strong>{{faq_q4}}</strong></summary><br/>{{faq_a4}}</details>
-<details><summary><strong>{{faq_q5}}</strong></summary><br/>{{faq_a5}}</details>
-<details><summary><strong>{{faq_q6}}</strong></summary><br/>{{faq_a6}}</details>
-<details><summary><strong>{{faq_q7}}</strong></summary><br/>{{faq_a7}}</details>
-<details><summary><strong>{{faq_q8}}</strong></summary><br/>{{faq_a8}}</details>
+<details><summary><strong>{{faq_q5}}</strong></summary>
+
+<br/>{{faq_a5}}
+
+</details>
+
+<details><summary><strong>{{faq_q6}}</strong></summary>
+
+<br/>{{faq_a6}}
+
+</details>
+
+<details><summary><strong>{{faq_q2}}</strong></summary>
+
+<br/>{{faq_a2}}
+
+</details>
+
+<details><summary><strong>{{faq_q1}}</strong></summary>
+
+<br/>{{faq_a1}}
+
+</details>
+
+<details><summary><strong>{{faq_q3}}</strong></summary>
+
+<br/>{{faq_a3}}
+
+</details>
+
+<details><summary><strong>{{faq_q4}}</strong></summary>
+
+<br/>{{faq_a4}}
+
+</details>
+
+<details><summary><strong>{{faq_q7}}</strong></summary>
+
+<br/>{{faq_a7}}
+
+</details>
+
+<details><summary><strong>{{faq_q8}}</strong></summary>
+
+<br/>{{faq_a8}}
+
+</details>
 
 ## <a id="when-something-goes-wrong"></a>{{trouble_h2}}
 
 {{trouble_intro}}
+
+<details>
+<summary><strong>{{trouble_terminal_summary}}</strong></summary>
+
+<br/>
 
 ```powershell
 # Windows (portable) — PowerShell, from the folder holding the exe
@@ -221,6 +283,8 @@ chmod +x Creelbox-linux-x64.AppImage
 
 {{trouble_logs_note}}
 
+</details>
+
 ## <a id="under-the-hood"></a>{{tech_h2}}
 
 {{tech_content}}
@@ -229,17 +293,23 @@ chmod +x Creelbox-linux-x64.AppImage
 
 {{contrib_line}}
 
-## <a id="terms-of-use"></a>{{tos_h2}}
+## <a id="terms-of-use"></a><a id="licence"></a>{{tos_h2}}
 
 {{tos_note}}
 
-## <a id="licence"></a>{{license_h2}}
-
 {{license_note}}
+
+---
 
 <div align="center">
 
-{{footer_credit}}
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/logo/monogram-reversed.svg">
+  <source media="(prefers-color-scheme: light)" srcset="brand/logo/monogram-primary.svg">
+  <img alt="Creelbox" src="brand/logo/monogram-primary.svg" width="38" height="25">
+</picture>
+
+{{footer_credit}} · <a href="#top">{{back_to_top}}</a>
 
 <sub>{{last_updated}}</sub>
 
