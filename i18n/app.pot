@@ -10,20 +10,36 @@ msgctxt "about.button"
 msgid "About"
 msgstr ""
 
+msgctxt "about.forkNotice"
+msgid "Built on a GPLv3 project by Antonio Orionus. Independent of it, and not endorsed by its author."
+msgstr ""
+
 msgctxt "about.githubLink"
 msgid "GitHub"
 msgstr ""
 
+msgctxt "about.headlineSubtitle"
+msgid "Downloader with a browser built in"
+msgstr ""
+
 msgctxt "about.licenseLine"
-msgid "GPLv3 · by Antonio Orionus"
+msgid "GPLv3 · by Mohamed Fayis Elayodath"
+msgstr ""
+
+msgctxt "about.meta"
+msgid "Version {{version}} • Free & Open Source • Windows, macOS & Linux"
 msgstr ""
 
 msgctxt "about.openTitle"
 msgid "About Creelbox"
 msgstr ""
 
+msgctxt "about.reportIssue"
+msgid "Report an issue"
+msgstr ""
+
 msgctxt "about.tagline"
-msgid "Fast, friendly downloader for YouTube and 2000+ other sites."
+msgid "Paste a link, or browse to it. YouTube and 2000+ other sites."
 msgstr ""
 
 msgctxt "about.thirdPartyNotices"
@@ -68,14 +84,6 @@ msgstr ""
 
 msgctxt "app.saveDiagnostics"
 msgid "Save diagnostics file"
-msgstr ""
-
-msgctxt "app.saveDiagnosticsDescription"
-msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
-msgstr ""
-
-msgctxt "app.styleHint"
-msgid "New: choose Aurora or Minimal here"
 msgstr ""
 
 msgctxt "app.theme"
@@ -174,38 +182,6 @@ msgctxt "dialogs.rendererCrashed.reload"
 msgid "Reload"
 msgstr ""
 
-msgctxt "donate.copied"
-msgid "Copied!"
-msgstr ""
-
-msgctxt "donate.copyAddress"
-msgid "Copy address"
-msgstr ""
-
-msgctxt "donate.description"
-msgid "Creelbox is free and open-source, with no ads or paid tier. Donations are optional and buy no influence over the roadmap."
-msgstr ""
-
-msgctxt "donate.footerLabel"
-msgid "Donate"
-msgstr ""
-
-msgctxt "donate.footerTooltip"
-msgid "Support Creelbox"
-msgstr ""
-
-msgctxt "donate.qrAlt"
-msgid "{{coin}} donation address QR code"
-msgstr ""
-
-msgctxt "donate.title"
-msgid "Support Creelbox"
-msgstr ""
-
-msgctxt "donate.warning"
-msgid "Crypto payments are irreversible. Send only on the network shown, and compare the whole address."
-msgstr ""
-
 msgctxt "errors.noSubtitlesIn"
 msgid "This video has no subtitles in {{languages}}."
 msgstr ""
@@ -240,6 +216,10 @@ msgstr ""
 
 msgctxt "errors.ytdlp.loginRequired"
 msgid "This video needs a signed-in account."
+msgstr ""
+
+msgctxt "errors.ytdlp.mediaUrlRefused"
+msgid "The site refused the media link after reading the page, which usually means the link expired or the extractor is out of date. Retry to fetch a fresh one; if it keeps failing, update yt-dlp in Settings."
 msgstr ""
 
 msgctxt "errors.ytdlp.missingDependency"
@@ -310,6 +290,50 @@ msgctxt "explore.error.retry"
 msgid "Retry"
 msgstr ""
 
+msgctxt "explore.home.body"
+msgid "Browse ad-free inside Creelbox. Right-click any video, playlist or Short to pull it with your active profile."
+msgstr ""
+
+msgctxt "explore.home.dial.archive"
+msgid "Films, concerts and talks"
+msgstr ""
+
+msgctxt "explore.home.dial.bandcamp"
+msgid "Full albums and FLAC"
+msgstr ""
+
+msgctxt "explore.home.dial.dailymotion"
+msgid "HD broadcast streams"
+msgstr ""
+
+msgctxt "explore.home.dial.reddit"
+msgid "Video with its audio merged"
+msgstr ""
+
+msgctxt "explore.home.dial.soundcloud"
+msgid "Sets, mixes and lossless"
+msgstr ""
+
+msgctxt "explore.home.dial.twitch"
+msgid "Past broadcasts and clips"
+msgstr ""
+
+msgctxt "explore.home.dial.vimeo"
+msgid "4K ProRes and cinema"
+msgstr ""
+
+msgctxt "explore.home.dial.youtube"
+msgid "Videos, Shorts and mixes"
+msgstr ""
+
+msgctxt "explore.home.titleAccent"
+msgid "2,000+ supported sites"
+msgstr ""
+
+msgctxt "explore.home.titleLead"
+msgid "Explore"
+msgstr ""
+
 msgctxt "explore.linkCallout.body"
 msgid "Right-click any video, playlist or channel link on the page to download it with your active profile, pick another profile, or open the step-by-step flow."
 msgstr ""
@@ -340,6 +364,10 @@ msgstr ""
 
 msgctxt "explore.linkMenu.background.watchLater"
 msgid "Download Watch later in the background"
+msgstr ""
+
+msgctxt "explore.linkMenu.chooseFromList"
+msgid "Choose what to download…"
 msgstr ""
 
 msgctxt "explore.linkMenu.copyLink"
@@ -434,10 +462,6 @@ msgctxt "explore.nudge.useExplore"
 msgid "Use Explore sign-in"
 msgstr ""
 
-msgctxt "explore.settings.description"
-msgid "Browse YouTube or any other site inside Creelbox, and sign in for videos that need an account."
-msgstr ""
-
 msgctxt "explore.settings.idleUnload"
 msgid "Free memory while away"
 msgstr ""
@@ -482,12 +506,80 @@ msgctxt "explore.settings.signOutDescription"
 msgid "Clears your sign-ins and browsing data in Explore, on every site."
 msgstr ""
 
-msgctxt "explore.settings.title"
-msgid "Explore"
+msgctxt "explore.sniffer.activeProfile"
+msgid "Active profile"
+msgstr ""
+
+msgctxt "explore.sniffer.detected_one"
+msgid "{{count}} detected"
+msgstr ""
+
+msgctxt "explore.sniffer.detected_other"
+msgid "{{count}} detected"
+msgstr ""
+
+msgctxt "explore.sniffer.empty"
+msgid "Nothing playable found on this page."
+msgstr ""
+
+msgctxt "explore.sniffer.failed"
+msgid "Could not read this page."
+msgstr ""
+
+msgctxt "explore.sniffer.found_one"
+msgid "{{count}} playable stream on this page"
+msgstr ""
+
+msgctxt "explore.sniffer.found_other"
+msgid "{{count}} playable streams on this page"
+msgstr ""
+
+msgctxt "explore.sniffer.open"
+msgid "Streams on this page"
+msgstr ""
+
+msgctxt "explore.sniffer.pickSome"
+msgid "Pick a stream above"
+msgstr ""
+
+msgctxt "explore.sniffer.pullOne"
+msgid "Download {{title}}"
+msgstr ""
+
+msgctxt "explore.sniffer.pullSelected_one"
+msgid "Download {{count}} selected"
+msgstr ""
+
+msgctxt "explore.sniffer.pullSelected_other"
+msgid "Download {{count}} selected"
+msgstr ""
+
+msgctxt "explore.sniffer.reading"
+msgid "Reading the page…"
+msgstr ""
+
+msgctxt "explore.sniffer.title"
+msgid "Detected on page"
 msgstr ""
 
 msgctxt "explore.tabLabel"
 msgid "Explore"
+msgstr ""
+
+msgctxt "explore.tabs.aria"
+msgid "Open pages"
+msgstr ""
+
+msgctxt "explore.tabs.close"
+msgid "Close this page"
+msgstr ""
+
+msgctxt "explore.tabs.open"
+msgid "New page"
+msgstr ""
+
+msgctxt "explore.tabs.untitled"
+msgid "New page"
 msgstr ""
 
 msgctxt "explore.toolbar.adBlock.accountNote"
@@ -496,6 +588,14 @@ msgstr ""
 
 msgctxt "explore.toolbar.adBlock.aria"
 msgid "Ad blocker"
+msgstr ""
+
+msgctxt "explore.toolbar.adBlock.blocked_one"
+msgid "{{count}} request blocked on this page"
+msgstr ""
+
+msgctxt "explore.toolbar.adBlock.blocked_other"
+msgid "{{count}} requests blocked on this page"
 msgstr ""
 
 msgctxt "explore.toolbar.adBlock.off"
@@ -526,6 +626,14 @@ msgctxt "explore.toolbar.aria"
 msgid "Explore browser controls"
 msgstr ""
 
+msgctxt "explore.toolbar.autoDownload.aria"
+msgid "Auto-download copied links"
+msgstr ""
+
+msgctxt "explore.toolbar.autoDownload.hint"
+msgid "Auto-download copied links with {{profileName}}"
+msgstr ""
+
 msgctxt "explore.toolbar.back"
 msgid "Back"
 msgstr ""
@@ -542,6 +650,14 @@ msgctxt "explore.toolbar.downloadWithProfile"
 msgid "Download · {{profileName}}"
 msgstr ""
 
+msgctxt "explore.toolbar.focus"
+msgid "Cinema focus"
+msgstr ""
+
+msgctxt "explore.toolbar.focusExit"
+msgid "Leave cinema focus"
+msgstr ""
+
 msgctxt "explore.toolbar.forward"
 msgid "Forward"
 msgstr ""
@@ -555,11 +671,15 @@ msgid "Open a video, playlist, or channel to download it"
 msgstr ""
 
 msgctxt "explore.toolbar.home"
-msgid "YouTube home"
+msgid "Explore home"
 msgstr ""
 
 msgctxt "explore.toolbar.interactiveHint"
 msgid "Interactive Download: choose format, subtitles and more…"
+msgstr ""
+
+msgctxt "explore.toolbar.mute"
+msgid "Mute this page"
 msgstr ""
 
 msgctxt "explore.toolbar.refusedHint"
@@ -568,6 +688,18 @@ msgstr ""
 
 msgctxt "explore.toolbar.reload"
 msgid "Reload"
+msgstr ""
+
+msgctxt "explore.toolbar.scheme.insecure"
+msgid "Not encrypted"
+msgstr ""
+
+msgctxt "explore.toolbar.scheme.none"
+msgid "No page loaded"
+msgstr ""
+
+msgctxt "explore.toolbar.scheme.secure"
+msgid "Encrypted connection"
 msgstr ""
 
 msgctxt "explore.toolbar.searchTooLong"
@@ -580,6 +712,10 @@ msgstr ""
 
 msgctxt "explore.toolbar.thisVideoHint"
 msgid "Download just this video with {{profileName}}"
+msgstr ""
+
+msgctxt "explore.toolbar.unmute"
+msgid "Unmute this page"
 msgstr ""
 
 msgctxt "explore.toolbar.zoom.hint"
@@ -784,6 +920,10 @@ msgstr ""
 
 msgctxt "notifications.filenameTemplateCannotFit"
 msgid "This video's name can't fit every part of your template, so the default name was used."
+msgstr ""
+
+msgctxt "notifications.folderPickerFailed"
+msgid "Could not open the folder picker."
 msgstr ""
 
 msgctxt "notifications.folderSelectFailed"
@@ -1074,6 +1214,10 @@ msgctxt "playlistPresets.videoFormatDesc.mp4"
 msgid "Prefer H.264 video + AAC audio in MP4 when possible"
 msgstr ""
 
+msgctxt "queue.addUrl"
+msgid "Add URL"
+msgstr ""
+
 msgctxt "queue.artifact.companion"
 msgid "Companion"
 msgstr ""
@@ -1115,7 +1259,7 @@ msgid "Remove each download from the list a few seconds after it finishes. Files
 msgstr ""
 
 msgctxt "queue.autoRemoveCompleted.label"
-msgid "Auto-clear done"
+msgid "Auto-clear"
 msgstr ""
 
 msgctxt "queue.cancelAllTitle"
@@ -1214,6 +1358,10 @@ msgctxt "queue.empty"
 msgid "Queued downloads will appear here"
 msgstr ""
 
+msgctxt "queue.emptyDescription"
+msgid "Downloads you start from the URL box, from Explore, or with the global hotkey land here."
+msgstr ""
+
 msgctxt "queue.filterAll"
 msgid "All"
 msgstr ""
@@ -1222,12 +1370,176 @@ msgctxt "queue.filtersLabel"
 msgid "Queue status filters"
 msgstr ""
 
+msgctxt "queue.find.allSites"
+msgid "All sites"
+msgstr ""
+
+msgctxt "queue.find.clear"
+msgid "Clear"
+msgstr ""
+
+msgctxt "queue.find.media.all"
+msgid "All types"
+msgstr ""
+
+msgctxt "queue.find.media.audio"
+msgid "Audio only"
+msgstr ""
+
+msgctxt "queue.find.media.subtitles"
+msgid "Subtitles"
+msgstr ""
+
+msgctxt "queue.find.media.video"
+msgid "Video"
+msgstr ""
+
+msgctxt "queue.find.mediaLabel"
+msgid "Filter by what it saves"
+msgstr ""
+
+msgctxt "queue.find.noMatches"
+msgid "No downloads match your filters"
+msgstr ""
+
+msgctxt "queue.find.noMatchesDescription"
+msgid "Try clearing the search or switching back to All."
+msgstr ""
+
+msgctxt "queue.find.placeholder"
+msgid "Search title, URL, format…"
+msgstr ""
+
+msgctxt "queue.find.reset"
+msgid "Reset filters"
+msgstr ""
+
+msgctxt "queue.find.siteLabel"
+msgid "Filter by site"
+msgstr ""
+
 msgctxt "queue.globalActionsLabel"
 msgid "All items"
 msgstr ""
 
-msgctxt "queue.header"
-msgid "Downloads"
+msgctxt "queue.inspector.added"
+msgid "Added"
+msgstr ""
+
+msgctxt "queue.inspector.copied"
+msgid "Copied"
+msgstr ""
+
+msgctxt "queue.inspector.copyLink"
+msgid "Copy link"
+msgstr ""
+
+msgctxt "queue.inspector.copyLogs"
+msgid "Copy diagnostic log"
+msgstr ""
+
+msgctxt "queue.inspector.details"
+msgid "Details"
+msgstr ""
+
+msgctxt "queue.inspector.emptyDescription"
+msgid "Pick a row to see where it came from, what it is saving and which files it made."
+msgstr ""
+
+msgctxt "queue.inspector.emptyTitle"
+msgid "Nothing selected"
+msgstr ""
+
+msgctxt "queue.inspector.errorTitle"
+msgid "Couldn't complete transfer"
+msgstr ""
+
+msgctxt "queue.inspector.files"
+msgid "Files ({{count}})"
+msgstr ""
+
+msgctxt "queue.inspector.finished"
+msgid "Finished"
+msgstr ""
+
+msgctxt "queue.inspector.format"
+msgid "Format"
+msgstr ""
+
+msgctxt "queue.inspector.inspectLogs"
+msgid "Inspect logs"
+msgstr ""
+
+msgctxt "queue.inspector.label"
+msgid "Download details"
+msgstr ""
+
+msgctxt "queue.inspector.logs"
+msgid "Logs"
+msgstr ""
+
+msgctxt "queue.inspector.missing"
+msgid "Missing"
+msgstr ""
+
+msgctxt "queue.inspector.noFiles"
+msgid "No files yet."
+msgstr ""
+
+msgctxt "queue.inspector.noLogs"
+msgid "Nothing yet. A log covers the run you are in; it is not kept across restarts."
+msgstr ""
+
+msgctxt "queue.inspector.notSet"
+msgid "Not set"
+msgstr ""
+
+msgctxt "queue.inspector.off"
+msgid "Off"
+msgstr ""
+
+msgctxt "queue.inspector.openFolder"
+msgid "Open"
+msgstr ""
+
+msgctxt "queue.inspector.progress"
+msgid "Progress"
+msgstr ""
+
+msgctxt "queue.inspector.remove"
+msgid "Remove"
+msgstr ""
+
+msgctxt "queue.inspector.retryNow"
+msgid "Retry Now"
+msgstr ""
+
+msgctxt "queue.inspector.savingTo"
+msgid "Saving to"
+msgstr ""
+
+msgctxt "queue.inspector.source"
+msgid "Source"
+msgstr ""
+
+msgctxt "queue.inspector.sponsorBlock"
+msgid "SponsorBlock"
+msgstr ""
+
+msgctxt "queue.inspector.state"
+msgid "State"
+msgstr ""
+
+msgctxt "queue.inspector.subtitles"
+msgid "Subtitles"
+msgstr ""
+
+msgctxt "queue.inspector.unknown"
+msgid "Unknown"
+msgstr ""
+
+msgctxt "queue.inspectorToggle"
+msgid "Show or hide the details panel"
 msgstr ""
 
 msgctxt "queue.item.audioKept"
@@ -1250,6 +1562,10 @@ msgctxt "queue.item.openDestinationFolder"
 msgid "Open destination folder"
 msgstr ""
 
+msgctxt "queue.item.openDestinationFolderShort"
+msgid "Reveal"
+msgstr ""
+
 msgctxt "queue.item.pause"
 msgid "Pause"
 msgstr ""
@@ -1260,6 +1576,10 @@ msgstr ""
 
 msgctxt "queue.item.pullNow"
 msgid "Pull now — skip the queue"
+msgstr ""
+
+msgctxt "queue.item.pullNowShort"
+msgid "Prioritize"
 msgstr ""
 
 msgctxt "queue.item.qualityLimited"
@@ -1342,6 +1662,10 @@ msgctxt "queue.item.waitingHint"
 msgid "{{site}} is rate-limiting this connection. Creelbox fetches this link's details after {{time}}, so the limit can clear."
 msgstr ""
 
+msgctxt "queue.item.waitingHintDownload"
+msgid "{{site}} is rate-limiting this connection. Creelbox starts no download from {{site}} before {{time}}, so the limit can clear."
+msgstr ""
+
 msgctxt "queue.listOffer.dismiss"
 msgid "Dismiss"
 msgstr ""
@@ -1398,12 +1722,48 @@ msgctxt "queue.listOffer.hint"
 msgid "Adds the list as its own row. This video is left out."
 msgstr ""
 
+msgctxt "queue.pauseAll"
+msgid "Pause All"
+msgstr ""
+
 msgctxt "queue.pauseAllTitle"
 msgid "Pause every active download and stop new ones from starting"
 msgstr ""
 
 msgctxt "queue.pausedBanner"
 msgid "The queue is paused — waiting items won't start until you resume it"
+msgstr ""
+
+msgctxt "queue.quickAdd.cancel"
+msgid "Cancel"
+msgstr ""
+
+msgctxt "queue.quickAdd.confirm"
+msgid "Add to queue"
+msgstr ""
+
+msgctxt "queue.quickAdd.description"
+msgid "Downloads it with the profile in force. The URL screen is where a download is set up in full."
+msgstr ""
+
+msgctxt "queue.quickAdd.placeholder"
+msgid "https://www.youtube.com/watch?v=…"
+msgstr ""
+
+msgctxt "queue.quickAdd.profileLabel"
+msgid "Downloads with"
+msgstr ""
+
+msgctxt "queue.quickAdd.title"
+msgid "Add a link to the queue"
+msgstr ""
+
+msgctxt "queue.quickAdd.urlLabel"
+msgid "Link"
+msgstr ""
+
+msgctxt "queue.resumeAll"
+msgid "Resume All"
 msgstr ""
 
 msgctxt "queue.resumeAllTitle"
@@ -1414,16 +1774,100 @@ msgctxt "queue.resumeQueueAction"
 msgid "Resume queue"
 msgstr ""
 
-msgctxt "queue.selectedActionsLabel"
-msgid "Selected items"
+msgctxt "queue.retryFailed_one"
+msgid "Retry Failed ({{count}})"
 msgstr ""
 
-msgctxt "queue.selectionSummary"
-msgid "{{selected}} selected · {{total}} total"
+msgctxt "queue.retryFailed_other"
+msgid "Retry Failed ({{count}})"
+msgstr ""
+
+msgctxt "queue.select.all"
+msgid "Select every download shown"
+msgstr ""
+
+msgctxt "queue.select.clear"
+msgid "Clear"
+msgstr ""
+
+msgctxt "queue.select.count_one"
+msgid "{{count}} selected"
+msgstr ""
+
+msgctxt "queue.select.count_other"
+msgid "{{count}} selected"
+msgstr ""
+
+msgctxt "queue.select.row"
+msgid "Select {{title}}"
+msgstr ""
+
+msgctxt "queue.sort.addedDesc"
+msgid "Newest first"
+msgstr ""
+
+msgctxt "queue.sort.label"
+msgid "Sort the queue"
+msgstr ""
+
+msgctxt "queue.sort.progressDesc"
+msgid "Progress"
+msgstr ""
+
+msgctxt "queue.sort.sizeDesc"
+msgid "Largest size"
+msgstr ""
+
+msgctxt "queue.sort.statusAsc"
+msgid "Status"
+msgstr ""
+
+msgctxt "queue.sort.titleAsc"
+msgid "Title A–Z"
+msgstr ""
+
+msgctxt "queue.statusGroup.active"
+msgid "Active"
+msgstr ""
+
+msgctxt "queue.statusGroup.all"
+msgid "All"
+msgstr ""
+
+msgctxt "queue.statusGroup.done"
+msgid "Completed"
+msgstr ""
+
+msgctxt "queue.statusGroup.error"
+msgid "Error"
+msgstr ""
+
+msgctxt "queue.statusGroup.paused"
+msgid "Paused"
+msgstr ""
+
+msgctxt "queue.statusStrip.build"
+msgid "Creelbox {{version}}"
+msgstr ""
+
+msgctxt "queue.statusStrip.profile"
+msgid "Profile: {{name}}"
+msgstr ""
+
+msgctxt "queue.statusStrip.switchProfile"
+msgid "Change the profile in force: {{name}}"
+msgstr ""
+
+msgctxt "queue.summaryBar"
+msgid "{{active}} active • {{paused}} paused • {{done}} completed • {{error}} errors"
 msgstr ""
 
 msgctxt "queue.tabLabel"
 msgid "Downloads"
+msgstr ""
+
+msgctxt "queue.table.actions"
+msgid "Actions"
 msgstr ""
 
 msgctxt "queue.table.added"
@@ -1518,6 +1962,26 @@ msgctxt "queue.tabTip"
 msgid "Downloads live in the Downloads tab now — open it anytime to track progress."
 msgstr ""
 
+msgctxt "queue.totalCount_one"
+msgid "{{count}} total"
+msgstr ""
+
+msgctxt "queue.totalCount_other"
+msgid "{{count}} total"
+msgstr ""
+
+msgctxt "queue.view.cards"
+msgid "Show as cards"
+msgstr ""
+
+msgctxt "queue.view.label"
+msgid "How downloads are shown"
+msgstr ""
+
+msgctxt "queue.view.table"
+msgid "Show as a table"
+msgstr ""
+
 msgctxt "releaseNotes.continue"
 msgid "Continue"
 msgstr ""
@@ -1588,6 +2052,14 @@ msgstr ""
 
 msgctxt "repair.causes.downloadFailed.title"
 msgid "Couldn't download what Creelbox needs"
+msgstr ""
+
+msgctxt "repair.causes.downloadStalled.body"
+msgid "Your connection to the download server is too slow or keeps dropping. Try again."
+msgstr ""
+
+msgctxt "repair.causes.downloadStalled.title"
+msgid "The download stopped moving"
 msgstr ""
 
 msgctxt "repair.causes.extractFailed.body"
@@ -1696,10 +2168,6 @@ msgstr ""
 
 msgctxt "repair.title"
 msgid "Setup needs your help"
-msgstr ""
-
-msgctxt "selectionOrder.editorTitle"
-msgid "How this profile picks"
 msgstr ""
 
 msgctxt "selectionOrder.rank.aacFileType.label"
@@ -1892,6 +2360,314 @@ msgstr ""
 
 msgctxt "selectionOrder.whyTitle"
 msgid "Why the profile picked this"
+msgstr ""
+
+msgctxt "settings.appearance.aboutDesc"
+msgid "Version and licence, sharing, and telling us what is wrong."
+msgstr ""
+
+msgctxt "settings.appearance.language"
+msgid "Language"
+msgstr ""
+
+msgctxt "settings.appearance.languageDesc"
+msgid "Creelbox speaks fifty."
+msgstr ""
+
+msgctxt "settings.appearance.theme"
+msgid "Theme"
+msgstr ""
+
+msgctxt "settings.appearance.themeCycleSub"
+msgid "The rail button cycles the same setting"
+msgstr ""
+
+msgctxt "settings.appearance.themeDarkSub"
+msgid "Creelbox dark ink"
+msgstr ""
+
+msgctxt "settings.appearance.themeDesc"
+msgid "Follow the system, or pick light or dark. The rail button cycles the same setting."
+msgstr ""
+
+msgctxt "settings.appearance.themeLightSub"
+msgid "Clean mint & white"
+msgstr ""
+
+msgctxt "settings.appearance.themeSystemSub"
+msgid "Follow OS appearance"
+msgstr ""
+
+msgctxt "settings.appearance.zoom"
+msgid "Interface size"
+msgstr ""
+
+msgctxt "settings.appearance.zoomDesc"
+msgid "Scales every screen."
+msgstr ""
+
+msgctxt "settings.autoSaved"
+msgid "Auto-saved"
+msgstr ""
+
+msgctxt "settings.behavior.reportsFootnote"
+msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
+msgstr ""
+
+msgctxt "settings.files.resetDefault"
+msgid "Reset default"
+msgstr ""
+
+msgctxt "settings.groups.about"
+msgid "About Creelbox"
+msgstr ""
+
+msgctxt "settings.groups.appearance"
+msgid "Appearance"
+msgstr ""
+
+msgctxt "settings.groups.atOnce"
+msgid "At the same time"
+msgstr ""
+
+msgctxt "settings.groups.connection"
+msgid "Connection"
+msgstr ""
+
+msgctxt "settings.groups.cookies"
+msgid "Cookies"
+msgstr ""
+
+msgctxt "settings.groups.explore"
+msgid "Explore"
+msgstr ""
+
+msgctxt "settings.groups.failures"
+msgid "When something goes wrong"
+msgstr ""
+
+msgctxt "settings.groups.files"
+msgid "Names and folders"
+msgstr ""
+
+msgctxt "settings.groups.media"
+msgid "Media preferences"
+msgstr ""
+
+msgctxt "settings.groups.pacing"
+msgid "Pacing"
+msgstr ""
+
+msgctxt "settings.groups.playlists"
+msgid "Playlists"
+msgstr ""
+
+msgctxt "settings.groups.shortcut"
+msgid "Shortcut"
+msgstr ""
+
+msgctxt "settings.groups.speed"
+msgid "Speed"
+msgstr ""
+
+msgctxt "settings.groups.whileRunning"
+msgid "While it runs"
+msgstr ""
+
+msgctxt "settings.nav.about"
+msgid "About"
+msgstr ""
+
+msgctxt "settings.nav.appearance"
+msgid "Appearance"
+msgstr ""
+
+msgctxt "settings.nav.behavior"
+msgid "Behaviour"
+msgstr ""
+
+msgctxt "settings.nav.cookies"
+msgid "Cookies"
+msgstr ""
+
+msgctxt "settings.nav.downloads"
+msgid "Downloads"
+msgstr ""
+
+msgctxt "settings.nav.explore"
+msgid "Explore"
+msgstr ""
+
+msgctxt "settings.nav.files"
+msgid "Files and folders"
+msgstr ""
+
+msgctxt "settings.nav.heading"
+msgid "Settings"
+msgstr ""
+
+msgctxt "settings.nav.label"
+msgid "Settings sections"
+msgstr ""
+
+msgctxt "settings.nav.network"
+msgid "Network"
+msgstr ""
+
+msgctxt "settings.nav.playlists"
+msgid "Playlists"
+msgstr ""
+
+msgctxt "settings.nav.profiles"
+msgid "Profiles"
+msgstr ""
+
+msgctxt "settings.navGroup.browser"
+msgid "Browser & Auth"
+msgstr ""
+
+msgctxt "settings.navGroup.engine"
+msgid "Engine & Network"
+msgstr ""
+
+msgctxt "settings.navGroup.general"
+msgid "General"
+msgstr ""
+
+msgctxt "settings.navGroup.system"
+msgid "System"
+msgstr ""
+
+msgctxt "settings.navPill.all"
+msgid "All"
+msgstr ""
+
+msgctxt "settings.navPill.hidden"
+msgid "Hidden"
+msgstr ""
+
+msgctxt "settings.navPill.off"
+msgid "Off"
+msgstr ""
+
+msgctxt "settings.network.pacingValuesSub"
+msgid "Values are in seconds"
+msgstr ""
+
+msgctxt "settings.savedFlash"
+msgid "Saved ✓"
+msgstr ""
+
+msgctxt "settings.search.clear"
+msgid "Clear"
+msgstr ""
+
+msgctxt "settings.search.empty"
+msgid "Nothing in settings matches “{{query}}”."
+msgstr ""
+
+msgctxt "settings.search.placeholder"
+msgid "Search settings… (Ctrl+F)"
+msgstr ""
+
+msgctxt "settings.search.resultsCount_one"
+msgid "Matched {{count}} section — edit directly below."
+msgstr ""
+
+msgctxt "settings.search.resultsCount_other"
+msgid "Matched {{count}} sections — edit directly below."
+msgstr ""
+
+msgctxt "settings.search.resultsHeading"
+msgid "Search results for “{{query}}”"
+msgstr ""
+
+msgctxt "settings.sections.about.lede"
+msgid "What this is, and how to tell us something about it."
+msgstr ""
+
+msgctxt "settings.sections.about.title"
+msgid "About"
+msgstr ""
+
+msgctxt "settings.sections.appearance.lede"
+msgid "How the window looks and what language it speaks."
+msgstr ""
+
+msgctxt "settings.sections.appearance.title"
+msgid "Appearance"
+msgstr ""
+
+msgctxt "settings.sections.behavior.lede"
+msgid "What the app does while it runs, and what it leaves behind."
+msgstr ""
+
+msgctxt "settings.sections.behavior.title"
+msgid "Behaviour"
+msgstr ""
+
+msgctxt "settings.sections.cookies.lede"
+msgid "How Creelbox proves to a site that you are signed in."
+msgstr ""
+
+msgctxt "settings.sections.cookies.title"
+msgid "Cookies"
+msgstr ""
+
+msgctxt "settings.sections.downloads.lede"
+msgid "How many things run at once, and what happens when one fails."
+msgstr ""
+
+msgctxt "settings.sections.downloads.title"
+msgid "Downloads"
+msgstr ""
+
+msgctxt "settings.sections.explore.lede"
+msgid "The browser built into Creelbox, and the sign-in it keeps."
+msgstr ""
+
+msgctxt "settings.sections.explore.title"
+msgid "Explore"
+msgstr ""
+
+msgctxt "settings.sections.files.lede"
+msgid "What a finished download is called and where it lands."
+msgstr ""
+
+msgctxt "settings.sections.files.title"
+msgid "Files and folders"
+msgstr ""
+
+msgctxt "settings.sections.network.lede"
+msgid "How requests leave this machine, and how fast they go out."
+msgstr ""
+
+msgctxt "settings.sections.network.title"
+msgid "Network"
+msgstr ""
+
+msgctxt "settings.sections.playlists.lede"
+msgid "How much of a long list Creelbox looks at before you choose."
+msgstr ""
+
+msgctxt "settings.sections.playlists.title"
+msgid "Playlists"
+msgstr ""
+
+msgctxt "settings.sections.profiles.lede"
+msgid "Which track and which picture Creelbox reaches for first."
+msgstr ""
+
+msgctxt "settings.sections.profiles.title"
+msgid "Profiles"
+msgstr ""
+
+msgctxt "settings.stepper.decrease"
+msgid "Fewer: {{label}}"
+msgstr ""
+
+msgctxt "settings.stepper.increase"
+msgid "More: {{label}}"
 msgstr ""
 
 msgctxt "share.copied"
@@ -2092,6 +2868,10 @@ msgctxt "status.retryingTransfer"
 msgid "Connection stalled, retrying ({{attempt}}/{{total}})…"
 msgstr ""
 
+msgctxt "status.retryingWithoutSignIn"
+msgid "Trying again without your Explore sign-in…"
+msgstr ""
+
 msgctxt "status.signingInWithExplore"
 msgid "Signing in with your Explore account…"
 msgstr ""
@@ -2188,6 +2968,22 @@ msgctxt "tray.tooltip"
 msgid "Creelbox"
 msgstr ""
 
+msgctxt "update.availablePill"
+msgid "v{{version}} ready"
+msgstr ""
+
+msgctxt "update.checkFailed"
+msgid "Could not check for updates"
+msgstr ""
+
+msgctxt "update.checkForUpdates"
+msgid "Check for updates"
+msgstr ""
+
+msgctxt "update.checking"
+msgid "Checking…"
+msgstr ""
+
 msgctxt "update.copied"
 msgid "Copied command to clipboard"
 msgstr ""
@@ -2210,6 +3006,10 @@ msgstr ""
 
 msgctxt "update.downloading"
 msgid "Downloading…"
+msgstr ""
+
+msgctxt "update.downloadingPercent"
+msgid "Downloading {{percent}}%"
 msgstr ""
 
 msgctxt "update.install"
@@ -2252,6 +3052,10 @@ msgctxt "update.upgrading"
 msgid "Upgrading…"
 msgstr ""
 
+msgctxt "update.upToDate"
+msgid "Up to date"
+msgstr ""
+
 msgctxt "videoCard.chapters_one"
 msgid "{{count}} chapter"
 msgstr ""
@@ -2265,11 +3069,11 @@ msgid "Loading…"
 msgstr ""
 
 msgctxt "videoCodec.auto"
-msgid "Auto"
+msgid "Auto (AV1 first)"
 msgstr ""
 
 msgctxt "videoCodec.description"
-msgid "Which codec to take first among streams of the same height. Auto keeps yt-dlp's own order, which favours AV1, the smallest; H.264 plays on older TVs and phones."
+msgid "Which codec to take first among streams of the same height. Auto keeps Creelbox's order: AV1 first, the smallest files, then VP9; H.264 plays on older TVs and phones."
 msgstr ""
 
 msgctxt "videoCodec.h264"
@@ -2288,39 +3092,96 @@ msgctxt "videoCodec.vp9"
 msgid "VP9 first"
 msgstr ""
 
-msgctxt "wizard.bulk.acceptedCount"
-msgid "Ready"
+msgctxt "wizard.blueprint.batchFootnote"
+msgid "Each video resolves your chosen tier independently"
 msgstr ""
 
-msgctxt "wizard.bulk.description"
-msgid "Paste video, playlist, channel, search, or audio URLs. Creelbox will clean duplicates before queueing."
+msgctxt "wizard.blueprint.collagePill"
+msgid "{{selected}} / {{total}} videos"
 msgstr ""
 
-msgctxt "wizard.bulk.emptyPreview"
-msgid "Paste one or more URLs to preview the batch."
+msgctxt "wizard.blueprint.downloadNow"
+msgid "Download Now"
 msgstr ""
 
-msgctxt "wizard.bulk.ignoredCount"
-msgid "Ignored"
+msgctxt "wizard.blueprint.items"
+msgid "Items"
 msgstr ""
 
-msgctxt "wizard.bulk.needsAtLeastOne"
-msgid "Add at least one supported URL to continue."
+msgctxt "wizard.blueprint.itemsCount"
+msgid "{{selected}} of {{total}} videos"
 msgstr ""
 
-msgctxt "wizard.bulk.reject.duplicate"
-msgid "Duplicate"
+msgctxt "wizard.blueprint.loadedCount"
+msgid "Playlist ({{count}} loaded)"
 msgstr ""
 
-msgctxt "wizard.bulk.textareaLabel"
-msgid "URL list"
+msgctxt "wizard.blueprint.mixedProfiles"
+msgid "Mixed profiles ({{count}})"
 msgstr ""
 
-msgctxt "wizard.bulk.textareaPlaceholder"
-msgid ""
-"https://example.com/video-1\n"
-"https://example.com/video-2\n"
-"https://example.com/video-3"
+msgctxt "wizard.blueprint.none"
+msgid "None"
+msgstr ""
+
+msgctxt "wizard.blueprint.noneSelected"
+msgid "None selected"
+msgstr ""
+
+msgctxt "wizard.blueprint.off"
+msgid "Off"
+msgstr ""
+
+msgctxt "wizard.blueprint.perItem"
+msgid "Per item"
+msgstr ""
+
+msgctxt "wizard.blueprint.perProfileFolders"
+msgid "Each profile's folder"
+msgstr ""
+
+msgctxt "wizard.blueprint.pillWithSize"
+msgid "Blueprint · {{size}}"
+msgstr ""
+
+msgctxt "wizard.blueprint.probedReady"
+msgid "Probed & ready"
+msgstr ""
+
+msgctxt "wizard.blueprint.queueNowCount_one"
+msgid "Queue {{count}} Item Now"
+msgstr ""
+
+msgctxt "wizard.blueprint.queueNowCount_other"
+msgid "Queue {{count}} Items Now"
+msgstr ""
+
+msgctxt "wizard.blueprint.sbChapters"
+msgid "Chapters"
+msgstr ""
+
+msgctxt "wizard.blueprint.sbRemove"
+msgid "Remove"
+msgstr ""
+
+msgctxt "wizard.blueprint.sbWithCount"
+msgid "{{mode}} ({{count}})"
+msgstr ""
+
+msgctxt "wizard.blueprint.singleFootnote"
+msgid "Uses your chosen format and save options"
+msgstr ""
+
+msgctxt "wizard.blueprint.singleItem"
+msgid "1 video"
+msgstr ""
+
+msgctxt "wizard.blueprint.singleTag"
+msgid "Single"
+msgstr ""
+
+msgctxt "wizard.blueprint.trigger"
+msgid "Blueprint"
 msgstr ""
 
 msgctxt "wizard.bulk.title"
@@ -2395,10 +3256,6 @@ msgctxt "wizard.confirm.labelVideo"
 msgid "Video"
 msgstr ""
 
-msgctxt "wizard.confirm.landIn"
-msgid "Your file will land in"
-msgstr ""
-
 msgctxt "wizard.confirm.landInMultiProfile_one"
 msgid "It'll land in the destination below"
 msgstr ""
@@ -2423,12 +3280,12 @@ msgctxt "wizard.confirm.profileBreakdownHeading"
 msgid "Profiles in this batch"
 msgstr ""
 
-msgctxt "wizard.confirm.pullIt"
-msgid "Pull it! ↓"
+msgctxt "wizard.confirm.queueCountButton_one"
+msgid "Queue {{count}} Item"
 msgstr ""
 
-msgctxt "wizard.confirm.pullItTooltip"
-msgid "Skips the queue — starts now, runs alongside other active downloads"
+msgctxt "wizard.confirm.queueCountButton_other"
+msgid "Queue {{count}} Items"
 msgstr ""
 
 msgctxt "wizard.confirm.readyHeadline"
@@ -2487,6 +3344,10 @@ msgctxt "wizard.folder.pictures"
 msgid "Pictures"
 msgstr ""
 
+msgctxt "wizard.folder.subfolder.hint"
+msgid "Keeps playlists and batches cleanly organized"
+msgstr ""
+
 msgctxt "wizard.folder.subfolder.invalid"
 msgid "Folder name has invalid characters"
 msgstr ""
@@ -2501,6 +3362,14 @@ msgstr ""
 
 msgctxt "wizard.folder.videos"
 msgid "Movies"
+msgstr ""
+
+msgctxt "wizard.footer.skipToSave"
+msgid "Skip to Save & Queue"
+msgstr ""
+
+msgctxt "wizard.footer.stepProgress"
+msgid "Step {{current}} of {{total}}"
 msgstr ""
 
 msgctxt "wizard.formats.audio"
@@ -2549,6 +3418,14 @@ msgstr ""
 
 msgctxt "wizard.formats.botWall.retryCta"
 msgid "Retry"
+msgstr ""
+
+msgctxt "wizard.formats.codecFilter.all"
+msgid "All"
+msgstr ""
+
+msgctxt "wizard.formats.codecFilter.label"
+msgid "Show one codec"
 msgstr ""
 
 msgctxt "wizard.formats.convert.bitrate"
@@ -2987,24 +3864,52 @@ msgctxt "wizard.formats.savesAs.reset"
 msgid "WebM can't hold {{codec}}, so the file type went back to Auto."
 msgstr ""
 
-msgctxt "wizard.formats.savesAs.value"
-msgid "Saves as .{{ext}}"
-msgstr ""
-
 msgctxt "wizard.formats.sizeUnknown"
 msgid "Size unknown"
 msgstr ""
 
-msgctxt "wizard.formats.skipToConfirm"
-msgid "Skip to confirm"
-msgstr ""
-
-msgctxt "wizard.formats.skipToConfirmTooltip"
-msgid "Uses your saved preferences for all remaining steps. To change a setting, continue step by step instead — your choice will be saved for next time."
-msgstr ""
-
 msgctxt "wizard.formats.sniffing"
 msgid "Sniffing out the best formats for you…"
+msgstr ""
+
+msgctxt "wizard.formats.table.bitrate"
+msgid "Bitrate"
+msgstr ""
+
+msgctxt "wizard.formats.table.choose"
+msgid "Choose a stream"
+msgstr ""
+
+msgctxt "wizard.formats.table.codec"
+msgid "Codec"
+msgstr ""
+
+msgctxt "wizard.formats.table.details"
+msgid "Details"
+msgstr ""
+
+msgctxt "wizard.formats.table.fps"
+msgid "FPS"
+msgstr ""
+
+msgctxt "wizard.formats.table.notes"
+msgid "Notes"
+msgstr ""
+
+msgctxt "wizard.formats.table.quality"
+msgid "Quality"
+msgstr ""
+
+msgctxt "wizard.formats.table.range"
+msgid "Range"
+msgstr ""
+
+msgctxt "wizard.formats.table.resolution"
+msgid "Resolution"
+msgstr ""
+
+msgctxt "wizard.formats.table.size"
+msgid "Size"
 msgstr ""
 
 msgctxt "wizard.formats.total"
@@ -3017,6 +3922,14 @@ msgstr ""
 
 msgctxt "wizard.formats.withAudio"
 msgid "with audio"
+msgstr ""
+
+msgctxt "wizard.header.backToExplore"
+msgid "Explore"
+msgstr ""
+
+msgctxt "wizard.header.backToUrlDeck"
+msgid "URL Deck"
 msgstr ""
 
 msgctxt "wizard.listPrompt.backgroundHint"
@@ -3133,6 +4046,14 @@ msgstr ""
 
 msgctxt "wizard.listPrompt.withProfile"
 msgid "With {{profileName}}"
+msgstr ""
+
+msgctxt "wizard.options.outputTitle"
+msgid "Output & Metadata Options"
+msgstr ""
+
+msgctxt "wizard.options.sponsorBlockTitle"
+msgid "SponsorBlock Filtering"
 msgstr ""
 
 msgctxt "wizard.output.embedChapters.description"
@@ -3379,28 +4300,20 @@ msgctxt "wizard.playlist.headingGeneric"
 msgid "Videos to download"
 msgstr ""
 
+msgctxt "wizard.playlist.inlineBatchDefault"
+msgid "Batch default"
+msgstr ""
+
+msgctxt "wizard.playlist.inlineProfilesToggle"
+msgid "Inline per-item profiles"
+msgstr ""
+
 msgctxt "wizard.playlist.itemCount_one"
 msgid "{{count}} video"
 msgstr ""
 
 msgctxt "wizard.playlist.itemCount_other"
 msgid "{{count}} videos"
-msgstr ""
-
-msgctxt "wizard.playlist.itemCountAudio_one"
-msgid "{{count}} track"
-msgstr ""
-
-msgctxt "wizard.playlist.itemCountAudio_other"
-msgid "{{count}} tracks"
-msgstr ""
-
-msgctxt "wizard.playlist.itemCountBulk_one"
-msgid "{{count}} URL"
-msgstr ""
-
-msgctxt "wizard.playlist.itemCountBulk_other"
-msgid "{{count}} URLs"
 msgstr ""
 
 msgctxt "wizard.playlist.loadingItems"
@@ -3471,6 +4384,10 @@ msgctxt "wizard.playlist.rangeApply"
 msgid "Apply range"
 msgstr ""
 
+msgctxt "wizard.playlist.rangeApplyShort"
+msgid "Apply"
+msgstr ""
+
 msgctxt "wizard.playlist.rangeFrom"
 msgid "From"
 msgstr ""
@@ -3499,16 +4416,32 @@ msgctxt "wizard.playlist.restore"
 msgid "Restore"
 msgstr ""
 
+msgctxt "wizard.playlist.rowSelectionTip"
+msgid "Tip: Click any row to toggle selection"
+msgstr ""
+
+msgctxt "wizard.playlist.searchClear"
+msgid "Clear search"
+msgstr ""
+
+msgctxt "wizard.playlist.searchEmptyDesc"
+msgid "Try another keyword or clear the filter to show all loaded items."
+msgstr ""
+
+msgctxt "wizard.playlist.searchEmptyTitle"
+msgid "No matching items"
+msgstr ""
+
+msgctxt "wizard.playlist.searchPlaceholder"
+msgid "Filter playlist tracks by song, artist, or URL…"
+msgstr ""
+
 msgctxt "wizard.playlist.selectAll"
 msgid "Select all"
 msgstr ""
 
-msgctxt "wizard.playlist.selectedCount_one"
-msgid "{{count}} selected"
-msgstr ""
-
-msgctxt "wizard.playlist.selectedCount_other"
-msgid "{{count}} selected"
+msgctxt "wizard.playlist.selectedTotalTag"
+msgid "{{selected}} of {{total}} selected"
 msgstr ""
 
 msgctxt "wizard.playlist.selectNone"
@@ -3517,6 +4450,10 @@ msgstr ""
 
 msgctxt "wizard.playlist.sortApi"
 msgid "Playlist order"
+msgstr ""
+
+msgctxt "wizard.playlist.sortDurationAsc"
+msgid "Shortest"
 msgstr ""
 
 msgctxt "wizard.playlist.sortFetchingDates"
@@ -3583,6 +4520,10 @@ msgctxt "wizard.playlistPresets.itemCount_other"
 msgid "{{count}} items"
 msgstr ""
 
+msgctxt "wizard.playlistPresets.selectedCount"
+msgid "{{count}} selected"
+msgstr ""
+
 msgctxt "wizard.playlistPresets.subhead"
 msgid "Each video resolves the chosen tier independently — heterogeneous playlists work without surprises."
 msgstr ""
@@ -3645,10 +4586,6 @@ msgstr ""
 
 msgctxt "wizard.profileEditor.action.chooseFolder"
 msgid "Choose destination folder"
-msgstr ""
-
-msgctxt "wizard.profileEditor.action.chooseIcon"
-msgid "Choose profile icon"
 msgstr ""
 
 msgctxt "wizard.profileEditor.action.removeLanguage"
@@ -3779,6 +4716,10 @@ msgctxt "wizard.profileEditor.dialogTitle"
 msgid "Download Profile"
 msgstr ""
 
+msgctxt "wizard.profileEditor.dialogTitleNamed"
+msgid "Edit profile — {{profileName}}"
+msgstr ""
+
 msgctxt "wizard.profileEditor.error.changeGlobalDestination"
 msgid "Could not change global destination."
 msgstr ""
@@ -3815,10 +4756,6 @@ msgctxt "wizard.profileEditor.field.languages"
 msgid "Languages"
 msgstr ""
 
-msgctxt "wizard.profileEditor.field.name"
-msgid "Profile name"
-msgstr ""
-
 msgctxt "wizard.profileEditor.field.nameAndIcon"
 msgid "Profile name and icon"
 msgstr ""
@@ -3829,6 +4766,14 @@ msgstr ""
 
 msgctxt "wizard.profileEditor.field.overridePath"
 msgid "Profile override path"
+msgstr ""
+
+msgctxt "wizard.profileEditor.field.pinToUrl"
+msgid "Pin to URL quick profiles"
+msgstr ""
+
+msgctxt "wizard.profileEditor.field.pinToUrlHint"
+msgid "Show in the 1-click switch bar on the URL screen (max {{count}})"
 msgstr ""
 
 msgctxt "wizard.profileEditor.field.quality"
@@ -3879,6 +4824,10 @@ msgctxt "wizard.profileEditor.goal.smartTv.tag"
 msgid "MP4 · H.264"
 msgstr ""
 
+msgctxt "wizard.profileEditor.howProfilePicks"
+msgid "How this profile picks"
+msgstr ""
+
 msgctxt "wizard.profileEditor.icon.archive"
 msgid "Archive"
 msgstr ""
@@ -3917,6 +4866,10 @@ msgstr ""
 
 msgctxt "wizard.profileEditor.icon.video"
 msgid "Video"
+msgstr ""
+
+msgctxt "wizard.profileEditor.iconSelected"
+msgid "Icon: {{label}}"
 msgstr ""
 
 msgctxt "wizard.profileEditor.mediaMode.audioOnly.description"
@@ -3967,20 +4920,20 @@ msgctxt "wizard.profileEditor.note.subtitlesOnly"
 msgid "This profile queues subtitle files only. Video, audio, SponsorBlock, and media conversion are skipped."
 msgstr ""
 
-msgctxt "wizard.profileEditor.panel.advanced.description"
-msgid "Profiles inherit the global destination unless you set a profile override."
-msgstr ""
-
-msgctxt "wizard.profileEditor.panel.advanced.title"
-msgid "Advanced options"
-msgstr ""
-
 msgctxt "wizard.profileEditor.panel.downloadType.description"
 msgid "Choose the primary way you want to download."
 msgstr ""
 
 msgctxt "wizard.profileEditor.panel.downloadType.title"
 msgid "Download type"
+msgstr ""
+
+msgctxt "wizard.profileEditor.panel.extras.description"
+msgid "The extra files this profile writes, and the parts it skips."
+msgstr ""
+
+msgctxt "wizard.profileEditor.panel.extras.title"
+msgid "Extras"
 msgstr ""
 
 msgctxt "wizard.profileEditor.panel.identity.description"
@@ -4001,6 +4954,14 @@ msgstr ""
 
 msgctxt "wizard.profileEditor.panel.output.title"
 msgid "Output options"
+msgstr ""
+
+msgctxt "wizard.profileEditor.panel.saving.description"
+msgid "Where this profile saves, and the name each file takes."
+msgstr ""
+
+msgctxt "wizard.profileEditor.panel.saving.title"
+msgid "Where it saves"
 msgstr ""
 
 msgctxt "wizard.profileEditor.panel.sponsorBlock.title"
@@ -4055,6 +5016,34 @@ msgctxt "wizard.profileEditor.subtitleSource.manualOnly"
 msgid "Manual only"
 msgstr ""
 
+msgctxt "wizard.profileEditor.tabBadge.audio"
+msgid "Audio"
+msgstr ""
+
+msgctxt "wizard.profileEditor.tabBadge.best"
+msgid "Best"
+msgstr ""
+
+msgctxt "wizard.profileEditor.tabBadge.subtitles"
+msgid "Subs"
+msgstr ""
+
+msgctxt "wizard.profileEditor.tabs.basics"
+msgid "Basics & Media"
+msgstr ""
+
+msgctxt "wizard.profileEditor.tabs.extras"
+msgid "Extras & SB"
+msgstr ""
+
+msgctxt "wizard.profileEditor.tabs.save"
+msgid "Where it saves"
+msgstr ""
+
+msgctxt "wizard.profileEditor.tabs.subtitles"
+msgid "Subtitles"
+msgstr ""
+
 msgctxt "wizard.profileSwitchRow.helpAria"
 msgid "{{label}} help"
 msgstr ""
@@ -4081,14 +5070,6 @@ msgstr ""
 
 msgctxt "wizard.review.areas.subtitles"
 msgid "subtitles"
-msgstr ""
-
-msgctxt "wizard.review.callout.body"
-msgid "Subtitles, SponsorBlock, extras like the thumbnail, folder and file name used to be separate steps. Click a row to change it."
-msgstr ""
-
-msgctxt "wizard.review.callout.title"
-msgid "All the other settings are on this page now"
 msgstr ""
 
 msgctxt "wizard.review.changed"
@@ -4137,10 +5118,6 @@ msgstr ""
 
 msgctxt "wizard.review.rows.subtitles"
 msgid "Subtitles"
-msgstr ""
-
-msgctxt "wizard.review.rowsHeading"
-msgid "Everything else"
 msgstr ""
 
 msgctxt "wizard.review.save.action"
@@ -4279,8 +5256,16 @@ msgctxt "wizard.steps.folder"
 msgid "Save"
 msgstr ""
 
+msgctxt "wizard.steps.formatAndQuality"
+msgid "Format & Quality"
+msgstr ""
+
 msgctxt "wizard.steps.formats"
 msgid "Format"
+msgstr ""
+
+msgctxt "wizard.steps.options"
+msgid "SponsorBlock & Output"
 msgstr ""
 
 msgctxt "wizard.steps.output"
@@ -4307,6 +5292,10 @@ msgctxt "wizard.steps.review"
 msgid "Review"
 msgstr ""
 
+msgctxt "wizard.steps.saveAndQueue"
+msgid "Save & Queue"
+msgstr ""
+
 msgctxt "wizard.steps.sponsorblock"
 msgid "SponsorBlock"
 msgstr ""
@@ -4317,6 +5306,10 @@ msgstr ""
 
 msgctxt "wizard.steps.url"
 msgid "URL"
+msgstr ""
+
+msgctxt "wizard.stepsNav"
+msgid "Download steps"
 msgstr ""
 
 msgctxt "wizard.subtitles.autoAssNote"
@@ -4387,12 +5380,52 @@ msgctxt "wizard.subtitles.sectionManual"
 msgid "Manual"
 msgstr ""
 
+msgctxt "wizard.summary.estimated"
+msgid "Estimated"
+msgstr ""
+
+msgctxt "wizard.summary.extras"
+msgid "Extras"
+msgstr ""
+
+msgctxt "wizard.summary.format"
+msgid "Format"
+msgstr ""
+
+msgctxt "wizard.summary.label"
+msgid "What this download will do"
+msgstr ""
+
+msgctxt "wizard.summary.notSet"
+msgid "Not set"
+msgstr ""
+
+msgctxt "wizard.summary.savingTo"
+msgid "Saving to"
+msgstr ""
+
+msgctxt "wizard.summary.sponsorBlock"
+msgid "SponsorBlock"
+msgstr ""
+
+msgctxt "wizard.summary.subtitles"
+msgid "Subtitles"
+msgstr ""
+
+msgctxt "wizard.summary.unknownSize"
+msgid "Not known"
+msgstr ""
+
+msgctxt "wizard.summary.untitled"
+msgid "Not probed yet"
+msgstr ""
+
 msgctxt "wizard.tabsNavAria"
 msgid "Download profile navigation"
 msgstr ""
 
-msgctxt "wizard.url.advanced"
-msgid "Advanced"
+msgctxt "wizard.title"
+msgid "Interactive Download"
 msgstr ""
 
 msgctxt "wizard.url.autoRemoveCompleted.description"
@@ -4413,14 +5446,6 @@ msgstr ""
 
 msgctxt "wizard.url.autoRetry.unit"
 msgid "times"
-msgstr ""
-
-msgctxt "wizard.url.bulkButton"
-msgid "Bulk URLs"
-msgstr ""
-
-msgctxt "wizard.url.bulkTooltip"
-msgid "Add and queue multiple URLs."
 msgstr ""
 
 msgctxt "wizard.url.clearAria"
@@ -4447,20 +5472,12 @@ msgctxt "wizard.url.clipboard.readFailed"
 msgid "Couldn't read the clipboard — paste the link into the field instead"
 msgstr ""
 
-msgctxt "wizard.url.clipboard.replacedLink"
-msgid "Replaced with copied link"
-msgstr ""
-
 msgctxt "wizard.url.clipboard.toggle"
 msgid "Watch clipboard"
 msgstr ""
 
 msgctxt "wizard.url.clipboard.toggleDescription"
 msgid "Auto-fill the URL field when you copy a video link."
-msgstr ""
-
-msgctxt "wizard.url.clipboard.undo"
-msgid "Undo"
 msgstr ""
 
 msgctxt "wizard.url.closeToTray.toggle"
@@ -4527,10 +5544,6 @@ msgctxt "wizard.url.cookies.enabledButNoFile"
 msgid "Pick a file to use cookies"
 msgstr ""
 
-msgctxt "wizard.url.cookies.exploreDescription"
-msgid "Uses your Explore sign-in only when a download needs it."
-msgstr ""
-
 msgctxt "wizard.url.cookies.exploreDisabled"
 msgid "The Explore tab is off, so downloads don't use your Explore sign-in. Turn it on under Explore below."
 msgstr ""
@@ -4559,12 +5572,36 @@ msgctxt "wizard.url.cookies.placeholder"
 msgid "No file selected"
 msgstr ""
 
+msgctxt "wizard.url.cookies.profileHelp"
+msgid "For a browser that isn't listed, like Floorp, Helium or Falkon, pick the one it's built on (Firefox or Chromium) and choose its profile folder. If you don't see the folder, type its path in the folder dialog."
+msgstr ""
+
+msgctxt "wizard.url.cookies.profileHiddenLinux"
+msgid "Profile folders are hidden: press Ctrl+H in the folder dialog to show them."
+msgstr ""
+
+msgctxt "wizard.url.cookies.profileLabel"
+msgid "Profile folder (optional)"
+msgstr ""
+
+msgctxt "wizard.url.cookies.profilePlaceholder"
+msgid "The browser's default profile"
+msgstr ""
+
 msgctxt "wizard.url.cookies.recommended"
 msgid "Recommended"
 msgstr ""
 
 msgctxt "wizard.url.cookies.risk"
 msgid "Risk: a cookies.txt contains every logged-in session for that browser — keep it private."
+msgstr ""
+
+msgctxt "wizard.url.cookies.signInStoppedWorking"
+msgid "{{site}} stopped working with your sign-in"
+msgstr ""
+
+msgctxt "wizard.url.cookies.signInStoppedWorkingDetail"
+msgid "Downloads from {{site}} now run signed out. Sign in to {{site}} again in <explore>Explore</explore>, and Creelbox will use it."
 msgstr ""
 
 msgctxt "wizard.url.cookies.sourceBrowser"
@@ -4589,6 +5626,182 @@ msgstr ""
 
 msgctxt "wizard.url.cookies.toggleDescription"
 msgid "Helps with videos your own account can watch, like your private videos."
+msgstr ""
+
+msgctxt "wizard.url.cookies.useSignInAgain"
+msgid "Use my sign-in again"
+msgstr ""
+
+msgctxt "wizard.url.deck.allProfiles"
+msgid "All {{count}} profiles & custom"
+msgstr ""
+
+msgctxt "wizard.url.deck.autoDownloadHint"
+msgid "A link you copy starts straight away with {{profileName}}"
+msgstr ""
+
+msgctxt "wizard.url.deck.autoDownloadTitle"
+msgid "Auto-download copied links"
+msgstr ""
+
+msgctxt "wizard.url.deck.batchPlaceholder"
+msgid "Paste multiple URLs (one per line) — Creelbox automatically removes duplicates…"
+msgstr ""
+
+msgctxt "wizard.url.deck.batchPull_one"
+msgid "Pull {{count}} URL"
+msgstr ""
+
+msgctxt "wizard.url.deck.batchPull_other"
+msgid "Pull {{count}} URLs"
+msgstr ""
+
+msgctxt "wizard.url.deck.batchReady_one"
+msgid "Ready {{count}} URL"
+msgstr ""
+
+msgctxt "wizard.url.deck.batchReady_other"
+msgid "Ready {{count}} URLs"
+msgstr ""
+
+msgctxt "wizard.url.deck.batchRemove"
+msgid "Remove {{url}}"
+msgstr ""
+
+msgctxt "wizard.url.deck.batchScope"
+msgid "Applies the active profile to every item"
+msgstr ""
+
+msgctxt "wizard.url.deck.clipboardDismiss"
+msgid "Dismiss"
+msgstr ""
+
+msgctxt "wizard.url.deck.clipboardTitle"
+msgid "Link on clipboard"
+msgstr ""
+
+msgctxt "wizard.url.deck.clipboardUse"
+msgid "Use link"
+msgstr ""
+
+msgctxt "wizard.url.deck.dedupe_one"
+msgid "{{count}} duplicate cleaned"
+msgstr ""
+
+msgctxt "wizard.url.deck.dedupe_other"
+msgid "{{count}} duplicates cleaned"
+msgstr ""
+
+msgctxt "wizard.url.deck.headingAccent"
+msgid "pull it clean."
+msgstr ""
+
+msgctxt "wizard.url.deck.headingLead"
+msgid "Drop a link,"
+msgstr ""
+
+msgctxt "wizard.url.deck.modeBatch"
+msgid "Batch Paste"
+msgstr ""
+
+msgctxt "wizard.url.deck.modeLabel"
+msgid "One link or a list"
+msgstr ""
+
+msgctxt "wizard.url.deck.modeSmart"
+msgid "Smart URL"
+msgstr ""
+
+msgctxt "wizard.url.deck.output"
+msgid "Output"
+msgstr ""
+
+msgctxt "wizard.url.deck.peekEntries_one"
+msgid "{{count}} item"
+msgstr ""
+
+msgctxt "wizard.url.deck.peekEntries_other"
+msgid "{{count}} items"
+msgstr ""
+
+msgctxt "wizard.url.deck.peekFailed"
+msgid "Could not read this link. The buttons below still work."
+msgstr ""
+
+msgctxt "wizard.url.deck.peekLooking"
+msgid "Reading the link…"
+msgstr ""
+
+msgctxt "wizard.url.deck.peekPickTracks"
+msgid "Pick tracks"
+msgstr ""
+
+msgctxt "wizard.url.deck.peekSizeApprox"
+msgid "~{{size}} est."
+msgstr ""
+
+msgctxt "wizard.url.deck.peekWillPull"
+msgid "Will pull: {{what}}"
+msgstr ""
+
+msgctxt "wizard.url.deck.pinnedDockCount"
+msgid "{{used}} / {{total}} pinned"
+msgstr ""
+
+msgctxt "wizard.url.deck.pinnedDockMeta"
+msgid "Drag cards here to reorder • Click pin on any profile below"
+msgstr ""
+
+msgctxt "wizard.url.deck.pinnedDockTitle"
+msgid "URL quick profiles — 1-click switch"
+msgstr ""
+
+msgctxt "wizard.url.deck.placeholder"
+msgid "Paste any URL — or multiple links (one per line)…"
+msgstr ""
+
+msgctxt "wizard.url.deck.pullsClear"
+msgid "Clear completed"
+msgstr ""
+
+msgctxt "wizard.url.deck.pullsMore_one"
+msgid "{{count}} more in Downloads"
+msgstr ""
+
+msgctxt "wizard.url.deck.pullsMore_other"
+msgid "{{count}} more in Downloads"
+msgstr ""
+
+msgctxt "wizard.url.deck.pullsOpen"
+msgid "Open Downloads"
+msgstr ""
+
+msgctxt "wizard.url.deck.pullsTitle"
+msgid "Active & recent pulls"
+msgstr ""
+
+msgctxt "wizard.url.deck.quickProfiles"
+msgid "Quick profiles — 1-click switch"
+msgstr ""
+
+msgctxt "wizard.url.deck.ready"
+msgid "YouTube & 2,000+ sites ready"
+msgstr ""
+
+msgctxt "wizard.url.deck.smartDisabledHint"
+msgid "Batch mode stays on while multiple links are in the box."
+msgstr ""
+
+msgctxt "wizard.url.deck.subtitle"
+msgid "Paste a single video, playlist, or multiple URLs — Creelbox adapts automatically."
+msgstr ""
+
+msgctxt "wizard.url.deck.switchProfile"
+msgid "Switch profile"
+msgstr ""
+
+msgctxt "wizard.url.deck.title"
+msgid "URL stream deck"
 msgstr ""
 
 msgctxt "wizard.url.downloadConnections.description"
@@ -4711,14 +5924,6 @@ msgctxt "wizard.url.hotkey.reset"
 msgid "Reset to default"
 msgstr ""
 
-msgctxt "wizard.url.hotkey.sectionDescription"
-msgid "Download whatever link you copy, from any app, without opening Creelbox."
-msgstr ""
-
-msgctxt "wizard.url.hotkey.sectionTitle"
-msgid "Global hotkey"
-msgstr ""
-
 msgctxt "wizard.url.hotkey.test"
 msgid "Test"
 msgstr ""
@@ -4767,16 +5972,8 @@ msgctxt "wizard.url.limitRate.off"
 msgid "Off"
 msgstr ""
 
-msgctxt "wizard.url.mascotBusy"
-msgid "Downloading in the background… I can multitask 😎"
-msgstr ""
-
 msgctxt "wizard.url.mascotCollection"
 msgid "Quick queues loaded items with {{profileName}}. Interactive lets you inspect or select items first."
-msgstr ""
-
-msgctxt "wizard.url.mascotIdle"
-msgid "Drop a link and let Creelbox pull it ✨"
 msgstr ""
 
 msgctxt "wizard.url.mascotSingle"
@@ -4879,16 +6076,8 @@ msgctxt "wizard.url.openedLink.added"
 msgid "Link opened in Creelbox"
 msgstr ""
 
-msgctxt "wizard.url.openedLink.replaced"
-msgid "Replaced with the link opened in Creelbox"
-msgstr ""
-
 msgctxt "wizard.url.pasteLink"
 msgid "Paste link"
-msgstr ""
-
-msgctxt "wizard.url.placeholder"
-msgid "https://..."
 msgstr ""
 
 msgctxt "wizard.url.playlistProbeLimit.current"
@@ -5015,8 +6204,16 @@ msgctxt "wizard.url.playlistScope.to"
 msgid "to"
 msgstr ""
 
+msgctxt "wizard.url.profile.active"
+msgid "Active"
+msgstr ""
+
 msgctxt "wizard.url.profile.activeLabel"
 msgid "Active profile"
+msgstr ""
+
+msgctxt "wizard.url.profile.activeUnpinned"
+msgid "Active: {{profileName}} (not pinned)"
 msgstr ""
 
 msgctxt "wizard.url.profile.badgeBuiltIn"
@@ -5031,8 +6228,20 @@ msgctxt "wizard.url.profile.badgeDisabled"
 msgid "Hidden"
 msgstr ""
 
+msgctxt "wizard.url.profile.badgeGlobal"
+msgid "Global"
+msgstr ""
+
 msgctxt "wizard.url.profile.badgeModified"
 msgid "Modified"
+msgstr ""
+
+msgctxt "wizard.url.profile.badgeOff"
+msgid "Off"
+msgstr ""
+
+msgctxt "wizard.url.profile.badgeOn"
+msgid "On"
 msgstr ""
 
 msgctxt "wizard.url.profile.builtinName.audio-only"
@@ -5087,8 +6296,36 @@ msgctxt "wizard.url.profile.builtinName.subtitles-only"
 msgid "Subtitles only"
 msgstr ""
 
+msgctxt "wizard.url.profile.capabilityOverride"
+msgid "Override"
+msgstr ""
+
+msgctxt "wizard.url.profile.capabilitySponsorBlock"
+msgid "SB"
+msgstr ""
+
+msgctxt "wizard.url.profile.capabilitySubtitles"
+msgid "+Subs"
+msgstr ""
+
 msgctxt "wizard.url.profile.changeGlobalDestination"
 msgid "Change global destination"
+msgstr ""
+
+msgctxt "wizard.url.profile.chooseFolder"
+msgid "Choose another folder…"
+msgstr ""
+
+msgctxt "wizard.url.profile.custom"
+msgid "Custom"
+msgstr ""
+
+msgctxt "wizard.url.profile.density.grid"
+msgid "Grid view"
+msgstr ""
+
+msgctxt "wizard.url.profile.density.list"
+msgid "Compact list"
 msgstr ""
 
 msgctxt "wizard.url.profile.destinationDetail.global"
@@ -5123,16 +6360,60 @@ msgctxt "wizard.url.profile.editActive"
 msgid "Edit active profile"
 msgstr ""
 
-msgctxt "wizard.url.profile.enableHint"
-msgid "Hidden profiles stay here but disappear from every profile picker."
+msgctxt "wizard.url.profile.emptySlotHint"
+msgid "Pin below"
+msgstr ""
+
+msgctxt "wizard.url.profile.emptySlotTitle"
+msgid "Slot #{{index}}"
 msgstr ""
 
 msgctxt "wizard.url.profile.enableToggleAria"
 msgid "Show profile in pickers: {{profileName}}"
 msgstr ""
 
+msgctxt "wizard.url.profile.filter.all"
+msgid "All"
+msgstr ""
+
+msgctxt "wizard.url.profile.filter.audio"
+msgid "Audio & subs"
+msgstr ""
+
+msgctxt "wizard.url.profile.filter.custom"
+msgid "Custom"
+msgstr ""
+
+msgctxt "wizard.url.profile.filter.hidden"
+msgid "Hidden"
+msgstr ""
+
+msgctxt "wizard.url.profile.filter.pinned"
+msgid "Pinned to URL"
+msgstr ""
+
+msgctxt "wizard.url.profile.filter.video"
+msgid "Video"
+msgstr ""
+
+msgctxt "wizard.url.profile.hidden"
+msgid "Hidden"
+msgstr ""
+
+msgctxt "wizard.url.profile.hiddenToggle"
+msgid "Hidden"
+msgstr ""
+
 msgctxt "wizard.url.profile.lastEnabledHint"
 msgid "Keep at least one profile available."
+msgstr ""
+
+msgctxt "wizard.url.profile.libraryEmpty"
+msgid "No profile matches that."
+msgstr ""
+
+msgctxt "wizard.url.profile.libraryEmptyClear"
+msgid "Clear search and filter"
 msgstr ""
 
 msgctxt "wizard.url.profile.manageProfiles"
@@ -5145,6 +6426,10 @@ msgstr ""
 
 msgctxt "wizard.url.profile.menuTitle"
 msgid "Switch profile"
+msgstr ""
+
+msgctxt "wizard.url.profile.modified"
+msgid "Modified"
 msgstr ""
 
 msgctxt "wizard.url.profile.movableProfile"
@@ -5183,28 +6468,48 @@ msgctxt "wizard.url.profile.outputMissing"
 msgid "This profile saves to a folder that isn't set. Choose a folder in the profile, or set it back to the default."
 msgstr ""
 
-msgctxt "wizard.url.profile.panelDescription"
-msgid "Create, select, edit, or remove reusable download setups."
-msgstr ""
-
 msgctxt "wizard.url.profile.panelTitle"
 msgid "Download Profiles"
+msgstr ""
+
+msgctxt "wizard.url.profile.pinAria"
+msgid "Pin {{profileName}} to the URL screen"
+msgstr ""
+
+msgctxt "wizard.url.profile.pinnedFull"
+msgid "The URL screen shows {{count}} at a time. Pin more and they wait for a free slot."
+msgstr ""
+
+msgctxt "wizard.url.profile.previewOnUrl"
+msgid "Preview on URL screen"
 msgstr ""
 
 msgctxt "wizard.url.profile.remove"
 msgid "Remove"
 msgstr ""
 
-msgctxt "wizard.url.profile.reorderHint"
-msgid "Drag a profile to move it. Every profile picker follows this order."
-msgstr ""
-
 msgctxt "wizard.url.profile.reset"
 msgid "Reset"
 msgstr ""
 
+msgctxt "wizard.url.profile.resetOrder"
+msgid "Reset order"
+msgstr ""
+
 msgctxt "wizard.url.profile.savesTo"
 msgid "Saves to"
+msgstr ""
+
+msgctxt "wizard.url.profile.searchLabel"
+msgid "Search profiles"
+msgstr ""
+
+msgctxt "wizard.url.profile.searchPlaceholder"
+msgid "Search profiles, 4K, H.264…"
+msgstr ""
+
+msgctxt "wizard.url.profile.selected"
+msgid "Selected"
 msgstr ""
 
 msgctxt "wizard.url.profile.switchAria"
@@ -5213,6 +6518,30 @@ msgstr ""
 
 msgctxt "wizard.url.profile.switchTitle"
 msgid "Switch download profile"
+msgstr ""
+
+msgctxt "wizard.url.profile.unpinAria"
+msgid "Unpin {{profileName}} from the URL screen"
+msgstr ""
+
+msgctxt "wizard.url.profile.urlSlot"
+msgid "URL #{{index}}"
+msgstr ""
+
+msgctxt "wizard.url.profile.use"
+msgid "Use"
+msgstr ""
+
+msgctxt "wizard.url.profile.useGlobalFolder"
+msgid "Use the global folder"
+msgstr ""
+
+msgctxt "wizard.url.profile.visible"
+msgid "Visible"
+msgstr ""
+
+msgctxt "wizard.url.profile.visibleBadge"
+msgid "{{visible}} visible • {{pinned}} pinned to URL"
 msgstr ""
 
 msgctxt "wizard.url.proxy.clear"
@@ -5265,54 +6594,6 @@ msgstr ""
 
 msgctxt "wizard.url.reports.toggleDescription"
 msgid "No tracking. Once a day, an anonymous heartbeat sends the app version, install channel, OS, language, country and roughly how long ago Creelbox was installed, so we can count active and new users. When Creelbox sets up or updates its download engine or media tools, it also reports whether that worked and roughly how long it took. No IDs, URLs, video titles or filenames."
-msgstr ""
-
-msgctxt "wizard.url.settings.behaviorDescription"
-msgid "Global behavior that affects profile-driven downloads too."
-msgstr ""
-
-msgctxt "wizard.url.settings.behaviorHeading"
-msgid "Download behavior"
-msgstr ""
-
-msgctxt "wizard.url.settings.inputHeading"
-msgid "Input"
-msgstr ""
-
-msgctxt "wizard.url.style.aurora.description"
-msgid "Glass panels over a moving sky. Needs graphics acceleration."
-msgstr ""
-
-msgctxt "wizard.url.style.aurora.label"
-msgid "Aurora"
-msgstr ""
-
-msgctxt "wizard.url.style.minimal.description"
-msgid "Solid, quiet surfaces. Runs light on any computer."
-msgstr ""
-
-msgctxt "wizard.url.style.minimal.label"
-msgid "Minimal"
-msgstr ""
-
-msgctxt "wizard.url.style.modeDescription"
-msgid "Both styles come in light and dark."
-msgstr ""
-
-msgctxt "wizard.url.style.modeLabel"
-msgid "Style"
-msgstr ""
-
-msgctxt "wizard.url.style.panelDescription"
-msgid "How Creelbox looks. Switch between light and dark in the footer."
-msgstr ""
-
-msgctxt "wizard.url.style.panelTitle"
-msgid "Appearance"
-msgstr ""
-
-msgctxt "wizard.url.style.unavailableNotice"
-msgid "{{style}} needs graphics acceleration, which isn't available right now, so Creelbox is showing {{fallback}}."
 msgstr ""
 
 msgctxt "wizard.url.tabs.profiles"

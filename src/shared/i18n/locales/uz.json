@@ -1,10 +1,14 @@
 {
 	"about": {
 		"button": "Dastur haqida",
+		"forkNotice": "Antonio Orionus yaratgan GPLv3 loyihasi asosida qurilgan. Undan mustaqil va uning muallifi tomonidan ma'qullanmagan.",
 		"githubLink": "GitHub",
-		"licenseLine": "GPLv3 · muallif: Antonio Orionus",
+		"headlineSubtitle": "Ichki brauzerga ega yuklab oluvchi",
+		"licenseLine": "GPLv3 · muallif: Mohamed Fayis Elayodath",
+		"meta": "Versiya {{version}} • Bepul va ochiq manbali • Windows, macOS va Linux",
 		"openTitle": "Creelbox haqida",
-		"tagline": "YouTube va 2000+ boshqa saytlar uchun tez va qulay yuklab oluvchi.",
+		"reportIssue": "Muammo haqida xabar berish",
+		"tagline": "Havolani joylang yoki saytni ko'zdan kechiring. YouTube va 2000+ boshqa saytlar.",
 		"thirdPartyNotices": "Uchinchi tomon bildirishnomalarini ko'rish",
 		"websiteLink": "Veb-sayt"
 	},
@@ -20,8 +24,6 @@
 		"feedbackNudge": "Creelbox yoqdimi? Fikringizni bilmoqchiman! 💬",
 		"logs": "Jurnallar",
 		"saveDiagnostics": "Diagnostika faylini saqlash",
-		"saveDiagnosticsDescription": "Jurnallar va ilova ma'lumotlarini Yuklanmalar jildidagi bitta faylga to'playdi, uni GitHub issue'ga biriktirish mumkin. Foydalanuvchi jildingiz nomi olib tashlanadi; video havolalari va sarlavhalari qoladi.",
-		"styleHint": "Yangi: bu yerda Aurora yoki Minimalistik uslubini tanlang",
 		"theme": "Mavzu",
 		"zoomIn": "Kattalashtirish",
 		"zoomOut": "Kichraytirish"
@@ -57,16 +59,6 @@
 			"reload": "Yangilash"
 		}
 	},
-	"donate": {
-		"copied": "Nusxalandi!",
-		"copyAddress": "Manzilni nusxalash",
-		"description": "Creelbox bepul va ochiq manbali, reklamasiz va pullik tarifsiz. Xayriya ixtiyoriy bo'lib, yo'l xaritasiga hech qanday ta'sir bermaydi.",
-		"footerLabel": "Xayriya",
-		"footerTooltip": "Creelbox ni qo'llab-quvvatlang",
-		"qrAlt": "{{coin}} xayriya manzili QR kodi",
-		"title": "Creelbox ni qo'llab-quvvatlang",
-		"warning": "Kripto to'lovlarni qaytarib bo'lmaydi. Faqat ko'rsatilgan tarmoq orqali yuboring va manzilni to'liq solishtiring."
-	},
 	"errors": {
 		"noSubtitlesIn": "Bu videoda {{languages}} tillarida subtitr yo'q.",
 		"ytdlp": {
@@ -78,6 +70,7 @@
 			"geoBlocked": "Bu video sizning mintaqangizda mavjud emas.",
 			"ipBlock": "Sayt bu ulanishdan keladigan so'rovlarni bloklayapti. Keyinroq qayta urinib ko'ring.",
 			"loginRequired": "Bu video uchun tizimga kirgan hisob kerak.",
+			"mediaUrlRefused": "Sahifani o'qigandan so'ng sayt media havolasini rad etdi, bu odatda havola muddati tugaganini yoki ekstraktor eskirganini anglatadi. Yangisini olish uchun qayta urining; agar yana ishlamasa, Sozlamalarda yt-dlp ni yangilang.",
 			"missingDependency": "Creelbox FFmpeg yoki FFprobe ni topa olmadi. Sozlashni qayta ishga tushiring yoki FFmpeg joylashuvini belgilang, so'ng yuklab olishni qayta urinib ko'ring.",
 			"network": "Tarmoq xatosi. Aloqangizni tekshiring va qayta urining.",
 			"noSubtitles": "Bu videoda so'ralgan tillarda subtitr yo'q.",
@@ -100,6 +93,21 @@
 			"proxyTitle": "Kashfiyot proxy orqali ulana olmaydi",
 			"retry": "Qayta urinish"
 		},
+		"home": {
+			"body": "Creelbox ichida reklamasiz ko'ring. Istalgan video, pleylist yoki Short ustiga sichqonchaning o'ng tugmasini bosib, faol profilingiz bilan yuklab oling.",
+			"dial": {
+				"archive": "Filmlar, konsertlar va ma'ruzalar",
+				"bandcamp": "To'liq albomlar va FLAC",
+				"dailymotion": "HD translyatsiya oqimlari",
+				"reddit": "Audiosi birlashtirilgan video",
+				"soundcloud": "Setlar, mikslar va yo'qotishsiz audio",
+				"twitch": "O'tgan translyatsiyalar va kliplar",
+				"vimeo": "4K ProRes va kino",
+				"youtube": "Videolar, Shortlar va mikslar"
+			},
+			"titleAccent": "2 000+ qo'llab-quvvatlanadigan saytlar",
+			"titleLead": "Kashfiyot"
+		},
 		"linkCallout": {
 			"body": "Sahifadagi istalgan video, pleylist yoki kanal havolasini sichqonchaning o‘ng tugmasi bilan bosing: faol profil bilan yuklab oling, boshqa profilni tanlang yoki Interaktiv yuklab olishni oching.",
 			"title": "Yuklab olish uchun havolani sichqonchaning o‘ng tugmasi bilan bosing"
@@ -113,6 +121,7 @@
 				"uploads": "Yuklangan videolarni fonda yuklab olish",
 				"watchLater": "«Keyinroq ko'rish»ni fonda yuklab olish"
 			},
+			"chooseFromList": "Nimani yuklab olishni tanlang…",
 			"copyLink": "Havolani nusxalash",
 			"downloadFirst": "Birinchi {{count}} tasini yuklab olish",
 			"downloadThisVideo": "Bu videoni yuklab olish · {{profileName}}",
@@ -144,7 +153,6 @@
 			"useExplore": "Kashfiyot orqali kirishdan foydalanish"
 		},
 		"settings": {
-			"description": "YouTube yoki boshqa istalgan saytni Creelbox ichida ko'ring va hisob talab qiladigan videolar uchun kiring.",
 			"idleUnload": "Faol bo'lmaganda xotirani bo'shatish",
 			"idleUnloadDescription": "Boshqa varaqda 5 daqiqadan so'ng YouTube bosh sahifasi yoki qidiruv sahifasini yopadi. Qaytganingizda u qayta yuklanadi, bu bir necha soniya oladi.",
 			"searchEngine": "Qidiruv tizimi",
@@ -155,14 +163,37 @@
 			"signOutConfirm": "Chiqish",
 			"signOutConfirmBody": "Bu Kashfiyotdagi kirishlaringiz va ko'rish ma'lumotlarini barcha saytlar bo'yicha tozalaydi. Hisob talab qiladigan yuklab olishlar qayta kirmaguningizcha muvaffaqiyatsiz bo'ladi.",
 			"signOutConfirmTitle": "Kashfiyotdan chiqilsinmi?",
-			"signOutDescription": "Kashfiyotdagi kirishlaringiz va ko'rish ma'lumotlarini barcha saytlar bo'yicha tozalaydi.",
-			"title": "Kashfiyot"
+			"signOutDescription": "Kashfiyotdagi kirishlaringiz va ko'rish ma'lumotlarini barcha saytlar bo'yicha tozalaydi."
+		},
+		"sniffer": {
+			"activeProfile": "Faol profil",
+			"detected_one": "{{count}} ta aniqlandi",
+			"detected_other": "{{count}} ta aniqlandi",
+			"empty": "Bu sahifada ijro etiladigan hech narsa topilmadi.",
+			"failed": "Bu sahifani o'qib bo'lmadi.",
+			"found_one": "Bu sahifada {{count}} ta ijro etiladigan oqim",
+			"found_other": "Bu sahifada {{count}} ta ijro etiladigan oqim",
+			"open": "Bu sahifadagi oqimlar",
+			"pickSome": "Yuqoridan oqimni tanlang",
+			"pullOne": "{{title}} ni yuklab olish",
+			"pullSelected_one": "Tanlangan {{count}} tasini yuklab olish",
+			"pullSelected_other": "Tanlangan {{count}} tasini yuklab olish",
+			"reading": "Sahifa o'qilmoqda…",
+			"title": "Sahifada aniqlangan"
 		},
 		"tabLabel": "Kashfiyot",
+		"tabs": {
+			"aria": "Ochiq sahifalar",
+			"close": "Bu sahifani yopish",
+			"open": "Yangi sahifa",
+			"untitled": "Yangi sahifa"
+		},
 		"toolbar": {
 			"adBlock": {
 				"accountNote": "YouTube tizimga kirgan hisoblar uchun reklama blokerlariga qarshilik qilishi mumkin.",
 				"aria": "Reklama blokeri",
+				"blocked_one": "Bu sahifada {{count}} ta so'rov bloklandi",
+				"blocked_other": "Bu sahifada {{count}} ta so'rov bloklandi",
 				"off": "Reklama blokeri: o'chiq — yoqish uchun bosing",
 				"on": "Reklama blokeri: yoniq — o'chirish uchun bosing",
 				"starting": "Reklama blokeri: ishga tushmoqda — o'chirish uchun bosing",
@@ -171,20 +202,33 @@
 			"addressAria": "Manzil",
 			"addressPlaceholder": "{{engine}} orqali qidiring yoki istalgan saytni oching (Vimeo, Instagram…)",
 			"aria": "Kashfiyot brauzer boshqaruvlari",
+			"autoDownload": {
+				"aria": "Nusxalangan havolalarni avtomatik yuklab olish",
+				"hint": "Nusxalangan havolalarni {{profileName}} bilan avtomatik yuklab olish"
+			},
 			"back": "Orqaga",
 			"compactLayout": "Ixcham ko'rinish",
 			"download": "Yuklab olish",
 			"downloadWithProfile": "Yuklab olish · {{profileName}}",
+			"focus": "Kino rejimi",
+			"focusExit": "Kino rejimidan chiqish",
 			"forward": "Oldinga",
 			"fullLayout": "To'liq ko'rinishni ko'rsatish",
 			"grabUnavailable": "Yuklab olish uchun video, pleylist yoki kanalni oching",
-			"home": "YouTube bosh sahifasi",
+			"home": "Kashfiyot bosh sahifasi",
 			"interactiveHint": "Interaktiv yuklab olish: format, subtitr va boshqalarni tanlang…",
+			"mute": "Bu sahifa ovozini o'chirish",
 			"refusedHint": "Kashfiyot bu manzilni ocha olmaydi.",
 			"reload": "Qayta yuklash",
+			"scheme": {
+				"insecure": "Shifrlanmagan",
+				"none": "Sahifa yuklanmagan",
+				"secure": "Shifrlangan ulanish"
+			},
 			"searchTooLong": "Bu qidiruv juda uzun.",
 			"thisVideo": "Bu video",
 			"thisVideoHint": "Faqat shu videoni {{profileName}} bilan yuklab olish",
+			"unmute": "Bu sahifa ovozini yoqish",
 			"zoom": {
 				"hint": "Sahifa masshtabi: {{percent}}%",
 				"in": "Kattalashtirish",
@@ -255,6 +299,7 @@
 		"exploreSignOutFailed": "Kashfiyotdan chiqib bo'lmadi. Qayta urinib ko'ring.",
 		"filenameFolderTooDeep": "Bu jild tizimingiz uchun juda chuqur. Yuklab olish baribir muvaffaqiyatsiz bo'lishi mumkin — qisqaroq jild tanlang.",
 		"filenameTemplateCannotFit": "Bu videoning nomi shablonningizning har bir qismiga sig'maydi, shuning uchun standart nom ishlatildi.",
+		"folderPickerFailed": "Jild tanlagichni ochib bo'lmadi.",
 		"folderSelectFailed": "Jild tanlagichni ochib bo'lmadi.",
 		"hotkey": {
 			"alreadyQueued": "Allaqachon navbatda — nusxa qo'shilmadi",
@@ -353,6 +398,7 @@
 		}
 	},
 	"queue": {
+		"addUrl": "URL qo'shish",
 		"artifact": {
 			"companion": "Qo‘shimcha fayl",
 			"description": "Tavsif",
@@ -366,7 +412,7 @@
 		"attentionBadge_other": "{{count}} ta yuklab olish e'tiboringizni kutmoqda",
 		"autoRemoveCompleted": {
 			"hint": "Har bir yuklamani tugagach, bir necha soniyadan so‘ng ro‘yxatdan olib tashlaydi. Fayllar jildingizda qoladi.",
-			"label": "Tugagach avtomatik tozalash"
+			"label": "Avto-tozalash"
 		},
 		"cancelAllTitle": "Barcha faol va kutayotgan yuklamalarni bekor qilish",
 		"choice": {
@@ -398,19 +444,69 @@
 		},
 		"clearTitle": "Tugallangan yuklamalarni tozalash",
 		"empty": "Navbatga qo‘shilgan yuklab olishlar shu yerda ko‘rinadi",
+		"emptyDescription": "URL maydonidan, Kashfiyotdan yoki global tez tugma orqali boshlagan yuklamalaringiz shu yerga tushadi.",
 		"filterAll": "Hammasi",
 		"filtersLabel": "Navbat holati filtrlari",
+		"find": {
+			"allSites": "Barcha saytlar",
+			"clear": "Tozalash",
+			"media": {
+				"all": "Barcha turlar",
+				"audio": "Faqat audio",
+				"subtitles": "Subtitrlar",
+				"video": "Video"
+			},
+			"mediaLabel": "Saqlanadigan turi bo'yicha filtrlash",
+			"noMatches": "Filtrlaringizga mos yuklamalar topilmadi",
+			"noMatchesDescription": "Qidiruvni tozalab ko'ring yoki Hammasi ga qayting.",
+			"placeholder": "Sarlavha, URL, format bo'yicha qidirish…",
+			"reset": "Filtrlarni tiklash",
+			"siteLabel": "Sayt bo'yicha filtrlash"
+		},
 		"globalActionsLabel": "Barcha elementlar",
-		"header": "Yuklamalar",
+		"inspector": {
+			"added": "Qo'shilgan",
+			"copied": "Nusxalandi",
+			"copyLink": "Havolani nusxalash",
+			"copyLogs": "Diagnostika jurnalini nusxalash",
+			"details": "Tafsilotlar",
+			"emptyDescription": "Qayerdan kelganini, nimani saqlayotganini va qaysi fayllarni yaratganini ko'rish uchun qatorni tanlang.",
+			"emptyTitle": "Hech narsa tanlanmagan",
+			"errorTitle": "Uzatishni yakunlab bo'lmadi",
+			"files": "Fayllar ({{count}})",
+			"finished": "Tugagan",
+			"format": "Format",
+			"inspectLogs": "Jurnallarni ko'rish",
+			"label": "Yuklama tafsilotlari",
+			"logs": "Jurnallar",
+			"missing": "Yo'q",
+			"noFiles": "Hali fayllar yo'q.",
+			"noLogs": "Hali hech narsa yo'q. Jurnal joriy ishga tushirishni qamrab oladi; qayta ishga tushirishlar orasida saqlanmaydi.",
+			"notSet": "Belgilanmagan",
+			"off": "O'chiq",
+			"openFolder": "Ochish",
+			"progress": "Jarayon",
+			"remove": "Olib tashlash",
+			"retryNow": "Hozir qayta urinish",
+			"savingTo": "Saqlash joyi",
+			"source": "Manba",
+			"sponsorBlock": "SponsorBlock",
+			"state": "Holat",
+			"subtitles": "Subtitrlar",
+			"unknown": "Noma'lum"
+		},
+		"inspectorToggle": "Tafsilotlar panelini ko'rsatish yoki yashirish",
 		"item": {
 			"audioKept": "Tovush olib tashlanmadi",
 			"audioKeptSubtitlesFailed": "Tovush olib tashlanmadi · ba'zi subtitrlar yuklanmadi",
 			"cancel": "Bekor qilish",
 			"defaultError": "Yuklama muvaffaqiyatsiz",
 			"openDestinationFolder": "Manzil papkasini ochish",
+			"openDestinationFolderShort": "Ko'rsatish",
 			"pause": "To'xtatish",
 			"pendingOnly": "Faqat kutilayotganlar",
 			"pullNow": "Hozir yuklab olish — navbatni o‘tkazish",
+			"pullNowShort": "Birinchi navbatga",
 			"qualityLimited": "{{height}}p bilan cheklangan",
 			"qualityLimitedSubtitlesFailed": "{{height}}p bilan cheklangan · ba'zi subtitrlar yuklanmadi",
 			"remove": "O'chirish",
@@ -430,7 +526,8 @@
 			"statusRunning": "Yuklanmoqda",
 			"subtitleLanguagesMissing": "{{languages}} tillarida subtitr yo'q",
 			"waitingForSite": "{{site}} uchun {{time}} gacha kutmoqda",
-			"waitingHint": "{{site}} bu ulanishdagi so'rovlarni cheklayapti. Cheklov o'tib ketishi uchun Creelbox bu havolaning tafsilotlarini {{time}} dan keyin oladi."
+			"waitingHint": "{{site}} bu ulanishdagi so'rovlarni cheklayapti. Cheklov o'tib ketishi uchun Creelbox bu havolaning tafsilotlarini {{time}} dan keyin oladi.",
+			"waitingHintDownload": "{{site}} bu ulanishni cheklayapti. Cheklov o'tib ketishi uchun Creelbox {{site}} dan {{time}} gacha yuklab olishni boshlamaydi."
 		},
 		"listOffer": {
 			"dismiss": "Yopish",
@@ -452,15 +549,55 @@
 			},
 			"hint": "Ro'yxatni alohida qator sifatida qo'shadi. Bu video qoldiriladi."
 		},
+		"pauseAll": "Hammasini pauza qilish",
 		"pauseAllTitle": "Barcha faol yuklamalarni to'xtatib turish",
 		"pausedBanner": "Navbat pauzada — kutayotgan yuklamalar navbat davom ettirilmaguncha boshlanmaydi",
+		"quickAdd": {
+			"cancel": "Bekor qilish",
+			"confirm": "Navbatga qo'shish",
+			"description": "Amaldagi profil bilan yuklab oladi. Yuklab olishni to'liq sozlash URL ekranida amalga oshiriladi.",
+			"placeholder": "https://www.youtube.com/watch?v=…",
+			"profileLabel": "Quyidagi bilan yuklaydi",
+			"title": "Navbatga havola qo'shish",
+			"urlLabel": "Havola"
+		},
+		"resumeAll": "Hammasini davom ettirish",
 		"resumeAllTitle": "Pauzadagi yuklab olishlarni davom ettirib, navbatni yurgizish",
 		"resumeQueueAction": "Navbatni davom ettirish",
-		"selectedActionsLabel": "Tanlangan elementlar",
-		"selectionSummary": "{{selected}} tanlangan · jami {{total}}",
+		"retryFailed_one": "Xatoliklarni qayta urinish ({{count}})",
+		"retryFailed_other": "Xatoliklarni qayta urinish ({{count}})",
+		"select": {
+			"all": "Ko'rsatilgan barcha yuklamalarni tanlash",
+			"clear": "Tozalash",
+			"count_one": "{{count}} ta tanlangan",
+			"count_other": "{{count}} ta tanlangan",
+			"row": "{{title}} ni tanlash"
+		},
+		"sort": {
+			"addedDesc": "Avval yangilari",
+			"label": "Navbatni saralash",
+			"progressDesc": "Jarayon",
+			"sizeDesc": "Eng katta hajm",
+			"statusAsc": "Holat",
+			"titleAsc": "Sarlavha A–Z"
+		},
+		"statusGroup": {
+			"active": "Faol",
+			"all": "Hammasi",
+			"done": "Tugallangan",
+			"error": "Xato",
+			"paused": "Pauzada"
+		},
+		"statusStrip": {
+			"build": "Creelbox {{version}}",
+			"profile": "Profil: {{name}}",
+			"switchProfile": "Amaldagi profilni o'zgartirish: {{name}}"
+		},
+		"summaryBar": "{{active}} ta faol • {{paused}} ta pauzada • {{done}} ta tugallangan • {{error}} ta xato",
 		"tabLabel": "Yuklamalar",
 		"tabTip": "Yuklab olishlar endi Yuklamalar varag‘ida — jarayonni kuzatish uchun uni istalgan vaqtda oching.",
 		"table": {
+			"actions": "Amallar",
 			"added": "Qo‘shilgan",
 			"artifacts": "Natija fayllari",
 			"columnDropped": "{{column}} ustuni qo‘yildi.",
@@ -483,6 +620,13 @@
 			"sortBy": "{{label}} bo‘yicha saralash",
 			"status": "Holat",
 			"title": "Sarlavha"
+		},
+		"totalCount_one": "jami {{count}} ta",
+		"totalCount_other": "jami {{count}} ta",
+		"view": {
+			"cards": "Kartalar ko'rinishida",
+			"label": "Yuklamalar ko'rinishi",
+			"table": "Jadval ko'rinishida"
 		}
 	},
 	"releaseNotes": {
@@ -514,6 +658,10 @@
 			"downloadFailed": {
 				"body": "Internet aloqangizni tekshiring, so'ng qayta urinib ko'ring.",
 				"title": "Creelbox uchun kerakli narsani yuklab bo'lmadi"
+			},
+			"downloadStalled": {
+				"body": "Yuklab olish serveriga ulanishingiz juda sekin yoki uzilib qolmoqda. Qayta urinib ko'ring.",
+				"title": "Yuklab olish to'xtab qoldi"
 			},
 			"extractFailed": {
 				"body": "Yangidan yuklab olish uchun qayta urinib ko'ring.",
@@ -569,7 +717,6 @@
 		"title": "Sozlash sizning yordamingizga muhtoj"
 	},
 	"selectionOrder": {
-		"editorTitle": "Bu profil qanday tanlaydi",
 		"rank": {
 			"aacFileType": {
 				"label": "AAC audio",
@@ -669,6 +816,127 @@
 		"whyLabel": "Nega aynan shu?",
 		"whyTitle": "Profil nega buni tanladi"
 	},
+	"settings": {
+		"appearance": {
+			"aboutDesc": "Versiya va litsenziya, ulashish va muammolar haqida bizga xabar berish.",
+			"language": "Til",
+			"languageDesc": "Creelbox ellikta tilda so'zlashadi.",
+			"theme": "Mavzu",
+			"themeCycleSub": "Yon panel tugmasi ham shu sozlamani almashtiradi",
+			"themeDarkSub": "Creelbox qorong'i siyoh",
+			"themeDesc": "Tizimga amal qiling yoki yorug' yoxud qorong'i mavzuni tanlang. Yon panel tugmasi ham shu sozlamani almashtiradi.",
+			"themeLightSub": "Sof yalpiz va oq",
+			"themeSystemSub": "OT ko'rinishiga amal qilish",
+			"zoom": "Interfeys o'lchami",
+			"zoomDesc": "Barcha ekranlarni masshtablaydi."
+		},
+		"autoSaved": "Avtomatik saqlandi",
+		"behavior": {
+			"reportsFootnote": "Jurnallar va ilova ma'lumotlarini Yuklamalar jildidagi bitta faylga jamlaydi, uni GitHub issue'ga biriktirish mumkin. Foydalanuvchi jildingiz nomi olib tashlanadi; video havolalari va sarlavhalari qoladi."
+		},
+		"files": {
+			"resetDefault": "Standartga tiklash"
+		},
+		"groups": {
+			"about": "Creelbox haqida",
+			"appearance": "Ko'rinish",
+			"atOnce": "Bir vaqtda",
+			"connection": "Ulanish",
+			"cookies": "Cookies",
+			"explore": "Kashfiyot",
+			"failures": "Xatolik yuz berganda",
+			"files": "Nomlar va papkalar",
+			"media": "Media afzalliklari",
+			"pacing": "Sur'at",
+			"playlists": "Pleylistlar",
+			"shortcut": "Tez tugma",
+			"speed": "Tezlik",
+			"whileRunning": "Ishlash vaqtida"
+		},
+		"nav": {
+			"about": "Dastur haqida",
+			"appearance": "Ko'rinish",
+			"behavior": "Xatti-harakat",
+			"cookies": "Cookies",
+			"downloads": "Yuklamalar",
+			"explore": "Kashfiyot",
+			"files": "Fayllar va papkalar",
+			"heading": "Sozlamalar",
+			"label": "Sozlamalar bo'limlari",
+			"network": "Tarmoq",
+			"playlists": "Pleylistlar",
+			"profiles": "Profillar"
+		},
+		"navGroup": {
+			"browser": "Brauzer va kirish",
+			"engine": "Mexanizm va tarmoq",
+			"general": "Umumiy",
+			"system": "Tizim"
+		},
+		"navPill": {
+			"all": "Hammasi",
+			"hidden": "Yashirin",
+			"off": "O'chiq"
+		},
+		"network": {
+			"pacingValuesSub": "Qiymatlar soniyalarda"
+		},
+		"savedFlash": "Saqlandi ✓",
+		"search": {
+			"clear": "Tozalash",
+			"empty": "Sozlamalarda “{{query}}” ga mos hech narsa topilmadi.",
+			"placeholder": "Sozlamalarni qidirish… (Ctrl+F)",
+			"resultsCount_one": "{{count}} ta bo'lim topildi — bevosita quyida tahrirlang.",
+			"resultsCount_other": "{{count}} ta bo'lim topildi — bevosita quyida tahrirlang.",
+			"resultsHeading": "“{{query}}” bo'yicha qidiruv natijalari"
+		},
+		"sections": {
+			"about": {
+				"lede": "Bu nima ekani va u haqida bizga qanday xabar berish.",
+				"title": "Dastur haqida"
+			},
+			"appearance": {
+				"lede": "Oyna qanday ko'rinishi va qaysi tilda so'zlashishi.",
+				"title": "Ko'rinish"
+			},
+			"behavior": {
+				"lede": "Ilova ishlayotganda nima qilishi va ortidan nima qoldirishi.",
+				"title": "Xatti-harakat"
+			},
+			"cookies": {
+				"lede": "Creelbox saytga tizimga kirganingizni qanday tasdiqlashi.",
+				"title": "Cookies"
+			},
+			"downloads": {
+				"lede": "Bir vaqtda nechta yuklama ishlashi va xatolik yuz berganda nima bo'lishi.",
+				"title": "Yuklamalar"
+			},
+			"explore": {
+				"lede": "Creelbox ichiga o'rnatilgan brauzer va u saqlaydigan kirish ma'lumotlari.",
+				"title": "Kashfiyot"
+			},
+			"files": {
+				"lede": "Tayyor yuklama qanday nomlanishi va qayerga tushishi.",
+				"title": "Fayllar va papkalar"
+			},
+			"network": {
+				"lede": "So'rovlar bu qurilmadan qanday chiqishi va qanchalik tez yuborilishi.",
+				"title": "Tarmoq"
+			},
+			"playlists": {
+				"lede": "Tanlashingizdan oldin Creelbox uzun ro'yxatning qancha qismini ko'rib chiqishi.",
+				"title": "Pleylistlar"
+			},
+			"profiles": {
+				"lede": "Creelbox birinchi navbatda qaysi trek va qaysi tasvirni tanlashi.",
+				"title": "Profillar"
+			}
+		},
+		"stepper": {
+			"decrease": "Kamaytirish: {{label}}",
+			"increase": "Ko'paytirish: {{label}}"
+		}
+	},
 	"share": {
 		"copied": "Nusxalandi!",
 		"copyLink": "Havolani nusxalash",
@@ -731,6 +999,7 @@
 		"remintingToken": "YouTube yuklamasi qayta tayyorlanmoqda…",
 		"retryingSponsorBlock": "SponsorBlock mavjud emas, qayta urinilmoqda ({{attempt}}/{{total}})…",
 		"retryingTransfer": "Ulanish to'xtadi, qayta urinilmoqda ({{attempt}}/{{total}})…",
+		"retryingWithoutSignIn": "Kashfiyot orqali kirishsiz qayta urinilmoqda…",
 		"signingInWithExplore": "Kashfiyotdagi hisobingiz bilan kirilmoqda…",
 		"sleepingBetweenRequests": "Tezlik chegarasidan qochish uchun {{seconds}} soniya kutilmoqda…",
 		"startingYtdlp": "Yuklash mexanizmi ishga tushmoqda…",
@@ -765,12 +1034,17 @@
 		"tooltip": "Creelbox"
 	},
 	"update": {
+		"availablePill": "v{{version}} tayyor",
+		"checkFailed": "Yangilanishlarni tekshirib bo'lmadi",
+		"checkForUpdates": "Yangilanishlarni tekshirish",
+		"checking": "Tekshirilmoqda…",
 		"copied": "Buyruq buferga nusxalandi",
 		"copy": "Buyruqni buferga nusxalash",
 		"dismiss": "Yangilanish bannerini yopish",
 		"download": "Download ↗",
 		"downloadDmg": "DMG yuklab olish ↗",
 		"downloading": "Yuklanmoqda…",
+		"downloadingPercent": "Yuklanmoqda {{percent}}%",
 		"install": "O'rnatish va qayta ishga tushirish",
 		"installFailed": "Yangilanish muvaffaqiyatsiz",
 		"message": {
@@ -782,6 +1056,7 @@
 		},
 		"retry": "Qayta urinish",
 		"runAndRestart": "Bajarish va qayta ishga tushirish",
+		"upToDate": "Eng so'nggi versiya",
 		"upgrading": "Yangilanmoqda…"
 	},
 	"videoCard": {
@@ -790,25 +1065,40 @@
 		"titlePlaceholder": "Yuklanmoqda…"
 	},
 	"videoCodec": {
-		"auto": "Avto",
-		"description": "Bir xil balandlikdagi oqimlar orasidan avval qaysi kodek olinadi. Avto yt-dlp ning o'z tartibini saqlaydi, u eng kichik AV1 ni afzal ko'radi; H.264 eski televizor va telefonlarda ijro etiladi.",
+		"auto": "Avto (avval AV1)",
+		"description": "Bir xil balandlikdagi oqimlar orasidan avval qaysi kodek olinadi. Avto Creelbox tartibini saqlaydi: avval eng kichik fayllar — AV1, keyin VP9; H.264 eski televizor va telefonlarda ijro etiladi.",
 		"h264": "Avval H.264",
 		"label": "Video kodek",
 		"smartTv": "Aqlli TV doim H.264 ni oladi.",
 		"vp9": "Avval VP9"
 	},
 	"wizard": {
+		"blueprint": {
+			"batchFootnote": "Har bir video tanlangan darajani mustaqil ravishda hal qiladi",
+			"collagePill": "{{selected}} / {{total}} ta video",
+			"downloadNow": "Hozir yuklab olish",
+			"items": "Elementlar",
+			"itemsCount": "{{total}} tadan {{selected}} ta video",
+			"loadedCount": "Pleylist ({{count}} ta yuklandi)",
+			"mixedProfiles": "Aralash profillar ({{count}})",
+			"none": "Yo'q",
+			"noneSelected": "Hech biri tanlanmagan",
+			"off": "O'chiq",
+			"perItem": "Har bir element uchun",
+			"perProfileFolders": "Har bir profilning papkasi",
+			"pillWithSize": "Reja · {{size}}",
+			"probedReady": "Tekshirildi va tayyor",
+			"queueNowCount_one": "Hozir {{count}} ta elementni navbatga qo'yish",
+			"queueNowCount_other": "Hozir {{count}} ta elementni navbatga qo'yish",
+			"sbChapters": "Boblar",
+			"sbRemove": "Olib tashlash",
+			"sbWithCount": "{{mode}} ({{count}})",
+			"singleFootnote": "Tanlangan format va saqlash parametrlaridan foydalanadi",
+			"singleItem": "1 ta video",
+			"singleTag": "Yakka",
+			"trigger": "Reja"
+		},
 		"bulk": {
-			"acceptedCount": "Tayyor",
-			"description": "Video, pleylist, kanal, qidiruv yoki audio URLlarini joylashtiring. Creelbox navbatga qo'shishdan oldin dublikatlarni tozalaydi.",
-			"emptyPreview": "To‘plamni ko‘rish uchun bitta yoki undan ko‘p URL joylang.",
-			"ignoredCount": "E’tiborsiz",
-			"needsAtLeastOne": "Davom etish uchun kamida bitta qo‘llab-quvvatlanadigan URL qo‘shing.",
-			"reject": {
-				"duplicate": "Takror"
-			},
-			"textareaLabel": "URL ro‘yxati",
-			"textareaPlaceholder": "https://video.example/one\nhttps://video.example/two\nhttps://video.example/three",
 			"title": "Ommaviy URLlar"
 		},
 		"confirm": {
@@ -829,15 +1119,14 @@
 			"labelSize": "Hajm",
 			"labelSubtitles": "Subtitrlar",
 			"labelVideo": "Video",
-			"landIn": "Faylingiz quyidagi joyga tushadi",
 			"landInMultiProfile_one": "U quyidagi manzilga tushadi",
 			"landInMultiProfile_other": "Ular quyidagi {{count}} ta manzilga tushadi",
 			"nothingToDownload": "«Faqat subtitrlar» profili faol, lekin subtitr tili tanlanmagan — hech narsa yuklab olinmaydi.",
 			"profileBreakdownCount_one": "{{count}} ta element",
 			"profileBreakdownCount_other": "{{count}} ta element",
 			"profileBreakdownHeading": "Ushbu partiyadagi profillar",
-			"pullIt": "Yuklab ol! ↓",
-			"pullItTooltip": "Darhol boshlanadi — boshqa faol yuklamalar bilan parallel ishlaydi",
+			"queueCountButton_one": "{{count}} ta elementni navbatga qo'yish",
+			"queueCountButton_other": "{{count}} ta elementni navbatga qo'yish",
 			"readyHeadline": "Yuklab olishga tayyor!",
 			"sizeUnknown": "Noma'lum",
 			"subtitleEmbedAudioOnly": "Subtitle embed sidecar ga o'zgartirildi — audio treklari ichki subtitle oqimlarini qo'llab-quvvatlamaydi.",
@@ -855,11 +1144,16 @@
 			"music": "Musiqa",
 			"pictures": "Rasmlar",
 			"subfolder": {
+				"hint": "Pleylistlar va to'plamlarni tartibli saqlaydi",
 				"invalid": "Papka nomida noto'g'ri belgilar bor",
 				"placeholder": "masalan, ma'ruzalar",
 				"toggle": "Papkachaga saqlash"
 			},
 			"videos": "Filmlar"
+		},
+		"footer": {
+			"skipToSave": "Saqlash va navbatga o'tish",
+			"stepProgress": "{{total}} tadan {{current}}-qadam"
 		},
 		"formats": {
 			"audio": "Audio",
@@ -875,6 +1169,10 @@
 				"enableRetryCta": "Cookiesni yoqish va qayta urinish",
 				"heading": "YouTube bu tekshiruvni chekladi",
 				"retryCta": "Qayta urinish"
+			},
+			"codecFilter": {
+				"all": "Hammasi",
+				"label": "Bitta kodekni ko'rsatish"
 			},
 			"convert": {
 				"bitrate": "Bit tezligi",
@@ -1021,16 +1319,29 @@
 			"resolutionUnknown": "O'lcham noma'lum",
 			"savesAs": {
 				"label": "Saqlash formati",
-				"reset": "WebM {{codec}} ni sig'dira olmaydi, shuning uchun fayl turi Avto ga qaytdi.",
-				"value": ".{{ext}} sifatida saqlanadi"
+				"reset": "WebM {{codec}} ni sig'dira olmaydi, shuning uchun fayl turi Avto ga qaytdi."
 			},
 			"sizeUnknown": "Hajm noma'lum",
-			"skipToConfirm": "Tasdiqlashga o'tish",
-			"skipToConfirmTooltip": "Qolgan barcha qadamlar uchun saqlangan sozlamalaringizdan foydalanadi. Biror sozlamani o'zgartirish uchun, qadamma-qadam davom eting — tanlovingiz keyingi safar saqlanadi.",
 			"sniffing": "Siz uchun eng yaxshi formatlarni qidiryapman…",
+			"table": {
+				"bitrate": "Bitreyt",
+				"choose": "Oqimni tanlang",
+				"codec": "Kodek",
+				"details": "Tafsilotlar",
+				"fps": "FPS",
+				"notes": "Eslatmalar",
+				"quality": "Sifat",
+				"range": "Diapazon",
+				"resolution": "Ruxsat",
+				"size": "Hajm"
+			},
 			"total": "Jami",
 			"video": "Video",
 			"withAudio": "audio bilan"
+		},
+		"header": {
+			"backToExplore": "Kashfiyot",
+			"backToUrlDeck": "URL paneli"
 		},
 		"listPrompt": {
 			"backgroundHint": "{{profileName}} bilan. {{count}} tadan ortiq video bo'lsa, Yuklamalar nechtasini olishni so'raydi.",
@@ -1066,6 +1377,10 @@
 			"videoLabel": "Faqat shu video",
 			"videoPickHint": "Faqat siz ochgan videoni sozlang. Ro'yxat yuklanmaydi.",
 			"withProfile": "{{profileName}} bilan"
+		},
+		"options": {
+			"outputTitle": "Chiqish va metama'lumot parametrlari",
+			"sponsorBlockTitle": "SponsorBlock filtrlash"
 		},
 		"output": {
 			"embedChapters": {
@@ -1149,10 +1464,8 @@
 			"durationUnknown": "jonli",
 			"heading": "Playlist elementlari",
 			"headingGeneric": "Yuklab olinadigan videolar",
-			"itemCountAudio_one": "{{count}} ta trek",
-			"itemCountAudio_other": "{{count}} ta trek",
-			"itemCountBulk_one": "{{count}} URL",
-			"itemCountBulk_other": "{{count}} URL",
+			"inlineBatchDefault": "To'plam standarti",
+			"inlineProfilesToggle": "Qator ichida har bir element uchun profillar",
 			"itemCount_one": "{{count}} ta video",
 			"itemCount_other": "{{count}} ta video",
 			"loadingItems": "Playlist yuklanmoqda…",
@@ -1172,6 +1485,7 @@
 			"probeLimitAlertTitle": "Pleylist skaneri cheklangan",
 			"probeLimitAlertTitleGeneric": "Skanlash cheklangan",
 			"rangeApply": "Diapazonni qoʻllash",
+			"rangeApplyShort": "Qo'llash",
 			"rangeFrom": "Dan",
 			"rangeTo": "Gacha",
 			"removeFromListCount_one": "Ro'yxatdan {{count}} tasini o'chirish",
@@ -1179,11 +1493,16 @@
 			"removedCount_one": "{{count}} ta o'chirildi",
 			"removedCount_other": "{{count}} ta o'chirildi",
 			"restore": "Tiklash",
+			"rowSelectionTip": "Maslahat: tanlovni almashtirish uchun istalgan qatorni bosing",
+			"searchClear": "Qidiruvni tozalash",
+			"searchEmptyDesc": "Barcha yuklangan elementlarni ko'rsatish uchun boshqa kalit so'zni sinab ko'ring yoki filtrni tozalang.",
+			"searchEmptyTitle": "Mos elementlar yo'q",
+			"searchPlaceholder": "Pleylist treklarini qo'shiq, ijrochi yoki URL bo'yicha filtrlash…",
 			"selectAll": "Hammasini tanlash",
 			"selectNone": "Hammasini bekor qilish",
-			"selectedCount_one": "{{count}} ta tanlangan",
-			"selectedCount_other": "{{count}} ta tanlangan",
+			"selectedTotalTag": "{{total}} tadan {{selected}} tasi tanlandi",
 			"sortApi": "Ijro roʻyxati tartibi",
+			"sortDurationAsc": "Eng qisqasi",
 			"sortFetchingDates": "Yuklash sanalari olinmoqda…",
 			"sortLabel": "Saralash",
 			"sortUploadAsc": "Avval eskilari",
@@ -1202,6 +1521,7 @@
 			"heading": "Paket uchun sifatni tanlang",
 			"itemCount_one": "{{count}} ta element",
 			"itemCount_other": "{{count}} ta element",
+			"selectedCount": "{{count}} ta tanlangan",
 			"subhead": "Har bir video tanlangan darajani mustaqil ravishda hal qiladi — turli xil playlistlar muammosiz ishlaydi."
 		},
 		"playlistProfiles": {
@@ -1223,7 +1543,6 @@
 			"action": {
 				"changeGlobalShort": "Umumiyni o'zgartirish",
 				"chooseFolder": "Manzil jildini tanlang",
-				"chooseIcon": "Profil belgisini tanlang",
 				"removeLanguage": "{{code}}ni olib tashlash",
 				"reset": "Profilni tiklash",
 				"resetDisabledHint": "Bu profil allaqachon ichki sozlamalardan foydalanmoqda",
@@ -1263,6 +1582,7 @@
 			},
 			"dialogDescription": "Tez yuklab olish, Ommaviy URL va pleylistlar uchun qayta ishlatiladigan bitta sozlama.",
 			"dialogTitle": "Yuklab olish profili",
+			"dialogTitleNamed": "Profilni tahrirlash — {{profileName}}",
 			"error": {
 				"changeGlobalDestination": "Umumiy manzilni o'zgartirib bo'lmadi.",
 				"folderPicker": "Jild tanlagichni ochib bo'lmadi. Yo'lni qo'lda kiriting.",
@@ -1275,10 +1595,11 @@
 				"goal": "Optimallash maqsadi",
 				"icon": "Profil belgisi",
 				"languages": "Tillar",
-				"name": "Profil nomi",
 				"nameAndIcon": "Profil nomi va belgisi",
 				"nativeAudio": "Asl audio",
 				"overridePath": "Profil almashtirish yo'li",
+				"pinToUrl": "URL tezkor profillariga qadash",
+				"pinToUrlHint": "URL ekranidagi 1 bosishda almashtirish qatorida ko'rsatish (maks. {{count}})",
 				"quality": "Sifat",
 				"resolution": "Ruxsat",
 				"source": "Manba",
@@ -1298,6 +1619,7 @@
 					"tag": "MP4 · H.264"
 				}
 			},
+			"howProfilePicks": "Bu profil qanday tanlaydi",
 			"icon": {
 				"archive": "Arxiv",
 				"audio": "Audio",
@@ -1310,6 +1632,7 @@
 				"podcast": "Podkast",
 				"video": "Video"
 			},
+			"iconSelected": "Belgi: {{label}}",
 			"mediaMode": {
 				"audioOnly": {
 					"description": "Musiqa yoki podkast"
@@ -1335,13 +1658,13 @@
 				"subtitlesOnly": "Bu profil faqat subtitr fayllarini navbatga qo'yadi. Video, audio, SponsorBlock va media konvertatsiyasi o'tkazib yuboriladi."
 			},
 			"panel": {
-				"advanced": {
-					"description": "Agar profil almashtirishini belgilamasangiz, profillar umumiy manzilni meros qilib oladi.",
-					"title": "Kengaytirilgan sozlamalar"
-				},
 				"downloadType": {
 					"description": "Asosan qanday yuklab olishni xohlashingizni tanlang.",
 					"title": "Yuklab olish turi"
+				},
+				"extras": {
+					"description": "Bu profil yozadigan qo'shimcha fayllar va o'tkazib yuboradigan qismlar.",
+					"title": "Qo'shimchalar"
 				},
 				"identity": {
 					"description": "Tez yuklab olish, Ommaviy URL va profil ro'yxatlarida ko'rinadigan nom va belgi.",
@@ -1351,6 +1674,10 @@
 					"enabledCount_one": "{{count}} ta yoqilgan",
 					"enabledCount_other": "{{count}} ta yoqilgan",
 					"title": "Chiqish sozlamalari"
+				},
+				"saving": {
+					"description": "Bu profil qayerga saqlashi va har bir faylga qanday nom berishi.",
+					"title": "Saqlash joyi"
 				},
 				"sponsorBlock": {
 					"title": "SponsorBlock"
@@ -1375,6 +1702,17 @@
 				"manualAndAuto": "Qo'lda va avtomatik",
 				"manualFirst": "Avval qo'lda, keyin avtomatik",
 				"manualOnly": "Faqat qo'lda"
+			},
+			"tabBadge": {
+				"audio": "Audio",
+				"best": "Eng yaxshi",
+				"subtitles": "Subtitr"
+			},
+			"tabs": {
+				"basics": "Asoslar va media",
+				"extras": "Qo'shimchalar va SB",
+				"save": "Saqlash joyi",
+				"subtitles": "Subtitrlar"
 			}
 		},
 		"profileSwitchRow": {
@@ -1388,10 +1726,6 @@
 				"saveTo": "papka",
 				"sponsorBlock": "SponsorBlock",
 				"subtitles": "subtitrlar"
-			},
-			"callout": {
-				"body": "Subtitrlar, SponsorBlock, muqova kabi qo'shimchalar, papka va fayl nomi avval alohida qadamlar edi. O'zgartirish uchun qatorni bosing.",
-				"title": "Qolgan barcha sozlamalar endi shu sahifada"
 			},
 			"changeFormat": "Formatni o'zgartirish",
 			"changed": "{{profile}} dan o'zgartirilgan: {{areas}}. Faqat shu yuklab olish uchun amal qiladi.",
@@ -1409,7 +1743,6 @@
 				"sponsorBlock": "SponsorBlock",
 				"subtitles": "Subtitrlar"
 			},
-			"rowsHeading": "Qolgan hamma narsa",
 			"save": {
 				"action": "Profilni saqlash",
 				"description": "Bu sozlamalarni keyingi safar tanlash mumkin bo'lgan profil sifatida saqlaydi. Tez yuklab olish profilingiz o'zgarmaydi.",
@@ -1462,17 +1795,21 @@
 		"steps": {
 			"confirm": "Tasdiqlash",
 			"folder": "Saqlash",
+			"formatAndQuality": "Format va sifat",
 			"formats": "Format",
+			"options": "SponsorBlock va chiqish",
 			"output": "Chiqish",
 			"playlistItems": "Ijro roʻyxati",
 			"playlistItemsGeneric": "Videolar",
 			"playlistPresets": "Sifat",
 			"playlistProfiles": "Profillar",
 			"review": "Ko'rib chiqish",
+			"saveAndQueue": "Saqlash va navbat",
 			"sponsorblock": "SponsorBlock",
 			"subtitles": "Subtitrlar",
 			"url": "URL"
 		},
+		"stepsNav": "Yuklab olish qadamlari",
 		"subtitles": {
 			"autoAssNote": "Avtomatik sarlavhalar ASS o'rniga SRT sifatida saqlanadi — ular doimo YouTube'ning bizning ASS konvertorimiz hali takrorlay olmagan aylanma replikatsiyadan tozalanadi.",
 			"autoBadge": "Avto",
@@ -1496,9 +1833,21 @@
 			"sectionAuto": "Avtomatik yaratilgan",
 			"sectionManual": "Qo'lda"
 		},
+		"summary": {
+			"estimated": "Taxminiy",
+			"extras": "Qo'shimchalar",
+			"format": "Format",
+			"label": "Bu yuklama nima qiladi",
+			"notSet": "Belgilanmagan",
+			"savingTo": "Saqlash joyi",
+			"sponsorBlock": "SponsorBlock",
+			"subtitles": "Subtitrlar",
+			"unknownSize": "Noma'lum",
+			"untitled": "Hali tekshirilmagan"
+		},
 		"tabsNavAria": "Yuklab olish profili navigatsiyasi",
+		"title": "Interaktiv yuklab olish",
 		"url": {
-			"advanced": "Kengaytirilgan",
 			"autoRemoveCompleted": {
 				"description": "Yuklama tugagach, bir necha soniyadan so‘ng uni Yuklamalar ro‘yxatidan olib tashlaydi. Fayllar jildingizda qoladi; muvaffaqiyatsiz va bekor qilingan yuklamalar ro‘yxatda qoladi.",
 				"label": "Tugallangan yuklamalarni avtomatik olib tashlash"
@@ -1508,8 +1857,6 @@
 				"label": "Muvaffaqiyatsiz yuklamalarni qayta urinish",
 				"unit": "marta"
 			},
-			"bulkButton": "Ommaviy URLlar",
-			"bulkTooltip": "Bir nechta URLni qo‘shing va navbatga qo‘ying.",
 			"clearAria": "URLni tozalash",
 			"clipboard": {
 				"autofilledLink": "Havola buferdan qo‘shildi",
@@ -1519,10 +1866,8 @@
 				},
 				"noLink": "Buferda havola yo‘q",
 				"readFailed": "Buferni o‘qib bo‘lmadi — o‘rniga havolani maydonga joylashtiring",
-				"replacedLink": "Nusxalangan havola bilan almashtirildi",
 				"toggle": "Buferga nazar solish",
-				"toggleDescription": "YouTube havolasini nusxalaganda URL maydonini avtomatik to'ldiradi.",
-				"undo": "Bekor qilish"
+				"toggleDescription": "YouTube havolasini nusxalaganda URL maydonini avtomatik to'ldiradi."
 			},
 			"closeToTray": {
 				"toggle": "Yopilganda tizim soatiga yashirish",
@@ -1547,7 +1892,6 @@
 				"clear": "Tozalash",
 				"enabledButNoBrowser": "Cookiesdan foydalanish uchun brauzer tanlang",
 				"enabledButNoFile": "Cookiesdan foydalanish uchun fayl tanlang",
-				"exploreDescription": "Kashfiyot orqali kirishdan faqat yuklab olish uchun kerak bo'lganda foydalanadi.",
 				"exploreDisabled": "Kashfiyot yorlig'i o'chirilgan, shuning uchun yuklab olishlar Kashfiyot orqali kirishdan foydalanmaydi. Uni quyidagi Kashfiyot bo'limida yoqing.",
 				"extensionChrome": "cookies.txt ni LOKAL olish (Chrome)",
 				"extensionFirefox": "cookies.txt (Firefox)",
@@ -1555,14 +1899,66 @@
 				"helpLink": "Cookiesni qanday eksport qilaman?",
 				"openExplore": "Kashfiyotni ochish",
 				"placeholder": "Fayl tanlanmagan",
+				"profileHelp": "Ro'yxatda bo'lmagan brauzerlar uchun (masalan, Floorp, Helium yoki Falkon) u asoslangan brauzerni (Firefox yoki Chromium) tanlang va uning profil papkasini ko'rsating. Papka ko'rinmasa, uning yo'lini papka oynasiga yozing.",
+				"profileHiddenLinux": "Profil papkalari yashirilgan: ularni ko'rsatish uchun papka oynasida Ctrl+H tugmalarini bosing.",
+				"profileLabel": "Profil papkasi (ixtiyoriy)",
+				"profilePlaceholder": "Brauzerning standart profili",
 				"recommended": "Tavsiya etiladi",
 				"risk": "Xavf: cookies.txt o'sha brauzerning barcha kirgan sessiyalarini o'z ichiga oladi — uni shaxsiy saqlang.",
+				"signInStoppedWorking": "{{site}} kirishingiz bilan ishlashdan to'xtadi",
+				"signInStoppedWorkingDetail": "Endi {{site}} dan yuklamalar tizimga kirmasdan bajariladi. <explore>Kashfiyot</explore> da {{site}} ga qayta kiring va Creelbox undan foydalanadi.",
 				"sourceBrowser": "Brauzer",
 				"sourceExplore": "Kashfiyot orqali kirish",
 				"sourceFile": "Fayl",
 				"sourceLabel": "Cookies manbai",
 				"sourceOff": "O'chirilgan",
-				"toggleDescription": "Hisobingiz ko'ra oladigan videolarda, masalan, yopiq videolaringizda yordam beradi."
+				"toggleDescription": "Hisobingiz ko'ra oladigan videolarda, masalan, yopiq videolaringizda yordam beradi.",
+				"useSignInAgain": "Kirishimdan yana foydalanish"
+			},
+			"deck": {
+				"allProfiles": "Barcha {{count}} ta profil va maxsus",
+				"autoDownloadHint": "Nusxalagan havolangiz darhol {{profileName}} bilan boshlanadi",
+				"autoDownloadTitle": "Nusxalangan havolalarni avtomatik yuklab olish",
+				"batchPlaceholder": "Bir nechta URL manzilini joylang (har bir qatorga bittadan) — Creelbox dublikatlarni avtomatik olib tashlaydi…",
+				"batchPull_one": "{{count}} ta URL ni yuklab olish",
+				"batchPull_other": "{{count}} ta URL ni yuklab olish",
+				"batchReady_one": "{{count}} ta URL tayyor",
+				"batchReady_other": "{{count}} ta URL tayyor",
+				"batchRemove": "{{url}} ni olib tashlash",
+				"batchScope": "Faol profilni har bir elementga qo'llaydi",
+				"clipboardDismiss": "Yopish",
+				"clipboardTitle": "Buferdagi havola",
+				"clipboardUse": "Havolani ishlatish",
+				"dedupe_one": "{{count}} ta dublikat tozalandi",
+				"dedupe_other": "{{count}} ta dublikat tozalandi",
+				"headingAccent": "tiniq tortib oling.",
+				"headingLead": "Havolani tashlang,",
+				"modeBatch": "Ommaviy joylash",
+				"modeLabel": "Bitta havola yoki ro'yxat",
+				"modeSmart": "Aqlli URL",
+				"output": "Chiqish",
+				"peekEntries_one": "{{count}} ta element",
+				"peekEntries_other": "{{count}} ta element",
+				"peekFailed": "Bu havolani o'qib bo'lmadi. Quyidagi tugmalar baribir ishlaydi.",
+				"peekLooking": "Havola o'qilmoqda…",
+				"peekPickTracks": "Treklarni tanlash",
+				"peekSizeApprox": "taxm. ~{{size}}",
+				"peekWillPull": "Yuklab olinadi: {{what}}",
+				"pinnedDockCount": "{{used}} / {{total}} qadalgan",
+				"pinnedDockMeta": "Tartiblash uchun kartalarni bu yerga sudrab olib boring • Quyidagi istalgan profilda qadash tugmasini bosing",
+				"pinnedDockTitle": "URL tezkor profillari — 1 bosishda almashtirish",
+				"placeholder": "Istalgan URL manzilini — yoki bir nechta havolani (har bir qatorga bittadan) joylang…",
+				"pullsClear": "Tugallanganlarni tozalash",
+				"pullsMore_one": "Yuklamalarda yana {{count}} ta",
+				"pullsMore_other": "Yuklamalarda yana {{count}} ta",
+				"pullsOpen": "Yuklamalarni ochish",
+				"pullsTitle": "Faol va yaqinda yuklanganlar",
+				"quickProfiles": "Tezkor profillar — 1 bosishda almashtirish",
+				"ready": "YouTube va 2 000+ sayt tayyor",
+				"smartDisabledHint": "Maydonda bir nechta havola turganda ommaviy rejim yoniq qoladi.",
+				"subtitle": "Bitta video, pleylist yoki bir nechta URL manzilini joylang — Creelbox avtomatik moslashadi.",
+				"switchProfile": "Profilni almashtirish",
+				"title": "URL oqim paneli"
 			},
 			"downloadConnections": {
 				"description": "Videoning bir nechta qismini bir vaqtda olib, katta yuklamalarni tezlashtiradi. Yuqori qiymatlar sayt sizni cheklash ehtimolini oshiradi.",
@@ -1607,8 +2003,6 @@
 				"globalLabel": "Global tez tugma",
 				"recording": "Tugmalarni bosing…",
 				"reset": "Standartga qaytarish",
-				"sectionDescription": "Nusxa olingan havolani, Creelbox ochmasdan, istalgan ilovadan yuklab oling.",
-				"sectionTitle": "Global tez tugma",
 				"test": "Sinash",
 				"toggle": "Global tez tugmani yoqish",
 				"toggleDescriptionDetail": "Istalgan ilovada video havolasini nusxalang va tez tugmani bosing: Creelbox uni faol profilingiz bilan navbatga qo'shadi, oynalarni almashtirish shart emas. Pleylistdagi videoga havola videoni yuklab oladi."
@@ -1624,9 +2018,7 @@
 				"label": "Yuklab olish tezligi chegarasi",
 				"off": "O‘chiq"
 			},
-			"mascotBusy": "Fonda yuklanmoqda… Men bir vaqtda ko'p ish qila olaman 😎",
 			"mascotCollection": "Tez yuklab olish yuklangan elementlarni {{profileName}} bilan navbatga qo'yadi. Interaktiv yuklab olish avval elementlarni ko'rib chiqish yoki tanlash imkonini beradi.",
-			"mascotIdle": "Havolani tashlang, Creelbox uni tortib olsin ✨",
 			"mascotSingle": "Tez yuklab olish {{profileName}} bilan bitta yuklab olishni boshlaydi. Bir martalik o'zgartirishlar uchun Interaktiv yuklab olishdan foydalaning.",
 			"mascotVideoInList": "Bu havola videoni ham, u joylashgan ro'yxatni ham ko'rsatadi: faqat videoni yuklab oling yoki ro'yxatni.",
 			"nativeAudioPreference": {
@@ -1664,11 +2056,9 @@
 				}
 			},
 			"openedLink": {
-				"added": "Havola Creelbox ilovasida ochildi",
-				"replaced": "Creelbox ilovasida ochilgan havola bilan almashtirildi"
+				"added": "Havola Creelbox ilovasida ochildi"
 			},
 			"pasteLink": "Havolani joylash",
-			"placeholder": "https://www.youtube.com/watch?v=...",
 			"playlistProbeLimit": {
 				"current": "Joriy chegara: {{count}} ta element",
 				"custom": "Maxsus…",
@@ -1705,11 +2095,16 @@
 				"to": "gacha"
 			},
 			"profile": {
+				"active": "Faol",
 				"activeLabel": "Faol profil",
+				"activeUnpinned": "Faol: {{profileName}} (qadalmagan)",
 				"badgeBuiltIn": "Ichki",
 				"badgeCustom": "Maxsus",
 				"badgeDisabled": "Yashirin",
+				"badgeGlobal": "Umumiy",
 				"badgeModified": "O‘zgartirilgan",
+				"badgeOff": "O'chiq",
+				"badgeOn": "Yoniq",
 				"builtinName": {
 					"audio-only": "Faqat audio",
 					"balanced": "Muvozanatli 720p",
@@ -1725,7 +2120,16 @@
 					"small-file": "Kichik fayl 480p",
 					"subtitles-only": "Faqat subtitrlar"
 				},
+				"capabilityOverride": "Almashtirish",
+				"capabilitySponsorBlock": "SB",
+				"capabilitySubtitles": "+Sub",
 				"changeGlobalDestination": "Umumiy saqlash manzilini o'zgartirish",
+				"chooseFolder": "Boshqa jild tanlash…",
+				"custom": "Maxsus",
+				"density": {
+					"grid": "Katak ko'rinishi",
+					"list": "Ixcham ro'yxat"
+				},
 				"destinationDetail": {
 					"global": "Umumiy saqlash manzili ishlatilmoqda",
 					"globalSubfolder": "Umumiy saqlash manzili + profil ichki jildi ishlatilmoqda",
@@ -1736,12 +2140,26 @@
 				"destinationFallback": "Manzil",
 				"edit": "Tahrirlash",
 				"editActive": "Faol profilni tahrirlash",
-				"enableHint": "Yashirin profillar shu yerda qoladi, lekin barcha tanlagichlardan yo'qoladi.",
+				"emptySlotHint": "Quyidan qadang",
+				"emptySlotTitle": "O'rin #{{index}}",
 				"enableToggleAria": "Tanlagichlarda profilni ko'rsatish: {{profileName}}",
+				"filter": {
+					"all": "Hammasi",
+					"audio": "Audio va subtitrlar",
+					"custom": "Maxsus",
+					"hidden": "Yashirin",
+					"pinned": "URL ga qadalgan",
+					"video": "Video"
+				},
+				"hidden": "Yashirin",
+				"hiddenToggle": "Yashirin",
 				"lastEnabledHint": "Kamida bitta profilni mavjud saqlang.",
+				"libraryEmpty": "Bunga mos profil yo'q.",
+				"libraryEmptyClear": "Qidiruv va filtrni tozalash",
 				"manageProfiles": "Profillarni boshqarish",
 				"menuDescription": "Quick Download, ko'p URL va pleylistlar uchun faol profilni o'zgartiring.",
 				"menuTitle": "Profilni almashtirish",
+				"modified": "O'zgartirilgan",
 				"movableProfile": "ko‘chiriladigan profil",
 				"moveCancelled": "Ko‘chirish bekor qilindi. {{profileName}} profili {{count}} tadan {{position}}-o‘rinda qoladi.",
 				"moveDropped": "{{profileName}} profili {{count}} tadan {{position}}-o‘ringa qo‘yildi.",
@@ -1751,14 +2169,25 @@
 				"movePickedUp": "{{profileName}} profili olindi. U {{count}} tadan {{position}}-o‘rinda.",
 				"newProfile": "Yangi profil",
 				"outputMissing": "Bu profil belgilanmagan jildga saqlaydi. Profilda jildni tanlang yoki uni standartga qaytaring.",
-				"panelDescription": "Qayta ishlatiladigan yuklab olish sozlamalarini yarating, tanlang, tahrirlang yoki olib tashlang.",
 				"panelTitle": "Yuklab olish profillari",
+				"pinAria": "{{profileName}} ni URL ekraniga qadash",
+				"pinnedFull": "URL ekrani bir vaqtda {{count}} tasini ko'rsatadi. Ko'proq qadasangiz, ular bo'sh o'rin kutadi.",
+				"previewOnUrl": "URL ekranida ko'rib chiqish",
 				"remove": "Olib tashlash",
-				"reorderHint": "Profilni ko‘chirish uchun uni sudrab olib boring. Har bir profil tanlagich shu tartibga amal qiladi.",
 				"reset": "Qayta tiklash",
+				"resetOrder": "Tartibni tiklash",
 				"savesTo": "Saqlanadigan joy",
+				"searchLabel": "Profillarni qidirish",
+				"searchPlaceholder": "Profillar, 4K, H.264 ni qidirish…",
+				"selected": "Tanlangan",
 				"switchAria": "Yuklab olish profilini almashtirish: {{profileName}}",
-				"switchTitle": "Yuklab olish profilini almashtirish"
+				"switchTitle": "Yuklab olish profilini almashtirish",
+				"unpinAria": "{{profileName}} ni URL ekranidan yechish",
+				"urlSlot": "URL #{{index}}",
+				"use": "Ishlatish",
+				"useGlobalFolder": "Umumiy jilddan foydalanish",
+				"visible": "Ko'rinadigan",
+				"visibleBadge": "{{visible}} ta ko'rinadigan • {{pinned}} ta URL ga qadalgan"
 			},
 			"proxy": {
 				"clear": "Tozalash",
@@ -1776,26 +2205,6 @@
 			"reports": {
 				"toggle": "Anonim signal va sozlash hisobotlarini yuborish",
 				"toggleDescription": "Kuzatuv yo'q. Kuniga bir marta anonim signal ilova versiyasi, o'rnatish kanali, OT, til, mamlakat va Creelbox taxminan qachon o'rnatilganini yuboradi — shunda faol va yangi foydalanuvchilarni sanay olamiz. Creelbox yuklash mexanizmi yoki media vositalarini o'rnatganda yoki yangilaganda, u ishlagani va taxminan qancha vaqt olgani haqida ham xabar beradi. ID, URL, video sarlavhalari yoki fayl nomlari yuborilmaydi."
-			},
-			"settings": {
-				"behaviorDescription": "Profillar orqali boshqariladigan yuklamalarga ham taʼsir qiluvchi global xatti-harakat.",
-				"behaviorHeading": "Yuklash xatti-harakati",
-				"inputHeading": "Kiritish"
-			},
-			"style": {
-				"aurora": {
-					"description": "Harakatlanuvchi osmon ustidagi shishasimon panellar. Grafik tezlatish kerak.",
-					"label": "Aurora"
-				},
-				"minimal": {
-					"description": "Zich, sokin yuzalar. Istalgan kompyuterda yengil ishlaydi.",
-					"label": "Minimalistik"
-				},
-				"modeDescription": "Ikkala uslub ham yorug' va qorong'i variantda mavjud.",
-				"modeLabel": "Uslub",
-				"panelDescription": "Creelbox ko'rinishini sozlang. Yorug' va qorong'i rejim o'rtasida pastki qatorda almashtiring.",
-				"panelTitle": "Ko'rinish",
-				"unavailableNotice": "{{style}} uchun grafik tezlatish kerak, hozir u mavjud emas, shuning uchun Creelbox {{fallback}} uslubini ko'rsatmoqda."
 			},
 			"tabs": {
 				"profiles": "Profillar",

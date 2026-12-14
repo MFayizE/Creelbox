@@ -11,21 +11,37 @@ msgctxt "about.button"
 msgid "About"
 msgstr "Tentang"
 
+msgctxt "about.forkNotice"
+msgid "Built on a GPLv3 project by Antonio Orionus. Independent of it, and not endorsed by its author."
+msgstr "Dibangun di atas proyek GPLv3 oleh Antonio Orionus. Independen darinya, dan tidak didukung oleh pembuatnya."
+
 msgctxt "about.githubLink"
 msgid "GitHub"
 msgstr "GitHub"
 
+msgctxt "about.headlineSubtitle"
+msgid "Downloader with a browser built in"
+msgstr "Pengunduh dengan peramban bawaan"
+
 msgctxt "about.licenseLine"
-msgid "GPLv3 · by Antonio Orionus"
-msgstr "GPLv3 · oleh Antonio Orionus"
+msgid "GPLv3 · by Mohamed Fayis Elayodath"
+msgstr "GPLv3 · oleh Mohamed Fayis Elayodath"
+
+msgctxt "about.meta"
+msgid "Version {{version}} • Free & Open Source • Windows, macOS & Linux"
+msgstr "Versi {{version}} • Gratis & Sumber Terbuka • Windows, macOS & Linux"
 
 msgctxt "about.openTitle"
 msgid "About Creelbox"
 msgstr "Tentang Creelbox"
 
+msgctxt "about.reportIssue"
+msgid "Report an issue"
+msgstr "Laporkan masalah"
+
 msgctxt "about.tagline"
-msgid "Fast, friendly downloader for YouTube and 2000+ other sites."
-msgstr "Pengunduh yang cepat dan ramah untuk YouTube dan 2000+ situs lainnya."
+msgid "Paste a link, or browse to it. YouTube and 2000+ other sites."
+msgstr "Tempel tautan, atau jelajahi saja. YouTube dan 2.000+ situs lainnya."
 
 msgctxt "about.thirdPartyNotices"
 msgid "View third-party notices"
@@ -70,14 +86,6 @@ msgstr "Log"
 msgctxt "app.saveDiagnostics"
 msgid "Save diagnostics file"
 msgstr "Simpan file diagnostik"
-
-msgctxt "app.saveDiagnosticsDescription"
-msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
-msgstr "Menggabungkan log dan detail aplikasi ke dalam satu file di folder Unduhan, siap dilampirkan ke issue GitHub. Nama folder pengguna dihapus; tautan dan judul video tetap ada."
-
-msgctxt "app.styleHint"
-msgid "New: choose Aurora or Minimal here"
-msgstr "Baru: pilih Aurora atau Minimalis di sini"
 
 msgctxt "app.theme"
 msgid "Theme"
@@ -172,38 +180,6 @@ msgctxt "dialogs.rendererCrashed.reload"
 msgid "Reload"
 msgstr "Muat ulang"
 
-msgctxt "donate.copied"
-msgid "Copied!"
-msgstr "Disalin!"
-
-msgctxt "donate.copyAddress"
-msgid "Copy address"
-msgstr "Salin alamat"
-
-msgctxt "donate.description"
-msgid "Creelbox is free and open-source, with no ads or paid tier. Donations are optional and buy no influence over the roadmap."
-msgstr "Creelbox gratis dan open source, tanpa iklan maupun paket berbayar. Donasi bersifat opsional dan tidak memberi pengaruh pada roadmap."
-
-msgctxt "donate.footerLabel"
-msgid "Donate"
-msgstr "Donasi"
-
-msgctxt "donate.footerTooltip"
-msgid "Support Creelbox"
-msgstr "Dukung Creelbox"
-
-msgctxt "donate.qrAlt"
-msgid "{{coin}} donation address QR code"
-msgstr "Kode QR alamat donasi {{coin}}"
-
-msgctxt "donate.title"
-msgid "Support Creelbox"
-msgstr "Dukung Creelbox"
-
-msgctxt "donate.warning"
-msgid "Crypto payments are irreversible. Send only on the network shown, and compare the whole address."
-msgstr "Pembayaran kripto tidak dapat dibatalkan. Kirim hanya melalui jaringan yang ditampilkan dan bandingkan seluruh alamat."
-
 msgctxt "errors.noSubtitlesIn"
 msgid "This video has no subtitles in {{languages}}."
 msgstr "Video ini tidak memiliki subtitle dalam bahasa: {{languages}}."
@@ -239,6 +215,10 @@ msgstr "Situs memblokir permintaan dari koneksi ini. Coba lagi nanti."
 msgctxt "errors.ytdlp.loginRequired"
 msgid "This video needs a signed-in account."
 msgstr "Video ini memerlukan akun yang sudah masuk."
+
+msgctxt "errors.ytdlp.mediaUrlRefused"
+msgid "The site refused the media link after reading the page, which usually means the link expired or the extractor is out of date. Retry to fetch a fresh one; if it keeps failing, update yt-dlp in Settings."
+msgstr "Situs menolak tautan media setelah membaca halaman, yang biasanya berarti tautan sudah kedaluwarsa atau ekstraktor sudah usang. Coba lagi untuk mengambil tautan baru; jika terus gagal, perbarui yt-dlp di Pengaturan."
 
 msgctxt "errors.ytdlp.missingDependency"
 msgid "Creelbox could not find FFmpeg or FFprobe. Run setup again or set an FFmpeg location, then retry the download."
@@ -308,6 +288,50 @@ msgctxt "explore.error.retry"
 msgid "Retry"
 msgstr "Mencoba kembali"
 
+msgctxt "explore.home.body"
+msgid "Browse ad-free inside Creelbox. Right-click any video, playlist or Short to pull it with your active profile."
+msgstr "Jelajahi bebas iklan di dalam Creelbox. Klik kanan video, daftar putar, atau Shorts mana pun untuk mengunduhnya dengan profil aktif Anda."
+
+msgctxt "explore.home.dial.archive"
+msgid "Films, concerts and talks"
+msgstr "Film, konser, dan ceramah"
+
+msgctxt "explore.home.dial.bandcamp"
+msgid "Full albums and FLAC"
+msgstr "Album penuh dan FLAC"
+
+msgctxt "explore.home.dial.dailymotion"
+msgid "HD broadcast streams"
+msgstr "Stream siaran HD"
+
+msgctxt "explore.home.dial.reddit"
+msgid "Video with its audio merged"
+msgstr "Video dengan audionya tergabung"
+
+msgctxt "explore.home.dial.soundcloud"
+msgid "Sets, mixes and lossless"
+msgstr "Set, mix, dan lossless"
+
+msgctxt "explore.home.dial.twitch"
+msgid "Past broadcasts and clips"
+msgstr "Siaran lampau dan klip"
+
+msgctxt "explore.home.dial.vimeo"
+msgid "4K ProRes and cinema"
+msgstr "4K ProRes dan sinema"
+
+msgctxt "explore.home.dial.youtube"
+msgid "Videos, Shorts and mixes"
+msgstr "Video, Shorts, dan mix"
+
+msgctxt "explore.home.titleAccent"
+msgid "2,000+ supported sites"
+msgstr "2.000+ situs yang didukung"
+
+msgctxt "explore.home.titleLead"
+msgid "Explore"
+msgstr "Jelajahi"
+
 msgctxt "explore.linkCallout.body"
 msgid "Right-click any video, playlist or channel link on the page to download it with your active profile, pick another profile, or open the step-by-step flow."
 msgstr "Klik kanan tautan video, playlist, atau kanal mana pun di halaman untuk mengunduhnya dengan profil aktif, memilih profil lain, atau membuka Unduhan Interaktif."
@@ -339,6 +363,10 @@ msgstr "Unduh unggahan di latar belakang"
 msgctxt "explore.linkMenu.background.watchLater"
 msgid "Download Watch later in the background"
 msgstr "Unduh Tonton nanti di latar belakang"
+
+msgctxt "explore.linkMenu.chooseFromList"
+msgid "Choose what to download…"
+msgstr "Pilih yang akan diunduh…"
 
 msgctxt "explore.linkMenu.copyLink"
 msgid "Copy link"
@@ -432,10 +460,6 @@ msgctxt "explore.nudge.useExplore"
 msgid "Use Explore sign-in"
 msgstr "Pakai login Jelajahi"
 
-msgctxt "explore.settings.description"
-msgid "Browse YouTube or any other site inside Creelbox, and sign in for videos that need an account."
-msgstr "Jelajahi YouTube atau situs lain di dalam Creelbox, dan masuk untuk video yang memerlukan akun."
-
 msgctxt "explore.settings.idleUnload"
 msgid "Free memory while away"
 msgstr "Kosongkan memori saat ditinggal"
@@ -480,13 +504,72 @@ msgctxt "explore.settings.signOutDescription"
 msgid "Clears your sign-ins and browsing data in Explore, on every site."
 msgstr "Menghapus login dan data penjelajahan Anda di Jelajahi, di semua situs."
 
-msgctxt "explore.settings.title"
-msgid "Explore"
-msgstr "Jelajahi"
+msgctxt "explore.sniffer.activeProfile"
+msgid "Active profile"
+msgstr "Profil aktif"
+
+#. Plural form "other" for id: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "explore.sniffer.detected_other"
+msgid "{{count}} detected"
+msgstr "{{count}} terdeteksi"
+
+msgctxt "explore.sniffer.empty"
+msgid "Nothing playable found on this page."
+msgstr "Tidak ada yang dapat diputar di halaman ini."
+
+msgctxt "explore.sniffer.failed"
+msgid "Could not read this page."
+msgstr "Tidak dapat membaca halaman ini."
+
+#. Plural form "other" for id: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "explore.sniffer.found_other"
+msgid "{{count}} playable streams on this page"
+msgstr "{{count}} stream yang dapat diputar di halaman ini"
+
+msgctxt "explore.sniffer.open"
+msgid "Streams on this page"
+msgstr "Stream di halaman ini"
+
+msgctxt "explore.sniffer.pickSome"
+msgid "Pick a stream above"
+msgstr "Pilih stream di atas"
+
+msgctxt "explore.sniffer.pullOne"
+msgid "Download {{title}}"
+msgstr "Unduh {{title}}"
+
+#. Plural form "other" for id: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "explore.sniffer.pullSelected_other"
+msgid "Download {{count}} selected"
+msgstr "Unduh {{count}} yang dipilih"
+
+msgctxt "explore.sniffer.reading"
+msgid "Reading the page…"
+msgstr "Membaca halaman…"
+
+msgctxt "explore.sniffer.title"
+msgid "Detected on page"
+msgstr "Terdeteksi di halaman"
 
 msgctxt "explore.tabLabel"
 msgid "Explore"
 msgstr "Jelajahi"
+
+msgctxt "explore.tabs.aria"
+msgid "Open pages"
+msgstr "Halaman terbuka"
+
+msgctxt "explore.tabs.close"
+msgid "Close this page"
+msgstr "Tutup halaman ini"
+
+msgctxt "explore.tabs.open"
+msgid "New page"
+msgstr "Halaman baru"
+
+msgctxt "explore.tabs.untitled"
+msgid "New page"
+msgstr "Halaman baru"
 
 msgctxt "explore.toolbar.adBlock.accountNote"
 msgid "YouTube may push back on ad blockers for signed-in accounts."
@@ -495,6 +578,11 @@ msgstr "YouTube mungkin menolak pemblokir iklan untuk akun yang sudah masuk."
 msgctxt "explore.toolbar.adBlock.aria"
 msgid "Ad blocker"
 msgstr "Pemblokir iklan"
+
+#. Plural form "other" for id: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "explore.toolbar.adBlock.blocked_other"
+msgid "{{count}} requests blocked on this page"
+msgstr "{{count}} permintaan diblokir di halaman ini"
 
 msgctxt "explore.toolbar.adBlock.off"
 msgid "Ad blocker: off — click to turn on"
@@ -524,6 +612,14 @@ msgctxt "explore.toolbar.aria"
 msgid "Explore browser controls"
 msgstr "Kontrol peramban Jelajahi"
 
+msgctxt "explore.toolbar.autoDownload.aria"
+msgid "Auto-download copied links"
+msgstr "Unduh otomatis tautan yang disalin"
+
+msgctxt "explore.toolbar.autoDownload.hint"
+msgid "Auto-download copied links with {{profileName}}"
+msgstr "Unduh otomatis tautan yang disalin dengan {{profileName}}"
+
 msgctxt "explore.toolbar.back"
 msgid "Back"
 msgstr "Kembali"
@@ -540,6 +636,14 @@ msgctxt "explore.toolbar.downloadWithProfile"
 msgid "Download · {{profileName}}"
 msgstr "Unduh · {{profileName}}"
 
+msgctxt "explore.toolbar.focus"
+msgid "Cinema focus"
+msgstr "Fokus sinema"
+
+msgctxt "explore.toolbar.focusExit"
+msgid "Leave cinema focus"
+msgstr "Keluar dari fokus sinema"
+
 msgctxt "explore.toolbar.forward"
 msgid "Forward"
 msgstr "Maju"
@@ -553,12 +657,16 @@ msgid "Open a video, playlist, or channel to download it"
 msgstr "Buka video, playlist, atau kanal untuk mengunduhnya"
 
 msgctxt "explore.toolbar.home"
-msgid "YouTube home"
-msgstr "Beranda YouTube"
+msgid "Explore home"
+msgstr "Beranda Jelajahi"
 
 msgctxt "explore.toolbar.interactiveHint"
 msgid "Interactive Download: choose format, subtitles and more…"
 msgstr "Unduhan Interaktif: pilih format, subtitle, dan lainnya…"
+
+msgctxt "explore.toolbar.mute"
+msgid "Mute this page"
+msgstr "Bisukan halaman ini"
 
 msgctxt "explore.toolbar.refusedHint"
 msgid "Explore can't open that address."
@@ -567,6 +675,18 @@ msgstr "Jelajahi tidak dapat membuka alamat itu."
 msgctxt "explore.toolbar.reload"
 msgid "Reload"
 msgstr "Muat ulang"
+
+msgctxt "explore.toolbar.scheme.insecure"
+msgid "Not encrypted"
+msgstr "Tidak terenkripsi"
+
+msgctxt "explore.toolbar.scheme.none"
+msgid "No page loaded"
+msgstr "Belum ada halaman yang dimuat"
+
+msgctxt "explore.toolbar.scheme.secure"
+msgid "Encrypted connection"
+msgstr "Koneksi terenkripsi"
 
 msgctxt "explore.toolbar.searchTooLong"
 msgid "That search is too long."
@@ -579,6 +699,10 @@ msgstr "Video ini"
 msgctxt "explore.toolbar.thisVideoHint"
 msgid "Download just this video with {{profileName}}"
 msgstr "Unduh hanya video ini dengan {{profileName}}"
+
+msgctxt "explore.toolbar.unmute"
+msgid "Unmute this page"
+msgstr "Bunyikan halaman ini"
 
 msgctxt "explore.toolbar.zoom.hint"
 msgid "Page zoom: {{percent}}%"
@@ -780,6 +904,10 @@ msgstr "Folder ini terlalu dalam untuk sistem Anda. Unduhan mungkin tetap gagal 
 msgctxt "notifications.filenameTemplateCannotFit"
 msgid "This video's name can't fit every part of your template, so the default name was used."
 msgstr "Nama video ini tidak muat di setiap bagian templat Anda, jadi nama bawaan digunakan."
+
+msgctxt "notifications.folderPickerFailed"
+msgid "Could not open the folder picker."
+msgstr "Tidak dapat membuka pemilih folder."
 
 msgctxt "notifications.folderSelectFailed"
 msgid "Could not open the folder picker."
@@ -1048,6 +1176,10 @@ msgctxt "playlistPresets.videoFormatDesc.mp4"
 msgid "Prefer H.264 video + AAC audio in MP4 when possible"
 msgstr "Lebih suka video H.264 + audio AAC dalam MP4 jika memungkinkan"
 
+msgctxt "queue.addUrl"
+msgid "Add URL"
+msgstr "Tambah URL"
+
 msgctxt "queue.artifact.companion"
 msgid "Companion"
 msgstr "Pendamping"
@@ -1086,7 +1218,7 @@ msgid "Remove each download from the list a few seconds after it finishes. Files
 msgstr "Menghapus setiap unduhan dari daftar beberapa detik setelah selesai. File tetap ada di folder Anda."
 
 msgctxt "queue.autoRemoveCompleted.label"
-msgid "Auto-clear done"
+msgid "Auto-clear"
 msgstr "Bersihkan otomatis"
 
 msgctxt "queue.cancelAllTitle"
@@ -1179,6 +1311,10 @@ msgctxt "queue.empty"
 msgid "Queued downloads will appear here"
 msgstr "Unduhan yang antri akan muncul di sini"
 
+msgctxt "queue.emptyDescription"
+msgid "Downloads you start from the URL box, from Explore, or with the global hotkey land here."
+msgstr "Unduhan yang Anda mulai dari kotak URL, dari Jelajahi, atau dengan pintasan global masuk ke sini."
+
 msgctxt "queue.filterAll"
 msgid "All"
 msgstr "Semua"
@@ -1187,13 +1323,177 @@ msgctxt "queue.filtersLabel"
 msgid "Queue status filters"
 msgstr "Filter status antrian"
 
+msgctxt "queue.find.allSites"
+msgid "All sites"
+msgstr "Semua situs"
+
+msgctxt "queue.find.clear"
+msgid "Clear"
+msgstr "Bersihkan"
+
+msgctxt "queue.find.media.all"
+msgid "All types"
+msgstr "Semua jenis"
+
+msgctxt "queue.find.media.audio"
+msgid "Audio only"
+msgstr "Hanya audio"
+
+msgctxt "queue.find.media.subtitles"
+msgid "Subtitles"
+msgstr "Subtitle"
+
+msgctxt "queue.find.media.video"
+msgid "Video"
+msgstr "Video"
+
+msgctxt "queue.find.mediaLabel"
+msgid "Filter by what it saves"
+msgstr "Saring menurut yang disimpan"
+
+msgctxt "queue.find.noMatches"
+msgid "No downloads match your filters"
+msgstr "Tidak ada unduhan yang cocok dengan filter Anda"
+
+msgctxt "queue.find.noMatchesDescription"
+msgid "Try clearing the search or switching back to All."
+msgstr "Coba bersihkan pencarian atau beralih kembali ke Semua."
+
+msgctxt "queue.find.placeholder"
+msgid "Search title, URL, format…"
+msgstr "Cari judul, URL, format…"
+
+msgctxt "queue.find.reset"
+msgid "Reset filters"
+msgstr "Atur ulang filter"
+
+msgctxt "queue.find.siteLabel"
+msgid "Filter by site"
+msgstr "Saring menurut situs"
+
 msgctxt "queue.globalActionsLabel"
 msgid "All items"
 msgstr "Semua item"
 
-msgctxt "queue.header"
-msgid "Downloads"
-msgstr "Unduhan"
+msgctxt "queue.inspector.added"
+msgid "Added"
+msgstr "Ditambahkan"
+
+msgctxt "queue.inspector.copied"
+msgid "Copied"
+msgstr "Disalin"
+
+msgctxt "queue.inspector.copyLink"
+msgid "Copy link"
+msgstr "Salin tautan"
+
+msgctxt "queue.inspector.copyLogs"
+msgid "Copy diagnostic log"
+msgstr "Salin log diagnostik"
+
+msgctxt "queue.inspector.details"
+msgid "Details"
+msgstr "Detail"
+
+msgctxt "queue.inspector.emptyDescription"
+msgid "Pick a row to see where it came from, what it is saving and which files it made."
+msgstr "Pilih baris untuk melihat asalnya, apa yang disimpan, dan file mana yang dibuat."
+
+msgctxt "queue.inspector.emptyTitle"
+msgid "Nothing selected"
+msgstr "Tidak ada yang dipilih"
+
+msgctxt "queue.inspector.errorTitle"
+msgid "Couldn't complete transfer"
+msgstr "Tidak dapat menyelesaikan transfer"
+
+msgctxt "queue.inspector.files"
+msgid "Files ({{count}})"
+msgstr "File ({{count}})"
+
+msgctxt "queue.inspector.finished"
+msgid "Finished"
+msgstr "Selesai"
+
+msgctxt "queue.inspector.format"
+msgid "Format"
+msgstr "Format"
+
+msgctxt "queue.inspector.inspectLogs"
+msgid "Inspect logs"
+msgstr "Periksa log"
+
+msgctxt "queue.inspector.label"
+msgid "Download details"
+msgstr "Detail unduhan"
+
+msgctxt "queue.inspector.logs"
+msgid "Logs"
+msgstr "Log"
+
+msgctxt "queue.inspector.missing"
+msgid "Missing"
+msgstr "Hilang"
+
+msgctxt "queue.inspector.noFiles"
+msgid "No files yet."
+msgstr "Belum ada file."
+
+msgctxt "queue.inspector.noLogs"
+msgid "Nothing yet. A log covers the run you are in; it is not kept across restarts."
+msgstr "Belum ada apa pun. Log mencakup sesi yang sedang berjalan; log tidak disimpan setelah aplikasi dimulai ulang."
+
+msgctxt "queue.inspector.notSet"
+msgid "Not set"
+msgstr "Belum diatur"
+
+msgctxt "queue.inspector.off"
+msgid "Off"
+msgstr "Nonaktif"
+
+msgctxt "queue.inspector.openFolder"
+msgid "Open"
+msgstr "Buka"
+
+msgctxt "queue.inspector.progress"
+msgid "Progress"
+msgstr "Kemajuan"
+
+msgctxt "queue.inspector.remove"
+msgid "Remove"
+msgstr "Hapus"
+
+msgctxt "queue.inspector.retryNow"
+msgid "Retry Now"
+msgstr "Coba lagi sekarang"
+
+msgctxt "queue.inspector.savingTo"
+msgid "Saving to"
+msgstr "Menyimpan ke"
+
+msgctxt "queue.inspector.source"
+msgid "Source"
+msgstr "Sumber"
+
+msgctxt "queue.inspector.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "queue.inspector.state"
+msgid "State"
+msgstr "Status"
+
+msgctxt "queue.inspector.subtitles"
+msgid "Subtitles"
+msgstr "Subtitle"
+
+msgctxt "queue.inspector.unknown"
+msgid "Unknown"
+msgstr "Tidak diketahui"
+
+msgctxt "queue.inspectorToggle"
+msgid "Show or hide the details panel"
+msgstr "Tampilkan atau sembunyikan panel detail"
 
 msgctxt "queue.item.audioKept"
 msgid "Sound not removed"
@@ -1215,6 +1515,10 @@ msgctxt "queue.item.openDestinationFolder"
 msgid "Open destination folder"
 msgstr "Buka folder tujuan"
 
+msgctxt "queue.item.openDestinationFolderShort"
+msgid "Reveal"
+msgstr "Tampilkan"
+
 msgctxt "queue.item.pause"
 msgid "Pause"
 msgstr "Berhenti sebentar"
@@ -1226,6 +1530,10 @@ msgstr "Hanya menunggu keputusan"
 msgctxt "queue.item.pullNow"
 msgid "Pull now — skip the queue"
 msgstr "Tarik sekarang — lewati antrian"
+
+msgctxt "queue.item.pullNowShort"
+msgid "Prioritize"
+msgstr "Prioritaskan"
 
 msgctxt "queue.item.qualityLimited"
 msgid "Limited to {{height}}p"
@@ -1307,6 +1615,10 @@ msgctxt "queue.item.waitingHint"
 msgid "{{site}} is rate-limiting this connection. Creelbox fetches this link's details after {{time}}, so the limit can clear."
 msgstr "{{site}} membatasi permintaan dari koneksi ini. Creelbox mengambil detail tautan ini setelah {{time}}, agar batasnya bisa hilang."
 
+msgctxt "queue.item.waitingHintDownload"
+msgid "{{site}} is rate-limiting this connection. Creelbox starts no download from {{site}} before {{time}}, so the limit can clear."
+msgstr "{{site}} membatasi kecepatan koneksi ini. Creelbox tidak memulai unduhan dari {{site}} sebelum {{time}}, agar batasnya dapat pulih."
+
 msgctxt "queue.listOffer.dismiss"
 msgid "Dismiss"
 msgstr "Tutup"
@@ -1363,6 +1675,10 @@ msgctxt "queue.listOffer.hint"
 msgid "Adds the list as its own row. This video is left out."
 msgstr "Menambahkan daftar sebagai barisnya sendiri. Video ini tidak disertakan."
 
+msgctxt "queue.pauseAll"
+msgid "Pause All"
+msgstr "Jeda Semua"
+
 msgctxt "queue.pauseAllTitle"
 msgid "Pause every active download and stop new ones from starting"
 msgstr "Jeda setiap pengunduhan aktif dan hentikan pengunduhan baru"
@@ -1370,6 +1686,38 @@ msgstr "Jeda setiap pengunduhan aktif dan hentikan pengunduhan baru"
 msgctxt "queue.pausedBanner"
 msgid "The queue is paused — waiting items won't start until you resume it"
 msgstr "Antrean dijeda — item yang menunggu tidak akan dimulai sampai Anda melanjutkannya"
+
+msgctxt "queue.quickAdd.cancel"
+msgid "Cancel"
+msgstr "Batal"
+
+msgctxt "queue.quickAdd.confirm"
+msgid "Add to queue"
+msgstr "Tambahkan ke antrean"
+
+msgctxt "queue.quickAdd.description"
+msgid "Downloads it with the profile in force. The URL screen is where a download is set up in full."
+msgstr "Mengunduhnya dengan profil yang berlaku. Layar URL adalah tempat unduhan diatur secara lengkap."
+
+msgctxt "queue.quickAdd.placeholder"
+msgid "https://www.youtube.com/watch?v=…"
+msgstr "https://www.youtube.com/watch?v=…"
+
+msgctxt "queue.quickAdd.profileLabel"
+msgid "Downloads with"
+msgstr "Diunduh dengan"
+
+msgctxt "queue.quickAdd.title"
+msgid "Add a link to the queue"
+msgstr "Tambahkan tautan ke antrean"
+
+msgctxt "queue.quickAdd.urlLabel"
+msgid "Link"
+msgstr "Tautan"
+
+msgctxt "queue.resumeAll"
+msgid "Resume All"
+msgstr "Lanjutkan Semua"
 
 msgctxt "queue.resumeAllTitle"
 msgid "Resume paused downloads and let the queue keep going"
@@ -1379,17 +1727,95 @@ msgctxt "queue.resumeQueueAction"
 msgid "Resume queue"
 msgstr "Lanjutkan antrean"
 
-msgctxt "queue.selectedActionsLabel"
-msgid "Selected items"
-msgstr "Item yang dipilih"
+#. Plural form "other" for id: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "queue.retryFailed_other"
+msgid "Retry Failed ({{count}})"
+msgstr "Coba Lagi yang Gagal ({{count}})"
 
-msgctxt "queue.selectionSummary"
-msgid "{{selected}} selected · {{total}} total"
-msgstr "{{selected}} dipilih · {{total}} total"
+msgctxt "queue.select.all"
+msgid "Select every download shown"
+msgstr "Pilih semua unduhan yang ditampilkan"
+
+msgctxt "queue.select.clear"
+msgid "Clear"
+msgstr "Bersihkan"
+
+#. Plural form "other" for id: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "queue.select.count_other"
+msgid "{{count}} selected"
+msgstr "{{count}} dipilih"
+
+msgctxt "queue.select.row"
+msgid "Select {{title}}"
+msgstr "Pilih {{title}}"
+
+msgctxt "queue.sort.addedDesc"
+msgid "Newest first"
+msgstr "Terbaru dulu"
+
+msgctxt "queue.sort.label"
+msgid "Sort the queue"
+msgstr "Urutkan antrean"
+
+msgctxt "queue.sort.progressDesc"
+msgid "Progress"
+msgstr "Kemajuan"
+
+msgctxt "queue.sort.sizeDesc"
+msgid "Largest size"
+msgstr "Ukuran terbesar"
+
+msgctxt "queue.sort.statusAsc"
+msgid "Status"
+msgstr "Status"
+
+msgctxt "queue.sort.titleAsc"
+msgid "Title A–Z"
+msgstr "Judul A–Z"
+
+msgctxt "queue.statusGroup.active"
+msgid "Active"
+msgstr "Aktif"
+
+msgctxt "queue.statusGroup.all"
+msgid "All"
+msgstr "Semua"
+
+msgctxt "queue.statusGroup.done"
+msgid "Completed"
+msgstr "Selesai"
+
+msgctxt "queue.statusGroup.error"
+msgid "Error"
+msgstr "Kesalahan"
+
+msgctxt "queue.statusGroup.paused"
+msgid "Paused"
+msgstr "Dijeda"
+
+msgctxt "queue.statusStrip.build"
+msgid "Creelbox {{version}}"
+msgstr "Creelbox {{version}}"
+
+msgctxt "queue.statusStrip.profile"
+msgid "Profile: {{name}}"
+msgstr "Profil: {{name}}"
+
+msgctxt "queue.statusStrip.switchProfile"
+msgid "Change the profile in force: {{name}}"
+msgstr "Ubah profil yang berlaku: {{name}}"
+
+msgctxt "queue.summaryBar"
+msgid "{{active}} active • {{paused}} paused • {{done}} completed • {{error}} errors"
+msgstr "{{active}} aktif • {{paused}} dijeda • {{done}} selesai • {{error}} kesalahan"
 
 msgctxt "queue.tabLabel"
 msgid "Downloads"
 msgstr "Unduhan"
+
+msgctxt "queue.table.actions"
+msgid "Actions"
+msgstr "Tindakan"
 
 msgctxt "queue.table.added"
 msgid "Added"
@@ -1483,6 +1909,23 @@ msgctxt "queue.tabTip"
 msgid "Downloads live in the Downloads tab now — open it anytime to track progress."
 msgstr "Unduhan langsung ada di tab Unduhan sekarang — buka kapan saja untuk melacak kemajuan."
 
+#. Plural form "other" for id: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "queue.totalCount_other"
+msgid "{{count}} total"
+msgstr "{{count}} total"
+
+msgctxt "queue.view.cards"
+msgid "Show as cards"
+msgstr "Tampilkan sebagai kartu"
+
+msgctxt "queue.view.label"
+msgid "How downloads are shown"
+msgstr "Cara unduhan ditampilkan"
+
+msgctxt "queue.view.table"
+msgid "Show as a table"
+msgstr "Tampilkan sebagai tabel"
+
 msgctxt "releaseNotes.continue"
 msgid "Continue"
 msgstr "Melanjutkan"
@@ -1554,6 +1997,14 @@ msgstr "Periksa koneksi internet Anda, lalu coba lagi."
 msgctxt "repair.causes.downloadFailed.title"
 msgid "Couldn't download what Creelbox needs"
 msgstr "Tidak dapat mengunduh yang dibutuhkan Creelbox"
+
+msgctxt "repair.causes.downloadStalled.body"
+msgid "Your connection to the download server is too slow or keeps dropping. Try again."
+msgstr "Koneksi Anda ke server unduhan terlalu lambat atau terus terputus. Coba lagi."
+
+msgctxt "repair.causes.downloadStalled.title"
+msgid "The download stopped moving"
+msgstr "Unduhan berhenti bergerak"
 
 msgctxt "repair.causes.extractFailed.body"
 msgid "Try again to download it fresh."
@@ -1662,10 +2113,6 @@ msgstr "Penyiapan dihentikan"
 msgctxt "repair.title"
 msgid "Setup needs your help"
 msgstr "Penyiapan membutuhkan bantuan Anda"
-
-msgctxt "selectionOrder.editorTitle"
-msgid "How this profile picks"
-msgstr "Cara profil ini memilih"
 
 msgctxt "selectionOrder.rank.aacFileType.label"
 msgid "AAC audio"
@@ -1858,6 +2305,311 @@ msgstr "Mengapa ini?"
 msgctxt "selectionOrder.whyTitle"
 msgid "Why the profile picked this"
 msgstr "Mengapa profil memilih ini"
+
+msgctxt "settings.appearance.aboutDesc"
+msgid "Version and licence, sharing, and telling us what is wrong."
+msgstr "Versi dan lisensi, berbagi, dan melaporkan masalah."
+
+msgctxt "settings.appearance.language"
+msgid "Language"
+msgstr "Bahasa"
+
+msgctxt "settings.appearance.languageDesc"
+msgid "Creelbox speaks fifty."
+msgstr "Creelbox mendukung lima puluh bahasa."
+
+msgctxt "settings.appearance.theme"
+msgid "Theme"
+msgstr "Tema"
+
+msgctxt "settings.appearance.themeCycleSub"
+msgid "The rail button cycles the same setting"
+msgstr "Tombol rel memutar pengaturan yang sama"
+
+msgctxt "settings.appearance.themeDarkSub"
+msgid "Creelbox dark ink"
+msgstr "Tinta gelap Creelbox"
+
+msgctxt "settings.appearance.themeDesc"
+msgid "Follow the system, or pick light or dark. The rail button cycles the same setting."
+msgstr "Ikuti sistem, atau pilih terang atau gelap. Tombol rel memutar pengaturan yang sama."
+
+msgctxt "settings.appearance.themeLightSub"
+msgid "Clean mint & white"
+msgstr "Mint & putih bersih"
+
+msgctxt "settings.appearance.themeSystemSub"
+msgid "Follow OS appearance"
+msgstr "Ikuti tampilan OS"
+
+msgctxt "settings.appearance.zoom"
+msgid "Interface size"
+msgstr "Ukuran antarmuka"
+
+msgctxt "settings.appearance.zoomDesc"
+msgid "Scales every screen."
+msgstr "Mengubah skala semua layar."
+
+msgctxt "settings.autoSaved"
+msgid "Auto-saved"
+msgstr "Disimpan otomatis"
+
+msgctxt "settings.behavior.reportsFootnote"
+msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
+msgstr "Menggabungkan log dan detail aplikasi Anda ke dalam satu file di folder Unduhan, siap dilampirkan ke issue GitHub. Nama folder pengguna Anda dihapus; tautan dan judul video tetap ada."
+
+msgctxt "settings.files.resetDefault"
+msgid "Reset default"
+msgstr "Atur ulang ke bawaan"
+
+msgctxt "settings.groups.about"
+msgid "About Creelbox"
+msgstr "Tentang Creelbox"
+
+msgctxt "settings.groups.appearance"
+msgid "Appearance"
+msgstr "Tampilan"
+
+msgctxt "settings.groups.atOnce"
+msgid "At the same time"
+msgstr "Secara bersamaan"
+
+msgctxt "settings.groups.connection"
+msgid "Connection"
+msgstr "Koneksi"
+
+msgctxt "settings.groups.cookies"
+msgid "Cookies"
+msgstr "Cookie"
+
+msgctxt "settings.groups.explore"
+msgid "Explore"
+msgstr "Jelajahi"
+
+msgctxt "settings.groups.failures"
+msgid "When something goes wrong"
+msgstr "Saat terjadi masalah"
+
+msgctxt "settings.groups.files"
+msgid "Names and folders"
+msgstr "Nama dan folder"
+
+msgctxt "settings.groups.media"
+msgid "Media preferences"
+msgstr "Preferensi media"
+
+msgctxt "settings.groups.pacing"
+msgid "Pacing"
+msgstr "Tempo"
+
+msgctxt "settings.groups.playlists"
+msgid "Playlists"
+msgstr "Daftar putar"
+
+msgctxt "settings.groups.shortcut"
+msgid "Shortcut"
+msgstr "Pintasan"
+
+msgctxt "settings.groups.speed"
+msgid "Speed"
+msgstr "Kecepatan"
+
+msgctxt "settings.groups.whileRunning"
+msgid "While it runs"
+msgstr "Saat berjalan"
+
+msgctxt "settings.nav.about"
+msgid "About"
+msgstr "Tentang"
+
+msgctxt "settings.nav.appearance"
+msgid "Appearance"
+msgstr "Tampilan"
+
+msgctxt "settings.nav.behavior"
+msgid "Behaviour"
+msgstr "Perilaku"
+
+msgctxt "settings.nav.cookies"
+msgid "Cookies"
+msgstr "Cookie"
+
+msgctxt "settings.nav.downloads"
+msgid "Downloads"
+msgstr "Unduhan"
+
+msgctxt "settings.nav.explore"
+msgid "Explore"
+msgstr "Jelajahi"
+
+msgctxt "settings.nav.files"
+msgid "Files and folders"
+msgstr "File dan folder"
+
+msgctxt "settings.nav.heading"
+msgid "Settings"
+msgstr "Pengaturan"
+
+msgctxt "settings.nav.label"
+msgid "Settings sections"
+msgstr "Bagian pengaturan"
+
+msgctxt "settings.nav.network"
+msgid "Network"
+msgstr "Jaringan"
+
+msgctxt "settings.nav.playlists"
+msgid "Playlists"
+msgstr "Daftar putar"
+
+msgctxt "settings.nav.profiles"
+msgid "Profiles"
+msgstr "Profil"
+
+msgctxt "settings.navGroup.browser"
+msgid "Browser & Auth"
+msgstr "Peramban & Autentikasi"
+
+msgctxt "settings.navGroup.engine"
+msgid "Engine & Network"
+msgstr "Mesin & Jaringan"
+
+msgctxt "settings.navGroup.general"
+msgid "General"
+msgstr "Umum"
+
+msgctxt "settings.navGroup.system"
+msgid "System"
+msgstr "Sistem"
+
+msgctxt "settings.navPill.all"
+msgid "All"
+msgstr "Semua"
+
+msgctxt "settings.navPill.hidden"
+msgid "Hidden"
+msgstr "Tersembunyi"
+
+msgctxt "settings.navPill.off"
+msgid "Off"
+msgstr "Nonaktif"
+
+msgctxt "settings.network.pacingValuesSub"
+msgid "Values are in seconds"
+msgstr "Nilai dalam detik"
+
+msgctxt "settings.savedFlash"
+msgid "Saved ✓"
+msgstr "Tersimpan ✓"
+
+msgctxt "settings.search.clear"
+msgid "Clear"
+msgstr "Bersihkan"
+
+msgctxt "settings.search.empty"
+msgid "Nothing in settings matches “{{query}}”."
+msgstr "Tidak ada pengaturan yang cocok dengan “{{query}}”."
+
+msgctxt "settings.search.placeholder"
+msgid "Search settings… (Ctrl+F)"
+msgstr "Cari pengaturan… (Ctrl+F)"
+
+#. Plural form "other" for id: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "settings.search.resultsCount_other"
+msgid "Matched {{count}} sections — edit directly below."
+msgstr "Cocok dengan {{count}} bagian — edit langsung di bawah."
+
+msgctxt "settings.search.resultsHeading"
+msgid "Search results for “{{query}}”"
+msgstr "Hasil pencarian untuk “{{query}}”"
+
+msgctxt "settings.sections.about.lede"
+msgid "What this is, and how to tell us something about it."
+msgstr "Tentang aplikasi ini, dan cara menghubungi kami jika ada sesuatu."
+
+msgctxt "settings.sections.about.title"
+msgid "About"
+msgstr "Tentang"
+
+msgctxt "settings.sections.appearance.lede"
+msgid "How the window looks and what language it speaks."
+msgstr "Bagaimana tampilan jendela dan bahasa apa yang digunakan."
+
+msgctxt "settings.sections.appearance.title"
+msgid "Appearance"
+msgstr "Tampilan"
+
+msgctxt "settings.sections.behavior.lede"
+msgid "What the app does while it runs, and what it leaves behind."
+msgstr "Apa yang dilakukan aplikasi saat berjalan, dan apa yang ditinggalkannya."
+
+msgctxt "settings.sections.behavior.title"
+msgid "Behaviour"
+msgstr "Perilaku"
+
+msgctxt "settings.sections.cookies.lede"
+msgid "How Creelbox proves to a site that you are signed in."
+msgstr "Bagaimana Creelbox membuktikan kepada situs bahwa Anda sudah masuk."
+
+msgctxt "settings.sections.cookies.title"
+msgid "Cookies"
+msgstr "Cookie"
+
+msgctxt "settings.sections.downloads.lede"
+msgid "How many things run at once, and what happens when one fails."
+msgstr "Berapa banyak yang berjalan bersamaan, dan apa yang terjadi jika ada yang gagal."
+
+msgctxt "settings.sections.downloads.title"
+msgid "Downloads"
+msgstr "Unduhan"
+
+msgctxt "settings.sections.explore.lede"
+msgid "The browser built into Creelbox, and the sign-in it keeps."
+msgstr "Peramban bawaan di dalam Creelbox, dan sesi masuk yang disimpannya."
+
+msgctxt "settings.sections.explore.title"
+msgid "Explore"
+msgstr "Jelajahi"
+
+msgctxt "settings.sections.files.lede"
+msgid "What a finished download is called and where it lands."
+msgstr "Nama unduhan yang selesai dan tempat penyimpanannya."
+
+msgctxt "settings.sections.files.title"
+msgid "Files and folders"
+msgstr "File dan folder"
+
+msgctxt "settings.sections.network.lede"
+msgid "How requests leave this machine, and how fast they go out."
+msgstr "Bagaimana permintaan keluar dari perangkat ini, dan seberapa cepat pengirimannya."
+
+msgctxt "settings.sections.network.title"
+msgid "Network"
+msgstr "Jaringan"
+
+msgctxt "settings.sections.playlists.lede"
+msgid "How much of a long list Creelbox looks at before you choose."
+msgstr "Seberapa banyak daftar panjang yang diperiksa Creelbox sebelum Anda memilih."
+
+msgctxt "settings.sections.playlists.title"
+msgid "Playlists"
+msgstr "Daftar putar"
+
+msgctxt "settings.sections.profiles.lede"
+msgid "Which track and which picture Creelbox reaches for first."
+msgstr "Trek dan gambar mana yang lebih dulu diambil Creelbox."
+
+msgctxt "settings.sections.profiles.title"
+msgid "Profiles"
+msgstr "Profil"
+
+msgctxt "settings.stepper.decrease"
+msgid "Fewer: {{label}}"
+msgstr "Kurangi: {{label}}"
+
+msgctxt "settings.stepper.increase"
+msgid "More: {{label}}"
+msgstr "Tambah: {{label}}"
 
 msgctxt "share.copied"
 msgid "Copied!"
@@ -2056,6 +2808,10 @@ msgctxt "status.retryingTransfer"
 msgid "Connection stalled, retrying ({{attempt}}/{{total}})…"
 msgstr "Koneksi macet, mencoba lagi ({{attempt}}/{{total}})…"
 
+msgctxt "status.retryingWithoutSignIn"
+msgid "Trying again without your Explore sign-in…"
+msgstr "Mencoba lagi tanpa sesi masuk Jelajahi Anda…"
+
 msgctxt "status.signingInWithExplore"
 msgid "Signing in with your Explore account…"
 msgstr "Masuk dengan akun Jelajahi Anda…"
@@ -2149,6 +2905,22 @@ msgctxt "tray.tooltip"
 msgid "Creelbox"
 msgstr "Creelbox"
 
+msgctxt "update.availablePill"
+msgid "v{{version}} ready"
+msgstr "v{{version}} siap"
+
+msgctxt "update.checkFailed"
+msgid "Could not check for updates"
+msgstr "Tidak dapat memeriksa pembaruan"
+
+msgctxt "update.checkForUpdates"
+msgid "Check for updates"
+msgstr "Periksa pembaruan"
+
+msgctxt "update.checking"
+msgid "Checking…"
+msgstr "Memeriksa…"
+
 msgctxt "update.copied"
 msgid "Copied command to clipboard"
 msgstr "Perintah disalin ke clipboard"
@@ -2172,6 +2944,10 @@ msgstr "Unduh DMG ↗"
 msgctxt "update.downloading"
 msgid "Downloading…"
 msgstr "Mengunduh…"
+
+msgctxt "update.downloadingPercent"
+msgid "Downloading {{percent}}%"
+msgstr "Mengunduh {{percent}}%"
 
 msgctxt "update.install"
 msgid "Install & Restart"
@@ -2213,6 +2989,10 @@ msgctxt "update.upgrading"
 msgid "Upgrading…"
 msgstr "Memperbarui…"
 
+msgctxt "update.upToDate"
+msgid "Up to date"
+msgstr "Sudah terbaru"
+
 #. Plural form "other" for id: used for counts like 0, 1, 2, 3, 4, 5.
 msgctxt "videoCard.chapters_other"
 msgid "{{count}} chapters"
@@ -2223,12 +3003,12 @@ msgid "Loading…"
 msgstr "Memuat…"
 
 msgctxt "videoCodec.auto"
-msgid "Auto"
-msgstr "Otomatis"
+msgid "Auto (AV1 first)"
+msgstr "Otomatis (AV1 dulu)"
 
 msgctxt "videoCodec.description"
-msgid "Which codec to take first among streams of the same height. Auto keeps yt-dlp's own order, which favours AV1, the smallest; H.264 plays on older TVs and phones."
-msgstr "Codec mana yang diambil lebih dulu di antara stream dengan tinggi yang sama. Otomatis mempertahankan urutan bawaan yt-dlp, yang mengutamakan AV1, yang terkecil; H.264 diputar di TV dan ponsel lama."
+msgid "Which codec to take first among streams of the same height. Auto keeps Creelbox's order: AV1 first, the smallest files, then VP9; H.264 plays on older TVs and phones."
+msgstr "Codec mana yang diambil lebih dulu di antara stream dengan tinggi yang sama. Otomatis mempertahankan urutan Creelbox: AV1 lebih dulu, file terkecil, lalu VP9; H.264 dapat diputar di TV dan ponsel lama."
 
 msgctxt "videoCodec.h264"
 msgid "H.264 first"
@@ -2246,43 +3026,94 @@ msgctxt "videoCodec.vp9"
 msgid "VP9 first"
 msgstr "VP9 dulu"
 
-msgctxt "wizard.bulk.acceptedCount"
-msgid "Ready"
-msgstr "Siap"
+msgctxt "wizard.blueprint.batchFootnote"
+msgid "Each video resolves your chosen tier independently"
+msgstr "Setiap video memilih tingkatan yang Anda pilih secara independen"
 
-msgctxt "wizard.bulk.description"
-msgid "Paste video, playlist, channel, search, or audio URLs. Creelbox will clean duplicates before queueing."
-msgstr "Tempelkan URL video, daftar putar, saluran, penelusuran, atau audio. Creelbox akan membersihkan duplikat sebelum mengantri."
+msgctxt "wizard.blueprint.collagePill"
+msgid "{{selected}} / {{total}} videos"
+msgstr "{{selected}} / {{total}} video"
 
-msgctxt "wizard.bulk.emptyPreview"
-msgid "Paste one or more URLs to preview the batch."
-msgstr "Tempelkan satu atau lebih URL untuk melihat pratinjau kumpulan."
+msgctxt "wizard.blueprint.downloadNow"
+msgid "Download Now"
+msgstr "Unduh Sekarang"
 
-msgctxt "wizard.bulk.ignoredCount"
-msgid "Ignored"
-msgstr "Diabaikan"
+msgctxt "wizard.blueprint.items"
+msgid "Items"
+msgstr "Item"
 
-msgctxt "wizard.bulk.needsAtLeastOne"
-msgid "Add at least one supported URL to continue."
-msgstr "Tambahkan setidaknya satu URL yang didukung untuk melanjutkan."
+msgctxt "wizard.blueprint.itemsCount"
+msgid "{{selected}} of {{total}} videos"
+msgstr "{{selected}} dari {{total}} video"
 
-msgctxt "wizard.bulk.reject.duplicate"
-msgid "Duplicate"
-msgstr "Duplikat"
+msgctxt "wizard.blueprint.loadedCount"
+msgid "Playlist ({{count}} loaded)"
+msgstr "Daftar putar ({{count}} dimuat)"
 
-msgctxt "wizard.bulk.textareaLabel"
-msgid "URL list"
-msgstr "Daftar URL"
+msgctxt "wizard.blueprint.mixedProfiles"
+msgid "Mixed profiles ({{count}})"
+msgstr "Profil campuran ({{count}})"
 
-msgctxt "wizard.bulk.textareaPlaceholder"
-msgid ""
-"https://example.com/video-1\n"
-"https://example.com/video-2\n"
-"https://example.com/video-3"
-msgstr ""
-"https://contoh.id/video-1\n"
-"https://contoh.id/video-2\n"
-"https://contoh.id/video-3"
+msgctxt "wizard.blueprint.none"
+msgid "None"
+msgstr "Tidak ada"
+
+msgctxt "wizard.blueprint.noneSelected"
+msgid "None selected"
+msgstr "Tidak ada yang dipilih"
+
+msgctxt "wizard.blueprint.off"
+msgid "Off"
+msgstr "Nonaktif"
+
+msgctxt "wizard.blueprint.perItem"
+msgid "Per item"
+msgstr "Per item"
+
+msgctxt "wizard.blueprint.perProfileFolders"
+msgid "Each profile's folder"
+msgstr "Folder tiap profil"
+
+msgctxt "wizard.blueprint.pillWithSize"
+msgid "Blueprint · {{size}}"
+msgstr "Rancangan · {{size}}"
+
+msgctxt "wizard.blueprint.probedReady"
+msgid "Probed & ready"
+msgstr "Sudah diperiksa & siap"
+
+#. Plural form "other" for id: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.blueprint.queueNowCount_other"
+msgid "Queue {{count}} Items Now"
+msgstr "Antrekan {{count}} Item Sekarang"
+
+msgctxt "wizard.blueprint.sbChapters"
+msgid "Chapters"
+msgstr "Bab"
+
+msgctxt "wizard.blueprint.sbRemove"
+msgid "Remove"
+msgstr "Hapus"
+
+msgctxt "wizard.blueprint.sbWithCount"
+msgid "{{mode}} ({{count}})"
+msgstr "{{mode}} ({{count}})"
+
+msgctxt "wizard.blueprint.singleFootnote"
+msgid "Uses your chosen format and save options"
+msgstr "Menggunakan format dan opsi penyimpanan pilihan Anda"
+
+msgctxt "wizard.blueprint.singleItem"
+msgid "1 video"
+msgstr "1 video"
+
+msgctxt "wizard.blueprint.singleTag"
+msgid "Single"
+msgstr "Tunggal"
+
+msgctxt "wizard.blueprint.trigger"
+msgid "Blueprint"
+msgstr "Rancangan"
 
 msgctxt "wizard.bulk.title"
 msgid "Bulk URLs"
@@ -2347,10 +3178,6 @@ msgctxt "wizard.confirm.labelVideo"
 msgid "Video"
 msgstr "Video"
 
-msgctxt "wizard.confirm.landIn"
-msgid "Your file will land in"
-msgstr "File Anda akan masuk"
-
 #. Plural form "other" for id: used for counts like 0, 1, 2, 3, 4, 5.
 msgctxt "wizard.confirm.landInMultiProfile_other"
 msgid "They'll land in the {{count}} destinations below"
@@ -2369,13 +3196,10 @@ msgctxt "wizard.confirm.profileBreakdownHeading"
 msgid "Profiles in this batch"
 msgstr "Profil dalam batch ini"
 
-msgctxt "wizard.confirm.pullIt"
-msgid "Pull it! ↓"
-msgstr "Tarik! ↓"
-
-msgctxt "wizard.confirm.pullItTooltip"
-msgid "Skips the queue — starts now, runs alongside other active downloads"
-msgstr "Melewati antrean — dimulai sekarang, berjalan bersama unduhan aktif lainnya"
+#. Plural form "other" for id: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.confirm.queueCountButton_other"
+msgid "Queue {{count}} Items"
+msgstr "Antrekan {{count}} Item"
 
 msgctxt "wizard.confirm.readyHeadline"
 msgid "Ready to pull it in!"
@@ -2433,6 +3257,10 @@ msgctxt "wizard.folder.pictures"
 msgid "Pictures"
 msgstr "Gambar"
 
+msgctxt "wizard.folder.subfolder.hint"
+msgid "Keeps playlists and batches cleanly organized"
+msgstr "Menjaga daftar putar dan batch tetap tertata rapi"
+
 msgctxt "wizard.folder.subfolder.invalid"
 msgid "Folder name has invalid characters"
 msgstr "Nama folder memiliki karakter yang tidak valid"
@@ -2448,6 +3276,14 @@ msgstr "Simpan di dalam subfolder"
 msgctxt "wizard.folder.videos"
 msgid "Movies"
 msgstr "Film"
+
+msgctxt "wizard.footer.skipToSave"
+msgid "Skip to Save & Queue"
+msgstr "Lewati ke Simpan & Antrekan"
+
+msgctxt "wizard.footer.stepProgress"
+msgid "Step {{current}} of {{total}}"
+msgstr "Langkah {{current}} dari {{total}}"
 
 msgctxt "wizard.formats.audio"
 msgid "Audio"
@@ -2493,6 +3329,14 @@ msgstr "Penyelidikan terbatas"
 msgctxt "wizard.formats.botWall.retryCta"
 msgid "Retry"
 msgstr "Mencoba kembali"
+
+msgctxt "wizard.formats.codecFilter.all"
+msgid "All"
+msgstr "Semua"
+
+msgctxt "wizard.formats.codecFilter.label"
+msgid "Show one codec"
+msgstr "Tampilkan satu codec"
 
 msgctxt "wizard.formats.convert.bitrate"
 msgid "Bitrate"
@@ -2930,25 +3774,53 @@ msgctxt "wizard.formats.savesAs.reset"
 msgid "WebM can't hold {{codec}}, so the file type went back to Auto."
 msgstr "WebM tidak mendukung {{codec}}, jadi jenis file kembali ke Otomatis."
 
-msgctxt "wizard.formats.savesAs.value"
-msgid "Saves as .{{ext}}"
-msgstr "Disimpan sebagai .{{ext}}"
-
 msgctxt "wizard.formats.sizeUnknown"
 msgid "Size unknown"
 msgstr "Ukuran tidak diketahui"
 
-msgctxt "wizard.formats.skipToConfirm"
-msgid "Skip to confirm"
-msgstr "Lewati untuk mengonfirmasi"
-
-msgctxt "wizard.formats.skipToConfirmTooltip"
-msgid "Uses your saved preferences for all remaining steps. To change a setting, continue step by step instead — your choice will be saved for next time."
-msgstr "Menggunakan preferensi tersimpan Anda untuk semua langkah selanjutnya. Untuk mengubah pengaturan, lanjutkan langkah demi langkah — pilihan Anda akan disimpan untuk waktu berikutnya."
-
 msgctxt "wizard.formats.sniffing"
 msgid "Sniffing out the best formats for you…"
 msgstr "Menemukan format terbaik untuk Anda…"
+
+msgctxt "wizard.formats.table.bitrate"
+msgid "Bitrate"
+msgstr "Bitrate"
+
+msgctxt "wizard.formats.table.choose"
+msgid "Choose a stream"
+msgstr "Pilih stream"
+
+msgctxt "wizard.formats.table.codec"
+msgid "Codec"
+msgstr "Codec"
+
+msgctxt "wizard.formats.table.details"
+msgid "Details"
+msgstr "Detail"
+
+msgctxt "wizard.formats.table.fps"
+msgid "FPS"
+msgstr "FPS"
+
+msgctxt "wizard.formats.table.notes"
+msgid "Notes"
+msgstr "Catatan"
+
+msgctxt "wizard.formats.table.quality"
+msgid "Quality"
+msgstr "Kualitas"
+
+msgctxt "wizard.formats.table.range"
+msgid "Range"
+msgstr "Rentang"
+
+msgctxt "wizard.formats.table.resolution"
+msgid "Resolution"
+msgstr "Resolusi"
+
+msgctxt "wizard.formats.table.size"
+msgid "Size"
+msgstr "Ukuran"
 
 msgctxt "wizard.formats.total"
 msgid "Total"
@@ -2961,6 +3833,14 @@ msgstr "Video"
 msgctxt "wizard.formats.withAudio"
 msgid "with audio"
 msgstr "dengan audio"
+
+msgctxt "wizard.header.backToExplore"
+msgid "Explore"
+msgstr "Jelajahi"
+
+msgctxt "wizard.header.backToUrlDeck"
+msgid "URL Deck"
+msgstr "Dek URL"
 
 msgctxt "wizard.listPrompt.backgroundHint"
 msgid "With {{profileName}}. If it has more than {{count}} videos, Downloads asks how many."
@@ -3077,6 +3957,14 @@ msgstr "Atur hanya video yang Anda buka. Daftar tidak dimuat."
 msgctxt "wizard.listPrompt.withProfile"
 msgid "With {{profileName}}"
 msgstr "Dengan {{profileName}}"
+
+msgctxt "wizard.options.outputTitle"
+msgid "Output & Metadata Options"
+msgstr "Opsi Keluaran & Metadata"
+
+msgctxt "wizard.options.sponsorBlockTitle"
+msgid "SponsorBlock Filtering"
+msgstr "Penyaringan SponsorBlock"
 
 msgctxt "wizard.output.embedChapters.description"
 msgid "Chapter markers navigable in any modern player."
@@ -3316,20 +4204,18 @@ msgctxt "wizard.playlist.headingGeneric"
 msgid "Videos to download"
 msgstr "Video untuk diunduh"
 
+msgctxt "wizard.playlist.inlineBatchDefault"
+msgid "Batch default"
+msgstr "Bawaan batch"
+
+msgctxt "wizard.playlist.inlineProfilesToggle"
+msgid "Inline per-item profiles"
+msgstr "Profil per item sebaris"
+
 #. Plural form "other" for id: used for counts like 0, 1, 2, 3, 4, 5.
 msgctxt "wizard.playlist.itemCount_other"
 msgid "{{count}} videos"
 msgstr "video {{count}}"
-
-#. Plural form "other" for id: used for counts like 0, 1, 2, 3, 4, 5.
-msgctxt "wizard.playlist.itemCountAudio_other"
-msgid "{{count}} tracks"
-msgstr "trek {{count}}"
-
-#. Plural form "other" for id: used for counts like 0, 1, 2, 3, 4, 5.
-msgctxt "wizard.playlist.itemCountBulk_other"
-msgid "{{count}} URLs"
-msgstr "URL {{count}}"
 
 msgctxt "wizard.playlist.loadingItems"
 msgid "Fetching playlist…"
@@ -3393,6 +4279,10 @@ msgctxt "wizard.playlist.rangeApply"
 msgid "Apply range"
 msgstr "Terapkan rentang"
 
+msgctxt "wizard.playlist.rangeApplyShort"
+msgid "Apply"
+msgstr "Terapkan"
+
 msgctxt "wizard.playlist.rangeFrom"
 msgid "From"
 msgstr "Dari"
@@ -3415,14 +4305,33 @@ msgctxt "wizard.playlist.restore"
 msgid "Restore"
 msgstr "Pulihkan"
 
+msgctxt "wizard.playlist.rowSelectionTip"
+msgid "Tip: Click any row to toggle selection"
+msgstr "Tips: Klik baris mana pun untuk memilih atau membatalkan pilihan"
+
+msgctxt "wizard.playlist.searchClear"
+msgid "Clear search"
+msgstr "Bersihkan pencarian"
+
+msgctxt "wizard.playlist.searchEmptyDesc"
+msgid "Try another keyword or clear the filter to show all loaded items."
+msgstr "Coba kata kunci lain atau bersihkan filter untuk menampilkan semua item yang dimuat."
+
+msgctxt "wizard.playlist.searchEmptyTitle"
+msgid "No matching items"
+msgstr "Tidak ada item yang cocok"
+
+msgctxt "wizard.playlist.searchPlaceholder"
+msgid "Filter playlist tracks by song, artist, or URL…"
+msgstr "Saring trek daftar putar berdasarkan lagu, artis, atau URL…"
+
 msgctxt "wizard.playlist.selectAll"
 msgid "Select all"
 msgstr "Pilih semua"
 
-#. Plural form "other" for id: used for counts like 0, 1, 2, 3, 4, 5.
-msgctxt "wizard.playlist.selectedCount_other"
-msgid "{{count}} selected"
-msgstr "{{count}} dipilih"
+msgctxt "wizard.playlist.selectedTotalTag"
+msgid "{{selected}} of {{total}} selected"
+msgstr "{{selected}} dari {{total}} dipilih"
 
 msgctxt "wizard.playlist.selectNone"
 msgid "Select none"
@@ -3431,6 +4340,10 @@ msgstr "Pilih tidak ada"
 msgctxt "wizard.playlist.sortApi"
 msgid "Playlist order"
 msgstr "Urutan daftar putar"
+
+msgctxt "wizard.playlist.sortDurationAsc"
+msgid "Shortest"
+msgstr "Terpendek"
 
 msgctxt "wizard.playlist.sortFetchingDates"
 msgid "Fetching upload dates…"
@@ -3493,6 +4406,10 @@ msgctxt "wizard.playlistPresets.itemCount_other"
 msgid "{{count}} items"
 msgstr "item {{count}}"
 
+msgctxt "wizard.playlistPresets.selectedCount"
+msgid "{{count}} selected"
+msgstr "{{count}} dipilih"
+
 msgctxt "wizard.playlistPresets.subhead"
 msgid "Each video resolves the chosen tier independently — heterogeneous playlists work without surprises."
 msgstr "Setiap video menyelesaikan tingkatan yang dipilih secara independen — daftar putar yang heterogen berfungsi tanpa kejutan."
@@ -3550,10 +4467,6 @@ msgstr "Ubah global"
 msgctxt "wizard.profileEditor.action.chooseFolder"
 msgid "Choose destination folder"
 msgstr "Pilih folder tujuan"
-
-msgctxt "wizard.profileEditor.action.chooseIcon"
-msgid "Choose profile icon"
-msgstr "Pilih ikon profil"
 
 msgctxt "wizard.profileEditor.action.removeLanguage"
 msgid "Remove {{code}}"
@@ -3683,6 +4596,10 @@ msgctxt "wizard.profileEditor.dialogTitle"
 msgid "Download Profile"
 msgstr "Profil unduhan"
 
+msgctxt "wizard.profileEditor.dialogTitleNamed"
+msgid "Edit profile — {{profileName}}"
+msgstr "Edit profil — {{profileName}}"
+
 msgctxt "wizard.profileEditor.error.changeGlobalDestination"
 msgid "Could not change global destination."
 msgstr "Tidak dapat mengubah tujuan global."
@@ -3719,10 +4636,6 @@ msgctxt "wizard.profileEditor.field.languages"
 msgid "Languages"
 msgstr "Bahasa"
 
-msgctxt "wizard.profileEditor.field.name"
-msgid "Profile name"
-msgstr "Nama profil"
-
 msgctxt "wizard.profileEditor.field.nameAndIcon"
 msgid "Profile name and icon"
 msgstr "Nama dan ikon profil"
@@ -3734,6 +4647,14 @@ msgstr "Audio asli"
 msgctxt "wizard.profileEditor.field.overridePath"
 msgid "Profile override path"
 msgstr "Jalur penggantian profil"
+
+msgctxt "wizard.profileEditor.field.pinToUrl"
+msgid "Pin to URL quick profiles"
+msgstr "Sematkan ke profil cepat URL"
+
+msgctxt "wizard.profileEditor.field.pinToUrlHint"
+msgid "Show in the 1-click switch bar on the URL screen (max {{count}})"
+msgstr "Tampilkan di bilah sakelar 1-klik pada layar URL (maks {{count}})"
 
 msgctxt "wizard.profileEditor.field.quality"
 msgid "Quality"
@@ -3783,6 +4704,10 @@ msgctxt "wizard.profileEditor.goal.smartTv.tag"
 msgid "MP4 · H.264"
 msgstr "MP4 · H.264"
 
+msgctxt "wizard.profileEditor.howProfilePicks"
+msgid "How this profile picks"
+msgstr "Cara profil ini memilih"
+
 msgctxt "wizard.profileEditor.icon.archive"
 msgid "Archive"
 msgstr "Arsip"
@@ -3822,6 +4747,10 @@ msgstr "Podcast"
 msgctxt "wizard.profileEditor.icon.video"
 msgid "Video"
 msgstr "Video"
+
+msgctxt "wizard.profileEditor.iconSelected"
+msgid "Icon: {{label}}"
+msgstr "Ikon: {{label}}"
 
 msgctxt "wizard.profileEditor.mediaMode.audioOnly.description"
 msgid "Music or podcasts"
@@ -3871,14 +4800,6 @@ msgctxt "wizard.profileEditor.note.subtitlesOnly"
 msgid "This profile queues subtitle files only. Video, audio, SponsorBlock, and media conversion are skipped."
 msgstr "Profil ini hanya mengantrekan berkas subtitel. Video, audio, SponsorBlock, dan konversi media dilewati."
 
-msgctxt "wizard.profileEditor.panel.advanced.description"
-msgid "Profiles inherit the global destination unless you set a profile override."
-msgstr "Profil mewarisi tujuan global kecuali Anda mengatur penggantian profil."
-
-msgctxt "wizard.profileEditor.panel.advanced.title"
-msgid "Advanced options"
-msgstr "Opsi lanjutan"
-
 msgctxt "wizard.profileEditor.panel.downloadType.description"
 msgid "Choose the primary way you want to download."
 msgstr "Pilih cara utama Anda ingin mengunduh."
@@ -3886,6 +4807,14 @@ msgstr "Pilih cara utama Anda ingin mengunduh."
 msgctxt "wizard.profileEditor.panel.downloadType.title"
 msgid "Download type"
 msgstr "Jenis unduhan"
+
+msgctxt "wizard.profileEditor.panel.extras.description"
+msgid "The extra files this profile writes, and the parts it skips."
+msgstr "File tambahan yang ditulis profil ini, dan bagian yang dilewatinya."
+
+msgctxt "wizard.profileEditor.panel.extras.title"
+msgid "Extras"
+msgstr "Tambahan"
 
 msgctxt "wizard.profileEditor.panel.identity.description"
 msgid "Name and icon shown in Quick Download, Bulk URLs, and profile lists."
@@ -3903,6 +4832,14 @@ msgstr "{{count}} aktif"
 msgctxt "wizard.profileEditor.panel.output.title"
 msgid "Output options"
 msgstr "Opsi keluaran"
+
+msgctxt "wizard.profileEditor.panel.saving.description"
+msgid "Where this profile saves, and the name each file takes."
+msgstr "Tempat profil ini menyimpan, dan nama yang diambil tiap file."
+
+msgctxt "wizard.profileEditor.panel.saving.title"
+msgid "Where it saves"
+msgstr "Lokasi penyimpanan"
 
 msgctxt "wizard.profileEditor.panel.sponsorBlock.title"
 msgid "SponsorBlock"
@@ -3956,6 +4893,34 @@ msgctxt "wizard.profileEditor.subtitleSource.manualOnly"
 msgid "Manual only"
 msgstr "Hanya manual"
 
+msgctxt "wizard.profileEditor.tabBadge.audio"
+msgid "Audio"
+msgstr "Audio"
+
+msgctxt "wizard.profileEditor.tabBadge.best"
+msgid "Best"
+msgstr "Terbaik"
+
+msgctxt "wizard.profileEditor.tabBadge.subtitles"
+msgid "Subs"
+msgstr "Sub"
+
+msgctxt "wizard.profileEditor.tabs.basics"
+msgid "Basics & Media"
+msgstr "Dasar & Media"
+
+msgctxt "wizard.profileEditor.tabs.extras"
+msgid "Extras & SB"
+msgstr "Tambahan & SB"
+
+msgctxt "wizard.profileEditor.tabs.save"
+msgid "Where it saves"
+msgstr "Lokasi penyimpanan"
+
+msgctxt "wizard.profileEditor.tabs.subtitles"
+msgid "Subtitles"
+msgstr "Subtitle"
+
 msgctxt "wizard.profileSwitchRow.helpAria"
 msgid "{{label}} help"
 msgstr "Bantuan {{label}}"
@@ -3983,14 +4948,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.areas.subtitles"
 msgid "subtitles"
 msgstr "subtitle"
-
-msgctxt "wizard.review.callout.body"
-msgid "Subtitles, SponsorBlock, extras like the thumbnail, folder and file name used to be separate steps. Click a row to change it."
-msgstr "Subtitle, SponsorBlock, tambahan seperti gambar kecil, folder, dan nama file dulu merupakan langkah terpisah. Klik baris untuk mengubahnya."
-
-msgctxt "wizard.review.callout.title"
-msgid "All the other settings are on this page now"
-msgstr "Semua pengaturan lainnya kini ada di halaman ini"
 
 msgctxt "wizard.review.changed"
 msgid "Changed from {{profile}}: {{areas}}. Applies to this download only."
@@ -4039,10 +4996,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.rows.subtitles"
 msgid "Subtitles"
 msgstr "Subtitle"
-
-msgctxt "wizard.review.rowsHeading"
-msgid "Everything else"
-msgstr "Lainnya"
 
 msgctxt "wizard.review.save.action"
 msgid "Save profile"
@@ -4180,9 +5133,17 @@ msgctxt "wizard.steps.folder"
 msgid "Save"
 msgstr "Menyimpan"
 
+msgctxt "wizard.steps.formatAndQuality"
+msgid "Format & Quality"
+msgstr "Format & Kualitas"
+
 msgctxt "wizard.steps.formats"
 msgid "Format"
 msgstr "Format"
+
+msgctxt "wizard.steps.options"
+msgid "SponsorBlock & Output"
+msgstr "SponsorBlock & Keluaran"
 
 msgctxt "wizard.steps.output"
 msgid "Output"
@@ -4208,6 +5169,10 @@ msgctxt "wizard.steps.review"
 msgid "Review"
 msgstr "Tinjau"
 
+msgctxt "wizard.steps.saveAndQueue"
+msgid "Save & Queue"
+msgstr "Simpan & Antrekan"
+
 msgctxt "wizard.steps.sponsorblock"
 msgid "SponsorBlock"
 msgstr "SponsorBlock"
@@ -4219,6 +5184,10 @@ msgstr "Subtitle"
 msgctxt "wizard.steps.url"
 msgid "URL"
 msgstr "URL"
+
+msgctxt "wizard.stepsNav"
+msgid "Download steps"
+msgstr "Langkah unduhan"
 
 msgctxt "wizard.subtitles.autoAssNote"
 msgid "Auto-captions will be saved as SRT instead of ASS — for YouTube videos they're cleaned of rolling-cue duplication, which our ASS converter can't replicate yet."
@@ -4288,13 +5257,53 @@ msgctxt "wizard.subtitles.sectionManual"
 msgid "Manual"
 msgstr "Manual"
 
+msgctxt "wizard.summary.estimated"
+msgid "Estimated"
+msgstr "Perkiraan"
+
+msgctxt "wizard.summary.extras"
+msgid "Extras"
+msgstr "Tambahan"
+
+msgctxt "wizard.summary.format"
+msgid "Format"
+msgstr "Format"
+
+msgctxt "wizard.summary.label"
+msgid "What this download will do"
+msgstr "Apa yang akan dilakukan unduhan ini"
+
+msgctxt "wizard.summary.notSet"
+msgid "Not set"
+msgstr "Belum diatur"
+
+msgctxt "wizard.summary.savingTo"
+msgid "Saving to"
+msgstr "Menyimpan ke"
+
+msgctxt "wizard.summary.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "wizard.summary.subtitles"
+msgid "Subtitles"
+msgstr "Subtitle"
+
+msgctxt "wizard.summary.unknownSize"
+msgid "Not known"
+msgstr "Tidak diketahui"
+
+msgctxt "wizard.summary.untitled"
+msgid "Not probed yet"
+msgstr "Belum diperiksa"
+
 msgctxt "wizard.tabsNavAria"
 msgid "Download profile navigation"
 msgstr "Navigasi profil unduhan"
 
-msgctxt "wizard.url.advanced"
-msgid "Advanced"
-msgstr "Canggih"
+msgctxt "wizard.title"
+msgid "Interactive Download"
+msgstr "Unduhan Interaktif"
 
 msgctxt "wizard.url.autoRemoveCompleted.description"
 msgid "Takes a download off the Downloads list a few seconds after it finishes. The files stay in your folder; failed and cancelled downloads stay in the list."
@@ -4315,14 +5324,6 @@ msgstr "Coba lagi unduhan yang gagal"
 msgctxt "wizard.url.autoRetry.unit"
 msgid "times"
 msgstr "kali"
-
-msgctxt "wizard.url.bulkButton"
-msgid "Bulk URLs"
-msgstr "URL massal"
-
-msgctxt "wizard.url.bulkTooltip"
-msgid "Add and queue multiple URLs."
-msgstr "Tambahkan dan antri beberapa URL."
 
 msgctxt "wizard.url.clearAria"
 msgid "Clear URL"
@@ -4348,10 +5349,6 @@ msgctxt "wizard.url.clipboard.readFailed"
 msgid "Couldn't read the clipboard — paste the link into the field instead"
 msgstr "Tidak dapat membaca clipboard — tempel tautan langsung ke kolom"
 
-msgctxt "wizard.url.clipboard.replacedLink"
-msgid "Replaced with copied link"
-msgstr "Diganti dengan tautan yang disalin"
-
 msgctxt "wizard.url.clipboard.toggle"
 msgid "Watch clipboard"
 msgstr "Tonton papan klip"
@@ -4359,10 +5356,6 @@ msgstr "Tonton papan klip"
 msgctxt "wizard.url.clipboard.toggleDescription"
 msgid "Auto-fill the URL field when you copy a video link."
 msgstr "Isi otomatis bidang URL saat Anda menyalin tautan video."
-
-msgctxt "wizard.url.clipboard.undo"
-msgid "Undo"
-msgstr "Urungkan"
 
 msgctxt "wizard.url.closeToTray.toggle"
 msgid "Hide to tray on close"
@@ -4428,10 +5421,6 @@ msgctxt "wizard.url.cookies.enabledButNoFile"
 msgid "Pick a file to use cookies"
 msgstr "Pilih file untuk menggunakan cookie"
 
-msgctxt "wizard.url.cookies.exploreDescription"
-msgid "Uses your Explore sign-in only when a download needs it."
-msgstr "Memakai login Jelajahi hanya saat unduhan membutuhkannya."
-
 msgctxt "wizard.url.cookies.exploreDisabled"
 msgid "The Explore tab is off, so downloads don't use your Explore sign-in. Turn it on under Explore below."
 msgstr "Tab Jelajahi nonaktif, jadi unduhan tidak memakai login Jelajahi Anda. Aktifkan di bagian Jelajahi di bawah."
@@ -4460,6 +5449,22 @@ msgctxt "wizard.url.cookies.placeholder"
 msgid "No file selected"
 msgstr "Tidak ada berkas yang dipilih"
 
+msgctxt "wizard.url.cookies.profileHelp"
+msgid "For a browser that isn't listed, like Floorp, Helium or Falkon, pick the one it's built on (Firefox or Chromium) and choose its profile folder. If you don't see the folder, type its path in the folder dialog."
+msgstr "Untuk peramban yang tidak tercantum, seperti Floorp, Helium, atau Falkon, pilih dasar pembuatannya (Firefox atau Chromium) lalu pilih folder profilnya. Jika folder tidak terlihat, ketik jalurnya di dialog folder."
+
+msgctxt "wizard.url.cookies.profileHiddenLinux"
+msgid "Profile folders are hidden: press Ctrl+H in the folder dialog to show them."
+msgstr "Folder profil tersembunyi: tekan Ctrl+H di dialog folder untuk menampilkannya."
+
+msgctxt "wizard.url.cookies.profileLabel"
+msgid "Profile folder (optional)"
+msgstr "Folder profil (opsional)"
+
+msgctxt "wizard.url.cookies.profilePlaceholder"
+msgid "The browser's default profile"
+msgstr "Profil bawaan peramban"
+
 msgctxt "wizard.url.cookies.recommended"
 msgid "Recommended"
 msgstr "Disarankan"
@@ -4467,6 +5472,14 @@ msgstr "Disarankan"
 msgctxt "wizard.url.cookies.risk"
 msgid "Risk: a cookies.txt contains every logged-in session for that browser — keep it private."
 msgstr "Risiko: cookies.txt berisi setiap sesi login untuk browser tersebut — jaga kerahasiaannya."
+
+msgctxt "wizard.url.cookies.signInStoppedWorking"
+msgid "{{site}} stopped working with your sign-in"
+msgstr "{{site}} berhenti berfungsi dengan sesi masuk Anda"
+
+msgctxt "wizard.url.cookies.signInStoppedWorkingDetail"
+msgid "Downloads from {{site}} now run signed out. Sign in to {{site}} again in <explore>Explore</explore>, and Creelbox will use it."
+msgstr "Unduhan dari {{site}} kini berjalan tanpa masuk akun. Masuk ke {{site}} lagi di <explore>Jelajahi</explore>, dan Creelbox akan menggunakannya."
 
 msgctxt "wizard.url.cookies.sourceBrowser"
 msgid "Browser"
@@ -4491,6 +5504,167 @@ msgstr "Mati"
 msgctxt "wizard.url.cookies.toggleDescription"
 msgid "Helps with videos your own account can watch, like your private videos."
 msgstr "Membantu untuk video yang bisa ditonton akun Anda sendiri, seperti video privat Anda."
+
+msgctxt "wizard.url.cookies.useSignInAgain"
+msgid "Use my sign-in again"
+msgstr "Gunakan sesi masuk saya lagi"
+
+msgctxt "wizard.url.deck.allProfiles"
+msgid "All {{count}} profiles & custom"
+msgstr "Semua {{count}} profil & kustom"
+
+msgctxt "wizard.url.deck.autoDownloadHint"
+msgid "A link you copy starts straight away with {{profileName}}"
+msgstr "Tautan yang Anda salin langsung dimulai dengan {{profileName}}"
+
+msgctxt "wizard.url.deck.autoDownloadTitle"
+msgid "Auto-download copied links"
+msgstr "Unduh otomatis tautan yang disalin"
+
+msgctxt "wizard.url.deck.batchPlaceholder"
+msgid "Paste multiple URLs (one per line) — Creelbox automatically removes duplicates…"
+msgstr "Tempel beberapa URL (satu per baris) — Creelbox menghapus duplikat secara otomatis…"
+
+#. Plural form "other" for id: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.url.deck.batchPull_other"
+msgid "Pull {{count}} URLs"
+msgstr "Unduh {{count}} URL"
+
+#. Plural form "other" for id: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.url.deck.batchReady_other"
+msgid "Ready {{count}} URLs"
+msgstr "{{count}} URL siap"
+
+msgctxt "wizard.url.deck.batchRemove"
+msgid "Remove {{url}}"
+msgstr "Hapus {{url}}"
+
+msgctxt "wizard.url.deck.batchScope"
+msgid "Applies the active profile to every item"
+msgstr "Menerapkan profil aktif ke setiap item"
+
+msgctxt "wizard.url.deck.clipboardDismiss"
+msgid "Dismiss"
+msgstr "Tutup"
+
+msgctxt "wizard.url.deck.clipboardTitle"
+msgid "Link on clipboard"
+msgstr "Tautan di papan klip"
+
+msgctxt "wizard.url.deck.clipboardUse"
+msgid "Use link"
+msgstr "Gunakan tautan"
+
+#. Plural form "other" for id: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.url.deck.dedupe_other"
+msgid "{{count}} duplicates cleaned"
+msgstr "{{count}} duplikat dibersihkan"
+
+msgctxt "wizard.url.deck.headingAccent"
+msgid "pull it clean."
+msgstr "unduh dengan rapi."
+
+msgctxt "wizard.url.deck.headingLead"
+msgid "Drop a link,"
+msgstr "Tempel tautan,"
+
+msgctxt "wizard.url.deck.modeBatch"
+msgid "Batch Paste"
+msgstr "Tempel Massal"
+
+msgctxt "wizard.url.deck.modeLabel"
+msgid "One link or a list"
+msgstr "Satu tautan atau daftar"
+
+msgctxt "wizard.url.deck.modeSmart"
+msgid "Smart URL"
+msgstr "URL Pintar"
+
+msgctxt "wizard.url.deck.output"
+msgid "Output"
+msgstr "Keluaran"
+
+#. Plural form "other" for id: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.url.deck.peekEntries_other"
+msgid "{{count}} items"
+msgstr "{{count}} item"
+
+msgctxt "wizard.url.deck.peekFailed"
+msgid "Could not read this link. The buttons below still work."
+msgstr "Tidak dapat membaca tautan ini. Tombol di bawah tetap berfungsi."
+
+msgctxt "wizard.url.deck.peekLooking"
+msgid "Reading the link…"
+msgstr "Membaca tautan…"
+
+msgctxt "wizard.url.deck.peekPickTracks"
+msgid "Pick tracks"
+msgstr "Pilih trek"
+
+msgctxt "wizard.url.deck.peekSizeApprox"
+msgid "~{{size}} est."
+msgstr "~{{size}} perk."
+
+msgctxt "wizard.url.deck.peekWillPull"
+msgid "Will pull: {{what}}"
+msgstr "Akan mengunduh: {{what}}"
+
+msgctxt "wizard.url.deck.pinnedDockCount"
+msgid "{{used}} / {{total}} pinned"
+msgstr "{{used}} / {{total}} disematkan"
+
+msgctxt "wizard.url.deck.pinnedDockMeta"
+msgid "Drag cards here to reorder • Click pin on any profile below"
+msgstr "Seret kartu ke sini untuk mengatur ulang • Klik pin pada profil mana pun di bawah"
+
+msgctxt "wizard.url.deck.pinnedDockTitle"
+msgid "URL quick profiles — 1-click switch"
+msgstr "Profil cepat URL — ganti 1-klik"
+
+msgctxt "wizard.url.deck.placeholder"
+msgid "Paste any URL — or multiple links (one per line)…"
+msgstr "Tempel URL apa saja — atau beberapa tautan (satu per baris)…"
+
+msgctxt "wizard.url.deck.pullsClear"
+msgid "Clear completed"
+msgstr "Bersihkan yang selesai"
+
+#. Plural form "other" for id: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.url.deck.pullsMore_other"
+msgid "{{count}} more in Downloads"
+msgstr "{{count}} lainnya di Unduhan"
+
+msgctxt "wizard.url.deck.pullsOpen"
+msgid "Open Downloads"
+msgstr "Buka Unduhan"
+
+msgctxt "wizard.url.deck.pullsTitle"
+msgid "Active & recent pulls"
+msgstr "Unduhan aktif & terbaru"
+
+msgctxt "wizard.url.deck.quickProfiles"
+msgid "Quick profiles — 1-click switch"
+msgstr "Profil cepat — ganti 1-klik"
+
+msgctxt "wizard.url.deck.ready"
+msgid "YouTube & 2,000+ sites ready"
+msgstr "YouTube & 2.000+ situs siap"
+
+msgctxt "wizard.url.deck.smartDisabledHint"
+msgid "Batch mode stays on while multiple links are in the box."
+msgstr "Mode massal tetap aktif selama ada beberapa tautan di dalam kotak."
+
+msgctxt "wizard.url.deck.subtitle"
+msgid "Paste a single video, playlist, or multiple URLs — Creelbox adapts automatically."
+msgstr "Tempel satu video, daftar putar, atau beberapa URL — Creelbox menyesuaikan secara otomatis."
+
+msgctxt "wizard.url.deck.switchProfile"
+msgid "Switch profile"
+msgstr "Ganti profil"
+
+msgctxt "wizard.url.deck.title"
+msgid "URL stream deck"
+msgstr "Dek stream URL"
 
 msgctxt "wizard.url.downloadConnections.description"
 msgid "Speeds up large downloads by fetching several parts of a video at once. Higher values raise the chance a site limits you."
@@ -4612,14 +5786,6 @@ msgctxt "wizard.url.hotkey.reset"
 msgid "Reset to default"
 msgstr "Atur ulang ke default"
 
-msgctxt "wizard.url.hotkey.sectionDescription"
-msgid "Download whatever link you copy, from any app, without opening Creelbox."
-msgstr "Unduh tautan apa pun yang Anda salin, dari aplikasi mana pun, tanpa membuka Creelbox."
-
-msgctxt "wizard.url.hotkey.sectionTitle"
-msgid "Global hotkey"
-msgstr "Pintasan global"
-
 msgctxt "wizard.url.hotkey.test"
 msgid "Test"
 msgstr "Uji"
@@ -4668,17 +5834,9 @@ msgctxt "wizard.url.limitRate.off"
 msgid "Off"
 msgstr "Mati"
 
-msgctxt "wizard.url.mascotBusy"
-msgid "Downloading in the background… I can multitask 😎"
-msgstr "Mengunduh di latar belakang… Saya bisa melakukan banyak tugas 😎"
-
 msgctxt "wizard.url.mascotCollection"
 msgid "Quick queues loaded items with {{profileName}}. Interactive lets you inspect or select items first."
 msgstr "Unduh Cepat mengantrekan item yang dimuat dengan {{profileName}}. Unduhan Interaktif memungkinkan Anda memeriksa atau memilih item terlebih dahulu."
-
-msgctxt "wizard.url.mascotIdle"
-msgid "Drop a link and let Creelbox pull it ✨"
-msgstr "Letakkan tautan dan biarkan Creelbox menariknya ✨"
 
 msgctxt "wizard.url.mascotSingle"
 msgid "Quick starts one download with {{profileName}}. Use Interactive for one-off changes."
@@ -4780,17 +5938,9 @@ msgctxt "wizard.url.openedLink.added"
 msgid "Link opened in Creelbox"
 msgstr "Tautan dibuka di Creelbox"
 
-msgctxt "wizard.url.openedLink.replaced"
-msgid "Replaced with the link opened in Creelbox"
-msgstr "Diganti dengan tautan yang dibuka di Creelbox"
-
 msgctxt "wizard.url.pasteLink"
 msgid "Paste link"
 msgstr "Tempel tautan"
-
-msgctxt "wizard.url.placeholder"
-msgid "https://..."
-msgstr "https://..."
 
 msgctxt "wizard.url.playlistProbeLimit.current"
 msgid "Current limit: {{count}} items"
@@ -4916,9 +6066,17 @@ msgctxt "wizard.url.playlistScope.to"
 msgid "to"
 msgstr "sampai"
 
+msgctxt "wizard.url.profile.active"
+msgid "Active"
+msgstr "Aktif"
+
 msgctxt "wizard.url.profile.activeLabel"
 msgid "Active profile"
 msgstr "Profil aktif"
+
+msgctxt "wizard.url.profile.activeUnpinned"
+msgid "Active: {{profileName}} (not pinned)"
+msgstr "Aktif: {{profileName}} (tidak disematkan)"
 
 msgctxt "wizard.url.profile.badgeBuiltIn"
 msgid "Built-in"
@@ -4932,9 +6090,21 @@ msgctxt "wizard.url.profile.badgeDisabled"
 msgid "Hidden"
 msgstr "Disembunyikan"
 
+msgctxt "wizard.url.profile.badgeGlobal"
+msgid "Global"
+msgstr "Global"
+
 msgctxt "wizard.url.profile.badgeModified"
 msgid "Modified"
 msgstr "Dimodifikasi"
+
+msgctxt "wizard.url.profile.badgeOff"
+msgid "Off"
+msgstr "Nonaktif"
+
+msgctxt "wizard.url.profile.badgeOn"
+msgid "On"
+msgstr "Aktif"
 
 msgctxt "wizard.url.profile.builtinName.audio-only"
 msgid "Audio only"
@@ -4988,9 +6158,37 @@ msgctxt "wizard.url.profile.builtinName.subtitles-only"
 msgid "Subtitles only"
 msgstr "Hanya subtitle"
 
+msgctxt "wizard.url.profile.capabilityOverride"
+msgid "Override"
+msgstr "Penggantian"
+
+msgctxt "wizard.url.profile.capabilitySponsorBlock"
+msgid "SB"
+msgstr "SB"
+
+msgctxt "wizard.url.profile.capabilitySubtitles"
+msgid "+Subs"
+msgstr "+Sub"
+
 msgctxt "wizard.url.profile.changeGlobalDestination"
 msgid "Change global destination"
 msgstr "Ubah tujuan global"
+
+msgctxt "wizard.url.profile.chooseFolder"
+msgid "Choose another folder…"
+msgstr "Pilih folder lain…"
+
+msgctxt "wizard.url.profile.custom"
+msgid "Custom"
+msgstr "Kustom"
+
+msgctxt "wizard.url.profile.density.grid"
+msgid "Grid view"
+msgstr "Tampilan kisi"
+
+msgctxt "wizard.url.profile.density.list"
+msgid "Compact list"
+msgstr "Daftar ringkas"
 
 msgctxt "wizard.url.profile.destinationDetail.global"
 msgid "Using global destination"
@@ -5024,17 +6222,61 @@ msgctxt "wizard.url.profile.editActive"
 msgid "Edit active profile"
 msgstr "Edit profil aktif"
 
-msgctxt "wizard.url.profile.enableHint"
-msgid "Hidden profiles stay here but disappear from every profile picker."
-msgstr "Profil tersembunyi tetap di sini tetapi hilang dari semua pemilih."
+msgctxt "wizard.url.profile.emptySlotHint"
+msgid "Pin below"
+msgstr "Sematkan di bawah"
+
+msgctxt "wizard.url.profile.emptySlotTitle"
+msgid "Slot #{{index}}"
+msgstr "Slot #{{index}}"
 
 msgctxt "wizard.url.profile.enableToggleAria"
 msgid "Show profile in pickers: {{profileName}}"
 msgstr "Tampilkan profil di pemilih: {{profileName}}"
 
+msgctxt "wizard.url.profile.filter.all"
+msgid "All"
+msgstr "Semua"
+
+msgctxt "wizard.url.profile.filter.audio"
+msgid "Audio & subs"
+msgstr "Audio & sub"
+
+msgctxt "wizard.url.profile.filter.custom"
+msgid "Custom"
+msgstr "Kustom"
+
+msgctxt "wizard.url.profile.filter.hidden"
+msgid "Hidden"
+msgstr "Tersembunyi"
+
+msgctxt "wizard.url.profile.filter.pinned"
+msgid "Pinned to URL"
+msgstr "Disematkan ke URL"
+
+msgctxt "wizard.url.profile.filter.video"
+msgid "Video"
+msgstr "Video"
+
+msgctxt "wizard.url.profile.hidden"
+msgid "Hidden"
+msgstr "Tersembunyi"
+
+msgctxt "wizard.url.profile.hiddenToggle"
+msgid "Hidden"
+msgstr "Tersembunyi"
+
 msgctxt "wizard.url.profile.lastEnabledHint"
 msgid "Keep at least one profile available."
 msgstr "Pertahankan setidaknya satu profil tersedia."
+
+msgctxt "wizard.url.profile.libraryEmpty"
+msgid "No profile matches that."
+msgstr "Tidak ada profil yang cocok."
+
+msgctxt "wizard.url.profile.libraryEmptyClear"
+msgid "Clear search and filter"
+msgstr "Bersihkan pencarian dan filter"
 
 msgctxt "wizard.url.profile.manageProfiles"
 msgid "Manage profiles"
@@ -5047,6 +6289,10 @@ msgstr "Ubah profil aktif untuk Unduhan Cepat, URL Massal, dan daftar putar."
 msgctxt "wizard.url.profile.menuTitle"
 msgid "Switch profile"
 msgstr "Ganti profil"
+
+msgctxt "wizard.url.profile.modified"
+msgid "Modified"
+msgstr "Dimodifikasi"
 
 msgctxt "wizard.url.profile.movableProfile"
 msgid "movable profile"
@@ -5084,29 +6330,49 @@ msgctxt "wizard.url.profile.outputMissing"
 msgid "This profile saves to a folder that isn't set. Choose a folder in the profile, or set it back to the default."
 msgstr "Profil ini menyimpan ke folder yang belum diatur. Pilih folder di profil, atau kembalikan ke default."
 
-msgctxt "wizard.url.profile.panelDescription"
-msgid "Create, select, edit, or remove reusable download setups."
-msgstr "Buat, pilih, edit, atau hapus pengaturan unduhan yang dapat digunakan kembali."
-
 msgctxt "wizard.url.profile.panelTitle"
 msgid "Download Profiles"
 msgstr "Unduh Profil"
+
+msgctxt "wizard.url.profile.pinAria"
+msgid "Pin {{profileName}} to the URL screen"
+msgstr "Sematkan {{profileName}} ke layar URL"
+
+msgctxt "wizard.url.profile.pinnedFull"
+msgid "The URL screen shows {{count}} at a time. Pin more and they wait for a free slot."
+msgstr "Layar URL menampilkan {{count}} sekaligus. Jika menyematkan lebih banyak, profil akan menunggu slot kosong."
+
+msgctxt "wizard.url.profile.previewOnUrl"
+msgid "Preview on URL screen"
+msgstr "Pratinjau di layar URL"
 
 msgctxt "wizard.url.profile.remove"
 msgid "Remove"
 msgstr "Menghapus"
 
-msgctxt "wizard.url.profile.reorderHint"
-msgid "Drag a profile to move it. Every profile picker follows this order."
-msgstr "Seret profil untuk memindahkannya. Semua pemilih profil mengikuti urutan ini."
-
 msgctxt "wizard.url.profile.reset"
 msgid "Reset"
 msgstr "Mengatur ulang"
 
+msgctxt "wizard.url.profile.resetOrder"
+msgid "Reset order"
+msgstr "Atur ulang urutan"
+
 msgctxt "wizard.url.profile.savesTo"
 msgid "Saves to"
 msgstr "Disimpan ke"
+
+msgctxt "wizard.url.profile.searchLabel"
+msgid "Search profiles"
+msgstr "Cari profil"
+
+msgctxt "wizard.url.profile.searchPlaceholder"
+msgid "Search profiles, 4K, H.264…"
+msgstr "Cari profil, 4K, H.264…"
+
+msgctxt "wizard.url.profile.selected"
+msgid "Selected"
+msgstr "Dipilih"
 
 msgctxt "wizard.url.profile.switchAria"
 msgid "Switch download profile: {{profileName}}"
@@ -5115,6 +6381,30 @@ msgstr "Ganti profil unduhan: {{profileName}}"
 msgctxt "wizard.url.profile.switchTitle"
 msgid "Switch download profile"
 msgstr "Ganti profil unduhan"
+
+msgctxt "wizard.url.profile.unpinAria"
+msgid "Unpin {{profileName}} from the URL screen"
+msgstr "Lepas sematan {{profileName}} dari layar URL"
+
+msgctxt "wizard.url.profile.urlSlot"
+msgid "URL #{{index}}"
+msgstr "URL #{{index}}"
+
+msgctxt "wizard.url.profile.use"
+msgid "Use"
+msgstr "Gunakan"
+
+msgctxt "wizard.url.profile.useGlobalFolder"
+msgid "Use the global folder"
+msgstr "Gunakan folder global"
+
+msgctxt "wizard.url.profile.visible"
+msgid "Visible"
+msgstr "Terlihat"
+
+msgctxt "wizard.url.profile.visibleBadge"
+msgid "{{visible}} visible • {{pinned}} pinned to URL"
+msgstr "{{visible}} terlihat • {{pinned}} disematkan ke URL"
 
 msgctxt "wizard.url.proxy.clear"
 msgid "Clear"
@@ -5167,54 +6457,6 @@ msgstr "Kirim sinyal anonim dan laporan penyiapan"
 msgctxt "wizard.url.reports.toggleDescription"
 msgid "No tracking. Once a day, an anonymous heartbeat sends the app version, install channel, OS, language, country and roughly how long ago Creelbox was installed, so we can count active and new users. When Creelbox sets up or updates its download engine or media tools, it also reports whether that worked and roughly how long it took. No IDs, URLs, video titles or filenames."
 msgstr "Tanpa pelacakan. Sekali sehari, sinyal anonim mengirim versi aplikasi, saluran instalasi, OS, bahasa, negara, dan kira-kira sudah berapa lama Creelbox terpasang agar kami bisa menghitung pengguna aktif dan baru. Saat Creelbox menyiapkan atau memperbarui mesin pengunduh atau alat media, Creelbox juga melaporkan apakah berhasil dan kira-kira berapa lama. Tanpa ID, URL, judul video, atau nama file."
-
-msgctxt "wizard.url.settings.behaviorDescription"
-msgid "Global behavior that affects profile-driven downloads too."
-msgstr "Perilaku global yang juga memengaruhi unduhan yang digerakkan oleh profil."
-
-msgctxt "wizard.url.settings.behaviorHeading"
-msgid "Download behavior"
-msgstr "Perilaku unduhan"
-
-msgctxt "wizard.url.settings.inputHeading"
-msgid "Input"
-msgstr "Masukan"
-
-msgctxt "wizard.url.style.aurora.description"
-msgid "Glass panels over a moving sky. Needs graphics acceleration."
-msgstr "Panel kaca di atas langit yang bergerak. Butuh akselerasi grafis."
-
-msgctxt "wizard.url.style.aurora.label"
-msgid "Aurora"
-msgstr "Aurora"
-
-msgctxt "wizard.url.style.minimal.description"
-msgid "Solid, quiet surfaces. Runs light on any computer."
-msgstr "Permukaan polos yang tenang. Ringan dijalankan di komputer apa pun."
-
-msgctxt "wizard.url.style.minimal.label"
-msgid "Minimal"
-msgstr "Minimalis"
-
-msgctxt "wizard.url.style.modeDescription"
-msgid "Both styles come in light and dark."
-msgstr "Kedua gaya tersedia dalam mode terang dan gelap."
-
-msgctxt "wizard.url.style.modeLabel"
-msgid "Style"
-msgstr "Gaya"
-
-msgctxt "wizard.url.style.panelDescription"
-msgid "How Creelbox looks. Switch between light and dark in the footer."
-msgstr "Tampilan Creelbox. Beralih antara terang dan gelap di footer."
-
-msgctxt "wizard.url.style.panelTitle"
-msgid "Appearance"
-msgstr "Tampilan"
-
-msgctxt "wizard.url.style.unavailableNotice"
-msgid "{{style}} needs graphics acceleration, which isn't available right now, so Creelbox is showing {{fallback}}."
-msgstr "{{style}} butuh akselerasi grafis, yang saat ini tidak tersedia, jadi Creelbox menampilkan {{fallback}}."
 
 msgctxt "wizard.url.tabs.profiles"
 msgid "Profiles"

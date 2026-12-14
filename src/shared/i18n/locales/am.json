@@ -1,10 +1,14 @@
 {
 	"about": {
 		"button": "ስለ",
+		"forkNotice": "በAntonio Orionus በተሰራ የGPLv3 ፕሮጀክት ላይ የተገነባ። ከእሱ ነጻ የሆነ እና በደራሲው ያልተደገፈ።",
 		"githubLink": "GitHub",
-		"licenseLine": "GPLv3 · በ Antonio Orionus",
+		"headlineSubtitle": "አሳሽ የተገጠመለት አውራጅ",
+		"licenseLine": "GPLv3 · በMohamed Fayis Elayodath",
+		"meta": "ስሪት {{version}} • ነጻ እና ክፍት ምንጭ • Windows፣ macOS እና Linux",
 		"openTitle": "ስለ Creelbox",
-		"tagline": "ለYouTube እና ለ2000+ ሌሎች ጣቢያዎች ፈጣን እና ምቹ አውርጅ።",
+		"reportIssue": "ችግር ሪፖርት ያድርጉ",
+		"tagline": "አገናኝ ይለጥፉ ወይም ወደ እሱ ያስሱ። YouTube እና 2000+ ሌሎች ጣቢያዎች።",
 		"thirdPartyNotices": "የሦስተኛ ወገን ማስታወቂያዎችን ይመልከቱ",
 		"websiteLink": "ድረ-ገጽ"
 	},
@@ -20,8 +24,6 @@
 		"feedbackNudge": "Creelbox ደስ ይለዎታል? አስተያየትዎን ማካፈል ይፈልጋሉ! 💬",
 		"logs": "ምዝግቦች",
 		"saveDiagnostics": "የምርመራ ፋይል አስቀምጥ",
-		"saveDiagnosticsDescription": "ምዝግቦችዎን እና የመተግበሪያ ዝርዝሮችን በDownloads አቃፊ ውስጥ ወዳለ አንድ ፋይል ያስቀምጣል፤ ከGitHub issue ጋር ለማያያዝ ዝግጁ ነው። የተጠቃሚ አቃፊዎ ስም ይወገዳል፤ የቪዲዮ አገናኞች እና ርዕሶች ይቀራሉ።",
-		"styleHint": "አዲስ፦ Aurora ወይም ቀላል እዚህ ይምረጡ",
 		"theme": "ገጽታ",
 		"zoomIn": "አቅርብ",
 		"zoomOut": "አርቅ"
@@ -57,16 +59,6 @@
 			"reload": "ዳግም ጫን"
 		}
 	},
-	"donate": {
-		"copied": "ተቀድቷል!",
-		"copyAddress": "አድራሻውን ቅዳ",
-		"description": "Creelbox ነፃ እና ክፍት ምንጭ ነው፤ ምንም ማስታወቂያ ወይም የክፍያ ዕቅድ የለውም። ልገሳ በፈቃድ ነው፤ በፍኖተ ካርታው ላይ ምንም ተጽዕኖ አይሰጥም።",
-		"footerLabel": "ይለግሱ",
-		"footerTooltip": "Creelboxን ይደግፉ",
-		"qrAlt": "የ{{coin}} መለገሻ አድራሻ QR ኮድ",
-		"title": "Creelboxን ይደግፉ",
-		"warning": "የክሪፕቶ ክፍያዎች ሊመለሱ አይችሉም። በታየው አውታረ መረብ ብቻ ይላኩ እና አድራሻውን ሙሉ በሙሉ ያመሳስሉ።"
-	},
 	"errors": {
 		"noSubtitlesIn": "ይህ ቪዲዮ በእነዚህ ቋንቋዎች ንዑስ ርዕሶች የሉትም፦ {{languages}}።",
 		"ytdlp": {
@@ -78,6 +70,7 @@
 			"geoBlocked": "ይህ ቪዲዮ በክልልዎ አይገኝም።",
 			"ipBlock": "ጣቢያው ከዚህ ግንኙነት የሚመጡ ጥያቄዎችን እየከለከለ ነው። ቆይተው እንደገና ይሞክሩ።",
 			"loginRequired": "ይህ ቪዲዮ የገባ መለያ ያስፈልገዋል።",
+			"mediaUrlRefused": "ገጹን ካነበበ በኋላ ጣቢያው የሚዲያ አገናኙን አልተቀበለውም፣ ይህም አገናኙ ጊዜው ያለፈበት ወይም ማውጫው ጊዜው ያለፈበት መሆኑን ያሳያል። አዲስ ለማግኘት እንደገና ይሞክሩ፤ መክሸፉ ከቀጠለ በቅንብሮች ውስጥ የማውረጃ ሞተርን ያዘምኑ።",
 			"missingDependency": "Creelbox FFmpeg ወይም FFprobe ማግኘት አልቻለም። ማዋቀሩን እንደገና ያሂዱ ወይም የFFmpeg ቦታ ያዘጋጁ፣ ከዚያ ማውረዱን እንደገና ይሞክሩ።",
 			"network": "የአውታረ መረብ ስህተት። ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።",
 			"noSubtitles": "ይህ ቪዲዮ በተጠየቁት ቋንቋዎች ንዑስ ርዕሶች የሉትም።",
@@ -100,6 +93,21 @@
 			"proxyTitle": "ዳሰሳ በፕሮክሲዎ በኩል መገናኘት አልቻለም",
 			"retry": "እንደገና ሞክር"
 		},
+		"home": {
+			"body": "በCreelbox ውስጥ ማስታወቂያ ሳይኖር ያስሱ። ማንኛውንም ቪዲዮ፣ አጫዋች ዝርዝር ወይም አጭር ቪዲዮ (Short) በንቁ መገለጫዎ ለማውረድ በቀኝ ጠቅ ያድርጉ።",
+			"dial": {
+				"archive": "ፊልሞች፣ ኮንሰርቶች እና ንግግሮች",
+				"bandcamp": "ሙሉ አልበሞች እና FLAC",
+				"dailymotion": "HD የብሮድካስት ዥረቶች",
+				"reddit": "ኦዲዮው የተዋሃደበት ቪዲዮ",
+				"soundcloud": "ሴቶች፣ ሚክስ እና ኪሳራ የሌለባቸው (lossless)",
+				"twitch": "ያለፉ ስርጭቶች እና ክሊፖች",
+				"vimeo": "4K ProRes እና ሲኒማ",
+				"youtube": "ቪዲዮዎች፣ አጫጭር ቪዲዮዎች እና ሚክስ"
+			},
+			"titleAccent": "2,000+ የሚደገፉ ጣቢያዎች",
+			"titleLead": "ዳሰሳ"
+		},
 		"linkCallout": {
 			"body": "በገጹ ላይ ማንኛውንም የቪዲዮ፣ የቪዲዮ ዝርዝር ወይም የቻናል አገናኝ በቀኝ ጠቅ በማድረግ በንቁ መገለጫዎ ያውርዱት፣ ሌላ መገለጫ ይምረጡ ወይም በይነተገናኝ ማውረድን ይክፈቱ።",
 			"title": "ለማውረድ አገናኝ ላይ በቀኝ ጠቅ ያድርጉ"
@@ -113,6 +121,7 @@
 				"uploads": "ሰቀላዎቹን በዳራ ያውርዱ",
 				"watchLater": "“በኋላ ይመልከቱ”ን በዳራ ያውርዱ"
 			},
+			"chooseFromList": "የሚወርድ ይምረጡ…",
 			"copyLink": "ሊንክ ቅዳ",
 			"downloadFirst": "የመጀመሪያዎቹን {{count}} ያውርዱ",
 			"downloadThisVideo": "ይህን ቪዲዮ ያውርዱ · {{profileName}}",
@@ -144,7 +153,6 @@
 			"useExplore": "የዳሰሳ መግቢያ ተጠቀም"
 		},
 		"settings": {
-			"description": "YouTubeን ወይም ማንኛውንም ሌላ ጣቢያ በCreelbox ውስጥ ያስሱ፣ መለያ ለሚያስፈልጋቸው ቪዲዮዎችም ይግቡ።",
 			"idleUnload": "በሌሉበት ጊዜ ማህደረ ትውስታን ነጻ አድርግ",
 			"idleUnloadDescription": "በሌላ ትር ላይ ከ5 ደቂቃ በኋላ የYouTube መነሻ ወይም የፍለጋ ገጽን ይዘጋል። ሲመለሱ እንደገና ይጫናል፣ ይህም ጥቂት ሰከንዶች ይወስዳል።",
 			"searchEngine": "የፍለጋ ሞተር",
@@ -155,14 +163,37 @@
 			"signOutConfirm": "ውጣ",
 			"signOutConfirmBody": "ይህ በዳሰሳ ውስጥ በሁሉም ጣቢያዎች ላይ ያሉ መግቢያዎችዎን እና የማሰስ ውሂብዎን ያጸዳል። መለያ የሚያስፈልጋቸው ውርዶች እንደገና እስኪገቡ ድረስ አይሳኩም።",
 			"signOutConfirmTitle": "ከዳሰሳ ይውጡ?",
-			"signOutDescription": "በዳሰሳ ውስጥ በሁሉም ጣቢያዎች ላይ ያሉ መግቢያዎችዎን እና የማሰስ ውሂብዎን ያጸዳል።",
-			"title": "ዳሰሳ"
+			"signOutDescription": "በዳሰሳ ውስጥ በሁሉም ጣቢያዎች ላይ ያሉ መግቢያዎችዎን እና የማሰስ ውሂብዎን ያጸዳል።"
+		},
+		"sniffer": {
+			"activeProfile": "ንቁ መገለጫ",
+			"detected_one": "{{count}} ተገኝቷል",
+			"detected_other": "{{count}} ተገኝተዋል",
+			"empty": "በዚህ ገጽ ላይ ሊጫወት የሚችል ምንም ነገር አልተገኘም።",
+			"failed": "ይህንን ገጽ ማንበብ አልተቻለም።",
+			"found_one": "በዚህ ገጽ ላይ {{count}} ሊጫወት የሚችል ዥረት",
+			"found_other": "በዚህ ገጽ ላይ {{count}} ሊጫወቱ የሚችሉ ዥረቶች",
+			"open": "በዚህ ገጽ ላይ ያሉ ዥረቶች",
+			"pickSome": "ከላይ ዥረት ይምረጡ",
+			"pullOne": "{{title}} ያውርዱ",
+			"pullSelected_one": "{{count}} የተመረጠ ያውርዱ",
+			"pullSelected_other": "{{count}} የተመረጡ ያውርዱ",
+			"reading": "ገጹን በማንበብ ላይ…",
+			"title": "በገጽ ላይ ተገኝቷል"
 		},
 		"tabLabel": "ዳሰሳ",
+		"tabs": {
+			"aria": "ገጾችን ይክፈቱ",
+			"close": "ይህንን ገጽ ይዝጉ",
+			"open": "አዲስ ገጽ",
+			"untitled": "አዲስ ገጽ"
+		},
 		"toolbar": {
 			"adBlock": {
 				"accountNote": "YouTube ለገቡ መለያዎች የማስታወቂያ ማገጃዎችን ሊቋቋም ይችላል።",
 				"aria": "የማስታወቂያ ማገጃ",
+				"blocked_one": "በዚህ ገጽ ላይ {{count}} ጥያቄ ታግዷል",
+				"blocked_other": "በዚህ ገጽ ላይ {{count}} ጥያቄዎች ታግደዋል",
 				"off": "የማስታወቂያ ማገጃ፦ ጠፍቷል — ለማብራት ጠቅ ያድርጉ",
 				"on": "የማስታወቂያ ማገጃ፦ በርቷል — ለማጥፋት ጠቅ ያድርጉ",
 				"starting": "የማስታወቂያ ማገጃ፦ በመጀመር ላይ — ለማጥፋት ጠቅ ያድርጉ",
@@ -171,20 +202,33 @@
 			"addressAria": "አድራሻ",
 			"addressPlaceholder": "{{engine}} ላይ ፈልግ ወይም ማንኛውንም ጣቢያ ክፈት (Vimeo፣ Instagram…)",
 			"aria": "የዳሰሳ አሳሽ መቆጣጠሪያዎች",
+			"autoDownload": {
+				"aria": "የተገለበጡ አገናኞችን በራስ-ሰር ያውርዱ",
+				"hint": "የተገለበጡ አገናኞችን በ{{profileName}} በራስ-ሰር ያውርዱ"
+			},
 			"back": "ተመለስ",
 			"compactLayout": "የታመቀ አቀማመጥ",
 			"download": "ማውረድ",
 			"downloadWithProfile": "አውርድ · {{profileName}}",
+			"focus": "የሲኒማ ትኩረት",
+			"focusExit": "የሲኒማ ትኩረትን ይልቀቁ",
 			"forward": "ወደፊት",
 			"fullLayout": "ሙሉ አቀማመጥ አሳይ",
 			"grabUnavailable": "ለማውረድ ቪዲዮ፣ የቪዲዮ ዝርዝር ወይም ቻናል ይክፈቱ",
-			"home": "የYouTube መነሻ",
+			"home": "የዳሰሳ መነሻ",
 			"interactiveHint": "በይነተገናኝ ማውረድ፦ ቅርጸት፣ ንዑስ ርዕሶች እና ሌሎችን ምረጥ…",
+			"mute": "ይህንን ገጽ ድምጸ-ከል ያድርጉ",
 			"refusedHint": "ዳሰሳ ያንን አድራሻ መክፈት አይችልም።",
 			"reload": "ዳግም ጫን",
+			"scheme": {
+				"insecure": "ኢንክሪፕት አልተደረገም",
+				"none": "ምንም ገጽ አልተጫነም",
+				"secure": "ኢንክሪፕት የተደረገ ግንኙነት"
+			},
 			"searchTooLong": "ያ ፍለጋ በጣም ረጅም ነው።",
 			"thisVideo": "ይህ ቪዲዮ",
 			"thisVideoHint": "ይህን ቪዲዮ ብቻ በ{{profileName}} ያውርዱ",
+			"unmute": "የዚህን ገጽ ድምጸ-ከል ያንሱ",
 			"zoom": {
 				"hint": "የገጽ ማጉላት፦ {{percent}}%",
 				"in": "አቅርብ",
@@ -255,6 +299,7 @@
 		"exploreSignOutFailed": "ከዳሰሳ መውጣት አልተቻለም። እንደገና ይሞክሩ።",
 		"filenameFolderTooDeep": "ይህ አቃፊ ለስርዓትዎ በጣም ጥልቅ ነው። ማውረዱ አሁንም ሊሳካ ይችላል — አጭር አቃፊ ይምረጡ።",
 		"filenameTemplateCannotFit": "የዚህ ቪዲዮ ስም የአብነትዎን እያንዳንዱን ክፍል አይይዝም፣ ስለዚህ ነባሪው ስም ጥቅም ላይ ውሏል።",
+		"folderPickerFailed": "የአቃፊ መራጩን መክፈት አልተቻለም።",
 		"folderSelectFailed": "የአቃፊ መምረጫን መክፈት አልተቻለም።",
 		"hotkey": {
 			"alreadyQueued": "ቀድሞ በወረፋ ውስጥ ነው — ቅጂ አልተጨመረም",
@@ -353,6 +398,7 @@
 		}
 	},
 	"queue": {
+		"addUrl": "አገናኝ ያክሉ",
 		"artifact": {
 			"companion": "ተጓዳኝ ፋይል",
 			"description": "መግለጫ",
@@ -366,7 +412,7 @@
 		"attentionBadge_other": "ትኩረት የሚሹ፦ {{count}}",
 		"autoRemoveCompleted": {
 			"hint": "እያንዳንዱን ዳውንሎድ ከተጠናቀቀ ከጥቂት ሰከንዶች በኋላ ከዝርዝሩ ያስወግደዋል። ፋይሎቹ በአቃፊዎ ውስጥ ይቀራሉ።",
-			"label": "ሲጠናቀቅ በራስ-ሰር አጽዳ"
+			"label": "ራስ-ሰር ማጽጃ"
 		},
 		"cancelAllTitle": "ሁሉንም ንቁ እና በመጠባበቅ ላይ ያሉ ዳውንሎዶችን ሰርዝ",
 		"choice": {
@@ -398,19 +444,69 @@
 		},
 		"clearTitle": "የተጠናቀቁ ዳውንሎዶችን አጽዳ",
 		"empty": "በወረፋ የተጨመሩ ማውረዶች እዚህ ይታያሉ",
+		"emptyDescription": "ከአገናኝ ሳጥን፣ ከዳሰሳ ወይም በአለምአቀፍ አቋራጭ የሚጀምሯቸው ማውረዶች እዚህ ይደርሳሉ።",
 		"filterAll": "ሁሉም",
 		"filtersLabel": "የወረፋ ሁኔታ ማጣሪያዎች",
+		"find": {
+			"allSites": "ሁሉም ጣቢያዎች",
+			"clear": "አጽዳ",
+			"media": {
+				"all": "ሁሉም አይነቶች",
+				"audio": "ኦዲዮ ብቻ",
+				"subtitles": "ንዑስ ርዕሶች",
+				"video": "ቪዲዮ"
+			},
+			"mediaLabel": "በሚቀመጠው አይነት ያጣሩ",
+			"noMatches": "ከማጣሪያዎችዎ ጋር የሚዛመድ ማውረድ የለም",
+			"noMatchesDescription": "ፍለጋውን ለማጽዳት ወይም ወደ ሁሉም ለመመለስ ይሞክሩ።",
+			"placeholder": "ርዕስ፣ አገናኝ፣ ቅርጸት ይፈልጉ…",
+			"reset": "ማጣሪያዎችን ዳግም ያስጀምሩ",
+			"siteLabel": "በጣቢያ ያጣሩ"
+		},
 		"globalActionsLabel": "ሁሉም ንጥሎች",
-		"header": "ዳውንሎዶች",
+		"inspector": {
+			"added": "ታክሏል",
+			"copied": "ተገለበጠ",
+			"copyLink": "አገናኝ ቅዳ",
+			"copyLogs": "የምርመራ መዝገብ ቅዳ",
+			"details": "ዝርዝሮች",
+			"emptyDescription": "ከየት እንደመጣ፣ ምን እንደሚቀመጥ እና የፈጠራቸውን ፋይሎች ለማየት ረድፍ ይምረጡ።",
+			"emptyTitle": "ምንም አልተመረጠም",
+			"errorTitle": "ማስተላለፍን ማጠናቀቅ አልተቻለም",
+			"files": "ፋይሎች ({{count}})",
+			"finished": "ተጠናቋል",
+			"format": "ቅርጸት",
+			"inspectLogs": "መዝገቦችን ይመርምሩ",
+			"label": "የማውረድ ዝርዝሮች",
+			"logs": "መዝገቦች",
+			"missing": "ጎድሏል",
+			"noFiles": "ገና ምንም ፋይሎች የሉም።",
+			"noLogs": "ገና ምንም የለም። መዝገብ አሁን ባሉበት ሂደት ላይ ይተገበራል፤ እንደገና ሲጀምሩ አይቆይም።",
+			"notSet": "አልተዋቀረም",
+			"off": "ጠፍቷል",
+			"openFolder": "ክፈት",
+			"progress": "ሂደት",
+			"remove": "አስወግድ",
+			"retryNow": "አሁን እንደገና ይሞክሩ",
+			"savingTo": "ወደዚህ በማስቀመጥ ላይ",
+			"source": "ምንጭ",
+			"sponsorBlock": "SponsorBlock",
+			"state": "ሁኔታ",
+			"subtitles": "ንዑስ ርዕሶች",
+			"unknown": "ያልታወቀ"
+		},
+		"inspectorToggle": "የዝርዝሮች ፓነልን አሳይ ወይም ደብቅ",
 		"item": {
 			"audioKept": "ድምፅ አልተወገደም",
 			"audioKeptSubtitlesFailed": "ድምፅ አልተወገደም · አንዳንድ ንዑስ ርዕሶች አልተሳኩም",
 			"cancel": "ሰርዝ",
 			"defaultError": "ዳውንሎድ ወድቋል",
 			"openDestinationFolder": "የመድረሻ አቃፊን ክፈት",
+			"openDestinationFolderShort": "አሳይ",
 			"pause": "አቋርጥ",
 			"pendingOnly": "በመጠባበቅ ላይ ያሉ ብቻ",
 			"pullNow": "አሁን አውርድ — ወረፋን ዝለል",
+			"pullNowShort": "ቅድሚያ ይስጡ",
 			"qualityLimited": "በ{{height}}p ተገድቧል",
 			"qualityLimitedSubtitlesFailed": "በ{{height}}p ተገድቧል · አንዳንድ ንዑስ ርዕሶች አልተሳኩም",
 			"remove": "አስወግድ",
@@ -430,7 +526,8 @@
 			"statusRunning": "በማውረድ ላይ",
 			"subtitleLanguagesMissing": "ንዑስ ርዕሶች የሉም፦ {{languages}}",
 			"waitingForSite": "{{site}}ን እስከ {{time}} ይጠብቃል",
-			"waitingHint": "{{site}} የዚህን ግንኙነት ጥያቄዎች እየገደበ ነው። ገደቡ እንዲነሳ Creelbox የዚህን አገናኝ ዝርዝሮች ከ{{time}} በኋላ ያመጣል።"
+			"waitingHint": "{{site}} የዚህን ግንኙነት ጥያቄዎች እየገደበ ነው። ገደቡ እንዲነሳ Creelbox የዚህን አገናኝ ዝርዝሮች ከ{{time}} በኋላ ያመጣል።",
+			"waitingHintDownload": "{{site}} ይህንን ግንኙነት እየገደበው ነው። Creelbox ገደቡ እንዲጸዳ ከ{{time}} በፊት ከ{{site}} ምንም ማውረድ አይጀምርም።"
 		},
 		"listOffer": {
 			"dismiss": "ዝጋ",
@@ -452,15 +549,55 @@
 			},
 			"hint": "ዝርዝሩን እንደ የራሱ ረድፍ ያክላል። ይህ ቪዲዮ አይካተትም።"
 		},
+		"pauseAll": "ሁሉንም ለአፍታ አቁም",
 		"pauseAllTitle": "ሁሉንም ንቁ ዳውንሎዶችን አቁም",
 		"pausedBanner": "ወረፋው ላይ ነው — በመጠባበቅ ላይ ያሉ ማውረጃዎች እስኪ ወረፋውን እስኪያስቀጥሉት አይጀምሩም",
+		"quickAdd": {
+			"cancel": "ሰርዝ",
+			"confirm": "ወደ ወረፋ ያክሉ",
+			"description": "በንቁ መገለጫው ያወርደዋል። የአገናኝ ማያ ገጽ ማውረድ ሙሉ በሙሉ የሚዋቀርበት ቦታ ነው።",
+			"placeholder": "https://www.youtube.com/watch?v=…",
+			"profileLabel": "በዚህ ያውርዱ",
+			"title": "ወደ ወረፋ አገናኝ ያክሉ",
+			"urlLabel": "አገናኝ"
+		},
+		"resumeAll": "ሁሉንም ቀጥል",
 		"resumeAllTitle": "የቆሙ ማውረዶችን ቀጥል እና ወረፋውን እንዲቀጥል ፍቀድ",
 		"resumeQueueAction": "ወረፋውን ቀጥል",
-		"selectedActionsLabel": "የተመረጡ ንጥሎች",
-		"selectionSummary": "{{selected}} ተመርጧል · {{total}} ጠቅላላ",
+		"retryFailed_one": "ያልተሳካን እንደገና ይሞክሩ ({{count}})",
+		"retryFailed_other": "ያልተሳኩትን እንደገና ይሞክሩ ({{count}})",
+		"select": {
+			"all": "የሚታየውን እያንዳንዱን ማውረድ ይምረጡ",
+			"clear": "አጽዳ",
+			"count_one": "{{count}} ተመርጧል",
+			"count_other": "{{count}} ተመርጠዋል",
+			"row": "{{title}} ይምረጡ"
+		},
+		"sort": {
+			"addedDesc": "አዳዲሶቹ መጀመሪያ",
+			"label": "ወረፋውን ደርድር",
+			"progressDesc": "ሂደት",
+			"sizeDesc": "ትልቁ መጠን",
+			"statusAsc": "ሁኔታ",
+			"titleAsc": "ርዕስ A–Z"
+		},
+		"statusGroup": {
+			"active": "ንቁ",
+			"all": "ሁሉም",
+			"done": "ተጠናቋል",
+			"error": "ስህተት",
+			"paused": "ለአፍታ ቆሟል"
+		},
+		"statusStrip": {
+			"build": "Creelbox {{version}}",
+			"profile": "መገለጫ፡ {{name}}",
+			"switchProfile": "ንቁ መገለጫውን ይቀይሩ፡ {{name}}"
+		},
+		"summaryBar": "{{active}} ንቁ • {{paused}} ለአፍታ ቆሟል • {{done}} ተጠናቋል • {{error}} ስህተቶች",
 		"tabLabel": "ዳውንሎዶች",
 		"tabTip": "ዳውንሎዶች አሁን በዳውንሎዶች ትር ውስጥ ይገኛሉ — ሂደታቸውን ለመከታተል ማንኛውም ጊዜ ይክፈቱት።",
 		"table": {
+			"actions": "ድርጊቶች",
 			"added": "ታክሏል",
 			"artifacts": "የውጤት ፋይሎች",
 			"columnDropped": "የ{{column}} ዓምድ ተጥሏል።",
@@ -483,6 +620,13 @@
 			"sortBy": "በ{{label}} ደርድር",
 			"status": "ሁኔታ",
 			"title": "ርዕስ"
+		},
+		"totalCount_one": "{{count}} በአጠቃላይ",
+		"totalCount_other": "{{count}} በአጠቃላይ",
+		"view": {
+			"cards": "እንደ ካርዶች አሳይ",
+			"label": "ማውረዶች የሚታዩበት መንገድ",
+			"table": "እንደ ሰንጠረዥ አሳይ"
 		}
 	},
 	"releaseNotes": {
@@ -514,6 +658,10 @@
 			"downloadFailed": {
 				"body": "የኢንተርኔት ግንኙነትዎን ያረጋግጡ፣ ከዚያ እንደገና ይሞክሩ።",
 				"title": "Creelbox የሚፈልገውን ማውረድ አልተቻለም"
+			},
+			"downloadStalled": {
+				"body": "ወደ ማውረጃ አገልጋዩ ያለዎት ግንኙነት በጣም ቀርፋፋ ነው ወይም መቋረጡን ቀጥሏል። እንደገና ይሞክሩ።",
+				"title": "ማውረዱ መንቀሳቀስ አቁሟል"
 			},
 			"extractFailed": {
 				"body": "እንደገና አዲስ ለማውረድ ይሞክሩ።",
@@ -569,7 +717,6 @@
 		"title": "ማዋቀሩ እርዳታዎን ይፈልጋል"
 	},
 	"selectionOrder": {
-		"editorTitle": "ይህ መገለጫ እንዴት እንደሚመርጥ",
 		"rank": {
 			"aacFileType": {
 				"label": "AAC ድምጽ",
@@ -669,6 +816,127 @@
 		"whyLabel": "ለምን ይህ?",
 		"whyTitle": "መገለጫው ይህን ለምን መረጠ"
 	},
+	"settings": {
+		"appearance": {
+			"aboutDesc": "ስሪት እና ፈቃድ፣ ማጋራት እና ምን ችግር እንዳለ መናገር።",
+			"language": "ቋንቋ",
+			"languageDesc": "Creelbox በሃምሳ ቋንቋዎች ይገኛል።",
+			"theme": "ጭብጥ",
+			"themeCycleSub": "የባቡር ቁልፉ ተመሳሳይ ቅንብርን ያሽከረክራል",
+			"themeDarkSub": "Creelbox ጥቁር ቀለም",
+			"themeDesc": "ስርዓቱን ይከተሉ ወይም ብርሃን ወይም ጥቁር ይምረጡ። የባቡር ቁልፉ ተመሳሳይ ቅንብርን ያሽከረክራል。",
+			"themeLightSub": "ንጹህ ሚንት እና ነጭ",
+			"themeSystemSub": "የስርዓተ ክወና ገጽታን ይከተሉ",
+			"zoom": "የበይነገጽ መጠን",
+			"zoomDesc": "እያንዳንዱን ማያ ገጽ ያስተካክላል።"
+		},
+		"autoSaved": "በራስ-ሰር ተቀምጧል",
+		"behavior": {
+			"reportsFootnote": "መዝገቦችዎን እና የመተግበሪያ ዝርዝሮችን ወደ አንድ ፋይል በDownloads ውስጥ ያስቀምጣል፣ ይህም ከGitHub ጉዳይ ጋር ለማያያዝ ዝግጁ ነው። የተጠቃሚ አቃፊ ስምዎ ይወገዳል፤ የቪዲዮ አገናኞች እና ርዕሶች ግን ይቀራሉ።"
+		},
+		"files": {
+			"resetDefault": "ነባሪውን ዳግም አስጀምር"
+		},
+		"groups": {
+			"about": "ስለ Creelbox",
+			"appearance": "መልክ",
+			"atOnce": "በተመሳሳይ ጊዜ",
+			"connection": "ግንኙነት",
+			"cookies": "ኩኪዎች",
+			"explore": "ዳሰሳ",
+			"failures": "ችግር ሲፈጠር",
+			"files": "ስሞች እና አቃፊዎች",
+			"media": "የሚዲያ ምርጫዎች",
+			"pacing": "ፍጥነት መቆጣጠሪያ",
+			"playlists": "አጫዋች ዝርዝሮች",
+			"shortcut": "አቋራጭ",
+			"speed": "ፍጥነት",
+			"whileRunning": "ሲሰራ"
+		},
+		"nav": {
+			"about": "ስለ",
+			"appearance": "መልክ",
+			"behavior": "ባህሪ",
+			"cookies": "ኩኪዎች",
+			"downloads": "ማውረዶች",
+			"explore": "ዳሰሳ",
+			"files": "ፋይሎች እና አቃፊዎች",
+			"heading": "ቅንብሮች",
+			"label": "የቅንብሮች ክፍሎች",
+			"network": "አውታረ መረብ",
+			"playlists": "አጫዋች ዝርዝሮች",
+			"profiles": "መገለጫዎች"
+		},
+		"navGroup": {
+			"browser": "አሳሽ እና ማረጋገጫ",
+			"engine": "ሞተር እና አውታረ መረብ",
+			"general": "አጠቃላይ",
+			"system": "ስርዓት"
+		},
+		"navPill": {
+			"all": "ሁሉም",
+			"hidden": "የተደበቀ",
+			"off": "ጠፍቷል"
+		},
+		"network": {
+			"pacingValuesSub": "እሴቶቹ በሰከንዶች ውስጥ ናቸው"
+		},
+		"savedFlash": "ተቀምጧል ✓",
+		"search": {
+			"clear": "አጽዳ",
+			"empty": "በቅንብሮች ውስጥ “{{query}}” የሚል ምንም ነገር የለም።",
+			"placeholder": "ቅንብሮችን ይፈልጉ… (Ctrl+F)",
+			"resultsCount_one": "{{count}} ክፍል ተዛምዷል — በቀጥታ ከታች ያርትዑ።",
+			"resultsCount_other": "{{count}} ክፍሎች ተዛምደዋል — በቀጥታ ከታች ያርትዑ።",
+			"resultsHeading": "ለ “{{query}}” የፍለጋ ውጤቶች"
+		},
+		"sections": {
+			"about": {
+				"lede": "ይህ ምንድን ነው እና ስለዚህ ጉዳይ እንዴት እንደሚነግሩን።",
+				"title": "ስለ"
+			},
+			"appearance": {
+				"lede": "መስኮቱ እንዴት እንደሚታይ እና ምን ቋንቋ እንደሚናገር።",
+				"title": "መልክ"
+			},
+			"behavior": {
+				"lede": "መተግበሪያው ሲሰራ ምን እንደሚያደርግ እና ምን እንደሚተው።",
+				"title": "ባህሪ"
+			},
+			"cookies": {
+				"lede": "Creelbox ወደ ጣቢያ መግባትዎን እንዴት እንደሚያረጋግጥ።",
+				"title": "ኩኪዎች"
+			},
+			"downloads": {
+				"lede": "በአንድ ጊዜ ስንት ነገሮች እንደሚሰሩ እና አንዱ ሲከሽፍ ምን እንደሚፈጠር።",
+				"title": "ማውረዶች"
+			},
+			"explore": {
+				"lede": "በCreelbox ውስጥ የተገነባው አሳሽ እና የሚያቆየው መግቢያ።",
+				"title": "ዳሰሳ"
+			},
+			"files": {
+				"lede": "የተጠናቀቀ ማውረድ ምን ተብሎ እንደሚጠራ እና የት እንደሚቀመጥ።",
+				"title": "ፋይሎች እና አቃፊዎች"
+			},
+			"network": {
+				"lede": "ጥያቄዎች ከዚህ ማሽን እንዴት እንደሚወጡ እና ምን ያህል በፍጥነት እንደሚሄዱ።",
+				"title": "አውታረ መረብ"
+			},
+			"playlists": {
+				"lede": "እርስዎ ከመምረጥዎ በፊት Creelbox ረጅም ዝርዝርን ምን ያህል እንደሚመለከት።",
+				"title": "አጫዋች ዝርዝሮች"
+			},
+			"profiles": {
+				"lede": "Creelbox መጀመሪያ የትኛውን ትራክ እና የትኛውን ምስል እንደሚደርስ።",
+				"title": "መገለጫዎች"
+			}
+		},
+		"stepper": {
+			"decrease": "ያነሰ፡ {{label}}",
+			"increase": "ተጨማሪ፡ {{label}}"
+		}
+	},
 	"share": {
 		"copied": "ተቀድቷል!",
 		"copyLink": "ሊንክ ቅዳ",
@@ -731,6 +999,7 @@
 		"remintingToken": "የYouTube ውርድን እንደገና በማዘጋጀት ላይ…",
 		"retryingSponsorBlock": "SponsorBlock አይገኝም፣ እንደገና እየሞከሩ ({{attempt}}/{{total}})…",
 		"retryingTransfer": "ግንኙነት ተቋርጧል፣ እንደገና በመሞከር ላይ ({{attempt}}/{{total}})…",
+		"retryingWithoutSignIn": "ያለ የእርስዎ የዳሰሳ መግቢያ እንደገና በመሞከር ላይ…",
 		"signingInWithExplore": "በዳሰሳ መለያዎ በመግባት ላይ…",
 		"sleepingBetweenRequests": "ፍጥነት ላለማቀዝ {{seconds}} ሰከንድ እየጠበቁ…",
 		"startingYtdlp": "የማውረጃ ሞተሩን በመጀመር ላይ…",
@@ -765,12 +1034,17 @@
 		"tooltip": "Creelbox"
 	},
 	"update": {
+		"availablePill": "v{{version}} ዝግጁ ነው",
+		"checkFailed": "ለዝማኔዎች መፈተሽ አልተቻለም",
+		"checkForUpdates": "ለዝማኔዎች ያረጋግጡ",
+		"checking": "በመፈተሽ ላይ…",
 		"copied": "ትዕዛዝ ወደ ቅጂ ሰሌዳ ተቀድቷል",
 		"copy": "ትዕዛዝ ወደ ቅጂ ሰሌዳ ቅዳ",
 		"dismiss": "የዝማኔ ሰሌዳ ዝጋ",
 		"download": "ያውርዱ ↗",
 		"downloadDmg": "DMG ያውርዱ ↗",
 		"downloading": "እያወረዱ…",
+		"downloadingPercent": "በማውረድ ላይ {{percent}}%",
 		"install": "ጫን እና ዳግም ጀምር",
 		"installFailed": "ዝማኔ አልተሳካም",
 		"message": {
@@ -782,6 +1056,7 @@
 		},
 		"retry": "እንደገና ሞክር",
 		"runAndRestart": "አሂድ እና ዳግም ጀምር",
+		"upToDate": "የዘመነ ነው",
 		"upgrading": "በማዘመን ላይ…"
 	},
 	"videoCard": {
@@ -790,25 +1065,40 @@
 		"titlePlaceholder": "በመጫን ላይ…"
 	},
 	"videoCodec": {
-		"auto": "ራስ-ሰር",
-		"description": "ተመሳሳይ ቁመት ባላቸው ዥረቶች መካከል መጀመሪያ የሚመረጥ ኮዴክ። ራስ-ሰር የ yt-dlp ራሱን ቅደም ተከተል ይጠብቃል፣ ይህም AV1ን ይደግፋል፣ እሱም በጣም ትንሹ ነው፤ H.264 በቆዩ ቲቪዎችና ስልኮች ላይ ይጫወታል።",
+		"auto": "ራስ-ሰር (AV1 መጀመሪያ)",
+		"description": "ተመሳሳይ ቁመት ባላቸው ዥረቶች መካከል መጀመሪያ የሚመረጥ ኮዴክ። ራስ-ሰር የCreelboxን ቅደም ተከተል ይጠብቃል፡ AV1 መጀመሪያ፣ ትንሹ ፋይሎች፣ ከዚያ VP9፤ H.264 በቆዩ ቲቪዎች እና ስልኮች ላይ ይጫወታል።",
 		"h264": "H.264 መጀመሪያ",
 		"label": "የቪዲዮ ኮዴክ",
 		"smartTv": "ስማርት TV ሁልጊዜ H.264ን ይመርጣል።",
 		"vp9": "VP9 መጀመሪያ"
 	},
 	"wizard": {
+		"blueprint": {
+			"batchFootnote": "እያንዳንዱ ቪዲዮ የመረጡትን ደረጃ በተናጥል ይፈታል",
+			"collagePill": "{{selected}} / {{total}} ቪዲዮዎች",
+			"downloadNow": "አሁን ያውርዱ",
+			"items": "ንጥሎች",
+			"itemsCount": "{{selected}} ከ{{total}} ቪዲዮዎች",
+			"loadedCount": "አጫዋች ዝርዝር ({{count}} ተጭኗል)",
+			"mixedProfiles": "የተቀላቀሉ መገለጫዎች ({{count}})",
+			"none": "ምንም",
+			"noneSelected": "ምንም አልተመረጠም",
+			"off": "ጠፍቷል",
+			"perItem": "በእያንዳንዱ ንጥል",
+			"perProfileFolders": "የእያንዳንዱ መገለጫ አቃፊ",
+			"pillWithSize": "ብሉፕሪንት · {{size}}",
+			"probedReady": "ተመርምሮ ዝግጁ ነው",
+			"queueNowCount_one": "አሁን {{count}} ንጥል ወደ ወረፋ አስገባ",
+			"queueNowCount_other": "አሁን {{count}} ንጥሎችን ወደ ወረፋ አስገባ",
+			"sbChapters": "ምዕራፎች",
+			"sbRemove": "አስወግድ",
+			"sbWithCount": "{{mode}} ({{count}})",
+			"singleFootnote": "የመረጡትን ቅርጸት እና የማስቀመጫ አማራጮች ይጠቀማል",
+			"singleItem": "1 ቪዲዮ",
+			"singleTag": "ነጠላ",
+			"trigger": "ብሉፕሪንት"
+		},
 		"bulk": {
-			"acceptedCount": "ዝግጁ",
-			"description": "የቪዲዮ፣ የplaylist፣ የchannel፣ የፍለጋ፣ ወይም የድምጽ URLዎችን ለጥፍ። Creelbox ወደ ወረፋ ከማከል በፊት ተደጋጋሚዎችን ያጸዳል።",
-			"emptyPreview": "ቡድኑን ለማየት አንድ ወይም ከዚያ በላይ URLዎች ለጥፍ።",
-			"ignoredCount": "ተተው",
-			"needsAtLeastOne": "ለመቀጠል ቢያንስ አንድ የሚደገፍ URL ጨምር።",
-			"reject": {
-				"duplicate": "ተደጋጋሚ"
-			},
-			"textareaLabel": "የURL ዝርዝር",
-			"textareaPlaceholder": "https://video.example/one\nhttps://video.example/two\nhttps://video.example/three",
 			"title": "ብዙ URLዎች"
 		},
 		"confirm": {
@@ -829,15 +1119,14 @@
 			"labelSize": "መጠን",
 			"labelSubtitles": "ንዑስ ርዕሶች",
 			"labelVideo": "ቪዲዮ",
-			"landIn": "ፋይልዎ እዚህ ይወርዳል",
 			"landInMultiProfile_one": "ከታች ወዳለው መድረሻ ይወርዳል",
 			"landInMultiProfile_other": "{{count}} መድረሻዎች ከታች ይወርዳሉ",
 			"nothingToDownload": "“ንዑስ ርዕሶች ብቻ” መገለጫ ንቁ ነው፣ ነገር ግን ምንም የንዑስ ርዕስ ቋንቋ አልተመረጠም — ምንም አይወርድም።",
 			"profileBreakdownCount_one": "{{count}} ንጥል",
 			"profileBreakdownCount_other": "{{count}} ንጥሎች",
 			"profileBreakdownHeading": "በዚህ ስብስብ ውስጥ ያሉ መገለጫዎች",
-			"pullIt": "ሳቡት! ↓",
-			"pullItTooltip": "ወዲያው ይጀምራል — ከሌሎች ዳውንሎዶች ጋር ይሰራል",
+			"queueCountButton_one": "{{count}} ንጥል ወደ ወረፋ አስገባ",
+			"queueCountButton_other": "{{count}} ንጥሎችን ወደ ወረፋ አስገባ",
 			"readyHeadline": "ለመሳብ ዝግጁ!",
 			"sizeUnknown": "አይታወቅም",
 			"subtitleEmbedAudioOnly": "Subtitle embed ወደ sidecar ተቀይሯል — የድምጽ ትራኮች ውስጣዊ subtitle ዥረቶችን አይደግፉም።",
@@ -855,11 +1144,16 @@
 			"music": "ሙዚቃ",
 			"pictures": "ስዕሎች",
 			"subfolder": {
+				"hint": "አጫዋች ዝርዝሮችን እና ባችዎችን በንጽህና የተደራጁ ያደርጋል",
 				"invalid": "የአቃፊ ስም ልቅ ቁምፊዎች አሉ",
 				"placeholder": "ለምሳሌ፦ ትምህርቶች",
 				"toggle": "ውስጥ ንዑስ አቃፊ አስቀምጥ"
 			},
 			"videos": "ፊልሞች"
+		},
+		"footer": {
+			"skipToSave": "ወደ ማስቀመጥ እና ወረፋ ዝለል",
+			"stepProgress": "ደረጃ {{current}} ከ{{total}}"
 		},
 		"formats": {
 			"audio": "ድምጽ",
@@ -875,6 +1169,10 @@
 				"enableRetryCta": "Cookies አስቻል እና እንደገና ሞክር",
 				"heading": "YouTube ይህን ምርምር ገደበ",
 				"retryCta": "እንደገና ሞክር"
+			},
+			"codecFilter": {
+				"all": "ሁሉም",
+				"label": "አንድ ኮዴክ አሳይ"
 			},
 			"convert": {
 				"bitrate": "ቢትሬት",
@@ -1021,16 +1319,29 @@
 			"resolutionUnknown": "ጥራት መጠን አይታወቅም",
 			"savesAs": {
 				"label": "የሚቀመጠው እንደ",
-				"reset": "WebM {{codec}} መያዝ ስለማይችል የፋይሉ አይነት ወደ ራስ-ሰር ተመልሷል።",
-				"value": ".{{ext}} ተብሎ ይቀመጣል"
+				"reset": "WebM {{codec}} መያዝ ስለማይችል የፋይሉ አይነት ወደ ራስ-ሰር ተመልሷል።"
 			},
 			"sizeUnknown": "መጠን አይታወቅም",
-			"skipToConfirm": "ወደ ማረጋገጫ ዝለል",
-			"skipToConfirmTooltip": "ለቀሩት ሁሉም ደረጃዎች የተቀመጡ ምርጫዎችዎን ይጠቀማል። አንድ ቅንብር ለመለወጥ ደረጃ በደረጃ ቀጥሉ — ምርጫዎ ለሚቀጥለው ጊዜ ይቀመጣል።",
 			"sniffing": "ምርጥ ቅርጸቶችን ለእርስዎ እየፈለጉ…",
+			"table": {
+				"bitrate": "ቢትሬት",
+				"choose": "ዥረት ይምረጡ",
+				"codec": "ኮዴክ",
+				"details": "ዝርዝሮች",
+				"fps": "FPS",
+				"notes": "ማስታወሻዎች",
+				"quality": "ጥራት",
+				"range": "ክልል",
+				"resolution": "ጥራት (Resolution)",
+				"size": "መጠን"
+			},
 			"total": "ጠቅላላ",
 			"video": "ቪዲዮ",
 			"withAudio": "ከድምፅ ጋር"
+		},
+		"header": {
+			"backToExplore": "ዳሰሳ",
+			"backToUrlDeck": "የአገናኝ መደርደሪያ"
 		},
 		"listPrompt": {
 			"backgroundHint": "ከ{{profileName}} ጋር። ከ{{count}} ቪዲዮዎች በላይ ካለው ዳውንሎዶች ስንት እንደሚወርድ ይጠይቃል።",
@@ -1066,6 +1377,10 @@
 			"videoLabel": "ይህን ቪዲዮ ብቻ",
 			"videoPickHint": "የከፈቱትን ቪዲዮ ብቻ ያዋቅሩ። ዝርዝሩ አልተጫነም።",
 			"withProfile": "ከ{{profileName}} ጋር"
+		},
+		"options": {
+			"outputTitle": "የውጤት እና ሜታዳታ አማራጮች",
+			"sponsorBlockTitle": "SponsorBlock ማጣሪያ"
 		},
 		"output": {
 			"embedChapters": {
@@ -1149,10 +1464,8 @@
 			"durationUnknown": "ቀጥታ",
 			"heading": "የ Playlist ቪዲዮዎች",
 			"headingGeneric": "የሚወርዱ ቪዲዮዎች",
-			"itemCountAudio_one": "{{count}} ዘፈን",
-			"itemCountAudio_other": "{{count}} ዘፈኖች",
-			"itemCountBulk_one": "{{count}} አገናኝ",
-			"itemCountBulk_other": "{{count}} URLዎች",
+			"inlineBatchDefault": "የባች ነባሪ",
+			"inlineProfilesToggle": "በእያንዳንዱ ንጥል መገለጫዎች",
 			"itemCount_one": "{{count}} ቪዲዮ",
 			"itemCount_other": "{{count}} ቪዲዮዎች",
 			"loadingItems": "Playlist እየጫኑ…",
@@ -1172,6 +1485,7 @@
 			"probeLimitAlertTitle": "የ Playlist ቃኝት ተገድቧል",
 			"probeLimitAlertTitleGeneric": "ፍተሻው ተገድቧል",
 			"rangeApply": "ክልል ተጠቀም",
+			"rangeApplyShort": "ተግብር",
 			"rangeFrom": "ከ",
 			"rangeTo": "እስከ",
 			"removeFromListCount_one": "{{count}} ከዝርዝሩ አስወግድ",
@@ -1179,11 +1493,16 @@
 			"removedCount_one": "{{count}} ተወግደዋል",
 			"removedCount_other": "{{count}} ተወግደዋል",
 			"restore": "መልስ",
+			"rowSelectionTip": "ጠቃሚ ምክር፡ ምርጫን ለመቀያየር ማንኛውንም ረድፍ ጠቅ ያድርጉ",
+			"searchClear": "ፍለጋን አጽዳ",
+			"searchEmptyDesc": "ሌላ ቁልፍ ቃል ይሞክሩ ወይም ሁሉንም የተጫኑ ንጥሎች ለማሳየት ማጣሪያውን ያጽዱ።",
+			"searchEmptyTitle": "የሚዛመዱ ንጥሎች የሉም",
+			"searchPlaceholder": "የአጫዋች ዝርዝር ትራኮችን በዘፈን፣ በአርቲስት ወይም በአገናኝ ያጣሩ…",
 			"selectAll": "ሁሉ ምረጥ",
 			"selectNone": "ምንም አትምረጥ",
-			"selectedCount_one": "{{count}} ተመርጧል",
-			"selectedCount_other": "{{count}} ተመርጠዋል",
+			"selectedTotalTag": "{{selected}} ከ{{total}} ተመርጧል",
 			"sortApi": "የቪዲዮ ዝርዝር ቅደም",
+			"sortDurationAsc": "አጭሩ",
 			"sortFetchingDates": "የአፕሎድ ቀናት እየጫኑ…",
 			"sortLabel": "ደርድር",
 			"sortUploadAsc": "የቆዩት መጀመሪያ",
@@ -1202,6 +1521,7 @@
 			"heading": "ለቡድኑ ጥራት ይምረጡ",
 			"itemCount_one": "{{count}} ንጥል",
 			"itemCount_other": "{{count}} ንጥሎች",
+			"selectedCount": "{{count}} ተመርጧል",
 			"subhead": "እያንዳንዱ ቪዲዮ የተመረጠውን ደረጃ ራሱን ችሎ ይፈታል — የተለያዩ playlists ያለ ችግር ይሰራሉ።"
 		},
 		"playlistProfiles": {
@@ -1223,7 +1543,6 @@
 			"action": {
 				"changeGlobalShort": "አጠቃላይን ቀይር",
 				"chooseFolder": "የመድረሻ አቃፊ ይምረጡ",
-				"chooseIcon": "የመገለጫ አዶ ይምረጡ",
 				"removeLanguage": "{{code}} አስወግድ",
 				"reset": "መገለጫ ዳግም አስጀምር",
 				"resetDisabledHint": "ይህ መገለጫ አስቀድሞ አብሮገነብ ቅንብሮችን ይጠቀማል",
@@ -1263,6 +1582,7 @@
 			},
 			"dialogDescription": "ለፈጣን ማውረድ፣ ለጅምላ አድራሻዎች እና ለዝርዝሮች የሚያገለግል አንድ ተደጋጋሚ ቅንብር።",
 			"dialogTitle": "የማውረድ መገለጫ",
+			"dialogTitleNamed": "መገለጫ አርትዕ — {{profileName}}",
 			"error": {
 				"changeGlobalDestination": "አጠቃላይ መድረሻን መቀየር አልተቻለም።",
 				"folderPicker": "የአቃፊ መምረጫን መክፈት አልተቻለም። መንገዱን በእጅ ያስገቡ።",
@@ -1275,10 +1595,11 @@
 				"goal": "ቅድሚያ የሚሰጠው",
 				"icon": "የመገለጫ አዶ",
 				"languages": "ቋንቋዎች",
-				"name": "የመገለጫ ስም",
 				"nameAndIcon": "የመገለጫ ስም እና አዶ",
 				"nativeAudio": "የተፈጥሯዊ ድምፅ",
 				"overridePath": "የመገለጫ ተሻሪ መንገድ",
+				"pinToUrl": "ወደ አገናኝ ፈጣን መገለጫዎች ይሰኩ",
+				"pinToUrlHint": "በአገናኝ ማያ ገጽ ላይ ባለው የ1-ጠቅታ መቀየሪያ አሞሌ ውስጥ አሳይ (ከፍተኛ {{count}})",
 				"quality": "ጥራት",
 				"resolution": "ጥራት መጠን",
 				"source": "ምንጭ",
@@ -1298,6 +1619,7 @@
 					"tag": "MP4 · H.264"
 				}
 			},
+			"howProfilePicks": "ይህ መገለጫ እንዴት እንደሚመርጥ",
 			"icon": {
 				"archive": "መዝገብ",
 				"audio": "ድምፅ",
@@ -1310,6 +1632,7 @@
 				"podcast": "ፖድካስት",
 				"video": "ቪዲዮ"
 			},
+			"iconSelected": "አዶ፡ {{label}}",
 			"mediaMode": {
 				"audioOnly": {
 					"description": "ሙዚቃ ወይም ፖድካስት"
@@ -1335,13 +1658,13 @@
 				"subtitlesOnly": "ይህ መገለጫ የትርጉም ጽሑፍ ፋይሎችን ብቻ ወደ ወረፋ ያስገባል። ቪዲዮ፣ ድምፅ፣ SponsorBlock እና የሚዲያ ልወጣ ይዘለላሉ።"
 			},
 			"panel": {
-				"advanced": {
-					"description": "የመገለጫ ተሻሪ ካላዘጋጁ በስተቀር መገለጫዎች አጠቃላይ መድረሻውን ይወርሳሉ።",
-					"title": "የላቁ አማራጮች"
-				},
 				"downloadType": {
 					"description": "በዋናነት እንዴት ማውረድ እንደሚፈልጉ ይምረጡ።",
 					"title": "የማውረድ ዓይነት"
+				},
+				"extras": {
+					"description": "ይህ መገለጫ የሚጽፋቸው ተጨማሪ ፋይሎች እና የሚዘላቸው ክፍሎች።",
+					"title": "ተጨማሪዎች"
 				},
 				"identity": {
 					"description": "በፈጣን ማውረድ፣ በጅምላ አድራሻዎች እና በመገለጫ ዝርዝሮች ውስጥ የሚታዩ ስም እና አዶ።",
@@ -1351,6 +1674,10 @@
 					"enabledCount_one": "{{count}} ነቅቷል",
 					"enabledCount_other": "{{count}} ነቅቷል",
 					"title": "የውጤት አማራጮች"
+				},
+				"saving": {
+					"description": "ይህ መገለጫ የት እንደሚያስቀምጥ እና እያንዳንዱ ፋይል የሚወስደው ስም።",
+					"title": "የት እንደሚያስቀምጥ"
 				},
 				"sponsorBlock": {
 					"title": "SponsorBlock"
@@ -1375,6 +1702,17 @@
 				"manualAndAuto": "በእጅ እና ራስ-ሰር",
 				"manualFirst": "መጀመሪያ በእጅ፣ ከዚያ ራስ-ሰር",
 				"manualOnly": "በእጅ ብቻ"
+			},
+			"tabBadge": {
+				"audio": "ኦዲዮ",
+				"best": "ምርጥ",
+				"subtitles": "ንዑስ ርዕሶች"
+			},
+			"tabs": {
+				"basics": "መሰረታዊ እና ሚዲያ",
+				"extras": "ተጨማሪዎች እና SB",
+				"save": "የት እንደሚያስቀምጥ",
+				"subtitles": "ንዑስ ርዕሶች"
 			}
 		},
 		"profileSwitchRow": {
@@ -1388,10 +1726,6 @@
 				"saveTo": "አቃፊ",
 				"sponsorBlock": "SponsorBlock",
 				"subtitles": "ንዑስ ርዕሶች"
-			},
-			"callout": {
-				"body": "ንዑስ ርዕሶች፣ SponsorBlock፣ እንደ ድንክ ምስል ያሉ ተጨማሪዎች፣ አቃፊ እና የፋይል ስም ቀደም ሲል የተለያዩ ደረጃዎች ነበሩ። ለመቀየር አንድ ረድፍ ጠቅ ያድርጉ።",
-				"title": "ሌሎቹ ቅንብሮች ሁሉ አሁን በዚህ ገጽ ላይ ናቸው"
 			},
 			"changeFormat": "ቅርጸት ቀይር",
 			"changed": "ከ{{profile}} ተቀይሯል፦ {{areas}}። ለዚህ ማውረድ ብቻ ይሠራል።",
@@ -1409,7 +1743,6 @@
 				"sponsorBlock": "SponsorBlock",
 				"subtitles": "ንዑስ ርዕሶች"
 			},
-			"rowsHeading": "ሌላው ሁሉ",
 			"save": {
 				"action": "መገለጫ አስቀምጥ",
 				"description": "እነዚህን ቅንብሮች በሚቀጥለው ጊዜ መምረጥ የሚችሉት መገለጫ አድርጎ ያስቀምጣል። የፈጣን ማውረድ መገለጫዎ እንዳለ ይቆያል።",
@@ -1462,17 +1795,21 @@
 		"steps": {
 			"confirm": "አረጋግጥ",
 			"folder": "አስቀምጥ",
+			"formatAndQuality": "ቅርጸት እና ጥራት",
 			"formats": "ቅርጸት",
+			"options": "SponsorBlock እና ውጤት",
 			"output": "ውፅዓት",
 			"playlistItems": "የቪዲዮ ዝርዝር",
 			"playlistItemsGeneric": "ቪዲዮዎች",
 			"playlistPresets": "ጥራት",
 			"playlistProfiles": "መገለጫዎች",
 			"review": "ግምገማ",
+			"saveAndQueue": "አስቀምጥ እና ወረፋ",
 			"sponsorblock": "SponsorBlock",
 			"subtitles": "ንዑስ ርዕሶች",
 			"url": "URL"
 		},
+		"stepsNav": "የማውረድ ደረጃዎች",
 		"subtitles": {
 			"autoAssNote": "ራስ-ሰር ስዕሎቹ እንደ ASS ሳይሆን SRT ሆነው ይቀመጣሉ — ከ YouTube ሩጫ-ፍንጮቹ ያለ ቅጂ ሁልጊዜ ይጸዳሉ።",
 			"autoBadge": "ራስ-ሰር",
@@ -1496,9 +1833,21 @@
 			"sectionAuto": "ራስ-ሰር ተፈጠረ",
 			"sectionManual": "እጅ ሰራ"
 		},
+		"summary": {
+			"estimated": "የተገመተ",
+			"extras": "ተጨማሪዎች",
+			"format": "ቅርጸት",
+			"label": "ይህ ማውረድ ምን እንደሚያደርግ",
+			"notSet": "አልተዋቀረም",
+			"savingTo": "ወደዚህ በማስቀመጥ ላይ",
+			"sponsorBlock": "SponsorBlock",
+			"subtitles": "ንዑስ ርዕሶች",
+			"unknownSize": "አይታወቅም",
+			"untitled": "ገና አልተመረመረም"
+		},
 		"tabsNavAria": "የማውረድ መገለጫ አሰሳ",
+		"title": "በይነተገናኝ ማውረድ",
 		"url": {
-			"advanced": "ከፍተኛ",
 			"autoRemoveCompleted": {
 				"description": "ዳውንሎድ ከተጠናቀቀ ከጥቂት ሰከንዶች በኋላ ከዳውንሎዶች ዝርዝር ያስወግደዋል። ፋይሎቹ በአቃፊዎ ውስጥ ይቀራሉ፤ ያልተሳኩና የተሰረዙ ዳውንሎዶች በዝርዝሩ ውስጥ ይቆያሉ።",
 				"label": "የተጠናቀቁ ዳውንሎዶችን በራስ-ሰር አስወግድ"
@@ -1508,8 +1857,6 @@
 				"label": "ያልተሳኩ ዳውንሎዶችን እንደገና ሞክር",
 				"unit": "ጊዜ"
 			},
-			"bulkButton": "ብዙ URLዎች",
-			"bulkTooltip": "ብዙ URLዎችን ያክሉ እና ወረፋ ውስጥ ያስገቡ።",
 			"clearAria": "URL አጽዳ",
 			"clipboard": {
 				"autofilledLink": "አገናኝ ከቅንጥብ ሰሌዳ ታክሏል",
@@ -1519,10 +1866,8 @@
 				},
 				"noLink": "በቅጂ ሰሌዳ ላይ አገናኝ የለም",
 				"readFailed": "ቅጂ ሰሌዳውን ማንበብ አልተቻለም — በምትኩ አገናኙን በመስኩ ውስጥ ይለጥፉ",
-				"replacedLink": "በተቀዳው አገናኝ ተተክቷል",
 				"toggle": "ቅጂ ሰሌዳ ተቆጣጠር",
-				"toggleDescription": "YouTube አገናኝ ሲቀዱ የ URL መስክን በራስ ሞላ።",
-				"undo": "ቀልብስ"
+				"toggleDescription": "YouTube አገናኝ ሲቀዱ የ URL መስክን በራስ ሞላ።"
 			},
 			"closeToTray": {
 				"toggle": "ሲዘጋ ወደ ትሬ ደብቅ",
@@ -1547,7 +1892,6 @@
 				"clear": "አጽዳ",
 				"enabledButNoBrowser": "cookies ለመጠቀም አሳሽ ምረጥ",
 				"enabledButNoFile": "cookies ለመጠቀም ፋይል ምረጥ",
-				"exploreDescription": "ውርድ ሲፈልገው ብቻ የዳሰሳ መግቢያዎን ይጠቀማል።",
 				"exploreDisabled": "የዳሰሳ ትር ጠፍቷል፣ ስለዚህ ውርዶች የዳሰሳ መግቢያዎን አይጠቀሙም። ከታች ባለው የዳሰሳ ክፍል ውስጥ ያብሩት።",
 				"extensionChrome": "cookies.txt በቦታህ ላይ ሰበሰብ (Chrome)",
 				"extensionFirefox": "cookies.txt (Firefox)",
@@ -1555,14 +1899,66 @@
 				"helpLink": "cookies ስዴት እንዴት ነው?",
 				"openExplore": "ዳሰሳን ክፈት",
 				"placeholder": "ምንም ፋይል አልተመረጠም",
+				"profileHelp": "ለFloorp፣ Helium ወይም Falkon ላሉ ያልተዘረዘሩ አሳሾች፣ የተገነባበትን (Firefox ወይም Chromium) ይምረጡ እና የመገለጫ አቃፊውን ይምረጡ። አቃፊውን ካላዩ፣ በአቃፊው መገናኛ ውስጥ መንገዱን ይተይቡ።",
+				"profileHiddenLinux": "የመገለጫ አቃፊዎች ተደብቀዋል፡ ለማሳየት በአቃፊው መገናኛ ውስጥ Ctrl+H ይጫኑ።",
+				"profileLabel": "የመገለጫ አቃፊ (አማራጭ)",
+				"profilePlaceholder": "የአሳሹ ነባሪ መገለጫ",
 				"recommended": "የሚመከር",
 				"risk": "አደጋ: cookies.txt ለዚያ አሳሽ ሁሉንም የገቡ ስሬቶች ይዟል — ይጠብቁ።",
+				"signInStoppedWorking": "{{site}} ከመግቢያዎ ጋር መስራት አቁሟል",
+				"signInStoppedWorkingDetail": "ከ{{site}} የሚደረጉ ማውረዶች አሁን ሳይገቡ ይሰራሉ። በ<explore>ዳሰሳ</explore> ውስጥ እንደገና ወደ {{site}} ይግቡ፣ እና Creelbox ይጠቀምበታል።",
 				"sourceBrowser": "አሳሽ",
 				"sourceExplore": "የዳሰሳ መግቢያ",
 				"sourceFile": "ፋይል",
 				"sourceLabel": "የ Cookies ምንጭ",
 				"sourceOff": "ጠፍ",
-				"toggleDescription": "የራስዎ መለያ ሊመለከታቸው ለሚችላቸው ቪዲዮዎች፣ ለምሳሌ የግል ቪዲዮዎችዎ ይረዳል።"
+				"toggleDescription": "የራስዎ መለያ ሊመለከታቸው ለሚችላቸው ቪዲዮዎች፣ ለምሳሌ የግል ቪዲዮዎችዎ ይረዳል።",
+				"useSignInAgain": "መግቢያዬን እንደገና ተጠቀም"
+			},
+			"deck": {
+				"allProfiles": "ሁሉም {{count}} መገለጫዎች እና ብጁ",
+				"autoDownloadHint": "የሚገለብጡት አገናኝ በ{{profileName}} ወዲያውኑ ይጀምራል",
+				"autoDownloadTitle": "የተገለበጡ አገናኞችን በራስ-ሰር ያውርዱ",
+				"batchPlaceholder": "በርካታ አገናኞችን ይለጥፉ (በእያንዳንዱ መስመር አንድ) — Creelbox ድግግሞሾችን በራስ-ሰር ያስወግዳል…",
+				"batchPull_one": "{{count}} አገናኝ አውጣ",
+				"batchPull_other": "{{count}} አገናኞችን አውጣ",
+				"batchReady_one": "{{count}} አገናኝ ዝግጁ ነው",
+				"batchReady_other": "{{count}} አገናኞች ዝግጁ ናቸው",
+				"batchRemove": "{{url}} አስወግድ",
+				"batchScope": "ንቁ መገለጫውን በእያንዳንዱ ንጥል ላይ ይተገብራል",
+				"clipboardDismiss": "አሰናብት",
+				"clipboardTitle": "በቅንጥብ ሰሌዳ ላይ ያለ አገናኝ",
+				"clipboardUse": "አገናኝ ተጠቀም",
+				"dedupe_one": "{{count}} ድግግሞሽ ተጸድቷል",
+				"dedupe_other": "{{count}} ድግግሞሾች ተጸድተዋል",
+				"headingAccent": "በንጽህና አውጣው።",
+				"headingLead": "አገናኝ ጣል፣",
+				"modeBatch": "ባች መለጠፍ",
+				"modeLabel": "አንድ አገናኝ ወይም ዝርዝር",
+				"modeSmart": "ስማርት አገናኝ",
+				"output": "ውጤት",
+				"peekEntries_one": "{{count}} ንጥል",
+				"peekEntries_other": "{{count}} ንጥሎች",
+				"peekFailed": "ይህንን አገናኝ ማንበብ አልተቻለም። ከታች ያሉት አዝራሮች አሁንም ይሰራሉ።",
+				"peekLooking": "አገናኙን በማንበብ ላይ…",
+				"peekPickTracks": "ትራኮችን ይምረጡ",
+				"peekSizeApprox": "~{{size}} ተገምቷል",
+				"peekWillPull": "የሚወጣው፡ {{what}}",
+				"pinnedDockCount": "{{used}} / {{total}} ተሰክቷል",
+				"pinnedDockMeta": "እንደገና ለማደራጀት ካርዶችን እዚህ ይጎትቱ • ከታች ባለው ማንኛውም መገለጫ ላይ መሰኪያውን ጠቅ ያድርጉ",
+				"pinnedDockTitle": "የአገናኝ ፈጣን መገለጫዎች — 1-ጠቅታ መቀየሪያ",
+				"placeholder": "ማንኛውንም አገናኝ ይለጥፉ — ወይም በርካታ አገናኞችን (በእያንዳንዱ መስመር አንድ)…",
+				"pullsClear": "የተጠናቀቁትን አጽዳ",
+				"pullsMore_one": "{{count}} ተጨማሪ በማውረዶች ውስጥ",
+				"pullsMore_other": "{{count}} ተጨማሪ በማውረዶች ውስጥ",
+				"pullsOpen": "ማውረዶችን ክፈት",
+				"pullsTitle": "ንቁ እና የቅርብ ጊዜ መውረዶች",
+				"quickProfiles": "ፈጣን መገለጫዎች — 1-ጠቅታ መቀየሪያ",
+				"ready": "YouTube እና 2,000+ ጣቢያዎች ዝግጁ ናቸው",
+				"smartDisabledHint": "በርካታ አገናኞች በሳጥኑ ውስጥ እስካሉ ድረስ የባች ሁነታ በርቶ ይቆያል።",
+				"subtitle": "አንድ ቪዲዮ፣ አጫዋች ዝርዝር ወይም በርካታ አገናኞችን ይለጥፉ — Creelbox በራስ-ሰር ይላመዳል።",
+				"switchProfile": "መገለጫ ቀይር",
+				"title": "የአገናኝ ዥረት መደርደሪያ"
 			},
 			"downloadConnections": {
 				"description": "የቪዲዮን በርካታ ክፍሎች በአንድ ጊዜ በማውረድ ትላልቅ ዳውንሎዶችን ያፋጥናል። ከፍ ያለ ዋጋ ጣቢያው እንዲገድብዎ ዕድሉን ይጨምራል።",
@@ -1607,8 +2003,6 @@
 				"globalLabel": "አለም አቀፍ አቋራጭ",
 				"recording": "ቁልፎችን ይታጠፉ…",
 				"reset": "ወደ ነባሪ መልስ",
-				"sectionDescription": "የተቀዱትን አገናኞች ከማንኛውም መተግበሪያ ያለ Creelbox መክፈት ያውርዱ።",
-				"sectionTitle": "አለም አቀፍ ፈጣን ቁልፍ",
 				"test": "ፈትሽ",
 				"toggle": "አለም አቀፍ ፈጣን ቁልፍ አንቃ",
 				"toggleDescriptionDetail": "በማንኛውም መተግበሪያ ውስጥ የቪዲዮ አገናኝ ይቅዱ እና አቋራጩን ይጫኑ፦ Creelbox መስኮቶችን ሳይቀይሩ ከነቃው መገለጫዎ ጋር ወደ ወረፋ ያስገባዋል። በቪዲዮ ዝርዝር ውስጥ ያለ ቪዲዮ አገናኝ ቪዲዮውን ያወርዳል።"
@@ -1624,9 +2018,7 @@
 				"label": "የማውረድ ፍጥነት ገደብ",
 				"off": "ጠፍቷል"
 			},
-			"mascotBusy": "በዳራ ዳውንሎድ እያደረጉ ነው… ብዙ ስራ አሰራ 😎",
 			"mascotCollection": "ፈጣን ማውረድ የተጫኑትን ንጥሎች {{profileName}} በመጠቀም ወደ ወረፋ ያስገባል። በይነተገናኝ ማውረድ መጀመሪያ ንጥሎችን እንዲመረምሩ ወይም እንዲመርጡ ያስችልዎታል።",
-			"mascotIdle": "አገናኝ ጣል፣ Creelbox እንዲያወርደው ተወው ✨",
 			"mascotSingle": "ፈጣን ማውረድ {{profileName}} በመጠቀም አንድ ማውረድ ይጀምራል። ለአንድ ጊዜ ለውጦች በይነተገናኝ ማውረድ ይጠቀሙ።",
 			"mascotVideoInList": "ይህ አገናኝ ቪዲዮውንና የያዘውን ዝርዝር ይጠቅሳል፦ ቪዲዮውን ብቻ ያውርዱ፣ ወይም ዝርዝሩን።",
 			"nativeAudioPreference": {
@@ -1664,11 +2056,9 @@
 				}
 			},
 			"openedLink": {
-				"added": "አገናኝ በCreelbox ተከፍቷል",
-				"replaced": "በCreelbox በተከፈተው አገናኝ ተተክቷል"
+				"added": "አገናኝ በCreelbox ተከፍቷል"
 			},
 			"pasteLink": "አገናኝ ይለጥፉ",
-			"placeholder": "https://www.youtube.com/watch?v=...",
 			"playlistProbeLimit": {
 				"current": "የአሁን ገደብ: {{count}} ንጥሎች",
 				"custom": "ብጁ…",
@@ -1705,11 +2095,16 @@
 				"to": "እስከ"
 			},
 			"profile": {
+				"active": "ንቁ",
 				"activeLabel": "ንቁ መገለጫ",
+				"activeUnpinned": "ንቁ፡ {{profileName}} (አልተሰካም)",
 				"badgeBuiltIn": "አብሮገነብ",
 				"badgeCustom": "ብጁ",
 				"badgeDisabled": "የተደበቀ",
+				"badgeGlobal": "አለምአቀፍ",
 				"badgeModified": "ተቀይሯል",
+				"badgeOff": "ጠፍቷል",
+				"badgeOn": "በርቷል",
 				"builtinName": {
 					"audio-only": "ድምፅ ብቻ",
 					"balanced": "ሚዛናዊ 720p",
@@ -1725,7 +2120,16 @@
 					"small-file": "ትንሽ ፋይል 480p",
 					"subtitles-only": "ንዑስ ርዕሶች ብቻ"
 				},
+				"capabilityOverride": "ሽር",
+				"capabilitySponsorBlock": "SB",
+				"capabilitySubtitles": "+ንዑስ ርዕሶች",
 				"changeGlobalDestination": "አጠቃላይ መዳረሻ ቀይር",
+				"chooseFolder": "ሌላ አቃፊ ይምረጡ…",
+				"custom": "ብጁ",
+				"density": {
+					"grid": "የፍርግርግ እይታ",
+					"list": "የተጨናነቀ ዝርዝር"
+				},
 				"destinationDetail": {
 					"global": "አጠቃላይ መዳረሻ በመጠቀም",
 					"globalSubfolder": "አጠቃላይ መዳረሻ + የመገለጫ ንዑስ አቃፊ በመጠቀም",
@@ -1736,12 +2140,26 @@
 				"destinationFallback": "መዳረሻ",
 				"edit": "አርትዕ",
 				"editActive": "ንቁ መገለጫ አርትዕ",
-				"enableHint": "የተደበቁ መገለጫዎች እዚህ ይቆያሉ ግን ከእያንዳንዱ መምረጫ ይጠፋሉ።",
+				"emptySlotHint": "ከታች ይሰኩ",
+				"emptySlotTitle": "ክፍተት #{{index}}",
 				"enableToggleAria": "መገለጫውን በመምረጫዎች ውስጥ አሳይ: {{profileName}}",
+				"filter": {
+					"all": "ሁሉም",
+					"audio": "ኦዲዮ እና ንዑስ ርዕሶች",
+					"custom": "ብጁ",
+					"hidden": "የተደበቀ",
+					"pinned": "ወደ አገናኝ ተሰክቷል",
+					"video": "ቪዲዮ"
+				},
+				"hidden": "የተደበቀ",
+				"hiddenToggle": "የተደበቀ",
 				"lastEnabledHint": "ቢያንስ አንድ መገለጫ ያስቀምጡ።",
+				"libraryEmpty": "ያንን የሚያዛምድ መገለጫ የለም።",
+				"libraryEmptyClear": "ፍለጋን እና ማጣሪያን አጽዳ",
 				"manageProfiles": "መገለጫዎችን አስተዳድር",
 				"menuDescription": "ለፈጣን ማውረድ፣ ለብዙ URL-ዎች እና ለአጫዋች ዝርዝሮች ንቁውን መገለጫ ቀይር።",
 				"menuTitle": "መገለጫ ቀይር",
+				"modified": "ተሻሽሏል",
 				"movableProfile": "ተንቀሳቃሽ መገለጫ",
 				"moveCancelled": "ማንቀሳቀስ ተሰርዟል። {{profileName}} ከ{{count}} ውስጥ በ{{position}}ኛ ቦታ ላይ ይቆያል።",
 				"moveDropped": "{{profileName}} ከ{{count}} ውስጥ በ{{position}}ኛ ቦታ ላይ ተጥሏል።",
@@ -1751,14 +2169,25 @@
 				"movePickedUp": "{{profileName}} ተነሳ። ከ{{count}} ውስጥ በ{{position}}ኛ ቦታ ላይ ነው።",
 				"newProfile": "አዲስ መገለጫ",
 				"outputMissing": "ይህ መገለጫ ያልተዘጋጀ አቃፊ ውስጥ ያስቀምጣል። በመገለጫው ውስጥ አቃፊ ይምረጡ፣ ወይም ወደ ነባሪው ይመልሱት።",
-				"panelDescription": "እንደገና ሊጠቀሙባቸው የሚችሉ የማውረድ ቅንብሮችን ይፍጠሩ፣ ይምረጡ፣ ያርትዑ ወይም ያስወግዱ።",
 				"panelTitle": "የማውረድ መገለጫዎች",
+				"pinAria": "{{profileName}}ን ወደ አገናኝ ማያ ገጽ ይሰኩ",
+				"pinnedFull": "የአገናኝ ማያ ገጽ በአንድ ጊዜ {{count}} ያሳያል። ተጨማሪ ይሰኩ እና ለነጻ ክፍተት ይጠብቃሉ።",
+				"previewOnUrl": "በአገናኝ ማያ ገጽ ላይ ቅድመ እይታ",
 				"remove": "አስወግድ",
-				"reorderHint": "መገለጫን ለማንቀሳቀስ ይጎትቱት። እያንዳንዱ መገለጫ መምረጫ ይህን ቅደም ተከተል ይከተላል።",
 				"reset": "ዳግም አስጀምር",
+				"resetOrder": "ቅደም ተከተል ዳግም አስጀምር",
 				"savesTo": "የሚቀመጥበት",
+				"searchLabel": "መገለጫዎችን ይፈልጉ",
+				"searchPlaceholder": "መገለጫዎችን፣ 4K፣ H.264 ይፈልጉ…",
+				"selected": "ተመርጧል",
 				"switchAria": "የማውረጃ መገለጫ ቀይር፦ {{profileName}}",
-				"switchTitle": "የማውረጃ መገለጫ ቀይር"
+				"switchTitle": "የማውረጃ መገለጫ ቀይር",
+				"unpinAria": "{{profileName}}ን ከአገናኝ ማያ ገጽ ይንቀሉ",
+				"urlSlot": "አገናኝ #{{index}}",
+				"use": "ተጠቀም",
+				"useGlobalFolder": "አለምአቀፍ አቃፊውን ተጠቀም",
+				"visible": "የሚታይ",
+				"visibleBadge": "{{visible}} የሚታይ • {{pinned}} ወደ አገናኝ ተሰክቷል"
 			},
 			"proxy": {
 				"clear": "አጽዳ",
@@ -1776,26 +2205,6 @@
 			"reports": {
 				"toggle": "ስም-አልባ ምልክትና የማዋቀር ሪፖርቶችን መላክ",
 				"toggleDescription": "ክትትል የለም። በቀን አንድ ጊዜ ስም-አልባ ምልክት የመተግበሪያውን ስሪት፣ የመጫኛ ቻናል፣ OS፣ ቋንቋ፣ ሀገር እና Creelbox ከተጫነ ወዲህ በግምት ምን ያህል ጊዜ እንደሆነ ይልካል፤ ንቁና አዲስ ተጠቃሚዎችን ለመቁጠር። Creelbox የማውረጃ ሞተሩን ወይም የሚዲያ መሣሪያዎችን ሲያዋቅር ወይም ሲያዘምን፣ ስኬታማ መሆን አለመሆኑንና በግምት ምን ያህል ጊዜ እንደወሰደ ያሳውቃል። ምንም መታወቂያ፣ URL፣ የቪዲዮ ርዕሶች ወይም የፋይል ስሞች የሉም።"
-			},
-			"settings": {
-				"behaviorDescription": "ከመገለጫዎች ጋር የሙመና ዳውንሎዶችን የሚጨብጥ ዓለም አቀሚ ባህሪ.",
-				"behaviorHeading": "የዳውንሎድ ባህሪ",
-				"inputHeading": "ግብዓት"
-			},
-			"style": {
-				"aurora": {
-					"description": "በሚንቀሳቀስ ሰማይ ላይ የመስታወት ፓነሎች። የግራፊክስ ማፍጠኛ ያስፈልጋል።",
-					"label": "Aurora"
-				},
-				"minimal": {
-					"description": "ጠንካራና ጸጥ ያሉ ገጽታዎች። በማንኛውም ኮምፒውተር ላይ ቀላል ሆኖ ይሰራል።",
-					"label": "ቀላል"
-				},
-				"modeDescription": "ሁለቱም ዘይቤዎች በብርሃን እና በጨለማ ይገኛሉ።",
-				"modeLabel": "ዘይቤ",
-				"panelDescription": "Creelbox እንዴት እንደሚታይ። በግርጌው ውስጥ በብርሃን እና በጨለማ መካከል ይቀያይሩ።",
-				"panelTitle": "ገጽታ",
-				"unavailableNotice": "{{style}} የግራፊክስ ማፍጠኛ ያስፈልገዋል፣ እሱ ግን አሁን አይገኝም። ስለዚህ Creelbox {{fallback}}ን እያሳየ ነው።"
 			},
 			"tabs": {
 				"profiles": "መገለጫዎች",

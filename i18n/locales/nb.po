@@ -11,21 +11,37 @@ msgctxt "about.button"
 msgid "About"
 msgstr "Om"
 
+msgctxt "about.forkNotice"
+msgid "Built on a GPLv3 project by Antonio Orionus. Independent of it, and not endorsed by its author."
+msgstr "Bygget på et GPLv3-prosjekt av Antonio Orionus. Uavhengig av det, og ikke støttet av opphavsmannen."
+
 msgctxt "about.githubLink"
 msgid "GitHub"
 msgstr "GitHub"
 
+msgctxt "about.headlineSubtitle"
+msgid "Downloader with a browser built in"
+msgstr "Nedlaster med innebygd nettleser"
+
 msgctxt "about.licenseLine"
-msgid "GPLv3 · by Antonio Orionus"
-msgstr "GPLv3 · av Antonio Orionus"
+msgid "GPLv3 · by Mohamed Fayis Elayodath"
+msgstr "GPLv3 · av Mohamed Fayis Elayodath"
+
+msgctxt "about.meta"
+msgid "Version {{version}} • Free & Open Source • Windows, macOS & Linux"
+msgstr "Versjon {{version}} • Gratis og åpen kildekode • Windows, macOS og Linux"
 
 msgctxt "about.openTitle"
 msgid "About Creelbox"
 msgstr "Om Creelbox"
 
+msgctxt "about.reportIssue"
+msgid "Report an issue"
+msgstr "Rapporter et problem"
+
 msgctxt "about.tagline"
-msgid "Fast, friendly downloader for YouTube and 2000+ other sites."
-msgstr "Rask og enkel nedlaster for YouTube og over 2000 andre nettsteder."
+msgid "Paste a link, or browse to it. YouTube and 2000+ other sites."
+msgstr "Lim inn en lenke, eller surf til den. YouTube og over 2000 andre nettsteder."
 
 msgctxt "about.thirdPartyNotices"
 msgid "View third-party notices"
@@ -70,14 +86,6 @@ msgstr "Logger"
 msgctxt "app.saveDiagnostics"
 msgid "Save diagnostics file"
 msgstr "Lagre diagnosefil"
-
-msgctxt "app.saveDiagnosticsDescription"
-msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
-msgstr "Samler loggene og appdetaljene dine i én fil i Nedlastinger, klar til å legges ved en GitHub-sak. Brukermappenavnet ditt fjernes, mens videolenker og tittel beholdes."
-
-msgctxt "app.styleHint"
-msgid "New: choose Aurora or Minimal here"
-msgstr "Nytt: velg Aurora eller Minimal her"
 
 msgctxt "app.theme"
 msgid "Theme"
@@ -177,38 +185,6 @@ msgctxt "dialogs.rendererCrashed.reload"
 msgid "Reload"
 msgstr "Last inn på nytt"
 
-msgctxt "donate.copied"
-msgid "Copied!"
-msgstr "Kopiert!"
-
-msgctxt "donate.copyAddress"
-msgid "Copy address"
-msgstr "Kopier adresse"
-
-msgctxt "donate.description"
-msgid "Creelbox is free and open-source, with no ads or paid tier. Donations are optional and buy no influence over the roadmap."
-msgstr "Creelbox er gratis og åpen kildekode, uten reklame eller betalt nivå. Donasjoner er frivillige og gir ingen innflytelse over veikartet."
-
-msgctxt "donate.footerLabel"
-msgid "Donate"
-msgstr "Doner"
-
-msgctxt "donate.footerTooltip"
-msgid "Support Creelbox"
-msgstr "Støtt Creelbox"
-
-msgctxt "donate.qrAlt"
-msgid "{{coin}} donation address QR code"
-msgstr "QR-kode for {{coin}}-donasjonsadressen"
-
-msgctxt "donate.title"
-msgid "Support Creelbox"
-msgstr "Støtt Creelbox"
-
-msgctxt "donate.warning"
-msgid "Crypto payments are irreversible. Send only on the network shown, and compare the whole address."
-msgstr "Kryptobetalinger kan ikke reverseres. Send bare på nettverket som vises, og sammenlign hele adressen."
-
 msgctxt "errors.noSubtitlesIn"
 msgid "This video has no subtitles in {{languages}}."
 msgstr "Denne videoen har ingen undertekster på {{languages}}."
@@ -244,6 +220,10 @@ msgstr "Nettstedet blokkerer forespørsler fra denne tilkoblingen. Prøv igjen s
 msgctxt "errors.ytdlp.loginRequired"
 msgid "This video needs a signed-in account."
 msgstr "Denne videoen krever en pålogget konto."
+
+msgctxt "errors.ytdlp.mediaUrlRefused"
+msgid "The site refused the media link after reading the page, which usually means the link expired or the extractor is out of date. Retry to fetch a fresh one; if it keeps failing, update yt-dlp in Settings."
+msgstr "Nettstedet avviste medielenken etter å ha lest siden, noe som vanligvis betyr at lenken har utløpt eller at ekstraktoren er utdatert. Prøv på nytt for å hente en ny; hvis det fortsetter å feile, oppdater yt-dlp i Innstillinger."
 
 msgctxt "errors.ytdlp.missingDependency"
 msgid "Creelbox could not find FFmpeg or FFprobe. Run setup again or set an FFmpeg location, then retry the download."
@@ -313,6 +293,50 @@ msgctxt "explore.error.retry"
 msgid "Retry"
 msgstr "Prøv på nytt"
 
+msgctxt "explore.home.body"
+msgid "Browse ad-free inside Creelbox. Right-click any video, playlist or Short to pull it with your active profile."
+msgstr "Surf reklamefritt inne i Creelbox. Høyreklikk på en video, spilleliste eller Short for å hente den med den aktive profilen din."
+
+msgctxt "explore.home.dial.archive"
+msgid "Films, concerts and talks"
+msgstr "Filmer, konserter og foredrag"
+
+msgctxt "explore.home.dial.bandcamp"
+msgid "Full albums and FLAC"
+msgstr "Hele album og FLAC"
+
+msgctxt "explore.home.dial.dailymotion"
+msgid "HD broadcast streams"
+msgstr "HD-kringkastingsstrømmer"
+
+msgctxt "explore.home.dial.reddit"
+msgid "Video with its audio merged"
+msgstr "Video med sammenslått lyd"
+
+msgctxt "explore.home.dial.soundcloud"
+msgid "Sets, mixes and lossless"
+msgstr "Sett, mikser og tapsfri lyd"
+
+msgctxt "explore.home.dial.twitch"
+msgid "Past broadcasts and clips"
+msgstr "Tidligere sendinger og klipp"
+
+msgctxt "explore.home.dial.vimeo"
+msgid "4K ProRes and cinema"
+msgstr "4K ProRes og kino"
+
+msgctxt "explore.home.dial.youtube"
+msgid "Videos, Shorts and mixes"
+msgstr "Videoer, Shorts og mikser"
+
+msgctxt "explore.home.titleAccent"
+msgid "2,000+ supported sites"
+msgstr "over 2000 støttede nettsteder"
+
+msgctxt "explore.home.titleLead"
+msgid "Explore"
+msgstr "Utforsk"
+
 msgctxt "explore.linkCallout.body"
 msgid "Right-click any video, playlist or channel link on the page to download it with your active profile, pick another profile, or open the step-by-step flow."
 msgstr "Høyreklikk på en video-, spilleliste- eller kanallenke på siden for å laste den ned med den aktive profilen, velge en annen profil eller åpne trinn-for-trinn-flyten."
@@ -344,6 +368,10 @@ msgstr "Last ned opplastingene i bakgrunnen"
 msgctxt "explore.linkMenu.background.watchLater"
 msgid "Download Watch later in the background"
 msgstr "Last ned Se senere i bakgrunnen"
+
+msgctxt "explore.linkMenu.chooseFromList"
+msgid "Choose what to download…"
+msgstr "Velg hva som skal lastes ned …"
 
 msgctxt "explore.linkMenu.copyLink"
 msgid "Copy link"
@@ -437,10 +465,6 @@ msgctxt "explore.nudge.useExplore"
 msgid "Use Explore sign-in"
 msgstr "Bruk Utforsk-pålogging"
 
-msgctxt "explore.settings.description"
-msgid "Browse YouTube or any other site inside Creelbox, and sign in for videos that need an account."
-msgstr "Surf på YouTube eller et annet nettsted i Creelbox, og logg på for videoer som krever en konto."
-
 msgctxt "explore.settings.idleUnload"
 msgid "Free memory while away"
 msgstr "Frigjør minne når du er borte"
@@ -485,13 +509,87 @@ msgctxt "explore.settings.signOutDescription"
 msgid "Clears your sign-ins and browsing data in Explore, on every site."
 msgstr "Tømmer påloggingene og nettleserdataene dine i Utforsk, på alle nettsteder."
 
-msgctxt "explore.settings.title"
-msgid "Explore"
-msgstr "Utforsk"
+msgctxt "explore.sniffer.activeProfile"
+msgid "Active profile"
+msgstr "Aktiv profil"
+
+#. Plural form "one" for nb: used for counts like 1.
+msgctxt "explore.sniffer.detected_one"
+msgid "{{count}} detected"
+msgstr "{{count}} oppdaget"
+
+#. Plural form "other" for nb: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.sniffer.detected_other"
+msgid "{{count}} detected"
+msgstr "{{count}} oppdaget"
+
+msgctxt "explore.sniffer.empty"
+msgid "Nothing playable found on this page."
+msgstr "Fant ingenting som kan spilles av på denne siden."
+
+msgctxt "explore.sniffer.failed"
+msgid "Could not read this page."
+msgstr "Kunne ikke lese denne siden."
+
+#. Plural form "one" for nb: used for counts like 1.
+msgctxt "explore.sniffer.found_one"
+msgid "{{count}} playable stream on this page"
+msgstr "{{count}} spillbar strøm på denne siden"
+
+#. Plural form "other" for nb: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.sniffer.found_other"
+msgid "{{count}} playable streams on this page"
+msgstr "{{count}} spillbare strømmer på denne siden"
+
+msgctxt "explore.sniffer.open"
+msgid "Streams on this page"
+msgstr "Strømmer på denne siden"
+
+msgctxt "explore.sniffer.pickSome"
+msgid "Pick a stream above"
+msgstr "Velg en strøm ovenfor"
+
+msgctxt "explore.sniffer.pullOne"
+msgid "Download {{title}}"
+msgstr "Last ned {{title}}"
+
+#. Plural form "one" for nb: used for counts like 1.
+msgctxt "explore.sniffer.pullSelected_one"
+msgid "Download {{count}} selected"
+msgstr "Last ned {{count}} valgt"
+
+#. Plural form "other" for nb: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.sniffer.pullSelected_other"
+msgid "Download {{count}} selected"
+msgstr "Last ned {{count}} valgte"
+
+msgctxt "explore.sniffer.reading"
+msgid "Reading the page…"
+msgstr "Leser siden …"
+
+msgctxt "explore.sniffer.title"
+msgid "Detected on page"
+msgstr "Oppdaget på siden"
 
 msgctxt "explore.tabLabel"
 msgid "Explore"
 msgstr "Utforsk"
+
+msgctxt "explore.tabs.aria"
+msgid "Open pages"
+msgstr "Åpne sider"
+
+msgctxt "explore.tabs.close"
+msgid "Close this page"
+msgstr "Lukk denne siden"
+
+msgctxt "explore.tabs.open"
+msgid "New page"
+msgstr "Ny side"
+
+msgctxt "explore.tabs.untitled"
+msgid "New page"
+msgstr "Ny side"
 
 msgctxt "explore.toolbar.adBlock.accountNote"
 msgid "YouTube may push back on ad blockers for signed-in accounts."
@@ -500,6 +598,16 @@ msgstr "YouTube kan motarbeide annonseblokkere for påloggede kontoer."
 msgctxt "explore.toolbar.adBlock.aria"
 msgid "Ad blocker"
 msgstr "Annonseblokkerer"
+
+#. Plural form "one" for nb: used for counts like 1.
+msgctxt "explore.toolbar.adBlock.blocked_one"
+msgid "{{count}} request blocked on this page"
+msgstr "{{count}} forespørsel blokkert på denne siden"
+
+#. Plural form "other" for nb: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.toolbar.adBlock.blocked_other"
+msgid "{{count}} requests blocked on this page"
+msgstr "{{count}} forespørsler blokkert på denne siden"
 
 msgctxt "explore.toolbar.adBlock.off"
 msgid "Ad blocker: off — click to turn on"
@@ -529,6 +637,14 @@ msgctxt "explore.toolbar.aria"
 msgid "Explore browser controls"
 msgstr "Nettleserkontroller for Utforsk"
 
+msgctxt "explore.toolbar.autoDownload.aria"
+msgid "Auto-download copied links"
+msgstr "Last ned kopierte lenker automatisk"
+
+msgctxt "explore.toolbar.autoDownload.hint"
+msgid "Auto-download copied links with {{profileName}}"
+msgstr "Last ned kopierte lenker automatisk med {{profileName}}"
+
 msgctxt "explore.toolbar.back"
 msgid "Back"
 msgstr "Tilbake"
@@ -545,6 +661,14 @@ msgctxt "explore.toolbar.downloadWithProfile"
 msgid "Download · {{profileName}}"
 msgstr "Last ned · {{profileName}}"
 
+msgctxt "explore.toolbar.focus"
+msgid "Cinema focus"
+msgstr "Kinofokus"
+
+msgctxt "explore.toolbar.focusExit"
+msgid "Leave cinema focus"
+msgstr "Forlat kinofokus"
+
 msgctxt "explore.toolbar.forward"
 msgid "Forward"
 msgstr "Frem"
@@ -558,12 +682,16 @@ msgid "Open a video, playlist, or channel to download it"
 msgstr "Åpne en video, spilleliste eller kanal for å laste den ned"
 
 msgctxt "explore.toolbar.home"
-msgid "YouTube home"
-msgstr "YouTube-startside"
+msgid "Explore home"
+msgstr "Utforsk-startside"
 
 msgctxt "explore.toolbar.interactiveHint"
 msgid "Interactive Download: choose format, subtitles and more…"
 msgstr "Interaktiv nedlasting: velg format, undertekster og mer …"
+
+msgctxt "explore.toolbar.mute"
+msgid "Mute this page"
+msgstr "Demp denne siden"
 
 msgctxt "explore.toolbar.refusedHint"
 msgid "Explore can't open that address."
@@ -572,6 +700,18 @@ msgstr "Utforsk kan ikke åpne den adressen."
 msgctxt "explore.toolbar.reload"
 msgid "Reload"
 msgstr "Last inn på nytt"
+
+msgctxt "explore.toolbar.scheme.insecure"
+msgid "Not encrypted"
+msgstr "Ikke kryptert"
+
+msgctxt "explore.toolbar.scheme.none"
+msgid "No page loaded"
+msgstr "Ingen side lastet inn"
+
+msgctxt "explore.toolbar.scheme.secure"
+msgid "Encrypted connection"
+msgstr "Kryptert tilkobling"
 
 msgctxt "explore.toolbar.searchTooLong"
 msgid "That search is too long."
@@ -584,6 +724,10 @@ msgstr "Denne videoen"
 msgctxt "explore.toolbar.thisVideoHint"
 msgid "Download just this video with {{profileName}}"
 msgstr "Last ned bare denne videoen med {{profileName}}"
+
+msgctxt "explore.toolbar.unmute"
+msgid "Unmute this page"
+msgstr "Opphev demping på denne siden"
 
 msgctxt "explore.toolbar.zoom.hint"
 msgid "Page zoom: {{percent}}%"
@@ -790,6 +934,10 @@ msgstr "Denne mappen ligger for dypt for systemet ditt. Nedlastingen kan fortsat
 msgctxt "notifications.filenameTemplateCannotFit"
 msgid "This video's name can't fit every part of your template, so the default name was used."
 msgstr "Navnet på denne videoen får ikke plass til alle delene av malen din, så standardnavnet ble brukt."
+
+msgctxt "notifications.folderPickerFailed"
+msgid "Could not open the folder picker."
+msgstr "Kunne ikke åpne mappevelgeren."
 
 msgctxt "notifications.folderSelectFailed"
 msgid "Could not open the folder picker."
@@ -1093,6 +1241,10 @@ msgctxt "playlistPresets.videoFormatDesc.mp4"
 msgid "Prefer H.264 video + AAC audio in MP4 when possible"
 msgstr "Foretrekk H.264-video + AAC-lyd i MP4 når det er mulig"
 
+msgctxt "queue.addUrl"
+msgid "Add URL"
+msgstr "Legg til URL"
+
 msgctxt "queue.artifact.companion"
 msgid "Companion"
 msgstr "Tilleggsfil"
@@ -1136,8 +1288,8 @@ msgid "Remove each download from the list a few seconds after it finishes. Files
 msgstr "Fjern hver nedlasting fra listen noen sekunder etter at den er ferdig. Filene blir liggende i mappen din."
 
 msgctxt "queue.autoRemoveCompleted.label"
-msgid "Auto-clear done"
-msgstr "Tøm ferdige automatisk"
+msgid "Auto-clear"
+msgstr "Tøm automatisk"
 
 msgctxt "queue.cancelAllTitle"
 msgid "Cancel all active and pending downloads"
@@ -1239,6 +1391,10 @@ msgctxt "queue.empty"
 msgid "Queued downloads will appear here"
 msgstr "Nedlastinger i køen vises her"
 
+msgctxt "queue.emptyDescription"
+msgid "Downloads you start from the URL box, from Explore, or with the global hotkey land here."
+msgstr "Nedlastinger du starter fra URL-feltet, fra Utforsk eller med den globale hurtigtasten havner her."
+
 msgctxt "queue.filterAll"
 msgid "All"
 msgstr "Alle"
@@ -1247,13 +1403,177 @@ msgctxt "queue.filtersLabel"
 msgid "Queue status filters"
 msgstr "Statusfiltre for køen"
 
+msgctxt "queue.find.allSites"
+msgid "All sites"
+msgstr "Alle nettsteder"
+
+msgctxt "queue.find.clear"
+msgid "Clear"
+msgstr "Tøm"
+
+msgctxt "queue.find.media.all"
+msgid "All types"
+msgstr "Alle typer"
+
+msgctxt "queue.find.media.audio"
+msgid "Audio only"
+msgstr "Bare lyd"
+
+msgctxt "queue.find.media.subtitles"
+msgid "Subtitles"
+msgstr "Undertekster"
+
+msgctxt "queue.find.media.video"
+msgid "Video"
+msgstr "Video"
+
+msgctxt "queue.find.mediaLabel"
+msgid "Filter by what it saves"
+msgstr "Filtrer etter hva som lagres"
+
+msgctxt "queue.find.noMatches"
+msgid "No downloads match your filters"
+msgstr "Ingen nedlastinger samsvarer med filtrene dine"
+
+msgctxt "queue.find.noMatchesDescription"
+msgid "Try clearing the search or switching back to All."
+msgstr "Prøv å tømme søket eller bytte tilbake til Alle."
+
+msgctxt "queue.find.placeholder"
+msgid "Search title, URL, format…"
+msgstr "Søk etter tittel, URL, format …"
+
+msgctxt "queue.find.reset"
+msgid "Reset filters"
+msgstr "Tilbakestill filtre"
+
+msgctxt "queue.find.siteLabel"
+msgid "Filter by site"
+msgstr "Filtrer etter nettsted"
+
 msgctxt "queue.globalActionsLabel"
 msgid "All items"
 msgstr "Alle elementer"
 
-msgctxt "queue.header"
-msgid "Downloads"
-msgstr "Nedlastinger"
+msgctxt "queue.inspector.added"
+msgid "Added"
+msgstr "Lagt til"
+
+msgctxt "queue.inspector.copied"
+msgid "Copied"
+msgstr "Kopiert"
+
+msgctxt "queue.inspector.copyLink"
+msgid "Copy link"
+msgstr "Kopier lenke"
+
+msgctxt "queue.inspector.copyLogs"
+msgid "Copy diagnostic log"
+msgstr "Kopier diagnoselogg"
+
+msgctxt "queue.inspector.details"
+msgid "Details"
+msgstr "Detaljer"
+
+msgctxt "queue.inspector.emptyDescription"
+msgid "Pick a row to see where it came from, what it is saving and which files it made."
+msgstr "Velg en rad for å se hvor den kom fra, hva den lagrer og hvilke filer den opprettet."
+
+msgctxt "queue.inspector.emptyTitle"
+msgid "Nothing selected"
+msgstr "Ingenting valgt"
+
+msgctxt "queue.inspector.errorTitle"
+msgid "Couldn't complete transfer"
+msgstr "Kunne ikke fullføre overføringen"
+
+msgctxt "queue.inspector.files"
+msgid "Files ({{count}})"
+msgstr "Filer ({{count}})"
+
+msgctxt "queue.inspector.finished"
+msgid "Finished"
+msgstr "Fullført"
+
+msgctxt "queue.inspector.format"
+msgid "Format"
+msgstr "Format"
+
+msgctxt "queue.inspector.inspectLogs"
+msgid "Inspect logs"
+msgstr "Se gjennom logger"
+
+msgctxt "queue.inspector.label"
+msgid "Download details"
+msgstr "Nedlastingsdetaljer"
+
+msgctxt "queue.inspector.logs"
+msgid "Logs"
+msgstr "Logger"
+
+msgctxt "queue.inspector.missing"
+msgid "Missing"
+msgstr "Mangler"
+
+msgctxt "queue.inspector.noFiles"
+msgid "No files yet."
+msgstr "Ingen filer ennå."
+
+msgctxt "queue.inspector.noLogs"
+msgid "Nothing yet. A log covers the run you are in; it is not kept across restarts."
+msgstr "Ingenting ennå. En logg dekker økten du er i; den beholdes ikke på tvers av omstarter."
+
+msgctxt "queue.inspector.notSet"
+msgid "Not set"
+msgstr "Ikke angitt"
+
+msgctxt "queue.inspector.off"
+msgid "Off"
+msgstr "Av"
+
+msgctxt "queue.inspector.openFolder"
+msgid "Open"
+msgstr "Åpne"
+
+msgctxt "queue.inspector.progress"
+msgid "Progress"
+msgstr "Fremdrift"
+
+msgctxt "queue.inspector.remove"
+msgid "Remove"
+msgstr "Fjern"
+
+msgctxt "queue.inspector.retryNow"
+msgid "Retry Now"
+msgstr "Prøv på nytt nå"
+
+msgctxt "queue.inspector.savingTo"
+msgid "Saving to"
+msgstr "Lagrer i"
+
+msgctxt "queue.inspector.source"
+msgid "Source"
+msgstr "Kilde"
+
+msgctxt "queue.inspector.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "queue.inspector.state"
+msgid "State"
+msgstr "Tilstand"
+
+msgctxt "queue.inspector.subtitles"
+msgid "Subtitles"
+msgstr "Undertekster"
+
+msgctxt "queue.inspector.unknown"
+msgid "Unknown"
+msgstr "Ukjent"
+
+msgctxt "queue.inspectorToggle"
+msgid "Show or hide the details panel"
+msgstr "Vis eller skjul detaljpanelet"
 
 msgctxt "queue.item.audioKept"
 msgid "Sound not removed"
@@ -1275,6 +1595,10 @@ msgctxt "queue.item.openDestinationFolder"
 msgid "Open destination folder"
 msgstr "Åpne målmappen"
 
+msgctxt "queue.item.openDestinationFolderShort"
+msgid "Reveal"
+msgstr "Vis"
+
 msgctxt "queue.item.pause"
 msgid "Pause"
 msgstr "Sett på pause"
@@ -1286,6 +1610,10 @@ msgstr "Bare ventende"
 msgctxt "queue.item.pullNow"
 msgid "Pull now — skip the queue"
 msgstr "Hent nå – hopp over køen"
+
+msgctxt "queue.item.pullNowShort"
+msgid "Prioritize"
+msgstr "Prioriter"
 
 msgctxt "queue.item.qualityLimited"
 msgid "Limited to {{height}}p"
@@ -1367,6 +1695,10 @@ msgctxt "queue.item.waitingHint"
 msgid "{{site}} is rate-limiting this connection. Creelbox fetches this link's details after {{time}}, so the limit can clear."
 msgstr "{{site}} begrenser antall forespørsler fra denne tilkoblingen. Creelbox henter detaljene om denne lenken etter {{time}}, slik at begrensningen kan oppheves."
 
+msgctxt "queue.item.waitingHintDownload"
+msgid "{{site}} is rate-limiting this connection. Creelbox starts no download from {{site}} before {{time}}, so the limit can clear."
+msgstr "{{site}} begrenser antall forespørsler fra denne tilkoblingen. Creelbox starter ingen nedlasting fra {{site}} før {{time}}, slik at begrensningen kan oppheves."
+
 msgctxt "queue.listOffer.dismiss"
 msgid "Dismiss"
 msgstr "Avvis"
@@ -1423,6 +1755,10 @@ msgctxt "queue.listOffer.hint"
 msgid "Adds the list as its own row. This video is left out."
 msgstr "Legger listen til som en egen rad. Denne videoen utelates."
 
+msgctxt "queue.pauseAll"
+msgid "Pause All"
+msgstr "Sett alle på pause"
+
 msgctxt "queue.pauseAllTitle"
 msgid "Pause every active download and stop new ones from starting"
 msgstr "Sett alle aktive nedlastinger på pause og hindre at nye starter"
@@ -1430,6 +1766,38 @@ msgstr "Sett alle aktive nedlastinger på pause og hindre at nye starter"
 msgctxt "queue.pausedBanner"
 msgid "The queue is paused — waiting items won't start until you resume it"
 msgstr "Køen er satt på pause – ventende elementer starter ikke før du fortsetter den"
+
+msgctxt "queue.quickAdd.cancel"
+msgid "Cancel"
+msgstr "Avbryt"
+
+msgctxt "queue.quickAdd.confirm"
+msgid "Add to queue"
+msgstr "Legg i køen"
+
+msgctxt "queue.quickAdd.description"
+msgid "Downloads it with the profile in force. The URL screen is where a download is set up in full."
+msgstr "Laster den ned med gjeldende profil. På URL-skjermen kan du sette opp en nedlasting i detalj."
+
+msgctxt "queue.quickAdd.placeholder"
+msgid "https://www.youtube.com/watch?v=…"
+msgstr "https://www.youtube.com/watch?v=…"
+
+msgctxt "queue.quickAdd.profileLabel"
+msgid "Downloads with"
+msgstr "Laster ned med"
+
+msgctxt "queue.quickAdd.title"
+msgid "Add a link to the queue"
+msgstr "Legg til en lenke i køen"
+
+msgctxt "queue.quickAdd.urlLabel"
+msgid "Link"
+msgstr "Lenke"
+
+msgctxt "queue.resumeAll"
+msgid "Resume All"
+msgstr "Fortsett alle"
 
 msgctxt "queue.resumeAllTitle"
 msgid "Resume paused downloads and let the queue keep going"
@@ -1439,17 +1807,105 @@ msgctxt "queue.resumeQueueAction"
 msgid "Resume queue"
 msgstr "Fortsett køen"
 
-msgctxt "queue.selectedActionsLabel"
-msgid "Selected items"
-msgstr "Valgte elementer"
+#. Plural form "one" for nb: used for counts like 1.
+msgctxt "queue.retryFailed_one"
+msgid "Retry Failed ({{count}})"
+msgstr "Prøv mislykket på nytt ({{count}})"
 
-msgctxt "queue.selectionSummary"
-msgid "{{selected}} selected · {{total}} total"
-msgstr "{{selected}} valgt · {{total}} totalt"
+#. Plural form "other" for nb: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "queue.retryFailed_other"
+msgid "Retry Failed ({{count}})"
+msgstr "Prøv mislykkede på nytt ({{count}})"
+
+msgctxt "queue.select.all"
+msgid "Select every download shown"
+msgstr "Velg alle viste nedlastinger"
+
+msgctxt "queue.select.clear"
+msgid "Clear"
+msgstr "Tøm"
+
+#. Plural form "one" for nb: used for counts like 1.
+msgctxt "queue.select.count_one"
+msgid "{{count}} selected"
+msgstr "{{count}} valgt"
+
+#. Plural form "other" for nb: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "queue.select.count_other"
+msgid "{{count}} selected"
+msgstr "{{count}} valgt"
+
+msgctxt "queue.select.row"
+msgid "Select {{title}}"
+msgstr "Velg {{title}}"
+
+msgctxt "queue.sort.addedDesc"
+msgid "Newest first"
+msgstr "Nyeste først"
+
+msgctxt "queue.sort.label"
+msgid "Sort the queue"
+msgstr "Sorter køen"
+
+msgctxt "queue.sort.progressDesc"
+msgid "Progress"
+msgstr "Fremdrift"
+
+msgctxt "queue.sort.sizeDesc"
+msgid "Largest size"
+msgstr "Største størrelse"
+
+msgctxt "queue.sort.statusAsc"
+msgid "Status"
+msgstr "Status"
+
+msgctxt "queue.sort.titleAsc"
+msgid "Title A–Z"
+msgstr "Tittel A–Å"
+
+msgctxt "queue.statusGroup.active"
+msgid "Active"
+msgstr "Aktive"
+
+msgctxt "queue.statusGroup.all"
+msgid "All"
+msgstr "Alle"
+
+msgctxt "queue.statusGroup.done"
+msgid "Completed"
+msgstr "Fullførte"
+
+msgctxt "queue.statusGroup.error"
+msgid "Error"
+msgstr "Feil"
+
+msgctxt "queue.statusGroup.paused"
+msgid "Paused"
+msgstr "På pause"
+
+msgctxt "queue.statusStrip.build"
+msgid "Creelbox {{version}}"
+msgstr "Creelbox {{version}}"
+
+msgctxt "queue.statusStrip.profile"
+msgid "Profile: {{name}}"
+msgstr "Profil: {{name}}"
+
+msgctxt "queue.statusStrip.switchProfile"
+msgid "Change the profile in force: {{name}}"
+msgstr "Bytt gjeldende profil: {{name}}"
+
+msgctxt "queue.summaryBar"
+msgid "{{active}} active • {{paused}} paused • {{done}} completed • {{error}} errors"
+msgstr "{{active}} aktive • {{paused}} på pause • {{done}} fullførte • {{error}} feil"
 
 msgctxt "queue.tabLabel"
 msgid "Downloads"
 msgstr "Nedlastinger"
+
+msgctxt "queue.table.actions"
+msgid "Actions"
+msgstr "Handlinger"
 
 msgctxt "queue.table.added"
 msgid "Added"
@@ -1543,6 +1999,28 @@ msgctxt "queue.tabTip"
 msgid "Downloads live in the Downloads tab now — open it anytime to track progress."
 msgstr "Nedlastinger finner du nå i fanen Nedlastinger – åpne den når som helst for å følge fremdriften."
 
+#. Plural form "one" for nb: used for counts like 1.
+msgctxt "queue.totalCount_one"
+msgid "{{count}} total"
+msgstr "{{count}} totalt"
+
+#. Plural form "other" for nb: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "queue.totalCount_other"
+msgid "{{count}} total"
+msgstr "{{count}} totalt"
+
+msgctxt "queue.view.cards"
+msgid "Show as cards"
+msgstr "Vis som kort"
+
+msgctxt "queue.view.label"
+msgid "How downloads are shown"
+msgstr "Hvordan nedlastinger vises"
+
+msgctxt "queue.view.table"
+msgid "Show as a table"
+msgstr "Vis som tabell"
+
 msgctxt "releaseNotes.continue"
 msgid "Continue"
 msgstr "Fortsett"
@@ -1614,6 +2092,14 @@ msgstr "Sjekk internettforbindelsen, og prøv igjen."
 msgctxt "repair.causes.downloadFailed.title"
 msgid "Couldn't download what Creelbox needs"
 msgstr "Kunne ikke laste ned det Creelbox trenger"
+
+msgctxt "repair.causes.downloadStalled.body"
+msgid "Your connection to the download server is too slow or keeps dropping. Try again."
+msgstr "Tilkoblingen til nedlastingsserveren er for treg eller faller stadig ut. Prøv på nytt."
+
+msgctxt "repair.causes.downloadStalled.title"
+msgid "The download stopped moving"
+msgstr "Nedlastingen sluttet å bevege seg"
 
 msgctxt "repair.causes.extractFailed.body"
 msgid "Try again to download it fresh."
@@ -1722,10 +2208,6 @@ msgstr "Oppsettet stoppet"
 msgctxt "repair.title"
 msgid "Setup needs your help"
 msgstr "Oppsettet trenger hjelp"
-
-msgctxt "selectionOrder.editorTitle"
-msgid "How this profile picks"
-msgstr "Slik velger denne profilen"
 
 msgctxt "selectionOrder.rank.aacFileType.label"
 msgid "AAC audio"
@@ -1918,6 +2400,316 @@ msgstr "Hvorfor denne?"
 msgctxt "selectionOrder.whyTitle"
 msgid "Why the profile picked this"
 msgstr "Hvorfor profilen valgte dette"
+
+msgctxt "settings.appearance.aboutDesc"
+msgid "Version and licence, sharing, and telling us what is wrong."
+msgstr "Versjon og lisens, deling og å fortelle oss hva som er galt."
+
+msgctxt "settings.appearance.language"
+msgid "Language"
+msgstr "Språk"
+
+msgctxt "settings.appearance.languageDesc"
+msgid "Creelbox speaks fifty."
+msgstr "Creelbox snakker femti språk."
+
+msgctxt "settings.appearance.theme"
+msgid "Theme"
+msgstr "Tema"
+
+msgctxt "settings.appearance.themeCycleSub"
+msgid "The rail button cycles the same setting"
+msgstr "Knappen i sidestolpen veksler den samme innstillingen"
+
+msgctxt "settings.appearance.themeDarkSub"
+msgid "Creelbox dark ink"
+msgstr "Creelbox mørkt blekk"
+
+msgctxt "settings.appearance.themeDesc"
+msgid "Follow the system, or pick light or dark. The rail button cycles the same setting."
+msgstr "Følg systemet, eller velg lyst eller mørkt. Knappen i sidestolpen veksler den samme innstillingen."
+
+msgctxt "settings.appearance.themeLightSub"
+msgid "Clean mint & white"
+msgstr "Ren mint og hvitt"
+
+msgctxt "settings.appearance.themeSystemSub"
+msgid "Follow OS appearance"
+msgstr "Følg OS-utseendet"
+
+msgctxt "settings.appearance.zoom"
+msgid "Interface size"
+msgstr "Grensesnittstørrelse"
+
+msgctxt "settings.appearance.zoomDesc"
+msgid "Scales every screen."
+msgstr "Skalerer hver skjerm."
+
+msgctxt "settings.autoSaved"
+msgid "Auto-saved"
+msgstr "Lagret automatisk"
+
+msgctxt "settings.behavior.reportsFootnote"
+msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
+msgstr "Samler loggene og appdetaljene dine i én fil i Nedlastinger, klar til å legges ved en GitHub-sak. Brukermappenavnet ditt fjernes, mens videolenker og titler beholdes."
+
+msgctxt "settings.files.resetDefault"
+msgid "Reset default"
+msgstr "Tilbakestill til standard"
+
+msgctxt "settings.groups.about"
+msgid "About Creelbox"
+msgstr "Om Creelbox"
+
+msgctxt "settings.groups.appearance"
+msgid "Appearance"
+msgstr "Utseende"
+
+msgctxt "settings.groups.atOnce"
+msgid "At the same time"
+msgstr "Samtidig"
+
+msgctxt "settings.groups.connection"
+msgid "Connection"
+msgstr "Tilkobling"
+
+msgctxt "settings.groups.cookies"
+msgid "Cookies"
+msgstr "Informasjonskapsler"
+
+msgctxt "settings.groups.explore"
+msgid "Explore"
+msgstr "Utforsk"
+
+msgctxt "settings.groups.failures"
+msgid "When something goes wrong"
+msgstr "Når noe går galt"
+
+msgctxt "settings.groups.files"
+msgid "Names and folders"
+msgstr "Navn og mapper"
+
+msgctxt "settings.groups.media"
+msgid "Media preferences"
+msgstr "Mediepreferanser"
+
+msgctxt "settings.groups.pacing"
+msgid "Pacing"
+msgstr "Tempo"
+
+msgctxt "settings.groups.playlists"
+msgid "Playlists"
+msgstr "Spillelister"
+
+msgctxt "settings.groups.shortcut"
+msgid "Shortcut"
+msgstr "Snarvei"
+
+msgctxt "settings.groups.speed"
+msgid "Speed"
+msgstr "Hastighet"
+
+msgctxt "settings.groups.whileRunning"
+msgid "While it runs"
+msgstr "Mens den kjører"
+
+msgctxt "settings.nav.about"
+msgid "About"
+msgstr "Om"
+
+msgctxt "settings.nav.appearance"
+msgid "Appearance"
+msgstr "Utseende"
+
+msgctxt "settings.nav.behavior"
+msgid "Behaviour"
+msgstr "Atferd"
+
+msgctxt "settings.nav.cookies"
+msgid "Cookies"
+msgstr "Informasjonskapsler"
+
+msgctxt "settings.nav.downloads"
+msgid "Downloads"
+msgstr "Nedlastinger"
+
+msgctxt "settings.nav.explore"
+msgid "Explore"
+msgstr "Utforsk"
+
+msgctxt "settings.nav.files"
+msgid "Files and folders"
+msgstr "Filer og mapper"
+
+msgctxt "settings.nav.heading"
+msgid "Settings"
+msgstr "Innstillinger"
+
+msgctxt "settings.nav.label"
+msgid "Settings sections"
+msgstr "Innstillingsseksjoner"
+
+msgctxt "settings.nav.network"
+msgid "Network"
+msgstr "Nettverk"
+
+msgctxt "settings.nav.playlists"
+msgid "Playlists"
+msgstr "Spillelister"
+
+msgctxt "settings.nav.profiles"
+msgid "Profiles"
+msgstr "Profiler"
+
+msgctxt "settings.navGroup.browser"
+msgid "Browser & Auth"
+msgstr "Nettleser og innlogging"
+
+msgctxt "settings.navGroup.engine"
+msgid "Engine & Network"
+msgstr "Motor og nettverk"
+
+msgctxt "settings.navGroup.general"
+msgid "General"
+msgstr "Generelt"
+
+msgctxt "settings.navGroup.system"
+msgid "System"
+msgstr "System"
+
+msgctxt "settings.navPill.all"
+msgid "All"
+msgstr "Alle"
+
+msgctxt "settings.navPill.hidden"
+msgid "Hidden"
+msgstr "Skjult"
+
+msgctxt "settings.navPill.off"
+msgid "Off"
+msgstr "Av"
+
+msgctxt "settings.network.pacingValuesSub"
+msgid "Values are in seconds"
+msgstr "Verdiene er i sekunder"
+
+msgctxt "settings.savedFlash"
+msgid "Saved ✓"
+msgstr "Lagret ✓"
+
+msgctxt "settings.search.clear"
+msgid "Clear"
+msgstr "Tøm"
+
+msgctxt "settings.search.empty"
+msgid "Nothing in settings matches “{{query}}”."
+msgstr "Ingenting i innstillingene samsvarer med «{{query}}»."
+
+msgctxt "settings.search.placeholder"
+msgid "Search settings… (Ctrl+F)"
+msgstr "Søk i innstillinger … (Ctrl+F)"
+
+#. Plural form "one" for nb: used for counts like 1.
+msgctxt "settings.search.resultsCount_one"
+msgid "Matched {{count}} section — edit directly below."
+msgstr "Traff {{count}} seksjon – rediger direkte nedenfor."
+
+#. Plural form "other" for nb: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "settings.search.resultsCount_other"
+msgid "Matched {{count}} sections — edit directly below."
+msgstr "Traff {{count}} seksjoner – rediger direkte nedenfor."
+
+msgctxt "settings.search.resultsHeading"
+msgid "Search results for “{{query}}”"
+msgstr "Søkeresultater for «{{query}}»"
+
+msgctxt "settings.sections.about.lede"
+msgid "What this is, and how to tell us something about it."
+msgstr "Hva dette er, og hvordan du kan fortelle oss noe om det."
+
+msgctxt "settings.sections.about.title"
+msgid "About"
+msgstr "Om"
+
+msgctxt "settings.sections.appearance.lede"
+msgid "How the window looks and what language it speaks."
+msgstr "Hvordan vinduet ser ut og hvilket språk det snakker."
+
+msgctxt "settings.sections.appearance.title"
+msgid "Appearance"
+msgstr "Utseende"
+
+msgctxt "settings.sections.behavior.lede"
+msgid "What the app does while it runs, and what it leaves behind."
+msgstr "Hva appen gjør mens den kjører, og hva den legger igjen."
+
+msgctxt "settings.sections.behavior.title"
+msgid "Behaviour"
+msgstr "Atferd"
+
+msgctxt "settings.sections.cookies.lede"
+msgid "How Creelbox proves to a site that you are signed in."
+msgstr "Hvordan Creelbox beviser for et nettsted at du er logget på."
+
+msgctxt "settings.sections.cookies.title"
+msgid "Cookies"
+msgstr "Informasjonskapsler"
+
+msgctxt "settings.sections.downloads.lede"
+msgid "How many things run at once, and what happens when one fails."
+msgstr "Hvor mange ting som kjører samtidig, og hva som skjer når en feiler."
+
+msgctxt "settings.sections.downloads.title"
+msgid "Downloads"
+msgstr "Nedlastinger"
+
+msgctxt "settings.sections.explore.lede"
+msgid "The browser built into Creelbox, and the sign-in it keeps."
+msgstr "Nettleseren som er bygget inn i Creelbox, og påloggingen den tar vare på."
+
+msgctxt "settings.sections.explore.title"
+msgid "Explore"
+msgstr "Utforsk"
+
+msgctxt "settings.sections.files.lede"
+msgid "What a finished download is called and where it lands."
+msgstr "Hva en ferdig nedlasting heter og hvor den havner."
+
+msgctxt "settings.sections.files.title"
+msgid "Files and folders"
+msgstr "Filer og mapper"
+
+msgctxt "settings.sections.network.lede"
+msgid "How requests leave this machine, and how fast they go out."
+msgstr "Hvordan forespørsler forlater denne maskinen, og hvor raskt de går ut."
+
+msgctxt "settings.sections.network.title"
+msgid "Network"
+msgstr "Nettverk"
+
+msgctxt "settings.sections.playlists.lede"
+msgid "How much of a long list Creelbox looks at before you choose."
+msgstr "Hvor mye av en lang liste Creelbox ser på før du velger."
+
+msgctxt "settings.sections.playlists.title"
+msgid "Playlists"
+msgstr "Spillelister"
+
+msgctxt "settings.sections.profiles.lede"
+msgid "Which track and which picture Creelbox reaches for first."
+msgstr "Hvilket spor og hvilket bilde Creelbox strekker seg etter først."
+
+msgctxt "settings.sections.profiles.title"
+msgid "Profiles"
+msgstr "Profiler"
+
+msgctxt "settings.stepper.decrease"
+msgid "Fewer: {{label}}"
+msgstr "Færre: {{label}}"
+
+msgctxt "settings.stepper.increase"
+msgid "More: {{label}}"
+msgstr "Flere: {{label}}"
 
 msgctxt "share.copied"
 msgid "Copied!"
@@ -2121,6 +2913,10 @@ msgctxt "status.retryingTransfer"
 msgid "Connection stalled, retrying ({{attempt}}/{{total}})…"
 msgstr "Tilkoblingen stoppet opp, prøver på nytt ({{attempt}}/{{total}}) …"
 
+msgctxt "status.retryingWithoutSignIn"
+msgid "Trying again without your Explore sign-in…"
+msgstr "Prøver på nytt uten Utforsk-påloggingen din …"
+
 msgctxt "status.signingInWithExplore"
 msgid "Signing in with your Explore account…"
 msgstr "Logger på med Utforsk-kontoen din …"
@@ -2219,6 +3015,22 @@ msgctxt "tray.tooltip"
 msgid "Creelbox"
 msgstr "Creelbox"
 
+msgctxt "update.availablePill"
+msgid "v{{version}} ready"
+msgstr "v{{version}} klar"
+
+msgctxt "update.checkFailed"
+msgid "Could not check for updates"
+msgstr "Kunne ikke se etter oppdateringer"
+
+msgctxt "update.checkForUpdates"
+msgid "Check for updates"
+msgstr "Se etter oppdateringer"
+
+msgctxt "update.checking"
+msgid "Checking…"
+msgstr "Ser etter oppdateringer …"
+
 msgctxt "update.copied"
 msgid "Copied command to clipboard"
 msgstr "Kommandoen er kopiert til utklippstavlen"
@@ -2242,6 +3054,10 @@ msgstr "Last ned DMG ↗"
 msgctxt "update.downloading"
 msgid "Downloading…"
 msgstr "Laster ned …"
+
+msgctxt "update.downloadingPercent"
+msgid "Downloading {{percent}}%"
+msgstr "Laster ned {{percent}} %"
 
 msgctxt "update.install"
 msgid "Install & Restart"
@@ -2283,6 +3099,10 @@ msgctxt "update.upgrading"
 msgid "Upgrading…"
 msgstr "Oppgraderer …"
 
+msgctxt "update.upToDate"
+msgid "Up to date"
+msgstr "Oppdatert"
+
 #. Plural form "one" for nb: used for counts like 1.
 msgctxt "videoCard.chapters_one"
 msgid "{{count}} chapter"
@@ -2298,12 +3118,12 @@ msgid "Loading…"
 msgstr "Laster inn …"
 
 msgctxt "videoCodec.auto"
-msgid "Auto"
-msgstr "Auto"
+msgid "Auto (AV1 first)"
+msgstr "Auto (AV1 først)"
 
 msgctxt "videoCodec.description"
-msgid "Which codec to take first among streams of the same height. Auto keeps yt-dlp's own order, which favours AV1, the smallest; H.264 plays on older TVs and phones."
-msgstr "Hvilken kodek som skal velges først blant strømmer med samme høyde. Auto beholder yt-dlps egen rekkefølge, som favoriserer AV1, den minste; H.264 spilles av på eldre TV-er og telefoner."
+msgid "Which codec to take first among streams of the same height. Auto keeps Creelbox's order: AV1 first, the smallest files, then VP9; H.264 plays on older TVs and phones."
+msgstr "Hvilken kodek som skal velges først blant strømmer med samme høyde. Auto beholder Creelboxs rekkefølge: AV1 først, de minste filene, deretter VP9; H.264 spilles av på eldre TV-er og telefoner."
 
 msgctxt "videoCodec.h264"
 msgid "H.264 first"
@@ -2321,43 +3141,99 @@ msgctxt "videoCodec.vp9"
 msgid "VP9 first"
 msgstr "VP9 først"
 
-msgctxt "wizard.bulk.acceptedCount"
-msgid "Ready"
-msgstr "Klar"
+msgctxt "wizard.blueprint.batchFootnote"
+msgid "Each video resolves your chosen tier independently"
+msgstr "Hver video løser det valgte nivået uavhengig"
 
-msgctxt "wizard.bulk.description"
-msgid "Paste video, playlist, channel, search, or audio URLs. Creelbox will clean duplicates before queueing."
-msgstr "Lim inn nettadresser til videoer, spillelister, kanaler, søk eller lyd. Creelbox fjerner duplikater før de legges i køen."
+msgctxt "wizard.blueprint.collagePill"
+msgid "{{selected}} / {{total}} videos"
+msgstr "{{selected}} / {{total}} videoer"
 
-msgctxt "wizard.bulk.emptyPreview"
-msgid "Paste one or more URLs to preview the batch."
-msgstr "Lim inn én eller flere nettadresser for å forhåndsvise gruppen."
+msgctxt "wizard.blueprint.downloadNow"
+msgid "Download Now"
+msgstr "Last ned nå"
 
-msgctxt "wizard.bulk.ignoredCount"
-msgid "Ignored"
-msgstr "Ignorert"
+msgctxt "wizard.blueprint.items"
+msgid "Items"
+msgstr "Elementer"
 
-msgctxt "wizard.bulk.needsAtLeastOne"
-msgid "Add at least one supported URL to continue."
-msgstr "Legg til minst én støttet nettadresse for å fortsette."
+msgctxt "wizard.blueprint.itemsCount"
+msgid "{{selected}} of {{total}} videos"
+msgstr "{{selected}} av {{total}} videoer"
 
-msgctxt "wizard.bulk.reject.duplicate"
-msgid "Duplicate"
-msgstr "Duplikat"
+msgctxt "wizard.blueprint.loadedCount"
+msgid "Playlist ({{count}} loaded)"
+msgstr "Spilleliste ({{count}} lastet inn)"
 
-msgctxt "wizard.bulk.textareaLabel"
-msgid "URL list"
-msgstr "Liste over nettadresser"
+msgctxt "wizard.blueprint.mixedProfiles"
+msgid "Mixed profiles ({{count}})"
+msgstr "Blandede profiler ({{count}})"
 
-msgctxt "wizard.bulk.textareaPlaceholder"
-msgid ""
-"https://example.com/video-1\n"
-"https://example.com/video-2\n"
-"https://example.com/video-3"
-msgstr ""
-"https://video.example/one\n"
-"https://video.example/two\n"
-"https://video.example/three"
+msgctxt "wizard.blueprint.none"
+msgid "None"
+msgstr "Ingen"
+
+msgctxt "wizard.blueprint.noneSelected"
+msgid "None selected"
+msgstr "Ingen valgt"
+
+msgctxt "wizard.blueprint.off"
+msgid "Off"
+msgstr "Av"
+
+msgctxt "wizard.blueprint.perItem"
+msgid "Per item"
+msgstr "Per element"
+
+msgctxt "wizard.blueprint.perProfileFolders"
+msgid "Each profile's folder"
+msgstr "Hver profils mappe"
+
+msgctxt "wizard.blueprint.pillWithSize"
+msgid "Blueprint · {{size}}"
+msgstr "Oversikt · {{size}}"
+
+msgctxt "wizard.blueprint.probedReady"
+msgid "Probed & ready"
+msgstr "Undersøkt og klar"
+
+#. Plural form "one" for nb: used for counts like 1.
+msgctxt "wizard.blueprint.queueNowCount_one"
+msgid "Queue {{count}} Item Now"
+msgstr "Legg {{count}} element i køen nå"
+
+#. Plural form "other" for nb: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.blueprint.queueNowCount_other"
+msgid "Queue {{count}} Items Now"
+msgstr "Legg {{count}} elementer i køen nå"
+
+msgctxt "wizard.blueprint.sbChapters"
+msgid "Chapters"
+msgstr "Kapitler"
+
+msgctxt "wizard.blueprint.sbRemove"
+msgid "Remove"
+msgstr "Fjern"
+
+msgctxt "wizard.blueprint.sbWithCount"
+msgid "{{mode}} ({{count}})"
+msgstr "{{mode}} ({{count}})"
+
+msgctxt "wizard.blueprint.singleFootnote"
+msgid "Uses your chosen format and save options"
+msgstr "Bruker valgt format og lagringsvalg"
+
+msgctxt "wizard.blueprint.singleItem"
+msgid "1 video"
+msgstr "1 video"
+
+msgctxt "wizard.blueprint.singleTag"
+msgid "Single"
+msgstr "Enkelt"
+
+msgctxt "wizard.blueprint.trigger"
+msgid "Blueprint"
+msgstr "Oversikt"
 
 msgctxt "wizard.bulk.title"
 msgid "Bulk URLs"
@@ -2437,10 +3313,6 @@ msgctxt "wizard.confirm.labelVideo"
 msgid "Video"
 msgstr "Video"
 
-msgctxt "wizard.confirm.landIn"
-msgid "Your file will land in"
-msgstr "Filen din havner i"
-
 #. Plural form "one" for nb: used for counts like 1.
 msgctxt "wizard.confirm.landInMultiProfile_one"
 msgid "It'll land in the destination below"
@@ -2469,13 +3341,15 @@ msgctxt "wizard.confirm.profileBreakdownHeading"
 msgid "Profiles in this batch"
 msgstr "Profiler i denne gruppen"
 
-msgctxt "wizard.confirm.pullIt"
-msgid "Pull it! ↓"
-msgstr "Hent den! ↓"
+#. Plural form "one" for nb: used for counts like 1.
+msgctxt "wizard.confirm.queueCountButton_one"
+msgid "Queue {{count}} Item"
+msgstr "Legg {{count}} element i køen"
 
-msgctxt "wizard.confirm.pullItTooltip"
-msgid "Skips the queue — starts now, runs alongside other active downloads"
-msgstr "Hopper over køen – starter nå og kjører ved siden av andre aktive nedlastinger"
+#. Plural form "other" for nb: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.confirm.queueCountButton_other"
+msgid "Queue {{count}} Items"
+msgstr "Legg {{count}} elementer i køen"
 
 msgctxt "wizard.confirm.readyHeadline"
 msgid "Ready to pull it in!"
@@ -2533,6 +3407,10 @@ msgctxt "wizard.folder.pictures"
 msgid "Pictures"
 msgstr "Bilder"
 
+msgctxt "wizard.folder.subfolder.hint"
+msgid "Keeps playlists and batches cleanly organized"
+msgstr "Holder spillelister og grupper ryddig organisert"
+
 msgctxt "wizard.folder.subfolder.invalid"
 msgid "Folder name has invalid characters"
 msgstr "Mappenavnet har ugyldige tegn"
@@ -2548,6 +3426,14 @@ msgstr "Lagre i undermappe"
 msgctxt "wizard.folder.videos"
 msgid "Movies"
 msgstr "Filmer"
+
+msgctxt "wizard.footer.skipToSave"
+msgid "Skip to Save & Queue"
+msgstr "Hopp til Lagre og legg i køen"
+
+msgctxt "wizard.footer.stepProgress"
+msgid "Step {{current}} of {{total}}"
+msgstr "Trinn {{current}} av {{total}}"
 
 msgctxt "wizard.formats.audio"
 msgid "Audio"
@@ -2598,6 +3484,14 @@ msgstr "Undersøkelsen ble begrenset"
 msgctxt "wizard.formats.botWall.retryCta"
 msgid "Retry"
 msgstr "Prøv på nytt"
+
+msgctxt "wizard.formats.codecFilter.all"
+msgid "All"
+msgstr "Alle"
+
+msgctxt "wizard.formats.codecFilter.label"
+msgid "Show one codec"
+msgstr "Vis én kodek"
 
 msgctxt "wizard.formats.convert.bitrate"
 msgid "Bitrate"
@@ -3035,25 +3929,53 @@ msgctxt "wizard.formats.savesAs.reset"
 msgid "WebM can't hold {{codec}}, so the file type went back to Auto."
 msgstr "WebM kan ikke inneholde {{codec}}, så filtypen ble satt tilbake til Auto."
 
-msgctxt "wizard.formats.savesAs.value"
-msgid "Saves as .{{ext}}"
-msgstr "Lagres som .{{ext}}"
-
 msgctxt "wizard.formats.sizeUnknown"
 msgid "Size unknown"
 msgstr "Ukjent størrelse"
 
-msgctxt "wizard.formats.skipToConfirm"
-msgid "Skip to confirm"
-msgstr "Gå rett til bekreftelse"
-
-msgctxt "wizard.formats.skipToConfirmTooltip"
-msgid "Uses your saved preferences for all remaining steps. To change a setting, continue step by step instead — your choice will be saved for next time."
-msgstr "Bruker de lagrede innstillingene dine for alle gjenværende trinn. Hvis du vil endre en innstilling, fortsetter du trinn for trinn i stedet – valget ditt lagres til neste gang."
-
 msgctxt "wizard.formats.sniffing"
 msgid "Sniffing out the best formats for you…"
 msgstr "Snuser opp de beste formatene til deg …"
+
+msgctxt "wizard.formats.table.bitrate"
+msgid "Bitrate"
+msgstr "Bitrate"
+
+msgctxt "wizard.formats.table.choose"
+msgid "Choose a stream"
+msgstr "Velg en strøm"
+
+msgctxt "wizard.formats.table.codec"
+msgid "Codec"
+msgstr "Kodek"
+
+msgctxt "wizard.formats.table.details"
+msgid "Details"
+msgstr "Detaljer"
+
+msgctxt "wizard.formats.table.fps"
+msgid "FPS"
+msgstr "FPS"
+
+msgctxt "wizard.formats.table.notes"
+msgid "Notes"
+msgstr "Merknader"
+
+msgctxt "wizard.formats.table.quality"
+msgid "Quality"
+msgstr "Kvalitet"
+
+msgctxt "wizard.formats.table.range"
+msgid "Range"
+msgstr "Område"
+
+msgctxt "wizard.formats.table.resolution"
+msgid "Resolution"
+msgstr "Oppløsning"
+
+msgctxt "wizard.formats.table.size"
+msgid "Size"
+msgstr "Størrelse"
 
 msgctxt "wizard.formats.total"
 msgid "Total"
@@ -3066,6 +3988,14 @@ msgstr "Video"
 msgctxt "wizard.formats.withAudio"
 msgid "with audio"
 msgstr "med lyd"
+
+msgctxt "wizard.header.backToExplore"
+msgid "Explore"
+msgstr "Utforsk"
+
+msgctxt "wizard.header.backToUrlDeck"
+msgid "URL Deck"
+msgstr "URL-tavle"
 
 msgctxt "wizard.listPrompt.backgroundHint"
 msgid "With {{profileName}}. If it has more than {{count}} videos, Downloads asks how many."
@@ -3182,6 +4112,14 @@ msgstr "Sett opp bare videoen du åpnet. Listen lastes ikke inn."
 msgctxt "wizard.listPrompt.withProfile"
 msgid "With {{profileName}}"
 msgstr "Med {{profileName}}"
+
+msgctxt "wizard.options.outputTitle"
+msgid "Output & Metadata Options"
+msgstr "Utdata- og metadataalternativer"
+
+msgctxt "wizard.options.sponsorBlockTitle"
+msgid "SponsorBlock Filtering"
+msgstr "SponsorBlock-filtrering"
 
 msgctxt "wizard.output.embedChapters.description"
 msgid "Chapter markers navigable in any modern player."
@@ -3431,6 +4369,14 @@ msgctxt "wizard.playlist.headingGeneric"
 msgid "Videos to download"
 msgstr "Videoer som skal lastes ned"
 
+msgctxt "wizard.playlist.inlineBatchDefault"
+msgid "Batch default"
+msgstr "Gruppestandard"
+
+msgctxt "wizard.playlist.inlineProfilesToggle"
+msgid "Inline per-item profiles"
+msgstr "Innebygde profiler per element"
+
 #. Plural form "one" for nb: used for counts like 1.
 msgctxt "wizard.playlist.itemCount_one"
 msgid "{{count}} video"
@@ -3440,26 +4386,6 @@ msgstr "{{count}} video"
 msgctxt "wizard.playlist.itemCount_other"
 msgid "{{count}} videos"
 msgstr "{{count}} videoer"
-
-#. Plural form "one" for nb: used for counts like 1.
-msgctxt "wizard.playlist.itemCountAudio_one"
-msgid "{{count}} track"
-msgstr "{{count}} spor"
-
-#. Plural form "other" for nb: used for counts like 0, 2, 3, 4, 5, 6.
-msgctxt "wizard.playlist.itemCountAudio_other"
-msgid "{{count}} tracks"
-msgstr "{{count}} spor"
-
-#. Plural form "one" for nb: used for counts like 1.
-msgctxt "wizard.playlist.itemCountBulk_one"
-msgid "{{count}} URL"
-msgstr "{{count}} nettadresse"
-
-#. Plural form "other" for nb: used for counts like 0, 2, 3, 4, 5, 6.
-msgctxt "wizard.playlist.itemCountBulk_other"
-msgid "{{count}} URLs"
-msgstr "{{count}} nettadresser"
 
 msgctxt "wizard.playlist.loadingItems"
 msgid "Fetching playlist…"
@@ -3533,6 +4459,10 @@ msgctxt "wizard.playlist.rangeApply"
 msgid "Apply range"
 msgstr "Bruk område"
 
+msgctxt "wizard.playlist.rangeApplyShort"
+msgid "Apply"
+msgstr "Bruk"
+
 msgctxt "wizard.playlist.rangeFrom"
 msgid "From"
 msgstr "Fra"
@@ -3565,19 +4495,33 @@ msgctxt "wizard.playlist.restore"
 msgid "Restore"
 msgstr "Gjenopprett"
 
+msgctxt "wizard.playlist.rowSelectionTip"
+msgid "Tip: Click any row to toggle selection"
+msgstr "Tips: Klikk på en rad for å veksle valg"
+
+msgctxt "wizard.playlist.searchClear"
+msgid "Clear search"
+msgstr "Tøm søk"
+
+msgctxt "wizard.playlist.searchEmptyDesc"
+msgid "Try another keyword or clear the filter to show all loaded items."
+msgstr "Prøv et annet søkeord eller tøm filteret for å vise alle innlastede elementer."
+
+msgctxt "wizard.playlist.searchEmptyTitle"
+msgid "No matching items"
+msgstr "Ingen samsvarende elementer"
+
+msgctxt "wizard.playlist.searchPlaceholder"
+msgid "Filter playlist tracks by song, artist, or URL…"
+msgstr "Filtrer spillelistespor etter sang, artist eller URL …"
+
 msgctxt "wizard.playlist.selectAll"
 msgid "Select all"
 msgstr "Velg alle"
 
-#. Plural form "one" for nb: used for counts like 1.
-msgctxt "wizard.playlist.selectedCount_one"
-msgid "{{count}} selected"
-msgstr "{{count}} valgt"
-
-#. Plural form "other" for nb: used for counts like 0, 2, 3, 4, 5, 6.
-msgctxt "wizard.playlist.selectedCount_other"
-msgid "{{count}} selected"
-msgstr "{{count}} valgt"
+msgctxt "wizard.playlist.selectedTotalTag"
+msgid "{{selected}} of {{total}} selected"
+msgstr "{{selected}} av {{total}} valgt"
 
 msgctxt "wizard.playlist.selectNone"
 msgid "Select none"
@@ -3586,6 +4530,10 @@ msgstr "Fjern valg"
 msgctxt "wizard.playlist.sortApi"
 msgid "Playlist order"
 msgstr "Spillelisterekkefølge"
+
+msgctxt "wizard.playlist.sortDurationAsc"
+msgid "Shortest"
+msgstr "Korteste"
 
 msgctxt "wizard.playlist.sortFetchingDates"
 msgid "Fetching upload dates…"
@@ -3652,6 +4600,10 @@ msgstr "{{count}} element"
 msgctxt "wizard.playlistPresets.itemCount_other"
 msgid "{{count}} items"
 msgstr "{{count}} elementer"
+
+msgctxt "wizard.playlistPresets.selectedCount"
+msgid "{{count}} selected"
+msgstr "{{count}} valgt"
 
 msgctxt "wizard.playlistPresets.subhead"
 msgid "Each video resolves the chosen tier independently — heterogeneous playlists work without surprises."
@@ -3720,10 +4672,6 @@ msgstr "Endre global"
 msgctxt "wizard.profileEditor.action.chooseFolder"
 msgid "Choose destination folder"
 msgstr "Velg målmappe"
-
-msgctxt "wizard.profileEditor.action.chooseIcon"
-msgid "Choose profile icon"
-msgstr "Velg profilikon"
 
 msgctxt "wizard.profileEditor.action.removeLanguage"
 msgid "Remove {{code}}"
@@ -3853,6 +4801,10 @@ msgctxt "wizard.profileEditor.dialogTitle"
 msgid "Download Profile"
 msgstr "Nedlastingsprofil"
 
+msgctxt "wizard.profileEditor.dialogTitleNamed"
+msgid "Edit profile — {{profileName}}"
+msgstr "Rediger profil – {{profileName}}"
+
 msgctxt "wizard.profileEditor.error.changeGlobalDestination"
 msgid "Could not change global destination."
 msgstr "Kunne ikke endre global målmappe."
@@ -3889,10 +4841,6 @@ msgctxt "wizard.profileEditor.field.languages"
 msgid "Languages"
 msgstr "Språk"
 
-msgctxt "wizard.profileEditor.field.name"
-msgid "Profile name"
-msgstr "Profilnavn"
-
 msgctxt "wizard.profileEditor.field.nameAndIcon"
 msgid "Profile name and icon"
 msgstr "Profilnavn og ikon"
@@ -3904,6 +4852,14 @@ msgstr "Opprinnelig lyd"
 msgctxt "wizard.profileEditor.field.overridePath"
 msgid "Profile override path"
 msgstr "Bane for profiloverstyring"
+
+msgctxt "wizard.profileEditor.field.pinToUrl"
+msgid "Pin to URL quick profiles"
+msgstr "Fest til hurtigprofiler på URL"
+
+msgctxt "wizard.profileEditor.field.pinToUrlHint"
+msgid "Show in the 1-click switch bar on the URL screen (max {{count}})"
+msgstr "Vis i 1-klikks byttelinjen på URL-skjermen (maks {{count}})"
 
 msgctxt "wizard.profileEditor.field.quality"
 msgid "Quality"
@@ -3953,6 +4909,10 @@ msgctxt "wizard.profileEditor.goal.smartTv.tag"
 msgid "MP4 · H.264"
 msgstr "MP4 · H.264"
 
+msgctxt "wizard.profileEditor.howProfilePicks"
+msgid "How this profile picks"
+msgstr "Slik velger denne profilen"
+
 msgctxt "wizard.profileEditor.icon.archive"
 msgid "Archive"
 msgstr "Arkiv"
@@ -3992,6 +4952,10 @@ msgstr "Podkast"
 msgctxt "wizard.profileEditor.icon.video"
 msgid "Video"
 msgstr "Video"
+
+msgctxt "wizard.profileEditor.iconSelected"
+msgid "Icon: {{label}}"
+msgstr "Ikon: {{label}}"
 
 msgctxt "wizard.profileEditor.mediaMode.audioOnly.description"
 msgid "Music or podcasts"
@@ -4041,14 +5005,6 @@ msgctxt "wizard.profileEditor.note.subtitlesOnly"
 msgid "This profile queues subtitle files only. Video, audio, SponsorBlock, and media conversion are skipped."
 msgstr "Denne profilen legger bare undertekstfiler i køen. Video, lyd, SponsorBlock og mediekonvertering hoppes over."
 
-msgctxt "wizard.profileEditor.panel.advanced.description"
-msgid "Profiles inherit the global destination unless you set a profile override."
-msgstr "Profiler arver den globale målmappen med mindre du angir en profiloverstyring."
-
-msgctxt "wizard.profileEditor.panel.advanced.title"
-msgid "Advanced options"
-msgstr "Avanserte alternativer"
-
 msgctxt "wizard.profileEditor.panel.downloadType.description"
 msgid "Choose the primary way you want to download."
 msgstr "Velg hovedmåten du vil laste ned på."
@@ -4056,6 +5012,14 @@ msgstr "Velg hovedmåten du vil laste ned på."
 msgctxt "wizard.profileEditor.panel.downloadType.title"
 msgid "Download type"
 msgstr "Nedlastingstype"
+
+msgctxt "wizard.profileEditor.panel.extras.description"
+msgid "The extra files this profile writes, and the parts it skips."
+msgstr "Ekstrafilene denne profilen skriver, og delene den hopper over."
+
+msgctxt "wizard.profileEditor.panel.extras.title"
+msgid "Extras"
+msgstr "Ekstra"
 
 msgctxt "wizard.profileEditor.panel.identity.description"
 msgid "Name and icon shown in Quick Download, Bulk URLs, and profile lists."
@@ -4078,6 +5042,14 @@ msgstr "{{count}} aktivert"
 msgctxt "wizard.profileEditor.panel.output.title"
 msgid "Output options"
 msgstr "Utdataalternativer"
+
+msgctxt "wizard.profileEditor.panel.saving.description"
+msgid "Where this profile saves, and the name each file takes."
+msgstr "Hvor denne profilen lagrer, og navnet hver fil får."
+
+msgctxt "wizard.profileEditor.panel.saving.title"
+msgid "Where it saves"
+msgstr "Hvor den lagrer"
 
 msgctxt "wizard.profileEditor.panel.sponsorBlock.title"
 msgid "SponsorBlock"
@@ -4131,6 +5103,34 @@ msgctxt "wizard.profileEditor.subtitleSource.manualOnly"
 msgid "Manual only"
 msgstr "Bare manuell"
 
+msgctxt "wizard.profileEditor.tabBadge.audio"
+msgid "Audio"
+msgstr "Lyd"
+
+msgctxt "wizard.profileEditor.tabBadge.best"
+msgid "Best"
+msgstr "Best"
+
+msgctxt "wizard.profileEditor.tabBadge.subtitles"
+msgid "Subs"
+msgstr "Tekster"
+
+msgctxt "wizard.profileEditor.tabs.basics"
+msgid "Basics & Media"
+msgstr "Grunnleggende og medier"
+
+msgctxt "wizard.profileEditor.tabs.extras"
+msgid "Extras & SB"
+msgstr "Ekstra og SB"
+
+msgctxt "wizard.profileEditor.tabs.save"
+msgid "Where it saves"
+msgstr "Hvor den lagrer"
+
+msgctxt "wizard.profileEditor.tabs.subtitles"
+msgid "Subtitles"
+msgstr "Undertekster"
+
 msgctxt "wizard.profileSwitchRow.helpAria"
 msgid "{{label}} help"
 msgstr "Hjelp for {{label}}"
@@ -4158,14 +5158,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.areas.subtitles"
 msgid "subtitles"
 msgstr "undertekster"
-
-msgctxt "wizard.review.callout.body"
-msgid "Subtitles, SponsorBlock, extras like the thumbnail, folder and file name used to be separate steps. Click a row to change it."
-msgstr "Undertekster, SponsorBlock, ekstra ting som miniatyrbilde, mappe og filnavn var tidligere egne trinn. Klikk på en rad for å endre den."
-
-msgctxt "wizard.review.callout.title"
-msgid "All the other settings are on this page now"
-msgstr "Alle de andre innstillingene finner du nå på denne siden"
 
 msgctxt "wizard.review.changed"
 msgid "Changed from {{profile}}: {{areas}}. Applies to this download only."
@@ -4214,10 +5206,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.rows.subtitles"
 msgid "Subtitles"
 msgstr "Undertekster"
-
-msgctxt "wizard.review.rowsHeading"
-msgid "Everything else"
-msgstr "Alt annet"
 
 msgctxt "wizard.review.save.action"
 msgid "Save profile"
@@ -4355,9 +5343,17 @@ msgctxt "wizard.steps.folder"
 msgid "Save"
 msgstr "Lagre"
 
+msgctxt "wizard.steps.formatAndQuality"
+msgid "Format & Quality"
+msgstr "Format og kvalitet"
+
 msgctxt "wizard.steps.formats"
 msgid "Format"
 msgstr "Format"
+
+msgctxt "wizard.steps.options"
+msgid "SponsorBlock & Output"
+msgstr "SponsorBlock og utdata"
 
 msgctxt "wizard.steps.output"
 msgid "Output"
@@ -4383,6 +5379,10 @@ msgctxt "wizard.steps.review"
 msgid "Review"
 msgstr "Gjennomgang"
 
+msgctxt "wizard.steps.saveAndQueue"
+msgid "Save & Queue"
+msgstr "Lagre og legg i køen"
+
 msgctxt "wizard.steps.sponsorblock"
 msgid "SponsorBlock"
 msgstr "SponsorBlock"
@@ -4394,6 +5394,10 @@ msgstr "Undertekster"
 msgctxt "wizard.steps.url"
 msgid "URL"
 msgstr "Nettadresse"
+
+msgctxt "wizard.stepsNav"
+msgid "Download steps"
+msgstr "Nedlastingstrinn"
 
 msgctxt "wizard.subtitles.autoAssNote"
 msgid "Auto-captions will be saved as SRT instead of ASS — for YouTube videos they're cleaned of rolling-cue duplication, which our ASS converter can't replicate yet."
@@ -4463,13 +5467,53 @@ msgctxt "wizard.subtitles.sectionManual"
 msgid "Manual"
 msgstr "Manuell"
 
+msgctxt "wizard.summary.estimated"
+msgid "Estimated"
+msgstr "Estimert"
+
+msgctxt "wizard.summary.extras"
+msgid "Extras"
+msgstr "Ekstra"
+
+msgctxt "wizard.summary.format"
+msgid "Format"
+msgstr "Format"
+
+msgctxt "wizard.summary.label"
+msgid "What this download will do"
+msgstr "Hva denne nedlastingen gjør"
+
+msgctxt "wizard.summary.notSet"
+msgid "Not set"
+msgstr "Ikke angitt"
+
+msgctxt "wizard.summary.savingTo"
+msgid "Saving to"
+msgstr "Lagrer i"
+
+msgctxt "wizard.summary.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "wizard.summary.subtitles"
+msgid "Subtitles"
+msgstr "Undertekster"
+
+msgctxt "wizard.summary.unknownSize"
+msgid "Not known"
+msgstr "Ukjent"
+
+msgctxt "wizard.summary.untitled"
+msgid "Not probed yet"
+msgstr "Ikke undersøkt ennå"
+
 msgctxt "wizard.tabsNavAria"
 msgid "Download profile navigation"
 msgstr "Navigasjon for nedlastingsprofiler"
 
-msgctxt "wizard.url.advanced"
-msgid "Advanced"
-msgstr "Avansert"
+msgctxt "wizard.title"
+msgid "Interactive Download"
+msgstr "Interaktiv nedlasting"
 
 msgctxt "wizard.url.autoRemoveCompleted.description"
 msgid "Takes a download off the Downloads list a few seconds after it finishes. The files stay in your folder; failed and cancelled downloads stay in the list."
@@ -4490,14 +5534,6 @@ msgstr "Prøv mislykkede nedlastinger på nytt"
 msgctxt "wizard.url.autoRetry.unit"
 msgid "times"
 msgstr "ganger"
-
-msgctxt "wizard.url.bulkButton"
-msgid "Bulk URLs"
-msgstr "Flere nettadresser"
-
-msgctxt "wizard.url.bulkTooltip"
-msgid "Add and queue multiple URLs."
-msgstr "Legg til og legg flere nettadresser i køen."
 
 msgctxt "wizard.url.clearAria"
 msgid "Clear URL"
@@ -4523,10 +5559,6 @@ msgctxt "wizard.url.clipboard.readFailed"
 msgid "Couldn't read the clipboard — paste the link into the field instead"
 msgstr "Kunne ikke lese utklippstavlen – lim inn lenken i feltet i stedet"
 
-msgctxt "wizard.url.clipboard.replacedLink"
-msgid "Replaced with copied link"
-msgstr "Erstattet med kopiert lenke"
-
 msgctxt "wizard.url.clipboard.toggle"
 msgid "Watch clipboard"
 msgstr "Overvåk utklippstavlen"
@@ -4534,10 +5566,6 @@ msgstr "Overvåk utklippstavlen"
 msgctxt "wizard.url.clipboard.toggleDescription"
 msgid "Auto-fill the URL field when you copy a video link."
 msgstr "Fyll automatisk ut nettadressefeltet når du kopierer en videolenke."
-
-msgctxt "wizard.url.clipboard.undo"
-msgid "Undo"
-msgstr "Angre"
 
 msgctxt "wizard.url.closeToTray.toggle"
 msgid "Hide to tray on close"
@@ -4603,10 +5631,6 @@ msgctxt "wizard.url.cookies.enabledButNoFile"
 msgid "Pick a file to use cookies"
 msgstr "Velg en fil for å bruke informasjonskapsler"
 
-msgctxt "wizard.url.cookies.exploreDescription"
-msgid "Uses your Explore sign-in only when a download needs it."
-msgstr "Bruker Utforsk-påloggingen din bare når en nedlasting trenger den."
-
 msgctxt "wizard.url.cookies.exploreDisabled"
 msgid "The Explore tab is off, so downloads don't use your Explore sign-in. Turn it on under Explore below."
 msgstr "Fanen Utforsk er av, så nedlastinger bruker ikke Utforsk-påloggingen din. Slå den på under Utforsk nedenfor."
@@ -4635,6 +5659,22 @@ msgctxt "wizard.url.cookies.placeholder"
 msgid "No file selected"
 msgstr "Ingen fil valgt"
 
+msgctxt "wizard.url.cookies.profileHelp"
+msgid "For a browser that isn't listed, like Floorp, Helium or Falkon, pick the one it's built on (Firefox or Chromium) and choose its profile folder. If you don't see the folder, type its path in the folder dialog."
+msgstr "For en nettleser som ikke er oppført, som Floorp, Helium eller Falkon, velger du den den er bygget på (Firefox eller Chromium) og velger profilmappen dens. Hvis du ikke ser mappen, skriver du inn banen i mappedialogen."
+
+msgctxt "wizard.url.cookies.profileHiddenLinux"
+msgid "Profile folders are hidden: press Ctrl+H in the folder dialog to show them."
+msgstr "Profilmapper er skjult: trykk Ctrl+H i mappedialogen for å vise dem."
+
+msgctxt "wizard.url.cookies.profileLabel"
+msgid "Profile folder (optional)"
+msgstr "Profilmappe (valgfritt)"
+
+msgctxt "wizard.url.cookies.profilePlaceholder"
+msgid "The browser's default profile"
+msgstr "Nettleserens standardprofil"
+
 msgctxt "wizard.url.cookies.recommended"
 msgid "Recommended"
 msgstr "Anbefalt"
@@ -4642,6 +5682,14 @@ msgstr "Anbefalt"
 msgctxt "wizard.url.cookies.risk"
 msgid "Risk: a cookies.txt contains every logged-in session for that browser — keep it private."
 msgstr "Risiko: en cookies.txt inneholder alle påloggede økter for den nettleseren – hold den privat."
+
+msgctxt "wizard.url.cookies.signInStoppedWorking"
+msgid "{{site}} stopped working with your sign-in"
+msgstr "{{site}} sluttet å fungere med påloggingen din"
+
+msgctxt "wizard.url.cookies.signInStoppedWorkingDetail"
+msgid "Downloads from {{site}} now run signed out. Sign in to {{site}} again in <explore>Explore</explore>, and Creelbox will use it."
+msgstr "Nedlastinger fra {{site}} kjøres nå uten pålogging. Logg på {{site}} igjen i <explore>Utforsk</explore>, så bruker Creelbox den."
 
 msgctxt "wizard.url.cookies.sourceBrowser"
 msgid "Browser"
@@ -4666,6 +5714,192 @@ msgstr "Av"
 msgctxt "wizard.url.cookies.toggleDescription"
 msgid "Helps with videos your own account can watch, like your private videos."
 msgstr "Hjelper med videoer din egen konto kan se, som de private videoene dine."
+
+msgctxt "wizard.url.cookies.useSignInAgain"
+msgid "Use my sign-in again"
+msgstr "Bruk påloggingen min igjen"
+
+msgctxt "wizard.url.deck.allProfiles"
+msgid "All {{count}} profiles & custom"
+msgstr "Alle {{count}} profiler og egendefinerte"
+
+msgctxt "wizard.url.deck.autoDownloadHint"
+msgid "A link you copy starts straight away with {{profileName}}"
+msgstr "En lenke du kopierer starter med én gang med {{profileName}}"
+
+msgctxt "wizard.url.deck.autoDownloadTitle"
+msgid "Auto-download copied links"
+msgstr "Last ned kopierte lenker automatisk"
+
+msgctxt "wizard.url.deck.batchPlaceholder"
+msgid "Paste multiple URLs (one per line) — Creelbox automatically removes duplicates…"
+msgstr "Lim inn flere URL-er (én per linje) – Creelbox fjerner duplikater automatisk …"
+
+#. Plural form "one" for nb: used for counts like 1.
+msgctxt "wizard.url.deck.batchPull_one"
+msgid "Pull {{count}} URL"
+msgstr "Hent {{count}} URL"
+
+#. Plural form "other" for nb: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.batchPull_other"
+msgid "Pull {{count}} URLs"
+msgstr "Hent {{count}} URL-er"
+
+#. Plural form "one" for nb: used for counts like 1.
+msgctxt "wizard.url.deck.batchReady_one"
+msgid "Ready {{count}} URL"
+msgstr "Klar: {{count}} URL"
+
+#. Plural form "other" for nb: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.batchReady_other"
+msgid "Ready {{count}} URLs"
+msgstr "Klare: {{count}} URL-er"
+
+msgctxt "wizard.url.deck.batchRemove"
+msgid "Remove {{url}}"
+msgstr "Fjern {{url}}"
+
+msgctxt "wizard.url.deck.batchScope"
+msgid "Applies the active profile to every item"
+msgstr "Bruker den aktive profilen på hvert element"
+
+msgctxt "wizard.url.deck.clipboardDismiss"
+msgid "Dismiss"
+msgstr "Avvis"
+
+msgctxt "wizard.url.deck.clipboardTitle"
+msgid "Link on clipboard"
+msgstr "Lenke på utklippstavlen"
+
+msgctxt "wizard.url.deck.clipboardUse"
+msgid "Use link"
+msgstr "Bruk lenke"
+
+#. Plural form "one" for nb: used for counts like 1.
+msgctxt "wizard.url.deck.dedupe_one"
+msgid "{{count}} duplicate cleaned"
+msgstr "{{count}} duplikat fjernet"
+
+#. Plural form "other" for nb: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.dedupe_other"
+msgid "{{count}} duplicates cleaned"
+msgstr "{{count}} duplikater fjernet"
+
+msgctxt "wizard.url.deck.headingAccent"
+msgid "pull it clean."
+msgstr "hent den rent."
+
+msgctxt "wizard.url.deck.headingLead"
+msgid "Drop a link,"
+msgstr "Slipp en lenke,"
+
+msgctxt "wizard.url.deck.modeBatch"
+msgid "Batch Paste"
+msgstr "Flere lenker"
+
+msgctxt "wizard.url.deck.modeLabel"
+msgid "One link or a list"
+msgstr "Én lenke eller en liste"
+
+msgctxt "wizard.url.deck.modeSmart"
+msgid "Smart URL"
+msgstr "Smart-URL"
+
+msgctxt "wizard.url.deck.output"
+msgid "Output"
+msgstr "Utdata"
+
+#. Plural form "one" for nb: used for counts like 1.
+msgctxt "wizard.url.deck.peekEntries_one"
+msgid "{{count}} item"
+msgstr "{{count}} element"
+
+#. Plural form "other" for nb: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.peekEntries_other"
+msgid "{{count}} items"
+msgstr "{{count}} elementer"
+
+msgctxt "wizard.url.deck.peekFailed"
+msgid "Could not read this link. The buttons below still work."
+msgstr "Kunne ikke lese denne lenken. Knappene nedenfor fungerer fortsatt."
+
+msgctxt "wizard.url.deck.peekLooking"
+msgid "Reading the link…"
+msgstr "Leser lenken …"
+
+msgctxt "wizard.url.deck.peekPickTracks"
+msgid "Pick tracks"
+msgstr "Velg spor"
+
+msgctxt "wizard.url.deck.peekSizeApprox"
+msgid "~{{size}} est."
+msgstr "~{{size}} est."
+
+msgctxt "wizard.url.deck.peekWillPull"
+msgid "Will pull: {{what}}"
+msgstr "Vil hente: {{what}}"
+
+msgctxt "wizard.url.deck.pinnedDockCount"
+msgid "{{used}} / {{total}} pinned"
+msgstr "{{used}} / {{total}} festet"
+
+msgctxt "wizard.url.deck.pinnedDockMeta"
+msgid "Drag cards here to reorder • Click pin on any profile below"
+msgstr "Dra kort hit for å endre rekkefølgen • Klikk på nålen på en profil nedenfor"
+
+msgctxt "wizard.url.deck.pinnedDockTitle"
+msgid "URL quick profiles — 1-click switch"
+msgstr "Hurtigprofiler på URL – 1-klikks bytte"
+
+msgctxt "wizard.url.deck.placeholder"
+msgid "Paste any URL — or multiple links (one per line)…"
+msgstr "Lim inn en URL – eller flere lenker (én per linje) …"
+
+msgctxt "wizard.url.deck.pullsClear"
+msgid "Clear completed"
+msgstr "Tøm fullførte"
+
+#. Plural form "one" for nb: used for counts like 1.
+msgctxt "wizard.url.deck.pullsMore_one"
+msgid "{{count}} more in Downloads"
+msgstr "{{count}} mer i Nedlastinger"
+
+#. Plural form "other" for nb: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.pullsMore_other"
+msgid "{{count}} more in Downloads"
+msgstr "{{count}} flere i Nedlastinger"
+
+msgctxt "wizard.url.deck.pullsOpen"
+msgid "Open Downloads"
+msgstr "Åpne Nedlastinger"
+
+msgctxt "wizard.url.deck.pullsTitle"
+msgid "Active & recent pulls"
+msgstr "Aktive og nylige nedlastinger"
+
+msgctxt "wizard.url.deck.quickProfiles"
+msgid "Quick profiles — 1-click switch"
+msgstr "Hurtigprofiler – 1-klikks bytte"
+
+msgctxt "wizard.url.deck.ready"
+msgid "YouTube & 2,000+ sites ready"
+msgstr "YouTube og 2000+ nettsteder klare"
+
+msgctxt "wizard.url.deck.smartDisabledHint"
+msgid "Batch mode stays on while multiple links are in the box."
+msgstr "Gruppevisning forblir på så lenge det er flere lenker i feltet."
+
+msgctxt "wizard.url.deck.subtitle"
+msgid "Paste a single video, playlist, or multiple URLs — Creelbox adapts automatically."
+msgstr "Lim inn én video, en spilleliste eller flere URL-er – Creelbox tilpasser seg automatisk."
+
+msgctxt "wizard.url.deck.switchProfile"
+msgid "Switch profile"
+msgstr "Bytt profil"
+
+msgctxt "wizard.url.deck.title"
+msgid "URL stream deck"
+msgstr "URL-strømmetavle"
 
 msgctxt "wizard.url.downloadConnections.description"
 msgid "Speeds up large downloads by fetching several parts of a video at once. Higher values raise the chance a site limits you."
@@ -4787,14 +6021,6 @@ msgctxt "wizard.url.hotkey.reset"
 msgid "Reset to default"
 msgstr "Tilbakestill til standard"
 
-msgctxt "wizard.url.hotkey.sectionDescription"
-msgid "Download whatever link you copy, from any app, without opening Creelbox."
-msgstr "Last ned den lenken du kopierer, fra en hvilken som helst app, uten å åpne Creelbox."
-
-msgctxt "wizard.url.hotkey.sectionTitle"
-msgid "Global hotkey"
-msgstr "Global hurtigtast"
-
 msgctxt "wizard.url.hotkey.test"
 msgid "Test"
 msgstr "Test"
@@ -4843,17 +6069,9 @@ msgctxt "wizard.url.limitRate.off"
 msgid "Off"
 msgstr "Av"
 
-msgctxt "wizard.url.mascotBusy"
-msgid "Downloading in the background… I can multitask 😎"
-msgstr "Laster ned i bakgrunnen … Jeg kan gjøre flere ting samtidig 😎"
-
 msgctxt "wizard.url.mascotCollection"
 msgid "Quick queues loaded items with {{profileName}}. Interactive lets you inspect or select items first."
 msgstr "Hurtig legger innlastede elementer i køen med {{profileName}}. Interaktiv lar deg først undersøke eller velge elementer."
-
-msgctxt "wizard.url.mascotIdle"
-msgid "Drop a link and let Creelbox pull it ✨"
-msgstr "Slipp en lenke, så henter Creelbox den ✨"
 
 msgctxt "wizard.url.mascotSingle"
 msgid "Quick starts one download with {{profileName}}. Use Interactive for one-off changes."
@@ -4955,17 +6173,9 @@ msgctxt "wizard.url.openedLink.added"
 msgid "Link opened in Creelbox"
 msgstr "Lenke åpnet i Creelbox"
 
-msgctxt "wizard.url.openedLink.replaced"
-msgid "Replaced with the link opened in Creelbox"
-msgstr "Erstattet med lenken åpnet i Creelbox"
-
 msgctxt "wizard.url.pasteLink"
 msgid "Paste link"
 msgstr "Lim inn lenke"
-
-msgctxt "wizard.url.placeholder"
-msgid "https://..."
-msgstr "https://..."
 
 msgctxt "wizard.url.playlistProbeLimit.current"
 msgid "Current limit: {{count}} items"
@@ -5091,9 +6301,17 @@ msgctxt "wizard.url.playlistScope.to"
 msgid "to"
 msgstr "til"
 
+msgctxt "wizard.url.profile.active"
+msgid "Active"
+msgstr "Aktiv"
+
 msgctxt "wizard.url.profile.activeLabel"
 msgid "Active profile"
 msgstr "Aktiv profil"
+
+msgctxt "wizard.url.profile.activeUnpinned"
+msgid "Active: {{profileName}} (not pinned)"
+msgstr "Aktiv: {{profileName}} (ikke festet)"
 
 msgctxt "wizard.url.profile.badgeBuiltIn"
 msgid "Built-in"
@@ -5107,9 +6325,21 @@ msgctxt "wizard.url.profile.badgeDisabled"
 msgid "Hidden"
 msgstr "Skjult"
 
+msgctxt "wizard.url.profile.badgeGlobal"
+msgid "Global"
+msgstr "Global"
+
 msgctxt "wizard.url.profile.badgeModified"
 msgid "Modified"
 msgstr "Endret"
+
+msgctxt "wizard.url.profile.badgeOff"
+msgid "Off"
+msgstr "Av"
+
+msgctxt "wizard.url.profile.badgeOn"
+msgid "On"
+msgstr "På"
 
 msgctxt "wizard.url.profile.builtinName.audio-only"
 msgid "Audio only"
@@ -5163,9 +6393,37 @@ msgctxt "wizard.url.profile.builtinName.subtitles-only"
 msgid "Subtitles only"
 msgstr "Bare undertekster"
 
+msgctxt "wizard.url.profile.capabilityOverride"
+msgid "Override"
+msgstr "Overstyring"
+
+msgctxt "wizard.url.profile.capabilitySponsorBlock"
+msgid "SB"
+msgstr "SB"
+
+msgctxt "wizard.url.profile.capabilitySubtitles"
+msgid "+Subs"
+msgstr "+Tekster"
+
 msgctxt "wizard.url.profile.changeGlobalDestination"
 msgid "Change global destination"
 msgstr "Endre global målmappe"
+
+msgctxt "wizard.url.profile.chooseFolder"
+msgid "Choose another folder…"
+msgstr "Velg en annen mappe …"
+
+msgctxt "wizard.url.profile.custom"
+msgid "Custom"
+msgstr "Egendefinert"
+
+msgctxt "wizard.url.profile.density.grid"
+msgid "Grid view"
+msgstr "Rutenettvisning"
+
+msgctxt "wizard.url.profile.density.list"
+msgid "Compact list"
+msgstr "Kompakt liste"
 
 msgctxt "wizard.url.profile.destinationDetail.global"
 msgid "Using global destination"
@@ -5199,17 +6457,61 @@ msgctxt "wizard.url.profile.editActive"
 msgid "Edit active profile"
 msgstr "Rediger aktiv profil"
 
-msgctxt "wizard.url.profile.enableHint"
-msgid "Hidden profiles stay here but disappear from every profile picker."
-msgstr "Skjulte profiler blir værende her, men forsvinner fra alle profilvelgere."
+msgctxt "wizard.url.profile.emptySlotHint"
+msgid "Pin below"
+msgstr "Fest nedenfor"
+
+msgctxt "wizard.url.profile.emptySlotTitle"
+msgid "Slot #{{index}}"
+msgstr "Plass #{{index}}"
 
 msgctxt "wizard.url.profile.enableToggleAria"
 msgid "Show profile in pickers: {{profileName}}"
 msgstr "Vis profil i velgere: {{profileName}}"
 
+msgctxt "wizard.url.profile.filter.all"
+msgid "All"
+msgstr "Alle"
+
+msgctxt "wizard.url.profile.filter.audio"
+msgid "Audio & subs"
+msgstr "Lyd og tekster"
+
+msgctxt "wizard.url.profile.filter.custom"
+msgid "Custom"
+msgstr "Egendefinert"
+
+msgctxt "wizard.url.profile.filter.hidden"
+msgid "Hidden"
+msgstr "Skjult"
+
+msgctxt "wizard.url.profile.filter.pinned"
+msgid "Pinned to URL"
+msgstr "Festet til URL"
+
+msgctxt "wizard.url.profile.filter.video"
+msgid "Video"
+msgstr "Video"
+
+msgctxt "wizard.url.profile.hidden"
+msgid "Hidden"
+msgstr "Skjult"
+
+msgctxt "wizard.url.profile.hiddenToggle"
+msgid "Hidden"
+msgstr "Skjult"
+
 msgctxt "wizard.url.profile.lastEnabledHint"
 msgid "Keep at least one profile available."
 msgstr "Behold minst én profil tilgjengelig."
+
+msgctxt "wizard.url.profile.libraryEmpty"
+msgid "No profile matches that."
+msgstr "Ingen profil samsvarer med dette."
+
+msgctxt "wizard.url.profile.libraryEmptyClear"
+msgid "Clear search and filter"
+msgstr "Tøm søk og filter"
 
 msgctxt "wizard.url.profile.manageProfiles"
 msgid "Manage profiles"
@@ -5222,6 +6524,10 @@ msgstr "Endre den aktive profilen for Hurtignedlasting, Flere nettadresser og sp
 msgctxt "wizard.url.profile.menuTitle"
 msgid "Switch profile"
 msgstr "Bytt profil"
+
+msgctxt "wizard.url.profile.modified"
+msgid "Modified"
+msgstr "Endret"
 
 msgctxt "wizard.url.profile.movableProfile"
 msgid "movable profile"
@@ -5259,29 +6565,49 @@ msgctxt "wizard.url.profile.outputMissing"
 msgid "This profile saves to a folder that isn't set. Choose a folder in the profile, or set it back to the default."
 msgstr "Denne profilen lagrer i en mappe som ikke er angitt. Velg en mappe i profilen, eller sett den tilbake til standard."
 
-msgctxt "wizard.url.profile.panelDescription"
-msgid "Create, select, edit, or remove reusable download setups."
-msgstr "Opprett, velg, rediger eller fjern gjenbrukbare nedlastingsoppsett."
-
 msgctxt "wizard.url.profile.panelTitle"
 msgid "Download Profiles"
 msgstr "Nedlastingsprofiler"
+
+msgctxt "wizard.url.profile.pinAria"
+msgid "Pin {{profileName}} to the URL screen"
+msgstr "Fest {{profileName}} til URL-skjermen"
+
+msgctxt "wizard.url.profile.pinnedFull"
+msgid "The URL screen shows {{count}} at a time. Pin more and they wait for a free slot."
+msgstr "URL-skjermen viser {{count}} om gangen. Fest flere, så venter de på en ledig plass."
+
+msgctxt "wizard.url.profile.previewOnUrl"
+msgid "Preview on URL screen"
+msgstr "Forhåndsvis på URL-skjermen"
 
 msgctxt "wizard.url.profile.remove"
 msgid "Remove"
 msgstr "Fjern"
 
-msgctxt "wizard.url.profile.reorderHint"
-msgid "Drag a profile to move it. Every profile picker follows this order."
-msgstr "Dra en profil for å flytte den. Alle profilvelgere følger denne rekkefølgen."
-
 msgctxt "wizard.url.profile.reset"
 msgid "Reset"
 msgstr "Tilbakestill"
 
+msgctxt "wizard.url.profile.resetOrder"
+msgid "Reset order"
+msgstr "Tilbakestill rekkefølge"
+
 msgctxt "wizard.url.profile.savesTo"
 msgid "Saves to"
 msgstr "Lagres i"
+
+msgctxt "wizard.url.profile.searchLabel"
+msgid "Search profiles"
+msgstr "Søk i profiler"
+
+msgctxt "wizard.url.profile.searchPlaceholder"
+msgid "Search profiles, 4K, H.264…"
+msgstr "Søk i profiler, 4K, H.264 …"
+
+msgctxt "wizard.url.profile.selected"
+msgid "Selected"
+msgstr "Valgt"
 
 msgctxt "wizard.url.profile.switchAria"
 msgid "Switch download profile: {{profileName}}"
@@ -5290,6 +6616,30 @@ msgstr "Bytt nedlastingsprofil: {{profileName}}"
 msgctxt "wizard.url.profile.switchTitle"
 msgid "Switch download profile"
 msgstr "Bytt nedlastingsprofil"
+
+msgctxt "wizard.url.profile.unpinAria"
+msgid "Unpin {{profileName}} from the URL screen"
+msgstr "Løsne {{profileName}} fra URL-skjermen"
+
+msgctxt "wizard.url.profile.urlSlot"
+msgid "URL #{{index}}"
+msgstr "URL #{{index}}"
+
+msgctxt "wizard.url.profile.use"
+msgid "Use"
+msgstr "Bruk"
+
+msgctxt "wizard.url.profile.useGlobalFolder"
+msgid "Use the global folder"
+msgstr "Bruk den globale mappen"
+
+msgctxt "wizard.url.profile.visible"
+msgid "Visible"
+msgstr "Synlig"
+
+msgctxt "wizard.url.profile.visibleBadge"
+msgid "{{visible}} visible • {{pinned}} pinned to URL"
+msgstr "{{visible}} synlige • {{pinned}} festet til URL"
 
 msgctxt "wizard.url.proxy.clear"
 msgid "Clear"
@@ -5342,54 +6692,6 @@ msgstr "Send anonyme hjerteslag- og oppsettsrapporter"
 msgctxt "wizard.url.reports.toggleDescription"
 msgid "No tracking. Once a day, an anonymous heartbeat sends the app version, install channel, OS, language, country and roughly how long ago Creelbox was installed, so we can count active and new users. When Creelbox sets up or updates its download engine or media tools, it also reports whether that worked and roughly how long it took. No IDs, URLs, video titles or filenames."
 msgstr "Ingen sporing. Én gang om dagen sender et anonymt hjerteslag appversjonen, installasjonskanalen, operativsystemet, språket, landet og omtrent hvor lenge siden Creelbox ble installert, slik at vi kan telle aktive og nye brukere. Når Creelbox setter opp eller oppdaterer nedlastingsmotoren eller medieverktøyene, rapporterer den også om det gikk bra og omtrent hvor lang tid det tok. Ingen ID-er, nettadresser, videotitler eller filnavn."
-
-msgctxt "wizard.url.settings.behaviorDescription"
-msgid "Global behavior that affects profile-driven downloads too."
-msgstr "Global oppførsel som også påvirker profilstyrte nedlastinger."
-
-msgctxt "wizard.url.settings.behaviorHeading"
-msgid "Download behavior"
-msgstr "Nedlastingsatferd"
-
-msgctxt "wizard.url.settings.inputHeading"
-msgid "Input"
-msgstr "Inndata"
-
-msgctxt "wizard.url.style.aurora.description"
-msgid "Glass panels over a moving sky. Needs graphics acceleration."
-msgstr "Glasspaneler over en himmel i bevegelse. Krever grafikkakselerasjon."
-
-msgctxt "wizard.url.style.aurora.label"
-msgid "Aurora"
-msgstr "Aurora"
-
-msgctxt "wizard.url.style.minimal.description"
-msgid "Solid, quiet surfaces. Runs light on any computer."
-msgstr "Solide, rolige flater. Går lett på alle datamaskiner."
-
-msgctxt "wizard.url.style.minimal.label"
-msgid "Minimal"
-msgstr "Minimal"
-
-msgctxt "wizard.url.style.modeDescription"
-msgid "Both styles come in light and dark."
-msgstr "Begge stilene finnes i lys og mørk variant."
-
-msgctxt "wizard.url.style.modeLabel"
-msgid "Style"
-msgstr "Stil"
-
-msgctxt "wizard.url.style.panelDescription"
-msgid "How Creelbox looks. Switch between light and dark in the footer."
-msgstr "Hvordan Creelbox ser ut. Bytt mellom lys og mørk i bunnlinjen."
-
-msgctxt "wizard.url.style.panelTitle"
-msgid "Appearance"
-msgstr "Utseende"
-
-msgctxt "wizard.url.style.unavailableNotice"
-msgid "{{style}} needs graphics acceleration, which isn't available right now, so Creelbox is showing {{fallback}}."
-msgstr "{{style}} krever grafikkakselerasjon, som ikke er tilgjengelig akkurat nå, så Creelbox viser {{fallback}}."
 
 msgctxt "wizard.url.tabs.profiles"
 msgid "Profiles"

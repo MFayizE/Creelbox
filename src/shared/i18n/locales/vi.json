@@ -1,10 +1,14 @@
 {
 	"about": {
 		"button": "Giới thiệu",
+		"forkNotice": "Được xây dựng trên một dự án GPLv3 của Antonio Orionus. Độc lập với dự án đó và không được tác giả của nó chứng thực.",
 		"githubLink": "GitHub",
-		"licenseLine": "GPLv3 · bởi Antonio Orionus",
+		"headlineSubtitle": "Trình tải xuống với trình duyệt tích hợp",
+		"licenseLine": "GPLv3 · bởi Mohamed Fayis Elayodath",
+		"meta": "Phiên bản {{version}} • Phần mềm tự do & mã nguồn mở • Windows, macOS & Linux",
 		"openTitle": "Giới thiệu về Creelbox",
-		"tagline": "Trình tải xuống nhanh, thân thiện cho YouTube và hơn 2000 trang web khác.",
+		"reportIssue": "Báo cáo sự cố",
+		"tagline": "Dán liên kết hoặc duyệt đến đó. YouTube và hơn 2000 trang web khác.",
 		"thirdPartyNotices": "Xem thông báo bên thứ ba",
 		"websiteLink": "Trang web"
 	},
@@ -20,8 +24,6 @@
 		"feedbackNudge": "Bạn thích Creelbox không? Tôi rất muốn nghe ý kiến của bạn! 💬",
 		"logs": "Nhật ký",
 		"saveDiagnostics": "Lưu tệp chẩn đoán",
-		"saveDiagnosticsDescription": "Gom nhật ký và thông tin ứng dụng vào một tệp trong thư mục Tải xuống, sẵn sàng đính kèm vào issue trên GitHub. Tên thư mục người dùng của bạn sẽ được xóa; liên kết và tiêu đề video vẫn được giữ lại.",
-		"styleHint": "Mới: chọn Aurora hoặc Tối giản tại đây",
 		"theme": "Giao diện",
 		"zoomIn": "Phóng to",
 		"zoomOut": "Thu nhỏ"
@@ -56,16 +58,6 @@
 			"reload": "Tải lại"
 		}
 	},
-	"donate": {
-		"copied": "Đã sao chép!",
-		"copyAddress": "Sao chép địa chỉ",
-		"description": "Creelbox miễn phí và mã nguồn mở, không quảng cáo, không gói trả phí. Quyên góp là tùy chọn và không mang lại ảnh hưởng đến lộ trình phát triển.",
-		"footerLabel": "Ủng hộ",
-		"footerTooltip": "Ủng hộ Creelbox",
-		"qrAlt": "Mã QR địa chỉ quyên góp {{coin}}",
-		"title": "Ủng hộ Creelbox",
-		"warning": "Thanh toán bằng tiền mã hóa không thể hoàn lại. Chỉ gửi qua mạng được hiển thị và so sánh toàn bộ địa chỉ."
-	},
 	"errors": {
 		"noSubtitlesIn": "Video này không có phụ đề bằng {{languages}}.",
 		"ytdlp": {
@@ -77,6 +69,7 @@
 			"geoBlocked": "Video này không có sẵn ở khu vực của bạn.",
 			"ipBlock": "Trang web đang chặn các yêu cầu từ kết nối này. Hãy thử lại sau.",
 			"loginRequired": "Video này cần một tài khoản đã đăng nhập.",
+			"mediaUrlRefused": "Trang web đã từ chối liên kết phương tiện sau khi đọc trang, điều này thường có nghĩa là liên kết đã hết hạn hoặc trình trích xuất đã lỗi thời. Hãy thử lại để lấy liên kết mới; nếu vẫn tiếp tục thất bại, hãy cập nhật bộ máy tải xuống trong Cài đặt.",
 			"missingDependency": "Creelbox không tìm thấy FFmpeg hoặc FFprobe. Hãy chạy lại thiết lập hoặc chọn vị trí FFmpeg, rồi thử tải lại.",
 			"network": "Lỗi mạng. Hãy kiểm tra kết nối và thử lại.",
 			"noSubtitles": "Video này không có phụ đề bằng các ngôn ngữ đã yêu cầu.",
@@ -99,6 +92,21 @@
 			"proxyTitle": "Tab Khám phá không thể kết nối qua proxy của bạn",
 			"retry": "Thử lại"
 		},
+		"home": {
+			"body": "Duyệt web không quảng cáo bên trong Creelbox. Nhấp chuột phải vào bất kỳ video, danh sách phát hoặc Short nào để tải xuống với hồ sơ đang hoạt động của bạn.",
+			"dial": {
+				"archive": "Phim, buổi hòa nhạc và bài nói chuyện",
+				"bandcamp": "Album đầy đủ và FLAC",
+				"dailymotion": "Luồng phát sóng HD",
+				"reddit": "Video với âm thanh đã được hợp nhất",
+				"soundcloud": "Bộ sưu tập, bản mix và lossless",
+				"twitch": "Các chương trình phát sóng và clip cũ",
+				"vimeo": "4K ProRes và điện ảnh",
+				"youtube": "Video, Shorts và bản mix"
+			},
+			"titleAccent": "Hơn 2.000 trang web được hỗ trợ",
+			"titleLead": "Khám phá"
+		},
 		"linkCallout": {
 			"body": "Nhấp chuột phải vào bất kỳ liên kết video, danh sách phát hoặc kênh nào trên trang để tải xuống bằng hồ sơ đang dùng, chọn hồ sơ khác hoặc mở Tải tương tác.",
 			"title": "Nhấp chuột phải vào liên kết để tải xuống"
@@ -112,6 +120,7 @@
 				"uploads": "Tải các video đã tải lên ở chế độ nền",
 				"watchLater": "Tải Xem sau ở chế độ nền"
 			},
+			"chooseFromList": "Chọn nội dung cần tải xuống…",
 			"copyLink": "Sao chép liên kết",
 			"downloadFirst": "Tải {{count}} video đầu",
 			"downloadThisVideo": "Tải video này · {{profileName}}",
@@ -143,7 +152,6 @@
 			"useExplore": "Dùng đăng nhập Khám phá"
 		},
 		"settings": {
-			"description": "Duyệt YouTube hoặc bất kỳ trang nào khác trong Creelbox và đăng nhập để xem các video cần tài khoản.",
 			"idleUnload": "Giải phóng bộ nhớ khi vắng mặt",
 			"idleUnloadDescription": "Sau 5 phút ở thẻ khác, đóng trang chủ hoặc trang tìm kiếm YouTube. Khi quay lại, trang sẽ tải lại, mất vài giây.",
 			"searchEngine": "Công cụ tìm kiếm",
@@ -154,14 +162,33 @@
 			"signOutConfirm": "Đăng xuất",
 			"signOutConfirmBody": "Thao tác này xóa các lượt đăng nhập và dữ liệu duyệt web của bạn trong Khám phá, trên mọi trang. Các lượt tải cần tài khoản sẽ thất bại cho đến khi bạn đăng nhập lại.",
 			"signOutConfirmTitle": "Đăng xuất khỏi Khám phá?",
-			"signOutDescription": "Xóa các lượt đăng nhập và dữ liệu duyệt web của bạn trong Khám phá, trên mọi trang.",
-			"title": "Khám phá"
+			"signOutDescription": "Xóa các lượt đăng nhập và dữ liệu duyệt web của bạn trong Khám phá, trên mọi trang."
+		},
+		"sniffer": {
+			"activeProfile": "Hồ sơ đang hoạt động",
+			"detected_other": "{{count}} đã phát hiện",
+			"empty": "Không tìm thấy nội dung nào có thể phát trên trang này.",
+			"failed": "Không thể đọc trang này.",
+			"found_other": "{{count}} luồng có thể phát trên trang này",
+			"open": "Các luồng trên trang này",
+			"pickSome": "Chọn một luồng ở trên",
+			"pullOne": "Tải xuống {{title}}",
+			"pullSelected_other": "Tải xuống {{count}} mục đã chọn",
+			"reading": "Đang đọc trang…",
+			"title": "Đã phát hiện trên trang"
 		},
 		"tabLabel": "Khám phá",
+		"tabs": {
+			"aria": "Mở các trang",
+			"close": "Đóng trang này",
+			"open": "Trang mới",
+			"untitled": "Trang mới"
+		},
 		"toolbar": {
 			"adBlock": {
 				"accountNote": "YouTube có thể chống lại trình chặn quảng cáo với các tài khoản đã đăng nhập.",
 				"aria": "Trình chặn quảng cáo",
+				"blocked_other": "{{count}} yêu cầu đã bị chặn trên trang này",
 				"off": "Trình chặn quảng cáo: tắt — nhấp để bật",
 				"on": "Trình chặn quảng cáo: bật — nhấp để tắt",
 				"starting": "Trình chặn quảng cáo: đang khởi động — nhấp để tắt",
@@ -170,20 +197,33 @@
 			"addressAria": "Địa chỉ",
 			"addressPlaceholder": "Tìm bằng {{engine}} hoặc mở bất kỳ trang web nào (Vimeo, Instagram…)",
 			"aria": "Điều khiển trình duyệt Khám phá",
+			"autoDownload": {
+				"aria": "Tự động tải xuống các liên kết đã sao chép",
+				"hint": "Tự động tải xuống các liên kết đã sao chép bằng {{profileName}}"
+			},
 			"back": "Quay lại",
 			"compactLayout": "Bố cục thu gọn",
 			"download": "Tải xuống",
 			"downloadWithProfile": "Tải xuống · {{profileName}}",
+			"focus": "Tiêu điểm điện ảnh",
+			"focusExit": "Thoát tiêu điểm điện ảnh",
 			"forward": "Tiến tới",
 			"fullLayout": "Hiện bố cục đầy đủ",
 			"grabUnavailable": "Mở một video, danh sách phát hoặc kênh để tải xuống",
-			"home": "Trang chủ YouTube",
+			"home": "Trang chủ Khám phá",
 			"interactiveHint": "Tải tương tác: chọn định dạng, phụ đề và hơn thế…",
+			"mute": "Tắt tiếng trang này",
 			"refusedHint": "Tab Khám phá không thể mở địa chỉ đó.",
 			"reload": "Tải lại",
+			"scheme": {
+				"insecure": "Không được mã hóa",
+				"none": "Không có trang nào được tải",
+				"secure": "Kết nối được mã hóa"
+			},
 			"searchTooLong": "Cụm tìm kiếm quá dài.",
 			"thisVideo": "Video này",
 			"thisVideoHint": "Chỉ tải video này với {{profileName}}",
+			"unmute": "Bật tiếng trang này",
 			"zoom": {
 				"hint": "Thu phóng trang: {{percent}}%",
 				"in": "Phóng to",
@@ -253,6 +293,7 @@
 		"exploreSignOutFailed": "Không thể đăng xuất khỏi Khám phá. Hãy thử lại.",
 		"filenameFolderTooDeep": "Thư mục này quá sâu đối với hệ thống của bạn. Việc tải xuống vẫn có thể thất bại — hãy chọn thư mục ngắn hơn.",
 		"filenameTemplateCannotFit": "Tên video này không vừa với mọi phần trong mẫu của bạn, nên tên mặc định đã được dùng.",
+		"folderPickerFailed": "Không thể mở trình chọn thư mục.",
 		"folderSelectFailed": "Không thể mở trình chọn thư mục.",
 		"hotkey": {
 			"alreadyQueued": "Đã có trong hàng đợi — không thêm bản sao",
@@ -344,6 +385,7 @@
 		}
 	},
 	"queue": {
+		"addUrl": "Thêm URL",
 		"artifact": {
 			"companion": "Tệp đi kèm",
 			"description": "Mô tả",
@@ -356,7 +398,7 @@
 		"attentionBadge_other": "{{count}} lượt tải cần bạn chú ý",
 		"autoRemoveCompleted": {
 			"hint": "Gỡ từng mục tải xuống khỏi danh sách vài giây sau khi hoàn tất. Tệp vẫn nằm trong thư mục của bạn.",
-			"label": "Tự xóa khi xong"
+			"label": "Tự động xóa"
 		},
 		"cancelAllTitle": "Hủy tất cả các tải xuống đang hoạt động và đang chờ",
 		"choice": {
@@ -386,19 +428,69 @@
 		},
 		"clearTitle": "Xóa các tải xuống đã hoàn tất",
 		"empty": "Các lượt tải đã xếp hàng sẽ xuất hiện ở đây",
+		"emptyDescription": "Các nội dung tải xuống bạn bắt đầu từ hộp URL, từ Khám phá hoặc bằng phím tắt toàn cục sẽ xuất hiện tại đây.",
 		"filterAll": "Tất cả",
 		"filtersLabel": "Bộ lọc trạng thái hàng đợi",
+		"find": {
+			"allSites": "Tất cả trang web",
+			"clear": "Xóa",
+			"media": {
+				"all": "Tất cả loại",
+				"audio": "Chỉ âm thanh",
+				"subtitles": "Phụ đề",
+				"video": "Video"
+			},
+			"mediaLabel": "Lọc theo nội dung lưu",
+			"noMatches": "Không có nội dung tải xuống nào khớp với bộ lọc của bạn",
+			"noMatchesDescription": "Hãy thử xóa tìm kiếm hoặc chuyển về Tất cả.",
+			"placeholder": "Tìm kiếm tiêu đề, URL, định dạng…",
+			"reset": "Đặt lại bộ lọc",
+			"siteLabel": "Lọc theo trang web"
+		},
 		"globalActionsLabel": "Tất cả mục",
-		"header": "Tải xuống",
+		"inspector": {
+			"added": "Đã thêm",
+			"copied": "Đã sao chép",
+			"copyLink": "Sao chép liên kết",
+			"copyLogs": "Sao chép nhật ký chẩn đoán",
+			"details": "Chi tiết",
+			"emptyDescription": "Chọn một hàng để xem nó đến từ đâu, nội dung nó đang lưu và các tệp nó đã tạo.",
+			"emptyTitle": "Chưa chọn gì",
+			"errorTitle": "Không thể hoàn tất quá trình truyền",
+			"files": "Tệp ({{count}})",
+			"finished": "Đã xong",
+			"format": "Định dạng",
+			"inspectLogs": "Kiểm tra nhật ký",
+			"label": "Chi tiết tải xuống",
+			"logs": "Nhật ký",
+			"missing": "Thiếu",
+			"noFiles": "Chưa có tệp nào.",
+			"noLogs": "Chưa có gì. Nhật ký bao gồm phiên chạy hiện tại; nó không được lưu giữ sau khi khởi động lại.",
+			"notSet": "Chưa thiết lập",
+			"off": "Tắt",
+			"openFolder": "Mở",
+			"progress": "Tiến trình",
+			"remove": "Xóa",
+			"retryNow": "Thử lại ngay",
+			"savingTo": "Đang lưu vào",
+			"source": "Nguồn",
+			"sponsorBlock": "SponsorBlock",
+			"state": "Trạng thái",
+			"subtitles": "Phụ đề",
+			"unknown": "Không xác định"
+		},
+		"inspectorToggle": "Hiện hoặc ẩn bảng chi tiết",
 		"item": {
 			"audioKept": "Không xóa được âm thanh",
 			"audioKeptSubtitlesFailed": "Không xóa được âm thanh · một số phụ đề bị lỗi",
 			"cancel": "Hủy",
 			"defaultError": "Tải xuống thất bại",
 			"openDestinationFolder": "Mở thư mục đích",
+			"openDestinationFolderShort": "Mở thư mục",
 			"pause": "Tạm dừng",
 			"pendingOnly": "Chỉ mục đang chờ",
 			"pullNow": "Tải ngay — bỏ qua hàng đợi",
+			"pullNowShort": "Ưu tiên",
 			"qualityLimited": "Giới hạn ở {{height}}p",
 			"qualityLimitedSubtitlesFailed": "Giới hạn ở {{height}}p · một số phụ đề bị lỗi",
 			"remove": "Xóa",
@@ -418,7 +510,8 @@
 			"statusRunning": "Đang tải",
 			"subtitleLanguagesMissing": "Không có phụ đề bằng {{languages}}",
 			"waitingForSite": "Chờ {{site}} đến {{time}}",
-			"waitingHint": "{{site}} đang giới hạn tốc độ yêu cầu của kết nối này. Creelbox sẽ lấy chi tiết của liên kết này sau {{time}}, để giới hạn có thể được gỡ."
+			"waitingHint": "{{site}} đang giới hạn tốc độ yêu cầu của kết nối này. Creelbox sẽ lấy chi tiết của liên kết này sau {{time}}, để giới hạn có thể được gỡ.",
+			"waitingHintDownload": "{{site}} đang giới hạn tốc độ kết nối này. Creelbox sẽ không bắt đầu tải xuống từ {{site}} trước {{time}} để giới hạn có thể được xóa bỏ."
 		},
 		"listOffer": {
 			"dismiss": "Đóng",
@@ -440,15 +533,53 @@
 			},
 			"hint": "Thêm danh sách thành một hàng riêng. Video này được bỏ ra ngoài."
 		},
+		"pauseAll": "Tạm dừng tất cả",
 		"pauseAllTitle": "Tạm dừng tất cả các tải xuống đang hoạt động",
 		"pausedBanner": "Hàng đợi đang tạm dừng — các mục đang chờ sẽ không bắt đầu cho đến khi bạn tiếp tục",
+		"quickAdd": {
+			"cancel": "Hủy",
+			"confirm": "Thêm vào hàng đợi",
+			"description": "Tải xuống với hồ sơ đang áp dụng. Màn hình URL là nơi thiết lập tải xuống đầy đủ.",
+			"placeholder": "https://www.youtube.com/watch?v=…",
+			"profileLabel": "Tải xuống với",
+			"title": "Thêm liên kết vào hàng đợi",
+			"urlLabel": "Liên kết"
+		},
+		"resumeAll": "Tiếp tục tất cả",
 		"resumeAllTitle": "Tiếp tục các tải xuống đã tạm dừng và cho hàng đợi chạy tiếp",
 		"resumeQueueAction": "Tiếp tục hàng đợi",
-		"selectedActionsLabel": "Mục đã chọn",
-		"selectionSummary": "Đã chọn {{selected}} · tổng {{total}}",
+		"retryFailed_other": "Thử lại các mục thất bại ({{count}})",
+		"select": {
+			"all": "Chọn mọi nội dung tải xuống được hiển thị",
+			"clear": "Xóa",
+			"count_other": "{{count}} đã chọn",
+			"row": "Chọn {{title}}"
+		},
+		"sort": {
+			"addedDesc": "Mới nhất trước",
+			"label": "Sắp xếp hàng đợi",
+			"progressDesc": "Tiến trình",
+			"sizeDesc": "Kích thước lớn nhất",
+			"statusAsc": "Trạng thái",
+			"titleAsc": "Tiêu đề A–Z"
+		},
+		"statusGroup": {
+			"active": "Đang hoạt động",
+			"all": "Tất cả",
+			"done": "Đã hoàn thành",
+			"error": "Lỗi",
+			"paused": "Đã tạm dừng"
+		},
+		"statusStrip": {
+			"build": "Creelbox {{version}}",
+			"profile": "Hồ sơ: {{name}}",
+			"switchProfile": "Thay đổi hồ sơ đang áp dụng: {{name}}"
+		},
+		"summaryBar": "{{active}} đang hoạt động • {{paused}} đã tạm dừng • {{done}} đã hoàn thành • {{error}} lỗi",
 		"tabLabel": "Tải xuống",
 		"tabTip": "Các lượt tải xuống giờ nằm trong tab Tải xuống — mở bất cứ lúc nào để theo dõi tiến trình.",
 		"table": {
+			"actions": "Hành động",
 			"added": "Đã thêm",
 			"artifacts": "Tệp đầu ra",
 			"columnDropped": "Đã thả cột {{column}}.",
@@ -471,6 +602,12 @@
 			"sortBy": "Sắp xếp theo {{label}}",
 			"status": "Trạng thái",
 			"title": "Tiêu đề"
+		},
+		"totalCount_other": "Tổng {{count}}",
+		"view": {
+			"cards": "Hiển thị dạng thẻ",
+			"label": "Cách hiển thị nội dung tải xuống",
+			"table": "Hiển thị dạng bảng"
 		}
 	},
 	"releaseNotes": {
@@ -502,6 +639,10 @@
 			"downloadFailed": {
 				"body": "Hãy kiểm tra kết nối internet của bạn rồi thử lại.",
 				"title": "Không thể tải về những gì Creelbox cần"
+			},
+			"downloadStalled": {
+				"body": "Kết nối của bạn tới máy chủ tải xuống quá chậm hoặc liên tục bị ngắt. Hãy thử lại.",
+				"title": "Quá trình tải xuống đã dừng"
 			},
 			"extractFailed": {
 				"body": "Hãy thử lại để tải về bản mới.",
@@ -557,7 +698,6 @@
 		"title": "Thiết lập cần sự giúp đỡ của bạn"
 	},
 	"selectionOrder": {
-		"editorTitle": "Cách hồ sơ này chọn",
 		"rank": {
 			"aacFileType": {
 				"label": "Âm thanh AAC",
@@ -657,6 +797,126 @@
 		"whyLabel": "Vì sao chọn cái này?",
 		"whyTitle": "Vì sao hồ sơ chọn cái này"
 	},
+	"settings": {
+		"appearance": {
+			"aboutDesc": "Phiên bản và giấy phép, chia sẻ và báo cáo sự cố.",
+			"language": "Ngôn ngữ",
+			"languageDesc": "Creelbox hỗ trợ năm mươi ngôn ngữ.",
+			"theme": "Chủ đề",
+			"themeCycleSub": "Nút trên thanh công cụ sẽ xoay vòng cài đặt này",
+			"themeDarkSub": "Mực tối Creelbox",
+			"themeDesc": "Theo hệ thống, hoặc chọn sáng hoặc tối. Nút trên thanh công cụ sẽ xoay vòng cài đặt này.",
+			"themeLightSub": "Bạc hà sạch và trắng",
+			"themeSystemSub": "Theo giao diện hệ điều hành",
+			"zoom": "Kích thước giao diện",
+			"zoomDesc": "Phóng to/thu nhỏ mọi màn hình."
+		},
+		"autoSaved": "Đã tự động lưu",
+		"behavior": {
+			"reportsFootnote": "Đưa nhật ký và chi tiết ứng dụng của bạn vào một tệp trong thư mục Tải xuống, sẵn sàng để đính kèm vào một vấn đề trên GitHub. Tên thư mục người dùng của bạn sẽ bị xóa; liên kết và tiêu đề video vẫn được giữ lại."
+		},
+		"files": {
+			"resetDefault": "Đặt lại mặc định"
+		},
+		"groups": {
+			"about": "Giới thiệu về Creelbox",
+			"appearance": "Giao diện",
+			"atOnce": "Cùng lúc",
+			"connection": "Kết nối",
+			"cookies": "Cookie",
+			"explore": "Khám phá",
+			"failures": "Khi có sự cố",
+			"files": "Tên và thư mục",
+			"media": "Tùy chọn phương tiện",
+			"pacing": "Nhịp độ",
+			"playlists": "Danh sách phát",
+			"shortcut": "Phím tắt",
+			"speed": "Tốc độ",
+			"whileRunning": "Trong khi chạy"
+		},
+		"nav": {
+			"about": "Giới thiệu",
+			"appearance": "Giao diện",
+			"behavior": "Hành vi",
+			"cookies": "Cookie",
+			"downloads": "Tải xuống",
+			"explore": "Khám phá",
+			"files": "Tệp và thư mục",
+			"heading": "Cài đặt",
+			"label": "Các phần cài đặt",
+			"network": "Mạng",
+			"playlists": "Danh sách phát",
+			"profiles": "Hồ sơ"
+		},
+		"navGroup": {
+			"browser": "Trình duyệt & Xác thực",
+			"engine": "Bộ máy & Mạng",
+			"general": "Chung",
+			"system": "Hệ thống"
+		},
+		"navPill": {
+			"all": "Tất cả",
+			"hidden": "Ẩn",
+			"off": "Tắt"
+		},
+		"network": {
+			"pacingValuesSub": "Các giá trị được tính bằng giây"
+		},
+		"savedFlash": "Đã lưu ✓",
+		"search": {
+			"clear": "Xóa",
+			"empty": "Không có cài đặt nào khớp với “{{query}}”.",
+			"placeholder": "Tìm kiếm cài đặt… (Ctrl+F)",
+			"resultsCount_other": "Đã khớp {{count}} phần — chỉnh sửa trực tiếp bên dưới.",
+			"resultsHeading": "Kết quả tìm kiếm cho “{{query}}”"
+		},
+		"sections": {
+			"about": {
+				"lede": "Đây là gì và cách báo cáo cho chúng tôi.",
+				"title": "Giới thiệu"
+			},
+			"appearance": {
+				"lede": "Giao diện cửa sổ và ngôn ngữ hiển thị.",
+				"title": "Giao diện"
+			},
+			"behavior": {
+				"lede": "Ứng dụng làm gì khi chạy và những gì nó để lại.",
+				"title": "Hành vi"
+			},
+			"cookies": {
+				"lede": "Cách Creelbox chứng minh với trang web rằng bạn đã đăng nhập.",
+				"title": "Cookie"
+			},
+			"downloads": {
+				"lede": "Số lượng tác vụ chạy cùng lúc và những gì xảy ra khi một tác vụ thất bại.",
+				"title": "Tải xuống"
+			},
+			"explore": {
+				"lede": "Trình duyệt tích hợp trong Creelbox và thông tin đăng nhập được lưu giữ.",
+				"title": "Khám phá"
+			},
+			"files": {
+				"lede": "Tên của tệp tải xuống hoàn tất và nơi lưu trữ.",
+				"title": "Tệp và thư mục"
+			},
+			"network": {
+				"lede": "Cách các yêu cầu rời khỏi máy này và tốc độ thực hiện.",
+				"title": "Mạng"
+			},
+			"playlists": {
+				"lede": "Creelbox xem xét bao nhiêu phần của một danh sách dài trước khi bạn chọn.",
+				"title": "Danh sách phát"
+			},
+			"profiles": {
+				"lede": "Bản nhạc và hình ảnh nào Creelbox ưu tiên chọn trước.",
+				"title": "Hồ sơ"
+			}
+		},
+		"stepper": {
+			"decrease": "Ít hơn: {{label}}",
+			"increase": "Nhiều hơn: {{label}}"
+		}
+	},
 	"share": {
 		"copied": "Đã sao chép!",
 		"copyLink": "Sao chép liên kết",
@@ -718,6 +978,7 @@
 		"remintingToken": "Đang chuẩn bị lại tải xuống từ YouTube…",
 		"retryingSponsorBlock": "SponsorBlock không khả dụng, đang thử lại ({{attempt}}/{{total}})…",
 		"retryingTransfer": "Kết nối bị treo, đang thử lại ({{attempt}}/{{total}})…",
+		"retryingWithoutSignIn": "Đang thử lại mà không cần đăng nhập Khám phá…",
 		"signingInWithExplore": "Đang đăng nhập bằng tài khoản của bạn trong Khám phá…",
 		"sleepingBetweenRequests": "Đang chờ {{seconds}}s để tránh giới hạn tốc độ…",
 		"startingYtdlp": "Đang khởi động bộ máy tải xuống…",
@@ -751,12 +1012,17 @@
 		"tooltip": "Creelbox"
 	},
 	"update": {
+		"availablePill": "v{{version}} đã sẵn sàng",
+		"checkFailed": "Không thể kiểm tra cập nhật",
+		"checkForUpdates": "Kiểm tra cập nhật",
+		"checking": "Đang kiểm tra…",
 		"copied": "Đã sao chép lệnh vào bộ nhớ tạm",
 		"copy": "Sao chép lệnh vào bộ nhớ tạm",
 		"dismiss": "Ẩn thông báo cập nhật",
 		"download": "Tải xuống ↗",
 		"downloadDmg": "Tải DMG ↗",
 		"downloading": "Đang tải xuống…",
+		"downloadingPercent": "Đang tải xuống {{percent}}%",
 		"install": "Cài đặt & Khởi động lại",
 		"installFailed": "Cập nhật thất bại",
 		"message": {
@@ -768,6 +1034,7 @@
 		},
 		"retry": "Thử lại",
 		"runAndRestart": "Chạy & Khởi động lại",
+		"upToDate": "Đã cập nhật",
 		"upgrading": "Đang nâng cấp…"
 	},
 	"videoCard": {
@@ -775,25 +1042,39 @@
 		"titlePlaceholder": "Đang tải…"
 	},
 	"videoCodec": {
-		"auto": "Tự động",
-		"description": "Codec nào được lấy trước trong các luồng cùng chiều cao. Tự động giữ nguyên thứ tự riêng của yt-dlp, vốn ưu tiên AV1, nhỏ nhất; H.264 phát được trên TV và điện thoại đời cũ.",
+		"auto": "Tự động (AV1 trước)",
+		"description": "Codec nào được ưu tiên chọn trước trong các luồng cùng chiều cao. Tự động giữ nguyên thứ tự của Creelbox: AV1 trước, các tệp nhỏ nhất, sau đó là VP9; H.264 phát được trên TV và điện thoại đời cũ.",
 		"h264": "Ưu tiên H.264",
 		"label": "Codec video",
 		"smartTv": "TV thông minh luôn lấy H.264.",
 		"vp9": "Ưu tiên VP9"
 	},
 	"wizard": {
+		"blueprint": {
+			"batchFootnote": "Mỗi video giải quyết cấp độ đã chọn của bạn một cách độc lập",
+			"collagePill": "{{selected}} / {{total}} video",
+			"downloadNow": "Tải xuống ngay",
+			"items": "Mục",
+			"itemsCount": "{{selected}} trên {{total}} video",
+			"loadedCount": "Danh sách phát (đã tải {{count}})",
+			"mixedProfiles": "Hồ sơ hỗn hợp ({{count}})",
+			"none": "Không",
+			"noneSelected": "Chưa chọn gì",
+			"off": "Tắt",
+			"perItem": "Mỗi mục",
+			"perProfileFolders": "Thư mục của mỗi hồ sơ",
+			"pillWithSize": "Bản thiết kế · {{size}}",
+			"probedReady": "Đã thăm dò & sẵn sàng",
+			"queueNowCount_other": "Đưa {{count}} mục vào hàng đợi ngay",
+			"sbChapters": "Chương",
+			"sbRemove": "Xóa",
+			"sbWithCount": "{{mode}} ({{count}})",
+			"singleFootnote": "Sử dụng định dạng và tùy chọn lưu đã chọn của bạn",
+			"singleItem": "1 video",
+			"singleTag": "Đơn lẻ",
+			"trigger": "Bản thiết kế"
+		},
 		"bulk": {
-			"acceptedCount": "Sẵn sàng",
-			"description": "Dán URL video, danh sách phát, kênh, tìm kiếm hoặc âm thanh. Creelbox sẽ loại bỏ trùng lặp trước khi đưa vào hàng đợi.",
-			"emptyPreview": "Dán một hoặc nhiều URL để xem trước lô.",
-			"ignoredCount": "Bị bỏ qua",
-			"needsAtLeastOne": "Thêm ít nhất một URL được hỗ trợ để tiếp tục.",
-			"reject": {
-				"duplicate": "Trùng lặp"
-			},
-			"textareaLabel": "Danh sách URL",
-			"textareaPlaceholder": "https://video.example/one\nhttps://video.example/two\nhttps://video.example/three",
 			"title": "URL hàng loạt"
 		},
 		"confirm": {
@@ -811,13 +1092,11 @@
 			"labelSize": "Kích thước",
 			"labelSubtitles": "Phụ đề",
 			"labelVideo": "Video",
-			"landIn": "Tệp của bạn sẽ được lưu vào",
 			"landInMultiProfile_other": "Sẽ được lưu vào {{count}} điểm đến bên dưới",
 			"nothingToDownload": "Hồ sơ “Chỉ phụ đề” đang hoạt động nhưng chưa chọn ngôn ngữ phụ đề nào — sẽ không có gì được tải xuống.",
 			"profileBreakdownCount_other": "{{count}} mục",
 			"profileBreakdownHeading": "Hồ sơ trong lô này",
-			"pullIt": "Tải về! ↓",
-			"pullItTooltip": "Bắt đầu ngay lập tức — chạy song song với các tải xuống đang hoạt động",
+			"queueCountButton_other": "Đưa {{count}} mục vào hàng đợi",
 			"readyHeadline": "Sẵn sàng tải về!",
 			"sizeUnknown": "Không xác định",
 			"subtitleEmbedAudioOnly": "Subtitle embed đã chuyển sang sidecar — các track âm thanh không hỗ trợ luồng phụ đề được nhúng.",
@@ -835,11 +1114,16 @@
 			"music": "Nhạc",
 			"pictures": "Hình ảnh",
 			"subfolder": {
+				"hint": "Giữ danh sách phát và các lô được sắp xếp gọn gàng",
 				"invalid": "Tên thư mục chứa ký tự không hợp lệ",
 				"placeholder": "vd: bài giảng",
 				"toggle": "Lưu trong thư mục con"
 			},
 			"videos": "Phim"
+		},
+		"footer": {
+			"skipToSave": "Bỏ qua để Lưu & Đưa vào hàng đợi",
+			"stepProgress": "Bước {{current}} trên {{total}}"
 		},
 		"formats": {
 			"audio": "Âm thanh",
@@ -854,6 +1138,10 @@
 				"enableRetryCta": "Bật cookies và thử lại",
 				"heading": "YouTube đã giới hạn lần kiểm tra này",
 				"retryCta": "Thử lại"
+			},
+			"codecFilter": {
+				"all": "Tất cả",
+				"label": "Hiển thị một codec"
 			},
 			"convert": {
 				"bitrate": "Tốc độ bit",
@@ -1000,16 +1288,29 @@
 			"resolutionUnknown": "Không rõ độ phân giải",
 			"savesAs": {
 				"label": "Lưu thành",
-				"reset": "WebM không chứa được {{codec}}, nên loại tệp đã quay về Tự động.",
-				"value": "Được lưu thành .{{ext}}"
+				"reset": "WebM không chứa được {{codec}}, nên loại tệp đã quay về Tự động."
 			},
 			"sizeUnknown": "Không biết kích thước",
-			"skipToConfirm": "Bỏ qua đến xác nhận",
-			"skipToConfirmTooltip": "Sử dụng tùy chọn đã lưu của bạn cho tất cả các bước còn lại. Để thay đổi một cài đặt, hãy tiếp tục từng bước — lựa chọn của bạn sẽ được lưu cho lần sau.",
 			"sniffing": "Đang tìm định dạng tốt nhất cho bạn…",
+			"table": {
+				"bitrate": "Tốc độ bit",
+				"choose": "Chọn một luồng",
+				"codec": "Codec",
+				"details": "Chi tiết",
+				"fps": "FPS",
+				"notes": "Ghi chú",
+				"quality": "Chất lượng",
+				"range": "Phạm vi",
+				"resolution": "Độ phân giải",
+				"size": "Kích thước"
+			},
 			"total": "Tổng cộng",
 			"video": "Video",
 			"withAudio": "có âm thanh"
+		},
+		"header": {
+			"backToExplore": "Khám phá",
+			"backToUrlDeck": "Bộ URL"
 		},
 		"listPrompt": {
 			"backgroundHint": "Dùng {{profileName}}. Nếu có hơn {{count}} video, mục Tải xuống sẽ hỏi lấy bao nhiêu.",
@@ -1045,6 +1346,10 @@
 			"videoLabel": "Chỉ video này",
 			"videoPickHint": "Chỉ thiết lập video bạn đã mở. Danh sách không được tải.",
 			"withProfile": "Dùng {{profileName}}"
+		},
+		"options": {
+			"outputTitle": "Tùy chọn đầu ra & siêu dữ liệu",
+			"sponsorBlockTitle": "Lọc SponsorBlock"
 		},
 		"output": {
 			"embedChapters": {
@@ -1126,8 +1431,8 @@
 			"durationUnknown": "live",
 			"heading": "Các mục Playlist",
 			"headingGeneric": "Video để tải xuống",
-			"itemCountAudio_other": "{{count}} bản nhạc",
-			"itemCountBulk_other": "{{count}} URL",
+			"inlineBatchDefault": "Mặc định theo lô",
+			"inlineProfilesToggle": "Hồ sơ nội dòng cho mỗi mục",
 			"itemCount_other": "{{count}} video",
 			"loadingItems": "Đang tải Playlist…",
 			"loadingItemsGeneric": "Đang tải video…",
@@ -1144,15 +1449,22 @@
 			"probeLimitAlertTitle": "Quét playlist đã bị giới hạn",
 			"probeLimitAlertTitleGeneric": "Quét đã bị giới hạn",
 			"rangeApply": "Áp dụng phạm vi",
+			"rangeApplyShort": "Áp dụng",
 			"rangeFrom": "Từ",
 			"rangeTo": "Đến",
 			"removeFromListCount_other": "Xóa {{count}} mục khỏi danh sách",
 			"removedCount_other": "{{count}} đã xóa",
 			"restore": "Khôi phục",
+			"rowSelectionTip": "Mẹo: Nhấp vào bất kỳ hàng nào để chuyển đổi lựa chọn",
+			"searchClear": "Xóa tìm kiếm",
+			"searchEmptyDesc": "Thử từ khóa khác hoặc xóa bộ lọc để hiển thị tất cả các mục đã tải.",
+			"searchEmptyTitle": "Không có mục nào khớp",
+			"searchPlaceholder": "Lọc các bản nhạc trong danh sách phát theo bài hát, nghệ sĩ hoặc URL…",
 			"selectAll": "Chọn tất cả",
 			"selectNone": "Bỏ chọn tất cả",
-			"selectedCount_other": "{{count}} đã chọn",
+			"selectedTotalTag": "{{selected}} trên {{total}} đã chọn",
 			"sortApi": "Thứ tự danh sách phát",
+			"sortDurationAsc": "Ngắn nhất",
 			"sortFetchingDates": "Đang tải ngày tải lên…",
 			"sortLabel": "Sắp xếp",
 			"sortUploadAsc": "Cũ nhất trước",
@@ -1170,6 +1482,7 @@
 		"playlistPresets": {
 			"heading": "Chọn chất lượng cho lô",
 			"itemCount_other": "{{count}} mục",
+			"selectedCount": "{{count}} đã chọn",
 			"subhead": "Mỗi video tự xử lý cấp độ đã chọn một cách độc lập — danh sách phát không đồng nhất hoạt động mượt mà."
 		},
 		"playlistProfiles": {
@@ -1189,7 +1502,6 @@
 			"action": {
 				"changeGlobalShort": "Đổi mặc định chung",
 				"chooseFolder": "Chọn thư mục đích",
-				"chooseIcon": "Chọn biểu tượng hồ sơ",
 				"removeLanguage": "Xóa {{code}}",
 				"reset": "Đặt lại hồ sơ",
 				"resetDisabledHint": "Hồ sơ này đã dùng cài đặt tích hợp",
@@ -1229,6 +1541,7 @@
 			},
 			"dialogDescription": "Một thiết lập dùng lại được cho Tải nhanh, URL hàng loạt và danh sách phát.",
 			"dialogTitle": "Hồ sơ tải xuống",
+			"dialogTitleNamed": "Chỉnh sửa hồ sơ — {{profileName}}",
 			"error": {
 				"changeGlobalDestination": "Không thể đổi đích chung.",
 				"folderPicker": "Không thể mở trình chọn thư mục. Hãy nhập đường dẫn thủ công.",
@@ -1241,10 +1554,11 @@
 				"goal": "Tối ưu cho",
 				"icon": "Biểu tượng hồ sơ",
 				"languages": "Ngôn ngữ",
-				"name": "Tên hồ sơ",
 				"nameAndIcon": "Tên và biểu tượng hồ sơ",
 				"nativeAudio": "Âm thanh gốc",
 				"overridePath": "Đường dẫn ghi đè hồ sơ",
+				"pinToUrl": "Ghim vào hồ sơ nhanh URL",
+				"pinToUrlHint": "Hiển thị trên thanh chuyển đổi 1 lần nhấp trên màn hình URL (tối đa {{count}})",
 				"quality": "Chất lượng",
 				"resolution": "Độ phân giải",
 				"source": "Nguồn",
@@ -1264,6 +1578,7 @@
 					"tag": "MP4 · H.264"
 				}
 			},
+			"howProfilePicks": "Cách hồ sơ này chọn",
 			"icon": {
 				"archive": "Lưu trữ",
 				"audio": "Âm thanh",
@@ -1276,6 +1591,7 @@
 				"podcast": "Podcast",
 				"video": "Video"
 			},
+			"iconSelected": "Biểu tượng: {{label}}",
 			"mediaMode": {
 				"audioOnly": {
 					"description": "Nhạc hoặc podcast"
@@ -1301,13 +1617,13 @@
 				"subtitlesOnly": "Hồ sơ này chỉ đưa tệp phụ đề vào hàng đợi. Video, âm thanh, SponsorBlock và chuyển đổi phương tiện đều bị bỏ qua."
 			},
 			"panel": {
-				"advanced": {
-					"description": "Hồ sơ kế thừa đích chung trừ khi bạn đặt ghi đè hồ sơ.",
-					"title": "Tùy chọn nâng cao"
-				},
 				"downloadType": {
 					"description": "Chọn cách tải xuống chính mà bạn muốn.",
 					"title": "Kiểu tải xuống"
+				},
+				"extras": {
+					"description": "Các tệp bổ sung mà hồ sơ này ghi và các phần nó bỏ qua.",
+					"title": "Bổ sung"
 				},
 				"identity": {
 					"description": "Tên và biểu tượng hiển thị trong Tải nhanh, URL hàng loạt và danh sách hồ sơ.",
@@ -1316,6 +1632,10 @@
 				"output": {
 					"enabledCount_other": "Đã bật {{count}}",
 					"title": "Tùy chọn đầu ra"
+				},
+				"saving": {
+					"description": "Nơi hồ sơ này lưu và tên mỗi tệp.",
+					"title": "Nơi lưu"
 				},
 				"sponsorBlock": {
 					"title": "SponsorBlock"
@@ -1340,6 +1660,17 @@
 				"manualAndAuto": "Thủ công và tự động",
 				"manualFirst": "Thủ công trước, rồi tự động",
 				"manualOnly": "Chỉ thủ công"
+			},
+			"tabBadge": {
+				"audio": "Âm thanh",
+				"best": "Tốt nhất",
+				"subtitles": "Phụ đề"
+			},
+			"tabs": {
+				"basics": "Cơ bản & Phương tiện",
+				"extras": "Bổ sung & SB",
+				"save": "Nơi lưu",
+				"subtitles": "Phụ đề"
 			}
 		},
 		"profileSwitchRow": {
@@ -1353,10 +1684,6 @@
 				"saveTo": "thư mục",
 				"sponsorBlock": "SponsorBlock",
 				"subtitles": "phụ đề"
-			},
-			"callout": {
-				"body": "Phụ đề, SponsorBlock, các mục bổ sung như hình thu nhỏ, thư mục và tên tệp trước đây là các bước riêng. Nhấp vào một hàng để thay đổi.",
-				"title": "Mọi cài đặt khác giờ nằm trên trang này"
 			},
 			"changeFormat": "Đổi định dạng",
 			"changed": "Khác với {{profile}}: {{areas}}. Chỉ áp dụng cho lượt tải này.",
@@ -1374,7 +1701,6 @@
 				"sponsorBlock": "SponsorBlock",
 				"subtitles": "Phụ đề"
 			},
-			"rowsHeading": "Mọi thứ khác",
 			"save": {
 				"action": "Lưu hồ sơ",
 				"description": "Lưu các cài đặt này thành hồ sơ để bạn chọn lần sau. Hồ sơ Tải nhanh của bạn không thay đổi.",
@@ -1427,17 +1753,21 @@
 		"steps": {
 			"confirm": "Xác nhận",
 			"folder": "Lưu",
+			"formatAndQuality": "Định dạng & Chất lượng",
 			"formats": "Định dạng",
+			"options": "SponsorBlock & Đầu ra",
 			"output": "Đầu ra",
 			"playlistItems": "Danh sách phát",
 			"playlistItemsGeneric": "Video",
 			"playlistPresets": "Chất lượng",
 			"playlistProfiles": "Hồ sơ",
 			"review": "Xem lại",
+			"saveAndQueue": "Lưu & Đưa vào hàng đợi",
 			"sponsorblock": "SponsorBlock",
 			"subtitles": "Phụ đề",
 			"url": "URL"
 		},
+		"stepsNav": "Các bước tải xuống",
 		"subtitles": {
 			"autoAssNote": "Phụ đề tự động tạo sẽ được lưu dưới dạng SRT thay vì ASS — chúng luôn được làm sạch dữ liệu lặp rolling-cue của YouTube, điều mà trình chuyển đổi ASS của chúng tôi chưa hỗ trợ.",
 			"autoBadge": "Tự động",
@@ -1461,9 +1791,21 @@
 			"sectionAuto": "Tự động tạo",
 			"sectionManual": "Thủ công"
 		},
+		"summary": {
+			"estimated": "Ước tính",
+			"extras": "Bổ sung",
+			"format": "Định dạng",
+			"label": "Nội dung tải xuống này sẽ thực hiện",
+			"notSet": "Chưa thiết lập",
+			"savingTo": "Đang lưu vào",
+			"sponsorBlock": "SponsorBlock",
+			"subtitles": "Phụ đề",
+			"unknownSize": "Không rõ",
+			"untitled": "Chưa thăm dò"
+		},
 		"tabsNavAria": "Điều hướng hồ sơ tải xuống",
+		"title": "Interactive Download",
 		"url": {
-			"advanced": "Nâng cao",
 			"autoRemoveCompleted": {
 				"description": "Gỡ một mục tải xuống khỏi danh sách Tải xuống vài giây sau khi hoàn tất. Tệp vẫn nằm trong thư mục của bạn; các mục thất bại và đã hủy vẫn ở lại danh sách.",
 				"label": "Tự động gỡ các mục tải xuống đã xong"
@@ -1473,8 +1815,6 @@
 				"label": "Thử lại các mục tải thất bại",
 				"unit": "lần"
 			},
-			"bulkButton": "URL hàng loạt",
-			"bulkTooltip": "Thêm và xếp hàng nhiều URL.",
 			"clearAria": "Xóa URL",
 			"clipboard": {
 				"autofilledLink": "Đã thêm liên kết từ bảng nhớ tạm",
@@ -1484,10 +1824,8 @@
 				},
 				"noLink": "Không có liên kết trong bộ nhớ tạm",
 				"readFailed": "Không đọc được bộ nhớ tạm — hãy dán liên kết vào ô nhập thay thế",
-				"replacedLink": "Đã thay bằng liên kết đã sao chép",
 				"toggle": "Theo dõi bộ nhớ tạm",
-				"toggleDescription": "Tự động điền vào trường URL khi bạn sao chép một liên kết YouTube.",
-				"undo": "Hoàn tác"
+				"toggleDescription": "Tự động điền vào trường URL khi bạn sao chép một liên kết YouTube."
 			},
 			"closeToTray": {
 				"toggle": "Ẩn xuống khay khi đóng",
@@ -1512,7 +1850,6 @@
 				"clear": "Xóa",
 				"enabledButNoBrowser": "Chọn một trình duyệt để dùng cookies",
 				"enabledButNoFile": "Chọn một tệp để dùng cookies",
-				"exploreDescription": "Chỉ dùng đăng nhập Khám phá khi một lượt tải cần đến.",
 				"exploreDisabled": "Tab Khám phá đang tắt nên tải xuống không dùng đăng nhập Khám phá của bạn. Hãy bật ở mục Khám phá bên dưới.",
 				"extensionChrome": "Lấy cookies.txt TRÊN MÁY (Chrome)",
 				"extensionFirefox": "cookies.txt (Firefox)",
@@ -1520,14 +1857,61 @@
 				"helpLink": "Cách xuất cookies?",
 				"openExplore": "Mở Khám phá",
 				"placeholder": "Chưa chọn tệp",
+				"profileHelp": "Đối với trình duyệt không được liệt kê, như Floorp, Helium hoặc Falkon, hãy chọn trình duyệt mà nó dựa trên (Firefox hoặc Chromium) và chọn thư mục hồ sơ của nó. Nếu bạn không thấy thư mục, hãy nhập đường dẫn của nó vào hộp thoại thư mục.",
+				"profileHiddenLinux": "Thư mục hồ sơ bị ẩn: nhấn Ctrl+H trong hộp thoại thư mục để hiển thị chúng.",
+				"profileLabel": "Thư mục hồ sơ (tùy chọn)",
+				"profilePlaceholder": "Hồ sơ mặc định của trình duyệt",
 				"recommended": "Khuyên dùng",
 				"risk": "Rủi ro: một cookies.txt chứa mọi phiên đăng nhập của trình duyệt đó — hãy giữ bí mật.",
+				"signInStoppedWorking": "{{site}} đã ngừng hoạt động với thông tin đăng nhập của bạn",
+				"signInStoppedWorkingDetail": "Các nội dung tải xuống từ {{site}} hiện chạy khi đã đăng xuất. Hãy đăng nhập lại vào {{site}} trong <explore>Khám phá</explore> và Creelbox sẽ sử dụng nó.",
 				"sourceBrowser": "Trình duyệt",
 				"sourceExplore": "Đăng nhập Khám phá",
 				"sourceFile": "Tệp",
 				"sourceLabel": "Nguồn cookies",
 				"sourceOff": "Tắt",
-				"toggleDescription": "Hữu ích với các video mà chính tài khoản của bạn xem được, như video riêng tư của bạn."
+				"toggleDescription": "Hữu ích với các video mà chính tài khoản của bạn xem được, như video riêng tư của bạn.",
+				"useSignInAgain": "Sử dụng lại thông tin đăng nhập của tôi"
+			},
+			"deck": {
+				"allProfiles": "Tất cả {{count}} hồ sơ & tùy chỉnh",
+				"autoDownloadHint": "Liên kết bạn sao chép sẽ bắt đầu ngay lập tức với {{profileName}}",
+				"autoDownloadTitle": "Tự động tải xuống các liên kết đã sao chép",
+				"batchPlaceholder": "Dán nhiều URL (mỗi dòng một URL) — Creelbox tự động xóa các mục trùng lặp…",
+				"batchPull_other": "Tải {{count}} URL",
+				"batchReady_other": "Sẵn sàng {{count}} URL",
+				"batchRemove": "Xóa {{url}}",
+				"batchScope": "Áp dụng hồ sơ đang hoạt động cho mọi mục",
+				"clipboardDismiss": "Bỏ qua",
+				"clipboardTitle": "Liên kết trên khay nhớ tạm",
+				"clipboardUse": "Sử dụng liên kết",
+				"dedupe_other": "Đã dọn dẹp {{count}} mục trùng lặp",
+				"headingAccent": "tải xuống sạch sẽ.",
+				"headingLead": "Thả liên kết,",
+				"modeBatch": "Dán theo lô",
+				"modeLabel": "Một liên kết hoặc một danh sách",
+				"modeSmart": "URL thông minh",
+				"output": "Đầu ra",
+				"peekEntries_other": "{{count}} mục",
+				"peekFailed": "Không thể đọc liên kết này. Các nút bên dưới vẫn hoạt động.",
+				"peekLooking": "Đang đọc liên kết…",
+				"peekPickTracks": "Chọn bản nhạc",
+				"peekSizeApprox": "~{{size}} ước tính",
+				"peekWillPull": "Sẽ tải: {{what}}",
+				"pinnedDockCount": "{{used}} / {{total}} đã ghim",
+				"pinnedDockMeta": "Kéo thẻ vào đây để sắp xếp lại • Nhấp vào ghim trên bất kỳ hồ sơ nào bên dưới",
+				"pinnedDockTitle": "Hồ sơ nhanh URL — chuyển đổi 1 lần nhấp",
+				"placeholder": "Dán bất kỳ URL nào — hoặc nhiều liên kết (mỗi dòng một URL)…",
+				"pullsClear": "Xóa các mục đã hoàn thành",
+				"pullsMore_other": "Còn {{count}} mục nữa trong Tải xuống",
+				"pullsOpen": "Mở Tải xuống",
+				"pullsTitle": "Các mục tải xuống đang hoạt động & gần đây",
+				"quickProfiles": "Hồ sơ nhanh — chuyển đổi 1 lần nhấp",
+				"ready": "YouTube & hơn 2.000 trang web đã sẵn sàng",
+				"smartDisabledHint": "Chế độ theo lô vẫn bật khi có nhiều liên kết trong hộp.",
+				"subtitle": "Dán một video, danh sách phát hoặc nhiều URL — Creelbox tự động thích ứng.",
+				"switchProfile": "Chuyển hồ sơ",
+				"title": "Bộ URL"
 			},
 			"downloadConnections": {
 				"description": "Tăng tốc các tệp tải lớn bằng cách lấy nhiều phần của video cùng lúc. Giá trị cao hơn làm tăng khả năng trang web giới hạn bạn.",
@@ -1572,8 +1956,6 @@
 				"globalLabel": "Phím tắt toàn cục",
 				"recording": "Nhấn phím…",
 				"reset": "Đặt lại về mặc định",
-				"sectionDescription": "Tải xuống bất kỳ liên kết bạn sao chép, từ bất kỳ ứng dụng nào, không cần mở Creelbox.",
-				"sectionTitle": "Phím tắt toàn cục",
 				"test": "Kiểm tra",
 				"toggle": "Bật phím tắt toàn cục",
 				"toggleDescriptionDetail": "Sao chép liên kết video ở bất kỳ ứng dụng nào rồi nhấn phím tắt: Creelbox sẽ xếp nó vào hàng đợi bằng hồ sơ đang dùng của bạn, không cần chuyển cửa sổ. Liên kết tới một video trong danh sách phát sẽ tải video đó."
@@ -1589,9 +1971,7 @@
 				"label": "Giới hạn tốc độ tải",
 				"off": "Tắt"
 			},
-			"mascotBusy": "Đang tải xuống trong nền… Tôi có thể làm nhiều việc cùng lúc 😎",
 			"mascotCollection": "Tải nhanh xếp các mục đã tải vào hàng đợi với {{profileName}}. Tải tương tác cho phép bạn xem hoặc chọn các mục trước.",
-			"mascotIdle": "Thả một liên kết và để Creelbox kéo về ✨",
 			"mascotSingle": "Tải nhanh bắt đầu một lượt tải với {{profileName}}. Dùng Tải tương tác để thay đổi một lần.",
 			"mascotVideoInList": "Liên kết này nêu cả một video lẫn danh sách chứa nó: chỉ tải video, hoặc tải danh sách.",
 			"nativeAudioPreference": {
@@ -1629,11 +2009,9 @@
 				}
 			},
 			"openedLink": {
-				"added": "Đã mở liên kết trong Creelbox",
-				"replaced": "Đã thay bằng liên kết được mở trong Creelbox"
+				"added": "Đã mở liên kết trong Creelbox"
 			},
 			"pasteLink": "Dán liên kết",
-			"placeholder": "https://www.youtube.com/watch?v=...",
 			"playlistProbeLimit": {
 				"current": "Giới hạn hiện tại: {{count}} mục",
 				"custom": "Tùy chỉnh…",
@@ -1670,11 +2048,16 @@
 				"to": "đến"
 			},
 			"profile": {
+				"active": "Đang hoạt động",
 				"activeLabel": "Hồ sơ đang dùng",
+				"activeUnpinned": "Đang hoạt động: {{profileName}} (chưa ghim)",
 				"badgeBuiltIn": "Tích hợp",
 				"badgeCustom": "Tùy chỉnh",
 				"badgeDisabled": "Đã ẩn",
+				"badgeGlobal": "Toàn cục",
 				"badgeModified": "Đã sửa",
+				"badgeOff": "Tắt",
+				"badgeOn": "Bật",
 				"builtinName": {
 					"audio-only": "Chỉ âm thanh",
 					"balanced": "Cân bằng 720p",
@@ -1690,7 +2073,16 @@
 					"small-file": "Tệp nhỏ 480p",
 					"subtitles-only": "Chỉ phụ đề"
 				},
+				"capabilityOverride": "Ghi đè",
+				"capabilitySponsorBlock": "SB",
+				"capabilitySubtitles": "+Phụ đề",
 				"changeGlobalDestination": "Đổi thư mục lưu chung",
+				"chooseFolder": "Chọn thư mục khác…",
+				"custom": "Tùy chỉnh",
+				"density": {
+					"grid": "Dạng lưới",
+					"list": "Danh sách thu gọn"
+				},
 				"destinationDetail": {
 					"global": "Đang dùng thư mục lưu chung",
 					"globalSubfolder": "Đang dùng thư mục lưu chung + thư mục con của hồ sơ",
@@ -1701,12 +2093,26 @@
 				"destinationFallback": "Đích lưu",
 				"edit": "Sửa",
 				"editActive": "Sửa hồ sơ đang dùng",
-				"enableHint": "Hồ sơ ẩn vẫn ở đây nhưng biến mất khỏi mọi bộ chọn.",
+				"emptySlotHint": "Ghim bên dưới",
+				"emptySlotTitle": "Khe #{{index}}",
 				"enableToggleAria": "Hiện hồ sơ trong bộ chọn: {{profileName}}",
+				"filter": {
+					"all": "Tất cả",
+					"audio": "Âm thanh & phụ đề",
+					"custom": "Tùy chỉnh",
+					"hidden": "Ẩn",
+					"pinned": "Đã ghim vào URL",
+					"video": "Video"
+				},
+				"hidden": "Ẩn",
+				"hiddenToggle": "Ẩn",
 				"lastEnabledHint": "Giữ ít nhất một hồ sơ khả dụng.",
+				"libraryEmpty": "Không có hồ sơ nào khớp.",
+				"libraryEmptyClear": "Xóa tìm kiếm và bộ lọc",
 				"manageProfiles": "Quản lý hồ sơ",
 				"menuDescription": "Đổi hồ sơ đang dùng cho Tải nhanh, URL hàng loạt và playlist.",
 				"menuTitle": "Đổi hồ sơ",
+				"modified": "Đã sửa đổi",
 				"movableProfile": "hồ sơ có thể di chuyển",
 				"moveCancelled": "Đã hủy di chuyển. Hồ sơ {{profileName}} vẫn ở vị trí {{position}} trên {{count}}.",
 				"moveDropped": "Đã thả hồ sơ {{profileName}} ở vị trí {{position}} trên {{count}}.",
@@ -1716,14 +2122,25 @@
 				"movePickedUp": "Đã nhấc hồ sơ {{profileName}}. Hồ sơ đang ở vị trí {{position}} trên {{count}}.",
 				"newProfile": "Hồ sơ mới",
 				"outputMissing": "Hồ sơ này lưu vào một thư mục chưa được đặt. Hãy chọn thư mục trong hồ sơ, hoặc đặt lại về mặc định.",
-				"panelDescription": "Tạo, chọn, chỉnh sửa hoặc xóa các thiết lập tải xuống có thể dùng lại.",
 				"panelTitle": "Hồ sơ tải xuống",
+				"pinAria": "Ghim {{profileName}} vào màn hình URL",
+				"pinnedFull": "Màn hình URL hiển thị {{count}} mục cùng lúc. Ghim thêm và chúng sẽ chờ khe trống.",
+				"previewOnUrl": "Xem trước trên màn hình URL",
 				"remove": "Xóa",
-				"reorderHint": "Kéo một hồ sơ để di chuyển. Mọi bộ chọn hồ sơ đều theo thứ tự này.",
 				"reset": "Đặt lại",
+				"resetOrder": "Đặt lại thứ tự",
 				"savesTo": "Lưu vào",
+				"searchLabel": "Tìm kiếm hồ sơ",
+				"searchPlaceholder": "Tìm kiếm hồ sơ, 4K, H.264…",
+				"selected": "Đã chọn",
 				"switchAria": "Đổi hồ sơ tải xuống: {{profileName}}",
-				"switchTitle": "Đổi hồ sơ tải xuống"
+				"switchTitle": "Đổi hồ sơ tải xuống",
+				"unpinAria": "Bỏ ghim {{profileName}} khỏi màn hình URL",
+				"urlSlot": "URL #{{index}}",
+				"use": "Sử dụng",
+				"useGlobalFolder": "Sử dụng thư mục toàn cục",
+				"visible": "Hiển thị",
+				"visibleBadge": "{{visible}} hiển thị • {{pinned}} đã ghim vào URL"
 			},
 			"proxy": {
 				"clear": "Xóa",
@@ -1741,26 +2158,6 @@
 			"reports": {
 				"toggle": "Gửi tín hiệu ẩn danh và báo cáo thiết lập",
 				"toggleDescription": "Không theo dõi. Mỗi ngày một lần, một tín hiệu ẩn danh gửi phiên bản ứng dụng, kênh cài đặt, hệ điều hành, ngôn ngữ, quốc gia và khoảng thời gian đã trôi qua kể từ khi cài đặt Creelbox để chúng tôi đếm số người dùng đang hoạt động và người dùng mới. Khi Creelbox thiết lập hoặc cập nhật bộ máy tải xuống hoặc công cụ đa phương tiện, nó cũng báo cáo việc đó có thành công hay không và mất khoảng bao lâu. Không có ID, URL, tiêu đề video hay tên tệp."
-			},
-			"settings": {
-				"behaviorDescription": "Hành vi toàn cục cũng ảnh hưởng đến các tải xuống do hồ sơ điều khiển.",
-				"behaviorHeading": "Hành vi tải xuống",
-				"inputHeading": "Đầu vào"
-			},
-			"style": {
-				"aurora": {
-					"description": "Các bảng kính trên bầu trời chuyển động. Cần tăng tốc đồ họa.",
-					"label": "Aurora"
-				},
-				"minimal": {
-					"description": "Bề mặt đặc, yên tĩnh. Chạy nhẹ trên mọi máy tính.",
-					"label": "Tối giản"
-				},
-				"modeDescription": "Cả hai kiểu giao diện đều có bản sáng và tối.",
-				"modeLabel": "Kiểu giao diện",
-				"panelDescription": "Giao diện của Creelbox. Chuyển giữa sáng và tối ở chân trang.",
-				"panelTitle": "Giao diện",
-				"unavailableNotice": "{{style}} cần tăng tốc đồ họa, hiện không khả dụng nên Creelbox đang hiển thị {{fallback}}."
 			},
 			"tabs": {
 				"profiles": "Hồ sơ",

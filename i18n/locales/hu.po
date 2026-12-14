@@ -11,21 +11,37 @@ msgctxt "about.button"
 msgid "About"
 msgstr "Névjegy"
 
+msgctxt "about.forkNotice"
+msgid "Built on a GPLv3 project by Antonio Orionus. Independent of it, and not endorsed by its author."
+msgstr "Antonio Orionus egyik GPLv3-as projektjére épül. Attól független, és a szerzője nem támogatja."
+
 msgctxt "about.githubLink"
 msgid "GitHub"
 msgstr "GitHub"
 
+msgctxt "about.headlineSubtitle"
+msgid "Downloader with a browser built in"
+msgstr "Letöltő beépített böngészővel"
+
 msgctxt "about.licenseLine"
-msgid "GPLv3 · by Antonio Orionus"
-msgstr "GPLv3 · készítette: Antonio Orionus"
+msgid "GPLv3 · by Mohamed Fayis Elayodath"
+msgstr "GPLv3 · készítette: Mohamed Fayis Elayodath"
+
+msgctxt "about.meta"
+msgid "Version {{version}} • Free & Open Source • Windows, macOS & Linux"
+msgstr "{{version}} verzió • Ingyenes és nyílt forráskódú • Windows, macOS és Linux"
 
 msgctxt "about.openTitle"
 msgid "About Creelbox"
 msgstr "Az Creelbox névjegye"
 
+msgctxt "about.reportIssue"
+msgid "Report an issue"
+msgstr "Hiba jelentése"
+
 msgctxt "about.tagline"
-msgid "Fast, friendly downloader for YouTube and 2000+ other sites."
-msgstr "Gyors, kényelmes letöltő a YouTube-hoz és több mint 2000 másik webhelyhez."
+msgid "Paste a link, or browse to it. YouTube and 2000+ other sites."
+msgstr "Illesszen be egy hivatkozást, vagy böngésszen odáig. YouTube és több mint 2000 másik webhely."
 
 msgctxt "about.thirdPartyNotices"
 msgid "View third-party notices"
@@ -70,14 +86,6 @@ msgstr "Naplók"
 msgctxt "app.saveDiagnostics"
 msgid "Save diagnostics file"
 msgstr "Diagnosztikai fájl mentése"
-
-msgctxt "app.saveDiagnosticsDescription"
-msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
-msgstr "A naplókat és az alkalmazás adatait egyetlen fájlba menti a Letöltések mappába, amelyet csatolhat egy GitHub-hibajelentéshez. A felhasználói mappa neve eltávolításra kerül; a videók hivatkozásai és címei megmaradnak."
-
-msgctxt "app.styleHint"
-msgid "New: choose Aurora or Minimal here"
-msgstr "Új: itt választhat az Aurora és a Minimal között"
 
 msgctxt "app.theme"
 msgid "Theme"
@@ -177,38 +185,6 @@ msgctxt "dialogs.rendererCrashed.reload"
 msgid "Reload"
 msgstr "Újratöltés"
 
-msgctxt "donate.copied"
-msgid "Copied!"
-msgstr "Másolva!"
-
-msgctxt "donate.copyAddress"
-msgid "Copy address"
-msgstr "Cím másolása"
-
-msgctxt "donate.description"
-msgid "Creelbox is free and open-source, with no ads or paid tier. Donations are optional and buy no influence over the roadmap."
-msgstr "Az Creelbox ingyenes és nyílt forráskódú, hirdetések és fizetős szint nélkül. Az adományok önkéntesek, és nem adnak beleszólást a fejlesztési tervekbe."
-
-msgctxt "donate.footerLabel"
-msgid "Donate"
-msgstr "Adomány"
-
-msgctxt "donate.footerTooltip"
-msgid "Support Creelbox"
-msgstr "Az Creelbox támogatása"
-
-msgctxt "donate.qrAlt"
-msgid "{{coin}} donation address QR code"
-msgstr "{{coin}} adományozási cím QR-kódja"
-
-msgctxt "donate.title"
-msgid "Support Creelbox"
-msgstr "Az Creelbox támogatása"
-
-msgctxt "donate.warning"
-msgid "Crypto payments are irreversible. Send only on the network shown, and compare the whole address."
-msgstr "A kriptovalutás fizetések visszavonhatatlanok. Csak a megjelenített hálózaton küldjön, és a teljes címet hasonlítsa össze."
-
 msgctxt "errors.noSubtitlesIn"
 msgid "This video has no subtitles in {{languages}}."
 msgstr "Ehhez a videóhoz nem érhető el felirat a következő nyelveken: {{languages}}."
@@ -244,6 +220,10 @@ msgstr "A webhely blokkolja az erről a kapcsolatról érkező kéréseket. Pró
 msgctxt "errors.ytdlp.loginRequired"
 msgid "This video needs a signed-in account."
 msgstr "Ehhez a videóhoz bejelentkezett fiók szükséges."
+
+msgctxt "errors.ytdlp.mediaUrlRefused"
+msgid "The site refused the media link after reading the page, which usually means the link expired or the extractor is out of date. Retry to fetch a fresh one; if it keeps failing, update yt-dlp in Settings."
+msgstr "A webhely az oldal beolvasása után elutasította a médiahivatkozást, ami általában arra utal, hogy a hivatkozás lejárt vagy a kinyerő elavult. Próbálja újra egy friss hivatkozás lekéréséhez; ha továbbra sem sikerül, frissítse a yt-dlp-t a Beállításokban."
 
 msgctxt "errors.ytdlp.missingDependency"
 msgid "Creelbox could not find FFmpeg or FFprobe. Run setup again or set an FFmpeg location, then retry the download."
@@ -313,6 +293,50 @@ msgctxt "explore.error.retry"
 msgid "Retry"
 msgstr "Újra"
 
+msgctxt "explore.home.body"
+msgid "Browse ad-free inside Creelbox. Right-click any video, playlist or Short to pull it with your active profile."
+msgstr "Böngésszen reklámmentesen a Creelboxon belül. Kattintson jobb gombbal bármelyik videóra, lejátszási listára vagy Shortsra, hogy letöltse az aktív profillal."
+
+msgctxt "explore.home.dial.archive"
+msgid "Films, concerts and talks"
+msgstr "Filmek, koncertek és előadások"
+
+msgctxt "explore.home.dial.bandcamp"
+msgid "Full albums and FLAC"
+msgstr "Teljes albumok és FLAC"
+
+msgctxt "explore.home.dial.dailymotion"
+msgid "HD broadcast streams"
+msgstr "HD közvetítések"
+
+msgctxt "explore.home.dial.reddit"
+msgid "Video with its audio merged"
+msgstr "Videó egyesített hanggal"
+
+msgctxt "explore.home.dial.soundcloud"
+msgid "Sets, mixes and lossless"
+msgstr "Szettek, mixek és veszteségmentes hang"
+
+msgctxt "explore.home.dial.twitch"
+msgid "Past broadcasts and clips"
+msgstr "Korábbi közvetítések és klipek"
+
+msgctxt "explore.home.dial.vimeo"
+msgid "4K ProRes and cinema"
+msgstr "4K ProRes és mozi"
+
+msgctxt "explore.home.dial.youtube"
+msgid "Videos, Shorts and mixes"
+msgstr "Videók, Shorts és mixek"
+
+msgctxt "explore.home.titleAccent"
+msgid "2,000+ supported sites"
+msgstr "több mint 2000 támogatott webhely"
+
+msgctxt "explore.home.titleLead"
+msgid "Explore"
+msgstr "Felfedezés"
+
 msgctxt "explore.linkCallout.body"
 msgid "Right-click any video, playlist or channel link on the page to download it with your active profile, pick another profile, or open the step-by-step flow."
 msgstr "Kattintson jobb gombbal bármelyik videó-, lejátszási lista- vagy csatornahivatkozásra az oldalon, hogy letöltse az aktív profillal, másik profilt válasszon, vagy megnyissa a lépésenkénti folyamatot."
@@ -344,6 +368,10 @@ msgstr "A feltöltések letöltése a háttérben"
 msgctxt "explore.linkMenu.background.watchLater"
 msgid "Download Watch later in the background"
 msgstr "A „Megtekintés később” lista letöltése a háttérben"
+
+msgctxt "explore.linkMenu.chooseFromList"
+msgid "Choose what to download…"
+msgstr "Válassza ki, mit tölt le…"
 
 msgctxt "explore.linkMenu.copyLink"
 msgid "Copy link"
@@ -437,10 +465,6 @@ msgctxt "explore.nudge.useExplore"
 msgid "Use Explore sign-in"
 msgstr "Felfedezés-bejelentkezés használata"
 
-msgctxt "explore.settings.description"
-msgid "Browse YouTube or any other site inside Creelbox, and sign in for videos that need an account."
-msgstr "Böngésszen a YouTube-on vagy bármely más webhelyen az Creelboxban, és jelentkezzen be a fiókot igénylő videókhoz."
-
 msgctxt "explore.settings.idleUnload"
 msgid "Free memory while away"
 msgstr "Memória felszabadítása távollétben"
@@ -485,13 +509,87 @@ msgctxt "explore.settings.signOutDescription"
 msgid "Clears your sign-ins and browsing data in Explore, on every site."
 msgstr "Minden webhelyen törli a bejelentkezéseket és a böngészési adatokat a Felfedezésben."
 
-msgctxt "explore.settings.title"
-msgid "Explore"
-msgstr "Felfedezés"
+msgctxt "explore.sniffer.activeProfile"
+msgid "Active profile"
+msgstr "Aktív profil"
+
+#. Plural form "one" for hu: used for counts like 1.
+msgctxt "explore.sniffer.detected_one"
+msgid "{{count}} detected"
+msgstr "{{count}} észlelve"
+
+#. Plural form "other" for hu: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.sniffer.detected_other"
+msgid "{{count}} detected"
+msgstr "{{count}} észlelve"
+
+msgctxt "explore.sniffer.empty"
+msgid "Nothing playable found on this page."
+msgstr "Nem található lejátszható tartalom ezen az oldalon."
+
+msgctxt "explore.sniffer.failed"
+msgid "Could not read this page."
+msgstr "Nem sikerült beolvasni ezt az oldalt."
+
+#. Plural form "one" for hu: used for counts like 1.
+msgctxt "explore.sniffer.found_one"
+msgid "{{count}} playable stream on this page"
+msgstr "{{count}} lejátszható adatfolyam ezen az oldalon"
+
+#. Plural form "other" for hu: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.sniffer.found_other"
+msgid "{{count}} playable streams on this page"
+msgstr "{{count}} lejátszható adatfolyam ezen az oldalon"
+
+msgctxt "explore.sniffer.open"
+msgid "Streams on this page"
+msgstr "Adatfolyamok ezen az oldalon"
+
+msgctxt "explore.sniffer.pickSome"
+msgid "Pick a stream above"
+msgstr "Válasszon egy adatfolyamot fent"
+
+msgctxt "explore.sniffer.pullOne"
+msgid "Download {{title}}"
+msgstr "{{title}} letöltése"
+
+#. Plural form "one" for hu: used for counts like 1.
+msgctxt "explore.sniffer.pullSelected_one"
+msgid "Download {{count}} selected"
+msgstr "{{count}} kijelölt letöltése"
+
+#. Plural form "other" for hu: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.sniffer.pullSelected_other"
+msgid "Download {{count}} selected"
+msgstr "{{count}} kijelölt letöltése"
+
+msgctxt "explore.sniffer.reading"
+msgid "Reading the page…"
+msgstr "Oldal beolvasása…"
+
+msgctxt "explore.sniffer.title"
+msgid "Detected on page"
+msgstr "Az oldalon észlelve"
 
 msgctxt "explore.tabLabel"
 msgid "Explore"
 msgstr "Felfedezés"
+
+msgctxt "explore.tabs.aria"
+msgid "Open pages"
+msgstr "Megnyitott oldalak"
+
+msgctxt "explore.tabs.close"
+msgid "Close this page"
+msgstr "Oldal bezárása"
+
+msgctxt "explore.tabs.open"
+msgid "New page"
+msgstr "Új oldal"
+
+msgctxt "explore.tabs.untitled"
+msgid "New page"
+msgstr "Új oldal"
 
 msgctxt "explore.toolbar.adBlock.accountNote"
 msgid "YouTube may push back on ad blockers for signed-in accounts."
@@ -500,6 +598,16 @@ msgstr "A YouTube ellenállhat a hirdetésblokkolóknak a bejelentkezett fiókok
 msgctxt "explore.toolbar.adBlock.aria"
 msgid "Ad blocker"
 msgstr "Hirdetésblokkoló"
+
+#. Plural form "one" for hu: used for counts like 1.
+msgctxt "explore.toolbar.adBlock.blocked_one"
+msgid "{{count}} request blocked on this page"
+msgstr "{{count}} kérés blokkolva ezen az oldalon"
+
+#. Plural form "other" for hu: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.toolbar.adBlock.blocked_other"
+msgid "{{count}} requests blocked on this page"
+msgstr "{{count}} kérés blokkolva ezen az oldalon"
 
 msgctxt "explore.toolbar.adBlock.off"
 msgid "Ad blocker: off — click to turn on"
@@ -529,6 +637,14 @@ msgctxt "explore.toolbar.aria"
 msgid "Explore browser controls"
 msgstr "A Felfedezés böngészővezérlői"
 
+msgctxt "explore.toolbar.autoDownload.aria"
+msgid "Auto-download copied links"
+msgstr "Másolt hivatkozások automatikus letöltése"
+
+msgctxt "explore.toolbar.autoDownload.hint"
+msgid "Auto-download copied links with {{profileName}}"
+msgstr "Másolt hivatkozások automatikus letöltése ezzel: {{profileName}}"
+
 msgctxt "explore.toolbar.back"
 msgid "Back"
 msgstr "Vissza"
@@ -545,6 +661,14 @@ msgctxt "explore.toolbar.downloadWithProfile"
 msgid "Download · {{profileName}}"
 msgstr "Letöltés · {{profileName}}"
 
+msgctxt "explore.toolbar.focus"
+msgid "Cinema focus"
+msgstr "Mozimód"
+
+msgctxt "explore.toolbar.focusExit"
+msgid "Leave cinema focus"
+msgstr "Kilépés a mozimódból"
+
 msgctxt "explore.toolbar.forward"
 msgid "Forward"
 msgstr "Előre"
@@ -558,12 +682,16 @@ msgid "Open a video, playlist, or channel to download it"
 msgstr "Nyisson meg egy videót, lejátszási listát vagy csatornát a letöltéshez"
 
 msgctxt "explore.toolbar.home"
-msgid "YouTube home"
-msgstr "YouTube kezdőlap"
+msgid "Explore home"
+msgstr "Felfedezés kezdőlap"
 
 msgctxt "explore.toolbar.interactiveHint"
 msgid "Interactive Download: choose format, subtitles and more…"
 msgstr "Interaktív letöltés: formátum, feliratok és egyebek kiválasztása…"
+
+msgctxt "explore.toolbar.mute"
+msgid "Mute this page"
+msgstr "Oldal némítása"
 
 msgctxt "explore.toolbar.refusedHint"
 msgid "Explore can't open that address."
@@ -572,6 +700,18 @@ msgstr "A Felfedezés nem tudja megnyitni ezt a címet."
 msgctxt "explore.toolbar.reload"
 msgid "Reload"
 msgstr "Újratöltés"
+
+msgctxt "explore.toolbar.scheme.insecure"
+msgid "Not encrypted"
+msgstr "Nem titkosított"
+
+msgctxt "explore.toolbar.scheme.none"
+msgid "No page loaded"
+msgstr "Nincs betöltött oldal"
+
+msgctxt "explore.toolbar.scheme.secure"
+msgid "Encrypted connection"
+msgstr "Titkosított kapcsolat"
 
 msgctxt "explore.toolbar.searchTooLong"
 msgid "That search is too long."
@@ -584,6 +724,10 @@ msgstr "Ez a videó"
 msgctxt "explore.toolbar.thisVideoHint"
 msgid "Download just this video with {{profileName}}"
 msgstr "Csak ennek a videónak a letöltése ezzel a profillal: {{profileName}}"
+
+msgctxt "explore.toolbar.unmute"
+msgid "Unmute this page"
+msgstr "Oldal némításának feloldása"
 
 msgctxt "explore.toolbar.zoom.hint"
 msgid "Page zoom: {{percent}}%"
@@ -790,6 +934,10 @@ msgstr "Ez a mappa túl mélyen van a rendszer számára. A letöltés még így
 msgctxt "notifications.filenameTemplateCannotFit"
 msgid "This video's name can't fit every part of your template, so the default name was used."
 msgstr "A videó neve nem fér el a sablon minden részében, ezért az alapértelmezett nevet használtuk."
+
+msgctxt "notifications.folderPickerFailed"
+msgid "Could not open the folder picker."
+msgstr "Nem sikerült megnyitni a mappaválasztót."
 
 msgctxt "notifications.folderSelectFailed"
 msgid "Could not open the folder picker."
@@ -1093,6 +1241,10 @@ msgctxt "playlistPresets.videoFormatDesc.mp4"
 msgid "Prefer H.264 video + AAC audio in MP4 when possible"
 msgstr "Lehetőség szerint H.264 videó + AAC hang MP4-ben"
 
+msgctxt "queue.addUrl"
+msgid "Add URL"
+msgstr "URL hozzáadása"
+
 msgctxt "queue.artifact.companion"
 msgid "Companion"
 msgstr "Kísérő"
@@ -1136,8 +1288,8 @@ msgid "Remove each download from the list a few seconds after it finishes. Files
 msgstr "Minden letöltést eltávolít a listáról néhány másodperccel a befejezése után. A fájlok a mappában maradnak."
 
 msgctxt "queue.autoRemoveCompleted.label"
-msgid "Auto-clear done"
-msgstr "Kész elemek törlése"
+msgid "Auto-clear"
+msgstr "Automatikus ürítés"
 
 msgctxt "queue.cancelAllTitle"
 msgid "Cancel all active and pending downloads"
@@ -1239,6 +1391,10 @@ msgctxt "queue.empty"
 msgid "Queued downloads will appear here"
 msgstr "A sorba állított letöltések itt jelennek meg"
 
+msgctxt "queue.emptyDescription"
+msgid "Downloads you start from the URL box, from Explore, or with the global hotkey land here."
+msgstr "Az URL-mezőből, a Felfedezésből vagy a globális gyorsbillentyűvel indított letöltések itt jelennek meg."
+
 msgctxt "queue.filterAll"
 msgid "All"
 msgstr "Mind"
@@ -1247,13 +1403,177 @@ msgctxt "queue.filtersLabel"
 msgid "Queue status filters"
 msgstr "Sor állapotszűrői"
 
+msgctxt "queue.find.allSites"
+msgid "All sites"
+msgstr "Minden webhely"
+
+msgctxt "queue.find.clear"
+msgid "Clear"
+msgstr "Törlés"
+
+msgctxt "queue.find.media.all"
+msgid "All types"
+msgstr "Minden típus"
+
+msgctxt "queue.find.media.audio"
+msgid "Audio only"
+msgstr "Csak hang"
+
+msgctxt "queue.find.media.subtitles"
+msgid "Subtitles"
+msgstr "Feliratok"
+
+msgctxt "queue.find.media.video"
+msgid "Video"
+msgstr "Videó"
+
+msgctxt "queue.find.mediaLabel"
+msgid "Filter by what it saves"
+msgstr "Szűrés mentett típus szerint"
+
+msgctxt "queue.find.noMatches"
+msgid "No downloads match your filters"
+msgstr "Egyetlen letöltés sem felel meg a szűrőknek"
+
+msgctxt "queue.find.noMatchesDescription"
+msgid "Try clearing the search or switching back to All."
+msgstr "Próbálja meg törölni a keresést, vagy váltson vissza a Mind lehetőségre."
+
+msgctxt "queue.find.placeholder"
+msgid "Search title, URL, format…"
+msgstr "Keresés címre, URL-re, formátumra…"
+
+msgctxt "queue.find.reset"
+msgid "Reset filters"
+msgstr "Szűrők visszaállítása"
+
+msgctxt "queue.find.siteLabel"
+msgid "Filter by site"
+msgstr "Szűrés webhely szerint"
+
 msgctxt "queue.globalActionsLabel"
 msgid "All items"
 msgstr "Minden elem"
 
-msgctxt "queue.header"
-msgid "Downloads"
-msgstr "Letöltések"
+msgctxt "queue.inspector.added"
+msgid "Added"
+msgstr "Hozzáadva"
+
+msgctxt "queue.inspector.copied"
+msgid "Copied"
+msgstr "Másolva"
+
+msgctxt "queue.inspector.copyLink"
+msgid "Copy link"
+msgstr "Hivatkozás másolása"
+
+msgctxt "queue.inspector.copyLogs"
+msgid "Copy diagnostic log"
+msgstr "Diagnosztikai napló másolása"
+
+msgctxt "queue.inspector.details"
+msgid "Details"
+msgstr "Részletek"
+
+msgctxt "queue.inspector.emptyDescription"
+msgid "Pick a row to see where it came from, what it is saving and which files it made."
+msgstr "Válasszon egy sort, hogy megnézze, honnan származik, mit ment és milyen fájlokat hozott létre."
+
+msgctxt "queue.inspector.emptyTitle"
+msgid "Nothing selected"
+msgstr "Nincs kijelölés"
+
+msgctxt "queue.inspector.errorTitle"
+msgid "Couldn't complete transfer"
+msgstr "Az átvitel nem fejezhető be"
+
+msgctxt "queue.inspector.files"
+msgid "Files ({{count}})"
+msgstr "Fájlok ({{count}})"
+
+msgctxt "queue.inspector.finished"
+msgid "Finished"
+msgstr "Befejezve"
+
+msgctxt "queue.inspector.format"
+msgid "Format"
+msgstr "Formátum"
+
+msgctxt "queue.inspector.inspectLogs"
+msgid "Inspect logs"
+msgstr "Naplók megtekintése"
+
+msgctxt "queue.inspector.label"
+msgid "Download details"
+msgstr "Letöltés részletei"
+
+msgctxt "queue.inspector.logs"
+msgid "Logs"
+msgstr "Naplók"
+
+msgctxt "queue.inspector.missing"
+msgid "Missing"
+msgstr "Hiányzik"
+
+msgctxt "queue.inspector.noFiles"
+msgid "No files yet."
+msgstr "Még nincsenek fájlok."
+
+msgctxt "queue.inspector.noLogs"
+msgid "Nothing yet. A log covers the run you are in; it is not kept across restarts."
+msgstr "Még nincs semmi. A napló az aktuális futtatást rögzíti; újraindításkor nem marad meg."
+
+msgctxt "queue.inspector.notSet"
+msgid "Not set"
+msgstr "Nincs beállítva"
+
+msgctxt "queue.inspector.off"
+msgid "Off"
+msgstr "Ki"
+
+msgctxt "queue.inspector.openFolder"
+msgid "Open"
+msgstr "Megnyitás"
+
+msgctxt "queue.inspector.progress"
+msgid "Progress"
+msgstr "Folyamat"
+
+msgctxt "queue.inspector.remove"
+msgid "Remove"
+msgstr "Eltávolítás"
+
+msgctxt "queue.inspector.retryNow"
+msgid "Retry Now"
+msgstr "Újra most"
+
+msgctxt "queue.inspector.savingTo"
+msgid "Saving to"
+msgstr "Mentés ide"
+
+msgctxt "queue.inspector.source"
+msgid "Source"
+msgstr "Forrás"
+
+msgctxt "queue.inspector.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "queue.inspector.state"
+msgid "State"
+msgstr "Állapot"
+
+msgctxt "queue.inspector.subtitles"
+msgid "Subtitles"
+msgstr "Feliratok"
+
+msgctxt "queue.inspector.unknown"
+msgid "Unknown"
+msgstr "Ismeretlen"
+
+msgctxt "queue.inspectorToggle"
+msgid "Show or hide the details panel"
+msgstr "Részletek panel megjelenítése vagy elrejtése"
 
 msgctxt "queue.item.audioKept"
 msgid "Sound not removed"
@@ -1275,6 +1595,10 @@ msgctxt "queue.item.openDestinationFolder"
 msgid "Open destination folder"
 msgstr "Célmappa megnyitása"
 
+msgctxt "queue.item.openDestinationFolderShort"
+msgid "Reveal"
+msgstr "Megjelenítés"
+
 msgctxt "queue.item.pause"
 msgid "Pause"
 msgstr "Szünet"
@@ -1286,6 +1610,10 @@ msgstr "Csak függőben lévők"
 msgctxt "queue.item.pullNow"
 msgid "Pull now — skip the queue"
 msgstr "Letöltés most – sor átugrása"
+
+msgctxt "queue.item.pullNowShort"
+msgid "Prioritize"
+msgstr "Előrevétel"
 
 msgctxt "queue.item.qualityLimited"
 msgid "Limited to {{height}}p"
@@ -1367,6 +1695,10 @@ msgctxt "queue.item.waitingHint"
 msgid "{{site}} is rate-limiting this connection. Creelbox fetches this link's details after {{time}}, so the limit can clear."
 msgstr "A(z) {{site}} korlátozza a kérések számát erről a kapcsolatról. Az Creelbox {{time}} után kéri le a hivatkozás adatait, hogy a korlát feloldódhasson."
 
+msgctxt "queue.item.waitingHintDownload"
+msgid "{{site}} is rate-limiting this connection. Creelbox starts no download from {{site}} before {{time}}, so the limit can clear."
+msgstr "A(z) {{site}} korlátozza ezt a kapcsolatot. A Creelbox {{time}} előtt nem indít letöltést a(z) {{site}} webhelyről, hogy a korlát feloldódhasson."
+
 msgctxt "queue.listOffer.dismiss"
 msgid "Dismiss"
 msgstr "Elvetés"
@@ -1423,6 +1755,10 @@ msgctxt "queue.listOffer.hint"
 msgid "Adds the list as its own row. This video is left out."
 msgstr "A listát külön sorként adja hozzá. Ez a videó kimarad."
 
+msgctxt "queue.pauseAll"
+msgid "Pause All"
+msgstr "Összes szüneteltetése"
+
 msgctxt "queue.pauseAllTitle"
 msgid "Pause every active download and stop new ones from starting"
 msgstr "Minden aktív letöltés szüneteltetése, és az újak indításának leállítása"
@@ -1430,6 +1766,38 @@ msgstr "Minden aktív letöltés szüneteltetése, és az újak indításának l
 msgctxt "queue.pausedBanner"
 msgid "The queue is paused — waiting items won't start until you resume it"
 msgstr "A sor szünetel – a várakozó elemek nem indulnak el, amíg nem folytatja"
+
+msgctxt "queue.quickAdd.cancel"
+msgid "Cancel"
+msgstr "Mégse"
+
+msgctxt "queue.quickAdd.confirm"
+msgid "Add to queue"
+msgstr "Hozzáadás a sorhoz"
+
+msgctxt "queue.quickAdd.description"
+msgid "Downloads it with the profile in force. The URL screen is where a download is set up in full."
+msgstr "Az érvényben lévő profillal tölti le. A letöltés teljes beállítása az URL-képernyőn végezhető el."
+
+msgctxt "queue.quickAdd.placeholder"
+msgid "https://www.youtube.com/watch?v=…"
+msgstr "https://www.youtube.com/watch?v=…"
+
+msgctxt "queue.quickAdd.profileLabel"
+msgid "Downloads with"
+msgstr "Letöltés ezzel"
+
+msgctxt "queue.quickAdd.title"
+msgid "Add a link to the queue"
+msgstr "Hivatkozás hozzáadása a sorhoz"
+
+msgctxt "queue.quickAdd.urlLabel"
+msgid "Link"
+msgstr "Hivatkozás"
+
+msgctxt "queue.resumeAll"
+msgid "Resume All"
+msgstr "Összes folytatása"
 
 msgctxt "queue.resumeAllTitle"
 msgid "Resume paused downloads and let the queue keep going"
@@ -1439,17 +1807,105 @@ msgctxt "queue.resumeQueueAction"
 msgid "Resume queue"
 msgstr "Sor folytatása"
 
-msgctxt "queue.selectedActionsLabel"
-msgid "Selected items"
-msgstr "Kijelölt elemek"
+#. Plural form "one" for hu: used for counts like 1.
+msgctxt "queue.retryFailed_one"
+msgid "Retry Failed ({{count}})"
+msgstr "Sikertelenek újrapróbálása ({{count}})"
 
-msgctxt "queue.selectionSummary"
-msgid "{{selected}} selected · {{total}} total"
-msgstr "{{selected}} kijelölve · összesen {{total}}"
+#. Plural form "other" for hu: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "queue.retryFailed_other"
+msgid "Retry Failed ({{count}})"
+msgstr "Sikertelenek újrapróbálása ({{count}})"
+
+msgctxt "queue.select.all"
+msgid "Select every download shown"
+msgstr "Összes megjelenített letöltés kijelölése"
+
+msgctxt "queue.select.clear"
+msgid "Clear"
+msgstr "Törlés"
+
+#. Plural form "one" for hu: used for counts like 1.
+msgctxt "queue.select.count_one"
+msgid "{{count}} selected"
+msgstr "{{count}} kijelölve"
+
+#. Plural form "other" for hu: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "queue.select.count_other"
+msgid "{{count}} selected"
+msgstr "{{count}} kijelölve"
+
+msgctxt "queue.select.row"
+msgid "Select {{title}}"
+msgstr "{{title}} kijelölése"
+
+msgctxt "queue.sort.addedDesc"
+msgid "Newest first"
+msgstr "Legújabb elöl"
+
+msgctxt "queue.sort.label"
+msgid "Sort the queue"
+msgstr "A sor rendezése"
+
+msgctxt "queue.sort.progressDesc"
+msgid "Progress"
+msgstr "Folyamat"
+
+msgctxt "queue.sort.sizeDesc"
+msgid "Largest size"
+msgstr "Legnagyobb méret"
+
+msgctxt "queue.sort.statusAsc"
+msgid "Status"
+msgstr "Állapot"
+
+msgctxt "queue.sort.titleAsc"
+msgid "Title A–Z"
+msgstr "Cím A–Z"
+
+msgctxt "queue.statusGroup.active"
+msgid "Active"
+msgstr "Aktív"
+
+msgctxt "queue.statusGroup.all"
+msgid "All"
+msgstr "Mind"
+
+msgctxt "queue.statusGroup.done"
+msgid "Completed"
+msgstr "Befejezett"
+
+msgctxt "queue.statusGroup.error"
+msgid "Error"
+msgstr "Hiba"
+
+msgctxt "queue.statusGroup.paused"
+msgid "Paused"
+msgstr "Szüneteltetve"
+
+msgctxt "queue.statusStrip.build"
+msgid "Creelbox {{version}}"
+msgstr "Creelbox {{version}}"
+
+msgctxt "queue.statusStrip.profile"
+msgid "Profile: {{name}}"
+msgstr "Profil: {{name}}"
+
+msgctxt "queue.statusStrip.switchProfile"
+msgid "Change the profile in force: {{name}}"
+msgstr "Érvényben lévő profil váltása: {{name}}"
+
+msgctxt "queue.summaryBar"
+msgid "{{active}} active • {{paused}} paused • {{done}} completed • {{error}} errors"
+msgstr "{{active}} aktív • {{paused}} szüneteltetve • {{done}} befejezve • {{error}} hibás"
 
 msgctxt "queue.tabLabel"
 msgid "Downloads"
 msgstr "Letöltések"
+
+msgctxt "queue.table.actions"
+msgid "Actions"
+msgstr "Műveletek"
 
 msgctxt "queue.table.added"
 msgid "Added"
@@ -1543,6 +1999,28 @@ msgctxt "queue.tabTip"
 msgid "Downloads live in the Downloads tab now — open it anytime to track progress."
 msgstr "A letöltések mostantól a Letöltések lapon találhatók – bármikor megnyithatja a haladás követéséhez."
 
+#. Plural form "one" for hu: used for counts like 1.
+msgctxt "queue.totalCount_one"
+msgid "{{count}} total"
+msgstr "Összesen {{count}}"
+
+#. Plural form "other" for hu: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "queue.totalCount_other"
+msgid "{{count}} total"
+msgstr "Összesen {{count}}"
+
+msgctxt "queue.view.cards"
+msgid "Show as cards"
+msgstr "Megjelenítés kártyaként"
+
+msgctxt "queue.view.label"
+msgid "How downloads are shown"
+msgstr "Letöltések megjelenítése"
+
+msgctxt "queue.view.table"
+msgid "Show as a table"
+msgstr "Megjelenítés táblázatként"
+
 msgctxt "releaseNotes.continue"
 msgid "Continue"
 msgstr "Folytatás"
@@ -1614,6 +2092,14 @@ msgstr "Ellenőrizze az internetkapcsolatot, majd próbálja újra."
 msgctxt "repair.causes.downloadFailed.title"
 msgid "Couldn't download what Creelbox needs"
 msgstr "Nem sikerült letölteni az Creelbox működéséhez szükséges elemeket"
+
+msgctxt "repair.causes.downloadStalled.body"
+msgid "Your connection to the download server is too slow or keeps dropping. Try again."
+msgstr "A kapcsolat a letöltési kiszolgálóval túl lassú, vagy folyamatosan megszakad. Próbálja újra."
+
+msgctxt "repair.causes.downloadStalled.title"
+msgid "The download stopped moving"
+msgstr "A letöltés leállt"
 
 msgctxt "repair.causes.extractFailed.body"
 msgid "Try again to download it fresh."
@@ -1722,10 +2208,6 @@ msgstr "A telepítés leállt"
 msgctxt "repair.title"
 msgid "Setup needs your help"
 msgstr "A telepítéshez segítség kell"
-
-msgctxt "selectionOrder.editorTitle"
-msgid "How this profile picks"
-msgstr "Hogyan választ ez a profil"
 
 msgctxt "selectionOrder.rank.aacFileType.label"
 msgid "AAC audio"
@@ -1918,6 +2400,316 @@ msgstr "Miért ez?"
 msgctxt "selectionOrder.whyTitle"
 msgid "Why the profile picked this"
 msgstr "Miért ezt választotta a profil"
+
+msgctxt "settings.appearance.aboutDesc"
+msgid "Version and licence, sharing, and telling us what is wrong."
+msgstr "Verzió és licenc, megosztás és hibák jelentése."
+
+msgctxt "settings.appearance.language"
+msgid "Language"
+msgstr "Nyelv"
+
+msgctxt "settings.appearance.languageDesc"
+msgid "Creelbox speaks fifty."
+msgstr "A Creelbox ötven nyelven beszél."
+
+msgctxt "settings.appearance.theme"
+msgid "Theme"
+msgstr "Téma"
+
+msgctxt "settings.appearance.themeCycleSub"
+msgid "The rail button cycles the same setting"
+msgstr "Az oldalsáv gombja ugyanezt a beállítást lépteti"
+
+msgctxt "settings.appearance.themeDarkSub"
+msgid "Creelbox dark ink"
+msgstr "Creelbox sötét tinta"
+
+msgctxt "settings.appearance.themeDesc"
+msgid "Follow the system, or pick light or dark. The rail button cycles the same setting."
+msgstr "Kövesse a rendszert, vagy válasszon világos vagy sötét módot. Az oldalsáv gombja ugyanezt a beállítást lépteti."
+
+msgctxt "settings.appearance.themeLightSub"
+msgid "Clean mint & white"
+msgstr "Tiszta menta és fehér"
+
+msgctxt "settings.appearance.themeSystemSub"
+msgid "Follow OS appearance"
+msgstr "A rendszer megjelenésének követése"
+
+msgctxt "settings.appearance.zoom"
+msgid "Interface size"
+msgstr "Felület mérete"
+
+msgctxt "settings.appearance.zoomDesc"
+msgid "Scales every screen."
+msgstr "Minden képernyőt átméretez."
+
+msgctxt "settings.autoSaved"
+msgid "Auto-saved"
+msgstr "Automatikusan mentve"
+
+msgctxt "settings.behavior.reportsFootnote"
+msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
+msgstr "A naplókat és az alkalmazás adatait egyetlen fájlba menti a Letöltések mappába, készen a GitHub-hibajelentéshez való csatolásra. A felhasználói mappa neve eltávolításra kerül; a videók hivatkozásai és címei megmaradnak."
+
+msgctxt "settings.files.resetDefault"
+msgid "Reset default"
+msgstr "Alapértelmezés visszaállítása"
+
+msgctxt "settings.groups.about"
+msgid "About Creelbox"
+msgstr "A Creelbox névjegye"
+
+msgctxt "settings.groups.appearance"
+msgid "Appearance"
+msgstr "Megjelenés"
+
+msgctxt "settings.groups.atOnce"
+msgid "At the same time"
+msgstr "Egyszerre"
+
+msgctxt "settings.groups.connection"
+msgid "Connection"
+msgstr "Kapcsolat"
+
+msgctxt "settings.groups.cookies"
+msgid "Cookies"
+msgstr "Sütik"
+
+msgctxt "settings.groups.explore"
+msgid "Explore"
+msgstr "Felfedezés"
+
+msgctxt "settings.groups.failures"
+msgid "When something goes wrong"
+msgstr "Ha valami nem sikerül"
+
+msgctxt "settings.groups.files"
+msgid "Names and folders"
+msgstr "Nevek és mappák"
+
+msgctxt "settings.groups.media"
+msgid "Media preferences"
+msgstr "Médiabeállítások"
+
+msgctxt "settings.groups.pacing"
+msgid "Pacing"
+msgstr "Ütemezés"
+
+msgctxt "settings.groups.playlists"
+msgid "Playlists"
+msgstr "Lejátszási listák"
+
+msgctxt "settings.groups.shortcut"
+msgid "Shortcut"
+msgstr "Gyorsbillentyű"
+
+msgctxt "settings.groups.speed"
+msgid "Speed"
+msgstr "Sebesség"
+
+msgctxt "settings.groups.whileRunning"
+msgid "While it runs"
+msgstr "Futás közben"
+
+msgctxt "settings.nav.about"
+msgid "About"
+msgstr "Névjegy"
+
+msgctxt "settings.nav.appearance"
+msgid "Appearance"
+msgstr "Megjelenés"
+
+msgctxt "settings.nav.behavior"
+msgid "Behaviour"
+msgstr "Viselkedés"
+
+msgctxt "settings.nav.cookies"
+msgid "Cookies"
+msgstr "Sütik"
+
+msgctxt "settings.nav.downloads"
+msgid "Downloads"
+msgstr "Letöltések"
+
+msgctxt "settings.nav.explore"
+msgid "Explore"
+msgstr "Felfedezés"
+
+msgctxt "settings.nav.files"
+msgid "Files and folders"
+msgstr "Fájlok és mappák"
+
+msgctxt "settings.nav.heading"
+msgid "Settings"
+msgstr "Beállítások"
+
+msgctxt "settings.nav.label"
+msgid "Settings sections"
+msgstr "Beállítások szakaszai"
+
+msgctxt "settings.nav.network"
+msgid "Network"
+msgstr "Hálózat"
+
+msgctxt "settings.nav.playlists"
+msgid "Playlists"
+msgstr "Lejátszási listák"
+
+msgctxt "settings.nav.profiles"
+msgid "Profiles"
+msgstr "Profilok"
+
+msgctxt "settings.navGroup.browser"
+msgid "Browser & Auth"
+msgstr "Böngésző és hitelesítés"
+
+msgctxt "settings.navGroup.engine"
+msgid "Engine & Network"
+msgstr "Motor és hálózat"
+
+msgctxt "settings.navGroup.general"
+msgid "General"
+msgstr "Általános"
+
+msgctxt "settings.navGroup.system"
+msgid "System"
+msgstr "Rendszer"
+
+msgctxt "settings.navPill.all"
+msgid "All"
+msgstr "Mind"
+
+msgctxt "settings.navPill.hidden"
+msgid "Hidden"
+msgstr "Rejtett"
+
+msgctxt "settings.navPill.off"
+msgid "Off"
+msgstr "Ki"
+
+msgctxt "settings.network.pacingValuesSub"
+msgid "Values are in seconds"
+msgstr "Az értékek másodpercben vannak megadva"
+
+msgctxt "settings.savedFlash"
+msgid "Saved ✓"
+msgstr "Mentve ✓"
+
+msgctxt "settings.search.clear"
+msgid "Clear"
+msgstr "Törlés"
+
+msgctxt "settings.search.empty"
+msgid "Nothing in settings matches “{{query}}”."
+msgstr "A beállításokban semmi nem egyezik ezzel: „{{query}}”."
+
+msgctxt "settings.search.placeholder"
+msgid "Search settings… (Ctrl+F)"
+msgstr "Keresés a beállításokban… (Ctrl+F)"
+
+#. Plural form "one" for hu: used for counts like 1.
+msgctxt "settings.search.resultsCount_one"
+msgid "Matched {{count}} section — edit directly below."
+msgstr "{{count}} szakasz egyezik — szerkessze közvetlenül alább."
+
+#. Plural form "other" for hu: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "settings.search.resultsCount_other"
+msgid "Matched {{count}} sections — edit directly below."
+msgstr "{{count}} szakasz egyezik — szerkessze közvetlenül alább."
+
+msgctxt "settings.search.resultsHeading"
+msgid "Search results for “{{query}}”"
+msgstr "Keresési találatok erre: „{{query}}”"
+
+msgctxt "settings.sections.about.lede"
+msgid "What this is, and how to tell us something about it."
+msgstr "Mi ez, és hogyan jelezheti nekünk, ha valami gond van."
+
+msgctxt "settings.sections.about.title"
+msgid "About"
+msgstr "Névjegy"
+
+msgctxt "settings.sections.appearance.lede"
+msgid "How the window looks and what language it speaks."
+msgstr "Hogyan néz ki az ablak, és milyen nyelven beszél."
+
+msgctxt "settings.sections.appearance.title"
+msgid "Appearance"
+msgstr "Megjelenés"
+
+msgctxt "settings.sections.behavior.lede"
+msgid "What the app does while it runs, and what it leaves behind."
+msgstr "Mit tesz az alkalmazás futás közben, és mit hagy maga után."
+
+msgctxt "settings.sections.behavior.title"
+msgid "Behaviour"
+msgstr "Viselkedés"
+
+msgctxt "settings.sections.cookies.lede"
+msgid "How Creelbox proves to a site that you are signed in."
+msgstr "Hogyan igazolja a Creelbox egy webhely felé, hogy be van jelentkezve."
+
+msgctxt "settings.sections.cookies.title"
+msgid "Cookies"
+msgstr "Sütik"
+
+msgctxt "settings.sections.downloads.lede"
+msgid "How many things run at once, and what happens when one fails."
+msgstr "Hány művelet fut egyszerre, és mi történik, ha valamelyik sikertelen."
+
+msgctxt "settings.sections.downloads.title"
+msgid "Downloads"
+msgstr "Letöltések"
+
+msgctxt "settings.sections.explore.lede"
+msgid "The browser built into Creelbox, and the sign-in it keeps."
+msgstr "A Creelboxba épített böngésző és az általa megőrzött bejelentkezés."
+
+msgctxt "settings.sections.explore.title"
+msgid "Explore"
+msgstr "Felfedezés"
+
+msgctxt "settings.sections.files.lede"
+msgid "What a finished download is called and where it lands."
+msgstr "Hogyan nevezik el a kész letöltést, és hová kerül."
+
+msgctxt "settings.sections.files.title"
+msgid "Files and folders"
+msgstr "Fájlok és mappák"
+
+msgctxt "settings.sections.network.lede"
+msgid "How requests leave this machine, and how fast they go out."
+msgstr "Hogyan hagyják el a kérések ezt a gépet, és milyen gyorsan mennek ki."
+
+msgctxt "settings.sections.network.title"
+msgid "Network"
+msgstr "Hálózat"
+
+msgctxt "settings.sections.playlists.lede"
+msgid "How much of a long list Creelbox looks at before you choose."
+msgstr "Egy hosszú lista mekkora részét nézi meg a Creelbox, mielőtt választana."
+
+msgctxt "settings.sections.playlists.title"
+msgid "Playlists"
+msgstr "Lejátszási listák"
+
+msgctxt "settings.sections.profiles.lede"
+msgid "Which track and which picture Creelbox reaches for first."
+msgstr "Melyik sávhoz és melyik képhez nyúl először a Creelbox."
+
+msgctxt "settings.sections.profiles.title"
+msgid "Profiles"
+msgstr "Profilok"
+
+msgctxt "settings.stepper.decrease"
+msgid "Fewer: {{label}}"
+msgstr "Kevesebb: {{label}}"
+
+msgctxt "settings.stepper.increase"
+msgid "More: {{label}}"
+msgstr "Több: {{label}}"
 
 msgctxt "share.copied"
 msgid "Copied!"
@@ -2121,6 +2913,10 @@ msgctxt "status.retryingTransfer"
 msgid "Connection stalled, retrying ({{attempt}}/{{total}})…"
 msgstr "A kapcsolat elakadt, újrapróbálás ({{attempt}}/{{total}})…"
 
+msgctxt "status.retryingWithoutSignIn"
+msgid "Trying again without your Explore sign-in…"
+msgstr "Újrapróbálás a Felfedezés-bejelentkezése nélkül…"
+
 msgctxt "status.signingInWithExplore"
 msgid "Signing in with your Explore account…"
 msgstr "Bejelentkezés a Felfedezés-fiókjával…"
@@ -2219,6 +3015,22 @@ msgctxt "tray.tooltip"
 msgid "Creelbox"
 msgstr "Creelbox"
 
+msgctxt "update.availablePill"
+msgid "v{{version}} ready"
+msgstr "v{{version}} kész"
+
+msgctxt "update.checkFailed"
+msgid "Could not check for updates"
+msgstr "Nem sikerült ellenőrizni a frissítéseket"
+
+msgctxt "update.checkForUpdates"
+msgid "Check for updates"
+msgstr "Frissítések keresése"
+
+msgctxt "update.checking"
+msgid "Checking…"
+msgstr "Ellenőrzés…"
+
 msgctxt "update.copied"
 msgid "Copied command to clipboard"
 msgstr "Parancs a vágólapra másolva"
@@ -2242,6 +3054,10 @@ msgstr "DMG letöltése ↗"
 msgctxt "update.downloading"
 msgid "Downloading…"
 msgstr "Letöltés…"
+
+msgctxt "update.downloadingPercent"
+msgid "Downloading {{percent}}%"
+msgstr "Letöltés {{percent}}%"
 
 msgctxt "update.install"
 msgid "Install & Restart"
@@ -2283,6 +3099,10 @@ msgctxt "update.upgrading"
 msgid "Upgrading…"
 msgstr "Frissítés…"
 
+msgctxt "update.upToDate"
+msgid "Up to date"
+msgstr "Naprakész"
+
 #. Plural form "one" for hu: used for counts like 1.
 msgctxt "videoCard.chapters_one"
 msgid "{{count}} chapter"
@@ -2298,12 +3118,12 @@ msgid "Loading…"
 msgstr "Betöltés…"
 
 msgctxt "videoCodec.auto"
-msgid "Auto"
-msgstr "Automatikus"
+msgid "Auto (AV1 first)"
+msgstr "Automatikus (AV1 elöl)"
 
 msgctxt "videoCodec.description"
-msgid "Which codec to take first among streams of the same height. Auto keeps yt-dlp's own order, which favours AV1, the smallest; H.264 plays on older TVs and phones."
-msgstr "Melyik kodeket részesíti előnyben az azonos magasságú adatfolyamok között. Az Automatikus megtartja a yt-dlp saját sorrendjét, amely az AV1-et, a legkisebbet kedveli; a H.264 régebbi tévéken és telefonokon is lejátszható."
+msgid "Which codec to take first among streams of the same height. Auto keeps Creelbox's order: AV1 first, the smallest files, then VP9; H.264 plays on older TVs and phones."
+msgstr "Melyik kodeket részesíti előnyben az azonos magasságú adatfolyamok között. Az Automatikus megtartja a Creelbox sorrendjét: először az AV1, a legkisebb fájlok, majd a VP9; a H.264 régebbi tévéken és telefonokon is lejátszható."
 
 msgctxt "videoCodec.h264"
 msgid "H.264 first"
@@ -2321,43 +3141,99 @@ msgctxt "videoCodec.vp9"
 msgid "VP9 first"
 msgstr "VP9 előre"
 
-msgctxt "wizard.bulk.acceptedCount"
-msgid "Ready"
-msgstr "Kész"
+msgctxt "wizard.blueprint.batchFootnote"
+msgid "Each video resolves your chosen tier independently"
+msgstr "Minden videó külön oldja fel a kiválasztott szintet"
 
-msgctxt "wizard.bulk.description"
-msgid "Paste video, playlist, channel, search, or audio URLs. Creelbox will clean duplicates before queueing."
-msgstr "Illesszen be videó-, lejátszási lista-, csatorna-, keresési vagy hang-URL-eket. Az Creelbox a sorba állítás előtt eltávolítja az ismétlődéseket."
+msgctxt "wizard.blueprint.collagePill"
+msgid "{{selected}} / {{total}} videos"
+msgstr "{{selected}} / {{total}} videó"
 
-msgctxt "wizard.bulk.emptyPreview"
-msgid "Paste one or more URLs to preview the batch."
-msgstr "Illesszen be egy vagy több URL-t a köteg előnézetéhez."
+msgctxt "wizard.blueprint.downloadNow"
+msgid "Download Now"
+msgstr "Letöltés most"
 
-msgctxt "wizard.bulk.ignoredCount"
-msgid "Ignored"
-msgstr "Figyelmen kívül hagyva"
+msgctxt "wizard.blueprint.items"
+msgid "Items"
+msgstr "Elemek"
 
-msgctxt "wizard.bulk.needsAtLeastOne"
-msgid "Add at least one supported URL to continue."
-msgstr "A folytatáshoz adjon meg legalább egy támogatott URL-t."
+msgctxt "wizard.blueprint.itemsCount"
+msgid "{{selected}} of {{total}} videos"
+msgstr "{{selected}} / {{total}} videó"
 
-msgctxt "wizard.bulk.reject.duplicate"
-msgid "Duplicate"
-msgstr "Ismétlődés"
+msgctxt "wizard.blueprint.loadedCount"
+msgid "Playlist ({{count}} loaded)"
+msgstr "Lejátszási lista ({{count}} betöltve)"
 
-msgctxt "wizard.bulk.textareaLabel"
-msgid "URL list"
-msgstr "URL-lista"
+msgctxt "wizard.blueprint.mixedProfiles"
+msgid "Mixed profiles ({{count}})"
+msgstr "Vegyes profilok ({{count}})"
 
-msgctxt "wizard.bulk.textareaPlaceholder"
-msgid ""
-"https://example.com/video-1\n"
-"https://example.com/video-2\n"
-"https://example.com/video-3"
-msgstr ""
-"https://video.example/one\n"
-"https://video.example/two\n"
-"https://video.example/three"
+msgctxt "wizard.blueprint.none"
+msgid "None"
+msgstr "Nincs"
+
+msgctxt "wizard.blueprint.noneSelected"
+msgid "None selected"
+msgstr "Nincs kijelölés"
+
+msgctxt "wizard.blueprint.off"
+msgid "Off"
+msgstr "Ki"
+
+msgctxt "wizard.blueprint.perItem"
+msgid "Per item"
+msgstr "Elemenként"
+
+msgctxt "wizard.blueprint.perProfileFolders"
+msgid "Each profile's folder"
+msgstr "Mindegyik profil mappája"
+
+msgctxt "wizard.blueprint.pillWithSize"
+msgid "Blueprint · {{size}}"
+msgstr "Tervrajz · {{size}}"
+
+msgctxt "wizard.blueprint.probedReady"
+msgid "Probed & ready"
+msgstr "Ellenőrizve és kész"
+
+#. Plural form "one" for hu: used for counts like 1.
+msgctxt "wizard.blueprint.queueNowCount_one"
+msgid "Queue {{count}} Item Now"
+msgstr "{{count}} elem sorba állítása most"
+
+#. Plural form "other" for hu: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.blueprint.queueNowCount_other"
+msgid "Queue {{count}} Items Now"
+msgstr "{{count}} elem sorba állítása most"
+
+msgctxt "wizard.blueprint.sbChapters"
+msgid "Chapters"
+msgstr "Fejezetek"
+
+msgctxt "wizard.blueprint.sbRemove"
+msgid "Remove"
+msgstr "Eltávolítás"
+
+msgctxt "wizard.blueprint.sbWithCount"
+msgid "{{mode}} ({{count}})"
+msgstr "{{mode}} ({{count}})"
+
+msgctxt "wizard.blueprint.singleFootnote"
+msgid "Uses your chosen format and save options"
+msgstr "A kiválasztott formátumot és mentési beállításokat használja"
+
+msgctxt "wizard.blueprint.singleItem"
+msgid "1 video"
+msgstr "1 videó"
+
+msgctxt "wizard.blueprint.singleTag"
+msgid "Single"
+msgstr "Egyetlen"
+
+msgctxt "wizard.blueprint.trigger"
+msgid "Blueprint"
+msgstr "Tervrajz"
 
 msgctxt "wizard.bulk.title"
 msgid "Bulk URLs"
@@ -2437,10 +3313,6 @@ msgctxt "wizard.confirm.labelVideo"
 msgid "Video"
 msgstr "Videó"
 
-msgctxt "wizard.confirm.landIn"
-msgid "Your file will land in"
-msgstr "A fájl ide kerül:"
-
 #. Plural form "one" for hu: used for counts like 1.
 msgctxt "wizard.confirm.landInMultiProfile_one"
 msgid "It'll land in the destination below"
@@ -2469,13 +3341,15 @@ msgctxt "wizard.confirm.profileBreakdownHeading"
 msgid "Profiles in this batch"
 msgstr "Profilok ebben a kötegben"
 
-msgctxt "wizard.confirm.pullIt"
-msgid "Pull it! ↓"
-msgstr "Letöltés! ↓"
+#. Plural form "one" for hu: used for counts like 1.
+msgctxt "wizard.confirm.queueCountButton_one"
+msgid "Queue {{count}} Item"
+msgstr "{{count}} elem sorba állítása"
 
-msgctxt "wizard.confirm.pullItTooltip"
-msgid "Skips the queue — starts now, runs alongside other active downloads"
-msgstr "Kihagyja a sort – azonnal indul, az egyéb aktív letöltésekkel együtt fut"
+#. Plural form "other" for hu: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.confirm.queueCountButton_other"
+msgid "Queue {{count}} Items"
+msgstr "{{count}} elem sorba állítása"
 
 msgctxt "wizard.confirm.readyHeadline"
 msgid "Ready to pull it in!"
@@ -2533,6 +3407,10 @@ msgctxt "wizard.folder.pictures"
 msgid "Pictures"
 msgstr "Képek"
 
+msgctxt "wizard.folder.subfolder.hint"
+msgid "Keeps playlists and batches cleanly organized"
+msgstr "Átláthatóan rendszerezi a lejátszási listákat és a kötegeket"
+
 msgctxt "wizard.folder.subfolder.invalid"
 msgid "Folder name has invalid characters"
 msgstr "A mappanév érvénytelen karaktereket tartalmaz"
@@ -2548,6 +3426,14 @@ msgstr "Mentés almappába"
 msgctxt "wizard.folder.videos"
 msgid "Movies"
 msgstr "Filmek"
+
+msgctxt "wizard.footer.skipToSave"
+msgid "Skip to Save & Queue"
+msgstr "Ugrás a Mentés és sor lépésre"
+
+msgctxt "wizard.footer.stepProgress"
+msgid "Step {{current}} of {{total}}"
+msgstr "{{current}}. lépés / {{total}}"
 
 msgctxt "wizard.formats.audio"
 msgid "Audio"
@@ -2598,6 +3484,14 @@ msgstr "A lekérdezés korlátozva lett"
 msgctxt "wizard.formats.botWall.retryCta"
 msgid "Retry"
 msgstr "Újra"
+
+msgctxt "wizard.formats.codecFilter.all"
+msgid "All"
+msgstr "Mind"
+
+msgctxt "wizard.formats.codecFilter.label"
+msgid "Show one codec"
+msgstr "Egy kodek megjelenítése"
 
 msgctxt "wizard.formats.convert.bitrate"
 msgid "Bitrate"
@@ -3035,25 +3929,53 @@ msgctxt "wizard.formats.savesAs.reset"
 msgid "WebM can't hold {{codec}}, so the file type went back to Auto."
 msgstr "A WebM nem tud {{codec}} kodeket tárolni, ezért a fájltípus visszaállt Automatikusra."
 
-msgctxt "wizard.formats.savesAs.value"
-msgid "Saves as .{{ext}}"
-msgstr ".{{ext}} fájlként mentődik"
-
 msgctxt "wizard.formats.sizeUnknown"
 msgid "Size unknown"
 msgstr "Ismeretlen méret"
 
-msgctxt "wizard.formats.skipToConfirm"
-msgid "Skip to confirm"
-msgstr "Ugrás a megerősítésre"
-
-msgctxt "wizard.formats.skipToConfirmTooltip"
-msgid "Uses your saved preferences for all remaining steps. To change a setting, continue step by step instead — your choice will be saved for next time."
-msgstr "A hátralévő lépésekhez a mentett beállításokat használja. Beállítás módosításához haladjon lépésenként – a választása a következő alkalomra mentésre kerül."
-
 msgctxt "wizard.formats.sniffing"
 msgid "Sniffing out the best formats for you…"
 msgstr "A legjobb formátumok felkutatása…"
+
+msgctxt "wizard.formats.table.bitrate"
+msgid "Bitrate"
+msgstr "Bitráta"
+
+msgctxt "wizard.formats.table.choose"
+msgid "Choose a stream"
+msgstr "Válasszon adatfolyamot"
+
+msgctxt "wizard.formats.table.codec"
+msgid "Codec"
+msgstr "Kodek"
+
+msgctxt "wizard.formats.table.details"
+msgid "Details"
+msgstr "Részletek"
+
+msgctxt "wizard.formats.table.fps"
+msgid "FPS"
+msgstr "FPS"
+
+msgctxt "wizard.formats.table.notes"
+msgid "Notes"
+msgstr "Megjegyzések"
+
+msgctxt "wizard.formats.table.quality"
+msgid "Quality"
+msgstr "Minőség"
+
+msgctxt "wizard.formats.table.range"
+msgid "Range"
+msgstr "Tartomány"
+
+msgctxt "wizard.formats.table.resolution"
+msgid "Resolution"
+msgstr "Felbontás"
+
+msgctxt "wizard.formats.table.size"
+msgid "Size"
+msgstr "Méret"
 
 msgctxt "wizard.formats.total"
 msgid "Total"
@@ -3066,6 +3988,14 @@ msgstr "Videó"
 msgctxt "wizard.formats.withAudio"
 msgid "with audio"
 msgstr "hanggal"
+
+msgctxt "wizard.header.backToExplore"
+msgid "Explore"
+msgstr "Felfedezés"
+
+msgctxt "wizard.header.backToUrlDeck"
+msgid "URL Deck"
+msgstr "URL-pult"
 
 msgctxt "wizard.listPrompt.backgroundHint"
 msgid "With {{profileName}}. If it has more than {{count}} videos, Downloads asks how many."
@@ -3182,6 +4112,14 @@ msgstr "Csak a megnyitott videó beállítása. A lista nem töltődik be."
 msgctxt "wizard.listPrompt.withProfile"
 msgid "With {{profileName}}"
 msgstr "Profil: {{profileName}}"
+
+msgctxt "wizard.options.outputTitle"
+msgid "Output & Metadata Options"
+msgstr "Kimeneti és metaadat-beállítások"
+
+msgctxt "wizard.options.sponsorBlockTitle"
+msgid "SponsorBlock Filtering"
+msgstr "SponsorBlock-szűrés"
 
 msgctxt "wizard.output.embedChapters.description"
 msgid "Chapter markers navigable in any modern player."
@@ -3431,6 +4369,14 @@ msgctxt "wizard.playlist.headingGeneric"
 msgid "Videos to download"
 msgstr "Letöltendő videók"
 
+msgctxt "wizard.playlist.inlineBatchDefault"
+msgid "Batch default"
+msgstr "Köteg alapértelmezése"
+
+msgctxt "wizard.playlist.inlineProfilesToggle"
+msgid "Inline per-item profiles"
+msgstr "Elemenkénti profilok a sorban"
+
 #. Plural form "one" for hu: used for counts like 1.
 msgctxt "wizard.playlist.itemCount_one"
 msgid "{{count}} video"
@@ -3440,26 +4386,6 @@ msgstr "{{count}} videó"
 msgctxt "wizard.playlist.itemCount_other"
 msgid "{{count}} videos"
 msgstr "{{count}} videó"
-
-#. Plural form "one" for hu: used for counts like 1.
-msgctxt "wizard.playlist.itemCountAudio_one"
-msgid "{{count}} track"
-msgstr "{{count}} szám"
-
-#. Plural form "other" for hu: used for counts like 0, 2, 3, 4, 5, 6.
-msgctxt "wizard.playlist.itemCountAudio_other"
-msgid "{{count}} tracks"
-msgstr "{{count}} szám"
-
-#. Plural form "one" for hu: used for counts like 1.
-msgctxt "wizard.playlist.itemCountBulk_one"
-msgid "{{count}} URL"
-msgstr "{{count}} URL"
-
-#. Plural form "other" for hu: used for counts like 0, 2, 3, 4, 5, 6.
-msgctxt "wizard.playlist.itemCountBulk_other"
-msgid "{{count}} URLs"
-msgstr "{{count}} URL"
 
 msgctxt "wizard.playlist.loadingItems"
 msgid "Fetching playlist…"
@@ -3533,6 +4459,10 @@ msgctxt "wizard.playlist.rangeApply"
 msgid "Apply range"
 msgstr "Tartomány alkalmazása"
 
+msgctxt "wizard.playlist.rangeApplyShort"
+msgid "Apply"
+msgstr "Alkalmaz"
+
 msgctxt "wizard.playlist.rangeFrom"
 msgid "From"
 msgstr "Ettől"
@@ -3565,19 +4495,33 @@ msgctxt "wizard.playlist.restore"
 msgid "Restore"
 msgstr "Visszaállítás"
 
+msgctxt "wizard.playlist.rowSelectionTip"
+msgid "Tip: Click any row to toggle selection"
+msgstr "Tipp: kattintson bármelyik sorra a kijelölés váltásához"
+
+msgctxt "wizard.playlist.searchClear"
+msgid "Clear search"
+msgstr "Keresés törlése"
+
+msgctxt "wizard.playlist.searchEmptyDesc"
+msgid "Try another keyword or clear the filter to show all loaded items."
+msgstr "Próbáljon másik kulcsszót, vagy törölje a szűrőt az összes betöltött elem megjelenítéséhez."
+
+msgctxt "wizard.playlist.searchEmptyTitle"
+msgid "No matching items"
+msgstr "Nincs egyező elem"
+
+msgctxt "wizard.playlist.searchPlaceholder"
+msgid "Filter playlist tracks by song, artist, or URL…"
+msgstr "Lejátszási lista szűrése dal, előadó vagy URL alapján…"
+
 msgctxt "wizard.playlist.selectAll"
 msgid "Select all"
 msgstr "Összes kijelölése"
 
-#. Plural form "one" for hu: used for counts like 1.
-msgctxt "wizard.playlist.selectedCount_one"
-msgid "{{count}} selected"
-msgstr "{{count}} kijelölve"
-
-#. Plural form "other" for hu: used for counts like 0, 2, 3, 4, 5, 6.
-msgctxt "wizard.playlist.selectedCount_other"
-msgid "{{count}} selected"
-msgstr "{{count}} kijelölve"
+msgctxt "wizard.playlist.selectedTotalTag"
+msgid "{{selected}} of {{total}} selected"
+msgstr "{{selected}} / {{total}} kijelölve"
 
 msgctxt "wizard.playlist.selectNone"
 msgid "Select none"
@@ -3586,6 +4530,10 @@ msgstr "Kijelölés megszüntetése"
 msgctxt "wizard.playlist.sortApi"
 msgid "Playlist order"
 msgstr "Lista sorrendje"
+
+msgctxt "wizard.playlist.sortDurationAsc"
+msgid "Shortest"
+msgstr "Legrövidebb"
 
 msgctxt "wizard.playlist.sortFetchingDates"
 msgid "Fetching upload dates…"
@@ -3652,6 +4600,10 @@ msgstr "{{count}} elem"
 msgctxt "wizard.playlistPresets.itemCount_other"
 msgid "{{count}} items"
 msgstr "{{count}} elem"
+
+msgctxt "wizard.playlistPresets.selectedCount"
+msgid "{{count}} selected"
+msgstr "{{count}} kijelölve"
 
 msgctxt "wizard.playlistPresets.subhead"
 msgid "Each video resolves the chosen tier independently — heterogeneous playlists work without surprises."
@@ -3720,10 +4672,6 @@ msgstr "Globális módosítása"
 msgctxt "wizard.profileEditor.action.chooseFolder"
 msgid "Choose destination folder"
 msgstr "Célmappa kiválasztása"
-
-msgctxt "wizard.profileEditor.action.chooseIcon"
-msgid "Choose profile icon"
-msgstr "Profilikon kiválasztása"
 
 msgctxt "wizard.profileEditor.action.removeLanguage"
 msgid "Remove {{code}}"
@@ -3853,6 +4801,10 @@ msgctxt "wizard.profileEditor.dialogTitle"
 msgid "Download Profile"
 msgstr "Letöltési profil"
 
+msgctxt "wizard.profileEditor.dialogTitleNamed"
+msgid "Edit profile — {{profileName}}"
+msgstr "Profil szerkesztése — {{profileName}}"
+
 msgctxt "wizard.profileEditor.error.changeGlobalDestination"
 msgid "Could not change global destination."
 msgstr "A globális célmappa módosítása nem sikerült."
@@ -3889,10 +4841,6 @@ msgctxt "wizard.profileEditor.field.languages"
 msgid "Languages"
 msgstr "Nyelvek"
 
-msgctxt "wizard.profileEditor.field.name"
-msgid "Profile name"
-msgstr "Profilnév"
-
 msgctxt "wizard.profileEditor.field.nameAndIcon"
 msgid "Profile name and icon"
 msgstr "Profilnév és ikon"
@@ -3904,6 +4852,14 @@ msgstr "Eredeti hang"
 msgctxt "wizard.profileEditor.field.overridePath"
 msgid "Profile override path"
 msgstr "Profil felülbíráló elérési útja"
+
+msgctxt "wizard.profileEditor.field.pinToUrl"
+msgid "Pin to URL quick profiles"
+msgstr "Rögzítés az URL gyorsprofiljaihoz"
+
+msgctxt "wizard.profileEditor.field.pinToUrlHint"
+msgid "Show in the 1-click switch bar on the URL screen (max {{count}})"
+msgstr "Megjelenítés az URL-képernyő 1 kattintásos váltósávján (max. {{count}})"
 
 msgctxt "wizard.profileEditor.field.quality"
 msgid "Quality"
@@ -3953,6 +4909,10 @@ msgctxt "wizard.profileEditor.goal.smartTv.tag"
 msgid "MP4 · H.264"
 msgstr "MP4 · H.264"
 
+msgctxt "wizard.profileEditor.howProfilePicks"
+msgid "How this profile picks"
+msgstr "Hogyan választ ez a profil"
+
 msgctxt "wizard.profileEditor.icon.archive"
 msgid "Archive"
 msgstr "Archívum"
@@ -3992,6 +4952,10 @@ msgstr "Podcast"
 msgctxt "wizard.profileEditor.icon.video"
 msgid "Video"
 msgstr "Videó"
+
+msgctxt "wizard.profileEditor.iconSelected"
+msgid "Icon: {{label}}"
+msgstr "Ikon: {{label}}"
 
 msgctxt "wizard.profileEditor.mediaMode.audioOnly.description"
 msgid "Music or podcasts"
@@ -4041,14 +5005,6 @@ msgctxt "wizard.profileEditor.note.subtitlesOnly"
 msgid "This profile queues subtitle files only. Video, audio, SponsorBlock, and media conversion are skipped."
 msgstr "Ez a profil csak feliratfájlokat állít sorba. A videó, a hang, a SponsorBlock és a médiakonvertálás kimarad."
 
-msgctxt "wizard.profileEditor.panel.advanced.description"
-msgid "Profiles inherit the global destination unless you set a profile override."
-msgstr "A profilok örökölik a globális célmappát, hacsak nem állít be profilfelülbírálást."
-
-msgctxt "wizard.profileEditor.panel.advanced.title"
-msgid "Advanced options"
-msgstr "Speciális beállítások"
-
 msgctxt "wizard.profileEditor.panel.downloadType.description"
 msgid "Choose the primary way you want to download."
 msgstr "Válassza ki a letöltés elsődleges módját."
@@ -4056,6 +5012,14 @@ msgstr "Válassza ki a letöltés elsődleges módját."
 msgctxt "wizard.profileEditor.panel.downloadType.title"
 msgid "Download type"
 msgstr "Letöltés típusa"
+
+msgctxt "wizard.profileEditor.panel.extras.description"
+msgid "The extra files this profile writes, and the parts it skips."
+msgstr "A profil által írt kiegészítő fájlok és az átugrott részek."
+
+msgctxt "wizard.profileEditor.panel.extras.title"
+msgid "Extras"
+msgstr "Extrák"
 
 msgctxt "wizard.profileEditor.panel.identity.description"
 msgid "Name and icon shown in Quick Download, Bulk URLs, and profile lists."
@@ -4078,6 +5042,14 @@ msgstr "{{count}} engedélyezve"
 msgctxt "wizard.profileEditor.panel.output.title"
 msgid "Output options"
 msgstr "Kimeneti beállítások"
+
+msgctxt "wizard.profileEditor.panel.saving.description"
+msgid "Where this profile saves, and the name each file takes."
+msgstr "Hová ment ez a profil, és milyen nevet kapnak a fájlok."
+
+msgctxt "wizard.profileEditor.panel.saving.title"
+msgid "Where it saves"
+msgstr "Mentés helye"
 
 msgctxt "wizard.profileEditor.panel.sponsorBlock.title"
 msgid "SponsorBlock"
@@ -4131,6 +5103,34 @@ msgctxt "wizard.profileEditor.subtitleSource.manualOnly"
 msgid "Manual only"
 msgstr "Csak kézi"
 
+msgctxt "wizard.profileEditor.tabBadge.audio"
+msgid "Audio"
+msgstr "Hang"
+
+msgctxt "wizard.profileEditor.tabBadge.best"
+msgid "Best"
+msgstr "Legjobb"
+
+msgctxt "wizard.profileEditor.tabBadge.subtitles"
+msgid "Subs"
+msgstr "Feliratok"
+
+msgctxt "wizard.profileEditor.tabs.basics"
+msgid "Basics & Media"
+msgstr "Alapok és média"
+
+msgctxt "wizard.profileEditor.tabs.extras"
+msgid "Extras & SB"
+msgstr "Extrák és SB"
+
+msgctxt "wizard.profileEditor.tabs.save"
+msgid "Where it saves"
+msgstr "Mentés helye"
+
+msgctxt "wizard.profileEditor.tabs.subtitles"
+msgid "Subtitles"
+msgstr "Feliratok"
+
 msgctxt "wizard.profileSwitchRow.helpAria"
 msgid "{{label}} help"
 msgstr "{{label}} súgó"
@@ -4158,14 +5158,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.areas.subtitles"
 msgid "subtitles"
 msgstr "feliratok"
-
-msgctxt "wizard.review.callout.body"
-msgid "Subtitles, SponsorBlock, extras like the thumbnail, folder and file name used to be separate steps. Click a row to change it."
-msgstr "A feliratok, a SponsorBlock, az extrák (például a miniatűr), a mappa és a fájlnév korábban külön lépések voltak. Kattintson egy sorra a módosításhoz."
-
-msgctxt "wizard.review.callout.title"
-msgid "All the other settings are on this page now"
-msgstr "Az összes többi beállítás mostantól ezen az oldalon van"
 
 msgctxt "wizard.review.changed"
 msgid "Changed from {{profile}}: {{areas}}. Applies to this download only."
@@ -4214,10 +5206,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.rows.subtitles"
 msgid "Subtitles"
 msgstr "Feliratok"
-
-msgctxt "wizard.review.rowsHeading"
-msgid "Everything else"
-msgstr "Minden más"
 
 msgctxt "wizard.review.save.action"
 msgid "Save profile"
@@ -4355,9 +5343,17 @@ msgctxt "wizard.steps.folder"
 msgid "Save"
 msgstr "Mentés"
 
+msgctxt "wizard.steps.formatAndQuality"
+msgid "Format & Quality"
+msgstr "Formátum és minőség"
+
 msgctxt "wizard.steps.formats"
 msgid "Format"
 msgstr "Formátum"
+
+msgctxt "wizard.steps.options"
+msgid "SponsorBlock & Output"
+msgstr "SponsorBlock és kimenet"
 
 msgctxt "wizard.steps.output"
 msgid "Output"
@@ -4383,6 +5379,10 @@ msgctxt "wizard.steps.review"
 msgid "Review"
 msgstr "Áttekintés"
 
+msgctxt "wizard.steps.saveAndQueue"
+msgid "Save & Queue"
+msgstr "Mentés és sor"
+
 msgctxt "wizard.steps.sponsorblock"
 msgid "SponsorBlock"
 msgstr "SponsorBlock"
@@ -4394,6 +5394,10 @@ msgstr "Feliratok"
 msgctxt "wizard.steps.url"
 msgid "URL"
 msgstr "URL"
+
+msgctxt "wizard.stepsNav"
+msgid "Download steps"
+msgstr "Letöltési lépések"
 
 msgctxt "wizard.subtitles.autoAssNote"
 msgid "Auto-captions will be saved as SRT instead of ASS — for YouTube videos they're cleaned of rolling-cue duplication, which our ASS converter can't replicate yet."
@@ -4463,13 +5467,53 @@ msgctxt "wizard.subtitles.sectionManual"
 msgid "Manual"
 msgstr "Kézi"
 
+msgctxt "wizard.summary.estimated"
+msgid "Estimated"
+msgstr "Becsült"
+
+msgctxt "wizard.summary.extras"
+msgid "Extras"
+msgstr "Extrák"
+
+msgctxt "wizard.summary.format"
+msgid "Format"
+msgstr "Formátum"
+
+msgctxt "wizard.summary.label"
+msgid "What this download will do"
+msgstr "Mit fog tenni ez a letöltés"
+
+msgctxt "wizard.summary.notSet"
+msgid "Not set"
+msgstr "Nincs beállítva"
+
+msgctxt "wizard.summary.savingTo"
+msgid "Saving to"
+msgstr "Mentés ide"
+
+msgctxt "wizard.summary.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "wizard.summary.subtitles"
+msgid "Subtitles"
+msgstr "Feliratok"
+
+msgctxt "wizard.summary.unknownSize"
+msgid "Not known"
+msgstr "Ismeretlen"
+
+msgctxt "wizard.summary.untitled"
+msgid "Not probed yet"
+msgstr "Még nincs ellenőrizve"
+
 msgctxt "wizard.tabsNavAria"
 msgid "Download profile navigation"
 msgstr "Letöltési profil navigáció"
 
-msgctxt "wizard.url.advanced"
-msgid "Advanced"
-msgstr "Speciális"
+msgctxt "wizard.title"
+msgid "Interactive Download"
+msgstr "Interaktív letöltés"
 
 msgctxt "wizard.url.autoRemoveCompleted.description"
 msgid "Takes a download off the Downloads list a few seconds after it finishes. The files stay in your folder; failed and cancelled downloads stay in the list."
@@ -4490,14 +5534,6 @@ msgstr "Sikertelen letöltések újrapróbálása"
 msgctxt "wizard.url.autoRetry.unit"
 msgid "times"
 msgstr "alkalom"
-
-msgctxt "wizard.url.bulkButton"
-msgid "Bulk URLs"
-msgstr "Tömeges URL-ek"
-
-msgctxt "wizard.url.bulkTooltip"
-msgid "Add and queue multiple URLs."
-msgstr "Több URL hozzáadása és sorba állítása."
 
 msgctxt "wizard.url.clearAria"
 msgid "Clear URL"
@@ -4523,10 +5559,6 @@ msgctxt "wizard.url.clipboard.readFailed"
 msgid "Couldn't read the clipboard — paste the link into the field instead"
 msgstr "A vágólap nem olvasható – illessze be helyette a hivatkozást a mezőbe"
 
-msgctxt "wizard.url.clipboard.replacedLink"
-msgid "Replaced with copied link"
-msgstr "Lecserélve a másolt hivatkozásra"
-
 msgctxt "wizard.url.clipboard.toggle"
 msgid "Watch clipboard"
 msgstr "Vágólap figyelése"
@@ -4534,10 +5566,6 @@ msgstr "Vágólap figyelése"
 msgctxt "wizard.url.clipboard.toggleDescription"
 msgid "Auto-fill the URL field when you copy a video link."
 msgstr "Automatikusan kitölti az URL-mezőt, amikor videóhivatkozást másol."
-
-msgctxt "wizard.url.clipboard.undo"
-msgid "Undo"
-msgstr "Visszavonás"
 
 msgctxt "wizard.url.closeToTray.toggle"
 msgid "Hide to tray on close"
@@ -4603,10 +5631,6 @@ msgctxt "wizard.url.cookies.enabledButNoFile"
 msgid "Pick a file to use cookies"
 msgstr "A sütik használatához válasszon fájlt"
 
-msgctxt "wizard.url.cookies.exploreDescription"
-msgid "Uses your Explore sign-in only when a download needs it."
-msgstr "A Felfedezés-bejelentkezést csak akkor használja, ha a letöltéshez szükséges."
-
 msgctxt "wizard.url.cookies.exploreDisabled"
 msgid "The Explore tab is off, so downloads don't use your Explore sign-in. Turn it on under Explore below."
 msgstr "A Felfedezés lap ki van kapcsolva, ezért a letöltések nem használják a Felfedezés bejelentkezését. Kapcsolja be lent, a Felfedezés alatt."
@@ -4635,6 +5659,22 @@ msgctxt "wizard.url.cookies.placeholder"
 msgid "No file selected"
 msgstr "Nincs kiválasztott fájl"
 
+msgctxt "wizard.url.cookies.profileHelp"
+msgid "For a browser that isn't listed, like Floorp, Helium or Falkon, pick the one it's built on (Firefox or Chromium) and choose its profile folder. If you don't see the folder, type its path in the folder dialog."
+msgstr "Olyan böngésző esetén, amely nem szerepel a listán (például Floorp, Helium vagy Falkon), válassza ki azt, amelyre épül (Firefox vagy Chromium), majd adja meg a profilmappáját. Ha nem látja a mappát, írja be az elérési útját a mappaválasztó ablakba."
+
+msgctxt "wizard.url.cookies.profileHiddenLinux"
+msgid "Profile folders are hidden: press Ctrl+H in the folder dialog to show them."
+msgstr "A profilmappák rejtettek: nyomja meg a Ctrl+H billentyűt a mappaválasztó ablakban a megjelenítésükhöz."
+
+msgctxt "wizard.url.cookies.profileLabel"
+msgid "Profile folder (optional)"
+msgstr "Profilmappa (nem kötelező)"
+
+msgctxt "wizard.url.cookies.profilePlaceholder"
+msgid "The browser's default profile"
+msgstr "A böngésző alapértelmezett profilja"
+
 msgctxt "wizard.url.cookies.recommended"
 msgid "Recommended"
 msgstr "Ajánlott"
@@ -4642,6 +5682,14 @@ msgstr "Ajánlott"
 msgctxt "wizard.url.cookies.risk"
 msgid "Risk: a cookies.txt contains every logged-in session for that browser — keep it private."
 msgstr "Kockázat: a cookies.txt a böngésző minden bejelentkezett munkamenetét tartalmazza – tartsa titokban."
+
+msgctxt "wizard.url.cookies.signInStoppedWorking"
+msgid "{{site}} stopped working with your sign-in"
+msgstr "A(z) {{site}} már nem működik az Ön bejelentkezésével"
+
+msgctxt "wizard.url.cookies.signInStoppedWorkingDetail"
+msgid "Downloads from {{site}} now run signed out. Sign in to {{site}} again in <explore>Explore</explore>, and Creelbox will use it."
+msgstr "A(z) {{site}} letöltései mostantól kijelentkezve futnak. Jelentkezzen be újra a(z) {{site}} webhelyre a <explore>Felfedezés</explore> lapon, és a Creelbox használni fogja."
 
 msgctxt "wizard.url.cookies.sourceBrowser"
 msgid "Browser"
@@ -4666,6 +5714,192 @@ msgstr "Ki"
 msgctxt "wizard.url.cookies.toggleDescription"
 msgid "Helps with videos your own account can watch, like your private videos."
 msgstr "Olyan videóknál segít, amelyeket a saját fiókja megtekinthet, például a privát videóknál."
+
+msgctxt "wizard.url.cookies.useSignInAgain"
+msgid "Use my sign-in again"
+msgstr "Bejelentkezés használata újra"
+
+msgctxt "wizard.url.deck.allProfiles"
+msgid "All {{count}} profiles & custom"
+msgstr "Mind a(z) {{count}} profil és az egyéniek"
+
+msgctxt "wizard.url.deck.autoDownloadHint"
+msgid "A link you copy starts straight away with {{profileName}}"
+msgstr "A kimásolt hivatkozás azonnal elindul ezzel: {{profileName}}"
+
+msgctxt "wizard.url.deck.autoDownloadTitle"
+msgid "Auto-download copied links"
+msgstr "Másolt hivatkozások automatikus letöltése"
+
+msgctxt "wizard.url.deck.batchPlaceholder"
+msgid "Paste multiple URLs (one per line) — Creelbox automatically removes duplicates…"
+msgstr "Illesszen be több URL-t (soronként egyet) — a Creelbox automatikusan eltávolítja az ismétlődéseket…"
+
+#. Plural form "one" for hu: used for counts like 1.
+msgctxt "wizard.url.deck.batchPull_one"
+msgid "Pull {{count}} URL"
+msgstr "{{count}} URL letöltése"
+
+#. Plural form "other" for hu: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.batchPull_other"
+msgid "Pull {{count}} URLs"
+msgstr "{{count}} URL letöltése"
+
+#. Plural form "one" for hu: used for counts like 1.
+msgctxt "wizard.url.deck.batchReady_one"
+msgid "Ready {{count}} URL"
+msgstr "{{count}} URL kész"
+
+#. Plural form "other" for hu: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.batchReady_other"
+msgid "Ready {{count}} URLs"
+msgstr "{{count}} URL kész"
+
+msgctxt "wizard.url.deck.batchRemove"
+msgid "Remove {{url}}"
+msgstr "{{url}} eltávolítása"
+
+msgctxt "wizard.url.deck.batchScope"
+msgid "Applies the active profile to every item"
+msgstr "Minden elemre az aktív profilt alkalmazza"
+
+msgctxt "wizard.url.deck.clipboardDismiss"
+msgid "Dismiss"
+msgstr "Elvetés"
+
+msgctxt "wizard.url.deck.clipboardTitle"
+msgid "Link on clipboard"
+msgstr "Hivatkozás a vágólapon"
+
+msgctxt "wizard.url.deck.clipboardUse"
+msgid "Use link"
+msgstr "Hivatkozás használata"
+
+#. Plural form "one" for hu: used for counts like 1.
+msgctxt "wizard.url.deck.dedupe_one"
+msgid "{{count}} duplicate cleaned"
+msgstr "{{count}} ismétlődés megtisztítva"
+
+#. Plural form "other" for hu: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.dedupe_other"
+msgid "{{count}} duplicates cleaned"
+msgstr "{{count}} ismétlődés megtisztítva"
+
+msgctxt "wizard.url.deck.headingAccent"
+msgid "pull it clean."
+msgstr "töltse le tisztán."
+
+msgctxt "wizard.url.deck.headingLead"
+msgid "Drop a link,"
+msgstr "Illesszen be egy hivatkozást,"
+
+msgctxt "wizard.url.deck.modeBatch"
+msgid "Batch Paste"
+msgstr "Kötegelt beillesztés"
+
+msgctxt "wizard.url.deck.modeLabel"
+msgid "One link or a list"
+msgstr "Egy hivatkozás vagy lista"
+
+msgctxt "wizard.url.deck.modeSmart"
+msgid "Smart URL"
+msgstr "Intelligens URL"
+
+msgctxt "wizard.url.deck.output"
+msgid "Output"
+msgstr "Kimenet"
+
+#. Plural form "one" for hu: used for counts like 1.
+msgctxt "wizard.url.deck.peekEntries_one"
+msgid "{{count}} item"
+msgstr "{{count}} elem"
+
+#. Plural form "other" for hu: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.peekEntries_other"
+msgid "{{count}} items"
+msgstr "{{count}} elem"
+
+msgctxt "wizard.url.deck.peekFailed"
+msgid "Could not read this link. The buttons below still work."
+msgstr "Nem sikerült beolvasni ezt a hivatkozást. Az alábbi gombok továbbra is működnek."
+
+msgctxt "wizard.url.deck.peekLooking"
+msgid "Reading the link…"
+msgstr "Hivatkozás beolvasása…"
+
+msgctxt "wizard.url.deck.peekPickTracks"
+msgid "Pick tracks"
+msgstr "Sávok kiválasztása"
+
+msgctxt "wizard.url.deck.peekSizeApprox"
+msgid "~{{size}} est."
+msgstr "kb. {{size}}"
+
+msgctxt "wizard.url.deck.peekWillPull"
+msgid "Will pull: {{what}}"
+msgstr "Letöltendő: {{what}}"
+
+msgctxt "wizard.url.deck.pinnedDockCount"
+msgid "{{used}} / {{total}} pinned"
+msgstr "{{used}} / {{total}} rögzítve"
+
+msgctxt "wizard.url.deck.pinnedDockMeta"
+msgid "Drag cards here to reorder • Click pin on any profile below"
+msgstr "Húzza ide a kártyákat az átrendezéshez • Kattintson a rögzítésre alább bármelyik profilnál"
+
+msgctxt "wizard.url.deck.pinnedDockTitle"
+msgid "URL quick profiles — 1-click switch"
+msgstr "URL gyorsprofilok — 1 kattintásos váltás"
+
+msgctxt "wizard.url.deck.placeholder"
+msgid "Paste any URL — or multiple links (one per line)…"
+msgstr "Illesszen be bármilyen URL-t — vagy több hivatkozást (soronként egyet)…"
+
+msgctxt "wizard.url.deck.pullsClear"
+msgid "Clear completed"
+msgstr "Befejezettek törlése"
+
+#. Plural form "one" for hu: used for counts like 1.
+msgctxt "wizard.url.deck.pullsMore_one"
+msgid "{{count}} more in Downloads"
+msgstr "További {{count}} a Letöltésekben"
+
+#. Plural form "other" for hu: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.pullsMore_other"
+msgid "{{count}} more in Downloads"
+msgstr "További {{count}} a Letöltésekben"
+
+msgctxt "wizard.url.deck.pullsOpen"
+msgid "Open Downloads"
+msgstr "Letöltések megnyitása"
+
+msgctxt "wizard.url.deck.pullsTitle"
+msgid "Active & recent pulls"
+msgstr "Aktív és legutóbbi letöltések"
+
+msgctxt "wizard.url.deck.quickProfiles"
+msgid "Quick profiles — 1-click switch"
+msgstr "Gyorsprofilok — 1 kattintásos váltás"
+
+msgctxt "wizard.url.deck.ready"
+msgid "YouTube & 2,000+ sites ready"
+msgstr "YouTube és 2000+ webhely készen áll"
+
+msgctxt "wizard.url.deck.smartDisabledHint"
+msgid "Batch mode stays on while multiple links are in the box."
+msgstr "A kötegelt mód bekapcsolva marad, amíg több hivatkozás van a mezőben."
+
+msgctxt "wizard.url.deck.subtitle"
+msgid "Paste a single video, playlist, or multiple URLs — Creelbox adapts automatically."
+msgstr "Illesszen be egyetlen videót, lejátszási listát vagy több URL-t — a Creelbox automatikusan alkalmazkodik."
+
+msgctxt "wizard.url.deck.switchProfile"
+msgid "Switch profile"
+msgstr "Profilváltás"
+
+msgctxt "wizard.url.deck.title"
+msgid "URL stream deck"
+msgstr "URL-vezérlőpult"
 
 msgctxt "wizard.url.downloadConnections.description"
 msgid "Speeds up large downloads by fetching several parts of a video at once. Higher values raise the chance a site limits you."
@@ -4787,14 +6021,6 @@ msgctxt "wizard.url.hotkey.reset"
 msgid "Reset to default"
 msgstr "Alapértelmezés visszaállítása"
 
-msgctxt "wizard.url.hotkey.sectionDescription"
-msgid "Download whatever link you copy, from any app, without opening Creelbox."
-msgstr "Bármely alkalmazásból letölti a kimásolt hivatkozást, az Creelbox megnyitása nélkül."
-
-msgctxt "wizard.url.hotkey.sectionTitle"
-msgid "Global hotkey"
-msgstr "Globális gyorsbillentyű"
-
 msgctxt "wizard.url.hotkey.test"
 msgid "Test"
 msgstr "Teszt"
@@ -4843,17 +6069,9 @@ msgctxt "wizard.url.limitRate.off"
 msgid "Off"
 msgstr "Ki"
 
-msgctxt "wizard.url.mascotBusy"
-msgid "Downloading in the background… I can multitask 😎"
-msgstr "Letöltés a háttérben… többfeladatos vagyok 😎"
-
 msgctxt "wizard.url.mascotCollection"
 msgid "Quick queues loaded items with {{profileName}}. Interactive lets you inspect or select items first."
 msgstr "A Gyors a betöltött elemeket a(z) {{profileName}} profillal állítja sorba. Az Interaktívval előbb megvizsgálhatja vagy kijelölheti az elemeket."
-
-msgctxt "wizard.url.mascotIdle"
-msgid "Drop a link and let Creelbox pull it ✨"
-msgstr "Dobjon be egy hivatkozást, és az Creelbox letölti ✨"
 
 msgctxt "wizard.url.mascotSingle"
 msgid "Quick starts one download with {{profileName}}. Use Interactive for one-off changes."
@@ -4955,17 +6173,9 @@ msgctxt "wizard.url.openedLink.added"
 msgid "Link opened in Creelbox"
 msgstr "Hivatkozás megnyitva az Creelboxban"
 
-msgctxt "wizard.url.openedLink.replaced"
-msgid "Replaced with the link opened in Creelbox"
-msgstr "Lecserélve az Creelboxban megnyitott hivatkozásra"
-
 msgctxt "wizard.url.pasteLink"
 msgid "Paste link"
 msgstr "Hivatkozás beillesztése"
-
-msgctxt "wizard.url.placeholder"
-msgid "https://..."
-msgstr "https://..."
 
 msgctxt "wizard.url.playlistProbeLimit.current"
 msgid "Current limit: {{count}} items"
@@ -5091,9 +6301,17 @@ msgctxt "wizard.url.playlistScope.to"
 msgid "to"
 msgstr "–"
 
+msgctxt "wizard.url.profile.active"
+msgid "Active"
+msgstr "Aktív"
+
 msgctxt "wizard.url.profile.activeLabel"
 msgid "Active profile"
 msgstr "Aktív profil"
+
+msgctxt "wizard.url.profile.activeUnpinned"
+msgid "Active: {{profileName}} (not pinned)"
+msgstr "Aktív: {{profileName}} (nincs rögzítve)"
 
 msgctxt "wizard.url.profile.badgeBuiltIn"
 msgid "Built-in"
@@ -5107,9 +6325,21 @@ msgctxt "wizard.url.profile.badgeDisabled"
 msgid "Hidden"
 msgstr "Rejtett"
 
+msgctxt "wizard.url.profile.badgeGlobal"
+msgid "Global"
+msgstr "Globális"
+
 msgctxt "wizard.url.profile.badgeModified"
 msgid "Modified"
 msgstr "Módosított"
+
+msgctxt "wizard.url.profile.badgeOff"
+msgid "Off"
+msgstr "Ki"
+
+msgctxt "wizard.url.profile.badgeOn"
+msgid "On"
+msgstr "Be"
 
 msgctxt "wizard.url.profile.builtinName.audio-only"
 msgid "Audio only"
@@ -5163,9 +6393,37 @@ msgctxt "wizard.url.profile.builtinName.subtitles-only"
 msgid "Subtitles only"
 msgstr "Csak feliratok"
 
+msgctxt "wizard.url.profile.capabilityOverride"
+msgid "Override"
+msgstr "Felülbírálás"
+
+msgctxt "wizard.url.profile.capabilitySponsorBlock"
+msgid "SB"
+msgstr "SB"
+
+msgctxt "wizard.url.profile.capabilitySubtitles"
+msgid "+Subs"
+msgstr "+Felirat"
+
 msgctxt "wizard.url.profile.changeGlobalDestination"
 msgid "Change global destination"
 msgstr "Globális célmappa módosítása"
+
+msgctxt "wizard.url.profile.chooseFolder"
+msgid "Choose another folder…"
+msgstr "Másik mappa választása…"
+
+msgctxt "wizard.url.profile.custom"
+msgid "Custom"
+msgstr "Egyéni"
+
+msgctxt "wizard.url.profile.density.grid"
+msgid "Grid view"
+msgstr "Rácsnézet"
+
+msgctxt "wizard.url.profile.density.list"
+msgid "Compact list"
+msgstr "Kompakt lista"
 
 msgctxt "wizard.url.profile.destinationDetail.global"
 msgid "Using global destination"
@@ -5199,17 +6457,61 @@ msgctxt "wizard.url.profile.editActive"
 msgid "Edit active profile"
 msgstr "Aktív profil szerkesztése"
 
-msgctxt "wizard.url.profile.enableHint"
-msgid "Hidden profiles stay here but disappear from every profile picker."
-msgstr "A rejtett profilok itt megmaradnak, de eltűnnek minden profilválasztóból."
+msgctxt "wizard.url.profile.emptySlotHint"
+msgid "Pin below"
+msgstr "Rögzítés alább"
+
+msgctxt "wizard.url.profile.emptySlotTitle"
+msgid "Slot #{{index}}"
+msgstr "#{{index}}. hely"
 
 msgctxt "wizard.url.profile.enableToggleAria"
 msgid "Show profile in pickers: {{profileName}}"
 msgstr "Profil megjelenítése a választókban: {{profileName}}"
 
+msgctxt "wizard.url.profile.filter.all"
+msgid "All"
+msgstr "Mind"
+
+msgctxt "wizard.url.profile.filter.audio"
+msgid "Audio & subs"
+msgstr "Hang és felirat"
+
+msgctxt "wizard.url.profile.filter.custom"
+msgid "Custom"
+msgstr "Egyéni"
+
+msgctxt "wizard.url.profile.filter.hidden"
+msgid "Hidden"
+msgstr "Rejtett"
+
+msgctxt "wizard.url.profile.filter.pinned"
+msgid "Pinned to URL"
+msgstr "Az URL-hez rögzítve"
+
+msgctxt "wizard.url.profile.filter.video"
+msgid "Video"
+msgstr "Videó"
+
+msgctxt "wizard.url.profile.hidden"
+msgid "Hidden"
+msgstr "Rejtett"
+
+msgctxt "wizard.url.profile.hiddenToggle"
+msgid "Hidden"
+msgstr "Rejtett"
+
 msgctxt "wizard.url.profile.lastEnabledHint"
 msgid "Keep at least one profile available."
 msgstr "Legalább egy profilnak elérhetőnek kell maradnia."
+
+msgctxt "wizard.url.profile.libraryEmpty"
+msgid "No profile matches that."
+msgstr "Egyetlen profil sem felel meg ennek."
+
+msgctxt "wizard.url.profile.libraryEmptyClear"
+msgid "Clear search and filter"
+msgstr "Keresés és szűrő törlése"
 
 msgctxt "wizard.url.profile.manageProfiles"
 msgid "Manage profiles"
@@ -5222,6 +6524,10 @@ msgstr "Módosítja az aktív profilt a Gyorsletöltéshez, a Tömeges URL-ekhez
 msgctxt "wizard.url.profile.menuTitle"
 msgid "Switch profile"
 msgstr "Profilváltás"
+
+msgctxt "wizard.url.profile.modified"
+msgid "Modified"
+msgstr "Módosított"
 
 msgctxt "wizard.url.profile.movableProfile"
 msgid "movable profile"
@@ -5259,29 +6565,49 @@ msgctxt "wizard.url.profile.outputMissing"
 msgid "This profile saves to a folder that isn't set. Choose a folder in the profile, or set it back to the default."
 msgstr "Ez a profil olyan mappába menti a fájlokat, amely nincs beállítva. Válasszon mappát a profilban, vagy állítsa vissza az alapértelmezettre."
 
-msgctxt "wizard.url.profile.panelDescription"
-msgid "Create, select, edit, or remove reusable download setups."
-msgstr "Újrahasználható letöltési beállítások létrehozása, kiválasztása, szerkesztése vagy eltávolítása."
-
 msgctxt "wizard.url.profile.panelTitle"
 msgid "Download Profiles"
 msgstr "Letöltési profilok"
+
+msgctxt "wizard.url.profile.pinAria"
+msgid "Pin {{profileName}} to the URL screen"
+msgstr "{{profileName}} rögzítése az URL-képernyőre"
+
+msgctxt "wizard.url.profile.pinnedFull"
+msgid "The URL screen shows {{count}} at a time. Pin more and they wait for a free slot."
+msgstr "Az URL-képernyő egyszerre {{count}} elemet jelenít meg. Ha többet rögzít, szabad helyre várnak."
+
+msgctxt "wizard.url.profile.previewOnUrl"
+msgid "Preview on URL screen"
+msgstr "Előnézet az URL-képernyőn"
 
 msgctxt "wizard.url.profile.remove"
 msgid "Remove"
 msgstr "Eltávolítás"
 
-msgctxt "wizard.url.profile.reorderHint"
-msgid "Drag a profile to move it. Every profile picker follows this order."
-msgstr "Húzza a profilt az áthelyezéshez. Minden profilválasztó ezt a sorrendet követi."
-
 msgctxt "wizard.url.profile.reset"
 msgid "Reset"
 msgstr "Visszaállítás"
 
+msgctxt "wizard.url.profile.resetOrder"
+msgid "Reset order"
+msgstr "Sorrend visszaállítása"
+
 msgctxt "wizard.url.profile.savesTo"
 msgid "Saves to"
 msgstr "Mentés helye"
+
+msgctxt "wizard.url.profile.searchLabel"
+msgid "Search profiles"
+msgstr "Profilok keresése"
+
+msgctxt "wizard.url.profile.searchPlaceholder"
+msgid "Search profiles, 4K, H.264…"
+msgstr "Keresés profilokra, 4K-ra, H.264-re…"
+
+msgctxt "wizard.url.profile.selected"
+msgid "Selected"
+msgstr "Kijelölve"
 
 msgctxt "wizard.url.profile.switchAria"
 msgid "Switch download profile: {{profileName}}"
@@ -5290,6 +6616,30 @@ msgstr "Letöltési profil váltása: {{profileName}}"
 msgctxt "wizard.url.profile.switchTitle"
 msgid "Switch download profile"
 msgstr "Letöltési profil váltása"
+
+msgctxt "wizard.url.profile.unpinAria"
+msgid "Unpin {{profileName}} from the URL screen"
+msgstr "{{profileName}} rögzítésének feloldása az URL-képernyőről"
+
+msgctxt "wizard.url.profile.urlSlot"
+msgid "URL #{{index}}"
+msgstr "URL #{{index}}"
+
+msgctxt "wizard.url.profile.use"
+msgid "Use"
+msgstr "Használat"
+
+msgctxt "wizard.url.profile.useGlobalFolder"
+msgid "Use the global folder"
+msgstr "Globális mappa használata"
+
+msgctxt "wizard.url.profile.visible"
+msgid "Visible"
+msgstr "Látható"
+
+msgctxt "wizard.url.profile.visibleBadge"
+msgid "{{visible}} visible • {{pinned}} pinned to URL"
+msgstr "{{visible}} látható • {{pinned}} rögzítve az URL-hez"
 
 msgctxt "wizard.url.proxy.clear"
 msgid "Clear"
@@ -5342,54 +6692,6 @@ msgstr "Névtelen jelzés és beállítási jelentések küldése"
 msgctxt "wizard.url.reports.toggleDescription"
 msgid "No tracking. Once a day, an anonymous heartbeat sends the app version, install channel, OS, language, country and roughly how long ago Creelbox was installed, so we can count active and new users. When Creelbox sets up or updates its download engine or media tools, it also reports whether that worked and roughly how long it took. No IDs, URLs, video titles or filenames."
 msgstr "Nincs követés. Naponta egyszer egy névtelen jelzés elküldi az alkalmazás verzióját, a telepítési csatornát, az operációs rendszert, a nyelvet, az országot és hozzávetőlegesen azt, mikor telepítették az Creelboxt, hogy megszámolhassuk az aktív és az új felhasználókat. Amikor az Creelbox beállítja vagy frissíti a letöltőmotort vagy a médiaeszközöket, azt is jelenti, hogy sikerült-e, és nagyjából mennyi ideig tartott. Azonosítók, URL-ek, videócímek vagy fájlnevek nincsenek benne."
-
-msgctxt "wizard.url.settings.behaviorDescription"
-msgid "Global behavior that affects profile-driven downloads too."
-msgstr "Globális viselkedés, amely a profilvezérelt letöltéseket is érinti."
-
-msgctxt "wizard.url.settings.behaviorHeading"
-msgid "Download behavior"
-msgstr "Letöltési viselkedés"
-
-msgctxt "wizard.url.settings.inputHeading"
-msgid "Input"
-msgstr "Bevitel"
-
-msgctxt "wizard.url.style.aurora.description"
-msgid "Glass panels over a moving sky. Needs graphics acceleration."
-msgstr "Üvegpanelek mozgó égbolt fölött. Grafikus gyorsítást igényel."
-
-msgctxt "wizard.url.style.aurora.label"
-msgid "Aurora"
-msgstr "Aurora"
-
-msgctxt "wizard.url.style.minimal.description"
-msgid "Solid, quiet surfaces. Runs light on any computer."
-msgstr "Tömör, nyugodt felületek. Bármely számítógépen könnyen fut."
-
-msgctxt "wizard.url.style.minimal.label"
-msgid "Minimal"
-msgstr "Minimal"
-
-msgctxt "wizard.url.style.modeDescription"
-msgid "Both styles come in light and dark."
-msgstr "Mindkét stílus világos és sötét változatban is elérhető."
-
-msgctxt "wizard.url.style.modeLabel"
-msgid "Style"
-msgstr "Stílus"
-
-msgctxt "wizard.url.style.panelDescription"
-msgid "How Creelbox looks. Switch between light and dark in the footer."
-msgstr "Az Creelbox megjelenése. A világos és sötét mód között a láblécben válthat."
-
-msgctxt "wizard.url.style.panelTitle"
-msgid "Appearance"
-msgstr "Megjelenés"
-
-msgctxt "wizard.url.style.unavailableNotice"
-msgid "{{style}} needs graphics acceleration, which isn't available right now, so Creelbox is showing {{fallback}}."
-msgstr "A(z) {{style}} grafikus gyorsítást igényel, amely jelenleg nem érhető el, ezért az Creelbox a(z) {{fallback}} stílust mutatja."
 
 msgctxt "wizard.url.tabs.profiles"
 msgid "Profiles"

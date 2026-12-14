@@ -11,21 +11,37 @@ msgctxt "about.button"
 msgid "About"
 msgstr "সম্পর্কে"
 
+msgctxt "about.forkNotice"
+msgid "Built on a GPLv3 project by Antonio Orionus. Independent of it, and not endorsed by its author."
+msgstr "Antonio Orionus-এর একটি GPLv3 প্রজেক্টের ওপর ভিত্তি করে তৈরি। এটি স্বাধীন এবং এর লেখকের দ্বারা অনুমোদিত নয়।"
+
 msgctxt "about.githubLink"
 msgid "GitHub"
 msgstr "GitHub"
 
+msgctxt "about.headlineSubtitle"
+msgid "Downloader with a browser built in"
+msgstr "বিল্ট-ইন ব্রাউজারসহ ডাউনলোডার"
+
 msgctxt "about.licenseLine"
-msgid "GPLv3 · by Antonio Orionus"
-msgstr "GPLv3 · Antonio Orionus দ্বারা"
+msgid "GPLv3 · by Mohamed Fayis Elayodath"
+msgstr "GPLv3 · Mohamed Fayis Elayodath দ্বারা"
+
+msgctxt "about.meta"
+msgid "Version {{version}} • Free & Open Source • Windows, macOS & Linux"
+msgstr "সংস্করণ {{version}} • ফ্রি ও ওপেন সোর্স • Windows, macOS ও Linux"
 
 msgctxt "about.openTitle"
 msgid "About Creelbox"
 msgstr "Creelbox সম্পর্কে"
 
+msgctxt "about.reportIssue"
+msgid "Report an issue"
+msgstr "সমস্যা রিপোর্ট করুন"
+
 msgctxt "about.tagline"
-msgid "Fast, friendly downloader for YouTube and 2000+ other sites."
-msgstr "YouTube ও 2000+ অন্যান্য সাইটের জন্য দ্রুত ও সহজ ডাউনলোডার।"
+msgid "Paste a link, or browse to it. YouTube and 2000+ other sites."
+msgstr "একটি লিঙ্ক পেস্ট করুন, অথবা ব্রাউজ করে সেখানে যান। YouTube এবং ২০০০+ অন্যান্য সাইট সমর্থিত।"
 
 msgctxt "about.thirdPartyNotices"
 msgid "View third-party notices"
@@ -70,14 +86,6 @@ msgstr "লগ"
 msgctxt "app.saveDiagnostics"
 msgid "Save diagnostics file"
 msgstr "ডায়াগনস্টিক ফাইল সংরক্ষণ করুন"
-
-msgctxt "app.saveDiagnosticsDescription"
-msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
-msgstr "আপনার লগ ও অ্যাপের তথ্য Downloads ফোল্ডারে একটি ফাইলে রাখে, যা GitHub issue-তে সংযুক্ত করার জন্য প্রস্তুত। আপনার ব্যবহারকারী ফোল্ডারের নাম সরিয়ে দেওয়া হয়; ভিডিও লিংক ও শিরোনাম থেকে যায়।"
-
-msgctxt "app.styleHint"
-msgid "New: choose Aurora or Minimal here"
-msgstr "নতুন: এখানে Aurora বা মিনিমাল বেছে নিন"
 
 msgctxt "app.theme"
 msgid "Theme"
@@ -177,38 +185,6 @@ msgctxt "dialogs.rendererCrashed.reload"
 msgid "Reload"
 msgstr "পুনরায় লোড করুন"
 
-msgctxt "donate.copied"
-msgid "Copied!"
-msgstr "কপি হয়েছে!"
-
-msgctxt "donate.copyAddress"
-msgid "Copy address"
-msgstr "ঠিকানা কপি করুন"
-
-msgctxt "donate.description"
-msgid "Creelbox is free and open-source, with no ads or paid tier. Donations are optional and buy no influence over the roadmap."
-msgstr "Creelbox বিনামূল্যের ও ওপেন-সোর্স, কোনো বিজ্ঞাপন বা পেইড প্ল্যান নেই। দান ঐচ্ছিক এবং রোডম্যাপে কোনো প্রভাব দেয় না।"
-
-msgctxt "donate.footerLabel"
-msgid "Donate"
-msgstr "দান করুন"
-
-msgctxt "donate.footerTooltip"
-msgid "Support Creelbox"
-msgstr "Creelbox-কে সমর্থন করুন"
-
-msgctxt "donate.qrAlt"
-msgid "{{coin}} donation address QR code"
-msgstr "{{coin}} দানের ঠিকানার QR কোড"
-
-msgctxt "donate.title"
-msgid "Support Creelbox"
-msgstr "Creelbox-কে সমর্থন করুন"
-
-msgctxt "donate.warning"
-msgid "Crypto payments are irreversible. Send only on the network shown, and compare the whole address."
-msgstr "ক্রিপ্টো পেমেন্ট ফেরত নেওয়া যায় না। শুধু দেখানো নেটওয়ার্কে পাঠান এবং পুরো ঠিকানা মিলিয়ে নিন।"
-
 msgctxt "errors.noSubtitlesIn"
 msgid "This video has no subtitles in {{languages}}."
 msgstr "এই ভিডিওতে {{languages}} ভাষায় কোনো সাবটাইটেল নেই।"
@@ -244,6 +220,10 @@ msgstr "সাইটটি এই সংযোগ থেকে আসা অন�
 msgctxt "errors.ytdlp.loginRequired"
 msgid "This video needs a signed-in account."
 msgstr "এই ভিডিওর জন্য সাইন ইন করা অ্যাকাউন্ট লাগবে।"
+
+msgctxt "errors.ytdlp.mediaUrlRefused"
+msgid "The site refused the media link after reading the page, which usually means the link expired or the extractor is out of date. Retry to fetch a fresh one; if it keeps failing, update yt-dlp in Settings."
+msgstr "পেজটি পড়ার পর সাইটটি মিডিয়া লিঙ্কটি প্রত্যাখ্যান করেছে, যার অর্থ সাধারণত লিঙ্কটির মেয়াদ শেষ হয়ে গেছে অথবা এক্সট্র্যাক্টরটি পুরোনো। নতুন করে পেতে পুনরায় চেষ্টা করুন; যদি ব্যর্থ হতে থাকে, তবে সেটিংসে ডাউনলোড ইঞ্জিন আপডেট করুন।"
 
 msgctxt "errors.ytdlp.missingDependency"
 msgid "Creelbox could not find FFmpeg or FFprobe. Run setup again or set an FFmpeg location, then retry the download."
@@ -313,6 +293,50 @@ msgctxt "explore.error.retry"
 msgid "Retry"
 msgstr "আবার চেষ্টা করুন"
 
+msgctxt "explore.home.body"
+msgid "Browse ad-free inside Creelbox. Right-click any video, playlist or Short to pull it with your active profile."
+msgstr "Creelbox-এর ভেতরে বিজ্ঞাপনমুক্ত ব্রাউজ করুন। যেকোনো ভিডিও, প্লেলিস্ট বা শর্ট-এ রাইট-ক্লিক করে আপনার সক্রিয় প্রোফাইল দিয়ে সেটি ডাউনলোড করুন।"
+
+msgctxt "explore.home.dial.archive"
+msgid "Films, concerts and talks"
+msgstr "চলচ্চিত্র, কনসার্ট এবং আলোচনা"
+
+msgctxt "explore.home.dial.bandcamp"
+msgid "Full albums and FLAC"
+msgstr "সম্পূর্ণ অ্যালবাম এবং FLAC"
+
+msgctxt "explore.home.dial.dailymotion"
+msgid "HD broadcast streams"
+msgstr "HD ব্রডকাস্ট স্ট্রিম"
+
+msgctxt "explore.home.dial.reddit"
+msgid "Video with its audio merged"
+msgstr "অডিওসহ মার্জ করা ভিডিও"
+
+msgctxt "explore.home.dial.soundcloud"
+msgid "Sets, mixes and lossless"
+msgstr "সেট, মিক্স এবং লসলেস"
+
+msgctxt "explore.home.dial.twitch"
+msgid "Past broadcasts and clips"
+msgstr "পূর্বের ব্রডকাস্ট এবং ক্লিপ"
+
+msgctxt "explore.home.dial.vimeo"
+msgid "4K ProRes and cinema"
+msgstr "4K ProRes এবং সিনেমা"
+
+msgctxt "explore.home.dial.youtube"
+msgid "Videos, Shorts and mixes"
+msgstr "ভিডিও, শর্টস এবং মিক্স"
+
+msgctxt "explore.home.titleAccent"
+msgid "2,000+ supported sites"
+msgstr "২,০০০+ সমর্থিত সাইট"
+
+msgctxt "explore.home.titleLead"
+msgid "Explore"
+msgstr "অন্বেষণ"
+
 msgctxt "explore.linkCallout.body"
 msgid "Right-click any video, playlist or channel link on the page to download it with your active profile, pick another profile, or open the step-by-step flow."
 msgstr "পেজের যেকোনো ভিডিও, প্লেলিস্ট বা চ্যানেলের লিংকে রাইট-ক্লিক করে সক্রিয় প্রোফাইল দিয়ে ডাউনলোড করুন, অন্য প্রোফাইল বেছে নিন, অথবা ইন্টারঅ্যাকটিভ ডাউনলোড খুলুন।"
@@ -344,6 +368,10 @@ msgstr "ব্যাকগ্রাউন্ডে আপলোডগুলো �
 msgctxt "explore.linkMenu.background.watchLater"
 msgid "Download Watch later in the background"
 msgstr "ব্যাকগ্রাউন্ডে “পরে দেখুন” ডাউনলোড করুন"
+
+msgctxt "explore.linkMenu.chooseFromList"
+msgid "Choose what to download…"
+msgstr "কী ডাউনলোড করবেন তা বেছে নিন…"
 
 msgctxt "explore.linkMenu.copyLink"
 msgid "Copy link"
@@ -437,10 +465,6 @@ msgctxt "explore.nudge.useExplore"
 msgid "Use Explore sign-in"
 msgstr "অন্বেষণের সাইন-ইন ব্যবহার করুন"
 
-msgctxt "explore.settings.description"
-msgid "Browse YouTube or any other site inside Creelbox, and sign in for videos that need an account."
-msgstr "Creelbox-এর ভেতরে YouTube বা যেকোনো অন্য সাইট ব্রাউজ করুন, এবং অ্যাকাউন্ট প্রয়োজন এমন ভিডিওর জন্য সাইন ইন করুন।"
-
 msgctxt "explore.settings.idleUnload"
 msgid "Free memory while away"
 msgstr "দূরে থাকার সময় মেমরি খালি করুন"
@@ -485,13 +509,87 @@ msgctxt "explore.settings.signOutDescription"
 msgid "Clears your sign-ins and browsing data in Explore, on every site."
 msgstr "অন্বেষণে সব সাইটে আপনার সাইন-ইন ও ব্রাউজিং ডেটা মুছে দেয়।"
 
-msgctxt "explore.settings.title"
-msgid "Explore"
-msgstr "অন্বেষণ"
+msgctxt "explore.sniffer.activeProfile"
+msgid "Active profile"
+msgstr "সক্রিয় প্রোফাইল"
+
+#. Plural form "one" for bn: used for counts like 0, 1.
+msgctxt "explore.sniffer.detected_one"
+msgid "{{count}} detected"
+msgstr "{{count}}টি শনাক্ত হয়েছে"
+
+#. Plural form "other" for bn: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "explore.sniffer.detected_other"
+msgid "{{count}} detected"
+msgstr "{{count}}টি শনাক্ত হয়েছে"
+
+msgctxt "explore.sniffer.empty"
+msgid "Nothing playable found on this page."
+msgstr "এই পেজে চালানোর মতো কিছু পাওয়া যায়নি।"
+
+msgctxt "explore.sniffer.failed"
+msgid "Could not read this page."
+msgstr "এই পেজটি পড়া যায়নি।"
+
+#. Plural form "one" for bn: used for counts like 0, 1.
+msgctxt "explore.sniffer.found_one"
+msgid "{{count}} playable stream on this page"
+msgstr "এই পেজে {{count}}টি চালানোর মতো স্ট্রিম আছে"
+
+#. Plural form "other" for bn: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "explore.sniffer.found_other"
+msgid "{{count}} playable streams on this page"
+msgstr "এই পেজে {{count}}টি চালানোর মতো স্ট্রিম আছে"
+
+msgctxt "explore.sniffer.open"
+msgid "Streams on this page"
+msgstr "এই পেজের স্ট্রিমসমূহ"
+
+msgctxt "explore.sniffer.pickSome"
+msgid "Pick a stream above"
+msgstr "উপর থেকে একটি স্ট্রিম বেছে নিন"
+
+msgctxt "explore.sniffer.pullOne"
+msgid "Download {{title}}"
+msgstr "{{title}} ডাউনলোড করুন"
+
+#. Plural form "one" for bn: used for counts like 0, 1.
+msgctxt "explore.sniffer.pullSelected_one"
+msgid "Download {{count}} selected"
+msgstr "{{count}}টি নির্বাচিত ডাউনলোড করুন"
+
+#. Plural form "other" for bn: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "explore.sniffer.pullSelected_other"
+msgid "Download {{count}} selected"
+msgstr "{{count}}টি নির্বাচিত ডাউনলোড করুন"
+
+msgctxt "explore.sniffer.reading"
+msgid "Reading the page…"
+msgstr "পেজটি পড়া হচ্ছে…"
+
+msgctxt "explore.sniffer.title"
+msgid "Detected on page"
+msgstr "পেজে শনাক্ত হয়েছে"
 
 msgctxt "explore.tabLabel"
 msgid "Explore"
 msgstr "অন্বেষণ"
+
+msgctxt "explore.tabs.aria"
+msgid "Open pages"
+msgstr "খোলা পেজসমূহ"
+
+msgctxt "explore.tabs.close"
+msgid "Close this page"
+msgstr "এই পেজটি বন্ধ করুন"
+
+msgctxt "explore.tabs.open"
+msgid "New page"
+msgstr "নতুন পেজ"
+
+msgctxt "explore.tabs.untitled"
+msgid "New page"
+msgstr "নতুন পেজ"
 
 msgctxt "explore.toolbar.adBlock.accountNote"
 msgid "YouTube may push back on ad blockers for signed-in accounts."
@@ -500,6 +598,16 @@ msgstr "সাইন ইন করা অ্যাকাউন্টের ক�
 msgctxt "explore.toolbar.adBlock.aria"
 msgid "Ad blocker"
 msgstr "অ্যাড ব্লকার"
+
+#. Plural form "one" for bn: used for counts like 0, 1.
+msgctxt "explore.toolbar.adBlock.blocked_one"
+msgid "{{count}} request blocked on this page"
+msgstr "এই পেজে {{count}}টি অনুরোধ ব্লক করা হয়েছে"
+
+#. Plural form "other" for bn: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "explore.toolbar.adBlock.blocked_other"
+msgid "{{count}} requests blocked on this page"
+msgstr "এই পেজে {{count}}টি অনুরোধ ব্লক করা হয়েছে"
 
 msgctxt "explore.toolbar.adBlock.off"
 msgid "Ad blocker: off — click to turn on"
@@ -529,6 +637,14 @@ msgctxt "explore.toolbar.aria"
 msgid "Explore browser controls"
 msgstr "অন্বেষণ ব্রাউজার নিয়ন্ত্রণ"
 
+msgctxt "explore.toolbar.autoDownload.aria"
+msgid "Auto-download copied links"
+msgstr "কপি করা লিঙ্ক স্বয়ংক্রিয়ভাবে ডাউনলোড করুন"
+
+msgctxt "explore.toolbar.autoDownload.hint"
+msgid "Auto-download copied links with {{profileName}}"
+msgstr "{{profileName}} দিয়ে কপি করা লিঙ্ক স্বয়ংক্রিয়ভাবে ডাউনলোড করুন"
+
 msgctxt "explore.toolbar.back"
 msgid "Back"
 msgstr "পেছনে"
@@ -545,6 +661,14 @@ msgctxt "explore.toolbar.downloadWithProfile"
 msgid "Download · {{profileName}}"
 msgstr "ডাউনলোড · {{profileName}}"
 
+msgctxt "explore.toolbar.focus"
+msgid "Cinema focus"
+msgstr "সিনেমা ফোকাস"
+
+msgctxt "explore.toolbar.focusExit"
+msgid "Leave cinema focus"
+msgstr "সিনেমা ফোকাস থেকে বের হন"
+
 msgctxt "explore.toolbar.forward"
 msgid "Forward"
 msgstr "সামনে"
@@ -558,12 +682,16 @@ msgid "Open a video, playlist, or channel to download it"
 msgstr "ডাউনলোড করতে একটি ভিডিও, প্লেলিস্ট বা চ্যানেল খুলুন"
 
 msgctxt "explore.toolbar.home"
-msgid "YouTube home"
-msgstr "YouTube হোম"
+msgid "Explore home"
+msgstr "অন্বেষণ হোম"
 
 msgctxt "explore.toolbar.interactiveHint"
 msgid "Interactive Download: choose format, subtitles and more…"
 msgstr "ইন্টারঅ্যাকটিভ ডাউনলোড: ফরম্যাট, সাবটাইটেল ও আরও বেছে নিন…"
+
+msgctxt "explore.toolbar.mute"
+msgid "Mute this page"
+msgstr "এই পেজটি মিউট করুন"
 
 msgctxt "explore.toolbar.refusedHint"
 msgid "Explore can't open that address."
@@ -572,6 +700,18 @@ msgstr "অন্বেষণ ওই ঠিকানাটি খুলতে �
 msgctxt "explore.toolbar.reload"
 msgid "Reload"
 msgstr "রিলোড করুন"
+
+msgctxt "explore.toolbar.scheme.insecure"
+msgid "Not encrypted"
+msgstr "এনক্রিপ্ট করা নয়"
+
+msgctxt "explore.toolbar.scheme.none"
+msgid "No page loaded"
+msgstr "কোনো পেজ লোড হয়নি"
+
+msgctxt "explore.toolbar.scheme.secure"
+msgid "Encrypted connection"
+msgstr "এনক্রিপ্ট করা সংযোগ"
 
 msgctxt "explore.toolbar.searchTooLong"
 msgid "That search is too long."
@@ -584,6 +724,10 @@ msgstr "এই ভিডিও"
 msgctxt "explore.toolbar.thisVideoHint"
 msgid "Download just this video with {{profileName}}"
 msgstr "শুধু এই ভিডিও {{profileName}} দিয়ে ডাউনলোড করুন"
+
+msgctxt "explore.toolbar.unmute"
+msgid "Unmute this page"
+msgstr "এই পেজটি আনমিউট করুন"
 
 msgctxt "explore.toolbar.zoom.hint"
 msgid "Page zoom: {{percent}}%"
@@ -790,6 +934,10 @@ msgstr "এই ফোল্ডারটি আপনার সিস্টেম
 msgctxt "notifications.filenameTemplateCannotFit"
 msgid "This video's name can't fit every part of your template, so the default name was used."
 msgstr "এই ভিডিওর নাম আপনার টেমপ্লেটের প্রতিটি অংশে আঁটে না, তাই ডিফল্ট নাম ব্যবহার করা হয়েছে।"
+
+msgctxt "notifications.folderPickerFailed"
+msgid "Could not open the folder picker."
+msgstr "ফোল্ডার পিকার খোলা যায়নি।"
 
 msgctxt "notifications.folderSelectFailed"
 msgid "Could not open the folder picker."
@@ -1093,6 +1241,10 @@ msgctxt "playlistPresets.videoFormatDesc.mp4"
 msgid "Prefer H.264 video + AAC audio in MP4 when possible"
 msgstr "H.264 + AAC পছন্দ, MP4 কনটেইনার · সর্বোত্তম চেষ্টা"
 
+msgctxt "queue.addUrl"
+msgid "Add URL"
+msgstr "URL যোগ করুন"
+
 msgctxt "queue.artifact.companion"
 msgid "Companion"
 msgstr "সহযোগী ফাইল"
@@ -1136,8 +1288,8 @@ msgid "Remove each download from the list a few seconds after it finishes. Files
 msgstr "প্রতিটি ডাউনলোড শেষ হওয়ার কয়েক সেকেন্ড পরে তালিকা থেকে সরিয়ে দেয়। ফাইলগুলো আপনার ফোল্ডারেই থাকে।"
 
 msgctxt "queue.autoRemoveCompleted.label"
-msgid "Auto-clear done"
-msgstr "শেষ হলে স্বয়ংক্রিয় মুছুন"
+msgid "Auto-clear"
+msgstr "স্বয়ংক্রিয়ভাবে মুছে ফেলুন"
 
 msgctxt "queue.cancelAllTitle"
 msgid "Cancel all active and pending downloads"
@@ -1239,6 +1391,10 @@ msgctxt "queue.empty"
 msgid "Queued downloads will appear here"
 msgstr "সারিতে রাখা ডাউনলোডগুলো এখানে দেখা যাবে"
 
+msgctxt "queue.emptyDescription"
+msgid "Downloads you start from the URL box, from Explore, or with the global hotkey land here."
+msgstr "URL বক্স, অন্বেষণ বা গ্লোবাল হটকি থেকে আপনি যে ডাউনলোডগুলো শুরু করবেন সেগুলো এখানে জমা হবে।"
+
 msgctxt "queue.filterAll"
 msgid "All"
 msgstr "সব"
@@ -1247,13 +1403,177 @@ msgctxt "queue.filtersLabel"
 msgid "Queue status filters"
 msgstr "কিউ স্ট্যাটাস ফিল্টার"
 
+msgctxt "queue.find.allSites"
+msgid "All sites"
+msgstr "সব সাইট"
+
+msgctxt "queue.find.clear"
+msgid "Clear"
+msgstr "মুছে ফেলুন"
+
+msgctxt "queue.find.media.all"
+msgid "All types"
+msgstr "সব ধরন"
+
+msgctxt "queue.find.media.audio"
+msgid "Audio only"
+msgstr "শুধুমাত্র অডিও"
+
+msgctxt "queue.find.media.subtitles"
+msgid "Subtitles"
+msgstr "সাবটাইটেল"
+
+msgctxt "queue.find.media.video"
+msgid "Video"
+msgstr "ভিডিও"
+
+msgctxt "queue.find.mediaLabel"
+msgid "Filter by what it saves"
+msgstr "যা সেভ করে তা দিয়ে ফিল্টার করুন"
+
+msgctxt "queue.find.noMatches"
+msgid "No downloads match your filters"
+msgstr "আপনার ফিল্টারের সাথে কোনো ডাউনলোড মেলেনি"
+
+msgctxt "queue.find.noMatchesDescription"
+msgid "Try clearing the search or switching back to All."
+msgstr "সার্চ ক্লিয়ার করার চেষ্টা করুন অথবা 'সব'-এ ফিরে যান।"
+
+msgctxt "queue.find.placeholder"
+msgid "Search title, URL, format…"
+msgstr "শিরোনাম, URL, ফরম্যাট সার্চ করুন…"
+
+msgctxt "queue.find.reset"
+msgid "Reset filters"
+msgstr "ফিল্টার রিসেট করুন"
+
+msgctxt "queue.find.siteLabel"
+msgid "Filter by site"
+msgstr "সাইট অনুযায়ী ফিল্টার করুন"
+
 msgctxt "queue.globalActionsLabel"
 msgid "All items"
 msgstr "সব আইটেম"
 
-msgctxt "queue.header"
-msgid "Downloads"
-msgstr "ডাউনলোড"
+msgctxt "queue.inspector.added"
+msgid "Added"
+msgstr "যোগ করা হয়েছে"
+
+msgctxt "queue.inspector.copied"
+msgid "Copied"
+msgstr "কপি করা হয়েছে"
+
+msgctxt "queue.inspector.copyLink"
+msgid "Copy link"
+msgstr "লিঙ্ক কপি করুন"
+
+msgctxt "queue.inspector.copyLogs"
+msgid "Copy diagnostic log"
+msgstr "ডায়াগনস্টিক লগ কপি করুন"
+
+msgctxt "queue.inspector.details"
+msgid "Details"
+msgstr "বিস্তারিত"
+
+msgctxt "queue.inspector.emptyDescription"
+msgid "Pick a row to see where it came from, what it is saving and which files it made."
+msgstr "এটি কোথা থেকে এসেছে, কী সেভ করছে এবং কী কী ফাইল তৈরি করেছে তা দেখতে একটি সারি বেছে নিন।"
+
+msgctxt "queue.inspector.emptyTitle"
+msgid "Nothing selected"
+msgstr "কিছুই নির্বাচিত হয়নি"
+
+msgctxt "queue.inspector.errorTitle"
+msgid "Couldn't complete transfer"
+msgstr "ট্রান্সফার সম্পন্ন করা যায়নি"
+
+msgctxt "queue.inspector.files"
+msgid "Files ({{count}})"
+msgstr "ফাইলসমূহ ({{count}})"
+
+msgctxt "queue.inspector.finished"
+msgid "Finished"
+msgstr "সম্পন্ন"
+
+msgctxt "queue.inspector.format"
+msgid "Format"
+msgstr "ফরম্যাট"
+
+msgctxt "queue.inspector.inspectLogs"
+msgid "Inspect logs"
+msgstr "লগ পরীক্ষা করুন"
+
+msgctxt "queue.inspector.label"
+msgid "Download details"
+msgstr "ডাউনলোড সংক্রান্ত বিস্তারিত"
+
+msgctxt "queue.inspector.logs"
+msgid "Logs"
+msgstr "লগসমূহ"
+
+msgctxt "queue.inspector.missing"
+msgid "Missing"
+msgstr "অনুপস্থিত"
+
+msgctxt "queue.inspector.noFiles"
+msgid "No files yet."
+msgstr "এখনো কোনো ফাইল নেই।"
+
+msgctxt "queue.inspector.noLogs"
+msgid "Nothing yet. A log covers the run you are in; it is not kept across restarts."
+msgstr "এখনো কিছু নেই। একটি লগ বর্তমান রানটিকে কভার করে; এটি রিস্টার্টের পরেও রাখা হয় না।"
+
+msgctxt "queue.inspector.notSet"
+msgid "Not set"
+msgstr "সেট করা হয়নি"
+
+msgctxt "queue.inspector.off"
+msgid "Off"
+msgstr "বন্ধ"
+
+msgctxt "queue.inspector.openFolder"
+msgid "Open"
+msgstr "খুলুন"
+
+msgctxt "queue.inspector.progress"
+msgid "Progress"
+msgstr "প্রগতি"
+
+msgctxt "queue.inspector.remove"
+msgid "Remove"
+msgstr "সরিয়ে ফেলুন"
+
+msgctxt "queue.inspector.retryNow"
+msgid "Retry Now"
+msgstr "এখন পুনরায় চেষ্টা করুন"
+
+msgctxt "queue.inspector.savingTo"
+msgid "Saving to"
+msgstr "যেখানে সেভ হচ্ছে"
+
+msgctxt "queue.inspector.source"
+msgid "Source"
+msgstr "উৎস"
+
+msgctxt "queue.inspector.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "queue.inspector.state"
+msgid "State"
+msgstr "অবস্থা"
+
+msgctxt "queue.inspector.subtitles"
+msgid "Subtitles"
+msgstr "সাবটাইটেল"
+
+msgctxt "queue.inspector.unknown"
+msgid "Unknown"
+msgstr "অজানা"
+
+msgctxt "queue.inspectorToggle"
+msgid "Show or hide the details panel"
+msgstr "বিস্তারিত প্যানেল দেখান বা লুকান"
 
 msgctxt "queue.item.audioKept"
 msgid "Sound not removed"
@@ -1275,6 +1595,10 @@ msgctxt "queue.item.openDestinationFolder"
 msgid "Open destination folder"
 msgstr "গন্তব্য ফোল্ডার খুলুন"
 
+msgctxt "queue.item.openDestinationFolderShort"
+msgid "Reveal"
+msgstr "দেখুন"
+
 msgctxt "queue.item.pause"
 msgid "Pause"
 msgstr "বিরতি"
@@ -1286,6 +1610,10 @@ msgstr "শুধু অপেক্ষমাণ"
 msgctxt "queue.item.pullNow"
 msgid "Pull now — skip the queue"
 msgstr "এখন ডাউনলোড — কিউ এড়িয়ে যান"
+
+msgctxt "queue.item.pullNowShort"
+msgid "Prioritize"
+msgstr "অগ্রাধিকার দিন"
 
 msgctxt "queue.item.qualityLimited"
 msgid "Limited to {{height}}p"
@@ -1367,6 +1695,10 @@ msgctxt "queue.item.waitingHint"
 msgid "{{site}} is rate-limiting this connection. Creelbox fetches this link's details after {{time}}, so the limit can clear."
 msgstr "{{site}} এই সংযোগের অনুরোধ সীমিত করছে। সীমা কেটে যাওয়ার জন্য Creelbox {{time}}-এর পরে এই লিংকের বিবরণ আনবে।"
 
+msgctxt "queue.item.waitingHintDownload"
+msgid "{{site}} is rate-limiting this connection. Creelbox starts no download from {{site}} before {{time}}, so the limit can clear."
+msgstr "{{site}} এই সংযোগটিকে রেট-লিমিট করছে। {{time}}-এর আগে Creelbox {{site}} থেকে কোনো ডাউনলোড শুরু করবে না, যাতে লিমিটটি ক্লিয়ার হতে পারে।"
+
 msgctxt "queue.listOffer.dismiss"
 msgid "Dismiss"
 msgstr "বন্ধ করুন"
@@ -1423,6 +1755,10 @@ msgctxt "queue.listOffer.hint"
 msgid "Adds the list as its own row. This video is left out."
 msgstr "তালিকাটি আলাদা এন্ট্রি হিসেবে যোগ হয়। এই ভিডিওটি বাদ থাকে।"
 
+msgctxt "queue.pauseAll"
+msgid "Pause All"
+msgstr "সব থামিয়ে দিন"
+
 msgctxt "queue.pauseAllTitle"
 msgid "Pause every active download and stop new ones from starting"
 msgstr "সব সক্রিয় ডাউনলোড বিরাম করুন"
@@ -1430,6 +1766,38 @@ msgstr "সব সক্রিয় ডাউনলোড বিরাম ক�
 msgctxt "queue.pausedBanner"
 msgid "The queue is paused — waiting items won't start until you resume it"
 msgstr "সারি বিরত রয়েছে — অপেক্ষমাণ আইটেমগুলো সারি পুনরায় চালু না হওয়া পর্যন্ত শুরু হবে না"
+
+msgctxt "queue.quickAdd.cancel"
+msgid "Cancel"
+msgstr "বাতিল"
+
+msgctxt "queue.quickAdd.confirm"
+msgid "Add to queue"
+msgstr "সারিতে যোগ করুন"
+
+msgctxt "queue.quickAdd.description"
+msgid "Downloads it with the profile in force. The URL screen is where a download is set up in full."
+msgstr "এটি সক্রিয় প্রোফাইল দিয়ে ডাউনলোড করে। URL স্ক্রিন হলো যেখানে একটি ডাউনলোড পুরোপুরি সেটআপ করা হয়।"
+
+msgctxt "queue.quickAdd.placeholder"
+msgid "https://www.youtube.com/watch?v=…"
+msgstr "https://www.youtube.com/watch?v=…"
+
+msgctxt "queue.quickAdd.profileLabel"
+msgid "Downloads with"
+msgstr "ডাউনলোড হবে"
+
+msgctxt "queue.quickAdd.title"
+msgid "Add a link to the queue"
+msgstr "সারিতে একটি লিঙ্ক যোগ করুন"
+
+msgctxt "queue.quickAdd.urlLabel"
+msgid "Link"
+msgstr "লিঙ্ক"
+
+msgctxt "queue.resumeAll"
+msgid "Resume All"
+msgstr "সব পুনরায় শুরু করুন"
 
 msgctxt "queue.resumeAllTitle"
 msgid "Resume paused downloads and let the queue keep going"
@@ -1439,17 +1807,105 @@ msgctxt "queue.resumeQueueAction"
 msgid "Resume queue"
 msgstr "সারি পুনরায় চালু করুন"
 
-msgctxt "queue.selectedActionsLabel"
-msgid "Selected items"
-msgstr "নির্বাচিত আইটেম"
+#. Plural form "one" for bn: used for counts like 0, 1.
+msgctxt "queue.retryFailed_one"
+msgid "Retry Failed ({{count}})"
+msgstr "ব্যর্থগুলো পুনরায় চেষ্টা করুন ({{count}})"
 
-msgctxt "queue.selectionSummary"
-msgid "{{selected}} selected · {{total}} total"
-msgstr "{{selected}} নির্বাচিত · মোট {{total}}"
+#. Plural form "other" for bn: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "queue.retryFailed_other"
+msgid "Retry Failed ({{count}})"
+msgstr "ব্যর্থগুলো পুনরায় চেষ্টা করুন ({{count}})"
+
+msgctxt "queue.select.all"
+msgid "Select every download shown"
+msgstr "সব ডাউনলোড নির্বাচন করুন"
+
+msgctxt "queue.select.clear"
+msgid "Clear"
+msgstr "মুছে ফেলুন"
+
+#. Plural form "one" for bn: used for counts like 0, 1.
+msgctxt "queue.select.count_one"
+msgid "{{count}} selected"
+msgstr "{{count}}টি নির্বাচিত"
+
+#. Plural form "other" for bn: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "queue.select.count_other"
+msgid "{{count}} selected"
+msgstr "{{count}}টি নির্বাচিত"
+
+msgctxt "queue.select.row"
+msgid "Select {{title}}"
+msgstr "{{title}} নির্বাচন করুন"
+
+msgctxt "queue.sort.addedDesc"
+msgid "Newest first"
+msgstr "সবচেয়ে নতুন প্রথমে"
+
+msgctxt "queue.sort.label"
+msgid "Sort the queue"
+msgstr "সারি সাজান"
+
+msgctxt "queue.sort.progressDesc"
+msgid "Progress"
+msgstr "প্রগতি"
+
+msgctxt "queue.sort.sizeDesc"
+msgid "Largest size"
+msgstr "সবচেয়ে বড় সাইজ"
+
+msgctxt "queue.sort.statusAsc"
+msgid "Status"
+msgstr "অবস্থা"
+
+msgctxt "queue.sort.titleAsc"
+msgid "Title A–Z"
+msgstr "শিরোনাম A–Z"
+
+msgctxt "queue.statusGroup.active"
+msgid "Active"
+msgstr "সক্রিয়"
+
+msgctxt "queue.statusGroup.all"
+msgid "All"
+msgstr "সব"
+
+msgctxt "queue.statusGroup.done"
+msgid "Completed"
+msgstr "সম্পন্ন"
+
+msgctxt "queue.statusGroup.error"
+msgid "Error"
+msgstr "ত্রুটি"
+
+msgctxt "queue.statusGroup.paused"
+msgid "Paused"
+msgstr "থামানো"
+
+msgctxt "queue.statusStrip.build"
+msgid "Creelbox {{version}}"
+msgstr "Creelbox {{version}}"
+
+msgctxt "queue.statusStrip.profile"
+msgid "Profile: {{name}}"
+msgstr "প্রোফাইল: {{name}}"
+
+msgctxt "queue.statusStrip.switchProfile"
+msgid "Change the profile in force: {{name}}"
+msgstr "সক্রিয় প্রোফাইল পরিবর্তন করুন: {{name}}"
+
+msgctxt "queue.summaryBar"
+msgid "{{active}} active • {{paused}} paused • {{done}} completed • {{error}} errors"
+msgstr "{{active}} সক্রিয় • {{paused}} থামানো • {{done}} সম্পন্ন • {{error}} ত্রুটি"
 
 msgctxt "queue.tabLabel"
 msgid "Downloads"
 msgstr "ডাউনলোড"
+
+msgctxt "queue.table.actions"
+msgid "Actions"
+msgstr "অ্যাকশন"
 
 msgctxt "queue.table.added"
 msgid "Added"
@@ -1543,6 +1999,28 @@ msgctxt "queue.tabTip"
 msgid "Downloads live in the Downloads tab now — open it anytime to track progress."
 msgstr "ডাউনলোডগুলো এখন ডাউনলোড ট্যাবে থাকে — অগ্রগতি দেখতে যেকোনো সময় এটি খুলুন।"
 
+#. Plural form "one" for bn: used for counts like 0, 1.
+msgctxt "queue.totalCount_one"
+msgid "{{count}} total"
+msgstr "মোট {{count}}টি"
+
+#. Plural form "other" for bn: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "queue.totalCount_other"
+msgid "{{count}} total"
+msgstr "মোট {{count}}টি"
+
+msgctxt "queue.view.cards"
+msgid "Show as cards"
+msgstr "কার্ড হিসেবে দেখান"
+
+msgctxt "queue.view.label"
+msgid "How downloads are shown"
+msgstr "ডাউনলোডগুলো যেভাবে দেখানো হয়"
+
+msgctxt "queue.view.table"
+msgid "Show as a table"
+msgstr "টেবিল হিসেবে দেখান"
+
 msgctxt "releaseNotes.continue"
 msgid "Continue"
 msgstr "চালিয়ে যান"
@@ -1614,6 +2092,14 @@ msgstr "আপনার ইন্টারনেট সংযোগ দেখে
 msgctxt "repair.causes.downloadFailed.title"
 msgid "Couldn't download what Creelbox needs"
 msgstr "Creelbox-এর প্রয়োজনীয় জিনিস ডাউনলোড করা যায়নি"
+
+msgctxt "repair.causes.downloadStalled.body"
+msgid "Your connection to the download server is too slow or keeps dropping. Try again."
+msgstr "ডাউনলোড সার্ভারের সাথে আপনার সংযোগ খুব ধীর অথবা বারবার বিচ্ছিন্ন হচ্ছে। আবার চেষ্টা করুন।"
+
+msgctxt "repair.causes.downloadStalled.title"
+msgid "The download stopped moving"
+msgstr "ডাউনলোড থেমে গেছে"
 
 msgctxt "repair.causes.extractFailed.body"
 msgid "Try again to download it fresh."
@@ -1722,10 +2208,6 @@ msgstr "সেটআপ থেমে গেছে"
 msgctxt "repair.title"
 msgid "Setup needs your help"
 msgstr "সেটআপে আপনার সাহায্য দরকার"
-
-msgctxt "selectionOrder.editorTitle"
-msgid "How this profile picks"
-msgstr "এই প্রোফাইল কীভাবে বাছাই করে"
 
 msgctxt "selectionOrder.rank.aacFileType.label"
 msgid "AAC audio"
@@ -1918,6 +2400,316 @@ msgstr "এটি কেন?"
 msgctxt "selectionOrder.whyTitle"
 msgid "Why the profile picked this"
 msgstr "প্রোফাইল কেন এটি বেছে নিল"
+
+msgctxt "settings.appearance.aboutDesc"
+msgid "Version and licence, sharing, and telling us what is wrong."
+msgstr "সংস্করণ এবং লাইসেন্স, শেয়ারিং এবং আমাদের জানানো যে কী ভুল হচ্ছে।"
+
+msgctxt "settings.appearance.language"
+msgid "Language"
+msgstr "ভাষা"
+
+msgctxt "settings.appearance.languageDesc"
+msgid "Creelbox speaks fifty."
+msgstr "Creelbox পঞ্চাশটি ভাষায় কথা বলে।"
+
+msgctxt "settings.appearance.theme"
+msgid "Theme"
+msgstr "থিম"
+
+msgctxt "settings.appearance.themeCycleSub"
+msgid "The rail button cycles the same setting"
+msgstr "রেল বাটনটি একই সেটিং সাইকেল করে"
+
+msgctxt "settings.appearance.themeDarkSub"
+msgid "Creelbox dark ink"
+msgstr "Creelbox ডার্ক ইঙ্ক"
+
+msgctxt "settings.appearance.themeDesc"
+msgid "Follow the system, or pick light or dark. The rail button cycles the same setting."
+msgstr "সিস্টেম অনুসরণ করুন, অথবা লাইট বা ডার্ক বেছে নিন। রেল বাটনটি একই সেটিং সাইকেল করে।"
+
+msgctxt "settings.appearance.themeLightSub"
+msgid "Clean mint & white"
+msgstr "ক্লিন মিন্ট ও সাদা"
+
+msgctxt "settings.appearance.themeSystemSub"
+msgid "Follow OS appearance"
+msgstr "OS-এর চেহারা অনুসরণ করুন"
+
+msgctxt "settings.appearance.zoom"
+msgid "Interface size"
+msgstr "ইন্টারফেসের আকার"
+
+msgctxt "settings.appearance.zoomDesc"
+msgid "Scales every screen."
+msgstr "প্রতিটি স্ক্রিন স্কেল করে।"
+
+msgctxt "settings.autoSaved"
+msgid "Auto-saved"
+msgstr "স্বয়ংক্রিয়ভাবে সেভ হয়েছে"
+
+msgctxt "settings.behavior.reportsFootnote"
+msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
+msgstr "আপনার লগ এবং অ্যাপের বিস্তারিত ডাউনলোডস-এ একটি ফাইলে রাখে, যা GitHub ইস্যুতে অ্যাটাচ করার জন্য প্রস্তুত। আপনার ইউজার ফোল্ডারের নাম সরিয়ে ফেলা হয়; ভিডিও লিঙ্ক এবং শিরোনাম থেকে যায়।"
+
+msgctxt "settings.files.resetDefault"
+msgid "Reset default"
+msgstr "ডিফল্ট রিসেট করুন"
+
+msgctxt "settings.groups.about"
+msgid "About Creelbox"
+msgstr "Creelbox সম্পর্কে"
+
+msgctxt "settings.groups.appearance"
+msgid "Appearance"
+msgstr "চেহারা"
+
+msgctxt "settings.groups.atOnce"
+msgid "At the same time"
+msgstr "একই সময়ে"
+
+msgctxt "settings.groups.connection"
+msgid "Connection"
+msgstr "সংযোগ"
+
+msgctxt "settings.groups.cookies"
+msgid "Cookies"
+msgstr "কুকিজ"
+
+msgctxt "settings.groups.explore"
+msgid "Explore"
+msgstr "অন্বেষণ"
+
+msgctxt "settings.groups.failures"
+msgid "When something goes wrong"
+msgstr "যখন কিছু ভুল হয়"
+
+msgctxt "settings.groups.files"
+msgid "Names and folders"
+msgstr "নাম এবং ফোল্ডার"
+
+msgctxt "settings.groups.media"
+msgid "Media preferences"
+msgstr "মিডিয়া পছন্দ"
+
+msgctxt "settings.groups.pacing"
+msgid "Pacing"
+msgstr "প্যাসিং"
+
+msgctxt "settings.groups.playlists"
+msgid "Playlists"
+msgstr "প্লেলিস্ট"
+
+msgctxt "settings.groups.shortcut"
+msgid "Shortcut"
+msgstr "শর্টকাট"
+
+msgctxt "settings.groups.speed"
+msgid "Speed"
+msgstr "গতি"
+
+msgctxt "settings.groups.whileRunning"
+msgid "While it runs"
+msgstr "চলমান অবস্থায়"
+
+msgctxt "settings.nav.about"
+msgid "About"
+msgstr "সম্পর্কে"
+
+msgctxt "settings.nav.appearance"
+msgid "Appearance"
+msgstr "চেহারা"
+
+msgctxt "settings.nav.behavior"
+msgid "Behaviour"
+msgstr "আচরণ"
+
+msgctxt "settings.nav.cookies"
+msgid "Cookies"
+msgstr "কুকিজ"
+
+msgctxt "settings.nav.downloads"
+msgid "Downloads"
+msgstr "ডাউনলোডসমূহ"
+
+msgctxt "settings.nav.explore"
+msgid "Explore"
+msgstr "অন্বেষণ"
+
+msgctxt "settings.nav.files"
+msgid "Files and folders"
+msgstr "ফাইল এবং ফোল্ডার"
+
+msgctxt "settings.nav.heading"
+msgid "Settings"
+msgstr "সেটিংস"
+
+msgctxt "settings.nav.label"
+msgid "Settings sections"
+msgstr "সেটিংস সেকশন"
+
+msgctxt "settings.nav.network"
+msgid "Network"
+msgstr "নেটওয়ার্ক"
+
+msgctxt "settings.nav.playlists"
+msgid "Playlists"
+msgstr "প্লেলিস্ট"
+
+msgctxt "settings.nav.profiles"
+msgid "Profiles"
+msgstr "প্রোফাইল"
+
+msgctxt "settings.navGroup.browser"
+msgid "Browser & Auth"
+msgstr "ব্রাউজার ও অথ"
+
+msgctxt "settings.navGroup.engine"
+msgid "Engine & Network"
+msgstr "ইঞ্জিন ও নেটওয়ার্ক"
+
+msgctxt "settings.navGroup.general"
+msgid "General"
+msgstr "সাধারণ"
+
+msgctxt "settings.navGroup.system"
+msgid "System"
+msgstr "সিস্টেম"
+
+msgctxt "settings.navPill.all"
+msgid "All"
+msgstr "সব"
+
+msgctxt "settings.navPill.hidden"
+msgid "Hidden"
+msgstr "লুকানো"
+
+msgctxt "settings.navPill.off"
+msgid "Off"
+msgstr "বন্ধ"
+
+msgctxt "settings.network.pacingValuesSub"
+msgid "Values are in seconds"
+msgstr "মানগুলো সেকেন্ডে"
+
+msgctxt "settings.savedFlash"
+msgid "Saved ✓"
+msgstr "সেভ হয়েছে ✓"
+
+msgctxt "settings.search.clear"
+msgid "Clear"
+msgstr "মুছে ফেলুন"
+
+msgctxt "settings.search.empty"
+msgid "Nothing in settings matches “{{query}}”."
+msgstr "সেটিংসে “{{query}}”-এর সাথে কোনো কিছু মেলেনি।"
+
+msgctxt "settings.search.placeholder"
+msgid "Search settings… (Ctrl+F)"
+msgstr "সেটিংস সার্চ করুন… (Ctrl+F)"
+
+#. Plural form "one" for bn: used for counts like 0, 1.
+msgctxt "settings.search.resultsCount_one"
+msgid "Matched {{count}} section — edit directly below."
+msgstr "{{count}}টি সেকশন মিলেছে — সরাসরি নিচে এডিট করুন।"
+
+#. Plural form "other" for bn: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "settings.search.resultsCount_other"
+msgid "Matched {{count}} sections — edit directly below."
+msgstr "{{count}}টি সেকশন মিলেছে — সরাসরি নিচে এডিট করুন।"
+
+msgctxt "settings.search.resultsHeading"
+msgid "Search results for “{{query}}”"
+msgstr "“{{query}}”-এর জন্য সার্চ ফলাফল"
+
+msgctxt "settings.sections.about.lede"
+msgid "What this is, and how to tell us something about it."
+msgstr "এটি কী, এবং কীভাবে আমাদের কিছু জানাতে হয়।"
+
+msgctxt "settings.sections.about.title"
+msgid "About"
+msgstr "সম্পর্কে"
+
+msgctxt "settings.sections.appearance.lede"
+msgid "How the window looks and what language it speaks."
+msgstr "উইন্ডোটি কেমন দেখায় এবং এটি কোন ভাষায় কথা বলে।"
+
+msgctxt "settings.sections.appearance.title"
+msgid "Appearance"
+msgstr "চেহারা"
+
+msgctxt "settings.sections.behavior.lede"
+msgid "What the app does while it runs, and what it leaves behind."
+msgstr "অ্যাপটি চলার সময় কী করে এবং কী রেখে যায়।"
+
+msgctxt "settings.sections.behavior.title"
+msgid "Behaviour"
+msgstr "আচরণ"
+
+msgctxt "settings.sections.cookies.lede"
+msgid "How Creelbox proves to a site that you are signed in."
+msgstr "Creelbox কীভাবে একটি সাইটকে প্রমাণ করে যে আপনি সাইন ইন করেছেন।"
+
+msgctxt "settings.sections.cookies.title"
+msgid "Cookies"
+msgstr "কুকিজ"
+
+msgctxt "settings.sections.downloads.lede"
+msgid "How many things run at once, and what happens when one fails."
+msgstr "একসাথে কতগুলো কাজ চলে এবং একটি ব্যর্থ হলে কী হয়।"
+
+msgctxt "settings.sections.downloads.title"
+msgid "Downloads"
+msgstr "ডাউনলোডসমূহ"
+
+msgctxt "settings.sections.explore.lede"
+msgid "The browser built into Creelbox, and the sign-in it keeps."
+msgstr "Creelbox-এ বিল্ট-ইন ব্রাউজার এবং এটি যে সাইন-ইন বজায় রাখে।"
+
+msgctxt "settings.sections.explore.title"
+msgid "Explore"
+msgstr "অন্বেষণ"
+
+msgctxt "settings.sections.files.lede"
+msgid "What a finished download is called and where it lands."
+msgstr "একটি সম্পন্ন ডাউনলোডের নাম কী হয় এবং সেটি কোথায় জমা হয়।"
+
+msgctxt "settings.sections.files.title"
+msgid "Files and folders"
+msgstr "ফাইল এবং ফোল্ডার"
+
+msgctxt "settings.sections.network.lede"
+msgid "How requests leave this machine, and how fast they go out."
+msgstr "অনুরোধগুলো কীভাবে এই মেশিন থেকে বের হয় এবং কত দ্রুত যায়।"
+
+msgctxt "settings.sections.network.title"
+msgid "Network"
+msgstr "নেটওয়ার্ক"
+
+msgctxt "settings.sections.playlists.lede"
+msgid "How much of a long list Creelbox looks at before you choose."
+msgstr "আপনি বেছে নেওয়ার আগে Creelbox একটি দীর্ঘ তালিকার কতটা দেখে।"
+
+msgctxt "settings.sections.playlists.title"
+msgid "Playlists"
+msgstr "প্লেলিস্ট"
+
+msgctxt "settings.sections.profiles.lede"
+msgid "Which track and which picture Creelbox reaches for first."
+msgstr "Creelbox প্রথমে কোন ট্র্যাক এবং কোন ছবিটির জন্য পৌঁছায়।"
+
+msgctxt "settings.sections.profiles.title"
+msgid "Profiles"
+msgstr "প্রোফাইল"
+
+msgctxt "settings.stepper.decrease"
+msgid "Fewer: {{label}}"
+msgstr "কম: {{label}}"
+
+msgctxt "settings.stepper.increase"
+msgid "More: {{label}}"
+msgstr "বেশি: {{label}}"
 
 msgctxt "share.copied"
 msgid "Copied!"
@@ -2121,6 +2913,10 @@ msgctxt "status.retryingTransfer"
 msgid "Connection stalled, retrying ({{attempt}}/{{total}})…"
 msgstr "সংযোগ আটকে গেছে, আবার চেষ্টা করা হচ্ছে ({{attempt}}/{{total}})…"
 
+msgctxt "status.retryingWithoutSignIn"
+msgid "Trying again without your Explore sign-in…"
+msgstr "আপনার অন্বেষণ সাইন-ইন ছাড়াই আবার চেষ্টা করা হচ্ছে…"
+
 msgctxt "status.signingInWithExplore"
 msgid "Signing in with your Explore account…"
 msgstr "অন্বেষণে আপনার অ্যাকাউন্ট দিয়ে সাইন ইন করা হচ্ছে…"
@@ -2219,6 +3015,22 @@ msgctxt "tray.tooltip"
 msgid "Creelbox"
 msgstr "Creelbox"
 
+msgctxt "update.availablePill"
+msgid "v{{version}} ready"
+msgstr "v{{version}} প্রস্তুত"
+
+msgctxt "update.checkFailed"
+msgid "Could not check for updates"
+msgstr "আপডেটের জন্য চেক করা যায়নি"
+
+msgctxt "update.checkForUpdates"
+msgid "Check for updates"
+msgstr "আপডেটের জন্য চেক করুন"
+
+msgctxt "update.checking"
+msgid "Checking…"
+msgstr "চেক করা হচ্ছে…"
+
 msgctxt "update.copied"
 msgid "Copied command to clipboard"
 msgstr "কমান্ড ক্লিপবোর্ডে কপি হয়েছে"
@@ -2242,6 +3054,10 @@ msgstr "DMG ডাউনলোড করুন ↗"
 msgctxt "update.downloading"
 msgid "Downloading…"
 msgstr "ডাউনলোড হচ্ছে…"
+
+msgctxt "update.downloadingPercent"
+msgid "Downloading {{percent}}%"
+msgstr "ডাউনলোড হচ্ছে {{percent}}%"
 
 msgctxt "update.install"
 msgid "Install & Restart"
@@ -2283,6 +3099,10 @@ msgctxt "update.upgrading"
 msgid "Upgrading…"
 msgstr "আপগ্রেড হচ্ছে…"
 
+msgctxt "update.upToDate"
+msgid "Up to date"
+msgstr "আপ-টু-ডেট"
+
 #. Plural form "one" for bn: used for counts like 0, 1.
 msgctxt "videoCard.chapters_one"
 msgid "{{count}} chapter"
@@ -2298,12 +3118,12 @@ msgid "Loading…"
 msgstr "লোড হচ্ছে…"
 
 msgctxt "videoCodec.auto"
-msgid "Auto"
-msgstr "অটো"
+msgid "Auto (AV1 first)"
+msgstr "অটো (AV1 প্রথমে)"
 
 msgctxt "videoCodec.description"
-msgid "Which codec to take first among streams of the same height. Auto keeps yt-dlp's own order, which favours AV1, the smallest; H.264 plays on older TVs and phones."
-msgstr "একই উচ্চতার স্ট্রিমগুলোর মধ্যে কোন কোডেক আগে নেওয়া হবে। অটো yt-dlp-এর নিজস্ব ক্রম বজায় রাখে, যা AV1-কে প্রাধান্য দেয়, যা সবচেয়ে ছোট; H.264 পুরোনো টিভি ও ফোনে চলে।"
+msgid "Which codec to take first among streams of the same height. Auto keeps Creelbox's order: AV1 first, the smallest files, then VP9; H.264 plays on older TVs and phones."
+msgstr "একই উচ্চতার স্ট্রিমগুলোর মধ্যে কোন কোডেক আগে নেওয়া হবে। অটো Creelbox-এর ক্রম বজায় রাখে: AV1 প্রথমে, সবচেয়ে ছোট ফাইল, তারপর VP9; H.264 পুরোনো টিভি ও ফোনে চলে।"
 
 msgctxt "videoCodec.h264"
 msgid "H.264 first"
@@ -2321,43 +3141,99 @@ msgctxt "videoCodec.vp9"
 msgid "VP9 first"
 msgstr "VP9 আগে"
 
-msgctxt "wizard.bulk.acceptedCount"
-msgid "Ready"
-msgstr "প্রস্তুত"
+msgctxt "wizard.blueprint.batchFootnote"
+msgid "Each video resolves your chosen tier independently"
+msgstr "প্রতিটি ভিডিও আপনার বেছে নেওয়া টিয়ার স্বাধীনভাবে সমাধান করে"
 
-msgctxt "wizard.bulk.description"
-msgid "Paste video, playlist, channel, search, or audio URLs. Creelbox will clean duplicates before queueing."
-msgstr "ভিডিও, প্লেলিস্ট, চ্যানেল, সার্চ বা অডিও URL পেস্ট করুন। Creelbox সারিতে দেওয়ার আগে ডুপ্লিকেট সরাবে।"
+msgctxt "wizard.blueprint.collagePill"
+msgid "{{selected}} / {{total}} videos"
+msgstr "{{selected}} / {{total}} ভিডিও"
 
-msgctxt "wizard.bulk.emptyPreview"
-msgid "Paste one or more URLs to preview the batch."
-msgstr "ব্যাচ দেখতে এক বা একাধিক URL পেস্ট করুন।"
+msgctxt "wizard.blueprint.downloadNow"
+msgid "Download Now"
+msgstr "এখন ডাউনলোড করুন"
 
-msgctxt "wizard.bulk.ignoredCount"
-msgid "Ignored"
-msgstr "উপেক্ষিত"
+msgctxt "wizard.blueprint.items"
+msgid "Items"
+msgstr "আইটেমসমূহ"
 
-msgctxt "wizard.bulk.needsAtLeastOne"
-msgid "Add at least one supported URL to continue."
-msgstr "চালিয়ে যেতে অন্তত একটি সমর্থিত URL যোগ করুন।"
+msgctxt "wizard.blueprint.itemsCount"
+msgid "{{selected}} of {{total}} videos"
+msgstr "{{total}}টি ভিডিওর মধ্যে {{selected}}টি"
 
-msgctxt "wizard.bulk.reject.duplicate"
-msgid "Duplicate"
-msgstr "ডুপ্লিকেট"
+msgctxt "wizard.blueprint.loadedCount"
+msgid "Playlist ({{count}} loaded)"
+msgstr "প্লেলিস্ট ({{count}}টি লোড হয়েছে)"
 
-msgctxt "wizard.bulk.textareaLabel"
-msgid "URL list"
-msgstr "URL তালিকা"
+msgctxt "wizard.blueprint.mixedProfiles"
+msgid "Mixed profiles ({{count}})"
+msgstr "মিশ্র প্রোফাইল ({{count}})"
 
-msgctxt "wizard.bulk.textareaPlaceholder"
-msgid ""
-"https://example.com/video-1\n"
-"https://example.com/video-2\n"
-"https://example.com/video-3"
-msgstr ""
-"https://video.example/one\n"
-"https://video.example/two\n"
-"https://video.example/three"
+msgctxt "wizard.blueprint.none"
+msgid "None"
+msgstr "কিছুই না"
+
+msgctxt "wizard.blueprint.noneSelected"
+msgid "None selected"
+msgstr "কিছুই নির্বাচিত হয়নি"
+
+msgctxt "wizard.blueprint.off"
+msgid "Off"
+msgstr "বন্ধ"
+
+msgctxt "wizard.blueprint.perItem"
+msgid "Per item"
+msgstr "প্রতি আইটেম"
+
+msgctxt "wizard.blueprint.perProfileFolders"
+msgid "Each profile's folder"
+msgstr "প্রতিটি প্রোফাইলের ফোল্ডার"
+
+msgctxt "wizard.blueprint.pillWithSize"
+msgid "Blueprint · {{size}}"
+msgstr "ব্লুপ্রিন্ট · {{size}}"
+
+msgctxt "wizard.blueprint.probedReady"
+msgid "Probed & ready"
+msgstr "প্রোব করা হয়েছে ও প্রস্তুত"
+
+#. Plural form "one" for bn: used for counts like 0, 1.
+msgctxt "wizard.blueprint.queueNowCount_one"
+msgid "Queue {{count}} Item Now"
+msgstr "এখন {{count}}টি আইটেম সারিতে যোগ করুন"
+
+#. Plural form "other" for bn: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "wizard.blueprint.queueNowCount_other"
+msgid "Queue {{count}} Items Now"
+msgstr "এখন {{count}}টি আইটেম সারিতে যোগ করুন"
+
+msgctxt "wizard.blueprint.sbChapters"
+msgid "Chapters"
+msgstr "চ্যাপ্টারসমূহ"
+
+msgctxt "wizard.blueprint.sbRemove"
+msgid "Remove"
+msgstr "সরিয়ে ফেলুন"
+
+msgctxt "wizard.blueprint.sbWithCount"
+msgid "{{mode}} ({{count}})"
+msgstr "{{mode}} ({{count}})"
+
+msgctxt "wizard.blueprint.singleFootnote"
+msgid "Uses your chosen format and save options"
+msgstr "আপনার বেছে নেওয়া ফরম্যাট এবং সেভ অপশন ব্যবহার করে"
+
+msgctxt "wizard.blueprint.singleItem"
+msgid "1 video"
+msgstr "১টি ভিডিও"
+
+msgctxt "wizard.blueprint.singleTag"
+msgid "Single"
+msgstr "সিঙ্গেল"
+
+msgctxt "wizard.blueprint.trigger"
+msgid "Blueprint"
+msgstr "ব্লুপ্রিন্ট"
 
 msgctxt "wizard.bulk.title"
 msgid "Bulk URLs"
@@ -2437,10 +3313,6 @@ msgctxt "wizard.confirm.labelVideo"
 msgid "Video"
 msgstr "ভিডিও"
 
-msgctxt "wizard.confirm.landIn"
-msgid "Your file will land in"
-msgstr "আপনার ফাইল যাবে"
-
 #. Plural form "one" for bn: used for counts like 0, 1.
 msgctxt "wizard.confirm.landInMultiProfile_one"
 msgid "It'll land in the destination below"
@@ -2469,13 +3341,15 @@ msgctxt "wizard.confirm.profileBreakdownHeading"
 msgid "Profiles in this batch"
 msgstr "এই ব্যাচের প্রোফাইলগুলি"
 
-msgctxt "wizard.confirm.pullIt"
-msgid "Pull it! ↓"
-msgstr "নামিয়ে নিন! ↓"
+#. Plural form "one" for bn: used for counts like 0, 1.
+msgctxt "wizard.confirm.queueCountButton_one"
+msgid "Queue {{count}} Item"
+msgstr "সারিতে {{count}}টি আইটেম যোগ করুন"
 
-msgctxt "wizard.confirm.pullItTooltip"
-msgid "Skips the queue — starts now, runs alongside other active downloads"
-msgstr "এখনই শুরু হবে — অন্য সক্রিয় ডাউনলোডের সাথে চলবে"
+#. Plural form "other" for bn: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "wizard.confirm.queueCountButton_other"
+msgid "Queue {{count}} Items"
+msgstr "সারিতে {{count}}টি আইটেম যোগ করুন"
 
 msgctxt "wizard.confirm.readyHeadline"
 msgid "Ready to pull it in!"
@@ -2533,6 +3407,10 @@ msgctxt "wizard.folder.pictures"
 msgid "Pictures"
 msgstr "ছবি"
 
+msgctxt "wizard.folder.subfolder.hint"
+msgid "Keeps playlists and batches cleanly organized"
+msgstr "প্লেলিস্ট এবং ব্যাচগুলোকে পরিচ্ছন্নভাবে সংগঠিত রাখে"
+
 msgctxt "wizard.folder.subfolder.invalid"
 msgid "Folder name has invalid characters"
 msgstr "ফোল্ডার নামে অবৈধ অক্ষর আছে"
@@ -2548,6 +3426,14 @@ msgstr "সাবফোল্ডারে সেভ করুন"
 msgctxt "wizard.folder.videos"
 msgid "Movies"
 msgstr "মুভিজ"
+
+msgctxt "wizard.footer.skipToSave"
+msgid "Skip to Save & Queue"
+msgstr "সেভ ও সারিতে যান"
+
+msgctxt "wizard.footer.stepProgress"
+msgid "Step {{current}} of {{total}}"
+msgstr "ধাপ {{current}} এর {{total}}"
 
 msgctxt "wizard.formats.audio"
 msgid "Audio"
@@ -2598,6 +3484,14 @@ msgstr "YouTube এই প্রোবটি সীমাবদ্ধ করে�
 msgctxt "wizard.formats.botWall.retryCta"
 msgid "Retry"
 msgstr "আবার চেষ্টা করুন"
+
+msgctxt "wizard.formats.codecFilter.all"
+msgid "All"
+msgstr "সব"
+
+msgctxt "wizard.formats.codecFilter.label"
+msgid "Show one codec"
+msgstr "একটি কোডেক দেখান"
 
 msgctxt "wizard.formats.convert.bitrate"
 msgid "Bitrate"
@@ -3035,25 +3929,53 @@ msgctxt "wizard.formats.savesAs.reset"
 msgid "WebM can't hold {{codec}}, so the file type went back to Auto."
 msgstr "WebM {{codec}} রাখতে পারে না, তাই ফাইলের ধরন আবার অটো হয়েছে।"
 
-msgctxt "wizard.formats.savesAs.value"
-msgid "Saves as .{{ext}}"
-msgstr ".{{ext}} হিসেবে সেভ হয়"
-
 msgctxt "wizard.formats.sizeUnknown"
 msgid "Size unknown"
 msgstr "আকার অজানা"
 
-msgctxt "wizard.formats.skipToConfirm"
-msgid "Skip to confirm"
-msgstr "নিশ্চিতে যান"
-
-msgctxt "wizard.formats.skipToConfirmTooltip"
-msgid "Uses your saved preferences for all remaining steps. To change a setting, continue step by step instead — your choice will be saved for next time."
-msgstr "বাকি সকল ধাপের জন্য আপনার সংরক্ষিত পছন্দ ব্যবহার করে। কোনো সেটিং পরিবর্তন করতে, পরিবর্তে ধাপে ধাপে এগিয়ে যান — আপনার পছন্দ পরের বার সংরক্ষিত হবে।"
-
 msgctxt "wizard.formats.sniffing"
 msgid "Sniffing out the best formats for you…"
 msgstr "আপনার জন্য সেরা ফরম্যাট খুঁজছি…"
+
+msgctxt "wizard.formats.table.bitrate"
+msgid "Bitrate"
+msgstr "বিটরেট"
+
+msgctxt "wizard.formats.table.choose"
+msgid "Choose a stream"
+msgstr "একটি স্ট্রিম বেছে নিন"
+
+msgctxt "wizard.formats.table.codec"
+msgid "Codec"
+msgstr "কোডেক"
+
+msgctxt "wizard.formats.table.details"
+msgid "Details"
+msgstr "বিস্তারিত"
+
+msgctxt "wizard.formats.table.fps"
+msgid "FPS"
+msgstr "FPS"
+
+msgctxt "wizard.formats.table.notes"
+msgid "Notes"
+msgstr "নোটসমূহ"
+
+msgctxt "wizard.formats.table.quality"
+msgid "Quality"
+msgstr "গুণমান"
+
+msgctxt "wizard.formats.table.range"
+msgid "Range"
+msgstr "রেঞ্জ"
+
+msgctxt "wizard.formats.table.resolution"
+msgid "Resolution"
+msgstr "রেজোলিউশন"
+
+msgctxt "wizard.formats.table.size"
+msgid "Size"
+msgstr "সাইজ"
 
 msgctxt "wizard.formats.total"
 msgid "Total"
@@ -3066,6 +3988,14 @@ msgstr "ভিডিও"
 msgctxt "wizard.formats.withAudio"
 msgid "with audio"
 msgstr "অডিওসহ"
+
+msgctxt "wizard.header.backToExplore"
+msgid "Explore"
+msgstr "অন্বেষণ"
+
+msgctxt "wizard.header.backToUrlDeck"
+msgid "URL Deck"
+msgstr "URL ডেক"
 
 msgctxt "wizard.listPrompt.backgroundHint"
 msgid "With {{profileName}}. If it has more than {{count}} videos, Downloads asks how many."
@@ -3182,6 +4112,14 @@ msgstr "শুধু আপনার খোলা ভিডিওটি সে�
 msgctxt "wizard.listPrompt.withProfile"
 msgid "With {{profileName}}"
 msgstr "{{profileName}} দিয়ে"
+
+msgctxt "wizard.options.outputTitle"
+msgid "Output & Metadata Options"
+msgstr "আউটপুট ও মেটাডেটা অপশন"
+
+msgctxt "wizard.options.sponsorBlockTitle"
+msgid "SponsorBlock Filtering"
+msgstr "SponsorBlock ফিল্টারিং"
 
 msgctxt "wizard.output.embedChapters.description"
 msgid "Chapter markers navigable in any modern player."
@@ -3431,6 +4369,14 @@ msgctxt "wizard.playlist.headingGeneric"
 msgid "Videos to download"
 msgstr "ডাউনলোডের ভিডিও"
 
+msgctxt "wizard.playlist.inlineBatchDefault"
+msgid "Batch default"
+msgstr "ব্যাচ ডিফল্ট"
+
+msgctxt "wizard.playlist.inlineProfilesToggle"
+msgid "Inline per-item profiles"
+msgstr "ইনলাইন প্রতি-আইটেম প্রোফাইল"
+
 #. Plural form "one" for bn: used for counts like 0, 1.
 msgctxt "wizard.playlist.itemCount_one"
 msgid "{{count}} video"
@@ -3440,26 +4386,6 @@ msgstr "{{count}}টি ভিডিও"
 msgctxt "wizard.playlist.itemCount_other"
 msgid "{{count}} videos"
 msgstr "{{count}}টি ভিডিও"
-
-#. Plural form "one" for bn: used for counts like 0, 1.
-msgctxt "wizard.playlist.itemCountAudio_one"
-msgid "{{count}} track"
-msgstr "{{count}}টি ট্র্যাক"
-
-#. Plural form "other" for bn: used for counts like 2, 3, 4, 5, 6, 7.
-msgctxt "wizard.playlist.itemCountAudio_other"
-msgid "{{count}} tracks"
-msgstr "{{count}}টি ট্র্যাক"
-
-#. Plural form "one" for bn: used for counts like 0, 1.
-msgctxt "wizard.playlist.itemCountBulk_one"
-msgid "{{count}} URL"
-msgstr "{{count}}টি লিংক"
-
-#. Plural form "other" for bn: used for counts like 2, 3, 4, 5, 6, 7.
-msgctxt "wizard.playlist.itemCountBulk_other"
-msgid "{{count}} URLs"
-msgstr "{{count}}টি লিংক"
 
 msgctxt "wizard.playlist.loadingItems"
 msgid "Fetching playlist…"
@@ -3533,6 +4459,10 @@ msgctxt "wizard.playlist.rangeApply"
 msgid "Apply range"
 msgstr "রেঞ্জ প্রয়োগ করুন"
 
+msgctxt "wizard.playlist.rangeApplyShort"
+msgid "Apply"
+msgstr "প্রয়োগ করুন"
+
 msgctxt "wizard.playlist.rangeFrom"
 msgid "From"
 msgstr "থেকে"
@@ -3565,19 +4495,33 @@ msgctxt "wizard.playlist.restore"
 msgid "Restore"
 msgstr "পুনরুদ্ধার করুন"
 
+msgctxt "wizard.playlist.rowSelectionTip"
+msgid "Tip: Click any row to toggle selection"
+msgstr "টিপ: নির্বাচন টগল করতে যেকোনো রো-তে ক্লিক করুন"
+
+msgctxt "wizard.playlist.searchClear"
+msgid "Clear search"
+msgstr "সার্চ ক্লিয়ার করুন"
+
+msgctxt "wizard.playlist.searchEmptyDesc"
+msgid "Try another keyword or clear the filter to show all loaded items."
+msgstr "অন্য কোনো কিউওয়ার্ড চেষ্টা করুন অথবা সব লোড হওয়া আইটেম দেখতে ফিল্টারটি ক্লিয়ার করুন।"
+
+msgctxt "wizard.playlist.searchEmptyTitle"
+msgid "No matching items"
+msgstr "কোনো মিল পাওয়া যায়নি"
+
+msgctxt "wizard.playlist.searchPlaceholder"
+msgid "Filter playlist tracks by song, artist, or URL…"
+msgstr "গান, শিল্পী বা URL অনুযায়ী প্লেলিস্ট ট্র্যাক ফিল্টার করুন…"
+
 msgctxt "wizard.playlist.selectAll"
 msgid "Select all"
 msgstr "সব নির্বাচন করুন"
 
-#. Plural form "one" for bn: used for counts like 0, 1.
-msgctxt "wizard.playlist.selectedCount_one"
-msgid "{{count}} selected"
-msgstr "{{count}}টি নির্বাচিত"
-
-#. Plural form "other" for bn: used for counts like 2, 3, 4, 5, 6, 7.
-msgctxt "wizard.playlist.selectedCount_other"
-msgid "{{count}} selected"
-msgstr "{{count}}টি নির্বাচিত"
+msgctxt "wizard.playlist.selectedTotalTag"
+msgid "{{selected}} of {{total}} selected"
+msgstr "{{total}}টির মধ্যে {{selected}}টি নির্বাচিত"
 
 msgctxt "wizard.playlist.selectNone"
 msgid "Select none"
@@ -3586,6 +4530,10 @@ msgstr "কোনোটি নির্বাচন করবেন না"
 msgctxt "wizard.playlist.sortApi"
 msgid "Playlist order"
 msgstr "প্লেলিস্টের ক্রম"
+
+msgctxt "wizard.playlist.sortDurationAsc"
+msgid "Shortest"
+msgstr "সবচেয়ে ছোট"
 
 msgctxt "wizard.playlist.sortFetchingDates"
 msgid "Fetching upload dates…"
@@ -3652,6 +4600,10 @@ msgstr "{{count}}টি আইটেম"
 msgctxt "wizard.playlistPresets.itemCount_other"
 msgid "{{count}} items"
 msgstr "{{count}}টি আইটেম"
+
+msgctxt "wizard.playlistPresets.selectedCount"
+msgid "{{count}} selected"
+msgstr "{{count}}টি নির্বাচিত"
 
 msgctxt "wizard.playlistPresets.subhead"
 msgid "Each video resolves the chosen tier independently — heterogeneous playlists work without surprises."
@@ -3720,10 +4672,6 @@ msgstr "গ্লোবাল পরিবর্তন"
 msgctxt "wizard.profileEditor.action.chooseFolder"
 msgid "Choose destination folder"
 msgstr "গন্তব্য ফোল্ডার বাছুন"
-
-msgctxt "wizard.profileEditor.action.chooseIcon"
-msgid "Choose profile icon"
-msgstr "প্রোফাইল আইকন বাছুন"
 
 msgctxt "wizard.profileEditor.action.removeLanguage"
 msgid "Remove {{code}}"
@@ -3853,6 +4801,10 @@ msgctxt "wizard.profileEditor.dialogTitle"
 msgid "Download Profile"
 msgstr "ডাউনলোড প্রোফাইল"
 
+msgctxt "wizard.profileEditor.dialogTitleNamed"
+msgid "Edit profile — {{profileName}}"
+msgstr "প্রোফাইল এডিট করুন — {{profileName}}"
+
 msgctxt "wizard.profileEditor.error.changeGlobalDestination"
 msgid "Could not change global destination."
 msgstr "গ্লোবাল গন্তব্য পরিবর্তন করা যায়নি।"
@@ -3889,10 +4841,6 @@ msgctxt "wizard.profileEditor.field.languages"
 msgid "Languages"
 msgstr "ভাষা"
 
-msgctxt "wizard.profileEditor.field.name"
-msgid "Profile name"
-msgstr "প্রোফাইলের নাম"
-
 msgctxt "wizard.profileEditor.field.nameAndIcon"
 msgid "Profile name and icon"
 msgstr "প্রোফাইলের নাম ও আইকন"
@@ -3904,6 +4852,14 @@ msgstr "নেটিভ অডিও"
 msgctxt "wizard.profileEditor.field.overridePath"
 msgid "Profile override path"
 msgstr "প্রোফাইল ওভাররাইড পথ"
+
+msgctxt "wizard.profileEditor.field.pinToUrl"
+msgid "Pin to URL quick profiles"
+msgstr "URL কুইক প্রোফাইলে পিন করুন"
+
+msgctxt "wizard.profileEditor.field.pinToUrlHint"
+msgid "Show in the 1-click switch bar on the URL screen (max {{count}})"
+msgstr "URL স্ক্রিনের ১-ক্লিক সুইচ বারে দেখান (সর্বোচ্চ {{count}})"
 
 msgctxt "wizard.profileEditor.field.quality"
 msgid "Quality"
@@ -3953,6 +4909,10 @@ msgctxt "wizard.profileEditor.goal.smartTv.tag"
 msgid "MP4 · H.264"
 msgstr "MP4 · H.264"
 
+msgctxt "wizard.profileEditor.howProfilePicks"
+msgid "How this profile picks"
+msgstr "এই প্রোফাইল যেভাবে বেছে নেয়"
+
 msgctxt "wizard.profileEditor.icon.archive"
 msgid "Archive"
 msgstr "আর্কাইভ"
@@ -3992,6 +4952,10 @@ msgstr "পডকাস্ট"
 msgctxt "wizard.profileEditor.icon.video"
 msgid "Video"
 msgstr "ভিডিও"
+
+msgctxt "wizard.profileEditor.iconSelected"
+msgid "Icon: {{label}}"
+msgstr "আইকন: {{label}}"
 
 msgctxt "wizard.profileEditor.mediaMode.audioOnly.description"
 msgid "Music or podcasts"
@@ -4041,14 +5005,6 @@ msgctxt "wizard.profileEditor.note.subtitlesOnly"
 msgid "This profile queues subtitle files only. Video, audio, SponsorBlock, and media conversion are skipped."
 msgstr "এই প্রোফাইল শুধু সাবটাইটেল ফাইল সারিতে যোগ করে। ভিডিও, অডিও, SponsorBlock ও মিডিয়া রূপান্তর বাদ যায়।"
 
-msgctxt "wizard.profileEditor.panel.advanced.description"
-msgid "Profiles inherit the global destination unless you set a profile override."
-msgstr "আপনি প্রোফাইল ওভাররাইড সেট না করলে প্রোফাইল গ্লোবাল গন্তব্যই ব্যবহার করে।"
-
-msgctxt "wizard.profileEditor.panel.advanced.title"
-msgid "Advanced options"
-msgstr "উন্নত বিকল্প"
-
 msgctxt "wizard.profileEditor.panel.downloadType.description"
 msgid "Choose the primary way you want to download."
 msgstr "আপনি প্রধানত কীভাবে ডাউনলোড করতে চান তা বাছুন।"
@@ -4056,6 +5012,14 @@ msgstr "আপনি প্রধানত কীভাবে ডাউনলো
 msgctxt "wizard.profileEditor.panel.downloadType.title"
 msgid "Download type"
 msgstr "ডাউনলোডের ধরন"
+
+msgctxt "wizard.profileEditor.panel.extras.description"
+msgid "The extra files this profile writes, and the parts it skips."
+msgstr "এই প্রোফাইলটি যে অতিরিক্ত ফাইলগুলো লেখে এবং যে অংশগুলো বাদ দেয়।"
+
+msgctxt "wizard.profileEditor.panel.extras.title"
+msgid "Extras"
+msgstr "অতিরিক্ত"
 
 msgctxt "wizard.profileEditor.panel.identity.description"
 msgid "Name and icon shown in Quick Download, Bulk URLs, and profile lists."
@@ -4078,6 +5042,14 @@ msgstr "{{count}}টি চালু"
 msgctxt "wizard.profileEditor.panel.output.title"
 msgid "Output options"
 msgstr "আউটপুট বিকল্প"
+
+msgctxt "wizard.profileEditor.panel.saving.description"
+msgid "Where this profile saves, and the name each file takes."
+msgstr "এই প্রোফাইলটি যেখানে সেভ করে এবং প্রতিটি ফাইল যে নাম নেয়।"
+
+msgctxt "wizard.profileEditor.panel.saving.title"
+msgid "Where it saves"
+msgstr "যেখানে সেভ হয়"
 
 msgctxt "wizard.profileEditor.panel.sponsorBlock.title"
 msgid "SponsorBlock"
@@ -4131,6 +5103,34 @@ msgctxt "wizard.profileEditor.subtitleSource.manualOnly"
 msgid "Manual only"
 msgstr "শুধু ম্যানুয়াল"
 
+msgctxt "wizard.profileEditor.tabBadge.audio"
+msgid "Audio"
+msgstr "অডিও"
+
+msgctxt "wizard.profileEditor.tabBadge.best"
+msgid "Best"
+msgstr "সেরা"
+
+msgctxt "wizard.profileEditor.tabBadge.subtitles"
+msgid "Subs"
+msgstr "সাবটাইটেল"
+
+msgctxt "wizard.profileEditor.tabs.basics"
+msgid "Basics & Media"
+msgstr "বেসিক ও মিডিয়া"
+
+msgctxt "wizard.profileEditor.tabs.extras"
+msgid "Extras & SB"
+msgstr "অতিরিক্ত ও SB"
+
+msgctxt "wizard.profileEditor.tabs.save"
+msgid "Where it saves"
+msgstr "যেখানে সেভ হয়"
+
+msgctxt "wizard.profileEditor.tabs.subtitles"
+msgid "Subtitles"
+msgstr "সাবটাইটেল"
+
 msgctxt "wizard.profileSwitchRow.helpAria"
 msgid "{{label}} help"
 msgstr "{{label}} সাহায্য"
@@ -4158,14 +5158,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.areas.subtitles"
 msgid "subtitles"
 msgstr "সাবটাইটেল"
-
-msgctxt "wizard.review.callout.body"
-msgid "Subtitles, SponsorBlock, extras like the thumbnail, folder and file name used to be separate steps. Click a row to change it."
-msgstr "সাবটাইটেল, SponsorBlock, থাম্বনেইলের মতো অতিরিক্ত জিনিস, ফোল্ডার আর ফাইলের নাম আগে আলাদা ধাপ ছিল। বদলাতে কোনো সারিতে ক্লিক করুন।"
-
-msgctxt "wizard.review.callout.title"
-msgid "All the other settings are on this page now"
-msgstr "বাকি সব সেটিংস এখন এই পেজেই আছে"
 
 msgctxt "wizard.review.changed"
 msgid "Changed from {{profile}}: {{areas}}. Applies to this download only."
@@ -4214,10 +5206,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.rows.subtitles"
 msgid "Subtitles"
 msgstr "সাবটাইটেল"
-
-msgctxt "wizard.review.rowsHeading"
-msgid "Everything else"
-msgstr "বাকি সবকিছু"
 
 msgctxt "wizard.review.save.action"
 msgid "Save profile"
@@ -4355,9 +5343,17 @@ msgctxt "wizard.steps.folder"
 msgid "Save"
 msgstr "সেভ"
 
+msgctxt "wizard.steps.formatAndQuality"
+msgid "Format & Quality"
+msgstr "ফরম্যাট ও গুণমান"
+
 msgctxt "wizard.steps.formats"
 msgid "Format"
 msgstr "ফরম্যাট"
+
+msgctxt "wizard.steps.options"
+msgid "SponsorBlock & Output"
+msgstr "SponsorBlock ও আউটপুট"
 
 msgctxt "wizard.steps.output"
 msgid "Output"
@@ -4383,6 +5379,10 @@ msgctxt "wizard.steps.review"
 msgid "Review"
 msgstr "পর্যালোচনা"
 
+msgctxt "wizard.steps.saveAndQueue"
+msgid "Save & Queue"
+msgstr "সেভ ও সারিতে যোগ"
+
 msgctxt "wizard.steps.sponsorblock"
 msgid "SponsorBlock"
 msgstr "SponsorBlock"
@@ -4394,6 +5394,10 @@ msgstr "সাবটাইটেল"
 msgctxt "wizard.steps.url"
 msgid "URL"
 msgstr "URL"
+
+msgctxt "wizard.stepsNav"
+msgid "Download steps"
+msgstr "ডাউনলোড ধাপসমূহ"
 
 msgctxt "wizard.subtitles.autoAssNote"
 msgid "Auto-captions will be saved as SRT instead of ASS — for YouTube videos they're cleaned of rolling-cue duplication, which our ASS converter can't replicate yet."
@@ -4463,13 +5467,53 @@ msgctxt "wizard.subtitles.sectionManual"
 msgid "Manual"
 msgstr "ম্যানুয়াল"
 
+msgctxt "wizard.summary.estimated"
+msgid "Estimated"
+msgstr "অনুমানকৃত"
+
+msgctxt "wizard.summary.extras"
+msgid "Extras"
+msgstr "অতিরিক্ত"
+
+msgctxt "wizard.summary.format"
+msgid "Format"
+msgstr "ফরম্যাট"
+
+msgctxt "wizard.summary.label"
+msgid "What this download will do"
+msgstr "এই ডাউনলোডটি যা করবে"
+
+msgctxt "wizard.summary.notSet"
+msgid "Not set"
+msgstr "সেট করা হয়নি"
+
+msgctxt "wizard.summary.savingTo"
+msgid "Saving to"
+msgstr "যেখানে সেভ হচ্ছে"
+
+msgctxt "wizard.summary.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "wizard.summary.subtitles"
+msgid "Subtitles"
+msgstr "সাবটাইটেল"
+
+msgctxt "wizard.summary.unknownSize"
+msgid "Not known"
+msgstr "জানা নেই"
+
+msgctxt "wizard.summary.untitled"
+msgid "Not probed yet"
+msgstr "এখনো প্রোব করা হয়নি"
+
 msgctxt "wizard.tabsNavAria"
 msgid "Download profile navigation"
 msgstr "ডাউনলোড প্রোফাইল নেভিগেশন"
 
-msgctxt "wizard.url.advanced"
-msgid "Advanced"
-msgstr "উন্নত"
+msgctxt "wizard.title"
+msgid "Interactive Download"
+msgstr "ইন্টারেক্টিভ ডাউনলোড"
 
 msgctxt "wizard.url.autoRemoveCompleted.description"
 msgid "Takes a download off the Downloads list a few seconds after it finishes. The files stay in your folder; failed and cancelled downloads stay in the list."
@@ -4490,14 +5534,6 @@ msgstr "ব্যর্থ ডাউনলোড আবার চেষ্টা
 msgctxt "wizard.url.autoRetry.unit"
 msgid "times"
 msgstr "বার"
-
-msgctxt "wizard.url.bulkButton"
-msgid "Bulk URLs"
-msgstr "বাল্ক URL"
-
-msgctxt "wizard.url.bulkTooltip"
-msgid "Add and queue multiple URLs."
-msgstr "একাধিক URL যোগ করে সারিতে দিন।"
 
 msgctxt "wizard.url.clearAria"
 msgid "Clear URL"
@@ -4523,10 +5559,6 @@ msgctxt "wizard.url.clipboard.readFailed"
 msgid "Couldn't read the clipboard — paste the link into the field instead"
 msgstr "ক্লিপবোর্ড পড়া যায়নি — বরং ফিল্ডে লিংকটি পেস্ট করুন"
 
-msgctxt "wizard.url.clipboard.replacedLink"
-msgid "Replaced with copied link"
-msgstr "কপি করা লিংক দিয়ে বদলানো হয়েছে"
-
 msgctxt "wizard.url.clipboard.toggle"
 msgid "Watch clipboard"
 msgstr "ক্লিপবোর্ড দেখুন"
@@ -4534,10 +5566,6 @@ msgstr "ক্লিপবোর্ড দেখুন"
 msgctxt "wizard.url.clipboard.toggleDescription"
 msgid "Auto-fill the URL field when you copy a video link."
 msgstr "YouTube লিংক কপি করলে URL ফিল্ড স্বয়ংক্রিয়ভাবে পূরণ হবে।"
-
-msgctxt "wizard.url.clipboard.undo"
-msgid "Undo"
-msgstr "পূর্বাবস্থায় ফেরান"
 
 msgctxt "wizard.url.closeToTray.toggle"
 msgid "Hide to tray on close"
@@ -4603,10 +5631,6 @@ msgctxt "wizard.url.cookies.enabledButNoFile"
 msgid "Pick a file to use cookies"
 msgstr "কুকিজ ব্যবহার করতে একটি ফাইল বেছে নিন"
 
-msgctxt "wizard.url.cookies.exploreDescription"
-msgid "Uses your Explore sign-in only when a download needs it."
-msgstr "ডাউনলোডের প্রয়োজন হলেই অন্বেষণের সাইন-ইন ব্যবহার করে।"
-
 msgctxt "wizard.url.cookies.exploreDisabled"
 msgid "The Explore tab is off, so downloads don't use your Explore sign-in. Turn it on under Explore below."
 msgstr "অন্বেষণ ট্যাব বন্ধ আছে, তাই ডাউনলোডে আপনার অন্বেষণের সাইন-ইন ব্যবহার হয় না। নিচে অন্বেষণ অংশে এটি চালু করুন।"
@@ -4635,6 +5659,22 @@ msgctxt "wizard.url.cookies.placeholder"
 msgid "No file selected"
 msgstr "কোনো ফাইল নির্বাচিত হয়নি"
 
+msgctxt "wizard.url.cookies.profileHelp"
+msgid "For a browser that isn't listed, like Floorp, Helium or Falkon, pick the one it's built on (Firefox or Chromium) and choose its profile folder. If you don't see the folder, type its path in the folder dialog."
+msgstr "যে ব্রাউজারটি তালিকায় নেই, যেমন Floorp, Helium বা Falkon, তার জন্য সেটি যেটির ওপর ভিত্তি করে তৈরি (Firefox বা Chromium) তা বেছে নিন এবং তার প্রোফাইল ফোল্ডারটি সিলেক্ট করুন। যদি ফোল্ডারটি দেখতে না পান, তবে ফোল্ডার ডায়ালগে তার পাথ টাইপ করুন।"
+
+msgctxt "wizard.url.cookies.profileHiddenLinux"
+msgid "Profile folders are hidden: press Ctrl+H in the folder dialog to show them."
+msgstr "প্রোফাইল ফোল্ডারগুলো লুকানো থাকে: সেগুলো দেখাতে ফোল্ডার ডায়ালগে Ctrl+H চাপুন।"
+
+msgctxt "wizard.url.cookies.profileLabel"
+msgid "Profile folder (optional)"
+msgstr "প্রোফাইল ফোল্ডার (ঐচ্ছিক)"
+
+msgctxt "wizard.url.cookies.profilePlaceholder"
+msgid "The browser's default profile"
+msgstr "ব্রাউজারের ডিফল্ট প্রোফাইল"
+
 msgctxt "wizard.url.cookies.recommended"
 msgid "Recommended"
 msgstr "প্রস্তাবিত"
@@ -4642,6 +5682,14 @@ msgstr "প্রস্তাবিত"
 msgctxt "wizard.url.cookies.risk"
 msgid "Risk: a cookies.txt contains every logged-in session for that browser — keep it private."
 msgstr "ঝুঁকি: cookies.txt-এ ওই ব্রাউজারের সমস্ত লগইন সেশন থাকে — এটি গোপন রাখুন।"
+
+msgctxt "wizard.url.cookies.signInStoppedWorking"
+msgid "{{site}} stopped working with your sign-in"
+msgstr "{{site}} আপনার সাইন-ইন দিয়ে কাজ করা বন্ধ করে দিয়েছে"
+
+msgctxt "wizard.url.cookies.signInStoppedWorkingDetail"
+msgid "Downloads from {{site}} now run signed out. Sign in to {{site}} again in <explore>Explore</explore>, and Creelbox will use it."
+msgstr "{{site}} থেকে ডাউনলোড এখন সাইন-আউট অবস্থায় চলে। <explore>অন্বেষণ</explore>-এ আবার {{site}}-এ সাইন ইন করুন, এবং Creelbox তা ব্যবহার করবে।"
 
 msgctxt "wizard.url.cookies.sourceBrowser"
 msgid "Browser"
@@ -4666,6 +5714,192 @@ msgstr "বন্ধ"
 msgctxt "wizard.url.cookies.toggleDescription"
 msgid "Helps with videos your own account can watch, like your private videos."
 msgstr "আপনার নিজের অ্যাকাউন্টে দেখা যায় এমন ভিডিওতে কাজে লাগে, যেমন আপনার প্রাইভেট ভিডিও।"
+
+msgctxt "wizard.url.cookies.useSignInAgain"
+msgid "Use my sign-in again"
+msgstr "আমার সাইন-ইন আবার ব্যবহার করুন"
+
+msgctxt "wizard.url.deck.allProfiles"
+msgid "All {{count}} profiles & custom"
+msgstr "সব {{count}}টি প্রোফাইল ও কাস্টম"
+
+msgctxt "wizard.url.deck.autoDownloadHint"
+msgid "A link you copy starts straight away with {{profileName}}"
+msgstr "আপনার কপি করা একটি লিঙ্ক {{profileName}} দিয়ে সরাসরি শুরু হয়"
+
+msgctxt "wizard.url.deck.autoDownloadTitle"
+msgid "Auto-download copied links"
+msgstr "কপি করা লিঙ্ক স্বয়ংক্রিয়ভাবে ডাউনলোড করুন"
+
+msgctxt "wizard.url.deck.batchPlaceholder"
+msgid "Paste multiple URLs (one per line) — Creelbox automatically removes duplicates…"
+msgstr "একাধিক URL পেস্ট করুন (প্রতি লাইনে একটি) — Creelbox স্বয়ংক্রিয়ভাবে ডুপ্লিকেট সরিয়ে ফেলে…"
+
+#. Plural form "one" for bn: used for counts like 0, 1.
+msgctxt "wizard.url.deck.batchPull_one"
+msgid "Pull {{count}} URL"
+msgstr "{{count}}টি URL টানুন"
+
+#. Plural form "other" for bn: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "wizard.url.deck.batchPull_other"
+msgid "Pull {{count}} URLs"
+msgstr "{{count}}টি URL টানুন"
+
+#. Plural form "one" for bn: used for counts like 0, 1.
+msgctxt "wizard.url.deck.batchReady_one"
+msgid "Ready {{count}} URL"
+msgstr "{{count}}টি URL প্রস্তুত"
+
+#. Plural form "other" for bn: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "wizard.url.deck.batchReady_other"
+msgid "Ready {{count}} URLs"
+msgstr "{{count}}টি URL প্রস্তুত"
+
+msgctxt "wizard.url.deck.batchRemove"
+msgid "Remove {{url}}"
+msgstr "{{url}} সরিয়ে ফেলুন"
+
+msgctxt "wizard.url.deck.batchScope"
+msgid "Applies the active profile to every item"
+msgstr "সক্রিয় প্রোফাইলটি প্রতিটি আইটেমে প্রয়োগ করে"
+
+msgctxt "wizard.url.deck.clipboardDismiss"
+msgid "Dismiss"
+msgstr "বাতিল"
+
+msgctxt "wizard.url.deck.clipboardTitle"
+msgid "Link on clipboard"
+msgstr "ক্লিপবোর্ডে লিঙ্ক আছে"
+
+msgctxt "wizard.url.deck.clipboardUse"
+msgid "Use link"
+msgstr "লিঙ্ক ব্যবহার করুন"
+
+#. Plural form "one" for bn: used for counts like 0, 1.
+msgctxt "wizard.url.deck.dedupe_one"
+msgid "{{count}} duplicate cleaned"
+msgstr "{{count}}টি ডুপ্লিকেট পরিষ্কার করা হয়েছে"
+
+#. Plural form "other" for bn: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "wizard.url.deck.dedupe_other"
+msgid "{{count}} duplicates cleaned"
+msgstr "{{count}}টি ডুপ্লিকেট পরিষ্কার করা হয়েছে"
+
+msgctxt "wizard.url.deck.headingAccent"
+msgid "pull it clean."
+msgstr "এটি পরিষ্কারভাবে টানুন।"
+
+msgctxt "wizard.url.deck.headingLead"
+msgid "Drop a link,"
+msgstr "একটি লিঙ্ক ড্রপ করুন,"
+
+msgctxt "wizard.url.deck.modeBatch"
+msgid "Batch Paste"
+msgstr "ব্যাচ পেস্ট"
+
+msgctxt "wizard.url.deck.modeLabel"
+msgid "One link or a list"
+msgstr "একটি লিঙ্ক বা একটি তালিকা"
+
+msgctxt "wizard.url.deck.modeSmart"
+msgid "Smart URL"
+msgstr "স্মার্ট URL"
+
+msgctxt "wizard.url.deck.output"
+msgid "Output"
+msgstr "আউটপুট"
+
+#. Plural form "one" for bn: used for counts like 0, 1.
+msgctxt "wizard.url.deck.peekEntries_one"
+msgid "{{count}} item"
+msgstr "{{count}}টি আইটেম"
+
+#. Plural form "other" for bn: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "wizard.url.deck.peekEntries_other"
+msgid "{{count}} items"
+msgstr "{{count}}টি আইটেম"
+
+msgctxt "wizard.url.deck.peekFailed"
+msgid "Could not read this link. The buttons below still work."
+msgstr "এই লিঙ্কটি পড়া যায়নি। নিচের বাটনগুলো এখনো কাজ করে।"
+
+msgctxt "wizard.url.deck.peekLooking"
+msgid "Reading the link…"
+msgstr "লিঙ্কটি পড়া হচ্ছে…"
+
+msgctxt "wizard.url.deck.peekPickTracks"
+msgid "Pick tracks"
+msgstr "ট্র্যাক বেছে নিন"
+
+msgctxt "wizard.url.deck.peekSizeApprox"
+msgid "~{{size}} est."
+msgstr "~{{size}} আনুমানিক"
+
+msgctxt "wizard.url.deck.peekWillPull"
+msgid "Will pull: {{what}}"
+msgstr "যা টানা হবে: {{what}}"
+
+msgctxt "wizard.url.deck.pinnedDockCount"
+msgid "{{used}} / {{total}} pinned"
+msgstr "{{total}}টির মধ্যে {{used}}টি পিন করা"
+
+msgctxt "wizard.url.deck.pinnedDockMeta"
+msgid "Drag cards here to reorder • Click pin on any profile below"
+msgstr "পুনরায় সাজাতে কার্ডগুলো এখানে ড্র্যাগ করুন • নিচের যেকোনো প্রোফাইলে পিনে ক্লিক করুন"
+
+msgctxt "wizard.url.deck.pinnedDockTitle"
+msgid "URL quick profiles — 1-click switch"
+msgstr "URL কুইক প্রোফাইল — ১-ক্লিক সুইচ"
+
+msgctxt "wizard.url.deck.placeholder"
+msgid "Paste any URL — or multiple links (one per line)…"
+msgstr "যেকোনো URL পেস্ট করুন — অথবা একাধিক লিঙ্ক (প্রতি লাইনে একটি)…"
+
+msgctxt "wizard.url.deck.pullsClear"
+msgid "Clear completed"
+msgstr "সম্পন্নগুলো মুছে ফেলুন"
+
+#. Plural form "one" for bn: used for counts like 0, 1.
+msgctxt "wizard.url.deck.pullsMore_one"
+msgid "{{count}} more in Downloads"
+msgstr "ডাউনলোডস-এ আরও {{count}}টি"
+
+#. Plural form "other" for bn: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "wizard.url.deck.pullsMore_other"
+msgid "{{count}} more in Downloads"
+msgstr "ডাউনলোডস-এ আরও {{count}}টি"
+
+msgctxt "wizard.url.deck.pullsOpen"
+msgid "Open Downloads"
+msgstr "ডাউনলোডস খুলুন"
+
+msgctxt "wizard.url.deck.pullsTitle"
+msgid "Active & recent pulls"
+msgstr "সক্রিয় ও সাম্প্রতিক টান"
+
+msgctxt "wizard.url.deck.quickProfiles"
+msgid "Quick profiles — 1-click switch"
+msgstr "কুইক প্রোফাইল — ১-ক্লিক সুইচ"
+
+msgctxt "wizard.url.deck.ready"
+msgid "YouTube & 2,000+ sites ready"
+msgstr "YouTube ও ২,০০০+ সাইট প্রস্তুত"
+
+msgctxt "wizard.url.deck.smartDisabledHint"
+msgid "Batch mode stays on while multiple links are in the box."
+msgstr "বক্সে একাধিক লিঙ্ক থাকা অবস্থায় ব্যাচ মোড চালু থাকে।"
+
+msgctxt "wizard.url.deck.subtitle"
+msgid "Paste a single video, playlist, or multiple URLs — Creelbox adapts automatically."
+msgstr "একটি ভিডিও, প্লেলিস্ট বা একাধিক URL পেস্ট করুন — Creelbox স্বয়ংক্রিয়ভাবে মানিয়ে নেয়।"
+
+msgctxt "wizard.url.deck.switchProfile"
+msgid "Switch profile"
+msgstr "প্রোফাইল পরিবর্তন করুন"
+
+msgctxt "wizard.url.deck.title"
+msgid "URL stream deck"
+msgstr "URL স্ট্রিম ডেক"
 
 msgctxt "wizard.url.downloadConnections.description"
 msgid "Speeds up large downloads by fetching several parts of a video at once. Higher values raise the chance a site limits you."
@@ -4787,14 +6021,6 @@ msgctxt "wizard.url.hotkey.reset"
 msgid "Reset to default"
 msgstr "ডিফল্টে ফিরুন"
 
-msgctxt "wizard.url.hotkey.sectionDescription"
-msgid "Download whatever link you copy, from any app, without opening Creelbox."
-msgstr "যেকোনো অ্যাপ থেকে কপি করা লিংক ডাউনলোড করুন, Creelbox খুলে না।"
-
-msgctxt "wizard.url.hotkey.sectionTitle"
-msgid "Global hotkey"
-msgstr "গ্লোবাল হটকি"
-
 msgctxt "wizard.url.hotkey.test"
 msgid "Test"
 msgstr "পরীক্ষা করুন"
@@ -4843,17 +6069,9 @@ msgctxt "wizard.url.limitRate.off"
 msgid "Off"
 msgstr "বন্ধ"
 
-msgctxt "wizard.url.mascotBusy"
-msgid "Downloading in the background… I can multitask 😎"
-msgstr "ব্যাকগ্রাউন্ডে ডাউনলোড হচ্ছে… আমি একসাথে অনেক কাজ করতে পারি 😎"
-
 msgctxt "wizard.url.mascotCollection"
 msgid "Quick queues loaded items with {{profileName}}. Interactive lets you inspect or select items first."
 msgstr "দ্রুত ডাউনলোড লোড হওয়া আইটেমগুলো {{profileName}} দিয়ে কিউতে রাখে। ইন্টারঅ্যাকটিভ ডাউনলোড আগে আইটেম দেখে নিতে বা বেছে নিতে দেয়।"
-
-msgctxt "wizard.url.mascotIdle"
-msgid "Drop a link and let Creelbox pull it ✨"
-msgstr "একটি লিংক দিন, বাকিটা Creelbox টেনে আনুক ✨"
 
 msgctxt "wizard.url.mascotSingle"
 msgid "Quick starts one download with {{profileName}}. Use Interactive for one-off changes."
@@ -4955,17 +6173,9 @@ msgctxt "wizard.url.openedLink.added"
 msgid "Link opened in Creelbox"
 msgstr "লিংক Creelbox-তে খোলা হয়েছে"
 
-msgctxt "wizard.url.openedLink.replaced"
-msgid "Replaced with the link opened in Creelbox"
-msgstr "Creelbox-তে খোলা লিংক দিয়ে প্রতিস্থাপিত"
-
 msgctxt "wizard.url.pasteLink"
 msgid "Paste link"
 msgstr "লিংক পেস্ট করুন"
-
-msgctxt "wizard.url.placeholder"
-msgid "https://..."
-msgstr "https://www.youtube.com/watch?v=..."
 
 msgctxt "wizard.url.playlistProbeLimit.current"
 msgid "Current limit: {{count}} items"
@@ -5091,9 +6301,17 @@ msgctxt "wizard.url.playlistScope.to"
 msgid "to"
 msgstr "পর্যন্ত"
 
+msgctxt "wizard.url.profile.active"
+msgid "Active"
+msgstr "সক্রিয়"
+
 msgctxt "wizard.url.profile.activeLabel"
 msgid "Active profile"
 msgstr "সক্রিয় প্রোফাইল"
+
+msgctxt "wizard.url.profile.activeUnpinned"
+msgid "Active: {{profileName}} (not pinned)"
+msgstr "সক্রিয়: {{profileName}} (পিন করা নয়)"
 
 msgctxt "wizard.url.profile.badgeBuiltIn"
 msgid "Built-in"
@@ -5107,9 +6325,21 @@ msgctxt "wizard.url.profile.badgeDisabled"
 msgid "Hidden"
 msgstr "লুকানো"
 
+msgctxt "wizard.url.profile.badgeGlobal"
+msgid "Global"
+msgstr "গ্লোবাল"
+
 msgctxt "wizard.url.profile.badgeModified"
 msgid "Modified"
 msgstr "পরিবর্তিত"
+
+msgctxt "wizard.url.profile.badgeOff"
+msgid "Off"
+msgstr "বন্ধ"
+
+msgctxt "wizard.url.profile.badgeOn"
+msgid "On"
+msgstr "চালু"
 
 msgctxt "wizard.url.profile.builtinName.audio-only"
 msgid "Audio only"
@@ -5163,9 +6393,37 @@ msgctxt "wizard.url.profile.builtinName.subtitles-only"
 msgid "Subtitles only"
 msgstr "শুধু সাবটাইটেল"
 
+msgctxt "wizard.url.profile.capabilityOverride"
+msgid "Override"
+msgstr "ওভাররাইড"
+
+msgctxt "wizard.url.profile.capabilitySponsorBlock"
+msgid "SB"
+msgstr "SB"
+
+msgctxt "wizard.url.profile.capabilitySubtitles"
+msgid "+Subs"
+msgstr "+সাবটাইটেল"
+
 msgctxt "wizard.url.profile.changeGlobalDestination"
 msgid "Change global destination"
 msgstr "গ্লোবাল গন্তব্য পরিবর্তন করুন"
+
+msgctxt "wizard.url.profile.chooseFolder"
+msgid "Choose another folder…"
+msgstr "অন্য ফোল্ডার বেছে নিন…"
+
+msgctxt "wizard.url.profile.custom"
+msgid "Custom"
+msgstr "কাস্টম"
+
+msgctxt "wizard.url.profile.density.grid"
+msgid "Grid view"
+msgstr "গ্রিড ভিউ"
+
+msgctxt "wizard.url.profile.density.list"
+msgid "Compact list"
+msgstr "কমপ্যাক্ট লিস্ট"
 
 msgctxt "wizard.url.profile.destinationDetail.global"
 msgid "Using global destination"
@@ -5199,17 +6457,61 @@ msgctxt "wizard.url.profile.editActive"
 msgid "Edit active profile"
 msgstr "সক্রিয় প্রোফাইল সম্পাদনা করুন"
 
-msgctxt "wizard.url.profile.enableHint"
-msgid "Hidden profiles stay here but disappear from every profile picker."
-msgstr "লুকানো প্রোফাইল এখানেই থাকে, তবে সব পিকার থেকে অদৃশ্য হয়।"
+msgctxt "wizard.url.profile.emptySlotHint"
+msgid "Pin below"
+msgstr "নিচে পিন করুন"
+
+msgctxt "wizard.url.profile.emptySlotTitle"
+msgid "Slot #{{index}}"
+msgstr "স্লট #{{index}}"
 
 msgctxt "wizard.url.profile.enableToggleAria"
 msgid "Show profile in pickers: {{profileName}}"
 msgstr "পিকারে প্রোফাইল দেখান: {{profileName}}"
 
+msgctxt "wizard.url.profile.filter.all"
+msgid "All"
+msgstr "সব"
+
+msgctxt "wizard.url.profile.filter.audio"
+msgid "Audio & subs"
+msgstr "অডিও ও সাবটাইটেল"
+
+msgctxt "wizard.url.profile.filter.custom"
+msgid "Custom"
+msgstr "কাস্টম"
+
+msgctxt "wizard.url.profile.filter.hidden"
+msgid "Hidden"
+msgstr "লুকানো"
+
+msgctxt "wizard.url.profile.filter.pinned"
+msgid "Pinned to URL"
+msgstr "URL-এ পিন করা"
+
+msgctxt "wizard.url.profile.filter.video"
+msgid "Video"
+msgstr "ভিডিও"
+
+msgctxt "wizard.url.profile.hidden"
+msgid "Hidden"
+msgstr "লুকানো"
+
+msgctxt "wizard.url.profile.hiddenToggle"
+msgid "Hidden"
+msgstr "লুকানো"
+
 msgctxt "wizard.url.profile.lastEnabledHint"
 msgid "Keep at least one profile available."
 msgstr "কমপক্ষে একটি প্রোফাইল উপলব্ধ রাখুন।"
+
+msgctxt "wizard.url.profile.libraryEmpty"
+msgid "No profile matches that."
+msgstr "এর সাথে কোনো প্রোফাইল মেলেনি।"
+
+msgctxt "wizard.url.profile.libraryEmptyClear"
+msgid "Clear search and filter"
+msgstr "সার্চ ও ফিল্টার ক্লিয়ার করুন"
 
 msgctxt "wizard.url.profile.manageProfiles"
 msgid "Manage profiles"
@@ -5222,6 +6524,10 @@ msgstr "Quick Download, Bulk URLs এবং প্লেলিস্টের �
 msgctxt "wizard.url.profile.menuTitle"
 msgid "Switch profile"
 msgstr "প্রোফাইল বদলান"
+
+msgctxt "wizard.url.profile.modified"
+msgid "Modified"
+msgstr "পরিবর্তিত"
 
 msgctxt "wizard.url.profile.movableProfile"
 msgid "movable profile"
@@ -5259,29 +6565,49 @@ msgctxt "wizard.url.profile.outputMissing"
 msgid "This profile saves to a folder that isn't set. Choose a folder in the profile, or set it back to the default."
 msgstr "এই প্রোফাইল এমন একটি ফোল্ডারে সেভ করে যা সেট করা নেই। প্রোফাইলে একটি ফোল্ডার বেছে নিন, অথবা এটি আবার ডিফল্টে ফিরিয়ে দিন।"
 
-msgctxt "wizard.url.profile.panelDescription"
-msgid "Create, select, edit, or remove reusable download setups."
-msgstr "পুনরায় ব্যবহারযোগ্য ডাউনলোড সেটআপ তৈরি, নির্বাচন, সম্পাদনা বা সরান।"
-
 msgctxt "wizard.url.profile.panelTitle"
 msgid "Download Profiles"
 msgstr "ডাউনলোড প্রোফাইল"
+
+msgctxt "wizard.url.profile.pinAria"
+msgid "Pin {{profileName}} to the URL screen"
+msgstr "{{profileName}}-কে URL স্ক্রিনে পিন করুন"
+
+msgctxt "wizard.url.profile.pinnedFull"
+msgid "The URL screen shows {{count}} at a time. Pin more and they wait for a free slot."
+msgstr "URL স্ক্রিন একবারে {{count}}টি দেখায়। আরও পিন করুন এবং সেগুলো খালি স্লটের জন্য অপেক্ষা করবে।"
+
+msgctxt "wizard.url.profile.previewOnUrl"
+msgid "Preview on URL screen"
+msgstr "URL স্ক্রিনে প্রিভিউ"
 
 msgctxt "wizard.url.profile.remove"
 msgid "Remove"
 msgstr "সরান"
 
-msgctxt "wizard.url.profile.reorderHint"
-msgid "Drag a profile to move it. Every profile picker follows this order."
-msgstr "প্রোফাইল সরাতে টেনে আনুন। সব পিকার এই ক্রম অনুসরণ করে।"
-
 msgctxt "wizard.url.profile.reset"
 msgid "Reset"
 msgstr "রিসেট"
 
+msgctxt "wizard.url.profile.resetOrder"
+msgid "Reset order"
+msgstr "ক্রম রিসেট করুন"
+
 msgctxt "wizard.url.profile.savesTo"
 msgid "Saves to"
 msgstr "সেভ হবে"
+
+msgctxt "wizard.url.profile.searchLabel"
+msgid "Search profiles"
+msgstr "প্রোফাইল সার্চ করুন"
+
+msgctxt "wizard.url.profile.searchPlaceholder"
+msgid "Search profiles, 4K, H.264…"
+msgstr "প্রোফাইল, 4K, H.264 সার্চ করুন…"
+
+msgctxt "wizard.url.profile.selected"
+msgid "Selected"
+msgstr "নির্বাচিত"
 
 msgctxt "wizard.url.profile.switchAria"
 msgid "Switch download profile: {{profileName}}"
@@ -5290,6 +6616,30 @@ msgstr "ডাউনলোড প্রোফাইল বদলান: {{profil
 msgctxt "wizard.url.profile.switchTitle"
 msgid "Switch download profile"
 msgstr "ডাউনলোড প্রোফাইল বদলান"
+
+msgctxt "wizard.url.profile.unpinAria"
+msgid "Unpin {{profileName}} from the URL screen"
+msgstr "URL স্ক্রিন থেকে {{profileName}}-কে আনপিন করুন"
+
+msgctxt "wizard.url.profile.urlSlot"
+msgid "URL #{{index}}"
+msgstr "URL #{{index}}"
+
+msgctxt "wizard.url.profile.use"
+msgid "Use"
+msgstr "ব্যবহার করুন"
+
+msgctxt "wizard.url.profile.useGlobalFolder"
+msgid "Use the global folder"
+msgstr "গ্লোবাল ফোল্ডার ব্যবহার করুন"
+
+msgctxt "wizard.url.profile.visible"
+msgid "Visible"
+msgstr "দৃশ্যমান"
+
+msgctxt "wizard.url.profile.visibleBadge"
+msgid "{{visible}} visible • {{pinned}} pinned to URL"
+msgstr "{{visible}} দৃশ্যমান • {{pinned}}টি URL-এ পিন করা"
 
 msgctxt "wizard.url.proxy.clear"
 msgid "Clear"
@@ -5342,54 +6692,6 @@ msgstr "বেনামী হার্টবিট ও সেটআপ রি�
 msgctxt "wizard.url.reports.toggleDescription"
 msgid "No tracking. Once a day, an anonymous heartbeat sends the app version, install channel, OS, language, country and roughly how long ago Creelbox was installed, so we can count active and new users. When Creelbox sets up or updates its download engine or media tools, it also reports whether that worked and roughly how long it took. No IDs, URLs, video titles or filenames."
 msgstr "কোনো ট্র্যাকিং নেই। দিনে একবার একটি বেনামী হার্টবিট অ্যাপের সংস্করণ, ইনস্টল চ্যানেল, OS, ভাষা, দেশ এবং Creelbox প্রায় কত আগে ইনস্টল হয়েছে তা পাঠায়, যাতে আমরা সক্রিয় ও নতুন ব্যবহারকারী গুনতে পারি। Creelbox ডাউনলোড ইঞ্জিন বা মিডিয়া টুল সেটআপ বা আপডেট করলে সেটি সফল হয়েছে কি না এবং প্রায় কতক্ষণ লেগেছে, তাও জানায়। কোনো ID, URL, ভিডিও শিরোনাম বা ফাইলের নাম নেই।"
-
-msgctxt "wizard.url.settings.behaviorDescription"
-msgid "Global behavior that affects profile-driven downloads too."
-msgstr "গ্লোবাল আচরণ যা প্রোফাইল-চালিত ডাউনলোডকেও প্রভাবিত করে।"
-
-msgctxt "wizard.url.settings.behaviorHeading"
-msgid "Download behavior"
-msgstr "ডাউনলোড আচরণ"
-
-msgctxt "wizard.url.settings.inputHeading"
-msgid "Input"
-msgstr "ইনপুট"
-
-msgctxt "wizard.url.style.aurora.description"
-msgid "Glass panels over a moving sky. Needs graphics acceleration."
-msgstr "চলমান আকাশের ওপর কাচের মতো প্যানেল। গ্রাফিক্স অ্যাক্সেলারেশন লাগে।"
-
-msgctxt "wizard.url.style.aurora.label"
-msgid "Aurora"
-msgstr "Aurora"
-
-msgctxt "wizard.url.style.minimal.description"
-msgid "Solid, quiet surfaces. Runs light on any computer."
-msgstr "নিরেট, শান্ত পৃষ্ঠতল। যেকোনো কম্পিউটারে হালকাভাবে চলে।"
-
-msgctxt "wizard.url.style.minimal.label"
-msgid "Minimal"
-msgstr "মিনিমাল"
-
-msgctxt "wizard.url.style.modeDescription"
-msgid "Both styles come in light and dark."
-msgstr "দুটি স্টাইলই লাইট ও ডার্ক মোডে পাওয়া যায়।"
-
-msgctxt "wizard.url.style.modeLabel"
-msgid "Style"
-msgstr "স্টাইল"
-
-msgctxt "wizard.url.style.panelDescription"
-msgid "How Creelbox looks. Switch between light and dark in the footer."
-msgstr "Creelbox দেখতে কেমন হবে। নিচের ফুটারে লাইট ও ডার্কের মধ্যে বদলান।"
-
-msgctxt "wizard.url.style.panelTitle"
-msgid "Appearance"
-msgstr "চেহারা"
-
-msgctxt "wizard.url.style.unavailableNotice"
-msgid "{{style}} needs graphics acceleration, which isn't available right now, so Creelbox is showing {{fallback}}."
-msgstr "{{style}}-এর জন্য গ্রাফিক্স অ্যাক্সেলারেশন দরকার, যা এখন পাওয়া যাচ্ছে না, তাই Creelbox {{fallback}} দেখাচ্ছে।"
 
 msgctxt "wizard.url.tabs.profiles"
 msgid "Profiles"

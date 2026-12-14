@@ -1,28 +1,28 @@
 const TECH_CONTENT = `<details>
 <summary><strong>Technologie</strong></summary>
 
-- **Electron** — wieloplatformowa powłoka aplikacji komputerowej
+- **Electron** — wieloplatformowa powłoka aplikacji desktopowej
 - **React 19** + **TypeScript** — interfejs użytkownika
 - **Tailwind CSS v4** — style
 - **Zustand** — zarządzanie stanem
-- **yt-dlp** + **ffmpeg** — silnik pobierania i multipleksowania (oba pobierane podczas działania: yt-dlp jest aktualizowane na bieżąco, a ffmpeg/ffprobe instalowane jednorazowo i zachowywane po aktualizacjach)
-- **Vite** + **electron-vite** — narzędzia kompilacji
+- **yt-dlp** + **ffmpeg** — silnik pobierania i multipleksowania (pobierane w czasie uruchomienia: yt-dlp utrzymywany w aktualnej wersji, ffmpeg/ffprobe instalowane jednorazowo i zachowywane między aktualizacjami)
+- **Vite** + **electron-vite** — narzędzia budowania
 - **Vitest** + **Playwright** — testy jednostkowe i end-to-end
 
 </details>
 
 <details>
-<summary><strong>Budowanie ze źródeł</strong></summary>
+<summary><strong>Wymagania wstępne i konfiguracja platform — wszystkie platformy, Windows, macOS i Linux</strong></summary>
 
-### Wymagania wstępne — wszystkie platformy
+### Wszystkie platformy
 
 | Narzędzie | Wersja | Instalacja |
-| --------- | ------ | ---------- |
-| Git       | dowolna | [git-scm.com](https://git-scm.com) |
-| Node.js   | 24.21.0 | \`mise install\` lub \`.node-version\` |
-| Bun       | 1.4.2  | \`mise install\` lub \`package.json\` \`packageManager\` |
+| --- | --- | --- |
+| Git | dowolna | [git-scm.com](https://git-scm.com) |
+| Node.js | 24.21.0 | \`mise install\` lub \`.node-version\` |
+| Bun | 1.4.2 | \`mise install\` lub \`package.json\` \`packageManager\` |
 
-Zalecane: zainstaluj \`mise\`, a następnie uruchom \`mise install\` w repozytorium. Bez mise ręcznie aktywuj Node.js zgodnie z \`.node-version\` oraz Bun zgodnie z \`package.json\`, zanim wykonasz \`bun run bootstrap\`.
+Zalecane: zainstaluj \`mise\`, a następnie uruchom \`mise install\` w sklonowanym repozytorium. Bez mise ręcznie aktywuj Node.js zgodnie z \`.node-version\` i Bun zgodnie z \`package.json\` przed wykonaniem \`bun run bootstrap\`.
 
 ### Windows
 
@@ -30,7 +30,7 @@ Zalecane: zainstaluj \`mise\`, a następnie uruchom \`mise install\` w repozytor
 powershell -c "irm bun.sh/install.ps1 | iex"
 \`\`\`
 
-Do przebudowania zależności natywnych mogą być potrzebne Visual Studio Build Tools i Python.
+Do przebudowania natywnych modułów mogą być potrzebne Visual Studio Build Tools (Desktop development with C++) oraz Python.
 
 ### macOS
 
@@ -39,10 +39,10 @@ brew install mise
 xcode-select --install
 \`\`\`
 
-Po sklonowaniu uruchom w repozytorium \`mise trust && mise install\`. Jeśli powłoka używa już \`fnm\`, \`nvm\` lub Bun z Homebrew, aktywuj mise w \`~/.zshrc\`, aby Creelbox korzystało z Node.js 24.21.0 i Bun 1.4.2:
+Po sklonowaniu uruchom w katalogu repozytorium \`mise trust && mise install\`. Jeśli Twoja powłoka używa już \`fnm\`, \`nvm\` lub Bun z Homebrew, aktywuj mise w \`~/.zshrc\`, aby Creelbox otrzymał Node.js 24.21.0 i Bun 1.4.2:
 
 \`\`\`bash
-printf '\n# mise\nif command -v mise >/dev/null 2>&1; then\n  eval "$(mise activate zsh)"\nfi\n' >> ~/.zshrc
+printf '\\n# mise\\nif command -v mise >/dev/null 2>&1; then\\n  eval "$(mise activate zsh)"\\nfi\\n' >> ~/.zshrc
 exec zsh
 \`\`\`
 
@@ -51,12 +51,14 @@ exec zsh
 \`\`\`bash
 curl -fsSL https://bun.sh/install | bash
 
-# Zależności kompilacji i środowiska Electron
+# Zależności budowania i środowiska uruchomieniowego Electron
 sudo apt install -y build-essential python3 tar libgtk-3-0 libnss3 libasound2t64
 
-# Tylko testy E2E (Electron wymaga ekranu)
+# Tylko testy E2E (Electron wymaga wyświetlacza)
 sudo apt install -y xvfb
 \`\`\`
+
+</details>
 
 ### Sklonuj i uruchom
 
@@ -64,300 +66,160 @@ sudo apt install -y xvfb
 git clone https://github.com/MFayizE/Creelbox
 cd Creelbox
 mise trust
-mise install           # zalecane; pomiń, jeśli ręcznie aktywowano przypięte wersje
+mise install
 bun run bootstrap
 bun run doctor
-bun run dev            # aplikacja Electron z rendererem Vite
+bun run dev
 \`\`\`
 
-### Zbuduj pakiet do dystrybucji
+### Zbuduj i spakuj
 
 \`\`\`bash
 bun run build        # kontrola typów + kompilacja
 bun run dist         # pakiet dla bieżącego systemu
-bun run dist:win     # pakiety Windows na obsługiwanym hoście
+bun run dist:win     # pakiet dla Windows na obsługiwanym hoście
 \`\`\`
 
-> \`bun run bootstrap\` instaluje zależności, przebudowuje zależności aplikacji Electron, sprawdza Electron, przygotowuje wbudowane ffmpeg/ffprobe do pracy programistycznej i instaluje Playwright Chromium. Wydania produkcyjne zarządzają yt-dlp, ffmpeg i ffprobe podczas działania w folderze danych aplikacji; żadne z nich nie jest dołączone do instalatora.
-
-</details>`;
+> \`bun run bootstrap\` instaluje zależności, przebudowuje natywne moduły Electron, weryfikuje Electron, przygotowuje wbudowane ffmpeg/ffprobe do prac programistycznych i instaluje Playwright Chromium. Wydania produkcyjne pobierają yt-dlp, ffmpeg i ffprobe czysto podczas uruchomienia do folderu danych aplikacji — żadne z nich nie jest dołączane do instalatora.`;
 
 export const pl = {
-  icon_alt: "Maskotka Creelbox",
-  hero_image_alt: "Wklej link lub po prostu przeglądaj strony. Ekran adresu URL i wbudowana przeglądarka Creelbox z trwającym pobieraniem.",
+  icon_alt: "Ikona Creelbox",
+  hero_image_alt: "Creelbox: ekran URL z linkiem gotowym do pobrania obok wbudowanej przeglądarki.",
   hero_banner_line1: "Wklej link,",
   hero_banner_line2: "lub po prostu przeglądaj.",
-  title: "Bezpłatny program z otwartym kodem do pobierania z YouTube i ponad 2000 serwisów, z wbudowaną przeglądarką. Na Windows, macOS i Linux.",
-  hero_promise: "Bez reklam, limitów użytkowania i namawiania do zakupu.",
-  intro_workflow_h2: "Przeglądaj, zaloguj się, pobieraj",
-  intro_workflow: "**Wklej link lub przeglądaj strony w aplikacji.** Na karcie Odkrywaj pobierzesz oglądany film, playlistę lub kanał. Możesz też kliknąć link prawym przyciskiem myszy, aby go pobrać.",
-  intro_signin: "Zaloguj się raz w danym serwisie, aby pobierać treści dostępne dla Twojego konta — w tym prywatne filmy oraz listy „Do obejrzenia” i „Polubione filmy”. Bez eksportowania plików cookie. [Więcej o karcie Odkrywaj](#why-explore).",
-  dl_requirements: "**Wymagania:** Windows 10/11 · macOS 13+ (Intel lub Apple Silicon) · Linux (AppImage, Flatpak lub tar.gz).",
-  chip_browser: "Wbudowana przeglądarka",
-  chip_signin: "Własne konto",
-  chip_resolution: "Do 8K",
-  chip_framerate: "60 kl./s",
-  chip_dolby: "Dźwięk Dolby",
-  chip_clip: "Fragment filmu",
-  chip_playlists: "Playlisty",
-  chip_subtitles: "Napisy",
-  chip_sites: "+2000 serwisów",
-  privacy_anonymous_reports: "**Bez śledzenia.** Creelbox wysyła tylko anonimowe raporty, które pomagają nam liczyć użytkowników i naprawiać problemy — nigdy Twoje linki, filmy, pliki ani dane kont. Zarządzasz nimi w Ustawieniach.",
-  privacy_explore_sign_ins: "Karta Odkrywaj przechowuje własne logowania, oddzielnie od Twojej przeglądarki. Zawsze logujesz się na stronie danego serwisu. Pobieranie używa logowania tylko do tego serwisu, odczytuje je na nowo i usuwa swoją kopię po zakończeniu. Wylogowanie z karty Odkrywaj w Ustawieniach usuwa zapisane logowania.",
-  chip_browser_encoded: "Wbudowana%20przegl%C4%85darka",
-  chip_signin_encoded: "W%C5%82asne%20konto",
-  chip_resolution_encoded: "Do%208K",
-  chip_framerate_encoded: "60%20kl.%2Fs",
-  chip_dolby_encoded: "D%C5%BAwi%C4%99k%20Dolby",
-  chip_clip_encoded: "Fragment%20filmu",
-  chip_playlists_encoded: "Playlisty",
-  chip_subtitles_encoded: "Napisy",
-  chip_sites_encoded: "%2B2000%20serwis%C3%B3w",
+  title: "**Uniwersalny program komputerowy do pobierania wideo** z YouTube i ponad 2000 innych witryn — z wbudowaną prawdziwą przeglądarką.<br />Darmowy, open source i na zawsze Twój na **Windows, macOS i Linux**.",
+  tagline: "Bez reklam. Bez kont. Bez płatnych planów. Nic nie opuszcza Twojego komputera poza samym pobieraniem.",
   read_in_label: "Przeczytaj w języku:",
+  read_in_summary: "Przeczytaj ten plik README w {{LANG_COUNT}} językach",
   badge_release_alt: "Wydanie",
   badge_build_alt: "Kompilacja",
+  badge_platforms_alt: "Platformy",
   badge_license_alt: "Licencja",
   badge_i18n_alt: "Języki",
-  discord_badge_text: "Dołącz do społeczności Discord",
-  discord_badge_encoded: "Do%C5%82%C4%85cz%20do%20spo%C5%82eczno%C5%9Bci%20Discord",
   cta_latest: "↓ Zainstaluj Creelbox",
-  cta_website: "Witryna",
-  website_url: "https://creelbox.com/",
-  star_cta: "Jeśli Creelbox oszczędza Ci czas, ⭐ pomoże innym je znaleźć.",
-  ai_notice: "> 🌐 To tłumaczenie powstało przy wsparciu AI. [Angielski README](README.md) jest źródłem nadrzędnym. Znalazłeś błąd? [Otwórz PR](../../pulls).",
+  cta_screens: "Poznaj ekrany",
+  cta_source: "Zbuduj ze źródeł",
+  cta_issue: "Zgłoś problem",
   last_updated: "Ostatnia aktualizacja: {{LAST_UPDATED}}.",
   toc_heading: "Spis treści",
-  why_h2: "Dlaczego Creelbox",
-  features_h2: "Funkcje",
-  dl_h2: "Instalacja i pierwsze uruchomienie",
-  privacy_h2: "Prywatność",
-  faq_h2: "Najczęstsze pytania",
-  roadmap_h2: "Plan rozwoju",
-  tech_h2: "Technologie",
-  why_intro: "Porównanie z najpopularniejszymi alternatywami:",
-  why_r1: "Bezpłatne, bez planu premium",
-  why_r2: "Otwarty kod źródłowy",
-  why_r3: "Wyłącznie lokalne przetwarzanie",
-  why_r5: "Bez limitów użycia",
-  why_r6: "Wieloplatformowa aplikacja komputerowa",
-  why_r7: "Napisy + SponsorBlock",
-  why_r8:
-    "Wbudowana przeglądarka (przeglądanie, logowanie, pobieranie)",
-  why_r9:
-    "Filmy, które może oglądać Twoje własne konto, bez eksportowania plików cookie",
-  why_table_note:
-    "⚠️ = częściowo lub tylko w płatnym planie. W 4K Video Downloader logowanie w aplikacji do prywatnych filmów to funkcja płatna; większość darmowych GUI dla yt-dlp przyjmuje tylko plik cookie albo odczytuje pliki cookie z Twojej przeglądarki internetowej.",
-  why_summary:
-    "Creelbox ma jedno zadanie: czysty plik lokalny, niezależnie od tego, czy wklejasz adres URL, czy znajdujesz film w Explore. Bez płatnych zachęt i zbierania danych.",
-  why_explore_h3: "Czego nie potrafi zwykła nakładka na yt-dlp: karta Explore",
-  why_explore_intro:
-    "Większość darmowych programów do pobierania z YouTube to pole na adres URL nałożone na yt-dlp. Creelbox też korzysta z yt-dlp, ale ma dodatkowo **Odkrywaj** — przeglądarkę wbudowaną w aplikację, która otwiera YouTube lub dowolną inną stronę. Odkrywaj dodaje to, czego samo pole na URL nie potrafi:",
-  why_explore_1:
-    "**Filmy, które może oglądać Twoje konto, bez eksportowania plików cookie** — Twoje prywatne filmy, listy Do obejrzenia i Polubione, filmy z ograniczeniem wieku na koncie ze zweryfikowanym wiekiem oraz strony innych serwisów wymagające logowania. Zwykła nakładka potrzebuje wyeksportowanego pliku cookies.txt albo odczytuje pliki cookie z Twojej przeglądarki internetowej. W Creelbox logujesz się raz w Odkrywaj, a resztą zajmuje się aplikacja",
-  why_explore_4:
-    "**Bez kopiowania linków** — znajdź film, playlistę lub kanał w Explore i pobierz go jednym kliknięciem albo kliknij prawym przyciskiem dowolny link na stronie",
-  why_explore_5:
-    "**Blokowanie reklam, gdy tego chcesz** — jedno kliknięcie tarczy blokuje reklamy i trackery na stronach Explore",
-  feat_explore_h3: "Explore: przeglądaj sieć w Creelbox",
-  feat_explore_1: "**Karta Explore** — przeglądaj YouTube lub dowolną inną stronę w Creelbox i pobieraj znalezione filmy bez kopiowania linków. **Pobierz · *Twój profil*** dodaje do kolejki oglądany film, playlistę lub kanał; strzałka obok przełącza profile, a różdżka otwiera pobieranie krok po kroku, gdzie wybierzesz formaty, napisy i więcej",
-  feat_explore_6: "**Pobieranie prawym przyciskiem** — kliknij prawym przyciskiem dowolny link do filmu, playlisty lub kanału w Explore, aby pobrać go ze swoim profilem, wybrać inny profil w **Pobierz z profilem**, otworzyć pobieranie krok po kroku lub skopiować link. Nie trzeba najpierw otwierać każdego filmu",
-  feat_explore_7: "**Układ kompaktowy** — jedno kliknięcie na pasku narzędzi Explore przenosi do niego karty Creelbox i daje stronie więcej miejsca",
-  feat_explore_2: "**Pasek adresu** — wpisz frazę, aby wyszukać w YouTube, albo wpisz dowolny adres internetowy, aby otworzyć tę stronę",
-  feat_explore_3: "**Pobieranie wymagające konta** — zaloguj się raz w Odkrywaj, a Creelbox pobierze filmy, które może oglądać Twoje konto: prywatne, z ograniczeniem wieku (jeśli wiek konta jest zweryfikowany) oraz listy Do obejrzenia i Polubione. Zaloguj się tam także na innych stronach, a ich pobieranie użyje tego logowania, gdy będzie potrzebne. Creelbox nadal najpierw pobiera bez logowania i używa Twojego logowania w Odkrywaj tylko wtedy, gdy pobieranie kończy się błędem, który może naprawić konto",
-  feat_explore_4: "**Użyj dodatkowego konta** — pierwszy ekran Explore wyjaśnia dlaczego: pobieranie z użyciem konta niesie pewne ryzyko, że konto zostanie ograniczone. Wyloguj się z Explore w Ustawieniach, kiedy tylko chcesz, aby logowania zostały zapomniane",
-  feat_explore_5: "**Blokowanie reklam** — domyślnie wyłączone. Jedno kliknięcie tarczy na pasku narzędzi Explore blokuje reklamy i trackery na jego stronach, bez wpływu na pobieranie. YouTube może utrudniać korzystanie z blokad reklam na zalogowanych kontach",
-  feat_quality_h3: "Jakość i formaty",
-  feat_quality_1: "Do **8K (4320p)**, a także 4K UHD (2160p), 1440p, 1080p, 720p, 480p i 360p",
-  feat_quality_2: "**Wysoka liczba klatek i HDR** zachowane bez zmian — 60 kl./s, HDR10",
-  feat_quality_3: "**Dźwięk** — eksportuj sam dźwięk jako MP3, M4A/AAC, Opus lub WAV. Podczas pobierania interaktywnego możesz wybrać natywne ścieżki surround/Dolby źródła (AC-3, E-AC-3, 5.1, DRC), gdy są dostępne, albo ustawić globalne **Preferuj surround / Dolby**",
-  feat_quality_4: "**Profile z celem** — *Najlepszy obraz* (AV1 · VP9) lub *Smart TV* (MP4 · H.264), zapisywane jako Automatycznie, MP4, MKV lub WebM bez ponownego kodowania. HDR to *Automatycznie* (tylko gdy ekran potrafi go wyświetlić), *SDR* lub *HDR*",
-  feat_quality_5: "**Każdy kodek w każdej rozdzielczości** — pobieranie krok po kroku pokazuje AV1, VP9 i H.264 obok siebie w każdej rozdzielczości, więc wybierzesz ten, który odtworzy Twój telewizor lub edytor",
-  feat_quality_6: "**Wiedz, czym naprawdę jest strumień** — oznaczane są rozdzielczości przeskalowane przez YouTube za pomocą AI, języki ścieżek dźwiękowych z dubbingiem AI, strumienie o wyższej przepływności, filmy 360° oraz kopie uszkodzone lub ze znakiem wodnym. Profile pomijają strumienie przeskalowane przez AI, chyba że na nie zezwolisz",
-  feat_privacy_h3: "Prywatność i kontrola",
-  feat_privacy_1: "Przetwarzanie w 100% lokalne — pliki trafiają prosto z YouTube na Twój dysk",
-  feat_privacy_2: "**Otwarty kod źródłowy** — każdą linię można sprawdzić, licencja GPLv3",
-  feat_privacy_3: "Pliki są zapisywane bezpośrednio w wybranym folderze",
-  feat_workflow_h3: "Przepływ pracy",
-  feat_workflow_12: "**Globalny skrót pobierania** — skopiuj link w dowolnej aplikacji i naciśnij `Ctrl+Shift+D` (`Cmd+Shift+D` na macOS); Creelbox doda go do kolejki z aktywnym profilem bez otwierania okna, a powiadomienie to potwierdzi. Domyślnie włączony, z możliwością zmiany",
-  feat_workflow_1: "**Elastyczne tryby rozpoczęcia** — wybierz prowadzony pojedynczy plik, selektor playlisty/kanału, zbiorcze wklejanie adresów URL, Szybkie pobieranie z zapisanymi ustawieniami albo przeglądanie i pobieranie z Explore",
-  feat_workflow_2: "**Centralna kolejka pobierania** — zadania pojedyncze, playlisty, zbiorcze i szybkie trafiają w jedno miejsce, gdzie można śledzić postęp, wstrzymywać, wznawiać, anulować, ponawiać i ustalać priorytet",
-  feat_workflow_3: "**Monitorowanie schowka** — skopiuj link do filmu, a po powrocie do Creelbox trafi on do pola URL, z opcją **Cofnij**, jeśli to pomyłka. Gdy Creelbox jest zajęty, link czeka, aż wrócisz na kartę „URL” (wyłączysz to w Ustawieniach)",
-  feat_workflow_4: "**Automatyczne czyszczenie URL-i** — usuwa parametry śledzące (`si`, `pp`, `utm_*`, `fbclid`, `gclid`) i rozpakowuje linki `youtube.com/redirect`",
-  feat_workflow_5: "**Tryb zasobnika** — zamknięcie okna nie przerywa pobierania w tle",
-  feat_workflow_6: "**{{LANG_COUNT}} języków** — automatyczne wykrywanie języka systemu i zmiana w dowolnym momencie",
-  feat_workflow_7: "**Synchronizacja playlist** — ponownie skanuje playlistę względem lokalnego folderu, pomijając już pobrane filmy; tworzy plik playlisty `.m3u` aktualizowany po pobraniu każdego filmu",
-  feat_workflow_8: "**Sterowanie szybkością i tempem** — ogranicz przepustowość, ustaw liczbę równocześnie pobieranych części filmu i dodaj opóźnienia żądań za pomocą ustawień (*Wyłączone · Zrównoważone · Ostrożne · Własne*)",
-  feat_workflow_9: "**Szablony nazw plików** — nazywaj pliki po swojemu za pomocą `{title}`, `{uploader}`, `{id}`, `{date}`, `{year}`, `{resolution}`, `{site}`, `{categories}`, `{artist}`, `{album}`, `{track}` i `{playlist_index}`, globalnie lub osobno w profilach",
-  feat_workflow_10: "**Równoczesne pobieranie i automatyczne ponawianie** — wybierz liczbę zadań wykonywanych jednocześnie i pozwól Creelbox ponawiać pobrania przerwane przez sieć lub serwer, z coraz dłuższym oczekiwaniem",
-  feat_workflow_11: "**Profile osobne dla elementów playlisty** — przypisz każdemu filmowi własny profil zamiast jednego ustawienia dla całej listy, aby w jednym przebiegu archiwizować część w pełnej jakości, a resztę zapisać tylko jako dźwięk",
-  feat_workflow_13: "**Szybkie pobieranie działa w tle** — link od razu pojawia się w zakładce Pobieranie i tam się przygotowuje, notatka z przyciskiem **Pokaż** to potwierdza, a pole URL czyści się na kolejny link. Uruchamiaj ile chcesz, gdy poprzednie jeszcze się przygotowują",
-  feat_workflow_14: "**Pobieranie pokazuje, co wymaga Twojej uwagi** — jeśli Creelbox nie może odczytać linku, jego wiersz podaje powód i proponuje rozwiązanie: Spróbuj ponownie, włącz cookie lub zaloguj się w Explore. Przy wyłączonych cookie **Zaloguj się przez Explore** ponowi próbę za Ciebie po zalogowaniu. Playlista dłuższa niż Twój limit wczytywania czeka w swoim wierszu, aż wybierzesz całość, pierwsze filmy lub przegląd. Karta Pobieranie liczy wiersze czekające na Ciebie",
-  feat_workflow_15:
-    "**Pobieraj tylko fragment filmu** — wybierz początek i koniec albo rozdział na ekranie Format, a Creelbox zapisze tylko ten zakres, dodając go do nazwy po identyfikatorze filmu. Cięcia trafiają w najbliższą klatkę kluczową; włącz dokładne cięcie, aby zamiast tego ponownie zakodować materiał",
-  feat_workflow_16:
-    "**Usuwaj ukończone pobierania** — opcjonalnie: ukończone pobieranie znika z listy po 5 sekundach. Jego pliki zostają na dysku, a nieudane pobierania pozostają na liście",
-  feat_workflow_17:
-    "**Rozmiar i Brak w sekcji Pobieranie** — sortowalna kolumna **Rozmiar** pokazuje, ile miejsca zajmuje każde pobieranie, a **Brak** oznacza pliki przeniesione lub usunięte poza Creelbox",
-  feat_workflow_18:
-    "**Aurora lub Minimalistyczny, ciemny lub jasny** — szklane panele na ruchomym niebie albo spokojne, jednolite powierzchnie; przełączasz je w stopce. Komputery bez akceleracji grafiki dostają Minimalistyczny automatycznie",
-  feat_workflow_19:
-    "**Pasek menu Maca** — w macOS otwórz Ustawienia (`Cmd+,`), ustaw limit prędkości pobierania, przełącz styl i motyw oraz otwórz dzienniki lub zapisz plik diagnostyczny z paska menu",
-  feat_workflow_20:
-    "**Zmiana profilu z poziomu dowolnego pobierania** — dostosuj pobieranie, a potem zaktualizuj profil, od którego się zaczęło (z podglądem zmian), lub zapisz ustawienia jako nowy profil. Przy przełączaniu profilu Creelbox zapyta, czy zachować Twoje zmiany",
-  feat_post_h3: "Napisy i obróbka końcowa",
-  feat_post_1: "**Napisy** w SRT, VTT lub ASS — ręczne albo generowane automatycznie, w każdym dostępnym języku",
-  feat_post_2: "Zapisuj obok filmu, osadzaj w `.mkv` albo porządkuj w podfolderze `Subtitles/`",
-  feat_post_3: "**SponsorBlock** — pomijaj sponsorów, intra, zakończenia i autopromocje albo oznaczaj je jako rozdziały",
-  feat_post_4: "**Osadzone metadane** — tytuł, data przesłania, kanał, opis, miniatura i znaczniki rozdziałów zapisane w pliku",
-  feat_post_5: "**Partie tylko z napisami** — wklej listę adresów URL lub otwórz playlistę, wybierz Napisy i pobierz wyłącznie pliki napisów dla każdego filmu",
-  feat_sites_h3: "YouTube + 2000 serwisów",
-  feat_sites_1: "**Pełna obsługa YouTube** — filmy, Shorts, kanały, playlisty, YouTube Music i podcasty są źródłami pierwszej klasy",
-  feat_sites_2: "**Ponad 2000 innych serwisów** dzięki yt-dlp — Twitch, TikTok, Dailymotion, VK, SoundCloud, Bandcamp, archive.org, Streamable i wiele innych",
-  feat_sites_3: "**Sam dźwięk i napisy** działają we wszystkich obsługiwanych serwisach, nie tylko w YouTube",
-  feat_sites_4: "Gdy serwis się zmieni, yt-dlp co tydzień dostarcza poprawki, a Creelbox automatycznie aktualizuje plik wykonywalny przy starcie",
-  shot1_cap: "<b>Ekran Szybkiego pobierania</b><br/>Wklej URL i od razu pobierz go aktywnym profilem",
-  shot2_cap: "<b>Profile pobierania wielokrotnego użytku</b><br/>Zapisz format, jakość i folder docelowy, a potem używaj ich ponownie",
-  shot3_cap: "<b>Wielojęzyczne ścieżki dźwiękowe</b><br/>Wybierz dokładny język dźwięku dostępny w filmie",
-  shot4_cap: "<b>Dźwięk surround / Dolby</b><br/>Ścieżki 5.1 i Dolby są wykrywane i zachowywane",
-  shot5_cap: "<b>Tryb zbiorczych URL-i</b><br/>Wklej listę, automatycznie usuń duplikaty i dodaj wszystko do kolejki",
-  shot6_cap: "<b>Równoległa kolejka pobierania</b><br/>Kilka pobrań naraz z postępem na żywo",
-  hotkey_fig_alt: "Globalny skrót pobierania Creelbox — Ctrl+Shift+D w Windows i Linux oraz Cmd+Shift+D w macOS, wysyłający skopiowany link prosto do kolejki",
-  hotkey_fig_cap: "<b>Globalny skrót pobierania</b><br/>Skopiuj link gdziekolwiek i naciśnij raz — trafi do kolejki i zacznie się pobierać",
-  shot7_cap: "<b>Profile osobne dla elementów playlisty</b><br/>Nadaj każdemu filmowi własny profil — część archiwizuj w 4K, resztę zapisz tylko jako dźwięk",
-  shot8_cap: "<b>Explore</b><br/>Przeglądaj YouTube lub dowolną inną stronę w Creelbox i pobieraj bieżącą stronę z aktywnym profilem",
-  shot9_cap: "<b>Pierwszy ekran Explore</b><br/>Krótkie wprowadzenie do Explore i powód, dla którego dodatkowe konto to bezpieczniejsze logowanie",
-  shot10_cap: "<b>Pobieranie pokazuje, co wymaga Twojej uwagi</b><br/>Linki przygotowują się w tle; nieudany proponuje rozwiązanie, a długa playlista czeka na Twój wybór",
-  shot11_cap: "<b>Pobierz tylko fragment wideo</b><br/>Wybierz początek i koniec albo rozdział — Creelbox zapisze tylko ten zakres",
-  shot12_cap: "<b>Edytor profili</b><br/>Dopasuj profil: typ pliku, rozdzielczość, napisy, miejsce zapisu, szablon nazwy pliku i więcej",
-  shot13_cap: "<b>Ciemny lub jasny, szklany lub jednolity</b><br/>Cztery wyglądy do wyboru: szklane panele na ruchomym niebie albo spokojne, jednolite powierzchnie — każdy w trybie ciemnym i jasnym",
-  shot14_cap: "<b>8K HDR w 60 kl./s</b><br/>Każda rozdzielczość, kodek i strumień HDR filmu, obok siebie",
+  nav_start: "3 sposoby pobierania",
+  nav_screens: "4 ekrany",
+  nav_can: "Co pobiera",
+  nav_sites: "Ponad 2000 witryn",
+  nav_install: "Instalacja",
+  nav_privacy: "Prywatność",
+  nav_faq: "FAQ",
+  nav_tech: "Budowanie",
+  start_h2: "Trzy sposoby na rozpoczęcie pobierania",
+  start_paste_h3: "Wklej link",
+  start_paste: "Skopiuj adres w dowolnym miejscu, a Creelbox będzie miał go już gotowego, gdy przełączysz okno. Jedno kliknięcie wyśle go prosto do kolejki z Twoim aktywnym profilem; kolejne otworzy wybór formatu krok po kroku.",
+  start_browse_h3: "Znajdź w przeglądarce",
+  start_browse: "**Odkrywaj** to prawdziwa wielokartowa przeglądarka wbudowana bezpośrednio w aplikację. Znajdź film tak jak zwykle, kliknij **Pobierz**, kliknij prawym przyciskiem dowolny link albo pobierz wiele strumieni za pomocą wykrywacza na stronie.",
+  start_hotkey_h3: "Użyj skrótu klawiszowego",
+  start_hotkey: "Naciśnij globalny skrót (`Ctrl+Shift+D` / `Cmd+Shift+D`) w dowolnej aplikacji, aby dodać link ze schowka do kolejki bez przełączania okien — pobieranie rusza w tle, podczas gdy Ty dalej czytasz.",
+  screens_h2: "Cztery ekrany",
+  screen_url_h3: "URL",
+  screen_url_subtitle: "Pojedyncze linki i partie",
+  screen_url: "Wklej jeden link, a Creelbox rozpozna, co się pod nim kryje — pojedynczy film, playlistę, kanał czy transmisję na żywo — i podpowie pasujące opcje. Wklej kilka linków naraz, a duplikaty zostaną usunięte automatycznie.",
+  screen_explore_h3: "Odkrywaj",
+  screen_explore_subtitle: "Wbudowana przeglądarka",
+  screen_explore: "Prawdziwa przeglądarka z aktywnymi kartami: przejdź na inną kartę i wróć, a strona nadal będzie przewinięta i będzie odtwarzać film. Zaloguj się tu raz, aby pobierać materiały prywatne lub dla wspierających bez eksportowania pliku cookie, i korzystaj z wykrywacza strumieni na bieżącej stronie.",
+  screen_downloads_h3: "Pobieranie",
+  screen_downloads_subtitle: "Kolejka i inspektor",
+  screen_downloads: "Wszystko, co jest w trakcie lub zostało ukończone, w formie sortowanej i przeszukiwalnej tabeli albo przejrzystych kart. Filtruj po stanie, typie lub witrynie; wykonuj akcje zbiorcze na zaznaczonych wierszach; przeglądaj zapisane pliki, ścieżki i surowe dzienniki w panelu bocznym.",
+  screen_profiles_h3: "Profile",
+  screen_profiles_subtitle: "Zapisane przepisy pobierania",
+  screen_profiles: "Profil to zapisana odpowiedź na pytanie <em>\"jak to powinno zostać pobrane?\"</em> — rozdzielczość, kodek, napisy, SponsorBlock, folder i nazwa pliku. Przypnij do 5 profili do paska szybkich profili URL lub przypisz je osobno do elementów playlisty.",
+  more_screenshots_summary: "Więcej zrzutów ekranu — Wiele adresów URL, Edytor profili, Logowanie w Odkrywaj, 8K HDR, Przycinanie i Motywy",
+  shot_bulk_cap: "Wiersze partii dla wielu adresów URL",
+  shot_editor_cap: "Edytor profili i tokeny nazw plików",
+  shot_explore_cap: "Wskazówki bezpieczeństwa logowania w Odkrywaj",
+  shot_8k_cap: "8K HDR i wybór kodeka",
+  shot_audio_cap: "Wielojęzyczne ścieżki dźwiękowe",
+  shot_part_cap: "Suwak zakresu i wycinki rozdziałów",
+  shot_per_item_cap: "Indywidualne profile dla elementów playlisty",
+  shot_themes_cap: "Motyw ciemny i jasny",
+  can_h2: "Co potrafi pobrać",
+  can_quality_h3: "Obraz i dźwięk",
+  can_quality_summary: "• Do **8K (4320p) / 4K HDR10** przy 60 kl./s lub kompaktowe 480p–720p<br/>• **Najlepszy obraz (AV1 · VP9)** lub **Smart TV (MP4 · H.264)**<br/>• Domyślnie pomija strumienie YouTube **przeskalowane przez AI**<br/>• Zgodne stereo, dźwięk **przestrzenny / Dolby** i ścieżki w wielu językach<br/>• **Tylko dźwięk** (oryginalny lub MP3, M4A, Opus, WAV, FLAC) i tylko napisy",
+  can_quality_1: "Do **8K (4320p)**, przez 4K UHD, 1440p, 1080p, 720p i niższe",
+  can_quality_2: "**60 kl./s i HDR10** zachowane tak, jak są, bez spłaszczania",
+  can_quality_3: "**AV1, VP9 i H.264** — wybierz kodek ręcznie albo pozwól profilowi preferować jeden z nich",
+  can_quality_4: "Ścieżki dźwięku **przestrzennego i Dolby**, tam gdzie witryna je udostępnia",
+  can_quality_5: "**Wiele języków dźwięku** w jednym filmie, wybieranych przy każdym pobraniu",
+  can_quality_6: "**Tylko dźwięk**, zachowany bez zmian lub przekonwertowany do MP3, M4A, Opus, WAV lub FLAC",
+  can_pick_h3: "Wybór tego, co pobrać",
+  can_pick_summary: "• Pojedyncze filmy, Miksy, playlisty, kanały i transmisje na żywo<br/>• Wybieraj zakresy (np. `1–10`), rozdziały, przycinanie co do klatki lub konkretne ścieżki<br/>• **Przypisuj różne profile do każdego elementu playlisty**<br/>• **SponsorBlock** — oznaczaj jako rozdziały lub wycinaj 7 kategorii segmentów<br/>• Osadzaj rozdziały, metadane, okładki i playlisty `.m3u`",
+  can_pick_1: "**Fragment filmu** — przeciągnij zakres albo wybierz rozdziały, z dokładnym cięciem do klatki, gdy tego potrzebujesz",
+  can_pick_2: "**Playlisty i kanały** — całość, pierwsze N elementów lub tylko wybrane przez Ciebie",
+  can_pick_3: "**Napisy** w dowolnym języku dostępnym w serwisie, osadzone lub obok pliku, z napisami automatycznymi, gdy brak innych",
+  can_pick_4: "Segmenty **SponsorBlock** oznaczone jako rozdziały lub wycięte",
+  can_pick_5: "**Miniatury, rozdziały i metadane** zapisane bezpośrednio w pliku",
+  can_where_h3: "Gdzie to trafia",
+  can_where_summary: "• Globalny folder docelowy lub zastąpienia folderu dla poszczególnych profili<br/>• Automatyczne podfoldery profili i playlist z listami `.m3u`<br/>• **14 tokenów nazw plików** (`{title}`, `{uploader}`, `{id}`, `{date}`, `{resolution}`, `{playlist_index}`…)<br/>• Użyj `/` w szablonach, aby automatycznie sortować do zagnieżdżonych folderów<br/>• Łagodne tempo żądań i limity prędkości chroniące przed blokadami",
+  can_where_1: "Osobny folder na profil albo jeden wspólny na wszystko",
+  can_where_2: "Nazwy plików z szablonu — tytuł, autor, data, rozdzielczość, indeks",
+  can_where_3: "Playlisty zapisywane w folderach z plikiem `.m3u` obok filmów",
+  can_where_4: "Kilka pobierań naraz, z limitem prędkości, jeśli chcesz go ustawić",
+  sites_h2: "Witryny",
+  sites_line: "Creelbox pobiera z **YouTube** i **ponad 2000 innych serwisów wideo, audio i transmisji** — w tym Vimeo, Twitch, SoundCloud, Bandcamp, Reddit, Dailymotion i PeerTube. Działa dzięki zarządzanym w czasie uruchomienia silnikom `yt-dlp` i `FFmpeg`, które aktualizują się automatycznie w aplikacji bez żadnej konfiguracji w terminalu.",
+  dl_h2: "Instalacja",
+  dl_requirements: "**Wymagania:** Windows 10/11 (x64) · macOS 13+ (Apple Silicon i Intel) · Linux (AppImage, Flatpak lub tar.gz) — bez konieczności instalowania Pythona, FFmpeg ani narzędzi wiersza poleceń.",
+  dl_oneline_note: "Skrypt instalatora dobiera właściwą kompilację dla Twojego komputera i dodaje ją do zmiennej PATH.",
   dl_platform_col: "Platforma",
-  dl_format_col: "Pobieranie bezpośrednie",
-  dl_oneline_note: "Dostępne są tylko kompilacje x86_64. Nie masz `curl`? Zamień `curl -fsSL` na `wget -qO-`.",
-  dl_win_scoop: "Wolisz Scoop? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`",
-  dl_grab: "Wszystkie pliki wydania →",
-  dl_win_h3: "Windows: instalator a wersja przenośna",
-  dl_win_col_installer: "Instalator NSIS",
-  dl_win_col_portable: "Przenośny `.exe`",
-  dl_win_r1: "Wymaga instalacji",
-  dl_win_r1_installer: "Tak",
-  dl_win_r1_portable: "Nie — uruchom z dowolnego miejsca",
-  dl_win_r2: "Automatyczne aktualizacje",
-  dl_win_r2_installer: "✅ w aplikacji",
-  dl_win_r2_portable: "❌ pobieranie ręczne",
-  dl_win_r3: "Szybkość uruchamiania",
-  dl_win_r3_installer: "✅ szybciej",
-  dl_win_r3_portable: "⚠️ wolniejszy zimny start",
-  dl_win_r4: "Dodaje do menu Start",
-  dl_win_r5: "Łatwe odinstalowanie",
-  dl_win_r5_portable: "❌ usuń plik",
-  dl_win_rec: "**Zalecenie:** użyj instalatora NSIS, aby uzyskać automatyczne aktualizacje i szybszy start. Wersję przenośną `.exe` wybierz, jeśli nie chcesz instalacji ani wpisów w rejestrze.",
-  dl_win_smartscreen_intro: "Przy pierwszym uruchomieniu możesz zobaczyć **„System Windows ochronił ten komputer”** albo **„Nieznany wydawca”**. Dotyczy to plików `Creelbox-win-x64-Setup.exe` i `Creelbox-win-x64-Portable.exe`. Creelbox jest bezpłatne i ma otwarty kod, ale kompilacje Windows nie są podpisane płatnym certyfikatem, dlatego SmartScreen je oznacza. **Nie** oznacza to automatycznie, że Creelbox jest niebezpieczne. Aby kontynuować:",
-  dl_win_smartscreen_step1: "Kliknij **Więcej informacji**.",
-  dl_win_smartscreen_step2: "Kliknij **Uruchom mimo to**.",
-  dl_win_smartscreen_official: "Pobieraj Creelbox wyłącznie z oficjalnej strony wydań GitHub. Jeśli plik pochodzi z innej witryny albo został przesłany przez kogoś, usuń go i pobierz świeżą kopię z oficjalnego źródła. Kod jest publiczny, więc możesz go sprawdzić lub samodzielnie zbudować Creelbox.",
-  dl_macos_note: "Kompilacje macOS powstają w CI na maszynach Apple Silicon i Intel. W razie problemów [otwórz zgłoszenie](../../issues) — opinie użytkowników macOS bezpośrednio kształtują cykl testów.",
-  dl_linux_intro: "AppImage uruchamia się bezpośrednio, bez instalacji. Trzeba jedynie nadać plikowi prawo wykonywania.",
-  dl_linux_m1_text: "**Menedżer plików:** kliknij `.AppImage` prawym przyciskiem → **Właściwości** → **Uprawnienia** → włącz **Zezwól na wykonywanie pliku jako programu**, a następnie kliknij dwukrotnie.",
-  dl_linux_m2_h4: "Terminal:",
-  dl_linux_fuse_text: "Jeśli uruchamianie nadal się nie powiedzie, uruchom bez montowania — pakiet FUSE nie jest potrzebny:",
-  dl_linux_targz_h4: "Zwykłe archiwum tar (bez FUSE i instalacji):",
-  dl_linux_targz_text: "Kompilacja `.tar.gz` to ta sama aplikacja bez opakowania AppImage — rozpakuj ją w dowolnym miejscu i uruchom. Instalator ani FUSE nie są potrzebne.",
-  dl_linux_arch_note: "**Pliki Linux na stronie wydania są dostępne wyłącznie dla x86_64.** Na urządzeniach ARM64 (Raspberry Pi, Asahi Linux) Flatpak zainstaluje się, lecz uruchomienie zakończy się błędem `bwrap: execvp ldconfig: Exec format error`.",
-  dl_warning_h3: "Dlaczego może pojawić się ostrzeżenie",
-  dl_warning_p1: "Creelbox ma otwarty kod i licencję GPLv3. Kompilacje Windows i macOS **nie są podpisane cyfrowo** — certyfikaty Apple Developer ID oraz Windows EV kosztują po kilkaset dolarów rocznie, co niezależny projekt musiałby opłacać sam. Bez tych podpisów Windows SmartScreen i macOS Gatekeeper ostrzegają przy pierwszym uruchomieniu. Ostrzeżenie oznacza, że *system nie rozpoznaje wydawcy*, a nie że Creelbox jest złośliwym oprogramowaniem.",
-  dl_warning_p2: "Trzy sposoby samodzielnego sprawdzenia Creelbox, od najprostszego do najbardziej rygorystycznego:\n\n- **Przeczytaj kod.** Każda linia jest na [GitHubie](https://github.com/MFayizE/Creelbox), a aplikację możesz [zbudować ze źródeł](#tech).\n- **Sprawdź SHA256.** Porównaj plik z opublikowanym [`SHA256SUMS`](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) — zobacz niżej [Sprawdź pobrany plik](#verify).\n- **Użyj zewnętrznego skanera.** Prześlij plik do [VirusTotal](https://www.virustotal.com).",
-  dl_win_first_h3: "Pierwsze uruchomienie w Windows",
-  shot_smartscreen_more_alt: "Okno SmartScreen „System Windows ochronił ten komputer” z wyróżnionym linkiem „Więcej informacji”",
-  shot_smartscreen_run_alt: "Rozwinięte okno SmartScreen z przyciskiem „Uruchom mimo to”",
-  dl_win_defender_h4: "Gdy Windows Defender oznaczy lub usunie plik",
-  dl_win_defender_p: "Heurystyka Defendera czasem uznaje niepodpisane instalatory NSIS i przenośne aplikacje Electron za podejrzane. Jeśli Defender podda kwarantannie `Creelbox-win-x64-Setup.exe` lub `Creelbox-win-x64-Portable.exe`, przywróć go w **Zabezpieczenia Windows → Ochrona przed wirusami i zagrożeniami → Historia ochrony**, a następnie dodaj plik wykonywalny Creelbox jako dozwolony element w **Zarządzaj ustawieniami → Dodaj lub usuń wykluczenia**. Tak jak w SmartScreen, powodem jest brak podpisu wydawcy, nie wykryte złośliwe oprogramowanie.",
-  dl_macos_first_h3: "Pierwsze uruchomienie w macOS",
-  dl_macos_intro: "Kompilacje Creelbox dla macOS są podpisane ad hoc, ale nie zostały poświadczone przez Apple, dlatego Gatekeeper blokuje pierwszy start komunikatem *Nie otwarto „Creelbox.app” — Apple nie może sprawdzić, czy „Creelbox.app” nie zawiera złośliwego oprogramowania*. Oznacza to, że macOS nie może sprawdzić aplikacji w Apple, a nie że pliki są uszkodzone. Instalacja przez Homebrew całkowicie omija to okno. Po użyciu DMG wystarczy jedno polecenie w Terminalu:",
-  dl_macos_sequoia_step1: "Przeciągnij `Creelbox.app` z zamontowanego DMG do `/Applications`.",
-  dl_macos_sequoia_step2: "Otwórz Terminal i wykonaj te dwa polecenia:",
-  dl_macos_damaged_p: "Pierwsze polecenie usuwa atrybut kwarantanny nadany pobranemu plikowi przez macOS, a drugie uruchamia aplikację. Zwykle `sudo` nie jest potrzebne, ponieważ kopia w `/Applications` należy do Ciebie — dodaj je tylko po błędzie uprawnień.",
-  dl_macos_arch_note: "**Apple Silicon a Intel:** na Macu serii M (M1 / M2 / M3 / M4) pobierz DMG `arm64`. Na Macu z procesorem Intel pobierz DMG `x64`. Niewłaściwa kompilacja zadziała przez Rosettę, ale będzie zauważalnie wolniejsza.",
-  dl_linux_first_h3: "Pierwsze uruchomienie w Linux",
-  dl_linux_appimagelauncher: "**Opcjonalna integracja z pulpitem:** zainstaluj raz [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher), a każda dwukrotnie kliknięta AppImage zostanie automatycznie dodana do menu aplikacji — bez ręcznego pliku `.desktop`.",
-  dl_verify_h3: "Sprawdź pobrany plik (SHA256)",
-  dl_verify_intro: "Każde wydanie publikuje plik `SHA256SUMS` obok programów. Aby sprawdzić, czy pobrany plik nie został uszkodzony ani zmieniony w drodze, oblicz jego skrót lokalnie i porównaj z odpowiednim wierszem w `SHA256SUMS`. Otwórz stronę najnowszego wydania → **Assets** → pobierz `SHA256SUMS`.",
-  dl_verify_win_label: "Windows (PowerShell lub Wiersz polecenia):",
-  dl_verify_mac_label: "macOS (Terminal):",
-  dl_verify_linux_label: "Linux (Terminal):",
-  dl_verify_vt_text: "Chcesz zewnętrznego skanowania pod kątem złośliwego oprogramowania? Prześlij plik do [VirusTotal](https://www.virustotal.com). Kilka ogólnych alertów heurystycznych z mniej znanych silników jest normalne dla niepodpisanych aplikacji Electron; liczne wykrycia przez główne silniki byłyby powodem do niepokoju.",
-  privacy_p1: "Pliki są pobierane przez [yt-dlp](https://github.com/yt-dlp/yt-dlp) bezpośrednio z YouTube do wybranego folderu — bez pośrednictwa serwera zewnętrznego. Historia oglądania i pobierania, adresy URL oraz zawartość plików pozostają na urządzeniu.",
-  faq_q1: "Czy to naprawdę jest bezpłatne?",
-  faq_a1: "Tak — licencja GPLv3, brak planu premium i blokowania funkcji.",
-  faq_q11: "Czym Creelbox różni się od innych GUI dla yt-dlp?",
-  faq_a11:
-    "Większość darmowych GUI dla yt-dlp to nakładki, które przyjmują tylko link. Creelbox dodaje **Odkrywaj** — przeglądarkę wbudowaną w aplikację, która otwiera YouTube lub dowolną inną stronę: przeglądasz i pobierasz bez kopiowania linków, a logujesz się tam raz, by pobierać filmy, które może oglądać Twoje konto, np. prywatne oraz listy Do obejrzenia i Polubione, bez eksportowania plików cookie. Zobacz [Dlaczego Creelbox](#why).",
-  faq_q2: "Jakie jakości filmów mogę pobierać?",
-  faq_a2: "Wszystko, co udostępnia YouTube: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p oraz sam dźwięk. Strumienie 60 kl./s i HDR są zachowywane bez zmian, a pobieranie krok po kroku pozwala wybrać AV1, VP9 lub H.264 w każdej rozdzielczości.",
-  faq_q3: "Czy mogę wyodrębnić sam dźwięk jako MP3?",
-  faq_a3: "Tak. W menu formatu wybierz *tylko dźwięk*, a następnie MP3, M4A/AAC, Opus lub WAV.",
-  faq_q4: "Jak pobrać filmy, które wymagają konta YouTube?",
-  faq_a4: "Zaloguj się raz na karcie Odkrywaj. Creelbox pobierze wtedy filmy, które może oglądać Twoje konto: prywatne, z ograniczeniem wieku (jeśli wiek konta jest zweryfikowany) oraz listy Do obejrzenia i Polubione. Używa logowania tylko wtedy, gdy pobieranie kończy się błędem, który może naprawić konto; wszystko inne pobiera się jak dotąd. To opcja **Logowanie w Odkrywaj**, wymieniona jako pierwsza i oznaczona jako Zalecana w ustawieniach cookie, a Creelbox wybiera ją za Ciebie przy pierwszym otwarciu karty Odkrywaj. Wiki yt-dlp ostrzega, że [automatyzacja z zalogowanym kontem może spowodować oznaczenie konta Google](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), więc bezpieczniej użyć konta dodatkowego.",
-  faq_q5: "Czy aplikacja będzie działać po zmianach w YouTube?",
-  faq_a5: "yt-dlp aktualizuje się automatycznie przy uruchomieniu, a Creelbox szybko publikuje poprawki po zmianach w YouTube. Gdy pobieranie wymaga logowania, Creelbox używa Twojego logowania w Odkrywaj, jeśli jest ono aktywne, a cookie z pliku lub z przeglądarki są dostępne w ustawieniach cookie.",
-  faq_q6: "W jakich językach jest dostępne Creelbox?",
-  faq_a6: "{{LANG_COUNT}} języków od razu po instalacji: {{LANG_NAME_LIST}}. Przy pierwszym uruchomieniu Creelbox automatycznie wykrywa język systemu operacyjnego, a potem można go zmienić w dowolnym momencie za pomocą selektora na pasku narzędzi. Pliki JSON używane w aplikacji znajdują się w src/shared/i18n/locales/, a katalogi PO dla tłumaczy w i18n/locales/ — otwórz PR na GitHubie, aby pomóc.",
-  faq_q7: "Czy muszę instalować coś jeszcze?",
-  faq_a7: "Nie. yt-dlp, ffmpeg i ffprobe są pobierane automatycznie przy pierwszym uruchomieniu i zapisywane w pamięci podręcznej. Później nie potrzeba dodatkowej konfiguracji.",
-  faq_q8: "Czy mogę pobierać playlisty lub całe kanały?",
-  faq_a8: "Tak, jedno i drugie. Wklej adres playlisty lub kanału (np. `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`), wybierz liczbę wpisów do sprawdzenia, a następnie dodaj całą listę do kolejki albo zaznacz konkretne filmy. Filtry zakresu dat pojawią się wkrótce.",
-  faq_q9: "macOS twierdzi, że „aplikacja jest uszkodzona” — co zrobić?",
-  faq_a9: "To Gatekeeper blokuje niepodpisaną aplikację, a nie faktyczne uszkodzenie. W sekcji [Pierwsze uruchomienie w macOS](#macos-first-launch) znajdziesz polecenia Terminala usuwające kwarantannę i uruchamiające Creelbox.",
-  faq_q10: "Czy pobieranie filmów z YouTube jest legalne?",
-  faq_a10: "To zależy od Twojego kraju i od tego, co pobierasz. Pobieraj tylko treści, które posiadasz, treści licencjonowane do pobierania albo takie, które prawo w Twoim kraju pozwala kopiować. Odpowiadasz za przestrzeganie [Warunków korzystania](https://www.youtube.com/t/terms) z YouTube oraz lokalnego prawa autorskiego. Zobacz [Warunki użytkowania](#terms).",
-  plan_intro: "Nadal planowane — mniej więcej w kolejności priorytetów:",
-  plan_col1: "Funkcja",
-  plan_col2: "Opis",
-  plan_r1_name: "**Filtry playlist i kanałów**",
-  plan_r1_desc: "Filtrowanie zakresu dat podczas odczytywania playlisty lub kanału",
-  plan_r2_name: "**Preferencje ścieżek dźwiękowych YouTube**",
-  plan_r2_desc: "Globalna preferencja języka mówionego z wyjątkami w profilach, gdy YouTube oferuje wiele ścieżek",
-  plan_r3_name: "**Skuteczniejsze odzyskiwanie przez ponawianie**",
-  plan_r3_desc: "Nowa ścieżka ponawiania pobrań przerwanych przez niestabilne lub problematyczne połączenie internetowe",
-  plan_r4_name: "**Pełny panel menedżera pobierania**",
-  plan_r4_desc: "Rozbudowanie panelu kolejki o pełniejsze zarządzanie, w tym zmianę folderów docelowych zadań oczekujących",
-  plan_r5_name: "**Zaplanowane pobieranie**",
-  plan_r5_desc: "Uruchamianie kolejki o ustawionej porze, na przykład w nocy",
-  plan_r9_name: "**Pakiet AUR**",
-  plan_r9_desc: "Instalacja w Arch Linux i Omarchy przez `yay -S creelbox-bin`",
-  plan_cta: "Masz pomysł na funkcję? [Otwórz propozycję](../../issues) — opinie społeczności kształtują priorytety.",
-  dl_win_format: "Instalator (NSIS) lub przenośny `.exe`",
-  dl_mac_format: "`.dmg` (Intel + Apple Silicon)",
-  dl_linux_format: "`.AppImage` lub `.flatpak` (piaskownica)",
-  dl_pkg_h3: "Instalacja przez menedżera pakietów",
-  dl_channel_col: "Kanał",
-  dl_command_col: "Polecenie",
-  dl_win_smartscreen_h4: "Ostrzeżenie Windows SmartScreen",
-  dl_macos_h3: "Pierwsze uruchomienie w macOS",
-  dl_macos_warning: "Creelbox nie jest jeszcze podpisane cyfrowo, dlatego macOS Gatekeeper może przy pierwszym uruchomieniu wyświetlić ostrzeżenie o uszkodzonej aplikacji. Jest to oczekiwane i nie oznacza rzeczywistego uszkodzenia pliku.",
-  dl_macos_m1_h4: "Metoda w Terminalu:",
-  dl_macos_step1: "Przeciągnij `Creelbox.app` z zamontowanego DMG do `/Applications`.",
-  dl_macos_step2: "Otwórz Terminal i wykonaj `sudo xattr -dr com.apple.quarantine /Applications/Creelbox.app`.",
-  dl_macos_step3: "Wykonaj `open /Applications/Creelbox.app`.",
-  dl_macos_step4: "Jeśli aplikacja jest w innym miejscu, zastąp `/Applications/Creelbox.app` ścieżką instalacji.",
-  dl_macos_step5: "Wpisz hasło Maca, jeśli poprosi o nie `sudo`.",
-  dl_macos_after: "Po usunięciu kwarantanny Creelbox otwiera się normalnie.",
-  dl_macos_m2_h4: "Metoda w Terminalu:",
-  dl_linux_h3: "Pierwsze uruchomienie w Linux",
-  dl_macos_sequoia_h4: "Poprawka w Terminalu dla bieżącego macOS",
-  dl_macos_sequoia_intro: "Po skopiowaniu Creelbox do Aplikacji użyj Terminala:",
-  dl_macos_sequoia_step3: "Wykonaj `open /Applications/Creelbox.app`, aby uruchomić Creelbox.",
-  dl_macos_sequoia_step4: "Jeśli aplikacja jest w innym miejscu, zastąp `/Applications/Creelbox.app` ścieżką instalacji.",
-  dl_macos_sonoma_h4: "Poprawka w Terminalu dla starszego macOS",
-  dl_macos_sonoma_step1: "Przeciągnij `Creelbox.app` z zamontowanego DMG do `/Applications`.",
-  dl_macos_sonoma_step2: "Otwórz Terminal i usuń kwarantannę z `/Applications/Creelbox.app`.",
-  dl_macos_sonoma_step3: "Po usunięciu kwarantanny uruchom Creelbox z Terminala lub Findera.",
-  dl_macos_damaged_h4: "Usunięcie kwarantanny Gatekeepera",
-  dl_pm_intro: "Używasz już menedżera pakietów? Możesz pominąć pobieranie ręczne.",
+  dl_format_col: "Pobierz",
+  dl_notes_col: "Uwagi",
+  dl_win_package_note: "Standardowy instalator NSIS (`Setup.exe`) lub niewymagająca instalacji wersja przenośna (`.exe`).",
+  dl_mac_package_note: "Przeciągnij do folderu `Applications` (Apple Silicon i Intel) albo zainstaluj przez Homebrew cask.",
+  dl_linux_package_note: "AppImage (`chmod +x`), pakiet Flatpak lub przenośne archiwum `.tar.gz`.",
+  dl_cli_summary: "Polecenia instalacyjne Homebrew i jednolinijkowego instalatora powłoki",
+  dl_grab: "Pobierz najnowsze wydanie",
+  dl_win_first_h3: "Windows: pierwsze uruchomienie",
+  dl_win_smartscreen_intro: "Creelbox nie ma jeszcze podpisu cyfrowego, dlatego filtr Windows SmartScreen wyświetli ostrzeżenie przy pierwszym uruchomieniu. Wybierz **Więcej informacji**, a następnie **Uruchom mimo to**. Sumy kontrolne publikowane przy każdym wydaniu pozwalają zweryfikować plik przed uruchomieniem.",
+  dl_macos_first_h3: "macOS: pierwsze uruchomienie",
+  dl_macos_first: "Instalacja przez Homebrew cask zajmuje się tym automatycznie. Jeśli pobrano plik `.dmg` bezpośrednio, macOS wyświetli informację, że nie można sprawdzić aplikacji; otwórz ją w Finderze przez **kliknięcie z klawiszem Control → Otwórz** albo usuń atrybut kwarantanny:",
+  dl_linux_first_h3: "Linux: pierwsze uruchomienie",
+  dl_linux_first: "Plik AppImage wymaga nadania uprawnień do uruchamiania (`chmod +x`). Wersje Flatpak i tar.gz działają od razu. W środowisku Wayland Creelbox korzysta z portali systemowych do okien wyboru plików.",
+  shot_smartscreen_more_alt: "Okno Windows SmartScreen z podświetloną opcją Więcej informacji",
+  shot_smartscreen_run_alt: "Okno Windows SmartScreen z podświetlonym przyciskiem Uruchom mimo to",
+  privacy_h2: "Prywatność",
+  privacy_tip_title: "Lokalnie z założenia.",
+  privacy_tip_body: "Creelbox nie ma kont użytkowników, reklam ani śledzenia. Twoje pobierania, profile i sesje przeglądarki Odkrywaj pozostają wyłącznie na Twoim komputerze.",
+  privacy_1: "**Nic nie opuszcza komputera bez pytania.** Jedyny ruch, jaki Creelbox wykonuje domyślnie, kierowany jest do witryn, które mu wskażesz, oraz do GitHuba w celu pobrania własnych aktualizacji i narzędzi `yt-dlp` / `FFmpeg`.",
+  privacy_2: "**Opcjonalny anonimowy sygnał aktywności (domyślnie wyłączony):** Jeśli włączysz go w *Ustawienia → Zachowanie*, wysyła raz dziennie ping zawierający wyłącznie wersję aplikacji, kanał instalacji, system operacyjny, język, kraj i stan konfiguracji silnika — **nigdy identyfikatorów, adresów URL, tytułów filmów ani nazw plików**.",
+  privacy_3: "**Logowania pozostają odizolowane.** Sesje w karcie Odkrywaj działają w odseparowanym profilu przeglądarki na dysku; Creelbox nigdy ich nie odczytuje, nie kopiuje ani nie wysyła.",
+  privacy_4: "**Twoja biblioteka to zwykłe pliki.** Stan kolejki i profile leżą w folderze danych użytkownika; usuń je, a Creelbox o wszystkim zapomni. Opcja *Zapisz plik diagnostyczny* usuwa nazwę użytkownika i ścieżkę systemu przed spakowaniem dzienników.",
+  privacy_warn_title: "Informacja o koncie przy korzystaniu z plików cookie / logowania w Odkrywaj:",
+  privacy_warn_body: "Witryny takie jak YouTube mogą oznaczać — a czasem ograniczać — konta, których pliki cookie są używane przez narzędzia do pobierania. Jeśli logujesz się w karcie Odkrywaj do filmów prywatnych lub z ograniczeniem wiekowym, w miarę możliwości korzystaj z dodatkowego konta.",
+  faq_h2: "Pytania",
+  faq_q1: "Czy muszę samodzielnie instalować yt-dlp lub FFmpeg?",
+  faq_a1: "Nie. Creelbox pobiera oba narzędzia przy pierwszym uruchomieniu i samodzielnie utrzymuje yt-dlp w aktualnej wersji. FFmpeg jest instalowany jednorazowo i zachowywany między aktualizacjami.",
+  faq_q2: "Dlaczego przeglądarka wewnątrz programu do pobierania?",
+  faq_a2: "Ponieważ niektóre filmy są dostępne tylko dla konta, które ma do nich dostęp, a znalezienie filmu bywa prostsze niż kopiowanie jego adresu. Logowanie w karcie Odkrywaj pozwala Creelbox pobierać Twoje prywatne filmy oraz listy Do obejrzenia i Polubione bez eksportowania pliku cookie.",
+  faq_q3: "Czy drugie konto to dobry pomysł?",
+  faq_a3: "W przypadku YouTube — tak. Intensywne pobieranie z jednego konta może zwrócić na nie uwagę. Z tego powodu Creelbox przy pierwszym użyciu sugeruje użycie konta dodatkowego, a wybór należy do Ciebie.",
+  faq_q4: "Czy aplikacja przestanie działać po zmianach na stronie?",
+  faq_a4: "Czasami na krótko. To yt-dlp dostosowuje się do zmian, a Creelbox aktualizuje go automatycznie, więc większość problemów naprawia się sama bez potrzeby aktualizacji całej aplikacji.",
+  faq_q5: "Dlaczego „Najlepszy obraz” (AV1 / VP9) czasem nie odtwarza się w QuickTime lub na starszych telewizorach?",
+  faq_a5: "AV1 i VP9 zapewniają najostrzejszy obraz przy najmniejszym rozmiarze pliku i działają bez problemu w VLC, mpv i nowoczesnych przeglądarkach. Aby mieć gwarantowaną zgodność na starszych telewizorach, w QuickTime lub edytorach wideo, wybierz dowolny profil **Smart TV (MP4 · H.264)**.",
+  faq_q6: "Czy mogę pobrać sam dźwięk albo uniknąć limitów na dużych playlistach?",
+  faq_a6: "Tak — wyodrębnij dźwięk w oryginalnej postaci lub przekonwertuj do MP3, M4A, Opus, WAV albo FLAC z osadzoną okładką i tagami. Przy dużych playlistach ustaw **Łagodne pobieranie** na *Zrównoważony* lub *Ostrożnie* w *Ustawienia → Sieć* i utrzymuj niską wartość *Równoczesnych pobierań* (1–2).",
+  faq_q7: "W ilu językach dostępna jest aplikacja?",
+  faq_a7: "Interfejs jest przetłumaczony na {{LANG_COUNT}} języków i domyślnie dopasowuje się do języka systemu.",
+  faq_q8: "Czy to jest legalne?",
+  faq_a8: "Pobieranie materiałów, do których masz prawo, jest legalne. Pobieranie tych, do których prawa nie masz — nie, i żadne narzędzie tego nie zmienia. Zobacz warunki poniżej.",
+  trouble_h2: "Gdy coś pójdzie nie tak",
+  trouble_intro: "1. **Sprawdź dziennik wiersza:** Na ekranie *Pobieranie* wybierz element z błędem i otwórz kartę **Dzienniki** w prawym panelu inspektora, aby zobaczyć dokładny komunikat silnika.\n2. **Zapisz plik diagnostyczny:** Przejdź do *Ustawienia → Zachowanie → Zapisz plik diagnostyczny*, aby spakować wersje i ostatnie dzienniki z usuniętą nazwą folderu użytkownika.\n3. **Otwórz zgłoszenie:** Dołącz tę paczkę na [GitHub Issues](https://github.com/MFayizE/Creelbox/issues), abyśmy mogli szybko odtworzyć i naprawić problem.",
+  trouble_terminal_summary: "Uruchom z terminala, aby uzyskać szczegółowe logi uruchamiania (<code>--enable-logging --v=1</code>)",
+  trouble_logs_note: "Dołącz wygenerowany plik lub dane wyjściowe z terminala do zgłoszenia problemu.",
+  tech_h2: "Pod maską",
   tech_content: TECH_CONTENT,
-  support_h2: "Wesprzyj Creelbox",
-  support_line: "Creelbox jest bezpłatne i ma licencję GPLv3 — bez reklam, śledzenia i płatnego planu. Jeśli oszczędza Ci czas, możesz wesprzeć rozwój przez Bitcoin, Tron lub Ethereum; adresy znajdują się w [DONATE.md](DONATE.md), jedynym oficjalnym źródle. Creelbox nigdy nie wyśle adresu e-mailem ani prywatną wiadomością. Gwiazdka dla repozytorium, zgłaszanie błędów i ulepszanie tłumaczeń pomagają równie mocno.",
-  tos_h2: "Warunki użytkowania",
-  tos_note: "Creelbox jest narzędziem wyłącznie do użytku osobistego i prywatnego. Tylko Ty odpowiadasz za zgodność pobieranych materiałów z [Warunkami korzystania](https://www.youtube.com/t/terms) z YouTube oraz prawem autorskim obowiązującym w Twojej jurysdykcji. Nie używaj Creelbox do pobierania, powielania ani rozpowszechniania treści, do których nie masz praw. Twórcy nie odpowiadają za niewłaściwe użycie.",
-  footer_credit: 'Licencja GPLv3 · Stworzone z troską przez <a href="https://github.com/MFayizE">@MFayizE</a>',
+  contrib_h2: "Współtworzenie",
+  contrib_line: "Zgłoszenia błędów, tłumaczenia ({{LANG_COUNT}} języków), szlify interfejsu i pull requesty są mile widziane. Przeczytaj [`CONTRIBUTING.md`](CONTRIBUTING.md), aby poznać zasady commitów konwencjonalnych, fragmenty changeloga, reguły PR-ów wyłącznie po angielsku i wymagane testy, oraz [`AGENTS.md`](AGENTS.md), aby poznać architekturę kodu.",
+  tos_h2: "Warunki użytkowania i licencja",
+  tos_note: "Creelbox to uniwersalne narzędzie desktopowe do użytku osobistego. To, co za jego pomocą pobierasz i czy masz do tego prawo, zależy wyłącznie od Ciebie — wliczając regulaminy witryn i prawo autorskie obowiązujące w miejscu Twojego zamieszkania. Nie używaj go do kopiowania ani rozpowszechniania treści, do których nie masz praw; autorzy nie ponoszą żadnej odpowiedzialności za niewłaściwe użycie.",
+  license_h2: "Licencja",
+  license_note: "Wydano na licencji [**GNU General Public License v3.0 lub nowszej (GPLv3)**](LICENSE) — darmowe, open source i na zawsze Twoje. Creelbox rozpoczął jako fork projektu GPLv3 autorstwa Antonia Orionusa, którego informacje o prawach autorskich pozostają w `LICENSE` i `THIRD_PARTY_NOTICES.txt` zgodnie z wymogami tej licencji; Creelbox nie jest tamtym projektem, nie używa jego marki i nie jest przez jego autora wspierany ani zatwierdzony. Błędy zgłaszaj w [tym repozytorium](https://github.com/MFayizE/Creelbox/issues).",
+  back_to_top: "↑ Wróć na górę",
+  footer_credit: "GPLv3 · Stworzone przez <a href=\"https://github.com/MFayizE\">@MFayizE</a>",
 };

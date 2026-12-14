@@ -11,21 +11,37 @@ msgctxt "about.button"
 msgid "About"
 msgstr "關於"
 
+msgctxt "about.forkNotice"
+msgid "Built on a GPLv3 project by Antonio Orionus. Independent of it, and not endorsed by its author."
+msgstr "基於 Antonio Orionus 的 GPLv3 專案構建。與該專案無關，且未經其作者背書。"
+
 msgctxt "about.githubLink"
 msgid "GitHub"
 msgstr "GitHub"
 
+msgctxt "about.headlineSubtitle"
+msgid "Downloader with a browser built in"
+msgstr "內建瀏覽器的下載工具"
+
 msgctxt "about.licenseLine"
-msgid "GPLv3 · by Antonio Orionus"
-msgstr "GPLv3 · 作者 Antonio Orionus"
+msgid "GPLv3 · by Mohamed Fayis Elayodath"
+msgstr "GPLv3 · 作者 Mohamed Fayis Elayodath"
+
+msgctxt "about.meta"
+msgid "Version {{version}} • Free & Open Source • Windows, macOS & Linux"
+msgstr "版本 {{version}} • 免費與開源 • Windows, macOS 與 Linux"
 
 msgctxt "about.openTitle"
 msgid "About Creelbox"
 msgstr "關於 Creelbox"
 
+msgctxt "about.reportIssue"
+msgid "Report an issue"
+msgstr "回報問題"
+
 msgctxt "about.tagline"
-msgid "Fast, friendly downloader for YouTube and 2000+ other sites."
-msgstr "快速、好用的下載工具，支援 YouTube 與其他 2000 多個網站。"
+msgid "Paste a link, or browse to it. YouTube and 2000+ other sites."
+msgstr "貼上連結或瀏覽至該處。支援 YouTube 與其他 2000 多個網站。"
 
 msgctxt "about.thirdPartyNotices"
 msgid "View third-party notices"
@@ -70,14 +86,6 @@ msgstr "記錄"
 msgctxt "app.saveDiagnostics"
 msgid "Save diagnostics file"
 msgstr "儲存診斷檔案"
-
-msgctxt "app.saveDiagnosticsDescription"
-msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
-msgstr "將記錄與應用程式詳細資料整理成「下載」資料夾中的單一檔案，可直接附加到 GitHub issue。你的使用者資料夾名稱會被移除；影片連結與標題則會保留。"
-
-msgctxt "app.styleHint"
-msgid "New: choose Aurora or Minimal here"
-msgstr "新功能：在這裡選擇 Aurora 或極簡"
 
 msgctxt "app.theme"
 msgid "Theme"
@@ -172,38 +180,6 @@ msgctxt "dialogs.rendererCrashed.reload"
 msgid "Reload"
 msgstr "重新載入"
 
-msgctxt "donate.copied"
-msgid "Copied!"
-msgstr "已複製！"
-
-msgctxt "donate.copyAddress"
-msgid "Copy address"
-msgstr "複製地址"
-
-msgctxt "donate.description"
-msgid "Creelbox is free and open-source, with no ads or paid tier. Donations are optional and buy no influence over the roadmap."
-msgstr "Creelbox 免費開源，沒有廣告，也沒有付費方案。捐贈完全自願，不會換取對產品路線圖的任何影響。"
-
-msgctxt "donate.footerLabel"
-msgid "Donate"
-msgstr "捐贈"
-
-msgctxt "donate.footerTooltip"
-msgid "Support Creelbox"
-msgstr "支持 Creelbox"
-
-msgctxt "donate.qrAlt"
-msgid "{{coin}} donation address QR code"
-msgstr "{{coin}} 捐贈地址 QR 碼"
-
-msgctxt "donate.title"
-msgid "Support Creelbox"
-msgstr "支持 Creelbox"
-
-msgctxt "donate.warning"
-msgid "Crypto payments are irreversible. Send only on the network shown, and compare the whole address."
-msgstr "加密貨幣轉帳無法撤銷。請僅透過所示網路傳送，並核對完整地址。"
-
 msgctxt "errors.noSubtitlesIn"
 msgid "This video has no subtitles in {{languages}}."
 msgstr "此影片沒有{{languages}}的字幕。"
@@ -239,6 +215,10 @@ msgstr "該網站正在封鎖來自此連線的請求。請稍後再試。"
 msgctxt "errors.ytdlp.loginRequired"
 msgid "This video needs a signed-in account."
 msgstr "此影片需要已登入的帳號。"
+
+msgctxt "errors.ytdlp.mediaUrlRefused"
+msgid "The site refused the media link after reading the page, which usually means the link expired or the extractor is out of date. Retry to fetch a fresh one; if it keeps failing, update yt-dlp in Settings."
+msgstr "網站讀取頁面後拒絕了媒體連結，這通常表示連結已過期或提取器已過時。請重試以獲取新連結；若持續失敗，請在「設定」中更新下載引擎。"
 
 msgctxt "errors.ytdlp.missingDependency"
 msgid "Creelbox could not find FFmpeg or FFprobe. Run setup again or set an FFmpeg location, then retry the download."
@@ -308,6 +288,50 @@ msgctxt "explore.error.retry"
 msgid "Retry"
 msgstr "重試"
 
+msgctxt "explore.home.body"
+msgid "Browse ad-free inside Creelbox. Right-click any video, playlist or Short to pull it with your active profile."
+msgstr "在 Creelbox 內無廣告瀏覽。右鍵點擊任何影片、播放清單或 Short，即可使用您啟用的設定檔進行下載。"
+
+msgctxt "explore.home.dial.archive"
+msgid "Films, concerts and talks"
+msgstr "電影、音樂會與演講"
+
+msgctxt "explore.home.dial.bandcamp"
+msgid "Full albums and FLAC"
+msgstr "完整專輯與 FLAC"
+
+msgctxt "explore.home.dial.dailymotion"
+msgid "HD broadcast streams"
+msgstr "高畫質廣播串流"
+
+msgctxt "explore.home.dial.reddit"
+msgid "Video with its audio merged"
+msgstr "合併音訊的影片"
+
+msgctxt "explore.home.dial.soundcloud"
+msgid "Sets, mixes and lossless"
+msgstr "合輯、混音與無損音訊"
+
+msgctxt "explore.home.dial.twitch"
+msgid "Past broadcasts and clips"
+msgstr "過往直播與精華片段"
+
+msgctxt "explore.home.dial.vimeo"
+msgid "4K ProRes and cinema"
+msgstr "4K ProRes 與電影"
+
+msgctxt "explore.home.dial.youtube"
+msgid "Videos, Shorts and mixes"
+msgstr "影片、Shorts 與混音"
+
+msgctxt "explore.home.titleAccent"
+msgid "2,000+ supported sites"
+msgstr "支援 2,000 多個網站"
+
+msgctxt "explore.home.titleLead"
+msgid "Explore"
+msgstr "探索"
+
 msgctxt "explore.linkCallout.body"
 msgid "Right-click any video, playlist or channel link on the page to download it with your active profile, pick another profile, or open the step-by-step flow."
 msgstr "在頁面上任何影片、播放清單或頻道連結上按右鍵，即可用目前設定檔下載、改選其他設定檔，或開啟互動式下載。"
@@ -339,6 +363,10 @@ msgstr "在背景下載上傳內容"
 msgctxt "explore.linkMenu.background.watchLater"
 msgid "Download Watch later in the background"
 msgstr "在背景下載「稍後觀看」"
+
+msgctxt "explore.linkMenu.chooseFromList"
+msgid "Choose what to download…"
+msgstr "選擇要下載的內容…"
 
 msgctxt "explore.linkMenu.copyLink"
 msgid "Copy link"
@@ -432,10 +460,6 @@ msgctxt "explore.nudge.useExplore"
 msgid "Use Explore sign-in"
 msgstr "使用「探索」中的登入"
 
-msgctxt "explore.settings.description"
-msgid "Browse YouTube or any other site inside Creelbox, and sign in for videos that need an account."
-msgstr "在 Creelbox 中瀏覽 YouTube 或任何其他網站，並登入以存取需要帳戶的影片。"
-
 msgctxt "explore.settings.idleUnload"
 msgid "Free memory while away"
 msgstr "離開時釋放記憶體"
@@ -480,13 +504,72 @@ msgctxt "explore.settings.signOutDescription"
 msgid "Clears your sign-ins and browsing data in Explore, on every site."
 msgstr "清除「探索」中所有網站的登入資訊和瀏覽資料。"
 
-msgctxt "explore.settings.title"
-msgid "Explore"
-msgstr "探索"
+msgctxt "explore.sniffer.activeProfile"
+msgid "Active profile"
+msgstr "啟用中的設定檔"
+
+#. Plural form "other" for zh-Hant: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "explore.sniffer.detected_other"
+msgid "{{count}} detected"
+msgstr "偵測到 {{count}} 個項目"
+
+msgctxt "explore.sniffer.empty"
+msgid "Nothing playable found on this page."
+msgstr "此頁面未發現可播放的內容。"
+
+msgctxt "explore.sniffer.failed"
+msgid "Could not read this page."
+msgstr "無法讀取此頁面。"
+
+#. Plural form "other" for zh-Hant: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "explore.sniffer.found_other"
+msgid "{{count}} playable streams on this page"
+msgstr "此頁面有 {{count}} 個可播放的串流"
+
+msgctxt "explore.sniffer.open"
+msgid "Streams on this page"
+msgstr "此頁面的串流"
+
+msgctxt "explore.sniffer.pickSome"
+msgid "Pick a stream above"
+msgstr "從上方選擇一個串流"
+
+msgctxt "explore.sniffer.pullOne"
+msgid "Download {{title}}"
+msgstr "下載 {{title}}"
+
+#. Plural form "other" for zh-Hant: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "explore.sniffer.pullSelected_other"
+msgid "Download {{count}} selected"
+msgstr "下載已選的 {{count}} 個項目"
+
+msgctxt "explore.sniffer.reading"
+msgid "Reading the page…"
+msgstr "正在讀取頁面…"
+
+msgctxt "explore.sniffer.title"
+msgid "Detected on page"
+msgstr "頁面上偵測到的內容"
 
 msgctxt "explore.tabLabel"
 msgid "Explore"
 msgstr "探索"
+
+msgctxt "explore.tabs.aria"
+msgid "Open pages"
+msgstr "開啟的頁面"
+
+msgctxt "explore.tabs.close"
+msgid "Close this page"
+msgstr "關閉此頁面"
+
+msgctxt "explore.tabs.open"
+msgid "New page"
+msgstr "新頁面"
+
+msgctxt "explore.tabs.untitled"
+msgid "New page"
+msgstr "新頁面"
 
 msgctxt "explore.toolbar.adBlock.accountNote"
 msgid "YouTube may push back on ad blockers for signed-in accounts."
@@ -495,6 +578,11 @@ msgstr "對於已登入的帳號，YouTube 可能會抵制廣告攔截。"
 msgctxt "explore.toolbar.adBlock.aria"
 msgid "Ad blocker"
 msgstr "廣告攔截"
+
+#. Plural form "other" for zh-Hant: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "explore.toolbar.adBlock.blocked_other"
+msgid "{{count}} requests blocked on this page"
+msgstr "此頁面已阻擋 {{count}} 個請求"
 
 msgctxt "explore.toolbar.adBlock.off"
 msgid "Ad blocker: off — click to turn on"
@@ -524,6 +612,14 @@ msgctxt "explore.toolbar.aria"
 msgid "Explore browser controls"
 msgstr "目前頁面"
 
+msgctxt "explore.toolbar.autoDownload.aria"
+msgid "Auto-download copied links"
+msgstr "自動下載已複製的連結"
+
+msgctxt "explore.toolbar.autoDownload.hint"
+msgid "Auto-download copied links with {{profileName}}"
+msgstr "使用 {{profileName}} 自動下載已複製的連結"
+
 msgctxt "explore.toolbar.back"
 msgid "Back"
 msgstr "上一頁"
@@ -540,6 +636,14 @@ msgctxt "explore.toolbar.downloadWithProfile"
 msgid "Download · {{profileName}}"
 msgstr "下載 · {{profileName}}"
 
+msgctxt "explore.toolbar.focus"
+msgid "Cinema focus"
+msgstr "劇院模式"
+
+msgctxt "explore.toolbar.focusExit"
+msgid "Leave cinema focus"
+msgstr "離開劇院模式"
+
 msgctxt "explore.toolbar.forward"
 msgid "Forward"
 msgstr "下一頁"
@@ -553,12 +657,16 @@ msgid "Open a video, playlist, or channel to download it"
 msgstr "開啟影片、播放清單或頻道即可下載"
 
 msgctxt "explore.toolbar.home"
-msgid "YouTube home"
-msgstr "YouTube 首頁"
+msgid "Explore home"
+msgstr "探索首頁"
 
 msgctxt "explore.toolbar.interactiveHint"
 msgid "Interactive Download: choose format, subtitles and more…"
 msgstr "互動式下載：選擇格式、字幕等…"
+
+msgctxt "explore.toolbar.mute"
+msgid "Mute this page"
+msgstr "將此頁面靜音"
 
 msgctxt "explore.toolbar.refusedHint"
 msgid "Explore can't open that address."
@@ -567,6 +675,18 @@ msgstr "「探索」無法開啟該位址。"
 msgctxt "explore.toolbar.reload"
 msgid "Reload"
 msgstr "重新載入"
+
+msgctxt "explore.toolbar.scheme.insecure"
+msgid "Not encrypted"
+msgstr "未加密"
+
+msgctxt "explore.toolbar.scheme.none"
+msgid "No page loaded"
+msgstr "未載入頁面"
+
+msgctxt "explore.toolbar.scheme.secure"
+msgid "Encrypted connection"
+msgstr "加密連線"
 
 msgctxt "explore.toolbar.searchTooLong"
 msgid "That search is too long."
@@ -579,6 +699,10 @@ msgstr "此影片"
 msgctxt "explore.toolbar.thisVideoHint"
 msgid "Download just this video with {{profileName}}"
 msgstr "使用 {{profileName}} 僅下載此影片"
+
+msgctxt "explore.toolbar.unmute"
+msgid "Unmute this page"
+msgstr "取消此頁面靜音"
 
 msgctxt "explore.toolbar.zoom.hint"
 msgid "Page zoom: {{percent}}%"
@@ -780,6 +904,10 @@ msgstr "此資料夾的路徑層級對你的系統而言過深。下載仍可能
 msgctxt "notifications.filenameTemplateCannotFit"
 msgid "This video's name can't fit every part of your template, so the default name was used."
 msgstr "此影片名稱無法放入範本的每個部分，因此改用預設名稱。"
+
+msgctxt "notifications.folderPickerFailed"
+msgid "Could not open the folder picker."
+msgstr "無法開啟資料夾選擇器。"
 
 msgctxt "notifications.folderSelectFailed"
 msgid "Could not open the folder picker."
@@ -1048,6 +1176,10 @@ msgctxt "playlistPresets.videoFormatDesc.mp4"
 msgid "Prefer H.264 video + AAC audio in MP4 when possible"
 msgstr "可行時優先使用 MP4 中的 H.264 影片 + AAC 音訊"
 
+msgctxt "queue.addUrl"
+msgid "Add URL"
+msgstr "新增網址"
+
 msgctxt "queue.artifact.companion"
 msgid "Companion"
 msgstr "附屬檔案"
@@ -1086,8 +1218,8 @@ msgid "Remove each download from the list a few seconds after it finishes. Files
 msgstr "每個下載完成幾秒後，自動從清單中移除。檔案仍保留在你的資料夾中。"
 
 msgctxt "queue.autoRemoveCompleted.label"
-msgid "Auto-clear done"
-msgstr "完成後自動清除"
+msgid "Auto-clear"
+msgstr "自動清除"
 
 msgctxt "queue.cancelAllTitle"
 msgid "Cancel all active and pending downloads"
@@ -1179,6 +1311,10 @@ msgctxt "queue.empty"
 msgid "Queued downloads will appear here"
 msgstr "排入佇列的下載會顯示在這裡"
 
+msgctxt "queue.emptyDescription"
+msgid "Downloads you start from the URL box, from Explore, or with the global hotkey land here."
+msgstr "您從網址列、探索或全域快速鍵啟動的下載項目會顯示在此處。"
+
 msgctxt "queue.filterAll"
 msgid "All"
 msgstr "全部"
@@ -1187,13 +1323,177 @@ msgctxt "queue.filtersLabel"
 msgid "Queue status filters"
 msgstr "佇列狀態篩選器"
 
+msgctxt "queue.find.allSites"
+msgid "All sites"
+msgstr "所有網站"
+
+msgctxt "queue.find.clear"
+msgid "Clear"
+msgstr "清除"
+
+msgctxt "queue.find.media.all"
+msgid "All types"
+msgstr "所有類型"
+
+msgctxt "queue.find.media.audio"
+msgid "Audio only"
+msgstr "僅音訊"
+
+msgctxt "queue.find.media.subtitles"
+msgid "Subtitles"
+msgstr "字幕"
+
+msgctxt "queue.find.media.video"
+msgid "Video"
+msgstr "影片"
+
+msgctxt "queue.find.mediaLabel"
+msgid "Filter by what it saves"
+msgstr "依儲存內容篩選"
+
+msgctxt "queue.find.noMatches"
+msgid "No downloads match your filters"
+msgstr "沒有符合您篩選條件的下載項目"
+
+msgctxt "queue.find.noMatchesDescription"
+msgid "Try clearing the search or switching back to All."
+msgstr "請嘗試清除搜尋或切換回「所有」。"
+
+msgctxt "queue.find.placeholder"
+msgid "Search title, URL, format…"
+msgstr "搜尋標題、網址、格式…"
+
+msgctxt "queue.find.reset"
+msgid "Reset filters"
+msgstr "重設篩選"
+
+msgctxt "queue.find.siteLabel"
+msgid "Filter by site"
+msgstr "依網站篩選"
+
 msgctxt "queue.globalActionsLabel"
 msgid "All items"
 msgstr "所有項目"
 
-msgctxt "queue.header"
-msgid "Downloads"
-msgstr "下載"
+msgctxt "queue.inspector.added"
+msgid "Added"
+msgstr "已新增"
+
+msgctxt "queue.inspector.copied"
+msgid "Copied"
+msgstr "已複製"
+
+msgctxt "queue.inspector.copyLink"
+msgid "Copy link"
+msgstr "複製連結"
+
+msgctxt "queue.inspector.copyLogs"
+msgid "Copy diagnostic log"
+msgstr "複製診斷日誌"
+
+msgctxt "queue.inspector.details"
+msgid "Details"
+msgstr "詳細資訊"
+
+msgctxt "queue.inspector.emptyDescription"
+msgid "Pick a row to see where it came from, what it is saving and which files it made."
+msgstr "選擇一列以查看其來源、儲存內容以及產生的檔案。"
+
+msgctxt "queue.inspector.emptyTitle"
+msgid "Nothing selected"
+msgstr "未選擇任何項目"
+
+msgctxt "queue.inspector.errorTitle"
+msgid "Couldn't complete transfer"
+msgstr "無法完成傳輸"
+
+msgctxt "queue.inspector.files"
+msgid "Files ({{count}})"
+msgstr "檔案 ({{count}})"
+
+msgctxt "queue.inspector.finished"
+msgid "Finished"
+msgstr "已完成"
+
+msgctxt "queue.inspector.format"
+msgid "Format"
+msgstr "格式"
+
+msgctxt "queue.inspector.inspectLogs"
+msgid "Inspect logs"
+msgstr "檢查日誌"
+
+msgctxt "queue.inspector.label"
+msgid "Download details"
+msgstr "下載詳細資訊"
+
+msgctxt "queue.inspector.logs"
+msgid "Logs"
+msgstr "日誌"
+
+msgctxt "queue.inspector.missing"
+msgid "Missing"
+msgstr "遺失"
+
+msgctxt "queue.inspector.noFiles"
+msgid "No files yet."
+msgstr "尚無檔案。"
+
+msgctxt "queue.inspector.noLogs"
+msgid "Nothing yet. A log covers the run you are in; it is not kept across restarts."
+msgstr "尚無內容。日誌僅涵蓋當前執行階段；重啟後不會保留。"
+
+msgctxt "queue.inspector.notSet"
+msgid "Not set"
+msgstr "未設定"
+
+msgctxt "queue.inspector.off"
+msgid "Off"
+msgstr "關閉"
+
+msgctxt "queue.inspector.openFolder"
+msgid "Open"
+msgstr "開啟"
+
+msgctxt "queue.inspector.progress"
+msgid "Progress"
+msgstr "進度"
+
+msgctxt "queue.inspector.remove"
+msgid "Remove"
+msgstr "移除"
+
+msgctxt "queue.inspector.retryNow"
+msgid "Retry Now"
+msgstr "立即重試"
+
+msgctxt "queue.inspector.savingTo"
+msgid "Saving to"
+msgstr "儲存至"
+
+msgctxt "queue.inspector.source"
+msgid "Source"
+msgstr "來源"
+
+msgctxt "queue.inspector.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "queue.inspector.state"
+msgid "State"
+msgstr "狀態"
+
+msgctxt "queue.inspector.subtitles"
+msgid "Subtitles"
+msgstr "字幕"
+
+msgctxt "queue.inspector.unknown"
+msgid "Unknown"
+msgstr "未知"
+
+msgctxt "queue.inspectorToggle"
+msgid "Show or hide the details panel"
+msgstr "顯示或隱藏詳細資訊面板"
 
 msgctxt "queue.item.audioKept"
 msgid "Sound not removed"
@@ -1215,6 +1515,10 @@ msgctxt "queue.item.openDestinationFolder"
 msgid "Open destination folder"
 msgstr "開啟目的地資料夾"
 
+msgctxt "queue.item.openDestinationFolderShort"
+msgid "Reveal"
+msgstr "顯示"
+
 msgctxt "queue.item.pause"
 msgid "Pause"
 msgstr "暫停"
@@ -1226,6 +1530,10 @@ msgstr "僅等待中"
 msgctxt "queue.item.pullNow"
 msgid "Pull now — skip the queue"
 msgstr "立即下載——略過佇列"
+
+msgctxt "queue.item.pullNowShort"
+msgid "Prioritize"
+msgstr "優先處理"
 
 msgctxt "queue.item.qualityLimited"
 msgid "Limited to {{height}}p"
@@ -1307,6 +1615,10 @@ msgctxt "queue.item.waitingHint"
 msgid "{{site}} is rate-limiting this connection. Creelbox fetches this link's details after {{time}}, so the limit can clear."
 msgstr "{{site}} 正在限制此連線的請求頻率。Creelbox 會在 {{time}} 後擷取此連結的詳細資料，讓限制得以解除。"
 
+msgctxt "queue.item.waitingHintDownload"
+msgid "{{site}} is rate-limiting this connection. Creelbox starts no download from {{site}} before {{time}}, so the limit can clear."
+msgstr "{{site}} 正在限制此連線的速度。Creelbox 在 {{time}} 之前不會從 {{site}} 啟動任何下載，以便解除限制。"
+
 msgctxt "queue.listOffer.dismiss"
 msgid "Dismiss"
 msgstr "關閉"
@@ -1363,6 +1675,10 @@ msgctxt "queue.listOffer.hint"
 msgid "Adds the list as its own row. This video is left out."
 msgstr "將清單當作單獨一列加入。此影片不包含在內。"
 
+msgctxt "queue.pauseAll"
+msgid "Pause All"
+msgstr "全部暫停"
+
 msgctxt "queue.pauseAllTitle"
 msgid "Pause every active download and stop new ones from starting"
 msgstr "暫停所有進行中的下載，並阻止新下載開始"
@@ -1370,6 +1686,38 @@ msgstr "暫停所有進行中的下載，並阻止新下載開始"
 msgctxt "queue.pausedBanner"
 msgid "The queue is paused — waiting items won't start until you resume it"
 msgstr "佇列已暫停——在你繼續佇列前，等待中的項目不會開始"
+
+msgctxt "queue.quickAdd.cancel"
+msgid "Cancel"
+msgstr "取消"
+
+msgctxt "queue.quickAdd.confirm"
+msgid "Add to queue"
+msgstr "加入佇列"
+
+msgctxt "queue.quickAdd.description"
+msgid "Downloads it with the profile in force. The URL screen is where a download is set up in full."
+msgstr "使用當前啟用的設定檔進行下載。網址畫面可供完整設定下載項目。"
+
+msgctxt "queue.quickAdd.placeholder"
+msgid "https://www.youtube.com/watch?v=…"
+msgstr "https://www.youtube.com/watch?v=…"
+
+msgctxt "queue.quickAdd.profileLabel"
+msgid "Downloads with"
+msgstr "下載設定檔"
+
+msgctxt "queue.quickAdd.title"
+msgid "Add a link to the queue"
+msgstr "將連結加入佇列"
+
+msgctxt "queue.quickAdd.urlLabel"
+msgid "Link"
+msgstr "連結"
+
+msgctxt "queue.resumeAll"
+msgid "Resume All"
+msgstr "全部繼續"
 
 msgctxt "queue.resumeAllTitle"
 msgid "Resume paused downloads and let the queue keep going"
@@ -1379,17 +1727,95 @@ msgctxt "queue.resumeQueueAction"
 msgid "Resume queue"
 msgstr "繼續佇列"
 
-msgctxt "queue.selectedActionsLabel"
-msgid "Selected items"
-msgstr "已選項目"
+#. Plural form "other" for zh-Hant: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "queue.retryFailed_other"
+msgid "Retry Failed ({{count}})"
+msgstr "重試失敗項目 ({{count}})"
 
-msgctxt "queue.selectionSummary"
-msgid "{{selected}} selected · {{total}} total"
-msgstr "已選 {{selected}} 個 · 共 {{total}} 個"
+msgctxt "queue.select.all"
+msgid "Select every download shown"
+msgstr "選取所有顯示的下載項目"
+
+msgctxt "queue.select.clear"
+msgid "Clear"
+msgstr "清除"
+
+#. Plural form "other" for zh-Hant: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "queue.select.count_other"
+msgid "{{count}} selected"
+msgstr "已選取 {{count}} 個"
+
+msgctxt "queue.select.row"
+msgid "Select {{title}}"
+msgstr "選取 {{title}}"
+
+msgctxt "queue.sort.addedDesc"
+msgid "Newest first"
+msgstr "最新優先"
+
+msgctxt "queue.sort.label"
+msgid "Sort the queue"
+msgstr "排序佇列"
+
+msgctxt "queue.sort.progressDesc"
+msgid "Progress"
+msgstr "進度"
+
+msgctxt "queue.sort.sizeDesc"
+msgid "Largest size"
+msgstr "檔案大小"
+
+msgctxt "queue.sort.statusAsc"
+msgid "Status"
+msgstr "狀態"
+
+msgctxt "queue.sort.titleAsc"
+msgid "Title A–Z"
+msgstr "標題 A–Z"
+
+msgctxt "queue.statusGroup.active"
+msgid "Active"
+msgstr "執行中"
+
+msgctxt "queue.statusGroup.all"
+msgid "All"
+msgstr "全部"
+
+msgctxt "queue.statusGroup.done"
+msgid "Completed"
+msgstr "已完成"
+
+msgctxt "queue.statusGroup.error"
+msgid "Error"
+msgstr "錯誤"
+
+msgctxt "queue.statusGroup.paused"
+msgid "Paused"
+msgstr "已暫停"
+
+msgctxt "queue.statusStrip.build"
+msgid "Creelbox {{version}}"
+msgstr "Creelbox {{version}}"
+
+msgctxt "queue.statusStrip.profile"
+msgid "Profile: {{name}}"
+msgstr "設定檔：{{name}}"
+
+msgctxt "queue.statusStrip.switchProfile"
+msgid "Change the profile in force: {{name}}"
+msgstr "變更當前啟用的設定檔：{{name}}"
+
+msgctxt "queue.summaryBar"
+msgid "{{active}} active • {{paused}} paused • {{done}} completed • {{error}} errors"
+msgstr "{{active}} 個執行中 • {{paused}} 個已暫停 • {{done}} 個已完成 • {{error}} 個錯誤"
 
 msgctxt "queue.tabLabel"
 msgid "Downloads"
 msgstr "下載"
+
+msgctxt "queue.table.actions"
+msgid "Actions"
+msgstr "動作"
 
 msgctxt "queue.table.added"
 msgid "Added"
@@ -1483,6 +1909,23 @@ msgctxt "queue.tabTip"
 msgid "Downloads live in the Downloads tab now — open it anytime to track progress."
 msgstr "下載項目現在位於「下載」分頁——你可以隨時開啟以追蹤進度。"
 
+#. Plural form "other" for zh-Hant: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "queue.totalCount_other"
+msgid "{{count}} total"
+msgstr "總計 {{count}} 個"
+
+msgctxt "queue.view.cards"
+msgid "Show as cards"
+msgstr "以卡片顯示"
+
+msgctxt "queue.view.label"
+msgid "How downloads are shown"
+msgstr "下載項目顯示方式"
+
+msgctxt "queue.view.table"
+msgid "Show as a table"
+msgstr "以表格顯示"
+
 msgctxt "releaseNotes.continue"
 msgid "Continue"
 msgstr "繼續"
@@ -1554,6 +1997,14 @@ msgstr "請檢查網路連線，然後再試一次。"
 msgctxt "repair.causes.downloadFailed.title"
 msgid "Couldn't download what Creelbox needs"
 msgstr "無法下載 Creelbox 所需的內容"
+
+msgctxt "repair.causes.downloadStalled.body"
+msgid "Your connection to the download server is too slow or keeps dropping. Try again."
+msgstr "您與下載伺服器的連線過慢或持續中斷。請再試一次。"
+
+msgctxt "repair.causes.downloadStalled.title"
+msgid "The download stopped moving"
+msgstr "下載已停止"
 
 msgctxt "repair.causes.extractFailed.body"
 msgid "Try again to download it fresh."
@@ -1662,10 +2113,6 @@ msgstr "設定已停止"
 msgctxt "repair.title"
 msgid "Setup needs your help"
 msgstr "設定需要你的協助"
-
-msgctxt "selectionOrder.editorTitle"
-msgid "How this profile picks"
-msgstr "此設定檔的選擇方式"
 
 msgctxt "selectionOrder.rank.aacFileType.label"
 msgid "AAC audio"
@@ -1858,6 +2305,311 @@ msgstr "為什麼選這個？"
 msgctxt "selectionOrder.whyTitle"
 msgid "Why the profile picked this"
 msgstr "設定檔為什麼選了這個"
+
+msgctxt "settings.appearance.aboutDesc"
+msgid "Version and licence, sharing, and telling us what is wrong."
+msgstr "版本與授權、分享，以及回報問題。"
+
+msgctxt "settings.appearance.language"
+msgid "Language"
+msgstr "語言"
+
+msgctxt "settings.appearance.languageDesc"
+msgid "Creelbox speaks fifty."
+msgstr "Creelbox 支援五十種語言。"
+
+msgctxt "settings.appearance.theme"
+msgid "Theme"
+msgstr "佈景主題"
+
+msgctxt "settings.appearance.themeCycleSub"
+msgid "The rail button cycles the same setting"
+msgstr "側邊欄按鈕可循環切換此設定"
+
+msgctxt "settings.appearance.themeDarkSub"
+msgid "Creelbox dark ink"
+msgstr "Creelbox 深色模式"
+
+msgctxt "settings.appearance.themeDesc"
+msgid "Follow the system, or pick light or dark. The rail button cycles the same setting."
+msgstr "跟隨系統設定，或選擇淺色/深色模式。側邊欄按鈕可循環切換此設定。"
+
+msgctxt "settings.appearance.themeLightSub"
+msgid "Clean mint & white"
+msgstr "簡潔薄荷白"
+
+msgctxt "settings.appearance.themeSystemSub"
+msgid "Follow OS appearance"
+msgstr "跟隨作業系統外觀"
+
+msgctxt "settings.appearance.zoom"
+msgid "Interface size"
+msgstr "介面大小"
+
+msgctxt "settings.appearance.zoomDesc"
+msgid "Scales every screen."
+msgstr "縮放所有畫面。"
+
+msgctxt "settings.autoSaved"
+msgid "Auto-saved"
+msgstr "已自動儲存"
+
+msgctxt "settings.behavior.reportsFootnote"
+msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
+msgstr "將您的日誌與應用程式詳細資訊匯出至「下載」資料夾中的單一檔案，以便附加至 GitHub 問題。您的使用者資料夾名稱會被移除；影片連結與標題則會保留。"
+
+msgctxt "settings.files.resetDefault"
+msgid "Reset default"
+msgstr "重設為預設值"
+
+msgctxt "settings.groups.about"
+msgid "About Creelbox"
+msgstr "關於 Creelbox"
+
+msgctxt "settings.groups.appearance"
+msgid "Appearance"
+msgstr "外觀"
+
+msgctxt "settings.groups.atOnce"
+msgid "At the same time"
+msgstr "同時執行"
+
+msgctxt "settings.groups.connection"
+msgid "Connection"
+msgstr "連線"
+
+msgctxt "settings.groups.cookies"
+msgid "Cookies"
+msgstr "瀏覽器 Cookie"
+
+msgctxt "settings.groups.explore"
+msgid "Explore"
+msgstr "探索"
+
+msgctxt "settings.groups.failures"
+msgid "When something goes wrong"
+msgstr "發生錯誤時"
+
+msgctxt "settings.groups.files"
+msgid "Names and folders"
+msgstr "名稱與資料夾"
+
+msgctxt "settings.groups.media"
+msgid "Media preferences"
+msgstr "媒體偏好設定"
+
+msgctxt "settings.groups.pacing"
+msgid "Pacing"
+msgstr "節奏"
+
+msgctxt "settings.groups.playlists"
+msgid "Playlists"
+msgstr "播放清單"
+
+msgctxt "settings.groups.shortcut"
+msgid "Shortcut"
+msgstr "快速鍵"
+
+msgctxt "settings.groups.speed"
+msgid "Speed"
+msgstr "速度"
+
+msgctxt "settings.groups.whileRunning"
+msgid "While it runs"
+msgstr "執行期間"
+
+msgctxt "settings.nav.about"
+msgid "About"
+msgstr "關於"
+
+msgctxt "settings.nav.appearance"
+msgid "Appearance"
+msgstr "外觀"
+
+msgctxt "settings.nav.behavior"
+msgid "Behaviour"
+msgstr "行為"
+
+msgctxt "settings.nav.cookies"
+msgid "Cookies"
+msgstr "瀏覽器 Cookie"
+
+msgctxt "settings.nav.downloads"
+msgid "Downloads"
+msgstr "下載"
+
+msgctxt "settings.nav.explore"
+msgid "Explore"
+msgstr "探索"
+
+msgctxt "settings.nav.files"
+msgid "Files and folders"
+msgstr "檔案與資料夾"
+
+msgctxt "settings.nav.heading"
+msgid "Settings"
+msgstr "設定"
+
+msgctxt "settings.nav.label"
+msgid "Settings sections"
+msgstr "設定區段"
+
+msgctxt "settings.nav.network"
+msgid "Network"
+msgstr "網路"
+
+msgctxt "settings.nav.playlists"
+msgid "Playlists"
+msgstr "播放清單"
+
+msgctxt "settings.nav.profiles"
+msgid "Profiles"
+msgstr "設定檔"
+
+msgctxt "settings.navGroup.browser"
+msgid "Browser & Auth"
+msgstr "瀏覽器與驗證"
+
+msgctxt "settings.navGroup.engine"
+msgid "Engine & Network"
+msgstr "引擎與網路"
+
+msgctxt "settings.navGroup.general"
+msgid "General"
+msgstr "一般"
+
+msgctxt "settings.navGroup.system"
+msgid "System"
+msgstr "系統"
+
+msgctxt "settings.navPill.all"
+msgid "All"
+msgstr "全部"
+
+msgctxt "settings.navPill.hidden"
+msgid "Hidden"
+msgstr "隱藏"
+
+msgctxt "settings.navPill.off"
+msgid "Off"
+msgstr "關閉"
+
+msgctxt "settings.network.pacingValuesSub"
+msgid "Values are in seconds"
+msgstr "數值單位為秒"
+
+msgctxt "settings.savedFlash"
+msgid "Saved ✓"
+msgstr "已儲存 ✓"
+
+msgctxt "settings.search.clear"
+msgid "Clear"
+msgstr "清除"
+
+msgctxt "settings.search.empty"
+msgid "Nothing in settings matches “{{query}}”."
+msgstr "設定中沒有符合「{{query}}」的項目。"
+
+msgctxt "settings.search.placeholder"
+msgid "Search settings… (Ctrl+F)"
+msgstr "搜尋設定… (Ctrl+F)"
+
+#. Plural form "other" for zh-Hant: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "settings.search.resultsCount_other"
+msgid "Matched {{count}} sections — edit directly below."
+msgstr "符合 {{count}} 個區段 — 請在下方直接編輯。"
+
+msgctxt "settings.search.resultsHeading"
+msgid "Search results for “{{query}}”"
+msgstr "「{{query}}」的搜尋結果"
+
+msgctxt "settings.sections.about.lede"
+msgid "What this is, and how to tell us something about it."
+msgstr "關於本軟體，以及如何回報問題。"
+
+msgctxt "settings.sections.about.title"
+msgid "About"
+msgstr "關於"
+
+msgctxt "settings.sections.appearance.lede"
+msgid "How the window looks and what language it speaks."
+msgstr "視窗外觀與顯示語言。"
+
+msgctxt "settings.sections.appearance.title"
+msgid "Appearance"
+msgstr "外觀"
+
+msgctxt "settings.sections.behavior.lede"
+msgid "What the app does while it runs, and what it leaves behind."
+msgstr "應用程式執行期間的行為，以及留下的檔案。"
+
+msgctxt "settings.sections.behavior.title"
+msgid "Behaviour"
+msgstr "行為"
+
+msgctxt "settings.sections.cookies.lede"
+msgid "How Creelbox proves to a site that you are signed in."
+msgstr "Creelbox 如何向網站證明您已登入。"
+
+msgctxt "settings.sections.cookies.title"
+msgid "Cookies"
+msgstr "Cookie 設定"
+
+msgctxt "settings.sections.downloads.lede"
+msgid "How many things run at once, and what happens when one fails."
+msgstr "同時執行的下載數量，以及失敗時的處理方式。"
+
+msgctxt "settings.sections.downloads.title"
+msgid "Downloads"
+msgstr "下載"
+
+msgctxt "settings.sections.explore.lede"
+msgid "The browser built into Creelbox, and the sign-in it keeps."
+msgstr "Creelbox 內建的瀏覽器及其登入狀態。"
+
+msgctxt "settings.sections.explore.title"
+msgid "Explore"
+msgstr "探索"
+
+msgctxt "settings.sections.files.lede"
+msgid "What a finished download is called and where it lands."
+msgstr "已完成下載的檔案命名方式與儲存位置。"
+
+msgctxt "settings.sections.files.title"
+msgid "Files and folders"
+msgstr "檔案與資料夾"
+
+msgctxt "settings.sections.network.lede"
+msgid "How requests leave this machine, and how fast they go out."
+msgstr "請求離開本機的方式與速度。"
+
+msgctxt "settings.sections.network.title"
+msgid "Network"
+msgstr "網路"
+
+msgctxt "settings.sections.playlists.lede"
+msgid "How much of a long list Creelbox looks at before you choose."
+msgstr "在您選擇之前，Creelbox 會預覽播放清單的長度。"
+
+msgctxt "settings.sections.playlists.title"
+msgid "Playlists"
+msgstr "播放清單"
+
+msgctxt "settings.sections.profiles.lede"
+msgid "Which track and which picture Creelbox reaches for first."
+msgstr "Creelbox 優先選取的音軌與畫質。"
+
+msgctxt "settings.sections.profiles.title"
+msgid "Profiles"
+msgstr "設定檔"
+
+msgctxt "settings.stepper.decrease"
+msgid "Fewer: {{label}}"
+msgstr "減少：{{label}}"
+
+msgctxt "settings.stepper.increase"
+msgid "More: {{label}}"
+msgstr "增加：{{label}}"
 
 msgctxt "share.copied"
 msgid "Copied!"
@@ -2056,6 +2808,10 @@ msgctxt "status.retryingTransfer"
 msgid "Connection stalled, retrying ({{attempt}}/{{total}})…"
 msgstr "連線停滯，正在重試（{{attempt}}/{{total}}）…"
 
+msgctxt "status.retryingWithoutSignIn"
+msgid "Trying again without your Explore sign-in…"
+msgstr "正在嘗試不使用您的探索登入狀態重新下載…"
+
 msgctxt "status.signingInWithExplore"
 msgid "Signing in with your Explore account…"
 msgstr "正在使用你在「探索」中的帳戶登入…"
@@ -2149,6 +2905,22 @@ msgctxt "tray.tooltip"
 msgid "Creelbox"
 msgstr "Creelbox"
 
+msgctxt "update.availablePill"
+msgid "v{{version}} ready"
+msgstr "v{{version}} 已就緒"
+
+msgctxt "update.checkFailed"
+msgid "Could not check for updates"
+msgstr "無法檢查更新"
+
+msgctxt "update.checkForUpdates"
+msgid "Check for updates"
+msgstr "檢查更新"
+
+msgctxt "update.checking"
+msgid "Checking…"
+msgstr "檢查中…"
+
 msgctxt "update.copied"
 msgid "Copied command to clipboard"
 msgstr "已將指令複製到剪貼簿"
@@ -2172,6 +2944,10 @@ msgstr "下載 DMG ↗"
 msgctxt "update.downloading"
 msgid "Downloading…"
 msgstr "正在下載…"
+
+msgctxt "update.downloadingPercent"
+msgid "Downloading {{percent}}%"
+msgstr "下載中 {{percent}}%"
 
 msgctxt "update.install"
 msgid "Install & Restart"
@@ -2213,6 +2989,10 @@ msgctxt "update.upgrading"
 msgid "Upgrading…"
 msgstr "正在升級…"
 
+msgctxt "update.upToDate"
+msgid "Up to date"
+msgstr "已是最新版本"
+
 #. Plural form "other" for zh-Hant: used for counts like 0, 1, 2, 3, 4, 5.
 msgctxt "videoCard.chapters_other"
 msgid "{{count}} chapters"
@@ -2223,12 +3003,12 @@ msgid "Loading…"
 msgstr "載入中…"
 
 msgctxt "videoCodec.auto"
-msgid "Auto"
-msgstr "自動"
+msgid "Auto (AV1 first)"
+msgstr "自動 (優先 AV1)"
 
 msgctxt "videoCodec.description"
-msgid "Which codec to take first among streams of the same height. Auto keeps yt-dlp's own order, which favours AV1, the smallest; H.264 plays on older TVs and phones."
-msgstr "在高度相同的串流中，優先採用哪種編解碼器。自動會沿用 yt-dlp 自身的順序，該順序偏好體積最小的 AV1；H.264 可在較舊的電視和手機上播放。"
+msgid "Which codec to take first among streams of the same height. Auto keeps Creelbox's order: AV1 first, the smallest files, then VP9; H.264 plays on older TVs and phones."
+msgstr "在高度相同的串流中，優先採用的編解碼器。自動模式會沿用 Creelbox 的順序：優先 AV1（體積最小），接著是 VP9；H.264 可在較舊的電視和手機上播放。"
 
 msgctxt "videoCodec.h264"
 msgid "H.264 first"
@@ -2246,43 +3026,94 @@ msgctxt "videoCodec.vp9"
 msgid "VP9 first"
 msgstr "優先 VP9"
 
-msgctxt "wizard.bulk.acceptedCount"
-msgid "Ready"
-msgstr "就緒"
+msgctxt "wizard.blueprint.batchFootnote"
+msgid "Each video resolves your chosen tier independently"
+msgstr "每部影片會獨立解析您選擇的層級"
 
-msgctxt "wizard.bulk.description"
-msgid "Paste video, playlist, channel, search, or audio URLs. Creelbox will clean duplicates before queueing."
-msgstr "貼上影片、播放清單、頻道、搜尋或音訊 URL。Creelbox 會先清除重複項目，再加入佇列。"
+msgctxt "wizard.blueprint.collagePill"
+msgid "{{selected}} / {{total}} videos"
+msgstr "{{selected}} / {{total}} 部影片"
 
-msgctxt "wizard.bulk.emptyPreview"
-msgid "Paste one or more URLs to preview the batch."
-msgstr "貼上一個或多個 URL 以預覽批次。"
+msgctxt "wizard.blueprint.downloadNow"
+msgid "Download Now"
+msgstr "立即下載"
 
-msgctxt "wizard.bulk.ignoredCount"
-msgid "Ignored"
-msgstr "已忽略"
+msgctxt "wizard.blueprint.items"
+msgid "Items"
+msgstr "項目"
 
-msgctxt "wizard.bulk.needsAtLeastOne"
-msgid "Add at least one supported URL to continue."
-msgstr "請加入至少一個支援的 URL 才能繼續。"
+msgctxt "wizard.blueprint.itemsCount"
+msgid "{{selected}} of {{total}} videos"
+msgstr "{{selected}} / {{total}} 部影片"
 
-msgctxt "wizard.bulk.reject.duplicate"
-msgid "Duplicate"
-msgstr "重複"
+msgctxt "wizard.blueprint.loadedCount"
+msgid "Playlist ({{count}} loaded)"
+msgstr "播放清單 (已載入 {{count}} 個)"
 
-msgctxt "wizard.bulk.textareaLabel"
-msgid "URL list"
-msgstr "URL 清單"
+msgctxt "wizard.blueprint.mixedProfiles"
+msgid "Mixed profiles ({{count}})"
+msgstr "混合設定檔 ({{count}})"
 
-msgctxt "wizard.bulk.textareaPlaceholder"
-msgid ""
-"https://example.com/video-1\n"
-"https://example.com/video-2\n"
-"https://example.com/video-3"
-msgstr ""
-"https://video.example/one\n"
-"https://video.example/two\n"
-"https://video.example/three"
+msgctxt "wizard.blueprint.none"
+msgid "None"
+msgstr "無"
+
+msgctxt "wizard.blueprint.noneSelected"
+msgid "None selected"
+msgstr "未選擇任何項目"
+
+msgctxt "wizard.blueprint.off"
+msgid "Off"
+msgstr "關閉"
+
+msgctxt "wizard.blueprint.perItem"
+msgid "Per item"
+msgstr "個別項目"
+
+msgctxt "wizard.blueprint.perProfileFolders"
+msgid "Each profile's folder"
+msgstr "各設定檔資料夾"
+
+msgctxt "wizard.blueprint.pillWithSize"
+msgid "Blueprint · {{size}}"
+msgstr "藍圖 · {{size}}"
+
+msgctxt "wizard.blueprint.probedReady"
+msgid "Probed & ready"
+msgstr "已探測並就緒"
+
+#. Plural form "other" for zh-Hant: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.blueprint.queueNowCount_other"
+msgid "Queue {{count}} Items Now"
+msgstr "立即將 {{count}} 個項目加入佇列"
+
+msgctxt "wizard.blueprint.sbChapters"
+msgid "Chapters"
+msgstr "章節"
+
+msgctxt "wizard.blueprint.sbRemove"
+msgid "Remove"
+msgstr "移除"
+
+msgctxt "wizard.blueprint.sbWithCount"
+msgid "{{mode}} ({{count}})"
+msgstr "{{mode}} ({{count}})"
+
+msgctxt "wizard.blueprint.singleFootnote"
+msgid "Uses your chosen format and save options"
+msgstr "使用您選擇的格式與儲存選項"
+
+msgctxt "wizard.blueprint.singleItem"
+msgid "1 video"
+msgstr "1 部影片"
+
+msgctxt "wizard.blueprint.singleTag"
+msgid "Single"
+msgstr "單一"
+
+msgctxt "wizard.blueprint.trigger"
+msgid "Blueprint"
+msgstr "藍圖"
 
 msgctxt "wizard.bulk.title"
 msgid "Bulk URLs"
@@ -2347,10 +3178,6 @@ msgctxt "wizard.confirm.labelVideo"
 msgid "Video"
 msgstr "影片"
 
-msgctxt "wizard.confirm.landIn"
-msgid "Your file will land in"
-msgstr "你的檔案將儲存至"
-
 #. Plural form "other" for zh-Hant: used for counts like 0, 1, 2, 3, 4, 5.
 msgctxt "wizard.confirm.landInMultiProfile_other"
 msgid "They'll land in the {{count}} destinations below"
@@ -2369,13 +3196,10 @@ msgctxt "wizard.confirm.profileBreakdownHeading"
 msgid "Profiles in this batch"
 msgstr "此批次中的設定檔"
 
-msgctxt "wizard.confirm.pullIt"
-msgid "Pull it! ↓"
-msgstr "下載吧！↓"
-
-msgctxt "wizard.confirm.pullItTooltip"
-msgid "Skips the queue — starts now, runs alongside other active downloads"
-msgstr "略過佇列——立即開始，與其他進行中的下載同時執行"
+#. Plural form "other" for zh-Hant: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.confirm.queueCountButton_other"
+msgid "Queue {{count}} Items"
+msgstr "將 {{count}} 個項目加入佇列"
 
 msgctxt "wizard.confirm.readyHeadline"
 msgid "Ready to pull it in!"
@@ -2433,6 +3257,10 @@ msgctxt "wizard.folder.pictures"
 msgid "Pictures"
 msgstr "圖片"
 
+msgctxt "wizard.folder.subfolder.hint"
+msgid "Keeps playlists and batches cleanly organized"
+msgstr "保持播放清單與批次下載整潔有序"
+
 msgctxt "wizard.folder.subfolder.invalid"
 msgid "Folder name has invalid characters"
 msgstr "資料夾名稱含有無效字元"
@@ -2448,6 +3276,14 @@ msgstr "儲存到子資料夾"
 msgctxt "wizard.folder.videos"
 msgid "Movies"
 msgstr "影片"
+
+msgctxt "wizard.footer.skipToSave"
+msgid "Skip to Save & Queue"
+msgstr "跳至儲存與佇列"
+
+msgctxt "wizard.footer.stepProgress"
+msgid "Step {{current}} of {{total}}"
+msgstr "步驟 {{current}} / {{total}}"
 
 msgctxt "wizard.formats.audio"
 msgid "Audio"
@@ -2493,6 +3329,14 @@ msgstr "探查受到限制"
 msgctxt "wizard.formats.botWall.retryCta"
 msgid "Retry"
 msgstr "重試"
+
+msgctxt "wizard.formats.codecFilter.all"
+msgid "All"
+msgstr "全部"
+
+msgctxt "wizard.formats.codecFilter.label"
+msgid "Show one codec"
+msgstr "顯示單一編解碼器"
 
 msgctxt "wizard.formats.convert.bitrate"
 msgid "Bitrate"
@@ -2930,25 +3774,53 @@ msgctxt "wizard.formats.savesAs.reset"
 msgid "WebM can't hold {{codec}}, so the file type went back to Auto."
 msgstr "WebM 無法容納 {{codec}}，因此檔案類型已改回自動。"
 
-msgctxt "wizard.formats.savesAs.value"
-msgid "Saves as .{{ext}}"
-msgstr "將儲存為 .{{ext}}"
-
 msgctxt "wizard.formats.sizeUnknown"
 msgid "Size unknown"
 msgstr "大小未知"
 
-msgctxt "wizard.formats.skipToConfirm"
-msgid "Skip to confirm"
-msgstr "跳至確認"
-
-msgctxt "wizard.formats.skipToConfirmTooltip"
-msgid "Uses your saved preferences for all remaining steps. To change a setting, continue step by step instead — your choice will be saved for next time."
-msgstr "將已儲存的偏好套用至所有剩餘步驟。若要變更設定，請改為逐步繼續——你的選擇會儲存供下次使用。"
-
 msgctxt "wizard.formats.sniffing"
 msgid "Sniffing out the best formats for you…"
 msgstr "正在為你尋找最佳格式…"
+
+msgctxt "wizard.formats.table.bitrate"
+msgid "Bitrate"
+msgstr "位元率"
+
+msgctxt "wizard.formats.table.choose"
+msgid "Choose a stream"
+msgstr "選擇串流"
+
+msgctxt "wizard.formats.table.codec"
+msgid "Codec"
+msgstr "編解碼器"
+
+msgctxt "wizard.formats.table.details"
+msgid "Details"
+msgstr "詳細資訊"
+
+msgctxt "wizard.formats.table.fps"
+msgid "FPS"
+msgstr "FPS"
+
+msgctxt "wizard.formats.table.notes"
+msgid "Notes"
+msgstr "備註"
+
+msgctxt "wizard.formats.table.quality"
+msgid "Quality"
+msgstr "品質"
+
+msgctxt "wizard.formats.table.range"
+msgid "Range"
+msgstr "範圍"
+
+msgctxt "wizard.formats.table.resolution"
+msgid "Resolution"
+msgstr "解析度"
+
+msgctxt "wizard.formats.table.size"
+msgid "Size"
+msgstr "大小"
 
 msgctxt "wizard.formats.total"
 msgid "Total"
@@ -2961,6 +3833,14 @@ msgstr "影片"
 msgctxt "wizard.formats.withAudio"
 msgid "with audio"
 msgstr "含音訊"
+
+msgctxt "wizard.header.backToExplore"
+msgid "Explore"
+msgstr "探索"
+
+msgctxt "wizard.header.backToUrlDeck"
+msgid "URL Deck"
+msgstr "網址面板"
 
 msgctxt "wizard.listPrompt.backgroundHint"
 msgid "With {{profileName}}. If it has more than {{count}} videos, Downloads asks how many."
@@ -3077,6 +3957,14 @@ msgstr "僅設定你開啟的影片。不會載入清單。"
 msgctxt "wizard.listPrompt.withProfile"
 msgid "With {{profileName}}"
 msgstr "使用 {{profileName}}"
+
+msgctxt "wizard.options.outputTitle"
+msgid "Output & Metadata Options"
+msgstr "輸出與中繼資料選項"
+
+msgctxt "wizard.options.sponsorBlockTitle"
+msgid "SponsorBlock Filtering"
+msgstr "SponsorBlock 篩選"
 
 msgctxt "wizard.output.embedChapters.description"
 msgid "Chapter markers navigable in any modern player."
@@ -3316,20 +4204,18 @@ msgctxt "wizard.playlist.headingGeneric"
 msgid "Videos to download"
 msgstr "要下載的影片"
 
+msgctxt "wizard.playlist.inlineBatchDefault"
+msgid "Batch default"
+msgstr "批次預設值"
+
+msgctxt "wizard.playlist.inlineProfilesToggle"
+msgid "Inline per-item profiles"
+msgstr "啟用個別項目設定檔"
+
 #. Plural form "other" for zh-Hant: used for counts like 0, 1, 2, 3, 4, 5.
 msgctxt "wizard.playlist.itemCount_other"
 msgid "{{count}} videos"
 msgstr "{{count}} 部影片"
-
-#. Plural form "other" for zh-Hant: used for counts like 0, 1, 2, 3, 4, 5.
-msgctxt "wizard.playlist.itemCountAudio_other"
-msgid "{{count}} tracks"
-msgstr "{{count}} 個音軌"
-
-#. Plural form "other" for zh-Hant: used for counts like 0, 1, 2, 3, 4, 5.
-msgctxt "wizard.playlist.itemCountBulk_other"
-msgid "{{count}} URLs"
-msgstr "{{count}} 個 URL"
 
 msgctxt "wizard.playlist.loadingItems"
 msgid "Fetching playlist…"
@@ -3393,6 +4279,10 @@ msgctxt "wizard.playlist.rangeApply"
 msgid "Apply range"
 msgstr "套用範圍"
 
+msgctxt "wizard.playlist.rangeApplyShort"
+msgid "Apply"
+msgstr "套用"
+
 msgctxt "wizard.playlist.rangeFrom"
 msgid "From"
 msgstr "從"
@@ -3415,14 +4305,33 @@ msgctxt "wizard.playlist.restore"
 msgid "Restore"
 msgstr "還原"
 
+msgctxt "wizard.playlist.rowSelectionTip"
+msgid "Tip: Click any row to toggle selection"
+msgstr "提示：點擊任一列以切換選取狀態"
+
+msgctxt "wizard.playlist.searchClear"
+msgid "Clear search"
+msgstr "清除搜尋"
+
+msgctxt "wizard.playlist.searchEmptyDesc"
+msgid "Try another keyword or clear the filter to show all loaded items."
+msgstr "請嘗試其他關鍵字或清除篩選以顯示所有已載入的項目。"
+
+msgctxt "wizard.playlist.searchEmptyTitle"
+msgid "No matching items"
+msgstr "沒有符合的項目"
+
+msgctxt "wizard.playlist.searchPlaceholder"
+msgid "Filter playlist tracks by song, artist, or URL…"
+msgstr "依歌曲、演出者或網址篩選播放清單曲目…"
+
 msgctxt "wizard.playlist.selectAll"
 msgid "Select all"
 msgstr "全選"
 
-#. Plural form "other" for zh-Hant: used for counts like 0, 1, 2, 3, 4, 5.
-msgctxt "wizard.playlist.selectedCount_other"
-msgid "{{count}} selected"
-msgstr "已選 {{count}} 個"
+msgctxt "wizard.playlist.selectedTotalTag"
+msgid "{{selected}} of {{total}} selected"
+msgstr "{{selected}} / {{total}} 已選取"
 
 msgctxt "wizard.playlist.selectNone"
 msgid "Select none"
@@ -3431,6 +4340,10 @@ msgstr "全不選"
 msgctxt "wizard.playlist.sortApi"
 msgid "Playlist order"
 msgstr "播放清單順序"
+
+msgctxt "wizard.playlist.sortDurationAsc"
+msgid "Shortest"
+msgstr "最短"
 
 msgctxt "wizard.playlist.sortFetchingDates"
 msgid "Fetching upload dates…"
@@ -3493,6 +4406,10 @@ msgctxt "wizard.playlistPresets.itemCount_other"
 msgid "{{count}} items"
 msgstr "{{count}} 個項目"
 
+msgctxt "wizard.playlistPresets.selectedCount"
+msgid "{{count}} selected"
+msgstr "已選取 {{count}} 個"
+
 msgctxt "wizard.playlistPresets.subhead"
 msgid "Each video resolves the chosen tier independently — heterogeneous playlists work without surprises."
 msgstr "每部影片會獨立解析所選層級——混合格式的播放清單也能如預期運作。"
@@ -3550,10 +4467,6 @@ msgstr "變更全域設定"
 msgctxt "wizard.profileEditor.action.chooseFolder"
 msgid "Choose destination folder"
 msgstr "選擇目的地資料夾"
-
-msgctxt "wizard.profileEditor.action.chooseIcon"
-msgid "Choose profile icon"
-msgstr "選擇設定檔圖示"
 
 msgctxt "wizard.profileEditor.action.removeLanguage"
 msgid "Remove {{code}}"
@@ -3683,6 +4596,10 @@ msgctxt "wizard.profileEditor.dialogTitle"
 msgid "Download Profile"
 msgstr "下載設定檔"
 
+msgctxt "wizard.profileEditor.dialogTitleNamed"
+msgid "Edit profile — {{profileName}}"
+msgstr "編輯設定檔 — {{profileName}}"
+
 msgctxt "wizard.profileEditor.error.changeGlobalDestination"
 msgid "Could not change global destination."
 msgstr "無法變更全域目的地。"
@@ -3719,10 +4636,6 @@ msgctxt "wizard.profileEditor.field.languages"
 msgid "Languages"
 msgstr "語言"
 
-msgctxt "wizard.profileEditor.field.name"
-msgid "Profile name"
-msgstr "設定檔名稱"
-
 msgctxt "wizard.profileEditor.field.nameAndIcon"
 msgid "Profile name and icon"
 msgstr "設定檔名稱與圖示"
@@ -3734,6 +4647,14 @@ msgstr "原生音訊"
 msgctxt "wizard.profileEditor.field.overridePath"
 msgid "Profile override path"
 msgstr "設定檔覆寫路徑"
+
+msgctxt "wizard.profileEditor.field.pinToUrl"
+msgid "Pin to URL quick profiles"
+msgstr "釘選至網址快速設定檔"
+
+msgctxt "wizard.profileEditor.field.pinToUrlHint"
+msgid "Show in the 1-click switch bar on the URL screen (max {{count}})"
+msgstr "顯示在網址畫面的 1 鍵切換列中 (最多 {{count}} 個)"
 
 msgctxt "wizard.profileEditor.field.quality"
 msgid "Quality"
@@ -3783,6 +4704,10 @@ msgctxt "wizard.profileEditor.goal.smartTv.tag"
 msgid "MP4 · H.264"
 msgstr "MP4 · H.264"
 
+msgctxt "wizard.profileEditor.howProfilePicks"
+msgid "How this profile picks"
+msgstr "此設定檔的選取方式"
+
 msgctxt "wizard.profileEditor.icon.archive"
 msgid "Archive"
 msgstr "封存"
@@ -3822,6 +4747,10 @@ msgstr "播客"
 msgctxt "wizard.profileEditor.icon.video"
 msgid "Video"
 msgstr "影片"
+
+msgctxt "wizard.profileEditor.iconSelected"
+msgid "Icon: {{label}}"
+msgstr "圖示：{{label}}"
 
 msgctxt "wizard.profileEditor.mediaMode.audioOnly.description"
 msgid "Music or podcasts"
@@ -3871,14 +4800,6 @@ msgctxt "wizard.profileEditor.note.subtitlesOnly"
 msgid "This profile queues subtitle files only. Video, audio, SponsorBlock, and media conversion are skipped."
 msgstr "此設定檔只會將字幕檔案加入佇列。影片、音訊、SponsorBlock 與媒體轉換皆會略過。"
 
-msgctxt "wizard.profileEditor.panel.advanced.description"
-msgid "Profiles inherit the global destination unless you set a profile override."
-msgstr "設定檔會沿用全域目的地，除非你設定設定檔覆寫。"
-
-msgctxt "wizard.profileEditor.panel.advanced.title"
-msgid "Advanced options"
-msgstr "進階選項"
-
 msgctxt "wizard.profileEditor.panel.downloadType.description"
 msgid "Choose the primary way you want to download."
 msgstr "選擇主要的下載方式。"
@@ -3886,6 +4807,14 @@ msgstr "選擇主要的下載方式。"
 msgctxt "wizard.profileEditor.panel.downloadType.title"
 msgid "Download type"
 msgstr "下載類型"
+
+msgctxt "wizard.profileEditor.panel.extras.description"
+msgid "The extra files this profile writes, and the parts it skips."
+msgstr "此設定檔寫入的額外檔案，以及略過的內容。"
+
+msgctxt "wizard.profileEditor.panel.extras.title"
+msgid "Extras"
+msgstr "額外內容"
 
 msgctxt "wizard.profileEditor.panel.identity.description"
 msgid "Name and icon shown in Quick Download, Bulk URLs, and profile lists."
@@ -3903,6 +4832,14 @@ msgstr "已啟用 {{count}} 項"
 msgctxt "wizard.profileEditor.panel.output.title"
 msgid "Output options"
 msgstr "輸出選項"
+
+msgctxt "wizard.profileEditor.panel.saving.description"
+msgid "Where this profile saves, and the name each file takes."
+msgstr "此設定檔的儲存位置，以及每個檔案的命名方式。"
+
+msgctxt "wizard.profileEditor.panel.saving.title"
+msgid "Where it saves"
+msgstr "儲存位置"
 
 msgctxt "wizard.profileEditor.panel.sponsorBlock.title"
 msgid "SponsorBlock"
@@ -3956,6 +4893,34 @@ msgctxt "wizard.profileEditor.subtitleSource.manualOnly"
 msgid "Manual only"
 msgstr "僅手動"
 
+msgctxt "wizard.profileEditor.tabBadge.audio"
+msgid "Audio"
+msgstr "音訊"
+
+msgctxt "wizard.profileEditor.tabBadge.best"
+msgid "Best"
+msgstr "最佳"
+
+msgctxt "wizard.profileEditor.tabBadge.subtitles"
+msgid "Subs"
+msgstr "字幕"
+
+msgctxt "wizard.profileEditor.tabs.basics"
+msgid "Basics & Media"
+msgstr "基礎與媒體"
+
+msgctxt "wizard.profileEditor.tabs.extras"
+msgid "Extras & SB"
+msgstr "額外內容與 SB"
+
+msgctxt "wizard.profileEditor.tabs.save"
+msgid "Where it saves"
+msgstr "儲存位置"
+
+msgctxt "wizard.profileEditor.tabs.subtitles"
+msgid "Subtitles"
+msgstr "字幕"
+
 msgctxt "wizard.profileSwitchRow.helpAria"
 msgid "{{label}} help"
 msgstr "{{label}} 說明"
@@ -3983,14 +4948,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.areas.subtitles"
 msgid "subtitles"
 msgstr "字幕"
-
-msgctxt "wizard.review.callout.body"
-msgid "Subtitles, SponsorBlock, extras like the thumbnail, folder and file name used to be separate steps. Click a row to change it."
-msgstr "字幕、SponsorBlock、縮圖等額外項目、資料夾和檔名以前是個別的步驟。點選某一列即可變更。"
-
-msgctxt "wizard.review.callout.title"
-msgid "All the other settings are on this page now"
-msgstr "其他所有設定現在都在這個頁面"
 
 msgctxt "wizard.review.changed"
 msgid "Changed from {{profile}}: {{areas}}. Applies to this download only."
@@ -4039,10 +4996,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.rows.subtitles"
 msgid "Subtitles"
 msgstr "字幕"
-
-msgctxt "wizard.review.rowsHeading"
-msgid "Everything else"
-msgstr "其他設定"
 
 msgctxt "wizard.review.save.action"
 msgid "Save profile"
@@ -4180,9 +5133,17 @@ msgctxt "wizard.steps.folder"
 msgid "Save"
 msgstr "儲存"
 
+msgctxt "wizard.steps.formatAndQuality"
+msgid "Format & Quality"
+msgstr "格式與品質"
+
 msgctxt "wizard.steps.formats"
 msgid "Format"
 msgstr "格式"
+
+msgctxt "wizard.steps.options"
+msgid "SponsorBlock & Output"
+msgstr "SponsorBlock 與輸出"
 
 msgctxt "wizard.steps.output"
 msgid "Output"
@@ -4208,6 +5169,10 @@ msgctxt "wizard.steps.review"
 msgid "Review"
 msgstr "檢視"
 
+msgctxt "wizard.steps.saveAndQueue"
+msgid "Save & Queue"
+msgstr "儲存與佇列"
+
 msgctxt "wizard.steps.sponsorblock"
 msgid "SponsorBlock"
 msgstr "SponsorBlock"
@@ -4219,6 +5184,10 @@ msgstr "字幕"
 msgctxt "wizard.steps.url"
 msgid "URL"
 msgstr "URL"
+
+msgctxt "wizard.stepsNav"
+msgid "Download steps"
+msgstr "下載步驟"
 
 msgctxt "wizard.subtitles.autoAssNote"
 msgid "Auto-captions will be saved as SRT instead of ASS — for YouTube videos they're cleaned of rolling-cue duplication, which our ASS converter can't replicate yet."
@@ -4288,13 +5257,53 @@ msgctxt "wizard.subtitles.sectionManual"
 msgid "Manual"
 msgstr "手動"
 
+msgctxt "wizard.summary.estimated"
+msgid "Estimated"
+msgstr "預估"
+
+msgctxt "wizard.summary.extras"
+msgid "Extras"
+msgstr "額外內容"
+
+msgctxt "wizard.summary.format"
+msgid "Format"
+msgstr "格式"
+
+msgctxt "wizard.summary.label"
+msgid "What this download will do"
+msgstr "此下載項目的動作"
+
+msgctxt "wizard.summary.notSet"
+msgid "Not set"
+msgstr "未設定"
+
+msgctxt "wizard.summary.savingTo"
+msgid "Saving to"
+msgstr "儲存至"
+
+msgctxt "wizard.summary.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "wizard.summary.subtitles"
+msgid "Subtitles"
+msgstr "字幕"
+
+msgctxt "wizard.summary.unknownSize"
+msgid "Not known"
+msgstr "未知"
+
+msgctxt "wizard.summary.untitled"
+msgid "Not probed yet"
+msgstr "尚未探測"
+
 msgctxt "wizard.tabsNavAria"
 msgid "Download profile navigation"
 msgstr "下載設定檔導覽"
 
-msgctxt "wizard.url.advanced"
-msgid "Advanced"
-msgstr "進階"
+msgctxt "wizard.title"
+msgid "Interactive Download"
+msgstr "互動式下載"
 
 msgctxt "wizard.url.autoRemoveCompleted.description"
 msgid "Takes a download off the Downloads list a few seconds after it finishes. The files stay in your folder; failed and cancelled downloads stay in the list."
@@ -4315,14 +5324,6 @@ msgstr "重試失敗的下載"
 msgctxt "wizard.url.autoRetry.unit"
 msgid "times"
 msgstr "次"
-
-msgctxt "wizard.url.bulkButton"
-msgid "Bulk URLs"
-msgstr "批次 URL"
-
-msgctxt "wizard.url.bulkTooltip"
-msgid "Add and queue multiple URLs."
-msgstr "新增多個 URL 並排入佇列。"
 
 msgctxt "wizard.url.clearAria"
 msgid "Clear URL"
@@ -4348,10 +5349,6 @@ msgctxt "wizard.url.clipboard.readFailed"
 msgid "Couldn't read the clipboard — paste the link into the field instead"
 msgstr "無法讀取剪貼簿——請改為將連結貼到欄位中"
 
-msgctxt "wizard.url.clipboard.replacedLink"
-msgid "Replaced with copied link"
-msgstr "已替換為複製的連結"
-
 msgctxt "wizard.url.clipboard.toggle"
 msgid "Watch clipboard"
 msgstr "監看剪貼簿"
@@ -4359,10 +5356,6 @@ msgstr "監看剪貼簿"
 msgctxt "wizard.url.clipboard.toggleDescription"
 msgid "Auto-fill the URL field when you copy a video link."
 msgstr "複製影片連結時自動填入 URL 欄位。"
-
-msgctxt "wizard.url.clipboard.undo"
-msgid "Undo"
-msgstr "復原"
 
 msgctxt "wizard.url.closeToTray.toggle"
 msgid "Hide to tray on close"
@@ -4428,10 +5421,6 @@ msgctxt "wizard.url.cookies.enabledButNoFile"
 msgid "Pick a file to use cookies"
 msgstr "選擇要使用 Cookie 的檔案"
 
-msgctxt "wizard.url.cookies.exploreDescription"
-msgid "Uses your Explore sign-in only when a download needs it."
-msgstr "僅在下載需要時才使用你在「探索」中的登入。"
-
 msgctxt "wizard.url.cookies.exploreDisabled"
 msgid "The Explore tab is off, so downloads don't use your Explore sign-in. Turn it on under Explore below."
 msgstr "「探索」分頁已關閉，因此下載不會使用你在「探索」中的登入。請在下方的「探索」中開啟。"
@@ -4460,6 +5449,22 @@ msgctxt "wizard.url.cookies.placeholder"
 msgid "No file selected"
 msgstr "未選擇檔案"
 
+msgctxt "wizard.url.cookies.profileHelp"
+msgid "For a browser that isn't listed, like Floorp, Helium or Falkon, pick the one it's built on (Firefox or Chromium) and choose its profile folder. If you don't see the folder, type its path in the folder dialog."
+msgstr "若瀏覽器未列出（如 Floorp、Helium 或 Falkon），請選擇其基礎瀏覽器（Firefox 或 Chromium）並選取其設定檔資料夾。若未看到資料夾，請在資料夾對話框中輸入路徑。"
+
+msgctxt "wizard.url.cookies.profileHiddenLinux"
+msgid "Profile folders are hidden: press Ctrl+H in the folder dialog to show them."
+msgstr "設定檔資料夾為隱藏狀態：在資料夾對話框中按 Ctrl+H 即可顯示。"
+
+msgctxt "wizard.url.cookies.profileLabel"
+msgid "Profile folder (optional)"
+msgstr "設定檔資料夾 (選填)"
+
+msgctxt "wizard.url.cookies.profilePlaceholder"
+msgid "The browser's default profile"
+msgstr "瀏覽器的預設設定檔"
+
 msgctxt "wizard.url.cookies.recommended"
 msgid "Recommended"
 msgstr "建議"
@@ -4467,6 +5472,14 @@ msgstr "建議"
 msgctxt "wizard.url.cookies.risk"
 msgid "Risk: a cookies.txt contains every logged-in session for that browser — keep it private."
 msgstr "風險：cookies.txt 包含該瀏覽器所有已登入的工作階段——請妥善保密。"
+
+msgctxt "wizard.url.cookies.signInStoppedWorking"
+msgid "{{site}} stopped working with your sign-in"
+msgstr "{{site}} 已停止支援您的登入狀態"
+
+msgctxt "wizard.url.cookies.signInStoppedWorkingDetail"
+msgid "Downloads from {{site}} now run signed out. Sign in to {{site}} again in <explore>Explore</explore>, and Creelbox will use it."
+msgstr "從 {{site}} 下載時將改為未登入狀態。請在 <explore>探索</explore> 中重新登入 {{site}}，Creelbox 將會使用該登入狀態。"
 
 msgctxt "wizard.url.cookies.sourceBrowser"
 msgid "Browser"
@@ -4491,6 +5504,167 @@ msgstr "關閉"
 msgctxt "wizard.url.cookies.toggleDescription"
 msgid "Helps with videos your own account can watch, like your private videos."
 msgstr "有助於下載你的帳號可觀看的影片，例如你的私人影片。"
+
+msgctxt "wizard.url.cookies.useSignInAgain"
+msgid "Use my sign-in again"
+msgstr "再次使用我的登入狀態"
+
+msgctxt "wizard.url.deck.allProfiles"
+msgid "All {{count}} profiles & custom"
+msgstr "所有 {{count}} 個設定檔與自訂項目"
+
+msgctxt "wizard.url.deck.autoDownloadHint"
+msgid "A link you copy starts straight away with {{profileName}}"
+msgstr "您複製的連結將立即使用 {{profileName}} 開始下載"
+
+msgctxt "wizard.url.deck.autoDownloadTitle"
+msgid "Auto-download copied links"
+msgstr "自動下載已複製的連結"
+
+msgctxt "wizard.url.deck.batchPlaceholder"
+msgid "Paste multiple URLs (one per line) — Creelbox automatically removes duplicates…"
+msgstr "貼上多個網址（每行一個）— Creelbox 會自動移除重複項目…"
+
+#. Plural form "other" for zh-Hant: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.url.deck.batchPull_other"
+msgid "Pull {{count}} URLs"
+msgstr "下載 {{count}} 個網址"
+
+#. Plural form "other" for zh-Hant: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.url.deck.batchReady_other"
+msgid "Ready {{count}} URLs"
+msgstr "準備 {{count}} 個網址"
+
+msgctxt "wizard.url.deck.batchRemove"
+msgid "Remove {{url}}"
+msgstr "移除 {{url}}"
+
+msgctxt "wizard.url.deck.batchScope"
+msgid "Applies the active profile to every item"
+msgstr "將啟用中的設定檔套用至所有項目"
+
+msgctxt "wizard.url.deck.clipboardDismiss"
+msgid "Dismiss"
+msgstr "關閉"
+
+msgctxt "wizard.url.deck.clipboardTitle"
+msgid "Link on clipboard"
+msgstr "剪貼簿中的連結"
+
+msgctxt "wizard.url.deck.clipboardUse"
+msgid "Use link"
+msgstr "使用連結"
+
+#. Plural form "other" for zh-Hant: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.url.deck.dedupe_other"
+msgid "{{count}} duplicates cleaned"
+msgstr "已清理 {{count}} 個重複項目"
+
+msgctxt "wizard.url.deck.headingAccent"
+msgid "pull it clean."
+msgstr "乾淨下載。"
+
+msgctxt "wizard.url.deck.headingLead"
+msgid "Drop a link,"
+msgstr "放入連結，"
+
+msgctxt "wizard.url.deck.modeBatch"
+msgid "Batch Paste"
+msgstr "批次貼上"
+
+msgctxt "wizard.url.deck.modeLabel"
+msgid "One link or a list"
+msgstr "單一連結或清單"
+
+msgctxt "wizard.url.deck.modeSmart"
+msgid "Smart URL"
+msgstr "智慧網址"
+
+msgctxt "wizard.url.deck.output"
+msgid "Output"
+msgstr "輸出"
+
+#. Plural form "other" for zh-Hant: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.url.deck.peekEntries_other"
+msgid "{{count}} items"
+msgstr "{{count}} 個項目"
+
+msgctxt "wizard.url.deck.peekFailed"
+msgid "Could not read this link. The buttons below still work."
+msgstr "無法讀取此連結。下方的按鈕仍可使用。"
+
+msgctxt "wizard.url.deck.peekLooking"
+msgid "Reading the link…"
+msgstr "正在讀取連結…"
+
+msgctxt "wizard.url.deck.peekPickTracks"
+msgid "Pick tracks"
+msgstr "選擇曲目"
+
+msgctxt "wizard.url.deck.peekSizeApprox"
+msgid "~{{size}} est."
+msgstr "預估 ~{{size}}"
+
+msgctxt "wizard.url.deck.peekWillPull"
+msgid "Will pull: {{what}}"
+msgstr "將下載：{{what}}"
+
+msgctxt "wizard.url.deck.pinnedDockCount"
+msgid "{{used}} / {{total}} pinned"
+msgstr "{{used}} / {{total}} 已釘選"
+
+msgctxt "wizard.url.deck.pinnedDockMeta"
+msgid "Drag cards here to reorder • Click pin on any profile below"
+msgstr "拖曳卡片以重新排序 • 點擊下方任一設定檔的釘選圖示"
+
+msgctxt "wizard.url.deck.pinnedDockTitle"
+msgid "URL quick profiles — 1-click switch"
+msgstr "網址快速設定檔 — 1 鍵切換"
+
+msgctxt "wizard.url.deck.placeholder"
+msgid "Paste any URL — or multiple links (one per line)…"
+msgstr "貼上任何網址 — 或多個連結（每行一個）…"
+
+msgctxt "wizard.url.deck.pullsClear"
+msgid "Clear completed"
+msgstr "清除已完成項目"
+
+#. Plural form "other" for zh-Hant: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.url.deck.pullsMore_other"
+msgid "{{count}} more in Downloads"
+msgstr "下載佇列中還有 {{count}} 個項目"
+
+msgctxt "wizard.url.deck.pullsOpen"
+msgid "Open Downloads"
+msgstr "開啟下載佇列"
+
+msgctxt "wizard.url.deck.pullsTitle"
+msgid "Active & recent pulls"
+msgstr "執行中與最近的下載"
+
+msgctxt "wizard.url.deck.quickProfiles"
+msgid "Quick profiles — 1-click switch"
+msgstr "快速設定檔 — 1 鍵切換"
+
+msgctxt "wizard.url.deck.ready"
+msgid "YouTube & 2,000+ sites ready"
+msgstr "YouTube 與 2,000 多個網站已就緒"
+
+msgctxt "wizard.url.deck.smartDisabledHint"
+msgid "Batch mode stays on while multiple links are in the box."
+msgstr "當網址列中有超過一個連結時，批次模式將保持啟用。"
+
+msgctxt "wizard.url.deck.subtitle"
+msgid "Paste a single video, playlist, or multiple URLs — Creelbox adapts automatically."
+msgstr "貼上單一影片、播放清單或多個網址 — Creelbox 會自動調整。"
+
+msgctxt "wizard.url.deck.switchProfile"
+msgid "Switch profile"
+msgstr "切換設定檔"
+
+msgctxt "wizard.url.deck.title"
+msgid "URL stream deck"
+msgstr "網址串流面板"
 
 msgctxt "wizard.url.downloadConnections.description"
 msgid "Speeds up large downloads by fetching several parts of a video at once. Higher values raise the chance a site limits you."
@@ -4612,14 +5786,6 @@ msgctxt "wizard.url.hotkey.reset"
 msgid "Reset to default"
 msgstr "重設為預設值"
 
-msgctxt "wizard.url.hotkey.sectionDescription"
-msgid "Download whatever link you copy, from any app, without opening Creelbox."
-msgstr "不用開啟 Creelbox，就能下載從任何應用程式複製的連結。"
-
-msgctxt "wizard.url.hotkey.sectionTitle"
-msgid "Global hotkey"
-msgstr "全域快捷鍵"
-
 msgctxt "wizard.url.hotkey.test"
 msgid "Test"
 msgstr "測試"
@@ -4668,17 +5834,9 @@ msgctxt "wizard.url.limitRate.off"
 msgid "Off"
 msgstr "關閉"
 
-msgctxt "wizard.url.mascotBusy"
-msgid "Downloading in the background… I can multitask 😎"
-msgstr "正在背景下載…我可以同時處理多項工作 😎"
-
 msgctxt "wizard.url.mascotCollection"
 msgid "Quick queues loaded items with {{profileName}}. Interactive lets you inspect or select items first."
 msgstr "快速下載會以 {{profileName}} 將已載入的項目加入佇列。互動式下載可讓你先檢視或選取項目。"
-
-msgctxt "wizard.url.mascotIdle"
-msgid "Drop a link and let Creelbox pull it ✨"
-msgstr "貼上連結，讓 Creelbox 幫你下載 ✨"
 
 msgctxt "wizard.url.mascotSingle"
 msgid "Quick starts one download with {{profileName}}. Use Interactive for one-off changes."
@@ -4780,17 +5938,9 @@ msgctxt "wizard.url.openedLink.added"
 msgid "Link opened in Creelbox"
 msgstr "已在 Creelbox 中開啟連結"
 
-msgctxt "wizard.url.openedLink.replaced"
-msgid "Replaced with the link opened in Creelbox"
-msgstr "已替換為在 Creelbox 中開啟的連結"
-
 msgctxt "wizard.url.pasteLink"
 msgid "Paste link"
 msgstr "貼上連結"
-
-msgctxt "wizard.url.placeholder"
-msgid "https://..."
-msgstr "https://..."
 
 msgctxt "wizard.url.playlistProbeLimit.current"
 msgid "Current limit: {{count}} items"
@@ -4916,9 +6066,17 @@ msgctxt "wizard.url.playlistScope.to"
 msgid "to"
 msgstr "至"
 
+msgctxt "wizard.url.profile.active"
+msgid "Active"
+msgstr "啟用中"
+
 msgctxt "wizard.url.profile.activeLabel"
 msgid "Active profile"
 msgstr "目前設定檔"
+
+msgctxt "wizard.url.profile.activeUnpinned"
+msgid "Active: {{profileName}} (not pinned)"
+msgstr "啟用中：{{profileName}} (未釘選)"
 
 msgctxt "wizard.url.profile.badgeBuiltIn"
 msgid "Built-in"
@@ -4932,9 +6090,21 @@ msgctxt "wizard.url.profile.badgeDisabled"
 msgid "Hidden"
 msgstr "已隱藏"
 
+msgctxt "wizard.url.profile.badgeGlobal"
+msgid "Global"
+msgstr "全域"
+
 msgctxt "wizard.url.profile.badgeModified"
 msgid "Modified"
 msgstr "已修改"
+
+msgctxt "wizard.url.profile.badgeOff"
+msgid "Off"
+msgstr "關閉"
+
+msgctxt "wizard.url.profile.badgeOn"
+msgid "On"
+msgstr "開啟"
 
 msgctxt "wizard.url.profile.builtinName.audio-only"
 msgid "Audio only"
@@ -4988,9 +6158,37 @@ msgctxt "wizard.url.profile.builtinName.subtitles-only"
 msgid "Subtitles only"
 msgstr "僅字幕"
 
+msgctxt "wizard.url.profile.capabilityOverride"
+msgid "Override"
+msgstr "覆寫"
+
+msgctxt "wizard.url.profile.capabilitySponsorBlock"
+msgid "SB"
+msgstr "SB"
+
+msgctxt "wizard.url.profile.capabilitySubtitles"
+msgid "+Subs"
+msgstr "+字幕"
+
 msgctxt "wizard.url.profile.changeGlobalDestination"
 msgid "Change global destination"
 msgstr "變更全域目的地"
+
+msgctxt "wizard.url.profile.chooseFolder"
+msgid "Choose another folder…"
+msgstr "選擇其他資料夾…"
+
+msgctxt "wizard.url.profile.custom"
+msgid "Custom"
+msgstr "自訂"
+
+msgctxt "wizard.url.profile.density.grid"
+msgid "Grid view"
+msgstr "網格檢視"
+
+msgctxt "wizard.url.profile.density.list"
+msgid "Compact list"
+msgstr "精簡清單"
 
 msgctxt "wizard.url.profile.destinationDetail.global"
 msgid "Using global destination"
@@ -5024,17 +6222,61 @@ msgctxt "wizard.url.profile.editActive"
 msgid "Edit active profile"
 msgstr "編輯目前設定檔"
 
-msgctxt "wizard.url.profile.enableHint"
-msgid "Hidden profiles stay here but disappear from every profile picker."
-msgstr "隱藏的設定檔會保留在這裡，但不會出現在任何設定檔選取器中。"
+msgctxt "wizard.url.profile.emptySlotHint"
+msgid "Pin below"
+msgstr "在下方釘選"
+
+msgctxt "wizard.url.profile.emptySlotTitle"
+msgid "Slot #{{index}}"
+msgstr "插槽 #{{index}}"
 
 msgctxt "wizard.url.profile.enableToggleAria"
 msgid "Show profile in pickers: {{profileName}}"
 msgstr "在選取器中顯示設定檔：{{profileName}}"
 
+msgctxt "wizard.url.profile.filter.all"
+msgid "All"
+msgstr "全部"
+
+msgctxt "wizard.url.profile.filter.audio"
+msgid "Audio & subs"
+msgstr "音訊與字幕"
+
+msgctxt "wizard.url.profile.filter.custom"
+msgid "Custom"
+msgstr "自訂"
+
+msgctxt "wizard.url.profile.filter.hidden"
+msgid "Hidden"
+msgstr "隱藏"
+
+msgctxt "wizard.url.profile.filter.pinned"
+msgid "Pinned to URL"
+msgstr "已釘選至網址"
+
+msgctxt "wizard.url.profile.filter.video"
+msgid "Video"
+msgstr "影片"
+
+msgctxt "wizard.url.profile.hidden"
+msgid "Hidden"
+msgstr "隱藏"
+
+msgctxt "wizard.url.profile.hiddenToggle"
+msgid "Hidden"
+msgstr "隱藏"
+
 msgctxt "wizard.url.profile.lastEnabledHint"
 msgid "Keep at least one profile available."
 msgstr "至少保留一個可用的設定檔。"
+
+msgctxt "wizard.url.profile.libraryEmpty"
+msgid "No profile matches that."
+msgstr "沒有符合的設定檔。"
+
+msgctxt "wizard.url.profile.libraryEmptyClear"
+msgid "Clear search and filter"
+msgstr "清除搜尋與篩選"
 
 msgctxt "wizard.url.profile.manageProfiles"
 msgid "Manage profiles"
@@ -5047,6 +6289,10 @@ msgstr "變更快速下載、批次 URL 與播放清單使用的設定檔。"
 msgctxt "wizard.url.profile.menuTitle"
 msgid "Switch profile"
 msgstr "切換設定檔"
+
+msgctxt "wizard.url.profile.modified"
+msgid "Modified"
+msgstr "已修改"
 
 msgctxt "wizard.url.profile.movableProfile"
 msgid "movable profile"
@@ -5084,29 +6330,49 @@ msgctxt "wizard.url.profile.outputMissing"
 msgid "This profile saves to a folder that isn't set. Choose a folder in the profile, or set it back to the default."
 msgstr "此設定檔儲存到的資料夾尚未設定。請在設定檔中選擇資料夾，或將其還原為預設值。"
 
-msgctxt "wizard.url.profile.panelDescription"
-msgid "Create, select, edit, or remove reusable download setups."
-msgstr "建立、選取、編輯或移除可重複使用的下載設定。"
-
 msgctxt "wizard.url.profile.panelTitle"
 msgid "Download Profiles"
 msgstr "下載設定檔"
+
+msgctxt "wizard.url.profile.pinAria"
+msgid "Pin {{profileName}} to the URL screen"
+msgstr "將 {{profileName}} 釘選至網址畫面"
+
+msgctxt "wizard.url.profile.pinnedFull"
+msgid "The URL screen shows {{count}} at a time. Pin more and they wait for a free slot."
+msgstr "網址畫面一次顯示 {{count}} 個。釘選更多項目時，它們將等待空位。"
+
+msgctxt "wizard.url.profile.previewOnUrl"
+msgid "Preview on URL screen"
+msgstr "在網址畫面預覽"
 
 msgctxt "wizard.url.profile.remove"
 msgid "Remove"
 msgstr "移除"
 
-msgctxt "wizard.url.profile.reorderHint"
-msgid "Drag a profile to move it. Every profile picker follows this order."
-msgstr "拖曳設定檔即可移動。所有設定檔選取器都會依照這個順序排列。"
-
 msgctxt "wizard.url.profile.reset"
 msgid "Reset"
 msgstr "重設"
 
+msgctxt "wizard.url.profile.resetOrder"
+msgid "Reset order"
+msgstr "重設順序"
+
 msgctxt "wizard.url.profile.savesTo"
 msgid "Saves to"
 msgstr "儲存到"
+
+msgctxt "wizard.url.profile.searchLabel"
+msgid "Search profiles"
+msgstr "搜尋設定檔"
+
+msgctxt "wizard.url.profile.searchPlaceholder"
+msgid "Search profiles, 4K, H.264…"
+msgstr "搜尋設定檔、4K、H.264…"
+
+msgctxt "wizard.url.profile.selected"
+msgid "Selected"
+msgstr "已選取"
 
 msgctxt "wizard.url.profile.switchAria"
 msgid "Switch download profile: {{profileName}}"
@@ -5115,6 +6381,30 @@ msgstr "切換下載設定檔：{{profileName}}"
 msgctxt "wizard.url.profile.switchTitle"
 msgid "Switch download profile"
 msgstr "切換下載設定檔"
+
+msgctxt "wizard.url.profile.unpinAria"
+msgid "Unpin {{profileName}} from the URL screen"
+msgstr "取消釘選 {{profileName}}"
+
+msgctxt "wizard.url.profile.urlSlot"
+msgid "URL #{{index}}"
+msgstr "網址 #{{index}}"
+
+msgctxt "wizard.url.profile.use"
+msgid "Use"
+msgstr "使用"
+
+msgctxt "wizard.url.profile.useGlobalFolder"
+msgid "Use the global folder"
+msgstr "使用全域資料夾"
+
+msgctxt "wizard.url.profile.visible"
+msgid "Visible"
+msgstr "可見"
+
+msgctxt "wizard.url.profile.visibleBadge"
+msgid "{{visible}} visible • {{pinned}} pinned to URL"
+msgstr "{{visible}} 個可見 • {{pinned}} 個已釘選至網址"
 
 msgctxt "wizard.url.proxy.clear"
 msgid "Clear"
@@ -5167,54 +6457,6 @@ msgstr "傳送匿名心跳訊號和設定報告"
 msgctxt "wizard.url.reports.toggleDescription"
 msgid "No tracking. Once a day, an anonymous heartbeat sends the app version, install channel, OS, language, country and roughly how long ago Creelbox was installed, so we can count active and new users. When Creelbox sets up or updates its download engine or media tools, it also reports whether that worked and roughly how long it took. No IDs, URLs, video titles or filenames."
 msgstr "不追蹤。每天一次，匿名心跳訊號會傳送應用程式版本、安裝管道、作業系統、語言、國家/地區，以及 Creelbox 大約是多久前安裝的，用來統計活躍使用者和新使用者。Creelbox 設定或更新其下載引擎或媒體工具時，也會回報是否成功以及大約耗時。不包含 ID、URL、影片標題或檔名。"
-
-msgctxt "wizard.url.settings.behaviorDescription"
-msgid "Global behavior that affects profile-driven downloads too."
-msgstr "也會影響設定檔下載的全域行為。"
-
-msgctxt "wizard.url.settings.behaviorHeading"
-msgid "Download behavior"
-msgstr "下載行為"
-
-msgctxt "wizard.url.settings.inputHeading"
-msgid "Input"
-msgstr "輸入"
-
-msgctxt "wizard.url.style.aurora.description"
-msgid "Glass panels over a moving sky. Needs graphics acceleration."
-msgstr "動態天空上的玻璃面板。需要圖形加速。"
-
-msgctxt "wizard.url.style.aurora.label"
-msgid "Aurora"
-msgstr "Aurora"
-
-msgctxt "wizard.url.style.minimal.description"
-msgid "Solid, quiet surfaces. Runs light on any computer."
-msgstr "純色、安靜的介面。在任何電腦上都能流暢執行。"
-
-msgctxt "wizard.url.style.minimal.label"
-msgid "Minimal"
-msgstr "極簡"
-
-msgctxt "wizard.url.style.modeDescription"
-msgid "Both styles come in light and dark."
-msgstr "兩種風格都有淺色和深色。"
-
-msgctxt "wizard.url.style.modeLabel"
-msgid "Style"
-msgstr "風格"
-
-msgctxt "wizard.url.style.panelDescription"
-msgid "How Creelbox looks. Switch between light and dark in the footer."
-msgstr "Creelbox 的外觀。可在底部列切換淺色和深色。"
-
-msgctxt "wizard.url.style.panelTitle"
-msgid "Appearance"
-msgstr "外觀"
-
-msgctxt "wizard.url.style.unavailableNotice"
-msgid "{{style}} needs graphics acceleration, which isn't available right now, so Creelbox is showing {{fallback}}."
-msgstr "{{style}} 需要圖形加速，但目前無法使用，所以 Creelbox 正在顯示{{fallback}}。"
 
 msgctxt "wizard.url.tabs.profiles"
 msgid "Profiles"

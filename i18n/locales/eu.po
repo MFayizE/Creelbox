@@ -11,21 +11,37 @@ msgctxt "about.button"
 msgid "About"
 msgstr "Honi buruz"
 
+msgctxt "about.forkNotice"
+msgid "Built on a GPLv3 project by Antonio Orionus. Independent of it, and not endorsed by its author."
+msgstr "Antonio Orionus-en GPLv3 proiektu batean oinarritua. Hartatik independentea, eta haren egileak babestu gabea."
+
 msgctxt "about.githubLink"
 msgid "GitHub"
 msgstr "GitHub"
 
+msgctxt "about.headlineSubtitle"
+msgid "Downloader with a browser built in"
+msgstr "Nabigatzaile integratua duen deskargatzailea"
+
 msgctxt "about.licenseLine"
-msgid "GPLv3 · by Antonio Orionus"
-msgstr "GPLv3 · Antonio Orionus-ek egina"
+msgid "GPLv3 · by Mohamed Fayis Elayodath"
+msgstr "GPLv3 · Mohamed Fayis Elayodath-ek egina"
+
+msgctxt "about.meta"
+msgid "Version {{version}} • Free & Open Source • Windows, macOS & Linux"
+msgstr "{{version}} bertsioa • Librea eta kode irekikoa • Windows, macOS eta Linux"
 
 msgctxt "about.openTitle"
 msgid "About Creelbox"
 msgstr "Creelbox-ri buruz"
 
+msgctxt "about.reportIssue"
+msgid "Report an issue"
+msgstr "Jakinarazi arazo bat"
+
 msgctxt "about.tagline"
-msgid "Fast, friendly downloader for YouTube and 2000+ other sites."
-msgstr "YouTube eta beste 2000+ gunetarako deskargatzaile azkar eta atsegina."
+msgid "Paste a link, or browse to it. YouTube and 2000+ other sites."
+msgstr "Itsatsi esteka bat, edo nabigatu bertara. YouTube eta beste 2000+ gune."
 
 msgctxt "about.thirdPartyNotices"
 msgid "View third-party notices"
@@ -70,14 +86,6 @@ msgstr "Erregistroak"
 msgctxt "app.saveDiagnostics"
 msgid "Save diagnostics file"
 msgstr "Gorde diagnostiko-fitxategia"
-
-msgctxt "app.saveDiagnosticsDescription"
-msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
-msgstr "Zure erregistroak eta aplikazioaren xehetasunak fitxategi bakar batean jartzen ditu Deskargak karpetan, GitHub-eko arazo-txosten bati erantsi ahal izateko. Zure erabiltzaile-karpetaren izena kentzen da; bideoen estekak eta izenburuak mantendu egiten dira."
-
-msgctxt "app.styleHint"
-msgid "New: choose Aurora or Minimal here"
-msgstr "Berria: aukeratu Aurora edo Minimal hemen"
 
 msgctxt "app.theme"
 msgid "Theme"
@@ -177,38 +185,6 @@ msgctxt "dialogs.rendererCrashed.reload"
 msgid "Reload"
 msgstr "Birkargatu"
 
-msgctxt "donate.copied"
-msgid "Copied!"
-msgstr "Kopiatu da!"
-
-msgctxt "donate.copyAddress"
-msgid "Copy address"
-msgstr "Kopiatu helbidea"
-
-msgctxt "donate.description"
-msgid "Creelbox is free and open-source, with no ads or paid tier. Donations are optional and buy no influence over the roadmap."
-msgstr "Creelbox doakoa eta kode irekikoa da, iragarkirik eta ordainpeko mailarik gabe. Dohaintzak aukerakoak dira eta ez dute ibilbide-orrian eragin handiagorik ematen."
-
-msgctxt "donate.footerLabel"
-msgid "Donate"
-msgstr "Lagundu"
-
-msgctxt "donate.footerTooltip"
-msgid "Support Creelbox"
-msgstr "Lagundu Creelbox"
-
-msgctxt "donate.qrAlt"
-msgid "{{coin}} donation address QR code"
-msgstr "Dohaintza-helbidearen QR kodea ({{coin}})"
-
-msgctxt "donate.title"
-msgid "Support Creelbox"
-msgstr "Lagundu Creelbox"
-
-msgctxt "donate.warning"
-msgid "Crypto payments are irreversible. Send only on the network shown, and compare the whole address."
-msgstr "Kriptografiazko ordainketak ezin dira atzera egin. Bidali erakusten den sarean bakarrik, eta konparatu helbide osoa."
-
 msgctxt "errors.noSubtitlesIn"
 msgid "This video has no subtitles in {{languages}}."
 msgstr "Bideo honek ez du azpititulurik hizkuntza hauetan: {{languages}}."
@@ -244,6 +220,10 @@ msgstr "Gunea konexio honen eskaerak blokeatzen ari da. Saiatu berriro geroago."
 msgctxt "errors.ytdlp.loginRequired"
 msgid "This video needs a signed-in account."
 msgstr "Bideo honek saioa hasita duen konturen bat behar du."
+
+msgctxt "errors.ytdlp.mediaUrlRefused"
+msgid "The site refused the media link after reading the page, which usually means the link expired or the extractor is out of date. Retry to fetch a fresh one; if it keeps failing, update yt-dlp in Settings."
+msgstr "Guneak multimedia-esteka ukatu du orria irakurri ondoren; horrek esan nahi du esteka iraungi dela edo erauzlea zaharkituta dagoela. Saiatu berriro beste bat eskuratzeko; huts egiten jarraitzen badu, eguneratu yt-dlp Ezarpenetan."
 
 msgctxt "errors.ytdlp.missingDependency"
 msgid "Creelbox could not find FFmpeg or FFprobe. Run setup again or set an FFmpeg location, then retry the download."
@@ -313,6 +293,50 @@ msgctxt "explore.error.retry"
 msgid "Retry"
 msgstr "Saiatu berriro"
 
+msgctxt "explore.home.body"
+msgid "Browse ad-free inside Creelbox. Right-click any video, playlist or Short to pull it with your active profile."
+msgstr "Nabigatu iragarkirik gabe Creelbox-ren barruan. Egin klik eskuineko botoiarekin edozein bideo, erreprodukzio-zerrenda edo Short-etan zure profil aktiboarekin deskargatzeko."
+
+msgctxt "explore.home.dial.archive"
+msgid "Films, concerts and talks"
+msgstr "Filmak, kontzertuak eta hitzaldiak"
+
+msgctxt "explore.home.dial.bandcamp"
+msgid "Full albums and FLAC"
+msgstr "Album osoak eta FLAC"
+
+msgctxt "explore.home.dial.dailymotion"
+msgid "HD broadcast streams"
+msgstr "HD emankizun-korronteak"
+
+msgctxt "explore.home.dial.reddit"
+msgid "Video with its audio merged"
+msgstr "Bideoa audioarekin batuta"
+
+msgctxt "explore.home.dial.soundcloud"
+msgid "Sets, mixes and lossless"
+msgstr "Saioak, nahasketak eta galerarik gabea"
+
+msgctxt "explore.home.dial.twitch"
+msgid "Past broadcasts and clips"
+msgstr "Aurreko emankizunak eta klipak"
+
+msgctxt "explore.home.dial.vimeo"
+msgid "4K ProRes and cinema"
+msgstr "4K ProRes eta zinema"
+
+msgctxt "explore.home.dial.youtube"
+msgid "Videos, Shorts and mixes"
+msgstr "Bideoak, Shorts eta nahasketak"
+
+msgctxt "explore.home.titleAccent"
+msgid "2,000+ supported sites"
+msgstr "2.000+ gune onartuta"
+
+msgctxt "explore.home.titleLead"
+msgid "Explore"
+msgstr "Esploratu"
+
 msgctxt "explore.linkCallout.body"
 msgid "Right-click any video, playlist or channel link on the page to download it with your active profile, pick another profile, or open the step-by-step flow."
 msgstr "Egin klik eskuineko botoiarekin orriko edozein bideo-, erreprodukzio-zerrenda- edo kanal-estekan, aktibo duzun profilarekin deskargatzeko, beste profil bat aukeratzeko edo urratsez urratseko fluxua irekitzeko."
@@ -344,6 +368,10 @@ msgstr "Deskargatu igotako bideoak atzeko planoan"
 msgctxt "explore.linkMenu.background.watchLater"
 msgid "Download Watch later in the background"
 msgstr "Deskargatu Ikusi geroago atzeko planoan"
+
+msgctxt "explore.linkMenu.chooseFromList"
+msgid "Choose what to download…"
+msgstr "Aukeratu zer deskargatu…"
 
 msgctxt "explore.linkMenu.copyLink"
 msgid "Copy link"
@@ -437,10 +465,6 @@ msgctxt "explore.nudge.useExplore"
 msgid "Use Explore sign-in"
 msgstr "Erabili Esploratu fitxako saioa"
 
-msgctxt "explore.settings.description"
-msgid "Browse YouTube or any other site inside Creelbox, and sign in for videos that need an account."
-msgstr "Arakatu YouTube edo beste edozein gune Creelbox-ren barruan, eta hasi saioa kontu bat behar duten bideoetarako."
-
 msgctxt "explore.settings.idleUnload"
 msgid "Free memory while away"
 msgstr "Libratu memoria kanpoan zaudenean"
@@ -485,13 +509,87 @@ msgctxt "explore.settings.signOutDescription"
 msgid "Clears your sign-ins and browsing data in Explore, on every site."
 msgstr "Esploratu fitxako saioak eta nabigatze-datuak garbitzen ditu, gune guztietan."
 
-msgctxt "explore.settings.title"
-msgid "Explore"
-msgstr "Esploratu"
+msgctxt "explore.sniffer.activeProfile"
+msgid "Active profile"
+msgstr "Profil aktiboa"
+
+#. Plural form "one" for eu: used for counts like 1.
+msgctxt "explore.sniffer.detected_one"
+msgid "{{count}} detected"
+msgstr "{{count}} detektatu da"
+
+#. Plural form "other" for eu: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.sniffer.detected_other"
+msgid "{{count}} detected"
+msgstr "{{count}} detektatu dira"
+
+msgctxt "explore.sniffer.empty"
+msgid "Nothing playable found on this page."
+msgstr "Ez da erreproduzitzeko ezer aurkitu orri honetan."
+
+msgctxt "explore.sniffer.failed"
+msgid "Could not read this page."
+msgstr "Ezin izan da orri hau irakurri."
+
+#. Plural form "one" for eu: used for counts like 1.
+msgctxt "explore.sniffer.found_one"
+msgid "{{count}} playable stream on this page"
+msgstr "Erreproduzitzeko {{count}} korronte orri honetan"
+
+#. Plural form "other" for eu: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.sniffer.found_other"
+msgid "{{count}} playable streams on this page"
+msgstr "Erreproduzitzeko {{count}} korronte orri honetan"
+
+msgctxt "explore.sniffer.open"
+msgid "Streams on this page"
+msgstr "Orri honetako korronteak"
+
+msgctxt "explore.sniffer.pickSome"
+msgid "Pick a stream above"
+msgstr "Aukeratu korronte bat goian"
+
+msgctxt "explore.sniffer.pullOne"
+msgid "Download {{title}}"
+msgstr "Deskargatu {{title}}"
+
+#. Plural form "one" for eu: used for counts like 1.
+msgctxt "explore.sniffer.pullSelected_one"
+msgid "Download {{count}} selected"
+msgstr "Deskargatu hautatutako {{count}}"
+
+#. Plural form "other" for eu: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.sniffer.pullSelected_other"
+msgid "Download {{count}} selected"
+msgstr "Deskargatu hautatutako {{count}}"
+
+msgctxt "explore.sniffer.reading"
+msgid "Reading the page…"
+msgstr "Orria irakurtzen…"
+
+msgctxt "explore.sniffer.title"
+msgid "Detected on page"
+msgstr "Orrian detektatua"
 
 msgctxt "explore.tabLabel"
 msgid "Explore"
 msgstr "Esploratu"
+
+msgctxt "explore.tabs.aria"
+msgid "Open pages"
+msgstr "Irekitako orriak"
+
+msgctxt "explore.tabs.close"
+msgid "Close this page"
+msgstr "Itxi orri hau"
+
+msgctxt "explore.tabs.open"
+msgid "New page"
+msgstr "Orri berria"
+
+msgctxt "explore.tabs.untitled"
+msgid "New page"
+msgstr "Orri berria"
 
 msgctxt "explore.toolbar.adBlock.accountNote"
 msgid "YouTube may push back on ad blockers for signed-in accounts."
@@ -500,6 +598,16 @@ msgstr "YouTube-k iragarki-blokeatzaileei trabak jar diezazkieke saioa hasita du
 msgctxt "explore.toolbar.adBlock.aria"
 msgid "Ad blocker"
 msgstr "Iragarki-blokeatzailea"
+
+#. Plural form "one" for eu: used for counts like 1.
+msgctxt "explore.toolbar.adBlock.blocked_one"
+msgid "{{count}} request blocked on this page"
+msgstr "Eskaera {{count}} blokeatu da orri honetan"
+
+#. Plural form "other" for eu: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.toolbar.adBlock.blocked_other"
+msgid "{{count}} requests blocked on this page"
+msgstr "{{count}} eskaera blokeatu dira orri honetan"
 
 msgctxt "explore.toolbar.adBlock.off"
 msgid "Ad blocker: off — click to turn on"
@@ -529,6 +637,14 @@ msgctxt "explore.toolbar.aria"
 msgid "Explore browser controls"
 msgstr "Esploratu fitxako nabigatzaile-kontrolak"
 
+msgctxt "explore.toolbar.autoDownload.aria"
+msgid "Auto-download copied links"
+msgstr "Deskargatu automatikoki kopiatutako estekak"
+
+msgctxt "explore.toolbar.autoDownload.hint"
+msgid "Auto-download copied links with {{profileName}}"
+msgstr "Deskargatu automatikoki kopiatutako estekak honekin: {{profileName}}"
+
 msgctxt "explore.toolbar.back"
 msgid "Back"
 msgstr "Atzera"
@@ -545,6 +661,14 @@ msgctxt "explore.toolbar.downloadWithProfile"
 msgid "Download · {{profileName}}"
 msgstr "Deskargatu · {{profileName}}"
 
+msgctxt "explore.toolbar.focus"
+msgid "Cinema focus"
+msgstr "Zinema-fokua"
+
+msgctxt "explore.toolbar.focusExit"
+msgid "Leave cinema focus"
+msgstr "Irten zinema-fokutik"
+
 msgctxt "explore.toolbar.forward"
 msgid "Forward"
 msgstr "Aurrera"
@@ -558,12 +682,16 @@ msgid "Open a video, playlist, or channel to download it"
 msgstr "Ireki bideo, erreprodukzio-zerrenda edo kanal bat deskargatzeko"
 
 msgctxt "explore.toolbar.home"
-msgid "YouTube home"
-msgstr "YouTube hasiera"
+msgid "Explore home"
+msgstr "Esploratu hasiera"
 
 msgctxt "explore.toolbar.interactiveHint"
 msgid "Interactive Download: choose format, subtitles and more…"
 msgstr "Deskarga interaktiboa: aukeratu formatua, azpitituluak eta gehiago…"
+
+msgctxt "explore.toolbar.mute"
+msgid "Mute this page"
+msgstr "Mututu orri hau"
 
 msgctxt "explore.toolbar.refusedHint"
 msgid "Explore can't open that address."
@@ -572,6 +700,18 @@ msgstr "Esploratu fitxak ezin du helbide hori ireki."
 msgctxt "explore.toolbar.reload"
 msgid "Reload"
 msgstr "Birkargatu"
+
+msgctxt "explore.toolbar.scheme.insecure"
+msgid "Not encrypted"
+msgstr "Zifratu gabe"
+
+msgctxt "explore.toolbar.scheme.none"
+msgid "No page loaded"
+msgstr "Ez dago orririk kargatuta"
+
+msgctxt "explore.toolbar.scheme.secure"
+msgid "Encrypted connection"
+msgstr "Konexio zifratua"
 
 msgctxt "explore.toolbar.searchTooLong"
 msgid "That search is too long."
@@ -584,6 +724,10 @@ msgstr "Bideo hau"
 msgctxt "explore.toolbar.thisVideoHint"
 msgid "Download just this video with {{profileName}}"
 msgstr "Deskargatu bideo hau bakarrik honekin: {{profileName}}"
+
+msgctxt "explore.toolbar.unmute"
+msgid "Unmute this page"
+msgstr "Desmututu orri hau"
 
 msgctxt "explore.toolbar.zoom.hint"
 msgid "Page zoom: {{percent}}%"
@@ -790,6 +934,10 @@ msgstr "Karpeta hau sakonegia da zure sistemarentzat. Baliteke deskargak hala er
 msgctxt "notifications.filenameTemplateCannotFit"
 msgid "This video's name can't fit every part of your template, so the default name was used."
 msgstr "Bideo honen izenak ez ditu zure txantiloiaren zati guztiak hartzen, beraz izen lehenetsia erabili da."
+
+msgctxt "notifications.folderPickerFailed"
+msgid "Could not open the folder picker."
+msgstr "Ezin izan da karpeta-hautatzailea ireki."
 
 msgctxt "notifications.folderSelectFailed"
 msgid "Could not open the folder picker."
@@ -1093,6 +1241,10 @@ msgctxt "playlistPresets.videoFormatDesc.mp4"
 msgid "Prefer H.264 video + AAC audio in MP4 when possible"
 msgstr "Lehenetsi H.264 bideoa + AAC audioa MP4n, ahal denean"
 
+msgctxt "queue.addUrl"
+msgid "Add URL"
+msgstr "Gehitu URLa"
+
 msgctxt "queue.artifact.companion"
 msgid "Companion"
 msgstr "Osagarria"
@@ -1136,8 +1288,8 @@ msgid "Remove each download from the list a few seconds after it finishes. Files
 msgstr "Kendu deskarga bakoitza zerrendatik amaitu eta segundo batzuetara. Fitxategiak zure karpetan geratzen dira."
 
 msgctxt "queue.autoRemoveCompleted.label"
-msgid "Auto-clear done"
-msgstr "Garbitu amaituak automatikoki"
+msgid "Auto-clear"
+msgstr "Garbitu automatikoki"
 
 msgctxt "queue.cancelAllTitle"
 msgid "Cancel all active and pending downloads"
@@ -1239,6 +1391,10 @@ msgctxt "queue.empty"
 msgid "Queued downloads will appear here"
 msgstr "Ilaran jarritako deskargak hemen agertuko dira"
 
+msgctxt "queue.emptyDescription"
+msgid "Downloads you start from the URL box, from Explore, or with the global hotkey land here."
+msgstr "URL koadrotik, Esploratu fitxatik edo lasterbide globalarekin hasten dituzun deskargak hemen agertzen dira."
+
 msgctxt "queue.filterAll"
 msgid "All"
 msgstr "Guztiak"
@@ -1247,13 +1403,177 @@ msgctxt "queue.filtersLabel"
 msgid "Queue status filters"
 msgstr "Ilararen egoera-iragazkiak"
 
+msgctxt "queue.find.allSites"
+msgid "All sites"
+msgstr "Gune guztiak"
+
+msgctxt "queue.find.clear"
+msgid "Clear"
+msgstr "Garbitu"
+
+msgctxt "queue.find.media.all"
+msgid "All types"
+msgstr "Mota guztiak"
+
+msgctxt "queue.find.media.audio"
+msgid "Audio only"
+msgstr "Audioa soilik"
+
+msgctxt "queue.find.media.subtitles"
+msgid "Subtitles"
+msgstr "Azpitituluak"
+
+msgctxt "queue.find.media.video"
+msgid "Video"
+msgstr "Bideoa"
+
+msgctxt "queue.find.mediaLabel"
+msgid "Filter by what it saves"
+msgstr "Iragazi gordetzen duenaren arabera"
+
+msgctxt "queue.find.noMatches"
+msgid "No downloads match your filters"
+msgstr "Ez dago zure iragazkiekin bat datorren deskargarik"
+
+msgctxt "queue.find.noMatchesDescription"
+msgid "Try clearing the search or switching back to All."
+msgstr "Saiatu bilaketa garbitzen edo Guztiak aukerara itzultzen."
+
+msgctxt "queue.find.placeholder"
+msgid "Search title, URL, format…"
+msgstr "Bilatu izenburua, URLa, formatua…"
+
+msgctxt "queue.find.reset"
+msgid "Reset filters"
+msgstr "Berrezarri iragazkiak"
+
+msgctxt "queue.find.siteLabel"
+msgid "Filter by site"
+msgstr "Iragazi gunearen arabera"
+
 msgctxt "queue.globalActionsLabel"
 msgid "All items"
 msgstr "Elementu guztiak"
 
-msgctxt "queue.header"
-msgid "Downloads"
-msgstr "Deskargak"
+msgctxt "queue.inspector.added"
+msgid "Added"
+msgstr "Gehituta"
+
+msgctxt "queue.inspector.copied"
+msgid "Copied"
+msgstr "Kopiatuta"
+
+msgctxt "queue.inspector.copyLink"
+msgid "Copy link"
+msgstr "Kopiatu esteka"
+
+msgctxt "queue.inspector.copyLogs"
+msgid "Copy diagnostic log"
+msgstr "Kopiatu diagnostiko-erregistroa"
+
+msgctxt "queue.inspector.details"
+msgid "Details"
+msgstr "Xehetasunak"
+
+msgctxt "queue.inspector.emptyDescription"
+msgid "Pick a row to see where it came from, what it is saving and which files it made."
+msgstr "Aukeratu errenkada bat nondik datorren, zer gordetzen ari den eta zein fitxategi sortu dituen ikusteko."
+
+msgctxt "queue.inspector.emptyTitle"
+msgid "Nothing selected"
+msgstr "Ez da ezer hautatu"
+
+msgctxt "queue.inspector.errorTitle"
+msgid "Couldn't complete transfer"
+msgstr "Ezin izan da transferentzia osatu"
+
+msgctxt "queue.inspector.files"
+msgid "Files ({{count}})"
+msgstr "Fitxategiak ({{count}})"
+
+msgctxt "queue.inspector.finished"
+msgid "Finished"
+msgstr "Amaituta"
+
+msgctxt "queue.inspector.format"
+msgid "Format"
+msgstr "Formatua"
+
+msgctxt "queue.inspector.inspectLogs"
+msgid "Inspect logs"
+msgstr "Ikuskatu erregistroak"
+
+msgctxt "queue.inspector.label"
+msgid "Download details"
+msgstr "Deskargaren xehetasunak"
+
+msgctxt "queue.inspector.logs"
+msgid "Logs"
+msgstr "Erregistroak"
+
+msgctxt "queue.inspector.missing"
+msgid "Missing"
+msgstr "Falta da"
+
+msgctxt "queue.inspector.noFiles"
+msgid "No files yet."
+msgstr "Oraindik fitxategirik ez."
+
+msgctxt "queue.inspector.noLogs"
+msgid "Nothing yet. A log covers the run you are in; it is not kept across restarts."
+msgstr "Oraindik ezer ez. Erregistroak uneko saioa hartzen du; ez da berrabiarazteen artean gordetzen."
+
+msgctxt "queue.inspector.notSet"
+msgid "Not set"
+msgstr "Ezarri gabe"
+
+msgctxt "queue.inspector.off"
+msgid "Off"
+msgstr "Desaktibatuta"
+
+msgctxt "queue.inspector.openFolder"
+msgid "Open"
+msgstr "Ireki"
+
+msgctxt "queue.inspector.progress"
+msgid "Progress"
+msgstr "Aurrerapena"
+
+msgctxt "queue.inspector.remove"
+msgid "Remove"
+msgstr "Kendu"
+
+msgctxt "queue.inspector.retryNow"
+msgid "Retry Now"
+msgstr "Saiatu berriro orain"
+
+msgctxt "queue.inspector.savingTo"
+msgid "Saving to"
+msgstr "Hemen gordetzen"
+
+msgctxt "queue.inspector.source"
+msgid "Source"
+msgstr "Iturria"
+
+msgctxt "queue.inspector.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "queue.inspector.state"
+msgid "State"
+msgstr "Egoera"
+
+msgctxt "queue.inspector.subtitles"
+msgid "Subtitles"
+msgstr "Azpitituluak"
+
+msgctxt "queue.inspector.unknown"
+msgid "Unknown"
+msgstr "Ezezaguna"
+
+msgctxt "queue.inspectorToggle"
+msgid "Show or hide the details panel"
+msgstr "Erakutsi edo ezkutatu xehetasunen panela"
 
 msgctxt "queue.item.audioKept"
 msgid "Sound not removed"
@@ -1275,6 +1595,10 @@ msgctxt "queue.item.openDestinationFolder"
 msgid "Open destination folder"
 msgstr "Ireki helburuko karpeta"
 
+msgctxt "queue.item.openDestinationFolderShort"
+msgid "Reveal"
+msgstr "Erakutsi"
+
 msgctxt "queue.item.pause"
 msgid "Pause"
 msgstr "Eten"
@@ -1286,6 +1610,10 @@ msgstr "Zain daudenak soilik"
 msgctxt "queue.item.pullNow"
 msgid "Pull now — skip the queue"
 msgstr "Hasi orain — saltatu ilara"
+
+msgctxt "queue.item.pullNowShort"
+msgid "Prioritize"
+msgstr "Lehenetsi"
 
 msgctxt "queue.item.qualityLimited"
 msgid "Limited to {{height}}p"
@@ -1367,6 +1695,10 @@ msgctxt "queue.item.waitingHint"
 msgid "{{site}} is rate-limiting this connection. Creelbox fetches this link's details after {{time}}, so the limit can clear."
 msgstr "{{site}} gunea konexio honen eskaerak mugatzen ari da. Creelbox-k esteka honen xehetasunak {{time}} ondoren eskuratzen ditu, muga garbitu dadin."
 
+msgctxt "queue.item.waitingHintDownload"
+msgid "{{site}} is rate-limiting this connection. Creelbox starts no download from {{site}} before {{time}}, so the limit can clear."
+msgstr "{{site}} gunea konexio honen eskaerak mugatzen ari da. Creelbox-k ez du {{site}} guneko deskargarik hasiko {{time}} aurretik, muga garbitu dadin."
+
 msgctxt "queue.listOffer.dismiss"
 msgid "Dismiss"
 msgstr "Baztertu"
@@ -1423,6 +1755,10 @@ msgctxt "queue.listOffer.hint"
 msgid "Adds the list as its own row. This video is left out."
 msgstr "Zerrenda bere lerro gisa gehitzen du. Bideo hau kanpoan geratzen da."
 
+msgctxt "queue.pauseAll"
+msgid "Pause All"
+msgstr "Eten guztiak"
+
 msgctxt "queue.pauseAllTitle"
 msgid "Pause every active download and stop new ones from starting"
 msgstr "Eten deskarga aktibo guztiak eta eragotzi berriak hastea"
@@ -1430,6 +1766,38 @@ msgstr "Eten deskarga aktibo guztiak eta eragotzi berriak hastea"
 msgctxt "queue.pausedBanner"
 msgid "The queue is paused — waiting items won't start until you resume it"
 msgstr "Ilara etenda dago — zain dauden elementuak ez dira hasiko berrekin arte"
+
+msgctxt "queue.quickAdd.cancel"
+msgid "Cancel"
+msgstr "Utzi"
+
+msgctxt "queue.quickAdd.confirm"
+msgid "Add to queue"
+msgstr "Gehitu ilaran"
+
+msgctxt "queue.quickAdd.description"
+msgid "Downloads it with the profile in force. The URL screen is where a download is set up in full."
+msgstr "Indarrean dagoen profilarekin deskargatzen du. URL pantailan konfiguratzen da deskarga osorik."
+
+msgctxt "queue.quickAdd.placeholder"
+msgid "https://www.youtube.com/watch?v=…"
+msgstr "https://www.youtube.com/watch?v=…"
+
+msgctxt "queue.quickAdd.profileLabel"
+msgid "Downloads with"
+msgstr "Honekin deskargatzen du"
+
+msgctxt "queue.quickAdd.title"
+msgid "Add a link to the queue"
+msgstr "Gehitu esteka bat ilaran"
+
+msgctxt "queue.quickAdd.urlLabel"
+msgid "Link"
+msgstr "Esteka"
+
+msgctxt "queue.resumeAll"
+msgid "Resume All"
+msgstr "Berrekin guztiak"
 
 msgctxt "queue.resumeAllTitle"
 msgid "Resume paused downloads and let the queue keep going"
@@ -1439,17 +1807,105 @@ msgctxt "queue.resumeQueueAction"
 msgid "Resume queue"
 msgstr "Berrekin ilara"
 
-msgctxt "queue.selectedActionsLabel"
-msgid "Selected items"
-msgstr "Hautatutako elementuak"
+#. Plural form "one" for eu: used for counts like 1.
+msgctxt "queue.retryFailed_one"
+msgid "Retry Failed ({{count}})"
+msgstr "Saiatu berriro huts egindakoa ({{count}})"
 
-msgctxt "queue.selectionSummary"
-msgid "{{selected}} selected · {{total}} total"
-msgstr "{{selected}} hautatuta · {{total}} guztira"
+#. Plural form "other" for eu: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "queue.retryFailed_other"
+msgid "Retry Failed ({{count}})"
+msgstr "Saiatu berriro huts egindakoak ({{count}})"
+
+msgctxt "queue.select.all"
+msgid "Select every download shown"
+msgstr "Hautatu erakutsitako deskarga guztiak"
+
+msgctxt "queue.select.clear"
+msgid "Clear"
+msgstr "Garbitu"
+
+#. Plural form "one" for eu: used for counts like 1.
+msgctxt "queue.select.count_one"
+msgid "{{count}} selected"
+msgstr "{{count}} hautatuta"
+
+#. Plural form "other" for eu: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "queue.select.count_other"
+msgid "{{count}} selected"
+msgstr "{{count}} hautatuta"
+
+msgctxt "queue.select.row"
+msgid "Select {{title}}"
+msgstr "Hautatu {{title}}"
+
+msgctxt "queue.sort.addedDesc"
+msgid "Newest first"
+msgstr "Berrienak lehenik"
+
+msgctxt "queue.sort.label"
+msgid "Sort the queue"
+msgstr "Ordenatu ilara"
+
+msgctxt "queue.sort.progressDesc"
+msgid "Progress"
+msgstr "Aurrerapena"
+
+msgctxt "queue.sort.sizeDesc"
+msgid "Largest size"
+msgstr "Tamaina handiena"
+
+msgctxt "queue.sort.statusAsc"
+msgid "Status"
+msgstr "Egoera"
+
+msgctxt "queue.sort.titleAsc"
+msgid "Title A–Z"
+msgstr "Izenburua A–Z"
+
+msgctxt "queue.statusGroup.active"
+msgid "Active"
+msgstr "Aktiboak"
+
+msgctxt "queue.statusGroup.all"
+msgid "All"
+msgstr "Guztiak"
+
+msgctxt "queue.statusGroup.done"
+msgid "Completed"
+msgstr "Amaituak"
+
+msgctxt "queue.statusGroup.error"
+msgid "Error"
+msgstr "Errorea"
+
+msgctxt "queue.statusGroup.paused"
+msgid "Paused"
+msgstr "Etenda"
+
+msgctxt "queue.statusStrip.build"
+msgid "Creelbox {{version}}"
+msgstr "Creelbox {{version}}"
+
+msgctxt "queue.statusStrip.profile"
+msgid "Profile: {{name}}"
+msgstr "Profila: {{name}}"
+
+msgctxt "queue.statusStrip.switchProfile"
+msgid "Change the profile in force: {{name}}"
+msgstr "Aldatu indarrean dagoen profila: {{name}}"
+
+msgctxt "queue.summaryBar"
+msgid "{{active}} active • {{paused}} paused • {{done}} completed • {{error}} errors"
+msgstr "{{active}} aktibo • {{paused}} etenda • {{done}} amaituta • {{error}} errore"
 
 msgctxt "queue.tabLabel"
 msgid "Downloads"
 msgstr "Deskargak"
+
+msgctxt "queue.table.actions"
+msgid "Actions"
+msgstr "Ekintzak"
 
 msgctxt "queue.table.added"
 msgid "Added"
@@ -1543,6 +1999,28 @@ msgctxt "queue.tabTip"
 msgid "Downloads live in the Downloads tab now — open it anytime to track progress."
 msgstr "Deskargak Deskargak fitxan daude orain — ireki edonoiz aurrerapena jarraitzeko."
 
+#. Plural form "one" for eu: used for counts like 1.
+msgctxt "queue.totalCount_one"
+msgid "{{count}} total"
+msgstr "{{count}} guztira"
+
+#. Plural form "other" for eu: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "queue.totalCount_other"
+msgid "{{count}} total"
+msgstr "{{count}} guztira"
+
+msgctxt "queue.view.cards"
+msgid "Show as cards"
+msgstr "Erakutsi txartel gisa"
+
+msgctxt "queue.view.label"
+msgid "How downloads are shown"
+msgstr "Deskargak nola erakusten diren"
+
+msgctxt "queue.view.table"
+msgid "Show as a table"
+msgstr "Erakutsi taula gisa"
+
 msgctxt "releaseNotes.continue"
 msgid "Continue"
 msgstr "Jarraitu"
@@ -1614,6 +2092,14 @@ msgstr "Egiaztatu zure Interneteko konexioa eta saiatu berriro."
 msgctxt "repair.causes.downloadFailed.title"
 msgid "Couldn't download what Creelbox needs"
 msgstr "Ezin izan da Creelbox-k behar duena deskargatu"
+
+msgctxt "repair.causes.downloadStalled.body"
+msgid "Your connection to the download server is too slow or keeps dropping. Try again."
+msgstr "Deskarga-zerbitzarirako konexioa motelegia da edo erortzen ari da. Saiatu berriro."
+
+msgctxt "repair.causes.downloadStalled.title"
+msgid "The download stopped moving"
+msgstr "Deskarga gelditu egin da"
 
 msgctxt "repair.causes.extractFailed.body"
 msgid "Try again to download it fresh."
@@ -1722,10 +2208,6 @@ msgstr "Konfigurazioa gelditu da"
 msgctxt "repair.title"
 msgid "Setup needs your help"
 msgstr "Konfigurazioak zure laguntza behar du"
-
-msgctxt "selectionOrder.editorTitle"
-msgid "How this profile picks"
-msgstr "Profil honek nola aukeratzen duen"
 
 msgctxt "selectionOrder.rank.aacFileType.label"
 msgid "AAC audio"
@@ -1918,6 +2400,316 @@ msgstr "Zergatik hau?"
 msgctxt "selectionOrder.whyTitle"
 msgid "Why the profile picked this"
 msgstr "Zergatik aukeratu duen hau profilak"
+
+msgctxt "settings.appearance.aboutDesc"
+msgid "Version and licence, sharing, and telling us what is wrong."
+msgstr "Bertsioa eta lizentzia, partekatzea, eta zerbait gaizki dagoenean guri jakinaraztea."
+
+msgctxt "settings.appearance.language"
+msgid "Language"
+msgstr "Hizkuntza"
+
+msgctxt "settings.appearance.languageDesc"
+msgid "Creelbox speaks fifty."
+msgstr "Creelbox berrogeita hamar hizkuntzatan mintzo da."
+
+msgctxt "settings.appearance.theme"
+msgid "Theme"
+msgstr "Gaia"
+
+msgctxt "settings.appearance.themeCycleSub"
+msgid "The rail button cycles the same setting"
+msgstr "Alboko barrako botoiak ezarpen bera txandakatzen du"
+
+msgctxt "settings.appearance.themeDarkSub"
+msgid "Creelbox dark ink"
+msgstr "Creelbox tinta iluna"
+
+msgctxt "settings.appearance.themeDesc"
+msgid "Follow the system, or pick light or dark. The rail button cycles the same setting."
+msgstr "Jarraitu sistemari, edo aukeratu argia ala iluna. Alboko barrako botoiak ezarpen bera txandakatzen du."
+
+msgctxt "settings.appearance.themeLightSub"
+msgid "Clean mint & white"
+msgstr "Menda garbia eta zuria"
+
+msgctxt "settings.appearance.themeSystemSub"
+msgid "Follow OS appearance"
+msgstr "Jarraitu sistemaren itxurari"
+
+msgctxt "settings.appearance.zoom"
+msgid "Interface size"
+msgstr "Interfazearen tamaina"
+
+msgctxt "settings.appearance.zoomDesc"
+msgid "Scales every screen."
+msgstr "Pantaila guztiak eskalatzen ditu."
+
+msgctxt "settings.autoSaved"
+msgid "Auto-saved"
+msgstr "Automatikoki gordeta"
+
+msgctxt "settings.behavior.reportsFootnote"
+msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
+msgstr "Zure erregistroak eta aplikazioaren xehetasunak fitxategi bakar batean jartzen ditu Deskargak karpetan, GitHub-eko arazo-txosten bati eransteko prest. Zure erabiltzaile-karpetaren izena kentzen da; bideoen estekak eta izenburuak mantentzen dira."
+
+msgctxt "settings.files.resetDefault"
+msgid "Reset default"
+msgstr "Berrezarri lehenetsia"
+
+msgctxt "settings.groups.about"
+msgid "About Creelbox"
+msgstr "Creelbox-ri buruz"
+
+msgctxt "settings.groups.appearance"
+msgid "Appearance"
+msgstr "Itxura"
+
+msgctxt "settings.groups.atOnce"
+msgid "At the same time"
+msgstr "Aldi berean"
+
+msgctxt "settings.groups.connection"
+msgid "Connection"
+msgstr "Konexioa"
+
+msgctxt "settings.groups.cookies"
+msgid "Cookies"
+msgstr "Cookie-ak"
+
+msgctxt "settings.groups.explore"
+msgid "Explore"
+msgstr "Esploratu"
+
+msgctxt "settings.groups.failures"
+msgid "When something goes wrong"
+msgstr "Zerbait gaizki doanean"
+
+msgctxt "settings.groups.files"
+msgid "Names and folders"
+msgstr "Izenak eta karpetak"
+
+msgctxt "settings.groups.media"
+msgid "Media preferences"
+msgstr "Multimedia-hobespenak"
+
+msgctxt "settings.groups.pacing"
+msgid "Pacing"
+msgstr "Erritmoa"
+
+msgctxt "settings.groups.playlists"
+msgid "Playlists"
+msgstr "Erreprodukzio-zerrendak"
+
+msgctxt "settings.groups.shortcut"
+msgid "Shortcut"
+msgstr "Lasterbidea"
+
+msgctxt "settings.groups.speed"
+msgid "Speed"
+msgstr "Abiadura"
+
+msgctxt "settings.groups.whileRunning"
+msgid "While it runs"
+msgstr "Exekutatzen den bitartean"
+
+msgctxt "settings.nav.about"
+msgid "About"
+msgstr "Honi buruz"
+
+msgctxt "settings.nav.appearance"
+msgid "Appearance"
+msgstr "Itxura"
+
+msgctxt "settings.nav.behavior"
+msgid "Behaviour"
+msgstr "Portaera"
+
+msgctxt "settings.nav.cookies"
+msgid "Cookies"
+msgstr "Cookie-ak"
+
+msgctxt "settings.nav.downloads"
+msgid "Downloads"
+msgstr "Deskargak"
+
+msgctxt "settings.nav.explore"
+msgid "Explore"
+msgstr "Esploratu"
+
+msgctxt "settings.nav.files"
+msgid "Files and folders"
+msgstr "Fitxategiak eta karpetak"
+
+msgctxt "settings.nav.heading"
+msgid "Settings"
+msgstr "Ezarpenak"
+
+msgctxt "settings.nav.label"
+msgid "Settings sections"
+msgstr "Ezarpenen atalak"
+
+msgctxt "settings.nav.network"
+msgid "Network"
+msgstr "Sarea"
+
+msgctxt "settings.nav.playlists"
+msgid "Playlists"
+msgstr "Erreprodukzio-zerrendak"
+
+msgctxt "settings.nav.profiles"
+msgid "Profiles"
+msgstr "Profilak"
+
+msgctxt "settings.navGroup.browser"
+msgid "Browser & Auth"
+msgstr "Nabigatzailea eta autentifikazioa"
+
+msgctxt "settings.navGroup.engine"
+msgid "Engine & Network"
+msgstr "Motorra eta sarea"
+
+msgctxt "settings.navGroup.general"
+msgid "General"
+msgstr "Orokorra"
+
+msgctxt "settings.navGroup.system"
+msgid "System"
+msgstr "Sistema"
+
+msgctxt "settings.navPill.all"
+msgid "All"
+msgstr "Guztiak"
+
+msgctxt "settings.navPill.hidden"
+msgid "Hidden"
+msgstr "Ezkutuak"
+
+msgctxt "settings.navPill.off"
+msgid "Off"
+msgstr "Desaktibatuta"
+
+msgctxt "settings.network.pacingValuesSub"
+msgid "Values are in seconds"
+msgstr "Balioak segundotan daude"
+
+msgctxt "settings.savedFlash"
+msgid "Saved ✓"
+msgstr "Gordeta ✓"
+
+msgctxt "settings.search.clear"
+msgid "Clear"
+msgstr "Garbitu"
+
+msgctxt "settings.search.empty"
+msgid "Nothing in settings matches “{{query}}”."
+msgstr "Ezarpenetan ez dator ezer bat «{{query}}» bilaketarekin."
+
+msgctxt "settings.search.placeholder"
+msgid "Search settings… (Ctrl+F)"
+msgstr "Bilatu ezarpenetan… (Ctrl+F)"
+
+#. Plural form "one" for eu: used for counts like 1.
+msgctxt "settings.search.resultsCount_one"
+msgid "Matched {{count}} section — edit directly below."
+msgstr "Atal {{count}} bat dator — editatu zuzenean behean."
+
+#. Plural form "other" for eu: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "settings.search.resultsCount_other"
+msgid "Matched {{count}} sections — edit directly below."
+msgstr "{{count}} atal datoz bat — editatu zuzenean behean."
+
+msgctxt "settings.search.resultsHeading"
+msgid "Search results for “{{query}}”"
+msgstr "«{{query}}» bilaketaren emaitzak"
+
+msgctxt "settings.sections.about.lede"
+msgid "What this is, and how to tell us something about it."
+msgstr "Zer den hau, eta nola jakinarazi horri buruzko zerbait guri."
+
+msgctxt "settings.sections.about.title"
+msgid "About"
+msgstr "Honi buruz"
+
+msgctxt "settings.sections.appearance.lede"
+msgid "How the window looks and what language it speaks."
+msgstr "Leihoak nolako itxura duen eta zein hizkuntzatan mintzo den."
+
+msgctxt "settings.sections.appearance.title"
+msgid "Appearance"
+msgstr "Itxura"
+
+msgctxt "settings.sections.behavior.lede"
+msgid "What the app does while it runs, and what it leaves behind."
+msgstr "Aplikazioak zer egiten duen exekutatzen den bitartean, eta zer uzten duen atzean."
+
+msgctxt "settings.sections.behavior.title"
+msgid "Behaviour"
+msgstr "Portaera"
+
+msgctxt "settings.sections.cookies.lede"
+msgid "How Creelbox proves to a site that you are signed in."
+msgstr "Nola frogatzen dion Creelbox-k gune bati saioa hasita duzula."
+
+msgctxt "settings.sections.cookies.title"
+msgid "Cookies"
+msgstr "Cookie-ak"
+
+msgctxt "settings.sections.downloads.lede"
+msgid "How many things run at once, and what happens when one fails."
+msgstr "Zenbat gauza exekutatzen diren aldi berean, eta zer gertatzen den batek huts egiten duenean."
+
+msgctxt "settings.sections.downloads.title"
+msgid "Downloads"
+msgstr "Deskargak"
+
+msgctxt "settings.sections.explore.lede"
+msgid "The browser built into Creelbox, and the sign-in it keeps."
+msgstr "Creelbox-n integratutako nabigatzailea, eta gordetzen duen saio-hasiera."
+
+msgctxt "settings.sections.explore.title"
+msgid "Explore"
+msgstr "Esploratu"
+
+msgctxt "settings.sections.files.lede"
+msgid "What a finished download is called and where it lands."
+msgstr "Nola deitzen den amaitutako deskarga bat eta non gordetzen den."
+
+msgctxt "settings.sections.files.title"
+msgid "Files and folders"
+msgstr "Fitxategiak eta karpetak"
+
+msgctxt "settings.sections.network.lede"
+msgid "How requests leave this machine, and how fast they go out."
+msgstr "Nola ateratzen diren eskaerak makina honetatik, eta zein azkar doazen."
+
+msgctxt "settings.sections.network.title"
+msgid "Network"
+msgstr "Sarea"
+
+msgctxt "settings.sections.playlists.lede"
+msgid "How much of a long list Creelbox looks at before you choose."
+msgstr "Zerrenda luze baten zenbat zati begiratzen dituen Creelbox-k zuk aukeratu aurretik."
+
+msgctxt "settings.sections.playlists.title"
+msgid "Playlists"
+msgstr "Erreprodukzio-zerrendak"
+
+msgctxt "settings.sections.profiles.lede"
+msgid "Which track and which picture Creelbox reaches for first."
+msgstr "Zein pista eta zein irudi bilatzen dituen lehenik Creelbox-k."
+
+msgctxt "settings.sections.profiles.title"
+msgid "Profiles"
+msgstr "Profilak"
+
+msgctxt "settings.stepper.decrease"
+msgid "Fewer: {{label}}"
+msgstr "Gutxiago: {{label}}"
+
+msgctxt "settings.stepper.increase"
+msgid "More: {{label}}"
+msgstr "Gehiago: {{label}}"
 
 msgctxt "share.copied"
 msgid "Copied!"
@@ -2121,6 +2913,10 @@ msgctxt "status.retryingTransfer"
 msgid "Connection stalled, retrying ({{attempt}}/{{total}})…"
 msgstr "Konexioa gelditu da, berriro saiatzen ({{attempt}}/{{total}})…"
 
+msgctxt "status.retryingWithoutSignIn"
+msgid "Trying again without your Explore sign-in…"
+msgstr "Berriro saiatzen zure Esploratu saiorik gabe…"
+
 msgctxt "status.signingInWithExplore"
 msgid "Signing in with your Explore account…"
 msgstr "Zure Esploratu fitxako kontuarekin saioa hasten…"
@@ -2219,6 +3015,22 @@ msgctxt "tray.tooltip"
 msgid "Creelbox"
 msgstr "Creelbox"
 
+msgctxt "update.availablePill"
+msgid "v{{version}} ready"
+msgstr "v{{version}} prest"
+
+msgctxt "update.checkFailed"
+msgid "Could not check for updates"
+msgstr "Ezin izan da eguneratzerik egiaztatu"
+
+msgctxt "update.checkForUpdates"
+msgid "Check for updates"
+msgstr "Bilatu eguneratzeak"
+
+msgctxt "update.checking"
+msgid "Checking…"
+msgstr "Egiaztatzen…"
+
 msgctxt "update.copied"
 msgid "Copied command to clipboard"
 msgstr "Komandoa arbelean kopiatu da"
@@ -2242,6 +3054,10 @@ msgstr "Deskargatu DMG ↗"
 msgctxt "update.downloading"
 msgid "Downloading…"
 msgstr "Deskargatzen…"
+
+msgctxt "update.downloadingPercent"
+msgid "Downloading {{percent}}%"
+msgstr "Deskargatzen {{percent}}%"
 
 msgctxt "update.install"
 msgid "Install & Restart"
@@ -2283,6 +3099,10 @@ msgctxt "update.upgrading"
 msgid "Upgrading…"
 msgstr "Eguneratzen…"
 
+msgctxt "update.upToDate"
+msgid "Up to date"
+msgstr "Eguneratuta"
+
 #. Plural form "one" for eu: used for counts like 1.
 msgctxt "videoCard.chapters_one"
 msgid "{{count}} chapter"
@@ -2298,12 +3118,12 @@ msgid "Loading…"
 msgstr "Kargatzen…"
 
 msgctxt "videoCodec.auto"
-msgid "Auto"
-msgstr "Automatikoa"
+msgid "Auto (AV1 first)"
+msgstr "Automatikoa (AV1 lehenik)"
 
 msgctxt "videoCodec.description"
-msgid "Which codec to take first among streams of the same height. Auto keeps yt-dlp's own order, which favours AV1, the smallest; H.264 plays on older TVs and phones."
-msgstr "Zein kodek hartu lehenik altuera bereko korronteen artean. «Automatikoa» aukerak yt-dlp-ren ordena propioari eusten dio, AV1 lehenesten duena, txikiena; H.264 telebista eta telefono zaharretan erreproduzitzen da."
+msgid "Which codec to take first among streams of the same height. Auto keeps Creelbox's order: AV1 first, the smallest files, then VP9; H.264 plays on older TVs and phones."
+msgstr "Zein kodek hartu lehenik altuera bereko korronteen artean. «Automatikoa» aukerak Creelbox-ren ordenari eusten dio: AV1 lehenik, fitxategi txikienak, gero VP9; H.264 telebista eta telefono zaharretan erreproduzitzen da."
 
 msgctxt "videoCodec.h264"
 msgid "H.264 first"
@@ -2321,43 +3141,99 @@ msgctxt "videoCodec.vp9"
 msgid "VP9 first"
 msgstr "VP9 lehenik"
 
-msgctxt "wizard.bulk.acceptedCount"
-msgid "Ready"
-msgstr "Prest"
+msgctxt "wizard.blueprint.batchFootnote"
+msgid "Each video resolves your chosen tier independently"
+msgstr "Bideo bakoitzak aukeratutako maila bere aldetik ebazten du"
 
-msgctxt "wizard.bulk.description"
-msgid "Paste video, playlist, channel, search, or audio URLs. Creelbox will clean duplicates before queueing."
-msgstr "Itsatsi bideo-, erreprodukzio-zerrenda-, kanal-, bilaketa- edo audio-URLak. Creelbox-k bikoizketak garbituko ditu ilaran jarri aurretik."
+msgctxt "wizard.blueprint.collagePill"
+msgid "{{selected}} / {{total}} videos"
+msgstr "{{selected}} / {{total}} bideo"
 
-msgctxt "wizard.bulk.emptyPreview"
-msgid "Paste one or more URLs to preview the batch."
-msgstr "Itsatsi URL bat edo gehiago multzoaren aurrebista ikusteko."
+msgctxt "wizard.blueprint.downloadNow"
+msgid "Download Now"
+msgstr "Deskargatu orain"
 
-msgctxt "wizard.bulk.ignoredCount"
-msgid "Ignored"
-msgstr "Ezikusi"
+msgctxt "wizard.blueprint.items"
+msgid "Items"
+msgstr "Elementuak"
 
-msgctxt "wizard.bulk.needsAtLeastOne"
-msgid "Add at least one supported URL to continue."
-msgstr "Gehitu onartutako URL bat gutxienez jarraitzeko."
+msgctxt "wizard.blueprint.itemsCount"
+msgid "{{selected}} of {{total}} videos"
+msgstr "{{selected}} / {{total}} bideo"
 
-msgctxt "wizard.bulk.reject.duplicate"
-msgid "Duplicate"
-msgstr "Bikoiztua"
+msgctxt "wizard.blueprint.loadedCount"
+msgid "Playlist ({{count}} loaded)"
+msgstr "Erreprodukzio-zerrenda ({{count}} kargatuta)"
 
-msgctxt "wizard.bulk.textareaLabel"
-msgid "URL list"
-msgstr "URL zerrenda"
+msgctxt "wizard.blueprint.mixedProfiles"
+msgid "Mixed profiles ({{count}})"
+msgstr "Profil nahasiak ({{count}})"
 
-msgctxt "wizard.bulk.textareaPlaceholder"
-msgid ""
-"https://example.com/video-1\n"
-"https://example.com/video-2\n"
-"https://example.com/video-3"
-msgstr ""
-"https://video.example/one\n"
-"https://video.example/two\n"
-"https://video.example/three"
+msgctxt "wizard.blueprint.none"
+msgid "None"
+msgstr "Batere ez"
+
+msgctxt "wizard.blueprint.noneSelected"
+msgid "None selected"
+msgstr "Bat ere ez hautatuta"
+
+msgctxt "wizard.blueprint.off"
+msgid "Off"
+msgstr "Desaktibatuta"
+
+msgctxt "wizard.blueprint.perItem"
+msgid "Per item"
+msgstr "Elementuko"
+
+msgctxt "wizard.blueprint.perProfileFolders"
+msgid "Each profile's folder"
+msgstr "Profil bakoitzaren karpeta"
+
+msgctxt "wizard.blueprint.pillWithSize"
+msgid "Blueprint · {{size}}"
+msgstr "Planoa · {{size}}"
+
+msgctxt "wizard.blueprint.probedReady"
+msgid "Probed & ready"
+msgstr "Aztertuta eta prest"
+
+#. Plural form "one" for eu: used for counts like 1.
+msgctxt "wizard.blueprint.queueNowCount_one"
+msgid "Queue {{count}} Item Now"
+msgstr "Jarri {{count}} elementu ilaran orain"
+
+#. Plural form "other" for eu: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.blueprint.queueNowCount_other"
+msgid "Queue {{count}} Items Now"
+msgstr "Jarri {{count}} elementu ilaran orain"
+
+msgctxt "wizard.blueprint.sbChapters"
+msgid "Chapters"
+msgstr "Kapituluak"
+
+msgctxt "wizard.blueprint.sbRemove"
+msgid "Remove"
+msgstr "Kendu"
+
+msgctxt "wizard.blueprint.sbWithCount"
+msgid "{{mode}} ({{count}})"
+msgstr "{{mode}} ({{count}})"
+
+msgctxt "wizard.blueprint.singleFootnote"
+msgid "Uses your chosen format and save options"
+msgstr "Aukeratu dituzun formatu- eta gordetze-aukerak erabiltzen ditu"
+
+msgctxt "wizard.blueprint.singleItem"
+msgid "1 video"
+msgstr "Bideo 1"
+
+msgctxt "wizard.blueprint.singleTag"
+msgid "Single"
+msgstr "Bakarra"
+
+msgctxt "wizard.blueprint.trigger"
+msgid "Blueprint"
+msgstr "Planoa"
 
 msgctxt "wizard.bulk.title"
 msgid "Bulk URLs"
@@ -2437,10 +3313,6 @@ msgctxt "wizard.confirm.labelVideo"
 msgid "Video"
 msgstr "Bideoa"
 
-msgctxt "wizard.confirm.landIn"
-msgid "Your file will land in"
-msgstr "Zure fitxategia hemen gordeko da"
-
 #. Plural form "one" for eu: used for counts like 1.
 msgctxt "wizard.confirm.landInMultiProfile_one"
 msgid "It'll land in the destination below"
@@ -2469,13 +3341,15 @@ msgctxt "wizard.confirm.profileBreakdownHeading"
 msgid "Profiles in this batch"
 msgstr "Multzo honetako profilak"
 
-msgctxt "wizard.confirm.pullIt"
-msgid "Pull it! ↓"
-msgstr "Deskargatu! ↓"
+#. Plural form "one" for eu: used for counts like 1.
+msgctxt "wizard.confirm.queueCountButton_one"
+msgid "Queue {{count}} Item"
+msgstr "Jarri {{count}} elementu ilaran"
 
-msgctxt "wizard.confirm.pullItTooltip"
-msgid "Skips the queue — starts now, runs alongside other active downloads"
-msgstr "Ilara saltatzen du — orain hasten da, aktibo dauden beste deskargekin batera"
+#. Plural form "other" for eu: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.confirm.queueCountButton_other"
+msgid "Queue {{count}} Items"
+msgstr "Jarri {{count}} elementu ilaran"
 
 msgctxt "wizard.confirm.readyHeadline"
 msgid "Ready to pull it in!"
@@ -2533,6 +3407,10 @@ msgctxt "wizard.folder.pictures"
 msgid "Pictures"
 msgstr "Irudiak"
 
+msgctxt "wizard.folder.subfolder.hint"
+msgid "Keeps playlists and batches cleanly organized"
+msgstr "Erreprodukzio-zerrendak eta multzoak txukun antolatuta mantentzen ditu"
+
 msgctxt "wizard.folder.subfolder.invalid"
 msgid "Folder name has invalid characters"
 msgstr "Karpeta-izenak baliogabeko karaktereak ditu"
@@ -2548,6 +3426,14 @@ msgstr "Gorde azpikarpeta baten barruan"
 msgctxt "wizard.folder.videos"
 msgid "Movies"
 msgstr "Filmak"
+
+msgctxt "wizard.footer.skipToSave"
+msgid "Skip to Save & Queue"
+msgstr "Saltatu Gorde eta ilaran jartzera"
+
+msgctxt "wizard.footer.stepProgress"
+msgid "Step {{current}} of {{total}}"
+msgstr "{{current}}. urratsa / {{total}}"
 
 msgctxt "wizard.formats.audio"
 msgid "Audio"
@@ -2598,6 +3484,14 @@ msgstr "Azterketa mugatu da"
 msgctxt "wizard.formats.botWall.retryCta"
 msgid "Retry"
 msgstr "Saiatu berriro"
+
+msgctxt "wizard.formats.codecFilter.all"
+msgid "All"
+msgstr "Guztiak"
+
+msgctxt "wizard.formats.codecFilter.label"
+msgid "Show one codec"
+msgstr "Erakutsi kodek bakarra"
 
 msgctxt "wizard.formats.convert.bitrate"
 msgid "Bitrate"
@@ -3035,25 +3929,53 @@ msgctxt "wizard.formats.savesAs.reset"
 msgid "WebM can't hold {{codec}}, so the file type went back to Auto."
 msgstr "WebM-k ezin du {{codec}} onartu, beraz fitxategi-mota Automatikora itzuli da."
 
-msgctxt "wizard.formats.savesAs.value"
-msgid "Saves as .{{ext}}"
-msgstr ".{{ext}} gisa gordetzen da"
-
 msgctxt "wizard.formats.sizeUnknown"
 msgid "Size unknown"
 msgstr "Tamaina ezezaguna"
 
-msgctxt "wizard.formats.skipToConfirm"
-msgid "Skip to confirm"
-msgstr "Saltatu berrespenera"
-
-msgctxt "wizard.formats.skipToConfirmTooltip"
-msgid "Uses your saved preferences for all remaining steps. To change a setting, continue step by step instead — your choice will be saved for next time."
-msgstr "Gordetako lehentasunak erabiltzen ditu gainerako urrats guztietan. Ezarpen bat aldatzeko, jarraitu urratsez urrats — zure aukera hurrengo aldirako gordeko da."
-
 msgctxt "wizard.formats.sniffing"
 msgid "Sniffing out the best formats for you…"
 msgstr "Zuretzako formaturik onenak bilatzen…"
+
+msgctxt "wizard.formats.table.bitrate"
+msgid "Bitrate"
+msgstr "Bit-tasa"
+
+msgctxt "wizard.formats.table.choose"
+msgid "Choose a stream"
+msgstr "Aukeratu korronte bat"
+
+msgctxt "wizard.formats.table.codec"
+msgid "Codec"
+msgstr "Kodeka"
+
+msgctxt "wizard.formats.table.details"
+msgid "Details"
+msgstr "Xehetasunak"
+
+msgctxt "wizard.formats.table.fps"
+msgid "FPS"
+msgstr "FPS"
+
+msgctxt "wizard.formats.table.notes"
+msgid "Notes"
+msgstr "Oharrak"
+
+msgctxt "wizard.formats.table.quality"
+msgid "Quality"
+msgstr "Kalitatea"
+
+msgctxt "wizard.formats.table.range"
+msgid "Range"
+msgstr "Tartea"
+
+msgctxt "wizard.formats.table.resolution"
+msgid "Resolution"
+msgstr "Bereizmena"
+
+msgctxt "wizard.formats.table.size"
+msgid "Size"
+msgstr "Tamaina"
 
 msgctxt "wizard.formats.total"
 msgid "Total"
@@ -3066,6 +3988,14 @@ msgstr "Bideoa"
 msgctxt "wizard.formats.withAudio"
 msgid "with audio"
 msgstr "audioarekin"
+
+msgctxt "wizard.header.backToExplore"
+msgid "Explore"
+msgstr "Esploratu"
+
+msgctxt "wizard.header.backToUrlDeck"
+msgid "URL Deck"
+msgstr "URL panela"
 
 msgctxt "wizard.listPrompt.backgroundHint"
 msgid "With {{profileName}}. If it has more than {{count}} videos, Downloads asks how many."
@@ -3182,6 +4112,14 @@ msgstr "Konfiguratu ireki duzun bideoa bakarrik. Zerrenda ez da kargatzen."
 msgctxt "wizard.listPrompt.withProfile"
 msgid "With {{profileName}}"
 msgstr "Honekin: {{profileName}}"
+
+msgctxt "wizard.options.outputTitle"
+msgid "Output & Metadata Options"
+msgstr "Irteera- eta metadatu-aukerak"
+
+msgctxt "wizard.options.sponsorBlockTitle"
+msgid "SponsorBlock Filtering"
+msgstr "SponsorBlock iragazkia"
 
 msgctxt "wizard.output.embedChapters.description"
 msgid "Chapter markers navigable in any modern player."
@@ -3431,6 +4369,14 @@ msgctxt "wizard.playlist.headingGeneric"
 msgid "Videos to download"
 msgstr "Deskargatzeko bideoak"
 
+msgctxt "wizard.playlist.inlineBatchDefault"
+msgid "Batch default"
+msgstr "Multzoaren lehenetsia"
+
+msgctxt "wizard.playlist.inlineProfilesToggle"
+msgid "Inline per-item profiles"
+msgstr "Elementu bakoitzeko profilak lerroan"
+
 #. Plural form "one" for eu: used for counts like 1.
 msgctxt "wizard.playlist.itemCount_one"
 msgid "{{count}} video"
@@ -3440,26 +4386,6 @@ msgstr "{{count}} bideo"
 msgctxt "wizard.playlist.itemCount_other"
 msgid "{{count}} videos"
 msgstr "{{count}} bideo"
-
-#. Plural form "one" for eu: used for counts like 1.
-msgctxt "wizard.playlist.itemCountAudio_one"
-msgid "{{count}} track"
-msgstr "{{count}} pista"
-
-#. Plural form "other" for eu: used for counts like 0, 2, 3, 4, 5, 6.
-msgctxt "wizard.playlist.itemCountAudio_other"
-msgid "{{count}} tracks"
-msgstr "{{count}} pista"
-
-#. Plural form "one" for eu: used for counts like 1.
-msgctxt "wizard.playlist.itemCountBulk_one"
-msgid "{{count}} URL"
-msgstr "{{count}} URL"
-
-#. Plural form "other" for eu: used for counts like 0, 2, 3, 4, 5, 6.
-msgctxt "wizard.playlist.itemCountBulk_other"
-msgid "{{count}} URLs"
-msgstr "{{count}} URL"
 
 msgctxt "wizard.playlist.loadingItems"
 msgid "Fetching playlist…"
@@ -3533,6 +4459,10 @@ msgctxt "wizard.playlist.rangeApply"
 msgid "Apply range"
 msgstr "Aplikatu tartea"
 
+msgctxt "wizard.playlist.rangeApplyShort"
+msgid "Apply"
+msgstr "Aplikatu"
+
 msgctxt "wizard.playlist.rangeFrom"
 msgid "From"
 msgstr "Hemendik"
@@ -3565,19 +4495,33 @@ msgctxt "wizard.playlist.restore"
 msgid "Restore"
 msgstr "Leheneratu"
 
+msgctxt "wizard.playlist.rowSelectionTip"
+msgid "Tip: Click any row to toggle selection"
+msgstr "Aholkua: egin klik edozein errenkadatan hautapena txandakatzeko"
+
+msgctxt "wizard.playlist.searchClear"
+msgid "Clear search"
+msgstr "Garbitu bilaketa"
+
+msgctxt "wizard.playlist.searchEmptyDesc"
+msgid "Try another keyword or clear the filter to show all loaded items."
+msgstr "Probatu beste hitz batekin edo garbitu iragazkia kargatutako elementu guztiak erakusteko."
+
+msgctxt "wizard.playlist.searchEmptyTitle"
+msgid "No matching items"
+msgstr "Ez dago bat datorren elementurik"
+
+msgctxt "wizard.playlist.searchPlaceholder"
+msgid "Filter playlist tracks by song, artist, or URL…"
+msgstr "Iragazi zerrendako pistak abestiaren, artistaren edo URLaren arabera…"
+
 msgctxt "wizard.playlist.selectAll"
 msgid "Select all"
 msgstr "Hautatu guztiak"
 
-#. Plural form "one" for eu: used for counts like 1.
-msgctxt "wizard.playlist.selectedCount_one"
-msgid "{{count}} selected"
-msgstr "{{count}} hautatuta"
-
-#. Plural form "other" for eu: used for counts like 0, 2, 3, 4, 5, 6.
-msgctxt "wizard.playlist.selectedCount_other"
-msgid "{{count}} selected"
-msgstr "{{count}} hautatuta"
+msgctxt "wizard.playlist.selectedTotalTag"
+msgid "{{selected}} of {{total}} selected"
+msgstr "{{selected}} / {{total}} hautatuta"
 
 msgctxt "wizard.playlist.selectNone"
 msgid "Select none"
@@ -3586,6 +4530,10 @@ msgstr "Ez hautatu ezer"
 msgctxt "wizard.playlist.sortApi"
 msgid "Playlist order"
 msgstr "Erreprodukzio-zerrendaren ordena"
+
+msgctxt "wizard.playlist.sortDurationAsc"
+msgid "Shortest"
+msgstr "Laburrenak"
 
 msgctxt "wizard.playlist.sortFetchingDates"
 msgid "Fetching upload dates…"
@@ -3652,6 +4600,10 @@ msgstr "{{count}} elementu"
 msgctxt "wizard.playlistPresets.itemCount_other"
 msgid "{{count}} items"
 msgstr "{{count}} elementu"
+
+msgctxt "wizard.playlistPresets.selectedCount"
+msgid "{{count}} selected"
+msgstr "{{count}} hautatuta"
 
 msgctxt "wizard.playlistPresets.subhead"
 msgid "Each video resolves the chosen tier independently — heterogeneous playlists work without surprises."
@@ -3720,10 +4672,6 @@ msgstr "Aldatu orokorra"
 msgctxt "wizard.profileEditor.action.chooseFolder"
 msgid "Choose destination folder"
 msgstr "Aukeratu helburuko karpeta"
-
-msgctxt "wizard.profileEditor.action.chooseIcon"
-msgid "Choose profile icon"
-msgstr "Aukeratu profilaren ikonoa"
 
 msgctxt "wizard.profileEditor.action.removeLanguage"
 msgid "Remove {{code}}"
@@ -3853,6 +4801,10 @@ msgctxt "wizard.profileEditor.dialogTitle"
 msgid "Download Profile"
 msgstr "Deskarga-profila"
 
+msgctxt "wizard.profileEditor.dialogTitleNamed"
+msgid "Edit profile — {{profileName}}"
+msgstr "Editatu profila — {{profileName}}"
+
 msgctxt "wizard.profileEditor.error.changeGlobalDestination"
 msgid "Could not change global destination."
 msgstr "Ezin izan da helburu orokorra aldatu."
@@ -3889,10 +4841,6 @@ msgctxt "wizard.profileEditor.field.languages"
 msgid "Languages"
 msgstr "Hizkuntzak"
 
-msgctxt "wizard.profileEditor.field.name"
-msgid "Profile name"
-msgstr "Profilaren izena"
-
 msgctxt "wizard.profileEditor.field.nameAndIcon"
 msgid "Profile name and icon"
 msgstr "Profilaren izena eta ikonoa"
@@ -3904,6 +4852,14 @@ msgstr "Jatorrizko audioa"
 msgctxt "wizard.profileEditor.field.overridePath"
 msgid "Profile override path"
 msgstr "Profilaren gainidazketaren bide-izena"
+
+msgctxt "wizard.profileEditor.field.pinToUrl"
+msgid "Pin to URL quick profiles"
+msgstr "Ainguratu URL profil bizkorretan"
+
+msgctxt "wizard.profileEditor.field.pinToUrlHint"
+msgid "Show in the 1-click switch bar on the URL screen (max {{count}})"
+msgstr "Erakutsi URL pantailako klik bakarreko barra aldagarrian (gehienez {{count}})"
 
 msgctxt "wizard.profileEditor.field.quality"
 msgid "Quality"
@@ -3953,6 +4909,10 @@ msgctxt "wizard.profileEditor.goal.smartTv.tag"
 msgid "MP4 · H.264"
 msgstr "MP4 · H.264"
 
+msgctxt "wizard.profileEditor.howProfilePicks"
+msgid "How this profile picks"
+msgstr "Profil honek nola aukeratzen duen"
+
 msgctxt "wizard.profileEditor.icon.archive"
 msgid "Archive"
 msgstr "Artxiboa"
@@ -3992,6 +4952,10 @@ msgstr "Podcasta"
 msgctxt "wizard.profileEditor.icon.video"
 msgid "Video"
 msgstr "Bideoa"
+
+msgctxt "wizard.profileEditor.iconSelected"
+msgid "Icon: {{label}}"
+msgstr "Ikonoa: {{label}}"
 
 msgctxt "wizard.profileEditor.mediaMode.audioOnly.description"
 msgid "Music or podcasts"
@@ -4041,14 +5005,6 @@ msgctxt "wizard.profileEditor.note.subtitlesOnly"
 msgid "This profile queues subtitle files only. Video, audio, SponsorBlock, and media conversion are skipped."
 msgstr "Profil honek azpititulu-fitxategiak soilik jartzen ditu ilaran. Bideoa, audioa, SponsorBlock eta multimedia-bihurketa saltatzen dira."
 
-msgctxt "wizard.profileEditor.panel.advanced.description"
-msgid "Profiles inherit the global destination unless you set a profile override."
-msgstr "Profilek helburu orokorra heredatzen dute, profilaren gainidazketa bat ezartzen ez baduzu."
-
-msgctxt "wizard.profileEditor.panel.advanced.title"
-msgid "Advanced options"
-msgstr "Aukera aurreratuak"
-
 msgctxt "wizard.profileEditor.panel.downloadType.description"
 msgid "Choose the primary way you want to download."
 msgstr "Aukeratu deskargatzeko modu nagusia."
@@ -4056,6 +5012,14 @@ msgstr "Aukeratu deskargatzeko modu nagusia."
 msgctxt "wizard.profileEditor.panel.downloadType.title"
 msgid "Download type"
 msgstr "Deskarga-mota"
+
+msgctxt "wizard.profileEditor.panel.extras.description"
+msgid "The extra files this profile writes, and the parts it skips."
+msgstr "Profil honek idazten dituen fitxategi gehigarriak, eta saltatzen dituen zatiak."
+
+msgctxt "wizard.profileEditor.panel.extras.title"
+msgid "Extras"
+msgstr "Gehigarriak"
 
 msgctxt "wizard.profileEditor.panel.identity.description"
 msgid "Name and icon shown in Quick Download, Bulk URLs, and profile lists."
@@ -4078,6 +5042,14 @@ msgstr "{{count}} gaituta"
 msgctxt "wizard.profileEditor.panel.output.title"
 msgid "Output options"
 msgstr "Irteera-aukerak"
+
+msgctxt "wizard.profileEditor.panel.saving.description"
+msgid "Where this profile saves, and the name each file takes."
+msgstr "Profil honek non gordetzen duen, eta fitxategi bakoitzak hartzen duen izena."
+
+msgctxt "wizard.profileEditor.panel.saving.title"
+msgid "Where it saves"
+msgstr "Non gordetzen duen"
 
 msgctxt "wizard.profileEditor.panel.sponsorBlock.title"
 msgid "SponsorBlock"
@@ -4131,6 +5103,34 @@ msgctxt "wizard.profileEditor.subtitleSource.manualOnly"
 msgid "Manual only"
 msgstr "Eskuzkoak soilik"
 
+msgctxt "wizard.profileEditor.tabBadge.audio"
+msgid "Audio"
+msgstr "Audioa"
+
+msgctxt "wizard.profileEditor.tabBadge.best"
+msgid "Best"
+msgstr "Onena"
+
+msgctxt "wizard.profileEditor.tabBadge.subtitles"
+msgid "Subs"
+msgstr "Azpitit."
+
+msgctxt "wizard.profileEditor.tabs.basics"
+msgid "Basics & Media"
+msgstr "Oinarrizkoak eta multimedia"
+
+msgctxt "wizard.profileEditor.tabs.extras"
+msgid "Extras & SB"
+msgstr "Gehigarriak eta SB"
+
+msgctxt "wizard.profileEditor.tabs.save"
+msgid "Where it saves"
+msgstr "Non gordetzen duen"
+
+msgctxt "wizard.profileEditor.tabs.subtitles"
+msgid "Subtitles"
+msgstr "Azpitituluak"
+
 msgctxt "wizard.profileSwitchRow.helpAria"
 msgid "{{label}} help"
 msgstr "Laguntza: {{label}}"
@@ -4158,14 +5158,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.areas.subtitles"
 msgid "subtitles"
 msgstr "azpitituluak"
-
-msgctxt "wizard.review.callout.body"
-msgid "Subtitles, SponsorBlock, extras like the thumbnail, folder and file name used to be separate steps. Click a row to change it."
-msgstr "Azpitituluak, SponsorBlock, miniatura bezalako gehigarriak, karpeta eta fitxategi-izena urrats bereiziak ziren lehen. Egin klik lerro batean aldatzeko."
-
-msgctxt "wizard.review.callout.title"
-msgid "All the other settings are on this page now"
-msgstr "Gainerako ezarpen guztiak orri honetan daude orain"
 
 msgctxt "wizard.review.changed"
 msgid "Changed from {{profile}}: {{areas}}. Applies to this download only."
@@ -4214,10 +5206,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.rows.subtitles"
 msgid "Subtitles"
 msgstr "Azpitituluak"
-
-msgctxt "wizard.review.rowsHeading"
-msgid "Everything else"
-msgstr "Gainerako guztia"
 
 msgctxt "wizard.review.save.action"
 msgid "Save profile"
@@ -4355,9 +5343,17 @@ msgctxt "wizard.steps.folder"
 msgid "Save"
 msgstr "Gorde"
 
+msgctxt "wizard.steps.formatAndQuality"
+msgid "Format & Quality"
+msgstr "Formatua eta kalitatea"
+
 msgctxt "wizard.steps.formats"
 msgid "Format"
 msgstr "Formatua"
+
+msgctxt "wizard.steps.options"
+msgid "SponsorBlock & Output"
+msgstr "SponsorBlock eta irteera"
 
 msgctxt "wizard.steps.output"
 msgid "Output"
@@ -4383,6 +5379,10 @@ msgctxt "wizard.steps.review"
 msgid "Review"
 msgstr "Berrikusi"
 
+msgctxt "wizard.steps.saveAndQueue"
+msgid "Save & Queue"
+msgstr "Gorde eta jarri ilaran"
+
 msgctxt "wizard.steps.sponsorblock"
 msgid "SponsorBlock"
 msgstr "SponsorBlock"
@@ -4394,6 +5394,10 @@ msgstr "Azpitituluak"
 msgctxt "wizard.steps.url"
 msgid "URL"
 msgstr "URLa"
+
+msgctxt "wizard.stepsNav"
+msgid "Download steps"
+msgstr "Deskargatzeko urratsak"
 
 msgctxt "wizard.subtitles.autoAssNote"
 msgid "Auto-captions will be saved as SRT instead of ASS — for YouTube videos they're cleaned of rolling-cue duplication, which our ASS converter can't replicate yet."
@@ -4463,13 +5467,53 @@ msgctxt "wizard.subtitles.sectionManual"
 msgid "Manual"
 msgstr "Eskuzkoak"
 
+msgctxt "wizard.summary.estimated"
+msgid "Estimated"
+msgstr "Kalkulatua"
+
+msgctxt "wizard.summary.extras"
+msgid "Extras"
+msgstr "Gehigarriak"
+
+msgctxt "wizard.summary.format"
+msgid "Format"
+msgstr "Formatua"
+
+msgctxt "wizard.summary.label"
+msgid "What this download will do"
+msgstr "Zer egingo duen deskarga honek"
+
+msgctxt "wizard.summary.notSet"
+msgid "Not set"
+msgstr "Ezarri gabe"
+
+msgctxt "wizard.summary.savingTo"
+msgid "Saving to"
+msgstr "Hemen gordetzen"
+
+msgctxt "wizard.summary.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "wizard.summary.subtitles"
+msgid "Subtitles"
+msgstr "Azpitituluak"
+
+msgctxt "wizard.summary.unknownSize"
+msgid "Not known"
+msgstr "Ezezaguna"
+
+msgctxt "wizard.summary.untitled"
+msgid "Not probed yet"
+msgstr "Aztertu gabe oraindik"
+
 msgctxt "wizard.tabsNavAria"
 msgid "Download profile navigation"
 msgstr "Deskarga-profilen nabigazioa"
 
-msgctxt "wizard.url.advanced"
-msgid "Advanced"
-msgstr "Aurreratua"
+msgctxt "wizard.title"
+msgid "Interactive Download"
+msgstr "Deskarga interaktiboa"
 
 msgctxt "wizard.url.autoRemoveCompleted.description"
 msgid "Takes a download off the Downloads list a few seconds after it finishes. The files stay in your folder; failed and cancelled downloads stay in the list."
@@ -4490,14 +5534,6 @@ msgstr "Saiatu berriro huts egindako deskargak"
 msgctxt "wizard.url.autoRetry.unit"
 msgid "times"
 msgstr "aldiz"
-
-msgctxt "wizard.url.bulkButton"
-msgid "Bulk URLs"
-msgstr "URL masiboak"
-
-msgctxt "wizard.url.bulkTooltip"
-msgid "Add and queue multiple URLs."
-msgstr "Gehitu eta jarri ilaran hainbat URL."
 
 msgctxt "wizard.url.clearAria"
 msgid "Clear URL"
@@ -4523,10 +5559,6 @@ msgctxt "wizard.url.clipboard.readFailed"
 msgid "Couldn't read the clipboard — paste the link into the field instead"
 msgstr "Ezin izan da arbela irakurri — itsatsi esteka eremuan"
 
-msgctxt "wizard.url.clipboard.replacedLink"
-msgid "Replaced with copied link"
-msgstr "Kopiatutako estekarekin ordeztu da"
-
 msgctxt "wizard.url.clipboard.toggle"
 msgid "Watch clipboard"
 msgstr "Zaindu arbela"
@@ -4534,10 +5566,6 @@ msgstr "Zaindu arbela"
 msgctxt "wizard.url.clipboard.toggleDescription"
 msgid "Auto-fill the URL field when you copy a video link."
 msgstr "Bete URL eremua automatikoki bideo-esteka bat kopiatzen duzunean."
-
-msgctxt "wizard.url.clipboard.undo"
-msgid "Undo"
-msgstr "Desegin"
 
 msgctxt "wizard.url.closeToTray.toggle"
 msgid "Hide to tray on close"
@@ -4603,10 +5631,6 @@ msgctxt "wizard.url.cookies.enabledButNoFile"
 msgid "Pick a file to use cookies"
 msgstr "Aukeratu fitxategi bat cookie-ak erabiltzeko"
 
-msgctxt "wizard.url.cookies.exploreDescription"
-msgid "Uses your Explore sign-in only when a download needs it."
-msgstr "Esploratu fitxako saioa deskarga batek behar duenean bakarrik erabiltzen du."
-
 msgctxt "wizard.url.cookies.exploreDisabled"
 msgid "The Explore tab is off, so downloads don't use your Explore sign-in. Turn it on under Explore below."
 msgstr "Esploratu fitxa desaktibatuta dago, beraz deskargek ez dute Esploratu fitxako saioa erabiltzen. Aktibatu behean, Esploratu atalean."
@@ -4635,6 +5659,22 @@ msgctxt "wizard.url.cookies.placeholder"
 msgid "No file selected"
 msgstr "Ez da fitxategirik hautatu"
 
+msgctxt "wizard.url.cookies.profileHelp"
+msgid "For a browser that isn't listed, like Floorp, Helium or Falkon, pick the one it's built on (Firefox or Chromium) and choose its profile folder. If you don't see the folder, type its path in the folder dialog."
+msgstr "Zerrendan ez dagoen nabigatzaile batentzat (adib. Floorp, Helium edo Falkon), aukeratu zertan oinarritzen den (Firefox edo Chromium) eta hautatu bere profil-karpeta. Karpeta ikusten ez baduzu, idatzi bere bide-izena karpeta-elkarrizketan."
+
+msgctxt "wizard.url.cookies.profileHiddenLinux"
+msgid "Profile folders are hidden: press Ctrl+H in the folder dialog to show them."
+msgstr "Profil-karpetak ezkututa daude: sakatu Ctrl+H karpeta-elkarrizketan erakusteko."
+
+msgctxt "wizard.url.cookies.profileLabel"
+msgid "Profile folder (optional)"
+msgstr "Profil-karpeta (aukerakoa)"
+
+msgctxt "wizard.url.cookies.profilePlaceholder"
+msgid "The browser's default profile"
+msgstr "Nabigatzailearen profil lehenetsia"
+
 msgctxt "wizard.url.cookies.recommended"
 msgid "Recommended"
 msgstr "Gomendatua"
@@ -4642,6 +5682,14 @@ msgstr "Gomendatua"
 msgctxt "wizard.url.cookies.risk"
 msgid "Risk: a cookies.txt contains every logged-in session for that browser — keep it private."
 msgstr "Arriskua: cookies.txt batek nabigatzaile horretako saio hasi guztiak dauzka — mantendu pribatu."
+
+msgctxt "wizard.url.cookies.signInStoppedWorking"
+msgid "{{site}} stopped working with your sign-in"
+msgstr "{{site}} guneak utzi dio zure saio-hasierarekin funtzionatzeari"
+
+msgctxt "wizard.url.cookies.signInStoppedWorkingDetail"
+msgid "Downloads from {{site}} now run signed out. Sign in to {{site}} again in <explore>Explore</explore>, and Creelbox will use it."
+msgstr "{{site}} guneko deskargak saioa hasi gabe exekutatzen dira orain. Hasi saioa berriro {{site}} gunean <explore>Esploratu</explore> fitxan, eta Creelbox-k erabiliko du."
 
 msgctxt "wizard.url.cookies.sourceBrowser"
 msgid "Browser"
@@ -4666,6 +5714,192 @@ msgstr "Desaktibatuta"
 msgctxt "wizard.url.cookies.toggleDescription"
 msgid "Helps with videos your own account can watch, like your private videos."
 msgstr "Zure kontuak ikus ditzakeen bideoetan laguntzen du, adibidez zure bideo pribatuetan."
+
+msgctxt "wizard.url.cookies.useSignInAgain"
+msgid "Use my sign-in again"
+msgstr "Erabili nire saio-hasiera berriro"
+
+msgctxt "wizard.url.deck.allProfiles"
+msgid "All {{count}} profiles & custom"
+msgstr "{{count}} profil eta pertsonalizatu guztiak"
+
+msgctxt "wizard.url.deck.autoDownloadHint"
+msgid "A link you copy starts straight away with {{profileName}}"
+msgstr "Kopiatzen duzun esteka bat berehala hasten da honekin: {{profileName}}"
+
+msgctxt "wizard.url.deck.autoDownloadTitle"
+msgid "Auto-download copied links"
+msgstr "Deskargatu automatikoki kopiatutako estekak"
+
+msgctxt "wizard.url.deck.batchPlaceholder"
+msgid "Paste multiple URLs (one per line) — Creelbox automatically removes duplicates…"
+msgstr "Itsatsi hainbat URL (bat lerroko) — Creelbox-k bikoizketak automatikoki kentzen ditu…"
+
+#. Plural form "one" for eu: used for counts like 1.
+msgctxt "wizard.url.deck.batchPull_one"
+msgid "Pull {{count}} URL"
+msgstr "Deskargatu {{count}} URL"
+
+#. Plural form "other" for eu: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.batchPull_other"
+msgid "Pull {{count}} URLs"
+msgstr "Deskargatu {{count}} URL"
+
+#. Plural form "one" for eu: used for counts like 1.
+msgctxt "wizard.url.deck.batchReady_one"
+msgid "Ready {{count}} URL"
+msgstr "{{count}} URL prest"
+
+#. Plural form "other" for eu: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.batchReady_other"
+msgid "Ready {{count}} URLs"
+msgstr "{{count}} URL prest"
+
+msgctxt "wizard.url.deck.batchRemove"
+msgid "Remove {{url}}"
+msgstr "Kendu {{url}}"
+
+msgctxt "wizard.url.deck.batchScope"
+msgid "Applies the active profile to every item"
+msgstr "Profil aktiboa aplikatzen die elementu guztiei"
+
+msgctxt "wizard.url.deck.clipboardDismiss"
+msgid "Dismiss"
+msgstr "Baztertu"
+
+msgctxt "wizard.url.deck.clipboardTitle"
+msgid "Link on clipboard"
+msgstr "Esteka arbelean"
+
+msgctxt "wizard.url.deck.clipboardUse"
+msgid "Use link"
+msgstr "Erabili esteka"
+
+#. Plural form "one" for eu: used for counts like 1.
+msgctxt "wizard.url.deck.dedupe_one"
+msgid "{{count}} duplicate cleaned"
+msgstr "Bikoiztu {{count}} garbitu da"
+
+#. Plural form "other" for eu: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.dedupe_other"
+msgid "{{count}} duplicates cleaned"
+msgstr "{{count}} bikoiztu garbitu dira"
+
+msgctxt "wizard.url.deck.headingAccent"
+msgid "pull it clean."
+msgstr "deskargatu garbi."
+
+msgctxt "wizard.url.deck.headingLead"
+msgid "Drop a link,"
+msgstr "Jaregin esteka bat,"
+
+msgctxt "wizard.url.deck.modeBatch"
+msgid "Batch Paste"
+msgstr "Multzoka itsatsi"
+
+msgctxt "wizard.url.deck.modeLabel"
+msgid "One link or a list"
+msgstr "Esteka bat edo zerrenda bat"
+
+msgctxt "wizard.url.deck.modeSmart"
+msgid "Smart URL"
+msgstr "URL adimenduna"
+
+msgctxt "wizard.url.deck.output"
+msgid "Output"
+msgstr "Irteera"
+
+#. Plural form "one" for eu: used for counts like 1.
+msgctxt "wizard.url.deck.peekEntries_one"
+msgid "{{count}} item"
+msgstr "Elementu {{count}}"
+
+#. Plural form "other" for eu: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.peekEntries_other"
+msgid "{{count}} items"
+msgstr "{{count}} elementu"
+
+msgctxt "wizard.url.deck.peekFailed"
+msgid "Could not read this link. The buttons below still work."
+msgstr "Ezin izan da esteka hau irakurri. Beheko botoiek funtzionatzen jarraitzen dute."
+
+msgctxt "wizard.url.deck.peekLooking"
+msgid "Reading the link…"
+msgstr "Esteka irakurtzen…"
+
+msgctxt "wizard.url.deck.peekPickTracks"
+msgid "Pick tracks"
+msgstr "Aukeratu pistak"
+
+msgctxt "wizard.url.deck.peekSizeApprox"
+msgid "~{{size}} est."
+msgstr "~{{size}} kalk."
+
+msgctxt "wizard.url.deck.peekWillPull"
+msgid "Will pull: {{what}}"
+msgstr "Hau deskargatuko du: {{what}}"
+
+msgctxt "wizard.url.deck.pinnedDockCount"
+msgid "{{used}} / {{total}} pinned"
+msgstr "{{used}} / {{total}} ainguratuta"
+
+msgctxt "wizard.url.deck.pinnedDockMeta"
+msgid "Drag cards here to reorder • Click pin on any profile below"
+msgstr "Arrastatu txartelak hona berrantolatzeko • Egin klik ainguran beheko edozein profiletan"
+
+msgctxt "wizard.url.deck.pinnedDockTitle"
+msgid "URL quick profiles — 1-click switch"
+msgstr "URL profil bizkorrak — klik bakarreko aldaketa"
+
+msgctxt "wizard.url.deck.placeholder"
+msgid "Paste any URL — or multiple links (one per line)…"
+msgstr "Itsatsi edozein URL — edo hainbat esteka (bat lerroko)…"
+
+msgctxt "wizard.url.deck.pullsClear"
+msgid "Clear completed"
+msgstr "Garbitu amaituak"
+
+#. Plural form "one" for eu: used for counts like 1.
+msgctxt "wizard.url.deck.pullsMore_one"
+msgid "{{count}} more in Downloads"
+msgstr "{{count}} gehiago Deskargak fitxan"
+
+#. Plural form "other" for eu: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.pullsMore_other"
+msgid "{{count}} more in Downloads"
+msgstr "{{count}} gehiago Deskargak fitxan"
+
+msgctxt "wizard.url.deck.pullsOpen"
+msgid "Open Downloads"
+msgstr "Ireki Deskargak"
+
+msgctxt "wizard.url.deck.pullsTitle"
+msgid "Active & recent pulls"
+msgstr "Aktiboak eta azken deskargak"
+
+msgctxt "wizard.url.deck.quickProfiles"
+msgid "Quick profiles — 1-click switch"
+msgstr "Profil bizkorrak — klik bakarreko aldaketa"
+
+msgctxt "wizard.url.deck.ready"
+msgid "YouTube & 2,000+ sites ready"
+msgstr "YouTube eta 2.000+ gune prest"
+
+msgctxt "wizard.url.deck.smartDisabledHint"
+msgid "Batch mode stays on while multiple links are in the box."
+msgstr "Multzo modua aktibo mantentzen da kutxan hainbat esteka dauden bitartean."
+
+msgctxt "wizard.url.deck.subtitle"
+msgid "Paste a single video, playlist, or multiple URLs — Creelbox adapts automatically."
+msgstr "Itsatsi bideo bakar bat, erreprodukzio-zerrenda bat edo hainbat URL — Creelbox automatikoki egokitzen da."
+
+msgctxt "wizard.url.deck.switchProfile"
+msgid "Switch profile"
+msgstr "Aldatu profila"
+
+msgctxt "wizard.url.deck.title"
+msgid "URL stream deck"
+msgstr "URL korronteen panela"
 
 msgctxt "wizard.url.downloadConnections.description"
 msgid "Speeds up large downloads by fetching several parts of a video at once. Higher values raise the chance a site limits you."
@@ -4787,14 +6021,6 @@ msgctxt "wizard.url.hotkey.reset"
 msgid "Reset to default"
 msgstr "Berrezarri lehenetsia"
 
-msgctxt "wizard.url.hotkey.sectionDescription"
-msgid "Download whatever link you copy, from any app, without opening Creelbox."
-msgstr "Deskargatu kopiatzen duzun edozein esteka, edozein aplikaziotatik, Creelbox ireki gabe."
-
-msgctxt "wizard.url.hotkey.sectionTitle"
-msgid "Global hotkey"
-msgstr "Tekla-lasterbide globala"
-
 msgctxt "wizard.url.hotkey.test"
 msgid "Test"
 msgstr "Probatu"
@@ -4843,17 +6069,9 @@ msgctxt "wizard.url.limitRate.off"
 msgid "Off"
 msgstr "Desaktibatuta"
 
-msgctxt "wizard.url.mascotBusy"
-msgid "Downloading in the background… I can multitask 😎"
-msgstr "Atzeko planoan deskargatzen… zeregin asko batera egin ditzaket 😎"
-
 msgctxt "wizard.url.mascotCollection"
 msgid "Quick queues loaded items with {{profileName}}. Interactive lets you inspect or select items first."
 msgstr "Deskarga bizkorrak kargatutako elementuak ilaran jartzen ditu profil honekin: {{profileName}}. Interaktiboak elementuak aurretik aztertzen edo hautatzen uzten dizu."
-
-msgctxt "wizard.url.mascotIdle"
-msgid "Drop a link and let Creelbox pull it ✨"
-msgstr "Jaregin esteka bat eta utzi Creelbox-ri deskargatzen ✨"
 
 msgctxt "wizard.url.mascotSingle"
 msgid "Quick starts one download with {{profileName}}. Use Interactive for one-off changes."
@@ -4955,17 +6173,9 @@ msgctxt "wizard.url.openedLink.added"
 msgid "Link opened in Creelbox"
 msgstr "Esteka Creelbox aplikazioan ireki da"
 
-msgctxt "wizard.url.openedLink.replaced"
-msgid "Replaced with the link opened in Creelbox"
-msgstr "Creelbox aplikazioan irekitako estekarekin ordezkatu da"
-
 msgctxt "wizard.url.pasteLink"
 msgid "Paste link"
 msgstr "Itsatsi esteka"
-
-msgctxt "wizard.url.placeholder"
-msgid "https://..."
-msgstr "https://..."
 
 msgctxt "wizard.url.playlistProbeLimit.current"
 msgid "Current limit: {{count}} items"
@@ -5091,9 +6301,17 @@ msgctxt "wizard.url.playlistScope.to"
 msgid "to"
 msgstr "arte"
 
+msgctxt "wizard.url.profile.active"
+msgid "Active"
+msgstr "Aktiboa"
+
 msgctxt "wizard.url.profile.activeLabel"
 msgid "Active profile"
 msgstr "Profil aktiboa"
+
+msgctxt "wizard.url.profile.activeUnpinned"
+msgid "Active: {{profileName}} (not pinned)"
+msgstr "Aktiboa: {{profileName}} (ainguratu gabe)"
 
 msgctxt "wizard.url.profile.badgeBuiltIn"
 msgid "Built-in"
@@ -5107,9 +6325,21 @@ msgctxt "wizard.url.profile.badgeDisabled"
 msgid "Hidden"
 msgstr "Ezkutua"
 
+msgctxt "wizard.url.profile.badgeGlobal"
+msgid "Global"
+msgstr "Orokorra"
+
 msgctxt "wizard.url.profile.badgeModified"
 msgid "Modified"
 msgstr "Aldatua"
+
+msgctxt "wizard.url.profile.badgeOff"
+msgid "Off"
+msgstr "Desaktibatuta"
+
+msgctxt "wizard.url.profile.badgeOn"
+msgid "On"
+msgstr "Aktibatuta"
 
 msgctxt "wizard.url.profile.builtinName.audio-only"
 msgid "Audio only"
@@ -5163,9 +6393,37 @@ msgctxt "wizard.url.profile.builtinName.subtitles-only"
 msgid "Subtitles only"
 msgstr "Azpitituluak soilik"
 
+msgctxt "wizard.url.profile.capabilityOverride"
+msgid "Override"
+msgstr "Gainidazketa"
+
+msgctxt "wizard.url.profile.capabilitySponsorBlock"
+msgid "SB"
+msgstr "SB"
+
+msgctxt "wizard.url.profile.capabilitySubtitles"
+msgid "+Subs"
+msgstr "+Azpit."
+
 msgctxt "wizard.url.profile.changeGlobalDestination"
 msgid "Change global destination"
 msgstr "Aldatu helburu orokorra"
+
+msgctxt "wizard.url.profile.chooseFolder"
+msgid "Choose another folder…"
+msgstr "Aukeratu beste karpeta bat…"
+
+msgctxt "wizard.url.profile.custom"
+msgid "Custom"
+msgstr "Pertsonalizatua"
+
+msgctxt "wizard.url.profile.density.grid"
+msgid "Grid view"
+msgstr "Sareta-ikuspegia"
+
+msgctxt "wizard.url.profile.density.list"
+msgid "Compact list"
+msgstr "Zerrenda trinkoa"
 
 msgctxt "wizard.url.profile.destinationDetail.global"
 msgid "Using global destination"
@@ -5199,17 +6457,61 @@ msgctxt "wizard.url.profile.editActive"
 msgid "Edit active profile"
 msgstr "Editatu profil aktiboa"
 
-msgctxt "wizard.url.profile.enableHint"
-msgid "Hidden profiles stay here but disappear from every profile picker."
-msgstr "Ezkutuko profilak hemen geratzen dira baina profil-hautatzaile guztietatik desagertzen dira."
+msgctxt "wizard.url.profile.emptySlotHint"
+msgid "Pin below"
+msgstr "Ainguratu behean"
+
+msgctxt "wizard.url.profile.emptySlotTitle"
+msgid "Slot #{{index}}"
+msgstr "#{{index}} lekua"
 
 msgctxt "wizard.url.profile.enableToggleAria"
 msgid "Show profile in pickers: {{profileName}}"
 msgstr "Erakutsi profila hautatzaileetan: {{profileName}}"
 
+msgctxt "wizard.url.profile.filter.all"
+msgid "All"
+msgstr "Guztiak"
+
+msgctxt "wizard.url.profile.filter.audio"
+msgid "Audio & subs"
+msgstr "Audioa eta azpitituluak"
+
+msgctxt "wizard.url.profile.filter.custom"
+msgid "Custom"
+msgstr "Pertsonalizatua"
+
+msgctxt "wizard.url.profile.filter.hidden"
+msgid "Hidden"
+msgstr "Ezkutua"
+
+msgctxt "wizard.url.profile.filter.pinned"
+msgid "Pinned to URL"
+msgstr "URLan ainguratuta"
+
+msgctxt "wizard.url.profile.filter.video"
+msgid "Video"
+msgstr "Bideoa"
+
+msgctxt "wizard.url.profile.hidden"
+msgid "Hidden"
+msgstr "Ezkutua"
+
+msgctxt "wizard.url.profile.hiddenToggle"
+msgid "Hidden"
+msgstr "Ezkutua"
+
 msgctxt "wizard.url.profile.lastEnabledHint"
 msgid "Keep at least one profile available."
 msgstr "Mantendu gutxienez profil bat erabilgarri."
+
+msgctxt "wizard.url.profile.libraryEmpty"
+msgid "No profile matches that."
+msgstr "Ez dago horrekin bat datorren profilik."
+
+msgctxt "wizard.url.profile.libraryEmptyClear"
+msgid "Clear search and filter"
+msgstr "Garbitu bilaketa eta iragazkia"
 
 msgctxt "wizard.url.profile.manageProfiles"
 msgid "Manage profiles"
@@ -5222,6 +6524,10 @@ msgstr "Aldatu Deskarga bizkorreko, URL masiboetako eta erreprodukzio-zerrendeta
 msgctxt "wizard.url.profile.menuTitle"
 msgid "Switch profile"
 msgstr "Aldatu profila"
+
+msgctxt "wizard.url.profile.modified"
+msgid "Modified"
+msgstr "Aldatua"
 
 msgctxt "wizard.url.profile.movableProfile"
 msgid "movable profile"
@@ -5259,29 +6565,49 @@ msgctxt "wizard.url.profile.outputMissing"
 msgid "This profile saves to a folder that isn't set. Choose a folder in the profile, or set it back to the default."
 msgstr "Profil honek definitu gabeko karpeta batean gordetzen du. Aukeratu karpeta bat profilean, edo itzuli lehenetsira."
 
-msgctxt "wizard.url.profile.panelDescription"
-msgid "Create, select, edit, or remove reusable download setups."
-msgstr "Sortu, hautatu, editatu edo kendu berrerabil daitezkeen deskarga-konfigurazioak."
-
 msgctxt "wizard.url.profile.panelTitle"
 msgid "Download Profiles"
 msgstr "Deskarga-profilak"
+
+msgctxt "wizard.url.profile.pinAria"
+msgid "Pin {{profileName}} to the URL screen"
+msgstr "Ainguratu {{profileName}} URL pantailan"
+
+msgctxt "wizard.url.profile.pinnedFull"
+msgid "The URL screen shows {{count}} at a time. Pin more and they wait for a free slot."
+msgstr "URL pantailak {{count}} erakusten ditu aldi berean. Gehiago ainguratzen badituzu, leku libre bat noiz egongo zain geratuko dira."
+
+msgctxt "wizard.url.profile.previewOnUrl"
+msgid "Preview on URL screen"
+msgstr "Aurreikusi URL pantailan"
 
 msgctxt "wizard.url.profile.remove"
 msgid "Remove"
 msgstr "Kendu"
 
-msgctxt "wizard.url.profile.reorderHint"
-msgid "Drag a profile to move it. Every profile picker follows this order."
-msgstr "Arrastatu profil bat mugitzeko. Profil-hautatzaile guztiek ordena hau jarraitzen dute."
-
 msgctxt "wizard.url.profile.reset"
 msgid "Reset"
 msgstr "Berrezarri"
 
+msgctxt "wizard.url.profile.resetOrder"
+msgid "Reset order"
+msgstr "Berrezarri ordena"
+
 msgctxt "wizard.url.profile.savesTo"
 msgid "Saves to"
 msgstr "Hemen gordetzen da"
+
+msgctxt "wizard.url.profile.searchLabel"
+msgid "Search profiles"
+msgstr "Bilatu profilak"
+
+msgctxt "wizard.url.profile.searchPlaceholder"
+msgid "Search profiles, 4K, H.264…"
+msgstr "Bilatu profilak, 4K, H.264…"
+
+msgctxt "wizard.url.profile.selected"
+msgid "Selected"
+msgstr "Hautatuta"
 
 msgctxt "wizard.url.profile.switchAria"
 msgid "Switch download profile: {{profileName}}"
@@ -5290,6 +6616,30 @@ msgstr "Aldatu deskarga-profila: {{profileName}}"
 msgctxt "wizard.url.profile.switchTitle"
 msgid "Switch download profile"
 msgstr "Aldatu deskarga-profila"
+
+msgctxt "wizard.url.profile.unpinAria"
+msgid "Unpin {{profileName}} from the URL screen"
+msgstr "Kendu {{profileName}} aingura URL pantailatik"
+
+msgctxt "wizard.url.profile.urlSlot"
+msgid "URL #{{index}}"
+msgstr "URL #{{index}}"
+
+msgctxt "wizard.url.profile.use"
+msgid "Use"
+msgstr "Erabili"
+
+msgctxt "wizard.url.profile.useGlobalFolder"
+msgid "Use the global folder"
+msgstr "Erabili karpeta orokorra"
+
+msgctxt "wizard.url.profile.visible"
+msgid "Visible"
+msgstr "Ikusgai"
+
+msgctxt "wizard.url.profile.visibleBadge"
+msgid "{{visible}} visible • {{pinned}} pinned to URL"
+msgstr "{{visible}} ikusgai • {{pinned}} URLan ainguratuta"
 
 msgctxt "wizard.url.proxy.clear"
 msgid "Clear"
@@ -5342,54 +6692,6 @@ msgstr "Bidali seinale anonimoa eta konfigurazio-txostenak"
 msgctxt "wizard.url.reports.toggleDescription"
 msgid "No tracking. Once a day, an anonymous heartbeat sends the app version, install channel, OS, language, country and roughly how long ago Creelbox was installed, so we can count active and new users. When Creelbox sets up or updates its download engine or media tools, it also reports whether that worked and roughly how long it took. No IDs, URLs, video titles or filenames."
 msgstr "Jarraipenik ez. Egunean behin, seinale anonimo batek aplikazioaren bertsioa, instalazio-kanala, sistema eragilea, hizkuntza, herrialdea eta Creelbox gutxi gorabehera noiz instalatu zen bidaltzen ditu, erabiltzaile aktiboak eta berriak zenbatu ahal izateko. Creelbox-k deskarga-motorra edo multimedia-tresnak konfiguratzen edo eguneratzen dituenean, funtzionatu duen eta gutxi gorabehera zenbat denbora behar izan duen ere jakinarazten du. Ez da IDrik, URLrik, bideo-izenbururik edo fitxategi-izenik bidaltzen."
-
-msgctxt "wizard.url.settings.behaviorDescription"
-msgid "Global behavior that affects profile-driven downloads too."
-msgstr "Profiletan oinarritutako deskargei ere eragiten dien portaera orokorra."
-
-msgctxt "wizard.url.settings.behaviorHeading"
-msgid "Download behavior"
-msgstr "Deskargen portaera"
-
-msgctxt "wizard.url.settings.inputHeading"
-msgid "Input"
-msgstr "Sarrera"
-
-msgctxt "wizard.url.style.aurora.description"
-msgid "Glass panels over a moving sky. Needs graphics acceleration."
-msgstr "Beirazko panelak zeru higikor baten gainean. Grafiko-azelerazioa behar du."
-
-msgctxt "wizard.url.style.aurora.label"
-msgid "Aurora"
-msgstr "Aurora"
-
-msgctxt "wizard.url.style.minimal.description"
-msgid "Solid, quiet surfaces. Runs light on any computer."
-msgstr "Gainazal solido eta lasaiak. Arin dabil edozein ordenagailutan."
-
-msgctxt "wizard.url.style.minimal.label"
-msgid "Minimal"
-msgstr "Minimal"
-
-msgctxt "wizard.url.style.modeDescription"
-msgid "Both styles come in light and dark."
-msgstr "Bi estiloak modu argian eta ilunean daude."
-
-msgctxt "wizard.url.style.modeLabel"
-msgid "Style"
-msgstr "Estiloa"
-
-msgctxt "wizard.url.style.panelDescription"
-msgid "How Creelbox looks. Switch between light and dark in the footer."
-msgstr "Creelbox-k nolako itxura duen. Aldatu modu argi eta ilunaren artean oinean."
-
-msgctxt "wizard.url.style.panelTitle"
-msgid "Appearance"
-msgstr "Itxura"
-
-msgctxt "wizard.url.style.unavailableNotice"
-msgid "{{style}} needs graphics acceleration, which isn't available right now, so Creelbox is showing {{fallback}}."
-msgstr "Hautatutako estiloak ({{style}}) grafiko-azelerazioa behar du, eta ez dago erabilgarri orain, beraz Creelbox-k hau erakusten du: {{fallback}}."
 
 msgctxt "wizard.url.tabs.profiles"
 msgid "Profiles"

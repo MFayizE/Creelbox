@@ -1,28 +1,28 @@
 const TECH_CONTENT = `<details>
 <summary><strong>Technologijos</strong></summary>
 
-- **Electron** — daugiaplatformis darbalaukio programos apvalkalas
+- **Electron** — daugiaplatformis darbalaukio apvalkalas
 - **React 19** + **TypeScript** — naudotojo sąsaja
 - **Tailwind CSS v4** — stiliai
 - **Zustand** — būsenos valdymas
-- **yt-dlp** + **ffmpeg** — atsisiuntimo ir maišymo variklis (abu parsisiunčiami veikimo metu: yt-dlp nuolat atnaujinamas, o ffmpeg/ffprobe įdiegiami vieną kartą ir išlieka po atnaujinimų)
+- **yt-dlp** + **ffmpeg** — atsisiuntimo ir maišymo variklis (parsisiunčiami veikimo metu: yt-dlp nuolat atnaujinamas, o ffmpeg/ffprobe įdiegiami vieną kartą ir išlieka per naujinimus)
 - **Vite** + **electron-vite** — kūrimo įrankiai
 - **Vitest** + **Playwright** — vienetų ir visapusiški (end-to-end) testai
 
 </details>
 
 <details>
-<summary><strong>Kūrimas iš šaltinio kodo</strong></summary>
+<summary><strong>Būtinosios sąlygos ir platformos sąranka – Visoms platformoms, Windows, macOS ir Linux</strong></summary>
 
-### Reikalavimai — visoms platformoms
+### Visoms platformoms
 
 | Įrankis | Versija | Diegimas |
-| ------- | ------- | -------- |
-| Git     | bet kuri | [git-scm.com](https://git-scm.com) |
+| --- | --- | --- |
+| Git | bet kuri | [git-scm.com](https://git-scm.com) |
 | Node.js | 24.21.0 | \`mise install\` arba \`.node-version\` |
-| Bun     | 1.4.2  | \`mise install\` arba \`package.json\` \`packageManager\` |
+| Bun | 1.4.2 | \`mise install\` arba \`package.json\` \`packageManager\` |
 
-Rekomenduojama: įdiekite \`mise\`, tada saugykloje paleiskite \`mise install\`. Be mise prieš \`bun run bootstrap\` rankiniu būdu aktyvuokite Node.js pagal \`.node-version\` ir Bun pagal \`package.json\`.
+Rekomenduojama: įdiekite \`mise\`, tada saugykloje paleiskite \`mise install\`. Be mise prieš \`bun run bootstrap\` rankiniu būdu aktyvuokite Node.js iš \`.node-version\` ir Bun iš \`package.json\`.
 
 ### Windows
 
@@ -30,7 +30,7 @@ Rekomenduojama: įdiekite \`mise\`, tada saugykloje paleiskite \`mise install\`.
 powershell -c "irm bun.sh/install.ps1 | iex"
 \`\`\`
 
-Perkuriant gimtąsias priklausomybes gali prireikti Visual Studio Build Tools ir Python.
+Perkuriant gimtąsias priklausomybes gali prireikti Visual Studio Build Tools (Desktop development with C++) ir Python.
 
 ### macOS
 
@@ -42,7 +42,7 @@ xcode-select --install
 Nuklonavę saugyklą, joje paleiskite \`mise trust && mise install\`. Jei jūsų apvalkalas jau naudoja \`fnm\`, \`nvm\` arba Homebrew Bun, aktyvuokite mise faile \`~/.zshrc\`, kad Creelbox gautų Node.js 24.21.0 ir Bun 1.4.2:
 
 \`\`\`bash
-printf '\n# mise\nif command -v mise >/dev/null 2>&1; then\n  eval "$(mise activate zsh)"\nfi\n' >> ~/.zshrc
+printf '\\n# mise\\nif command -v mise >/dev/null 2>&1; then\\n  eval "$(mise activate zsh)"\\nfi\\n' >> ~/.zshrc
 exec zsh
 \`\`\`
 
@@ -58,19 +58,21 @@ sudo apt install -y build-essential python3 tar libgtk-3-0 libnss3 libasound2t64
 sudo apt install -y xvfb
 \`\`\`
 
+</details>
+
 ### Klonavimas ir paleidimas
 
 \`\`\`bash
 git clone https://github.com/MFayizE/Creelbox
 cd Creelbox
 mise trust
-mise install           # rekomenduojama; praleiskite, jei rankiniu būdu aktyvavote prisegtus įrankius
+mise install
 bun run bootstrap
 bun run doctor
-bun run dev            # Electron programa su Vite atvaizdavimo sluoksniu
+bun run dev
 \`\`\`
 
-### Platinamojo paketo kūrimas
+### Kompiliavimas ir pakavimas
 
 \`\`\`bash
 bun run build        # tipų tikrinimas + kompiliavimas
@@ -78,391 +80,146 @@ bun run dist         # paketas dabartinei OS
 bun run dist:win     # Windows paketai palaikomame kompiuteryje
 \`\`\`
 
-> \`bun run bootstrap\` įdiegia priklausomybes, perkuria Electron programos priklausomybes, patikrina Electron, paruošia integruotus ffmpeg/ffprobe kūrimui ir įdiegia Playwright Chromium. Išleidžiamosios versijos yt-dlp, ffmpeg ir ffprobe valdo veikimo metu jūsų programos duomenų aplanke; nė vienas jų nėra įtrauktas į diegimo programą.
-
-</details>`;
+> \`bun run bootstrap\` įdiegia priklausomybes, perkuria Electron gimtuosius modulius, patikrina Electron, paruošia integruotus ffmpeg/ffprobe kūrimui ir įdiegia Playwright Chromium. Išleidžiamosios versijos yt-dlp, ffmpeg ir ffprobe tvarkingai parsisiunčia veikimo metu į jūsų programos duomenų aplanką – nė vienas jų nėra įtrauktas į diegimo programą.`;
 
 export const lt = {
-  icon_alt: "Creelbox talismanas",
-  hero_image_alt: "Įklijuokite nuorodą arba tiesiog naršykite. Creelbox URL ekranas ir integruota naršyklė su vykstančiu atsisiuntimu.",
+  icon_alt: "Creelbox piktograma",
+  hero_image_alt: "Creelbox: URL ekranas su paruošta atsisiųsti nuoroda šalia integruotos naršyklės.",
   hero_banner_line1: "Įklijuokite nuorodą,",
   hero_banner_line2: "arba tiesiog naršykite.",
-  title: "Nemokama atvirojo kodo atsisiuntimo programa YouTube ir daugiau nei 2000 svetainių su integruota naršykle. Skirta Windows, macOS ir Linux.",
-  hero_promise: "Be reklamų, naudojimo apribojimų ir siūlymų mokėti daugiau.",
-  intro_workflow_h2: "Naršykite, prisijunkite, atsisiųskite",
-  intro_workflow: "**Įklijuokite nuorodą arba naršykite programoje.** Skirtuke „Naršymas“ atsisiųskite žiūrimą vaizdo įrašą, grojaraštį ar kanalą arba spustelėkite nuorodą dešiniuoju pelės klavišu ir ją atsisiųskite.",
-  intro_signin: "Vieną kartą prisijunkite prie kiekvienos svetainės, kad atsisiųstumėte paskyrai prieinamą turinį, įskaitant privačius vaizdo įrašus ir sąrašus „Žiūrėti vėliau“ bei „Patikę vaizdo įrašai“. Slapukų eksportuoti nereikia. [Daugiau apie Naršymą](#why-explore).",
-  dl_requirements: "**Reikalavimai:** Windows 10/11 · macOS 13+ (Intel arba Apple Silicon) · Linux (AppImage, Flatpak arba tar.gz).",
-  chip_browser: "Integruota naršyklė",
-  chip_signin: "Jūsų prisijungimas",
-  chip_resolution: "Iki 8K",
-  chip_framerate: "60 kadrų/s",
-  chip_dolby: "Dolby garsas",
-  chip_clip: "Vaizdo įrašo dalis",
-  chip_playlists: "Grojaraščiai",
-  chip_subtitles: "Subtitrai",
-  chip_sites: "+2000 svetainių",
-  privacy_anonymous_reports: "**Jokio sekimo.** Creelbox siunčia tik anonimines ataskaitas, kurios padeda mums suskaičiuoti naudotojus ir spręsti problemas — niekada nesiunčia jūsų nuorodų, vaizdo įrašų, failų ar paskyrų duomenų. Jas valdote Parametruose.",
-  privacy_explore_sign_ins: "Naršymas saugo savo prisijungimus atskirai nuo jūsų naršyklės, o prisijungiate visada pačios svetainės puslapyje. Atsisiuntimas naudoja prisijungimą tik tai svetainei, kiekvieną kartą jį nuskaito iš naujo ir po to ištrina savo kopiją. Atsijungus nuo Naršymo Parametruose, išsaugoti prisijungimai pašalinami.",
-  chip_browser_encoded: "Integruota%20nar%C5%A1ykl%C4%97",
-  chip_signin_encoded: "J%C5%ABs%C5%B3%20prisijungimas",
-  chip_resolution_encoded: "Iki%208K",
-  chip_framerate_encoded: "60%20kadr%C5%B3%2Fs",
-  chip_dolby_encoded: "Dolby%20garsas",
-  chip_clip_encoded: "Vaizdo%20%C4%AFra%C5%A1o%20dalis",
-  chip_playlists_encoded: "Grojara%C5%A1%C4%8Diai",
-  chip_subtitles_encoded: "Subtitrai",
-  chip_sites_encoded: "%2B2000%20svetaini%C5%B3",
+  title: "**Universali darbalaukio vaizdo įrašų atsisiuntimo programa**, skirta YouTube ir daugiau nei 2000 kitų svetainių – su integruota tikra naršykle.<br />Nemokama, atvirojo kodo ir visada jūsų – **Windows, macOS ir Linux** sistemose.",
+  tagline: "Jokių reklamų. Jokių paskyrų. Jokių mokamų pasiūlymų. Niekas nepalieka jūsų kompiuterio, išskyrus patį atsisiuntimą.",
   read_in_label: "Skaityti kalba:",
+  read_in_summary: "Skaitykite šį README {{LANG_COUNT}} kalbomis",
   badge_release_alt: "Laida",
   badge_build_alt: "Kūrinys",
+  badge_platforms_alt: "Platformos",
   badge_license_alt: "Licencija",
   badge_i18n_alt: "Kalbos",
-  discord_badge_text: "Prisijunkite prie Discord bendruomenės",
-  discord_badge_encoded: "Prisijunkite%20prie%20Discord%20bendruomen%C4%97s",
   cta_latest: "↓ Įdiegti Creelbox",
-  cta_website: "Svetainė",
-  website_url: "https://creelbox.com/",
-  star_cta: "Jei Creelbox taupo jūsų laiką, ⭐ padės kitiems ją rasti.",
-  ai_notice:
-    "> 🌐 Šis vertimas parengtas padedant DI. [Angliškas README](README.md) yra pagrindinis šaltinis. Radote klaidą? [Atverkite PR](../../pulls).",
+  cta_screens: "Apžiūrėti ekranus",
+  cta_source: "Kurti iš šaltinio kodo",
+  cta_issue: "Pranešti apie problemą",
   last_updated: "Paskutinį kartą atnaujinta: {{LAST_UPDATED}}.",
   toc_heading: "Turinys",
-  why_h2: "Kodėl Creelbox",
-  features_h2: "Funkcijos",
-  dl_h2: "Diegimas ir pirmasis paleidimas",
-  privacy_h2: "Privatumas",
-  faq_h2: "DUK",
-  roadmap_h2: "Plėtros planas",
-  tech_h2: "Technologijos",
-  why_intro: "Palyginimas su dažniausiai pasitaikančiomis alternatyvomis:",
-  why_r1: "Nemokama, be mokamo plano",
-  why_r2: "Atvirasis kodas",
-  why_r3: "Tik vietinis apdorojimas",
-  why_r5: "Be naudojimo apribojimų",
-  why_r6: "Daugiaplatformė darbalaukio programa",
-  why_r7: "Subtitrai + SponsorBlock",
-  why_r8: "Integruota naršyklė (naršymas, prisijungimas, atsisiuntimas)",
-  why_r9: "Vaizdo įrašai, kuriuos gali žiūrėti jūsų pačių paskyra, be slapukų eksportavimo",
-  why_table_note:
-    "⚠️ = iš dalies arba tik mokamame plane. 4K Video Downloader prisijungimas programoje privatiems vaizdo įrašams yra mokama funkcija; dauguma nemokamų yt-dlp sąsajų priima tik slapukų failą arba skaito jūsų naršyklės slapukus.",
-  why_summary:
-    "Creelbox sukurta vienam dalykui: švariam vietiniam failui — nesvarbu, ar įklijuojate URL, ar vaizdo įrašą randate Naršyme. Jokio priverstinio pardavimo, jokio duomenų rinkimo.",
-  why_explore_h3: "Ko paprasta yt-dlp apvalkalo programa negali: skirtukas „Naršymas“",
-  why_explore_intro:
-    "Dauguma nemokamų YouTube atsisiuntimo programų yra tiesiog URL laukelis virš yt-dlp. Creelbox taip pat naudoja yt-dlp, bet turi ir **Naršymą** — programoje integruotą naršyklę, atverančią YouTube ar bet kurią kitą svetainę. Naršymas prideda tai, ko URL laukelis negali:",
-  why_explore_1:
-    "**Vaizdo įrašai, kuriuos gali žiūrėti jūsų paskyra, be slapukų eksportavimo** — jūsų privatūs vaizdo įrašai, jūsų „Žiūrėti vėliau“ ir „Patikę“ sąrašai, amžiaus apribojimą turintys vaizdo įrašai su amžių patvirtinusia paskyra ir kitų svetainių puslapiai, kuriems reikia jūsų prisijungimo. Paprastam apvalkalui reikia cookies.txt eksporto arba jis skaito jūsų žiniatinklio naršyklės slapukus. Creelbox prisijungiate vieną kartą Naršyme, o visa kita ji padaro pati",
-  why_explore_4:
-    "**Nereikia kopijuoti nuorodų** — raskite vaizdo įrašą, grojaraštį ar kanalą Naršyme ir atsisiųskite vienu spustelėjimu arba spustelėję dešiniuoju pelės mygtuku bet kurią puslapio nuorodą",
-  why_explore_5:
-    "**Skelbimų blokatorius, kai jo norite** — vienas spustelėjimas ant skydo blokuoja skelbimus ir sekimo priemones Naršymo puslapiuose",
-  feat_explore_h3: "Naršymas: naršykite internete Creelbox viduje",
-  feat_explore_1:
-    "**Skirtukas „Naršymas“** — naršykite YouTube ar bet kurią kitą svetainę Creelbox viduje ir atsisiųskite rastą turinį nekopijuodami nuorodų. **Atsisiųsti · *jūsų profilis*** įtraukia į eilę vaizdo įrašą, grojaraštį ar kanalą, kurį žiūrite; šalia esanti rodyklė perjungia profilius, o lazdelė atveria žingsnis po žingsnio atsisiuntimą, kuriame renkamasi formatai, subtitrai ir dar daugiau",
-  feat_explore_6:
-    "**Atsisiuntimas dešiniuoju pelės mygtuku** — spustelėkite dešiniuoju mygtuku bet kurią vaizdo įrašo, grojaraščio ar kanalo nuorodą Naršyme, kad atsisiųstumėte ją su savo profiliu, pasirinktumėte kitą profilį skiltyje **Atsisiųsti naudojant**, atvertumėte žingsnis po žingsnio atsisiuntimą arba nukopijuotumėte nuorodą. Nereikia pirmiausia atverti kiekvieno vaizdo įrašo",
-  feat_explore_7:
-    "**Kompaktiškas išdėstymas** — vienas spustelėjimas Naršymo įrankių juostoje perkelia Creelbox skirtukus į ją ir suteikia puslapiui daugiau vietos",
-  feat_explore_2:
-    "**Adreso juosta** — rašykite, kad ieškotumėte YouTube, arba įveskite bet kurį interneto adresą, kad atvertumėte tą svetainę",
-  feat_explore_3:
-    "**Atsisiuntimai, kuriems reikia paskyros** — prisijunkite vieną kartą Naršyme, ir Creelbox galės atsisiųsti vaizdo įrašus, kuriuos gali žiūrėti jūsų paskyra: jūsų privačius vaizdo įrašus, amžiaus apribojimą turinčius vaizdo įrašus, jei paskyra patvirtinta pagal amžių, bei jūsų „Žiūrėti vėliau“ ir „Patikę“ sąrašus. Ten taip pat galite prisijungti prie kitų svetainių, ir jų atsisiuntimai naudos tą prisijungimą, kai reikės. Creelbox vis tiek pirmiausia atsisiunčia neprisijungusi ir jūsų prisijungimą per Naršymą naudoja tik tada, kai atsisiuntimas nepavyksta dėl priežasties, kurią gali ištaisyti paskyra",
-  feat_explore_4:
-    "**Naudokite antrinę paskyrą** — pirmasis Naršymo ekranas paaiškina kodėl: atsisiuntimas su paskyra kelia tam tikrą riziką, kad ta paskyra bus apribota. Kai tik norite pamiršti savo prisijungimus, atsijunkite nuo Naršymo parametruose",
-  feat_explore_5:
-    "**Skelbimų blokatorius** — pagal numatytuosius parametrus išjungtas. Vienas spustelėjimas ant skydo Naršymo įrankių juostoje blokuoja skelbimus ir sekimo priemones jo puslapiuose, nepaveikdamas atsisiuntimų. YouTube gali priešintis skelbimų blokatoriams prisijungusiose paskyrose",
-  feat_quality_h3: "Kokybė ir formatai",
-  feat_quality_1: "Iki **8K (4320p)**, 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p",
-  feat_quality_2: "**Didelis kadrų dažnis ir HDR** išsaugomi tokie, kokie yra — 60 kadrų/s, HDR10",
-  feat_quality_3:
-    "**Garsas** — eksportuokite tik garsą kaip MP3, M4A/AAC, Opus arba WAV. Interaktyviuose atsisiuntimuose pasirinkite šaltinio originalius erdvinio garso / Dolby takelius (AC-3, E-AC-3, 5.1, DRC), kai jų yra, arba nustatykite bendrąją numatytąją parinktį **Teikti pirmenybę erdviniam / Dolby**",
-  feat_quality_4:
-    "**Profiliai su tikslu** — *Geriausias vaizdas* (AV1 · VP9) arba *Smart TV* (MP4 · H.264), įrašomi kaip Automatinis, MP4, MKV arba WebM be perkodavimo. HDR yra *Automatinis* (tik kai jūsų ekranas gali jį rodyti), *SDR* arba *HDR*",
-  feat_quality_5:
-    "**Kiekvienas kodekas kiekvienoje skiriamojoje gebos** — žingsnis po žingsnio atsisiuntimas išvardija AV1, VP9 ir H.264 greta kiekvienoje skiriamojoje gebos, todėl galite pasirinkti tą, kurį atkuria jūsų televizorius ar redaktorius",
-  feat_quality_6:
-    "**Žinokite, kas iš tikrųjų yra srautas** — pažymimi YouTube DI išdidinti dydžiai, DI įgarsintos garso kalbos, padidintos spartos srautai, 360° vaizdo įrašai ir pažeistos ar su vandenženkliu kopijos. Profiliai praleidžia DI išdidintus srautus, nebent jūs tai leidžiate",
-  feat_privacy_h3: "Privatumas ir kontrolė",
-  feat_privacy_1:
-    "100 % vietinis apdorojimas — atsisiuntimai keliauja tiesiai iš YouTube į jūsų diską",
-  feat_privacy_2: "**Atvirasis kodas** — kiekviena eilutė patikrinama, licencija GPLv3",
-  feat_privacy_3: "Failai įrašomi tiesiai į jūsų pasirinktą aplanką",
-  feat_workflow_h3: "Darbo eiga",
-  feat_workflow_12:
-    "**Visuotinis atsisiuntimo spartusis klavišas** — nukopijuokite nuorodą bet kurioje programoje ir paspauskite `Ctrl+Shift+D` (`Cmd+Shift+D` macOS sistemoje); Creelbox įtraukia ją į eilę su jūsų aktyviu profiliu neatverdama lango, o pranešimas tai patvirtina. Įjungta pagal numatytuosius parametrus, galima pakeisti",
-  feat_workflow_1:
-    "**Lankstūs paleidimo režimai** — rinkitės vedamą atskirą atsisiuntimą, grojaraščio / kanalo parinkiklį, kelių URL įklijavimą, greitąjį atsisiuntimą su įrašytais numatytaisiais parametrais arba naršykite ir atsisiųskite iš Naršymo",
-  feat_workflow_2:
-    "**Centrinė atsisiuntimų eilė** — kiekviena atskira, grojaraščio, kelių nuorodų ar greitoji užduotis patenka į vieną vietą, kur galima stebėti eigą, pristabdyti, tęsti, atšaukti, kartoti ir valdyti prioritetą",
-  feat_workflow_3:
-    "**Iškarpinės stebėjimas** — nukopijuokite vaizdo įrašo nuorodą, ir ji užpildys URL lauką, kai grįšite į Creelbox; yra **Anuliuoti**, jei to nenorėjote. Kol Creelbox užimta, nuoroda laukia, kol grįšite į URL skirtuką (išjunkite parametruose)",
-  feat_workflow_4:
-    "**Automatinis URL valymas** — pašalina sekimo parametrus (`si`, `pp`, `utm_*`, `fbclid`, `gclid`) ir išskleidžia `youtube.com/redirect` nuorodas",
-  feat_workflow_5:
-    "**Dėklo režimas** — uždarius langą atsisiuntimai toliau vyksta fone",
-  feat_workflow_6:
-    "**{{LANG_COUNT}} kalbų** — automatiškai aptinka sistemos kalbą, galima bet kada perjungti",
-  feat_workflow_7:
-    "**Grojaraščio sinchronizavimas** — iš naujo nuskaitykite grojaraštį pagal vietinį aplanką, kad praleistumėte jau atsisiųstus vaizdo įrašus; sukuria `.m3u` grojaraščio failą, atnaujinamą atsisiunčiant kiekvieną vaizdo įrašą",
-  feat_workflow_8:
-    "**Greičio ir tempo valdymas** — apribokite atsisiuntimo pralaidumą, nustatykite, kiek vaizdo įrašo dalių atsisiunčiama vienu metu, ir pridėkite užklausų delsą su šablonais (*Išjungta · Subalansuota · Atsargi · Pasirinktinė*)",
-  feat_workflow_9:
-    "**Failų pavadinimų šablonai** — pavadinkite atsisiuntimus savo būdu naudodami `{title}`, `{uploader}`, `{id}`, `{date}`, `{year}`, `{resolution}`, `{site}`, `{categories}`, `{artist}`, `{album}`, `{track}` ir `{playlist_index}`, bendrai arba pagal atsisiuntimo profilį",
-  feat_workflow_10:
-    "**Atsisiuntimai vienu metu ir automatinis kartojimas** — pasirinkite, kiek eilės atsisiuntimų vykdoma tuo pačiu metu, ir leiskite Creelbox kartoti atsisiuntimą, kuris susidūrė su tinklo ar serverio problema, prieš kiekvieną bandymą laukiant ilgiau",
-  feat_workflow_11:
-    "**Kiekvieno grojaraščio elemento profiliai** — priskirkite kiekvienam grojaraščio vaizdo įrašui savo atsisiuntimo profilį, užuot taikę vieną parametrą visam sąrašui, kad per vieną praėjimą kai kuriuos užarchyvuotumėte aukščiausia kokybe, o likusius išsaugotumėte tik kaip garsą",
-  feat_workflow_13:
-    "**Greitasis atsisiuntimas veikia fone** — nuoroda iškart atsiranda sąraše „Atsisiuntimai“ ir ten ruošiama, pranešimas su **Rodyti** tai patvirtina, o URL laukas išvalomas kitai nuorodai. Pradėkite kiek norite, kol ankstesnės ruošiamos",
-  feat_workflow_14:
-    "**Atsisiuntimai parodo, ko iš jūsų reikia** — jei Creelbox negali perskaityti nuorodos, jos eilutė paaiškina kodėl ir pasiūlo sprendimą: bandyti dar kartą, įjungti slapukus arba prisijungti per Naršymą. Kai slapukai išjungti, **Prisijungti per Naršymą** pakartoja bandymą už jus, kai tik prisijungiate. Už jūsų įkėlimo ribos ilgesnis grojaraštis savo eilutėje laukia, kol pasirinksite visą, pirmuosius elementus arba peržiūrą. Skirtukas „Atsisiuntimai“ suskaičiuoja jūsų laukiančias eilutes",
-  feat_workflow_15:
-    "**Atsisiųskite tik vaizdo įrašo dalį** — ekrane „Formatas“ pasirinkite pradžią ir pabaigą arba skyrių, ir Creelbox įrašys tik tą intervalą, pavadintą su intervalu po vaizdo įrašo ID. Pjūviai patenka į artimiausią pagrindinį kadrą; įjunkite tikslų pjūvį, kad vietoj to būtų perkoduojama",
-  feat_workflow_16:
-    "**Šalinti baigtus atsisiuntimus** — neprivaloma: baigtas atsisiuntimas palieka sąrašą po 5 sekundžių. Jo failai lieka diske, o nepavykę atsisiuntimai lieka sąraše",
-  feat_workflow_17:
-    "**Dydis ir Trūksta sąraše „Atsisiuntimai“** — rikiuojamas stulpelis **Dydis** rodo, kiek vietos užima kiekvienas atsisiuntimas, o **Trūksta** pažymi failus, perkeltus ar ištrintus ne per Creelbox",
-  feat_workflow_18:
-    "**Aurora ar Minimalistinis, tamsus ar šviesus** — stikliniai skydeliai virš judančio dangaus arba ramūs vientisi paviršiai; perjunkite poraštėje. Kompiuteriai be grafikos spartinimo automatiškai gauna Minimalistinį",
-  feat_workflow_19:
-    "**Mac meniu juosta** — macOS sistemoje atverkite parametrus (`Cmd+,`), nustatykite atsisiuntimo greičio ribą, perjunkite stilių ir temą bei atverkite žurnalus ar įrašykite diagnostikos failą iš meniu juostos",
-  feat_workflow_20:
-    "**Keiskite profilį iš bet kurio atsisiuntimo** — pakoreguokite atsisiuntimą, tada atnaujinkite profilį, nuo kurio jis prasidėjo (su pakeitimų peržiūra), arba įrašykite parametrus kaip naują profilį. Perjungiant profilį paklausiama, ar išlaikyti jūsų pakeitimus",
-  feat_post_h3: "Subtitrai ir paskesnis apdorojimas",
-  feat_post_1:
-    "**Subtitrai** SRT, VTT ar ASS formatu — rankiniai arba sugeneruoti automatiškai, bet kuria prieinama kalba",
-  feat_post_2:
-    "Įrašykite šalia vaizdo įrašo, įterpkite į `.mkv` arba sutvarkykite į poaplankį `Subtitles/`",
-  feat_post_3:
-    "**SponsorBlock** — praleiskite arba pažymėkite skyriais rėmėjus, įžangas, pabaigas, savireklamą",
-  feat_post_4:
-    "**Įterpti metaduomenys** — pavadinimas, įkėlimo data, kanalas, aprašas, miniatiūra ir skyrių žymos įrašomi į failą",
-  feat_post_5:
-    "**Tik subtitrų paketai** — įklijuokite URL sąrašą arba atverkite grojaraštį, pasirinkite Subtitrai ir gaukite tik kiekvieno vaizdo įrašo subtitrų failus",
-  feat_sites_h3: "YouTube + 2000 svetainių",
-  feat_sites_1:
-    "**YouTube visa apimtimi** — vaizdo įrašai, Shorts, kanalai, grojaraščiai, YouTube Music ir tinklalaidės traktuojami kaip pilnaverčiai šaltiniai",
-  feat_sites_2:
-    "**2000+ kitų svetainių** per yt-dlp — Twitch, TikTok, Dailymotion, VK, SoundCloud, Bandcamp, archive.org, Streamable ir daugybė kitų",
-  feat_sites_3:
-    "**Tik garsas ir subtitrai** veikia visose palaikomose svetainėse, ne tik YouTube",
-  feat_sites_4:
-    "Jei svetainė pasikeičia, yt-dlp kas savaitę išleidžia pataisas, o Creelbox paleidžiant automatiškai atnaujina vykdomąjį failą",
-  shot1_cap:
-    "<b>Greitojo atsisiuntimo pradžia</b><br/>Įklijuokite URL ir iškart atsisiųskite su aktyviu profiliu",
-  shot2_cap:
-    "<b>Pakartotinai naudojami atsisiuntimo profiliai</b><br/>Įrašykite formato, kokybės ir išvesties šablonus — naudokite kiekvienam atsisiuntimui",
-  shot3_cap:
-    "<b>Kelių kalbų garso takeliai</b><br/>Pasirinkite tikslią vaizdo įrašo garso kalbą",
-  shot4_cap:
-    "<b>Erdvinis / Dolby garsas</b><br/>5.1 ir Dolby takeliai aptinkami ir išsaugomi",
-  shot5_cap:
-    "<b>Kelių URL režimas</b><br/>Įklijuokite sąrašą, automatiškai pašalinkite dublikatus, įtraukite viską į eilę vienu metu",
-  shot6_cap:
-    "<b>Lygiagreti atsisiuntimų eilė</b><br/>Keli atsisiuntimai vienu metu su gyva eiga",
-  hotkey_fig_alt:
-    "Creelbox visuotinis atsisiuntimo spartusis klavišas — Ctrl+Shift+D Windows ir Linux, Cmd+Shift+D macOS sistemoje, nukopijuotą nuorodą siunčia tiesiai į atsisiuntimų eilę",
-  hotkey_fig_cap:
-    "<b>Visuotinis atsisiuntimo spartusis klavišas</b><br/>Nukopijuokite nuorodą bet kur, paspauskite vieną kartą — ji patenka į eilę ir pradedama atsisiųsti",
-  shot7_cap: "<b>Kiekvieno grojaraščio elemento profiliai</b><br/>Suteikite kiekvienam vaizdo įrašui savo profilį — kai kuriuos užarchyvuokite 4K, likusius išsaugokite tik kaip garsą",
-  shot8_cap:
-    "<b>Naršymas</b><br/>Naršykite YouTube ar bet kurią kitą svetainę Creelbox viduje ir atsisiųskite puslapį, kuriame esate, su savo aktyviu profiliu",
-  shot9_cap:
-    "<b>Pirmasis Naršymo ekranas</b><br/>Trumpa Naršymo apžvalga ir paaiškinimas, kodėl antrinė paskyra yra saugesnis prisijungimas",
-  shot10_cap:
-    "<b>Atsisiuntimai parodo, ko iš jūsų reikia</b><br/>Nuorodos ruošiamos fone; nepavykusi pasiūlo sprendimą, ilgas grojaraštis laukia jūsų pasirinkimo",
-  shot11_cap:
-    "<b>Atsisiųskite tik vaizdo įrašo dalį</b><br/>Pasirinkite pradžią ir pabaigą arba skyrių — Creelbox įrašo tik tą intervalą",
-  shot12_cap:
-    "<b>Profilio redaktorius</b><br/>Sureguliuokite profilį: failo tipą, skiriamąją gebą, subtitrus, paskirtį, failo pavadinimo šabloną ir dar daugiau",
-  shot13_cap:
-    "<b>Tamsus ar šviesus, stiklinis ar vientisas</b><br/>Keturi stiliai: stikliniai skydeliai virš judančio dangaus arba ramūs vientisi paviršiai, kiekvienas tamsus ir šviesus",
-  shot14_cap:
-    "<b>8K HDR esant 60 kadrų/s</b><br/>Kiekviena skiriamoji geba, kodekas ir HDR srautas, kurį siūlo vaizdo įrašas, greta",
+  nav_start: "3 būdai atsisiųsti",
+  nav_screens: "4 ekranai",
+  nav_can: "Ką atsisiunčia",
+  nav_sites: "2000+ svetainių",
+  nav_install: "Diegimas",
+  nav_privacy: "Privatumas",
+  nav_faq: "DUK",
+  nav_tech: "Kūrimas",
+  start_h2: "Trys būdai pradėti atsisiuntimą",
+  start_paste_h3: "Įklijuokite nuorodą",
+  start_paste: "Nukopijuokite adresą bet kur ir grįžus Creelbox jau lauks su juo. Vienas spustelėjimas nusiunčia jį tiesiai į eilę su jūsų aktyviu profiliu; dar vienas atveria žingsnis po žingsnio formatų parinkiklį.",
+  start_browse_h3: "Naršykite iki jo",
+  start_browse: "**Naršymas** yra tikra kelių skirtukų naršyklė, integruota tiesiai į programą. Raskite vaizdo įrašą taip, kaip įpratę, spustelėkite **Atsisiųsti**, spustelėkite dešiniuoju pelės mygtuku bet kurią nuorodą arba paimkite kelis srautus naudodami puslapio detektorių.",
+  start_hotkey_h3: "Naudokite spartųjį klavišą",
+  start_hotkey: "Paspauskite visuotinį spartųjį klavišą (`Ctrl+Shift+D` / `Cmd+Shift+D`) bet kurioje programoje, kad įtrauktumėte iškarpinėje esančią nuorodą į eilę neperjungdami langų – taip atsisiuntimai prasidės, kol jūs toliau skaitote.",
+  screens_h2: "Keturi ekranai",
+  screen_url_h3: "URL",
+  screen_url_subtitle: "Pavienės nuorodos ir paketai",
+  screen_url: "Įklijuokite vieną nuorodą ir Creelbox nuskaitys, kas joje iš tikrųjų yra – pavienis vaizdo įrašas, grojaraštis, kanalas ar tiesioginė transliacija – bei pasiūlys tinkamus pasirinkimus. Įklijavus kelias nuorodas iš karto, pasikartojimai pašalinami automatiškai.",
+  screen_explore_h3: "Naršymas",
+  screen_explore_subtitle: "Integruota gyva naršyklė",
+  screen_explore: "Tikra naršyklė su gyvais skirtukais: išeikite iš skirtuko ir grįžę rasite jį toje pačioje slinkties vietoje bei tebe grojantį. Prisijunkite čia vieną kartą, kad atsisiųstumėte privačius ar narių vaizdo įrašus be slapukų failo eksportavimo, be to, čia yra dabartinio puslapio srautų detektorius.",
+  screen_downloads_h3: "Atsisiuntimai",
+  screen_downloads_subtitle: "Eilė ir inspektorius",
+  screen_downloads: "Viskas, kas vyksta ir jau baigta, kaip rikiuojama bei ieškoma lentelė arba erdvios kortelės. Filtruokite pagal būseną, tipą ar svetainę; atlikite grupinius veiksmus su pažymėtomis eilutėmis; peržiūrėkite įrašytus failus, kelius ir neapdorotus žurnalus šoniniame skydelyje.",
+  screen_profiles_h3: "Profiliai",
+  screen_profiles_subtitle: "Išsaugoti atsisiuntimo receptai",
+  screen_profiles: "Profilis yra išsaugotas atsakymas į klausimą <em>„kaip tai turėtų būti atsisiųsta?“</em> – skiriamoji geba, kodekas, subtitrai, SponsorBlock, aplankas ir failo pavadinimas. Prisekite iki 5 prie URL sparčiosios juostos arba priskirkite kiekvienam grojaraščio elementui.",
+  more_screenshots_summary: "Daugiau ekrano nuotraukų – Kelios nuorodos, Profilių rengyklė, Naršymo prisijungimas, 8K HDR, Apkarpymas ir Temos",
+  shot_bulk_cap: "Kelių URL paketo eilutės",
+  shot_editor_cap: "Profilių rengyklė ir failų pavadinimų žymės",
+  shot_explore_cap: "Naršymo prisijungimo saugos patarimai",
+  shot_8k_cap: "8K HDR ir kodeko pasirinkimas",
+  shot_audio_cap: "Kelių kalbų garso takeliai",
+  shot_part_cap: "Intervalo slankiklis ir skyrių klipai",
+  shot_per_item_cap: "Atskiri grojaraščio elementų profiliai",
+  shot_themes_cap: "Tamsioji ir šviesioji temos",
+  can_h2: "Ką programa gali atsisiųsti",
+  can_quality_h3: "Vaizdas ir garsas",
+  can_quality_summary: "• Iki **8K (4320p) / 4K HDR10** esant 60 kadr./s arba kompaktiški 480p–720p<br/>• **Geriausias vaizdas (AV1 · VP9)** arba **Smart TV (MP4 · H.264)**<br/>• Pagal numatytuosius parametrus praleidžia YouTube **DI išdidintus** srautus<br/>• Suderinamas stereo, **erdvinis / Dolby** garsas ir kelių kalbų takeliai<br/>• **Tik garsas** (paliekamas toks, koks yra, arba MP3, M4A, Opus, WAV, FLAC) ir tik subtitrai",
+  can_quality_1: "Iki **8K (4320p)**, per 4K UHD, 1440p, 1080p, 720p ir žemiau",
+  can_quality_2: "**60 kadr./s ir HDR10** išsaugomi tokie, kokie yra, niekada nesupaprastinami",
+  can_quality_3: "**AV1, VP9 ir H.264** – pasirinkite kodeką arba leiskite profiliui teikti pirmenybę vienam iš jų",
+  can_quality_4: "**Erdvinio ir Dolby** garso takeliai ten, kur svetainė juos siūlo",
+  can_quality_5: "**Kelios garso kalbos** viename vaizdo įraše, pasirenkamos kiekvienam atsisiuntimui",
+  can_quality_6: "**Tik garsas**, paliekamas toks, koks yra, arba konvertuojamas į MP3, M4A, Opus, WAV ar FLAC",
+  can_pick_h3: "Pasirinkimas, ką paimti",
+  can_pick_summary: "• Pavieniai vaizdo įrašai, Mix, grojaraščiai, kanalai ir tiesioginės transliacijos<br/>• Pasirinkite intervalus (pvz., `1–10`), skyrius, tikslius kadrų pjūvius ar konkrečius takelius<br/>• **Priskirkite skirtingus profilius kiekvienam grojaraščio elementui**<br/>• **SponsorBlock** – pažymėkite kaip skyrius arba iškirpkite 7 segmentų kategorijas<br/>• Įterpkite skyrius, metaduomenis, viršelį ir `.m3u` grojaraščius",
+  can_pick_1: "**Vaizdo įrašo dalis** – slinkite intervalą arba pasirinkite skyrius, su tiksliu pjūviu, kai reikia konkretaus kadro",
+  can_pick_2: "**Grojaraščiai ir kanalai** – viskas, pirmieji N arba tik pažymėti",
+  can_pick_3: "**Subtitrai** bet kuria svetainėje esančia kalba, įterpti arba šalia failo, su automatiniais subtitrais, kai nėra kitų",
+  can_pick_4: "**SponsorBlock** segmentai, pažymėti kaip skyriai arba iškirpti",
+  can_pick_5: "**Miniatiūros, skyriai ir metaduomenys**, įrašyti į failą",
+  can_where_h3: "Kur viskas patenka",
+  can_where_summary: "• Bendroji paskirtis arba atskiro profilio aplankų pakeitimai<br/>• Automatiniai profilio ir grojaraščio poaplankiai su `.m3u` sąrašais<br/>• **14 failo pavadinimo žymių** (`{title}`, `{uploader}`, `{id}`, `{date}`, `{resolution}`, `{playlist_index}`…)<br/>• Naudokite `/` šablonuose, kad automatiškai rūšiuotumėte į įdėtus aplankus<br/>• Švelnus užklausų tempas ir greičio ribos, kad išvengtumėte ribojimų",
+  can_where_1: "Aplankas kiekvienam profiliui arba vienas viskam",
+  can_where_2: "Failų pavadinimai iš šablono – pavadinimas, įkėlėjas, data, skiriamoji geba, indeksas",
+  can_where_3: "Grojaraščiai laikomi aplankuose su `.m3u` failu šalia jų",
+  can_where_4: "Keli atsisiuntimai vienu metu, su greičio riba, jei jos norite",
+  sites_h2: "Svetainės",
+  sites_line: "Creelbox atsisiunčia iš **YouTube** ir **daugiau nei 2000 kitų vaizdo, garso bei transliacijų svetainių** – įskaitant Vimeo, Twitch, SoundCloud, Bandcamp, Reddit, Dailymotion ir PeerTube. Veikia naudodama vykdymo metu valdomus `yt-dlp` ir `FFmpeg` variklius, kurie atnaujinami automatiškai pačioje programoje be jokio komandinės eilutės derinimo.",
+  dl_h2: "Diegimas",
+  dl_requirements: "**Reikalavimai:** Windows 10/11 (x64) · macOS 13+ (Apple Silicon ir Intel) · Linux (AppImage, Flatpak arba tar.gz) – nereikia nei Python, nei FFmpeg, nei komandinės eilutės įrankių.",
+  dl_oneline_note: "Diegimo scenarijus parenka jūsų įrenginiui tinkamą versiją ir įtraukia ją į PATH.",
   dl_platform_col: "Platforma",
-  dl_format_col: "Tiesioginis atsisiuntimas",
-  dl_oneline_note:
-    "Versijos tik x86_64. Neturite `curl`? Pakeiskite `curl -fsSL` į `wget -qO-`.",
-  dl_win_scoop:
-    "Mėgstate Scoop? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`",
-  dl_win_format: "Diegimo programa (NSIS) arba nešiojamasis `.exe`",
-  dl_mac_format: "`.dmg` (Intel + Apple Silicon)",
-  dl_linux_format: "`.AppImage` arba `.flatpak` (izoliuotas)",
-  dl_grab: "Visi laidos failai →",
-  dl_pkg_h3: "Diegimas per paketų tvarkyklę",
-  dl_channel_col: "Kanalas",
-  dl_command_col: "Komanda",
-  dl_win_h3: "Windows: diegimo programa ar nešiojamoji versija",
-  dl_win_col_installer: "NSIS diegimo programa",
-  dl_win_col_portable: "Nešiojamasis `.exe`",
-  dl_win_r1: "Reikalingas diegimas",
-  dl_win_r1_installer: "Taip",
-  dl_win_r1_portable: "Ne — paleiskite iš bet kur",
-  dl_win_r2: "Automatiniai naujinimai",
-  dl_win_r2_installer: "✅ programoje",
-  dl_win_r2_portable: "❌ atsisiuntimas rankiniu būdu",
-  dl_win_r3: "Paleidimo greitis",
-  dl_win_r3_installer: "✅ greitesnis",
-  dl_win_r3_portable: "⚠️ lėtesnis šaltas paleidimas",
-  dl_win_r4: "Pridedama į meniu Pradėti",
-  dl_win_r5: "Lengvas pašalinimas",
-  dl_win_r5_portable: "❌ ištrinkite failą",
-  dl_win_rec:
-    "**Rekomendacija:** naudokite NSIS diegimo programą dėl automatinių naujinimų ir greitesnio paleidimo. Nešiojamąjį `.exe` naudokite, jei nenorite diegti ir keisti registro.",
-  dl_win_smartscreen_h4: "„Windows SmartScreen“ įspėjimas",
-  dl_win_smartscreen_intro:
-    "Pirmą kartą paleidus galite pamatyti **„Windows apsaugojo jūsų kompiuterį“** arba **„Nežinomas leidėjas“**. Tai taikoma ir `Creelbox-win-x64-Setup.exe`, ir `Creelbox-win-x64-Portable.exe`. Creelbox yra nemokama ir atvirojo kodo, o Windows versijos nėra pasirašytos mokamu sertifikatu, todėl SmartScreen jas pažymi. Tai **nebūtinai** reiškia, kad Creelbox nesaugi. Norėdami tęsti:",
-  dl_win_smartscreen_step1: "Spustelėkite **Daugiau informacijos**.",
-  dl_win_smartscreen_step2: "Spustelėkite **Vis tiek vykdyti**.",
-  dl_win_smartscreen_official:
-    "Atsisiųskite Creelbox tik iš oficialaus GitHub Releases puslapio. Jei failą gavote iš kitos svetainės arba jį kas nors atsiuntė, ištrinkite jį ir atsisiųskite šviežią kopiją iš oficialaus šaltinio. Šaltinio kodas viešas, todėl galite jį patikrinti arba, jei norite, patys sukompiliuoti Creelbox.",
-  dl_macos_h3: "Pirmasis paleidimas macOS sistemoje",
-  dl_macos_warning:
-    "Creelbox dar nėra pasirašyta kodo parašu, todėl macOS Gatekeeper pirmą kartą paleidus gali parodyti įspėjimą, kad programa pažeista. Tai tikėtina — tai nėra tikro failo pažeidimo ženklas.",
-  dl_macos_m1_h4: "Terminalo būdas:",
-  dl_macos_step1: "Nuvilkite `Creelbox.app` iš prijungto DMG į `/Applications`.",
-  dl_macos_step2:
-    "Atverkite Terminalą ir paleiskite `sudo xattr -dr com.apple.quarantine /Applications/Creelbox.app`.",
-  dl_macos_step3: "Paleiskite `open /Applications/Creelbox.app`.",
-  dl_macos_step4:
-    "Jei programos kelias kitoks, pakeiskite `/Applications/Creelbox.app` savo įdiegimo keliu.",
-  dl_macos_step5:
-    "Jei `sudo` paprašys, įveskite savo Mac slaptažodį.",
-  dl_macos_after:
-    "Pašalinus karantiną, Creelbox atsidaro įprastai.",
-  dl_macos_m2_h4: "Terminalo būdas:",
-  dl_macos_note:
-    "macOS versijos kuriamos per CI Apple Silicon ir Intel vykdytuvuose. Jei kyla problemų, [atverkite problemos pranešimą](../../issues) — macOS naudotojų atsiliepimai aktyviai formuoja macOS testavimo ciklą.",
-  dl_linux_h3: "Pirmasis paleidimas Linux sistemoje",
-  dl_linux_intro:
-    "AppImage paleidžiami tiesiogiai — be diegimo. Tereikia failą pažymėti kaip vykdomąjį.",
-  dl_linux_m1_text:
-    "**Failų tvarkyklė:** spustelėkite `.AppImage` dešiniuoju pelės mygtuku → **Ypatybės** → **Leidimai** → įjunkite **Leisti vykdyti failą kaip programą**, tada dukart spustelėkite.",
-  dl_linux_m2_h4: "Terminalas:",
-  dl_linux_fuse_text: "Jei paleisti vis tiek nepavyksta, paleiskite nemontuodami — FUSE paketo nereikia:",
-  dl_linux_targz_h4: "Paprastas archyvas (be FUSE, be diegimo):",
-  dl_linux_targz_text: "`.tar.gz` versija yra ta pati programa be AppImage apvalkalo — išskleiskite ją bet kur ir paleiskite. Diegimo programos ir FUSE paketo nereikia.",
-  dl_linux_arch_note: "**Linux atsisiuntimai laidos puslapyje yra tik x86_64.** ARM64 kompiuteriuose (Raspberry Pi, Asahi Linux) Flatpak vis tiek įsidiegia, bet paleidžiant nepavyksta su `bwrap: execvp ldconfig: Exec format error`.",
-  dl_warning_h3: "Kodėl galite pamatyti įspėjimą",
-  dl_warning_p1:
-    "Creelbox yra atvirojo kodo ir licencijuota pagal GPLv3. Windows ir macOS versijos **nepasirašytos kodo parašu** — Apple Developer ID ir Windows EV kodo pasirašymo sertifikatai kainuoja šimtus dolerių per metus, o nepriklausomas projektas moka iš savo kišenės. Be tų parašų Windows SmartScreen ir macOS Gatekeeper pirmą kartą paleidus įspėja jus. Įspėjimai reiškia, kad *jūsų OS neatpažįsta leidėjo* — jie nereiškia, kad Creelbox yra kenkėjiška programa.",
-  dl_warning_p2:
-    "Trys būdai pačiam patikrinti Creelbox, didėjančio kruopštumo tvarka:\n\n- **Perskaitykite šaltinio kodą.** Kiekviena eilutė yra [GitHub](https://github.com/MFayizE/Creelbox), o [sukompiliuoti iš šaltinio](#tech) galite patys.\n- **Patikrinkite SHA256.** Palyginkite savo failą su paskelbtu [`SHA256SUMS`](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) — žr. [Patikrinkite savo atsisiuntimą](#verify) žemiau.\n- **Paleiskite trečiosios šalies patikrą.** Įkelkite failą į [VirusTotal](https://www.virustotal.com).",
-
-  dl_win_first_h3: "Pirmasis paleidimas Windows sistemoje",
-  shot_smartscreen_more_alt:
-    "SmartScreen dialogo langas „Windows apsaugojo jūsų kompiuterį“ su paryškinta nuoroda „Daugiau informacijos“",
-  shot_smartscreen_run_alt:
-    "SmartScreen dialogo langas išplėtus „Daugiau informacijos“, rodantis mygtuką „Vis tiek vykdyti“",
-  dl_win_defender_h4: "Jei Windows Defender pažymi arba pašalina failą",
-  dl_win_defender_p:
-    "Defender euristika kartais pažymi nepasirašytas NSIS diegimo programas ir Electron nešiojamąsias versijas kaip įtartinas. Jei Defender perkelia `Creelbox-win-x64-Setup.exe` arba `Creelbox-win-x64-Portable.exe` į karantiną, atkurkite jį iš **Windows sauga → Apsauga nuo virusų ir grėsmių → Apsaugos istorija**, tada pridėkite Creelbox vykdomąjį failą kaip leidžiamą elementą skiltyje **Tvarkyti parametrus → Pridėti arba šalinti išimtis**. Kaip ir su SmartScreen, priežastis yra trūkstamas leidėjo parašas, o ne aptikta kenkėjiška programa.",
-
-  dl_macos_first_h3: "Pirmasis paleidimas macOS sistemoje",
-  dl_macos_intro:
-    "Creelbox macOS versijos pasirašytos ad hoc, bet Apple jų nepatvirtino (notarizavo), todėl Gatekeeper užblokuoja pirmąjį paleidimą pranešimu *„Creelbox.app“ neatidaryta — „Apple“ negalėjo patikrinti, ar „Creelbox.app“ be kenkėjiškos programinės įrangos*. Tai reiškia, kad macOS negali patikrinti programos per Apple, o ne kad su failais kas nors negerai. Diegiant per Homebrew šio dialogo išvengiama visiškai. Jei naudojote DMG, vienos Terminalo komandos pakanka jam pašalinti:",
-  dl_macos_sequoia_h4: "Terminalo sprendimas dabartiniam macOS",
-  dl_macos_sequoia_intro:
-    "Naudokite Terminalą nukopijavę Creelbox į Applications:",
-  dl_macos_sequoia_step1:
-    "Nuvilkite `Creelbox.app` iš prijungto DMG į `/Applications`.",
-  dl_macos_sequoia_step2:
-    "Atverkite Terminalą ir paleiskite šias dvi komandas:",
-  dl_macos_sequoia_step3:
-    "Paleiskite `open /Applications/Creelbox.app`, kad paleistumėte Creelbox.",
-  dl_macos_sequoia_step4:
-    "Jei programos kelias kitoks, pakeiskite `/Applications/Creelbox.app` savo įdiegimo keliu.",
-  dl_macos_sonoma_h4: "Terminalo sprendimas senesniam macOS",
-  dl_macos_sonoma_step1:
-    "Nuvilkite `Creelbox.app` iš prijungto DMG į `/Applications`.",
-  dl_macos_sonoma_step2:
-    "Atverkite Terminalą ir pašalinkite karantiną iš `/Applications/Creelbox.app`.",
-  dl_macos_sonoma_step3:
-    "Pašalinę karantiną, paleiskite Creelbox iš Terminalo arba Finder.",
-  dl_macos_damaged_h4:
-    "Gatekeeper karantino sprendimas",
-  dl_macos_damaged_p:
-    "Pirmoji komanda pašalina karantino atributą, kurį macOS pridėjo atsisiuntus failą; antroji paleidžia programą. Paprastai `sudo` nereikia, nes kopija `/Applications` priklauso jums — pridėkite jį tik jei gaunate leidimų klaidą.",
-  dl_macos_arch_note:
-    "**Apple Silicon ar Intel:** M serijos Mac (M1 / M2 / M3 / M4) atsisiųskite `arm64` DMG. Intel Mac atsisiųskite `x64` DMG. Netinkama versija vis tiek veikia per Rosetta, bet pastebimai lėčiau.",
-
-  dl_linux_first_h3: "Pirmasis paleidimas Linux sistemoje",
-  dl_linux_appimagelauncher:
-    "**Neprivaloma integracija su darbalaukiu:** vieną kartą įdiekite [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher), ir kiekvienas dukart spustelėtas AppImage bus automatiškai užregistruotas jūsų paleidiklio meniu — `.desktop` failo kurti rankiniu būdu nereikia.",
-
-  dl_verify_h3: "Patikrinkite savo atsisiuntimą (SHA256)",
-  dl_verify_intro:
-    "Kiekviena laida kartu su vykdomaisiais failais paskelbia `SHA256SUMS` failą. Norėdami patikrinti, ar jūsų atsisiuntimas nebuvo sugadintas ar pakeistas perduodant, apskaičiuokite failo maišą vietoje ir palyginkite su eilute `SHA256SUMS`. Atverkite naujausios laidos puslapį → **Assets** → atsisiųskite `SHA256SUMS`.",
-  dl_verify_win_label: "Windows (PowerShell arba komandų eilutė):",
-  dl_verify_mac_label: "macOS (Terminalas):",
-  dl_verify_linux_label: "Linux (Terminalas):",
-  dl_verify_vt_text:
-    "Norite trečiosios šalies kenkėjiškų programų patikros? Įkelkite failą į [VirusTotal](https://www.virustotal.com). Keli bendrosios euristikos pažymėjimai iš nedidelių variklių nepasirašytoms Electron programoms yra normalu; plačiai paplitę didžiųjų variklių aptikimai būtų tikras rūpestis.",
-
-  dl_pm_intro:
-    "Mėgstate kitą kanalą? Šie taip pat tinka ir lieka suderinti su kiekviena laida.",
-
-  privacy_p1:
-    "Atsisiuntimai gaunami tiesiogiai per [yt-dlp](https://github.com/yt-dlp/yt-dlp) iš YouTube į jūsų pasirinktą aplanką — nieko nenukreipiant per trečiosios šalies serverį. Žiūrėjimo istorija, atsisiuntimų istorija, URL ir failų turinys lieka jūsų įrenginyje.",
-  faq_q1: "Ar tikrai nemokama?",
-  faq_a1: "Taip — licencija GPLv3, jokio mokamo plano, jokių funkcijų apribojimų.",
-  faq_q11: "Kuo Creelbox skiriasi nuo kitų yt-dlp sąsajų?",
-  faq_a11:
-    "Dauguma nemokamų yt-dlp sąsajų yra apvalkalai, priimantys tik nuorodą. Creelbox prideda **Naršymą** — programoje integruotą naršyklę, atverančią YouTube ar bet kurią kitą svetainę: naršote ir atsisiunčiate nekopijuodami nuorodų, o prisijungiate ten vieną kartą, kad atsisiųstumėte vaizdo įrašus, kuriuos gali žiūrėti jūsų paskyra, pavyzdžiui, savo privačius vaizdo įrašus bei „Žiūrėti vėliau“ ir „Patikę“ sąrašus, be slapukų eksportavimo. Žr. [Kodėl Creelbox](#why).",
-  faq_q2: "Kokios kokybės vaizdo įrašus galiu atsisiųsti?",
-  faq_a2:
-    "Bet ką, ką pateikia YouTube: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p, taip pat tik garsą. 60 kadrų/s ir HDR srautai išsaugomi tokie, kokie yra, o žingsnis po žingsnio atsisiuntimas leidžia pasirinkti AV1, VP9 arba H.264 kiekvienoje skiriamojoje gebos.",
-  faq_q3: "Ar galiu išgauti tik garsą kaip MP3?",
-  faq_a3:
-    "Taip. Formatų meniu pasirinkite *tik garsas* ir rinkitės MP3, M4A/AAC, Opus arba WAV.",
-  faq_q4: "Kaip atsisiųsti vaizdo įrašus, kuriems reikia YouTube paskyros?",
-  faq_a4:
-    "Vieną kartą prisijunkite skirtuke Naršymas. Tada Creelbox galės atsisiųsti vaizdo įrašus, kuriuos gali žiūrėti jūsų paskyra: jūsų privačius vaizdo įrašus, amžiaus apribojimą turinčius vaizdo įrašus, jei paskyra patvirtinta pagal amžių, ir jūsų „Žiūrėti vėliau“ bei „Patikę“ sąrašus. Prisijungimas naudojamas tik tada, kai atsisiuntimas nepavyksta dėl priežasties, kurią gali ištaisyti paskyra; viskas kita atsisiunčiama kaip anksčiau. Tai yra pasirinkimas **Prisijungimas per Naršymą**, slapukų parametruose išvardytas pirmas ir pažymėtas Rekomenduojama, o Creelbox jį pasirenka už jus, kai pirmą kartą atveriate Naršymą. yt-dlp wiki pažymi, kad [automatizavimas su prisijungimu gali pažymėti Google paskyrą](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), todėl antrinė paskyra yra saugesnis pasirinkimas.",
-  faq_q5: "Ar ji toliau veiks, kai YouTube kažką pakeis?",
-  faq_a5:
-    "yt-dlp atnaujinamas automatiškai paleidžiant, o Creelbox greitai išleidžia pataisas, kai YouTube kažką pakeičia. Kai atsisiuntimui reikia prisijungimo, Creelbox naudoja jūsų prisijungimą per Naršymą, jei ten prisijungėte, o slapukai iš failo ar jūsų naršyklės yra pasiekiami slapukų parametruose.",
-  faq_q6: "Kuriomis kalbomis prieinama Creelbox?",
-  faq_a6:
-    "{{LANG_COUNT}} kalbų iškart po diegimo: {{LANG_NAME_LIST}}. Creelbox pirmą kartą paleidus automatiškai aptinka jūsų operacinės sistemos kalbą, o perjungti galite bet kada kalbos parinkikliu įrankių juostoje. Vykdymo metu naudojami lokalės JSON failai yra src/shared/i18n/locales/, o vertėjams skirti PO katalogai — i18n/locales/ — atverkite PR GitHub, kad prisidėtumėte.",
-  faq_q7: "Ar reikia dar kažką įdiegti?",
-  faq_a7:
-    "Ne. yt-dlp, ffmpeg ir ffprobe automatiškai atsisiunčiami pirmą kartą paleidus ir išsaugomi jūsų kompiuteryje. Po to papildomos sąrankos nereikia.",
-  faq_q8: "Ar galiu atsisiųsti grojaraščius ar ištisus kanalus?",
-  faq_a8:
-    "Taip — ir vienus, ir kitus. Įklijuokite grojaraščio arba kanalo URL (pvz., `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); pasirinkite, kiek įrašų nuskaityti, tada įtraukite visą sąrašą į eilę arba pasirinkite konkrečius vaizdo įrašus. Datos intervalo filtrai bus netrukus.",
-  faq_q9: "macOS rašo „programa pažeista“ — ką daryti?",
-  faq_a9:
-    "Tai macOS Gatekeeper blokuoja nepasirašytą programą, o ne tikras pažeidimas. Terminalo komandas, kurios pašalina karantiną ir paleidžia Creelbox, rasite skyriuje [Pirmasis paleidimas macOS sistemoje](#macos-first-launch).",
-  faq_q10: "Ar legalu atsisiųsti YouTube vaizdo įrašus?",
-  faq_a10:
-    "Tai priklauso nuo jūsų šalies ir nuo to, ką atsisiunčiate. Atsisiųskite tik turinį, kurį valdote, kurį licencija leidžia atsisiųsti arba kurį jūsų šalies įstatymai leidžia kopijuoti. Esate atsakingi už YouTube [paslaugų teikimo sąlygų](https://www.youtube.com/t/terms) ir vietinių autorių teisių įstatymų laikymąsi. Žr. [Naudojimo sąlygos](#terms).",
-  plan_intro: "Dar planuojama — maždaug pagal prioritetą:",
-  plan_col1: "Funkcija",
-  plan_col2: "Aprašas",
-  plan_r1_name: "**Grojaraščių ir kanalų filtrai**",
-  plan_r1_desc: "Datos intervalo filtrai išvardijant grojaraščio ar kanalo turinį",
-  plan_r2_name: "**YouTube garso takelių nuostatos**",
-  plan_r2_desc:
-    "Programos mastu nustatykite šnekamosios kalbos takelio nuostatą su pakeitimais pagal profilį, kai YouTube siūlo kelis garso takelius",
-  plan_r3_name: "**Patikimesnis atsigavimas po klaidų**",
-  plan_r3_desc:
-    "Naujas pakartojimo kelias atsisiuntimams, nutrūkusiems dėl nepatikimo ar problemų turinčio interneto ryšio",
-  plan_r4_name: "**Visavertė atsisiuntimų tvarkyklė**",
-  plan_r4_desc:
-    "Paverskite eilės skydelį visavertiškesne tvarkykle, įskaitant eilėje esančių elementų paskirties aplankų keitimą",
-  plan_r5_name: "**Suplanuoti atsisiuntimai**",
-  plan_r5_desc: "Pradėkite eilę nustatytu laiku (naktiniai paleidimai)",
-  plan_r9_name: "**AUR paketas**",
-  plan_r9_desc: "Diegimas Arch Linux ir Omarchy su `yay -S creelbox-bin`",
-  plan_cta:
-    "Turite funkcijos idėją? [Pateikite prašymą](../../issues) — bendruomenės nuomonė lemia prioritetą.",
+  dl_format_col: "Atsisiųsti",
+  dl_notes_col: "Pastabos",
+  dl_win_package_note: "Įprasta NSIS diegimo programa (`Setup.exe`) arba nereikalaujanti diegimo nešiojamoji versija (`.exe`).",
+  dl_mac_package_note: "Nuvilkite į `Applications` (Apple Silicon ir Intel) arba įdiekite per Homebrew cask.",
+  dl_linux_package_note: "AppImage (`chmod +x`), Flatpak paketas arba nešiojamasis `.tar.gz` archyvas.",
+  dl_cli_summary: "Homebrew ir vienos eilutės apvalkalo diegimo komandos",
+  dl_grab: "Gauti naujausią laidą",
+  dl_win_first_h3: "Windows: pirmasis paleidimas",
+  dl_win_smartscreen_intro: "Creelbox dar nėra pasirašyta kodo parašu, todėl pirmą kartą Windows SmartScreen parodys įspėjimą. Pasirinkite **Daugiau informacijos**, tada **Vis tiek vykdyti**. Su kiekviena laida skelbiamos kontrolinės sumos leidžia patikrinti failą prieš jį paleidžiant.",
+  dl_macos_first_h3: "macOS: pirmasis paleidimas",
+  dl_macos_first: "Homebrew cask tuo pasirūpina už jus. Jei `.dmg` atsisiuntėte tiesiogiai, macOS pasakys, kad programos negalima patikrinti; atverkite ją iš Finder su **Control-spustelėjimas → Atverti** arba išvalykite karantino žymę:",
+  dl_linux_first_h3: "Linux: pirmasis paleidimas",
+  dl_linux_first: "AppImage failui reikia vykdymo leidimo (`chmod +x`). Flatpak ir tar.gz versijos veikia iškart. Naudojant Wayland, Creelbox failų dialogo langams naudoja portalą.",
+  shot_smartscreen_more_alt: "Windows SmartScreen langas su paryškinta nuoroda „Daugiau informacijos“",
+  shot_smartscreen_run_alt: "Windows SmartScreen langas su paryškintu mygtuku „Vis tiek vykdyti“",
+  privacy_h2: "Privatumas",
+  privacy_tip_title: "Sukurta taip, kad viskas liktų jūsų kompiuteryje.",
+  privacy_tip_body: "Creelbox neturi naudotojų paskyrų, reklamų ir sekimo. Jūsų atsisiuntimai, profiliai ir Naršymo sesijos lieka tik jūsų pačių kompiuteryje.",
+  privacy_1: "**Niekas neišeina neatsiklausus.** Vienintelis srautas, kurį Creelbox siunčia pagal numatytuosius parametrus, yra į jūsų nurodytas svetaines ir į GitHub savo pačios naujinimams bei vykdymo metu naudojamiems `yt-dlp` / `FFmpeg` įrankiams.",
+  privacy_2: "**Pasirenkamas anoniminis veikimo signalas (pagal numatytuosius parametrus išjungtas):** jei įjungta skiltyje *Parametrai → Elgesys*, kartą per dieną išsiunčia signalą tik su programos versija, diegimo kanalu, OS, kalba, šalimi ir variklio sąrankos būsena – **jokių ID, URL, vaizdo įrašų pavadinimų ar failų pavadinimų**.",
+  privacy_3: "**Prisijungimai lieka atskirti.** Sesijos Naršyme saugomos izoliuotame naršyklės profilyje diske; Creelbox niekada jų neskaito, nekopijuoja ir neįkelia.",
+  privacy_4: "**Jūsų biblioteka – paprasti failai.** Eilės būsena ir profiliai yra jūsų naudotojo duomenų aplanke; ištrinkite juos ir Creelbox pamirš. *Įrašyti diagnostikos failą* prieš supakuodamas žurnalus pašalina jūsų OS naudotojo vardą ir kelią.",
+  privacy_warn_title: "Pranešimas apie paskyrą naudojant Slapukus / prisijungimą per Naršymą:",
+  privacy_warn_body: "Tokios svetainės kaip YouTube gali pažymėti – o kartais ir apriboti – paskyras, kurių slapukus naudoja atsisiuntimo įrankiai. Jei prisijungiate Naršyme dėl privačių ar amžiaus ribojimų turinčių vaizdo įrašų, kai tik įmanoma, naudokite antrinę paskyrą.",
+  faq_h2: "Klausimai",
+  faq_q1: "Ar man reikia pačiam įdiegti yt-dlp arba FFmpeg?",
+  faq_a1: "Ne. Creelbox pirmą kartą paleidus atsisiunčia abu ir pati rūpinasi, kad yt-dlp būtų naujausias. FFmpeg įdiegiamas vieną kartą ir išlieka per naujinimus.",
+  faq_q2: "Kam naršyklė atsisiuntimo programoje?",
+  faq_a2: "Nes kai kurie vaizdo įrašai prieinami tik juos matančiai paskyrai ir todėl, kad rasti vaizdo įrašą yra lengviau, nei kopijuoti jo adresą. Prisijungus Naršyme, Creelbox gali atsisiųsti jūsų privačius vaizdo įrašus, „Žiūrėti vėliau“ ir „Patikę vaizdo įrašai“ sąrašus be slapukų failo eksportavimo.",
+  faq_q3: "Ar verta naudoti antrą paskyrą?",
+  faq_a3: "Naudojant YouTube – taip. Intensyvus atsisiuntimas iš vienos paskyros gali atkreipti į ją dėmesį. Dėl to Creelbox pirmą kartą naudojant pasiūlo antrinę paskyrą, o sprendimas lieka jūsų.",
+  faq_q4: "Ar programa nustos veikti svetainei kažką pakeitus?",
+  faq_a4: "Kartais, trumpam. Būtent yt-dlp prisitaiko prie pokyčių, o Creelbox jį atnaujina automatiškai, todėl dauguma trikdžių išsisprendžia patys be programos naujinimo.",
+  faq_q5: "Kodėl „Geriausias vaizdas“ (AV1 / VP9) kartais neveikia QuickTime ar senesniuose televizoriuose?",
+  faq_a5: "AV1 ir VP9 užtikrina ryškiausią kokybę esant mažiausiam failo dydžiui ir sklandžiai veikia VLC, mpv bei šiuolaikinėse naršyklėse. Kad būtų garantuotas suderinamumas senesniuose televizoriuose, QuickTime ar vaizdo rengyklėse, pasirinkite bet kurį **Smart TV (MP4 · H.264)** profilį.",
+  faq_q6: "Ar galiu paimti tik garsą arba išvengti užklausų ribojimo dideliuose grojaraščiuose?",
+  faq_a6: "Taip – išgaukite garsą tokį, koks yra, arba konvertuokite į MP3, M4A, Opus, WAV ar FLAC su įterptu viršeliu ir žymėmis. Dideliems grojaraščiams nustatykite **Švelnūs atsisiuntimai** į *Subalansuota* arba *Atsargi* skiltyje *Parametrai → Tinklas* ir laikykite *Atsisiuntimų vienu metu* skaičių mažą (1–2).",
+  faq_q7: "Keliomis kalbomis kalba programa?",
+  faq_a7: "Sąsaja išversta į {{LANG_COUNT}} kalbų ir pagal numatytuosius parametrus seka jūsų sistemos kalbą.",
+  faq_q8: "Ar tai legalu?",
+  faq_a8: "Atsisiųsti tai, ką turite teisę turėti, yra legalu. Atsisiųsti tai, ko neturite teisės – ne, ir joks įrankis to nepakeičia. Žr. sąlygas žemiau.",
+  trouble_h2: "Kai kažkas nepavyksta",
+  trouble_intro: "1. **Patikrinkite eilutės žurnalą:** *Atsisiuntimai* ekrane pasirinkite nepavykusį elementą ir dešiniajame inspektoriuje atverkite skirtuką **Žurnalai**, kad pamatytumėte tikslų variklio pranešimą.\n2. **Įrašykite diagnostikos failą:** eikite į *Parametrai → Elgesys → Įrašyti diagnostikos failą*, kad supakuotumėte versijas ir naujausius žurnalus be jūsų naudotojo aplanko kelio.\n3. **Praneškite apie problemą:** prisekite tą failą [GitHub Issues](https://github.com/MFayizE/Creelbox/issues), kad galėtume greitai atkartoti ir ištaisyti.",
+  trouble_terminal_summary: "Paleiskite iš terminalo, kad matytumėte išsamius paleidimo žurnalus (<code>--enable-logging --v=1</code>)",
+  trouble_logs_note: "Prisekite sugeneruotą failą arba terminalo išvestį prie savo pranešimo apie problemą.",
+  tech_h2: "Po gaubtu",
   tech_content: TECH_CONTENT,
-  support_h2: "Paremkite Creelbox",
-  support_line: "Creelbox yra nemokama ir licencijuota pagal GPLv3 — be reklamų, be sekimo, be mokamo plano. Jei ji taupo jūsų laiką, kūrimą galite paremti Bitcoin, Tron ar Ethereum: adresai yra [DONATE.md](DONATE.md), kuris yra vienintelis oficialus jų šaltinis. Creelbox niekada nesiųs jums adreso el. paštu ar tiesioginiu pranešimu. Saugyklos pažymėjimas žvaigždute, klaidų pranešimas ir vertimų gerinimas padeda ne mažiau.",
-  tos_h2: "Naudojimo sąlygos",
-  tos_note:
-    "Creelbox yra įrankis tik asmeniniam, privačiam naudojimui. Esate vienintelis atsakingas už tai, kad jūsų atsisiuntimai atitiktų YouTube [paslaugų teikimo sąlygas](https://www.youtube.com/t/terms) ir jūsų jurisdikcijos autorių teisių įstatymus. Nenaudokite Creelbox atsisiųsti, atkurti ar platinti turinio, kurio neturite teisės naudoti. Kūrėjai neprisiima atsakomybės už netinkamą naudojimą.",
-  footer_credit:
-    'GPLv3 · Sukurta su rūpesčiu: <a href="https://github.com/MFayizE">@MFayizE</a>',
+  contrib_h2: "Prisidėjimas",
+  contrib_line: "Laukiami pranešimai apie klaidas, vertimai ({{LANG_COUNT}} kalbos), sąsajos patobulinimai ir pull request'ai. Perskaitykite [`CONTRIBUTING.md`](CONTRIBUTING.md) dėl įprastinių įsipareigojimų (conventional commits), pakeitimų žurnalo fragmentų, tik anglų kalbos PR taisyklių ir privalomų patikrų, o [`AGENTS.md`](AGENTS.md) – dėl kodo bazės architektūros.",
+  tos_h2: "Naudojimo sąlygos ir licencija",
+  tos_note: "Creelbox yra bendrosios paskirties darbalaukio įrankis asmeniniam naudojimui. Ką su juo atsisiunčiate ir ar turite teisę tai turėti, atsakote jūs patys – įskaitant svetainių sąlygas ir jūsų gyvenamojoje vietoje galiojančius autorių teisių įstatymus. Nenaudokite jo kūriniams, kurių neturite teisės kopijuoti ar platinti; autoriai neprisiima jokios atsakomybės už netinkamą naudojimą.",
+  license_h2: "Licencija",
+  license_note: "Išleista pagal [**GNU General Public License v3.0 or later (GPLv3)**](LICENSE) – nemokama, atvirojo kodo ir visada jūsų. Creelbox prasidėjo kaip Antonio Orionus sukurto GPLv3 projekto atšaka, kurio autorių teisių pranešimai lieka failuose `LICENSE` ir `THIRD_PARTY_NOTICES.txt`, kaip reikalauja ši licencija; Creelbox nėra tas projektas, nenaudoja jokios jo prekės ženklo tapatybės ir nėra jo autoriaus nei patvirtinta, nei palaikoma. Šios programos klaidas praneškite [šioje saugykloje](https://github.com/MFayizE/Creelbox/issues).",
+  back_to_top: "↑ Grįžti į viršų",
+  footer_credit: "GPLv3 · Sukūrė <a href=\"https://github.com/MFayizE\">@MFayizE</a>",
 };

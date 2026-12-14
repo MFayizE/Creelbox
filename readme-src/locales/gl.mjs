@@ -5,24 +5,24 @@ const TECH_CONTENT = `<details>
 - **React 19** + **TypeScript** — interface de usuario
 - **Tailwind CSS v4** — estilos
 - **Zustand** — xestión do estado
-- **yt-dlp** + **ffmpeg** — motor de descarga e muxing (ambos se obteñen en execución: yt-dlp mantense actualizado; ffmpeg/ffprobe instálanse unha soa vez e consérvanse entre actualizacións)
+- **yt-dlp** + **ffmpeg** — motor de descarga e multiplexado (obtidos en execución: yt-dlp mantense actualizado; ffmpeg/ffprobe instálanse unha vez e consérvanse entre actualizacións)
 - **Vite** + **electron-vite** — ferramentas de compilación
 - **Vitest** + **Playwright** — probas unitarias e de extremo a extremo
 
 </details>
 
 <details>
-<summary><strong>Compilar desde o código fonte</strong></summary>
+<summary><strong>Requisitos previos e configuración — Todas as plataformas, Windows, macOS e Linux</strong></summary>
 
-### Requisitos previos — todas as plataformas
+### Todas as plataformas
 
 | Ferramenta | Versión | Instalación |
-| ---------- | ------- | ----------- |
-| Git        | calquera | [git-scm.com](https://git-scm.com) |
-| Node.js    | 24.21.0 | \`mise install\` ou \`.node-version\` |
-| Bun        | 1.4.2   | \`mise install\` ou \`package.json\` \`packageManager\` |
+| --- | --- | --- |
+| Git | calquera | [git-scm.com](https://git-scm.com) |
+| Node.js | 24.21.0 | \`mise install\` ou \`.node-version\` |
+| Bun | 1.4.2 | \`mise install\` ou \`package.json\` \`packageManager\` |
 
-Recomendado: instala \`mise\` e despois executa \`mise install\` no checkout. Sen mise, activa manualmente Node.js desde \`.node-version\` e Bun desde \`package.json\` antes de \`bun run bootstrap\`.
+Recomendado: instala \`mise\` e despois executa \`mise install\` no repositorio clonado. Sen mise, activa manualmente Node.js desde \`.node-version\` e Bun desde \`package.json\` antes de \`bun run bootstrap\`.
 
 ### Windows
 
@@ -30,7 +30,7 @@ Recomendado: instala \`mise\` e despois executa \`mise install\` no checkout. Se
 powershell -c "irm bun.sh/install.ps1 | iex"
 \`\`\`
 
-Pode que fagan falta Visual Studio Build Tools e Python para as recompilacións nativas.
+Pode que fagan falta Visual Studio Build Tools (Desenvolvemento de escritorio con C++) e Python para as recompilacións nativas.
 
 ### macOS
 
@@ -39,10 +39,10 @@ brew install mise
 xcode-select --install
 \`\`\`
 
-Despois de clonar, executa \`mise trust && mise install\` desde o checkout. Se o teu shell xa usa \`fnm\`, \`nvm\` ou un Bun de Homebrew, activa mise en \`~/.zshrc\` para que Creelbox use Node.js 24.21.0 e Bun 1.4.2:
+Despois de clonar, executa \`mise trust && mise install\` desde o directorio do proxecto. Se o teu shell xa usa \`fnm\`, \`nvm\` ou un Bun de Homebrew, activa mise en \`~/.zshrc\` para que Creelbox use Node.js 24.21.0 e Bun 1.4.2:
 
 \`\`\`bash
-printf '\n# mise\nif command -v mise >/dev/null 2>&1; then\n  eval "$(mise activate zsh)"\nfi\n' >> ~/.zshrc
+printf '\\n# mise\\nif command -v mise >/dev/null 2>&1; then\\n  eval "$(mise activate zsh)"\\nfi\\n' >> ~/.zshrc
 exec zsh
 \`\`\`
 
@@ -58,19 +58,21 @@ sudo apt install -y build-essential python3 tar libgtk-3-0 libnss3 libasound2t64
 sudo apt install -y xvfb
 \`\`\`
 
+</details>
+
 ### Clonar e executar
 
 \`\`\`bash
 git clone https://github.com/MFayizE/Creelbox
 cd Creelbox
 mise trust
-mise install           # recomendado; omítea se activaches manualmente as ferramentas fixadas
+mise install
 bun run bootstrap
 bun run doctor
-bun run dev            # aplicación Electron co renderer de Vite
+bun run dev
 \`\`\`
 
-### Crear un distribuíble
+### Compilar e empaquetar
 
 \`\`\`bash
 bun run build        # typecheck + compile
@@ -78,390 +80,146 @@ bun run dist         # empaqueta para o SO actual
 bun run dist:win     # empaqueta os destinos de Windows nun host compatible
 \`\`\`
 
-> \`bun run bootstrap\` instala as dependencias, recompila as dependencias da aplicación Electron, verifica Electron, prepara ffmpeg/ffprobe integrados para o desenvolvemento e instala Playwright Chromium. As compilacións de publicación xestionan yt-dlp, ffmpeg e ffprobe en execución no cartafol de datos da túa aplicación; ningunha delas vai dentro do instalador.
-
-</details>`;
+> \`bun run bootstrap\` instala as dependencias, recompila os módulos nativos de Electron, verifica Electron, prepara ffmpeg/ffprobe integrados para o desenvolvemento e instala Playwright Chromium. As compilacións de publicación obteñen yt-dlp, ffmpeg e ffprobe en execución no cartafol de datos da túa aplicación; ningunha delas vai dentro do instalador.`;
 
 export const gl = {
-  icon_alt: "Mascota de Creelbox",
-  hero_image_alt: "Pega unha ligazón ou simplemente navega. A pantalla de URL e o navegador integrado de Creelbox, cunha descarga en curso.",
+  icon_alt: "Icona de Creelbox",
+  hero_image_alt: "Creelbox: a pantalla de URL cunha ligazón lista para descargar, xunto ao navegador integrado.",
   hero_banner_line1: "Pega unha ligazón,",
   hero_banner_line2: "ou simplemente navega.",
-  title: "Descargador gratuíto e de código aberto para YouTube e máis de 2000 sitios, cun navegador integrado. Para Windows, macOS e Linux.",
-  hero_promise: "Sen anuncios, límites de uso nin vendas adicionais.",
-  intro_workflow_h2: "Navega, inicia sesión e descarga",
-  intro_workflow: "**Pega unha ligazón ou navega dentro da aplicación.** Usa a lapela Explorar para descargar o vídeo, a lista de reprodución ou a canle que estás vendo, ou fai clic dereito nunha ligazón para descargala.",
-  intro_signin: "Inicia sesión unha vez en cada sitio para descargar contido ao que a túa conta teña acceso, incluídos os vídeos privados e as listas Ver máis tarde e Vídeos que che gustan. Non é necesario exportar cookies. [Máis sobre Explorar](#why-explore).",
-  dl_requirements: "**Requisitos:** Windows 10/11 · macOS 13+ (Intel ou Apple Silicon) · Linux (AppImage, Flatpak ou tar.gz).",
-  chip_browser: "Navegador integrado",
-  chip_signin: "A túa propia sesión",
-  chip_resolution: "Ata 8K",
-  chip_framerate: "60 fps",
-  chip_dolby: "Audio Dolby",
-  chip_clip: "Parte dun vídeo",
-  chip_playlists: "Listas de reprodución",
-  chip_subtitles: "Subtítulos",
-  chip_sites: "+2000 sitios",
-  privacy_anonymous_reports: "**Sen seguimento.** Creelbox só envía informes anónimos que nos axudan a contar usuarios e resolver problemas; nunca as túas ligazóns, vídeos, ficheiros nin contas. Podes controlalos na configuración.",
-  privacy_explore_sign_ins: "Explorar garda os seus propios inicios de sesión, separados do teu navegador, e sempre inicias sesión na páxina do propio sitio. Cada descarga só usa o inicio de sesión dese sitio, léo de novo e elimina a súa copia despois. Pechar a sesión en Explorar desde a configuración elimina os inicios de sesión gardados.",
-  chip_browser_encoded: "Navegador%20integrado",
-  chip_signin_encoded: "A%20t%C3%BAa%20propia%20sesi%C3%B3n",
-  chip_resolution_encoded: "Ata%208K",
-  chip_framerate_encoded: "60%20fps",
-  chip_dolby_encoded: "Audio%20Dolby",
-  chip_clip_encoded: "Parte%20dun%20v%C3%ADdeo",
-  chip_playlists_encoded: "Listas%20de%20reproduci%C3%B3n",
-  chip_subtitles_encoded: "Subt%C3%ADtulos",
-  chip_sites_encoded: "%2B2000%20sitios",
+  title: "**O descargador de vídeo universal de escritorio** para YouTube e máis de 2000 sitios — cun navegador real integrado.<br />Gratuíto, de código aberto e teu para sempre en **Windows, macOS e Linux**.",
+  tagline: "Sen anuncios. Sen contas. Sen pagos ocultos. Nada sae do teu equipo agás a propia descarga.",
   read_in_label: "Ler en:",
+  read_in_summary: "Ler este README en {{LANG_COUNT}} idiomas",
   badge_release_alt: "Versión",
   badge_build_alt: "Compilación",
+  badge_platforms_alt: "Plataformas",
   badge_license_alt: "Licenza",
   badge_i18n_alt: "Idiomas",
-  discord_badge_text: "Únete á comunidade de Discord",
-  discord_badge_encoded: "%C3%9Anete%20%C3%A1%20comunidade%20de%20Discord",
   cta_latest: "↓ Instalar Creelbox",
-  cta_website: "Sitio web",
-  website_url: "https://creelbox.com/",
-  star_cta: "Se Creelbox che aforra tempo, unha ⭐ axuda a que outros o atopen.",
-  ai_notice: "> 🌐 Esta tradución fíxose co apoio da IA. O [README en inglés](README.md) é a fonte de referencia. Atopaches un erro? [Abre un PR](../../pulls).",
+  cta_screens: "Ver as pantallas",
+  cta_source: "Compilar desde o código fonte",
+  cta_issue: "Informar dun problema",
   last_updated: "Última actualización: {{LAST_UPDATED}}.",
   toc_heading: "Contido",
-  why_h2: "Por que Creelbox",
-  features_h2: "Funcións",
-  dl_h2: "Instalación e primeiro inicio",
-  privacy_h2: "Privacidade",
-  faq_h2: "Preguntas frecuentes",
-  roadmap_h2: "Folla de ruta",
-  tech_h2: "Feito con",
-  why_intro: "Unha comparación lado a lado coas alternativas máis comúns:",
-  why_r1: "Gratuíto, sen nivel premium",
-  why_r2: "Código aberto",
-  why_r3: "Só procesamento local",
-  why_r5: "Sen límites de uso",
-  why_r6: "Aplicación de escritorio multiplataforma",
-  why_r7: "Subtítulos + SponsorBlock",
-  why_r8: "Navegador integrado (navegar, iniciar sesión, descargar)",
-  why_r9: "Vídeos que a túa propia conta pode ver, sen exportar cookies",
-  why_table_note:
-    "⚠️ = en parte, ou só nun nivel de pagamento. O inicio de sesión na aplicación de 4K Video Downloader para vídeos privados é unha función de pagamento; a maioría das interfaces gratuítas de yt-dlp só aceptan un ficheiro de cookies ou len as cookies do teu navegador web.",
-  why_summary:
-    "Creelbox está feito para unha soa cousa: un ficheiro local limpo, tanto se pegas unha URL como se atopas o vídeo en Explorar. Sen vendas forzadas, sen recompilación de datos.",
-  why_explore_h3: "O que un simple envoltorio de yt-dlp non pode facer: a lapela Explorar",
-  why_explore_intro:
-    "A maioría dos descargadores gratuítos de YouTube son unha caixa de URL sobre yt-dlp. Creelbox tamén usa yt-dlp, pero ademais ten **Explorar**, un navegador integrado na aplicación que abre YouTube ou calquera outro sitio. Explorar engade o que unha caixa de URL non pode:",
-  why_explore_1:
-    "**Vídeos que a túa conta pode ver, sen exportar cookies** — os teus vídeos privados, as túas listas Ver máis tarde e Gústame, vídeos con restrición de idade nunha conta con idade verificada, e páxinas doutros sitios que precisan o teu inicio de sesión. Un envoltorio simple precisa unha exportación de cookies.txt ou le as cookies do teu navegador web. En Creelbox inicias sesión unha vez en Explorar e el fai o resto",
-  why_explore_4:
-    "**Sen copiar ligazóns** — atopa un vídeo, lista de reprodución ou canle en Explorar e descárgao cun clic, ou fai clic co botón dereito en calquera ligazón da páxina",
-  why_explore_5:
-    "**Bloqueador de anuncios cando o queiras** — un clic no escudo bloquea anuncios e rastreadores nas páxinas de Explorar",
-  feat_explore_h3: "Explorar: navega pola web dentro de Creelbox",
-  feat_explore_1:
-    "**Lapela Explorar** — navega por YouTube ou por calquera outro sitio dentro de Creelbox e descarga o que atopes sen copiar ligazóns. **Descargar · *o teu perfil*** pon en cola o vídeo, a lista de reprodución ou a canle que estás vendo; a frecha ao seu carón cambia de perfil e a variña abre a descarga paso a paso para escoller formatos, subtítulos e máis",
-  feat_explore_6:
-    "**Botón dereito para descargar** — fai clic co botón dereito en calquera ligazón de vídeo, lista de reprodución ou canle en Explorar para descargala co teu perfil, escoller outro perfil en **Descargar con**, abrir a descarga paso a paso ou copiar a ligazón. Non fai falta abrir cada vídeo primeiro",
-  feat_explore_7:
-    "**Deseño compacto** — un clic na barra de ferramentas de Explorar leva as lapelas de Creelbox a ela e dálle máis espazo á páxina",
-  feat_explore_2:
-    "**Barra de enderezos** — escribe para buscar en YouTube ou introduce calquera enderezo web para abrir ese sitio",
-  feat_explore_3:
-    "**Descargas que requiren unha conta** — inicia sesión unha vez en Explorar e Creelbox poderá descargar vídeos que a túa conta pode ver: os teus vídeos privados, vídeos con restrición de idade se a conta ten a idade verificada, e as túas listas Ver máis tarde e Gústame. Inicia sesión tamén noutros sitios alí, e as súas descargas usarán ese inicio de sesión cando o precisen. Creelbox descarga primeiro sen sesión iniciada e só usa o teu inicio de sesión de Explorar cando unha descarga falla de xeito que unha conta pode arranxar",
-  feat_explore_4:
-    "**Usa unha conta secundaria** — a primeira pantalla de Explorar explica por que: descargar cunha conta leva certo risco de que se restrinxa esa conta. Pecha a sesión en Explorar desde a configuración cando queiras esquecer os teus inicios de sesión",
-  feat_explore_5:
-    "**Bloqueador de anuncios** — desactivado por defecto. Un clic no escudo da barra de ferramentas de Explorar bloquea anuncios e rastreadores nas súas páxinas, sen afectar ás descargas. YouTube pode poñer trabas aos bloqueadores de anuncios en contas con sesión iniciada",
-  feat_quality_h3: "Calidade e formatos",
-  feat_quality_1: "Ata **8K (4320p)**, 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p",
-  feat_quality_2: "**Taxa de fotogramas alta e HDR** conservados tal cal — 60 fps, HDR10",
-  feat_quality_3:
-    "**Audio** — exporta só o audio como MP3, M4A/AAC, Opus ou WAV. Nas descargas interactivas, escolle as pistas envolventes/Dolby nativas da orixe (AC-3, E-AC-3, 5.1, DRC) cando existan, ou define un valor global predeterminado **Preferir envolvente / Dolby**",
-  feat_quality_4:
-    "**Perfís con obxectivo** — *Mellor imaxe* (AV1 · VP9) ou *Smart TV* (MP4 · H.264), gardados como Automático, MP4, MKV ou WebM sen recodificar. O HDR é *Automático* (só cando a túa pantalla pode amosalo), *SDR* ou *HDR*",
-  feat_quality_5:
-    "**Todos os códecs en todas as resolucións** — a descarga paso a paso enumera AV1, VP9 e H.264 lado a lado en cada resolución, para que escollas o que reproduce o teu televisor ou editor",
-  feat_quality_6:
-    "**Sabe o que é realmente un fluxo** — márcanse os tamaños que YouTube escalou con IA, os idiomas de audio dobrados con IA, os fluxos de taxa de bits mellorada, os vídeos 360° e as copias danadas ou con marca de auga. Os perfís omiten os fluxos escalados con IA a non ser que os permitas",
-  feat_privacy_h3: "Privacidade e control",
-  feat_privacy_1:
-    "Procesamento 100 % local — as descargas van directamente de YouTube ao teu disco",
-  feat_privacy_2: "**Código aberto** — cada liña é auditable, baixo licenza GPLv3",
-  feat_privacy_3: "Os ficheiros gárdanse directamente no cartafol que escollas",
-  feat_workflow_h3: "Fluxo de traballo",
-  feat_workflow_12:
-    "**Atallo global de descarga** — copia unha ligazón en calquera aplicación e preme `Ctrl+Shift+D` (`Cmd+Shift+D` en macOS); Creelbox ponna en cola co teu perfil activo sen abrir a xanela, e unha notificación confírmao. Activado por defecto, reasignable",
-  feat_workflow_1:
-    "**Modos de inicio flexibles** — escolle unha descarga individual guiada, o selector de listas/canles, pegar URLs en lote, Descarga rápida cos valores gardados, ou navegar e descargar desde Explorar",
-  feat_workflow_2:
-    "**Cola de descargas central** — cada tarefa individual, de lista, en lote ou rápida aterra nun só lugar para ver o progreso, pausar, retomar, cancelar, tentar de novo e controlar a prioridade",
-  feat_workflow_3:
-    "**Vixilancia do portapapeis** — copia a ligazón dun vídeo e énchese o campo da URL cando volvas a Creelbox, con **Desfacer** se non querías facelo. Mentres Creelbox está ocupado, a ligazón agarda ata que volvas á lapela da URL (desactívao na configuración)",
-  feat_workflow_4:
-    "**Limpeza automática de URLs** — elimina os parámetros de rastrexo (`si`, `pp`, `utm_*`, `fbclid`, `gclid`) e desenvolve as ligazóns `youtube.com/redirect`",
-  feat_workflow_5:
-    "**Modo bandexa** — pechar a xanela mantén as descargas en execución en segundo plano",
-  feat_workflow_6:
-    "**{{LANG_COUNT}} idiomas** — detecta automaticamente o idioma do sistema, e podes cambialo cando queiras",
-  feat_workflow_7:
-    "**Sincronización de listas** — volve examinar unha lista de reprodución contra un cartafol local para omitir os vídeos xa descargados; xera un ficheiro de lista `.m3u` que se actualiza a medida que se descarga cada vídeo",
-  feat_workflow_8:
-    "**Controis de velocidade e ritmo** — limita a largura de banda das descargas, define cantas partes dun vídeo se descargan á vez e engade atrasos entre solicitudes con axustes predefinidos (*Desactivado · Equilibrado · Prudente · Personalizado*)",
-  feat_workflow_9:
-    "**Modelos de nome de ficheiro** — pon nome ás descargas ao teu xeito con `{title}`, `{uploader}`, `{id}`, `{date}`, `{year}`, `{resolution}`, `{site}`, `{categories}`, `{artist}`, `{album}`, `{track}` e `{playlist_index}`, de forma global ou por perfil de descarga",
-  feat_workflow_10:
-    "**Descargas simultáneas e reintento automático** — escolle cantas descargas da cola se executan á vez e deixa que Creelbox reintente unha descarga que atopou un problema de rede ou servidor, agardando máis antes de cada intento",
-  feat_workflow_11:
-    "**Perfís por elemento da lista** — asigna a cada vídeo dunha lista de reprodución o seu propio perfil de descarga en vez dunha única configuración para toda a lista, de modo que nunha soa pasada podes arquivar algúns na máxima calidade e gardar o resto só como audio",
-  feat_workflow_13:
-    "**A Descarga rápida funciona en segundo plano** — a ligazón aparece enseguida en Descargas e prepárase alí, unha nota con **Ver** confírmao, e o campo da URL límpase para a seguinte ligazón. Inicia tantas como queiras mentres as anteriores se preparan",
-  feat_workflow_14:
-    "**Descargas dinche o que precisa de ti** — se Creelbox non pode ler unha ligazón, a súa fila di por que e ofrece a solución: Tentar de novo, activar as cookies ou iniciar sesión en Explorar. Coas cookies desactivadas, **Iniciar sesión en Explorar** tenta de novo por ti cando inicies sesión. Unha lista de reprodución máis longa que o teu límite de carga agarda na súa fila a que escollas toda ela, os primeiros ou unha revisión. A lapela Descargas conta as filas que che esperan",
-  feat_workflow_15:
-    "**Descarga só unha parte dun vídeo** — escolle un inicio e un final, ou un capítulo, na pantalla Formato e Creelbox garda só ese intervalo, co nome co intervalo despois do id do vídeo. Os cortes caen no fotograma clave máis próximo; activa o corte exacto para recodificar",
-  feat_workflow_16:
-    "**Quitar as descargas rematadas** — opcional: unha descarga rematada sae da lista 5 segundos despois. Os seus ficheiros quedan no disco e as descargas fallidas seguen na lista",
-  feat_workflow_17:
-    "**Tamaño e Falta en Descargas** — unha columna **Tamaño** ordenable amosa o espazo que ocupa cada descarga, e **Falta** sinala os ficheiros movidos ou eliminados fóra de Creelbox",
-  feat_workflow_18:
-    "**Aurora ou Minimal, escuro ou claro** — paneis de vidro sobre un ceo en movemento, ou superficies sólidas e tranquilas; cambia desde o pé. Os equipos sen aceleración gráfica reciben Minimal automaticamente",
-  feat_workflow_19:
-    "**Barra de menú de Mac** — en macOS, abre a configuración (`Cmd+,`), define o límite de velocidade de descarga, cambia o estilo e o tema, e abre os rexistros ou garda un ficheiro de diagnóstico desde a barra de menú",
-  feat_workflow_20:
-    "**Cambia un perfil desde calquera descarga** — axusta unha descarga e despois actualiza o perfil do que partiu (cunha vista previa do que cambia) ou garda a configuración como un perfil novo. Ao cambiar de perfil pregúntase se queres manter as túas edicións",
-  feat_post_h3: "Subtítulos e posprocesamento",
-  feat_post_1:
-    "**Subtítulos** en SRT, VTT ou ASS — manuais ou xerados automaticamente, en calquera idioma dispoñible",
-  feat_post_2:
-    "Gárdaos xunto ao vídeo, incorpóraos nun `.mkv` ou organízaos nun subcartafol `Subtitles/`",
-  feat_post_3:
-    "**SponsorBlock** — omite ou marca como capítulos os patrocinios, introducións, peches e autopromocións",
-  feat_post_4:
-    "**Metadatos incorporados** — título, data de publicación, canle, descrición, miniatura e marcadores de capítulos escritos no ficheiro",
-  feat_post_5:
-    "**Lotes só de subtítulos** — pega unha lista de URLs ou abre unha lista de reprodución, escolle Subtítulos e obtén só os ficheiros de subtítulos de cada vídeo",
-  feat_sites_h3: "YouTube + 2000 sitios",
-  feat_sites_1:
-    "**YouTube, completo** — Vídeos, Shorts, Canles, Listas de reprodución, YouTube Music e Podcasts tratados como fontes de primeira clase",
-  feat_sites_2:
-    "**Máis de 2000 sitios máis** mediante yt-dlp — Twitch, TikTok, Dailymotion, VK, SoundCloud, Bandcamp, archive.org, Streamable e moitos máis",
-  feat_sites_3:
-    "**Só audio e subtítulos** funcionan en todos os sitios compatibles, non só en YouTube",
-  feat_sites_4:
-    "Se un sitio cambia, yt-dlp publica correccións cada semana e Creelbox actualiza automaticamente o binario ao iniciarse",
-  shot1_cap:
-    "<b>Inicio de Descarga rápida</b><br/>Pega unha URL e descárgaa ao instante co teu perfil activo",
-  shot2_cap:
-    "<b>Perfís de descarga reutilizables</b><br/>Garda axustes de formato, calidade e saída — reutilízaos en cada descarga",
-  shot3_cap:
-    "<b>Pistas de audio en varios idiomas</b><br/>Escolle o idioma exacto do audio co que vén un vídeo",
-  shot4_cap:
-    "<b>Audio envolvente / Dolby</b><br/>As pistas 5.1 e Dolby detéctanse e consérvanse",
-  shot5_cap:
-    "<b>Modo de URLs en lote</b><br/>Pega unha lista, elimina duplicados automaticamente e ponas todas en cola de vez",
-  shot6_cap:
-    "<b>Cola de descargas en paralelo</b><br/>Varias descargas á vez con progreso en directo",
-  hotkey_fig_alt:
-    "Atallo global de descarga de Creelbox — Ctrl+Shift+D en Windows e Linux, Cmd+Shift+D en macOS, que envía a ligazón copiada directamente á cola de descargas",
-  hotkey_fig_cap:
-    "<b>Atallo global de descarga</b><br/>Copia unha ligazón en calquera lugar e preme unha vez — entra na cola e comeza a descargarse",
-  shot7_cap: "<b>Perfís por elemento da lista</b><br/>Dálle a cada vídeo o seu propio perfil — arquiva algúns en 4K e garda o resto só como audio",
-  shot8_cap:
-    "<b>Explorar</b><br/>Navega por YouTube ou por calquera outro sitio dentro de Creelbox e descarga a páxina na que estás co teu perfil activo",
-  shot9_cap:
-    "<b>A primeira pantalla de Explorar</b><br/>Unha ollada rápida a Explorar e por que unha conta secundaria é o inicio de sesión máis seguro",
-  shot10_cap:
-    "<b>Descargas dinche o que precisa de ti</b><br/>As ligazóns prepáranse en segundo plano; unha que falla ofrece a súa solución e unha lista longa agarda a túa decisión",
-  shot11_cap:
-    "<b>Descarga só unha parte dun vídeo</b><br/>Escolle un inicio e un final, ou un capítulo — Creelbox garda só ese intervalo",
-  shot12_cap:
-    "<b>Editor de perfís</b><br/>Axusta un perfil: tipo de ficheiro, resolución, subtítulos, destino, modelo de nome de ficheiro e máis",
-  shot13_cap:
-    "<b>Escuro ou claro, vidro ou sólido</b><br/>Catro aspectos entre os que escoller: paneis de vidro sobre un ceo en movemento ou superficies sólidas e tranquilas, cada un en escuro e claro",
-  shot14_cap:
-    "<b>8K HDR a 60 fps</b><br/>Todas as resolucións, códecs e fluxos HDR que ofrece un vídeo, lado a lado",
+  nav_start: "3 xeitos de descargar",
+  nav_screens: "As 4 pantallas",
+  nav_can: "Que descarga",
+  nav_sites: "Máis de 2000 sitios",
+  nav_install: "Instalar",
+  nav_privacy: "Privacidade",
+  nav_faq: "Preguntas",
+  nav_tech: "Compilación",
+  start_h2: "Tres xeitos de iniciar unha descarga",
+  start_paste_h3: "Pega unha ligazón",
+  start_paste: "Copia un enderezo en calquera lugar e Creelbox térao agardando cando volvas. Cun clic envíase directamente á cola co teu perfil activo; con outro ábrese o selector de formato paso a paso.",
+  start_browse_h3: "Navega ata ela",
+  start_browse: "**Explorar** é un navegador real con varias lapelas integrado na propia aplicación. Atopa un vídeo como fas normalmente, preme en **Descargar**, fai clic co botón dereito en calquera ligazón ou colle varios fluxos co detector da páxina.",
+  start_hotkey_h3: "Usa o atallo",
+  start_hotkey: "Preme o atallo global (`Ctrl+Shift+D` / `Cmd+Shift+D`) desde calquera aplicación para poñer na cola a ligazón que teñas no portapapeis sen cambiar de xanela, para que as descargas comecen mentres segues lendo.",
+  screens_h2: "As catro pantallas",
+  screen_url_h3: "URL",
+  screen_url_subtitle: "Ligazóns soltas e lotes",
+  screen_url: "Pega unha ligazón e Creelbox le o que hai realmente —un vídeo individual, unha lista de reprodución, unha canle ou unha emisión en directo— e ofréceche as opcións axeitadas. Pega varias ligazóns á vez e os duplicados límpanse automaticamente.",
+  screen_explore_h3: "Explorar",
+  screen_explore_subtitle: "Navegador integrado en vivo",
+  screen_explore: "Un navegador real con lapelas activas: deixa unha lapela e volve atopala tal cal a deixaches e reproducíndose. Inicia sesión aquí unha vez para descargar vídeos privados ou para membros sen exportar ningún ficheiro de cookies, ademais dun detector de fluxos para a páxina actual.",
+  screen_downloads_h3: "Descargas",
+  screen_downloads_subtitle: "Cola e inspector",
+  screen_downloads: "Todo o que está en curso e rematado, nunha táboa ordenable e con busca ou en tarxetas amplas. Filtra por estado, tipo ou sitio; actúa en lote sobre as filas marcadas; inspecciona os ficheiros creados, as rutas e os rexistros sen procesar no panel lateral.",
+  screen_profiles_h3: "Perfís",
+  screen_profiles_subtitle: "Receitas de descarga gardadas",
+  screen_profiles: "Un perfil é unha resposta gardada a <em>«como se debe descargar isto?»</em> — resolución, códec, subtítulos, SponsorBlock, cartafol e nome de ficheiro. Fixa ata 5 na barra rápida de URL ou asígnaos por elemento da lista.",
+  more_screenshots_summary: "Máis capturas — URLs en lote, editor de perfís, inicio de sesión en Explorar, 8K HDR, recorte e temas",
+  shot_bulk_cap: "Filas de URLs en lote",
+  shot_editor_cap: "Editor de perfís e tokens de nome de ficheiro",
+  shot_explore_cap: "Guía de seguridade para o inicio de sesión en Explorar",
+  shot_8k_cap: "Selección de 8K HDR e códec",
+  shot_audio_cap: "Pistas de audio en varios idiomas",
+  shot_part_cap: "Control deslizante de treito e clips por capítulos",
+  shot_per_item_cap: "Sobrescritura de perfil por elemento na lista",
+  shot_themes_cap: "Temas escuro e claro",
+  can_h2: "O que pode descargar",
+  can_quality_h3: "Imaxe e son",
+  can_quality_summary: "• Ata **8K (4320p) / 4K HDR10** a 60 fps ou 480p–720p compacto<br/>• **Mellor imaxe (AV1 · VP9)** ou **Smart TV (MP4 · H.264)**<br/>• Omite os fluxos **escalados con IA** de YouTube de xeito predeterminado<br/>• Estéreo compatible, audio **envolvente / Dolby** e pistas en varios idiomas<br/>• **Só audio** (tal cal ou en MP3, M4A, Opus, WAV, FLAC) e só subtítulos",
+  can_quality_1: "Ata **8K (4320p)**, pasando por 4K UHD, 1440p, 1080p, 720p e inferiores",
+  can_quality_2: "**60 fps e HDR10** conservados tal cal, sen aplanar",
+  can_quality_3: "**AV1, VP9 e H.264** — escolle o códec ou deixa que un perfil dea preferencia a un",
+  can_quality_4: "Pistas de audio **envolvente e Dolby** cando o sitio as ofrece",
+  can_quality_5: "**Varios idiomas de audio** nun mesmo vídeo, escollidos en cada descarga",
+  can_quality_6: "**Só audio**, conservado tal cal ou convertido a MP3, M4A, Opus, WAV ou FLAC",
+  can_pick_h3: "Escoller que coller",
+  can_pick_summary: "• Vídeos individuais, Mixes, listas de reprodución, canles e emisións en directo<br/>• Escolle intervalos (p. ex., `1–10`), capítulos, recortes exactos por fotograma ou pistas concretas<br/>• **Asigna perfís distintos a cada elemento da lista**<br/>• **SponsorBlock** — marca como capítulos ou corta 7 categorías de segmentos<br/>• Incorpora capítulos, metadatos, portadas e listas `.m3u`",
+  can_pick_1: "**Parte dun vídeo** — arrastra un treito ou escolle capítulos, cun corte exacto cando precises o fotograma",
+  can_pick_2: "**Listas e canles** — todo, os primeiros N ou os que marques",
+  can_pick_3: "**Subtítulos** en calquera idioma dispoñible no sitio, incorporados ou xunto ao ficheiro, con subtítulos automáticos cando non haxa outros",
+  can_pick_4: "Segmentos de **SponsorBlock** marcados como capítulos ou cortados",
+  can_pick_5: "**Miniaturas, capítulos e metadatos** escritos dentro do ficheiro",
+  can_where_h3: "Onde vai",
+  can_where_summary: "• Destino global ou sobrescritura de cartafol por perfil<br/>• Subcartafoles automáticos por perfil e por lista con listas `.m3u`<br/>• **14 tokens de nome de ficheiro** (`{title}`, `{uploader}`, `{id}`, `{date}`, `{resolution}`, `{playlist_index}`…)<br/>• Usa `/` nos modelos para ordenar automaticamente en cartafoles aniñados<br/>• Ritmo moderado de solicitudes e límites de velocidade para evitar bloqueos",
+  can_where_1: "Un cartafol por perfil ou un para todo",
+  can_where_2: "Nomes de ficheiro a partir dun modelo — título, autor, data, resolución, índice",
+  can_where_3: "Listas gardadas en cartafoles, cun `.m3u` ao carón",
+  can_where_4: "Varias descargas á vez, cun límite de velocidade se o queres",
+  sites_h2: "Sitios",
+  sites_line: "Creelbox descarga de **YouTube** e de **máis de 2000 outros sitios de vídeo, audio e emisións** — incluídos Vimeo, Twitch, SoundCloud, Bandcamp, Reddit, Dailymotion e PeerTube. Impulsado polos motores `yt-dlp` e `FFmpeg` xestionados en execución que se actualizan automaticamente dentro da aplicación sen ningunha configuración por liña de comandos.",
+  dl_h2: "Instalación",
+  dl_requirements: "**Requisitos:** Windows 10/11 (x64) · macOS 13+ (Apple Silicon e Intel) · Linux (AppImage, Flatpak ou tar.gz) — non fan falta Python, FFmpeg nin ferramentas CLI.",
+  dl_oneline_note: "O script instalador escolle a compilación axeitada para o teu equipo e engádea ao teu PATH.",
   dl_platform_col: "Plataforma",
-  dl_format_col: "Descarga directa",
-  dl_oneline_note:
-    "As compilacións son só x86_64. Non tes `curl`? Cambia `curl -fsSL` por `wget -qO-`.",
-  dl_win_scoop:
-    "Prefires Scoop? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`",
-  dl_win_format: "Instalador (NSIS) ou `.exe` portátil",
-  dl_mac_format: "`.dmg` (Intel + Apple Silicon)",
-  dl_linux_format: "`.AppImage` ou `.flatpak` (en sandbox)",
-  dl_grab: "Todos os recursos da versión →",
-  dl_pkg_h3: "Instalar mediante xestor de paquetes",
-  dl_channel_col: "Canle",
-  dl_command_col: "Comando",
-  dl_win_h3: "Windows: instalador fronte a portátil",
-  dl_win_col_installer: "Instalador NSIS",
-  dl_win_col_portable: "`.exe` portátil",
-  dl_win_r1: "Require instalación",
-  dl_win_r1_installer: "Si",
-  dl_win_r1_portable: "Non — execútase desde calquera lugar",
-  dl_win_r2: "Actualizacións automáticas",
-  dl_win_r2_installer: "✅ na aplicación",
-  dl_win_r2_portable: "❌ descarga manual",
-  dl_win_r3: "Velocidade de inicio",
-  dl_win_r3_installer: "✅ máis rápido",
-  dl_win_r3_portable: "⚠️ arranque en frío máis lento",
-  dl_win_r4: "Engádese ao menú Inicio",
-  dl_win_r5: "Desinstalación sinxela",
-  dl_win_r5_portable: "❌ elimina o ficheiro",
-  dl_win_rec:
-    "**Recomendación:** usa o instalador NSIS para ter actualizacións automáticas e un inicio máis rápido. Usa o `.exe` portátil se queres unha opción sen instalación e sen rexistro.",
-  dl_win_smartscreen_h4: "Aviso de Windows SmartScreen",
-  dl_win_smartscreen_intro:
-    'No primeiro inicio pode que vexas **«Windows protexeu o teu PC»** ou **«Editor descoñecido»**. Isto afecta tanto a `Creelbox-win-x64-Setup.exe` como a `Creelbox-win-x64-Portable.exe`. Creelbox é gratuíto e de código aberto e as compilacións de Windows non están asinadas cun certificado de pagamento, e por iso SmartScreen as marca. **Non** significa automaticamente que Creelbox non sexa seguro. Para continuar:',
-  dl_win_smartscreen_step1: "Fai clic en **Máis información**.",
-  dl_win_smartscreen_step2: "Fai clic en **Executar de todos os xeitos**.",
-  dl_win_smartscreen_official:
-    "Descarga Creelbox só desde a páxina oficial de versións de GitHub. Se obtiveches o ficheiro doutro sitio web ou alguén ch'o enviou, elimínao e descarga unha copia nova da fonte oficial. O código fonte é público, así que podes inspeccionalo ou compilar Creelbox ti mesmo se o prefires.",
-  dl_macos_h3: "Primeiro inicio en macOS",
-  dl_macos_warning:
-    "Creelbox aínda non está asinado, así que Gatekeeper de macOS pode amosar o aviso de aplicación danada no primeiro inicio. É o esperado: non é sinal de dano real nos ficheiros.",
-  dl_macos_m1_h4: "Método co Terminal:",
-  dl_macos_step1: "Arrastra `Creelbox.app` desde o DMG montado a `/Applications`.",
-  dl_macos_step2:
-    "Abre o Terminal e executa `sudo xattr -dr com.apple.quarantine /Applications/Creelbox.app`.",
-  dl_macos_step3: "Executa `open /Applications/Creelbox.app`.",
-  dl_macos_step4:
-    "Se a ruta da aplicación é distinta, substitúe `/Applications/Creelbox.app` pola ruta na que a instalaches.",
-  dl_macos_step5:
-    "Introduce o contrasinal do teu Mac se `sudo` llo pide.",
-  dl_macos_after:
-    "Despois de quitar a corentena, Creelbox ábrese con normalidade.",
-  dl_macos_m2_h4: "Método co Terminal:",
-  dl_macos_note:
-    "As compilacións de macOS prodúcense mediante CI en executores Apple Silicon e Intel. Se tes problemas, [abre unha incidencia](../../issues): os comentarios dos usuarios de macOS dan forma activamente ao ciclo de probas de macOS.",
-  dl_linux_h3: "Primeiro inicio en Linux",
-  dl_linux_intro:
-    "As AppImage execútanse directamente, sen instalación. Só tes que marcar o ficheiro como executable.",
-  dl_linux_m1_text:
-    "**Xestor de ficheiros:** fai clic co botón dereito no `.AppImage` → **Propiedades** → **Permisos** → activa **Permitir executar o ficheiro como programa** e despois fai dobre clic.",
-  dl_linux_m2_h4: "Terminal:",
-  dl_linux_fuse_text: "Se o inicio aínda falla, execútao sen montar: non fai falta ningún paquete FUSE:",
-  dl_linux_targz_h4: "Tarball simple (sen FUSE, sen instalación):",
-  dl_linux_targz_text: "A compilación `.tar.gz` é a mesma aplicación sen o envoltorio de AppImage: extráea onde queiras e execútaa. Sen instalador e sen paquete FUSE.",
-  dl_linux_arch_note: "**As descargas de Linux da páxina de versións son só x86_64.** En máquinas ARM64 (Raspberry Pi, Asahi Linux) Flatpak instálase igualmente, pero falla no inicio con `bwrap: execvp ldconfig: Exec format error`.",
-  dl_warning_h3: "Por que podes ver un aviso",
-  dl_warning_p1:
-    "Creelbox é de código aberto e ten licenza GPLv3. As compilacións de Windows e macOS **non están asinadas**: os certificados Apple Developer ID e EV de Windows custan cada un centos de dólares ao ano, algo que un proxecto independente paga do seu peto. Sen esas sinaturas, Windows SmartScreen e macOS Gatekeeper avisarante no primeiro inicio. Os avisos significan *que o teu SO non recoñece o editor*, non que Creelbox sexa malware.",
-  dl_warning_p2:
-    "Tres formas de verificar Creelbox ti mesmo, de menor a maior rigor:\n\n- **Le o código fonte.** Cada liña está en [GitHub](https://github.com/MFayizE/Creelbox) e podes [compilalo desde o código fonte](#tech).\n- **Comproba o SHA256.** Compara o teu ficheiro co [`SHA256SUMS`](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) publicado — consulta [Verifica a túa descarga](#verify) máis abaixo.\n- **Fai unha análise de terceiros.** Sube o ficheiro a [VirusTotal](https://www.virustotal.com).",
-
+  dl_format_col: "Descarga",
+  dl_notes_col: "Notas",
+  dl_win_package_note: "Instalador NSIS estándar (`Setup.exe`) ou versión portátil sen instalación (`.exe`).",
+  dl_mac_package_note: "Arrastra a `Applications` (Apple Silicon e Intel), ou instala mediante o cask de Homebrew.",
+  dl_linux_package_note: "AppImage (`chmod +x`), paquete Flatpak ou arquivo portátil `.tar.gz`.",
+  dl_cli_summary: "Comandos de Homebrew e instalador nunha liña",
+  dl_grab: "Obter a última versión",
   dl_win_first_h3: "Primeiro inicio en Windows",
-  shot_smartscreen_more_alt:
-    'Diálogo «Windows protexeu o teu PC» de SmartScreen co enlace «Máis información» resaltado',
-  shot_smartscreen_run_alt:
-    'Diálogo de SmartScreen despois de expandir Máis información, co botón «Executar de todos os xeitos»',
-  dl_win_defender_h4: "Se Windows Defender marca ou elimina o ficheiro",
-  dl_win_defender_p:
-    "A heurística de Defender ás veces marca como sospeitosos os instaladores NSIS sen asinar e os portátiles de Electron. Se Defender poñe en corentena `Creelbox-win-x64-Setup.exe` ou `Creelbox-win-x64-Portable.exe`, restáurao desde **Seguridade de Windows → Protección contra virus e amenazas → Historial de protección** e despois engade o executable de Creelbox como elemento permitido en **Administrar a configuración → Engadir ou quitar exclusións**. Como con SmartScreen, o motivo é a falta de sinatura do editor, non un malware detectado.",
-
+  dl_win_smartscreen_intro: "Creelbox aínda non ten sinatura de código, polo que Windows SmartScreen avisarate a primeira vez. Escolle **Máis información** e despois **Executar de todos os xeitos**. As sumas de verificación publicadas en cada versión permítenche comprobar o ficheiro antes de executalo.",
   dl_macos_first_h3: "Primeiro inicio en macOS",
-  dl_macos_intro:
-    "As compilacións de Creelbox para macOS están asinadas ad hoc pero non notarizadas por Apple, así que Gatekeeper bloquea o primeiro inicio con *«Creelbox.app» non se abriu — Apple non puido verificar que «Creelbox.app» estea libre de malware*. Isto significa que macOS non pode comprobar a aplicación con Apple, non que haxa algo mal cos ficheiros. Instalar con Homebrew evita este diálogo por completo. Se usaches o DMG, un comando de Terminal soluciónao:",
-  dl_macos_sequoia_h4: "Solución con Terminal para macOS actual",
-  dl_macos_sequoia_intro:
-    "Usa o Terminal despois de copiar Creelbox a Aplicacións:",
-  dl_macos_sequoia_step1:
-    "Arrastra `Creelbox.app` desde o DMG montado a `/Applications`.",
-  dl_macos_sequoia_step2:
-    "Abre o Terminal e executa estes dous comandos:",
-  dl_macos_sequoia_step3:
-    "Executa `open /Applications/Creelbox.app` para iniciar Creelbox.",
-  dl_macos_sequoia_step4:
-    "Se a ruta da aplicación é distinta, substitúe `/Applications/Creelbox.app` pola ruta na que a instalaches.",
-  dl_macos_sonoma_h4: "Solución con Terminal para macOS máis antigo",
-  dl_macos_sonoma_step1:
-    "Arrastra `Creelbox.app` desde o DMG montado a `/Applications`.",
-  dl_macos_sonoma_step2:
-    "Abre o Terminal e quita a corentena de `/Applications/Creelbox.app`.",
-  dl_macos_sonoma_step3:
-    "Inicia Creelbox desde o Terminal ou o Finder despois de quitar a corentena.",
-  dl_macos_damaged_h4:
-    "Solución para a corentena de Gatekeeper",
-  dl_macos_damaged_p:
-    "O primeiro comando quita o atributo de corentena que macOS engadiu cando se descargou o ficheiro; o segundo inicia a aplicación. Normalmente non precisas `sudo`, porque a copia en `/Applications` é túa: engádeo só se obtés un erro de permisos.",
-  dl_macos_arch_note:
-    "**Apple Silicon fronte a Intel:** nun Mac da serie M (M1 / M2 / M3 / M4), descarga o DMG `arm64`. Nos Mac Intel, descarga o DMG `x64`. Executar a compilación equivocada segue funcionando mediante Rosetta, pero é notablemente máis lento.",
-
+  dl_macos_first: "O cask de Homebrew encárgase diso por ti. Se descargaches o `.dmg` directamente, macOS dirá que non se pode comprobar a aplicación; ábrea desde o Finder con **Control-clic → Abrir**, ou limpa a marca de corentena:",
   dl_linux_first_h3: "Primeiro inicio en Linux",
-  dl_linux_appimagelauncher:
-    "**Integración co escritorio opcional:** instala [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher) unha vez e calquera AppImage na que fagas dobre clic rexistrarase automaticamente no menú de aplicacións, sen precisar un ficheiro `.desktop` manual.",
-
-  dl_verify_h3: "Verifica a túa descarga (SHA256)",
-  dl_verify_intro:
-    "Cada versión publica un ficheiro `SHA256SUMS` xunto cos binarios. Para comprobar que a túa descarga non se corrompeu nin se manipulou durante o tránsito, calcula o hash do ficheiro en local e compáraa coa liña de `SHA256SUMS`. Abre a páxina da última versión → **Assets** → descarga `SHA256SUMS`.",
-  dl_verify_win_label: "Windows (PowerShell ou Símbolo do sistema):",
-  dl_verify_mac_label: "macOS (Terminal):",
-  dl_verify_linux_label: "Linux (Terminal):",
-  dl_verify_vt_text:
-    "Queres unha análise de malware de terceiros? Sube o ficheiro a [VirusTotal](https://www.virustotal.com). Un puñado de avisos de heurística xenérica de motores menores é normal nas aplicacións Electron sen asinar; unhas detección xeneralizadas de motores importantes si serían preocupantes.",
-
-  dl_pm_intro:
-    "Prefires outra canle? Estas tamén funcionan e avanzan ao mesmo ritmo ca cada versión.",
-
-  privacy_p1:
-    "As descargas obtéñense directamente mediante [yt-dlp](https://github.com/yt-dlp/yt-dlp) desde YouTube ao cartafol que escollas: nada pasa por un servidor de terceiros. O historial de reprodución, o historial de descargas, as URLs e o contido dos ficheiros quedan no teu dispositivo.",
-  faq_q1: "É realmente gratuíto?",
-  faq_a1: "Si — licenza GPLv3, sen nivel premium, sen funcións bloqueadas.",
-  faq_q11: "En que se diferencia Creelbox doutras interfaces de yt-dlp?",
-  faq_a11:
-    "A maioría das interfaces gratuítas de yt-dlp son envoltorios que só aceptan unha ligazón. Creelbox engade **Explorar**, un navegador integrado na aplicación que abre YouTube ou calquera outro sitio: navegas e descargas sen copiar ligazóns, e inicias sesión alí unha vez para descargar os vídeos que a túa conta pode ver, como os teus vídeos privados e as túas listas Ver máis tarde e Gústame, sen exportar cookies. Consulta [Por que Creelbox](#why).",
-  faq_q2: "Que calidades de vídeo podo descargar?",
-  faq_a2:
-    "Todo o que serve YouTube: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p, ademais de só audio. Os fluxos de 60 fps e HDR consérvanse tal cal, e a descarga paso a paso permíteche escoller AV1, VP9 ou H.264 en cada resolución.",
-  faq_q3: "Podo extraer só o audio como MP3?",
-  faq_a3:
-    "Si. Escolle *só audio* no menú de formato e elixe MP3, M4A/AAC, Opus ou WAV.",
-  faq_q4: "Como descargo vídeos que requiren unha conta de YouTube?",
-  faq_a4:
-    "Inicia sesión unha vez na lapela Explorar. Creelbox poderá entón descargar vídeos que a túa conta pode ver: os teus vídeos privados, vídeos con restrición de idade se a conta ten a idade verificada, e as túas listas Ver máis tarde e Gústame. Usa o inicio de sesión só cando unha descarga falla de xeito que unha conta pode arranxar; todo o demais descárgase como antes. Esta é a opción **Inicio de sesión en Explorar**, a primeira da lista e marcada como Recomendado na configuración das cookies, e Creelbox escóllea por ti a primeira vez que abras Explorar. A wiki de yt-dlp advirte de que [a automatización con sesión iniciada pode marcar unha conta de Google](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), así que unha conta secundaria é a opción máis segura.",
-  faq_q5: "Seguirá funcionando cando YouTube cambie algo?",
-  faq_a5:
-    "yt-dlp actualízase automaticamente ao iniciarse, e Creelbox publica correccións axiña cando YouTube cambia algo. Cando unha descarga precisa iniciar sesión, Creelbox usa o teu inicio de sesión de Explorar se iniciaches sesión alí, e na configuración das cookies están dispoñibles as cookies dun ficheiro ou do teu navegador.",
-  faq_q6: "En que idiomas está dispoñible Creelbox?",
-  faq_a6:
-    "{{LANG_COUNT}} idiomas, de serie: {{LANG_NAME_LIST}}. Creelbox detecta automaticamente o idioma do teu sistema operativo no primeiro inicio e podes cambialo en calquera momento desde o selector de idioma da barra de ferramentas. O JSON de configuración rexional en execución está en src/shared/i18n/locales/, e os catálogos PO para tradutores están en i18n/locales/ — abre un PR en GitHub para contribuír.",
-  faq_q7: "Teño que instalar algo máis?",
-  faq_a7:
-    "Non. yt-dlp, ffmpeg e ffprobe descárganse automaticamente no primeiro inicio e gárdanse na túa máquina. Despois diso non fai falta ningunha configuración extra.",
-  faq_q8: "Podo descargar listas de reprodución ou canles enteiras?",
-  faq_a8:
-    "Si, as dúas cousas. Pega a URL dunha lista de reprodución ou dunha canle (p. ex. `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); escolle cantas entradas examinar e despois pon en cola toda a lista ou escolle vídeos concretos. Os filtros por intervalo de datas chegarán pronto.",
-  faq_q9: 'macOS di que «a aplicación está danada» — que fago?',
-  faq_a9:
-    'Isto é Gatekeeper de macOS bloqueando unha aplicación sen asinar, non un dano real. Consulta [Primeiro inicio en macOS](#macos-first-launch) para ver os comandos de Terminal que quitan a corentena e inician Creelbox.',
-  faq_q10: "É legal descargar vídeos de YouTube?",
-  faq_a10:
-    "Depende do teu país e do que descargues. Descarga só contido que che pertenza, contido con licenza para descargalo ou contido que a lei do teu país che permita copiar. Es responsable de cumprir os [Termos do servizo](https://www.youtube.com/t/terms) de YouTube e as leis de dereitos de autor do teu país. Consulta [Termos de uso](#terms).",
-  plan_intro: "Aínda previsto — aproximadamente por orde de prioridade:",
-  plan_col1: "Función",
-  plan_col2: "Descrición",
-  plan_r1_name: "**Filtros de listas e canles**",
-  plan_r1_desc: "Filtros por intervalo de datas ao enumerar unha lista de reprodución ou canle",
-  plan_r2_name: "**Preferencias de pista de audio de YouTube**",
-  plan_r2_desc:
-    "Define unha preferencia de pista de idioma falado para toda a aplicación, con sobrescrituras por perfil cando YouTube ofrece varias pistas de audio",
-  plan_r3_name: "**Recuperación de reintentos máis robusta**",
-  plan_r3_desc:
-    "Unha nova vía de reintento para descargas interrompidas por conexións a Internet pouco fiables ou problemáticas",
-  plan_r4_name: "**Panel completo do xestor de descargas**",
-  plan_r4_desc:
-    "Converter o panel da cola nun xestor máis completo, incluíndo o cambio de cartafoles de destino dos elementos en cola",
-  plan_r5_name: "**Descargas programadas**",
-  plan_r5_desc: "Iniciar unha cola a unha hora determinada (execucións nocturnas)",
-  plan_r9_name: "**Paquete AUR**",
-  plan_r9_desc: "Instalar en Arch Linux e Omarchy con `yay -S creelbox-bin`",
-  plan_cta:
-    "Tes unha función en mente? [Abre unha solicitude](../../issues) — as achegas da comunidade determinan a prioridade.",
+  dl_linux_first: "O AppImage precisa o permiso de execución (`chmod +x`). As compilacións Flatpak e tar.gz execútanse tal cal. En Wayland, Creelbox usa o portal para os diálogos de ficheiros.",
+  shot_smartscreen_more_alt: "Windows SmartScreen con «Máis información» resaltado",
+  shot_smartscreen_run_alt: "Windows SmartScreen con «Executar de todos os xeitos» resaltado",
+  privacy_h2: "Privacidade",
+  privacy_tip_title: "Deseñado primeiro para o teu equipo.",
+  privacy_tip_body: "Creelbox non ten contas de usuario, nin anuncios, nin seguimento. As túas descargas, perfís e sesións do navegador Explorar quedan estritamente no teu propio equipo.",
+  privacy_1: "**Nada sae sen pedir permiso.** O único tráfico que xera Creelbox de xeito predeterminado é cara aos sitios que lle indicas e cara a GitHub para as súas propias actualizacións e as ferramentas `yt-dlp` / `FFmpeg` en execución.",
+  privacy_2: "**Sinal anónimo de actividade opcional (desactivado por defecto):** Se o activas en *Configuración → Comportamento*, envía un aviso diario só coa versión da aplicación, canle de instalación, SO, idioma, país e estado da configuración do motor — **nunca IDs, URLs, títulos de vídeos nin nomes de ficheiros**.",
+  privacy_3: "**Os inicios de sesión quedan illados.** As sesións de Explorar viven nun perfil de navegador illado no disco; Creelbox nunca as le, copia nin sobe.",
+  privacy_4: "**A túa biblioteca son ficheiros simples.** O estado da cola e os perfís gárdanse no teu cartafol de datos de usuario; bórraos e Creelbox esquéceos. *Gardar ficheiro de diagnóstico* elimina o teu nome de usuario e ruta do SO antes de empaquetar os rexistros.",
+  privacy_warn_title: "Aviso sobre a conta ao usar Cookies / inicio de sesión en Explorar:",
+  privacy_warn_body: "Sitios como YouTube poden marcar —e ás veces restrinxir— as contas cuxas cookies usan ferramentas de descarga. Se inicias sesión en Explorar para vídeos privados ou con restrición de idade, usa unha conta secundaria sempre que sexa posible.",
+  faq_h2: "Preguntas frecuentes",
+  faq_q1: "Teño que instalar yt-dlp ou FFmpeg pola miña conta?",
+  faq_a1: "Non. Creelbox obtén ambos no primeiro inicio e mantén yt-dlp ao día pola súa conta. FFmpeg instálase unha vez e consérvase entre actualizacións.",
+  faq_q2: "Por que un navegador dentro dun descargador?",
+  faq_a2: "Porque algúns vídeos só existen para unha conta que os poida ver, e porque atopar un vídeo é máis doado que copiar o seu enderezo. Iniciar sesión en Explorar fai que Creelbox poida descargar os teus vídeos privados e as túas listas Ver máis tarde e Vídeos que che gustan sen teres que exportar un ficheiro de cookies.",
+  faq_q3: "É boa idea usar unha conta secundaria?",
+  faq_a3: "Para YouTube, si. Descargar moito desde unha mesma conta pode chamar a atención sobre ela. Creelbox suxire unha conta secundaria no primeiro uso por ese motivo, e a decisión é túa.",
+  faq_q4: "Deixará de funcionar cando cambie un sitio?",
+  faq_a4: "Ás veces, brevemente. yt-dlp é o que se adapta, e Creelbox manteno actualizado automaticamente, polo que a maioría dos fallos arránxanse sós sen precisar unha actualización da aplicación.",
+  faq_q5: "Por que «Mellor imaxe» (AV1 / VP9) ás veces non se reproduce en QuickTime ou en televisores antigos?",
+  faq_a5: "AV1 e VP9 ofrecen a imaxe máis nítida co menor tamaño de ficheiro e reprodúcense sen problemas en VLC, mpv e navegadores modernos. Para garantir a compatibilidade en televisores antigos, QuickTime ou editores de vídeo, escolle calquera perfil **Smart TV (MP4 · H.264)**.",
+  faq_q6: "Podo coller só o audio ou evitar límites de solicitudes en listas grandes?",
+  faq_a6: "Si — extrae o audio tal cal ou convérteo a MP3, M4A, Opus, WAV ou FLAC coa portada e as etiquetas incorporadas. Para listas grandes, mantén **Descargas amables** en *Equilibrado* ou *Prudente* en *Configuración → Rede* e mantén baixo o valor de *Descargas simultáneas* (1–2).",
+  faq_q7: "Cantos idiomas fala a aplicación?",
+  faq_a7: "A interface está traducida a {{LANG_COUNT}} idiomas e segue o teu sistema de xeito predeterminado.",
+  faq_q8: "É legal isto?",
+  faq_a8: "Descargar algo ao que tes dereito si o é. Descargar algo ao que non tes dereito non o é, e ningunha ferramenta cambia iso. Consulta os termos a continuación.",
+  trouble_h2: "Cando algo sae mal",
+  trouble_intro: "1. **Inspecciona o rexistro da fila:** Na pantalla *Descargas*, selecciona o elemento fallado e abre a lapela **Rexistros** no inspector da dereita para ver a mensaxe exacta do motor.\n2. **Garda un ficheiro de diagnóstico:** Vai a *Configuración → Comportamento → Gardar ficheiro de diagnóstico* para empaquetar as versións e os rexistros recentes sen a ruta do teu cartafol de usuario.\n3. **Abre unha incidencia:** Anexa ese paquete en [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) para que poidamos reproducilo e arranxalo rápido.",
+  trouble_terminal_summary: "Iniciar desde a terminal para ver rexistros detallados de inicio (<code>--enable-logging --v=1</code>)",
+  trouble_logs_note: "Anexa o ficheiro xerado ou a saída da terminal ao teu informe de incidencia.",
+  tech_h2: "Baixo o capó",
   tech_content: TECH_CONTENT,
-  support_h2: "Apoia Creelbox",
-  support_line: "Creelbox é gratuíto e ten licenza GPLv3: sen anuncios, sen seguimento, sen nivel de pagamento. Se che aforra tempo, podes apoiar o desenvolvemento con Bitcoin, Tron ou Ethereum: os enderezos están en [DONATE.md](DONATE.md), que é a única fonte oficial deles. Creelbox nunca che enviará un enderezo por correo electrónico nin mensaxe directa. Darlle unha estrela ao repositorio, informar de erros e mellorar as traducións axudan igual de ben.",
-  tos_h2: "Termos de uso",
-  tos_note:
-    "Creelbox é unha ferramenta só para uso persoal e privado. Es o único responsable de asegurar que as túas descargas cumpran os [Termos do servizo](https://www.youtube.com/t/terms) de YouTube e as leis de dereitos de autor da túa xurisdición. Non uses Creelbox para descargar, reproducir ou distribuír contido que non teñas dereito a usar. Os desenvolvedores non se fan responsables de ningún mal uso.",
-  footer_credit:
-    'GPLv3 · Feito con coidado por <a href="https://github.com/MFayizE">@MFayizE</a>',
+  contrib_h2: "Contribuír",
+  contrib_line: "Os informes de erros, traducións ({{LANG_COUNT}} idiomas), melloras da interface e pull requests son benvidos. Le [`CONTRIBUTING.md`](CONTRIBUTING.md) para ver os commits convencionais, os fragmentos do rexistro de cambios, as regras de PR só en inglés e as comprobacións obrigatorias, e [`AGENTS.md`](AGENTS.md) para a arquitectura do código.",
+  tos_h2: "Termos de uso e licenza",
+  tos_note: "Creelbox é unha ferramenta de escritorio de propósito xeral para uso persoal. O que descargas con ela, e se tes dereito a facelo, é responsabilidade túa — incluídos os termos de cada sitio e a lexislación sobre dereitos de autor do lugar onde vives. Non a uses para copiar ou redistribuír obras sobre as que non teñas dereito; os autores non asumen ningunha responsabilidade por un mal uso.",
+  license_h2: "Licenza",
+  license_note: "Publicado baixo a [**Licenza Pública Xeral de GNU v3.0 ou posterior (GPLv3)**](LICENSE) — gratuíto, de código aberto e teu para sempre. Creelbox comezou como unha bifurcación dun proxecto GPLv3 de Antonio Orionus, cuxos avisos de dereitos de autor permanecen en `LICENSE` e `THIRD_PARTY_NOTICES.txt` tal e como esixe esa licenza; Creelbox non é ese proxecto, non leva ningunha da súa imaxe de marca e non está avalado nin soportado polo seu autor. Os erros de aquí corresponden a [este repositorio](https://github.com/MFayizE/Creelbox/issues).",
+  back_to_top: "↑ Volver arriba",
+  footer_credit: "GPLv3 · Desenvolvido por <a href=\"https://github.com/MFayizE\">@MFayizE</a>",
 };

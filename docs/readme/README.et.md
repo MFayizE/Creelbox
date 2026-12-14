@@ -6,22 +6,22 @@
   <img alt="Creelbox" src="../../brand/logo/wordmark-primary.svg" height="58">
 </picture>
 
-Tasuta avatud lähtekoodiga allalaadija YouTube’i ja enam kui 2000 saidi jaoks, sisseehitatud brauseriga. Windowsile, macOS-ile ja Linuxile.
+**Universaalne töölaua videoallalaadija** YouTube’i ja enam kui 2000 muu saidi jaoks — koos sisseehitatud päris brauseriga.<br />Tasuta, avatud lähtekoodiga ja alatiseks teie oma süsteemides **Windows, macOS ja Linux**.
 
-**No ads. No accounts. No upsell. Nothing leaves your machine but the download itself.**
+**Reklaamideta. Kontodeta. Lisamüügita. Teie arvutist ei välju midagi peale allalaadimise enda.**
 
-[![Väljalase](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Ehitus](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Litsents](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Keeled](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![Väljalase](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Ehitus](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Platvormid](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Litsents](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Keeled](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**↓ Paigaldage Creelbox**](#install) &nbsp;·&nbsp; [Explore the screens](#the-four-screens) &nbsp;·&nbsp; [Build from source](#under-the-hood) &nbsp;·&nbsp; [Report an issue](https://github.com/MFayizE/Creelbox/issues)
+[**↓ Paigaldage Creelbox**](#install) &nbsp;·&nbsp; [Tutvuge vaadetega](#the-four-screens) &nbsp;·&nbsp; [Ehitage lähtekoodist](#under-the-hood) &nbsp;·&nbsp; [Teatage veast](https://github.com/MFayizE/Creelbox/issues)
 
-<img src="../../build/banners/et-1d2f1410b6.jpg" alt="Kleepige link või lihtsalt sirvige. Creelbox URL-i vaade ja sisseehitatud brauser koos poolelioleva allalaadimisega." width="1200" />
+<img src="../../build/banners/et-1d2f1410b6.jpg" alt="Creelbox: URL-i kuva allalaadimiseks valmis lingiga sisseehitatud brauseri kõrval." width="1200" />
 
-[3 Ways to Pull](#three-ways-to-start-a-download) · [The 4 Screens](#the-four-screens) · [What It Fetches](#what-it-can-fetch) · [2,000+ Sites](#sites) · [Install](#install) · [Privacy](#privacy) · [FAQ](#questions) · [Build](#under-the-hood)
+[3 allalaadimisviisi](#three-ways-to-start-a-download) · [4 vaadet](#the-four-screens) · [Mida see toob](#what-it-can-fetch) · [2000+ saiti](#sites) · [Paigaldamine](#install) · [Privaatsus](#privacy) · [KKK](#questions) · [Ehitamine](#under-the-hood)
 
 </div>
 
 <details>
-<summary>🌐 Read this README in 50 languages</summary>
+<summary>🌐 Lugege seda README-d 50 keeles</summary>
 
 <br/>
 
@@ -31,112 +31,112 @@ Tasuta avatud lähtekoodiga allalaadija YouTube’i ja enam kui 2000 saidi jaoks
 
 ---
 
-## <a id="three-ways-to-start-a-download"></a>Three ways to start a download
+## <a id="three-ways-to-start-a-download"></a>Kolm viisi allalaadimise alustamiseks
 
-| 📋 Paste a link | 🧭 Browse to it | ⚡ Use the hotkey |
+| 📋 Kleepige link | 🧭 Sirvige selleni | ⚡ Kasutage kiirklahvi |
 | :--- | :--- | :--- |
-| Copy an address anywhere and Creelbox has it waiting when you switch back. One click sends it straight to the queue with your active profile; one more opens the step-by-step format picker. | **Explore** is a real multi-tab browser built right into the app. Find a video the way you normally would, click **Download**, right-click any link, or grab multiple streams via the page detector. | Press the global shortcut (`Ctrl+Shift+D` / `Cmd+Shift+D`) from any app to queue whatever link is on your clipboard without switching windows, so downloads start while you keep reading. |
+| Kopeerige aadress ükskõik kust ja Creelboxis ootab see teid tagasi tulles ees. Üks klõps saadab selle aktiivse profiiliga otse järjekorda; teine avab samm-sammulise vorminguvalija. | **Avasta** on päris mitme vahekaardiga brauser otse rakenduse sees. Leidke video nii nagu tavaliselt, klõpsake **Laadi alla**, paremklõpsake mis tahes lingil või haarake lehetuvasti kaudu mitu voogu korraga. | Vajutage mis tahes rakenduses globaalset kiirklahvi (`Ctrl+Shift+D` / `Cmd+Shift+D`), et panna lõikelaual olev link järjekorda ilma aknaid vahetamata — nii algavad allalaadimised samal ajal, kui te edasi loete. |
 
-## <a id="the-four-screens"></a>The four screens
+## <a id="the-four-screens"></a>Neli vaadet
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h3>1. URL — Single links & batches</h3>
-      <p>Paste one link and Creelbox reads what is actually there — a single video, playlist, channel, or live stream — and offers the choices that fit. Paste several links at once and duplicates are cleaned automatically.</p>
+      <h3>1. URL — Üksiklingid ja partiid</h3>
+      <p>Kleepige üks link ja Creelbox tuvastab, mis seal tegelikult on — üksik video, esitusloend, kanal või otseülekanne — ning pakub sobivaid valikuid. Kleepige mitu linki korraga ja duplikaadid eemaldatakse automaatselt.</p>
       <img src="../../build/screenshots/et/Main-screenshot.webp" alt="Creelbox — URL stream deck with link ready to download" />
     </td>
     <td width="50%" valign="top">
-      <h3>2. Explore — Built-in live browser</h3>
-      <p>A real browser with live tabs: leave a tab and return to find it still scrolled and playing. Sign in once here to fetch private or member videos with no cookie file to export, plus a stream detector for the current page.</p>
+      <h3>2. Avasta — Sisseehitatud reaalajas brauser</h3>
+      <p>Päris brauser elavate vahekaartidega: lahkuge vahekaardilt ja naastes on see endiselt samas kohas keritud ja mängimas. Logige siin ühe korra sisse, et laadida alla privaatseid või liikmetele mõeldud videoid ilma küpsisefaili eksportimata, lisaks lehepõhine vootuvasti.</p>
       <img src="../../build/screenshots/et/Explore-browsing-screenshot.webp" alt="Creelbox — Explore built-in browser" />
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3>3. Downloads — Queue & inspector</h3>
-      <p>Everything in flight and finished, as a sortable/searchable table or spacious cards. Filter by status, type, or site; batch-act on ticked rows; inspect written files, paths, and raw logs in the side panel.</p>
+      <h3>3. Allalaadimised — Järjekord ja üksikasjade paneel</h3>
+      <p>Kõik käimasolevad ja lõpetatud allalaadimised sorditavas ja otsitavas tabelis või avarate kaartidena. Filtreerige oleku, tüübi või saidi järgi; tehke hulgitoiminguid märgitud ridadel; uurige külgpaneelis salvestatud faile, teid ja toorlogisid.</p>
       <img src="../../build/screenshots/et/Downloading-in-parallel-screenshot.webp" alt="Creelbox — Downloads queue and live inspector" />
     </td>
     <td width="50%" valign="top">
-      <h3>4. Profiles — Saved download recipes</h3>
-      <p>A profile is a saved answer to <em>"how should this be downloaded?"</em> — resolution, codec, subtitles, SponsorBlock, folder, and filename. Pin up to 5 to the URL Quick Bar or assign per playlist item.</p>
+      <h3>4. Profiilid — Salvestatud allalaadimisretseptid</h3>
+      <p>Profiil on salvestatud vastus küsimusele <em>„kuidas see peaks alla laaditama?”</em> — eraldusvõime, koodek, subtiitrid, SponsorBlock, kaust ja failinimi. Kinnitage kuni 5 profiili URL-i kiirribale või määrake need esitusloendi üksuste kaupa.</p>
       <img src="../../build/screenshots/et/Download-profiles-screenshot.webp" alt="Creelbox — Download Profiles studio" />
     </td>
   </tr>
 </table>
 
 <details>
-<summary>📸 More screenshots — Bulk URLs, Profile editor, Explore sign-in, 8K HDR, Trimming & Themes</summary>
+<summary>📸 Rohkem ekraanipilte — Hulgi-URL-id, Profiiliredaktor, Avasta sisselogimine, 8K HDR, Kärpimine ja Kujundused</summary>
 
 <br/>
 
 <table>
   <tr>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/et/Bulk-urls-mode-screenshot.webp" alt="Bulk URLs batch rows" /><br/>
-      <sub>Bulk URLs batch rows</sub>
+      <img src="../../build/screenshots/et/Bulk-urls-mode-screenshot.webp" alt="Hulgi-URL-ide partiiread" /><br/>
+      <sub>Hulgi-URL-ide partiiread</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/et/Profile-editor-screenshot.webp" alt="Profile editor & filename tokens" /><br/>
-      <sub>Profile editor & filename tokens</sub>
+      <img src="../../build/screenshots/et/Profile-editor-screenshot.webp" alt="Profiiliredaktor ja failinime sümbolid" /><br/>
+      <sub>Profiiliredaktor ja failinime sümbolid</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/et/Explore-screenshot.webp" alt="Explore sign-in safety guidance" /><br/>
-      <sub>Explore sign-in safety guidance</sub>
+      <img src="../../build/screenshots/et/Explore-screenshot.webp" alt="Avasta sisselogimise ohutusjuhised" /><br/>
+      <sub>Avasta sisselogimise ohutusjuhised</sub>
     </td>
   </tr>
   <tr>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/et/8K-HDR-video-screenshot.webp" alt="8K HDR & codec selection" /><br/>
-      <sub>8K HDR & codec selection</sub>
+      <img src="../../build/screenshots/et/8K-HDR-video-screenshot.webp" alt="8K HDR ja koodeki valik" /><br/>
+      <sub>8K HDR ja koodeki valik</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/et/Multi-lang-audio-support-screenshot.webp" alt="Multi-language audio tracks" /><br/>
-      <sub>Multi-language audio tracks</sub>
+      <img src="../../build/screenshots/et/Multi-lang-audio-support-screenshot.webp" alt="Mitmekeelsed helirajad" /><br/>
+      <sub>Mitmekeelsed helirajad</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/et/Part-of-video-screenshot.webp" alt="Range slider & chapter clips" /><br/>
-      <sub>Range slider & chapter clips</sub>
+      <img src="../../build/screenshots/et/Part-of-video-screenshot.webp" alt="Vahemikuliugur ja peatükiklipid" /><br/>
+      <sub>Vahemikuliugur ja peatükiklipid</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="../../build/screenshots/et/Per-item-playlist-profiles-screenshot.webp" alt="Per-item playlist profile overrides" /><br/>
-      <sub>Per-item playlist profile overrides</sub>
+      <img src="../../build/screenshots/et/Per-item-playlist-profiles-screenshot.webp" alt="Esitusloendi üksusepõhised profiilialistused" /><br/>
+      <sub>Esitusloendi üksusepõhised profiilialistused</sub>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="../../build/screenshots/et/Themes-screenshot.webp" alt="Dark & Light themes" /><br/>
-      <sub>Dark & Light themes</sub>
+      <img src="../../build/screenshots/et/Themes-screenshot.webp" alt="Tume ja hele kujundus" /><br/>
+      <sub>Tume ja hele kujundus</sub>
     </td>
   </tr>
 </table>
 
 </details>
 
-## <a id="what-it-can-fetch"></a>What it can fetch
+## <a id="what-it-can-fetch"></a>Mida see suudab tuua
 
-| 🎬 Picture and sound | 🎯 Choosing what to take | 📁 Where it goes |
+| 🎬 Pilt ja heli | 🎯 Valimine, mida võtta | 📁 Kuhu see läheb |
 | :--- | :--- | :--- |
-| • Up to **8K (4320p) / 4K HDR10** at 60 fps or compact 480p–720p<br/>• **Best picture (AV1 · VP9)** or **Smart TV (MP4 · H.264)**<br/>• Skips YouTube **AI-upscaled** streams by default<br/>• Compatible stereo, **Surround / Dolby** audio & multi-language tracks<br/>• **Audio only** (kept as-is or MP3, M4A, Opus, WAV, FLAC) & subtitles only | • Single videos, Mixes, playlists, channels & live streams<br/>• Pick ranges (e.g., `1–10`), chapters, frame-exact trims or specific tracks<br/>• **Assign different profiles per playlist item**<br/>• **SponsorBlock** — mark as chapters or cut 7 segment categories<br/>• Embed chapters, metadata, cover art & `.m3u` playlists | • Global destination or per-profile folder overrides<br/>• Automatic profile & playlist subfolders with `.m3u` lists<br/>• **14 filename tokens** (`{title}`, `{uploader}`, `{id}`, `{date}`, `{resolution}`, `{playlist_index}`…)<br/>• Use `/` in templates to auto-sort into nested folders<br/>• Gentle request pacing & speed caps to prevent rate-limits |
+| • Kuni **8K (4320p) / 4K HDR10** kiirusel 60 fps või kompaktne 480p–720p<br/>• **Parim pilt (AV1 · VP9)** või **Nutiteler (MP4 · H.264)**<br/>• Jätab YouTube’i **tehisintellektiga skaleeritud** vood vaikimisi vahele<br/>• Ühilduv stereo, **Ruumiheli / Dolby** heli ja mitmekeelsed rajad<br/>• **Ainult heli** (muutmata kujul või MP3, M4A, Opus, WAV, FLAC) ja ainult subtiitrid | • Üksikud videod, Mixid, esitusloendid, kanalid ja otseülekanded<br/>• Valige vahemikke (nt `1–10`), peatükke, kaadritäpseid lõikeid või konkreetseid radasid<br/>• **Määrake esitusloendi üksustele erinevad profiilid**<br/>• **SponsorBlock** — märkige peatükkidena või lõigake välja 7 lõigukategooriat<br/>• Manustage peatükid, metaandmed, kaanepilt ja `.m3u` esitusloendid | • Globaalne sihtkoht või profiilipõhised kaustaalistused<br/>• Automaatsed profiili- ja esitusloendi alamkaustad koos `.m3u` loenditega<br/>• **14 failinime sümbolit** (`{title}`, `{uploader}`, `{id}`, `{date}`, `{resolution}`, `{playlist_index}`…)<br/>• Kasutage mallides märki `/`, et sortida automaatselt pesastatud kaustadesse<br/>• Leebe päringutempo ja kiirusepiirangud piiramise vältimiseks |
 
-## <a id="sites"></a>Sites
+## <a id="sites"></a>Saidid
 
-Creelbox downloads from **YouTube** and **2,000+ other video, audio, and broadcast sites** — including Vimeo, Twitch, SoundCloud, Bandcamp, Reddit, Dailymotion, and PeerTube. Powered by runtime-managed `yt-dlp` and `FFmpeg` engines that update automatically inside the app with zero command-line setup.
+Creelbox laadib alla **YouTube’ist** ja **enam kui 2000 muust video-, heli- ja ülekandesaidist** — sealhulgas Vimeo, Twitch, SoundCloud, Bandcamp, Reddit, Dailymotion ja PeerTube. Töötab käitusajal hallatavate `yt-dlp` ja `FFmpeg` mootorite abil, mis uuenevad rakenduses automaatselt ilma käsureal seadistamata.
 
-## <a id="install"></a>📥 Installimine ja esmakäivitus
+## <a id="install"></a>📥 Paigaldamine
 
-**Nõuded:** Windows 10/11 · macOS 13+ (Intel või Apple Silicon) · Linux (AppImage, Flatpak või tar.gz).
+**Nõuded:** Windows 10/11 (x64) · macOS 13+ (Apple Silicon ja Intel) · Linux (AppImage, Flatpak või tar.gz) — Pythonit, FFmpegi ega käsureatööriistu pole vaja.
 
-| Platvorm | Otseallalaadimine | Notes |
+| Platvorm | Allalaadimine | Märkused |
 | :--- | :--- | :--- |
-| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Standard NSIS installer (`Setup.exe`) or zero-install Portable (`.exe`). |
-| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Drag to `Applications` (Apple Silicon & Intel), or install via Homebrew cask. |
-| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), Flatpak bundle, or portable `.tar.gz` archive. |
-| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**Kõik väljalaskefailid →**](https://github.com/MFayizE/Creelbox/releases/latest) |
+| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Tavaline NSIS-paigaldaja (`Setup.exe`) või paigaldamist mittevajav Portable (`.exe`). |
+| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Lohistage kausta `Applications` (Apple Silicon ja Intel) või paigaldage Homebrew caski kaudu. |
+| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), Flatpaki pakett või kaasaskantav `.tar.gz` arhiiv. |
+| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**Hankige uusim väljalase**](https://github.com/MFayizE/Creelbox/releases/latest) |
 
 <details>
-<summary><strong>Homebrew & one-line shell installer commands</strong></summary>
+<summary><strong>Homebrew ja üherealised kesta paigalduskäsud</strong></summary>
 
 <br/>
 
@@ -151,30 +151,30 @@ curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/insta
 curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
-Ehitused on ainult x86_64. Pole `curl`-i? Asendage `curl -fsSL` käsuga `wget -qO-`.
+Paigaldusskript valib teie masinale sobiva järgu ja lisab selle teie PATH-ile.
 
 </details>
 
 <details>
-<summary><strong><a id="windows-first-launch"></a>Windowsi esmakäivitus</strong></summary>
+<summary><strong><a id="windows-first-launch"></a>Windows: esmakäivitus</strong></summary>
 
 <br/>
 
-Esmakäivitusel võite näha teadet **„Windows kaitses teie arvutit“** või **„Tundmatu väljaandja“.** See kehtib nii `Creelbox-win-x64-Setup.exe` kui ka `Creelbox-win-x64-Portable.exe` kohta. Creelbox on tasuta ja avatud lähtekoodiga ning Windowsi ehitused pole tasulise sertifikaadiga koodiallkirjastatud, mistõttu SmartScreen neid märgistab. See **ei tähenda** automaatselt, et Creelbox on ohtlik. Jätkamiseks:
+Creelbox pole veel koodiallkirjastatud, seega hoiatab Windows SmartScreen teid esimesel korral. Valige **Lisateave** ja seejärel **Käivita ikkagi**. Iga väljalaskega avaldatud kontrollsummad võimaldavad faili enne käivitamist kontrollida.
 
 <div align="center">
-  <img src="../../build/win-smartscreen-more-info.png" width="46%" alt="SmartScreeni dialoog „Windows kaitses teie arvutit“ esiletõstetud lingiga „Lisateave“" />
-  <img src="../../build/win-smartscreen-run-anyway.png" width="46%" alt="SmartScreeni dialoog pärast valiku „Lisateave“ laiendamist, kus on näha nupp „Käivita ikkagi“" />
+  <img src="../../build/win-smartscreen-more-info.png" width="46%" alt="Windows SmartScreen, kus on esile tõstetud Lisateave" />
+  <img src="../../build/win-smartscreen-run-anyway.png" width="46%" alt="Windows SmartScreen, kus on esile tõstetud Käivita ikkagi" />
 </div>
 
 </details>
 
 <details>
-<summary><strong><a id="macos-first-launch"></a>macOS-i esmakäivitus</strong></summary>
+<summary><strong><a id="macos-first-launch"></a>macOS: esmakäivitus</strong></summary>
 
 <br/>
 
-The Homebrew cask handles this for you. If you downloaded the `.dmg` directly, macOS will say the app cannot be checked; open it from Finder with **Control-click → Open**, or clear the quarantine flag:
+Homebrew cask hoolitseb selle eest teie eest. Kui laadisite `.dmg` otse alla, teatab macOS, et rakendust ei saa kontrollida; avage see Finderist valikuga **Control-klõps → Ava** või eemaldage karantiinilipp:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/Creelbox.app
@@ -183,11 +183,11 @@ xattr -dr com.apple.quarantine /Applications/Creelbox.app
 </details>
 
 <details>
-<summary><strong><a id="linux-first-launch"></a>Linuxi esmakäivitus</strong></summary>
+<summary><strong><a id="linux-first-launch"></a>Linux: esmakäivitus</strong></summary>
 
 <br/>
 
-The AppImage needs the executable bit (`chmod +x`). Flatpak and tar.gz builds run as they are. On Wayland, Creelbox uses the portal for file dialogs.
+AppImage vajab käivitusõigust (`chmod +x`). Flatpaki ja tar.gz järgud töötavad otse. Waylandis kasutab Creelbox failidialoogide jaoks portaali.
 
 ```bash
 chmod +x Creelbox-linux-x64.AppImage
@@ -199,74 +199,74 @@ chmod +x Creelbox-linux-x64.AppImage
 ## <a id="privacy"></a>Privaatsus
 
 > [!TIP]
-> **Local-first by design.** Creelbox has no user accounts, no ads, and no tracking. Your downloads, profiles, and Explore browser sessions stay strictly on your own machine.
+> **Loodud kohalikuks kasutamiseks.** Creelboxis pole kasutajakontosid, reklaame ega jälgimist. Teie allalaadimised, profiilid ja Avasta brauseriseansid jäävad rangelt teie enda masinasse.
 
-- **Nothing leaves without asking.** The only traffic Creelbox makes by default is to the sites you point it at, and to GitHub for its own updates and runtime `yt-dlp` / `FFmpeg` tools.
-- **Optional anonymous heartbeat (off by default):** If enabled under *Settings → Behaviour*, sends a daily ping with only app version, install channel, OS, language, country, and engine setup health — **never IDs, URLs, video titles, or filenames**.
-- **Sign-ins stay partitioned.** Sessions in Explore live in an isolated browser profile on disk; Creelbox never reads, copies, or uploads them.
-- **Your library is plain files.** Queue state and profiles sit in your user data folder; delete them and Creelbox forgets. *Save diagnostics* strips your OS username/path before bundling logs.
+- **Midagi ei lahku küsimata.** Ainus võrguliiklus, mida Creelbox vaikimisi teeb, on suunatud saitidele, mille te ise valite, ning GitHubi oma uuenduste ja käitusaja `yt-dlp` / `FFmpeg` tööriistade jaoks.
+- **Valikuline anonüümne elusolekusignaal (vaikimisi väljas):** Kui see on lubatud jaotises *Sätted → Käitumine*, saadab see kord päevas signaali ainult rakenduse versiooni, paigalduskanali, operatsioonisüsteemi, keele, riigi ja mootori seadistuse seisundiga — **mitte kunagi ID-sid, URL-e, videopealkirju ega failinimesid**.
+- **Sisselogimised jäävad eraldatuks.** Avasta seansid asuvad kettal eraldatud brauseriprofiilis; Creelbox ei loe, kopeeri ega laadi neid kunagi üles.
+- **Teie teek on tavalised failid.** Järjekorra olek ja profiilid asuvad teie kasutajaandmete kaustas; kustutage need ja Creelbox unustab. *Salvesta diagnostikafail* eemaldab enne logide pakkimist teie operatsioonisüsteemi kasutajanime ja tee.
 
 > [!WARNING]
-> **Account notice when using Cookies / Explore sign-in:** Sites like YouTube may flag — and sometimes restrict — accounts whose cookies are used by download tools. If you sign in inside Explore for private or age-restricted videos, use a secondary account when possible.
+> **Konto märkus küpsiste / Avasta sisselogimise kasutamisel:** Sellised saidid nagu YouTube võivad märgistada — ja vahel piirata — kontosid, mille küpsiseid allalaadimistööriistad kasutavad. Kui logite Avastas sisse privaatsete või vanusepiiranguga videote jaoks, kasutage võimaluse korral teisest kontot.
 
-## <a id="questions"></a>KKK
+## <a id="questions"></a>Küsimused
 
-<details><summary><strong>Kas see töötab edasi, kui YouTube midagi muudab?</strong></summary>
+<details><summary><strong>Miks ei mängi „Parim pilt“ (AV1 / VP9) mõnikord QuickTime’is või vanemates telerites?</strong></summary>
 
-<br/>yt-dlp uuendatakse käivitamisel automaatselt ja Creelbox avaldab parandusi kiiresti, kui YouTube midagi muudab. Kui allalaadimine nõuab sisselogimist, kasutab Creelbox Teie Avasta sisselogimist, kui olete seal sisse loginud, ning küpsiste sätetes on saadaval küpsised failist või Teie brauserist.
-
-</details>
-
-<details><summary><strong>Millistes keeltes Creelbox saadaval on?</strong></summary>
-
-<br/>50 keelt kohe karbist: Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文. Creelbox tuvastab esmakäivitusel teie operatsioonisüsteemi keele automaatselt ja saate igal ajal tööriistaribal keelevalijast vahetada. Käitusaja lokaadi JSON asub kaustas src/shared/i18n/locales/ ja tõlkijatele mõeldud PO-kataloogid kaustas i18n/locales/ — panustamiseks avage GitHubis PR.
+<br/>AV1 ja VP9 pakuvad suurima teravuse vähima failimahu juures ning mängivad sujuvalt VLC-s, mpv-s ja tänapäevastes brauserites. Garanteeritud ühilduvuse jaoks vanemates telerites, QuickTime’is või videoredaktorites valige mis tahes **Nutiteleri (MP4 · H.264)** profiil.
 
 </details>
 
-<details><summary><strong>Millise kvaliteediga videoid saan alla laadida?</strong></summary>
+<details><summary><strong>Kas saan võtta ainult heli või vältida suurtes esitusloendites kiiruspiiranguid?</strong></summary>
 
-<br/>Kõike, mida YouTube pakub: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p, pluss ainult heli. 60 fps ja HDR-vood säilitatakse muutmata kujul ning samm-sammuline allalaadimine laseb valida AV1, VP9 või H.264 igal eraldusvõimel.
-
-</details>
-
-<details><summary><strong>Kas see on tõesti tasuta?</strong></summary>
-
-<br/>Jah — GPLv3 litsents, ei mingit tasulist versiooni, ei mingeid funktsioonipiiranguid.
+<br/>Jah — eraldage heli muutmata kujul või teisendage see MP3-, M4A-, Opus-, WAV- või FLAC-vormingusse koos manustatud kaanepildi ja siltidega. Suurte esitusloendite jaoks hoidke jaotises *Sätted → Võrk* valik **Õrn allalaadimine** tasemel *Tasakaalustatud* või *Ettevaatlik* ning hoidke *Allalaadimisi korraga* madalana (1–2).
 
 </details>
 
-<details><summary><strong>Kas ma saan eraldada ainult heli MP3-na?</strong></summary>
+<details><summary><strong>Miks on allalaadija sees brauser?</strong></summary>
 
-<br/>Jah. Valige vormingumenüüs *ainult heli* ja valige MP3, M4A/AAC, Opus või WAV.
-
-</details>
-
-<details><summary><strong>Kuidas laadida alla videoid, mis nõuavad YouTube’i kontot?</strong></summary>
-
-<br/>Logige vahekaardil Avasta korra sisse. Creelbox saab siis alla laadida videoid, mida Teie konto saab vaadata: Teie privaatseid videoid, vanusepiiranguga videoid, kui konto on vanuse kinnitanud, ning Teie loendeid Vaata hiljem ja Meeldinud videod. See kasutab sisselogimist ainult siis, kui allalaadimine ebaõnnestub viisil, mida konto saab parandada; kõik muu laaditakse alla nagu varem. See on valik **Avasta sisselogimine**, mis on küpsiste sätetes esimesena loetletud ja märgitud kui Soovitatav ning mille Creelbox valib Teie eest, kui Avasta esimest korda avate. yt-dlp wiki märgib, et [sisselogitud automatiseerimine võib Google’i konto märgistada](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), seega on teisene konto turvalisem valik.
+<br/>Sest mõned videod on nähtavad ainult kontole, millel on neile juurdepääs, ja sest video leidmine on lihtsam kui selle aadressi kopeerimine. Avastas sisselogimine tähendab, et Creelbox saab tuua teie enda privaatsed videod ning loendid Vaata hiljem ja Meeldinud videod ilma küpsisefaili eksportimata.
 
 </details>
 
-<details><summary><strong>Kas pean midagi muud installima?</strong></summary>
+<details><summary><strong>Kas pean yt-dlp või FFmpegi ise paigaldama?</strong></summary>
 
-<br/>Ei. yt-dlp, ffmpeg ja ffprobe laaditakse esmakäivitusel automaatselt alla ja salvestatakse teie masinas vahemällu. Pärast seda pole lisaseadistust vaja.
-
-</details>
-
-<details><summary><strong>Kas ma saan alla laadida esitusloendeid või terveid kanaleid?</strong></summary>
-
-<br/>Jah — mõlemat. Kleepige esitusloendi URL või kanali URL (nt `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); valige, mitu kirjet skannida, seejärel pange kogu loend järjekorda või valige konkreetsed videod. Kuupäevavahemiku filtrid tulevad varsti.
+<br/>Ei. Creelbox hangib mõlemad esmakäivitusel ja hoiab yt-dlp-d ise ajakohasena. FFmpeg paigaldatakse üks kord ja säilib uuenduste vahel.
 
 </details>
 
-## <a id="when-something-goes-wrong"></a>When something goes wrong
+<details><summary><strong>Kas teisene konto on hea mõte?</strong></summary>
 
-1. **Inspect the row log:** On the *Downloads* screen, select the failed item and open the **Logs** tab in the right-hand inspector to see the exact engine message.
-2. **Save a diagnostics file:** Go to *Settings → Behaviour → Save diagnostics* to bundle versions and recent logs with your user folder path stripped.
-3. **Open an issue:** Attach that bundle on [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) so we can reproduce and fix it quickly.
+<br/>YouTube’i puhul jah. Suures mahus allalaadimine ühelt kontolt võib sellele tähelepanu tõmmata. Creelbox soovitab sel põhjusel esmakordsel kasutamisel teisest kontot, kuid valik on teie.
+
+</details>
+
+<details><summary><strong>Kas see läheb katki, kui mõni sait muutub?</strong></summary>
+
+<br/>Vahel, lühidalt. Kohaneb yt-dlp ja Creelbox hoiab selle automaatselt ajakohasena, nii et enamik tõrkeid laheneb iseenesest ilma rakendust uuendamata.
+
+</details>
+
+<details><summary><strong>Mitmes keeles rakendus räägib?</strong></summary>
+
+<br/>Kasutajaliides on tõlgitud 50 keelde ja järgib vaikimisi teie süsteemi keelt.
+
+</details>
+
+<details><summary><strong>Kas see on seaduslik?</strong></summary>
+
+<br/>Mille omamiseks teil on õigus, selle allalaadimine on seaduslik. Milleks teil õigust pole, selle allalaadimine ei ole, ja ükski tööriist seda ei muuda. Vaadake tingimusi allpool.
+
+</details>
+
+## <a id="when-something-goes-wrong"></a>Kui midagi läheb valesti
+
+1. **Vaadake rea logi:** Valige kuval *Allalaadimised* ebaõnnestunud üksus ja avage parempoolses üksikasjade paneelis vahekaart **Logid**, et näha täpset mootori teadet.
+2. **Salvestage diagnostikafail:** Avage *Sätted → Käitumine → Salvesta diagnostikafail*, et pakkida kokku versioonid ja hiljutised logid ilma teie kasutajakausta teeta.
+3. **Avage probleemiaruanne:** Lisage see pakett lehel [GitHub Issues](https://github.com/MFayizE/Creelbox/issues), et saaksime vea kiiresti taasesitada ja parandada.
 
 <details>
-<summary><strong>Launch from terminal for verbose startup logs (<code>--enable-logging --v=1</code>)</strong></summary>
+<summary><strong>Käivitage terminalist üksikasjalike käivituslogide jaoks (<code>--enable-logging --v=1</code>)</strong></summary>
 
 <br/>
 
@@ -283,11 +283,11 @@ chmod +x Creelbox-linux-x64.AppImage
 ./Creelbox-linux-x64.AppImage --enable-logging --v=1
 ```
 
-Attach the generated file or terminal output to your issue report.
+Lisage loodud fail või terminali väljund oma probleemiaruandele.
 
 </details>
 
-## <a id="under-the-hood"></a>Ehitatud tehnoloogiatega
+## <a id="under-the-hood"></a>Kapoti all
 
 <details>
 <summary><strong>Tehnoloogiapinu</strong></summary>
@@ -296,24 +296,24 @@ Attach the generated file or terminal output to your issue report.
 - **React 19** + **TypeScript** — kasutajaliides
 - **Tailwind CSS v4** — stiilid
 - **Zustand** — olekuhaldus
-- **yt-dlp** + **ffmpeg** — allalaadimis- ja muksimismootor (mõlemad tuuakse käitusajal: yt-dlp hoitakse ajakohasena, ffmpeg/ffprobe installitakse üks kord ja säilivad uuenduste vahel)
+- **yt-dlp** + **ffmpeg** — allalaadimis- ja muksimismootor (tuuakse käitusajal: yt-dlp hoitakse ajakohasena, ffmpeg/ffprobe paigaldatakse üks kord ja säilivad uuenduste vahel)
 - **Vite** + **electron-vite** — ehitustööriistad
 - **Vitest** + **Playwright** — ühik- ja otspunktitestid
 
 </details>
 
 <details>
-<summary><strong>Ehitamine lähtekoodist</strong></summary>
+<summary><strong>Eeltingimused ja platvormi seadistus — kõik platvormid, Windows, macOS ja Linux</strong></summary>
 
-### Eeltingimused — kõik platvormid
+### Kõik platvormid
 
-| Tööriist | Versioon | Installimine |
-| ------- | ------- | ------- |
-| Git     | mis tahes | [git-scm.com](https://git-scm.com) |
+| Tööriist | Versioon | Paigaldamine |
+| --- | --- | --- |
+| Git | mis tahes | [git-scm.com](https://git-scm.com) |
 | Node.js | 24.21.0 | `mise install` või `.node-version` |
-| Bun     | 1.4.2  | `mise install` või `package.json` `packageManager` |
+| Bun | 1.4.2 | `mise install` või `package.json` `packageManager` |
 
-Soovitus: installige `mise` ja käivitage kloonitud kaustas `mise install`. Ilma miseta aktiveerige enne käsku `bun run bootstrap` käsitsi Node.js failist `.node-version` ja Bun failist `package.json`.
+Soovitatav: paigaldage `mise` ja käivitage kloonitud kaustas `mise install`. Ilma miseta aktiveerige enne käsku `bun run bootstrap` käsitsi Node.js failist `.node-version` ja Bun failist `package.json`.
 
 ### Windows
 
@@ -321,7 +321,7 @@ Soovitus: installige `mise` ja käivitage kloonitud kaustas `mise install`. Ilma
 powershell -c "irm bun.sh/install.ps1 | iex"
 ```
 
-Natiivseks ümberehitamiseks võivad olla vajalikud Visual Studio Build Tools ja Python.
+Natiivseks ümberehitamiseks võivad olla vajalikud Visual Studio Build Tools (Desktop development with C++) ja Python.
 
 ### macOS
 
@@ -333,12 +333,7 @@ xcode-select --install
 Pärast kloonimist käivitage kloonitud kaustas `mise trust && mise install`. Kui teie kest juba kasutab `fnm`, `nvm` või Homebrew Bunit, aktiveerige mise failis `~/.zshrc`, et Creelbox saaks Node.js 24.21.0 ja Bun 1.4.2:
 
 ```bash
-printf '
-# mise
-if command -v mise >/dev/null 2>&1; then
-  eval "$(mise activate zsh)"
-fi
-' >> ~/.zshrc
+printf '\n# mise\nif command -v mise >/dev/null 2>&1; then\n  eval "$(mise activate zsh)"\nfi\n' >> ~/.zshrc
 exec zsh
 ```
 
@@ -354,19 +349,21 @@ sudo apt install -y build-essential python3 tar libgtk-3-0 libnss3 libasound2t64
 sudo apt install -y xvfb
 ```
 
+</details>
+
 ### Kloonimine ja käivitamine
 
 ```bash
 git clone https://github.com/MFayizE/Creelbox
 cd Creelbox
 mise trust
-mise install           # recommended; skip if you manually activated the pinned tools
+mise install
 bun run bootstrap
 bun run doctor
-bun run dev            # Electron app against the Vite renderer
+bun run dev
 ```
 
-### Levitatava paketi ehitamine
+### Ehitamine ja pakendamine
 
 ```bash
 bun run build        # typecheck + compile
@@ -374,19 +371,17 @@ bun run dist         # package for current OS
 bun run dist:win     # package Windows targets when run on a supported host
 ```
 
-> `bun run bootstrap` installib sõltuvused, ehitab Electroni rakenduse sõltuvused ümber, kontrollib Electroni, valmistab arenduseks ette manustatud ffmpeg/ffprobe ja installib Playwrighti Chromiumi. Väljalaskeversioonid haldavad yt-dlp-d, ffmpegi ja ffprobe’i käitusajal teie rakenduse andmekaustas; ükski neist ei tule installeri sees kaasa.
+> `bun run bootstrap` paigaldab sõltuvused, ehitab Electroni natiivmoodulid ümber, kontrollib Electroni, valmistab arenduseks ette manustatud ffmpeg/ffprobe ja paigaldab Playwrighti Chromiumi. Väljalaskeversioonid toovad yt-dlp, ffmpegi ja ffprobe’i puhtalt käitusajal teie rakenduse andmekausta — ükski neist ei tule paigaldajaga kaasa.
 
-</details>
+## <a id="contributing"></a>Panustamine
 
-## <a id="contributing"></a>Contributing
+Veateated, tõlked (50 keelt), kasutajaliidese lihvimine ja tõmbepäringud on teretulnud. Lugege failist [`CONTRIBUTING.md`](../../CONTRIBUTING.md) tavapäraste commitide, muudatuste logi fragmentide, ainult inglise keeles PR-ide reeglite ja nõutavate kontrollide kohta ning failist [`AGENTS.md`](../../AGENTS.md) koodibaasi arhitektuuri kohta.
 
-Bug reports, translations (50 languages), UI polish, and pull requests are welcome. Read [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for conventional commits, changelog fragments, English-only PR rules, and required checks, and [`AGENTS.md`](../../AGENTS.md) for codebase architecture.
+## <a id="terms-of-use"></a><a id="licence"></a>Kasutustingimused ja litsents
 
-## <a id="terms-of-use"></a><a id="licence"></a>Kasutustingimused
+Creelbox on üldotstarbeline töölauatööriist isiklikuks kasutamiseks. See, mida sellega alla laadite ja kas teil on selleks õigus, on teie enda vastutus — sealhulgas saidi tingimused ja teie elukoha autoriõiguse seadus. Ärge kasutage seda teoste kopeerimiseks või levitamiseks, milleks teil õigust pole; autorid ei võta väärkasutuse eest mingit vastutust.
 
-Creelbox on tööriist ainult isiklikuks, privaatseks kasutamiseks. Vastutate üksnes selle eest, et teie allalaadimised vastaksid YouTube’i [teenusetingimustele](https://www.youtube.com/t/terms) ja teie jurisdiktsiooni autoriõiguse seadustele. Ärge kasutage Creelboxt sisu allalaadimiseks, reprodutseerimiseks ega levitamiseks, mille kasutamise õigust teil pole. Arendajad ei vastuta kuritarvitamise eest.
-
-Released under the [**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) — free, open source, and yours to keep. Creelbox began as a fork of a GPLv3 project by Antonio Orionus, whose copyright notices stay in `LICENSE` and `THIRD_PARTY_NOTICES.txt` as that licence requires; Creelbox is not that project, carries none of its branding, and is neither endorsed nor supported by its author. Bugs here belong in [this repository](https://github.com/MFayizE/Creelbox/issues).
+Avaldatud litsentsi [**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) all — tasuta, avatud lähtekoodiga ja teie oma. Creelbox sai alguse Antonio Orionuse GPLv3 projekti haruna, kelle autoriõiguse teated jäävad failidesse `LICENSE` ja `THIRD_PARTY_NOTICES.txt`, nagu see litsents nõuab; Creelbox ei ole see projekt, ei kanna selle brändingut ning selle autor ei ole seda kinnitanud ega toeta seda. Selle projekti vead kuuluvad [sellesse hoidlasse](https://github.com/MFayizE/Creelbox/issues).
 
 ---
 
@@ -398,7 +393,7 @@ Released under the [**GNU General Public License v3.0 or later (GPLv3)**](../../
   <img alt="Creelbox" src="../../brand/logo/monogram-primary.svg" width="38" height="25">
 </picture>
 
-GPLv3 · Tehtud hoolega, autor <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ Back to top</a>
+GPLv3 · Loodud <a href="https://github.com/MFayizE">@MFayizE</a> poolt · <a href="#top">↑ Tagasi üles</a>
 
 <sub>Viimati uuendatud: 2026-12-14.</sub>
 

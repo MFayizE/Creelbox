@@ -1,28 +1,28 @@
 const TECH_CONTENT = `<details>
-<summary><strong>Tehnologije</strong></summary>
+<summary><strong>Sklad</strong></summary>
 
 - **Electron** — medplatformsko namizno ogrodje
 - **React 19** + **TypeScript** — uporabniški vmesnik
 - **Tailwind CSS v4** — slogi
 - **Zustand** — upravljanje stanja
-- **yt-dlp** + **ffmpeg** — mehanizem za prenos in multipleksiranje (oba se pridobita med delovanjem: yt-dlp se redno posodablja, ffmpeg/ffprobe pa se namestita enkrat in ostaneta ohranjena med posodobitvami)
+- **yt-dlp** + **ffmpeg** — mehanizem za prenos in multipleksiranje (pridobljeno med delovanjem: yt-dlp se redno posodablja, ffmpeg/ffprobe se namestita enkrat in ostaneta ohranjena med posodobitvami)
 - **Vite** + **electron-vite** — orodja za gradnjo
 - **Vitest** + **Playwright** — enotni in celoviti testi
 
 </details>
 
 <details>
-<summary><strong>Gradnja iz izvorne kode</strong></summary>
+<summary><strong>Predpogoji in nastavitev platforme — Vse platforme, Windows, macOS in Linux</strong></summary>
 
-### Predpogoji — vse platforme
+### Vse platforme
 
-| Orodje  | Različica | Namestitev |
-| ------- | --------- | ---------- |
-| Git     | katera koli | [git-scm.com](https://git-scm.com) |
+| Orodje | Različica | Namestitev |
+| --- | --- | --- |
+| Git | katera koli | [git-scm.com](https://git-scm.com) |
 | Node.js | 24.21.0 | \`mise install\` ali \`.node-version\` |
-| Bun     | 1.4.2  | \`mise install\` ali \`packageManager\` v \`package.json\` |
+| Bun | 1.4.2 | \`mise install\` ali \`packageManager\` v \`package.json\` |
 
-Priporočeno: namestite \`mise\` in zaženite \`mise install\` v kopiji repozitorija. Brez programa mise pred \`bun run bootstrap\` ročno aktivirajte Node.js iz \`.node-version\` in Bun iz \`package.json\`.
+Priporočeno: namestite \`mise\`, nato zaženite \`mise install\` v kopiji repozitorija. Brez mise ročno aktivirajte Node.js iz \`.node-version\` in Bun iz \`package.json\` pred \`bun run bootstrap\`.
 
 ### Windows
 
@@ -30,7 +30,7 @@ Priporočeno: namestite \`mise\` in zaženite \`mise install\` v kopiji repozito
 powershell -c "irm bun.sh/install.ps1 | iex"
 \`\`\`
 
-Za izvirne ponovne gradnje bosta morda potrebna Visual Studio Build Tools in Python.
+Za izvorne ponovne gradnje bosta morda potrebna Visual Studio Build Tools (namizni razvoj s C++) in Python.
 
 ### macOS
 
@@ -39,10 +39,10 @@ brew install mise
 xcode-select --install
 \`\`\`
 
-Po kloniranju v kopiji repozitorija zaženite \`mise trust && mise install\`. Če vaša lupina že uporablja \`fnm\`, \`nvm\` ali Bun iz Homebrew, v \`~/.zshrc\` aktivirajte mise, da Creelbox dobi Node.js 24.21.0 in Bun 1.4.2:
+Po kloniranju zaženite \`mise trust && mise install\` v kopiji repozitorija. Če vaša lupina že uporablja \`fnm\`, \`nvm\` ali Bun iz Homebrew, aktivirajte mise v \`~/.zshrc\`, da Creelbox dobi Node.js 24.21.0 in Bun 1.4.2:
 
 \`\`\`bash
-printf '\n# mise\nif command -v mise >/dev/null 2>&1; then\n  eval "$(mise activate zsh)"\nfi\n' >> ~/.zshrc
+printf '\\n# mise\\nif command -v mise >/dev/null 2>&1; then\\n  eval "$(mise activate zsh)"\\nfi\\n' >> ~/.zshrc
 exec zsh
 \`\`\`
 
@@ -58,410 +58,168 @@ sudo apt install -y build-essential python3 tar libgtk-3-0 libnss3 libasound2t64
 sudo apt install -y xvfb
 \`\`\`
 
+</details>
+
 ### Kloniranje in zagon
 
 \`\`\`bash
 git clone https://github.com/MFayizE/Creelbox
 cd Creelbox
 mise trust
-mise install           # recommended; skip if you manually activated the pinned tools
+mise install
 bun run bootstrap
 bun run doctor
-bun run dev            # Electron app against the Vite renderer
+bun run dev
 \`\`\`
 
-### Gradnja distribucijskega paketa
+### Gradnja in pakiranje
 
 \`\`\`bash
-bun run build        # typecheck + compile
-bun run dist         # package for current OS
-bun run dist:win     # package Windows targets when run on a supported host
+bun run build        # preverjanje tipov + prevajanje
+bun run dist         # pakiranje za trenutni OS
+bun run dist:win     # pakiranje ciljev za Windows ob zagonu na podprtem gostitelju
 \`\`\`
 
-> \`bun run bootstrap\` namesti odvisnosti, znova zgradi odvisnosti aplikacije Electron, preveri Electron, pripravi vdelana ffmpeg/ffprobe za razvoj in namesti Playwright Chromium. Izdajne gradnje yt-dlp, ffmpeg in ffprobe upravljajo med delovanjem v mapi s podatki aplikacije; nobeden od njih ni vsebovan v namestitvenem programu.
-
-</details>`;
+> \`bun run bootstrap\` namesti odvisnosti, znova zgradi izvorne module Electron, preveri Electron, pripravi vdelana ffmpeg/ffprobe za razvoj in namesti Playwright Chromium. Izdajne gradnje yt-dlp, ffmpeg in ffprobe pridobijo čisto med delovanjem v mapi s podatki aplikacije — nobeden ni vsebovan v namestitvenem programu.`;
 
 export const sl = {
-  icon_alt: "Maskota Creelbox",
-  hero_image_alt: "Prilepite povezavo ali preprosto brskajte. Zaslon za URL in vgrajeni brskalnik programa Creelbox s prenosom v teku.",
+  icon_alt: "Ikona Creelbox",
+  hero_image_alt: "Creelbox: zaslon za URL s povezavo, pripravljeno za prenos, poleg vgrajenega brskalnika.",
   hero_banner_line1: "Prilepite povezavo,",
   hero_banner_line2: "ali preprosto brskajte.",
-  title: "Brezplačen odprtokodni program za prenos z YouTuba in več kot 2000 spletnih mest, z vgrajenim brskalnikom. Za Windows, macOS in Linux.",
-  hero_promise: "Brez oglasov, omejitev uporabe ali vsiljevanja plačljivih nadgradenj.",
-  intro_workflow_h2: "Brskajte, prijavite se, prenesite",
-  intro_workflow: "**Prilepite povezavo ali brskajte kar v aplikaciji.** Na zavihku Razišči prenesite videoposnetek, seznam predvajanja ali kanal, ki si ga ogledujete, ali pa z desnim klikom na povezavo prenesite njeno vsebino.",
-  intro_signin: "V vsako spletno mesto se prijavite enkrat in prenesite vsebino, do katere ima dostop vaš račun — tudi zasebne videoposnetke ter seznama »Ogled pozneje« in »Videoposnetki, ki so vam všeč«. Izvoz piškotkov ni potreben. [Več o zavihku Razišči](#why-explore).",
-  dl_requirements: "**Zahteve:** Windows 10/11 · macOS 13+ (Intel ali Apple Silicon) · Linux (AppImage, Flatpak ali tar.gz).",
-  chip_browser: "Vgrajen brskalnik",
-  chip_signin: "Vaš račun",
-  chip_resolution: "Do 8K",
-  chip_framerate: "60 sličic/s",
-  chip_dolby: "Zvok Dolby",
-  chip_clip: "Del videoposnetka",
-  chip_playlists: "Seznami predvajanja",
-  chip_subtitles: "Podnapisi",
-  chip_sites: "+2000 spletnih mest",
-  privacy_anonymous_reports: "**Brez sledenja.** Creelbox pošilja samo anonimna poročila, ki nam pomagajo šteti uporabnike in odpravljati težave — nikoli vaših povezav, videoposnetkov, datotek ali podatkov o računih. Upravljate jih v Nastavitvah.",
-  privacy_explore_sign_ins: "Zavihek Razišči hrani svoje prijave, ločeno od vašega brskalnika, vedno pa se prijavite na strani samega spletnega mesta. Prenos uporabi prijavo samo za to spletno mesto, jo vsakič znova prebere in nato izbriše svojo kopijo. Odjava iz zavihka Razišči v Nastavitvah izbriše shranjene prijave.",
-  chip_browser_encoded: "Vgrajen%20brskalnik",
-  chip_signin_encoded: "Va%C5%A1%20ra%C4%8Dun",
-  chip_resolution_encoded: "Do%208K",
-  chip_framerate_encoded: "60%20sli%C4%8Dic%2Fs",
-  chip_dolby_encoded: "Zvok%20Dolby",
-  chip_clip_encoded: "Del%20videoposnetka",
-  chip_playlists_encoded: "Seznami%20predvajanja",
-  chip_subtitles_encoded: "Podnapisi",
-  chip_sites_encoded: "%2B2000%20spletnih%20mest",
+  title: "**Univerzalni namizni program za prenos videoposnetkov** z YouTuba in več kot 2000 drugih spletnih mest — z vgrajenim pravim brskalnikom.<br />Brezplačen, odprtokoden in vaš za uporabo v sistemih **Windows, macOS in Linux**.",
+  tagline: "Brez oglasov. Brez računov. Brez vsiljene prodaje. Z vašega računalnika ne odide nič razen samega prenosa.",
   read_in_label: "Beri v jeziku:",
+  read_in_summary: "Preberite ta README v {{LANG_COUNT}} jezikih",
   badge_release_alt: "Izdaja",
   badge_build_alt: "Gradnja",
+  badge_platforms_alt: "Platforme",
   badge_license_alt: "Licenca",
   badge_i18n_alt: "Jeziki",
-  discord_badge_text: "Pridružite se skupnosti Discord",
-  discord_badge_encoded: "Pridru%C5%BEite%20se%20skupnosti%20Discord",
   cta_latest: "↓ Namestite Creelbox",
-  cta_website: "Spletno mesto",
-  website_url: "https://creelbox.com/",
-  star_cta: "Če vam Creelbox prihrani čas, ⭐ pomaga drugim, da ga najdejo.",
-  ai_notice: "> 🌐 Ta prevod je nastal s pomočjo umetne inteligence. [Angleški README](README.md) je nadrejeni vir. Ste našli napako? [Odprite PR](../../pulls).",
+  cta_screens: "Raziščite zaslone",
+  cta_source: "Gradnja iz izvorne kode",
+  cta_issue: "Prijavite težavo",
   last_updated: "Zadnja posodobitev: {{LAST_UPDATED}}.",
   toc_heading: "Kazalo",
-  why_h2: "Zakaj Creelbox",
-  features_h2: "Funkcije",
-  dl_h2: "Namestitev in prvi zagon",
-  privacy_h2: "Zasebnost",
-  faq_h2: "Pogosta vprašanja",
-  roadmap_h2: "Načrt razvoja",
-  tech_h2: "Izdelano z",
-  why_intro: "Primerjava z najpogostejšimi alternativami:",
-  why_r1: "Brezplačno, brez plačljive različice",
-  why_r2: "Odprta koda",
-  why_r3: "Samo lokalna obdelava",
-  why_r5: "Brez omejitev uporabe",
-  why_r6: "Medplatformska namizna aplikacija",
-  why_r7: "Podnapisi + SponsorBlock",
-  why_r8: "Vgrajen brskalnik (brskanje, prijava, prenos)",
-  why_r9: "Videoposnetki, ki jih lahko gleda vaš račun, brez izvoza piškotkov",
-  why_table_note:
-    "⚠️ = delno ali samo v plačljivi različici. Prijava v aplikaciji za zasebne videoposnetke v programu 4K Video Downloader je plačljiva funkcija; večina brezplačnih grafičnih vmesnikov za yt-dlp sprejme samo datoteko s piškotki ali prebere piškotke vašega spletnega brskalnika.",
-  why_summary:
-    "Creelbox je narejen za eno stvar: čisto lokalno datoteko, ne glede na to, ali prilepite URL ali videoposnetek najdete v Razišči. Brez vsiljevanja plačljivih različic, brez zbiranja podatkov.",
-  why_explore_h3: "Česar navaden ovoj za yt-dlp ne zmore: zavihek Razišči",
-  why_explore_intro:
-    "Večina brezplačnih prenosnikov za YouTube je polje za URL nad yt-dlp. Tudi Creelbox uporablja yt-dlp, vendar ima tudi **Razišči**, v aplikacijo vgrajen brskalnik, ki odpre YouTube ali katero koli drugo spletno mesto. Razišči doda, česar polje za URL ne zmore:",
-  why_explore_1:
-    "**Videoposnetki, ki jih lahko gleda vaš račun, brez izvoza piškotkov** — vaši zasebni videoposnetki, vaša seznama Ogled pozneje in Všečkano, starostno omejeni videoposnetki v računu s preverjeno starostjo ter strani na drugih spletnih mestih, ki zahtevajo vašo prijavo. Navaden ovoj potrebuje izvoz cookies.txt ali prebere piškotke vašega spletnega brskalnika. V Creelbox se enkrat prijavite v Razišči, ostalo opravi program",
-  why_explore_4:
-    "**Brez kopiranja povezav** — v Razišči poiščite videoposnetek, seznam predvajanja ali kanal in ga prenesite z enim klikom ali pa z desnim klikom na katero koli povezavo na strani",
-  why_explore_5:
-    "**Blokator oglasov, ko ga želite** — en klik na ščit blokira oglase in sledilnike na straneh v Razišči",
-  feat_explore_h3: "Razišči: brskanje po spletu v programu Creelbox",
-  feat_explore_1:
-    "**Zavihek Razišči** — brskajte po YouTubu ali katerem koli drugem spletnem mestu v programu Creelbox in prenesite, kar najdete, brez kopiranja povezav. **Prenesi · *vaš profil*** doda v vrsto videoposnetek, seznam predvajanja ali kanal, ki ga gledate; puščica ob njem zamenja profil, čarobna palica pa odpre postopni prenos za izbiro formatov, podnapisov in drugega",
-  feat_explore_6:
-    "**Desni klik za prenos** — z desnim klikom na katero koli povezavo do videoposnetka, seznama predvajanja ali kanala v Razišči jo prenesite z vašim profilom, izberite drug profil v **Prenesi z**, odprite postopni prenos ali kopirajte povezavo. Ni vam treba najprej odpreti vsakega videoposnetka",
-  feat_explore_7:
-    "**Strnjena postavitev** — en klik v orodni vrstici Razišči premakne zavihke Creelbox vanjo in strani nameni več prostora",
-  feat_explore_2:
-    "**Naslovna vrstica** — vpišite iskanje po YouTubu ali pa vnesite katerikoli spletni naslov in odprite to spletno mesto",
-  feat_explore_3:
-    "**Prenosi, ki zahtevajo račun** — enkrat se prijavite v Razišči in Creelbox lahko prenese videoposnetke, ki jih lahko gleda vaš račun: vaše zasebne videoposnetke, starostno omejene videoposnetke, če je račun starostno preverjen, ter vaša seznama Ogled pozneje in Všečkano. Tam se prijavite tudi v druga spletna mesta, njihovi prenosi pa to prijavo uporabijo, kadar jo potrebujejo. Creelbox še vedno najprej prenaša brez prijave in vašo prijavo v Razišči uporabi samo, kadar prenos spodleti na način, ki ga lahko odpravi račun",
-  feat_explore_4:
-    "**Uporabite sekundarni račun** — prvi zaslon Razišči razloži zakaj: prenos z računom prinaša nekaj tveganja, da bo ta račun omejen. Iz Razišči se odjavite v nastavitvah, kadar koli želite pozabiti svoje prijave",
-  feat_explore_5:
-    "**Blokator oglasov** — privzeto izklopljen. En klik na ščit v orodni vrstici Razišči blokira oglase in sledilnike na njegovih straneh, ne da bi vplival na prenose. YouTube se lahko upira blokatorjem oglasov pri prijavljenih računih",
-  feat_quality_h3: "Kakovost in formati",
-  feat_quality_1: "Do **8K (4320p)**, 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p",
-  feat_quality_2: "**Visoka hitrost sličic in HDR** ohranjena nespremenjena — 60 sličic/s, HDR10",
-  feat_quality_3:
-    "**Zvok** — izvozite samo zvok kot MP3, M4A/AAC, Opus ali WAV. Pri interaktivnih prenosih izberite izvirne prostorske/Dolby posnetke vira (AC-3, E-AC-3, 5.1, DRC), kadar so na voljo, ali nastavite splošno privzeto **Prednost prostorski zvok / Dolby**",
-  feat_quality_4:
-    "**Profili s ciljem** — *Najboljša slika* (AV1 · VP9) ali *Pametni televizor* (MP4 · H.264), shranjeni kot Samodejno, MP4, MKV ali WebM brez ponovnega kodiranja. HDR je *Samodejno* (samo kadar ga vaš zaslon lahko prikaže), *SDR* ali *HDR*",
-  feat_quality_5:
-    "**Vsak kodek pri vsaki ločljivosti** — postopni prenos našteje AV1, VP9 in H.264 drug ob drugem pri vsaki ločljivosti, tako da izberete tistega, ki ga predvaja vaš televizor ali urejevalnik",
-  feat_quality_6:
-    "**Vedite, kaj tok v resnici je** — velikosti, ki jih je YouTube povečal z umetno inteligenco, jeziki zvoka, sinhronizirani z umetno inteligenco, toki z izboljšano bitno hitrostjo, videoposnetki 360° ter poškodovane kopije ali kopije z vodnim žigom so označeni. Profili preskočijo toke, povečane z umetno inteligenco, razen če jih dovolite",
-  feat_privacy_h3: "Zasebnost in nadzor",
-  feat_privacy_1:
-    "100 % lokalna obdelava — prenosi gredo neposredno z YouTuba na vaš disk",
-  feat_privacy_2: "**Odprta koda** — vsako vrstico je mogoče preveriti, licenca GPLv3",
-  feat_privacy_3: "Datoteke so shranjene neposredno v mapo, ki jo izberete",
-  feat_workflow_h3: "Potek dela",
-  feat_workflow_12:
-    "**Splošna bližnjica za prenos** — kopirajte povezavo v katerikoli aplikaciji in pritisnite `Ctrl+Shift+D` (`Cmd+Shift+D` v macOS); Creelbox jo doda v vrsto z vašim aktivnim profilom, ne da bi odprl okno, obvestilo pa to potrdi. Privzeto vklopljena, nastavljiva",
-  feat_workflow_1:
-    "**Prilagodljivi načini zagona** — izberite vodeni posamezni prenos, izbirnik seznamov predvajanja/kanalov, lepljenje več naslovov URL, hitri prenos s shranjenimi privzetimi nastavitvami ali brskanje in prenos iz Razišči",
-  feat_workflow_2:
-    "**Osrednja vrsta prenosov** — vsako posamezno, seznamsko, množično ali hitro opravilo pristane na enem mestu za napredek, začasno ustavitev, nadaljevanje, preklic, ponovni poskus in nadzor prednosti",
-  feat_workflow_3:
-    "**Spremljanje odložišča** — kopirajte povezavo do videoposnetka in izpolnila bo polje URL, ko se vrnete v Creelbox, z možnostjo **Razveljavi**, če tega niste želeli. Medtem ko je Creelbox zaseden, povezava počaka, dokler niste spet na zavihku URL (izklopite v nastavitvah)",
-  feat_workflow_4:
-    "**Samodejno čiščenje URL-jev** — odstrani sledilne parametre (`si`, `pp`, `utm_*`, `fbclid`, `gclid`) in razpre povezave `youtube.com/redirect`",
-  feat_workflow_5:
-    "**Način sistemske vrstice** — zapiranje okna ohrani prenose v ozadju",
-  feat_workflow_6:
-    "**{{LANG_COUNT}} jezikov** — samodejno zazna sistemski jezik, preklop kadar koli",
-  feat_workflow_7:
-    "**Sinhronizacija seznamov predvajanja** — znova preglejte seznam predvajanja glede na lokalno mapo, da preskočite že prenesene videoposnetke; ustvari datoteko seznama predvajanja `.m3u`, ki se posodablja ob prenosu vsakega videoposnetka",
-  feat_workflow_8:
-    "**Nadzor hitrosti in tempa** — omejite pasovno širino prenosa, nastavite, koliko delov videoposnetka se prenaša hkrati, in dodajte zakasnitve zahtev s prednastavitvami (*Izklopljeno · Uravnoteženo · Previdno · Po meri*)",
-  feat_workflow_9:
-    "**Predloge imen datotek** — poimenujte prenose po svoje z `{title}`, `{uploader}`, `{id}`, `{date}`, `{year}`, `{resolution}`, `{site}`, `{categories}`, `{artist}`, `{album}`, `{track}` in `{playlist_index}`, splošno ali za posamezen profil prenosa",
-  feat_workflow_10:
-    "**Hkratni prenosi in samodejni ponovni poskus** — izberite, koliko prenosov v vrsti teče hkrati, in pustite, da Creelbox ponovi prenos, ki je naletel na težavo z omrežjem ali strežnikom, pri čemer pred vsakim poskusom čaka dlje",
-  feat_workflow_11:
-    "**Profili po elementih seznama predvajanja** — vsakemu videoposnetku na seznamu predvajanja dodelite lasten profil prenosa namesto ene nastavitve za cel seznam, tako da lahko v enem prehodu nekatere arhivirate v polni kakovosti, preostale pa shranite samo kot zvok",
-  feat_workflow_13:
-    "**Hitri prenos deluje v ozadju** — povezava se takoj pokaže v Prenosih in se tam pripravi, obvestilo z gumbom **Pokaži** to potrdi, polje URL pa se izprazni za naslednjo povezavo. Začnite, kolikor jih želite, medtem ko se prejšnji pripravljajo",
-  feat_workflow_14:
-    "**Prenosi vam povedo, kaj potrebuje vas** — če Creelbox povezave ne more prebrati, njena vrstica pove zakaj in ponudi rešitev: Poskusi znova, vklopi piškotke ali se prijavi v Razišči. Ko so piškotki izklopljeni, **Prijava v Razišči** poskusi znova namesto vas, ko ste prijavljeni. Seznam predvajanja, daljši od vaše omejitve nalaganja, v svoji vrstici počaka, da izberete vse, prve ali pregled. Zavihek Prenosi šteje vrstice, ki čakajo na vas",
-  feat_workflow_15:
-    "**Prenesite samo del videoposnetka** — na zaslonu Format izberite začetek in konec ali poglavje, Creelbox pa shrani samo ta obseg in ga za ID videoposnetka vključi v ime. Rezi pristanejo na najbližji ključni sličici; vklopite natančen rez, če želite namesto tega ponovno kodiranje",
-  feat_workflow_16:
-    "**Odstranjevanje končanih prenosov** — izbirno: končan prenos zapusti seznam 5 sekund pozneje. Njegove datoteke ostanejo na disku, neuspeli prenosi pa ostanejo na seznamu",
-  feat_workflow_17:
-    "**Velikost in Manjka v Prenosih** — razvrstljiv stolpec **Velikost** prikazuje, koliko prostora zaseda posamezen prenos, **Manjka** pa označi datoteke, premaknjene ali izbrisane zunaj programa Creelbox",
-  feat_workflow_18:
-    "**Aurora ali Minimalističen, temno ali svetlo** — steklene plošče nad gibajočim se nebom ali mirne polne površine; preklop v nogi. Računalniki brez grafičnega pospeševanja samodejno dobijo Minimalističen",
-  feat_workflow_19:
-    "**Menijska vrstica Mac** — v macOS odprite nastavitve (`Cmd+,`), nastavite omejitev hitrosti prenosa, zamenjajte slog in temo ter odprite dnevnike ali shranite datoteko z diagnostiko iz menijske vrstice",
-  feat_workflow_20:
-    "**Spremenite profil iz katerega koli prenosa** — prilagodite prenos, nato posodobite profil, iz katerega se je začel (s predogledom sprememb), ali shranite nastavitve kot nov profil. Pri zamenjavi profila vas vpraša, ali želite obdržati svoje spremembe",
-  feat_post_h3: "Podnapisi in naknadna obdelava",
-  feat_post_1:
-    "**Podnapisi** v SRT, VTT ali ASS — ročni ali samodejno ustvarjeni, v katerem koli razpoložljivem jeziku",
-  feat_post_2:
-    "Shranite ob videoposnetku, vdelajte v `.mkv` ali uredite v podmapo `Subtitles/`",
-  feat_post_3:
-    "**SponsorBlock** — preskočite ali označite s poglavji sponzorje, uvode, zaključke in samopromocije",
-  feat_post_4:
-    "**Vdelani metapodatki** — naslov, datum nalaganja, kanal, opis, sličica in oznake poglavij, zapisani v datoteko",
-  feat_post_5:
-    "**Paketi samo s podnapisi** — prilepite seznam naslovov URL ali odprite seznam predvajanja, izberite Podnapisi in dobite samo datoteke s podnapisi za vsak videoposnetek",
-  feat_sites_h3: "YouTube + 2000 spletnih mest",
-  feat_sites_1:
-    "**YouTube v celoti** — Videoposnetki, Shorts, Kanali, Seznami predvajanja, YouTube Music in Podkasti so obravnavani kot prvovrstni viri",
-  feat_sites_2:
-    "**Več kot 2000 drugih spletnih mest** prek yt-dlp — Twitch, TikTok, Dailymotion, VK, SoundCloud, Bandcamp, archive.org, Streamable in še mnogo drugih",
-  feat_sites_3:
-    "**Samo zvok in podnapisi** delujejo na vseh podprtih spletnih mestih, ne le na YouTubu",
-  feat_sites_4:
-    "Če se spletno mesto spremeni, yt-dlp vsak teden izda popravke, Creelbox pa ob zagonu samodejno posodobi izvedljivo datoteko",
-  shot1_cap:
-    "<b>Domača stran hitrega prenosa</b><br/>Prilepite URL in ga takoj prenesite z aktivnim profilom",
-  shot2_cap:
-    "<b>Večkrat uporabni profili prenosa</b><br/>Shranite prednastavitve formata, kakovosti in izhoda — uporabite jih pri vsakem prenosu",
-  shot3_cap:
-    "<b>Večjezični zvočni posnetki</b><br/>Izberite točen jezik zvoka, ki ga videoposnetek ponuja",
-  shot4_cap:
-    "<b>Prostorski / Dolby zvok</b><br/>Posnetki 5.1 in Dolby so zaznani in ohranjeni",
-  shot5_cap:
-    "<b>Način več naslovov URL</b><br/>Prilepite seznam, samodejno odstranite dvojnike in vse dodajte v vrsto naenkrat",
-  shot6_cap:
-    "<b>Vzporedna vrsta prenosov</b><br/>Več prenosov hkrati z napredkom v živo",
-  hotkey_fig_alt:
-    "Splošna bližnjica za prenos v Creelbox — Ctrl+Shift+D v sistemih Windows in Linux, Cmd+Shift+D v macOS, ki kopirano povezavo pošlje neposredno v vrsto prenosov",
-  hotkey_fig_cap:
-    "<b>Splošna bližnjica za prenos</b><br/>Kjer koli kopirajte povezavo, enkrat pritisnite — pristane v vrsti in se začne prenašati",
-  shot7_cap: "<b>Profili po elementih seznama predvajanja</b><br/>Vsakemu videoposnetku dajte lasten profil — nekatere arhivirajte v 4K, preostale shranite samo kot zvok",
-  shot8_cap:
-    "<b>Razišči</b><br/>Brskajte po YouTubu ali katerem koli drugem spletnem mestu v programu Creelbox in prenesite stran, na kateri ste, z aktivnim profilom",
-  shot9_cap:
-    "<b>Prvi zaslon Razišči</b><br/>Kratek pogled na Razišči in zakaj je sekundarni račun varnejša prijava",
-  shot10_cap:
-    "<b>Prenosi vam povedo, kaj potrebuje vas</b><br/>Povezave se pripravljajo v ozadju; neuspela ponudi rešitev, dolg seznam predvajanja počaka na vašo izbiro",
-  shot11_cap:
-    "<b>Prenesite samo del videoposnetka</b><br/>Izberite začetek in konec ali poglavje — Creelbox shrani samo ta obseg",
-  shot12_cap:
-    "<b>Urejevalnik profilov</b><br/>Prilagodite profil: vrsto datoteke, ločljivost, podnapise, cilj, predlogo imena datoteke in več",
-  shot13_cap:
-    "<b>Temno ali svetlo, steklo ali polno</b><br/>Štirje videzi na izbiro: steklene plošče nad gibajočim se nebom ali mirne polne površine, vsak v temni in svetli različici",
-  shot14_cap:
-    "<b>8K HDR pri 60 sličicah/s</b><br/>Vsaka ločljivost, kodek in tok HDR, ki ga videoposnetek ponuja, drug ob drugem",
+  nav_start: "3 načini za prenos",
+  nav_screens: "4 zasloni",
+  nav_can: "Kaj lahko prenese",
+  nav_sites: "2000+ spletnih mest",
+  nav_install: "Namestitev",
+  nav_privacy: "Zasebnost",
+  nav_faq: "Pogosta vprašanja",
+  nav_tech: "Gradnja",
+  start_h2: "Trije načini za začetek prenosa",
+  start_paste_h3: "Prilepite povezavo",
+  start_paste: "Kopirajte naslov kjer koli in Creelbox ga bo čakal, ko se vrnete. Z enim klikom ga pošljete naravnost v vrsto z vašim aktivnim profilom; z enim klikom več odprete izbirnik formatov po korakih.",
+  start_browse_h3: "Brskajte do vsebine",
+  start_browse: "**Razišči** je pravi brskalnik z več zavihki, vgrajen neposredno v program. Poiščite videoposnetek na običajen način, kliknite **Prenesi**, z desno tipko miške kliknite katero koli povezavo ali zajemite več tokov prek zaznavalnika strani.",
+  start_hotkey_h3: "Uporabite bližnjico",
+  start_hotkey: "Pritisnite globalno bližnjico (`Ctrl+Shift+D` / `Cmd+Shift+D`) iz katere koli aplikacije, da v vrsto dodate katero koli povezavo, ki je v vašem odložišču, ne da bi preklapljali med okni, tako da se prenosi začnejo, medtem ko vi še naprej berete.",
+  screens_h2: "Štirje zasloni",
+  screen_url_h3: "URL",
+  screen_url_subtitle: "Posamezne povezave in serije",
+  screen_url: "Prilepite eno povezavo in Creelbox prebere, kaj je dejansko tam — posamezen videoposnetek, seznam predvajanja, kanal ali prenos v živo — in ponudi ustrezne izbire. Prilepite več povezav hkrati in podvojene bodo samodejno očiščene.",
+  screen_explore_h3: "Razišči",
+  screen_explore_subtitle: "Vgrajen brskalnik v živo",
+  screen_explore: "Pravi brskalnik z zavihki v živo: zapustite zavihek in se vrnite, da ga najdete še vedno pomaknjenega in predvajajočega. Tukaj se enkrat prijavite za dostop do zasebnih videoposnetkov ali videoposnetkov za člane brez izvažanja datoteke s piškotki, poleg tega pa je na voljo še zaznavalnik tokov za trenutno stran.",
+  screen_downloads_h3: "Prenosi",
+  screen_downloads_subtitle: "Vrsta in inšpektor",
+  screen_downloads: "Vse, kar je v teku in končano, kot razpredelnica, ki jo je mogoče razvrščati/iskati, ali prostorne kartice. Filtrirajte po stanju, vrsti ali spletnem mestu; izvajajte skupinska dejanja na označenih vrsticah; preglejte zapisane datoteke, poti in surove dnevnike v stranski plošči.",
+  screen_profiles_h3: "Profili",
+  screen_profiles_subtitle: "Shranjeni recepti za prenos",
+  screen_profiles: "Profil je shranjen odgovor na vprašanje <em>\"kako naj se to prenese?\"</em> — ločljivost, kodek, podnapisi, SponsorBlock, mapa in ime datoteke. Pripnite do 5 profilov v hitro vrstico URL ali jih dodelite posameznim vnosom na seznamu predvajanja.",
+  more_screenshots_summary: "Več posnetkov zaslona — Množični URL-ji, urejevalnik profilov, prijava v Razišči, 8K HDR, obrezovanje in teme",
+  shot_bulk_cap: "Vrstice za množične URL-je",
+  shot_editor_cap: "Urejevalnik profilov in žetoni imen datotek",
+  shot_explore_cap: "Varnostna navodila za prijavo v Razišči",
+  shot_8k_cap: "8K HDR in izbira kodeka",
+  shot_audio_cap: "Večjezične zvočne sledi",
+  shot_part_cap: "Drsnik za obseg in izrezki poglavij",
+  shot_per_item_cap: "Prepisi profilov za posamezne vnose na seznamu predvajanja",
+  shot_themes_cap: "Temna in svetla tema",
+  can_h2: "Kaj lahko prenese",
+  can_quality_h3: "Slika in zvok",
+  can_quality_summary: "• Do **8K (4320p) / 4K HDR10** pri 60 sličicah na sekundo ali kompaktni 480p–720p<br/>• **Najboljša slika (AV1 · VP9)** ali **Smart TV (MP4 · H.264)**<br/>• Privzeto preskoči tokove, ki jih je **AI povečal** na YouTubu<br/>• Združljiv stereo, **prostorski / Dolby** zvok in večjezične sledi<br/>• **Samo zvok** (ohranjen tak, kot je, ali MP3, M4A, Opus, WAV, FLAC) in samo podnapisi",
+  can_quality_1: "Do **8K (4320p)**, prek 4K UHD, 1440p, 1080p, 720p in nižje",
+  can_quality_2: "**60 sličic na sekundo in HDR10** ohranjena takšna, kot sta, nikoli sploščena",
+  can_quality_3: "**AV1, VP9 in H.264** — izberite kodek ali dovolite, da mu profil daje prednost",
+  can_quality_4: "**Prostorski in Dolby** zvočni posnetki, kjer jih spletno mesto ponuja",
+  can_quality_5: "**Več zvočnih jezikov** v enem videoposnetku, izbranih za vsak prenos posebej",
+  can_quality_6: "**Samo zvok**, ohranjen tak, kot je, ali pretvorjen v MP3, M4A, Opus, WAV ali FLAC",
+  can_pick_h3: "Izbira vsebine",
+  can_pick_summary: "• Posamezni videoposnetki, miksi, seznami predvajanja, kanali in prenosi v živo<br/>• Izbira obsegov (npr. `1–10`), poglavij, natančnih izrezov sličic ali določenih sledi<br/>• **Dodelitev različnih profilov za vsak vnos na seznamu predvajanja**<br/>• **SponsorBlock** — označite kot poglavja ali izrežite 7 kategorij segmentov<br/>• Vdelajte poglavja, metapodatke, naslovno sliko in sezname predvajanja `.m3u`",
+  can_pick_1: "**Del videoposnetka** — povlecite obseg ali izberite poglavja z natančnim rezom, ko potrebujete točno določeno sličico",
+  can_pick_2: "**Seznami predvajanja in kanali** — vse, prvih N ali tisti, ki jih označite",
+  can_pick_3: "**Podnapisi** v katerem koli jeziku, ki ga spletno mesto ima, vdelani ali poleg datoteke, s samodejnimi napisi, ko ni ničesar drugega",
+  can_pick_4: "**SponsorBlock** segmenti, označeni kot poglavja ali izrezani",
+  can_pick_5: "**Sličice, poglavja in metapodatki**, zapisani v datoteko",
+  can_where_h3: "Kam se shrani",
+  can_where_summary: "• Globalna ciljna mapa ali prepisi map za vsak profil posebej<br/>• Samodejne podmape za profile in sezname predvajanja s seznami `.m3u`<br/>• **14 žetonov za imena datotek** (`{title}`, `{uploader}`, `{id}`, `{date}`, `{resolution}`, `{playlist_index}`…)<br/>• Uporabite `/` v predlogah za samodejno razvrščanje v ugnezdene mape<br/>• Nežno tempiranje zahtev in omejitve hitrosti za preprečevanje omejitev hitrosti (rate-limits)",
+  can_where_1: "Mapa za vsak profil ali ena za vse",
+  can_where_2: "Imena datotek iz predloge — naslov, nalagalec, datum, ločljivost, indeks",
+  can_where_3: "Seznami predvajanja ohranjeni kot mape, s seznamom `.m3u` ob njih",
+  can_where_4: "Več prenosov hkrati, z omejitvijo hitrosti, če jo želite",
+  sites_h2: "Spletna mesta",
+  sites_line: "Creelbox prenaša z **YouTuba** in **2000+ drugih spletnih mest za videoposnetke, zvok in oddajanje** — vključno z Vimeo, Twitch, SoundCloud, Bandcamp, Reddit, Dailymotion in PeerTube. Poganjajo ga mehanizem za prenos `yt-dlp` in `FFmpeg`, ki se samodejno posodabljata znotraj programa brez kakršne koli nastavitve v ukazni vrstici.",
+  dl_h2: "Namestitev",
+  dl_requirements: "**Zahteve:** Windows 10/11 (x64) · macOS 13+ (Apple Silicon & Intel) · Linux (AppImage, Flatpak ali tar.gz) — brez potrebe po Pythonu, FFmpeg ali orodjih CLI.",
+  dl_oneline_note: "Namestitveni skript izbere pravo gradnjo za vaš računalnik in jo postavi na vašo pot (PATH).",
   dl_platform_col: "Platforma",
-  dl_format_col: "Neposredni prenos",
-  dl_oneline_note:
-    "Gradnje so samo za x86_64. Nimate `curl`? Zamenjajte `curl -fsSL` z `wget -qO-`.",
-  dl_win_scoop:
-    "Raje Scoop? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`",
-  dl_win_format: "Namestitveni program (NSIS) ali prenosni `.exe`",
-  dl_mac_format: "`.dmg` (Intel + Apple Silicon)",
-  dl_linux_format: "`.AppImage` ali `.flatpak` (v peskovniku)",
-  dl_grab: "Vse datoteke izdaje →",
-  dl_pkg_h3: "Namestitev prek upravitelja paketov",
-  dl_channel_col: "Kanal",
-  dl_command_col: "Ukaz",
-  dl_win_h3: "Windows: namestitveni program ali prenosna različica",
-  dl_win_col_installer: "Namestitveni program NSIS",
-  dl_win_col_portable: "Prenosni `.exe`",
-  dl_win_r1: "Zahteva namestitev",
-  dl_win_r1_installer: "Da",
-  dl_win_r1_portable: "Ne — zaženite od koder koli",
-  dl_win_r2: "Samodejne posodobitve",
-  dl_win_r2_installer: "✅ v aplikaciji",
-  dl_win_r2_portable: "❌ ročni prenos",
-  dl_win_r3: "Hitrost zagona",
-  dl_win_r3_installer: "✅ hitrejši",
-  dl_win_r3_portable: "⚠️ počasnejši hladni zagon",
-  dl_win_r4: "Doda se v meni Start",
-  dl_win_r5: "Enostavna odstranitev",
-  dl_win_r5_portable: "❌ izbrišite datoteko",
-  dl_win_rec:
-    "**Priporočilo:** uporabite namestitveni program NSIS za samodejne posodobitve in hitrejši zagon. Uporabite prenosni `.exe` za možnost brez namestitve in brez zapisov v register.",
-  dl_win_smartscreen_h4: "Opozorilo SmartScreen v sistemu Windows",
-  dl_win_smartscreen_intro:
-    'Ob prvem zagonu boste morda videli **„Windows je zaščitil vaš računalnik“** ali **„Neznani založnik“.** To velja za `Creelbox-win-x64-Setup.exe` in `Creelbox-win-x64-Portable.exe`. Creelbox je brezplačen in odprtokoden, gradnje za Windows pa niso podpisane s plačljivim potrdilom, zato jih SmartScreen označi. To **ne** pomeni samodejno, da Creelbox ni varen. Za nadaljevanje:',
-  dl_win_smartscreen_step1: "Kliknite **Več informacij**.",
-  dl_win_smartscreen_step2: "Kliknite **Vseeno zaženi**.",
-  dl_win_smartscreen_official:
-    "Creelbox prenesite samo z uradne strani GitHub Releases. Če ste datoteko dobili z drugega spletnega mesta ali vam jo je nekdo poslal, jo izbrišite in iz uradnega vira prenesite novo kopijo. Izvorna koda je javna, zato jo lahko pregledate ali, če želite, Creelbox zgradite sami.",
-  dl_macos_h3: "Prvi zagon v macOS",
-  dl_macos_warning:
-    "Creelbox še ni podpisan s kodo, zato lahko macOS Gatekeeper ob prvem zagonu prikaže opozorilo o poškodovani aplikaciji. To je pričakovano — ne pomeni dejanske poškodbe datoteke.",
-  dl_macos_m1_h4: "Metoda s terminalom:",
-  dl_macos_step1: "Povlecite `Creelbox.app` iz priklopljenega DMG v `/Applications`.",
-  dl_macos_step2:
-    "Odprite Terminal in zaženite `sudo xattr -dr com.apple.quarantine /Applications/Creelbox.app`.",
-  dl_macos_step3: "Zaženite `open /Applications/Creelbox.app`.",
-  dl_macos_step4:
-    "Če je pot do aplikacije drugačna, zamenjajte `/Applications/Creelbox.app` s potjo, kamor ste jo namestili.",
-  dl_macos_step5:
-    "Vnesite geslo za Mac, če ga `sudo` zahteva.",
-  dl_macos_after:
-    "Ko je karantena odstranjena, se Creelbox odpre normalno.",
-  dl_macos_m2_h4: "Metoda s terminalom:",
-  dl_macos_note:
-    "Gradnje za macOS nastajajo prek CI na izvajalcih Apple Silicon in Intel. Če naletite na težave, [odprite težavo](../../issues) — povratne informacije uporabnikov macOS dejavno oblikujejo cikel testiranja za macOS.",
-  dl_linux_h3: "Prvi zagon v Linuxu",
-  dl_linux_intro:
-    "AppImage se zaženejo neposredno — brez namestitve. Datoteko morate samo označiti kot izvedljivo.",
-  dl_linux_m1_text:
-    "**Upravitelj datotek:** z desno tipko miške kliknite `.AppImage` → **Lastnosti** → **Dovoljenja** → vklopite **Dovoli izvajanje datoteke kot programa**, nato dvokliknite.",
-  dl_linux_m2_h4: "Terminal:",
-  dl_linux_fuse_text: "Če zagon še vedno ne uspe, ga zaženite brez priklopa — paket FUSE ni potreben:",
-  dl_linux_targz_h4: "Navaden tarball (brez FUSE, brez namestitve):",
-  dl_linux_targz_text: "Gradnja `.tar.gz` je ista aplikacija brez ovoja AppImage — razpakirajte jo kamor koli in zaženite. Namestitveni program in paket FUSE nista potrebna.",
-  dl_linux_arch_note: "**Prenosi za Linux na strani izdaje so samo za x86_64.** Na računalnikih ARM64 (Raspberry Pi, Asahi Linux) se Flatpak še vedno namesti, nato pa ob zagonu spodleti z `bwrap: execvp ldconfig: Exec format error`.",
-  dl_warning_h3: "Zakaj lahko vidite opozorilo",
-  dl_warning_p1:
-    "Creelbox je odprtokoden in ima licenco GPLv3. Gradnje za Windows in macOS **niso podpisane s kodo** — potrdila Apple Developer ID in Windows EV za podpisovanje kode stane več sto dolarjev na leto, kar neodvisen projekt plača iz lastnega žepa. Brez teh podpisov vas bosta Windows SmartScreen in macOS Gatekeeper ob prvem zagonu opozorila. Opozorila pomenijo *vaš OS ne prepozna založnika* — ne pomenijo, da je Creelbox zlonamerna programska oprema.",
-  dl_warning_p2:
-    "Trije načini, kako lahko Creelbox preverite sami, po naraščajoči strogosti:\n\n- **Preberite izvorno kodo.** Vsaka vrstica je na [GitHubu](https://github.com/MFayizE/Creelbox), [zgradite jo lahko iz izvorne kode](#tech).\n- **Preverite SHA256.** Primerjajte svojo datoteko z objavljeno [`SHA256SUMS`](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) — glejte [Preverite svoj prenos](#verify) spodaj.\n- **Zaženite pregled tretje osebe.** Naložite datoteko na [VirusTotal](https://www.virustotal.com).",
-
-  dl_win_first_h3: "Prvi zagon v sistemu Windows",
-  shot_smartscreen_more_alt:
-    'Pogovorno okno SmartScreen „Windows je zaščitil vaš računalnik“ z označeno povezavo „Več informacij“',
-  shot_smartscreen_run_alt:
-    'Pogovorno okno SmartScreen po razširitvi Več informacij, ki prikazuje gumb „Vseeno zaženi“',
-  dl_win_defender_h4: "Če Windows Defender datoteko označi ali odstrani",
-  dl_win_defender_p:
-    "Hevristika programa Defender včasih nepodpisane namestitvene programe NSIS in prenosne Electron aplikacije označi kot sumljive. Če Defender v karanteno premakne `Creelbox-win-x64-Setup.exe` ali `Creelbox-win-x64-Portable.exe`, jo obnovite v **Varnost sistema Windows → Zaščita pred virusi in grožnjami → Zgodovina zaščite**, nato izvedljivo datoteko Creelbox dodajte kot dovoljen element v **Upravljanje nastavitev → Dodajanje ali odstranjevanje izjem**. Tako kot pri SmartScreen je sprožilec manjkajoči podpis založnika, ne zaznana zlonamerna programska oprema.",
-
-  dl_macos_first_h3: "Prvi zagon v macOS",
-  dl_macos_intro:
-    "Gradnje Creelbox za macOS so podpisane ad hoc, vendar jih Apple ni overil (notarization), zato Gatekeeper ob prvem zagonu blokira zagon s sporočilom *„Creelbox.app“ ni bilo odprto — Apple ni mogel preveriti, da „Creelbox.app“ ne vsebuje zlonamerne programske opreme*. To pomeni, da macOS aplikacije ne more preveriti pri Applu, ne da je kaj narobe z datotekami. Namestitev s Homebrew se temu pogovornemu oknu povsem izogne. Če ste uporabili DMG, ga odpravi en ukaz v terminalu:",
-  dl_macos_sequoia_h4: "Rešitev s terminalom za trenutni macOS",
-  dl_macos_sequoia_intro:
-    "Terminal uporabite po kopiranju Creelbox v Applications:",
-  dl_macos_sequoia_step1:
-    "Povlecite `Creelbox.app` iz priklopljenega DMG v `/Applications`.",
-  dl_macos_sequoia_step2:
-    "Odprite Terminal in zaženite ta dva ukaza:",
-  dl_macos_sequoia_step3:
-    "Zaženite `open /Applications/Creelbox.app`, da zaženete Creelbox.",
-  dl_macos_sequoia_step4:
-    "Če je pot do aplikacije drugačna, zamenjajte `/Applications/Creelbox.app` s potjo, kamor ste jo namestili.",
-  dl_macos_sonoma_h4: "Rešitev s terminalom za starejši macOS",
-  dl_macos_sonoma_step1:
-    "Povlecite `Creelbox.app` iz priklopljenega DMG v `/Applications`.",
-  dl_macos_sonoma_step2:
-    "Odprite Terminal in odstranite karanteno iz `/Applications/Creelbox.app`.",
-  dl_macos_sonoma_step3:
-    "Ko je karantena odstranjena, zaženite Creelbox iz terminala ali Finderja.",
-  dl_macos_damaged_h4:
-    "Odprava karantene Gatekeeper",
-  dl_macos_damaged_p:
-    "Prvi ukaz odstrani atribut karantene, ki ga je macOS pripel ob prenosu datoteke; drugi zažene aplikacijo. `sudo` običajno ne potrebujete, ker kopija v `/Applications` pripada vam — dodajte ga samo ob napaki dovoljenj.",
-  dl_macos_arch_note:
-    "**Apple Silicon ali Intel:** na Macu serije M (M1 / M2 / M3 / M4) prenesite DMG `arm64`. Na Macih Intel prenesite DMG `x64`. Napačna gradnja prek Rosetta še vedno deluje, vendar opazno počasneje.",
-
-  dl_linux_first_h3: "Prvi zagon v Linuxu",
-  dl_linux_appimagelauncher:
-    "**Izbirna integracija z namizjem:** enkrat namestite [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher) in vsaka AppImage, ki jo dvokliknete, se samodejno registrira v meniju zaganjalnika — ročna datoteka `.desktop` ni potrebna.",
-
-  dl_verify_h3: "Preverite svoj prenos (SHA256)",
-  dl_verify_intro:
-    "Vsaka izdaja poleg binarnih datotek objavi datoteko `SHA256SUMS`. Da preverite, da vaš prenos med prenosom ni bil poškodovan ali spremenjen, lokalno izračunajte zgoščeno vrednost svoje datoteke in jo primerjajte z vrstico v `SHA256SUMS`. Odprite stran najnovejše izdaje → **Assets** → prenesite `SHA256SUMS`.",
-  dl_verify_win_label: "Windows (PowerShell ali ukazni poziv):",
-  dl_verify_mac_label: "macOS (Terminal):",
-  dl_verify_linux_label: "Linux (Terminal):",
-  dl_verify_vt_text:
-    "Želite pregled za zlonamerno programsko opremo s strani tretje osebe? Naložite datoteko na [VirusTotal](https://www.virustotal.com). Peščica splošnih hevrističnih oznak manjših mehanizmov je običajna za nepodpisane aplikacije Electron; razširjene zaznave večjih mehanizmov bi bile resen razlog za skrb.",
-
-  dl_pm_intro:
-    "Raje drug kanal? Tudi ti delujejo in ostajajo usklajeni z vsako izdajo.",
-
-  privacy_p1:
-    "Prenosi se pridobijo neposredno prek [yt-dlp](https://github.com/yt-dlp/yt-dlp) z YouTuba v mapo, ki jo izberete — nič ne gre prek strežnika tretje osebe. Zgodovina ogledov, zgodovina prenosov, naslovi URL in vsebina datotek ostanejo na vaši napravi.",
-  faq_q1: "Je res brezplačen?",
-  faq_a1: "Da — licenca GPLv3, brez plačljive različice, brez zaklepanja funkcij.",
-  faq_q11: "Po čem se Creelbox razlikuje od drugih grafičnih vmesnikov za yt-dlp?",
-  faq_a11:
-    "Večina brezplačnih grafičnih vmesnikov za yt-dlp so ovoji, ki sprejmejo samo povezavo. Creelbox doda **Razišči**, v aplikacijo vgrajen brskalnik, ki odpre YouTube ali katero koli drugo spletno mesto: brskate in prenašate brez kopiranja povezav, tam pa se enkrat prijavite, da prenesete videoposnetke, ki jih lahko gleda vaš račun, na primer zasebne videoposnetke ter seznama Ogled pozneje in Všečkano, brez izvoza piškotkov. Glejte [Zakaj Creelbox](#why).",
-  faq_q2: "Kakšne kakovosti videoposnetkov lahko prenesem?",
-  faq_a2:
-    "Vse, kar ponuja YouTube: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p, poleg tega samo zvok. Toki 60 sličic/s in HDR so ohranjeni nespremenjeni, postopni prenos pa omogoča izbiro AV1, VP9 ali H.264 pri vsaki ločljivosti.",
-  faq_q3: "Ali lahko izvlečem samo zvok kot MP3?",
-  faq_a3:
-    "Da. V meniju formatov izberite *samo zvok* in izberite MP3, M4A/AAC, Opus ali WAV.",
-  faq_q4: "Kako prenesem videoposnetke, ki zahtevajo račun YouTube?",
-  faq_a4:
-    "Enkrat se prijavite na zavihku Razišči. Creelbox nato lahko prenese videoposnetke, ki jih lahko gleda vaš račun: vaše zasebne videoposnetke, starostno omejene videoposnetke, če je račun starostno preverjen, ter vaša seznama Ogled pozneje in Všečkano. Prijavo uporabi samo, kadar prenos spodleti na način, ki ga lahko odpravi račun; vse ostalo se prenaša kot prej. To je izbira **Prijava v Razišči**, navedena prva in označena kot Priporočeno v nastavitvah piškotkov, Creelbox pa jo izbere namesto vas, ko prvič odprete Razišči. Wiki za yt-dlp navaja, da [avtomatizacija s prijavo lahko označi račun Google](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), zato je sekundarni račun varnejša izbira.",
-  faq_q5: "Ali bo še vedno deloval, ko YouTube kaj spremeni?",
-  faq_a5:
-    "yt-dlp se ob zagonu samodejno posodobi, Creelbox pa ob spremembah na YouTubu hitro izda popravke. Kadar prenos zahteva prijavo, Creelbox uporabi vašo prijavo v Razišči, če ste se tam prijavili, v nastavitvah piškotkov pa so na voljo tudi piškotki iz datoteke ali brskalnika.",
-  faq_q6: "V katerih jezikih je na voljo Creelbox?",
-  faq_a6:
-    "{{LANG_COUNT}} jezikov, takoj po namestitvi: {{LANG_NAME_LIST}}. Creelbox ob prvem zagonu samodejno zazna jezik vašega operacijskega sistema, preklopite pa lahko kadar koli z izbirnika jezika v orodni vrstici. JSON jezikov za izvajanje je v src/shared/i18n/locales/, katalogi PO za prevajalce pa v i18n/locales/ — odprite PR na GitHubu in prispevajte.",
-  faq_q7: "Ali moram namestiti še kaj drugega?",
-  faq_a7:
-    "Ne. yt-dlp, ffmpeg in ffprobe se samodejno prenesejo ob prvem zagonu in shranijo v predpomnilnik na vašem računalniku. Po tem dodatna nastavitev ni potrebna.",
-  faq_q8: "Ali lahko prenesem sezname predvajanja ali cele kanale?",
-  faq_a8:
-    "Da — oboje. Prilepite URL seznama predvajanja ali URL kanala (npr. `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); izberite, koliko vnosov naj se pregleda, nato dodajte v vrsto celoten seznam ali izberite določene videoposnetke. Filtri po časovnem obdobju prihajajo kmalu.",
-  faq_q9: 'macOS pravi „aplikacija je poškodovana“ — kaj naj storim?',
-  faq_a9:
-    'To je macOS Gatekeeper, ki blokira nepodpisano aplikacijo, ne dejanska poškodba. Glejte [Prvi zagon v macOS](#macos-first-launch) za ukaze v terminalu, ki odstranijo karanteno in zaženejo Creelbox.',
-  faq_q10: "Je prenašanje videoposnetkov z YouTuba zakonito?",
-  faq_a10:
-    "Odvisno je od vaše države in od tega, kaj prenašate. Prenašajte samo vsebino, ki je vaša, vsebino z dovoljenjem za prenos ali vsebino, ki jo zakon v vaši državi dovoljuje kopirati. Odgovorni ste za skladnost z YouTubovimi [Pogoji uporabe](https://www.youtube.com/t/terms) in lokalno zakonodajo o avtorskih pravicah. Glejte [Pogoji uporabe](#terms).",
-  plan_intro: "Še vedno načrtovano — približno po vrstnem redu prednosti:",
-  plan_col1: "Funkcija",
-  plan_col2: "Opis",
-  plan_r1_name: "**Filtri za sezname predvajanja in kanale**",
-  plan_r1_desc: "Filtri po časovnem obdobju pri naštevanju seznama predvajanja ali kanala",
-  plan_r2_name: "**Nastavitve zvočnih posnetkov YouTube**",
-  plan_r2_desc:
-    "Nastavite splošno prednostni govorjeni jezik posnetka s preglasitvami po profilih, kadar YouTube ponuja več zvočnih posnetkov",
-  plan_r3_name: "**Močnejše obnavljanje po napakah**",
-  plan_r3_desc:
-    "Nova pot ponovnega poskusa za prenose, prekinjene zaradi nezanesljivih ali problematičnih internetnih povezav",
-  plan_r4_name: "**Celoten upravitelj prenosov**",
-  plan_r4_desc:
-    "Pretvorba predala z vrsto v popolnejši upravitelj, vključno s spreminjanjem ciljnih map za elemente v vrsti",
-  plan_r5_name: "**Načrtovani prenosi**",
-  plan_r5_desc: "Zagon vrste ob določenem času (nočni prenosi)",
-  plan_r9_name: "**Paket AUR**",
-  plan_r9_desc: "Namestitev v Arch Linux in Omarchy z `yay -S creelbox-bin`",
-  plan_cta:
-    "Imate v mislih funkcijo? [Odprite zahtevo](../../issues) — prednosti oblikuje mnenje skupnosti.",
+  dl_format_col: "Prenos",
+  dl_notes_col: "Opombe",
+  dl_win_package_note: "Standardni namestitveni program NSIS (`Setup.exe`) ali prenosna različica brez namestitve (`.exe`).",
+  dl_mac_package_note: "Povlecite v `Applications` (Apple Silicon & Intel) ali namestite prek Homebrew cask.",
+  dl_linux_package_note: "AppImage (`chmod +x`), paket Flatpak ali prenosni arhiv `.tar.gz`.",
+  dl_cli_summary: "Homebrew in enovrstični ukazi za namestitev v lupini",
+  dl_grab: "Pridobite najnovejšo izdajo",
+  dl_win_first_h3: "Windows: prvi zagon",
+  dl_win_smartscreen_intro: "Creelbox še ni digitalno podpisan, zato vas bo Windows SmartScreen prvič opozoril. Izberite **Več informacij**, nato **Vseeno zaženi**. Kontrolne vsote, objavljene ob vsaki izdaji, vam omogočajo, da datoteko preverite, preden jo zaženete.",
+  dl_macos_first_h3: "macOS: prvi zagon",
+  dl_macos_first: "Homebrew cask to uredi namesto vas. Če ste datoteko `.dmg` prenesli neposredno, bo macOS sporočil, da aplikacije ni mogoče preveriti; odprite jo iz Finderja s **Control-klik → Odpri** ali počistite zastavico karantene:",
+  dl_linux_first_h3: "Linux: prvi zagon",
+  dl_linux_first: "AppImage potrebuje izvršljivi bit (`chmod +x`). Gradnje Flatpak in tar.gz se zaženejo takoj. Na Waylandu Creelbox uporablja portal za pogovorna okna datotek.",
+  shot_smartscreen_more_alt: "Windows SmartScreen, z označeno povezavo Več informacij",
+  shot_smartscreen_run_alt: "Windows SmartScreen, z označenim gumbom Vseeno zaženi",
+  privacy_h2: "Zasebnost",
+  privacy_tip_title: "Zasnovano z mislijo na lokalno zasebnost.",
+  privacy_tip_body: "Creelbox nima uporabniških računov, oglasov in sledenja. Vaši prenosi, profili in seje brskalnika Razišči ostanejo strogo na vašem računalniku.",
+  privacy_1: "**Nič ne odide brez vprašanja.** Edini promet, ki ga Creelbox privzeto ustvari, je do spletnih mest, na katera ga usmerite, in do GitHub-a za lastne posodobitve ter orodja `yt-dlp` / `FFmpeg`.",
+  privacy_2: "**Izbirni anonimni srčni utrip (privzeto izklopljen):** Če je omogočen v *Nastavitve → Vedenje*, pošlje dnevni ping samo z različico aplikacije, kanalom namestitve, operacijskim sistemom, jezikom, državo in zdravjem nastavitve mehanizma — **nikoli ID-jev, URL-jev, naslovov videoposnetkov ali imen datotek**.",
+  privacy_3: "**Prijave ostanejo ločene.** Seje v Razišči živijo v izoliranem profilu brskalnika na disku; Creelbox jih nikoli ne bere, kopira ali nalaga.",
+  privacy_4: "**Vaša knjižnica so navadne datoteke.** Stanje vrste in profili so v mapi z vašimi uporabniškimi podatki; izbrišite jih in Creelbox pozabi. *Shrani diagnostiko* pred združevanjem dnevnikov odstrani vaše uporabniško ime/pot v operacijskem sistemu.",
+  privacy_warn_title: "Obvestilo o računu pri uporabi piškotkov / prijave v Razišči:",
+  privacy_warn_body: "Spletna mesta, kot je YouTube, lahko označijo — in včasih omejijo — račune, katerih piškotke uporabljajo orodja za prenos. Če se v Razišči prijavite za zasebne ali starostno omejene videoposnetke, po možnosti uporabite sekundarni račun.",
+  faq_h2: "Vprašanja",
+  faq_q1: "Ali moram sam namestiti yt-dlp ali FFmpeg?",
+  faq_a1: "Ne. Creelbox ob prvem zagonu pridobi oba in samodejno posodablja yt-dlp. FFmpeg se namesti enkrat in ostane ohranjen med posodobitvami.",
+  faq_q2: "Zakaj brskalnik znotraj programa za prenos?",
+  faq_a2: "Ker nekateri videoposnetki obstajajo samo za račun, ki jih lahko vidi, in ker je iskanje videoposnetka lažje kot kopiranje njegovega naslova. Prijava v Razišči pomeni, da lahko Creelbox pridobi vaše zasebne videoposnetke, sezname Ogled pozneje in Všečkano, ne da bi morali izvažati datoteko s piškotki.",
+  faq_q3: "Ali je drugi račun dobra ideja?",
+  faq_a3: "Za YouTube, da. Intenzivno prenašanje z enega računa lahko pritegne pozornost nanj. Creelbox iz tega razloga ob prvi uporabi predlaga sekundarni račun, izbira pa je vaša.",
+  faq_q4: "Ali se bo pokvarilo, ko se spletno mesto spremeni?",
+  faq_a4: "Včasih, na kratko. yt-dlp je tisti, ki se prilagaja, Creelbox pa ga samodejno posodablja, zato se večina napak odpravi sama brez posodobitve aplikacije.",
+  faq_q5: "Zakaj se \"Najboljša slika\" (AV1 / VP9) včasih ne predvaja v QuickTime ali starejših televizorjih?",
+  faq_a5: "AV1 in VP9 zagotavljata najostrejšo kakovost pri najmanjši velikosti datoteke in se čisto predvajata v VLC, mpv in sodobnih brskalnikih. Za zagotovljeno združljivost s starejšimi televizorji, QuickTime ali urejevalniki videoposnetkov izberite kateri koli profil **Smart TV (MP4 · H.264)**.",
+  faq_q6: "Ali lahko vzamem samo zvok ali se izognem omejitvam hitrosti pri velikih seznamih predvajanja?",
+  faq_a6: "Da — izvlecite zvok tak, kot je, ali ga pretvorite v MP3, M4A, Opus, WAV ali FLAC z vdelano naslovno sliko in oznakami. Za velike sezname predvajanja ohranite **Nežne prenose** na *Uravnoteženo* ali *Previdno* v *Nastavitve → Omrežje* in ohranite število *Prenosov hkrati* nizko (1–2).",
+  faq_q7: "Koliko jezikov govori aplikacija?",
+  faq_a7: "Vmesnik je preveden v {{LANG_COUNT}} jezikov in privzeto sledi vašemu sistemu.",
+  faq_q8: "Ali je to zakonito?",
+  faq_a8: "Prenašanje nečesa, do česar imate pravico, je zakonito. Prenašanje nečesa, do česar je nimate, ni, in nobeno orodje tega ne spremeni. Glejte pogoje spodaj.",
+  trouble_h2: "Ko gre kaj narobe",
+  trouble_intro: "1. **Preglejte dnevnik vrstice:** Na zaslonu *Prenosi* izberite neuspešen vnos in odprite zavihek **Dnevniki** v desnem inšpektorju, da vidite točno sporočilo mehanizma.\n2. **Shranite diagnostično datoteko:** Pojdite v *Nastavitve → Vedenje → Shrani diagnostiko*, da združite različice in nedavne dnevnike z odstranjeno potjo do vaše uporabniške mape.\n3. **Odprite težavo:** Priložite ta paket na [GitHub Issues](https://github.com/MFayizE/Creelbox/issues), da ga lahko hitro reproduciramo in odpravimo.",
+  trouble_terminal_summary: "Zaženite iz terminala za podrobne dnevnike zagona (<code>--enable-logging --v=1</code>)",
+  trouble_logs_note: "Priložite ustvarjeno datoteko ali izpis terminala svojemu poročilu o težavi.",
+  tech_h2: "Pod pokrovom",
   tech_content: TECH_CONTENT,
-  support_h2: "Podprite Creelbox",
-  support_line: "Creelbox je brezplačen in ima licenco GPLv3 — brez oglasov, brez sledenja, brez plačljive različice. Če vam prihrani čas, lahko razvoj podprete z Bitcoinom, Tronom ali Ethereumom: naslovi so v [DONATE.md](DONATE.md), ki je edini uradni vir zanje. Creelbox vam naslova nikoli ne bo poslal po e-pošti ali neposrednem sporočilu. Zvezdica repozitoriju, prijava napak in izboljšanje prevodov pomagajo prav toliko.",
-  tos_h2: "Pogoji uporabe",
-  tos_note:
-    "Creelbox je orodje samo za osebno, zasebno uporabo. Izključno vi ste odgovorni, da so vaši prenosi skladni z YouTubovimi [Pogoji uporabe](https://www.youtube.com/t/terms) in zakoni o avtorskih pravicah vaše jurisdikcije. Creelbox ne uporabljajte za prenos, razmnoževanje ali razširjanje vsebine, ki je nimate pravice uporabljati. Razvijalci ne odgovarjajo za nobeno zlorabo.",
-  footer_credit:
-    'GPLv3 · Narejeno s skrbjo, <a href="https://github.com/MFayizE">@MFayizE</a>',
+  contrib_h2: "Prispevanje",
+  contrib_line: "Poročila o napakah, prevodi ({{LANG_COUNT}} jezikov), izboljšave vmesnika in zahteve za združitev (pull requests) so dobrodošli. Preberite [`CONTRIBUTING.md`](CONTRIBUTING.md) za konvencionalne objave, fragmente dnevnika sprememb, pravila za PR samo v angleščini in zahtevana preverjanja ter [`AGENTS.md`](AGENTS.md) za arhitekturo izvorne kode.",
+  tos_h2: "Pogoji uporabe in licenca",
+  tos_note: "Creelbox je namizno orodje za splošno uporabo za osebno rabo. Kaj z njim prenašate in ali imate do tega pravico, je vaša odgovornost — vključno s pogoji spletnega mesta in zakoni o avtorskih pravicah, kjer živite. Ne uporabljajte ga za kopiranje ali razširjanje del, do katerih nimate pravice; avtorji ne prevzemajo nobene odgovornosti za zlorabo.",
+  license_h2: "Licenca",
+  license_note: "Izdano pod licenco [**GNU General Public License v3.0 ali novejšo (GPLv3)**](LICENSE) — brezplačno, odprtokodno in vaše za uporabo. Creelbox se je začel kot fork projekta GPLv3 avtorja Antonia Orionusa, katerega obvestila o avtorskih pravicah ostajajo v `LICENSE` in `THIRD_PARTY_NOTICES.txt`, kot zahteva ta licenca; Creelbox ni ta projekt, ne nosi nobene njegove blagovne znamke in ga avtor ne podpira niti ne odobrava. Napake tukaj spadajo v [ta repozitorij](https://github.com/MFayizE/Creelbox/issues).",
+  back_to_top: "↑ Nazaj na vrh",
+  footer_credit: "GPLv3 · Ustvaril <a href=\"https://github.com/MFayizE\">@MFayizE</a>",
 };

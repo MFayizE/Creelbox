@@ -1,10 +1,14 @@
 {
 	"about": {
 		"button": "د اړوند",
+		"forkNotice": "د Antonio Orionus لخوا په GPLv3 پروژې جوړ شوی. له هغه څخه خپلواک دی، او د لیکوال لخوا یې تایید شوی نه دی.",
 		"githubLink": "GitHub",
-		"licenseLine": "GPLv3 · د Antonio Orionus لخوا",
+		"headlineSubtitle": "د ډاونلوډر سره یوځای شوی براوزر",
+		"licenseLine": "GPLv3 · د Mohamed Fayis Elayodath لخوا",
+		"meta": "نسخه {{version}} • وړیا او خلاص سرچینه • Windows، macOS او Linux",
 		"openTitle": "د Creelbox اړوند",
-		"tagline": "د YouTube او 2000+ نورو سایټونو لپاره چټک او اسانه ډاونلوډر.",
+		"reportIssue": "یوه ستونزه راپور کړئ",
+		"tagline": "یو لینک کاپي کړئ، یا ورته لاړ شئ. YouTube او 2000+ نور سایټونه.",
 		"thirdPartyNotices": "د دریم ډلې خبرتیاوې وګورئ",
 		"websiteLink": "ویب پاڼه"
 	},
@@ -20,8 +24,6 @@
 		"feedbackNudge": "ایا Creelbox خوند درکوي؟ ستاسو د اورولو شوق لرم! 💬",
 		"logs": "لاګونه",
 		"saveDiagnostics": "د تشخیص فایل خوندي کړئ",
-		"saveDiagnosticsDescription": "ستاسو لاګونه او د اپ جزئیات د Downloads په فولډر کې په یوه فایل کې راټولوي، چې GitHub issue ته د ضمیمه کولو لپاره چمتو وي. ستاسو د کارن فولډر نوم لرې کیږي؛ د ویډیو لینکونه او سرلیکونه پاتې کیږي.",
-		"styleHint": "نوی: دلته اورورا یا ساده غوره کړئ",
 		"theme": "تم",
 		"zoomIn": "لویول",
 		"zoomOut": "کوچنیول"
@@ -57,16 +59,6 @@
 			"reload": "بیا بار کړئ"
 		}
 	},
-	"donate": {
-		"copied": "کاپي شو!",
-		"copyAddress": "پته کاپي کړئ",
-		"description": "Creelbox وړیا او خلاص‌سرچینه دی، بې اعلانونو او بې د پیسو پلان. مرستې اختیاري دي او د پرمختګ پلان باندې اغېز نه لري.",
-		"footerLabel": "مرسته",
-		"footerTooltip": "له Creelbox ملاتړ وکړئ",
-		"qrAlt": "د {{coin}} د مرستې پتې QR کوډ",
-		"title": "له Creelbox ملاتړ وکړئ",
-		"warning": "د کریپټو تادیې بیرته نه راګرځي. یوازې د ښودل شوې شبکې له لارې ولېږئ او ټوله پته پرتله کړئ."
-	},
 	"errors": {
 		"noSubtitlesIn": "دا ویډیو په {{languages}} ژبو کې ژباړلیکونه نه لري.",
 		"ytdlp": {
@@ -78,6 +70,7 @@
 			"geoBlocked": "دا ویډیو ستاسو سیمه کې شتون نلري.",
 			"ipBlock": "سایټ د دې اتصال غوښتنې بندوي. وروسته بیا هڅه وکړئ.",
 			"loginRequired": "دا ویډیو ننوتي اکاونټ ته اړتیا لري.",
+			"mediaUrlRefused": "سایټ د پاڼې لوستلو وروسته د میډیا لینک رد کړ، چې معمولا پدې معنی ده چې لینک پای ته رسیدلی یا ایکسټریکټر زوړ دی. د نوي ترلاسه کولو لپاره بیا هڅه وکړئ؛ که ناکامي دوام وکړي، په ترتیباتو کې د ډاونلوډ انجن تازه کړئ.",
 			"missingDependency": "Creelbox FFmpeg یا FFprobe ونه موند. نصب بیا چل کړئ یا د FFmpeg ځای وټاکئ، بیا ډاونلوډ بیا وازمایئ.",
 			"network": "د شبکې تېروتنه. خپله اړیکه وګورئ او بیا هڅه وکړئ.",
 			"noSubtitles": "دا ویډیو په غوښتل شویو ژبو کې ژباړلیکونه نه لري.",
@@ -100,6 +93,21 @@
 			"proxyTitle": "سپړنه ستاسو د پراکسي له لارې نه شي نښلېدای",
 			"retry": "بیا هڅه وکړه"
 		},
+		"home": {
+			"body": "په Creelbox کې له اعلاناتو پرته لټون وکړئ. په هر ویډیو، پلی لیست یا شارټ باندې ښي کلیک وکړئ ترڅو دا ستاسو د فعال پروفایل سره ډاونلوډ کړئ.",
+			"dial": {
+				"archive": "فلمونه، کنسرټونه او خبرې اترې",
+				"bandcamp": "بشپړ البومونه او FLAC",
+				"dailymotion": "HD خپرونې",
+				"reddit": "ویډیو د خپل آډیو سره یوځای شوې",
+				"soundcloud": "سیټونه، مکسونه او بې ضایعه (lossless)",
+				"twitch": "تېرې خپرونې او کلپونه",
+				"vimeo": "4K ProRes او سینما",
+				"youtube": "ویډیوګانې، شارټس او مکسونه"
+			},
+			"titleAccent": "2,000+ ملاتړ شوي سایټونه",
+			"titleLead": "سپړنه"
+		},
 		"linkCallout": {
 			"body": "په پاڼه کې د هر ویډیو، پلې‌لېست یا چینل پر لینک ښي کلیک وکړئ ترڅو د فعال پروفایل سره یې ډاونلوډ کړئ، بل پروفایل وټاکئ یا تعاملي ډاونلوډ پرانیزئ.",
 			"title": "د ډاونلوډ لپاره پر لینک ښي کلیک وکړئ"
@@ -113,6 +121,7 @@
 				"uploads": "پورته شوې ویډیوګانې په شاتهپرده کې ډاونلوډ کړئ",
 				"watchLater": "“وروسته کتل” په شاتهپرده کې ډاونلوډ کړئ"
 			},
+			"chooseFromList": "د ډاونلوډ لپاره وټاکئ...",
 			"copyLink": "لینک کاپي کړئ",
 			"downloadFirst": "لومړني {{count}} ډاونلوډ کړئ",
 			"downloadThisVideo": "دا ویډیو ډاونلوډ کړئ · {{profileName}}",
@@ -144,7 +153,6 @@
 			"useExplore": "د سپړنې ننوتل وکاروئ"
 		},
 		"settings": {
-			"description": "YouTube یا بل هر سایټ د Creelbox دننه وګورئ او هغو ویډیوګانو لپاره ننوځئ چې حساب غواړي.",
 			"idleUnload": "د نشتوالي پر مهال حافظه آزاده کړئ",
 			"idleUnloadDescription": "په بل ټب کې له ۵ دقیقو وروسته، د YouTube کور یا لټون پاڼه بندوي. د بېرته راتګ پر مهال بیا پورته کېږي، چې څو ثانیې وخت نیسي.",
 			"searchEngine": "د لټون انجن",
@@ -155,14 +163,37 @@
 			"signOutConfirm": "وتل",
 			"signOutConfirmBody": "دا په سپړنه کې په ټولو سایټونو کې ستاسو ننوتل او د کتلو معلومات پاکوي. هغه ښکته کول چې حساب غواړي به تر بیا ننوتلو ناکام وي.",
 			"signOutConfirmTitle": "له سپړنې څخه وځئ؟",
-			"signOutDescription": "په سپړنه کې په ټولو سایټونو کې ستاسو ننوتل او د کتلو معلومات پاکوي.",
-			"title": "سپړنه"
+			"signOutDescription": "په سپړنه کې په ټولو سایټونو کې ستاسو ننوتل او د کتلو معلومات پاکوي."
+		},
+		"sniffer": {
+			"activeProfile": "فعال پروفایل",
+			"detected_one": "{{count}} کشف شو",
+			"detected_other": "{{count}} کشف شول",
+			"empty": "په دې پاڼه کې د لوبولو وړ هیڅ شی ونه موندل شو.",
+			"failed": "دا پاڼه لوستل نشو.",
+			"found_one": "په دې پاڼه کې {{count}} د لوبولو وړ سټریم",
+			"found_other": "په دې پاڼه کې {{count}} د لوبولو وړ سټریمونه",
+			"open": "په دې پاڼه کې سټریمونه",
+			"pickSome": "پورته یو سټریم وټاکئ",
+			"pullOne": "ډاونلوډ {{title}}",
+			"pullSelected_one": "{{count}} ټاکل شوی ډاونلوډ کړئ",
+			"pullSelected_other": "{{count}} ټاکل شوي ډاونلوډ کړئ",
+			"reading": "پاڼه لوستل کیږي...",
+			"title": "په پاڼه کې کشف شوي"
 		},
 		"tabLabel": "سپړنه",
+		"tabs": {
+			"aria": "پاڼې خلاصې کړئ",
+			"close": "دا پاڼه وتړئ",
+			"open": "نوې پاڼه",
+			"untitled": "نوې پاڼه"
+		},
 		"toolbar": {
 			"adBlock": {
 				"accountNote": "YouTube کېدای شي د ننوتلو اکاونټونو لپاره د اعلان بلاکرونو پروړاندې مقاومت وکړي.",
 				"aria": "د اعلان بلاکر",
+				"blocked_one": "په دې پاڼه کې {{count}} غوښتنه بنده شوه",
+				"blocked_other": "په دې پاڼه کې {{count}} غوښتنې بندې شوې",
 				"off": "د اعلان بلاکر: بند — د چالانولو لپاره کلیک وکړئ",
 				"on": "د اعلان بلاکر: چالان — د بندولو لپاره کلیک وکړئ",
 				"starting": "د اعلان بلاکر: پیلېږي — د بندولو لپاره کلیک وکړئ",
@@ -171,20 +202,33 @@
 			"addressAria": "پته",
 			"addressPlaceholder": "په {{engine}} کې وپلټئ یا هر سایټ پرانیزئ (Vimeo, Instagram…)",
 			"aria": "د سپړنې د براوزر کنټرولونه",
+			"autoDownload": {
+				"aria": "کاپي شوي لینکونه په اتومات ډول ډاونلوډ کړئ",
+				"hint": "کاپي شوي لینکونه د {{profileName}} سره په اتومات ډول ډاونلوډ کړئ"
+			},
 			"back": "شاته",
 			"compactLayout": "کمپیکټ ترتیب",
 			"download": "ډاونلوډ",
 			"downloadWithProfile": "ډاونلوډ · {{profileName}}",
+			"focus": "د سینما تمرکز",
+			"focusExit": "د سینما تمرکز پریږدئ",
 			"forward": "مخکې",
 			"fullLayout": "بشپړ ترتیب ښکاره کړئ",
 			"grabUnavailable": "د ښکته کولو لپاره یو ویډیو، پلې‌لېست یا چینل پرانیزئ",
-			"home": "د YouTube کور",
+			"home": "د سپړنې کور",
 			"interactiveHint": "تعاملي ډاونلوډ: فارمټ، ساب ټایټلونه او نور وټاکئ…",
+			"mute": "دا پاڼه خاموشه کړئ",
 			"refusedHint": "سپړنه دغه پته نه شي پرانیستلای.",
 			"reload": "بیا بار کړئ",
+			"scheme": {
+				"insecure": "نه کوډ شوی",
+				"none": "هیڅ پاڼه نه ده پورته شوې",
+				"secure": "کوډ شوی اتصال"
+			},
 			"searchTooLong": "دا لټون ډېر اوږد دی.",
 			"thisVideo": "یوازې دا ویډیو",
 			"thisVideoHint": "یوازې دا ویډیو د {{profileName}} سره ډاونلوډ کړئ",
+			"unmute": "دا پاڼه له خاموشۍ وباسئ",
 			"zoom": {
 				"hint": "د پاڼې لویول: {{percent}}%",
 				"in": "لویول",
@@ -255,6 +299,7 @@
 		"exploreSignOutFailed": "له سپړنې څخه نه شوای وتلی. بیا هڅه وکړئ.",
 		"filenameFolderTooDeep": "دا پوښۍ ستاسو د سیسټم لپاره ډېره ژوره ده. ښکته کول بیا هم ناکام کېدی شي — لنډه پوښۍ وټاکئ.",
 		"filenameTemplateCannotFit": "د دې ویډیو نوم ستاسو د بېلګې په هره برخه کې نه ځایېږي، نو ځکه اصلي نوم وکارول شو.",
+		"folderPickerFailed": "د فولډر ټاکونکی نشو خلاصولی.",
 		"folderSelectFailed": "د پوښۍ ټاکونکی نه شو پرانیستل کېدی.",
 		"hotkey": {
 			"alreadyQueued": "لا دمخې کې شته — کاپي نه ده اضافه شوې",
@@ -353,6 +398,7 @@
 		}
 	},
 	"queue": {
+		"addUrl": "URL اضافه کړئ",
 		"artifact": {
 			"companion": "ملګری فایل",
 			"description": "تفصیل",
@@ -366,7 +412,7 @@
 		"attentionBadge_other": "{{count}} ډاونلوډونه ستاسو پاملرنې ته اړتیا لري",
 		"autoRemoveCompleted": {
 			"hint": "هر ډاونلوډ د بشپړېدو څو ثانیې وروسته له لېست څخه لرې کوي. فایلونه ستاسو په فولډر کې پاتې کېږي.",
-			"label": "د بشپړېدو پر مهال اتوماتيک پاکول"
+			"label": "اتوماتیک پاکول"
 		},
 		"cancelAllTitle": "ټول فعال او انتظار کې ډاونلوډونه لغوه کړئ",
 		"choice": {
@@ -398,19 +444,69 @@
 		},
 		"clearTitle": "بشپړ شوي ډاونلوډونه پاکول",
 		"empty": "په کتار کې ډاونلوډونه به دلته ښکاره شي",
+		"emptyDescription": "هغه ډاونلوډونه چې تاسو د URL بکس څخه، له سپړنې څخه، یا د ګلوبل هټکي سره پیل کوئ دلته راځي.",
 		"filterAll": "ټول",
 		"filtersLabel": "د کتار حالت چاڼګرونه",
+		"find": {
+			"allSites": "ټول سایټونه",
+			"clear": "پاکول",
+			"media": {
+				"all": "ټول ډولونه",
+				"audio": "یوازې آډیو",
+				"subtitles": "فرعي سرلیکونه",
+				"video": "ویډیو"
+			},
+			"mediaLabel": "د هغه څه له مخې فلټر کړئ چې دا یې خوندي کوي",
+			"noMatches": "هیڅ ډاونلوډ ستاسو له فلټرونو سره سمون نه خوري",
+			"noMatchesDescription": "د لټون پاکولو یا بیرته 'ټول' ته بدلولو هڅه وکړئ.",
+			"placeholder": "د سرلیک، URL، فارمیټ لټون وکړئ...",
+			"reset": "فلټرونه بیا تنظیم کړئ",
+			"siteLabel": "د سایټ له مخې فلټر کړئ"
+		},
 		"globalActionsLabel": "ټول توکي",
-		"header": "ډاونلوډونه",
+		"inspector": {
+			"added": "اضافه شوی",
+			"copied": "کاپي شوی",
+			"copyLink": "لینک کاپي کړئ",
+			"copyLogs": "تشخیصی لاګ کاپي کړئ",
+			"details": "تفصیلات",
+			"emptyDescription": "یو قطار وټاکئ ترڅو وګورئ چې دا له کوم ځای څخه راغلی، څه خوندي کوي او کوم فایلونه یې جوړ کړي دي.",
+			"emptyTitle": "هیڅ نه دی ټاکل شوی",
+			"errorTitle": "لیږد بشپړ نشو",
+			"files": "فایلونه ({{count}})",
+			"finished": "بشپړ شو",
+			"format": "فارمیټ",
+			"inspectLogs": "لاګونه وګورئ",
+			"label": "د ډاونلوډ تفصیلات",
+			"logs": "لاګونه",
+			"missing": "ورک شوی",
+			"noFiles": "تر اوسه هیڅ فایل نشته.",
+			"noLogs": "تر اوسه هیڅ نشته. یو لاګ هغه چلول پوښي چې تاسو پکې یاست؛ دا د بیا پیلولو په اوږدو کې نه ساتل کیږي.",
+			"notSet": "نه دی ټاکل شوی",
+			"off": "بند",
+			"openFolder": "خلاص کړئ",
+			"progress": "پرمختګ",
+			"remove": "لرې کړئ",
+			"retryNow": "اوس بیا هڅه وکړئ",
+			"savingTo": "خوندي کیږي په",
+			"source": "سرچینه",
+			"sponsorBlock": "SponsorBlock",
+			"state": "حالت",
+			"subtitles": "فرعي سرلیکونه",
+			"unknown": "نامعلوم"
+		},
+		"inspectorToggle": "د تفصیلاتو پینل وښایاست یا پټ کړئ",
 		"item": {
 			"audioKept": "غږ نه دی لرې شوی",
 			"audioKeptSubtitlesFailed": "غږ نه دی لرې شوی · ځینې ژباړلیکونه ناکام شول",
 			"cancel": "لغوه کول",
 			"defaultError": "ډاونلوډ ناکام شو",
 			"openDestinationFolder": "د مقصد پوښۍ پرانیزئ",
+			"openDestinationFolderShort": "ښکاره کړئ",
 			"pause": "درول",
 			"pendingOnly": "یوازې پاتې",
 			"pullNow": "اوس ډاونلوډ — قطار پرېږدئ",
+			"pullNowShort": "لومړیتوب ورکړئ",
 			"qualityLimited": "په {{height}}p پورې محدود",
 			"qualityLimitedSubtitlesFailed": "په {{height}}p پورې محدود · ځینې ژباړلیکونه ناکام شول",
 			"remove": "لیرې کول",
@@ -430,7 +526,8 @@
 			"statusRunning": "ډاونلوډ کېږي",
 			"subtitleLanguagesMissing": "په {{languages}} ژبو کې ژباړلیکونه نشته",
 			"waitingForSite": "د {{site}} انتظار تر {{time}} پورې",
-			"waitingHint": "{{site}} د دې اتصال سرعت محدودوي. Creelbox د دې لینک جزییات د {{time}} وروسته راوړي ترڅو محدودیت لرې شي."
+			"waitingHint": "{{site}} د دې اتصال سرعت محدودوي. Creelbox د دې لینک جزییات د {{time}} وروسته راوړي ترڅو محدودیت لرې شي.",
+			"waitingHintDownload": "{{site}} دا اتصال محدودوي. Creelbox له {{site}} څخه تر {{time}} پورې هیڅ ډاونلوډ نه پیلوي، ترڅو حد پاک شي."
 		},
 		"listOffer": {
 			"dismiss": "بندول",
@@ -452,15 +549,55 @@
 			},
 			"hint": "لیست د جلا ننوتنې په توګه زیاتوي. دا ویډیو پرېښودل کیږي."
 		},
+		"pauseAll": "ټول وځنډوئ",
 		"pauseAllTitle": "ټول فعال ډاونلوډونه ودروئ",
 		"pausedBanner": "قطار ودروې دی — انتظار کوونکي ډاونلوډونه تر هغه چې قطار بیا پیل نه شي، نه پیلېږي",
+		"quickAdd": {
+			"cancel": "لغوه کړئ",
+			"confirm": "قطار ته اضافه کړئ",
+			"description": "دا د فعال پروفایل سره ډاونلوډ کوي. د URL سکرین هغه ځای دی چیرې چې ډاونلوډ په بشپړ ډول تنظیم کیږي.",
+			"placeholder": "https://www.youtube.com/watch?v=…",
+			"profileLabel": "ډاونلوډونه د دې سره",
+			"title": "قطار ته لینک اضافه کړئ",
+			"urlLabel": "لینک"
+		},
+		"resumeAll": "ټول بیا پیل کړئ",
 		"resumeAllTitle": "درول شوي ډاونلوډونه دوام کړئ او قطار روان پرېږدئ",
 		"resumeQueueAction": "قطار بیا پیل کړه",
-		"selectedActionsLabel": "ټاکل شوي توکي",
-		"selectionSummary": "{{selected}} ټاکل شوي · ټول {{total}}",
+		"retryFailed_one": "ناکامه بیا هڅه وکړئ ({{count}})",
+		"retryFailed_other": "ناکامه بیا هڅه وکړئ ({{count}})",
+		"select": {
+			"all": "هر ښودل شوی ډاونلوډ وټاکئ",
+			"clear": "پاکول",
+			"count_one": "{{count}} ټاکل شوی",
+			"count_other": "{{count}} ټاکل شوي",
+			"row": "{{title}} وټاکئ"
+		},
+		"sort": {
+			"addedDesc": "نوي لومړی",
+			"label": "قطار ترتیب کړئ",
+			"progressDesc": "پرمختګ",
+			"sizeDesc": "تر ټولو لوی اندازه",
+			"statusAsc": "حالت",
+			"titleAsc": "سرلیک A–Z"
+		},
+		"statusGroup": {
+			"active": "فعال",
+			"all": "ټول",
+			"done": "بشپړ شوی",
+			"error": "تېروتنه",
+			"paused": "ځنډول شوی"
+		},
+		"statusStrip": {
+			"build": "Creelbox {{version}}",
+			"profile": "پروفایل: {{name}}",
+			"switchProfile": "فعال پروفایل بدل کړئ: {{name}}"
+		},
+		"summaryBar": "{{active}} فعال • {{paused}} ځنډول شوی • {{done}} بشپړ شوی • {{error}} تېروتنې",
 		"tabLabel": "ډاونلوډونه",
 		"tabTip": "ډاونلوډونه اوس د ډاونلوډونو ټب کې دي — د پرمختګ د کتلو لپاره یې هر وخت پرانیزئ.",
 		"table": {
+			"actions": "عملونه",
 			"added": "زیات شو",
 			"artifacts": "وتلې فایلونه",
 			"columnDropped": "د {{column}} ستنه پرېښودل شوه.",
@@ -483,6 +620,13 @@
 			"sortBy": "د {{label}} له مخې ترتیب کړه",
 			"status": "حالت",
 			"title": "سرلیک"
+		},
+		"totalCount_one": "{{count}} ټول",
+		"totalCount_other": "{{count}} ټول",
+		"view": {
+			"cards": "د کارتونو په توګه وښایاست",
+			"label": "څنګه ډاونلوډونه ښودل کیږي",
+			"table": "د جدول په توګه وښایاست"
 		}
 	},
 	"releaseNotes": {
@@ -514,6 +658,10 @@
 			"downloadFailed": {
 				"body": "خپل انټرنټ اړیکه وګورئ، بیا بیا هڅه وکړئ.",
 				"title": "هغه څه ډاونلوډ نه شول چې Creelbox ورته اړتیا لري"
+			},
+			"downloadStalled": {
+				"body": "د ډاونلوډ سرور سره ستاسو اتصال ډیر ورو دی یا پرله پسې قطع کیږي. بیا هڅه وکړئ.",
+				"title": "ډاونلوډ بند شو"
 			},
 			"extractFailed": {
 				"body": "د نوي ډاونلوډ لپاره بیا هڅه وکړئ.",
@@ -569,7 +717,6 @@
 		"title": "نصب ستاسو مرستې ته اړتیا لري"
 	},
 	"selectionOrder": {
-		"editorTitle": "دا پروفایل څنګه غوره کوي",
 		"rank": {
 			"aacFileType": {
 				"label": "AAC غږ",
@@ -669,6 +816,127 @@
 		"whyLabel": "ولې دا؟",
 		"whyTitle": "پروفایل ولې دا غوره کړ"
 	},
+	"settings": {
+		"appearance": {
+			"aboutDesc": "نسخه او جواز، شریکول، او موږ ته ویل چې څه غلط دي.",
+			"language": "ژبه",
+			"languageDesc": "Creelbox په پنځوسو ژبو خبرې کوي.",
+			"theme": "تیم",
+			"themeCycleSub": "د ریل تڼۍ ورته ترتیب بدلوي",
+			"themeDarkSub": "د Creelbox تیاره رنګ",
+			"themeDesc": "د سیسټم پیروي وکړئ، یا روښانه یا تیاره وټاکئ. د ریل تڼۍ ورته ترتیب بدلوي.",
+			"themeLightSub": "پاکه شنه او سپینه",
+			"themeSystemSub": "د OS بڼې پیروي وکړئ",
+			"zoom": "د انٹرفیس اندازه",
+			"zoomDesc": "هر سکرین اندازه کوي."
+		},
+		"autoSaved": "اتومات خوندي شوی",
+		"behavior": {
+			"reportsFootnote": "ستاسو لاګونه او د اپلیکیشن تفصیلات په ډاونلوډونو کې په یو فایل کې اچوي، د GitHub مسلې سره ضمیمه کولو لپاره چمتو دي. ستاسو د کارن فولډر نوم لرې شوی؛ د ویډیو لینکونه او سرلیکونه پاتې دي."
+		},
+		"files": {
+			"resetDefault": "ډیفالټ بیا تنظیم کړئ"
+		},
+		"groups": {
+			"about": "د Creelbox په اړه",
+			"appearance": "بڼه",
+			"atOnce": "په ورته وخت کې",
+			"connection": "اتصال",
+			"cookies": "کوکیز",
+			"explore": "سپړنه",
+			"failures": "کله چې یو څه غلط شي",
+			"files": "نومونه او فولډرونه",
+			"media": "د میډیا غوره توبونه",
+			"pacing": "سرعت تنظیمول",
+			"playlists": "پلی لیستونه",
+			"shortcut": "شارټ کټ",
+			"speed": "سرعت",
+			"whileRunning": "پداسې حال کې چې دا چلیږي"
+		},
+		"nav": {
+			"about": "په اړه",
+			"appearance": "بڼه",
+			"behavior": "چلند",
+			"cookies": "کوکیز",
+			"downloads": "ډاونلوډونه",
+			"explore": "سپړنه",
+			"files": "فایلونه او فولډرونه",
+			"heading": "ترتیبات",
+			"label": "د ترتیباتو برخې",
+			"network": "شبکه",
+			"playlists": "پلی لیستونه",
+			"profiles": "پروفایلونه"
+		},
+		"navGroup": {
+			"browser": "براوزر او تصدیق",
+			"engine": "انجن او شبکه",
+			"general": "عمومي",
+			"system": "سیسټم"
+		},
+		"navPill": {
+			"all": "ټول",
+			"hidden": "پټ",
+			"off": "بند"
+		},
+		"network": {
+			"pacingValuesSub": "ارزښتونه په ثانیو کې دي"
+		},
+		"savedFlash": "خوندي شو ✓",
+		"search": {
+			"clear": "پاکول",
+			"empty": "په ترتیباتو کې هیڅ شی د “{{query}}” سره سمون نه خوري.",
+			"placeholder": "د ترتیباتو لټون وکړئ... (Ctrl+F)",
+			"resultsCount_one": "{{count}} برخه وموندل شوه — مستقیم لاندې یې سم کړئ.",
+			"resultsCount_other": "{{count}} برخې وموندل شوې — مستقیم لاندې یې سم کړئ.",
+			"resultsHeading": "د “{{query}}” لپاره د لټون پایلې"
+		},
+		"sections": {
+			"about": {
+				"lede": "دا څه دي، او څنګه موږ ته د دې په اړه یو څه ووایو.",
+				"title": "په اړه"
+			},
+			"appearance": {
+				"lede": "کړکۍ څنګه ښکاري او کومه ژبه خبرې کوي.",
+				"title": "بڼه"
+			},
+			"behavior": {
+				"lede": "اپلیکیشن د چلولو پرمهال څه کوي، او څه پریږدي.",
+				"title": "چلند"
+			},
+			"cookies": {
+				"lede": "Creelbox څنګه سایټ ته ثابتوي چې تاسو ننوتلي یاست.",
+				"title": "کوکیز"
+			},
+			"downloads": {
+				"lede": "په یو وخت کې څومره شیان چلیږي، او څه پیښیږي کله چې یو ناکام شي.",
+				"title": "ډاونلوډونه"
+			},
+			"explore": {
+				"lede": "په Creelbox کې جوړ شوی براوزر، او هغه ننوتل چې دا یې ساتي.",
+				"title": "سپړنه"
+			},
+			"files": {
+				"lede": "یو بشپړ شوی ډاونلوډ څه نومول کیږي او چیرته ځي.",
+				"title": "فایلونه او فولډرونه"
+			},
+			"network": {
+				"lede": "غوښتنې څنګه دا ماشین پریږدي، او څومره ګړندي بهر ځي.",
+				"title": "شبکه"
+			},
+			"playlists": {
+				"lede": "Creelbox د اوږد لیست څومره برخه ګوري مخکې لدې چې تاسو غوره کړئ.",
+				"title": "پلی لیستونه"
+			},
+			"profiles": {
+				"lede": "کوم ټریک او کوم انځور Creelbox لومړی ترلاسه کوي.",
+				"title": "پروفایلونه"
+			}
+		},
+		"stepper": {
+			"decrease": "لږ: {{label}}",
+			"increase": "ډیر: {{label}}"
+		}
+	},
 	"share": {
 		"copied": "کاپي شو!",
 		"copyLink": "لینک کاپي کړئ",
@@ -731,6 +999,7 @@
 		"remintingToken": "د YouTube ډاونلوډ بیا چمتو کېږي…",
 		"retryingSponsorBlock": "SponsorBlock شتون نلري، بیا هڅه کیږي ({{attempt}}/{{total}})…",
 		"retryingTransfer": "اړیکه بنده شوه، بیا هڅه کیږي ({{attempt}}/{{total}})…",
+		"retryingWithoutSignIn": "ستاسو د سپړنې ننوتلو پرته بیا هڅه کیږي...",
 		"signingInWithExplore": "ستاسو د سپړنې حساب سره ننوتل روان دي…",
 		"sleepingBetweenRequests": "د نرخ محدودیتونو مخنیوي لپاره {{seconds}} ثانیې انتظار…",
 		"startingYtdlp": "د ډاونلوډ انجن پیلیږي…",
@@ -765,12 +1034,17 @@
 		"tooltip": "Creelbox"
 	},
 	"update": {
+		"availablePill": "v{{version}} چمتو دی",
+		"checkFailed": "د تازه معلوماتو لپاره نشو چک کولی",
+		"checkForUpdates": "د تازه معلوماتو لپاره چک کړئ",
+		"checking": "چک کیږي...",
 		"copied": "امر کلیپبورډ ته کاپي شو",
 		"copy": "امر کلیپبورډ ته کاپي کړئ",
 		"dismiss": "د تازه کولو بنر وتړئ",
 		"download": "ډاونلوډ ↗",
 		"downloadDmg": "DMG ډاونلوډ کړئ ↗",
 		"downloading": "ډاونلوډیږي…",
+		"downloadingPercent": "ډاونلوډ کیږي {{percent}}%",
 		"install": "نصب کړه او بیا پیل کړه",
 		"installFailed": "تازه کول ناکام شو",
 		"message": {
@@ -782,6 +1056,7 @@
 		},
 		"retry": "بیا هڅه وکړئ",
 		"runAndRestart": "چلوه او بیا پیل کړه",
+		"upToDate": "تازه دی",
 		"upgrading": "تازه کېږي…"
 	},
 	"videoCard": {
@@ -790,25 +1065,40 @@
 		"titlePlaceholder": "بارول…"
 	},
 	"videoCodec": {
-		"auto": "اتوماتیک",
-		"description": "د ورته ارتفاع لرونکو سټریمونو ترمنځ کوم کوډک لومړی وټاکل شي. اتوماتیک د yt-dlp خپل ترتیب ساتي، چې AV1 ته لومړیتوب ورکوي، چې تر ټولو کوچنی دی؛ H.264 په زړو ټلویزیونونو او موبایلونو کې چلیږي.",
+		"auto": "اتوماتیک (AV1 لومړی)",
+		"description": "د ورته ارتفاع لرونکو سټریمونو ترمنځ کوم کوډک لومړی وټاکل شي. اتوماتیک د Creelbox ترتیب ساتي: AV1 لومړی، تر ټولو کوچني فایلونه، بیا VP9؛ H.264 په زړو ټلویزیونونو او موبایلونو کې چلیږي.",
 		"h264": "لومړی H.264",
 		"label": "ویډیو کوډک",
 		"smartTv": "سمارټ TV تل H.264 اخلي.",
 		"vp9": "لومړی VP9"
 	},
 	"wizard": {
+		"blueprint": {
+			"batchFootnote": "هره ویډیو ستاسو ټاکل شوی ټیر په خپلواک ډول حل کوي",
+			"collagePill": "{{selected}} / {{total}} ویډیوګانې",
+			"downloadNow": "اوس ډاونلوډ کړئ",
+			"items": "توکي",
+			"itemsCount": "{{selected}} د {{total}} ویډیوګانو څخه",
+			"loadedCount": "پلی لیست ({{count}} پورته شوی)",
+			"mixedProfiles": "ګډ پروفایلونه ({{count}})",
+			"none": "هیڅ",
+			"noneSelected": "هیڅ نه دی ټاکل شوی",
+			"off": "بند",
+			"perItem": "د هر توکي لپاره",
+			"perProfileFolders": "د هر پروفایل فولډر",
+			"pillWithSize": "بلیوپرنټ · {{size}}",
+			"probedReady": "پلټل شوی او چمتو دی",
+			"queueNowCount_one": "اوس {{count}} توکی په قطار کې کړئ",
+			"queueNowCount_other": "اوس {{count}} توکي په قطار کې کړئ",
+			"sbChapters": "څپرکي",
+			"sbRemove": "لرې کړئ",
+			"sbWithCount": "{{mode}} ({{count}})",
+			"singleFootnote": "ستاسو ټاکل شوی فارمیټ او د خوندي کولو اختیارونه کاروي",
+			"singleItem": "1 ویډیو",
+			"singleTag": "واحد",
+			"trigger": "بلیوپرنټ"
+		},
 		"bulk": {
-			"acceptedCount": "چمتو",
-			"description": "د ویډیو، playlist، channel، لټون، یا غږ URLونه پیسټ کړئ. Creelbox به تر قطار ته کولو مخکې تکراري لینکونه پاک کړي.",
-			"emptyPreview": "د ډلې د کتلو لپاره یو یا زیات URLونه ونښلوئ.",
-			"ignoredCount": "له پامه غورځول شوي",
-			"needsAtLeastOne": "د دوام لپاره لږ تر لږه یو ملاتړ شوی URL زیات کړئ.",
-			"reject": {
-				"duplicate": "تکراري"
-			},
-			"textareaLabel": "د URL لست",
-			"textareaPlaceholder": "https://video.example/one\nhttps://video.example/two\nhttps://video.example/three",
 			"title": "ډېر URLونه"
 		},
 		"confirm": {
@@ -829,15 +1119,14 @@
 			"labelSize": "اندازه",
 			"labelSubtitles": "ژباړلیکونه",
 			"labelVideo": "ویډیو",
-			"landIn": "ستاسو فایل به دلته ځای پر ځای شي",
 			"landInMultiProfile_one": "دا به لاندې ځای ته ورسیږي",
 			"landInMultiProfile_other": "دا به لاندې {{count}} ځایونو ته ورسیږي",
 			"nothingToDownload": "د “یوازې ژباړلیکونه” پروفایل فعال دی، خو د ژباړلیک هېڅ ژبه نه ده غوره شوې — هېڅ شی به ډاونلوډ نه شي.",
 			"profileBreakdownCount_one": "{{count}} توکی",
 			"profileBreakdownCount_other": "{{count}} توکي",
 			"profileBreakdownHeading": "په دې ډله کې پروفایلونه",
-			"pullIt": "راکش یې کړه! ↓",
-			"pullItTooltip": "سمدلاسه پیل کیږي — د نورو فعالو ډاونلوډونو سره یوځای چلیږي",
+			"queueCountButton_one": "{{count}} توکی په قطار کې کړئ",
+			"queueCountButton_other": "{{count}} توکي په قطار کې کړئ",
 			"readyHeadline": "د راکشولو لپاره چمتو!",
 			"sizeUnknown": "نامعلومه",
 			"subtitleEmbedAudioOnly": "د ژباړلیک embed sidecar ته بدل شو — د غږ ټریکونه د embed شوو ژباړلیک سټریمونو ملاتړ نه کوي.",
@@ -855,11 +1144,16 @@
 			"music": "موسیقي",
 			"pictures": "انځورونه",
 			"subfolder": {
+				"hint": "پلی لیستونه او بیچونه په پاکه توګه تنظیم ساتي",
 				"invalid": "د فولډر نوم کې غلط حروف شتون لري",
 				"placeholder": "د بېلګې په توګه لیکچرونه",
 				"toggle": "فرعي فولډر کې خوندي کړه"
 			},
 			"videos": "فلمونه"
+		},
+		"footer": {
+			"skipToSave": "خوندي کولو او قطار ته لاړ شئ",
+			"stepProgress": "ګام {{current}} د {{total}} څخه"
 		},
 		"formats": {
 			"audio": "غږ",
@@ -875,6 +1169,10 @@
 				"enableRetryCta": "کوکیز فعال کړئ او بیا هڅه وکړئ",
 				"heading": "YouTube دا پلټنه محدوده کړه",
 				"retryCta": "بیا هڅه وکړئ"
+			},
+			"codecFilter": {
+				"all": "ټول",
+				"label": "یو کوډک وښایاست"
 			},
 			"convert": {
 				"bitrate": "بټ ریټ",
@@ -1021,16 +1319,29 @@
 			"resolutionUnknown": "ریزولوشن نامعلوم",
 			"savesAs": {
 				"label": "د خوندي کولو بڼه",
-				"reset": "WebM نشي کولی {{codec}} وساتي، نو د فایل ډول بېرته اتوماتیک ته واوښت.",
-				"value": "د .{{ext}} په توګه خوندي کیږي"
+				"reset": "WebM نشي کولی {{codec}} وساتي، نو د فایل ډول بېرته اتوماتیک ته واوښت."
 			},
 			"sizeUnknown": "اندازه نامعلومه",
-			"skipToConfirm": "تایید ته پریږدئ",
-			"skipToConfirmTooltip": "ستاسو خوندي کړل شوي غوره توبونه د ټولو پاتې مرحلو لپاره کاروي. د ترتیب بدلولو لپاره، پرځای یې ګام پر ګام دوام وکړئ — ستاسو انتخاب به د راتلونکي ځل لپاره خوندي شي.",
 			"sniffing": "ستاسو لپاره غوره بڼې لټوم…",
+			"table": {
+				"bitrate": "بټریټ",
+				"choose": "یو سټریم وټاکئ",
+				"codec": "کوډک",
+				"details": "تفصیلات",
+				"fps": "FPS",
+				"notes": "یادښتونه",
+				"quality": "کیفیت",
+				"range": "حد",
+				"resolution": "ریزولوشن",
+				"size": "اندازه"
+			},
 			"total": "ټول",
 			"video": "ویډیو",
 			"withAudio": "له غږ سره"
+		},
+		"header": {
+			"backToExplore": "سپړنه",
+			"backToUrlDeck": "د URL ډیک"
 		},
 		"listPrompt": {
 			"backgroundHint": "د {{profileName}} سره. که له {{count}} ډېر ویډیوګانې ولري، ډاونلوډونه پوښتي څومره.",
@@ -1066,6 +1377,10 @@
 			"videoLabel": "یوازې دا ویډیو",
 			"videoPickHint": "یوازې هغه ویډیو تنظیم کړئ چې تاسو پرانیسته. لیست نه بارېږي.",
 			"withProfile": "د {{profileName}} سره"
+		},
+		"options": {
+			"outputTitle": "د محصول او میټاډاټا اختیارونه",
+			"sponsorBlockTitle": "د SponsorBlock فلټر کول"
 		},
 		"output": {
 			"embedChapters": {
@@ -1149,10 +1464,8 @@
 			"durationUnknown": "ژوندی",
 			"heading": "د Playlist توکي",
 			"headingGeneric": "د ډاونلوډ لپاره ویډیوګانې",
-			"itemCountAudio_one": "{{count}} ټریک",
-			"itemCountAudio_other": "{{count}} ټریکونه",
-			"itemCountBulk_one": "{{count}} لینک",
-			"itemCountBulk_other": "{{count}} URLونه",
+			"inlineBatchDefault": "د بیچ ډیفالټ",
+			"inlineProfilesToggle": "د هر توکي لپاره انلاین پروفایلونه",
 			"itemCount_one": "{{count}} ویډیو",
 			"itemCount_other": "{{count}} ویډیوګانې",
 			"loadingItems": "Playlist ترلاسه کیږي…",
@@ -1172,6 +1485,7 @@
 			"probeLimitAlertTitle": "د Playlist سکین محدود دی",
 			"probeLimitAlertTitleGeneric": "سکن محدود دی",
 			"rangeApply": "سلسله پلي کړئ",
+			"rangeApplyShort": "پلي کړئ",
 			"rangeFrom": "له",
 			"rangeTo": "تر",
 			"removeFromListCount_one": "{{count}} له لیستې لیرې کړئ",
@@ -1179,11 +1493,16 @@
 			"removedCount_one": "{{count}} لرې شوي",
 			"removedCount_other": "{{count}} لرې شوي",
 			"restore": "بیرته راوستل",
+			"rowSelectionTip": "لارښوونه: د ټاکلو لپاره په هر قطار کلیک وکړئ",
+			"searchClear": "لټون پاک کړئ",
+			"searchEmptyDesc": "بله کلیمه هڅه وکړئ یا فلټر پاک کړئ ترڅو ټول پورته شوي توکي وښایاست.",
+			"searchEmptyTitle": "هیڅ سمون نه خوري",
+			"searchPlaceholder": "د پلی لیست ټریکونه د سندرې، هنرمند، یا URL له مخې فلټر کړئ...",
 			"selectAll": "ټول غوره کړئ",
 			"selectNone": "هیڅ غوره مه کوئ",
-			"selectedCount_one": "{{count}} غوره شوی",
-			"selectedCount_other": "{{count}} غوره شوي",
+			"selectedTotalTag": "{{selected}} د {{total}} څخه ټاکل شوي",
 			"sortApi": "د غږولو لړليک ترتیب",
+			"sortDurationAsc": "تر ټولو لنډ",
 			"sortFetchingDates": "د اپلوډ نېټې ترلاسه کیږي…",
 			"sortLabel": "ترتیب",
 			"sortUploadAsc": "تر ټولو زاړه لومړی",
@@ -1202,6 +1521,7 @@
 			"heading": "د بیچ لپاره کیفیت وټاکئ",
 			"itemCount_one": "{{count}} توکی",
 			"itemCount_other": "{{count}} توکي",
+			"selectedCount": "{{count}} ټاکل شوی",
 			"subhead": "هر ویډیو خپلواکه د غوره شوي کچې سره حل کوي — مخلوط Playlist ونه بیا پرته له مشکل کار کوي."
 		},
 		"playlistProfiles": {
@@ -1223,7 +1543,6 @@
 			"action": {
 				"changeGlobalShort": "ټولیز بدلول",
 				"chooseFolder": "د موخې پوښۍ وټاکئ",
-				"chooseIcon": "د پروفایل نښه وټاکئ",
 				"removeLanguage": "{{code}} لرې کړئ",
 				"reset": "پروفایل بیا تنظیمول",
 				"resetDisabledHint": "دا پروفایل دمخه دننه جوړې ترتیبات کاروي",
@@ -1263,6 +1582,7 @@
 			},
 			"dialogDescription": "د چټک ښکته کولو، ډله ییزو پتو او لړونو لپاره یو بیا کارېدونکی تنظیم.",
 			"dialogTitle": "د ښکته کولو پروفایل",
+			"dialogTitleNamed": "پروفایل ایډیټ کړئ — {{profileName}}",
 			"error": {
 				"changeGlobalDestination": "ټولیزه موخه بدله نه شوه.",
 				"folderPicker": "د پوښۍ ټاکونکی نه شو پرانیستل کېدی. لاره په لاس ولیکئ.",
@@ -1275,10 +1595,11 @@
 				"goal": "لومړیتوب",
 				"icon": "د پروفایل نښه",
 				"languages": "ژبې",
-				"name": "د پروفایل نوم",
 				"nameAndIcon": "د پروفایل نوم او نښه",
 				"nativeAudio": "اصلي آډیو",
 				"overridePath": "د پروفایل د بدیل لاره",
+				"pinToUrl": "د URL چټک پروفایلونو ته پین کړئ",
+				"pinToUrlHint": "د URL سکرین کې د 1-کلیک سویچ بار کې وښایاست (اعظمي {{count}})",
 				"quality": "کیفیت",
 				"resolution": "ریزولوشن",
 				"source": "سرچینه",
@@ -1298,6 +1619,7 @@
 					"tag": "MP4 · H.264"
 				}
 			},
+			"howProfilePicks": "دا پروفایل څنګه غوره کوي",
 			"icon": {
 				"archive": "آرشیف",
 				"audio": "غږ",
@@ -1310,6 +1632,7 @@
 				"podcast": "پډکاست",
 				"video": "ویډیو"
 			},
+			"iconSelected": "آیکون: {{label}}",
 			"mediaMode": {
 				"audioOnly": {
 					"description": "موسیقي یا پډکاست"
@@ -1335,13 +1658,13 @@
 				"subtitlesOnly": "دا پروفایل یوازې د سرلیکونو دوتنې په کتار کې اچوي. ویډیو، غږ، SponsorBlock او د رسنیو اړول پرېښودل کېږي."
 			},
 			"panel": {
-				"advanced": {
-					"description": "پروفایلونه ټولیزه موخه په میراث وړي، پرته له دې چې تاسو د پروفایل بدیل وټاکئ.",
-					"title": "پرمختللي انتخابونه"
-				},
 				"downloadType": {
 					"description": "وټاکئ چې تاسو په اصل کې څنګه ښکته کول غواړئ.",
 					"title": "د ښکته کولو ډول"
+				},
+				"extras": {
+					"description": "اضافي فایلونه چې دا پروفایل لیکي، او هغه برخې چې دا یې پریږدي.",
+					"title": "اضافي"
 				},
 				"identity": {
 					"description": "هغه نوم او نښه چې په چټک ښکته کولو، ډله ییزو پتو او د پروفایلونو لیستونو کې ښکاري.",
@@ -1351,6 +1674,10 @@
 					"enabledCount_one": "{{count}} فعال",
 					"enabledCount_other": "{{count}} فعال",
 					"title": "د وتنې انتخابونه"
+				},
+				"saving": {
+					"description": "چیرته چې دا پروفایل خوندي کوي، او هغه نوم چې هر فایل یې اخلي.",
+					"title": "چیرته چې خوندي کیږي"
 				},
 				"sponsorBlock": {
 					"title": "SponsorBlock"
@@ -1375,6 +1702,17 @@
 				"manualAndAuto": "لاسي او خودکار",
 				"manualFirst": "لومړی لاسي، بیا خودکار",
 				"manualOnly": "یوازې لاسي"
+			},
+			"tabBadge": {
+				"audio": "آډیو",
+				"best": "غوره",
+				"subtitles": "فرعي سرلیکونه"
+			},
+			"tabs": {
+				"basics": "بنسټونه او میډیا",
+				"extras": "اضافي او SB",
+				"save": "چیرته چې خوندي کیږي",
+				"subtitles": "فرعي سرلیکونه"
 			}
 		},
 		"profileSwitchRow": {
@@ -1388,10 +1726,6 @@
 				"saveTo": "پوښۍ",
 				"sponsorBlock": "SponsorBlock",
 				"subtitles": "ژباړلیکونه"
-			},
-			"callout": {
-				"body": "ژباړلیکونه، SponsorBlock، اضافي توکي لکه وړه انځور، پوښۍ او د دوتنې نوم پخوا جلا ګامونه وو. د بدلولو لپاره پر یوې کرښې کلیک وکړئ.",
-				"title": "نور ټول تنظیمات اوس په همدې پاڼه کې دي"
 			},
 			"changeFormat": "بڼه بدله کړئ",
 			"changed": "له {{profile}} څخه بدل شو: {{areas}}. یوازې پر دې ښکته کولو پلي کیږي.",
@@ -1409,7 +1743,6 @@
 				"sponsorBlock": "SponsorBlock",
 				"subtitles": "ژباړلیکونه"
 			},
-			"rowsHeading": "نور هرڅه",
 			"save": {
 				"action": "پروفایل خوندي کول",
 				"description": "دا تنظیمات د پروفایل په توګه خوندي کوي چې بل ځل یې غوره کولی شئ. ستاسو د چټک ډاونلوډ پروفایل ورته پاتې کیږي.",
@@ -1462,17 +1795,21 @@
 		"steps": {
 			"confirm": "تایید کړه",
 			"folder": "خوندي کړه",
+			"formatAndQuality": "فارمیټ او کیفیت",
 			"formats": "بڼه",
+			"options": "SponsorBlock او محصول",
 			"output": "محصول",
 			"playlistItems": "د غږولو لړليک",
 			"playlistItemsGeneric": "ویډیوګانې",
 			"playlistPresets": "کیفیت",
 			"playlistProfiles": "پروفایلونه",
 			"review": "بیاکتنه",
+			"saveAndQueue": "خوندي کول او قطار",
 			"sponsorblock": "SponsorBlock",
 			"subtitles": "ژباړلیکونه",
 			"url": "URL"
 		},
+		"stepsNav": "د ډاونلوډ ګامونه",
 		"subtitles": {
 			"autoAssNote": "اتوماتیک کیپشنونه به د ASS پر ځای SRT بڼه کې خوندي شي — دوی تل د YouTube د رولینګ کیو تکرار پاکیږي، کوم چې زموږ ASS کنورتر لا نه شي تقلید کولی.",
 			"autoBadge": "اتوماتیک",
@@ -1496,9 +1833,21 @@
 			"sectionAuto": "اتوماتیک جوړ شوی",
 			"sectionManual": "لاسي"
 		},
+		"summary": {
+			"estimated": "اټکل شوی",
+			"extras": "اضافي",
+			"format": "فارمیټ",
+			"label": "دا ډاونلوډ به څه وکړي",
+			"notSet": "نه دی ټاکل شوی",
+			"savingTo": "خوندي کیږي په",
+			"sponsorBlock": "SponsorBlock",
+			"subtitles": "فرعي سرلیکونه",
+			"unknownSize": "نه پوهیږم",
+			"untitled": "تر اوسه نه دی پلټل شوی"
+		},
 		"tabsNavAria": "د ښکته کولو پروفایل ناوېګیشن",
+		"title": "انټرایکټیو ډاونلوډ",
 		"url": {
-			"advanced": "پرمختللي",
 			"autoRemoveCompleted": {
 				"description": "د بشپړېدو څو ثانیې وروسته ډاونلوډ د ډاونلوډونو له لېست څخه لرې کوي. فایلونه ستاسو په فولډر کې پاتې کېږي؛ ناکام او لغوه شوي ډاونلوډونه په لېست کې پاتې کېږي.",
 				"label": "بشپړ شوي ډاونلوډونه په اتوماتيک ډول لرې کړئ"
@@ -1508,8 +1857,6 @@
 				"label": "ناکام ډاونلوډونه بیا هڅه کړئ",
 				"unit": "ځله"
 			},
-			"bulkButton": "ډېر URLونه",
-			"bulkTooltip": "څو URLونه زیات او کتار ته یې واچوئ.",
 			"clearAria": "URL پاکول",
 			"clipboard": {
 				"autofilledLink": "لینک له کلېپبورډه زیات شو",
@@ -1519,10 +1866,8 @@
 				},
 				"noLink": "په کلیپبورډ کې لینک نشته",
 				"readFailed": "کلیپبورډ ونه لوستل شو — لینک پر ځای یې په ساحه کې ونښلوئ",
-				"replacedLink": "په کاپي شوي لینک بدل شو",
 				"toggle": "کلیپبورډ وګورئ",
-				"toggleDescription": "کله چې تاسو یو YouTube لینک کاپي کړئ، د URL ساحه اتوماتیک ډکه کړئ.",
-				"undo": "بېرته راګرځول"
+				"toggleDescription": "کله چې تاسو یو YouTube لینک کاپي کړئ، د URL ساحه اتوماتیک ډکه کړئ."
 			},
 			"closeToTray": {
 				"toggle": "د تړولو پر وخت ټرې ته پټ کړه",
@@ -1547,7 +1892,6 @@
 				"clear": "پاکول",
 				"enabledButNoBrowser": "د کوکیزو کارولو لپاره یو براوزر غوره کړئ",
 				"enabledButNoFile": "د کوکیزو کارولو لپاره یو فایل غوره کړئ",
-				"exploreDescription": "یوازې هغه وخت د سپړنې ننوتل کاروي چې ښکته کول ورته اړتیا ولري.",
 				"exploreDisabled": "د سپړنې ټب بند دی، نو ښکته کول ستاسو د سپړنې ننوتل نه کاروي. لاندې د سپړنې په برخه کې یې چالان کړئ.",
 				"extensionChrome": "cookies.txt ځایی ترلاسه کړئ (Chrome)",
 				"extensionFirefox": "cookies.txt (Firefox)",
@@ -1555,14 +1899,66 @@
 				"helpLink": "کوکیز څنګه صادر کړم؟",
 				"openExplore": "سپړنه پرانیزئ",
 				"placeholder": "هیڅ فایل غوره نه دی شوی",
+				"profileHelp": "د براوزر لپاره چې لیست شوی نه دی، لکه Floorp، Helium یا Falkon، هغه یو وټاکئ چې دا پرې جوړ شوی (Firefox یا Chromium) او د هغې پروفایل فولډر غوره کړئ. که تاسو فولډر نه وینئ، د فولډر ډیالوګ کې یې لاره ټایپ کړئ.",
+				"profileHiddenLinux": "د پروفایل فولډرونه پټ دي: د ښودلو لپاره د فولډر ډیالوګ کې Ctrl+H فشار ورکړئ.",
+				"profileLabel": "د پروفایل فولډر (اختیاري)",
+				"profilePlaceholder": "د براوزر ډیفالټ پروفایل",
 				"recommended": "وړاندیز شوی",
 				"risk": "خطر: cookies.txt د هغه براوزر هر ننوتلی سیشن لري — دا خصوصي وساتئ.",
+				"signInStoppedWorking": "{{site}} ستاسو د ننوتلو سره کار بند کړ",
+				"signInStoppedWorkingDetail": "له {{site}} څخه ډاونلوډونه اوس له ننوتلو پرته چلیږي. په <explore>سپړنه</explore> کې بیا {{site}} ته ننوځئ، او Creelbox به یې وکاروي.",
 				"sourceBrowser": "براوزر",
 				"sourceExplore": "د سپړنې ننوتل",
 				"sourceFile": "فایل",
 				"sourceLabel": "د کوکیزو سرچینه",
 				"sourceOff": "بند",
-				"toggleDescription": "د هغو ویډیوګانو سره مرسته کوي چې ستاسو خپل اکاونټ یې لیدلی شي، لکه ستاسو شخصي ویډیوګانې."
+				"toggleDescription": "د هغو ویډیوګانو سره مرسته کوي چې ستاسو خپل اکاونټ یې لیدلی شي، لکه ستاسو شخصي ویډیوګانې.",
+				"useSignInAgain": "زما ننوتل بیا وکاروئ"
+			},
+			"deck": {
+				"allProfiles": "ټول {{count}} پروفایلونه او دودیز",
+				"autoDownloadHint": "یو لینک چې تاسو کاپي کوئ سمدلاسه د {{profileName}} سره پیل کیږي",
+				"autoDownloadTitle": "کاپي شوي لینکونه په اتومات ډول ډاونلوډ کړئ",
+				"batchPlaceholder": "ډیری URLs پیسټ کړئ (په هر کرښه کې یو) — Creelbox په اتوماتيک ډول نقلونه لرې کوي...",
+				"batchPull_one": "{{count}} URL راوباسئ",
+				"batchPull_other": "{{count}} URLs راوباسئ",
+				"batchReady_one": "{{count}} URL چمتو دی",
+				"batchReady_other": "{{count}} URLs چمتو دي",
+				"batchRemove": "{{url}} لرې کړئ",
+				"batchScope": "فعال پروفایل په هر توکي پلي کوي",
+				"clipboardDismiss": "رد کړئ",
+				"clipboardTitle": "لینک په کلپ بورډ کې",
+				"clipboardUse": "لینک وکاروئ",
+				"dedupe_one": "{{count}} نقل پاک شو",
+				"dedupe_other": "{{count}} نقلونه پاک شول",
+				"headingAccent": "دا په پاکه توګه راوباسئ.",
+				"headingLead": "یو لینک پریږدئ،",
+				"modeBatch": "بیچ پیسټ",
+				"modeLabel": "یو لینک یا لیست",
+				"modeSmart": "سمارټ URL",
+				"output": "محصول",
+				"peekEntries_one": "{{count}} توکی",
+				"peekEntries_other": "{{count}} توکي",
+				"peekFailed": "دا لینک نشو لوستلی. لاندې تڼۍ لاهم کار کوي.",
+				"peekLooking": "لینک لوستل کیږي...",
+				"peekPickTracks": "ټریکونه وټاکئ",
+				"peekSizeApprox": "~{{size}} اټکل",
+				"peekWillPull": "به راوباسي: {{what}}",
+				"pinnedDockCount": "{{used}} / {{total}} پین شوي",
+				"pinnedDockMeta": "د بیا ترتیبولو لپاره کارتونه دلته کش کړئ • لاندې په هر پروفایل کې پین کلیک وکړئ",
+				"pinnedDockTitle": "د URL چټک پروفایلونه — 1-کلیک سویچ",
+				"placeholder": "هر URL پیسټ کړئ — یا ډیری لینکونه (په هر کرښه کې یو)...",
+				"pullsClear": "بشپړ شوي پاک کړئ",
+				"pullsMore_one": "{{count}} نور په ډاونلوډونو کې",
+				"pullsMore_other": "{{count}} نور په ډاونلوډونو کې",
+				"pullsOpen": "ډاونلوډونه خلاص کړئ",
+				"pullsTitle": "فعال او وروستي ډاونلوډونه",
+				"quickProfiles": "چټک پروفایلونه — 1-کلیک سویچ",
+				"ready": "YouTube او 2,000+ سایټونه چمتو دي",
+				"smartDisabledHint": "بیچ موډ فعال پاتې کیږي پداسې حال کې چې په بکس کې ډیری لینکونه وي.",
+				"subtitle": "یوه ویډیو، پلی لیست، یا ډیری URLs پیسټ کړئ — Creelbox په اتوماتيک ډول تطبیق کیږي.",
+				"switchProfile": "پروفایل بدل کړئ",
+				"title": "د URL سټریم ډیک"
 			},
 			"downloadConnections": {
 				"description": "د ویډیو څو برخې په یو وخت کې راښکته کوي او لوی ډاونلوډونه ګړندي کوي. لوړ ارزښتونه دا چانس زیاتوي چې سایټ مو محدود کړي.",
@@ -1607,8 +2003,6 @@
 				"globalLabel": "نړیوال هاټ کی",
 				"recording": "کیليونه کېکاږئ…",
 				"reset": "ډیفالټ ته بیرته شئ",
-				"sectionDescription": "هر کاپي شوی لینک له هرې اپلیکیشن څخه ډاونلوډ کړئ، پرته له دې چې Creelbox پرانیزئ.",
-				"sectionTitle": "نړیوال هاټ کی",
 				"test": "ازمویل",
 				"toggle": "نړیوال هاټ کي فعاله کړئ",
 				"toggleDescriptionDetail": "په هر اپ کې د ویډیو لینک کاپي کړئ او شارټ کټ ټک کړئ: Creelbox یې ستاسو له فعال پروفایل سره، پرته له دې چې کړکۍ بدلې شي، قطار ته اچوي. په پلې‌لېست کې د ویډیو لینک یوازې همدا ویډیو ډاونلوډوي."
@@ -1624,9 +2018,7 @@
 				"label": "د ډاونلوډ سرعت حد",
 				"off": "بند"
 			},
-			"mascotBusy": "شاتهپرده ډاونلوډ کیږي… زه کولی شم له ډیرو کارونو سره معامله وکړم 😎",
 			"mascotCollection": "چټک ډاونلوډ بار شوي توکي د {{profileName}} سره کتار ته اچوي. تعاملي ډاونلوډ تاسو ته اجازه درکوي چې لومړی توکي وګورئ یا وټاکئ.",
-			"mascotIdle": "لینک واچوئ او Creelbox پرېږدئ چې یې راکښته کړي ✨",
 			"mascotSingle": "چټک ډاونلوډ د {{profileName}} سره یو ډاونلوډ پیلوي. د یو ځل بدلونونو لپاره تعاملي ډاونلوډ وکاروئ.",
 			"mascotVideoInList": "دا لینک یوه ویډیو او هغه لیست چې پکې ده نوموي: یوازې ویډیو ډاونلوډ کړئ، که لیست.",
 			"nativeAudioPreference": {
@@ -1664,11 +2056,9 @@
 				}
 			},
 			"openedLink": {
-				"added": "لینک په Creelbox کې پرانیستل شو",
-				"replaced": "په Creelbox کې له پرانیستل شوي لینک سره بدل شو"
+				"added": "لینک په Creelbox کې پرانیستل شو"
 			},
 			"pasteLink": "لینک ونښلوئ",
-			"placeholder": "https://www.youtube.com/watch?v=...",
 			"playlistProbeLimit": {
 				"current": "اوسنی حد: {{count}} توکي",
 				"custom": "دودیز…",
@@ -1705,11 +2095,16 @@
 				"to": "تر"
 			},
 			"profile": {
+				"active": "فعال",
 				"activeLabel": "فعال پروفایل",
+				"activeUnpinned": "فعال: {{profileName}} (پین شوی نه دی)",
 				"badgeBuiltIn": "دننه جوړ",
 				"badgeCustom": "دودیز",
 				"badgeDisabled": "پټ",
+				"badgeGlobal": "ګلوبل",
 				"badgeModified": "بدل شوی",
+				"badgeOff": "بند",
+				"badgeOn": "آن",
 				"builtinName": {
 					"audio-only": "یوازې غږ",
 					"balanced": "متوازن 720p",
@@ -1725,7 +2120,16 @@
 					"small-file": "کوچنی فایل 480p",
 					"subtitles-only": "یوازې ژباړلیکونه"
 				},
+				"capabilityOverride": "اووررایډ",
+				"capabilitySponsorBlock": "SB",
+				"capabilitySubtitles": "+فرعي سرلیکونه",
 				"changeGlobalDestination": "عمومي موخه بدله کړئ",
+				"chooseFolder": "بل فولډر وټاکئ...",
+				"custom": "دودیز",
+				"density": {
+					"grid": "د گرډ لید",
+					"list": "کمپیکٹ لیست"
+				},
 				"destinationDetail": {
 					"global": "عمومي موخه کاروي",
 					"globalSubfolder": "عمومي موخه + د پروفایل فرعي فولډر کاروي",
@@ -1736,12 +2140,26 @@
 				"destinationFallback": "موخه",
 				"edit": "سمول",
 				"editActive": "فعال پروفایل سمول",
-				"enableHint": "پټ پروفایلونه دلته پاتې کېږي خو له هر غوره کوونکي څخه ورکېږي.",
+				"emptySlotHint": "لاندې پین کړئ",
+				"emptySlotTitle": "سلاټ #{{index}}",
 				"enableToggleAria": "پروفایل په غوره کوونکو کې وښایاست: {{profileName}}",
+				"filter": {
+					"all": "ټول",
+					"audio": "آډیو او فرعي سرلیکونه",
+					"custom": "دودیز",
+					"hidden": "پټ",
+					"pinned": "URL ته پین شوی",
+					"video": "ویډیو"
+				},
+				"hidden": "پټ",
+				"hiddenToggle": "پټ",
 				"lastEnabledHint": "لږ تر لږه یو پروفایل شتون ولرئ.",
+				"libraryEmpty": "هیڅ پروفایل له دې سره سمون نه خوري.",
+				"libraryEmptyClear": "لټون او فلټر پاک کړئ",
 				"manageProfiles": "پروفایلونه اداره کړئ",
 				"menuDescription": "د چټک ډاونلوډ، ګڼو URLونو او پلی‌لیستونو لپاره فعال پروفایل بدل کړئ.",
 				"menuTitle": "پروفایل بدل کړئ",
+				"modified": "بدل شوی",
 				"movableProfile": "د حرکت وړ پروفایل",
 				"moveCancelled": "خوځول لغوه شول. {{profileName}} د {{count}} څخه په {{position}} موقعیت کې پاتې کېږي.",
 				"moveDropped": "{{profileName}} د {{count}} څخه په {{position}} موقعیت کې پرېښودل شو.",
@@ -1751,14 +2169,25 @@
 				"movePickedUp": "{{profileName}} پورته شو. دا د {{count}} څخه په {{position}} موقعیت کې دی.",
 				"newProfile": "نوی پروفایل",
 				"outputMissing": "دا پروفایل داسې پوښۍ ته خوندي کوي چې نه ده ټاکل شوې. په پروفایل کې یوه پوښۍ وټاکئ، یا یې بېرته اصلي ته راولئ.",
-				"panelDescription": "د بیا کارولو وړ د ډاونلوډ امستنې جوړې، غوره، سمې یا لرې کړئ.",
 				"panelTitle": "د ډاونلوډ پروفایلونه",
+				"pinAria": "{{profileName}} د URL سکرین ته پین کړئ",
+				"pinnedFull": "د URL سکرین په یو وخت کې {{count}} ښیې. نور پین کړئ او دوی به د خالي سلاټ انتظار وکړي.",
+				"previewOnUrl": "د URL سکرین کې مخکتنه",
 				"remove": "لرې کول",
-				"reorderHint": "د خوځولو لپاره پروفایل راکاږئ. د پروفایل ټول غوره کوونکي دا ترتیب تعقیبوي.",
 				"reset": "بیا تنظیمول",
+				"resetOrder": "ترتیب بیا تنظیم کړئ",
 				"savesTo": "خوندي کیږي په",
+				"searchLabel": "پروفایلونه لټون کړئ",
+				"searchPlaceholder": "پروفایلونه، 4K، H.264 لټون کړئ...",
+				"selected": "ټاکل شوی",
 				"switchAria": "د ډاونلوډ پروفایل بدل کړئ: {{profileName}}",
-				"switchTitle": "د ډاونلوډ پروفایل بدل کړئ"
+				"switchTitle": "د ډاونلوډ پروفایل بدل کړئ",
+				"unpinAria": "{{profileName}} د URL سکرین څخه انپین کړئ",
+				"urlSlot": "URL #{{index}}",
+				"use": "وکاروئ",
+				"useGlobalFolder": "ګلوبل فولډر وکاروئ",
+				"visible": "ښکاره",
+				"visibleBadge": "{{visible}} ښکاره • {{pinned}} URL ته پین شوی"
 			},
 			"proxy": {
 				"clear": "پاکول",
@@ -1776,26 +2205,6 @@
 			"reports": {
 				"toggle": "ناپیژندلی هارټ بیټ او د تنظیم راپورونه واستوئ",
 				"toggleDescription": "هیڅ تعقیب نشته. په ورځ کې یو ځل، یو ناپیژندلی هارټ بیټ د اپ نسخه، د نصب چینل، OS، ژبه، هېواد او تقریباً دا چې Creelbox څومره وخت مخکې نصب شوی لیږي، ترڅو موږ فعال او نوي کاروونکي وشمېرو. کله چې Creelbox خپل د ډاونلوډ انجن یا د رسنۍ وسایل تنظیموي یا تازه کوي، دا هم راپور ورکوي چې ایا بریالی شو او تقریباً څومره وخت یې ونیو. هیڅ ID، URL، د ویډیو سرلیک یا د فایل نوم نشته."
-			},
-			"settings": {
-				"behaviorDescription": "عمومی سلوک چې د پروفایل له لارې رابېشتلي ډاونلوډ هم اغېزمن کوي.",
-				"behaviorHeading": "د ښوتنې (ډاونلوډ) چلند",
-				"inputHeading": "ورودی"
-			},
-			"style": {
-				"aurora": {
-					"description": "د خوځېدونکي اسمان پر سر د شیشې پټې. د ګرافیک چټکتیا ته اړتیا لري.",
-					"label": "اورورا"
-				},
-				"minimal": {
-					"description": "جامد او آرامې سطحې. په هر کمپیوټر کې سپک چلېږي.",
-					"label": "ساده"
-				},
-				"modeDescription": "دواړه ډولونه رڼا او تیاره حالت لري.",
-				"modeLabel": "ډول",
-				"panelDescription": "Creelbox څنګه ښکاري. رڼا او تیاره حالت د ښکتنۍ پټې په برخه کې بدل کړئ.",
-				"panelTitle": "بڼه",
-				"unavailableNotice": "{{style}} ته د ګرافیک چټکتیا اړینه ده، چې همدا اوس شتون نلري، نو Creelbox {{fallback}} ښیي."
 			},
 			"tabs": {
 				"profiles": "پروفایلونه",

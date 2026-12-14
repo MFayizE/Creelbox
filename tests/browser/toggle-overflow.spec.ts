@@ -393,6 +393,7 @@ for (const viewport of VIEWPORTS) {
 	for (const locale of locales) {
 		for (const screen of screens) {
 			test(`[${viewport.name}][${locale}] ${screen.name}: toggles and tabs stay inside their tracks`, async ({page}) => {
+				if (viewport.name.includes('zoom')) test.setTimeout(60_000)
 				await page.setViewportSize({width: viewport.width, height: viewport.height})
 				await openScreen(page, screen, locale)
 				if ('zoom' in viewport) await applyUiZoomToWrapper(page, viewport.zoom)

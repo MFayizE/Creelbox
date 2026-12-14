@@ -11,21 +11,37 @@ msgctxt "about.button"
 msgid "About"
 msgstr "Dastur haqida"
 
+msgctxt "about.forkNotice"
+msgid "Built on a GPLv3 project by Antonio Orionus. Independent of it, and not endorsed by its author."
+msgstr "Antonio Orionus yaratgan GPLv3 loyihasi asosida qurilgan. Undan mustaqil va uning muallifi tomonidan ma'qullanmagan."
+
 msgctxt "about.githubLink"
 msgid "GitHub"
 msgstr "GitHub"
 
+msgctxt "about.headlineSubtitle"
+msgid "Downloader with a browser built in"
+msgstr "Ichki brauzerga ega yuklab oluvchi"
+
 msgctxt "about.licenseLine"
-msgid "GPLv3 · by Antonio Orionus"
-msgstr "GPLv3 · muallif: Antonio Orionus"
+msgid "GPLv3 · by Mohamed Fayis Elayodath"
+msgstr "GPLv3 · muallif: Mohamed Fayis Elayodath"
+
+msgctxt "about.meta"
+msgid "Version {{version}} • Free & Open Source • Windows, macOS & Linux"
+msgstr "Versiya {{version}} • Bepul va ochiq manbali • Windows, macOS va Linux"
 
 msgctxt "about.openTitle"
 msgid "About Creelbox"
 msgstr "Creelbox haqida"
 
+msgctxt "about.reportIssue"
+msgid "Report an issue"
+msgstr "Muammo haqida xabar berish"
+
 msgctxt "about.tagline"
-msgid "Fast, friendly downloader for YouTube and 2000+ other sites."
-msgstr "YouTube va 2000+ boshqa saytlar uchun tez va qulay yuklab oluvchi."
+msgid "Paste a link, or browse to it. YouTube and 2000+ other sites."
+msgstr "Havolani joylang yoki saytni ko'zdan kechiring. YouTube va 2000+ boshqa saytlar."
 
 msgctxt "about.thirdPartyNotices"
 msgid "View third-party notices"
@@ -70,14 +86,6 @@ msgstr "Jurnallar"
 msgctxt "app.saveDiagnostics"
 msgid "Save diagnostics file"
 msgstr "Diagnostika faylini saqlash"
-
-msgctxt "app.saveDiagnosticsDescription"
-msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
-msgstr "Jurnallar va ilova ma'lumotlarini Yuklanmalar jildidagi bitta faylga to'playdi, uni GitHub issue'ga biriktirish mumkin. Foydalanuvchi jildingiz nomi olib tashlanadi; video havolalari va sarlavhalari qoladi."
-
-msgctxt "app.styleHint"
-msgid "New: choose Aurora or Minimal here"
-msgstr "Yangi: bu yerda Aurora yoki Minimalistik uslubini tanlang"
 
 msgctxt "app.theme"
 msgid "Theme"
@@ -177,38 +185,6 @@ msgctxt "dialogs.rendererCrashed.reload"
 msgid "Reload"
 msgstr "Yangilash"
 
-msgctxt "donate.copied"
-msgid "Copied!"
-msgstr "Nusxalandi!"
-
-msgctxt "donate.copyAddress"
-msgid "Copy address"
-msgstr "Manzilni nusxalash"
-
-msgctxt "donate.description"
-msgid "Creelbox is free and open-source, with no ads or paid tier. Donations are optional and buy no influence over the roadmap."
-msgstr "Creelbox bepul va ochiq manbali, reklamasiz va pullik tarifsiz. Xayriya ixtiyoriy bo'lib, yo'l xaritasiga hech qanday ta'sir bermaydi."
-
-msgctxt "donate.footerLabel"
-msgid "Donate"
-msgstr "Xayriya"
-
-msgctxt "donate.footerTooltip"
-msgid "Support Creelbox"
-msgstr "Creelbox ni qo'llab-quvvatlang"
-
-msgctxt "donate.qrAlt"
-msgid "{{coin}} donation address QR code"
-msgstr "{{coin}} xayriya manzili QR kodi"
-
-msgctxt "donate.title"
-msgid "Support Creelbox"
-msgstr "Creelbox ni qo'llab-quvvatlang"
-
-msgctxt "donate.warning"
-msgid "Crypto payments are irreversible. Send only on the network shown, and compare the whole address."
-msgstr "Kripto to'lovlarni qaytarib bo'lmaydi. Faqat ko'rsatilgan tarmoq orqali yuboring va manzilni to'liq solishtiring."
-
 msgctxt "errors.noSubtitlesIn"
 msgid "This video has no subtitles in {{languages}}."
 msgstr "Bu videoda {{languages}} tillarida subtitr yo'q."
@@ -244,6 +220,10 @@ msgstr "Sayt bu ulanishdan keladigan so'rovlarni bloklayapti. Keyinroq qayta uri
 msgctxt "errors.ytdlp.loginRequired"
 msgid "This video needs a signed-in account."
 msgstr "Bu video uchun tizimga kirgan hisob kerak."
+
+msgctxt "errors.ytdlp.mediaUrlRefused"
+msgid "The site refused the media link after reading the page, which usually means the link expired or the extractor is out of date. Retry to fetch a fresh one; if it keeps failing, update yt-dlp in Settings."
+msgstr "Sahifani o'qigandan so'ng sayt media havolasini rad etdi, bu odatda havola muddati tugaganini yoki ekstraktor eskirganini anglatadi. Yangisini olish uchun qayta urining; agar yana ishlamasa, Sozlamalarda yt-dlp ni yangilang."
 
 msgctxt "errors.ytdlp.missingDependency"
 msgid "Creelbox could not find FFmpeg or FFprobe. Run setup again or set an FFmpeg location, then retry the download."
@@ -313,6 +293,50 @@ msgctxt "explore.error.retry"
 msgid "Retry"
 msgstr "Qayta urinish"
 
+msgctxt "explore.home.body"
+msgid "Browse ad-free inside Creelbox. Right-click any video, playlist or Short to pull it with your active profile."
+msgstr "Creelbox ichida reklamasiz ko'ring. Istalgan video, pleylist yoki Short ustiga sichqonchaning o'ng tugmasini bosib, faol profilingiz bilan yuklab oling."
+
+msgctxt "explore.home.dial.archive"
+msgid "Films, concerts and talks"
+msgstr "Filmlar, konsertlar va ma'ruzalar"
+
+msgctxt "explore.home.dial.bandcamp"
+msgid "Full albums and FLAC"
+msgstr "To'liq albomlar va FLAC"
+
+msgctxt "explore.home.dial.dailymotion"
+msgid "HD broadcast streams"
+msgstr "HD translyatsiya oqimlari"
+
+msgctxt "explore.home.dial.reddit"
+msgid "Video with its audio merged"
+msgstr "Audiosi birlashtirilgan video"
+
+msgctxt "explore.home.dial.soundcloud"
+msgid "Sets, mixes and lossless"
+msgstr "Setlar, mikslar va yo'qotishsiz audio"
+
+msgctxt "explore.home.dial.twitch"
+msgid "Past broadcasts and clips"
+msgstr "O'tgan translyatsiyalar va kliplar"
+
+msgctxt "explore.home.dial.vimeo"
+msgid "4K ProRes and cinema"
+msgstr "4K ProRes va kino"
+
+msgctxt "explore.home.dial.youtube"
+msgid "Videos, Shorts and mixes"
+msgstr "Videolar, Shortlar va mikslar"
+
+msgctxt "explore.home.titleAccent"
+msgid "2,000+ supported sites"
+msgstr "2 000+ qo'llab-quvvatlanadigan saytlar"
+
+msgctxt "explore.home.titleLead"
+msgid "Explore"
+msgstr "Kashfiyot"
+
 msgctxt "explore.linkCallout.body"
 msgid "Right-click any video, playlist or channel link on the page to download it with your active profile, pick another profile, or open the step-by-step flow."
 msgstr "Sahifadagi istalgan video, pleylist yoki kanal havolasini sichqonchaning o‘ng tugmasi bilan bosing: faol profil bilan yuklab oling, boshqa profilni tanlang yoki Interaktiv yuklab olishni oching."
@@ -344,6 +368,10 @@ msgstr "Yuklangan videolarni fonda yuklab olish"
 msgctxt "explore.linkMenu.background.watchLater"
 msgid "Download Watch later in the background"
 msgstr "«Keyinroq ko'rish»ni fonda yuklab olish"
+
+msgctxt "explore.linkMenu.chooseFromList"
+msgid "Choose what to download…"
+msgstr "Nimani yuklab olishni tanlang…"
 
 msgctxt "explore.linkMenu.copyLink"
 msgid "Copy link"
@@ -437,10 +465,6 @@ msgctxt "explore.nudge.useExplore"
 msgid "Use Explore sign-in"
 msgstr "Kashfiyot orqali kirishdan foydalanish"
 
-msgctxt "explore.settings.description"
-msgid "Browse YouTube or any other site inside Creelbox, and sign in for videos that need an account."
-msgstr "YouTube yoki boshqa istalgan saytni Creelbox ichida ko'ring va hisob talab qiladigan videolar uchun kiring."
-
 msgctxt "explore.settings.idleUnload"
 msgid "Free memory while away"
 msgstr "Faol bo'lmaganda xotirani bo'shatish"
@@ -485,13 +509,87 @@ msgctxt "explore.settings.signOutDescription"
 msgid "Clears your sign-ins and browsing data in Explore, on every site."
 msgstr "Kashfiyotdagi kirishlaringiz va ko'rish ma'lumotlarini barcha saytlar bo'yicha tozalaydi."
 
-msgctxt "explore.settings.title"
-msgid "Explore"
-msgstr "Kashfiyot"
+msgctxt "explore.sniffer.activeProfile"
+msgid "Active profile"
+msgstr "Faol profil"
+
+#. Plural form "one" for uz: used for counts like 1.
+msgctxt "explore.sniffer.detected_one"
+msgid "{{count}} detected"
+msgstr "{{count}} ta aniqlandi"
+
+#. Plural form "other" for uz: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.sniffer.detected_other"
+msgid "{{count}} detected"
+msgstr "{{count}} ta aniqlandi"
+
+msgctxt "explore.sniffer.empty"
+msgid "Nothing playable found on this page."
+msgstr "Bu sahifada ijro etiladigan hech narsa topilmadi."
+
+msgctxt "explore.sniffer.failed"
+msgid "Could not read this page."
+msgstr "Bu sahifani o'qib bo'lmadi."
+
+#. Plural form "one" for uz: used for counts like 1.
+msgctxt "explore.sniffer.found_one"
+msgid "{{count}} playable stream on this page"
+msgstr "Bu sahifada {{count}} ta ijro etiladigan oqim"
+
+#. Plural form "other" for uz: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.sniffer.found_other"
+msgid "{{count}} playable streams on this page"
+msgstr "Bu sahifada {{count}} ta ijro etiladigan oqim"
+
+msgctxt "explore.sniffer.open"
+msgid "Streams on this page"
+msgstr "Bu sahifadagi oqimlar"
+
+msgctxt "explore.sniffer.pickSome"
+msgid "Pick a stream above"
+msgstr "Yuqoridan oqimni tanlang"
+
+msgctxt "explore.sniffer.pullOne"
+msgid "Download {{title}}"
+msgstr "{{title}} ni yuklab olish"
+
+#. Plural form "one" for uz: used for counts like 1.
+msgctxt "explore.sniffer.pullSelected_one"
+msgid "Download {{count}} selected"
+msgstr "Tanlangan {{count}} tasini yuklab olish"
+
+#. Plural form "other" for uz: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.sniffer.pullSelected_other"
+msgid "Download {{count}} selected"
+msgstr "Tanlangan {{count}} tasini yuklab olish"
+
+msgctxt "explore.sniffer.reading"
+msgid "Reading the page…"
+msgstr "Sahifa o'qilmoqda…"
+
+msgctxt "explore.sniffer.title"
+msgid "Detected on page"
+msgstr "Sahifada aniqlangan"
 
 msgctxt "explore.tabLabel"
 msgid "Explore"
 msgstr "Kashfiyot"
+
+msgctxt "explore.tabs.aria"
+msgid "Open pages"
+msgstr "Ochiq sahifalar"
+
+msgctxt "explore.tabs.close"
+msgid "Close this page"
+msgstr "Bu sahifani yopish"
+
+msgctxt "explore.tabs.open"
+msgid "New page"
+msgstr "Yangi sahifa"
+
+msgctxt "explore.tabs.untitled"
+msgid "New page"
+msgstr "Yangi sahifa"
 
 msgctxt "explore.toolbar.adBlock.accountNote"
 msgid "YouTube may push back on ad blockers for signed-in accounts."
@@ -500,6 +598,16 @@ msgstr "YouTube tizimga kirgan hisoblar uchun reklama blokerlariga qarshilik qil
 msgctxt "explore.toolbar.adBlock.aria"
 msgid "Ad blocker"
 msgstr "Reklama blokeri"
+
+#. Plural form "one" for uz: used for counts like 1.
+msgctxt "explore.toolbar.adBlock.blocked_one"
+msgid "{{count}} request blocked on this page"
+msgstr "Bu sahifada {{count}} ta so'rov bloklandi"
+
+#. Plural form "other" for uz: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.toolbar.adBlock.blocked_other"
+msgid "{{count}} requests blocked on this page"
+msgstr "Bu sahifada {{count}} ta so'rov bloklandi"
 
 msgctxt "explore.toolbar.adBlock.off"
 msgid "Ad blocker: off — click to turn on"
@@ -529,6 +637,14 @@ msgctxt "explore.toolbar.aria"
 msgid "Explore browser controls"
 msgstr "Kashfiyot brauzer boshqaruvlari"
 
+msgctxt "explore.toolbar.autoDownload.aria"
+msgid "Auto-download copied links"
+msgstr "Nusxalangan havolalarni avtomatik yuklab olish"
+
+msgctxt "explore.toolbar.autoDownload.hint"
+msgid "Auto-download copied links with {{profileName}}"
+msgstr "Nusxalangan havolalarni {{profileName}} bilan avtomatik yuklab olish"
+
 msgctxt "explore.toolbar.back"
 msgid "Back"
 msgstr "Orqaga"
@@ -545,6 +661,14 @@ msgctxt "explore.toolbar.downloadWithProfile"
 msgid "Download · {{profileName}}"
 msgstr "Yuklab olish · {{profileName}}"
 
+msgctxt "explore.toolbar.focus"
+msgid "Cinema focus"
+msgstr "Kino rejimi"
+
+msgctxt "explore.toolbar.focusExit"
+msgid "Leave cinema focus"
+msgstr "Kino rejimidan chiqish"
+
 msgctxt "explore.toolbar.forward"
 msgid "Forward"
 msgstr "Oldinga"
@@ -558,12 +682,16 @@ msgid "Open a video, playlist, or channel to download it"
 msgstr "Yuklab olish uchun video, pleylist yoki kanalni oching"
 
 msgctxt "explore.toolbar.home"
-msgid "YouTube home"
-msgstr "YouTube bosh sahifasi"
+msgid "Explore home"
+msgstr "Kashfiyot bosh sahifasi"
 
 msgctxt "explore.toolbar.interactiveHint"
 msgid "Interactive Download: choose format, subtitles and more…"
 msgstr "Interaktiv yuklab olish: format, subtitr va boshqalarni tanlang…"
+
+msgctxt "explore.toolbar.mute"
+msgid "Mute this page"
+msgstr "Bu sahifa ovozini o'chirish"
 
 msgctxt "explore.toolbar.refusedHint"
 msgid "Explore can't open that address."
@@ -572,6 +700,18 @@ msgstr "Kashfiyot bu manzilni ocha olmaydi."
 msgctxt "explore.toolbar.reload"
 msgid "Reload"
 msgstr "Qayta yuklash"
+
+msgctxt "explore.toolbar.scheme.insecure"
+msgid "Not encrypted"
+msgstr "Shifrlanmagan"
+
+msgctxt "explore.toolbar.scheme.none"
+msgid "No page loaded"
+msgstr "Sahifa yuklanmagan"
+
+msgctxt "explore.toolbar.scheme.secure"
+msgid "Encrypted connection"
+msgstr "Shifrlangan ulanish"
 
 msgctxt "explore.toolbar.searchTooLong"
 msgid "That search is too long."
@@ -584,6 +724,10 @@ msgstr "Bu video"
 msgctxt "explore.toolbar.thisVideoHint"
 msgid "Download just this video with {{profileName}}"
 msgstr "Faqat shu videoni {{profileName}} bilan yuklab olish"
+
+msgctxt "explore.toolbar.unmute"
+msgid "Unmute this page"
+msgstr "Bu sahifa ovozini yoqish"
 
 msgctxt "explore.toolbar.zoom.hint"
 msgid "Page zoom: {{percent}}%"
@@ -790,6 +934,10 @@ msgstr "Bu jild tizimingiz uchun juda chuqur. Yuklab olish baribir muvaffaqiyats
 msgctxt "notifications.filenameTemplateCannotFit"
 msgid "This video's name can't fit every part of your template, so the default name was used."
 msgstr "Bu videoning nomi shablonningizning har bir qismiga sig'maydi, shuning uchun standart nom ishlatildi."
+
+msgctxt "notifications.folderPickerFailed"
+msgid "Could not open the folder picker."
+msgstr "Jild tanlagichni ochib bo'lmadi."
 
 msgctxt "notifications.folderSelectFailed"
 msgid "Could not open the folder picker."
@@ -1093,6 +1241,10 @@ msgctxt "playlistPresets.videoFormatDesc.mp4"
 msgid "Prefer H.264 video + AAC audio in MP4 when possible"
 msgstr "H.264 + AAC afzal, MP4 konteyner · imkon qadar"
 
+msgctxt "queue.addUrl"
+msgid "Add URL"
+msgstr "URL qo'shish"
+
 msgctxt "queue.artifact.companion"
 msgid "Companion"
 msgstr "Qo‘shimcha fayl"
@@ -1136,8 +1288,8 @@ msgid "Remove each download from the list a few seconds after it finishes. Files
 msgstr "Har bir yuklamani tugagach, bir necha soniyadan so‘ng ro‘yxatdan olib tashlaydi. Fayllar jildingizda qoladi."
 
 msgctxt "queue.autoRemoveCompleted.label"
-msgid "Auto-clear done"
-msgstr "Tugagach avtomatik tozalash"
+msgid "Auto-clear"
+msgstr "Avto-tozalash"
 
 msgctxt "queue.cancelAllTitle"
 msgid "Cancel all active and pending downloads"
@@ -1239,6 +1391,10 @@ msgctxt "queue.empty"
 msgid "Queued downloads will appear here"
 msgstr "Navbatga qo‘shilgan yuklab olishlar shu yerda ko‘rinadi"
 
+msgctxt "queue.emptyDescription"
+msgid "Downloads you start from the URL box, from Explore, or with the global hotkey land here."
+msgstr "URL maydonidan, Kashfiyotdan yoki global tez tugma orqali boshlagan yuklamalaringiz shu yerga tushadi."
+
 msgctxt "queue.filterAll"
 msgid "All"
 msgstr "Hammasi"
@@ -1247,13 +1403,177 @@ msgctxt "queue.filtersLabel"
 msgid "Queue status filters"
 msgstr "Navbat holati filtrlari"
 
+msgctxt "queue.find.allSites"
+msgid "All sites"
+msgstr "Barcha saytlar"
+
+msgctxt "queue.find.clear"
+msgid "Clear"
+msgstr "Tozalash"
+
+msgctxt "queue.find.media.all"
+msgid "All types"
+msgstr "Barcha turlar"
+
+msgctxt "queue.find.media.audio"
+msgid "Audio only"
+msgstr "Faqat audio"
+
+msgctxt "queue.find.media.subtitles"
+msgid "Subtitles"
+msgstr "Subtitrlar"
+
+msgctxt "queue.find.media.video"
+msgid "Video"
+msgstr "Video"
+
+msgctxt "queue.find.mediaLabel"
+msgid "Filter by what it saves"
+msgstr "Saqlanadigan turi bo'yicha filtrlash"
+
+msgctxt "queue.find.noMatches"
+msgid "No downloads match your filters"
+msgstr "Filtrlaringizga mos yuklamalar topilmadi"
+
+msgctxt "queue.find.noMatchesDescription"
+msgid "Try clearing the search or switching back to All."
+msgstr "Qidiruvni tozalab ko'ring yoki Hammasi ga qayting."
+
+msgctxt "queue.find.placeholder"
+msgid "Search title, URL, format…"
+msgstr "Sarlavha, URL, format bo'yicha qidirish…"
+
+msgctxt "queue.find.reset"
+msgid "Reset filters"
+msgstr "Filtrlarni tiklash"
+
+msgctxt "queue.find.siteLabel"
+msgid "Filter by site"
+msgstr "Sayt bo'yicha filtrlash"
+
 msgctxt "queue.globalActionsLabel"
 msgid "All items"
 msgstr "Barcha elementlar"
 
-msgctxt "queue.header"
-msgid "Downloads"
-msgstr "Yuklamalar"
+msgctxt "queue.inspector.added"
+msgid "Added"
+msgstr "Qo'shilgan"
+
+msgctxt "queue.inspector.copied"
+msgid "Copied"
+msgstr "Nusxalandi"
+
+msgctxt "queue.inspector.copyLink"
+msgid "Copy link"
+msgstr "Havolani nusxalash"
+
+msgctxt "queue.inspector.copyLogs"
+msgid "Copy diagnostic log"
+msgstr "Diagnostika jurnalini nusxalash"
+
+msgctxt "queue.inspector.details"
+msgid "Details"
+msgstr "Tafsilotlar"
+
+msgctxt "queue.inspector.emptyDescription"
+msgid "Pick a row to see where it came from, what it is saving and which files it made."
+msgstr "Qayerdan kelganini, nimani saqlayotganini va qaysi fayllarni yaratganini ko'rish uchun qatorni tanlang."
+
+msgctxt "queue.inspector.emptyTitle"
+msgid "Nothing selected"
+msgstr "Hech narsa tanlanmagan"
+
+msgctxt "queue.inspector.errorTitle"
+msgid "Couldn't complete transfer"
+msgstr "Uzatishni yakunlab bo'lmadi"
+
+msgctxt "queue.inspector.files"
+msgid "Files ({{count}})"
+msgstr "Fayllar ({{count}})"
+
+msgctxt "queue.inspector.finished"
+msgid "Finished"
+msgstr "Tugagan"
+
+msgctxt "queue.inspector.format"
+msgid "Format"
+msgstr "Format"
+
+msgctxt "queue.inspector.inspectLogs"
+msgid "Inspect logs"
+msgstr "Jurnallarni ko'rish"
+
+msgctxt "queue.inspector.label"
+msgid "Download details"
+msgstr "Yuklama tafsilotlari"
+
+msgctxt "queue.inspector.logs"
+msgid "Logs"
+msgstr "Jurnallar"
+
+msgctxt "queue.inspector.missing"
+msgid "Missing"
+msgstr "Yo'q"
+
+msgctxt "queue.inspector.noFiles"
+msgid "No files yet."
+msgstr "Hali fayllar yo'q."
+
+msgctxt "queue.inspector.noLogs"
+msgid "Nothing yet. A log covers the run you are in; it is not kept across restarts."
+msgstr "Hali hech narsa yo'q. Jurnal joriy ishga tushirishni qamrab oladi; qayta ishga tushirishlar orasida saqlanmaydi."
+
+msgctxt "queue.inspector.notSet"
+msgid "Not set"
+msgstr "Belgilanmagan"
+
+msgctxt "queue.inspector.off"
+msgid "Off"
+msgstr "O'chiq"
+
+msgctxt "queue.inspector.openFolder"
+msgid "Open"
+msgstr "Ochish"
+
+msgctxt "queue.inspector.progress"
+msgid "Progress"
+msgstr "Jarayon"
+
+msgctxt "queue.inspector.remove"
+msgid "Remove"
+msgstr "Olib tashlash"
+
+msgctxt "queue.inspector.retryNow"
+msgid "Retry Now"
+msgstr "Hozir qayta urinish"
+
+msgctxt "queue.inspector.savingTo"
+msgid "Saving to"
+msgstr "Saqlash joyi"
+
+msgctxt "queue.inspector.source"
+msgid "Source"
+msgstr "Manba"
+
+msgctxt "queue.inspector.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "queue.inspector.state"
+msgid "State"
+msgstr "Holat"
+
+msgctxt "queue.inspector.subtitles"
+msgid "Subtitles"
+msgstr "Subtitrlar"
+
+msgctxt "queue.inspector.unknown"
+msgid "Unknown"
+msgstr "Noma'lum"
+
+msgctxt "queue.inspectorToggle"
+msgid "Show or hide the details panel"
+msgstr "Tafsilotlar panelini ko'rsatish yoki yashirish"
 
 msgctxt "queue.item.audioKept"
 msgid "Sound not removed"
@@ -1275,6 +1595,10 @@ msgctxt "queue.item.openDestinationFolder"
 msgid "Open destination folder"
 msgstr "Manzil papkasini ochish"
 
+msgctxt "queue.item.openDestinationFolderShort"
+msgid "Reveal"
+msgstr "Ko'rsatish"
+
 msgctxt "queue.item.pause"
 msgid "Pause"
 msgstr "To'xtatish"
@@ -1286,6 +1610,10 @@ msgstr "Faqat kutilayotganlar"
 msgctxt "queue.item.pullNow"
 msgid "Pull now — skip the queue"
 msgstr "Hozir yuklab olish — navbatni o‘tkazish"
+
+msgctxt "queue.item.pullNowShort"
+msgid "Prioritize"
+msgstr "Birinchi navbatga"
 
 msgctxt "queue.item.qualityLimited"
 msgid "Limited to {{height}}p"
@@ -1367,6 +1695,10 @@ msgctxt "queue.item.waitingHint"
 msgid "{{site}} is rate-limiting this connection. Creelbox fetches this link's details after {{time}}, so the limit can clear."
 msgstr "{{site}} bu ulanishdagi so'rovlarni cheklayapti. Cheklov o'tib ketishi uchun Creelbox bu havolaning tafsilotlarini {{time}} dan keyin oladi."
 
+msgctxt "queue.item.waitingHintDownload"
+msgid "{{site}} is rate-limiting this connection. Creelbox starts no download from {{site}} before {{time}}, so the limit can clear."
+msgstr "{{site}} bu ulanishni cheklayapti. Cheklov o'tib ketishi uchun Creelbox {{site}} dan {{time}} gacha yuklab olishni boshlamaydi."
+
 msgctxt "queue.listOffer.dismiss"
 msgid "Dismiss"
 msgstr "Yopish"
@@ -1423,6 +1755,10 @@ msgctxt "queue.listOffer.hint"
 msgid "Adds the list as its own row. This video is left out."
 msgstr "Ro'yxatni alohida qator sifatida qo'shadi. Bu video qoldiriladi."
 
+msgctxt "queue.pauseAll"
+msgid "Pause All"
+msgstr "Hammasini pauza qilish"
+
 msgctxt "queue.pauseAllTitle"
 msgid "Pause every active download and stop new ones from starting"
 msgstr "Barcha faol yuklamalarni to'xtatib turish"
@@ -1430,6 +1766,38 @@ msgstr "Barcha faol yuklamalarni to'xtatib turish"
 msgctxt "queue.pausedBanner"
 msgid "The queue is paused — waiting items won't start until you resume it"
 msgstr "Navbat pauzada — kutayotgan yuklamalar navbat davom ettirilmaguncha boshlanmaydi"
+
+msgctxt "queue.quickAdd.cancel"
+msgid "Cancel"
+msgstr "Bekor qilish"
+
+msgctxt "queue.quickAdd.confirm"
+msgid "Add to queue"
+msgstr "Navbatga qo'shish"
+
+msgctxt "queue.quickAdd.description"
+msgid "Downloads it with the profile in force. The URL screen is where a download is set up in full."
+msgstr "Amaldagi profil bilan yuklab oladi. Yuklab olishni to'liq sozlash URL ekranida amalga oshiriladi."
+
+msgctxt "queue.quickAdd.placeholder"
+msgid "https://www.youtube.com/watch?v=…"
+msgstr "https://www.youtube.com/watch?v=…"
+
+msgctxt "queue.quickAdd.profileLabel"
+msgid "Downloads with"
+msgstr "Quyidagi bilan yuklaydi"
+
+msgctxt "queue.quickAdd.title"
+msgid "Add a link to the queue"
+msgstr "Navbatga havola qo'shish"
+
+msgctxt "queue.quickAdd.urlLabel"
+msgid "Link"
+msgstr "Havola"
+
+msgctxt "queue.resumeAll"
+msgid "Resume All"
+msgstr "Hammasini davom ettirish"
 
 msgctxt "queue.resumeAllTitle"
 msgid "Resume paused downloads and let the queue keep going"
@@ -1439,17 +1807,105 @@ msgctxt "queue.resumeQueueAction"
 msgid "Resume queue"
 msgstr "Navbatni davom ettirish"
 
-msgctxt "queue.selectedActionsLabel"
-msgid "Selected items"
-msgstr "Tanlangan elementlar"
+#. Plural form "one" for uz: used for counts like 1.
+msgctxt "queue.retryFailed_one"
+msgid "Retry Failed ({{count}})"
+msgstr "Xatoliklarni qayta urinish ({{count}})"
 
-msgctxt "queue.selectionSummary"
-msgid "{{selected}} selected · {{total}} total"
-msgstr "{{selected}} tanlangan · jami {{total}}"
+#. Plural form "other" for uz: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "queue.retryFailed_other"
+msgid "Retry Failed ({{count}})"
+msgstr "Xatoliklarni qayta urinish ({{count}})"
+
+msgctxt "queue.select.all"
+msgid "Select every download shown"
+msgstr "Ko'rsatilgan barcha yuklamalarni tanlash"
+
+msgctxt "queue.select.clear"
+msgid "Clear"
+msgstr "Tozalash"
+
+#. Plural form "one" for uz: used for counts like 1.
+msgctxt "queue.select.count_one"
+msgid "{{count}} selected"
+msgstr "{{count}} ta tanlangan"
+
+#. Plural form "other" for uz: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "queue.select.count_other"
+msgid "{{count}} selected"
+msgstr "{{count}} ta tanlangan"
+
+msgctxt "queue.select.row"
+msgid "Select {{title}}"
+msgstr "{{title}} ni tanlash"
+
+msgctxt "queue.sort.addedDesc"
+msgid "Newest first"
+msgstr "Avval yangilari"
+
+msgctxt "queue.sort.label"
+msgid "Sort the queue"
+msgstr "Navbatni saralash"
+
+msgctxt "queue.sort.progressDesc"
+msgid "Progress"
+msgstr "Jarayon"
+
+msgctxt "queue.sort.sizeDesc"
+msgid "Largest size"
+msgstr "Eng katta hajm"
+
+msgctxt "queue.sort.statusAsc"
+msgid "Status"
+msgstr "Holat"
+
+msgctxt "queue.sort.titleAsc"
+msgid "Title A–Z"
+msgstr "Sarlavha A–Z"
+
+msgctxt "queue.statusGroup.active"
+msgid "Active"
+msgstr "Faol"
+
+msgctxt "queue.statusGroup.all"
+msgid "All"
+msgstr "Hammasi"
+
+msgctxt "queue.statusGroup.done"
+msgid "Completed"
+msgstr "Tugallangan"
+
+msgctxt "queue.statusGroup.error"
+msgid "Error"
+msgstr "Xato"
+
+msgctxt "queue.statusGroup.paused"
+msgid "Paused"
+msgstr "Pauzada"
+
+msgctxt "queue.statusStrip.build"
+msgid "Creelbox {{version}}"
+msgstr "Creelbox {{version}}"
+
+msgctxt "queue.statusStrip.profile"
+msgid "Profile: {{name}}"
+msgstr "Profil: {{name}}"
+
+msgctxt "queue.statusStrip.switchProfile"
+msgid "Change the profile in force: {{name}}"
+msgstr "Amaldagi profilni o'zgartirish: {{name}}"
+
+msgctxt "queue.summaryBar"
+msgid "{{active}} active • {{paused}} paused • {{done}} completed • {{error}} errors"
+msgstr "{{active}} ta faol • {{paused}} ta pauzada • {{done}} ta tugallangan • {{error}} ta xato"
 
 msgctxt "queue.tabLabel"
 msgid "Downloads"
 msgstr "Yuklamalar"
+
+msgctxt "queue.table.actions"
+msgid "Actions"
+msgstr "Amallar"
 
 msgctxt "queue.table.added"
 msgid "Added"
@@ -1543,6 +1999,28 @@ msgctxt "queue.tabTip"
 msgid "Downloads live in the Downloads tab now — open it anytime to track progress."
 msgstr "Yuklab olishlar endi Yuklamalar varag‘ida — jarayonni kuzatish uchun uni istalgan vaqtda oching."
 
+#. Plural form "one" for uz: used for counts like 1.
+msgctxt "queue.totalCount_one"
+msgid "{{count}} total"
+msgstr "jami {{count}} ta"
+
+#. Plural form "other" for uz: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "queue.totalCount_other"
+msgid "{{count}} total"
+msgstr "jami {{count}} ta"
+
+msgctxt "queue.view.cards"
+msgid "Show as cards"
+msgstr "Kartalar ko'rinishida"
+
+msgctxt "queue.view.label"
+msgid "How downloads are shown"
+msgstr "Yuklamalar ko'rinishi"
+
+msgctxt "queue.view.table"
+msgid "Show as a table"
+msgstr "Jadval ko'rinishida"
+
 msgctxt "releaseNotes.continue"
 msgid "Continue"
 msgstr "Davom etish"
@@ -1614,6 +2092,14 @@ msgstr "Internet aloqangizni tekshiring, so'ng qayta urinib ko'ring."
 msgctxt "repair.causes.downloadFailed.title"
 msgid "Couldn't download what Creelbox needs"
 msgstr "Creelbox uchun kerakli narsani yuklab bo'lmadi"
+
+msgctxt "repair.causes.downloadStalled.body"
+msgid "Your connection to the download server is too slow or keeps dropping. Try again."
+msgstr "Yuklab olish serveriga ulanishingiz juda sekin yoki uzilib qolmoqda. Qayta urinib ko'ring."
+
+msgctxt "repair.causes.downloadStalled.title"
+msgid "The download stopped moving"
+msgstr "Yuklab olish to'xtab qoldi"
 
 msgctxt "repair.causes.extractFailed.body"
 msgid "Try again to download it fresh."
@@ -1722,10 +2208,6 @@ msgstr "Sozlash to'xtatildi"
 msgctxt "repair.title"
 msgid "Setup needs your help"
 msgstr "Sozlash sizning yordamingizga muhtoj"
-
-msgctxt "selectionOrder.editorTitle"
-msgid "How this profile picks"
-msgstr "Bu profil qanday tanlaydi"
 
 msgctxt "selectionOrder.rank.aacFileType.label"
 msgid "AAC audio"
@@ -1918,6 +2400,316 @@ msgstr "Nega aynan shu?"
 msgctxt "selectionOrder.whyTitle"
 msgid "Why the profile picked this"
 msgstr "Profil nega buni tanladi"
+
+msgctxt "settings.appearance.aboutDesc"
+msgid "Version and licence, sharing, and telling us what is wrong."
+msgstr "Versiya va litsenziya, ulashish va muammolar haqida bizga xabar berish."
+
+msgctxt "settings.appearance.language"
+msgid "Language"
+msgstr "Til"
+
+msgctxt "settings.appearance.languageDesc"
+msgid "Creelbox speaks fifty."
+msgstr "Creelbox ellikta tilda so'zlashadi."
+
+msgctxt "settings.appearance.theme"
+msgid "Theme"
+msgstr "Mavzu"
+
+msgctxt "settings.appearance.themeCycleSub"
+msgid "The rail button cycles the same setting"
+msgstr "Yon panel tugmasi ham shu sozlamani almashtiradi"
+
+msgctxt "settings.appearance.themeDarkSub"
+msgid "Creelbox dark ink"
+msgstr "Creelbox qorong'i siyoh"
+
+msgctxt "settings.appearance.themeDesc"
+msgid "Follow the system, or pick light or dark. The rail button cycles the same setting."
+msgstr "Tizimga amal qiling yoki yorug' yoxud qorong'i mavzuni tanlang. Yon panel tugmasi ham shu sozlamani almashtiradi."
+
+msgctxt "settings.appearance.themeLightSub"
+msgid "Clean mint & white"
+msgstr "Sof yalpiz va oq"
+
+msgctxt "settings.appearance.themeSystemSub"
+msgid "Follow OS appearance"
+msgstr "OT ko'rinishiga amal qilish"
+
+msgctxt "settings.appearance.zoom"
+msgid "Interface size"
+msgstr "Interfeys o'lchami"
+
+msgctxt "settings.appearance.zoomDesc"
+msgid "Scales every screen."
+msgstr "Barcha ekranlarni masshtablaydi."
+
+msgctxt "settings.autoSaved"
+msgid "Auto-saved"
+msgstr "Avtomatik saqlandi"
+
+msgctxt "settings.behavior.reportsFootnote"
+msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
+msgstr "Jurnallar va ilova ma'lumotlarini Yuklamalar jildidagi bitta faylga jamlaydi, uni GitHub issue'ga biriktirish mumkin. Foydalanuvchi jildingiz nomi olib tashlanadi; video havolalari va sarlavhalari qoladi."
+
+msgctxt "settings.files.resetDefault"
+msgid "Reset default"
+msgstr "Standartga tiklash"
+
+msgctxt "settings.groups.about"
+msgid "About Creelbox"
+msgstr "Creelbox haqida"
+
+msgctxt "settings.groups.appearance"
+msgid "Appearance"
+msgstr "Ko'rinish"
+
+msgctxt "settings.groups.atOnce"
+msgid "At the same time"
+msgstr "Bir vaqtda"
+
+msgctxt "settings.groups.connection"
+msgid "Connection"
+msgstr "Ulanish"
+
+msgctxt "settings.groups.cookies"
+msgid "Cookies"
+msgstr "Cookies"
+
+msgctxt "settings.groups.explore"
+msgid "Explore"
+msgstr "Kashfiyot"
+
+msgctxt "settings.groups.failures"
+msgid "When something goes wrong"
+msgstr "Xatolik yuz berganda"
+
+msgctxt "settings.groups.files"
+msgid "Names and folders"
+msgstr "Nomlar va papkalar"
+
+msgctxt "settings.groups.media"
+msgid "Media preferences"
+msgstr "Media afzalliklari"
+
+msgctxt "settings.groups.pacing"
+msgid "Pacing"
+msgstr "Sur'at"
+
+msgctxt "settings.groups.playlists"
+msgid "Playlists"
+msgstr "Pleylistlar"
+
+msgctxt "settings.groups.shortcut"
+msgid "Shortcut"
+msgstr "Tez tugma"
+
+msgctxt "settings.groups.speed"
+msgid "Speed"
+msgstr "Tezlik"
+
+msgctxt "settings.groups.whileRunning"
+msgid "While it runs"
+msgstr "Ishlash vaqtida"
+
+msgctxt "settings.nav.about"
+msgid "About"
+msgstr "Dastur haqida"
+
+msgctxt "settings.nav.appearance"
+msgid "Appearance"
+msgstr "Ko'rinish"
+
+msgctxt "settings.nav.behavior"
+msgid "Behaviour"
+msgstr "Xatti-harakat"
+
+msgctxt "settings.nav.cookies"
+msgid "Cookies"
+msgstr "Cookies"
+
+msgctxt "settings.nav.downloads"
+msgid "Downloads"
+msgstr "Yuklamalar"
+
+msgctxt "settings.nav.explore"
+msgid "Explore"
+msgstr "Kashfiyot"
+
+msgctxt "settings.nav.files"
+msgid "Files and folders"
+msgstr "Fayllar va papkalar"
+
+msgctxt "settings.nav.heading"
+msgid "Settings"
+msgstr "Sozlamalar"
+
+msgctxt "settings.nav.label"
+msgid "Settings sections"
+msgstr "Sozlamalar bo'limlari"
+
+msgctxt "settings.nav.network"
+msgid "Network"
+msgstr "Tarmoq"
+
+msgctxt "settings.nav.playlists"
+msgid "Playlists"
+msgstr "Pleylistlar"
+
+msgctxt "settings.nav.profiles"
+msgid "Profiles"
+msgstr "Profillar"
+
+msgctxt "settings.navGroup.browser"
+msgid "Browser & Auth"
+msgstr "Brauzer va kirish"
+
+msgctxt "settings.navGroup.engine"
+msgid "Engine & Network"
+msgstr "Mexanizm va tarmoq"
+
+msgctxt "settings.navGroup.general"
+msgid "General"
+msgstr "Umumiy"
+
+msgctxt "settings.navGroup.system"
+msgid "System"
+msgstr "Tizim"
+
+msgctxt "settings.navPill.all"
+msgid "All"
+msgstr "Hammasi"
+
+msgctxt "settings.navPill.hidden"
+msgid "Hidden"
+msgstr "Yashirin"
+
+msgctxt "settings.navPill.off"
+msgid "Off"
+msgstr "O'chiq"
+
+msgctxt "settings.network.pacingValuesSub"
+msgid "Values are in seconds"
+msgstr "Qiymatlar soniyalarda"
+
+msgctxt "settings.savedFlash"
+msgid "Saved ✓"
+msgstr "Saqlandi ✓"
+
+msgctxt "settings.search.clear"
+msgid "Clear"
+msgstr "Tozalash"
+
+msgctxt "settings.search.empty"
+msgid "Nothing in settings matches “{{query}}”."
+msgstr "Sozlamalarda “{{query}}” ga mos hech narsa topilmadi."
+
+msgctxt "settings.search.placeholder"
+msgid "Search settings… (Ctrl+F)"
+msgstr "Sozlamalarni qidirish… (Ctrl+F)"
+
+#. Plural form "one" for uz: used for counts like 1.
+msgctxt "settings.search.resultsCount_one"
+msgid "Matched {{count}} section — edit directly below."
+msgstr "{{count}} ta bo'lim topildi — bevosita quyida tahrirlang."
+
+#. Plural form "other" for uz: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "settings.search.resultsCount_other"
+msgid "Matched {{count}} sections — edit directly below."
+msgstr "{{count}} ta bo'lim topildi — bevosita quyida tahrirlang."
+
+msgctxt "settings.search.resultsHeading"
+msgid "Search results for “{{query}}”"
+msgstr "“{{query}}” bo'yicha qidiruv natijalari"
+
+msgctxt "settings.sections.about.lede"
+msgid "What this is, and how to tell us something about it."
+msgstr "Bu nima ekani va u haqida bizga qanday xabar berish."
+
+msgctxt "settings.sections.about.title"
+msgid "About"
+msgstr "Dastur haqida"
+
+msgctxt "settings.sections.appearance.lede"
+msgid "How the window looks and what language it speaks."
+msgstr "Oyna qanday ko'rinishi va qaysi tilda so'zlashishi."
+
+msgctxt "settings.sections.appearance.title"
+msgid "Appearance"
+msgstr "Ko'rinish"
+
+msgctxt "settings.sections.behavior.lede"
+msgid "What the app does while it runs, and what it leaves behind."
+msgstr "Ilova ishlayotganda nima qilishi va ortidan nima qoldirishi."
+
+msgctxt "settings.sections.behavior.title"
+msgid "Behaviour"
+msgstr "Xatti-harakat"
+
+msgctxt "settings.sections.cookies.lede"
+msgid "How Creelbox proves to a site that you are signed in."
+msgstr "Creelbox saytga tizimga kirganingizni qanday tasdiqlashi."
+
+msgctxt "settings.sections.cookies.title"
+msgid "Cookies"
+msgstr "Cookies"
+
+msgctxt "settings.sections.downloads.lede"
+msgid "How many things run at once, and what happens when one fails."
+msgstr "Bir vaqtda nechta yuklama ishlashi va xatolik yuz berganda nima bo'lishi."
+
+msgctxt "settings.sections.downloads.title"
+msgid "Downloads"
+msgstr "Yuklamalar"
+
+msgctxt "settings.sections.explore.lede"
+msgid "The browser built into Creelbox, and the sign-in it keeps."
+msgstr "Creelbox ichiga o'rnatilgan brauzer va u saqlaydigan kirish ma'lumotlari."
+
+msgctxt "settings.sections.explore.title"
+msgid "Explore"
+msgstr "Kashfiyot"
+
+msgctxt "settings.sections.files.lede"
+msgid "What a finished download is called and where it lands."
+msgstr "Tayyor yuklama qanday nomlanishi va qayerga tushishi."
+
+msgctxt "settings.sections.files.title"
+msgid "Files and folders"
+msgstr "Fayllar va papkalar"
+
+msgctxt "settings.sections.network.lede"
+msgid "How requests leave this machine, and how fast they go out."
+msgstr "So'rovlar bu qurilmadan qanday chiqishi va qanchalik tez yuborilishi."
+
+msgctxt "settings.sections.network.title"
+msgid "Network"
+msgstr "Tarmoq"
+
+msgctxt "settings.sections.playlists.lede"
+msgid "How much of a long list Creelbox looks at before you choose."
+msgstr "Tanlashingizdan oldin Creelbox uzun ro'yxatning qancha qismini ko'rib chiqishi."
+
+msgctxt "settings.sections.playlists.title"
+msgid "Playlists"
+msgstr "Pleylistlar"
+
+msgctxt "settings.sections.profiles.lede"
+msgid "Which track and which picture Creelbox reaches for first."
+msgstr "Creelbox birinchi navbatda qaysi trek va qaysi tasvirni tanlashi."
+
+msgctxt "settings.sections.profiles.title"
+msgid "Profiles"
+msgstr "Profillar"
+
+msgctxt "settings.stepper.decrease"
+msgid "Fewer: {{label}}"
+msgstr "Kamaytirish: {{label}}"
+
+msgctxt "settings.stepper.increase"
+msgid "More: {{label}}"
+msgstr "Ko'paytirish: {{label}}"
 
 msgctxt "share.copied"
 msgid "Copied!"
@@ -2121,6 +2913,10 @@ msgctxt "status.retryingTransfer"
 msgid "Connection stalled, retrying ({{attempt}}/{{total}})…"
 msgstr "Ulanish to'xtadi, qayta urinilmoqda ({{attempt}}/{{total}})…"
 
+msgctxt "status.retryingWithoutSignIn"
+msgid "Trying again without your Explore sign-in…"
+msgstr "Kashfiyot orqali kirishsiz qayta urinilmoqda…"
+
 msgctxt "status.signingInWithExplore"
 msgid "Signing in with your Explore account…"
 msgstr "Kashfiyotdagi hisobingiz bilan kirilmoqda…"
@@ -2219,6 +3015,22 @@ msgctxt "tray.tooltip"
 msgid "Creelbox"
 msgstr "Creelbox"
 
+msgctxt "update.availablePill"
+msgid "v{{version}} ready"
+msgstr "v{{version}} tayyor"
+
+msgctxt "update.checkFailed"
+msgid "Could not check for updates"
+msgstr "Yangilanishlarni tekshirib bo'lmadi"
+
+msgctxt "update.checkForUpdates"
+msgid "Check for updates"
+msgstr "Yangilanishlarni tekshirish"
+
+msgctxt "update.checking"
+msgid "Checking…"
+msgstr "Tekshirilmoqda…"
+
 msgctxt "update.copied"
 msgid "Copied command to clipboard"
 msgstr "Buyruq buferga nusxalandi"
@@ -2242,6 +3054,10 @@ msgstr "DMG yuklab olish ↗"
 msgctxt "update.downloading"
 msgid "Downloading…"
 msgstr "Yuklanmoqda…"
+
+msgctxt "update.downloadingPercent"
+msgid "Downloading {{percent}}%"
+msgstr "Yuklanmoqda {{percent}}%"
 
 msgctxt "update.install"
 msgid "Install & Restart"
@@ -2283,6 +3099,10 @@ msgctxt "update.upgrading"
 msgid "Upgrading…"
 msgstr "Yangilanmoqda…"
 
+msgctxt "update.upToDate"
+msgid "Up to date"
+msgstr "Eng so'nggi versiya"
+
 #. Plural form "one" for uz: used for counts like 1.
 msgctxt "videoCard.chapters_one"
 msgid "{{count}} chapter"
@@ -2298,12 +3118,12 @@ msgid "Loading…"
 msgstr "Yuklanmoqda…"
 
 msgctxt "videoCodec.auto"
-msgid "Auto"
-msgstr "Avto"
+msgid "Auto (AV1 first)"
+msgstr "Avto (avval AV1)"
 
 msgctxt "videoCodec.description"
-msgid "Which codec to take first among streams of the same height. Auto keeps yt-dlp's own order, which favours AV1, the smallest; H.264 plays on older TVs and phones."
-msgstr "Bir xil balandlikdagi oqimlar orasidan avval qaysi kodek olinadi. Avto yt-dlp ning o'z tartibini saqlaydi, u eng kichik AV1 ni afzal ko'radi; H.264 eski televizor va telefonlarda ijro etiladi."
+msgid "Which codec to take first among streams of the same height. Auto keeps Creelbox's order: AV1 first, the smallest files, then VP9; H.264 plays on older TVs and phones."
+msgstr "Bir xil balandlikdagi oqimlar orasidan avval qaysi kodek olinadi. Avto Creelbox tartibini saqlaydi: avval eng kichik fayllar — AV1, keyin VP9; H.264 eski televizor va telefonlarda ijro etiladi."
 
 msgctxt "videoCodec.h264"
 msgid "H.264 first"
@@ -2321,43 +3141,99 @@ msgctxt "videoCodec.vp9"
 msgid "VP9 first"
 msgstr "Avval VP9"
 
-msgctxt "wizard.bulk.acceptedCount"
-msgid "Ready"
-msgstr "Tayyor"
+msgctxt "wizard.blueprint.batchFootnote"
+msgid "Each video resolves your chosen tier independently"
+msgstr "Har bir video tanlangan darajani mustaqil ravishda hal qiladi"
 
-msgctxt "wizard.bulk.description"
-msgid "Paste video, playlist, channel, search, or audio URLs. Creelbox will clean duplicates before queueing."
-msgstr "Video, pleylist, kanal, qidiruv yoki audio URLlarini joylashtiring. Creelbox navbatga qo'shishdan oldin dublikatlarni tozalaydi."
+msgctxt "wizard.blueprint.collagePill"
+msgid "{{selected}} / {{total}} videos"
+msgstr "{{selected}} / {{total}} ta video"
 
-msgctxt "wizard.bulk.emptyPreview"
-msgid "Paste one or more URLs to preview the batch."
-msgstr "To‘plamni ko‘rish uchun bitta yoki undan ko‘p URL joylang."
+msgctxt "wizard.blueprint.downloadNow"
+msgid "Download Now"
+msgstr "Hozir yuklab olish"
 
-msgctxt "wizard.bulk.ignoredCount"
-msgid "Ignored"
-msgstr "E’tiborsiz"
+msgctxt "wizard.blueprint.items"
+msgid "Items"
+msgstr "Elementlar"
 
-msgctxt "wizard.bulk.needsAtLeastOne"
-msgid "Add at least one supported URL to continue."
-msgstr "Davom etish uchun kamida bitta qo‘llab-quvvatlanadigan URL qo‘shing."
+msgctxt "wizard.blueprint.itemsCount"
+msgid "{{selected}} of {{total}} videos"
+msgstr "{{total}} tadan {{selected}} ta video"
 
-msgctxt "wizard.bulk.reject.duplicate"
-msgid "Duplicate"
-msgstr "Takror"
+msgctxt "wizard.blueprint.loadedCount"
+msgid "Playlist ({{count}} loaded)"
+msgstr "Pleylist ({{count}} ta yuklandi)"
 
-msgctxt "wizard.bulk.textareaLabel"
-msgid "URL list"
-msgstr "URL ro‘yxati"
+msgctxt "wizard.blueprint.mixedProfiles"
+msgid "Mixed profiles ({{count}})"
+msgstr "Aralash profillar ({{count}})"
 
-msgctxt "wizard.bulk.textareaPlaceholder"
-msgid ""
-"https://example.com/video-1\n"
-"https://example.com/video-2\n"
-"https://example.com/video-3"
-msgstr ""
-"https://video.example/one\n"
-"https://video.example/two\n"
-"https://video.example/three"
+msgctxt "wizard.blueprint.none"
+msgid "None"
+msgstr "Yo'q"
+
+msgctxt "wizard.blueprint.noneSelected"
+msgid "None selected"
+msgstr "Hech biri tanlanmagan"
+
+msgctxt "wizard.blueprint.off"
+msgid "Off"
+msgstr "O'chiq"
+
+msgctxt "wizard.blueprint.perItem"
+msgid "Per item"
+msgstr "Har bir element uchun"
+
+msgctxt "wizard.blueprint.perProfileFolders"
+msgid "Each profile's folder"
+msgstr "Har bir profilning papkasi"
+
+msgctxt "wizard.blueprint.pillWithSize"
+msgid "Blueprint · {{size}}"
+msgstr "Reja · {{size}}"
+
+msgctxt "wizard.blueprint.probedReady"
+msgid "Probed & ready"
+msgstr "Tekshirildi va tayyor"
+
+#. Plural form "one" for uz: used for counts like 1.
+msgctxt "wizard.blueprint.queueNowCount_one"
+msgid "Queue {{count}} Item Now"
+msgstr "Hozir {{count}} ta elementni navbatga qo'yish"
+
+#. Plural form "other" for uz: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.blueprint.queueNowCount_other"
+msgid "Queue {{count}} Items Now"
+msgstr "Hozir {{count}} ta elementni navbatga qo'yish"
+
+msgctxt "wizard.blueprint.sbChapters"
+msgid "Chapters"
+msgstr "Boblar"
+
+msgctxt "wizard.blueprint.sbRemove"
+msgid "Remove"
+msgstr "Olib tashlash"
+
+msgctxt "wizard.blueprint.sbWithCount"
+msgid "{{mode}} ({{count}})"
+msgstr "{{mode}} ({{count}})"
+
+msgctxt "wizard.blueprint.singleFootnote"
+msgid "Uses your chosen format and save options"
+msgstr "Tanlangan format va saqlash parametrlaridan foydalanadi"
+
+msgctxt "wizard.blueprint.singleItem"
+msgid "1 video"
+msgstr "1 ta video"
+
+msgctxt "wizard.blueprint.singleTag"
+msgid "Single"
+msgstr "Yakka"
+
+msgctxt "wizard.blueprint.trigger"
+msgid "Blueprint"
+msgstr "Reja"
 
 msgctxt "wizard.bulk.title"
 msgid "Bulk URLs"
@@ -2437,10 +3313,6 @@ msgctxt "wizard.confirm.labelVideo"
 msgid "Video"
 msgstr "Video"
 
-msgctxt "wizard.confirm.landIn"
-msgid "Your file will land in"
-msgstr "Faylingiz quyidagi joyga tushadi"
-
 #. Plural form "one" for uz: used for counts like 1.
 msgctxt "wizard.confirm.landInMultiProfile_one"
 msgid "It'll land in the destination below"
@@ -2469,13 +3341,15 @@ msgctxt "wizard.confirm.profileBreakdownHeading"
 msgid "Profiles in this batch"
 msgstr "Ushbu partiyadagi profillar"
 
-msgctxt "wizard.confirm.pullIt"
-msgid "Pull it! ↓"
-msgstr "Yuklab ol! ↓"
+#. Plural form "one" for uz: used for counts like 1.
+msgctxt "wizard.confirm.queueCountButton_one"
+msgid "Queue {{count}} Item"
+msgstr "{{count}} ta elementni navbatga qo'yish"
 
-msgctxt "wizard.confirm.pullItTooltip"
-msgid "Skips the queue — starts now, runs alongside other active downloads"
-msgstr "Darhol boshlanadi — boshqa faol yuklamalar bilan parallel ishlaydi"
+#. Plural form "other" for uz: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.confirm.queueCountButton_other"
+msgid "Queue {{count}} Items"
+msgstr "{{count}} ta elementni navbatga qo'yish"
 
 msgctxt "wizard.confirm.readyHeadline"
 msgid "Ready to pull it in!"
@@ -2533,6 +3407,10 @@ msgctxt "wizard.folder.pictures"
 msgid "Pictures"
 msgstr "Rasmlar"
 
+msgctxt "wizard.folder.subfolder.hint"
+msgid "Keeps playlists and batches cleanly organized"
+msgstr "Pleylistlar va to'plamlarni tartibli saqlaydi"
+
 msgctxt "wizard.folder.subfolder.invalid"
 msgid "Folder name has invalid characters"
 msgstr "Papka nomida noto'g'ri belgilar bor"
@@ -2548,6 +3426,14 @@ msgstr "Papkachaga saqlash"
 msgctxt "wizard.folder.videos"
 msgid "Movies"
 msgstr "Filmlar"
+
+msgctxt "wizard.footer.skipToSave"
+msgid "Skip to Save & Queue"
+msgstr "Saqlash va navbatga o'tish"
+
+msgctxt "wizard.footer.stepProgress"
+msgid "Step {{current}} of {{total}}"
+msgstr "{{total}} tadan {{current}}-qadam"
 
 msgctxt "wizard.formats.audio"
 msgid "Audio"
@@ -2598,6 +3484,14 @@ msgstr "YouTube bu tekshiruvni chekladi"
 msgctxt "wizard.formats.botWall.retryCta"
 msgid "Retry"
 msgstr "Qayta urinish"
+
+msgctxt "wizard.formats.codecFilter.all"
+msgid "All"
+msgstr "Hammasi"
+
+msgctxt "wizard.formats.codecFilter.label"
+msgid "Show one codec"
+msgstr "Bitta kodekni ko'rsatish"
 
 msgctxt "wizard.formats.convert.bitrate"
 msgid "Bitrate"
@@ -3035,25 +3929,53 @@ msgctxt "wizard.formats.savesAs.reset"
 msgid "WebM can't hold {{codec}}, so the file type went back to Auto."
 msgstr "WebM {{codec}} ni sig'dira olmaydi, shuning uchun fayl turi Avto ga qaytdi."
 
-msgctxt "wizard.formats.savesAs.value"
-msgid "Saves as .{{ext}}"
-msgstr ".{{ext}} sifatida saqlanadi"
-
 msgctxt "wizard.formats.sizeUnknown"
 msgid "Size unknown"
 msgstr "Hajm noma'lum"
 
-msgctxt "wizard.formats.skipToConfirm"
-msgid "Skip to confirm"
-msgstr "Tasdiqlashga o'tish"
-
-msgctxt "wizard.formats.skipToConfirmTooltip"
-msgid "Uses your saved preferences for all remaining steps. To change a setting, continue step by step instead — your choice will be saved for next time."
-msgstr "Qolgan barcha qadamlar uchun saqlangan sozlamalaringizdan foydalanadi. Biror sozlamani o'zgartirish uchun, qadamma-qadam davom eting — tanlovingiz keyingi safar saqlanadi."
-
 msgctxt "wizard.formats.sniffing"
 msgid "Sniffing out the best formats for you…"
 msgstr "Siz uchun eng yaxshi formatlarni qidiryapman…"
+
+msgctxt "wizard.formats.table.bitrate"
+msgid "Bitrate"
+msgstr "Bitreyt"
+
+msgctxt "wizard.formats.table.choose"
+msgid "Choose a stream"
+msgstr "Oqimni tanlang"
+
+msgctxt "wizard.formats.table.codec"
+msgid "Codec"
+msgstr "Kodek"
+
+msgctxt "wizard.formats.table.details"
+msgid "Details"
+msgstr "Tafsilotlar"
+
+msgctxt "wizard.formats.table.fps"
+msgid "FPS"
+msgstr "FPS"
+
+msgctxt "wizard.formats.table.notes"
+msgid "Notes"
+msgstr "Eslatmalar"
+
+msgctxt "wizard.formats.table.quality"
+msgid "Quality"
+msgstr "Sifat"
+
+msgctxt "wizard.formats.table.range"
+msgid "Range"
+msgstr "Diapazon"
+
+msgctxt "wizard.formats.table.resolution"
+msgid "Resolution"
+msgstr "Ruxsat"
+
+msgctxt "wizard.formats.table.size"
+msgid "Size"
+msgstr "Hajm"
 
 msgctxt "wizard.formats.total"
 msgid "Total"
@@ -3066,6 +3988,14 @@ msgstr "Video"
 msgctxt "wizard.formats.withAudio"
 msgid "with audio"
 msgstr "audio bilan"
+
+msgctxt "wizard.header.backToExplore"
+msgid "Explore"
+msgstr "Kashfiyot"
+
+msgctxt "wizard.header.backToUrlDeck"
+msgid "URL Deck"
+msgstr "URL paneli"
 
 msgctxt "wizard.listPrompt.backgroundHint"
 msgid "With {{profileName}}. If it has more than {{count}} videos, Downloads asks how many."
@@ -3182,6 +4112,14 @@ msgstr "Faqat siz ochgan videoni sozlang. Ro'yxat yuklanmaydi."
 msgctxt "wizard.listPrompt.withProfile"
 msgid "With {{profileName}}"
 msgstr "{{profileName}} bilan"
+
+msgctxt "wizard.options.outputTitle"
+msgid "Output & Metadata Options"
+msgstr "Chiqish va metama'lumot parametrlari"
+
+msgctxt "wizard.options.sponsorBlockTitle"
+msgid "SponsorBlock Filtering"
+msgstr "SponsorBlock filtrlash"
 
 msgctxt "wizard.output.embedChapters.description"
 msgid "Chapter markers navigable in any modern player."
@@ -3431,6 +4369,14 @@ msgctxt "wizard.playlist.headingGeneric"
 msgid "Videos to download"
 msgstr "Yuklab olinadigan videolar"
 
+msgctxt "wizard.playlist.inlineBatchDefault"
+msgid "Batch default"
+msgstr "To'plam standarti"
+
+msgctxt "wizard.playlist.inlineProfilesToggle"
+msgid "Inline per-item profiles"
+msgstr "Qator ichida har bir element uchun profillar"
+
 #. Plural form "one" for uz: used for counts like 1.
 msgctxt "wizard.playlist.itemCount_one"
 msgid "{{count}} video"
@@ -3440,26 +4386,6 @@ msgstr "{{count}} ta video"
 msgctxt "wizard.playlist.itemCount_other"
 msgid "{{count}} videos"
 msgstr "{{count}} ta video"
-
-#. Plural form "one" for uz: used for counts like 1.
-msgctxt "wizard.playlist.itemCountAudio_one"
-msgid "{{count}} track"
-msgstr "{{count}} ta trek"
-
-#. Plural form "other" for uz: used for counts like 0, 2, 3, 4, 5, 6.
-msgctxt "wizard.playlist.itemCountAudio_other"
-msgid "{{count}} tracks"
-msgstr "{{count}} ta trek"
-
-#. Plural form "one" for uz: used for counts like 1.
-msgctxt "wizard.playlist.itemCountBulk_one"
-msgid "{{count}} URL"
-msgstr "{{count}} URL"
-
-#. Plural form "other" for uz: used for counts like 0, 2, 3, 4, 5, 6.
-msgctxt "wizard.playlist.itemCountBulk_other"
-msgid "{{count}} URLs"
-msgstr "{{count}} URL"
 
 msgctxt "wizard.playlist.loadingItems"
 msgid "Fetching playlist…"
@@ -3533,6 +4459,10 @@ msgctxt "wizard.playlist.rangeApply"
 msgid "Apply range"
 msgstr "Diapazonni qoʻllash"
 
+msgctxt "wizard.playlist.rangeApplyShort"
+msgid "Apply"
+msgstr "Qo'llash"
+
 msgctxt "wizard.playlist.rangeFrom"
 msgid "From"
 msgstr "Dan"
@@ -3565,19 +4495,33 @@ msgctxt "wizard.playlist.restore"
 msgid "Restore"
 msgstr "Tiklash"
 
+msgctxt "wizard.playlist.rowSelectionTip"
+msgid "Tip: Click any row to toggle selection"
+msgstr "Maslahat: tanlovni almashtirish uchun istalgan qatorni bosing"
+
+msgctxt "wizard.playlist.searchClear"
+msgid "Clear search"
+msgstr "Qidiruvni tozalash"
+
+msgctxt "wizard.playlist.searchEmptyDesc"
+msgid "Try another keyword or clear the filter to show all loaded items."
+msgstr "Barcha yuklangan elementlarni ko'rsatish uchun boshqa kalit so'zni sinab ko'ring yoki filtrni tozalang."
+
+msgctxt "wizard.playlist.searchEmptyTitle"
+msgid "No matching items"
+msgstr "Mos elementlar yo'q"
+
+msgctxt "wizard.playlist.searchPlaceholder"
+msgid "Filter playlist tracks by song, artist, or URL…"
+msgstr "Pleylist treklarini qo'shiq, ijrochi yoki URL bo'yicha filtrlash…"
+
 msgctxt "wizard.playlist.selectAll"
 msgid "Select all"
 msgstr "Hammasini tanlash"
 
-#. Plural form "one" for uz: used for counts like 1.
-msgctxt "wizard.playlist.selectedCount_one"
-msgid "{{count}} selected"
-msgstr "{{count}} ta tanlangan"
-
-#. Plural form "other" for uz: used for counts like 0, 2, 3, 4, 5, 6.
-msgctxt "wizard.playlist.selectedCount_other"
-msgid "{{count}} selected"
-msgstr "{{count}} ta tanlangan"
+msgctxt "wizard.playlist.selectedTotalTag"
+msgid "{{selected}} of {{total}} selected"
+msgstr "{{total}} tadan {{selected}} tasi tanlandi"
 
 msgctxt "wizard.playlist.selectNone"
 msgid "Select none"
@@ -3586,6 +4530,10 @@ msgstr "Hammasini bekor qilish"
 msgctxt "wizard.playlist.sortApi"
 msgid "Playlist order"
 msgstr "Ijro roʻyxati tartibi"
+
+msgctxt "wizard.playlist.sortDurationAsc"
+msgid "Shortest"
+msgstr "Eng qisqasi"
 
 msgctxt "wizard.playlist.sortFetchingDates"
 msgid "Fetching upload dates…"
@@ -3652,6 +4600,10 @@ msgstr "{{count}} ta element"
 msgctxt "wizard.playlistPresets.itemCount_other"
 msgid "{{count}} items"
 msgstr "{{count}} ta element"
+
+msgctxt "wizard.playlistPresets.selectedCount"
+msgid "{{count}} selected"
+msgstr "{{count}} ta tanlangan"
 
 msgctxt "wizard.playlistPresets.subhead"
 msgid "Each video resolves the chosen tier independently — heterogeneous playlists work without surprises."
@@ -3720,10 +4672,6 @@ msgstr "Umumiyni o'zgartirish"
 msgctxt "wizard.profileEditor.action.chooseFolder"
 msgid "Choose destination folder"
 msgstr "Manzil jildini tanlang"
-
-msgctxt "wizard.profileEditor.action.chooseIcon"
-msgid "Choose profile icon"
-msgstr "Profil belgisini tanlang"
 
 msgctxt "wizard.profileEditor.action.removeLanguage"
 msgid "Remove {{code}}"
@@ -3853,6 +4801,10 @@ msgctxt "wizard.profileEditor.dialogTitle"
 msgid "Download Profile"
 msgstr "Yuklab olish profili"
 
+msgctxt "wizard.profileEditor.dialogTitleNamed"
+msgid "Edit profile — {{profileName}}"
+msgstr "Profilni tahrirlash — {{profileName}}"
+
 msgctxt "wizard.profileEditor.error.changeGlobalDestination"
 msgid "Could not change global destination."
 msgstr "Umumiy manzilni o'zgartirib bo'lmadi."
@@ -3889,10 +4841,6 @@ msgctxt "wizard.profileEditor.field.languages"
 msgid "Languages"
 msgstr "Tillar"
 
-msgctxt "wizard.profileEditor.field.name"
-msgid "Profile name"
-msgstr "Profil nomi"
-
 msgctxt "wizard.profileEditor.field.nameAndIcon"
 msgid "Profile name and icon"
 msgstr "Profil nomi va belgisi"
@@ -3904,6 +4852,14 @@ msgstr "Asl audio"
 msgctxt "wizard.profileEditor.field.overridePath"
 msgid "Profile override path"
 msgstr "Profil almashtirish yo'li"
+
+msgctxt "wizard.profileEditor.field.pinToUrl"
+msgid "Pin to URL quick profiles"
+msgstr "URL tezkor profillariga qadash"
+
+msgctxt "wizard.profileEditor.field.pinToUrlHint"
+msgid "Show in the 1-click switch bar on the URL screen (max {{count}})"
+msgstr "URL ekranidagi 1 bosishda almashtirish qatorida ko'rsatish (maks. {{count}})"
 
 msgctxt "wizard.profileEditor.field.quality"
 msgid "Quality"
@@ -3953,6 +4909,10 @@ msgctxt "wizard.profileEditor.goal.smartTv.tag"
 msgid "MP4 · H.264"
 msgstr "MP4 · H.264"
 
+msgctxt "wizard.profileEditor.howProfilePicks"
+msgid "How this profile picks"
+msgstr "Bu profil qanday tanlaydi"
+
 msgctxt "wizard.profileEditor.icon.archive"
 msgid "Archive"
 msgstr "Arxiv"
@@ -3992,6 +4952,10 @@ msgstr "Podkast"
 msgctxt "wizard.profileEditor.icon.video"
 msgid "Video"
 msgstr "Video"
+
+msgctxt "wizard.profileEditor.iconSelected"
+msgid "Icon: {{label}}"
+msgstr "Belgi: {{label}}"
 
 msgctxt "wizard.profileEditor.mediaMode.audioOnly.description"
 msgid "Music or podcasts"
@@ -4041,14 +5005,6 @@ msgctxt "wizard.profileEditor.note.subtitlesOnly"
 msgid "This profile queues subtitle files only. Video, audio, SponsorBlock, and media conversion are skipped."
 msgstr "Bu profil faqat subtitr fayllarini navbatga qo'yadi. Video, audio, SponsorBlock va media konvertatsiyasi o'tkazib yuboriladi."
 
-msgctxt "wizard.profileEditor.panel.advanced.description"
-msgid "Profiles inherit the global destination unless you set a profile override."
-msgstr "Agar profil almashtirishini belgilamasangiz, profillar umumiy manzilni meros qilib oladi."
-
-msgctxt "wizard.profileEditor.panel.advanced.title"
-msgid "Advanced options"
-msgstr "Kengaytirilgan sozlamalar"
-
 msgctxt "wizard.profileEditor.panel.downloadType.description"
 msgid "Choose the primary way you want to download."
 msgstr "Asosan qanday yuklab olishni xohlashingizni tanlang."
@@ -4056,6 +5012,14 @@ msgstr "Asosan qanday yuklab olishni xohlashingizni tanlang."
 msgctxt "wizard.profileEditor.panel.downloadType.title"
 msgid "Download type"
 msgstr "Yuklab olish turi"
+
+msgctxt "wizard.profileEditor.panel.extras.description"
+msgid "The extra files this profile writes, and the parts it skips."
+msgstr "Bu profil yozadigan qo'shimcha fayllar va o'tkazib yuboradigan qismlar."
+
+msgctxt "wizard.profileEditor.panel.extras.title"
+msgid "Extras"
+msgstr "Qo'shimchalar"
 
 msgctxt "wizard.profileEditor.panel.identity.description"
 msgid "Name and icon shown in Quick Download, Bulk URLs, and profile lists."
@@ -4078,6 +5042,14 @@ msgstr "{{count}} ta yoqilgan"
 msgctxt "wizard.profileEditor.panel.output.title"
 msgid "Output options"
 msgstr "Chiqish sozlamalari"
+
+msgctxt "wizard.profileEditor.panel.saving.description"
+msgid "Where this profile saves, and the name each file takes."
+msgstr "Bu profil qayerga saqlashi va har bir faylga qanday nom berishi."
+
+msgctxt "wizard.profileEditor.panel.saving.title"
+msgid "Where it saves"
+msgstr "Saqlash joyi"
 
 msgctxt "wizard.profileEditor.panel.sponsorBlock.title"
 msgid "SponsorBlock"
@@ -4131,6 +5103,34 @@ msgctxt "wizard.profileEditor.subtitleSource.manualOnly"
 msgid "Manual only"
 msgstr "Faqat qo'lda"
 
+msgctxt "wizard.profileEditor.tabBadge.audio"
+msgid "Audio"
+msgstr "Audio"
+
+msgctxt "wizard.profileEditor.tabBadge.best"
+msgid "Best"
+msgstr "Eng yaxshi"
+
+msgctxt "wizard.profileEditor.tabBadge.subtitles"
+msgid "Subs"
+msgstr "Subtitr"
+
+msgctxt "wizard.profileEditor.tabs.basics"
+msgid "Basics & Media"
+msgstr "Asoslar va media"
+
+msgctxt "wizard.profileEditor.tabs.extras"
+msgid "Extras & SB"
+msgstr "Qo'shimchalar va SB"
+
+msgctxt "wizard.profileEditor.tabs.save"
+msgid "Where it saves"
+msgstr "Saqlash joyi"
+
+msgctxt "wizard.profileEditor.tabs.subtitles"
+msgid "Subtitles"
+msgstr "Subtitrlar"
+
 msgctxt "wizard.profileSwitchRow.helpAria"
 msgid "{{label}} help"
 msgstr "{{label}} yordami"
@@ -4158,14 +5158,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.areas.subtitles"
 msgid "subtitles"
 msgstr "subtitrlar"
-
-msgctxt "wizard.review.callout.body"
-msgid "Subtitles, SponsorBlock, extras like the thumbnail, folder and file name used to be separate steps. Click a row to change it."
-msgstr "Subtitrlar, SponsorBlock, muqova kabi qo'shimchalar, papka va fayl nomi avval alohida qadamlar edi. O'zgartirish uchun qatorni bosing."
-
-msgctxt "wizard.review.callout.title"
-msgid "All the other settings are on this page now"
-msgstr "Qolgan barcha sozlamalar endi shu sahifada"
 
 msgctxt "wizard.review.changed"
 msgid "Changed from {{profile}}: {{areas}}. Applies to this download only."
@@ -4214,10 +5206,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.rows.subtitles"
 msgid "Subtitles"
 msgstr "Subtitrlar"
-
-msgctxt "wizard.review.rowsHeading"
-msgid "Everything else"
-msgstr "Qolgan hamma narsa"
 
 msgctxt "wizard.review.save.action"
 msgid "Save profile"
@@ -4355,9 +5343,17 @@ msgctxt "wizard.steps.folder"
 msgid "Save"
 msgstr "Saqlash"
 
+msgctxt "wizard.steps.formatAndQuality"
+msgid "Format & Quality"
+msgstr "Format va sifat"
+
 msgctxt "wizard.steps.formats"
 msgid "Format"
 msgstr "Format"
+
+msgctxt "wizard.steps.options"
+msgid "SponsorBlock & Output"
+msgstr "SponsorBlock va chiqish"
 
 msgctxt "wizard.steps.output"
 msgid "Output"
@@ -4383,6 +5379,10 @@ msgctxt "wizard.steps.review"
 msgid "Review"
 msgstr "Ko'rib chiqish"
 
+msgctxt "wizard.steps.saveAndQueue"
+msgid "Save & Queue"
+msgstr "Saqlash va navbat"
+
 msgctxt "wizard.steps.sponsorblock"
 msgid "SponsorBlock"
 msgstr "SponsorBlock"
@@ -4394,6 +5394,10 @@ msgstr "Subtitrlar"
 msgctxt "wizard.steps.url"
 msgid "URL"
 msgstr "URL"
+
+msgctxt "wizard.stepsNav"
+msgid "Download steps"
+msgstr "Yuklab olish qadamlari"
 
 msgctxt "wizard.subtitles.autoAssNote"
 msgid "Auto-captions will be saved as SRT instead of ASS — for YouTube videos they're cleaned of rolling-cue duplication, which our ASS converter can't replicate yet."
@@ -4463,13 +5467,53 @@ msgctxt "wizard.subtitles.sectionManual"
 msgid "Manual"
 msgstr "Qo'lda"
 
+msgctxt "wizard.summary.estimated"
+msgid "Estimated"
+msgstr "Taxminiy"
+
+msgctxt "wizard.summary.extras"
+msgid "Extras"
+msgstr "Qo'shimchalar"
+
+msgctxt "wizard.summary.format"
+msgid "Format"
+msgstr "Format"
+
+msgctxt "wizard.summary.label"
+msgid "What this download will do"
+msgstr "Bu yuklama nima qiladi"
+
+msgctxt "wizard.summary.notSet"
+msgid "Not set"
+msgstr "Belgilanmagan"
+
+msgctxt "wizard.summary.savingTo"
+msgid "Saving to"
+msgstr "Saqlash joyi"
+
+msgctxt "wizard.summary.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "wizard.summary.subtitles"
+msgid "Subtitles"
+msgstr "Subtitrlar"
+
+msgctxt "wizard.summary.unknownSize"
+msgid "Not known"
+msgstr "Noma'lum"
+
+msgctxt "wizard.summary.untitled"
+msgid "Not probed yet"
+msgstr "Hali tekshirilmagan"
+
 msgctxt "wizard.tabsNavAria"
 msgid "Download profile navigation"
 msgstr "Yuklab olish profili navigatsiyasi"
 
-msgctxt "wizard.url.advanced"
-msgid "Advanced"
-msgstr "Kengaytirilgan"
+msgctxt "wizard.title"
+msgid "Interactive Download"
+msgstr "Interaktiv yuklab olish"
 
 msgctxt "wizard.url.autoRemoveCompleted.description"
 msgid "Takes a download off the Downloads list a few seconds after it finishes. The files stay in your folder; failed and cancelled downloads stay in the list."
@@ -4490,14 +5534,6 @@ msgstr "Muvaffaqiyatsiz yuklamalarni qayta urinish"
 msgctxt "wizard.url.autoRetry.unit"
 msgid "times"
 msgstr "marta"
-
-msgctxt "wizard.url.bulkButton"
-msgid "Bulk URLs"
-msgstr "Ommaviy URLlar"
-
-msgctxt "wizard.url.bulkTooltip"
-msgid "Add and queue multiple URLs."
-msgstr "Bir nechta URLni qo‘shing va navbatga qo‘ying."
 
 msgctxt "wizard.url.clearAria"
 msgid "Clear URL"
@@ -4523,10 +5559,6 @@ msgctxt "wizard.url.clipboard.readFailed"
 msgid "Couldn't read the clipboard — paste the link into the field instead"
 msgstr "Buferni o‘qib bo‘lmadi — o‘rniga havolani maydonga joylashtiring"
 
-msgctxt "wizard.url.clipboard.replacedLink"
-msgid "Replaced with copied link"
-msgstr "Nusxalangan havola bilan almashtirildi"
-
 msgctxt "wizard.url.clipboard.toggle"
 msgid "Watch clipboard"
 msgstr "Buferga nazar solish"
@@ -4534,10 +5566,6 @@ msgstr "Buferga nazar solish"
 msgctxt "wizard.url.clipboard.toggleDescription"
 msgid "Auto-fill the URL field when you copy a video link."
 msgstr "YouTube havolasini nusxalaganda URL maydonini avtomatik to'ldiradi."
-
-msgctxt "wizard.url.clipboard.undo"
-msgid "Undo"
-msgstr "Bekor qilish"
 
 msgctxt "wizard.url.closeToTray.toggle"
 msgid "Hide to tray on close"
@@ -4603,10 +5631,6 @@ msgctxt "wizard.url.cookies.enabledButNoFile"
 msgid "Pick a file to use cookies"
 msgstr "Cookiesdan foydalanish uchun fayl tanlang"
 
-msgctxt "wizard.url.cookies.exploreDescription"
-msgid "Uses your Explore sign-in only when a download needs it."
-msgstr "Kashfiyot orqali kirishdan faqat yuklab olish uchun kerak bo'lganda foydalanadi."
-
 msgctxt "wizard.url.cookies.exploreDisabled"
 msgid "The Explore tab is off, so downloads don't use your Explore sign-in. Turn it on under Explore below."
 msgstr "Kashfiyot yorlig'i o'chirilgan, shuning uchun yuklab olishlar Kashfiyot orqali kirishdan foydalanmaydi. Uni quyidagi Kashfiyot bo'limida yoqing."
@@ -4635,6 +5659,22 @@ msgctxt "wizard.url.cookies.placeholder"
 msgid "No file selected"
 msgstr "Fayl tanlanmagan"
 
+msgctxt "wizard.url.cookies.profileHelp"
+msgid "For a browser that isn't listed, like Floorp, Helium or Falkon, pick the one it's built on (Firefox or Chromium) and choose its profile folder. If you don't see the folder, type its path in the folder dialog."
+msgstr "Ro'yxatda bo'lmagan brauzerlar uchun (masalan, Floorp, Helium yoki Falkon) u asoslangan brauzerni (Firefox yoki Chromium) tanlang va uning profil papkasini ko'rsating. Papka ko'rinmasa, uning yo'lini papka oynasiga yozing."
+
+msgctxt "wizard.url.cookies.profileHiddenLinux"
+msgid "Profile folders are hidden: press Ctrl+H in the folder dialog to show them."
+msgstr "Profil papkalari yashirilgan: ularni ko'rsatish uchun papka oynasida Ctrl+H tugmalarini bosing."
+
+msgctxt "wizard.url.cookies.profileLabel"
+msgid "Profile folder (optional)"
+msgstr "Profil papkasi (ixtiyoriy)"
+
+msgctxt "wizard.url.cookies.profilePlaceholder"
+msgid "The browser's default profile"
+msgstr "Brauzerning standart profili"
+
 msgctxt "wizard.url.cookies.recommended"
 msgid "Recommended"
 msgstr "Tavsiya etiladi"
@@ -4642,6 +5682,14 @@ msgstr "Tavsiya etiladi"
 msgctxt "wizard.url.cookies.risk"
 msgid "Risk: a cookies.txt contains every logged-in session for that browser — keep it private."
 msgstr "Xavf: cookies.txt o'sha brauzerning barcha kirgan sessiyalarini o'z ichiga oladi — uni shaxsiy saqlang."
+
+msgctxt "wizard.url.cookies.signInStoppedWorking"
+msgid "{{site}} stopped working with your sign-in"
+msgstr "{{site}} kirishingiz bilan ishlashdan to'xtadi"
+
+msgctxt "wizard.url.cookies.signInStoppedWorkingDetail"
+msgid "Downloads from {{site}} now run signed out. Sign in to {{site}} again in <explore>Explore</explore>, and Creelbox will use it."
+msgstr "Endi {{site}} dan yuklamalar tizimga kirmasdan bajariladi. <explore>Kashfiyot</explore> da {{site}} ga qayta kiring va Creelbox undan foydalanadi."
 
 msgctxt "wizard.url.cookies.sourceBrowser"
 msgid "Browser"
@@ -4666,6 +5714,192 @@ msgstr "O'chirilgan"
 msgctxt "wizard.url.cookies.toggleDescription"
 msgid "Helps with videos your own account can watch, like your private videos."
 msgstr "Hisobingiz ko'ra oladigan videolarda, masalan, yopiq videolaringizda yordam beradi."
+
+msgctxt "wizard.url.cookies.useSignInAgain"
+msgid "Use my sign-in again"
+msgstr "Kirishimdan yana foydalanish"
+
+msgctxt "wizard.url.deck.allProfiles"
+msgid "All {{count}} profiles & custom"
+msgstr "Barcha {{count}} ta profil va maxsus"
+
+msgctxt "wizard.url.deck.autoDownloadHint"
+msgid "A link you copy starts straight away with {{profileName}}"
+msgstr "Nusxalagan havolangiz darhol {{profileName}} bilan boshlanadi"
+
+msgctxt "wizard.url.deck.autoDownloadTitle"
+msgid "Auto-download copied links"
+msgstr "Nusxalangan havolalarni avtomatik yuklab olish"
+
+msgctxt "wizard.url.deck.batchPlaceholder"
+msgid "Paste multiple URLs (one per line) — Creelbox automatically removes duplicates…"
+msgstr "Bir nechta URL manzilini joylang (har bir qatorga bittadan) — Creelbox dublikatlarni avtomatik olib tashlaydi…"
+
+#. Plural form "one" for uz: used for counts like 1.
+msgctxt "wizard.url.deck.batchPull_one"
+msgid "Pull {{count}} URL"
+msgstr "{{count}} ta URL ni yuklab olish"
+
+#. Plural form "other" for uz: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.batchPull_other"
+msgid "Pull {{count}} URLs"
+msgstr "{{count}} ta URL ni yuklab olish"
+
+#. Plural form "one" for uz: used for counts like 1.
+msgctxt "wizard.url.deck.batchReady_one"
+msgid "Ready {{count}} URL"
+msgstr "{{count}} ta URL tayyor"
+
+#. Plural form "other" for uz: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.batchReady_other"
+msgid "Ready {{count}} URLs"
+msgstr "{{count}} ta URL tayyor"
+
+msgctxt "wizard.url.deck.batchRemove"
+msgid "Remove {{url}}"
+msgstr "{{url}} ni olib tashlash"
+
+msgctxt "wizard.url.deck.batchScope"
+msgid "Applies the active profile to every item"
+msgstr "Faol profilni har bir elementga qo'llaydi"
+
+msgctxt "wizard.url.deck.clipboardDismiss"
+msgid "Dismiss"
+msgstr "Yopish"
+
+msgctxt "wizard.url.deck.clipboardTitle"
+msgid "Link on clipboard"
+msgstr "Buferdagi havola"
+
+msgctxt "wizard.url.deck.clipboardUse"
+msgid "Use link"
+msgstr "Havolani ishlatish"
+
+#. Plural form "one" for uz: used for counts like 1.
+msgctxt "wizard.url.deck.dedupe_one"
+msgid "{{count}} duplicate cleaned"
+msgstr "{{count}} ta dublikat tozalandi"
+
+#. Plural form "other" for uz: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.dedupe_other"
+msgid "{{count}} duplicates cleaned"
+msgstr "{{count}} ta dublikat tozalandi"
+
+msgctxt "wizard.url.deck.headingAccent"
+msgid "pull it clean."
+msgstr "tiniq tortib oling."
+
+msgctxt "wizard.url.deck.headingLead"
+msgid "Drop a link,"
+msgstr "Havolani tashlang,"
+
+msgctxt "wizard.url.deck.modeBatch"
+msgid "Batch Paste"
+msgstr "Ommaviy joylash"
+
+msgctxt "wizard.url.deck.modeLabel"
+msgid "One link or a list"
+msgstr "Bitta havola yoki ro'yxat"
+
+msgctxt "wizard.url.deck.modeSmart"
+msgid "Smart URL"
+msgstr "Aqlli URL"
+
+msgctxt "wizard.url.deck.output"
+msgid "Output"
+msgstr "Chiqish"
+
+#. Plural form "one" for uz: used for counts like 1.
+msgctxt "wizard.url.deck.peekEntries_one"
+msgid "{{count}} item"
+msgstr "{{count}} ta element"
+
+#. Plural form "other" for uz: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.peekEntries_other"
+msgid "{{count}} items"
+msgstr "{{count}} ta element"
+
+msgctxt "wizard.url.deck.peekFailed"
+msgid "Could not read this link. The buttons below still work."
+msgstr "Bu havolani o'qib bo'lmadi. Quyidagi tugmalar baribir ishlaydi."
+
+msgctxt "wizard.url.deck.peekLooking"
+msgid "Reading the link…"
+msgstr "Havola o'qilmoqda…"
+
+msgctxt "wizard.url.deck.peekPickTracks"
+msgid "Pick tracks"
+msgstr "Treklarni tanlash"
+
+msgctxt "wizard.url.deck.peekSizeApprox"
+msgid "~{{size}} est."
+msgstr "taxm. ~{{size}}"
+
+msgctxt "wizard.url.deck.peekWillPull"
+msgid "Will pull: {{what}}"
+msgstr "Yuklab olinadi: {{what}}"
+
+msgctxt "wizard.url.deck.pinnedDockCount"
+msgid "{{used}} / {{total}} pinned"
+msgstr "{{used}} / {{total}} qadalgan"
+
+msgctxt "wizard.url.deck.pinnedDockMeta"
+msgid "Drag cards here to reorder • Click pin on any profile below"
+msgstr "Tartiblash uchun kartalarni bu yerga sudrab olib boring • Quyidagi istalgan profilda qadash tugmasini bosing"
+
+msgctxt "wizard.url.deck.pinnedDockTitle"
+msgid "URL quick profiles — 1-click switch"
+msgstr "URL tezkor profillari — 1 bosishda almashtirish"
+
+msgctxt "wizard.url.deck.placeholder"
+msgid "Paste any URL — or multiple links (one per line)…"
+msgstr "Istalgan URL manzilini — yoki bir nechta havolani (har bir qatorga bittadan) joylang…"
+
+msgctxt "wizard.url.deck.pullsClear"
+msgid "Clear completed"
+msgstr "Tugallanganlarni tozalash"
+
+#. Plural form "one" for uz: used for counts like 1.
+msgctxt "wizard.url.deck.pullsMore_one"
+msgid "{{count}} more in Downloads"
+msgstr "Yuklamalarda yana {{count}} ta"
+
+#. Plural form "other" for uz: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.pullsMore_other"
+msgid "{{count}} more in Downloads"
+msgstr "Yuklamalarda yana {{count}} ta"
+
+msgctxt "wizard.url.deck.pullsOpen"
+msgid "Open Downloads"
+msgstr "Yuklamalarni ochish"
+
+msgctxt "wizard.url.deck.pullsTitle"
+msgid "Active & recent pulls"
+msgstr "Faol va yaqinda yuklanganlar"
+
+msgctxt "wizard.url.deck.quickProfiles"
+msgid "Quick profiles — 1-click switch"
+msgstr "Tezkor profillar — 1 bosishda almashtirish"
+
+msgctxt "wizard.url.deck.ready"
+msgid "YouTube & 2,000+ sites ready"
+msgstr "YouTube va 2 000+ sayt tayyor"
+
+msgctxt "wizard.url.deck.smartDisabledHint"
+msgid "Batch mode stays on while multiple links are in the box."
+msgstr "Maydonda bir nechta havola turganda ommaviy rejim yoniq qoladi."
+
+msgctxt "wizard.url.deck.subtitle"
+msgid "Paste a single video, playlist, or multiple URLs — Creelbox adapts automatically."
+msgstr "Bitta video, pleylist yoki bir nechta URL manzilini joylang — Creelbox avtomatik moslashadi."
+
+msgctxt "wizard.url.deck.switchProfile"
+msgid "Switch profile"
+msgstr "Profilni almashtirish"
+
+msgctxt "wizard.url.deck.title"
+msgid "URL stream deck"
+msgstr "URL oqim paneli"
 
 msgctxt "wizard.url.downloadConnections.description"
 msgid "Speeds up large downloads by fetching several parts of a video at once. Higher values raise the chance a site limits you."
@@ -4787,14 +6021,6 @@ msgctxt "wizard.url.hotkey.reset"
 msgid "Reset to default"
 msgstr "Standartga qaytarish"
 
-msgctxt "wizard.url.hotkey.sectionDescription"
-msgid "Download whatever link you copy, from any app, without opening Creelbox."
-msgstr "Nusxa olingan havolani, Creelbox ochmasdan, istalgan ilovadan yuklab oling."
-
-msgctxt "wizard.url.hotkey.sectionTitle"
-msgid "Global hotkey"
-msgstr "Global tez tugma"
-
 msgctxt "wizard.url.hotkey.test"
 msgid "Test"
 msgstr "Sinash"
@@ -4843,17 +6069,9 @@ msgctxt "wizard.url.limitRate.off"
 msgid "Off"
 msgstr "O‘chiq"
 
-msgctxt "wizard.url.mascotBusy"
-msgid "Downloading in the background… I can multitask 😎"
-msgstr "Fonda yuklanmoqda… Men bir vaqtda ko'p ish qila olaman 😎"
-
 msgctxt "wizard.url.mascotCollection"
 msgid "Quick queues loaded items with {{profileName}}. Interactive lets you inspect or select items first."
 msgstr "Tez yuklab olish yuklangan elementlarni {{profileName}} bilan navbatga qo'yadi. Interaktiv yuklab olish avval elementlarni ko'rib chiqish yoki tanlash imkonini beradi."
-
-msgctxt "wizard.url.mascotIdle"
-msgid "Drop a link and let Creelbox pull it ✨"
-msgstr "Havolani tashlang, Creelbox uni tortib olsin ✨"
 
 msgctxt "wizard.url.mascotSingle"
 msgid "Quick starts one download with {{profileName}}. Use Interactive for one-off changes."
@@ -4955,17 +6173,9 @@ msgctxt "wizard.url.openedLink.added"
 msgid "Link opened in Creelbox"
 msgstr "Havola Creelbox ilovasida ochildi"
 
-msgctxt "wizard.url.openedLink.replaced"
-msgid "Replaced with the link opened in Creelbox"
-msgstr "Creelbox ilovasida ochilgan havola bilan almashtirildi"
-
 msgctxt "wizard.url.pasteLink"
 msgid "Paste link"
 msgstr "Havolani joylash"
-
-msgctxt "wizard.url.placeholder"
-msgid "https://..."
-msgstr "https://www.youtube.com/watch?v=..."
 
 msgctxt "wizard.url.playlistProbeLimit.current"
 msgid "Current limit: {{count}} items"
@@ -5091,9 +6301,17 @@ msgctxt "wizard.url.playlistScope.to"
 msgid "to"
 msgstr "gacha"
 
+msgctxt "wizard.url.profile.active"
+msgid "Active"
+msgstr "Faol"
+
 msgctxt "wizard.url.profile.activeLabel"
 msgid "Active profile"
 msgstr "Faol profil"
+
+msgctxt "wizard.url.profile.activeUnpinned"
+msgid "Active: {{profileName}} (not pinned)"
+msgstr "Faol: {{profileName}} (qadalmagan)"
 
 msgctxt "wizard.url.profile.badgeBuiltIn"
 msgid "Built-in"
@@ -5107,9 +6325,21 @@ msgctxt "wizard.url.profile.badgeDisabled"
 msgid "Hidden"
 msgstr "Yashirin"
 
+msgctxt "wizard.url.profile.badgeGlobal"
+msgid "Global"
+msgstr "Umumiy"
+
 msgctxt "wizard.url.profile.badgeModified"
 msgid "Modified"
 msgstr "O‘zgartirilgan"
+
+msgctxt "wizard.url.profile.badgeOff"
+msgid "Off"
+msgstr "O'chiq"
+
+msgctxt "wizard.url.profile.badgeOn"
+msgid "On"
+msgstr "Yoniq"
 
 msgctxt "wizard.url.profile.builtinName.audio-only"
 msgid "Audio only"
@@ -5163,9 +6393,37 @@ msgctxt "wizard.url.profile.builtinName.subtitles-only"
 msgid "Subtitles only"
 msgstr "Faqat subtitrlar"
 
+msgctxt "wizard.url.profile.capabilityOverride"
+msgid "Override"
+msgstr "Almashtirish"
+
+msgctxt "wizard.url.profile.capabilitySponsorBlock"
+msgid "SB"
+msgstr "SB"
+
+msgctxt "wizard.url.profile.capabilitySubtitles"
+msgid "+Subs"
+msgstr "+Sub"
+
 msgctxt "wizard.url.profile.changeGlobalDestination"
 msgid "Change global destination"
 msgstr "Umumiy saqlash manzilini o'zgartirish"
+
+msgctxt "wizard.url.profile.chooseFolder"
+msgid "Choose another folder…"
+msgstr "Boshqa jild tanlash…"
+
+msgctxt "wizard.url.profile.custom"
+msgid "Custom"
+msgstr "Maxsus"
+
+msgctxt "wizard.url.profile.density.grid"
+msgid "Grid view"
+msgstr "Katak ko'rinishi"
+
+msgctxt "wizard.url.profile.density.list"
+msgid "Compact list"
+msgstr "Ixcham ro'yxat"
 
 msgctxt "wizard.url.profile.destinationDetail.global"
 msgid "Using global destination"
@@ -5199,17 +6457,61 @@ msgctxt "wizard.url.profile.editActive"
 msgid "Edit active profile"
 msgstr "Faol profilni tahrirlash"
 
-msgctxt "wizard.url.profile.enableHint"
-msgid "Hidden profiles stay here but disappear from every profile picker."
-msgstr "Yashirin profillar shu yerda qoladi, lekin barcha tanlagichlardan yo'qoladi."
+msgctxt "wizard.url.profile.emptySlotHint"
+msgid "Pin below"
+msgstr "Quyidan qadang"
+
+msgctxt "wizard.url.profile.emptySlotTitle"
+msgid "Slot #{{index}}"
+msgstr "O'rin #{{index}}"
 
 msgctxt "wizard.url.profile.enableToggleAria"
 msgid "Show profile in pickers: {{profileName}}"
 msgstr "Tanlagichlarda profilni ko'rsatish: {{profileName}}"
 
+msgctxt "wizard.url.profile.filter.all"
+msgid "All"
+msgstr "Hammasi"
+
+msgctxt "wizard.url.profile.filter.audio"
+msgid "Audio & subs"
+msgstr "Audio va subtitrlar"
+
+msgctxt "wizard.url.profile.filter.custom"
+msgid "Custom"
+msgstr "Maxsus"
+
+msgctxt "wizard.url.profile.filter.hidden"
+msgid "Hidden"
+msgstr "Yashirin"
+
+msgctxt "wizard.url.profile.filter.pinned"
+msgid "Pinned to URL"
+msgstr "URL ga qadalgan"
+
+msgctxt "wizard.url.profile.filter.video"
+msgid "Video"
+msgstr "Video"
+
+msgctxt "wizard.url.profile.hidden"
+msgid "Hidden"
+msgstr "Yashirin"
+
+msgctxt "wizard.url.profile.hiddenToggle"
+msgid "Hidden"
+msgstr "Yashirin"
+
 msgctxt "wizard.url.profile.lastEnabledHint"
 msgid "Keep at least one profile available."
 msgstr "Kamida bitta profilni mavjud saqlang."
+
+msgctxt "wizard.url.profile.libraryEmpty"
+msgid "No profile matches that."
+msgstr "Bunga mos profil yo'q."
+
+msgctxt "wizard.url.profile.libraryEmptyClear"
+msgid "Clear search and filter"
+msgstr "Qidiruv va filtrni tozalash"
 
 msgctxt "wizard.url.profile.manageProfiles"
 msgid "Manage profiles"
@@ -5222,6 +6524,10 @@ msgstr "Quick Download, ko'p URL va pleylistlar uchun faol profilni o'zgartiring
 msgctxt "wizard.url.profile.menuTitle"
 msgid "Switch profile"
 msgstr "Profilni almashtirish"
+
+msgctxt "wizard.url.profile.modified"
+msgid "Modified"
+msgstr "O'zgartirilgan"
 
 msgctxt "wizard.url.profile.movableProfile"
 msgid "movable profile"
@@ -5259,29 +6565,49 @@ msgctxt "wizard.url.profile.outputMissing"
 msgid "This profile saves to a folder that isn't set. Choose a folder in the profile, or set it back to the default."
 msgstr "Bu profil belgilanmagan jildga saqlaydi. Profilda jildni tanlang yoki uni standartga qaytaring."
 
-msgctxt "wizard.url.profile.panelDescription"
-msgid "Create, select, edit, or remove reusable download setups."
-msgstr "Qayta ishlatiladigan yuklab olish sozlamalarini yarating, tanlang, tahrirlang yoki olib tashlang."
-
 msgctxt "wizard.url.profile.panelTitle"
 msgid "Download Profiles"
 msgstr "Yuklab olish profillari"
+
+msgctxt "wizard.url.profile.pinAria"
+msgid "Pin {{profileName}} to the URL screen"
+msgstr "{{profileName}} ni URL ekraniga qadash"
+
+msgctxt "wizard.url.profile.pinnedFull"
+msgid "The URL screen shows {{count}} at a time. Pin more and they wait for a free slot."
+msgstr "URL ekrani bir vaqtda {{count}} tasini ko'rsatadi. Ko'proq qadasangiz, ular bo'sh o'rin kutadi."
+
+msgctxt "wizard.url.profile.previewOnUrl"
+msgid "Preview on URL screen"
+msgstr "URL ekranida ko'rib chiqish"
 
 msgctxt "wizard.url.profile.remove"
 msgid "Remove"
 msgstr "Olib tashlash"
 
-msgctxt "wizard.url.profile.reorderHint"
-msgid "Drag a profile to move it. Every profile picker follows this order."
-msgstr "Profilni ko‘chirish uchun uni sudrab olib boring. Har bir profil tanlagich shu tartibga amal qiladi."
-
 msgctxt "wizard.url.profile.reset"
 msgid "Reset"
 msgstr "Qayta tiklash"
 
+msgctxt "wizard.url.profile.resetOrder"
+msgid "Reset order"
+msgstr "Tartibni tiklash"
+
 msgctxt "wizard.url.profile.savesTo"
 msgid "Saves to"
 msgstr "Saqlanadigan joy"
+
+msgctxt "wizard.url.profile.searchLabel"
+msgid "Search profiles"
+msgstr "Profillarni qidirish"
+
+msgctxt "wizard.url.profile.searchPlaceholder"
+msgid "Search profiles, 4K, H.264…"
+msgstr "Profillar, 4K, H.264 ni qidirish…"
+
+msgctxt "wizard.url.profile.selected"
+msgid "Selected"
+msgstr "Tanlangan"
 
 msgctxt "wizard.url.profile.switchAria"
 msgid "Switch download profile: {{profileName}}"
@@ -5290,6 +6616,30 @@ msgstr "Yuklab olish profilini almashtirish: {{profileName}}"
 msgctxt "wizard.url.profile.switchTitle"
 msgid "Switch download profile"
 msgstr "Yuklab olish profilini almashtirish"
+
+msgctxt "wizard.url.profile.unpinAria"
+msgid "Unpin {{profileName}} from the URL screen"
+msgstr "{{profileName}} ni URL ekranidan yechish"
+
+msgctxt "wizard.url.profile.urlSlot"
+msgid "URL #{{index}}"
+msgstr "URL #{{index}}"
+
+msgctxt "wizard.url.profile.use"
+msgid "Use"
+msgstr "Ishlatish"
+
+msgctxt "wizard.url.profile.useGlobalFolder"
+msgid "Use the global folder"
+msgstr "Umumiy jilddan foydalanish"
+
+msgctxt "wizard.url.profile.visible"
+msgid "Visible"
+msgstr "Ko'rinadigan"
+
+msgctxt "wizard.url.profile.visibleBadge"
+msgid "{{visible}} visible • {{pinned}} pinned to URL"
+msgstr "{{visible}} ta ko'rinadigan • {{pinned}} ta URL ga qadalgan"
 
 msgctxt "wizard.url.proxy.clear"
 msgid "Clear"
@@ -5342,54 +6692,6 @@ msgstr "Anonim signal va sozlash hisobotlarini yuborish"
 msgctxt "wizard.url.reports.toggleDescription"
 msgid "No tracking. Once a day, an anonymous heartbeat sends the app version, install channel, OS, language, country and roughly how long ago Creelbox was installed, so we can count active and new users. When Creelbox sets up or updates its download engine or media tools, it also reports whether that worked and roughly how long it took. No IDs, URLs, video titles or filenames."
 msgstr "Kuzatuv yo'q. Kuniga bir marta anonim signal ilova versiyasi, o'rnatish kanali, OT, til, mamlakat va Creelbox taxminan qachon o'rnatilganini yuboradi — shunda faol va yangi foydalanuvchilarni sanay olamiz. Creelbox yuklash mexanizmi yoki media vositalarini o'rnatganda yoki yangilaganda, u ishlagani va taxminan qancha vaqt olgani haqida ham xabar beradi. ID, URL, video sarlavhalari yoki fayl nomlari yuborilmaydi."
-
-msgctxt "wizard.url.settings.behaviorDescription"
-msgid "Global behavior that affects profile-driven downloads too."
-msgstr "Profillar orqali boshqariladigan yuklamalarga ham taʼsir qiluvchi global xatti-harakat."
-
-msgctxt "wizard.url.settings.behaviorHeading"
-msgid "Download behavior"
-msgstr "Yuklash xatti-harakati"
-
-msgctxt "wizard.url.settings.inputHeading"
-msgid "Input"
-msgstr "Kiritish"
-
-msgctxt "wizard.url.style.aurora.description"
-msgid "Glass panels over a moving sky. Needs graphics acceleration."
-msgstr "Harakatlanuvchi osmon ustidagi shishasimon panellar. Grafik tezlatish kerak."
-
-msgctxt "wizard.url.style.aurora.label"
-msgid "Aurora"
-msgstr "Aurora"
-
-msgctxt "wizard.url.style.minimal.description"
-msgid "Solid, quiet surfaces. Runs light on any computer."
-msgstr "Zich, sokin yuzalar. Istalgan kompyuterda yengil ishlaydi."
-
-msgctxt "wizard.url.style.minimal.label"
-msgid "Minimal"
-msgstr "Minimalistik"
-
-msgctxt "wizard.url.style.modeDescription"
-msgid "Both styles come in light and dark."
-msgstr "Ikkala uslub ham yorug' va qorong'i variantda mavjud."
-
-msgctxt "wizard.url.style.modeLabel"
-msgid "Style"
-msgstr "Uslub"
-
-msgctxt "wizard.url.style.panelDescription"
-msgid "How Creelbox looks. Switch between light and dark in the footer."
-msgstr "Creelbox ko'rinishini sozlang. Yorug' va qorong'i rejim o'rtasida pastki qatorda almashtiring."
-
-msgctxt "wizard.url.style.panelTitle"
-msgid "Appearance"
-msgstr "Ko'rinish"
-
-msgctxt "wizard.url.style.unavailableNotice"
-msgid "{{style}} needs graphics acceleration, which isn't available right now, so Creelbox is showing {{fallback}}."
-msgstr "{{style}} uchun grafik tezlatish kerak, hozir u mavjud emas, shuning uchun Creelbox {{fallback}} uslubini ko'rsatmoqda."
 
 msgctxt "wizard.url.tabs.profiles"
 msgid "Profiles"

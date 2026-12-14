@@ -1,10 +1,14 @@
 {
 	"about": {
 		"button": "Teave",
+		"forkNotice": "Loodud Antonio Orionuse GPLv3 projekti põhjal. Sellest sõltumatu ega ole selle autori poolt heaks kiidetud.",
 		"githubLink": "GitHub",
-		"licenseLine": "GPLv3 · autor Antonio Orionus",
+		"headlineSubtitle": "Sisseehitatud brauseriga allalaadija",
+		"licenseLine": "GPLv3 · autor Mohamed Fayis Elayodath",
+		"meta": "Versioon {{version}} • Tasuta ja avatud lähtekoodiga • Windows, macOS ja Linux",
 		"openTitle": "Teave Creelbox kohta",
-		"tagline": "Kiire ja mugav allalaadija YouTube’i ja 2000+ muu saidi jaoks.",
+		"reportIssue": "Teata veast",
+		"tagline": "Kleepige link või sirvige selleni. YouTube ja üle 2000 muu saidi.",
 		"thirdPartyNotices": "Kuva kolmandate osapoolte teatised",
 		"websiteLink": "Veebisait"
 	},
@@ -20,8 +24,6 @@
 		"feedbackNudge": "Kas Creelbox meeldib? Kuulaksin hea meelega teie arvamust! 💬",
 		"logs": "Logid",
 		"saveDiagnostics": "Salvesta diagnostikafail",
-		"saveDiagnosticsDescription": "Paneb teie logid ja rakenduse andmed ühte faili kausta Allalaadimised, mis on valmis GitHubi probleemiaruandele lisamiseks. Teie kasutajakausta nimi eemaldatakse; videolingid ja pealkirjad jäävad alles.",
-		"styleHint": "Uus: valige siin Aurora või Minimaalne",
 		"theme": "Kujundus",
 		"zoomIn": "Suumi sisse",
 		"zoomOut": "Suumi välja"
@@ -57,16 +59,6 @@
 			"reload": "Laadi uuesti"
 		}
 	},
-	"donate": {
-		"copied": "Kopeeritud!",
-		"copyAddress": "Kopeeri aadress",
-		"description": "Creelbox on tasuta ja avatud lähtekoodiga, ilma reklaamide ja tasulise versioonita. Annetused on vabatahtlikud ega anna mõju arenduskavale.",
-		"footerLabel": "Anneta",
-		"footerTooltip": "Toeta Creelboxt",
-		"qrAlt": "{{coin}} annetusaadressi QR-kood",
-		"title": "Toeta Creelboxt",
-		"warning": "Krüptomaksed on tagasipööramatud. Saatke ainult kuvatud võrgus ja kontrollige kogu aadressi."
-	},
 	"errors": {
 		"noSubtitlesIn": "Sellel videol pole subtiitreid keeltes: {{languages}}.",
 		"ytdlp": {
@@ -78,6 +70,7 @@
 			"geoBlocked": "See video pole teie piirkonnas saadaval.",
 			"ipBlock": "Sait blokeerib sellelt ühenduselt tulevad päringud. Proovige hiljem uuesti.",
 			"loginRequired": "See video nõuab sisselogitud kontot.",
+			"mediaUrlRefused": "Sait keeldus pärast lehe lugemist meedialingist, mis tähendab tavaliselt, et link on aegunud või ekstraktor on vananenud. Uue lingi toomiseks proovige uuesti; kui tõrge kordub, uuendage sätetes yt-dlp-d.",
 			"missingDependency": "Creelbox ei leidnud FFmpegi ega FFprobe’i. Käivitage seadistus uuesti või määrake FFmpegi asukoht ning proovige allalaadimist uuesti.",
 			"network": "Võrgutõrge. Kontrollige ühendust ja proovige uuesti.",
 			"noSubtitles": "Sellel videol pole subtiitreid soovitud keeltes.",
@@ -100,6 +93,21 @@
 			"proxyTitle": "Avasta ei saa teie puhverserveri kaudu ühendust",
 			"retry": "Proovi uuesti"
 		},
+		"home": {
+			"body": "Sirvige Creelboxis reklaamivabalt. Paremklõpsake mis tahes videot, esitusloendit või Shortsi, et see oma aktiivse profiiliga alla laadida.",
+			"dial": {
+				"archive": "Filmid, kontserdid ja loengud",
+				"bandcamp": "Täisalbumid ja FLAC",
+				"dailymotion": "HD-ülekanded",
+				"reddit": "Video koos ühendatud heliga",
+				"soundcloud": "Setid, miksid ja kadudeta heli",
+				"twitch": "Varasemad ülekanded ja klipid",
+				"vimeo": "4K ProRes ja kino",
+				"youtube": "Videod, Shortsid ja miksid"
+			},
+			"titleAccent": "üle 2000 toetatud saidi",
+			"titleLead": "Avasta"
+		},
 		"linkCallout": {
 			"body": "Paremklõpsake lehel mis tahes video-, esitusloendi- või kanalilinki, et see oma aktiivse profiiliga alla laadida, valida teine profiil või avada samm-sammuline voog.",
 			"title": "Allalaadimiseks paremklõpsake linki"
@@ -113,6 +121,7 @@
 				"uploads": "Laadi üleslaaditud videod alla taustal",
 				"watchLater": "Laadi loend Vaata hiljem alla taustal"
 			},
+			"chooseFromList": "Valige, mida alla laadida…",
 			"copyLink": "Kopeeri link",
 			"downloadFirst": "Laadi alla esimesed {{count}}",
 			"downloadThisVideo": "Laadi see video alla · {{profileName}}",
@@ -144,7 +153,6 @@
 			"useExplore": "Kasuta Avasta sisselogimist"
 		},
 		"settings": {
-			"description": "Sirvige Creelboxs YouTube’i või mis tahes muud saiti ja logige sisse videote jaoks, mis nõuavad kontot.",
 			"idleUnload": "Vabasta mälu eemal olles",
 			"idleUnloadDescription": "Pärast 5 minutit teisel vahekaardil suletakse YouTube’i avaleht või otsinguleht. Tagasi tulles laaditakse see uuesti, mis võtab paar sekundit.",
 			"searchEngine": "Otsingumootor",
@@ -155,14 +163,37 @@
 			"signOutConfirm": "Logi välja",
 			"signOutConfirmBody": "See kustutab Avastas kõik teie sisselogimised ja sirvimisandmed kõigil saitidel. Kontot nõudvad allalaadimised ebaõnnestuvad, kuni logite uuesti sisse.",
 			"signOutConfirmTitle": "Kas logida Avastast välja?",
-			"signOutDescription": "Kustutab Avastas kõik teie sisselogimised ja sirvimisandmed kõigil saitidel.",
-			"title": "Avasta"
+			"signOutDescription": "Kustutab Avastas kõik teie sisselogimised ja sirvimisandmed kõigil saitidel."
+		},
+		"sniffer": {
+			"activeProfile": "Aktiivne profiil",
+			"detected_one": "{{count}} tuvastatud",
+			"detected_other": "{{count}} tuvastatud",
+			"empty": "Sellelt lehelt ei leitud midagi esitatavat.",
+			"failed": "Seda lehte ei õnnestunud lugeda.",
+			"found_one": "{{count}} esitatav voog sellel lehel",
+			"found_other": "{{count}} esitatavat voogu sellel lehel",
+			"open": "Vood sellel lehel",
+			"pickSome": "Valige ülalolev voog",
+			"pullOne": "Laadi alla {{title}}",
+			"pullSelected_one": "Laadi alla {{count}} valitud",
+			"pullSelected_other": "Laadi alla {{count}} valitud",
+			"reading": "Lehe lugemine…",
+			"title": "Lehelt tuvastatud"
 		},
 		"tabLabel": "Avasta",
+		"tabs": {
+			"aria": "Avatud lehed",
+			"close": "Sulge see leht",
+			"open": "Uus leht",
+			"untitled": "Uus leht"
+		},
 		"toolbar": {
 			"adBlock": {
 				"accountNote": "YouTube võib sisselogitud kontode puhul reklaamiblokeerijatele vastu töötada.",
 				"aria": "Reklaamiblokeerija",
+				"blocked_one": "{{count}} päring sellel lehel blokeeritud",
+				"blocked_other": "{{count}} päringut sellel lehel blokeeritud",
 				"off": "Reklaamiblokeerija: väljas – klõpsake sisselülitamiseks",
 				"on": "Reklaamiblokeerija: sees – klõpsake väljalülitamiseks",
 				"starting": "Reklaamiblokeerija: käivitub – klõpsake väljalülitamiseks",
@@ -171,20 +202,33 @@
 			"addressAria": "Aadress",
 			"addressPlaceholder": "Otsige {{engine}} või avage mis tahes sait (Vimeo, Instagram…)",
 			"aria": "Avasta brauseri juhtelemendid",
+			"autoDownload": {
+				"aria": "Laadi kopeeritud lingid automaatselt alla",
+				"hint": "Laadi kopeeritud lingid automaatselt alla profiiliga {{profileName}}"
+			},
 			"back": "Tagasi",
 			"compactLayout": "Kompaktne paigutus",
 			"download": "Laadi alla",
 			"downloadWithProfile": "Laadi alla · {{profileName}}",
+			"focus": "Kinorežiim",
+			"focusExit": "Välju kinorežiimist",
 			"forward": "Edasi",
 			"fullLayout": "Kuva täielik paigutus",
 			"grabUnavailable": "Allalaadimiseks avage video, esitusloend või kanal",
-			"home": "YouTube’i avaleht",
+			"home": "Avasta avaleht",
 			"interactiveHint": "Interaktiivne allalaadimine: valige vorming, subtiitrid ja muu…",
+			"mute": "Vaigista see leht",
 			"refusedHint": "Avasta ei saa seda aadressi avada.",
 			"reload": "Laadi uuesti",
+			"scheme": {
+				"insecure": "Krüptimata",
+				"none": "Ühtegi lehte pole laaditud",
+				"secure": "Krüptitud ühendus"
+			},
 			"searchTooLong": "See otsing on liiga pikk.",
 			"thisVideo": "See video",
 			"thisVideoHint": "Laadi alla ainult see video profiiliga {{profileName}}",
+			"unmute": "Lülita selle lehe heli sisse",
 			"zoom": {
 				"hint": "Lehe suum: {{percent}}%",
 				"in": "Suumi sisse",
@@ -255,6 +299,7 @@
 		"exploreSignOutFailed": "Avastast väljalogimine ebaõnnestus. Proovige uuesti.",
 		"filenameFolderTooDeep": "See kaust on teie süsteemi jaoks liiga sügaval. Allalaadimine võib endiselt ebaõnnestuda – valige lühem kaust.",
 		"filenameTemplateCannotFit": "Selle video nimesse ei mahu kõik teie malli osad, seega kasutati vaikenime.",
+		"folderPickerFailed": "Kaustavalijat ei õnnestunud avada.",
 		"folderSelectFailed": "Kaustavalija avamine ebaõnnestus.",
 		"hotkey": {
 			"alreadyQueued": "Juba järjekorras – koopiat ei lisatud",
@@ -353,6 +398,7 @@
 		}
 	},
 	"queue": {
+		"addUrl": "Lisa URL",
 		"artifact": {
 			"companion": "Kaasfail",
 			"description": "Kirjeldus",
@@ -366,7 +412,7 @@
 		"attentionBadge_other": "{{count}} allalaadimist vajab teie tähelepanu",
 		"autoRemoveCompleted": {
 			"hint": "Eemaldab iga allalaadimise loendist mõni sekund pärast selle lõppu. Failid jäävad teie kausta.",
-			"label": "Tühjenda valmis automaatselt"
+			"label": "Automaatne tühjendamine"
 		},
 		"cancelAllTitle": "Tühista kõik aktiivsed ja ootel allalaadimised",
 		"choice": {
@@ -398,19 +444,69 @@
 		},
 		"clearTitle": "Tühjenda lõpetatud allalaadimised",
 		"empty": "Järjekorda pandud allalaadimised ilmuvad siia",
+		"emptyDescription": "URL-i väljalt, vahekaardilt Avasta või globaalse kiirklahviga alustatud allalaadimised ilmuvad siia.",
 		"filterAll": "Kõik",
 		"filtersLabel": "Järjekorra olekufiltrid",
+		"find": {
+			"allSites": "Kõik saidid",
+			"clear": "Tühjenda",
+			"media": {
+				"all": "Kõik tüübid",
+				"audio": "Ainult heli",
+				"subtitles": "Subtiitrid",
+				"video": "Video"
+			},
+			"mediaLabel": "Filtreeri salvestatava sisu järgi",
+			"noMatches": "Ükski allalaadimine ei vasta filtritele",
+			"noMatchesDescription": "Proovige otsing tühjendada või lülituda tagasi valikule Kõik.",
+			"placeholder": "Otsi pealkirja, URL-i, vormingut…",
+			"reset": "Lähtesta filtrid",
+			"siteLabel": "Filtreeri saidi järgi"
+		},
 		"globalActionsLabel": "Kõik üksused",
-		"header": "Allalaadimised",
+		"inspector": {
+			"added": "Lisatud",
+			"copied": "Kopeeritud",
+			"copyLink": "Kopeeri link",
+			"copyLogs": "Kopeeri diagnostikalogi",
+			"details": "Üksikasjad",
+			"emptyDescription": "Valige rida, et näha, kust see pärineb, mida salvestatakse ja millised failid loodi.",
+			"emptyTitle": "Midagi pole valitud",
+			"errorTitle": "Edastust ei õnnestunud lõpetada",
+			"files": "Failid ({{count}})",
+			"finished": "Lõpetatud",
+			"format": "Vorming",
+			"inspectLogs": "Vaata logisid",
+			"label": "Allalaadimise üksikasjad",
+			"logs": "Logid",
+			"missing": "Puudub",
+			"noFiles": "Faile veel pole.",
+			"noLogs": "Siin pole veel midagi. Logi hõlmab ainult praegust käitamist ega säili taaskäivitamiste vahel.",
+			"notSet": "Määramata",
+			"off": "Väljas",
+			"openFolder": "Ava",
+			"progress": "Edenemine",
+			"remove": "Eemalda",
+			"retryNow": "Proovi kohe uuesti",
+			"savingTo": "Salvestatakse kausta",
+			"source": "Allikas",
+			"sponsorBlock": "SponsorBlock",
+			"state": "Olek",
+			"subtitles": "Subtiitrid",
+			"unknown": "Teadmata"
+		},
+		"inspectorToggle": "Kuva või peida üksikasjade paneel",
 		"item": {
 			"audioKept": "Heli pole eemaldatud",
 			"audioKeptSubtitlesFailed": "Heli pole eemaldatud · mõned subtiitrid ebaõnnestusid",
 			"cancel": "Tühista",
 			"defaultError": "Allalaadimine ebaõnnestus",
 			"openDestinationFolder": "Ava sihtkaust",
+			"openDestinationFolderShort": "Näita",
 			"pause": "Peata",
 			"pendingOnly": "Ainult ootel",
 			"pullNow": "Käivita kohe – jäta järjekord vahele",
+			"pullNowShort": "Eelista",
 			"qualityLimited": "Piiratud: {{height}}p",
 			"qualityLimitedSubtitlesFailed": "Piiratud: {{height}}p · mõned subtiitrid ebaõnnestusid",
 			"remove": "Eemalda",
@@ -430,7 +526,8 @@
 			"statusRunning": "Allalaadimine",
 			"subtitleLanguagesMissing": "Subtiitreid pole keeltes: {{languages}}",
 			"waitingForSite": "Ootab saiti {{site}} kuni {{time}}",
-			"waitingHint": "{{site}} piirab selle ühenduse päringuid. Creelbox toob selle lingi üksikasjad pärast kellaaega {{time}}, et piirang jõuaks lõppeda."
+			"waitingHint": "{{site}} piirab selle ühenduse päringuid. Creelbox toob selle lingi üksikasjad pärast kellaaega {{time}}, et piirang jõuaks lõppeda.",
+			"waitingHintDownload": "{{site}} piirab selle ühenduse päringuid. Creelbox ei alusta saidilt {{site}} ühtegi allalaadimist enne kellaaega {{time}}, et piirang jõuaks lõppeda."
 		},
 		"listOffer": {
 			"dismiss": "Sule",
@@ -452,15 +549,55 @@
 			},
 			"hint": "Lisab loendi eraldi reana. See video jäetakse välja."
 		},
+		"pauseAll": "Peata kõik",
 		"pauseAllTitle": "Peata kõik aktiivsed allalaadimised ja takista uute algust",
 		"pausedBanner": "Järjekord on peatatud – ootel üksused ei käivitu, kuni selle jätkate",
+		"quickAdd": {
+			"cancel": "Loobu",
+			"confirm": "Lisa järjekorda",
+			"description": "Laaditakse alla kehtiva profiiliga. URL-i kuval saab allalaadimise seadistada üksikasjalikult.",
+			"placeholder": "https://www.youtube.com/watch?v=…",
+			"profileLabel": "Laaditakse alla profiiliga",
+			"title": "Lisa link järjekorda",
+			"urlLabel": "Link"
+		},
+		"resumeAll": "Jätka kõiki",
 		"resumeAllTitle": "Jätka peatatud allalaadimisi ja lase järjekorral edasi minna",
 		"resumeQueueAction": "Jätka järjekorda",
-		"selectedActionsLabel": "Valitud üksused",
-		"selectionSummary": "{{selected}} valitud · {{total}} kokku",
+		"retryFailed_one": "Proovi ebaõnnestunut uuesti ({{count}})",
+		"retryFailed_other": "Proovi ebaõnnestunuid uuesti ({{count}})",
+		"select": {
+			"all": "Vali kõik kuvatud allalaadimised",
+			"clear": "Tühjenda",
+			"count_one": "{{count}} valitud",
+			"count_other": "{{count}} valitud",
+			"row": "Vali {{title}}"
+		},
+		"sort": {
+			"addedDesc": "Uusimad enne",
+			"label": "Sordi järjekord",
+			"progressDesc": "Edenemine",
+			"sizeDesc": "Suurim maht",
+			"statusAsc": "Olek",
+			"titleAsc": "Pealkiri A–Z"
+		},
+		"statusGroup": {
+			"active": "Aktiivsed",
+			"all": "Kõik",
+			"done": "Lõpetatud",
+			"error": "Tõrge",
+			"paused": "Peatatud"
+		},
+		"statusStrip": {
+			"build": "Creelbox {{version}}",
+			"profile": "Profiil: {{name}}",
+			"switchProfile": "Muuda kehtivat profiili: {{name}}"
+		},
+		"summaryBar": "{{active}} aktiivne • {{paused}} peatatud • {{done}} lõpetatud • {{error}} tõrget",
 		"tabLabel": "Allalaadimised",
 		"tabTip": "Allalaadimised asuvad nüüd vahekaardil Allalaadimised – avage see igal ajal edenemise jälgimiseks.",
 		"table": {
+			"actions": "Toimingud",
 			"added": "Lisatud",
 			"artifacts": "Artefaktid",
 			"columnDropped": "Veerg „{{column}}“ asetati maha.",
@@ -483,6 +620,13 @@
 			"sortBy": "Sordi: {{label}}",
 			"status": "Olek",
 			"title": "Pealkiri"
+		},
+		"totalCount_one": "{{count}} kokku",
+		"totalCount_other": "{{count}} kokku",
+		"view": {
+			"cards": "Kuva kaartidena",
+			"label": "Kuidas allalaadimisi kuvatakse",
+			"table": "Kuva tabelina"
 		}
 	},
 	"releaseNotes": {
@@ -514,6 +658,10 @@
 			"downloadFailed": {
 				"body": "Kontrollige oma internetiühendust ja proovige uuesti.",
 				"title": "Creelbox vajaliku allalaadimine ebaõnnestus"
+			},
+			"downloadStalled": {
+				"body": "Teie ühendus allalaadimisserveriga on liiga aeglane või katkeb pidevalt. Proovige uuesti.",
+				"title": "Allalaadimine jäi seisma"
 			},
 			"extractFailed": {
 				"body": "Proovige uuesti, et see värskelt alla laadida.",
@@ -569,7 +717,6 @@
 		"title": "Seadistamine vajab teie abi"
 	},
 	"selectionOrder": {
-		"editorTitle": "Kuidas see profiil valib",
 		"rank": {
 			"aacFileType": {
 				"label": "AAC-heli",
@@ -669,6 +816,127 @@
 		"whyLabel": "Miks see?",
 		"whyTitle": "Miks profiil selle valis"
 	},
+	"settings": {
+		"appearance": {
+			"aboutDesc": "Versioon ja litsents, jagamine ning vigadest teatamine.",
+			"language": "Keel",
+			"languageDesc": "Creelbox räägib viiekümnes keeles.",
+			"theme": "Kujundus",
+			"themeCycleSub": "Külgriba nupp vahetab sama sätet",
+			"themeDarkSub": "Creelboxi tume tint",
+			"themeDesc": "Järgige süsteemi või valige hele või tume kujundus. Külgriba nupp vahetab sama sätet.",
+			"themeLightSub": "Puhas münt ja valge",
+			"themeSystemSub": "Järgi OS-i välimust",
+			"zoom": "Liidese suurus",
+			"zoomDesc": "Skaleerib iga ekraani."
+		},
+		"autoSaved": "Automaatselt salvestatud",
+		"behavior": {
+			"reportsFootnote": "Paneb teie logid ja rakenduse andmed ühte faili kausta Allalaadimised, mis on valmis GitHubi probleemiaruandele lisamiseks. Teie kasutajakausta nimi eemaldatakse; videolingid ja pealkirjad jäävad alles."
+		},
+		"files": {
+			"resetDefault": "Lähtesta vaikeväärtus"
+		},
+		"groups": {
+			"about": "Teave Creelboxi kohta",
+			"appearance": "Välimus",
+			"atOnce": "Üheaegselt",
+			"connection": "Ühendus",
+			"cookies": "Küpsised",
+			"explore": "Avasta",
+			"failures": "Kui midagi läheb valesti",
+			"files": "Nimed ja kaustad",
+			"media": "Meediaeelistused",
+			"pacing": "Tempo",
+			"playlists": "Esitusloendid",
+			"shortcut": "Kiirklahv",
+			"speed": "Kiirus",
+			"whileRunning": "Töötamise ajal"
+		},
+		"nav": {
+			"about": "Teave",
+			"appearance": "Välimus",
+			"behavior": "Käitumine",
+			"cookies": "Küpsised",
+			"downloads": "Allalaadimised",
+			"explore": "Avasta",
+			"files": "Failid ja kaustad",
+			"heading": "Sätted",
+			"label": "Sätete jaotised",
+			"network": "Võrk",
+			"playlists": "Esitusloendid",
+			"profiles": "Profiilid"
+		},
+		"navGroup": {
+			"browser": "Brauser ja autentimine",
+			"engine": "Mootor ja võrk",
+			"general": "Üldine",
+			"system": "Süsteem"
+		},
+		"navPill": {
+			"all": "Kõik",
+			"hidden": "Peidetud",
+			"off": "Väljas"
+		},
+		"network": {
+			"pacingValuesSub": "Väärtused on sekundites"
+		},
+		"savedFlash": "Salvestatud ✓",
+		"search": {
+			"clear": "Tühjenda",
+			"empty": "Sätetes ei vasta miski päringule „{{query}}“.",
+			"placeholder": "Otsi sätetest… (Ctrl+F)",
+			"resultsCount_one": "Leiti {{count}} jaotis — muutke otse allpool.",
+			"resultsCount_other": "Leiti {{count}} jaotist — muutke otse allpool.",
+			"resultsHeading": "Otsingutulemused päringule „{{query}}“"
+		},
+		"sections": {
+			"about": {
+				"lede": "Mis see on ja kuidas meile sellest teada anda.",
+				"title": "Teave"
+			},
+			"appearance": {
+				"lede": "Kuidas aken välja näeb ja mis keelt see räägib.",
+				"title": "Välimus"
+			},
+			"behavior": {
+				"lede": "Mida rakendus töötamise ajal teeb ja mida alles jätab.",
+				"title": "Käitumine"
+			},
+			"cookies": {
+				"lede": "Kuidas Creelbox tõestab saidile, et olete sisse logitud.",
+				"title": "Küpsised"
+			},
+			"downloads": {
+				"lede": "Kui palju asju korraga töötab ja mis juhtub, kui mõni ebaõnnestub.",
+				"title": "Allalaadimised"
+			},
+			"explore": {
+				"lede": "Creelboxi sisseehitatud brauser ja selle hoitav sisselogimine.",
+				"title": "Avasta"
+			},
+			"files": {
+				"lede": "Kuidas lõpetatud allalaadimine nimetatakse ja kuhu see salvestatakse.",
+				"title": "Failid ja kaustad"
+			},
+			"network": {
+				"lede": "Kuidas päringud sellest arvutist väljuvad ja kui kiiresti need liiguvad.",
+				"title": "Võrk"
+			},
+			"playlists": {
+				"lede": "Kui suurt osa pikast loendist Creelbox enne teie valikut vaatab.",
+				"title": "Esitusloendid"
+			},
+			"profiles": {
+				"lede": "Millise raja ja pildi Creelbox esimesena valib.",
+				"title": "Profiilid"
+			}
+		},
+		"stepper": {
+			"decrease": "Vähem: {{label}}",
+			"increase": "Rohkem: {{label}}"
+		}
+	},
 	"share": {
 		"copied": "Kopeeritud!",
 		"copyLink": "Kopeeri link",
@@ -731,6 +999,7 @@
 		"remintingToken": "YouTube'i allalaadimise uuesti ettevalmistamine…",
 		"retryingSponsorBlock": "SponsorBlock pole saadaval, proovin uuesti ({{attempt}}/{{total}})…",
 		"retryingTransfer": "Ühendus soikus, proovin uuesti ({{attempt}}/{{total}})…",
+		"retryingWithoutSignIn": "Proovin uuesti ilma teie Avasta sisselogimiseta…",
 		"signingInWithExplore": "Sisselogimine teie Avasta kontoga…",
 		"sleepingBetweenRequests": "Ootan {{seconds}} s, et vältida kiiruspiiranguid…",
 		"startingYtdlp": "Allalaadimismootori käivitamine…",
@@ -765,12 +1034,17 @@
 		"tooltip": "Creelbox"
 	},
 	"update": {
+		"availablePill": "v{{version}} valmis",
+		"checkFailed": "Uuendusi ei õnnestunud kontrollida",
+		"checkForUpdates": "Kontrolli uuendusi",
+		"checking": "Kontrollimine…",
 		"copied": "Käsk kopeeriti lõikelauale",
 		"copy": "Kopeeri käsk lõikelauale",
 		"dismiss": "Sule uuenduse riba",
 		"download": "Laadi alla ↗",
 		"downloadDmg": "Laadi alla DMG ↗",
 		"downloading": "Allalaadimine…",
+		"downloadingPercent": "Allalaadimine {{percent}}%",
 		"install": "Installi ja taaskäivita",
 		"installFailed": "Uuendamine ebaõnnestus",
 		"message": {
@@ -782,6 +1056,7 @@
 		},
 		"retry": "Proovi uuesti",
 		"runAndRestart": "Käivita ja taaskäivita",
+		"upToDate": "Ajakohane",
 		"upgrading": "Uuendamine…"
 	},
 	"videoCard": {
@@ -790,25 +1065,40 @@
 		"titlePlaceholder": "Laadimine…"
 	},
 	"videoCodec": {
-		"auto": "Automaatne",
-		"description": "Millist koodekit eelistada sama kõrgusega voogude seas. Automaatne jätab yt-dlp enda järjekorra, mis eelistab väikseimat, AV1; H.264 töötab vanemates teleritest ja telefonides.",
+		"auto": "Automaatne (AV1 esimesena)",
+		"description": "Millist koodekit eelistada sama kõrgusega voogude seas. Automaatne säilitab Creelboxi järjekorra: esmalt AV1, väikseimad failid, seejärel VP9; H.264 töötab vanemates telerites ja telefonides.",
 		"h264": "H.264 esimesena",
 		"label": "Videokoodek",
 		"smartTv": "Nutiteler võtab alati H.264.",
 		"vp9": "VP9 esimesena"
 	},
 	"wizard": {
+		"blueprint": {
+			"batchFootnote": "Iga video lahendab valitud astme eraldi",
+			"collagePill": "{{selected}} / {{total}} videot",
+			"downloadNow": "Laadi kohe alla",
+			"items": "Üksused",
+			"itemsCount": "{{selected}} / {{total}} videot",
+			"loadedCount": "Esitusloend ({{count}} laaditud)",
+			"mixedProfiles": "Mitu profiili ({{count}})",
+			"none": "Puudub",
+			"noneSelected": "Midagi pole valitud",
+			"off": "Väljas",
+			"perItem": "Üksuse kohta",
+			"perProfileFolders": "Iga profiili kaust",
+			"pillWithSize": "Kavand · {{size}}",
+			"probedReady": "Kontrollitud ja valmis",
+			"queueNowCount_one": "Pane {{count}} üksus kohe järjekorda",
+			"queueNowCount_other": "Pane {{count}} üksust kohe järjekorda",
+			"sbChapters": "Peatükid",
+			"sbRemove": "Eemalda",
+			"sbWithCount": "{{mode}} ({{count}})",
+			"singleFootnote": "Kasutab teie valitud vormingut ja salvestussätteid",
+			"singleItem": "1 video",
+			"singleTag": "Üksik",
+			"trigger": "Kavand"
+		},
 		"bulk": {
-			"acceptedCount": "Valmis",
-			"description": "Kleepige video-, esitusloendi-, kanali-, otsingu- või heli-URL-id. Creelbox puhastab dubleerivad enne järjekorda lisamist.",
-			"emptyPreview": "Partii eelvaate nägemiseks kleepige üks või mitu URL-i.",
-			"ignoredCount": "Eiratud",
-			"needsAtLeastOne": "Jätkamiseks lisage vähemalt üks toetatud URL.",
-			"reject": {
-				"duplicate": "Duplikaat"
-			},
-			"textareaLabel": "URL-ide loend",
-			"textareaPlaceholder": "https://video.example/one\nhttps://video.example/two\nhttps://video.example/three",
 			"title": "Hulgi-URL-id"
 		},
 		"confirm": {
@@ -829,15 +1119,14 @@
 			"labelSize": "Suurus",
 			"labelSubtitles": "Subtiitrid",
 			"labelVideo": "Video",
-			"landIn": "Teie fail salvestatakse kausta",
 			"landInMultiProfile_one": "See salvestatakse allolevasse sihtkohta",
 			"landInMultiProfile_other": "Need salvestatakse allolevatesse sihtkohtadesse ({{count}})",
 			"nothingToDownload": "Profiil „Ainult subtiitrid“ on aktiivne, kuid ühtegi subtiitrite keelt pole valitud — midagi ei laadita alla.",
 			"profileBreakdownCount_one": "{{count}} üksus",
 			"profileBreakdownCount_other": "{{count}} üksust",
 			"profileBreakdownHeading": "Selle partii profiilid",
-			"pullIt": "Lae alla! ↓",
-			"pullItTooltip": "Jätab järjekorra vahele – algab kohe ja töötab koos teiste aktiivsete allalaadimistega",
+			"queueCountButton_one": "Pane {{count}} üksus järjekorda",
+			"queueCountButton_other": "Pane {{count}} üksust järjekorda",
 			"readyHeadline": "Valmis allalaadimiseks!",
 			"sizeUnknown": "Teadmata",
 			"subtitleEmbedAudioOnly": "Subtiitrite manustamine muudeti eraldi failiks – helifailid ei toeta manustatud subtiitrivoogusid.",
@@ -855,11 +1144,16 @@
 			"music": "Muusika",
 			"pictures": "Pildid",
 			"subfolder": {
+				"hint": "Hoiab esitusloendid ja partiid korrastatuna",
 				"invalid": "Kausta nimes on kehtetuid märke",
 				"placeholder": "nt loengud",
 				"toggle": "Salvesta alamkausta"
 			},
 			"videos": "Filmid"
+		},
+		"footer": {
+			"skipToSave": "Liigu salvestamise ja järjekorra juurde",
+			"stepProgress": "Samm {{current}} / {{total}}"
 		},
 		"formats": {
 			"audio": "Heli",
@@ -875,6 +1169,10 @@
 				"enableRetryCta": "Luba küpsised ja proovi uuesti",
 				"heading": "Päring oli piiratud",
 				"retryCta": "Proovi uuesti"
+			},
+			"codecFilter": {
+				"all": "Kõik",
+				"label": "Kuva üks koodek"
 			},
 			"convert": {
 				"bitrate": "Bitikiirus",
@@ -1021,16 +1319,29 @@
 			"resolutionUnknown": "Tundmatu eraldusvõime",
 			"savesAs": {
 				"label": "Salvestatakse kui",
-				"reset": "WebM ei mahuta koodekit {{codec}}, seega naasis failitüüp väärtusele Automaatne.",
-				"value": "Salvestatakse kui .{{ext}}"
+				"reset": "WebM ei mahuta koodekit {{codec}}, seega naasis failitüüp väärtusele Automaatne."
 			},
 			"sizeUnknown": "Suurus teadmata",
-			"skipToConfirm": "Jätka kinnitamiseni",
-			"skipToConfirmTooltip": "Kasutab kõigi ülejäänud sammude jaoks teie salvestatud eelistusi. Sätte muutmiseks jätkake hoopis samm-sammult – teie valik salvestatakse järgmiseks korraks.",
 			"sniffing": "Otsin teile parimaid vorminguid…",
+			"table": {
+				"bitrate": "Bitikiirus",
+				"choose": "Valige voog",
+				"codec": "Koodek",
+				"details": "Üksikasjad",
+				"fps": "FPS",
+				"notes": "Märkused",
+				"quality": "Kvaliteet",
+				"range": "Vahemik",
+				"resolution": "Eraldusvõime",
+				"size": "Suurus"
+			},
 			"total": "Kokku",
 			"video": "Video",
 			"withAudio": "heliga"
+		},
+		"header": {
+			"backToExplore": "Avasta",
+			"backToUrlDeck": "URL-i paneel"
 		},
 		"listPrompt": {
 			"backgroundHint": "Profiiliga {{profileName}}. Kui videoid on rohkem kui {{count}}, küsib Allalaadimised, mitu alla laadida.",
@@ -1066,6 +1377,10 @@
 			"videoLabel": "Ainult see video",
 			"videoPickHint": "Seadistage ainult avatud video. Loendit ei laadita.",
 			"withProfile": "Profiiliga {{profileName}}"
+		},
+		"options": {
+			"outputTitle": "Väljundi ja metaandmete valikud",
+			"sponsorBlockTitle": "SponsorBlocki filtreerimine"
 		},
 		"output": {
 			"embedChapters": {
@@ -1149,10 +1464,8 @@
 			"durationUnknown": "otse",
 			"heading": "Esitusloendi üksused",
 			"headingGeneric": "Allalaaditavad videod",
-			"itemCountAudio_one": "{{count}} lugu",
-			"itemCountAudio_other": "{{count}} lugu",
-			"itemCountBulk_one": "{{count}} URL",
-			"itemCountBulk_other": "{{count}} URL-i",
+			"inlineBatchDefault": "Partii vaikeväärtus",
+			"inlineProfilesToggle": "Üksusepõhised profiilid reas",
 			"itemCount_one": "{{count}} video",
 			"itemCount_other": "{{count}} videot",
 			"loadingItems": "Esitusloendi toomine…",
@@ -1172,6 +1485,7 @@
 			"probeLimitAlertTitle": "Esitusloendi skannimine on piiratud",
 			"probeLimitAlertTitleGeneric": "Skannimine on piiratud",
 			"rangeApply": "Rakenda vahemik",
+			"rangeApplyShort": "Rakenda",
 			"rangeFrom": "Alates",
 			"rangeTo": "Kuni",
 			"removeFromListCount_one": "Eemalda {{count}} loendist",
@@ -1179,11 +1493,16 @@
 			"removedCount_one": "{{count}} eemaldatud",
 			"removedCount_other": "{{count}} eemaldatud",
 			"restore": "Taasta",
+			"rowSelectionTip": "Nipp: valiku lülitamiseks klõpsake mis tahes real",
+			"searchClear": "Tühjenda otsing",
+			"searchEmptyDesc": "Kõigi laaditud üksuste nägemiseks proovige teist märksõna või tühjendage filter.",
+			"searchEmptyTitle": "Vastavaid üksusi pole",
+			"searchPlaceholder": "Filtreeri esitusloendi lugusid laulu, esitaja või URL-i järgi…",
 			"selectAll": "Vali kõik",
 			"selectNone": "Tühista valik",
-			"selectedCount_one": "{{count}} valitud",
-			"selectedCount_other": "{{count}} valitud",
+			"selectedTotalTag": "{{selected}} / {{total}} valitud",
 			"sortApi": "Esitusloendi järjekord",
+			"sortDurationAsc": "Lühimad",
 			"sortFetchingDates": "Üleslaadimiskuupäevade toomine…",
 			"sortLabel": "Sordi",
 			"sortUploadAsc": "Vanimad enne",
@@ -1202,6 +1521,7 @@
 			"heading": "Valige partii kvaliteet",
 			"itemCount_one": "{{count}} üksus",
 			"itemCount_other": "{{count}} üksust",
+			"selectedCount": "{{count}} valitud",
 			"subhead": "Iga video lahendab valitud astme eraldi – erinevatest videotest koosnevad esitusloendid töötavad üllatusteta."
 		},
 		"playlistProfiles": {
@@ -1223,7 +1543,6 @@
 			"action": {
 				"changeGlobalShort": "Muuda globaalset",
 				"chooseFolder": "Vali sihtkaust",
-				"chooseIcon": "Vali profiili ikoon",
 				"removeLanguage": "Eemalda {{code}}",
 				"reset": "Lähtesta profiil",
 				"resetDisabledHint": "See profiil kasutab juba sisseehitatud sätteid",
@@ -1263,6 +1582,7 @@
 			},
 			"dialogDescription": "Üks taaskasutatav seadistus kiirallalaadimisele, hulgi-URL-idele ja esitusloenditele.",
 			"dialogTitle": "Allalaadimisprofiil",
+			"dialogTitleNamed": "Muuda profiili — {{profileName}}",
 			"error": {
 				"changeGlobalDestination": "Globaalset sihtkohta ei õnnestunud muuta.",
 				"folderPicker": "Kaustavalijat ei õnnestunud avada. Sisestage tee käsitsi.",
@@ -1275,10 +1595,11 @@
 				"goal": "Optimeeri selleks",
 				"icon": "Profiili ikoon",
 				"languages": "Keeled",
-				"name": "Profiili nimi",
 				"nameAndIcon": "Profiili nimi ja ikoon",
 				"nativeAudio": "Algne heli",
 				"overridePath": "Profiili alistuse tee",
+				"pinToUrl": "Kinnita URL-i kiirprofiilidele",
+				"pinToUrlHint": "Kuva URL-i kuval ühe klõpsu vahetusribal (maks {{count}})",
 				"quality": "Kvaliteet",
 				"resolution": "Eraldusvõime",
 				"source": "Allikas",
@@ -1298,6 +1619,7 @@
 					"tag": "MP4 · H.264"
 				}
 			},
+			"howProfilePicks": "Kuidas see profiil valib",
 			"icon": {
 				"archive": "Arhiiv",
 				"audio": "Heli",
@@ -1310,6 +1632,7 @@
 				"podcast": "Taskuhääling",
 				"video": "Video"
 			},
+			"iconSelected": "Ikoon: {{label}}",
 			"mediaMode": {
 				"audioOnly": {
 					"description": "Muusika või taskuhäälingud"
@@ -1335,13 +1658,13 @@
 				"subtitlesOnly": "See profiil lisab järjekorda ainult subtiitrifailid. Video, heli, SponsorBlock ja meediateisendus jäetakse vahele."
 			},
 			"panel": {
-				"advanced": {
-					"description": "Profiilid pärivad globaalse sihtkoha, kui te profiili alistust ei määra.",
-					"title": "Täpsemad valikud"
-				},
 				"downloadType": {
 					"description": "Valige peamine allalaadimisviis.",
 					"title": "Allalaadimise tüüp"
+				},
+				"extras": {
+					"description": "Lisafailid, mille see profiil salvestab, ja osad, mille see vahele jätab.",
+					"title": "Lisad"
 				},
 				"identity": {
 					"description": "Nimi ja ikoon, mida kuvatakse kiirallalaadimises, hulgi-URL-ides ja profiililoendites.",
@@ -1351,6 +1674,10 @@
 					"enabledCount_one": "{{count}} lubatud",
 					"enabledCount_other": "{{count}} lubatud",
 					"title": "Väljundi valikud"
+				},
+				"saving": {
+					"description": "Kuhu see profiil salvestab ja millise nime iga fail saab.",
+					"title": "Kuhu salvestatakse"
 				},
 				"sponsorBlock": {
 					"title": "SponsorBlock"
@@ -1375,6 +1702,17 @@
 				"manualAndAuto": "Käsitsi ja automaatsed",
 				"manualFirst": "Esmalt käsitsi, siis automaatsed",
 				"manualOnly": "Ainult käsitsi"
+			},
+			"tabBadge": {
+				"audio": "Heli",
+				"best": "Parim",
+				"subtitles": "Subt"
+			},
+			"tabs": {
+				"basics": "Põhiandmed ja meedia",
+				"extras": "Lisad ja SB",
+				"save": "Kuhu salvestatakse",
+				"subtitles": "Subtiitrid"
 			}
 		},
 		"profileSwitchRow": {
@@ -1388,10 +1726,6 @@
 				"saveTo": "kaust",
 				"sponsorBlock": "SponsorBlock",
 				"subtitles": "subtiitrid"
-			},
-			"callout": {
-				"body": "Subtiitrid, SponsorBlock, lisad nagu pisipilt, kaust ja failinimi olid varem eraldi sammud. Muutmiseks klõpsake real.",
-				"title": "Kõik muud sätted on nüüd siin lehel"
 			},
 			"changeFormat": "Muuda vormingut",
 			"changed": "Muudetud profiilist {{profile}}: {{areas}}. Kehtib ainult sellele allalaadimisele.",
@@ -1409,7 +1743,6 @@
 				"sponsorBlock": "SponsorBlock",
 				"subtitles": "Subtiitrid"
 			},
-			"rowsHeading": "Kõik muu",
 			"save": {
 				"action": "Salvesta profiil",
 				"description": "Säilitab need sätted profiilina, mille saate järgmisel korral valida. Teie kiirallalaadimise profiil jääb samaks.",
@@ -1462,17 +1795,21 @@
 		"steps": {
 			"confirm": "Kinnita",
 			"folder": "Salvesta",
+			"formatAndQuality": "Vorming ja kvaliteet",
 			"formats": "Vorming",
+			"options": "SponsorBlock ja väljund",
 			"output": "Väljund",
 			"playlistItems": "Esitusloend",
 			"playlistItemsGeneric": "Videod",
 			"playlistPresets": "Kvaliteet",
 			"playlistProfiles": "Profiilid",
 			"review": "Ülevaade",
+			"saveAndQueue": "Salvestamine ja järjekord",
 			"sponsorblock": "SponsorBlock",
 			"subtitles": "Subtiitrid",
 			"url": "URL"
 		},
+		"stepsNav": "Allalaadimise sammud",
 		"subtitles": {
 			"autoAssNote": "Automaatsed subtiitrid salvestatakse ASS-i asemel SRT-na – YouTube’i videote puhul puhastatakse need kordustest, mida meie ASS-teisendaja veel järgi teha ei oska.",
 			"autoBadge": "Auto",
@@ -1496,9 +1833,21 @@
 			"sectionAuto": "Automaatselt loodud",
 			"sectionManual": "Käsitsi"
 		},
+		"summary": {
+			"estimated": "Hinnanguliselt",
+			"extras": "Lisad",
+			"format": "Vorming",
+			"label": "Mida see allalaadimine teeb",
+			"notSet": "Määramata",
+			"savingTo": "Salvestatakse kausta",
+			"sponsorBlock": "SponsorBlock",
+			"subtitles": "Subtiitrid",
+			"unknownSize": "Teadmata",
+			"untitled": "Veel kontrollimata"
+		},
 		"tabsNavAria": "Allalaadimisprofiili navigeerimine",
+		"title": "Interaktiivne allalaadimine",
 		"url": {
-			"advanced": "Täpsemalt",
 			"autoRemoveCompleted": {
 				"description": "Eemaldab allalaadimise loendist Allalaadimised mõni sekund pärast selle lõppu. Failid jäävad teie kausta; ebaõnnestunud ja tühistatud allalaadimised jäävad loendisse.",
 				"label": "Eemalda lõpetatud allalaadimised"
@@ -1508,8 +1857,6 @@
 				"label": "Proovi ebaõnnestunud allalaadimisi uuesti",
 				"unit": "korda"
 			},
-			"bulkButton": "Hulgi-URL-id",
-			"bulkTooltip": "Lisa ja pane järjekorda mitu URL-i.",
 			"clearAria": "Tühjenda URL",
 			"clipboard": {
 				"autofilledLink": "Link lisati lõikelaualt",
@@ -1519,10 +1866,8 @@
 				},
 				"noLink": "Lõikelaual pole linki",
 				"readFailed": "Lõikelauda ei õnnestunud lugeda – kleepige link selle asemel väljale",
-				"replacedLink": "Asendati kopeeritud lingiga",
 				"toggle": "Jälgi lõikelauda",
-				"toggleDescription": "Täidab URL-välja automaatselt, kui kopeerite videolingi.",
-				"undo": "Võta tagasi"
+				"toggleDescription": "Täidab URL-välja automaatselt, kui kopeerite videolingi."
 			},
 			"closeToTray": {
 				"toggle": "Peida sulgemisel salve",
@@ -1547,7 +1892,6 @@
 				"clear": "Tühjenda",
 				"enabledButNoBrowser": "Küpsiste kasutamiseks valige brauser",
 				"enabledButNoFile": "Küpsiste kasutamiseks valige fail",
-				"exploreDescription": "Kasutab teie Avasta sisselogimist ainult siis, kui allalaadimine seda vajab.",
 				"exploreDisabled": "Vahekaart Avasta on väljas, seega allalaadimised ei kasuta teie Avasta sisselogimist. Lülitage see sisse allpool jaotises Avasta.",
 				"extensionChrome": "Hangi cookies.txt LOCALLY (Chrome)",
 				"extensionFirefox": "cookies.txt (Firefox)",
@@ -1555,14 +1899,66 @@
 				"helpLink": "Kuidas küpsiseid eksportida?",
 				"openExplore": "Ava Avasta",
 				"placeholder": "Faili pole valitud",
+				"profileHelp": "Brauseri puhul, mida loendis pole (nt Floorp, Helium või Falkon), valige brauser, millel see põhineb (Firefox või Chromium), ning valige selle profiilikaust. Kui te kausta ei näe, tippige selle tee kaustadialoogi.",
+				"profileHiddenLinux": "Profiilikaustad on peidetud: nende kuvamiseks vajutage kaustadialoogis Ctrl+H.",
+				"profileLabel": "Profiilikaust (valikuline)",
+				"profilePlaceholder": "Brauseri vaikeprofiil",
 				"recommended": "Soovitatav",
 				"risk": "Risk: cookies.txt sisaldab kõiki selle brauseri sisselogitud seansse – hoidke see privaatsena.",
+				"signInStoppedWorking": "{{site}} lõpetas teie sisselogimisega töötamise",
+				"signInStoppedWorkingDetail": "Allalaadimised saidilt {{site}} toimuvad nüüd välja logituna. Logige saidil {{site}} uuesti sisse vahekaardil <explore>Avasta</explore> ja Creelbox kasutab seda.",
 				"sourceBrowser": "Brauser",
 				"sourceExplore": "Avasta sisselogimine",
 				"sourceFile": "Fail",
 				"sourceLabel": "Küpsiste allikas",
 				"sourceOff": "Väljas",
-				"toggleDescription": "Aitab videote puhul, mida Teie enda konto näeb, näiteks Teie privaatsed videod."
+				"toggleDescription": "Aitab videote puhul, mida Teie enda konto näeb, näiteks Teie privaatsed videod.",
+				"useSignInAgain": "Kasuta minu sisselogimist uuesti"
+			},
+			"deck": {
+				"allProfiles": "Kõik {{count}} profiili ja kohandatud",
+				"autoDownloadHint": "Kopeeritud link käivitub kohe profiiliga {{profileName}}",
+				"autoDownloadTitle": "Laadi kopeeritud lingid automaatselt alla",
+				"batchPlaceholder": "Kleepige mitu URL-i (üks rea kohta) — Creelbox eemaldab duplikaadid automaatselt…",
+				"batchPull_one": "Laadi {{count}} URL",
+				"batchPull_other": "Laadi {{count}} URL-i",
+				"batchReady_one": "Valmis {{count}} URL",
+				"batchReady_other": "Valmis {{count}} URL-i",
+				"batchRemove": "Eemalda {{url}}",
+				"batchScope": "Rakendab aktiivse profiili igale üksusele",
+				"clipboardDismiss": "Sule",
+				"clipboardTitle": "Link lõikelaual",
+				"clipboardUse": "Kasuta linki",
+				"dedupe_one": "{{count}} duplikaat eemaldatud",
+				"dedupe_other": "{{count}} duplikaati eemaldatud",
+				"headingAccent": "laadige puhtalt alla.",
+				"headingLead": "Lisage link,",
+				"modeBatch": "Hulgikleepimine",
+				"modeLabel": "Üks link või loend",
+				"modeSmart": "Nutikas URL",
+				"output": "Väljund",
+				"peekEntries_one": "{{count}} üksus",
+				"peekEntries_other": "{{count}} üksust",
+				"peekFailed": "Seda linki ei õnnestunud lugeda. Allolevad nupud töötavad endiselt.",
+				"peekLooking": "Lingi lugemine…",
+				"peekPickTracks": "Vali rajad",
+				"peekSizeApprox": "~{{size}} hinnang.",
+				"peekWillPull": "Laaditakse alla: {{what}}",
+				"pinnedDockCount": "{{used}} / {{total}} kinnitatud",
+				"pinnedDockMeta": "Ümberjärjestamiseks lohistage kaarte siia • Klõpsake mis tahes alloleval profiilil kinnitusnuppu",
+				"pinnedDockTitle": "URL-i kiirprofiilid — ühe klõpsuga vahetus",
+				"placeholder": "Kleepige mis tahes URL — või mitu linki (üks rea kohta)…",
+				"pullsClear": "Tühjenda lõpetatud",
+				"pullsMore_one": "Veel {{count}} jaotises Allalaadimised",
+				"pullsMore_other": "Veel {{count}} jaotises Allalaadimised",
+				"pullsOpen": "Ava Allalaadimised",
+				"pullsTitle": "Aktiivsed ja hiljutised allalaadimised",
+				"quickProfiles": "Kiirprofiilid — ühe klõpsuga vahetus",
+				"ready": "YouTube ja üle 2000 saidi on valmis",
+				"smartDisabledHint": "Hulgirežiim jääb sisselülitatuks, kuni väljal on mitu linki.",
+				"subtitle": "Kleepige üksik video, esitusloend või mitu URL-i — Creelbox kohandub automaatselt.",
+				"switchProfile": "Vaheta profiili",
+				"title": "URL-i voopaneel"
 			},
 			"downloadConnections": {
 				"description": "Kiirendab suuri allalaadimisi, tuues korraga mitu video osa. Suuremad väärtused suurendavad võimalust, et sait teid piirab.",
@@ -1607,8 +2003,6 @@
 				"globalLabel": "Globaalne kiirklahv",
 				"recording": "Vajutage klahve…",
 				"reset": "Lähtesta vaikeväärtusele",
-				"sectionDescription": "Laadige alla iga kopeeritud link mis tahes rakendusest, Creelboxt avamata.",
-				"sectionTitle": "Globaalne kiirklahv",
 				"test": "Testi",
 				"toggle": "Luba globaalne kiirklahv",
 				"toggleDescriptionDetail": "Kopeerige videolink mis tahes rakenduses ja vajutage kiirklahvi: Creelbox lisab selle Teie aktiivse profiiliga järjekorda ilma akent vahetamata. Esitusloendis oleva video link laadib alla video."
@@ -1624,9 +2018,7 @@
 				"label": "Allalaadimiskiiruse piirang",
 				"off": "Väljas"
 			},
-			"mascotBusy": "Allalaadimine taustal… Oskan mitut asja korraga 😎",
 			"mascotCollection": "Kiire paneb laaditud üksused järjekorda profiiliga {{profileName}}. Interaktiivne laseb üksusi enne uurida või valida.",
-			"mascotIdle": "Kleepige link ja las Creelbox selle alla laeb ✨",
 			"mascotSingle": "Kiire alustab ühe allalaadimise profiiliga {{profileName}}. Ühekordsete muudatuste jaoks kasutage Interaktiivset.",
 			"mascotVideoInList": "See link osutab videole ja loendile, milles see on: laadige alla ainult video või loend.",
 			"nativeAudioPreference": {
@@ -1664,11 +2056,9 @@
 				}
 			},
 			"openedLink": {
-				"added": "Link avati Creelboxs",
-				"replaced": "Asendati Creelboxs avatud lingiga"
+				"added": "Link avati Creelboxs"
 			},
 			"pasteLink": "Kleebi link",
-			"placeholder": "https://...",
 			"playlistProbeLimit": {
 				"current": "Praegune piirang: {{count}} üksust",
 				"custom": "Kohandatud…",
@@ -1705,11 +2095,16 @@
 				"to": "kuni"
 			},
 			"profile": {
+				"active": "Aktiivne",
 				"activeLabel": "Aktiivne profiil",
+				"activeUnpinned": "Aktiivne: {{profileName}} (pole kinnitatud)",
 				"badgeBuiltIn": "Sisseehitatud",
 				"badgeCustom": "Kohandatud",
 				"badgeDisabled": "Peidetud",
+				"badgeGlobal": "Globaalne",
 				"badgeModified": "Muudetud",
+				"badgeOff": "Väljas",
+				"badgeOn": "Sees",
 				"builtinName": {
 					"audio-only": "Ainult heli",
 					"balanced": "Tasakaalustatud 720p",
@@ -1725,7 +2120,16 @@
 					"small-file": "Väike fail 480p",
 					"subtitles-only": "Ainult subtiitrid"
 				},
+				"capabilityOverride": "Alistus",
+				"capabilitySponsorBlock": "SB",
+				"capabilitySubtitles": "+Subt",
 				"changeGlobalDestination": "Muuda globaalset sihtkohta",
+				"chooseFolder": "Vali muu kaust…",
+				"custom": "Kohandatud",
+				"density": {
+					"grid": "Ruudustikvaade",
+					"list": "Kompaktne loend"
+				},
 				"destinationDetail": {
 					"global": "Kasutab globaalset sihtkohta",
 					"globalSubfolder": "Kasutab globaalset sihtkohta + profiili alamkausta",
@@ -1736,12 +2140,26 @@
 				"destinationFallback": "Sihtkoht",
 				"edit": "Muuda",
 				"editActive": "Muuda aktiivset profiili",
-				"enableHint": "Peidetud profiilid jäävad siia, kuid kaovad kõigist profiilivalijatest.",
+				"emptySlotHint": "Kinnitage allpool",
+				"emptySlotTitle": "Koht #{{index}}",
 				"enableToggleAria": "Kuva profiil valijates: {{profileName}}",
+				"filter": {
+					"all": "Kõik",
+					"audio": "Heli ja subtiitrid",
+					"custom": "Kohandatud",
+					"hidden": "Peidetud",
+					"pinned": "Kinnitatud URL-ile",
+					"video": "Video"
+				},
+				"hidden": "Peidetud",
+				"hiddenToggle": "Peidetud",
 				"lastEnabledHint": "Jätke vähemalt üks profiil saadavale.",
+				"libraryEmpty": "Ükski profiil ei vasta sellele.",
+				"libraryEmptyClear": "Tühjenda otsing ja filter",
 				"manageProfiles": "Halda profiile",
 				"menuDescription": "Muutke kiirallalaadimise, hulgi-URL-ide ja esitusloendite aktiivset profiili.",
 				"menuTitle": "Vaheta profiili",
+				"modified": "Muudetud",
 				"movableProfile": "teisaldatav profiil",
 				"moveCancelled": "Teisaldamine tühistati. {{profileName}} jääb positsioonile {{position}} / {{count}}.",
 				"moveDropped": "{{profileName}} asetati positsioonile {{position}} / {{count}}.",
@@ -1751,14 +2169,25 @@
 				"movePickedUp": "{{profileName}} võeti kätte. See on positsioonil {{position}} / {{count}}.",
 				"newProfile": "Uus profiil",
 				"outputMissing": "See profiil salvestab kausta, mida pole määratud. Valige profiilis kaust või lähtestage see vaikeväärtusele.",
-				"panelDescription": "Looge, valige, muutke või eemaldage taaskasutatavaid allalaadimisseadistusi.",
 				"panelTitle": "Allalaadimisprofiilid",
+				"pinAria": "Kinnita {{profileName}} URL-i kuvale",
+				"pinnedFull": "URL-i kuval näidatakse korraga {{count}}. Kinnitage rohkem ja need ootavad vaba kohta.",
+				"previewOnUrl": "Eelvaade URL-i kuval",
 				"remove": "Eemalda",
-				"reorderHint": "Lohistage profiil teisaldamiseks. Kõik profiilivalijad järgivad seda järjekorda.",
 				"reset": "Lähtesta",
+				"resetOrder": "Lähtesta järjekord",
 				"savesTo": "Salvestab kausta",
+				"searchLabel": "Otsi profiile",
+				"searchPlaceholder": "Otsi profiile, 4K, H.264…",
+				"selected": "Valitud",
 				"switchAria": "Vaheta allalaadimisprofiili: {{profileName}}",
-				"switchTitle": "Vaheta allalaadimisprofiili"
+				"switchTitle": "Vaheta allalaadimisprofiili",
+				"unpinAria": "Eemalda {{profileName}} kinnitus URL-i kuvalt",
+				"urlSlot": "URL #{{index}}",
+				"use": "Kasuta",
+				"useGlobalFolder": "Kasuta globaalset kausta",
+				"visible": "Nähtav",
+				"visibleBadge": "{{visible}} nähtav • {{pinned}} URL-ile kinnitatud"
 			},
 			"proxy": {
 				"clear": "Tühjenda",
@@ -1776,26 +2205,6 @@
 			"reports": {
 				"toggle": "Saada anonüümseid elusolekuaruandeid ja seadistusaruandeid",
 				"toggleDescription": "Jälgimist pole. Kord päevas saadab anonüümne elusolekusignaal rakenduse versiooni, paigalduskanali, operatsioonisüsteemi, keele, riigi ja umbkaudu selle, kui kaua aega tagasi Creelbox paigaldati, et saaksime aktiivseid ja uusi kasutajaid kokku lugeda. Kui Creelbox seadistab või uuendab allalaadimismootorit või meediatööriistu, teatab see ka, kas see õnnestus ja umbkaudu kui kaua see aega võttis. Ei mingeid ID-sid, URL-e, videopealkirju ega failinimesid."
-			},
-			"settings": {
-				"behaviorDescription": "Globaalne käitumine, mis mõjutab ka profiilipõhiseid allalaadimisi.",
-				"behaviorHeading": "Allalaadimise käitumine",
-				"inputHeading": "Sisend"
-			},
-			"style": {
-				"aurora": {
-					"description": "Klaaspaneelid liikuva taeva kohal. Vajab graafikakiirendust.",
-					"label": "Aurora"
-				},
-				"minimal": {
-					"description": "Ühtlased, vaiksed pinnad. Töötab kergelt igas arvutis.",
-					"label": "Minimaalne"
-				},
-				"modeDescription": "Mõlemad stiilid on olemas heleda ja tumedana.",
-				"modeLabel": "Stiil",
-				"panelDescription": "Kuidas Creelbox välja näeb. Heleda ja tumeda vahel lülitate jaluses.",
-				"panelTitle": "Välimus",
-				"unavailableNotice": "{{style}} vajab graafikakiirendust, mis pole praegu saadaval, seega kuvab Creelbox stiili {{fallback}}."
 			},
 			"tabs": {
 				"profiles": "Profiilid",

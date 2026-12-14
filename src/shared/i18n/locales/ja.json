@@ -1,10 +1,14 @@
 {
 	"about": {
 		"button": "情報",
+		"forkNotice": "Antonio Orionus による GPLv3 プロジェクトを基盤としています。本プロジェクトは独立しており、作者による承認を受けたものではありません。",
 		"githubLink": "GitHub",
-		"licenseLine": "GPLv3 · 作者 Antonio Orionus",
+		"headlineSubtitle": "ブラウザ内蔵ダウンローダー",
+		"licenseLine": "GPLv3 · 作者 Mohamed Fayis Elayodath",
+		"meta": "バージョン {{version}} • フリー＆オープンソース • Windows, macOS & Linux",
 		"openTitle": "Creelbox について",
-		"tagline": "YouTube と 2000 以上の他サイトに対応する、高速で使いやすいダウンローダー。",
+		"reportIssue": "問題を報告",
+		"tagline": "リンクを貼り付けるか、ブラウザで開いてください。YouTube や 2000 以上のサイトに対応しています。",
 		"thirdPartyNotices": "サードパーティ通知を表示",
 		"websiteLink": "公式サイト"
 	},
@@ -20,8 +24,6 @@
 		"feedbackNudge": "Creelboxを楽しんでくれてる?ぜひ感想を聞かせて! 💬",
 		"logs": "ログ",
 		"saveDiagnostics": "診断ファイルを保存",
-		"saveDiagnosticsDescription": "ログとアプリの情報を「ダウンロード」フォルダー内の1つのファイルにまとめます。GitHub の Issue にそのまま添付できます。ユーザーフォルダー名は削除されますが、動画のリンクとタイトルは残ります。",
-		"styleHint": "新機能：ここでオーロラかミニマルを選べます",
 		"theme": "テーマ",
 		"zoomIn": "拡大",
 		"zoomOut": "縮小"
@@ -56,16 +58,6 @@
 			"reload": "再読み込み"
 		}
 	},
-	"donate": {
-		"copied": "コピーしました！",
-		"copyAddress": "アドレスをコピー",
-		"description": "Creelbox は無料のオープンソースで、広告も有料プランもありません。寄付は任意で、ロードマップへの影響力は得られません。",
-		"footerLabel": "寄付",
-		"footerTooltip": "Creelbox を支援",
-		"qrAlt": "{{coin}} 寄付アドレスの QR コード",
-		"title": "Creelbox を支援",
-		"warning": "暗号資産の送金は取り消せません。表示されたネットワークでのみ送金し、アドレス全体を照合してください。"
-	},
 	"errors": {
 		"noSubtitlesIn": "この動画には、{{languages}}の字幕がありません。",
 		"ytdlp": {
@@ -77,6 +69,7 @@
 			"geoBlocked": "この動画はあなたの地域では視聴できません。",
 			"ipBlock": "サイトがこの接続からのリクエストをブロックしています。しばらくしてからもう一度お試しください。",
 			"loginRequired": "この動画にはサインイン済みのアカウントが必要です。",
+			"mediaUrlRefused": "ページ読み込み後、サイトがメディアリンクを拒否しました。これはリンクの有効期限切れか、エクストラクターが古いことを意味します。再試行して新しいリンクを取得してください。それでも失敗する場合は、設定からダウンロードエンジンを更新してください。",
 			"missingDependency": "CreelboxがFFmpegまたはFFprobeを見つけられませんでした。セットアップをもう一度実行するか、FFmpegの場所を指定してから、ダウンロードをやり直してください。",
 			"network": "ネットワークエラーです。接続を確認して再試行してください。",
 			"noSubtitles": "この動画には、リクエストされた言語の字幕がありません。",
@@ -99,6 +92,21 @@
 			"proxyTitle": "「探索」はプロキシ経由で接続できません",
 			"retry": "再試行"
 		},
+		"home": {
+			"body": "Creelbox 内で広告なしでブラウジング。動画、プレイリスト、またはショート動画を右クリックして、アクティブなプロフィールでダウンロードできます。",
+			"dial": {
+				"archive": "映画、コンサート、トーク",
+				"bandcamp": "フルアルバムと FLAC",
+				"dailymotion": "HD 放送ストリーム",
+				"reddit": "音声統合済み動画",
+				"soundcloud": "セット、ミックス、ロスレス",
+				"twitch": "過去の放送とクリップ",
+				"vimeo": "4K ProRes とシネマ",
+				"youtube": "動画、ショート動画、ミックス"
+			},
+			"titleAccent": "2,000 以上の対応サイト",
+			"titleLead": "探索"
+		},
 		"linkCallout": {
 			"body": "ページ内の動画・プレイリスト・チャンネルのリンクを右クリックすると、アクティブなプロフィールでダウンロードしたり、別のプロフィールを選んだり、インタラクティブダウンロードを開いたりできます。",
 			"title": "リンクを右クリックしてダウンロード"
@@ -112,6 +120,7 @@
 				"uploads": "アップロード動画をバックグラウンドでダウンロード",
 				"watchLater": "「後で見る」をバックグラウンドでダウンロード"
 			},
+			"chooseFromList": "ダウンロード対象を選択…",
 			"copyLink": "リンクをコピー",
 			"downloadFirst": "最初の{{count}}件をダウンロード",
 			"downloadThisVideo": "この動画をダウンロード · {{profileName}}",
@@ -143,7 +152,6 @@
 			"useExplore": "「探索」のログインを使う"
 		},
 		"settings": {
-			"description": "Creelbox内でYouTubeなどのサイトを閲覧し、アカウントが必要な動画のためにログインできます。",
 			"idleUnload": "離れている間にメモリを解放",
 			"idleUnloadDescription": "別のタブで 5 分経つと、YouTube のホームまたは検索ページを閉じます。戻ると再読み込みされ、数秒かかります。",
 			"searchEngine": "検索エンジン",
@@ -154,14 +162,33 @@
 			"signOutConfirm": "ログアウト",
 			"signOutConfirmBody": "「探索」内のすべてのサイトのログイン情報と閲覧データを消去します。アカウントが必要なダウンロードは、再度ログインするまで失敗します。",
 			"signOutConfirmTitle": "「探索」からログアウトしますか?",
-			"signOutDescription": "「探索」内のすべてのサイトのログイン情報と閲覧データを消去します。",
-			"title": "探索"
+			"signOutDescription": "「探索」内のすべてのサイトのログイン情報と閲覧データを消去します。"
+		},
+		"sniffer": {
+			"activeProfile": "アクティブなプロフィール",
+			"detected_other": "{{count}} 件を検出",
+			"empty": "このページで再生可能なものは見つかりませんでした。",
+			"failed": "このページを読み込めませんでした。",
+			"found_other": "このページで {{count}} 件のストリームを検出",
+			"open": "このページのストリーム",
+			"pickSome": "上のストリームを選択してください",
+			"pullOne": "{{title}} をダウンロード",
+			"pullSelected_other": "選択した {{count}} 件をダウンロード",
+			"reading": "ページを読み込み中…",
+			"title": "ページ上で検出"
 		},
 		"tabLabel": "探索",
+		"tabs": {
+			"aria": "開いているページ",
+			"close": "このページを閉じる",
+			"open": "新しいページ",
+			"untitled": "新しいページ"
+		},
 		"toolbar": {
 			"adBlock": {
 				"accountNote": "サインイン中のアカウントでは、YouTube が広告ブロックに対抗することがあります。",
 				"aria": "広告ブロック",
+				"blocked_other": "このページで {{count}} 件のリクエストをブロック",
 				"off": "広告ブロック: オフ — クリックでオンにする",
 				"on": "広告ブロック: オン — クリックでオフにする",
 				"starting": "広告ブロック: 起動中 — クリックでオフにする",
@@ -170,20 +197,33 @@
 			"addressAria": "アドレス",
 			"addressPlaceholder": "{{engine}}を検索、または任意のサイトを開く (Vimeo、Instagram…)",
 			"aria": "現在のページ",
+			"autoDownload": {
+				"aria": "コピーしたリンクを自動ダウンロード",
+				"hint": "{{profileName}} を使用してコピーしたリンクを自動ダウンロード"
+			},
 			"back": "戻る",
 			"compactLayout": "コンパクト表示",
 			"download": "ダウンロード",
 			"downloadWithProfile": "ダウンロード · {{profileName}}",
+			"focus": "シネマフォーカス",
+			"focusExit": "シネマフォーカスを終了",
 			"forward": "進む",
 			"fullLayout": "通常の表示に戻す",
 			"grabUnavailable": "動画、プレイリスト、チャンネルを開くとダウンロードできます",
-			"home": "YouTubeホーム",
+			"home": "探索ホーム",
 			"interactiveHint": "インタラクティブダウンロード：形式や字幕などを選択…",
+			"mute": "このページをミュート",
 			"refusedHint": "「探索」ではそのアドレスを開けません。",
 			"reload": "再読み込み",
+			"scheme": {
+				"insecure": "暗号化されていません",
+				"none": "ページが読み込まれていません",
+				"secure": "暗号化された接続"
+			},
 			"searchTooLong": "検索語が長すぎます。",
 			"thisVideo": "この動画だけ",
 			"thisVideoHint": "この動画だけを {{profileName}} でダウンロード",
+			"unmute": "このページのミュートを解除",
 			"zoom": {
 				"hint": "ページのズーム: {{percent}}%",
 				"in": "拡大",
@@ -253,6 +293,7 @@
 		"exploreSignOutFailed": "「探索」からログアウトできませんでした。もう一度お試しください。",
 		"filenameFolderTooDeep": "このフォルダーはシステムに対して階層が深すぎます。ダウンロードは失敗する可能性があります — もっと短いフォルダーを選んでください。",
 		"filenameTemplateCannotFit": "この動画の名前はテンプレートのすべての部分に収まらないため、既定の名前を使用しました。",
+		"folderPickerFailed": "フォルダー選択画面を開けませんでした。",
 		"folderSelectFailed": "フォルダー選択を開けませんでした。",
 		"hotkey": {
 			"alreadyQueued": "すでにキューにあります — 追加されていません",
@@ -344,6 +385,7 @@
 		}
 	},
 	"queue": {
+		"addUrl": "URL を追加",
 		"artifact": {
 			"companion": "関連ファイル",
 			"description": "説明",
@@ -356,7 +398,7 @@
 		"attentionBadge_other": "{{count}} 件のダウンロードで確認が必要です",
 		"autoRemoveCompleted": {
 			"hint": "各ダウンロードを完了の数秒後に一覧から外します。ファイルはフォルダーに残ります。",
-			"label": "完了後に自動クリア"
+			"label": "自動クリア"
 		},
 		"cancelAllTitle": "すべてのアクティブおよび保留中のダウンロードをキャンセル",
 		"choice": {
@@ -386,19 +428,69 @@
 		},
 		"clearTitle": "完了したダウンロードをクリア",
 		"empty": "キューに入れたダウンロードがここに表示されます",
+		"emptyDescription": "URL ボックス、探索、またはグローバルホットキーから開始したダウンロードがここに表示されます。",
 		"filterAll": "すべて",
 		"filtersLabel": "キュー状態フィルター",
+		"find": {
+			"allSites": "すべてのサイト",
+			"clear": "クリア",
+			"media": {
+				"all": "すべてのタイプ",
+				"audio": "音声のみ",
+				"subtitles": "字幕",
+				"video": "動画"
+			},
+			"mediaLabel": "保存形式でフィルター",
+			"noMatches": "フィルターに一致するダウンロードはありません",
+			"noMatchesDescription": "検索をクリアするか、「すべて」に戻してみてください。",
+			"placeholder": "タイトル、URL、形式を検索…",
+			"reset": "フィルターをリセット",
+			"siteLabel": "サイトでフィルター"
+		},
 		"globalActionsLabel": "すべての項目",
-		"header": "ダウンロード",
+		"inspector": {
+			"added": "追加日時",
+			"copied": "コピー日時",
+			"copyLink": "リンクをコピー",
+			"copyLogs": "診断ログをコピー",
+			"details": "詳細",
+			"emptyDescription": "行を選択すると、ソース、保存内容、作成されたファイルを確認できます。",
+			"emptyTitle": "未選択",
+			"errorTitle": "転送を完了できませんでした",
+			"files": "ファイル ({{count}})",
+			"finished": "完了",
+			"format": "形式",
+			"inspectLogs": "ログを確認",
+			"label": "ダウンロード詳細",
+			"logs": "ログ",
+			"missing": "欠落",
+			"noFiles": "まだファイルはありません。",
+			"noLogs": "まだ何もありません。ログは現在の実行内容をカバーするものであり、再起動後には保持されません。",
+			"notSet": "未設定",
+			"off": "オフ",
+			"openFolder": "開く",
+			"progress": "進捗",
+			"remove": "削除",
+			"retryNow": "今すぐ再試行",
+			"savingTo": "保存先",
+			"source": "ソース",
+			"sponsorBlock": "SponsorBlock",
+			"state": "状態",
+			"subtitles": "字幕",
+			"unknown": "不明"
+		},
+		"inspectorToggle": "詳細パネルの表示/非表示を切り替え",
 		"item": {
 			"audioKept": "音声は削除されていません",
 			"audioKeptSubtitlesFailed": "音声は削除されていません · 一部の字幕が失敗",
 			"cancel": "キャンセル",
 			"defaultError": "ダウンロード失敗",
 			"openDestinationFolder": "保存先フォルダーを開く",
+			"openDestinationFolderShort": "表示",
 			"pause": "一時停止",
 			"pendingOnly": "保留中のみ",
 			"pullNow": "今すぐ開始 — キューをスキップ",
+			"pullNowShort": "優先",
 			"qualityLimited": "{{height}}pに制限",
 			"qualityLimitedSubtitlesFailed": "{{height}}pに制限 · 一部の字幕が失敗",
 			"remove": "削除",
@@ -418,7 +510,8 @@
 			"statusRunning": "ダウンロード中",
 			"subtitleLanguagesMissing": "{{languages}}の字幕がありません",
 			"waitingForSite": "{{site}} のため {{time}} まで待機",
-			"waitingHint": "{{site}} がこの接続のリクエストを制限しています。制限が解除されるよう、Creelbox は {{time}} 以降にこのリンクの詳細を取得します。"
+			"waitingHint": "{{site}} がこの接続のリクエストを制限しています。制限が解除されるよう、Creelbox は {{time}} 以降にこのリンクの詳細を取得します。",
+			"waitingHintDownload": "{{site}} がこの接続をレート制限しています。制限を解除するため、Creelbox は {{time}} まで {{site}} からのダウンロードを開始しません。"
 		},
 		"listOffer": {
 			"dismiss": "閉じる",
@@ -440,15 +533,53 @@
 			},
 			"hint": "リストを独立した行として追加します。この動画は含まれません。"
 		},
+		"pauseAll": "すべて一時停止",
 		"pauseAllTitle": "すべてのアクティブなダウンロードを一時停止",
 		"pausedBanner": "キューは一時停止中です — 待機中の項目は再開するまで開始されません",
+		"quickAdd": {
+			"cancel": "キャンセル",
+			"confirm": "キューに追加",
+			"description": "適用中のプロフィールでダウンロードします。URL 画面ではダウンロードの詳細設定が可能です。",
+			"placeholder": "https://www.youtube.com/watch?v=…",
+			"profileLabel": "ダウンロードに使用",
+			"title": "リンクをキューに追加",
+			"urlLabel": "リンク"
+		},
+		"resumeAll": "すべて再開",
 		"resumeAllTitle": "一時停止中のダウンロードを再開し、キューを続行します",
 		"resumeQueueAction": "キューを再開",
-		"selectedActionsLabel": "選択した項目",
-		"selectionSummary": "{{selected}} 件選択 · 合計 {{total}} 件",
+		"retryFailed_other": "失敗したダウンロードを再試行 ({{count}})",
+		"select": {
+			"all": "表示中のすべてのダウンロードを選択",
+			"clear": "クリア",
+			"count_other": "{{count}} 件を選択",
+			"row": "{{title}} を選択"
+		},
+		"sort": {
+			"addedDesc": "新しい順",
+			"label": "キューを並べ替え",
+			"progressDesc": "進捗",
+			"sizeDesc": "サイズが大きい順",
+			"statusAsc": "ステータス",
+			"titleAsc": "タイトル A–Z"
+		},
+		"statusGroup": {
+			"active": "アクティブ",
+			"all": "すべて",
+			"done": "完了",
+			"error": "エラー",
+			"paused": "一時停止"
+		},
+		"statusStrip": {
+			"build": "Creelbox {{version}}",
+			"profile": "プロフィール: {{name}}",
+			"switchProfile": "アクティブなプロフィールを変更: {{name}}"
+		},
+		"summaryBar": "{{active}} アクティブ • {{paused}} 一時停止 • {{done}} 完了 • {{error}} エラー",
 		"tabLabel": "ダウンロード",
 		"tabTip": "ダウンロードは ダウンロード タブに移動しました — 進行状況はいつでもここで確認できます。",
 		"table": {
+			"actions": "アクション",
 			"added": "追加日時",
 			"artifacts": "生成ファイル",
 			"columnDropped": "{{column}}列を配置しました。",
@@ -471,6 +602,12 @@
 			"sortBy": "{{label}} で並べ替え",
 			"status": "状態",
 			"title": "タイトル"
+		},
+		"totalCount_other": "合計 {{count}} 件",
+		"view": {
+			"cards": "カード表示",
+			"label": "ダウンロードの表示方法",
+			"table": "テーブル表示"
 		}
 	},
 	"releaseNotes": {
@@ -502,6 +639,10 @@
 			"downloadFailed": {
 				"body": "インターネット接続を確認して、もう一度お試しください。",
 				"title": "Creelbox に必要なものをダウンロードできませんでした"
+			},
+			"downloadStalled": {
+				"body": "ダウンロードサーバーへの接続が遅すぎるか、切断され続けています。もう一度お試しください。",
+				"title": "ダウンロードが停止しました"
 			},
 			"extractFailed": {
 				"body": "もう一度試して、ダウンロードし直してください。",
@@ -557,7 +698,6 @@
 		"title": "セットアップにサポートが必要です"
 	},
 	"selectionOrder": {
-		"editorTitle": "このプロフィールの選び方",
 		"rank": {
 			"aacFileType": {
 				"label": "AAC 音声",
@@ -657,6 +797,126 @@
 		"whyLabel": "なぜこれ?",
 		"whyTitle": "プロフィールがこれを選んだ理由"
 	},
+	"settings": {
+		"appearance": {
+			"aboutDesc": "バージョン、ライセンス、共有、および問題の報告について。",
+			"language": "言語",
+			"languageDesc": "Creelbox は 50 言語に対応しています。",
+			"theme": "テーマ",
+			"themeCycleSub": "レールボタンで設定を循環します",
+			"themeDarkSub": "Creelbox ダークインク",
+			"themeDesc": "システムに従うか、ライトまたはダークを選択します。レールボタンで設定を循環します。",
+			"themeLightSub": "クリーンなミント＆ホワイト",
+			"themeSystemSub": "OS の外観に従う",
+			"zoom": "インターフェースサイズ",
+			"zoomDesc": "すべての画面をスケーリングします。"
+		},
+		"autoSaved": "自動保存済み",
+		"behavior": {
+			"reportsFootnote": "ログとアプリの詳細を「ダウンロード」フォルダー内の 1 つのファイルにまとめ、GitHub の問題報告に添付できるようにします。ユーザーフォルダー名は削除されますが、動画リンクとタイトルは残ります。"
+		},
+		"files": {
+			"resetDefault": "デフォルトにリセット"
+		},
+		"groups": {
+			"about": "Creelbox について",
+			"appearance": "外観",
+			"atOnce": "同時実行",
+			"connection": "接続",
+			"cookies": "クッキー",
+			"explore": "探索",
+			"failures": "エラー発生時",
+			"files": "名前とフォルダー",
+			"media": "メディア設定",
+			"pacing": "ペース配分",
+			"playlists": "プレイリスト",
+			"shortcut": "ショートカット",
+			"speed": "速度",
+			"whileRunning": "実行中"
+		},
+		"nav": {
+			"about": "概要",
+			"appearance": "外観",
+			"behavior": "動作",
+			"cookies": "クッキー",
+			"downloads": "ダウンロード",
+			"explore": "探索",
+			"files": "ファイルとフォルダー",
+			"heading": "設定",
+			"label": "設定セクション",
+			"network": "ネットワーク",
+			"playlists": "プレイリスト",
+			"profiles": "プロフィール"
+		},
+		"navGroup": {
+			"browser": "ブラウザと認証",
+			"engine": "エンジンとネットワーク",
+			"general": "全般",
+			"system": "システム"
+		},
+		"navPill": {
+			"all": "すべて",
+			"hidden": "非表示",
+			"off": "オフ"
+		},
+		"network": {
+			"pacingValuesSub": "値は秒単位です"
+		},
+		"savedFlash": "保存済み ✓",
+		"search": {
+			"clear": "クリア",
+			"empty": "設定内に「{{query}}」に一致するものはありません。",
+			"placeholder": "設定を検索… (Ctrl+F)",
+			"resultsCount_other": "{{count}} 件のセクションが一致しました — 以下で直接編集してください。",
+			"resultsHeading": "「{{query}}」の検索結果"
+		},
+		"sections": {
+			"about": {
+				"lede": "本アプリについて、およびフィードバックの方法。",
+				"title": "概要"
+			},
+			"appearance": {
+				"lede": "ウィンドウの外観と言語設定。",
+				"title": "外観"
+			},
+			"behavior": {
+				"lede": "実行中のアプリの動作と、残されるデータについて。",
+				"title": "動作"
+			},
+			"cookies": {
+				"lede": "Creelbox がサイトへのサインインを証明する方法。",
+				"title": "クッキー"
+			},
+			"downloads": {
+				"lede": "同時ダウンロード数と、失敗時の動作。",
+				"title": "ダウンロード"
+			},
+			"explore": {
+				"lede": "Creelbox 内蔵ブラウザとサインイン状態の保持。",
+				"title": "探索"
+			},
+			"files": {
+				"lede": "ダウンロード完了後のファイル名と保存先。",
+				"title": "ファイルとフォルダー"
+			},
+			"network": {
+				"lede": "リクエストの送信方法と速度制限。",
+				"title": "ネットワーク"
+			},
+			"playlists": {
+				"lede": "選択前に Creelbox が読み込むリストの範囲。",
+				"title": "プレイリスト"
+			},
+			"profiles": {
+				"lede": "Creelbox が優先的に選択するトラックと画質。",
+				"title": "プロフィール"
+			}
+		},
+		"stepper": {
+			"decrease": "少なめ: {{label}}",
+			"increase": "増やす: {{label}}"
+		}
+	},
 	"share": {
 		"copied": "コピーしました！",
 		"copyLink": "リンクをコピー",
@@ -718,6 +978,7 @@
 		"remintingToken": "YouTube のダウンロードを再度準備中…",
 		"retryingSponsorBlock": "SponsorBlock が利用できません、再試行中 ({{attempt}}/{{total}})…",
 		"retryingTransfer": "接続が停滞、再試行中 ({{attempt}}/{{total}})…",
+		"retryingWithoutSignIn": "探索のサインインなしで再試行中…",
 		"signingInWithExplore": "「探索」のアカウントでログインしています…",
 		"sleepingBetweenRequests": "レート制限回避のため{{seconds}}秒待機中…",
 		"startingYtdlp": "ダウンロードエンジンを起動中…",
@@ -751,12 +1012,17 @@
 		"tooltip": "Creelbox"
 	},
 	"update": {
+		"availablePill": "v{{version}} 利用可能",
+		"checkFailed": "アップデートを確認できませんでした",
+		"checkForUpdates": "アップデートを確認",
+		"checking": "確認中…",
 		"copied": "コマンドをクリップボードにコピーしました",
 		"copy": "コマンドをクリップボードにコピー",
 		"dismiss": "更新通知を閉じる",
 		"download": "ダウンロード ↗",
 		"downloadDmg": "DMG をダウンロード ↗",
 		"downloading": "ダウンロード中…",
+		"downloadingPercent": "ダウンロード中 {{percent}}%",
 		"install": "インストールして再起動",
 		"installFailed": "更新に失敗しました",
 		"message": {
@@ -768,6 +1034,7 @@
 		},
 		"retry": "再試行",
 		"runAndRestart": "実行して再起動",
+		"upToDate": "最新の状態です",
 		"upgrading": "アップグレード中…"
 	},
 	"videoCard": {
@@ -775,25 +1042,39 @@
 		"titlePlaceholder": "読み込み中…"
 	},
 	"videoCodec": {
-		"auto": "自動",
-		"description": "同じ高さのストリームのうち、最初に選ぶコーデックです。自動では yt-dlp 自身の順序を保ち、その順序では最小の AV1 が優先され、H.264 は古いテレビやスマホでも再生できます。",
+		"auto": "自動 (AV1 優先)",
+		"description": "同じ高さのストリームのうち、最初に選ぶコーデックです。自動では Creelbox の順序（AV1 優先、最小ファイルサイズ、次に VP9）を維持します。H.264 は古いテレビやスマホでも再生できます。",
 		"h264": "H.264 を優先",
 		"label": "動画コーデック",
 		"smartTv": "スマートTVでは常に H.264 を選びます。",
 		"vp9": "VP9 を優先"
 	},
 	"wizard": {
+		"blueprint": {
+			"batchFootnote": "各動画は選択したティアに従って個別に解決されます",
+			"collagePill": "{{selected}} / {{total}} 件の動画",
+			"downloadNow": "今すぐダウンロード",
+			"items": "アイテム",
+			"itemsCount": "{{total}} 件中 {{selected}} 件の動画",
+			"loadedCount": "プレイリスト ({{count}} 件読み込み済み)",
+			"mixedProfiles": "混合プロフィール ({{count}})",
+			"none": "なし",
+			"noneSelected": "未選択",
+			"off": "オフ",
+			"perItem": "アイテムごと",
+			"perProfileFolders": "各プロフィールのフォルダー",
+			"pillWithSize": "ブループリント · {{size}}",
+			"probedReady": "調査済み・準備完了",
+			"queueNowCount_other": "{{count}} 件を今すぐキューに追加",
+			"sbChapters": "チャプター",
+			"sbRemove": "削除",
+			"sbWithCount": "{{mode}} ({{count}})",
+			"singleFootnote": "選択した形式と保存オプションを使用します",
+			"singleItem": "1 件の動画",
+			"singleTag": "シングル",
+			"trigger": "ブループリント"
+		},
 		"bulk": {
-			"acceptedCount": "準備完了",
-			"description": "動画、プレイリスト、チャンネル、検索、または音声の URL を貼り付けてください。Creelbox はキューに追加する前に重複を整理します。",
-			"emptyPreview": "一括内容を確認するには、URL を 1 件以上貼り付けてください。",
-			"ignoredCount": "無視",
-			"needsAtLeastOne": "続行するには、対応している URL を少なくとも 1 件追加してください。",
-			"reject": {
-				"duplicate": "重複"
-			},
-			"textareaLabel": "URL リスト",
-			"textareaPlaceholder": "https://video.example/one\nhttps://video.example/two\nhttps://video.example/three",
 			"title": "一括 URL"
 		},
 		"confirm": {
@@ -811,13 +1092,11 @@
 			"labelSize": "サイズ",
 			"labelSubtitles": "字幕",
 			"labelVideo": "動画",
-			"landIn": "ファイルの保存先:",
 			"landInMultiProfile_other": "下の{{count}}件の保存先に保存されます",
 			"nothingToDownload": "「字幕のみ」プロフィールが有効ですが、字幕の言語が選択されていません — 何もダウンロードされません。",
 			"profileBreakdownCount_other": "{{count}} 件",
 			"profileBreakdownHeading": "このバッチのプロフィール",
-			"pullIt": "取得! ↓",
-			"pullItTooltip": "すぐ開始 — 他のアクティブなダウンロードと並行実行",
+			"queueCountButton_other": "{{count}} 件をキューに追加",
 			"readyHeadline": "ダウンロード準備完了!",
 			"sizeUnknown": "不明",
 			"subtitleEmbedAudioOnly": "Subtitle embed を sidecar に変更しました — 音声トラックには字幕ストリームの埋め込みをサポートしていません。",
@@ -835,11 +1114,16 @@
 			"music": "ミュージック",
 			"pictures": "ピクチャ",
 			"subfolder": {
+				"hint": "プレイリストやバッチを整理して保持します",
 				"invalid": "フォルダ名に無効な文字が含まれています",
 				"placeholder": "例: 講義",
 				"toggle": "サブフォルダーに保存"
 			},
 			"videos": "ムービー"
+		},
+		"footer": {
+			"skipToSave": "保存してキューに追加へスキップ",
+			"stepProgress": "ステップ {{current}} / {{total}}"
 		},
 		"formats": {
 			"audio": "音声",
@@ -854,6 +1138,10 @@
 				"enableRetryCta": "Cookieを有効にして再試行",
 				"heading": "YouTubeがこの取得を制限しました",
 				"retryCta": "再試行"
+			},
+			"codecFilter": {
+				"all": "すべて",
+				"label": "1 つのコーデックを表示"
 			},
 			"convert": {
 				"bitrate": "ビットレート",
@@ -1000,16 +1288,29 @@
 			"resolutionUnknown": "解像度不明",
 			"savesAs": {
 				"label": "保存形式",
-				"reset": "WebM では {{codec}} を格納できないため、ファイル形式を自動に戻しました。",
-				"value": ".{{ext}} として保存されます"
+				"reset": "WebM では {{codec}} を格納できないため、ファイル形式を自動に戻しました。"
 			},
 			"sizeUnknown": "サイズ不明",
-			"skipToConfirm": "確認へスキップ",
-			"skipToConfirmTooltip": "残りのすべてのステップに保存済みの設定を使用します。設定を変更するには、ステップごとに進んでください — 選択内容は次回のために保存されます。",
 			"sniffing": "あなたに最適な形式を探しています…",
+			"table": {
+				"bitrate": "ビットレート",
+				"choose": "ストリームを選択",
+				"codec": "コーデック",
+				"details": "詳細",
+				"fps": "FPS",
+				"notes": "備考",
+				"quality": "品質",
+				"range": "範囲",
+				"resolution": "解像度",
+				"size": "サイズ"
+			},
 			"total": "合計",
 			"video": "動画",
 			"withAudio": "音声付き"
+		},
+		"header": {
+			"backToExplore": "探索",
+			"backToUrlDeck": "URL デッキ"
 		},
 		"listPrompt": {
 			"backgroundHint": "{{profileName}} を使用します。動画が {{count}} 本を超える場合は、ダウンロードで本数を確認します。",
@@ -1045,6 +1346,10 @@
 			"videoLabel": "この動画だけ",
 			"videoPickHint": "開いた動画だけを設定します。リストは読み込みません。",
 			"withProfile": "{{profileName}} を使用"
+		},
+		"options": {
+			"outputTitle": "出力とメタデータのオプション",
+			"sponsorBlockTitle": "SponsorBlock フィルター"
 		},
 		"output": {
 			"embedChapters": {
@@ -1126,8 +1431,8 @@
 			"durationUnknown": "ライブ",
 			"heading": "Playlist アイテム",
 			"headingGeneric": "ダウンロードする動画",
-			"itemCountAudio_other": "{{count}} 曲",
-			"itemCountBulk_other": "{{count}} 件の URL",
+			"inlineBatchDefault": "バッチデフォルト",
+			"inlineProfilesToggle": "アイテムごとのインラインプロフィール",
 			"itemCount_other": "{{count}} 本の動画",
 			"loadingItems": "Playlist を取得中…",
 			"loadingItemsGeneric": "動画を取得中…",
@@ -1144,15 +1449,22 @@
 			"probeLimitAlertTitle": "プレイリストのスキャンが上限に達しました",
 			"probeLimitAlertTitleGeneric": "スキャン上限に達しました",
 			"rangeApply": "範囲を適用",
+			"rangeApplyShort": "適用",
 			"rangeFrom": "開始",
 			"rangeTo": "終了",
 			"removeFromListCount_other": "リストから{{count}}件削除",
 			"removedCount_other": "{{count}} 件削除済み",
 			"restore": "元に戻す",
+			"rowSelectionTip": "ヒント: 行をクリックして選択を切り替え",
+			"searchClear": "検索をクリア",
+			"searchEmptyDesc": "別のキーワードを試すか、フィルターをクリアして読み込まれたすべてのアイテムを表示してください。",
+			"searchEmptyTitle": "一致するアイテムなし",
+			"searchPlaceholder": "曲、アーティスト、URL でプレイリストをフィルター…",
 			"selectAll": "すべて選択",
 			"selectNone": "すべて解除",
-			"selectedCount_other": "{{count}} 件選択中",
+			"selectedTotalTag": "{{total}} 件中 {{selected}} 件を選択",
 			"sortApi": "プレイリスト順",
+			"sortDurationAsc": "短い順",
 			"sortFetchingDates": "アップロード日を取得中…",
 			"sortLabel": "並べ替え",
 			"sortUploadAsc": "古い順",
@@ -1170,6 +1482,7 @@
 		"playlistPresets": {
 			"heading": "バッチの画質を選択",
 			"itemCount_other": "{{count}} 件",
+			"selectedCount": "{{count}} 件を選択",
 			"subhead": "各動画が選択した画質ティアを独立して解決します — 異なる動画が混在するPlaylistも問題なく処理できます。"
 		},
 		"playlistProfiles": {
@@ -1189,7 +1502,6 @@
 			"action": {
 				"changeGlobalShort": "全体設定を変更",
 				"chooseFolder": "保存先フォルダーを選択",
-				"chooseIcon": "プロフィールアイコンを選択",
 				"removeLanguage": "{{code}}を削除",
 				"reset": "プロフィールをリセット",
 				"resetDisabledHint": "このプロフィールはすでに組み込みの設定を使用しています",
@@ -1229,6 +1541,7 @@
 			},
 			"dialogDescription": "クイックダウンロード、一括URL、プレイリストで使い回せる設定です。",
 			"dialogTitle": "ダウンロードプロフィール",
+			"dialogTitleNamed": "プロフィールを編集 — {{profileName}}",
 			"error": {
 				"changeGlobalDestination": "全体の保存先を変更できませんでした。",
 				"folderPicker": "フォルダー選択を開けませんでした。パスを手動で入力してください。",
@@ -1241,10 +1554,11 @@
 				"goal": "最適化の対象",
 				"icon": "プロフィールアイコン",
 				"languages": "言語",
-				"name": "プロフィール名",
 				"nameAndIcon": "プロフィール名とアイコン",
 				"nativeAudio": "ネイティブ音声",
 				"overridePath": "プロフィール個別設定のパス",
+				"pinToUrl": "URL クイックプロフィールにピン留め",
+				"pinToUrlHint": "URL 画面の 1 クリック切り替えバーに表示 (最大 {{count}} 件)",
 				"quality": "品質",
 				"resolution": "解像度",
 				"source": "ソース",
@@ -1264,6 +1578,7 @@
 					"tag": "MP4 · H.264"
 				}
 			},
+			"howProfilePicks": "このプロフィールの選択方法",
 			"icon": {
 				"archive": "アーカイブ",
 				"audio": "音声",
@@ -1276,6 +1591,7 @@
 				"podcast": "ポッドキャスト",
 				"video": "動画"
 			},
+			"iconSelected": "アイコン: {{label}}",
 			"mediaMode": {
 				"audioOnly": {
 					"description": "音楽やポッドキャスト"
@@ -1301,13 +1617,13 @@
 				"subtitlesOnly": "このプロフィールは字幕ファイルのみをキューに追加します。動画、音声、SponsorBlock、メディア変換はスキップされます。"
 			},
 			"panel": {
-				"advanced": {
-					"description": "プロフィール個別設定を指定しない限り、全体の保存先が引き継がれます。",
-					"title": "詳細オプション"
-				},
 				"downloadType": {
 					"description": "主にどの方法でダウンロードするかを選びます。",
 					"title": "ダウンロードの種類"
+				},
+				"extras": {
+					"description": "このプロフィールが書き出す追加ファイルと、スキップする部分。",
+					"title": "エクストラ"
 				},
 				"identity": {
 					"description": "クイックダウンロード、一括URL、プロフィール一覧に表示される名前とアイコンです。",
@@ -1316,6 +1632,10 @@
 				"output": {
 					"enabledCount_other": "{{count}} 件有効",
 					"title": "出力オプション"
+				},
+				"saving": {
+					"description": "このプロフィールの保存先とファイル名の命名規則。",
+					"title": "保存先"
 				},
 				"sponsorBlock": {
 					"title": "SponsorBlock"
@@ -1340,6 +1660,17 @@
 				"manualAndAuto": "手動と自動",
 				"manualFirst": "まず手動、次に自動",
 				"manualOnly": "手動のみ"
+			},
+			"tabBadge": {
+				"audio": "音声",
+				"best": "最高",
+				"subtitles": "字幕"
+			},
+			"tabs": {
+				"basics": "基本とメディア",
+				"extras": "エクストラと SB",
+				"save": "保存先",
+				"subtitles": "字幕"
 			}
 		},
 		"profileSwitchRow": {
@@ -1353,10 +1684,6 @@
 				"saveTo": "フォルダー",
 				"sponsorBlock": "SponsorBlock",
 				"subtitles": "字幕"
-			},
-			"callout": {
-				"body": "字幕、SponsorBlock、サムネイルなどの追加項目、フォルダー、ファイル名は、以前は別々のステップでした。行をクリックすると変更できます。",
-				"title": "その他の設定はすべてこのページに移りました"
 			},
 			"changeFormat": "形式を変更",
 			"changed": "{{profile}} からの変更: {{areas}}。このダウンロードにのみ適用されます。",
@@ -1374,7 +1701,6 @@
 				"sponsorBlock": "SponsorBlock",
 				"subtitles": "字幕"
 			},
-			"rowsHeading": "その他すべて",
 			"save": {
 				"action": "プロフィールを保存",
 				"description": "この設定を、次回選べるプロフィールとして保存します。クイックダウンロードのプロフィールは変わりません。",
@@ -1427,17 +1753,21 @@
 		"steps": {
 			"confirm": "確認",
 			"folder": "保存先",
+			"formatAndQuality": "形式と品質",
 			"formats": "形式",
+			"options": "SponsorBlock と出力",
 			"output": "出力",
 			"playlistItems": "プレイリスト",
 			"playlistItemsGeneric": "動画",
 			"playlistPresets": "画質",
 			"playlistProfiles": "プロフィール",
 			"review": "確認",
+			"saveAndQueue": "保存してキューに追加",
 			"sponsorblock": "SponsorBlock",
 			"subtitles": "字幕",
 			"url": "URL"
 		},
+		"stepsNav": "ダウンロードステップ",
 		"subtitles": {
 			"autoAssNote": "自動字幕は ASS ではなく SRT として保存されます — YouTube のローリング・キュー重複を常にクリーンアップしますが、現状 ASS コンバーターではこれを再現できません。",
 			"autoBadge": "自動",
@@ -1461,9 +1791,21 @@
 			"sectionAuto": "自動生成",
 			"sectionManual": "手動"
 		},
+		"summary": {
+			"estimated": "推定",
+			"extras": "エクストラ",
+			"format": "形式",
+			"label": "このダウンロードの動作",
+			"notSet": "未設定",
+			"savingTo": "保存先",
+			"sponsorBlock": "SponsorBlock",
+			"subtitles": "字幕",
+			"unknownSize": "不明",
+			"untitled": "未調査"
+		},
 		"tabsNavAria": "ダウンロードプロフィールナビゲーション",
+		"title": "インタラクティブダウンロード",
 		"url": {
-			"advanced": "詳細設定",
 			"autoRemoveCompleted": {
 				"description": "ダウンロードが完了して数秒後に、「ダウンロード」の一覧から外します。ファイルはフォルダーに残ります。失敗または取り消されたダウンロードは一覧に残ります。",
 				"label": "完了したダウンロードを自動で削除"
@@ -1473,8 +1815,6 @@
 				"label": "失敗したダウンロードを再試行",
 				"unit": "回"
 			},
-			"bulkButton": "一括 URL",
-			"bulkTooltip": "複数の URL を追加してキューに入れます。",
 			"clearAria": "URLをクリア",
 			"clipboard": {
 				"autofilledLink": "クリップボードからリンクを追加しました",
@@ -1484,10 +1824,8 @@
 				},
 				"noLink": "クリップボードにリンクがありません",
 				"readFailed": "クリップボードを読み取れませんでした — 代わりにリンクを入力欄に貼り付けてください",
-				"replacedLink": "コピーしたリンクに置き換えました",
 				"toggle": "クリップボードを監視",
-				"toggleDescription": "YouTubeのリンクをコピーすると自動的にURLフィールドに入力します。",
-				"undo": "元に戻す"
+				"toggleDescription": "YouTubeのリンクをコピーすると自動的にURLフィールドに入力します。"
 			},
 			"closeToTray": {
 				"toggle": "閉じるときにトレイに格納",
@@ -1512,7 +1850,6 @@
 				"clear": "クリア",
 				"enabledButNoBrowser": "Cookieを使うにはブラウザを選択してください",
 				"enabledButNoFile": "Cookieを使うにはファイルを選択してください",
-				"exploreDescription": "ダウンロードに必要なときだけ、「探索」のログインを使用します。",
 				"exploreDisabled": "「探索」タブがオフのため、ダウンロードに「探索」のログインは使われません。下の「探索」でオンにしてください。",
 				"extensionChrome": "cookies.txt をローカルで取得 (Chrome)",
 				"extensionFirefox": "cookies.txt (Firefox)",
@@ -1520,14 +1857,61 @@
 				"helpLink": "Cookieを書き出す方法は?",
 				"openExplore": "「探索」を開く",
 				"placeholder": "ファイルが選択されていません",
+				"profileHelp": "Floorp、Helium、Falkon など、リストにないブラウザの場合は、ベースとなっているブラウザ（Firefox または Chromium）を選択し、そのプロフィールフォルダーを指定してください。フォルダーが見つからない場合は、フォルダーダイアログにパスを直接入力してください。",
+				"profileHiddenLinux": "プロフィールフォルダーは非表示です。フォルダーダイアログで Ctrl+H を押すと表示されます。",
+				"profileLabel": "プロフィールフォルダー (オプション)",
+				"profilePlaceholder": "ブラウザのデフォルトプロフィール",
 				"recommended": "おすすめ",
 				"risk": "注意: cookies.txt にはそのブラウザのすべてのログイン情報が含まれます — 取り扱いに注意してください。",
+				"signInStoppedWorking": "{{site}} でのサインインが機能しなくなりました",
+				"signInStoppedWorkingDetail": "{{site}} からのダウンロードは現在サインアウト状態で実行されています。<explore>探索</explore> で再度 {{site}} にサインインすれば、Creelbox がそれを使用します。",
 				"sourceBrowser": "ブラウザ",
 				"sourceExplore": "「探索」のログイン",
 				"sourceFile": "ファイル",
 				"sourceLabel": "Cookieのソース",
 				"sourceOff": "オフ",
-				"toggleDescription": "非公開動画など、ご自分のアカウントで視聴できる動画で役立ちます。"
+				"toggleDescription": "非公開動画など、ご自分のアカウントで視聴できる動画で役立ちます。",
+				"useSignInAgain": "サインインを再利用"
+			},
+			"deck": {
+				"allProfiles": "全 {{count}} プロフィールとカスタム",
+				"autoDownloadHint": "コピーしたリンクは {{profileName}} で即座に開始されます",
+				"autoDownloadTitle": "コピーしたリンクを自動ダウンロード",
+				"batchPlaceholder": "複数の URL を貼り付け (1 行に 1 つ) — Creelbox が重複を自動的に削除します…",
+				"batchPull_other": "{{count}} 件の URL を取得",
+				"batchReady_other": "{{count}} 件の URL を準備",
+				"batchRemove": "{{url}} を削除",
+				"batchScope": "アクティブなプロフィールをすべてのアイテムに適用",
+				"clipboardDismiss": "閉じる",
+				"clipboardTitle": "クリップボードのリンク",
+				"clipboardUse": "リンクを使用",
+				"dedupe_other": "{{count}} 件の重複を削除しました",
+				"headingAccent": "クリーンに取得。",
+				"headingLead": "リンクをドロップして、",
+				"modeBatch": "バッチ貼り付け",
+				"modeLabel": "1 つのリンクまたはリスト",
+				"modeSmart": "スマート URL",
+				"output": "出力",
+				"peekEntries_other": "{{count}} 件のアイテム",
+				"peekFailed": "このリンクを読み込めませんでした。以下のボタンは引き続き使用できます。",
+				"peekLooking": "リンクを読み込み中…",
+				"peekPickTracks": "トラックを選択",
+				"peekSizeApprox": "約 {{size}} (推定)",
+				"peekWillPull": "取得対象: {{what}}",
+				"pinnedDockCount": "{{used}} / {{total}} 件をピン留め",
+				"pinnedDockMeta": "カードをドラッグして並べ替え • 下のプロフィールのピンをクリック",
+				"pinnedDockTitle": "URL クイックプロフィール — 1 クリック切り替え",
+				"placeholder": "URL を貼り付け — または複数のリンク (1 行に 1 つ)…",
+				"pullsClear": "完了分をクリア",
+				"pullsMore_other": "ダウンロードにあと {{count}} 件",
+				"pullsOpen": "ダウンロードを開く",
+				"pullsTitle": "アクティブおよび最近の取得",
+				"quickProfiles": "クイックプロフィール — 1 クリック切り替え",
+				"ready": "YouTube および 2,000 以上のサイトに対応",
+				"smartDisabledHint": "ボックス内に複数のリンクがある間はバッチモードが有効になります。",
+				"subtitle": "動画、プレイリスト、または複数の URL を貼り付けると、Creelbox が自動的に適応します。",
+				"switchProfile": "プロフィールを切り替え",
+				"title": "URL ストリームデッキ"
 			},
 			"downloadConnections": {
 				"description": "動画の複数の部分を同時に取得して、大きなダウンロードを高速化します。値を大きくすると、サイトから制限される可能性が高まります。",
@@ -1572,8 +1956,6 @@
 				"globalLabel": "グローバルショートカット",
 				"recording": "キーを押してください…",
 				"reset": "デフォルトにリセット",
-				"sectionDescription": "コピーしたリンクを、Creelbox を開かずにどのアプリからでもダウンロードします。",
-				"sectionTitle": "グローバルホットキー",
 				"test": "テスト",
 				"toggle": "グローバルホットキーを有効にする",
 				"toggleDescriptionDetail": "どのアプリでも動画リンクをコピーしてこのショートカットを押すと、ウィンドウを切り替えずに、Creelbox が現在のプロフィールでキューに追加します。プレイリスト内の動画へのリンクは、その動画だけをダウンロードします。"
@@ -1589,9 +1971,7 @@
 				"label": "ダウンロード速度制限",
 				"off": "オフ"
 			},
-			"mascotBusy": "バックグラウンドでダウンロード中… マルチタスクは得意なんだ 😎",
 			"mascotCollection": "クイックダウンロードは読み込んだ項目を{{profileName}}でキューに追加します。インタラクティブダウンロードなら、先に項目を確認・選択できます。",
-			"mascotIdle": "リンクを入れて、あとは Creelbox に引っぱってもらおう ✨",
 			"mascotSingle": "クイックダウンロードは{{profileName}}で1件のダウンロードを開始します。その場限りの変更にはインタラクティブダウンロードを使ってください。",
 			"mascotVideoInList": "このリンクは動画と、それが含まれるリストを指しています。動画だけをダウンロードするか、リストをダウンロードするか選んでください。",
 			"nativeAudioPreference": {
@@ -1629,11 +2009,9 @@
 				}
 			},
 			"openedLink": {
-				"added": "リンクをCreelboxで開きました",
-				"replaced": "Creelboxで開いたリンクに置き換えました"
+				"added": "リンクをCreelboxで開きました"
 			},
 			"pasteLink": "リンクを貼り付け",
-			"placeholder": "https://www.youtube.com/watch?v=...",
 			"playlistProbeLimit": {
 				"current": "現在の上限：{{count}} 件",
 				"custom": "カスタム…",
@@ -1670,11 +2048,16 @@
 				"to": "〜"
 			},
 			"profile": {
+				"active": "アクティブ",
 				"activeLabel": "アクティブなプロフィール",
+				"activeUnpinned": "アクティブ: {{profileName}} (ピン留めなし)",
 				"badgeBuiltIn": "組み込み",
 				"badgeCustom": "カスタム",
 				"badgeDisabled": "非表示",
+				"badgeGlobal": "グローバル",
 				"badgeModified": "変更済み",
+				"badgeOff": "オフ",
+				"badgeOn": "オン",
 				"builtinName": {
 					"audio-only": "音声のみ",
 					"balanced": "バランス 720p",
@@ -1690,7 +2073,16 @@
 					"small-file": "小容量 480p",
 					"subtitles-only": "字幕のみ"
 				},
+				"capabilityOverride": "上書き",
+				"capabilitySponsorBlock": "SB",
+				"capabilitySubtitles": "+字幕",
 				"changeGlobalDestination": "グローバル保存先を変更",
+				"chooseFolder": "別のフォルダーを選択…",
+				"custom": "カスタム",
+				"density": {
+					"grid": "グリッド表示",
+					"list": "コンパクトリスト"
+				},
 				"destinationDetail": {
 					"global": "グローバル保存先を使用",
 					"globalSubfolder": "グローバル保存先 + プロフィールのサブフォルダーを使用",
@@ -1701,12 +2093,26 @@
 				"destinationFallback": "保存先",
 				"edit": "編集",
 				"editActive": "アクティブなプロフィールを編集",
-				"enableHint": "非表示のプロフィールはここに残りますが、すべてのピッカーから消えます。",
+				"emptySlotHint": "下にピン留め",
+				"emptySlotTitle": "スロット #{{index}}",
 				"enableToggleAria": "ピッカーでプロフィールを表示: {{profileName}}",
+				"filter": {
+					"all": "すべて",
+					"audio": "音声と字幕",
+					"custom": "カスタム",
+					"hidden": "非表示",
+					"pinned": "URL にピン留め",
+					"video": "動画"
+				},
+				"hidden": "非表示",
+				"hiddenToggle": "非表示",
 				"lastEnabledHint": "少なくとも1つのプロフィールを有効にしてください。",
+				"libraryEmpty": "一致するプロフィールはありません。",
+				"libraryEmptyClear": "検索とフィルターをクリア",
 				"manageProfiles": "プロフィールを管理",
 				"menuDescription": "クイックダウンロード、一括 URL、プレイリストで使うアクティブなプロフィールを変更します。",
 				"menuTitle": "プロフィールを切り替え",
+				"modified": "変更済み",
 				"movableProfile": "移動可能なプロフィール",
 				"moveCancelled": "移動をキャンセルしました。{{profileName}}は{{count}}件中{{position}}番目のままです。",
 				"moveDropped": "{{profileName}}を{{count}}件中{{position}}番目に配置しました。",
@@ -1716,14 +2122,25 @@
 				"movePickedUp": "{{profileName}}をつかみました。{{count}}件中{{position}}番目の位置です。",
 				"newProfile": "新しいプロフィール",
 				"outputMissing": "このプロフィールの保存先フォルダーが設定されていません。プロフィールでフォルダーを選ぶか、既定に戻してください。",
-				"panelDescription": "再利用できるダウンロード設定を作成、選択、編集、削除します。",
 				"panelTitle": "ダウンロードプロフィール",
+				"pinAria": "{{profileName}} を URL 画面にピン留め",
+				"pinnedFull": "URL 画面には一度に {{count}} 件表示されます。さらにピン留めすると、空きスロットができるまで待機します。",
+				"previewOnUrl": "URL 画面でプレビュー",
 				"remove": "削除",
-				"reorderHint": "プロフィールをドラッグして移動します。すべてのピッカーがこの順序に従います。",
 				"reset": "リセット",
+				"resetOrder": "順序をリセット",
 				"savesTo": "保存先",
+				"searchLabel": "プロフィールを検索",
+				"searchPlaceholder": "プロフィール、4K、H.264 を検索…",
+				"selected": "選択済み",
 				"switchAria": "ダウンロードプロフィールを切り替え: {{profileName}}",
-				"switchTitle": "ダウンロードプロフィールを切り替え"
+				"switchTitle": "ダウンロードプロフィールを切り替え",
+				"unpinAria": "{{profileName}} のピン留めを解除",
+				"urlSlot": "URL #{{index}}",
+				"use": "使用",
+				"useGlobalFolder": "グローバルフォルダーを使用",
+				"visible": "表示",
+				"visibleBadge": "{{visible}} 件表示 • {{pinned}} 件を URL にピン留め"
 			},
 			"proxy": {
 				"clear": "クリア",
@@ -1741,26 +2158,6 @@
 			"reports": {
 				"toggle": "匿名のハートビートとセットアップレポートを送信",
 				"toggleDescription": "トラッキングはありません。1日1回、匿名のハートビートでアプリのバージョン、インストール方法、OS、言語、国、Creelboxをインストールしてからのおおよその期間を送信し、アクティブユーザーと新規ユーザーの数を数えます。Creelbox がダウンロードエンジンやメディアツールをセットアップまたは更新したときは、成功したかどうかとおおよその所要時間も報告します。ID、URL、動画タイトル、ファイル名は含まれません。"
-			},
-			"settings": {
-				"behaviorDescription": "プロフィールによるダウンロードにも影響する全体の動作です。",
-				"behaviorHeading": "ダウンロードの動作",
-				"inputHeading": "入力"
-			},
-			"style": {
-				"aurora": {
-					"description": "動く空の上にガラスのパネルが浮かびます。グラフィックスアクセラレーションが必要です。",
-					"label": "オーロラ"
-				},
-				"minimal": {
-					"description": "ソリッドで落ち着いた画面。どのパソコンでも軽く動きます。",
-					"label": "ミニマル"
-				},
-				"modeDescription": "どちらのスタイルもライトとダークに対応しています。",
-				"modeLabel": "スタイル",
-				"panelDescription": "Creelboxの見た目です。ライトとダークはフッターで切り替えられます。",
-				"panelTitle": "外観",
-				"unavailableNotice": "{{style}}にはグラフィックスアクセラレーションが必要ですが、今は使えないため、Creelboxは{{fallback}}を表示しています。"
 			},
 			"tabs": {
 				"profiles": "プロフィール",

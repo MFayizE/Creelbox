@@ -11,21 +11,37 @@ msgctxt "about.button"
 msgid "About"
 msgstr "អំពី"
 
+msgctxt "about.forkNotice"
+msgid "Built on a GPLv3 project by Antonio Orionus. Independent of it, and not endorsed by its author."
+msgstr "បង្កើតឡើងលើគម្រោង GPLv3 ដោយ Antonio Orionus។ ឯករាជ្យពីគម្រោងនោះ ហើយមិនត្រូវបានគាំទ្រដោយអ្នកនិពន្ធរបស់វាឡើយ។"
+
 msgctxt "about.githubLink"
 msgid "GitHub"
 msgstr "GitHub"
 
+msgctxt "about.headlineSubtitle"
+msgid "Downloader with a browser built in"
+msgstr "កម្មវិធីទាញយកដែលមានកម្មវិធីរុករកភ្ជាប់មកជាមួយ"
+
 msgctxt "about.licenseLine"
-msgid "GPLv3 · by Antonio Orionus"
-msgstr "GPLv3 · ដោយ Antonio Orionus"
+msgid "GPLv3 · by Mohamed Fayis Elayodath"
+msgstr "GPLv3 · ដោយ Mohamed Fayis Elayodath"
+
+msgctxt "about.meta"
+msgid "Version {{version}} • Free & Open Source • Windows, macOS & Linux"
+msgstr "កំណែ {{version}} • ឥតគិតថ្លៃ និងប្រភពកូដបើកចំហ • Windows, macOS និង Linux"
 
 msgctxt "about.openTitle"
 msgid "About Creelbox"
 msgstr "អំពី Creelbox"
 
+msgctxt "about.reportIssue"
+msgid "Report an issue"
+msgstr "រាយការណ៍ពីបញ្ហា"
+
 msgctxt "about.tagline"
-msgid "Fast, friendly downloader for YouTube and 2000+ other sites."
-msgstr "កម្មវិធីទាញយកលឿន និងងាយស្រួលសម្រាប់ YouTube និងគេហទំព័រជាង 2000 ផ្សេងទៀត។"
+msgid "Paste a link, or browse to it. YouTube and 2000+ other sites."
+msgstr "បិទភ្ជាប់តំណ ឬរុករកទៅកាន់វា។ YouTube និងគេហទំព័រជាង 2000 ផ្សេងទៀត។"
 
 msgctxt "about.thirdPartyNotices"
 msgid "View third-party notices"
@@ -70,14 +86,6 @@ msgstr "កំណត់ហេតុ"
 msgctxt "app.saveDiagnostics"
 msgid "Save diagnostics file"
 msgstr "រក្សាទុកឯកសាររោគវិនិច្ឆ័យ"
-
-msgctxt "app.saveDiagnosticsDescription"
-msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
-msgstr "ដាក់កំណត់ហេតុ និងព័ត៌មានកម្មវិធីរបស់អ្នកទៅក្នុងឯកសារតែមួយក្នុង Downloads ដែលរួចរាល់សម្រាប់ភ្ជាប់ទៅ GitHub issue។ ឈ្មោះថតអ្នកប្រើរបស់អ្នកត្រូវបានលុបចេញ ប៉ុន្តែតំណ និងចំណងជើងវីដេអូនៅដដែល។"
-
-msgctxt "app.styleHint"
-msgid "New: choose Aurora or Minimal here"
-msgstr "ថ្មី៖ ជ្រើសរើស អូរ៉ូរ៉ា ឬ សាមញ្ញ នៅទីនេះ"
 
 msgctxt "app.theme"
 msgid "Theme"
@@ -172,38 +180,6 @@ msgctxt "dialogs.rendererCrashed.reload"
 msgid "Reload"
 msgstr "ផ្ទុកឡើងវិញ"
 
-msgctxt "donate.copied"
-msgid "Copied!"
-msgstr "បានចម្លង!"
-
-msgctxt "donate.copyAddress"
-msgid "Copy address"
-msgstr "ចម្លងអាសយដ្ឋាន"
-
-msgctxt "donate.description"
-msgid "Creelbox is free and open-source, with no ads or paid tier. Donations are optional and buy no influence over the roadmap."
-msgstr "Creelbox ឥតគិតថ្លៃ និងជាប្រភពកូដចំហ គ្មានផ្សាយពាណិជ្ជកម្ម ឬកញ្ចប់បង់ប្រាក់។ ការបរិច្ចាគជាជម្រើស ហើយមិនផ្តល់ឥទ្ធិពលលើផែនទីបង្ហាញផ្លូវឡើយ។"
-
-msgctxt "donate.footerLabel"
-msgid "Donate"
-msgstr "បរិច្ចាគ"
-
-msgctxt "donate.footerTooltip"
-msgid "Support Creelbox"
-msgstr "គាំទ្រ Creelbox"
-
-msgctxt "donate.qrAlt"
-msgid "{{coin}} donation address QR code"
-msgstr "កូដ QR នៃអាសយដ្ឋានបរិច្ចាគ {{coin}}"
-
-msgctxt "donate.title"
-msgid "Support Creelbox"
-msgstr "គាំទ្រ Creelbox"
-
-msgctxt "donate.warning"
-msgid "Crypto payments are irreversible. Send only on the network shown, and compare the whole address."
-msgstr "ការទូទាត់គ្រីបតូមិនអាចត្រឡប់វិញបានទេ។ សូមផ្ញើតែតាមបណ្តាញដែលបង្ហាញ ហើយប្រៀបធៀបអាសយដ្ឋានទាំងមូល។"
-
 msgctxt "errors.noSubtitlesIn"
 msgid "This video has no subtitles in {{languages}}."
 msgstr "វីដេអូនេះមិនមានអក្សររត់ជាភាសា {{languages}} ទេ។"
@@ -239,6 +215,10 @@ msgstr "គេហទំព័របានរារាំងសំណើពីក
 msgctxt "errors.ytdlp.loginRequired"
 msgid "This video needs a signed-in account."
 msgstr "វីដេអូនេះត្រូវការគណនីដែលបានចូល។"
+
+msgctxt "errors.ytdlp.mediaUrlRefused"
+msgid "The site refused the media link after reading the page, which usually means the link expired or the extractor is out of date. Retry to fetch a fresh one; if it keeps failing, update yt-dlp in Settings."
+msgstr "គេហទំព័របានបដិសេធតំណមេឌៀ បន្ទាប់ពីអានទំព័រ ដែលជាធម្មតាមានន័យថា តំណបានផុតកំណត់ ឬកម្មវិធីទាញយកហួសសម័យ។ សូមព្យាយាមម្តងទៀតដើម្បីទាញយកតំណថ្មី; ប្រសិនបើវានៅតែបរាជ័យ សូមធ្វើបច្ចុប្បន្នភាពម៉ាស៊ីនទាញយកនៅក្នុងការកំណត់។"
 
 msgctxt "errors.ytdlp.missingDependency"
 msgid "Creelbox could not find FFmpeg or FFprobe. Run setup again or set an FFmpeg location, then retry the download."
@@ -308,6 +288,50 @@ msgctxt "explore.error.retry"
 msgid "Retry"
 msgstr "ព្យាយាមម្តងទៀត"
 
+msgctxt "explore.home.body"
+msgid "Browse ad-free inside Creelbox. Right-click any video, playlist or Short to pull it with your active profile."
+msgstr "រុករកដោយគ្មានការផ្សាយពាណិជ្ជកម្មនៅក្នុង Creelbox។ ចុចកណ្ដុរស្ដាំលើវីដេអូ បញ្ជីចាក់ ឬ Short ណាមួយ ដើម្បីទាញយកវាដោយប្រើប្រវត្តិរូបសកម្មរបស់អ្នក។"
+
+msgctxt "explore.home.dial.archive"
+msgid "Films, concerts and talks"
+msgstr "ភាពយន្ត ការប្រគុំតន្ត្រី និងការពិភាក្សា"
+
+msgctxt "explore.home.dial.bandcamp"
+msgid "Full albums and FLAC"
+msgstr "អាល់ប៊ុមពេញ និង FLAC"
+
+msgctxt "explore.home.dial.dailymotion"
+msgid "HD broadcast streams"
+msgstr "ស្ទ្រីមផ្សាយ HD"
+
+msgctxt "explore.home.dial.reddit"
+msgid "Video with its audio merged"
+msgstr "វីដេអូដែលមានសំឡេងរួមបញ្ចូលគ្នា"
+
+msgctxt "explore.home.dial.soundcloud"
+msgid "Sets, mixes and lossless"
+msgstr "ឈុត ការលាយបញ្ចូលគ្នា និងគុណភាពដើម"
+
+msgctxt "explore.home.dial.twitch"
+msgid "Past broadcasts and clips"
+msgstr "ការផ្សាយកន្លងមក និងឃ្លីប"
+
+msgctxt "explore.home.dial.vimeo"
+msgid "4K ProRes and cinema"
+msgstr "4K ProRes និងភាពយន្ត"
+
+msgctxt "explore.home.dial.youtube"
+msgid "Videos, Shorts and mixes"
+msgstr "វីដេអូ Shorts និងការលាយបញ្ចូលគ្នា"
+
+msgctxt "explore.home.titleAccent"
+msgid "2,000+ supported sites"
+msgstr "គេហទំព័រជាង 2,000 ដែលគាំទ្រ"
+
+msgctxt "explore.home.titleLead"
+msgid "Explore"
+msgstr "រកមើល"
+
 msgctxt "explore.linkCallout.body"
 msgid "Right-click any video, playlist or channel link on the page to download it with your active profile, pick another profile, or open the step-by-step flow."
 msgstr "ចុចខាងស្តាំលើតំណវីដេអូ បញ្ជីចាក់ ឬប៉ុស្តិ៍ណាមួយនៅលើទំព័រ ដើម្បីទាញយកដោយប្រើប្រវត្តិរូបសកម្ម ជ្រើសរើសប្រវត្តិរូបផ្សេង ឬបើកការទាញយកអន្តរកម្ម។"
@@ -339,6 +363,10 @@ msgstr "ទាញយកការផ្ទុកឡើងនៅផ្ទៃខា
 msgctxt "explore.linkMenu.background.watchLater"
 msgid "Download Watch later in the background"
 msgstr "ទាញយក «មើលពេលក្រោយ» នៅផ្ទៃខាងក្រោយ"
+
+msgctxt "explore.linkMenu.chooseFromList"
+msgid "Choose what to download…"
+msgstr "ជ្រើសរើសអ្វីដែលត្រូវទាញយក…"
 
 msgctxt "explore.linkMenu.copyLink"
 msgid "Copy link"
@@ -432,10 +460,6 @@ msgctxt "explore.nudge.useExplore"
 msgid "Use Explore sign-in"
 msgstr "ប្រើការចូលគណនី «រកមើល»"
 
-msgctxt "explore.settings.description"
-msgid "Browse YouTube or any other site inside Creelbox, and sign in for videos that need an account."
-msgstr "រុករក YouTube ឬគេហទំព័រផ្សេងទៀតនៅក្នុង Creelbox ហើយចូលគណនីសម្រាប់វីដេអូដែលត្រូវការគណនី។"
-
 msgctxt "explore.settings.idleUnload"
 msgid "Free memory while away"
 msgstr "បញ្ចេញអង្គចងចាំពេលអ្នកមិននៅ"
@@ -480,13 +504,72 @@ msgctxt "explore.settings.signOutDescription"
 msgid "Clears your sign-ins and browsing data in Explore, on every site."
 msgstr "សម្អាតការចូលគណនី និងទិន្នន័យរុករករបស់អ្នកក្នុង «រកមើល» នៅគ្រប់គេហទំព័រ។"
 
-msgctxt "explore.settings.title"
-msgid "Explore"
-msgstr "រកមើល"
+msgctxt "explore.sniffer.activeProfile"
+msgid "Active profile"
+msgstr "ប្រវត្តិរូបសកម្ម"
+
+#. Plural form "other" for km: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "explore.sniffer.detected_other"
+msgid "{{count}} detected"
+msgstr "{{count}} ត្រូវបានរកឃើញ"
+
+msgctxt "explore.sniffer.empty"
+msgid "Nothing playable found on this page."
+msgstr "មិនឃើញអ្វីដែលអាចចាក់បាននៅលើទំព័រនេះទេ។"
+
+msgctxt "explore.sniffer.failed"
+msgid "Could not read this page."
+msgstr "មិនអាចអានទំព័រនេះបានទេ។"
+
+#. Plural form "other" for km: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "explore.sniffer.found_other"
+msgid "{{count}} playable streams on this page"
+msgstr "{{count}} ស្ទ្រីមដែលអាចចាក់បាននៅលើទំព័រនេះ"
+
+msgctxt "explore.sniffer.open"
+msgid "Streams on this page"
+msgstr "ស្ទ្រីមនៅលើទំព័រនេះ"
+
+msgctxt "explore.sniffer.pickSome"
+msgid "Pick a stream above"
+msgstr "ជ្រើសរើសស្ទ្រីមខាងលើ"
+
+msgctxt "explore.sniffer.pullOne"
+msgid "Download {{title}}"
+msgstr "ទាញយក {{title}}"
+
+#. Plural form "other" for km: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "explore.sniffer.pullSelected_other"
+msgid "Download {{count}} selected"
+msgstr "ទាញយក {{count}} ដែលបានជ្រើសរើស"
+
+msgctxt "explore.sniffer.reading"
+msgid "Reading the page…"
+msgstr "កំពុងអានទំព័រ…"
+
+msgctxt "explore.sniffer.title"
+msgid "Detected on page"
+msgstr "រកឃើញនៅលើទំព័រ"
 
 msgctxt "explore.tabLabel"
 msgid "Explore"
 msgstr "រកមើល"
+
+msgctxt "explore.tabs.aria"
+msgid "Open pages"
+msgstr "បើកទំព័រ"
+
+msgctxt "explore.tabs.close"
+msgid "Close this page"
+msgstr "បិទទំព័រនេះ"
+
+msgctxt "explore.tabs.open"
+msgid "New page"
+msgstr "ទំព័រថ្មី"
+
+msgctxt "explore.tabs.untitled"
+msgid "New page"
+msgstr "ទំព័រថ្មី"
 
 msgctxt "explore.toolbar.adBlock.accountNote"
 msgid "YouTube may push back on ad blockers for signed-in accounts."
@@ -495,6 +578,11 @@ msgstr "YouTube អាចប្រឆាំងនឹងកម្មវិធី�
 msgctxt "explore.toolbar.adBlock.aria"
 msgid "Ad blocker"
 msgstr "កម្មវិធីទប់ស្កាត់ពាណិជ្ជកម្ម"
+
+#. Plural form "other" for km: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "explore.toolbar.adBlock.blocked_other"
+msgid "{{count}} requests blocked on this page"
+msgstr "{{count}} សំណើត្រូវបានរារាំងនៅលើទំព័រនេះ"
 
 msgctxt "explore.toolbar.adBlock.off"
 msgid "Ad blocker: off — click to turn on"
@@ -524,6 +612,14 @@ msgctxt "explore.toolbar.aria"
 msgid "Explore browser controls"
 msgstr "ការគ្រប់គ្រងកម្មវិធីរុករក «រកមើល»"
 
+msgctxt "explore.toolbar.autoDownload.aria"
+msgid "Auto-download copied links"
+msgstr "ទាញយកតំណដែលបានចម្លងដោយស្វ័យប្រវត្តិ"
+
+msgctxt "explore.toolbar.autoDownload.hint"
+msgid "Auto-download copied links with {{profileName}}"
+msgstr "ទាញយកតំណដែលបានចម្លងដោយស្វ័យប្រវត្តិជាមួយ {{profileName}}"
+
 msgctxt "explore.toolbar.back"
 msgid "Back"
 msgstr "ថយក្រោយ"
@@ -540,6 +636,14 @@ msgctxt "explore.toolbar.downloadWithProfile"
 msgid "Download · {{profileName}}"
 msgstr "ទាញយក · {{profileName}}"
 
+msgctxt "explore.toolbar.focus"
+msgid "Cinema focus"
+msgstr "ការផ្តោតលើភាពយន្ត"
+
+msgctxt "explore.toolbar.focusExit"
+msgid "Leave cinema focus"
+msgstr "ចាកចេញពីការផ្តោតលើភាពយន្ត"
+
 msgctxt "explore.toolbar.forward"
 msgid "Forward"
 msgstr "ទៅមុខ"
@@ -553,12 +657,16 @@ msgid "Open a video, playlist, or channel to download it"
 msgstr "បើកវីដេអូ បញ្ជីចាក់ ឬប៉ុស្តិ៍ដើម្បីទាញយកវា"
 
 msgctxt "explore.toolbar.home"
-msgid "YouTube home"
-msgstr "ទំព័រដើម YouTube"
+msgid "Explore home"
+msgstr "ទំព័រដើម រកមើល"
 
 msgctxt "explore.toolbar.interactiveHint"
 msgid "Interactive Download: choose format, subtitles and more…"
 msgstr "ទាញយកអន្តរកម្ម៖ ជ្រើសរើសទម្រង់ អក្សររត់ និងច្រើនទៀត…"
+
+msgctxt "explore.toolbar.mute"
+msgid "Mute this page"
+msgstr "បិទសំឡេងទំព័រនេះ"
 
 msgctxt "explore.toolbar.refusedHint"
 msgid "Explore can't open that address."
@@ -567,6 +675,18 @@ msgstr "«រកមើល» មិនអាចបើកអាសយដ្ឋា�
 msgctxt "explore.toolbar.reload"
 msgid "Reload"
 msgstr "ផ្ទុកឡើងវិញ"
+
+msgctxt "explore.toolbar.scheme.insecure"
+msgid "Not encrypted"
+msgstr "មិនបានអ៊ិនគ្រីប"
+
+msgctxt "explore.toolbar.scheme.none"
+msgid "No page loaded"
+msgstr "មិនមានទំព័រដែលបានផ្ទុក"
+
+msgctxt "explore.toolbar.scheme.secure"
+msgid "Encrypted connection"
+msgstr "ការតភ្ជាប់ដែលបានអ៊ិនគ្រីប"
 
 msgctxt "explore.toolbar.searchTooLong"
 msgid "That search is too long."
@@ -579,6 +699,10 @@ msgstr "តែវីដេអូនេះ"
 msgctxt "explore.toolbar.thisVideoHint"
 msgid "Download just this video with {{profileName}}"
 msgstr "ទាញយកតែវីដេអូនេះដោយប្រើ {{profileName}}"
+
+msgctxt "explore.toolbar.unmute"
+msgid "Unmute this page"
+msgstr "បើកសំឡេងទំព័រនេះ"
 
 msgctxt "explore.toolbar.zoom.hint"
 msgid "Page zoom: {{percent}}%"
@@ -780,6 +904,10 @@ msgstr "ថតនេះជ្រៅពេកសម្រាប់ប្រព័
 msgctxt "notifications.filenameTemplateCannotFit"
 msgid "This video's name can't fit every part of your template, so the default name was used."
 msgstr "ឈ្មោះវីដេអូនេះមិនអាចដាក់គ្រប់ផ្នែកនៃគំរូរបស់អ្នកបានទេ ដូច្នេះឈ្មោះលំនាំដើមត្រូវបានប្រើ។"
+
+msgctxt "notifications.folderPickerFailed"
+msgid "Could not open the folder picker."
+msgstr "មិនអាចបើកកម្មវិធីជ្រើសរើសថតឯកសារបានទេ។"
 
 msgctxt "notifications.folderSelectFailed"
 msgid "Could not open the folder picker."
@@ -1048,6 +1176,10 @@ msgctxt "playlistPresets.videoFormatDesc.mp4"
 msgid "Prefer H.264 video + AAC audio in MP4 when possible"
 msgstr "ចូលចិត្តវីដេអូ H.264 + សំឡេង AAC ក្នុង MP4 នៅពេលអាចធ្វើបាន"
 
+msgctxt "queue.addUrl"
+msgid "Add URL"
+msgstr "បន្ថែម URL"
+
 msgctxt "queue.artifact.companion"
 msgid "Companion"
 msgstr "ឯកសារភ្ជាប់"
@@ -1086,7 +1218,7 @@ msgid "Remove each download from the list a few seconds after it finishes. Files
 msgstr "ដកការទាញយកនីមួយៗចេញពីបញ្ជី ប៉ុន្មានវិនាទីបន្ទាប់ពីវាបញ្ចប់។ ឯកសារនៅតែមាននៅក្នុងថតរបស់អ្នក។"
 
 msgctxt "queue.autoRemoveCompleted.label"
-msgid "Auto-clear done"
+msgid "Auto-clear"
 msgstr "សម្អាតដោយស្វ័យប្រវត្តិ"
 
 msgctxt "queue.cancelAllTitle"
@@ -1179,6 +1311,10 @@ msgctxt "queue.empty"
 msgid "Queued downloads will appear here"
 msgstr "ការទាញយកក្នុងជួរនឹងបង្ហាញនៅទីនេះ"
 
+msgctxt "queue.emptyDescription"
+msgid "Downloads you start from the URL box, from Explore, or with the global hotkey land here."
+msgstr "ការទាញយកដែលអ្នកចាប់ផ្តើមពីប្រអប់ URL, ពី រកមើល, ឬជាមួយគ្រាប់ចុចផ្លូវកាត់សកល នឹងបង្ហាញនៅទីនេះ។"
+
 msgctxt "queue.filterAll"
 msgid "All"
 msgstr "ទាំងអស់"
@@ -1187,13 +1323,177 @@ msgctxt "queue.filtersLabel"
 msgid "Queue status filters"
 msgstr "តម្រងស្ថានភាពជួរ"
 
+msgctxt "queue.find.allSites"
+msgid "All sites"
+msgstr "គេហទំព័រទាំងអស់"
+
+msgctxt "queue.find.clear"
+msgid "Clear"
+msgstr "សម្អាត"
+
+msgctxt "queue.find.media.all"
+msgid "All types"
+msgstr "គ្រប់ប្រភេទ"
+
+msgctxt "queue.find.media.audio"
+msgid "Audio only"
+msgstr "អូឌីយ៉ូតែប៉ុណ្ណោះ"
+
+msgctxt "queue.find.media.subtitles"
+msgid "Subtitles"
+msgstr "ចំណងជើងរង"
+
+msgctxt "queue.find.media.video"
+msgid "Video"
+msgstr "វីដេអូ"
+
+msgctxt "queue.find.mediaLabel"
+msgid "Filter by what it saves"
+msgstr "ត្រងតាមអ្វីដែលវារក្សាទុក"
+
+msgctxt "queue.find.noMatches"
+msgid "No downloads match your filters"
+msgstr "មិនមានការទាញយកណាមួយត្រូវនឹងតម្រងរបស់អ្នកទេ"
+
+msgctxt "queue.find.noMatchesDescription"
+msgid "Try clearing the search or switching back to All."
+msgstr "ព្យាយាមសម្អាតការស្វែងរក ឬប្តូរត្រឡប់ទៅ ទាំងអស់។"
+
+msgctxt "queue.find.placeholder"
+msgid "Search title, URL, format…"
+msgstr "ស្វែងរកចំណងជើង, URL, ទម្រង់…"
+
+msgctxt "queue.find.reset"
+msgid "Reset filters"
+msgstr "កំណត់តម្រងឡើងវិញ"
+
+msgctxt "queue.find.siteLabel"
+msgid "Filter by site"
+msgstr "ត្រងតាមគេហទំព័រ"
+
 msgctxt "queue.globalActionsLabel"
 msgid "All items"
 msgstr "ធាតុទាំងអស់"
 
-msgctxt "queue.header"
-msgid "Downloads"
-msgstr "ការទាញយក"
+msgctxt "queue.inspector.added"
+msgid "Added"
+msgstr "បានបន្ថែម"
+
+msgctxt "queue.inspector.copied"
+msgid "Copied"
+msgstr "បានចម្លង"
+
+msgctxt "queue.inspector.copyLink"
+msgid "Copy link"
+msgstr "ចម្លងតំណ"
+
+msgctxt "queue.inspector.copyLogs"
+msgid "Copy diagnostic log"
+msgstr "ចម្លងកំណត់ហេតុវិនិច្ឆ័យ"
+
+msgctxt "queue.inspector.details"
+msgid "Details"
+msgstr "ព័ត៌មានលម្អិត"
+
+msgctxt "queue.inspector.emptyDescription"
+msgid "Pick a row to see where it came from, what it is saving and which files it made."
+msgstr "ជ្រើសរើសជួរមួយដើម្បីមើលថាវាបានមកពីណា, អ្វីដែលវាបានរក្សាទុក និងឯកសារណាដែលវាបានបង្កើត។"
+
+msgctxt "queue.inspector.emptyTitle"
+msgid "Nothing selected"
+msgstr "មិនបានជ្រើសរើសអ្វីទាំងអស់"
+
+msgctxt "queue.inspector.errorTitle"
+msgid "Couldn't complete transfer"
+msgstr "មិនអាចបញ្ចប់ការផ្ទេរបានទេ"
+
+msgctxt "queue.inspector.files"
+msgid "Files ({{count}})"
+msgstr "ឯកសារ ({{count}})"
+
+msgctxt "queue.inspector.finished"
+msgid "Finished"
+msgstr "បានបញ្ចប់"
+
+msgctxt "queue.inspector.format"
+msgid "Format"
+msgstr "ទម្រង់"
+
+msgctxt "queue.inspector.inspectLogs"
+msgid "Inspect logs"
+msgstr "ពិនិត្យកំណត់ហេតុ"
+
+msgctxt "queue.inspector.label"
+msgid "Download details"
+msgstr "ព័ត៌មានលម្អិតនៃការទាញយក"
+
+msgctxt "queue.inspector.logs"
+msgid "Logs"
+msgstr "កំណត់ហេតុ"
+
+msgctxt "queue.inspector.missing"
+msgid "Missing"
+msgstr "បាត់"
+
+msgctxt "queue.inspector.noFiles"
+msgid "No files yet."
+msgstr "មិនទាន់មានឯកសារនៅឡើយទេ។"
+
+msgctxt "queue.inspector.noLogs"
+msgid "Nothing yet. A log covers the run you are in; it is not kept across restarts."
+msgstr "មិនទាន់មានអ្វីនៅឡើយទេ។ កំណត់ហេតុគ្របដណ្តប់លើការដំណើរការដែលអ្នកកំពុងស្ថិតនៅ; វាមិនត្រូវបានរក្សាទុកបន្ទាប់ពីការចាប់ផ្តើមឡើងវិញទេ។"
+
+msgctxt "queue.inspector.notSet"
+msgid "Not set"
+msgstr "មិនបានកំណត់"
+
+msgctxt "queue.inspector.off"
+msgid "Off"
+msgstr "បិទ"
+
+msgctxt "queue.inspector.openFolder"
+msgid "Open"
+msgstr "បើក"
+
+msgctxt "queue.inspector.progress"
+msgid "Progress"
+msgstr "វឌ្ឍនភាព"
+
+msgctxt "queue.inspector.remove"
+msgid "Remove"
+msgstr "លុបចេញ"
+
+msgctxt "queue.inspector.retryNow"
+msgid "Retry Now"
+msgstr "ព្យាយាមម្តងទៀតឥឡូវនេះ"
+
+msgctxt "queue.inspector.savingTo"
+msgid "Saving to"
+msgstr "កំពុងរក្សាទុកទៅ"
+
+msgctxt "queue.inspector.source"
+msgid "Source"
+msgstr "ប្រភព"
+
+msgctxt "queue.inspector.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "queue.inspector.state"
+msgid "State"
+msgstr "ស្ថានភាព"
+
+msgctxt "queue.inspector.subtitles"
+msgid "Subtitles"
+msgstr "ចំណងជើងរង"
+
+msgctxt "queue.inspector.unknown"
+msgid "Unknown"
+msgstr "មិនស្គាល់"
+
+msgctxt "queue.inspectorToggle"
+msgid "Show or hide the details panel"
+msgstr "បង្ហាញ ឬលាក់បន្ទះព័ត៌មានលម្អិត"
 
 msgctxt "queue.item.audioKept"
 msgid "Sound not removed"
@@ -1215,6 +1515,10 @@ msgctxt "queue.item.openDestinationFolder"
 msgid "Open destination folder"
 msgstr "បើកថតទីតាំងរក្សាទុក"
 
+msgctxt "queue.item.openDestinationFolderShort"
+msgid "Reveal"
+msgstr "បង្ហាញ"
+
 msgctxt "queue.item.pause"
 msgid "Pause"
 msgstr "ផ្អាក"
@@ -1226,6 +1530,10 @@ msgstr "តែកំពុងរង់ចាំ"
 msgctxt "queue.item.pullNow"
 msgid "Pull now — skip the queue"
 msgstr "ទាញយកឥឡូវ — រំលងជួរ"
+
+msgctxt "queue.item.pullNowShort"
+msgid "Prioritize"
+msgstr "ផ្តល់អាទិភាព"
 
 msgctxt "queue.item.qualityLimited"
 msgid "Limited to {{height}}p"
@@ -1307,6 +1615,10 @@ msgctxt "queue.item.waitingHint"
 msgid "{{site}} is rate-limiting this connection. Creelbox fetches this link's details after {{time}}, so the limit can clear."
 msgstr "{{site}} កំពុងកំណត់អត្រាសំណើនៃការភ្ជាប់នេះ។ Creelbox នឹងទាញយកព័ត៌មានលម្អិតរបស់តំណនេះបន្ទាប់ពី {{time}} ដើម្បីឱ្យការកំណត់នោះរលុបបាត់។"
 
+msgctxt "queue.item.waitingHintDownload"
+msgid "{{site}} is rate-limiting this connection. Creelbox starts no download from {{site}} before {{time}}, so the limit can clear."
+msgstr "{{site}} កំពុងកំណត់អត្រាការតភ្ជាប់នេះ។ Creelbox មិនចាប់ផ្តើមការទាញយកណាមួយពី {{site}} មុន {{time}} ទេ ដូច្នេះដែនកំណត់អាចត្រូវបានជម្រះ។"
+
 msgctxt "queue.listOffer.dismiss"
 msgid "Dismiss"
 msgstr "បិទ"
@@ -1363,6 +1675,10 @@ msgctxt "queue.listOffer.hint"
 msgid "Adds the list as its own row. This video is left out."
 msgstr "បន្ថែមបញ្ជីជាជួរដាច់ដោយឡែក។ វីដេអូនេះត្រូវបានទុកចេញ។"
 
+msgctxt "queue.pauseAll"
+msgid "Pause All"
+msgstr "ផ្អាកទាំងអស់"
+
 msgctxt "queue.pauseAllTitle"
 msgid "Pause every active download and stop new ones from starting"
 msgstr "ផ្អាករាល់ការទាញយកសកម្ម ហើយបញ្ឈប់ការទាញយកថ្មីពីការចាប់ផ្តើម"
@@ -1370,6 +1686,38 @@ msgstr "ផ្អាករាល់ការទាញយកសកម្ម ហ�
 msgctxt "queue.pausedBanner"
 msgid "The queue is paused — waiting items won't start until you resume it"
 msgstr "ជួរត្រូវបានផ្អាក — ធាតុដែលកំពុងរង់ចាំនឹងមិនចាប់ផ្តើមរហូតដល់អ្នកបន្តវា"
+
+msgctxt "queue.quickAdd.cancel"
+msgid "Cancel"
+msgstr "បោះបង់"
+
+msgctxt "queue.quickAdd.confirm"
+msgid "Add to queue"
+msgstr "បន្ថែមទៅជួរ"
+
+msgctxt "queue.quickAdd.description"
+msgid "Downloads it with the profile in force. The URL screen is where a download is set up in full."
+msgstr "ទាញយកវាដោយប្រើប្រវត្តិរូបដែលកំពុងដំណើរការ។ អេក្រង់ URL គឺជាកន្លែងដែលការទាញយកត្រូវបានកំណត់យ៉ាងពេញលេញ។"
+
+msgctxt "queue.quickAdd.placeholder"
+msgid "https://www.youtube.com/watch?v=…"
+msgstr "https://www.youtube.com/watch?v=…"
+
+msgctxt "queue.quickAdd.profileLabel"
+msgid "Downloads with"
+msgstr "ទាញយកជាមួយ"
+
+msgctxt "queue.quickAdd.title"
+msgid "Add a link to the queue"
+msgstr "បន្ថែមតំណទៅជួរ"
+
+msgctxt "queue.quickAdd.urlLabel"
+msgid "Link"
+msgstr "តំណ"
+
+msgctxt "queue.resumeAll"
+msgid "Resume All"
+msgstr "បន្តទាំងអស់"
 
 msgctxt "queue.resumeAllTitle"
 msgid "Resume paused downloads and let the queue keep going"
@@ -1379,17 +1727,95 @@ msgctxt "queue.resumeQueueAction"
 msgid "Resume queue"
 msgstr "បន្តជួរ"
 
-msgctxt "queue.selectedActionsLabel"
-msgid "Selected items"
-msgstr "ធាតុដែលបានជ្រើសរើស"
+#. Plural form "other" for km: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "queue.retryFailed_other"
+msgid "Retry Failed ({{count}})"
+msgstr "ព្យាយាមម្តងទៀតដែលបរាជ័យ ({{count}})"
 
-msgctxt "queue.selectionSummary"
-msgid "{{selected}} selected · {{total}} total"
-msgstr "បានជ្រើសរើស {{selected}} · សរុប {{total}}"
+msgctxt "queue.select.all"
+msgid "Select every download shown"
+msgstr "ជ្រើសរើសរាល់ការទាញយកដែលបានបង្ហាញ"
+
+msgctxt "queue.select.clear"
+msgid "Clear"
+msgstr "សម្អាត"
+
+#. Plural form "other" for km: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "queue.select.count_other"
+msgid "{{count}} selected"
+msgstr "{{count}} បានជ្រើសរើស"
+
+msgctxt "queue.select.row"
+msgid "Select {{title}}"
+msgstr "ជ្រើសរើស {{title}}"
+
+msgctxt "queue.sort.addedDesc"
+msgid "Newest first"
+msgstr "ថ្មីបំផុតមុនគេ"
+
+msgctxt "queue.sort.label"
+msgid "Sort the queue"
+msgstr "តម្រៀបជួរ"
+
+msgctxt "queue.sort.progressDesc"
+msgid "Progress"
+msgstr "វឌ្ឍនភាព"
+
+msgctxt "queue.sort.sizeDesc"
+msgid "Largest size"
+msgstr "ទំហំធំបំផុត"
+
+msgctxt "queue.sort.statusAsc"
+msgid "Status"
+msgstr "ស្ថានភាព"
+
+msgctxt "queue.sort.titleAsc"
+msgid "Title A–Z"
+msgstr "ចំណងជើង A–Z"
+
+msgctxt "queue.statusGroup.active"
+msgid "Active"
+msgstr "សកម្ម"
+
+msgctxt "queue.statusGroup.all"
+msgid "All"
+msgstr "ទាំងអស់"
+
+msgctxt "queue.statusGroup.done"
+msgid "Completed"
+msgstr "បានបញ្ចប់"
+
+msgctxt "queue.statusGroup.error"
+msgid "Error"
+msgstr "កំហុស"
+
+msgctxt "queue.statusGroup.paused"
+msgid "Paused"
+msgstr "បានផ្អាក"
+
+msgctxt "queue.statusStrip.build"
+msgid "Creelbox {{version}}"
+msgstr "Creelbox {{version}}"
+
+msgctxt "queue.statusStrip.profile"
+msgid "Profile: {{name}}"
+msgstr "ប្រវត្តិរូប: {{name}}"
+
+msgctxt "queue.statusStrip.switchProfile"
+msgid "Change the profile in force: {{name}}"
+msgstr "ផ្លាស់ប្តូរប្រវត្តិរូបដែលកំពុងដំណើរការ: {{name}}"
+
+msgctxt "queue.summaryBar"
+msgid "{{active}} active • {{paused}} paused • {{done}} completed • {{error}} errors"
+msgstr "{{active}} សកម្ម • {{paused}} បានផ្អាក • {{done}} បានបញ្ចប់ • {{error}} កំហុស"
 
 msgctxt "queue.tabLabel"
 msgid "Downloads"
 msgstr "ការទាញយក"
+
+msgctxt "queue.table.actions"
+msgid "Actions"
+msgstr "សកម្មភាព"
 
 msgctxt "queue.table.added"
 msgid "Added"
@@ -1483,6 +1909,23 @@ msgctxt "queue.tabTip"
 msgid "Downloads live in the Downloads tab now — open it anytime to track progress."
 msgstr "ការទាញយកឥឡូវនៅក្នុងផ្ទាំង ការទាញយក — បើកវាគ្រប់ពេលដើម្បីតាមដានវឌ្ឍនភាព។"
 
+#. Plural form "other" for km: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "queue.totalCount_other"
+msgid "{{count}} total"
+msgstr "{{count}} សរុប"
+
+msgctxt "queue.view.cards"
+msgid "Show as cards"
+msgstr "បង្ហាញជាកាត"
+
+msgctxt "queue.view.label"
+msgid "How downloads are shown"
+msgstr "របៀបបង្ហាញការទាញយក"
+
+msgctxt "queue.view.table"
+msgid "Show as a table"
+msgstr "បង្ហាញជាតារាង"
+
 msgctxt "releaseNotes.continue"
 msgid "Continue"
 msgstr "បន្ត"
@@ -1554,6 +1997,14 @@ msgstr "សូមពិនិត្យការតភ្ជាប់អ៊ីន
 msgctxt "repair.causes.downloadFailed.title"
 msgid "Couldn't download what Creelbox needs"
 msgstr "មិនអាចទាញយកអ្វីដែល Creelbox ត្រូវការបានទេ"
+
+msgctxt "repair.causes.downloadStalled.body"
+msgid "Your connection to the download server is too slow or keeps dropping. Try again."
+msgstr "ការតភ្ជាប់របស់អ្នកទៅកាន់ម៉ាស៊ីនមេទាញយកយឺតពេក ឬបន្តដាច់។ សូមព្យាយាមម្តងទៀត។"
+
+msgctxt "repair.causes.downloadStalled.title"
+msgid "The download stopped moving"
+msgstr "ការទាញយកបានឈប់ដំណើរការ"
 
 msgctxt "repair.causes.extractFailed.body"
 msgid "Try again to download it fresh."
@@ -1662,10 +2113,6 @@ msgstr "ការរៀបចំបានឈប់"
 msgctxt "repair.title"
 msgid "Setup needs your help"
 msgstr "ការរៀបចំត្រូវការជំនួយពីអ្នក"
-
-msgctxt "selectionOrder.editorTitle"
-msgid "How this profile picks"
-msgstr "របៀបដែលប្រវត្តិរូបនេះជ្រើសរើស"
 
 msgctxt "selectionOrder.rank.aacFileType.label"
 msgid "AAC audio"
@@ -1858,6 +2305,311 @@ msgstr "ហេតុអ្វីជាមួយនេះ?"
 msgctxt "selectionOrder.whyTitle"
 msgid "Why the profile picked this"
 msgstr "ហេតុអ្វីប្រវត្តិរូបជ្រើសរើសមួយនេះ"
+
+msgctxt "settings.appearance.aboutDesc"
+msgid "Version and licence, sharing, and telling us what is wrong."
+msgstr "កំណែ និងអាជ្ញាប័ណ្ណ ការចែករំលែក និងការប្រាប់យើងពីអ្វីដែលខុស។"
+
+msgctxt "settings.appearance.language"
+msgid "Language"
+msgstr "ភាសា"
+
+msgctxt "settings.appearance.languageDesc"
+msgid "Creelbox speaks fifty."
+msgstr "Creelbox និយាយបានហាសិបភាសា។"
+
+msgctxt "settings.appearance.theme"
+msgid "Theme"
+msgstr "រូបរាង"
+
+msgctxt "settings.appearance.themeCycleSub"
+msgid "The rail button cycles the same setting"
+msgstr "ប៊ូតុងផ្លូវដែកប្តូរការកំណត់ដូចគ្នា"
+
+msgctxt "settings.appearance.themeDarkSub"
+msgid "Creelbox dark ink"
+msgstr "ទឹកថ្នាំងងឹត Creelbox"
+
+msgctxt "settings.appearance.themeDesc"
+msgid "Follow the system, or pick light or dark. The rail button cycles the same setting."
+msgstr "ធ្វើតាមប្រព័ន្ធ ឬជ្រើសរើសពន្លឺ ឬងងឹត។ ប៊ូតុងផ្លូវដែកប្តូរការកំណត់ដូចគ្នា។"
+
+msgctxt "settings.appearance.themeLightSub"
+msgid "Clean mint & white"
+msgstr "ពណ៌ mint និងសស្អាត"
+
+msgctxt "settings.appearance.themeSystemSub"
+msgid "Follow OS appearance"
+msgstr "ធ្វើតាមរូបរាង OS"
+
+msgctxt "settings.appearance.zoom"
+msgid "Interface size"
+msgstr "ទំហំចំណុចប្រទាក់"
+
+msgctxt "settings.appearance.zoomDesc"
+msgid "Scales every screen."
+msgstr "ធ្វើមាត្រដ្ឋានគ្រប់អេក្រង់។"
+
+msgctxt "settings.autoSaved"
+msgid "Auto-saved"
+msgstr "បានរក្សាទុកដោយស្វ័យប្រវត្តិ"
+
+msgctxt "settings.behavior.reportsFootnote"
+msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
+msgstr "ដាក់កំណត់ហេតុ និងព័ត៌មានលម្អិតកម្មវិធីរបស់អ្នកទៅក្នុងឯកសារមួយនៅក្នុង Downloads ត្រៀមរួចរាល់ដើម្បីភ្ជាប់ទៅបញ្ហា GitHub។ ឈ្មោះថតអ្នកប្រើប្រាស់របស់អ្នកត្រូវបានលុបចេញ; តំណវីដេអូ និងចំណងជើងនៅដដែល។"
+
+msgctxt "settings.files.resetDefault"
+msgid "Reset default"
+msgstr "កំណត់លំនាំដើមឡើងវិញ"
+
+msgctxt "settings.groups.about"
+msgid "About Creelbox"
+msgstr "អំពី Creelbox"
+
+msgctxt "settings.groups.appearance"
+msgid "Appearance"
+msgstr "រូបរាង"
+
+msgctxt "settings.groups.atOnce"
+msgid "At the same time"
+msgstr "ក្នុងពេលតែមួយ"
+
+msgctxt "settings.groups.connection"
+msgid "Connection"
+msgstr "ការតភ្ជាប់"
+
+msgctxt "settings.groups.cookies"
+msgid "Cookies"
+msgstr "ខូគី"
+
+msgctxt "settings.groups.explore"
+msgid "Explore"
+msgstr "រកមើល"
+
+msgctxt "settings.groups.failures"
+msgid "When something goes wrong"
+msgstr "នៅពេលមានអ្វីមួយខុសប្រក្រតី"
+
+msgctxt "settings.groups.files"
+msgid "Names and folders"
+msgstr "ឈ្មោះ និងថតឯកសារ"
+
+msgctxt "settings.groups.media"
+msgid "Media preferences"
+msgstr "ចំណូលចិត្តមេឌៀ"
+
+msgctxt "settings.groups.pacing"
+msgid "Pacing"
+msgstr "ការកំណត់ល្បឿន"
+
+msgctxt "settings.groups.playlists"
+msgid "Playlists"
+msgstr "បញ្ជីចាក់"
+
+msgctxt "settings.groups.shortcut"
+msgid "Shortcut"
+msgstr "ផ្លូវកាត់"
+
+msgctxt "settings.groups.speed"
+msgid "Speed"
+msgstr "ល្បឿន"
+
+msgctxt "settings.groups.whileRunning"
+msgid "While it runs"
+msgstr "ខណៈពេលកំពុងដំណើរការ"
+
+msgctxt "settings.nav.about"
+msgid "About"
+msgstr "អំពី"
+
+msgctxt "settings.nav.appearance"
+msgid "Appearance"
+msgstr "រូបរាង"
+
+msgctxt "settings.nav.behavior"
+msgid "Behaviour"
+msgstr "ឥរិយាបថ"
+
+msgctxt "settings.nav.cookies"
+msgid "Cookies"
+msgstr "ខូគី"
+
+msgctxt "settings.nav.downloads"
+msgid "Downloads"
+msgstr "ការទាញយក"
+
+msgctxt "settings.nav.explore"
+msgid "Explore"
+msgstr "រកមើល"
+
+msgctxt "settings.nav.files"
+msgid "Files and folders"
+msgstr "ឯកសារ និងថតឯកសារ"
+
+msgctxt "settings.nav.heading"
+msgid "Settings"
+msgstr "ការកំណត់"
+
+msgctxt "settings.nav.label"
+msgid "Settings sections"
+msgstr "ផ្នែកការកំណត់"
+
+msgctxt "settings.nav.network"
+msgid "Network"
+msgstr "បណ្តាញ"
+
+msgctxt "settings.nav.playlists"
+msgid "Playlists"
+msgstr "បញ្ជីចាក់"
+
+msgctxt "settings.nav.profiles"
+msgid "Profiles"
+msgstr "ប្រវត្តិរូប"
+
+msgctxt "settings.navGroup.browser"
+msgid "Browser & Auth"
+msgstr "កម្មវិធីរុករក និងការផ្ទៀងផ្ទាត់"
+
+msgctxt "settings.navGroup.engine"
+msgid "Engine & Network"
+msgstr "ម៉ាស៊ីន និងបណ្តាញ"
+
+msgctxt "settings.navGroup.general"
+msgid "General"
+msgstr "ទូទៅ"
+
+msgctxt "settings.navGroup.system"
+msgid "System"
+msgstr "ប្រព័ន្ធ"
+
+msgctxt "settings.navPill.all"
+msgid "All"
+msgstr "ទាំងអស់"
+
+msgctxt "settings.navPill.hidden"
+msgid "Hidden"
+msgstr "លាក់"
+
+msgctxt "settings.navPill.off"
+msgid "Off"
+msgstr "បិទ"
+
+msgctxt "settings.network.pacingValuesSub"
+msgid "Values are in seconds"
+msgstr "តម្លៃគិតជាវិនាទី"
+
+msgctxt "settings.savedFlash"
+msgid "Saved ✓"
+msgstr "បានរក្សាទុក ✓"
+
+msgctxt "settings.search.clear"
+msgid "Clear"
+msgstr "សម្អាត"
+
+msgctxt "settings.search.empty"
+msgid "Nothing in settings matches “{{query}}”."
+msgstr "គ្មានអ្វីនៅក្នុងការកំណត់ដែលត្រូវនឹង “{{query}}” ទេ។"
+
+msgctxt "settings.search.placeholder"
+msgid "Search settings… (Ctrl+F)"
+msgstr "ស្វែងរកការកំណត់… (Ctrl+F)"
+
+#. Plural form "other" for km: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "settings.search.resultsCount_other"
+msgid "Matched {{count}} sections — edit directly below."
+msgstr "បានផ្គូផ្គង {{count}} ផ្នែក — កែសម្រួលដោយផ្ទាល់ខាងក្រោម។"
+
+msgctxt "settings.search.resultsHeading"
+msgid "Search results for “{{query}}”"
+msgstr "លទ្ធផលស្វែងរកសម្រាប់ “{{query}}”"
+
+msgctxt "settings.sections.about.lede"
+msgid "What this is, and how to tell us something about it."
+msgstr "តើនេះជាអ្វី និងរបៀបប្រាប់យើងអំពីវា។"
+
+msgctxt "settings.sections.about.title"
+msgid "About"
+msgstr "អំពី"
+
+msgctxt "settings.sections.appearance.lede"
+msgid "How the window looks and what language it speaks."
+msgstr "របៀបដែលបង្អួចមើលទៅ និងភាសាដែលវាប្រើ។"
+
+msgctxt "settings.sections.appearance.title"
+msgid "Appearance"
+msgstr "រូបរាង"
+
+msgctxt "settings.sections.behavior.lede"
+msgid "What the app does while it runs, and what it leaves behind."
+msgstr "អ្វីដែលកម្មវិធីធ្វើខណៈពេលកំពុងដំណើរការ និងអ្វីដែលវាបន្សល់ទុក។"
+
+msgctxt "settings.sections.behavior.title"
+msgid "Behaviour"
+msgstr "ឥរិយាបថ"
+
+msgctxt "settings.sections.cookies.lede"
+msgid "How Creelbox proves to a site that you are signed in."
+msgstr "របៀបដែល Creelbox បញ្ជាក់ទៅកាន់គេហទំព័រថាអ្នកបានចុះឈ្មោះចូល។"
+
+msgctxt "settings.sections.cookies.title"
+msgid "Cookies"
+msgstr "ខូគី"
+
+msgctxt "settings.sections.downloads.lede"
+msgid "How many things run at once, and what happens when one fails."
+msgstr "ចំនួនអ្វីដែលដំណើរការក្នុងពេលតែមួយ និងអ្វីដែលកើតឡើងនៅពេលមួយបរាជ័យ។"
+
+msgctxt "settings.sections.downloads.title"
+msgid "Downloads"
+msgstr "ការទាញយក"
+
+msgctxt "settings.sections.explore.lede"
+msgid "The browser built into Creelbox, and the sign-in it keeps."
+msgstr "កម្មវិធីរុករកដែលភ្ជាប់មកជាមួយ Creelbox និងការចុះឈ្មោះចូលដែលវារក្សាទុក។"
+
+msgctxt "settings.sections.explore.title"
+msgid "Explore"
+msgstr "រកមើល"
+
+msgctxt "settings.sections.files.lede"
+msgid "What a finished download is called and where it lands."
+msgstr "តើការទាញយកដែលបានបញ្ចប់ត្រូវបានហៅថាអ្វី និងកន្លែងដែលវាទៅដល់។"
+
+msgctxt "settings.sections.files.title"
+msgid "Files and folders"
+msgstr "ឯកសារ និងថតឯកសារ"
+
+msgctxt "settings.sections.network.lede"
+msgid "How requests leave this machine, and how fast they go out."
+msgstr "របៀបដែលសំណើចាកចេញពីម៉ាស៊ីននេះ និងល្បឿនដែលពួកវាចេញទៅ។"
+
+msgctxt "settings.sections.network.title"
+msgid "Network"
+msgstr "បណ្តាញ"
+
+msgctxt "settings.sections.playlists.lede"
+msgid "How much of a long list Creelbox looks at before you choose."
+msgstr "តើបញ្ជីវែងប៉ុណ្ណាដែល Creelbox មើលមុនពេលអ្នកជ្រើសរើស។"
+
+msgctxt "settings.sections.playlists.title"
+msgid "Playlists"
+msgstr "បញ្ជីចាក់"
+
+msgctxt "settings.sections.profiles.lede"
+msgid "Which track and which picture Creelbox reaches for first."
+msgstr "តើបទណា និងរូបភាពណាដែល Creelbox ទៅដល់មុនគេ។"
+
+msgctxt "settings.sections.profiles.title"
+msgid "Profiles"
+msgstr "ប្រវត្តិរូប"
+
+msgctxt "settings.stepper.decrease"
+msgid "Fewer: {{label}}"
+msgstr "តិចជាង: {{label}}"
+
+msgctxt "settings.stepper.increase"
+msgid "More: {{label}}"
+msgstr "ច្រើនជាង: {{label}}"
 
 msgctxt "share.copied"
 msgid "Copied!"
@@ -2056,6 +2808,10 @@ msgctxt "status.retryingTransfer"
 msgid "Connection stalled, retrying ({{attempt}}/{{total}})…"
 msgstr "ការតភ្ជាប់បានជាប់គាំង កំពុងព្យាយាមម្តងទៀត ({{attempt}}/{{total}})…"
 
+msgctxt "status.retryingWithoutSignIn"
+msgid "Trying again without your Explore sign-in…"
+msgstr "កំពុងព្យាយាមម្តងទៀតដោយគ្មានការចុះឈ្មោះចូល រកមើល របស់អ្នក…"
+
 msgctxt "status.signingInWithExplore"
 msgid "Signing in with your Explore account…"
 msgstr "កំពុងចូលគណនីជាមួយគណនី «រកមើល» របស់អ្នក…"
@@ -2149,6 +2905,22 @@ msgctxt "tray.tooltip"
 msgid "Creelbox"
 msgstr "Creelbox"
 
+msgctxt "update.availablePill"
+msgid "v{{version}} ready"
+msgstr "v{{version}} រួចរាល់"
+
+msgctxt "update.checkFailed"
+msgid "Could not check for updates"
+msgstr "មិនអាចពិនិត្យរកការអាប់ដេតបានទេ"
+
+msgctxt "update.checkForUpdates"
+msgid "Check for updates"
+msgstr "ពិនិត្យរកការអាប់ដេត"
+
+msgctxt "update.checking"
+msgid "Checking…"
+msgstr "កំពុងពិនិត្យ…"
+
 msgctxt "update.copied"
 msgid "Copied command to clipboard"
 msgstr "បានចម្លងពាក្យបញ្ជាទៅក្តារតម្បៀតខ្ទាស់"
@@ -2172,6 +2944,10 @@ msgstr "ទាញយក DMG ↗"
 msgctxt "update.downloading"
 msgid "Downloading…"
 msgstr "កំពុងទាញយក…"
+
+msgctxt "update.downloadingPercent"
+msgid "Downloading {{percent}}%"
+msgstr "កំពុងទាញយក {{percent}}%"
 
 msgctxt "update.install"
 msgid "Install & Restart"
@@ -2213,6 +2989,10 @@ msgctxt "update.upgrading"
 msgid "Upgrading…"
 msgstr "កំពុងដំឡើងកំណែ…"
 
+msgctxt "update.upToDate"
+msgid "Up to date"
+msgstr "ទាន់សម័យ"
+
 #. Plural form "other" for km: used for counts like 0, 1, 2, 3, 4, 5.
 msgctxt "videoCard.chapters_other"
 msgid "{{count}} chapters"
@@ -2223,12 +3003,12 @@ msgid "Loading…"
 msgstr "កំពុងផ្ទុក…"
 
 msgctxt "videoCodec.auto"
-msgid "Auto"
-msgstr "ស្វ័យប្រវត្តិ"
+msgid "Auto (AV1 first)"
+msgstr "ស្វ័យប្រវត្តិ (AV1 មុនគេ)"
 
 msgctxt "videoCodec.description"
-msgid "Which codec to take first among streams of the same height. Auto keeps yt-dlp's own order, which favours AV1, the smallest; H.264 plays on older TVs and phones."
-msgstr "កូឌិកណាដែលត្រូវជ្រើសមុនក្នុងចំណោមស្ទ្រីមដែលមានកម្ពស់ដូចគ្នា។ ស្វ័យប្រវត្តិ រក្សាលំដាប់ផ្ទាល់ខ្លួនរបស់ yt-dlp ដែលចូលចិត្ត AV1 ដែលតូចជាងគេ; H.264 ចាក់បានលើទូរទស្សន៍ និងទូរស័ព្ទចាស់ៗ។"
+msgid "Which codec to take first among streams of the same height. Auto keeps Creelbox's order: AV1 first, the smallest files, then VP9; H.264 plays on older TVs and phones."
+msgstr "កូឌិកណាដែលត្រូវជ្រើសមុនក្នុងចំណោមស្ទ្រីមដែលមានកម្ពស់ដូចគ្នា។ ស្វ័យប្រវត្តិ រក្សាលំដាប់របស់ Creelbox: AV1 មុនគេ, ឯកសារតូចបំផុត, បន្ទាប់មក VP9; H.264 ចាក់បានលើទូរទស្សន៍ និងទូរស័ព្ទចាស់ៗ។"
 
 msgctxt "videoCodec.h264"
 msgid "H.264 first"
@@ -2246,43 +3026,94 @@ msgctxt "videoCodec.vp9"
 msgid "VP9 first"
 msgstr "VP9 មុន"
 
-msgctxt "wizard.bulk.acceptedCount"
-msgid "Ready"
-msgstr "រួចរាល់"
+msgctxt "wizard.blueprint.batchFootnote"
+msgid "Each video resolves your chosen tier independently"
+msgstr "វីដេអូនីមួយៗដោះស្រាយកម្រិតដែលអ្នកបានជ្រើសរើសដោយឯករាជ្យ"
 
-msgctxt "wizard.bulk.description"
-msgid "Paste video, playlist, channel, search, or audio URLs. Creelbox will clean duplicates before queueing."
-msgstr "បិទភ្ជាប់ URL វីដេអូ បញ្ជីចាក់ ប៉ុស្តិ៍ ការស្វែងរក ឬសំឡេង។ Creelbox នឹងសម្អាតការស្ទួនមុនពេលដាក់ក្នុងជួរ។"
+msgctxt "wizard.blueprint.collagePill"
+msgid "{{selected}} / {{total}} videos"
+msgstr "{{selected}} / {{total}} វីដេអូ"
 
-msgctxt "wizard.bulk.emptyPreview"
-msgid "Paste one or more URLs to preview the batch."
-msgstr "បិទភ្ជាប់ URL មួយ ឬច្រើនដើម្បីមើលក្រុមជាមុន។"
+msgctxt "wizard.blueprint.downloadNow"
+msgid "Download Now"
+msgstr "ទាញយកឥឡូវនេះ"
 
-msgctxt "wizard.bulk.ignoredCount"
-msgid "Ignored"
-msgstr "បានមិនអើពើ"
+msgctxt "wizard.blueprint.items"
+msgid "Items"
+msgstr "ធាតុ"
 
-msgctxt "wizard.bulk.needsAtLeastOne"
-msgid "Add at least one supported URL to continue."
-msgstr "បន្ថែម URL ដែលគាំទ្រយ៉ាងហោចណាស់មួយដើម្បីបន្ត។"
+msgctxt "wizard.blueprint.itemsCount"
+msgid "{{selected}} of {{total}} videos"
+msgstr "{{selected}} នៃ {{total}} វីដេអូ"
 
-msgctxt "wizard.bulk.reject.duplicate"
-msgid "Duplicate"
-msgstr "ស្ទួន"
+msgctxt "wizard.blueprint.loadedCount"
+msgid "Playlist ({{count}} loaded)"
+msgstr "បញ្ជីចាក់ ({{count}} បានផ្ទុក)"
 
-msgctxt "wizard.bulk.textareaLabel"
-msgid "URL list"
-msgstr "បញ្ជី URL"
+msgctxt "wizard.blueprint.mixedProfiles"
+msgid "Mixed profiles ({{count}})"
+msgstr "ប្រវត្តិរូបចម្រុះ ({{count}})"
 
-msgctxt "wizard.bulk.textareaPlaceholder"
-msgid ""
-"https://example.com/video-1\n"
-"https://example.com/video-2\n"
-"https://example.com/video-3"
-msgstr ""
-"https://video.example/one\n"
-"https://video.example/two\n"
-"https://video.example/three"
+msgctxt "wizard.blueprint.none"
+msgid "None"
+msgstr "គ្មាន"
+
+msgctxt "wizard.blueprint.noneSelected"
+msgid "None selected"
+msgstr "មិនបានជ្រើសរើសអ្វីទាំងអស់"
+
+msgctxt "wizard.blueprint.off"
+msgid "Off"
+msgstr "បិទ"
+
+msgctxt "wizard.blueprint.perItem"
+msgid "Per item"
+msgstr "ក្នុងមួយធាតុ"
+
+msgctxt "wizard.blueprint.perProfileFolders"
+msgid "Each profile's folder"
+msgstr "ថតរបស់ប្រវត្តិរូបនីមួយៗ"
+
+msgctxt "wizard.blueprint.pillWithSize"
+msgid "Blueprint · {{size}}"
+msgstr "ប្លង់មេ · {{size}}"
+
+msgctxt "wizard.blueprint.probedReady"
+msgid "Probed & ready"
+msgstr "បានពិនិត្យ និងរួចរាល់"
+
+#. Plural form "other" for km: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.blueprint.queueNowCount_other"
+msgid "Queue {{count}} Items Now"
+msgstr "ដាក់ជួរ {{count}} ធាតុឥឡូវនេះ"
+
+msgctxt "wizard.blueprint.sbChapters"
+msgid "Chapters"
+msgstr "ជំពូក"
+
+msgctxt "wizard.blueprint.sbRemove"
+msgid "Remove"
+msgstr "លុបចេញ"
+
+msgctxt "wizard.blueprint.sbWithCount"
+msgid "{{mode}} ({{count}})"
+msgstr "{{mode}} ({{count}})"
+
+msgctxt "wizard.blueprint.singleFootnote"
+msgid "Uses your chosen format and save options"
+msgstr "ប្រើទម្រង់ និងជម្រើសរក្សាទុកដែលអ្នកបានជ្រើសរើស"
+
+msgctxt "wizard.blueprint.singleItem"
+msgid "1 video"
+msgstr "1 វីដេអូ"
+
+msgctxt "wizard.blueprint.singleTag"
+msgid "Single"
+msgstr "តែមួយ"
+
+msgctxt "wizard.blueprint.trigger"
+msgid "Blueprint"
+msgstr "ប្លង់មេ"
 
 msgctxt "wizard.bulk.title"
 msgid "Bulk URLs"
@@ -2347,10 +3178,6 @@ msgctxt "wizard.confirm.labelVideo"
 msgid "Video"
 msgstr "វីដេអូ"
 
-msgctxt "wizard.confirm.landIn"
-msgid "Your file will land in"
-msgstr "ឯកសាររបស់អ្នកនឹងត្រូវរក្សាទុកនៅ"
-
 #. Plural form "other" for km: used for counts like 0, 1, 2, 3, 4, 5.
 msgctxt "wizard.confirm.landInMultiProfile_other"
 msgid "They'll land in the {{count}} destinations below"
@@ -2369,13 +3196,10 @@ msgctxt "wizard.confirm.profileBreakdownHeading"
 msgid "Profiles in this batch"
 msgstr "ប្រវត្តិរូបក្នុងក្រុមនេះ"
 
-msgctxt "wizard.confirm.pullIt"
-msgid "Pull it! ↓"
-msgstr "ទាញយកឥឡូវ! ↓"
-
-msgctxt "wizard.confirm.pullItTooltip"
-msgid "Skips the queue — starts now, runs alongside other active downloads"
-msgstr "រំលងជួរ — ចាប់ផ្តើមឥឡូវនេះ ដំណើរការជាមួយការទាញយកសកម្មផ្សេងទៀត"
+#. Plural form "other" for km: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.confirm.queueCountButton_other"
+msgid "Queue {{count}} Items"
+msgstr "ដាក់ជួរ {{count}} ធាតុ"
 
 msgctxt "wizard.confirm.readyHeadline"
 msgid "Ready to pull it in!"
@@ -2433,6 +3257,10 @@ msgctxt "wizard.folder.pictures"
 msgid "Pictures"
 msgstr "រូបភាព"
 
+msgctxt "wizard.folder.subfolder.hint"
+msgid "Keeps playlists and batches cleanly organized"
+msgstr "រក្សាបញ្ជីចាក់ និងបាច់ឱ្យមានរបៀបរៀបរយ"
+
 msgctxt "wizard.folder.subfolder.invalid"
 msgid "Folder name has invalid characters"
 msgstr "ឈ្មោះថតមានតួអក្សរមិនត្រឹមត្រូវ"
@@ -2448,6 +3276,14 @@ msgstr "រក្សាទុកក្នុងថតរង"
 msgctxt "wizard.folder.videos"
 msgid "Movies"
 msgstr "ភាពយន្ត"
+
+msgctxt "wizard.footer.skipToSave"
+msgid "Skip to Save & Queue"
+msgstr "រំលងទៅរក្សាទុក និងដាក់ជួរ"
+
+msgctxt "wizard.footer.stepProgress"
+msgid "Step {{current}} of {{total}}"
+msgstr "ជំហាន {{current}} នៃ {{total}}"
 
 msgctxt "wizard.formats.audio"
 msgid "Audio"
@@ -2493,6 +3329,14 @@ msgstr "ការពិនិត្យត្រូវបានកំណត់"
 msgctxt "wizard.formats.botWall.retryCta"
 msgid "Retry"
 msgstr "ព្យាយាមម្តងទៀត"
+
+msgctxt "wizard.formats.codecFilter.all"
+msgid "All"
+msgstr "ទាំងអស់"
+
+msgctxt "wizard.formats.codecFilter.label"
+msgid "Show one codec"
+msgstr "បង្ហាញកូឌិកមួយ"
 
 msgctxt "wizard.formats.convert.bitrate"
 msgid "Bitrate"
@@ -2930,25 +3774,53 @@ msgctxt "wizard.formats.savesAs.reset"
 msgid "WebM can't hold {{codec}}, so the file type went back to Auto."
 msgstr "WebM មិនអាចផ្ទុក {{codec}} បាន ដូច្នេះប្រភេទឯកសារបានត្រឡប់ទៅស្វ័យប្រវត្តិវិញ។"
 
-msgctxt "wizard.formats.savesAs.value"
-msgid "Saves as .{{ext}}"
-msgstr "ត្រូវបានរក្សាទុកជា .{{ext}}"
-
 msgctxt "wizard.formats.sizeUnknown"
 msgid "Size unknown"
 msgstr "មិនដឹងទំហំ"
 
-msgctxt "wizard.formats.skipToConfirm"
-msgid "Skip to confirm"
-msgstr "រំលងទៅការបញ្ជាក់"
-
-msgctxt "wizard.formats.skipToConfirmTooltip"
-msgid "Uses your saved preferences for all remaining steps. To change a setting, continue step by step instead — your choice will be saved for next time."
-msgstr "ប្រើចំណូលចិត្តដែលបានរក្សាទុករបស់អ្នកសម្រាប់ជំហានដែលនៅសល់ទាំងអស់។ ដើម្បីប្តូរការកំណត់ សូមបន្តជាជំហានៗជំនួសវិញ — ជម្រើសរបស់អ្នកនឹងត្រូវបានរក្សាទុកសម្រាប់លើកក្រោយ។"
-
 msgctxt "wizard.formats.sniffing"
 msgid "Sniffing out the best formats for you…"
 msgstr "កំពុងស្វែងរកទម្រង់ល្អបំផុតសម្រាប់អ្នក…"
+
+msgctxt "wizard.formats.table.bitrate"
+msgid "Bitrate"
+msgstr "អត្រាប៊ីត"
+
+msgctxt "wizard.formats.table.choose"
+msgid "Choose a stream"
+msgstr "ជ្រើសរើសស្ទ្រីម"
+
+msgctxt "wizard.formats.table.codec"
+msgid "Codec"
+msgstr "កូឌិក"
+
+msgctxt "wizard.formats.table.details"
+msgid "Details"
+msgstr "ព័ត៌មានលម្អិត"
+
+msgctxt "wizard.formats.table.fps"
+msgid "FPS"
+msgstr "FPS"
+
+msgctxt "wizard.formats.table.notes"
+msgid "Notes"
+msgstr "កំណត់សម្គាល់"
+
+msgctxt "wizard.formats.table.quality"
+msgid "Quality"
+msgstr "គុណភាព"
+
+msgctxt "wizard.formats.table.range"
+msgid "Range"
+msgstr "ជួរ"
+
+msgctxt "wizard.formats.table.resolution"
+msgid "Resolution"
+msgstr "គុណភាពបង្ហាញ"
+
+msgctxt "wizard.formats.table.size"
+msgid "Size"
+msgstr "ទំហំ"
 
 msgctxt "wizard.formats.total"
 msgid "Total"
@@ -2961,6 +3833,14 @@ msgstr "វីដេអូ"
 msgctxt "wizard.formats.withAudio"
 msgid "with audio"
 msgstr "មានសំឡេង"
+
+msgctxt "wizard.header.backToExplore"
+msgid "Explore"
+msgstr "រកមើល"
+
+msgctxt "wizard.header.backToUrlDeck"
+msgid "URL Deck"
+msgstr "ផ្ទាំង URL"
 
 msgctxt "wizard.listPrompt.backgroundHint"
 msgid "With {{profileName}}. If it has more than {{count}} videos, Downloads asks how many."
@@ -3077,6 +3957,14 @@ msgstr "រៀបចំតែវីដេអូដែលអ្នកបានប
 msgctxt "wizard.listPrompt.withProfile"
 msgid "With {{profileName}}"
 msgstr "ជាមួយ {{profileName}}"
+
+msgctxt "wizard.options.outputTitle"
+msgid "Output & Metadata Options"
+msgstr "ជម្រើសទិន្នផល និងទិន្នន័យមេតា"
+
+msgctxt "wizard.options.sponsorBlockTitle"
+msgid "SponsorBlock Filtering"
+msgstr "ការត្រង SponsorBlock"
 
 msgctxt "wizard.output.embedChapters.description"
 msgid "Chapter markers navigable in any modern player."
@@ -3316,20 +4204,18 @@ msgctxt "wizard.playlist.headingGeneric"
 msgid "Videos to download"
 msgstr "វីដេអូដែលត្រូវទាញយក"
 
+msgctxt "wizard.playlist.inlineBatchDefault"
+msgid "Batch default"
+msgstr "លំនាំដើមបាច់"
+
+msgctxt "wizard.playlist.inlineProfilesToggle"
+msgid "Inline per-item profiles"
+msgstr "ប្រវត្តិរូបក្នុងមួយធាតុ"
+
 #. Plural form "other" for km: used for counts like 0, 1, 2, 3, 4, 5.
 msgctxt "wizard.playlist.itemCount_other"
 msgid "{{count}} videos"
 msgstr "{{count}} វីដេអូ"
-
-#. Plural form "other" for km: used for counts like 0, 1, 2, 3, 4, 5.
-msgctxt "wizard.playlist.itemCountAudio_other"
-msgid "{{count}} tracks"
-msgstr "{{count}} បទ"
-
-#. Plural form "other" for km: used for counts like 0, 1, 2, 3, 4, 5.
-msgctxt "wizard.playlist.itemCountBulk_other"
-msgid "{{count}} URLs"
-msgstr "{{count}} តំណ"
 
 msgctxt "wizard.playlist.loadingItems"
 msgid "Fetching playlist…"
@@ -3393,6 +4279,10 @@ msgctxt "wizard.playlist.rangeApply"
 msgid "Apply range"
 msgstr "អនុវត្តចន្លោះ"
 
+msgctxt "wizard.playlist.rangeApplyShort"
+msgid "Apply"
+msgstr "អនុវត្ត"
+
 msgctxt "wizard.playlist.rangeFrom"
 msgid "From"
 msgstr "ពី"
@@ -3415,14 +4305,33 @@ msgctxt "wizard.playlist.restore"
 msgid "Restore"
 msgstr "ស្តារ"
 
+msgctxt "wizard.playlist.rowSelectionTip"
+msgid "Tip: Click any row to toggle selection"
+msgstr "គន្លឹះ: ចុចជួរណាមួយដើម្បីបិទ/បើកការជ្រើសរើស"
+
+msgctxt "wizard.playlist.searchClear"
+msgid "Clear search"
+msgstr "សម្អាតការស្វែងរក"
+
+msgctxt "wizard.playlist.searchEmptyDesc"
+msgid "Try another keyword or clear the filter to show all loaded items."
+msgstr "ព្យាយាមប្រើពាក្យគន្លឹះផ្សេងទៀត ឬសម្អាតតម្រងដើម្បីបង្ហាញធាតុដែលបានផ្ទុកទាំងអស់។"
+
+msgctxt "wizard.playlist.searchEmptyTitle"
+msgid "No matching items"
+msgstr "មិនមានធាតុដែលត្រូវគ្នាទេ"
+
+msgctxt "wizard.playlist.searchPlaceholder"
+msgid "Filter playlist tracks by song, artist, or URL…"
+msgstr "ត្រងបទបញ្ជីចាក់តាមបទចម្រៀង សិល្បករ ឬ URL…"
+
 msgctxt "wizard.playlist.selectAll"
 msgid "Select all"
 msgstr "ជ្រើសរើសទាំងអស់"
 
-#. Plural form "other" for km: used for counts like 0, 1, 2, 3, 4, 5.
-msgctxt "wizard.playlist.selectedCount_other"
-msgid "{{count}} selected"
-msgstr "បានជ្រើសរើស {{count}}"
+msgctxt "wizard.playlist.selectedTotalTag"
+msgid "{{selected}} of {{total}} selected"
+msgstr "{{selected}} នៃ {{total}} បានជ្រើសរើស"
 
 msgctxt "wizard.playlist.selectNone"
 msgid "Select none"
@@ -3431,6 +4340,10 @@ msgstr "មិនជ្រើសរើស"
 msgctxt "wizard.playlist.sortApi"
 msgid "Playlist order"
 msgstr "លំដាប់បញ្ជីចាក់"
+
+msgctxt "wizard.playlist.sortDurationAsc"
+msgid "Shortest"
+msgstr "ខ្លីបំផុត"
 
 msgctxt "wizard.playlist.sortFetchingDates"
 msgid "Fetching upload dates…"
@@ -3493,6 +4406,10 @@ msgctxt "wizard.playlistPresets.itemCount_other"
 msgid "{{count}} items"
 msgstr "{{count}} ធាតុ"
 
+msgctxt "wizard.playlistPresets.selectedCount"
+msgid "{{count}} selected"
+msgstr "{{count}} បានជ្រើសរើស"
+
 msgctxt "wizard.playlistPresets.subhead"
 msgid "Each video resolves the chosen tier independently — heterogeneous playlists work without surprises."
 msgstr "វីដេអូនីមួយៗកំណត់កម្រិតដែលបានជ្រើសរើសដោយឯករាជ្យ — បញ្ជីចាក់ចម្រុះដំណើរការបានដោយគ្មានការភ្ញាក់ផ្អើល។"
@@ -3550,10 +4467,6 @@ msgstr "ប្តូរសកល"
 msgctxt "wizard.profileEditor.action.chooseFolder"
 msgid "Choose destination folder"
 msgstr "ជ្រើសរើសថតទីតាំងរក្សាទុក"
-
-msgctxt "wizard.profileEditor.action.chooseIcon"
-msgid "Choose profile icon"
-msgstr "ជ្រើសរើសរូបតំណាងប្រវត្តិរូប"
 
 msgctxt "wizard.profileEditor.action.removeLanguage"
 msgid "Remove {{code}}"
@@ -3683,6 +4596,10 @@ msgctxt "wizard.profileEditor.dialogTitle"
 msgid "Download Profile"
 msgstr "ប្រវត្តិរូបទាញយក"
 
+msgctxt "wizard.profileEditor.dialogTitleNamed"
+msgid "Edit profile — {{profileName}}"
+msgstr "កែសម្រួលប្រវត្តិរូប — {{profileName}}"
+
 msgctxt "wizard.profileEditor.error.changeGlobalDestination"
 msgid "Could not change global destination."
 msgstr "មិនអាចប្តូរទីតាំងរក្សាទុកសកលបានទេ។"
@@ -3719,10 +4636,6 @@ msgctxt "wizard.profileEditor.field.languages"
 msgid "Languages"
 msgstr "ភាសា"
 
-msgctxt "wizard.profileEditor.field.name"
-msgid "Profile name"
-msgstr "ឈ្មោះប្រវត្តិរូប"
-
 msgctxt "wizard.profileEditor.field.nameAndIcon"
 msgid "Profile name and icon"
 msgstr "ឈ្មោះ និងរូបតំណាងប្រវត្តិរូប"
@@ -3734,6 +4647,14 @@ msgstr "សំឡេងដើម"
 msgctxt "wizard.profileEditor.field.overridePath"
 msgid "Profile override path"
 msgstr "ផ្លូវជំនួសរបស់ប្រវត្តិរូប"
+
+msgctxt "wizard.profileEditor.field.pinToUrl"
+msgid "Pin to URL quick profiles"
+msgstr "ខ្ទាស់ទៅប្រវត្តិរូបរហ័ស URL"
+
+msgctxt "wizard.profileEditor.field.pinToUrlHint"
+msgid "Show in the 1-click switch bar on the URL screen (max {{count}})"
+msgstr "បង្ហាញនៅក្នុងរបារប្តូរ 1-ចុច នៅលើអេក្រង់ URL (អតិបរមា {{count}})"
 
 msgctxt "wizard.profileEditor.field.quality"
 msgid "Quality"
@@ -3783,6 +4704,10 @@ msgctxt "wizard.profileEditor.goal.smartTv.tag"
 msgid "MP4 · H.264"
 msgstr "MP4 · H.264"
 
+msgctxt "wizard.profileEditor.howProfilePicks"
+msgid "How this profile picks"
+msgstr "របៀបដែលប្រវត្តិរូបនេះជ្រើសរើស"
+
 msgctxt "wizard.profileEditor.icon.archive"
 msgid "Archive"
 msgstr "បណ្ណសារ"
@@ -3822,6 +4747,10 @@ msgstr "ផតខាស"
 msgctxt "wizard.profileEditor.icon.video"
 msgid "Video"
 msgstr "វីដេអូ"
+
+msgctxt "wizard.profileEditor.iconSelected"
+msgid "Icon: {{label}}"
+msgstr "រូបតំណាង: {{label}}"
 
 msgctxt "wizard.profileEditor.mediaMode.audioOnly.description"
 msgid "Music or podcasts"
@@ -3871,14 +4800,6 @@ msgctxt "wizard.profileEditor.note.subtitlesOnly"
 msgid "This profile queues subtitle files only. Video, audio, SponsorBlock, and media conversion are skipped."
 msgstr "ប្រវត្តិរូបនេះដាក់តែឯកសារអក្សររត់ក្នុងជួរ។ វីដេអូ សំឡេង SponsorBlock និងការបម្លែងមេឌៀត្រូវបានរំលង។"
 
-msgctxt "wizard.profileEditor.panel.advanced.description"
-msgid "Profiles inherit the global destination unless you set a profile override."
-msgstr "ប្រវត្តិរូបទទួលយកទីតាំងរក្សាទុកសកល លុះត្រាតែអ្នកកំណត់ការជំនួសសម្រាប់ប្រវត្តិរូប។"
-
-msgctxt "wizard.profileEditor.panel.advanced.title"
-msgid "Advanced options"
-msgstr "ជម្រើសកម្រិតខ្ពស់"
-
 msgctxt "wizard.profileEditor.panel.downloadType.description"
 msgid "Choose the primary way you want to download."
 msgstr "ជ្រើសរើសវិធីចម្បងដែលអ្នកចង់ទាញយក។"
@@ -3886,6 +4807,14 @@ msgstr "ជ្រើសរើសវិធីចម្បងដែលអ្នក
 msgctxt "wizard.profileEditor.panel.downloadType.title"
 msgid "Download type"
 msgstr "ប្រភេទទាញយក"
+
+msgctxt "wizard.profileEditor.panel.extras.description"
+msgid "The extra files this profile writes, and the parts it skips."
+msgstr "ឯកសារបន្ថែមដែលប្រវត្តិរូបនេះសរសេរ និងផ្នែកដែលវាលុបចោល។"
+
+msgctxt "wizard.profileEditor.panel.extras.title"
+msgid "Extras"
+msgstr "បន្ថែម"
 
 msgctxt "wizard.profileEditor.panel.identity.description"
 msgid "Name and icon shown in Quick Download, Bulk URLs, and profile lists."
@@ -3903,6 +4832,14 @@ msgstr "បានបើក {{count}}"
 msgctxt "wizard.profileEditor.panel.output.title"
 msgid "Output options"
 msgstr "ជម្រើសលទ្ធផល"
+
+msgctxt "wizard.profileEditor.panel.saving.description"
+msgid "Where this profile saves, and the name each file takes."
+msgstr "កន្លែងដែលប្រវត្តិរូបនេះរក្សាទុក និងឈ្មោះដែលឯកសារនីមួយៗយក។"
+
+msgctxt "wizard.profileEditor.panel.saving.title"
+msgid "Where it saves"
+msgstr "កន្លែងដែលវារក្សាទុក"
 
 msgctxt "wizard.profileEditor.panel.sponsorBlock.title"
 msgid "SponsorBlock"
@@ -3956,6 +4893,34 @@ msgctxt "wizard.profileEditor.subtitleSource.manualOnly"
 msgid "Manual only"
 msgstr "តែដោយដៃ"
 
+msgctxt "wizard.profileEditor.tabBadge.audio"
+msgid "Audio"
+msgstr "អូឌីយ៉ូ"
+
+msgctxt "wizard.profileEditor.tabBadge.best"
+msgid "Best"
+msgstr "ល្អបំផុត"
+
+msgctxt "wizard.profileEditor.tabBadge.subtitles"
+msgid "Subs"
+msgstr "ចំណងជើងរង"
+
+msgctxt "wizard.profileEditor.tabs.basics"
+msgid "Basics & Media"
+msgstr "មូលដ្ឋាន និងមេឌៀ"
+
+msgctxt "wizard.profileEditor.tabs.extras"
+msgid "Extras & SB"
+msgstr "បន្ថែម និង SB"
+
+msgctxt "wizard.profileEditor.tabs.save"
+msgid "Where it saves"
+msgstr "កន្លែងដែលវារក្សាទុក"
+
+msgctxt "wizard.profileEditor.tabs.subtitles"
+msgid "Subtitles"
+msgstr "ចំណងជើងរង"
+
 msgctxt "wizard.profileSwitchRow.helpAria"
 msgid "{{label}} help"
 msgstr "ជំនួយ {{label}}"
@@ -3983,14 +4948,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.areas.subtitles"
 msgid "subtitles"
 msgstr "អក្សររត់"
-
-msgctxt "wizard.review.callout.body"
-msgid "Subtitles, SponsorBlock, extras like the thumbnail, folder and file name used to be separate steps. Click a row to change it."
-msgstr "អក្សររត់ SponsorBlock ការបន្ថែមដូចជារូបភាពតូច ថត និងឈ្មោះឯកសារ ធ្លាប់ជាជំហានដាច់ដោយឡែក។ ចុចលើជួរណាមួយដើម្បីប្តូរ។"
-
-msgctxt "wizard.review.callout.title"
-msgid "All the other settings are on this page now"
-msgstr "ការកំណត់ផ្សេងទៀតទាំងអស់ឥឡូវនៅលើទំព័រនេះ"
 
 msgctxt "wizard.review.changed"
 msgid "Changed from {{profile}}: {{areas}}. Applies to this download only."
@@ -4039,10 +4996,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.rows.subtitles"
 msgid "Subtitles"
 msgstr "អក្សររត់"
-
-msgctxt "wizard.review.rowsHeading"
-msgid "Everything else"
-msgstr "អ្វីៗផ្សេងទៀត"
 
 msgctxt "wizard.review.save.action"
 msgid "Save profile"
@@ -4180,9 +5133,17 @@ msgctxt "wizard.steps.folder"
 msgid "Save"
 msgstr "រក្សាទុក"
 
+msgctxt "wizard.steps.formatAndQuality"
+msgid "Format & Quality"
+msgstr "ទម្រង់ និងគុណភាព"
+
 msgctxt "wizard.steps.formats"
 msgid "Format"
 msgstr "ទម្រង់"
+
+msgctxt "wizard.steps.options"
+msgid "SponsorBlock & Output"
+msgstr "SponsorBlock និងទិន្នផល"
 
 msgctxt "wizard.steps.output"
 msgid "Output"
@@ -4208,6 +5169,10 @@ msgctxt "wizard.steps.review"
 msgid "Review"
 msgstr "ពិនិត្យ"
 
+msgctxt "wizard.steps.saveAndQueue"
+msgid "Save & Queue"
+msgstr "រក្សាទុក និងដាក់ជួរ"
+
 msgctxt "wizard.steps.sponsorblock"
 msgid "SponsorBlock"
 msgstr "SponsorBlock"
@@ -4219,6 +5184,10 @@ msgstr "អក្សររត់"
 msgctxt "wizard.steps.url"
 msgid "URL"
 msgstr "URL"
+
+msgctxt "wizard.stepsNav"
+msgid "Download steps"
+msgstr "ជំហានទាញយក"
 
 msgctxt "wizard.subtitles.autoAssNote"
 msgid "Auto-captions will be saved as SRT instead of ASS — for YouTube videos they're cleaned of rolling-cue duplication, which our ASS converter can't replicate yet."
@@ -4288,13 +5257,53 @@ msgctxt "wizard.subtitles.sectionManual"
 msgid "Manual"
 msgstr "ដោយដៃ"
 
+msgctxt "wizard.summary.estimated"
+msgid "Estimated"
+msgstr "ប៉ាន់ស្មាន"
+
+msgctxt "wizard.summary.extras"
+msgid "Extras"
+msgstr "បន្ថែម"
+
+msgctxt "wizard.summary.format"
+msgid "Format"
+msgstr "ទម្រង់"
+
+msgctxt "wizard.summary.label"
+msgid "What this download will do"
+msgstr "អ្វីដែលការទាញយកនេះនឹងធ្វើ"
+
+msgctxt "wizard.summary.notSet"
+msgid "Not set"
+msgstr "មិនបានកំណត់"
+
+msgctxt "wizard.summary.savingTo"
+msgid "Saving to"
+msgstr "កំពុងរក្សាទុកទៅ"
+
+msgctxt "wizard.summary.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "wizard.summary.subtitles"
+msgid "Subtitles"
+msgstr "ចំណងជើងរង"
+
+msgctxt "wizard.summary.unknownSize"
+msgid "Not known"
+msgstr "មិនដឹង"
+
+msgctxt "wizard.summary.untitled"
+msgid "Not probed yet"
+msgstr "មិនទាន់បានពិនិត្យនៅឡើយទេ"
+
 msgctxt "wizard.tabsNavAria"
 msgid "Download profile navigation"
 msgstr "ការរុករកប្រវត្តិរូបទាញយក"
 
-msgctxt "wizard.url.advanced"
-msgid "Advanced"
-msgstr "កម្រិតខ្ពស់"
+msgctxt "wizard.title"
+msgid "Interactive Download"
+msgstr "ការទាញយកអន្តរកម្ម"
 
 msgctxt "wizard.url.autoRemoveCompleted.description"
 msgid "Takes a download off the Downloads list a few seconds after it finishes. The files stay in your folder; failed and cancelled downloads stay in the list."
@@ -4315,14 +5324,6 @@ msgstr "ព្យាយាមទាញយកដែលបរាជ័យម្ត
 msgctxt "wizard.url.autoRetry.unit"
 msgid "times"
 msgstr "ដង"
-
-msgctxt "wizard.url.bulkButton"
-msgid "Bulk URLs"
-msgstr "URL ច្រើន"
-
-msgctxt "wizard.url.bulkTooltip"
-msgid "Add and queue multiple URLs."
-msgstr "បន្ថែម និងដាក់ URL ច្រើនក្នុងជួរ។"
 
 msgctxt "wizard.url.clearAria"
 msgid "Clear URL"
@@ -4348,10 +5349,6 @@ msgctxt "wizard.url.clipboard.readFailed"
 msgid "Couldn't read the clipboard — paste the link into the field instead"
 msgstr "មិនអាចអានក្តារតម្បៀតខ្ទាស់បានទេ — សូមបិទភ្ជាប់តំណក្នុងប្រអប់ជំនួសវិញ"
 
-msgctxt "wizard.url.clipboard.replacedLink"
-msgid "Replaced with copied link"
-msgstr "បានជំនួសដោយតំណដែលបានចម្លង"
-
 msgctxt "wizard.url.clipboard.toggle"
 msgid "Watch clipboard"
 msgstr "តាមដានក្តារតម្បៀតខ្ទាស់"
@@ -4359,10 +5356,6 @@ msgstr "តាមដានក្តារតម្បៀតខ្ទាស់"
 msgctxt "wizard.url.clipboard.toggleDescription"
 msgid "Auto-fill the URL field when you copy a video link."
 msgstr "បំពេញវាល URL ដោយស្វ័យប្រវត្តិនៅពេលអ្នកចម្លងតំណវីដេអូ។"
-
-msgctxt "wizard.url.clipboard.undo"
-msgid "Undo"
-msgstr "មិនធ្វើវិញ"
 
 msgctxt "wizard.url.closeToTray.toggle"
 msgid "Hide to tray on close"
@@ -4428,10 +5421,6 @@ msgctxt "wizard.url.cookies.enabledButNoFile"
 msgid "Pick a file to use cookies"
 msgstr "ជ្រើសរើសឯកសារដើម្បីប្រើ cookies"
 
-msgctxt "wizard.url.cookies.exploreDescription"
-msgid "Uses your Explore sign-in only when a download needs it."
-msgstr "ប្រើការចូលគណនី «រកមើល» របស់អ្នកតែនៅពេលការទាញយកត្រូវការវាប៉ុណ្ណោះ។"
-
 msgctxt "wizard.url.cookies.exploreDisabled"
 msgid "The Explore tab is off, so downloads don't use your Explore sign-in. Turn it on under Explore below."
 msgstr "ផ្ទាំង «រកមើល» ត្រូវបានបិទ ដូច្នេះការទាញយកមិនប្រើការចូលគណនី «រកមើល» របស់អ្នកទេ។ បើកវានៅផ្នែក «រកមើល» ខាងក្រោម។"
@@ -4460,6 +5449,22 @@ msgctxt "wizard.url.cookies.placeholder"
 msgid "No file selected"
 msgstr "មិនបានជ្រើសរើសឯកសារ"
 
+msgctxt "wizard.url.cookies.profileHelp"
+msgid "For a browser that isn't listed, like Floorp, Helium or Falkon, pick the one it's built on (Firefox or Chromium) and choose its profile folder. If you don't see the folder, type its path in the folder dialog."
+msgstr "សម្រាប់កម្មវិធីរុករកដែលមិនមានក្នុងបញ្ជី ដូចជា Floorp, Helium ឬ Falkon សូមជ្រើសរើសកម្មវិធីដែលវាត្រូវបានបង្កើតឡើង (Firefox ឬ Chromium) ហើយជ្រើសរើសថតប្រវត្តិរូបរបស់វា។ ប្រសិនបើអ្នកមិនឃើញថតនោះទេ សូមវាយផ្លូវរបស់វានៅក្នុងប្រអប់ថត។"
+
+msgctxt "wizard.url.cookies.profileHiddenLinux"
+msgid "Profile folders are hidden: press Ctrl+H in the folder dialog to show them."
+msgstr "ថតប្រវត្តិរូបត្រូវបានលាក់: ចុច Ctrl+H នៅក្នុងប្រអប់ថតដើម្បីបង្ហាញពួកវា។"
+
+msgctxt "wizard.url.cookies.profileLabel"
+msgid "Profile folder (optional)"
+msgstr "ថតប្រវត្តិរូប (ស្រេចចិត្ត)"
+
+msgctxt "wizard.url.cookies.profilePlaceholder"
+msgid "The browser's default profile"
+msgstr "ប្រវត្តិរូបលំនាំដើមរបស់កម្មវិធីរុករក"
+
 msgctxt "wizard.url.cookies.recommended"
 msgid "Recommended"
 msgstr "ណែនាំ"
@@ -4467,6 +5472,14 @@ msgstr "ណែនាំ"
 msgctxt "wizard.url.cookies.risk"
 msgid "Risk: a cookies.txt contains every logged-in session for that browser — keep it private."
 msgstr "ហានិភ័យ៖ cookies.txt មានរាល់វគ្គដែលបានចូលគណនីសម្រាប់កម្មវិធីរុករកនោះ — រក្សាវាជាឯកជន។"
+
+msgctxt "wizard.url.cookies.signInStoppedWorking"
+msgid "{{site}} stopped working with your sign-in"
+msgstr "{{site}} បានឈប់ដំណើរការជាមួយការចុះឈ្មោះចូលរបស់អ្នក"
+
+msgctxt "wizard.url.cookies.signInStoppedWorkingDetail"
+msgid "Downloads from {{site}} now run signed out. Sign in to {{site}} again in <explore>Explore</explore>, and Creelbox will use it."
+msgstr "ការទាញយកពី {{site}} ឥឡូវនេះដំណើរការដោយមិនបានចុះឈ្មោះចូល។ ចុះឈ្មោះចូល {{site}} ម្តងទៀតនៅក្នុង <explore>រកមើល</explore> ហើយ Creelbox នឹងប្រើវា។"
 
 msgctxt "wizard.url.cookies.sourceBrowser"
 msgid "Browser"
@@ -4491,6 +5504,167 @@ msgstr "បិទ"
 msgctxt "wizard.url.cookies.toggleDescription"
 msgid "Helps with videos your own account can watch, like your private videos."
 msgstr "ជួយសម្រាប់វីដេអូដែលគណនីរបស់អ្នកផ្ទាល់អាចមើលបាន ដូចជាវីដេអូឯកជនរបស់អ្នក។"
+
+msgctxt "wizard.url.cookies.useSignInAgain"
+msgid "Use my sign-in again"
+msgstr "ប្រើការចុះឈ្មោះចូលរបស់ខ្ញុំម្តងទៀត"
+
+msgctxt "wizard.url.deck.allProfiles"
+msgid "All {{count}} profiles & custom"
+msgstr "ប្រវត្តិរូប {{count}} ទាំងអស់ និងផ្ទាល់ខ្លួន"
+
+msgctxt "wizard.url.deck.autoDownloadHint"
+msgid "A link you copy starts straight away with {{profileName}}"
+msgstr "តំណដែលអ្នកចម្លងចាប់ផ្តើមភ្លាមៗជាមួយ {{profileName}}"
+
+msgctxt "wizard.url.deck.autoDownloadTitle"
+msgid "Auto-download copied links"
+msgstr "ទាញយកតំណដែលបានចម្លងដោយស្វ័យប្រវត្តិ"
+
+msgctxt "wizard.url.deck.batchPlaceholder"
+msgid "Paste multiple URLs (one per line) — Creelbox automatically removes duplicates…"
+msgstr "បិទភ្ជាប់ URL ច្រើន (មួយក្នុងមួយបន្ទាត់) — Creelbox លុបច្បាប់ចម្លងដោយស្វ័យប្រវត្តិ…"
+
+#. Plural form "other" for km: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.url.deck.batchPull_other"
+msgid "Pull {{count}} URLs"
+msgstr "ទាញយក {{count}} URL"
+
+#. Plural form "other" for km: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.url.deck.batchReady_other"
+msgid "Ready {{count}} URLs"
+msgstr "រួចរាល់ {{count}} URL"
+
+msgctxt "wizard.url.deck.batchRemove"
+msgid "Remove {{url}}"
+msgstr "លុប {{url}}"
+
+msgctxt "wizard.url.deck.batchScope"
+msgid "Applies the active profile to every item"
+msgstr "អនុវត្តប្រវត្តិរូបសកម្មទៅគ្រប់ធាតុ"
+
+msgctxt "wizard.url.deck.clipboardDismiss"
+msgid "Dismiss"
+msgstr "បោះបង់"
+
+msgctxt "wizard.url.deck.clipboardTitle"
+msgid "Link on clipboard"
+msgstr "តំណនៅលើក្ដារតម្បៀតខ្ទាស់"
+
+msgctxt "wizard.url.deck.clipboardUse"
+msgid "Use link"
+msgstr "ប្រើតំណ"
+
+#. Plural form "other" for km: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.url.deck.dedupe_other"
+msgid "{{count}} duplicates cleaned"
+msgstr "{{count}} ច្បាប់ចម្លងត្រូវបានសម្អាត"
+
+msgctxt "wizard.url.deck.headingAccent"
+msgid "pull it clean."
+msgstr "ទាញយកវាឱ្យស្អាត។"
+
+msgctxt "wizard.url.deck.headingLead"
+msgid "Drop a link,"
+msgstr "ទម្លាក់តំណ,"
+
+msgctxt "wizard.url.deck.modeBatch"
+msgid "Batch Paste"
+msgstr "បិទភ្ជាប់បាច់"
+
+msgctxt "wizard.url.deck.modeLabel"
+msgid "One link or a list"
+msgstr "តំណមួយ ឬបញ្ជី"
+
+msgctxt "wizard.url.deck.modeSmart"
+msgid "Smart URL"
+msgstr "URL ឆ្លាតវៃ"
+
+msgctxt "wizard.url.deck.output"
+msgid "Output"
+msgstr "ទិន្នផល"
+
+#. Plural form "other" for km: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.url.deck.peekEntries_other"
+msgid "{{count}} items"
+msgstr "{{count}} ធាតុ"
+
+msgctxt "wizard.url.deck.peekFailed"
+msgid "Could not read this link. The buttons below still work."
+msgstr "មិនអាចអានតំណនេះបានទេ។ ប៊ូតុងខាងក្រោមនៅតែដំណើរការ។"
+
+msgctxt "wizard.url.deck.peekLooking"
+msgid "Reading the link…"
+msgstr "កំពុងអានតំណ…"
+
+msgctxt "wizard.url.deck.peekPickTracks"
+msgid "Pick tracks"
+msgstr "ជ្រើសរើសបទ"
+
+msgctxt "wizard.url.deck.peekSizeApprox"
+msgid "~{{size}} est."
+msgstr "~{{size}} ប៉ាន់ស្មាន"
+
+msgctxt "wizard.url.deck.peekWillPull"
+msgid "Will pull: {{what}}"
+msgstr "នឹងទាញយក: {{what}}"
+
+msgctxt "wizard.url.deck.pinnedDockCount"
+msgid "{{used}} / {{total}} pinned"
+msgstr "{{used}} / {{total}} បានខ្ទាស់"
+
+msgctxt "wizard.url.deck.pinnedDockMeta"
+msgid "Drag cards here to reorder • Click pin on any profile below"
+msgstr "អូសកាតមកទីនេះដើម្បីតម្រៀបឡើងវិញ • ចុចខ្ទាស់លើប្រវត្តិរូបណាមួយខាងក្រោម"
+
+msgctxt "wizard.url.deck.pinnedDockTitle"
+msgid "URL quick profiles — 1-click switch"
+msgstr "ប្រវត្តិរូបរហ័ស URL — ប្តូរ 1-ចុច"
+
+msgctxt "wizard.url.deck.placeholder"
+msgid "Paste any URL — or multiple links (one per line)…"
+msgstr "បិទភ្ជាប់ URL ណាមួយ — ឬតំណច្រើន (មួយក្នុងមួយបន្ទាត់)…"
+
+msgctxt "wizard.url.deck.pullsClear"
+msgid "Clear completed"
+msgstr "សម្អាតអ្វីដែលបានបញ្ចប់"
+
+#. Plural form "other" for km: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.url.deck.pullsMore_other"
+msgid "{{count}} more in Downloads"
+msgstr "{{count}} ទៀតនៅក្នុង Downloads"
+
+msgctxt "wizard.url.deck.pullsOpen"
+msgid "Open Downloads"
+msgstr "បើក Downloads"
+
+msgctxt "wizard.url.deck.pullsTitle"
+msgid "Active & recent pulls"
+msgstr "ការទាញយកសកម្ម និងថ្មីៗ"
+
+msgctxt "wizard.url.deck.quickProfiles"
+msgid "Quick profiles — 1-click switch"
+msgstr "ប្រវត្តិរូបរហ័ស — ប្តូរ 1-ចុច"
+
+msgctxt "wizard.url.deck.ready"
+msgid "YouTube & 2,000+ sites ready"
+msgstr "YouTube និងគេហទំព័រជាង 2,000 រួចរាល់"
+
+msgctxt "wizard.url.deck.smartDisabledHint"
+msgid "Batch mode stays on while multiple links are in the box."
+msgstr "របៀបបាច់នៅតែបើកខណៈពេលដែលមានតំណច្រើននៅក្នុងប្រអប់។"
+
+msgctxt "wizard.url.deck.subtitle"
+msgid "Paste a single video, playlist, or multiple URLs — Creelbox adapts automatically."
+msgstr "បិទភ្ជាប់វីដេអូតែមួយ បញ្ជីចាក់ ឬ URL ច្រើន — Creelbox សម្របខ្លួនដោយស្វ័យប្រវត្តិ។"
+
+msgctxt "wizard.url.deck.switchProfile"
+msgid "Switch profile"
+msgstr "ប្តូរប្រវត្តិរូប"
+
+msgctxt "wizard.url.deck.title"
+msgid "URL stream deck"
+msgstr "ផ្ទាំងស្ទ្រីម URL"
 
 msgctxt "wizard.url.downloadConnections.description"
 msgid "Speeds up large downloads by fetching several parts of a video at once. Higher values raise the chance a site limits you."
@@ -4612,14 +5786,6 @@ msgctxt "wizard.url.hotkey.reset"
 msgid "Reset to default"
 msgstr "កំណត់ទៅលំនាំដើមវិញ"
 
-msgctxt "wizard.url.hotkey.sectionDescription"
-msgid "Download whatever link you copy, from any app, without opening Creelbox."
-msgstr "ទាញយកតំណណាមួយដែលអ្នកចម្លង ពីកម្មវិធីណាក៏ដោយ ដោយមិនចាំបាច់បើក Creelbox។"
-
-msgctxt "wizard.url.hotkey.sectionTitle"
-msgid "Global hotkey"
-msgstr "គ្រាប់ចុចផ្លូវកាត់សកល"
-
 msgctxt "wizard.url.hotkey.test"
 msgid "Test"
 msgstr "សាកល្បង"
@@ -4668,17 +5834,9 @@ msgctxt "wizard.url.limitRate.off"
 msgid "Off"
 msgstr "បិទ"
 
-msgctxt "wizard.url.mascotBusy"
-msgid "Downloading in the background… I can multitask 😎"
-msgstr "កំពុងទាញយកនៅផ្ទៃខាងក្រោយ… ខ្ញុំធ្វើការច្រើនក្នុងពេលតែមួយបាន 😎"
-
 msgctxt "wizard.url.mascotCollection"
 msgid "Quick queues loaded items with {{profileName}}. Interactive lets you inspect or select items first."
 msgstr "ទាញយករហ័សដាក់ធាតុដែលបានផ្ទុកចូលក្នុងជួរដោយប្រើ {{profileName}}។ ទាញយកអន្តរកម្មអនុញ្ញាតឱ្យអ្នកពិនិត្យ ឬជ្រើសរើសធាតុជាមុនសិន។"
-
-msgctxt "wizard.url.mascotIdle"
-msgid "Drop a link and let Creelbox pull it ✨"
-msgstr "ទម្លាក់តំណមួយ ហើយឱ្យ Creelbox ទាញយកវា ✨"
 
 msgctxt "wizard.url.mascotSingle"
 msgid "Quick starts one download with {{profileName}}. Use Interactive for one-off changes."
@@ -4780,17 +5938,9 @@ msgctxt "wizard.url.openedLink.added"
 msgid "Link opened in Creelbox"
 msgstr "បានបើកតំណក្នុង Creelbox"
 
-msgctxt "wizard.url.openedLink.replaced"
-msgid "Replaced with the link opened in Creelbox"
-msgstr "បានជំនួសដោយតំណដែលបានបើកក្នុង Creelbox"
-
 msgctxt "wizard.url.pasteLink"
 msgid "Paste link"
 msgstr "បិទភ្ជាប់តំណ"
-
-msgctxt "wizard.url.placeholder"
-msgid "https://..."
-msgstr "https://..."
 
 msgctxt "wizard.url.playlistProbeLimit.current"
 msgid "Current limit: {{count}} items"
@@ -4916,9 +6066,17 @@ msgctxt "wizard.url.playlistScope.to"
 msgid "to"
 msgstr "ដល់"
 
+msgctxt "wizard.url.profile.active"
+msgid "Active"
+msgstr "សកម្ម"
+
 msgctxt "wizard.url.profile.activeLabel"
 msgid "Active profile"
 msgstr "ប្រវត្តិរូបសកម្ម"
+
+msgctxt "wizard.url.profile.activeUnpinned"
+msgid "Active: {{profileName}} (not pinned)"
+msgstr "សកម្ម: {{profileName}} (មិនបានខ្ទាស់)"
 
 msgctxt "wizard.url.profile.badgeBuiltIn"
 msgid "Built-in"
@@ -4932,9 +6090,21 @@ msgctxt "wizard.url.profile.badgeDisabled"
 msgid "Hidden"
 msgstr "បានលាក់"
 
+msgctxt "wizard.url.profile.badgeGlobal"
+msgid "Global"
+msgstr "សកល"
+
 msgctxt "wizard.url.profile.badgeModified"
 msgid "Modified"
 msgstr "បានកែប្រែ"
+
+msgctxt "wizard.url.profile.badgeOff"
+msgid "Off"
+msgstr "បិទ"
+
+msgctxt "wizard.url.profile.badgeOn"
+msgid "On"
+msgstr "បើក"
 
 msgctxt "wizard.url.profile.builtinName.audio-only"
 msgid "Audio only"
@@ -4988,9 +6158,37 @@ msgctxt "wizard.url.profile.builtinName.subtitles-only"
 msgid "Subtitles only"
 msgstr "តែអក្សររត់"
 
+msgctxt "wizard.url.profile.capabilityOverride"
+msgid "Override"
+msgstr "ជំនួស"
+
+msgctxt "wizard.url.profile.capabilitySponsorBlock"
+msgid "SB"
+msgstr "SB"
+
+msgctxt "wizard.url.profile.capabilitySubtitles"
+msgid "+Subs"
+msgstr "+ចំណងជើងរង"
+
 msgctxt "wizard.url.profile.changeGlobalDestination"
 msgid "Change global destination"
 msgstr "ប្តូរទីតាំងរក្សាទុកសកល"
+
+msgctxt "wizard.url.profile.chooseFolder"
+msgid "Choose another folder…"
+msgstr "ជ្រើសរើសថតផ្សេងទៀត…"
+
+msgctxt "wizard.url.profile.custom"
+msgid "Custom"
+msgstr "ផ្ទាល់ខ្លួន"
+
+msgctxt "wizard.url.profile.density.grid"
+msgid "Grid view"
+msgstr "ទិដ្ឋភាពក្រឡាចត្រង្គ"
+
+msgctxt "wizard.url.profile.density.list"
+msgid "Compact list"
+msgstr "បញ្ជីបង្រួម"
 
 msgctxt "wizard.url.profile.destinationDetail.global"
 msgid "Using global destination"
@@ -5024,17 +6222,61 @@ msgctxt "wizard.url.profile.editActive"
 msgid "Edit active profile"
 msgstr "កែសម្រួលប្រវត្តិរូបសកម្ម"
 
-msgctxt "wizard.url.profile.enableHint"
-msgid "Hidden profiles stay here but disappear from every profile picker."
-msgstr "ប្រវត្តិរូបដែលបានលាក់នៅតែនៅទីនេះ ប៉ុន្តែបាត់ពីផ្ទាំងជ្រើសរើសប្រវត្តិរូបទាំងអស់។"
+msgctxt "wizard.url.profile.emptySlotHint"
+msgid "Pin below"
+msgstr "ខ្ទាស់ខាងក្រោម"
+
+msgctxt "wizard.url.profile.emptySlotTitle"
+msgid "Slot #{{index}}"
+msgstr "រន្ធ #{{index}}"
 
 msgctxt "wizard.url.profile.enableToggleAria"
 msgid "Show profile in pickers: {{profileName}}"
 msgstr "បង្ហាញប្រវត្តិរូបក្នុងផ្ទាំងជ្រើសរើស៖ {{profileName}}"
 
+msgctxt "wizard.url.profile.filter.all"
+msgid "All"
+msgstr "ទាំងអស់"
+
+msgctxt "wizard.url.profile.filter.audio"
+msgid "Audio & subs"
+msgstr "អូឌីយ៉ូ និងចំណងជើងរង"
+
+msgctxt "wizard.url.profile.filter.custom"
+msgid "Custom"
+msgstr "ផ្ទាល់ខ្លួន"
+
+msgctxt "wizard.url.profile.filter.hidden"
+msgid "Hidden"
+msgstr "លាក់"
+
+msgctxt "wizard.url.profile.filter.pinned"
+msgid "Pinned to URL"
+msgstr "បានខ្ទាស់ទៅ URL"
+
+msgctxt "wizard.url.profile.filter.video"
+msgid "Video"
+msgstr "វីដេអូ"
+
+msgctxt "wizard.url.profile.hidden"
+msgid "Hidden"
+msgstr "លាក់"
+
+msgctxt "wizard.url.profile.hiddenToggle"
+msgid "Hidden"
+msgstr "លាក់"
+
 msgctxt "wizard.url.profile.lastEnabledHint"
 msgid "Keep at least one profile available."
 msgstr "រក្សាប្រវត្តិរូបយ៉ាងហោចណាស់មួយឱ្យអាចប្រើបាន។"
+
+msgctxt "wizard.url.profile.libraryEmpty"
+msgid "No profile matches that."
+msgstr "គ្មានប្រវត្តិរូបណាមួយត្រូវគ្នាទេ។"
+
+msgctxt "wizard.url.profile.libraryEmptyClear"
+msgid "Clear search and filter"
+msgstr "សម្អាតការស្វែងរក និងតម្រង"
 
 msgctxt "wizard.url.profile.manageProfiles"
 msgid "Manage profiles"
@@ -5047,6 +6289,10 @@ msgstr "ប្តូរប្រវត្តិរូបសកម្មសម្
 msgctxt "wizard.url.profile.menuTitle"
 msgid "Switch profile"
 msgstr "ប្តូរប្រវត្តិរូប"
+
+msgctxt "wizard.url.profile.modified"
+msgid "Modified"
+msgstr "បានកែប្រែ"
 
 msgctxt "wizard.url.profile.movableProfile"
 msgid "movable profile"
@@ -5084,29 +6330,49 @@ msgctxt "wizard.url.profile.outputMissing"
 msgid "This profile saves to a folder that isn't set. Choose a folder in the profile, or set it back to the default."
 msgstr "ប្រវត្តិរូបនេះរក្សាទុកទៅថតដែលមិនទាន់កំណត់។ ជ្រើសរើសថតក្នុងប្រវត្តិរូប ឬកំណត់វាត្រឡប់ទៅលំនាំដើមវិញ។"
 
-msgctxt "wizard.url.profile.panelDescription"
-msgid "Create, select, edit, or remove reusable download setups."
-msgstr "បង្កើត ជ្រើសរើស កែសម្រួល ឬលុបការកំណត់ទាញយកដែលអាចប្រើឡើងវិញ។"
-
 msgctxt "wizard.url.profile.panelTitle"
 msgid "Download Profiles"
 msgstr "ប្រវត្តិរូបទាញយក"
+
+msgctxt "wizard.url.profile.pinAria"
+msgid "Pin {{profileName}} to the URL screen"
+msgstr "ខ្ទាស់ {{profileName}} ទៅអេក្រង់ URL"
+
+msgctxt "wizard.url.profile.pinnedFull"
+msgid "The URL screen shows {{count}} at a time. Pin more and they wait for a free slot."
+msgstr "អេក្រង់ URL បង្ហាញ {{count}} ក្នុងពេលតែមួយ។ ខ្ទាស់បន្ថែមទៀត ហើយពួកវានឹងរង់ចាំរន្ធទំនេរ។"
+
+msgctxt "wizard.url.profile.previewOnUrl"
+msgid "Preview on URL screen"
+msgstr "មើលជាមុននៅលើអេក្រង់ URL"
 
 msgctxt "wizard.url.profile.remove"
 msgid "Remove"
 msgstr "លុប"
 
-msgctxt "wizard.url.profile.reorderHint"
-msgid "Drag a profile to move it. Every profile picker follows this order."
-msgstr "អូសប្រវត្តិរូបដើម្បីផ្លាស់ទី។ ផ្ទាំងជ្រើសរើសប្រវត្តិរូបទាំងអស់ធ្វើតាមលំដាប់នេះ។"
-
 msgctxt "wizard.url.profile.reset"
 msgid "Reset"
 msgstr "កំណត់ឡើងវិញ"
 
+msgctxt "wizard.url.profile.resetOrder"
+msgid "Reset order"
+msgstr "កំណត់លំដាប់ឡើងវិញ"
+
 msgctxt "wizard.url.profile.savesTo"
 msgid "Saves to"
 msgstr "រក្សាទុកទៅ"
+
+msgctxt "wizard.url.profile.searchLabel"
+msgid "Search profiles"
+msgstr "ស្វែងរកប្រវត្តិរូប"
+
+msgctxt "wizard.url.profile.searchPlaceholder"
+msgid "Search profiles, 4K, H.264…"
+msgstr "ស្វែងរកប្រវត្តិរូប, 4K, H.264…"
+
+msgctxt "wizard.url.profile.selected"
+msgid "Selected"
+msgstr "បានជ្រើសរើស"
 
 msgctxt "wizard.url.profile.switchAria"
 msgid "Switch download profile: {{profileName}}"
@@ -5115,6 +6381,30 @@ msgstr "ប្តូរប្រវត្តិរូបទាញយក៖ {{pro
 msgctxt "wizard.url.profile.switchTitle"
 msgid "Switch download profile"
 msgstr "ប្តូរប្រវត្តិរូបទាញយក"
+
+msgctxt "wizard.url.profile.unpinAria"
+msgid "Unpin {{profileName}} from the URL screen"
+msgstr "ដកការខ្ទាស់ {{profileName}} ពីអេក្រង់ URL"
+
+msgctxt "wizard.url.profile.urlSlot"
+msgid "URL #{{index}}"
+msgstr "URL #{{index}}"
+
+msgctxt "wizard.url.profile.use"
+msgid "Use"
+msgstr "ប្រើ"
+
+msgctxt "wizard.url.profile.useGlobalFolder"
+msgid "Use the global folder"
+msgstr "ប្រើថតសកល"
+
+msgctxt "wizard.url.profile.visible"
+msgid "Visible"
+msgstr "អាចមើលឃើញ"
+
+msgctxt "wizard.url.profile.visibleBadge"
+msgid "{{visible}} visible • {{pinned}} pinned to URL"
+msgstr "{{visible}} អាចមើលឃើញ • {{pinned}} បានខ្ទាស់ទៅ URL"
 
 msgctxt "wizard.url.proxy.clear"
 msgid "Clear"
@@ -5167,54 +6457,6 @@ msgstr "ផ្ញើសញ្ញាអនាមិក និងរបាយក�
 msgctxt "wizard.url.reports.toggleDescription"
 msgid "No tracking. Once a day, an anonymous heartbeat sends the app version, install channel, OS, language, country and roughly how long ago Creelbox was installed, so we can count active and new users. When Creelbox sets up or updates its download engine or media tools, it also reports whether that worked and roughly how long it took. No IDs, URLs, video titles or filenames."
 msgstr "គ្មានការតាមដានទេ។ ម្តងក្នុងមួយថ្ងៃ សញ្ញាអនាមិកមួយផ្ញើកំណែកម្មវិធី ប៉ុស្តិ៍ដំឡើង ប្រព័ន្ធប្រតិបត្តិការ ភាសា ប្រទេស និងរយៈពេលប្រហែលចាប់តាំងពី Creelbox ត្រូវបានដំឡើង ដើម្បីឱ្យយើងអាចរាប់អ្នកប្រើសកម្ម និងអ្នកប្រើថ្មី។ នៅពេល Creelbox រៀបចំ ឬធ្វើបច្ចុប្បន្នភាពម៉ាស៊ីនទាញយក ឬឧបករណ៍មេឌៀរបស់វា វាក៏រាយការណ៍ថាតើវាបានជោគជ័យឬអត់ និងប្រើពេលប្រហែលប៉ុន្មានដែរ។ គ្មាន ID, URL, ចំណងជើងវីដេអូ ឬឈ្មោះឯកសារទេ។"
-
-msgctxt "wizard.url.settings.behaviorDescription"
-msgid "Global behavior that affects profile-driven downloads too."
-msgstr "ឥរិយាបថសកលដែលប៉ះពាល់ដល់ការទាញយកតាមប្រវត្តិរូបផងដែរ។"
-
-msgctxt "wizard.url.settings.behaviorHeading"
-msgid "Download behavior"
-msgstr "ឥរិយាបថទាញយក"
-
-msgctxt "wizard.url.settings.inputHeading"
-msgid "Input"
-msgstr "ការបញ្ចូល"
-
-msgctxt "wizard.url.style.aurora.description"
-msgid "Glass panels over a moving sky. Needs graphics acceleration."
-msgstr "បន្ទះកញ្ចក់លើមេឃដែលកំពុងផ្លាស់ទី។ ត្រូវការការបង្កើនល្បឿនក្រាហ្វិក។"
-
-msgctxt "wizard.url.style.aurora.label"
-msgid "Aurora"
-msgstr "អូរ៉ូរ៉ា"
-
-msgctxt "wizard.url.style.minimal.description"
-msgid "Solid, quiet surfaces. Runs light on any computer."
-msgstr "ផ្ទៃរឹង និងស្ងប់ស្ងាត់។ ដំណើរការស្រាលលើកុំព្យូទ័រណាក៏បាន។"
-
-msgctxt "wizard.url.style.minimal.label"
-msgid "Minimal"
-msgstr "សាមញ្ញ"
-
-msgctxt "wizard.url.style.modeDescription"
-msgid "Both styles come in light and dark."
-msgstr "រចនាប័ទ្មទាំងពីរមានទាំងភ្លឺ និងងងឹត។"
-
-msgctxt "wizard.url.style.modeLabel"
-msgid "Style"
-msgstr "រចនាប័ទ្ម"
-
-msgctxt "wizard.url.style.panelDescription"
-msgid "How Creelbox looks. Switch between light and dark in the footer."
-msgstr "របៀបដែល Creelbox មើលទៅ។ ប្តូររវាងភ្លឺ និងងងឹតនៅផ្នែកខាងក្រោម។"
-
-msgctxt "wizard.url.style.panelTitle"
-msgid "Appearance"
-msgstr "រូបរាង"
-
-msgctxt "wizard.url.style.unavailableNotice"
-msgid "{{style}} needs graphics acceleration, which isn't available right now, so Creelbox is showing {{fallback}}."
-msgstr "{{style}} ត្រូវការការបង្កើនល្បឿនក្រាហ្វិក ដែលមិនមាននៅពេលនេះ ដូច្នេះ Creelbox កំពុងបង្ហាញ {{fallback}}។"
 
 msgctxt "wizard.url.tabs.profiles"
 msgid "Profiles"

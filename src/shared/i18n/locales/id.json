@@ -1,10 +1,14 @@
 {
 	"about": {
 		"button": "Tentang",
+		"forkNotice": "Dibangun di atas proyek GPLv3 oleh Antonio Orionus. Independen darinya, dan tidak didukung oleh pembuatnya.",
 		"githubLink": "GitHub",
-		"licenseLine": "GPLv3 · oleh Antonio Orionus",
+		"headlineSubtitle": "Pengunduh dengan peramban bawaan",
+		"licenseLine": "GPLv3 · oleh Mohamed Fayis Elayodath",
+		"meta": "Versi {{version}} • Gratis & Sumber Terbuka • Windows, macOS & Linux",
 		"openTitle": "Tentang Creelbox",
-		"tagline": "Pengunduh yang cepat dan ramah untuk YouTube dan 2000+ situs lainnya.",
+		"reportIssue": "Laporkan masalah",
+		"tagline": "Tempel tautan, atau jelajahi saja. YouTube dan 2.000+ situs lainnya.",
 		"thirdPartyNotices": "Lihat pemberitahuan pihak ketiga",
 		"websiteLink": "Situs web"
 	},
@@ -20,8 +24,6 @@
 		"feedbackNudge": "Menikmati Creelbox? Saya ingin mendengar pendapat Anda! 💬",
 		"logs": "Log",
 		"saveDiagnostics": "Simpan file diagnostik",
-		"saveDiagnosticsDescription": "Menggabungkan log dan detail aplikasi ke dalam satu file di folder Unduhan, siap dilampirkan ke issue GitHub. Nama folder pengguna dihapus; tautan dan judul video tetap ada.",
-		"styleHint": "Baru: pilih Aurora atau Minimalis di sini",
 		"theme": "Tema",
 		"zoomIn": "Perbesar",
 		"zoomOut": "Perkecil"
@@ -56,16 +58,6 @@
 			"reload": "Muat ulang"
 		}
 	},
-	"donate": {
-		"copied": "Disalin!",
-		"copyAddress": "Salin alamat",
-		"description": "Creelbox gratis dan open source, tanpa iklan maupun paket berbayar. Donasi bersifat opsional dan tidak memberi pengaruh pada roadmap.",
-		"footerLabel": "Donasi",
-		"footerTooltip": "Dukung Creelbox",
-		"qrAlt": "Kode QR alamat donasi {{coin}}",
-		"title": "Dukung Creelbox",
-		"warning": "Pembayaran kripto tidak dapat dibatalkan. Kirim hanya melalui jaringan yang ditampilkan dan bandingkan seluruh alamat."
-	},
 	"errors": {
 		"noSubtitlesIn": "Video ini tidak memiliki subtitle dalam bahasa: {{languages}}.",
 		"ytdlp": {
@@ -77,6 +69,7 @@
 			"geoBlocked": "Video ini tidak tersedia di wilayah Anda.",
 			"ipBlock": "Situs memblokir permintaan dari koneksi ini. Coba lagi nanti.",
 			"loginRequired": "Video ini memerlukan akun yang sudah masuk.",
+			"mediaUrlRefused": "Situs menolak tautan media setelah membaca halaman, yang biasanya berarti tautan sudah kedaluwarsa atau ekstraktor sudah usang. Coba lagi untuk mengambil tautan baru; jika terus gagal, perbarui yt-dlp di Pengaturan.",
 			"missingDependency": "Creelbox tidak dapat menemukan FFmpeg atau FFprobe. Jalankan penyiapan lagi atau tentukan lokasi FFmpeg, lalu coba unduh lagi.",
 			"network": "Kesalahan jaringan. Periksa koneksi Anda dan coba lagi.",
 			"noSubtitles": "Video ini tidak memiliki subtitle dalam bahasa yang diminta.",
@@ -99,6 +92,21 @@
 			"proxyTitle": "Jelajahi tidak dapat terhubung melalui proxy Anda",
 			"retry": "Mencoba kembali"
 		},
+		"home": {
+			"body": "Jelajahi bebas iklan di dalam Creelbox. Klik kanan video, daftar putar, atau Shorts mana pun untuk mengunduhnya dengan profil aktif Anda.",
+			"dial": {
+				"archive": "Film, konser, dan ceramah",
+				"bandcamp": "Album penuh dan FLAC",
+				"dailymotion": "Stream siaran HD",
+				"reddit": "Video dengan audionya tergabung",
+				"soundcloud": "Set, mix, dan lossless",
+				"twitch": "Siaran lampau dan klip",
+				"vimeo": "4K ProRes dan sinema",
+				"youtube": "Video, Shorts, dan mix"
+			},
+			"titleAccent": "2.000+ situs yang didukung",
+			"titleLead": "Jelajahi"
+		},
 		"linkCallout": {
 			"body": "Klik kanan tautan video, playlist, atau kanal mana pun di halaman untuk mengunduhnya dengan profil aktif, memilih profil lain, atau membuka Unduhan Interaktif.",
 			"title": "Klik kanan tautan untuk mengunduhnya"
@@ -112,6 +120,7 @@
 				"uploads": "Unduh unggahan di latar belakang",
 				"watchLater": "Unduh Tonton nanti di latar belakang"
 			},
+			"chooseFromList": "Pilih yang akan diunduh…",
 			"copyLink": "Salin tautan",
 			"downloadFirst": "Unduh {{count}} pertama",
 			"downloadThisVideo": "Unduh video ini · {{profileName}}",
@@ -143,7 +152,6 @@
 			"useExplore": "Pakai login Jelajahi"
 		},
 		"settings": {
-			"description": "Jelajahi YouTube atau situs lain di dalam Creelbox, dan masuk untuk video yang memerlukan akun.",
 			"idleUnload": "Kosongkan memori saat ditinggal",
 			"idleUnloadDescription": "Setelah 5 menit di tab lain, menutup halaman beranda atau penelusuran YouTube. Saat kembali, halaman dimuat ulang, yang memakan waktu beberapa detik.",
 			"searchEngine": "Mesin pencari",
@@ -154,14 +162,33 @@
 			"signOutConfirm": "Keluar",
 			"signOutConfirmBody": "Ini menghapus login dan data penjelajahan Anda di Jelajahi, di semua situs. Unduhan yang memerlukan akun akan gagal sampai Anda masuk lagi.",
 			"signOutConfirmTitle": "Keluar dari Jelajahi?",
-			"signOutDescription": "Menghapus login dan data penjelajahan Anda di Jelajahi, di semua situs.",
-			"title": "Jelajahi"
+			"signOutDescription": "Menghapus login dan data penjelajahan Anda di Jelajahi, di semua situs."
+		},
+		"sniffer": {
+			"activeProfile": "Profil aktif",
+			"detected_other": "{{count}} terdeteksi",
+			"empty": "Tidak ada yang dapat diputar di halaman ini.",
+			"failed": "Tidak dapat membaca halaman ini.",
+			"found_other": "{{count}} stream yang dapat diputar di halaman ini",
+			"open": "Stream di halaman ini",
+			"pickSome": "Pilih stream di atas",
+			"pullOne": "Unduh {{title}}",
+			"pullSelected_other": "Unduh {{count}} yang dipilih",
+			"reading": "Membaca halaman…",
+			"title": "Terdeteksi di halaman"
 		},
 		"tabLabel": "Jelajahi",
+		"tabs": {
+			"aria": "Halaman terbuka",
+			"close": "Tutup halaman ini",
+			"open": "Halaman baru",
+			"untitled": "Halaman baru"
+		},
 		"toolbar": {
 			"adBlock": {
 				"accountNote": "YouTube mungkin menolak pemblokir iklan untuk akun yang sudah masuk.",
 				"aria": "Pemblokir iklan",
+				"blocked_other": "{{count}} permintaan diblokir di halaman ini",
 				"off": "Pemblokir iklan: nonaktif — klik untuk mengaktifkan",
 				"on": "Pemblokir iklan: aktif — klik untuk menonaktifkan",
 				"starting": "Pemblokir iklan: memulai — klik untuk menonaktifkan",
@@ -170,20 +197,33 @@
 			"addressAria": "Alamat",
 			"addressPlaceholder": "Cari di {{engine}} atau buka situs apa pun (Vimeo, Instagram…)",
 			"aria": "Kontrol peramban Jelajahi",
+			"autoDownload": {
+				"aria": "Unduh otomatis tautan yang disalin",
+				"hint": "Unduh otomatis tautan yang disalin dengan {{profileName}}"
+			},
 			"back": "Kembali",
 			"compactLayout": "Tata letak ringkas",
 			"download": "Unduh",
 			"downloadWithProfile": "Unduh · {{profileName}}",
+			"focus": "Fokus sinema",
+			"focusExit": "Keluar dari fokus sinema",
 			"forward": "Maju",
 			"fullLayout": "Tampilkan tata letak penuh",
 			"grabUnavailable": "Buka video, playlist, atau kanal untuk mengunduhnya",
-			"home": "Beranda YouTube",
+			"home": "Beranda Jelajahi",
 			"interactiveHint": "Unduhan Interaktif: pilih format, subtitle, dan lainnya…",
+			"mute": "Bisukan halaman ini",
 			"refusedHint": "Jelajahi tidak dapat membuka alamat itu.",
 			"reload": "Muat ulang",
+			"scheme": {
+				"insecure": "Tidak terenkripsi",
+				"none": "Belum ada halaman yang dimuat",
+				"secure": "Koneksi terenkripsi"
+			},
 			"searchTooLong": "Pencarian itu terlalu panjang.",
 			"thisVideo": "Video ini",
 			"thisVideoHint": "Unduh hanya video ini dengan {{profileName}}",
+			"unmute": "Bunyikan halaman ini",
 			"zoom": {
 				"hint": "Zoom halaman: {{percent}}%",
 				"in": "Perbesar",
@@ -253,6 +293,7 @@
 		"exploreSignOutFailed": "Tidak dapat keluar dari Jelajahi. Coba lagi.",
 		"filenameFolderTooDeep": "Folder ini terlalu dalam untuk sistem Anda. Unduhan mungkin tetap gagal — pilih folder yang lebih pendek.",
 		"filenameTemplateCannotFit": "Nama video ini tidak muat di setiap bagian templat Anda, jadi nama bawaan digunakan.",
+		"folderPickerFailed": "Tidak dapat membuka pemilih folder.",
 		"folderSelectFailed": "Tidak dapat membuka pemilih folder.",
 		"hotkey": {
 			"alreadyQueued": "Sudah ada di antrean — tidak ada salinan ditambahkan",
@@ -344,6 +385,7 @@
 		}
 	},
 	"queue": {
+		"addUrl": "Tambah URL",
 		"artifact": {
 			"companion": "Pendamping",
 			"description": "Keterangan",
@@ -386,19 +428,69 @@
 		},
 		"clearTitle": "Hapus unduhan yang sudah selesai",
 		"empty": "Unduhan yang antri akan muncul di sini",
+		"emptyDescription": "Unduhan yang Anda mulai dari kotak URL, dari Jelajahi, atau dengan pintasan global masuk ke sini.",
 		"filterAll": "Semua",
 		"filtersLabel": "Filter status antrian",
+		"find": {
+			"allSites": "Semua situs",
+			"clear": "Bersihkan",
+			"media": {
+				"all": "Semua jenis",
+				"audio": "Hanya audio",
+				"subtitles": "Subtitle",
+				"video": "Video"
+			},
+			"mediaLabel": "Saring menurut yang disimpan",
+			"noMatches": "Tidak ada unduhan yang cocok dengan filter Anda",
+			"noMatchesDescription": "Coba bersihkan pencarian atau beralih kembali ke Semua.",
+			"placeholder": "Cari judul, URL, format…",
+			"reset": "Atur ulang filter",
+			"siteLabel": "Saring menurut situs"
+		},
 		"globalActionsLabel": "Semua item",
-		"header": "Unduhan",
+		"inspector": {
+			"added": "Ditambahkan",
+			"copied": "Disalin",
+			"copyLink": "Salin tautan",
+			"copyLogs": "Salin log diagnostik",
+			"details": "Detail",
+			"emptyDescription": "Pilih baris untuk melihat asalnya, apa yang disimpan, dan file mana yang dibuat.",
+			"emptyTitle": "Tidak ada yang dipilih",
+			"errorTitle": "Tidak dapat menyelesaikan transfer",
+			"files": "File ({{count}})",
+			"finished": "Selesai",
+			"format": "Format",
+			"inspectLogs": "Periksa log",
+			"label": "Detail unduhan",
+			"logs": "Log",
+			"missing": "Hilang",
+			"noFiles": "Belum ada file.",
+			"noLogs": "Belum ada apa pun. Log mencakup sesi yang sedang berjalan; log tidak disimpan setelah aplikasi dimulai ulang.",
+			"notSet": "Belum diatur",
+			"off": "Nonaktif",
+			"openFolder": "Buka",
+			"progress": "Kemajuan",
+			"remove": "Hapus",
+			"retryNow": "Coba lagi sekarang",
+			"savingTo": "Menyimpan ke",
+			"source": "Sumber",
+			"sponsorBlock": "SponsorBlock",
+			"state": "Status",
+			"subtitles": "Subtitle",
+			"unknown": "Tidak diketahui"
+		},
+		"inspectorToggle": "Tampilkan atau sembunyikan panel detail",
 		"item": {
 			"audioKept": "Suara tidak dihapus",
 			"audioKeptSubtitlesFailed": "Suara tidak dihapus · beberapa subtitle gagal",
 			"cancel": "Membatalkan",
 			"defaultError": "Pengunduhan gagal",
 			"openDestinationFolder": "Buka folder tujuan",
+			"openDestinationFolderShort": "Tampilkan",
 			"pause": "Berhenti sebentar",
 			"pendingOnly": "Hanya menunggu keputusan",
 			"pullNow": "Tarik sekarang — lewati antrian",
+			"pullNowShort": "Prioritaskan",
 			"qualityLimited": "Dibatasi ke {{height}}p",
 			"qualityLimitedSubtitlesFailed": "Dibatasi ke {{height}}p · beberapa subtitle gagal",
 			"remove": "Menghapus",
@@ -418,7 +510,8 @@
 			"statusRunning": "Mengunduh",
 			"subtitleLanguagesMissing": "Tidak ada subtitle dalam bahasa: {{languages}}",
 			"waitingForSite": "Menunggu {{site}} hingga {{time}}",
-			"waitingHint": "{{site}} membatasi permintaan dari koneksi ini. Creelbox mengambil detail tautan ini setelah {{time}}, agar batasnya bisa hilang."
+			"waitingHint": "{{site}} membatasi permintaan dari koneksi ini. Creelbox mengambil detail tautan ini setelah {{time}}, agar batasnya bisa hilang.",
+			"waitingHintDownload": "{{site}} membatasi kecepatan koneksi ini. Creelbox tidak memulai unduhan dari {{site}} sebelum {{time}}, agar batasnya dapat pulih."
 		},
 		"listOffer": {
 			"dismiss": "Tutup",
@@ -440,15 +533,53 @@
 			},
 			"hint": "Menambahkan daftar sebagai barisnya sendiri. Video ini tidak disertakan."
 		},
+		"pauseAll": "Jeda Semua",
 		"pauseAllTitle": "Jeda setiap pengunduhan aktif dan hentikan pengunduhan baru",
 		"pausedBanner": "Antrean dijeda — item yang menunggu tidak akan dimulai sampai Anda melanjutkannya",
+		"quickAdd": {
+			"cancel": "Batal",
+			"confirm": "Tambahkan ke antrean",
+			"description": "Mengunduhnya dengan profil yang berlaku. Layar URL adalah tempat unduhan diatur secara lengkap.",
+			"placeholder": "https://www.youtube.com/watch?v=…",
+			"profileLabel": "Diunduh dengan",
+			"title": "Tambahkan tautan ke antrean",
+			"urlLabel": "Tautan"
+		},
+		"resumeAll": "Lanjutkan Semua",
 		"resumeAllTitle": "Lanjutkan unduhan yang dijeda dan biarkan antrean terus berjalan",
 		"resumeQueueAction": "Lanjutkan antrean",
-		"selectedActionsLabel": "Item yang dipilih",
-		"selectionSummary": "{{selected}} dipilih · {{total}} total",
+		"retryFailed_other": "Coba Lagi yang Gagal ({{count}})",
+		"select": {
+			"all": "Pilih semua unduhan yang ditampilkan",
+			"clear": "Bersihkan",
+			"count_other": "{{count}} dipilih",
+			"row": "Pilih {{title}}"
+		},
+		"sort": {
+			"addedDesc": "Terbaru dulu",
+			"label": "Urutkan antrean",
+			"progressDesc": "Kemajuan",
+			"sizeDesc": "Ukuran terbesar",
+			"statusAsc": "Status",
+			"titleAsc": "Judul A–Z"
+		},
+		"statusGroup": {
+			"active": "Aktif",
+			"all": "Semua",
+			"done": "Selesai",
+			"error": "Kesalahan",
+			"paused": "Dijeda"
+		},
+		"statusStrip": {
+			"build": "Creelbox {{version}}",
+			"profile": "Profil: {{name}}",
+			"switchProfile": "Ubah profil yang berlaku: {{name}}"
+		},
+		"summaryBar": "{{active}} aktif • {{paused}} dijeda • {{done}} selesai • {{error}} kesalahan",
 		"tabLabel": "Unduhan",
 		"tabTip": "Unduhan langsung ada di tab Unduhan sekarang — buka kapan saja untuk melacak kemajuan.",
 		"table": {
+			"actions": "Tindakan",
 			"added": "Ditambahkan",
 			"artifacts": "Artefak",
 			"columnDropped": "Kolom {{column}} dilepas.",
@@ -471,6 +602,12 @@
 			"sortBy": "Urutkan berdasarkan {{label}}",
 			"status": "Status",
 			"title": "Judul"
+		},
+		"totalCount_other": "{{count}} total",
+		"view": {
+			"cards": "Tampilkan sebagai kartu",
+			"label": "Cara unduhan ditampilkan",
+			"table": "Tampilkan sebagai tabel"
 		}
 	},
 	"releaseNotes": {
@@ -502,6 +639,10 @@
 			"downloadFailed": {
 				"body": "Periksa koneksi internet Anda, lalu coba lagi.",
 				"title": "Tidak dapat mengunduh yang dibutuhkan Creelbox"
+			},
+			"downloadStalled": {
+				"body": "Koneksi Anda ke server unduhan terlalu lambat atau terus terputus. Coba lagi.",
+				"title": "Unduhan berhenti bergerak"
 			},
 			"extractFailed": {
 				"body": "Coba lagi untuk mengunduhnya ulang.",
@@ -557,7 +698,6 @@
 		"title": "Penyiapan membutuhkan bantuan Anda"
 	},
 	"selectionOrder": {
-		"editorTitle": "Cara profil ini memilih",
 		"rank": {
 			"aacFileType": {
 				"label": "Audio AAC",
@@ -657,6 +797,126 @@
 		"whyLabel": "Mengapa ini?",
 		"whyTitle": "Mengapa profil memilih ini"
 	},
+	"settings": {
+		"appearance": {
+			"aboutDesc": "Versi dan lisensi, berbagi, dan melaporkan masalah.",
+			"language": "Bahasa",
+			"languageDesc": "Creelbox mendukung lima puluh bahasa.",
+			"theme": "Tema",
+			"themeCycleSub": "Tombol rel memutar pengaturan yang sama",
+			"themeDarkSub": "Tinta gelap Creelbox",
+			"themeDesc": "Ikuti sistem, atau pilih terang atau gelap. Tombol rel memutar pengaturan yang sama.",
+			"themeLightSub": "Mint & putih bersih",
+			"themeSystemSub": "Ikuti tampilan OS",
+			"zoom": "Ukuran antarmuka",
+			"zoomDesc": "Mengubah skala semua layar."
+		},
+		"autoSaved": "Disimpan otomatis",
+		"behavior": {
+			"reportsFootnote": "Menggabungkan log dan detail aplikasi Anda ke dalam satu file di folder Unduhan, siap dilampirkan ke issue GitHub. Nama folder pengguna Anda dihapus; tautan dan judul video tetap ada."
+		},
+		"files": {
+			"resetDefault": "Atur ulang ke bawaan"
+		},
+		"groups": {
+			"about": "Tentang Creelbox",
+			"appearance": "Tampilan",
+			"atOnce": "Secara bersamaan",
+			"connection": "Koneksi",
+			"cookies": "Cookie",
+			"explore": "Jelajahi",
+			"failures": "Saat terjadi masalah",
+			"files": "Nama dan folder",
+			"media": "Preferensi media",
+			"pacing": "Tempo",
+			"playlists": "Daftar putar",
+			"shortcut": "Pintasan",
+			"speed": "Kecepatan",
+			"whileRunning": "Saat berjalan"
+		},
+		"nav": {
+			"about": "Tentang",
+			"appearance": "Tampilan",
+			"behavior": "Perilaku",
+			"cookies": "Cookie",
+			"downloads": "Unduhan",
+			"explore": "Jelajahi",
+			"files": "File dan folder",
+			"heading": "Pengaturan",
+			"label": "Bagian pengaturan",
+			"network": "Jaringan",
+			"playlists": "Daftar putar",
+			"profiles": "Profil"
+		},
+		"navGroup": {
+			"browser": "Peramban & Autentikasi",
+			"engine": "Mesin & Jaringan",
+			"general": "Umum",
+			"system": "Sistem"
+		},
+		"navPill": {
+			"all": "Semua",
+			"hidden": "Tersembunyi",
+			"off": "Nonaktif"
+		},
+		"network": {
+			"pacingValuesSub": "Nilai dalam detik"
+		},
+		"savedFlash": "Tersimpan ✓",
+		"search": {
+			"clear": "Bersihkan",
+			"empty": "Tidak ada pengaturan yang cocok dengan “{{query}}”.",
+			"placeholder": "Cari pengaturan… (Ctrl+F)",
+			"resultsCount_other": "Cocok dengan {{count}} bagian — edit langsung di bawah.",
+			"resultsHeading": "Hasil pencarian untuk “{{query}}”"
+		},
+		"sections": {
+			"about": {
+				"lede": "Tentang aplikasi ini, dan cara menghubungi kami jika ada sesuatu.",
+				"title": "Tentang"
+			},
+			"appearance": {
+				"lede": "Bagaimana tampilan jendela dan bahasa apa yang digunakan.",
+				"title": "Tampilan"
+			},
+			"behavior": {
+				"lede": "Apa yang dilakukan aplikasi saat berjalan, dan apa yang ditinggalkannya.",
+				"title": "Perilaku"
+			},
+			"cookies": {
+				"lede": "Bagaimana Creelbox membuktikan kepada situs bahwa Anda sudah masuk.",
+				"title": "Cookie"
+			},
+			"downloads": {
+				"lede": "Berapa banyak yang berjalan bersamaan, dan apa yang terjadi jika ada yang gagal.",
+				"title": "Unduhan"
+			},
+			"explore": {
+				"lede": "Peramban bawaan di dalam Creelbox, dan sesi masuk yang disimpannya.",
+				"title": "Jelajahi"
+			},
+			"files": {
+				"lede": "Nama unduhan yang selesai dan tempat penyimpanannya.",
+				"title": "File dan folder"
+			},
+			"network": {
+				"lede": "Bagaimana permintaan keluar dari perangkat ini, dan seberapa cepat pengirimannya.",
+				"title": "Jaringan"
+			},
+			"playlists": {
+				"lede": "Seberapa banyak daftar panjang yang diperiksa Creelbox sebelum Anda memilih.",
+				"title": "Daftar putar"
+			},
+			"profiles": {
+				"lede": "Trek dan gambar mana yang lebih dulu diambil Creelbox.",
+				"title": "Profil"
+			}
+		},
+		"stepper": {
+			"decrease": "Kurangi: {{label}}",
+			"increase": "Tambah: {{label}}"
+		}
+	},
 	"share": {
 		"copied": "Disalin!",
 		"copyLink": "Salin tautan",
@@ -718,6 +978,7 @@
 		"remintingToken": "Menyiapkan ulang unduhan YouTube…",
 		"retryingSponsorBlock": "SponsorBlock tidak tersedia, coba lagi ({{attempt}}/{{total}})…",
 		"retryingTransfer": "Koneksi macet, mencoba lagi ({{attempt}}/{{total}})…",
+		"retryingWithoutSignIn": "Mencoba lagi tanpa sesi masuk Jelajahi Anda…",
 		"signingInWithExplore": "Masuk dengan akun Jelajahi Anda…",
 		"sleepingBetweenRequests": "Menunggu {{seconds}} untuk menghindari batas kecepatan…",
 		"startingYtdlp": "Memulai mesin pengunduh…",
@@ -751,12 +1012,17 @@
 		"tooltip": "Creelbox"
 	},
 	"update": {
+		"availablePill": "v{{version}} siap",
+		"checkFailed": "Tidak dapat memeriksa pembaruan",
+		"checkForUpdates": "Periksa pembaruan",
+		"checking": "Memeriksa…",
 		"copied": "Perintah disalin ke clipboard",
 		"copy": "Salin perintah ke clipboard",
 		"dismiss": "Tutup spanduk pembaruan",
 		"download": "Unduh ↗",
 		"downloadDmg": "Unduh DMG ↗",
 		"downloading": "Mengunduh…",
+		"downloadingPercent": "Mengunduh {{percent}}%",
 		"install": "Instal & Mulai Ulang",
 		"installFailed": "Pembaruan gagal",
 		"message": {
@@ -768,6 +1034,7 @@
 		},
 		"retry": "Mencoba kembali",
 		"runAndRestart": "Jalankan & Mulai Ulang",
+		"upToDate": "Sudah terbaru",
 		"upgrading": "Memperbarui…"
 	},
 	"videoCard": {
@@ -775,25 +1042,39 @@
 		"titlePlaceholder": "Memuat…"
 	},
 	"videoCodec": {
-		"auto": "Otomatis",
-		"description": "Codec mana yang diambil lebih dulu di antara stream dengan tinggi yang sama. Otomatis mempertahankan urutan bawaan yt-dlp, yang mengutamakan AV1, yang terkecil; H.264 diputar di TV dan ponsel lama.",
+		"auto": "Otomatis (AV1 dulu)",
+		"description": "Codec mana yang diambil lebih dulu di antara stream dengan tinggi yang sama. Otomatis mempertahankan urutan Creelbox: AV1 lebih dulu, file terkecil, lalu VP9; H.264 dapat diputar di TV dan ponsel lama.",
 		"h264": "H.264 dulu",
 		"label": "Codec video",
 		"smartTv": "TV Pintar selalu memakai H.264.",
 		"vp9": "VP9 dulu"
 	},
 	"wizard": {
+		"blueprint": {
+			"batchFootnote": "Setiap video memilih tingkatan yang Anda pilih secara independen",
+			"collagePill": "{{selected}} / {{total}} video",
+			"downloadNow": "Unduh Sekarang",
+			"items": "Item",
+			"itemsCount": "{{selected}} dari {{total}} video",
+			"loadedCount": "Daftar putar ({{count}} dimuat)",
+			"mixedProfiles": "Profil campuran ({{count}})",
+			"none": "Tidak ada",
+			"noneSelected": "Tidak ada yang dipilih",
+			"off": "Nonaktif",
+			"perItem": "Per item",
+			"perProfileFolders": "Folder tiap profil",
+			"pillWithSize": "Rancangan · {{size}}",
+			"probedReady": "Sudah diperiksa & siap",
+			"queueNowCount_other": "Antrekan {{count}} Item Sekarang",
+			"sbChapters": "Bab",
+			"sbRemove": "Hapus",
+			"sbWithCount": "{{mode}} ({{count}})",
+			"singleFootnote": "Menggunakan format dan opsi penyimpanan pilihan Anda",
+			"singleItem": "1 video",
+			"singleTag": "Tunggal",
+			"trigger": "Rancangan"
+		},
 		"bulk": {
-			"acceptedCount": "Siap",
-			"description": "Tempelkan URL video, daftar putar, saluran, penelusuran, atau audio. Creelbox akan membersihkan duplikat sebelum mengantri.",
-			"emptyPreview": "Tempelkan satu atau lebih URL untuk melihat pratinjau kumpulan.",
-			"ignoredCount": "Diabaikan",
-			"needsAtLeastOne": "Tambahkan setidaknya satu URL yang didukung untuk melanjutkan.",
-			"reject": {
-				"duplicate": "Duplikat"
-			},
-			"textareaLabel": "Daftar URL",
-			"textareaPlaceholder": "https://contoh.id/video-1\nhttps://contoh.id/video-2\nhttps://contoh.id/video-3",
 			"title": "URL massal"
 		},
 		"confirm": {
@@ -811,13 +1092,11 @@
 			"labelSize": "Ukuran",
 			"labelSubtitles": "Subtitle",
 			"labelVideo": "Video",
-			"landIn": "File Anda akan masuk",
 			"landInMultiProfile_other": "Akan masuk ke {{count}} tujuan di bawah",
 			"nothingToDownload": "Profil Hanya subtitle aktif, tetapi tidak ada bahasa subtitle yang dipilih — tidak ada yang akan diunduh.",
 			"profileBreakdownCount_other": "item {{count}}",
 			"profileBreakdownHeading": "Profil dalam batch ini",
-			"pullIt": "Tarik! ↓",
-			"pullItTooltip": "Melewati antrean — dimulai sekarang, berjalan bersama unduhan aktif lainnya",
+			"queueCountButton_other": "Antrekan {{count}} Item",
 			"readyHeadline": "Siap untuk menariknya!",
 			"sizeUnknown": "Tidak dikenal",
 			"subtitleEmbedAudioOnly": "Penyematan subtitle diubah menjadi sidecar — trek audio tidak mendukung aliran subtitle yang disematkan.",
@@ -835,11 +1114,16 @@
 			"music": "Musik",
 			"pictures": "Gambar",
 			"subfolder": {
+				"hint": "Menjaga daftar putar dan batch tetap tertata rapi",
 				"invalid": "Nama folder memiliki karakter yang tidak valid",
 				"placeholder": "mis. kuliah",
 				"toggle": "Simpan di dalam subfolder"
 			},
 			"videos": "Film"
+		},
+		"footer": {
+			"skipToSave": "Lewati ke Simpan & Antrekan",
+			"stepProgress": "Langkah {{current}} dari {{total}}"
 		},
 		"formats": {
 			"audio": "Audio",
@@ -854,6 +1138,10 @@
 				"enableRetryCta": "Aktifkan cookie dan coba lagi",
 				"heading": "Penyelidikan terbatas",
 				"retryCta": "Mencoba kembali"
+			},
+			"codecFilter": {
+				"all": "Semua",
+				"label": "Tampilkan satu codec"
 			},
 			"convert": {
 				"bitrate": "Kecepatan bit",
@@ -1000,16 +1288,29 @@
 			"resolutionUnknown": "Resolusi tidak diketahui",
 			"savesAs": {
 				"label": "Simpan sebagai",
-				"reset": "WebM tidak mendukung {{codec}}, jadi jenis file kembali ke Otomatis.",
-				"value": "Disimpan sebagai .{{ext}}"
+				"reset": "WebM tidak mendukung {{codec}}, jadi jenis file kembali ke Otomatis."
 			},
 			"sizeUnknown": "Ukuran tidak diketahui",
-			"skipToConfirm": "Lewati untuk mengonfirmasi",
-			"skipToConfirmTooltip": "Menggunakan preferensi tersimpan Anda untuk semua langkah selanjutnya. Untuk mengubah pengaturan, lanjutkan langkah demi langkah — pilihan Anda akan disimpan untuk waktu berikutnya.",
 			"sniffing": "Menemukan format terbaik untuk Anda…",
+			"table": {
+				"bitrate": "Bitrate",
+				"choose": "Pilih stream",
+				"codec": "Codec",
+				"details": "Detail",
+				"fps": "FPS",
+				"notes": "Catatan",
+				"quality": "Kualitas",
+				"range": "Rentang",
+				"resolution": "Resolusi",
+				"size": "Ukuran"
+			},
 			"total": "Total",
 			"video": "Video",
 			"withAudio": "dengan audio"
+		},
+		"header": {
+			"backToExplore": "Jelajahi",
+			"backToUrlDeck": "Dek URL"
 		},
 		"listPrompt": {
 			"backgroundHint": "Dengan {{profileName}}. Jika berisi lebih dari {{count}} video, Unduhan akan bertanya berapa banyak.",
@@ -1045,6 +1346,10 @@
 			"videoLabel": "Hanya video ini",
 			"videoPickHint": "Atur hanya video yang Anda buka. Daftar tidak dimuat.",
 			"withProfile": "Dengan {{profileName}}"
+		},
+		"options": {
+			"outputTitle": "Opsi Keluaran & Metadata",
+			"sponsorBlockTitle": "Penyaringan SponsorBlock"
 		},
 		"output": {
 			"embedChapters": {
@@ -1126,8 +1431,8 @@
 			"durationUnknown": "hidup",
 			"heading": "Item daftar putar",
 			"headingGeneric": "Video untuk diunduh",
-			"itemCountAudio_other": "trek {{count}}",
-			"itemCountBulk_other": "URL {{count}}",
+			"inlineBatchDefault": "Bawaan batch",
+			"inlineProfilesToggle": "Profil per item sebaris",
 			"itemCount_other": "video {{count}}",
 			"loadingItems": "Mengambil daftar putar…",
 			"loadingItemsGeneric": "Mengambil video…",
@@ -1144,15 +1449,22 @@
 			"probeLimitAlertTitle": "Pemindaian daftar putar dibatasi",
 			"probeLimitAlertTitleGeneric": "Pemindaian dibatasi",
 			"rangeApply": "Terapkan rentang",
+			"rangeApplyShort": "Terapkan",
 			"rangeFrom": "Dari",
 			"rangeTo": "Ke",
 			"removeFromListCount_other": "Hapus {{count}} dari daftar",
 			"removedCount_other": "{{count}} dihapus",
 			"restore": "Pulihkan",
+			"rowSelectionTip": "Tips: Klik baris mana pun untuk memilih atau membatalkan pilihan",
+			"searchClear": "Bersihkan pencarian",
+			"searchEmptyDesc": "Coba kata kunci lain atau bersihkan filter untuk menampilkan semua item yang dimuat.",
+			"searchEmptyTitle": "Tidak ada item yang cocok",
+			"searchPlaceholder": "Saring trek daftar putar berdasarkan lagu, artis, atau URL…",
 			"selectAll": "Pilih semua",
 			"selectNone": "Pilih tidak ada",
-			"selectedCount_other": "{{count}} dipilih",
+			"selectedTotalTag": "{{selected}} dari {{total}} dipilih",
 			"sortApi": "Urutan daftar putar",
+			"sortDurationAsc": "Terpendek",
 			"sortFetchingDates": "Mengambil tanggal unggah…",
 			"sortLabel": "Urutkan",
 			"sortUploadAsc": "Terlama dulu",
@@ -1170,6 +1482,7 @@
 		"playlistPresets": {
 			"heading": "Pilih kualitas untuk batch tersebut",
 			"itemCount_other": "item {{count}}",
+			"selectedCount": "{{count}} dipilih",
 			"subhead": "Setiap video menyelesaikan tingkatan yang dipilih secara independen — daftar putar yang heterogen berfungsi tanpa kejutan."
 		},
 		"playlistProfiles": {
@@ -1189,7 +1502,6 @@
 			"action": {
 				"changeGlobalShort": "Ubah global",
 				"chooseFolder": "Pilih folder tujuan",
-				"chooseIcon": "Pilih ikon profil",
 				"removeLanguage": "Hapus {{code}}",
 				"reset": "Setel ulang profil",
 				"resetDisabledHint": "Profil ini sudah menggunakan pengaturan bawaan",
@@ -1229,6 +1541,7 @@
 			},
 			"dialogDescription": "Satu pengaturan yang dapat dipakai ulang untuk Unduh Cepat, URL Massal, dan playlist.",
 			"dialogTitle": "Profil unduhan",
+			"dialogTitleNamed": "Edit profil — {{profileName}}",
 			"error": {
 				"changeGlobalDestination": "Tidak dapat mengubah tujuan global.",
 				"folderPicker": "Tidak dapat membuka pemilih folder. Masukkan jalur secara manual.",
@@ -1241,10 +1554,11 @@
 				"goal": "Optimalkan untuk",
 				"icon": "Ikon profil",
 				"languages": "Bahasa",
-				"name": "Nama profil",
 				"nameAndIcon": "Nama dan ikon profil",
 				"nativeAudio": "Audio asli",
 				"overridePath": "Jalur penggantian profil",
+				"pinToUrl": "Sematkan ke profil cepat URL",
+				"pinToUrlHint": "Tampilkan di bilah sakelar 1-klik pada layar URL (maks {{count}})",
 				"quality": "Kualitas",
 				"resolution": "Resolusi",
 				"source": "Sumber",
@@ -1264,6 +1578,7 @@
 					"tag": "MP4 · H.264"
 				}
 			},
+			"howProfilePicks": "Cara profil ini memilih",
 			"icon": {
 				"archive": "Arsip",
 				"audio": "Audio",
@@ -1276,6 +1591,7 @@
 				"podcast": "Podcast",
 				"video": "Video"
 			},
+			"iconSelected": "Ikon: {{label}}",
 			"mediaMode": {
 				"audioOnly": {
 					"description": "Musik atau podcast"
@@ -1301,13 +1617,13 @@
 				"subtitlesOnly": "Profil ini hanya mengantrekan berkas subtitel. Video, audio, SponsorBlock, dan konversi media dilewati."
 			},
 			"panel": {
-				"advanced": {
-					"description": "Profil mewarisi tujuan global kecuali Anda mengatur penggantian profil.",
-					"title": "Opsi lanjutan"
-				},
 				"downloadType": {
 					"description": "Pilih cara utama Anda ingin mengunduh.",
 					"title": "Jenis unduhan"
+				},
+				"extras": {
+					"description": "File tambahan yang ditulis profil ini, dan bagian yang dilewatinya.",
+					"title": "Tambahan"
 				},
 				"identity": {
 					"description": "Nama dan ikon yang tampil di Unduh Cepat, URL Massal, dan daftar profil.",
@@ -1316,6 +1632,10 @@
 				"output": {
 					"enabledCount_other": "{{count}} aktif",
 					"title": "Opsi keluaran"
+				},
+				"saving": {
+					"description": "Tempat profil ini menyimpan, dan nama yang diambil tiap file.",
+					"title": "Lokasi penyimpanan"
 				},
 				"sponsorBlock": {
 					"title": "SponsorBlock"
@@ -1340,6 +1660,17 @@
 				"manualAndAuto": "Manual dan otomatis",
 				"manualFirst": "Manual dulu, lalu otomatis",
 				"manualOnly": "Hanya manual"
+			},
+			"tabBadge": {
+				"audio": "Audio",
+				"best": "Terbaik",
+				"subtitles": "Sub"
+			},
+			"tabs": {
+				"basics": "Dasar & Media",
+				"extras": "Tambahan & SB",
+				"save": "Lokasi penyimpanan",
+				"subtitles": "Subtitle"
 			}
 		},
 		"profileSwitchRow": {
@@ -1353,10 +1684,6 @@
 				"saveTo": "folder",
 				"sponsorBlock": "SponsorBlock",
 				"subtitles": "subtitle"
-			},
-			"callout": {
-				"body": "Subtitle, SponsorBlock, tambahan seperti gambar kecil, folder, dan nama file dulu merupakan langkah terpisah. Klik baris untuk mengubahnya.",
-				"title": "Semua pengaturan lainnya kini ada di halaman ini"
 			},
 			"changeFormat": "Ubah format",
 			"changed": "Diubah dari {{profile}}: {{areas}}. Hanya berlaku untuk unduhan ini.",
@@ -1374,7 +1701,6 @@
 				"sponsorBlock": "SponsorBlock",
 				"subtitles": "Subtitle"
 			},
-			"rowsHeading": "Lainnya",
 			"save": {
 				"action": "Simpan profil",
 				"description": "Menyimpan pengaturan ini sebagai profil yang bisa Anda pilih lain kali. Profil Unduh Cepat Anda tidak berubah.",
@@ -1427,17 +1753,21 @@
 		"steps": {
 			"confirm": "Mengonfirmasi",
 			"folder": "Menyimpan",
+			"formatAndQuality": "Format & Kualitas",
 			"formats": "Format",
+			"options": "SponsorBlock & Keluaran",
 			"output": "Keluaran",
 			"playlistItems": "Daftar putar",
 			"playlistItemsGeneric": "Video",
 			"playlistPresets": "Kualitas",
 			"playlistProfiles": "Profil",
 			"review": "Tinjau",
+			"saveAndQueue": "Simpan & Antrekan",
 			"sponsorblock": "SponsorBlock",
 			"subtitles": "Subtitle",
 			"url": "URL"
 		},
+		"stepsNav": "Langkah unduhan",
 		"subtitles": {
 			"autoAssNote": "Teks otomatis akan disimpan sebagai SRT, bukan ASS — untuk video YouTube, teks tersebut dibersihkan dari duplikasi isyarat, yang belum dapat ditiru oleh konverter ASS kami.",
 			"autoBadge": "Otomatis",
@@ -1461,9 +1791,21 @@
 			"sectionAuto": "Dibuat secara otomatis",
 			"sectionManual": "Manual"
 		},
+		"summary": {
+			"estimated": "Perkiraan",
+			"extras": "Tambahan",
+			"format": "Format",
+			"label": "Apa yang akan dilakukan unduhan ini",
+			"notSet": "Belum diatur",
+			"savingTo": "Menyimpan ke",
+			"sponsorBlock": "SponsorBlock",
+			"subtitles": "Subtitle",
+			"unknownSize": "Tidak diketahui",
+			"untitled": "Belum diperiksa"
+		},
 		"tabsNavAria": "Navigasi profil unduhan",
+		"title": "Unduhan Interaktif",
 		"url": {
-			"advanced": "Canggih",
 			"autoRemoveCompleted": {
 				"description": "Menghapus unduhan dari daftar Unduhan beberapa detik setelah selesai. File tetap ada di folder Anda; unduhan yang gagal dan dibatalkan tetap ada di daftar.",
 				"label": "Hapus otomatis unduhan yang selesai"
@@ -1473,8 +1815,6 @@
 				"label": "Coba lagi unduhan yang gagal",
 				"unit": "kali"
 			},
-			"bulkButton": "URL massal",
-			"bulkTooltip": "Tambahkan dan antri beberapa URL.",
 			"clearAria": "Hapus URL",
 			"clipboard": {
 				"autofilledLink": "Tautan ditambahkan dari clipboard",
@@ -1484,10 +1824,8 @@
 				},
 				"noLink": "Tidak ada tautan di clipboard",
 				"readFailed": "Tidak dapat membaca clipboard — tempel tautan langsung ke kolom",
-				"replacedLink": "Diganti dengan tautan yang disalin",
 				"toggle": "Tonton papan klip",
-				"toggleDescription": "Isi otomatis bidang URL saat Anda menyalin tautan video.",
-				"undo": "Urungkan"
+				"toggleDescription": "Isi otomatis bidang URL saat Anda menyalin tautan video."
 			},
 			"closeToTray": {
 				"toggle": "Sembunyikan ke baki saat ditutup",
@@ -1512,7 +1850,6 @@
 				"clear": "Jernih",
 				"enabledButNoBrowser": "Pilih browser untuk menggunakan cookie",
 				"enabledButNoFile": "Pilih file untuk menggunakan cookie",
-				"exploreDescription": "Memakai login Jelajahi hanya saat unduhan membutuhkannya.",
 				"exploreDisabled": "Tab Jelajahi nonaktif, jadi unduhan tidak memakai login Jelajahi Anda. Aktifkan di bagian Jelajahi di bawah.",
 				"extensionChrome": "Dapatkan cookies.txt SECARA LOKAL (Chrome)",
 				"extensionFirefox": "cookie.txt (Firefox)",
@@ -1520,14 +1857,61 @@
 				"helpLink": "Bagaimana cara mengekspor cookie?",
 				"openExplore": "Buka Jelajahi",
 				"placeholder": "Tidak ada berkas yang dipilih",
+				"profileHelp": "Untuk peramban yang tidak tercantum, seperti Floorp, Helium, atau Falkon, pilih dasar pembuatannya (Firefox atau Chromium) lalu pilih folder profilnya. Jika folder tidak terlihat, ketik jalurnya di dialog folder.",
+				"profileHiddenLinux": "Folder profil tersembunyi: tekan Ctrl+H di dialog folder untuk menampilkannya.",
+				"profileLabel": "Folder profil (opsional)",
+				"profilePlaceholder": "Profil bawaan peramban",
 				"recommended": "Disarankan",
 				"risk": "Risiko: cookies.txt berisi setiap sesi login untuk browser tersebut — jaga kerahasiaannya.",
+				"signInStoppedWorking": "{{site}} berhenti berfungsi dengan sesi masuk Anda",
+				"signInStoppedWorkingDetail": "Unduhan dari {{site}} kini berjalan tanpa masuk akun. Masuk ke {{site}} lagi di <explore>Jelajahi</explore>, dan Creelbox akan menggunakannya.",
 				"sourceBrowser": "Peramban",
 				"sourceExplore": "Login Jelajahi",
 				"sourceFile": "Mengajukan",
 				"sourceLabel": "Sumber cookie",
 				"sourceOff": "Mati",
-				"toggleDescription": "Membantu untuk video yang bisa ditonton akun Anda sendiri, seperti video privat Anda."
+				"toggleDescription": "Membantu untuk video yang bisa ditonton akun Anda sendiri, seperti video privat Anda.",
+				"useSignInAgain": "Gunakan sesi masuk saya lagi"
+			},
+			"deck": {
+				"allProfiles": "Semua {{count}} profil & kustom",
+				"autoDownloadHint": "Tautan yang Anda salin langsung dimulai dengan {{profileName}}",
+				"autoDownloadTitle": "Unduh otomatis tautan yang disalin",
+				"batchPlaceholder": "Tempel beberapa URL (satu per baris) — Creelbox menghapus duplikat secara otomatis…",
+				"batchPull_other": "Unduh {{count}} URL",
+				"batchReady_other": "{{count}} URL siap",
+				"batchRemove": "Hapus {{url}}",
+				"batchScope": "Menerapkan profil aktif ke setiap item",
+				"clipboardDismiss": "Tutup",
+				"clipboardTitle": "Tautan di papan klip",
+				"clipboardUse": "Gunakan tautan",
+				"dedupe_other": "{{count}} duplikat dibersihkan",
+				"headingAccent": "unduh dengan rapi.",
+				"headingLead": "Tempel tautan,",
+				"modeBatch": "Tempel Massal",
+				"modeLabel": "Satu tautan atau daftar",
+				"modeSmart": "URL Pintar",
+				"output": "Keluaran",
+				"peekEntries_other": "{{count}} item",
+				"peekFailed": "Tidak dapat membaca tautan ini. Tombol di bawah tetap berfungsi.",
+				"peekLooking": "Membaca tautan…",
+				"peekPickTracks": "Pilih trek",
+				"peekSizeApprox": "~{{size}} perk.",
+				"peekWillPull": "Akan mengunduh: {{what}}",
+				"pinnedDockCount": "{{used}} / {{total}} disematkan",
+				"pinnedDockMeta": "Seret kartu ke sini untuk mengatur ulang • Klik pin pada profil mana pun di bawah",
+				"pinnedDockTitle": "Profil cepat URL — ganti 1-klik",
+				"placeholder": "Tempel URL apa saja — atau beberapa tautan (satu per baris)…",
+				"pullsClear": "Bersihkan yang selesai",
+				"pullsMore_other": "{{count}} lainnya di Unduhan",
+				"pullsOpen": "Buka Unduhan",
+				"pullsTitle": "Unduhan aktif & terbaru",
+				"quickProfiles": "Profil cepat — ganti 1-klik",
+				"ready": "YouTube & 2.000+ situs siap",
+				"smartDisabledHint": "Mode massal tetap aktif selama ada beberapa tautan di dalam kotak.",
+				"subtitle": "Tempel satu video, daftar putar, atau beberapa URL — Creelbox menyesuaikan secara otomatis.",
+				"switchProfile": "Ganti profil",
+				"title": "Dek stream URL"
 			},
 			"downloadConnections": {
 				"description": "Mempercepat unduhan besar dengan mengambil beberapa bagian video sekaligus. Nilai lebih tinggi meningkatkan kemungkinan situs membatasi Anda.",
@@ -1572,8 +1956,6 @@
 				"globalLabel": "Pintasan global",
 				"recording": "Tekan tombol…",
 				"reset": "Atur ulang ke default",
-				"sectionDescription": "Unduh tautan apa pun yang Anda salin, dari aplikasi mana pun, tanpa membuka Creelbox.",
-				"sectionTitle": "Pintasan global",
 				"test": "Uji",
 				"toggle": "Aktifkan pintasan global",
 				"toggleDescriptionDetail": "Salin tautan video di aplikasi mana pun lalu tekan pintasan: Creelbox memasukkannya ke antrean dengan profil aktif Anda, tanpa berpindah jendela. Tautan ke video dalam daftar putar mengunduh videonya."
@@ -1589,9 +1971,7 @@
 				"label": "Batas kecepatan unduh",
 				"off": "Mati"
 			},
-			"mascotBusy": "Mengunduh di latar belakang… Saya bisa melakukan banyak tugas 😎",
 			"mascotCollection": "Unduh Cepat mengantrekan item yang dimuat dengan {{profileName}}. Unduhan Interaktif memungkinkan Anda memeriksa atau memilih item terlebih dahulu.",
-			"mascotIdle": "Letakkan tautan dan biarkan Creelbox menariknya ✨",
 			"mascotSingle": "Unduh Cepat memulai satu unduhan dengan {{profileName}}. Gunakan Unduhan Interaktif untuk perubahan sekali pakai.",
 			"mascotVideoInList": "Tautan ini menyebut sebuah video dan daftar tempatnya berada: unduh videonya saja, atau daftarnya.",
 			"nativeAudioPreference": {
@@ -1629,11 +2009,9 @@
 				}
 			},
 			"openedLink": {
-				"added": "Tautan dibuka di Creelbox",
-				"replaced": "Diganti dengan tautan yang dibuka di Creelbox"
+				"added": "Tautan dibuka di Creelbox"
 			},
 			"pasteLink": "Tempel tautan",
-			"placeholder": "https://...",
 			"playlistProbeLimit": {
 				"current": "Batas saat ini: item {{count}}",
 				"custom": "Kebiasaan…",
@@ -1670,11 +2048,16 @@
 				"to": "sampai"
 			},
 			"profile": {
+				"active": "Aktif",
 				"activeLabel": "Profil aktif",
+				"activeUnpinned": "Aktif: {{profileName}} (tidak disematkan)",
 				"badgeBuiltIn": "Bawaan",
 				"badgeCustom": "Kebiasaan",
 				"badgeDisabled": "Disembunyikan",
+				"badgeGlobal": "Global",
 				"badgeModified": "Dimodifikasi",
+				"badgeOff": "Nonaktif",
+				"badgeOn": "Aktif",
 				"builtinName": {
 					"audio-only": "Hanya audio",
 					"balanced": "Seimbang 720p",
@@ -1690,7 +2073,16 @@
 					"small-file": "File kecil 480p",
 					"subtitles-only": "Hanya subtitle"
 				},
+				"capabilityOverride": "Penggantian",
+				"capabilitySponsorBlock": "SB",
+				"capabilitySubtitles": "+Sub",
 				"changeGlobalDestination": "Ubah tujuan global",
+				"chooseFolder": "Pilih folder lain…",
+				"custom": "Kustom",
+				"density": {
+					"grid": "Tampilan kisi",
+					"list": "Daftar ringkas"
+				},
 				"destinationDetail": {
 					"global": "Memakai tujuan global",
 					"globalSubfolder": "Memakai tujuan global + subfolder profil",
@@ -1701,12 +2093,26 @@
 				"destinationFallback": "Tujuan",
 				"edit": "Sunting",
 				"editActive": "Edit profil aktif",
-				"enableHint": "Profil tersembunyi tetap di sini tetapi hilang dari semua pemilih.",
+				"emptySlotHint": "Sematkan di bawah",
+				"emptySlotTitle": "Slot #{{index}}",
 				"enableToggleAria": "Tampilkan profil di pemilih: {{profileName}}",
+				"filter": {
+					"all": "Semua",
+					"audio": "Audio & sub",
+					"custom": "Kustom",
+					"hidden": "Tersembunyi",
+					"pinned": "Disematkan ke URL",
+					"video": "Video"
+				},
+				"hidden": "Tersembunyi",
+				"hiddenToggle": "Tersembunyi",
 				"lastEnabledHint": "Pertahankan setidaknya satu profil tersedia.",
+				"libraryEmpty": "Tidak ada profil yang cocok.",
+				"libraryEmptyClear": "Bersihkan pencarian dan filter",
 				"manageProfiles": "Kelola profil",
 				"menuDescription": "Ubah profil aktif untuk Unduhan Cepat, URL Massal, dan daftar putar.",
 				"menuTitle": "Ganti profil",
+				"modified": "Dimodifikasi",
 				"movableProfile": "profil yang dapat dipindahkan",
 				"moveCancelled": "Pemindahan dibatalkan. Profil {{profileName}} tetap di posisi {{position}} dari {{count}}.",
 				"moveDropped": "Profil {{profileName}} dilepas di posisi {{position}} dari {{count}}.",
@@ -1716,14 +2122,25 @@
 				"movePickedUp": "Profil {{profileName}} diangkat. Posisinya {{position}} dari {{count}}.",
 				"newProfile": "Profil baru",
 				"outputMissing": "Profil ini menyimpan ke folder yang belum diatur. Pilih folder di profil, atau kembalikan ke default.",
-				"panelDescription": "Buat, pilih, edit, atau hapus pengaturan unduhan yang dapat digunakan kembali.",
 				"panelTitle": "Unduh Profil",
+				"pinAria": "Sematkan {{profileName}} ke layar URL",
+				"pinnedFull": "Layar URL menampilkan {{count}} sekaligus. Jika menyematkan lebih banyak, profil akan menunggu slot kosong.",
+				"previewOnUrl": "Pratinjau di layar URL",
 				"remove": "Menghapus",
-				"reorderHint": "Seret profil untuk memindahkannya. Semua pemilih profil mengikuti urutan ini.",
 				"reset": "Mengatur ulang",
+				"resetOrder": "Atur ulang urutan",
 				"savesTo": "Disimpan ke",
+				"searchLabel": "Cari profil",
+				"searchPlaceholder": "Cari profil, 4K, H.264…",
+				"selected": "Dipilih",
 				"switchAria": "Ganti profil unduhan: {{profileName}}",
-				"switchTitle": "Ganti profil unduhan"
+				"switchTitle": "Ganti profil unduhan",
+				"unpinAria": "Lepas sematan {{profileName}} dari layar URL",
+				"urlSlot": "URL #{{index}}",
+				"use": "Gunakan",
+				"useGlobalFolder": "Gunakan folder global",
+				"visible": "Terlihat",
+				"visibleBadge": "{{visible}} terlihat • {{pinned}} disematkan ke URL"
 			},
 			"proxy": {
 				"clear": "Jernih",
@@ -1741,26 +2158,6 @@
 			"reports": {
 				"toggle": "Kirim sinyal anonim dan laporan penyiapan",
 				"toggleDescription": "Tanpa pelacakan. Sekali sehari, sinyal anonim mengirim versi aplikasi, saluran instalasi, OS, bahasa, negara, dan kira-kira sudah berapa lama Creelbox terpasang agar kami bisa menghitung pengguna aktif dan baru. Saat Creelbox menyiapkan atau memperbarui mesin pengunduh atau alat media, Creelbox juga melaporkan apakah berhasil dan kira-kira berapa lama. Tanpa ID, URL, judul video, atau nama file."
-			},
-			"settings": {
-				"behaviorDescription": "Perilaku global yang juga memengaruhi unduhan yang digerakkan oleh profil.",
-				"behaviorHeading": "Perilaku unduhan",
-				"inputHeading": "Masukan"
-			},
-			"style": {
-				"aurora": {
-					"description": "Panel kaca di atas langit yang bergerak. Butuh akselerasi grafis.",
-					"label": "Aurora"
-				},
-				"minimal": {
-					"description": "Permukaan polos yang tenang. Ringan dijalankan di komputer apa pun.",
-					"label": "Minimalis"
-				},
-				"modeDescription": "Kedua gaya tersedia dalam mode terang dan gelap.",
-				"modeLabel": "Gaya",
-				"panelDescription": "Tampilan Creelbox. Beralih antara terang dan gelap di footer.",
-				"panelTitle": "Tampilan",
-				"unavailableNotice": "{{style}} butuh akselerasi grafis, yang saat ini tidak tersedia, jadi Creelbox menampilkan {{fallback}}."
 			},
 			"tabs": {
 				"profiles": "Profil",

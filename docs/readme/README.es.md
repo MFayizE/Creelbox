@@ -6,22 +6,22 @@
   <img alt="Creelbox" src="../../brand/logo/wordmark-primary.svg" height="58">
 </picture>
 
-Descargador gratuito y de código abierto para YouTube y más de 2000 sitios, con navegador integrado. Para Windows, macOS y Linux.
+**El descargador de vídeo universal de escritorio** para YouTube y más de 2000 sitios — con un navegador real integrado.<br />Gratuito, de código abierto y tuyo para siempre en **Windows, macOS y Linux**.
 
-**No ads. No accounts. No upsell. Nothing leaves your machine but the download itself.**
+**Sin anuncios. Sin cuentas. Sin ventas adicionales. Nada sale de tu equipo salvo la propia descarga.**
 
-[![Versión](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Compilación](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Licencia](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Idiomas](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![Versión](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Compilación](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Plataformas](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Licencia](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Idiomas](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**↓ Instalar Creelbox**](#install) &nbsp;·&nbsp; [Explore the screens](#the-four-screens) &nbsp;·&nbsp; [Build from source](#under-the-hood) &nbsp;·&nbsp; [Report an issue](https://github.com/MFayizE/Creelbox/issues)
+[**↓ Instalar Creelbox**](#install) &nbsp;·&nbsp; [Ver las pantallas](#the-four-screens) &nbsp;·&nbsp; [Compilar desde el código fuente](#under-the-hood) &nbsp;·&nbsp; [Informar de un problema](https://github.com/MFayizE/Creelbox/issues)
 
-<img src="../../build/banners/es-65f423d72f.jpg" alt="Pega un enlace o simplemente navega. La pantalla de URL y el navegador integrado de Creelbox, con una descarga en curso." width="1200" />
+<img src="../../build/banners/es-65f423d72f.jpg" alt="Creelbox: la pantalla URL con un enlace listo para descargar, junto al navegador integrado." width="1200" />
 
-[3 Ways to Pull](#three-ways-to-start-a-download) · [The 4 Screens](#the-four-screens) · [What It Fetches](#what-it-can-fetch) · [2,000+ Sites](#sites) · [Install](#install) · [Privacy](#privacy) · [FAQ](#questions) · [Build](#under-the-hood)
+[3 formas de bajar](#three-ways-to-start-a-download) · [Las 4 pantallas](#the-four-screens) · [Qué descarga](#what-it-can-fetch) · [Más de 2000 sitios](#sites) · [Instalar](#install) · [Privacidad](#privacy) · [Preguntas](#questions) · [Compilar](#under-the-hood)
 
 </div>
 
 <details>
-<summary>🌐 Read this README in 50 languages</summary>
+<summary>🌐 Lee este README en 50 idiomas</summary>
 
 <br/>
 
@@ -31,112 +31,112 @@ Descargador gratuito y de código abierto para YouTube y más de 2000 sitios, co
 
 ---
 
-## <a id="three-ways-to-start-a-download"></a>Three ways to start a download
+## <a id="three-ways-to-start-a-download"></a>Tres formas de iniciar una descarga
 
-| 📋 Paste a link | 🧭 Browse to it | ⚡ Use the hotkey |
+| 📋 Pega un enlace | 🧭 Navega hasta él | ⚡ Usa el atajo |
 | :--- | :--- | :--- |
-| Copy an address anywhere and Creelbox has it waiting when you switch back. One click sends it straight to the queue with your active profile; one more opens the step-by-step format picker. | **Explore** is a real multi-tab browser built right into the app. Find a video the way you normally would, click **Download**, right-click any link, or grab multiple streams via the page detector. | Press the global shortcut (`Ctrl+Shift+D` / `Cmd+Shift+D`) from any app to queue whatever link is on your clipboard without switching windows, so downloads start while you keep reading. |
+| Copia una dirección en cualquier lugar y Creelbox la tendrá lista al volver. Un clic la envía directo a la cola con tu perfil activo; otro clic más abre el selector de formato paso a paso. | **Explorar** es un navegador real con pestañas integrado en la propia aplicación. Encuentra un vídeo como sueles hacerlo, haz clic en **Descargar**, haz clic derecho en cualquier enlace o captura varios streams con el detector de la página. | Pulsa el atajo global (`Ctrl+Shift+D` / `Cmd+Shift+D`) desde cualquier aplicación para poner en cola el enlace del portapapeles sin cambiar de ventana, así las descargas empiezan mientras sigues leyendo. |
 
-## <a id="the-four-screens"></a>The four screens
+## <a id="the-four-screens"></a>Las cuatro pantallas
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h3>1. URL — Single links & batches</h3>
-      <p>Paste one link and Creelbox reads what is actually there — a single video, playlist, channel, or live stream — and offers the choices that fit. Paste several links at once and duplicates are cleaned automatically.</p>
+      <h3>1. URL — Enlaces sueltos y lotes</h3>
+      <p>Pega un enlace y Creelbox lee qué hay realmente ahí —un vídeo único, una playlist, un canal o una emisión en directo— y te ofrece las opciones adecuadas. Pega varios enlaces a la vez y los duplicados se limpian automáticamente.</p>
       <img src="../../build/screenshots/es/Main-screenshot.webp" alt="Creelbox — URL stream deck with link ready to download" />
     </td>
     <td width="50%" valign="top">
-      <h3>2. Explore — Built-in live browser</h3>
-      <p>A real browser with live tabs: leave a tab and return to find it still scrolled and playing. Sign in once here to fetch private or member videos with no cookie file to export, plus a stream detector for the current page.</p>
+      <h3>2. Explorar — Navegador integrado en vivo</h3>
+      <p>Un navegador real con pestañas activas: sal de una pestaña y vuelve para encontrarla en el mismo punto y reproduciéndose. Inicia sesión una vez aquí para descargar vídeos privados o de miembros sin exportar ningún archivo de cookies, además de contar con un detector de streams para la página actual.</p>
       <img src="../../build/screenshots/es/Explore-browsing-screenshot.webp" alt="Creelbox — Explore built-in browser" />
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3>3. Downloads — Queue & inspector</h3>
-      <p>Everything in flight and finished, as a sortable/searchable table or spacious cards. Filter by status, type, or site; batch-act on ticked rows; inspect written files, paths, and raw logs in the side panel.</p>
+      <h3>3. Descargas — Cola e inspector</h3>
+      <p>Todo lo que está en curso y terminado, en una tabla ordenable y con búsqueda o en tarjetas amplias. Filtra por estado, tipo o sitio; actúa en lote sobre las filas marcadas; inspecciona los archivos creados, sus rutas y los registros en bruto en el panel lateral.</p>
       <img src="../../build/screenshots/es/Downloading-in-parallel-screenshot.webp" alt="Creelbox — Downloads queue and live inspector" />
     </td>
     <td width="50%" valign="top">
-      <h3>4. Profiles — Saved download recipes</h3>
-      <p>A profile is a saved answer to <em>"how should this be downloaded?"</em> — resolution, codec, subtitles, SponsorBlock, folder, and filename. Pin up to 5 to the URL Quick Bar or assign per playlist item.</p>
+      <h3>4. Perfiles — Recetas de descarga guardadas</h3>
+      <p>Un perfil es una respuesta guardada a <em>«¿cómo debería descargarse esto?»</em> — resolución, códec, subtítulos, SponsorBlock, carpeta y nombre de archivo. Fija hasta 5 en la barra rápida de URL o asígnalos por cada elemento de una playlist.</p>
       <img src="../../build/screenshots/es/Download-profiles-screenshot.webp" alt="Creelbox — Download Profiles studio" />
     </td>
   </tr>
 </table>
 
 <details>
-<summary>📸 More screenshots — Bulk URLs, Profile editor, Explore sign-in, 8K HDR, Trimming & Themes</summary>
+<summary>📸 Más capturas — URLs en lote, Editor de perfiles, Inicio de sesión en Explorar, 8K HDR, Recorte y Temas</summary>
 
 <br/>
 
 <table>
   <tr>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/es/Bulk-urls-mode-screenshot.webp" alt="Bulk URLs batch rows" /><br/>
-      <sub>Bulk URLs batch rows</sub>
+      <img src="../../build/screenshots/es/Bulk-urls-mode-screenshot.webp" alt="Filas en lote de URLs" /><br/>
+      <sub>Filas en lote de URLs</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/es/Profile-editor-screenshot.webp" alt="Profile editor & filename tokens" /><br/>
-      <sub>Profile editor & filename tokens</sub>
+      <img src="../../build/screenshots/es/Profile-editor-screenshot.webp" alt="Editor de perfiles y tokens de nombre de archivo" /><br/>
+      <sub>Editor de perfiles y tokens de nombre de archivo</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/es/Explore-screenshot.webp" alt="Explore sign-in safety guidance" /><br/>
-      <sub>Explore sign-in safety guidance</sub>
+      <img src="../../build/screenshots/es/Explore-screenshot.webp" alt="Guía de seguridad para iniciar sesión en Explorar" /><br/>
+      <sub>Guía de seguridad para iniciar sesión en Explorar</sub>
     </td>
   </tr>
   <tr>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/es/8K-HDR-video-screenshot.webp" alt="8K HDR & codec selection" /><br/>
-      <sub>8K HDR & codec selection</sub>
+      <img src="../../build/screenshots/es/8K-HDR-video-screenshot.webp" alt="8K HDR y selección de códec" /><br/>
+      <sub>8K HDR y selección de códec</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/es/Multi-lang-audio-support-screenshot.webp" alt="Multi-language audio tracks" /><br/>
-      <sub>Multi-language audio tracks</sub>
+      <img src="../../build/screenshots/es/Multi-lang-audio-support-screenshot.webp" alt="Pistas de audio en varios idiomas" /><br/>
+      <sub>Pistas de audio en varios idiomas</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/es/Part-of-video-screenshot.webp" alt="Range slider & chapter clips" /><br/>
-      <sub>Range slider & chapter clips</sub>
+      <img src="../../build/screenshots/es/Part-of-video-screenshot.webp" alt="Selector de rango y clips por capítulos" /><br/>
+      <sub>Selector de rango y clips por capítulos</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="../../build/screenshots/es/Per-item-playlist-profiles-screenshot.webp" alt="Per-item playlist profile overrides" /><br/>
-      <sub>Per-item playlist profile overrides</sub>
+      <img src="../../build/screenshots/es/Per-item-playlist-profiles-screenshot.webp" alt="Anulaciones de perfil por elemento en playlist" /><br/>
+      <sub>Anulaciones de perfil por elemento en playlist</sub>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="../../build/screenshots/es/Themes-screenshot.webp" alt="Dark & Light themes" /><br/>
-      <sub>Dark & Light themes</sub>
+      <img src="../../build/screenshots/es/Themes-screenshot.webp" alt="Temas oscuro y claro" /><br/>
+      <sub>Temas oscuro y claro</sub>
     </td>
   </tr>
 </table>
 
 </details>
 
-## <a id="what-it-can-fetch"></a>What it can fetch
+## <a id="what-it-can-fetch"></a>Qué puede descargar
 
-| 🎬 Picture and sound | 🎯 Choosing what to take | 📁 Where it goes |
+| 🎬 Imagen y sonido | 🎯 Elegir qué llevarte | 📁 Dónde se guarda |
 | :--- | :--- | :--- |
-| • Up to **8K (4320p) / 4K HDR10** at 60 fps or compact 480p–720p<br/>• **Best picture (AV1 · VP9)** or **Smart TV (MP4 · H.264)**<br/>• Skips YouTube **AI-upscaled** streams by default<br/>• Compatible stereo, **Surround / Dolby** audio & multi-language tracks<br/>• **Audio only** (kept as-is or MP3, M4A, Opus, WAV, FLAC) & subtitles only | • Single videos, Mixes, playlists, channels & live streams<br/>• Pick ranges (e.g., `1–10`), chapters, frame-exact trims or specific tracks<br/>• **Assign different profiles per playlist item**<br/>• **SponsorBlock** — mark as chapters or cut 7 segment categories<br/>• Embed chapters, metadata, cover art & `.m3u` playlists | • Global destination or per-profile folder overrides<br/>• Automatic profile & playlist subfolders with `.m3u` lists<br/>• **14 filename tokens** (`{title}`, `{uploader}`, `{id}`, `{date}`, `{resolution}`, `{playlist_index}`…)<br/>• Use `/` in templates to auto-sort into nested folders<br/>• Gentle request pacing & speed caps to prevent rate-limits |
+| • Hasta **8K (4320p) / 4K HDR10** a 60 fps o formatos compactos de 480p–720p<br/>• **Mejor imagen (AV1 · VP9)** o **TV inteligente (MP4 · H.264)**<br/>• Omite por defecto los streams de YouTube **reescalados con IA**<br/>• Estéreo compatible, audio **Surround / Dolby** y pistas multiidioma<br/>• **Solo audio** (tal cual o en MP3, M4A, Opus, WAV, FLAC) y solo subtítulos | • Vídeos sueltos, Mixes, playlists, canales y emisiones en directo<br/>• Elige rangos (p. ej., `1–10`), capítulos, recortes exactos por fotograma o pistas concretas<br/>• **Asigna perfiles distintos a cada elemento de la playlist**<br/>• **SponsorBlock** — marca como capítulos o recorta 7 categorías de segmentos<br/>• Incrusta capítulos, metadatos, carátulas y playlists `.m3u` | • Destino global o anulaciones de carpeta por perfil<br/>• Subcarpetas automáticas por perfil y playlist con listas `.m3u`<br/>• **14 tokens de nombre de archivo** (`{title}`, `{uploader}`, `{id}`, `{date}`, `{resolution}`, `{playlist_index}`…)<br/>• Usa `/` en las plantillas para ordenar automáticamente en subcarpetas anidadas<br/>• Ritmo suave de peticiones y límites de velocidad para evitar bloqueos |
 
-## <a id="sites"></a>Sites
+## <a id="sites"></a>Sitios
 
-Creelbox downloads from **YouTube** and **2,000+ other video, audio, and broadcast sites** — including Vimeo, Twitch, SoundCloud, Bandcamp, Reddit, Dailymotion, and PeerTube. Powered by runtime-managed `yt-dlp` and `FFmpeg` engines that update automatically inside the app with zero command-line setup.
+Creelbox descarga desde **YouTube** y **más de 2000 otros sitios de vídeo, audio y retransmisión** — incluidos Vimeo, Twitch, SoundCloud, Bandcamp, Reddit, Dailymotion y PeerTube. Impulsado por motores `yt-dlp` y `FFmpeg` gestionados en runtime que se actualizan automáticamente dentro de la app sin configurar nada por línea de comandos.
 
-## <a id="install"></a>📥 Instalar y primer inicio
+## <a id="install"></a>📥 Instalar
 
-**Requisitos:** Windows 10/11 · macOS 13+ (Intel o Apple Silicon) · Linux (AppImage, Flatpak o tar.gz).
+**Requisitos:** Windows 10/11 (x64) · macOS 13+ (Apple Silicon e Intel) · Linux (AppImage, Flatpak o tar.gz) — sin necesidad de Python, FFmpeg ni herramientas CLI.
 
-| Plataforma | Formato | Notes |
+| Plataforma | Descarga | Notas |
 | :--- | :--- | :--- |
-| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Standard NSIS installer (`Setup.exe`) or zero-install Portable (`.exe`). |
-| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Drag to `Applications` (Apple Silicon & Intel), or install via Homebrew cask. |
-| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), Flatpak bundle, or portable `.tar.gz` archive. |
-| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**Obtén la última versión →**](https://github.com/MFayizE/Creelbox/releases/latest) |
+| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Instalador NSIS estándar (`Setup.exe`) o versión portátil sin instalación (`.exe`). |
+| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Arrástralo a `Applications` (Apple Silicon e Intel) o instálalo mediante el cask de Homebrew. |
+| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), paquete Flatpak o archivo portátil `.tar.gz`. |
+| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**Obtener la última versión**](https://github.com/MFayizE/Creelbox/releases/latest) |
 
 <details>
-<summary><strong>Homebrew & one-line shell installer commands</strong></summary>
+<summary><strong>Comandos de Homebrew e instalador de una sola línea</strong></summary>
 
 <br/>
 
@@ -151,30 +151,30 @@ curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/insta
 curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
-Solo hay versiones x86_64. ¿Sin `curl`? Cambia `curl -fsSL` por `wget -qO-`.
+El script de instalación elige la compilación adecuada para tu equipo y la añade a tu PATH.
 
 </details>
 
 <details>
-<summary><strong><a id="windows-first-launch"></a>Primer arranque en Windows</strong></summary>
+<summary><strong><a id="windows-first-launch"></a>Windows: primer inicio</strong></summary>
 
 <br/>
 
-En el primer arranque puede aparecer **"Windows protected your PC"** o **"Unknown publisher."** Esto aplica tanto a `Creelbox-win-x64-Setup.exe` como a `Creelbox-win-x64-Portable.exe`. Creelbox es gratuito y de código abierto, y las compilaciones de Windows no están firmadas con un certificado de pago, por lo que SmartScreen las marca. Eso **no** significa automáticamente que Creelbox sea inseguro. Para continuar:
+Creelbox aún no está firmado con certificado de código, por lo que Windows SmartScreen te avisará la primera vez. Elige **Más información** y luego **Ejecutar de todas formas**. Las sumas de comprobación publicadas con cada versión te permiten verificar el archivo antes de ejecutarlo.
 
 <div align="center">
-  <img src="../../build/win-smartscreen-more-info.png" width="46%" alt="SmartScreen "Windows protected your PC" dialog with the "More info" link highlighted" />
-  <img src="../../build/win-smartscreen-run-anyway.png" width="46%" alt="SmartScreen dialog after expanding More info, showing the "Run anyway" button" />
+  <img src="../../build/win-smartscreen-more-info.png" width="46%" alt="Windows SmartScreen, con Más información resaltado" />
+  <img src="../../build/win-smartscreen-run-anyway.png" width="46%" alt="Windows SmartScreen, con Ejecutar de todas formas resaltado" />
 </div>
 
 </details>
 
 <details>
-<summary><strong><a id="macos-first-launch"></a>Primer arranque en macOS</strong></summary>
+<summary><strong><a id="macos-first-launch"></a>macOS: primer inicio</strong></summary>
 
 <br/>
 
-The Homebrew cask handles this for you. If you downloaded the `.dmg` directly, macOS will say the app cannot be checked; open it from Finder with **Control-click → Open**, or clear the quarantine flag:
+El cask de Homebrew se encarga de esto por ti. Si descargaste el `.dmg` directamente, macOS dirá que no se puede comprobar la app; ábrela desde Finder con **Control-clic → Abrir** o elimina la marca de cuarentena:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/Creelbox.app
@@ -183,11 +183,11 @@ xattr -dr com.apple.quarantine /Applications/Creelbox.app
 </details>
 
 <details>
-<summary><strong><a id="linux-first-launch"></a>Primer arranque en Linux</strong></summary>
+<summary><strong><a id="linux-first-launch"></a>Linux: primer inicio</strong></summary>
 
 <br/>
 
-The AppImage needs the executable bit (`chmod +x`). Flatpak and tar.gz builds run as they are. On Wayland, Creelbox uses the portal for file dialogs.
+El AppImage necesita el permiso de ejecución (`chmod +x`). Las versiones Flatpak y tar.gz funcionan directamente. En Wayland, Creelbox usa el portal del sistema para los diálogos de archivos.
 
 ```bash
 chmod +x Creelbox-linux-x64.AppImage
@@ -199,74 +199,74 @@ chmod +x Creelbox-linux-x64.AppImage
 ## <a id="privacy"></a>Privacidad
 
 > [!TIP]
-> **Local-first by design.** Creelbox has no user accounts, no ads, and no tracking. Your downloads, profiles, and Explore browser sessions stay strictly on your own machine.
+> **Local primero por diseño.** Creelbox no tiene cuentas de usuario, ni anuncios, ni rastreo. Tus descargas, perfiles y sesiones del navegador de Explorar se quedan estrictamente en tu propio equipo.
 
-- **Nothing leaves without asking.** The only traffic Creelbox makes by default is to the sites you point it at, and to GitHub for its own updates and runtime `yt-dlp` / `FFmpeg` tools.
-- **Optional anonymous heartbeat (off by default):** If enabled under *Settings → Behaviour*, sends a daily ping with only app version, install channel, OS, language, country, and engine setup health — **never IDs, URLs, video titles, or filenames**.
-- **Sign-ins stay partitioned.** Sessions in Explore live in an isolated browser profile on disk; Creelbox never reads, copies, or uploads them.
-- **Your library is plain files.** Queue state and profiles sit in your user data folder; delete them and Creelbox forgets. *Save diagnostics* strips your OS username/path before bundling logs.
+- **Nada sale sin permiso.** El único tráfico que Creelbox realiza por defecto es hacia los sitios que tú le indicas y hacia GitHub para sus propias actualizaciones y las herramientas `yt-dlp` / `FFmpeg` en runtime.
+- **Señal anónima opcional (desactivada por defecto):** Si se activa en *Ajustes → Comportamiento*, envía un aviso diario solo con la versión de la app, canal de instalación, sistema operativo, idioma, país y estado de configuración del motor — **nunca IDs, URLs, títulos de vídeo ni nombres de archivo**.
+- **Las sesiones quedan aisladas.** Las sesiones de Explorar viven en un perfil de navegador aislado en el disco; Creelbox nunca las lee, copia ni sube.
+- **Tu biblioteca son archivos simples.** El estado de la cola y los perfiles están en tu carpeta de datos de usuario; bórralos y Creelbox los olvida. *Guardar archivo de diagnóstico* elimina tu nombre de usuario/ruta del sistema antes de empaquetar los registros.
 
 > [!WARNING]
-> **Account notice when using Cookies / Explore sign-in:** Sites like YouTube may flag — and sometimes restrict — accounts whose cookies are used by download tools. If you sign in inside Explore for private or age-restricted videos, use a secondary account when possible.
+> **Aviso sobre la cuenta al usar Cookies / Inicio de sesión de Explorar:** Sitios como YouTube pueden marcar —y a veces restringir— las cuentas cuyas cookies utilizan herramientas de descarga. Si inicias sesión dentro de Explorar para vídeos privados o con restricción de edad, usa una cuenta secundaria siempre que sea posible.
 
 ## <a id="questions"></a>Preguntas frecuentes
 
-<details><summary><strong>¿Seguirá funcionando cuando YouTube cambie algo?</strong></summary>
+<details><summary><strong>¿Por qué «Mejor imagen» (AV1 / VP9) a veces no se reproduce en QuickTime o en televisores antiguos?</strong></summary>
 
-<br/>yt-dlp se actualiza automáticamente al iniciar, y Creelbox publica correcciones rápidamente cuando YouTube cambia algo. Cuando una descarga necesita iniciar sesión, Creelbox usa tu inicio de sesión de Explore si lo has iniciado ahí, y las cookies de un archivo o de tu navegador están disponibles en la configuración de cookies.
-
-</details>
-
-<details><summary><strong>¿En qué idiomas está disponible Creelbox?</strong></summary>
-
-<br/>50 idiomas, listos para usar: Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文. Creelbox detecta automáticamente el idioma de tu sistema operativo en el primer inicio y puedes cambiarlo en cualquier momento desde el selector de idioma de la barra de herramientas. Los JSON de locale en runtime viven en src/shared/i18n/locales/, y los catálogos PO para traductores viven en i18n/locales/ — abre un PR en GitHub para contribuir.
+<br/>AV1 y VP9 ofrecen la mayor nitidez con el menor tamaño de archivo y se reproducen sin problemas en VLC, mpv y los navegadores modernos. Para garantizar compatibilidad en televisores antiguos, QuickTime o editores de vídeo, elige cualquier perfil **TV inteligente (MP4 · H.264)**.
 
 </details>
 
-<details><summary><strong>¿Qué calidades de video puedo descargar?</strong></summary>
+<details><summary><strong>¿Puedo descargar solo el audio o evitar límites en playlists grandes?</strong></summary>
 
-<br/>Cualquiera que sirva YouTube: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p, más solo audio. Los streams de 60 fps y HDR se conservan tal cual, y la descarga paso a paso te permite elegir AV1, VP9 o H.264 en cada resolución.
-
-</details>
-
-<details><summary><strong>¿Es realmente gratis?</strong></summary>
-
-<br/>Sí — licencia GPLv3, sin nivel premium, sin funciones bloqueadas.
+<br/>Sí — extrae el audio tal cual o conviértelo a MP3, M4A, Opus, WAV o FLAC con carátula y etiquetas incrustadas. Para playlists grandes, mantén **Descargas suaves** en *Equilibrado* o *Cuidadoso* en *Ajustes → Red* y deja *Descargas a la vez* en un valor bajo (1–2).
 
 </details>
 
-<details><summary><strong>¿Puedo extraer solo el audio como MP3?</strong></summary>
+<details><summary><strong>¿Por qué hay un navegador dentro de un descargador?</strong></summary>
 
-<br/>Sí. Elige *solo audio* en el menú de formatos y luego MP3, M4A/AAC, Opus o WAV.
-
-</details>
-
-<details><summary><strong>¿Cómo descargo vídeos que necesitan una cuenta de YouTube?</strong></summary>
-
-<br/>Inicia sesión una vez en la pestaña Explore. Creelbox podrá entonces descargar vídeos que tu cuenta puede ver: tus vídeos privados, vídeos con restricción de edad si la cuenta tiene la edad verificada, y tus listas Ver más tarde y Me gusta. Solo usa el inicio de sesión cuando una descarga falla de una forma que una cuenta puede arreglar; todo lo demás se descarga como antes. Es la opción **Inicio de sesión de Explore**, la primera de la lista y marcada como Recomendada en la configuración de cookies, y Creelbox la elige por ti la primera vez que abres Explore. La wiki de yt-dlp señala que [la automatización con sesión iniciada puede marcar una cuenta de Google](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), así que una cuenta secundaria es la opción más segura.
+<br/>Porque algunos vídeos solo existen para una cuenta que pueda verlos, y porque encontrar un vídeo es más fácil que copiar su dirección. Iniciar sesión dentro de Explorar permite que Creelbox descargue tus propios vídeos privados y tus listas Ver más tarde y Vídeos que te gustan sin tener que exportar un archivo de cookies.
 
 </details>
 
-<details><summary><strong>¿Necesito instalar algo más?</strong></summary>
+<details><summary><strong>¿Necesito instalar yt-dlp o FFmpeg por mi cuenta?</strong></summary>
 
-<br/>No. yt-dlp, ffmpeg y ffprobe se descargan automáticamente en el primer arranque y se guardan en caché en tu máquina. Después de eso, no se necesita configuración adicional.
-
-</details>
-
-<details><summary><strong>¿Puedo descargar listas de reproducción o canales completos?</strong></summary>
-
-<br/>Sí — ambas cosas. Pega una URL de playlist o canal (p. ej. `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); elige cuántas entradas escanear y luego pon toda la lista en cola o selecciona videos concretos. Los filtros por fecha llegarán pronto.
+<br/>No. Creelbox descarga ambos en el primer arranque y mantiene yt-dlp actualizado por sí solo. FFmpeg se instala una vez y se conserva entre actualizaciones.
 
 </details>
 
-## <a id="when-something-goes-wrong"></a>When something goes wrong
+<details><summary><strong>¿Es buena idea usar una segunda cuenta?</strong></summary>
 
-1. **Inspect the row log:** On the *Downloads* screen, select the failed item and open the **Logs** tab in the right-hand inspector to see the exact engine message.
-2. **Save a diagnostics file:** Go to *Settings → Behaviour → Save diagnostics* to bundle versions and recent logs with your user folder path stripped.
-3. **Open an issue:** Attach that bundle on [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) so we can reproduce and fix it quickly.
+<br/>Para YouTube, sí. Descargar mucho desde una misma cuenta puede llamar la atención sobre ella. Creelbox sugiere una cuenta secundaria en el primer uso por ese motivo, y la decisión es tuya.
+
+</details>
+
+<details><summary><strong>¿Dejará de funcionar cuando cambie un sitio?</strong></summary>
+
+<br/>A veces, brevemente. yt-dlp es quien se adapta y Creelbox lo mantiene actualizado automáticamente, así que la mayoría de los fallos se corrigen solos sin necesidad de actualizar la app.
+
+</details>
+
+<details><summary><strong>¿En cuántos idiomas está disponible la app?</strong></summary>
+
+<br/>La interfaz está traducida a 50 idiomas y sigue por defecto el idioma de tu sistema.
+
+</details>
+
+<details><summary><strong>¿Es legal?</strong></summary>
+
+<br/>Descargar algo que tienes derecho a tener lo es. Descargar algo sobre lo que no tienes derecho no lo es, y ninguna herramienta cambia eso. Consulta las condiciones más abajo.
+
+</details>
+
+## <a id="when-something-goes-wrong"></a>Cuando algo sale mal
+
+1. **Inspecciona el registro de la fila:** En la pantalla *Descargas*, selecciona el elemento fallido y abre la pestaña **Registros** en el inspector derecho para ver el mensaje exacto del motor.
+2. **Guarda un archivo de diagnóstico:** Ve a *Ajustes → Comportamiento → Guardar archivo de diagnóstico* para empaquetar versiones y registros recientes sin la ruta de tu carpeta de usuario.
+3. **Abre un issue:** Adjunta ese archivo en [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) para que podamos reproducirlo y solucionarlo rápido.
 
 <details>
-<summary><strong>Launch from terminal for verbose startup logs (<code>--enable-logging --v=1</code>)</strong></summary>
+<summary><strong>Ejecutar desde terminal para ver registros detallados de inicio (<code>--enable-logging --v=1</code>)</strong></summary>
 
 <br/>
 
@@ -283,11 +283,11 @@ chmod +x Creelbox-linux-x64.AppImage
 ./Creelbox-linux-x64.AppImage --enable-logging --v=1
 ```
 
-Attach the generated file or terminal output to your issue report.
+Adjunta el archivo generado o la salida de la terminal a tu informe del problema.
 
 </details>
 
-## <a id="under-the-hood"></a>Construido con
+## <a id="under-the-hood"></a>Bajo el capó
 
 <details>
 <summary><strong>Stack</strong></summary>
@@ -296,24 +296,24 @@ Attach the generated file or terminal output to your issue report.
 - **React 19** + **TypeScript** — interfaz de usuario
 - **Tailwind CSS v4** — estilos
 - **Zustand** — gestión de estado
-- **yt-dlp** + **ffmpeg** — motor de descarga y muxing (ambos se obtienen en runtime: yt-dlp se mantiene actualizado; ffmpeg/ffprobe se instalan una sola vez y se conservan entre actualizaciones)
+- **yt-dlp** + **ffmpeg** — motor de descarga y muxing (se obtienen en runtime: yt-dlp se mantiene actualizado; ffmpeg/ffprobe se instalan una sola vez y se conservan entre actualizaciones)
 - **Vite** + **electron-vite** — herramientas de compilación
 - **Vitest** + **Playwright** — pruebas unitarias y de extremo a extremo
 
 </details>
 
 <details>
-<summary><strong>Compilar desde el código fuente</strong></summary>
+<summary><strong>Requisitos previos y configuración por plataforma — Todas, Windows, macOS y Linux</strong></summary>
 
-### Requisitos previos — todas las plataformas
+### Todas las plataformas
 
-| Herramienta | Versión  | Instalación |
-| ----------- | -------- | ----------- |
-| Git         | cualquiera | [git-scm.com](https://git-scm.com) |
-| Node.js     | 24.21.0  | `mise install` o `.node-version` |
-| Bun         | 1.4.2   | `mise install` o `package.json` `packageManager` |
+| Herramienta | Versión | Instalación |
+| --- | --- | --- |
+| Git | cualquiera | [git-scm.com](https://git-scm.com) |
+| Node.js | 24.21.0 | `mise install` o `.node-version` |
+| Bun | 1.4.2 | `mise install` o `packageManager` en `package.json` |
 
-Recomendado: instala `mise` y luego ejecuta `mise install` en el checkout. Sin mise, activa manualmente Node.js desde `.node-version` y Bun desde `package.json` antes de `bun run bootstrap`.
+Recomendado: instala `mise` y ejecuta `mise install` en el repositorio clonado. Sin mise, activa manualmente Node.js desde `.node-version` y Bun desde `package.json` antes de `bun run bootstrap`.
 
 ### Windows
 
@@ -321,7 +321,7 @@ Recomendado: instala `mise` y luego ejecuta `mise install` en el checkout. Sin m
 powershell -c "irm bun.sh/install.ps1 | iex"
 ```
 
-Visual Studio Build Tools y Python pueden ser necesarios para recompilaciones nativas.
+Visual Studio Build Tools (Desarrollo de escritorio con C++) y Python pueden ser necesarios para recompilaciones nativas.
 
 ### macOS
 
@@ -330,15 +330,10 @@ brew install mise
 xcode-select --install
 ```
 
-Después de clonar, ejecuta `mise trust && mise install` desde el checkout. Si tu shell ya usa `fnm`, `nvm` o Bun instalado con Homebrew, activa mise en `~/.zshrc` para que Creelbox use Node.js 24.21.0 y Bun 1.4.2:
+Tras clonar, ejecuta `mise trust && mise install` dentro del repositorio. Si tu shell ya usa `fnm`, `nvm` o un Bun de Homebrew, activa mise en `~/.zshrc` para que Creelbox use Node.js 24.21.0 y Bun 1.4.2:
 
 ```bash
-printf '
-# mise
-if command -v mise >/dev/null 2>&1; then
-  eval "$(mise activate zsh)"
-fi
-' >> ~/.zshrc
+printf '\n# mise\nif command -v mise >/dev/null 2>&1; then\n  eval "$(mise activate zsh)"\nfi\n' >> ~/.zshrc
 exec zsh
 ```
 
@@ -347,12 +342,14 @@ exec zsh
 ```bash
 curl -fsSL https://bun.sh/install | bash
 
-# Dependencias de build y runtime de Electron
+# Dependencias de compilación y runtime de Electron
 sudo apt install -y build-essential python3 tar libgtk-3-0 libnss3 libasound2t64
 
-# E2E tests only (Electron needs a display)
+# Solo para pruebas E2E (Electron necesita pantalla)
 sudo apt install -y xvfb
 ```
+
+</details>
 
 ### Clonar y ejecutar
 
@@ -360,33 +357,31 @@ sudo apt install -y xvfb
 git clone https://github.com/MFayizE/Creelbox
 cd Creelbox
 mise trust
-mise install           # recomendado; omite si activaste manualmente las herramientas fijadas
+mise install
 bun run bootstrap
 bun run doctor
-bun run dev            # app Electron contra el renderer de Vite
+bun run dev
 ```
 
-### Crear un distribuible
+### Compilar y empaquetar
 
 ```bash
-bun run build        # typecheck + compile
-bun run dist         # package for current OS
-bun run dist:win     # empaqueta objetivos Windows en un host compatible
+bun run build        # comprobación de tipos + compilación
+bun run dist         # empaquetar para el sistema operativo actual
+bun run dist:win     # empaquetar objetivos de Windows desde un host compatible
 ```
 
-> `bun run bootstrap` instala dependencias, recompila dependencias de la app Electron, verifica Electron, prepara ffmpeg/ffprobe embebidos para desarrollo e instala Playwright Chromium. Las builds de release gestionan yt-dlp, ffmpeg y ffprobe en runtime dentro de la carpeta de datos de la app; ninguno viene incluido en el instalador.
+> `bun run bootstrap` instala dependencias, recompila módulos nativos de Electron, verifica Electron, prepara ffmpeg/ffprobe embebidos para desarrollo e instala Playwright Chromium. Las compilaciones de lanzamiento obtienen yt-dlp, ffmpeg y ffprobe limpiamente en runtime dentro de tu carpeta de datos de la app — ninguno se incluye dentro del instalador.
 
-</details>
+## <a id="contributing"></a>Contribuir
 
-## <a id="contributing"></a>Contributing
+Los informes de errores, traducciones (50 idiomas), mejoras de interfaz y pull requests son bienvenidos. Lee [`CONTRIBUTING.md`](../../CONTRIBUTING.md) para ver los commits convencionales, fragmentos de changelog, reglas de PR solo en inglés y comprobaciones obligatorias, y [`AGENTS.md`](../../AGENTS.md) para la arquitectura del código.
 
-Bug reports, translations (50 languages), UI polish, and pull requests are welcome. Read [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for conventional commits, changelog fragments, English-only PR rules, and required checks, and [`AGENTS.md`](../../AGENTS.md) for codebase architecture.
+## <a id="terms-of-use"></a><a id="licence"></a>Términos de uso y licencia
 
-## <a id="terms-of-use"></a><a id="licence"></a>Términos de uso
+Creelbox es una herramienta de escritorio de propósito general para uso personal. Lo que descargues con ella, y si tienes derecho a hacerlo, es responsabilidad tuya — incluidas las condiciones del sitio y las leyes de propiedad intelectual donde vives. No la uses para copiar ni redistribuir obras sobre las que no tengas derechos; los autores no aceptan ninguna responsabilidad por un mal uso.
 
-Creelbox es una herramienta para uso personal y privado únicamente. Eres el único responsable de garantizar que tus descargas cumplan con los [Términos de Servicio](https://www.youtube.com/t/terms) de YouTube y las leyes de propiedad intelectual de tu jurisdicción. No uses Creelbox para descargar, reproducir o distribuir contenido sobre el que no tengas derechos. Los desarrolladores no se hacen responsables del mal uso.
-
-Released under the [**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) — free, open source, and yours to keep. Creelbox began as a fork of a GPLv3 project by Antonio Orionus, whose copyright notices stay in `LICENSE` and `THIRD_PARTY_NOTICES.txt` as that licence requires; Creelbox is not that project, carries none of its branding, and is neither endorsed nor supported by its author. Bugs here belong in [this repository](https://github.com/MFayizE/Creelbox/issues).
+Publicado bajo la [**Licencia Pública General de GNU v3.0 o posterior (GPLv3)**](../../LICENSE) — gratuito, de código abierto y tuyo para siempre. Creelbox comenzó como un fork de un proyecto GPLv3 de Antonio Orionus, cuyos avisos de copyright permanecen en `LICENSE` y `THIRD_PARTY_NOTICES.txt` tal como exige dicha licencia; Creelbox no es ese proyecto, no lleva nada de su marca y no cuenta con el respaldo ni el soporte de su autor. Los errores de esta aplicación deben reportarse en [este repositorio](https://github.com/MFayizE/Creelbox/issues).
 
 ---
 
@@ -398,7 +393,7 @@ Released under the [**GNU General Public License v3.0 or later (GPLv3)**](../../
   <img alt="Creelbox" src="../../brand/logo/monogram-primary.svg" width="38" height="25">
 </picture>
 
-Licencia GPLv3 · Hecho con cariño por <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ Back to top</a>
+GPLv3 · Creado por <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ Volver arriba</a>
 
 <sub>Última actualización: 2026-12-14.</sub>
 

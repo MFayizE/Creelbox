@@ -11,21 +11,37 @@ msgctxt "about.button"
 msgid "About"
 msgstr "אודות"
 
+msgctxt "about.forkNotice"
+msgid "Built on a GPLv3 project by Antonio Orionus. Independent of it, and not endorsed by its author."
+msgstr "מבוסס על פרויקט GPLv3 מאת Antonio Orionus. עצמאי ממנו, ואינו מאושר על ידי מחברו."
+
 msgctxt "about.githubLink"
 msgid "GitHub"
 msgstr "GitHub"
 
+msgctxt "about.headlineSubtitle"
+msgid "Downloader with a browser built in"
+msgstr "מוריד עם דפדפן מובנה"
+
 msgctxt "about.licenseLine"
-msgid "GPLv3 · by Antonio Orionus"
-msgstr "GPLv3 · מאת Antonio Orionus"
+msgid "GPLv3 · by Mohamed Fayis Elayodath"
+msgstr "GPLv3 · מאת Mohamed Fayis Elayodath"
+
+msgctxt "about.meta"
+msgid "Version {{version}} • Free & Open Source • Windows, macOS & Linux"
+msgstr "גרסה {{version}} • חופשי וקוד פתוח • Windows, macOS ו-Linux"
 
 msgctxt "about.openTitle"
 msgid "About Creelbox"
 msgstr "אודות Creelbox"
 
+msgctxt "about.reportIssue"
+msgid "Report an issue"
+msgstr "דיווח על בעיה"
+
 msgctxt "about.tagline"
-msgid "Fast, friendly downloader for YouTube and 2000+ other sites."
-msgstr "מוריד מהיר ונוח עבור YouTube ויותר מ-2000 אתרים נוספים."
+msgid "Paste a link, or browse to it. YouTube and 2000+ other sites."
+msgstr "הדביקו קישור, או גלשו אליו. YouTube ומעל 2000 אתרים נוספים."
 
 msgctxt "about.thirdPartyNotices"
 msgid "View third-party notices"
@@ -70,14 +86,6 @@ msgstr "יומנים"
 msgctxt "app.saveDiagnostics"
 msgid "Save diagnostics file"
 msgstr "שמירת קובץ אבחון"
-
-msgctxt "app.saveDiagnosticsDescription"
-msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
-msgstr "מאגד את היומנים ופרטי היישום לקובץ אחד בתיקיית ההורדות, מוכן לצירוף לדיווח ב-GitHub. שם תיקיית המשתמש שלכם מוסר; קישורים וכותרות של סרטונים נשארים."
-
-msgctxt "app.styleHint"
-msgid "New: choose Aurora or Minimal here"
-msgstr "חדש: בחרו כאן Aurora או Minimal"
 
 msgctxt "app.theme"
 msgid "Theme"
@@ -182,38 +190,6 @@ msgctxt "dialogs.rendererCrashed.reload"
 msgid "Reload"
 msgstr "טעינה מחדש"
 
-msgctxt "donate.copied"
-msgid "Copied!"
-msgstr "הועתק!"
-
-msgctxt "donate.copyAddress"
-msgid "Copy address"
-msgstr "העתקת כתובת"
-
-msgctxt "donate.description"
-msgid "Creelbox is free and open-source, with no ads or paid tier. Donations are optional and buy no influence over the roadmap."
-msgstr "Creelbox חינמי ובקוד פתוח, ללא פרסומות וללא גרסה בתשלום. התרומות אופציונליות ואינן קונות השפעה על מפת הדרכים."
-
-msgctxt "donate.footerLabel"
-msgid "Donate"
-msgstr "תרומה"
-
-msgctxt "donate.footerTooltip"
-msgid "Support Creelbox"
-msgstr "תמיכה ב-Creelbox"
-
-msgctxt "donate.qrAlt"
-msgid "{{coin}} donation address QR code"
-msgstr "קוד QR של כתובת התרומה ב-{{coin}}"
-
-msgctxt "donate.title"
-msgid "Support Creelbox"
-msgstr "תמיכה ב-Creelbox"
-
-msgctxt "donate.warning"
-msgid "Crypto payments are irreversible. Send only on the network shown, and compare the whole address."
-msgstr "תשלומי קריפטו אינם הפיכים. יש לשלוח רק ברשת המוצגת ולהשוות את הכתובת כולה."
-
 msgctxt "errors.noSubtitlesIn"
 msgid "This video has no subtitles in {{languages}}."
 msgstr "לסרטון זה אין כתוביות בשפות הבאות: {{languages}}."
@@ -249,6 +225,10 @@ msgstr "האתר חוסם בקשות מהחיבור הזה. נסו שוב מאו
 msgctxt "errors.ytdlp.loginRequired"
 msgid "This video needs a signed-in account."
 msgstr "סרטון זה דורש חשבון מחובר."
+
+msgctxt "errors.ytdlp.mediaUrlRefused"
+msgid "The site refused the media link after reading the page, which usually means the link expired or the extractor is out of date. Retry to fetch a fresh one; if it keeps failing, update yt-dlp in Settings."
+msgstr "האתר סירב לקישור המדיה לאחר קריאת הדף, מה שבדרך כלל אומר שהקישור פג תוקף או שהמחלץ אינו מעודכן. נסו שוב כדי להביא קישור חדש; אם זה ממשיך להיכשל, עדכנו את מנוע ההורדה בהגדרות."
 
 msgctxt "errors.ytdlp.missingDependency"
 msgid "Creelbox could not find FFmpeg or FFprobe. Run setup again or set an FFmpeg location, then retry the download."
@@ -318,6 +298,50 @@ msgctxt "explore.error.retry"
 msgid "Retry"
 msgstr "ניסיון חוזר"
 
+msgctxt "explore.home.body"
+msgid "Browse ad-free inside Creelbox. Right-click any video, playlist or Short to pull it with your active profile."
+msgstr "גלישה ללא פרסומות בתוך Creelbox. לחצו קליק ימני על כל סרטון, רשימת השמעה או Short כדי להוריד אותו עם הפרופיל הפעיל שלכם."
+
+msgctxt "explore.home.dial.archive"
+msgid "Films, concerts and talks"
+msgstr "סרטים, הופעות ושיחות"
+
+msgctxt "explore.home.dial.bandcamp"
+msgid "Full albums and FLAC"
+msgstr "אלבומים מלאים ו-FLAC"
+
+msgctxt "explore.home.dial.dailymotion"
+msgid "HD broadcast streams"
+msgstr "שידורי HD"
+
+msgctxt "explore.home.dial.reddit"
+msgid "Video with its audio merged"
+msgstr "וידאו עם אודיו משולב"
+
+msgctxt "explore.home.dial.soundcloud"
+msgid "Sets, mixes and lossless"
+msgstr "סטים, מיקסים וקבצים ללא איבוד נתונים"
+
+msgctxt "explore.home.dial.twitch"
+msgid "Past broadcasts and clips"
+msgstr "שידורים קודמים וקליפים"
+
+msgctxt "explore.home.dial.vimeo"
+msgid "4K ProRes and cinema"
+msgstr "4K ProRes וקולנוע"
+
+msgctxt "explore.home.dial.youtube"
+msgid "Videos, Shorts and mixes"
+msgstr "סרטונים, Shorts ומיקסים"
+
+msgctxt "explore.home.titleAccent"
+msgid "2,000+ supported sites"
+msgstr "מעל 2,000 אתרים נתמכים"
+
+msgctxt "explore.home.titleLead"
+msgid "Explore"
+msgstr "גילוי"
+
 msgctxt "explore.linkCallout.body"
 msgid "Right-click any video, playlist or channel link on the page to download it with your active profile, pick another profile, or open the step-by-step flow."
 msgstr "לחצו לחיצה ימנית על כל קישור לסרטון, לרשימת השמעה או לערוץ בדף כדי להוריד אותו עם הפרופיל הפעיל, לבחור פרופיל אחר או לפתוח את התהליך שלב אחר שלב."
@@ -349,6 +373,10 @@ msgstr "הורדת ההעלאות ברקע"
 msgctxt "explore.linkMenu.background.watchLater"
 msgid "Download Watch later in the background"
 msgstr "הורדת “לצפייה בהמשך” ברקע"
+
+msgctxt "explore.linkMenu.chooseFromList"
+msgid "Choose what to download…"
+msgstr "בחרו מה להוריד…"
 
 msgctxt "explore.linkMenu.copyLink"
 msgid "Copy link"
@@ -442,10 +470,6 @@ msgctxt "explore.nudge.useExplore"
 msgid "Use Explore sign-in"
 msgstr "שימוש בהתחברות ל“גילוי”"
 
-msgctxt "explore.settings.description"
-msgid "Browse YouTube or any other site inside Creelbox, and sign in for videos that need an account."
-msgstr "גלשו ב-YouTube או באתר אחר בתוך Creelbox, והתחברו כדי להוריד סרטונים שדורשים חשבון."
-
 msgctxt "explore.settings.idleUnload"
 msgid "Free memory while away"
 msgstr "שחרור זיכרון בזמן היעדרות"
@@ -490,13 +514,102 @@ msgctxt "explore.settings.signOutDescription"
 msgid "Clears your sign-ins and browsing data in Explore, on every site."
 msgstr "מוחק את ההתחברויות ואת נתוני הגלישה שלכם ב“גילוי”, בכל האתרים."
 
-msgctxt "explore.settings.title"
-msgid "Explore"
-msgstr "גילוי"
+msgctxt "explore.sniffer.activeProfile"
+msgid "Active profile"
+msgstr "פרופיל פעיל"
+
+#. Plural form "one" for he: used for counts like 1.
+msgctxt "explore.sniffer.detected_one"
+msgid "{{count}} detected"
+msgstr "{{count}} זוהה"
+
+#. Plural form "other" for he: used for counts like 0, 3, 4, 5, 6, 7.
+msgctxt "explore.sniffer.detected_other"
+msgid "{{count}} detected"
+msgstr "{{count}} זוהו"
+
+#. Plural form "two" for he: used for counts like 2.
+msgctxt "explore.sniffer.detected_two"
+msgid "{{count}} detected"
+msgstr "{{count}} זוהו"
+
+msgctxt "explore.sniffer.empty"
+msgid "Nothing playable found on this page."
+msgstr "לא נמצא תוכן שניתן להפעלה בדף זה."
+
+msgctxt "explore.sniffer.failed"
+msgid "Could not read this page."
+msgstr "לא ניתן היה לקרוא דף זה."
+
+#. Plural form "one" for he: used for counts like 1.
+msgctxt "explore.sniffer.found_one"
+msgid "{{count}} playable stream on this page"
+msgstr "{{count}} זרם שניתן להפעלה בדף זה"
+
+#. Plural form "other" for he: used for counts like 0, 3, 4, 5, 6, 7.
+msgctxt "explore.sniffer.found_other"
+msgid "{{count}} playable streams on this page"
+msgstr "{{count}} זרמים שניתן להפעלה בדף זה"
+
+#. Plural form "two" for he: used for counts like 2.
+msgctxt "explore.sniffer.found_two"
+msgid "{{count}} playable streams on this page"
+msgstr "{{count}} זרמים שניתן להפעלה בדף זה"
+
+msgctxt "explore.sniffer.open"
+msgid "Streams on this page"
+msgstr "זרמים בדף זה"
+
+msgctxt "explore.sniffer.pickSome"
+msgid "Pick a stream above"
+msgstr "בחרו זרם למעלה"
+
+msgctxt "explore.sniffer.pullOne"
+msgid "Download {{title}}"
+msgstr "הורדת {{title}}"
+
+#. Plural form "one" for he: used for counts like 1.
+msgctxt "explore.sniffer.pullSelected_one"
+msgid "Download {{count}} selected"
+msgstr "הורדת {{count}} נבחר"
+
+#. Plural form "other" for he: used for counts like 0, 3, 4, 5, 6, 7.
+msgctxt "explore.sniffer.pullSelected_other"
+msgid "Download {{count}} selected"
+msgstr "הורדת {{count}} נבחרים"
+
+#. Plural form "two" for he: used for counts like 2.
+msgctxt "explore.sniffer.pullSelected_two"
+msgid "Download {{count}} selected"
+msgstr "הורדת {{count}} נבחרים"
+
+msgctxt "explore.sniffer.reading"
+msgid "Reading the page…"
+msgstr "קורא את הדף…"
+
+msgctxt "explore.sniffer.title"
+msgid "Detected on page"
+msgstr "זוהה בדף"
 
 msgctxt "explore.tabLabel"
 msgid "Explore"
 msgstr "גילוי"
+
+msgctxt "explore.tabs.aria"
+msgid "Open pages"
+msgstr "דפים פתוחים"
+
+msgctxt "explore.tabs.close"
+msgid "Close this page"
+msgstr "סגירת דף זה"
+
+msgctxt "explore.tabs.open"
+msgid "New page"
+msgstr "דף חדש"
+
+msgctxt "explore.tabs.untitled"
+msgid "New page"
+msgstr "דף חדש"
 
 msgctxt "explore.toolbar.adBlock.accountNote"
 msgid "YouTube may push back on ad blockers for signed-in accounts."
@@ -505,6 +618,21 @@ msgstr "YouTube עשוי להתנגד לחוסמי פרסומות בחשבונו
 msgctxt "explore.toolbar.adBlock.aria"
 msgid "Ad blocker"
 msgstr "חוסם פרסומות"
+
+#. Plural form "one" for he: used for counts like 1.
+msgctxt "explore.toolbar.adBlock.blocked_one"
+msgid "{{count}} request blocked on this page"
+msgstr "{{count}} בקשה נחסמה בדף זה"
+
+#. Plural form "other" for he: used for counts like 0, 3, 4, 5, 6, 7.
+msgctxt "explore.toolbar.adBlock.blocked_other"
+msgid "{{count}} requests blocked on this page"
+msgstr "{{count}} בקשות נחסמו בדף זה"
+
+#. Plural form "two" for he: used for counts like 2.
+msgctxt "explore.toolbar.adBlock.blocked_two"
+msgid "{{count}} requests blocked on this page"
+msgstr "{{count}} בקשות נחסמו בדף זה"
 
 msgctxt "explore.toolbar.adBlock.off"
 msgid "Ad blocker: off — click to turn on"
@@ -534,6 +662,14 @@ msgctxt "explore.toolbar.aria"
 msgid "Explore browser controls"
 msgstr "פקדי הדפדפן של “גילוי”"
 
+msgctxt "explore.toolbar.autoDownload.aria"
+msgid "Auto-download copied links"
+msgstr "הורדה אוטומטית של קישורים שהועתקו"
+
+msgctxt "explore.toolbar.autoDownload.hint"
+msgid "Auto-download copied links with {{profileName}}"
+msgstr "הורדה אוטומטית של קישורים שהועתקו עם {{profileName}}"
+
 msgctxt "explore.toolbar.back"
 msgid "Back"
 msgstr "אחורה"
@@ -550,6 +686,14 @@ msgctxt "explore.toolbar.downloadWithProfile"
 msgid "Download · {{profileName}}"
 msgstr "הורדה · {{profileName}}"
 
+msgctxt "explore.toolbar.focus"
+msgid "Cinema focus"
+msgstr "מיקוד קולנועי"
+
+msgctxt "explore.toolbar.focusExit"
+msgid "Leave cinema focus"
+msgstr "יציאה ממיקוד קולנועי"
+
 msgctxt "explore.toolbar.forward"
 msgid "Forward"
 msgstr "קדימה"
@@ -563,12 +707,16 @@ msgid "Open a video, playlist, or channel to download it"
 msgstr "פתחו סרטון, רשימת השמעה או ערוץ כדי להוריד אותם"
 
 msgctxt "explore.toolbar.home"
-msgid "YouTube home"
-msgstr "דף הבית של YouTube"
+msgid "Explore home"
+msgstr "דף הבית של גילוי"
 
 msgctxt "explore.toolbar.interactiveHint"
 msgid "Interactive Download: choose format, subtitles and more…"
 msgstr "הורדה אינטראקטיבית: בחירת פורמט, כתוביות ועוד…"
+
+msgctxt "explore.toolbar.mute"
+msgid "Mute this page"
+msgstr "השתקת דף זה"
 
 msgctxt "explore.toolbar.refusedHint"
 msgid "Explore can't open that address."
@@ -577,6 +725,18 @@ msgstr "“גילוי” לא יכול לפתוח את הכתובת הזו."
 msgctxt "explore.toolbar.reload"
 msgid "Reload"
 msgstr "רענון"
+
+msgctxt "explore.toolbar.scheme.insecure"
+msgid "Not encrypted"
+msgstr "לא מוצפן"
+
+msgctxt "explore.toolbar.scheme.none"
+msgid "No page loaded"
+msgstr "לא נטען דף"
+
+msgctxt "explore.toolbar.scheme.secure"
+msgid "Encrypted connection"
+msgstr "חיבור מוצפן"
 
 msgctxt "explore.toolbar.searchTooLong"
 msgid "That search is too long."
@@ -589,6 +749,10 @@ msgstr "הסרטון הזה"
 msgctxt "explore.toolbar.thisVideoHint"
 msgid "Download just this video with {{profileName}}"
 msgstr "הורדת הסרטון הזה בלבד עם {{profileName}}"
+
+msgctxt "explore.toolbar.unmute"
+msgid "Unmute this page"
+msgstr "ביטול השתקת דף זה"
 
 msgctxt "explore.toolbar.zoom.hint"
 msgid "Page zoom: {{percent}}%"
@@ -800,6 +964,10 @@ msgstr "התיקייה הזו עמוקה מדי עבור המערכת שלכם. 
 msgctxt "notifications.filenameTemplateCannotFit"
 msgid "This video's name can't fit every part of your template, so the default name was used."
 msgstr "שם הסרטון הזה אינו יכול להכיל את כל חלקי התבנית שלכם, ולכן נעשה שימוש בשם ברירת המחדל."
+
+msgctxt "notifications.folderPickerFailed"
+msgid "Could not open the folder picker."
+msgstr "לא ניתן היה לפתוח את בורר התיקיות."
 
 msgctxt "notifications.folderSelectFailed"
 msgid "Could not open the folder picker."
@@ -1138,6 +1306,10 @@ msgctxt "playlistPresets.videoFormatDesc.mp4"
 msgid "Prefer H.264 video + AAC audio in MP4 when possible"
 msgstr "העדפת וידאו H.264 ושמע AAC בתוך MP4 כשאפשר"
 
+msgctxt "queue.addUrl"
+msgid "Add URL"
+msgstr "הוספת כתובת URL"
+
 msgctxt "queue.artifact.companion"
 msgid "Companion"
 msgstr "נלווה"
@@ -1186,8 +1358,8 @@ msgid "Remove each download from the list a few seconds after it finishes. Files
 msgstr "הסרת כל הורדה מהרשימה כמה שניות אחרי שהסתיימה. הקבצים נשארים בתיקייה שלכם."
 
 msgctxt "queue.autoRemoveCompleted.label"
-msgid "Auto-clear done"
-msgstr "ניקוי אוטומטי של ההורדות שהושלמו"
+msgid "Auto-clear"
+msgstr "ניקוי אוטומטי"
 
 msgctxt "queue.cancelAllTitle"
 msgid "Cancel all active and pending downloads"
@@ -1299,6 +1471,10 @@ msgctxt "queue.empty"
 msgid "Queued downloads will appear here"
 msgstr "הורדות שבתור יופיעו כאן"
 
+msgctxt "queue.emptyDescription"
+msgid "Downloads you start from the URL box, from Explore, or with the global hotkey land here."
+msgstr "הורדות שתתחילו מתיבת ה-URL, מתוך גילוי, או עם קיצור הדרך הגלובלי יופיעו כאן."
+
 msgctxt "queue.filterAll"
 msgid "All"
 msgstr "הכול"
@@ -1307,13 +1483,177 @@ msgctxt "queue.filtersLabel"
 msgid "Queue status filters"
 msgstr "מסנני מצב התור"
 
+msgctxt "queue.find.allSites"
+msgid "All sites"
+msgstr "כל האתרים"
+
+msgctxt "queue.find.clear"
+msgid "Clear"
+msgstr "ניקוי"
+
+msgctxt "queue.find.media.all"
+msgid "All types"
+msgstr "כל הסוגים"
+
+msgctxt "queue.find.media.audio"
+msgid "Audio only"
+msgstr "אודיו בלבד"
+
+msgctxt "queue.find.media.subtitles"
+msgid "Subtitles"
+msgstr "כתוביות"
+
+msgctxt "queue.find.media.video"
+msgid "Video"
+msgstr "וידאו"
+
+msgctxt "queue.find.mediaLabel"
+msgid "Filter by what it saves"
+msgstr "סינון לפי מה שנשמר"
+
+msgctxt "queue.find.noMatches"
+msgid "No downloads match your filters"
+msgstr "אין הורדות התואמות למסננים שלכם"
+
+msgctxt "queue.find.noMatchesDescription"
+msgid "Try clearing the search or switching back to All."
+msgstr "נסו לנקות את החיפוש או לחזור ל\"הכל\"."
+
+msgctxt "queue.find.placeholder"
+msgid "Search title, URL, format…"
+msgstr "חיפוש כותרת, URL, פורמט…"
+
+msgctxt "queue.find.reset"
+msgid "Reset filters"
+msgstr "איפוס מסננים"
+
+msgctxt "queue.find.siteLabel"
+msgid "Filter by site"
+msgstr "סינון לפי אתר"
+
 msgctxt "queue.globalActionsLabel"
 msgid "All items"
 msgstr "כל הפריטים"
 
-msgctxt "queue.header"
-msgid "Downloads"
-msgstr "הורדות"
+msgctxt "queue.inspector.added"
+msgid "Added"
+msgstr "נוסף"
+
+msgctxt "queue.inspector.copied"
+msgid "Copied"
+msgstr "הועתק"
+
+msgctxt "queue.inspector.copyLink"
+msgid "Copy link"
+msgstr "העתקת קישור"
+
+msgctxt "queue.inspector.copyLogs"
+msgid "Copy diagnostic log"
+msgstr "העתקת יומן אבחון"
+
+msgctxt "queue.inspector.details"
+msgid "Details"
+msgstr "פרטים"
+
+msgctxt "queue.inspector.emptyDescription"
+msgid "Pick a row to see where it came from, what it is saving and which files it made."
+msgstr "בחרו שורה כדי לראות מאיפה היא הגיעה, מה היא שומרת ואילו קבצים נוצרו."
+
+msgctxt "queue.inspector.emptyTitle"
+msgid "Nothing selected"
+msgstr "לא נבחר דבר"
+
+msgctxt "queue.inspector.errorTitle"
+msgid "Couldn't complete transfer"
+msgstr "לא ניתן היה להשלים את ההעברה"
+
+msgctxt "queue.inspector.files"
+msgid "Files ({{count}})"
+msgstr "קבצים ({{count}})"
+
+msgctxt "queue.inspector.finished"
+msgid "Finished"
+msgstr "הסתיים"
+
+msgctxt "queue.inspector.format"
+msgid "Format"
+msgstr "פורמט"
+
+msgctxt "queue.inspector.inspectLogs"
+msgid "Inspect logs"
+msgstr "בדיקת יומנים"
+
+msgctxt "queue.inspector.label"
+msgid "Download details"
+msgstr "פרטי הורדה"
+
+msgctxt "queue.inspector.logs"
+msgid "Logs"
+msgstr "יומנים"
+
+msgctxt "queue.inspector.missing"
+msgid "Missing"
+msgstr "חסר"
+
+msgctxt "queue.inspector.noFiles"
+msgid "No files yet."
+msgstr "עדיין אין קבצים."
+
+msgctxt "queue.inspector.noLogs"
+msgid "Nothing yet. A log covers the run you are in; it is not kept across restarts."
+msgstr "עדיין אין יומנים. יומן מכסה את ההרצה הנוכחית; הוא לא נשמר לאחר הפעלה מחדש."
+
+msgctxt "queue.inspector.notSet"
+msgid "Not set"
+msgstr "לא הוגדר"
+
+msgctxt "queue.inspector.off"
+msgid "Off"
+msgstr "כבוי"
+
+msgctxt "queue.inspector.openFolder"
+msgid "Open"
+msgstr "פתיחה"
+
+msgctxt "queue.inspector.progress"
+msgid "Progress"
+msgstr "התקדמות"
+
+msgctxt "queue.inspector.remove"
+msgid "Remove"
+msgstr "הסרה"
+
+msgctxt "queue.inspector.retryNow"
+msgid "Retry Now"
+msgstr "ניסיון חוזר כעת"
+
+msgctxt "queue.inspector.savingTo"
+msgid "Saving to"
+msgstr "שמירה ב-"
+
+msgctxt "queue.inspector.source"
+msgid "Source"
+msgstr "מקור"
+
+msgctxt "queue.inspector.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "queue.inspector.state"
+msgid "State"
+msgstr "מצב"
+
+msgctxt "queue.inspector.subtitles"
+msgid "Subtitles"
+msgstr "כתוביות"
+
+msgctxt "queue.inspector.unknown"
+msgid "Unknown"
+msgstr "לא ידוע"
+
+msgctxt "queue.inspectorToggle"
+msgid "Show or hide the details panel"
+msgstr "הצגה או הסתרה של לוח הפרטים"
 
 msgctxt "queue.item.audioKept"
 msgid "Sound not removed"
@@ -1335,6 +1675,10 @@ msgctxt "queue.item.openDestinationFolder"
 msgid "Open destination folder"
 msgstr "פתיחת תיקיית היעד"
 
+msgctxt "queue.item.openDestinationFolderShort"
+msgid "Reveal"
+msgstr "חשיפה"
+
 msgctxt "queue.item.pause"
 msgid "Pause"
 msgstr "השהיה"
@@ -1346,6 +1690,10 @@ msgstr "ממתינים בלבד"
 msgctxt "queue.item.pullNow"
 msgid "Pull now — skip the queue"
 msgstr "הורדה מיידית — דילוג על התור"
+
+msgctxt "queue.item.pullNowShort"
+msgid "Prioritize"
+msgstr "תעדוף"
 
 msgctxt "queue.item.qualityLimited"
 msgid "Limited to {{height}}p"
@@ -1427,6 +1775,10 @@ msgctxt "queue.item.waitingHint"
 msgid "{{site}} is rate-limiting this connection. Creelbox fetches this link's details after {{time}}, so the limit can clear."
 msgstr "{{site}} מגביל את קצב הבקשות מהחיבור הזה. Creelbox יאחזר את פרטי הקישור הזה אחרי {{time}}, כדי שההגבלה תוסר."
 
+msgctxt "queue.item.waitingHintDownload"
+msgid "{{site}} is rate-limiting this connection. Creelbox starts no download from {{site}} before {{time}}, so the limit can clear."
+msgstr "{{site}} מגביל את מהירות החיבור הזה. Creelbox לא תתחיל הורדה מ-{{site}} לפני {{time}}, כדי שההגבלה תוכל להתאפס."
+
 msgctxt "queue.listOffer.dismiss"
 msgid "Dismiss"
 msgstr "סגירה"
@@ -1483,6 +1835,10 @@ msgctxt "queue.listOffer.hint"
 msgid "Adds the list as its own row. This video is left out."
 msgstr "מוסיף את הרשימה כשורה נפרדת. הסרטון הזה לא נכלל."
 
+msgctxt "queue.pauseAll"
+msgid "Pause All"
+msgstr "השהיית הכל"
+
 msgctxt "queue.pauseAllTitle"
 msgid "Pause every active download and stop new ones from starting"
 msgstr "השהיית כל ההורדות הפעילות ומניעת התחלה של הורדות חדשות"
@@ -1490,6 +1846,38 @@ msgstr "השהיית כל ההורדות הפעילות ומניעת התחלה 
 msgctxt "queue.pausedBanner"
 msgid "The queue is paused — waiting items won't start until you resume it"
 msgstr "התור מושהה — פריטים ממתינים לא יתחילו עד שתחדשו אותו"
+
+msgctxt "queue.quickAdd.cancel"
+msgid "Cancel"
+msgstr "ביטול"
+
+msgctxt "queue.quickAdd.confirm"
+msgid "Add to queue"
+msgstr "הוספה לתור"
+
+msgctxt "queue.quickAdd.description"
+msgid "Downloads it with the profile in force. The URL screen is where a download is set up in full."
+msgstr "מוריד עם הפרופיל הפעיל. מסך ה-URL הוא המקום שבו מגדירים הורדה במלואה."
+
+msgctxt "queue.quickAdd.placeholder"
+msgid "https://www.youtube.com/watch?v=…"
+msgstr "https://www.youtube.com/watch?v=…"
+
+msgctxt "queue.quickAdd.profileLabel"
+msgid "Downloads with"
+msgstr "הורדה עם"
+
+msgctxt "queue.quickAdd.title"
+msgid "Add a link to the queue"
+msgstr "הוספת קישור לתור"
+
+msgctxt "queue.quickAdd.urlLabel"
+msgid "Link"
+msgstr "קישור"
+
+msgctxt "queue.resumeAll"
+msgid "Resume All"
+msgstr "המשך הכל"
 
 msgctxt "queue.resumeAllTitle"
 msgid "Resume paused downloads and let the queue keep going"
@@ -1499,17 +1887,115 @@ msgctxt "queue.resumeQueueAction"
 msgid "Resume queue"
 msgstr "חידוש התור"
 
-msgctxt "queue.selectedActionsLabel"
-msgid "Selected items"
-msgstr "פריטים נבחרים"
+#. Plural form "one" for he: used for counts like 1.
+msgctxt "queue.retryFailed_one"
+msgid "Retry Failed ({{count}})"
+msgstr "ניסיון חוזר לכשל ({{count}})"
 
-msgctxt "queue.selectionSummary"
-msgid "{{selected}} selected · {{total}} total"
-msgstr "{{selected}} נבחרו · {{total}} בסך הכול"
+#. Plural form "other" for he: used for counts like 0, 3, 4, 5, 6, 7.
+msgctxt "queue.retryFailed_other"
+msgid "Retry Failed ({{count}})"
+msgstr "ניסיון חוזר לכשל ({{count}})"
+
+#. Plural form "two" for he: used for counts like 2.
+msgctxt "queue.retryFailed_two"
+msgid "Retry Failed ({{count}})"
+msgstr "ניסיון חוזר לכשל ({{count}})"
+
+msgctxt "queue.select.all"
+msgid "Select every download shown"
+msgstr "בחירת כל ההורדות המוצגות"
+
+msgctxt "queue.select.clear"
+msgid "Clear"
+msgstr "ניקוי"
+
+#. Plural form "one" for he: used for counts like 1.
+msgctxt "queue.select.count_one"
+msgid "{{count}} selected"
+msgstr "{{count}} נבחר"
+
+#. Plural form "other" for he: used for counts like 0, 3, 4, 5, 6, 7.
+msgctxt "queue.select.count_other"
+msgid "{{count}} selected"
+msgstr "{{count}} נבחרו"
+
+#. Plural form "two" for he: used for counts like 2.
+msgctxt "queue.select.count_two"
+msgid "{{count}} selected"
+msgstr "{{count}} נבחרו"
+
+msgctxt "queue.select.row"
+msgid "Select {{title}}"
+msgstr "בחירת {{title}}"
+
+msgctxt "queue.sort.addedDesc"
+msgid "Newest first"
+msgstr "הכי חדש ראשון"
+
+msgctxt "queue.sort.label"
+msgid "Sort the queue"
+msgstr "מיון התור"
+
+msgctxt "queue.sort.progressDesc"
+msgid "Progress"
+msgstr "התקדמות"
+
+msgctxt "queue.sort.sizeDesc"
+msgid "Largest size"
+msgstr "גודל מקסימלי"
+
+msgctxt "queue.sort.statusAsc"
+msgid "Status"
+msgstr "סטטוס"
+
+msgctxt "queue.sort.titleAsc"
+msgid "Title A–Z"
+msgstr "כותרת א–ת"
+
+msgctxt "queue.statusGroup.active"
+msgid "Active"
+msgstr "פעיל"
+
+msgctxt "queue.statusGroup.all"
+msgid "All"
+msgstr "הכל"
+
+msgctxt "queue.statusGroup.done"
+msgid "Completed"
+msgstr "הושלם"
+
+msgctxt "queue.statusGroup.error"
+msgid "Error"
+msgstr "שגיאה"
+
+msgctxt "queue.statusGroup.paused"
+msgid "Paused"
+msgstr "מושהה"
+
+msgctxt "queue.statusStrip.build"
+msgid "Creelbox {{version}}"
+msgstr "Creelbox {{version}}"
+
+msgctxt "queue.statusStrip.profile"
+msgid "Profile: {{name}}"
+msgstr "פרופיל: {{name}}"
+
+msgctxt "queue.statusStrip.switchProfile"
+msgid "Change the profile in force: {{name}}"
+msgstr "שינוי הפרופיל הפעיל: {{name}}"
+
+msgctxt "queue.summaryBar"
+msgid "{{active}} active • {{paused}} paused • {{done}} completed • {{error}} errors"
+msgstr "{{active}} פעילים • {{paused}} מושהים • {{done}} הושלמו • {{error}} שגיאות"
 
 msgctxt "queue.tabLabel"
 msgid "Downloads"
 msgstr "הורדות"
+
+msgctxt "queue.table.actions"
+msgid "Actions"
+msgstr "פעולות"
 
 msgctxt "queue.table.added"
 msgid "Added"
@@ -1603,6 +2089,33 @@ msgctxt "queue.tabTip"
 msgid "Downloads live in the Downloads tab now — open it anytime to track progress."
 msgstr "ההורדות נמצאות עכשיו בכרטיסייה “הורדות” — פתחו אותה בכל עת כדי לעקוב אחר ההתקדמות."
 
+#. Plural form "one" for he: used for counts like 1.
+msgctxt "queue.totalCount_one"
+msgid "{{count}} total"
+msgstr "{{count}} סה\"כ"
+
+#. Plural form "other" for he: used for counts like 0, 3, 4, 5, 6, 7.
+msgctxt "queue.totalCount_other"
+msgid "{{count}} total"
+msgstr "{{count}} סה\"כ"
+
+#. Plural form "two" for he: used for counts like 2.
+msgctxt "queue.totalCount_two"
+msgid "{{count}} total"
+msgstr "{{count}} סה\"כ"
+
+msgctxt "queue.view.cards"
+msgid "Show as cards"
+msgstr "הצגה ככרטיסים"
+
+msgctxt "queue.view.label"
+msgid "How downloads are shown"
+msgstr "איך מוצגות הורדות"
+
+msgctxt "queue.view.table"
+msgid "Show as a table"
+msgstr "הצגה כטבלה"
+
 msgctxt "releaseNotes.continue"
 msgid "Continue"
 msgstr "המשך"
@@ -1674,6 +2187,14 @@ msgstr "בדקו את חיבור האינטרנט ונסו שוב."
 msgctxt "repair.causes.downloadFailed.title"
 msgid "Couldn't download what Creelbox needs"
 msgstr "לא ניתן היה להוריד את מה ש-Creelbox צריך"
+
+msgctxt "repair.causes.downloadStalled.body"
+msgid "Your connection to the download server is too slow or keeps dropping. Try again."
+msgstr "החיבור שלך לשרת ההורדה איטי מדי או מתנתק. נסו שוב."
+
+msgctxt "repair.causes.downloadStalled.title"
+msgid "The download stopped moving"
+msgstr "ההורדה הפסיקה להתקדם"
 
 msgctxt "repair.causes.extractFailed.body"
 msgid "Try again to download it fresh."
@@ -1782,10 +2303,6 @@ msgstr "ההגדרה נעצרה"
 msgctxt "repair.title"
 msgid "Setup needs your help"
 msgstr "ההגדרה זקוקה לעזרתכם"
-
-msgctxt "selectionOrder.editorTitle"
-msgid "How this profile picks"
-msgstr "איך הפרופיל הזה בוחר"
 
 msgctxt "selectionOrder.rank.aacFileType.label"
 msgid "AAC audio"
@@ -1978,6 +2495,321 @@ msgstr "למה זה?"
 msgctxt "selectionOrder.whyTitle"
 msgid "Why the profile picked this"
 msgstr "למה הפרופיל בחר בזה"
+
+msgctxt "settings.appearance.aboutDesc"
+msgid "Version and licence, sharing, and telling us what is wrong."
+msgstr "גרסה ורישיון, שיתוף, ודיווח על בעיות."
+
+msgctxt "settings.appearance.language"
+msgid "Language"
+msgstr "שפה"
+
+msgctxt "settings.appearance.languageDesc"
+msgid "Creelbox speaks fifty."
+msgstr "Creelbox דוברת חמישים שפות."
+
+msgctxt "settings.appearance.theme"
+msgid "Theme"
+msgstr "ערכת נושא"
+
+msgctxt "settings.appearance.themeCycleSub"
+msgid "The rail button cycles the same setting"
+msgstr "כפתור המסילה מחליף את אותה הגדרה"
+
+msgctxt "settings.appearance.themeDarkSub"
+msgid "Creelbox dark ink"
+msgstr "דיו כהה של Creelbox"
+
+msgctxt "settings.appearance.themeDesc"
+msgid "Follow the system, or pick light or dark. The rail button cycles the same setting."
+msgstr "עקבו אחר המערכת, או בחרו בהיר או כהה. כפתור המסילה מחליף את אותה הגדרה."
+
+msgctxt "settings.appearance.themeLightSub"
+msgid "Clean mint & white"
+msgstr "מנטה ולבן נקיים"
+
+msgctxt "settings.appearance.themeSystemSub"
+msgid "Follow OS appearance"
+msgstr "עקבו אחר מראה מערכת ההפעלה"
+
+msgctxt "settings.appearance.zoom"
+msgid "Interface size"
+msgstr "גודל ממשק"
+
+msgctxt "settings.appearance.zoomDesc"
+msgid "Scales every screen."
+msgstr "משנה את קנה המידה של כל מסך."
+
+msgctxt "settings.autoSaved"
+msgid "Auto-saved"
+msgstr "נשמר אוטומטית"
+
+msgctxt "settings.behavior.reportsFootnote"
+msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
+msgstr "שם את היומנים ופרטי האפליקציה שלך בקובץ אחד בתיקיית ההורדות, מוכן לצירוף לגיליון GitHub. שם תיקיית המשתמש שלך מוסר; קישורי וידאו וכותרות נשארים."
+
+msgctxt "settings.files.resetDefault"
+msgid "Reset default"
+msgstr "איפוס לברירת מחדל"
+
+msgctxt "settings.groups.about"
+msgid "About Creelbox"
+msgstr "אודות Creelbox"
+
+msgctxt "settings.groups.appearance"
+msgid "Appearance"
+msgstr "מראה"
+
+msgctxt "settings.groups.atOnce"
+msgid "At the same time"
+msgstr "בו-זמנית"
+
+msgctxt "settings.groups.connection"
+msgid "Connection"
+msgstr "חיבור"
+
+msgctxt "settings.groups.cookies"
+msgid "Cookies"
+msgstr "עוגיות"
+
+msgctxt "settings.groups.explore"
+msgid "Explore"
+msgstr "גילוי"
+
+msgctxt "settings.groups.failures"
+msgid "When something goes wrong"
+msgstr "כשמשהו משתבש"
+
+msgctxt "settings.groups.files"
+msgid "Names and folders"
+msgstr "שמות ותיקיות"
+
+msgctxt "settings.groups.media"
+msgid "Media preferences"
+msgstr "העדפות מדיה"
+
+msgctxt "settings.groups.pacing"
+msgid "Pacing"
+msgstr "קצב"
+
+msgctxt "settings.groups.playlists"
+msgid "Playlists"
+msgstr "רשימות השמעה"
+
+msgctxt "settings.groups.shortcut"
+msgid "Shortcut"
+msgstr "קיצור דרך"
+
+msgctxt "settings.groups.speed"
+msgid "Speed"
+msgstr "מהירות"
+
+msgctxt "settings.groups.whileRunning"
+msgid "While it runs"
+msgstr "בזמן הרצה"
+
+msgctxt "settings.nav.about"
+msgid "About"
+msgstr "אודות"
+
+msgctxt "settings.nav.appearance"
+msgid "Appearance"
+msgstr "מראה"
+
+msgctxt "settings.nav.behavior"
+msgid "Behaviour"
+msgstr "התנהגות"
+
+msgctxt "settings.nav.cookies"
+msgid "Cookies"
+msgstr "עוגיות"
+
+msgctxt "settings.nav.downloads"
+msgid "Downloads"
+msgstr "הורדות"
+
+msgctxt "settings.nav.explore"
+msgid "Explore"
+msgstr "גילוי"
+
+msgctxt "settings.nav.files"
+msgid "Files and folders"
+msgstr "קבצים ותיקיות"
+
+msgctxt "settings.nav.heading"
+msgid "Settings"
+msgstr "הגדרות"
+
+msgctxt "settings.nav.label"
+msgid "Settings sections"
+msgstr "סעיפי הגדרות"
+
+msgctxt "settings.nav.network"
+msgid "Network"
+msgstr "רשת"
+
+msgctxt "settings.nav.playlists"
+msgid "Playlists"
+msgstr "רשימות השמעה"
+
+msgctxt "settings.nav.profiles"
+msgid "Profiles"
+msgstr "פרופילים"
+
+msgctxt "settings.navGroup.browser"
+msgid "Browser & Auth"
+msgstr "דפדפן ואימות"
+
+msgctxt "settings.navGroup.engine"
+msgid "Engine & Network"
+msgstr "מנוע ורשת"
+
+msgctxt "settings.navGroup.general"
+msgid "General"
+msgstr "כללי"
+
+msgctxt "settings.navGroup.system"
+msgid "System"
+msgstr "מערכת"
+
+msgctxt "settings.navPill.all"
+msgid "All"
+msgstr "הכל"
+
+msgctxt "settings.navPill.hidden"
+msgid "Hidden"
+msgstr "מוסתר"
+
+msgctxt "settings.navPill.off"
+msgid "Off"
+msgstr "כבוי"
+
+msgctxt "settings.network.pacingValuesSub"
+msgid "Values are in seconds"
+msgstr "הערכים הם בשניות"
+
+msgctxt "settings.savedFlash"
+msgid "Saved ✓"
+msgstr "נשמר ✓"
+
+msgctxt "settings.search.clear"
+msgid "Clear"
+msgstr "ניקוי"
+
+msgctxt "settings.search.empty"
+msgid "Nothing in settings matches “{{query}}”."
+msgstr "שום דבר בהגדרות לא תואם ל-“{{query}}”."
+
+msgctxt "settings.search.placeholder"
+msgid "Search settings… (Ctrl+F)"
+msgstr "חיפוש הגדרות… (Ctrl+F)"
+
+#. Plural form "one" for he: used for counts like 1.
+msgctxt "settings.search.resultsCount_one"
+msgid "Matched {{count}} section — edit directly below."
+msgstr "נמצא {{count}} סעיף — עריכה ישירה למטה."
+
+#. Plural form "other" for he: used for counts like 0, 3, 4, 5, 6, 7.
+msgctxt "settings.search.resultsCount_other"
+msgid "Matched {{count}} sections — edit directly below."
+msgstr "נמצאו {{count}} סעיפים — עריכה ישירה למטה."
+
+#. Plural form "two" for he: used for counts like 2.
+msgctxt "settings.search.resultsCount_two"
+msgid "Matched {{count}} sections — edit directly below."
+msgstr "נמצאו {{count}} סעיפים — עריכה ישירה למטה."
+
+msgctxt "settings.search.resultsHeading"
+msgid "Search results for “{{query}}”"
+msgstr "תוצאות חיפוש עבור “{{query}}”"
+
+msgctxt "settings.sections.about.lede"
+msgid "What this is, and how to tell us something about it."
+msgstr "מה זה, ואיך לספר לנו משהו על זה."
+
+msgctxt "settings.sections.about.title"
+msgid "About"
+msgstr "אודות"
+
+msgctxt "settings.sections.appearance.lede"
+msgid "How the window looks and what language it speaks."
+msgstr "איך החלון נראה ובאיזו שפה הוא מדבר."
+
+msgctxt "settings.sections.appearance.title"
+msgid "Appearance"
+msgstr "מראה"
+
+msgctxt "settings.sections.behavior.lede"
+msgid "What the app does while it runs, and what it leaves behind."
+msgstr "מה האפליקציה עושה בזמן שהיא רצה, ומה היא משאירה מאחור."
+
+msgctxt "settings.sections.behavior.title"
+msgid "Behaviour"
+msgstr "התנהגות"
+
+msgctxt "settings.sections.cookies.lede"
+msgid "How Creelbox proves to a site that you are signed in."
+msgstr "איך Creelbox מוכיחה לאתר שאתם מחוברים."
+
+msgctxt "settings.sections.cookies.title"
+msgid "Cookies"
+msgstr "עוגיות"
+
+msgctxt "settings.sections.downloads.lede"
+msgid "How many things run at once, and what happens when one fails."
+msgstr "כמה דברים רצים בו-זמנית, ומה קורה כשמשהו נכשל."
+
+msgctxt "settings.sections.downloads.title"
+msgid "Downloads"
+msgstr "הורדות"
+
+msgctxt "settings.sections.explore.lede"
+msgid "The browser built into Creelbox, and the sign-in it keeps."
+msgstr "הדפדפן המובנה ב-Creelbox, והחיבור שהוא שומר."
+
+msgctxt "settings.sections.explore.title"
+msgid "Explore"
+msgstr "גילוי"
+
+msgctxt "settings.sections.files.lede"
+msgid "What a finished download is called and where it lands."
+msgstr "איך נקראת הורדה שהסתיימה ואיפה היא נשמרת."
+
+msgctxt "settings.sections.files.title"
+msgid "Files and folders"
+msgstr "קבצים ותיקיות"
+
+msgctxt "settings.sections.network.lede"
+msgid "How requests leave this machine, and how fast they go out."
+msgstr "איך בקשות עוזבות את המחשב הזה, ובאיזו מהירות הן יוצאות."
+
+msgctxt "settings.sections.network.title"
+msgid "Network"
+msgstr "רשת"
+
+msgctxt "settings.sections.playlists.lede"
+msgid "How much of a long list Creelbox looks at before you choose."
+msgstr "כמה מרשימה ארוכה Creelbox בודקת לפני שאתם בוחרים."
+
+msgctxt "settings.sections.playlists.title"
+msgid "Playlists"
+msgstr "רשימות השמעה"
+
+msgctxt "settings.sections.profiles.lede"
+msgid "Which track and which picture Creelbox reaches for first."
+msgstr "לאיזה מסלול ולאיזו תמונה Creelbox ניגשת קודם."
+
+msgctxt "settings.sections.profiles.title"
+msgid "Profiles"
+msgstr "פרופילים"
+
+msgctxt "settings.stepper.decrease"
+msgid "Fewer: {{label}}"
+msgstr "פחות: {{label}}"
+
+msgctxt "settings.stepper.increase"
+msgid "More: {{label}}"
+msgstr "יותר: {{label}}"
 
 msgctxt "share.copied"
 msgid "Copied!"
@@ -2186,6 +3018,10 @@ msgctxt "status.retryingTransfer"
 msgid "Connection stalled, retrying ({{attempt}}/{{total}})…"
 msgstr "החיבור נתקע, מנסה שוב ({{attempt}}/{{total}})…"
 
+msgctxt "status.retryingWithoutSignIn"
+msgid "Trying again without your Explore sign-in…"
+msgstr "מנסה שוב ללא החיבור שלך בגילוי…"
+
 msgctxt "status.signingInWithExplore"
 msgid "Signing in with your Explore account…"
 msgstr "מתחבר עם חשבון “גילוי” שלכם…"
@@ -2289,6 +3125,22 @@ msgctxt "tray.tooltip"
 msgid "Creelbox"
 msgstr "Creelbox"
 
+msgctxt "update.availablePill"
+msgid "v{{version}} ready"
+msgstr "v{{version}} מוכנה"
+
+msgctxt "update.checkFailed"
+msgid "Could not check for updates"
+msgstr "לא ניתן היה לבדוק עדכונים"
+
+msgctxt "update.checkForUpdates"
+msgid "Check for updates"
+msgstr "בדיקת עדכונים"
+
+msgctxt "update.checking"
+msgid "Checking…"
+msgstr "בודק…"
+
 msgctxt "update.copied"
 msgid "Copied command to clipboard"
 msgstr "הפקודה הועתקה ללוח"
@@ -2312,6 +3164,10 @@ msgstr "הורדת DMG ↗"
 msgctxt "update.downloading"
 msgid "Downloading…"
 msgstr "מוריד…"
+
+msgctxt "update.downloadingPercent"
+msgid "Downloading {{percent}}%"
+msgstr "מוריד {{percent}}%"
 
 msgctxt "update.install"
 msgid "Install & Restart"
@@ -2353,6 +3209,10 @@ msgctxt "update.upgrading"
 msgid "Upgrading…"
 msgstr "משדרג…"
 
+msgctxt "update.upToDate"
+msgid "Up to date"
+msgstr "מעודכן"
+
 #. Plural form "one" for he: used for counts like 1.
 msgctxt "videoCard.chapters_one"
 msgid "{{count}} chapter"
@@ -2373,12 +3233,12 @@ msgid "Loading…"
 msgstr "טוען…"
 
 msgctxt "videoCodec.auto"
-msgid "Auto"
-msgstr "אוטומטי"
+msgid "Auto (AV1 first)"
+msgstr "אוטומטי (AV1 תחילה)"
 
 msgctxt "videoCodec.description"
-msgid "Which codec to take first among streams of the same height. Auto keeps yt-dlp's own order, which favours AV1, the smallest; H.264 plays on older TVs and phones."
-msgstr "איזה קודק לבחור קודם בין זרמים באותו גובה. במצב אוטומטי נשמר הסדר של yt-dlp עצמו, שמעדיף את AV1, הקטן ביותר; H.264 מתנגן בטלוויזיות ובטלפונים ישנים יותר."
+msgid "Which codec to take first among streams of the same height. Auto keeps Creelbox's order: AV1 first, the smallest files, then VP9; H.264 plays on older TVs and phones."
+msgstr "איזה קודק לבחור קודם בין זרמים באותו גובה. מצב אוטומטי שומר על הסדר של Creelbox: AV1 תחילה, הקבצים הקטנים ביותר, ואז VP9; H.264 מתנגן בטלוויזיות ובטלפונים ישנים יותר."
 
 msgctxt "videoCodec.h264"
 msgid "H.264 first"
@@ -2396,43 +3256,104 @@ msgctxt "videoCodec.vp9"
 msgid "VP9 first"
 msgstr "VP9 קודם"
 
-msgctxt "wizard.bulk.acceptedCount"
-msgid "Ready"
-msgstr "מוכנים"
+msgctxt "wizard.blueprint.batchFootnote"
+msgid "Each video resolves your chosen tier independently"
+msgstr "כל סרטון פותר את השכבה שבחרת באופן עצמאי"
 
-msgctxt "wizard.bulk.description"
-msgid "Paste video, playlist, channel, search, or audio URLs. Creelbox will clean duplicates before queueing."
-msgstr "הדביקו כתובות URL של סרטונים, רשימות השמעה, ערוצים, חיפושים או שמע. Creelbox ינקה כפילויות לפני ההוספה לתור."
+msgctxt "wizard.blueprint.collagePill"
+msgid "{{selected}} / {{total}} videos"
+msgstr "{{selected}} / {{total}} סרטונים"
 
-msgctxt "wizard.bulk.emptyPreview"
-msgid "Paste one or more URLs to preview the batch."
-msgstr "הדביקו כתובת URL אחת או יותר כדי להציג תצוגה מקדימה של האצווה."
+msgctxt "wizard.blueprint.downloadNow"
+msgid "Download Now"
+msgstr "הורדה כעת"
 
-msgctxt "wizard.bulk.ignoredCount"
-msgid "Ignored"
-msgstr "התעלמות"
+msgctxt "wizard.blueprint.items"
+msgid "Items"
+msgstr "פריטים"
 
-msgctxt "wizard.bulk.needsAtLeastOne"
-msgid "Add at least one supported URL to continue."
-msgstr "הוסיפו לפחות כתובת URL נתמכת אחת כדי להמשיך."
+msgctxt "wizard.blueprint.itemsCount"
+msgid "{{selected}} of {{total}} videos"
+msgstr "{{selected}} מתוך {{total}} סרטונים"
 
-msgctxt "wizard.bulk.reject.duplicate"
-msgid "Duplicate"
-msgstr "כפילות"
+msgctxt "wizard.blueprint.loadedCount"
+msgid "Playlist ({{count}} loaded)"
+msgstr "רשימת השמעה ({{count}} נטענו)"
 
-msgctxt "wizard.bulk.textareaLabel"
-msgid "URL list"
-msgstr "רשימת כתובות URL"
+msgctxt "wizard.blueprint.mixedProfiles"
+msgid "Mixed profiles ({{count}})"
+msgstr "פרופילים מעורבים ({{count}})"
 
-msgctxt "wizard.bulk.textareaPlaceholder"
-msgid ""
-"https://example.com/video-1\n"
-"https://example.com/video-2\n"
-"https://example.com/video-3"
-msgstr ""
-"https://video.example/one\n"
-"https://video.example/two\n"
-"https://video.example/three"
+msgctxt "wizard.blueprint.none"
+msgid "None"
+msgstr "ללא"
+
+msgctxt "wizard.blueprint.noneSelected"
+msgid "None selected"
+msgstr "לא נבחר דבר"
+
+msgctxt "wizard.blueprint.off"
+msgid "Off"
+msgstr "כבוי"
+
+msgctxt "wizard.blueprint.perItem"
+msgid "Per item"
+msgstr "לפי פריט"
+
+msgctxt "wizard.blueprint.perProfileFolders"
+msgid "Each profile's folder"
+msgstr "תיקייה לכל פרופיל"
+
+msgctxt "wizard.blueprint.pillWithSize"
+msgid "Blueprint · {{size}}"
+msgstr "תוכנית · {{size}}"
+
+msgctxt "wizard.blueprint.probedReady"
+msgid "Probed & ready"
+msgstr "נבדק ומוכן"
+
+#. Plural form "one" for he: used for counts like 1.
+msgctxt "wizard.blueprint.queueNowCount_one"
+msgid "Queue {{count}} Item Now"
+msgstr "הוספת {{count}} פריט לתור כעת"
+
+#. Plural form "other" for he: used for counts like 0, 3, 4, 5, 6, 7.
+msgctxt "wizard.blueprint.queueNowCount_other"
+msgid "Queue {{count}} Items Now"
+msgstr "הוספת {{count}} פריטים לתור כעת"
+
+#. Plural form "two" for he: used for counts like 2.
+msgctxt "wizard.blueprint.queueNowCount_two"
+msgid "Queue {{count}} Items Now"
+msgstr "הוספת {{count}} פריטים לתור כעת"
+
+msgctxt "wizard.blueprint.sbChapters"
+msgid "Chapters"
+msgstr "פרקים"
+
+msgctxt "wizard.blueprint.sbRemove"
+msgid "Remove"
+msgstr "הסרה"
+
+msgctxt "wizard.blueprint.sbWithCount"
+msgid "{{mode}} ({{count}})"
+msgstr "{{mode}} ({{count}})"
+
+msgctxt "wizard.blueprint.singleFootnote"
+msgid "Uses your chosen format and save options"
+msgstr "משתמש בפורמט ובאפשרויות השמירה שבחרת"
+
+msgctxt "wizard.blueprint.singleItem"
+msgid "1 video"
+msgstr "סרטון 1"
+
+msgctxt "wizard.blueprint.singleTag"
+msgid "Single"
+msgstr "בודד"
+
+msgctxt "wizard.blueprint.trigger"
+msgid "Blueprint"
+msgstr "תוכנית"
 
 msgctxt "wizard.bulk.title"
 msgid "Bulk URLs"
@@ -2527,10 +3448,6 @@ msgctxt "wizard.confirm.labelVideo"
 msgid "Video"
 msgstr "וידאו"
 
-msgctxt "wizard.confirm.landIn"
-msgid "Your file will land in"
-msgstr "הקובץ שלכם יישמר בתיקייה"
-
 #. Plural form "one" for he: used for counts like 1.
 msgctxt "wizard.confirm.landInMultiProfile_one"
 msgid "It'll land in the destination below"
@@ -2569,13 +3486,20 @@ msgctxt "wizard.confirm.profileBreakdownHeading"
 msgid "Profiles in this batch"
 msgstr "פרופילים באצווה זו"
 
-msgctxt "wizard.confirm.pullIt"
-msgid "Pull it! ↓"
-msgstr "מורידים! ↓"
+#. Plural form "one" for he: used for counts like 1.
+msgctxt "wizard.confirm.queueCountButton_one"
+msgid "Queue {{count}} Item"
+msgstr "הוספת {{count}} פריט לתור"
 
-msgctxt "wizard.confirm.pullItTooltip"
-msgid "Skips the queue — starts now, runs alongside other active downloads"
-msgstr "מדלג על התור — מתחיל עכשיו, פועל לצד הורדות פעילות אחרות"
+#. Plural form "other" for he: used for counts like 0, 3, 4, 5, 6, 7.
+msgctxt "wizard.confirm.queueCountButton_other"
+msgid "Queue {{count}} Items"
+msgstr "הוספת {{count}} פריטים לתור"
+
+#. Plural form "two" for he: used for counts like 2.
+msgctxt "wizard.confirm.queueCountButton_two"
+msgid "Queue {{count}} Items"
+msgstr "הוספת {{count}} פריטים לתור"
 
 msgctxt "wizard.confirm.readyHeadline"
 msgid "Ready to pull it in!"
@@ -2633,6 +3557,10 @@ msgctxt "wizard.folder.pictures"
 msgid "Pictures"
 msgstr "תמונות"
 
+msgctxt "wizard.folder.subfolder.hint"
+msgid "Keeps playlists and batches cleanly organized"
+msgstr "שומר על רשימות השמעה וקבוצות מאורגנות בצורה נקייה"
+
 msgctxt "wizard.folder.subfolder.invalid"
 msgid "Folder name has invalid characters"
 msgstr "שם התיקייה מכיל תווים לא חוקיים"
@@ -2648,6 +3576,14 @@ msgstr "שמירה בתוך תיקיית משנה"
 msgctxt "wizard.folder.videos"
 msgid "Movies"
 msgstr "סרטים"
+
+msgctxt "wizard.footer.skipToSave"
+msgid "Skip to Save & Queue"
+msgstr "דילוג לשמירה ותור"
+
+msgctxt "wizard.footer.stepProgress"
+msgid "Step {{current}} of {{total}}"
+msgstr "שלב {{current}} מתוך {{total}}"
 
 msgctxt "wizard.formats.audio"
 msgid "Audio"
@@ -2703,6 +3639,14 @@ msgstr "הבדיקה הוגבלה"
 msgctxt "wizard.formats.botWall.retryCta"
 msgid "Retry"
 msgstr "ניסיון חוזר"
+
+msgctxt "wizard.formats.codecFilter.all"
+msgid "All"
+msgstr "הכל"
+
+msgctxt "wizard.formats.codecFilter.label"
+msgid "Show one codec"
+msgstr "הצגת קודק אחד"
 
 msgctxt "wizard.formats.convert.bitrate"
 msgid "Bitrate"
@@ -3140,25 +4084,53 @@ msgctxt "wizard.formats.savesAs.reset"
 msgid "WebM can't hold {{codec}}, so the file type went back to Auto."
 msgstr "WebM אינו תומך ב-{{codec}}, ולכן סוג הקובץ חזר לאוטומטי."
 
-msgctxt "wizard.formats.savesAs.value"
-msgid "Saves as .{{ext}}"
-msgstr "נשמר כ-.{{ext}}"
-
 msgctxt "wizard.formats.sizeUnknown"
 msgid "Size unknown"
 msgstr "גודל לא ידוע"
 
-msgctxt "wizard.formats.skipToConfirm"
-msgid "Skip to confirm"
-msgstr "דילוג לאישור"
-
-msgctxt "wizard.formats.skipToConfirmTooltip"
-msgid "Uses your saved preferences for all remaining steps. To change a setting, continue step by step instead — your choice will be saved for next time."
-msgstr "משתמש בהעדפות השמורות שלכם בכל השלבים הנותרים. כדי לשנות הגדרה, המשיכו שלב אחר שלב — הבחירה שלכם תישמר לפעם הבאה."
-
 msgctxt "wizard.formats.sniffing"
 msgid "Sniffing out the best formats for you…"
 msgstr "מחפש עבורכם את הפורמטים הטובים ביותר…"
+
+msgctxt "wizard.formats.table.bitrate"
+msgid "Bitrate"
+msgstr "קצב נתונים"
+
+msgctxt "wizard.formats.table.choose"
+msgid "Choose a stream"
+msgstr "בחירת זרם"
+
+msgctxt "wizard.formats.table.codec"
+msgid "Codec"
+msgstr "קודק"
+
+msgctxt "wizard.formats.table.details"
+msgid "Details"
+msgstr "פרטים"
+
+msgctxt "wizard.formats.table.fps"
+msgid "FPS"
+msgstr "FPS"
+
+msgctxt "wizard.formats.table.notes"
+msgid "Notes"
+msgstr "הערות"
+
+msgctxt "wizard.formats.table.quality"
+msgid "Quality"
+msgstr "איכות"
+
+msgctxt "wizard.formats.table.range"
+msgid "Range"
+msgstr "טווח"
+
+msgctxt "wizard.formats.table.resolution"
+msgid "Resolution"
+msgstr "רזולוציה"
+
+msgctxt "wizard.formats.table.size"
+msgid "Size"
+msgstr "גודל"
 
 msgctxt "wizard.formats.total"
 msgid "Total"
@@ -3171,6 +4143,14 @@ msgstr "וידאו"
 msgctxt "wizard.formats.withAudio"
 msgid "with audio"
 msgstr "עם שמע"
+
+msgctxt "wizard.header.backToExplore"
+msgid "Explore"
+msgstr "גילוי"
+
+msgctxt "wizard.header.backToUrlDeck"
+msgid "URL Deck"
+msgstr "חפיסת URL"
 
 msgctxt "wizard.listPrompt.backgroundHint"
 msgid "With {{profileName}}. If it has more than {{count}} videos, Downloads asks how many."
@@ -3287,6 +4267,14 @@ msgstr "הגדרה של הסרטון שפתחתם בלבד. הרשימה לא נ
 msgctxt "wizard.listPrompt.withProfile"
 msgid "With {{profileName}}"
 msgstr "עם {{profileName}}"
+
+msgctxt "wizard.options.outputTitle"
+msgid "Output & Metadata Options"
+msgstr "אפשרויות פלט ומטא-דאטה"
+
+msgctxt "wizard.options.sponsorBlockTitle"
+msgid "SponsorBlock Filtering"
+msgstr "סינון SponsorBlock"
 
 msgctxt "wizard.output.embedChapters.description"
 msgid "Chapter markers navigable in any modern player."
@@ -3546,6 +4534,14 @@ msgctxt "wizard.playlist.headingGeneric"
 msgid "Videos to download"
 msgstr "סרטונים להורדה"
 
+msgctxt "wizard.playlist.inlineBatchDefault"
+msgid "Batch default"
+msgstr "ברירת מחדל לקבוצה"
+
+msgctxt "wizard.playlist.inlineProfilesToggle"
+msgid "Inline per-item profiles"
+msgstr "פרופילים מוטמעים לפי פריט"
+
 #. Plural form "one" for he: used for counts like 1.
 msgctxt "wizard.playlist.itemCount_one"
 msgid "{{count}} video"
@@ -3560,36 +4556,6 @@ msgstr "{{count}} סרטונים"
 msgctxt "wizard.playlist.itemCount_two"
 msgid "{{count}} videos"
 msgstr "שני סרטונים"
-
-#. Plural form "one" for he: used for counts like 1.
-msgctxt "wizard.playlist.itemCountAudio_one"
-msgid "{{count}} track"
-msgstr "רצועה אחת"
-
-#. Plural form "other" for he: used for counts like 0, 3, 4, 5, 6, 7.
-msgctxt "wizard.playlist.itemCountAudio_other"
-msgid "{{count}} tracks"
-msgstr "{{count}} רצועות"
-
-#. Plural form "two" for he: used for counts like 2.
-msgctxt "wizard.playlist.itemCountAudio_two"
-msgid "{{count}} tracks"
-msgstr "שתי רצועות"
-
-#. Plural form "one" for he: used for counts like 1.
-msgctxt "wizard.playlist.itemCountBulk_one"
-msgid "{{count}} URL"
-msgstr "כתובת URL אחת"
-
-#. Plural form "other" for he: used for counts like 0, 3, 4, 5, 6, 7.
-msgctxt "wizard.playlist.itemCountBulk_other"
-msgid "{{count}} URLs"
-msgstr "{{count}} כתובות URL"
-
-#. Plural form "two" for he: used for counts like 2.
-msgctxt "wizard.playlist.itemCountBulk_two"
-msgid "{{count}} URLs"
-msgstr "שתי כתובות URL"
 
 msgctxt "wizard.playlist.loadingItems"
 msgid "Fetching playlist…"
@@ -3673,6 +4639,10 @@ msgctxt "wizard.playlist.rangeApply"
 msgid "Apply range"
 msgstr "החלת טווח"
 
+msgctxt "wizard.playlist.rangeApplyShort"
+msgid "Apply"
+msgstr "החלה"
+
 msgctxt "wizard.playlist.rangeFrom"
 msgid "From"
 msgstr "מהפריט"
@@ -3715,24 +4685,33 @@ msgctxt "wizard.playlist.restore"
 msgid "Restore"
 msgstr "שחזור"
 
+msgctxt "wizard.playlist.rowSelectionTip"
+msgid "Tip: Click any row to toggle selection"
+msgstr "טיפ: לחצו על כל שורה כדי להחליף בחירה"
+
+msgctxt "wizard.playlist.searchClear"
+msgid "Clear search"
+msgstr "ניקוי חיפוש"
+
+msgctxt "wizard.playlist.searchEmptyDesc"
+msgid "Try another keyword or clear the filter to show all loaded items."
+msgstr "נסו מילת מפתח אחרת או נקו את המסנן כדי להציג את כל הפריטים שנטענו."
+
+msgctxt "wizard.playlist.searchEmptyTitle"
+msgid "No matching items"
+msgstr "אין פריטים תואמים"
+
+msgctxt "wizard.playlist.searchPlaceholder"
+msgid "Filter playlist tracks by song, artist, or URL…"
+msgstr "סינון רשימת השמעה לפי שיר, אמן או URL…"
+
 msgctxt "wizard.playlist.selectAll"
 msgid "Select all"
 msgstr "בחירת הכול"
 
-#. Plural form "one" for he: used for counts like 1.
-msgctxt "wizard.playlist.selectedCount_one"
-msgid "{{count}} selected"
-msgstr "אחד נבחר"
-
-#. Plural form "other" for he: used for counts like 0, 3, 4, 5, 6, 7.
-msgctxt "wizard.playlist.selectedCount_other"
-msgid "{{count}} selected"
-msgstr "{{count}} נבחרו"
-
-#. Plural form "two" for he: used for counts like 2.
-msgctxt "wizard.playlist.selectedCount_two"
-msgid "{{count}} selected"
-msgstr "שניים נבחרו"
+msgctxt "wizard.playlist.selectedTotalTag"
+msgid "{{selected}} of {{total}} selected"
+msgstr "{{selected}} מתוך {{total}} נבחרו"
 
 msgctxt "wizard.playlist.selectNone"
 msgid "Select none"
@@ -3741,6 +4720,10 @@ msgstr "ביטול הבחירה"
 msgctxt "wizard.playlist.sortApi"
 msgid "Playlist order"
 msgstr "סדר רשימת ההשמעה"
+
+msgctxt "wizard.playlist.sortDurationAsc"
+msgid "Shortest"
+msgstr "הקצר ביותר"
 
 msgctxt "wizard.playlist.sortFetchingDates"
 msgid "Fetching upload dates…"
@@ -3812,6 +4795,10 @@ msgstr "{{count}} פריטים"
 msgctxt "wizard.playlistPresets.itemCount_two"
 msgid "{{count}} items"
 msgstr "שני פריטים"
+
+msgctxt "wizard.playlistPresets.selectedCount"
+msgid "{{count}} selected"
+msgstr "{{count}} נבחרו"
 
 msgctxt "wizard.playlistPresets.subhead"
 msgid "Each video resolves the chosen tier independently — heterogeneous playlists work without surprises."
@@ -3890,10 +4877,6 @@ msgstr "שינוי גלובלי"
 msgctxt "wizard.profileEditor.action.chooseFolder"
 msgid "Choose destination folder"
 msgstr "בחירת תיקיית יעד"
-
-msgctxt "wizard.profileEditor.action.chooseIcon"
-msgid "Choose profile icon"
-msgstr "בחירת סמל פרופיל"
 
 msgctxt "wizard.profileEditor.action.removeLanguage"
 msgid "Remove {{code}}"
@@ -4023,6 +5006,10 @@ msgctxt "wizard.profileEditor.dialogTitle"
 msgid "Download Profile"
 msgstr "פרופיל הורדה"
 
+msgctxt "wizard.profileEditor.dialogTitleNamed"
+msgid "Edit profile — {{profileName}}"
+msgstr "עריכת פרופיל — {{profileName}}"
+
 msgctxt "wizard.profileEditor.error.changeGlobalDestination"
 msgid "Could not change global destination."
 msgstr "לא ניתן היה לשנות את היעד הגלובלי."
@@ -4059,10 +5046,6 @@ msgctxt "wizard.profileEditor.field.languages"
 msgid "Languages"
 msgstr "שפות"
 
-msgctxt "wizard.profileEditor.field.name"
-msgid "Profile name"
-msgstr "שם הפרופיל"
-
 msgctxt "wizard.profileEditor.field.nameAndIcon"
 msgid "Profile name and icon"
 msgstr "שם וסמל הפרופיל"
@@ -4074,6 +5057,14 @@ msgstr "שמע מקורי"
 msgctxt "wizard.profileEditor.field.overridePath"
 msgid "Profile override path"
 msgstr "נתיב עקיפת הפרופיל"
+
+msgctxt "wizard.profileEditor.field.pinToUrl"
+msgid "Pin to URL quick profiles"
+msgstr "הצמדה לפרופילים מהירים ב-URL"
+
+msgctxt "wizard.profileEditor.field.pinToUrlHint"
+msgid "Show in the 1-click switch bar on the URL screen (max {{count}})"
+msgstr "הצגה בסרגל המעבר בלחיצה אחת במסך ה-URL (מקסימום {{count}})"
 
 msgctxt "wizard.profileEditor.field.quality"
 msgid "Quality"
@@ -4123,6 +5114,10 @@ msgctxt "wizard.profileEditor.goal.smartTv.tag"
 msgid "MP4 · H.264"
 msgstr "MP4 · H.264"
 
+msgctxt "wizard.profileEditor.howProfilePicks"
+msgid "How this profile picks"
+msgstr "איך הפרופיל הזה בוחר"
+
 msgctxt "wizard.profileEditor.icon.archive"
 msgid "Archive"
 msgstr "ארכיון"
@@ -4162,6 +5157,10 @@ msgstr "פודקאסט"
 msgctxt "wizard.profileEditor.icon.video"
 msgid "Video"
 msgstr "וידאו"
+
+msgctxt "wizard.profileEditor.iconSelected"
+msgid "Icon: {{label}}"
+msgstr "סמל: {{label}}"
 
 msgctxt "wizard.profileEditor.mediaMode.audioOnly.description"
 msgid "Music or podcasts"
@@ -4211,14 +5210,6 @@ msgctxt "wizard.profileEditor.note.subtitlesOnly"
 msgid "This profile queues subtitle files only. Video, audio, SponsorBlock, and media conversion are skipped."
 msgstr "פרופיל זה מוסיף לתור קובצי כתוביות בלבד. וידאו, שמע, SponsorBlock והמרת מדיה מדולגים."
 
-msgctxt "wizard.profileEditor.panel.advanced.description"
-msgid "Profiles inherit the global destination unless you set a profile override."
-msgstr "פרופילים יורשים את היעד הגלובלי אלא אם הגדרתם עקיפת פרופיל."
-
-msgctxt "wizard.profileEditor.panel.advanced.title"
-msgid "Advanced options"
-msgstr "אפשרויות מתקדמות"
-
 msgctxt "wizard.profileEditor.panel.downloadType.description"
 msgid "Choose the primary way you want to download."
 msgstr "בחרו את הדרך העיקרית שבה אתם רוצים להוריד."
@@ -4226,6 +5217,14 @@ msgstr "בחרו את הדרך העיקרית שבה אתם רוצים להור�
 msgctxt "wizard.profileEditor.panel.downloadType.title"
 msgid "Download type"
 msgstr "סוג הורדה"
+
+msgctxt "wizard.profileEditor.panel.extras.description"
+msgid "The extra files this profile writes, and the parts it skips."
+msgstr "הקבצים הנוספים שהפרופיל הזה כותב, והחלקים שהוא מדלג עליהם."
+
+msgctxt "wizard.profileEditor.panel.extras.title"
+msgid "Extras"
+msgstr "תוספות"
 
 msgctxt "wizard.profileEditor.panel.identity.description"
 msgid "Name and icon shown in Quick Download, Bulk URLs, and profile lists."
@@ -4253,6 +5252,14 @@ msgstr "שניים מופעלים"
 msgctxt "wizard.profileEditor.panel.output.title"
 msgid "Output options"
 msgstr "אפשרויות פלט"
+
+msgctxt "wizard.profileEditor.panel.saving.description"
+msgid "Where this profile saves, and the name each file takes."
+msgstr "איפה הפרופיל הזה שומר, והשם שכל קובץ מקבל."
+
+msgctxt "wizard.profileEditor.panel.saving.title"
+msgid "Where it saves"
+msgstr "איפה הוא שומר"
 
 msgctxt "wizard.profileEditor.panel.sponsorBlock.title"
 msgid "SponsorBlock"
@@ -4306,6 +5313,34 @@ msgctxt "wizard.profileEditor.subtitleSource.manualOnly"
 msgid "Manual only"
 msgstr "ידניות בלבד"
 
+msgctxt "wizard.profileEditor.tabBadge.audio"
+msgid "Audio"
+msgstr "אודיו"
+
+msgctxt "wizard.profileEditor.tabBadge.best"
+msgid "Best"
+msgstr "הטוב ביותר"
+
+msgctxt "wizard.profileEditor.tabBadge.subtitles"
+msgid "Subs"
+msgstr "כתוביות"
+
+msgctxt "wizard.profileEditor.tabs.basics"
+msgid "Basics & Media"
+msgstr "יסודות ומדיה"
+
+msgctxt "wizard.profileEditor.tabs.extras"
+msgid "Extras & SB"
+msgstr "תוספות ו-SB"
+
+msgctxt "wizard.profileEditor.tabs.save"
+msgid "Where it saves"
+msgstr "איפה הוא שומר"
+
+msgctxt "wizard.profileEditor.tabs.subtitles"
+msgid "Subtitles"
+msgstr "כתוביות"
+
 msgctxt "wizard.profileSwitchRow.helpAria"
 msgid "{{label}} help"
 msgstr "עזרה: {{label}}"
@@ -4333,14 +5368,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.areas.subtitles"
 msgid "subtitles"
 msgstr "כתוביות"
-
-msgctxt "wizard.review.callout.body"
-msgid "Subtitles, SponsorBlock, extras like the thumbnail, folder and file name used to be separate steps. Click a row to change it."
-msgstr "כתוביות, SponsorBlock, תוספות כמו תמונה ממוזערת, תיקייה ושם קובץ היו בעבר שלבים נפרדים. לחצו על שורה כדי לשנות אותה."
-
-msgctxt "wizard.review.callout.title"
-msgid "All the other settings are on this page now"
-msgstr "כל שאר ההגדרות נמצאות עכשיו בדף זה"
 
 msgctxt "wizard.review.changed"
 msgid "Changed from {{profile}}: {{areas}}. Applies to this download only."
@@ -4389,10 +5416,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.rows.subtitles"
 msgid "Subtitles"
 msgstr "כתוביות"
-
-msgctxt "wizard.review.rowsHeading"
-msgid "Everything else"
-msgstr "כל השאר"
 
 msgctxt "wizard.review.save.action"
 msgid "Save profile"
@@ -4530,9 +5553,17 @@ msgctxt "wizard.steps.folder"
 msgid "Save"
 msgstr "שמירה"
 
+msgctxt "wizard.steps.formatAndQuality"
+msgid "Format & Quality"
+msgstr "פורמט ואיכות"
+
 msgctxt "wizard.steps.formats"
 msgid "Format"
 msgstr "פורמט"
+
+msgctxt "wizard.steps.options"
+msgid "SponsorBlock & Output"
+msgstr "SponsorBlock ופלט"
 
 msgctxt "wizard.steps.output"
 msgid "Output"
@@ -4558,6 +5589,10 @@ msgctxt "wizard.steps.review"
 msgid "Review"
 msgstr "סקירה"
 
+msgctxt "wizard.steps.saveAndQueue"
+msgid "Save & Queue"
+msgstr "שמירה ותור"
+
 msgctxt "wizard.steps.sponsorblock"
 msgid "SponsorBlock"
 msgstr "SponsorBlock"
@@ -4569,6 +5604,10 @@ msgstr "כתוביות"
 msgctxt "wizard.steps.url"
 msgid "URL"
 msgstr "URL"
+
+msgctxt "wizard.stepsNav"
+msgid "Download steps"
+msgstr "שלבי הורדה"
 
 msgctxt "wizard.subtitles.autoAssNote"
 msgid "Auto-captions will be saved as SRT instead of ASS — for YouTube videos they're cleaned of rolling-cue duplication, which our ASS converter can't replicate yet."
@@ -4638,13 +5677,53 @@ msgctxt "wizard.subtitles.sectionManual"
 msgid "Manual"
 msgstr "ידניות"
 
+msgctxt "wizard.summary.estimated"
+msgid "Estimated"
+msgstr "מוערך"
+
+msgctxt "wizard.summary.extras"
+msgid "Extras"
+msgstr "תוספות"
+
+msgctxt "wizard.summary.format"
+msgid "Format"
+msgstr "פורמט"
+
+msgctxt "wizard.summary.label"
+msgid "What this download will do"
+msgstr "מה ההורדה הזו תעשה"
+
+msgctxt "wizard.summary.notSet"
+msgid "Not set"
+msgstr "לא הוגדר"
+
+msgctxt "wizard.summary.savingTo"
+msgid "Saving to"
+msgstr "שמירה ב-"
+
+msgctxt "wizard.summary.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "wizard.summary.subtitles"
+msgid "Subtitles"
+msgstr "כתוביות"
+
+msgctxt "wizard.summary.unknownSize"
+msgid "Not known"
+msgstr "לא ידוע"
+
+msgctxt "wizard.summary.untitled"
+msgid "Not probed yet"
+msgstr "טרם נבדק"
+
 msgctxt "wizard.tabsNavAria"
 msgid "Download profile navigation"
 msgstr "ניווט בפרופילי הורדה"
 
-msgctxt "wizard.url.advanced"
-msgid "Advanced"
-msgstr "מתקדם"
+msgctxt "wizard.title"
+msgid "Interactive Download"
+msgstr "הורדה אינטראקטיבית"
 
 msgctxt "wizard.url.autoRemoveCompleted.description"
 msgid "Takes a download off the Downloads list a few seconds after it finishes. The files stay in your folder; failed and cancelled downloads stay in the list."
@@ -4665,14 +5744,6 @@ msgstr "ניסיון חוזר להורדות שנכשלו"
 msgctxt "wizard.url.autoRetry.unit"
 msgid "times"
 msgstr "פעמים"
-
-msgctxt "wizard.url.bulkButton"
-msgid "Bulk URLs"
-msgstr "כתובות URL מרובות"
-
-msgctxt "wizard.url.bulkTooltip"
-msgid "Add and queue multiple URLs."
-msgstr "הוספה לתור של כמה כתובות URL."
 
 msgctxt "wizard.url.clearAria"
 msgid "Clear URL"
@@ -4698,10 +5769,6 @@ msgctxt "wizard.url.clipboard.readFailed"
 msgid "Couldn't read the clipboard — paste the link into the field instead"
 msgstr "לא ניתן לקרוא את הלוח — הדביקו את הקישור בשדה במקום זאת"
 
-msgctxt "wizard.url.clipboard.replacedLink"
-msgid "Replaced with copied link"
-msgstr "הוחלף בקישור שהועתק"
-
 msgctxt "wizard.url.clipboard.toggle"
 msgid "Watch clipboard"
 msgstr "מעקב אחר הלוח"
@@ -4709,10 +5776,6 @@ msgstr "מעקב אחר הלוח"
 msgctxt "wizard.url.clipboard.toggleDescription"
 msgid "Auto-fill the URL field when you copy a video link."
 msgstr "מילוי אוטומטי של שדה ה-URL כשמעתיקים קישור לסרטון."
-
-msgctxt "wizard.url.clipboard.undo"
-msgid "Undo"
-msgstr "ביטול"
 
 msgctxt "wizard.url.closeToTray.toggle"
 msgid "Hide to tray on close"
@@ -4778,10 +5841,6 @@ msgctxt "wizard.url.cookies.enabledButNoFile"
 msgid "Pick a file to use cookies"
 msgstr "בחרו קובץ כדי להשתמש בקובצי Cookie"
 
-msgctxt "wizard.url.cookies.exploreDescription"
-msgid "Uses your Explore sign-in only when a download needs it."
-msgstr "משתמש בהתחברות שלכם ב“גילוי” רק כשהורדה זקוקה לה."
-
 msgctxt "wizard.url.cookies.exploreDisabled"
 msgid "The Explore tab is off, so downloads don't use your Explore sign-in. Turn it on under Explore below."
 msgstr "הכרטיסייה “גילוי” כבויה, ולכן ההורדות אינן משתמשות בהתחברות שלכם ב“גילוי”. הפעילו אותה תחת “גילוי” להלן."
@@ -4810,6 +5869,22 @@ msgctxt "wizard.url.cookies.placeholder"
 msgid "No file selected"
 msgstr "לא נבחר קובץ"
 
+msgctxt "wizard.url.cookies.profileHelp"
+msgid "For a browser that isn't listed, like Floorp, Helium or Falkon, pick the one it's built on (Firefox or Chromium) and choose its profile folder. If you don't see the folder, type its path in the folder dialog."
+msgstr "עבור דפדפן שלא מופיע ברשימה, כמו Floorp, Helium או Falkon, בחרו את זה שהוא מבוסס עליו (Firefox או Chromium) ובחרו את תיקיית הפרופיל שלו. אם אינכם רואים את התיקייה, הקלידו את הנתיב שלה בתיבת הדו-שיח של התיקייה."
+
+msgctxt "wizard.url.cookies.profileHiddenLinux"
+msgid "Profile folders are hidden: press Ctrl+H in the folder dialog to show them."
+msgstr "תיקיות פרופיל מוסתרות: לחצו על Ctrl+H בתיבת הדו-שיח של התיקייה כדי להציג אותן."
+
+msgctxt "wizard.url.cookies.profileLabel"
+msgid "Profile folder (optional)"
+msgstr "תיקיית פרופיל (אופציונלי)"
+
+msgctxt "wizard.url.cookies.profilePlaceholder"
+msgid "The browser's default profile"
+msgstr "פרופיל ברירת המחדל של הדפדפן"
+
 msgctxt "wizard.url.cookies.recommended"
 msgid "Recommended"
 msgstr "מומלץ"
@@ -4817,6 +5892,14 @@ msgstr "מומלץ"
 msgctxt "wizard.url.cookies.risk"
 msgid "Risk: a cookies.txt contains every logged-in session for that browser — keep it private."
 msgstr "סיכון: קובץ cookies.txt מכיל כל הפעלה מחוברת של הדפדפן הזה — שמרו עליו פרטי."
+
+msgctxt "wizard.url.cookies.signInStoppedWorking"
+msgid "{{site}} stopped working with your sign-in"
+msgstr "{{site}} הפסיק לעבוד עם החיבור שלך"
+
+msgctxt "wizard.url.cookies.signInStoppedWorkingDetail"
+msgid "Downloads from {{site}} now run signed out. Sign in to {{site}} again in <explore>Explore</explore>, and Creelbox will use it."
+msgstr "הורדות מ-{{site}} רצות כעת ללא חיבור. התחברו ל-{{site}} שוב ב-<explore>גילוי</explore>, ו-Creelbox תשתמש בזה."
 
 msgctxt "wizard.url.cookies.sourceBrowser"
 msgid "Browser"
@@ -4841,6 +5924,217 @@ msgstr "כבוי"
 msgctxt "wizard.url.cookies.toggleDescription"
 msgid "Helps with videos your own account can watch, like your private videos."
 msgstr "עוזר עם סרטונים שהחשבון שלכם יכול לצפות בהם, כמו הסרטונים הפרטיים שלכם."
+
+msgctxt "wizard.url.cookies.useSignInAgain"
+msgid "Use my sign-in again"
+msgstr "שימוש בחיבור שלי שוב"
+
+msgctxt "wizard.url.deck.allProfiles"
+msgid "All {{count}} profiles & custom"
+msgstr "כל {{count}} הפרופילים ומותאמים אישית"
+
+msgctxt "wizard.url.deck.autoDownloadHint"
+msgid "A link you copy starts straight away with {{profileName}}"
+msgstr "קישור שהעתקת מתחיל מיד עם {{profileName}}"
+
+msgctxt "wizard.url.deck.autoDownloadTitle"
+msgid "Auto-download copied links"
+msgstr "הורדה אוטומטית של קישורים שהועתקו"
+
+msgctxt "wizard.url.deck.batchPlaceholder"
+msgid "Paste multiple URLs (one per line) — Creelbox automatically removes duplicates…"
+msgstr "הדביקו מספר כתובות URL (אחת בכל שורה) — Creelbox מסירה כפילויות באופן אוטומטי…"
+
+#. Plural form "one" for he: used for counts like 1.
+msgctxt "wizard.url.deck.batchPull_one"
+msgid "Pull {{count}} URL"
+msgstr "משיכת {{count}} URL"
+
+#. Plural form "other" for he: used for counts like 0, 3, 4, 5, 6, 7.
+msgctxt "wizard.url.deck.batchPull_other"
+msgid "Pull {{count}} URLs"
+msgstr "משיכת {{count}} כתובות URL"
+
+#. Plural form "two" for he: used for counts like 2.
+msgctxt "wizard.url.deck.batchPull_two"
+msgid "Pull {{count}} URLs"
+msgstr "משיכת {{count}} כתובות URL"
+
+#. Plural form "one" for he: used for counts like 1.
+msgctxt "wizard.url.deck.batchReady_one"
+msgid "Ready {{count}} URL"
+msgstr "מוכן {{count}} URL"
+
+#. Plural form "other" for he: used for counts like 0, 3, 4, 5, 6, 7.
+msgctxt "wizard.url.deck.batchReady_other"
+msgid "Ready {{count}} URLs"
+msgstr "מוכנות {{count}} כתובות URL"
+
+#. Plural form "two" for he: used for counts like 2.
+msgctxt "wizard.url.deck.batchReady_two"
+msgid "Ready {{count}} URLs"
+msgstr "מוכנות {{count}} כתובות URL"
+
+msgctxt "wizard.url.deck.batchRemove"
+msgid "Remove {{url}}"
+msgstr "הסרת {{url}}"
+
+msgctxt "wizard.url.deck.batchScope"
+msgid "Applies the active profile to every item"
+msgstr "מחיל את הפרופיל הפעיל על כל פריט"
+
+msgctxt "wizard.url.deck.clipboardDismiss"
+msgid "Dismiss"
+msgstr "ביטול"
+
+msgctxt "wizard.url.deck.clipboardTitle"
+msgid "Link on clipboard"
+msgstr "קישור בלוח"
+
+msgctxt "wizard.url.deck.clipboardUse"
+msgid "Use link"
+msgstr "שימוש בקישור"
+
+#. Plural form "one" for he: used for counts like 1.
+msgctxt "wizard.url.deck.dedupe_one"
+msgid "{{count}} duplicate cleaned"
+msgstr "{{count}} כפילות נוקתה"
+
+#. Plural form "other" for he: used for counts like 0, 3, 4, 5, 6, 7.
+msgctxt "wizard.url.deck.dedupe_other"
+msgid "{{count}} duplicates cleaned"
+msgstr "{{count}} כפילויות נוקו"
+
+#. Plural form "two" for he: used for counts like 2.
+msgctxt "wizard.url.deck.dedupe_two"
+msgid "{{count}} duplicates cleaned"
+msgstr "{{count}} כפילויות נוקו"
+
+msgctxt "wizard.url.deck.headingAccent"
+msgid "pull it clean."
+msgstr "משכו אותו נקי."
+
+msgctxt "wizard.url.deck.headingLead"
+msgid "Drop a link,"
+msgstr "השליכו קישור,"
+
+msgctxt "wizard.url.deck.modeBatch"
+msgid "Batch Paste"
+msgstr "הדבקה קבוצתית"
+
+msgctxt "wizard.url.deck.modeLabel"
+msgid "One link or a list"
+msgstr "קישור אחד או רשימה"
+
+msgctxt "wizard.url.deck.modeSmart"
+msgid "Smart URL"
+msgstr "URL חכם"
+
+msgctxt "wizard.url.deck.output"
+msgid "Output"
+msgstr "פלט"
+
+#. Plural form "one" for he: used for counts like 1.
+msgctxt "wizard.url.deck.peekEntries_one"
+msgid "{{count}} item"
+msgstr "{{count}} פריט"
+
+#. Plural form "other" for he: used for counts like 0, 3, 4, 5, 6, 7.
+msgctxt "wizard.url.deck.peekEntries_other"
+msgid "{{count}} items"
+msgstr "{{count}} פריטים"
+
+#. Plural form "two" for he: used for counts like 2.
+msgctxt "wizard.url.deck.peekEntries_two"
+msgid "{{count}} items"
+msgstr "{{count}} פריטים"
+
+msgctxt "wizard.url.deck.peekFailed"
+msgid "Could not read this link. The buttons below still work."
+msgstr "לא ניתן היה לקרוא קישור זה. הכפתורים למטה עדיין עובדים."
+
+msgctxt "wizard.url.deck.peekLooking"
+msgid "Reading the link…"
+msgstr "קורא את הקישור…"
+
+msgctxt "wizard.url.deck.peekPickTracks"
+msgid "Pick tracks"
+msgstr "בחירת רצועות"
+
+msgctxt "wizard.url.deck.peekSizeApprox"
+msgid "~{{size}} est."
+msgstr "~{{size}} מוערך"
+
+msgctxt "wizard.url.deck.peekWillPull"
+msgid "Will pull: {{what}}"
+msgstr "ימשוך: {{what}}"
+
+msgctxt "wizard.url.deck.pinnedDockCount"
+msgid "{{used}} / {{total}} pinned"
+msgstr "{{used}} / {{total}} מוצמדים"
+
+msgctxt "wizard.url.deck.pinnedDockMeta"
+msgid "Drag cards here to reorder • Click pin on any profile below"
+msgstr "גררו כרטיסים לכאן כדי לסדר מחדש • לחצו על הצמדה בכל פרופיל למטה"
+
+msgctxt "wizard.url.deck.pinnedDockTitle"
+msgid "URL quick profiles — 1-click switch"
+msgstr "פרופילים מהירים ל-URL — מעבר בלחיצה אחת"
+
+msgctxt "wizard.url.deck.placeholder"
+msgid "Paste any URL — or multiple links (one per line)…"
+msgstr "הדביקו כל URL — או מספר קישורים (אחד בכל שורה)…"
+
+msgctxt "wizard.url.deck.pullsClear"
+msgid "Clear completed"
+msgstr "ניקוי שהושלמו"
+
+#. Plural form "one" for he: used for counts like 1.
+msgctxt "wizard.url.deck.pullsMore_one"
+msgid "{{count}} more in Downloads"
+msgstr "{{count}} נוסף בהורדות"
+
+#. Plural form "other" for he: used for counts like 0, 3, 4, 5, 6, 7.
+msgctxt "wizard.url.deck.pullsMore_other"
+msgid "{{count}} more in Downloads"
+msgstr "{{count}} נוספים בהורדות"
+
+#. Plural form "two" for he: used for counts like 2.
+msgctxt "wizard.url.deck.pullsMore_two"
+msgid "{{count}} more in Downloads"
+msgstr "{{count}} נוספים בהורדות"
+
+msgctxt "wizard.url.deck.pullsOpen"
+msgid "Open Downloads"
+msgstr "פתיחת הורדות"
+
+msgctxt "wizard.url.deck.pullsTitle"
+msgid "Active & recent pulls"
+msgstr "משיכות פעילות ואחרונות"
+
+msgctxt "wizard.url.deck.quickProfiles"
+msgid "Quick profiles — 1-click switch"
+msgstr "פרופילים מהירים — מעבר בלחיצה אחת"
+
+msgctxt "wizard.url.deck.ready"
+msgid "YouTube & 2,000+ sites ready"
+msgstr "YouTube ומעל 2,000 אתרים מוכנים"
+
+msgctxt "wizard.url.deck.smartDisabledHint"
+msgid "Batch mode stays on while multiple links are in the box."
+msgstr "מצב קבוצתי נשאר פעיל בזמן שיש מספר קישורים בתיבה."
+
+msgctxt "wizard.url.deck.subtitle"
+msgid "Paste a single video, playlist, or multiple URLs — Creelbox adapts automatically."
+msgstr "הדביקו סרטון בודד, רשימת השמעה, או מספר כתובות URL — Creelbox מסתגלת אוטומטית."
+
+msgctxt "wizard.url.deck.switchProfile"
+msgid "Switch profile"
+msgstr "החלפת פרופיל"
+
+msgctxt "wizard.url.deck.title"
+msgid "URL stream deck"
+msgstr "חפיסת זרמי URL"
 
 msgctxt "wizard.url.downloadConnections.description"
 msgid "Speeds up large downloads by fetching several parts of a video at once. Higher values raise the chance a site limits you."
@@ -4962,14 +6256,6 @@ msgctxt "wizard.url.hotkey.reset"
 msgid "Reset to default"
 msgstr "איפוס לברירת המחדל"
 
-msgctxt "wizard.url.hotkey.sectionDescription"
-msgid "Download whatever link you copy, from any app, without opening Creelbox."
-msgstr "הורידו כל קישור שהעתקתם, מכל יישום, בלי לפתוח את Creelbox."
-
-msgctxt "wizard.url.hotkey.sectionTitle"
-msgid "Global hotkey"
-msgstr "מקש קיצור גלובלי"
-
 msgctxt "wizard.url.hotkey.test"
 msgid "Test"
 msgstr "בדיקה"
@@ -5018,17 +6304,9 @@ msgctxt "wizard.url.limitRate.off"
 msgid "Off"
 msgstr "כבוי"
 
-msgctxt "wizard.url.mascotBusy"
-msgid "Downloading in the background… I can multitask 😎"
-msgstr "מוריד ברקע… אני יודע לעשות כמה דברים במקביל 😎"
-
 msgctxt "wizard.url.mascotCollection"
 msgid "Quick queues loaded items with {{profileName}}. Interactive lets you inspect or select items first."
 msgstr "המצב המהיר מוסיף לתור את הפריטים שנטענו עם {{profileName}}. המצב האינטראקטיבי מאפשר לבדוק או לבחור פריטים קודם."
-
-msgctxt "wizard.url.mascotIdle"
-msgid "Drop a link and let Creelbox pull it ✨"
-msgstr "זרקו קישור ותנו ל-Creelbox להוריד ✨"
 
 msgctxt "wizard.url.mascotSingle"
 msgid "Quick starts one download with {{profileName}}. Use Interactive for one-off changes."
@@ -5130,17 +6408,9 @@ msgctxt "wizard.url.openedLink.added"
 msgid "Link opened in Creelbox"
 msgstr "הקישור נפתח ב-Creelbox"
 
-msgctxt "wizard.url.openedLink.replaced"
-msgid "Replaced with the link opened in Creelbox"
-msgstr "הוחלף בקישור שנפתח ב-Creelbox"
-
 msgctxt "wizard.url.pasteLink"
 msgid "Paste link"
 msgstr "הדבקת קישור"
-
-msgctxt "wizard.url.placeholder"
-msgid "https://..."
-msgstr "https://..."
 
 msgctxt "wizard.url.playlistProbeLimit.current"
 msgid "Current limit: {{count}} items"
@@ -5266,9 +6536,17 @@ msgctxt "wizard.url.playlistScope.to"
 msgid "to"
 msgstr "עד"
 
+msgctxt "wizard.url.profile.active"
+msgid "Active"
+msgstr "פעיל"
+
 msgctxt "wizard.url.profile.activeLabel"
 msgid "Active profile"
 msgstr "פרופיל פעיל"
+
+msgctxt "wizard.url.profile.activeUnpinned"
+msgid "Active: {{profileName}} (not pinned)"
+msgstr "פעיל: {{profileName}} (לא מוצמד)"
 
 msgctxt "wizard.url.profile.badgeBuiltIn"
 msgid "Built-in"
@@ -5282,9 +6560,21 @@ msgctxt "wizard.url.profile.badgeDisabled"
 msgid "Hidden"
 msgstr "מוסתר"
 
+msgctxt "wizard.url.profile.badgeGlobal"
+msgid "Global"
+msgstr "גלובלי"
+
 msgctxt "wizard.url.profile.badgeModified"
 msgid "Modified"
 msgstr "שונה"
+
+msgctxt "wizard.url.profile.badgeOff"
+msgid "Off"
+msgstr "כבוי"
+
+msgctxt "wizard.url.profile.badgeOn"
+msgid "On"
+msgstr "מופעל"
 
 msgctxt "wizard.url.profile.builtinName.audio-only"
 msgid "Audio only"
@@ -5338,9 +6628,37 @@ msgctxt "wizard.url.profile.builtinName.subtitles-only"
 msgid "Subtitles only"
 msgstr "כתוביות בלבד"
 
+msgctxt "wizard.url.profile.capabilityOverride"
+msgid "Override"
+msgstr "עקיפה"
+
+msgctxt "wizard.url.profile.capabilitySponsorBlock"
+msgid "SB"
+msgstr "SB"
+
+msgctxt "wizard.url.profile.capabilitySubtitles"
+msgid "+Subs"
+msgstr "+כתוביות"
+
 msgctxt "wizard.url.profile.changeGlobalDestination"
 msgid "Change global destination"
 msgstr "שינוי היעד הגלובלי"
+
+msgctxt "wizard.url.profile.chooseFolder"
+msgid "Choose another folder…"
+msgstr "בחירת תיקייה אחרת…"
+
+msgctxt "wizard.url.profile.custom"
+msgid "Custom"
+msgstr "מותאם אישית"
+
+msgctxt "wizard.url.profile.density.grid"
+msgid "Grid view"
+msgstr "תצוגת רשת"
+
+msgctxt "wizard.url.profile.density.list"
+msgid "Compact list"
+msgstr "רשימה קומפקטית"
 
 msgctxt "wizard.url.profile.destinationDetail.global"
 msgid "Using global destination"
@@ -5374,17 +6692,61 @@ msgctxt "wizard.url.profile.editActive"
 msgid "Edit active profile"
 msgstr "עריכת הפרופיל הפעיל"
 
-msgctxt "wizard.url.profile.enableHint"
-msgid "Hidden profiles stay here but disappear from every profile picker."
-msgstr "פרופילים מוסתרים נשארים כאן אך נעלמים מכל בוררי הפרופילים."
+msgctxt "wizard.url.profile.emptySlotHint"
+msgid "Pin below"
+msgstr "הצמידו למטה"
+
+msgctxt "wizard.url.profile.emptySlotTitle"
+msgid "Slot #{{index}}"
+msgstr "משבצת #{{index}}"
 
 msgctxt "wizard.url.profile.enableToggleAria"
 msgid "Show profile in pickers: {{profileName}}"
 msgstr "הצגת הפרופיל בבוררים: {{profileName}}"
 
+msgctxt "wizard.url.profile.filter.all"
+msgid "All"
+msgstr "הכל"
+
+msgctxt "wizard.url.profile.filter.audio"
+msgid "Audio & subs"
+msgstr "אודיו וכתוביות"
+
+msgctxt "wizard.url.profile.filter.custom"
+msgid "Custom"
+msgstr "מותאם אישית"
+
+msgctxt "wizard.url.profile.filter.hidden"
+msgid "Hidden"
+msgstr "מוסתר"
+
+msgctxt "wizard.url.profile.filter.pinned"
+msgid "Pinned to URL"
+msgstr "מוצמד ל-URL"
+
+msgctxt "wizard.url.profile.filter.video"
+msgid "Video"
+msgstr "וידאו"
+
+msgctxt "wizard.url.profile.hidden"
+msgid "Hidden"
+msgstr "מוסתר"
+
+msgctxt "wizard.url.profile.hiddenToggle"
+msgid "Hidden"
+msgstr "מוסתר"
+
 msgctxt "wizard.url.profile.lastEnabledHint"
 msgid "Keep at least one profile available."
 msgstr "השאירו לפחות פרופיל אחד זמין."
+
+msgctxt "wizard.url.profile.libraryEmpty"
+msgid "No profile matches that."
+msgstr "אין פרופיל שתואם לזה."
+
+msgctxt "wizard.url.profile.libraryEmptyClear"
+msgid "Clear search and filter"
+msgstr "ניקוי חיפוש ומסנן"
 
 msgctxt "wizard.url.profile.manageProfiles"
 msgid "Manage profiles"
@@ -5397,6 +6759,10 @@ msgstr "שינוי הפרופיל הפעיל עבור הורדה מהירה, כ�
 msgctxt "wizard.url.profile.menuTitle"
 msgid "Switch profile"
 msgstr "החלפת פרופיל"
+
+msgctxt "wizard.url.profile.modified"
+msgid "Modified"
+msgstr "שונה"
 
 msgctxt "wizard.url.profile.movableProfile"
 msgid "movable profile"
@@ -5434,29 +6800,49 @@ msgctxt "wizard.url.profile.outputMissing"
 msgid "This profile saves to a folder that isn't set. Choose a folder in the profile, or set it back to the default."
 msgstr "הפרופיל הזה שומר לתיקייה שלא הוגדרה. בחרו תיקייה בפרופיל, או החזירו אותה לברירת המחדל."
 
-msgctxt "wizard.url.profile.panelDescription"
-msgid "Create, select, edit, or remove reusable download setups."
-msgstr "יצירה, בחירה, עריכה או הסרה של הגדרות הורדה לשימוש חוזר."
-
 msgctxt "wizard.url.profile.panelTitle"
 msgid "Download Profiles"
 msgstr "פרופילי הורדה"
+
+msgctxt "wizard.url.profile.pinAria"
+msgid "Pin {{profileName}} to the URL screen"
+msgstr "הצמדת {{profileName}} למסך ה-URL"
+
+msgctxt "wizard.url.profile.pinnedFull"
+msgid "The URL screen shows {{count}} at a time. Pin more and they wait for a free slot."
+msgstr "מסך ה-URL מציג {{count}} בכל פעם. הצמידו עוד והם יחכו למשבצת פנויה."
+
+msgctxt "wizard.url.profile.previewOnUrl"
+msgid "Preview on URL screen"
+msgstr "תצוגה מקדימה במסך ה-URL"
 
 msgctxt "wizard.url.profile.remove"
 msgid "Remove"
 msgstr "הסרה"
 
-msgctxt "wizard.url.profile.reorderHint"
-msgid "Drag a profile to move it. Every profile picker follows this order."
-msgstr "גררו פרופיל כדי להזיז אותו. כל בוררי הפרופילים עוקבים אחר הסדר הזה."
-
 msgctxt "wizard.url.profile.reset"
 msgid "Reset"
 msgstr "איפוס"
 
+msgctxt "wizard.url.profile.resetOrder"
+msgid "Reset order"
+msgstr "איפוס סדר"
+
 msgctxt "wizard.url.profile.savesTo"
 msgid "Saves to"
 msgstr "נשמר אל"
+
+msgctxt "wizard.url.profile.searchLabel"
+msgid "Search profiles"
+msgstr "חיפוש פרופילים"
+
+msgctxt "wizard.url.profile.searchPlaceholder"
+msgid "Search profiles, 4K, H.264…"
+msgstr "חיפוש פרופילים, 4K, H.264…"
+
+msgctxt "wizard.url.profile.selected"
+msgid "Selected"
+msgstr "נבחר"
 
 msgctxt "wizard.url.profile.switchAria"
 msgid "Switch download profile: {{profileName}}"
@@ -5465,6 +6851,30 @@ msgstr "החלפת פרופיל הורדה: {{profileName}}"
 msgctxt "wizard.url.profile.switchTitle"
 msgid "Switch download profile"
 msgstr "החלפת פרופיל הורדה"
+
+msgctxt "wizard.url.profile.unpinAria"
+msgid "Unpin {{profileName}} from the URL screen"
+msgstr "ביטול הצמדת {{profileName}} ממסך ה-URL"
+
+msgctxt "wizard.url.profile.urlSlot"
+msgid "URL #{{index}}"
+msgstr "URL מס' {{index}}"
+
+msgctxt "wizard.url.profile.use"
+msgid "Use"
+msgstr "שימוש"
+
+msgctxt "wizard.url.profile.useGlobalFolder"
+msgid "Use the global folder"
+msgstr "שימוש בתיקייה הגלובלית"
+
+msgctxt "wizard.url.profile.visible"
+msgid "Visible"
+msgstr "גלוי"
+
+msgctxt "wizard.url.profile.visibleBadge"
+msgid "{{visible}} visible • {{pinned}} pinned to URL"
+msgstr "{{visible}} גלויים • {{pinned}} מוצמדים ל-URL"
 
 msgctxt "wizard.url.proxy.clear"
 msgid "Clear"
@@ -5517,54 +6927,6 @@ msgstr "שליחת פעימת לב אנונימית ודוחות הגדרה"
 msgctxt "wizard.url.reports.toggleDescription"
 msgid "No tracking. Once a day, an anonymous heartbeat sends the app version, install channel, OS, language, country and roughly how long ago Creelbox was installed, so we can count active and new users. When Creelbox sets up or updates its download engine or media tools, it also reports whether that worked and roughly how long it took. No IDs, URLs, video titles or filenames."
 msgstr "ללא מעקב. פעם ביום נשלחת פעימת לב אנונימית עם גרסת היישום, ערוץ ההתקנה, מערכת ההפעלה, השפה, המדינה והזמן המשוער שחלף מאז ההתקנה של Creelbox, כדי שנוכל לספור משתמשים פעילים וחדשים. כש-Creelbox מגדיר או מעדכן את מנוע ההורדה או את כלי המדיה, נשלח גם דיווח אם זה הצליח וכמה זמן זה לקח בקירוב. ללא מזהים, כתובות URL, כותרות סרטונים או שמות קבצים."
-
-msgctxt "wizard.url.settings.behaviorDescription"
-msgid "Global behavior that affects profile-driven downloads too."
-msgstr "התנהגות גלובלית שמשפיעה גם על הורדות מבוססות פרופיל."
-
-msgctxt "wizard.url.settings.behaviorHeading"
-msgid "Download behavior"
-msgstr "התנהגות ההורדה"
-
-msgctxt "wizard.url.settings.inputHeading"
-msgid "Input"
-msgstr "קלט"
-
-msgctxt "wizard.url.style.aurora.description"
-msgid "Glass panels over a moving sky. Needs graphics acceleration."
-msgstr "לוחות זכוכית מעל שמיים נעים. דורש האצת גרפיקה."
-
-msgctxt "wizard.url.style.aurora.label"
-msgid "Aurora"
-msgstr "Aurora"
-
-msgctxt "wizard.url.style.minimal.description"
-msgid "Solid, quiet surfaces. Runs light on any computer."
-msgstr "משטחים אחידים ושקטים. רץ בקלות בכל מחשב."
-
-msgctxt "wizard.url.style.minimal.label"
-msgid "Minimal"
-msgstr "מינימלי"
-
-msgctxt "wizard.url.style.modeDescription"
-msgid "Both styles come in light and dark."
-msgstr "שני הסגנונות זמינים בבהיר ובכהה."
-
-msgctxt "wizard.url.style.modeLabel"
-msgid "Style"
-msgstr "סגנון"
-
-msgctxt "wizard.url.style.panelDescription"
-msgid "How Creelbox looks. Switch between light and dark in the footer."
-msgstr "איך Creelbox נראה. עברו בין בהיר לכהה בכותרת התחתונה."
-
-msgctxt "wizard.url.style.panelTitle"
-msgid "Appearance"
-msgstr "מראה"
-
-msgctxt "wizard.url.style.unavailableNotice"
-msgid "{{style}} needs graphics acceleration, which isn't available right now, so Creelbox is showing {{fallback}}."
-msgstr "{{style}} דורש האצת גרפיקה, שאינה זמינה כרגע, ולכן Creelbox מציג {{fallback}}."
 
 msgctxt "wizard.url.tabs.profiles"
 msgid "Profiles"

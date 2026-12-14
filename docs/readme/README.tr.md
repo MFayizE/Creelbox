@@ -6,22 +6,22 @@
   <img alt="Creelbox" src="../../brand/logo/wordmark-primary.svg" height="58">
 </picture>
 
-Yerleşik tarayıcısıyla YouTube ve 2000'den fazla siteden indirme yapabilen ücretsiz, açık kaynaklı indirici. Windows, macOS ve Linux için.
+**Evrensel masaüstü video indiricisi**; YouTube ve 2.000'den fazla site için — gerçek bir tarayıcı dahili olarak gelir.<br />Ücretsiz, açık kaynaklı ve **Windows, macOS ve Linux** üzerinde tamamen sizin.
 
-**No ads. No accounts. No upsell. Nothing leaves your machine but the download itself.**
+**Reklam yok. Hesap yok. Satış zorlaması yok. İndirme işleminin kendisi dışında makinenizden hiçbir şey çıkmaz.**
 
-[![Sürüm](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Derleme](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Lisans](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Diller](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![Sürüm](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Derleme](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Platformlar](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Lisans](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Diller](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**↓ Creelbox'yi kur**](#install) &nbsp;·&nbsp; [Explore the screens](#the-four-screens) &nbsp;·&nbsp; [Build from source](#under-the-hood) &nbsp;·&nbsp; [Report an issue](https://github.com/MFayizE/Creelbox/issues)
+[**↓ Creelbox'yi kur**](#install) &nbsp;·&nbsp; [Ekranları keşfedin](#the-four-screens) &nbsp;·&nbsp; [Kaynaktan derleyin](#under-the-hood) &nbsp;·&nbsp; [Sorun bildirin](https://github.com/MFayizE/Creelbox/issues)
 
-<img src="../../build/banners/tr-e4888177e7.jpg" alt="Bir bağlantı yapıştır ya da sadece göz at. Creelbox'nin URL ekranı ve dahili tarayıcısı, devam eden bir indirmeyle birlikte." width="1200" />
+<img src="../../build/banners/tr-e4888177e7.jpg" alt="Creelbox: URL ekranı ve dahili tarayıcının yanında indirilmeye hazır bir bağlantı." width="1200" />
 
-[3 Ways to Pull](#three-ways-to-start-a-download) · [The 4 Screens](#the-four-screens) · [What It Fetches](#what-it-can-fetch) · [2,000+ Sites](#sites) · [Install](#install) · [Privacy](#privacy) · [FAQ](#questions) · [Build](#under-the-hood)
+[İndirme İçin 3 Yol](#three-ways-to-start-a-download) · [4 Ekran](#the-four-screens) · [Neler İndirir](#what-it-can-fetch) · [2.000+ Site](#sites) · [Kurulum](#install) · [Gizlilik](#privacy) · [SSS](#questions) · [Derleme](#under-the-hood)
 
 </div>
 
 <details>
-<summary>🌐 Read this README in 50 languages</summary>
+<summary>🌐 Bu README dosyasını 50 dilde okuyun</summary>
 
 <br/>
 
@@ -31,112 +31,112 @@ Yerleşik tarayıcısıyla YouTube ve 2000'den fazla siteden indirme yapabilen �
 
 ---
 
-## <a id="three-ways-to-start-a-download"></a>Three ways to start a download
+## <a id="three-ways-to-start-a-download"></a>İndirmeye başlamanın üç yolu
 
-| 📋 Paste a link | 🧭 Browse to it | ⚡ Use the hotkey |
+| 📋 Bağlantı yapıştırın | 🧭 Göz atarak bulun | ⚡ Kısayol tuşunu kullanın |
 | :--- | :--- | :--- |
-| Copy an address anywhere and Creelbox has it waiting when you switch back. One click sends it straight to the queue with your active profile; one more opens the step-by-step format picker. | **Explore** is a real multi-tab browser built right into the app. Find a video the way you normally would, click **Download**, right-click any link, or grab multiple streams via the page detector. | Press the global shortcut (`Ctrl+Shift+D` / `Cmd+Shift+D`) from any app to queue whatever link is on your clipboard without switching windows, so downloads start while you keep reading. |
+| Herhangi bir yerden bir adres kopyalayın, Creelbox siz geri döndüğünüzde onu hazır bekletiyor olacak. Tek tıkla aktif profilinizle doğrudan kuyruğa gönderin; bir tık daha ile adım adım biçim seçiciyi açın. | **Keşfet**, uygulamanın içine yerleştirilmiş gerçek bir çok sekmeli tarayıcıdır. Bir videoyu normalde yaptığınız gibi bulun, **İndir** düğmesine tıklayın, herhangi bir bağlantıya sağ tıklayın veya sayfa algılayıcı aracılığıyla birden fazla akışı yakalayın. | Pencereler arasında geçiş yapmadan panonuzdaki bağlantıyı kuyruğa almak için herhangi bir uygulamadan genel kısayolu (`Ctrl+Shift+D` / `Cmd+Shift+D`) kullanın; böylece siz okumaya devam ederken indirmeler başlar. |
 
-## <a id="the-four-screens"></a>The four screens
+## <a id="the-four-screens"></a>Dört ekran
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h3>1. URL — Single links & batches</h3>
-      <p>Paste one link and Creelbox reads what is actually there — a single video, playlist, channel, or live stream — and offers the choices that fit. Paste several links at once and duplicates are cleaned automatically.</p>
+      <h3>1. URL — Tekil bağlantılar ve toplu işlemler</h3>
+      <p>Bir bağlantı yapıştırın; Creelbox orada ne olduğunu (tek bir video, oynatma listesi, kanal veya canlı yayın) okur ve uygun seçenekleri sunar. Birden fazla bağlantıyı aynı anda yapıştırın, kopyalar otomatik olarak temizlenir.</p>
       <img src="../../build/screenshots/tr/Main-screenshot.webp" alt="Creelbox — URL stream deck with link ready to download" />
     </td>
     <td width="50%" valign="top">
-      <h3>2. Explore — Built-in live browser</h3>
-      <p>A real browser with live tabs: leave a tab and return to find it still scrolled and playing. Sign in once here to fetch private or member videos with no cookie file to export, plus a stream detector for the current page.</p>
+      <h3>2. Keşfet — Dahili canlı tarayıcı</h3>
+      <p>Canlı sekmelere sahip gerçek bir tarayıcı: bir sekmeden ayrılıp geri döndüğünüzde hala kaydırılmış ve oynatılıyor olduğunu göreceksiniz. Dışa aktarılacak çerez dosyası olmadan özel veya üyelere özel videoları almak için burada bir kez oturum açın; ayrıca mevcut sayfa için bir akış algılayıcı da mevcuttur.</p>
       <img src="../../build/screenshots/tr/Explore-browsing-screenshot.webp" alt="Creelbox — Explore built-in browser" />
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3>3. Downloads — Queue & inspector</h3>
-      <p>Everything in flight and finished, as a sortable/searchable table or spacious cards. Filter by status, type, or site; batch-act on ticked rows; inspect written files, paths, and raw logs in the side panel.</p>
+      <h3>3. İndirmeler — Kuyruk ve denetleyici</h3>
+      <p>Sıralanabilir/aranabilir bir tablo veya geniş kartlar halinde, devam eden ve tamamlanan her şey. Duruma, türe veya siteye göre filtreleyin; işaretli satırlarda toplu işlem yapın; yan panelde yazılan dosyaları, yolları ve ham günlükleri inceleyin.</p>
       <img src="../../build/screenshots/tr/Downloading-in-parallel-screenshot.webp" alt="Creelbox — Downloads queue and live inspector" />
     </td>
     <td width="50%" valign="top">
-      <h3>4. Profiles — Saved download recipes</h3>
-      <p>A profile is a saved answer to <em>"how should this be downloaded?"</em> — resolution, codec, subtitles, SponsorBlock, folder, and filename. Pin up to 5 to the URL Quick Bar or assign per playlist item.</p>
+      <h3>4. Profiller — Kayıtlı indirme tarifleri</h3>
+      <p>Bir profil, <em>"bu nasıl indirilmelidir?"</em> sorusuna verilmiş kayıtlı bir cevaptır; çözünürlük, codec, altyazılar, SponsorBlock, klasör ve dosya adı. 5 taneye kadar profili URL Hızlı Çubuğuna sabitleyin veya oynatma listesi öğelerine atayın.</p>
       <img src="../../build/screenshots/tr/Download-profiles-screenshot.webp" alt="Creelbox — Download Profiles studio" />
     </td>
   </tr>
 </table>
 
 <details>
-<summary>📸 More screenshots — Bulk URLs, Profile editor, Explore sign-in, 8K HDR, Trimming & Themes</summary>
+<summary>📸 Daha fazla ekran görüntüsü — Toplu URL'ler, Profil düzenleyici, Keşfet girişi, 8K HDR, Kırpma ve Temalar</summary>
 
 <br/>
 
 <table>
   <tr>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/tr/Bulk-urls-mode-screenshot.webp" alt="Bulk URLs batch rows" /><br/>
-      <sub>Bulk URLs batch rows</sub>
+      <img src="../../build/screenshots/tr/Bulk-urls-mode-screenshot.webp" alt="Toplu URL satırları" /><br/>
+      <sub>Toplu URL satırları</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/tr/Profile-editor-screenshot.webp" alt="Profile editor & filename tokens" /><br/>
-      <sub>Profile editor & filename tokens</sub>
+      <img src="../../build/screenshots/tr/Profile-editor-screenshot.webp" alt="Profil düzenleyici ve dosya adı belirteçleri" /><br/>
+      <sub>Profil düzenleyici ve dosya adı belirteçleri</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/tr/Explore-screenshot.webp" alt="Explore sign-in safety guidance" /><br/>
-      <sub>Explore sign-in safety guidance</sub>
+      <img src="../../build/screenshots/tr/Explore-screenshot.webp" alt="Keşfet girişi güvenlik rehberi" /><br/>
+      <sub>Keşfet girişi güvenlik rehberi</sub>
     </td>
   </tr>
   <tr>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/tr/8K-HDR-video-screenshot.webp" alt="8K HDR & codec selection" /><br/>
-      <sub>8K HDR & codec selection</sub>
+      <img src="../../build/screenshots/tr/8K-HDR-video-screenshot.webp" alt="8K HDR ve codec seçimi" /><br/>
+      <sub>8K HDR ve codec seçimi</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/tr/Multi-lang-audio-support-screenshot.webp" alt="Multi-language audio tracks" /><br/>
-      <sub>Multi-language audio tracks</sub>
+      <img src="../../build/screenshots/tr/Multi-lang-audio-support-screenshot.webp" alt="Çok dilli ses parçaları" /><br/>
+      <sub>Çok dilli ses parçaları</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/tr/Part-of-video-screenshot.webp" alt="Range slider & chapter clips" /><br/>
-      <sub>Range slider & chapter clips</sub>
+      <img src="../../build/screenshots/tr/Part-of-video-screenshot.webp" alt="Aralık kaydırıcısı ve bölüm klipleri" /><br/>
+      <sub>Aralık kaydırıcısı ve bölüm klipleri</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="../../build/screenshots/tr/Per-item-playlist-profiles-screenshot.webp" alt="Per-item playlist profile overrides" /><br/>
-      <sub>Per-item playlist profile overrides</sub>
+      <img src="../../build/screenshots/tr/Per-item-playlist-profiles-screenshot.webp" alt="Oynatma listesi öğesi başına profil geçersiz kılmaları" /><br/>
+      <sub>Oynatma listesi öğesi başına profil geçersiz kılmaları</sub>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="../../build/screenshots/tr/Themes-screenshot.webp" alt="Dark & Light themes" /><br/>
-      <sub>Dark & Light themes</sub>
+      <img src="../../build/screenshots/tr/Themes-screenshot.webp" alt="Koyu ve Açık temalar" /><br/>
+      <sub>Koyu ve Açık temalar</sub>
     </td>
   </tr>
 </table>
 
 </details>
 
-## <a id="what-it-can-fetch"></a>What it can fetch
+## <a id="what-it-can-fetch"></a>Neler indirebilir
 
-| 🎬 Picture and sound | 🎯 Choosing what to take | 📁 Where it goes |
+| 🎬 Görüntü ve ses | 🎯 Nelerin alınacağını seçme | 📁 Nereye kaydedilir |
 | :--- | :--- | :--- |
-| • Up to **8K (4320p) / 4K HDR10** at 60 fps or compact 480p–720p<br/>• **Best picture (AV1 · VP9)** or **Smart TV (MP4 · H.264)**<br/>• Skips YouTube **AI-upscaled** streams by default<br/>• Compatible stereo, **Surround / Dolby** audio & multi-language tracks<br/>• **Audio only** (kept as-is or MP3, M4A, Opus, WAV, FLAC) & subtitles only | • Single videos, Mixes, playlists, channels & live streams<br/>• Pick ranges (e.g., `1–10`), chapters, frame-exact trims or specific tracks<br/>• **Assign different profiles per playlist item**<br/>• **SponsorBlock** — mark as chapters or cut 7 segment categories<br/>• Embed chapters, metadata, cover art & `.m3u` playlists | • Global destination or per-profile folder overrides<br/>• Automatic profile & playlist subfolders with `.m3u` lists<br/>• **14 filename tokens** (`{title}`, `{uploader}`, `{id}`, `{date}`, `{resolution}`, `{playlist_index}`…)<br/>• Use `/` in templates to auto-sort into nested folders<br/>• Gentle request pacing & speed caps to prevent rate-limits |
+| • 60 fps'de **8K (4320p) / 4K HDR10**'a kadar veya kompakt 480p–720p<br/>• **Best picture (AV1 · VP9)** veya **Smart TV (MP4 · H.264)**<br/>• YouTube **yapay zeka ile ölçeklendirilmiş** akışları varsayılan olarak atlar<br/>• Uyumlu stereo, **Surround / Dolby** ses ve çok dilli parçalar<br/>• **Audio only** (olduğu gibi veya MP3, M4A, Opus, WAV, FLAC) ve sadece altyazılar | • Tekil videolar, Mix'ler, oynatma listeleri, kanallar ve canlı yayınlar<br/>• Aralıkları (örn. `1–10`), bölümleri, kare hassasiyetinde kırpmaları veya belirli parçaları seçin<br/>• **Oynatma listesi öğesi başına farklı profiller atayın**<br/>• **SponsorBlock** — bölüm olarak işaretleyin veya 7 segment kategorisini kesin<br/>• Bölümleri, meta verileri, kapak resmini ve `.m3u` oynatma listelerini gömün | • Genel hedef veya profil başına klasör geçersiz kılmaları<br/>• `.m3u` listeleriyle otomatik profil ve oynatma listesi alt klasörleri<br/>• **14 dosya adı belirteci** (`{title}`, `{uploader}`, `{id}`, `{date}`, `{resolution}`, `{playlist_index}`…)<br/>• İç içe klasörlere otomatik sıralama için şablonlarda `/` kullanın<br/>• Hız sınırlarını önlemek için nazik istek hızlandırma ve hız sınırları |
 
-## <a id="sites"></a>Sites
+## <a id="sites"></a>Siteler
 
-Creelbox downloads from **YouTube** and **2,000+ other video, audio, and broadcast sites** — including Vimeo, Twitch, SoundCloud, Bandcamp, Reddit, Dailymotion, and PeerTube. Powered by runtime-managed `yt-dlp` and `FFmpeg` engines that update automatically inside the app with zero command-line setup.
+Creelbox, **YouTube** ve Vimeo, Twitch, SoundCloud, Bandcamp, Reddit, Dailymotion ve PeerTube dahil olmak üzere **2.000'den fazla video, ses ve yayın sitesinden** indirme yapar. Uygulama içinde otomatik olarak güncellenen ve komut satırı kurulumu gerektirmeyen, çalışma zamanında yönetilen `yt-dlp` ve `FFmpeg` indirme motorları tarafından desteklenir.
 
-## <a id="install"></a>📥 Kurulum ve ilk başlatma
+## <a id="install"></a>📥 Kurulum
 
-**Gereksinimler:** Windows 10/11 · macOS 13+ (Intel veya Apple Silicon) · Linux (AppImage, Flatpak veya tar.gz).
+**Gereksinimler:** Windows 10/11 (x64) · macOS 13+ (Apple Silicon ve Intel) · Linux (AppImage, Flatpak veya tar.gz) — Python, FFmpeg veya CLI araçları gerekmez.
 
-| Platform | Doğrudan indirme | Notes |
+| Platform | İndir | Notlar |
 | :--- | :--- | :--- |
-| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Standard NSIS installer (`Setup.exe`) or zero-install Portable (`.exe`). |
-| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Drag to `Applications` (Apple Silicon & Intel), or install via Homebrew cask. |
-| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), Flatpak bundle, or portable `.tar.gz` archive. |
-| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**Tüm sürüm dosyaları →**](https://github.com/MFayizE/Creelbox/releases/latest) |
+| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Standart NSIS yükleyici (`Setup.exe`) veya kurulum gerektirmeyen Portable (`.exe`). |
+| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | `Applications` klasörüne sürükleyin (Apple Silicon ve Intel) veya Homebrew cask ile kurun. |
+| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), Flatpak paketi veya taşınabilir `.tar.gz` arşivi. |
+| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**En son sürümü alın**](https://github.com/MFayizE/Creelbox/releases/latest) |
 
 <details>
-<summary><strong>Homebrew & one-line shell installer commands</strong></summary>
+<summary><strong>Homebrew ve tek satırlık kabuk yükleyici komutları</strong></summary>
 
 <br/>
 
@@ -151,30 +151,30 @@ curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/insta
 curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
-Sürümler yalnızca x86_64'tür. `curl` yok mu? `curl -fsSL` yerine `wget -qO-` kullanın.
+Yükleyici betiği makineniz için doğru derlemeyi seçer ve PATH'inize ekler.
 
 </details>
 
 <details>
-<summary><strong><a id="windows-first-launch"></a>Windows ilk başlatma</strong></summary>
+<summary><strong><a id="windows-first-launch"></a>Windows: ilk başlatma</strong></summary>
 
 <br/>
 
-İlk başlatmada **"Windows bilgisayarınızı korudu"** veya **"Bilinmeyen yayımcı"** görebilirsin. Bu hem `Creelbox-win-x64-Setup.exe` hem de `Creelbox-win-x64-Portable.exe` için geçerlidir. Creelbox ücretsiz ve açık kaynaklıdır; Windows derlemeleri ücretli bir sertifikayla kod imzalı değildir, SmartScreen bu yüzden işaretler. Bu, Creelbox’nin otomatik olarak güvensiz olduğu anlamına gelmez. Devam etmek için:
+Creelbox henüz kod imzalı değildir, bu nedenle Windows SmartScreen ilk seferinde sizi uyaracaktır. **Daha fazla bilgi** seçeneğini, ardından **Yine de çalıştır** düğmesini seçin. Her sürümle birlikte yayınlanan sağlama toplamları, dosyayı çalıştırmadan önce doğrulamanıza olanak tanır.
 
 <div align="center">
-  <img src="../../build/win-smartscreen-more-info.png" width="46%" alt="SmartScreen "Windows bilgisayarınızı korudu" penceresinde "Daha fazla bilgi" bağlantısı vurgulanmış" />
-  <img src="../../build/win-smartscreen-run-anyway.png" width="46%" alt="Daha fazla bilgi açıldıktan sonra "Yine de çalıştır" düğmesini gösteren SmartScreen penceresi" />
+  <img src="../../build/win-smartscreen-more-info.png" width="46%" alt="Windows SmartScreen, Daha fazla bilgi vurgulanmış halde" />
+  <img src="../../build/win-smartscreen-run-anyway.png" width="46%" alt="Windows SmartScreen, Yine de çalıştır vurgulanmış halde" />
 </div>
 
 </details>
 
 <details>
-<summary><strong><a id="macos-first-launch"></a>macOS ilk başlatma</strong></summary>
+<summary><strong><a id="macos-first-launch"></a>macOS: ilk başlatma</strong></summary>
 
 <br/>
 
-The Homebrew cask handles this for you. If you downloaded the `.dmg` directly, macOS will say the app cannot be checked; open it from Finder with **Control-click → Open**, or clear the quarantine flag:
+Homebrew cask bunu sizin yerinize halleder. Eğer `.dmg` dosyasını doğrudan indirdiyseniz, macOS uygulamanın doğrulanamadığını söyleyecektir; Finder'dan **Control-tıklama → Aç** ile açın veya karantina bayrağını temizleyin:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/Creelbox.app
@@ -183,11 +183,11 @@ xattr -dr com.apple.quarantine /Applications/Creelbox.app
 </details>
 
 <details>
-<summary><strong><a id="linux-first-launch"></a>Linux ilk başlatma</strong></summary>
+<summary><strong><a id="linux-first-launch"></a>Linux: ilk başlatma</strong></summary>
 
 <br/>
 
-The AppImage needs the executable bit (`chmod +x`). Flatpak and tar.gz builds run as they are. On Wayland, Creelbox uses the portal for file dialogs.
+AppImage'in çalıştırılabilir bitine (`chmod +x`) ihtiyacı vardır. Flatpak ve tar.gz derlemeleri olduğu gibi çalışır. Wayland üzerinde Creelbox, dosya iletişim kutuları için portalı kullanır.
 
 ```bash
 chmod +x Creelbox-linux-x64.AppImage
@@ -199,74 +199,74 @@ chmod +x Creelbox-linux-x64.AppImage
 ## <a id="privacy"></a>Gizlilik
 
 > [!TIP]
-> **Local-first by design.** Creelbox has no user accounts, no ads, and no tracking. Your downloads, profiles, and Explore browser sessions stay strictly on your own machine.
+> **Tasarım gereği yerel öncelikli.** Creelbox'ta kullanıcı hesabı, reklam veya takip yoktur. İndirmeleriniz, profilleriniz ve Keşfet tarayıcı oturumlarınız kesinlikle kendi makinenizde kalır.
 
-- **Nothing leaves without asking.** The only traffic Creelbox makes by default is to the sites you point it at, and to GitHub for its own updates and runtime `yt-dlp` / `FFmpeg` tools.
-- **Optional anonymous heartbeat (off by default):** If enabled under *Settings → Behaviour*, sends a daily ping with only app version, install channel, OS, language, country, and engine setup health — **never IDs, URLs, video titles, or filenames**.
-- **Sign-ins stay partitioned.** Sessions in Explore live in an isolated browser profile on disk; Creelbox never reads, copies, or uploads them.
-- **Your library is plain files.** Queue state and profiles sit in your user data folder; delete them and Creelbox forgets. *Save diagnostics* strips your OS username/path before bundling logs.
+- **Sormadan hiçbir şey dışarı çıkmaz.** Creelbox'ın varsayılan olarak yaptığı tek trafik, yönlendirdiğiniz sitelere ve kendi güncellemeleri ile çalışma zamanı `yt-dlp` / `FFmpeg` araçları için GitHub'adır.
+- **İsteğe bağlı anonim kalp atışı (varsayılan olarak kapalı):** *Ayarlar → Davranış* altında etkinleştirilirse, yalnızca uygulama sürümü, kurulum kanalı, işletim sistemi, dil, ülke ve indirme motoru kurulum sağlığı ile günlük bir ping gönderir — **asla kimlikler, URL'ler, video başlıkları veya dosya adları gönderilmez.**
+- **Oturum açma bilgileri bölümlenmiş kalır.** Keşfet'teki oturumlar diskte yalıtılmış bir tarayıcı profilinde yaşar; Creelbox bunları asla okumaz, kopyalamaz veya yüklemez.
+- **Kitaplığınız düz dosyalardır.** Kuyruk durumu ve profiller kullanıcı verileri klasörünüzde bulunur; onları silerseniz Creelbox unutur. *Tanılamaları kaydet* özelliği, günlükleri paketlemeden önce işletim sistemi kullanıcı adınızı/yolunuzu temizler.
 
 > [!WARNING]
-> **Account notice when using Cookies / Explore sign-in:** Sites like YouTube may flag — and sometimes restrict — accounts whose cookies are used by download tools. If you sign in inside Explore for private or age-restricted videos, use a secondary account when possible.
+> **Çerezler / Keşfet girişi kullanılırken hesap uyarısı:** YouTube gibi siteler, çerezleri indirme araçları tarafından kullanılan hesapları işaretleyebilir ve bazen kısıtlayabilir. Özel veya yaş kısıtlamalı videolar için Keşfet içinde oturum açarsanız, mümkün olduğunda ikincil bir hesap kullanın.
 
-## <a id="questions"></a>SSS
+## <a id="questions"></a>Sorular
 
-<details><summary><strong>YouTube bir şey değiştirdiğinde çalışmaya devam eder mi?</strong></summary>
+<details><summary><strong>Neden "Best picture" (AV1 / VP9) bazen QuickTime veya eski TV'lerde oynatılmıyor?</strong></summary>
 
-<br/>yt-dlp açılışta otomatik güncellenir ve YouTube bir şey değiştirdiğinde Creelbox hızlıca düzeltme yayımlar. Bir indirme için giriş gerektiğinde, Explore'da giriş yaptıysan Creelbox Explore girişini kullanır; bir dosyadaki veya tarayıcındaki çerezler de çerez ayarlarında kullanılabilir.
-
-</details>
-
-<details><summary><strong>Creelbox hangi dillerde mevcut?</strong></summary>
-
-<br/>Kutudan çıktığı gibi 50 dil: Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文. Creelbox ilk açılışta işletim sisteminin dilini otomatik algılar ve araç çubuğundaki dil seçiciden istediğin zaman değiştirebilirsin. Çalışma zamanı locale JSON dosyaları src/shared/i18n/locales/ içinde, çevirmenlere yönelik PO katalogları i18n/locales/ içinde bulunur — katkı için GitHub'da PR aç.
+<br/>AV1 ve VP9, en küçük dosya boyutunda en keskin kaliteyi sunar ve VLC, mpv ve modern tarayıcılarda temiz bir şekilde oynatılır. Eski TV'lerde, QuickTime'da veya video düzenleyicilerde garantili uyumluluk için herhangi bir **Smart TV (MP4 · H.264)** profilini seçin.
 
 </details>
 
-<details><summary><strong>Hangi video kalitelerini indirebilirim?</strong></summary>
+<details><summary><strong>Sadece sesi alabilir miyim veya büyük oynatma listelerinde hız sınırlarını önleyebilir miyim?</strong></summary>
 
-<br/>YouTube ne sunuyorsa: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p ve yalnızca ses. 60 fps ve HDR akışlar olduğu gibi korunur; adım adım indirme ise her çözünürlükte AV1, VP9 veya H.264 seçmeni sağlar.
-
-</details>
-
-<details><summary><strong>Gerçekten ücretsiz mi?</strong></summary>
-
-<br/>Evet — GPLv3 lisanslı, premium katman yok, özellik kilidi yok.
+<br/>Evet — sesi olduğu gibi çıkarın veya kapak resmi ve gömülü etiketlerle MP3, M4A, Opus, WAV veya FLAC'a dönüştürün. Büyük oynatma listeleri için *Ayarlar → Ağ* altında **Nazik indirmeler** seçeneğini *Dengeli* veya *Dikkatli* olarak tutun ve *Aynı anda indirme* sayısını düşük (1–2) tutun.
 
 </details>
 
-<details><summary><strong>Yalnızca sesi MP3 olarak çıkarabilir miyim?</strong></summary>
+<details><summary><strong>Neden bir indiricinin içinde tarayıcı var?</strong></summary>
 
-<br/>Evet. Biçim menüsünde *yalnızca ses* seç ve MP3, M4A/AAC, Opus veya WAV tercih et.
-
-</details>
-
-<details><summary><strong>Hesap gerektiren YouTube videolarını nasıl indiririm?</strong></summary>
-
-<br/>Explore sekmesinde bir kez giriş yap. Creelbox bunun ardından hesabının izleyebildiği videoları indirebilir: özel videoların, hesabın yaşı doğrulanmışsa yaş kısıtlamalı videolar, ayrıca Daha Sonra İzle ve Beğenilenler listelerin. Girişi yalnızca bir indirme, hesabın düzeltebileceği bir şekilde başarısız olduğunda kullanır; geri kalan her şey eskisi gibi iner. Bu, çerez ayarlarında en başta listelenen ve Önerilen olarak işaretlenen **Explore girişi** seçeneğidir ve Explore'u ilk açtığında Creelbox bunu senin için seçer. yt-dlp wiki'si [oturum açılmış otomasyonun bir Google hesabını işaretleyebileceğini](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies) belirtir, bu yüzden ikincil hesap daha güvenli bir seçimdir.
+<br/>Çünkü bazı videolar yalnızca onları görebilen bir hesap için mevcuttur ve bir videoyu bulmak adresini kopyalamaktan daha kolaydır. Keşfet içinde oturum açmak, bir çerez dosyası dışa aktarmanıza gerek kalmadan Creelbox'ın kendi özel videolarınızı, Daha Sonra İzle ve Beğenilenler listelerinizi getirebileceği anlamına gelir.
 
 </details>
 
-<details><summary><strong>Başka bir şey kurmam gerekir mi?</strong></summary>
+<details><summary><strong>yt-dlp veya FFmpeg'i kendim mi kurmalıyım?</strong></summary>
 
-<br/>Hayır. yt-dlp, ffmpeg ve ffprobe ilk açılışta otomatik indirilir ve makinede önbelleğe alınır. Bundan sonra ek kurulum gerekmez.
-
-</details>
-
-<details><summary><strong>Oynatma listeleri veya tüm kanalları indirebilir miyim?</strong></summary>
-
-<br/>Evet — ikisi de. Bir oynatma listesi URL'si veya kanal URL'si yapıştır (örn. `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); kaç kayıt taranacağını seç, sonra tüm listeyi kuyruğa al veya belirli videoları seç. Tarih aralığı filtreleri yakında geliyor.
+<br/>Hayır. Creelbox ilk çalıştırmada her ikisini de getirir ve yt-dlp'yi kendi kendine güncel tutar. FFmpeg bir kez kurulur ve güncellemeler boyunca korunur.
 
 </details>
 
-## <a id="when-something-goes-wrong"></a>When something goes wrong
+<details><summary><strong>İkinci bir hesap iyi bir fikir mi?</strong></summary>
 
-1. **Inspect the row log:** On the *Downloads* screen, select the failed item and open the **Logs** tab in the right-hand inspector to see the exact engine message.
-2. **Save a diagnostics file:** Go to *Settings → Behaviour → Save diagnostics* to bundle versions and recent logs with your user folder path stripped.
-3. **Open an issue:** Attach that bundle on [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) so we can reproduce and fix it quickly.
+<br/>YouTube için evet. Bir hesaptan yoğun indirme yapmak dikkat çekebilir. Creelbox bu nedenle ilk kullanımda ikincil bir hesap önerir ve seçim sizindir.
+
+</details>
+
+<details><summary><strong>Bir site değiştiğinde bozulur mu?</strong></summary>
+
+<br/>Bazen, kısa süreliğine. Uyum sağlayan şey yt-dlp'dir ve Creelbox onu otomatik olarak güncel tutar, bu nedenle çoğu bozulma uygulama güncellemesi olmadan kendi kendine düzelir.
+
+</details>
+
+<details><summary><strong>Uygulama kaç dil konuşuyor?</strong></summary>
+
+<br/>Arayüz 50 dile çevrilmiştir ve varsayılan olarak sisteminizi takip eder.
+
+</details>
+
+<details><summary><strong>Bu yasal mı?</strong></summary>
+
+<br/>Sahip olma hakkınız olan bir şeyi indirmek yasaldır. Sahip olmadığınız bir şeyi indirmek değildir ve hiçbir araç bunu değiştirmez. Aşağıdaki şartlara bakın.
+
+</details>
+
+## <a id="when-something-goes-wrong"></a>Bir şeyler ters gittiğinde
+
+1. **Satır günlüğünü inceleyin:** *İndirmeler* ekranında, başarısız olan öğeyi seçin ve tam indirme motoru mesajını görmek için sağ taraftaki denetleyicideki **Günlükler** sekmesini açın.
+2. **Tanılama dosyası kaydedin:** Sürümleri ve son günlükleri kullanıcı klasörü yolunuz temizlenmiş şekilde paketlemek için *Ayarlar → Davranış → Tanılamaları kaydet* kısmına gidin.
+3. **Sorun açın:** Hızlıca yeniden oluşturup düzeltebilmemiz için bu paketi [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) kısmına ekleyin.
 
 <details>
-<summary><strong>Launch from terminal for verbose startup logs (<code>--enable-logging --v=1</code>)</strong></summary>
+<summary><strong>Ayrıntılı başlangıç günlükleri için terminalden başlatın (<code>--enable-logging --v=1</code>)</strong></summary>
 
 <br/>
 
@@ -283,37 +283,37 @@ chmod +x Creelbox-linux-x64.AppImage
 ./Creelbox-linux-x64.AppImage --enable-logging --v=1
 ```
 
-Attach the generated file or terminal output to your issue report.
+Oluşturulan dosyayı veya terminal çıktısını sorun raporunuza ekleyin.
 
 </details>
 
-## <a id="under-the-hood"></a>Kullanılan teknolojiler
+## <a id="under-the-hood"></a>Teknik detaylar
 
 <details>
-<summary><strong>Teknoloji yığını</strong></summary>
+<summary><strong>Yığın</strong></summary>
 
 - **Electron** — platformlar arası masaüstü kabuğu
 - **React 19** + **TypeScript** — kullanıcı arayüzü
 - **Tailwind CSS v4** — stillendirme
 - **Zustand** — durum yönetimi
-- **yt-dlp** + **ffmpeg** — indirme ve mux motoru (ikisi de çalışma zamanında alınır: yt-dlp güncel tutulur, ffmpeg/ffprobe bir kez kurulur ve güncellemeler boyunca korunur)
+- **yt-dlp** + **ffmpeg** — indirme ve mux motoru (çalışma zamanında getirilir: yt-dlp güncel tutulur, ffmpeg/ffprobe bir kez kurulur ve güncellemeler boyunca korunur)
 - **Vite** + **electron-vite** — derleme araçları
 - **Vitest** + **Playwright** — birim ve uçtan uca testler
 
 </details>
 
 <details>
-<summary><strong>Kaynaktan derle</strong></summary>
+<summary><strong>Ön koşullar ve platform kurulumu — Tüm platformlar, Windows, macOS ve Linux</strong></summary>
 
-### Ön koşullar — tüm platformlar
+### Tüm platformlar
 
-| Araç    | Sürüm   | Kurulum |
-| ------- | ------- | ------- |
-| Git     | herhangi | [git-scm.com](https://git-scm.com) |
+| Araç | Sürüm | Kurulum |
+| --- | --- | --- |
+| Git | herhangi | [git-scm.com](https://git-scm.com) |
 | Node.js | 24.21.0 | `mise install` veya `.node-version` |
-| Bun     | 1.4.2  | `mise install` veya `package.json` `packageManager` |
+| Bun | 1.4.2 | `mise install` veya `package.json` `packageManager` |
 
-Önerilen: `mise` kur, sonra checkout içinde `mise install` çalıştır. mise olmadan, `bun run bootstrap` öncesinde Node.js'i `.node-version` üzerinden ve Bun'ı `package.json` üzerinden elle etkinleştir.
+Önerilen: `mise` kurun, ardından checkout içinde `mise install` çalıştırın. Mise olmadan, `bun run bootstrap` öncesinde Node.js'i `.node-version` üzerinden ve Bun'ı `package.json` üzerinden manuel olarak etkinleştirin.
 
 ### Windows
 
@@ -321,7 +321,7 @@ Attach the generated file or terminal output to your issue report.
 powershell -c "irm bun.sh/install.ps1 | iex"
 ```
 
-Yerel yeniden derlemeler için Visual Studio Build Tools ve Python gerekebilir.
+Yerel yeniden derlemeler için Visual Studio Build Tools (C++ ile masaüstü geliştirme) ve Python gerekebilir.
 
 ### macOS
 
@@ -330,15 +330,10 @@ brew install mise
 xcode-select --install
 ```
 
-Klonladıktan sonra checkout içinde `mise trust && mise install` çalıştır. Shell'in zaten `fnm`, `nvm` veya Homebrew Bun kullanıyorsa, Creelbox'nin Node.js 24.21.0 ve Bun 1.4.2 alması için `~/.zshrc` içinde mise'i etkinleştir:
+Klonladıktan sonra checkout içinde `mise trust && mise install` çalıştırın. Shell'iniz zaten `fnm`, `nvm` veya Homebrew Bun kullanıyorsa, Creelbox'ın Node.js 24.21.0 ve Bun 1.4.2 alması için `~/.zshrc` içinde mise'i etkinleştirin:
 
 ```bash
-printf '
-# mise
-if command -v mise >/dev/null 2>&1; then
-  eval "$(mise activate zsh)"
-fi
-' >> ~/.zshrc
+printf '\n# mise\nif command -v mise >/dev/null 2>&1; then\n  eval "$(mise activate zsh)"\nfi\n' >> ~/.zshrc
 exec zsh
 ```
 
@@ -350,9 +345,11 @@ curl -fsSL https://bun.sh/install | bash
 # Derleme + Electron çalışma zamanı bağımlılıkları
 sudo apt install -y build-essential python3 tar libgtk-3-0 libnss3 libasound2t64
 
-# Yalnızca E2E testleri için (Electron bir ekran ister)
+# Yalnızca E2E testleri (Electron bir ekran gerektirir)
 sudo apt install -y xvfb
 ```
+
+</details>
 
 ### Klonla ve çalıştır
 
@@ -360,33 +357,31 @@ sudo apt install -y xvfb
 git clone https://github.com/MFayizE/Creelbox
 cd Creelbox
 mise trust
-mise install           # önerilir; sabitlenmiş araçları elle etkinleştirdiysen atla
+mise install
 bun run bootstrap
 bun run doctor
-bun run dev            # Vite renderer'a karşı Electron uygulaması
+bun run dev
 ```
 
-### Dağıtılabilir paket derle
+### Derle ve paketle
 
 ```bash
-bun run build        # typecheck + compile
-bun run dist         # geçerli işletim sistemi için paketle
-bun run dist:win     # desteklenen bir host üzerinde Windows hedeflerini paketle
+bun run build        # tip kontrolü + derleme
+bun run dist         # mevcut işletim sistemi için paketle
+bun run dist:win     # desteklenen bir ana bilgisayarda çalıştırıldığında Windows hedeflerini paketle
 ```
 
-> `bun run bootstrap` bağımlılıkları kurar, Electron uygulama bağımlılıklarını yeniden derler, Electron'u doğrular, geliştirme için gömülü ffmpeg/ffprobe hazırlar ve Playwright Chromium kurar. Sürüm derlemeleri yt-dlp, ffmpeg ve ffprobe'u uygulama veri klasöründe çalışma zamanında yönetir; hiçbiri yükleyicinin içinde gelmez.
+> `bun run bootstrap` bağımlılıkları kurar, Electron yerel modüllerini yeniden derler, Electron'u doğrular, geliştirme için gömülü ffmpeg/ffprobe'u hazırlar ve Playwright Chromium'u kurar. Sürüm derlemeleri yt-dlp, ffmpeg ve ffprobe'u uygulama veri klasörünüzde çalışma zamanında temiz bir şekilde getirir — hiçbiri yükleyicinin içinde gelmez.
 
-</details>
+## <a id="contributing"></a>Katkıda bulunma
 
-## <a id="contributing"></a>Contributing
+Hata raporları, çeviriler (50 dil), arayüz iyileştirmeleri ve çekme istekleri (pull requests) kabul edilir. Geleneksel commit'ler, değişiklik günlüğü parçaları, sadece İngilizce PR kuralları ve gerekli kontroller için [`CONTRIBUTING.md`](../../CONTRIBUTING.md) dosyasını ve kod tabanı mimarisi için [`AGENTS.md`](../../AGENTS.md) dosyasını okuyun.
 
-Bug reports, translations (50 languages), UI polish, and pull requests are welcome. Read [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for conventional commits, changelog fragments, English-only PR rules, and required checks, and [`AGENTS.md`](../../AGENTS.md) for codebase architecture.
+## <a id="terms-of-use"></a><a id="licence"></a>Kullanım şartları ve Lisans
 
-## <a id="terms-of-use"></a><a id="licence"></a>Kullanım şartları
+Creelbox, kişisel kullanım için genel amaçlı bir masaüstü aracıdır. Bununla ne indirdiğiniz ve indirme hakkınızın olup olmadığı, site şartları ve yaşadığınız yerdeki telif hakkı yasaları dahil olmak üzere sizin sorumluluğunuzdadır. Hakkınız olmayan bir çalışmayı kopyalamak veya yeniden dağıtmak için kullanmayın; yazarlar kötüye kullanım için hiçbir sorumluluk kabul etmez.
 
-Creelbox yalnızca kişisel, özel kullanım için bir araçtır. İndirmelerinin YouTube [Hizmet Şartları](https://www.youtube.com/t/terms) ve bulunduğun yargı alanındaki telif hakkı yasalarına uygun olduğundan yalnızca sen sorumlusun. Kullanma hakkına sahip olmadığın içerikleri indirmek, çoğaltmak veya dağıtmak için Creelbox'yi kullanma. Geliştiriciler kötüye kullanımdan sorumlu değildir.
-
-Released under the [**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) — free, open source, and yours to keep. Creelbox began as a fork of a GPLv3 project by Antonio Orionus, whose copyright notices stay in `LICENSE` and `THIRD_PARTY_NOTICES.txt` as that licence requires; Creelbox is not that project, carries none of its branding, and is neither endorsed nor supported by its author. Bugs here belong in [this repository](https://github.com/MFayizE/Creelbox/issues).
+ [**GNU General Public License v3.0 veya sonrası (GPLv3)**](../../LICENSE) altında yayınlanmıştır — ücretsiz, açık kaynaklı ve tamamen sizin. Creelbox, telif hakkı bildirimleri bu lisansın gerektirdiği şekilde `LICENSE` ve `THIRD_PARTY_NOTICES.txt` dosyalarında kalan Antonio Orionus'un bir GPLv3 projesinin çatallanması (fork) olarak başlamıştır; Creelbox o proje değildir, markasını taşımaz ve yazarı tarafından desteklenmez veya onaylanmaz. Buradaki hatalar [bu depoya](https://github.com/MFayizE/Creelbox/issues) bildirilmelidir.
 
 ---
 
@@ -398,7 +393,7 @@ Released under the [**GNU General Public License v3.0 or later (GPLv3)**](../../
   <img alt="Creelbox" src="../../brand/logo/monogram-primary.svg" width="38" height="25">
 </picture>
 
-GPLv3 Lisansı · Özenle geliştiren <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ Back to top</a>
+GPLv3 · <a href="https://github.com/MFayizE">@MFayizE</a> tarafından geliştirilmiştir · <a href="#top">↑ Başa dön</a>
 
 <sub>Son güncelleme: 2026-12-14.</sub>
 

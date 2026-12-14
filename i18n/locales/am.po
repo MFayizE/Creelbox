@@ -11,21 +11,37 @@ msgctxt "about.button"
 msgid "About"
 msgstr "ስለ"
 
+msgctxt "about.forkNotice"
+msgid "Built on a GPLv3 project by Antonio Orionus. Independent of it, and not endorsed by its author."
+msgstr "በAntonio Orionus በተሰራ የGPLv3 ፕሮጀክት ላይ የተገነባ። ከእሱ ነጻ የሆነ እና በደራሲው ያልተደገፈ።"
+
 msgctxt "about.githubLink"
 msgid "GitHub"
 msgstr "GitHub"
 
+msgctxt "about.headlineSubtitle"
+msgid "Downloader with a browser built in"
+msgstr "አሳሽ የተገጠመለት አውራጅ"
+
 msgctxt "about.licenseLine"
-msgid "GPLv3 · by Antonio Orionus"
-msgstr "GPLv3 · በ Antonio Orionus"
+msgid "GPLv3 · by Mohamed Fayis Elayodath"
+msgstr "GPLv3 · በMohamed Fayis Elayodath"
+
+msgctxt "about.meta"
+msgid "Version {{version}} • Free & Open Source • Windows, macOS & Linux"
+msgstr "ስሪት {{version}} • ነጻ እና ክፍት ምንጭ • Windows፣ macOS እና Linux"
 
 msgctxt "about.openTitle"
 msgid "About Creelbox"
 msgstr "ስለ Creelbox"
 
+msgctxt "about.reportIssue"
+msgid "Report an issue"
+msgstr "ችግር ሪፖርት ያድርጉ"
+
 msgctxt "about.tagline"
-msgid "Fast, friendly downloader for YouTube and 2000+ other sites."
-msgstr "ለYouTube እና ለ2000+ ሌሎች ጣቢያዎች ፈጣን እና ምቹ አውርጅ።"
+msgid "Paste a link, or browse to it. YouTube and 2000+ other sites."
+msgstr "አገናኝ ይለጥፉ ወይም ወደ እሱ ያስሱ። YouTube እና 2000+ ሌሎች ጣቢያዎች።"
 
 msgctxt "about.thirdPartyNotices"
 msgid "View third-party notices"
@@ -70,14 +86,6 @@ msgstr "ምዝግቦች"
 msgctxt "app.saveDiagnostics"
 msgid "Save diagnostics file"
 msgstr "የምርመራ ፋይል አስቀምጥ"
-
-msgctxt "app.saveDiagnosticsDescription"
-msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
-msgstr "ምዝግቦችዎን እና የመተግበሪያ ዝርዝሮችን በDownloads አቃፊ ውስጥ ወዳለ አንድ ፋይል ያስቀምጣል፤ ከGitHub issue ጋር ለማያያዝ ዝግጁ ነው። የተጠቃሚ አቃፊዎ ስም ይወገዳል፤ የቪዲዮ አገናኞች እና ርዕሶች ይቀራሉ።"
-
-msgctxt "app.styleHint"
-msgid "New: choose Aurora or Minimal here"
-msgstr "አዲስ፦ Aurora ወይም ቀላል እዚህ ይምረጡ"
 
 msgctxt "app.theme"
 msgid "Theme"
@@ -177,38 +185,6 @@ msgctxt "dialogs.rendererCrashed.reload"
 msgid "Reload"
 msgstr "ዳግም ጫን"
 
-msgctxt "donate.copied"
-msgid "Copied!"
-msgstr "ተቀድቷል!"
-
-msgctxt "donate.copyAddress"
-msgid "Copy address"
-msgstr "አድራሻውን ቅዳ"
-
-msgctxt "donate.description"
-msgid "Creelbox is free and open-source, with no ads or paid tier. Donations are optional and buy no influence over the roadmap."
-msgstr "Creelbox ነፃ እና ክፍት ምንጭ ነው፤ ምንም ማስታወቂያ ወይም የክፍያ ዕቅድ የለውም። ልገሳ በፈቃድ ነው፤ በፍኖተ ካርታው ላይ ምንም ተጽዕኖ አይሰጥም።"
-
-msgctxt "donate.footerLabel"
-msgid "Donate"
-msgstr "ይለግሱ"
-
-msgctxt "donate.footerTooltip"
-msgid "Support Creelbox"
-msgstr "Creelboxን ይደግፉ"
-
-msgctxt "donate.qrAlt"
-msgid "{{coin}} donation address QR code"
-msgstr "የ{{coin}} መለገሻ አድራሻ QR ኮድ"
-
-msgctxt "donate.title"
-msgid "Support Creelbox"
-msgstr "Creelboxን ይደግፉ"
-
-msgctxt "donate.warning"
-msgid "Crypto payments are irreversible. Send only on the network shown, and compare the whole address."
-msgstr "የክሪፕቶ ክፍያዎች ሊመለሱ አይችሉም። በታየው አውታረ መረብ ብቻ ይላኩ እና አድራሻውን ሙሉ በሙሉ ያመሳስሉ።"
-
 msgctxt "errors.noSubtitlesIn"
 msgid "This video has no subtitles in {{languages}}."
 msgstr "ይህ ቪዲዮ በእነዚህ ቋንቋዎች ንዑስ ርዕሶች የሉትም፦ {{languages}}።"
@@ -244,6 +220,10 @@ msgstr "ጣቢያው ከዚህ ግንኙነት የሚመጡ ጥያቄዎችን �
 msgctxt "errors.ytdlp.loginRequired"
 msgid "This video needs a signed-in account."
 msgstr "ይህ ቪዲዮ የገባ መለያ ያስፈልገዋል።"
+
+msgctxt "errors.ytdlp.mediaUrlRefused"
+msgid "The site refused the media link after reading the page, which usually means the link expired or the extractor is out of date. Retry to fetch a fresh one; if it keeps failing, update yt-dlp in Settings."
+msgstr "ገጹን ካነበበ በኋላ ጣቢያው የሚዲያ አገናኙን አልተቀበለውም፣ ይህም አገናኙ ጊዜው ያለፈበት ወይም ማውጫው ጊዜው ያለፈበት መሆኑን ያሳያል። አዲስ ለማግኘት እንደገና ይሞክሩ፤ መክሸፉ ከቀጠለ በቅንብሮች ውስጥ የማውረጃ ሞተርን ያዘምኑ።"
 
 msgctxt "errors.ytdlp.missingDependency"
 msgid "Creelbox could not find FFmpeg or FFprobe. Run setup again or set an FFmpeg location, then retry the download."
@@ -313,6 +293,50 @@ msgctxt "explore.error.retry"
 msgid "Retry"
 msgstr "እንደገና ሞክር"
 
+msgctxt "explore.home.body"
+msgid "Browse ad-free inside Creelbox. Right-click any video, playlist or Short to pull it with your active profile."
+msgstr "በCreelbox ውስጥ ማስታወቂያ ሳይኖር ያስሱ። ማንኛውንም ቪዲዮ፣ አጫዋች ዝርዝር ወይም አጭር ቪዲዮ (Short) በንቁ መገለጫዎ ለማውረድ በቀኝ ጠቅ ያድርጉ።"
+
+msgctxt "explore.home.dial.archive"
+msgid "Films, concerts and talks"
+msgstr "ፊልሞች፣ ኮንሰርቶች እና ንግግሮች"
+
+msgctxt "explore.home.dial.bandcamp"
+msgid "Full albums and FLAC"
+msgstr "ሙሉ አልበሞች እና FLAC"
+
+msgctxt "explore.home.dial.dailymotion"
+msgid "HD broadcast streams"
+msgstr "HD የብሮድካስት ዥረቶች"
+
+msgctxt "explore.home.dial.reddit"
+msgid "Video with its audio merged"
+msgstr "ኦዲዮው የተዋሃደበት ቪዲዮ"
+
+msgctxt "explore.home.dial.soundcloud"
+msgid "Sets, mixes and lossless"
+msgstr "ሴቶች፣ ሚክስ እና ኪሳራ የሌለባቸው (lossless)"
+
+msgctxt "explore.home.dial.twitch"
+msgid "Past broadcasts and clips"
+msgstr "ያለፉ ስርጭቶች እና ክሊፖች"
+
+msgctxt "explore.home.dial.vimeo"
+msgid "4K ProRes and cinema"
+msgstr "4K ProRes እና ሲኒማ"
+
+msgctxt "explore.home.dial.youtube"
+msgid "Videos, Shorts and mixes"
+msgstr "ቪዲዮዎች፣ አጫጭር ቪዲዮዎች እና ሚክስ"
+
+msgctxt "explore.home.titleAccent"
+msgid "2,000+ supported sites"
+msgstr "2,000+ የሚደገፉ ጣቢያዎች"
+
+msgctxt "explore.home.titleLead"
+msgid "Explore"
+msgstr "ዳሰሳ"
+
 msgctxt "explore.linkCallout.body"
 msgid "Right-click any video, playlist or channel link on the page to download it with your active profile, pick another profile, or open the step-by-step flow."
 msgstr "በገጹ ላይ ማንኛውንም የቪዲዮ፣ የቪዲዮ ዝርዝር ወይም የቻናል አገናኝ በቀኝ ጠቅ በማድረግ በንቁ መገለጫዎ ያውርዱት፣ ሌላ መገለጫ ይምረጡ ወይም በይነተገናኝ ማውረድን ይክፈቱ።"
@@ -344,6 +368,10 @@ msgstr "ሰቀላዎቹን በዳራ ያውርዱ"
 msgctxt "explore.linkMenu.background.watchLater"
 msgid "Download Watch later in the background"
 msgstr "“በኋላ ይመልከቱ”ን በዳራ ያውርዱ"
+
+msgctxt "explore.linkMenu.chooseFromList"
+msgid "Choose what to download…"
+msgstr "የሚወርድ ይምረጡ…"
 
 msgctxt "explore.linkMenu.copyLink"
 msgid "Copy link"
@@ -437,10 +465,6 @@ msgctxt "explore.nudge.useExplore"
 msgid "Use Explore sign-in"
 msgstr "የዳሰሳ መግቢያ ተጠቀም"
 
-msgctxt "explore.settings.description"
-msgid "Browse YouTube or any other site inside Creelbox, and sign in for videos that need an account."
-msgstr "YouTubeን ወይም ማንኛውንም ሌላ ጣቢያ በCreelbox ውስጥ ያስሱ፣ መለያ ለሚያስፈልጋቸው ቪዲዮዎችም ይግቡ።"
-
 msgctxt "explore.settings.idleUnload"
 msgid "Free memory while away"
 msgstr "በሌሉበት ጊዜ ማህደረ ትውስታን ነጻ አድርግ"
@@ -485,13 +509,87 @@ msgctxt "explore.settings.signOutDescription"
 msgid "Clears your sign-ins and browsing data in Explore, on every site."
 msgstr "በዳሰሳ ውስጥ በሁሉም ጣቢያዎች ላይ ያሉ መግቢያዎችዎን እና የማሰስ ውሂብዎን ያጸዳል።"
 
-msgctxt "explore.settings.title"
-msgid "Explore"
-msgstr "ዳሰሳ"
+msgctxt "explore.sniffer.activeProfile"
+msgid "Active profile"
+msgstr "ንቁ መገለጫ"
+
+#. Plural form "one" for am: used for counts like 0, 1.
+msgctxt "explore.sniffer.detected_one"
+msgid "{{count}} detected"
+msgstr "{{count}} ተገኝቷል"
+
+#. Plural form "other" for am: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "explore.sniffer.detected_other"
+msgid "{{count}} detected"
+msgstr "{{count}} ተገኝተዋል"
+
+msgctxt "explore.sniffer.empty"
+msgid "Nothing playable found on this page."
+msgstr "በዚህ ገጽ ላይ ሊጫወት የሚችል ምንም ነገር አልተገኘም።"
+
+msgctxt "explore.sniffer.failed"
+msgid "Could not read this page."
+msgstr "ይህንን ገጽ ማንበብ አልተቻለም።"
+
+#. Plural form "one" for am: used for counts like 0, 1.
+msgctxt "explore.sniffer.found_one"
+msgid "{{count}} playable stream on this page"
+msgstr "በዚህ ገጽ ላይ {{count}} ሊጫወት የሚችል ዥረት"
+
+#. Plural form "other" for am: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "explore.sniffer.found_other"
+msgid "{{count}} playable streams on this page"
+msgstr "በዚህ ገጽ ላይ {{count}} ሊጫወቱ የሚችሉ ዥረቶች"
+
+msgctxt "explore.sniffer.open"
+msgid "Streams on this page"
+msgstr "በዚህ ገጽ ላይ ያሉ ዥረቶች"
+
+msgctxt "explore.sniffer.pickSome"
+msgid "Pick a stream above"
+msgstr "ከላይ ዥረት ይምረጡ"
+
+msgctxt "explore.sniffer.pullOne"
+msgid "Download {{title}}"
+msgstr "{{title}} ያውርዱ"
+
+#. Plural form "one" for am: used for counts like 0, 1.
+msgctxt "explore.sniffer.pullSelected_one"
+msgid "Download {{count}} selected"
+msgstr "{{count}} የተመረጠ ያውርዱ"
+
+#. Plural form "other" for am: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "explore.sniffer.pullSelected_other"
+msgid "Download {{count}} selected"
+msgstr "{{count}} የተመረጡ ያውርዱ"
+
+msgctxt "explore.sniffer.reading"
+msgid "Reading the page…"
+msgstr "ገጹን በማንበብ ላይ…"
+
+msgctxt "explore.sniffer.title"
+msgid "Detected on page"
+msgstr "በገጽ ላይ ተገኝቷል"
 
 msgctxt "explore.tabLabel"
 msgid "Explore"
 msgstr "ዳሰሳ"
+
+msgctxt "explore.tabs.aria"
+msgid "Open pages"
+msgstr "ገጾችን ይክፈቱ"
+
+msgctxt "explore.tabs.close"
+msgid "Close this page"
+msgstr "ይህንን ገጽ ይዝጉ"
+
+msgctxt "explore.tabs.open"
+msgid "New page"
+msgstr "አዲስ ገጽ"
+
+msgctxt "explore.tabs.untitled"
+msgid "New page"
+msgstr "አዲስ ገጽ"
 
 msgctxt "explore.toolbar.adBlock.accountNote"
 msgid "YouTube may push back on ad blockers for signed-in accounts."
@@ -500,6 +598,16 @@ msgstr "YouTube ለገቡ መለያዎች የማስታወቂያ ማገጃዎች�
 msgctxt "explore.toolbar.adBlock.aria"
 msgid "Ad blocker"
 msgstr "የማስታወቂያ ማገጃ"
+
+#. Plural form "one" for am: used for counts like 0, 1.
+msgctxt "explore.toolbar.adBlock.blocked_one"
+msgid "{{count}} request blocked on this page"
+msgstr "በዚህ ገጽ ላይ {{count}} ጥያቄ ታግዷል"
+
+#. Plural form "other" for am: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "explore.toolbar.adBlock.blocked_other"
+msgid "{{count}} requests blocked on this page"
+msgstr "በዚህ ገጽ ላይ {{count}} ጥያቄዎች ታግደዋል"
 
 msgctxt "explore.toolbar.adBlock.off"
 msgid "Ad blocker: off — click to turn on"
@@ -529,6 +637,14 @@ msgctxt "explore.toolbar.aria"
 msgid "Explore browser controls"
 msgstr "የዳሰሳ አሳሽ መቆጣጠሪያዎች"
 
+msgctxt "explore.toolbar.autoDownload.aria"
+msgid "Auto-download copied links"
+msgstr "የተገለበጡ አገናኞችን በራስ-ሰር ያውርዱ"
+
+msgctxt "explore.toolbar.autoDownload.hint"
+msgid "Auto-download copied links with {{profileName}}"
+msgstr "የተገለበጡ አገናኞችን በ{{profileName}} በራስ-ሰር ያውርዱ"
+
 msgctxt "explore.toolbar.back"
 msgid "Back"
 msgstr "ተመለስ"
@@ -545,6 +661,14 @@ msgctxt "explore.toolbar.downloadWithProfile"
 msgid "Download · {{profileName}}"
 msgstr "አውርድ · {{profileName}}"
 
+msgctxt "explore.toolbar.focus"
+msgid "Cinema focus"
+msgstr "የሲኒማ ትኩረት"
+
+msgctxt "explore.toolbar.focusExit"
+msgid "Leave cinema focus"
+msgstr "የሲኒማ ትኩረትን ይልቀቁ"
+
 msgctxt "explore.toolbar.forward"
 msgid "Forward"
 msgstr "ወደፊት"
@@ -558,12 +682,16 @@ msgid "Open a video, playlist, or channel to download it"
 msgstr "ለማውረድ ቪዲዮ፣ የቪዲዮ ዝርዝር ወይም ቻናል ይክፈቱ"
 
 msgctxt "explore.toolbar.home"
-msgid "YouTube home"
-msgstr "የYouTube መነሻ"
+msgid "Explore home"
+msgstr "የዳሰሳ መነሻ"
 
 msgctxt "explore.toolbar.interactiveHint"
 msgid "Interactive Download: choose format, subtitles and more…"
 msgstr "በይነተገናኝ ማውረድ፦ ቅርጸት፣ ንዑስ ርዕሶች እና ሌሎችን ምረጥ…"
+
+msgctxt "explore.toolbar.mute"
+msgid "Mute this page"
+msgstr "ይህንን ገጽ ድምጸ-ከል ያድርጉ"
 
 msgctxt "explore.toolbar.refusedHint"
 msgid "Explore can't open that address."
@@ -572,6 +700,18 @@ msgstr "ዳሰሳ ያንን አድራሻ መክፈት አይችልም።"
 msgctxt "explore.toolbar.reload"
 msgid "Reload"
 msgstr "ዳግም ጫን"
+
+msgctxt "explore.toolbar.scheme.insecure"
+msgid "Not encrypted"
+msgstr "ኢንክሪፕት አልተደረገም"
+
+msgctxt "explore.toolbar.scheme.none"
+msgid "No page loaded"
+msgstr "ምንም ገጽ አልተጫነም"
+
+msgctxt "explore.toolbar.scheme.secure"
+msgid "Encrypted connection"
+msgstr "ኢንክሪፕት የተደረገ ግንኙነት"
 
 msgctxt "explore.toolbar.searchTooLong"
 msgid "That search is too long."
@@ -584,6 +724,10 @@ msgstr "ይህ ቪዲዮ"
 msgctxt "explore.toolbar.thisVideoHint"
 msgid "Download just this video with {{profileName}}"
 msgstr "ይህን ቪዲዮ ብቻ በ{{profileName}} ያውርዱ"
+
+msgctxt "explore.toolbar.unmute"
+msgid "Unmute this page"
+msgstr "የዚህን ገጽ ድምጸ-ከል ያንሱ"
 
 msgctxt "explore.toolbar.zoom.hint"
 msgid "Page zoom: {{percent}}%"
@@ -790,6 +934,10 @@ msgstr "ይህ አቃፊ ለስርዓትዎ በጣም ጥልቅ ነው። ማው
 msgctxt "notifications.filenameTemplateCannotFit"
 msgid "This video's name can't fit every part of your template, so the default name was used."
 msgstr "የዚህ ቪዲዮ ስም የአብነትዎን እያንዳንዱን ክፍል አይይዝም፣ ስለዚህ ነባሪው ስም ጥቅም ላይ ውሏል።"
+
+msgctxt "notifications.folderPickerFailed"
+msgid "Could not open the folder picker."
+msgstr "የአቃፊ መራጩን መክፈት አልተቻለም።"
 
 msgctxt "notifications.folderSelectFailed"
 msgid "Could not open the folder picker."
@@ -1093,6 +1241,10 @@ msgctxt "playlistPresets.videoFormatDesc.mp4"
 msgid "Prefer H.264 video + AAC audio in MP4 when possible"
 msgstr "H.264 + AAC ይመረጣል፣ MP4 ኮንቴነር · በተቻለ መጠን"
 
+msgctxt "queue.addUrl"
+msgid "Add URL"
+msgstr "አገናኝ ያክሉ"
+
 msgctxt "queue.artifact.companion"
 msgid "Companion"
 msgstr "ተጓዳኝ ፋይል"
@@ -1136,8 +1288,8 @@ msgid "Remove each download from the list a few seconds after it finishes. Files
 msgstr "እያንዳንዱን ዳውንሎድ ከተጠናቀቀ ከጥቂት ሰከንዶች በኋላ ከዝርዝሩ ያስወግደዋል። ፋይሎቹ በአቃፊዎ ውስጥ ይቀራሉ።"
 
 msgctxt "queue.autoRemoveCompleted.label"
-msgid "Auto-clear done"
-msgstr "ሲጠናቀቅ በራስ-ሰር አጽዳ"
+msgid "Auto-clear"
+msgstr "ራስ-ሰር ማጽጃ"
 
 msgctxt "queue.cancelAllTitle"
 msgid "Cancel all active and pending downloads"
@@ -1239,6 +1391,10 @@ msgctxt "queue.empty"
 msgid "Queued downloads will appear here"
 msgstr "በወረፋ የተጨመሩ ማውረዶች እዚህ ይታያሉ"
 
+msgctxt "queue.emptyDescription"
+msgid "Downloads you start from the URL box, from Explore, or with the global hotkey land here."
+msgstr "ከአገናኝ ሳጥን፣ ከዳሰሳ ወይም በአለምአቀፍ አቋራጭ የሚጀምሯቸው ማውረዶች እዚህ ይደርሳሉ።"
+
 msgctxt "queue.filterAll"
 msgid "All"
 msgstr "ሁሉም"
@@ -1247,13 +1403,177 @@ msgctxt "queue.filtersLabel"
 msgid "Queue status filters"
 msgstr "የወረፋ ሁኔታ ማጣሪያዎች"
 
+msgctxt "queue.find.allSites"
+msgid "All sites"
+msgstr "ሁሉም ጣቢያዎች"
+
+msgctxt "queue.find.clear"
+msgid "Clear"
+msgstr "አጽዳ"
+
+msgctxt "queue.find.media.all"
+msgid "All types"
+msgstr "ሁሉም አይነቶች"
+
+msgctxt "queue.find.media.audio"
+msgid "Audio only"
+msgstr "ኦዲዮ ብቻ"
+
+msgctxt "queue.find.media.subtitles"
+msgid "Subtitles"
+msgstr "ንዑስ ርዕሶች"
+
+msgctxt "queue.find.media.video"
+msgid "Video"
+msgstr "ቪዲዮ"
+
+msgctxt "queue.find.mediaLabel"
+msgid "Filter by what it saves"
+msgstr "በሚቀመጠው አይነት ያጣሩ"
+
+msgctxt "queue.find.noMatches"
+msgid "No downloads match your filters"
+msgstr "ከማጣሪያዎችዎ ጋር የሚዛመድ ማውረድ የለም"
+
+msgctxt "queue.find.noMatchesDescription"
+msgid "Try clearing the search or switching back to All."
+msgstr "ፍለጋውን ለማጽዳት ወይም ወደ ሁሉም ለመመለስ ይሞክሩ።"
+
+msgctxt "queue.find.placeholder"
+msgid "Search title, URL, format…"
+msgstr "ርዕስ፣ አገናኝ፣ ቅርጸት ይፈልጉ…"
+
+msgctxt "queue.find.reset"
+msgid "Reset filters"
+msgstr "ማጣሪያዎችን ዳግም ያስጀምሩ"
+
+msgctxt "queue.find.siteLabel"
+msgid "Filter by site"
+msgstr "በጣቢያ ያጣሩ"
+
 msgctxt "queue.globalActionsLabel"
 msgid "All items"
 msgstr "ሁሉም ንጥሎች"
 
-msgctxt "queue.header"
-msgid "Downloads"
-msgstr "ዳውንሎዶች"
+msgctxt "queue.inspector.added"
+msgid "Added"
+msgstr "ታክሏል"
+
+msgctxt "queue.inspector.copied"
+msgid "Copied"
+msgstr "ተገለበጠ"
+
+msgctxt "queue.inspector.copyLink"
+msgid "Copy link"
+msgstr "አገናኝ ቅዳ"
+
+msgctxt "queue.inspector.copyLogs"
+msgid "Copy diagnostic log"
+msgstr "የምርመራ መዝገብ ቅዳ"
+
+msgctxt "queue.inspector.details"
+msgid "Details"
+msgstr "ዝርዝሮች"
+
+msgctxt "queue.inspector.emptyDescription"
+msgid "Pick a row to see where it came from, what it is saving and which files it made."
+msgstr "ከየት እንደመጣ፣ ምን እንደሚቀመጥ እና የፈጠራቸውን ፋይሎች ለማየት ረድፍ ይምረጡ።"
+
+msgctxt "queue.inspector.emptyTitle"
+msgid "Nothing selected"
+msgstr "ምንም አልተመረጠም"
+
+msgctxt "queue.inspector.errorTitle"
+msgid "Couldn't complete transfer"
+msgstr "ማስተላለፍን ማጠናቀቅ አልተቻለም"
+
+msgctxt "queue.inspector.files"
+msgid "Files ({{count}})"
+msgstr "ፋይሎች ({{count}})"
+
+msgctxt "queue.inspector.finished"
+msgid "Finished"
+msgstr "ተጠናቋል"
+
+msgctxt "queue.inspector.format"
+msgid "Format"
+msgstr "ቅርጸት"
+
+msgctxt "queue.inspector.inspectLogs"
+msgid "Inspect logs"
+msgstr "መዝገቦችን ይመርምሩ"
+
+msgctxt "queue.inspector.label"
+msgid "Download details"
+msgstr "የማውረድ ዝርዝሮች"
+
+msgctxt "queue.inspector.logs"
+msgid "Logs"
+msgstr "መዝገቦች"
+
+msgctxt "queue.inspector.missing"
+msgid "Missing"
+msgstr "ጎድሏል"
+
+msgctxt "queue.inspector.noFiles"
+msgid "No files yet."
+msgstr "ገና ምንም ፋይሎች የሉም።"
+
+msgctxt "queue.inspector.noLogs"
+msgid "Nothing yet. A log covers the run you are in; it is not kept across restarts."
+msgstr "ገና ምንም የለም። መዝገብ አሁን ባሉበት ሂደት ላይ ይተገበራል፤ እንደገና ሲጀምሩ አይቆይም።"
+
+msgctxt "queue.inspector.notSet"
+msgid "Not set"
+msgstr "አልተዋቀረም"
+
+msgctxt "queue.inspector.off"
+msgid "Off"
+msgstr "ጠፍቷል"
+
+msgctxt "queue.inspector.openFolder"
+msgid "Open"
+msgstr "ክፈት"
+
+msgctxt "queue.inspector.progress"
+msgid "Progress"
+msgstr "ሂደት"
+
+msgctxt "queue.inspector.remove"
+msgid "Remove"
+msgstr "አስወግድ"
+
+msgctxt "queue.inspector.retryNow"
+msgid "Retry Now"
+msgstr "አሁን እንደገና ይሞክሩ"
+
+msgctxt "queue.inspector.savingTo"
+msgid "Saving to"
+msgstr "ወደዚህ በማስቀመጥ ላይ"
+
+msgctxt "queue.inspector.source"
+msgid "Source"
+msgstr "ምንጭ"
+
+msgctxt "queue.inspector.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "queue.inspector.state"
+msgid "State"
+msgstr "ሁኔታ"
+
+msgctxt "queue.inspector.subtitles"
+msgid "Subtitles"
+msgstr "ንዑስ ርዕሶች"
+
+msgctxt "queue.inspector.unknown"
+msgid "Unknown"
+msgstr "ያልታወቀ"
+
+msgctxt "queue.inspectorToggle"
+msgid "Show or hide the details panel"
+msgstr "የዝርዝሮች ፓነልን አሳይ ወይም ደብቅ"
 
 msgctxt "queue.item.audioKept"
 msgid "Sound not removed"
@@ -1275,6 +1595,10 @@ msgctxt "queue.item.openDestinationFolder"
 msgid "Open destination folder"
 msgstr "የመድረሻ አቃፊን ክፈት"
 
+msgctxt "queue.item.openDestinationFolderShort"
+msgid "Reveal"
+msgstr "አሳይ"
+
 msgctxt "queue.item.pause"
 msgid "Pause"
 msgstr "አቋርጥ"
@@ -1286,6 +1610,10 @@ msgstr "በመጠባበቅ ላይ ያሉ ብቻ"
 msgctxt "queue.item.pullNow"
 msgid "Pull now — skip the queue"
 msgstr "አሁን አውርድ — ወረፋን ዝለል"
+
+msgctxt "queue.item.pullNowShort"
+msgid "Prioritize"
+msgstr "ቅድሚያ ይስጡ"
 
 msgctxt "queue.item.qualityLimited"
 msgid "Limited to {{height}}p"
@@ -1367,6 +1695,10 @@ msgctxt "queue.item.waitingHint"
 msgid "{{site}} is rate-limiting this connection. Creelbox fetches this link's details after {{time}}, so the limit can clear."
 msgstr "{{site}} የዚህን ግንኙነት ጥያቄዎች እየገደበ ነው። ገደቡ እንዲነሳ Creelbox የዚህን አገናኝ ዝርዝሮች ከ{{time}} በኋላ ያመጣል።"
 
+msgctxt "queue.item.waitingHintDownload"
+msgid "{{site}} is rate-limiting this connection. Creelbox starts no download from {{site}} before {{time}}, so the limit can clear."
+msgstr "{{site}} ይህንን ግንኙነት እየገደበው ነው። Creelbox ገደቡ እንዲጸዳ ከ{{time}} በፊት ከ{{site}} ምንም ማውረድ አይጀምርም።"
+
 msgctxt "queue.listOffer.dismiss"
 msgid "Dismiss"
 msgstr "ዝጋ"
@@ -1423,6 +1755,10 @@ msgctxt "queue.listOffer.hint"
 msgid "Adds the list as its own row. This video is left out."
 msgstr "ዝርዝሩን እንደ የራሱ ረድፍ ያክላል። ይህ ቪዲዮ አይካተትም።"
 
+msgctxt "queue.pauseAll"
+msgid "Pause All"
+msgstr "ሁሉንም ለአፍታ አቁም"
+
 msgctxt "queue.pauseAllTitle"
 msgid "Pause every active download and stop new ones from starting"
 msgstr "ሁሉንም ንቁ ዳውንሎዶችን አቁም"
@@ -1430,6 +1766,38 @@ msgstr "ሁሉንም ንቁ ዳውንሎዶችን አቁም"
 msgctxt "queue.pausedBanner"
 msgid "The queue is paused — waiting items won't start until you resume it"
 msgstr "ወረፋው ላይ ነው — በመጠባበቅ ላይ ያሉ ማውረጃዎች እስኪ ወረፋውን እስኪያስቀጥሉት አይጀምሩም"
+
+msgctxt "queue.quickAdd.cancel"
+msgid "Cancel"
+msgstr "ሰርዝ"
+
+msgctxt "queue.quickAdd.confirm"
+msgid "Add to queue"
+msgstr "ወደ ወረፋ ያክሉ"
+
+msgctxt "queue.quickAdd.description"
+msgid "Downloads it with the profile in force. The URL screen is where a download is set up in full."
+msgstr "በንቁ መገለጫው ያወርደዋል። የአገናኝ ማያ ገጽ ማውረድ ሙሉ በሙሉ የሚዋቀርበት ቦታ ነው።"
+
+msgctxt "queue.quickAdd.placeholder"
+msgid "https://www.youtube.com/watch?v=…"
+msgstr "https://www.youtube.com/watch?v=…"
+
+msgctxt "queue.quickAdd.profileLabel"
+msgid "Downloads with"
+msgstr "በዚህ ያውርዱ"
+
+msgctxt "queue.quickAdd.title"
+msgid "Add a link to the queue"
+msgstr "ወደ ወረፋ አገናኝ ያክሉ"
+
+msgctxt "queue.quickAdd.urlLabel"
+msgid "Link"
+msgstr "አገናኝ"
+
+msgctxt "queue.resumeAll"
+msgid "Resume All"
+msgstr "ሁሉንም ቀጥል"
 
 msgctxt "queue.resumeAllTitle"
 msgid "Resume paused downloads and let the queue keep going"
@@ -1439,17 +1807,105 @@ msgctxt "queue.resumeQueueAction"
 msgid "Resume queue"
 msgstr "ወረፋውን ቀጥል"
 
-msgctxt "queue.selectedActionsLabel"
-msgid "Selected items"
-msgstr "የተመረጡ ንጥሎች"
+#. Plural form "one" for am: used for counts like 0, 1.
+msgctxt "queue.retryFailed_one"
+msgid "Retry Failed ({{count}})"
+msgstr "ያልተሳካን እንደገና ይሞክሩ ({{count}})"
 
-msgctxt "queue.selectionSummary"
-msgid "{{selected}} selected · {{total}} total"
-msgstr "{{selected}} ተመርጧል · {{total}} ጠቅላላ"
+#. Plural form "other" for am: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "queue.retryFailed_other"
+msgid "Retry Failed ({{count}})"
+msgstr "ያልተሳኩትን እንደገና ይሞክሩ ({{count}})"
+
+msgctxt "queue.select.all"
+msgid "Select every download shown"
+msgstr "የሚታየውን እያንዳንዱን ማውረድ ይምረጡ"
+
+msgctxt "queue.select.clear"
+msgid "Clear"
+msgstr "አጽዳ"
+
+#. Plural form "one" for am: used for counts like 0, 1.
+msgctxt "queue.select.count_one"
+msgid "{{count}} selected"
+msgstr "{{count}} ተመርጧል"
+
+#. Plural form "other" for am: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "queue.select.count_other"
+msgid "{{count}} selected"
+msgstr "{{count}} ተመርጠዋል"
+
+msgctxt "queue.select.row"
+msgid "Select {{title}}"
+msgstr "{{title}} ይምረጡ"
+
+msgctxt "queue.sort.addedDesc"
+msgid "Newest first"
+msgstr "አዳዲሶቹ መጀመሪያ"
+
+msgctxt "queue.sort.label"
+msgid "Sort the queue"
+msgstr "ወረፋውን ደርድር"
+
+msgctxt "queue.sort.progressDesc"
+msgid "Progress"
+msgstr "ሂደት"
+
+msgctxt "queue.sort.sizeDesc"
+msgid "Largest size"
+msgstr "ትልቁ መጠን"
+
+msgctxt "queue.sort.statusAsc"
+msgid "Status"
+msgstr "ሁኔታ"
+
+msgctxt "queue.sort.titleAsc"
+msgid "Title A–Z"
+msgstr "ርዕስ A–Z"
+
+msgctxt "queue.statusGroup.active"
+msgid "Active"
+msgstr "ንቁ"
+
+msgctxt "queue.statusGroup.all"
+msgid "All"
+msgstr "ሁሉም"
+
+msgctxt "queue.statusGroup.done"
+msgid "Completed"
+msgstr "ተጠናቋል"
+
+msgctxt "queue.statusGroup.error"
+msgid "Error"
+msgstr "ስህተት"
+
+msgctxt "queue.statusGroup.paused"
+msgid "Paused"
+msgstr "ለአፍታ ቆሟል"
+
+msgctxt "queue.statusStrip.build"
+msgid "Creelbox {{version}}"
+msgstr "Creelbox {{version}}"
+
+msgctxt "queue.statusStrip.profile"
+msgid "Profile: {{name}}"
+msgstr "መገለጫ፡ {{name}}"
+
+msgctxt "queue.statusStrip.switchProfile"
+msgid "Change the profile in force: {{name}}"
+msgstr "ንቁ መገለጫውን ይቀይሩ፡ {{name}}"
+
+msgctxt "queue.summaryBar"
+msgid "{{active}} active • {{paused}} paused • {{done}} completed • {{error}} errors"
+msgstr "{{active}} ንቁ • {{paused}} ለአፍታ ቆሟል • {{done}} ተጠናቋል • {{error}} ስህተቶች"
 
 msgctxt "queue.tabLabel"
 msgid "Downloads"
 msgstr "ዳውንሎዶች"
+
+msgctxt "queue.table.actions"
+msgid "Actions"
+msgstr "ድርጊቶች"
 
 msgctxt "queue.table.added"
 msgid "Added"
@@ -1543,6 +1999,28 @@ msgctxt "queue.tabTip"
 msgid "Downloads live in the Downloads tab now — open it anytime to track progress."
 msgstr "ዳውንሎዶች አሁን በዳውንሎዶች ትር ውስጥ ይገኛሉ — ሂደታቸውን ለመከታተል ማንኛውም ጊዜ ይክፈቱት።"
 
+#. Plural form "one" for am: used for counts like 0, 1.
+msgctxt "queue.totalCount_one"
+msgid "{{count}} total"
+msgstr "{{count}} በአጠቃላይ"
+
+#. Plural form "other" for am: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "queue.totalCount_other"
+msgid "{{count}} total"
+msgstr "{{count}} በአጠቃላይ"
+
+msgctxt "queue.view.cards"
+msgid "Show as cards"
+msgstr "እንደ ካርዶች አሳይ"
+
+msgctxt "queue.view.label"
+msgid "How downloads are shown"
+msgstr "ማውረዶች የሚታዩበት መንገድ"
+
+msgctxt "queue.view.table"
+msgid "Show as a table"
+msgstr "እንደ ሰንጠረዥ አሳይ"
+
 msgctxt "releaseNotes.continue"
 msgid "Continue"
 msgstr "ቀጥል"
@@ -1614,6 +2092,14 @@ msgstr "የኢንተርኔት ግንኙነትዎን ያረጋግጡ፣ ከዚያ
 msgctxt "repair.causes.downloadFailed.title"
 msgid "Couldn't download what Creelbox needs"
 msgstr "Creelbox የሚፈልገውን ማውረድ አልተቻለም"
+
+msgctxt "repair.causes.downloadStalled.body"
+msgid "Your connection to the download server is too slow or keeps dropping. Try again."
+msgstr "ወደ ማውረጃ አገልጋዩ ያለዎት ግንኙነት በጣም ቀርፋፋ ነው ወይም መቋረጡን ቀጥሏል። እንደገና ይሞክሩ።"
+
+msgctxt "repair.causes.downloadStalled.title"
+msgid "The download stopped moving"
+msgstr "ማውረዱ መንቀሳቀስ አቁሟል"
 
 msgctxt "repair.causes.extractFailed.body"
 msgid "Try again to download it fresh."
@@ -1722,10 +2208,6 @@ msgstr "ማዋቀሩ ቆሟል"
 msgctxt "repair.title"
 msgid "Setup needs your help"
 msgstr "ማዋቀሩ እርዳታዎን ይፈልጋል"
-
-msgctxt "selectionOrder.editorTitle"
-msgid "How this profile picks"
-msgstr "ይህ መገለጫ እንዴት እንደሚመርጥ"
 
 msgctxt "selectionOrder.rank.aacFileType.label"
 msgid "AAC audio"
@@ -1918,6 +2400,316 @@ msgstr "ለምን ይህ?"
 msgctxt "selectionOrder.whyTitle"
 msgid "Why the profile picked this"
 msgstr "መገለጫው ይህን ለምን መረጠ"
+
+msgctxt "settings.appearance.aboutDesc"
+msgid "Version and licence, sharing, and telling us what is wrong."
+msgstr "ስሪት እና ፈቃድ፣ ማጋራት እና ምን ችግር እንዳለ መናገር።"
+
+msgctxt "settings.appearance.language"
+msgid "Language"
+msgstr "ቋንቋ"
+
+msgctxt "settings.appearance.languageDesc"
+msgid "Creelbox speaks fifty."
+msgstr "Creelbox በሃምሳ ቋንቋዎች ይገኛል።"
+
+msgctxt "settings.appearance.theme"
+msgid "Theme"
+msgstr "ጭብጥ"
+
+msgctxt "settings.appearance.themeCycleSub"
+msgid "The rail button cycles the same setting"
+msgstr "የባቡር ቁልፉ ተመሳሳይ ቅንብርን ያሽከረክራል"
+
+msgctxt "settings.appearance.themeDarkSub"
+msgid "Creelbox dark ink"
+msgstr "Creelbox ጥቁር ቀለም"
+
+msgctxt "settings.appearance.themeDesc"
+msgid "Follow the system, or pick light or dark. The rail button cycles the same setting."
+msgstr "ስርዓቱን ይከተሉ ወይም ብርሃን ወይም ጥቁር ይምረጡ። የባቡር ቁልፉ ተመሳሳይ ቅንብርን ያሽከረክራል。"
+
+msgctxt "settings.appearance.themeLightSub"
+msgid "Clean mint & white"
+msgstr "ንጹህ ሚንት እና ነጭ"
+
+msgctxt "settings.appearance.themeSystemSub"
+msgid "Follow OS appearance"
+msgstr "የስርዓተ ክወና ገጽታን ይከተሉ"
+
+msgctxt "settings.appearance.zoom"
+msgid "Interface size"
+msgstr "የበይነገጽ መጠን"
+
+msgctxt "settings.appearance.zoomDesc"
+msgid "Scales every screen."
+msgstr "እያንዳንዱን ማያ ገጽ ያስተካክላል።"
+
+msgctxt "settings.autoSaved"
+msgid "Auto-saved"
+msgstr "በራስ-ሰር ተቀምጧል"
+
+msgctxt "settings.behavior.reportsFootnote"
+msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
+msgstr "መዝገቦችዎን እና የመተግበሪያ ዝርዝሮችን ወደ አንድ ፋይል በDownloads ውስጥ ያስቀምጣል፣ ይህም ከGitHub ጉዳይ ጋር ለማያያዝ ዝግጁ ነው። የተጠቃሚ አቃፊ ስምዎ ይወገዳል፤ የቪዲዮ አገናኞች እና ርዕሶች ግን ይቀራሉ።"
+
+msgctxt "settings.files.resetDefault"
+msgid "Reset default"
+msgstr "ነባሪውን ዳግም አስጀምር"
+
+msgctxt "settings.groups.about"
+msgid "About Creelbox"
+msgstr "ስለ Creelbox"
+
+msgctxt "settings.groups.appearance"
+msgid "Appearance"
+msgstr "መልክ"
+
+msgctxt "settings.groups.atOnce"
+msgid "At the same time"
+msgstr "በተመሳሳይ ጊዜ"
+
+msgctxt "settings.groups.connection"
+msgid "Connection"
+msgstr "ግንኙነት"
+
+msgctxt "settings.groups.cookies"
+msgid "Cookies"
+msgstr "ኩኪዎች"
+
+msgctxt "settings.groups.explore"
+msgid "Explore"
+msgstr "ዳሰሳ"
+
+msgctxt "settings.groups.failures"
+msgid "When something goes wrong"
+msgstr "ችግር ሲፈጠር"
+
+msgctxt "settings.groups.files"
+msgid "Names and folders"
+msgstr "ስሞች እና አቃፊዎች"
+
+msgctxt "settings.groups.media"
+msgid "Media preferences"
+msgstr "የሚዲያ ምርጫዎች"
+
+msgctxt "settings.groups.pacing"
+msgid "Pacing"
+msgstr "ፍጥነት መቆጣጠሪያ"
+
+msgctxt "settings.groups.playlists"
+msgid "Playlists"
+msgstr "አጫዋች ዝርዝሮች"
+
+msgctxt "settings.groups.shortcut"
+msgid "Shortcut"
+msgstr "አቋራጭ"
+
+msgctxt "settings.groups.speed"
+msgid "Speed"
+msgstr "ፍጥነት"
+
+msgctxt "settings.groups.whileRunning"
+msgid "While it runs"
+msgstr "ሲሰራ"
+
+msgctxt "settings.nav.about"
+msgid "About"
+msgstr "ስለ"
+
+msgctxt "settings.nav.appearance"
+msgid "Appearance"
+msgstr "መልክ"
+
+msgctxt "settings.nav.behavior"
+msgid "Behaviour"
+msgstr "ባህሪ"
+
+msgctxt "settings.nav.cookies"
+msgid "Cookies"
+msgstr "ኩኪዎች"
+
+msgctxt "settings.nav.downloads"
+msgid "Downloads"
+msgstr "ማውረዶች"
+
+msgctxt "settings.nav.explore"
+msgid "Explore"
+msgstr "ዳሰሳ"
+
+msgctxt "settings.nav.files"
+msgid "Files and folders"
+msgstr "ፋይሎች እና አቃፊዎች"
+
+msgctxt "settings.nav.heading"
+msgid "Settings"
+msgstr "ቅንብሮች"
+
+msgctxt "settings.nav.label"
+msgid "Settings sections"
+msgstr "የቅንብሮች ክፍሎች"
+
+msgctxt "settings.nav.network"
+msgid "Network"
+msgstr "አውታረ መረብ"
+
+msgctxt "settings.nav.playlists"
+msgid "Playlists"
+msgstr "አጫዋች ዝርዝሮች"
+
+msgctxt "settings.nav.profiles"
+msgid "Profiles"
+msgstr "መገለጫዎች"
+
+msgctxt "settings.navGroup.browser"
+msgid "Browser & Auth"
+msgstr "አሳሽ እና ማረጋገጫ"
+
+msgctxt "settings.navGroup.engine"
+msgid "Engine & Network"
+msgstr "ሞተር እና አውታረ መረብ"
+
+msgctxt "settings.navGroup.general"
+msgid "General"
+msgstr "አጠቃላይ"
+
+msgctxt "settings.navGroup.system"
+msgid "System"
+msgstr "ስርዓት"
+
+msgctxt "settings.navPill.all"
+msgid "All"
+msgstr "ሁሉም"
+
+msgctxt "settings.navPill.hidden"
+msgid "Hidden"
+msgstr "የተደበቀ"
+
+msgctxt "settings.navPill.off"
+msgid "Off"
+msgstr "ጠፍቷል"
+
+msgctxt "settings.network.pacingValuesSub"
+msgid "Values are in seconds"
+msgstr "እሴቶቹ በሰከንዶች ውስጥ ናቸው"
+
+msgctxt "settings.savedFlash"
+msgid "Saved ✓"
+msgstr "ተቀምጧል ✓"
+
+msgctxt "settings.search.clear"
+msgid "Clear"
+msgstr "አጽዳ"
+
+msgctxt "settings.search.empty"
+msgid "Nothing in settings matches “{{query}}”."
+msgstr "በቅንብሮች ውስጥ “{{query}}” የሚል ምንም ነገር የለም።"
+
+msgctxt "settings.search.placeholder"
+msgid "Search settings… (Ctrl+F)"
+msgstr "ቅንብሮችን ይፈልጉ… (Ctrl+F)"
+
+#. Plural form "one" for am: used for counts like 0, 1.
+msgctxt "settings.search.resultsCount_one"
+msgid "Matched {{count}} section — edit directly below."
+msgstr "{{count}} ክፍል ተዛምዷል — በቀጥታ ከታች ያርትዑ።"
+
+#. Plural form "other" for am: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "settings.search.resultsCount_other"
+msgid "Matched {{count}} sections — edit directly below."
+msgstr "{{count}} ክፍሎች ተዛምደዋል — በቀጥታ ከታች ያርትዑ።"
+
+msgctxt "settings.search.resultsHeading"
+msgid "Search results for “{{query}}”"
+msgstr "ለ “{{query}}” የፍለጋ ውጤቶች"
+
+msgctxt "settings.sections.about.lede"
+msgid "What this is, and how to tell us something about it."
+msgstr "ይህ ምንድን ነው እና ስለዚህ ጉዳይ እንዴት እንደሚነግሩን።"
+
+msgctxt "settings.sections.about.title"
+msgid "About"
+msgstr "ስለ"
+
+msgctxt "settings.sections.appearance.lede"
+msgid "How the window looks and what language it speaks."
+msgstr "መስኮቱ እንዴት እንደሚታይ እና ምን ቋንቋ እንደሚናገር።"
+
+msgctxt "settings.sections.appearance.title"
+msgid "Appearance"
+msgstr "መልክ"
+
+msgctxt "settings.sections.behavior.lede"
+msgid "What the app does while it runs, and what it leaves behind."
+msgstr "መተግበሪያው ሲሰራ ምን እንደሚያደርግ እና ምን እንደሚተው።"
+
+msgctxt "settings.sections.behavior.title"
+msgid "Behaviour"
+msgstr "ባህሪ"
+
+msgctxt "settings.sections.cookies.lede"
+msgid "How Creelbox proves to a site that you are signed in."
+msgstr "Creelbox ወደ ጣቢያ መግባትዎን እንዴት እንደሚያረጋግጥ።"
+
+msgctxt "settings.sections.cookies.title"
+msgid "Cookies"
+msgstr "ኩኪዎች"
+
+msgctxt "settings.sections.downloads.lede"
+msgid "How many things run at once, and what happens when one fails."
+msgstr "በአንድ ጊዜ ስንት ነገሮች እንደሚሰሩ እና አንዱ ሲከሽፍ ምን እንደሚፈጠር።"
+
+msgctxt "settings.sections.downloads.title"
+msgid "Downloads"
+msgstr "ማውረዶች"
+
+msgctxt "settings.sections.explore.lede"
+msgid "The browser built into Creelbox, and the sign-in it keeps."
+msgstr "በCreelbox ውስጥ የተገነባው አሳሽ እና የሚያቆየው መግቢያ።"
+
+msgctxt "settings.sections.explore.title"
+msgid "Explore"
+msgstr "ዳሰሳ"
+
+msgctxt "settings.sections.files.lede"
+msgid "What a finished download is called and where it lands."
+msgstr "የተጠናቀቀ ማውረድ ምን ተብሎ እንደሚጠራ እና የት እንደሚቀመጥ።"
+
+msgctxt "settings.sections.files.title"
+msgid "Files and folders"
+msgstr "ፋይሎች እና አቃፊዎች"
+
+msgctxt "settings.sections.network.lede"
+msgid "How requests leave this machine, and how fast they go out."
+msgstr "ጥያቄዎች ከዚህ ማሽን እንዴት እንደሚወጡ እና ምን ያህል በፍጥነት እንደሚሄዱ።"
+
+msgctxt "settings.sections.network.title"
+msgid "Network"
+msgstr "አውታረ መረብ"
+
+msgctxt "settings.sections.playlists.lede"
+msgid "How much of a long list Creelbox looks at before you choose."
+msgstr "እርስዎ ከመምረጥዎ በፊት Creelbox ረጅም ዝርዝርን ምን ያህል እንደሚመለከት።"
+
+msgctxt "settings.sections.playlists.title"
+msgid "Playlists"
+msgstr "አጫዋች ዝርዝሮች"
+
+msgctxt "settings.sections.profiles.lede"
+msgid "Which track and which picture Creelbox reaches for first."
+msgstr "Creelbox መጀመሪያ የትኛውን ትራክ እና የትኛውን ምስል እንደሚደርስ።"
+
+msgctxt "settings.sections.profiles.title"
+msgid "Profiles"
+msgstr "መገለጫዎች"
+
+msgctxt "settings.stepper.decrease"
+msgid "Fewer: {{label}}"
+msgstr "ያነሰ፡ {{label}}"
+
+msgctxt "settings.stepper.increase"
+msgid "More: {{label}}"
+msgstr "ተጨማሪ፡ {{label}}"
 
 msgctxt "share.copied"
 msgid "Copied!"
@@ -2121,6 +2913,10 @@ msgctxt "status.retryingTransfer"
 msgid "Connection stalled, retrying ({{attempt}}/{{total}})…"
 msgstr "ግንኙነት ተቋርጧል፣ እንደገና በመሞከር ላይ ({{attempt}}/{{total}})…"
 
+msgctxt "status.retryingWithoutSignIn"
+msgid "Trying again without your Explore sign-in…"
+msgstr "ያለ የእርስዎ የዳሰሳ መግቢያ እንደገና በመሞከር ላይ…"
+
 msgctxt "status.signingInWithExplore"
 msgid "Signing in with your Explore account…"
 msgstr "በዳሰሳ መለያዎ በመግባት ላይ…"
@@ -2219,6 +3015,22 @@ msgctxt "tray.tooltip"
 msgid "Creelbox"
 msgstr "Creelbox"
 
+msgctxt "update.availablePill"
+msgid "v{{version}} ready"
+msgstr "v{{version}} ዝግጁ ነው"
+
+msgctxt "update.checkFailed"
+msgid "Could not check for updates"
+msgstr "ለዝማኔዎች መፈተሽ አልተቻለም"
+
+msgctxt "update.checkForUpdates"
+msgid "Check for updates"
+msgstr "ለዝማኔዎች ያረጋግጡ"
+
+msgctxt "update.checking"
+msgid "Checking…"
+msgstr "በመፈተሽ ላይ…"
+
 msgctxt "update.copied"
 msgid "Copied command to clipboard"
 msgstr "ትዕዛዝ ወደ ቅጂ ሰሌዳ ተቀድቷል"
@@ -2242,6 +3054,10 @@ msgstr "DMG ያውርዱ ↗"
 msgctxt "update.downloading"
 msgid "Downloading…"
 msgstr "እያወረዱ…"
+
+msgctxt "update.downloadingPercent"
+msgid "Downloading {{percent}}%"
+msgstr "በማውረድ ላይ {{percent}}%"
 
 msgctxt "update.install"
 msgid "Install & Restart"
@@ -2283,6 +3099,10 @@ msgctxt "update.upgrading"
 msgid "Upgrading…"
 msgstr "በማዘመን ላይ…"
 
+msgctxt "update.upToDate"
+msgid "Up to date"
+msgstr "የዘመነ ነው"
+
 #. Plural form "one" for am: used for counts like 0, 1.
 msgctxt "videoCard.chapters_one"
 msgid "{{count}} chapter"
@@ -2298,12 +3118,12 @@ msgid "Loading…"
 msgstr "በመጫን ላይ…"
 
 msgctxt "videoCodec.auto"
-msgid "Auto"
-msgstr "ራስ-ሰር"
+msgid "Auto (AV1 first)"
+msgstr "ራስ-ሰር (AV1 መጀመሪያ)"
 
 msgctxt "videoCodec.description"
-msgid "Which codec to take first among streams of the same height. Auto keeps yt-dlp's own order, which favours AV1, the smallest; H.264 plays on older TVs and phones."
-msgstr "ተመሳሳይ ቁመት ባላቸው ዥረቶች መካከል መጀመሪያ የሚመረጥ ኮዴክ። ራስ-ሰር የ yt-dlp ራሱን ቅደም ተከተል ይጠብቃል፣ ይህም AV1ን ይደግፋል፣ እሱም በጣም ትንሹ ነው፤ H.264 በቆዩ ቲቪዎችና ስልኮች ላይ ይጫወታል።"
+msgid "Which codec to take first among streams of the same height. Auto keeps Creelbox's order: AV1 first, the smallest files, then VP9; H.264 plays on older TVs and phones."
+msgstr "ተመሳሳይ ቁመት ባላቸው ዥረቶች መካከል መጀመሪያ የሚመረጥ ኮዴክ። ራስ-ሰር የCreelboxን ቅደም ተከተል ይጠብቃል፡ AV1 መጀመሪያ፣ ትንሹ ፋይሎች፣ ከዚያ VP9፤ H.264 በቆዩ ቲቪዎች እና ስልኮች ላይ ይጫወታል።"
 
 msgctxt "videoCodec.h264"
 msgid "H.264 first"
@@ -2321,43 +3141,99 @@ msgctxt "videoCodec.vp9"
 msgid "VP9 first"
 msgstr "VP9 መጀመሪያ"
 
-msgctxt "wizard.bulk.acceptedCount"
-msgid "Ready"
-msgstr "ዝግጁ"
+msgctxt "wizard.blueprint.batchFootnote"
+msgid "Each video resolves your chosen tier independently"
+msgstr "እያንዳንዱ ቪዲዮ የመረጡትን ደረጃ በተናጥል ይፈታል"
 
-msgctxt "wizard.bulk.description"
-msgid "Paste video, playlist, channel, search, or audio URLs. Creelbox will clean duplicates before queueing."
-msgstr "የቪዲዮ፣ የplaylist፣ የchannel፣ የፍለጋ፣ ወይም የድምጽ URLዎችን ለጥፍ። Creelbox ወደ ወረፋ ከማከል በፊት ተደጋጋሚዎችን ያጸዳል።"
+msgctxt "wizard.blueprint.collagePill"
+msgid "{{selected}} / {{total}} videos"
+msgstr "{{selected}} / {{total}} ቪዲዮዎች"
 
-msgctxt "wizard.bulk.emptyPreview"
-msgid "Paste one or more URLs to preview the batch."
-msgstr "ቡድኑን ለማየት አንድ ወይም ከዚያ በላይ URLዎች ለጥፍ።"
+msgctxt "wizard.blueprint.downloadNow"
+msgid "Download Now"
+msgstr "አሁን ያውርዱ"
 
-msgctxt "wizard.bulk.ignoredCount"
-msgid "Ignored"
-msgstr "ተተው"
+msgctxt "wizard.blueprint.items"
+msgid "Items"
+msgstr "ንጥሎች"
 
-msgctxt "wizard.bulk.needsAtLeastOne"
-msgid "Add at least one supported URL to continue."
-msgstr "ለመቀጠል ቢያንስ አንድ የሚደገፍ URL ጨምር።"
+msgctxt "wizard.blueprint.itemsCount"
+msgid "{{selected}} of {{total}} videos"
+msgstr "{{selected}} ከ{{total}} ቪዲዮዎች"
 
-msgctxt "wizard.bulk.reject.duplicate"
-msgid "Duplicate"
-msgstr "ተደጋጋሚ"
+msgctxt "wizard.blueprint.loadedCount"
+msgid "Playlist ({{count}} loaded)"
+msgstr "አጫዋች ዝርዝር ({{count}} ተጭኗል)"
 
-msgctxt "wizard.bulk.textareaLabel"
-msgid "URL list"
-msgstr "የURL ዝርዝር"
+msgctxt "wizard.blueprint.mixedProfiles"
+msgid "Mixed profiles ({{count}})"
+msgstr "የተቀላቀሉ መገለጫዎች ({{count}})"
 
-msgctxt "wizard.bulk.textareaPlaceholder"
-msgid ""
-"https://example.com/video-1\n"
-"https://example.com/video-2\n"
-"https://example.com/video-3"
-msgstr ""
-"https://video.example/one\n"
-"https://video.example/two\n"
-"https://video.example/three"
+msgctxt "wizard.blueprint.none"
+msgid "None"
+msgstr "ምንም"
+
+msgctxt "wizard.blueprint.noneSelected"
+msgid "None selected"
+msgstr "ምንም አልተመረጠም"
+
+msgctxt "wizard.blueprint.off"
+msgid "Off"
+msgstr "ጠፍቷል"
+
+msgctxt "wizard.blueprint.perItem"
+msgid "Per item"
+msgstr "በእያንዳንዱ ንጥል"
+
+msgctxt "wizard.blueprint.perProfileFolders"
+msgid "Each profile's folder"
+msgstr "የእያንዳንዱ መገለጫ አቃፊ"
+
+msgctxt "wizard.blueprint.pillWithSize"
+msgid "Blueprint · {{size}}"
+msgstr "ብሉፕሪንት · {{size}}"
+
+msgctxt "wizard.blueprint.probedReady"
+msgid "Probed & ready"
+msgstr "ተመርምሮ ዝግጁ ነው"
+
+#. Plural form "one" for am: used for counts like 0, 1.
+msgctxt "wizard.blueprint.queueNowCount_one"
+msgid "Queue {{count}} Item Now"
+msgstr "አሁን {{count}} ንጥል ወደ ወረፋ አስገባ"
+
+#. Plural form "other" for am: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "wizard.blueprint.queueNowCount_other"
+msgid "Queue {{count}} Items Now"
+msgstr "አሁን {{count}} ንጥሎችን ወደ ወረፋ አስገባ"
+
+msgctxt "wizard.blueprint.sbChapters"
+msgid "Chapters"
+msgstr "ምዕራፎች"
+
+msgctxt "wizard.blueprint.sbRemove"
+msgid "Remove"
+msgstr "አስወግድ"
+
+msgctxt "wizard.blueprint.sbWithCount"
+msgid "{{mode}} ({{count}})"
+msgstr "{{mode}} ({{count}})"
+
+msgctxt "wizard.blueprint.singleFootnote"
+msgid "Uses your chosen format and save options"
+msgstr "የመረጡትን ቅርጸት እና የማስቀመጫ አማራጮች ይጠቀማል"
+
+msgctxt "wizard.blueprint.singleItem"
+msgid "1 video"
+msgstr "1 ቪዲዮ"
+
+msgctxt "wizard.blueprint.singleTag"
+msgid "Single"
+msgstr "ነጠላ"
+
+msgctxt "wizard.blueprint.trigger"
+msgid "Blueprint"
+msgstr "ብሉፕሪንት"
 
 msgctxt "wizard.bulk.title"
 msgid "Bulk URLs"
@@ -2437,10 +3313,6 @@ msgctxt "wizard.confirm.labelVideo"
 msgid "Video"
 msgstr "ቪዲዮ"
 
-msgctxt "wizard.confirm.landIn"
-msgid "Your file will land in"
-msgstr "ፋይልዎ እዚህ ይወርዳል"
-
 #. Plural form "one" for am: used for counts like 0, 1.
 msgctxt "wizard.confirm.landInMultiProfile_one"
 msgid "It'll land in the destination below"
@@ -2469,13 +3341,15 @@ msgctxt "wizard.confirm.profileBreakdownHeading"
 msgid "Profiles in this batch"
 msgstr "በዚህ ስብስብ ውስጥ ያሉ መገለጫዎች"
 
-msgctxt "wizard.confirm.pullIt"
-msgid "Pull it! ↓"
-msgstr "ሳቡት! ↓"
+#. Plural form "one" for am: used for counts like 0, 1.
+msgctxt "wizard.confirm.queueCountButton_one"
+msgid "Queue {{count}} Item"
+msgstr "{{count}} ንጥል ወደ ወረፋ አስገባ"
 
-msgctxt "wizard.confirm.pullItTooltip"
-msgid "Skips the queue — starts now, runs alongside other active downloads"
-msgstr "ወዲያው ይጀምራል — ከሌሎች ዳውንሎዶች ጋር ይሰራል"
+#. Plural form "other" for am: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "wizard.confirm.queueCountButton_other"
+msgid "Queue {{count}} Items"
+msgstr "{{count}} ንጥሎችን ወደ ወረፋ አስገባ"
 
 msgctxt "wizard.confirm.readyHeadline"
 msgid "Ready to pull it in!"
@@ -2533,6 +3407,10 @@ msgctxt "wizard.folder.pictures"
 msgid "Pictures"
 msgstr "ስዕሎች"
 
+msgctxt "wizard.folder.subfolder.hint"
+msgid "Keeps playlists and batches cleanly organized"
+msgstr "አጫዋች ዝርዝሮችን እና ባችዎችን በንጽህና የተደራጁ ያደርጋል"
+
 msgctxt "wizard.folder.subfolder.invalid"
 msgid "Folder name has invalid characters"
 msgstr "የአቃፊ ስም ልቅ ቁምፊዎች አሉ"
@@ -2548,6 +3426,14 @@ msgstr "ውስጥ ንዑስ አቃፊ አስቀምጥ"
 msgctxt "wizard.folder.videos"
 msgid "Movies"
 msgstr "ፊልሞች"
+
+msgctxt "wizard.footer.skipToSave"
+msgid "Skip to Save & Queue"
+msgstr "ወደ ማስቀመጥ እና ወረፋ ዝለል"
+
+msgctxt "wizard.footer.stepProgress"
+msgid "Step {{current}} of {{total}}"
+msgstr "ደረጃ {{current}} ከ{{total}}"
 
 msgctxt "wizard.formats.audio"
 msgid "Audio"
@@ -2598,6 +3484,14 @@ msgstr "YouTube ይህን ምርምር ገደበ"
 msgctxt "wizard.formats.botWall.retryCta"
 msgid "Retry"
 msgstr "እንደገና ሞክር"
+
+msgctxt "wizard.formats.codecFilter.all"
+msgid "All"
+msgstr "ሁሉም"
+
+msgctxt "wizard.formats.codecFilter.label"
+msgid "Show one codec"
+msgstr "አንድ ኮዴክ አሳይ"
 
 msgctxt "wizard.formats.convert.bitrate"
 msgid "Bitrate"
@@ -3035,25 +3929,53 @@ msgctxt "wizard.formats.savesAs.reset"
 msgid "WebM can't hold {{codec}}, so the file type went back to Auto."
 msgstr "WebM {{codec}} መያዝ ስለማይችል የፋይሉ አይነት ወደ ራስ-ሰር ተመልሷል።"
 
-msgctxt "wizard.formats.savesAs.value"
-msgid "Saves as .{{ext}}"
-msgstr ".{{ext}} ተብሎ ይቀመጣል"
-
 msgctxt "wizard.formats.sizeUnknown"
 msgid "Size unknown"
 msgstr "መጠን አይታወቅም"
 
-msgctxt "wizard.formats.skipToConfirm"
-msgid "Skip to confirm"
-msgstr "ወደ ማረጋገጫ ዝለል"
-
-msgctxt "wizard.formats.skipToConfirmTooltip"
-msgid "Uses your saved preferences for all remaining steps. To change a setting, continue step by step instead — your choice will be saved for next time."
-msgstr "ለቀሩት ሁሉም ደረጃዎች የተቀመጡ ምርጫዎችዎን ይጠቀማል። አንድ ቅንብር ለመለወጥ ደረጃ በደረጃ ቀጥሉ — ምርጫዎ ለሚቀጥለው ጊዜ ይቀመጣል።"
-
 msgctxt "wizard.formats.sniffing"
 msgid "Sniffing out the best formats for you…"
 msgstr "ምርጥ ቅርጸቶችን ለእርስዎ እየፈለጉ…"
+
+msgctxt "wizard.formats.table.bitrate"
+msgid "Bitrate"
+msgstr "ቢትሬት"
+
+msgctxt "wizard.formats.table.choose"
+msgid "Choose a stream"
+msgstr "ዥረት ይምረጡ"
+
+msgctxt "wizard.formats.table.codec"
+msgid "Codec"
+msgstr "ኮዴክ"
+
+msgctxt "wizard.formats.table.details"
+msgid "Details"
+msgstr "ዝርዝሮች"
+
+msgctxt "wizard.formats.table.fps"
+msgid "FPS"
+msgstr "FPS"
+
+msgctxt "wizard.formats.table.notes"
+msgid "Notes"
+msgstr "ማስታወሻዎች"
+
+msgctxt "wizard.formats.table.quality"
+msgid "Quality"
+msgstr "ጥራት"
+
+msgctxt "wizard.formats.table.range"
+msgid "Range"
+msgstr "ክልል"
+
+msgctxt "wizard.formats.table.resolution"
+msgid "Resolution"
+msgstr "ጥራት (Resolution)"
+
+msgctxt "wizard.formats.table.size"
+msgid "Size"
+msgstr "መጠን"
 
 msgctxt "wizard.formats.total"
 msgid "Total"
@@ -3066,6 +3988,14 @@ msgstr "ቪዲዮ"
 msgctxt "wizard.formats.withAudio"
 msgid "with audio"
 msgstr "ከድምፅ ጋር"
+
+msgctxt "wizard.header.backToExplore"
+msgid "Explore"
+msgstr "ዳሰሳ"
+
+msgctxt "wizard.header.backToUrlDeck"
+msgid "URL Deck"
+msgstr "የአገናኝ መደርደሪያ"
 
 msgctxt "wizard.listPrompt.backgroundHint"
 msgid "With {{profileName}}. If it has more than {{count}} videos, Downloads asks how many."
@@ -3182,6 +4112,14 @@ msgstr "የከፈቱትን ቪዲዮ ብቻ ያዋቅሩ። ዝርዝሩ አል�
 msgctxt "wizard.listPrompt.withProfile"
 msgid "With {{profileName}}"
 msgstr "ከ{{profileName}} ጋር"
+
+msgctxt "wizard.options.outputTitle"
+msgid "Output & Metadata Options"
+msgstr "የውጤት እና ሜታዳታ አማራጮች"
+
+msgctxt "wizard.options.sponsorBlockTitle"
+msgid "SponsorBlock Filtering"
+msgstr "SponsorBlock ማጣሪያ"
 
 msgctxt "wizard.output.embedChapters.description"
 msgid "Chapter markers navigable in any modern player."
@@ -3431,6 +4369,14 @@ msgctxt "wizard.playlist.headingGeneric"
 msgid "Videos to download"
 msgstr "የሚወርዱ ቪዲዮዎች"
 
+msgctxt "wizard.playlist.inlineBatchDefault"
+msgid "Batch default"
+msgstr "የባች ነባሪ"
+
+msgctxt "wizard.playlist.inlineProfilesToggle"
+msgid "Inline per-item profiles"
+msgstr "በእያንዳንዱ ንጥል መገለጫዎች"
+
 #. Plural form "one" for am: used for counts like 0, 1.
 msgctxt "wizard.playlist.itemCount_one"
 msgid "{{count}} video"
@@ -3440,26 +4386,6 @@ msgstr "{{count}} ቪዲዮ"
 msgctxt "wizard.playlist.itemCount_other"
 msgid "{{count}} videos"
 msgstr "{{count}} ቪዲዮዎች"
-
-#. Plural form "one" for am: used for counts like 0, 1.
-msgctxt "wizard.playlist.itemCountAudio_one"
-msgid "{{count}} track"
-msgstr "{{count}} ዘፈን"
-
-#. Plural form "other" for am: used for counts like 2, 3, 4, 5, 6, 7.
-msgctxt "wizard.playlist.itemCountAudio_other"
-msgid "{{count}} tracks"
-msgstr "{{count}} ዘፈኖች"
-
-#. Plural form "one" for am: used for counts like 0, 1.
-msgctxt "wizard.playlist.itemCountBulk_one"
-msgid "{{count}} URL"
-msgstr "{{count}} አገናኝ"
-
-#. Plural form "other" for am: used for counts like 2, 3, 4, 5, 6, 7.
-msgctxt "wizard.playlist.itemCountBulk_other"
-msgid "{{count}} URLs"
-msgstr "{{count}} URLዎች"
 
 msgctxt "wizard.playlist.loadingItems"
 msgid "Fetching playlist…"
@@ -3533,6 +4459,10 @@ msgctxt "wizard.playlist.rangeApply"
 msgid "Apply range"
 msgstr "ክልል ተጠቀም"
 
+msgctxt "wizard.playlist.rangeApplyShort"
+msgid "Apply"
+msgstr "ተግብር"
+
 msgctxt "wizard.playlist.rangeFrom"
 msgid "From"
 msgstr "ከ"
@@ -3565,19 +4495,33 @@ msgctxt "wizard.playlist.restore"
 msgid "Restore"
 msgstr "መልስ"
 
+msgctxt "wizard.playlist.rowSelectionTip"
+msgid "Tip: Click any row to toggle selection"
+msgstr "ጠቃሚ ምክር፡ ምርጫን ለመቀያየር ማንኛውንም ረድፍ ጠቅ ያድርጉ"
+
+msgctxt "wizard.playlist.searchClear"
+msgid "Clear search"
+msgstr "ፍለጋን አጽዳ"
+
+msgctxt "wizard.playlist.searchEmptyDesc"
+msgid "Try another keyword or clear the filter to show all loaded items."
+msgstr "ሌላ ቁልፍ ቃል ይሞክሩ ወይም ሁሉንም የተጫኑ ንጥሎች ለማሳየት ማጣሪያውን ያጽዱ።"
+
+msgctxt "wizard.playlist.searchEmptyTitle"
+msgid "No matching items"
+msgstr "የሚዛመዱ ንጥሎች የሉም"
+
+msgctxt "wizard.playlist.searchPlaceholder"
+msgid "Filter playlist tracks by song, artist, or URL…"
+msgstr "የአጫዋች ዝርዝር ትራኮችን በዘፈን፣ በአርቲስት ወይም በአገናኝ ያጣሩ…"
+
 msgctxt "wizard.playlist.selectAll"
 msgid "Select all"
 msgstr "ሁሉ ምረጥ"
 
-#. Plural form "one" for am: used for counts like 0, 1.
-msgctxt "wizard.playlist.selectedCount_one"
-msgid "{{count}} selected"
-msgstr "{{count}} ተመርጧል"
-
-#. Plural form "other" for am: used for counts like 2, 3, 4, 5, 6, 7.
-msgctxt "wizard.playlist.selectedCount_other"
-msgid "{{count}} selected"
-msgstr "{{count}} ተመርጠዋል"
+msgctxt "wizard.playlist.selectedTotalTag"
+msgid "{{selected}} of {{total}} selected"
+msgstr "{{selected}} ከ{{total}} ተመርጧል"
 
 msgctxt "wizard.playlist.selectNone"
 msgid "Select none"
@@ -3586,6 +4530,10 @@ msgstr "ምንም አትምረጥ"
 msgctxt "wizard.playlist.sortApi"
 msgid "Playlist order"
 msgstr "የቪዲዮ ዝርዝር ቅደም"
+
+msgctxt "wizard.playlist.sortDurationAsc"
+msgid "Shortest"
+msgstr "አጭሩ"
 
 msgctxt "wizard.playlist.sortFetchingDates"
 msgid "Fetching upload dates…"
@@ -3652,6 +4600,10 @@ msgstr "{{count}} ንጥል"
 msgctxt "wizard.playlistPresets.itemCount_other"
 msgid "{{count}} items"
 msgstr "{{count}} ንጥሎች"
+
+msgctxt "wizard.playlistPresets.selectedCount"
+msgid "{{count}} selected"
+msgstr "{{count}} ተመርጧል"
 
 msgctxt "wizard.playlistPresets.subhead"
 msgid "Each video resolves the chosen tier independently — heterogeneous playlists work without surprises."
@@ -3720,10 +4672,6 @@ msgstr "አጠቃላይን ቀይር"
 msgctxt "wizard.profileEditor.action.chooseFolder"
 msgid "Choose destination folder"
 msgstr "የመድረሻ አቃፊ ይምረጡ"
-
-msgctxt "wizard.profileEditor.action.chooseIcon"
-msgid "Choose profile icon"
-msgstr "የመገለጫ አዶ ይምረጡ"
 
 msgctxt "wizard.profileEditor.action.removeLanguage"
 msgid "Remove {{code}}"
@@ -3853,6 +4801,10 @@ msgctxt "wizard.profileEditor.dialogTitle"
 msgid "Download Profile"
 msgstr "የማውረድ መገለጫ"
 
+msgctxt "wizard.profileEditor.dialogTitleNamed"
+msgid "Edit profile — {{profileName}}"
+msgstr "መገለጫ አርትዕ — {{profileName}}"
+
 msgctxt "wizard.profileEditor.error.changeGlobalDestination"
 msgid "Could not change global destination."
 msgstr "አጠቃላይ መድረሻን መቀየር አልተቻለም።"
@@ -3889,10 +4841,6 @@ msgctxt "wizard.profileEditor.field.languages"
 msgid "Languages"
 msgstr "ቋንቋዎች"
 
-msgctxt "wizard.profileEditor.field.name"
-msgid "Profile name"
-msgstr "የመገለጫ ስም"
-
 msgctxt "wizard.profileEditor.field.nameAndIcon"
 msgid "Profile name and icon"
 msgstr "የመገለጫ ስም እና አዶ"
@@ -3904,6 +4852,14 @@ msgstr "የተፈጥሯዊ ድምፅ"
 msgctxt "wizard.profileEditor.field.overridePath"
 msgid "Profile override path"
 msgstr "የመገለጫ ተሻሪ መንገድ"
+
+msgctxt "wizard.profileEditor.field.pinToUrl"
+msgid "Pin to URL quick profiles"
+msgstr "ወደ አገናኝ ፈጣን መገለጫዎች ይሰኩ"
+
+msgctxt "wizard.profileEditor.field.pinToUrlHint"
+msgid "Show in the 1-click switch bar on the URL screen (max {{count}})"
+msgstr "በአገናኝ ማያ ገጽ ላይ ባለው የ1-ጠቅታ መቀየሪያ አሞሌ ውስጥ አሳይ (ከፍተኛ {{count}})"
 
 msgctxt "wizard.profileEditor.field.quality"
 msgid "Quality"
@@ -3953,6 +4909,10 @@ msgctxt "wizard.profileEditor.goal.smartTv.tag"
 msgid "MP4 · H.264"
 msgstr "MP4 · H.264"
 
+msgctxt "wizard.profileEditor.howProfilePicks"
+msgid "How this profile picks"
+msgstr "ይህ መገለጫ እንዴት እንደሚመርጥ"
+
 msgctxt "wizard.profileEditor.icon.archive"
 msgid "Archive"
 msgstr "መዝገብ"
@@ -3992,6 +4952,10 @@ msgstr "ፖድካስት"
 msgctxt "wizard.profileEditor.icon.video"
 msgid "Video"
 msgstr "ቪዲዮ"
+
+msgctxt "wizard.profileEditor.iconSelected"
+msgid "Icon: {{label}}"
+msgstr "አዶ፡ {{label}}"
 
 msgctxt "wizard.profileEditor.mediaMode.audioOnly.description"
 msgid "Music or podcasts"
@@ -4041,14 +5005,6 @@ msgctxt "wizard.profileEditor.note.subtitlesOnly"
 msgid "This profile queues subtitle files only. Video, audio, SponsorBlock, and media conversion are skipped."
 msgstr "ይህ መገለጫ የትርጉም ጽሑፍ ፋይሎችን ብቻ ወደ ወረፋ ያስገባል። ቪዲዮ፣ ድምፅ፣ SponsorBlock እና የሚዲያ ልወጣ ይዘለላሉ።"
 
-msgctxt "wizard.profileEditor.panel.advanced.description"
-msgid "Profiles inherit the global destination unless you set a profile override."
-msgstr "የመገለጫ ተሻሪ ካላዘጋጁ በስተቀር መገለጫዎች አጠቃላይ መድረሻውን ይወርሳሉ።"
-
-msgctxt "wizard.profileEditor.panel.advanced.title"
-msgid "Advanced options"
-msgstr "የላቁ አማራጮች"
-
 msgctxt "wizard.profileEditor.panel.downloadType.description"
 msgid "Choose the primary way you want to download."
 msgstr "በዋናነት እንዴት ማውረድ እንደሚፈልጉ ይምረጡ።"
@@ -4056,6 +5012,14 @@ msgstr "በዋናነት እንዴት ማውረድ እንደሚፈልጉ ይም�
 msgctxt "wizard.profileEditor.panel.downloadType.title"
 msgid "Download type"
 msgstr "የማውረድ ዓይነት"
+
+msgctxt "wizard.profileEditor.panel.extras.description"
+msgid "The extra files this profile writes, and the parts it skips."
+msgstr "ይህ መገለጫ የሚጽፋቸው ተጨማሪ ፋይሎች እና የሚዘላቸው ክፍሎች።"
+
+msgctxt "wizard.profileEditor.panel.extras.title"
+msgid "Extras"
+msgstr "ተጨማሪዎች"
 
 msgctxt "wizard.profileEditor.panel.identity.description"
 msgid "Name and icon shown in Quick Download, Bulk URLs, and profile lists."
@@ -4078,6 +5042,14 @@ msgstr "{{count}} ነቅቷል"
 msgctxt "wizard.profileEditor.panel.output.title"
 msgid "Output options"
 msgstr "የውጤት አማራጮች"
+
+msgctxt "wizard.profileEditor.panel.saving.description"
+msgid "Where this profile saves, and the name each file takes."
+msgstr "ይህ መገለጫ የት እንደሚያስቀምጥ እና እያንዳንዱ ፋይል የሚወስደው ስም።"
+
+msgctxt "wizard.profileEditor.panel.saving.title"
+msgid "Where it saves"
+msgstr "የት እንደሚያስቀምጥ"
 
 msgctxt "wizard.profileEditor.panel.sponsorBlock.title"
 msgid "SponsorBlock"
@@ -4131,6 +5103,34 @@ msgctxt "wizard.profileEditor.subtitleSource.manualOnly"
 msgid "Manual only"
 msgstr "በእጅ ብቻ"
 
+msgctxt "wizard.profileEditor.tabBadge.audio"
+msgid "Audio"
+msgstr "ኦዲዮ"
+
+msgctxt "wizard.profileEditor.tabBadge.best"
+msgid "Best"
+msgstr "ምርጥ"
+
+msgctxt "wizard.profileEditor.tabBadge.subtitles"
+msgid "Subs"
+msgstr "ንዑስ ርዕሶች"
+
+msgctxt "wizard.profileEditor.tabs.basics"
+msgid "Basics & Media"
+msgstr "መሰረታዊ እና ሚዲያ"
+
+msgctxt "wizard.profileEditor.tabs.extras"
+msgid "Extras & SB"
+msgstr "ተጨማሪዎች እና SB"
+
+msgctxt "wizard.profileEditor.tabs.save"
+msgid "Where it saves"
+msgstr "የት እንደሚያስቀምጥ"
+
+msgctxt "wizard.profileEditor.tabs.subtitles"
+msgid "Subtitles"
+msgstr "ንዑስ ርዕሶች"
+
 msgctxt "wizard.profileSwitchRow.helpAria"
 msgid "{{label}} help"
 msgstr "{{label}} እገዛ"
@@ -4158,14 +5158,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.areas.subtitles"
 msgid "subtitles"
 msgstr "ንዑስ ርዕሶች"
-
-msgctxt "wizard.review.callout.body"
-msgid "Subtitles, SponsorBlock, extras like the thumbnail, folder and file name used to be separate steps. Click a row to change it."
-msgstr "ንዑስ ርዕሶች፣ SponsorBlock፣ እንደ ድንክ ምስል ያሉ ተጨማሪዎች፣ አቃፊ እና የፋይል ስም ቀደም ሲል የተለያዩ ደረጃዎች ነበሩ። ለመቀየር አንድ ረድፍ ጠቅ ያድርጉ።"
-
-msgctxt "wizard.review.callout.title"
-msgid "All the other settings are on this page now"
-msgstr "ሌሎቹ ቅንብሮች ሁሉ አሁን በዚህ ገጽ ላይ ናቸው"
 
 msgctxt "wizard.review.changed"
 msgid "Changed from {{profile}}: {{areas}}. Applies to this download only."
@@ -4214,10 +5206,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.rows.subtitles"
 msgid "Subtitles"
 msgstr "ንዑስ ርዕሶች"
-
-msgctxt "wizard.review.rowsHeading"
-msgid "Everything else"
-msgstr "ሌላው ሁሉ"
 
 msgctxt "wizard.review.save.action"
 msgid "Save profile"
@@ -4355,9 +5343,17 @@ msgctxt "wizard.steps.folder"
 msgid "Save"
 msgstr "አስቀምጥ"
 
+msgctxt "wizard.steps.formatAndQuality"
+msgid "Format & Quality"
+msgstr "ቅርጸት እና ጥራት"
+
 msgctxt "wizard.steps.formats"
 msgid "Format"
 msgstr "ቅርጸት"
+
+msgctxt "wizard.steps.options"
+msgid "SponsorBlock & Output"
+msgstr "SponsorBlock እና ውጤት"
 
 msgctxt "wizard.steps.output"
 msgid "Output"
@@ -4383,6 +5379,10 @@ msgctxt "wizard.steps.review"
 msgid "Review"
 msgstr "ግምገማ"
 
+msgctxt "wizard.steps.saveAndQueue"
+msgid "Save & Queue"
+msgstr "አስቀምጥ እና ወረፋ"
+
 msgctxt "wizard.steps.sponsorblock"
 msgid "SponsorBlock"
 msgstr "SponsorBlock"
@@ -4394,6 +5394,10 @@ msgstr "ንዑስ ርዕሶች"
 msgctxt "wizard.steps.url"
 msgid "URL"
 msgstr "URL"
+
+msgctxt "wizard.stepsNav"
+msgid "Download steps"
+msgstr "የማውረድ ደረጃዎች"
 
 msgctxt "wizard.subtitles.autoAssNote"
 msgid "Auto-captions will be saved as SRT instead of ASS — for YouTube videos they're cleaned of rolling-cue duplication, which our ASS converter can't replicate yet."
@@ -4463,13 +5467,53 @@ msgctxt "wizard.subtitles.sectionManual"
 msgid "Manual"
 msgstr "እጅ ሰራ"
 
+msgctxt "wizard.summary.estimated"
+msgid "Estimated"
+msgstr "የተገመተ"
+
+msgctxt "wizard.summary.extras"
+msgid "Extras"
+msgstr "ተጨማሪዎች"
+
+msgctxt "wizard.summary.format"
+msgid "Format"
+msgstr "ቅርጸት"
+
+msgctxt "wizard.summary.label"
+msgid "What this download will do"
+msgstr "ይህ ማውረድ ምን እንደሚያደርግ"
+
+msgctxt "wizard.summary.notSet"
+msgid "Not set"
+msgstr "አልተዋቀረም"
+
+msgctxt "wizard.summary.savingTo"
+msgid "Saving to"
+msgstr "ወደዚህ በማስቀመጥ ላይ"
+
+msgctxt "wizard.summary.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "wizard.summary.subtitles"
+msgid "Subtitles"
+msgstr "ንዑስ ርዕሶች"
+
+msgctxt "wizard.summary.unknownSize"
+msgid "Not known"
+msgstr "አይታወቅም"
+
+msgctxt "wizard.summary.untitled"
+msgid "Not probed yet"
+msgstr "ገና አልተመረመረም"
+
 msgctxt "wizard.tabsNavAria"
 msgid "Download profile navigation"
 msgstr "የማውረድ መገለጫ አሰሳ"
 
-msgctxt "wizard.url.advanced"
-msgid "Advanced"
-msgstr "ከፍተኛ"
+msgctxt "wizard.title"
+msgid "Interactive Download"
+msgstr "በይነተገናኝ ማውረድ"
 
 msgctxt "wizard.url.autoRemoveCompleted.description"
 msgid "Takes a download off the Downloads list a few seconds after it finishes. The files stay in your folder; failed and cancelled downloads stay in the list."
@@ -4490,14 +5534,6 @@ msgstr "ያልተሳኩ ዳውንሎዶችን እንደገና ሞክር"
 msgctxt "wizard.url.autoRetry.unit"
 msgid "times"
 msgstr "ጊዜ"
-
-msgctxt "wizard.url.bulkButton"
-msgid "Bulk URLs"
-msgstr "ብዙ URLዎች"
-
-msgctxt "wizard.url.bulkTooltip"
-msgid "Add and queue multiple URLs."
-msgstr "ብዙ URLዎችን ያክሉ እና ወረፋ ውስጥ ያስገቡ።"
 
 msgctxt "wizard.url.clearAria"
 msgid "Clear URL"
@@ -4523,10 +5559,6 @@ msgctxt "wizard.url.clipboard.readFailed"
 msgid "Couldn't read the clipboard — paste the link into the field instead"
 msgstr "ቅጂ ሰሌዳውን ማንበብ አልተቻለም — በምትኩ አገናኙን በመስኩ ውስጥ ይለጥፉ"
 
-msgctxt "wizard.url.clipboard.replacedLink"
-msgid "Replaced with copied link"
-msgstr "በተቀዳው አገናኝ ተተክቷል"
-
 msgctxt "wizard.url.clipboard.toggle"
 msgid "Watch clipboard"
 msgstr "ቅጂ ሰሌዳ ተቆጣጠር"
@@ -4534,10 +5566,6 @@ msgstr "ቅጂ ሰሌዳ ተቆጣጠር"
 msgctxt "wizard.url.clipboard.toggleDescription"
 msgid "Auto-fill the URL field when you copy a video link."
 msgstr "YouTube አገናኝ ሲቀዱ የ URL መስክን በራስ ሞላ።"
-
-msgctxt "wizard.url.clipboard.undo"
-msgid "Undo"
-msgstr "ቀልብስ"
 
 msgctxt "wizard.url.closeToTray.toggle"
 msgid "Hide to tray on close"
@@ -4603,10 +5631,6 @@ msgctxt "wizard.url.cookies.enabledButNoFile"
 msgid "Pick a file to use cookies"
 msgstr "cookies ለመጠቀም ፋይል ምረጥ"
 
-msgctxt "wizard.url.cookies.exploreDescription"
-msgid "Uses your Explore sign-in only when a download needs it."
-msgstr "ውርድ ሲፈልገው ብቻ የዳሰሳ መግቢያዎን ይጠቀማል።"
-
 msgctxt "wizard.url.cookies.exploreDisabled"
 msgid "The Explore tab is off, so downloads don't use your Explore sign-in. Turn it on under Explore below."
 msgstr "የዳሰሳ ትር ጠፍቷል፣ ስለዚህ ውርዶች የዳሰሳ መግቢያዎን አይጠቀሙም። ከታች ባለው የዳሰሳ ክፍል ውስጥ ያብሩት።"
@@ -4635,6 +5659,22 @@ msgctxt "wizard.url.cookies.placeholder"
 msgid "No file selected"
 msgstr "ምንም ፋይል አልተመረጠም"
 
+msgctxt "wizard.url.cookies.profileHelp"
+msgid "For a browser that isn't listed, like Floorp, Helium or Falkon, pick the one it's built on (Firefox or Chromium) and choose its profile folder. If you don't see the folder, type its path in the folder dialog."
+msgstr "ለFloorp፣ Helium ወይም Falkon ላሉ ያልተዘረዘሩ አሳሾች፣ የተገነባበትን (Firefox ወይም Chromium) ይምረጡ እና የመገለጫ አቃፊውን ይምረጡ። አቃፊውን ካላዩ፣ በአቃፊው መገናኛ ውስጥ መንገዱን ይተይቡ።"
+
+msgctxt "wizard.url.cookies.profileHiddenLinux"
+msgid "Profile folders are hidden: press Ctrl+H in the folder dialog to show them."
+msgstr "የመገለጫ አቃፊዎች ተደብቀዋል፡ ለማሳየት በአቃፊው መገናኛ ውስጥ Ctrl+H ይጫኑ።"
+
+msgctxt "wizard.url.cookies.profileLabel"
+msgid "Profile folder (optional)"
+msgstr "የመገለጫ አቃፊ (አማራጭ)"
+
+msgctxt "wizard.url.cookies.profilePlaceholder"
+msgid "The browser's default profile"
+msgstr "የአሳሹ ነባሪ መገለጫ"
+
 msgctxt "wizard.url.cookies.recommended"
 msgid "Recommended"
 msgstr "የሚመከር"
@@ -4642,6 +5682,14 @@ msgstr "የሚመከር"
 msgctxt "wizard.url.cookies.risk"
 msgid "Risk: a cookies.txt contains every logged-in session for that browser — keep it private."
 msgstr "አደጋ: cookies.txt ለዚያ አሳሽ ሁሉንም የገቡ ስሬቶች ይዟል — ይጠብቁ።"
+
+msgctxt "wizard.url.cookies.signInStoppedWorking"
+msgid "{{site}} stopped working with your sign-in"
+msgstr "{{site}} ከመግቢያዎ ጋር መስራት አቁሟል"
+
+msgctxt "wizard.url.cookies.signInStoppedWorkingDetail"
+msgid "Downloads from {{site}} now run signed out. Sign in to {{site}} again in <explore>Explore</explore>, and Creelbox will use it."
+msgstr "ከ{{site}} የሚደረጉ ማውረዶች አሁን ሳይገቡ ይሰራሉ። በ<explore>ዳሰሳ</explore> ውስጥ እንደገና ወደ {{site}} ይግቡ፣ እና Creelbox ይጠቀምበታል።"
 
 msgctxt "wizard.url.cookies.sourceBrowser"
 msgid "Browser"
@@ -4666,6 +5714,192 @@ msgstr "ጠፍ"
 msgctxt "wizard.url.cookies.toggleDescription"
 msgid "Helps with videos your own account can watch, like your private videos."
 msgstr "የራስዎ መለያ ሊመለከታቸው ለሚችላቸው ቪዲዮዎች፣ ለምሳሌ የግል ቪዲዮዎችዎ ይረዳል።"
+
+msgctxt "wizard.url.cookies.useSignInAgain"
+msgid "Use my sign-in again"
+msgstr "መግቢያዬን እንደገና ተጠቀም"
+
+msgctxt "wizard.url.deck.allProfiles"
+msgid "All {{count}} profiles & custom"
+msgstr "ሁሉም {{count}} መገለጫዎች እና ብጁ"
+
+msgctxt "wizard.url.deck.autoDownloadHint"
+msgid "A link you copy starts straight away with {{profileName}}"
+msgstr "የሚገለብጡት አገናኝ በ{{profileName}} ወዲያውኑ ይጀምራል"
+
+msgctxt "wizard.url.deck.autoDownloadTitle"
+msgid "Auto-download copied links"
+msgstr "የተገለበጡ አገናኞችን በራስ-ሰር ያውርዱ"
+
+msgctxt "wizard.url.deck.batchPlaceholder"
+msgid "Paste multiple URLs (one per line) — Creelbox automatically removes duplicates…"
+msgstr "በርካታ አገናኞችን ይለጥፉ (በእያንዳንዱ መስመር አንድ) — Creelbox ድግግሞሾችን በራስ-ሰር ያስወግዳል…"
+
+#. Plural form "one" for am: used for counts like 0, 1.
+msgctxt "wizard.url.deck.batchPull_one"
+msgid "Pull {{count}} URL"
+msgstr "{{count}} አገናኝ አውጣ"
+
+#. Plural form "other" for am: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "wizard.url.deck.batchPull_other"
+msgid "Pull {{count}} URLs"
+msgstr "{{count}} አገናኞችን አውጣ"
+
+#. Plural form "one" for am: used for counts like 0, 1.
+msgctxt "wizard.url.deck.batchReady_one"
+msgid "Ready {{count}} URL"
+msgstr "{{count}} አገናኝ ዝግጁ ነው"
+
+#. Plural form "other" for am: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "wizard.url.deck.batchReady_other"
+msgid "Ready {{count}} URLs"
+msgstr "{{count}} አገናኞች ዝግጁ ናቸው"
+
+msgctxt "wizard.url.deck.batchRemove"
+msgid "Remove {{url}}"
+msgstr "{{url}} አስወግድ"
+
+msgctxt "wizard.url.deck.batchScope"
+msgid "Applies the active profile to every item"
+msgstr "ንቁ መገለጫውን በእያንዳንዱ ንጥል ላይ ይተገብራል"
+
+msgctxt "wizard.url.deck.clipboardDismiss"
+msgid "Dismiss"
+msgstr "አሰናብት"
+
+msgctxt "wizard.url.deck.clipboardTitle"
+msgid "Link on clipboard"
+msgstr "በቅንጥብ ሰሌዳ ላይ ያለ አገናኝ"
+
+msgctxt "wizard.url.deck.clipboardUse"
+msgid "Use link"
+msgstr "አገናኝ ተጠቀም"
+
+#. Plural form "one" for am: used for counts like 0, 1.
+msgctxt "wizard.url.deck.dedupe_one"
+msgid "{{count}} duplicate cleaned"
+msgstr "{{count}} ድግግሞሽ ተጸድቷል"
+
+#. Plural form "other" for am: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "wizard.url.deck.dedupe_other"
+msgid "{{count}} duplicates cleaned"
+msgstr "{{count}} ድግግሞሾች ተጸድተዋል"
+
+msgctxt "wizard.url.deck.headingAccent"
+msgid "pull it clean."
+msgstr "በንጽህና አውጣው።"
+
+msgctxt "wizard.url.deck.headingLead"
+msgid "Drop a link,"
+msgstr "አገናኝ ጣል፣"
+
+msgctxt "wizard.url.deck.modeBatch"
+msgid "Batch Paste"
+msgstr "ባች መለጠፍ"
+
+msgctxt "wizard.url.deck.modeLabel"
+msgid "One link or a list"
+msgstr "አንድ አገናኝ ወይም ዝርዝር"
+
+msgctxt "wizard.url.deck.modeSmart"
+msgid "Smart URL"
+msgstr "ስማርት አገናኝ"
+
+msgctxt "wizard.url.deck.output"
+msgid "Output"
+msgstr "ውጤት"
+
+#. Plural form "one" for am: used for counts like 0, 1.
+msgctxt "wizard.url.deck.peekEntries_one"
+msgid "{{count}} item"
+msgstr "{{count}} ንጥል"
+
+#. Plural form "other" for am: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "wizard.url.deck.peekEntries_other"
+msgid "{{count}} items"
+msgstr "{{count}} ንጥሎች"
+
+msgctxt "wizard.url.deck.peekFailed"
+msgid "Could not read this link. The buttons below still work."
+msgstr "ይህንን አገናኝ ማንበብ አልተቻለም። ከታች ያሉት አዝራሮች አሁንም ይሰራሉ።"
+
+msgctxt "wizard.url.deck.peekLooking"
+msgid "Reading the link…"
+msgstr "አገናኙን በማንበብ ላይ…"
+
+msgctxt "wizard.url.deck.peekPickTracks"
+msgid "Pick tracks"
+msgstr "ትራኮችን ይምረጡ"
+
+msgctxt "wizard.url.deck.peekSizeApprox"
+msgid "~{{size}} est."
+msgstr "~{{size}} ተገምቷል"
+
+msgctxt "wizard.url.deck.peekWillPull"
+msgid "Will pull: {{what}}"
+msgstr "የሚወጣው፡ {{what}}"
+
+msgctxt "wizard.url.deck.pinnedDockCount"
+msgid "{{used}} / {{total}} pinned"
+msgstr "{{used}} / {{total}} ተሰክቷል"
+
+msgctxt "wizard.url.deck.pinnedDockMeta"
+msgid "Drag cards here to reorder • Click pin on any profile below"
+msgstr "እንደገና ለማደራጀት ካርዶችን እዚህ ይጎትቱ • ከታች ባለው ማንኛውም መገለጫ ላይ መሰኪያውን ጠቅ ያድርጉ"
+
+msgctxt "wizard.url.deck.pinnedDockTitle"
+msgid "URL quick profiles — 1-click switch"
+msgstr "የአገናኝ ፈጣን መገለጫዎች — 1-ጠቅታ መቀየሪያ"
+
+msgctxt "wizard.url.deck.placeholder"
+msgid "Paste any URL — or multiple links (one per line)…"
+msgstr "ማንኛውንም አገናኝ ይለጥፉ — ወይም በርካታ አገናኞችን (በእያንዳንዱ መስመር አንድ)…"
+
+msgctxt "wizard.url.deck.pullsClear"
+msgid "Clear completed"
+msgstr "የተጠናቀቁትን አጽዳ"
+
+#. Plural form "one" for am: used for counts like 0, 1.
+msgctxt "wizard.url.deck.pullsMore_one"
+msgid "{{count}} more in Downloads"
+msgstr "{{count}} ተጨማሪ በማውረዶች ውስጥ"
+
+#. Plural form "other" for am: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "wizard.url.deck.pullsMore_other"
+msgid "{{count}} more in Downloads"
+msgstr "{{count}} ተጨማሪ በማውረዶች ውስጥ"
+
+msgctxt "wizard.url.deck.pullsOpen"
+msgid "Open Downloads"
+msgstr "ማውረዶችን ክፈት"
+
+msgctxt "wizard.url.deck.pullsTitle"
+msgid "Active & recent pulls"
+msgstr "ንቁ እና የቅርብ ጊዜ መውረዶች"
+
+msgctxt "wizard.url.deck.quickProfiles"
+msgid "Quick profiles — 1-click switch"
+msgstr "ፈጣን መገለጫዎች — 1-ጠቅታ መቀየሪያ"
+
+msgctxt "wizard.url.deck.ready"
+msgid "YouTube & 2,000+ sites ready"
+msgstr "YouTube እና 2,000+ ጣቢያዎች ዝግጁ ናቸው"
+
+msgctxt "wizard.url.deck.smartDisabledHint"
+msgid "Batch mode stays on while multiple links are in the box."
+msgstr "በርካታ አገናኞች በሳጥኑ ውስጥ እስካሉ ድረስ የባች ሁነታ በርቶ ይቆያል።"
+
+msgctxt "wizard.url.deck.subtitle"
+msgid "Paste a single video, playlist, or multiple URLs — Creelbox adapts automatically."
+msgstr "አንድ ቪዲዮ፣ አጫዋች ዝርዝር ወይም በርካታ አገናኞችን ይለጥፉ — Creelbox በራስ-ሰር ይላመዳል።"
+
+msgctxt "wizard.url.deck.switchProfile"
+msgid "Switch profile"
+msgstr "መገለጫ ቀይር"
+
+msgctxt "wizard.url.deck.title"
+msgid "URL stream deck"
+msgstr "የአገናኝ ዥረት መደርደሪያ"
 
 msgctxt "wizard.url.downloadConnections.description"
 msgid "Speeds up large downloads by fetching several parts of a video at once. Higher values raise the chance a site limits you."
@@ -4787,14 +6021,6 @@ msgctxt "wizard.url.hotkey.reset"
 msgid "Reset to default"
 msgstr "ወደ ነባሪ መልስ"
 
-msgctxt "wizard.url.hotkey.sectionDescription"
-msgid "Download whatever link you copy, from any app, without opening Creelbox."
-msgstr "የተቀዱትን አገናኞች ከማንኛውም መተግበሪያ ያለ Creelbox መክፈት ያውርዱ።"
-
-msgctxt "wizard.url.hotkey.sectionTitle"
-msgid "Global hotkey"
-msgstr "አለም አቀፍ ፈጣን ቁልፍ"
-
 msgctxt "wizard.url.hotkey.test"
 msgid "Test"
 msgstr "ፈትሽ"
@@ -4843,17 +6069,9 @@ msgctxt "wizard.url.limitRate.off"
 msgid "Off"
 msgstr "ጠፍቷል"
 
-msgctxt "wizard.url.mascotBusy"
-msgid "Downloading in the background… I can multitask 😎"
-msgstr "በዳራ ዳውንሎድ እያደረጉ ነው… ብዙ ስራ አሰራ 😎"
-
 msgctxt "wizard.url.mascotCollection"
 msgid "Quick queues loaded items with {{profileName}}. Interactive lets you inspect or select items first."
 msgstr "ፈጣን ማውረድ የተጫኑትን ንጥሎች {{profileName}} በመጠቀም ወደ ወረፋ ያስገባል። በይነተገናኝ ማውረድ መጀመሪያ ንጥሎችን እንዲመረምሩ ወይም እንዲመርጡ ያስችልዎታል።"
-
-msgctxt "wizard.url.mascotIdle"
-msgid "Drop a link and let Creelbox pull it ✨"
-msgstr "አገናኝ ጣል፣ Creelbox እንዲያወርደው ተወው ✨"
 
 msgctxt "wizard.url.mascotSingle"
 msgid "Quick starts one download with {{profileName}}. Use Interactive for one-off changes."
@@ -4955,17 +6173,9 @@ msgctxt "wizard.url.openedLink.added"
 msgid "Link opened in Creelbox"
 msgstr "አገናኝ በCreelbox ተከፍቷል"
 
-msgctxt "wizard.url.openedLink.replaced"
-msgid "Replaced with the link opened in Creelbox"
-msgstr "በCreelbox በተከፈተው አገናኝ ተተክቷል"
-
 msgctxt "wizard.url.pasteLink"
 msgid "Paste link"
 msgstr "አገናኝ ይለጥፉ"
-
-msgctxt "wizard.url.placeholder"
-msgid "https://..."
-msgstr "https://www.youtube.com/watch?v=..."
 
 msgctxt "wizard.url.playlistProbeLimit.current"
 msgid "Current limit: {{count}} items"
@@ -5091,9 +6301,17 @@ msgctxt "wizard.url.playlistScope.to"
 msgid "to"
 msgstr "እስከ"
 
+msgctxt "wizard.url.profile.active"
+msgid "Active"
+msgstr "ንቁ"
+
 msgctxt "wizard.url.profile.activeLabel"
 msgid "Active profile"
 msgstr "ንቁ መገለጫ"
+
+msgctxt "wizard.url.profile.activeUnpinned"
+msgid "Active: {{profileName}} (not pinned)"
+msgstr "ንቁ፡ {{profileName}} (አልተሰካም)"
 
 msgctxt "wizard.url.profile.badgeBuiltIn"
 msgid "Built-in"
@@ -5107,9 +6325,21 @@ msgctxt "wizard.url.profile.badgeDisabled"
 msgid "Hidden"
 msgstr "የተደበቀ"
 
+msgctxt "wizard.url.profile.badgeGlobal"
+msgid "Global"
+msgstr "አለምአቀፍ"
+
 msgctxt "wizard.url.profile.badgeModified"
 msgid "Modified"
 msgstr "ተቀይሯል"
+
+msgctxt "wizard.url.profile.badgeOff"
+msgid "Off"
+msgstr "ጠፍቷል"
+
+msgctxt "wizard.url.profile.badgeOn"
+msgid "On"
+msgstr "በርቷል"
 
 msgctxt "wizard.url.profile.builtinName.audio-only"
 msgid "Audio only"
@@ -5163,9 +6393,37 @@ msgctxt "wizard.url.profile.builtinName.subtitles-only"
 msgid "Subtitles only"
 msgstr "ንዑስ ርዕሶች ብቻ"
 
+msgctxt "wizard.url.profile.capabilityOverride"
+msgid "Override"
+msgstr "ሽር"
+
+msgctxt "wizard.url.profile.capabilitySponsorBlock"
+msgid "SB"
+msgstr "SB"
+
+msgctxt "wizard.url.profile.capabilitySubtitles"
+msgid "+Subs"
+msgstr "+ንዑስ ርዕሶች"
+
 msgctxt "wizard.url.profile.changeGlobalDestination"
 msgid "Change global destination"
 msgstr "አጠቃላይ መዳረሻ ቀይር"
+
+msgctxt "wizard.url.profile.chooseFolder"
+msgid "Choose another folder…"
+msgstr "ሌላ አቃፊ ይምረጡ…"
+
+msgctxt "wizard.url.profile.custom"
+msgid "Custom"
+msgstr "ብጁ"
+
+msgctxt "wizard.url.profile.density.grid"
+msgid "Grid view"
+msgstr "የፍርግርግ እይታ"
+
+msgctxt "wizard.url.profile.density.list"
+msgid "Compact list"
+msgstr "የተጨናነቀ ዝርዝር"
 
 msgctxt "wizard.url.profile.destinationDetail.global"
 msgid "Using global destination"
@@ -5199,17 +6457,61 @@ msgctxt "wizard.url.profile.editActive"
 msgid "Edit active profile"
 msgstr "ንቁ መገለጫ አርትዕ"
 
-msgctxt "wizard.url.profile.enableHint"
-msgid "Hidden profiles stay here but disappear from every profile picker."
-msgstr "የተደበቁ መገለጫዎች እዚህ ይቆያሉ ግን ከእያንዳንዱ መምረጫ ይጠፋሉ።"
+msgctxt "wizard.url.profile.emptySlotHint"
+msgid "Pin below"
+msgstr "ከታች ይሰኩ"
+
+msgctxt "wizard.url.profile.emptySlotTitle"
+msgid "Slot #{{index}}"
+msgstr "ክፍተት #{{index}}"
 
 msgctxt "wizard.url.profile.enableToggleAria"
 msgid "Show profile in pickers: {{profileName}}"
 msgstr "መገለጫውን በመምረጫዎች ውስጥ አሳይ: {{profileName}}"
 
+msgctxt "wizard.url.profile.filter.all"
+msgid "All"
+msgstr "ሁሉም"
+
+msgctxt "wizard.url.profile.filter.audio"
+msgid "Audio & subs"
+msgstr "ኦዲዮ እና ንዑስ ርዕሶች"
+
+msgctxt "wizard.url.profile.filter.custom"
+msgid "Custom"
+msgstr "ብጁ"
+
+msgctxt "wizard.url.profile.filter.hidden"
+msgid "Hidden"
+msgstr "የተደበቀ"
+
+msgctxt "wizard.url.profile.filter.pinned"
+msgid "Pinned to URL"
+msgstr "ወደ አገናኝ ተሰክቷል"
+
+msgctxt "wizard.url.profile.filter.video"
+msgid "Video"
+msgstr "ቪዲዮ"
+
+msgctxt "wizard.url.profile.hidden"
+msgid "Hidden"
+msgstr "የተደበቀ"
+
+msgctxt "wizard.url.profile.hiddenToggle"
+msgid "Hidden"
+msgstr "የተደበቀ"
+
 msgctxt "wizard.url.profile.lastEnabledHint"
 msgid "Keep at least one profile available."
 msgstr "ቢያንስ አንድ መገለጫ ያስቀምጡ።"
+
+msgctxt "wizard.url.profile.libraryEmpty"
+msgid "No profile matches that."
+msgstr "ያንን የሚያዛምድ መገለጫ የለም።"
+
+msgctxt "wizard.url.profile.libraryEmptyClear"
+msgid "Clear search and filter"
+msgstr "ፍለጋን እና ማጣሪያን አጽዳ"
 
 msgctxt "wizard.url.profile.manageProfiles"
 msgid "Manage profiles"
@@ -5222,6 +6524,10 @@ msgstr "ለፈጣን ማውረድ፣ ለብዙ URL-ዎች እና ለአጫዋች
 msgctxt "wizard.url.profile.menuTitle"
 msgid "Switch profile"
 msgstr "መገለጫ ቀይር"
+
+msgctxt "wizard.url.profile.modified"
+msgid "Modified"
+msgstr "ተሻሽሏል"
 
 msgctxt "wizard.url.profile.movableProfile"
 msgid "movable profile"
@@ -5259,29 +6565,49 @@ msgctxt "wizard.url.profile.outputMissing"
 msgid "This profile saves to a folder that isn't set. Choose a folder in the profile, or set it back to the default."
 msgstr "ይህ መገለጫ ያልተዘጋጀ አቃፊ ውስጥ ያስቀምጣል። በመገለጫው ውስጥ አቃፊ ይምረጡ፣ ወይም ወደ ነባሪው ይመልሱት።"
 
-msgctxt "wizard.url.profile.panelDescription"
-msgid "Create, select, edit, or remove reusable download setups."
-msgstr "እንደገና ሊጠቀሙባቸው የሚችሉ የማውረድ ቅንብሮችን ይፍጠሩ፣ ይምረጡ፣ ያርትዑ ወይም ያስወግዱ።"
-
 msgctxt "wizard.url.profile.panelTitle"
 msgid "Download Profiles"
 msgstr "የማውረድ መገለጫዎች"
+
+msgctxt "wizard.url.profile.pinAria"
+msgid "Pin {{profileName}} to the URL screen"
+msgstr "{{profileName}}ን ወደ አገናኝ ማያ ገጽ ይሰኩ"
+
+msgctxt "wizard.url.profile.pinnedFull"
+msgid "The URL screen shows {{count}} at a time. Pin more and they wait for a free slot."
+msgstr "የአገናኝ ማያ ገጽ በአንድ ጊዜ {{count}} ያሳያል። ተጨማሪ ይሰኩ እና ለነጻ ክፍተት ይጠብቃሉ።"
+
+msgctxt "wizard.url.profile.previewOnUrl"
+msgid "Preview on URL screen"
+msgstr "በአገናኝ ማያ ገጽ ላይ ቅድመ እይታ"
 
 msgctxt "wizard.url.profile.remove"
 msgid "Remove"
 msgstr "አስወግድ"
 
-msgctxt "wizard.url.profile.reorderHint"
-msgid "Drag a profile to move it. Every profile picker follows this order."
-msgstr "መገለጫን ለማንቀሳቀስ ይጎትቱት። እያንዳንዱ መገለጫ መምረጫ ይህን ቅደም ተከተል ይከተላል።"
-
 msgctxt "wizard.url.profile.reset"
 msgid "Reset"
 msgstr "ዳግም አስጀምር"
 
+msgctxt "wizard.url.profile.resetOrder"
+msgid "Reset order"
+msgstr "ቅደም ተከተል ዳግም አስጀምር"
+
 msgctxt "wizard.url.profile.savesTo"
 msgid "Saves to"
 msgstr "የሚቀመጥበት"
+
+msgctxt "wizard.url.profile.searchLabel"
+msgid "Search profiles"
+msgstr "መገለጫዎችን ይፈልጉ"
+
+msgctxt "wizard.url.profile.searchPlaceholder"
+msgid "Search profiles, 4K, H.264…"
+msgstr "መገለጫዎችን፣ 4K፣ H.264 ይፈልጉ…"
+
+msgctxt "wizard.url.profile.selected"
+msgid "Selected"
+msgstr "ተመርጧል"
 
 msgctxt "wizard.url.profile.switchAria"
 msgid "Switch download profile: {{profileName}}"
@@ -5290,6 +6616,30 @@ msgstr "የማውረጃ መገለጫ ቀይር፦ {{profileName}}"
 msgctxt "wizard.url.profile.switchTitle"
 msgid "Switch download profile"
 msgstr "የማውረጃ መገለጫ ቀይር"
+
+msgctxt "wizard.url.profile.unpinAria"
+msgid "Unpin {{profileName}} from the URL screen"
+msgstr "{{profileName}}ን ከአገናኝ ማያ ገጽ ይንቀሉ"
+
+msgctxt "wizard.url.profile.urlSlot"
+msgid "URL #{{index}}"
+msgstr "አገናኝ #{{index}}"
+
+msgctxt "wizard.url.profile.use"
+msgid "Use"
+msgstr "ተጠቀም"
+
+msgctxt "wizard.url.profile.useGlobalFolder"
+msgid "Use the global folder"
+msgstr "አለምአቀፍ አቃፊውን ተጠቀም"
+
+msgctxt "wizard.url.profile.visible"
+msgid "Visible"
+msgstr "የሚታይ"
+
+msgctxt "wizard.url.profile.visibleBadge"
+msgid "{{visible}} visible • {{pinned}} pinned to URL"
+msgstr "{{visible}} የሚታይ • {{pinned}} ወደ አገናኝ ተሰክቷል"
 
 msgctxt "wizard.url.proxy.clear"
 msgid "Clear"
@@ -5342,54 +6692,6 @@ msgstr "ስም-አልባ ምልክትና የማዋቀር ሪፖርቶችን መ�
 msgctxt "wizard.url.reports.toggleDescription"
 msgid "No tracking. Once a day, an anonymous heartbeat sends the app version, install channel, OS, language, country and roughly how long ago Creelbox was installed, so we can count active and new users. When Creelbox sets up or updates its download engine or media tools, it also reports whether that worked and roughly how long it took. No IDs, URLs, video titles or filenames."
 msgstr "ክትትል የለም። በቀን አንድ ጊዜ ስም-አልባ ምልክት የመተግበሪያውን ስሪት፣ የመጫኛ ቻናል፣ OS፣ ቋንቋ፣ ሀገር እና Creelbox ከተጫነ ወዲህ በግምት ምን ያህል ጊዜ እንደሆነ ይልካል፤ ንቁና አዲስ ተጠቃሚዎችን ለመቁጠር። Creelbox የማውረጃ ሞተሩን ወይም የሚዲያ መሣሪያዎችን ሲያዋቅር ወይም ሲያዘምን፣ ስኬታማ መሆን አለመሆኑንና በግምት ምን ያህል ጊዜ እንደወሰደ ያሳውቃል። ምንም መታወቂያ፣ URL፣ የቪዲዮ ርዕሶች ወይም የፋይል ስሞች የሉም።"
-
-msgctxt "wizard.url.settings.behaviorDescription"
-msgid "Global behavior that affects profile-driven downloads too."
-msgstr "ከመገለጫዎች ጋር የሙመና ዳውንሎዶችን የሚጨብጥ ዓለም አቀሚ ባህሪ."
-
-msgctxt "wizard.url.settings.behaviorHeading"
-msgid "Download behavior"
-msgstr "የዳውንሎድ ባህሪ"
-
-msgctxt "wizard.url.settings.inputHeading"
-msgid "Input"
-msgstr "ግብዓት"
-
-msgctxt "wizard.url.style.aurora.description"
-msgid "Glass panels over a moving sky. Needs graphics acceleration."
-msgstr "በሚንቀሳቀስ ሰማይ ላይ የመስታወት ፓነሎች። የግራፊክስ ማፍጠኛ ያስፈልጋል።"
-
-msgctxt "wizard.url.style.aurora.label"
-msgid "Aurora"
-msgstr "Aurora"
-
-msgctxt "wizard.url.style.minimal.description"
-msgid "Solid, quiet surfaces. Runs light on any computer."
-msgstr "ጠንካራና ጸጥ ያሉ ገጽታዎች። በማንኛውም ኮምፒውተር ላይ ቀላል ሆኖ ይሰራል።"
-
-msgctxt "wizard.url.style.minimal.label"
-msgid "Minimal"
-msgstr "ቀላል"
-
-msgctxt "wizard.url.style.modeDescription"
-msgid "Both styles come in light and dark."
-msgstr "ሁለቱም ዘይቤዎች በብርሃን እና በጨለማ ይገኛሉ።"
-
-msgctxt "wizard.url.style.modeLabel"
-msgid "Style"
-msgstr "ዘይቤ"
-
-msgctxt "wizard.url.style.panelDescription"
-msgid "How Creelbox looks. Switch between light and dark in the footer."
-msgstr "Creelbox እንዴት እንደሚታይ። በግርጌው ውስጥ በብርሃን እና በጨለማ መካከል ይቀያይሩ።"
-
-msgctxt "wizard.url.style.panelTitle"
-msgid "Appearance"
-msgstr "ገጽታ"
-
-msgctxt "wizard.url.style.unavailableNotice"
-msgid "{{style}} needs graphics acceleration, which isn't available right now, so Creelbox is showing {{fallback}}."
-msgstr "{{style}} የግራፊክስ ማፍጠኛ ያስፈልገዋል፣ እሱ ግን አሁን አይገኝም። ስለዚህ Creelbox {{fallback}}ን እያሳየ ነው።"
 
 msgctxt "wizard.url.tabs.profiles"
 msgid "Profiles"

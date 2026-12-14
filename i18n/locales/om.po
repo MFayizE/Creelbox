@@ -11,21 +11,37 @@ msgctxt "about.button"
 msgid "About"
 msgstr "Waa'ee"
 
+msgctxt "about.forkNotice"
+msgid "Built on a GPLv3 project by Antonio Orionus. Independent of it, and not endorsed by its author."
+msgstr "Piroojektii GPLv3 Antonio Orionus hojjeterratti ijaarame. Isarraa bilisa, abbaanis hin deeggaru."
+
 msgctxt "about.githubLink"
 msgid "GitHub"
 msgstr "GitHub"
 
+msgctxt "about.headlineSubtitle"
+msgid "Downloader with a browser built in"
+msgstr "Buufataa biraawzara keessaa qabu"
+
 msgctxt "about.licenseLine"
-msgid "GPLv3 · by Antonio Orionus"
-msgstr "GPLv3 · Antonio Orionus tiin hojjetame"
+msgid "GPLv3 · by Mohamed Fayis Elayodath"
+msgstr "GPLv3 · Mohamed Fayis Elayodath tiin hojjetame"
+
+msgctxt "about.meta"
+msgid "Version {{version}} • Free & Open Source • Windows, macOS & Linux"
+msgstr "Vershinii {{version}} • Bilisa & Madda Banaa • Windows, macOS & Linux"
 
 msgctxt "about.openTitle"
 msgid "About Creelbox"
 msgstr "Waa'ee Creelbox"
 
+msgctxt "about.reportIssue"
+msgid "Report an issue"
+msgstr "Rakkoo gabaasi"
+
 msgctxt "about.tagline"
-msgid "Fast, friendly downloader for YouTube and 2000+ other sites."
-msgstr "YouTube fi marsariitota 2000+ biroo irraa buusuuf meeshaa ariifataa fi salphaa."
+msgid "Paste a link, or browse to it. YouTube and 2000+ other sites."
+msgstr "Liinkii maxxansi, yookaan itti daawwadhu. YouTube fi marsariitiiwwan 2000+ biroo."
 
 msgctxt "about.thirdPartyNotices"
 msgid "View third-party notices"
@@ -70,14 +86,6 @@ msgstr "Galmee"
 msgctxt "app.saveDiagnostics"
 msgid "Save diagnostics file"
 msgstr "Faayilii qorannoo olkaa'i"
-
-msgctxt "app.saveDiagnosticsDescription"
-msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
-msgstr "Galmee fi odeeffannoo appii faayilii tokko keessatti kuusaa Downloads keessatti walitti qaba, GitHub issue irratti maxxansuuf qophaa'aa. Maqaan kuusaa fayyadamaa kee ni haqama; liinkiiwwan fi mata-dureewwan viidiyoo ni hafu."
-
-msgctxt "app.styleHint"
-msgid "New: choose Aurora or Minimal here"
-msgstr "Haaraa: As irratti Aurora yookaan Salphaa filadhu"
 
 msgctxt "app.theme"
 msgid "Theme"
@@ -177,38 +185,6 @@ msgctxt "dialogs.rendererCrashed.reload"
 msgid "Reload"
 msgstr "Fe'adhu"
 
-msgctxt "donate.copied"
-msgid "Copied!"
-msgstr "Garagalfame!"
-
-msgctxt "donate.copyAddress"
-msgid "Copy address"
-msgstr "Teessoo waraabi"
-
-msgctxt "donate.description"
-msgid "Creelbox is free and open-source, with no ads or paid tier. Donations are optional and buy no influence over the roadmap."
-msgstr "Creelbox bilisaa fi eeyyama banaa (open-source) dha; beeksisni yookaan karoorri kaffaltiis hin qabu. Arjiin fedhii irratti hundaa'a; karoora misoomaa irrattis dhiibbaa hin qabu."
-
-msgctxt "donate.footerLabel"
-msgid "Donate"
-msgstr "Arjii"
-
-msgctxt "donate.footerTooltip"
-msgid "Support Creelbox"
-msgstr "Creelbox deeggaraa"
-
-msgctxt "donate.qrAlt"
-msgid "{{coin}} donation address QR code"
-msgstr "Koodii QR teessoo arjii {{coin}}"
-
-msgctxt "donate.title"
-msgid "Support Creelbox"
-msgstr "Creelbox deeggaraa"
-
-msgctxt "donate.warning"
-msgid "Crypto payments are irreversible. Send only on the network shown, and compare the whole address."
-msgstr "Kaffaltiin kiriptoo deebi'uu hin danda'u. Neetworkii agarsiifame qofa irratti ergi, teessoo guutuu wal bira qabii ilaali."
-
 msgctxt "errors.noSubtitlesIn"
 msgid "This video has no subtitles in {{languages}}."
 msgstr "Viidiyoon kun afaanota {{languages}} keessatti axxiinnota hin qabu."
@@ -244,6 +220,10 @@ msgstr "Saayitiin gaaffilee walqunnamtii kana irraa dhufan dhorkaa jira. Booda i
 msgctxt "errors.ytdlp.loginRequired"
 msgid "This video needs a signed-in account."
 msgstr "Viidiyoon kun akkaawuntii seene barbaada."
+
+msgctxt "errors.ytdlp.mediaUrlRefused"
+msgid "The site refused the media link after reading the page, which usually means the link expired or the extractor is out of date. Retry to fetch a fresh one; if it keeps failing, update yt-dlp in Settings."
+msgstr "Saayitiin fuula dubbisee booda liinkii miidiyaa dide, kunis yeroo baay'ee liinkichi yeroon darbuu yookaan baastuun moofa'uu jechuu dha. Haaraa fiduuf irra deebi'ii yaali; yoo kufuu itti fufe, Qindaa'inoota keessatti yt-dlp haaromsi."
 
 msgctxt "errors.ytdlp.missingDependency"
 msgid "Creelbox could not find FFmpeg or FFprobe. Run setup again or set an FFmpeg location, then retry the download."
@@ -313,6 +293,50 @@ msgctxt "explore.error.retry"
 msgid "Retry"
 msgstr "Irra deebi'i"
 
+msgctxt "explore.home.body"
+msgid "Browse ad-free inside Creelbox. Right-click any video, playlist or Short to pull it with your active profile."
+msgstr "Creelbox keessatti beeksisa malee daawwadhu. Piroofaayilii kee hojiirra jiruun buusuuf viidiyoo, tarree taphachiisaa yookaan Short kamiyyuu irratti right-click godhi."
+
+msgctxt "explore.home.dial.archive"
+msgid "Films, concerts and talks"
+msgstr "Fiilmota, koonsartootaa fi haasaawwan"
+
+msgctxt "explore.home.dial.bandcamp"
+msgid "Full albums and FLAC"
+msgstr "Albamoota guutuu fi FLAC"
+
+msgctxt "explore.home.dial.dailymotion"
+msgid "HD broadcast streams"
+msgstr "Istiriimota tamsaasa HD"
+
+msgctxt "explore.home.dial.reddit"
+msgid "Video with its audio merged"
+msgstr "Viidiyoo sagalee isaa waliin makame"
+
+msgctxt "explore.home.dial.soundcloud"
+msgid "Sets, mixes and lossless"
+msgstr "Seetii, miksii fi qulqullina hin hir'anne"
+
+msgctxt "explore.home.dial.twitch"
+msgid "Past broadcasts and clips"
+msgstr "Tamsaasa darbanii fi kiliippota"
+
+msgctxt "explore.home.dial.vimeo"
+msgid "4K ProRes and cinema"
+msgstr "4K ProRes fi siinimaa"
+
+msgctxt "explore.home.dial.youtube"
+msgid "Videos, Shorts and mixes"
+msgstr "Viidiyoowwan, Shorts fi miksiiwwan"
+
+msgctxt "explore.home.titleAccent"
+msgid "2,000+ supported sites"
+msgstr "Marsariitiiwwan deeggaraman 2,000+"
+
+msgctxt "explore.home.titleLead"
+msgid "Explore"
+msgstr "Daawwannaa"
+
 msgctxt "explore.linkCallout.body"
 msgid "Right-click any video, playlist or channel link on the page to download it with your active profile, pick another profile, or open the step-by-step flow."
 msgstr "Fuula irratti liinkii viidiyoo, tarree taphachiisaa ykn channel kamiyyuu irratti right-click godhiitii Profaayilii hojiirra jiruun buufadhu, profaayilii biraa filadhu, ykn Buufata walnaqqee bani."
@@ -344,6 +368,10 @@ msgstr "Viidiyoowwan olkaa'aman duubaan buusi"
 msgctxt "explore.linkMenu.background.watchLater"
 msgid "Download Watch later in the background"
 msgstr "“Booda ilaali” duubaan buusi"
+
+msgctxt "explore.linkMenu.chooseFromList"
+msgid "Choose what to download…"
+msgstr "Waan buufattu filadhu…"
 
 msgctxt "explore.linkMenu.copyLink"
 msgid "Copy link"
@@ -437,10 +465,6 @@ msgctxt "explore.nudge.useExplore"
 msgid "Use Explore sign-in"
 msgstr "Seensa Daawwannaa fayyadami"
 
-msgctxt "explore.settings.description"
-msgid "Browse YouTube or any other site inside Creelbox, and sign in for videos that need an account."
-msgstr "YouTube ykn marsariitii biraa Creelbox keessatti ilaali, viidiyoo akkaawuntii barbaadaniif seeni."
-
 msgctxt "explore.settings.idleUnload"
 msgid "Free memory while away"
 msgstr "Yeroo hin jirretti yaadannoo bilisa godhi"
@@ -485,13 +509,87 @@ msgctxt "explore.settings.signOutDescription"
 msgid "Clears your sign-ins and browsing data in Explore, on every site."
 msgstr "Seensa fi daataa browser Daawwannaa keessaa marsariitii hundaaf qulqulleessa."
 
-msgctxt "explore.settings.title"
-msgid "Explore"
-msgstr "Daawwannaa"
+msgctxt "explore.sniffer.activeProfile"
+msgid "Active profile"
+msgstr "Piroofaayilii hojiirra jiru"
+
+#. Plural form "one" for om: used for counts like 1.
+msgctxt "explore.sniffer.detected_one"
+msgid "{{count}} detected"
+msgstr "{{count}} argame"
+
+#. Plural form "other" for om: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.sniffer.detected_other"
+msgid "{{count}} detected"
+msgstr "{{count}} argaman"
+
+msgctxt "explore.sniffer.empty"
+msgid "Nothing playable found on this page."
+msgstr "Fuula kana irratti wanti taphatu homtuu hin argamne."
+
+msgctxt "explore.sniffer.failed"
+msgid "Could not read this page."
+msgstr "Fuula kana dubbisuun hin danda'amne."
+
+#. Plural form "one" for om: used for counts like 1.
+msgctxt "explore.sniffer.found_one"
+msgid "{{count}} playable stream on this page"
+msgstr "Istiriimiin taphatu {{count}} fuula kana irra jira"
+
+#. Plural form "other" for om: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.sniffer.found_other"
+msgid "{{count}} playable streams on this page"
+msgstr "Istiriimoonni taphatan {{count}} fuula kana irra jiru"
+
+msgctxt "explore.sniffer.open"
+msgid "Streams on this page"
+msgstr "Istiriimota fuula kana irraa"
+
+msgctxt "explore.sniffer.pickSome"
+msgid "Pick a stream above"
+msgstr "Istiriimii armaan olii tokko filadhu"
+
+msgctxt "explore.sniffer.pullOne"
+msgid "Download {{title}}"
+msgstr "{{title}} buusi"
+
+#. Plural form "one" for om: used for counts like 1.
+msgctxt "explore.sniffer.pullSelected_one"
+msgid "Download {{count}} selected"
+msgstr "Filatame {{count}} buusi"
+
+#. Plural form "other" for om: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.sniffer.pullSelected_other"
+msgid "Download {{count}} selected"
+msgstr "Filataman {{count}} buusi"
+
+msgctxt "explore.sniffer.reading"
+msgid "Reading the page…"
+msgstr "Fuula dubbisaa jira…"
+
+msgctxt "explore.sniffer.title"
+msgid "Detected on page"
+msgstr "Fuula irratti argame"
 
 msgctxt "explore.tabLabel"
 msgid "Explore"
 msgstr "Daawwannaa"
+
+msgctxt "explore.tabs.aria"
+msgid "Open pages"
+msgstr "Fuulota banaman"
+
+msgctxt "explore.tabs.close"
+msgid "Close this page"
+msgstr "Fuula kana cufii"
+
+msgctxt "explore.tabs.open"
+msgid "New page"
+msgstr "Fuula haaraa"
+
+msgctxt "explore.tabs.untitled"
+msgid "New page"
+msgstr "Fuula haaraa"
 
 msgctxt "explore.toolbar.adBlock.accountNote"
 msgid "YouTube may push back on ad blockers for signed-in accounts."
@@ -500,6 +598,16 @@ msgstr "YouTube akkaawuntiiwwan seenan irratti dhorkaa beeksisaa mormuu danda'a.
 msgctxt "explore.toolbar.adBlock.aria"
 msgid "Ad blocker"
 msgstr "Dhorkaa beeksisaa"
+
+#. Plural form "one" for om: used for counts like 1.
+msgctxt "explore.toolbar.adBlock.blocked_one"
+msgid "{{count}} request blocked on this page"
+msgstr "Gaaffiin {{count}} fuula kana irratti dhorkame"
+
+#. Plural form "other" for om: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.toolbar.adBlock.blocked_other"
+msgid "{{count}} requests blocked on this page"
+msgstr "Gaaffiiwwan {{count}} fuula kana irratti dhorkaman"
 
 msgctxt "explore.toolbar.adBlock.off"
 msgid "Ad blocker: off — click to turn on"
@@ -529,6 +637,14 @@ msgctxt "explore.toolbar.aria"
 msgid "Explore browser controls"
 msgstr "To'annoo browser Daawwannaa"
 
+msgctxt "explore.toolbar.autoDownload.aria"
+msgid "Auto-download copied links"
+msgstr "Liinkiiwwan waraabaman ofumaan buusi"
+
+msgctxt "explore.toolbar.autoDownload.hint"
+msgid "Auto-download copied links with {{profileName}}"
+msgstr "Liinkiiwwan waraabaman {{profileName}} waliin ofumaan buusi"
+
 msgctxt "explore.toolbar.back"
 msgid "Back"
 msgstr "Duubatti"
@@ -545,6 +661,14 @@ msgctxt "explore.toolbar.downloadWithProfile"
 msgid "Download · {{profileName}}"
 msgstr "Buusi · {{profileName}}"
 
+msgctxt "explore.toolbar.focus"
+msgid "Cinema focus"
+msgstr "Xiyyeeffannoo siinimaa"
+
+msgctxt "explore.toolbar.focusExit"
+msgid "Leave cinema focus"
+msgstr "Xiyyeeffannoo siinimaa keessaa ba'i"
+
 msgctxt "explore.toolbar.forward"
 msgid "Forward"
 msgstr "Fuuldura"
@@ -558,12 +682,16 @@ msgid "Open a video, playlist, or channel to download it"
 msgstr "Buufachuuf viidiyoo, tarree taphachiisaa ykn channel bani"
 
 msgctxt "explore.toolbar.home"
-msgid "YouTube home"
-msgstr "Mana YouTube"
+msgid "Explore home"
+msgstr "Mana Daawwannaa"
 
 msgctxt "explore.toolbar.interactiveHint"
 msgid "Interactive Download: choose format, subtitles and more…"
 msgstr "Buufata walnaqqee: formaata, barruu jalaa fi kkf filadhu…"
+
+msgctxt "explore.toolbar.mute"
+msgid "Mute this page"
+msgstr "Sagalee fuula kanaa cufii"
 
 msgctxt "explore.toolbar.refusedHint"
 msgid "Explore can't open that address."
@@ -572,6 +700,18 @@ msgstr "Daawwannaan teessoo sana banuu hin danda'u."
 msgctxt "explore.toolbar.reload"
 msgid "Reload"
 msgstr "Fe'adhu"
+
+msgctxt "explore.toolbar.scheme.insecure"
+msgid "Not encrypted"
+msgstr "Hin icciteeffamne"
+
+msgctxt "explore.toolbar.scheme.none"
+msgid "No page loaded"
+msgstr "Fuulli hin fe'amne"
+
+msgctxt "explore.toolbar.scheme.secure"
+msgid "Encrypted connection"
+msgstr "Walqunnamtii icciteeffame"
 
 msgctxt "explore.toolbar.searchTooLong"
 msgid "That search is too long."
@@ -584,6 +724,10 @@ msgstr "Viidiyoo kana"
 msgctxt "explore.toolbar.thisVideoHint"
 msgid "Download just this video with {{profileName}}"
 msgstr "Viidiyoo kana qofa {{profileName}} wajjin buusi"
+
+msgctxt "explore.toolbar.unmute"
+msgid "Unmute this page"
+msgstr "Sagalee fuula kanaa bani"
 
 msgctxt "explore.toolbar.zoom.hint"
 msgid "Page zoom: {{percent}}%"
@@ -790,6 +934,10 @@ msgstr "Galeen kun sirna keetiif baay'ee gadi fagoo dha. Buufannaan ammas kufuu 
 msgctxt "notifications.filenameTemplateCannotFit"
 msgid "This video's name can't fit every part of your template, so the default name was used."
 msgstr "Maqaan viidiyoo kanaa kutaa fakkeenya keetii hunda keessa hin galu, kanaaf maqaan durtii fayyadameera."
+
+msgctxt "notifications.folderPickerFailed"
+msgid "Could not open the folder picker."
+msgstr "Filannoo galeen banuun hin danda'amne."
 
 msgctxt "notifications.folderSelectFailed"
 msgid "Could not open the folder picker."
@@ -1093,6 +1241,10 @@ msgctxt "playlistPresets.videoFormatDesc.mp4"
 msgid "Prefer H.264 video + AAC audio in MP4 when possible"
 msgstr "H.264 + AAC filatama, konteenera MP4 · carraa gaarii"
 
+msgctxt "queue.addUrl"
+msgid "Add URL"
+msgstr "URL dabali"
+
 msgctxt "queue.artifact.companion"
 msgid "Companion"
 msgstr "Faayilii dabalataa"
@@ -1136,8 +1288,8 @@ msgid "Remove each download from the list a few seconds after it finishes. Files
 msgstr "Buufanni tokkoon tokkoon isaa erga xumuramee sekondii muraasa booda tarree irraa ni haqama. Faayiloonni galmee keessan keessa ni hafu."
 
 msgctxt "queue.autoRemoveCompleted.label"
-msgid "Auto-clear done"
-msgstr "Xumurametti ofumaan qulqulleessi"
+msgid "Auto-clear"
+msgstr "Ofumaan qulqulleessi"
 
 msgctxt "queue.cancelAllTitle"
 msgid "Cancel all active and pending downloads"
@@ -1239,6 +1391,10 @@ msgctxt "queue.empty"
 msgid "Queued downloads will appear here"
 msgstr "Buusawwan tarreeffaman asitti ni mulʼatu"
 
+msgctxt "queue.emptyDescription"
+msgid "Downloads you start from the URL box, from Explore, or with the global hotkey land here."
+msgstr "Buufannoowwan saanduqa URL irraa, Daawwannaa irraa, yookaan furtuu addunyaatiin jalqabdu asitti dhufu."
+
 msgctxt "queue.filterAll"
 msgid "All"
 msgstr "Hundaa"
@@ -1247,13 +1403,177 @@ msgctxt "queue.filtersLabel"
 msgid "Queue status filters"
 msgstr "Calleeffamtoota haala tarree"
 
+msgctxt "queue.find.allSites"
+msgid "All sites"
+msgstr "Saayitiiwwan hunda"
+
+msgctxt "queue.find.clear"
+msgid "Clear"
+msgstr "Qulqulleessi"
+
+msgctxt "queue.find.media.all"
+msgid "All types"
+msgstr "Gosoota hunda"
+
+msgctxt "queue.find.media.audio"
+msgid "Audio only"
+msgstr "Sagalee qofa"
+
+msgctxt "queue.find.media.subtitles"
+msgid "Subtitles"
+msgstr "Axxiinni"
+
+msgctxt "queue.find.media.video"
+msgid "Video"
+msgstr "Viidiyoo"
+
+msgctxt "queue.find.mediaLabel"
+msgid "Filter by what it saves"
+msgstr "Waan inni kuusuun calali"
+
+msgctxt "queue.find.noMatches"
+msgid "No downloads match your filters"
+msgstr "Buufannaan calaltuu keetiin wal simu hin jiru"
+
+msgctxt "queue.find.noMatchesDescription"
+msgid "Try clearing the search or switching back to All."
+msgstr "Barbaacha qulqulleessuu yookaan gara Hundaatti deebisuu yaali."
+
+msgctxt "queue.find.placeholder"
+msgid "Search title, URL, format…"
+msgstr "Mata-duree, URL, foormaatii barbaadi…"
+
+msgctxt "queue.find.reset"
+msgid "Reset filters"
+msgstr "Calaltuu deebisi"
+
+msgctxt "queue.find.siteLabel"
+msgid "Filter by site"
+msgstr "Saayitiin calali"
+
 msgctxt "queue.globalActionsLabel"
 msgid "All items"
 msgstr "Wantoota hunda"
 
-msgctxt "queue.header"
-msgid "Downloads"
-msgstr "Buufata"
+msgctxt "queue.inspector.added"
+msgid "Added"
+msgstr "Dabalame"
+
+msgctxt "queue.inspector.copied"
+msgid "Copied"
+msgstr "Waraabame"
+
+msgctxt "queue.inspector.copyLink"
+msgid "Copy link"
+msgstr "Liinkii waraabi"
+
+msgctxt "queue.inspector.copyLogs"
+msgid "Copy diagnostic log"
+msgstr "Galmee qorannoo waraabi"
+
+msgctxt "queue.inspector.details"
+msgid "Details"
+msgstr "Bal'ina"
+
+msgctxt "queue.inspector.emptyDescription"
+msgid "Pick a row to see where it came from, what it is saving and which files it made."
+msgstr "Eessaa akka dhufe, maal akka kuusaa jiruu fi faayiloota kam akka uume ilaaluuf sarara tokko filadhu."
+
+msgctxt "queue.inspector.emptyTitle"
+msgid "Nothing selected"
+msgstr "Homtuu hin filatamne"
+
+msgctxt "queue.inspector.errorTitle"
+msgid "Couldn't complete transfer"
+msgstr "Daddabarsuu xumuruu hin dandeenye"
+
+msgctxt "queue.inspector.files"
+msgid "Files ({{count}})"
+msgstr "Faayiloota ({{count}})"
+
+msgctxt "queue.inspector.finished"
+msgid "Finished"
+msgstr "Xumurame"
+
+msgctxt "queue.inspector.format"
+msgid "Format"
+msgstr "Foormaatii"
+
+msgctxt "queue.inspector.inspectLogs"
+msgid "Inspect logs"
+msgstr "Galmee qoradhu"
+
+msgctxt "queue.inspector.label"
+msgid "Download details"
+msgstr "Bal'ina buufataa"
+
+msgctxt "queue.inspector.logs"
+msgid "Logs"
+msgstr "Galmeewwan"
+
+msgctxt "queue.inspector.missing"
+msgid "Missing"
+msgstr "Hin jiru"
+
+msgctxt "queue.inspector.noFiles"
+msgid "No files yet."
+msgstr "Ammaaf faayiliin hin jiru."
+
+msgctxt "queue.inspector.noLogs"
+msgid "Nothing yet. A log covers the run you are in; it is not kept across restarts."
+msgstr "Ammaaf homtuu hin jiru. Galmeen adeemsa amma keessa jirtu qofa haguuga; yeroo cufamee banamu hin turu."
+
+msgctxt "queue.inspector.notSet"
+msgid "Not set"
+msgstr "Hin qindaa'ine"
+
+msgctxt "queue.inspector.off"
+msgid "Off"
+msgstr "Dhaabbi"
+
+msgctxt "queue.inspector.openFolder"
+msgid "Open"
+msgstr "Bani"
+
+msgctxt "queue.inspector.progress"
+msgid "Progress"
+msgstr "Adeemsa"
+
+msgctxt "queue.inspector.remove"
+msgid "Remove"
+msgstr "Balleessi"
+
+msgctxt "queue.inspector.retryNow"
+msgid "Retry Now"
+msgstr "Amma irra deebi'i"
+
+msgctxt "queue.inspector.savingTo"
+msgid "Saving to"
+msgstr "Kuusi gara"
+
+msgctxt "queue.inspector.source"
+msgid "Source"
+msgstr "Madda"
+
+msgctxt "queue.inspector.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "queue.inspector.state"
+msgid "State"
+msgstr "Haala"
+
+msgctxt "queue.inspector.subtitles"
+msgid "Subtitles"
+msgstr "Axxiinni"
+
+msgctxt "queue.inspector.unknown"
+msgid "Unknown"
+msgstr "Hin beekamne"
+
+msgctxt "queue.inspectorToggle"
+msgid "Show or hide the details panel"
+msgstr "Paanaalii bal'inaa agarsiisi yookaan dhoksi"
 
 msgctxt "queue.item.audioKept"
 msgid "Sound not removed"
@@ -1275,6 +1595,10 @@ msgctxt "queue.item.openDestinationFolder"
 msgid "Open destination folder"
 msgstr "Galmee itti galu bani"
 
+msgctxt "queue.item.openDestinationFolderShort"
+msgid "Reveal"
+msgstr "Mul'isi"
+
 msgctxt "queue.item.pause"
 msgid "Pause"
 msgstr "Dhaabi"
@@ -1286,6 +1610,10 @@ msgstr "Kan eegaa jiran qofa"
 msgctxt "queue.item.pullNow"
 msgid "Pull now — skip the queue"
 msgstr "Amma buusi — tarree darbii"
+
+msgctxt "queue.item.pullNowShort"
+msgid "Prioritize"
+msgstr "Dursi"
 
 msgctxt "queue.item.qualityLimited"
 msgid "Limited to {{height}}p"
@@ -1367,6 +1695,10 @@ msgctxt "queue.item.waitingHint"
 msgid "{{site}} is rate-limiting this connection. Creelbox fetches this link's details after {{time}}, so the limit can clear."
 msgstr "{{site}} walqunnamtii kana daangessaa jira. Creelbox ibsa hidhaa kanaa {{time}} booda fidda, akka daangaan bu'u."
 
+msgctxt "queue.item.waitingHintDownload"
+msgid "{{site}} is rate-limiting this connection. Creelbox starts no download from {{site}} before {{time}}, so the limit can clear."
+msgstr "{{site}} walqunnamtii kana daangessaa jira. Creelbox daangaan akka ka'uuf {{time}} dura {{site}} irraa buufata hin jalqabu."
+
 msgctxt "queue.listOffer.dismiss"
 msgid "Dismiss"
 msgstr "Dhiisi"
@@ -1423,6 +1755,10 @@ msgctxt "queue.listOffer.hint"
 msgid "Adds the list as its own row. This video is left out."
 msgstr "Tarree sana sarara mataa isaatti dabala. Viidiyoon kun hafa."
 
+msgctxt "queue.pauseAll"
+msgid "Pause All"
+msgstr "Hunda dhaabi"
+
 msgctxt "queue.pauseAllTitle"
 msgid "Pause every active download and stop new ones from starting"
 msgstr "Daawniloodoonni hunda qabsoo jiran gidduu dhabi"
@@ -1430,6 +1766,38 @@ msgstr "Daawniloodoonni hunda qabsoo jiran gidduu dhabi"
 msgctxt "queue.pausedBanner"
 msgid "The queue is paused — waiting items won't start until you resume it"
 msgstr "Tarreen dhaabbate — kan eeggaa tarreen itti hin fufin akka hin jalqabin dhaaba"
+
+msgctxt "queue.quickAdd.cancel"
+msgid "Cancel"
+msgstr "Haqi"
+
+msgctxt "queue.quickAdd.confirm"
+msgid "Add to queue"
+msgstr "Tarreetti dabali"
+
+msgctxt "queue.quickAdd.description"
+msgid "Downloads it with the profile in force. The URL screen is where a download is set up in full."
+msgstr "Piroofaayilii hojiirra jiruun buusa. Iskiriiniin URL bakka buufanni guutuutti itti qindaa'u dha."
+
+msgctxt "queue.quickAdd.placeholder"
+msgid "https://www.youtube.com/watch?v=…"
+msgstr "https://www.youtube.com/watch?v=…"
+
+msgctxt "queue.quickAdd.profileLabel"
+msgid "Downloads with"
+msgstr "Kanaan buusa"
+
+msgctxt "queue.quickAdd.title"
+msgid "Add a link to the queue"
+msgstr "Liinkii gara tarreetti dabali"
+
+msgctxt "queue.quickAdd.urlLabel"
+msgid "Link"
+msgstr "Liinkii"
+
+msgctxt "queue.resumeAll"
+msgid "Resume All"
+msgstr "Hunda itti fufi"
 
 msgctxt "queue.resumeAllTitle"
 msgid "Resume paused downloads and let the queue keep going"
@@ -1439,17 +1807,105 @@ msgctxt "queue.resumeQueueAction"
 msgid "Resume queue"
 msgstr "Tarreen itti fufi"
 
-msgctxt "queue.selectedActionsLabel"
-msgid "Selected items"
-msgstr "Wantoota filataman"
+#. Plural form "one" for om: used for counts like 1.
+msgctxt "queue.retryFailed_one"
+msgid "Retry Failed ({{count}})"
+msgstr "Kan kufe irra deebi'i ({{count}})"
 
-msgctxt "queue.selectionSummary"
-msgid "{{selected}} selected · {{total}} total"
-msgstr "{{selected}} filatame · waliigala {{total}}"
+#. Plural form "other" for om: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "queue.retryFailed_other"
+msgid "Retry Failed ({{count}})"
+msgstr "Kan kufan irra deebi'i ({{count}})"
+
+msgctxt "queue.select.all"
+msgid "Select every download shown"
+msgstr "Buufata agarsiifame hunda filadhu"
+
+msgctxt "queue.select.clear"
+msgid "Clear"
+msgstr "Qulqulleessi"
+
+#. Plural form "one" for om: used for counts like 1.
+msgctxt "queue.select.count_one"
+msgid "{{count}} selected"
+msgstr "{{count}} filatame"
+
+#. Plural form "other" for om: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "queue.select.count_other"
+msgid "{{count}} selected"
+msgstr "{{count}} filataman"
+
+msgctxt "queue.select.row"
+msgid "Select {{title}}"
+msgstr "{{title}} filadhu"
+
+msgctxt "queue.sort.addedDesc"
+msgid "Newest first"
+msgstr "Haaraa jalqaba"
+
+msgctxt "queue.sort.label"
+msgid "Sort the queue"
+msgstr "Tarree tartiibessi"
+
+msgctxt "queue.sort.progressDesc"
+msgid "Progress"
+msgstr "Adeemsa"
+
+msgctxt "queue.sort.sizeDesc"
+msgid "Largest size"
+msgstr "Hamma guddaa"
+
+msgctxt "queue.sort.statusAsc"
+msgid "Status"
+msgstr "Haala"
+
+msgctxt "queue.sort.titleAsc"
+msgid "Title A–Z"
+msgstr "Mata-duree A–Z"
+
+msgctxt "queue.statusGroup.active"
+msgid "Active"
+msgstr "Hojii irra"
+
+msgctxt "queue.statusGroup.all"
+msgid "All"
+msgstr "Hundaa"
+
+msgctxt "queue.statusGroup.done"
+msgid "Completed"
+msgstr "Xumurame"
+
+msgctxt "queue.statusGroup.error"
+msgid "Error"
+msgstr "Dogoggora"
+
+msgctxt "queue.statusGroup.paused"
+msgid "Paused"
+msgstr "Dhaabbate"
+
+msgctxt "queue.statusStrip.build"
+msgid "Creelbox {{version}}"
+msgstr "Creelbox {{version}}"
+
+msgctxt "queue.statusStrip.profile"
+msgid "Profile: {{name}}"
+msgstr "Piroofaayilii: {{name}}"
+
+msgctxt "queue.statusStrip.switchProfile"
+msgid "Change the profile in force: {{name}}"
+msgstr "Piroofaayilii hojiirra jiru jijjiiri: {{name}}"
+
+msgctxt "queue.summaryBar"
+msgid "{{active}} active • {{paused}} paused • {{done}} completed • {{error}} errors"
+msgstr "{{active}} hojii irra • {{paused}} dhaabbate • {{done}} xumurame • dogoggora {{error}}"
 
 msgctxt "queue.tabLabel"
 msgid "Downloads"
 msgstr "Buufata"
+
+msgctxt "queue.table.actions"
+msgid "Actions"
+msgstr "Gochaalee"
 
 msgctxt "queue.table.added"
 msgid "Added"
@@ -1543,6 +1999,28 @@ msgctxt "queue.tabTip"
 msgid "Downloads live in the Downloads tab now — open it anytime to track progress."
 msgstr "Buusawwan amma caancala Buufata keessa jiru — adeemsa hordofuuf yeroo barbaaddetti bani."
 
+#. Plural form "one" for om: used for counts like 1.
+msgctxt "queue.totalCount_one"
+msgid "{{count}} total"
+msgstr "Waliigala {{count}}"
+
+#. Plural form "other" for om: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "queue.totalCount_other"
+msgid "{{count}} total"
+msgstr "Waliigala {{count}}"
+
+msgctxt "queue.view.cards"
+msgid "Show as cards"
+msgstr "Akka kaardiitti agarsiisi"
+
+msgctxt "queue.view.label"
+msgid "How downloads are shown"
+msgstr "Akkaataa buufanni itti agarsiifamu"
+
+msgctxt "queue.view.table"
+msgid "Show as a table"
+msgstr "Akka gabateetti agarsiisi"
+
 msgctxt "releaseNotes.continue"
 msgid "Continue"
 msgstr "Itti fufi"
@@ -1614,6 +2092,14 @@ msgstr "Walquunnamtii interneetii kee mirkaneessi, ergasii irra deebi'ii yaali."
 msgctxt "repair.causes.downloadFailed.title"
 msgid "Couldn't download what Creelbox needs"
 msgstr "Waan Creelbox barbaadu buusuu hin dandeenye"
+
+msgctxt "repair.causes.downloadStalled.body"
+msgid "Your connection to the download server is too slow or keeps dropping. Try again."
+msgstr "Walqunnamtiin kee gara sarvara buufataa baay'ee suuta yookaan irra deddeebi'ee cita. Irra deebi'ii yaali."
+
+msgctxt "repair.causes.downloadStalled.title"
+msgid "The download stopped moving"
+msgstr "Buufannaan socho'uu dhaabeera"
 
 msgctxt "repair.causes.extractFailed.body"
 msgid "Try again to download it fresh."
@@ -1722,10 +2208,6 @@ msgstr "Qindaa'inni dhaabbateera"
 msgctxt "repair.title"
 msgid "Setup needs your help"
 msgstr "Qindaa'inni gargaarsa kee gaafata"
-
-msgctxt "selectionOrder.editorTitle"
-msgid "How this profile picks"
-msgstr "Piroofaayiliin kun akkamitti filata"
 
 msgctxt "selectionOrder.rank.aacFileType.label"
 msgid "AAC audio"
@@ -1918,6 +2400,316 @@ msgstr "Maaliif kana?"
 msgctxt "selectionOrder.whyTitle"
 msgid "Why the profile picked this"
 msgstr "Piroofaayiliin maaliif kana filate"
+
+msgctxt "settings.appearance.aboutDesc"
+msgid "Version and licence, sharing, and telling us what is wrong."
+msgstr "Vershinii fi hayyama, qooduu, fi waan dogoggoraa nutti himuu."
+
+msgctxt "settings.appearance.language"
+msgid "Language"
+msgstr "Afaan"
+
+msgctxt "settings.appearance.languageDesc"
+msgid "Creelbox speaks fifty."
+msgstr "Creelbox afaanota shantama dubbata."
+
+msgctxt "settings.appearance.theme"
+msgid "Theme"
+msgstr "Tiimii"
+
+msgctxt "settings.appearance.themeCycleSub"
+msgid "The rail button cycles the same setting"
+msgstr "Qabduun daandii cinaa qindaa'ina wal fakkaataa naanneessa"
+
+msgctxt "settings.appearance.themeDarkSub"
+msgid "Creelbox dark ink"
+msgstr "Qalama gurraacha Creelbox"
+
+msgctxt "settings.appearance.themeDesc"
+msgid "Follow the system, or pick light or dark. The rail button cycles the same setting."
+msgstr "Sirna hordofi, yookaan ifaa yookaan gurraacha filadhu. Qabduun daandii cinaa qindaa'ina wal fakkaataa naanneessa."
+
+msgctxt "settings.appearance.themeLightSub"
+msgid "Clean mint & white"
+msgstr "Miintii fi adii qulqulluu"
+
+msgctxt "settings.appearance.themeSystemSub"
+msgid "Follow OS appearance"
+msgstr "Mul'ata OS hordofi"
+
+msgctxt "settings.appearance.zoom"
+msgid "Interface size"
+msgstr "Hamma fuulaa"
+
+msgctxt "settings.appearance.zoomDesc"
+msgid "Scales every screen."
+msgstr "Iskiriinii hunda madaala."
+
+msgctxt "settings.autoSaved"
+msgid "Auto-saved"
+msgstr "Ofumaan olkaa'ame"
+
+msgctxt "settings.behavior.reportsFootnote"
+msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
+msgstr "Galmeewwan kee fi bal'ina appii faayilii tokko keessatti kuusaa Downloads keessa kaa'a, GitHub issue irratti maxxansuuf qophaa'aa. Maqaan kuusaa fayyadamaa kee ni haqama; liinkiiwwanii fi mata-dureewwan viidiyoo ni hafu."
+
+msgctxt "settings.files.resetDefault"
+msgid "Reset default"
+msgstr "Durtii deebisi"
+
+msgctxt "settings.groups.about"
+msgid "About Creelbox"
+msgstr "Waa'ee Creelbox"
+
+msgctxt "settings.groups.appearance"
+msgid "Appearance"
+msgstr "Mul'ata"
+
+msgctxt "settings.groups.atOnce"
+msgid "At the same time"
+msgstr "Yeroo tokkotti"
+
+msgctxt "settings.groups.connection"
+msgid "Connection"
+msgstr "Walqunnamtii"
+
+msgctxt "settings.groups.cookies"
+msgid "Cookies"
+msgstr "Cookies"
+
+msgctxt "settings.groups.explore"
+msgid "Explore"
+msgstr "Daawwannaa"
+
+msgctxt "settings.groups.failures"
+msgid "When something goes wrong"
+msgstr "Yeroo wanti tokko dogoggoraa ta'u"
+
+msgctxt "settings.groups.files"
+msgid "Names and folders"
+msgstr "Maqaawwanii fi galmeewwan"
+
+msgctxt "settings.groups.media"
+msgid "Media preferences"
+msgstr "Filannoowwan miidiyaa"
+
+msgctxt "settings.groups.pacing"
+msgid "Pacing"
+msgstr "Turtii"
+
+msgctxt "settings.groups.playlists"
+msgid "Playlists"
+msgstr "Tarreewwan taphachiisaa"
+
+msgctxt "settings.groups.shortcut"
+msgid "Shortcut"
+msgstr "Furtuu gabaabaa"
+
+msgctxt "settings.groups.speed"
+msgid "Speed"
+msgstr "Saffisa"
+
+msgctxt "settings.groups.whileRunning"
+msgid "While it runs"
+msgstr "Yeroo hojjetu"
+
+msgctxt "settings.nav.about"
+msgid "About"
+msgstr "Waa'ee"
+
+msgctxt "settings.nav.appearance"
+msgid "Appearance"
+msgstr "Mul'ata"
+
+msgctxt "settings.nav.behavior"
+msgid "Behaviour"
+msgstr "Amala"
+
+msgctxt "settings.nav.cookies"
+msgid "Cookies"
+msgstr "Cookies"
+
+msgctxt "settings.nav.downloads"
+msgid "Downloads"
+msgstr "Buufata"
+
+msgctxt "settings.nav.explore"
+msgid "Explore"
+msgstr "Daawwannaa"
+
+msgctxt "settings.nav.files"
+msgid "Files and folders"
+msgstr "Faayilootaa fi galmeewwan"
+
+msgctxt "settings.nav.heading"
+msgid "Settings"
+msgstr "Qindaa'inoota"
+
+msgctxt "settings.nav.label"
+msgid "Settings sections"
+msgstr "Kutaawwan qindaa'inaa"
+
+msgctxt "settings.nav.network"
+msgid "Network"
+msgstr "Neetworkii"
+
+msgctxt "settings.nav.playlists"
+msgid "Playlists"
+msgstr "Tarreewwan taphachiisaa"
+
+msgctxt "settings.nav.profiles"
+msgid "Profiles"
+msgstr "Piroofaayiloota"
+
+msgctxt "settings.navGroup.browser"
+msgid "Browser & Auth"
+msgstr "Biraawzara & Mirkaneessa"
+
+msgctxt "settings.navGroup.engine"
+msgid "Engine & Network"
+msgstr "Injinii & Neetworkii"
+
+msgctxt "settings.navGroup.general"
+msgid "General"
+msgstr "Waliigalaa"
+
+msgctxt "settings.navGroup.system"
+msgid "System"
+msgstr "Sirna"
+
+msgctxt "settings.navPill.all"
+msgid "All"
+msgstr "Hundaa"
+
+msgctxt "settings.navPill.hidden"
+msgid "Hidden"
+msgstr "Dhokate"
+
+msgctxt "settings.navPill.off"
+msgid "Off"
+msgstr "Dhaabbi"
+
+msgctxt "settings.network.pacingValuesSub"
+msgid "Values are in seconds"
+msgstr "Gatiiwwan sekondiidhaan"
+
+msgctxt "settings.savedFlash"
+msgid "Saved ✓"
+msgstr "Olkaa'ame ✓"
+
+msgctxt "settings.search.clear"
+msgid "Clear"
+msgstr "Qulqulleessi"
+
+msgctxt "settings.search.empty"
+msgid "Nothing in settings matches “{{query}}”."
+msgstr "Qindaa'inoota keessatti wanti “{{query}}” wajjin wal simu hin jiru."
+
+msgctxt "settings.search.placeholder"
+msgid "Search settings… (Ctrl+F)"
+msgstr "Qindaa'inoota barbaadi… (Ctrl+F)"
+
+#. Plural form "one" for om: used for counts like 1.
+msgctxt "settings.search.resultsCount_one"
+msgid "Matched {{count}} section — edit directly below."
+msgstr "Kutaan {{count}} argame — kallattiin gaditti gulaali."
+
+#. Plural form "other" for om: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "settings.search.resultsCount_other"
+msgid "Matched {{count}} sections — edit directly below."
+msgstr "Kutaawwan {{count}} argaman — kallattiin gaditti gulaali."
+
+msgctxt "settings.search.resultsHeading"
+msgid "Search results for “{{query}}”"
+msgstr "Bu'aa barbaacha “{{query}}”"
+
+msgctxt "settings.sections.about.lede"
+msgid "What this is, and how to tell us something about it."
+msgstr "Kun maal akka ta'e, fi waa'ee isaa akkamitti nutti himuu akka dandeessu."
+
+msgctxt "settings.sections.about.title"
+msgid "About"
+msgstr "Waa'ee"
+
+msgctxt "settings.sections.appearance.lede"
+msgid "How the window looks and what language it speaks."
+msgstr "Foddaan akkamitti akka mul'atuu fi afaan kam akka dubbatu."
+
+msgctxt "settings.sections.appearance.title"
+msgid "Appearance"
+msgstr "Mul'ata"
+
+msgctxt "settings.sections.behavior.lede"
+msgid "What the app does while it runs, and what it leaves behind."
+msgstr "Appiin yeroo hojjetu maal akka godhu, fi maal akka dhiisu."
+
+msgctxt "settings.sections.behavior.title"
+msgid "Behaviour"
+msgstr "Amala"
+
+msgctxt "settings.sections.cookies.lede"
+msgid "How Creelbox proves to a site that you are signed in."
+msgstr "Creelbox akka ati seentee jirtu saayitiitti akkamitti akka mirkaneessu."
+
+msgctxt "settings.sections.cookies.title"
+msgid "Cookies"
+msgstr "Cookies"
+
+msgctxt "settings.sections.downloads.lede"
+msgid "How many things run at once, and what happens when one fails."
+msgstr "Yeroo tokkotti meeqa akka hojjetan, fi yeroo tokko kufu maal akka ta'u."
+
+msgctxt "settings.sections.downloads.title"
+msgid "Downloads"
+msgstr "Buufata"
+
+msgctxt "settings.sections.explore.lede"
+msgid "The browser built into Creelbox, and the sign-in it keeps."
+msgstr "Biraawzara Creelbox keessatti ijaarame, fi seensa inni eegu."
+
+msgctxt "settings.sections.explore.title"
+msgid "Explore"
+msgstr "Daawwannaa"
+
+msgctxt "settings.sections.files.lede"
+msgid "What a finished download is called and where it lands."
+msgstr "Buufanni xumurame maal akka jedhamuu fi eessa akka bu'u."
+
+msgctxt "settings.sections.files.title"
+msgid "Files and folders"
+msgstr "Faayilootaa fi galmeewwan"
+
+msgctxt "settings.sections.network.lede"
+msgid "How requests leave this machine, and how fast they go out."
+msgstr "Gaaffiiwwan meeshaa kana irraa akkamitti akka bahan, fi hammam saffisaan akka deeman."
+
+msgctxt "settings.sections.network.title"
+msgid "Network"
+msgstr "Neetworkii"
+
+msgctxt "settings.sections.playlists.lede"
+msgid "How much of a long list Creelbox looks at before you choose."
+msgstr "Creelbox osoo ati hin filatin dura tarree dheeraa keessaa hammam akka ilaalu."
+
+msgctxt "settings.sections.playlists.title"
+msgid "Playlists"
+msgstr "Tarreewwan taphachiisaa"
+
+msgctxt "settings.sections.profiles.lede"
+msgid "Which track and which picture Creelbox reaches for first."
+msgstr "Creelbox jalqaba tirakii fi suuraa kamitti akka hiixatu."
+
+msgctxt "settings.sections.profiles.title"
+msgid "Profiles"
+msgstr "Piroofaayiloota"
+
+msgctxt "settings.stepper.decrease"
+msgid "Fewer: {{label}}"
+msgstr "Xiqqeessi: {{label}}"
+
+msgctxt "settings.stepper.increase"
+msgid "More: {{label}}"
+msgstr "Dabali: {{label}}"
 
 msgctxt "share.copied"
 msgid "Copied!"
@@ -2121,6 +2913,10 @@ msgctxt "status.retryingTransfer"
 msgid "Connection stalled, retrying ({{attempt}}/{{total}})…"
 msgstr "Walqunnamtiin dhaabate, irra deebi'anii yaalaa jira ({{attempt}}/{{total}})…"
 
+msgctxt "status.retryingWithoutSignIn"
+msgid "Trying again without your Explore sign-in…"
+msgstr "Seensa Daawwannaa kee malee irra deebi'ee yaalaa jira…"
+
 msgctxt "status.signingInWithExplore"
 msgid "Signing in with your Explore account…"
 msgstr "Herrega Daawwannaa keetiin seenaa jira…"
@@ -2219,6 +3015,22 @@ msgctxt "tray.tooltip"
 msgid "Creelbox"
 msgstr "Creelbox"
 
+msgctxt "update.availablePill"
+msgid "v{{version}} ready"
+msgstr "v{{version}} qophii dha"
+
+msgctxt "update.checkFailed"
+msgid "Could not check for updates"
+msgstr "Haaromsa sakatta'uun hin danda'amne"
+
+msgctxt "update.checkForUpdates"
+msgid "Check for updates"
+msgstr "Haaromsa sakatta'i"
+
+msgctxt "update.checking"
+msgid "Checking…"
+msgstr "Sakatta'aa jira…"
+
 msgctxt "update.copied"
 msgid "Copied command to clipboard"
 msgstr "Ajajni kliipboorditti koopii ta'e"
@@ -2242,6 +3054,10 @@ msgstr "DMG buusi ↗"
 msgctxt "update.downloading"
 msgid "Downloading…"
 msgstr "Buufamaa jira…"
+
+msgctxt "update.downloadingPercent"
+msgid "Downloading {{percent}}%"
+msgstr "Buufamaa jira {{percent}}%"
 
 msgctxt "update.install"
 msgid "Install & Restart"
@@ -2283,6 +3099,10 @@ msgctxt "update.upgrading"
 msgid "Upgrading…"
 msgstr "Haaromsaa jira…"
 
+msgctxt "update.upToDate"
+msgid "Up to date"
+msgstr "Haaraa dha"
+
 #. Plural form "one" for om: used for counts like 1.
 msgctxt "videoCard.chapters_one"
 msgid "{{count}} chapter"
@@ -2298,12 +3118,12 @@ msgid "Loading…"
 msgstr "Fe'amaa jira…"
 
 msgctxt "videoCodec.auto"
-msgid "Auto"
-msgstr "Ofumaa"
+msgid "Auto (AV1 first)"
+msgstr "Ofumaa (AV1 jalqaba)"
 
 msgctxt "videoCodec.description"
-msgid "Which codec to take first among streams of the same height. Auto keeps yt-dlp's own order, which favours AV1, the smallest; H.264 plays on older TVs and phones."
-msgstr "Koodeekiin kam sirna dheerina wal fakkaatu keessaa jalqaba fudhatamu. Ofumaan tartiiba yt-dlp mataa isaa eegaa, kan AV1 isa xiqqaa dursu; H.264 TV fi bilbila durii irratti ni taphata."
+msgid "Which codec to take first among streams of the same height. Auto keeps Creelbox's order: AV1 first, the smallest files, then VP9; H.264 plays on older TVs and phones."
+msgstr "Koodeekiin kam istiriimota dheerina wal fakkaatu qaban keessaa jalqaba fudhatama. Ofumaan tartiiba Creelbox eega: AV1 jalqaba, faayiloota xixiqqaa, itti aansee VP9; H.264 TV fi bilbiloota durii irratti ni taphata."
 
 msgctxt "videoCodec.h264"
 msgid "H.264 first"
@@ -2321,43 +3141,99 @@ msgctxt "videoCodec.vp9"
 msgid "VP9 first"
 msgstr "VP9 jalqaba"
 
-msgctxt "wizard.bulk.acceptedCount"
-msgid "Ready"
-msgstr "Qophaa’e"
+msgctxt "wizard.blueprint.batchFootnote"
+msgid "Each video resolves your chosen tier independently"
+msgstr "Viidiyoon hundi sadarkaa ati filatte kophaatti murteessa"
 
-msgctxt "wizard.bulk.description"
-msgid "Paste video, playlist, channel, search, or audio URLs. Creelbox will clean duplicates before queueing."
-msgstr "URL viidiyoo, playlist, channel, barbaacha, yookaan audio maxxansi. Creelbox tarree dura irra deddeebi'oota ni qulqulleessa."
+msgctxt "wizard.blueprint.collagePill"
+msgid "{{selected}} / {{total}} videos"
+msgstr "Viidiyoowwan {{selected}} / {{total}}"
 
-msgctxt "wizard.bulk.emptyPreview"
-msgid "Paste one or more URLs to preview the batch."
-msgstr "Garee ilaaluu dura URL tokko yookaan isaa ol maxxansi."
+msgctxt "wizard.blueprint.downloadNow"
+msgid "Download Now"
+msgstr "Amma buusi"
 
-msgctxt "wizard.bulk.ignoredCount"
-msgid "Ignored"
-msgstr "Tuffatame"
+msgctxt "wizard.blueprint.items"
+msgid "Items"
+msgstr "Wantoota"
 
-msgctxt "wizard.bulk.needsAtLeastOne"
-msgid "Add at least one supported URL to continue."
-msgstr "Itti fufuuf URL deeggaraman yoo xiqqaate tokko dabali."
+msgctxt "wizard.blueprint.itemsCount"
+msgid "{{selected}} of {{total}} videos"
+msgstr "Viidiyoowwan {{total}} keessaa {{selected}}"
 
-msgctxt "wizard.bulk.reject.duplicate"
-msgid "Duplicate"
-msgstr "Irra-deebi"
+msgctxt "wizard.blueprint.loadedCount"
+msgid "Playlist ({{count}} loaded)"
+msgstr "Tarree taphachiisaa ({{count}} fe'ame)"
 
-msgctxt "wizard.bulk.textareaLabel"
-msgid "URL list"
-msgstr "Tarree URL"
+msgctxt "wizard.blueprint.mixedProfiles"
+msgid "Mixed profiles ({{count}})"
+msgstr "Piroofaayiloota makaa ({{count}})"
 
-msgctxt "wizard.bulk.textareaPlaceholder"
-msgid ""
-"https://example.com/video-1\n"
-"https://example.com/video-2\n"
-"https://example.com/video-3"
-msgstr ""
-"https://video.example/one\n"
-"https://video.example/two\n"
-"https://video.example/three"
+msgctxt "wizard.blueprint.none"
+msgid "None"
+msgstr "Homaa"
+
+msgctxt "wizard.blueprint.noneSelected"
+msgid "None selected"
+msgstr "Homtuu hin filatamne"
+
+msgctxt "wizard.blueprint.off"
+msgid "Off"
+msgstr "Dhaabbi"
+
+msgctxt "wizard.blueprint.perItem"
+msgid "Per item"
+msgstr "Tokkoon tokkoon wantaaf"
+
+msgctxt "wizard.blueprint.perProfileFolders"
+msgid "Each profile's folder"
+msgstr "Galmee piroofaayilii tokkoon tokkoo"
+
+msgctxt "wizard.blueprint.pillWithSize"
+msgid "Blueprint · {{size}}"
+msgstr "Karoora · {{size}}"
+
+msgctxt "wizard.blueprint.probedReady"
+msgid "Probed & ready"
+msgstr "Sakatta'amee qophii dha"
+
+#. Plural form "one" for om: used for counts like 1.
+msgctxt "wizard.blueprint.queueNowCount_one"
+msgid "Queue {{count}} Item Now"
+msgstr "Wanta {{count}} amma tarree galchi"
+
+#. Plural form "other" for om: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.blueprint.queueNowCount_other"
+msgid "Queue {{count}} Items Now"
+msgstr "Wantoota {{count}} amma tarree galchi"
+
+msgctxt "wizard.blueprint.sbChapters"
+msgid "Chapters"
+msgstr "Boqonnaalee"
+
+msgctxt "wizard.blueprint.sbRemove"
+msgid "Remove"
+msgstr "Haqi"
+
+msgctxt "wizard.blueprint.sbWithCount"
+msgid "{{mode}} ({{count}})"
+msgstr "{{mode}} ({{count}})"
+
+msgctxt "wizard.blueprint.singleFootnote"
+msgid "Uses your chosen format and save options"
+msgstr "Filannoo foormaatii fi kuusaa ati filatte fayyadama"
+
+msgctxt "wizard.blueprint.singleItem"
+msgid "1 video"
+msgstr "Viidiyoo 1"
+
+msgctxt "wizard.blueprint.singleTag"
+msgid "Single"
+msgstr "Tokkicha"
+
+msgctxt "wizard.blueprint.trigger"
+msgid "Blueprint"
+msgstr "Karoora"
 
 msgctxt "wizard.bulk.title"
 msgid "Bulk URLs"
@@ -2437,10 +3313,6 @@ msgctxt "wizard.confirm.labelVideo"
 msgid "Video"
 msgstr "Viidiyoo"
 
-msgctxt "wizard.confirm.landIn"
-msgid "Your file will land in"
-msgstr "Faayilin kee bakka kanatti bu'a"
-
 #. Plural form "one" for om: used for counts like 1.
 msgctxt "wizard.confirm.landInMultiProfile_one"
 msgid "It'll land in the destination below"
@@ -2469,13 +3341,15 @@ msgctxt "wizard.confirm.profileBreakdownHeading"
 msgid "Profiles in this batch"
 msgstr "Piroofaayiloota kuma kana keessatti"
 
-msgctxt "wizard.confirm.pullIt"
-msgid "Pull it! ↓"
-msgstr "Buusi! ↓"
+#. Plural form "one" for om: used for counts like 1.
+msgctxt "wizard.confirm.queueCountButton_one"
+msgid "Queue {{count}} Item"
+msgstr "Wanta {{count}} tarree galchi"
 
-msgctxt "wizard.confirm.pullItTooltip"
-msgid "Skips the queue — starts now, runs alongside other active downloads"
-msgstr "Immediately jalqaba — daawniloodoonni biroo waliin hojjeta"
+#. Plural form "other" for om: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.confirm.queueCountButton_other"
+msgid "Queue {{count}} Items"
+msgstr "Wantoota {{count}} tarree galchi"
 
 msgctxt "wizard.confirm.readyHeadline"
 msgid "Ready to pull it in!"
@@ -2533,6 +3407,10 @@ msgctxt "wizard.folder.pictures"
 msgid "Pictures"
 msgstr "Suuraalee"
 
+msgctxt "wizard.folder.subfolder.hint"
+msgid "Keeps playlists and batches cleanly organized"
+msgstr "Tarreewwan taphachiisaa fi gareewwan qulqullinaan qindeessee eega"
+
 msgctxt "wizard.folder.subfolder.invalid"
 msgid "Folder name has invalid characters"
 msgstr "Maqaan foldarii mallattoolee sirrii hin qabu"
@@ -2548,6 +3426,14 @@ msgstr "Saab-foldarii keessatti kuusi"
 msgctxt "wizard.folder.videos"
 msgid "Movies"
 msgstr "Filimii"
+
+msgctxt "wizard.footer.skipToSave"
+msgid "Skip to Save & Queue"
+msgstr "Gara Kuusaa & Tarreessuutti darbi"
+
+msgctxt "wizard.footer.stepProgress"
+msgid "Step {{current}} of {{total}}"
+msgstr "Tarkaanfii {{current}} kan {{total}} keessaa"
 
 msgctxt "wizard.formats.audio"
 msgid "Audio"
@@ -2598,6 +3484,14 @@ msgstr "YouTube qorannoo kana daangeessee jira"
 msgctxt "wizard.formats.botWall.retryCta"
 msgid "Retry"
 msgstr "Irra deebi'i"
+
+msgctxt "wizard.formats.codecFilter.all"
+msgid "All"
+msgstr "Hundaa"
+
+msgctxt "wizard.formats.codecFilter.label"
+msgid "Show one codec"
+msgstr "Koodeekii tokko agarsiisi"
 
 msgctxt "wizard.formats.convert.bitrate"
 msgid "Bitrate"
@@ -3035,25 +3929,53 @@ msgctxt "wizard.formats.savesAs.reset"
 msgid "WebM can't hold {{codec}}, so the file type went back to Auto."
 msgstr "WebM {{codec}} qabachuu waan hin dandeenyeef, gosti faayilii gara Ofumaatti deebi'eera."
 
-msgctxt "wizard.formats.savesAs.value"
-msgid "Saves as .{{ext}}"
-msgstr "Akka .{{ext}} tti kuufama"
-
 msgctxt "wizard.formats.sizeUnknown"
 msgid "Size unknown"
 msgstr "Bal'inni hin beekamne"
 
-msgctxt "wizard.formats.skipToConfirm"
-msgid "Skip to confirm"
-msgstr "Mirkaneessaatti ce'i"
-
-msgctxt "wizard.formats.skipToConfirmTooltip"
-msgid "Uses your saved preferences for all remaining steps. To change a setting, continue step by step instead — your choice will be saved for next time."
-msgstr "Filannoowwan kee kan olkaawaman tarkaanfiiwwan hafan hundaaf fayyadama. Qindaa'ina jijjiiruf, tarkaanfii tarkaanfiin itti fufii — filannoon kee yeroo itti aanuuf olkaawama."
-
 msgctxt "wizard.formats.sniffing"
 msgid "Sniffing out the best formats for you…"
 msgstr "Foormaatii caalmaa si barbaachisu barbaaduun jira…"
+
+msgctxt "wizard.formats.table.bitrate"
+msgid "Bitrate"
+msgstr "Bitrate"
+
+msgctxt "wizard.formats.table.choose"
+msgid "Choose a stream"
+msgstr "Istiriimii filadhu"
+
+msgctxt "wizard.formats.table.codec"
+msgid "Codec"
+msgstr "Koodeekii"
+
+msgctxt "wizard.formats.table.details"
+msgid "Details"
+msgstr "Bal'ina"
+
+msgctxt "wizard.formats.table.fps"
+msgid "FPS"
+msgstr "FPS"
+
+msgctxt "wizard.formats.table.notes"
+msgid "Notes"
+msgstr "Yaadannoo"
+
+msgctxt "wizard.formats.table.quality"
+msgid "Quality"
+msgstr "Qulqullina"
+
+msgctxt "wizard.formats.table.range"
+msgid "Range"
+msgstr "Daangaa"
+
+msgctxt "wizard.formats.table.resolution"
+msgid "Resolution"
+msgstr "Ifa bal'ina"
+
+msgctxt "wizard.formats.table.size"
+msgid "Size"
+msgstr "Hamma"
 
 msgctxt "wizard.formats.total"
 msgid "Total"
@@ -3066,6 +3988,14 @@ msgstr "Viidiyoo"
 msgctxt "wizard.formats.withAudio"
 msgid "with audio"
 msgstr "sagalee wajjin"
+
+msgctxt "wizard.header.backToExplore"
+msgid "Explore"
+msgstr "Daawwannaa"
+
+msgctxt "wizard.header.backToUrlDeck"
+msgid "URL Deck"
+msgstr "Dirree URL"
 
 msgctxt "wizard.listPrompt.backgroundHint"
 msgid "With {{profileName}}. If it has more than {{count}} videos, Downloads asks how many."
@@ -3182,6 +4112,14 @@ msgstr "Viidiyoo ati bante qofa qindeessi. Tarreen hin fe'amne."
 msgctxt "wizard.listPrompt.withProfile"
 msgid "With {{profileName}}"
 msgstr "{{profileName}} wajjin"
+
+msgctxt "wizard.options.outputTitle"
+msgid "Output & Metadata Options"
+msgstr "Filannoowwan Bahaa & Metadata"
+
+msgctxt "wizard.options.sponsorBlockTitle"
+msgid "SponsorBlock Filtering"
+msgstr "Calaluu SponsorBlock"
 
 msgctxt "wizard.output.embedChapters.description"
 msgid "Chapter markers navigable in any modern player."
@@ -3431,6 +4369,14 @@ msgctxt "wizard.playlist.headingGeneric"
 msgid "Videos to download"
 msgstr "Viidiyoowwan buufachuuf"
 
+msgctxt "wizard.playlist.inlineBatchDefault"
+msgid "Batch default"
+msgstr "Durtii garee"
+
+msgctxt "wizard.playlist.inlineProfilesToggle"
+msgid "Inline per-item profiles"
+msgstr "Piroofaayiloota tokkoon tokkoon wantaa keessoo"
+
 #. Plural form "one" for om: used for counts like 1.
 msgctxt "wizard.playlist.itemCount_one"
 msgid "{{count}} video"
@@ -3440,26 +4386,6 @@ msgstr "{{count}} viidiyoo"
 msgctxt "wizard.playlist.itemCount_other"
 msgid "{{count}} videos"
 msgstr "{{count}} viidiyoowwan"
-
-#. Plural form "one" for om: used for counts like 1.
-msgctxt "wizard.playlist.itemCountAudio_one"
-msgid "{{count}} track"
-msgstr "{{count}} weellaa"
-
-#. Plural form "other" for om: used for counts like 0, 2, 3, 4, 5, 6.
-msgctxt "wizard.playlist.itemCountAudio_other"
-msgid "{{count}} tracks"
-msgstr "{{count}} weellaalee"
-
-#. Plural form "one" for om: used for counts like 1.
-msgctxt "wizard.playlist.itemCountBulk_one"
-msgid "{{count}} URL"
-msgstr "{{count}} URL"
-
-#. Plural form "other" for om: used for counts like 0, 2, 3, 4, 5, 6.
-msgctxt "wizard.playlist.itemCountBulk_other"
-msgid "{{count}} URLs"
-msgstr "{{count}} URL"
 
 msgctxt "wizard.playlist.loadingItems"
 msgid "Fetching playlist…"
@@ -3533,6 +4459,10 @@ msgctxt "wizard.playlist.rangeApply"
 msgid "Apply range"
 msgstr "Daangaa hojiirra oolchi"
 
+msgctxt "wizard.playlist.rangeApplyShort"
+msgid "Apply"
+msgstr "Hojiirra oolchi"
+
 msgctxt "wizard.playlist.rangeFrom"
 msgid "From"
 msgstr "Irraa"
@@ -3565,19 +4495,33 @@ msgctxt "wizard.playlist.restore"
 msgid "Restore"
 msgstr "Deebi'si"
 
+msgctxt "wizard.playlist.rowSelectionTip"
+msgid "Tip: Click any row to toggle selection"
+msgstr "Gorsa: Filannoo jijjiiruuf sarara kamiyyuu cuqaasi"
+
+msgctxt "wizard.playlist.searchClear"
+msgid "Clear search"
+msgstr "Barbaacha qulqulleessi"
+
+msgctxt "wizard.playlist.searchEmptyDesc"
+msgid "Try another keyword or clear the filter to show all loaded items."
+msgstr "Wantoota fe'aman hunda agarsiisuuf jecha biraa yaali yookaan calaltuu qulqulleessi."
+
+msgctxt "wizard.playlist.searchEmptyTitle"
+msgid "No matching items"
+msgstr "Wanti wal simu hin jiru"
+
+msgctxt "wizard.playlist.searchPlaceholder"
+msgid "Filter playlist tracks by song, artist, or URL…"
+msgstr "Tiraakii tarree taphachiisaa weelluu, artii yookaan URLn calali…"
+
 msgctxt "wizard.playlist.selectAll"
 msgid "Select all"
 msgstr "Hunda filadhu"
 
-#. Plural form "one" for om: used for counts like 1.
-msgctxt "wizard.playlist.selectedCount_one"
-msgid "{{count}} selected"
-msgstr "{{count}} filatame"
-
-#. Plural form "other" for om: used for counts like 0, 2, 3, 4, 5, 6.
-msgctxt "wizard.playlist.selectedCount_other"
-msgid "{{count}} selected"
-msgstr "{{count}} filataman"
+msgctxt "wizard.playlist.selectedTotalTag"
+msgid "{{selected}} of {{total}} selected"
+msgstr "{{total}} keessaa {{selected}} filatame"
 
 msgctxt "wizard.playlist.selectNone"
 msgid "Select none"
@@ -3586,6 +4530,10 @@ msgstr "Tokkollee hin filin"
 msgctxt "wizard.playlist.sortApi"
 msgid "Playlist order"
 msgstr "Tartiiba tarree"
+
+msgctxt "wizard.playlist.sortDurationAsc"
+msgid "Shortest"
+msgstr "Gabaabaa"
 
 msgctxt "wizard.playlist.sortFetchingDates"
 msgid "Fetching upload dates…"
@@ -3652,6 +4600,10 @@ msgstr "{{count}} wanta"
 msgctxt "wizard.playlistPresets.itemCount_other"
 msgid "{{count}} items"
 msgstr "{{count}} wantota"
+
+msgctxt "wizard.playlistPresets.selectedCount"
+msgid "{{count}} selected"
+msgstr "{{count}} filatame"
 
 msgctxt "wizard.playlistPresets.subhead"
 msgid "Each video resolves the chosen tier independently — heterogeneous playlists work without surprises."
@@ -3720,10 +4672,6 @@ msgstr "Waliigalaa jijjiiri"
 msgctxt "wizard.profileEditor.action.chooseFolder"
 msgid "Choose destination folder"
 msgstr "Galee ga'umsaa filadhu"
-
-msgctxt "wizard.profileEditor.action.chooseIcon"
-msgid "Choose profile icon"
-msgstr "Mallattoo piroofaayilii filadhu"
 
 msgctxt "wizard.profileEditor.action.removeLanguage"
 msgid "Remove {{code}}"
@@ -3853,6 +4801,10 @@ msgctxt "wizard.profileEditor.dialogTitle"
 msgid "Download Profile"
 msgstr "Piroofaayilii buufataa"
 
+msgctxt "wizard.profileEditor.dialogTitleNamed"
+msgid "Edit profile — {{profileName}}"
+msgstr "Piroofaayilii gulaali — {{profileName}}"
+
 msgctxt "wizard.profileEditor.error.changeGlobalDestination"
 msgid "Could not change global destination."
 msgstr "Ga'umsa waliigalaa jijjiiruun hin danda'amne."
@@ -3889,10 +4841,6 @@ msgctxt "wizard.profileEditor.field.languages"
 msgid "Languages"
 msgstr "Afaanota"
 
-msgctxt "wizard.profileEditor.field.name"
-msgid "Profile name"
-msgstr "Maqaa piroofaayilii"
-
 msgctxt "wizard.profileEditor.field.nameAndIcon"
 msgid "Profile name and icon"
 msgstr "Maqaa fi mallattoo piroofaayilii"
@@ -3904,6 +4852,14 @@ msgstr "Sagalee dhalootaa"
 msgctxt "wizard.profileEditor.field.overridePath"
 msgid "Profile override path"
 msgstr "Daandii bakka bu'iinsa piroofaayilii"
+
+msgctxt "wizard.profileEditor.field.pinToUrl"
+msgid "Pin to URL quick profiles"
+msgstr "Gara piroofaayiloota ariifataa URLtti qabsiisi"
+
+msgctxt "wizard.profileEditor.field.pinToUrlHint"
+msgid "Show in the 1-click switch bar on the URL screen (max {{count}})"
+msgstr "Iskiriinii URL irratti baarii jijjiirraa cuqaasa-1 keessatti agarsiisi (ol'aanaa {{count}})"
 
 msgctxt "wizard.profileEditor.field.quality"
 msgid "Quality"
@@ -3953,6 +4909,10 @@ msgctxt "wizard.profileEditor.goal.smartTv.tag"
 msgid "MP4 · H.264"
 msgstr "MP4 · H.264"
 
+msgctxt "wizard.profileEditor.howProfilePicks"
+msgid "How this profile picks"
+msgstr "Piroofaayiliin kun akkamitti akka filatu"
+
 msgctxt "wizard.profileEditor.icon.archive"
 msgid "Archive"
 msgstr "Kuusaa"
@@ -3992,6 +4952,10 @@ msgstr "Poodkaastii"
 msgctxt "wizard.profileEditor.icon.video"
 msgid "Video"
 msgstr "Viidiyoo"
+
+msgctxt "wizard.profileEditor.iconSelected"
+msgid "Icon: {{label}}"
+msgstr "Mallattoo: {{label}}"
 
 msgctxt "wizard.profileEditor.mediaMode.audioOnly.description"
 msgid "Music or podcasts"
@@ -4041,14 +5005,6 @@ msgctxt "wizard.profileEditor.note.subtitlesOnly"
 msgid "This profile queues subtitle files only. Video, audio, SponsorBlock, and media conversion are skipped."
 msgstr "Piroofaayiliin kun faayilii ergaa gadii qofa tarree keessa kaa'a. Viidiyoon, sagaleen, SponsorBlock fi jijjiirraan miidiyaa ni darbatamu."
 
-msgctxt "wizard.profileEditor.panel.advanced.description"
-msgid "Profiles inherit the global destination unless you set a profile override."
-msgstr "Bakka bu'iinsa piroofaayilii yoo hin qindeessine, piroofaayiliin ga'umsa waliigalaa dhaala."
-
-msgctxt "wizard.profileEditor.panel.advanced.title"
-msgid "Advanced options"
-msgstr "Filannoo olaanaa"
-
 msgctxt "wizard.profileEditor.panel.downloadType.description"
 msgid "Choose the primary way you want to download."
 msgstr "Karaa ijoo ittiin buufachuu barbaaddu filadhu."
@@ -4056,6 +5012,14 @@ msgstr "Karaa ijoo ittiin buufachuu barbaaddu filadhu."
 msgctxt "wizard.profileEditor.panel.downloadType.title"
 msgid "Download type"
 msgstr "Gosa buufataa"
+
+msgctxt "wizard.profileEditor.panel.extras.description"
+msgid "The extra files this profile writes, and the parts it skips."
+msgstr "Faayiloota dabalataa piroofaayiliin kun barreessuu fi kutaalee inni darbu."
+
+msgctxt "wizard.profileEditor.panel.extras.title"
+msgid "Extras"
+msgstr "Dabalataalee"
 
 msgctxt "wizard.profileEditor.panel.identity.description"
 msgid "Name and icon shown in Quick Download, Bulk URLs, and profile lists."
@@ -4078,6 +5042,14 @@ msgstr "{{count}} dandeessifame"
 msgctxt "wizard.profileEditor.panel.output.title"
 msgid "Output options"
 msgstr "Filannoo bahaa"
+
+msgctxt "wizard.profileEditor.panel.saving.description"
+msgid "Where this profile saves, and the name each file takes."
+msgstr "Piroofaayiliin kun eessatti akka kuusuu fi maqaa faayiliin hundi fudhatu."
+
+msgctxt "wizard.profileEditor.panel.saving.title"
+msgid "Where it saves"
+msgstr "Bakka itti kuufamu"
 
 msgctxt "wizard.profileEditor.panel.sponsorBlock.title"
 msgid "SponsorBlock"
@@ -4131,6 +5103,34 @@ msgctxt "wizard.profileEditor.subtitleSource.manualOnly"
 msgid "Manual only"
 msgstr "Harkaan qofa"
 
+msgctxt "wizard.profileEditor.tabBadge.audio"
+msgid "Audio"
+msgstr "Sagalee"
+
+msgctxt "wizard.profileEditor.tabBadge.best"
+msgid "Best"
+msgstr "Caalu"
+
+msgctxt "wizard.profileEditor.tabBadge.subtitles"
+msgid "Subs"
+msgstr "Axxiinni"
+
+msgctxt "wizard.profileEditor.tabs.basics"
+msgid "Basics & Media"
+msgstr "Bu'uuraa & Miidiyaa"
+
+msgctxt "wizard.profileEditor.tabs.extras"
+msgid "Extras & SB"
+msgstr "Dabalataalee & SB"
+
+msgctxt "wizard.profileEditor.tabs.save"
+msgid "Where it saves"
+msgstr "Bakka itti kuufamu"
+
+msgctxt "wizard.profileEditor.tabs.subtitles"
+msgid "Subtitles"
+msgstr "Axxiinni"
+
 msgctxt "wizard.profileSwitchRow.helpAria"
 msgid "{{label}} help"
 msgstr "Gargaarsa {{label}}"
@@ -4158,14 +5158,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.areas.subtitles"
 msgid "subtitles"
 msgstr "axxiinni"
-
-msgctxt "wizard.review.callout.body"
-msgid "Subtitles, SponsorBlock, extras like the thumbnail, folder and file name used to be separate steps. Click a row to change it."
-msgstr "Axxiinni, SponsorBlock, dabalataaleen akka thumbnail, foldarii fi maqaan faayilii kanaan dura tarkaanfii addaa turan. Jijjiiruuf sarara tokko cuqaasi."
-
-msgctxt "wizard.review.callout.title"
-msgid "All the other settings are on this page now"
-msgstr "Qindaa'inni biroo hundi amma fuula kana irra jira"
 
 msgctxt "wizard.review.changed"
 msgid "Changed from {{profile}}: {{areas}}. Applies to this download only."
@@ -4214,10 +5206,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.rows.subtitles"
 msgid "Subtitles"
 msgstr "Axxiinni"
-
-msgctxt "wizard.review.rowsHeading"
-msgid "Everything else"
-msgstr "Kan hafe hunda"
 
 msgctxt "wizard.review.save.action"
 msgid "Save profile"
@@ -4355,9 +5343,17 @@ msgctxt "wizard.steps.folder"
 msgid "Save"
 msgstr "Kuusi"
 
+msgctxt "wizard.steps.formatAndQuality"
+msgid "Format & Quality"
+msgstr "Foormaatii & Qulqullina"
+
 msgctxt "wizard.steps.formats"
 msgid "Format"
 msgstr "Foormaatii"
+
+msgctxt "wizard.steps.options"
+msgid "SponsorBlock & Output"
+msgstr "SponsorBlock & Bahaa"
 
 msgctxt "wizard.steps.output"
 msgid "Output"
@@ -4383,6 +5379,10 @@ msgctxt "wizard.steps.review"
 msgid "Review"
 msgstr "Sakatta'i"
 
+msgctxt "wizard.steps.saveAndQueue"
+msgid "Save & Queue"
+msgstr "Kuusaa & Tarreessuu"
+
 msgctxt "wizard.steps.sponsorblock"
 msgid "SponsorBlock"
 msgstr "SponsorBlock"
@@ -4394,6 +5394,10 @@ msgstr "Axxiinni"
 msgctxt "wizard.steps.url"
 msgid "URL"
 msgstr "URL"
+
+msgctxt "wizard.stepsNav"
+msgid "Download steps"
+msgstr "Tarkaanfiiwwan buufataa"
 
 msgctxt "wizard.subtitles.autoAssNote"
 msgid "Auto-captions will be saved as SRT instead of ASS — for YouTube videos they're cleaned of rolling-cue duplication, which our ASS converter can't replicate yet."
@@ -4463,13 +5467,53 @@ msgctxt "wizard.subtitles.sectionManual"
 msgid "Manual"
 msgstr "Harkaan"
 
+msgctxt "wizard.summary.estimated"
+msgid "Estimated"
+msgstr "Tilmaamame"
+
+msgctxt "wizard.summary.extras"
+msgid "Extras"
+msgstr "Dabalataalee"
+
+msgctxt "wizard.summary.format"
+msgid "Format"
+msgstr "Foormaatii"
+
+msgctxt "wizard.summary.label"
+msgid "What this download will do"
+msgstr "Buufannaan kun maal akka godhu"
+
+msgctxt "wizard.summary.notSet"
+msgid "Not set"
+msgstr "Hin qindaa'ine"
+
+msgctxt "wizard.summary.savingTo"
+msgid "Saving to"
+msgstr "Kuusi gara"
+
+msgctxt "wizard.summary.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "wizard.summary.subtitles"
+msgid "Subtitles"
+msgstr "Axxiinni"
+
+msgctxt "wizard.summary.unknownSize"
+msgid "Not known"
+msgstr "Hin beekamne"
+
+msgctxt "wizard.summary.untitled"
+msgid "Not probed yet"
+msgstr "Ammaaf hin sakatta'amne"
+
 msgctxt "wizard.tabsNavAria"
 msgid "Download profile navigation"
 msgstr "Qajeelfama piroofaayilii buufataa"
 
-msgctxt "wizard.url.advanced"
-msgid "Advanced"
-msgstr "Ammayyaa"
+msgctxt "wizard.title"
+msgid "Interactive Download"
+msgstr "Buufata walnaqqee"
 
 msgctxt "wizard.url.autoRemoveCompleted.description"
 msgid "Takes a download off the Downloads list a few seconds after it finishes. The files stay in your folder; failed and cancelled downloads stay in the list."
@@ -4490,14 +5534,6 @@ msgstr "Buufata kufe irra deebi'ii yaali"
 msgctxt "wizard.url.autoRetry.unit"
 msgid "times"
 msgstr "yeroo"
-
-msgctxt "wizard.url.bulkButton"
-msgid "Bulk URLs"
-msgstr "URL hedduu"
-
-msgctxt "wizard.url.bulkTooltip"
-msgid "Add and queue multiple URLs."
-msgstr "URL hedduu dabaliitii tarree buusutti galchi."
 
 msgctxt "wizard.url.clearAria"
 msgid "Clear URL"
@@ -4523,10 +5559,6 @@ msgctxt "wizard.url.clipboard.readFailed"
 msgid "Couldn't read the clipboard — paste the link into the field instead"
 msgstr "Kliipboordii dubbisuu hin dandeenye — liinkii sana dirree keessatti maxxansi"
 
-msgctxt "wizard.url.clipboard.replacedLink"
-msgid "Replaced with copied link"
-msgstr "Liinki waraabbameen bakka buufame"
-
 msgctxt "wizard.url.clipboard.toggle"
 msgid "Watch clipboard"
 msgstr "Kliipboordii hordofi"
@@ -4534,10 +5566,6 @@ msgstr "Kliipboordii hordofi"
 msgctxt "wizard.url.clipboard.toggleDescription"
 msgid "Auto-fill the URL field when you copy a video link."
 msgstr "Liinkii YouTube koopii gootee booda dirree URL ofumaan guuti."
-
-msgctxt "wizard.url.clipboard.undo"
-msgid "Undo"
-msgstr "Deebisi"
 
 msgctxt "wizard.url.closeToTray.toggle"
 msgid "Hide to tray on close"
@@ -4603,10 +5631,6 @@ msgctxt "wizard.url.cookies.enabledButNoFile"
 msgid "Pick a file to use cookies"
 msgstr "Cookies fayyadamuuf faayilii filadhu"
 
-msgctxt "wizard.url.cookies.exploreDescription"
-msgid "Uses your Explore sign-in only when a download needs it."
-msgstr "Buufannoon yoo isa barbaadu qofa seensa Daawwannaa fayyadama."
-
 msgctxt "wizard.url.cookies.exploreDisabled"
 msgid "The Explore tab is off, so downloads don't use your Explore sign-in. Turn it on under Explore below."
 msgstr "Tab Daawwannaa cufameera, kanaaf buufannoon seensa Daawwannaa hin fayyadamu. Gadii Daawwannaa keessatti banii."
@@ -4635,6 +5659,22 @@ msgctxt "wizard.url.cookies.placeholder"
 msgid "No file selected"
 msgstr "Faayilii hin filanne"
 
+msgctxt "wizard.url.cookies.profileHelp"
+msgid "For a browser that isn't listed, like Floorp, Helium or Falkon, pick the one it's built on (Firefox or Chromium) and choose its profile folder. If you don't see the folder, type its path in the folder dialog."
+msgstr "Biraawzara hin tarreeffamneef, akka Floorp, Helium yookaan Falkon, kan inni irratti ijaarame (Firefox yookaan Chromium) filadhuutii galee piroofaayilii isaa filadhu. Yoo galee hin argine, saanduqa galee keessatti daandii isaa barreessi."
+
+msgctxt "wizard.url.cookies.profileHiddenLinux"
+msgid "Profile folders are hidden: press Ctrl+H in the folder dialog to show them."
+msgstr "Galmeewwan piroofaayilii dhokatoo dha: isaan agarsiisuuf saanduqa galee keessatti Ctrl+H dhiibi."
+
+msgctxt "wizard.url.cookies.profileLabel"
+msgid "Profile folder (optional)"
+msgstr "Galee piroofaayilii (dirqama miti)"
+
+msgctxt "wizard.url.cookies.profilePlaceholder"
+msgid "The browser's default profile"
+msgstr "Piroofaayilii durtii biraawzaraa"
+
 msgctxt "wizard.url.cookies.recommended"
 msgid "Recommended"
 msgstr "Kan gorfamu"
@@ -4642,6 +5682,14 @@ msgstr "Kan gorfamu"
 msgctxt "wizard.url.cookies.risk"
 msgid "Risk: a cookies.txt contains every logged-in session for that browser — keep it private."
 msgstr "Balaa: cookies.txt seensa browser sanaa hunda qaba — dhuunfaa ta'ee eegi."
+
+msgctxt "wizard.url.cookies.signInStoppedWorking"
+msgid "{{site}} stopped working with your sign-in"
+msgstr "{{site}} seensa keetiin hojjechuu dhaabe"
+
+msgctxt "wizard.url.cookies.signInStoppedWorkingDetail"
+msgid "Downloads from {{site}} now run signed out. Sign in to {{site}} again in <explore>Explore</explore>, and Creelbox will use it."
+msgstr "Buufannoon {{site}} irraa amma osoo hin seenin hojjeta. <explore>Daawwannaa</explore> keessatti {{site}} tti irra deebi'ii seeni, Creelboxis itti fayyadama."
 
 msgctxt "wizard.url.cookies.sourceBrowser"
 msgid "Browser"
@@ -4666,6 +5714,192 @@ msgstr "Dhaabbi"
 msgctxt "wizard.url.cookies.toggleDescription"
 msgid "Helps with videos your own account can watch, like your private videos."
 msgstr "Viidiyoowwan akkaawuntii kee mataa keetiin daawwachuu dandeessu, akka viidiyoowwan dhuunfaa kee irratti ni gargaara."
+
+msgctxt "wizard.url.cookies.useSignInAgain"
+msgid "Use my sign-in again"
+msgstr "Seensa koo irra deebi'ii fayyadami"
+
+msgctxt "wizard.url.deck.allProfiles"
+msgid "All {{count}} profiles & custom"
+msgstr "Piroofaayiloota {{count}} hunda & mataakee"
+
+msgctxt "wizard.url.deck.autoDownloadHint"
+msgid "A link you copy starts straight away with {{profileName}}"
+msgstr "Liinkiin ati waraabdu kallattiin {{profileName}} waliin jalqaba"
+
+msgctxt "wizard.url.deck.autoDownloadTitle"
+msgid "Auto-download copied links"
+msgstr "Liinkiiwwan waraabaman ofumaan buusi"
+
+msgctxt "wizard.url.deck.batchPlaceholder"
+msgid "Paste multiple URLs (one per line) — Creelbox automatically removes duplicates…"
+msgstr "URL hedduu maxxansi (sarara tokkotti tokko) — Creelbox ofumaan irra-deddeebi'oota balleessa…"
+
+#. Plural form "one" for om: used for counts like 1.
+msgctxt "wizard.url.deck.batchPull_one"
+msgid "Pull {{count}} URL"
+msgstr "URL {{count}} buusi"
+
+#. Plural form "other" for om: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.batchPull_other"
+msgid "Pull {{count}} URLs"
+msgstr "URL {{count}} buusi"
+
+#. Plural form "one" for om: used for counts like 1.
+msgctxt "wizard.url.deck.batchReady_one"
+msgid "Ready {{count}} URL"
+msgstr "URL {{count}} qophii dha"
+
+#. Plural form "other" for om: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.batchReady_other"
+msgid "Ready {{count}} URLs"
+msgstr "URL {{count}} qophii dha"
+
+msgctxt "wizard.url.deck.batchRemove"
+msgid "Remove {{url}}"
+msgstr "{{url}} balleessi"
+
+msgctxt "wizard.url.deck.batchScope"
+msgid "Applies the active profile to every item"
+msgstr "Wanta hunda irratti piroofaayilii hojiirra jiru hojiirra oolcha"
+
+msgctxt "wizard.url.deck.clipboardDismiss"
+msgid "Dismiss"
+msgstr "Dhiisi"
+
+msgctxt "wizard.url.deck.clipboardTitle"
+msgid "Link on clipboard"
+msgstr "Liinkii kliipboordii irra jiru"
+
+msgctxt "wizard.url.deck.clipboardUse"
+msgid "Use link"
+msgstr "Liinkii fayyadami"
+
+#. Plural form "one" for om: used for counts like 1.
+msgctxt "wizard.url.deck.dedupe_one"
+msgid "{{count}} duplicate cleaned"
+msgstr "Irra-deebiin {{count}} qulqullaa'e"
+
+#. Plural form "other" for om: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.dedupe_other"
+msgid "{{count}} duplicates cleaned"
+msgstr "Irra-deebiwwan {{count}} qulqullaa'an"
+
+msgctxt "wizard.url.deck.headingAccent"
+msgid "pull it clean."
+msgstr "qulqullinaan buusi."
+
+msgctxt "wizard.url.deck.headingLead"
+msgid "Drop a link,"
+msgstr "Liinkii kaa'i,"
+
+msgctxt "wizard.url.deck.modeBatch"
+msgid "Batch Paste"
+msgstr "Garee Maxxansi"
+
+msgctxt "wizard.url.deck.modeLabel"
+msgid "One link or a list"
+msgstr "Liinkii tokko yookaan tarree"
+
+msgctxt "wizard.url.deck.modeSmart"
+msgid "Smart URL"
+msgstr "URL Qaruuxee"
+
+msgctxt "wizard.url.deck.output"
+msgid "Output"
+msgstr "Bu'aa"
+
+#. Plural form "one" for om: used for counts like 1.
+msgctxt "wizard.url.deck.peekEntries_one"
+msgid "{{count}} item"
+msgstr "Wanta {{count}}"
+
+#. Plural form "other" for om: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.peekEntries_other"
+msgid "{{count}} items"
+msgstr "Wantoota {{count}}"
+
+msgctxt "wizard.url.deck.peekFailed"
+msgid "Could not read this link. The buttons below still work."
+msgstr "Liinkii kana dubbisuun hin danda'amne. Qabduuleen gadii ammas ni hojjetu."
+
+msgctxt "wizard.url.deck.peekLooking"
+msgid "Reading the link…"
+msgstr "Liinkii dubbisaa jira…"
+
+msgctxt "wizard.url.deck.peekPickTracks"
+msgid "Pick tracks"
+msgstr "Tiraakota filadhu"
+
+msgctxt "wizard.url.deck.peekSizeApprox"
+msgid "~{{size}} est."
+msgstr "~{{size}} tilm."
+
+msgctxt "wizard.url.deck.peekWillPull"
+msgid "Will pull: {{what}}"
+msgstr "Kan buusu: {{what}}"
+
+msgctxt "wizard.url.deck.pinnedDockCount"
+msgid "{{used}} / {{total}} pinned"
+msgstr "{{used}} / {{total}} qabsiifame"
+
+msgctxt "wizard.url.deck.pinnedDockMeta"
+msgid "Drag cards here to reorder • Click pin on any profile below"
+msgstr "Tartiiba jijjiiruuf kaardiiwwan as harkisi • Piroofaayilii gadii kamiyyuu irratti qabsiiftuu cuqaasi"
+
+msgctxt "wizard.url.deck.pinnedDockTitle"
+msgid "URL quick profiles — 1-click switch"
+msgstr "Piroofaayiloota ariifataa URL — jijjiirraa cuqaasa-1"
+
+msgctxt "wizard.url.deck.placeholder"
+msgid "Paste any URL — or multiple links (one per line)…"
+msgstr "URL kamiyyuu maxxansi — yookaan liinkiiwwan hedduu (sarara tokkotti tokko)…"
+
+msgctxt "wizard.url.deck.pullsClear"
+msgid "Clear completed"
+msgstr "Kan xumuraman qulqulleessi"
+
+#. Plural form "one" for om: used for counts like 1.
+msgctxt "wizard.url.deck.pullsMore_one"
+msgid "{{count}} more in Downloads"
+msgstr "{{count}} dabalataa Buufata keessa jira"
+
+#. Plural form "other" for om: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.pullsMore_other"
+msgid "{{count}} more in Downloads"
+msgstr "{{count}} dabalataa Buufata keessa jiru"
+
+msgctxt "wizard.url.deck.pullsOpen"
+msgid "Open Downloads"
+msgstr "Buufata bani"
+
+msgctxt "wizard.url.deck.pullsTitle"
+msgid "Active & recent pulls"
+msgstr "Buufataa hojii irraa fi dhiyoo"
+
+msgctxt "wizard.url.deck.quickProfiles"
+msgid "Quick profiles — 1-click switch"
+msgstr "Piroofaayiloota ariifataa — jijjiirraa cuqaasa-1"
+
+msgctxt "wizard.url.deck.ready"
+msgid "YouTube & 2,000+ sites ready"
+msgstr "YouTube & saayitiiwwan 2,000+ qophii dha"
+
+msgctxt "wizard.url.deck.smartDisabledHint"
+msgid "Batch mode stays on while multiple links are in the box."
+msgstr "Hanga liinkiiwwan hedduun saanduqa keessa jiranitti haalli garee banaa ta'ee tura."
+
+msgctxt "wizard.url.deck.subtitle"
+msgid "Paste a single video, playlist, or multiple URLs — Creelbox adapts automatically."
+msgstr "Viidiyoo tokkicha, tarree taphachiisaa, yookaan URL hedduu maxxansi — Creelbox ofumaan walsimsiisa."
+
+msgctxt "wizard.url.deck.switchProfile"
+msgid "Switch profile"
+msgstr "Piroofaayilii jijjiiri"
+
+msgctxt "wizard.url.deck.title"
+msgid "URL stream deck"
+msgstr "Dirree istiriimii URL"
 
 msgctxt "wizard.url.downloadConnections.description"
 msgid "Speeds up large downloads by fetching several parts of a video at once. Higher values raise the chance a site limits you."
@@ -4787,14 +6021,6 @@ msgctxt "wizard.url.hotkey.reset"
 msgid "Reset to default"
 msgstr "Durtii irra deebi'i"
 
-msgctxt "wizard.url.hotkey.sectionDescription"
-msgid "Download whatever link you copy, from any app, without opening Creelbox."
-msgstr "Hidha kam iyyuu yoo wallakkeessite, appii kamirraa iyyuu, Creelbox banaa malee daawniloodii godhi."
-
-msgctxt "wizard.url.hotkey.sectionTitle"
-msgid "Global hotkey"
-msgstr "Hotkey addunyaa"
-
 msgctxt "wizard.url.hotkey.test"
 msgid "Test"
 msgstr "Qormeessi"
@@ -4843,17 +6069,9 @@ msgctxt "wizard.url.limitRate.off"
 msgid "Off"
 msgstr "Dhaamsame"
 
-msgctxt "wizard.url.mascotBusy"
-msgid "Downloading in the background… I can multitask 😎"
-msgstr "Duubaan buusaa jira… rakkoo guguddaa hojjechuuf dandeessa 😎"
-
 msgctxt "wizard.url.mascotCollection"
 msgid "Quick queues loaded items with {{profileName}}. Interactive lets you inspect or select items first."
 msgstr "Buufata saffisaan wantoota fe'aman {{profileName}}'n tarreessa. Buufata walnaqqeen duraan akka ilaaltu ykn akka filattu si dandeessisa."
-
-msgctxt "wizard.url.mascotIdle"
-msgid "Drop a link and let Creelbox pull it ✨"
-msgstr "Liinkii galchi; Creelbox haa buusu ✨"
 
 msgctxt "wizard.url.mascotSingle"
 msgid "Quick starts one download with {{profileName}}. Use Interactive for one-off changes."
@@ -4955,17 +6173,9 @@ msgctxt "wizard.url.openedLink.added"
 msgid "Link opened in Creelbox"
 msgstr "Liinkiin Creelbox keessatti banameera"
 
-msgctxt "wizard.url.openedLink.replaced"
-msgid "Replaced with the link opened in Creelbox"
-msgstr "Liinkii Creelbox keessatti banameen bakka buufameera"
-
 msgctxt "wizard.url.pasteLink"
 msgid "Paste link"
 msgstr "Liinkii maxxansi"
-
-msgctxt "wizard.url.placeholder"
-msgid "https://..."
-msgstr "https://www.youtube.com/watch?v=..."
 
 msgctxt "wizard.url.playlistProbeLimit.current"
 msgid "Current limit: {{count}} items"
@@ -5091,9 +6301,17 @@ msgctxt "wizard.url.playlistScope.to"
 msgid "to"
 msgstr "hanga"
 
+msgctxt "wizard.url.profile.active"
+msgid "Active"
+msgstr "Hojiirra"
+
 msgctxt "wizard.url.profile.activeLabel"
 msgid "Active profile"
 msgstr "Profaayilii hojiirra jiru"
+
+msgctxt "wizard.url.profile.activeUnpinned"
+msgid "Active: {{profileName}} (not pinned)"
+msgstr "Hojiirra: {{profileName}} (hin qabsiifamne)"
 
 msgctxt "wizard.url.profile.badgeBuiltIn"
 msgid "Built-in"
@@ -5107,9 +6325,21 @@ msgctxt "wizard.url.profile.badgeDisabled"
 msgid "Hidden"
 msgstr "Dhokate"
 
+msgctxt "wizard.url.profile.badgeGlobal"
+msgid "Global"
+msgstr "Waliigalaa"
+
 msgctxt "wizard.url.profile.badgeModified"
 msgid "Modified"
 msgstr "Fooyyaʼe"
+
+msgctxt "wizard.url.profile.badgeOff"
+msgid "Off"
+msgstr "Dhaabbi"
+
+msgctxt "wizard.url.profile.badgeOn"
+msgid "On"
+msgstr "Banaa"
 
 msgctxt "wizard.url.profile.builtinName.audio-only"
 msgid "Audio only"
@@ -5163,9 +6393,37 @@ msgctxt "wizard.url.profile.builtinName.subtitles-only"
 msgid "Subtitles only"
 msgstr "Axxiinni qofa"
 
+msgctxt "wizard.url.profile.capabilityOverride"
+msgid "Override"
+msgstr "Bakka bu'iinsa"
+
+msgctxt "wizard.url.profile.capabilitySponsorBlock"
+msgid "SB"
+msgstr "SB"
+
+msgctxt "wizard.url.profile.capabilitySubtitles"
+msgid "+Subs"
+msgstr "+Axxiinni"
+
 msgctxt "wizard.url.profile.changeGlobalDestination"
 msgid "Change global destination"
 msgstr "Bakki waliigalaa jijjiiri"
+
+msgctxt "wizard.url.profile.chooseFolder"
+msgid "Choose another folder…"
+msgstr "Galee biraa filadhu…"
+
+msgctxt "wizard.url.profile.custom"
+msgid "Custom"
+msgstr "Mataakee"
+
+msgctxt "wizard.url.profile.density.grid"
+msgid "Grid view"
+msgstr "Mul'ata shabakaa"
+
+msgctxt "wizard.url.profile.density.list"
+msgid "Compact list"
+msgstr "Tarree gabaabaa"
 
 msgctxt "wizard.url.profile.destinationDetail.global"
 msgid "Using global destination"
@@ -5199,17 +6457,61 @@ msgctxt "wizard.url.profile.editActive"
 msgid "Edit active profile"
 msgstr "Profaayilii hojiirra jiru gulaali"
 
-msgctxt "wizard.url.profile.enableHint"
-msgid "Hidden profiles stay here but disappear from every profile picker."
-msgstr "Profaayilonni dhokatan as turu, garuu filannoo hunduma irraa badu."
+msgctxt "wizard.url.profile.emptySlotHint"
+msgid "Pin below"
+msgstr "Gaditti qabsiisi"
+
+msgctxt "wizard.url.profile.emptySlotTitle"
+msgid "Slot #{{index}}"
+msgstr "Bakka #{{index}}"
 
 msgctxt "wizard.url.profile.enableToggleAria"
 msgid "Show profile in pickers: {{profileName}}"
 msgstr "Profaayilii filannoowwan keessatti argisiisi: {{profileName}}"
 
+msgctxt "wizard.url.profile.filter.all"
+msgid "All"
+msgstr "Hundaa"
+
+msgctxt "wizard.url.profile.filter.audio"
+msgid "Audio & subs"
+msgstr "Sagalee & axxiinni"
+
+msgctxt "wizard.url.profile.filter.custom"
+msgid "Custom"
+msgstr "Mataakee"
+
+msgctxt "wizard.url.profile.filter.hidden"
+msgid "Hidden"
+msgstr "Dhokate"
+
+msgctxt "wizard.url.profile.filter.pinned"
+msgid "Pinned to URL"
+msgstr "URLtti qabsiifame"
+
+msgctxt "wizard.url.profile.filter.video"
+msgid "Video"
+msgstr "Viidiyoo"
+
+msgctxt "wizard.url.profile.hidden"
+msgid "Hidden"
+msgstr "Dhokate"
+
+msgctxt "wizard.url.profile.hiddenToggle"
+msgid "Hidden"
+msgstr "Dhokate"
+
 msgctxt "wizard.url.profile.lastEnabledHint"
 msgid "Keep at least one profile available."
 msgstr "Yoo xiqqaate profaayilii tokko jiraachisaa."
+
+msgctxt "wizard.url.profile.libraryEmpty"
+msgid "No profile matches that."
+msgstr "Piroofaayiliin kanaan wal simu hin jiru."
+
+msgctxt "wizard.url.profile.libraryEmptyClear"
+msgid "Clear search and filter"
+msgstr "Barbaachaa fi calaltuu qulqulleessi"
 
 msgctxt "wizard.url.profile.manageProfiles"
 msgid "Manage profiles"
@@ -5222,6 +6524,10 @@ msgstr "Quick Download, URL baay'ee fi playlist'f profaayilii hojiirra jiru jijj
 msgctxt "wizard.url.profile.menuTitle"
 msgid "Switch profile"
 msgstr "Profaayilii jijjiiri"
+
+msgctxt "wizard.url.profile.modified"
+msgid "Modified"
+msgstr "Fooyya'e"
 
 msgctxt "wizard.url.profile.movableProfile"
 msgid "movable profile"
@@ -5259,29 +6565,49 @@ msgctxt "wizard.url.profile.outputMissing"
 msgid "This profile saves to a folder that isn't set. Choose a folder in the profile, or set it back to the default."
 msgstr "Piroofaayiliin kun galee hin murtoofne keessatti kuusa. Piroofaayilii keessatti galee filadhu, yookaan gara durtii deebisi."
 
-msgctxt "wizard.url.profile.panelDescription"
-msgid "Create, select, edit, or remove reusable download setups."
-msgstr "Qindaaʼinoota buusuu irra deebiin fayyadamuu dandeessu uumi, filadhu, gulaali, yookiin haqi."
-
 msgctxt "wizard.url.profile.panelTitle"
 msgid "Download Profiles"
 msgstr "Profaayilota buusuu"
+
+msgctxt "wizard.url.profile.pinAria"
+msgid "Pin {{profileName}} to the URL screen"
+msgstr "{{profileName}} gara iskiriinii URLtti qabsiisi"
+
+msgctxt "wizard.url.profile.pinnedFull"
+msgid "The URL screen shows {{count}} at a time. Pin more and they wait for a free slot."
+msgstr "Iskiriiniin URL yeroo tokkotti {{count}} agarsiisa. Dabalata qabsiisiitii bakka duwwaa eegu."
+
+msgctxt "wizard.url.profile.previewOnUrl"
+msgid "Preview on URL screen"
+msgstr "Iskiriinii URL irratti dursee ilaali"
 
 msgctxt "wizard.url.profile.remove"
 msgid "Remove"
 msgstr "Haqi"
 
-msgctxt "wizard.url.profile.reorderHint"
-msgid "Drag a profile to move it. Every profile picker follows this order."
-msgstr "Profaayilii sochoosuuf harkisi. Filannoowwan profaayilii hundi tartiiba kana hordofu."
-
 msgctxt "wizard.url.profile.reset"
 msgid "Reset"
 msgstr "Deebisi"
 
+msgctxt "wizard.url.profile.resetOrder"
+msgid "Reset order"
+msgstr "Tartiiba deebisi"
+
 msgctxt "wizard.url.profile.savesTo"
 msgid "Saves to"
 msgstr "Kuufama gara"
+
+msgctxt "wizard.url.profile.searchLabel"
+msgid "Search profiles"
+msgstr "Piroofaayiloota barbaadi"
+
+msgctxt "wizard.url.profile.searchPlaceholder"
+msgid "Search profiles, 4K, H.264…"
+msgstr "Piroofaayiloota, 4K, H.264 barbaadi…"
+
+msgctxt "wizard.url.profile.selected"
+msgid "Selected"
+msgstr "Filatame"
 
 msgctxt "wizard.url.profile.switchAria"
 msgid "Switch download profile: {{profileName}}"
@@ -5290,6 +6616,30 @@ msgstr "Profaayilii bu'uuraa buusaa jijjiiri: {{profileName}}"
 msgctxt "wizard.url.profile.switchTitle"
 msgid "Switch download profile"
 msgstr "Profaayilii bu'uuraa buusaa jijjiiri"
+
+msgctxt "wizard.url.profile.unpinAria"
+msgid "Unpin {{profileName}} from the URL screen"
+msgstr "{{profileName}} iskiriinii URL irraa buqqisi"
+
+msgctxt "wizard.url.profile.urlSlot"
+msgid "URL #{{index}}"
+msgstr "URL #{{index}}"
+
+msgctxt "wizard.url.profile.use"
+msgid "Use"
+msgstr "Fayyadami"
+
+msgctxt "wizard.url.profile.useGlobalFolder"
+msgid "Use the global folder"
+msgstr "Galee waliigalaa fayyadami"
+
+msgctxt "wizard.url.profile.visible"
+msgid "Visible"
+msgstr "Mul'ataa"
+
+msgctxt "wizard.url.profile.visibleBadge"
+msgid "{{visible}} visible • {{pinned}} pinned to URL"
+msgstr "{{visible}} mul'ataa • {{pinned}} URLtti qabsiifame"
 
 msgctxt "wizard.url.proxy.clear"
 msgid "Clear"
@@ -5342,54 +6692,6 @@ msgstr "Mallattoo maqaa-malee fi gabaasa qindaa'inaa ergi"
 msgctxt "wizard.url.reports.toggleDescription"
 msgid "No tracking. Once a day, an anonymous heartbeat sends the app version, install channel, OS, language, country and roughly how long ago Creelbox was installed, so we can count active and new users. When Creelbox sets up or updates its download engine or media tools, it also reports whether that worked and roughly how long it took. No IDs, URLs, video titles or filenames."
 msgstr "Hordoffiin hin jiru. Guyyaatti al tokko, mallattoon maqaa-malee vershinii appii, karaa itti install godhame, OS, afaan, biyya fi Creelbox tilmaamaan yeroo hammamii dura install godhame erga, akka fayyadamtoota hojii irra jiran fi haaraa lakkoofnuuf. Creelbox injinii buusuu isaa ykn meeshaalee miidiyaa yeroo qindeessu ykn haaromsu, kun milkaa'uu fi tilmaamaan yeroo hammam fudhate illee gabaasa. ID, URL, mata-dureewwan viidiyoo ykn maqaa faayilii hin qabatu."
-
-msgctxt "wizard.url.settings.behaviorDescription"
-msgid "Global behavior that affects profile-driven downloads too."
-msgstr "Amala waliigalaa piroofaayilii mataan ga’umsa iyyuu."
-
-msgctxt "wizard.url.settings.behaviorHeading"
-msgid "Download behavior"
-msgstr "Amala ga’umsa"
-
-msgctxt "wizard.url.settings.inputHeading"
-msgid "Input"
-msgstr "Seensa"
-
-msgctxt "wizard.url.style.aurora.description"
-msgid "Glass panels over a moving sky. Needs graphics acceleration."
-msgstr "Paanaloonni calaqqee samii socho'u irra jiran. Saffisiisaa girafiksii barbaada."
-
-msgctxt "wizard.url.style.aurora.label"
-msgid "Aurora"
-msgstr "Aurora"
-
-msgctxt "wizard.url.style.minimal.description"
-msgid "Solid, quiet surfaces. Runs light on any computer."
-msgstr "Fuulli cimaa fi callisaa. Kompiitara kamittuu irratti salphaatti hojjeta."
-
-msgctxt "wizard.url.style.minimal.label"
-msgid "Minimal"
-msgstr "Salphaa"
-
-msgctxt "wizard.url.style.modeDescription"
-msgid "Both styles come in light and dark."
-msgstr "Taateewwan lamaanuu haala iftoomaa fi gurraachaa qabu."
-
-msgctxt "wizard.url.style.modeLabel"
-msgid "Style"
-msgstr "Taatee"
-
-msgctxt "wizard.url.style.panelDescription"
-msgid "How Creelbox looks. Switch between light and dark in the footer."
-msgstr "Akkaataa Creelbox itti mul'atu. Haala iftoomaa fi gurraachaa gara jalaatti jijjiiruu dandeessa."
-
-msgctxt "wizard.url.style.panelTitle"
-msgid "Appearance"
-msgstr "Mul'ata"
-
-msgctxt "wizard.url.style.unavailableNotice"
-msgid "{{style}} needs graphics acceleration, which isn't available right now, so Creelbox is showing {{fallback}}."
-msgstr "{{style}} saffisiisaa girafiksii barbaada, garuu amma hin argamu, kanaaf Creelbox {{fallback}} agarsiisaa jira."
 
 msgctxt "wizard.url.tabs.profiles"
 msgid "Profiles"

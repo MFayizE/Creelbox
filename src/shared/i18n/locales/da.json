@@ -1,10 +1,14 @@
 {
 	"about": {
 		"button": "Om",
+		"forkNotice": "Bygget på et GPLv3-projekt af Antonio Orionus. Uafhængig af det og ikke godkendt af dets ophavsmand.",
 		"githubLink": "GitHub",
-		"licenseLine": "GPLv3 · af Antonio Orionus",
+		"headlineSubtitle": "Downloader med indbygget browser",
+		"licenseLine": "GPLv3 · af Mohamed Fayis Elayodath",
+		"meta": "Version {{version}} • Gratis & Open Source • Windows, macOS & Linux",
 		"openTitle": "Om Creelbox",
-		"tagline": "Hurtig og venlig downloader til YouTube og over 2000 andre websteder.",
+		"reportIssue": "Rapportér et problem",
+		"tagline": "Indsæt et link, eller surf frem til det. YouTube og over 2000 andre websteder.",
 		"thirdPartyNotices": "Vis tredjepartsmeddelelser",
 		"websiteLink": "Websted"
 	},
@@ -20,8 +24,6 @@
 		"feedbackNudge": "Kan du lide Creelbox? Jeg vil meget gerne høre fra dig! 💬",
 		"logs": "Logfiler",
 		"saveDiagnostics": "Gem diagnosticeringsfil",
-		"saveDiagnosticsDescription": "Samler dine logfiler og appoplysninger i én fil i Downloads, klar til at vedhæfte til et GitHub-issue. Navnet på din brugermappe fjernes; videolinks og titler bevares.",
-		"styleHint": "Nyt: vælg Aurora eller Minimal her",
 		"theme": "Tema",
 		"zoomIn": "Zoom ind",
 		"zoomOut": "Zoom ud"
@@ -57,16 +59,6 @@
 			"reload": "Genindlæs"
 		}
 	},
-	"donate": {
-		"copied": "Kopieret!",
-		"copyAddress": "Kopiér adresse",
-		"description": "Creelbox er gratis og open source, uden reklamer og uden betalt niveau. Donationer er frivillige og giver ingen indflydelse på køreplanen.",
-		"footerLabel": "Donér",
-		"footerTooltip": "Støt Creelbox",
-		"qrAlt": "QR-kode til {{coin}}-donationsadressen",
-		"title": "Støt Creelbox",
-		"warning": "Kryptobetalinger kan ikke fortrydes. Send kun på det viste netværk, og sammenlign hele adressen."
-	},
 	"errors": {
 		"noSubtitlesIn": "Denne video har ingen undertekster på {{languages}}.",
 		"ytdlp": {
@@ -78,6 +70,7 @@
 			"geoBlocked": "Denne video er ikke tilgængelig i dit område.",
 			"ipBlock": "Webstedet blokerer anmodninger fra denne forbindelse. Prøv igen senere.",
 			"loginRequired": "Denne video kræver en konto, du er logget ind på.",
+			"mediaUrlRefused": "Webstedet afviste medielinket efter at have læst siden, hvilket som regel betyder, at linket er udløbet, eller at udtrækkeren er forældet. Prøv igen for at hente et nyt; hvis det bliver ved med at fejle, så opdater yt-dlp under Indstillinger.",
 			"missingDependency": "Creelbox kunne ikke finde FFmpeg eller FFprobe. Kør opsætningen igen, eller angiv en FFmpeg-placering, og prøv derefter at downloade igen.",
 			"network": "Netværksfejl. Tjek din forbindelse, og prøv igen.",
 			"noSubtitles": "Denne video har ingen undertekster på de ønskede sprog.",
@@ -100,6 +93,21 @@
 			"proxyTitle": "Udforsk kan ikke oprette forbindelse via din proxy",
 			"retry": "Prøv igen"
 		},
+		"home": {
+			"body": "Surf reklamefrit direkte i Creelbox. Højreklik på en video, afspilningsliste eller Short for at hente den med din aktive profil.",
+			"dial": {
+				"archive": "Film, koncerter og foredrag",
+				"bandcamp": "Hele album og FLAC",
+				"dailymotion": "HD-udsendelser og streams",
+				"reddit": "Video med flettet lyd",
+				"soundcloud": "Sets, mixes og lossless",
+				"twitch": "Tidligere udsendelser og klip",
+				"vimeo": "4K ProRes og film",
+				"youtube": "Videoer, Shorts og mixes"
+			},
+			"titleAccent": "over 2.000 understøttede websteder",
+			"titleLead": "Udforsk"
+		},
 		"linkCallout": {
 			"body": "Højreklik på et vilkårligt video-, afspilningslisten- eller kanallink på siden for at downloade det med din aktive profil, vælge en anden profil eller åbne trin-for-trin-forløbet.",
 			"title": "Højreklik på et link for at downloade det"
@@ -113,6 +121,7 @@
 				"uploads": "Download uploads i baggrunden",
 				"watchLater": "Download Se senere i baggrunden"
 			},
+			"chooseFromList": "Vælg, hvad der skal downloades…",
 			"copyLink": "Kopiér link",
 			"downloadFirst": "Download de første {{count}}",
 			"downloadThisVideo": "Download denne video · {{profileName}}",
@@ -144,7 +153,6 @@
 			"useExplore": "Brug login i Udforsk"
 		},
 		"settings": {
-			"description": "Surf på YouTube eller et andet websted i Creelbox, og log ind for at få adgang til videoer, der kræver en konto.",
 			"idleUnload": "Frigør hukommelse, når du er væk",
 			"idleUnloadDescription": "Efter 5 minutter på en anden fane lukkes YouTubes startside eller søgeside. Når du vender tilbage, indlæses den igen, hvilket tager et par sekunder.",
 			"searchEngine": "Søgemaskine",
@@ -155,14 +163,37 @@
 			"signOutConfirm": "Log ud",
 			"signOutConfirmBody": "Dette rydder dine logins og browserdata i Udforsk på alle websteder. Downloads, der kræver en konto, mislykkes, indtil du logger ind igen.",
 			"signOutConfirmTitle": "Log ud af Udforsk?",
-			"signOutDescription": "Rydder dine logins og browserdata i Udforsk på alle websteder.",
-			"title": "Udforsk"
+			"signOutDescription": "Rydder dine logins og browserdata i Udforsk på alle websteder."
+		},
+		"sniffer": {
+			"activeProfile": "Aktiv profil",
+			"detected_one": "{{count}} fundet",
+			"detected_other": "{{count}} fundet",
+			"empty": "Intet afspilningsklart fundet på denne side.",
+			"failed": "Kunne ikke læse denne side.",
+			"found_one": "{{count}} afspilningsklar stream på denne side",
+			"found_other": "{{count}} afspilningsklare streams på denne side",
+			"open": "Streams på denne side",
+			"pickSome": "Vælg en stream ovenfor",
+			"pullOne": "Download {{title}}",
+			"pullSelected_one": "Download {{count}} valgt",
+			"pullSelected_other": "Download {{count}} valgte",
+			"reading": "Læser siden…",
+			"title": "Fundet på siden"
 		},
 		"tabLabel": "Udforsk",
+		"tabs": {
+			"aria": "Åbne sider",
+			"close": "Luk denne side",
+			"open": "Ny side",
+			"untitled": "Ny side"
+		},
 		"toolbar": {
 			"adBlock": {
 				"accountNote": "YouTube kan modarbejde reklameblokkere for konti, der er logget ind.",
 				"aria": "Reklameblokering",
+				"blocked_one": "{{count}} anmodning blokeret på denne side",
+				"blocked_other": "{{count}} anmodninger blokeret på denne side",
 				"off": "Reklameblokering: fra — klik for at slå til",
 				"on": "Reklameblokering: til — klik for at slå fra",
 				"starting": "Reklameblokering: starter — klik for at slå fra",
@@ -171,20 +202,33 @@
 			"addressAria": "Adresse",
 			"addressPlaceholder": "Søg på {{engine}}, eller åbn et vilkårligt websted (Vimeo, Instagram…)",
 			"aria": "Browserkontroller i Udforsk",
+			"autoDownload": {
+				"aria": "Download kopierede links automatisk",
+				"hint": "Download kopierede links automatisk med {{profileName}}"
+			},
 			"back": "Tilbage",
 			"compactLayout": "Kompakt layout",
 			"download": "Download",
 			"downloadWithProfile": "Download · {{profileName}}",
+			"focus": "Biograffokus",
+			"focusExit": "Forlad biograffokus",
 			"forward": "Frem",
 			"fullLayout": "Vis fuldt layout",
 			"grabUnavailable": "Åbn en video, afspilningsliste eller kanal for at downloade den",
-			"home": "YouTube-startside",
+			"home": "Startside for Udforsk",
 			"interactiveHint": "Interaktiv download: vælg format, undertekster med mere…",
+			"mute": "Slå lyd fra på denne side",
 			"refusedHint": "Udforsk kan ikke åbne den adresse.",
 			"reload": "Genindlæs",
+			"scheme": {
+				"insecure": "Ikke krypteret",
+				"none": "Ingen side indlæst",
+				"secure": "Krypteret forbindelse"
+			},
 			"searchTooLong": "Den søgning er for lang.",
 			"thisVideo": "Denne video",
 			"thisVideoHint": "Download kun denne video med {{profileName}}",
+			"unmute": "Slå lyd til på denne side",
 			"zoom": {
 				"hint": "Sidezoom: {{percent}} %",
 				"in": "Zoom ind",
@@ -255,6 +299,7 @@
 		"exploreSignOutFailed": "Kunne ikke logge ud af Udforsk. Prøv igen.",
 		"filenameFolderTooDeep": "Denne mappe ligger for dybt til dit system. Downloadet kan stadig mislykkes — vælg en mappe, der ligger højere oppe.",
 		"filenameTemplateCannotFit": "Denne videos navn kan ikke rumme alle dele af din skabelon, så standardnavnet blev brugt.",
+		"folderPickerFailed": "Kunne ikke åbne mappevælgeren.",
 		"folderSelectFailed": "Kunne ikke åbne mappevælgeren.",
 		"hotkey": {
 			"alreadyQueued": "Allerede i køen — ingen kopi tilføjet",
@@ -353,6 +398,7 @@
 		}
 	},
 	"queue": {
+		"addUrl": "Tilføj URL",
 		"artifact": {
 			"companion": "Ledsagefil",
 			"description": "Beskrivelse",
@@ -366,7 +412,7 @@
 		"attentionBadge_other": "{{count}} downloads kræver din opmærksomhed",
 		"autoRemoveCompleted": {
 			"hint": "Fjern hvert download fra listen få sekunder efter, at det er færdigt. Filerne bliver i din mappe.",
-			"label": "Ryd færdige automatisk"
+			"label": "Ryd automatisk"
 		},
 		"cancelAllTitle": "Annuller alle aktive og afventende downloads",
 		"choice": {
@@ -398,19 +444,69 @@
 		},
 		"clearTitle": "Ryd gennemførte downloads",
 		"empty": "Downloads i kø vises her",
+		"emptyDescription": "Downloads, du starter fra URL-feltet, fra Udforsk eller med den globale genvejstast, havner her.",
 		"filterAll": "Alle",
 		"filtersLabel": "Statusfiltre for køen",
+		"find": {
+			"allSites": "Alle websteder",
+			"clear": "Ryd",
+			"media": {
+				"all": "Alle typer",
+				"audio": "Kun lyd",
+				"subtitles": "Undertekster",
+				"video": "Video"
+			},
+			"mediaLabel": "Filtrér efter, hvad der gemmes",
+			"noMatches": "Ingen downloads matcher dine filtre",
+			"noMatchesDescription": "Prøv at rydde søgningen eller skifte tilbage til Alle.",
+			"placeholder": "Søg efter titel, URL, format…",
+			"reset": "Nulstil filtre",
+			"siteLabel": "Filtrér efter websted"
+		},
 		"globalActionsLabel": "Alle elementer",
-		"header": "Downloads",
+		"inspector": {
+			"added": "Tilføjet",
+			"copied": "Kopieret",
+			"copyLink": "Kopiér link",
+			"copyLogs": "Kopiér diagnosticeringslog",
+			"details": "Detaljer",
+			"emptyDescription": "Vælg en række for at se, hvor den kom fra, hvad den gemmer, og hvilke filer den oprettede.",
+			"emptyTitle": "Intet valgt",
+			"errorTitle": "Overførslen kunne ikke fuldføres",
+			"files": "Filer ({{count}})",
+			"finished": "Færdiggjort",
+			"format": "Format",
+			"inspectLogs": "Se logfiler",
+			"label": "Downloaddetaljer",
+			"logs": "Logfiler",
+			"missing": "Mangler",
+			"noFiles": "Ingen filer endnu.",
+			"noLogs": "Intet endnu. En log dækker den kørsel, du er i; den gemmes ikke på tværs af genstarter.",
+			"notSet": "Ikke angivet",
+			"off": "Fra",
+			"openFolder": "Åbn",
+			"progress": "Fremskridt",
+			"remove": "Fjern",
+			"retryNow": "Prøv nu",
+			"savingTo": "Gemmer i",
+			"source": "Kilde",
+			"sponsorBlock": "SponsorBlock",
+			"state": "Tilstand",
+			"subtitles": "Undertekster",
+			"unknown": "Ukendt"
+		},
+		"inspectorToggle": "Vis eller skjul detaljepanelet",
 		"item": {
 			"audioKept": "Lyd ikke fjernet",
 			"audioKeptSubtitlesFailed": "Lyd ikke fjernet · nogle undertekster mislykkedes",
 			"cancel": "Annuller",
 			"defaultError": "Downloadet mislykkedes",
 			"openDestinationFolder": "Åbn målmappe",
+			"openDestinationFolderShort": "Vis",
 			"pause": "Pause",
 			"pendingOnly": "Kun afventende",
 			"pullNow": "Start nu — spring køen over",
+			"pullNowShort": "Prioritér",
 			"qualityLimited": "Begrænset til {{height}}p",
 			"qualityLimitedSubtitlesFailed": "Begrænset til {{height}}p · nogle undertekster mislykkedes",
 			"remove": "Fjern",
@@ -430,7 +526,8 @@
 			"statusRunning": "Downloader",
 			"subtitleLanguagesMissing": "Ingen undertekster på {{languages}}",
 			"waitingForSite": "Venter på {{site}} til {{time}}",
-			"waitingHint": "{{site}} begrænser denne forbindelse. Creelbox henter oplysningerne om dette link efter {{time}}, så grænsen kan ophæves."
+			"waitingHint": "{{site}} begrænser denne forbindelse. Creelbox henter oplysningerne om dette link efter {{time}}, så grænsen kan ophæves.",
+			"waitingHintDownload": "{{site}} begrænser denne forbindelse. Creelbox starter ingen downloads fra {{site}} før {{time}}, så grænsen kan ophæves."
 		},
 		"listOffer": {
 			"dismiss": "Luk",
@@ -452,15 +549,55 @@
 			},
 			"hint": "Tilføjer listen som sin egen række. Denne video udelades."
 		},
+		"pauseAll": "Sæt alle på pause",
 		"pauseAllTitle": "Sæt alle aktive downloads på pause, og forhindr, at nye starter",
 		"pausedBanner": "Køen er sat på pause — ventende elementer starter ikke, før du genoptager den",
+		"quickAdd": {
+			"cancel": "Annuller",
+			"confirm": "Føj til køen",
+			"description": "Downloader det med den gældende profil. På URL-skærmen opsættes et download fuldt ud.",
+			"placeholder": "https://www.youtube.com/watch?v=…",
+			"profileLabel": "Downloader med",
+			"title": "Føj et link til køen",
+			"urlLabel": "Link"
+		},
+		"resumeAll": "Genoptag alle",
 		"resumeAllTitle": "Genoptag downloads på pause, og lad køen køre videre",
 		"resumeQueueAction": "Genoptag kø",
-		"selectedActionsLabel": "Valgte elementer",
-		"selectionSummary": "{{selected}} valgt · {{total}} i alt",
+		"retryFailed_one": "Prøv mislykket igen ({{count}})",
+		"retryFailed_other": "Prøv mislykkede igen ({{count}})",
+		"select": {
+			"all": "Vælg alle viste downloads",
+			"clear": "Ryd",
+			"count_one": "{{count}} valgt",
+			"count_other": "{{count}} valgt",
+			"row": "Vælg {{title}}"
+		},
+		"sort": {
+			"addedDesc": "Nyeste først",
+			"label": "Sortér køen",
+			"progressDesc": "Fremskridt",
+			"sizeDesc": "Største størrelse",
+			"statusAsc": "Status",
+			"titleAsc": "Titel A–Å"
+		},
+		"statusGroup": {
+			"active": "Aktive",
+			"all": "Alle",
+			"done": "Færdige",
+			"error": "Fejl",
+			"paused": "På pause"
+		},
+		"statusStrip": {
+			"build": "Creelbox {{version}}",
+			"profile": "Profil: {{name}}",
+			"switchProfile": "Skift den gældende profil: {{name}}"
+		},
+		"summaryBar": "{{active}} aktive • {{paused}} på pause • {{done}} færdige • {{error}} fejl",
 		"tabLabel": "Downloads",
 		"tabTip": "Downloads findes nu under fanen Downloads — åbn den når som helst for at følge fremskridtet.",
 		"table": {
+			"actions": "Handlinger",
 			"added": "Tilføjet",
 			"artifacts": "Filer",
 			"columnDropped": "Kolonnen {{column}} blev placeret.",
@@ -483,6 +620,13 @@
 			"sortBy": "Sortér efter {{label}}",
 			"status": "Status",
 			"title": "Titel"
+		},
+		"totalCount_one": "{{count}} i alt",
+		"totalCount_other": "{{count}} i alt",
+		"view": {
+			"cards": "Vis som kort",
+			"label": "Hvordan downloads vises",
+			"table": "Vis som tabel"
 		}
 	},
 	"releaseNotes": {
@@ -514,6 +658,10 @@
 			"downloadFailed": {
 				"body": "Tjek din internetforbindelse, og prøv igen.",
 				"title": "Det, Creelbox har brug for, kunne ikke downloades"
+			},
+			"downloadStalled": {
+				"body": "Din forbindelse til downloadserveren er for langsom eller bliver ved med at falde ud. Prøv igen.",
+				"title": "Downloadet gik i stå"
 			},
 			"extractFailed": {
 				"body": "Prøv igen for at downloade det på ny.",
@@ -569,7 +717,6 @@
 		"title": "Opsætningen har brug for din hjælp"
 	},
 	"selectionOrder": {
-		"editorTitle": "Sådan vælger denne profil",
 		"rank": {
 			"aacFileType": {
 				"label": "AAC-lyd",
@@ -669,6 +816,127 @@
 		"whyLabel": "Hvorfor denne?",
 		"whyTitle": "Hvorfor profilen valgte denne"
 	},
+	"settings": {
+		"appearance": {
+			"aboutDesc": "Version og licens, deling og fejlrapportering.",
+			"language": "Sprog",
+			"languageDesc": "Creelbox taler halvtreds sprog.",
+			"theme": "Tema",
+			"themeCycleSub": "Knappen i sidepanelet skifter den samme indstilling",
+			"themeDarkSub": "Creelbox mørk blæk",
+			"themeDesc": "Følg systemet, eller vælg lys eller mørk. Knappen i sidepanelet skifter den samme indstilling.",
+			"themeLightSub": "Ren mint & hvid",
+			"themeSystemSub": "Følg operativsystemets udseende",
+			"zoom": "Grænsefladestørrelse",
+			"zoomDesc": "Skalerer alle skærme."
+		},
+		"autoSaved": "Gemt automatisk",
+		"behavior": {
+			"reportsFootnote": "Samler dine logfiler og appoplysninger i én fil i Downloads, klar til at vedhæfte til et GitHub-issue. Navnet på din brugermappe fjernes; videolinks og titler bevares."
+		},
+		"files": {
+			"resetDefault": "Nulstil til standard"
+		},
+		"groups": {
+			"about": "Om Creelbox",
+			"appearance": "Udseende",
+			"atOnce": "Samtidig",
+			"connection": "Forbindelse",
+			"cookies": "Cookies",
+			"explore": "Udforsk",
+			"failures": "Når noget går galt",
+			"files": "Navne og mapper",
+			"media": "Mediepræferencer",
+			"pacing": "Tempo",
+			"playlists": "Afspilningslister",
+			"shortcut": "Genvej",
+			"speed": "Hastighed",
+			"whileRunning": "Mens den kører"
+		},
+		"nav": {
+			"about": "Om",
+			"appearance": "Udseende",
+			"behavior": "Adfærd",
+			"cookies": "Cookies",
+			"downloads": "Downloads",
+			"explore": "Udforsk",
+			"files": "Filer og mapper",
+			"heading": "Indstillinger",
+			"label": "Indstillingssektioner",
+			"network": "Netværk",
+			"playlists": "Afspilningslister",
+			"profiles": "Profiler"
+		},
+		"navGroup": {
+			"browser": "Browser og login",
+			"engine": "Motor og netværk",
+			"general": "Generelt",
+			"system": "System"
+		},
+		"navPill": {
+			"all": "Alle",
+			"hidden": "Skjult",
+			"off": "Fra"
+		},
+		"network": {
+			"pacingValuesSub": "Værdier er i sekunder"
+		},
+		"savedFlash": "Gemt ✓",
+		"search": {
+			"clear": "Ryd",
+			"empty": "Intet under indstillinger matcher »{{query}}«.",
+			"placeholder": "Søg i indstillinger… (Ctrl+F)",
+			"resultsCount_one": "Matchede {{count}} sektion — rediger direkte nedenfor.",
+			"resultsCount_other": "Matchede {{count}} sektioner — rediger direkte nedenfor.",
+			"resultsHeading": "Søgeresultater for »{{query}}«"
+		},
+		"sections": {
+			"about": {
+				"lede": "Hvad dette er, og hvordan du fortæller os noget om det.",
+				"title": "Om"
+			},
+			"appearance": {
+				"lede": "Hvordan vinduet ser ud, og hvilket sprog det taler.",
+				"title": "Udseende"
+			},
+			"behavior": {
+				"lede": "Hvad appen gør, mens den kører, og hvad den efterlader.",
+				"title": "Adfærd"
+			},
+			"cookies": {
+				"lede": "Hvordan Creelbox beviser over for et websted, at du er logget ind.",
+				"title": "Cookies"
+			},
+			"downloads": {
+				"lede": "Hvor mange ting der kører samtidig, og hvad der sker, når én fejler.",
+				"title": "Downloads"
+			},
+			"explore": {
+				"lede": "Den indbyggede browser i Creelbox og det login, den gemmer.",
+				"title": "Udforsk"
+			},
+			"files": {
+				"lede": "Hvad et færdigt download hedder, og hvor det havner.",
+				"title": "Filer og mapper"
+			},
+			"network": {
+				"lede": "Hvordan anmodninger forlader denne computer, og hvor hurtigt de sendes.",
+				"title": "Netværk"
+			},
+			"playlists": {
+				"lede": "Hvor meget af en lang liste Creelbox ser på, før du vælger.",
+				"title": "Afspilningslister"
+			},
+			"profiles": {
+				"lede": "Hvilket spor og hvilket billede Creelbox vælger først.",
+				"title": "Profiler"
+			}
+		},
+		"stepper": {
+			"decrease": "Færre: {{label}}",
+			"increase": "Flere: {{label}}"
+		}
+	},
 	"share": {
 		"copied": "Kopieret!",
 		"copyLink": "Kopiér link",
@@ -731,6 +999,7 @@
 		"remintingToken": "Forbereder YouTube-download igen…",
 		"retryingSponsorBlock": "SponsorBlock er utilgængelig, prøver igen ({{attempt}}/{{total}})…",
 		"retryingTransfer": "Forbindelsen gik i stå, prøver igen ({{attempt}}/{{total}})…",
+		"retryingWithoutSignIn": "Prøver igen uden dit login i Udforsk…",
 		"signingInWithExplore": "Logger ind med din konto i Udforsk…",
 		"sleepingBetweenRequests": "Venter {{seconds}} s for at undgå hastighedsgrænser…",
 		"startingYtdlp": "Starter download-motoren…",
@@ -765,12 +1034,17 @@
 		"tooltip": "Creelbox"
 	},
 	"update": {
+		"availablePill": "v{{version}} klar",
+		"checkFailed": "Kunne ikke søge efter opdateringer",
+		"checkForUpdates": "Søg efter opdateringer",
+		"checking": "Søger…",
 		"copied": "Kommando kopieret til udklipsholderen",
 		"copy": "Kopiér kommando til udklipsholderen",
 		"dismiss": "Luk opdateringsbanner",
 		"download": "Download ↗",
 		"downloadDmg": "Download DMG ↗",
 		"downloading": "Downloader…",
+		"downloadingPercent": "Downloader {{percent}} %",
 		"install": "Installer og genstart",
 		"installFailed": "Opdateringen mislykkedes",
 		"message": {
@@ -782,6 +1056,7 @@
 		},
 		"retry": "Prøv igen",
 		"runAndRestart": "Kør og genstart",
+		"upToDate": "Opdateret",
 		"upgrading": "Opgraderer…"
 	},
 	"videoCard": {
@@ -790,25 +1065,40 @@
 		"titlePlaceholder": "Indlæser…"
 	},
 	"videoCodec": {
-		"auto": "Auto",
-		"description": "Hvilken codec der vælges først blandt streams med samme højde. Auto beholder yt-dlp's egen rækkefølge, som foretrækker AV1, den mindste; H.264 afspilles på ældre tv og telefoner.",
+		"auto": "Auto (AV1 først)",
+		"description": "Hvilken codec der vælges først blandt streams med samme højde. Auto beholder Creelbox' rækkefølge: AV1 først, de mindste filer, derefter VP9; H.264 afspilles på ældre tv og telefoner.",
 		"h264": "H.264 først",
 		"label": "Videocodec",
 		"smartTv": "Smart TV tager altid H.264.",
 		"vp9": "VP9 først"
 	},
 	"wizard": {
+		"blueprint": {
+			"batchFootnote": "Hver video afgør dit valgte niveau uafhængigt",
+			"collagePill": "{{selected}} / {{total}} videoer",
+			"downloadNow": "Download nu",
+			"items": "Elementer",
+			"itemsCount": "{{selected}} af {{total}} videoer",
+			"loadedCount": "Afspilningsliste ({{count}} indlæst)",
+			"mixedProfiles": "Blandede profiler ({{count}})",
+			"none": "Ingen",
+			"noneSelected": "Ingen valgt",
+			"off": "Fra",
+			"perItem": "Pr. element",
+			"perProfileFolders": "Hver profils mappe",
+			"pillWithSize": "Plan · {{size}}",
+			"probedReady": "Analyseret & klar",
+			"queueNowCount_one": "Sæt {{count}} element i kø nu",
+			"queueNowCount_other": "Sæt {{count}} elementer i kø nu",
+			"sbChapters": "Kapitler",
+			"sbRemove": "Fjern",
+			"sbWithCount": "{{mode}} ({{count}})",
+			"singleFootnote": "Bruger dit valgte format og dine gemmeindstillinger",
+			"singleItem": "1 video",
+			"singleTag": "Enkelt",
+			"trigger": "Plan"
+		},
 		"bulk": {
-			"acceptedCount": "Klar",
-			"description": "Indsæt URL'er til videoer, afspilningslister, kanaler, søgninger eller lyd. Creelbox fjerner dubletter, før de sættes i kø.",
-			"emptyPreview": "Indsæt en eller flere URL'er for at få vist et eksempel på partiet.",
-			"ignoredCount": "Ignoreret",
-			"needsAtLeastOne": "Tilføj mindst én understøttet URL for at fortsætte.",
-			"reject": {
-				"duplicate": "Dublet"
-			},
-			"textareaLabel": "URL-liste",
-			"textareaPlaceholder": "https://video.example/one\nhttps://video.example/two\nhttps://video.example/three",
 			"title": "Bulk-URL'er"
 		},
 		"confirm": {
@@ -829,15 +1119,14 @@
 			"labelSize": "Størrelse",
 			"labelSubtitles": "Undertekster",
 			"labelVideo": "Video",
-			"landIn": "Din fil havner i",
 			"landInMultiProfile_one": "Den havner i målet nedenfor",
 			"landInMultiProfile_other": "De havner i de {{count}} mål nedenfor",
 			"nothingToDownload": "Profilen »Kun undertekster« er aktiv, men der er ikke valgt noget undertekstsprog — der downloades ikke noget.",
 			"profileBreakdownCount_one": "{{count}} element",
 			"profileBreakdownCount_other": "{{count}} elementer",
 			"profileBreakdownHeading": "Profiler i dette parti",
-			"pullIt": "Hent den! ↓",
-			"pullItTooltip": "Springer køen over — starter nu og kører ved siden af andre aktive downloads",
+			"queueCountButton_one": "Sæt {{count}} element i kø",
+			"queueCountButton_other": "Sæt {{count}} elementer i kø",
 			"readyHeadline": "Klar til at hente den!",
 			"sizeUnknown": "Ukendt",
 			"subtitleEmbedAudioOnly": "Indlejring af undertekster er ændret til separat fil — lydspor understøtter ikke indlejrede undertekststreams.",
@@ -855,11 +1144,16 @@
 			"music": "Musik",
 			"pictures": "Billeder",
 			"subfolder": {
+				"hint": "Holder afspilningslister og partier pænt organiseret",
 				"invalid": "Mappenavnet indeholder ugyldige tegn",
 				"placeholder": "f.eks. forelæsninger",
 				"toggle": "Gem i undermappe"
 			},
 			"videos": "Film"
+		},
+		"footer": {
+			"skipToSave": "Spring til Gem og kø",
+			"stepProgress": "Trin {{current}} af {{total}}"
 		},
 		"formats": {
 			"audio": "Lyd",
@@ -875,6 +1169,10 @@
 				"enableRetryCta": "Aktivér cookies, og prøv igen",
 				"heading": "Analysen blev begrænset",
 				"retryCta": "Prøv igen"
+			},
+			"codecFilter": {
+				"all": "Alle",
+				"label": "Vis én codec"
 			},
 			"convert": {
 				"bitrate": "Bitrate",
@@ -1021,16 +1319,29 @@
 			"resolutionUnknown": "Ukendt opløsning",
 			"savesAs": {
 				"label": "Gemmes som",
-				"reset": "WebM kan ikke rumme {{codec}}, så filtypen blev sat tilbage til Auto.",
-				"value": "Gemmes som .{{ext}}"
+				"reset": "WebM kan ikke rumme {{codec}}, så filtypen blev sat tilbage til Auto."
 			},
 			"sizeUnknown": "Størrelse ukendt",
-			"skipToConfirm": "Spring til bekræftelse",
-			"skipToConfirmTooltip": "Bruger dine gemte indstillinger til alle resterende trin. Hvis du vil ændre en indstilling, så fortsæt i stedet trin for trin — dit valg gemmes til næste gang.",
 			"sniffing": "Sporer de bedste formater til dig…",
+			"table": {
+				"bitrate": "Bitrate",
+				"choose": "Vælg en stream",
+				"codec": "Codec",
+				"details": "Detaljer",
+				"fps": "FPS",
+				"notes": "Noter",
+				"quality": "Kvalitet",
+				"range": "Interval",
+				"resolution": "Opløsning",
+				"size": "Størrelse"
+			},
 			"total": "I alt",
 			"video": "Video",
 			"withAudio": "med lyd"
+		},
+		"header": {
+			"backToExplore": "Udforsk",
+			"backToUrlDeck": "URL-skærm"
 		},
 		"listPrompt": {
 			"backgroundHint": "Med {{profileName}}. Har den flere end {{count}} videoer, spørger Downloads, hvor mange.",
@@ -1066,6 +1377,10 @@
 			"videoLabel": "Kun denne video",
 			"videoPickHint": "Opsæt kun den video, du åbnede. Listen indlæses ikke.",
 			"withProfile": "Med {{profileName}}"
+		},
+		"options": {
+			"outputTitle": "Output- og metadataindstillinger",
+			"sponsorBlockTitle": "SponsorBlock-filtrering"
 		},
 		"output": {
 			"embedChapters": {
@@ -1149,10 +1464,8 @@
 			"durationUnknown": "live",
 			"heading": "Elementer i afspilningslisten",
 			"headingGeneric": "Videoer, der skal downloades",
-			"itemCountAudio_one": "{{count}} nummer",
-			"itemCountAudio_other": "{{count}} numre",
-			"itemCountBulk_one": "{{count}} URL",
-			"itemCountBulk_other": "{{count}} URL'er",
+			"inlineBatchDefault": "Standard for parti",
+			"inlineProfilesToggle": "Profiler pr. element i listen",
 			"itemCount_one": "{{count}} video",
 			"itemCount_other": "{{count}} videoer",
 			"loadingItems": "Henter afspilningsliste…",
@@ -1172,6 +1485,7 @@
 			"probeLimitAlertTitle": "Scanningen af afspilningslisten er begrænset",
 			"probeLimitAlertTitleGeneric": "Scanningen er begrænset",
 			"rangeApply": "Anvend interval",
+			"rangeApplyShort": "Anvend",
 			"rangeFrom": "Fra",
 			"rangeTo": "Til",
 			"removeFromListCount_one": "Fjern {{count}} fra listen",
@@ -1179,11 +1493,16 @@
 			"removedCount_one": "{{count}} fjernet",
 			"removedCount_other": "{{count}} fjernet",
 			"restore": "Gendan",
+			"rowSelectionTip": "Tip: Klik på en vilkårlig række for at skifte markering",
+			"searchClear": "Ryd søgning",
+			"searchEmptyDesc": "Prøv et andet søgeord, eller ryd filteret for at vise alle indlæste elementer.",
+			"searchEmptyTitle": "Ingen matchende elementer",
+			"searchPlaceholder": "Filtrér numre i afspilningslisten efter sang, kunstner eller URL…",
 			"selectAll": "Vælg alle",
 			"selectNone": "Fravælg alle",
-			"selectedCount_one": "{{count}} valgt",
-			"selectedCount_other": "{{count}} valgt",
+			"selectedTotalTag": "{{selected}} af {{total}} valgt",
 			"sortApi": "Rækkefølge i afspilningslisten",
+			"sortDurationAsc": "Korteste",
 			"sortFetchingDates": "Henter uploaddatoer…",
 			"sortLabel": "Sortér",
 			"sortUploadAsc": "Ældste først",
@@ -1202,6 +1521,7 @@
 			"heading": "Vælg kvalitet til partiet",
 			"itemCount_one": "{{count}} element",
 			"itemCount_other": "{{count}} elementer",
+			"selectedCount": "{{count}} valgt",
 			"subhead": "Hver video afgør det valgte niveau uafhængigt — afspilningslister med blandet indhold virker uden overraskelser."
 		},
 		"playlistProfiles": {
@@ -1223,7 +1543,6 @@
 			"action": {
 				"changeGlobalShort": "Skift global",
 				"chooseFolder": "Vælg målmappe",
-				"chooseIcon": "Vælg profilikon",
 				"removeLanguage": "Fjern {{code}}",
 				"reset": "Nulstil profil",
 				"resetDisabledHint": "Denne profil bruger allerede de indbyggede indstillinger",
@@ -1263,6 +1582,7 @@
 			},
 			"dialogDescription": "Én genbrugelig opsætning til Hurtig download, Bulk-URL'er og afspilningslister.",
 			"dialogTitle": "Downloadprofil",
+			"dialogTitleNamed": "Rediger profil — {{profileName}}",
 			"error": {
 				"changeGlobalDestination": "Kunne ikke ændre det globale mål.",
 				"folderPicker": "Kunne ikke åbne mappevælgeren. Angiv en sti manuelt.",
@@ -1275,10 +1595,11 @@
 				"goal": "Optimer til",
 				"icon": "Profilikon",
 				"languages": "Sprog",
-				"name": "Profilnavn",
 				"nameAndIcon": "Profilnavn og ikon",
 				"nativeAudio": "Original lyd",
 				"overridePath": "Sti til tilsidesættelse for profil",
+				"pinToUrl": "Fastgør til hurtigprofiler på URL-skærmen",
+				"pinToUrlHint": "Vis i 1-kliks-skiftelinjen på URL-skærmen (maks. {{count}})",
 				"quality": "Kvalitet",
 				"resolution": "Opløsning",
 				"source": "Kilde",
@@ -1298,6 +1619,7 @@
 					"tag": "MP4 · H.264"
 				}
 			},
+			"howProfilePicks": "Sådan vælger denne profil",
 			"icon": {
 				"archive": "Arkiv",
 				"audio": "Lyd",
@@ -1310,6 +1632,7 @@
 				"podcast": "Podcast",
 				"video": "Video"
 			},
+			"iconSelected": "Ikon: {{label}}",
 			"mediaMode": {
 				"audioOnly": {
 					"description": "Musik eller podcasts"
@@ -1335,13 +1658,13 @@
 				"subtitlesOnly": "Denne profil sætter kun undertekstfiler i kø. Video, lyd, SponsorBlock og mediekonvertering springes over."
 			},
 			"panel": {
-				"advanced": {
-					"description": "Profiler arver det globale mål, medmindre du angiver en tilsidesættelse for profilen.",
-					"title": "Avancerede indstillinger"
-				},
 				"downloadType": {
 					"description": "Vælg den primære måde, du vil downloade på.",
 					"title": "Downloadtype"
+				},
+				"extras": {
+					"description": "De ekstra filer, denne profil skriver, og de dele, den springer over.",
+					"title": "Ekstra"
 				},
 				"identity": {
 					"description": "Navn og ikon, der vises i Hurtig download, Bulk-URL'er og profillister.",
@@ -1351,6 +1674,10 @@
 					"enabledCount_one": "{{count}} aktiveret",
 					"enabledCount_other": "{{count}} aktiveret",
 					"title": "Outputindstillinger"
+				},
+				"saving": {
+					"description": "Hvor denne profil gemmer, og hvilket navn hver fil får.",
+					"title": "Hvor der gemmes"
 				},
 				"sponsorBlock": {
 					"title": "SponsorBlock"
@@ -1375,6 +1702,17 @@
 				"manualAndAuto": "Manuelle og automatiske",
 				"manualFirst": "Manuelle først, derefter automatiske",
 				"manualOnly": "Kun manuelle"
+			},
+			"tabBadge": {
+				"audio": "Lyd",
+				"best": "Bedst",
+				"subtitles": "Tekster"
+			},
+			"tabs": {
+				"basics": "Grundlæggende & medier",
+				"extras": "Ekstra & SB",
+				"save": "Hvor der gemmes",
+				"subtitles": "Undertekster"
 			}
 		},
 		"profileSwitchRow": {
@@ -1388,10 +1726,6 @@
 				"saveTo": "mappe",
 				"sponsorBlock": "SponsorBlock",
 				"subtitles": "undertekster"
-			},
-			"callout": {
-				"body": "Undertekster, SponsorBlock, ekstra ting som miniaturen, mappe og filnavn var tidligere separate trin. Klik på en række for at ændre den.",
-				"title": "Alle de andre indstillinger findes nu på denne side"
 			},
 			"changeFormat": "Skift format",
 			"changed": "Ændret fra {{profile}}: {{areas}}. Gælder kun for dette download.",
@@ -1409,7 +1743,6 @@
 				"sponsorBlock": "SponsorBlock",
 				"subtitles": "Undertekster"
 			},
-			"rowsHeading": "Alt det andet",
 			"save": {
 				"action": "Gem profil",
 				"description": "Beholder disse indstillinger som en profil, du kan vælge næste gang. Din profil til Hurtig download forbliver uændret.",
@@ -1462,17 +1795,21 @@
 		"steps": {
 			"confirm": "Bekræft",
 			"folder": "Gem",
+			"formatAndQuality": "Format og kvalitet",
 			"formats": "Format",
+			"options": "SponsorBlock og output",
 			"output": "Output",
 			"playlistItems": "Afspilningsliste",
 			"playlistItemsGeneric": "Videoer",
 			"playlistPresets": "Kvalitet",
 			"playlistProfiles": "Profiler",
 			"review": "Gennemgang",
+			"saveAndQueue": "Gem og kø",
 			"sponsorblock": "SponsorBlock",
 			"subtitles": "Undertekster",
 			"url": "URL"
 		},
+		"stepsNav": "Downloadtrin",
 		"subtitles": {
 			"autoAssNote": "Automatiske undertekster gemmes som SRT i stedet for ASS — for YouTube-videoer renses de for gentagelser fra rullende cues, hvilket vores ASS-konverter endnu ikke kan efterligne.",
 			"autoBadge": "Auto",
@@ -1496,9 +1833,21 @@
 			"sectionAuto": "Automatisk genereret",
 			"sectionManual": "Manuel"
 		},
+		"summary": {
+			"estimated": "Anslået",
+			"extras": "Ekstra",
+			"format": "Format",
+			"label": "Hvad dette download vil gøre",
+			"notSet": "Ikke angivet",
+			"savingTo": "Gemmer i",
+			"sponsorBlock": "SponsorBlock",
+			"subtitles": "Undertekster",
+			"unknownSize": "Ukendt",
+			"untitled": "Ikke analyseret endnu"
+		},
 		"tabsNavAria": "Navigation for downloadprofiler",
+		"title": "Interaktiv download",
 		"url": {
-			"advanced": "Avanceret",
 			"autoRemoveCompleted": {
 				"description": "Fjerner et download fra listen Downloads få sekunder efter, at det er færdigt. Filerne bliver i din mappe; mislykkede og annullerede downloads bliver på listen.",
 				"label": "Fjern færdige downloads"
@@ -1508,8 +1857,6 @@
 				"label": "Prøv mislykkede downloads igen",
 				"unit": "gange"
 			},
-			"bulkButton": "Bulk-URL'er",
-			"bulkTooltip": "Tilføj og sæt flere URL'er i kø.",
 			"clearAria": "Ryd URL",
 			"clipboard": {
 				"autofilledLink": "Link tilføjet fra udklipsholderen",
@@ -1519,10 +1866,8 @@
 				},
 				"noLink": "Intet link i udklipsholderen",
 				"readFailed": "Udklipsholderen kunne ikke læses — indsæt linket i feltet i stedet",
-				"replacedLink": "Erstattet med det kopierede link",
 				"toggle": "Overvåg udklipsholderen",
-				"toggleDescription": "Udfyld automatisk URL-feltet, når du kopierer et videolink.",
-				"undo": "Fortryd"
+				"toggleDescription": "Udfyld automatisk URL-feltet, når du kopierer et videolink."
 			},
 			"closeToTray": {
 				"toggle": "Skjul i systembakken ved lukning",
@@ -1547,7 +1892,6 @@
 				"clear": "Ryd",
 				"enabledButNoBrowser": "Vælg en browser for at bruge cookies",
 				"enabledButNoFile": "Vælg en fil for at bruge cookies",
-				"exploreDescription": "Bruger kun dit login i Udforsk, når et download har brug for det.",
 				"exploreDisabled": "Fanen Udforsk er slået fra, så downloads bruger ikke dit login i Udforsk. Slå den til under Udforsk nedenfor.",
 				"extensionChrome": "Hent cookies.txt LOCALLY (Chrome)",
 				"extensionFirefox": "cookies.txt (Firefox)",
@@ -1555,14 +1899,66 @@
 				"helpLink": "Hvordan eksporterer jeg cookies?",
 				"openExplore": "Åbn Udforsk",
 				"placeholder": "Ingen fil valgt",
+				"profileHelp": "For en browser, der ikke står på listen, som Floorp, Helium eller Falkon, skal du vælge den, den bygger på (Firefox eller Chromium), og vælge dens profilmappe. Hvis du ikke kan se mappen, så skriv dens sti i mappedialogen.",
+				"profileHiddenLinux": "Profilmapper er skjulte: Tryk på Ctrl+H i mappedialogen for at vise dem.",
+				"profileLabel": "Profilmappe (valgfri)",
+				"profilePlaceholder": "Browserens standardprofil",
 				"recommended": "Anbefalet",
 				"risk": "Risiko: En cookies.txt indeholder alle indloggede sessioner for den browser — hold den privat.",
+				"signInStoppedWorking": "{{site}} holdt op med at virke med dit login",
+				"signInStoppedWorkingDetail": "Downloads fra {{site}} kører nu uden login. Log ind på {{site}} igen i <explore>Udforsk</explore>, så bruger Creelbox det.",
 				"sourceBrowser": "Browser",
 				"sourceExplore": "Login i Udforsk",
 				"sourceFile": "Fil",
 				"sourceLabel": "Cookiekilde",
 				"sourceOff": "Fra",
-				"toggleDescription": "Hjælper med videoer, som din egen konto kan se, f.eks. dine private videoer."
+				"toggleDescription": "Hjælper med videoer, som din egen konto kan se, f.eks. dine private videoer.",
+				"useSignInAgain": "Brug mit login igen"
+			},
+			"deck": {
+				"allProfiles": "Alle {{count}} profiler & brugerdefineret",
+				"autoDownloadHint": "Et link, du kopierer, starter med det samme med {{profileName}}",
+				"autoDownloadTitle": "Download kopierede links automatisk",
+				"batchPlaceholder": "Indsæt flere URL'er (én pr. linje) — Creelbox fjerner automatisk dubletter…",
+				"batchPull_one": "Hent {{count}} URL",
+				"batchPull_other": "Hent {{count}} URL'er",
+				"batchReady_one": "Klar {{count}} URL",
+				"batchReady_other": "Klar {{count}} URL'er",
+				"batchRemove": "Fjern {{url}}",
+				"batchScope": "Anvender den aktive profil på hvert element",
+				"clipboardDismiss": "Luk",
+				"clipboardTitle": "Link i udklipsholderen",
+				"clipboardUse": "Brug link",
+				"dedupe_one": "{{count}} dublet ryddet",
+				"dedupe_other": "{{count}} dubletter ryddet",
+				"headingAccent": "hent det rent.",
+				"headingLead": "Smid et link,",
+				"modeBatch": "Indsæt flere",
+				"modeLabel": "Ét link eller en liste",
+				"modeSmart": "Smart-URL",
+				"output": "Output",
+				"peekEntries_one": "{{count}} element",
+				"peekEntries_other": "{{count}} elementer",
+				"peekFailed": "Kunne ikke læse dette link. Knapperne nedenfor virker stadig.",
+				"peekLooking": "Læser linket…",
+				"peekPickTracks": "Vælg spor",
+				"peekSizeApprox": "~{{size}} ansl.",
+				"peekWillPull": "Henter: {{what}}",
+				"pinnedDockCount": "{{used}} / {{total}} fastgjort",
+				"pinnedDockMeta": "Træk kort hertil for at ændre rækkefølge • Klik på nålen på enhver profil nedenfor",
+				"pinnedDockTitle": "Hurtigprofiler på URL-skærmen — 1-kliks skift",
+				"placeholder": "Indsæt en vilkårlig URL — eller flere links (ét pr. linje)…",
+				"pullsClear": "Ryd færdige",
+				"pullsMore_one": "{{count}} mere i Downloads",
+				"pullsMore_other": "{{count}} flere i Downloads",
+				"pullsOpen": "Åbn Downloads",
+				"pullsTitle": "Aktive & seneste downloads",
+				"quickProfiles": "Hurtigprofiler — 1-kliks skift",
+				"ready": "YouTube & over 2.000 websteder klar",
+				"smartDisabledHint": "Tilstanden til flere links forbliver aktiv, så længe der er flere links i feltet.",
+				"subtitle": "Indsæt en enkelt video, en afspilningsliste eller flere URL'er — Creelbox tilpasser sig automatisk.",
+				"switchProfile": "Skift profil",
+				"title": "URL-streamdæk"
 			},
 			"downloadConnections": {
 				"description": "Fremskynder store downloads ved at hente flere dele af en video på én gang. Højere værdier øger risikoen for, at et websted begrænser dig.",
@@ -1607,8 +2003,6 @@
 				"globalLabel": "Global genvej",
 				"recording": "Tryk på taster…",
 				"reset": "Nulstil til standard",
-				"sectionDescription": "Download det link, du kopierer, fra en hvilken som helst app uden at åbne Creelbox.",
-				"sectionTitle": "Global genvejstast",
 				"test": "Test",
 				"toggle": "Aktivér global genvejstast",
 				"toggleDescriptionDetail": "Kopiér et videolink i en vilkårlig app, og tryk på genvejen: Creelbox sætter det i kø med din aktive profil uden at skifte vindue. Et link til en video i en afspilningsliste downloader videoen."
@@ -1624,9 +2018,7 @@
 				"label": "Grænse for downloadhastighed",
 				"off": "Fra"
 			},
-			"mascotBusy": "Downloader i baggrunden… Jeg kan multitaske 😎",
 			"mascotCollection": "Hurtig sætter indlæste elementer i kø med {{profileName}}. Med Interaktiv kan du først gennemse eller vælge elementer.",
-			"mascotIdle": "Smid et link, og lad Creelbox hente det ✨",
 			"mascotSingle": "Hurtig starter ét download med {{profileName}}. Brug Interaktiv til engangsændringer.",
 			"mascotVideoInList": "Dette link nævner en video og den liste, den ligger i: download kun videoen, eller listen.",
 			"nativeAudioPreference": {
@@ -1664,11 +2056,9 @@
 				}
 			},
 			"openedLink": {
-				"added": "Link åbnet i Creelbox",
-				"replaced": "Erstattet med linket åbnet i Creelbox"
+				"added": "Link åbnet i Creelbox"
 			},
 			"pasteLink": "Indsæt link",
-			"placeholder": "https://...",
 			"playlistProbeLimit": {
 				"current": "Nuværende grænse: {{count}} elementer",
 				"custom": "Brugerdefineret…",
@@ -1705,11 +2095,16 @@
 				"to": "til"
 			},
 			"profile": {
+				"active": "Aktiv",
 				"activeLabel": "Aktiv profil",
+				"activeUnpinned": "Aktiv: {{profileName}} (ikke fastgjort)",
 				"badgeBuiltIn": "Indbygget",
 				"badgeCustom": "Brugerdefineret",
 				"badgeDisabled": "Skjult",
+				"badgeGlobal": "Global",
 				"badgeModified": "Ændret",
+				"badgeOff": "Fra",
+				"badgeOn": "Til",
 				"builtinName": {
 					"audio-only": "Kun lyd",
 					"balanced": "Afbalanceret 720p",
@@ -1725,7 +2120,16 @@
 					"small-file": "Lille fil 480p",
 					"subtitles-only": "Kun undertekster"
 				},
+				"capabilityOverride": "Tilsidesættelse",
+				"capabilitySponsorBlock": "SB",
+				"capabilitySubtitles": "+Tekster",
 				"changeGlobalDestination": "Skift globalt mål",
+				"chooseFolder": "Vælg en anden mappe…",
+				"custom": "Brugerdefineret",
+				"density": {
+					"grid": "Gittervisning",
+					"list": "Kompakt liste"
+				},
 				"destinationDetail": {
 					"global": "Bruger globalt mål",
 					"globalSubfolder": "Bruger globalt mål + profilens undermappe",
@@ -1736,12 +2140,26 @@
 				"destinationFallback": "Mål",
 				"edit": "Rediger",
 				"editActive": "Rediger aktiv profil",
-				"enableHint": "Skjulte profiler bliver her, men forsvinder fra alle profilvælgere.",
+				"emptySlotHint": "Fastgør nedenfor",
+				"emptySlotTitle": "Plads #{{index}}",
 				"enableToggleAria": "Vis profil i vælgere: {{profileName}}",
+				"filter": {
+					"all": "Alle",
+					"audio": "Lyd & tekster",
+					"custom": "Brugerdefineret",
+					"hidden": "Skjult",
+					"pinned": "Fastgjort til URL",
+					"video": "Video"
+				},
+				"hidden": "Skjult",
+				"hiddenToggle": "Skjult",
 				"lastEnabledHint": "Behold mindst én profil tilgængelig.",
+				"libraryEmpty": "Ingen profil matcher det.",
+				"libraryEmptyClear": "Ryd søgning og filter",
 				"manageProfiles": "Administrer profiler",
 				"menuDescription": "Skift den aktive profil til Hurtig download, Bulk-URL'er og afspilningslister.",
 				"menuTitle": "Skift profil",
+				"modified": "Ændret",
 				"movableProfile": "profil, der kan flyttes",
 				"moveCancelled": "Flytning annulleret. {{profileName}} bliver på position {{position}} af {{count}}.",
 				"moveDropped": "{{profileName}} blev placeret på position {{position}} af {{count}}.",
@@ -1751,14 +2169,25 @@
 				"movePickedUp": "{{profileName}} blev samlet op. Den står på position {{position}} af {{count}}.",
 				"newProfile": "Ny profil",
 				"outputMissing": "Denne profil gemmer i en mappe, der ikke er angivet. Vælg en mappe i profilen, eller sæt den tilbage til standard.",
-				"panelDescription": "Opret, vælg, rediger eller fjern genbrugelige downloadopsætninger.",
 				"panelTitle": "Downloadprofiler",
+				"pinAria": "Fastgør {{profileName}} til URL-skærmen",
+				"pinnedFull": "URL-skærmen viser {{count}} ad gangen. Fastgør flere, så venter de på en ledig plads.",
+				"previewOnUrl": "Forhåndsvis på URL-skærmen",
 				"remove": "Fjern",
-				"reorderHint": "Træk en profil for at flytte den. Alle profilvælgere følger denne rækkefølge.",
 				"reset": "Nulstil",
+				"resetOrder": "Nulstil rækkefølge",
 				"savesTo": "Gemmer i",
+				"searchLabel": "Søg i profiler",
+				"searchPlaceholder": "Søg i profiler, 4K, H.264…",
+				"selected": "Valgt",
 				"switchAria": "Skift downloadprofil: {{profileName}}",
-				"switchTitle": "Skift downloadprofil"
+				"switchTitle": "Skift downloadprofil",
+				"unpinAria": "Frigør {{profileName}} fra URL-skærmen",
+				"urlSlot": "URL #{{index}}",
+				"use": "Brug",
+				"useGlobalFolder": "Brug den globale mappe",
+				"visible": "Synlig",
+				"visibleBadge": "{{visible}} synlige • {{pinned}} fastgjort til URL"
 			},
 			"proxy": {
 				"clear": "Ryd",
@@ -1776,26 +2205,6 @@
 			"reports": {
 				"toggle": "Send anonyme livstegn og opsætningsrapporter",
 				"toggleDescription": "Ingen sporing. Én gang om dagen sender et anonymt livstegn appversion, installationskanal, operativsystem, sprog, land og omtrent hvor længe siden Creelbox blev installeret, så vi kan tælle aktive og nye brugere. Når Creelbox opsætter eller opdaterer sin download-motor eller sine medieværktøjer, rapporterer den også, om det lykkedes, og omtrent hvor lang tid det tog. Ingen id'er, URL'er, videotitler eller filnavne."
-			},
-			"settings": {
-				"behaviorDescription": "Global adfærd, der også påvirker profilstyrede downloads.",
-				"behaviorHeading": "Downloadadfærd",
-				"inputHeading": "Input"
-			},
-			"style": {
-				"aurora": {
-					"description": "Glaspaneler over en bevægelig himmel. Kræver grafikacceleration.",
-					"label": "Aurora"
-				},
-				"minimal": {
-					"description": "Solide, rolige flader. Kører let på enhver computer.",
-					"label": "Minimal"
-				},
-				"modeDescription": "Begge stilarter fås i lys og mørk.",
-				"modeLabel": "Stil",
-				"panelDescription": "Sådan ser Creelbox ud. Skift mellem lys og mørk i sidefoden.",
-				"panelTitle": "Udseende",
-				"unavailableNotice": "{{style}} kræver grafikacceleration, som ikke er tilgængelig lige nu, så Creelbox viser {{fallback}}."
 			},
 			"tabs": {
 				"profiles": "Profiler",

@@ -1,28 +1,28 @@
 const TECH_CONTENT = `<details>
-<summary><strong>Stack</strong></summary>
+<summary><strong>堆疊</strong></summary>
 
 - **Electron** — 跨平台桌面外殼
 - **React 19** + **TypeScript** — UI
 - **Tailwind CSS v4** — 樣式
 - **Zustand** — 狀態管理
-- **yt-dlp** + **ffmpeg** — 下載與混流引擎（兩者都在執行時取得：yt-dlp 保持最新，ffmpeg/ffprobe 只安裝一次並在更新後保留）
+- **yt-dlp** + **ffmpeg** — 下載與混流引擎（執行時擷取：yt-dlp 保持最新，ffmpeg/ffprobe 安裝一次並在更新後保留）
 - **Vite** + **electron-vite** — 建置工具
 - **Vitest** + **Playwright** — 單元測試與端到端測試
 
 </details>
 
 <details>
-<summary><strong>從原始碼建置</strong></summary>
+<summary><strong>先決條件與平台設定 — 所有平台、Windows、macOS 與 Linux</strong></summary>
 
-### 前置要求 — 所有平台
+### 所有平台
 
-| 工具    | 版本 | 安裝 |
-| ------- | ------- | ------- |
-| Git     | 任意     | [git-scm.com](https://git-scm.com) |
+| 工具 | 版本 | 安裝 |
+| --- | --- | --- |
+| Git | 任意 | [git-scm.com](https://git-scm.com) |
 | Node.js | 24.21.0 | \`mise install\` 或 \`.node-version\` |
-| Bun     | 1.4.2  | \`mise install\` 或 \`package.json\` \`packageManager\` |
+| Bun | 1.4.2 | \`mise install\` 或 \`package.json\` \`packageManager\` |
 
-推薦安裝 \`mise\`，然後在 checkout 中執行 \`mise install\`。如果不用 mise，請先按 \`.node-version\` 手動啟用 Node.js，並按 \`package.json\` 啟用 Bun，再執行 \`bun run bootstrap\`。
+建議：安裝 \`mise\`，然後在 checkout 中執行 \`mise install\`。若無 mise，請在執行 \`bun run bootstrap\` 前，手動從 \`.node-version\` 啟用 Node.js，並從 \`package.json\` 啟用 Bun。
 
 ### Windows
 
@@ -30,7 +30,7 @@ const TECH_CONTENT = `<details>
 powershell -c "irm bun.sh/install.ps1 | iex"
 \`\`\`
 
-原生 rebuild 可能需要 Visual Studio Build Tools 和 Python。
+原生重建可能需要 Visual Studio Build Tools (桌面開發 C++) 與 Python。
 
 ### macOS
 
@@ -39,397 +39,187 @@ brew install mise
 xcode-select --install
 \`\`\`
 
-克隆後，在 checkout 中執行 \`mise trust && mise install\`。如果你的 shell 已經使用 \`fnm\`、\`nvm\` 或 Homebrew Bun，請在 \`~/.zshrc\` 中啟用 mise，讓 Creelbox 使用 Node.js 24.21.0 和 Bun 1.4.2：
+複製後，在 checkout 中執行 \`mise trust && mise install\`。如果您的 shell 已經使用 \`fnm\`、\`nvm\` 或 Homebrew Bun，請在 \`~/.zshrc\` 中啟用 mise，讓 Creelbox 取得 Node.js 24.21.0 與 Bun 1.4.2：
 
 \`\`\`bash
-printf '\n# mise\nif command -v mise >/dev/null 2>&1; then\n  eval "$(mise activate zsh)"\nfi\n' >> ~/.zshrc
+printf '\\n# mise\\nif command -v mise >/dev/null 2>&1; then\\n  eval "$(mise activate zsh)"\\nfi\\n' >> ~/.zshrc
 exec zsh
 \`\`\`
 
-### Linux（Ubuntu / Debian）
+### Linux (Ubuntu / Debian)
 
 \`\`\`bash
 curl -fsSL https://bun.sh/install | bash
 
-# 建置和 Electron 執行時依賴
+# 建置 + Electron 執行時依賴
 sudo apt install -y build-essential python3 tar libgtk-3-0 libnss3 libasound2t64
 
-# 僅 E2E 測試（Electron 需要顯示器）
+# 僅 E2E 測試 (Electron 需要顯示器)
 sudo apt install -y xvfb
 \`\`\`
 
-### 克隆並執行
+</details>
+
+### 複製並執行
 
 \`\`\`bash
 git clone https://github.com/MFayizE/Creelbox
 cd Creelbox
 mise trust
-mise install           # 推薦；如果已手動啟用固定版本工具，可跳過
+mise install
 bun run bootstrap
 bun run doctor
-bun run dev            # 使用 Vite renderer 執行 Electron 應用程式
+bun run dev
 \`\`\`
 
-### 打包發行版
+### 建置與打包
 
 \`\`\`bash
 bun run build        # 型別檢查 + 編譯
-bun run dist         # 為目前系統打包
+bun run dist         # 為目前作業系統打包
 bun run dist:win     # 在受支援的主機上打包 Windows 目標
 \`\`\`
 
-> \`bun run bootstrap\` 會安裝依賴、重建 Electron 應用程式程式依賴、驗證 Electron、為開發準備嵌入式 ffmpeg/ffprobe，並安裝 Playwright Chromium。發行版本在執行時於應用程式資料目錄中管理 yt-dlp、ffmpeg 和 ffprobe；它們都不包含在安裝程式中。
-
-</details>`;
+> \`bun run bootstrap\` 會安裝依賴、重建 Electron 原生模組、驗證 Electron、為開發準備嵌入式 ffmpeg/ffprobe，並安裝 Playwright Chromium。發行版本會在執行時於您的應用程式資料夾中乾淨地擷取 yt-dlp、ffmpeg 與 ffprobe — 安裝程式中不包含這些檔案。`;
 
 export const zhHant = {
-  icon_alt: "Creelbox 吉祥物",
-  hero_image_alt: "貼上連結，或隨意瀏覽。Creelbox 的網址畫面與內建瀏覽器，正在進行下載。",
+  icon_alt: "Creelbox 圖示",
+  hero_image_alt: "Creelbox：網址畫面中已準備好下載的連結，旁邊是內建瀏覽器。",
   hero_banner_line1: "貼上連結，",
   hero_banner_line2: "或隨意瀏覽。",
-  title: "適用於 YouTube 和 2000 多個網站的免費開源下載工具，內建瀏覽器。支援 Windows、macOS 和 Linux。",
-  hero_promise: "無廣告、無使用限制，也不會誘導你付費升級。",
-  intro_workflow_h2: "瀏覽、登入、下載",
-  intro_workflow: "**貼上連結，或直接在應用程式內瀏覽。** 在探索分頁下載你正在瀏覽的影片、播放清單或頻道，也可以對連結按右鍵進行下載。",
-  intro_signin: "在某個網站登入一次，即可下載你的帳號有權存取的內容，包括私人影片、「稍後觀看」和「喜歡的影片」清單。無需匯出 Cookie。[進一步瞭解探索](#why-explore)。",
-  dl_requirements: "**系統需求：** Windows 10/11 · macOS 13+（Intel 或 Apple Silicon）· Linux（AppImage、Flatpak 或 tar.gz）。",
-  chip_browser: "內建瀏覽器",
-  chip_signin: "使用自己的帳號登入",
-  chip_resolution: "最高 8K",
-  chip_framerate: "60 影格/秒",
-  chip_dolby: "Dolby 音訊",
-  chip_clip: "影片片段",
-  chip_playlists: "播放清單",
-  chip_subtitles: "字幕",
-  chip_sites: "2000 多個網站",
-  privacy_anonymous_reports: "**不進行追蹤。** Creelbox 只傳送匿名報告，用於統計使用者人數和修正問題，絕不會傳送你的連結、影片、檔案或帳號。你可以在設定中控制這些報告。",
-  privacy_explore_sign_ins: "探索單獨儲存登入資訊，與瀏覽器分開，登入一律在網站自己的頁面上完成。每次下載只會使用對應網站的登入資訊，使用時重新讀取，並在結束後刪除其副本。在設定中登出探索後，儲存的登入資訊也會被清除。",
-  chip_browser_encoded: "%E5%85%A7%E5%BB%BA%E7%80%8F%E8%A6%BD%E5%99%A8",
-  chip_signin_encoded: "%E4%BD%BF%E7%94%A8%E8%87%AA%E5%B7%B1%E7%9A%84%E5%B8%B3%E8%99%9F%E7%99%BB%E5%85%A5",
-  chip_resolution_encoded: "%E6%9C%80%E9%AB%98%208K",
-  chip_framerate_encoded: "60%20%E5%BD%B1%E6%A0%BC%2F%E7%A7%92",
-  chip_dolby_encoded: "Dolby%20%E9%9F%B3%E8%A8%8A",
-  chip_clip_encoded: "%E5%BD%B1%E7%89%87%E7%89%87%E6%AE%B5",
-  chip_playlists_encoded: "%E6%92%AD%E6%94%BE%E6%B8%85%E5%96%AE",
-  chip_subtitles_encoded: "%E5%AD%97%E5%B9%95",
-  chip_sites_encoded: "2000%20%E5%A4%9A%E5%80%8B%E7%B6%B2%E7%AB%99",
+  title: "**通用桌面影片下載器**，適用於 YouTube 和 2,000 多個網站 — 內建真實瀏覽器。<br />免費、開源，且可永久保留在 **Windows、macOS 和 Linux** 上。",
+  tagline: "無廣告。無帳號。無推銷。除了下載內容本身，不會有任何資料離開您的電腦。",
   read_in_label: "閱讀語言：",
+  read_in_summary: "以 {{LANG_COUNT}} 種語言閱讀此 README",
   badge_release_alt: "釋出",
   badge_build_alt: "建置",
+  badge_platforms_alt: "平台",
   badge_license_alt: "授權條款",
   badge_i18n_alt: "語言",
-  discord_badge_text: "加入 Discord 社群",
-  discord_badge_encoded: "%E5%8A%A0%E5%85%A5%20Discord%20%E7%A4%BE%E7%BE%A4",
   cta_latest: "↓ 安裝 Creelbox",
-  cta_website: "官網",
-  website_url: "https://creelbox.com/",
-  star_cta: "如果 Creelbox 幫你節省了時間，點個 ⭐ 讓更多人發現它。",
-  ai_notice:
-    "> 🌐 這是 AI 輔助翻譯。[英文 README](README.md) 是內容基準。發現錯誤？歡迎 [建立 PR](../../pulls)。",
+  cta_screens: "探索畫面",
+  cta_source: "從原始碼建置",
+  cta_issue: "回報問題",
   last_updated: "最後更新：{{LAST_UPDATED}}。",
   toc_heading: "目錄",
-  why_h2: "為什麼選 Creelbox",
-  features_h2: "功能",
-  dl_h2: "安裝和首次啟動",
-  privacy_h2: "隱私",
-  faq_h2: "常見問題",
-  roadmap_h2: "開發藍圖",
-  tech_h2: "技術堆疊",
-  why_intro: "與最常見的替代方案逐項比較：",
-  why_r1: "免費，無付費版",
-  why_r2: "開源",
-  why_r3: "僅本機處理",
-  why_r5: "無使用上限",
-  why_r6: "跨平台桌面應用程式",
-  why_r7: "字幕 + SponsorBlock",
-  why_r8: "內建瀏覽器（瀏覽、登入、下載）",
-  why_r9: "不必匯出 Cookie，就能下載你的帳號可觀看的影片",
-  why_table_note:
-    "⚠️ = 部分支援，或僅限付費版。4K Video Downloader 用於私人影片的應用程式內登入是付費功能；多數免費的 yt-dlp 圖形介面只接受 Cookie 檔案，或讀取你網頁瀏覽器中的 Cookie。",
-  why_summary:
-    "Creelbox 只做一件事：無論你是貼上連結，還是在 Explore 中找到影片，都能取得乾淨的本機檔案。無付費推銷、無資料收集。",
-  why_explore_h3: "單純的 yt-dlp 包裝程式做不到的事：Explore 分頁",
-  why_explore_intro:
-    "多數免費的 YouTube 下載器只是在 yt-dlp 之上加一個網址輸入框。Creelbox 同樣使用 yt-dlp，但它還有 **Explore**，一個內建於應用程式中的瀏覽器，可開啟 YouTube 或任何其他網站。Explore 補上了網址輸入框做不到的功能：",
-  why_explore_1:
-    "**不必匯出 Cookie，就能下載你的帳號可觀看的影片** — 你的私人影片、你的「稍後觀看」和「喜歡的影片」清單、已通過年齡驗證的帳號上的年齡限制影片，以及其他網站上需要你登入的頁面。單純的包裝程式需要你匯出 cookies.txt，或讀取你網頁瀏覽器中的 Cookie。在 Creelbox 中，你只要在 Explore 登入一次，其餘的都交給它處理",
-  why_explore_4: "**不必複製連結** — 在 Explore 中找到影片、播放清單或頻道，一鍵即可下載，或對頁面上的任何連結按右鍵",
-  why_explore_5: "**需要時再開啟廣告攔截** — 點一下盾牌，Explore 就會攔截其頁面上的廣告和追蹤器",
-  feat_explore_h3: "Explore：在 Creelbox 內瀏覽網頁",
-  feat_explore_1:
-    "**Explore 分頁** — 在 Creelbox 內瀏覽 YouTube 或任何其他網站，不必複製連結就能下載你找到的內容。**下載 · *你的設定*** 會把你正在看的影片、播放清單或頻道加入佇列；旁邊的箭頭可切換設定，魔術棒則開啟逐步下載，讓你選擇格式、字幕等",
-  feat_explore_6: "**按右鍵下載** — 在 Explore 中對任何影片、播放清單或頻道連結按右鍵，即可用你的設定下載、從 **使用設定檔下載** 選擇其他設定、開啟逐步下載，或複製連結。不必先逐一開啟影片",
-  feat_explore_7:
-    "**精簡版面** — 在 Explore 工具列按一下，就會把 Creelbox 的分頁移進去，讓頁面有更多空間",
-  feat_explore_2:
-    "**位址列** — 輸入文字即可搜尋 YouTube，或輸入任何網址開啟該網站",
-  feat_explore_3:
-    "**需要帳號的下載** — 在 Explore 登入一次，Creelbox 就能下載你的帳號可觀看的影片：你的私人影片、已通過年齡驗證的帳號可看的年齡限制影片，以及你的「稍後觀看」和「喜歡的影片」清單。你也可以在 Explore 登入其他網站，這些網站的下載在需要時會使用該登入。Creelbox 仍預設先在未登入狀態下下載，只有當下載因帳號可解決的原因失敗時才會使用你在 Explore 的登入",
-  feat_explore_4:
-    "**建議使用備用帳號** — Explore 的首屏會說明原因：使用帳號下載有一定風險，該帳號可能被限制。想清除所有登入時，隨時可在設定中登出 Explore",
-  feat_explore_5:
-    "**廣告攔截** — 預設關閉。點一下 Explore 工具列上的盾牌，即可攔截其頁面上的廣告和追蹤器，不影響下載。對已登入的帳號，YouTube 可能會抵制廣告攔截",
-  feat_quality_h3: "畫質與格式",
-  feat_quality_1: "最高 **8K（4320p）**、4K UHD（2160p）、1440p、1080p、720p、480p、360p",
-  feat_quality_2: "**高影格率與 HDR**依原樣保留 — 60 fps、HDR10",
-  feat_quality_3:
-    "**音訊** — 將僅音訊匯出為 MP3、M4A/AAC、Opus 或 WAV。在互動式下載中，可用時選擇來源的原生環繞聲/Dolby 音軌（AC-3、E-AC-3、5.1、DRC），或設定全域預設 **優先環繞聲 / Dolby**",
-  feat_quality_4:
-    "**有目標的設定檔** — *最佳畫質*（AV1 · VP9）或 *智慧型電視*（MP4 · H.264），不重新編碼即可儲存為自動、MP4、MKV 或 WebM。HDR 可選 *自動*（僅在螢幕能顯示時）、*SDR* 或 *HDR*",
-  feat_quality_5:
-    "**每種解析度都有每種編碼** — 逐步下載會在每個解析度下並列顯示 AV1、VP9 和 H.264，讓你挑選電視或剪輯軟體能播放的那一種",
-  feat_quality_6:
-    "**看清串流的真實情況** — YouTube 以 AI 放大的尺寸、AI 配音的音訊語言、增強位元率的串流、360° 影片，以及損毀或有浮水印的副本都會被標示。除非你允許，設定檔會略過 AI 放大的串流",
-  feat_privacy_h3: "隱私與控制",
-  feat_privacy_1: "100% 本機處理 — 下載直接從 YouTube 到你的硬碟",
-  feat_privacy_2: "無登入、無 Cookie、無 Google 帳號繫結",
-  feat_privacy_3: "檔案直接儲存到你選擇的資料夾",
-  feat_workflow_h3: "工作流程",
-  feat_workflow_12: "**全域下載快速鍵** — 在任意應用中複製連結後按 `Ctrl+Shift+D`（macOS 為 `Cmd+Shift+D`），Creelbox 會用目前設定直接加入佇列，無需開啟視窗，並以通知確認。預設開啟，可重新繫結",
-  feat_workflow_1:
-    "**靈活的開始模式** — 選擇引導式單個下載、播放清單/頻道選擇器、批次貼上 URL、使用已儲存預設值的 Quick Download，或在 Explore 中瀏覽並下載",
-  feat_workflow_2:
-    "**中央下載佇列** — 單個、播放清單、批次或快速任務都會進入同一個地方，用於查看進度、暫停、繼續、取消、重試和控制優先順序",
-  feat_workflow_3:
-    "**剪貼簿監控** — 複製影片連結後，回到 Creelbox 時會自動填入 URL 輸入框；若不是你想要的，可以按 **復原**。Creelbox 忙碌時，連結會等你回到「URL」分頁再填入（可在設定中關閉）",
-  feat_workflow_4:
-    "**自動清理 URL** — 剝除追蹤參數（`si`、`pp`、`utm_*`、`fbclid`、`gclid`）並展開 `youtube.com/redirect` 跳轉連結",
-  feat_workflow_5: "**托盤模式** — 關閉視窗後下載在後臺繼續執行",
-  feat_workflow_6: "**{{LANG_COUNT}} 種語言** — 自動檢測系統語系，可隨時切換",
-  feat_workflow_7:
-    "**播放清單同步** — 將播放清單與本機資料夾重新比對，跳過已下載的影片；建立一個 `.m3u` 播放清單檔案，並在每個影片下載後更新",
-  feat_workflow_8:
-    "**速度和節奏控制** — 限制下載頻寬、設定同時取得影片的分段數量，並用預設新增請求延遲（*關閉 · 平衡 · 謹慎 · 自訂*）",
-  feat_workflow_9:
-    "**檔名模板** — 使用 `{title}`、`{uploader}`、`{id}`、`{date}`、`{year}`、`{resolution}`、`{site}`、`{categories}`、`{artist}`、`{album}`、`{track}` 和 `{playlist_index}` 依你的方式命名下載檔案，可全域設定或按下載設定分別設定",
-  feat_workflow_10:
-    "**同時下載數與自動重試** — 選擇佇列中同時進行的下載數量，讓遇到網路或伺服器問題的下載由 Creelbox 自動重試，每次嘗試前等待更久",
-  feat_workflow_11:
-    "**播放清單逐項設定** — 為播放清單中的每個影片分配各自的下載設定，而不是整份清單用同一套設定，一次即可將部分影片存為完整畫質、其餘僅存為音訊",
-  feat_workflow_13:
-    "**Quick Download 在背景執行** — 連結會立即出現在「下載」中並在那裡準備，附有 **檢視** 的提示加以確認，URL 輸入框隨即清空，方便貼上下一個連結。前面的還在準備時，可以繼續開始任意多個",
-  feat_workflow_14:
-    "**「下載」會告訴你哪些需要處理** — Creelbox 讀取不了某個連結時，該列會說明原因並提供解決辦法：重試、開啟 Cookie，或在 Explore 登入。Cookie 關閉時，登入後點選 **使用 Explore 登入** 會幫你重試。超過載入上限的播放清單會在其所在列等你選擇：全部、前幾個，或先檢閱。「下載」分頁會顯示等你處理的列數",
-  feat_workflow_15:
-    "**只下載影片的一部分** — 在「Format」畫面選擇開始與結束時間或某個章節，Creelbox 就只儲存該範圍，檔名會在影片 ID 後加上該範圍。剪輯點會落在最近的關鍵影格上；開啟精確剪輯則改為重新編碼",
-  feat_workflow_16:
-    "**自動移除已完成的下載** — 選用：已完成的下載會在 5 秒後從清單中消失。檔案仍保留在磁碟上，失敗的下載則會留在清單中",
-  feat_workflow_17:
-    "**「下載」中的大小與缺少** — 可排序的 **大小** 欄顯示每個下載佔用多少空間，**缺少** 則標示在 Creelbox 之外被移動或刪除的檔案",
-  feat_workflow_18:
-    "**Aurora 或極簡，深色或淺色** — 在流動天空上的玻璃面板，或安靜的純色表面；可從頁尾切換。沒有圖形加速的電腦會自動使用極簡",
-  feat_workflow_19:
-    "**Mac 選單列** — 在 macOS 上，可從選單列開啟設定（`Cmd+,`）、設定下載速度限制、切換樣式與主題，並開啟記錄或儲存診斷檔案",
-  feat_workflow_20:
-    "**從任何下載修改設定檔** — 調整某個下載後，可以更新它所依據的設定檔（附變更預覽），或將這些設定另存為新設定檔。切換設定檔時會詢問是否保留你的修改",
-  feat_post_h3: "字幕與後處理",
-  feat_post_1:
-    "**字幕**以 SRT、VTT 或 ASS 格式下載 — 手動或自動生成，支援任意可用語言",
-  feat_post_2: "儲存到影片旁邊、嵌入 `.mkv`，或整理到 `Subtitles/` 子資料夾",
-  feat_post_3:
-    "**SponsorBlock** — 跳過或章節標記贊助商、片頭、片尾、自我推廣片段",
-  feat_post_4:
-    "**嵌入後設資料** — 標題、上傳日期、頻道、描述、封面圖和章節標記寫入檔案",
-  feat_post_5:
-    "**僅字幕批次** — 貼上網址清單或開啟播放清單，選擇「字幕」，即可只取得每部影片的字幕檔案",
-  feat_sites_h3: "YouTube + 2000 個網站",
-  feat_sites_1:
-    "**YouTube，全面支援** — 影片、Shorts、頻道、播放清單、YouTube Music 和Podcast作為一等來源處理",
-  feat_sites_2:
-    "**透過 yt-dlp 支援 2000+ 個其他網站** — Twitch、TikTok、Dailymotion、VK、SoundCloud、Bandcamp、archive.org、Streamable 等眾多網站",
-  feat_sites_3: "**僅音訊和字幕**在所有支援的網站上均可使用，不限於 YouTube",
-  feat_sites_4:
-    "若某個網站發生變化，yt-dlp 每週釋出修復，Creelbox 在啟動時自動更新二進位檔",
-  shot1_cap: "<b>快速下載首頁</b><br/>貼上網址，用目前設定一鍵下載",
-  shot2_cap:
-    "<b>可重複使用的下載設定</b><br/>將格式、畫質和輸出儲存為預設——每次下載重複使用",
-  shot3_cap: "<b>多語言音軌</b><br/>精確選擇影片自帶的音訊語言",
-  shot4_cap: "<b>環繞聲 / Dolby 音訊</b><br/>識別並保留 5.1 和 Dolby 音軌",
-  shot5_cap: "<b>批次網址模式</b><br/>貼上清單，自動去重，一次全部加入佇列",
-  shot6_cap: "<b>並行下載佇列</b><br/>多個下載同時進行，即時顯示進度",
-  hotkey_fig_alt: "Creelbox 全域下載快速鍵 — Windows 和 Linux 上按 Ctrl+Shift+D，macOS 上按 Cmd+Shift+D，把複製的連結直接送入下載佇列",
-  hotkey_fig_cap: "<b>全域下載快速鍵</b><br/>隨處複製連結，按一次——立即進入佇列並開始下載",
-  shot7_cap: "<b>播放清單逐項設定</b><br/>為每個影片指定各自的設定——部分存為 4K，其餘僅存為音訊",
-  shot8_cap: "<b>Explore</b><br/>在 Creelbox 內瀏覽 YouTube 或任何其他網站，用目前設定下載你正在看的頁面",
-  shot9_cap: "<b>Explore 首屏</b><br/>快速了解 Explore，以及為什麼用備用帳號登入更安全",
-  shot10_cap: "<b>「下載」告訴你哪些需要處理</b><br/>連結在背景準備；失敗的會提供解決辦法，較長的播放清單則等你選擇",
-  shot11_cap: "<b>只下載影片的一部分</b><br/>選擇開始與結束時間，或某個章節 — Creelbox 只會儲存該範圍",
-  shot12_cap: "<b>設定檔編輯器</b><br/>細部調整設定檔：檔案類型、解析度、字幕、儲存位置、檔名範本等",
-  shot13_cap: "<b>深色或淺色，玻璃或純色</b><br/>四種外觀任你選：動態天空上的玻璃面板，或安靜的純色介面，皆提供深色與淺色",
-  shot14_cap: "<b>8K HDR 60 幀</b><br/>影片提供的每種解析度、編碼與 HDR 串流，並排呈現",
+  nav_start: "3 種下載方式",
+  nav_screens: "4 個畫面",
+  nav_can: "支援內容",
+  nav_sites: "2,000+ 網站",
+  nav_install: "安裝",
+  nav_privacy: "隱私權",
+  nav_faq: "常見問題",
+  nav_tech: "建置",
+  start_h2: "三種開始下載的方式",
+  start_paste_h3: "貼上連結",
+  start_paste: "複製任何網址，當您切換回 Creelbox 時，它已準備就緒。按一下即可使用目前設定檔將其直接傳送到佇列；再按一下即可開啟逐步格式選擇器。",
+  start_browse_h3: "瀏覽至該處",
+  start_browse: "**探索**是內建於應用程式中的真實多分頁瀏覽器。以您習慣的方式找到影片，點擊**下載**、對任何連結按右鍵，或透過頁面偵測器抓取多個串流。",
+  start_hotkey_h3: "使用快速鍵",
+  start_hotkey: "在任何應用程式中按下全域快速鍵（`Ctrl+Shift+D` / `Cmd+Shift+D`），即可將剪貼簿中的連結加入佇列，無需切換視窗，讓您在閱讀的同時開始下載。",
+  screens_h2: "四個畫面",
+  screen_url_h3: "網址",
+  screen_url_subtitle: "單一連結與批次處理",
+  screen_url: "貼上一個連結，Creelbox 會讀取實際內容（單一影片、播放清單、頻道或直播），並提供合適的選項。一次貼上多個連結，系統會自動清除重複項目。",
+  screen_explore_h3: "探索",
+  screen_explore_subtitle: "內建即時瀏覽器",
+  screen_explore: "一個擁有即時分頁的真實瀏覽器：離開分頁後返回，它仍保持捲動位置並持續播放。在此登入一次即可擷取私人或會員影片，無需匯出 Cookie 檔案，此外還具備目前頁面的串流偵測器。",
+  screen_downloads_h3: "下載",
+  screen_downloads_subtitle: "佇列與檢查器",
+  screen_downloads: "所有進行中與已完成的項目，以可排序/搜尋的表格或寬敞的卡片呈現。依狀態、類型或網站篩選；對勾選的列進行批次操作；在側邊面板檢查已寫入的檔案、路徑與原始日誌。",
+  screen_profiles_h3: "設定檔",
+  screen_profiles_subtitle: "已儲存的下載配方",
+  screen_profiles: "設定檔是針對<em>「該如何下載？」</em>問題的預存答案，包含解析度、編解碼器、字幕、SponsorBlock、資料夾與檔案名稱。最多可將 5 個設定檔釘選到網址快速列，或為播放清單項目指派個別設定檔。",
+  more_screenshots_summary: "更多截圖 — 批次網址、設定檔編輯器、探索登入、8K HDR、剪輯與主題",
+  shot_bulk_cap: "批次網址列",
+  shot_editor_cap: "設定檔編輯器與檔案名稱代碼",
+  shot_explore_cap: "探索登入安全指引",
+  shot_8k_cap: "8K HDR 與編解碼器選擇",
+  shot_audio_cap: "多語言音訊軌",
+  shot_part_cap: "範圍滑桿與章節剪輯",
+  shot_per_item_cap: "播放清單項目個別設定檔覆寫",
+  shot_themes_cap: "深色與淺色主題",
+  can_h2: "支援內容",
+  can_quality_h3: "畫質與音質",
+  can_quality_summary: "• 最高 **8K (4320p) / 4K HDR10** (60 fps) 或精簡的 480p–720p<br/>• **最佳畫質 (AV1 · VP9)** 或 **Smart TV (MP4 · H.264)**<br/>• 預設跳過 YouTube **AI 升頻**串流<br/>• 相容立體聲、**環繞音效 / Dolby** 音訊與多語言音軌<br/>• **僅音訊**（保持原樣或轉為 MP3、M4A、Opus、WAV、FLAC）與僅字幕",
+  can_quality_1: "最高 **8K (4320p)**，包含 4K UHD、1440p、1080p、720p 及更低解析度",
+  can_quality_2: "**60 fps 與 HDR10** 保持原樣，絕不壓縮",
+  can_quality_3: "**AV1、VP9 與 H.264** — 選擇編解碼器，或讓設定檔自動偏好設定",
+  can_quality_4: "網站提供的**環繞音效與 Dolby** 音訊軌",
+  can_quality_5: "單一影片中的**多種音訊語言**，可於下載時選擇",
+  can_quality_6: "**僅音訊**，保持原樣或轉換為 MP3、M4A、Opus、WAV 或 FLAC",
+  can_pick_h3: "選擇內容",
+  can_pick_summary: "• 單一影片、Mix、播放清單、頻道與直播<br/>• 選擇範圍（例如 `1–10`）、章節、精確剪輯或特定音軌<br/>• **為播放清單項目指派不同設定檔**<br/>• **SponsorBlock** — 標記為章節或剪除 7 種分類<br/>• 嵌入章節、中繼資料、封面與 `.m3u` 播放清單",
+  can_pick_1: "**影片片段** — 拖曳範圍或選擇章節，在需要時進行精確剪輯",
+  can_pick_2: "**播放清單與頻道** — 全部下載、下載前 N 個，或下載您勾選的項目",
+  can_pick_3: "**字幕** — 網站提供的任何語言，可嵌入或儲存為獨立檔案，若無字幕則自動產生字幕",
+  can_pick_4: "**SponsorBlock** 片段標記為章節或直接剪除",
+  can_pick_5: "**縮圖、章節與中繼資料**寫入檔案中",
+  can_where_h3: "儲存位置",
+  can_where_summary: "• 全域目的地或個別設定檔資料夾覆寫<br/>• 自動設定檔與播放清單子資料夾，附帶 `.m3u` 清單<br/>• **14 種檔案名稱代碼** (`{title}`, `{uploader}`, `{id}`, `{date}`, `{resolution}`, `{playlist_index}`…)<br/>• 在範本中使用 `/` 自動分類至巢狀資料夾<br/>• 溫和的請求步調與速度限制，防止觸發速率限制",
+  can_where_1: "每個設定檔一個資料夾，或全部儲存於同一處",
+  can_where_2: "來自範本的檔案名稱 — 標題、上傳者、日期、解析度、索引",
+  can_where_3: "播放清單保持為資料夾，並附帶 `.m3u` 檔案",
+  can_where_4: "同時進行多個下載，並可視需要設定速度上限",
+  sites_h2: "網站",
+  sites_line: "Creelbox 可從 **YouTube** 及 **2,000 多個其他影片、音訊與廣播網站**下載 — 包括 Vimeo、Twitch、SoundCloud、Bandcamp、Reddit、Dailymotion 和 PeerTube。由執行時管理的 `yt-dlp` 與 `FFmpeg` 引擎驅動，這些引擎會在應用程式內自動更新，無需任何命令列設定。",
+  dl_h2: "安裝",
+  dl_requirements: "**系統需求：** Windows 10/11 (x64) · macOS 13+ (Apple Silicon & Intel) · Linux (AppImage, Flatpak 或 tar.gz) — 無需 Python、FFmpeg 或 CLI 工具。",
+  dl_oneline_note: "安裝指令碼會為您的機器選擇正確的版本並將其加入 PATH。",
   dl_platform_col: "平台",
-  dl_format_col: "格式",
-  dl_oneline_note:
-    "僅提供 x86_64 版本。沒有 `curl`？請將 `curl -fsSL` 換成 `wget -qO-`。",
-  dl_win_scoop:
-    "更喜歡 Scoop？ `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`",
-  dl_win_format: "安裝版（NSIS）或可攜版 `.exe`",
-  dl_mac_format: "`.dmg`（Intel + Apple Silicon）",
-  dl_linux_format: "`.AppImage` 或 `.flatpak`（沙箱）",
-  dl_grab: "取得最新版本 →",
-  dl_pkg_h3: "透過套件管理器安裝",
-  dl_channel_col: "管道",
-  dl_command_col: "指令",
-  dl_win_h3: "Windows：安裝版 vs 可攜版",
-  dl_win_col_installer: "NSIS 安裝版",
-  dl_win_col_portable: "可攜版 `.exe`",
-  dl_win_r1: "需要安裝",
-  dl_win_r1_installer: "是",
-  dl_win_r1_portable: "否 — 任意位置直接執行",
-  dl_win_r2: "自動更新",
-  dl_win_r2_installer: "✅ 應用程式內更新",
-  dl_win_r2_portable: "❌ 需手動下載",
-  dl_win_r3: "啟動速度",
-  dl_win_r3_installer: "✅ 更快",
-  dl_win_r3_portable: "⚠️ 冷啟動較慢",
-  dl_win_r4: "新增到開始選單",
-  dl_win_r5: "解除安裝方便",
-  dl_win_r5_portable: "❌ 刪除檔案即可",
-  dl_win_rec:
-    "**建議：** 使用 NSIS 安裝版以獲得自動更新和更快的啟動速度。使用可攜版 `.exe` 實現免安裝、不寫登錄檔。",
-  dl_win_smartscreen_h4: "Windows SmartScreen 警告",
-  dl_win_smartscreen_intro:
-    "首次啟動時，您可能會看到 **«Windows protected your PC»** 或 **«Unknown publisher»**。這適用於 `Creelbox-win-x64-Setup.exe` 和 `Creelbox-win-x64-Portable.exe`。Creelbox 是免費開源軟體，Windows 版本未使用付費憑證籤名，這正是 SmartScreen 將它們標示的原因。這**不**代表 Creelbox 自動就是不安全的。要繼續操作：",
-  dl_win_smartscreen_step1: "點選 **More info**。",
-  dl_win_smartscreen_step2: "點選 **Run anyway**。",
-  dl_win_smartscreen_official:
-    "請僅從官方 GitHub Releases 頁面下載 Creelbox。如果您從其他網站取得了該檔案，或有人傳送給您，請刪除它並從官方來源重新下載。原始碼是公開的，如果您願意，可以自行審查或編譯 Creelbox。",
-  dl_macos_h3: "macOS 首次啟動",
-  dl_macos_warning:
-    "Creelbox 還沒有程式碼簽名，所以 macOS Gatekeeper 首次啟動時可能會顯示應用已損壞警告。這是預期行為，並不表示檔案真的損壞了。",
-  dl_macos_m1_h4: "Terminal 方法：",
-  dl_macos_step1: "將已掛載 DMG 中的 `Creelbox.app` 拖到 `/Applications`。",
-  dl_macos_step2: "開啟 Terminal，執行 `sudo xattr -dr com.apple.quarantine /Applications/Creelbox.app`。",
-  dl_macos_step3: "執行 `open /Applications/Creelbox.app`。",
-  dl_macos_step4:
-    "如果應用路徑不同，請把 `/Applications/Creelbox.app` 替換為你的安裝路徑。",
-  dl_macos_step5: "如果 `sudo` 要求輸入密碼，請輸入你的 Mac 密碼。",
-  dl_macos_after: "移除 quarantine 後，Creelbox 會正常開啟。",
-  dl_macos_m2_h4: "Terminal 方法：",
-  dl_macos_note:
-    "macOS 建置透過 CI 在 Apple Silicon 和 Intel runner 上生成。如遇問題，請 [建立 issue](../../issues) — macOS 使用者意見回饋會直接影響 macOS 測試週期。",
-  dl_linux_h3: "Linux 首次啟動",
-  dl_linux_intro: "AppImage 直接執行 — 無需安裝。只需將檔案標記為可執行。",
-  dl_linux_m1_text:
-    "**檔案管理器：** 右鍵 `.AppImage` → **屬性** → **許可權** → 啟用 **允許作為程式執行**，然後雙擊執行。",
-  dl_linux_m2_h4: "終端：",
-  dl_linux_fuse_text: "如果仍無法啟動，可以不掛載直接執行 — 無需 FUSE 軟體包：",
-  dl_linux_targz_h4: "普通壓縮包（無需 FUSE，無需安裝）：",
-  dl_linux_targz_text: "`.tar.gz` 版本就是去掉 AppImage 外殼的同一個應用 — 解壓到任意位置直接執行。無需安裝程式，也無需 FUSE 軟體包。",
-  dl_linux_arch_note: "**釋出頁面上的 Linux 下載僅提供 x86_64。** 在 ARM64 裝置（樹莓派、Asahi Linux）上 Flatpak 可以安裝，但啟動時會失敗並報 `bwrap: execvp ldconfig: Exec format error`。",
-  dl_warning_h3: "為什麼可能會看到警告",
-  dl_warning_p1:
-    "Creelbox 是開源軟體，採用 GPLv3 授權條款。Windows 和 macOS 版本**未經程式碼簽名** — Apple Developer ID 和 Windows EV 程式碼簽名憑證每年各需數百美元，對於獨立專案來說完全自掏腰包。沒有這些簽名，Windows SmartScreen 和 macOS Gatekeeper 在首次啟動時會向你發出警告。這些警告的意思是*你的系統不認識該釋出者* — 並不意味著 Creelbox 是惡意軟體。",
-  dl_warning_p2:
-    "三種自行驗證 Creelbox 的方式，按嚴格程度遞增：\n\n- **查看原始碼。** 每一行都在 [GitHub](https://github.com/MFayizE/Creelbox) 上，你也可以[從原始碼建置](#tech)。\n- **驗證 SHA256。** 將你的檔案與釋出的 [`SHA256SUMS`](../../releases/latest) 對比 — 見下方[驗證你的下載](#verify)。\n- **執行第三方掃描。** 將檔案上傳至 [VirusTotal](https://www.virustotal.com)。",
-
-  dl_win_first_h3: "Windows 首次啟動",
-  shot_smartscreen_more_alt:
-    'SmartScreen "Windows protected your PC" dialog with the "More info" link highlighted',
-  shot_smartscreen_run_alt:
-    'SmartScreen dialog after expanding More info, showing the "Run anyway" button',
-  dl_win_defender_h4: "如果 Windows Defender 標記或刪除了檔案",
-  dl_win_defender_p:
-    "Defender 啟發式規則有時會將未簽名的 NSIS 安裝套件和 Electron 可攜版標記為可疑。如果 Defender 隔離了 `Creelbox-win-x64-Setup.exe` 或 `Creelbox-win-x64-Portable.exe`，請從 **Windows Security → Virus & threat protection → Protection history** 還原，然後在 **Manage settings → Add or remove exclusions** 中將 Creelbox 可執行檔案新增為允許項。與 SmartScreen 一樣，觸發原因是缺少釋出者簽名，而非檢測到惡意軟體。",
-
-  dl_macos_first_h3: "macOS 首次啟動",
-  dl_macos_intro:
-    "Creelbox 還沒有為 macOS 進行程式碼簽名，所以從 DMG 安裝後，Gatekeeper 可能會顯示嚇人的 *\"Creelbox.app is damaged and can't be opened\"* 對話方塊。這個提示表示 macOS 將未簽名應用放入了 quarantine；並不表示應用檔案真的損壞。目前 macOS 上可靠的修復方式是 Terminal：",
-  dl_macos_sequoia_h4: "目前 macOS 的 Terminal 修復方法",
-  dl_macos_sequoia_intro:
-    "將 Creelbox 複製到 Applications 後使用 Terminal：",
-  dl_macos_sequoia_step1: "將 `Creelbox.app` 從掛載的 DMG 拖入 `/Applications`。",
-  dl_macos_sequoia_step2:
-    "開啟 Terminal，執行這兩條指令：",
-  dl_macos_sequoia_step3:
-    "執行 `open /Applications/Creelbox.app` 來啟動 Creelbox。",
-  dl_macos_sequoia_step4:
-    "如果應用路徑不同，請把 `/Applications/Creelbox.app` 替換為你的安裝路徑。",
-  dl_macos_sonoma_h4: "舊版 macOS 的 Terminal 修復方法",
-  dl_macos_sonoma_step1: "將 `Creelbox.app` 從掛載的 DMG 拖入 `/Applications`。",
-  dl_macos_sonoma_step2:
-    "開啟 Terminal，從 `/Applications/Creelbox.app` 移除 quarantine。",
-  dl_macos_sonoma_step3:
-    "移除 quarantine 後，從 Terminal 或 Finder 啟動 Creelbox。",
-  dl_macos_damaged_h4:
-    "Gatekeeper quarantine 修復",
-  dl_macos_damaged_p:
-    "第一條指令會從已安裝的 Creelbox 副本中移除 quarantine 屬性。第二條指令會啟動應用。`sudo` 可能會要求輸入你的 Mac 密碼；Terminal 在輸入時不會顯示字元。",
-  dl_macos_arch_note:
-    "**Apple Silicon vs Intel：** 在搭載 M 系列晶片（M1 / M2 / M3 / M4）的 Mac 上，請下載 `arm64` DMG。在 Intel Mac 上，請下載 `x64` DMG。執行錯誤版本仍可透過 Rosetta 啟動，但速度會明顯變慢。",
-
-  dl_linux_first_h3: "Linux 首次啟動",
-  dl_linux_appimagelauncher:
-    "**可選桌面整合：** 安裝一次 [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher)，此後雙擊任意 AppImage 即可自動註冊到啟動器選單 — 無需手動建立 `.desktop` 檔案。",
-
-  dl_verify_h3: "驗證你的下載（SHA256）",
-  dl_verify_intro:
-    "每次釋出都會在二進位檔旁邊附上 `SHA256SUMS` 檔案。為確認下載檔案在傳輸過程中未被損壞或篡改，請在本機對檔案進行雜湊計算，並與 `SHA256SUMS` 中對應的行進行比對。開啟最新發布頁 → **Assets** → 下載 `SHA256SUMS`。",
-  dl_verify_win_label: "Windows (PowerShell or Command Prompt):",
-  dl_verify_mac_label: "macOS (Terminal):",
-  dl_verify_linux_label: "Linux (Terminal):",
-  dl_verify_vt_text:
-    "想要第三方惡意軟體掃描？將檔案上傳到 [VirusTotal](https://www.virustotal.com)。小型引擎給出少量通用啟發式標記對於未簽名的 Electron 應用程式來說屬於正常；主流引擎大面積檢測才是真正值得警惕的情況。",
-
-  dl_pm_intro: "已經在用套件管理器？可以跳過手動下載流程。",
-
-  privacy_p1:
-    "下載透過 [yt-dlp](https://github.com/yt-dlp/yt-dlp) 直接從 YouTube 取得到你選擇的資料夾 — 不經過任何第三方伺服器。觀看歷史、下載歷史、URL 和檔案內容均保留在你的裝置上。",
-  faq_q1: "真的免費嗎？",
-  faq_a1: "是的 — GPLv3 授權條款，無付費版，無功能限制。",
-  faq_q11: "Creelbox 和其他 yt-dlp 圖形介面有什麼不同？",
-  faq_a11:
-    "多數免費的 yt-dlp 圖形介面只是接收連結的包裝程式。Creelbox 加入了 **Explore**，一個內建於應用程式中的瀏覽器，可開啟 YouTube 或任何其他網站：你可以邊瀏覽邊下載，無需複製連結；只要在其中登入一次，就能下載你的帳號可觀看的影片，例如你的私人影片，以及你的「稍後觀看」和「喜歡的影片」清單，無需匯出 Cookie。參見[為什麼選 Creelbox](#why)。",
-  faq_q2: "能下載哪些影片畫質？",
-  faq_a2:
-    "YouTube 提供的都行：8K（4320p）、4K UHD（2160p）、1440p、1080p、720p、480p、360p，以及純音訊。60 fps 和 HDR 流依原樣保留，逐步下載還能讓你在每個解析度下選擇 AV1、VP9 或 H.264。",
-  faq_q3: "能將音訊提取為 MP3 嗎？",
-  faq_a3:
-    "可以。在格式選單裡選擇*僅音訊*，然後選擇 MP3、M4A/AAC、Opus 或 WAV。",
-  faq_q4: "如何下載需要 YouTube 帳號的影片？",
-  faq_a4:
-    "在 Explore 分頁中登入一次。之後 Creelbox 就能下載你的帳號可觀看的影片：你的私人影片、已通過年齡驗證的帳號可看的年齡限制影片，以及你的「稍後觀看」和「喜歡的影片」清單。只有當下載因帳號可解決的原因失敗時才會使用該登入，其他下載與之前一樣。這就是 Cookie 設定中的 **Explore 登入** 選項，排在第一位並標有「推薦」，首次開啟 Explore 時 Creelbox 會為你選取它。yt-dlp 的 wiki 指出[已登入狀態下的自動化可能會標記 Google 帳號](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies)，因此使用備用帳號是更安全的選擇。",
-  faq_q5: "YouTube 更新後還能繼續使用嗎？",
-  faq_a5:
-    "yt-dlp 在啟動時自動更新，YouTube 一旦發生變化，Creelbox 會及時釋出修復。當下載需要登入時，如果你已在 Explore 中登入，Creelbox 會使用該登入；Cookie 設定中還可使用來自檔案或瀏覽器的 Cookie。",
-  faq_q6: "Creelbox 支援哪些語言？",
-  faq_a6:
-    "立即可用的 {{LANG_COUNT}} 種語言：{{LANG_NAME_LIST}}。 Creelbox 會在首次啟動時自動檢測作業系統語言，你也可以隨時從工具列的語言選擇器切換。Runtime locale JSON 位於 src/shared/i18n/locales/，面向譯者的 PO catalog 位於 i18n/locales/ — 歡迎在 GitHub 上建立 PR 貢獻。",
-  faq_q7: "需要額外安裝其他軟體嗎？",
-  faq_a7:
-    "不需要。yt-dlp、ffmpeg 和 ffprobe 會在首次啟動時自動下載並快取到你的電腦上。之後無需任何額外設定。",
-  faq_q8: "能下載播放清單或整個頻道嗎？",
-  faq_a8:
-    "可以，兩者都支援。貼上播放清單或頻道 URL（例如 `youtube.com/@handle`、`/channel/UC…`、`/c/Name`、`/user/Old`）；選擇要掃描的項目數量，然後將整個清單加入佇列或選擇特定影片。日期範圍篩選即將推出。",
-  faq_q9: 'macOS 提示"應用已損壞" — 怎麼處理？',
-  faq_a9:
-    "這是 macOS Gatekeeper 在攔截未簽名應用，並非真正損壞。請查看 [macOS first launch](#macos-first-launch)，其中有移除 quarantine 並啟動 Creelbox 的 Terminal 指令。",
-  faq_q10: "下載 YouTube 影片合法嗎？",
-  faq_a10:
-    "這取決於你所在的國家以及你下載的內容。只下載你自己擁有的內容、已獲授權下載的內容，或你所在國家的法律允許你複製的內容。你需要自行負責遵守 YouTube 的[服務條款](https://www.youtube.com/t/terms)及當地著作權法律。參見[使用條款](#terms)。",
-  plan_intro: "仍在計劃中 — 大致按優先順序排序：",
-  plan_col1: "功能",
-  plan_col2: "描述",
-  plan_r1_name: "**播放清單與頻道篩選**",
-  plan_r1_desc: "列舉播放清單或頻道時的日期範圍篩選",
-  plan_r2_name: "**YouTube 音軌偏好**",
-  plan_r2_desc:
-    "當 YouTube 提供多個音軌時，設定全應用程式預設口語音軌，並允許每個設定單獨覆蓋",
-  plan_r3_name: "**更強的重試恢復**",
-  plan_r3_desc: "為不穩定或有問題的網路連線中斷的下載提供新的重試路徑",
-  plan_r4_name: "**完整下載管理器面板**",
-  plan_r4_desc: "將佇列面板擴充套件為更完整的管理器，包括為排隊專案更改目標資料夾",
-  plan_r5_name: "**定時下載**",
-  plan_r5_desc: "在設定時間啟動佇列（適合連夜批次下載）",
-  plan_r9_name: "**AUR 套件**",
-  plan_r9_desc: "在 Arch Linux 與 Omarchy 上以 `yay -S creelbox-bin` 安裝",
-  plan_cta: "有想法？[提交請求](../../issues) — 社羣意見決定優先順序。",
+  dl_format_col: "下載",
+  dl_notes_col: "備註",
+  dl_win_package_note: "標準 NSIS 安裝程式 (`Setup.exe`) 或免安裝可攜版 (`.exe`)。",
+  dl_mac_package_note: "拖曳至 `Applications` (Apple Silicon & Intel)，或透過 Homebrew cask 安裝。",
+  dl_linux_package_note: "AppImage (`chmod +x`)、Flatpak 套件或可攜式 `.tar.gz` 封存檔。",
+  dl_cli_summary: "Homebrew 與單行 Shell 安裝指令",
+  dl_grab: "取得最新版本",
+  dl_win_first_h3: "Windows：首次啟動",
+  dl_win_smartscreen_intro: "Creelbox 尚未進行程式碼簽章，因此 Windows SmartScreen 首次執行時會發出警告。請選擇**其他資訊**，然後選擇**仍要執行**。每個版本發布時提供的校驗碼可讓您在執行前驗證檔案。",
+  dl_macos_first_h3: "macOS：首次啟動",
+  dl_macos_first: "Homebrew cask 會為您處理此問題。如果您直接下載了 `.dmg`，macOS 會顯示無法驗證該應用程式；請在 Finder 中透過 **Control 鍵 + 按一下 → 開啟**來開啟，或清除隔離標記：",
+  dl_linux_first_h3: "Linux：首次啟動",
+  dl_linux_first: "AppImage 需要執行權限 (`chmod +x`)。Flatpak 和 tar.gz 版本可直接執行。在 Wayland 上，Creelbox 使用 portal 進行檔案對話框。",
+  shot_smartscreen_more_alt: "Windows SmartScreen，已反白顯示「其他資訊」",
+  shot_smartscreen_run_alt: "Windows SmartScreen，已反白顯示「仍要執行」",
+  privacy_h2: "隱私",
+  privacy_tip_title: "預設以本機為優先。",
+  privacy_tip_body: "Creelbox 沒有使用者帳號、廣告或追蹤。您的下載內容、設定檔與探索瀏覽器工作階段嚴格保留在您的電腦上。",
+  privacy_1: "**未經詢問，資料絕不外流。** Creelbox 預設唯一的流量是傳送至您指定的網站，以及傳送至 GitHub 以進行自身更新與執行時 `yt-dlp` / `FFmpeg` 工具的更新。",
+  privacy_2: "**可選的匿名心跳（預設關閉）：** 若在 *設定 → 行為* 中啟用，將傳送每日 Ping，僅包含應用程式版本、安裝管道、作業系統、語言、國家與引擎設定健康狀態 — **絕不包含 ID、網址、影片標題或檔案名稱**。",
+  privacy_3: "**登入資訊保持隔離。** 探索中的工作階段存在於磁碟上隔離的瀏覽器設定檔中；Creelbox 從不讀取、複製或上傳這些資訊。",
+  privacy_4: "**您的媒體庫即為純檔案。** 佇列狀態與設定檔位於您的使用者資料夾中；刪除它們，Creelbox 就會遺忘。*儲存診斷資訊*會在打包日誌前移除您的作業系統使用者名稱/路徑。",
+  privacy_warn_title: "使用 Cookie / 探索登入時的帳號注意事項：",
+  privacy_warn_body: "YouTube 等網站可能會標記（有時會限制）下載工具所使用 Cookie 的帳號。如果您為了下載私人或年齡限制影片而在探索中登入，請盡可能使用次要帳號。",
+  faq_h2: "常見問題",
+  faq_q1: "我需要自己安裝 yt-dlp 或 FFmpeg 嗎？",
+  faq_a1: "不需要。Creelbox 會在首次執行時擷取兩者，並自動保持 yt-dlp 為最新狀態。FFmpeg 安裝一次後，會在更新後保留。",
+  faq_q2: "為什麼下載器內要內建瀏覽器？",
+  faq_a2: "因為有些影片只有在登入帳號後才能看見，且尋找影片比複製網址更容易。在探索中登入意味著 Creelbox 可以擷取您的私人影片、「稍後觀看」與「喜歡的影片」清單，而無需您匯出 Cookie 檔案。",
+  faq_q3: "使用第二個帳號是個好主意嗎？",
+  faq_a3: "對於 YouTube 來說，是的。從單一帳號頻繁下載可能會引起注意。基於這個原因，Creelbox 在首次使用時建議使用次要帳號，選擇權在您手中。",
+  faq_q4: "網站變更時會失效嗎？",
+  faq_a4: "有時會短暫失效。yt-dlp 是負責適應變更的工具，而 Creelbox 會自動保持其更新，因此大多數問題無需更新應用程式即可自動修復。",
+  faq_q5: "為什麼「最佳畫質」(AV1 / VP9) 有時無法在 QuickTime 或舊款電視上播放？",
+  faq_a5: "AV1 和 VP9 以最小的檔案大小提供最清晰的畫質，並可在 VLC、mpv 和現代瀏覽器中流暢播放。若要在舊款電視、QuickTime 或影片編輯器上確保相容性，請選擇任何 **Smart TV (MP4 · H.264)** 設定檔。",
+  faq_q6: "我可以只下載音訊或避免大型播放清單的速率限制嗎？",
+  faq_a6: "可以 — 提取音訊並保持原樣，或轉換為 MP3、M4A、Opus、WAV 或 FLAC，並嵌入封面與標籤。對於大型播放清單，請在 *設定 → 網路* 中將 **溫和下載** 保持在 *平衡* 或 *謹慎*，並將 *同時下載數* 設定為較低值 (1–2)。",
+  faq_q7: "應用程式支援多少種語言？",
+  faq_a7: "介面已翻譯成 {{LANG_COUNT}} 種語言，並預設遵循您的系統語言。",
+  faq_q8: "這合法嗎？",
+  faq_a8: "下載您有權擁有的內容是合法的。下載您無權擁有的內容則否，任何工具都無法改變這一點。請參閱下方的條款。",
+  trouble_h2: "當發生問題時",
+  trouble_intro: "1. **檢查列日誌：** 在*下載*畫面上，選擇失敗的項目並開啟右側檢查器中的**日誌**分頁，查看確切的引擎訊息。\n2. **儲存診斷檔案：** 前往*設定 → 行為 → 儲存診斷資訊*，將版本與近期日誌打包，並移除您的使用者資料夾路徑。\n3. **開啟問題回報：** 將該壓縮檔附加到 [GitHub Issues](https://github.com/MFayizE/Creelbox/issues)，以便我們快速重現並修復。",
+  trouble_terminal_summary: "從終端機啟動以取得詳細啟動日誌 (<code>--enable-logging --v=1</code>)",
+  trouble_logs_note: "將產生的檔案或終端機輸出附加到您的問題回報中。",
+  tech_h2: "技術細節",
   tech_content: TECH_CONTENT,
-  support_h2: "支援 Creelbox",
-  support_line: "Creelbox 完全免費並採用 GPLv3 授權條款 —— 沒有廣告、沒有追蹤、沒有付費版本。如果它為你節省了時間，你可以透過 Bitcoin、Tron 或 Ethereum 支持它的開發：位址見 [DONATE.md](DONATE.md)，這是唯一的官方來源。Creelbox 絕不會透過電子郵件或私訊向你傳送位址。為儲存庫加星、回報問題和改進翻譯同樣有幫助。",
-  tos_h2: "使用條款",
-  tos_note:
-    "Creelbox 僅供個人私人使用。你需要自行確保下載行為符合 YouTube 的[服務條款](https://www.youtube.com/t/terms)及你所在地區的版權法律。請勿使用 Creelbox 下載、複製或分發你不享有權利的內容。開發者對任何濫用行為不承擔責任。",
-  footer_credit:
-    'GPLv3 授權條款 · 由 <a href="https://github.com/MFayizE">@MFayizE</a> 用心打造',
+  contrib_h2: "參與貢獻",
+  contrib_line: "歡迎提交錯誤回報、翻譯 ({{LANG_COUNT}} 種語言)、UI 優化與 Pull Request。請閱讀 [`CONTRIBUTING.md`](CONTRIBUTING.md) 以了解慣例提交、變更日誌片段、僅限英文的 PR 規則與必要檢查，並閱讀 [`AGENTS.md`](AGENTS.md) 以了解程式碼架構。",
+  tos_h2: "使用條款與授權",
+  tos_note: "Creelbox 是一款供個人使用的通用桌面工具。您使用它下載的內容，以及您是否擁有相關權利，皆由您自行負責 — 包括網站條款與您所在地區的版權法。請勿使用它來複製或分發您無權擁有的作品；作者對任何濫用行為不承擔任何責任。",
+  license_h2: "授權",
+  license_note: "依據 [**GNU General Public License v3.0 或更新版本 (GPLv3)**](LICENSE) 發布 — 免費、開源，且可永久保留。Creelbox 最初是 Antonio Orionus 的 GPLv3 專案的分支，其版權聲明依該授權要求保留在 `LICENSE` 與 `THIRD_PARTY_NOTICES.txt` 中；Creelbox 並非該專案，不帶有其任何品牌，且未獲得其作者的背書或支援。此處的問題請回報至 [此儲存庫](https://github.com/MFayizE/Creelbox/issues)。",
+  back_to_top: "↑ 回到頂部",
+  footer_credit: "GPLv3 · 由 <a href=\"https://github.com/MFayizE\">@MFayizE</a> 打造",
 };

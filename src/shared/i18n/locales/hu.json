@@ -1,10 +1,14 @@
 {
 	"about": {
 		"button": "Névjegy",
+		"forkNotice": "Antonio Orionus egyik GPLv3-as projektjére épül. Attól független, és a szerzője nem támogatja.",
 		"githubLink": "GitHub",
-		"licenseLine": "GPLv3 · készítette: Antonio Orionus",
+		"headlineSubtitle": "Letöltő beépített böngészővel",
+		"licenseLine": "GPLv3 · készítette: Mohamed Fayis Elayodath",
+		"meta": "{{version}} verzió • Ingyenes és nyílt forráskódú • Windows, macOS és Linux",
 		"openTitle": "Az Creelbox névjegye",
-		"tagline": "Gyors, kényelmes letöltő a YouTube-hoz és több mint 2000 másik webhelyhez.",
+		"reportIssue": "Hiba jelentése",
+		"tagline": "Illesszen be egy hivatkozást, vagy böngésszen odáig. YouTube és több mint 2000 másik webhely.",
 		"thirdPartyNotices": "Harmadik féltől származó közlemények megtekintése",
 		"websiteLink": "Webhely"
 	},
@@ -20,8 +24,6 @@
 		"feedbackNudge": "Tetszik az Creelbox? Szívesen meghallgatom a véleményét! 💬",
 		"logs": "Naplók",
 		"saveDiagnostics": "Diagnosztikai fájl mentése",
-		"saveDiagnosticsDescription": "A naplókat és az alkalmazás adatait egyetlen fájlba menti a Letöltések mappába, amelyet csatolhat egy GitHub-hibajelentéshez. A felhasználói mappa neve eltávolításra kerül; a videók hivatkozásai és címei megmaradnak.",
-		"styleHint": "Új: itt választhat az Aurora és a Minimal között",
 		"theme": "Téma",
 		"zoomIn": "Nagyítás",
 		"zoomOut": "Kicsinyítés"
@@ -57,16 +59,6 @@
 			"reload": "Újratöltés"
 		}
 	},
-	"donate": {
-		"copied": "Másolva!",
-		"copyAddress": "Cím másolása",
-		"description": "Az Creelbox ingyenes és nyílt forráskódú, hirdetések és fizetős szint nélkül. Az adományok önkéntesek, és nem adnak beleszólást a fejlesztési tervekbe.",
-		"footerLabel": "Adomány",
-		"footerTooltip": "Az Creelbox támogatása",
-		"qrAlt": "{{coin}} adományozási cím QR-kódja",
-		"title": "Az Creelbox támogatása",
-		"warning": "A kriptovalutás fizetések visszavonhatatlanok. Csak a megjelenített hálózaton küldjön, és a teljes címet hasonlítsa össze."
-	},
 	"errors": {
 		"noSubtitlesIn": "Ehhez a videóhoz nem érhető el felirat a következő nyelveken: {{languages}}.",
 		"ytdlp": {
@@ -78,6 +70,7 @@
 			"geoBlocked": "Ez a videó az Ön régiójában nem érhető el.",
 			"ipBlock": "A webhely blokkolja az erről a kapcsolatról érkező kéréseket. Próbálja újra később.",
 			"loginRequired": "Ehhez a videóhoz bejelentkezett fiók szükséges.",
+			"mediaUrlRefused": "A webhely az oldal beolvasása után elutasította a médiahivatkozást, ami általában arra utal, hogy a hivatkozás lejárt vagy a kinyerő elavult. Próbálja újra egy friss hivatkozás lekéréséhez; ha továbbra sem sikerül, frissítse a yt-dlp-t a Beállításokban.",
 			"missingDependency": "Az Creelbox nem találja az FFmpeg vagy az FFprobe programot. Futtassa újra a telepítést, vagy adja meg az FFmpeg helyét, majd próbálja újra a letöltést.",
 			"network": "Hálózati hiba. Ellenőrizze a kapcsolatot, és próbálja újra.",
 			"noSubtitles": "Ehhez a videóhoz nem érhető el felirat a kért nyelveken.",
@@ -100,6 +93,21 @@
 			"proxyTitle": "A Felfedezés nem tud kapcsolódni a proxyn keresztül",
 			"retry": "Újra"
 		},
+		"home": {
+			"body": "Böngésszen reklámmentesen a Creelboxon belül. Kattintson jobb gombbal bármelyik videóra, lejátszási listára vagy Shortsra, hogy letöltse az aktív profillal.",
+			"dial": {
+				"archive": "Filmek, koncertek és előadások",
+				"bandcamp": "Teljes albumok és FLAC",
+				"dailymotion": "HD közvetítések",
+				"reddit": "Videó egyesített hanggal",
+				"soundcloud": "Szettek, mixek és veszteségmentes hang",
+				"twitch": "Korábbi közvetítések és klipek",
+				"vimeo": "4K ProRes és mozi",
+				"youtube": "Videók, Shorts és mixek"
+			},
+			"titleAccent": "több mint 2000 támogatott webhely",
+			"titleLead": "Felfedezés"
+		},
 		"linkCallout": {
 			"body": "Kattintson jobb gombbal bármelyik videó-, lejátszási lista- vagy csatornahivatkozásra az oldalon, hogy letöltse az aktív profillal, másik profilt válasszon, vagy megnyissa a lépésenkénti folyamatot.",
 			"title": "Jobb kattintás egy hivatkozásra a letöltéshez"
@@ -113,6 +121,7 @@
 				"uploads": "A feltöltések letöltése a háttérben",
 				"watchLater": "A „Megtekintés később” lista letöltése a háttérben"
 			},
+			"chooseFromList": "Válassza ki, mit tölt le…",
 			"copyLink": "Hivatkozás másolása",
 			"downloadFirst": "Az első {{count}} letöltése",
 			"downloadThisVideo": "Ennek a videónak a letöltése · {{profileName}}",
@@ -144,7 +153,6 @@
 			"useExplore": "Felfedezés-bejelentkezés használata"
 		},
 		"settings": {
-			"description": "Böngésszen a YouTube-on vagy bármely más webhelyen az Creelboxban, és jelentkezzen be a fiókot igénylő videókhoz.",
 			"idleUnload": "Memória felszabadítása távollétben",
 			"idleUnloadDescription": "Ha 5 percig másik lapon van, bezárja a YouTube kezdőlapját vagy keresési oldalát. Visszatéréskor újratölti, ami néhány másodpercig tart.",
 			"searchEngine": "Keresőmotor",
@@ -155,14 +163,37 @@
 			"signOutConfirm": "Kijelentkezés",
 			"signOutConfirmBody": "Ez minden webhelyen törli a bejelentkezéseket és a böngészési adatokat a Felfedezésben. A fiókot igénylő letöltések mindaddig sikertelenek lesznek, amíg újra be nem jelentkezik.",
 			"signOutConfirmTitle": "Kijelentkezik a Felfedezésből?",
-			"signOutDescription": "Minden webhelyen törli a bejelentkezéseket és a böngészési adatokat a Felfedezésben.",
-			"title": "Felfedezés"
+			"signOutDescription": "Minden webhelyen törli a bejelentkezéseket és a böngészési adatokat a Felfedezésben."
+		},
+		"sniffer": {
+			"activeProfile": "Aktív profil",
+			"detected_one": "{{count}} észlelve",
+			"detected_other": "{{count}} észlelve",
+			"empty": "Nem található lejátszható tartalom ezen az oldalon.",
+			"failed": "Nem sikerült beolvasni ezt az oldalt.",
+			"found_one": "{{count}} lejátszható adatfolyam ezen az oldalon",
+			"found_other": "{{count}} lejátszható adatfolyam ezen az oldalon",
+			"open": "Adatfolyamok ezen az oldalon",
+			"pickSome": "Válasszon egy adatfolyamot fent",
+			"pullOne": "{{title}} letöltése",
+			"pullSelected_one": "{{count}} kijelölt letöltése",
+			"pullSelected_other": "{{count}} kijelölt letöltése",
+			"reading": "Oldal beolvasása…",
+			"title": "Az oldalon észlelve"
 		},
 		"tabLabel": "Felfedezés",
+		"tabs": {
+			"aria": "Megnyitott oldalak",
+			"close": "Oldal bezárása",
+			"open": "Új oldal",
+			"untitled": "Új oldal"
+		},
 		"toolbar": {
 			"adBlock": {
 				"accountNote": "A YouTube ellenállhat a hirdetésblokkolóknak a bejelentkezett fiókoknál.",
 				"aria": "Hirdetésblokkoló",
+				"blocked_one": "{{count}} kérés blokkolva ezen az oldalon",
+				"blocked_other": "{{count}} kérés blokkolva ezen az oldalon",
 				"off": "Hirdetésblokkoló: ki – kattintson a bekapcsoláshoz",
 				"on": "Hirdetésblokkoló: be – kattintson a kikapcsoláshoz",
 				"starting": "Hirdetésblokkoló: indul – kattintson a kikapcsoláshoz",
@@ -171,20 +202,33 @@
 			"addressAria": "Cím",
 			"addressPlaceholder": "Keresés itt: {{engine}}, vagy nyisson meg bármely webhelyet (Vimeo, Instagram…)",
 			"aria": "A Felfedezés böngészővezérlői",
+			"autoDownload": {
+				"aria": "Másolt hivatkozások automatikus letöltése",
+				"hint": "Másolt hivatkozások automatikus letöltése ezzel: {{profileName}}"
+			},
 			"back": "Vissza",
 			"compactLayout": "Kompakt elrendezés",
 			"download": "Letöltés",
 			"downloadWithProfile": "Letöltés · {{profileName}}",
+			"focus": "Mozimód",
+			"focusExit": "Kilépés a mozimódból",
 			"forward": "Előre",
 			"fullLayout": "Teljes elrendezés megjelenítése",
 			"grabUnavailable": "Nyisson meg egy videót, lejátszási listát vagy csatornát a letöltéshez",
-			"home": "YouTube kezdőlap",
+			"home": "Felfedezés kezdőlap",
 			"interactiveHint": "Interaktív letöltés: formátum, feliratok és egyebek kiválasztása…",
+			"mute": "Oldal némítása",
 			"refusedHint": "A Felfedezés nem tudja megnyitni ezt a címet.",
 			"reload": "Újratöltés",
+			"scheme": {
+				"insecure": "Nem titkosított",
+				"none": "Nincs betöltött oldal",
+				"secure": "Titkosított kapcsolat"
+			},
 			"searchTooLong": "Ez a keresés túl hosszú.",
 			"thisVideo": "Ez a videó",
 			"thisVideoHint": "Csak ennek a videónak a letöltése ezzel a profillal: {{profileName}}",
+			"unmute": "Oldal némításának feloldása",
 			"zoom": {
 				"hint": "Oldal nagyítása: {{percent}}%",
 				"in": "Nagyítás",
@@ -255,6 +299,7 @@
 		"exploreSignOutFailed": "Nem sikerült kijelentkezni a Felfedezésből. Próbálja újra.",
 		"filenameFolderTooDeep": "Ez a mappa túl mélyen van a rendszer számára. A letöltés még így is sikertelen lehet – válasszon rövidebb elérési útú mappát.",
 		"filenameTemplateCannotFit": "A videó neve nem fér el a sablon minden részében, ezért az alapértelmezett nevet használtuk.",
+		"folderPickerFailed": "Nem sikerült megnyitni a mappaválasztót.",
 		"folderSelectFailed": "Nem sikerült megnyitni a mappaválasztót.",
 		"hotkey": {
 			"alreadyQueued": "Már a sorban van – másolat nem lett hozzáadva",
@@ -353,6 +398,7 @@
 		}
 	},
 	"queue": {
+		"addUrl": "URL hozzáadása",
 		"artifact": {
 			"companion": "Kísérő",
 			"description": "Leírás",
@@ -366,7 +412,7 @@
 		"attentionBadge_other": "{{count}} letöltés figyelmet igényel",
 		"autoRemoveCompleted": {
 			"hint": "Minden letöltést eltávolít a listáról néhány másodperccel a befejezése után. A fájlok a mappában maradnak.",
-			"label": "Kész elemek törlése"
+			"label": "Automatikus ürítés"
 		},
 		"cancelAllTitle": "Az összes aktív és függőben lévő letöltés megszakítása",
 		"choice": {
@@ -398,19 +444,69 @@
 		},
 		"clearTitle": "Befejezett letöltések törlése",
 		"empty": "A sorba állított letöltések itt jelennek meg",
+		"emptyDescription": "Az URL-mezőből, a Felfedezésből vagy a globális gyorsbillentyűvel indított letöltések itt jelennek meg.",
 		"filterAll": "Mind",
 		"filtersLabel": "Sor állapotszűrői",
+		"find": {
+			"allSites": "Minden webhely",
+			"clear": "Törlés",
+			"media": {
+				"all": "Minden típus",
+				"audio": "Csak hang",
+				"subtitles": "Feliratok",
+				"video": "Videó"
+			},
+			"mediaLabel": "Szűrés mentett típus szerint",
+			"noMatches": "Egyetlen letöltés sem felel meg a szűrőknek",
+			"noMatchesDescription": "Próbálja meg törölni a keresést, vagy váltson vissza a Mind lehetőségre.",
+			"placeholder": "Keresés címre, URL-re, formátumra…",
+			"reset": "Szűrők visszaállítása",
+			"siteLabel": "Szűrés webhely szerint"
+		},
 		"globalActionsLabel": "Minden elem",
-		"header": "Letöltések",
+		"inspector": {
+			"added": "Hozzáadva",
+			"copied": "Másolva",
+			"copyLink": "Hivatkozás másolása",
+			"copyLogs": "Diagnosztikai napló másolása",
+			"details": "Részletek",
+			"emptyDescription": "Válasszon egy sort, hogy megnézze, honnan származik, mit ment és milyen fájlokat hozott létre.",
+			"emptyTitle": "Nincs kijelölés",
+			"errorTitle": "Az átvitel nem fejezhető be",
+			"files": "Fájlok ({{count}})",
+			"finished": "Befejezve",
+			"format": "Formátum",
+			"inspectLogs": "Naplók megtekintése",
+			"label": "Letöltés részletei",
+			"logs": "Naplók",
+			"missing": "Hiányzik",
+			"noFiles": "Még nincsenek fájlok.",
+			"noLogs": "Még nincs semmi. A napló az aktuális futtatást rögzíti; újraindításkor nem marad meg.",
+			"notSet": "Nincs beállítva",
+			"off": "Ki",
+			"openFolder": "Megnyitás",
+			"progress": "Folyamat",
+			"remove": "Eltávolítás",
+			"retryNow": "Újra most",
+			"savingTo": "Mentés ide",
+			"source": "Forrás",
+			"sponsorBlock": "SponsorBlock",
+			"state": "Állapot",
+			"subtitles": "Feliratok",
+			"unknown": "Ismeretlen"
+		},
+		"inspectorToggle": "Részletek panel megjelenítése vagy elrejtése",
 		"item": {
 			"audioKept": "A hang megmaradt",
 			"audioKeptSubtitlesFailed": "A hang megmaradt · egyes feliratok sikertelenek",
 			"cancel": "Mégse",
 			"defaultError": "A letöltés sikertelen",
 			"openDestinationFolder": "Célmappa megnyitása",
+			"openDestinationFolderShort": "Megjelenítés",
 			"pause": "Szünet",
 			"pendingOnly": "Csak függőben lévők",
 			"pullNow": "Letöltés most – sor átugrása",
+			"pullNowShort": "Előrevétel",
 			"qualityLimited": "Korlátozva: {{height}}p",
 			"qualityLimitedSubtitlesFailed": "Korlátozva: {{height}}p · egyes feliratok sikertelenek",
 			"remove": "Eltávolítás",
@@ -430,7 +526,8 @@
 			"statusRunning": "Letöltés",
 			"subtitleLanguagesMissing": "Nincs felirat a következő nyelveken: {{languages}}",
 			"waitingForSite": "Várakozás a(z) {{site}} miatt eddig: {{time}}",
-			"waitingHint": "A(z) {{site}} korlátozza a kérések számát erről a kapcsolatról. Az Creelbox {{time}} után kéri le a hivatkozás adatait, hogy a korlát feloldódhasson."
+			"waitingHint": "A(z) {{site}} korlátozza a kérések számát erről a kapcsolatról. Az Creelbox {{time}} után kéri le a hivatkozás adatait, hogy a korlát feloldódhasson.",
+			"waitingHintDownload": "A(z) {{site}} korlátozza ezt a kapcsolatot. A Creelbox {{time}} előtt nem indít letöltést a(z) {{site}} webhelyről, hogy a korlát feloldódhasson."
 		},
 		"listOffer": {
 			"dismiss": "Elvetés",
@@ -452,15 +549,55 @@
 			},
 			"hint": "A listát külön sorként adja hozzá. Ez a videó kimarad."
 		},
+		"pauseAll": "Összes szüneteltetése",
 		"pauseAllTitle": "Minden aktív letöltés szüneteltetése, és az újak indításának leállítása",
 		"pausedBanner": "A sor szünetel – a várakozó elemek nem indulnak el, amíg nem folytatja",
+		"quickAdd": {
+			"cancel": "Mégse",
+			"confirm": "Hozzáadás a sorhoz",
+			"description": "Az érvényben lévő profillal tölti le. A letöltés teljes beállítása az URL-képernyőn végezhető el.",
+			"placeholder": "https://www.youtube.com/watch?v=…",
+			"profileLabel": "Letöltés ezzel",
+			"title": "Hivatkozás hozzáadása a sorhoz",
+			"urlLabel": "Hivatkozás"
+		},
+		"resumeAll": "Összes folytatása",
 		"resumeAllTitle": "A szüneteltetett letöltések folytatása, és a sor továbbfuttatása",
 		"resumeQueueAction": "Sor folytatása",
-		"selectedActionsLabel": "Kijelölt elemek",
-		"selectionSummary": "{{selected}} kijelölve · összesen {{total}}",
+		"retryFailed_one": "Sikertelenek újrapróbálása ({{count}})",
+		"retryFailed_other": "Sikertelenek újrapróbálása ({{count}})",
+		"select": {
+			"all": "Összes megjelenített letöltés kijelölése",
+			"clear": "Törlés",
+			"count_one": "{{count}} kijelölve",
+			"count_other": "{{count}} kijelölve",
+			"row": "{{title}} kijelölése"
+		},
+		"sort": {
+			"addedDesc": "Legújabb elöl",
+			"label": "A sor rendezése",
+			"progressDesc": "Folyamat",
+			"sizeDesc": "Legnagyobb méret",
+			"statusAsc": "Állapot",
+			"titleAsc": "Cím A–Z"
+		},
+		"statusGroup": {
+			"active": "Aktív",
+			"all": "Mind",
+			"done": "Befejezett",
+			"error": "Hiba",
+			"paused": "Szüneteltetve"
+		},
+		"statusStrip": {
+			"build": "Creelbox {{version}}",
+			"profile": "Profil: {{name}}",
+			"switchProfile": "Érvényben lévő profil váltása: {{name}}"
+		},
+		"summaryBar": "{{active}} aktív • {{paused}} szüneteltetve • {{done}} befejezve • {{error}} hibás",
 		"tabLabel": "Letöltések",
 		"tabTip": "A letöltések mostantól a Letöltések lapon találhatók – bármikor megnyithatja a haladás követéséhez.",
 		"table": {
+			"actions": "Műveletek",
 			"added": "Hozzáadva",
 			"artifacts": "Mellékletek",
 			"columnDropped": "A(z) {{column}} oszlop elengedve.",
@@ -483,6 +620,13 @@
 			"sortBy": "Rendezés: {{label}}",
 			"status": "Állapot",
 			"title": "Cím"
+		},
+		"totalCount_one": "Összesen {{count}}",
+		"totalCount_other": "Összesen {{count}}",
+		"view": {
+			"cards": "Megjelenítés kártyaként",
+			"label": "Letöltések megjelenítése",
+			"table": "Megjelenítés táblázatként"
 		}
 	},
 	"releaseNotes": {
@@ -514,6 +658,10 @@
 			"downloadFailed": {
 				"body": "Ellenőrizze az internetkapcsolatot, majd próbálja újra.",
 				"title": "Nem sikerült letölteni az Creelbox működéséhez szükséges elemeket"
+			},
+			"downloadStalled": {
+				"body": "A kapcsolat a letöltési kiszolgálóval túl lassú, vagy folyamatosan megszakad. Próbálja újra.",
+				"title": "A letöltés leállt"
 			},
 			"extractFailed": {
 				"body": "Próbálja újra a friss letöltéshez.",
@@ -569,7 +717,6 @@
 		"title": "A telepítéshez segítség kell"
 	},
 	"selectionOrder": {
-		"editorTitle": "Hogyan választ ez a profil",
 		"rank": {
 			"aacFileType": {
 				"label": "AAC hang",
@@ -669,6 +816,127 @@
 		"whyLabel": "Miért ez?",
 		"whyTitle": "Miért ezt választotta a profil"
 	},
+	"settings": {
+		"appearance": {
+			"aboutDesc": "Verzió és licenc, megosztás és hibák jelentése.",
+			"language": "Nyelv",
+			"languageDesc": "A Creelbox ötven nyelven beszél.",
+			"theme": "Téma",
+			"themeCycleSub": "Az oldalsáv gombja ugyanezt a beállítást lépteti",
+			"themeDarkSub": "Creelbox sötét tinta",
+			"themeDesc": "Kövesse a rendszert, vagy válasszon világos vagy sötét módot. Az oldalsáv gombja ugyanezt a beállítást lépteti.",
+			"themeLightSub": "Tiszta menta és fehér",
+			"themeSystemSub": "A rendszer megjelenésének követése",
+			"zoom": "Felület mérete",
+			"zoomDesc": "Minden képernyőt átméretez."
+		},
+		"autoSaved": "Automatikusan mentve",
+		"behavior": {
+			"reportsFootnote": "A naplókat és az alkalmazás adatait egyetlen fájlba menti a Letöltések mappába, készen a GitHub-hibajelentéshez való csatolásra. A felhasználói mappa neve eltávolításra kerül; a videók hivatkozásai és címei megmaradnak."
+		},
+		"files": {
+			"resetDefault": "Alapértelmezés visszaállítása"
+		},
+		"groups": {
+			"about": "A Creelbox névjegye",
+			"appearance": "Megjelenés",
+			"atOnce": "Egyszerre",
+			"connection": "Kapcsolat",
+			"cookies": "Sütik",
+			"explore": "Felfedezés",
+			"failures": "Ha valami nem sikerül",
+			"files": "Nevek és mappák",
+			"media": "Médiabeállítások",
+			"pacing": "Ütemezés",
+			"playlists": "Lejátszási listák",
+			"shortcut": "Gyorsbillentyű",
+			"speed": "Sebesség",
+			"whileRunning": "Futás közben"
+		},
+		"nav": {
+			"about": "Névjegy",
+			"appearance": "Megjelenés",
+			"behavior": "Viselkedés",
+			"cookies": "Sütik",
+			"downloads": "Letöltések",
+			"explore": "Felfedezés",
+			"files": "Fájlok és mappák",
+			"heading": "Beállítások",
+			"label": "Beállítások szakaszai",
+			"network": "Hálózat",
+			"playlists": "Lejátszási listák",
+			"profiles": "Profilok"
+		},
+		"navGroup": {
+			"browser": "Böngésző és hitelesítés",
+			"engine": "Motor és hálózat",
+			"general": "Általános",
+			"system": "Rendszer"
+		},
+		"navPill": {
+			"all": "Mind",
+			"hidden": "Rejtett",
+			"off": "Ki"
+		},
+		"network": {
+			"pacingValuesSub": "Az értékek másodpercben vannak megadva"
+		},
+		"savedFlash": "Mentve ✓",
+		"search": {
+			"clear": "Törlés",
+			"empty": "A beállításokban semmi nem egyezik ezzel: „{{query}}”.",
+			"placeholder": "Keresés a beállításokban… (Ctrl+F)",
+			"resultsCount_one": "{{count}} szakasz egyezik — szerkessze közvetlenül alább.",
+			"resultsCount_other": "{{count}} szakasz egyezik — szerkessze közvetlenül alább.",
+			"resultsHeading": "Keresési találatok erre: „{{query}}”"
+		},
+		"sections": {
+			"about": {
+				"lede": "Mi ez, és hogyan jelezheti nekünk, ha valami gond van.",
+				"title": "Névjegy"
+			},
+			"appearance": {
+				"lede": "Hogyan néz ki az ablak, és milyen nyelven beszél.",
+				"title": "Megjelenés"
+			},
+			"behavior": {
+				"lede": "Mit tesz az alkalmazás futás közben, és mit hagy maga után.",
+				"title": "Viselkedés"
+			},
+			"cookies": {
+				"lede": "Hogyan igazolja a Creelbox egy webhely felé, hogy be van jelentkezve.",
+				"title": "Sütik"
+			},
+			"downloads": {
+				"lede": "Hány művelet fut egyszerre, és mi történik, ha valamelyik sikertelen.",
+				"title": "Letöltések"
+			},
+			"explore": {
+				"lede": "A Creelboxba épített böngésző és az általa megőrzött bejelentkezés.",
+				"title": "Felfedezés"
+			},
+			"files": {
+				"lede": "Hogyan nevezik el a kész letöltést, és hová kerül.",
+				"title": "Fájlok és mappák"
+			},
+			"network": {
+				"lede": "Hogyan hagyják el a kérések ezt a gépet, és milyen gyorsan mennek ki.",
+				"title": "Hálózat"
+			},
+			"playlists": {
+				"lede": "Egy hosszú lista mekkora részét nézi meg a Creelbox, mielőtt választana.",
+				"title": "Lejátszási listák"
+			},
+			"profiles": {
+				"lede": "Melyik sávhoz és melyik képhez nyúl először a Creelbox.",
+				"title": "Profilok"
+			}
+		},
+		"stepper": {
+			"decrease": "Kevesebb: {{label}}",
+			"increase": "Több: {{label}}"
+		}
+	},
 	"share": {
 		"copied": "Másolva!",
 		"copyLink": "Hivatkozás másolása",
@@ -731,6 +999,7 @@
 		"remintingToken": "A YouTube-letöltés ismételt előkészítése…",
 		"retryingSponsorBlock": "A SponsorBlock nem érhető el, újrapróbálás ({{attempt}}/{{total}})…",
 		"retryingTransfer": "A kapcsolat elakadt, újrapróbálás ({{attempt}}/{{total}})…",
+		"retryingWithoutSignIn": "Újrapróbálás a Felfedezés-bejelentkezése nélkül…",
 		"signingInWithExplore": "Bejelentkezés a Felfedezés-fiókjával…",
 		"sleepingBetweenRequests": "Várakozás {{seconds}} mp-ig a sebességkorlát elkerülése érdekében…",
 		"startingYtdlp": "A letöltőmotor indítása…",
@@ -765,12 +1034,17 @@
 		"tooltip": "Creelbox"
 	},
 	"update": {
+		"availablePill": "v{{version}} kész",
+		"checkFailed": "Nem sikerült ellenőrizni a frissítéseket",
+		"checkForUpdates": "Frissítések keresése",
+		"checking": "Ellenőrzés…",
 		"copied": "Parancs a vágólapra másolva",
 		"copy": "Parancs másolása a vágólapra",
 		"dismiss": "Frissítési sáv elvetése",
 		"download": "Letöltés ↗",
 		"downloadDmg": "DMG letöltése ↗",
 		"downloading": "Letöltés…",
+		"downloadingPercent": "Letöltés {{percent}}%",
 		"install": "Telepítés és újraindítás",
 		"installFailed": "A frissítés sikertelen",
 		"message": {
@@ -782,6 +1056,7 @@
 		},
 		"retry": "Újra",
 		"runAndRestart": "Futtatás és újraindítás",
+		"upToDate": "Naprakész",
 		"upgrading": "Frissítés…"
 	},
 	"videoCard": {
@@ -790,25 +1065,40 @@
 		"titlePlaceholder": "Betöltés…"
 	},
 	"videoCodec": {
-		"auto": "Automatikus",
-		"description": "Melyik kodeket részesíti előnyben az azonos magasságú adatfolyamok között. Az Automatikus megtartja a yt-dlp saját sorrendjét, amely az AV1-et, a legkisebbet kedveli; a H.264 régebbi tévéken és telefonokon is lejátszható.",
+		"auto": "Automatikus (AV1 elöl)",
+		"description": "Melyik kodeket részesíti előnyben az azonos magasságú adatfolyamok között. Az Automatikus megtartja a Creelbox sorrendjét: először az AV1, a legkisebb fájlok, majd a VP9; a H.264 régebbi tévéken és telefonokon is lejátszható.",
 		"h264": "H.264 előre",
 		"label": "Videokodek",
 		"smartTv": "Az Okostévé mindig H.264-et választ.",
 		"vp9": "VP9 előre"
 	},
 	"wizard": {
+		"blueprint": {
+			"batchFootnote": "Minden videó külön oldja fel a kiválasztott szintet",
+			"collagePill": "{{selected}} / {{total}} videó",
+			"downloadNow": "Letöltés most",
+			"items": "Elemek",
+			"itemsCount": "{{selected}} / {{total}} videó",
+			"loadedCount": "Lejátszási lista ({{count}} betöltve)",
+			"mixedProfiles": "Vegyes profilok ({{count}})",
+			"none": "Nincs",
+			"noneSelected": "Nincs kijelölés",
+			"off": "Ki",
+			"perItem": "Elemenként",
+			"perProfileFolders": "Mindegyik profil mappája",
+			"pillWithSize": "Tervrajz · {{size}}",
+			"probedReady": "Ellenőrizve és kész",
+			"queueNowCount_one": "{{count}} elem sorba állítása most",
+			"queueNowCount_other": "{{count}} elem sorba állítása most",
+			"sbChapters": "Fejezetek",
+			"sbRemove": "Eltávolítás",
+			"sbWithCount": "{{mode}} ({{count}})",
+			"singleFootnote": "A kiválasztott formátumot és mentési beállításokat használja",
+			"singleItem": "1 videó",
+			"singleTag": "Egyetlen",
+			"trigger": "Tervrajz"
+		},
 		"bulk": {
-			"acceptedCount": "Kész",
-			"description": "Illesszen be videó-, lejátszási lista-, csatorna-, keresési vagy hang-URL-eket. Az Creelbox a sorba állítás előtt eltávolítja az ismétlődéseket.",
-			"emptyPreview": "Illesszen be egy vagy több URL-t a köteg előnézetéhez.",
-			"ignoredCount": "Figyelmen kívül hagyva",
-			"needsAtLeastOne": "A folytatáshoz adjon meg legalább egy támogatott URL-t.",
-			"reject": {
-				"duplicate": "Ismétlődés"
-			},
-			"textareaLabel": "URL-lista",
-			"textareaPlaceholder": "https://video.example/one\nhttps://video.example/two\nhttps://video.example/three",
 			"title": "Tömeges URL-ek"
 		},
 		"confirm": {
@@ -829,15 +1119,14 @@
 			"labelSize": "Méret",
 			"labelSubtitles": "Feliratok",
 			"labelVideo": "Videó",
-			"landIn": "A fájl ide kerül:",
 			"landInMultiProfile_one": "A lenti célmappába kerül",
 			"landInMultiProfile_other": "A lenti {{count}} célmappába kerülnek",
 			"nothingToDownload": "A „Csak feliratok” profil aktív, de nincs feliratnyelv kiválasztva – semmi sem lesz letöltve.",
 			"profileBreakdownCount_one": "{{count}} elem",
 			"profileBreakdownCount_other": "{{count}} elem",
 			"profileBreakdownHeading": "Profilok ebben a kötegben",
-			"pullIt": "Letöltés! ↓",
-			"pullItTooltip": "Kihagyja a sort – azonnal indul, az egyéb aktív letöltésekkel együtt fut",
+			"queueCountButton_one": "{{count}} elem sorba állítása",
+			"queueCountButton_other": "{{count}} elem sorba állítása",
 			"readyHeadline": "Indulhat a letöltés!",
 			"sizeUnknown": "Ismeretlen",
 			"subtitleEmbedAudioOnly": "A felirat beágyazása külön fájlra változott – a hangsávok nem támogatják a beágyazott feliratfolyamokat.",
@@ -855,11 +1144,16 @@
 			"music": "Zene",
 			"pictures": "Képek",
 			"subfolder": {
+				"hint": "Átláthatóan rendszerezi a lejátszási listákat és a kötegeket",
 				"invalid": "A mappanév érvénytelen karaktereket tartalmaz",
 				"placeholder": "pl. előadások",
 				"toggle": "Mentés almappába"
 			},
 			"videos": "Filmek"
+		},
+		"footer": {
+			"skipToSave": "Ugrás a Mentés és sor lépésre",
+			"stepProgress": "{{current}}. lépés / {{total}}"
 		},
 		"formats": {
 			"audio": "Hang",
@@ -875,6 +1169,10 @@
 				"enableRetryCta": "Sütik bekapcsolása és újra",
 				"heading": "A lekérdezés korlátozva lett",
 				"retryCta": "Újra"
+			},
+			"codecFilter": {
+				"all": "Mind",
+				"label": "Egy kodek megjelenítése"
 			},
 			"convert": {
 				"bitrate": "Bitráta",
@@ -1021,16 +1319,29 @@
 			"resolutionUnknown": "Ismeretlen felbontás",
 			"savesAs": {
 				"label": "Mentés mint",
-				"reset": "A WebM nem tud {{codec}} kodeket tárolni, ezért a fájltípus visszaállt Automatikusra.",
-				"value": ".{{ext}} fájlként mentődik"
+				"reset": "A WebM nem tud {{codec}} kodeket tárolni, ezért a fájltípus visszaállt Automatikusra."
 			},
 			"sizeUnknown": "Ismeretlen méret",
-			"skipToConfirm": "Ugrás a megerősítésre",
-			"skipToConfirmTooltip": "A hátralévő lépésekhez a mentett beállításokat használja. Beállítás módosításához haladjon lépésenként – a választása a következő alkalomra mentésre kerül.",
 			"sniffing": "A legjobb formátumok felkutatása…",
+			"table": {
+				"bitrate": "Bitráta",
+				"choose": "Válasszon adatfolyamot",
+				"codec": "Kodek",
+				"details": "Részletek",
+				"fps": "FPS",
+				"notes": "Megjegyzések",
+				"quality": "Minőség",
+				"range": "Tartomány",
+				"resolution": "Felbontás",
+				"size": "Méret"
+			},
 			"total": "Összesen",
 			"video": "Videó",
 			"withAudio": "hanggal"
+		},
+		"header": {
+			"backToExplore": "Felfedezés",
+			"backToUrlDeck": "URL-pult"
 		},
 		"listPrompt": {
 			"backgroundHint": "Profil: {{profileName}}. Ha {{count}} videónál többet tartalmaz, a Letöltések megkérdezi, mennyit töltsön le.",
@@ -1066,6 +1377,10 @@
 			"videoLabel": "Csak ez a videó",
 			"videoPickHint": "Csak a megnyitott videó beállítása. A lista nem töltődik be.",
 			"withProfile": "Profil: {{profileName}}"
+		},
+		"options": {
+			"outputTitle": "Kimeneti és metaadat-beállítások",
+			"sponsorBlockTitle": "SponsorBlock-szűrés"
 		},
 		"output": {
 			"embedChapters": {
@@ -1149,10 +1464,8 @@
 			"durationUnknown": "élő",
 			"heading": "Lejátszási lista elemei",
 			"headingGeneric": "Letöltendő videók",
-			"itemCountAudio_one": "{{count}} szám",
-			"itemCountAudio_other": "{{count}} szám",
-			"itemCountBulk_one": "{{count}} URL",
-			"itemCountBulk_other": "{{count}} URL",
+			"inlineBatchDefault": "Köteg alapértelmezése",
+			"inlineProfilesToggle": "Elemenkénti profilok a sorban",
 			"itemCount_one": "{{count}} videó",
 			"itemCount_other": "{{count}} videó",
 			"loadingItems": "Lejátszási lista lekérése…",
@@ -1172,6 +1485,7 @@
 			"probeLimitAlertTitle": "A lejátszási lista vizsgálata korlátozott",
 			"probeLimitAlertTitleGeneric": "A vizsgálat korlátozott",
 			"rangeApply": "Tartomány alkalmazása",
+			"rangeApplyShort": "Alkalmaz",
 			"rangeFrom": "Ettől",
 			"rangeTo": "Eddig",
 			"removeFromListCount_one": "{{count}} eltávolítása a listáról",
@@ -1179,11 +1493,16 @@
 			"removedCount_one": "{{count}} eltávolítva",
 			"removedCount_other": "{{count}} eltávolítva",
 			"restore": "Visszaállítás",
+			"rowSelectionTip": "Tipp: kattintson bármelyik sorra a kijelölés váltásához",
+			"searchClear": "Keresés törlése",
+			"searchEmptyDesc": "Próbáljon másik kulcsszót, vagy törölje a szűrőt az összes betöltött elem megjelenítéséhez.",
+			"searchEmptyTitle": "Nincs egyező elem",
+			"searchPlaceholder": "Lejátszási lista szűrése dal, előadó vagy URL alapján…",
 			"selectAll": "Összes kijelölése",
 			"selectNone": "Kijelölés megszüntetése",
-			"selectedCount_one": "{{count}} kijelölve",
-			"selectedCount_other": "{{count}} kijelölve",
+			"selectedTotalTag": "{{selected}} / {{total}} kijelölve",
 			"sortApi": "Lista sorrendje",
+			"sortDurationAsc": "Legrövidebb",
 			"sortFetchingDates": "Feltöltési dátumok lekérése…",
 			"sortLabel": "Rendezés",
 			"sortUploadAsc": "Legrégebbi elöl",
@@ -1202,6 +1521,7 @@
 			"heading": "Válasszon minőséget a köteghez",
 			"itemCount_one": "{{count}} elem",
 			"itemCount_other": "{{count}} elem",
+			"selectedCount": "{{count}} kijelölve",
 			"subhead": "Minden videó külön oldja fel a kiválasztott szintet – az egyenetlen lejátszási listák is meglepetések nélkül működnek."
 		},
 		"playlistProfiles": {
@@ -1223,7 +1543,6 @@
 			"action": {
 				"changeGlobalShort": "Globális módosítása",
 				"chooseFolder": "Célmappa kiválasztása",
-				"chooseIcon": "Profilikon kiválasztása",
 				"removeLanguage": "{{code}} eltávolítása",
 				"reset": "Profil visszaállítása",
 				"resetDisabledHint": "Ez a profil már a beépített beállításokat használja",
@@ -1263,6 +1582,7 @@
 			},
 			"dialogDescription": "Egy újrahasználható beállítás a Gyorsletöltéshez, a Tömeges URL-ekhez és a lejátszási listákhoz.",
 			"dialogTitle": "Letöltési profil",
+			"dialogTitleNamed": "Profil szerkesztése — {{profileName}}",
 			"error": {
 				"changeGlobalDestination": "A globális célmappa módosítása nem sikerült.",
 				"folderPicker": "A mappaválasztó megnyitása nem sikerült. Adja meg kézzel az elérési utat.",
@@ -1275,10 +1595,11 @@
 				"goal": "Optimalizálás erre",
 				"icon": "Profilikon",
 				"languages": "Nyelvek",
-				"name": "Profilnév",
 				"nameAndIcon": "Profilnév és ikon",
 				"nativeAudio": "Eredeti hang",
 				"overridePath": "Profil felülbíráló elérési útja",
+				"pinToUrl": "Rögzítés az URL gyorsprofiljaihoz",
+				"pinToUrlHint": "Megjelenítés az URL-képernyő 1 kattintásos váltósávján (max. {{count}})",
 				"quality": "Minőség",
 				"resolution": "Felbontás",
 				"source": "Forrás",
@@ -1298,6 +1619,7 @@
 					"tag": "MP4 · H.264"
 				}
 			},
+			"howProfilePicks": "Hogyan választ ez a profil",
 			"icon": {
 				"archive": "Archívum",
 				"audio": "Hang",
@@ -1310,6 +1632,7 @@
 				"podcast": "Podcast",
 				"video": "Videó"
 			},
+			"iconSelected": "Ikon: {{label}}",
 			"mediaMode": {
 				"audioOnly": {
 					"description": "Zene vagy podcastok"
@@ -1335,13 +1658,13 @@
 				"subtitlesOnly": "Ez a profil csak feliratfájlokat állít sorba. A videó, a hang, a SponsorBlock és a médiakonvertálás kimarad."
 			},
 			"panel": {
-				"advanced": {
-					"description": "A profilok örökölik a globális célmappát, hacsak nem állít be profilfelülbírálást.",
-					"title": "Speciális beállítások"
-				},
 				"downloadType": {
 					"description": "Válassza ki a letöltés elsődleges módját.",
 					"title": "Letöltés típusa"
+				},
+				"extras": {
+					"description": "A profil által írt kiegészítő fájlok és az átugrott részek.",
+					"title": "Extrák"
 				},
 				"identity": {
 					"description": "A Gyorsletöltésben, a Tömeges URL-ekben és a profillistákban megjelenő név és ikon.",
@@ -1351,6 +1674,10 @@
 					"enabledCount_one": "{{count}} engedélyezve",
 					"enabledCount_other": "{{count}} engedélyezve",
 					"title": "Kimeneti beállítások"
+				},
+				"saving": {
+					"description": "Hová ment ez a profil, és milyen nevet kapnak a fájlok.",
+					"title": "Mentés helye"
 				},
 				"sponsorBlock": {
 					"title": "SponsorBlock"
@@ -1375,6 +1702,17 @@
 				"manualAndAuto": "Kézi és automatikus",
 				"manualFirst": "Előbb kézi, utána automatikus",
 				"manualOnly": "Csak kézi"
+			},
+			"tabBadge": {
+				"audio": "Hang",
+				"best": "Legjobb",
+				"subtitles": "Feliratok"
+			},
+			"tabs": {
+				"basics": "Alapok és média",
+				"extras": "Extrák és SB",
+				"save": "Mentés helye",
+				"subtitles": "Feliratok"
 			}
 		},
 		"profileSwitchRow": {
@@ -1388,10 +1726,6 @@
 				"saveTo": "mappa",
 				"sponsorBlock": "SponsorBlock",
 				"subtitles": "feliratok"
-			},
-			"callout": {
-				"body": "A feliratok, a SponsorBlock, az extrák (például a miniatűr), a mappa és a fájlnév korábban külön lépések voltak. Kattintson egy sorra a módosításhoz.",
-				"title": "Az összes többi beállítás mostantól ezen az oldalon van"
 			},
 			"changeFormat": "Formátum módosítása",
 			"changed": "Módosítva a(z) {{profile}} profilhoz képest: {{areas}}. Csak erre a letöltésre vonatkozik.",
@@ -1409,7 +1743,6 @@
 				"sponsorBlock": "SponsorBlock",
 				"subtitles": "Feliratok"
 			},
-			"rowsHeading": "Minden más",
 			"save": {
 				"action": "Profil mentése",
 				"description": "Ezeket a beállításokat profilként megtartja, amelyet legközelebb kiválaszthat. A Gyorsletöltés profilja változatlan marad.",
@@ -1462,17 +1795,21 @@
 		"steps": {
 			"confirm": "Megerősítés",
 			"folder": "Mentés",
+			"formatAndQuality": "Formátum és minőség",
 			"formats": "Formátum",
+			"options": "SponsorBlock és kimenet",
 			"output": "Kimenet",
 			"playlistItems": "Lista",
 			"playlistItemsGeneric": "Videók",
 			"playlistPresets": "Minőség",
 			"playlistProfiles": "Profilok",
 			"review": "Áttekintés",
+			"saveAndQueue": "Mentés és sor",
 			"sponsorblock": "SponsorBlock",
 			"subtitles": "Feliratok",
 			"url": "URL"
 		},
+		"stepsNav": "Letöltési lépések",
 		"subtitles": {
 			"autoAssNote": "Az automatikus feliratok ASS helyett SRT formátumban lesznek mentve – a YouTube-videóknál megtisztítjuk őket a gördülő felirat-ismétlődéstől, amelyet az ASS-konvertálónk még nem tud megvalósítani.",
 			"autoBadge": "Auto",
@@ -1496,9 +1833,21 @@
 			"sectionAuto": "Automatikusan generált",
 			"sectionManual": "Kézi"
 		},
+		"summary": {
+			"estimated": "Becsült",
+			"extras": "Extrák",
+			"format": "Formátum",
+			"label": "Mit fog tenni ez a letöltés",
+			"notSet": "Nincs beállítva",
+			"savingTo": "Mentés ide",
+			"sponsorBlock": "SponsorBlock",
+			"subtitles": "Feliratok",
+			"unknownSize": "Ismeretlen",
+			"untitled": "Még nincs ellenőrizve"
+		},
 		"tabsNavAria": "Letöltési profil navigáció",
+		"title": "Interaktív letöltés",
 		"url": {
-			"advanced": "Speciális",
 			"autoRemoveCompleted": {
 				"description": "A letöltést néhány másodperccel a befejezése után leveszi a Letöltések listáról. A fájlok a mappában maradnak; a sikertelen és megszakított letöltések a listán maradnak.",
 				"label": "Befejezett letöltések eltávolítása"
@@ -1508,8 +1857,6 @@
 				"label": "Sikertelen letöltések újrapróbálása",
 				"unit": "alkalom"
 			},
-			"bulkButton": "Tömeges URL-ek",
-			"bulkTooltip": "Több URL hozzáadása és sorba állítása.",
 			"clearAria": "URL törlése",
 			"clipboard": {
 				"autofilledLink": "Hivatkozás hozzáadva a vágólapról",
@@ -1519,10 +1866,8 @@
 				},
 				"noLink": "Nincs hivatkozás a vágólapon",
 				"readFailed": "A vágólap nem olvasható – illessze be helyette a hivatkozást a mezőbe",
-				"replacedLink": "Lecserélve a másolt hivatkozásra",
 				"toggle": "Vágólap figyelése",
-				"toggleDescription": "Automatikusan kitölti az URL-mezőt, amikor videóhivatkozást másol.",
-				"undo": "Visszavonás"
+				"toggleDescription": "Automatikusan kitölti az URL-mezőt, amikor videóhivatkozást másol."
 			},
 			"closeToTray": {
 				"toggle": "Elrejtés a tálcára bezáráskor",
@@ -1547,7 +1892,6 @@
 				"clear": "Törlés",
 				"enabledButNoBrowser": "A sütik használatához válasszon böngészőt",
 				"enabledButNoFile": "A sütik használatához válasszon fájlt",
-				"exploreDescription": "A Felfedezés-bejelentkezést csak akkor használja, ha a letöltéshez szükséges.",
 				"exploreDisabled": "A Felfedezés lap ki van kapcsolva, ezért a letöltések nem használják a Felfedezés bejelentkezését. Kapcsolja be lent, a Felfedezés alatt.",
 				"extensionChrome": "Get cookies.txt LOCALLY (Chrome-hoz)",
 				"extensionFirefox": "cookies.txt (Firefox)",
@@ -1555,14 +1899,66 @@
 				"helpLink": "Hogyan exportálhatom a sütiket?",
 				"openExplore": "Felfedezés megnyitása",
 				"placeholder": "Nincs kiválasztott fájl",
+				"profileHelp": "Olyan böngésző esetén, amely nem szerepel a listán (például Floorp, Helium vagy Falkon), válassza ki azt, amelyre épül (Firefox vagy Chromium), majd adja meg a profilmappáját. Ha nem látja a mappát, írja be az elérési útját a mappaválasztó ablakba.",
+				"profileHiddenLinux": "A profilmappák rejtettek: nyomja meg a Ctrl+H billentyűt a mappaválasztó ablakban a megjelenítésükhöz.",
+				"profileLabel": "Profilmappa (nem kötelező)",
+				"profilePlaceholder": "A böngésző alapértelmezett profilja",
 				"recommended": "Ajánlott",
 				"risk": "Kockázat: a cookies.txt a böngésző minden bejelentkezett munkamenetét tartalmazza – tartsa titokban.",
+				"signInStoppedWorking": "A(z) {{site}} már nem működik az Ön bejelentkezésével",
+				"signInStoppedWorkingDetail": "A(z) {{site}} letöltései mostantól kijelentkezve futnak. Jelentkezzen be újra a(z) {{site}} webhelyre a <explore>Felfedezés</explore> lapon, és a Creelbox használni fogja.",
 				"sourceBrowser": "Böngésző",
 				"sourceExplore": "Felfedezés-bejelentkezés",
 				"sourceFile": "Fájl",
 				"sourceLabel": "Sütiforrás",
 				"sourceOff": "Ki",
-				"toggleDescription": "Olyan videóknál segít, amelyeket a saját fiókja megtekinthet, például a privát videóknál."
+				"toggleDescription": "Olyan videóknál segít, amelyeket a saját fiókja megtekinthet, például a privát videóknál.",
+				"useSignInAgain": "Bejelentkezés használata újra"
+			},
+			"deck": {
+				"allProfiles": "Mind a(z) {{count}} profil és az egyéniek",
+				"autoDownloadHint": "A kimásolt hivatkozás azonnal elindul ezzel: {{profileName}}",
+				"autoDownloadTitle": "Másolt hivatkozások automatikus letöltése",
+				"batchPlaceholder": "Illesszen be több URL-t (soronként egyet) — a Creelbox automatikusan eltávolítja az ismétlődéseket…",
+				"batchPull_one": "{{count}} URL letöltése",
+				"batchPull_other": "{{count}} URL letöltése",
+				"batchReady_one": "{{count}} URL kész",
+				"batchReady_other": "{{count}} URL kész",
+				"batchRemove": "{{url}} eltávolítása",
+				"batchScope": "Minden elemre az aktív profilt alkalmazza",
+				"clipboardDismiss": "Elvetés",
+				"clipboardTitle": "Hivatkozás a vágólapon",
+				"clipboardUse": "Hivatkozás használata",
+				"dedupe_one": "{{count}} ismétlődés megtisztítva",
+				"dedupe_other": "{{count}} ismétlődés megtisztítva",
+				"headingAccent": "töltse le tisztán.",
+				"headingLead": "Illesszen be egy hivatkozást,",
+				"modeBatch": "Kötegelt beillesztés",
+				"modeLabel": "Egy hivatkozás vagy lista",
+				"modeSmart": "Intelligens URL",
+				"output": "Kimenet",
+				"peekEntries_one": "{{count}} elem",
+				"peekEntries_other": "{{count}} elem",
+				"peekFailed": "Nem sikerült beolvasni ezt a hivatkozást. Az alábbi gombok továbbra is működnek.",
+				"peekLooking": "Hivatkozás beolvasása…",
+				"peekPickTracks": "Sávok kiválasztása",
+				"peekSizeApprox": "kb. {{size}}",
+				"peekWillPull": "Letöltendő: {{what}}",
+				"pinnedDockCount": "{{used}} / {{total}} rögzítve",
+				"pinnedDockMeta": "Húzza ide a kártyákat az átrendezéshez • Kattintson a rögzítésre alább bármelyik profilnál",
+				"pinnedDockTitle": "URL gyorsprofilok — 1 kattintásos váltás",
+				"placeholder": "Illesszen be bármilyen URL-t — vagy több hivatkozást (soronként egyet)…",
+				"pullsClear": "Befejezettek törlése",
+				"pullsMore_one": "További {{count}} a Letöltésekben",
+				"pullsMore_other": "További {{count}} a Letöltésekben",
+				"pullsOpen": "Letöltések megnyitása",
+				"pullsTitle": "Aktív és legutóbbi letöltések",
+				"quickProfiles": "Gyorsprofilok — 1 kattintásos váltás",
+				"ready": "YouTube és 2000+ webhely készen áll",
+				"smartDisabledHint": "A kötegelt mód bekapcsolva marad, amíg több hivatkozás van a mezőben.",
+				"subtitle": "Illesszen be egyetlen videót, lejátszási listát vagy több URL-t — a Creelbox automatikusan alkalmazkodik.",
+				"switchProfile": "Profilváltás",
+				"title": "URL-vezérlőpult"
 			},
 			"downloadConnections": {
 				"description": "Felgyorsítja a nagy letöltéseket azáltal, hogy a videó több részét egyszerre tölti le. A magasabb értékek növelik az esélyét, hogy a webhely korlátozza.",
@@ -1607,8 +2003,6 @@
 				"globalLabel": "Globális billentyűparancs",
 				"recording": "Nyomja meg a billentyűket…",
 				"reset": "Alapértelmezés visszaállítása",
-				"sectionDescription": "Bármely alkalmazásból letölti a kimásolt hivatkozást, az Creelbox megnyitása nélkül.",
-				"sectionTitle": "Globális gyorsbillentyű",
 				"test": "Teszt",
 				"toggle": "Globális gyorsbillentyű engedélyezése",
 				"toggleDescriptionDetail": "Másoljon ki egy videóhivatkozást bármelyik alkalmazásban, és nyomja meg a billentyűparancsot: az Creelbox az aktív profillal sorba állítja – ablakváltás nélkül. Egy lejátszási listában lévő videóra mutató hivatkozás a videót tölti le."
@@ -1624,9 +2018,7 @@
 				"label": "Letöltési sebességkorlát",
 				"off": "Ki"
 			},
-			"mascotBusy": "Letöltés a háttérben… többfeladatos vagyok 😎",
 			"mascotCollection": "A Gyors a betöltött elemeket a(z) {{profileName}} profillal állítja sorba. Az Interaktívval előbb megvizsgálhatja vagy kijelölheti az elemeket.",
-			"mascotIdle": "Dobjon be egy hivatkozást, és az Creelbox letölti ✨",
 			"mascotSingle": "A Gyors egy letöltést indít a(z) {{profileName}} profillal. Egyszeri módosításokhoz használja az Interaktívot.",
 			"mascotVideoInList": "Ez a hivatkozás egy videót és a listát jelöli, amelyben van: csak a videót töltse le, vagy a listát.",
 			"nativeAudioPreference": {
@@ -1664,11 +2056,9 @@
 				}
 			},
 			"openedLink": {
-				"added": "Hivatkozás megnyitva az Creelboxban",
-				"replaced": "Lecserélve az Creelboxban megnyitott hivatkozásra"
+				"added": "Hivatkozás megnyitva az Creelboxban"
 			},
 			"pasteLink": "Hivatkozás beillesztése",
-			"placeholder": "https://...",
 			"playlistProbeLimit": {
 				"current": "Jelenlegi korlát: {{count}} elem",
 				"custom": "Egyéni…",
@@ -1705,11 +2095,16 @@
 				"to": "–"
 			},
 			"profile": {
+				"active": "Aktív",
 				"activeLabel": "Aktív profil",
+				"activeUnpinned": "Aktív: {{profileName}} (nincs rögzítve)",
 				"badgeBuiltIn": "Beépített",
 				"badgeCustom": "Egyéni",
 				"badgeDisabled": "Rejtett",
+				"badgeGlobal": "Globális",
 				"badgeModified": "Módosított",
+				"badgeOff": "Ki",
+				"badgeOn": "Be",
 				"builtinName": {
 					"audio-only": "Csak hang",
 					"balanced": "Kiegyensúlyozott 720p",
@@ -1725,7 +2120,16 @@
 					"small-file": "Kis fájl 480p",
 					"subtitles-only": "Csak feliratok"
 				},
+				"capabilityOverride": "Felülbírálás",
+				"capabilitySponsorBlock": "SB",
+				"capabilitySubtitles": "+Felirat",
 				"changeGlobalDestination": "Globális célmappa módosítása",
+				"chooseFolder": "Másik mappa választása…",
+				"custom": "Egyéni",
+				"density": {
+					"grid": "Rácsnézet",
+					"list": "Kompakt lista"
+				},
 				"destinationDetail": {
 					"global": "A globális célmappát használja",
 					"globalSubfolder": "A globális célmappát + a profil almappáját használja",
@@ -1736,12 +2140,26 @@
 				"destinationFallback": "Célmappa",
 				"edit": "Szerkesztés",
 				"editActive": "Aktív profil szerkesztése",
-				"enableHint": "A rejtett profilok itt megmaradnak, de eltűnnek minden profilválasztóból.",
+				"emptySlotHint": "Rögzítés alább",
+				"emptySlotTitle": "#{{index}}. hely",
 				"enableToggleAria": "Profil megjelenítése a választókban: {{profileName}}",
+				"filter": {
+					"all": "Mind",
+					"audio": "Hang és felirat",
+					"custom": "Egyéni",
+					"hidden": "Rejtett",
+					"pinned": "Az URL-hez rögzítve",
+					"video": "Videó"
+				},
+				"hidden": "Rejtett",
+				"hiddenToggle": "Rejtett",
 				"lastEnabledHint": "Legalább egy profilnak elérhetőnek kell maradnia.",
+				"libraryEmpty": "Egyetlen profil sem felel meg ennek.",
+				"libraryEmptyClear": "Keresés és szűrő törlése",
 				"manageProfiles": "Profilok kezelése",
 				"menuDescription": "Módosítja az aktív profilt a Gyorsletöltéshez, a Tömeges URL-ekhez és a lejátszási listákhoz.",
 				"menuTitle": "Profilváltás",
+				"modified": "Módosított",
 				"movableProfile": "áthelyezhető profil",
 				"moveCancelled": "Áthelyezés megszakítva. A(z) {{profileName}} a(z) {{count}} közül a(z) {{position}}. helyen marad.",
 				"moveDropped": "A(z) {{profileName}} elengedve a(z) {{count}} közül a(z) {{position}}. helyen.",
@@ -1751,14 +2169,25 @@
 				"movePickedUp": "A(z) {{profileName}} felvéve. A(z) {{count}} közül a(z) {{position}}. helyen van.",
 				"newProfile": "Új profil",
 				"outputMissing": "Ez a profil olyan mappába menti a fájlokat, amely nincs beállítva. Válasszon mappát a profilban, vagy állítsa vissza az alapértelmezettre.",
-				"panelDescription": "Újrahasználható letöltési beállítások létrehozása, kiválasztása, szerkesztése vagy eltávolítása.",
 				"panelTitle": "Letöltési profilok",
+				"pinAria": "{{profileName}} rögzítése az URL-képernyőre",
+				"pinnedFull": "Az URL-képernyő egyszerre {{count}} elemet jelenít meg. Ha többet rögzít, szabad helyre várnak.",
+				"previewOnUrl": "Előnézet az URL-képernyőn",
 				"remove": "Eltávolítás",
-				"reorderHint": "Húzza a profilt az áthelyezéshez. Minden profilválasztó ezt a sorrendet követi.",
 				"reset": "Visszaállítás",
+				"resetOrder": "Sorrend visszaállítása",
 				"savesTo": "Mentés helye",
+				"searchLabel": "Profilok keresése",
+				"searchPlaceholder": "Keresés profilokra, 4K-ra, H.264-re…",
+				"selected": "Kijelölve",
 				"switchAria": "Letöltési profil váltása: {{profileName}}",
-				"switchTitle": "Letöltési profil váltása"
+				"switchTitle": "Letöltési profil váltása",
+				"unpinAria": "{{profileName}} rögzítésének feloldása az URL-képernyőről",
+				"urlSlot": "URL #{{index}}",
+				"use": "Használat",
+				"useGlobalFolder": "Globális mappa használata",
+				"visible": "Látható",
+				"visibleBadge": "{{visible}} látható • {{pinned}} rögzítve az URL-hez"
 			},
 			"proxy": {
 				"clear": "Törlés",
@@ -1776,26 +2205,6 @@
 			"reports": {
 				"toggle": "Névtelen jelzés és beállítási jelentések küldése",
 				"toggleDescription": "Nincs követés. Naponta egyszer egy névtelen jelzés elküldi az alkalmazás verzióját, a telepítési csatornát, az operációs rendszert, a nyelvet, az országot és hozzávetőlegesen azt, mikor telepítették az Creelboxt, hogy megszámolhassuk az aktív és az új felhasználókat. Amikor az Creelbox beállítja vagy frissíti a letöltőmotort vagy a médiaeszközöket, azt is jelenti, hogy sikerült-e, és nagyjából mennyi ideig tartott. Azonosítók, URL-ek, videócímek vagy fájlnevek nincsenek benne."
-			},
-			"settings": {
-				"behaviorDescription": "Globális viselkedés, amely a profilvezérelt letöltéseket is érinti.",
-				"behaviorHeading": "Letöltési viselkedés",
-				"inputHeading": "Bevitel"
-			},
-			"style": {
-				"aurora": {
-					"description": "Üvegpanelek mozgó égbolt fölött. Grafikus gyorsítást igényel.",
-					"label": "Aurora"
-				},
-				"minimal": {
-					"description": "Tömör, nyugodt felületek. Bármely számítógépen könnyen fut.",
-					"label": "Minimal"
-				},
-				"modeDescription": "Mindkét stílus világos és sötét változatban is elérhető.",
-				"modeLabel": "Stílus",
-				"panelDescription": "Az Creelbox megjelenése. A világos és sötét mód között a láblécben válthat.",
-				"panelTitle": "Megjelenés",
-				"unavailableNotice": "A(z) {{style}} grafikus gyorsítást igényel, amely jelenleg nem érhető el, ezért az Creelbox a(z) {{fallback}} stílust mutatja."
 			},
 			"tabs": {
 				"profiles": "Profilok",

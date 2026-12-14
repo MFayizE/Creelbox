@@ -2,25 +2,25 @@ const TECH_CONTENT = `<details>
 <summary><strong>Tehnologii</strong></summary>
 
 - **Electron** — shell desktop multiplatformă
-- **React 19** + **TypeScript** — interfața
+- **React 19** + **TypeScript** — interfață
 - **Tailwind CSS v4** — stilizare
 - **Zustand** — gestionarea stării
-- **yt-dlp** + **ffmpeg** — motor de descărcare și multiplexare (ambele sunt preluate la rulare: yt-dlp este ținut la zi, ffmpeg/ffprobe se instalează o singură dată și se păstrează între actualizări)
-- **Vite** + **electron-vite** — instrumente de build
+- **yt-dlp** + **ffmpeg** — motor de descărcare și multiplexare (preluate la rulare: yt-dlp ținut la zi, ffmpeg/ffprobe instalate o singură dată și păstrate între actualizări)
+- **Vite** + **electron-vite** — instrumente de compilare
 - **Vitest** + **Playwright** — teste unitare și end-to-end
 
 </details>
 
 <details>
-<summary><strong>Compilare din sursă</strong></summary>
+<summary><strong>Cerințe preliminare și configurare pe platforme — Toate platformele, Windows, macOS și Linux</strong></summary>
 
-### Cerințe preliminare — toate platformele
+### Toate platformele
 
 | Instrument | Versiune | Instalare |
-| ------- | ------- | ------- |
-| Git     | orice   | [git-scm.com](https://git-scm.com) |
+| --- | --- | --- |
+| Git | orice | [git-scm.com](https://git-scm.com) |
 | Node.js | 24.21.0 | \`mise install\` sau \`.node-version\` |
-| Bun     | 1.4.2  | \`mise install\` sau \`packageManager\` din \`package.json\` |
+| Bun | 1.4.2 | \`mise install\` sau \`packageManager\` din \`package.json\` |
 
 Recomandat: instalați \`mise\`, apoi rulați \`mise install\` în directorul clonat. Fără mise, activați manual Node.js din \`.node-version\` și Bun din \`package.json\` înainte de \`bun run bootstrap\`.
 
@@ -30,7 +30,7 @@ Recomandat: instalați \`mise\`, apoi rulați \`mise install\` în directorul cl
 powershell -c "irm bun.sh/install.ps1 | iex"
 \`\`\`
 
-Pentru recompilările native pot fi necesare Visual Studio Build Tools și Python.
+Pentru recompilările native pot fi necesare Visual Studio Build Tools (Dezvoltare desktop cu C++) și Python.
 
 ### macOS
 
@@ -42,7 +42,7 @@ xcode-select --install
 După clonare, rulați \`mise trust && mise install\` din directorul clonat. Dacă shell-ul dvs. folosește deja \`fnm\`, \`nvm\` sau un Bun din Homebrew, activați mise în \`~/.zshrc\` ca Creelbox să primească Node.js 24.21.0 și Bun 1.4.2:
 
 \`\`\`bash
-printf '\n# mise\nif command -v mise >/dev/null 2>&1; then\n  eval "$(mise activate zsh)"\nfi\n' >> ~/.zshrc
+printf '\\n# mise\\nif command -v mise >/dev/null 2>&1; then\\n  eval "$(mise activate zsh)"\\nfi\\n' >> ~/.zshrc
 exec zsh
 \`\`\`
 
@@ -51,12 +51,14 @@ exec zsh
 \`\`\`bash
 curl -fsSL https://bun.sh/install | bash
 
-# Build + Electron runtime deps
+# Dependențe de compilare + rulare Electron
 sudo apt install -y build-essential python3 tar libgtk-3-0 libnss3 libasound2t64
 
-# E2E tests only (Electron needs a display)
+# Doar pentru testele E2E (Electron necesită un afișaj)
 sudo apt install -y xvfb
 \`\`\`
+
+</details>
 
 ### Clonare și rulare
 
@@ -64,404 +66,160 @@ sudo apt install -y xvfb
 git clone https://github.com/MFayizE/Creelbox
 cd Creelbox
 mise trust
-mise install           # recommended; skip if you manually activated the pinned tools
+mise install
 bun run bootstrap
 bun run doctor
-bun run dev            # Electron app against the Vite renderer
+bun run dev
 \`\`\`
 
-### Construirea unui pachet de distribuție
+### Compilare și împachetare
 
 \`\`\`bash
-bun run build        # typecheck + compile
-bun run dist         # package for current OS
-bun run dist:win     # package Windows targets when run on a supported host
+bun run build        # verificare tipuri + compilare
+bun run dist         # împachetare pentru sistemul de operare curent
+bun run dist:win     # împachetare ținte Windows când rulează pe o gazdă acceptată
 \`\`\`
 
-> \`bun run bootstrap\` instalează dependențele, recompilează dependențele aplicației Electron, verifică Electron, pregătește ffmpeg/ffprobe încorporate pentru dezvoltare și instalează Playwright Chromium. Versiunile de lansare gestionează yt-dlp, ffmpeg și ffprobe la rulare, în folderul de date al aplicației; niciunul nu este inclus în programul de instalare.
-
-</details>`;
+> \`bun run bootstrap\` instalează dependențele, recompilează modulele native Electron, verifică Electron, pregătește ffmpeg/ffprobe încorporate pentru dezvoltare și instalează Playwright Chromium. Versiunile de lansare preiau yt-dlp, ffmpeg și ffprobe curat la rulare, în folderul de date al aplicației — niciunul nu este inclus în programul de instalare.`;
 
 export const ro = {
-  icon_alt: "Mascota Creelbox",
-  hero_image_alt: "Lipiți un link sau pur și simplu navigați. Ecranul URL și browserul încorporat din Creelbox, cu o descărcare în curs.",
+  icon_alt: "Pictograma Creelbox",
+  hero_image_alt: "Creelbox: ecranul URL cu un link gata de descărcat, alături de browserul încorporat.",
   hero_banner_line1: "Lipiți un link,",
   hero_banner_line2: "sau pur și simplu navigați.",
-  title: "Program gratuit și cu sursă deschisă pentru descărcări de pe YouTube și peste 2000 de site-uri, cu browser încorporat. Pentru Windows, macOS și Linux.",
-  hero_promise: "Fără reclame, limite de utilizare sau oferte insistente de upgrade.",
-  intro_workflow_h2: "Navigați, conectați-vă, descărcați",
-  intro_workflow: "**Lipiți un link sau navigați direct în aplicație.** Folosiți fila Explorare pentru a descărca videoclipul, lista de redare sau canalul pe care îl vizitați, ori faceți clic dreapta pe un link pentru a-l descărca.",
-  intro_signin: "Conectați-vă o singură dată pe fiecare site pentru a descărca conținut la care contul dvs. are acces — inclusiv videoclipuri private și listele Redă mai târziu și Videoclipurile apreciate. Fără export de cookie-uri. [Mai multe despre Explorare](#why-explore).",
-  dl_requirements: "**Cerințe:** Windows 10/11 · macOS 13+ (Intel sau Apple Silicon) · Linux (AppImage, Flatpak sau tar.gz).",
-  chip_browser: "Browser încorporat",
-  chip_signin: "Contul propriu",
-  chip_resolution: "Până la 8K",
-  chip_framerate: "60 fps",
-  chip_dolby: "Sunet Dolby",
-  chip_clip: "Fragment dintr-un videoclip",
-  chip_playlists: "Liste de redare",
-  chip_subtitles: "Subtitrări",
-  chip_sites: "+2000 de site-uri",
-  privacy_anonymous_reports: "**Fără urmărire.** Creelbox trimite doar rapoarte anonime care ne ajută să numărăm utilizatorii și să remediem problemele — niciodată linkurile, videoclipurile, fișierele sau datele conturilor dvs. Le controlați din Setări.",
-  privacy_explore_sign_ins: "Explorare păstrează propriile autentificări, separat de browserul dvs., iar conectarea se face întotdeauna pe pagina site-ului respectiv. O descărcare folosește autentificarea numai pentru acel site, o citește din nou și își șterge copia la final. Deconectarea din Explorare în Setări șterge autentificările salvate.",
-  chip_browser_encoded: "Browser%20%C3%AEncorporat",
-  chip_signin_encoded: "Contul%20propriu",
-  chip_resolution_encoded: "P%C3%A2n%C4%83%20la%208K",
-  chip_framerate_encoded: "60%20fps",
-  chip_dolby_encoded: "Sunet%20Dolby",
-  chip_clip_encoded: "Fragment%20dintr--un%20videoclip",
-  chip_playlists_encoded: "Liste%20de%20redare",
-  chip_subtitles_encoded: "Subtitr%C4%83ri",
-  chip_sites_encoded: "%2B2000%20de%20site--uri",
+  title: "**Programul universal de descărcare video pentru desktop** pentru YouTube și peste 2.000 de alte site-uri — cu un browser real încorporat.<br />Gratuit, open-source și al dvs. pe **Windows, macOS și Linux**.",
+  tagline: "Fără reclame. Fără conturi. Fără vânzări suplimentare. Nimic nu părăsește calculatorul dvs. în afară de descărcarea propriu-zisă.",
   read_in_label: "Citiți în:",
+  read_in_summary: "Citiți acest README în {{LANG_COUNT}} limbi",
   badge_release_alt: "Versiune",
   badge_build_alt: "Build",
+  badge_platforms_alt: "Platforme",
   badge_license_alt: "Licență",
   badge_i18n_alt: "Limbi",
-  discord_badge_text: "Alăturați-vă comunității Discord",
-  discord_badge_encoded: "Al%C4%83tura%C8%9Bi-v%C4%83%20comunit%C4%83%C8%9Bii%20Discord",
   cta_latest: "↓ Instalați Creelbox",
-  cta_website: "Site web",
-  website_url: "https://creelbox.com/",
-  star_cta: "Dacă Creelbox vă economisește timp, un ⭐ îi ajută pe alții să-l găsească.",
-  ai_notice: "> 🌐 Această traducere a fost realizată cu sprijinul IA. [README-ul în engleză](README.md) este sursa de referință. Ați găsit o greșeală? [Deschideți un PR](../../pulls).",
+  cta_screens: "Explorați ecranele",
+  cta_source: "Compilați din sursă",
+  cta_issue: "Raportați o problemă",
   last_updated: "Ultima actualizare: {{LAST_UPDATED}}.",
   toc_heading: "Cuprins",
-  why_h2: "De ce Creelbox",
-  features_h2: "Funcționalități",
-  dl_h2: "Instalare și prima pornire",
-  privacy_h2: "Confidențialitate",
-  faq_h2: "Întrebări frecvente",
-  roadmap_h2: "Foaie de parcurs",
-  tech_h2: "Construit cu",
-  why_intro: "O comparație directă cu cele mai comune alternative:",
-  why_r1: "Gratuit, fără nivel premium",
-  why_r2: "Open source",
-  why_r3: "Procesare doar locală",
-  why_r5: "Fără limite de utilizare",
-  why_r6: "Aplicație desktop multiplatformă",
-  why_r7: "Subtitrări + SponsorBlock",
-  why_r8: "Browser încorporat (navigare, conectare, descărcare)",
-  why_r9: "Videoclipuri pe care propriul dvs. cont le poate viziona, fără export de cookie-uri",
-  why_table_note:
-    "⚠️ = parțial sau doar în nivelul plătit. Conectarea din aplicație a 4K Video Downloader pentru videoclipuri private este o funcție plătită; majoritatea interfețelor grafice gratuite pentru yt-dlp acceptă doar un fișier de cookie-uri sau citesc cookie-urile browserului dvs.",
-  why_summary:
-    "Creelbox este construit pentru un singur lucru: un fișier local curat, fie că lipiți un URL, fie că găsiți videoclipul în Explorare. Fără upsell-uri, fără colectare de date.",
-  why_explore_h3: "Ce nu poate face un simplu înveliș pentru yt-dlp: fila Explorare",
-  why_explore_intro:
-    "Majoritatea descărcătoarelor gratuite pentru YouTube sunt o casetă de URL deasupra yt-dlp. Creelbox folosește și el yt-dlp, dar are și **Explorare**, un browser încorporat în aplicație care deschide YouTube sau orice alt site. Explorare adaugă ceea ce o casetă de URL nu poate oferi:",
-  why_explore_1:
-    "**Videoclipuri pe care contul dvs. le poate viziona, fără export de cookie-uri** — videoclipurile private, listele Vizionează mai târziu și Apreciate, videoclipurile cu restricție de vârstă pe un cont cu vârsta verificată și paginile de pe alte site-uri care necesită conectarea dvs. Un înveliș simplu are nevoie de un export cookies.txt sau citește cookie-urile browserului dvs. În Creelbox vă conectați o singură dată în Explorare, iar restul se face singur",
-  why_explore_4:
-    "**Fără copiat linkuri** — găsiți un videoclip, o listă de redare sau un canal în Explorare și descărcați-l cu un clic, sau faceți clic dreapta pe orice link din pagină",
-  why_explore_5:
-    "**Blocant de reclame când îl doriți** — un clic pe scut blochează reclamele și trackerele de pe paginile din Explorare",
-  feat_explore_h3: "Explorare: navigați pe web direct în Creelbox",
-  feat_explore_1:
-    "**Fila Explorare** — navigați pe YouTube sau pe orice alt site direct în Creelbox și descărcați ce găsiți, fără copiat linkuri. **Descarcă · *profilul dvs.*** pune în coadă videoclipul, lista de redare sau canalul pe care le vizualizați; săgeata de lângă el schimbă profilurile, iar bagheta deschide descărcarea pas cu pas, pentru alegerea formatelor, a subtitrărilor și altele",
-  feat_explore_6:
-    "**Clic dreapta pentru descărcare** — faceți clic dreapta pe orice link de videoclip, listă de redare sau canal din Explorare pentru a-l descărca cu profilul dvs., pentru a alege alt profil din **Descarcă cu**, pentru a deschide descărcarea pas cu pas sau pentru a copia linkul. Nu trebuie să deschideți mai întâi fiecare videoclip",
-  feat_explore_7:
-    "**Aspect compact** — un clic în bara de instrumente din Explorare mută filele Creelbox în ea și dă paginii mai mult spațiu",
-  feat_explore_2:
-    "**Bara de adrese** — tastați pentru a căuta pe YouTube sau introduceți orice adresă web pentru a deschide acel site",
-  feat_explore_3:
-    "**Descărcări care necesită un cont** — conectați-vă o singură dată în Explorare, iar Creelbox poate descărca videoclipuri pe care contul dvs. le poate viziona: videoclipurile private, videoclipurile cu restricție de vârstă dacă vârsta contului este verificată, plus listele Vizionează mai târziu și Apreciate. Conectați-vă acolo și la alte site-uri, iar descărcările lor folosesc acea conectare când au nevoie. Creelbox descarcă totuși mai întâi fără conectare și folosește conectarea din Explorare doar când o descărcare eșuează într-un mod pe care un cont îl poate remedia",
-  feat_explore_4:
-    "**Folosiți un cont secundar** — primul ecran din Explorare explică de ce: descărcarea cu un cont implică un anumit risc ca acel cont să fie restricționat. Deconectați-vă din Explorare din Setări oricând doriți să uitați conectările",
-  feat_explore_5:
-    "**Blocant de reclame** — dezactivat implicit. Un clic pe scut în bara de instrumente din Explorare blochează reclamele și trackerele de pe paginile sale, fără să afecteze descărcările. YouTube poate opune rezistență blocantelor de reclame pentru conturile conectate",
-  feat_quality_h3: "Calitate și formate",
-  feat_quality_1: "Până la **8K (4320p)**, 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p",
-  feat_quality_2: "**Rată mare de cadre și HDR** păstrate ca atare — 60 fps, HDR10",
-  feat_quality_3:
-    "**Audio** — exportați doar audio ca MP3, M4A/AAC, Opus sau WAV. În descărcările interactive, alegeți piesele surround/Dolby native ale sursei (AC-3, E-AC-3, 5.1, DRC) când sunt disponibile sau setați o valoare globală implicită **Preferă surround / Dolby**",
-  feat_quality_4:
-    "**Profiluri cu un scop** — *Cea mai bună imagine* (AV1 · VP9) sau *Smart TV* (MP4 · H.264), salvate ca Auto, MP4, MKV sau WebM fără recodificare. HDR este *Auto* (doar când ecranul dvs. îl poate afișa), *SDR* sau *HDR*",
-  feat_quality_5:
-    "**Fiecare codec la fiecare rezoluție** — descărcarea pas cu pas listează AV1, VP9 și H.264 unul lângă altul la fiecare rezoluție, ca să-l alegeți pe cel redat de televizorul sau editorul dvs.",
-  feat_quality_6:
-    "**Aflați ce este de fapt un flux** — dimensiunile mărite de YouTube cu IA, limbile audio dublate cu IA, fluxurile cu bitrate îmbunătățit, videoclipurile 360° și copiile deteriorate sau cu filigran sunt marcate. Profilurile omit fluxurile mărite cu IA, cu excepția cazului în care le permiteți",
-  feat_privacy_h3: "Confidențialitate și control",
-  feat_privacy_1:
-    "Procesare 100% locală — descărcările merg direct de pe YouTube pe discul dvs.",
-  feat_privacy_2: "**Open source** — fiecare linie poate fi auditată, licență GPLv3",
-  feat_privacy_3: "Fișiere salvate direct în folderul pe care îl alegeți",
-  feat_workflow_h3: "Flux de lucru",
-  feat_workflow_12:
-    "**Comandă rapidă globală de descărcare** — copiați un link în orice aplicație și apăsați `Ctrl+Shift+D` (`Cmd+Shift+D` în macOS); Creelbox îl pune în coadă cu profilul dvs. activ fără a deschide fereastra, iar o notificare confirmă. Activată implicit, poate fi reasociată",
-  feat_workflow_1:
-    "**Moduri flexibile de pornire** — alegeți o descărcare unică ghidată, selectorul de liste de redare/canale, lipirea în bloc de URL-uri, Descărcarea rapidă cu valori implicite salvate sau navigați și descărcați din Explorare",
-  feat_workflow_2:
-    "**Coadă centrală de descărcare** — fiecare lucrare unică, de listă de redare, în bloc sau rapidă ajunge într-un singur loc pentru progres, pauză, reluare, anulare, reîncercare și control al priorității",
-  feat_workflow_3:
-    "**Urmărirea clipboardului** — copiați un link de videoclip și acesta completează câmpul URL când reveniți la Creelbox, cu **Anulează** dacă nu l-ați dorit. Cât timp Creelbox este ocupat, linkul așteaptă până reveniți la fila URL (dezactivați în Setări)",
-  feat_workflow_4:
-    "**Curățare automată a URL-urilor** — elimină parametrii de urmărire (`si`, `pp`, `utm_*`, `fbclid`, `gclid`) și despachetează linkurile `youtube.com/redirect`",
-  feat_workflow_5:
-    "**Mod bară de sistem** — închiderea ferestrei menține descărcările în fundal",
-  feat_workflow_6:
-    "**{{LANG_COUNT}} limbi** — detectează automat limba sistemului, se poate schimba oricând",
-  feat_workflow_7:
-    "**Sincronizarea listelor de redare** — scanați din nou o listă de redare față de un folder local pentru a omite videoclipurile deja descărcate; generează un fișier de listă `.m3u` actualizat pe măsură ce fiecare videoclip se descarcă",
-  feat_workflow_8:
-    "**Controale de viteză și ritm** — limitați lățimea de bandă, stabiliți câte părți ale unui videoclip se descarcă simultan și adăugați întârzieri între cereri cu presetări (*Dezactivat · Echilibrat · Precaut · Personalizat*)",
-  feat_workflow_9:
-    "**Șabloane de nume de fișier** — denumiți descărcările cum doriți cu `{title}`, `{uploader}`, `{id}`, `{date}`, `{year}`, `{resolution}`, `{site}`, `{categories}`, `{artist}`, `{album}`, `{track}` și `{playlist_index}`, global sau pentru fiecare profil de descărcare",
-  feat_workflow_10:
-    "**Descărcări simultane și reîncercare automată** — alegeți câte descărcări din coadă rulează în același timp și lăsați Creelbox să reîncerce o descărcare care a întâmpinat o problemă de rețea sau de server, așteptând mai mult înainte de fiecare încercare",
-  feat_workflow_11:
-    "**Profiluri pe element în listele de redare** — atribuiți fiecărui videoclip dintr-o listă propriul profil de descărcare, în loc de o singură setare pentru întreaga listă, astfel încât într-o singură trecere să arhivați unele la calitate maximă și să le salvați pe restul doar ca audio",
-  feat_workflow_13:
-    "**Descărcarea rapidă lucrează în fundal** — linkul apare imediat în Descărcări și se pregătește acolo, o notă cu **Vizualizare** confirmă, iar câmpul URL se golește pentru următorul link. Porniți câte doriți cât timp cele anterioare se pregătesc",
-  feat_workflow_14:
-    "**Descărcări vă spune ce are nevoie de dvs.** — dacă Creelbox nu poate citi un link, rândul său spune de ce și oferă remedierea: Reîncercați, activați cookie-urile sau conectați-vă în Explorare. Cu cookie-urile dezactivate, **Conectați-vă cu Explorare** îl reîncearcă pentru dvs. după ce v-ați conectat. O listă de redare mai lungă decât limita de încărcare așteaptă pe rândul ei să alegeți toate videoclipurile, primele sau o examinare. Fila Descărcări numără rândurile care vă așteaptă",
-  feat_workflow_15:
-    "**Descărcați doar o parte dintr-un videoclip** — alegeți un început și un sfârșit, sau un capitol, pe ecranul Format, iar Creelbox salvează doar acel interval, denumit cu intervalul după ID-ul videoclipului. Tăieturile ajung la cel mai apropiat cadru-cheie; activați tăierea exactă pentru a recodifica în schimb",
-  feat_workflow_16:
-    "**Eliminarea descărcărilor finalizate** — opțional: o descărcare finalizată părăsește lista după 5 secunde. Fișierele rămân pe disc, iar descărcările eșuate rămân în listă",
-  feat_workflow_17:
-    "**Dimensiune și Lipsă în Descărcări** — o coloană **Dimensiune** sortabilă arată cât spațiu ocupă fiecare descărcare, iar **Lipsă** semnalează fișierele mutate sau șterse în afara Creelbox",
-  feat_workflow_18:
-    "**Aurora sau Minimal, întunecat sau luminos** — panouri de sticlă peste un cer în mișcare sau suprafețe pline, discrete; comutați din subsol. Computerele fără accelerare grafică primesc automat Minimal",
-  feat_workflow_19:
-    "**Bara de meniu Mac** — în macOS, deschideți Setările (`Cmd+,`), setați limita de viteză la descărcare, schimbați stilul și tema și deschideți jurnalele sau salvați un fișier de diagnosticare din bara de meniu",
-  feat_workflow_20:
-    "**Schimbați un profil din orice descărcare** — ajustați o descărcare, apoi actualizați profilul de la care a pornit (cu o previzualizare a modificărilor) sau salvați setările ca profil nou. Schimbarea profilului întreabă dacă păstrați modificările",
-  feat_post_h3: "Subtitrări și postprocesare",
-  feat_post_1:
-    "**Subtitrări** în SRT, VTT sau ASS — manuale sau generate automat, în orice limbă disponibilă",
-  feat_post_2:
-    "Salvați lângă videoclip, încorporați în `.mkv` sau organizați într-un subfolder `Subtitles/`",
-  feat_post_3:
-    "**SponsorBlock** — omiteți sau marcați ca capitole sponsorii, introducerile, încheierile, autopromovările",
-  feat_post_4:
-    "**Metadate încorporate** — titlul, data încărcării, canalul, descrierea, miniatura și marcajele de capitole se scriu în fișier",
-  feat_post_5:
-    "**Loturi doar cu subtitrări** — lipiți o listă de URL-uri sau deschideți o listă de redare, alegeți Subtitrări și obțineți doar fișierele de subtitrare pentru fiecare videoclip",
-  feat_sites_h3: "YouTube + 2000 de site-uri",
-  feat_sites_1:
-    "**YouTube, în întregime** — Videoclipuri, Shorts, Canale, Liste de redare, YouTube Music și Podcasturi tratate ca surse de prim rang",
-  feat_sites_2:
-    "**Peste 2000 de alte site-uri** prin yt-dlp — Twitch, TikTok, Dailymotion, VK, SoundCloud, Bandcamp, archive.org, Streamable și multe altele",
-  feat_sites_3:
-    "**Doar audio și subtitrări** funcționează pe fiecare site acceptat, nu doar pe YouTube",
-  feat_sites_4:
-    "Dacă un site se schimbă, yt-dlp livrează remedieri săptămânal, iar Creelbox actualizează automat fișierul binar la pornire",
-  shot1_cap:
-    "<b>Pagina Descărcare rapidă</b><br/>Lipiți un URL și descărcați-l instant cu profilul activ",
-  shot2_cap:
-    "<b>Profiluri de descărcare reutilizabile</b><br/>Salvați presetări de format, calitate și ieșire — reutilizați-le la fiecare descărcare",
-  shot3_cap:
-    "<b>Piese audio în mai multe limbi</b><br/>Alegeți exact limba audio în care vine un videoclip",
-  shot4_cap:
-    "<b>Audio surround / Dolby</b><br/>Piste 5.1 și Dolby detectate și păstrate",
-  shot5_cap:
-    "<b>Modul URL-uri în bloc</b><br/>Lipiți o listă, duplicatele se elimină automat, puneți-le pe toate în coadă deodată",
-  shot6_cap:
-    "<b>Coadă de descărcare paralelă</b><br/>Mai multe descărcări deodată, cu progres în timp real",
-  hotkey_fig_alt:
-    "Comanda rapidă globală de descărcare Creelbox — Ctrl+Shift+D în Windows și Linux, Cmd+Shift+D în macOS, trimițând linkul copiat direct în coada de descărcare",
-  hotkey_fig_cap:
-    "<b>Comandă rapidă globală de descărcare</b><br/>Copiați un link oriunde, apăsați o dată — ajunge în coadă și începe să se descarce",
-  shot7_cap: "<b>Profiluri pe element în listele de redare</b><br/>Dați fiecărui videoclip propriul profil — arhivați unele în 4K, salvați restul doar ca audio",
-  shot8_cap:
-    "<b>Explorare</b><br/>Navigați pe YouTube sau pe orice alt site direct în Creelbox și descărcați pagina pe care o vizitați cu profilul activ",
-  shot9_cap:
-    "<b>Primul ecran din Explorare</b><br/>O privire rapidă asupra Explorării și motivul pentru care un cont secundar este o conectare mai sigură",
-  shot10_cap:
-    "<b>Descărcări vă spune ce are nevoie de dvs.</b><br/>Linkurile se pregătesc în fundal; unul eșuat oferă remedierea, o listă de redare lungă așteaptă alegerea dvs.",
-  shot11_cap:
-    "<b>Descărcați doar o parte dintr-un videoclip</b><br/>Alegeți un început și un sfârșit, sau un capitol — Creelbox salvează doar acel interval",
-  shot12_cap:
-    "<b>Editorul de profil</b><br/>Reglați un profil: tipul de fișier, rezoluția, subtitrările, destinația, șablonul de nume de fișier și altele",
-  shot13_cap:
-    "<b>Întunecat sau luminos, sticlă sau plin</b><br/>Patru aspecte la alegere: panouri de sticlă peste un cer în mișcare sau suprafețe pline, discrete, fiecare în variantă întunecată și luminoasă",
-  shot14_cap:
-    "<b>8K HDR la 60 fps</b><br/>Fiecare rezoluție, codec și flux HDR pe care le oferă un videoclip, unul lângă altul",
+  nav_start: "3 moduri de descărcare",
+  nav_screens: "Cele 4 ecrane",
+  nav_can: "Ce poate prelua",
+  nav_sites: "2.000+ site-uri",
+  nav_install: "Instalare",
+  nav_privacy: "Confidențialitate",
+  nav_faq: "Întrebări",
+  nav_tech: "Compilare",
+  start_h2: "Trei moduri de a porni o descărcare",
+  start_paste_h3: "Lipiți un link",
+  start_paste: "Copiați o adresă de oriunde și Creelbox o are pregătită când reveniți. Un singur clic o trimite direct în coadă cu profilul activ; încă unul deschide selectorul de formate pas cu pas.",
+  start_browse_h3: "Navigați până la el",
+  start_browse: "**Explorare** este un browser real cu mai multe file, încorporat direct în aplicație. Găsiți un videoclip așa cum o faceți de obicei, faceți clic pe **Descarcă**, faceți clic dreapta pe orice link sau preluați mai multe fluxuri prin detectorul de pagină.",
+  start_hotkey_h3: "Folosiți comanda rapidă",
+  start_hotkey: "Apăsați comanda rapidă globală (`Ctrl+Shift+D` / `Cmd+Shift+D`) din orice aplicație pentru a pune în coadă linkul aflat în clipboard fără a schimba fereastra, astfel încât descărcările pornesc în timp ce continuați să citiți.",
+  screens_h2: "Cele patru ecrane",
+  screen_url_h3: "URL",
+  screen_url_subtitle: "Linkuri individuale și loturi",
+  screen_url: "Lipiți un link și Creelbox citește ce se află acolo cu adevărat — un videoclip, o listă de redare, un canal sau o transmisie live — și vă oferă opțiunile potrivite. Lipiți mai multe linkuri deodată, iar duplicatele sunt eliminate automat.",
+  screen_explore_h3: "Explorare",
+  screen_explore_subtitle: "Browser live încorporat",
+  screen_explore: "Un browser real cu file active: părăsiți o filă și reveniți găsind-o în același loc și redând în continuare. Conectați-vă o singură dată aici pentru a prelua videoclipuri private sau pentru membri fără a exporta vreun fișier de cookie-uri, plus un detector de fluxuri pentru pagina curentă.",
+  screen_downloads_h3: "Descărcări",
+  screen_downloads_subtitle: "Coadă și inspector",
+  screen_downloads: "Tot ce este în curs sau finalizat, sub formă de tabel sortabil și ușor de căutat ori carduri spațioase. Filtrați după stare, tip sau site; acționați în lot asupra rândurilor bifate; inspectați fișierele scrise, căile și jurnalele brute în panoul lateral.",
+  screen_profiles_h3: "Profiluri",
+  screen_profiles_subtitle: "Rețete de descărcare salvate",
+  screen_profiles: "Un profil este un răspuns salvat la <em>„cum ar trebui descărcat acest fișier?”</em> — rezoluție, codec, subtitrări, SponsorBlock, folder și nume de fișier. Fixați până la 5 în bara rapidă URL sau atribuiți câte unul fiecărui element dintr-o listă de redare.",
+  more_screenshots_summary: "Mai multe capturi de ecran — URL-uri în bloc, Editor de profil, Conectare Explorare, 8K HDR, Decupare și Teme",
+  shot_bulk_cap: "Rânduri în lot pentru URL-uri multiple",
+  shot_editor_cap: "Editor de profil și simboluri pentru numele de fișier",
+  shot_explore_cap: "Recomandări de siguranță la conectarea în Explorare",
+  shot_8k_cap: "Selecție 8K HDR și codec",
+  shot_audio_cap: "Piste audio în mai multe limbi",
+  shot_part_cap: "Cursor de interval și clipuri pe capitole",
+  shot_per_item_cap: "Suprascrieri de profil pe element în lista de redare",
+  shot_themes_cap: "Teme întunecată și luminoasă",
+  can_h2: "Ce poate prelua",
+  can_quality_h3: "Imagine și sunet",
+  can_quality_summary: "• Până la **8K (4320p) / 4K HDR10** la 60 fps sau compact 480p–720p<br/>• **Cea mai bună imagine (AV1 · VP9)** sau **Smart TV (MP4 · H.264)**<br/>• Omite implicit fluxurile YouTube **mărite cu IA**<br/>• Stereo compatibil, audio **Surround / Dolby** și piste în mai multe limbi<br/>• **Doar audio** (păstrat ca atare sau MP3, M4A, Opus, WAV, FLAC) și doar subtitrări",
+  can_quality_1: "Până la **8K (4320p)**, trecând prin 4K UHD, 1440p, 1080p, 720p și mai jos",
+  can_quality_2: "**60 fps și HDR10** păstrate ca atare, niciodată aplatizate",
+  can_quality_3: "**AV1, VP9 și H.264** — alegeți codecul sau lăsați un profil să prefere unul",
+  can_quality_4: "Piste audio **Surround și Dolby** acolo unde site-ul le oferă",
+  can_quality_5: "**Mai multe limbi audio** într-un singur videoclip, alese la fiecare descărcare",
+  can_quality_6: "**Doar audio**, păstrat ca atare sau convertit în MP3, M4A, Opus, WAV ori FLAC",
+  can_pick_h3: "Alegerea a ceea ce preluați",
+  can_pick_summary: "• Videoclipuri individuale, Mixuri, liste de redare, canale și transmisii live<br/>• Alegeți intervale (ex. `1–10`), capitole, decupări exacte la nivel de cadru sau piste specifice<br/>• **Atribuiți profiluri diferite fiecărui element din lista de redare**<br/>• **SponsorBlock** — marcați ca capitole sau tăiați 7 categorii de segmente<br/>• Încorporați capitole, metadate, copertă și liste de redare `.m3u`",
+  can_pick_1: "**Parte dintr-un videoclip** — trageți un interval sau alegeți capitole, cu tăiere exactă când aveți nevoie de cadru",
+  can_pick_2: "**Liste de redare și canale** — tot conținutul, primele N elemente sau cele bifate de dvs.",
+  can_pick_3: "**Subtitrări** în orice limbă oferită de site, încorporate sau lângă fișier, cu subtitrări automate când nu există altceva",
+  can_pick_4: "Segmente **SponsorBlock** marcate ca capitole sau decupate",
+  can_pick_5: "**Miniaturi, capitole și metadate** scrise în interiorul fișierului",
+  can_where_h3: "Unde ajunge",
+  can_where_summary: "• Destinație globală sau suprascrieri de folder pe profil<br/>• Subfoldere automate pentru profiluri și liste de redare cu liste `.m3u`<br/>• **14 simboluri pentru numele de fișier** (`{title}`, `{uploader}`, `{id}`, `{date}`, `{resolution}`, `{playlist_index}`…)<br/>• Folosiți `/` în șabloane pentru a sorta automat în subfoldere imbricate<br/>• Ritm blând al cererilor și limite de viteză pentru a preveni blocările de rată",
+  can_where_1: "Un folder pentru fiecare profil sau unul pentru tot",
+  can_where_2: "Nume de fișiere dintr-un șablon — titlu, autor, dată, rezoluție, index",
+  can_where_3: "Liste de redare păstrate ca foldere, cu un `.m3u` lângă ele",
+  can_where_4: "Mai multe descărcări deodată, cu o limită de viteză dacă doriți una",
+  sites_h2: "Site-uri",
+  sites_line: "Creelbox descarcă de pe **YouTube** și **peste 2.000 de alte site-uri video, audio și de transmisiuni** — inclusiv Vimeo, Twitch, SoundCloud, Bandcamp, Reddit, Dailymotion și PeerTube. Este alimentat de motoare `yt-dlp` și `FFmpeg` gestionate la rulare, care se actualizează automat în aplicație fără nicio configurare din linia de comandă.",
+  dl_h2: "Instalare",
+  dl_requirements: "**Cerințe:** Windows 10/11 (x64) · macOS 13+ (Apple Silicon și Intel) · Linux (AppImage, Flatpak sau tar.gz) — nu sunt necesare Python, FFmpeg sau instrumente CLI.",
+  dl_oneline_note: "Scriptul de instalare alege versiunea potrivită pentru calculatorul dvs. și o adaugă în PATH.",
   dl_platform_col: "Platformă",
-  dl_format_col: "Descărcare directă",
-  dl_oneline_note:
-    "Versiunile sunt doar x86_64. Nu aveți `curl`? Înlocuiți `curl -fsSL` cu `wget -qO-`.",
-  dl_win_scoop:
-    "Preferați Scoop? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`",
-  dl_win_format: "Program de instalare (NSIS) sau `.exe` portabil",
-  dl_mac_format: "`.dmg` (Intel + Apple Silicon)",
-  dl_linux_format: "`.AppImage` sau `.flatpak` (izolat)",
-  dl_grab: "Toate fișierele versiunii →",
-  dl_pkg_h3: "Instalare prin manager de pachete",
-  dl_channel_col: "Canal",
-  dl_command_col: "Comandă",
-  dl_win_h3: "Windows: program de instalare sau portabil",
-  dl_win_col_installer: "Program de instalare NSIS",
-  dl_win_col_portable: "`.exe` portabil",
-  dl_win_r1: "Necesită instalare",
-  dl_win_r1_installer: "Da",
-  dl_win_r1_portable: "Nu — rulează de oriunde",
-  dl_win_r2: "Actualizări automate",
-  dl_win_r2_installer: "✅ în aplicație",
-  dl_win_r2_portable: "❌ descărcare manuală",
-  dl_win_r3: "Viteza de pornire",
-  dl_win_r3_installer: "✅ mai rapidă",
-  dl_win_r3_portable: "⚠️ pornire la rece mai lentă",
-  dl_win_r4: "Se adaugă în meniul Start",
-  dl_win_r5: "Dezinstalare ușoară",
-  dl_win_r5_portable: "❌ ștergeți fișierul",
-  dl_win_rec:
-    "**Recomandare:** folosiți programul de instalare NSIS pentru actualizări automate și pornire mai rapidă. Folosiți `.exe` portabil pentru varianta fără instalare și fără registry.",
-  dl_win_smartscreen_h4: "Avertismentul Windows SmartScreen",
-  dl_win_smartscreen_intro:
-    "La prima pornire puteți vedea **„Windows a protejat computerul”** sau **„Editor necunoscut”.** Aceasta se aplică atât pentru `Creelbox-win-x64-Setup.exe`, cât și pentru `Creelbox-win-x64-Portable.exe`. Creelbox este gratuit și open-source, iar versiunile pentru Windows nu sunt semnate cu un certificat de semnare a codului plătit, motiv pentru care SmartScreen le semnalează. Asta **nu** înseamnă automat că Creelbox nu este sigur. Pentru a continua:",
-  dl_win_smartscreen_step1: "Faceți clic pe **Mai multe informații**.",
-  dl_win_smartscreen_step2: "Faceți clic pe **Rulează oricum**.",
-  dl_win_smartscreen_official:
-    "Descărcați Creelbox doar de pe pagina oficială GitHub Releases. Dacă ați primit fișierul de pe alt site sau vi l-a trimis cineva, ștergeți-l și descărcați o copie nouă din sursa oficială. Codul sursă este public, deci îl puteți inspecta sau puteți compila singur Creelbox, dacă preferați.",
-  dl_macos_h3: "Prima pornire în macOS",
-  dl_macos_warning:
-    "Creelbox nu este încă semnat, deci macOS Gatekeeper poate afișa la prima pornire avertismentul de aplicație deteriorată. Este de așteptat — nu indică o deteriorare reală a fișierelor.",
-  dl_macos_m1_h4: "Metoda Terminal:",
-  dl_macos_step1: "Trageți `Creelbox.app` din DMG-ul montat în `/Applications`.",
-  dl_macos_step2:
-    "Deschideți Terminal și rulați `sudo xattr -dr com.apple.quarantine /Applications/Creelbox.app`.",
-  dl_macos_step3: "Rulați `open /Applications/Creelbox.app`.",
-  dl_macos_step4:
-    "Dacă ruta aplicației este diferită, înlocuiți `/Applications/Creelbox.app` cu ruta în care ați instalat-o.",
-  dl_macos_step5:
-    "Introduceți parola Mac-ului dacă `sudo` o cere.",
-  dl_macos_after:
-    "După ce carantina este eliminată, Creelbox se deschide normal.",
-  dl_macos_m2_h4: "Metoda Terminal:",
-  dl_macos_note:
-    "Versiunile pentru macOS sunt produse prin CI pe runnere Apple Silicon și Intel. Dacă întâmpinați probleme, vă rugăm să [deschideți o problemă](../../issues) — feedbackul utilizatorilor de macOS modelează activ ciclul de testare pentru macOS.",
-  dl_linux_h3: "Prima pornire în Linux",
-  dl_linux_intro:
-    "AppImage-urile rulează direct — fără instalare. Trebuie doar să marcați fișierul ca executabil.",
-  dl_linux_m1_text:
-    "**Manager de fișiere:** faceți clic dreapta pe `.AppImage` → **Proprietăți** → **Permisiuni** → activați **Permite executarea fișierului ca program**, apoi faceți dublu clic.",
-  dl_linux_m2_h4: "Terminal:",
-  dl_linux_fuse_text: "Dacă pornirea tot eșuează, rulați-l fără montare — nu este nevoie de pachetul FUSE:",
-  dl_linux_targz_h4: "Arhivă tarball simplă (fără FUSE, fără instalare):",
-  dl_linux_targz_text: "Versiunea `.tar.gz` este aceeași aplicație, fără învelișul AppImage — extrageți-o oriunde și rulați-o. Fără program de instalare și fără pachetul FUSE.",
-  dl_linux_arch_note: "**Descărcările pentru Linux de pe pagina versiunii sunt doar x86_64.** Pe mașinile ARM64 (Raspberry Pi, Asahi Linux), Flatpak se instalează totuși, apoi eșuează la pornire cu `bwrap: execvp ldconfig: Exec format error`.",
-  dl_warning_h3: "De ce puteți vedea un avertisment",
-  dl_warning_p1:
-    "Creelbox este open-source și are licență GPLv3. Versiunile pentru Windows și macOS **nu sunt semnate** — certificatele Apple Developer ID și Windows EV de semnare a codului costă fiecare sute de dolari pe an, pe care un proiect independent îi plătește din buzunar. Fără aceste semnături, Windows SmartScreen și macOS Gatekeeper vă vor avertiza la prima pornire. Avertismentele înseamnă că *sistemul dvs. de operare nu recunoaște editorul* — nu că Creelbox este malware.",
-  dl_warning_p2:
-    "Trei moduri de a verifica singur Creelbox, în ordinea crescătoare a rigorii:\n\n- **Citiți sursa.** Fiecare linie este pe [GitHub](https://github.com/MFayizE/Creelbox) și puteți [compila din sursă](#tech).\n- **Verificați SHA256.** Potriviți fișierul cu [`SHA256SUMS`](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) publicat — vedeți [Verificați descărcarea](#verify) mai jos.\n- **Rulați o scanare terță.** Încărcați fișierul pe [VirusTotal](https://www.virustotal.com).",
-
-  dl_win_first_h3: "Prima pornire în Windows",
-  shot_smartscreen_more_alt:
-    "Fereastra SmartScreen „Windows a protejat computerul” cu linkul „Mai multe informații” evidențiat",
-  shot_smartscreen_run_alt:
-    "Fereastra SmartScreen după extinderea opțiunii Mai multe informații, cu butonul „Rulează oricum”",
-  dl_win_defender_h4: "Dacă Windows Defender semnalează sau elimină fișierul",
-  dl_win_defender_p:
-    "Euristicile Defender semnalează uneori drept suspecte programele de instalare NSIS nesemnate și variantele portabile Electron. Dacă Defender pune în carantină `Creelbox-win-x64-Setup.exe` sau `Creelbox-win-x64-Portable.exe`, restaurați-l din **Securitate Windows → Protecție împotriva virușilor și amenințărilor → Istoric protecție**, apoi adăugați executabilul Creelbox ca element permis la **Gestionați setările → Adăugați sau eliminați excluderi**. Ca și la SmartScreen, cauza este lipsa semnăturii editorului, nu un malware detectat.",
-
-  dl_macos_first_h3: "Prima pornire în macOS",
-  dl_macos_intro:
-    "Versiunile Creelbox pentru macOS sunt semnate ad-hoc, dar nu sunt notarizate de Apple, deci Gatekeeper blochează prima pornire cu mesajul *„Creelbox.app” nu a fost deschis — Apple nu a putut verifica dacă „Creelbox.app” este lipsit de malware*. Asta înseamnă că macOS nu poate verifica aplicația cu Apple, nu că ar fi ceva în neregulă cu fișierele. Instalarea cu Homebrew evită complet această fereastră. Dacă ați folosit DMG-ul, o singură comandă în Terminal o rezolvă:",
-  dl_macos_sequoia_h4: "Remediere prin Terminal pentru macOS actual",
-  dl_macos_sequoia_intro:
-    "Folosiți Terminal după ce ați copiat Creelbox în Applications:",
-  dl_macos_sequoia_step1:
-    "Trageți `Creelbox.app` din DMG-ul montat în `/Applications`.",
-  dl_macos_sequoia_step2:
-    "Deschideți Terminal și rulați aceste două comenzi:",
-  dl_macos_sequoia_step3:
-    "Rulați `open /Applications/Creelbox.app` pentru a porni Creelbox.",
-  dl_macos_sequoia_step4:
-    "Dacă ruta aplicației este diferită, înlocuiți `/Applications/Creelbox.app` cu ruta în care ați instalat-o.",
-  dl_macos_sonoma_h4: "Remediere prin Terminal pentru macOS mai vechi",
-  dl_macos_sonoma_step1:
-    "Trageți `Creelbox.app` din DMG-ul montat în `/Applications`.",
-  dl_macos_sonoma_step2:
-    "Deschideți Terminal și eliminați carantina din `/Applications/Creelbox.app`.",
-  dl_macos_sonoma_step3:
-    "Porniți Creelbox din Terminal sau din Finder după eliminarea carantinei.",
-  dl_macos_damaged_h4:
-    "Remedierea carantinei Gatekeeper",
-  dl_macos_damaged_p:
-    "Prima comandă elimină atributul de carantină atașat de macOS la descărcarea fișierului; a doua pornește aplicația. De obicei nu aveți nevoie de `sudo`, deoarece copia din `/Applications` vă aparține — adăugați-l doar dacă primiți o eroare de permisiuni.",
-  dl_macos_arch_note:
-    "**Apple Silicon sau Intel:** pe un Mac din seria M (M1 / M2 / M3 / M4), descărcați DMG-ul `arm64`. Pe Mac-urile Intel, descărcați DMG-ul `x64`. Rularea versiunii greșite funcționează tot prin Rosetta, dar este vizibil mai lentă.",
-
-  dl_linux_first_h3: "Prima pornire în Linux",
-  dl_linux_appimagelauncher:
-    "**Integrare opțională în desktop:** instalați o dată [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher), iar orice AppImage pe care faceți dublu clic este înregistrat automat în meniul de lansare — fără fișier `.desktop` manual.",
-
-  dl_verify_h3: "Verificați descărcarea (SHA256)",
-  dl_verify_intro:
-    "Fiecare versiune publică un fișier `SHA256SUMS` alături de fișierele binare. Pentru a verifica dacă descărcarea nu a fost corupită sau alterată pe parcurs, calculați local hash-ul fișierului și potriviți-l cu linia din `SHA256SUMS`. Deschideți pagina ultimei versiuni → **Assets** → descărcați `SHA256SUMS`.",
-  dl_verify_win_label: "Windows (PowerShell sau Prompt de comandă):",
-  dl_verify_mac_label: "macOS (Terminal):",
-  dl_verify_linux_label: "Linux (Terminal):",
-  dl_verify_vt_text:
-    "Doriți o scanare anti-malware terță? Încărcați fișierul pe [VirusTotal](https://www.virustotal.com). Câteva semnalări euristice generice din partea unor motoare minore sunt normale pentru aplicațiile Electron nesemnate; detecțiile răspândite din partea motoarelor majore ar fi o problemă reală.",
-
-  dl_pm_intro:
-    "Preferați alt canal? Și acestea funcționează și rămân în ritm cu fiecare versiune.",
-
-  privacy_p1:
-    "Descărcările sunt preluate direct prin [yt-dlp](https://github.com/yt-dlp/yt-dlp) de pe YouTube în folderul ales de dvs. — nimic nu trece printr-un server terț. Istoricul de vizionare, istoricul descărcărilor, URL-urile și conținutul fișierelor rămân pe dispozitivul dvs.",
-  faq_q1: "Este într-adevăr gratuit?",
-  faq_a1: "Da — licență GPLv3, fără nivel premium, fără funcții blocate.",
-  faq_q11: "Cu ce se deosebește Creelbox de alte interfețe grafice pentru yt-dlp?",
-  faq_a11:
-    "Majoritatea interfețelor grafice gratuite pentru yt-dlp sunt învelișuri care acceptă doar un link. Creelbox adaugă **Explorare**, un browser încorporat în aplicație care deschide YouTube sau orice alt site: navigați și descărcați fără a copia linkuri, și vă conectați acolo o singură dată pentru a descărca videoclipuri pe care contul dvs. le poate viziona, precum videoclipurile private și listele Vizionează mai târziu și Apreciate, fără export de cookie-uri. Vedeți [De ce Creelbox](#why).",
-  faq_q2: "Ce calități video pot descărca?",
-  faq_a2:
-    "Tot ce oferă YouTube: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p, plus doar audio. Fluxurile de 60 fps și HDR se păstrează ca atare, iar descărcarea pas cu pas vă lasă să alegeți AV1, VP9 sau H.264 la fiecare rezoluție.",
-  faq_q3: "Pot extrage doar audio ca MP3?",
-  faq_a3:
-    "Da. Alegeți *doar audio* în meniul de formate și selectați MP3, M4A/AAC, Opus sau WAV.",
-  faq_q4: "Cum descarc videoclipuri care necesită un cont YouTube?",
-  faq_a4:
-    "Conectați-vă o singură dată în fila Explorare. Creelbox poate apoi descărca videoclipuri pe care contul dvs. le poate viziona: videoclipurile private, videoclipurile cu restricție de vârstă dacă vârsta contului este verificată, plus listele Vizionează mai târziu și Apreciate. Folosește conectarea doar când o descărcare eșuează într-un mod pe care un cont îl poate remedia; restul se descarcă ca înainte. Aceasta este opțiunea **Conectare Explorare**, listată prima și marcată Recomandat în setările cookie-urilor, iar Creelbox o alege pentru dvs. prima dată când deschideți Explorare. Wiki-ul yt-dlp notează că [automatizarea cu conectare poate semnala un cont Google](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), deci un cont secundar este alegerea mai sigură.",
-  faq_q5: "Va continua să funcționeze când YouTube schimbă ceva?",
-  faq_a5:
-    "yt-dlp este actualizat automat la pornire, iar Creelbox livrează prompt remedieri când YouTube schimbă ceva. Când o descărcare necesită conectare, Creelbox folosește conectarea dvs. din Explorare, dacă v-ați conectat acolo, iar cookie-urile dintr-un fișier sau din browser sunt disponibile în setările cookie-urilor.",
-  faq_q6: "În ce limbi este disponibil Creelbox?",
-  faq_a6:
-    "{{LANG_COUNT}} limbi, din start: {{LANG_NAME_LIST}}. Creelbox detectează automat limba sistemului de operare la prima pornire și puteți comuta oricând din selectorul de limbă din bara de instrumente. JSON-urile de limbă folosite la rulare se află în src/shared/i18n/locales/, iar cataloagele PO destinate traducătorilor se află în i18n/locales/ — deschideți un PR pe GitHub pentru a contribui.",
-  faq_q7: "Trebuie să instalez altceva?",
-  faq_a7:
-    "Nu. yt-dlp, ffmpeg și ffprobe sunt descărcate automat la prima pornire și păstrate pe calculatorul dvs. După aceea, nu mai este nevoie de nicio configurare suplimentară.",
-  faq_q8: "Pot descărca liste de redare sau canale întregi?",
-  faq_a8:
-    "Da — ambele. Lipiți un URL de listă de redare sau de canal (ex. `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); alegeți câte intrări să se scaneze, apoi puneți în coadă toată lista sau alegeți videoclipuri anume. Filtrele pe interval de date vor veni în curând.",
-  faq_q9: "macOS spune „aplicația este deteriorată” — ce fac?",
-  faq_a9:
-    "Este macOS Gatekeeper care blochează o aplicație nesemnată, nu o deteriorare reală. Vedeți [Prima pornire în macOS](#macos-first-launch) pentru comenzile Terminal care elimină carantina și pornesc Creelbox.",
-  faq_q10: "Este legală descărcarea videoclipurilor YouTube?",
-  faq_a10:
-    "Depinde de țara dvs. și de ceea ce descărcați. Descărcați doar conținut pe care îl dețineți, conținut cu licență care permite descărcarea sau conținut pe care legea din țara dvs. vă permite să îl copiați. Sunteți responsabil să respectați [Termenii și condițiile](https://www.youtube.com/t/terms) YouTube și legile locale privind drepturile de autor. Vedeți [Termeni de utilizare](#terms).",
-  plan_intro: "Încă planificate — aproximativ în ordinea priorității:",
-  plan_col1: "Funcționalitate",
-  plan_col2: "Descriere",
-  plan_r1_name: "**Filtre pentru liste de redare și canale**",
-  plan_r1_desc: "Filtre pe interval de date la enumerarea unei liste de redare sau a unui canal",
-  plan_r2_name: "**Preferințe pentru pistele audio YouTube**",
-  plan_r2_desc:
-    "Setați o preferință globală pentru limba vorbită a pistei, cu suprascrieri pe profil, când YouTube oferă mai multe piste audio",
-  plan_r3_name: "**Recuperare mai puternică la reîncercare**",
-  plan_r3_desc:
-    "O nouă cale de reîncercare pentru descărcările întrerupte de conexiuni la internet nesigure sau problematice",
-  plan_r4_name: "**Panou complet de gestionare a descărcărilor**",
-  plan_r4_desc:
-    "Transformarea panoului cozii într-un manager mai complet, inclusiv schimbarea folderelor de destinație pentru elementele din coadă",
-  plan_r5_name: "**Descărcări programate**",
-  plan_r5_desc: "Pornirea unei cozi la o oră stabilită (rulări peste noapte)",
-  plan_r9_name: "**Pachet AUR**",
-  plan_r9_desc: "Instalare pe Arch Linux și Omarchy cu `yay -S creelbox-bin`",
-  plan_cta:
-    "Aveți în minte o funcționalitate? [Deschideți o cerere](../../issues) — contribuțiile comunității modelează prioritatea.",
+  dl_format_col: "Descărcare",
+  dl_notes_col: "Note",
+  dl_win_package_note: "Program de instalare NSIS standard (`Setup.exe`) sau versiune portabilă fără instalare (`.exe`).",
+  dl_mac_package_note: "Trageți în `Applications` (Apple Silicon și Intel) sau instalați prin Homebrew cask.",
+  dl_linux_package_note: "AppImage (`chmod +x`), pachet Flatpak sau arhivă portabilă `.tar.gz`.",
+  dl_cli_summary: "Comenzi de instalare cu Homebrew și script pe o singură linie",
+  dl_grab: "Descărcați cea mai recentă versiune",
+  dl_win_first_h3: "Windows: prima pornire",
+  dl_win_smartscreen_intro: "Creelbox nu este încă semnat digital, așa că Windows SmartScreen vă va avertiza prima dată. Alegeți **Mai multe informații**, apoi **Rulează oricum**. Sumele de control publicate la fiecare versiune vă permit să verificați fișierul înainte de rulare.",
+  dl_macos_first_h3: "macOS: prima pornire",
+  dl_macos_first: "Pachetul Homebrew cask se ocupă de acest lucru pentru dvs. Dacă ați descărcat direct `.dmg`, macOS va spune că aplicația nu poate fi verificată; deschideți-o din Finder cu **Control-clic → Deschide** sau eliminați atributul de carantină:",
+  dl_linux_first_h3: "Linux: prima pornire",
+  dl_linux_first: "AppImage necesită permisiunea de execuție (`chmod +x`). Versiunile Flatpak și tar.gz rulează direct. Pe Wayland, Creelbox folosește portalul pentru dialogurile de fișiere.",
+  shot_smartscreen_more_alt: "Windows SmartScreen, cu „Mai multe informații” evidențiat",
+  shot_smartscreen_run_alt: "Windows SmartScreen, cu „Rulează oricum” evidențiat",
+  privacy_h2: "Confidențialitate",
+  privacy_tip_title: "Local în primul rând, prin design.",
+  privacy_tip_body: "Creelbox nu are conturi de utilizator, reclame sau urmărire. Descărcările, profilurile și sesiunile dvs. din browserul Explorare rămân strict pe calculatorul dvs.",
+  privacy_1: "**Nimic nu pleacă fără să cereți.** Singurul trafic generat implicit de Creelbox este către site-urile pe care i le indicați și către GitHub pentru propriile actualizări și instrumentele `yt-dlp` / `FFmpeg` de la rulare.",
+  privacy_2: "**Semnal anonim opțional (dezactivat implicit):** Dacă este activat în *Setări → Comportament*, trimite un ping zilnic doar cu versiunea aplicației, canalul de instalare, sistemul de operare, limba, țara și starea configurării motorului de descărcare — **niciodată ID-uri, URL-uri, titluri de videoclipuri sau nume de fișiere**.",
+  privacy_3: "**Conectările rămân separate.** Sesiunile din Explorare sunt păstrate într-un profil de browser izolat pe disc; Creelbox nu le citește, nu le copiază și nu le încarcă nicăieri.",
+  privacy_4: "**Biblioteca dvs. constă din fișiere simple.** Starea cozii și profilurile se află în folderul dvs. de date de utilizator; ștergeți-le și Creelbox uită tot. *Salvează fișierul de diagnosticare* elimină numele de utilizator/calea sistemului de operare înainte de a împacheta jurnalele.",
+  privacy_warn_title: "Notificare privind contul la utilizarea cookie-urilor / conectării în Explorare:",
+  privacy_warn_body: "Site-uri precum YouTube pot semnala — și uneori pot restricționa — conturile ale căror cookie-uri sunt folosite de instrumente de descărcare. Dacă vă conectați în Explorare pentru videoclipuri private sau cu restricție de vârstă, folosiți un cont secundar când este posibil.",
+  faq_h2: "Întrebări",
+  faq_q1: "Trebuie să instalez singur yt-dlp sau FFmpeg?",
+  faq_a1: "Nu. Creelbox le preia pe amândouă la prima rulare și menține yt-dlp actualizat automat. FFmpeg se instalează o singură dată și se păstrează între actualizări.",
+  faq_q2: "De ce un browser în interiorul unui program de descărcare?",
+  faq_a2: "Pentru că unele videoclipuri există doar pentru un cont care le poate vedea și pentru că este mai ușor să găsiți un videoclip decât să-i copiați adresa. Conectarea în Explorare îi permite lui Creelbox să preia propriile dvs. videoclipuri private, precum și listele Redă mai târziu și Videoclipuri apreciate, fără să exportați un fișier de cookie-uri.",
+  faq_q3: "Este o idee bună un al doilea cont?",
+  faq_a3: "Pentru YouTube, da. Descărcarea intensivă de pe un singur cont poate atrage atenția asupra acestuia. Creelbox sugerează un cont secundar la prima utilizare din acest motiv, iar alegerea vă aparține.",
+  faq_q4: "Se va defecta când un site se schimbă?",
+  faq_a4: "Uneori, pe scurt. yt-dlp este cel care se adaptează, iar Creelbox îl menține actualizat automat, astfel încât majoritatea problemelor se rezolvă de la sine fără o actualizare a aplicației.",
+  faq_q5: "De ce „Cea mai bună imagine” (AV1 / VP9) nu se redă uneori în QuickTime sau pe televizoare mai vechi?",
+  faq_a5: "AV1 și VP9 oferă cea mai clară calitate la cea mai mică dimensiune de fișier și se redau curat în VLC, mpv și browserele moderne. Pentru compatibilitate garantată pe televizoare mai vechi, în QuickTime sau în editoare video, alegeți orice profil **Smart TV (MP4 · H.264)**.",
+  faq_q6: "Pot prelua doar sunetul sau să evit limitările de rată la listele de redare mari?",
+  faq_a6: "Da — extrageți sunetul ca atare sau convertiți-l în MP3, M4A, Opus, WAV ori FLAC cu copertă și etichete încorporate. Pentru liste de redare mari, păstrați **Descărcări blânde** pe *Echilibrat* sau *Precaut* în *Setări → Rețea* și mențineți *Descărcări simultane* la un nivel scăzut (1–2).",
+  faq_q7: "Câte limbi vorbește aplicația?",
+  faq_a7: "Interfața este tradusă în {{LANG_COUNT}} limbi și urmează implicit limba sistemului dvs.",
+  faq_q8: "Este legal?",
+  faq_a8: "Să descărcați ceva ce aveți dreptul să aveți este legal. Să descărcați ceva ce nu aveți dreptul să aveți nu este, iar niciun instrument nu schimbă asta. Consultați termenii de mai jos.",
+  trouble_h2: "Când ceva nu merge bine",
+  trouble_intro: "1. **Inspectați jurnalul rândului:** Pe ecranul *Descărcări*, selectați elementul eșuat și deschideți fila **Jurnale** din inspectorul din dreapta pentru a vedea mesajul exact al motorului de descărcare.\n2. **Salvați un fișier de diagnosticare:** Accesați *Setări → Comportament → Salvează fișierul de diagnosticare* pentru a împacheta versiunile și jurnalele recente, cu calea folderului de utilizator eliminată.\n3. **Deschideți o problemă:** Atașați acel pachet pe [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) ca să îl putem reproduce și remedia rapid.",
+  trouble_terminal_summary: "Lansați din terminal pentru jurnale detaliate la pornire (<code>--enable-logging --v=1</code>)",
+  trouble_logs_note: "Atașați fișierul generat sau ieșirea din terminal la raportul de problemă.",
+  tech_h2: "Sub capotă",
   tech_content: TECH_CONTENT,
-  support_h2: "Susțineți Creelbox",
-  support_line: "Creelbox este gratuit și are licență GPLv3 — fără reclame, fără urmărire, fără nivel plătit. Dacă vă economisește timp, puteți susține dezvoltarea cu Bitcoin, Tron sau Ethereum: adresele se găsesc în [DONATE.md](DONATE.md), singura sursă oficială pentru ele. Creelbox nu vă va trimite niciodată o adresă prin e-mail sau mesaj direct. Marcarea depozitului cu stea, raportarea erorilor și îmbunătățirea traducerilor ajută la fel de mult.",
-  tos_h2: "Termeni de utilizare",
-  tos_note:
-    "Creelbox este un instrument destinat exclusiv uzului personal, privat. Sunteți singurul responsabil pentru a vă asigura că descărcările dvs. respectă [Termenii și condițiile](https://www.youtube.com/t/terms) YouTube și legile privind drepturile de autor din jurisdicția dvs. Nu folosiți Creelbox pentru a descărca, reproduce sau distribui conținut pe care nu aveți dreptul să-l folosiți. Dezvoltatorii nu răspund pentru nicio utilizare abuzivă.",
-  footer_credit:
-    'GPLv3 · Făcut cu grijă de <a href="https://github.com/MFayizE">@MFayizE</a>',
+  contrib_h2: "Contribuții",
+  contrib_line: "Rapoartele de erori, traducerile ({{LANG_COUNT}} limbi), finisările de interfață și cererile pull sunt binevenite. Citiți [`CONTRIBUTING.md`](CONTRIBUTING.md) pentru commit-uri convenționale, fragmente de changelog, regulile de PR doar în engleză și verificările obligatorii, și [`AGENTS.md`](AGENTS.md) pentru arhitectura bazei de cod.",
+  tos_h2: "Termeni de utilizare și licență",
+  tos_note: "Creelbox este un instrument desktop cu scop general, pentru uz personal. Ceea ce descărcați cu el și dacă aveți dreptul să o faceți sunt aspecte de care răspundeți dvs. — inclusiv termenii site-urilor și legislația privind drepturile de autor din țara în care locuiți. Nu îl folosiți pentru a copia sau redistribui lucrări asupra cărora nu aveți drepturi; autorii nu își asumă nicio răspundere pentru utilizarea abuzivă.",
+  license_h2: "Licență",
+  license_note: "Lansat sub [**Licența Publică Generală GNU v3.0 sau ulterioară (GPLv3)**](LICENSE) — gratuit, open-source și al dvs. Creelbox a început ca o ramură a unui proiect GPLv3 al lui Antonio Orionus, ale cărui mențiuni de copyright rămân în `LICENSE` și `THIRD_PARTY_NOTICES.txt` așa cum cere acea licență; Creelbox nu este acel proiect, nu poartă niciun element de brand al acestuia și nu este nici aprobat, nici susținut de autorul său. Erorile de aici aparțin [acestui depozit](https://github.com/MFayizE/Creelbox/issues).",
+  back_to_top: "↑ Înapoi sus",
+  footer_credit: "GPLv3 · Creat de <a href=\"https://github.com/MFayizE\">@MFayizE</a>",
 };

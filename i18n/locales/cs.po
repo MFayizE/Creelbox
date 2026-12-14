@@ -11,21 +11,37 @@ msgctxt "about.button"
 msgid "About"
 msgstr "O aplikaci"
 
+msgctxt "about.forkNotice"
+msgid "Built on a GPLv3 project by Antonio Orionus. Independent of it, and not endorsed by its author."
+msgstr "Postaveno na projektu pod licencí GPLv3 od Antonia Orionuse. Nezávislé na něm a bez podpory jeho autora."
+
 msgctxt "about.githubLink"
 msgid "GitHub"
 msgstr "GitHub"
 
+msgctxt "about.headlineSubtitle"
+msgid "Downloader with a browser built in"
+msgstr "Nástroj ke stahování s vestavěným prohlížečem"
+
 msgctxt "about.licenseLine"
-msgid "GPLv3 · by Antonio Orionus"
-msgstr "GPLv3 · od Antonia Orionuse"
+msgid "GPLv3 · by Mohamed Fayis Elayodath"
+msgstr "GPLv3 · od Mohameda Fayise Elayodatha"
+
+msgctxt "about.meta"
+msgid "Version {{version}} • Free & Open Source • Windows, macOS & Linux"
+msgstr "Verze {{version}} • Zdarma a s otevřeným zdrojovým kódem • Windows, macOS a Linux"
 
 msgctxt "about.openTitle"
 msgid "About Creelbox"
 msgstr "O aplikaci Creelbox"
 
+msgctxt "about.reportIssue"
+msgid "Report an issue"
+msgstr "Nahlásit problém"
+
 msgctxt "about.tagline"
-msgid "Fast, friendly downloader for YouTube and 2000+ other sites."
-msgstr "Rychlý a přátelský nástroj ke stahování z YouTube a více než 2000 dalších webů."
+msgid "Paste a link, or browse to it. YouTube and 2000+ other sites."
+msgstr "Vložte odkaz, nebo k němu projděte v prohlížeči. YouTube a více než 2000 dalších webů."
 
 msgctxt "about.thirdPartyNotices"
 msgid "View third-party notices"
@@ -70,14 +86,6 @@ msgstr "Protokoly"
 msgctxt "app.saveDiagnostics"
 msgid "Save diagnostics file"
 msgstr "Uložit diagnostický soubor"
-
-msgctxt "app.saveDiagnosticsDescription"
-msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
-msgstr "Uloží protokoly a údaje o aplikaci do jednoho souboru ve složce Stažené soubory, který můžete připojit k hlášení na GitHubu. Název vaší uživatelské složky se odstraní; odkazy na videa a názvy zůstanou."
-
-msgctxt "app.styleHint"
-msgid "New: choose Aurora or Minimal here"
-msgstr "Novinka: zde vyberte Aurora nebo Minimal"
 
 msgctxt "app.theme"
 msgid "Theme"
@@ -187,38 +195,6 @@ msgctxt "dialogs.rendererCrashed.reload"
 msgid "Reload"
 msgstr "Načíst znovu"
 
-msgctxt "donate.copied"
-msgid "Copied!"
-msgstr "Zkopírováno!"
-
-msgctxt "donate.copyAddress"
-msgid "Copy address"
-msgstr "Kopírovat adresu"
-
-msgctxt "donate.description"
-msgid "Creelbox is free and open-source, with no ads or paid tier. Donations are optional and buy no influence over the roadmap."
-msgstr "Creelbox je zdarma a s otevřeným zdrojovým kódem, bez reklam a placené verze. Dary jsou dobrovolné a nezískáte jimi žádný vliv na plán vývoje."
-
-msgctxt "donate.footerLabel"
-msgid "Donate"
-msgstr "Přispět"
-
-msgctxt "donate.footerTooltip"
-msgid "Support Creelbox"
-msgstr "Podpořit Creelbox"
-
-msgctxt "donate.qrAlt"
-msgid "{{coin}} donation address QR code"
-msgstr "QR kód adresy pro dar v {{coin}}"
-
-msgctxt "donate.title"
-msgid "Support Creelbox"
-msgstr "Podpořit Creelbox"
-
-msgctxt "donate.warning"
-msgid "Crypto payments are irreversible. Send only on the network shown, and compare the whole address."
-msgstr "Platby v kryptoměnách jsou nevratné. Posílejte jen v zobrazené síti a zkontrolujte celou adresu."
-
 msgctxt "errors.noSubtitlesIn"
 msgid "This video has no subtitles in {{languages}}."
 msgstr "Toto video nemá titulky v jazycích: {{languages}}."
@@ -254,6 +230,10 @@ msgstr "Web blokuje požadavky z tohoto připojení. Zkuste to později."
 msgctxt "errors.ytdlp.loginRequired"
 msgid "This video needs a signed-in account."
 msgstr "Toto video vyžaduje přihlášený účet."
+
+msgctxt "errors.ytdlp.mediaUrlRefused"
+msgid "The site refused the media link after reading the page, which usually means the link expired or the extractor is out of date. Retry to fetch a fresh one; if it keeps failing, update yt-dlp in Settings."
+msgstr "Web po načtení stránky odmítl odkaz na média, což obvykle znamená, že odkaz vypršel nebo je extraktor zastaralý. Zkuste to znovu pro získání nového odkazu; pokud chyba přetrvává, aktualizujte yt-dlp v Nastavení."
 
 msgctxt "errors.ytdlp.missingDependency"
 msgid "Creelbox could not find FFmpeg or FFprobe. Run setup again or set an FFmpeg location, then retry the download."
@@ -323,6 +303,50 @@ msgctxt "explore.error.retry"
 msgid "Retry"
 msgstr "Zkusit znovu"
 
+msgctxt "explore.home.body"
+msgid "Browse ad-free inside Creelbox. Right-click any video, playlist or Short to pull it with your active profile."
+msgstr "Procházejte web v Creelbox bez reklam. Kliknutím pravým tlačítkem na libovolné video, playlist nebo Short je stáhnete se svým aktivním profilem."
+
+msgctxt "explore.home.dial.archive"
+msgid "Films, concerts and talks"
+msgstr "Filmy, koncerty a přednášky"
+
+msgctxt "explore.home.dial.bandcamp"
+msgid "Full albums and FLAC"
+msgstr "Celá alba a FLAC"
+
+msgctxt "explore.home.dial.dailymotion"
+msgid "HD broadcast streams"
+msgstr "HD vysílací streamy"
+
+msgctxt "explore.home.dial.reddit"
+msgid "Video with its audio merged"
+msgstr "Video sloučené se zvukem"
+
+msgctxt "explore.home.dial.soundcloud"
+msgid "Sets, mixes and lossless"
+msgstr "Sety, mixy a bezztrátový zvuk"
+
+msgctxt "explore.home.dial.twitch"
+msgid "Past broadcasts and clips"
+msgstr "Záznamy vysílání a klipy"
+
+msgctxt "explore.home.dial.vimeo"
+msgid "4K ProRes and cinema"
+msgstr "4K ProRes a kino kvalita"
+
+msgctxt "explore.home.dial.youtube"
+msgid "Videos, Shorts and mixes"
+msgstr "Videa, Shorts a mixy"
+
+msgctxt "explore.home.titleAccent"
+msgid "2,000+ supported sites"
+msgstr "Více než 2 000 podporovaných webů"
+
+msgctxt "explore.home.titleLead"
+msgid "Explore"
+msgstr "Procházení"
+
 msgctxt "explore.linkCallout.body"
 msgid "Right-click any video, playlist or channel link on the page to download it with your active profile, pick another profile, or open the step-by-step flow."
 msgstr "Klikněte pravým tlačítkem na libovolný odkaz na video, playlist nebo kanál na stránce. Můžete jej stáhnout s aktivním profilem, vybrat jiný profil nebo otevřít postup krok za krokem."
@@ -354,6 +378,10 @@ msgstr "Stáhnout nahraná videa na pozadí"
 msgctxt "explore.linkMenu.background.watchLater"
 msgid "Download Watch later in the background"
 msgstr "Stáhnout „Přehrát později“ na pozadí"
+
+msgctxt "explore.linkMenu.chooseFromList"
+msgid "Choose what to download…"
+msgstr "Vybrat, co stáhnout…"
 
 msgctxt "explore.linkMenu.copyLink"
 msgid "Copy link"
@@ -447,10 +475,6 @@ msgctxt "explore.nudge.useExplore"
 msgid "Use Explore sign-in"
 msgstr "Použít přihlášení v Procházení"
 
-msgctxt "explore.settings.description"
-msgid "Browse YouTube or any other site inside Creelbox, and sign in for videos that need an account."
-msgstr "Procházejte YouTube nebo jakýkoli jiný web přímo v Creelbox a přihlaste se pro videa, která vyžadují účet."
-
 msgctxt "explore.settings.idleUnload"
 msgid "Free memory while away"
 msgstr "Uvolnit paměť při nečinnosti"
@@ -495,13 +519,117 @@ msgctxt "explore.settings.signOutDescription"
 msgid "Clears your sign-ins and browsing data in Explore, on every site."
 msgstr "Smaže vaše přihlášení a data prohlížení v Procházení na všech webech."
 
-msgctxt "explore.settings.title"
-msgid "Explore"
-msgstr "Procházení"
+msgctxt "explore.sniffer.activeProfile"
+msgid "Active profile"
+msgstr "Aktivní profil"
+
+#. Plural form "few" for cs: used for counts like 2, 3, 4.
+msgctxt "explore.sniffer.detected_few"
+msgid "{{count}} detected"
+msgstr "Zjištěno: {{count}}"
+
+#. Plural form "many" for cs: used for fractional counts and other values not covered by the other forms.
+msgctxt "explore.sniffer.detected_many"
+msgid "{{count}} detected"
+msgstr "Zjištěno: {{count}}"
+
+#. Plural form "one" for cs: used for counts like 1.
+msgctxt "explore.sniffer.detected_one"
+msgid "{{count}} detected"
+msgstr "Zjištěno: {{count}}"
+
+#. Plural form "other" for cs: used for counts like 0, 5, 6, 7, 8, 9.
+msgctxt "explore.sniffer.detected_other"
+msgid "{{count}} detected"
+msgstr "Zjištěno: {{count}}"
+
+msgctxt "explore.sniffer.empty"
+msgid "Nothing playable found on this page."
+msgstr "Na této stránce nebylo nalezeno nic ke spuštění."
+
+msgctxt "explore.sniffer.failed"
+msgid "Could not read this page."
+msgstr "Tuto stránku se nepodařilo načíst."
+
+#. Plural form "few" for cs: used for counts like 2, 3, 4.
+msgctxt "explore.sniffer.found_few"
+msgid "{{count}} playable streams on this page"
+msgstr "{{count}} přehratelné streamy na této stránce"
+
+#. Plural form "many" for cs: used for fractional counts and other values not covered by the other forms.
+msgctxt "explore.sniffer.found_many"
+msgid "{{count}} playable streams on this page"
+msgstr "{{count}} přehratelného streamu na této stránce"
+
+#. Plural form "one" for cs: used for counts like 1.
+msgctxt "explore.sniffer.found_one"
+msgid "{{count}} playable stream on this page"
+msgstr "{{count}} přehratelný stream na této stránce"
+
+#. Plural form "other" for cs: used for counts like 0, 5, 6, 7, 8, 9.
+msgctxt "explore.sniffer.found_other"
+msgid "{{count}} playable streams on this page"
+msgstr "{{count}} přehratelných streamů na této stránce"
+
+msgctxt "explore.sniffer.open"
+msgid "Streams on this page"
+msgstr "Streamy na této stránce"
+
+msgctxt "explore.sniffer.pickSome"
+msgid "Pick a stream above"
+msgstr "Vyberte stream výše"
+
+msgctxt "explore.sniffer.pullOne"
+msgid "Download {{title}}"
+msgstr "Stáhnout {{title}}"
+
+#. Plural form "few" for cs: used for counts like 2, 3, 4.
+msgctxt "explore.sniffer.pullSelected_few"
+msgid "Download {{count}} selected"
+msgstr "Stáhnout vybrané ({{count}})"
+
+#. Plural form "many" for cs: used for fractional counts and other values not covered by the other forms.
+msgctxt "explore.sniffer.pullSelected_many"
+msgid "Download {{count}} selected"
+msgstr "Stáhnout vybrané ({{count}})"
+
+#. Plural form "one" for cs: used for counts like 1.
+msgctxt "explore.sniffer.pullSelected_one"
+msgid "Download {{count}} selected"
+msgstr "Stáhnout vybraný ({{count}})"
+
+#. Plural form "other" for cs: used for counts like 0, 5, 6, 7, 8, 9.
+msgctxt "explore.sniffer.pullSelected_other"
+msgid "Download {{count}} selected"
+msgstr "Stáhnout vybrané ({{count}})"
+
+msgctxt "explore.sniffer.reading"
+msgid "Reading the page…"
+msgstr "Načítání stránky…"
+
+msgctxt "explore.sniffer.title"
+msgid "Detected on page"
+msgstr "Zjištěno na stránce"
 
 msgctxt "explore.tabLabel"
 msgid "Explore"
 msgstr "Procházení"
+
+msgctxt "explore.tabs.aria"
+msgid "Open pages"
+msgstr "Otevřené stránky"
+
+msgctxt "explore.tabs.close"
+msgid "Close this page"
+msgstr "Zavřít tuto stránku"
+
+msgctxt "explore.tabs.open"
+msgid "New page"
+msgstr "Nová stránka"
+
+msgctxt "explore.tabs.untitled"
+msgid "New page"
+msgstr "Nová stránka"
 
 msgctxt "explore.toolbar.adBlock.accountNote"
 msgid "YouTube may push back on ad blockers for signed-in accounts."
@@ -510,6 +638,26 @@ msgstr "YouTube může u přihlášených účtů blokovače reklam omezovat."
 msgctxt "explore.toolbar.adBlock.aria"
 msgid "Ad blocker"
 msgstr "Blokování reklam"
+
+#. Plural form "few" for cs: used for counts like 2, 3, 4.
+msgctxt "explore.toolbar.adBlock.blocked_few"
+msgid "{{count}} requests blocked on this page"
+msgstr "Na této stránce zablokovány {{count}} požadavky"
+
+#. Plural form "many" for cs: used for fractional counts and other values not covered by the other forms.
+msgctxt "explore.toolbar.adBlock.blocked_many"
+msgid "{{count}} requests blocked on this page"
+msgstr "Na této stránce zablokováno {{count}} požadavku"
+
+#. Plural form "one" for cs: used for counts like 1.
+msgctxt "explore.toolbar.adBlock.blocked_one"
+msgid "{{count}} request blocked on this page"
+msgstr "Na této stránce zablokován {{count}} požadavek"
+
+#. Plural form "other" for cs: used for counts like 0, 5, 6, 7, 8, 9.
+msgctxt "explore.toolbar.adBlock.blocked_other"
+msgid "{{count}} requests blocked on this page"
+msgstr "Na této stránce zablokováno {{count}} požadavků"
 
 msgctxt "explore.toolbar.adBlock.off"
 msgid "Ad blocker: off — click to turn on"
@@ -539,6 +687,14 @@ msgctxt "explore.toolbar.aria"
 msgid "Explore browser controls"
 msgstr "Ovládací prvky Procházení"
 
+msgctxt "explore.toolbar.autoDownload.aria"
+msgid "Auto-download copied links"
+msgstr "Automaticky stahovat zkopírované odkazy"
+
+msgctxt "explore.toolbar.autoDownload.hint"
+msgid "Auto-download copied links with {{profileName}}"
+msgstr "Automaticky stahovat zkopírované odkazy s profilem {{profileName}}"
+
 msgctxt "explore.toolbar.back"
 msgid "Back"
 msgstr "Zpět"
@@ -555,6 +711,14 @@ msgctxt "explore.toolbar.downloadWithProfile"
 msgid "Download · {{profileName}}"
 msgstr "Stáhnout · {{profileName}}"
 
+msgctxt "explore.toolbar.focus"
+msgid "Cinema focus"
+msgstr "Filmový režim"
+
+msgctxt "explore.toolbar.focusExit"
+msgid "Leave cinema focus"
+msgstr "Ukončit filmový režim"
+
 msgctxt "explore.toolbar.forward"
 msgid "Forward"
 msgstr "Vpřed"
@@ -568,12 +732,16 @@ msgid "Open a video, playlist, or channel to download it"
 msgstr "Otevřete video, playlist nebo kanál, který chcete stáhnout"
 
 msgctxt "explore.toolbar.home"
-msgid "YouTube home"
-msgstr "Domovská stránka YouTube"
+msgid "Explore home"
+msgstr "Domovská stránka Procházení"
 
 msgctxt "explore.toolbar.interactiveHint"
 msgid "Interactive Download: choose format, subtitles and more…"
 msgstr "Interaktivní stahování: výběr formátu, titulků a další…"
+
+msgctxt "explore.toolbar.mute"
+msgid "Mute this page"
+msgstr "Ztlumit tuto stránku"
 
 msgctxt "explore.toolbar.refusedHint"
 msgid "Explore can't open that address."
@@ -582,6 +750,18 @@ msgstr "Procházení tuto adresu nemůže otevřít."
 msgctxt "explore.toolbar.reload"
 msgid "Reload"
 msgstr "Načíst znovu"
+
+msgctxt "explore.toolbar.scheme.insecure"
+msgid "Not encrypted"
+msgstr "Nešifrované"
+
+msgctxt "explore.toolbar.scheme.none"
+msgid "No page loaded"
+msgstr "Není načtena žádná stránka"
+
+msgctxt "explore.toolbar.scheme.secure"
+msgid "Encrypted connection"
+msgstr "Šifrované připojení"
 
 msgctxt "explore.toolbar.searchTooLong"
 msgid "That search is too long."
@@ -594,6 +774,10 @@ msgstr "Toto video"
 msgctxt "explore.toolbar.thisVideoHint"
 msgid "Download just this video with {{profileName}}"
 msgstr "Stáhnout jen toto video s profilem {{profileName}}"
+
+msgctxt "explore.toolbar.unmute"
+msgid "Unmute this page"
+msgstr "Zrušit ztlumení stránky"
 
 msgctxt "explore.toolbar.zoom.hint"
 msgid "Page zoom: {{percent}}%"
@@ -810,6 +994,10 @@ msgstr "Tato složka je pro váš systém příliš hluboko. Stahování může 
 msgctxt "notifications.filenameTemplateCannotFit"
 msgid "This video's name can't fit every part of your template, so the default name was used."
 msgstr "Název tohoto videa se nevejde do všech částí vaší šablony, proto byl použit výchozí název."
+
+msgctxt "notifications.folderPickerFailed"
+msgid "Could not open the folder picker."
+msgstr "Nepodařilo se otevřít výběr složky."
 
 msgctxt "notifications.folderSelectFailed"
 msgid "Could not open the folder picker."
@@ -1183,6 +1371,10 @@ msgctxt "playlistPresets.videoFormatDesc.mp4"
 msgid "Prefer H.264 video + AAC audio in MP4 when possible"
 msgstr "Pokud je to možné, preferovat video H.264 + zvuk AAC v MP4"
 
+msgctxt "queue.addUrl"
+msgid "Add URL"
+msgstr "Přidat URL"
+
 msgctxt "queue.artifact.companion"
 msgid "Companion"
 msgstr "Doprovodný"
@@ -1236,8 +1428,8 @@ msgid "Remove each download from the list a few seconds after it finishes. Files
 msgstr "Odebere každé stahování ze seznamu několik sekund po dokončení. Soubory zůstanou ve vaší složce."
 
 msgctxt "queue.autoRemoveCompleted.label"
-msgid "Auto-clear done"
-msgstr "Automaticky vymazat hotové"
+msgid "Auto-clear"
+msgstr "Automaticky vymazat"
 
 msgctxt "queue.cancelAllTitle"
 msgid "Cancel all active and pending downloads"
@@ -1359,6 +1551,10 @@ msgctxt "queue.empty"
 msgid "Queued downloads will appear here"
 msgstr "Zde se zobrazí stahování ve frontě"
 
+msgctxt "queue.emptyDescription"
+msgid "Downloads you start from the URL box, from Explore, or with the global hotkey land here."
+msgstr "Zde se objeví stahování spuštěná z pole URL, z Procházení nebo pomocí globální klávesové zkratky."
+
 msgctxt "queue.filterAll"
 msgid "All"
 msgstr "Vše"
@@ -1367,13 +1563,177 @@ msgctxt "queue.filtersLabel"
 msgid "Queue status filters"
 msgstr "Filtry stavu fronty"
 
+msgctxt "queue.find.allSites"
+msgid "All sites"
+msgstr "Všechny weby"
+
+msgctxt "queue.find.clear"
+msgid "Clear"
+msgstr "Vymazat"
+
+msgctxt "queue.find.media.all"
+msgid "All types"
+msgstr "Všechny typy"
+
+msgctxt "queue.find.media.audio"
+msgid "Audio only"
+msgstr "Pouze zvuk"
+
+msgctxt "queue.find.media.subtitles"
+msgid "Subtitles"
+msgstr "Titulky"
+
+msgctxt "queue.find.media.video"
+msgid "Video"
+msgstr "Video"
+
+msgctxt "queue.find.mediaLabel"
+msgid "Filter by what it saves"
+msgstr "Filtrovat podle toho, co se ukládá"
+
+msgctxt "queue.find.noMatches"
+msgid "No downloads match your filters"
+msgstr "Filtrům neodpovídají žádná stahování"
+
+msgctxt "queue.find.noMatchesDescription"
+msgid "Try clearing the search or switching back to All."
+msgstr "Zkuste vymazat hledání nebo přepnout zpět na Vše."
+
+msgctxt "queue.find.placeholder"
+msgid "Search title, URL, format…"
+msgstr "Hledat název, URL, formát…"
+
+msgctxt "queue.find.reset"
+msgid "Reset filters"
+msgstr "Obnovit filtry"
+
+msgctxt "queue.find.siteLabel"
+msgid "Filter by site"
+msgstr "Filtrovat podle webu"
+
 msgctxt "queue.globalActionsLabel"
 msgid "All items"
 msgstr "Všechny položky"
 
-msgctxt "queue.header"
-msgid "Downloads"
-msgstr "Stahování"
+msgctxt "queue.inspector.added"
+msgid "Added"
+msgstr "Přidáno"
+
+msgctxt "queue.inspector.copied"
+msgid "Copied"
+msgstr "Zkopírováno"
+
+msgctxt "queue.inspector.copyLink"
+msgid "Copy link"
+msgstr "Kopírovat odkaz"
+
+msgctxt "queue.inspector.copyLogs"
+msgid "Copy diagnostic log"
+msgstr "Kopírovat diagnostický protokol"
+
+msgctxt "queue.inspector.details"
+msgid "Details"
+msgstr "Podrobnosti"
+
+msgctxt "queue.inspector.emptyDescription"
+msgid "Pick a row to see where it came from, what it is saving and which files it made."
+msgstr "Vyberte řádek a zobrazte, odkud pochází, co ukládá a jaké soubory vytvořil."
+
+msgctxt "queue.inspector.emptyTitle"
+msgid "Nothing selected"
+msgstr "Nic není vybráno"
+
+msgctxt "queue.inspector.errorTitle"
+msgid "Couldn't complete transfer"
+msgstr "Přenos se nepodařilo dokončit"
+
+msgctxt "queue.inspector.files"
+msgid "Files ({{count}})"
+msgstr "Soubory ({{count}})"
+
+msgctxt "queue.inspector.finished"
+msgid "Finished"
+msgstr "Dokončeno"
+
+msgctxt "queue.inspector.format"
+msgid "Format"
+msgstr "Formát"
+
+msgctxt "queue.inspector.inspectLogs"
+msgid "Inspect logs"
+msgstr "Zkontrolovat protokoly"
+
+msgctxt "queue.inspector.label"
+msgid "Download details"
+msgstr "Podrobnosti stahování"
+
+msgctxt "queue.inspector.logs"
+msgid "Logs"
+msgstr "Protokoly"
+
+msgctxt "queue.inspector.missing"
+msgid "Missing"
+msgstr "Chybí"
+
+msgctxt "queue.inspector.noFiles"
+msgid "No files yet."
+msgstr "Zatím žádné soubory."
+
+msgctxt "queue.inspector.noLogs"
+msgid "Nothing yet. A log covers the run you are in; it is not kept across restarts."
+msgstr "Zatím nic. Protokol pokrývá aktuální běh aplikace; po restartu se neuchovává."
+
+msgctxt "queue.inspector.notSet"
+msgid "Not set"
+msgstr "Nenastaveno"
+
+msgctxt "queue.inspector.off"
+msgid "Off"
+msgstr "Vypnuto"
+
+msgctxt "queue.inspector.openFolder"
+msgid "Open"
+msgstr "Otevřít"
+
+msgctxt "queue.inspector.progress"
+msgid "Progress"
+msgstr "Průběh"
+
+msgctxt "queue.inspector.remove"
+msgid "Remove"
+msgstr "Odebrat"
+
+msgctxt "queue.inspector.retryNow"
+msgid "Retry Now"
+msgstr "Zkusit znovu hned"
+
+msgctxt "queue.inspector.savingTo"
+msgid "Saving to"
+msgstr "Ukládá se do"
+
+msgctxt "queue.inspector.source"
+msgid "Source"
+msgstr "Zdroj"
+
+msgctxt "queue.inspector.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "queue.inspector.state"
+msgid "State"
+msgstr "Stav"
+
+msgctxt "queue.inspector.subtitles"
+msgid "Subtitles"
+msgstr "Titulky"
+
+msgctxt "queue.inspector.unknown"
+msgid "Unknown"
+msgstr "Neznámý"
+
+msgctxt "queue.inspectorToggle"
+msgid "Show or hide the details panel"
+msgstr "Zobrazit nebo skrýt panel podrobností"
 
 msgctxt "queue.item.audioKept"
 msgid "Sound not removed"
@@ -1395,6 +1755,10 @@ msgctxt "queue.item.openDestinationFolder"
 msgid "Open destination folder"
 msgstr "Otevřít cílovou složku"
 
+msgctxt "queue.item.openDestinationFolderShort"
+msgid "Reveal"
+msgstr "Zobrazit"
+
 msgctxt "queue.item.pause"
 msgid "Pause"
 msgstr "Pozastavit"
@@ -1406,6 +1770,10 @@ msgstr "Pouze čekající"
 msgctxt "queue.item.pullNow"
 msgid "Pull now — skip the queue"
 msgstr "Spustit hned – přeskočit frontu"
+
+msgctxt "queue.item.pullNowShort"
+msgid "Prioritize"
+msgstr "Upřednostnit"
 
 msgctxt "queue.item.qualityLimited"
 msgid "Limited to {{height}}p"
@@ -1487,6 +1855,10 @@ msgctxt "queue.item.waitingHint"
 msgid "{{site}} is rate-limiting this connection. Creelbox fetches this link's details after {{time}}, so the limit can clear."
 msgstr "{{site}} omezuje počet požadavků z tohoto připojení. Creelbox načte podrobnosti tohoto odkazu po {{time}}, aby se limit mohl uvolnit."
 
+msgctxt "queue.item.waitingHintDownload"
+msgid "{{site}} is rate-limiting this connection. Creelbox starts no download from {{site}} before {{time}}, so the limit can clear."
+msgstr "{{site}} omezuje toto připojení. Creelbox nespustí žádné stahování z {{site}} před {{time}}, aby se limit mohl uvolnit."
+
 msgctxt "queue.listOffer.dismiss"
 msgid "Dismiss"
 msgstr "Zavřít"
@@ -1543,6 +1915,10 @@ msgctxt "queue.listOffer.hint"
 msgid "Adds the list as its own row. This video is left out."
 msgstr "Přidá seznam jako samostatný řádek. Toto video se vynechá."
 
+msgctxt "queue.pauseAll"
+msgid "Pause All"
+msgstr "Pozastavit vše"
+
 msgctxt "queue.pauseAllTitle"
 msgid "Pause every active download and stop new ones from starting"
 msgstr "Pozastavit každé aktivní stahování a zabránit spuštění nových"
@@ -1550,6 +1926,38 @@ msgstr "Pozastavit každé aktivní stahování a zabránit spuštění nových"
 msgctxt "queue.pausedBanner"
 msgid "The queue is paused — waiting items won't start until you resume it"
 msgstr "Fronta je pozastavena – čekající položky se nespustí, dokud ji neobnovíte"
+
+msgctxt "queue.quickAdd.cancel"
+msgid "Cancel"
+msgstr "Zrušit"
+
+msgctxt "queue.quickAdd.confirm"
+msgid "Add to queue"
+msgstr "Přidat do fronty"
+
+msgctxt "queue.quickAdd.description"
+msgid "Downloads it with the profile in force. The URL screen is where a download is set up in full."
+msgstr "Stáhne jej pomocí aktuálního profilu. Obrazovka URL slouží k úplnému nastavení stahování."
+
+msgctxt "queue.quickAdd.placeholder"
+msgid "https://www.youtube.com/watch?v=…"
+msgstr "https://www.youtube.com/watch?v=…"
+
+msgctxt "queue.quickAdd.profileLabel"
+msgid "Downloads with"
+msgstr "Stáhne se pomocí"
+
+msgctxt "queue.quickAdd.title"
+msgid "Add a link to the queue"
+msgstr "Přidat odkaz do fronty"
+
+msgctxt "queue.quickAdd.urlLabel"
+msgid "Link"
+msgstr "Odkaz"
+
+msgctxt "queue.resumeAll"
+msgid "Resume All"
+msgstr "Obnovit vše"
 
 msgctxt "queue.resumeAllTitle"
 msgid "Resume paused downloads and let the queue keep going"
@@ -1559,17 +1967,125 @@ msgctxt "queue.resumeQueueAction"
 msgid "Resume queue"
 msgstr "Obnovit frontu"
 
-msgctxt "queue.selectedActionsLabel"
-msgid "Selected items"
-msgstr "Vybrané položky"
+#. Plural form "few" for cs: used for counts like 2, 3, 4.
+msgctxt "queue.retryFailed_few"
+msgid "Retry Failed ({{count}})"
+msgstr "Opakovat neúspěšné ({{count}})"
 
-msgctxt "queue.selectionSummary"
-msgid "{{selected}} selected · {{total}} total"
-msgstr "Vybráno: {{selected}} · celkem: {{total}}"
+#. Plural form "many" for cs: used for fractional counts and other values not covered by the other forms.
+msgctxt "queue.retryFailed_many"
+msgid "Retry Failed ({{count}})"
+msgstr "Opakovat neúspěšné ({{count}})"
+
+#. Plural form "one" for cs: used for counts like 1.
+msgctxt "queue.retryFailed_one"
+msgid "Retry Failed ({{count}})"
+msgstr "Opakovat neúspěšné ({{count}})"
+
+#. Plural form "other" for cs: used for counts like 0, 5, 6, 7, 8, 9.
+msgctxt "queue.retryFailed_other"
+msgid "Retry Failed ({{count}})"
+msgstr "Opakovat neúspěšné ({{count}})"
+
+msgctxt "queue.select.all"
+msgid "Select every download shown"
+msgstr "Vybrat všechna zobrazená stahování"
+
+msgctxt "queue.select.clear"
+msgid "Clear"
+msgstr "Vymazat"
+
+#. Plural form "few" for cs: used for counts like 2, 3, 4.
+msgctxt "queue.select.count_few"
+msgid "{{count}} selected"
+msgstr "Vybráno: {{count}}"
+
+#. Plural form "many" for cs: used for fractional counts and other values not covered by the other forms.
+msgctxt "queue.select.count_many"
+msgid "{{count}} selected"
+msgstr "Vybráno: {{count}}"
+
+#. Plural form "one" for cs: used for counts like 1.
+msgctxt "queue.select.count_one"
+msgid "{{count}} selected"
+msgstr "Vybráno: {{count}}"
+
+#. Plural form "other" for cs: used for counts like 0, 5, 6, 7, 8, 9.
+msgctxt "queue.select.count_other"
+msgid "{{count}} selected"
+msgstr "Vybráno: {{count}}"
+
+msgctxt "queue.select.row"
+msgid "Select {{title}}"
+msgstr "Vybrat {{title}}"
+
+msgctxt "queue.sort.addedDesc"
+msgid "Newest first"
+msgstr "Od nejnovějších"
+
+msgctxt "queue.sort.label"
+msgid "Sort the queue"
+msgstr "Seřadit frontu"
+
+msgctxt "queue.sort.progressDesc"
+msgid "Progress"
+msgstr "Průběh"
+
+msgctxt "queue.sort.sizeDesc"
+msgid "Largest size"
+msgstr "Největší velikost"
+
+msgctxt "queue.sort.statusAsc"
+msgid "Status"
+msgstr "Stav"
+
+msgctxt "queue.sort.titleAsc"
+msgid "Title A–Z"
+msgstr "Název A–Z"
+
+msgctxt "queue.statusGroup.active"
+msgid "Active"
+msgstr "Aktivní"
+
+msgctxt "queue.statusGroup.all"
+msgid "All"
+msgstr "Vše"
+
+msgctxt "queue.statusGroup.done"
+msgid "Completed"
+msgstr "Dokončené"
+
+msgctxt "queue.statusGroup.error"
+msgid "Error"
+msgstr "Chyba"
+
+msgctxt "queue.statusGroup.paused"
+msgid "Paused"
+msgstr "Pozastavené"
+
+msgctxt "queue.statusStrip.build"
+msgid "Creelbox {{version}}"
+msgstr "Creelbox {{version}}"
+
+msgctxt "queue.statusStrip.profile"
+msgid "Profile: {{name}}"
+msgstr "Profil: {{name}}"
+
+msgctxt "queue.statusStrip.switchProfile"
+msgid "Change the profile in force: {{name}}"
+msgstr "Změnit aktivní profil: {{name}}"
+
+msgctxt "queue.summaryBar"
+msgid "{{active}} active • {{paused}} paused • {{done}} completed • {{error}} errors"
+msgstr "{{active}} aktivních • {{paused}} pozastavených • {{done}} dokončených • {{error}} chyb"
 
 msgctxt "queue.tabLabel"
 msgid "Downloads"
 msgstr "Stahování"
+
+msgctxt "queue.table.actions"
+msgid "Actions"
+msgstr "Akce"
 
 msgctxt "queue.table.added"
 msgid "Added"
@@ -1663,6 +2179,38 @@ msgctxt "queue.tabTip"
 msgid "Downloads live in the Downloads tab now — open it anytime to track progress."
 msgstr "Stahování se teď nachází na kartě Stahování – otevřete ji kdykoli a sledujte průběh."
 
+#. Plural form "few" for cs: used for counts like 2, 3, 4.
+msgctxt "queue.totalCount_few"
+msgid "{{count}} total"
+msgstr "Celkem: {{count}}"
+
+#. Plural form "many" for cs: used for fractional counts and other values not covered by the other forms.
+msgctxt "queue.totalCount_many"
+msgid "{{count}} total"
+msgstr "Celkem: {{count}}"
+
+#. Plural form "one" for cs: used for counts like 1.
+msgctxt "queue.totalCount_one"
+msgid "{{count}} total"
+msgstr "Celkem: {{count}}"
+
+#. Plural form "other" for cs: used for counts like 0, 5, 6, 7, 8, 9.
+msgctxt "queue.totalCount_other"
+msgid "{{count}} total"
+msgstr "Celkem: {{count}}"
+
+msgctxt "queue.view.cards"
+msgid "Show as cards"
+msgstr "Zobrazit jako karty"
+
+msgctxt "queue.view.label"
+msgid "How downloads are shown"
+msgstr "Způsob zobrazení stahování"
+
+msgctxt "queue.view.table"
+msgid "Show as a table"
+msgstr "Zobrazit jako tabulku"
+
 msgctxt "releaseNotes.continue"
 msgid "Continue"
 msgstr "Pokračovat"
@@ -1734,6 +2282,14 @@ msgstr "Zkontrolujte připojení k internetu a zkuste to znovu."
 msgctxt "repair.causes.downloadFailed.title"
 msgid "Couldn't download what Creelbox needs"
 msgstr "Nepodařilo se stáhnout, co Creelbox potřebuje"
+
+msgctxt "repair.causes.downloadStalled.body"
+msgid "Your connection to the download server is too slow or keeps dropping. Try again."
+msgstr "Vaše připojení ke stahovacímu serveru je příliš pomalé nebo opakovaně vypadává. Zkuste to znovu."
+
+msgctxt "repair.causes.downloadStalled.title"
+msgid "The download stopped moving"
+msgstr "Stahování se zastavilo"
 
 msgctxt "repair.causes.extractFailed.body"
 msgid "Try again to download it fresh."
@@ -1842,10 +2398,6 @@ msgstr "Nastavení se zastavilo"
 msgctxt "repair.title"
 msgid "Setup needs your help"
 msgstr "Nastavení potřebuje vaši pomoc"
-
-msgctxt "selectionOrder.editorTitle"
-msgid "How this profile picks"
-msgstr "Jak tento profil vybírá"
 
 msgctxt "selectionOrder.rank.aacFileType.label"
 msgid "AAC audio"
@@ -2038,6 +2590,326 @@ msgstr "Proč tento?"
 msgctxt "selectionOrder.whyTitle"
 msgid "Why the profile picked this"
 msgstr "Proč profil vybral tento"
+
+msgctxt "settings.appearance.aboutDesc"
+msgid "Version and licence, sharing, and telling us what is wrong."
+msgstr "Verze a licence, sdílení a nahlášení případné chyby."
+
+msgctxt "settings.appearance.language"
+msgid "Language"
+msgstr "Jazyk"
+
+msgctxt "settings.appearance.languageDesc"
+msgid "Creelbox speaks fifty."
+msgstr "Creelbox mluví padesáti jazyky."
+
+msgctxt "settings.appearance.theme"
+msgid "Theme"
+msgstr "Motiv"
+
+msgctxt "settings.appearance.themeCycleSub"
+msgid "The rail button cycles the same setting"
+msgstr "Tlačítko na boční liště přepíná totéž nastavení"
+
+msgctxt "settings.appearance.themeDarkSub"
+msgid "Creelbox dark ink"
+msgstr "Tmavý inkoust Creelbox"
+
+msgctxt "settings.appearance.themeDesc"
+msgid "Follow the system, or pick light or dark. The rail button cycles the same setting."
+msgstr "Řídit se systémem, nebo vybrat světlý či tmavý motiv. Tlačítko na boční liště přepíná totéž nastavení."
+
+msgctxt "settings.appearance.themeLightSub"
+msgid "Clean mint & white"
+msgstr "Čistá mátová a bílá"
+
+msgctxt "settings.appearance.themeSystemSub"
+msgid "Follow OS appearance"
+msgstr "Řídit se vzhledem OS"
+
+msgctxt "settings.appearance.zoom"
+msgid "Interface size"
+msgstr "Velikost rozhraní"
+
+msgctxt "settings.appearance.zoomDesc"
+msgid "Scales every screen."
+msgstr "Změní měřítko všech obrazovek."
+
+msgctxt "settings.autoSaved"
+msgid "Auto-saved"
+msgstr "Automaticky uloženo"
+
+msgctxt "settings.behavior.reportsFootnote"
+msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
+msgstr "Uloží protokoly a údaje o aplikaci do jednoho souboru ve složce Stažené soubory, připraveného k připojení k hlášení na GitHubu. Název vaší uživatelské složky se odstraní; odkazy na videa a názvy zůstanou."
+
+msgctxt "settings.files.resetDefault"
+msgid "Reset default"
+msgstr "Obnovit výchozí"
+
+msgctxt "settings.groups.about"
+msgid "About Creelbox"
+msgstr "O aplikaci Creelbox"
+
+msgctxt "settings.groups.appearance"
+msgid "Appearance"
+msgstr "Vzhled"
+
+msgctxt "settings.groups.atOnce"
+msgid "At the same time"
+msgstr "Současně"
+
+msgctxt "settings.groups.connection"
+msgid "Connection"
+msgstr "Připojení"
+
+msgctxt "settings.groups.cookies"
+msgid "Cookies"
+msgstr "Cookies"
+
+msgctxt "settings.groups.explore"
+msgid "Explore"
+msgstr "Procházení"
+
+msgctxt "settings.groups.failures"
+msgid "When something goes wrong"
+msgstr "Když se něco pokazí"
+
+msgctxt "settings.groups.files"
+msgid "Names and folders"
+msgstr "Názvy a složky"
+
+msgctxt "settings.groups.media"
+msgid "Media preferences"
+msgstr "Předvolby médií"
+
+msgctxt "settings.groups.pacing"
+msgid "Pacing"
+msgstr "Prodlevy"
+
+msgctxt "settings.groups.playlists"
+msgid "Playlists"
+msgstr "Playlisty"
+
+msgctxt "settings.groups.shortcut"
+msgid "Shortcut"
+msgstr "Klávesová zkratka"
+
+msgctxt "settings.groups.speed"
+msgid "Speed"
+msgstr "Rychlost"
+
+msgctxt "settings.groups.whileRunning"
+msgid "While it runs"
+msgstr "Během provozu"
+
+msgctxt "settings.nav.about"
+msgid "About"
+msgstr "O aplikaci"
+
+msgctxt "settings.nav.appearance"
+msgid "Appearance"
+msgstr "Vzhled"
+
+msgctxt "settings.nav.behavior"
+msgid "Behaviour"
+msgstr "Chování"
+
+msgctxt "settings.nav.cookies"
+msgid "Cookies"
+msgstr "Cookies"
+
+msgctxt "settings.nav.downloads"
+msgid "Downloads"
+msgstr "Stahování"
+
+msgctxt "settings.nav.explore"
+msgid "Explore"
+msgstr "Procházení"
+
+msgctxt "settings.nav.files"
+msgid "Files and folders"
+msgstr "Soubory a složky"
+
+msgctxt "settings.nav.heading"
+msgid "Settings"
+msgstr "Nastavení"
+
+msgctxt "settings.nav.label"
+msgid "Settings sections"
+msgstr "Sekce nastavení"
+
+msgctxt "settings.nav.network"
+msgid "Network"
+msgstr "Síť"
+
+msgctxt "settings.nav.playlists"
+msgid "Playlists"
+msgstr "Playlisty"
+
+msgctxt "settings.nav.profiles"
+msgid "Profiles"
+msgstr "Profily"
+
+msgctxt "settings.navGroup.browser"
+msgid "Browser & Auth"
+msgstr "Prohlížeč a přihlášení"
+
+msgctxt "settings.navGroup.engine"
+msgid "Engine & Network"
+msgstr "Stahovací modul a síť"
+
+msgctxt "settings.navGroup.general"
+msgid "General"
+msgstr "Obecné"
+
+msgctxt "settings.navGroup.system"
+msgid "System"
+msgstr "Systém"
+
+msgctxt "settings.navPill.all"
+msgid "All"
+msgstr "Vše"
+
+msgctxt "settings.navPill.hidden"
+msgid "Hidden"
+msgstr "Skryté"
+
+msgctxt "settings.navPill.off"
+msgid "Off"
+msgstr "Vypnuto"
+
+msgctxt "settings.network.pacingValuesSub"
+msgid "Values are in seconds"
+msgstr "Hodnoty jsou v sekundách"
+
+msgctxt "settings.savedFlash"
+msgid "Saved ✓"
+msgstr "Uloženo ✓"
+
+msgctxt "settings.search.clear"
+msgid "Clear"
+msgstr "Vymazat"
+
+msgctxt "settings.search.empty"
+msgid "Nothing in settings matches “{{query}}”."
+msgstr "V nastavení nic neodpovídá dotazu „{{query}}“."
+
+msgctxt "settings.search.placeholder"
+msgid "Search settings… (Ctrl+F)"
+msgstr "Hledat v nastavení… (Ctrl+F)"
+
+#. Plural form "few" for cs: used for counts like 2, 3, 4.
+msgctxt "settings.search.resultsCount_few"
+msgid "Matched {{count}} sections — edit directly below."
+msgstr "Nalezeny {{count}} sekce – upravte přímo níže."
+
+#. Plural form "many" for cs: used for fractional counts and other values not covered by the other forms.
+msgctxt "settings.search.resultsCount_many"
+msgid "Matched {{count}} sections — edit directly below."
+msgstr "Nalezeno {{count}} sekce – upravte přímo níže."
+
+#. Plural form "one" for cs: used for counts like 1.
+msgctxt "settings.search.resultsCount_one"
+msgid "Matched {{count}} section — edit directly below."
+msgstr "Nalezena {{count}} sekce – upravte přímo níže."
+
+#. Plural form "other" for cs: used for counts like 0, 5, 6, 7, 8, 9.
+msgctxt "settings.search.resultsCount_other"
+msgid "Matched {{count}} sections — edit directly below."
+msgstr "Nalezeno {{count}} sekcí – upravte přímo níže."
+
+msgctxt "settings.search.resultsHeading"
+msgid "Search results for “{{query}}”"
+msgstr "Výsledky hledání pro „{{query}}“"
+
+msgctxt "settings.sections.about.lede"
+msgid "What this is, and how to tell us something about it."
+msgstr "Co je tato aplikace zač a jak nám o ní dát vědět."
+
+msgctxt "settings.sections.about.title"
+msgid "About"
+msgstr "O aplikaci"
+
+msgctxt "settings.sections.appearance.lede"
+msgid "How the window looks and what language it speaks."
+msgstr "Jak okno vypadá a jakým jazykem mluví."
+
+msgctxt "settings.sections.appearance.title"
+msgid "Appearance"
+msgstr "Vzhled"
+
+msgctxt "settings.sections.behavior.lede"
+msgid "What the app does while it runs, and what it leaves behind."
+msgstr "Co aplikace dělá během běhu a co po sobě zanechává."
+
+msgctxt "settings.sections.behavior.title"
+msgid "Behaviour"
+msgstr "Chování"
+
+msgctxt "settings.sections.cookies.lede"
+msgid "How Creelbox proves to a site that you are signed in."
+msgstr "Jak Creelbox webu dokazuje, že jste přihlášeni."
+
+msgctxt "settings.sections.cookies.title"
+msgid "Cookies"
+msgstr "Cookies"
+
+msgctxt "settings.sections.downloads.lede"
+msgid "How many things run at once, and what happens when one fails."
+msgstr "Kolik stahování běží najednou a co se stane, když některé selže."
+
+msgctxt "settings.sections.downloads.title"
+msgid "Downloads"
+msgstr "Stahování"
+
+msgctxt "settings.sections.explore.lede"
+msgid "The browser built into Creelbox, and the sign-in it keeps."
+msgstr "Prohlížeč vestavěný v Creelbox a přihlášení, které uchovává."
+
+msgctxt "settings.sections.explore.title"
+msgid "Explore"
+msgstr "Procházení"
+
+msgctxt "settings.sections.files.lede"
+msgid "What a finished download is called and where it lands."
+msgstr "Jak se dokončené stahování jmenuje a kam se uloží."
+
+msgctxt "settings.sections.files.title"
+msgid "Files and folders"
+msgstr "Soubory a složky"
+
+msgctxt "settings.sections.network.lede"
+msgid "How requests leave this machine, and how fast they go out."
+msgstr "Jak požadavky opouštějí toto zařízení a jak rychle odcházejí."
+
+msgctxt "settings.sections.network.title"
+msgid "Network"
+msgstr "Síť"
+
+msgctxt "settings.sections.playlists.lede"
+msgid "How much of a long list Creelbox looks at before you choose."
+msgstr "Kolik položek dlouhého seznamu Creelbox načte, než si vyberete."
+
+msgctxt "settings.sections.playlists.title"
+msgid "Playlists"
+msgstr "Playlisty"
+
+msgctxt "settings.sections.profiles.lede"
+msgid "Which track and which picture Creelbox reaches for first."
+msgstr "Po které stopě a po jakém obraze Creelbox sáhne nejdřív."
+
+msgctxt "settings.sections.profiles.title"
+msgid "Profiles"
+msgstr "Profily"
+
+msgctxt "settings.stepper.decrease"
+msgid "Fewer: {{label}}"
+msgstr "Méně: {{label}}"
+
+msgctxt "settings.stepper.increase"
+msgid "More: {{label}}"
+msgstr "Více: {{label}}"
 
 msgctxt "share.copied"
 msgid "Copied!"
@@ -2251,6 +3123,10 @@ msgctxt "status.retryingTransfer"
 msgid "Connection stalled, retrying ({{attempt}}/{{total}})…"
 msgstr "Připojení se zaseklo, opakuji ({{attempt}}/{{total}})…"
 
+msgctxt "status.retryingWithoutSignIn"
+msgid "Trying again without your Explore sign-in…"
+msgstr "Zkouším to znovu bez vašeho přihlášení v Procházení…"
+
 msgctxt "status.signingInWithExplore"
 msgid "Signing in with your Explore account…"
 msgstr "Přihlašování pomocí účtu z Procházení…"
@@ -2359,6 +3235,22 @@ msgctxt "tray.tooltip"
 msgid "Creelbox"
 msgstr "Creelbox"
 
+msgctxt "update.availablePill"
+msgid "v{{version}} ready"
+msgstr "v{{version}} připravena"
+
+msgctxt "update.checkFailed"
+msgid "Could not check for updates"
+msgstr "Nepodařilo se zkontrolovat aktualizace"
+
+msgctxt "update.checkForUpdates"
+msgid "Check for updates"
+msgstr "Zkontrolovat aktualizace"
+
+msgctxt "update.checking"
+msgid "Checking…"
+msgstr "Kontrola…"
+
 msgctxt "update.copied"
 msgid "Copied command to clipboard"
 msgstr "Příkaz zkopírován do schránky"
@@ -2382,6 +3274,10 @@ msgstr "Stáhnout DMG ↗"
 msgctxt "update.downloading"
 msgid "Downloading…"
 msgstr "Stahování…"
+
+msgctxt "update.downloadingPercent"
+msgid "Downloading {{percent}}%"
+msgstr "Stahování {{percent}} %"
 
 msgctxt "update.install"
 msgid "Install & Restart"
@@ -2423,6 +3319,10 @@ msgctxt "update.upgrading"
 msgid "Upgrading…"
 msgstr "Aktualizace…"
 
+msgctxt "update.upToDate"
+msgid "Up to date"
+msgstr "Aktuální"
+
 #. Plural form "few" for cs: used for counts like 2, 3, 4.
 msgctxt "videoCard.chapters_few"
 msgid "{{count}} chapters"
@@ -2448,12 +3348,12 @@ msgid "Loading…"
 msgstr "Načítání…"
 
 msgctxt "videoCodec.auto"
-msgid "Auto"
-msgstr "Auto"
+msgid "Auto (AV1 first)"
+msgstr "Auto (nejdřív AV1)"
 
 msgctxt "videoCodec.description"
-msgid "Which codec to take first among streams of the same height. Auto keeps yt-dlp's own order, which favours AV1, the smallest; H.264 plays on older TVs and phones."
-msgstr "Který kodek vzít jako první mezi streamy stejné výšky. Auto ponechá vlastní pořadí yt-dlp, které upřednostňuje AV1, nejmenší; H.264 se přehraje na starších televizích a telefonech."
+msgid "Which codec to take first among streams of the same height. Auto keeps Creelbox's order: AV1 first, the smallest files, then VP9; H.264 plays on older TVs and phones."
+msgstr "Který kodek vzít jako první mezi streamy stejné výšky. Auto zachová pořadí Creelbox: nejdřív AV1, nejmenší soubory, pak VP9; H.264 se přehraje na starších televizích a telefonech."
 
 msgctxt "videoCodec.h264"
 msgid "H.264 first"
@@ -2471,43 +3371,109 @@ msgctxt "videoCodec.vp9"
 msgid "VP9 first"
 msgstr "Nejdřív VP9"
 
-msgctxt "wizard.bulk.acceptedCount"
-msgid "Ready"
-msgstr "Připraveno"
+msgctxt "wizard.blueprint.batchFootnote"
+msgid "Each video resolves your chosen tier independently"
+msgstr "Každé video vyhodnotí zvolenou úroveň samostatně"
 
-msgctxt "wizard.bulk.description"
-msgid "Paste video, playlist, channel, search, or audio URLs. Creelbox will clean duplicates before queueing."
-msgstr "Vložte adresy URL videí, playlistů, kanálů, vyhledávání nebo zvuku. Creelbox před zařazením do fronty odstraní duplicity."
+msgctxt "wizard.blueprint.collagePill"
+msgid "{{selected}} / {{total}} videos"
+msgstr "{{selected}} / {{total}} videí"
 
-msgctxt "wizard.bulk.emptyPreview"
-msgid "Paste one or more URLs to preview the batch."
-msgstr "Vložte jednu nebo více adres URL a zobrazí se náhled dávky."
+msgctxt "wizard.blueprint.downloadNow"
+msgid "Download Now"
+msgstr "Stáhnout hned"
 
-msgctxt "wizard.bulk.ignoredCount"
-msgid "Ignored"
-msgstr "Ignorováno"
+msgctxt "wizard.blueprint.items"
+msgid "Items"
+msgstr "Položky"
 
-msgctxt "wizard.bulk.needsAtLeastOne"
-msgid "Add at least one supported URL to continue."
-msgstr "Chcete-li pokračovat, přidejte alespoň jednu podporovanou adresu URL."
+msgctxt "wizard.blueprint.itemsCount"
+msgid "{{selected}} of {{total}} videos"
+msgstr "{{selected}} z {{total}} videí"
 
-msgctxt "wizard.bulk.reject.duplicate"
-msgid "Duplicate"
-msgstr "Duplicita"
+msgctxt "wizard.blueprint.loadedCount"
+msgid "Playlist ({{count}} loaded)"
+msgstr "Playlist (načteno {{count}})"
 
-msgctxt "wizard.bulk.textareaLabel"
-msgid "URL list"
-msgstr "Seznam adres URL"
+msgctxt "wizard.blueprint.mixedProfiles"
+msgid "Mixed profiles ({{count}})"
+msgstr "Různé profily ({{count}})"
 
-msgctxt "wizard.bulk.textareaPlaceholder"
-msgid ""
-"https://example.com/video-1\n"
-"https://example.com/video-2\n"
-"https://example.com/video-3"
-msgstr ""
-"https://video.example/one\n"
-"https://video.example/two\n"
-"https://video.example/three"
+msgctxt "wizard.blueprint.none"
+msgid "None"
+msgstr "Žádné"
+
+msgctxt "wizard.blueprint.noneSelected"
+msgid "None selected"
+msgstr "Nic nevybráno"
+
+msgctxt "wizard.blueprint.off"
+msgid "Off"
+msgstr "Vypnuto"
+
+msgctxt "wizard.blueprint.perItem"
+msgid "Per item"
+msgstr "Podle položky"
+
+msgctxt "wizard.blueprint.perProfileFolders"
+msgid "Each profile's folder"
+msgstr "Složka každého profilu"
+
+msgctxt "wizard.blueprint.pillWithSize"
+msgid "Blueprint · {{size}}"
+msgstr "Plán · {{size}}"
+
+msgctxt "wizard.blueprint.probedReady"
+msgid "Probed & ready"
+msgstr "Načteno a připraveno"
+
+#. Plural form "few" for cs: used for counts like 2, 3, 4.
+msgctxt "wizard.blueprint.queueNowCount_few"
+msgid "Queue {{count}} Items Now"
+msgstr "Zařadit {{count}} položky hned"
+
+#. Plural form "many" for cs: used for fractional counts and other values not covered by the other forms.
+msgctxt "wizard.blueprint.queueNowCount_many"
+msgid "Queue {{count}} Items Now"
+msgstr "Zařadit {{count}} položky hned"
+
+#. Plural form "one" for cs: used for counts like 1.
+msgctxt "wizard.blueprint.queueNowCount_one"
+msgid "Queue {{count}} Item Now"
+msgstr "Zařadit {{count}} položku hned"
+
+#. Plural form "other" for cs: used for counts like 0, 5, 6, 7, 8, 9.
+msgctxt "wizard.blueprint.queueNowCount_other"
+msgid "Queue {{count}} Items Now"
+msgstr "Zařadit {{count}} položek hned"
+
+msgctxt "wizard.blueprint.sbChapters"
+msgid "Chapters"
+msgstr "Kapitoly"
+
+msgctxt "wizard.blueprint.sbRemove"
+msgid "Remove"
+msgstr "Odstranit"
+
+msgctxt "wizard.blueprint.sbWithCount"
+msgid "{{mode}} ({{count}})"
+msgstr "{{mode}} ({{count}})"
+
+msgctxt "wizard.blueprint.singleFootnote"
+msgid "Uses your chosen format and save options"
+msgstr "Použije zvolený formát a možnosti uložení"
+
+msgctxt "wizard.blueprint.singleItem"
+msgid "1 video"
+msgstr "1 video"
+
+msgctxt "wizard.blueprint.singleTag"
+msgid "Single"
+msgstr "Jedno"
+
+msgctxt "wizard.blueprint.trigger"
+msgid "Blueprint"
+msgstr "Plán"
 
 msgctxt "wizard.bulk.title"
 msgid "Bulk URLs"
@@ -2617,10 +3583,6 @@ msgctxt "wizard.confirm.labelVideo"
 msgid "Video"
 msgstr "Video"
 
-msgctxt "wizard.confirm.landIn"
-msgid "Your file will land in"
-msgstr "Váš soubor skončí v"
-
 #. Plural form "few" for cs: used for counts like 2, 3, 4.
 msgctxt "wizard.confirm.landInMultiProfile_few"
 msgid "They'll land in the {{count}} destinations below"
@@ -2669,13 +3631,25 @@ msgctxt "wizard.confirm.profileBreakdownHeading"
 msgid "Profiles in this batch"
 msgstr "Profily v této dávce"
 
-msgctxt "wizard.confirm.pullIt"
-msgid "Pull it! ↓"
-msgstr "Stáhnout hned ↓"
+#. Plural form "few" for cs: used for counts like 2, 3, 4.
+msgctxt "wizard.confirm.queueCountButton_few"
+msgid "Queue {{count}} Items"
+msgstr "Zařadit {{count}} položky"
 
-msgctxt "wizard.confirm.pullItTooltip"
-msgid "Skips the queue — starts now, runs alongside other active downloads"
-msgstr "Přeskočí frontu – spustí se hned a poběží vedle ostatních aktivních stahování"
+#. Plural form "many" for cs: used for fractional counts and other values not covered by the other forms.
+msgctxt "wizard.confirm.queueCountButton_many"
+msgid "Queue {{count}} Items"
+msgstr "Zařadit {{count}} položky"
+
+#. Plural form "one" for cs: used for counts like 1.
+msgctxt "wizard.confirm.queueCountButton_one"
+msgid "Queue {{count}} Item"
+msgstr "Zařadit {{count}} položku"
+
+#. Plural form "other" for cs: used for counts like 0, 5, 6, 7, 8, 9.
+msgctxt "wizard.confirm.queueCountButton_other"
+msgid "Queue {{count}} Items"
+msgstr "Zařadit {{count}} položek"
 
 msgctxt "wizard.confirm.readyHeadline"
 msgid "Ready to pull it in!"
@@ -2733,6 +3707,10 @@ msgctxt "wizard.folder.pictures"
 msgid "Pictures"
 msgstr "Obrázky"
 
+msgctxt "wizard.folder.subfolder.hint"
+msgid "Keeps playlists and batches cleanly organized"
+msgstr "Udržuje playlisty a dávky přehledně roztříděné"
+
 msgctxt "wizard.folder.subfolder.invalid"
 msgid "Folder name has invalid characters"
 msgstr "Název složky obsahuje neplatné znaky"
@@ -2748,6 +3726,14 @@ msgstr "Uložit do podsložky"
 msgctxt "wizard.folder.videos"
 msgid "Movies"
 msgstr "Filmy"
+
+msgctxt "wizard.footer.skipToSave"
+msgid "Skip to Save & Queue"
+msgstr "Přeskočit k uložení a frontě"
+
+msgctxt "wizard.footer.stepProgress"
+msgid "Step {{current}} of {{total}}"
+msgstr "Krok {{current}} z {{total}}"
 
 msgctxt "wizard.formats.audio"
 msgid "Audio"
@@ -2808,6 +3794,14 @@ msgstr "Zjišťování bylo omezeno"
 msgctxt "wizard.formats.botWall.retryCta"
 msgid "Retry"
 msgstr "Zkusit znovu"
+
+msgctxt "wizard.formats.codecFilter.all"
+msgid "All"
+msgstr "Vše"
+
+msgctxt "wizard.formats.codecFilter.label"
+msgid "Show one codec"
+msgstr "Zobrazit jeden kodek"
 
 msgctxt "wizard.formats.convert.bitrate"
 msgid "Bitrate"
@@ -3245,25 +4239,53 @@ msgctxt "wizard.formats.savesAs.reset"
 msgid "WebM can't hold {{codec}}, so the file type went back to Auto."
 msgstr "WebM nemůže obsahovat {{codec}}, proto se typ souboru vrátil na Auto."
 
-msgctxt "wizard.formats.savesAs.value"
-msgid "Saves as .{{ext}}"
-msgstr "uloží se jako .{{ext}}"
-
 msgctxt "wizard.formats.sizeUnknown"
 msgid "Size unknown"
 msgstr "Neznámá velikost"
 
-msgctxt "wizard.formats.skipToConfirm"
-msgid "Skip to confirm"
-msgstr "Přeskočit k potvrzení"
-
-msgctxt "wizard.formats.skipToConfirmTooltip"
-msgid "Uses your saved preferences for all remaining steps. To change a setting, continue step by step instead — your choice will be saved for next time."
-msgstr "Pro všechny zbývající kroky použije vaše uložené předvolby. Chcete-li nastavení změnit, pokračujte raději krok za krokem – vaše volba se uloží pro příště."
-
 msgctxt "wizard.formats.sniffing"
 msgid "Sniffing out the best formats for you…"
 msgstr "Hledám pro vás nejlepší formáty…"
+
+msgctxt "wizard.formats.table.bitrate"
+msgid "Bitrate"
+msgstr "Datový tok"
+
+msgctxt "wizard.formats.table.choose"
+msgid "Choose a stream"
+msgstr "Vyberte stream"
+
+msgctxt "wizard.formats.table.codec"
+msgid "Codec"
+msgstr "Kodek"
+
+msgctxt "wizard.formats.table.details"
+msgid "Details"
+msgstr "Podrobnosti"
+
+msgctxt "wizard.formats.table.fps"
+msgid "FPS"
+msgstr "FPS"
+
+msgctxt "wizard.formats.table.notes"
+msgid "Notes"
+msgstr "Poznámky"
+
+msgctxt "wizard.formats.table.quality"
+msgid "Quality"
+msgstr "Kvalita"
+
+msgctxt "wizard.formats.table.range"
+msgid "Range"
+msgstr "Rozsah"
+
+msgctxt "wizard.formats.table.resolution"
+msgid "Resolution"
+msgstr "Rozlišení"
+
+msgctxt "wizard.formats.table.size"
+msgid "Size"
+msgstr "Velikost"
 
 msgctxt "wizard.formats.total"
 msgid "Total"
@@ -3276,6 +4298,14 @@ msgstr "Video"
 msgctxt "wizard.formats.withAudio"
 msgid "with audio"
 msgstr "se zvukem"
+
+msgctxt "wizard.header.backToExplore"
+msgid "Explore"
+msgstr "Procházení"
+
+msgctxt "wizard.header.backToUrlDeck"
+msgid "URL Deck"
+msgstr "Panel URL"
 
 msgctxt "wizard.listPrompt.backgroundHint"
 msgid "With {{profileName}}. If it has more than {{count}} videos, Downloads asks how many."
@@ -3392,6 +4422,14 @@ msgstr "Nastavte jen otevřené video. Seznam se nenačítá."
 msgctxt "wizard.listPrompt.withProfile"
 msgid "With {{profileName}}"
 msgstr "S profilem {{profileName}}"
+
+msgctxt "wizard.options.outputTitle"
+msgid "Output & Metadata Options"
+msgstr "Možnosti výstupu a metadat"
+
+msgctxt "wizard.options.sponsorBlockTitle"
+msgid "SponsorBlock Filtering"
+msgstr "Filtrování SponsorBlock"
 
 msgctxt "wizard.output.embedChapters.description"
 msgid "Chapter markers navigable in any modern player."
@@ -3661,6 +4699,14 @@ msgctxt "wizard.playlist.headingGeneric"
 msgid "Videos to download"
 msgstr "Videa ke stažení"
 
+msgctxt "wizard.playlist.inlineBatchDefault"
+msgid "Batch default"
+msgstr "Výchozí pro dávku"
+
+msgctxt "wizard.playlist.inlineProfilesToggle"
+msgid "Inline per-item profiles"
+msgstr "Profily u jednotlivých položek"
+
 #. Plural form "few" for cs: used for counts like 2, 3, 4.
 msgctxt "wizard.playlist.itemCount_few"
 msgid "{{count}} videos"
@@ -3680,46 +4726,6 @@ msgstr "{{count}} video"
 msgctxt "wizard.playlist.itemCount_other"
 msgid "{{count}} videos"
 msgstr "{{count}} videí"
-
-#. Plural form "few" for cs: used for counts like 2, 3, 4.
-msgctxt "wizard.playlist.itemCountAudio_few"
-msgid "{{count}} tracks"
-msgstr "{{count}} skladby"
-
-#. Plural form "many" for cs: used for fractional counts and other values not covered by the other forms.
-msgctxt "wizard.playlist.itemCountAudio_many"
-msgid "{{count}} tracks"
-msgstr "{{count}} skladby"
-
-#. Plural form "one" for cs: used for counts like 1.
-msgctxt "wizard.playlist.itemCountAudio_one"
-msgid "{{count}} track"
-msgstr "{{count}} skladba"
-
-#. Plural form "other" for cs: used for counts like 0, 5, 6, 7, 8, 9.
-msgctxt "wizard.playlist.itemCountAudio_other"
-msgid "{{count}} tracks"
-msgstr "{{count}} skladeb"
-
-#. Plural form "few" for cs: used for counts like 2, 3, 4.
-msgctxt "wizard.playlist.itemCountBulk_few"
-msgid "{{count}} URLs"
-msgstr "{{count}} URL"
-
-#. Plural form "many" for cs: used for fractional counts and other values not covered by the other forms.
-msgctxt "wizard.playlist.itemCountBulk_many"
-msgid "{{count}} URLs"
-msgstr "{{count}} URL"
-
-#. Plural form "one" for cs: used for counts like 1.
-msgctxt "wizard.playlist.itemCountBulk_one"
-msgid "{{count}} URL"
-msgstr "{{count}} URL"
-
-#. Plural form "other" for cs: used for counts like 0, 5, 6, 7, 8, 9.
-msgctxt "wizard.playlist.itemCountBulk_other"
-msgid "{{count}} URLs"
-msgstr "{{count}} URL"
 
 msgctxt "wizard.playlist.loadingItems"
 msgid "Fetching playlist…"
@@ -3813,6 +4819,10 @@ msgctxt "wizard.playlist.rangeApply"
 msgid "Apply range"
 msgstr "Použít rozsah"
 
+msgctxt "wizard.playlist.rangeApplyShort"
+msgid "Apply"
+msgstr "Použít"
+
 msgctxt "wizard.playlist.rangeFrom"
 msgid "From"
 msgstr "Od"
@@ -3865,29 +4875,33 @@ msgctxt "wizard.playlist.restore"
 msgid "Restore"
 msgstr "Obnovit"
 
+msgctxt "wizard.playlist.rowSelectionTip"
+msgid "Tip: Click any row to toggle selection"
+msgstr "Tip: Kliknutím na libovolný řádek přepnete výběr"
+
+msgctxt "wizard.playlist.searchClear"
+msgid "Clear search"
+msgstr "Vymazat hledání"
+
+msgctxt "wizard.playlist.searchEmptyDesc"
+msgid "Try another keyword or clear the filter to show all loaded items."
+msgstr "Zkuste jiné klíčové slovo nebo vymažte filtr, aby se zobrazily všechny načtené položky."
+
+msgctxt "wizard.playlist.searchEmptyTitle"
+msgid "No matching items"
+msgstr "Žádné odpovídající položky"
+
+msgctxt "wizard.playlist.searchPlaceholder"
+msgid "Filter playlist tracks by song, artist, or URL…"
+msgstr "Filtrovat skladby playlistu podle názvu, interpreta nebo URL…"
+
 msgctxt "wizard.playlist.selectAll"
 msgid "Select all"
 msgstr "Vybrat vše"
 
-#. Plural form "few" for cs: used for counts like 2, 3, 4.
-msgctxt "wizard.playlist.selectedCount_few"
-msgid "{{count}} selected"
-msgstr "Vybráno: {{count}}"
-
-#. Plural form "many" for cs: used for fractional counts and other values not covered by the other forms.
-msgctxt "wizard.playlist.selectedCount_many"
-msgid "{{count}} selected"
-msgstr "Vybráno: {{count}}"
-
-#. Plural form "one" for cs: used for counts like 1.
-msgctxt "wizard.playlist.selectedCount_one"
-msgid "{{count}} selected"
-msgstr "Vybráno: {{count}}"
-
-#. Plural form "other" for cs: used for counts like 0, 5, 6, 7, 8, 9.
-msgctxt "wizard.playlist.selectedCount_other"
-msgid "{{count}} selected"
-msgstr "Vybráno: {{count}}"
+msgctxt "wizard.playlist.selectedTotalTag"
+msgid "{{selected}} of {{total}} selected"
+msgstr "Vybráno {{selected}} z {{total}}"
 
 msgctxt "wizard.playlist.selectNone"
 msgid "Select none"
@@ -3896,6 +4910,10 @@ msgstr "Zrušit výběr"
 msgctxt "wizard.playlist.sortApi"
 msgid "Playlist order"
 msgstr "Pořadí v playlistu"
+
+msgctxt "wizard.playlist.sortDurationAsc"
+msgid "Shortest"
+msgstr "Nejkratší"
 
 msgctxt "wizard.playlist.sortFetchingDates"
 msgid "Fetching upload dates…"
@@ -3972,6 +4990,10 @@ msgstr "{{count}} položka"
 msgctxt "wizard.playlistPresets.itemCount_other"
 msgid "{{count}} items"
 msgstr "{{count}} položek"
+
+msgctxt "wizard.playlistPresets.selectedCount"
+msgid "{{count}} selected"
+msgstr "Vybráno: {{count}}"
 
 msgctxt "wizard.playlistPresets.subhead"
 msgid "Each video resolves the chosen tier independently — heterogeneous playlists work without surprises."
@@ -4060,10 +5082,6 @@ msgstr "Změnit globální"
 msgctxt "wizard.profileEditor.action.chooseFolder"
 msgid "Choose destination folder"
 msgstr "Vybrat cílovou složku"
-
-msgctxt "wizard.profileEditor.action.chooseIcon"
-msgid "Choose profile icon"
-msgstr "Vybrat ikonu profilu"
 
 msgctxt "wizard.profileEditor.action.removeLanguage"
 msgid "Remove {{code}}"
@@ -4193,6 +5211,10 @@ msgctxt "wizard.profileEditor.dialogTitle"
 msgid "Download Profile"
 msgstr "Profil stahování"
 
+msgctxt "wizard.profileEditor.dialogTitleNamed"
+msgid "Edit profile — {{profileName}}"
+msgstr "Upravit profil — {{profileName}}"
+
 msgctxt "wizard.profileEditor.error.changeGlobalDestination"
 msgid "Could not change global destination."
 msgstr "Globální cíl se nepodařilo změnit."
@@ -4229,10 +5251,6 @@ msgctxt "wizard.profileEditor.field.languages"
 msgid "Languages"
 msgstr "Jazyky"
 
-msgctxt "wizard.profileEditor.field.name"
-msgid "Profile name"
-msgstr "Název profilu"
-
 msgctxt "wizard.profileEditor.field.nameAndIcon"
 msgid "Profile name and icon"
 msgstr "Název a ikona profilu"
@@ -4244,6 +5262,14 @@ msgstr "Původní zvuk"
 msgctxt "wizard.profileEditor.field.overridePath"
 msgid "Profile override path"
 msgstr "Cesta přepsání profilu"
+
+msgctxt "wizard.profileEditor.field.pinToUrl"
+msgid "Pin to URL quick profiles"
+msgstr "Připnout k rychlým profilům URL"
+
+msgctxt "wizard.profileEditor.field.pinToUrlHint"
+msgid "Show in the 1-click switch bar on the URL screen (max {{count}})"
+msgstr "Zobrazit v liště přepínání na 1 kliknutí na obrazovce URL (max. {{count}})"
 
 msgctxt "wizard.profileEditor.field.quality"
 msgid "Quality"
@@ -4293,6 +5319,10 @@ msgctxt "wizard.profileEditor.goal.smartTv.tag"
 msgid "MP4 · H.264"
 msgstr "MP4 · H.264"
 
+msgctxt "wizard.profileEditor.howProfilePicks"
+msgid "How this profile picks"
+msgstr "Jak tento profil vybírá"
+
 msgctxt "wizard.profileEditor.icon.archive"
 msgid "Archive"
 msgstr "Archiv"
@@ -4332,6 +5362,10 @@ msgstr "Podcast"
 msgctxt "wizard.profileEditor.icon.video"
 msgid "Video"
 msgstr "Video"
+
+msgctxt "wizard.profileEditor.iconSelected"
+msgid "Icon: {{label}}"
+msgstr "Ikona: {{label}}"
 
 msgctxt "wizard.profileEditor.mediaMode.audioOnly.description"
 msgid "Music or podcasts"
@@ -4381,14 +5415,6 @@ msgctxt "wizard.profileEditor.note.subtitlesOnly"
 msgid "This profile queues subtitle files only. Video, audio, SponsorBlock, and media conversion are skipped."
 msgstr "Tento profil zařazuje do fronty jen soubory titulků. Video, zvuk, SponsorBlock a převod médií se přeskakují."
 
-msgctxt "wizard.profileEditor.panel.advanced.description"
-msgid "Profiles inherit the global destination unless you set a profile override."
-msgstr "Profily dědí globální cíl, pokud nenastavíte přepsání profilu."
-
-msgctxt "wizard.profileEditor.panel.advanced.title"
-msgid "Advanced options"
-msgstr "Rozšířené možnosti"
-
 msgctxt "wizard.profileEditor.panel.downloadType.description"
 msgid "Choose the primary way you want to download."
 msgstr "Vyberte hlavní způsob stahování."
@@ -4396,6 +5422,14 @@ msgstr "Vyberte hlavní způsob stahování."
 msgctxt "wizard.profileEditor.panel.downloadType.title"
 msgid "Download type"
 msgstr "Typ stahování"
+
+msgctxt "wizard.profileEditor.panel.extras.description"
+msgid "The extra files this profile writes, and the parts it skips."
+msgstr "Další soubory, které tento profil zapisuje, a části, které přeskakuje."
+
+msgctxt "wizard.profileEditor.panel.extras.title"
+msgid "Extras"
+msgstr "Doplňky"
 
 msgctxt "wizard.profileEditor.panel.identity.description"
 msgid "Name and icon shown in Quick Download, Bulk URLs, and profile lists."
@@ -4428,6 +5462,14 @@ msgstr "Zapnuto: {{count}}"
 msgctxt "wizard.profileEditor.panel.output.title"
 msgid "Output options"
 msgstr "Možnosti výstupu"
+
+msgctxt "wizard.profileEditor.panel.saving.description"
+msgid "Where this profile saves, and the name each file takes."
+msgstr "Kam tento profil ukládá a jaký název dostane každý soubor."
+
+msgctxt "wizard.profileEditor.panel.saving.title"
+msgid "Where it saves"
+msgstr "Kam se ukládá"
 
 msgctxt "wizard.profileEditor.panel.sponsorBlock.title"
 msgid "SponsorBlock"
@@ -4481,6 +5523,34 @@ msgctxt "wizard.profileEditor.subtitleSource.manualOnly"
 msgid "Manual only"
 msgstr "Pouze ruční"
 
+msgctxt "wizard.profileEditor.tabBadge.audio"
+msgid "Audio"
+msgstr "Zvuk"
+
+msgctxt "wizard.profileEditor.tabBadge.best"
+msgid "Best"
+msgstr "Nejlepší"
+
+msgctxt "wizard.profileEditor.tabBadge.subtitles"
+msgid "Subs"
+msgstr "Titulky"
+
+msgctxt "wizard.profileEditor.tabs.basics"
+msgid "Basics & Media"
+msgstr "Základ a média"
+
+msgctxt "wizard.profileEditor.tabs.extras"
+msgid "Extras & SB"
+msgstr "Doplňky a SB"
+
+msgctxt "wizard.profileEditor.tabs.save"
+msgid "Where it saves"
+msgstr "Kam se ukládá"
+
+msgctxt "wizard.profileEditor.tabs.subtitles"
+msgid "Subtitles"
+msgstr "Titulky"
+
 msgctxt "wizard.profileSwitchRow.helpAria"
 msgid "{{label}} help"
 msgstr "Nápověda: {{label}}"
@@ -4508,14 +5578,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.areas.subtitles"
 msgid "subtitles"
 msgstr "titulky"
-
-msgctxt "wizard.review.callout.body"
-msgid "Subtitles, SponsorBlock, extras like the thumbnail, folder and file name used to be separate steps. Click a row to change it."
-msgstr "Titulky, SponsorBlock, doplňky jako miniatura, složka a název souboru bývaly samostatné kroky. Změníte je kliknutím na řádek."
-
-msgctxt "wizard.review.callout.title"
-msgid "All the other settings are on this page now"
-msgstr "Všechna ostatní nastavení jsou teď na této stránce"
 
 msgctxt "wizard.review.changed"
 msgid "Changed from {{profile}}: {{areas}}. Applies to this download only."
@@ -4564,10 +5626,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.rows.subtitles"
 msgid "Subtitles"
 msgstr "Titulky"
-
-msgctxt "wizard.review.rowsHeading"
-msgid "Everything else"
-msgstr "Vše ostatní"
 
 msgctxt "wizard.review.save.action"
 msgid "Save profile"
@@ -4705,9 +5763,17 @@ msgctxt "wizard.steps.folder"
 msgid "Save"
 msgstr "Uložení"
 
+msgctxt "wizard.steps.formatAndQuality"
+msgid "Format & Quality"
+msgstr "Formát a kvalita"
+
 msgctxt "wizard.steps.formats"
 msgid "Format"
 msgstr "Formát"
+
+msgctxt "wizard.steps.options"
+msgid "SponsorBlock & Output"
+msgstr "SponsorBlock a výstup"
 
 msgctxt "wizard.steps.output"
 msgid "Output"
@@ -4733,6 +5799,10 @@ msgctxt "wizard.steps.review"
 msgid "Review"
 msgstr "Přehled"
 
+msgctxt "wizard.steps.saveAndQueue"
+msgid "Save & Queue"
+msgstr "Uložení a fronta"
+
 msgctxt "wizard.steps.sponsorblock"
 msgid "SponsorBlock"
 msgstr "SponsorBlock"
@@ -4744,6 +5814,10 @@ msgstr "Titulky"
 msgctxt "wizard.steps.url"
 msgid "URL"
 msgstr "URL"
+
+msgctxt "wizard.stepsNav"
+msgid "Download steps"
+msgstr "Kroky stahování"
 
 msgctxt "wizard.subtitles.autoAssNote"
 msgid "Auto-captions will be saved as SRT instead of ASS — for YouTube videos they're cleaned of rolling-cue duplication, which our ASS converter can't replicate yet."
@@ -4813,13 +5887,53 @@ msgctxt "wizard.subtitles.sectionManual"
 msgid "Manual"
 msgstr "Ruční"
 
+msgctxt "wizard.summary.estimated"
+msgid "Estimated"
+msgstr "Odhad"
+
+msgctxt "wizard.summary.extras"
+msgid "Extras"
+msgstr "Doplňky"
+
+msgctxt "wizard.summary.format"
+msgid "Format"
+msgstr "Formát"
+
+msgctxt "wizard.summary.label"
+msgid "What this download will do"
+msgstr "Co toto stahování udělá"
+
+msgctxt "wizard.summary.notSet"
+msgid "Not set"
+msgstr "Nenastaveno"
+
+msgctxt "wizard.summary.savingTo"
+msgid "Saving to"
+msgstr "Ukládá se do"
+
+msgctxt "wizard.summary.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "wizard.summary.subtitles"
+msgid "Subtitles"
+msgstr "Titulky"
+
+msgctxt "wizard.summary.unknownSize"
+msgid "Not known"
+msgstr "Neznámá"
+
+msgctxt "wizard.summary.untitled"
+msgid "Not probed yet"
+msgstr "Zatím nenačteno"
+
 msgctxt "wizard.tabsNavAria"
 msgid "Download profile navigation"
 msgstr "Navigace profilů stahování"
 
-msgctxt "wizard.url.advanced"
-msgid "Advanced"
-msgstr "Upřesnit"
+msgctxt "wizard.title"
+msgid "Interactive Download"
+msgstr "Interaktivní stahování"
 
 msgctxt "wizard.url.autoRemoveCompleted.description"
 msgid "Takes a download off the Downloads list a few seconds after it finishes. The files stay in your folder; failed and cancelled downloads stay in the list."
@@ -4840,14 +5954,6 @@ msgstr "Opakovat neúspěšná stahování"
 msgctxt "wizard.url.autoRetry.unit"
 msgid "times"
 msgstr "krát"
-
-msgctxt "wizard.url.bulkButton"
-msgid "Bulk URLs"
-msgstr "Hromadné URL"
-
-msgctxt "wizard.url.bulkTooltip"
-msgid "Add and queue multiple URLs."
-msgstr "Přidat a zařadit do fronty více adres URL."
 
 msgctxt "wizard.url.clearAria"
 msgid "Clear URL"
@@ -4873,10 +5979,6 @@ msgctxt "wizard.url.clipboard.readFailed"
 msgid "Couldn't read the clipboard — paste the link into the field instead"
 msgstr "Schránku se nepodařilo přečíst – vložte odkaz místo toho do pole"
 
-msgctxt "wizard.url.clipboard.replacedLink"
-msgid "Replaced with copied link"
-msgstr "Nahrazeno zkopírovaným odkazem"
-
 msgctxt "wizard.url.clipboard.toggle"
 msgid "Watch clipboard"
 msgstr "Sledovat schránku"
@@ -4884,10 +5986,6 @@ msgstr "Sledovat schránku"
 msgctxt "wizard.url.clipboard.toggleDescription"
 msgid "Auto-fill the URL field when you copy a video link."
 msgstr "Po zkopírování odkazu na video automaticky vyplní pole URL."
-
-msgctxt "wizard.url.clipboard.undo"
-msgid "Undo"
-msgstr "Vrátit zpět"
 
 msgctxt "wizard.url.closeToTray.toggle"
 msgid "Hide to tray on close"
@@ -4953,10 +6051,6 @@ msgctxt "wizard.url.cookies.enabledButNoFile"
 msgid "Pick a file to use cookies"
 msgstr "Chcete-li použít cookies, vyberte soubor"
 
-msgctxt "wizard.url.cookies.exploreDescription"
-msgid "Uses your Explore sign-in only when a download needs it."
-msgstr "Použije vaše přihlášení v Procházení, jen když ho stahování potřebuje."
-
 msgctxt "wizard.url.cookies.exploreDisabled"
 msgid "The Explore tab is off, so downloads don't use your Explore sign-in. Turn it on under Explore below."
 msgstr "Karta Procházení je vypnutá, takže stahování nepoužívá vaše přihlášení v Procházení. Zapněte ji níže v části Procházení."
@@ -4985,6 +6079,22 @@ msgctxt "wizard.url.cookies.placeholder"
 msgid "No file selected"
 msgstr "Nebyl vybrán žádný soubor"
 
+msgctxt "wizard.url.cookies.profileHelp"
+msgid "For a browser that isn't listed, like Floorp, Helium or Falkon, pick the one it's built on (Firefox or Chromium) and choose its profile folder. If you don't see the folder, type its path in the folder dialog."
+msgstr "U prohlížeče, který není v seznamu, například Floorp, Helium nebo Falkon, vyberte ten, na kterém je postaven (Firefox nebo Chromium), a zvolte jeho složku profilu. Pokud složku nevidíte, zadejte její cestu v dialogu složky."
+
+msgctxt "wizard.url.cookies.profileHiddenLinux"
+msgid "Profile folders are hidden: press Ctrl+H in the folder dialog to show them."
+msgstr "Složky profilů jsou skryté: v dialogu složky je zobrazíte stisknutím Ctrl+H."
+
+msgctxt "wizard.url.cookies.profileLabel"
+msgid "Profile folder (optional)"
+msgstr "Složka profilu (volitelné)"
+
+msgctxt "wizard.url.cookies.profilePlaceholder"
+msgid "The browser's default profile"
+msgstr "Výchozí profil prohlížeče"
+
 msgctxt "wizard.url.cookies.recommended"
 msgid "Recommended"
 msgstr "Doporučeno"
@@ -4992,6 +6102,14 @@ msgstr "Doporučeno"
 msgctxt "wizard.url.cookies.risk"
 msgid "Risk: a cookies.txt contains every logged-in session for that browser — keep it private."
 msgstr "Riziko: soubor cookies.txt obsahuje všechna přihlášená sezení daného prohlížeče – udržujte jej v soukromí."
+
+msgctxt "wizard.url.cookies.signInStoppedWorking"
+msgid "{{site}} stopped working with your sign-in"
+msgstr "{{site}} přestal s vaším přihlášením fungovat"
+
+msgctxt "wizard.url.cookies.signInStoppedWorkingDetail"
+msgid "Downloads from {{site}} now run signed out. Sign in to {{site}} again in <explore>Explore</explore>, and Creelbox will use it."
+msgstr "Stahování z {{site}} nyní běží bez přihlášení. Přihlaste se k {{site}} znovu v <explore>Procházení</explore> a Creelbox jej použije."
 
 msgctxt "wizard.url.cookies.sourceBrowser"
 msgid "Browser"
@@ -5016,6 +6134,242 @@ msgstr "Vypnuto"
 msgctxt "wizard.url.cookies.toggleDescription"
 msgid "Helps with videos your own account can watch, like your private videos."
 msgstr "Pomáhá u videí, která může sledovat váš vlastní účet, například u soukromých videí."
+
+msgctxt "wizard.url.cookies.useSignInAgain"
+msgid "Use my sign-in again"
+msgstr "Použít moje přihlášení znovu"
+
+msgctxt "wizard.url.deck.allProfiles"
+msgid "All {{count}} profiles & custom"
+msgstr "Všech {{count}} profilů a vlastní"
+
+msgctxt "wizard.url.deck.autoDownloadHint"
+msgid "A link you copy starts straight away with {{profileName}}"
+msgstr "Zkopírovaný odkaz se ihned spustí s profilem {{profileName}}"
+
+msgctxt "wizard.url.deck.autoDownloadTitle"
+msgid "Auto-download copied links"
+msgstr "Automaticky stahovat zkopírované odkazy"
+
+msgctxt "wizard.url.deck.batchPlaceholder"
+msgid "Paste multiple URLs (one per line) — Creelbox automatically removes duplicates…"
+msgstr "Vložte více adres URL (jednu na řádek) — Creelbox automaticky odstraní duplicity…"
+
+#. Plural form "few" for cs: used for counts like 2, 3, 4.
+msgctxt "wizard.url.deck.batchPull_few"
+msgid "Pull {{count}} URLs"
+msgstr "Stáhnout {{count}} URL"
+
+#. Plural form "many" for cs: used for fractional counts and other values not covered by the other forms.
+msgctxt "wizard.url.deck.batchPull_many"
+msgid "Pull {{count}} URLs"
+msgstr "Stáhnout {{count}} URL"
+
+#. Plural form "one" for cs: used for counts like 1.
+msgctxt "wizard.url.deck.batchPull_one"
+msgid "Pull {{count}} URL"
+msgstr "Stáhnout {{count}} URL"
+
+#. Plural form "other" for cs: used for counts like 0, 5, 6, 7, 8, 9.
+msgctxt "wizard.url.deck.batchPull_other"
+msgid "Pull {{count}} URLs"
+msgstr "Stáhnout {{count}} URL"
+
+#. Plural form "few" for cs: used for counts like 2, 3, 4.
+msgctxt "wizard.url.deck.batchReady_few"
+msgid "Ready {{count}} URLs"
+msgstr "Připraveny {{count}} URL"
+
+#. Plural form "many" for cs: used for fractional counts and other values not covered by the other forms.
+msgctxt "wizard.url.deck.batchReady_many"
+msgid "Ready {{count}} URLs"
+msgstr "Připraveno {{count}} URL"
+
+#. Plural form "one" for cs: used for counts like 1.
+msgctxt "wizard.url.deck.batchReady_one"
+msgid "Ready {{count}} URL"
+msgstr "Připravena {{count}} URL"
+
+#. Plural form "other" for cs: used for counts like 0, 5, 6, 7, 8, 9.
+msgctxt "wizard.url.deck.batchReady_other"
+msgid "Ready {{count}} URLs"
+msgstr "Připraveno {{count}} URL"
+
+msgctxt "wizard.url.deck.batchRemove"
+msgid "Remove {{url}}"
+msgstr "Odebrat {{url}}"
+
+msgctxt "wizard.url.deck.batchScope"
+msgid "Applies the active profile to every item"
+msgstr "Použije aktivní profil na každou položku"
+
+msgctxt "wizard.url.deck.clipboardDismiss"
+msgid "Dismiss"
+msgstr "Zavřít"
+
+msgctxt "wizard.url.deck.clipboardTitle"
+msgid "Link on clipboard"
+msgstr "Odkaz ve schránce"
+
+msgctxt "wizard.url.deck.clipboardUse"
+msgid "Use link"
+msgstr "Použít odkaz"
+
+#. Plural form "few" for cs: used for counts like 2, 3, 4.
+msgctxt "wizard.url.deck.dedupe_few"
+msgid "{{count}} duplicates cleaned"
+msgstr "Odstraněny {{count}} duplicity"
+
+#. Plural form "many" for cs: used for fractional counts and other values not covered by the other forms.
+msgctxt "wizard.url.deck.dedupe_many"
+msgid "{{count}} duplicates cleaned"
+msgstr "Odstraněno {{count}} duplicity"
+
+#. Plural form "one" for cs: used for counts like 1.
+msgctxt "wizard.url.deck.dedupe_one"
+msgid "{{count}} duplicate cleaned"
+msgstr "Odstraněna {{count}} duplicita"
+
+#. Plural form "other" for cs: used for counts like 0, 5, 6, 7, 8, 9.
+msgctxt "wizard.url.deck.dedupe_other"
+msgid "{{count}} duplicates cleaned"
+msgstr "Odstraněno {{count}} duplicit"
+
+msgctxt "wizard.url.deck.headingAccent"
+msgid "pull it clean."
+msgstr "stáhněte jej čistě."
+
+msgctxt "wizard.url.deck.headingLead"
+msgid "Drop a link,"
+msgstr "Vložte odkaz,"
+
+msgctxt "wizard.url.deck.modeBatch"
+msgid "Batch Paste"
+msgstr "Hromadné vložení"
+
+msgctxt "wizard.url.deck.modeLabel"
+msgid "One link or a list"
+msgstr "Jeden odkaz nebo seznam"
+
+msgctxt "wizard.url.deck.modeSmart"
+msgid "Smart URL"
+msgstr "Chytré URL"
+
+msgctxt "wizard.url.deck.output"
+msgid "Output"
+msgstr "Výstup"
+
+#. Plural form "few" for cs: used for counts like 2, 3, 4.
+msgctxt "wizard.url.deck.peekEntries_few"
+msgid "{{count}} items"
+msgstr "{{count}} položky"
+
+#. Plural form "many" for cs: used for fractional counts and other values not covered by the other forms.
+msgctxt "wizard.url.deck.peekEntries_many"
+msgid "{{count}} items"
+msgstr "{{count}} položky"
+
+#. Plural form "one" for cs: used for counts like 1.
+msgctxt "wizard.url.deck.peekEntries_one"
+msgid "{{count}} item"
+msgstr "{{count}} položka"
+
+#. Plural form "other" for cs: used for counts like 0, 5, 6, 7, 8, 9.
+msgctxt "wizard.url.deck.peekEntries_other"
+msgid "{{count}} items"
+msgstr "{{count}} položek"
+
+msgctxt "wizard.url.deck.peekFailed"
+msgid "Could not read this link. The buttons below still work."
+msgstr "Tento odkaz se nepodařilo načíst. Tlačítka níže ale fungují."
+
+msgctxt "wizard.url.deck.peekLooking"
+msgid "Reading the link…"
+msgstr "Načítání odkazu…"
+
+msgctxt "wizard.url.deck.peekPickTracks"
+msgid "Pick tracks"
+msgstr "Vybrat stopy"
+
+msgctxt "wizard.url.deck.peekSizeApprox"
+msgid "~{{size}} est."
+msgstr "odhadem ~{{size}}"
+
+msgctxt "wizard.url.deck.peekWillPull"
+msgid "Will pull: {{what}}"
+msgstr "Stáhne se: {{what}}"
+
+msgctxt "wizard.url.deck.pinnedDockCount"
+msgid "{{used}} / {{total}} pinned"
+msgstr "Připnuto {{used}} / {{total}}"
+
+msgctxt "wizard.url.deck.pinnedDockMeta"
+msgid "Drag cards here to reorder • Click pin on any profile below"
+msgstr "Přetažením karet změníte pořadí • Kliknutím na špendlík u profilu jej připnete"
+
+msgctxt "wizard.url.deck.pinnedDockTitle"
+msgid "URL quick profiles — 1-click switch"
+msgstr "Rychlé profily URL — přepnutí jedním kliknutím"
+
+msgctxt "wizard.url.deck.placeholder"
+msgid "Paste any URL — or multiple links (one per line)…"
+msgstr "Vložte libovolnou adresu URL — nebo více odkazů (jeden na řádek)…"
+
+msgctxt "wizard.url.deck.pullsClear"
+msgid "Clear completed"
+msgstr "Vymazat dokončené"
+
+#. Plural form "few" for cs: used for counts like 2, 3, 4.
+msgctxt "wizard.url.deck.pullsMore_few"
+msgid "{{count}} more in Downloads"
+msgstr "Ještě {{count}} na kartě Stahování"
+
+#. Plural form "many" for cs: used for fractional counts and other values not covered by the other forms.
+msgctxt "wizard.url.deck.pullsMore_many"
+msgid "{{count}} more in Downloads"
+msgstr "Ještě {{count}} na kartě Stahování"
+
+#. Plural form "one" for cs: used for counts like 1.
+msgctxt "wizard.url.deck.pullsMore_one"
+msgid "{{count}} more in Downloads"
+msgstr "Ještě {{count}} na kartě Stahování"
+
+#. Plural form "other" for cs: used for counts like 0, 5, 6, 7, 8, 9.
+msgctxt "wizard.url.deck.pullsMore_other"
+msgid "{{count}} more in Downloads"
+msgstr "Ještě {{count}} na kartě Stahování"
+
+msgctxt "wizard.url.deck.pullsOpen"
+msgid "Open Downloads"
+msgstr "Otevřít Stahování"
+
+msgctxt "wizard.url.deck.pullsTitle"
+msgid "Active & recent pulls"
+msgstr "Aktivní a nedávná stahování"
+
+msgctxt "wizard.url.deck.quickProfiles"
+msgid "Quick profiles — 1-click switch"
+msgstr "Rychlé profily — přepnutí jedním kliknutím"
+
+msgctxt "wizard.url.deck.ready"
+msgid "YouTube & 2,000+ sites ready"
+msgstr "YouTube a přes 2 000 webů připraveno"
+
+msgctxt "wizard.url.deck.smartDisabledHint"
+msgid "Batch mode stays on while multiple links are in the box."
+msgstr "Hromadný režim zůstává zapnutý, dokud je v poli více odkazů."
+
+msgctxt "wizard.url.deck.subtitle"
+msgid "Paste a single video, playlist, or multiple URLs — Creelbox adapts automatically."
+msgstr "Vložte jedno video, playlist nebo více adres URL — Creelbox se přizpůsobí automaticky."
+
+msgctxt "wizard.url.deck.switchProfile"
+msgid "Switch profile"
+msgstr "Přepnout profil"
+
+msgctxt "wizard.url.deck.title"
+msgid "URL stream deck"
+msgstr "Panel streamů URL"
 
 msgctxt "wizard.url.downloadConnections.description"
 msgid "Speeds up large downloads by fetching several parts of a video at once. Higher values raise the chance a site limits you."
@@ -5137,14 +6491,6 @@ msgctxt "wizard.url.hotkey.reset"
 msgid "Reset to default"
 msgstr "Obnovit výchozí"
 
-msgctxt "wizard.url.hotkey.sectionDescription"
-msgid "Download whatever link you copy, from any app, without opening Creelbox."
-msgstr "Stáhněte jakýkoli zkopírovaný odkaz z libovolné aplikace, aniž byste otevřeli Creelbox."
-
-msgctxt "wizard.url.hotkey.sectionTitle"
-msgid "Global hotkey"
-msgstr "Globální klávesová zkratka"
-
 msgctxt "wizard.url.hotkey.test"
 msgid "Test"
 msgstr "Vyzkoušet"
@@ -5193,17 +6539,9 @@ msgctxt "wizard.url.limitRate.off"
 msgid "Off"
 msgstr "Vypnuto"
 
-msgctxt "wizard.url.mascotBusy"
-msgid "Downloading in the background… I can multitask 😎"
-msgstr "Stahuji na pozadí… Umím dělat víc věcí najednou 😎"
-
 msgctxt "wizard.url.mascotCollection"
 msgid "Quick queues loaded items with {{profileName}}. Interactive lets you inspect or select items first."
 msgstr "Rychlé stahování zařadí načtené položky do fronty s profilem {{profileName}}. Interaktivní nabídne položky nejdřív prohlédnout nebo vybrat."
-
-msgctxt "wizard.url.mascotIdle"
-msgid "Drop a link and let Creelbox pull it ✨"
-msgstr "Vložte odkaz a nechte Creelbox, ať ho stáhne ✨"
 
 msgctxt "wizard.url.mascotSingle"
 msgid "Quick starts one download with {{profileName}}. Use Interactive for one-off changes."
@@ -5305,17 +6643,9 @@ msgctxt "wizard.url.openedLink.added"
 msgid "Link opened in Creelbox"
 msgstr "Odkaz otevřen v Creelbox"
 
-msgctxt "wizard.url.openedLink.replaced"
-msgid "Replaced with the link opened in Creelbox"
-msgstr "Nahrazeno odkazem otevřeným v Creelbox"
-
 msgctxt "wizard.url.pasteLink"
 msgid "Paste link"
 msgstr "Vložit odkaz"
-
-msgctxt "wizard.url.placeholder"
-msgid "https://..."
-msgstr "https://..."
 
 msgctxt "wizard.url.playlistProbeLimit.current"
 msgid "Current limit: {{count}} items"
@@ -5441,9 +6771,17 @@ msgctxt "wizard.url.playlistScope.to"
 msgid "to"
 msgstr "do"
 
+msgctxt "wizard.url.profile.active"
+msgid "Active"
+msgstr "Aktivní"
+
 msgctxt "wizard.url.profile.activeLabel"
 msgid "Active profile"
 msgstr "Aktivní profil"
+
+msgctxt "wizard.url.profile.activeUnpinned"
+msgid "Active: {{profileName}} (not pinned)"
+msgstr "Aktivní: {{profileName}} (nepřipnuto)"
 
 msgctxt "wizard.url.profile.badgeBuiltIn"
 msgid "Built-in"
@@ -5457,9 +6795,21 @@ msgctxt "wizard.url.profile.badgeDisabled"
 msgid "Hidden"
 msgstr "Skrytý"
 
+msgctxt "wizard.url.profile.badgeGlobal"
+msgid "Global"
+msgstr "Globální"
+
 msgctxt "wizard.url.profile.badgeModified"
 msgid "Modified"
 msgstr "Upravený"
+
+msgctxt "wizard.url.profile.badgeOff"
+msgid "Off"
+msgstr "Vypnuto"
+
+msgctxt "wizard.url.profile.badgeOn"
+msgid "On"
+msgstr "Zapnuto"
 
 msgctxt "wizard.url.profile.builtinName.audio-only"
 msgid "Audio only"
@@ -5513,9 +6863,37 @@ msgctxt "wizard.url.profile.builtinName.subtitles-only"
 msgid "Subtitles only"
 msgstr "Pouze titulky"
 
+msgctxt "wizard.url.profile.capabilityOverride"
+msgid "Override"
+msgstr "Přepsání"
+
+msgctxt "wizard.url.profile.capabilitySponsorBlock"
+msgid "SB"
+msgstr "SB"
+
+msgctxt "wizard.url.profile.capabilitySubtitles"
+msgid "+Subs"
+msgstr "+Tit."
+
 msgctxt "wizard.url.profile.changeGlobalDestination"
 msgid "Change global destination"
 msgstr "Změnit globální cíl"
+
+msgctxt "wizard.url.profile.chooseFolder"
+msgid "Choose another folder…"
+msgstr "Vybrat jinou složku…"
+
+msgctxt "wizard.url.profile.custom"
+msgid "Custom"
+msgstr "Vlastní"
+
+msgctxt "wizard.url.profile.density.grid"
+msgid "Grid view"
+msgstr "Mřížka"
+
+msgctxt "wizard.url.profile.density.list"
+msgid "Compact list"
+msgstr "Kompaktní seznam"
 
 msgctxt "wizard.url.profile.destinationDetail.global"
 msgid "Using global destination"
@@ -5549,17 +6927,61 @@ msgctxt "wizard.url.profile.editActive"
 msgid "Edit active profile"
 msgstr "Upravit aktivní profil"
 
-msgctxt "wizard.url.profile.enableHint"
-msgid "Hidden profiles stay here but disappear from every profile picker."
-msgstr "Skryté profily zůstanou zde, ale zmizí ze všech výběrů profilů."
+msgctxt "wizard.url.profile.emptySlotHint"
+msgid "Pin below"
+msgstr "Připněte níže"
+
+msgctxt "wizard.url.profile.emptySlotTitle"
+msgid "Slot #{{index}}"
+msgstr "Pozice #{{index}}"
 
 msgctxt "wizard.url.profile.enableToggleAria"
 msgid "Show profile in pickers: {{profileName}}"
 msgstr "Zobrazit profil ve výběrech: {{profileName}}"
 
+msgctxt "wizard.url.profile.filter.all"
+msgid "All"
+msgstr "Vše"
+
+msgctxt "wizard.url.profile.filter.audio"
+msgid "Audio & subs"
+msgstr "Zvuk a titulky"
+
+msgctxt "wizard.url.profile.filter.custom"
+msgid "Custom"
+msgstr "Vlastní"
+
+msgctxt "wizard.url.profile.filter.hidden"
+msgid "Hidden"
+msgstr "Skryté"
+
+msgctxt "wizard.url.profile.filter.pinned"
+msgid "Pinned to URL"
+msgstr "Připnuto k URL"
+
+msgctxt "wizard.url.profile.filter.video"
+msgid "Video"
+msgstr "Video"
+
+msgctxt "wizard.url.profile.hidden"
+msgid "Hidden"
+msgstr "Skrytý"
+
+msgctxt "wizard.url.profile.hiddenToggle"
+msgid "Hidden"
+msgstr "Skryté"
+
 msgctxt "wizard.url.profile.lastEnabledHint"
 msgid "Keep at least one profile available."
 msgstr "Ponechte dostupný alespoň jeden profil."
+
+msgctxt "wizard.url.profile.libraryEmpty"
+msgid "No profile matches that."
+msgstr "Tomu neodpovídá žádný profil."
+
+msgctxt "wizard.url.profile.libraryEmptyClear"
+msgid "Clear search and filter"
+msgstr "Vymazat hledání a filtr"
 
 msgctxt "wizard.url.profile.manageProfiles"
 msgid "Manage profiles"
@@ -5572,6 +6994,10 @@ msgstr "Změní aktivní profil pro Rychlé stahování, Hromadné URL a playlis
 msgctxt "wizard.url.profile.menuTitle"
 msgid "Switch profile"
 msgstr "Přepnout profil"
+
+msgctxt "wizard.url.profile.modified"
+msgid "Modified"
+msgstr "Upravený"
 
 msgctxt "wizard.url.profile.movableProfile"
 msgid "movable profile"
@@ -5609,29 +7035,49 @@ msgctxt "wizard.url.profile.outputMissing"
 msgid "This profile saves to a folder that isn't set. Choose a folder in the profile, or set it back to the default."
 msgstr "Tento profil ukládá do složky, která není nastavena. Vyberte v profilu složku, nebo vraťte výchozí nastavení."
 
-msgctxt "wizard.url.profile.panelDescription"
-msgid "Create, select, edit, or remove reusable download setups."
-msgstr "Vytvářejte, vybírejte, upravujte nebo odebírejte opakovaně použitelná nastavení stahování."
-
 msgctxt "wizard.url.profile.panelTitle"
 msgid "Download Profiles"
 msgstr "Profily stahování"
+
+msgctxt "wizard.url.profile.pinAria"
+msgid "Pin {{profileName}} to the URL screen"
+msgstr "Připnout {{profileName}} na obrazovku URL"
+
+msgctxt "wizard.url.profile.pinnedFull"
+msgid "The URL screen shows {{count}} at a time. Pin more and they wait for a free slot."
+msgstr "Obrazovka URL zobrazuje {{count}} najednou. Připněte další a budou čekat na volné místo."
+
+msgctxt "wizard.url.profile.previewOnUrl"
+msgid "Preview on URL screen"
+msgstr "Náhled na obrazovce URL"
 
 msgctxt "wizard.url.profile.remove"
 msgid "Remove"
 msgstr "Odebrat"
 
-msgctxt "wizard.url.profile.reorderHint"
-msgid "Drag a profile to move it. Every profile picker follows this order."
-msgstr "Přetažením profil přesunete. Všechny výběry profilů se řídí tímto pořadím."
-
 msgctxt "wizard.url.profile.reset"
 msgid "Reset"
 msgstr "Obnovit"
 
+msgctxt "wizard.url.profile.resetOrder"
+msgid "Reset order"
+msgstr "Obnovit pořadí"
+
 msgctxt "wizard.url.profile.savesTo"
 msgid "Saves to"
 msgstr "Ukládá do"
+
+msgctxt "wizard.url.profile.searchLabel"
+msgid "Search profiles"
+msgstr "Hledat profily"
+
+msgctxt "wizard.url.profile.searchPlaceholder"
+msgid "Search profiles, 4K, H.264…"
+msgstr "Hledat profily, 4K, H.264…"
+
+msgctxt "wizard.url.profile.selected"
+msgid "Selected"
+msgstr "Vybráno"
 
 msgctxt "wizard.url.profile.switchAria"
 msgid "Switch download profile: {{profileName}}"
@@ -5640,6 +7086,30 @@ msgstr "Přepnout profil stahování: {{profileName}}"
 msgctxt "wizard.url.profile.switchTitle"
 msgid "Switch download profile"
 msgstr "Přepnout profil stahování"
+
+msgctxt "wizard.url.profile.unpinAria"
+msgid "Unpin {{profileName}} from the URL screen"
+msgstr "Odepnout {{profileName}} z obrazovky URL"
+
+msgctxt "wizard.url.profile.urlSlot"
+msgid "URL #{{index}}"
+msgstr "URL #{{index}}"
+
+msgctxt "wizard.url.profile.use"
+msgid "Use"
+msgstr "Použít"
+
+msgctxt "wizard.url.profile.useGlobalFolder"
+msgid "Use the global folder"
+msgstr "Použít globální složku"
+
+msgctxt "wizard.url.profile.visible"
+msgid "Visible"
+msgstr "Viditelný"
+
+msgctxt "wizard.url.profile.visibleBadge"
+msgid "{{visible}} visible • {{pinned}} pinned to URL"
+msgstr "{{visible}} viditelných • {{pinned}} připnuto k URL"
 
 msgctxt "wizard.url.proxy.clear"
 msgid "Clear"
@@ -5692,54 +7162,6 @@ msgstr "Odesílat anonymní signály o aktivitě a zprávy o nastavení"
 msgctxt "wizard.url.reports.toggleDescription"
 msgid "No tracking. Once a day, an anonymous heartbeat sends the app version, install channel, OS, language, country and roughly how long ago Creelbox was installed, so we can count active and new users. When Creelbox sets up or updates its download engine or media tools, it also reports whether that worked and roughly how long it took. No IDs, URLs, video titles or filenames."
 msgstr "Žádné sledování. Jednou denně anonymní signál o aktivitě odešle verzi aplikace, instalační kanál, operační systém, jazyk, zemi a přibližně jak dávno byl Creelbox nainstalován, abychom mohli spočítat aktivní a nové uživatele. Když Creelbox nastavuje nebo aktualizuje stahovací modul či mediální nástroje, odešle také informaci, zda se to podařilo a přibližně jak dlouho to trvalo. Žádná ID, adresy URL, názvy videí ani názvy souborů."
-
-msgctxt "wizard.url.settings.behaviorDescription"
-msgid "Global behavior that affects profile-driven downloads too."
-msgstr "Globální chování, které ovlivňuje i stahování řízená profily."
-
-msgctxt "wizard.url.settings.behaviorHeading"
-msgid "Download behavior"
-msgstr "Chování stahování"
-
-msgctxt "wizard.url.settings.inputHeading"
-msgid "Input"
-msgstr "Vstup"
-
-msgctxt "wizard.url.style.aurora.description"
-msgid "Glass panels over a moving sky. Needs graphics acceleration."
-msgstr "Skleněné panely nad pohyblivou oblohou. Vyžaduje grafickou akceleraci."
-
-msgctxt "wizard.url.style.aurora.label"
-msgid "Aurora"
-msgstr "Aurora"
-
-msgctxt "wizard.url.style.minimal.description"
-msgid "Solid, quiet surfaces. Runs light on any computer."
-msgstr "Plné, klidné plochy. Na jakémkoli počítači běží svižně."
-
-msgctxt "wizard.url.style.minimal.label"
-msgid "Minimal"
-msgstr "Minimal"
-
-msgctxt "wizard.url.style.modeDescription"
-msgid "Both styles come in light and dark."
-msgstr "Oba styly existují ve světlé i tmavé variantě."
-
-msgctxt "wizard.url.style.modeLabel"
-msgid "Style"
-msgstr "Styl"
-
-msgctxt "wizard.url.style.panelDescription"
-msgid "How Creelbox looks. Switch between light and dark in the footer."
-msgstr "Jak Creelbox vypadá. Mezi světlým a tmavým režimem přepínáte v zápatí."
-
-msgctxt "wizard.url.style.panelTitle"
-msgid "Appearance"
-msgstr "Vzhled"
-
-msgctxt "wizard.url.style.unavailableNotice"
-msgid "{{style}} needs graphics acceleration, which isn't available right now, so Creelbox is showing {{fallback}}."
-msgstr "{{style}} vyžaduje grafickou akceleraci, která teď není dostupná, proto Creelbox zobrazuje {{fallback}}."
 
 msgctxt "wizard.url.tabs.profiles"
 msgid "Profiles"

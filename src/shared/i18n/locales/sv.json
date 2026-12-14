@@ -1,10 +1,14 @@
 {
 	"about": {
 		"button": "Om",
+		"forkNotice": "Byggd på ett GPLv3-projekt av Antonio Orionus. Oberoende av det, och inte godkänt av dess upphovsman.",
 		"githubLink": "GitHub",
-		"licenseLine": "GPLv3 · av Antonio Orionus",
+		"headlineSubtitle": "Hämtare med inbyggd webbläsare",
+		"licenseLine": "GPLv3 · av Mohamed Fayis Elayodath",
+		"meta": "Version {{version}} • Fri och öppen källkod • Windows, macOS & Linux",
 		"openTitle": "Om Creelbox",
-		"tagline": "Snabb och smidig hämtare för YouTube och över 2 000 andra webbplatser.",
+		"reportIssue": "Rapportera ett problem",
+		"tagline": "Klistra in en länk, eller surfa till den. YouTube och över 2 000 andra webbplatser.",
 		"thirdPartyNotices": "Visa meddelanden om tredjepartskod",
 		"websiteLink": "Webbplats"
 	},
@@ -20,8 +24,6 @@
 		"feedbackNudge": "Gillar du Creelbox? Jag vill gärna höra från dig! 💬",
 		"logs": "Loggar",
 		"saveDiagnostics": "Spara diagnostikfil",
-		"saveDiagnosticsDescription": "Samlar dina loggar och appinformation i en fil i Hämtade filer, redo att bifogas i ett GitHub-ärende. Namnet på din användarmapp tas bort, men videolänkar och titlar finns kvar.",
-		"styleHint": "Nytt: välj Aurora eller Minimal här",
 		"theme": "Tema",
 		"zoomIn": "Zooma in",
 		"zoomOut": "Zooma ut"
@@ -57,16 +59,6 @@
 			"reload": "Läs in igen"
 		}
 	},
-	"donate": {
-		"copied": "Kopierad!",
-		"copyAddress": "Kopiera adress",
-		"description": "Creelbox är gratis och öppen källkod, utan reklam eller betalnivå. Donationer är frivilliga och ger inget inflytande över färdplanen.",
-		"footerLabel": "Donera",
-		"footerTooltip": "Stöd Creelbox",
-		"qrAlt": "QR-kod för donationsadressen ({{coin}})",
-		"title": "Stöd Creelbox",
-		"warning": "Kryptobetalningar kan inte ångras. Skicka bara i det nätverk som visas och jämför hela adressen."
-	},
 	"errors": {
 		"noSubtitlesIn": "Den här videon har inga undertexter på {{languages}}.",
 		"ytdlp": {
@@ -78,6 +70,7 @@
 			"geoBlocked": "Den här videon är inte tillgänglig i din region.",
 			"ipBlock": "Webbplatsen blockerar förfrågningar från den här anslutningen. Försök igen senare.",
 			"loginRequired": "Den här videon kräver ett inloggat konto.",
+			"mediaUrlRefused": "Webbplatsen nekade medialänken efter att ha läst sidan, vilket oftast betyder att länken har gått ut eller att extraktorn är föråldrad. Försök igen för att hämta en ny; om det fortsätter misslyckas, uppdatera hämtningsmotorn i Inställningar.",
 			"missingDependency": "Creelbox hittade inte FFmpeg eller FFprobe. Kör installationen igen eller ange en FFmpeg-plats och försök sedan hämta igen.",
 			"network": "Nätverksfel. Kontrollera din anslutning och försök igen.",
 			"noSubtitles": "Den här videon har inga undertexter på de begärda språken.",
@@ -100,6 +93,21 @@
 			"proxyTitle": "Utforska kan inte ansluta via din proxy",
 			"retry": "Försök igen"
 		},
+		"home": {
+			"body": "Surfa reklamfritt i Creelbox. Högerklicka på valfri video, spellista eller Short för att hämta den med din aktiva profil.",
+			"dial": {
+				"archive": "Filmer, konserter och föredrag",
+				"bandcamp": "Hela album och FLAC",
+				"dailymotion": "HD-sändningsströmmar",
+				"reddit": "Video med ljudet sammanfogat",
+				"soundcloud": "Set, mixar och förlustfritt",
+				"twitch": "Tidigare sändningar och klipp",
+				"vimeo": "4K ProRes och bio",
+				"youtube": "Videor, Shorts och mixar"
+			},
+			"titleAccent": "2 000+ webbplatser stöds",
+			"titleLead": "Utforska"
+		},
 		"linkCallout": {
 			"body": "Högerklicka på en video-, spellist- eller kanallänk på sidan för att hämta den med din aktiva profil, välja en annan profil eller öppna stegvis hämtning.",
 			"title": "Högerklicka på en länk för att hämta den"
@@ -113,6 +121,7 @@
 				"uploads": "Hämta uppladdningarna i bakgrunden",
 				"watchLater": "Hämta Titta senare i bakgrunden"
 			},
+			"chooseFromList": "Välj vad som ska hämtas…",
 			"copyLink": "Kopiera länk",
 			"downloadFirst": "Hämta de första {{count}}",
 			"downloadThisVideo": "Hämta den här videon · {{profileName}}",
@@ -144,7 +153,6 @@
 			"useExplore": "Använd inloggningen i Utforska"
 		},
 		"settings": {
-			"description": "Surfa på YouTube eller någon annan webbplats i Creelbox och logga in för videor som kräver ett konto.",
 			"idleUnload": "Frigör minne när du är borta",
 			"idleUnloadDescription": "Efter 5 minuter på en annan flik stängs YouTubes startsida eller sökresultat. När du kommer tillbaka läses sidan in igen, vilket tar några sekunder.",
 			"searchEngine": "Sökmotor",
@@ -155,14 +163,37 @@
 			"signOutConfirm": "Logga ut",
 			"signOutConfirmBody": "Detta rensar dina inloggningar och din webbhistorik i Utforska, på alla webbplatser. Hämtningar som kräver ett konto misslyckas tills du loggar in igen.",
 			"signOutConfirmTitle": "Logga ut från Utforska?",
-			"signOutDescription": "Rensar dina inloggningar och din webbhistorik i Utforska, på alla webbplatser.",
-			"title": "Utforska"
+			"signOutDescription": "Rensar dina inloggningar och din webbhistorik i Utforska, på alla webbplatser."
+		},
+		"sniffer": {
+			"activeProfile": "Aktiv profil",
+			"detected_one": "{{count}} upptäckt",
+			"detected_other": "{{count}} upptäckta",
+			"empty": "Inget spelbart hittades på denna sida.",
+			"failed": "Kunde inte läsa denna sida.",
+			"found_one": "{{count}} spelbar ström på denna sida",
+			"found_other": "{{count}} spelbara strömmar på denna sida",
+			"open": "Strömmar på denna sida",
+			"pickSome": "Välj en ström ovan",
+			"pullOne": "Hämta {{title}}",
+			"pullSelected_one": "Hämta {{count}} vald",
+			"pullSelected_other": "Hämta {{count}} valda",
+			"reading": "Läser sidan…",
+			"title": "Upptäckta på sidan"
 		},
 		"tabLabel": "Utforska",
+		"tabs": {
+			"aria": "Öppna sidor",
+			"close": "Stäng denna sida",
+			"open": "Ny sida",
+			"untitled": "Ny sida"
+		},
 		"toolbar": {
 			"adBlock": {
 				"accountNote": "YouTube kan göra motstånd mot annonsblockerare för inloggade konton.",
 				"aria": "Annonsblockerare",
+				"blocked_one": "{{count}} förfrågan blockerad på denna sida",
+				"blocked_other": "{{count}} förfrågningar blockerade på denna sida",
 				"off": "Annonsblockerare: av – klicka för att slå på",
 				"on": "Annonsblockerare: på – klicka för att stänga av",
 				"starting": "Annonsblockerare: startar – klicka för att stänga av",
@@ -171,20 +202,33 @@
 			"addressAria": "Adress",
 			"addressPlaceholder": "Sök på {{engine}} eller öppna valfri webbplats (Vimeo, Instagram …)",
 			"aria": "Webbläsarkontroller för Utforska",
+			"autoDownload": {
+				"aria": "Hämta kopierade länkar automatiskt",
+				"hint": "Hämta kopierade länkar automatiskt med {{profileName}}"
+			},
 			"back": "Tillbaka",
 			"compactLayout": "Kompakt layout",
 			"download": "Hämta",
 			"downloadWithProfile": "Hämta · {{profileName}}",
+			"focus": "Biofokus",
+			"focusExit": "Lämna biofokus",
 			"forward": "Framåt",
 			"fullLayout": "Visa full layout",
 			"grabUnavailable": "Öppna en video, spellista eller kanal för att hämta den",
-			"home": "YouTubes startsida",
+			"home": "Utforska startsida",
 			"interactiveHint": "Interaktiv hämtning: välj format, undertexter med mera …",
+			"mute": "Stäng av ljudet på denna sida",
 			"refusedHint": "Utforska kan inte öppna den adressen.",
 			"reload": "Läs in igen",
+			"scheme": {
+				"insecure": "Inte krypterad",
+				"none": "Ingen sida laddad",
+				"secure": "Krypterad anslutning"
+			},
 			"searchTooLong": "Sökningen är för lång.",
 			"thisVideo": "Den här videon",
 			"thisVideoHint": "Hämta bara den här videon med {{profileName}}",
+			"unmute": "Slå på ljudet på denna sida",
 			"zoom": {
 				"hint": "Sidzoom: {{percent}} %",
 				"in": "Zooma in",
@@ -255,6 +299,7 @@
 		"exploreSignOutFailed": "Det gick inte att logga ut från Utforska. Försök igen.",
 		"filenameFolderTooDeep": "Den här mappen ligger för djupt för ditt system. Hämtningen kan ändå misslyckas – välj en kortare mapp.",
 		"filenameTemplateCannotFit": "Videons namn rymmer inte alla delar av din mall, så standardnamnet användes.",
+		"folderPickerFailed": "Kunde inte öppna mappväljaren.",
 		"folderSelectFailed": "Det gick inte att öppna mappväljaren.",
 		"hotkey": {
 			"alreadyQueued": "Finns redan i kön – ingen kopia lades till",
@@ -353,6 +398,7 @@
 		}
 	},
 	"queue": {
+		"addUrl": "Lägg till URL",
 		"artifact": {
 			"companion": "Följefil",
 			"description": "Beskrivning",
@@ -366,7 +412,7 @@
 		"attentionBadge_other": "{{count}} hämtningar behöver din uppmärksamhet",
 		"autoRemoveCompleted": {
 			"hint": "Ta bort varje hämtning från listan några sekunder efter att den är klar. Filerna finns kvar i din mapp.",
-			"label": "Rensa klara automatiskt"
+			"label": "Rensa automatiskt"
 		},
 		"cancelAllTitle": "Avbryt alla aktiva och väntande hämtningar",
 		"choice": {
@@ -398,19 +444,69 @@
 		},
 		"clearTitle": "Rensa slutförda hämtningar",
 		"empty": "Köade hämtningar visas här",
+		"emptyDescription": "Hämtningar du startar från URL-rutan, från Utforska eller med det globala snabbkommandot hamnar här.",
 		"filterAll": "Alla",
 		"filtersLabel": "Statusfilter för kön",
+		"find": {
+			"allSites": "Alla webbplatser",
+			"clear": "Rensa",
+			"media": {
+				"all": "Alla typer",
+				"audio": "Endast ljud",
+				"subtitles": "Undertexter",
+				"video": "Video"
+			},
+			"mediaLabel": "Filtrera efter vad som sparas",
+			"noMatches": "Inga hämtningar matchar dina filter",
+			"noMatchesDescription": "Prova att rensa sökningen eller växla tillbaka till Alla.",
+			"placeholder": "Sök titel, URL, format…",
+			"reset": "Återställ filter",
+			"siteLabel": "Filtrera efter webbplats"
+		},
 		"globalActionsLabel": "Alla objekt",
-		"header": "Hämtningar",
+		"inspector": {
+			"added": "Tillagd",
+			"copied": "Kopierad",
+			"copyLink": "Kopiera länk",
+			"copyLogs": "Kopiera diagnostiklogg",
+			"details": "Detaljer",
+			"emptyDescription": "Välj en rad för att se var den kom ifrån, vad som sparas och vilka filer som skapades.",
+			"emptyTitle": "Inget valt",
+			"errorTitle": "Kunde inte slutföra överföringen",
+			"files": "Filer ({{count}})",
+			"finished": "Slutförd",
+			"format": "Format",
+			"inspectLogs": "Inspektera loggar",
+			"label": "Hämtningsdetaljer",
+			"logs": "Loggar",
+			"missing": "Saknas",
+			"noFiles": "Inga filer än.",
+			"noLogs": "Inget än. En logg täcker körningen du är i; den sparas inte mellan omstarter.",
+			"notSet": "Ej inställd",
+			"off": "Av",
+			"openFolder": "Öppna",
+			"progress": "Framsteg",
+			"remove": "Ta bort",
+			"retryNow": "Försök igen nu",
+			"savingTo": "Sparar till",
+			"source": "Källa",
+			"sponsorBlock": "SponsorBlock",
+			"state": "Status",
+			"subtitles": "Undertexter",
+			"unknown": "Okänd"
+		},
+		"inspectorToggle": "Visa eller dölj detaljpanelen",
 		"item": {
 			"audioKept": "Ljudet togs inte bort",
 			"audioKeptSubtitlesFailed": "Ljudet togs inte bort · vissa undertexter misslyckades",
 			"cancel": "Avbryt",
 			"defaultError": "Hämtningen misslyckades",
 			"openDestinationFolder": "Öppna målmappen",
+			"openDestinationFolderShort": "Visa",
 			"pause": "Pausa",
 			"pendingOnly": "Endast väntande",
 			"pullNow": "Hämta nu – hoppa över kön",
+			"pullNowShort": "Prioritera",
 			"qualityLimited": "Begränsad till {{height}}p",
 			"qualityLimitedSubtitlesFailed": "Begränsad till {{height}}p · vissa undertexter misslyckades",
 			"remove": "Ta bort",
@@ -430,7 +526,8 @@
 			"statusRunning": "Hämtar",
 			"subtitleLanguagesMissing": "Inga undertexter på {{languages}}",
 			"waitingForSite": "Väntar på {{site}} till {{time}}",
-			"waitingHint": "{{site}} begränsar den här anslutningen. Creelbox hämtar information om länken efter {{time}}, så att begränsningen hinner släppa."
+			"waitingHint": "{{site}} begränsar den här anslutningen. Creelbox hämtar information om länken efter {{time}}, så att begränsningen hinner släppa.",
+			"waitingHintDownload": "{{site}} hastighetsbegränsar denna anslutning. Creelbox startar ingen hämtning från {{site}} före {{time}}, så att begränsningen kan upphöra."
 		},
 		"listOffer": {
 			"dismiss": "Stäng",
@@ -452,15 +549,55 @@
 			},
 			"hint": "Lägger till listan som en egen rad. Den här videon utelämnas."
 		},
+		"pauseAll": "Pausa alla",
 		"pauseAllTitle": "Pausa alla aktiva hämtningar och hindra nya från att starta",
 		"pausedBanner": "Kön är pausad – väntande objekt startar inte förrän du återupptar den",
+		"quickAdd": {
+			"cancel": "Avbryt",
+			"confirm": "Lägg till i kö",
+			"description": "Hämtar med den aktiva profilen. URL-skärmen är där en hämtning ställs in fullständigt.",
+			"placeholder": "https://www.youtube.com/watch?v=…",
+			"profileLabel": "Hämtar med",
+			"title": "Lägg till en länk i kön",
+			"urlLabel": "Länk"
+		},
+		"resumeAll": "Återuppta alla",
 		"resumeAllTitle": "Återuppta pausade hämtningar och låt kön fortsätta",
 		"resumeQueueAction": "Återuppta kön",
-		"selectedActionsLabel": "Markerade objekt",
-		"selectionSummary": "{{selected}} markerade · {{total}} totalt",
+		"retryFailed_one": "Försök igen med misslyckade ({{count}})",
+		"retryFailed_other": "Försök igen med misslyckade ({{count}})",
+		"select": {
+			"all": "Välj varje hämtning som visas",
+			"clear": "Rensa",
+			"count_one": "{{count}} vald",
+			"count_other": "{{count}} valda",
+			"row": "Välj {{title}}"
+		},
+		"sort": {
+			"addedDesc": "Nyaste först",
+			"label": "Sortera kön",
+			"progressDesc": "Framsteg",
+			"sizeDesc": "Största storlek",
+			"statusAsc": "Status",
+			"titleAsc": "Titel A–Ö"
+		},
+		"statusGroup": {
+			"active": "Aktiv",
+			"all": "Alla",
+			"done": "Slutförd",
+			"error": "Fel",
+			"paused": "Pausad"
+		},
+		"statusStrip": {
+			"build": "Creelbox {{version}}",
+			"profile": "Profil: {{name}}",
+			"switchProfile": "Ändra den aktiva profilen: {{name}}"
+		},
+		"summaryBar": "{{active}} aktiv • {{paused}} pausad • {{done}} slutförd • {{error}} fel",
 		"tabLabel": "Hämtningar",
 		"tabTip": "Hämtningar finns nu på fliken Hämtningar – öppna den när som helst för att följa förloppet.",
 		"table": {
+			"actions": "Åtgärder",
 			"added": "Tillagd",
 			"artifacts": "Artefakter",
 			"columnDropped": "Kolumnen {{column}} släpptes.",
@@ -483,6 +620,13 @@
 			"sortBy": "Sortera efter {{label}}",
 			"status": "Status",
 			"title": "Titel"
+		},
+		"totalCount_one": "{{count}} totalt",
+		"totalCount_other": "{{count}} totalt",
+		"view": {
+			"cards": "Visa som kort",
+			"label": "Hur hämtningar visas",
+			"table": "Visa som en tabell"
 		}
 	},
 	"releaseNotes": {
@@ -514,6 +658,10 @@
 			"downloadFailed": {
 				"body": "Kontrollera din internetanslutning och försök igen.",
 				"title": "Det gick inte att hämta det Creelbox behöver"
+			},
+			"downloadStalled": {
+				"body": "Din anslutning till hämtningsservern är för långsam eller kopplas ifrån hela tiden. Försök igen.",
+				"title": "Hämtningen slutade röra på sig"
 			},
 			"extractFailed": {
 				"body": "Försök igen för att hämta den på nytt.",
@@ -569,7 +717,6 @@
 		"title": "Installationen behöver din hjälp"
 	},
 	"selectionOrder": {
-		"editorTitle": "Så väljer den här profilen",
 		"rank": {
 			"aacFileType": {
 				"label": "AAC-ljud",
@@ -669,6 +816,127 @@
 		"whyLabel": "Varför den här?",
 		"whyTitle": "Varför profilen valde den här"
 	},
+	"settings": {
+		"appearance": {
+			"aboutDesc": "Version och licens, delning och att berätta för oss vad som är fel.",
+			"language": "Språk",
+			"languageDesc": "Creelbox talar femtio språk.",
+			"theme": "Tema",
+			"themeCycleSub": "Knappen växlar samma inställning",
+			"themeDarkSub": "Creelbox mörkt bläck",
+			"themeDesc": "Följ systemet, eller välj ljust eller mörkt. Knappen växlar samma inställning.",
+			"themeLightSub": "Ren mint och vit",
+			"themeSystemSub": "Följ operativsystemets utseende",
+			"zoom": "Gränssnittsstorlek",
+			"zoomDesc": "Skalar varje skärm."
+		},
+		"autoSaved": "Autosparad",
+		"behavior": {
+			"reportsFootnote": "Lägger dina loggar och appdetaljer i en fil i Hämtningar, redo att bifogas till ett GitHub-ärende. Ditt användarmappnamn tas bort; videolänkar och titlar stannar kvar."
+		},
+		"files": {
+			"resetDefault": "Återställ standard"
+		},
+		"groups": {
+			"about": "Om Creelbox",
+			"appearance": "Utseende",
+			"atOnce": "Samtidigt",
+			"connection": "Anslutning",
+			"cookies": "Cookies",
+			"explore": "Utforska",
+			"failures": "När något går fel",
+			"files": "Namn och mappar",
+			"media": "Medieinställningar",
+			"pacing": "Tempo",
+			"playlists": "Spellistor",
+			"shortcut": "Genväg",
+			"speed": "Hastighet",
+			"whileRunning": "Medan den körs"
+		},
+		"nav": {
+			"about": "Om",
+			"appearance": "Utseende",
+			"behavior": "Beteende",
+			"cookies": "Cookies",
+			"downloads": "Hämtningar",
+			"explore": "Utforska",
+			"files": "Filer och mappar",
+			"heading": "Inställningar",
+			"label": "Inställningssektioner",
+			"network": "Nätverk",
+			"playlists": "Spellistor",
+			"profiles": "Profiler"
+		},
+		"navGroup": {
+			"browser": "Webbläsare och autentisering",
+			"engine": "Motor och nätverk",
+			"general": "Allmänt",
+			"system": "System"
+		},
+		"navPill": {
+			"all": "Alla",
+			"hidden": "Dold",
+			"off": "Av"
+		},
+		"network": {
+			"pacingValuesSub": "Värden anges i sekunder"
+		},
+		"savedFlash": "Sparat ✓",
+		"search": {
+			"clear": "Rensa",
+			"empty": "Inget i inställningarna matchar “{{query}}”.",
+			"placeholder": "Sök inställningar… (Ctrl+F)",
+			"resultsCount_one": "Matchade {{count}} sektion — redigera direkt nedan.",
+			"resultsCount_other": "Matchade {{count}} sektioner — redigera direkt nedan.",
+			"resultsHeading": "Sökresultat för “{{query}}”"
+		},
+		"sections": {
+			"about": {
+				"lede": "Vad detta är, och hur du berättar något om det för oss.",
+				"title": "Om"
+			},
+			"appearance": {
+				"lede": "Hur fönstret ser ut och vilket språk det talar.",
+				"title": "Utseende"
+			},
+			"behavior": {
+				"lede": "Vad appen gör medan den körs, och vad den lämnar efter sig.",
+				"title": "Beteende"
+			},
+			"cookies": {
+				"lede": "Hur Creelbox bevisar för en webbplats att du är inloggad.",
+				"title": "Cookies"
+			},
+			"downloads": {
+				"lede": "Hur många saker som körs samtidigt, och vad som händer när en misslyckas.",
+				"title": "Hämtningar"
+			},
+			"explore": {
+				"lede": "Webbläsaren inbyggd i Creelbox, och inloggningen den behåller.",
+				"title": "Utforska"
+			},
+			"files": {
+				"lede": "Vad en slutförd hämtning kallas och var den hamnar.",
+				"title": "Filer och mappar"
+			},
+			"network": {
+				"lede": "Hur förfrågningar lämnar denna maskin, och hur snabbt de går ut.",
+				"title": "Nätverk"
+			},
+			"playlists": {
+				"lede": "Hur mycket av en lång lista Creelbox tittar på innan du väljer.",
+				"title": "Spellistor"
+			},
+			"profiles": {
+				"lede": "Vilket spår och vilken bild Creelbox når först.",
+				"title": "Profiler"
+			}
+		},
+		"stepper": {
+			"decrease": "Färre: {{label}}",
+			"increase": "Fler: {{label}}"
+		}
+	},
 	"share": {
 		"copied": "Kopierad!",
 		"copyLink": "Kopiera länk",
@@ -731,6 +999,7 @@
 		"remintingToken": "Förbereder YouTube-hämtning igen …",
 		"retryingSponsorBlock": "SponsorBlock är otillgängligt, försöker igen ({{attempt}}/{{total}}) …",
 		"retryingTransfer": "Anslutningen stannade av, försöker igen ({{attempt}}/{{total}}) …",
+		"retryingWithoutSignIn": "Försöker igen utan din inloggning i Utforska…",
 		"signingInWithExplore": "Loggar in med ditt Utforska-konto …",
 		"sleepingBetweenRequests": "Väntar {{seconds}} s för att undvika begränsningar …",
 		"startingYtdlp": "Startar hämtningsmotorn …",
@@ -765,12 +1034,17 @@
 		"tooltip": "Creelbox"
 	},
 	"update": {
+		"availablePill": "v{{version}} redo",
+		"checkFailed": "Kunde inte söka efter uppdateringar",
+		"checkForUpdates": "Sök efter uppdateringar",
+		"checking": "Söker…",
 		"copied": "Kommandot kopierades till Urklipp",
 		"copy": "Kopiera kommandot till Urklipp",
 		"dismiss": "Stäng uppdateringsbanderollen",
 		"download": "Hämta ↗",
 		"downloadDmg": "Hämta DMG ↗",
 		"downloading": "Hämtar …",
+		"downloadingPercent": "Hämtar {{percent}}%",
 		"install": "Installera och starta om",
 		"installFailed": "Uppdateringen misslyckades",
 		"message": {
@@ -782,6 +1056,7 @@
 		},
 		"retry": "Försök igen",
 		"runAndRestart": "Kör och starta om",
+		"upToDate": "Uppdaterad",
 		"upgrading": "Uppgraderar …"
 	},
 	"videoCard": {
@@ -790,25 +1065,40 @@
 		"titlePlaceholder": "Läser in …"
 	},
 	"videoCodec": {
-		"auto": "Auto",
-		"description": "Vilken codec som ska väljas först bland strömmar med samma höjd. Auto behåller yt-dlp:s egen ordning, som föredrar AV1, den minsta; H.264 spelas upp på äldre tv-apparater och telefoner.",
+		"auto": "Auto (AV1 först)",
+		"description": "Vilken codec som ska väljas först bland strömmar med samma höjd. Auto behåller Creelbox ordning: AV1 först, de minsta filerna, sedan VP9; H.264 spelas upp på äldre tv-apparater och telefoner.",
 		"h264": "H.264 först",
 		"label": "Videocodec",
 		"smartTv": "Smart TV väljer alltid H.264.",
 		"vp9": "VP9 först"
 	},
 	"wizard": {
+		"blueprint": {
+			"batchFootnote": "Varje video löser din valda nivå oberoende",
+			"collagePill": "{{selected}} / {{total}} videor",
+			"downloadNow": "Hämta nu",
+			"items": "Objekt",
+			"itemsCount": "{{selected}} av {{total}} videor",
+			"loadedCount": "Spellista ({{count}} laddade)",
+			"mixedProfiles": "Blandade profiler ({{count}})",
+			"none": "Inga",
+			"noneSelected": "Inget valt",
+			"off": "Av",
+			"perItem": "Per objekt",
+			"perProfileFolders": "Varje profils mapp",
+			"pillWithSize": "Blåkopia · {{size}}",
+			"probedReady": "Undersökt och redo",
+			"queueNowCount_one": "Lägg till {{count}} objekt i kö nu",
+			"queueNowCount_other": "Lägg till {{count}} objekt i kö nu",
+			"sbChapters": "Kapitel",
+			"sbRemove": "Ta bort",
+			"sbWithCount": "{{mode}} ({{count}})",
+			"singleFootnote": "Använder ditt valda format och sparalternativ",
+			"singleItem": "1 video",
+			"singleTag": "Enstaka",
+			"trigger": "Blåkopia"
+		},
 		"bulk": {
-			"acceptedCount": "Klara",
-			"description": "Klistra in webbadresser till videor, spellistor, kanaler, sökningar eller ljud. Creelbox rensar dubbletter innan de köas.",
-			"emptyPreview": "Klistra in en eller flera webbadresser för att förhandsgranska batchen.",
-			"ignoredCount": "Ignorerade",
-			"needsAtLeastOne": "Lägg till minst en webbadress som stöds för att fortsätta.",
-			"reject": {
-				"duplicate": "Dubblett"
-			},
-			"textareaLabel": "Lista över webbadresser",
-			"textareaPlaceholder": "https://video.example/one\nhttps://video.example/two\nhttps://video.example/three",
 			"title": "Flera webbadresser"
 		},
 		"confirm": {
@@ -829,15 +1119,14 @@
 			"labelSize": "Storlek",
 			"labelSubtitles": "Undertexter",
 			"labelVideo": "Video",
-			"landIn": "Din fil hamnar i",
 			"landInMultiProfile_one": "Den hamnar i målet nedan",
 			"landInMultiProfile_other": "De hamnar i de {{count}} målen nedan",
 			"nothingToDownload": "Profilen ”Endast undertexter” är aktiv, men inget undertextspråk är valt — ingenting hämtas.",
 			"profileBreakdownCount_one": "{{count}} objekt",
 			"profileBreakdownCount_other": "{{count}} objekt",
 			"profileBreakdownHeading": "Profiler i den här batchen",
-			"pullIt": "Hämta! ↓",
-			"pullItTooltip": "Hoppar över kön – startar nu och körs vid sidan av andra aktiva hämtningar",
+			"queueCountButton_one": "Lägg till {{count}} objekt i kö",
+			"queueCountButton_other": "Lägg till {{count}} objekt i kö",
 			"readyHeadline": "Redo att hämta!",
 			"sizeUnknown": "Okänd",
 			"subtitleEmbedAudioOnly": "Inbäddning av undertexter ändrades till separat fil – ljudspår stöder inte inbäddade undertextströmmar.",
@@ -855,11 +1144,16 @@
 			"music": "Musik",
 			"pictures": "Bilder",
 			"subfolder": {
+				"hint": "Håller spellistor och batchar prydligt organiserade",
 				"invalid": "Mappnamnet innehåller ogiltiga tecken",
 				"placeholder": "t.ex. föreläsningar",
 				"toggle": "Spara i undermapp"
 			},
 			"videos": "Filmer"
+		},
+		"footer": {
+			"skipToSave": "Hoppa till Spara och kö",
+			"stepProgress": "Steg {{current}} av {{total}}"
 		},
 		"formats": {
 			"audio": "Ljud",
@@ -875,6 +1169,10 @@
 				"enableRetryCta": "Aktivera cookies och försök igen",
 				"heading": "Analysen begränsades",
 				"retryCta": "Försök igen"
+			},
+			"codecFilter": {
+				"all": "Alla",
+				"label": "Visa en codec"
 			},
 			"convert": {
 				"bitrate": "Bithastighet",
@@ -1021,16 +1319,29 @@
 			"resolutionUnknown": "Okänd upplösning",
 			"savesAs": {
 				"label": "Sparas som",
-				"reset": "WebM kan inte rymma {{codec}}, så filtypen återgick till Auto.",
-				"value": "Sparas som .{{ext}}"
+				"reset": "WebM kan inte rymma {{codec}}, så filtypen återgick till Auto."
 			},
 			"sizeUnknown": "Okänd storlek",
-			"skipToConfirm": "Hoppa till bekräftelse",
-			"skipToConfirmTooltip": "Använder dina sparade inställningar för alla återstående steg. Om du vill ändra en inställning fortsätter du steg för steg – ditt val sparas till nästa gång.",
 			"sniffing": "Letar upp de bästa formaten åt dig …",
+			"table": {
+				"bitrate": "Bithastighet",
+				"choose": "Välj en ström",
+				"codec": "Codec",
+				"details": "Detaljer",
+				"fps": "FPS",
+				"notes": "Anteckningar",
+				"quality": "Kvalitet",
+				"range": "Intervall",
+				"resolution": "Upplösning",
+				"size": "Storlek"
+			},
 			"total": "Totalt",
 			"video": "Video",
 			"withAudio": "med ljud"
+		},
+		"header": {
+			"backToExplore": "Utforska",
+			"backToUrlDeck": "URL-däck"
 		},
 		"listPrompt": {
 			"backgroundHint": "Med {{profileName}}. Har den fler än {{count}} videor frågar Hämtningar hur många.",
@@ -1066,6 +1377,10 @@
 			"videoLabel": "Bara den här videon",
 			"videoPickHint": "Ställ bara in videon du öppnade. Listan läses inte in.",
 			"withProfile": "Med {{profileName}}"
+		},
+		"options": {
+			"outputTitle": "Alternativ för utdata och metadata",
+			"sponsorBlockTitle": "SponsorBlock-filtrering"
 		},
 		"output": {
 			"embedChapters": {
@@ -1149,10 +1464,8 @@
 			"durationUnknown": "live",
 			"heading": "Spellisteobjekt",
 			"headingGeneric": "Videor att hämta",
-			"itemCountAudio_one": "{{count}} spår",
-			"itemCountAudio_other": "{{count}} spår",
-			"itemCountBulk_one": "{{count}} webbadress",
-			"itemCountBulk_other": "{{count}} webbadresser",
+			"inlineBatchDefault": "Batch-standard",
+			"inlineProfilesToggle": "Infogade profiler per objekt",
 			"itemCount_one": "{{count}} video",
 			"itemCount_other": "{{count}} videor",
 			"loadingItems": "Hämtar spellista …",
@@ -1172,6 +1485,7 @@
 			"probeLimitAlertTitle": "Spellisteskanningen är begränsad",
 			"probeLimitAlertTitleGeneric": "Skanningen är begränsad",
 			"rangeApply": "Tillämpa intervall",
+			"rangeApplyShort": "Använd",
 			"rangeFrom": "Från",
 			"rangeTo": "Till",
 			"removeFromListCount_one": "Ta bort {{count}} från listan",
@@ -1179,11 +1493,16 @@
 			"removedCount_one": "{{count}} borttagen",
 			"removedCount_other": "{{count}} borttagna",
 			"restore": "Återställ",
+			"rowSelectionTip": "Tips: Klicka på valfri rad för att växla val",
+			"searchClear": "Rensa sökning",
+			"searchEmptyDesc": "Prova ett annat sökord eller rensa filtret för att visa alla laddade objekt.",
+			"searchEmptyTitle": "Inga matchande objekt",
+			"searchPlaceholder": "Filtrera spellistespår efter låt, artist eller URL…",
 			"selectAll": "Markera alla",
 			"selectNone": "Avmarkera alla",
-			"selectedCount_one": "{{count}} markerad",
-			"selectedCount_other": "{{count}} markerade",
+			"selectedTotalTag": "{{selected}} av {{total}} valda",
 			"sortApi": "Spellistans ordning",
+			"sortDurationAsc": "Kortast",
 			"sortFetchingDates": "Hämtar uppladdningsdatum …",
 			"sortLabel": "Sortera",
 			"sortUploadAsc": "Äldsta först",
@@ -1202,6 +1521,7 @@
 			"heading": "Välj kvalitet för batchen",
 			"itemCount_one": "{{count}} objekt",
 			"itemCount_other": "{{count}} objekt",
+			"selectedCount": "{{count}} valda",
 			"subhead": "Varje video löser den valda nivån för sig – blandade spellistor fungerar utan överraskningar."
 		},
 		"playlistProfiles": {
@@ -1223,7 +1543,6 @@
 			"action": {
 				"changeGlobalShort": "Ändra globalt",
 				"chooseFolder": "Välj målmapp",
-				"chooseIcon": "Välj profilikon",
 				"removeLanguage": "Ta bort {{code}}",
 				"reset": "Återställ profil",
 				"resetDisabledHint": "Den här profilen använder redan de inbyggda inställningarna",
@@ -1263,6 +1582,7 @@
 			},
 			"dialogDescription": "En återanvändbar konfiguration för snabbhämtning, flera webbadresser och spellistor.",
 			"dialogTitle": "Hämtningsprofil",
+			"dialogTitleNamed": "Redigera profil — {{profileName}}",
 			"error": {
 				"changeGlobalDestination": "Det gick inte att ändra det globala målet.",
 				"folderPicker": "Det gick inte att öppna mappväljaren. Ange en sökväg manuellt.",
@@ -1275,10 +1595,11 @@
 				"goal": "Optimera för",
 				"icon": "Profilikon",
 				"languages": "Språk",
-				"name": "Profilnamn",
 				"nameAndIcon": "Profilnamn och ikon",
 				"nativeAudio": "Originalljud",
 				"overridePath": "Sökväg för profilåsidosättning",
+				"pinToUrl": "Fäst vid URL-snabbprofiler",
+				"pinToUrlHint": "Visa i 1-klicksväxlingsfältet på URL-skärmen (max {{count}})",
 				"quality": "Kvalitet",
 				"resolution": "Upplösning",
 				"source": "Källa",
@@ -1298,6 +1619,7 @@
 					"tag": "MP4 · H.264"
 				}
 			},
+			"howProfilePicks": "Hur denna profil väljer",
 			"icon": {
 				"archive": "Arkiv",
 				"audio": "Ljud",
@@ -1310,6 +1632,7 @@
 				"podcast": "Podcast",
 				"video": "Video"
 			},
+			"iconSelected": "Ikon: {{label}}",
 			"mediaMode": {
 				"audioOnly": {
 					"description": "Musik eller poddar"
@@ -1335,13 +1658,13 @@
 				"subtitlesOnly": "Den här profilen köar bara undertextfiler. Video, ljud, SponsorBlock och mediekonvertering hoppas över."
 			},
 			"panel": {
-				"advanced": {
-					"description": "Profiler ärver det globala målet om du inte anger en profilåsidosättning.",
-					"title": "Avancerade alternativ"
-				},
 				"downloadType": {
 					"description": "Välj det huvudsakliga sättet du vill hämta på.",
 					"title": "Hämtningstyp"
+				},
+				"extras": {
+					"description": "De extra filerna denna profil skriver, och delarna den hoppar över.",
+					"title": "Extra"
 				},
 				"identity": {
 					"description": "Namn och ikon som visas i snabbhämtning, flera webbadresser och profillistor.",
@@ -1351,6 +1674,10 @@
 					"enabledCount_one": "{{count}} aktiverat",
 					"enabledCount_other": "{{count}} aktiverade",
 					"title": "Utdataalternativ"
+				},
+				"saving": {
+					"description": "Var denna profil sparar, och namnet varje fil tar.",
+					"title": "Var den sparar"
 				},
 				"sponsorBlock": {
 					"title": "SponsorBlock"
@@ -1375,6 +1702,17 @@
 				"manualAndAuto": "Manuella och automatiska",
 				"manualFirst": "Manuella först, sedan automatiska",
 				"manualOnly": "Endast manuella"
+			},
+			"tabBadge": {
+				"audio": "Ljud",
+				"best": "Bäst",
+				"subtitles": "Undertexter"
+			},
+			"tabs": {
+				"basics": "Grundläggande och media",
+				"extras": "Extra och SB",
+				"save": "Var den sparar",
+				"subtitles": "Undertexter"
 			}
 		},
 		"profileSwitchRow": {
@@ -1388,10 +1726,6 @@
 				"saveTo": "mapp",
 				"sponsorBlock": "SponsorBlock",
 				"subtitles": "undertexter"
-			},
-			"callout": {
-				"body": "Undertexter, SponsorBlock, extrafunktioner som miniatyr, mapp och filnamn var tidigare separata steg. Klicka på en rad för att ändra den.",
-				"title": "Alla andra inställningar finns nu på den här sidan"
 			},
 			"changeFormat": "Ändra format",
 			"changed": "Ändrat från {{profile}}: {{areas}}. Gäller bara den här hämtningen.",
@@ -1409,7 +1743,6 @@
 				"sponsorBlock": "SponsorBlock",
 				"subtitles": "Undertexter"
 			},
-			"rowsHeading": "Allt annat",
 			"save": {
 				"action": "Spara profil",
 				"description": "Behåller de här inställningarna som en profil du kan välja nästa gång. Din profil för snabbhämtning förblir oförändrad.",
@@ -1462,17 +1795,21 @@
 		"steps": {
 			"confirm": "Bekräfta",
 			"folder": "Spara",
+			"formatAndQuality": "Format och kvalitet",
 			"formats": "Format",
+			"options": "SponsorBlock och utdata",
 			"output": "Utdata",
 			"playlistItems": "Spellista",
 			"playlistItemsGeneric": "Videor",
 			"playlistPresets": "Kvalitet",
 			"playlistProfiles": "Profiler",
 			"review": "Granska",
+			"saveAndQueue": "Spara och kö",
 			"sponsorblock": "SponsorBlock",
 			"subtitles": "Undertexter",
 			"url": "Webbadress"
 		},
+		"stepsNav": "Hämtningssteg",
 		"subtitles": {
 			"autoAssNote": "Automatisk textning sparas som SRT i stället för ASS – för YouTube-videor rensas den från dubbletter orsakade av rullande textrader, vilket vår ASS-konverterare inte kan göra än.",
 			"autoBadge": "Auto",
@@ -1496,9 +1833,21 @@
 			"sectionAuto": "Automatiskt genererade",
 			"sectionManual": "Manuella"
 		},
+		"summary": {
+			"estimated": "Uppskattad",
+			"extras": "Extra",
+			"format": "Format",
+			"label": "Vad denna hämtning kommer att göra",
+			"notSet": "Ej inställd",
+			"savingTo": "Sparar till",
+			"sponsorBlock": "SponsorBlock",
+			"subtitles": "Undertexter",
+			"unknownSize": "Ej känd",
+			"untitled": "Ej undersökt än"
+		},
 		"tabsNavAria": "Navigering för hämtningsprofiler",
+		"title": "Interaktiv hämtning",
 		"url": {
-			"advanced": "Avancerat",
 			"autoRemoveCompleted": {
 				"description": "Tar bort en hämtning från listan Hämtningar några sekunder efter att den är klar. Filerna finns kvar i din mapp; misslyckade och avbrutna hämtningar stannar kvar i listan.",
 				"label": "Ta bort slutförda hämtningar"
@@ -1508,8 +1857,6 @@
 				"label": "Försök igen med misslyckade hämtningar",
 				"unit": "gånger"
 			},
-			"bulkButton": "Flera webbadresser",
-			"bulkTooltip": "Lägg till och köa flera webbadresser.",
 			"clearAria": "Rensa webbadress",
 			"clipboard": {
 				"autofilledLink": "Länk tillagd från Urklipp",
@@ -1519,10 +1866,8 @@
 				},
 				"noLink": "Ingen länk i Urklipp",
 				"readFailed": "Det gick inte att läsa Urklipp – klistra in länken i fältet i stället",
-				"replacedLink": "Ersatt med kopierad länk",
 				"toggle": "Bevaka Urklipp",
-				"toggleDescription": "Fyll i webbadressfältet automatiskt när du kopierar en videolänk.",
-				"undo": "Ångra"
+				"toggleDescription": "Fyll i webbadressfältet automatiskt när du kopierar en videolänk."
 			},
 			"closeToTray": {
 				"toggle": "Dölj i systemfältet vid stängning",
@@ -1547,7 +1892,6 @@
 				"clear": "Rensa",
 				"enabledButNoBrowser": "Välj en webbläsare för att använda cookies",
 				"enabledButNoFile": "Välj en fil för att använda cookies",
-				"exploreDescription": "Använder din inloggning i Utforska bara när en hämtning behöver den.",
 				"exploreDisabled": "Fliken Utforska är avstängd, så hämtningar använder inte din inloggning i Utforska. Slå på den under Utforska nedan.",
 				"extensionChrome": "Hämta cookies.txt LOKALT (Chrome)",
 				"extensionFirefox": "cookies.txt (Firefox)",
@@ -1555,14 +1899,66 @@
 				"helpLink": "Hur exporterar jag cookies?",
 				"openExplore": "Öppna Utforska",
 				"placeholder": "Ingen fil vald",
+				"profileHelp": "För en webbläsare som inte finns med i listan, som Floorp, Helium eller Falkon, välj den som den är byggd på (Firefox eller Chromium) och välj dess profilmapp. Om du inte ser mappen, skriv in dess sökväg i mappdialogen.",
+				"profileHiddenLinux": "Profilmappar är dolda: tryck Ctrl+H i mappdialogen för att visa dem.",
+				"profileLabel": "Profilmapp (valfritt)",
+				"profilePlaceholder": "Webbläsarens standardprofil",
 				"recommended": "Rekommenderas",
 				"risk": "Risk: en cookies.txt innehåller alla inloggade sessioner för den webbläsaren – håll den privat.",
+				"signInStoppedWorking": "{{site}} slutade fungera med din inloggning",
+				"signInStoppedWorkingDetail": "Hämtningar från {{site}} körs nu utloggade. Logga in på {{site}} igen i <explore>Utforska</explore>, så kommer Creelbox att använda den.",
 				"sourceBrowser": "Webbläsare",
 				"sourceExplore": "Inloggning i Utforska",
 				"sourceFile": "Fil",
 				"sourceLabel": "Cookiekälla",
 				"sourceOff": "Av",
-				"toggleDescription": "Hjälper med videor som ditt eget konto kan se, till exempel dina privata videor."
+				"toggleDescription": "Hjälper med videor som ditt eget konto kan se, till exempel dina privata videor.",
+				"useSignInAgain": "Använd min inloggning igen"
+			},
+			"deck": {
+				"allProfiles": "Alla {{count}} profiler och anpassade",
+				"autoDownloadHint": "En länk du kopierar startar direkt med {{profileName}}",
+				"autoDownloadTitle": "Hämta kopierade länkar automatiskt",
+				"batchPlaceholder": "Klistra in flera URL:er (en per rad) — Creelbox tar automatiskt bort dubbletter…",
+				"batchPull_one": "Hämta {{count}} URL",
+				"batchPull_other": "Hämta {{count}} URL:er",
+				"batchReady_one": "Redo {{count}} URL",
+				"batchReady_other": "Redo {{count}} URL:er",
+				"batchRemove": "Ta bort {{url}}",
+				"batchScope": "Använder den aktiva profilen på varje objekt",
+				"clipboardDismiss": "Avfärda",
+				"clipboardTitle": "Länk på urklipp",
+				"clipboardUse": "Använd länk",
+				"dedupe_one": "{{count}} dubblett rensad",
+				"dedupe_other": "{{count}} dubbletter rensade",
+				"headingAccent": "hämta den rent.",
+				"headingLead": "Släpp en länk,",
+				"modeBatch": "Batch-klistra in",
+				"modeLabel": "En länk eller en lista",
+				"modeSmart": "Smart URL",
+				"output": "Utdata",
+				"peekEntries_one": "{{count}} objekt",
+				"peekEntries_other": "{{count}} objekt",
+				"peekFailed": "Kunde inte läsa denna länk. Knapparna nedan fungerar fortfarande.",
+				"peekLooking": "Läser länken…",
+				"peekPickTracks": "Välj spår",
+				"peekSizeApprox": "~{{size}} uppsk.",
+				"peekWillPull": "Kommer hämta: {{what}}",
+				"pinnedDockCount": "{{used}} / {{total}} fästa",
+				"pinnedDockMeta": "Dra kort hit för att sortera om • Klicka på nålen på valfri profil nedan",
+				"pinnedDockTitle": "URL-snabbprofiler — 1-klicksväxling",
+				"placeholder": "Klistra in valfri URL — eller flera länkar (en per rad)…",
+				"pullsClear": "Rensa slutförda",
+				"pullsMore_one": "{{count}} till i Hämtningar",
+				"pullsMore_other": "{{count}} till i Hämtningar",
+				"pullsOpen": "Öppna Hämtningar",
+				"pullsTitle": "Aktiva och senaste hämtningar",
+				"quickProfiles": "Snabbprofiler — 1-klicksväxling",
+				"ready": "YouTube och 2 000+ webbplatser redo",
+				"smartDisabledHint": "Batch-läge förblir på medan flera länkar finns i rutan.",
+				"subtitle": "Klistra in en enstaka video, spellista eller flera URL:er — Creelbox anpassar sig automatiskt.",
+				"switchProfile": "Byt profil",
+				"title": "URL-strömdäck"
 			},
 			"downloadConnections": {
 				"description": "Snabbar upp stora hämtningar genom att hämta flera delar av en video samtidigt. Högre värden ökar risken att en webbplats begränsar dig.",
@@ -1607,8 +2003,6 @@
 				"globalLabel": "Globalt kortkommando",
 				"recording": "Tryck på tangenter …",
 				"reset": "Återställ till standard",
-				"sectionDescription": "Hämta vilken länk du än kopierar, från vilken app som helst, utan att öppna Creelbox.",
-				"sectionTitle": "Globalt kortkommando",
 				"test": "Testa",
 				"toggle": "Aktivera globalt kortkommando",
 				"toggleDescriptionDetail": "Kopiera en videolänk i valfri app och tryck på kortkommandot: Creelbox köar den med din aktiva profil utan att byta fönster. En länk till en video i en spellista hämtar videon."
@@ -1624,9 +2018,7 @@
 				"label": "Hastighetsgräns för hämtning",
 				"off": "Av"
 			},
-			"mascotBusy": "Hämtar i bakgrunden … jag kan göra flera saker samtidigt 😎",
 			"mascotCollection": "Snabbhämtning köar inlästa objekt med {{profileName}}. Interaktiv hämtning låter dig granska eller markera objekt först.",
-			"mascotIdle": "Släpp en länk så hämtar Creelbox den ✨",
 			"mascotSingle": "Snabbhämtning startar en hämtning med {{profileName}}. Använd Interaktiv hämtning för engångsändringar.",
 			"mascotVideoInList": "Den här länken pekar ut en video och listan den ligger i: hämta bara videon, eller listan.",
 			"nativeAudioPreference": {
@@ -1664,11 +2056,9 @@
 				}
 			},
 			"openedLink": {
-				"added": "Länk öppnad i Creelbox",
-				"replaced": "Ersatt med länken som öppnades i Creelbox"
+				"added": "Länk öppnad i Creelbox"
 			},
 			"pasteLink": "Klistra in länk",
-			"placeholder": "https://...",
 			"playlistProbeLimit": {
 				"current": "Aktuell gräns: {{count}} objekt",
 				"custom": "Anpassad …",
@@ -1705,11 +2095,16 @@
 				"to": "till"
 			},
 			"profile": {
+				"active": "Aktiv",
 				"activeLabel": "Aktiv profil",
+				"activeUnpinned": "Aktiv: {{profileName}} (ej fäst)",
 				"badgeBuiltIn": "Inbyggd",
 				"badgeCustom": "Anpassad",
 				"badgeDisabled": "Dold",
+				"badgeGlobal": "Global",
 				"badgeModified": "Ändrad",
+				"badgeOff": "Av",
+				"badgeOn": "På",
 				"builtinName": {
 					"audio-only": "Endast ljud",
 					"balanced": "Balanserad 720p",
@@ -1725,7 +2120,16 @@
 					"small-file": "Liten fil 480p",
 					"subtitles-only": "Endast undertexter"
 				},
+				"capabilityOverride": "Åsidosätt",
+				"capabilitySponsorBlock": "SB",
+				"capabilitySubtitles": "+Undertexter",
 				"changeGlobalDestination": "Ändra globalt mål",
+				"chooseFolder": "Välj en annan mapp…",
+				"custom": "Anpassad",
+				"density": {
+					"grid": "Rutnätsvy",
+					"list": "Kompakt lista"
+				},
 				"destinationDetail": {
 					"global": "Använder globalt mål",
 					"globalSubfolder": "Använder globalt mål + profilens undermapp",
@@ -1736,12 +2140,26 @@
 				"destinationFallback": "Mål",
 				"edit": "Redigera",
 				"editActive": "Redigera aktiv profil",
-				"enableHint": "Dolda profiler finns kvar här men försvinner från alla profilväljare.",
+				"emptySlotHint": "Fäst nedan",
+				"emptySlotTitle": "Plats #{{index}}",
 				"enableToggleAria": "Visa profil i väljare: {{profileName}}",
+				"filter": {
+					"all": "Alla",
+					"audio": "Ljud och undertexter",
+					"custom": "Anpassad",
+					"hidden": "Dold",
+					"pinned": "Fäst vid URL",
+					"video": "Video"
+				},
+				"hidden": "Dold",
+				"hiddenToggle": "Dold",
 				"lastEnabledHint": "Behåll minst en profil tillgänglig.",
+				"libraryEmpty": "Ingen profil matchar det.",
+				"libraryEmptyClear": "Rensa sökning och filter",
 				"manageProfiles": "Hantera profiler",
 				"menuDescription": "Ändra den aktiva profilen för snabbhämtning, flera webbadresser och spellistor.",
 				"menuTitle": "Byt profil",
+				"modified": "Modifierad",
 				"movableProfile": "flyttbar profil",
 				"moveCancelled": "Flyttningen avbröts. {{profileName}} stannar på plats {{position}} av {{count}}.",
 				"moveDropped": "{{profileName}} släpptes på plats {{position}} av {{count}}.",
@@ -1751,14 +2169,25 @@
 				"movePickedUp": "{{profileName}} plockades upp. Den ligger på plats {{position}} av {{count}}.",
 				"newProfile": "Ny profil",
 				"outputMissing": "Den här profilen sparar i en mapp som inte är angiven. Välj en mapp i profilen eller återställ den till standard.",
-				"panelDescription": "Skapa, välj, redigera eller ta bort återanvändbara hämtningskonfigurationer.",
 				"panelTitle": "Hämtningsprofiler",
+				"pinAria": "Fäst {{profileName}} vid URL-skärmen",
+				"pinnedFull": "URL-skärmen visar {{count}} åt gången. Fäst fler så väntar de på en ledig plats.",
+				"previewOnUrl": "Förhandsgranska på URL-skärmen",
 				"remove": "Ta bort",
-				"reorderHint": "Dra en profil för att flytta den. Alla profilväljare följer den här ordningen.",
 				"reset": "Återställ",
+				"resetOrder": "Återställ ordning",
 				"savesTo": "Sparar i",
+				"searchLabel": "Sök profiler",
+				"searchPlaceholder": "Sök profiler, 4K, H.264…",
+				"selected": "Vald",
 				"switchAria": "Byt hämtningsprofil: {{profileName}}",
-				"switchTitle": "Byt hämtningsprofil"
+				"switchTitle": "Byt hämtningsprofil",
+				"unpinAria": "Lossa {{profileName}} från URL-skärmen",
+				"urlSlot": "URL #{{index}}",
+				"use": "Använd",
+				"useGlobalFolder": "Använd den globala mappen",
+				"visible": "Synlig",
+				"visibleBadge": "{{visible}} synliga • {{pinned}} fästa vid URL"
 			},
 			"proxy": {
 				"clear": "Rensa",
@@ -1776,26 +2205,6 @@
 			"reports": {
 				"toggle": "Skicka anonyma hjärtslags- och konfigurationsrapporter",
 				"toggleDescription": "Ingen spårning. En gång om dagen skickar en anonym hjärtslagssignal appversion, installationskanal, operativsystem, språk, land och ungefär hur länge sedan Creelbox installerades, så att vi kan räkna aktiva och nya användare. När Creelbox konfigurerar eller uppdaterar sin hämtningsmotor eller sina mediaverktyg rapporterar den också om det lyckades och ungefär hur lång tid det tog. Inga ID:n, webbadresser, videotitlar eller filnamn."
-			},
-			"settings": {
-				"behaviorDescription": "Globalt beteende som även påverkar profilstyrda hämtningar.",
-				"behaviorHeading": "Hämtningsbeteende",
-				"inputHeading": "Inmatning"
-			},
-			"style": {
-				"aurora": {
-					"description": "Glaspaneler över en rörlig himmel. Kräver grafikacceleration.",
-					"label": "Aurora"
-				},
-				"minimal": {
-					"description": "Solida, lugna ytor. Går lätt på alla datorer.",
-					"label": "Minimal"
-				},
-				"modeDescription": "Båda stilarna finns i ljust och mörkt läge.",
-				"modeLabel": "Stil",
-				"panelDescription": "Hur Creelbox ser ut. Växla mellan ljust och mörkt i sidfoten.",
-				"panelTitle": "Utseende",
-				"unavailableNotice": "{{style}} kräver grafikacceleration, som inte är tillgänglig just nu, så Creelbox visar {{fallback}}."
 			},
 			"tabs": {
 				"profiles": "Profiler",

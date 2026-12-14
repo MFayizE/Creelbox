@@ -6,22 +6,22 @@
   <img alt="Creelbox" src="../../brand/logo/wordmark-primary.svg" height="58">
 </picture>
 
-내장 브라우저를 갖춘 무료 오픈 소스 다운로더입니다. YouTube와 2000개 이상의 사이트를 지원하며 Windows, macOS, Linux에서 사용할 수 있습니다.
+**YouTube 및 2,000개 이상의 사이트를 지원하는 범용 데스크톱 비디오 다운로더** (실제 브라우저 내장)<br />무료 및 오픈 소스이며 **Windows, macOS, Linux**에서 자유롭게 사용할 수 있습니다.
 
-**No ads. No accounts. No upsell. Nothing leaves your machine but the download itself.**
+**광고 없음. 계정 없음. 유도 판매 없음. 다운로드 파일 외에는 어떤 데이터도 컴퓨터 밖으로 유출되지 않습니다.**
 
-[![릴리스](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![빌드](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![라이선스](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![언어](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![릴리스](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![빌드](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![플랫폼](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![라이선스](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![언어](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**↓ Creelbox 설치**](#install) &nbsp;·&nbsp; [Explore the screens](#the-four-screens) &nbsp;·&nbsp; [Build from source](#under-the-hood) &nbsp;·&nbsp; [Report an issue](https://github.com/MFayizE/Creelbox/issues)
+[**↓ Creelbox 설치**](#install) &nbsp;·&nbsp; [화면 살펴보기](#the-four-screens) &nbsp;·&nbsp; [소스에서 빌드하기](#under-the-hood) &nbsp;·&nbsp; [문제 신고하기](https://github.com/MFayizE/Creelbox/issues)
 
-<img src="../../build/banners/ko-25d490e3a5.jpg" alt="링크를 붙여넣거나 자유롭게 둘러보세요. 다운로드가 진행 중인 Creelbox의 URL 화면과 내장 브라우저입니다." width="1200" />
+<img src="../../build/banners/ko-25d490e3a5.jpg" alt="Creelbox: 링크를 바로 다운로드할 수 있는 URL 화면과 내장 브라우저" width="1200" />
 
-[3 Ways to Pull](#three-ways-to-start-a-download) · [The 4 Screens](#the-four-screens) · [What It Fetches](#what-it-can-fetch) · [2,000+ Sites](#sites) · [Install](#install) · [Privacy](#privacy) · [FAQ](#questions) · [Build](#under-the-hood)
+[다운로드 시작하는 3가지 방법](#three-ways-to-start-a-download) · [4가지 화면](#the-four-screens) · [다운로드 가능한 항목](#what-it-can-fetch) · [2,000+ 사이트](#sites) · [설치](#install) · [개인정보 보호](#privacy) · [FAQ](#questions) · [빌드](#under-the-hood)
 
 </div>
 
 <details>
-<summary>🌐 Read this README in 50 languages</summary>
+<summary>🌐 50개 언어로 이 README 읽기</summary>
 
 <br/>
 
@@ -31,112 +31,112 @@
 
 ---
 
-## <a id="three-ways-to-start-a-download"></a>Three ways to start a download
+## <a id="three-ways-to-start-a-download"></a>다운로드를 시작하는 세 가지 방법
 
-| 📋 Paste a link | 🧭 Browse to it | ⚡ Use the hotkey |
+| 📋 링크 붙여넣기 | 🧭 브라우저로 찾아보기 | ⚡ 단축키 사용 |
 | :--- | :--- | :--- |
-| Copy an address anywhere and Creelbox has it waiting when you switch back. One click sends it straight to the queue with your active profile; one more opens the step-by-step format picker. | **Explore** is a real multi-tab browser built right into the app. Find a video the way you normally would, click **Download**, right-click any link, or grab multiple streams via the page detector. | Press the global shortcut (`Ctrl+Shift+D` / `Cmd+Shift+D`) from any app to queue whatever link is on your clipboard without switching windows, so downloads start while you keep reading. |
+| 어디서든 주소를 복사하면 전환했을 때 Creelbox가 바로 대기하고 있습니다. 클릭 한 번으로 활성 프로필과 함께 대기열로 바로 전송되며, 한 번 더 클릭하면 단계별 포맷 선택기가 열립니다. | **탐색**은 앱에 내장된 실제 멀티탭 브라우저입니다. 평소처럼 동영상을 찾고 **다운로드**를 클릭하거나, 링크를 마우스 우클릭하거나, 페이지 감지기를 통해 여러 스트림을 가져오세요. | 창을 전환하지 않고 어떤 앱에서나 전역 단축키(`Ctrl+Shift+D` / `Cmd+Shift+D`)를 눌러 클립보드에 있는 링크를 대기열에 추가하세요. 읽기를 계속하는 동안 다운로드가 시작됩니다. |
 
-## <a id="the-four-screens"></a>The four screens
+## <a id="the-four-screens"></a>네 가지 화면
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h3>1. URL — Single links & batches</h3>
-      <p>Paste one link and Creelbox reads what is actually there — a single video, playlist, channel, or live stream — and offers the choices that fit. Paste several links at once and duplicates are cleaned automatically.</p>
+      <h3>1. URL — 단일 링크 및 일괄 처리</h3>
+      <p>링크를 하나 붙여넣으면 Creelbox가 단일 비디오, 재생목록, 채널, 라이브 스트림 등 실제 콘텐츠를 인식하여 알맞은 옵션을 제공합니다. 여러 링크를 한 번에 붙여넣으면 중복이 자동으로 정리됩니다.</p>
       <img src="../../build/screenshots/ko/Main-screenshot.webp" alt="Creelbox — URL stream deck with link ready to download" />
     </td>
     <td width="50%" valign="top">
-      <h3>2. Explore — Built-in live browser</h3>
-      <p>A real browser with live tabs: leave a tab and return to find it still scrolled and playing. Sign in once here to fetch private or member videos with no cookie file to export, plus a stream detector for the current page.</p>
+      <h3>2. 탐색 — 내장 라이브 브라우저</h3>
+      <p>라이브 탭을 지원하는 실제 브라우저: 탭을 떠났다가 돌아와도 스크롤 위치와 재생 상태가 유지됩니다. 쿠키 파일을 내보낼 필요 없이 여기서 한 번 로그인하여 비공개 또는 멤버십 동영상을 가져오고, 현재 페이지의 스트림 감지기를 사용할 수 있습니다.</p>
       <img src="../../build/screenshots/ko/Explore-browsing-screenshot.webp" alt="Creelbox — Explore built-in browser" />
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3>3. Downloads — Queue & inspector</h3>
-      <p>Everything in flight and finished, as a sortable/searchable table or spacious cards. Filter by status, type, or site; batch-act on ticked rows; inspect written files, paths, and raw logs in the side panel.</p>
+      <h3>3. 다운로드 — 대기열 및 검사기</h3>
+      <p>진행 중이거나 완료된 모든 항목을 정렬/검색 가능한 표나 넓은 카드 형태로 관리합니다. 상태, 유형 또는 사이트별로 필터링하고, 체크한 행을 일괄 처리하며, 사이드 Panel에서 기록된 파일, 경로, 원시 로그를 검사할 수 있습니다.</p>
       <img src="../../build/screenshots/ko/Downloading-in-parallel-screenshot.webp" alt="Creelbox — Downloads queue and live inspector" />
     </td>
     <td width="50%" valign="top">
-      <h3>4. Profiles — Saved download recipes</h3>
-      <p>A profile is a saved answer to <em>"how should this be downloaded?"</em> — resolution, codec, subtitles, SponsorBlock, folder, and filename. Pin up to 5 to the URL Quick Bar or assign per playlist item.</p>
+      <h3>4. 프로필 — 저장된 다운로드 레시피</h3>
+      <p>프로필은 <em>"어떻게 다운로드할 것인가?"</em>(해상도, 코덱, 자막, SponsorBlock, 폴더 및 파일 이름)에 대한 저장된 설정값입니다. 최대 5개를 URL 빠른 바에 고정하거나 재생목록 항목별로 지정할 수 있습니다.</p>
       <img src="../../build/screenshots/ko/Download-profiles-screenshot.webp" alt="Creelbox — Download Profiles studio" />
     </td>
   </tr>
 </table>
 
 <details>
-<summary>📸 More screenshots — Bulk URLs, Profile editor, Explore sign-in, 8K HDR, Trimming & Themes</summary>
+<summary>📸 스크린샷 더보기 — 일괄 URL, 프로필 편집기, 탐색 로그인, 8K HDR, 자르기 및 테마</summary>
 
 <br/>
 
 <table>
   <tr>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/ko/Bulk-urls-mode-screenshot.webp" alt="Bulk URLs batch rows" /><br/>
-      <sub>Bulk URLs batch rows</sub>
+      <img src="../../build/screenshots/ko/Bulk-urls-mode-screenshot.webp" alt="일괄 URL 배치 행" /><br/>
+      <sub>일괄 URL 배치 행</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/ko/Profile-editor-screenshot.webp" alt="Profile editor & filename tokens" /><br/>
-      <sub>Profile editor & filename tokens</sub>
+      <img src="../../build/screenshots/ko/Profile-editor-screenshot.webp" alt="프로필 편집기 및 파일 이름 토큰" /><br/>
+      <sub>프로필 편집기 및 파일 이름 토큰</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/ko/Explore-screenshot.webp" alt="Explore sign-in safety guidance" /><br/>
-      <sub>Explore sign-in safety guidance</sub>
+      <img src="../../build/screenshots/ko/Explore-screenshot.webp" alt="탐색 로그인 보안 안내" /><br/>
+      <sub>탐색 로그인 보안 안내</sub>
     </td>
   </tr>
   <tr>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/ko/8K-HDR-video-screenshot.webp" alt="8K HDR & codec selection" /><br/>
-      <sub>8K HDR & codec selection</sub>
+      <img src="../../build/screenshots/ko/8K-HDR-video-screenshot.webp" alt="8K HDR 및 코덱 선택" /><br/>
+      <sub>8K HDR 및 코덱 선택</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/ko/Multi-lang-audio-support-screenshot.webp" alt="Multi-language audio tracks" /><br/>
-      <sub>Multi-language audio tracks</sub>
+      <img src="../../build/screenshots/ko/Multi-lang-audio-support-screenshot.webp" alt="다국어 오디오 트랙" /><br/>
+      <sub>다국어 오디오 트랙</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/ko/Part-of-video-screenshot.webp" alt="Range slider & chapter clips" /><br/>
-      <sub>Range slider & chapter clips</sub>
+      <img src="../../build/screenshots/ko/Part-of-video-screenshot.webp" alt="구간 슬라이더 및 챕터 클립" /><br/>
+      <sub>구간 슬라이더 및 챕터 클립</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="../../build/screenshots/ko/Per-item-playlist-profiles-screenshot.webp" alt="Per-item playlist profile overrides" /><br/>
-      <sub>Per-item playlist profile overrides</sub>
+      <img src="../../build/screenshots/ko/Per-item-playlist-profiles-screenshot.webp" alt="항목별 재생목록 프로필 재정의" /><br/>
+      <sub>항목별 재생목록 프로필 재정의</sub>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="../../build/screenshots/ko/Themes-screenshot.webp" alt="Dark & Light themes" /><br/>
-      <sub>Dark & Light themes</sub>
+      <img src="../../build/screenshots/ko/Themes-screenshot.webp" alt="다크 및 라이트 테마" /><br/>
+      <sub>다크 및 라이트 테마</sub>
     </td>
   </tr>
 </table>
 
 </details>
 
-## <a id="what-it-can-fetch"></a>What it can fetch
+## <a id="what-it-can-fetch"></a>다운로드 가능한 항목
 
-| 🎬 Picture and sound | 🎯 Choosing what to take | 📁 Where it goes |
+| 🎬 화질 및 음질 | 🎯 가져올 내용 선택 | 📁 저장 위치 |
 | :--- | :--- | :--- |
-| • Up to **8K (4320p) / 4K HDR10** at 60 fps or compact 480p–720p<br/>• **Best picture (AV1 · VP9)** or **Smart TV (MP4 · H.264)**<br/>• Skips YouTube **AI-upscaled** streams by default<br/>• Compatible stereo, **Surround / Dolby** audio & multi-language tracks<br/>• **Audio only** (kept as-is or MP3, M4A, Opus, WAV, FLAC) & subtitles only | • Single videos, Mixes, playlists, channels & live streams<br/>• Pick ranges (e.g., `1–10`), chapters, frame-exact trims or specific tracks<br/>• **Assign different profiles per playlist item**<br/>• **SponsorBlock** — mark as chapters or cut 7 segment categories<br/>• Embed chapters, metadata, cover art & `.m3u` playlists | • Global destination or per-profile folder overrides<br/>• Automatic profile & playlist subfolders with `.m3u` lists<br/>• **14 filename tokens** (`{title}`, `{uploader}`, `{id}`, `{date}`, `{resolution}`, `{playlist_index}`…)<br/>• Use `/` in templates to auto-sort into nested folders<br/>• Gentle request pacing & speed caps to prevent rate-limits |
+| • 최대 **8K(4320p) / 4K HDR10**(60fps) 또는 가벼운 480p–720p<br/>• **Best picture(AV1 · VP9)** 또는 **Smart TV(MP4 · H.264)**<br/>• 기본적으로 YouTube **AI 업스케일링** 스트림 건너뛰기<br/>• 호환 가능한 스테레오, **서라운드 / 돌비** 오디오 및 다국어 트랙<br/>• **오디오 전용**(원본 유지 또는 MP3, M4A, Opus, WAV, FLAC) 및 자막 전용 | • 단일 비디오, 믹스, 재생목록, 채널 및 라이브 스트림<br/>• 범위 선택(예: `1–10`), 챕터, 프레임 단위 정밀 자르기 또는 특정 트랙 선택<br/>• **재생목록 항목별로 다른 프로필 지정**<br/>• **SponsorBlock** — 챕터로 표시하거나 7개 세그먼트 카테고리 자르기<br/>• 챕터, 메타데이터, 커버 아트 및 `.m3u` 재생목록 포함 | • 전역 저장 위치 또는 프로필별 폴더 재정의<br/>• `.m3u` 목록과 함께 프로필 및 재생목록 하위 폴더 자동 생성<br/>• **14가지 파일 이름 토큰** (`{title}`, `{uploader}`, `{id}`, `{date}`, `{resolution}`, `{playlist_index}`…)<br/>• 템플릿에 `/`를 사용하여 중첩 폴더로 자동 분류<br/>• 속도 제한을 방지하기 위한 부드러운 요청 페이싱 및 속도 제한 |
 
-## <a id="sites"></a>Sites
+## <a id="sites"></a>사이트
 
-Creelbox downloads from **YouTube** and **2,000+ other video, audio, and broadcast sites** — including Vimeo, Twitch, SoundCloud, Bandcamp, Reddit, Dailymotion, and PeerTube. Powered by runtime-managed `yt-dlp` and `FFmpeg` engines that update automatically inside the app with zero command-line setup.
+Creelbox는 **YouTube** 및 Vimeo, Twitch, SoundCloud, Bandcamp, Reddit, Dailymotion, PeerTube를 포함한 **2,000개 이상의 비디오, 오디오 및 방송 사이트**에서 다운로드합니다. 앱 내에서 명령줄 설정 없이 자동으로 업데이트되는 런타임 관리형 `yt-dlp` 및 `FFmpeg` 엔진을 기반으로 작동합니다.
 
-## <a id="install"></a>📥 설치 및 최초 실행
+## <a id="install"></a>📥 설치
 
-**시스템 요구 사항:** Windows 10/11 · macOS 13+ (Intel 또는 Apple Silicon) · Linux (AppImage, Flatpak 또는 tar.gz).
+**시스템 요구 사항:** Windows 10/11(x64) · macOS 13+(Apple Silicon 및 Intel) · Linux(AppImage, Flatpak 또는 tar.gz) — Python, FFmpeg 또는 CLI 도구가 필요하지 않습니다.
 
-| 플랫폼 | 직접 다운로드 | Notes |
+| 플랫폼 | 다운로드 | 참고사항 |
 | :--- | :--- | :--- |
-| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Standard NSIS installer (`Setup.exe`) or zero-install Portable (`.exe`). |
-| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Drag to `Applications` (Apple Silicon & Intel), or install via Homebrew cask. |
-| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), Flatpak bundle, or portable `.tar.gz` archive. |
-| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**모든 릴리스 파일 →**](https://github.com/MFayizE/Creelbox/releases/latest) |
+| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | 표준 NSIS 설치 프로그램(`Setup.exe`) 또는 무설치 포터블(`.exe`). |
+| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | `Applications` 폴더로 드래그(Apple Silicon 및 Intel)하거나 Homebrew cask를 통해 설치. |
+| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage(`chmod +x`), Flatpak 번들 또는 포터블 `.tar.gz` 아카이브. |
+| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**최신 릴리스 받기**](https://github.com/MFayizE/Creelbox/releases/latest) |
 
 <details>
-<summary><strong>Homebrew & one-line shell installer commands</strong></summary>
+<summary><strong>Homebrew 및 한 줄 셸 설치 프로그램 명령어</strong></summary>
 
 <br/>
 
@@ -151,30 +151,30 @@ curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/insta
 curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
-빌드는 x86_64 전용입니다. `curl`이 없나요? `curl -fsSL`을 `wget -qO-`로 바꾸세요.
+설치 스크립트가 컴퓨터에 알맞은 빌드를 선택하여 PATH에 추가합니다.
 
 </details>
 
 <details>
-<summary><strong><a id="windows-first-launch"></a>Windows 최초 실행</strong></summary>
+<summary><strong><a id="windows-first-launch"></a>Windows: 최초 실행</strong></summary>
 
 <br/>
 
-처음 실행할 때 **"Windows의 PC 보호"** 또는 **"알 수 없는 게시자"**가 표시될 수 있습니다. `Creelbox-win-x64-Setup.exe`와 `Creelbox-win-x64-Portable.exe` 모두 해당합니다. Creelbox는 무료 오픈 소스지만 Windows 빌드는 유료 인증서로 코드 서명되지 않았기 때문에 SmartScreen이 표시합니다. 이것만으로 Creelbox가 안전하지 않다는 뜻은 **아닙니다**. 계속하려면:
+Creelbox는 아직 코드 서명되지 않았으므로 처음 실행 시 Windows SmartScreen 경고가 표시됩니다. **추가 정보**를 선택한 후 **실행**을 누르세요. 각 릴리스와 함께 제공되는 체크섬을 사용하여 실행 전에 파일을 확인할 수 있습니다.
 
 <div align="center">
-  <img src="../../build/win-smartscreen-more-info.png" width="46%" alt="추가 정보 링크가 강조된 Windows의 PC 보호 SmartScreen 대화 상자" />
-  <img src="../../build/win-smartscreen-run-anyway.png" width="46%" alt="추가 정보를 펼친 후 실행 버튼을 보여 주는 SmartScreen 대화 상자" />
+  <img src="../../build/win-smartscreen-more-info.png" width="46%" alt="추가 정보가 강조된 Windows SmartScreen" />
+  <img src="../../build/win-smartscreen-run-anyway.png" width="46%" alt="실행이 강조된 Windows SmartScreen" />
 </div>
 
 </details>
 
 <details>
-<summary><strong><a id="macos-first-launch"></a>macOS 최초 실행</strong></summary>
+<summary><strong><a id="macos-first-launch"></a>macOS: 최초 실행</strong></summary>
 
 <br/>
 
-The Homebrew cask handles this for you. If you downloaded the `.dmg` directly, macOS will say the app cannot be checked; open it from Finder with **Control-click → Open**, or clear the quarantine flag:
+Homebrew cask가 이 과정을 자동으로 처리합니다. `.dmg`를 직접 다운로드한 경우 macOS에서 앱을 확인할 수 없다고 표시됩니다. Finder에서 **Ctrl 키를 누른 채 클릭 → 열기**를 선택하거나 격리 플래그를 해제하세요.
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/Creelbox.app
@@ -183,11 +183,11 @@ xattr -dr com.apple.quarantine /Applications/Creelbox.app
 </details>
 
 <details>
-<summary><strong><a id="linux-first-launch"></a>Linux 최초 실행</strong></summary>
+<summary><strong><a id="linux-first-launch"></a>Linux: 최초 실행</strong></summary>
 
 <br/>
 
-The AppImage needs the executable bit (`chmod +x`). Flatpak and tar.gz builds run as they are. On Wayland, Creelbox uses the portal for file dialogs.
+AppImage는 실행 권한(`chmod +x`)이 필요합니다. Flatpak 및 tar.gz 빌드는 그대로 실행됩니다. Wayland 환경에서 Creelbox는 파일 대화 상자에 포털을 사용합니다.
 
 ```bash
 chmod +x Creelbox-linux-x64.AppImage
@@ -199,74 +199,74 @@ chmod +x Creelbox-linux-x64.AppImage
 ## <a id="privacy"></a>개인정보 보호
 
 > [!TIP]
-> **Local-first by design.** Creelbox has no user accounts, no ads, and no tracking. Your downloads, profiles, and Explore browser sessions stay strictly on your own machine.
+> **기본 설계부터 로컬 우선.** Creelbox에는 사용자 계정, 광고, 추적 기능이 없습니다. 다운로드, 프로필, 탐색 브라우저 세션은 사용자의 컴퓨터에만 엄격하게 유지됩니다.
 
-- **Nothing leaves without asking.** The only traffic Creelbox makes by default is to the sites you point it at, and to GitHub for its own updates and runtime `yt-dlp` / `FFmpeg` tools.
-- **Optional anonymous heartbeat (off by default):** If enabled under *Settings → Behaviour*, sends a daily ping with only app version, install channel, OS, language, country, and engine setup health — **never IDs, URLs, video titles, or filenames**.
-- **Sign-ins stay partitioned.** Sessions in Explore live in an isolated browser profile on disk; Creelbox never reads, copies, or uploads them.
-- **Your library is plain files.** Queue state and profiles sit in your user data folder; delete them and Creelbox forgets. *Save diagnostics* strips your OS username/path before bundling logs.
+- **묻지 않고 전송되는 데이터는 없습니다.** Creelbox가 기본적으로 발생하는 트래픽은 사용자가 지정한 사이트와 자체 업데이트 및 런타임 `yt-dlp` / `FFmpeg` 도구를 위한 GitHub 요청뿐입니다.
+- **선택적 익명 하트비트(기본적으로 꺼져 있음):** *설정 → 동작*에서 활성화하면 앱 버전, 설치 채널, OS, 언어, 국가 및 엔진 설정 상태만 포함된 일일 핑을 보냅니다. — **ID, URL, 동영상 제목 또는 파일 이름은 절대 전송되지 않습니다.**
+- **로그인은 분리되어 유지됩니다.** 탐색의 세션은 디스크의 격리된 브라우저 프로필에 저장되며, Creelbox는 이를 읽거나 복사하거나 업로드하지 않습니다.
+- **라이브러리는 일반 파일입니다.** 대기열 상태와 프로필은 사용자 데이터 폴더에 저장됩니다. 삭제하면 Creelbox는 모든 것을 잊습니다. *진단 저장* 기능은 로그를 번들로 묶기 전에 OS 사용자 이름/경로를 제거합니다.
 
 > [!WARNING]
-> **Account notice when using Cookies / Explore sign-in:** Sites like YouTube may flag — and sometimes restrict — accounts whose cookies are used by download tools. If you sign in inside Explore for private or age-restricted videos, use a secondary account when possible.
+> **쿠키 / 탐색 로그인 사용 시 계정 주의사항:** YouTube와 같은 사이트는 다운로드 도구에서 쿠키를 사용하는 계정을 감지하고 경우에 따라 제한할 수 있습니다. 비공개 또는 연령 제한 동영상을 위해 탐색 내에서 로그인하는 경우 가급적 보조 계정을 사용하세요.
 
 ## <a id="questions"></a>자주 묻는 질문
 
-<details><summary><strong>YouTube가 변경되어도 계속 작동하나요?</strong></summary>
+<details><summary><strong>"Best picture"(AV1 / VP9)가 QuickTime이나 구형 TV에서 재생되지 않는 이유는 무엇인가요?</strong></summary>
 
-<br/>yt-dlp는 시작할 때 자동 업데이트되고 YouTube 변경 시 Creelbox가 신속하게 수정 사항을 배포합니다. 다운로드에 로그인이 필요하면, 탐색에 로그인해 둔 경우 Creelbox가 그 로그인을 사용하며, 쿠키 설정에서는 파일이나 브라우저의 쿠키도 사용할 수 있습니다.
-
-</details>
-
-<details><summary><strong>Creelbox는 어떤 언어를 지원하나요?</strong></summary>
-
-<br/>설치 즉시 50개 언어를 사용할 수 있습니다: Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文. Creelbox는 처음 실행할 때 운영 체제 언어를 자동 감지하며 도구 모음의 언어 선택기에서 언제든 변경할 수 있습니다. 런타임 로캘 JSON은 src/shared/i18n/locales/에, 번역자용 PO 카탈로그는 i18n/locales/에 있습니다. 기여하려면 GitHub에서 PR을 열어 주세요.
+<br/>AV1과 VP9는 가장 작은 파일 크기로 가장 선명한 화질을 제공하며 VLC, mpv 및 최신 브라우저에서 깔끔하게 재생됩니다. 구형 TV, QuickTime 또는 동영상 편집기에서 호환성을 보장하려면 **Smart TV(MP4 · H.264)** 프로필을 선택하세요.
 
 </details>
 
-<details><summary><strong>어떤 동영상 화질을 다운로드할 수 있나요?</strong></summary>
+<details><summary><strong>오디오만 추출하거나 대형 재생목록의 속도 제한을 피할 수 있나요?</strong></summary>
 
-<br/>YouTube가 제공하는 모든 화질: 8K(4320p), 4K UHD(2160p), 1440p, 1080p, 720p, 480p, 360p 및 오디오 전용. 60 fps와 HDR 스트림을 그대로 보존하며, 단계별 다운로드에서는 해상도마다 AV1, VP9, H.264 중에서 고를 수 있습니다.
-
-</details>
-
-<details><summary><strong>정말 무료인가요?</strong></summary>
-
-<br/>예. GPLv3 라이선스이며 프리미엄 등급이나 기능 제한이 없습니다.
+<br/>네 — 오디오를 원본으로 추출하거나 커버 아트와 태그가 내장된 MP3, M4A, Opus, WAV 또는 FLAC로 변환할 수 있습니다. 대형 재생목록의 경우 *설정 → 네트워크*에서 **Gentle downloads**를 *Balanced* 또는 *Careful*로 설정하고 *Downloads at once*를 낮게(1–2) 유지하세요.
 
 </details>
 
-<details><summary><strong>오디오만 MP3로 추출할 수 있나요?</strong></summary>
+<details><summary><strong>다운로더 안에 브라우저가 있는 이유는 무엇인가요?</strong></summary>
 
-<br/>예. 형식 메뉴에서 *오디오 전용*을 선택하고 MP3, M4A/AAC, Opus 또는 WAV를 고르세요.
-
-</details>
-
-<details><summary><strong>YouTube 계정이 필요한 동영상은 어떻게 다운로드하나요?</strong></summary>
-
-<br/>탐색 탭에서 한 번 로그인하세요. 그러면 Creelbox가 계정으로 볼 수 있는 비공개 동영상, 연령 인증을 마친 계정의 연령 제한 동영상, 나중에 볼 동영상과 좋아요 표시한 동영상 목록까지 다운로드할 수 있습니다. 계정으로 해결할 수 있는 이유로 다운로드가 실패할 때만 이 로그인을 사용하며, 나머지는 이전과 같이 다운로드됩니다. 쿠키 설정에서 첫 번째로 표시되고 추천 표시가 붙은 **탐색 로그인** 옵션이 바로 이것이며, 탐색을 처음 열 때 Creelbox가 대신 선택합니다. yt-dlp 위키가 [로그인 상태의 자동화로 Google 계정이 표시될 수 있음](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies)을 안내하므로 보조 계정이 더 안전합니다.
+<br/>일부 동영상은 해당 권한이 있는 계정으로만 접근할 수 있고, 주소를 복사하는 것보다 동영상을 찾는 것이 더 쉽기 때문입니다. 탐색 내에서 로그인하면 쿠키 파일을 내보내지 않고도 내 비공개 동영상, 나중에 볼 동영상 및 좋아요 표시한 동영상 목록을 Creelbox가 가져올 수 있습니다.
 
 </details>
 
-<details><summary><strong>다른 것을 설치해야 하나요?</strong></summary>
+<details><summary><strong>yt-dlp나 FFmpeg를 직접 설치해야 하나요?</strong></summary>
 
-<br/>아니요. yt-dlp, ffmpeg, ffprobe는 처음 실행할 때 자동으로 다운로드되어 컴퓨터에 캐시됩니다. 그 뒤에는 추가 설정이 필요 없습니다.
-
-</details>
-
-<details><summary><strong>재생목록이나 채널 전체를 다운로드할 수 있나요?</strong></summary>
-
-<br/>둘 다 가능합니다. 재생목록 또는 채널 URL(예: `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`)을 붙여 넣고 검색할 항목 수를 선택한 뒤 전체 목록을 대기열에 넣거나 특정 동영상만 선택하세요. 날짜 범위 필터는 곧 추가됩니다.
+<br/>아니요. Creelbox는 첫 실행 시 둘 다 가져오며 yt-dlp는 자체적으로 최신 상태를 유지합니다. FFmpeg는 한 번 설치되며 업데이트 후에도 유지됩니다.
 
 </details>
 
-## <a id="when-something-goes-wrong"></a>When something goes wrong
+<details><summary><strong>보조 계정을 사용하는 것이 좋은가요?</strong></summary>
 
-1. **Inspect the row log:** On the *Downloads* screen, select the failed item and open the **Logs** tab in the right-hand inspector to see the exact engine message.
-2. **Save a diagnostics file:** Go to *Settings → Behaviour → Save diagnostics* to bundle versions and recent logs with your user folder path stripped.
-3. **Open an issue:** Attach that bundle on [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) so we can reproduce and fix it quickly.
+<br/>YouTube의 경우 그렇습니다. 한 계정에서 대량으로 다운로드하면 주의를 끌 수 있습니다. 이러한 이유로 Creelbox는 처음 사용할 때 보조 계정을 권장하며, 선택은 사용자에게 있습니다.
+
+</details>
+
+<details><summary><strong>사이트가 변경되면 작동이 중단되나요?</strong></summary>
+
+<br/>때에 따라 잠시 그럴 수 있습니다. yt-dlp가 적응하고 Creelbox가 자동으로 최신 상태로 유지하므로 대부분의 문제는 앱 업데이트 없이 스스로 해결됩니다.
+
+</details>
+
+<details><summary><strong>앱이 지원하는 언어는 몇 개입인가요?</strong></summary>
+
+<br/>인터페이스는 50개 언어로 번역되어 있으며 기본적으로 시스템 설정을 따릅니다.
+
+</details>
+
+<details><summary><strong>이 프로그램은 합법인가요?</strong></summary>
+
+<br/>권리가 있는 콘텐츠를 다운로드하는 것은 합법입니다. 권리가 없는 콘텐츠를 다운로드하는 것은 불법이며, 어떤 도구도 이를 바꾸지 못합니다. 아래의 약관을 참고하세요.
+
+</details>
+
+## <a id="when-something-goes-wrong"></a>문제가 발생했을 때
+
+1. **행 로그 검사:** *다운로드* 화면에서 실패한 항목을 선택하고 오른쪽 검사기의 **로그** 탭을 열어 정확한 엔진 메시지를 확인하세요.
+2. **진단 파일 저장:** *설정 → 동작 → 진단 저장*으로 이동하여 사용자 폴더 경로가 제거된 버전 및 최근 로그를 번들로 내보내세요.
+3. **문제 신고:** [GitHub Issues](https://github.com/MFayizE/Creelbox/issues)에 해당 번들을 첨부해 주시면 빠르게 재현하고 수정할 수 있습니다.
 
 <details>
-<summary><strong>Launch from terminal for verbose startup logs (<code>--enable-logging --v=1</code>)</strong></summary>
+<summary><strong>자세한 시작 로그를 보려면 터미널에서 실행 (<code>--enable-logging --v=1</code>)</strong></summary>
 
 <br/>
 
@@ -283,37 +283,37 @@ chmod +x Creelbox-linux-x64.AppImage
 ./Creelbox-linux-x64.AppImage --enable-logging --v=1
 ```
 
-Attach the generated file or terminal output to your issue report.
+생성된 파일이나 터미널 출력을 문제 신고에 첨부해 주세요.
 
 </details>
 
-## <a id="under-the-hood"></a>사용 기술
+## <a id="under-the-hood"></a>기술 스택
 
 <details>
-<summary><strong>기술 스택</strong></summary>
+<summary><strong>스택</strong></summary>
 
 - **Electron** — 크로스 플랫폼 데스크톱 셸
-- **React 19** + **TypeScript** — 사용자 인터페이스
+- **React 19** + **TypeScript** — UI
 - **Tailwind CSS v4** — 스타일링
 - **Zustand** — 상태 관리
-- **yt-dlp** + **ffmpeg** — 다운로드 및 mux 엔진(둘 다 실행 중 가져오며, yt-dlp는 최신 상태로 유지하고 ffmpeg/ffprobe는 한 번 설치해 업데이트 후에도 유지)
+- **yt-dlp** + **ffmpeg** — 다운로드 및 mux 엔진(런타임에 가져옴: yt-dlp는 최신 상태로 유지, ffmpeg/ffprobe는 한 번 설치되어 업데이트 후에도 유지)
 - **Vite** + **electron-vite** — 빌드 도구
-- **Vitest** + **Playwright** — 단위 및 엔드투엔드 테스트
+- **Vitest** + **Playwright** — 단위 및 E2E 테스트
 
 </details>
 
 <details>
-<summary><strong>소스에서 빌드</strong></summary>
+<summary><strong>필수 조건 및 플랫폼 설정 — 모든 플랫폼, Windows, macOS 및 Linux</strong></summary>
 
-### 필수 항목 — 모든 플랫폼
+### 모든 플랫폼
 
 | 도구 | 버전 | 설치 |
-| ---- | ---- | ---- |
+| --- | --- | --- |
 | Git | 무관 | [git-scm.com](https://git-scm.com) |
 | Node.js | 24.21.0 | `mise install` 또는 `.node-version` |
-| Bun | 1.4.2 | `mise install` 또는 `package.json`의 `packageManager` |
+| Bun | 1.4.2 | `mise install` 또는 `package.json` `packageManager` |
 
-권장: `mise`를 설치한 다음 checkout에서 `mise install`을 실행하세요. mise를 사용하지 않는다면 `bun run bootstrap` 전에 `.node-version`의 Node.js와 `package.json`의 Bun을 직접 활성화하세요.
+권장: `mise`를 설치한 다음 체크아웃 디렉토리에서 `mise install`을 실행하세요. mise가 없는 경우 `bun run bootstrap` 전에 `.node-version`에서 Node.js를, `package.json`에서 Bun을 수동으로 활성화하세요.
 
 ### Windows
 
@@ -321,7 +321,7 @@ Attach the generated file or terminal output to your issue report.
 powershell -c "irm bun.sh/install.ps1 | iex"
 ```
 
-네이티브 의존성을 다시 빌드하려면 Visual Studio Build Tools와 Python이 필요할 수 있습니다.
+네이티브 재빌드를 위해 Visual Studio Build Tools(C++를 사용한 데스크톱 개발) 및 Python이 필요할 수 있습니다.
 
 ### macOS
 
@@ -330,15 +330,10 @@ brew install mise
 xcode-select --install
 ```
 
-clone한 후 checkout에서 `mise trust && mise install`을 실행하세요. 셸에서 이미 `fnm`, `nvm` 또는 Homebrew Bun을 사용한다면 Creelbox가 Node.js 24.21.0과 Bun 1.4.2을 사용하도록 `~/.zshrc`에서 mise를 활성화하세요:
+클론 후 체크아웃 디렉토리에서 `mise trust && mise install`을 실행하세요. 셸에서 이미 `fnm`, `nvm` 또는 Homebrew Bun을 사용하는 경우 Creelbox가 Node.js 24.21.0과 Bun 1.4.2를 사용할 수 있도록 `~/.zshrc`에 mise를 활성화하세요:
 
 ```bash
-printf '
-# mise
-if command -v mise >/dev/null 2>&1; then
-  eval "$(mise activate zsh)"
-fi
-' >> ~/.zshrc
+printf '\n# mise\nif command -v mise >/dev/null 2>&1; then\n  eval "$(mise activate zsh)"\nfi\n' >> ~/.zshrc
 exec zsh
 ```
 
@@ -347,46 +342,46 @@ exec zsh
 ```bash
 curl -fsSL https://bun.sh/install | bash
 
-# 빌드 및 Electron 런타임 의존성
+# 빌드 + Electron 런타임 의존성
 sudo apt install -y build-essential python3 tar libgtk-3-0 libnss3 libasound2t64
 
-# E2E 테스트 전용(Electron에는 디스플레이가 필요함)
+# E2E 테스트 전용(Electron에 디스플레이 필요)
 sudo apt install -y xvfb
 ```
 
-### Clone 및 실행
+</details>
+
+### 클론 및 실행
 
 ```bash
 git clone https://github.com/MFayizE/Creelbox
 cd Creelbox
 mise trust
-mise install           # 권장; 고정된 도구 버전을 직접 활성화했다면 생략
+mise install
 bun run bootstrap
 bun run doctor
-bun run dev            # Vite renderer를 사용하는 Electron 앱
+bun run dev
 ```
 
-### 배포용 패키지 빌드
+### 빌드 및 패키지화
 
 ```bash
 bun run build        # 타입 검사 + 컴파일
-bun run dist         # 현재 운영 체제용 패키지
-bun run dist:win     # 지원되는 호스트에서 Windows 대상 패키지
+bun run dist         # 현재 OS용 패키지화
+bun run dist:win     # 지원되는 호스트에서 실행 시 Windows 대상 패키지화
 ```
 
-> `bun run bootstrap`은 의존성을 설치하고 Electron 앱 의존성을 다시 빌드하며 Electron을 확인합니다. 또한 개발용 내장 ffmpeg/ffprobe를 준비하고 Playwright Chromium을 설치합니다. 릴리스 빌드는 yt-dlp, ffmpeg, ffprobe를 실행 중 앱 데이터 폴더에서 관리하며, 어느 것도 설치 프로그램에 포함되지 않습니다.
+> `bun run bootstrap`은 의존성을 설치하고, Electron 네이티브 모듈을 재빌드하고, Electron을 확인하고, 개발용 내장 ffmpeg/ffprobe를 준비하고, Playwright Chromium을 설치합니다. 릴리스 빌드는 앱 데이터 폴더에서 런타임 시 yt-dlp, ffmpeg, ffprobe를 깔끔하게 가져오며, 설치 프로그램에 포함되지 않습니다.
 
-</details>
+## <a id="contributing"></a>기여하기
 
-## <a id="contributing"></a>Contributing
+버그 신고, 번역(50개 언어), UI 다듬기, 풀 리퀘스트를 환영합니다. conventional commits, 변경 로그 조각, 영어 전용 PR 규칙 및 필수 검사에 대해서는 [`CONTRIBUTING.md`](../../CONTRIBUTING.md)를 참조하고, 코드베이스 아키텍처에 대해서는 [`AGENTS.md`](../../AGENTS.md)를 참조하세요.
 
-Bug reports, translations (50 languages), UI polish, and pull requests are welcome. Read [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for conventional commits, changelog fragments, English-only PR rules, and required checks, and [`AGENTS.md`](../../AGENTS.md) for codebase architecture.
+## <a id="terms-of-use"></a><a id="licence"></a>이용 약관 및 라이선스
 
-## <a id="terms-of-use"></a><a id="licence"></a>이용 약관
+Creelbox는 개인용 범용 데스크톱 도구입니다. 다운로드하는 콘텐츠와 다운로드 권한 여부는 사이트 약관 및 거주 지역의 저작권법을 포함하여 전적으로 사용자의 책임입니다. 권리가 없는 저작물을 복사하거나 배포하는 데 사용하지 마세요. 개발자는 오용에 대해 어떠한 책임도 지지 않습니다.
 
-Creelbox는 개인적이고 비공개인 용도로만 사용하는 도구입니다. 다운로드가 YouTube [서비스 약관](https://www.youtube.com/t/terms)과 사용자의 관할권에 적용되는 저작권법을 준수하는지 확인할 책임은 전적으로 사용자에게 있습니다. 사용 권한이 없는 콘텐츠를 다운로드, 복제 또는 배포하는 데 Creelbox를 사용하지 마세요. 개발자는 오용에 책임지지 않습니다.
-
-Released under the [**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) — free, open source, and yours to keep. Creelbox began as a fork of a GPLv3 project by Antonio Orionus, whose copyright notices stay in `LICENSE` and `THIRD_PARTY_NOTICES.txt` as that licence requires; Creelbox is not that project, carries none of its branding, and is neither endorsed nor supported by its author. Bugs here belong in [this repository](https://github.com/MFayizE/Creelbox/issues).
+[**GNU General Public License v3.0 이상(GPLv3)**](../../LICENSE)에 따라 배포됩니다 — 무료 오픈 소스이며 자유롭게 사용할 수 있습니다. Creelbox는 Antonio Orionus의 GPLv3 프로젝트 포크로 시작되었으며, 해당 라이선스에 따라 저작권 고지는 `LICENSE` 및 `THIRD_PARTY_NOTICES.txt`에 유지됩니다. Creelbox는 해당 프로젝트가 아니며 브랜딩을 포함하지 않고, 원작자의 보증이나 지원을 받지 않습니다. 버그 신고는 [이 저장소](https://github.com/MFayizE/Creelbox/issues)에 남겨주세요.
 
 ---
 
@@ -398,7 +393,7 @@ Released under the [**GNU General Public License v3.0 or later (GPLv3)**](../../
   <img alt="Creelbox" src="../../brand/logo/monogram-primary.svg" width="38" height="25">
 </picture>
 
-GPLv3 라이선스 · <a href="https://github.com/MFayizE">@MFayizE</a>가 정성껏 제작 · <a href="#top">↑ Back to top</a>
+GPLv3 · 제작: <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ 맨 위로</a>
 
 <sub>최종 업데이트: 2026-12-14.</sub>
 
