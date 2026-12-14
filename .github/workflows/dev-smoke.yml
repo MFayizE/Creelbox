@@ -49,13 +49,11 @@ jobs:
     timeout-minutes: 45
     strategy:
       fail-fast: false
-      max-parallel: 3
+      max-parallel: 2
       matrix:
         include:
           - os: windows-latest
             label: windows
-          - os: macos-latest
-            label: macos-arm64
           - os: ubuntu-latest
             label: linux
 
@@ -121,9 +119,9 @@ jobs:
           retention-days: 7
 
   # The whole browser suite, not the smoke subset. Around forty minutes, so it
-  # runs on Linux alone rather than across the matrix: the smoke job is what
-  # covers the three platforms, and what this one adds is breadth, not another
-  # operating system.
+  # runs on Linux alone rather than across the matrix: the smoke job covers
+  # Linux and Windows (macOS Electron startup runs in startup-nightly.yml),
+  # and what this one adds is breadth, not another operating system.
   browser-sweep:
     name: Browser sweep (linux)
     needs: changes
