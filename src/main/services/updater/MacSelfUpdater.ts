@@ -25,7 +25,6 @@ const macUpdateFileSchema = z.object({url: z.string().min(1), sha512: z.string()
 export const macUpdateInfoSchema = z.object({version: z.string().min(1), files: z.array(macUpdateFileSchema).min(1)})
 
 export type MacUpdateFile = z.infer<typeof macUpdateFileSchema>
-export type MacUpdateInfo = z.infer<typeof macUpdateInfoSchema>
 
 /** Locates the enclosing `.app` bundle for a running executable path. */
 export function resolveMacAppBundlePath(execPath: string): string | null {
