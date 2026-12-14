@@ -1,1 +1,0 @@
-The Downloads screen now reads as its design sheet does: short button labels instead of the tooltip sentences that were showing as text, a sort control that was missing entirely, plain-case status pills with their counts, the progress bar taking the row's colour, and one status line that counts the queue the same way the pills do.

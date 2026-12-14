@@ -1,1 +1,0 @@
-**In-app updates across every desktop OS.** The update banner now shows live download progress, Settings and About include a manual Check for updates button alongside a compact status-bar indicator when a banner is dismissed, and macOS direct installs download and swap updated builds inside Applications without leaving the app.

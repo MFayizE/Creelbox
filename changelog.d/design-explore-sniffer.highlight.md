@@ -1,1 +1,0 @@
-**Take a whole page without right-clicking it.** The bar says how many playable streams the page holds, and opens a drawer beside it listing each one: tick the ones you want, pull a single row from its own button, or send the lot down with the active profile.

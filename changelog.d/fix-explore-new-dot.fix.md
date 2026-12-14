@@ -1,1 +1,0 @@
-The "New" dot on the Explore rail button was invisible: it named a colour (`--color-status-info`) that nothing defines, so it painted with nothing at all. It uses the info colour the rest of the app uses.

@@ -1,1 +1,0 @@
-The Whole video / Section switch wraps to a second line instead of running past the card's edge when its labels stop fitting side by side. Long locales hit this first — Burmese with the interface zoomed to 150%.

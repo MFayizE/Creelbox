@@ -1,1 +1,0 @@
-**Act on one download without ticking it.** Each row in Downloads now ends with the thing its state calls for — Retry on a failed one, the folder on a finished one, pause or resume on anything still going — beside copy and remove.

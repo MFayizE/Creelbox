@@ -1,1 +1,0 @@
-Creelbox starts faster. It used to read all fifty translations before showing you anything; now it reads the one you use, and English behind it. Nothing about switching language changes — the new language is in place by the time the interface redraws.

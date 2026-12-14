@@ -1,1 +1,0 @@
-**Redesigned Settings and Profiles Studio, plus URL Stream Deck refinements.** Settings now opens with searchable grouped sections, Profiles moves editing into a four-tab Studio sheet with a Pinned Dock and search/filter controls, and the URL Stream Deck adapts more cleanly across narrow windows and mobile viewports.

@@ -1,1 +1,0 @@
-The Downloads screen can now be told how fast each running download is going, and how long it has left. The rates travel on their own, apart from the queue, so they are never saved with it and a download that goes quiet stops showing a number instead of freezing on its last one. Nothing shows them on screen yet.

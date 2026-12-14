@@ -1,1 +1,0 @@
-**The queue's controls moved up.** Downloads now carries its count, pause, resume and a retry for everything that failed in the top bar beside the screen's name, where the other screens keep theirs, and the details panel can be put away from there too.

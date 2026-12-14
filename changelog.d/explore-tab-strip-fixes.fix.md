@@ -1,1 +1,0 @@
-A page with a long name no longer runs past its tab and over the tab beside it, and coming back to a tab that has not been used yet opens the shelf rather than leaving the previous page on screen under its name.

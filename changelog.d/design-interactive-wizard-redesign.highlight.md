@@ -1,1 +1,0 @@
-**A streamlined interactive download wizard with a Live Download Blueprint.** Single-video and batch downloads now move through a compact top stepper with unified SponsorBlock and Output options, a sticky Blueprint summary rail (or slide-over sheet on narrow windows), live playlist search and shortest-first sorting, and inline per-item profile assignment.

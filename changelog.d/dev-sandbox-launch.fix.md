@@ -1,1 +1,0 @@
-Windows dev runs keep Chromium's sandbox on. Electron takes an access violation during startup when the sandbox is off, so `bun run dev` built the app and then exited without ever showing a window. POSIX runs still drop it, and `--sandbox` / `--no-sandbox` override either way.

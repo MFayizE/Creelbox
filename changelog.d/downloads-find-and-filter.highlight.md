@@ -1,1 +1,0 @@
-**Find a download.** The Downloads screen gained a search box over titles, addresses, formats and folders, filters for what a row saves and where it came from, and five plain state pills — working, waiting, finished, broken — with a count on each, including a zero.

@@ -1,1 +1,0 @@
-**Explore browses on one bar.** Where you are and what you can do with it share a single line, the way a browser has it, so the page keeps the height the second row used to take. The page can now be silenced without pausing it, cinema focus hands the rail's width back to the video, and the shield says how many requests it stopped on the page you are reading.

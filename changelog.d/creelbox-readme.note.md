@@ -1,1 +1,0 @@
-The README is Creelbox's own: written around the four screens the app actually has, with fresh screenshots, and carrying none of the upstream project's branding beyond the attribution its licence requires.

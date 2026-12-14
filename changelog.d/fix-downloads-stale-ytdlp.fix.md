@@ -1,1 +1,0 @@
-Downloads work again. The bundled yt-dlp was six months old and YouTube had stopped serving it, so every download failed with a 403 while the preview still worked. The pinned build is current, and a refused media link now says so instead of blaming your connection.

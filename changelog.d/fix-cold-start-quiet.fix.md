@@ -1,1 +1,0 @@
-A first launch with no network no longer logs a warning when it cannot reach yt-dlp's releases: that is the expected answer for the fallback, and the index it stands behind has already reported itself unreachable.

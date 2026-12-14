@@ -1,1 +1,0 @@
-**Explore keeps several pages open.** A strip above the bar holds them, each named by the page it is on, with a close on every one but the last and a plus that opens a new one on the shelf. Leaving a page remembers where it was; coming back loads it again.

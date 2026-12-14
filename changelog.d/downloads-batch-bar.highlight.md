@@ -1,1 +1,0 @@
-**Tick what you want to act on.** Rows in Downloads now have a tick box, with one at the head of the table that gathers everything the filters leave, and the actions for a selection appear in a bar of their own as soon as something is ticked — named rather than left as greyed-out icons.

@@ -1,1 +1,0 @@
-**A link you copy is offered, not pasted over your work.** The URL screen shows it on a strip and waits for you to take it. Active and recent pulls stay on the screen you started them from, Batch Paste is a tab you can press rather than a reading of what you pasted, and Explore can start a copied link downloading by itself with whichever profile is active.

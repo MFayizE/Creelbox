@@ -1,1 +1,0 @@
-The row of controls that used to run along the bottom of the window is gone. Theme cycles from a button on the rail; interface size, language, About, Share and Feedback moved into Settings, under **Appearance and app**.
