@@ -31,14 +31,16 @@ export function QueueTransferPill(): ReactNode {
 	const {t} = useTranslation()
 	const limitRate = useAppStore(state => state.settings?.common.limitRate)
 	const setLimitRate = useAppStore(state => state.setLimitRate)
+	const hasTransferActivity = useAppStore(state => Object.keys(state.queueTransfers).length > 0 || state.queue.some(item => item.status === 'running'))
 	const [history, setHistory] = useState<number[]>(() => Array.from({length: POINTS}, () => 0))
 
 	useEffect(() => {
+		if (!hasTransferActivity && history.every(value => value === 0)) return undefined
 		const timer = window.setInterval(() => {
 			setHistory(previous => [...previous.slice(1), selectTotalTransferBps(useAppStore.getState())])
 		}, SAMPLE_MS)
 		return () => window.clearInterval(timer)
-	}, [])
+	}, [hasTransferActivity, history])
 
 	const current = history.at(-1) ?? 0
 	const capped = limitRate?.trim() ? limitRate : undefined

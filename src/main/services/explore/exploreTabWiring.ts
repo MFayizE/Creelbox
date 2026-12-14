@@ -38,10 +38,25 @@ export interface TabWiringCallbacks {
 	onContentsDestroyed: (tab: ExploreHostTab, view: WebContentsView) => void
 }
 
+const SUBFRAME_SAFE_PROTOCOLS = new Set(['http:', 'https:', 'about:', 'javascript:', 'blob:', 'data:'])
+
+function isAllowedSubframeUrl(raw: string): boolean {
+	try {
+		return SUBFRAME_SAFE_PROTOCOLS.has(new URL(raw).protocol)
+	} catch {
+		return false
+	}
+}
+
 function guardNavigation(tab: ExploreHostTab, details: NavigationEvent, via: 'navigation' | 'redirect'): void {
-	if (!details.isMainFrame) return
 	if (tab.proxyRefused) {
 		details.preventDefault()
+		return
+	}
+	if (!details.isMainFrame) {
+		if (isAllowedSubframeUrl(details.url)) return
+		details.preventDefault()
+		logger.info('explore view blocked a subframe navigation', {via})
 		return
 	}
 	const decision = decideNavigation(details.url)

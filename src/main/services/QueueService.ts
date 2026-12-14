@@ -60,6 +60,7 @@ import {commitPhaseStatus} from './download/queuePhaseStatus.js'
 import {QueueProgressCoalescer} from './download/QueueProgressCoalescer.js'
 import {QueueJobProgress} from './download/QueueJobProgress.js'
 import {QueueSiteHold, type QueueSiteGate, type QueueStartIdentitySource} from './download/QueueSiteHold.js'
+import {QueueItemIndex} from './download/QueueItemIndex.js'
 import {spawnQueueJob} from './download/queueJobSpawn.js'
 import {applyQueueSelectionAction} from './queueSelectionActionApply.js'
 
@@ -67,6 +68,7 @@ const logger = log.scope('queue')
 
 export class QueueService extends EventEmitter {
 	private items: QueueItem[] = []
+	private readonly itemIndex = new QueueItemIndex()
 	// Items currently mid-spawn (downloadService.start awaiting). recomputeSchedule
 	// counts these toward activeCount so a re-fire during the await window
 	// doesn't double-spawn the same item.
@@ -158,9 +160,11 @@ export class QueueService extends EventEmitter {
 		if (!result.ok) {
 			logger.error('Queue load failed — starting empty', {error: result.error.message})
 			this.items = []
+			this.itemIndex.rebuild(this.items)
 			return
 		}
 		this.items = result.data.items
+		this.itemIndex.rebuild(this.items)
 		// Direct assignment: bridge not attached yet — the renderer hydrates the flag from the boot snapshot.
 		this.scheduler.restore(result.data.schedulerPaused)
 		logger.info('Queue loaded', {count: this.items.length, schedulerPaused: this.scheduler.paused})
@@ -269,10 +273,7 @@ export class QueueService extends EventEmitter {
 		// returns; pausing it holds the row, and the spawn parks the job it started.
 		const active = this.activeItemIds()
 		logger.info('pauseAll', {activeCount: active.length, total: this.items.length, snapshot: this.statusSummary()})
-		const {done, failed} = await pauseEach(active, {pause: itemId => this.pause(itemId), statusOf: itemId => this.findItem(itemId)?.status})
-		// Ensure the flag itself reaches disk even if no items needed pausing
-		// (e.g. queue had only pending items).
-		this.persist()
+		const {done, failed} = await this.inBulk(() => pauseEach(active, {pause: itemId => this.pause(itemId), statusOf: itemId => this.findItem(itemId)?.status}))
 		logger.info('pauseAll done', {snapshot: this.statusSummary()})
 		return this.schedulerCommandResult(done, failed)
 	}
@@ -283,28 +284,25 @@ export class QueueService extends EventEmitter {
 	// recomputeSchedule do the spawning. Critical: must NOT call `resume(id)`
 	// per item — that path bypasses the cap (it's the explicit-user path) and
 	// would spawn every paused-active in parallel.
-	// eslint-disable-next-line @typescript-eslint/require-await -- async for IPC parity
 	async resumeAll(): Promise<QueueSchedulerCommandResult> {
 		this.scheduler.set(false)
 		const held = this.items.filter(i => i.status === QUEUE_STATUS.pausedHeld)
 		const pausedActive = this.items.filter(i => i.status === QUEUE_STATUS.pausedActive)
 		logger.info('resumeAll', {heldCount: held.length, pausedActiveCount: pausedActive.length, snapshot: this.statusSummary()})
-		for (const item of held) this.resumeHeld(item)
-		for (const item of pausedActive) {
-			// Patch (not transition) — keep lastJobId so the upcoming spawn resumes
-			// the parked job, and tempDir for a start after a restart, when no job is
-			// parked any more. retry-reset would wipe both. Going
-			// through `pending` instead of `running` is critical: it routes the
-			// spawn through recomputeSchedule, which enforces the cap. Calling
-			// `resume(id)` per item instead bypasses the cap and spawns all
-			// paused-active items in parallel — that was the "resume → 10 in
-			// parallel" bug.
-			this.commit({kind: 'patch', itemId: item.id, reason: 'resumeAll:queueResume', patcher: prev => ({...prev, status: QUEUE_STATUS.pending, progressDetail: null})})
-		}
-		// Final sweep — picks up the items that the per-item commits left on the
-		// table because the cap was already satisfied during their commit.
-		this.recomputeSchedule()
-		this.persist()
+		await this.inBulk(() => {
+			for (const item of held) this.resumeHeld(item)
+			for (const item of pausedActive) {
+				// Patch (not transition) — keep lastJobId so the upcoming spawn resumes
+				// the parked job, and tempDir for a start after a restart, when no job is
+				// parked any more. retry-reset would wipe both. Going
+				// through `pending` instead of `running` is critical: it routes the
+				// spawn through recomputeSchedule, which enforces the cap. Calling
+				// `resume(id)` per item instead bypasses the cap and spawns all
+				// paused-active items in parallel — that was the "resume → 10 in
+				// parallel" bug.
+				this.commit({kind: 'patch', itemId: item.id, reason: 'resumeAll:queueResume', patcher: prev => ({...prev, status: QUEUE_STATUS.pending, progressDetail: null})})
+			}
+		})
 		logger.info('resumeAll done', {snapshot: this.statusSummary()})
 		// Moving a row back to pending cannot fail, so nothing lands in `failed`.
 		const done = [...held, ...pausedActive].map(i => i.id)
@@ -610,13 +608,14 @@ export class QueueService extends EventEmitter {
 			case 'add': {
 				const atIdx = this.items.length
 				this.items.push(...mutation.items)
+				this.itemIndex.add(atIdx, mutation.items)
 				this.persist()
 				this.emit('added', {items: mutation.items, atIdx})
 				this.titleBackfill.enqueueForItems(mutation.items)
 				break
 			}
 			case 'event': {
-				const idx = this.items.findIndex(i => i.id === mutation.itemId)
+				const idx = this.itemIndex.indexOf(mutation.itemId)
 				if (idx < 0) return
 				const prev = this.items[idx]
 				const illegal = illegalTransition(prev, mutation.evt)
@@ -625,7 +624,7 @@ export class QueueService extends EventEmitter {
 					return
 				}
 				const next = transition(prev, mutation.evt)
-				this.items[idx] = next
+				this.itemIndex.replaceAt(this.items, idx, prev, next)
 				// A progress update never needs a disk write: persistence demotes a running
 				// item to pending with progress reset (prepareItemForPersistence), so the
 				// file would be identical — and electron-store rewrites the whole queue
@@ -648,18 +647,19 @@ export class QueueService extends EventEmitter {
 				break
 			}
 			case 'patch': {
-				const idx = this.items.findIndex(i => i.id === mutation.itemId)
+				const idx = this.itemIndex.indexOf(mutation.itemId)
 				if (idx < 0) return
-				const next = mutation.patcher(this.items[idx])
-				this.items[idx] = next
+				const prev = this.items[idx]
+				const next = mutation.patcher(prev)
+				this.itemIndex.replaceAt(this.items, idx, prev, next)
 				this.persist()
 				this.emitImmediate(next)
 				break
 			}
 			case 'remove': {
-				const idx = this.items.findIndex(i => i.id === mutation.itemId)
+				const idx = this.itemIndex.indexOf(mutation.itemId)
 				if (idx < 0) return
-				this.items.splice(idx, 1)
+				this.itemIndex.removeAt(this.items, idx)
 				this.persist()
 				this.progress.drop(mutation.itemId)
 				this.emit('removed', {itemId: mutation.itemId, reason: mutation.reason})
@@ -753,11 +753,11 @@ export class QueueService extends EventEmitter {
 	// helpers ----------------------------------------------------------------
 
 	private findItem(itemId: string): QueueItem | undefined {
-		return this.items.find(i => i.id === itemId)
+		return this.itemIndex.findById(this.items, itemId)
 	}
 
-	private findByJobId(jobId: string): QueueItem | undefined {
-		return this.items.find(i => i.lastJobId === jobId)
+	findByJobId(jobId: string): QueueItem | undefined {
+		return this.itemIndex.findByJobId(jobId)
 	}
 
 	private async inBulk<T>(run: () => T | Promise<T>): Promise<T> {

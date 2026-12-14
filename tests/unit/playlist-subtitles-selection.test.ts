@@ -70,8 +70,8 @@ describe('playlist subtitles selection', () => {
 		}
 
 		it('skips SponsorBlock and output for a subtitles batch', () => {
-			expect(visibleWizardSteps(buildWizardStepGraph(state()))).toEqual(['url', 'playlistItems', 'playlistPresets', 'folder', 'confirm'])
-			expect(visibleWizardSteps(buildWizardStepGraph(state({wizardMode: 'playlist'})))).toEqual(['url', 'playlistItems', 'playlistPresets', 'folder', 'confirm'])
+			expect(visibleWizardSteps(buildWizardStepGraph(state()))).toEqual(['url', 'playlistItems', 'playlistPresets', 'confirm'])
+			expect(visibleWizardSteps(buildWizardStepGraph(state({wizardMode: 'playlist'})))).toEqual(['url', 'playlistItems', 'playlistPresets', 'confirm'])
 		})
 	})
 })

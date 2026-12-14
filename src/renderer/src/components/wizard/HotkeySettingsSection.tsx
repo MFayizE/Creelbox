@@ -8,7 +8,7 @@ import {formatHotkeyChord} from '../../lib/hotkeyLabel.js'
 import {acceleratorKeyFromEvent} from '../../lib/acceleratorKey.js'
 import {hostPlatform} from '../../lib/platform.js'
 import {Button} from '../ui/button.js'
-import {Field, FieldContent, FieldDescription, FieldError, FieldGroup, FieldTitle} from '../ui/field.js'
+import {Field, FieldContent, FieldError, FieldGroup, FieldTitle} from '../ui/field.js'
 import {SettingSwitch} from '../shared/SettingSwitch.js'
 
 const STOP_KEYS = new Set(['Escape', 'Tab'])
@@ -73,15 +73,28 @@ export function HotkeySettingsSection(): ReactNode {
 		<FieldGroup className="gap-4">
 			<SettingSwitch id="profiles-settings-hotkey" label={t('wizard.url.hotkey.toggle')} description={t('wizard.url.hotkey.toggleDescriptionDetail')} checked={enabled} onCheckedChange={checked => void setHotkeyEnabled(checked)} testId="profiles-settings-hotkey-toggle" />
 
-			<Field className="gap-1.5">
-				<FieldContent className="gap-0.5">
+			<Field orientation="horizontal" className="flex-wrap items-center justify-between gap-3">
+				<FieldContent className="gap-1.5">
 					<FieldTitle id="profiles-settings-hotkey-chord">{t('wizard.url.hotkey.changeShortcut')}</FieldTitle>
-					<FieldDescription data-testid="profiles-settings-hotkey-chord-value">{formatHotkeyChord(accelerator).join(' + ')}</FieldDescription>
+					<div className="flex flex-wrap items-center gap-1.5" data-testid="profiles-settings-hotkey-chord-value">
+						{recording ? (
+							<span className="rounded-deck-chip bg-primary px-2.5 py-1 text-deck-meta font-bold text-primary-foreground">{t('wizard.url.hotkey.recording')}</span>
+						) : (
+							formatHotkeyChord(accelerator)
+								.map((part, position) => ({id: `${part}@${position}`, part, hasLeadingPlus: position > 0}))
+								.map(item => (
+									<span key={item.id} className="inline-flex items-center gap-1.5">
+										{item.hasLeadingPlus ? <span className="text-caption text-subtle-foreground">+</span> : null}
+										<kbd className="settings-kcap rounded-md px-2 py-0.5 font-mono text-xs font-bold">{item.part}</kbd>
+									</span>
+								))
+						)}
+					</div>
 				</FieldContent>
-				<div className="flex items-center gap-2" data-testid="profiles-settings-hotkey-recorder">
+				<div className="flex flex-wrap items-center gap-2" data-testid="profiles-settings-hotkey-recorder">
 					{recording ? (
 						<Button type="button" variant="outline" size="sm" ref={recordingButtonRef} onKeyDown={handleKeyDown} onBlur={() => stopRecording(false)} data-testid="profiles-settings-hotkey-recording">
-							{t('wizard.url.hotkey.recording')}
+							{t('common.cancel')}
 						</Button>
 					) : (
 						<Button
@@ -97,15 +110,19 @@ export function HotkeySettingsSection(): ReactNode {
 							{t('wizard.url.hotkey.changeShortcut')}
 						</Button>
 					)}
-					<Button type="button" variant="ghost" size="sm" disabled={accelerator === DEFAULTS.hotkeyAccelerator} onClick={() => void setHotkeyAccelerator(DEFAULTS.hotkeyAccelerator)} data-testid="profiles-settings-hotkey-reset">
+					<Button type="button" variant="outline" size="sm" disabled={accelerator === DEFAULTS.hotkeyAccelerator} onClick={() => void setHotkeyAccelerator(DEFAULTS.hotkeyAccelerator)} data-testid="profiles-settings-hotkey-reset">
 						<RotateCcw data-icon="inline-start" aria-hidden />
 						{t('wizard.url.hotkey.reset')}
 					</Button>
-					<Button type="button" variant="ghost" size="sm" disabled={hotkeyRegistration !== 'registered'} onClick={() => void window.appApi.hotkey.testPress()} data-testid="profiles-settings-hotkey-test">
+					<Button type="button" variant={hotkeyRegistration === 'registered' ? 'glow' : 'outline'} size="sm" disabled={hotkeyRegistration !== 'registered'} onClick={() => void window.appApi.hotkey.testPress()} data-testid="profiles-settings-hotkey-test">
 						{t('wizard.url.hotkey.test')}
 					</Button>
 				</div>
-				{hotkeyRegistration === 'conflict' ? <FieldError data-testid="profiles-settings-hotkey-conflict">{t('wizard.url.hotkey.conflict')}</FieldError> : null}
+				{hotkeyRegistration === 'conflict' ? (
+					<FieldError className="basis-full" data-testid="profiles-settings-hotkey-conflict">
+						{t('wizard.url.hotkey.conflict')}
+					</FieldError>
+				) : null}
 			</Field>
 		</FieldGroup>
 	)

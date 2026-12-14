@@ -1,4 +1,5 @@
 import {useCallback, useEffect, useRef, useState, useSyncExternalStore} from 'react'
+import {useShallow} from 'zustand/react/shallow'
 import {selectCompactChrome} from '../../store/uiSlice.js'
 import {useAppStore} from '../../store/useAppStore.js'
 import {needsAttention} from '../queue/queueAttention.js'
@@ -56,10 +57,7 @@ export function useProfilesTabRoute(): {activeTab: ProfilesTab; exploreEnabled: 
 }
 
 export function useQueueTabSummary(): {queueCount: number; attentionCount: number; queueIsActive: boolean} {
-	const queueCount = useAppStore(state => state.queue.length)
-	const attentionCount = useAppStore(state => state.queue.filter(needsAttention).length)
-	const queueIsActive = useAppStore(state => state.queue.some(item => item.status === 'running' || item.lastStatus?.key === 'movingFiles'))
-	return {queueCount, attentionCount, queueIsActive}
+	return useAppStore(useShallow(state => ({queueCount: state.queue.length, attentionCount: state.queue.filter(needsAttention).length, queueIsActive: state.queue.some(item => item.status === 'running' || item.lastStatus?.key === 'movingFiles')})))
 }
 
 function hasSeenQueueTabTip(): boolean {

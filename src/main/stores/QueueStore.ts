@@ -180,8 +180,7 @@ export class QueueStore {
 			throw new Error(`QueueStore.save: invalid queue payload — ${result.error.issues[0]?.message ?? 'schema mismatch'}`)
 		}
 
-		this.store.set('items', result.data)
-		this.store.set('schedulerPaused', schedulerPaused)
+		this.store.set({items: result.data, schedulerPaused})
 		await Promise.resolve()
 	}
 

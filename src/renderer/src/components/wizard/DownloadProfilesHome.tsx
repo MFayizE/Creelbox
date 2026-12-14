@@ -1,4 +1,7 @@
 import {useState, type ReactNode} from 'react'
+import {Suspense} from 'react'
+import {resolveHomeTabComponents} from './homeTabsLazy.js'
+import {IncompleteCookiesConfigDialog} from './IncompleteCookiesConfigDialog.js'
 import {useAppStore} from '../../store/useAppStore.js'
 import {useTranslation} from 'react-i18next'
 import {Plus} from 'lucide-react'
@@ -8,14 +11,9 @@ import {cn} from '@renderer/lib/utils.js'
 import {useDownloadHomeView, type DownloadHomeView} from '../../store/downloadHomeView.js'
 import {Button} from '../ui/button.js'
 import {Tabs, TabsContent} from '../ui/tabs.js'
-import {DownloadProfilesSettingsTab, SettingsTopActions} from './DownloadProfilesSettingsTab.js'
-import {ProfilesManageTab} from './DownloadProfilesManageTab.js'
-import {IncompleteCookiesConfigDialog} from './IncompleteCookiesConfigDialog.js'
 import {UrlStreamDeck} from './UrlStreamDeck.js'
-import {QueueManagerTab} from '../queue/QueueManagerTab.js'
 import {QueueTopActions} from '../queue/QueueTopActions.js'
 import {QueueTransferPill} from '../queue/QueueTransferPill.js'
-import {ExploreTab} from '../explore/ExploreTab.js'
 import {ExploreTabStrip} from '../explore/ExploreTabStrip.js'
 import {resolveExploreTabsState, sendExploreTabCommand} from '../explore/exploreTabs.js'
 import {isProfilesTab, selectProfilesTab, useProfilesTabRoute, useQueueTabSummary, type ProfilesTab} from './homeTabRoute.js'
@@ -32,7 +30,7 @@ const HOME_TAB_TITLE = {download: 'wizard.steps.url', explore: 'explore.tabLabel
 // How wide each tab may grow. The URL tab is a short form, so it keeps the
 // wizard's reading width; the Downloads table gains a column of text with every
 // extra rem; Explore is a browser and takes the whole window.
-const TAB_MAX_WIDTH: Record<ProfilesTab, string> = {download: 'max-w-none', explore: 'max-w-none', queue: 'max-w-none', profiles: 'max-w-[92rem]', settings: 'max-w-[92rem]'}
+const TAB_MAX_WIDTH: Record<ProfilesTab, string> = {download: 'max-w-none', explore: 'max-w-none', queue: 'max-w-none', profiles: 'max-w-[92rem]', settings: 'max-w-none'}
 
 // Explore's browser, the Downloads table and Settings fill the remaining
 // height; the other tabs size to their content.
@@ -59,13 +57,12 @@ export function DownloadProfilesHome(): ReactNode {
 	useCopiedLinkIntake({bulkOpen: false, downloadTabActive: activeTab === 'download', setWizardUrl, onOffer: setOfferedLink})
 	const editor = useProfileEditor({initialBrowserMockScenario, profilesPrefs, removeDownloadProfile})
 	const {openEditor} = editor
-	// Settings' search lives up here because the box it types into is in the top
-	// bar, which belongs to the shell, while what it filters is in the tab.
-	const [settingsQuery, setSettingsQuery] = useState('')
 	const manageProfiles = (): void => selectProfilesTab('profiles')
 	const activateProfile = (profile: DownloadProfile): void => {
 		void setActiveDownloadProfile(downloadProfileRefFor(profile, profilesPrefs))
 	}
+
+	const {ActiveExploreTab, ActiveQueueManagerTab, ActiveProfilesManageTab, ActiveSettingsTab} = resolveHomeTabComponents()
 
 	function handleTabChange(value: unknown): void {
 		if (!isProfilesTab(value)) return
@@ -84,9 +81,7 @@ export function DownloadProfilesHome(): ReactNode {
 					) : undefined
 				}
 				actions={
-					activeTab === 'settings' ? (
-						<SettingsTopActions query={settingsQuery} onQueryChange={setSettingsQuery} />
-					) : activeTab === 'queue' ? (
+					activeTab === 'queue' ? (
 						<QueueTopActions />
 					) : activeTab === 'profiles' ? (
 						<span className="flex items-center gap-2">
@@ -112,7 +107,12 @@ export function DownloadProfilesHome(): ReactNode {
 				<Tabs orientation="vertical" value={activeTab} onValueChange={handleTabChange} className="flex min-h-0 w-full flex-1 gap-0">
 					<div
 						data-testid="home-content"
-						className={cn('mx-auto flex min-h-0 w-full min-w-0 flex-col gap-4', TAB_MAX_WIDTH[activeTab], FILLS_HEIGHT.has(activeTab) && 'flex-1', activeTab === 'download' || activeTab === 'queue' || activeTab === 'explore' ? 'px-0 pb-0' : cn('px-2.5 sm:px-6', compact ? 'pb-2' : 'pb-2 sm:pb-5'))}
+						className={cn(
+							'mx-auto flex min-h-0 w-full min-w-0 flex-col gap-4',
+							TAB_MAX_WIDTH[activeTab],
+							FILLS_HEIGHT.has(activeTab) && 'flex-1',
+							activeTab === 'download' || activeTab === 'queue' || activeTab === 'explore' || activeTab === 'settings' ? 'px-0 pb-0' : cn('px-2.5 sm:px-6', compact ? 'pb-2' : 'pb-2 sm:pb-5')
+						)}
 					>
 						<TabsContent value="download" className="flex min-h-0 flex-1 flex-col">
 							<DownloadTabPanel view={view} onEditProfile={openEditor} onManageProfiles={manageProfiles} offeredLink={offeredLink} onOfferedLink={setOfferedLink} onOpenQueue={() => selectProfilesTab('queue')} />
@@ -120,31 +120,39 @@ export function DownloadProfilesHome(): ReactNode {
 
 						{exploreEnabled ? (
 							<TabsContent value="explore" className="flex min-h-0 flex-col">
-								<ExploreTab onEditProfile={openEditor} onNewProfile={() => openEditor(null)} onManageProfiles={manageProfiles} />
+								<Suspense fallback={null}>
+									<ActiveExploreTab onEditProfile={openEditor} onNewProfile={() => openEditor(null)} onManageProfiles={manageProfiles} />
+								</Suspense>
 							</TabsContent>
 						) : null}
 
 						<TabsContent value="queue" className="flex min-h-0 flex-col">
-							<QueueManagerTab />
+							<Suspense fallback={null}>
+								<ActiveQueueManagerTab />
+							</Suspense>
 						</TabsContent>
 
 						<TabsContent value="profiles">
-							<ProfilesManageTab
-								onReorderPinned={pins.reorder}
-								onPreviewUrl={() => selectProfilesTab('download')}
-								activeProfile={activeProfile}
-								onEdit={openEditor}
-								onMove={(id, targetId) => void moveDownloadProfile(id, targetId)}
-								onPick={activateProfile}
-								onRemove={profile => void removeDownloadProfile(profile.id)}
-								onToggleEnabled={(id, enabled) => void setDownloadProfileEnabled(id, enabled)}
-								onTogglePinned={pins.toggle}
-								profiles={profiles}
-								profilesPrefs={profilesPrefs}
-							/>
+							<Suspense fallback={null}>
+								<ActiveProfilesManageTab
+									onReorderPinned={pins.reorder}
+									onPreviewUrl={() => selectProfilesTab('download')}
+									activeProfile={activeProfile}
+									onEdit={openEditor}
+									onMove={(id, targetId) => void moveDownloadProfile(id, targetId)}
+									onPick={activateProfile}
+									onRemove={profile => void removeDownloadProfile(profile.id)}
+									onToggleEnabled={(id, enabled) => void setDownloadProfileEnabled(id, enabled)}
+									onTogglePinned={pins.toggle}
+									profiles={profiles}
+									profilesPrefs={profilesPrefs}
+								/>
+							</Suspense>
 						</TabsContent>
 						<TabsContent value="settings" className="flex min-h-0 flex-col">
-							<DownloadProfilesSettingsTab query={settingsQuery} onQueryChange={setSettingsQuery} />
+							<Suspense fallback={null}>
+								<ActiveSettingsTab />
+							</Suspense>
 						</TabsContent>
 					</div>
 				</Tabs>

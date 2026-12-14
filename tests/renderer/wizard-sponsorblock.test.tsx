@@ -220,21 +220,21 @@ describe('SponsorBlock wizard slice — queue serialization', () => {
 	})
 })
 
-describe('SponsorBlock — StepSponsorBlock UI', () => {
+describe('SponsorBlock — StepSponsorBlockOutput UI', () => {
 	// Dynamically import to avoid top-level render issues
-	let StepSponsorBlock: React.FC
+	let StepSponsorBlockOutput: React.FC
 
 	beforeEach(async () => {
-		const mod = await import('@renderer/components/wizard/StepSponsorBlock.js')
-		StepSponsorBlock = mod.StepSponsorBlock
+		const mod = await import('@renderer/components/wizard/StepSponsorBlockOutput.js')
+		StepSponsorBlockOutput = mod.StepSponsorBlockOutput
 	})
 
 	it('renders mode options: off, mark, remove', async () => {
 		window.appApi = buildMockApi() as never
 		await useAppStore.getState().initialize()
-		useAppStore.setState({wizardStep: 'sponsorblock'})
+		useAppStore.setState({wizardStep: 'options', wizardExtractor: 'youtube'})
 
-		render(<StepSponsorBlock />)
+		render(<StepSponsorBlockOutput />)
 		// The component should render mode radio options
 		expect(screen.getByTestId('step-sponsorblock')).toBeTruthy()
 	})
@@ -242,27 +242,27 @@ describe('SponsorBlock — StepSponsorBlock UI', () => {
 	it('shows category checkboxes when mode is mark', async () => {
 		window.appApi = buildMockApi() as never
 		await useAppStore.getState().initialize()
-		useAppStore.setState({wizardStep: 'sponsorblock', wizardSponsorBlockMode: 'mark'})
+		useAppStore.setState({wizardStep: 'options', wizardExtractor: 'youtube', wizardSponsorBlockMode: 'mark'})
 
-		render(<StepSponsorBlock />)
+		render(<StepSponsorBlockOutput />)
 		expect(screen.getByTestId('sb-categories')).toBeTruthy()
 	})
 
 	it('hides category checkboxes when mode is off', async () => {
 		window.appApi = buildMockApi() as never
 		await useAppStore.getState().initialize()
-		useAppStore.setState({wizardStep: 'sponsorblock', wizardSponsorBlockMode: 'off'})
+		useAppStore.setState({wizardStep: 'options', wizardExtractor: 'youtube', wizardSponsorBlockMode: 'off'})
 
-		render(<StepSponsorBlock />)
+		render(<StepSponsorBlockOutput />)
 		expect(screen.queryByTestId('sb-categories')).toBeNull()
 	})
 
 	it('clicking a category toggle calls toggleSponsorBlockCategory', async () => {
 		window.appApi = buildMockApi() as never
 		await useAppStore.getState().initialize()
-		useAppStore.setState({wizardStep: 'sponsorblock', wizardSponsorBlockMode: 'mark', wizardSponsorBlockCategories: ['sponsor']})
+		useAppStore.setState({wizardStep: 'options', wizardExtractor: 'youtube', wizardSponsorBlockMode: 'mark', wizardSponsorBlockCategories: ['sponsor']})
 
-		render(<StepSponsorBlock />)
+		render(<StepSponsorBlockOutput />)
 		expect(useAppStore.getState().wizardSponsorBlockCategories).not.toContain('intro')
 
 		fireEvent.click(screen.getByTestId('sb-cat-intro'))

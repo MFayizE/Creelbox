@@ -200,7 +200,9 @@ test('Electron Interactive Download saves as the file type chosen on the Format 
 		await expect(page.locator('[data-testid="saves-as-trigger"]')).toContainText('MKV')
 
 		await page.locator('[data-testid="btn-format-continue"]').click()
-		await expect(page.locator('[data-testid="step-review"]')).toBeVisible()
+		await expect(page.locator('[data-testid="step-options"]')).toBeVisible()
+		await page.locator('[data-testid="btn-skip-to-confirm"]').click()
+		await expect(page.locator('[data-testid="step-confirm"]')).toBeVisible()
 		await page.locator('[data-testid="btn-download"]').click()
 		await queue.expectStatus('Fixture Video 8', 'done', 120_000)
 
@@ -223,9 +225,7 @@ test('Electron Review edits apply to one download and can be saved as a profile'
 
 	await withFixtureProductApp({userDataPrefix: 'creelbox-fixture-review-save-user-', outputPrefix: 'creelbox-fixture-review-save-out-'}, async ({page, userDataDir, queue, files}) => {
 		await prepareSingleReview(page, videoId)
-		await page.locator('[data-testid="review-row-fileName-toggle"]').click()
 		await page.locator('[data-testid="review-filename-input"]').fill('{title} edited')
-		await page.locator('[data-testid="review-row-fileName-toggle"]').click()
 		await expect(page.locator('[data-testid="review-changed-bar"]')).toContainText('file name')
 
 		await page.locator('[data-testid="review-save-as-profile"]').click()
@@ -383,8 +383,8 @@ test('Electron true playlist URL queues entries and writes an ordered M3U', asyn
 
 	await withFixtureProductApp({userDataPrefix: 'creelbox-fixture-playlist-user-', outputPrefix: 'creelbox-fixture-playlist-out-'}, async ({page, outputDir, urls, files}) => {
 		await preparePlaylistConfirm(page, urls.playlist())
-		await expect(page.locator('[data-testid="confirm-playlist"]')).toContainText('Fixture Playlist')
-		await expect(page.locator('[data-testid="confirm-items"]')).toContainText(String(FIXTURE_PLAYLIST_VIDEO_IDS.length))
+		await expect(page.locator('[data-testid="wizard-summary"]')).toContainText('Fixture Playlist')
+		await expect(page.locator('[data-testid="confirm-launch-banner"]')).toContainText(String(FIXTURE_PLAYLIST_VIDEO_IDS.length))
 		await page.locator('[data-testid="btn-add-to-queue"]').click()
 
 		await openQueueTab(page)
@@ -416,9 +416,9 @@ test('Electron bulk list expands a pasted playlist URL instead of queueing it wh
 
 		await clickContinue(page)
 		await expect(page.locator('[data-testid="step-playlist-presets"]')).toBeVisible()
-		await page.getByRole('button', {name: /skip to confirm/i}).click()
+		await page.getByTestId('btn-skip-to-confirm').click()
 		await expect(page.locator('[data-testid="step-confirm"]')).toBeVisible()
-		await expect(page.locator('[data-testid="confirm-items"]')).toContainText(String(FIXTURE_PLAYLIST_VIDEO_IDS.length))
+		await expect(page.locator('[data-testid="confirm-launch-banner"]')).toContainText(String(FIXTURE_PLAYLIST_VIDEO_IDS.length))
 		await page.locator('[data-testid="btn-add-to-queue"]').click()
 
 		await openQueueTab(page)
@@ -497,9 +497,9 @@ test('Electron bulk metadata concurrency and back/next navigation reach complete
 		const probeEndsBeforeQueue = fixtureServer.telemetry().requests.filter(request => request.kind === 'probe-end').length
 		expect(probeEndsBeforeQueue).toBeLessThan(FIXTURE_VIDEO_IDS.length)
 
-		await page.getByRole('button', {name: /skip to confirm/i}).click()
+		await page.getByTestId('btn-skip-to-confirm').click()
 		await expect(page.locator('[data-testid="step-confirm"]')).toBeVisible()
-		await expect(page.locator('[data-testid="confirm-items"]')).toContainText('10')
+		await expect(page.locator('[data-testid="confirm-launch-banner"]')).toContainText('10')
 		await page.locator('[data-testid="btn-add-to-queue"]').click()
 
 		await openQueueTab(page)
@@ -532,12 +532,7 @@ test('Electron bulk list downloads subtitles only when the Subtitles type is cho
 		await expect(page.locator('[data-testid="playlist-subtitle-languages"]')).toContainText('English')
 		await clickContinue(page)
 
-		// No SponsorBlock or output step for a subtitles batch — straight to the folder.
-		await expect(page.locator('[data-testid="step-folder"]')).toBeVisible()
-		await page
-			.getByTestId('step-folder')
-			.getByRole('button', {name: /continue/i})
-			.click()
+		// No SponsorBlock or output step for a subtitles batch — straight to Save & Queue.
 		await expect(page.locator('[data-testid="step-confirm"]')).toBeVisible()
 		await expect(page.locator('[data-testid="step-confirm"]')).toContainText('Subtitles only')
 		await page.locator('[data-testid="btn-add-to-queue"]').click()
@@ -579,11 +574,6 @@ for (const {source, button, expectedText, expectedTrack, unexpectedTrack} of [
 			await page.getByRole('button', {name: button}).click()
 			await clickContinue(page)
 
-			await expect(page.locator('[data-testid="step-folder"]')).toBeVisible()
-			await page
-				.getByTestId('step-folder')
-				.getByRole('button', {name: /continue/i})
-				.click()
 			await expect(page.locator('[data-testid="step-confirm"]')).toBeVisible()
 			await page.locator('[data-testid="btn-add-to-queue"]').click()
 

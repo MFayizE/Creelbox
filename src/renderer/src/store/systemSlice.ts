@@ -3,6 +3,7 @@ import type {SettingsPatch} from '@shared/api.js'
 import {DEFAULTS} from '@shared/constants.js'
 import {DEFAULT_DOWNLOAD_PROFILES_PREFS, moveDownloadProfile as moveProfileInPrefs, normalizeDownloadProfilesPrefs, removeDownloadProfileFromPrefs, saveDownloadProfileToPrefs, setDownloadProfileEnabled as setProfileEnabledInPrefs} from '@shared/downloadProfiles.js'
 import {i18next, isRtl} from '@shared/i18n/index.js'
+import {loadKhmerFontIfNeeded} from '../khmerFont.js'
 import {systemLanguage} from '../systemLanguage.js'
 import type {GetState, SetState, SystemSlice} from './types.js'
 import {bindQueueProjection, projectQueueSnapshot} from './queueProjection.js'
@@ -335,6 +336,7 @@ export function createSystemSlice(set: SetState, get: GetState): SystemSlice {
 				if (nextLanguage !== i18next.language) {
 					void i18next.changeLanguage(nextLanguage)
 				}
+				void loadKhmerFontIfNeeded(nextLanguage)
 				document.documentElement.lang = nextLanguage
 				document.documentElement.dir = isRtl(nextLanguage) ? 'rtl' : 'ltr'
 				void window.appApi.app.setLanguage(nextLanguage)
@@ -540,6 +542,7 @@ export function createSystemSlice(set: SetState, get: GetState): SystemSlice {
 			set({language: lang})
 			document.documentElement.lang = lang
 			document.documentElement.dir = isRtl(lang) ? 'rtl' : 'ltr'
+			void loadKhmerFontIfNeeded(lang)
 			void i18next.changeLanguage(lang)
 			void applyCommonPatchAsync(get, set, 'language', {language: lang})
 			void window.appApi.app.setLanguage(lang)

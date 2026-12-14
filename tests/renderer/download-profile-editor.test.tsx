@@ -278,6 +278,7 @@ describe('DownloadProfileEditor', () => {
 
 		render(<DownloadProfileEditor initialProfile={profile} open onOpenChange={() => undefined} onSave={onSave} />)
 
+		fireEvent.click(await screen.findByTestId('profiles-editor-tab-subtitles'))
 		expect(await screen.findByTestId('profiles-editor-subtitle-languages')).toHaveTextContent('English')
 		// Base UI only opens the list for input events that carry an `inputType`
 		// (it ignores autofill), which jsdom's change events lack.
@@ -298,8 +299,10 @@ describe('DownloadProfileEditor', () => {
 
 		render(<DownloadProfileEditor initialProfile={profile} open onOpenChange={() => undefined} onSave={onSave} />)
 
+		fireEvent.click(await screen.findByTestId('profiles-editor-tab-subtitles'))
 		fireEvent.click(await screen.findByRole('button', {name: 'Remove English'}))
 		expect(await screen.findByText('Choose at least one language, or turn subtitle downloads off.')).toBeInTheDocument()
+		expect(screen.getByTestId('profiles-editor-tab-subtitles')).toHaveAttribute('data-invalid', 'true')
 		expect(screen.getByRole('button', {name: 'Save profile'})).toBeDisabled()
 
 		fireEvent.input(screen.getByLabelText('Languages'), {target: {value: 'uk'}, inputType: 'insertText'})
@@ -318,6 +321,7 @@ describe('DownloadProfileEditor', () => {
 		const onSave = vi.fn<(saved: DownloadProfile) => void>()
 		const {unmount} = render(<DownloadProfileEditor initialProfile={balanced} open onOpenChange={() => undefined} onSave={onSave} />)
 
+		fireEvent.click(await screen.findByTestId('profiles-editor-tab-subtitles'))
 		const toggle = await screen.findByRole('switch', {name: 'Subtitle downloads'})
 		expect(toggle).toHaveAttribute('aria-checked', 'false')
 		fireEvent.click(toggle)
@@ -330,6 +334,7 @@ describe('DownloadProfileEditor', () => {
 		const subtitlesOnly = BUILTIN_DOWNLOAD_PROFILES.find(item => item.id === 'subtitles-only')
 		expect(subtitlesOnly).toBeDefined()
 		render(<DownloadProfileEditor initialProfile={subtitlesOnly} open onOpenChange={() => undefined} />)
+		fireEvent.click(await screen.findByTestId('profiles-editor-tab-subtitles'))
 		const locked = await screen.findByRole('switch', {name: 'Subtitle downloads'})
 		expect(locked).toHaveAttribute('aria-checked', 'true')
 		expect(locked).toHaveAttribute('aria-disabled', 'true')
@@ -343,6 +348,7 @@ describe('DownloadProfileEditor', () => {
 		const embedding: DownloadProfile = {...balanced!, subtitles: {enabled: true, languages: ['en'], source: 'manual-first', mode: 'embed', format: 'ass'}}
 		render(<DownloadProfileEditor initialProfile={embedding} open onOpenChange={() => undefined} />)
 
+		fireEvent.click(await screen.findByTestId('profiles-editor-tab-subtitles'))
 		const delivery = await screen.findByRole('group', {name: 'Delivery'})
 		expect(within(delivery).getByRole('button', {name: 'Embed into video'})).toHaveAttribute('aria-pressed', 'true')
 		expect(
@@ -353,7 +359,9 @@ describe('DownloadProfileEditor', () => {
 		expect(screen.getByText('Embed mode saves output as .mkv so subtitle tracks embed reliably.')).toBeInTheDocument()
 		expect(screen.queryByRole('group', {name: 'Format'})).not.toBeInTheDocument()
 
-		fireEvent.click(screen.getByText('Subtitles only'))
+		fireEvent.click(screen.getByTestId('profiles-editor-tab-basics'))
+		fireEvent.click(await screen.findByText('Subtitles only'))
+		fireEvent.click(screen.getByTestId('profiles-editor-tab-subtitles'))
 
 		const noVideo = await screen.findByRole('group', {name: 'Delivery'})
 		expect(within(noVideo).queryByRole('button', {name: 'Embed into video'})).not.toBeInTheDocument()
@@ -368,6 +376,7 @@ describe('DownloadProfileEditor', () => {
 		const profile: DownloadProfile = {...builtin!, subtitles: {...builtin!.subtitles, enabled: true, languages: ['en']}}
 		render(<DownloadProfileEditor initialProfile={profile} open onOpenChange={() => undefined} />)
 
+		fireEvent.click(await screen.findByTestId('profiles-editor-tab-subtitles'))
 		const delivery = await screen.findByRole('group', {name: 'Delivery'})
 		expect(
 			within(delivery)
@@ -406,10 +415,13 @@ describe('DownloadProfileEditor', () => {
 		// "Best" audio keeps the source's own file where it is already a common
 		// audio one (WAV, AIFF, WMA), which yt-dlp cannot embed into, so it offers no cover.
 		await screen.findByTestId('profiles-editor-audio-format')
+		fireEvent.click(screen.getByTestId('profiles-editor-tab-extras'))
 		expect(screen.queryByTestId('profiles-editor-embed-thumbnail')).not.toBeInTheDocument()
 
-		fireEvent.click(screen.getByTestId('profiles-editor-audio-format'))
+		fireEvent.click(screen.getByTestId('profiles-editor-tab-basics'))
+		fireEvent.click(await screen.findByTestId('profiles-editor-audio-format'))
 		fireEvent.click(await screen.findByTestId('profiles-editor-audio-format-option-mp3'))
+		fireEvent.click(screen.getByTestId('profiles-editor-tab-extras'))
 		fireEvent.click(await screen.findByTestId('profiles-editor-embed-thumbnail'))
 		fireEvent.click(screen.getByRole('button', {name: 'Save profile'}))
 
@@ -425,6 +437,7 @@ describe('DownloadProfileEditor', () => {
 
 		render(<DownloadProfileEditor initialProfile={profile} open onOpenChange={() => undefined} onSave={onSave} />)
 
+		fireEvent.click(await screen.findByTestId('profiles-editor-tab-extras'))
 		expect(await screen.findByText('Mark as chapters')).toBeInTheDocument()
 		expect(screen.queryByTestId('profiles-editor-sb-cat-outro')).not.toBeInTheDocument()
 		fireEvent.click(screen.getByText('Mark as chapters'))
@@ -443,6 +456,7 @@ describe('DownloadProfileEditor', () => {
 
 		render(<DownloadProfileEditor initialProfile={profile} open onOpenChange={() => undefined} onSave={onSave} />)
 
+		fireEvent.click(await screen.findByTestId('profiles-editor-tab-save'))
 		const input = await screen.findByTestId('profiles-editor-subfolder-name')
 		expect(input).toHaveValue('Smart TV MP4 Full HD 1080p')
 
@@ -462,6 +476,7 @@ describe('DownloadProfileEditor', () => {
 
 		render(<DownloadProfileEditor initialProfile={profile} open onOpenChange={() => undefined} onSave={onSave} globalDestination="/home/user/Downloads" commonPaths={LINUX_COMMON_PATHS} onChangeGlobalDestination={onChangeGlobalDestination} />)
 
+		fireEvent.click(await screen.findByTestId('profiles-editor-tab-save'))
 		expect(await screen.findByTestId('profiles-editor-global-destination')).toHaveTextContent('Global destination')
 		expect(screen.getByTestId('profiles-editor-global-destination')).toHaveTextContent('~/Downloads')
 		expect(screen.getByTestId('profiles-editor-global-destination')).toHaveTextContent('Active')
@@ -487,7 +502,8 @@ describe('DownloadProfileEditor', () => {
 		try {
 			render(<DownloadProfileEditor initialProfile={profile} open onOpenChange={() => undefined} globalDestination="/home/user/Downloads" commonPaths={LINUX_COMMON_PATHS} onChangeGlobalDestination={onChangeGlobalDestination} />)
 
-			fireEvent.click(screen.getByRole('button', {name: 'Change global destination'}))
+			fireEvent.click(await screen.findByTestId('profiles-editor-tab-save'))
+			fireEvent.click(await screen.findByRole('button', {name: 'Change global destination'}))
 
 			expect(await screen.findByText('Could not change global destination.')).toBeInTheDocument()
 			expect(onChangeGlobalDestination).toHaveBeenCalled()
@@ -526,7 +542,8 @@ describe('DownloadProfileEditor', () => {
 
 		render(<DownloadProfileEditor initialProfile={profile} open onOpenChange={() => undefined} onSave={onSave} globalDestination="/home/user/Downloads" commonPaths={LINUX_COMMON_PATHS} />)
 
-		fireEvent.click(screen.getByRole('button', {name: 'Set profile override'}))
+		fireEvent.click(await screen.findByTestId('profiles-editor-tab-save'))
+		fireEvent.click(await screen.findByRole('button', {name: 'Set profile override'}))
 
 		const destination = await screen.findByLabelText('Profile override path')
 		await waitFor(() => {
@@ -561,7 +578,8 @@ describe('DownloadProfileEditor', () => {
 		try {
 			render(<DownloadProfileEditor initialProfile={profile} open onOpenChange={() => undefined} />)
 
-			fireEvent.click(screen.getByRole('button', {name: 'Set profile override'}))
+			fireEvent.click(await screen.findByTestId('profiles-editor-tab-save'))
+			fireEvent.click(await screen.findByRole('button', {name: 'Set profile override'}))
 
 			expect(await screen.findByText('Could not open folder picker. Enter a path manually.')).toBeInTheDocument()
 			fireEvent.change(screen.getByLabelText('Profile override path'), {target: {value: 'D:\\Videos'}})
@@ -584,7 +602,8 @@ describe('DownloadProfileEditor', () => {
 		try {
 			render(<DownloadProfileEditor initialProfile={profile} open onOpenChange={() => undefined} />)
 
-			fireEvent.click(screen.getByRole('button', {name: 'Set profile override'}))
+			fireEvent.click(await screen.findByTestId('profiles-editor-tab-save'))
+			fireEvent.click(await screen.findByRole('button', {name: 'Set profile override'}))
 			await waitFor(() => expect(api.dialog.chooseFolder).toHaveBeenCalledTimes(1))
 			expect(screen.queryByText('Could not open folder picker. Enter a path manually.')).not.toBeInTheDocument()
 
@@ -659,5 +678,24 @@ describe('DownloadProfileEditor', () => {
 		} finally {
 			consoleError.mockRestore()
 		}
+	})
+
+	it('updates the 4 studio tab badges and sticky recipe bar as the draft changes', async () => {
+		const balanced = BUILTIN_DOWNLOAD_PROFILES.find(item => item.id === 'balanced')
+		expect(balanced).toBeDefined()
+		render(<DownloadProfileEditor initialProfile={balanced} open onOpenChange={() => undefined} globalDestination="/home/user/Downloads" />)
+
+		expect(await screen.findByTestId('profiles-editor-tab-basics')).toHaveTextContent('720p')
+		expect(screen.getByTestId('profiles-editor-tab-subtitles')).toHaveTextContent('Off')
+		expect(screen.getByTestId('profiles-editor-tab-save')).toHaveTextContent('Global')
+		expect(screen.getByTestId('profiles-editor-recipe')).toHaveTextContent('/home/user/Downloads/Balanced 720p/Big Buck Bunny [YE7VzlLtp-4].mp4')
+
+		fireEvent.click(screen.getByTestId('profiles-editor-video-resolution-2160'))
+		expect(screen.getByTestId('profiles-editor-tab-basics')).toHaveTextContent('4K')
+
+		fireEvent.click(screen.getByTestId('profiles-editor-tab-extras'))
+		fireEvent.click(await screen.findByTestId('profiles-editor-sb-mode-remove'))
+		fireEvent.click(await screen.findByTestId('profiles-editor-sb-cat-sponsor'))
+		expect(screen.getByTestId('profiles-editor-tab-extras')).toHaveTextContent('(2+1)')
 	})
 })

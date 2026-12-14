@@ -44,8 +44,11 @@ export function ProfileEditorDialog({editor, view}: ProfileEditorDialogProps): R
 					if (!(await view.saveDownloadProfile(profile))) throw new Error('Profile settings were not saved')
 				}}
 				resetProfile={editor.editorResetProfile}
-				pinned={editor.editingProfile ? pins.isPinned(editor.editingProfile.id) : false}
+				pinned={editor.editingProfile ? pins.isPinned(editor.editingProfile.id) : pins.count < 5}
 				onTogglePinned={pins.toggle}
+				onPinCreated={id => {
+					if (!pins.isPinned(id)) pins.toggle(id)
+				}}
 			/>
 		</Suspense>
 	)

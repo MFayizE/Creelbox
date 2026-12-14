@@ -70,7 +70,7 @@ describe('cookie source: Explore sign-in', () => {
 		mount({cookiesMode: 'off'}, SIGNED_OUT, 'Cookies')
 		const group = within(cookiesSource())
 		const sources = group.getAllByRole('button').filter(button => button.hasAttribute('aria-pressed'))
-		expect(sources.map(button => button.textContent)).toEqual(['Explore sign-in Recommended', 'Off', 'File', 'Browser'])
+		expect(sources.map(button => button.textContent)).toEqual(['Explore sign-inRecommended', 'Off', 'File', 'Browser'])
 		expect(within(sources[0]).getByText('Recommended')).toHaveAttribute('data-slot', 'badge')
 		expect(group.getAllByText('Recommended')).toHaveLength(1)
 

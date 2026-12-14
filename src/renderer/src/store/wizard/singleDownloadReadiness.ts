@@ -9,7 +9,7 @@ import {wizardPartValidation} from './videoPart.js'
 
 export type SingleDownloadBlocker = 'media' | 'part' | 'subtitles' | 'folder' | 'fileName'
 
-export function folderSelectionInvalid(dir: string, subfolderEnabled: boolean, subfolderName: string): boolean {
+function folderSelectionInvalid(dir: string, subfolderEnabled: boolean, subfolderName: string): boolean {
 	return !dir || (subfolderEnabled && subfolderName.trim() !== '' && !isValidSubfolder(subfolderName))
 }
 

@@ -25,6 +25,7 @@ import {Hint} from '../shared/Hint.js'
 import {ProfileSummaryContent} from './ProfileSummaryContent.js'
 import {useProfileDestinations} from './useProfileDestinations.js'
 import {profileSpecLabel} from './profileSpecLabel.js'
+import {profileCapabilityTags} from './profileStudioSummary.js'
 
 interface ProfilesManageTabProps {
 	activeProfile: DownloadProfile
@@ -54,18 +55,14 @@ export function ProfilesManageTab({activeProfile, onEdit, onMove, onPick, onRemo
 	const pinnedIds = useMemo(() => new Set(pinned.map(option => option.profile.id)), [pinned])
 	const pinnedOrder = pinned.map(option => option.profile.id)
 	const destinationOf = useProfileDestinations()
-	// Pins past the strip's slots are kept, not refused: say so rather than
-	// letting the sixth pin look like it did nothing.
 	const waiting = Math.max((profilesPrefs?.pinned?.length ?? 0) - pinned.length, 0)
 	const counts = profileFilterCounts(profiles, pinnedIds)
-	// Reordering moves a profile against the whole list, so dragging is only
-	// offered while the list is the whole list.
 	const sortable = filter === 'all' && query.trim() === ''
-	// A drop that ends over the card it started on would also click what is under the pointer.
 	const suppressClickRef = useRef(false)
 	const sensors = useSensors(useSensor(PointerSensor, {activationConstraint: {distance: 6}}), useSensor(KeyboardSortSensor, {coordinateGetter: sortableKeyboardCoordinates}))
 
 	const nameOf = useProfileDisplayName()
+	const unpinnedActiveName = pinnedIds.has(activeProfile.id) ? null : nameOf(activeProfile)
 	const shown = useMemo(
 		() =>
 			profiles.filter(profile => {
@@ -110,7 +107,7 @@ export function ProfilesManageTab({activeProfile, onEdit, onMove, onPick, onRemo
 	return (
 		<div className="@container flex flex-col gap-4">
 			{/* What the URL screen will show, above the list that decides it. */}
-			<PinnedProfileDock pinned={pinned} waiting={waiting} spec={option => profileSpecLabel(option.profile, t)} onUnpin={onTogglePinned} onReorder={onReorderPinned} onPreview={onPreviewUrl} />
+			<PinnedProfileDock pinned={pinned} waiting={waiting} unpinnedActiveName={unpinnedActiveName} spec={option => profileSpecLabel(option.profile, t)} onPick={option => onPick(option.profile)} onUnpin={onTogglePinned} onReorder={onReorderPinned} onPreview={onPreviewUrl} />
 			<div data-testid="profiles-manage-tab">
 				<div className="pb-3">
 					<ProfileLibraryToolbar filter={filter} counts={counts} density={density} query={query} onFilter={setFilter} onDensity={setDensity} onQuery={setQuery} />
@@ -198,6 +195,7 @@ function ManagedProfileCard({t, profile, active, profilesPrefs, canToggleOff, pi
 	const Icon = PROFILE_ICONS[profile.icon]
 	const name = nameOf(profile)
 	const list = density === 'list'
+	const capabilities = profileCapabilityTags(profile)
 
 	return (
 		<article
@@ -216,7 +214,7 @@ function ManagedProfileCard({t, profile, active, profilesPrefs, canToggleOff, pi
 				'relative flex flex-col gap-3 rounded-2xl border-[1.5px] p-[14px_16px] transition-all',
 				active ? 'card-active-fill border-primary shadow-accent-soft' : 'border-border bg-card hover:border-border-strong',
 				!profile.enabled && 'opacity-60 hover:opacity-95',
-				list && 'flex-row items-center justify-between gap-3.5 px-3.5 py-2.5',
+				list && 'flex-wrap items-center justify-between gap-3 px-3.5 py-2.5 md:flex-row md:flex-nowrap',
 				isDragging && 'z-20 cursor-grabbing outline-2 outline-offset-2 outline-primary/70'
 			)}
 			data-testid={`profiles-manage-card-${profile.id}`}
@@ -253,6 +251,9 @@ function ManagedProfileCard({t, profile, active, profilesPrefs, canToggleOff, pi
 						{isCustom ? <ProfileTag tone="accent">{t('wizard.url.profile.custom')}</ProfileTag> : null}
 						{!isCustom && origin.overridden ? <ProfileTag tone="accent">{t('wizard.url.profile.modified')}</ProfileTag> : null}
 						{!profile.enabled ? <ProfileTag tone="muted">{t('wizard.url.profile.hidden')}</ProfileTag> : null}
+						{capabilities.subtitles ? <ProfileTag tone="muted">{t('wizard.url.profile.capabilitySubtitles')}</ProfileTag> : null}
+						{capabilities.sponsorBlock ? <ProfileTag tone="muted">{t('wizard.url.profile.capabilitySponsorBlock')}</ProfileTag> : null}
+						{capabilities.override ? <ProfileTag tone="muted">{t('wizard.url.profile.capabilityOverride')}</ProfileTag> : null}
 					</span>
 					<span className="mt-1 block truncate text-deck-meta text-muted-foreground" data-testid={`profiles-manage-card-${profile.id}-spec`}>
 						{format}

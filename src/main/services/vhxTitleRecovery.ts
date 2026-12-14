@@ -30,6 +30,7 @@ const VHX_EXTRACTOR_IDS = ['vhx:']
 const VHX_EMBED_HOST_RE = /(^|\.)embed\.vhx\.tv$/i
 const FETCH_TIMEOUT_MS = 10_000
 const FETCH_MAX_REDIRECTS = 5
+const FETCH_MAX_HTML_BYTES = 512 * 1024
 const BROWSER_UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36'
 
 /** Returns the page HTML, or null when the fetch fails or the response is not usable. Never throws. */
@@ -202,7 +203,10 @@ async function fetchFollowingSafeRedirects(url: string, signal: AbortSignal): Pr
 			continue
 		}
 		if (!res.ok) return null
-		return await res.text()
+		const contentLength = Number(res.headers.get('content-length') ?? '')
+		if (Number.isFinite(contentLength) && contentLength > FETCH_MAX_HTML_BYTES) return null
+		const text = await res.text()
+		return text.length > FETCH_MAX_HTML_BYTES ? text.slice(0, FETCH_MAX_HTML_BYTES) : text
 	}
 	return null
 }

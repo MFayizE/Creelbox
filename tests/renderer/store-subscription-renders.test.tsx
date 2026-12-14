@@ -17,13 +17,13 @@ import {PlaylistScopeControl} from '@renderer/components/wizard/PlaylistScopeCon
 import {ProfileEditLine} from '@renderer/components/wizard/ProfileEditLine.js'
 import {StepConfirm} from '@renderer/components/wizard/StepConfirm.js'
 import {StepError} from '@renderer/components/wizard/StepError.js'
-import {StepFolderConfirm} from '@renderer/components/wizard/StepFolderConfirm.js'
-import {StepOutput} from '@renderer/components/wizard/StepOutput.js'
+import {FolderFields} from '@renderer/components/wizard/StepFolderConfirm.js'
+import {OutputFields} from '@renderer/components/wizard/StepOutput.js'
 import {StepPlaylistItems} from '@renderer/components/wizard/StepPlaylistItems.js'
 import {StepPlaylistPresets} from '@renderer/components/wizard/StepPlaylistPresets.js'
 import {StepPlaylistProfiles} from '@renderer/components/wizard/StepPlaylistProfiles.js'
-import {StepReview} from '@renderer/components/wizard/StepReview.js'
-import {StepSponsorBlock} from '@renderer/components/wizard/StepSponsorBlock.js'
+import {StepSponsorBlockOutput} from '@renderer/components/wizard/StepSponsorBlockOutput.js'
+import {SponsorBlockFields} from '@renderer/components/wizard/StepSponsorBlock.js'
 import {SubtitleFields} from '@renderer/components/wizard/SubtitleFields.js'
 import {BotWallNotice} from '@renderer/components/wizard/format/BotWallNotice.js'
 import {RateLimitNotice} from '@renderer/components/wizard/format/RateLimitNotice.js'
@@ -51,13 +51,13 @@ const SCREENS: readonly [string, () => ReactNode][] = [
 	['ProfileEditLine', () => <ProfileEditLine />],
 	['StepConfirm', () => <StepConfirm />],
 	['StepError', () => <StepError />],
-	['StepFolderConfirm', () => <StepFolderConfirm />],
-	['StepOutput', () => <StepOutput />],
+	['FolderFields', () => <FolderFields persist />],
+	['OutputFields', () => <OutputFields />],
 	['StepPlaylistItems', () => <StepPlaylistItems />],
 	['StepPlaylistPresets', () => <StepPlaylistPresets />],
 	['StepPlaylistProfiles', () => <StepPlaylistProfiles />],
-	['StepReview', () => <StepReview />],
-	['StepSponsorBlock', () => <StepSponsorBlock />],
+	['StepSponsorBlockOutput', () => <StepSponsorBlockOutput />],
+	['SponsorBlockFields', () => <SponsorBlockFields />],
 	['SubtitleFields', () => <SubtitleFields />],
 	['BotWallNotice', () => <BotWallNotice />],
 	['RateLimitNotice', () => <RateLimitNotice />]
@@ -98,12 +98,12 @@ describe('store subscriptions', () => {
 	})
 
 	// Guards the probe above: a field the screen does read still re-renders it.
-	it('a wizard change still re-renders StepReview', () => {
+	it('a wizard change still re-renders StepConfirm', () => {
 		let commits = 0
 		render(
 			<Profiler id="screen" onRender={() => commits++}>
 				<TooltipProvider>
-					<StepReview />
+					<StepConfirm />
 				</TooltipProvider>
 			</Profiler>
 		)

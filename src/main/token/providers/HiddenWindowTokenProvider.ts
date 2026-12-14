@@ -17,8 +17,16 @@ function proxyKey(proxy: ProxySetting): string {
 	return proxy.kind === 'proxy' ? proxy.url : proxy.kind
 }
 
+const FAIL_CLOSED_PROXY_RULES = 'http=127.0.0.1:0;https=127.0.0.1:0'
+const ALLOWED_POT_ORIGIN_RE = /^https:\/\/(?:[^/]+\.)?(?:youtube\.com|google\.com|googlevideo\.com|ytimg\.com)(?:\/|$)/i
+
+function isAllowedPotUrl(rawUrl: string): boolean {
+	return ALLOWED_POT_ORIGIN_RE.test(rawUrl)
+}
+
 export class HiddenWindowTokenProvider implements TokenProvider {
 	private hiddenWindow: BrowserWindow | null = null
+	private permissionsLocked = false
 
 	private ready = false
 
@@ -48,16 +56,40 @@ export class HiddenWindowTokenProvider implements TokenProvider {
 			return this.hiddenWindow
 		}
 
-		this.hiddenWindow = new BrowserWindow({show: false, width: 1280, height: 720, webPreferences: {nodeIntegration: false, contextIsolation: true, session: session.fromPartition(PARTITION)}})
+		const partition = session.fromPartition(PARTITION)
+		if (!this.permissionsLocked) {
+			partition.setPermissionRequestHandler?.((_webContents, _permission, callback) => callback(false))
+			partition.setPermissionCheckHandler?.(() => false)
+			partition.on?.('will-download', (_event, item) => item.cancel())
+			this.permissionsLocked = true
+		}
+
+		this.hiddenWindow = new BrowserWindow({show: false, width: 1280, height: 720, webPreferences: {sandbox: true, nodeIntegration: false, contextIsolation: true, session: partition}})
 		// Set on the webContents, not per load, so the document, its
 		// subresource requests and navigator.userAgent all agree.
 		this.hiddenWindow.webContents.setUserAgent(blandUserAgent(electronDefaultUserAgent(), app.getName()))
+		this.hiddenWindow.webContents.setWindowOpenHandler?.(() => ({action: 'deny'}))
+		const blockUnexpectedNavigation = (event: Electron.Event, targetUrl: string): void => {
+			if (!isAllowedPotUrl(targetUrl)) event.preventDefault()
+		}
+		this.hiddenWindow.webContents.on('will-navigate', blockUnexpectedNavigation)
+		this.hiddenWindow.webContents.on('will-frame-navigate', details => {
+			if (!isAllowedPotUrl(details.url) && !details.url.startsWith('about:')) details.preventDefault()
+		})
+		this.hiddenWindow.webContents.on('will-redirect', blockUnexpectedNavigation)
 
 		// Chromium's proxy rules cannot carry credentials, so an authenticated proxy
 		// challenges the page instead. Only proxy challenges are answered — a site
 		// asking for a login is not ours to satisfy.
 		this.hiddenWindow.webContents.on('login', (event, _details, authInfo, callback) => {
 			if (!authInfo.isProxy || this.proxy.kind !== 'proxy' || !this.proxy.credentials) return
+			if (authInfo.host && this.proxy.url) {
+				try {
+					if (new URL(this.proxy.url).hostname.toLowerCase() !== authInfo.host.toLowerCase()) return
+				} catch {
+					return
+				}
+			}
 			event.preventDefault()
 			callback(this.proxy.credentials.username, this.proxy.credentials.password)
 		})
@@ -130,7 +162,14 @@ export class HiddenWindowTokenProvider implements TokenProvider {
 		if (key === this.appliedProxyKey) return
 
 		const partition = session.fromPartition(PARTITION)
-		if (proxy.kind === 'invalid') logger.warn('PoT scrape: proxy setting is not a usable proxy URL — using the system proxy')
+		if (proxy.kind === 'invalid') {
+			logger.warn('PoT scrape: proxy setting is not a usable proxy URL — failing closed')
+			await partition.setProxy({mode: 'fixed_servers', proxyRules: FAIL_CLOSED_PROXY_RULES})
+			if (this.appliedProxyKey !== null) await partition.closeAllConnections()
+			this.proxy = proxy
+			this.appliedProxyKey = key
+			throw new Error('PoT proxy setting is not a usable proxy URL')
+		}
 		await partition.setProxy(proxy.kind === 'proxy' ? {proxyRules: proxy.chromiumRules} : {mode: 'system'})
 		// Pooled connections were opened through the previous route and would
 		// otherwise keep serving the reload.

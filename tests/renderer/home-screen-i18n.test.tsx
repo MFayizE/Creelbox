@@ -4,6 +4,7 @@ import {beforeEach, describe, expect, it, vi} from 'vite-plus/test'
 import {App} from '@renderer/App.js'
 import {useAppStore} from '@renderer/store/useAppStore.js'
 import {BUILTIN_DOWNLOAD_PROFILES} from '@shared/downloadProfiles.js'
+import {DEFAULT_FILENAME_TEMPLATE, previewFilenameTemplate} from '@shared/filenameTemplate.js'
 import {buildMockAppApi} from '../shared/mockAppApi.js'
 import {pseudoI18n, untranslatedWords} from '../shared/pseudoLocale.js'
 
@@ -19,7 +20,8 @@ async function renderHome(): Promise<HTMLElement> {
 	return screen.findByTestId('profiles-download-panel')
 }
 
-const USER_DATA = ['Balanced 720p', '/tmp/Balanced 720p', '/mnt/archive/Lectures']
+const SAMPLE_BLUEPRINT_FILENAME = previewFilenameTemplate(DEFAULT_FILENAME_TEMPLATE, 'video') ?? ''
+const USER_DATA = ['Balanced 720p', '/tmp/Balanced 720p', '/mnt/archive/Lectures', SAMPLE_BLUEPRINT_FILENAME]
 
 describe('home screen copy', () => {
 	beforeEach(() => {

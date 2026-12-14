@@ -53,7 +53,7 @@ export const SubtitleOnlyPhase: Phase = {
 		}
 		if (active.tempDir === undefined) {
 			active.tempDir = tempDir
-			ctx.register(() => cleanupTempDirByPath(tempDir))
+			ctx.register(() => cleanupTempDirByPath(tempDir, job.outputDir))
 		}
 
 		// A job its site started signed in that went on anonymous never replays a

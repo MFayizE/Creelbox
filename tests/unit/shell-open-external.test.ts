@@ -40,13 +40,19 @@ describe('shell:openExternal IPC validation', () => {
 	it('accepts https:// URLs', async () => {
 		const result = (await openExternalHandler()(null, 'https://example.com')) as {ok: boolean}
 		expect(result.ok).toBe(true)
-		expect(shell.openExternal).toHaveBeenCalledWith('https://example.com')
+		expect(shell.openExternal).toHaveBeenCalledWith('https://example.com/')
 	})
 
 	it('accepts http:// URLs', async () => {
 		const result = (await openExternalHandler()(null, 'http://example.com')) as {ok: boolean}
 		expect(result.ok).toBe(true)
 		expect(shell.openExternal).toHaveBeenCalled()
+	})
+
+	it('rejects non-http scheme prefixed with http (httpevil:)', async () => {
+		const result = (await openExternalHandler()(null, 'httpevil:payload')) as {ok: boolean}
+		expect(result.ok).toBe(false)
+		expect(shell.openExternal).not.toHaveBeenCalled()
 	})
 
 	it('rejects javascript: without calling openExternal', async () => {
@@ -96,5 +102,30 @@ describe('shell:openBinariesDir', () => {
 		expect(result.ok).toBe(true)
 		expect(shell.openPath).toHaveBeenCalledWith(dir)
 		expect((await fs.stat(dir)).isDirectory()).toBe(true)
+	})
+})
+
+describe('shell:openFolder IPC validation', () => {
+	it('rejects files and non-existent paths without calling shell.openPath', async () => {
+		const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'creelbox-open-folder-'))
+		const exeLikeFile = path.join(tmpDir, 'payload.bat')
+		await fs.writeFile(exeLikeFile, 'echo bad')
+		const call = handleCalls.find(c => c.channel === IPC_CHANNELS.shellOpenFolder)
+		if (!call) throw new Error('openFolder handler not registered')
+
+		try {
+			const fileRes = (await call.fn(null, exeLikeFile)) as {ok: boolean}
+			expect(fileRes.ok).toBe(false)
+			const missingRes = (await call.fn(null, path.join(tmpDir, 'does-not-exist'))) as {ok: boolean}
+			expect(missingRes.ok).toBe(false)
+			expect(shell.openPath).not.toHaveBeenCalled()
+
+			vi.mocked(shell.openPath).mockResolvedValue('')
+			const dirRes = (await call.fn(null, tmpDir)) as {ok: boolean}
+			expect(dirRes.ok).toBe(true)
+			expect(shell.openPath).toHaveBeenCalledWith(tmpDir)
+		} finally {
+			await fs.rm(tmpDir, {recursive: true, force: true})
+		}
 	})
 })

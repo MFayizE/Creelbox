@@ -93,7 +93,7 @@ describe('QueueResumeLifecycle', () => {
 		await writeFile(join(outputDir, 'keep.txt'), 'keep')
 		await writeFile(join(tempDir, 'nested.part'), 'partial', {flag: 'w'})
 
-		const active = makeActive({tempDir})
+		const active = makeActive({tempDir, job: {...makeDownloadJob(), outputDir}})
 		QueueResumeLifecycle.registerVideoTempDataCleanup(active, tempDir, disposable => active.disposables.defer(disposable))
 		await active.disposables[Symbol.asyncDispose]()
 

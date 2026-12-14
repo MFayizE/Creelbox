@@ -67,10 +67,10 @@ export function UrlPeekCard({peek, profile, onPickTracks}: {peek: UrlPeek; profi
 	const sizeBytes = pickedSize(peek, profile, nativeAudioPreference, hdrPreference)
 	const site = templateSite(peek.url)
 	return (
-		<div className="border-t border-border px-[18px] py-3" data-testid="deck-peek">
-			<div className="flex items-center gap-3 rounded-deck-panel border border-border bg-secondary p-2.5">
+		<div className="border-t border-border px-3.5 py-3 sm:px-[18px]" data-testid="deck-peek">
+			<div className="flex flex-wrap items-center gap-3 rounded-deck-panel border border-border bg-secondary p-2.5 sm:flex-nowrap">
 				<span className="relative grid h-[52px] w-[92px] shrink-0 place-items-center overflow-hidden rounded-deck-chip bg-popover">
-					{peek.thumbnail ? <img src={peek.thumbnail} alt="" className="size-full object-cover" data-testid="deck-peek-thumb" /> : <ListVideo aria-hidden className="size-5 text-subtle-foreground" />}
+					{peek.thumbnail ? <img src={peek.thumbnail} alt="" referrerPolicy="no-referrer" className="size-full object-cover" data-testid="deck-peek-thumb" /> : <ListVideo aria-hidden className="size-5 text-subtle-foreground" />}
 					{site ? (
 						<span className="thumb-chip absolute left-1 top-1 rounded px-1 text-deck-micro font-bold uppercase tracking-wide" data-testid="deck-peek-site">
 							{site}
@@ -78,7 +78,7 @@ export function UrlPeekCard({peek, profile, onPickTracks}: {peek: UrlPeek; profi
 					) : null}
 					{peek.durationSeconds === null ? null : <span className="thumb-chip absolute bottom-1 right-1 rounded px-1 font-mono text-deck-micro font-semibold">{formatDuration(peek.durationSeconds)}</span>}
 				</span>
-				<span className="flex min-w-0 flex-1 flex-col gap-1">
+				<span className="flex min-w-44 flex-1 flex-col gap-1">
 					<span className="truncate text-deck-body font-bold leading-tight" data-testid="deck-peek-title">
 						{peek.title}
 					</span>
@@ -91,7 +91,7 @@ export function UrlPeekCard({peek, profile, onPickTracks}: {peek: UrlPeek; profi
 						{sizeBytes === null ? null : <span data-testid="deck-peek-size">{t('wizard.url.deck.peekSizeApprox', {size: compactSize(sizeBytes, i18n.language)})}</span>}
 					</span>
 				</span>
-				<Button type="button" variant="ghost" onClick={onPickTracks} className="shrink-0 rounded-deck-control border border-border-strong bg-card px-3.5 py-2 text-deck-meta font-semibold transition-colors hover:border-primary" data-testid="deck-peek-pick">
+				<Button type="button" variant="ghost" onClick={onPickTracks} className="ms-auto shrink-0 rounded-deck-control border border-border-strong bg-card px-3.5 py-2 text-deck-meta font-semibold transition-colors hover:border-primary" data-testid="deck-peek-pick">
 					{t('wizard.url.deck.peekPickTracks')}
 				</Button>
 			</div>

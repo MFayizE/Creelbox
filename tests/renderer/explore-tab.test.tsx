@@ -1,10 +1,11 @@
 import {useLayoutEffect} from 'react'
 import {act, fireEvent, render, screen, waitFor, within} from '@testing-library/react'
-import {afterEach, beforeEach, describe, expect, it, vi} from 'vite-plus/test'
+import {afterEach, beforeAll, beforeEach, describe, expect, it, vi} from 'vite-plus/test'
 import {hasBlockingOverlay} from '@renderer/components/explore/exploreLayout.js'
 import {TooltipProvider} from '@renderer/components/ui/tooltip.js'
 import {AppShell} from '@renderer/components/layout/AppShell.js'
 import {DownloadProfilesHome} from '@renderer/components/wizard/DownloadProfilesHome.js'
+import {preloadHomeTabs} from '@renderer/components/wizard/homeTabsLazy.js'
 import {useAppStore} from '@renderer/store/useAppStore.js'
 import {defaultAppSettings} from '@shared/constants.js'
 import {resolveActiveDownloadProfile} from '@shared/downloadProfiles.js'
@@ -88,6 +89,8 @@ function renderExplore(): ReturnType<typeof render> {
 		</TooltipProvider>
 	)
 }
+
+beforeAll(() => preloadHomeTabs())
 
 beforeEach(() => {
 	window.appApi = buildMockAppApi()
@@ -305,6 +308,8 @@ describe('Explore cookie mode', () => {
 })
 
 describe('Explore page zoom', () => {
+	beforeAll(() => preloadHomeTabs())
+
 	beforeEach(() => {
 		echoSettingsWrites()
 		seedSettings({exploreNoticeSeen: true, exploreModeAutoSwitched: true, cookiesMode: 'explore'})

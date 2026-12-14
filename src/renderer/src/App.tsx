@@ -1,6 +1,7 @@
 import {lazy, Suspense, useEffect, useState, type ComponentType, type ReactNode} from 'react'
 import {useShallow} from 'zustand/react/shallow'
 import {type UiTheme} from '@shared/schemas.js'
+import {ensureCleanUrlReady} from '@shared/cleanUrl.js'
 import {useAppStore} from './store/useAppStore.js'
 import {subscribeMenuActions} from './lib/menuAction.js'
 import {TitleBar} from './components/layout/TitleBar.js'
@@ -8,18 +9,17 @@ import {AppShell} from './components/layout/AppShell.js'
 import {isFeedbackConfigured} from './components/system/feedbackForms.js'
 import {resolveFeedbackNudgeDelay} from './components/layout/feedbackNudgeDelay.js'
 import {WizardPanel} from './components/layout/WizardPanel.js'
-import {WarmupSplash} from './components/system/WarmupSplash.js'
+import {ConnectedWarmupSplash} from './components/system/WarmupSplash.js'
 import {UpdateBanner} from './components/system/UpdateBanner.js'
 import {Toaster} from './components/ui/sonner.js'
 import {useToastSink} from './lib/toastSink.js'
-import {AboutDialog} from './components/system/AboutDialog.js'
-import {FeedbackDialog} from './components/system/FeedbackDialog.js'
 import {useUpdateChannel} from './components/system/useUpdateChannel.js'
-import {WhatsNewDialog} from './components/system/WhatsNewDialog.js'
-import {useWhatsNewDialog} from './components/system/useWhatsNewDialog.js'
-import {shouldShowSplashGreeting} from './components/system/splashGreeting.js'
+import {useLazyWhatsNewDialog} from './components/system/useLazyWhatsNewDialog.js'
 import {TooltipProvider} from './components/ui/tooltip.js'
-import changelogText from '../../../CHANGELOG.md?raw'
+
+const AboutDialog = lazy(() => import('./components/system/AboutDialog.js').then(module => ({default: module.AboutDialog})))
+const FeedbackDialog = lazy(() => import('./components/system/FeedbackDialog.js').then(module => ({default: module.FeedbackDialog})))
+const WhatsNewDialog = lazy(() => import('./components/system/WhatsNewDialog.js').then(module => ({default: module.WhatsNewDialog})))
 
 const SHOW_SCENARIO_GALLERY = import.meta.env.MODE === 'browser-mock'
 const ShareDialog = lazy(() => import('./components/system/ShareDialog.js').then(module => ({default: module.ShareDialog})))
@@ -149,37 +149,35 @@ function UiKitStage({kit: Kit}: {kit: ComponentType<{onExit: () => void}>}): Rea
 }
 
 export function App(): ReactNode {
-	const {initialized, initialize, setSplashDismissed, splashDismissed, cancelWarmup, warmupBlocking, warmupDiagnostics, warmupProgress, warmupDownloads, settings} = useAppStore(
+	const {initialize, splashDismissed, uiZoom, uiTheme, shareDialogOpen, aboutDialogOpen, feedbackDialogOpen, setFeedbackDialogOpen, language} = useAppStore(
 		useShallow(state => ({
-			initialized: state.initialized,
 			initialize: state.initialize,
-			setSplashDismissed: state.setSplashDismissed,
 			splashDismissed: state.splashDismissed,
-			cancelWarmup: state.cancelWarmup,
-			warmupBlocking: state.warmupBlocking,
-			warmupDiagnostics: state.warmupDiagnostics,
-			warmupProgress: state.warmupProgress,
-			warmupDownloads: state.warmupDownloads,
-			settings: state.settings
+			uiZoom: state.uiZoom,
+			uiTheme: state.uiTheme,
+			shareDialogOpen: state.shareDialogOpen,
+			aboutDialogOpen: state.aboutDialogOpen,
+			feedbackDialogOpen: state.feedbackDialogOpen,
+			setFeedbackDialogOpen: state.setFeedbackDialogOpen,
+			language: state.language
 		}))
 	)
-	const {uiZoom, uiTheme, shareDialogOpen} = useAppStore(useShallow(state => ({uiZoom: state.uiZoom, uiTheme: state.uiTheme, shareDialogOpen: state.shareDialogOpen})))
 	const update = useUpdateChannel()
 	// Routes notify.ts to the toast surface for as long as the app is mounted.
 	useToastSink()
 	const showStartupSplash = shouldRenderStartupSplash()
 	const startupReady = !showStartupSplash || splashDismissed
-	const whatsNew = useWhatsNewDialog(changelogText, {startupReady})
+	const whatsNew = useLazyWhatsNewDialog({startupReady})
 	useEffect(() => {
 		void initialize()
+		const timer = setTimeout(() => void ensureCleanUrlReady(), 1200)
+		return () => clearTimeout(timer)
 	}, [initialize])
 
 	const colorScheme = useDocumentColorScheme(uiTheme)
-	const {feedbackDialogOpen, setFeedbackDialogOpen} = useAppStore(useShallow(state => ({feedbackDialogOpen: state.feedbackDialogOpen, setFeedbackDialogOpen: state.setFeedbackDialogOpen})))
 	useNativeMenuActions(setFeedbackDialogOpen)
 	// Gated exactly as the footer's feedback button was: with no form to send to,
 	// there is nothing for the nudge to ask.
-	const language = useAppStore(state => state.language)
 	const nudgeReady = useFeedbackNudge()
 	const showNudge = nudgeReady && isFeedbackConfigured(language)
 
@@ -200,17 +198,27 @@ export function App(): ReactNode {
 					</div>
 				</div>
 
-				{showStartupSplash && (
-					<WarmupSplash initialized={initialized} warmupBlocking={warmupBlocking} warmupDiagnostics={warmupDiagnostics} warmupProgress={warmupProgress} warmupDownloads={warmupDownloads} showGreeting={shouldShowSplashGreeting(settings)} onDismissed={() => setSplashDismissed(true)} onCancel={cancelWarmup} />
-				)}
-				<AboutDialog />
+				{showStartupSplash && <ConnectedWarmupSplash />}
+				{aboutDialogOpen ? (
+					<Suspense fallback={null}>
+						<AboutDialog />
+					</Suspense>
+				) : null}
 				{shareDialogOpen ? (
 					<Suspense fallback={null}>
 						<ShareDialog />
 					</Suspense>
 				) : null}
-				<FeedbackDialog open={feedbackDialogOpen} onOpenChange={setFeedbackDialogOpen} />
-				<WhatsNewDialog open={whatsNew.open} digest={whatsNew.digest} onClose={whatsNew.close} onOpenFullNotes={whatsNew.openFullNotes} />
+				{feedbackDialogOpen ? (
+					<Suspense fallback={null}>
+						<FeedbackDialog open={feedbackDialogOpen} onOpenChange={setFeedbackDialogOpen} />
+					</Suspense>
+				) : null}
+				{whatsNew.open ? (
+					<Suspense fallback={null}>
+						<WhatsNewDialog open={whatsNew.open} digest={whatsNew.digest} onClose={whatsNew.close} onOpenFullNotes={whatsNew.openFullNotes} />
+					</Suspense>
+				) : null}
 				{ScenarioGallery ? (
 					<Suspense fallback={null}>
 						<ScenarioGallery />

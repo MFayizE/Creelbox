@@ -104,12 +104,11 @@ test('Electron playlist multi-profile assigns a second profile to a selection an
 		// the visible step count drops to 4 (url, playlist, profiles, confirm)
 		// and none of the collapsed labels render.
 		const steps = page.locator('[data-testid="wizard-steps"]')
-		await expect(steps.locator('[data-section-nav-item]')).toHaveCount(4)
+		await expect(steps.locator('[data-section-nav-item]')).toHaveCount(3)
 		await expect(steps).toContainText('Profiles')
-		await expect(steps).not.toContainText('Quality')
+		await expect(steps).not.toContainText('Format')
 		await expect(steps).not.toContainText('SponsorBlock')
 		await expect(steps).not.toContainText('Output')
-		await expect(steps).not.toContainText('Save')
 
 		const rows = page.locator('[data-testid^="profile-row-"]')
 		await expect(rows).toHaveCount(3)

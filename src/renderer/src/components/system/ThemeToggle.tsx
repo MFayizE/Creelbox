@@ -3,6 +3,7 @@ import {useShallow} from 'zustand/react/shallow'
 import {Sun, Moon, Monitor} from 'lucide-react'
 import {useTranslation} from 'react-i18next'
 import {type UiTheme, uiThemeSchema} from '@shared/schemas.js'
+import {cn} from '@renderer/lib/utils.js'
 import {ToggleGroup, ToggleGroupItem} from '../ui/toggle-group.js'
 import {useAppStore} from '../../store/useAppStore.js'
 import {Hint} from '../shared/Hint.js'
@@ -60,9 +61,54 @@ export function ThemeCycleButton({className}: {className?: string}): React.JSX.E
 	)
 }
 
-export function ThemeToggle(): React.JSX.Element {
+export function ThemeToggle({variant = 'compact'}: {variant?: 'compact' | 'cards'} = {}): React.JSX.Element {
 	const {t} = useTranslation()
 	const {uiTheme, setUiTheme} = useAppStore(useShallow(state => ({uiTheme: state.uiTheme, setUiTheme: state.setUiTheme})))
+
+	if (variant === 'cards') {
+		const cards: readonly {value: UiTheme; labelKey: 'theme.light' | 'theme.system' | 'theme.dark'; subKey: 'settings.appearance.themeLightSub' | 'settings.appearance.themeSystemSub' | 'settings.appearance.themeDarkSub'; mockClass: string}[] = [
+			{value: 'light', labelKey: 'theme.light', subKey: 'settings.appearance.themeLightSub', mockClass: 'settings-theme-mock-light'},
+			{value: 'system', labelKey: 'theme.system', subKey: 'settings.appearance.themeSystemSub', mockClass: 'settings-theme-mock-system'},
+			{value: 'dark', labelKey: 'theme.dark', subKey: 'settings.appearance.themeDarkSub', mockClass: 'settings-theme-mock-dark'}
+		]
+		return (
+			<ToggleGroup
+				value={[uiTheme]}
+				onValueChange={arr => {
+					const nextTheme = arr[0]
+					if (!isUiTheme(nextTheme)) return
+					setUiTheme(nextTheme)
+					syncThemeToUrl(nextTheme)
+				}}
+				className="grid w-full grid-cols-1 gap-2.5 sm:grid-cols-3"
+				aria-label={t('settings.appearance.theme')}
+			>
+				{cards.map(card => {
+					const active = uiTheme === card.value
+					return (
+						<ToggleGroupItem
+							key={card.value}
+							value={card.value}
+							aria-label={t(card.labelKey)}
+							className={cn('flex h-auto flex-col items-stretch gap-2 rounded-xl border p-2.5 text-start whitespace-normal transition-colors', active ? 'border-primary bg-accent text-foreground' : 'border-border bg-secondary text-foreground hover:border-border-strong')}
+							data-testid={`theme-card-${card.value}`}
+						>
+							<span className={cn('settings-theme-mock', card.mockClass)} aria-hidden>
+								<span className="settings-theme-mock-bar" />
+								<span className="settings-theme-mock-line" />
+								<span className="settings-theme-mock-line settings-theme-mock-line-short" />
+							</span>
+							<span className="flex flex-col gap-0.5">
+								<span className="text-deck-action font-bold">{t(card.labelKey)}</span>
+								<span className="text-deck-micro font-normal text-muted-foreground">{t(card.subKey)}</span>
+							</span>
+						</ToggleGroupItem>
+					)
+				})}
+			</ToggleGroup>
+		)
+	}
+
 	return (
 		<ToggleGroup
 			value={[uiTheme]}

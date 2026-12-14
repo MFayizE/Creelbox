@@ -132,16 +132,16 @@ export async function prepareSingleReview(page: Page, videoId: string, subtitles
 	await page.locator('[data-testid="profiles-interactive-download"]').click()
 	await expect(page.locator('[data-testid="step-formats"]')).toBeVisible({timeout: 60_000})
 	await page.locator('[data-testid="btn-format-continue"]').click()
-	await expect(page.locator('[data-testid="step-review"]')).toBeVisible()
+	await expect(page.locator('[data-testid="step-options"]')).toBeVisible()
 	if (subtitles === 'english') {
-		await page.locator('[data-testid="review-row-subtitles-toggle"]').click()
 		await page
 			.getByTestId('subtitle-fields')
 			.getByRole('checkbox', {name: /english/i})
 			.first()
 			.click()
-		await page.locator('[data-testid="review-row-subtitles-toggle"]').click()
 	}
+	await clickContinue(page)
+	await expect(page.locator('[data-testid="step-confirm"]')).toBeVisible()
 }
 
 export async function preparePlaylistConfirm(page: Page, playlistUrl: string): Promise<void> {
@@ -151,13 +151,7 @@ export async function preparePlaylistConfirm(page: Page, playlistUrl: string): P
 	await clickContinue(page)
 	await expect(page.locator('[data-testid="step-playlist-presets"]')).toBeVisible()
 	await clickContinue(page)
-	await clickStepButtonIfPresent(page, 'step-sponsorblock', /continue/i)
-	await clickStepButtonIfPresent(page, 'step-output', /continue/i)
-	await page.waitForSelector('[data-testid="step-folder"]', {timeout: 5_000})
-	await page
-		.getByTestId('step-folder')
-		.getByRole('button', {name: /continue/i})
-		.click()
+	await clickStepButtonIfPresent(page, 'step-options', /continue/i)
 	await expect(page.locator('[data-testid="step-confirm"]')).toBeVisible()
 }
 

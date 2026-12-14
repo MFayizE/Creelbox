@@ -7,6 +7,7 @@ import {formatMode} from '../../store/wizard/formatMode.js'
 import {VideoSummaryCard} from '../shared/VideoSummaryCard.js'
 import {Spinner} from '../ui/spinner.js'
 import {Button} from '../ui/button.js'
+import {Card} from '../ui/card.js'
 import {VideoColumn} from './format/VideoColumn.js'
 import {BotWallNotice} from './format/BotWallNotice.js'
 import {RateLimitNotice} from './format/RateLimitNotice.js'
@@ -19,8 +20,6 @@ import {UrlStartOffer, VideoPartCallout, VideoPartPanel, VideoPartSwitch} from '
 import {SubtitleFields} from './SubtitleFields.js'
 import {SpeechBubble} from '../shared/SpeechBubble.js'
 
-// Cancel waits this long for users: most probes finish well before it, and a
-// button that flashes on every quick probe would be noise. Dev builds show it at once.
 const CANCEL_DELAY_MS = 120_000
 
 function useShownAfter(delayMs: number): boolean {
@@ -54,10 +53,10 @@ function FormatsLoading({onCancel}: {onCancel: () => void}): ReactNode {
 	)
 }
 
-// Single video, screen 1: what to download. Every option comes from the probe;
+// Single video, step 1: what to download. Every stream comes from the probe;
 // the download profile only decides what starts selected.
 export function StepFormatSelect(): ReactNode {
-	const {formatsLoading, wizardTitle, wizardThumbnail, wizardDuration, wizardWebpageUrl, wizardMediaKind, chapterCount, selectedVideoFormatId, audioSelection, setSelectedVideoFormatId, setVideoCodecFilter, setAudioSelection, back, openReview, cancelWizardProbe, silent} = useAppStore(
+	const {formatsLoading, wizardTitle, wizardThumbnail, wizardDuration, wizardWebpageUrl, wizardMediaKind, chapterCount, selectedVideoFormatId, audioSelection, setSelectedVideoFormatId, setVideoCodecFilter, setAudioSelection, back, advance, cancelWizardProbe, silent} = useAppStore(
 		useShallow(state => ({
 			formatsLoading: state.formatsLoading,
 			wizardTitle: state.wizardTitle,
@@ -72,7 +71,7 @@ export function StepFormatSelect(): ReactNode {
 			setVideoCodecFilter: state.setVideoCodecFilter,
 			setAudioSelection: state.setAudioSelection,
 			back: state.back,
-			openReview: state.openReview,
+			advance: state.advance,
 			cancelWizardProbe: state.cancelWizardProbe,
 			silent: formatMode(state) === 'video-only'
 		}))
@@ -83,42 +82,34 @@ export function StepFormatSelect(): ReactNode {
 
 	return (
 		<div className="wizard-step wizard-step-column flex flex-col gap-3" data-testid="step-formats">
-			{/* The step column caps this so a wide window keeps related controls (the mode switch, Whole video / Part) near what they act on. */}
-			<div className="@container flex flex-col gap-3">
+			<div className="@container flex flex-col gap-3 pb-4">
 				<VideoSummaryCard thumbnail={wizardThumbnail} title={wizardTitle} duration={wizardDuration} resolution={view.currentResolutionLabel} webpageUrl={wizardWebpageUrl} chapterCount={chapterCount} action={<VideoPartSwitch />} />
 
 				<VideoPartCallout />
-
 				<UrlStartOffer />
-
 				<VideoPartPanel />
-
 				<FormatProfileCallout />
 
-				<WizardProfileLine />
+				<Card className="gap-3.5 rounded-2xl border border-border bg-card p-4 shadow-none ring-0 sm:p-5">
+					<WizardProfileLine />
+					<FitNotices />
+					<BotWallNotice />
+					<RateLimitNotice />
 
-				<FitNotices />
-
-				<BotWallNotice />
-
-				<RateLimitNotice />
-
-				{wizardMediaKind === 'subtitles' ? (
-					<SubtitleFields />
-				) : wizardMediaKind === 'audio' ? (
-					<AudioColumn view={view.audio} mode={view.mode} audioSelection={audioSelection} onSelect={setAudioSelection} />
-				) : (
-					// One table under the other, each the full width of the step: a table
-					// reads down its columns, and two of them side by side would give
-					// neither enough width to hold Size and Bitrate without scrolling.
-					<div className="flex min-w-0 flex-col gap-6">
-						<VideoColumn view={view.video} selectedVideoFormatId={selectedVideoFormatId} onSelect={setSelectedVideoFormatId} onFilter={filter => void setVideoCodecFilter(filter)} />
-						{silent ? null : <AudioColumn view={view.audio} mode={view.mode} audioSelection={audioSelection} onSelect={setAudioSelection} />}
-					</div>
-				)}
+					{wizardMediaKind === 'subtitles' ? (
+						<SubtitleFields />
+					) : wizardMediaKind === 'audio' ? (
+						<AudioColumn view={view.audio} mode={view.mode} audioSelection={audioSelection} onSelect={setAudioSelection} />
+					) : (
+						<div className="flex min-w-0 flex-col gap-6">
+							<VideoColumn view={view.video} selectedVideoFormatId={selectedVideoFormatId} onSelect={setSelectedVideoFormatId} onFilter={filter => void setVideoCodecFilter(filter)} />
+							{silent ? null : <AudioColumn view={view.audio} mode={view.mode} audioSelection={audioSelection} onSelect={setAudioSelection} />}
+						</div>
+					)}
+				</Card>
 			</div>
 
-			<FormatFooter view={view} onBack={back} onContinue={() => openReview(null)} />
+			<FormatFooter view={view} onBack={back} onContinue={advance} />
 		</div>
 	)
 }

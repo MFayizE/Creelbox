@@ -10,6 +10,7 @@ import {resolveAppHdr} from '@renderer/lib/displayHdr.js'
 import {selectionOrderRows, selectionOrderSummary} from '@renderer/lib/selectionOrderRows.js'
 import {draftSelectionOrder, SMART_TV_MP4_BLOCKED_TIERS, type DownloadProfileDraft, type DownloadProfileDraftAction, type DownloadProfileHdr, type DownloadProfileNativeAudio, type DownloadProfileVideoCodec} from '../../store/wizard/downloadProfileDraft.js'
 import {Button} from '../ui/button.js'
+import {Alert, AlertDescription} from '../ui/alert.js'
 import {Collapsible, CollapsibleContent, CollapsibleTrigger} from '../ui/collapsible.js'
 import {FieldDescription, Field, FieldGroup, FieldTitle} from '../ui/field.js'
 import {ToggleGroup, ToggleGroupItem} from '../ui/toggle-group.js'
@@ -117,16 +118,24 @@ export function ProfileVideoPanel({draft, globalNativeAudioPreference, globalHdr
 					</ToggleGroup>
 				</Field>
 				<Collapsible open={advancedOpen} onOpenChange={setAdvancedOpen} className="flex flex-col gap-2">
-					<CollapsibleTrigger
-						render={
-							<Button type="button" variant="ghost" size="sm" className="justify-start gap-1.5 px-1" data-testid="profiles-editor-video-advanced-toggle">
-								<ChevronDown className={cn('transition-transform', advancedOpen ? '' : '-rotate-90')} aria-hidden />
-								{t('wizard.profileEditor.advanced')}
+					<div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+						<CollapsibleTrigger
+							render={
+								<Button type="button" variant="ghost" size="sm" className="justify-start gap-1.5 px-1" data-testid="profiles-editor-video-advanced-toggle">
+									<ChevronDown className={cn('transition-transform', advancedOpen ? '' : '-rotate-90')} aria-hidden />
+									{t('wizard.profileEditor.advanced')}
+								</Button>
+							}
+						/>
+						{order ? (
+							<Button type="button" variant="ghost" size="xs" aria-expanded={orderOpen} aria-controls="profiles-editor-selection-order-panel" onClick={() => setOrderOpen(current => !current)} className="gap-1 text-selected-foreground" data-testid="profiles-editor-selection-order-toggle">
+								<ListOrdered aria-hidden />
+								{t('wizard.profileEditor.howProfilePicks')}
 							</Button>
-						}
-					/>
+						) : null}
+					</div>
 					<CollapsibleContent>
-						<FieldGroup className="gap-3" data-testid="profiles-editor-video-advanced">
+						<FieldGroup className="grid grid-cols-1 gap-3 border-t border-border pt-2.5 sm:grid-cols-2" data-testid="profiles-editor-video-advanced">
 							<div className="flex flex-col gap-1">
 								<ProfileSelect label={t('wizard.profileEditor.field.fileType')} value={fileType} options={fileTypeOptions} onValueChange={next => onAction({type: 'set-file-type', fileType: next})} testId="profiles-editor-video-file-type" />
 								<FieldDescription>{goal === 'smart-tv' ? `${fileTypeDescription} ${t('fileType.smartTvNoWebm')}` : fileTypeDescription}</FieldDescription>
@@ -143,31 +152,31 @@ export function ProfileVideoPanel({draft, globalNativeAudioPreference, globalHdr
 								<ProfileSelect label={t('aiUpscaled.label')} value={aiUpscaled} options={aiUpscaledOptions} onValueChange={next => onAction({type: 'set-ai-upscaled', aiUpscaled: next})} testId="profiles-editor-ai-upscaled" />
 								<FieldDescription>{t('aiUpscaled.description')}</FieldDescription>
 							</div>
-							{mediaMode === 'video-audio' ? <ProfileSelect label={t('wizard.profileEditor.field.nativeAudio')} value={nativeAudio} options={nativeAudioOptions} onValueChange={next => onAction({type: 'set-native-audio', nativeAudio: next})} testId="profiles-editor-native-audio" /> : null}
+							{mediaMode === 'video-audio' ? (
+								<div className="sm:col-span-2">
+									<ProfileSelect label={t('wizard.profileEditor.field.nativeAudio')} value={nativeAudio} options={nativeAudioOptions} onValueChange={next => onAction({type: 'set-native-audio', nativeAudio: next})} testId="profiles-editor-native-audio" />
+								</div>
+							) : null}
 						</FieldGroup>
 					</CollapsibleContent>
 				</Collapsible>
 				{order ? (
-					<Collapsible open={orderOpen} onOpenChange={setOrderOpen} className="flex flex-col gap-1.5" data-testid="profiles-editor-selection-order">
-						<div className="flex items-center justify-between gap-2">
-							<span className="text-xs text-subtle-foreground">{selectionOrderSummary(t, order)}</span>
-							<CollapsibleTrigger
-								render={
-									<Button type="button" variant="ghost" size="xs" className="gap-1" data-testid="profiles-editor-selection-order-toggle">
-										<ListOrdered aria-hidden />
-										{t('selectionOrder.editorTitle')}
-									</Button>
-								}
-							/>
-						</div>
-						<CollapsibleContent render={<ol className="flex flex-col gap-1 ps-4 text-xs" data-testid="profiles-editor-selection-order-list" />}>
-							{selectionOrderRows(t, order).map(row => (
-								<li key={`${row.label}-${row.reason}`}>
-									<span className="font-medium text-foreground">{row.label}</span> <span className="text-subtle-foreground">· {row.reason}</span>
-								</li>
-							))}
-						</CollapsibleContent>
-					</Collapsible>
+					<Alert variant="info" size="sm" data-testid="profiles-editor-selection-order">
+						<AlertDescription className="flex flex-col gap-1.5">
+							<span className="font-semibold text-foreground">{selectionOrderSummary(t, order)}</span>
+							{orderOpen ? (
+								<div id="profiles-editor-selection-order-panel">
+									<ol className="flex flex-col gap-1 ps-4 text-xs" data-testid="profiles-editor-selection-order-list">
+										{selectionOrderRows(t, order).map(row => (
+											<li key={`${row.label}-${row.reason}`}>
+												<span className="font-medium text-foreground">{row.label}</span> <span className="text-subtle-foreground">· {row.reason}</span>
+											</li>
+										))}
+									</ol>
+								</div>
+							) : null}
+						</AlertDescription>
+					</Alert>
 				) : null}
 			</FieldGroup>
 		</Panel>

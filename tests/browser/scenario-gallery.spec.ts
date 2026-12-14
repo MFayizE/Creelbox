@@ -149,7 +149,7 @@ test('audio track quality scenarios render quality bars, languages and channel l
 // A single video's last step is Review; a playlist's is Confirm.
 test('mockStep opens screen presets directly to their last step', async ({page}) => {
 	await openWithParams(page, 'scenario=single-normal&mockStep=confirm')
-	await expect(page.getByTestId('step-review')).toBeVisible({timeout: 6_000})
+	await expect(page.getByTestId('step-confirm')).toBeVisible({timeout: 6_000})
 
 	await openWithParams(page, 'scenario=playlist-normal&mockStep=confirm')
 	await expect(page.getByTestId('step-confirm')).toBeVisible({timeout: 6_000})
@@ -311,8 +311,8 @@ test('wizard footer stays the bottom bar of the glass stage across wizard screen
 		await waitForPlaylist(page)
 		await expectWizardFooterFlush(page)
 
-		await openWithParams(page, 'scenario=playlist-normal&mockStep=output')
-		await expect(page.getByTestId('step-output')).toBeVisible({timeout: 6_000})
+		await openWithParams(page, 'scenario=playlist-normal&mockStep=options')
+		await expect(page.getByTestId('step-options')).toBeVisible({timeout: 6_000})
 		await expectWizardFooterFlush(page)
 	}
 })

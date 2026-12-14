@@ -63,13 +63,13 @@ function FilenameTemplatePreview({value, singleVideo}: {value: string; singleVid
 	const previewsDiffer = preview !== null && playlistPreview !== null && preview !== playlistPreview
 	if (!preview) return null
 	return (
-		<div className="flex flex-col gap-0.5">
-			<p className="font-mono text-caption text-subtle-foreground" data-testid="filename-template-preview">
+		<div className="settings-live-path flex flex-col gap-0.5 rounded-deck-chip px-3 py-2">
+			<p className="wrap-anywhere font-mono text-caption text-foreground" data-testid="filename-template-preview">
 				{previewsDiffer ? `${t('filenameTemplate.previewSingle')}: ` : ''}
 				{preview}
 			</p>
 			{previewsDiffer ? (
-				<p className="font-mono text-caption text-subtle-foreground" data-testid="filename-template-preview-playlist">
+				<p className="wrap-anywhere font-mono text-caption text-muted-foreground" data-testid="filename-template-preview-playlist">
 					{`${t('filenameTemplate.previewPlaylist')}: `}
 					{playlistPreview}
 				</p>

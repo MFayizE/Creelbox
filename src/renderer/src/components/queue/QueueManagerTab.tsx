@@ -104,9 +104,12 @@ export function QueueManagerTab(): ReactNode {
 	// otherwise (same concern as the playlist-profiles table's contextIdSet).
 	const contextIdSet = useMemo(() => new Set(contextIds), [contextIds])
 	const contextItems = useQueueItemsWithIds(queue, contextIdSet)
+	const queueIdSignature = useMemo(() => queue.map(item => item.id).join('\0'), [queue])
+	const queueRef = useRef(queue)
+	queueRef.current = queue
 	useEffect(() => {
-		dispatch({type: 'prune-ids', liveIds: new Set(queue.map(item => item.id))})
-	}, [queue])
+		dispatch({type: 'prune-ids', liveIds: new Set(queueRef.current.map(item => item.id))})
+	}, [queueIdSignature])
 
 	const runSelectionAction = useCallback(
 		(action: QueueSelectionAction, ids = selectedIdList): void => {
@@ -221,22 +224,24 @@ export function QueueManagerTab(): ReactNode {
 	const cancelProbing = useCallback((itemId: string): void => void cancelItemDownload(itemId), [cancelItemDownload])
 	// Select-all means every row the filters leave, not every row in the queue:
 	// ticking the box should only ever gather what is in front of you.
-	const shownIds = useMemo(() => filteredQueue.map(item => item.id), [filteredQueue])
-	const allChecked = shownIds.length > 0 && shownIds.every(id => selectedIds.has(id))
+	const shownIdsKey = useMemo(() => filteredQueue.map(item => item.id).join('\0'), [filteredQueue])
+	const stableShownIds = useMemo(() => (shownIdsKey === '' ? [] : shownIdsKey.split('\0')), [shownIdsKey])
+	const allChecked = stableShownIds.length > 0 && stableShownIds.every(id => selectedIds.has(id))
+	const someChecked = useMemo(() => stableShownIds.some(id => selectedIds.has(id)), [stableShownIds, selectedIds])
 	const selectionColumn = useMemo<QueueSelectionColumn>(
 		() => ({
 			isChecked: itemId => selectedIds.has(itemId),
 			onToggle: itemId => dispatchSelection({type: 'toggle', id: itemId}),
-			onToggleAll: () => dispatchSelection(allChecked ? {type: 'clear'} : {type: 'set', ids: shownIds}),
+			onToggleAll: () => dispatchSelection(allChecked ? {type: 'clear'} : {type: 'set', ids: stableShownIds}),
 			allChecked,
-			someChecked: shownIds.some(id => selectedIds.has(id)),
+			someChecked,
 			onRowAction: (action, itemId) =>
 				runSelectedAction(
 					action,
-					queue.filter(item => item.id === itemId)
+					queueRef.current.filter(item => item.id === itemId)
 				)
 		}),
-		[allChecked, dispatchSelection, queue, runSelectedAction, selectedIds, shownIds]
+		[allChecked, someChecked, dispatchSelection, runSelectedAction, selectedIds, stableShownIds]
 	)
 	const columns = useQueueManagerColumns({expandedIds, onToggleExpanded: toggleExpanded, onCancelProbing: cancelProbing, t})
 

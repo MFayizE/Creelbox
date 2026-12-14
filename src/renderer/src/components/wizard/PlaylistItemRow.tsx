@@ -2,15 +2,19 @@ import type {ReactNode} from 'react'
 import {useTranslation} from 'react-i18next'
 import type {VirtualItem} from '@tanstack/react-virtual'
 import {Trash2} from 'lucide-react'
-import type {PlaylistEntry} from '@shared/types.js'
+import type {DownloadProfile, DownloadProfileRef, PlaylistEntry} from '@shared/types.js'
 import type {BulkMetadataItemStatus} from '../../store/types.js'
 import {Badge} from '../ui/badge.js'
 import {cn} from '@renderer/lib/utils.js'
 import {Checkbox} from '../ui/checkbox.js'
 import {ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuTrigger} from '../ui/context-menu.js'
+import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from '../ui/select.js'
 import {formatEntryDuration} from '@renderer/lib/formatDuration.js'
+import {profileDisplayName} from '@renderer/lib/profileName.js'
+import type {ProfilePickerOption} from './profilePickerOptions.js'
 
-// A settled ('done') or untracked row shows no status line.
+const BATCH_DEFAULT_OPTION = '__batch_default__'
+
 const BULK_ROW_STATUS_KEYS = {pending: 'wizard.playlist.bulkRowWaiting', resolving: 'wizard.playlist.bulkRowResolving', failed: 'wizard.playlist.bulkRowFailed'} as const satisfies Record<Exclude<BulkMetadataItemStatus, 'done'>, string>
 
 type BulkRowStatusKey = (typeof BULK_ROW_STATUS_KEYS)[keyof typeof BULK_ROW_STATUS_KEYS]
@@ -27,19 +31,21 @@ interface PlaylistItemRowProps {
 	checked: boolean
 	isAlreadyDownloaded: boolean
 	bulkRowStatus: BulkMetadataItemStatus | undefined
-	// Ids a "Remove from list" on this row acts on — bound once per row so the
-	// click handler and the count label agree on exactly the same set.
 	removalTargets: string[]
 	isBulk: boolean
 	hasAnyThumbnail: boolean
 	onSelectedChange: (id: string, selected: boolean) => void
 	onRemove: (ids: string[]) => void
+	inlineProfileMode?: boolean
+	assignedProfile?: DownloadProfile | null
+	profileOptions?: readonly ProfilePickerOption[]
+	onAssignProfile?: (entryId: string, ref: DownloadProfileRef | null) => void
 }
 
 function PlaylistItemThumbnail({thumbnail}: {thumbnail: string | undefined}): ReactNode {
 	const {t} = useTranslation()
-	if (!thumbnail) return <div className="h-8 w-[56px] shrink-0 rounded-sm bg-muted" />
-	return <img src={thumbnail} alt={t('wizard.playlist.thumbnailAlt')} referrerPolicy="no-referrer" className="h-8 w-[56px] shrink-0 rounded-sm object-cover" loading="lazy" />
+	if (!thumbnail) return <div className="h-7 w-11 shrink-0 rounded-md border border-border bg-muted sm:h-[34px] sm:w-[58px]" />
+	return <img src={thumbnail} alt={t('wizard.playlist.thumbnailAlt')} referrerPolicy="no-referrer" className="h-7 w-11 shrink-0 rounded-md border border-border object-cover sm:h-[34px] sm:w-[58px]" loading="lazy" />
 }
 
 function PlaylistItemSubline({entry, isBulk, bulkRowStatus}: {entry: PlaylistEntry; isBulk: boolean; bulkRowStatus: BulkMetadataItemStatus | undefined}): ReactNode {
@@ -62,60 +68,89 @@ function PlaylistItemSubline({entry, isBulk, bulkRowStatus}: {entry: PlaylistEnt
 	)
 }
 
-export function PlaylistItemRow({entry, virtualRow, measureElement, checked, isAlreadyDownloaded, bulkRowStatus, removalTargets, isBulk, hasAnyThumbnail, onSelectedChange, onRemove}: PlaylistItemRowProps): ReactNode {
+export function PlaylistItemRow({entry, virtualRow, measureElement, checked, isAlreadyDownloaded, bulkRowStatus, removalTargets, isBulk, hasAnyThumbnail, onSelectedChange, onRemove, inlineProfileMode = false, assignedProfile = null, profileOptions = [], onAssignProfile}: PlaylistItemRowProps): ReactNode {
 	const {t} = useTranslation()
-	// A row that is itself a playlist/channel/album: shown so the list
-	// isn't empty, but not downloadable — its URL addresses a whole set.
 	const isPlaylistRow = entry.isContainer === true
+	const currentSelectValue = assignedProfile ? assignedProfile.id : BATCH_DEFAULT_OPTION
+	const batchDefaultLabel = t('wizard.playlist.inlineBatchDefault')
+
 	return (
-		<ContextMenu>
-			<ContextMenuTrigger
-				render={
-					// react-doctor-disable-next-line react-doctor/prefer-tag-over-role
-					<div
-						role="checkbox"
-						aria-checked={checked}
-						tabIndex={0}
-						data-index={virtualRow.index}
-						data-testid={`playlist-item-row-${entry.id}`}
-						ref={measureElement}
-						style={{position: 'absolute', top: virtualRow.start, left: 0, right: 0}}
-						aria-disabled={isPlaylistRow}
-						className={cn('flex items-center gap-2 px-3 py-2', isPlaylistRow ? 'cursor-default opacity-70' : 'cursor-pointer hover:bg-muted/50')}
-						onClick={() => onSelectedChange(entry.id, !checked)}
-						onKeyDown={e => {
-							if (e.key === ' ' || e.key === 'Enter') {
-								e.preventDefault()
-								onSelectedChange(entry.id, !checked)
-							}
-						}}
-					>
-						<Checkbox checked={checked} disabled={isPlaylistRow} onCheckedChange={v => onSelectedChange(entry.id, !!v)} onClick={e => e.stopPropagation()} />
-						{hasAnyThumbnail ? <PlaylistItemThumbnail thumbnail={entry.thumbnail} /> : null}
-						<span className="min-w-0 flex-1">
-							<span className="block truncate text-sm">{entry.title}</span>
-							<PlaylistItemSubline entry={entry} isBulk={isBulk} bulkRowStatus={bulkRowStatus} />
-						</span>
-						{isPlaylistRow && (
-							<Badge variant="secondary" size="sm" className="shrink-0 text-muted-foreground">
-								{t('wizard.playlist.nestedPlaylistBadge')}
-							</Badge>
-						)}
-						{isAlreadyDownloaded && (
-							<Badge variant="secondary" size="sm" className="shrink-0 text-muted-foreground">
-								{t('wizard.playlist.alreadyDownloaded')}
-							</Badge>
-						)}
-						<span className="shrink-0 text-xs text-muted-foreground">{formatEntryDuration(entry.duration, t('wizard.playlist.durationUnknown'))}</span>
-					</div>
-				}
-			/>
-			<ContextMenuContent className="min-w-48">
-				<ContextMenuItem variant="destructive" onClick={() => onRemove(removalTargets)}>
-					<Trash2 size={14} aria-hidden />
-					{t('wizard.playlist.removeFromListCount', {count: removalTargets.length})}
-				</ContextMenuItem>
-			</ContextMenuContent>
-		</ContextMenu>
+		<div ref={measureElement} data-index={virtualRow.index} style={{position: 'absolute', top: virtualRow.start, left: 0, right: 0}} className="pb-1.5">
+			<ContextMenu>
+				<ContextMenuTrigger
+					render={
+						// react-doctor-disable-next-line react-doctor/prefer-tag-over-role
+						<div
+							role="checkbox"
+							aria-checked={checked}
+							tabIndex={0}
+							data-index={virtualRow.index}
+							data-testid={`playlist-item-row-${entry.id}`}
+							aria-disabled={isPlaylistRow}
+							className={cn('flex items-center gap-2.5 rounded-xl border px-2.5 py-2 transition-colors', isPlaylistRow ? 'cursor-default border-border bg-secondary/50 opacity-70' : checked ? 'cursor-pointer border-accent-border bg-accent/55' : 'cursor-pointer border-border bg-secondary hover:border-border-strong')}
+							onClick={() => onSelectedChange(entry.id, !checked)}
+							onKeyDown={e => {
+								if (e.key === ' ' || e.key === 'Enter') {
+									e.preventDefault()
+									onSelectedChange(entry.id, !checked)
+								}
+							}}
+						>
+							<Checkbox checked={checked} disabled={isPlaylistRow} onCheckedChange={v => onSelectedChange(entry.id, !!v)} onClick={e => e.stopPropagation()} />
+							<span className="w-5 shrink-0 text-end text-deck-micro font-medium text-subtle-foreground tabular-nums">{entry.playlistIndex}</span>
+							{hasAnyThumbnail ? <PlaylistItemThumbnail thumbnail={entry.thumbnail} /> : null}
+							<span className="min-w-0 flex-1">
+								<span className="block truncate text-deck-action font-semibold text-foreground">{entry.title}</span>
+								<PlaylistItemSubline entry={entry} isBulk={isBulk} bulkRowStatus={bulkRowStatus} />
+							</span>
+							{isPlaylistRow && (
+								<Badge variant="secondary" size="sm" className="shrink-0 text-muted-foreground">
+									{t('wizard.playlist.nestedPlaylistBadge')}
+								</Badge>
+							)}
+							{isAlreadyDownloaded && (
+								<Badge variant="secondary" size="sm" className="shrink-0 text-muted-foreground">
+									{t('wizard.playlist.alreadyDownloaded')}
+								</Badge>
+							)}
+							{inlineProfileMode && !isPlaylistRow && onAssignProfile ? (
+								<div className="shrink-0">
+									<Select
+										value={currentSelectValue}
+										onValueChange={val => {
+											if (!val || val === BATCH_DEFAULT_OPTION) {
+												onAssignProfile(entry.id, null)
+												return
+											}
+											const chosen = profileOptions.find(option => option.profile.id === val)
+											if (chosen) onAssignProfile(entry.id, chosen.ref)
+										}}
+									>
+										<SelectTrigger size="sm" onClick={e => e.stopPropagation()} onKeyDown={e => e.stopPropagation()} className={cn('h-7 max-w-36 border-accent-border bg-card text-xs font-semibold', assignedProfile ? 'text-selected-foreground' : 'text-muted-foreground')} data-testid={`inline-profile-${entry.id}`}>
+											<SelectValue>{assignedProfile ? profileDisplayName(assignedProfile) : batchDefaultLabel}</SelectValue>
+										</SelectTrigger>
+										<SelectContent align="end">
+											<SelectItem value={BATCH_DEFAULT_OPTION}>{batchDefaultLabel}</SelectItem>
+											{profileOptions.map(option => (
+												<SelectItem key={option.profile.id} value={option.profile.id}>
+													{profileDisplayName(option.profile)}
+												</SelectItem>
+											))}
+										</SelectContent>
+									</Select>
+								</div>
+							) : null}
+							<span className="shrink-0 text-xs text-muted-foreground tabular-nums">{formatEntryDuration(entry.duration, t('wizard.playlist.durationUnknown'))}</span>
+						</div>
+					}
+				/>
+				<ContextMenuContent className="min-w-48">
+					<ContextMenuItem variant="destructive" onClick={() => onRemove(removalTargets)}>
+						<Trash2 size={14} aria-hidden />
+						{t('wizard.playlist.removeFromListCount', {count: removalTargets.length})}
+					</ContextMenuItem>
+				</ContextMenuContent>
+			</ContextMenu>
+		</div>
 	)
 }

@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import {fireEvent, render, screen, waitFor, within} from '@testing-library/react'
-import {beforeEach, describe, expect, it, vi} from 'vite-plus/test'
+import {beforeAll, beforeEach, describe, expect, it, vi} from 'vite-plus/test'
+import {preloadHomeTabs} from '@renderer/components/wizard/homeTabsLazy.js'
 import {AppShell} from '@renderer/components/layout/AppShell.js'
 import {StepUrlInput} from '@renderer/components/wizard/StepUrlInput.js'
 import {MixedUrlPromptDialog} from '@renderer/components/wizard/MixedUrlPromptDialog.js'
@@ -73,6 +74,8 @@ function resetStore(settings: AppSettings): void {
 		queue: []
 	})
 }
+
+beforeAll(() => preloadHomeTabs())
 
 beforeEach(() => {
 	window.history.replaceState(null, '', '/')

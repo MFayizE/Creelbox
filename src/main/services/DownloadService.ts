@@ -394,7 +394,7 @@ export class DownloadService extends EventEmitter {
 				logger.info('Cancelling paused job — cleaning up its temp dir', {jobId, outputDir: paused.job.outputDir, tempDir: paused.tempDir ?? null})
 				this.pausedJobs.delete(jobId)
 				this.explore.launchGate.resetJob(jobId)
-				if (paused.tempDir) await this.cleanupTempDirByPath(paused.tempDir)
+				if (paused.tempDir) await this.cleanupTempDirByPath(paused.tempDir, paused.job.outputDir)
 				return ok({cancelled: true})
 			}
 
@@ -408,7 +408,7 @@ export class DownloadService extends EventEmitter {
 		await Promise.all(
 			[...this.pausedJobs.values()].map(async paused => {
 				this.explore.launchGate.resetJob(paused.job.id)
-				if (paused.tempDir) await this.cleanupTempDirByPath(paused.tempDir)
+				if (paused.tempDir) await this.cleanupTempDirByPath(paused.tempDir, paused.job.outputDir)
 			})
 		)
 		this.pausedJobs.clear()
@@ -482,8 +482,8 @@ export class DownloadService extends EventEmitter {
 		return ok({cancelled: true})
 	}
 
-	private async cleanupTempDirByPath(tempDir: string): Promise<void> {
-		await cleanupTempDirByPath(tempDir)
+	private async cleanupTempDirByPath(tempDir: string, outputDir?: string): Promise<void> {
+		await cleanupTempDirByPath(tempDir, outputDir)
 	}
 
 	private consumeProgress(active: ActiveDownload, text: string): void {
