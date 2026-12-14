@@ -471,10 +471,15 @@ export class ExploreViewHost {
 			for (const tab of this.tabs) {
 				tab.resumeUrl = null
 				tab.snapshot = null
+				if (!tab.view) {
+					tab.url = ''
+					tab.title = ''
+				}
 			}
 		}
 		this.verifiedSignedOut = false
 		this.setSignedIn(false)
+		this.emitTabs()
 		const active = this.activeTab()
 		if (active.view && !active.atHome) await this.loadInTab(active, this.homeUrl)
 	}
