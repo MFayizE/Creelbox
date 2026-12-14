@@ -41,12 +41,21 @@ function makeHost() {
 		setMuted: vi.fn(),
 		signOut: vi.fn().mockResolvedValue(undefined),
 		getState: vi.fn().mockReturnValue(STATE),
+		getTabs: vi.fn().mockReturnValue({tabs: [{id: 'tab-1', title: 'YouTube', url: 'https://www.youtube.com/', atHome: false, muted: false}], activeTabId: 'tab-1'}),
+		tabCommand: vi.fn().mockResolvedValue({
+			tabs: [
+				{id: 'tab-1', title: 'YouTube', url: 'https://www.youtube.com/', atHome: false, muted: false},
+				{id: 'tab-2', title: '', url: 'https://www.youtube.com/watch?v=abc', atHome: false, muted: false}
+			],
+			activeTabId: 'tab-2'
+		}),
 		capture: vi.fn<() => Promise<string | null>>().mockResolvedValue(null),
 		destroy: vi.fn(),
 		applyProxySetting: vi.fn().mockResolvedValue(undefined),
 		applyAdBlockSetting: vi.fn().mockResolvedValue(undefined),
 		applyIdleUnloadSetting: vi.fn(),
-		applyZoomSetting: vi.fn()
+		applyZoomSetting: vi.fn(),
+		applyThemeSetting: vi.fn()
 	}
 }
 
@@ -225,7 +234,21 @@ describe('explore IPC handlers', () => {
 
 	it('re-registering does not stack handlers', () => {
 		registerExploreHandlers({exploreView: host})
-		expect(handlers.size).toBe(8)
+		expect(handlers.size).toBe(10)
+	})
+
+	it('forwards tab commands and returns tabs state', async () => {
+		expect((await invoke(IPC_CHANNELS.exploreTabCommand, {kind: 'open', url: 'https://www.youtube.com/watch?v=abc'})).ok).toBe(true)
+		expect(host.tabCommand).toHaveBeenCalledWith({kind: 'open', url: 'https://www.youtube.com/watch?v=abc'})
+		const tabsResult = await invoke(IPC_CHANNELS.exploreGetTabs)
+		expect(tabsResult.ok).toBe(true)
+		expect(host.getTabs).toHaveBeenCalledOnce()
+	})
+
+	it('rejects blocked URLs inside tab open commands', async () => {
+		const res = await invoke(IPC_CHANNELS.exploreTabCommand, {kind: 'open', url: 'https://accounts.google.com/'})
+		expect(res.ok).toBe(false)
+		expect(host.tabCommand).not.toHaveBeenCalled()
 	})
 })
 
@@ -383,5 +406,13 @@ describe('settings update applies a toggled ad blocker to the Explore view', () 
 		expect((await invoke(IPC_CHANNELS.settingsUpdate, {common: {exploreIdleUnload}})).ok).toBe(true)
 		expect(host.applyIdleUnloadSetting).toHaveBeenCalledOnce()
 		expect(host.applyAdBlockSetting).not.toHaveBeenCalled()
+	})
+
+	it('applies theme to the Explore view when uiTheme changes, and only then', async () => {
+		const host = setup()
+		expect((await invoke(IPC_CHANNELS.settingsUpdate, {common: {uiTheme: 'light'}})).ok).toBe(true)
+		expect(host.applyThemeSetting).toHaveBeenCalledOnce()
+		await invoke(IPC_CHANNELS.settingsUpdate, {common: {proxyUrl: ''}})
+		expect(host.applyThemeSetting).toHaveBeenCalledOnce()
 	})
 })

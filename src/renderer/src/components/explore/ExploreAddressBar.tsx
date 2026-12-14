@@ -15,12 +15,14 @@ interface ExploreAddressBarProps {
 	onSubmit: (text: string) => Promise<boolean>
 	// The text changed, or Esc was pressed: whatever Enter last said is stale.
 	onEdit: () => void
+	// Optional inline control inside the pill's right edge (e.g. Sniffer pill).
+	trailing?: ReactNode
 }
 
 // P2-R45: an omnibox: any link opens, plain text searches the chosen engine. Focus selects the whole address so a
 // paste replaces it; Esc or leaving the bar puts the page's address back.
 // Nothing is judged while the user types: only Enter (see onSubmit).
-export function ExploreAddressBar({url, searchEngine, onSubmit, onEdit}: ExploreAddressBarProps): ReactNode {
+export function ExploreAddressBar({url, searchEngine, onSubmit, onEdit, trailing}: ExploreAddressBarProps): ReactNode {
 	const {t} = useTranslation()
 	const [draft, setDraft] = useState<string | null>(null)
 	// The mouse-up that ends a focusing click would collapse the selection.
@@ -61,7 +63,7 @@ export function ExploreAddressBar({url, searchEngine, onSubmit, onEdit}: Explore
 		// The address is a pill with its scheme on the lead edge: an unencrypted
 		// page is worth noticing before typing into it, and "http" at the start of
 		// a long address is not something anyone reads.
-		<InputGroup className="h-7 min-w-24 flex-1 basis-40">
+		<InputGroup className="explore-url-pill h-9 min-w-0 flex-1 overflow-hidden">
 			<InputGroupAddon align="inline-start">
 				<Hint label={t(key)}>
 					<span className={tone} data-testid="explore-address-scheme" data-scheme={scheme}>
@@ -97,9 +99,14 @@ export function ExploreAddressBar({url, searchEngine, onSubmit, onEdit}: Explore
 					onEdit()
 				}}
 				onKeyDown={onKeyDown}
-				className="font-mono text-xs text-muted-foreground focus:text-foreground md:text-xs"
+				className="min-w-0 font-mono text-xs text-muted-foreground focus:text-foreground md:text-xs"
 				data-testid="explore-address"
 			/>
+			{trailing ? (
+				<InputGroupAddon align="inline-end" className="pe-1.5">
+					{trailing}
+				</InputGroupAddon>
+			) : null}
 		</InputGroup>
 	)
 }

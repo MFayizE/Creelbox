@@ -1,5 +1,6 @@
 import {useState, type ReactNode} from 'react'
 import {useTranslation} from 'react-i18next'
+import {useShallow} from 'zustand/react/shallow'
 import {Copy, FolderOpen, RotateCcw} from 'lucide-react'
 import type {QueueItem} from '@shared/types.js'
 import type {QueueItemStatus} from '@shared/schemas.js'
@@ -8,12 +9,14 @@ import {Empty, EmptyDescription, EmptyHeader, EmptyTitle} from '../ui/empty.js'
 import {ToggleGroup, ToggleGroupItem} from '../ui/toggle-group.js'
 import {Inspector} from '../console/Inspector.js'
 import {KeyValue, KeyValueList} from '../console/KeyValue.js'
-import {StatePill, type StateTone} from '../console/StatePill.js'
+import type {StateTone} from '../console/StatePill.js'
 import {useCopyFeedback} from '../shared/useCopyFeedback.js'
 import {formatLocalizedError, useAppStore} from '../../store/useAppStore.js'
+import {selectItemTransfer} from '../../store/queueTransfers.js'
 import {QueueInspectorLogs} from './QueueInspectorLogs.js'
-import {QUEUE_STATUS_LABEL_KEYS} from './queueManagerActions.js'
-import {humanSize} from '@shared/format.js'
+import {QueueStatusBadge} from './QueueStatusBadge.js'
+import {formatTransferRate, queueItemSizeBytes} from './queueFileSize.js'
+import {compactSize, humanSize} from '@shared/format.js'
 import {requestedSubtitles} from '@shared/subtitleTracks.js'
 
 const COPIED_MS = 1_600
@@ -47,16 +50,24 @@ function sponsorBlockSummary(item: QueueItem, off: string): string | null {
 // What the selected row actually is. Everything here comes from the queue
 // snapshot the renderer already holds — nothing is invented, and a fact the
 // snapshot does not carry says so rather than showing a plausible blank.
-export function QueueInspector({item, onRemove}: {item: QueueItem | null; onRemove?: (item: QueueItem) => void}): ReactNode {
-	const {t} = useTranslation()
-	const [tab, setTab] = useState<'details' | 'files' | 'logs'>('details')
+export type QueueInspectorTab = 'details' | 'files' | 'logs'
+
+export function QueueInspector({item, onRemove, onClose, tab: controlledTab, onTabChange, className}: {item: QueueItem | null; onRemove?: (item: QueueItem) => void; onClose?: () => void; tab?: QueueInspectorTab; onTabChange?: (tab: QueueInspectorTab) => void; className?: string}): ReactNode {
+	const {t, i18n} = useTranslation()
+	const [uncontrolledTab, setUncontrolledTab] = useState<QueueInspectorTab>('details')
+	const tab = controlledTab ?? uncontrolledTab
+	const setTab = (next: QueueInspectorTab): void => {
+		setUncontrolledTab(next)
+		onTabChange?.(next)
+	}
 	const openItemFolder = useAppStore(state => state.openItemFolder)
 	const retryQueueItem = useAppStore(state => state.retryQueueItem)
+	const speedBps = useAppStore(useShallow(state => (item ? (selectItemTransfer(state, item.id)?.speedBps ?? 0) : 0)))
 	const {copied, markCopied} = useCopyFeedback(COPIED_MS)
 
 	if (!item) {
 		return (
-			<Inspector label={t('queue.inspector.label')} heading={t('queue.inspector.emptyTitle')} testId="queue-inspector">
+			<Inspector label={t('queue.inspector.label')} heading={t('queue.inspector.emptyTitle')} onClose={onClose} closeLabel={t('common.close')} testId="queue-inspector" className={className}>
 				<Empty data-testid="queue-inspector-empty">
 					<EmptyHeader>
 						<EmptyTitle>{t('queue.inspector.emptyTitle')}</EmptyTitle>
@@ -69,25 +80,30 @@ export function QueueInspector({item, onRemove}: {item: QueueItem | null; onRemo
 
 	const host = hostOf(item.url)
 	const files = item.artifacts.filter(artifact => !artifact.internal)
+	const sizeBytes = queueItemSizeBytes(item.artifacts)
 	const sponsorBlock = sponsorBlockSummary(item, t('queue.inspector.off'))
+	const progressText = item.status === 'running' ? `${Math.round(item.progressPercent)}%${speedBps > 0 ? ` • ${formatTransferRate(speedBps)}` : ''}` : item.progressDetail
 
 	return (
 		<Inspector
 			label={t('queue.inspector.label')}
 			heading={item.title}
 			subheading={[host, item.formatLabel].filter(Boolean).join(' · ') || undefined}
+			onClose={onClose}
+			closeLabel={t('common.close')}
 			testId="queue-inspector"
+			className={className}
 			footer={
 				<>
 					{/* A failed download leads with the answer to it; anything else
 					    leads with where it was saved. */}
 					{item.status === 'error' ? (
-						<Button type="button" variant="glow" size="sm" className="flex-1" onClick={() => void retryQueueItem(item.id)} data-testid="queue-inspector-retry">
+						<Button type="button" variant="glow" size="default" className="flex-1 font-bold" onClick={() => void retryQueueItem(item.id)} data-testid="queue-inspector-retry">
 							<RotateCcw aria-hidden />
 							{t('queue.item.retry')}
 						</Button>
 					) : (
-						<Button type="button" variant="outline" size="sm" className="flex-1" onClick={() => void openItemFolder(item.id)} data-testid="queue-inspector-open">
+						<Button type="button" variant="outline" size="default" className="flex-1 bg-card font-semibold" onClick={() => void openItemFolder(item.id)} data-testid="queue-inspector-open">
 							<FolderOpen aria-hidden />
 							{t('queue.inspector.openFolder')}
 						</Button>
@@ -95,8 +111,8 @@ export function QueueInspector({item, onRemove}: {item: QueueItem | null; onRemo
 					<Button
 						type="button"
 						variant="outline"
-						size="sm"
-						className="flex-1"
+						size="default"
+						className="flex-1 bg-card font-semibold"
 						onClick={() => {
 							void navigator.clipboard.writeText(item.url)
 							markCopied(true)
@@ -107,7 +123,7 @@ export function QueueInspector({item, onRemove}: {item: QueueItem | null; onRemo
 						{copied ? t('queue.inspector.copied') : t('queue.inspector.copyLink')}
 					</Button>
 					{onRemove ? (
-						<Button type="button" variant="outline" size="sm" onClick={() => onRemove(item)} data-testid="queue-inspector-remove">
+						<Button type="button" variant="outline" size="default" className="bg-card font-semibold text-destructive hover:border-destructive/45 hover:bg-destructive/12" onClick={() => onRemove(item)} data-testid="queue-inspector-remove">
 							{t('queue.inspector.remove')}
 						</Button>
 					) : null}
@@ -115,21 +131,23 @@ export function QueueInspector({item, onRemove}: {item: QueueItem | null; onRemo
 			}
 		>
 			<ToggleGroup
+				size="sm"
+				spacing={1}
 				value={[tab]}
 				onValueChange={next => {
 					const picked = next[0]
 					if (picked === 'details' || picked === 'files' || picked === 'logs') setTab(picked)
 				}}
-				className="mb-3.5 w-full"
+				className="mb-3.5 grid w-full grid-cols-3 border-b border-border pb-2.5"
 				data-testid="queue-inspector-tabs"
 			>
-				<ToggleGroupItem value="details" className="flex-1" data-testid="queue-inspector-tab-details">
+				<ToggleGroupItem value="details" className="w-full" data-testid="queue-inspector-tab-details">
 					{t('queue.inspector.details')}
 				</ToggleGroupItem>
-				<ToggleGroupItem value="files" className="flex-1" data-testid="queue-inspector-tab-files">
+				<ToggleGroupItem value="files" className="w-full" data-testid="queue-inspector-tab-files">
 					{t('queue.inspector.files', {count: files.length})}
 				</ToggleGroupItem>
-				<ToggleGroupItem value="logs" className="flex-1" data-testid="queue-inspector-tab-logs">
+				<ToggleGroupItem value="logs" className="w-full" data-testid="queue-inspector-tab-logs">
 					{t('queue.inspector.logs')}
 				</ToggleGroupItem>
 			</ToggleGroup>
@@ -157,24 +175,18 @@ export function QueueInspector({item, onRemove}: {item: QueueItem | null; onRemo
 
 			{tab === 'details' ? (
 				<KeyValueList testId="queue-inspector-details">
-					<KeyValue
-						label={t('queue.inspector.state')}
-						value={
-							<StatePill tone={TONE[item.status]} testId="queue-inspector-state">
-								{t(QUEUE_STATUS_LABEL_KEYS[item.status])}
-							</StatePill>
-						}
-					/>
+					<KeyValue label={t('queue.inspector.state')} value={<QueueStatusBadge item={item} testId="queue-inspector-state" stateTone={TONE[item.status]} />} />
 					<KeyValue label={t('queue.inspector.source')} value={host} placeholder={t('queue.inspector.unknown')} testId="queue-inspector-source" />
 					<KeyValue label={t('queue.inspector.format')} value={item.formatLabel} placeholder={t('queue.inspector.notSet')} />
-					<KeyValue label={t('queue.inspector.progress')} value={item.status === 'running' ? `${Math.round(item.progressPercent)}%` : item.progressDetail} placeholder="—" />
+					<KeyValue label={t('queue.inspector.progress')} value={progressText} placeholder="—" />
+					<KeyValue label={t('queue.table.size')} value={sizeBytes === null ? null : compactSize(sizeBytes, i18n.language)} placeholder="—" />
 					<KeyValue label={t('queue.inspector.subtitles')} value={subtitleSummary(item, t('queue.inspector.off'))} />
 					<KeyValue label={t('queue.inspector.sponsorBlock')} value={sponsorBlock} placeholder={t('queue.inspector.notSet')} />
 					<KeyValue label={t('queue.inspector.savingTo')} value={<span className="break-all">{item.outputDir}</span>} />
 					<KeyValue label={t('queue.inspector.added')} value={item.addedAt ? new Date(item.addedAt).toLocaleString() : null} placeholder="—" />
 					<KeyValue label={t('queue.inspector.finished')} value={item.finishedAt ? new Date(item.finishedAt).toLocaleString() : null} placeholder="—" />
 				</KeyValueList>
-			) : (
+			) : tab === 'files' ? (
 				<KeyValueList testId="queue-inspector-files">
 					{files.length === 0 ? (
 						<p className="m-0 text-sm text-subtle-foreground" data-testid="queue-inspector-no-files">
@@ -184,7 +196,7 @@ export function QueueInspector({item, onRemove}: {item: QueueItem | null; onRemo
 						files.map(artifact => <KeyValue key={artifact.id} label={<span className="break-all">{artifact.fileName}</span>} value={artifact.missing ? t('queue.inspector.missing') : artifact.sizeBytes === undefined ? null : humanSize(artifact.sizeBytes)} placeholder="—" />)
 					)}
 				</KeyValueList>
-			)}
+			) : null}
 		</Inspector>
 	)
 }

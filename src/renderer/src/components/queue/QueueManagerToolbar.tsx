@@ -2,7 +2,7 @@ import type {ReactNode} from 'react'
 import type {Column} from '@tanstack/react-table'
 import type {TFunction} from 'i18next'
 import {cn} from '@renderer/lib/utils.js'
-import {Columns3, LayoutGrid, MoreHorizontal, RotateCcw, Rows3, Trash2, X} from 'lucide-react'
+import {Columns3, MoreHorizontal, RotateCcw, Rows2, Rows3, Trash2, X} from 'lucide-react'
 import type {QueueItem} from '@shared/types.js'
 import {Button} from '../ui/button.js'
 import {Label} from '../ui/label.js'
@@ -51,9 +51,9 @@ export function QueueManagerToolbar({t, queue, filters, columns, onFiltersChange
 			{/* Inset from the card's edge, as the sheet insets its queue pane. The
 			    count and what is selected are said in the top bar and in the
 			    selection bar; a third line here only repeated them. */}
-			<div className="flex flex-wrap items-center justify-between gap-2 px-3 py-3">
+			<div className="flex flex-wrap items-center justify-between gap-2.5">
 				<ToggleGroup
-					size="xs"
+					size="sm"
 					variant="outline"
 					spacing={1}
 					value={[filters.group]}
@@ -61,16 +61,16 @@ export function QueueManagerToolbar({t, queue, filters, columns, onFiltersChange
 						const next = QUEUE_STATUS_GROUPS.find(group => group === value[0])
 						if (next) onFiltersChange({group: next})
 					}}
-					className="min-w-0 max-w-full flex-wrap gap-1"
+					className="min-w-0 max-w-full flex-wrap gap-1.5"
 					aria-label={t('queue.filtersLabel')}
 				>
 					{/* Every pill shows, with its count, so the shape of the queue is
 					    readable at a glance -- including a zero, which is itself an
 					    answer when you are looking for something that failed. */}
 					{QUEUE_STATUS_GROUPS.map(group => (
-						<ToggleGroupItem key={group} value={group} shape="chip" className={cn(group === 'error' && counts.error > 0 && 'border-destructive/45 text-destructive')} data-testid={`queue-filter-${group}`}>
+						<ToggleGroupItem key={group} value={group} shape="chip" className={cn('rounded-full bg-card px-2.5 text-caption font-bold', group === 'error' && counts.error > 0 && 'border-destructive/45 text-destructive')} data-testid={`queue-filter-${group}`}>
 							{t(GROUP_LABEL_KEYS[group])}
-							<span className="font-mono opacity-70">{counts[group]}</span>
+							<span className="font-mono opacity-75">{counts[group]}</span>
 						</ToggleGroupItem>
 					))}
 				</ToggleGroup>
@@ -87,8 +87,8 @@ export function QueueManagerToolbar({t, queue, filters, columns, onFiltersChange
 						<Hint label={t('queue.table.columns')}>
 							<DropdownMenuTrigger
 								render={
-									<Button type="button" variant="ghost" size="icon-sm" aria-label={t('queue.table.columns')} data-testid="queue-columns-menu">
-										<Columns3 size={13} aria-hidden />
+									<Button type="button" variant="outline" size="icon" className="bg-card" aria-label={t('queue.table.columns')} data-testid="queue-columns-menu">
+										<Columns3 size={14} aria-hidden />
 									</Button>
 								}
 							/>
@@ -108,23 +108,25 @@ export function QueueManagerToolbar({t, queue, filters, columns, onFiltersChange
 					</DropdownMenu>
 					{/* Which shape the same downloads are read in, as the prototype's own
 					    pair of buttons at the end of the row. */}
-					<ToggleGroup
-						size="xs"
-						variant="outline"
-						spacing={1}
-						value={[view]}
-						onValueChange={value => {
-							if (value[0] === 'table' || value[0] === 'cards') onViewChange(value[0])
-						}}
-						aria-label={t('queue.view.label')}
-					>
-						<ToggleGroupItem value="table" aria-label={t('queue.view.table')} data-testid="queue-view-table">
-							<Rows3 aria-hidden />
-						</ToggleGroupItem>
-						<ToggleGroupItem value="cards" aria-label={t('queue.view.cards')} data-testid="queue-view-cards">
-							<LayoutGrid aria-hidden />
-						</ToggleGroupItem>
-					</ToggleGroup>
+					<div className="inline-flex items-center rounded-lg border border-border bg-card p-0.5">
+						<ToggleGroup
+							size="icon-sm"
+							variant="default"
+							spacing={1}
+							value={[view]}
+							onValueChange={value => {
+								if (value[0] === 'table' || value[0] === 'cards') onViewChange(value[0])
+							}}
+							aria-label={t('queue.view.label')}
+						>
+							<ToggleGroupItem value="table" aria-label={t('queue.view.table')} data-testid="queue-view-table">
+								<Rows3 aria-hidden />
+							</ToggleGroupItem>
+							<ToggleGroupItem value="cards" aria-label={t('queue.view.cards')} data-testid="queue-view-cards">
+								<Rows2 aria-hidden />
+							</ToggleGroupItem>
+						</ToggleGroup>
+					</div>
 
 					{/* Pause all, resume all and retry are in the top bar. These two empty
 					    the queue of rows rather than driving what is running, and the
@@ -134,7 +136,7 @@ export function QueueManagerToolbar({t, queue, filters, columns, onFiltersChange
 						<Hint label={t('queue.globalActionsLabel')}>
 							<DropdownMenuTrigger
 								render={
-									<Button type="button" variant="ghost" size="icon-sm" aria-label={t('queue.globalActionsLabel')} data-testid="queue-queue-menu">
+									<Button type="button" variant="outline" size="icon" className="bg-card" aria-label={t('queue.globalActionsLabel')} data-testid="queue-queue-menu">
 										<MoreHorizontal aria-hidden />
 									</Button>
 								}

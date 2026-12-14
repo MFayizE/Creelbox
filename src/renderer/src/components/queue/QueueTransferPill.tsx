@@ -7,19 +7,12 @@ import {useAppStore} from '../../store/useAppStore.js'
 import {Button} from '../ui/button.js'
 import {Popover, PopoverContent, PopoverTrigger} from '../ui/popover.js'
 import {LimitRatePicker} from '../shared/LimitRatePicker.js'
+import {formatTransferRate} from './queueFileSize.js'
 
 // Seven readings, half a second apart, as the design sheet draws them: a little
 // over three seconds of history, which is enough to see a rate steady or fall.
 const POINTS = 7
 const SAMPLE_MS = 500
-
-/** The rate in the app's own spelling, which is binary everywhere else. */
-function rateLabel(bytesPerSecond: number): string {
-	if (bytesPerSecond >= 1024 ** 3) return `${(bytesPerSecond / 1024 ** 3).toFixed(1)} GiB/s`
-	if (bytesPerSecond >= 1024 ** 2) return `${(bytesPerSecond / 1024 ** 2).toFixed(1)} MiB/s`
-	if (bytesPerSecond >= 1024) return `${(bytesPerSecond / 1024).toFixed(0)} KiB/s`
-	return '0.0 MiB/s'
-}
 
 /** The line, drawn over whatever the tallest reading is so the shape always fills it. */
 function points(history: readonly number[]): string {
@@ -51,23 +44,23 @@ export function QueueTransferPill(): ReactNode {
 	const capped = limitRate?.trim() ? limitRate : undefined
 
 	return (
-		<span className="flex items-center gap-2.5 rounded-deck-control border border-border bg-card px-3 py-1" data-testid="queue-transfer-pill">
-			<svg width="54" height="18" viewBox="0 0 54 18" aria-hidden className="block shrink-0">
+		<span className="inline-flex max-w-full items-center gap-2 rounded-deck-control border border-border bg-card px-2.5 py-1" data-testid="queue-transfer-pill">
+			<svg width="54" height="18" viewBox="0 0 54 18" aria-hidden className="hidden shrink-0 sm:block">
 				<polyline points={points(history)} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="text-primary" />
 			</svg>
-			<span className="min-w-[4.5rem] font-mono text-caption font-bold text-selected tabular-nums" data-testid="queue-transfer-rate">
-				{rateLabel(current)}
+			<span className="min-w-16 whitespace-nowrap font-mono text-caption font-bold text-selected-foreground tabular-nums" data-testid="queue-transfer-rate">
+				{formatTransferRate(current)}
 			</span>
 			<Popover>
 				<PopoverTrigger
 					render={
-						<Button type="button" variant="ghost" size="xs" className="gap-1 text-caption" aria-label={t('wizard.url.limitRate.label')} data-testid="queue-speed-limit">
+						<Button type="button" variant="outline" size="xs" className="gap-1 bg-secondary px-2 text-caption font-semibold whitespace-nowrap" aria-label={t('wizard.url.limitRate.label')} data-testid="queue-speed-limit">
 							<Gauge aria-hidden />
 							{capped ? formatLimitRateLabel(capped) : t('wizard.url.limitRate.off')}
 						</Button>
 					}
 				/>
-				<PopoverContent align="end" sideOffset={8} className="w-64">
+				<PopoverContent align="end" sideOffset={8} className="w-64 max-w-[calc(100vw-1.5rem)]">
 					<LimitRatePicker value={capped} onChange={value => void setLimitRate(value)} />
 				</PopoverContent>
 			</Popover>

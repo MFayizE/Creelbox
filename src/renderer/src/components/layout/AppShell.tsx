@@ -30,7 +30,7 @@ export function AppShell({children, showNudge = false}: {children: ReactNode; sh
 	const {t} = useTranslation()
 
 	return (
-		<div className="flex min-h-0 w-full flex-1" data-testid="app-shell">
+		<div className="flex min-h-0 w-full flex-1 flex-col-reverse sm:flex-row" data-testid="app-shell">
 			{/* Cinema focus gives the page the rail's width back. The rail is taken
 			    out of the layout rather than hidden, so the Explore view measures the
 			    room it actually has. */}

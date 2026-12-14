@@ -88,8 +88,11 @@ const mockAppApi = {
 		setMuted: vi.fn(),
 		signOut: vi.fn(),
 		getState: vi.fn().mockResolvedValue(ok({url: '', title: '', canGoBack: false, canGoForward: false, loading: false, signedIn: false, error: null, adBlock: 'off', adBlockCount: 0})),
+		getTabs: vi.fn().mockResolvedValue(ok({tabs: [{id: 'tab-1', title: '', url: '', atHome: false, muted: false}], activeTabId: 'tab-1'})),
+		tabCommand: vi.fn().mockResolvedValue(ok({tabs: [{id: 'tab-1', title: '', url: '', atHome: false, muted: false}], activeTabId: 'tab-1'})),
 		capture: vi.fn().mockResolvedValue(ok(null)),
 		onStateChanged: vi.fn().mockReturnValue(() => undefined),
+		onTabsChanged: vi.fn().mockReturnValue(() => undefined),
 		onPointerInView: vi.fn().mockReturnValue(() => undefined),
 		onLinkAction: vi.fn().mockReturnValue(() => undefined)
 	},

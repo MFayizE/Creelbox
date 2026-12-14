@@ -14,6 +14,7 @@ import type {
 	DependencyId,
 	DownloadProfile,
 	DownloadProfileRef,
+	ExploreTabsState,
 	ExploreViewState,
 	FormatOption,
 	HotkeyAccelerator,
@@ -540,6 +541,8 @@ export interface SystemSlice {
 	shareDialogOpen: boolean
 	// The Explore view as main last reported it (no cookies); null until main first answers.
 	exploreView: ExploreViewState | null
+	// The Explore tabs strip as main last reported it; null until main first answers.
+	exploreTabs: ExploreTabsState | null
 	// Counts the pointer's entries into the native view; a toolbar tooltip opened before the latest one is closed.
 	explorePointerEntries: number
 	initialize: () => Promise<void>

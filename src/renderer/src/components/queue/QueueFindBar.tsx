@@ -72,8 +72,8 @@ export function QueueFindBar({
 	}, [])
 
 	return (
-		<div className="flex min-w-0 flex-wrap items-center gap-2" data-testid="queue-find-bar">
-			<InputGroup className="h-8 w-56 min-w-0 max-w-full shrink">
+		<div className="flex min-w-0 flex-wrap items-center gap-2 max-sm:w-full" data-testid="queue-find-bar">
+			<InputGroup className="h-8 w-full min-w-0 shrink sm:w-56">
 				<InputGroupAddon>
 					<Search aria-hidden className="size-3.5 text-subtle-foreground" />
 				</InputGroupAddon>
@@ -88,7 +88,7 @@ export function QueueFindBar({
 			</InputGroup>
 
 			<Select value={filters.media} onValueChange={value => typeof value === 'string' && onFiltersChange({media: value})}>
-				<SelectTrigger size="sm" className="min-w-28" aria-label={t('queue.find.mediaLabel')} data-testid="queue-filter-media">
+				<SelectTrigger size="default" className="min-w-28" aria-label={t('queue.find.mediaLabel')} data-testid="queue-filter-media">
 					<SelectValue>{value => t(MEDIA_LABEL_KEYS[(typeof value === 'string' ? value : 'all') as QueueMediaKind])}</SelectValue>
 				</SelectTrigger>
 				<SelectContent align="start">
@@ -112,7 +112,7 @@ export function QueueFindBar({
 					if (picked) onSortChange(picked.id, direction === 'desc')
 				}}
 			>
-				<SelectTrigger size="sm" className="min-w-32" aria-label={t('queue.sort.label')} data-testid="queue-sort">
+				<SelectTrigger size="default" className="min-w-32" aria-label={t('queue.sort.label')} data-testid="queue-sort">
 					<SelectValue>{value => t(sortLabelKey(value))}</SelectValue>
 				</SelectTrigger>
 				<SelectContent align="start">
@@ -128,7 +128,7 @@ export function QueueFindBar({
 
 			{sites.length < 2 ? null : (
 				<Select value={filters.site} onValueChange={value => typeof value === 'string' && onFiltersChange({site: value})}>
-					<SelectTrigger size="sm" className="min-w-32" aria-label={t('queue.find.siteLabel')} data-testid="queue-filter-site">
+					<SelectTrigger size="default" className="min-w-32" aria-label={t('queue.find.siteLabel')} data-testid="queue-filter-site">
 						<SelectValue>{value => (value === 'all' || typeof value !== 'string' ? t('queue.find.allSites') : value)}</SelectValue>
 					</SelectTrigger>
 					<SelectContent align="start">

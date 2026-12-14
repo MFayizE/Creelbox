@@ -21,9 +21,9 @@ export function QueueBatchBar({t, selectedItems, onAction, onClear}: {t: TFuncti
 	if (selectedItems.length === 0) return null
 
 	return (
-		<div className="mb-2 flex flex-wrap items-center justify-between gap-2 rounded-deck-card border border-primary/45 bg-accent px-3 py-2" data-testid="queue-batch-bar">
+		<div className="flex flex-wrap items-center justify-between gap-2 rounded-deck-tile border border-accent-border bg-secondary px-3 py-2" data-testid="queue-batch-bar">
 			<div className="flex items-center gap-2.5">
-				<strong className="text-sm font-bold text-selected" data-testid="queue-batch-count">
+				<strong className="text-sm font-bold text-selected-foreground" data-testid="queue-batch-count">
 					{t('queue.select.count', {count: selectedItems.length})}
 				</strong>
 				<Button type="button" variant="link" size="sm" className="h-auto p-0 text-caption text-muted-foreground underline" onClick={onClear} data-testid="queue-batch-clear">
@@ -37,7 +37,16 @@ export function QueueBatchBar({t, selectedItems, onAction, onClear}: {t: TFuncti
 					return (
 						// A disabled action still says why, as it did when these were icons.
 						<Hint key={action.id} label={disabled ? actionDisabledTooltip(action.id, disabled, t) : t(action.labelKey)}>
-							<Button type="button" variant="outline" size="sm" disabled={disabled} focusableWhenDisabled className={cn('gap-1.5', action.destructive === true && 'hover:border-destructive hover:bg-destructive/12 hover:text-destructive')} onClick={() => onAction(action.id)} data-testid={`queue-batch-${action.id}`}>
+							<Button
+								type="button"
+								variant="outline"
+								size="sm"
+								disabled={disabled}
+								focusableWhenDisabled
+								className={cn('gap-1.5 bg-card', action.destructive === true && 'hover:border-destructive/45 hover:bg-destructive/12 hover:text-destructive')}
+								onClick={() => onAction(action.id)}
+								data-testid={`queue-batch-${action.id}`}
+							>
 								<Icon aria-hidden data-icon="inline-start" />
 								{t(SHORT_LABEL_KEYS[action.id] ?? action.labelKey)}
 							</Button>

@@ -1,9 +1,9 @@
 import {useMemo, type ReactNode} from 'react'
 import {createColumnHelper, type ColumnDef} from '@tanstack/react-table'
 import type {TFunction} from 'i18next'
-import {AlertTriangle, Ban, Captions, CheckCircle2, ChevronDown, CircleHelp, Clock, Loader2, Pause, PauseCircle, X, XCircle} from 'lucide-react'
+import {AlertTriangle, Captions, ChevronDown, X} from 'lucide-react'
 import {QUEUE_STATUS, STATUS_KEY, type StatusKey} from '@shared/schemas.js'
-import type {HeldProbe, QueueItem, QueueItemStatus, SiteCooldown} from '@shared/types.js'
+import type {HeldProbe, QueueItem, SiteCooldown} from '@shared/types.js'
 import {visibleQueueArtifacts} from '@shared/queueArtifacts.js'
 import {compactSize} from '@shared/format.js'
 import {i18next} from '@shared/i18n/index.js'
@@ -11,7 +11,6 @@ import {cn} from '@renderer/lib/utils.js'
 import {QueueRowActions, QueueRowCheckbox, QueueSelectAllCheckbox} from './queueSelectionContext.js'
 import {formatLocalizedError, formatStatus, useAppStore} from '../../store/useAppStore.js'
 import {formatLanguageList} from '@renderer/lib/subtitleLabel.js'
-import {Badge} from '../ui/badge.js'
 import {Button} from '../ui/button.js'
 import type {QueueTableFeatures} from './queueTableFeatures.js'
 import {queueItemFilesMissing, queueItemSizeBytes} from './queueFileSize.js'
@@ -20,7 +19,7 @@ import {QueueDateCell} from './QueueDateCell.js'
 import {QueueProgressCell} from './QueueProgressCell.js'
 import {QueueRowThumbnail} from './QueueRowThumbnail.js'
 import {QueueMetadataCell} from './QueueMetadataCell.js'
-import {QUEUE_STATUS_LABEL_KEYS} from './queueManagerActions.js'
+import {QueueStatusBadge} from './QueueStatusBadge.js'
 import {requestSiteFor} from '@shared/sites/index.js'
 import {cooldownEndLabel, siteLabel, useRunningCooldowns} from '../shared/useRunningCooldowns.js'
 
@@ -45,18 +44,6 @@ function waitingFor(item: QueueItem, heldProbes: readonly HeldProbe[], cooldowns
 	return null
 }
 
-const STATUS_META: Record<QueueItemStatus, {variant: 'secondary' | 'info' | 'warning' | 'success' | 'destructive'; icon: ReactNode}> = {
-	probing: {variant: 'secondary', icon: <Loader2 size={12} className="animate-spin" aria-hidden />},
-	'needs-choice': {variant: 'warning', icon: <CircleHelp size={12} aria-hidden />},
-	pending: {variant: 'secondary', icon: <Clock size={12} aria-hidden />},
-	running: {variant: 'info', icon: <Loader2 size={12} className="animate-spin" aria-hidden />},
-	'paused-held': {variant: 'warning', icon: <PauseCircle size={12} aria-hidden />},
-	'paused-active': {variant: 'warning', icon: <Pause size={12} aria-hidden />},
-	done: {variant: 'success', icon: <CheckCircle2 size={12} aria-hidden />},
-	error: {variant: 'destructive', icon: <XCircle size={12} aria-hidden />},
-	cancelled: {variant: 'secondary', icon: <Ban size={12} aria-hidden />}
-}
-
 const columnHelper = createColumnHelper<QueueTableFeatures, QueueItem>()
 
 function sortableHeader(label: string, column: {getIsSorted: () => false | 'asc' | 'desc'; toggleSorting: (desc?: boolean) => void}, t: TFunction): ReactNode {
@@ -67,10 +54,6 @@ function sortableHeader(label: string, column: {getIsSorted: () => false | 'asc'
 			<ChevronDown size={11} className={cn('transition-transform opacity-60', sorted === 'asc' && 'rotate-180', !sorted && 'opacity-25')} aria-hidden />
 		</button>
 	)
-}
-
-function statusText(item: QueueItem, t: TFunction): string {
-	return t(QUEUE_STATUS_LABEL_KEYS[item.status])
 }
 
 function rowStatusDetail(item: QueueItem, t: TFunction): string {
@@ -166,20 +149,13 @@ export function useQueueManagerColumns({expandedIds, onToggleExpanded, onCancelP
 					enableHiding: false,
 					cell: info => {
 						const item = info.row.original
-						const meta = STATUS_META[item.status]
 						const waiting = waitingFor(item, heldProbes, siteCooldowns, schedulerPaused)
 						const detail = waiting ? t('queue.item.waitingForSite', {site: waiting.site, time: waiting.time}) : rowStatusDetail(item, t)
 						const missingCodes = missingLanguagesBeside(item)
 						return (
 							<div className="flex min-w-0 flex-col gap-1">
 								<div className="flex min-w-0 flex-nowrap items-center gap-1">
-									{/* A status wider than its column wraps at a word boundary: shown whole, never cut. */}
-									<Badge variant={meta.variant} size="sm" className="h-auto min-h-4.5 max-w-full min-w-0 shrink justify-start whitespace-normal py-0.5 text-start leading-tight uppercase tracking-wide">
-										{meta.icon}
-										<span data-slot="badge-label" className="min-w-0">
-											{statusText(item, t)}
-										</span>
-									</Badge>
+									<QueueStatusBadge item={item} />
 									{item.status === 'probing' ? (
 										<Hint label={t('queue.item.cancel')}>
 											<Button
@@ -238,7 +214,7 @@ export function useQueueManagerColumns({expandedIds, onToggleExpanded, onCancelP
 									event.stopPropagation()
 									onToggleExpanded(item.id)
 								}}
-								className="h-7 gap-1 px-2 text-caption"
+								className="h-7 gap-1 px-1.5 text-caption"
 							>
 								<Captions size={12} aria-hidden />
 								{count}

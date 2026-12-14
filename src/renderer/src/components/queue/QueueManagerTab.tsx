@@ -33,8 +33,9 @@ const FOCUS_HIGHLIGHT_MS = 2_400
 // The row's own actions go with the other columns a narrow window has no room
 // for: the selection bar, the context menu and the details panel all still
 // offer the same actions, and the status badge needs the width more.
-const RESPONSIVE_COLUMN_HIDE_MAX_WIDTH: Partial<Record<QueueTableColumnId, number>> = {formatLabel: 820, outputDir: 1040, fileSize: 960, addedAt: 900, finishedAt: 900, actions: 820}
-const RESPONSIVE_COLUMN_BREAKPOINTS = Object.values(RESPONSIVE_COLUMN_HIDE_MAX_WIDTH).filter(width => width !== undefined)
+const RESPONSIVE_COLUMN_HIDE_MAX_WIDTH: Partial<Record<QueueTableColumnId, number>> = {formatLabel: 820, outputDir: 1200, fileSize: 1000, addedAt: 1120, finishedAt: 1120}
+const INSPECTOR_OVERLAY_MAX_WIDTH = 1099
+const RESPONSIVE_QUEUE_BREAKPOINTS = [INSPECTOR_OVERLAY_MAX_WIDTH, ...Object.values(RESPONSIVE_COLUMN_HIDE_MAX_WIDTH).filter(width => width !== undefined)]
 
 function resolveUpdater<T>(updater: Updater<T>, previous: T): T {
 	if (typeof updater !== 'function') return updater
@@ -55,6 +56,7 @@ export function QueueManagerTab(): ReactNode {
 	const openItemFolder = useAppStore(state => state.openItemFolder)
 	const resumeAll = useAppStore(state => state.resumeAll)
 	const inspectorOpen = useAppStore(state => state.queueInspectorOpen)
+	const setInspectorOpen = useAppStore(state => state.setQueueInspectorOpen)
 	const view = useAppStore(state => state.queueView)
 	const setQueueView = useAppStore(state => state.setQueueView)
 	const cancelAll = useAppStore(state => state.cancelAll)
@@ -67,7 +69,22 @@ export function QueueManagerTab(): ReactNode {
 	const [highlightedId, setHighlightedId] = useState<string | null>(null)
 	const [state, dispatch] = useReducer(queueManagerReducer, undefined, createQueueManagerState)
 	const {filters, selection, expandedIds, tablePreferences} = state
-	const widthBreakpoint = useWidthBreakpoint(RESPONSIVE_COLUMN_BREAKPOINTS)
+	const widthBreakpoint = useWidthBreakpoint(RESPONSIVE_QUEUE_BREAKPOINTS)
+	const isOverlayInspector = widthBreakpoint <= INSPECTOR_OVERLAY_MAX_WIDTH
+	const prevOverlayInspectorRef = useRef(isOverlayInspector)
+	useEffect(() => {
+		const wasOverlay = prevOverlayInspectorRef.current
+		prevOverlayInspectorRef.current = isOverlayInspector
+		if (!wasOverlay && isOverlayInspector) setInspectorOpen(false)
+	}, [isOverlayInspector, setInspectorOpen])
+	useEffect(() => {
+		if (!isOverlayInspector || !inspectorOpen) return undefined
+		const onKeyDown = (event: KeyboardEvent): void => {
+			if (event.key === 'Escape') setInspectorOpen(false)
+		}
+		window.addEventListener('keydown', onKeyDown)
+		return () => window.removeEventListener('keydown', onKeyDown)
+	}, [inspectorOpen, isOverlayInspector, setInspectorOpen])
 	const {selectedIds, contextIds} = selection
 	const dispatchSelection = useCallback((action: ListSelectionAction): void => {
 		dispatch({type: 'selection', action})
@@ -277,16 +294,14 @@ export function QueueManagerTab(): ReactNode {
 		.filter(columnId => isResponsiveRenderedColumn(columnId, widthBreakpoint))
 	const renderedColumnCount = Math.max(1, renderedColumnIds.length)
 
-	// The inspector follows the selection, and a multi-select has no single
-	// subject -- it shows the row the user last reached rather than guessing.
-	const inspected = selectedItems.length === 1 ? (selectedItems[0] ?? null) : null
+	// The inspector follows the focused/selected row, and when multiple rows are
+	// ticked it keeps the anchor/last row rather than blanking out.
+	const inspected = selectedItems.length === 1 ? (selectedItems[0] ?? null) : selectedItems.length > 1 ? (selectedItems.find(item => item.id === selection.anchorId) ?? selectedItems.at(-1) ?? null) : null
 
 	return (
-		<section className="console-split grid min-h-0 w-full flex-1" data-testid="queue-manager-tab">
-			<div className="flex min-h-0 min-w-0 flex-col gap-0 p-3" data-testid="queue-manager-main">
-				{/* One panel, as on the URL screen: the toolbar and the table share a
-				    card rather than floating on the window. */}
-				<div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-deck-card border border-border bg-card" data-testid="queue-manager-panel">
+		<section className="console-split grid min-h-0 w-full flex-1" data-inspector={inspectorOpen && !isOverlayInspector ? 'open' : 'closed'} data-testid="queue-manager-tab">
+			<div className="flex min-h-0 min-w-0 flex-col px-3 py-3 sm:px-4.5 sm:py-3.5" data-testid="queue-manager-main">
+				<div className="flex min-h-0 flex-1 flex-col gap-2.5" data-testid="queue-manager-panel">
 					<QueueManagerToolbar
 						t={t}
 						queue={queue}
@@ -366,7 +381,16 @@ export function QueueManagerTab(): ReactNode {
 					</QueueSelectionProvider>
 				</div>
 			</div>
-			{inspectorOpen ? <QueueInspector item={inspected} onRemove={item => runSelectedAction('remove', [item])} /> : null}
+			{inspectorOpen ? (
+				isOverlayInspector ? (
+					<>
+						<div className="dialog-backdrop fixed inset-0 z-40 h-dvh w-screen" aria-hidden="true" onClick={() => setInspectorOpen(false)} data-testid="queue-inspector-backdrop" />
+						<QueueInspector item={inspected} onRemove={item => runSelectedAction('remove', [item])} onClose={() => setInspectorOpen(false)} className="fixed inset-y-0 end-0 z-50 h-dvh w-84 max-w-[calc(100vw-1rem)] shadow-2xl" />
+					</>
+				) : (
+					<QueueInspector item={inspected} onRemove={item => runSelectedAction('remove', [item])} onClose={() => setInspectorOpen(false)} />
+				)
+			) : null}
 		</section>
 	)
 }

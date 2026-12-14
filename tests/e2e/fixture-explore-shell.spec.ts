@@ -456,3 +456,57 @@ async function openAboutFromMenu(app: ElectronApplication, page: Page): Promise<
 	})
 	await expect(page.getByTestId('about-dialog')).toBeVisible()
 }
+
+test('Explore WebContentsView switches prefers-color-scheme and reloads immediately on theme change, and multi-tab close destroys old WebContents and boots Speed Dial tabs', async () => {
+	test.setTimeout(120_000)
+
+	await withExplorePages(async ({home, outside, homeUrl}) => {
+		await withFixtureProductApp(
+			{
+				exploreHomeUrl: homeUrl,
+				settings: settings => {
+					settings.common.exploreNoticeSeen = true
+					settings.common.uiTheme = 'dark'
+				},
+				userDataPrefix: 'creelbox-fixture-explore-theme-tabs-user-',
+				outputPrefix: 'creelbox-fixture-explore-theme-tabs-out-'
+			},
+			async ({app, page}) => {
+				await page.locator('.explore-tab-trigger').click()
+				await expectHomeLoaded(app, homeUrl)
+
+				const mainThemeState = (): Promise<{themeSource: string; shouldUseDarkColors: boolean; appDark: boolean}> =>
+					app.evaluate(({nativeTheme}) => ({themeSource: nativeTheme.themeSource, shouldUseDarkColors: nativeTheme.shouldUseDarkColors, appDark: true})).then(async main => ({...main, appDark: await page.evaluate(() => document.documentElement.classList.contains('dark'))}))
+
+				await expect.poll(mainThemeState, POLL).toEqual({themeSource: 'dark', shouldUseDarkColors: true, appDark: true})
+
+				const requestsBeforeTheme = home.requests.length
+				// Rail toggle cycles light -> dark -> system -> light, so from dark click twice to land on light.
+				await page.getByTestId('rail-theme-toggle').click()
+				await page.getByTestId('rail-theme-toggle').click()
+				await expect.poll(mainThemeState, POLL).toEqual({themeSource: 'light', shouldUseDarkColors: false, appDark: false})
+				await expect.poll(() => home.requests.length, POLL).toBeGreaterThan(requestsBeforeTheme)
+
+				// Open a second tab (+ Speed Dial), close tab 1, verify only 1 Explore WebContents stays gone and tab 2 still navigates cleanly.
+				await page.getByTestId('explore-tab-open').click()
+				await expect(page.getByTestId('explore-home')).toBeVisible(POLL)
+				await expect.poll(async () => (await viewFacts(app)).children, POLL).toBe(0)
+
+				await page.getByTestId('explore-tab-close-tab-1').click()
+				await expect
+					.poll(async () => {
+						return app.evaluate(({webContents, session}) => webContents.getAllWebContents().filter(wc => !wc.isDestroyed() && wc.session === session.fromPartition('persist:creelbox-explore')).length)
+					}, POLL)
+					.toBe(0)
+
+				const typedUrl = `${outside.origin}/after-close`
+				const address = page.getByTestId('explore-address')
+				await address.click()
+				await address.fill(typedUrl)
+				await address.press('Enter')
+				await expect.poll(async () => viewFacts(app), {timeout: 30_000}).toMatchObject({children: 1, url: typedUrl, loading: false, visible: true})
+				await expect(address).toHaveValue(typedUrl)
+			}
+		)
+	})
+})

@@ -219,7 +219,7 @@ export function ScenarioGallery(): ReactNode {
 	)
 
 	return (
-		<aside className="fixed bottom-9 left-3 z-[45] max-w-[calc(100vw-1.5rem)] text-xs" data-testid="scenario-gallery">
+		<aside className="fixed bottom-28 start-2 z-[45] max-w-[calc(100vw-1rem)] text-xs sm:bottom-9 sm:start-[76px]" data-testid="scenario-gallery">
 			<button type="button" onClick={() => setOpen(value => !value)} className="flex max-w-[calc(100vw-1.5rem)] items-center gap-2 rounded-md border border-[var(--border-strong)] bg-background/95 px-3 py-2 text-left shadow-lg backdrop-blur" data-testid="scenario-gallery-toggle" aria-expanded={open}>
 				<TestTube2 size={14} className="shrink-0 text-sky-500" />
 				<span className="min-w-0">

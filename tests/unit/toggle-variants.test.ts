@@ -36,7 +36,9 @@ describe('toggleVariants', () => {
 
 	it('owns the pressed-state brand styling so call sites never restate it', () => {
 		const base = toggleVariants({})
-		for (const token of ['aria-pressed:border-primary', 'aria-pressed:bg-primary/12', 'aria-pressed:text-selected-foreground', 'data-[state=on]:border-primary', 'data-[state=on]:bg-primary/12', 'data-[state=on]:text-selected-foreground']) {
+		// The pressed border is `accent-border`, which is the accent softened: a
+		// full-strength primary outline round every pressed chip was too loud.
+		for (const token of ['aria-pressed:border-accent-border', 'aria-pressed:bg-primary/12', 'aria-pressed:text-selected-foreground', 'data-[state=on]:border-accent-border', 'data-[state=on]:bg-primary/12', 'data-[state=on]:text-selected-foreground']) {
 			expect(base).toContain(token)
 		}
 	})

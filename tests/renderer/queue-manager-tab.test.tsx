@@ -1269,6 +1269,59 @@ describe('QueueManagerTab', () => {
 		expect(screen.queryByTestId('queue-inspector')).toBeNull()
 	})
 
+	it('keeps header and body cell counts aligned at 820px and keeps Actions visible', () => {
+		stubViewport(820)
+		useAppStore.setState({queue: [makeItem({id: 'broken', title: 'Broken video', status: 'error'})], queueInspectorOpen: false})
+
+		render(<QueueManagerTab />)
+
+		const headers = screen.getAllByRole('columnheader')
+		const cells = within(screen.getByTestId('queue-manager-row-broken')).getAllByRole('cell')
+		expect(cells).toHaveLength(headers.length)
+		expect(headers.map(header => header.textContent?.trim())).toContain('Actions')
+		expect(screen.getByTestId('queue-row-retry-broken')).toBeInTheDocument()
+	})
+
+	it('renders the inspector as a dismissible overlay drawer below 1100px and auto-collapses when crossing 1100px', () => {
+		useAppStore.setState({queue: [makeItem({id: 'pending', title: 'Waiting video', status: 'pending'})], queueInspectorOpen: true})
+
+		render(<QueueManagerTab />)
+		expect(screen.getByTestId('queue-inspector')).toBeInTheDocument()
+		expect(screen.queryByTestId('queue-inspector-backdrop')).toBeNull()
+
+		act(() => resizeViewport(1024))
+		expect(useAppStore.getState().queueInspectorOpen).toBe(false)
+		expect(screen.queryByTestId('queue-inspector')).toBeNull()
+
+		act(() => useAppStore.getState().setQueueInspectorOpen(true))
+		expect(screen.getByTestId('queue-inspector-backdrop')).toBeInTheDocument()
+		expect(screen.getByTestId('queue-inspector')).toBeInTheDocument()
+
+		fireEvent.click(screen.getByTestId('queue-inspector-close'))
+		expect(useAppStore.getState().queueInspectorOpen).toBe(false)
+	})
+
+	it('keeps the inspector populated when multiple rows are checked', () => {
+		useAppStore.setState({queue: [makeItem({id: 'a', title: 'First video', status: 'pending'}), makeItem({id: 'b', title: 'Second video', status: 'done'})], queueInspectorOpen: true})
+
+		render(<QueueManagerTab />)
+		fireEvent.click(screen.getByTestId('queue-select-a'))
+		fireEvent.click(screen.getByTestId('queue-select-b'))
+
+		expect(screen.getByTestId('queue-batch-count')).toHaveTextContent('2 selected')
+		expect(screen.getByTestId('queue-inspector')).toBeInTheDocument()
+		expect(screen.queryByTestId('queue-inspector-empty')).toBeNull()
+	})
+
+	it('shows error subtext and status-toned progress bars in card view', () => {
+		useAppStore.setState({queue: [makeItem({id: 'broken', title: 'Broken card', status: 'error', error: {kind: 'network', raw: 'Timed out'}})], queueView: 'cards'})
+
+		render(<QueueManagerTab />)
+		const card = screen.getByTestId('queue-card-broken')
+		expect(card).toHaveTextContent('Network error. Check your connection and retry.')
+		expect(card.querySelector('[data-slot="progress"]')?.className).toContain('bg-destructive')
+	})
+
 	it('persists sorting across remounts', () => {
 		useAppStore.setState({queue: [makeItem({id: 'z', title: 'Zeta video', status: 'pending', addedAt: '2026-06-19T09:00:00.000Z'}), makeItem({id: 'a', title: 'Alpha video', status: 'pending', addedAt: '2026-06-19T09:01:00.000Z'})]})
 

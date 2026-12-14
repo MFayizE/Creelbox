@@ -4,6 +4,7 @@ import type {LocalClientsSnapshot} from '@shared/localClients.js'
 import {isReleaseFlagOn} from '@shared/releaseFlags.js'
 import type {
 	ExploreLinkAction,
+	ExploreTabsState,
 	ExploreViewState,
 	HeldProbe,
 	HotkeyOutcomeEvent,
@@ -235,17 +236,24 @@ export function createPreloadApi(ipcRenderer: PreloadIpcRenderer): AppApi {
 		},
 		explore: {
 			navigate: command => ipcRenderer.invoke(IPC_CHANNELS.exploreNavigate, command),
+			tabCommand: command => ipcRenderer.invoke(IPC_CHANNELS.exploreTabCommand, command),
 			setBounds: rect => ipcRenderer.invoke(IPC_CHANNELS.exploreSetBounds, rect),
 			setVisible: visible => ipcRenderer.invoke(IPC_CHANNELS.exploreSetVisible, {visible}),
 			setActive: active => ipcRenderer.invoke(IPC_CHANNELS.exploreSetActive, {active}),
 			setMuted: muted => ipcRenderer.invoke(IPC_CHANNELS.exploreSetMuted, {muted}),
 			signOut: () => ipcRenderer.invoke(IPC_CHANNELS.exploreSignOut),
 			getState: () => ipcRenderer.invoke(IPC_CHANNELS.exploreGetState),
+			getTabs: () => ipcRenderer.invoke(IPC_CHANNELS.exploreGetTabs),
 			capture: () => ipcRenderer.invoke(IPC_CHANNELS.exploreCapture),
 			onStateChanged: listener => {
 				const wrapped = (_: unknown, state: ExploreViewState): void => listener(state)
 				ipcRenderer.on(IPC_CHANNELS.exploreStateChanged, wrapped)
 				return () => ipcRenderer.removeListener(IPC_CHANNELS.exploreStateChanged, wrapped)
+			},
+			onTabsChanged: listener => {
+				const wrapped = (_: unknown, tabs: ExploreTabsState): void => listener(tabs)
+				ipcRenderer.on(IPC_CHANNELS.exploreTabsChanged, wrapped)
+				return () => ipcRenderer.removeListener(IPC_CHANNELS.exploreTabsChanged, wrapped)
 			},
 			// The signal carries nothing; whatever the sender put in it is not passed on.
 			onPointerInView: listener => {

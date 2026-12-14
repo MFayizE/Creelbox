@@ -49,19 +49,14 @@ interface QueueManagerTableProps {
 }
 
 // Widths come from the header row (see QueueTableHeaderRow): the table has a
-// fixed layout, so its first row sizes every column. These hide the columns a
-// narrow window has no room for, in step with RESPONSIVE_COLUMN_HIDE_MAX_WIDTH.
-const COLUMN_CLASS_NAMES: Record<QueueTableColumnId, string> = {
-	title: 'min-w-0',
-	status: '',
-	progressPercent: '',
-	formatLabel: 'max-[820px]:hidden',
-	outputDir: 'max-[1040px]:hidden',
-	artifacts: 'text-center',
-	fileSize: 'max-[960px]:hidden',
-	addedAt: 'max-[900px]:hidden',
-	finishedAt: 'max-[900px]:hidden',
-	actions: 'text-end'
+// fixed layout, so its first row sizes every column. `renderedColumnIds` keeps
+// headers and cells 1:1 at every breakpoint without CSS/JS boundary drift.
+const COLUMN_CLASS_NAMES: Record<QueueTableColumnId, string> = {title: 'min-w-0', status: '', progressPercent: 'px-2', formatLabel: '', outputDir: '', artifacts: 'px-1.5 text-center', fileSize: '', addedAt: '', finishedAt: '', actions: 'px-1.5 text-end'}
+
+function tableMinWidthClass(renderedColumnCount: number): string {
+	if (renderedColumnCount >= 8) return 'min-w-[880px]'
+	if (renderedColumnCount >= 6) return 'min-w-[680px]'
+	return 'min-w-[540px]'
 }
 
 function columnClassName(columnId: string): string {
@@ -154,9 +149,11 @@ export function QueueManagerTable({
 			// the height the card has left: it grows with the window and scrolls inside
 			// itself, however many rows there are.
 			scrollClassName="min-h-48 flex-1 contain-size"
+			tableClassName={tableMinWidthClass(renderedColumnCount)}
 			rowTestId={rowId => `queue-manager-row-${rowId}`}
 			rowDataAttributes={row => ({'data-status': row.original.status, ...(row.original.id === highlightedId ? {'data-highlighted': 'true'} : {})})}
 			columnClassName={columnClassName}
+			renderedColumnIds={renderedColumnIds}
 			renderHeaderRow={headers => <QueueTableHeaderRow t={t} headers={headers} renderedColumnIds={renderedColumnIds} columnWidths={columnWidths} columnClassName={columnClassName} onColumnWidthsChange={onColumnWidthsChange} onMoveColumn={onMoveColumn} />}
 			renderContextMenu={() => <QueueContextMenuItems items={contextItems} onAction={onContextAction} />}
 			renderExtraRows={row => (

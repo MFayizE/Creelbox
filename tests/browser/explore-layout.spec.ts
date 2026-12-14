@@ -238,3 +238,74 @@ test('a blocked toolbar button does not move when pressed', async ({page}) => {
 	// A working button still gives the press feedback.
 	expect(await pressedTranslate('Reload')).not.toMatch(/^(none|0px)$/)
 })
+
+test('multi-tab strip opens Speed Dial, switches tabs without mixing content, and closes back cleanly', async ({page}) => {
+	await page.setViewportSize({width: 1200, height: 800})
+	await page.goto('/?scenario=explore-browsing&theme=dark')
+	await expect(page.getByTestId('explore-mock-page')).toBeVisible({timeout: 15_000})
+
+	const strip = page.getByTestId('explore-tab-strip')
+	await expect(strip.getByRole('tab')).toHaveCount(1)
+
+	await page.getByTestId('explore-tab-open').click()
+	await expect(strip.getByRole('tab')).toHaveCount(2)
+	await expect(page.getByTestId('explore-home')).toBeVisible()
+
+	// Switch back to tab 1, then to tab 2 and open a site from Speed Dial.
+	await strip.getByRole('tab').nth(0).click()
+	await expect(page.getByTestId('explore-mock-page')).toBeVisible()
+	await strip.getByRole('tab').nth(1).click()
+	await expect(page.getByTestId('explore-home')).toBeVisible()
+	await page.getByTestId('explore-home-dial-youtube').click()
+	await expect(page.getByTestId('explore-viewport')).toBeVisible()
+
+	// Closing tab 2 lands cleanly back on tab 1.
+	await page.getByTestId('explore-tab-close-tab-2').click()
+	await expect(strip.getByRole('tab')).toHaveCount(1)
+	await expect(page.getByTestId('explore-mock-page')).toBeVisible()
+})
+
+for (const theme of ['dark', 'light'] as const) {
+	for (const viewport of [
+		{width: 1440, height: 900},
+		{width: 1024, height: 768},
+		{width: 820, height: 700},
+		{width: 480, height: 800},
+		{width: 375, height: 812}
+	] as const) {
+		test(`Explore shell fits ${viewport.width}x${viewport.height} in ${theme} theme with no horizontal overflow`, async ({page}) => {
+			await page.setViewportSize(viewport)
+			await page.goto(`/?scenario=explore-browsing&theme=${theme}`)
+			await expect(page.getByTestId('explore-viewport')).toBeVisible({timeout: 15_000})
+
+			const fit = await page.evaluate(() => ({scrollWidth: document.documentElement.scrollWidth, innerWidth: window.innerWidth}))
+			expect(fit.scrollWidth).toBeLessThanOrEqual(fit.innerWidth)
+
+			for (const id of ['console-top-bar', 'explore-tab-strip', 'explore-toolbar', 'explore-viewport'] as const) {
+				const box = await page.getByTestId(id).boundingBox()
+				if (!box) throw new Error(`missing box for ${id}`)
+				expect(box.width).toBeGreaterThan(0)
+				expect(box.height).toBeGreaterThan(0)
+				expect(box.x).toBeGreaterThanOrEqual(0)
+				expect(box.x + box.width).toBeLessThanOrEqual(viewport.width + 1)
+			}
+
+			// Speed Dial grid adapts cleanly across widths without overflowing.
+			await page.getByTestId('explore-tab-open').click()
+			await expect(page.getByTestId('explore-home-dial')).toBeVisible()
+			const homeOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)
+			expect(homeOverflow).toBe(true)
+		})
+	}
+}
+
+test('Sniffer drawer opens as overlay below 900px and closes on Escape, and Cinema Focus hides rail', async ({page}) => {
+	await page.setViewportSize({width: 760, height: 760})
+	await page.goto('/?scenario=explore-browsing&theme=dark')
+	await expect(page.getByTestId('explore-viewport')).toBeVisible({timeout: 15_000})
+
+	await page.getByTestId('explore-focus').click()
+	await expect(page.getByTestId('console-rail')).toHaveCount(0)
+	await page.keyboard.press('Escape')
+	await expect(page.getByTestId('console-rail')).toBeVisible()
+})

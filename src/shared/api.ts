@@ -11,6 +11,8 @@ import type {
 	DownloadProfilesPrefs,
 	ExploreLinkAction,
 	ExploreNavigateCommand,
+	ExploreTabCommand,
+	ExploreTabsState,
 	ExploreViewBounds,
 	ExploreViewState,
 	FeedbackDiagnosticUpload,
@@ -171,15 +173,18 @@ export interface AppApi {
 	}
 	explore: {
 		navigate(command: ExploreNavigateCommand): Promise<Result<void>>
+		tabCommand(command: ExploreTabCommand): Promise<Result<ExploreTabsState>>
 		setBounds(rect: ExploreViewBounds): Promise<Result<void>>
 		setVisible(visible: boolean): Promise<Result<void>>
 		setActive(active: boolean): Promise<Result<void>>
 		setMuted(muted: boolean): Promise<Result<void>>
 		signOut(): Promise<Result<void>>
 		getState(): Promise<Result<ExploreViewState>>
+		getTabs(): Promise<Result<ExploreTabsState>>
 		// A JPEG data URL of the shown page, or null when there is none to take.
 		capture(): Promise<Result<string | null>>
 		onStateChanged(listener: (state: ExploreViewState) => void): () => void
+		onTabsChanged(listener: (tabs: ExploreTabsState) => void): () => void
 		// The pointer entered the native view (it never reports the toolbar's mouseleave).
 		onPointerInView(listener: () => void): () => void
 		// A pick in the page's link menu (main builds and shows the menu).

@@ -1,9 +1,9 @@
 import type {BrowserWindow} from 'electron'
 import log from 'electron-log/main.js'
 import {IPC_CHANNELS} from '@shared/ipc.js'
-import {exploreViewStateSchema} from '@shared/schemas.js'
+import {exploreViewStateSchema, exploreTabsStateSchema} from '@shared/schemas.js'
 import {exploreLinkActionSchema} from '@shared/exploreSchemas.js'
-import type {ExploreLinkAction, ExploreViewState} from '@shared/types.js'
+import type {ExploreLinkAction, ExploreTabsState, ExploreViewState} from '@shared/types.js'
 
 const logger = log.scope('explore-view')
 
@@ -24,6 +24,16 @@ export class ExploreEventBridge {
 			return
 		}
 		this.window.webContents.send(IPC_CHANNELS.exploreStateChanged, parsed.data)
+	}
+
+	emitTabs(tabs: ExploreTabsState): void {
+		if (this.window.isDestroyed()) return
+		const parsed = exploreTabsStateSchema.safeParse(tabs)
+		if (!parsed.success) {
+			logger.warn('explore tabs state dropped: it does not match the schema', {issues: parsed.error.issues.map(issue => issue.path.join('.'))})
+			return
+		}
+		this.window.webContents.send(IPC_CHANNELS.exploreTabsChanged, parsed.data)
 	}
 
 	// A pick in the page's link menu, for the renderer to run. Parsed like the

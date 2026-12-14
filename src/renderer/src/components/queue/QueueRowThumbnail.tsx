@@ -28,7 +28,7 @@ function hideOnError(event: {currentTarget: HTMLImageElement}): void {
 
 export function QueueRowThumbnail({item}: {item: QueueItem}): ReactNode {
 	return (
-		<div className="relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-md bg-secondary text-subtle-foreground" data-testid="queue-row-thumbnail" data-thumbnail={item.thumbnail ? 'image' : 'icon'}>
+		<div className="relative grid h-9 w-12 shrink-0 place-items-center overflow-hidden rounded-md bg-secondary text-subtle-foreground" data-testid="queue-row-thumbnail" data-thumbnail={item.thumbnail ? 'image' : 'icon'}>
 			{iconFor(item)}
 			{item.thumbnail ? <img src={item.thumbnail} alt="" aria-hidden referrerPolicy="no-referrer" className="absolute inset-0 size-full object-cover" onError={hideOnError} /> : null}
 		</div>
