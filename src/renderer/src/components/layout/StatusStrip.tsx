@@ -1,4 +1,5 @@
 import {useState, type ReactNode} from 'react'
+import {ArrowDownToLine} from 'lucide-react'
 import {useTranslation} from 'react-i18next'
 import {useShallow} from 'zustand/react/shallow'
 import {cn} from '@renderer/lib/utils.js'
@@ -10,6 +11,7 @@ import {ProfilePickerMenu} from '../wizard/ProfilePicker.js'
 import {buildDownloadProfileActionModel} from '../wizard/downloadProfileActions.js'
 import {replaceHash} from '@renderer/lib/navigation.js'
 import {useAppStore} from '../../store/useAppStore.js'
+import {useUpdateStore} from '../../store/updateStore.js'
 import {queueGroupCounts} from '../queue/queueFiltering.js'
 
 // The work column's foot: what the app is doing, without having to look at the
@@ -32,6 +34,7 @@ export function StatusStrip({className}: {className?: string}): ReactNode {
 	const setActiveDownloadProfile = useAppStore(state => state.setActiveDownloadProfile)
 	const profiles = buildDownloadProfileActionModel(profilesPrefs)
 	const [menuOpen, setMenuOpen] = useState(false)
+	const {dismissedUpdate, reopenUpdate} = useUpdateStore(useShallow(state => ({dismissedUpdate: state.status.kind === 'available' && state.bannerInfo === null ? state.status.info : null, reopenUpdate: state.reopen})))
 	// Select only primitive status counts so high-frequency progress ticks on running rows
 	// do not re-render StatusStrip until a row actually changes status or count.
 	const {active, paused, done, error} = useAppStore(useShallow(state => queueGroupCounts(state.queue)))
@@ -70,6 +73,12 @@ export function StatusStrip({className}: {className?: string}): ReactNode {
 						testIdPrefix="status"
 					/>
 				</Popover>
+				{dismissedUpdate ? (
+					<Button type="button" variant="ghost" size="xs" onClick={reopenUpdate} className="h-auto shrink-0 gap-1 px-1.5 py-0.5 text-xs font-medium text-primary" data-testid="console-status-update">
+						<ArrowDownToLine className="size-3" aria-hidden />
+						{t('update.availablePill', {version: dismissedUpdate.version})}
+					</Button>
+				) : null}
 				<span className="shrink-0 whitespace-nowrap tabular-nums" data-testid="console-status-version">
 					{t('queue.statusStrip.build', {version: window.appVersion})}
 				</span>

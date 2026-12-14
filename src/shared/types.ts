@@ -779,7 +779,19 @@ export interface UpdateAvailablePayload {
 	// True only for a direct macOS install with `brew` on the Mac: the banner can
 	// then offer to move the app under Homebrew while updating.
 	homebrewAvailable: boolean
+	// True only for a direct macOS install running from a writable `.app` location
+	// (for example /Applications), enabling verified in-app ZIP replacement.
+	macSelfUpdateAvailable?: boolean
 }
+
+export interface UpdateProgressPayload {
+	percent: number
+	bytesPerSecond: number
+	transferred: number
+	total: number
+}
+
+export type UpdateCheckStatus = {kind: 'idle'} | {kind: 'checking'} | {kind: 'upToDate'; checkedAt: number} | {kind: 'available'; info: UpdateAvailablePayload} | {kind: 'error'; message: string}
 
 export type UpdateInstallResult = {ok: true} | {ok: false; error: string}
 

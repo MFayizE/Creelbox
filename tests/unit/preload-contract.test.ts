@@ -305,6 +305,25 @@ describe('unsubscribe — removes exact wrapper function', () => {
 
 		expect(ipc.removeListener).toHaveBeenCalledWith(IPC_CHANNELS.updaterAvailable, wrappedAtRegister)
 	})
+
+	it('updater.onProgress, onStatusChanged, getState, and check wire the expected IPC channels', () => {
+		const api = createPreloadApi(ipc.ipcRenderer)
+		const unsubProgress = api.updater.onProgress(vi.fn())
+		const [, wrappedProgress] = ipc.on.mock.calls[0]
+		unsubProgress()
+		expect(ipc.removeListener).toHaveBeenCalledWith(IPC_CHANNELS.updaterProgress, wrappedProgress)
+
+		const unsubStatus = api.updater.onStatusChanged(vi.fn())
+		const [, wrappedStatus] = ipc.on.mock.calls[1]
+		unsubStatus()
+		expect(ipc.removeListener).toHaveBeenCalledWith(IPC_CHANNELS.updaterStatusChanged, wrappedStatus)
+
+		void api.updater.getState()
+		expect(ipc.invoke).toHaveBeenCalledWith(IPC_CHANNELS.updaterGetState)
+
+		void api.updater.check()
+		expect(ipc.invoke).toHaveBeenCalledWith(IPC_CHANNELS.updaterCheck)
+	})
 	it('siteRequests held probes: reads, forwards the payload and unsubscribes with removeListener (#664)', () => {
 		const api = createPreloadApi(ipc.ipcRenderer)
 		void api.siteRequests.getHeldProbes()

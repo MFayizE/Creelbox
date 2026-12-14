@@ -410,18 +410,20 @@ jobs:
             exit 1
           fi
 
-          if gh release download "${GITHUB_REF_NAME}" \
-            --repo "${GITHUB_REPOSITORY}" \
-            --pattern latest-linux.yml \
-            --dir "$tmpdir"; then
-            if grep -Fq "$builder_name" "$tmpdir/latest-linux.yml"; then
-              perl -0pi -e "s/\Q$builder_name\E/$public_name/g" "$tmpdir/latest-linux.yml"
-              gh release upload "${GITHUB_REF_NAME}" \
-                --repo "${GITHUB_REPOSITORY}" \
-                "$tmpdir/latest-linux.yml" \
-                --clobber
+          for manifest in latest-linux.yml beta-linux.yml alpha-linux.yml rc-linux.yml; do
+            if gh release download "${GITHUB_REF_NAME}" \
+              --repo "${GITHUB_REPOSITORY}" \
+              --pattern "$manifest" \
+              --dir "$tmpdir" 2>/dev/null; then
+              if grep -Fq "$builder_name" "$tmpdir/$manifest"; then
+                perl -0pi -e "s/\Q$builder_name\E/$public_name/g" "$tmpdir/$manifest"
+                gh release upload "${GITHUB_REF_NAME}" \
+                  --repo "${GITHUB_REPOSITORY}" \
+                  "$tmpdir/$manifest" \
+                  --clobber
+              fi
             fi
-          fi
+          done
 
           builder_api_url=$(gh release view "${GITHUB_REF_NAME}" \
             --repo "${GITHUB_REPOSITORY}" \
@@ -443,7 +445,9 @@ jobs:
             --pattern "Creelbox-win-x64-Setup.exe" \
             --pattern "Creelbox-win-x64-Portable.exe" \
             --pattern "Creelbox-mac-arm64.dmg" \
+            --pattern "Creelbox-mac-arm64.zip" \
             --pattern "Creelbox-mac-x64.dmg" \
+            --pattern "Creelbox-mac-x64.zip" \
             --pattern "Creelbox-linux-x64.AppImage" \
             --pattern "Creelbox-linux-x64.tar.gz" \
             --pattern "Creelbox-linux-x64.flatpak"
@@ -452,7 +456,9 @@ jobs:
             "Creelbox-win-x64-Setup.exe"
             "Creelbox-win-x64-Portable.exe"
             "Creelbox-mac-arm64.dmg"
+            "Creelbox-mac-arm64.zip"
             "Creelbox-mac-x64.dmg"
+            "Creelbox-mac-x64.zip"
             "Creelbox-linux-x64.AppImage"
             "Creelbox-linux-x64.tar.gz"
             "Creelbox-linux-x64.flatpak"

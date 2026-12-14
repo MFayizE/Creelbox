@@ -12,6 +12,7 @@ import {SettingsGroup} from '../settings/SettingsGroup.js'
 import {isFeedbackConfigured} from './feedbackForms.js'
 import {LanguagePicker} from './LanguagePicker.js'
 import {ThemeToggle} from './ThemeToggle.js'
+import {UpdateCheckControl} from './UpdateCheckControl.js'
 
 const GITHUB_ISSUES_URL = 'https://github.com/MFayizE/Creelbox/issues'
 
@@ -74,6 +75,7 @@ export function AboutActionsFields(): ReactNode {
 						<Info data-icon="inline-start" aria-hidden />
 						{t('about.button')}
 					</Button>
+					<UpdateCheckControl />
 					<Button type="button" variant="outline" size="sm" onClick={() => openShareDialog()} className="settings-about-share-btn" data-testid="btn-share">
 						<Share2 data-icon="inline-start" aria-hidden />
 						{t('share.footerLabel')}

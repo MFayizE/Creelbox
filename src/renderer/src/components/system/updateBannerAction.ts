@@ -1,4 +1,4 @@
-import {HOMEBREW_CASK, RELEASES_URL, WEBSITE_URL} from '@shared/constants.js'
+import {HOMEBREW_CASK, RELEASES_URL} from '@shared/constants.js'
 import type {InstallChannel, UpdateAvailablePayload} from '@shared/types.js'
 
 // `runnable` commands also get a Run button: the main process executes the
@@ -15,7 +15,7 @@ export interface BannerCopy {
 	buttonKey?: BannerButtonKey
 }
 
-export function resolveAction(channel: InstallChannel, platform: NodeJS.Platform, homebrewAvailable = false): Action {
+export function resolveAction(channel: InstallChannel, platform: NodeJS.Platform, homebrewAvailable = false, macSelfUpdateAvailable = false): Action {
 	switch (channel) {
 		case 'scoop':
 			return {kind: 'command', cmd: 'scoop update creelbox', runnable: false}
@@ -24,14 +24,15 @@ export function resolveAction(channel: InstallChannel, platform: NodeJS.Platform
 		case 'winget':
 			return {kind: 'install'}
 		case 'portable':
-		// electron-updater cannot replace a tar.gz install, so it is sent to the
-		// release (see resolveDownloadUrl).
+		// electron-updater cannot replace a tar.gz or running portable .exe; send
+		// the user directly to the announced release asset page on GitHub.
 		case 'tarball':
 			return {kind: 'download'}
 		case 'appimage':
 			return {kind: 'install'}
 		case 'direct':
 			if (platform !== 'darwin') return {kind: 'install'}
+			if (macSelfUpdateAvailable) return {kind: 'install'}
 			return homebrewAvailable ? {kind: 'download', homebrewCommand: `brew install --cask --force ${HOMEBREW_CASK}`} : {kind: 'download'}
 		// Creelbox's Flatpak repo serves updates; the sandboxed app cannot replace
 		// its own files, so the user runs the update.
@@ -46,17 +47,18 @@ export function resolveAction(channel: InstallChannel, platform: NodeJS.Platform
 	}
 }
 
-// Where a download action points. The tarball has no installer to send people
-// to, so it opens the GitHub release it was told about: that release's own
-// page, since /releases/latest resolves to the newest stable and would show a
-// beta install an older version.
+// Where a download action points: the announced version's GitHub Release page
+// (`tags/v<version>`), rather than `/releases/latest` (which resolves to stable
+// even on beta) or an unregistered homepage.
 export function resolveDownloadUrl(info: UpdateAvailablePayload): string {
-	return info.installChannel === 'tarball' ? `${RELEASES_URL}/tag/v${info.version}` : WEBSITE_URL
+	return `${RELEASES_URL}/tag/v${info.version}`
 }
 
 export function resolveBannerCopy(info: UpdateAvailablePayload, platform: NodeJS.Platform): BannerCopy {
 	if (info.installChannel === 'homebrew') return {messageKey: 'update.message.homebrew'}
 	if (info.installChannel === 'portable') return {messageKey: 'update.message.portable'}
-	if (info.installChannel === 'direct' && platform === 'darwin') return {messageKey: info.homebrewAvailable ? 'update.message.macosDirectHomebrew' : 'update.message.macosDirect', buttonKey: 'update.downloadDmg'}
+	if (info.installChannel === 'direct' && platform === 'darwin' && !info.macSelfUpdateAvailable) {
+		return {messageKey: info.homebrewAvailable ? 'update.message.macosDirectHomebrew' : 'update.message.macosDirect', buttonKey: 'update.downloadDmg'}
+	}
 	return {messageKey: 'update.message.generic'}
 }

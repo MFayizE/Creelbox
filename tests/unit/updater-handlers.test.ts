@@ -12,14 +12,17 @@ vi.mock('@main/installChannel', () => ({detectInstallChannel: vi.fn().mockReturn
 
 vi.mock('@main/services/binary/HomebrewRepair.js', () => ({canMoveUnderHomebrew: vi.fn().mockResolvedValue(false), upgradeCreelboxWithHomebrew: vi.fn(), installCreelboxWithHomebrew: vi.fn()}))
 
+vi.mock('@main/services/updater/MacSelfUpdater.js', () => ({canSelfUpdateMacBundle: vi.fn().mockResolvedValue(false), installMacZipUpdate: vi.fn().mockResolvedValue(undefined)}))
+
 import {app, ipcMain} from 'electron'
 import {canMoveUnderHomebrew, installCreelboxWithHomebrew} from '@main/services/binary/HomebrewRepair.js'
+import {canSelfUpdateMacBundle, installMacZipUpdate} from '@main/services/updater/MacSelfUpdater.js'
 import {autoUpdater} from 'electron-updater'
 import {registerUpdaterHandlers, UPDATE_RECHECK_INTERVAL_MS} from '@main/ipc/registerUpdaterHandlers.js'
 import {IPC_CHANNELS} from '@shared/ipc.js'
 import log from 'electron-log/main.js'
 
-type EventName = 'update-available' | 'update-downloaded' | 'error'
+type EventName = 'update-available' | 'update-not-available' | 'download-progress' | 'update-downloaded' | 'error'
 type HandlerMap = Partial<Record<EventName, (...args: unknown[]) => void>>
 
 function makeWindow(isDestroyed = false) {
@@ -37,7 +40,7 @@ function captureUpdaterHandlers(): HandlerMap {
 
 // The listener is fire-and-forget (it probes for brew before notifying), so
 // flush the microtask queue instead of awaiting its return value.
-async function fireUpdateAvailable(handlers: HandlerMap, info: {version: string}): Promise<void> {
+async function fireUpdateAvailable(handlers: HandlerMap, info: {version: string} & Record<string, unknown>): Promise<void> {
 	handlers['update-available']!(info)
 	await vi.advanceTimersByTimeAsync(0)
 }
@@ -641,5 +644,80 @@ describe('tarball install', () => {
 	it('leaves the override off in an unpackaged run', async () => {
 		const {autoUpdater: au} = await registerTarball(false)
 		expect(au.forceDevUpdateConfig).toBe(false)
+	})
+})
+
+describe('progress, manual check, and macOS self-update', () => {
+	beforeEach(() => {
+		vi.clearAllMocks()
+		vi.useFakeTimers()
+	})
+
+	afterEach(() => {
+		vi.useRealTimers()
+		vi.restoreAllMocks()
+	})
+
+	it('forwards download-progress events throttled to the renderer', () => {
+		const handlers = captureUpdaterHandlers()
+		const win = makeWindow()
+		registerUpdaterHandlers(win, noQuitGate)
+
+		vi.setSystemTime(10_000)
+		handlers['download-progress']!({percent: 42.6, bytesPerSecond: 120_000, transferred: 426, total: 1000})
+		expect(win.webContents.send).toHaveBeenCalledWith(IPC_CHANNELS.updaterProgress, {percent: 42.6, bytesPerSecond: 120_000, transferred: 426, total: 1000})
+
+		// Throttled within 100ms
+		vi.setSystemTime(10_050)
+		handlers['download-progress']!({percent: 50, bytesPerSecond: 120_000, transferred: 500, total: 1000})
+		expect(vi.mocked(win.webContents.send).mock.calls.filter(([ch]) => ch === IPC_CHANNELS.updaterProgress)).toHaveLength(1)
+	})
+
+	it('manual updater:check resets notifiedVersion so a dismissed update re-announces', async () => {
+		const registered: Record<string, () => Promise<unknown>> = {}
+		vi.mocked(ipcMain.handle).mockImplementation((name: string, fn: any) => {
+			registered[name] = fn
+		})
+		const handlers = captureUpdaterHandlers()
+		const win = makeWindow()
+		registerUpdaterHandlers(win, noQuitGate)
+
+		await fireUpdateAvailable(handlers, {version: '2.0.0'})
+		expect(vi.mocked(win.webContents.send).mock.calls.filter(([ch]) => ch === IPC_CHANNELS.updaterAvailable)).toHaveLength(1)
+
+		vi.mocked(autoUpdater.checkForUpdates).mockImplementationOnce(async () => {
+			await fireUpdateAvailable(handlers, {version: '2.0.0'})
+			return null
+		})
+
+		const nextState = await registered[IPC_CHANNELS.updaterCheck]()
+		expect(nextState).toEqual({kind: 'available', info: expect.objectContaining({version: '2.0.0'})})
+		expect(vi.mocked(win.webContents.send).mock.calls.filter(([ch]) => ch === IPC_CHANNELS.updaterAvailable)).toHaveLength(2)
+	})
+
+	it('runs MacSelfUpdater on darwin direct installs when macSelfUpdateAvailable is true', async () => {
+		const origPlatform = process.platform
+		Object.defineProperty(process, 'platform', {value: 'darwin', configurable: true})
+		vi.mocked(canSelfUpdateMacBundle).mockResolvedValueOnce(true)
+		try {
+			const registered: Record<string, () => Promise<unknown>> = {}
+			vi.mocked(ipcMain.handle).mockImplementation((name: string, fn: any) => {
+				registered[name] = fn
+			})
+			const handlers = captureUpdaterHandlers()
+			const win = makeWindow()
+			registerUpdaterHandlers(win, noQuitGate)
+
+			await fireUpdateAvailable(handlers, {version: '2.0.0', files: [{url: 'Creelbox-mac-arm64.zip', sha512: 'abc'}]})
+			expect(win.webContents.send).toHaveBeenCalledWith(IPC_CHANNELS.updaterAvailable, expect.objectContaining({macSelfUpdateAvailable: true}))
+
+			await expect(registered[IPC_CHANNELS.updaterInstall]()).resolves.toEqual({ok: true})
+			expect(installMacZipUpdate).toHaveBeenCalledOnce()
+			expect(noQuitGate.prepareForExit).toHaveBeenCalledOnce()
+			expect(app.relaunch).toHaveBeenCalledOnce()
+			expect(app.quit).toHaveBeenCalledOnce()
+		} finally {
+			Object.defineProperty(process, 'platform', {value: origPlatform, configurable: true})
+		}
 	})
 })

@@ -19,6 +19,8 @@ import type {
 	SiteCooldown,
 	StatusEvent,
 	UpdateAvailablePayload,
+	UpdateCheckStatus,
+	UpdateProgressPayload,
 	WarmupProgressEvent
 } from '@shared/types.js'
 import type {IntakeEvent} from '@shared/intake/intakeEvents.js'
@@ -297,6 +299,18 @@ export function createPreloadApi(ipcRenderer: PreloadIpcRenderer): AppApi {
 				ipcRenderer.on(IPC_CHANNELS.updaterAvailable, wrapped)
 				return () => ipcRenderer.removeListener(IPC_CHANNELS.updaterAvailable, wrapped)
 			},
+			onProgress: listener => {
+				const wrapped = (_: unknown, payload: UpdateProgressPayload): void => listener(payload)
+				ipcRenderer.on(IPC_CHANNELS.updaterProgress, wrapped)
+				return () => ipcRenderer.removeListener(IPC_CHANNELS.updaterProgress, wrapped)
+			},
+			onStatusChanged: listener => {
+				const wrapped = (_: unknown, payload: UpdateCheckStatus): void => listener(payload)
+				ipcRenderer.on(IPC_CHANNELS.updaterStatusChanged, wrapped)
+				return () => ipcRenderer.removeListener(IPC_CHANNELS.updaterStatusChanged, wrapped)
+			},
+			getState: () => ipcRenderer.invoke(IPC_CHANNELS.updaterGetState),
+			check: () => ipcRenderer.invoke(IPC_CHANNELS.updaterCheck),
 			install: () => ipcRenderer.invoke(IPC_CHANNELS.updaterInstall)
 		},
 		diagnostics: {logWizardStep: snapshot => ipcRenderer.send(IPC_CHANNELS.diagnosticsLogWizardStep, snapshot)},
