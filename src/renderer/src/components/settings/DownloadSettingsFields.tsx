@@ -11,14 +11,15 @@ import type {HdrSetting, NativeAudioPreference} from '@shared/types.js'
 import {useAppStore} from '../../store/useAppStore.js'
 import {Button} from '../ui/button.js'
 import {Field, FieldContent, FieldDescription, FieldTitle} from '../ui/field.js'
-import {InputGroup, InputGroupAddon, InputGroupInput, InputGroupText} from '../ui/input-group.js'
 import {Popover, PopoverContent, PopoverTrigger} from '../ui/popover.js'
 import {ToggleGroup, ToggleGroupItem} from '../ui/toggle-group.js'
+import {Input} from '../ui/input.js'
 import {LimitRatePicker} from '../shared/LimitRatePicker.js'
 import {SettingSwitch} from '../shared/SettingSwitch.js'
 import {SettingRow} from '../shared/SettingRow.js'
 import {FilenameTemplateField} from '../shared/FilenameTemplateField.js'
 import {SectionLabel} from '../shared/SectionLabel.js'
+import {cn} from '@renderer/lib/utils.js'
 
 const NATIVE_AUDIO_LABEL_KEYS = {compatible: 'wizard.url.nativeAudioPreference.compatible', surround: 'wizard.url.nativeAudioPreference.surround'} as const satisfies Record<NativeAudioPreference, string>
 
@@ -79,17 +80,27 @@ function NumericSettingRow({
 
 	return (
 		<SettingRow id={id} label={label} description={description} testId={`${testId}-row`}>
-			<div className="flex shrink-0 items-center gap-1.5">
-				<Button type="button" variant="outline" size="icon-xs" aria-label={t('settings.stepper.decrease', {label})} disabled={current <= 0} onClick={() => step(-1)} data-testid={`${testId}-decrease`}>
+			<div className="inline-flex shrink-0 items-center overflow-hidden rounded-deck-chip border border-border-strong bg-background tabular-nums">
+				<Button type="button" variant="ghost" size="icon-sm" className="rounded-none border-e border-border bg-secondary" aria-label={t('settings.stepper.decrease', {label})} disabled={current <= 0} onClick={() => step(-1)} data-testid={`${testId}-decrease`}>
 					−
 				</Button>
-				<InputGroup className="w-36">
-					<InputGroupInput type="number" min={0} max={max} value={draft ?? (value ? String(value) : '')} onChange={event => setDraft(event.target.value)} onBlur={() => commit()} placeholder={String(placeholder)} aria-labelledby={id} className="font-mono text-xs" data-testid={testId} />
-					<InputGroupAddon align="inline-end">
-						<InputGroupText className="text-caption">{unit}</InputGroupText>
-					</InputGroupAddon>
-				</InputGroup>
-				<Button type="button" variant="outline" size="icon-xs" aria-label={t('settings.stepper.increase', {label})} disabled={current >= max} onClick={() => step(1)} data-testid={`${testId}-increase`}>
+				<div className="flex items-center gap-1.5 px-2.5">
+					<Input
+						variant="bare"
+						type="number"
+						min={0}
+						max={max}
+						value={draft ?? (value ? String(value) : '')}
+						onChange={event => setDraft(event.target.value)}
+						onBlur={() => commit()}
+						placeholder={String(placeholder)}
+						aria-labelledby={id}
+						className="h-7 w-10 text-center font-mono text-xs font-bold"
+						data-testid={testId}
+					/>
+					<span className="text-deck-micro text-subtle-foreground">{unit}</span>
+				</div>
+				<Button type="button" variant="ghost" size="icon-sm" className="rounded-none border-s border-border bg-secondary" aria-label={t('settings.stepper.increase', {label})} disabled={current >= max} onClick={() => step(1)} data-testid={`${testId}-increase`}>
 					+
 				</Button>
 			</div>
@@ -97,34 +108,50 @@ function NumericSettingRow({
 	)
 }
 
+const INLINE_RATE_PRESETS = ['2M', '5M', '10M', '20M'] as const
+
 export function LimitRateField(): ReactNode {
 	const {t} = useTranslation()
 	const {settings, setLimitRate} = useAppStore(useShallow(state => ({settings: state.settings, setLimitRate: state.setLimitRate})))
 	const common = settings?.common
 	const limitRate = common?.limitRate?.trim() ? common.limitRate : undefined
+	const isCustomOrOther = limitRate !== undefined && !(INLINE_RATE_PRESETS as readonly string[]).includes(limitRate)
+
 	return (
-		<Field orientation="horizontal" className="items-center justify-between gap-3">
-			<FieldContent className="gap-0.5">
+		<Field orientation="horizontal" className="flex-wrap items-center justify-between gap-3">
+			<FieldContent className="min-w-44 gap-0.5">
 				<FieldTitle id="profiles-settings-speed-limit">{t('wizard.url.limitRate.label')}</FieldTitle>
 				<FieldDescription>{t('wizard.url.limitRate.description')}</FieldDescription>
 			</FieldContent>
-			<Popover>
-				<PopoverTrigger
-					render={
-						<Button type="button" variant="outline" size="sm" aria-labelledby="profiles-settings-speed-limit" data-testid="profiles-settings-limit-rate-trigger">
-							<Gauge data-icon="inline-start" aria-hidden />
-							{limitRate ? formatLimitRateLabel(limitRate) : t('wizard.url.limitRate.off')}
+			<div className="flex flex-wrap items-center gap-1.5">
+				<div className="inline-flex flex-wrap items-center gap-1 rounded-deck-chip border border-border-strong bg-background p-1" role="group" aria-labelledby="profiles-settings-speed-limit">
+					<Button type="button" variant="ghost" size="xs" onClick={() => void setLimitRate(undefined)} className={cn('h-7 rounded-md px-2.5 text-deck-meta font-bold', !limitRate && 'bg-accent text-selected-foreground')} data-testid="limit-rate-inline-off">
+						{t('wizard.url.limitRate.off')}
+					</Button>
+					{INLINE_RATE_PRESETS.map(preset => (
+						<Button key={preset} type="button" variant="ghost" size="xs" onClick={() => void setLimitRate(preset)} className={cn('h-7 rounded-md px-2.5 text-deck-meta font-bold', limitRate === preset && 'bg-accent text-selected-foreground')} data-testid={`limit-rate-inline-${preset}`}>
+							{formatLimitRateLabel(preset)}
 						</Button>
-					}
-				/>
-				<PopoverContent align="end" sideOffset={8} className="w-64">
-					<div className="flex flex-col gap-1">
-						<SectionLabel>{t('wizard.url.limitRate.label')}</SectionLabel>
-						<p className="text-caption text-subtle-foreground">{t('wizard.url.limitRate.activeWarning')}</p>
-					</div>
-					<LimitRatePicker value={limitRate} onChange={value => void setLimitRate(value)} />
-				</PopoverContent>
-			</Popover>
+					))}
+				</div>
+				<Popover>
+					<PopoverTrigger
+						render={
+							<Button type="button" variant={isCustomOrOther ? 'default' : 'outline'} size="sm" aria-labelledby="profiles-settings-speed-limit" data-testid="profiles-settings-limit-rate-trigger">
+								<Gauge data-icon="inline-start" aria-hidden />
+								{isCustomOrOther ? formatLimitRateLabel(limitRate) : t('wizard.url.limitRate.custom')}
+							</Button>
+						}
+					/>
+					<PopoverContent align="end" sideOffset={8} className="w-64">
+						<div className="flex flex-col gap-1">
+							<SectionLabel>{t('wizard.url.limitRate.label')}</SectionLabel>
+							<p className="text-caption text-subtle-foreground">{t('wizard.url.limitRate.activeWarning')}</p>
+						</div>
+						<LimitRatePicker value={limitRate} onChange={value => void setLimitRate(value)} />
+					</PopoverContent>
+				</Popover>
+			</div>
 		</Field>
 	)
 }
@@ -221,11 +248,7 @@ export function NativeAudioPreferenceField(): ReactNode {
 	const {settings, setNativeAudioPreference} = useAppStore(useShallow(state => ({settings: state.settings, setNativeAudioPreference: state.setNativeAudioPreference})))
 	const nativeAudioPreference = settings?.common?.nativeAudioPreference ?? DEFAULTS.nativeAudioPreference
 	return (
-		<Field className="gap-2" data-testid="native-audio-preference">
-			<FieldContent className="gap-0.5">
-				<FieldTitle id="profiles-settings-native-audio">{t('wizard.url.nativeAudioPreference.label')}</FieldTitle>
-				<FieldDescription>{t('wizard.url.nativeAudioPreference.description')}</FieldDescription>
-			</FieldContent>
+		<SettingRow id="profiles-settings-native-audio" label={t('wizard.url.nativeAudioPreference.label')} description={t('wizard.url.nativeAudioPreference.description')} testId="native-audio-preference" className="flex-wrap">
 			<ToggleGroup
 				size="sm"
 				variant="outline"
@@ -234,16 +257,16 @@ export function NativeAudioPreferenceField(): ReactNode {
 					if (value[0]) void setNativeAudioPreference(value[0] as NativeAudioPreference)
 				}}
 				spacing={1}
-				className="flex w-full flex-wrap gap-1"
+				className="inline-flex flex-wrap gap-1 rounded-deck-chip border border-border-strong bg-background p-1"
 				aria-labelledby="profiles-settings-native-audio"
 			>
 				{NATIVE_AUDIO_PREFERENCES.map(option => (
-					<ToggleGroupItem key={option} value={option} data-testid={`native-audio-preference-${option}`}>
+					<ToggleGroupItem key={option} value={option} className="border-0 px-2.5 font-bold" data-testid={`native-audio-preference-${option}`}>
 						{t(NATIVE_AUDIO_LABEL_KEYS[option])}
 					</ToggleGroupItem>
 				))}
 			</ToggleGroup>
-		</Field>
+		</SettingRow>
 	)
 }
 
@@ -252,11 +275,7 @@ export function HdrPreferenceField(): ReactNode {
 	const {settings, setHdrPreference} = useAppStore(useShallow(state => ({settings: state.settings, setHdrPreference: state.setHdrPreference})))
 	const hdrPreference = settings?.common?.hdrPreference ?? DEFAULTS.hdrPreference
 	return (
-		<Field className="gap-2" data-testid="hdr-preference">
-			<FieldContent className="gap-0.5">
-				<FieldTitle id="profiles-settings-hdr">{t('hdrPreference.label')}</FieldTitle>
-				<FieldDescription>{t('hdrPreference.description')}</FieldDescription>
-			</FieldContent>
+		<SettingRow id="profiles-settings-hdr" label={t('hdrPreference.label')} description={t('hdrPreference.description')} testId="hdr-preference" className="flex-wrap">
 			<ToggleGroup
 				size="sm"
 				variant="outline"
@@ -265,16 +284,16 @@ export function HdrPreferenceField(): ReactNode {
 					if (value[0]) void setHdrPreference(value[0] as HdrSetting)
 				}}
 				spacing={1}
-				className="flex w-full flex-wrap gap-1"
+				className="inline-flex flex-wrap gap-1 rounded-deck-chip border border-border-strong bg-background p-1"
 				aria-labelledby="profiles-settings-hdr"
 			>
 				{HDR_SETTINGS.map(option => (
-					<ToggleGroupItem key={option} value={option} data-testid={`hdr-preference-${option}`}>
+					<ToggleGroupItem key={option} value={option} className="border-0 px-2.5 font-bold" data-testid={`hdr-preference-${option}`}>
 						{t(HDR_LABEL_KEYS[option])}
 					</ToggleGroupItem>
 				))}
 			</ToggleGroup>
-		</Field>
+		</SettingRow>
 	)
 }
 
@@ -299,19 +318,18 @@ export function AppBehaviorFields(): ReactNode {
 
 			<SettingSwitch id="profiles-settings-analytics" label={t('wizard.url.reports.toggle')} description={t('wizard.url.reports.toggleDescription')} checked={common?.analyticsEnabled ?? true} onCheckedChange={checked => void setAnalyticsEnabled(checked)} />
 
-			<Field>
-				<Button type="button" variant="outline" size="sm" className="w-fit" onClick={() => void openLogs()} data-testid="btn-logs">
-					<FileText data-icon="inline-start" aria-hidden />
-					{t('app.logs')}
-				</Button>
-			</Field>
-
-			<Field>
-				<Button type="button" variant="outline" size="sm" className="w-fit" onClick={() => void saveDiagnostics()} data-testid="btn-save-diagnostics">
-					<FileArchive data-icon="inline-start" aria-hidden />
-					{t('app.saveDiagnostics')}
-				</Button>
-				<FieldDescription>{t('app.saveDiagnosticsDescription')}</FieldDescription>
+			<Field className="gap-2">
+				<div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+					<Button type="button" variant="outline" size="lg" className="w-full justify-center" onClick={() => void openLogs()} data-testid="btn-logs">
+						<FileText data-icon="inline-start" aria-hidden />
+						{t('app.logs')}
+					</Button>
+					<Button type="button" variant="outline" size="lg" className="w-full justify-center" onClick={() => void saveDiagnostics()} data-testid="btn-save-diagnostics">
+						<FileArchive data-icon="inline-start" aria-hidden />
+						{t('app.saveDiagnostics')}
+					</Button>
+				</div>
+				<FieldDescription>{t('settings.behavior.reportsFootnote')}</FieldDescription>
 			</Field>
 		</>
 	)

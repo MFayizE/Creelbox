@@ -10,7 +10,6 @@ import {knownSiteSignIn, siteKeyLabel} from '@shared/sites/siteKeys.js'
 import {exploreSignInSiteFor} from '../../store/exploreSignInSite.js'
 import {useAppStore} from '../../store/useAppStore.js'
 import {Alert, AlertDescription, AlertTitle} from '../ui/alert.js'
-import {Badge} from '../ui/badge.js'
 import {Button} from '../ui/button.js'
 import {Field, FieldContent, FieldDescription, FieldLabel, FieldTitle} from '../ui/field.js'
 import {InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput} from '../ui/input-group.js'
@@ -65,15 +64,22 @@ function CookiesSourceField({cookiesMode}: {cookiesMode: CookiesMode}): ReactNod
 					if (value[0]) void setCookiesMode(value[0] as CookiesMode)
 				}}
 				spacing={1}
-				className="flex w-full flex-wrap gap-1"
+				className="inline-flex w-fit max-w-full flex-wrap gap-1 rounded-deck-chip border border-border-strong bg-background p-1"
 				aria-labelledby="profiles-settings-cookies-mode"
 			>
-				<ToggleGroupItem value="explore">
-					{t('wizard.url.cookies.sourceExplore')} <Badge size="sm">{t('wizard.url.cookies.recommended')}</Badge>
+				<ToggleGroupItem value="explore" className="gap-1.5 border-0 px-2.5 font-bold">
+					{t('wizard.url.cookies.sourceExplore')}
+					<span className="rounded-full bg-primary px-1.5 py-0.5 text-label font-extrabold text-primary-foreground">{t('wizard.url.cookies.recommended')}</span>
 				</ToggleGroupItem>
-				<ToggleGroupItem value="off">{t('wizard.url.cookies.sourceOff')}</ToggleGroupItem>
-				<ToggleGroupItem value="file">{t('wizard.url.cookies.sourceFile')}</ToggleGroupItem>
-				<ToggleGroupItem value="browser">{t('wizard.url.cookies.sourceBrowser')}</ToggleGroupItem>
+				<ToggleGroupItem value="off" className="border-0 px-2.5 font-bold">
+					{t('wizard.url.cookies.sourceOff')}
+				</ToggleGroupItem>
+				<ToggleGroupItem value="file" className="border-0 px-2.5 font-bold">
+					{t('wizard.url.cookies.sourceFile')}
+				</ToggleGroupItem>
+				<ToggleGroupItem value="browser" className="border-0 px-2.5 font-bold">
+					{t('wizard.url.cookies.sourceBrowser')}
+				</ToggleGroupItem>
 			</ToggleGroup>
 			{cookiesMode === 'explore' ? <ExploreModeDescription enabled={exploreEnabled} linked={notWorking.length === 0} /> : null}
 			{cookiesMode === 'explore' ? <NotWorkingSignIns exploreEnabled={exploreEnabled} /> : null}
@@ -257,7 +263,7 @@ function NotWorkingSignIns({exploreEnabled}: {exploreEnabled: boolean}): ReactNo
 
 function WarningText({text}: {text: string}): ReactNode {
 	return (
-		<Alert variant="warning" size="sm">
+		<Alert variant="warning" size="sm" className="settings-warn-box rounded-xl">
 			<AlertTriangle aria-hidden />
 			<AlertDescription>{text}</AlertDescription>
 		</Alert>

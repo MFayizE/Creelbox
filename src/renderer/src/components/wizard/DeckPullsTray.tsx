@@ -26,22 +26,22 @@ export function DeckPullsTray({items, onClearCompleted, onOpenQueue}: {items: re
 							{t('wizard.url.deck.pullsClear')}
 						</Button>
 					) : null}
-					{items.length > shown.length ? (
-						<Button type="button" variant="ghost" size="sm" onClick={onOpenQueue} className="text-deck-micro" data-testid="deck-pulls-more">
-							{t('wizard.url.deck.pullsMore', {count: items.length - shown.length})}
-						</Button>
-					) : null}
+					<Button type="button" variant="ghost" size="sm" onClick={onOpenQueue} className="text-deck-micro" data-testid="deck-pulls-more">
+						{items.length > shown.length ? t('wizard.url.deck.pullsMore', {count: items.length - shown.length}) : t('wizard.url.deck.pullsOpen')}
+					</Button>
 				</span>
 			</div>
 			<ul className="flex flex-col gap-2">
 				{shown.map(item => (
-					<li key={item.id} className="flex items-center gap-3 rounded-deck-chip border border-border bg-secondary px-3 py-2" data-testid={`deck-pull-${item.id}`}>
-						<span className="min-w-0 flex-1">
+					<li key={item.id} className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-deck-chip border border-border bg-secondary px-3 py-2 sm:flex-nowrap" data-testid={`deck-pull-${item.id}`}>
+						<span className="min-w-36 flex-1">
 							<span className="block truncate text-deck-action font-semibold">{item.title}</span>
 							<span className="block truncate text-deck-micro text-subtle-foreground">{item.progressDetail ?? item.formatLabel}</span>
 						</span>
-						<Progress value={item.progressPercent} className={cn('h-1.5 w-28 shrink-0', item.status === 'done' && 'opacity-60')} />
-						<span className="w-10 shrink-0 text-end font-mono text-deck-micro text-muted-foreground">{Math.round(item.progressPercent)}%</span>
+						<span className="flex shrink-0 items-center gap-2">
+							<Progress value={item.progressPercent} className={cn('h-1.5 w-20 sm:w-28', item.status === 'done' && 'opacity-60')} />
+							<span className="w-10 text-end font-mono text-deck-micro text-muted-foreground">{Math.round(item.progressPercent)}%</span>
+						</span>
 					</li>
 				))}
 			</ul>

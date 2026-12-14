@@ -12,9 +12,10 @@ import {pseudoI18n, untranslatedWords} from '../shared/pseudoLocale.js'
 // Every word the profile editor shows must come from the catalog (see pseudoLocale).
 
 const COMMON_PATHS = {desktop: '/home/user/Desktop', documents: '/home/user/Documents', downloads: '/home/user/Downloads', home: '/home/user', music: '/home/user/Music', pictures: '/home/user/Pictures', videos: '/home/user/Videos'}
-// The profile name and folders are the user's, filename tokens are template
-// syntax, and subtitle languages show their code and their Intl display name.
-const USER_DATA = ['Lecture rips', '~/Downloads/Lecture rips', '~/Downloads', '/mnt/archive/Lecture rips', '/mnt/archive', ...FILENAME_TOKENS.map(token => `{${token}}`), 'English', 'German', 'en', 'de']
+// The profile name and folders are the user's, filename tokens and sample
+// filename previews are template syntax, and subtitle languages/formats show
+// their uppercase codes alongside translated labels.
+const USER_DATA = ['Lecture rips', '~/Downloads/Lecture rips', '~/Downloads', '/home/user/Downloads', '/mnt/archive/Lecture rips', '/mnt/archive', 'Big Buck Bunny [YE7VzlLtp-4].mp4', ...FILENAME_TOKENS.map(token => `{${token}}`), 'English', 'German', 'EN', 'DE', 'en', 'de', 'SRT', 'VTT', 'ASS']
 
 function customProfile(builtinId: string, changes: Partial<DownloadProfile> = {}): DownloadProfile {
 	const builtin = BUILTIN_DOWNLOAD_PROFILES.find(profile => profile.id === builtinId)
@@ -57,6 +58,9 @@ describe('profile editor copy', () => {
 		if (profile.media.kind !== 'audio-only') fireEvent.click(screen.getByTestId('profiles-editor-video-advanced-toggle'))
 
 		for (const select of selects) {
+			if (select === 'profiles-editor-subtitle-source') {
+				fireEvent.click(screen.getByTestId('profiles-editor-tab-subtitles'))
+			}
 			fireEvent.click(await screen.findByTestId(select))
 			await screen.findByRole('listbox')
 			expect(untranslatedWords(body, USER_DATA), select).toEqual([])
@@ -67,12 +71,15 @@ describe('profile editor copy', () => {
 
 	it('translates the destination when no global destination is known yet', async () => {
 		const body = await renderEditor(customProfile('balanced'), {globalDestination: ''})
+		fireEvent.click(screen.getByTestId('profiles-editor-tab-save'))
+		await screen.findByTestId('profiles-editor-global-destination')
 
 		expect(untranslatedWords(body, USER_DATA)).toEqual([])
 	})
 
 	it('translates the destination of a profile with its own folder', async () => {
 		const body = await renderEditor(customProfile('balanced', {output: {kind: 'fixed', dir: '/mnt/archive'}}))
+		fireEvent.click(screen.getByTestId('profiles-editor-tab-save'))
 		await waitFor(() => expect(screen.getByTestId('profiles-editor-final-destination')).toHaveTextContent('/mnt/archive/Lecture rips'))
 
 		expect(untranslatedWords(body, USER_DATA)).toEqual([])
@@ -83,7 +90,8 @@ describe('profile editor copy', () => {
 		const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined)
 		try {
 			const body = await renderEditor(customProfile('balanced'))
-			fireEvent.click(within(screen.getByTestId('profiles-editor-profile-override')).getByRole('button'))
+			fireEvent.click(screen.getByTestId('profiles-editor-tab-save'))
+			fireEvent.click(within(await screen.findByTestId('profiles-editor-profile-override')).getByRole('button'))
 			await waitFor(() => expect(consoleError).toHaveBeenCalled())
 
 			expect(untranslatedWords(body, USER_DATA)).toEqual([])
@@ -95,8 +103,14 @@ describe('profile editor copy', () => {
 	it('translates an audio profile with subtitles, SponsorBlock and invalid fields', async () => {
 		const audio = customProfile('audio-only')
 		const body = await renderEditor({...audio, subtitles: {...audio.subtitles, enabled: true, languages: ['en', 'de']}, sponsorBlock: {mode: 'remove', categories: ['sponsor']}, filename: {kind: 'custom', template: '{nope}'}})
-		fireEvent.change(screen.getByTestId('profiles-editor-subfolder-name'), {target: {value: '..'}})
+		fireEvent.click(screen.getByTestId('profiles-editor-tab-save'))
+		fireEvent.change(await screen.findByTestId('profiles-editor-subfolder-name'), {target: {value: '..'}})
+		expect(untranslatedWords(body, USER_DATA)).toEqual([])
 
+		fireEvent.click(screen.getByTestId('profiles-editor-tab-subtitles'))
+		expect(untranslatedWords(body, USER_DATA)).toEqual([])
+
+		fireEvent.click(screen.getByTestId('profiles-editor-tab-extras'))
 		expect(untranslatedWords(body, USER_DATA)).toEqual([])
 	})
 

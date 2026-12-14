@@ -50,18 +50,16 @@ export function ProfileIdentityPanel({profileId, profileName, fallbackName, prof
 	// A built-in's own name fills the field until the user types one, and comes
 	// back as the placeholder when they clear it.
 	const ownName = profileId !== null && isBuiltinDownloadProfileId(profileId) ? nameOf({id: profileId}) : undefined
-	const builtin = profileId !== null && isBuiltinDownloadProfileId(profileId)
+	const selectedIconMeta = PROFILE_ICON_META[profileIcon]
 
 	return (
 		<Panel
 			title={t('wizard.profileEditor.panel.identity.title')}
 			description={t('wizard.profileEditor.panel.identity.description')}
 			action={
-				builtin ? (
-					<span className="rounded-full border border-border bg-card px-2.5 py-[3px] text-deck-micro font-semibold text-muted-foreground" data-testid="profiles-editor-builtin-badge">
-						{t('wizard.url.profile.builtin')}
-					</span>
-				) : undefined
+				<span className="text-deck-micro font-semibold text-muted-foreground" data-testid="profiles-editor-selected-icon">
+					{t('wizard.profileEditor.iconSelected', {label: t(selectedIconMeta.labelKey)})}
+				</span>
 			}
 		>
 			<Field className="gap-2">
@@ -74,14 +72,14 @@ export function ProfileIdentityPanel({profileId, profileName, fallbackName, prof
 						if (next) onAction({type: 'set-profile-icon', profileIcon: next})
 					}}
 					spacing={1}
-					className="flex flex-wrap gap-1.5"
+					className="grid w-full grid-cols-5 gap-1.5 sm:grid-cols-10"
 					aria-label={t('wizard.profileEditor.field.icon')}
 				>
 					{PROFILE_ICON_OPTIONS.map(option => {
 						const Icon = option.icon
 						return (
 							<Hint key={option.value} label={t(option.labelKey)}>
-								<ToggleGroupItem value={option.value} size="lg" className="size-9 rounded-deck-chip" data-testid={`profiles-editor-icon-${option.value}`}>
+								<ToggleGroupItem value={option.value} size="lg" className="h-9 w-full rounded-deck-chip" data-testid={`profiles-editor-icon-${option.value}`}>
 									<Icon aria-hidden />
 									<span className="sr-only">{t(option.labelKey)}</span>
 								</ToggleGroupItem>

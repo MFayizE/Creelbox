@@ -2,6 +2,8 @@ import {useState, type ReactNode} from 'react'
 import {useTranslation} from 'react-i18next'
 import {FolderOpen, FolderSearch, RotateCcw} from 'lucide-react'
 import type {DownloadProfile} from '@shared/types.js'
+import {cn} from '@renderer/lib/utils.js'
+import {Hint} from '../shared/Hint.js'
 import {Button} from '../ui/button.js'
 import {Popover, PopoverContent, PopoverTrigger} from '../ui/popover.js'
 
@@ -15,15 +17,17 @@ export function DeckDestinationMenu({profile, destination, detail, onPick, onRes
 
 	return (
 		<Popover open={open} onOpenChange={setOpen}>
-			<PopoverTrigger
-				render={
-					<Button type="button" variant="ghost" className="h-8 min-w-0 shrink gap-1.5 rounded-deck-control border border-border bg-card px-2.5 text-muted-foreground" data-testid="profiles-profile-destination">
-						<FolderOpen aria-hidden className="size-4 shrink-0" />
-						<span className="sr-only">{t('wizard.url.profile.savesTo')}</span>
-						<span className="truncate font-mono text-deck-micro">{destination}</span>
-					</Button>
-				}
-			/>
+			<Hint label={destination}>
+				<PopoverTrigger
+					render={
+						<Button type="button" variant="ghost" className={cn('h-8 max-w-56 min-w-0 shrink gap-1.5 rounded-deck-control border bg-card px-2.5 text-muted-foreground sm:max-w-64', overridden ? 'border-primary/45 text-foreground' : 'border-border')} data-testid="profiles-profile-destination">
+							<FolderOpen aria-hidden className={cn('size-4 shrink-0', overridden && 'text-selected')} />
+							<span className="sr-only">{t('wizard.url.profile.savesTo')}</span>
+							<span className="truncate font-mono text-deck-micro">{destination}</span>
+						</Button>
+					}
+				/>
+			</Hint>
 			<PopoverContent align="start" className="flex w-72 flex-col gap-2 p-3" data-testid="deck-destination-menu">
 				<span className="flex flex-col gap-1">
 					<span className="text-label uppercase text-muted-foreground">{t('wizard.url.profile.savesTo')}</span>

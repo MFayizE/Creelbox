@@ -7,8 +7,8 @@ import type {NetworkPacingPreset} from '@shared/types.js'
 import {useAppStore} from '../../store/useAppStore.js'
 import {Field, FieldContent, FieldDescription, FieldGroup, FieldLabel, FieldTitle} from '../ui/field.js'
 import {InputGroup, InputGroupAddon, InputGroupInput, InputGroupText} from '../ui/input-group.js'
-import {ToggleGroup, ToggleGroupItem} from '../ui/toggle-group.js'
-import {Tooltip, TooltipContent, TooltipTrigger} from '../ui/tooltip.js'
+import {ToggleGroup} from '../ui/toggle-group.js'
+import {OptionCard} from '../shared/OptionCard.js'
 import {SectionLabel} from '../shared/SectionLabel.js'
 import {HelpTip} from '../shared/HelpTip.js'
 
@@ -30,7 +30,14 @@ function formatSeconds(value: number | undefined): string {
 	return `${value}s`
 }
 
-function presetSummaryValues(preset: Exclude<NetworkPacingPreset, 'custom'>): {requests: string; downloads: string; subtitles: string} {
+function pacingSummaryValues(preset: NetworkPacingPreset, common: {pacingSleepRequests?: number; pacingSleepInterval?: number; pacingMaxSleepInterval?: number; pacingSleepSubtitles?: number} | undefined): {requests: string; downloads: string; subtitles: string} {
+	if (preset === 'custom') {
+		const req = common?.pacingSleepRequests ?? NETWORK_PACING_PRESET_VALUES.balanced.sleepRequests
+		const min = common?.pacingSleepInterval ?? NETWORK_PACING_PRESET_VALUES.balanced.sleepInterval ?? 0
+		const max = common?.pacingMaxSleepInterval ?? NETWORK_PACING_PRESET_VALUES.balanced.maxSleepInterval ?? 0
+		const sub = common?.pacingSleepSubtitles ?? NETWORK_PACING_PRESET_VALUES.balanced.sleepSubtitles
+		return {requests: formatSeconds(req), downloads: `${min}-${max}s`, subtitles: formatSeconds(sub)}
+	}
 	const values = NETWORK_PACING_PRESET_VALUES[preset]
 	const subtitleSleep = preset === 'off' ? OFF_SUBTITLE_SLEEP_SECONDS : values.sleepSubtitles
 	return {requests: formatSeconds(values.sleepRequests), downloads: values.sleepInterval !== undefined && values.maxSleepInterval !== undefined ? `${values.sleepInterval}-${values.maxSleepInterval}s` : '0s', subtitles: formatSeconds(subtitleSleep)}
@@ -78,7 +85,7 @@ export function NetworkPacingSettings(): ReactNode {
 				<FieldDescription>{t('wizard.url.networkPacing.description')}</FieldDescription>
 			</FieldContent>
 
-			<div className="flex flex-col gap-1.5 rounded-md border border-border-strong bg-background/35 p-2.5">
+			<div className="flex flex-col gap-2">
 				<div className="flex items-center gap-1">
 					<SectionLabel render={<span id="network-pacing-preset-label" />}>{t('wizard.url.networkPacing.presetLabel')}</SectionLabel>
 					<HelpTip testId="network-pacing-tooltip" label={t('wizard.url.networkPacing.presetLabel')}>
@@ -86,40 +93,23 @@ export function NetworkPacingSettings(): ReactNode {
 					</HelpTip>
 				</div>
 				<ToggleGroup
-					size="sm"
 					variant="outline"
 					value={[pacingPreset]}
 					onValueChange={value => {
 						if (value[0]) void setNetworkPacingPreset(value[0] as NetworkPacingPreset)
 					}}
-					spacing={1}
-					className="grid w-full grid-cols-2 gap-1"
+					spacing={2}
+					className="grid w-full grid-cols-1 gap-2 sm:grid-cols-2"
 					aria-labelledby="network-pacing-preset-label"
 				>
 					{(['off', 'balanced', 'careful', 'custom'] as const).map(preset => (
-						<Tooltip key={preset}>
-							<TooltipTrigger
-								render={props => (
-									<ToggleGroupItem {...props} value={preset} className="justify-start">
-										{t(`wizard.url.networkPacing.presets.${preset}`)}
-									</ToggleGroupItem>
-								)}
-							/>
-							<TooltipContent className="max-w-72 leading-snug" data-testid={`network-pacing-${preset}-tooltip`}>
-								{t(`wizard.url.networkPacing.tooltips.${preset}`)}
-							</TooltipContent>
-						</Tooltip>
+						<OptionCard key={preset} value={preset} title={t(`wizard.url.networkPacing.presets.${preset}`)} meta={t(`wizard.url.networkPacing.tooltips.${preset}`)} />
 					))}
 				</ToggleGroup>
-				{pacingPreset !== 'custom' && (
-					<p className="text-caption text-subtle-foreground" data-testid="network-pacing-summary">
-						{t('wizard.url.networkPacing.summary', presetSummaryValues(pacingPreset))}
-					</p>
-				)}
 			</div>
 
 			{pacingPreset === 'custom' && (
-				<FieldGroup className="grid grid-cols-2 gap-2 rounded-md border border-border-strong bg-background/35 p-2.5" data-testid="network-pacing-custom">
+				<FieldGroup className="grid grid-cols-1 gap-2.5 rounded-xl border border-border bg-secondary/50 p-3 sm:grid-cols-2" data-testid="network-pacing-custom">
 					{CUSTOM_FIELDS.map(field => (
 						<Field key={field.key} className="gap-1">
 							<FieldLabel htmlFor={field.testId} size="sm">
@@ -134,7 +124,7 @@ export function NetworkPacingSettings(): ReactNode {
 									onChange={e => onFieldChange(field.key, e.target.value)}
 									onBlur={() => onFieldBlur(field.key)}
 									placeholder={String(NETWORK_PACING_PRESET_VALUES.balanced[field.labelKey] ?? '')}
-									className="text-xs font-mono"
+									className="font-mono text-xs"
 									data-testid={field.testId}
 								/>
 								<InputGroupAddon align="inline-end">
@@ -145,6 +135,10 @@ export function NetworkPacingSettings(): ReactNode {
 					))}
 				</FieldGroup>
 			)}
+
+			<p className="font-mono text-deck-micro font-medium text-selected-foreground" data-testid="network-pacing-summary">
+				{t('wizard.url.networkPacing.summary', pacingSummaryValues(pacingPreset, common))}
+			</p>
 		</Field>
 	)
 }

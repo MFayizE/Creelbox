@@ -125,7 +125,7 @@ function SubtitleDeliveryField({subtitleDelivery, mediaMode, onAction}: Subtitle
 				onValueChange={value => {
 					if (value[0]) onAction({type: 'set-subtitle-delivery', subtitleDelivery: value[0] as SubtitleMode})
 				}}
-				className={cn('grid w-full', options.length === 3 ? 'grid-cols-3' : 'grid-cols-2')}
+				className={cn('grid w-full grid-cols-1', options.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2')}
 			>
 				{options.map(mode => (
 					<ToggleGroupItem key={mode} value={mode}>

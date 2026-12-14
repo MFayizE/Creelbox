@@ -3,8 +3,11 @@
 		"button": "About",
 		"forkNotice": "A fork of Arroxy by Antonio Orionus. Not Arroxy, and not endorsed by its maintainer.",
 		"githubLink": "GitHub",
+		"headlineSubtitle": "The universal video downloader",
 		"licenseLine": "GPLv3 · by Mohamed Fayis Elayodath",
+		"meta": "Version {{version}} • Free & Open Source • Windows, macOS & Linux",
 		"openTitle": "About Creelbox",
+		"reportIssue": "Report an issue",
 		"tagline": "Fast, friendly downloader for YouTube and 2000+ other sites.",
 		"thirdPartyNotices": "View third-party notices",
 		"websiteLink": "Website"
@@ -21,7 +24,6 @@
 		"feedbackNudge": "Enjoying Creelbox? I'd love to hear from you! 💬",
 		"logs": "Logs",
 		"saveDiagnostics": "Save diagnostics file",
-		"saveDiagnosticsDescription": "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay.",
 		"theme": "Theme",
 		"zoomIn": "Zoom in",
 		"zoomOut": "Zoom out"
@@ -715,7 +717,6 @@
 		"title": "Setup needs your help"
 	},
 	"selectionOrder": {
-		"editorTitle": "How this profile picks",
 		"rank": {
 			"aacFileType": {
 				"label": "AAC audio",
@@ -818,13 +819,23 @@
 	"settings": {
 		"appearance": {
 			"aboutDesc": "Version and licence, sharing, and telling us what is wrong.",
-			"aboutTitle": "About Creelbox",
 			"language": "Language",
 			"languageDesc": "Creelbox speaks fifty.",
 			"theme": "Theme",
+			"themeCycleSub": "The rail button cycles the same setting",
+			"themeDarkSub": "Creelbox dark ink",
 			"themeDesc": "Follow the system, or pick light or dark. The rail button cycles the same setting.",
+			"themeLightSub": "Clean mint & white",
+			"themeSystemSub": "Follow OS appearance",
 			"zoom": "Interface size",
 			"zoomDesc": "Scales every screen."
+		},
+		"autoSaved": "Auto-saved",
+		"behavior": {
+			"reportsFootnote": "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
+		},
+		"files": {
+			"resetDefault": "Reset default"
 		},
 		"groups": {
 			"about": "About Creelbox",
@@ -856,10 +867,28 @@
 			"playlists": "Playlists",
 			"profiles": "Profiles"
 		},
+		"navGroup": {
+			"browser": "Browser & Auth",
+			"engine": "Engine & Network",
+			"general": "General",
+			"system": "System"
+		},
+		"navPill": {
+			"all": "All",
+			"hidden": "Hidden",
+			"off": "Off"
+		},
+		"network": {
+			"pacingValuesSub": "Values are in seconds"
+		},
+		"savedFlash": "Saved ✓",
 		"search": {
 			"clear": "Clear",
 			"empty": "Nothing in settings matches “{{query}}”.",
-			"placeholder": "Search settings"
+			"placeholder": "Search settings… (Ctrl+F)",
+			"resultsCount_one": "Matched {{count}} section — edit directly below.",
+			"resultsCount_other": "Matched {{count}} sections — edit directly below.",
+			"resultsHeading": "Search results for “{{query}}”"
 		},
 		"sections": {
 			"about": {
@@ -1584,6 +1613,7 @@
 					"tag": "MP4 · H.264"
 				}
 			},
+			"howProfilePicks": "How this profile picks",
 			"icon": {
 				"archive": "Archive",
 				"audio": "Audio",
@@ -1596,6 +1626,7 @@
 				"podcast": "Podcast",
 				"video": "Video"
 			},
+			"iconSelected": "Icon: {{label}}",
 			"mediaMode": {
 				"audioOnly": {
 					"description": "Music or podcasts"
@@ -1665,6 +1696,17 @@
 				"manualAndAuto": "Manual and auto",
 				"manualFirst": "Manual first, then auto",
 				"manualOnly": "Manual only"
+			},
+			"tabBadge": {
+				"audio": "Audio",
+				"best": "Best",
+				"subtitles": "Subs"
+			},
+			"tabs": {
+				"basics": "Basics & Media",
+				"extras": "Extras & SB",
+				"save": "Where it saves",
+				"subtitles": "Subtitles"
 			}
 		},
 		"profileSwitchRow": {
@@ -1903,9 +1945,11 @@
 				"pullsClear": "Clear completed",
 				"pullsMore_one": "{{count}} more in Downloads",
 				"pullsMore_other": "{{count}} more in Downloads",
+				"pullsOpen": "Open Downloads",
 				"pullsTitle": "Active & recent pulls",
 				"quickProfiles": "Quick profiles — 1-click switch",
 				"ready": "YouTube & 2,000+ sites ready",
+				"smartDisabledHint": "Batch mode stays on while multiple links are in the box.",
 				"subtitle": "Paste a single video, playlist, or multiple URLs — Creelbox adapts automatically.",
 				"switchProfile": "Switch profile",
 				"title": "URL stream deck"
@@ -2047,11 +2091,14 @@
 			"profile": {
 				"active": "Active",
 				"activeLabel": "Active profile",
+				"activeUnpinned": "Active: {{profileName}} (not pinned)",
 				"badgeBuiltIn": "Built-in",
 				"badgeCustom": "Custom",
 				"badgeDisabled": "Hidden",
+				"badgeGlobal": "Global",
 				"badgeModified": "Modified",
-				"builtin": "Built-in",
+				"badgeOff": "Off",
+				"badgeOn": "On",
 				"builtinName": {
 					"audio-only": "Audio only",
 					"balanced": "Balanced 720p",
@@ -2067,6 +2114,9 @@
 					"small-file": "Small file 480p",
 					"subtitles-only": "Subtitles only"
 				},
+				"capabilityOverride": "Override",
+				"capabilitySponsorBlock": "SB",
+				"capabilitySubtitles": "+Subs",
 				"changeGlobalDestination": "Change global destination",
 				"chooseFolder": "Choose another folder…",
 				"custom": "Custom",
@@ -2084,6 +2134,8 @@
 				"destinationFallback": "Destination",
 				"edit": "Edit",
 				"editActive": "Edit active profile",
+				"emptySlotHint": "Pin below",
+				"emptySlotTitle": "Slot #{{index}}",
 				"enableToggleAria": "Show profile in pickers: {{profileName}}",
 				"filter": {
 					"all": "All",
