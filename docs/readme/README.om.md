@@ -1,210 +1,126 @@
 <div align="center">
-  <img src="../../build/banners/om-c1db970c48.jpg" alt="Geessituu maxxansi, yookaan salphaatti daawwadhu. Iskiriinii URL fi ilaalaa keessaa Creelbox, buufanni adeemaa jiru waliin." width="1200" />
+  <img src="../../build/banners/om-14f2853594.jpg" alt="Geessituu maxxansi, yookaan salphaatti daawwadhu. Iskiriinii URL fi ilaalaa keessaa Creelbox, buufanni adeemaa jiru waliin." width="1200" />
 
 # Creelbox
 
-> **Creelbox is a fork of [Arroxy](https://github.com/Arroxy/Arroxy), and is not Arroxy.**
-> It is not published, endorsed or supported by Arroxy's maintainer. The Arroxy name and
-> logo belong to Antonio Orionus and are not used here. Do not report Creelbox bugs to
-> the Arroxy project.
-
 Buufataa bilisaa fi madda banaa kan YouTube fi marsariitiiwwan 2000 ol, biraawzara keessaa qabu. Windows, macOS fi Linux irratti hojjeta.
 
-<p>
-  <img src="https://img.shields.io/badge/Biraawzara%20keessaa-30363d?style=flat" alt="Biraawzara keessaa" height="22" />
-  <img src="https://img.shields.io/badge/Akkaawuntii%20kee-30363d?style=flat" alt="Akkaawuntii kee" height="22" />
-  <img src="https://img.shields.io/badge/Hanga%208K-30363d?style=flat" alt="Hanga 8K" height="22" />
-  <img src="https://img.shields.io/badge/Fureemii%2060%2Fs-30363d?style=flat" alt="Fureemii 60/s" height="22" />
-  <img src="https://img.shields.io/badge/HDR-30363d?style=flat" alt="HDR" height="22" />
-  <img src="https://img.shields.io/badge/Sagalee%20Dolby-30363d?style=flat" alt="Sagalee Dolby" height="22" />
-  <img src="https://img.shields.io/badge/Kutaa%20viidiyoo-30363d?style=flat" alt="Kutaa viidiyoo" height="22" />
-  <img src="https://img.shields.io/badge/Tarree%20taphachiisaa-30363d?style=flat" alt="Tarree taphachiisaa" height="22" />
-  <img src="https://img.shields.io/badge/Shorts-30363d?style=flat" alt="Shorts" height="22" />
-  <img src="https://img.shields.io/badge/MP3-30363d?style=flat" alt="MP3" height="22" />
-  <img src="https://img.shields.io/badge/Barreeffama%20jalaa-30363d?style=flat" alt="Barreeffama jalaa" height="22" />
-  <img src="https://img.shields.io/badge/SponsorBlock-30363d?style=flat" alt="SponsorBlock" height="22" />
-  <img src="https://img.shields.io/badge/%2Bmarsariitiiwwan%202000-30363d?style=flat" alt="+marsariitiiwwan 2000" height="22" />
-</p>
+**No ads. No accounts. No upsell. Nothing leaves your machine but the download itself.**
 
-[**↓ Creelbox fe'i**](#install) &nbsp;·&nbsp; [**Marsariitii**](https://creelbox.com/)
+[**↓ Creelbox fe'i**](#install) &nbsp;·&nbsp; [Build from source](#under-the-hood)
 
-[Windows yeroo jalqabaa eegaluu](#windows-first-launch) · [macOS yeroo jalqabaa eegaluu](#macos-first-launch) · [Linux yeroo jalqabaa eegaluu](#linux-first-launch)
-
-[![Baasii](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=blueviolet)](https://github.com/MFayizE/Creelbox/releases/latest) [![Ijaarsaa](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Hayyama](https://img.shields.io/badge/license-GPLv3-blue) ![Afaanonni](https://img.shields.io/badge/i18n-50_languages-blue)
+[![Baasii](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Ijaarsaa](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Hayyama](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18) ![Afaanonni](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
 **Afaan:** **Afaan Oromoo** · [Bahasa Indonesia](README.id.md) · [Català](README.ca.md) · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Deutsch](README.de.md) · [Eesti](README.et.md) · [English](../../README.md) · [Español](README.es.md) · [Euskara](README.eu.md) · [Français](README.fr.md) · [Galego](README.gl.md) · [Hrvatski](README.hr.md) · [Italiano](README.it.md) · [Kiswahili](README.sw.md) · [Latviešu](README.lv.md) · [Lietuvių](README.lt.md) · [Magyar](README.hu.md) · [Nederlands](README.nl.md) · [Norsk bokmål](README.nb.md) · [O'zbekcha](README.uz.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Română](README.ro.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md) · [Suomi](README.fi.md) · [Svenska](README.sv.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [አማርኛ](README.am.md) · [עברית](README.he.md) · [العربية](README.ar.md) · [اردو](README.ur.md) · [پښتو](README.ps.md) · [فارسی](README.fa.md) · [বাংলা](README.bn.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [မြန်မာဘာသာ](README.my.md) · [ខ្មែរ](README.km.md) · [Ελληνικά](README.el.md) · [Български](README.bg.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [繁體中文](README.zh-Hant.md)
 
-<table>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Main-screenshot.webp" alt="Creelbox — Quick Download home" /></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing YouTube, with the Download button for the active profile" /></td>
-  </tr>
-</table>
-
-Beeksisni, daangaan itti fayyadamaa fi dhiibbaan tajaajila dabalataa bituu hin jiru.
-
-[![Ask a question or report a bug](https://img.shields.io/badge/Ask%20a%20question%20or%20report%20a%20bug-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/issues)
-
-Creelbox yeroo si oolfate, ⭐ tokko kan biroo argachuu isaaniif gargaara.
-
 </div>
 
-## Daawwadhu, seeni, buufadhu
-
-**Hidhaa maxxansi, ykn app keessatti daawwadhu.** Tabii Daawwannaa fayyadamuun viidiyoo, tarree taphachiisaa ykn chaanaalii ati daawwattu buufadhu, ykn hidhaa irratti cuqaasa mirgaa godhii buufadhu.
-
-Qabiyyee akkaawuntiin kee argachuu danda'u buufachuuf marsariitii tokkoon tokkootti al tokko seeni — viidiyoowwan dhuunfaa kee fi tarreewwan “Booda ilaali” fi “Viidiyoowwan ati jaalatte” dabalatee. Kuukkii alatti baasuun hin barbaachisu. [Waa'ee Daawwannaa bal'inaan](#why-explore).
-
-_Yeroo dhumaa haaromfame: 2026-12-12._
-
----
+<table>
+  <tr>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/om/Main-screenshot.webp" alt="Creelbox — the URL screen with a link ready to download" /></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/om/Explore-browsing-screenshot.webp" alt="Creelbox — Explore browsing a video page, with the download button for the active profile" /></td>
+  </tr>
+</table>
 
 ## Qabiyyee
 
-- [✨ Amaloota](#features)
-- [📥 Fe'iitii yeroo jalqabaa banuu](#install)
-  - [Windows yeroo jalqabaa eegaluu](#windows-first-launch)
-  - [macOS yeroo jalqabaa eegaluu](#macos-first-launch)
-  - [Maaliif akeekkachiisa arguu dandeessa](#why-warning)
-  - [Linux yeroo jalqabaa eegaluu](#linux-first-launch)
-  - [Buufannoo kee mirkaneessi (SHA256)](#verify)
-- [⚖️ Maaliif Creelbox](#why)
-- [🔒 Icciitii](#privacy)
-- [❓ Gaaffilee Deddeebii](#faq)
-- [🗺️ Karoora](#roadmap)
-- [💖 Creelbox Deggeri](#support)
-- [🛠️ Waan itti Ijaare](#tech)
-- [📜 Hayyama fayyadamuu](#terms)
+- [Three ways to start a download](#three-ways-to-start-a-download)
+- [The four screens](#the-four-screens)
+- [What it can fetch](#what-it-can-fetch)
+- [Sites](#sites)
+- [Fe'iitii yeroo jalqabaa banuu](#install)
+- [Icciitii](#privacy)
+- [Gaaffilee Deddeebii](#questions)
+- [When something goes wrong](#when-something-goes-wrong)
+- [Waan itti Ijaare](#under-the-hood)
+- [Contributing](#contributing)
+- [Hayyama fayyadamuu](#terms-of-use) · [Licence](#licence)
 
----
+## <a id="three-ways-to-start-a-download"></a>Three ways to start a download
 
-## <a id="features"></a>✨ Amaloota
+| | |
+| --- | --- |
+| **Paste a link** | Copy an address anywhere and Creelbox has it waiting when you switch to it. One click sends it to the queue with your chosen profile; one more opens the full format picker instead. |
+| **Browse to it** | Explore is a real browser inside the app, with tabs. Find the video the way you normally would, then press Download. Right-click any link to send that one instead. |
+| **Use the hotkey** | A global shortcut grabs whatever link is on the clipboard without bringing the window forward, so a download can start while you keep reading. |
 
-<table align="center" width="100%">
+## <a id="the-four-screens"></a>The four screens
+
+### URL
+
+Where a link becomes a download. Paste one and Creelbox reads what is actually there — a single video, a playlist, a channel, a live stream — and offers the choices that fit it. Several links at once are fine: each gets its own row.
+
+<div align="center"><img src="../../build/screenshots/om/Bulk-urls-mode-screenshot.webp" alt="Creelbox — several links pasted at once, each with its own row" width="820" /></div>
+
+### Explore
+
+A browser with its own tabs, each one live: leave a tab and come back to find it where you left it, still scrolled, still playing. Sign in to a site here and Creelbox can fetch what your own account can see, with no cookie file to export. A detector lists every playable stream on the page.
+
+<div align="center"><img src="../../build/screenshots/om/Explore-screenshot.webp" alt="Creelbox — Explore, suggesting a secondary account before you sign in" width="820" /></div>
+
+### Downloads
+
+Everything in flight and everything finished, as a table you can sort and search or as cards. Filter by state, by what a row saves, or by the site it came from. Tick several and act on them together. Each row carries the one action its state calls for, and the panel beside it holds the detail, the files written, and the log of what actually happened.
+
+<div align="center"><img src="../../build/screenshots/om/Downloading-in-parallel-screenshot.webp" alt="Creelbox — the Downloads screen with several transfers running" width="820" /></div>
+
+### Profiles
+
+A profile is a saved answer to "how should this be downloaded" — format, quality, subtitles, where it lands, how it is named. Pin the ones you use, switch between them from any screen, and set a different one per playlist item when a single answer will not do.
+
+<table>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing a video page, with the Download button for the active profile" width="760" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Explore</b><br/>YouTube ykn marsariitii biraa Creelbox keessatti ilaali, fuula irra jirtu piroofaayilii hojiirra jiruun buufadhu</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Explore-screenshot.webp" alt="Creelbox — Explore first-run screen recommending a secondary account" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Fuula jalqabaa Explore</b><br/>Explore ilaalcha gabaabaa, akkasumas maaliif akkaawuntiin lammaffaan seensa nageenya qabeessa ta'e</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Downloads-attention-screenshot.webp" alt="Creelbox — Downloads with a link preparing, a failed link offering Sign in in Explore, and a playlist waiting for a choice" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Buufata maal akka si barbaaduu sitti hima</b><br/>Hidhaawwan duubatti qophaa'u; kan hin milkoofne furmaata dhiyeessa, playlist dheeraan filannoo kee eega</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Part-of-video-screenshot.webp" alt="Creelbox — Part of a video: a range bar with start and end times, chapter chips and an exact-cut option" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Kutaa viidiyoo tokko qofa buusi</b><br/>Jalqabaa fi dhumaa, yookaan boqonnaa filadhu — Creelbox kutaa sana qofa kuusa</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/8K-HDR-video-screenshot.webp" alt="Creelbox — Format screen for an 8K HDR 60 fps video: AV1 and VP9 in HDR10 and SDR, H.264 up to 1080p, Dolby, AAC and Opus audio" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>8K HDR 60 fps irratti</b><br/>Qulqullina, codec fi HDR stream viidiyoon kennu hunda, cinaa cinaatti</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Profile-editor-screenshot.webp" alt="Creelbox — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Gulaalaa piroofayilii</b><br/>Piroofayilii sirreessi: gosa faayilii, gulaalummaa, hiikkaa jalqabaa, bakka kuusaa, qophii maqaa faayilii fi kkf</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-screenshot.webp" alt="Creelbox — the main screen side by side in dark and light" width="760" /><br/><sub><b>Dukkana moo ifa, galaasaa moo cimaa</b><br/>Mul'ata afur filachuu dandeessu: paanaalii galaasaa samii socho'u irra jiru yookaan fuula cimaa callisaa, tokkoon tokkoon isaanii dukkanaa fi ifaan</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>Profaayilii viidiyoo playlist tokkoon tokkoon</b><br/>Viidiyoo hundaaf profaayilii mataa isaa kenni — garii 4K'n kuusi, hafan sagalee qofaan kuusi</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Main-screenshot.webp" alt="Creelbox — Quick Download home" /><br/><sub><b>Fuula Buufata saffisaa</b><br/>URL maxxansiitii profaayilii kee kan socho'aadhaan battalumatti buufadhu</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Download-profiles-screenshot.webp" alt="Creelbox — Download profiles" /><br/><sub><b>Profaayiloota buufannaa irra deebi'anii fayyadaman</b><br/>Bocaa, qulqullinaa fi bahii akka durtii olkaa'i — buufannaa hundaaf irra deebi'ii fayyadami</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Multi-lang-audio-support-screenshot.webp" alt="Creelbox — Multi-language audio" /><br/><sub><b>Sirna sagalee afaan baay'ee</b><br/>Afaan sagalee sirrii viidiyoon qabu filadhu</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Dolby-audio-support-screenshot.webp" alt="Creelbox — Surround / Dolby audio" /><br/><sub><b>Sagalee Surround / Dolby</b><br/>Sirni 5.1 fi Dolby ni adda baafamu, ni eegamu</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Bulk-urls-mode-screenshot.webp" alt="Creelbox — Bulk URL mode" /><br/><sub><b>Haala URL baay'ee</b><br/>Tarree maxxansi, irra deebii ofumaan haqi, hunda yeroo tokkotti tarreessi</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Downloading-in-parallel-screenshot.webp" alt="Creelbox — Parallel download queue" /><br/><sub><b>Tarree buufannaa walqixaa</b><br/>Buufannaa hedduu yeroo tokkotti, guddina kallattiidhaan</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/om/Download-profiles-screenshot.webp" alt="Creelbox — the profiles a download can use" /></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/om/Profile-editor-screenshot.webp" alt="Creelbox — editing a profile: format, quality, subtitles, destination and filename" /></td>
   </tr>
 </table>
 
-<details open>
-<summary><strong>🧭 Explore: Weebii Creelbox keessatti ilaali</strong></summary>
+## <a id="what-it-can-fetch"></a>What it can fetch
 
-- **Tabii Explore** — YouTube ykn marsariitii biraa Creelbox keessatti ilaaluudhaan waan argatte hidhaa waraabuu malee buufadhu. **Buusi · *piroofaayilii kee*** viidiyoo, playlist, ykn channel ati ilaaltu tarree keessa galcha; xiyyi isa cinaa piroofaayilii jijjiira, ulee falfalaa immoo buufannaa tarkaanfii-tarkaanfiidhaan formaata, barruu jalaa fi kkf filachuuf bana
-- **Buusuuf mirgaan cuqaasi** — Explore keessatti hidhaa viidiyoo, playlist ykn channel kamiyyuu mirgaan cuqaasiitii piroofaayilii keetiin buusi, **Profaayiliin buusi** irraa piroofaayilii biraa filadhu, buufata tarkaanfii tarkaanfiin bani, ykn hidhaa garagalchi. Tokkoon tokkoon viidiyoo dursa banuun hin barbaachisu
-- **Qindaa'ina gabaabaa** — Explore keessatti baarii meeshaalee irratti tuqaa tokkoon sabbata Creelbox achitti geessee fuula sanaaf bakka dabalataa kenna
-- **Bar teessoo** — YouTube barbaaduuf barreessi, ykn teessoo weebii kamiyyuu galchiitii marsariitii sana bani
-- **Buufannaa akkaawuntii barbaadu** — Daawwannaa keessatti altokko seeni, Creelboxn immoo viidiyoowwan akkaawuntiin kee ilaaluu danda'u buufachuu danda'a: viidiyoowwan dhuunfaa kee, viidiyoowwan umuriin daangeffaman yoo akkaawuntiin umuriin isaa mirkanaa'e, akkasumas tarreewwan Booda Ilaali fi Jaallatamte kee. Marsariitiiwwan biraa irrattis achitti seenuu ni dandeessa, buufannaan isaanii yeroo barbaachisu seensa sana fayyadama. Creelbox ammas dura utuu hin seenin buufata; yeroo buufannaan karaa akkaawuntiin sirreessuu danda'uun hin milkoofnetti qofa seensa Daawwannaa kee fayyadama
-- **Akkaawuntii lammaffaa fayyadami** — fuula jalqabaa Explore sababa ibsa: akkaawuntiidhaan buufachuun balaa akkaawuntiin sun daangeffamuu tokko of keessaa qaba. Seensawwan hunda irraanfachuu yeroo barbaadde Qindoomina keessaa Explore irraa bahi
-- **Dhorkaa beeksisaa** — Durtiidhaan cufaadha. Explore kaaba meeshaa irratti gaachana tokko tuquun fuula isaa irratti beeksisaa fi hordoftoota ni dhorka; buufannaan hin tuqamu. YouTube akkaawuntiiwwan seenan irratti dhorkaa beeksisaa mormuu danda'a
+### Picture and sound
 
-</details>
+- Up to **8K (4320p)**, through 4K UHD, 1440p, 1080p, 720p and below
+- **60 fps and HDR10** kept as they are, never flattened
+- **AV1, VP9 and H.264** — pick the codec, or let a profile prefer one
+- **Surround and Dolby** audio tracks where a site offers them
+- **Several audio languages** on one video, chosen per download
+- **Audio only**, kept as-is or converted to MP3, M4A, Opus, WAV or FLAC
 
-<details>
-<summary><strong>🎞️ Qulqullina & formatoota</strong></summary>
+<table>
+  <tr>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/om/8K-HDR-video-screenshot.webp" alt="Creelbox — the format picker for an 8K HDR 60fps video" /></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/om/Multi-lang-audio-support-screenshot.webp" alt="Creelbox — choosing between several audio languages on one video" /></td>
+  </tr>
+</table>
 
-- Hanga **8K (4320p)**, 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p
-- **Frame rate ol'aanaa fi HDR** akka jiranitti eegamu — 60 fps, HDR10
-- **Sagalee** — sagalee qofa gara MP3, M4A/AAC, Opus yookaan WAV export godhi. Buufataalee wal-qunnamtii keessatti, yoo jiran, sirna sagalee surround/Dolby maddaa (AC-3, E-AC-3, 5.1, DRC) filadhu, yookaan durtii waliigalaa **Surround / Dolby filadhu** kaa'i
-- **Piroofaayilii kaayyoo qabu** — *Suuraa isa caalu* (AV1 · VP9) ykn *TV smart* (MP4 · H.264), Ofumaa, MP4, MKV, ykn WebM ta'ee deebi'ee koodii gochuu malee olkaa'ama. HDR *Ofumaa* (ispiriin kee yoo agarsiisuu dandeessu qofa), *SDR*, ykn *HDR* dha
-- **Koodekii hunda ifa bal'ina hunda irratti** — buufanni tarkaanfii tarkaanfiin AV1, VP9 fi H.264 ifa bal'ina tokkoon tokkoon irratti walbira tarreessa, kanaaf isa TV ykn gulaalaan kee taphachiisu filachuu dandeessa
-- **Stream tokko dhugumaan maal akka ta'e beeki** — hammoota YouTube AI'n guddise, afaanota sagalee AI'n hiikaman, streams bitrate fooyya'e qaban, viidiyoowwan 360° fi garagalchawwan miidhaman ykn mallattoo bishaanii qaban ni mallattoo'u. Piroofaayiloonni yoo ati hin heyyamne malee streams AI'n guddifaman ni darbu
+### Choosing what to take
 
-</details>
+- **Part of a video** — drag a range, or pick chapters, with an exact cut when you need the frame
+- **Playlists and channels** — all of it, the first N, or the ones you tick
+- **Subtitles** in any language the site has, embedded or beside the file, with automatic captions when there is nothing else
+- **SponsorBlock** segments marked as chapters or cut out
+- **Thumbnails, chapters and metadata** written into the file
 
-<details>
-<summary><strong>🛡️ Icciitii & to'annaa</strong></summary>
+<div align="center"><img src="../../build/screenshots/om/Part-of-video-screenshot.webp" alt="Creelbox — taking part of a video, with a range bar and chapter chips" width="640" /></div>
 
-- 100% naannoo keessatti hojeta — buufannoon kallattiin YouTube irraa disiki kee dhaqa
-- Seensuu hin jiru, kuukkii hin jiru, akkaawuntii Google waliin hin hidhu
-- Faayiloonni kallattiin foldera filatteen seenu
+### Where it goes
 
-</details>
+- A folder per profile, or one for everything
+- Filenames from a template — title, uploader, date, resolution, index
+- Playlists kept as folders, with an `.m3u` beside them
+- Several downloads at once, with a speed cap if you want one
 
-<details>
-<summary><strong>⚡ Hojii hordoffii</strong></summary>
+<div align="center"><img src="../../build/screenshots/om/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — giving individual playlist items their own profile" width="820" /></div>
 
-- **Qabduu ariifachiisaa buufannaa waliigalaa** — appii kamiyyuu keessatti hidhaa waraabii `Ctrl+Shift+D` (macOS irratti `Cmd+Shift+D`) tuqi; Creelbox foddaa utuu hin banin piroofaayilii kee kan hojiirra jiruun tarree keessa galcha, beeksisnis ni mirkaneessa. Durtiidhaan banaa, irra deebi'anii qindeessuun ni danda'ama
-- **Haalawwan jalqabaa jijjiiramaa** — buusuu tokko qajeelfamaan, filannoo playlist/channel, URL hedduu maxxansuu, Quick Download filannoowwan duraan kuufamaniin, ykn Explore irraa ilaaluu fi buufachuu filadhu
-- **Tarree buusuu giddugaleessaa** — hojii tokko, playlist, bulk, ykn quick hundi bakka tokkotti walitti dhufa: adeemsa, dhaabuu, itti fufsiisuu, haquu, irra deebi’uu, fi dursa to’achuuf
-- **Eegaa clipboard** — hidhaa viidiyoo koppii godhi, yeroo gara Creelbox deebitu bakka URL ni guuta, yoo itti hin yaadin ta'e **Deebisi** waliin. Yeroo Creelbox hojiin qabamu, hidhaan hanga ati gara tabii URL deebitutti eega (Qindaa'inoota keessatti cufi)
-- **URL of-qulqulleessa** — params hordoffii (`si`, `pp`, `utm_*`, `fbclid`, `gclid`) haqa fi linkiiwwan `youtube.com/redirect` bana
-- **Haala tray** — window cufuu buufannoo duubatti itti fufsisee hojechisisa
-- **Afaanota 50** — locale sirnaa ofumaan adda baasa, yeroo kamiyyuu jijjiiramuu danda’a
-- **Walsimsiisa playlist** — viidiyoowwan duraan buufaman akka darbaman playlist galmee naannoo waliin irra deebi'ee sakatta'a; faayila playlist `.m3u` viidiyoon tokko tokko buufamu hunda irratti haaromsamu uuma
-- **To'annoo saffisaa fi pacing** — bandwidth buusuu daangessi, kutaaleen viidiyoo meeqa yeroo tokkotti akka buufaman qindeessi, fi turtii gaaffii durtii (*Cufaa · Walsimaa · Of eeggannoo · Kan mataa*) waliin dabali
-- **Bocquuwwan maqaa faayilii** — `{title}`, `{uploader}`, `{id}`, `{date}`, `{year}`, `{resolution}`, `{site}`, `{categories}`, `{artist}`, `{album}`, `{track}` fi `{playlist_index}` fayyadamuun buufamawwan kee akka feetetti moggaasi, waliigalaan ykn tokkoon tokkoon piroofaayilii buufamaatiif
-- **Buufata yeroo tokkotti fi ofumaan irra deebi'uu** — buufanni tarree meeqa yeroo tokkotti akka deemu filadhu, buufata rakkoo networkii yookaan saarvarii qunname immoo Creelbox yaalii tokkoo dura dheeraa eegee irra deebi'ee haa yaalu
-- **Profaayiloota buufannaa viidiyoo playlist keessaa tokkoon tokkoon** — sirna tokko guutummaa tarreef fayyadamuu mannaa, viidiyoo playlist keessa jiru hundaaf piroofaayilii buufannaa addaa kennuu dandeessa; kanaanis dabarsa tokkoon garii qulqullina guutuun kuufamee, hafan immoo sagalee qofaan kuufamuu danda'a
-- **Quick Download duubatti hojjeta** — hidhaan battaluma Buufata keessatti mul'ata achittis qophaa'a, ergaan **Ilaali** qabu ni mirkaneessa, bakki URL immoo hidhaa itti aanuuf qulqullaa'a. Kanneen duraa utuu qophaa'aa jiranii kan feete baay'ee jalqabi
-- **Buufata maal akka si barbaaduu sitti hima** — Creelbox hidhaa dubbisuu yoo hin dandeenye, sarara isaa sababa ibsee furmaata dhiyeessa: Irra deebi'i, kuukkii bani, ykn Explore keessatti seeni. Kuukkiin yeroo cufamu, **Explore'n seeni** erga seentee booda siif irra deebi'a. Playlist daangaa fe'uu kee caalu sarara isaa irratti eegaa jira, hunda, kan jalqabaa ykn ilaalcha akka filattu. Tabiin Buufata sarara si eegaa jiru lakkaa'a
-- **Kutaa viidiyoo tokko qofa buufadhu** — much'aa Foormaatii irratti jalqaba fi xumura, ykn boqonnaa filadhu, Creelbox ardii kana qofa olkaa'a; maqaan isaas id viidiyoo booda ardii kanaan moggaafama. Muruun keyframe isa dhiyoo irratti kufa; muruu sirrii banuun immoo deebisee koodii godha
-- **Buufata xumuraman ofumaan haqi** — filannoo: buufanni xumurame sekondii 5 booda tarreeffama keessaa ba'a. Faayiloonni isaa kuufama irra turu, buufanni kufe immoo tarreeffama keessa ni jiru
-- **Bal'ina fi Hin jiru Buufata keessatti** — gabatee **Bal'ina** tartiibaan qindeessuun buufanni tokkoon tokkoon bakka hammam fudhatu agarsiisa, **Hin jiru** immoo faayiloota Creelbox alaa sochoo'an ykn haqaman mallattoo godha
-- **Aurora ykn Salphaa, dukkana ykn ifa** — paanaala galaasaa samii socho'u irra jiru, ykn gar-fuula cimaa callisaa; gadi-fuula irraa jijjiiri. Kompiitaroonni saffisiisaa giraafiksii hin qabne ofumaan Salphaa argatu
-- **Baarii menu Mac** — macOS irratti, baarii menu irraa Qindaa'inoota (`Cmd+,`) bani, daangaa saffisa buufannaa kaa'i, taatee fi tiimii jijjiiri, galmee bani ykn faayilii qorannoo olkaa'i
-- **Buufata kamirraayyuu piroofaayilii jijjiiri** — buufata tokko sirreessi, achiis piroofaayilii inni irraa jalqabe haaromsi (wanta jijjiiramu dursitee ilaaluun) ykn qindaa'inoota akka piroofaayilii haaraatti olkaa'i. Piroofaayilii yeroo jijjiirtu, sirreeffamoota kee eeguu barbaadduu akka ta'e si gaafata
+## <a id="sites"></a>Sites
 
-</details>
+YouTube is the one Creelbox knows best, and the one its sign-in flow is built around. Everything yt-dlp supports works too — over two thousand sites, from Vimeo and SoundCloud to Twitch and Bandcamp. Paste a link and Creelbox will tell you what it found.
 
-<details>
-<summary><strong>📝 Subtitle & seensuu boodaa</strong></summary>
-
-- **Subtitles** SRT, VTT, ykn ASS keessatti — harka ykn of-hojeetee, afaan kamiyyuu argamu keessatti
-- Viidiyoo cinaa kuusi, `.mkv` keessatti maksi, ykn foldara `Subtitles/` keessatti qindeessi
-- **Tuuta axxiinii qofa** — tarree URL maxxansi ykn tarree taphaa bani, Axxiinii filadhu, viidiyoo hundaafis faayiloota axxiinii qofa argadhu
-- **SponsorBlock** — beeksisa, seensa, xumura, of-daldala naanna'i ykn boqonnaa godhi
-- **Metadata makame** — mata-duree, guyyaa olkaa'uu, chaanaalii, ibsaa, suuraafi boqonnaa mallattoota faayila keessatti barreessa
-
-</details>
-
-<details>
-<summary><strong>🌐 YouTube + Saayitii 2000</strong></summary>
-
-- **YouTube guutummaatti** — Viidiyoowwan, Shorts, Chaanaalota, Playlistoota, YouTube Music fi Podkaastota madda sadarkaa jalqabaa ta'aniin hojjetamu
-- **Saayitiiwwan 2000+ biroo** yt-dlp fayyadamuudhaan — Twitch, TikTok, Dailymotion, VK, SoundCloud, Bandcamp, archive.org, Streamable fi kanneen biroo heddu
-- **Audio qofa fi subtitle** saayitii deeggara hunda irratti hojjeta, YouTube qofa irratti miti
-- Saayitiin yoo jijjiirames, yt-dlp torban hunda sirreessa erga, Creelbox immoo binary-n yeroo eegaluu ofumaan haaromsa
-
-</details>
-
----
-
-## <a id="install"></a>📥 Fe'iitii yeroo jalqabaa banuu
+## <a id="install"></a>Fe'iitii yeroo jalqabaa banuu
 
 **Ulaagaalee:** Windows 10/11 · macOS 13+ (Intel ykn Apple Silicon) · Linux (AppImage, Flatpak ykn tar.gz).
 
-**Windows** — download the installer or the portable build from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
+**Windows** — the installer or the portable build, from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
 
 **macOS**
 
@@ -214,15 +130,11 @@ brew install --cask MFayizE/creelbox/creelbox
 
 **Linux**
 
-AppImage:
-
 ```bash
+# AppImage
 curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
-```
 
-Flatpak:
-
-```bash
+# Flatpak
 curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
@@ -238,7 +150,7 @@ Gosti x86_64 qofa. `curl` hin qabduu? `curl -fsSL` bakka `wget -qO-` fayyadami.
 [**Baasii haaraa fudhachuu →**](https://github.com/MFayizE/Creelbox/releases/latest)
 
 <details>
-<summary><strong><a id="windows-first-launch"></a>🪟 Windows yeroo jalqabaa eegaluu</strong></summary>
+<summary><strong><a id="windows-first-launch"></a>Windows yeroo jalqabaa eegaluu</strong></summary>
 
 Jalqaba banuu irratti **"Windows protected your PC"** ykn **"Unknown publisher"** arguu dandeessa. Kun `Creelbox-win-x64-Setup.exe` fi `Creelbox-win-x64-Portable.exe` lameeniifuu hojjeta. Creelbox bilisaa fi madda banaa dha, ijaarsonni Windows mallattoo kafaltii hin qabne waliin hin mallatteffamne, kanaafuu SmartScreen mallattoo isaanirratti kaa'a. Kun Creelbox nageenya hin qabu **jechuuf** of-hordofaan miti. Itti fufuuf:
 
@@ -247,272 +159,69 @@ Jalqaba banuu irratti **"Windows protected your PC"** ykn **"Unknown publisher"*
   <img src="../../build/win-smartscreen-run-anyway.png" width="46%" alt="SmartScreen dialog after expanding More info, showing the "Run anyway" button" />
 </div>
 
-1. **More info** cuqaasi.
-2. **Run anyway** cuqaasi.
-
-#### Windows Defender faayila mallattaa itti kaa'e ykn haqe yoo ta'e
-
-Heuristics Defender sometimes flag unsigned NSIS installers fi Electron portables akka shakkisiisoo. Defender `Creelbox-win-x64-Setup.exe` ykn `Creelbox-win-x64-Portable.exe` karantinii keessa kaa'e yoo ta'e, **Windows Security → Virus & threat protection → Protection history** irraa deebi'i, erga Creelbox executable **Manage settings → Add or remove exclusions** jalatti wantoota hayyamamaniitti dabalii. SmartScreen wajjin akkuma, kasaara mallattoo maxxantii dhabuu irraa dhufa, malwaare argamuuurraa miti.
-
-> Creelbox fuula GitHub Releases mirkaneessaatii qofa buufi. Faayila marsariitii biraatii argatte ykn namni tokko si erge yoo ta'e, haqii fi ganda mirkaneessaatii faayila haaraa buufi. Koodii madda ummataadhaan banaa waan ta'eef, of irraadhaa sakatta'uu ykn Creelbox of irraadhaa ijaaru dandeessa.
-
 </details>
 
 <details>
-<summary><strong><a id="macos-first-launch"></a>🍎 macOS yeroo jalqabaa eegaluu</strong></summary>
+<summary><strong><a id="macos-first-launch"></a>macOS yeroo jalqabaa eegaluu</strong></summary>
 
-Creelbox ammallee macOS'f mallattoo hin qabdu, kanaaf Gatekeeper erga DMG irraa feete booda diyalogii sodaachisaa *"Creelbox.app is damaged and can't be opened"* agarsiisuu danda'a. Ergaan kun macOS app mallattoo hin qabne quarantine keessa kaa'e jechuu dha; faayiliiwwan app dhugumaan miidhaman jechuu miti. macOS ammaa irratti furmaanni amanamaan Terminal dha:
-
-1. `Creelbox.app` DMG ramadame irraa `/Applications` tti harkisi.
-2. Terminal baniitii ajajoota lamaan kana hojjedhu:
+The Homebrew cask handles this for you. If you downloaded the `.dmg` directly, macOS will say the app cannot be checked; open it from Finder with **Control-click → Open**, or clear the quarantine flag:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/Creelbox.app
-open /Applications/Creelbox.app
 ```
 
-Ajajni jalqabaa kopi Creelbox kan feete irraa amala quarantine haqa. Inni lammaffaa app banuu dha. `sudo` jecha darbii Mac kee gaafachuu danda'a; Terminal yeroo barreessitu mallattoo hin agarsiisu.
-
-**Apple Silicon vs Intel:** Mac M-series (M1 / M2 / M3 / M4) irratti, `arm64` DMG buusi. Intel Macs irratti, `x64` DMG buusi. Ijaarsaa dogoggora oofuu Rosetta fayyadamuudhaan hojjeta garuu ifa gadi bu'aa.
-
-> Ijaarsi macOS CI irratti Apple Silicon fi Intel runners irratti hojjetama. Rakkoo yoo qabaatte, maaloo [gaaffii bani](../../../../issues) — yaada fayyadamtootaa macOS irraa yeroo hedduu qabxii qormaata macOS murteessa.
-
 </details>
 
 <details>
-<summary><strong><a id="why-warning"></a>⚠️ Maaliif akeekkachiisa arguu dandeessa</strong></summary>
+<summary><strong><a id="linux-first-launch"></a>Linux yeroo jalqabaa eegaluu</strong></summary>
 
-Creelbox madda banaa fi hayyama GPLv3 qaba. Ijaarsonni Windows fi macOS **mallattoo hin qaban** — ragaaleen Apple Developer ID fi Windows EV mallattoo koodii kafaltii waggaatti dhibba doolara baay'ee waan gaafataniif, pirojektiin self-funded baasii kana mataa isaarraa kafala. Mallattoo sana malee, Windows SmartScreen fi macOS Gatekeeper yeroo jalqabaatti si akeekachisuu. Akeekkachiisni kun *siistamni kee maxxantiisa hin beeku* jechuudha — Creelbox malwaare dha jechuuf miti.
-
-Haala sadii Creelbox ofii keetiin mirkaneessuuf, kutaa cimina irraa cimina gaditti:
-
-- **Koodii madda dubbisi.** Sarara hundi [GitHub](https://github.com/MFayizE/Creelbox) irratti jira fi [madda irraa ijaaruuf](#tech) ni danda'ama.
-- **SHA256 mirkaneessi.** Faayila kee [`SHA256SUMS`](../../../../releases/latest) maxxanfame walitti bira qabbi — armaan gadii [Buufannoo kee mirkaneessi](#verify) ilaali.
-- **Sakattaa miilaafi baasii.** Faayila [VirusTotal](https://www.virustotal.com) irratti fe'i.
-
-</details>
-
-<details>
-<summary><strong><a id="linux-first-launch"></a>🐧 Linux yeroo jalqabaa eegaluu</strong></summary>
-
-AppImages kallattiin oofuu — fayyadu hin barbaachisu. Faayila akka hojjetu galchuuf qofa mallattaa itti kaa'uun barbaachisa.
-
-**Bulchiinsa faayilaa:** `.AppImage` mirga-cuqaasi → **Properties** → **Permissions** → **Allow executing file as program** dandeessisi, erga lama-cuqaasi.
-
-**Terminal:**
+The AppImage needs the executable bit (`chmod +x`). Flatpak and tar.gz builds run as they are. On Wayland, Creelbox uses the portal for file dialogs.
 
 ```bash
 chmod +x Creelbox-linux-x64.AppImage
 ./Creelbox-linux-x64.AppImage
 ```
 
-Eegaluun yoo ammallee fashale, osoo hin fe'in isa yaasi — paakejiin FUSE hin barbaachisu:
-
-```bash
-./Creelbox-linux-x64.AppImage --appimage-extract-and-run
-```
-
-**Walitti makoo desktop filannoo:** [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher) yeroo tokkoo fayyadi, AppImage lama-cuqaaste kamiyyuu launcher menu keessatti of-dursuudhaan galmeeffama — faayila `.desktop` harkaan barbaachisu hin jiru.
-
-**Taarboolii salphaa (FUSE hin barbaachisu, ijaarsi hin barbaachisu):**
-
-Ijaarsi `.tar.gz` isuma appii sanaa haguuggii AppImage malee — bakka feete baasii yaasi. Ijaarsis ta'e paakejiin FUSE hin barbaachisu.
-
-```bash
-tar xzf Creelbox-linux-x64.tar.gz
-./Creelbox-linux-x64/creelbox
-```
-
-**Buufannoowwan Linux fuula gadhiisaa irra jiran x86_64 qofaaf.** Maashinoota ARM64 (Raspberry Pi, Asahi Linux) irratti Flatpak ni ijaarama garuu yeroo eegalu `bwrap: execvp ldconfig: Exec format error` jedhee kufa.
-
 </details>
 
-<details>
-<summary><strong><a id="verify"></a>🔐 Buufannoo kee mirkaneessi (SHA256)</strong></summary>
+## <a id="privacy"></a>Icciitii
 
-Baasii hundi faayila `SHA256SUMS` binary waliin maxxansa. Buufannoon kee darbuu ykn dabsuu hin qabne mirkaneessuuf, faayila naannoo keessatti hash godhi fi sarara `SHA256SUMS` walitti bira qabbi. Fuula baasii haaraa bani → **Assets** → `SHA256SUMS` buusi.
+- **Nothing is sent anywhere.** No telemetry, no analytics, no crash reporting, no account. The only traffic Creelbox makes is to the sites you point it at, and to GitHub for its own updates and for yt-dlp and FFmpeg.
+- **Sign-ins stay on your machine.** When you sign in inside Explore, the session lives in a browser profile on your disk, in its own partition. Creelbox never reads it out, never copies it, and never uploads it.
+- **Downloads are local.** The files are fetched by yt-dlp and muxed by FFmpeg on your own machine. There is no server in the middle and no queue shared with anyone.
+- **Your library is yours.** The queue and the profiles are plain files under your user data folder. Delete them and Creelbox forgets.
 
-**Windows (PowerShell or Command Prompt):**
+## <a id="questions"></a>Gaaffilee Deddeebii
+
+<details><summary><strong>Dhuguma bilisaa dha?</strong></summary><br/>Eeyyee — hayyama GPLv3, sadarkaa kafaltii hin jiru, amaloota dhorkamuun hin jiru.</details>
+<details><summary><strong>Qulqullina viidiyoo maal buusuu danda'a?</strong></summary><br/>YouTube tajaajiluu danda'u: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p, sagalee qofas. 60 fps fi HDR streams akka jiranitti eegamu, buufanni tarkaanfii tarkaanfiinis ifa bal'ina tokkoon tokkoon irratti AV1, VP9 ykn H.264 akka filattu si dandeessisa.</details>
+<details><summary><strong>Sagalee qofaa MP3 akka ta'uun baasuu danda'aa?</strong></summary><br/>Eeyyee. Menu format keessaa *audio qofa* filadhu, booda MP3, M4A/AAC, Opus yookaan WAV filadhu.</details>
+<details><summary><strong>Viidiyoowwan akkaawuntii YouTube barbaadan akkamitti buufadha?</strong></summary><br/>Tabii Daawwannaa keessatti altokko seeni. Yeroo sana Creelboxn viidiyoowwan akkaawuntiin kee ilaaluu danda'u buufachuu danda'a: viidiyoowwan dhuunfaa kee, viidiyoowwan umuriin daangeffaman yoo akkaawuntiin umuriin isaa mirkanaa'e, akkasumas tarreewwan Booda Ilaali fi Jaallatamte kee. Seensa sana yeroo buufannaan karaa akkaawuntiin sirreessuu danda'uun hin milkoofnetti qofa fayyadama; kan hafe hundi akka duraan buufama. Kun filannoo **Seensa Daawwannaa** dha, qindoomina kuukkii keessatti jalqabaatti tarreeffamee Kan Gorfamu jedhamee mallatteeffame, Creelboxn immoo yeroo jalqabaaf Daawwannaa banattu siif filata. Wiki yt-dlp [automatic akkaawuntii seenaan irratti hundaa'e akkaawuntii Google mallatteessisuu danda'a](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies) jedha; kanaaf akkaawuntiin lammaffaan filannoo nageenya caalu dha.</details>
+<details><summary><strong>YouTube waan tokko jijjiirte itti fufaa hojeta?</strong></summary><br/>yt-dlp yeroo eegaluu irratti ofumaan haaromfama, fi Creelbox yeroo YouTube waan tokko jijjiirtu ariitiidhaan sirreessa erga. Buufannaan seensa yoo barbaade, Creelbox yoo Daawwannaa keessatti seentee jirta seensa Daawwannaa kee fayyadama, kuukkiin faayila ykn biraawzara irraa immoo qindoomina kuukkii keessatti ni argama.</details>
+<details><summary><strong>Creelbox afaan meeqa keessatti argamu?</strong></summary><br/>Afaanota 50 battalumatti ni argatta: Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文. Creelbox yeroo jalqaba banamu afaan sirna hojii kee ofumaan adda baasa, akkasumas filataa afaanii toolbar keessa jiru irraa yeroo kamiyyuu jijjiiruu dandeessa. Runtime locale JSON src/shared/i18n/locales/ keessa jira, katalogiin PO hiiktotaaf ammoo i18n/locales/ keessa jira — gumaachuuf GitHub irratti PR bani.</details>
+<details><summary><strong>Waan biraa fayyadu barbaachisaa?</strong></summary><br/>Lakki. yt-dlp, ffmpeg fi ffprobe jalqaba banuu irratti ofumaan buufamanii meeshaa kee irratti kuufamu. Sana booda qindaaʼinni dabalataa hin barbaachisu.</details>
+<details><summary><strong>Playlist ykn chaanaalii guutuu buusuu danda'aa?</strong></summary><br/>Eeyyee — lamaan isaaniiyyuu. URL playlist ykn channel maxxansi (fkn. `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); galfata meeqa akka sakatta’u filadhu, ergasii tarree guutuu queue godhi ykn viidiyoo addaa filadhu. Filtraroonni guyyaa gara fuulduraatti dhufu.</details>
+
+## <a id="when-something-goes-wrong"></a>When something goes wrong
+
+Each failed row says what happened in its own words, and the panel beside it holds the log. If you need the app's own log — for an issue report, say — run it from a terminal:
 
 ```powershell
-certutil -hashfile Creelbox-win-x64-Setup.exe SHA256
+# Windows (portable) — PowerShell, from the folder holding the exe
+.\Creelbox-win-x64-Portable.exe --enable-logging --v=1
 ```
-
-**macOS (Terminal):**
 
 ```bash
-shasum -a 256 Creelbox-mac-arm64.dmg
+# macOS
+/Applications/Creelbox.app/Contents/MacOS/Creelbox --enable-logging --v=1
+
+# Linux (AppImage)
+./Creelbox-linux-x64.AppImage --enable-logging --v=1
 ```
 
-**Linux (Terminal):**
+Settings also has a **Save diagnostics** button, which writes a single file with the versions and the recent log, ready to attach.
 
-```bash
-sha256sum Creelbox-linux-x64.AppImage
-```
-
-Sakattaa malwaare miilaafi baasii barbaaddaa? Faayila [VirusTotal](https://www.virustotal.com) irratti fe'i. Mallattoo heuristic yeroo muraasaa injinii xiqqaa irraa arguu Electron apps mallattoo hin qabne bira darbaa; injinii gurguddoo irraa arguu bal'aa rakkoo dhugaa ta'a.
-
-</details>
-
-<details>
-<summary><strong>📦 Windows: Fayyadu vs Portable</strong></summary>
-
-|               | NSIS Fayyadu | Portable `.exe` |
-| ------------- | :----------------------: | :---------------------: |
-| Fayyadu barbaachisa | Eeyyee  | Lakki — bakka kamiyyuu irraa oofii  |
-| Of-haaromeessa | ✅ app keessatti  | ❌ of-harkaan buusi  |
-| Saffisa eegaluu | ✅ saffisaa  | ⚠️ yeroo eegaluu jabinaafi gara jabina qabu  |
-| Start Menu tti dabalama |            ✅            |           ❌            |
-| Salphatti maqaa itti haquu |            ✅            | ❌ faayila haquu  |
-
-**Gorsa:** Of-haaromeessaa fi saffisa eegaluu gaaariif NSIS fayyadu fayyadami. Fayyadu hin barbaachifne, reejistrii hin barbaachifne filannoof portable `.exe` fayyadami.
-
-</details>
-
----
-
-## <a id="why"></a>⚖️ Maaliif Creelbox
-
-Waltajjii maayyii walitti bira qabuu filannoolee beekamoo wajjin:
-
-|            | Creelbox | Typical free yt-dlp GUI | 4K Video Downloader | JDownloader |     Online converters      | Browser extensions |
-| ---------- | :----: | :---------------------: | :-----------------: | :---------: | :------------------------: | :----------------: |
-| Biraawzara app keessatti ijaarame (ilaali, seeni, buusi) |   ✅   |           ❌            |         ⚠️          |     ❌      |             ❌             |        N/A         |
-| Viidiyoowwan akkaawuntiin kee mataa keetii ilaaluu danda'u, kuukkii utuu hin baasin |   ✅   |           ⚠️            |         ⚠️          |     ⚠️      |             ❌             |         ⚠️         |
-| Bilisaa, sadarkaa kafaltii hin qabu |   ✅   |           ✅            |         ⚠️          |     ✅      |             ⚠️             |         ⚠️         |
-| Madda banaa |   ✅   |           ✅            |         ❌          |     ❌      |             ❌             |         ⚠️         |
-| Naannoo keessatti qofa hojeta |   ✅   |           ✅            |         ✅          |     ✅      |             ❌             |         ✅         |
-| Daangaa fayyadama hin qabu |   ✅   |           ✅            |         ⚠️          |     ✅      |             🚫             |         ⚠️         |
-| App desktop platformoota hundaaf |   ✅   |           ⚠️            |         ✅          |     ✅      |            N/A             |         ❌         |
-| Subtitle + SponsorBlock |   ✅   |           ⚠️            |         ⚠️          |     ❌      |             ❌             |         ❌         |
-
-⚠️ = gartokkeen, ykn sadarkaa kafaltii qofa irratti. 4K Video Downloader keessatti seensi app keessaa viidiyoowwan dhuunfaaf amala kafaltiiti; GUI yt-dlp bilisaa baay'een faayila kuukkii qofa fudhatu ykn kuukkii biraawzara weebii keetii dubbisu.
-
-Creelbox waan tokko qofaaf ijaarame: faayila naannoo qulqulluu, URL maxxansitees ykn viidiyoo Explore keessatti argattees. Gurgurtaa dabalataa hin jiru, odeeffannoo walitti qabuu hin jiru.
-
-### <a id="why-explore"></a>🧭 Waan wraapperiin yt-dlp salphaan hin dandeenye: tabii Explore
-
-Buufattoota YouTube bilisaa baay'een saanduqa URL yt-dlp irratti kaa'ame qofa. Creelbox'n yt-dlp ni fayyadama, garuu **Daawwannaa** illee qaba, biraawzara app keessatti ijaarame kan YouTube ykn marsariitii biraa banu. Daawwannaan waan saanduqni URL hin dandeenye ni dabala:
-
-- **Viidiyoowwan akkaawuntiin kee ilaaluu danda'u, kuukkii utuu hin baasin** — viidiyoowwan dhuunfaa kee, tarreewwan Booda Ilaali fi Jaallatamte kee, viidiyoowwan umuriin daangeffaman akkaawuntii umuriin isaa mirkanaa'e irratti, fi fuulli marsariitiiwwan biraa seensa kee barbaadan. Wraapperiin salphaan cookies.txt baasuu barbaada ykn kuukkii biraawzara weebii keetii dubbisa. Creelbox keessatti Daawwannaa keessatti altokko seenta, kan hafe isatu hojjeta
-- **Hidhaa garagalchuun hin barbaachisu** — Explore keessatti viidiyoo, playlist, ykn channel barbaadiitii tuqaa tokkoon buusi, ykn fuula irratti hidhaa kamiyyuu mirgaan cuqaasi
-- **Yeroo barbaaddu dhorkaa beeksisaa** — gaachana tuquun fuula Explore irratti beeksisaa fi hordoftoota ni dhorka
-
----
-
-## <a id="privacy"></a>🔒 Icciitii
-
-Buufannoonni kallattiin [yt-dlp](https://github.com/yt-dlp/yt-dlp) fayyadamuudhaan YouTube irraa foldera filatteetti darbamu — miila-seerri hunduu sarara servera sadarkaa-sadaffaa tokko keessa darbuu hin qabu. Seenaa ilaaluu, seenaa buufannoo, URLs, fi qabiyyee faayilaa meeshaa kee irratti hafu.
-
-**Hordoffiin hin jiru.** Creelbox gabaasota maqaa-dhabduu fayyadamtoota lakkaa'uu fi rakkoolee sirreessuuf nu gargaaran qofa erga — hidhaawwan, viidiyoowwan, faayiloota ykn odeeffannoo akkaawuntii keetii gonkumaa hin ergu. Gabaasota kana Qindoomina keessatti to'atta.
-
-Daawwannaan seensawwan mataa isaa biraawzara keetii irraa adda baasee kuusa; ati yeroo hunda fuula marsariitichaa mataa isaa irratti seenta. Buufannaan seensa marsariitii sanaaf qofa fayyadama, yeroo hunda haaraatti dubbisa, achiis garagalcha isaa haqa. Qindoomina keessatti Daawwannaa irraa bahuun seensawwan kuufaman haqa.
-
----
-
-## <a id="faq"></a>❓ Gaaffilee Deddeebii
-
-<details>
-<summary><strong>Dhuguma bilisaa dha?</strong></summary>
-
-Eeyyee — hayyama GPLv3, sadarkaa kafaltii hin jiru, amaloota dhorkamuun hin jiru.
-
-</details>
-
-<details>
-<summary><strong>Creelbox GUI yt-dlp biroo irraa akkamitti adda ta'a?</strong></summary>
-
-GUI yt-dlp bilisaa baay'een wraapperoota hidhaa qofa fudhatanii dha. Creelbox **Daawwannaa** dabala, biraawzara app keessatti ijaarame kan YouTube ykn marsariitii biraa banu: hidhaa utuu hin garagalchin ilaaltee buufatta, viidiyoowwan akkaawuntiin kee ilaaluu danda'u, akka viidiyoowwan dhuunfaa kee fi tarreewwan Booda Ilaali fi Jaallatamte kee, kuukkii utuu hin baasin buufachuuf achitti altokko seenta. [Maaliif Creelbox](#why) ilaali.
-
-</details>
-
-<details>
-<summary><strong>Qulqullina viidiyoo maal buusuu danda'a?</strong></summary>
-
-YouTube tajaajiluu danda'u: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p, sagalee qofas. 60 fps fi HDR streams akka jiranitti eegamu, buufanni tarkaanfii tarkaanfiinis ifa bal'ina tokkoon tokkoon irratti AV1, VP9 ykn H.264 akka filattu si dandeessisa.
-
-</details>
-
-<details>
-<summary><strong>Sagalee qofaa MP3 akka ta'uun baasuu danda'aa?</strong></summary>
-
-Eeyyee. Menu format keessaa *audio qofa* filadhu, booda MP3, M4A/AAC, Opus yookaan WAV filadhu.
-
-</details>
-
-<details>
-<summary><strong>Viidiyoowwan akkaawuntii YouTube barbaadan akkamitti buufadha?</strong></summary>
-
-Tabii Daawwannaa keessatti altokko seeni. Yeroo sana Creelboxn viidiyoowwan akkaawuntiin kee ilaaluu danda'u buufachuu danda'a: viidiyoowwan dhuunfaa kee, viidiyoowwan umuriin daangeffaman yoo akkaawuntiin umuriin isaa mirkanaa'e, akkasumas tarreewwan Booda Ilaali fi Jaallatamte kee. Seensa sana yeroo buufannaan karaa akkaawuntiin sirreessuu danda'uun hin milkoofnetti qofa fayyadama; kan hafe hundi akka duraan buufama. Kun filannoo **Seensa Daawwannaa** dha, qindoomina kuukkii keessatti jalqabaatti tarreeffamee Kan Gorfamu jedhamee mallatteeffame, Creelboxn immoo yeroo jalqabaaf Daawwannaa banattu siif filata. Wiki yt-dlp [automatic akkaawuntii seenaan irratti hundaa'e akkaawuntii Google mallatteessisuu danda'a](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies) jedha; kanaaf akkaawuntiin lammaffaan filannoo nageenya caalu dha.
-
-</details>
-
-<details>
-<summary><strong>YouTube waan tokko jijjiirte itti fufaa hojeta?</strong></summary>
-
-yt-dlp yeroo eegaluu irratti ofumaan haaromfama, fi Creelbox yeroo YouTube waan tokko jijjiirtu ariitiidhaan sirreessa erga. Buufannaan seensa yoo barbaade, Creelbox yoo Daawwannaa keessatti seentee jirta seensa Daawwannaa kee fayyadama, kuukkiin faayila ykn biraawzara irraa immoo qindoomina kuukkii keessatti ni argama.
-
-</details>
-
-<details>
-<summary><strong>Creelbox afaan meeqa keessatti argamu?</strong></summary>
-
-Afaanota 50 battalumatti ni argatta: Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文. Creelbox yeroo jalqaba banamu afaan sirna hojii kee ofumaan adda baasa, akkasumas filataa afaanii toolbar keessa jiru irraa yeroo kamiyyuu jijjiiruu dandeessa. Runtime locale JSON src/shared/i18n/locales/ keessa jira, katalogiin PO hiiktotaaf ammoo i18n/locales/ keessa jira — gumaachuuf GitHub irratti PR bani.
-
-</details>
-
-<details>
-<summary><strong>Waan biraa fayyadu barbaachisaa?</strong></summary>
-
-Lakki. yt-dlp, ffmpeg fi ffprobe jalqaba banuu irratti ofumaan buufamanii meeshaa kee irratti kuufamu. Sana booda qindaaʼinni dabalataa hin barbaachisu.
-
-</details>
-
-<details>
-<summary><strong>Playlist ykn chaanaalii guutuu buusuu danda'aa?</strong></summary>
-
-Eeyyee — lamaan isaaniiyyuu. URL playlist ykn channel maxxansi (fkn. `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); galfata meeqa akka sakatta’u filadhu, ergasii tarree guutuu queue godhi ykn viidiyoo addaa filadhu. Filtraroonni guyyaa gara fuulduraatti dhufu.
-
-</details>
-
-<details>
-<summary><strong>macOS "app miidhaameera" jedha — maal godhaa?</strong></summary>
-
-Sun macOS Gatekeeper app mallattoo hin qabne dhorku, miidhaa dhugaa miti. Ajajoota Terminal quarantine haquu fi Creelbox banuuf [macOS first launch](#macos-first-launch) ilaali.
-
-</details>
-
-<details>
-<summary><strong>Viidiyoo YouTube buusuu seeraa dha?</strong></summary>
-
-Biyya keetiin fi waan ati buufattuun kan murtaa'u. Qabiyyee ati abbaa qabeenyaa itti taate, qabiyyee buufachuuf hayyama qabu, ykn qabiyyee seerri biyya keetii akka kooppii godhitu si eeyyamu qofa buufadhu. [Dambii Tajaajilaa](https://www.youtube.com/t/terms) YouTube fi seera mirga-qopheessaa naannoo keetii hordofuuf ati itti gaafatamtummaa qabda. [Haala fayyadamaa](#terms) ilaali.
-
-</details>
-
----
-
-## <a id="roadmap"></a>🗺️ Karoora
-
-Amma iyyuu karoorfame — tilmaamaan tartiiba dursaatiin:
-
-| Amalli    | Ibsa    |
-| ---------------- | ---------------- |
-| **Playlist & chaanaalii hojjettoota** | Yeroo playlist ykn channel sakatta’an filtraroota guyyaa |
-| **Filannoo track sagalee YouTube** | Yoo YouTube track sagalee heddu dhiyeesse, filannoo track afaan dubbii app guutuu keessatti kaa’i; profile tokkoon tokkoon isaatti override godhi |
-| **Deebisanii yaaluun deebisuu cimaa** | Buufannoowwan walitti hidhamiinsa internetii hin tasgabboofne ykn rakkoo qabuun citeef karaa retry haaraa |
-| **Drawer download manager guutuu** | Queue drawer gara manager guutuutti guddisuu, items queue keessa jiranif destination folder jijjiiruu dabalatee |
-| **Buufannoo yeroo qabamee** | Queue yeroo qindaawaa irratti eegali (halkaniidhumaan hojeti) |
-| **Paakeejii AUR** | Arch Linux fi Omarchy irratti `yay -S creelbox-bin` fayyadamuun fe'i |
-
-Amala yaaddetee jirtaa? [Gaaffii bani](../../../../issues) — galchiin hawaasaa dursa murteessa.
-
----
-
-## <a id="support"></a>💖 Creelbox Deggeri
-
----
-
-## <a id="tech"></a>🛠️ Waan itti Ijaare
+## <a id="under-the-hood"></a>Waan itti Ijaare
 
 <details>
 <summary><strong>Stack</strong></summary>
@@ -603,108 +312,22 @@ bun run dist:win     # supported host irratti Windows targets package godhi
 
 </details>
 
----
+## <a id="contributing"></a>Contributing
 
-## <a id="troubleshooting"></a>🩺 Troubleshooting
+Issues and pull requests are welcome. `CONTRIBUTING.md` has the house rules — conventional commits, a changelog fragment per change, English-only string changes, and the checks that must pass. `AGENTS.md` describes how the codebase is meant to hang together.
 
-<details>
-<summary><strong>🖥️ App won't open / no window appears</strong></summary>
-
-The Creelbox process starts but no window shows up. Most often this is a GPU driver hang during startup. Try, in order:
-
-**1. Check the log.** It records startup, GPU info, and any crash. Path:
-
-| Platform | Path                             |
-| -------- | -------------------------------- |
-| Windows  | `%APPDATA%\creelbox\logs\main.log` |
-| macOS    | `~/Library/Logs/creelbox/main.log` |
-| Linux    | `~/.config/creelbox/logs/main.log` |
-
-**2. Launch with hardware acceleration disabled.** Open a terminal / Command Prompt and run the executable with a flag:
-
-```bash
-# Windows (Portable) — PowerShell, run from the folder containing the exe
-.\Creelbox-win-x64-Portable.exe --disable-gpu
-
-# Windows (Portable) — Command Prompt (cmd.exe), from the same folder
-Creelbox-win-x64-Portable.exe --disable-gpu
-
-# Windows (Installed) — works in both PowerShell and cmd.exe
-"%LOCALAPPDATA%\Programs\Creelbox\Creelbox.exe" --disable-gpu
-
-# macOS
-/Applications/Creelbox.app/Contents/MacOS/Creelbox --disable-gpu
-
-# Linux (AppImage)
-./Creelbox-linux-x64.AppImage --disable-gpu
-```
-
-If that works, the GPU/driver is the cause. Make the change permanent (next step).
-
-**3. Persist the flag via `argv.json`.** Create the file at:
-
-| Platform | Path                                             |
-| -------- | ------------------------------------------------ |
-| Windows  | `%APPDATA%\creelbox\argv.json`                     |
-| macOS    | `~/Library/Application Support/creelbox/argv.json` |
-| Linux    | `~/.config/creelbox/argv.json`                     |
-
-On Flatpak, both `main.log` and `argv.json` live under
-`~/.var/app/io.github.MFayizE.Creelbox/config/creelbox/`
-(for example `logs/main.log`).
-
-With contents:
-
-```json
-{ "disable-hardware-acceleration": true }
-```
-
-Creelbox reads this before opening any window, so it works even when the window never appeared.
-
-**4. Other flags worth trying** (combine if needed): `--disable-software-rasterizer`, `--disable-gpu-sandbox`, `--in-process-gpu`.
-
-**5. Stale window position.** If the window may be opening off-screen (multi-monitor change since last run), delete `<userData>\window-state.json` and relaunch.
-
-**6. Still stuck?** Open an issue with your OS version and any output from running with `--enable-logging --v=1`. If the app window does open, attach the file from **Settings → Save diagnostics file**: it holds both logs and your app details, with your user folder name removed. Otherwise attach `main.log`.
-
-</details>
-
----
-
-## <a id="terms"></a>📜 Hayyama fayyadamuu
+## <a id="terms-of-use"></a>Hayyama fayyadamuu
 
 Creelbox meeshaa fayyadama dhuunfaa, dhoksaa qofaaf. Buufannoonni kee Dambii Tajaajilaaf YouTube [Terms of Service](https://www.youtube.com/t/terms) fi seeraa mirga-qopheessaa naannoo keetii wajjin walsimuu mirkaneessuu qofaaf itti gaafatamaa taata. Creelbox fayyadamuudhaan mirgaa hin qabne qabiyyee buusuu, haaromsu, ykn raabsuu hin godhin. Guddiftoonni misooma dogoggoraa kamiifis itti gaafatamu hin qaban.
 
-## Star History
+## <a id="licence"></a>Licence
 
-<a href="https://www.star-history.com/?repos=MFayizE%2FCreelbox&type=timeline&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&legend=top-left" />
- </picture>
-</a>
+Creelbox is free software under the **GNU GPL v3 or later**: use it, study it, change it, pass it on. It began as a fork of a GPLv3 project by Antonio Orionus, whose copyright notices are kept in `LICENSE` and `THIRD_PARTY_NOTICES.txt` as that licence requires; Creelbox is not that project, carries none of its branding, and is neither endorsed nor supported by its author. Bugs here belong in [this repository](https://github.com/MFayizE/Creelbox/issues).
 
 <div align="center">
-  <sub>GPLv3 · Qalbii fi qormaata <a href="https://github.com/MFayizE">@MFayizE</a> tiin hojjetame</sub>
+
+GPLv3 · Qalbii fi qormaata <a href="https://github.com/MFayizE">@MFayizE</a> tiin hojjetame
+
+<sub>Yeroo dhumaa haaromfame: 2026-12-14.</sub>
+
 </div>
-
-## Changes from upstream
-
-Creelbox is GPLv3 software derived from Arroxy. Beyond the rename, this fork:
-
-- points the updater and release publishing at this repository, not Arroxy's
-- ships no analytics: the heartbeat collector is unset and analytics default to off
-- ships no diagnostics or feedback upload endpoint
-- removes the donation addresses, QR codes and Sponsor link, which were the
-  upstream maintainer's
-- uses its own icon and application id (`com.creelbox.app`) and its own
-  `creelbox://` link scheme
-- does not publish the `yt-dlp-bridge` or `ytdlp-errors` npm packages, which
-  remain upstream's
-
-FFmpeg and yt-dlp are still fetched from Arroxy's public `arroxy-runtime-binaries`
-releases. Replace those pins with your own before relying on this in production.
-
-Full history is preserved in git; every commit before the fork point is upstream's.
-

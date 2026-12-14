@@ -1,212 +1,126 @@
 <div align="center">
-  <img src="../../build/banners/id-48c625c379.jpg" alt="Tempel tautan, atau cukup jelajahi. Layar URL dan peramban bawaan Creelbox, dengan unduhan yang sedang berlangsung." width="1200" />
+  <img src="../../build/banners/id-658d4273e2.jpg" alt="Tempel tautan, atau cukup jelajahi. Layar URL dan peramban bawaan Creelbox, dengan unduhan yang sedang berlangsung." width="1200" />
 
 # Creelbox
 
-> **Creelbox is a fork of [Arroxy](https://github.com/Arroxy/Arroxy), and is not Arroxy.**
-> It is not published, endorsed or supported by Arroxy's maintainer. The Arroxy name and
-> logo belong to Antonio Orionus and are not used here. Do not report Creelbox bugs to
-> the Arroxy project.
-
 Pengunduh gratis dan bersumber terbuka untuk YouTube dan lebih dari 2000 situs, dengan peramban bawaan. Untuk Windows, macOS, dan Linux.
 
-<p>
-  <img src="https://img.shields.io/badge/Peramban%20bawaan-30363d?style=flat" alt="Peramban bawaan" height="22" />
-  <img src="https://img.shields.io/badge/Akun%20Anda%20sendiri-30363d?style=flat" alt="Akun Anda sendiri" height="22" />
-  <img src="https://img.shields.io/badge/Hingga%208K-30363d?style=flat" alt="Hingga 8K" height="22" />
-  <img src="https://img.shields.io/badge/60%20fps-30363d?style=flat" alt="60 fps" height="22" />
-  <img src="https://img.shields.io/badge/HDR-30363d?style=flat" alt="HDR" height="22" />
-  <img src="https://img.shields.io/badge/Audio%20Dolby-30363d?style=flat" alt="Audio Dolby" height="22" />
-  <img src="https://img.shields.io/badge/Sebagian%20video-30363d?style=flat" alt="Sebagian video" height="22" />
-  <img src="https://img.shields.io/badge/Playlist-30363d?style=flat" alt="Playlist" height="22" />
-  <img src="https://img.shields.io/badge/Shorts-30363d?style=flat" alt="Shorts" height="22" />
-  <img src="https://img.shields.io/badge/MP3-30363d?style=flat" alt="MP3" height="22" />
-  <img src="https://img.shields.io/badge/Subtitel-30363d?style=flat" alt="Subtitel" height="22" />
-  <img src="https://img.shields.io/badge/SponsorBlock-30363d?style=flat" alt="SponsorBlock" height="22" />
-  <img src="https://img.shields.io/badge/%2B2000%20situs-30363d?style=flat" alt="+2000 situs" height="22" />
-</p>
+**No ads. No accounts. No upsell. Nothing leaves your machine but the download itself.**
 
-[**↓ Instal Creelbox**](#install) &nbsp;·&nbsp; [**Situs web**](https://creelbox.com/)
+[**↓ Instal Creelbox**](#install) &nbsp;·&nbsp; [Build from source](#under-the-hood)
 
-[Windows peluncuran pertama](#windows-first-launch) · [macOS peluncuran pertama](#macos-first-launch) · [Linux peluncuran pertama](#linux-first-launch)
-
-[![Rilis](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=blueviolet)](https://github.com/MFayizE/Creelbox/releases/latest) [![Build](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Lisensi](https://img.shields.io/badge/license-GPLv3-blue) ![Bahasa](https://img.shields.io/badge/i18n-50_languages-blue)
+[![Rilis](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Build](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Lisensi](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18) ![Bahasa](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
 **Baca di:** [Afaan Oromoo](README.om.md) · **Bahasa Indonesia** · [Català](README.ca.md) · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Deutsch](README.de.md) · [Eesti](README.et.md) · [English](../../README.md) · [Español](README.es.md) · [Euskara](README.eu.md) · [Français](README.fr.md) · [Galego](README.gl.md) · [Hrvatski](README.hr.md) · [Italiano](README.it.md) · [Kiswahili](README.sw.md) · [Latviešu](README.lv.md) · [Lietuvių](README.lt.md) · [Magyar](README.hu.md) · [Nederlands](README.nl.md) · [Norsk bokmål](README.nb.md) · [O'zbekcha](README.uz.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Română](README.ro.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md) · [Suomi](README.fi.md) · [Svenska](README.sv.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [አማርኛ](README.am.md) · [עברית](README.he.md) · [العربية](README.ar.md) · [اردو](README.ur.md) · [پښتو](README.ps.md) · [فارسی](README.fa.md) · [বাংলা](README.bn.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [မြန်မာဘာသာ](README.my.md) · [ខ្មែរ](README.km.md) · [Ελληνικά](README.el.md) · [Български](README.bg.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [繁體中文](README.zh-Hant.md)
 
-<table>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Main-screenshot.webp" alt="Creelbox — Quick Download home" /></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing YouTube, with the Download button for the active profile" /></td>
-  </tr>
-</table>
-
-Tanpa iklan, batas penggunaan, atau desakan membeli fitur berbayar.
-
-[![Ask a question or report a bug](https://img.shields.io/badge/Ask%20a%20question%20or%20report%20a%20bug-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/issues)
-
-Jika Creelbox menghemat waktu Anda, ⭐ membantu orang lain menemukannya.
-
 </div>
 
-## Jelajahi, masuk, unduh
-
-**Tempel tautan atau jelajahi situs di dalam aplikasi.** Gunakan tab Jelajahi untuk mengunduh video, playlist, atau kanal yang sedang Anda buka, atau klik kanan tautan untuk mengunduhnya.
-
-Masuk sekali di setiap situs untuk mengunduh konten yang dapat diakses akun Anda — termasuk video pribadi, daftar Tonton nanti, dan Video yang disukai. Tidak perlu mengekspor cookie. [Selengkapnya tentang Jelajahi](#why-explore).
-
-_Terakhir diperbarui: 2026-12-12._
-
-> 🌐 Ini adalah terjemahan dengan bantuan AI. [README bahasa Inggris](../../README.md) adalah sumber kebenaran. Menemukan kesalahan? [PR diterima](../../../../pulls).
-
----
+<table>
+  <tr>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/id/Main-screenshot.webp" alt="Creelbox — the URL screen with a link ready to download" /></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/id/Explore-browsing-screenshot.webp" alt="Creelbox — Explore browsing a video page, with the download button for the active profile" /></td>
+  </tr>
+</table>
 
 ## Isi
 
-- [✨ Fitur](#features)
-- [📥 Instalasi dan peluncuran pertama](#install)
-  - [Windows peluncuran pertama](#windows-first-launch)
-  - [macOS peluncuran pertama](#macos-first-launch)
-  - [Mengapa Anda mungkin melihat peringatan](#why-warning)
-  - [Linux peluncuran pertama](#linux-first-launch)
-  - [Verifikasi unduhan Anda (SHA256)](#verify)
-- [⚖️ Mengapa Creelbox](#why)
-- [🔒 Privasi](#privacy)
-- [❓ Pertanyaan Umum](#faq)
-- [🗺️ Peta jalan](#roadmap)
-- [💖 Dukung Creelbox](#support)
-- [🛠️ Dibangun dengan](#tech)
-- [📜 Ketentuan penggunaan](#terms)
+- [Three ways to start a download](#three-ways-to-start-a-download)
+- [The four screens](#the-four-screens)
+- [What it can fetch](#what-it-can-fetch)
+- [Sites](#sites)
+- [Instalasi dan peluncuran pertama](#install)
+- [Privasi](#privacy)
+- [Pertanyaan Umum](#questions)
+- [When something goes wrong](#when-something-goes-wrong)
+- [Dibangun dengan](#under-the-hood)
+- [Contributing](#contributing)
+- [Ketentuan penggunaan](#terms-of-use) · [Licence](#licence)
 
----
+## <a id="three-ways-to-start-a-download"></a>Three ways to start a download
 
-## <a id="features"></a>✨ Fitur
+| | |
+| --- | --- |
+| **Paste a link** | Copy an address anywhere and Creelbox has it waiting when you switch to it. One click sends it to the queue with your chosen profile; one more opens the full format picker instead. |
+| **Browse to it** | Explore is a real browser inside the app, with tabs. Find the video the way you normally would, then press Download. Right-click any link to send that one instead. |
+| **Use the hotkey** | A global shortcut grabs whatever link is on the clipboard without bringing the window forward, so a download can start while you keep reading. |
 
-<table align="center" width="100%">
+## <a id="the-four-screens"></a>The four screens
+
+### URL
+
+Where a link becomes a download. Paste one and Creelbox reads what is actually there — a single video, a playlist, a channel, a live stream — and offers the choices that fit it. Several links at once are fine: each gets its own row.
+
+<div align="center"><img src="../../build/screenshots/id/Bulk-urls-mode-screenshot.webp" alt="Creelbox — several links pasted at once, each with its own row" width="820" /></div>
+
+### Explore
+
+A browser with its own tabs, each one live: leave a tab and come back to find it where you left it, still scrolled, still playing. Sign in to a site here and Creelbox can fetch what your own account can see, with no cookie file to export. A detector lists every playable stream on the page.
+
+<div align="center"><img src="../../build/screenshots/id/Explore-screenshot.webp" alt="Creelbox — Explore, suggesting a secondary account before you sign in" width="820" /></div>
+
+### Downloads
+
+Everything in flight and everything finished, as a table you can sort and search or as cards. Filter by state, by what a row saves, or by the site it came from. Tick several and act on them together. Each row carries the one action its state calls for, and the panel beside it holds the detail, the files written, and the log of what actually happened.
+
+<div align="center"><img src="../../build/screenshots/id/Downloading-in-parallel-screenshot.webp" alt="Creelbox — the Downloads screen with several transfers running" width="820" /></div>
+
+### Profiles
+
+A profile is a saved answer to "how should this be downloaded" — format, quality, subtitles, where it lands, how it is named. Pin the ones you use, switch between them from any screen, and set a different one per playlist item when a single answer will not do.
+
+<table>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing a video page, with the Download button for the active profile" width="760" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Explore</b><br/>Jelajahi YouTube atau situs lain di dalam Creelbox dan unduh halaman yang sedang Anda buka dengan profil aktif</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Explore-screenshot.webp" alt="Creelbox — Explore first-run screen recommending a secondary account" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Layar pertama Explore</b><br/>Sekilas tentang Explore, dan alasan akun sekunder adalah login yang lebih aman</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Downloads-attention-screenshot.webp" alt="Creelbox — Downloads with a link preparing, a failed link offering Sign in in Explore, and a playlist waiting for a choice" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Unduhan memberi tahu apa yang butuh perhatian Anda</b><br/>Tautan disiapkan di latar belakang; yang gagal menawarkan solusinya, playlist panjang menunggu pilihan Anda</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Part-of-video-screenshot.webp" alt="Creelbox — Part of a video: a range bar with start and end times, chapter chips and an exact-cut option" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Unduh hanya sebagian video</b><br/>Pilih awal dan akhir, atau satu bab — Creelbox hanya menyimpan rentang itu</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/8K-HDR-video-screenshot.webp" alt="Creelbox — Format screen for an 8K HDR 60 fps video: AV1 and VP9 in HDR10 and SDR, H.264 up to 1080p, Dolby, AAC and Opus audio" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>8K HDR pada 60 fps</b><br/>Setiap resolusi, codec, dan stream HDR yang ditawarkan video, berdampingan</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Profile-editor-screenshot.webp" alt="Creelbox — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Editor profil</b><br/>Atur profil: jenis file, resolusi, subtitel, tujuan, templat nama file, dan lainnya</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-screenshot.webp" alt="Creelbox — the main screen side by side in dark and light" width="760" /><br/><sub><b>Gelap atau terang, kaca atau polos</b><br/>Empat tampilan untuk dipilih: panel kaca di atas langit bergerak atau permukaan polos yang tenang, masing-masing dalam mode gelap dan terang</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>Profil per item playlist</b><br/>Beri tiap video profilnya sendiri — arsipkan sebagian dalam 4K, simpan sisanya sebagai audio saja</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Main-screenshot.webp" alt="Creelbox — Quick Download home" /><br/><sub><b>Beranda Unduhan Cepat</b><br/>Tempel URL dan unduh langsung dengan profil aktif Anda</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Download-profiles-screenshot.webp" alt="Creelbox — Download profiles" /><br/><sub><b>Profil unduhan yang dapat digunakan kembali</b><br/>Simpan preset format, kualitas, dan output — gunakan kembali untuk setiap unduhan</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Multi-lang-audio-support-screenshot.webp" alt="Creelbox — Multi-language audio" /><br/><sub><b>Trek audio multi-bahasa</b><br/>Pilih bahasa audio yang tepat yang dikirimkan video</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Dolby-audio-support-screenshot.webp" alt="Creelbox — Surround / Dolby audio" /><br/><sub><b>Audio surround / Dolby</b><br/>5.1 dan trek Dolby terdeteksi dan disimpan</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Bulk-urls-mode-screenshot.webp" alt="Creelbox — Bulk URL mode" /><br/><sub><b>Mode URL massal</b><br/>Tempelkan daftar, hapus duplikat otomatis, masukkan semuanya ke dalam antrean sekaligus</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Downloading-in-parallel-screenshot.webp" alt="Creelbox — Parallel download queue" /><br/><sub><b>Antrean unduhan paralel</b><br/>Beberapa unduhan sekaligus dengan progres langsung</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/id/Download-profiles-screenshot.webp" alt="Creelbox — the profiles a download can use" /></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/id/Profile-editor-screenshot.webp" alt="Creelbox — editing a profile: format, quality, subtitles, destination and filename" /></td>
   </tr>
 </table>
 
-<details open>
-<summary><strong>🧭 Explore: jelajahi web di dalam Creelbox</strong></summary>
+## <a id="what-it-can-fetch"></a>What it can fetch
 
-- **Tab Explore** — jelajahi YouTube atau situs lain di dalam Creelbox dan unduh yang Anda temukan tanpa menyalin tautan. **Unduh · *profil Anda*** memasukkan video, daftar putar, atau saluran yang sedang Anda lihat ke antrean; panah di sebelahnya mengganti profil, dan tongkat sihir membuka unduhan langkah demi langkah untuk memilih format, subtitle, dan lainnya
-- **Klik kanan untuk mengunduh** — klik kanan tautan video, daftar putar, atau saluran mana pun di Explore untuk mengunduhnya dengan profil Anda, memilih profil lain dari **Unduh dengan**, membuka unduhan langkah demi langkah, atau menyalin tautan. Anda tidak perlu membuka setiap video terlebih dahulu
-- **Tata letak ringkas** — satu klik di bilah alat Explore memindahkan tab Creelbox ke sana dan memberi halaman lebih banyak ruang
-- **Bilah alamat** — ketik untuk mencari di YouTube, atau masukkan alamat web mana pun untuk membuka situs itu
-- **Unduhan yang memerlukan akun** — masuk sekali di Explore dan Creelbox dapat mengunduh video yang bisa ditonton akun Anda: video privat Anda, video dengan batasan usia jika usia akun terverifikasi, serta daftar Tonton Nanti dan Disukai Anda. Masuk juga ke situs lain di sana, dan unduhan dari situs itu memakai login tersebut saat memerlukannya. Creelbox tetap mengunduh tanpa masuk terlebih dahulu dan hanya memakai login Explore Anda saat unduhan gagal dengan cara yang bisa diperbaiki oleh sebuah akun
-- **Gunakan akun sekunder** — layar pertama Explore menjelaskan alasannya: mengunduh dengan akun membawa risiko tertentu akun tersebut dibatasi. Keluar dari Explore lewat Pengaturan kapan pun Anda ingin melupakan semua login Anda
-- **Pemblokir iklan** — nonaktif secara bawaan. Satu klik pada ikon perisai di bilah alat Explore memblokir iklan dan pelacak di halamannya, tanpa memengaruhi unduhan. YouTube mungkin menolak pemblokir iklan untuk akun yang sudah masuk
+### Picture and sound
 
-</details>
+- Up to **8K (4320p)**, through 4K UHD, 1440p, 1080p, 720p and below
+- **60 fps and HDR10** kept as they are, never flattened
+- **AV1, VP9 and H.264** — pick the codec, or let a profile prefer one
+- **Surround and Dolby** audio tracks where a site offers them
+- **Several audio languages** on one video, chosen per download
+- **Audio only**, kept as-is or converted to MP3, M4A, Opus, WAV or FLAC
 
-<details>
-<summary><strong>🎞️ Kualitas & format</strong></summary>
+<table>
+  <tr>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/id/8K-HDR-video-screenshot.webp" alt="Creelbox — the format picker for an 8K HDR 60fps video" /></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/id/Multi-lang-audio-support-screenshot.webp" alt="Creelbox — choosing between several audio languages on one video" /></td>
+  </tr>
+</table>
 
-- Hingga **8K (4320p)**, 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p
-- **Kecepatan frame tinggi dan HDR** dipertahankan apa adanya — 60 fps, HDR10
-- **Audio** — mengekspor audio saja sebagai MP3, M4A/AAC, Opus, atau WAV. Dalam download interaktif, pilih trek surround/Dolby asli sumber (AC-3, E-AC-3, 5.1, DRC) bila tersedia, atau atur global **Prefer surround / Dolby** default
-- **Profil dengan tujuan** — *Gambar terbaik* (AV1 · VP9) atau *TV Pintar* (MP4 · H.264), disimpan sebagai Otomatis, MP4, MKV, atau WebM tanpa encode ulang. HDR adalah *Otomatis* (hanya jika layar Anda bisa menampilkannya), *SDR*, atau *HDR*
-- **Setiap codec di setiap resolusi** — unduhan langkah demi langkah menampilkan AV1, VP9, dan H.264 berdampingan di setiap resolusi, sehingga Anda bisa memilih yang dapat diputar TV atau editor Anda
-- **Ketahui stream yang sebenarnya** — ukuran yang di-upscale YouTube dengan AI, bahasa audio hasil sulih suara AI, stream dengan bitrate yang ditingkatkan, video 360°, serta salinan yang rusak atau bertanda air diberi tanda. Profil melewati stream hasil upscale AI kecuali Anda mengizinkannya
+### Choosing what to take
 
-</details>
+- **Part of a video** — drag a range, or pick chapters, with an exact cut when you need the frame
+- **Playlists and channels** — all of it, the first N, or the ones you tick
+- **Subtitles** in any language the site has, embedded or beside the file, with automatic captions when there is nothing else
+- **SponsorBlock** segments marked as chapters or cut out
+- **Thumbnails, chapters and metadata** written into the file
 
-<details>
-<summary><strong>🛡️ Privasi & kontrol</strong></summary>
+<div align="center"><img src="../../build/screenshots/id/Part-of-video-screenshot.webp" alt="Creelbox — taking part of a video, with a range bar and chapter chips" width="640" /></div>
 
-- 100% pemrosesan lokal — pengunduhan langsung dari YouTube ke disk Anda
-- **Sumber terbuka** — setiap baris dapat diaudit, berlisensi GPLv3
-- File disimpan langsung ke folder yang Anda pilih
+### Where it goes
 
-</details>
+- A folder per profile, or one for everything
+- Filenames from a template — title, uploader, date, resolution, index
+- Playlists kept as folders, with an `.m3u` beside them
+- Several downloads at once, with a speed cap if you want one
 
-<details>
-<summary><strong>⚡ Alur kerja</strong></summary>
+<div align="center"><img src="../../build/screenshots/id/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — giving individual playlist items their own profile" width="820" /></div>
 
-- **Pintasan unduh global** — salin tautan di aplikasi mana pun lalu tekan `Ctrl+Shift+D` (`Cmd+Shift+D` di macOS); Creelbox memasukkannya ke antrean dengan profil aktif tanpa membuka jendela, dan notifikasi mengonfirmasinya. Aktif secara bawaan, bisa diubah
-- **Mode mulai yang fleksibel** — pilih unduhan tunggal yang dipandu, pemilih daftar putar/saluran, tempel URL massal, Unduh Cepat dengan default tersimpan, atau jelajahi dan unduh dari Explore
-- **Antrian unduhan terpusat** — setiap tugas tunggal, daftar putar, massal, atau cepat berada di satu tempat untuk kemajuan, jeda, melanjutkan, membatalkan, mencoba lagi, dan kontrol prioritas
-- **Pantau clipboard** — salin tautan video dan tautan itu mengisi kolom URL saat Anda kembali ke Creelbox, dengan **Urungkan** jika Anda tidak bermaksud begitu. Saat Creelbox sedang sibuk, tautan menunggu sampai Anda kembali ke tab URL (nonaktifkan di Pengaturan)
-- **Pembersihan otomatis URL** — menghapus parameter pelacakan (`si`, `pp`, `utm_*`, `fbclid`, `gclid`) dan membuka tautan `youtube.com/redirect`
-- **Mode baki** — menutup jendela akan membuat unduhan tetap berjalan di latar belakang
-- **50 bahasa** — mendeteksi lokal sistem secara otomatis, dapat dialihkan kapan saja
-- **Sinkronisasi daftar putar** — memindai ulang daftar putar ke folder lokal untuk melewati video yang sudah diunduh; menghasilkan file daftar putar `.m3u` yang diperbarui saat setiap video diunduh
-- **Kontrol kecepatan dan tempo** — membatasi bandwidth pengunduhan, mengatur berapa banyak bagian video yang diunduh sekaligus, dan menambahkan penundaan permintaan dengan preset (*Mati · Seimbang · Hati-hati · Kustom*)
-- **Templat nama berkas** — beri nama unduhan sesuai keinginan Anda dengan `{title}`, `{uploader}`, `{id}`, `{date}`, `{year}`, `{resolution}`, `{site}`, `{categories}`, `{artist}`, `{album}`, `{track}`, dan `{playlist_index}`, secara global atau per profil unduhan
-- **Unduhan sekaligus dan coba ulang otomatis** — pilih berapa banyak unduhan antrean yang berjalan bersamaan, dan biarkan Creelbox mencoba ulang unduhan yang mengalami gangguan jaringan atau server, dengan menunggu lebih lama sebelum tiap percobaan
-- **Profil per item dalam daftar putar** — beri setiap video dalam daftar putar profil unduhannya sendiri, bukan satu pengaturan untuk semuanya, sehingga satu proses bisa mengarsipkan sebagian dalam kualitas penuh dan menyimpan sisanya sebagai audio saja
-- **Unduh Cepat berjalan di latar belakang** — tautan langsung muncul di Unduhan dan disiapkan di sana, catatan dengan **Lihat** mengonfirmasinya, dan kolom URL dikosongkan untuk tautan berikutnya. Mulai sebanyak yang Anda mau selagi yang sebelumnya disiapkan
-- **Unduhan memberi tahu apa yang butuh perhatian Anda** — jika Creelbox tidak bisa membaca tautan, barisnya menjelaskan alasannya dan menawarkan solusi: Coba lagi, aktifkan cookie, atau masuk di Explore. Saat cookie nonaktif, **Masuk dengan Explore** mencobanya lagi untuk Anda setelah Anda masuk. Playlist yang lebih panjang dari batas muat Anda menunggu di barisnya sampai Anda memilih semuanya, beberapa yang pertama, atau meninjau. Tab Unduhan menghitung baris yang menunggu Anda
-- **Unduh hanya sebagian video** — pilih waktu mulai dan selesai, atau sebuah bab, di layar Format dan Creelbox hanya menyimpan rentang itu, dengan rentangnya dicantumkan pada nama setelah id video. Potongan jatuh di keyframe terdekat; aktifkan potongan tepat untuk encode ulang
-- **Hapus otomatis unduhan yang selesai** — opsional: unduhan yang selesai keluar dari daftar 5 detik kemudian. Filenya tetap ada di disk, dan unduhan yang gagal tetap tercantum
-- **Ukuran dan Hilang di Unduhan** — kolom **Ukuran** yang dapat diurutkan menunjukkan ruang yang dipakai tiap unduhan, dan **Hilang** menandai file yang dipindahkan atau dihapus di luar Creelbox
-- **Aurora atau Minimalis, gelap atau terang** — panel kaca di atas langit yang bergerak, atau permukaan solid yang tenang; ganti dari footer. Komputer tanpa akselerasi grafis otomatis mendapat Minimalis
-- **Bilah menu Mac** — di macOS, buka Pengaturan (`Cmd+,`), atur batas kecepatan unduh, ganti gaya dan tema, serta buka log atau simpan file diagnostik dari bilah menu
-- **Ubah profil dari unduhan mana pun** — sesuaikan sebuah unduhan, lalu perbarui profil asalnya (dengan pratinjau apa yang berubah) atau simpan pengaturannya sebagai profil baru. Saat berganti profil, Creelbox menanyakan apakah suntingan Anda dipertahankan
+## <a id="sites"></a>Sites
 
-</details>
+YouTube is the one Creelbox knows best, and the one its sign-in flow is built around. Everything yt-dlp supports works too — over two thousand sites, from Vimeo and SoundCloud to Twitch and Bandcamp. Paste a link and Creelbox will tell you what it found.
 
-<details>
-<summary><strong>📝 Subtitle & pasca-pemrosesan</strong></summary>
-
-- **Subtitel** dalam SRT, VTT, atau ASS — dibuat secara manual atau otomatis, dalam bahasa apa pun yang tersedia
-- Simpan di samping video, sematkan ke `.mkv`, atau atur ke dalam subfolder `Subtitles/`
-- **Batch hanya subtitle** — tempel daftar URL atau buka playlist, pilih Subtitle, dan dapatkan hanya file teks untuk setiap video
-- **SponsorBlock** — lewati atau tandai bab sponsor, intro, outro, promo mandiri
-- **Metadata tersemat** — judul, tanggal pengunggahan, saluran, deskripsi, gambar mini, dan penanda bab yang ditulis ke dalam file
-
-</details>
-
-<details>
-<summary><strong>🌐 YouTube + 2000 situs</strong></summary>
-
-- **YouTube, selengkapnya** — Video, Shorts, Saluran, Daftar Putar, Musik YouTube, dan Podcast ditangani sebagai sumber kelas satu
-- **2000+ situs lainnya** melalui yt-dlp — Twitch, TikTok, Dailymotion, VK, SoundCloud, Bandcamp, archive.org, Streamable, dan masih banyak lagi
-- **Khusus audio dan subtitel** berfungsi di semua situs yang didukung, tidak hanya YouTube
-- Jika situs berubah, yt-dlp mengirimkan perbaikan setiap minggu dan Creelbox memperbarui biner secara otomatis saat peluncuran
-
-</details>
-
----
-
-## <a id="install"></a>📥 Instalasi dan peluncuran pertama
+## <a id="install"></a>Instalasi dan peluncuran pertama
 
 **Persyaratan:** Windows 10/11 · macOS 13+ (Intel atau Apple Silicon) · Linux (AppImage, Flatpak, atau tar.gz).
 
-**Windows** — download the installer or the portable build from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
+**Windows** — the installer or the portable build, from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
 
 **macOS**
 
@@ -216,15 +130,11 @@ brew install --cask MFayizE/creelbox/creelbox
 
 **Linux**
 
-AppImage:
-
 ```bash
+# AppImage
 curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
-```
 
-Flatpak:
-
-```bash
+# Flatpak
 curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
@@ -240,7 +150,7 @@ Build hanya tersedia untuk x86_64. Tidak ada `curl`? Ganti `curl -fsSL` dengan `
 [**Semua aset rilis →**](https://github.com/MFayizE/Creelbox/releases/latest)
 
 <details>
-<summary><strong><a id="windows-first-launch"></a>🪟 Windows peluncuran pertama</strong></summary>
+<summary><strong><a id="windows-first-launch"></a>Windows peluncuran pertama</strong></summary>
 
 Pada peluncuran pertama Anda mungkin melihat **"Windows melindungi PC Anda"** atau **"Penerbit tidak dikenal."** Ini berlaku untuk `Creelbox-win-x64-Setup.exe` dan `Creelbox-win-x64-Portable.exe`. Creelbox gratis dan bersumber terbuka, dan build Windows tidak ditandatangani kode dengan sertifikat berbayar, itulah sebabnya SmartScreen menandainya. Ini **tidak** secara otomatis berarti Creelbox tidak aman. Untuk melanjutkan:
 
@@ -249,272 +159,69 @@ Pada peluncuran pertama Anda mungkin melihat **"Windows melindungi PC Anda"** at
   <img src="../../build/win-smartscreen-run-anyway.png" width="46%" alt="Dialog SmartScreen setelah More info dibuka, menampilkan tombol "Run anyway"" />
 </div>
 
-1. Klik **Info lebih lanjut**.
-2. Klik **Tetap jalankan**.
-
-#### Jika Windows Defender menandai atau menghapus file
-
-Heuristik pembela terkadang menandai penginstal NSIS yang tidak ditandatangani dan perangkat portabel Electron sebagai mencurigakan. Jika Defender mengkarantina `Creelbox-win-x64-Setup.exe` atau `Creelbox-win-x64-Portable.exe`, pulihkan dari **Keamanan Windows → Perlindungan virus & ancaman → Riwayat perlindungan**, lalu tambahkan Creelbox yang dapat dieksekusi sebagai item yang diizinkan di **Kelola pengaturan → Tambahkan atau hapus pengecualian**. Seperti halnya SmartScreen, pemicunya adalah tanda tangan penerbit yang hilang, bukan malware yang terdeteksi.
-
-> Hanya unduh Creelbox dari halaman resmi Rilis GitHub. Jika Anda mendapatkan file dari situs web lain atau seseorang mengirimkannya kepada Anda, hapus file tersebut dan unduh salinan baru dari sumber resmi. Kode sumbernya bersifat publik, jadi Anda dapat memeriksanya atau membuat sendiri Creelbox jika Anda mau.
-
 </details>
 
 <details>
-<summary><strong><a id="macos-first-launch"></a>🍎 macOS peluncuran pertama</strong></summary>
+<summary><strong><a id="macos-first-launch"></a>macOS peluncuran pertama</strong></summary>
 
-Creelbox belum ditandatangani untuk macOS, jadi Gatekeeper dapat menampilkan dialog menakutkan *"Creelbox.app is damaged and can't be opened"* setelah Anda memasangnya dari DMG. Pesan itu berarti macOS mengarantina aplikasi yang tidak ditandatangani; bukan berarti file aplikasi benar-benar rusak. Pada macOS saat ini, perbaikan yang paling andal adalah Terminal:
-
-1. Seret `Creelbox.app` dari DMG yang terpasang ke `/Applications`.
-2. Buka Terminal dan jalankan dua perintah ini:
+The Homebrew cask handles this for you. If you downloaded the `.dmg` directly, macOS will say the app cannot be checked; open it from Finder with **Control-click → Open**, or clear the quarantine flag:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/Creelbox.app
-open /Applications/Creelbox.app
 ```
 
-Perintah pertama menghapus atribut karantina dari salinan Creelbox yang Anda instal. Yang kedua meluncurkan aplikasi. `sudo` mungkin meminta kata sandi Mac Anda; Terminal tidak akan menampilkan karakter saat Anda mengetiknya.
-
-**Apple Silicon vs Intel:** pada Mac seri M (M1 / M2 / M3 / M4), unduh `arm64` DMG. Di Mac Intel, unduh `x64` DMG. Menjalankan build yang salah masih berfungsi melalui Rosetta tetapi terasa lebih lambat.
-
-> Build macOS diproduksi melalui CI pada runner Apple Silicon dan Intel. Jika Anda mengalami masalah, silakan [buka masalah](../../../../issues) — masukan dari pengguna macOS secara aktif membentuk siklus pengujian macOS.
-
 </details>
 
 <details>
-<summary><strong><a id="why-warning"></a>⚠️ Mengapa Anda mungkin melihat peringatan</strong></summary>
+<summary><strong><a id="linux-first-launch"></a>Linux peluncuran pertama</strong></summary>
 
-Creelbox adalah sumber terbuka dan berlisensi GPLv3. Versi Windows dan macOS **tidak ditandatangani dengan kode** — ID Pengembang Apple dan sertifikat penandatanganan kode Windows EV masing-masing berharga ratusan dolar per tahun, yang dibayar langsung oleh proyek indie. Tanpa tanda tangan tersebut, Windows SmartScreen dan macOS Gatekeeper akan memperingatkan Anda pada peluncuran pertama. Peringatan tersebut berarti *OS Anda tidak mengenali penerbitnya* — bukan berarti Creelbox adalah malware.
-
-Tiga cara untuk memverifikasi sendiri Creelbox, dengan semakin ketatnya:
-
-- **Baca sumbernya.** Setiap baris ada di [GitHub](https://github.com/MFayizE/Creelbox) dan Anda dapat [membuatnya dari sumber](#tech).
-- **Periksa SHA256.** Cocokkan file Anda dengan [`SHA256SUMS`](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) yang dipublikasikan — lihat [Verifikasi download Anda](#verify) di bawah.
-- **Jalankan pemindaian pihak ketiga.** Unggah file ke [VirusTotal](https://www.virustotal.com).
-
-</details>
-
-<details>
-<summary><strong><a id="linux-first-launch"></a>🐧 Linux peluncuran pertama</strong></summary>
-
-AppImages dijalankan secara langsung — tanpa instalasi. Anda hanya perlu menandai file tersebut sebagai file yang dapat dieksekusi.
-
-**Manajer file:** klik kanan `.AppImage` → **Properti** → **Izin** → aktifkan **Izinkan mengeksekusi file sebagai program**, lalu klik dua kali.
-
-**Terminal:**
+The AppImage needs the executable bit (`chmod +x`). Flatpak and tar.gz builds run as they are. On Wayland, Creelbox uses the portal for file dialogs.
 
 ```bash
 chmod +x Creelbox-linux-x64.AppImage
 ./Creelbox-linux-x64.AppImage
 ```
 
-Jika peluncuran masih gagal, jalankan tanpa mount — tidak perlu paket FUSE:
-
-```bash
-./Creelbox-linux-x64.AppImage --appimage-extract-and-run
-```
-
-**Integrasi desktop opsional:** instal [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher) satu kali, dan AppImage apa pun yang Anda klik dua kali akan terdaftar ke menu peluncur secara otomatis — tidak diperlukan file `.desktop` manual.
-
-**Tarball biasa (tanpa FUSE, tanpa instalasi):**
-
-Build `.tar.gz` adalah aplikasi yang sama tanpa pembungkus AppImage — ekstrak di mana saja lalu jalankan. Tanpa pemasang dan tanpa paket FUSE.
-
-```bash
-tar xzf Creelbox-linux-x64.tar.gz
-./Creelbox-linux-x64/creelbox
-```
-
-**Unduhan Linux di halaman rilis hanya untuk x86_64.** Di mesin ARM64 (Raspberry Pi, Asahi Linux) Flatpak tetap terinstal tetapi gagal saat diluncurkan dengan `bwrap: execvp ldconfig: Exec format error`.
-
 </details>
 
-<details>
-<summary><strong><a id="verify"></a>🔐 Verifikasi unduhan Anda (SHA256)</strong></summary>
+## <a id="privacy"></a>Privasi
 
-Setiap rilis menerbitkan file `SHA256SUMS` bersama biner. Untuk memastikan bahwa unduhan Anda tidak rusak atau diubah saat transit, hash file Anda secara lokal dan cocokkan baris di `SHA256SUMS`. Buka halaman rilis terbaru → **Aset** → unduh `SHA256SUMS`.
+- **Nothing is sent anywhere.** No telemetry, no analytics, no crash reporting, no account. The only traffic Creelbox makes is to the sites you point it at, and to GitHub for its own updates and for yt-dlp and FFmpeg.
+- **Sign-ins stay on your machine.** When you sign in inside Explore, the session lives in a browser profile on your disk, in its own partition. Creelbox never reads it out, never copies it, and never uploads it.
+- **Downloads are local.** The files are fetched by yt-dlp and muxed by FFmpeg on your own machine. There is no server in the middle and no queue shared with anyone.
+- **Your library is yours.** The queue and the profiles are plain files under your user data folder. Delete them and Creelbox forgets.
 
-**Windows (PowerShell atau Command Prompt):**
+## <a id="questions"></a>Pertanyaan Umum
+
+<details><summary><strong>Apakah ini benar-benar gratis?</strong></summary><br/>Ya — berlisensi GPLv3, tanpa tingkat premium, tanpa fitur gating.</details>
+<details><summary><strong>Kualitas video apa yang dapat saya unduh?</strong></summary><br/>Apa pun yang disajikan YouTube: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p, plus audio saja. Streaming 60 fps dan HDR dipertahankan apa adanya, dan unduhan langkah demi langkah memungkinkan Anda memilih AV1, VP9, atau H.264 di setiap resolusi.</details>
+<details><summary><strong>Bisakah saya mengekstrak audionya saja sebagai MP3?</strong></summary><br/>Ya. Pilih *audio saja* di menu format dan pilih MP3, M4A/AAC, Opus, atau WAV.</details>
+<details><summary><strong>Bagaimana cara mengunduh video yang memerlukan akun YouTube?</strong></summary><br/>Masuklah sekali di tab Explore. Creelbox kemudian dapat mengunduh video yang bisa ditonton akun Anda: video privat Anda, video dengan batasan usia jika usia akun terverifikasi, serta daftar Tonton Nanti dan Disukai Anda. Login itu hanya dipakai saat unduhan gagal dengan cara yang bisa diperbaiki oleh sebuah akun; yang lain diunduh seperti biasa. Ini adalah pilihan **Login Explore**, tercantum pertama dan bertanda Disarankan di setelan cookie, dan Creelbox memilihnya untuk Anda saat pertama kali Anda membuka Explore. Wiki yt-dlp mencatat bahwa [otomatisasi dengan akun yang sudah masuk dapat menandai akun Google](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), jadi akun sekunder adalah pilihan yang lebih aman.</details>
+<details><summary><strong>Apakah ini akan tetap berfungsi ketika YouTube mengubah sesuatu?</strong></summary><br/>yt-dlp diperbarui secara otomatis saat peluncuran, dan Creelbox segera mengirimkan perbaikan ketika YouTube mengubah sesuatu. Saat unduhan memerlukan login, Creelbox memakai login Explore Anda jika Anda sudah masuk di sana, dan cookie dari file atau browser tersedia di setelan cookie.</details>
+<details><summary><strong>Bahasa apa saja yang tersedia di Creelbox?</strong></summary><br/>50 bahasa langsung tersedia: Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文. Creelbox otomatis mendeteksi bahasa sistem operasi Anda saat pertama kali dijalankan, dan Anda dapat beralih kapan saja dari pemilih bahasa di toolbar. JSON locale runtime berada di src/shared/i18n/locales/, dan katalog PO untuk penerjemah berada di i18n/locales/ — buka PR di GitHub untuk berkontribusi.</details>
+<details><summary><strong>Apakah saya perlu menginstal yang lain?</strong></summary><br/>Tidak. yt-dlp, ffmpeg, dan ffprobe diunduh secara otomatis pada peluncuran pertama dan disimpan dalam cache di mesin Anda. Setelah itu, tidak diperlukan pengaturan tambahan.</details>
+<details><summary><strong>Bisakah saya mengunduh daftar putar atau seluruh saluran?</strong></summary><br/>Ya — keduanya. Tempelkan URL daftar putar atau URL saluran (misalnya `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); pilih berapa banyak entri yang akan dipindai, lalu antri seluruh daftar atau pilih video tertentu. Filter rentang tanggal akan segera hadir.</details>
+
+## <a id="when-something-goes-wrong"></a>When something goes wrong
+
+Each failed row says what happened in its own words, and the panel beside it holds the log. If you need the app's own log — for an issue report, say — run it from a terminal:
 
 ```powershell
-certutil -hashfile Creelbox-win-x64-Setup.exe SHA256
+# Windows (portable) — PowerShell, from the folder holding the exe
+.\Creelbox-win-x64-Portable.exe --enable-logging --v=1
 ```
-
-**macOS (Terminal):**
 
 ```bash
-shasum -a 256 Creelbox-mac-arm64.dmg
+# macOS
+/Applications/Creelbox.app/Contents/MacOS/Creelbox --enable-logging --v=1
+
+# Linux (AppImage)
+./Creelbox-linux-x64.AppImage --enable-logging --v=1
 ```
 
-**Linux (Terminal):**
+Settings also has a **Save diagnostics** button, which writes a single file with the versions and the recent log, ready to attach.
 
-```bash
-sha256sum Creelbox-linux-x64.AppImage
-```
-
-Ingin pemindaian malware pihak ketiga? Unggah file di [VirusTotal](https://www.virustotal.com). Sejumlah tanda heuristik generik dari mesin kecil adalah hal yang normal untuk aplikasi Electron yang tidak ditandatangani; deteksi luas dari mesin-mesin besar akan menjadi perhatian nyata.
-
-</details>
-
-<details>
-<summary><strong>📦 Windows: Penginstal vs Portabel</strong></summary>
-
-|               | Pemasang NSIS | `.exe` portabel |
-| ------------- | :----------------------: | :---------------------: |
-| Diperlukan instalasi | Ya  | Tidak — jalankan dari mana saja  |
-| Pembaruan otomatis | ✅ dalam aplikasi  | ❌ unduh manual  |
-| Kecepatan permulaan | ✅ lebih cepat  | ⚠️ start dingin lebih lambat  |
-| Menambahkan ke Menu Mulai |            ✅            |           ❌            |
-| Pencopotan pemasangan yang mudah |            ✅            | ❌ hapus filenya  |
-
-**Rekomendasi:** gunakan penginstal NSIS untuk pembaruan otomatis dan peluncuran yang lebih cepat. Gunakan `.exe` portabel untuk opsi tanpa instalasi dan tanpa perubahan registry.
-
-</details>
-
----
-
-## <a id="why"></a>⚖️ Mengapa Creelbox
-
-Perbandingan berdampingan dengan alternatif yang paling umum:
-
-|            | Creelbox | Typical free yt-dlp GUI | 4K Video Downloader | JDownloader |     Online converters      | Browser extensions |
-| ---------- | :----: | :---------------------: | :-----------------: | :---------: | :------------------------: | :----------------: |
-| Browser bawaan (jelajahi, masuk, unduh) |   ✅   |           ❌            |         ⚠️          |     ❌      |             ❌             |        N/A         |
-| Video yang bisa ditonton akun Anda, tanpa mengekspor cookie |   ✅   |           ⚠️            |         ⚠️          |     ⚠️      |             ❌             |         ⚠️         |
-| Gratis, tidak ada tingkat premium |   ✅   |           ✅            |         ⚠️          |     ✅      |             ⚠️             |         ⚠️         |
-| Sumber terbuka |   ✅   |           ✅            |         ❌          |     ❌      |             ❌             |         ⚠️         |
-| Hanya pemrosesan lokal |   ✅   |           ✅            |         ✅          |     ✅      |             ❌             |         ✅         |
-| Tidak ada batasan penggunaan |   ✅   |           ✅            |         ⚠️          |     ✅      |             🚫             |         ⚠️         |
-| Aplikasi desktop lintas platform |   ✅   |           ⚠️            |         ✅          |     ✅      |            N/A             |         ❌         |
-| Subtitle + SponsorBlock |   ✅   |           ⚠️            |         ⚠️          |     ❌      |             ❌             |         ❌         |
-
-⚠️ = sebagian, atau hanya di paket berbayar. Login dalam aplikasi 4K Video Downloader untuk video privat adalah fitur berbayar; sebagian besar GUI yt-dlp gratis hanya menerima file cookie atau membaca cookie dari browser web Anda.
-
-Creelbox dibuat untuk satu hal: file lokal yang bersih, baik Anda menempelkan URL maupun menemukan videonya di Explore. Tidak ada upsell, tidak ada pengumpulan data.
-
-### <a id="why-explore"></a>🧭 Yang tidak bisa dilakukan pembungkus yt-dlp biasa: tab Explore
-
-Sebagian besar pengunduh YouTube gratis hanyalah kotak URL di atas yt-dlp. Creelbox juga memakai yt-dlp, tetapi juga punya **Explore**, browser yang terpasang di dalam aplikasi dan membuka YouTube atau situs lain mana pun. Explore menambahkan apa yang tidak bisa dilakukan kotak URL:
-
-- **Video yang bisa ditonton akun Anda, tanpa mengekspor cookie** — video privat Anda, daftar Tonton Nanti dan Disukai Anda, video dengan batasan usia pada akun yang usianya terverifikasi, dan halaman di situs lain yang memerlukan login Anda. Pembungkus biasa memerlukan ekspor cookies.txt atau membaca cookie dari browser web Anda. Di Creelbox, Anda cukup masuk sekali di Explore dan sisanya beres
-- **Tanpa menyalin tautan** — temukan video, daftar putar, atau saluran di Explore lalu unduh dengan satu klik, atau klik kanan tautan mana pun di halaman
-- **Pemblokir iklan saat Anda mau** — satu klik pada ikon perisai membuat Explore memblokir iklan dan pelacak di halamannya sendiri
-
----
-
-## <a id="privacy"></a>🔒 Privasi
-
-Unduhan diambil langsung melalui [yt-dlp](https://github.com/yt-dlp/yt-dlp) dari YouTube ke folder yang Anda pilih — tidak ada yang dirutekan melalui server pihak ketiga. Riwayat tontonan, riwayat unduhan, URL, dan konten file tetap ada di perangkat Anda.
-
-**Tanpa pelacakan.** Creelbox hanya mengirim laporan anonim yang membantu kami menghitung pengguna dan memperbaiki masalah — tidak pernah mengirim tautan, video, berkas, atau informasi akun Anda. Anda mengontrol laporan ini di Pengaturan.
-
-Jelajahi menyimpan sesi masuknya sendiri, terpisah dari peramban Anda, dan Anda selalu masuk di halaman situs itu sendiri. Unduhan memakai sesi masuk hanya untuk situs tersebut, membacanya kembali setiap kali, lalu menghapus salinannya setelah selesai. Keluar dari Jelajahi di Pengaturan akan menghapus sesi masuk yang tersimpan.
-
----
-
-## <a id="faq"></a>❓ Pertanyaan Umum
-
-<details>
-<summary><strong>Apakah ini benar-benar gratis?</strong></summary>
-
-Ya — berlisensi GPLv3, tanpa tingkat premium, tanpa fitur gating.
-
-</details>
-
-<details>
-<summary><strong>Apa bedanya Creelbox dengan GUI yt-dlp lainnya?</strong></summary>
-
-Sebagian besar GUI yt-dlp gratis adalah pembungkus yang hanya menerima tautan. Creelbox menambahkan **Explore**, browser yang terpasang di dalam aplikasi dan membuka YouTube atau situs lain mana pun: Anda menjelajah dan mengunduh tanpa menyalin tautan, dan cukup masuk sekali di sana untuk mengunduh video yang bisa ditonton akun Anda, seperti video privat Anda serta daftar Tonton Nanti dan Disukai, tanpa mengekspor cookie. Lihat [Mengapa Creelbox](#why).
-
-</details>
-
-<details>
-<summary><strong>Kualitas video apa yang dapat saya unduh?</strong></summary>
-
-Apa pun yang disajikan YouTube: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p, plus audio saja. Streaming 60 fps dan HDR dipertahankan apa adanya, dan unduhan langkah demi langkah memungkinkan Anda memilih AV1, VP9, atau H.264 di setiap resolusi.
-
-</details>
-
-<details>
-<summary><strong>Bisakah saya mengekstrak audionya saja sebagai MP3?</strong></summary>
-
-Ya. Pilih *audio saja* di menu format dan pilih MP3, M4A/AAC, Opus, atau WAV.
-
-</details>
-
-<details>
-<summary><strong>Bagaimana cara mengunduh video yang memerlukan akun YouTube?</strong></summary>
-
-Masuklah sekali di tab Explore. Creelbox kemudian dapat mengunduh video yang bisa ditonton akun Anda: video privat Anda, video dengan batasan usia jika usia akun terverifikasi, serta daftar Tonton Nanti dan Disukai Anda. Login itu hanya dipakai saat unduhan gagal dengan cara yang bisa diperbaiki oleh sebuah akun; yang lain diunduh seperti biasa. Ini adalah pilihan **Login Explore**, tercantum pertama dan bertanda Disarankan di setelan cookie, dan Creelbox memilihnya untuk Anda saat pertama kali Anda membuka Explore. Wiki yt-dlp mencatat bahwa [otomatisasi dengan akun yang sudah masuk dapat menandai akun Google](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), jadi akun sekunder adalah pilihan yang lebih aman.
-
-</details>
-
-<details>
-<summary><strong>Apakah ini akan tetap berfungsi ketika YouTube mengubah sesuatu?</strong></summary>
-
-yt-dlp diperbarui secara otomatis saat peluncuran, dan Creelbox segera mengirimkan perbaikan ketika YouTube mengubah sesuatu. Saat unduhan memerlukan login, Creelbox memakai login Explore Anda jika Anda sudah masuk di sana, dan cookie dari file atau browser tersedia di setelan cookie.
-
-</details>
-
-<details>
-<summary><strong>Bahasa apa saja yang tersedia di Creelbox?</strong></summary>
-
-50 bahasa langsung tersedia: Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文. Creelbox otomatis mendeteksi bahasa sistem operasi Anda saat pertama kali dijalankan, dan Anda dapat beralih kapan saja dari pemilih bahasa di toolbar. JSON locale runtime berada di src/shared/i18n/locales/, dan katalog PO untuk penerjemah berada di i18n/locales/ — buka PR di GitHub untuk berkontribusi.
-
-</details>
-
-<details>
-<summary><strong>Apakah saya perlu menginstal yang lain?</strong></summary>
-
-Tidak. yt-dlp, ffmpeg, dan ffprobe diunduh secara otomatis pada peluncuran pertama dan disimpan dalam cache di mesin Anda. Setelah itu, tidak diperlukan pengaturan tambahan.
-
-</details>
-
-<details>
-<summary><strong>Bisakah saya mengunduh daftar putar atau seluruh saluran?</strong></summary>
-
-Ya — keduanya. Tempelkan URL daftar putar atau URL saluran (misalnya `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); pilih berapa banyak entri yang akan dipindai, lalu antri seluruh daftar atau pilih video tertentu. Filter rentang tanggal akan segera hadir.
-
-</details>
-
-<details>
-<summary><strong>macOS mengatakan "aplikasi rusak" — apa yang harus saya lakukan?</strong></summary>
-
-Itu macOS Gatekeeper memblokir aplikasi yang tidak ditandatangani, bukan kerusakan sebenarnya. Lihat [macOS peluncuran pertama](#macos-first-launch) untuk perintah Terminal yang menghapus karantina dan meluncurkan Creelbox.
-
-</details>
-
-<details>
-<summary><strong>Apakah mengunduh video YouTube legal?</strong></summary>
-
-Itu tergantung negara Anda dan apa yang Anda unduh. Unduh hanya konten milik Anda, konten yang berlisensi untuk diunduh, atau konten yang diizinkan hukum di negara Anda untuk disalin. Anda bertanggung jawab untuk mematuhi [Ketentuan Layanan](https://www.youtube.com/t/terms) YouTube dan undang-undang hak cipta setempat. Lihat [Ketentuan penggunaan](#terms).
-
-</details>
-
----
-
-## <a id="roadmap"></a>🗺️ Peta jalan
-
-Masih direncanakan — kira-kira dalam urutan prioritas:
-
-| Fitur    | Keterangan    |
-| ---------------- | ---------------- |
-| **Daftar putar & filter saluran** | Filter rentang tanggal saat menghitung daftar putar atau saluran |
-| **Preferensi trek audio YouTube** | Tetapkan preferensi trek bahasa lisan di seluruh aplikasi, dengan penggantian per profil ketika YouTube menawarkan beberapa trek audio |
-| **Pemulihan coba lagi yang lebih kuat** | Jalur percobaan ulang baru untuk pengunduhan yang terganggu oleh koneksi internet yang tidak dapat diandalkan atau bermasalah |
-| **Laci pengelola unduhan lengkap** | Ubah laci antrean menjadi pengelola yang lebih lengkap, termasuk mengubah folder tujuan untuk item antrean |
-| **Unduhan terjadwal** | Memulai antrian pada waktu yang ditentukan (berjalan semalaman) |
-| **Paket AUR** | Instal di Arch Linux dan Omarchy dengan `yay -S creelbox-bin` |
-
-Punya ide fitur? [Buka permintaan](../../../../issues) — masukan komunitas membantu menentukan prioritas.
-
----
-
-## <a id="support"></a>💖 Dukung Creelbox
-
----
-
-## <a id="tech"></a>🛠️ Dibangun dengan
+## <a id="under-the-hood"></a>Dibangun dengan
 
 <details>
 <summary><strong>Stack</strong></summary>
@@ -605,108 +312,22 @@ bun run dist:win     # package Windows targets when run on a supported host
 
 </details>
 
----
+## <a id="contributing"></a>Contributing
 
-## <a id="troubleshooting"></a>🩺 Troubleshooting
+Issues and pull requests are welcome. `CONTRIBUTING.md` has the house rules — conventional commits, a changelog fragment per change, English-only string changes, and the checks that must pass. `AGENTS.md` describes how the codebase is meant to hang together.
 
-<details>
-<summary><strong>🖥️ App won't open / no window appears</strong></summary>
-
-The Creelbox process starts but no window shows up. Most often this is a GPU driver hang during startup. Try, in order:
-
-**1. Check the log.** It records startup, GPU info, and any crash. Path:
-
-| Platform | Path                             |
-| -------- | -------------------------------- |
-| Windows  | `%APPDATA%\creelbox\logs\main.log` |
-| macOS    | `~/Library/Logs/creelbox/main.log` |
-| Linux    | `~/.config/creelbox/logs/main.log` |
-
-**2. Launch with hardware acceleration disabled.** Open a terminal / Command Prompt and run the executable with a flag:
-
-```bash
-# Windows (Portable) — PowerShell, run from the folder containing the exe
-.\Creelbox-win-x64-Portable.exe --disable-gpu
-
-# Windows (Portable) — Command Prompt (cmd.exe), from the same folder
-Creelbox-win-x64-Portable.exe --disable-gpu
-
-# Windows (Installed) — works in both PowerShell and cmd.exe
-"%LOCALAPPDATA%\Programs\Creelbox\Creelbox.exe" --disable-gpu
-
-# macOS
-/Applications/Creelbox.app/Contents/MacOS/Creelbox --disable-gpu
-
-# Linux (AppImage)
-./Creelbox-linux-x64.AppImage --disable-gpu
-```
-
-If that works, the GPU/driver is the cause. Make the change permanent (next step).
-
-**3. Persist the flag via `argv.json`.** Create the file at:
-
-| Platform | Path                                             |
-| -------- | ------------------------------------------------ |
-| Windows  | `%APPDATA%\creelbox\argv.json`                     |
-| macOS    | `~/Library/Application Support/creelbox/argv.json` |
-| Linux    | `~/.config/creelbox/argv.json`                     |
-
-On Flatpak, both `main.log` and `argv.json` live under
-`~/.var/app/io.github.MFayizE.Creelbox/config/creelbox/`
-(for example `logs/main.log`).
-
-With contents:
-
-```json
-{ "disable-hardware-acceleration": true }
-```
-
-Creelbox reads this before opening any window, so it works even when the window never appeared.
-
-**4. Other flags worth trying** (combine if needed): `--disable-software-rasterizer`, `--disable-gpu-sandbox`, `--in-process-gpu`.
-
-**5. Stale window position.** If the window may be opening off-screen (multi-monitor change since last run), delete `<userData>\window-state.json` and relaunch.
-
-**6. Still stuck?** Open an issue with your OS version and any output from running with `--enable-logging --v=1`. If the app window does open, attach the file from **Settings → Save diagnostics file**: it holds both logs and your app details, with your user folder name removed. Otherwise attach `main.log`.
-
-</details>
-
----
-
-## <a id="terms"></a>📜 Ketentuan penggunaan
+## <a id="terms-of-use"></a>Ketentuan penggunaan
 
 Creelbox adalah alat untuk penggunaan pribadi dan privat saja. Anda bertanggung jawab penuh untuk memastikan unduhan Anda mematuhi [Ketentuan Layanan](https://www.youtube.com/t/terms) YouTube dan undang-undang hak cipta di yurisdiksi Anda. Jangan gunakan Creelbox untuk mengunduh, mereproduksi, atau mendistribusikan konten yang tidak berhak Anda gunakan. Pengembang tidak bertanggung jawab atas penyalahgunaan apa pun.
 
-## Star History
+## <a id="licence"></a>Licence
 
-<a href="https://www.star-history.com/?repos=MFayizE%2FCreelbox&type=timeline&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&legend=top-left" />
- </picture>
-</a>
+Creelbox is free software under the **GNU GPL v3 or later**: use it, study it, change it, pass it on. It began as a fork of a GPLv3 project by Antonio Orionus, whose copyright notices are kept in `LICENSE` and `THIRD_PARTY_NOTICES.txt` as that licence requires; Creelbox is not that project, carries none of its branding, and is neither endorsed nor supported by its author. Bugs here belong in [this repository](https://github.com/MFayizE/Creelbox/issues).
 
 <div align="center">
-  <sub>Lisensi GPLv3 · Dibuat dengan hati-hati oleh <a href="https://github.com/MFayizE">@MFayizE</a></sub>
+
+Lisensi GPLv3 · Dibuat dengan hati-hati oleh <a href="https://github.com/MFayizE">@MFayizE</a>
+
+<sub>Terakhir diperbarui: 2026-12-14.</sub>
+
 </div>
-
-## Changes from upstream
-
-Creelbox is GPLv3 software derived from Arroxy. Beyond the rename, this fork:
-
-- points the updater and release publishing at this repository, not Arroxy's
-- ships no analytics: the heartbeat collector is unset and analytics default to off
-- ships no diagnostics or feedback upload endpoint
-- removes the donation addresses, QR codes and Sponsor link, which were the
-  upstream maintainer's
-- uses its own icon and application id (`com.creelbox.app`) and its own
-  `creelbox://` link scheme
-- does not publish the `yt-dlp-bridge` or `ytdlp-errors` npm packages, which
-  remain upstream's
-
-FFmpeg and yt-dlp are still fetched from Arroxy's public `arroxy-runtime-binaries`
-releases. Replace those pins with your own before relying on this in production.
-
-Full history is preserved in git; every commit before the fork point is upstream's.
-

@@ -1,212 +1,126 @@
 <div align="center">
-  <img src="../../build/banners/he-b38321c4a4.jpg" alt="הדביקו קישור, או פשוט גלשו. מסך כתובת ה-URL והדפדפן המובנה של Creelbox, עם הורדה שמתבצעת." width="1200" />
+  <img src="../../build/banners/he-1aafbb7d41.jpg" alt="הדביקו קישור, או פשוט גלשו. מסך כתובת ה-URL והדפדפן המובנה של Creelbox, עם הורדה שמתבצעת." width="1200" />
 
 # Creelbox
 
-> **Creelbox is a fork of [Arroxy](https://github.com/Arroxy/Arroxy), and is not Arroxy.**
-> It is not published, endorsed or supported by Arroxy's maintainer. The Arroxy name and
-> logo belong to Antonio Orionus and are not used here. Do not report Creelbox bugs to
-> the Arroxy project.
-
 כלי הורדה חינמי בקוד פתוח ל־YouTube וליותר מ־2000 אתרים, עם דפדפן מובנה. עבור Windows, macOS ו־Linux.
 
-<p>
-  <img src="https://img.shields.io/badge/%D7%93%D7%A4%D7%93%D7%A4%D7%9F%20%D7%9E%D7%95%D7%91%D7%A0%D7%94-30363d?style=flat" alt="דפדפן מובנה" height="22" />
-  <img src="https://img.shields.io/badge/%D7%9B%D7%A0%D7%99%D7%A1%D7%94%20%D7%A2%D7%9D%20%D7%94%D7%97%D7%A9%D7%91%D7%95%D7%9F%20%D7%A9%D7%9C%D7%9B%D7%9D-30363d?style=flat" alt="כניסה עם החשבון שלכם" height="22" />
-  <img src="https://img.shields.io/badge/%D7%A2%D7%93%208K-30363d?style=flat" alt="עד 8K" height="22" />
-  <img src="https://img.shields.io/badge/60%20%D7%A4%D7%A8%D7%99%D7%99%D7%9E%D7%99%D7%9D%2F%D7%A9%D7%A0%D7%99%D7%99%D7%94-30363d?style=flat" alt="60 פריימים/שנייה" height="22" />
-  <img src="https://img.shields.io/badge/HDR-30363d?style=flat" alt="HDR" height="22" />
-  <img src="https://img.shields.io/badge/%D7%A9%D7%9E%D7%A2%20Dolby-30363d?style=flat" alt="שמע Dolby" height="22" />
-  <img src="https://img.shields.io/badge/%D7%A7%D7%98%D7%A2%20%D7%9E%D7%A1%D7%A8%D7%98%D7%95%D7%9F-30363d?style=flat" alt="קטע מסרטון" height="22" />
-  <img src="https://img.shields.io/badge/%D7%A8%D7%A9%D7%99%D7%9E%D7%95%D7%AA%20%D7%94%D7%A9%D7%9E%D7%A2%D7%94-30363d?style=flat" alt="רשימות השמעה" height="22" />
-  <img src="https://img.shields.io/badge/Shorts-30363d?style=flat" alt="Shorts" height="22" />
-  <img src="https://img.shields.io/badge/MP3-30363d?style=flat" alt="MP3" height="22" />
-  <img src="https://img.shields.io/badge/%D7%9B%D7%AA%D7%95%D7%91%D7%99%D7%95%D7%AA-30363d?style=flat" alt="כתוביות" height="22" />
-  <img src="https://img.shields.io/badge/SponsorBlock-30363d?style=flat" alt="SponsorBlock" height="22" />
-  <img src="https://img.shields.io/badge/%2B2000%20%D7%90%D7%AA%D7%A8%D7%99%D7%9D-30363d?style=flat" alt="+2000 אתרים" height="22" />
-</p>
+**No ads. No accounts. No upsell. Nothing leaves your machine but the download itself.**
 
-[**↓ התקנת Creelbox**](#install) &nbsp;·&nbsp; [**אתר**](https://creelbox.com/)
+[**↓ התקנת Creelbox**](#install) &nbsp;·&nbsp; [Build from source](#under-the-hood)
 
-[הפעלה ראשונה ב-Windows](#windows-first-launch) · [הפעלה ראשונה ב-macOS](#macos-first-launch) · [הפעלה ראשונה ב-Linux](#linux-first-launch)
-
-[![גרסה](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=blueviolet)](https://github.com/MFayizE/Creelbox/releases/latest) [![בנייה](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![רישיון](https://img.shields.io/badge/license-GPLv3-blue) ![שפות](https://img.shields.io/badge/i18n-50_languages-blue)
+[![גרסה](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![בנייה](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![רישיון](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18) ![שפות](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
 **קריאה ב:** [Afaan Oromoo](README.om.md) · [Bahasa Indonesia](README.id.md) · [Català](README.ca.md) · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Deutsch](README.de.md) · [Eesti](README.et.md) · [English](../../README.md) · [Español](README.es.md) · [Euskara](README.eu.md) · [Français](README.fr.md) · [Galego](README.gl.md) · [Hrvatski](README.hr.md) · [Italiano](README.it.md) · [Kiswahili](README.sw.md) · [Latviešu](README.lv.md) · [Lietuvių](README.lt.md) · [Magyar](README.hu.md) · [Nederlands](README.nl.md) · [Norsk bokmål](README.nb.md) · [O'zbekcha](README.uz.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Română](README.ro.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md) · [Suomi](README.fi.md) · [Svenska](README.sv.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [አማርኛ](README.am.md) · **עברית** · [العربية](README.ar.md) · [اردو](README.ur.md) · [پښتو](README.ps.md) · [فارسی](README.fa.md) · [বাংলা](README.bn.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [မြန်မာဘာသာ](README.my.md) · [ខ្មែរ](README.km.md) · [Ελληνικά](README.el.md) · [Български](README.bg.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [繁體中文](README.zh-Hant.md)
 
-<table>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Main-screenshot.webp" alt="Creelbox — Quick Download home" /></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing YouTube, with the Download button for the active profile" /></td>
-  </tr>
-</table>
-
-בלי פרסומות, מגבלות שימוש או הצעות לשדרוג בתשלום.
-
-[![Ask a question or report a bug](https://img.shields.io/badge/Ask%20a%20question%20or%20report%20a%20bug-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/issues)
-
-אם Creelbox חוסך לכם זמן, ⭐ עוזר לאחרים למצוא אותו.
-
 </div>
 
-## גלשו, התחברו, הורידו
-
-**הדביקו קישור או גלשו בתוך היישום.** השתמשו בלשונית גילוי כדי להוריד את הסרטון, רשימת ההשמעה או הערוץ שאתם צופים בהם, או לחצו לחיצה ימנית על קישור כדי להוריד אותו.
-
-התחברו לאתר פעם אחת כדי להוריד תוכן שהחשבון שלכם יכול לגשת אליו, כולל הסרטונים הפרטיים שלכם ורשימות «לצפייה בהמשך» והסרטונים שאהבתם. אין צורך לייצא קובצי Cookie. [מידע נוסף על גילוי](#why-explore).
-
-_עודכן לאחרונה: 2026-12-12._
-
-> 🌐 תרגום זה נוצר בסיוע AI. [ה-README באנגלית](../../README.md) הוא המקור המחייב. מצאתם שגיאה? [פתחו PR](../../../../pulls).
-
----
+<table>
+  <tr>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/he/Main-screenshot.webp" alt="Creelbox — the URL screen with a link ready to download" /></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/he/Explore-browsing-screenshot.webp" alt="Creelbox — Explore browsing a video page, with the download button for the active profile" /></td>
+  </tr>
+</table>
 
 ## תוכן עניינים
 
-- [✨ תכונות](#features)
-- [📥 התקנה והפעלה ראשונה](#install)
-  - [הפעלה ראשונה ב-Windows](#windows-first-launch)
-  - [הפעלה ראשונה ב-macOS](#macos-first-launch)
-  - [למה ייתכן שתראו אזהרה](#why-warning)
-  - [הפעלה ראשונה ב-Linux](#linux-first-launch)
-  - [אימות ההורדה שלכם (SHA256)](#verify)
-- [⚖️ למה Creelbox](#why)
-- [🔒 פרטיות](#privacy)
-- [❓ שאלות נפוצות](#faq)
-- [🗺️ מפת דרכים](#roadmap)
-- [💖 תמיכה ב-Creelbox](#support)
-- [🛠️ נבנה באמצעות](#tech)
-- [📜 תנאי שימוש](#terms)
+- [Three ways to start a download](#three-ways-to-start-a-download)
+- [The four screens](#the-four-screens)
+- [What it can fetch](#what-it-can-fetch)
+- [Sites](#sites)
+- [התקנה והפעלה ראשונה](#install)
+- [פרטיות](#privacy)
+- [שאלות נפוצות](#questions)
+- [When something goes wrong](#when-something-goes-wrong)
+- [נבנה באמצעות](#under-the-hood)
+- [Contributing](#contributing)
+- [תנאי שימוש](#terms-of-use) · [Licence](#licence)
 
----
+## <a id="three-ways-to-start-a-download"></a>Three ways to start a download
 
-## <a id="features"></a>✨ תכונות
+| | |
+| --- | --- |
+| **Paste a link** | Copy an address anywhere and Creelbox has it waiting when you switch to it. One click sends it to the queue with your chosen profile; one more opens the full format picker instead. |
+| **Browse to it** | Explore is a real browser inside the app, with tabs. Find the video the way you normally would, then press Download. Right-click any link to send that one instead. |
+| **Use the hotkey** | A global shortcut grabs whatever link is on the clipboard without bringing the window forward, so a download can start while you keep reading. |
 
-<table align="center" width="100%">
+## <a id="the-four-screens"></a>The four screens
+
+### URL
+
+Where a link becomes a download. Paste one and Creelbox reads what is actually there — a single video, a playlist, a channel, a live stream — and offers the choices that fit it. Several links at once are fine: each gets its own row.
+
+<div align="center"><img src="../../build/screenshots/he/Bulk-urls-mode-screenshot.webp" alt="Creelbox — several links pasted at once, each with its own row" width="820" /></div>
+
+### Explore
+
+A browser with its own tabs, each one live: leave a tab and come back to find it where you left it, still scrolled, still playing. Sign in to a site here and Creelbox can fetch what your own account can see, with no cookie file to export. A detector lists every playable stream on the page.
+
+<div align="center"><img src="../../build/screenshots/he/Explore-screenshot.webp" alt="Creelbox — Explore, suggesting a secondary account before you sign in" width="820" /></div>
+
+### Downloads
+
+Everything in flight and everything finished, as a table you can sort and search or as cards. Filter by state, by what a row saves, or by the site it came from. Tick several and act on them together. Each row carries the one action its state calls for, and the panel beside it holds the detail, the files written, and the log of what actually happened.
+
+<div align="center"><img src="../../build/screenshots/he/Downloading-in-parallel-screenshot.webp" alt="Creelbox — the Downloads screen with several transfers running" width="820" /></div>
+
+### Profiles
+
+A profile is a saved answer to "how should this be downloaded" — format, quality, subtitles, where it lands, how it is named. Pin the ones you use, switch between them from any screen, and set a different one per playlist item when a single answer will not do.
+
+<table>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing a video page, with the Download button for the active profile" width="760" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>גילוי</b><br/>גלשו ב-YouTube או בכל אתר אחר בתוך Creelbox והורידו את הדף שבו אתם נמצאים עם הפרופיל הפעיל</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Explore-screenshot.webp" alt="Creelbox — Explore first-run screen recommending a secondary account" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>המסך הראשון של גילוי</b><br/>מבט קצר על “גילוי”, ולמה חשבון משני הוא ההתחברות הבטוחה יותר</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Downloads-attention-screenshot.webp" alt="Creelbox — Downloads with a link preparing, a failed link offering Sign in in Explore, and a playlist waiting for a choice" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>“הורדות” אומר לכם מה דורש אתכם</b><br/>קישורים מתכוננים ברקע; קישור שנכשל מציע את התיקון שלו, ורשימת השמעה ארוכה ממתינה לבחירתכם</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Part-of-video-screenshot.webp" alt="Creelbox — Part of a video: a range bar with start and end times, chapter chips and an exact-cut option" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>הורדת חלק מסרטון בלבד</b><br/>בחרו התחלה וסיום, או פרק — Creelbox שומר רק את הטווח הזה</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/8K-HDR-video-screenshot.webp" alt="Creelbox — Format screen for an 8K HDR 60 fps video: AV1 and VP9 in HDR10 and SDR, H.264 up to 1080p, Dolby, AAC and Opus audio" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>8K HDR ב-60 פריימים לשנייה</b><br/>כל רזולוציה, קודק וזרם HDR שהסרטון מציע, זה לצד זה</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Profile-editor-screenshot.webp" alt="Creelbox — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>עורך הפרופילים</b><br/>כווננו פרופיל: סוג קובץ, רזולוציה, כתוביות, יעד, תבנית שם קובץ ועוד</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-screenshot.webp" alt="Creelbox — the main screen side by side in dark and light" width="760" /><br/><sub><b>כהה או בהיר, זכוכית או אחיד</b><br/>ארבעה מראות לבחירה: לוחות זכוכית מעל שמיים נעים או משטחים אחידים ושקטים, כל אחד בכהה ובבהיר</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>פרופילים לכל פריט ברשימת השמעה</b><br/>תנו לכל סרטון פרופיל משלו — ארכבו חלק ב-4K ושמרו את השאר כשמע בלבד</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Main-screenshot.webp" alt="Creelbox — Quick Download home" /><br/><sub><b>מסך הבית של הורדה מהירה</b><br/>הדביקו כתובת URL והורידו אותה מיד עם הפרופיל הפעיל</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Download-profiles-screenshot.webp" alt="Creelbox — Download profiles" /><br/><sub><b>פרופילי הורדה לשימוש חוזר</b><br/>שמרו הגדרות מוכנות של פורמט, איכות ופלט — והשתמשו בהן בכל הורדה</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Multi-lang-audio-support-screenshot.webp" alt="Creelbox — Multi-language audio" /><br/><sub><b>רצועות שמע בכמה שפות</b><br/>בחרו את שפת השמע המדויקת שהסרטון מגיע איתה</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Dolby-audio-support-screenshot.webp" alt="Creelbox — Surround / Dolby audio" /><br/><sub><b>שמע היקפי / Dolby</b><br/>רצועות 5.1 ו-Dolby מזוהות ונשמרות</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Bulk-urls-mode-screenshot.webp" alt="Creelbox — Bulk URL mode" /><br/><sub><b>מצב כתובות URL מרובות</b><br/>הדביקו רשימה, הסירו כפילויות אוטומטית, והוסיפו את כולן לתור בבת אחת</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Downloading-in-parallel-screenshot.webp" alt="Creelbox — Parallel download queue" /><br/><sub><b>תור הורדות מקבילי</b><br/>כמה הורדות בו זמנית עם התקדמות חיה</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/he/Download-profiles-screenshot.webp" alt="Creelbox — the profiles a download can use" /></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/he/Profile-editor-screenshot.webp" alt="Creelbox — editing a profile: format, quality, subtitles, destination and filename" /></td>
   </tr>
 </table>
 
-<details open>
-<summary><strong>🧭 גילוי: גלישה באינטרנט בתוך Creelbox</strong></summary>
+## <a id="what-it-can-fetch"></a>What it can fetch
 
-- **הכרטיסייה “גילוי”** — גלשו ב-YouTube או בכל אתר אחר בתוך Creelbox והורידו את מה שמצאתם בלי להעתיק קישורים. **הורדה · *הפרופיל שלכם*** מוסיף לתור את הסרטון, רשימת ההשמעה או הערוץ שאתם צופים בהם; החץ שלידו מחליף פרופילים, והשרביט פותח את ההורדה שלב אחר שלב לבחירת פורמטים, כתוביות ועוד
-- **לחיצה ימנית להורדה** — לחצו לחיצה ימנית על כל קישור לסרטון, לרשימת השמעה או לערוץ ב“גילוי” כדי להוריד אותו עם הפרופיל שלכם, לבחור פרופיל אחר מתוך **הורדה באמצעות**, לפתוח את ההורדה שלב אחר שלב או להעתיק את הקישור. אין צורך לפתוח כל סרטון קודם
-- **פריסה קומפקטית** — לחיצה אחת בסרגל הכלים של “גילוי” מעבירה אליו את הכרטיסיות של Creelbox ונותנת לדף יותר מקום
-- **שורת כתובת** — הקלידו כדי לחפש ב-YouTube, או הזינו כל כתובת אינטרנט כדי לפתוח את האתר
-- **הורדות שדורשות חשבון** — התחברו פעם אחת ב“גילוי” ו-Creelbox יוכל להוריד סרטונים שהחשבון שלכם יכול לצפות בהם: הסרטונים הפרטיים שלכם, סרטונים מוגבלי גיל אם גיל החשבון מאומת, ורשימות “לצפייה בהמשך” ו“סרטונים שאהבתם” שלכם. התחברו גם לאתרים אחרים שם, וההורדות מהם ישתמשו בהתחברות הזו כשיצטרכו. Creelbox עדיין מוריד קודם כשהוא מנותק, ומשתמש בהתחברות שלכם ב“גילוי” רק כשהורדה נכשלת באופן שחשבון יכול לתקן
-- **שימוש בחשבון משני** — המסך הראשון של “גילוי” מסביר למה: הורדה עם חשבון כרוכה בסיכון מסוים שהחשבון יוגבל. התנתקו מ“גילוי” דרך ההגדרות בכל עת כדי למחוק את ההתחברויות שלכם
-- **חוסם פרסומות** — כבוי כברירת מחדל. לחיצה אחת על המגן בסרגל הכלים של “גילוי” חוסמת פרסומות ומעקבים בדפיו, בלי להשפיע על ההורדות. YouTube עשוי להתנגד לחוסמי פרסומות בחשבונות מחוברים
+### Picture and sound
 
-</details>
+- Up to **8K (4320p)**, through 4K UHD, 1440p, 1080p, 720p and below
+- **60 fps and HDR10** kept as they are, never flattened
+- **AV1, VP9 and H.264** — pick the codec, or let a profile prefer one
+- **Surround and Dolby** audio tracks where a site offers them
+- **Several audio languages** on one video, chosen per download
+- **Audio only**, kept as-is or converted to MP3, M4A, Opus, WAV or FLAC
 
-<details>
-<summary><strong>🎞️ איכות ופורמטים</strong></summary>
+<table>
+  <tr>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/he/8K-HDR-video-screenshot.webp" alt="Creelbox — the format picker for an 8K HDR 60fps video" /></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/he/Multi-lang-audio-support-screenshot.webp" alt="Creelbox — choosing between several audio languages on one video" /></td>
+  </tr>
+</table>
 
-- עד **8K (4320p)**, 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p
-- **קצב פריימים גבוה ו-HDR** נשמרים כפי שהם — 60 פריימים לשנייה, HDR10
-- **שמע** — ייצאו שמע בלבד כ-MP3, M4A/AAC, Opus או WAV. בהורדות אינטראקטיביות אפשר לבחור את רצועות ה-surround/Dolby המקוריות של המקור (AC-3, E-AC-3, 5.1, DRC) כשהן זמינות, או להגדיר ברירת מחדל כללית של **העדפת היקפי / Dolby**
-- **פרופילים עם מטרה** — *התמונה הטובה ביותר* (AV1 · VP9) או *טלוויזיה חכמה* (MP4 · H.264), נשמרים כאוטומטי, MP4, MKV או WebM ללא קידוד מחדש. HDR הוא *אוטומטי* (רק כשהמסך שלכם יכול להציג אותו), *SDR* או *HDR*
-- **כל קודק בכל רזולוציה** — ההורדה שלב אחר שלב מציגה את AV1, VP9 ו-H.264 זה לצד זה בכל רזולוציה, כך שאפשר לבחור את הקודק שהטלוויזיה או העורך שלכם מנגנים
-- **לדעת מה הזרם באמת** — גדלים ש-YouTube שיפר באמצעות AI, שפות שמע שדובבו ב-AI, זרמים בקצב סיביות משופר, סרטוני 360° ועותקים פגומים או עם סימן מים מסומנים. פרופילים מדלגים על זרמים משופרי AI אלא אם התרתם אותם
+### Choosing what to take
 
-</details>
+- **Part of a video** — drag a range, or pick chapters, with an exact cut when you need the frame
+- **Playlists and channels** — all of it, the first N, or the ones you tick
+- **Subtitles** in any language the site has, embedded or beside the file, with automatic captions when there is nothing else
+- **SponsorBlock** segments marked as chapters or cut out
+- **Thumbnails, chapters and metadata** written into the file
 
-<details>
-<summary><strong>🛡️ פרטיות ושליטה</strong></summary>
+<div align="center"><img src="../../build/screenshots/he/Part-of-video-screenshot.webp" alt="Creelbox — taking part of a video, with a range bar and chapter chips" width="640" /></div>
 
-- עיבוד מקומי ב-100% — ההורדות עוברות ישירות מ-YouTube לדיסק שלכם
-- **קוד פתוח** — כל שורה ניתנת לביקורת, ברישיון GPLv3
-- הקבצים נשמרים ישירות בתיקייה שבחרתם
+### Where it goes
 
-</details>
+- A folder per profile, or one for everything
+- Filenames from a template — title, uploader, date, resolution, index
+- Playlists kept as folders, with an `.m3u` beside them
+- Several downloads at once, with a speed cap if you want one
 
-<details>
-<summary><strong>⚡ זרימת עבודה</strong></summary>
+<div align="center"><img src="../../build/screenshots/he/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — giving individual playlist items their own profile" width="820" /></div>
 
-- **מקש קיצור גלובלי להורדה** — העתיקו קישור בכל יישום והקישו `Ctrl+Shift+D` (`Cmd+Shift+D` ב-macOS); Creelbox מוסיף אותו לתור עם הפרופיל הפעיל בלי לפתוח את החלון, והודעה מאשרת זאת. מופעל כברירת מחדל, וניתן לשינוי
-- **מצבי התחלה גמישים** — בחרו הורדה בודדת מודרכת, בורר רשימות השמעה/ערוצים, הדבקת כתובות URL מרובות, הורדה מהירה עם ברירות מחדל שמורות, או גלישה והורדה מ“גילוי”
-- **תור הורדות מרכזי** — כל משימה, בין בודדת, רשימת השמעה, מרובה או מהירה, מגיעה למקום אחד עם התקדמות, השהיה, חידוש, ביטול, ניסיון חוזר ושליטה בעדיפות
-- **מעקב אחר הלוח** — העתיקו קישור לסרטון והוא ימלא את שדה ה-URL כשתחזרו ל-Creelbox, עם **ביטול** אם לא התכוונתם. כש-Creelbox עסוק, הקישור ממתין עד שתחזרו לכרטיסיית ה-URL (אפשר לכבות בהגדרות)
-- **ניקוי כתובות URL אוטומטי** — מסיר פרמטרי מעקב (`si`, `pp`, `utm_*`, `fbclid`, `gclid`) ופותח קישורי `youtube.com/redirect`
-- **מצב מגש** — סגירת החלון משאירה את ההורדות פועלות ברקע
-- **50 שפות** — זיהוי אוטומטי של שפת המערכת, עם אפשרות להחלפה בכל עת
-- **סנכרון רשימות השמעה** — סריקה חוזרת של רשימת השמעה מול תיקייה מקומית כדי לדלג על סרטונים שכבר הורדו; יוצר קובץ רשימת השמעה `.m3u` שמתעדכן עם הורדת כל סרטון
-- **בקרות מהירות וקצב** — הגבלת רוחב הפס של ההורדה, קביעת מספר החלקים של סרטון שמורדים בו זמנית, והוספת השהיות בין בקשות עם הגדרות מוכנות (*כבוי · מאוזן · זהיר · מותאם אישית*)
-- **תבניות שם קובץ** — תנו להורדות שם בדרך שלכם עם `{title}`, `{uploader}`, `{id}`, `{date}`, `{year}`, `{resolution}`, `{site}`, `{categories}`, `{artist}`, `{album}`, `{track}` ו-`{playlist_index}`, באופן כללי או לכל פרופיל הורדה
-- **הורדות בו זמנית וניסיון חוזר אוטומטי** — בחרו כמה הורדות מהתור רצות באותו זמן, ותנו ל-Creelbox לנסות שוב הורדה שנתקלה בבעיית רשת או שרת, תוך המתנה ארוכה יותר לפני כל ניסיון
-- **פרופילים לכל פריט ברשימת השמעה** — הקצו לכל סרטון ברשימת השמעה פרופיל הורדה משלו במקום הגדרה אחת לכל הרשימה, כך שבמעבר אחד אפשר לארכב חלק באיכות מלאה ולשמור את השאר כשמע בלבד
-- **הורדה מהירה פועלת ברקע** — הקישור מופיע ב“הורדות” מיד ומתכונן שם, הודעה עם **הצגה** מאשרת זאת, ושדה ה-URL מתנקה לקישור הבא. התחילו כמה שתרצו בזמן שהקודמות מתכוננות
-- **“הורדות” אומר לכם מה דורש אתכם** — אם Creelbox לא מצליח לקרוא קישור, השורה שלו מסבירה למה ומציעה את התיקון: ניסיון חוזר, הפעלת קובצי Cookie או התחברות ב“גילוי”. כשקובצי Cookie כבויים, **התחברות ב“גילוי”** מנסה שוב עבורכם ברגע שאתם מחוברים. רשימת השמעה ארוכה ממגבלת הטעינה שלכם ממתינה בשורה שלה עד שתבחרו את כולה, את הראשונים או סקירה. הכרטיסייה “הורדות” סופרת את השורות שממתינות לכם
-- **הורדת חלק מסרטון בלבד** — בחרו התחלה וסיום, או פרק, במסך הפורמט ו-Creelbox ישמור רק את הטווח הזה, עם הטווח בשם הקובץ אחרי מזהה הסרטון. החיתוכים נוחתים על פריים המפתח הקרוב ביותר; הפעילו חיתוך מדויק כדי לקודד מחדש במקום זאת
-- **הסרת הורדות שהסתיימו** — אופציונלי: הורדה שהסתיימה יוצאת מהרשימה 5 שניות לאחר מכן. הקבצים שלה נשארים בדיסק, והורדות שנכשלו נשארות ברשימה
-- **גודל וחסר ב“הורדות”** — עמודת **גודל** שניתנת למיון מראה כמה מקום תופסת כל הורדה, ו-**חסר** מסמן קבצים שהועברו או נמחקו מחוץ ל-Creelbox
-- **Aurora או Minimal, כהה או בהיר** — לוחות זכוכית מעל שמיים נעים, או משטחים אחידים ושקטים; מחליפים מהכותרת התחתונה. מחשבים ללא האצת גרפיקה מקבלים Minimal אוטומטית
-- **שורת התפריטים של ה-Mac** — ב-macOS אפשר לפתוח את ההגדרות (`Cmd+,`), לקבוע את מגבלת מהירות ההורדה, להחליף סגנון וערכת נושא, ולפתוח יומנים או לשמור קובץ אבחון משורת התפריטים
-- **שינוי פרופיל מכל הורדה** — כווננו הורדה, ואז עדכנו את הפרופיל שממנו התחילה (עם תצוגה מקדימה של מה שמשתנה) או שמרו את ההגדרות כפרופיל חדש. החלפת פרופיל שואלת אם לשמור את העריכות שלכם
+## <a id="sites"></a>Sites
 
-</details>
+YouTube is the one Creelbox knows best, and the one its sign-in flow is built around. Everything yt-dlp supports works too — over two thousand sites, from Vimeo and SoundCloud to Twitch and Bandcamp. Paste a link and Creelbox will tell you what it found.
 
-<details>
-<summary><strong>📝 כתוביות ועיבוד לאחר הורדה</strong></summary>
-
-- **כתוביות** ב-SRT, VTT או ASS — ידניות או שנוצרו אוטומטית, בכל שפה זמינה
-- שמירה ליד הסרטון, שילוב בתוך `.mkv`, או ארגון בתיקיית משנה `Subtitles/`
-- **אצוות של כתוביות בלבד** — הדביקו רשימת כתובות URL או פתחו רשימת השמעה, בחרו כתוביות, וקבלו רק את קובצי הכתוביות של כל סרטון
-- **SponsorBlock** — דילוג על חסויות, פתיחים, סיומים וקידום עצמי, או סימונם כפרקים
-- **מטא-נתונים משולבים** — כותרת, תאריך העלאה, ערוץ, תיאור, תמונה ממוזערת וסימוני פרקים נכתבים לתוך הקובץ
-
-</details>
-
-<details>
-<summary><strong>🌐 YouTube + 2000 אתרים</strong></summary>
-
-- **YouTube במלואו** — סרטונים, Shorts, ערוצים, רשימות השמעה, YouTube Music ופודקאסטים מטופלים כמקורות מהשורה הראשונה
-- **2000+ אתרים נוספים** דרך yt-dlp — Twitch, TikTok, Dailymotion, VK, SoundCloud, Bandcamp, archive.org, Streamable ועוד רבים
-- **שמע בלבד וכתוביות** פועלים בכל אתר נתמך, לא רק ב-YouTube
-- אם אתר משתנה, yt-dlp מפרסם תיקונים מדי שבוע ו-Creelbox מעדכן את הקובץ הבינארי אוטומטית בהפעלה
-
-</details>
-
----
-
-## <a id="install"></a>📥 התקנה והפעלה ראשונה
+## <a id="install"></a>התקנה והפעלה ראשונה
 
 **דרישות:** Windows 10/11 · macOS 13+ (Intel או Apple Silicon) · Linux (AppImage, Flatpak או tar.gz).
 
-**Windows** — download the installer or the portable build from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
+**Windows** — the installer or the portable build, from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
 
 **macOS**
 
@@ -216,15 +130,11 @@ brew install --cask MFayizE/creelbox/creelbox
 
 **Linux**
 
-AppImage:
-
 ```bash
+# AppImage
 curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
-```
 
-Flatpak:
-
-```bash
+# Flatpak
 curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
@@ -240,7 +150,7 @@ curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/insta
 [**כל קובצי הגרסה ←**](https://github.com/MFayizE/Creelbox/releases/latest)
 
 <details>
-<summary><strong><a id="windows-first-launch"></a>🪟 הפעלה ראשונה ב-Windows</strong></summary>
+<summary><strong><a id="windows-first-launch"></a>הפעלה ראשונה ב-Windows</strong></summary>
 
 בהפעלה הראשונה ייתכן שתראו **“Windows protected your PC”** או **“Unknown publisher”** (ב-Windows בעברית: “Windows הגן על המחשב שלך” או “מפרסם לא ידוע”). הדבר חל גם על `Creelbox-win-x64-Setup.exe` וגם על `Creelbox-win-x64-Portable.exe`. Creelbox חינמי ובקוד פתוח, ובניות Windows אינן חתומות בתעודת חתימה בתשלום, ולכן SmartScreen מסמן אותן. זה **לא** אומר אוטומטית ש-Creelbox אינו בטוח. כדי להמשיך:
 
@@ -249,272 +159,69 @@ curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/insta
   <img src="../../build/win-smartscreen-run-anyway.png" width="46%" alt="תיבת הדו-שיח של SmartScreen לאחר הרחבת More info, עם הכפתור “Run anyway”" />
 </div>
 
-1. לחצו על **מידע נוסף** (More info).
-2. לחצו על **הפעל בכל זאת** (Run anyway).
-
-#### אם Windows Defender מסמן או מסיר את הקובץ
-
-היוריסטיקות של Defender מסמנות לעיתים מתקיני NSIS לא חתומים וקובצי Electron ניידים כחשודים. אם Defender שם בהסגר את `Creelbox-win-x64-Setup.exe` או את `Creelbox-win-x64-Portable.exe`, שחזרו אותו דרך **אבטחת Windows ← הגנה מפני וירוסים ואיומים ← היסטוריית הגנה**, ואז הוסיפו את קובץ ההפעלה של Creelbox כפריט מותר תחת **ניהול הגדרות ← הוספה או הסרה של החרגות**. בדומה ל-SmartScreen, הגורם הוא חתימת המפרסם החסרה, לא נוזקה שזוהתה.
-
-> הורידו את Creelbox רק מעמוד GitHub Releases הרשמי. אם קיבלתם את הקובץ מאתר אחר או שמישהו שלח לכם אותו, מחקו אותו והורידו עותק חדש מהמקור הרשמי. קוד המקור פומבי, כך שאפשר לבדוק אותו או לבנות את Creelbox בעצמכם אם תעדיפו.
-
 </details>
 
 <details>
-<summary><strong><a id="macos-first-launch"></a>🍎 הפעלה ראשונה ב-macOS</strong></summary>
+<summary><strong><a id="macos-first-launch"></a>הפעלה ראשונה ב-macOS</strong></summary>
 
-גרסאות macOS של Creelbox חתומות ad-hoc אך לא אושרו (notarized) על ידי Apple, ולכן Gatekeeper חוסם את ההפעלה הראשונה עם ההודעה *“Creelbox.app” Not Opened — Apple could not verify “Creelbox.app” is free of malware*. פירוש הדבר ש-macOS אינו יכול לבדוק את היישום מול Apple, לא שיש משהו שגוי בקבצים. התקנה באמצעות Homebrew מדלגת על תיבת הדו-שיח הזו לחלוטין. אם השתמשתם ב-DMG, פקודת Terminal אחת מנקה אותה:
-
-1. גררו את `Creelbox.app` מתוך ה-DMG המחובר אל `/Applications`.
-2. פתחו את Terminal והריצו את שתי הפקודות האלה:
+The Homebrew cask handles this for you. If you downloaded the `.dmg` directly, macOS will say the app cannot be checked; open it from Finder with **Control-click → Open**, or clear the quarantine flag:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/Creelbox.app
-open /Applications/Creelbox.app
 ```
 
-הפקודה הראשונה מסירה את מאפיין ההסגר ש-macOS צירף כשהקובץ הורד; השנייה מפעילה את היישום. בדרך כלל אין צורך ב-`sudo`, כי העותק ב-`/Applications` שייך לכם — הוסיפו אותו רק אם קיבלתם שגיאת הרשאות.
-
-**Apple Silicon לעומת Intel:** ב-Mac מסדרת M (M1 / M2 / M3 / M4) הורידו את ה-DMG של `arm64`. ב-Mac עם Intel הורידו את ה-DMG של `x64`. הרצת הגרסה הלא נכונה עדיין עובדת דרך Rosetta, אך איטית יותר באופן ניכר.
-
-> גרסאות macOS נבנות ב-CI על מכונות Apple Silicon ו-Intel. אם נתקלתם בבעיות, אנא [פתחו issue](../../../../issues) — משוב ממשתמשי macOS מעצב באופן פעיל את מחזור הבדיקות ל-macOS.
-
 </details>
 
 <details>
-<summary><strong><a id="why-warning"></a>⚠️ למה ייתכן שתראו אזהרה</strong></summary>
+<summary><strong><a id="linux-first-launch"></a>הפעלה ראשונה ב-Linux</strong></summary>
 
-Creelbox הוא בקוד פתוח וברישיון GPLv3. גרסאות Windows ו-macOS **אינן חתומות בקוד** — תעודות Apple Developer ID ותעודות חתימת קוד EV של Windows עולות כל אחת מאות דולרים בשנה, ופרויקט עצמאי משלם אותן מכיסו. בלי החתימות האלה, Windows SmartScreen ו-Gatekeeper של macOS יזהירו אתכם בהפעלה הראשונה. האזהרות אומרות ש*מערכת ההפעלה שלכם לא מזהה את המפרסם* — הן לא אומרות ש-Creelbox הוא נוזקה.
-
-שלוש דרכים לאמת את Creelbox בעצמכם, בסדר עולה של קפדנות:
-
-- **קראו את קוד המקור.** כל שורה זמינה ב-[GitHub](https://github.com/MFayizE/Creelbox) ואפשר [לבנות אותו מקוד המקור](#tech).
-- **בדקו את ה-SHA256.** השוו את הקובץ שלכם מול [`SHA256SUMS`](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) שפורסם — ראו [אימות ההורדה שלכם](#verify) להלן.
-- **הריצו סריקה של צד שלישי.** העלו את הקובץ ל-[VirusTotal](https://www.virustotal.com).
-
-</details>
-
-<details>
-<summary><strong><a id="linux-first-launch"></a>🐧 הפעלה ראשונה ב-Linux</strong></summary>
-
-קובצי AppImage רצים ישירות — ללא התקנה. צריך רק לסמן את הקובץ כניתן להרצה.
-
-**מנהל הקבצים:** לחצו לחיצה ימנית על קובץ ה-`.AppImage` ← **מאפיינים** ← **הרשאות** ← סמנו **התר הרצת קובץ כתוכנית**, ואז לחצו עליו לחיצה כפולה.
-
-**Terminal:**
+The AppImage needs the executable bit (`chmod +x`). Flatpak and tar.gz builds run as they are. On Wayland, Creelbox uses the portal for file dialogs.
 
 ```bash
 chmod +x Creelbox-linux-x64.AppImage
 ./Creelbox-linux-x64.AppImage
 ```
 
-אם ההפעלה עדיין נכשלת, הריצו אותו בלי חיבור (mount) — אין צורך בחבילת FUSE:
-
-```bash
-./Creelbox-linux-x64.AppImage --appimage-extract-and-run
-```
-
-**שילוב אופציונלי בשולחן העבודה:** התקינו את [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher) פעם אחת, וכל AppImage שתלחצו עליו לחיצה כפולה יירשם אוטומטית בתפריט היישומים שלכם — בלי קובץ `.desktop` ידני.
-
-**ארכיון tarball פשוט (ללא FUSE, ללא התקנה):**
-
-גרסת ה-`.tar.gz` היא אותו יישום בלי מעטפת ה-AppImage — חלצו אותה לכל מקום והריצו. אין צורך במתקין או בחבילת FUSE.
-
-```bash
-tar xzf Creelbox-linux-x64.tar.gz
-./Creelbox-linux-x64/creelbox
-```
-
-**הורדות Linux בעמוד הגרסה הן ל-x86_64 בלבד.** במכונות ARM64 (Raspberry Pi, Asahi Linux) ה-Flatpak עדיין מותקן, ואז נכשל בהפעלה עם `bwrap: execvp ldconfig: Exec format error`.
-
 </details>
 
-<details>
-<summary><strong><a id="verify"></a>🔐 אימות ההורדה שלכם (SHA256)</strong></summary>
+## <a id="privacy"></a>פרטיות
 
-כל גרסה מפרסמת קובץ `SHA256SUMS` לצד הקבצים הבינאריים. כדי לוודא שההורדה שלכם לא נפגמה ולא שונתה בדרך, חשבו את ה-hash של הקובץ מקומית והשוו אותו לשורה ב-`SHA256SUMS`. פתחו את עמוד הגרסה האחרונה ← **Assets** ← הורידו את `SHA256SUMS`.
+- **Nothing is sent anywhere.** No telemetry, no analytics, no crash reporting, no account. The only traffic Creelbox makes is to the sites you point it at, and to GitHub for its own updates and for yt-dlp and FFmpeg.
+- **Sign-ins stay on your machine.** When you sign in inside Explore, the session lives in a browser profile on your disk, in its own partition. Creelbox never reads it out, never copies it, and never uploads it.
+- **Downloads are local.** The files are fetched by yt-dlp and muxed by FFmpeg on your own machine. There is no server in the middle and no queue shared with anyone.
+- **Your library is yours.** The queue and the profiles are plain files under your user data folder. Delete them and Creelbox forgets.
 
-**Windows (PowerShell או שורת הפקודה):**
+## <a id="questions"></a>שאלות נפוצות
+
+<details><summary><strong>האם זה באמת חינמי?</strong></summary><br/>כן — ברישיון GPLv3, ללא מסלול פרימיום, וללא נעילת תכונות.</details>
+<details><summary><strong>באילו איכויות וידאו אפשר להוריד?</strong></summary><br/>כל מה ש-YouTube מגיש: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p, וכן שמע בלבד. זרמי 60 פריימים לשנייה ו-HDR נשמרים כפי שהם, וההורדה שלב אחר שלב מאפשרת לבחור AV1, VP9 או H.264 בכל רזולוציה.</details>
+<details><summary><strong>האם אפשר לחלץ רק את השמע כ-MP3?</strong></summary><br/>כן. בחרו *שמע בלבד* בתפריט הפורמט ובחרו MP3, M4A/AAC, Opus או WAV.</details>
+<details><summary><strong>איך מורידים סרטונים שדורשים חשבון YouTube?</strong></summary><br/>התחברו פעם אחת בכרטיסיית “גילוי”. Creelbox יוכל אז להוריד סרטונים שהחשבון שלכם יכול לצפות בהם: הסרטונים הפרטיים שלכם, סרטונים מוגבלי גיל אם גיל החשבון מאומת, ורשימות “לצפייה בהמשך” ו“סרטונים שאהבתם” שלכם. הוא משתמש בהתחברות רק כשהורדה נכשלת באופן שחשבון יכול לתקן; כל השאר מורד כמו קודם. זו האפשרות **התחברות ב“גילוי”**, שמופיעה ראשונה ומסומנת כמומלצת בהגדרות ה-Cookie, ו-Creelbox בוחר אותה עבורכם בפעם הראשונה שאתם פותחים את “גילוי”. הוויקי של yt-dlp מציין ש[אוטומציה עם התחברות עלולה לסמן חשבון Google](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), ולכן חשבון משני הוא הבחירה הבטוחה יותר.</details>
+<details><summary><strong>האם זה ימשיך לעבוד כש-YouTube משנה משהו?</strong></summary><br/>yt-dlp מתעדכן אוטומטית בהפעלה, ו-Creelbox מפרסם תיקונים במהירות כש-YouTube משנה משהו. כשהורדה דורשת התחברות, Creelbox משתמש בהתחברות שלכם ב“גילוי” אם התחברתם שם, וקובצי Cookie מקובץ או מהדפדפן שלכם זמינים בהגדרות ה-Cookie.</details>
+<details><summary><strong>באילו שפות Creelbox זמין?</strong></summary><br/>50 שפות, מהקופסה: Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文. Creelbox מזהה אוטומטית את שפת מערכת ההפעלה שלכם בהפעלה הראשונה, ואפשר להחליף בכל עת מבורר השפות בסרגל הכלים. קובצי ה-JSON של השפות בזמן ריצה נמצאים ב-src/shared/i18n/locales/, וקטלוגי ה-PO למתרגמים נמצאים ב-i18n/locales/ — פתחו PR ב-GitHub כדי לתרום.</details>
+<details><summary><strong>האם צריך להתקין משהו נוסף?</strong></summary><br/>לא. yt-dlp, ffmpeg ו-ffprobe מורדים אוטומטית בהפעלה הראשונה ונשמרים במחשב שלכם. אחרי זה אין צורך בהגדרה נוספת.</details>
+<details><summary><strong>האם אפשר להוריד רשימות השמעה או ערוצים שלמים?</strong></summary><br/>כן — את שניהם. הדביקו כתובת URL של רשימת השמעה או של ערוץ (למשל `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); בחרו כמה פריטים לסרוק, ואז הוסיפו לתור את כל הרשימה או בחרו סרטונים מסוימים. מסנני טווח תאריכים יגיעו בקרוב.</details>
+
+## <a id="when-something-goes-wrong"></a>When something goes wrong
+
+Each failed row says what happened in its own words, and the panel beside it holds the log. If you need the app's own log — for an issue report, say — run it from a terminal:
 
 ```powershell
-certutil -hashfile Creelbox-win-x64-Setup.exe SHA256
+# Windows (portable) — PowerShell, from the folder holding the exe
+.\Creelbox-win-x64-Portable.exe --enable-logging --v=1
 ```
-
-**macOS (Terminal):**
 
 ```bash
-shasum -a 256 Creelbox-mac-arm64.dmg
+# macOS
+/Applications/Creelbox.app/Contents/MacOS/Creelbox --enable-logging --v=1
+
+# Linux (AppImage)
+./Creelbox-linux-x64.AppImage --enable-logging --v=1
 ```
 
-**Linux (Terminal):**
+Settings also has a **Save diagnostics** button, which writes a single file with the versions and the recent log, ready to attach.
 
-```bash
-sha256sum Creelbox-linux-x64.AppImage
-```
-
-רוצים סריקת נוזקות של צד שלישי? העלו את הקובץ ל-[VirusTotal](https://www.virustotal.com). קומץ סימונים מבוססי היוריסטיקה כללית ממנועים משניים הם דבר רגיל ביישומי Electron לא חתומים; זיהויים נרחבים ממנועים מרכזיים יהיו סיבה אמיתית לדאגה.
-
-</details>
-
-<details>
-<summary><strong>📦 Windows: מתקין לעומת נייד</strong></summary>
-
-|               | מתקין NSIS | `.exe` נייד |
-| ------------- | :----------------------: | :---------------------: |
-| נדרשת התקנה | כן  | לא — אפשר להריץ מכל מקום  |
-| עדכונים אוטומטיים | ✅ בתוך היישום  | ❌ הורדה ידנית  |
-| מהירות הפעלה | ✅ מהירה יותר  | ⚠️ הפעלה קרה איטית יותר  |
-| מתווסף לתפריט התחל |            ✅            |           ❌            |
-| הסרה קלה |            ✅            | ❌ מחיקת הקובץ  |
-
-**המלצה:** השתמשו במתקין NSIS לעדכונים אוטומטיים והפעלה מהירה יותר. השתמשו ב-`.exe` הנייד לאפשרות ללא התקנה וללא שינויים ברישום (registry).
-
-</details>
-
----
-
-## <a id="why"></a>⚖️ למה Creelbox
-
-השוואה צד לצד עם החלופות הנפוצות ביותר:
-
-|            | Creelbox | Typical free yt-dlp GUI | 4K Video Downloader | JDownloader |     Online converters      | Browser extensions |
-| ---------- | :----: | :---------------------: | :-----------------: | :---------: | :------------------------: | :----------------: |
-| דפדפן מובנה (גלישה, התחברות, הורדה) |   ✅   |           ❌            |         ⚠️          |     ❌      |             ❌             |        N/A         |
-| סרטונים שהחשבון שלכם יכול לצפות בהם, בלי לייצא קובצי Cookie |   ✅   |           ⚠️            |         ⚠️          |     ⚠️      |             ❌             |         ⚠️         |
-| חינמי, ללא מסלול פרימיום |   ✅   |           ✅            |         ⚠️          |     ✅      |             ⚠️             |         ⚠️         |
-| קוד פתוח |   ✅   |           ✅            |         ❌          |     ❌      |             ❌             |         ⚠️         |
-| עיבוד מקומי בלבד |   ✅   |           ✅            |         ✅          |     ✅      |             ❌             |         ✅         |
-| ללא מגבלות שימוש |   ✅   |           ✅            |         ⚠️          |     ✅      |             🚫             |         ⚠️         |
-| יישום שולחן עבודה חוצה פלטפורמות |   ✅   |           ⚠️            |         ✅          |     ✅      |            N/A             |         ❌         |
-| כתוביות + SponsorBlock |   ✅   |           ⚠️            |         ⚠️          |     ❌      |             ❌             |         ❌         |
-
-⚠️ = חלקית, או רק במסלול בתשלום. ההתחברות בתוך היישום של 4K Video Downloader לסרטונים פרטיים היא תכונה בתשלום; רוב ממשקי ה-yt-dlp החינמיים מקבלים רק קובץ Cookie או קוראים את קובצי ה-Cookie של דפדפן האינטרנט שלכם.
-
-Creelbox נבנה למטרה אחת: קובץ מקומי נקי, בין שהדבקתם כתובת URL ובין שמצאתם את הסרטון ב“גילוי”. ללא הצעות שדרוג, ללא איסוף נתונים.
-
-### <a id="why-explore"></a>🧭 מה שעטיפה פשוטה של yt-dlp לא יכולה: הכרטיסייה “גילוי”
-
-רוב מורידי YouTube החינמיים הם תיבת URL מעל yt-dlp. גם Creelbox משתמש ב-yt-dlp, אבל יש בו גם **גילוי** — דפדפן מובנה ביישום שפותח את YouTube או כל אתר אחר. “גילוי” מוסיף מה שתיבת URL לא יכולה:
-
-- **סרטונים שהחשבון שלכם יכול לצפות בהם, בלי לייצא קובצי Cookie** — הסרטונים הפרטיים שלכם, רשימות “לצפייה בהמשך” ו“סרטונים שאהבתם” שלכם, סרטונים מוגבלי גיל בחשבון שאומת גילו, ודפים באתרים אחרים שדורשים את ההתחברות שלכם. עטיפה פשוטה דורשת ייצוא של cookies.txt או קוראת את קובצי ה-Cookie של דפדפן האינטרנט שלכם. ב-Creelbox מתחברים פעם אחת ב“גילוי” והוא עושה את השאר
-- **בלי להעתיק קישורים** — מצאו סרטון, רשימת השמעה או ערוץ ב“גילוי” והורידו אותם בלחיצה אחת, או לחצו לחיצה ימנית על כל קישור בדף
-- **חוסם פרסומות כשאתם רוצים** — לחיצה אחת על המגן חוסמת פרסומות ומעקבים בדפים של “גילוי”
-
----
-
-## <a id="privacy"></a>🔒 פרטיות
-
-ההורדות מתבצעות ישירות באמצעות [yt-dlp](https://github.com/yt-dlp/yt-dlp) מ-YouTube אל התיקייה שבחרתם — דבר אינו מנותב דרך שרת של צד שלישי. היסטוריית הצפייה, היסטוריית ההורדות, כתובות ה-URL ותוכן הקבצים נשארים במכשיר שלכם.
-
-**ללא מעקב.** Creelbox שולח רק דוחות אנונימיים שעוזרים לנו לספור משתמשים ולתקן בעיות — לעולם לא את הקישורים, הסרטונים, הקבצים או החשבונות שלכם. השליטה בהם נמצאת בהגדרות.
-
-גילוי שומר פרטי כניסה משלו, בנפרד מהדפדפן שלכם, והכניסה מתבצעת תמיד בעמוד של האתר עצמו. הורדה משתמשת בפרטי כניסה רק עבור אותו אתר, קוראת אותם מחדש ומוחקת את העותק שלה לאחר מכן. יציאה מגילוי דרך ההגדרות מוחקת את פרטי הכניסה השמורים.
-
----
-
-## <a id="faq"></a>❓ שאלות נפוצות
-
-<details>
-<summary><strong>האם זה באמת חינמי?</strong></summary>
-
-כן — ברישיון GPLv3, ללא מסלול פרימיום, וללא נעילת תכונות.
-
-</details>
-
-<details>
-<summary><strong>במה Creelbox שונה ממשקי yt-dlp אחרים?</strong></summary>
-
-רוב ממשקי ה-yt-dlp החינמיים הם עטיפות שמקבלות רק קישור. Creelbox מוסיף את **גילוי**, דפדפן מובנה ביישום שפותח את YouTube או כל אתר אחר: גולשים ומורידים בלי להעתיק קישורים, ומתחברים שם פעם אחת כדי להוריד סרטונים שהחשבון שלכם יכול לצפות בהם, כמו הסרטונים הפרטיים שלכם ורשימות “לצפייה בהמשך” ו“סרטונים שאהבתם”, בלי ייצוא קובצי Cookie. ראו [למה Creelbox](#why).
-
-</details>
-
-<details>
-<summary><strong>באילו איכויות וידאו אפשר להוריד?</strong></summary>
-
-כל מה ש-YouTube מגיש: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p, וכן שמע בלבד. זרמי 60 פריימים לשנייה ו-HDR נשמרים כפי שהם, וההורדה שלב אחר שלב מאפשרת לבחור AV1, VP9 או H.264 בכל רזולוציה.
-
-</details>
-
-<details>
-<summary><strong>האם אפשר לחלץ רק את השמע כ-MP3?</strong></summary>
-
-כן. בחרו *שמע בלבד* בתפריט הפורמט ובחרו MP3, M4A/AAC, Opus או WAV.
-
-</details>
-
-<details>
-<summary><strong>איך מורידים סרטונים שדורשים חשבון YouTube?</strong></summary>
-
-התחברו פעם אחת בכרטיסיית “גילוי”. Creelbox יוכל אז להוריד סרטונים שהחשבון שלכם יכול לצפות בהם: הסרטונים הפרטיים שלכם, סרטונים מוגבלי גיל אם גיל החשבון מאומת, ורשימות “לצפייה בהמשך” ו“סרטונים שאהבתם” שלכם. הוא משתמש בהתחברות רק כשהורדה נכשלת באופן שחשבון יכול לתקן; כל השאר מורד כמו קודם. זו האפשרות **התחברות ב“גילוי”**, שמופיעה ראשונה ומסומנת כמומלצת בהגדרות ה-Cookie, ו-Creelbox בוחר אותה עבורכם בפעם הראשונה שאתם פותחים את “גילוי”. הוויקי של yt-dlp מציין ש[אוטומציה עם התחברות עלולה לסמן חשבון Google](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), ולכן חשבון משני הוא הבחירה הבטוחה יותר.
-
-</details>
-
-<details>
-<summary><strong>האם זה ימשיך לעבוד כש-YouTube משנה משהו?</strong></summary>
-
-yt-dlp מתעדכן אוטומטית בהפעלה, ו-Creelbox מפרסם תיקונים במהירות כש-YouTube משנה משהו. כשהורדה דורשת התחברות, Creelbox משתמש בהתחברות שלכם ב“גילוי” אם התחברתם שם, וקובצי Cookie מקובץ או מהדפדפן שלכם זמינים בהגדרות ה-Cookie.
-
-</details>
-
-<details>
-<summary><strong>באילו שפות Creelbox זמין?</strong></summary>
-
-50 שפות, מהקופסה: Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文. Creelbox מזהה אוטומטית את שפת מערכת ההפעלה שלכם בהפעלה הראשונה, ואפשר להחליף בכל עת מבורר השפות בסרגל הכלים. קובצי ה-JSON של השפות בזמן ריצה נמצאים ב-src/shared/i18n/locales/, וקטלוגי ה-PO למתרגמים נמצאים ב-i18n/locales/ — פתחו PR ב-GitHub כדי לתרום.
-
-</details>
-
-<details>
-<summary><strong>האם צריך להתקין משהו נוסף?</strong></summary>
-
-לא. yt-dlp, ffmpeg ו-ffprobe מורדים אוטומטית בהפעלה הראשונה ונשמרים במחשב שלכם. אחרי זה אין צורך בהגדרה נוספת.
-
-</details>
-
-<details>
-<summary><strong>האם אפשר להוריד רשימות השמעה או ערוצים שלמים?</strong></summary>
-
-כן — את שניהם. הדביקו כתובת URL של רשימת השמעה או של ערוץ (למשל `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); בחרו כמה פריטים לסרוק, ואז הוסיפו לתור את כל הרשימה או בחרו סרטונים מסוימים. מסנני טווח תאריכים יגיעו בקרוב.
-
-</details>
-
-<details>
-<summary><strong>macOS אומר ש“היישום פגום” — מה עושים?</strong></summary>
-
-זה Gatekeeper של macOS שחוסם יישום לא חתום, לא נזק אמיתי. ראו [הפעלה ראשונה ב-macOS](#macos-first-launch) לפקודות Terminal שמנקות את ההסגר ומפעילות את Creelbox.
-
-</details>
-
-<details>
-<summary><strong>האם חוקי להוריד סרטוני YouTube?</strong></summary>
-
-זה תלוי במדינה שלכם ובמה שאתם מורידים. הורידו רק תוכן שבבעלותכם, תוכן שמורשה להורדה, או תוכן שהחוק במדינתכם מתיר לכם להעתיק. האחריות לעמוד ב[תנאי השימוש](https://www.youtube.com/t/terms) של YouTube ובחוקי זכויות היוצרים המקומיים היא שלכם. ראו [תנאי שימוש](#terms).
-
-</details>
-
----
-
-## <a id="roadmap"></a>🗺️ מפת דרכים
-
-עדיין מתוכנן — בקירוב לפי סדר עדיפות:
-
-| תכונה    | תיאור    |
-| ---------------- | ---------------- |
-| **מסנני רשימות השמעה וערוצים** | מסנני טווח תאריכים בעת מעבר על רשימת השמעה או ערוץ |
-| **העדפות רצועת שמע ב-YouTube** | קביעת העדפה כללית של רצועת שפה מדוברת, עם עקיפות לכל פרופיל כש-YouTube מציע כמה רצועות שמע |
-| **התאוששות חזקה יותר בניסיון חוזר** | נתיב ניסיון חוזר חדש להורדות שנקטעו בגלל חיבורי אינטרנט לא אמינים או בעייתיים |
-| **מגירת מנהל הורדות מלא** | הפיכת מגירת התור למנהל מלא יותר, כולל שינוי תיקיות יעד של פריטים בתור |
-| **הורדות מתוזמנות** | התחלת תור בשעה קבועה (הרצות לילה) |
-| **חבילת AUR** | התקנה ב-Arch Linux וב-Omarchy עם `yay -S creelbox-bin` |
-
-יש לכם רעיון לתכונה? [פתחו בקשה](../../../../issues) — קלט מהקהילה מעצב את סדר העדיפויות.
-
----
-
-## <a id="support"></a>💖 תמיכה ב-Creelbox
-
----
-
-## <a id="tech"></a>🛠️ נבנה באמצעות
+## <a id="under-the-hood"></a>נבנה באמצעות
 
 <details>
 <summary><strong>טכנולוגיות</strong></summary>
@@ -605,108 +312,22 @@ bun run dist:win     # package Windows targets when run on a supported host
 
 </details>
 
----
+## <a id="contributing"></a>Contributing
 
-## <a id="troubleshooting"></a>🩺 Troubleshooting
+Issues and pull requests are welcome. `CONTRIBUTING.md` has the house rules — conventional commits, a changelog fragment per change, English-only string changes, and the checks that must pass. `AGENTS.md` describes how the codebase is meant to hang together.
 
-<details>
-<summary><strong>🖥️ App won't open / no window appears</strong></summary>
-
-The Creelbox process starts but no window shows up. Most often this is a GPU driver hang during startup. Try, in order:
-
-**1. Check the log.** It records startup, GPU info, and any crash. Path:
-
-| Platform | Path                             |
-| -------- | -------------------------------- |
-| Windows  | `%APPDATA%\creelbox\logs\main.log` |
-| macOS    | `~/Library/Logs/creelbox/main.log` |
-| Linux    | `~/.config/creelbox/logs/main.log` |
-
-**2. Launch with hardware acceleration disabled.** Open a terminal / Command Prompt and run the executable with a flag:
-
-```bash
-# Windows (Portable) — PowerShell, run from the folder containing the exe
-.\Creelbox-win-x64-Portable.exe --disable-gpu
-
-# Windows (Portable) — Command Prompt (cmd.exe), from the same folder
-Creelbox-win-x64-Portable.exe --disable-gpu
-
-# Windows (Installed) — works in both PowerShell and cmd.exe
-"%LOCALAPPDATA%\Programs\Creelbox\Creelbox.exe" --disable-gpu
-
-# macOS
-/Applications/Creelbox.app/Contents/MacOS/Creelbox --disable-gpu
-
-# Linux (AppImage)
-./Creelbox-linux-x64.AppImage --disable-gpu
-```
-
-If that works, the GPU/driver is the cause. Make the change permanent (next step).
-
-**3. Persist the flag via `argv.json`.** Create the file at:
-
-| Platform | Path                                             |
-| -------- | ------------------------------------------------ |
-| Windows  | `%APPDATA%\creelbox\argv.json`                     |
-| macOS    | `~/Library/Application Support/creelbox/argv.json` |
-| Linux    | `~/.config/creelbox/argv.json`                     |
-
-On Flatpak, both `main.log` and `argv.json` live under
-`~/.var/app/io.github.MFayizE.Creelbox/config/creelbox/`
-(for example `logs/main.log`).
-
-With contents:
-
-```json
-{ "disable-hardware-acceleration": true }
-```
-
-Creelbox reads this before opening any window, so it works even when the window never appeared.
-
-**4. Other flags worth trying** (combine if needed): `--disable-software-rasterizer`, `--disable-gpu-sandbox`, `--in-process-gpu`.
-
-**5. Stale window position.** If the window may be opening off-screen (multi-monitor change since last run), delete `<userData>\window-state.json` and relaunch.
-
-**6. Still stuck?** Open an issue with your OS version and any output from running with `--enable-logging --v=1`. If the app window does open, attach the file from **Settings → Save diagnostics file**: it holds both logs and your app details, with your user folder name removed. Otherwise attach `main.log`.
-
-</details>
-
----
-
-## <a id="terms"></a>📜 תנאי שימוש
+## <a id="terms-of-use"></a>תנאי שימוש
 
 Creelbox הוא כלי לשימוש אישי ופרטי בלבד. האחריות לוודא שההורדות שלכם עומדות ב[תנאי השימוש](https://www.youtube.com/t/terms) של YouTube ובחוקי זכויות היוצרים במדינתכם היא שלכם בלבד. אל תשתמשו ב-Creelbox כדי להוריד, לשכפל או להפיץ תוכן שאין לכם זכות להשתמש בו. המפתחים אינם אחראים לכל שימוש לרעה.
 
-## Star History
+## <a id="licence"></a>Licence
 
-<a href="https://www.star-history.com/?repos=MFayizE%2FCreelbox&type=timeline&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&legend=top-left" />
- </picture>
-</a>
+Creelbox is free software under the **GNU GPL v3 or later**: use it, study it, change it, pass it on. It began as a fork of a GPLv3 project by Antonio Orionus, whose copyright notices are kept in `LICENSE` and `THIRD_PARTY_NOTICES.txt` as that licence requires; Creelbox is not that project, carries none of its branding, and is neither endorsed nor supported by its author. Bugs here belong in [this repository](https://github.com/MFayizE/Creelbox/issues).
 
 <div align="center">
-  <sub>GPLv3 · נוצר בהקפדה על ידי <a href="https://github.com/MFayizE">@MFayizE</a></sub>
+
+GPLv3 · נוצר בהקפדה על ידי <a href="https://github.com/MFayizE">@MFayizE</a>
+
+<sub>עודכן לאחרונה: 2026-12-14.</sub>
+
 </div>
-
-## Changes from upstream
-
-Creelbox is GPLv3 software derived from Arroxy. Beyond the rename, this fork:
-
-- points the updater and release publishing at this repository, not Arroxy's
-- ships no analytics: the heartbeat collector is unset and analytics default to off
-- ships no diagnostics or feedback upload endpoint
-- removes the donation addresses, QR codes and Sponsor link, which were the
-  upstream maintainer's
-- uses its own icon and application id (`com.creelbox.app`) and its own
-  `creelbox://` link scheme
-- does not publish the `yt-dlp-bridge` or `ytdlp-errors` npm packages, which
-  remain upstream's
-
-FFmpeg and yt-dlp are still fetched from Arroxy's public `arroxy-runtime-binaries`
-releases. Replace those pins with your own before relying on this in production.
-
-Full history is preserved in git; every commit before the fork point is upstream's.
-

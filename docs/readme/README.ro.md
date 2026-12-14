@@ -1,212 +1,126 @@
 <div align="center">
-  <img src="../../build/banners/ro-4db6d3c3a7.jpg" alt="Lipiți un link sau pur și simplu navigați. Ecranul URL și browserul încorporat din Creelbox, cu o descărcare în curs." width="1200" />
+  <img src="../../build/banners/ro-8f2f717ade.jpg" alt="Lipiți un link sau pur și simplu navigați. Ecranul URL și browserul încorporat din Creelbox, cu o descărcare în curs." width="1200" />
 
 # Creelbox
 
-> **Creelbox is a fork of [Arroxy](https://github.com/Arroxy/Arroxy), and is not Arroxy.**
-> It is not published, endorsed or supported by Arroxy's maintainer. The Arroxy name and
-> logo belong to Antonio Orionus and are not used here. Do not report Creelbox bugs to
-> the Arroxy project.
-
 Program gratuit și cu sursă deschisă pentru descărcări de pe YouTube și peste 2000 de site-uri, cu browser încorporat. Pentru Windows, macOS și Linux.
 
-<p>
-  <img src="https://img.shields.io/badge/Browser%20%C3%AEncorporat-30363d?style=flat" alt="Browser încorporat" height="22" />
-  <img src="https://img.shields.io/badge/Contul%20propriu-30363d?style=flat" alt="Contul propriu" height="22" />
-  <img src="https://img.shields.io/badge/P%C3%A2n%C4%83%20la%208K-30363d?style=flat" alt="Până la 8K" height="22" />
-  <img src="https://img.shields.io/badge/60%20fps-30363d?style=flat" alt="60 fps" height="22" />
-  <img src="https://img.shields.io/badge/HDR-30363d?style=flat" alt="HDR" height="22" />
-  <img src="https://img.shields.io/badge/Sunet%20Dolby-30363d?style=flat" alt="Sunet Dolby" height="22" />
-  <img src="https://img.shields.io/badge/Fragment%20dintr--un%20videoclip-30363d?style=flat" alt="Fragment dintr-un videoclip" height="22" />
-  <img src="https://img.shields.io/badge/Liste%20de%20redare-30363d?style=flat" alt="Liste de redare" height="22" />
-  <img src="https://img.shields.io/badge/Shorts-30363d?style=flat" alt="Shorts" height="22" />
-  <img src="https://img.shields.io/badge/MP3-30363d?style=flat" alt="MP3" height="22" />
-  <img src="https://img.shields.io/badge/Subtitr%C4%83ri-30363d?style=flat" alt="Subtitrări" height="22" />
-  <img src="https://img.shields.io/badge/SponsorBlock-30363d?style=flat" alt="SponsorBlock" height="22" />
-  <img src="https://img.shields.io/badge/%2B2000%20de%20site--uri-30363d?style=flat" alt="+2000 de site-uri" height="22" />
-</p>
+**No ads. No accounts. No upsell. Nothing leaves your machine but the download itself.**
 
-[**↓ Instalați Creelbox**](#install) &nbsp;·&nbsp; [**Site web**](https://creelbox.com/)
+[**↓ Instalați Creelbox**](#install) &nbsp;·&nbsp; [Build from source](#under-the-hood)
 
-[Prima pornire în Windows](#windows-first-launch) · [Prima pornire în macOS](#macos-first-launch) · [Prima pornire în Linux](#linux-first-launch)
-
-[![Versiune](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=blueviolet)](https://github.com/MFayizE/Creelbox/releases/latest) [![Build](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Licență](https://img.shields.io/badge/license-GPLv3-blue) ![Limbi](https://img.shields.io/badge/i18n-50_languages-blue)
+[![Versiune](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Build](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Licență](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18) ![Limbi](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
 **Citiți în:** [Afaan Oromoo](README.om.md) · [Bahasa Indonesia](README.id.md) · [Català](README.ca.md) · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Deutsch](README.de.md) · [Eesti](README.et.md) · [English](../../README.md) · [Español](README.es.md) · [Euskara](README.eu.md) · [Français](README.fr.md) · [Galego](README.gl.md) · [Hrvatski](README.hr.md) · [Italiano](README.it.md) · [Kiswahili](README.sw.md) · [Latviešu](README.lv.md) · [Lietuvių](README.lt.md) · [Magyar](README.hu.md) · [Nederlands](README.nl.md) · [Norsk bokmål](README.nb.md) · [O'zbekcha](README.uz.md) · [Polski](README.pl.md) · [Português](README.pt.md) · **Română** · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md) · [Suomi](README.fi.md) · [Svenska](README.sv.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [አማርኛ](README.am.md) · [עברית](README.he.md) · [العربية](README.ar.md) · [اردو](README.ur.md) · [پښتو](README.ps.md) · [فارسی](README.fa.md) · [বাংলা](README.bn.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [မြန်မာဘာသာ](README.my.md) · [ខ្មែរ](README.km.md) · [Ελληνικά](README.el.md) · [Български](README.bg.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [繁體中文](README.zh-Hant.md)
 
-<table>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Main-screenshot.webp" alt="Creelbox — Quick Download home" /></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing YouTube, with the Download button for the active profile" /></td>
-  </tr>
-</table>
-
-Fără reclame, limite de utilizare sau oferte insistente de upgrade.
-
-[![Ask a question or report a bug](https://img.shields.io/badge/Ask%20a%20question%20or%20report%20a%20bug-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/issues)
-
-Dacă Creelbox vă economisește timp, un ⭐ îi ajută pe alții să-l găsească.
-
 </div>
 
-## Navigați, conectați-vă, descărcați
-
-**Lipiți un link sau navigați direct în aplicație.** Folosiți fila Explorare pentru a descărca videoclipul, lista de redare sau canalul pe care îl vizitați, ori faceți clic dreapta pe un link pentru a-l descărca.
-
-Conectați-vă o singură dată pe fiecare site pentru a descărca conținut la care contul dvs. are acces — inclusiv videoclipuri private și listele Redă mai târziu și Videoclipurile apreciate. Fără export de cookie-uri. [Mai multe despre Explorare](#why-explore).
-
-_Ultima actualizare: 2026-12-12._
-
-> 🌐 Această traducere a fost realizată cu sprijinul IA. [README-ul în engleză](../../README.md) este sursa de referință. Ați găsit o greșeală? [Deschideți un PR](../../../../pulls).
-
----
+<table>
+  <tr>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ro/Main-screenshot.webp" alt="Creelbox — the URL screen with a link ready to download" /></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ro/Explore-browsing-screenshot.webp" alt="Creelbox — Explore browsing a video page, with the download button for the active profile" /></td>
+  </tr>
+</table>
 
 ## Cuprins
 
-- [✨ Funcționalități](#features)
-- [📥 Instalare și prima pornire](#install)
-  - [Prima pornire în Windows](#windows-first-launch)
-  - [Prima pornire în macOS](#macos-first-launch)
-  - [De ce puteți vedea un avertisment](#why-warning)
-  - [Prima pornire în Linux](#linux-first-launch)
-  - [Verificați descărcarea (SHA256)](#verify)
-- [⚖️ De ce Creelbox](#why)
-- [🔒 Confidențialitate](#privacy)
-- [❓ Întrebări frecvente](#faq)
-- [🗺️ Foaie de parcurs](#roadmap)
-- [💖 Susțineți Creelbox](#support)
-- [🛠️ Construit cu](#tech)
-- [📜 Termeni de utilizare](#terms)
+- [Three ways to start a download](#three-ways-to-start-a-download)
+- [The four screens](#the-four-screens)
+- [What it can fetch](#what-it-can-fetch)
+- [Sites](#sites)
+- [Instalare și prima pornire](#install)
+- [Confidențialitate](#privacy)
+- [Întrebări frecvente](#questions)
+- [When something goes wrong](#when-something-goes-wrong)
+- [Construit cu](#under-the-hood)
+- [Contributing](#contributing)
+- [Termeni de utilizare](#terms-of-use) · [Licence](#licence)
 
----
+## <a id="three-ways-to-start-a-download"></a>Three ways to start a download
 
-## <a id="features"></a>✨ Funcționalități
+| | |
+| --- | --- |
+| **Paste a link** | Copy an address anywhere and Creelbox has it waiting when you switch to it. One click sends it to the queue with your chosen profile; one more opens the full format picker instead. |
+| **Browse to it** | Explore is a real browser inside the app, with tabs. Find the video the way you normally would, then press Download. Right-click any link to send that one instead. |
+| **Use the hotkey** | A global shortcut grabs whatever link is on the clipboard without bringing the window forward, so a download can start while you keep reading. |
 
-<table align="center" width="100%">
+## <a id="the-four-screens"></a>The four screens
+
+### URL
+
+Where a link becomes a download. Paste one and Creelbox reads what is actually there — a single video, a playlist, a channel, a live stream — and offers the choices that fit it. Several links at once are fine: each gets its own row.
+
+<div align="center"><img src="../../build/screenshots/ro/Bulk-urls-mode-screenshot.webp" alt="Creelbox — several links pasted at once, each with its own row" width="820" /></div>
+
+### Explore
+
+A browser with its own tabs, each one live: leave a tab and come back to find it where you left it, still scrolled, still playing. Sign in to a site here and Creelbox can fetch what your own account can see, with no cookie file to export. A detector lists every playable stream on the page.
+
+<div align="center"><img src="../../build/screenshots/ro/Explore-screenshot.webp" alt="Creelbox — Explore, suggesting a secondary account before you sign in" width="820" /></div>
+
+### Downloads
+
+Everything in flight and everything finished, as a table you can sort and search or as cards. Filter by state, by what a row saves, or by the site it came from. Tick several and act on them together. Each row carries the one action its state calls for, and the panel beside it holds the detail, the files written, and the log of what actually happened.
+
+<div align="center"><img src="../../build/screenshots/ro/Downloading-in-parallel-screenshot.webp" alt="Creelbox — the Downloads screen with several transfers running" width="820" /></div>
+
+### Profiles
+
+A profile is a saved answer to "how should this be downloaded" — format, quality, subtitles, where it lands, how it is named. Pin the ones you use, switch between them from any screen, and set a different one per playlist item when a single answer will not do.
+
+<table>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing a video page, with the Download button for the active profile" width="760" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Explorare</b><br/>Navigați pe YouTube sau pe orice alt site direct în Creelbox și descărcați pagina pe care o vizitați cu profilul activ</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Explore-screenshot.webp" alt="Creelbox — Explore first-run screen recommending a secondary account" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Primul ecran din Explorare</b><br/>O privire rapidă asupra Explorării și motivul pentru care un cont secundar este o conectare mai sigură</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Downloads-attention-screenshot.webp" alt="Creelbox — Downloads with a link preparing, a failed link offering Sign in in Explore, and a playlist waiting for a choice" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Descărcări vă spune ce are nevoie de dvs.</b><br/>Linkurile se pregătesc în fundal; unul eșuat oferă remedierea, o listă de redare lungă așteaptă alegerea dvs.</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Part-of-video-screenshot.webp" alt="Creelbox — Part of a video: a range bar with start and end times, chapter chips and an exact-cut option" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Descărcați doar o parte dintr-un videoclip</b><br/>Alegeți un început și un sfârșit, sau un capitol — Creelbox salvează doar acel interval</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/8K-HDR-video-screenshot.webp" alt="Creelbox — Format screen for an 8K HDR 60 fps video: AV1 and VP9 in HDR10 and SDR, H.264 up to 1080p, Dolby, AAC and Opus audio" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>8K HDR la 60 fps</b><br/>Fiecare rezoluție, codec și flux HDR pe care le oferă un videoclip, unul lângă altul</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Profile-editor-screenshot.webp" alt="Creelbox — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Editorul de profil</b><br/>Reglați un profil: tipul de fișier, rezoluția, subtitrările, destinația, șablonul de nume de fișier și altele</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-screenshot.webp" alt="Creelbox — the main screen side by side in dark and light" width="760" /><br/><sub><b>Întunecat sau luminos, sticlă sau plin</b><br/>Patru aspecte la alegere: panouri de sticlă peste un cer în mișcare sau suprafețe pline, discrete, fiecare în variantă întunecată și luminoasă</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>Profiluri pe element în listele de redare</b><br/>Dați fiecărui videoclip propriul profil — arhivați unele în 4K, salvați restul doar ca audio</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Main-screenshot.webp" alt="Creelbox — Quick Download home" /><br/><sub><b>Pagina Descărcare rapidă</b><br/>Lipiți un URL și descărcați-l instant cu profilul activ</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Download-profiles-screenshot.webp" alt="Creelbox — Download profiles" /><br/><sub><b>Profiluri de descărcare reutilizabile</b><br/>Salvați presetări de format, calitate și ieșire — reutilizați-le la fiecare descărcare</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Multi-lang-audio-support-screenshot.webp" alt="Creelbox — Multi-language audio" /><br/><sub><b>Piese audio în mai multe limbi</b><br/>Alegeți exact limba audio în care vine un videoclip</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Dolby-audio-support-screenshot.webp" alt="Creelbox — Surround / Dolby audio" /><br/><sub><b>Audio surround / Dolby</b><br/>Piste 5.1 și Dolby detectate și păstrate</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Bulk-urls-mode-screenshot.webp" alt="Creelbox — Bulk URL mode" /><br/><sub><b>Modul URL-uri în bloc</b><br/>Lipiți o listă, duplicatele se elimină automat, puneți-le pe toate în coadă deodată</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Downloading-in-parallel-screenshot.webp" alt="Creelbox — Parallel download queue" /><br/><sub><b>Coadă de descărcare paralelă</b><br/>Mai multe descărcări deodată, cu progres în timp real</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ro/Download-profiles-screenshot.webp" alt="Creelbox — the profiles a download can use" /></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ro/Profile-editor-screenshot.webp" alt="Creelbox — editing a profile: format, quality, subtitles, destination and filename" /></td>
   </tr>
 </table>
 
-<details open>
-<summary><strong>🧭 Explorare: navigați pe web direct în Creelbox</strong></summary>
+## <a id="what-it-can-fetch"></a>What it can fetch
 
-- **Fila Explorare** — navigați pe YouTube sau pe orice alt site direct în Creelbox și descărcați ce găsiți, fără copiat linkuri. **Descarcă · *profilul dvs.*** pune în coadă videoclipul, lista de redare sau canalul pe care le vizualizați; săgeata de lângă el schimbă profilurile, iar bagheta deschide descărcarea pas cu pas, pentru alegerea formatelor, a subtitrărilor și altele
-- **Clic dreapta pentru descărcare** — faceți clic dreapta pe orice link de videoclip, listă de redare sau canal din Explorare pentru a-l descărca cu profilul dvs., pentru a alege alt profil din **Descarcă cu**, pentru a deschide descărcarea pas cu pas sau pentru a copia linkul. Nu trebuie să deschideți mai întâi fiecare videoclip
-- **Aspect compact** — un clic în bara de instrumente din Explorare mută filele Creelbox în ea și dă paginii mai mult spațiu
-- **Bara de adrese** — tastați pentru a căuta pe YouTube sau introduceți orice adresă web pentru a deschide acel site
-- **Descărcări care necesită un cont** — conectați-vă o singură dată în Explorare, iar Creelbox poate descărca videoclipuri pe care contul dvs. le poate viziona: videoclipurile private, videoclipurile cu restricție de vârstă dacă vârsta contului este verificată, plus listele Vizionează mai târziu și Apreciate. Conectați-vă acolo și la alte site-uri, iar descărcările lor folosesc acea conectare când au nevoie. Creelbox descarcă totuși mai întâi fără conectare și folosește conectarea din Explorare doar când o descărcare eșuează într-un mod pe care un cont îl poate remedia
-- **Folosiți un cont secundar** — primul ecran din Explorare explică de ce: descărcarea cu un cont implică un anumit risc ca acel cont să fie restricționat. Deconectați-vă din Explorare din Setări oricând doriți să uitați conectările
-- **Blocant de reclame** — dezactivat implicit. Un clic pe scut în bara de instrumente din Explorare blochează reclamele și trackerele de pe paginile sale, fără să afecteze descărcările. YouTube poate opune rezistență blocantelor de reclame pentru conturile conectate
+### Picture and sound
 
-</details>
+- Up to **8K (4320p)**, through 4K UHD, 1440p, 1080p, 720p and below
+- **60 fps and HDR10** kept as they are, never flattened
+- **AV1, VP9 and H.264** — pick the codec, or let a profile prefer one
+- **Surround and Dolby** audio tracks where a site offers them
+- **Several audio languages** on one video, chosen per download
+- **Audio only**, kept as-is or converted to MP3, M4A, Opus, WAV or FLAC
 
-<details>
-<summary><strong>🎞️ Calitate și formate</strong></summary>
+<table>
+  <tr>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ro/8K-HDR-video-screenshot.webp" alt="Creelbox — the format picker for an 8K HDR 60fps video" /></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/ro/Multi-lang-audio-support-screenshot.webp" alt="Creelbox — choosing between several audio languages on one video" /></td>
+  </tr>
+</table>
 
-- Până la **8K (4320p)**, 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p
-- **Rată mare de cadre și HDR** păstrate ca atare — 60 fps, HDR10
-- **Audio** — exportați doar audio ca MP3, M4A/AAC, Opus sau WAV. În descărcările interactive, alegeți piesele surround/Dolby native ale sursei (AC-3, E-AC-3, 5.1, DRC) când sunt disponibile sau setați o valoare globală implicită **Preferă surround / Dolby**
-- **Profiluri cu un scop** — *Cea mai bună imagine* (AV1 · VP9) sau *Smart TV* (MP4 · H.264), salvate ca Auto, MP4, MKV sau WebM fără recodificare. HDR este *Auto* (doar când ecranul dvs. îl poate afișa), *SDR* sau *HDR*
-- **Fiecare codec la fiecare rezoluție** — descărcarea pas cu pas listează AV1, VP9 și H.264 unul lângă altul la fiecare rezoluție, ca să-l alegeți pe cel redat de televizorul sau editorul dvs.
-- **Aflați ce este de fapt un flux** — dimensiunile mărite de YouTube cu IA, limbile audio dublate cu IA, fluxurile cu bitrate îmbunătățit, videoclipurile 360° și copiile deteriorate sau cu filigran sunt marcate. Profilurile omit fluxurile mărite cu IA, cu excepția cazului în care le permiteți
+### Choosing what to take
 
-</details>
+- **Part of a video** — drag a range, or pick chapters, with an exact cut when you need the frame
+- **Playlists and channels** — all of it, the first N, or the ones you tick
+- **Subtitles** in any language the site has, embedded or beside the file, with automatic captions when there is nothing else
+- **SponsorBlock** segments marked as chapters or cut out
+- **Thumbnails, chapters and metadata** written into the file
 
-<details>
-<summary><strong>🛡️ Confidențialitate și control</strong></summary>
+<div align="center"><img src="../../build/screenshots/ro/Part-of-video-screenshot.webp" alt="Creelbox — taking part of a video, with a range bar and chapter chips" width="640" /></div>
 
-- Procesare 100% locală — descărcările merg direct de pe YouTube pe discul dvs.
-- **Open source** — fiecare linie poate fi auditată, licență GPLv3
-- Fișiere salvate direct în folderul pe care îl alegeți
+### Where it goes
 
-</details>
+- A folder per profile, or one for everything
+- Filenames from a template — title, uploader, date, resolution, index
+- Playlists kept as folders, with an `.m3u` beside them
+- Several downloads at once, with a speed cap if you want one
 
-<details>
-<summary><strong>⚡ Flux de lucru</strong></summary>
+<div align="center"><img src="../../build/screenshots/ro/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — giving individual playlist items their own profile" width="820" /></div>
 
-- **Comandă rapidă globală de descărcare** — copiați un link în orice aplicație și apăsați `Ctrl+Shift+D` (`Cmd+Shift+D` în macOS); Creelbox îl pune în coadă cu profilul dvs. activ fără a deschide fereastra, iar o notificare confirmă. Activată implicit, poate fi reasociată
-- **Moduri flexibile de pornire** — alegeți o descărcare unică ghidată, selectorul de liste de redare/canale, lipirea în bloc de URL-uri, Descărcarea rapidă cu valori implicite salvate sau navigați și descărcați din Explorare
-- **Coadă centrală de descărcare** — fiecare lucrare unică, de listă de redare, în bloc sau rapidă ajunge într-un singur loc pentru progres, pauză, reluare, anulare, reîncercare și control al priorității
-- **Urmărirea clipboardului** — copiați un link de videoclip și acesta completează câmpul URL când reveniți la Creelbox, cu **Anulează** dacă nu l-ați dorit. Cât timp Creelbox este ocupat, linkul așteaptă până reveniți la fila URL (dezactivați în Setări)
-- **Curățare automată a URL-urilor** — elimină parametrii de urmărire (`si`, `pp`, `utm_*`, `fbclid`, `gclid`) și despachetează linkurile `youtube.com/redirect`
-- **Mod bară de sistem** — închiderea ferestrei menține descărcările în fundal
-- **50 limbi** — detectează automat limba sistemului, se poate schimba oricând
-- **Sincronizarea listelor de redare** — scanați din nou o listă de redare față de un folder local pentru a omite videoclipurile deja descărcate; generează un fișier de listă `.m3u` actualizat pe măsură ce fiecare videoclip se descarcă
-- **Controale de viteză și ritm** — limitați lățimea de bandă, stabiliți câte părți ale unui videoclip se descarcă simultan și adăugați întârzieri între cereri cu presetări (*Dezactivat · Echilibrat · Precaut · Personalizat*)
-- **Șabloane de nume de fișier** — denumiți descărcările cum doriți cu `{title}`, `{uploader}`, `{id}`, `{date}`, `{year}`, `{resolution}`, `{site}`, `{categories}`, `{artist}`, `{album}`, `{track}` și `{playlist_index}`, global sau pentru fiecare profil de descărcare
-- **Descărcări simultane și reîncercare automată** — alegeți câte descărcări din coadă rulează în același timp și lăsați Creelbox să reîncerce o descărcare care a întâmpinat o problemă de rețea sau de server, așteptând mai mult înainte de fiecare încercare
-- **Profiluri pe element în listele de redare** — atribuiți fiecărui videoclip dintr-o listă propriul profil de descărcare, în loc de o singură setare pentru întreaga listă, astfel încât într-o singură trecere să arhivați unele la calitate maximă și să le salvați pe restul doar ca audio
-- **Descărcarea rapidă lucrează în fundal** — linkul apare imediat în Descărcări și se pregătește acolo, o notă cu **Vizualizare** confirmă, iar câmpul URL se golește pentru următorul link. Porniți câte doriți cât timp cele anterioare se pregătesc
-- **Descărcări vă spune ce are nevoie de dvs.** — dacă Creelbox nu poate citi un link, rândul său spune de ce și oferă remedierea: Reîncercați, activați cookie-urile sau conectați-vă în Explorare. Cu cookie-urile dezactivate, **Conectați-vă cu Explorare** îl reîncearcă pentru dvs. după ce v-ați conectat. O listă de redare mai lungă decât limita de încărcare așteaptă pe rândul ei să alegeți toate videoclipurile, primele sau o examinare. Fila Descărcări numără rândurile care vă așteaptă
-- **Descărcați doar o parte dintr-un videoclip** — alegeți un început și un sfârșit, sau un capitol, pe ecranul Format, iar Creelbox salvează doar acel interval, denumit cu intervalul după ID-ul videoclipului. Tăieturile ajung la cel mai apropiat cadru-cheie; activați tăierea exactă pentru a recodifica în schimb
-- **Eliminarea descărcărilor finalizate** — opțional: o descărcare finalizată părăsește lista după 5 secunde. Fișierele rămân pe disc, iar descărcările eșuate rămân în listă
-- **Dimensiune și Lipsă în Descărcări** — o coloană **Dimensiune** sortabilă arată cât spațiu ocupă fiecare descărcare, iar **Lipsă** semnalează fișierele mutate sau șterse în afara Creelbox
-- **Aurora sau Minimal, întunecat sau luminos** — panouri de sticlă peste un cer în mișcare sau suprafețe pline, discrete; comutați din subsol. Computerele fără accelerare grafică primesc automat Minimal
-- **Bara de meniu Mac** — în macOS, deschideți Setările (`Cmd+,`), setați limita de viteză la descărcare, schimbați stilul și tema și deschideți jurnalele sau salvați un fișier de diagnosticare din bara de meniu
-- **Schimbați un profil din orice descărcare** — ajustați o descărcare, apoi actualizați profilul de la care a pornit (cu o previzualizare a modificărilor) sau salvați setările ca profil nou. Schimbarea profilului întreabă dacă păstrați modificările
+## <a id="sites"></a>Sites
 
-</details>
+YouTube is the one Creelbox knows best, and the one its sign-in flow is built around. Everything yt-dlp supports works too — over two thousand sites, from Vimeo and SoundCloud to Twitch and Bandcamp. Paste a link and Creelbox will tell you what it found.
 
-<details>
-<summary><strong>📝 Subtitrări și postprocesare</strong></summary>
-
-- **Subtitrări** în SRT, VTT sau ASS — manuale sau generate automat, în orice limbă disponibilă
-- Salvați lângă videoclip, încorporați în `.mkv` sau organizați într-un subfolder `Subtitles/`
-- **Loturi doar cu subtitrări** — lipiți o listă de URL-uri sau deschideți o listă de redare, alegeți Subtitrări și obțineți doar fișierele de subtitrare pentru fiecare videoclip
-- **SponsorBlock** — omiteți sau marcați ca capitole sponsorii, introducerile, încheierile, autopromovările
-- **Metadate încorporate** — titlul, data încărcării, canalul, descrierea, miniatura și marcajele de capitole se scriu în fișier
-
-</details>
-
-<details>
-<summary><strong>🌐 YouTube + 2000 de site-uri</strong></summary>
-
-- **YouTube, în întregime** — Videoclipuri, Shorts, Canale, Liste de redare, YouTube Music și Podcasturi tratate ca surse de prim rang
-- **Peste 2000 de alte site-uri** prin yt-dlp — Twitch, TikTok, Dailymotion, VK, SoundCloud, Bandcamp, archive.org, Streamable și multe altele
-- **Doar audio și subtitrări** funcționează pe fiecare site acceptat, nu doar pe YouTube
-- Dacă un site se schimbă, yt-dlp livrează remedieri săptămânal, iar Creelbox actualizează automat fișierul binar la pornire
-
-</details>
-
----
-
-## <a id="install"></a>📥 Instalare și prima pornire
+## <a id="install"></a>Instalare și prima pornire
 
 **Cerințe:** Windows 10/11 · macOS 13+ (Intel sau Apple Silicon) · Linux (AppImage, Flatpak sau tar.gz).
 
-**Windows** — download the installer or the portable build from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
+**Windows** — the installer or the portable build, from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
 
 **macOS**
 
@@ -216,15 +130,11 @@ brew install --cask MFayizE/creelbox/creelbox
 
 **Linux**
 
-AppImage:
-
 ```bash
+# AppImage
 curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
-```
 
-Flatpak:
-
-```bash
+# Flatpak
 curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
@@ -240,7 +150,7 @@ Versiunile sunt doar x86_64. Nu aveți `curl`? Înlocuiți `curl -fsSL` cu `wget
 [**Toate fișierele versiunii →**](https://github.com/MFayizE/Creelbox/releases/latest)
 
 <details>
-<summary><strong><a id="windows-first-launch"></a>🪟 Prima pornire în Windows</strong></summary>
+<summary><strong><a id="windows-first-launch"></a>Prima pornire în Windows</strong></summary>
 
 La prima pornire puteți vedea **„Windows a protejat computerul”** sau **„Editor necunoscut”.** Aceasta se aplică atât pentru `Creelbox-win-x64-Setup.exe`, cât și pentru `Creelbox-win-x64-Portable.exe`. Creelbox este gratuit și open-source, iar versiunile pentru Windows nu sunt semnate cu un certificat de semnare a codului plătit, motiv pentru care SmartScreen le semnalează. Asta **nu** înseamnă automat că Creelbox nu este sigur. Pentru a continua:
 
@@ -249,272 +159,69 @@ La prima pornire puteți vedea **„Windows a protejat computerul”** sau **„
   <img src="../../build/win-smartscreen-run-anyway.png" width="46%" alt="Fereastra SmartScreen după extinderea opțiunii Mai multe informații, cu butonul „Rulează oricum”" />
 </div>
 
-1. Faceți clic pe **Mai multe informații**.
-2. Faceți clic pe **Rulează oricum**.
-
-#### Dacă Windows Defender semnalează sau elimină fișierul
-
-Euristicile Defender semnalează uneori drept suspecte programele de instalare NSIS nesemnate și variantele portabile Electron. Dacă Defender pune în carantină `Creelbox-win-x64-Setup.exe` sau `Creelbox-win-x64-Portable.exe`, restaurați-l din **Securitate Windows → Protecție împotriva virușilor și amenințărilor → Istoric protecție**, apoi adăugați executabilul Creelbox ca element permis la **Gestionați setările → Adăugați sau eliminați excluderi**. Ca și la SmartScreen, cauza este lipsa semnăturii editorului, nu un malware detectat.
-
-> Descărcați Creelbox doar de pe pagina oficială GitHub Releases. Dacă ați primit fișierul de pe alt site sau vi l-a trimis cineva, ștergeți-l și descărcați o copie nouă din sursa oficială. Codul sursă este public, deci îl puteți inspecta sau puteți compila singur Creelbox, dacă preferați.
-
 </details>
 
 <details>
-<summary><strong><a id="macos-first-launch"></a>🍎 Prima pornire în macOS</strong></summary>
+<summary><strong><a id="macos-first-launch"></a>Prima pornire în macOS</strong></summary>
 
-Versiunile Creelbox pentru macOS sunt semnate ad-hoc, dar nu sunt notarizate de Apple, deci Gatekeeper blochează prima pornire cu mesajul *„Creelbox.app” nu a fost deschis — Apple nu a putut verifica dacă „Creelbox.app” este lipsit de malware*. Asta înseamnă că macOS nu poate verifica aplicația cu Apple, nu că ar fi ceva în neregulă cu fișierele. Instalarea cu Homebrew evită complet această fereastră. Dacă ați folosit DMG-ul, o singură comandă în Terminal o rezolvă:
-
-1. Trageți `Creelbox.app` din DMG-ul montat în `/Applications`.
-2. Deschideți Terminal și rulați aceste două comenzi:
+The Homebrew cask handles this for you. If you downloaded the `.dmg` directly, macOS will say the app cannot be checked; open it from Finder with **Control-click → Open**, or clear the quarantine flag:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/Creelbox.app
-open /Applications/Creelbox.app
 ```
 
-Prima comandă elimină atributul de carantină atașat de macOS la descărcarea fișierului; a doua pornește aplicația. De obicei nu aveți nevoie de `sudo`, deoarece copia din `/Applications` vă aparține — adăugați-l doar dacă primiți o eroare de permisiuni.
-
-**Apple Silicon sau Intel:** pe un Mac din seria M (M1 / M2 / M3 / M4), descărcați DMG-ul `arm64`. Pe Mac-urile Intel, descărcați DMG-ul `x64`. Rularea versiunii greșite funcționează tot prin Rosetta, dar este vizibil mai lentă.
-
-> Versiunile pentru macOS sunt produse prin CI pe runnere Apple Silicon și Intel. Dacă întâmpinați probleme, vă rugăm să [deschideți o problemă](../../../../issues) — feedbackul utilizatorilor de macOS modelează activ ciclul de testare pentru macOS.
-
 </details>
 
 <details>
-<summary><strong><a id="why-warning"></a>⚠️ De ce puteți vedea un avertisment</strong></summary>
+<summary><strong><a id="linux-first-launch"></a>Prima pornire în Linux</strong></summary>
 
-Creelbox este open-source și are licență GPLv3. Versiunile pentru Windows și macOS **nu sunt semnate** — certificatele Apple Developer ID și Windows EV de semnare a codului costă fiecare sute de dolari pe an, pe care un proiect independent îi plătește din buzunar. Fără aceste semnături, Windows SmartScreen și macOS Gatekeeper vă vor avertiza la prima pornire. Avertismentele înseamnă că *sistemul dvs. de operare nu recunoaște editorul* — nu că Creelbox este malware.
-
-Trei moduri de a verifica singur Creelbox, în ordinea crescătoare a rigorii:
-
-- **Citiți sursa.** Fiecare linie este pe [GitHub](https://github.com/MFayizE/Creelbox) și puteți [compila din sursă](#tech).
-- **Verificați SHA256.** Potriviți fișierul cu [`SHA256SUMS`](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) publicat — vedeți [Verificați descărcarea](#verify) mai jos.
-- **Rulați o scanare terță.** Încărcați fișierul pe [VirusTotal](https://www.virustotal.com).
-
-</details>
-
-<details>
-<summary><strong><a id="linux-first-launch"></a>🐧 Prima pornire în Linux</strong></summary>
-
-AppImage-urile rulează direct — fără instalare. Trebuie doar să marcați fișierul ca executabil.
-
-**Manager de fișiere:** faceți clic dreapta pe `.AppImage` → **Proprietăți** → **Permisiuni** → activați **Permite executarea fișierului ca program**, apoi faceți dublu clic.
-
-**Terminal:**
+The AppImage needs the executable bit (`chmod +x`). Flatpak and tar.gz builds run as they are. On Wayland, Creelbox uses the portal for file dialogs.
 
 ```bash
 chmod +x Creelbox-linux-x64.AppImage
 ./Creelbox-linux-x64.AppImage
 ```
 
-Dacă pornirea tot eșuează, rulați-l fără montare — nu este nevoie de pachetul FUSE:
-
-```bash
-./Creelbox-linux-x64.AppImage --appimage-extract-and-run
-```
-
-**Integrare opțională în desktop:** instalați o dată [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher), iar orice AppImage pe care faceți dublu clic este înregistrat automat în meniul de lansare — fără fișier `.desktop` manual.
-
-**Arhivă tarball simplă (fără FUSE, fără instalare):**
-
-Versiunea `.tar.gz` este aceeași aplicație, fără învelișul AppImage — extrageți-o oriunde și rulați-o. Fără program de instalare și fără pachetul FUSE.
-
-```bash
-tar xzf Creelbox-linux-x64.tar.gz
-./Creelbox-linux-x64/creelbox
-```
-
-**Descărcările pentru Linux de pe pagina versiunii sunt doar x86_64.** Pe mașinile ARM64 (Raspberry Pi, Asahi Linux), Flatpak se instalează totuși, apoi eșuează la pornire cu `bwrap: execvp ldconfig: Exec format error`.
-
 </details>
 
-<details>
-<summary><strong><a id="verify"></a>🔐 Verificați descărcarea (SHA256)</strong></summary>
+## <a id="privacy"></a>Confidențialitate
 
-Fiecare versiune publică un fișier `SHA256SUMS` alături de fișierele binare. Pentru a verifica dacă descărcarea nu a fost corupită sau alterată pe parcurs, calculați local hash-ul fișierului și potriviți-l cu linia din `SHA256SUMS`. Deschideți pagina ultimei versiuni → **Assets** → descărcați `SHA256SUMS`.
+- **Nothing is sent anywhere.** No telemetry, no analytics, no crash reporting, no account. The only traffic Creelbox makes is to the sites you point it at, and to GitHub for its own updates and for yt-dlp and FFmpeg.
+- **Sign-ins stay on your machine.** When you sign in inside Explore, the session lives in a browser profile on your disk, in its own partition. Creelbox never reads it out, never copies it, and never uploads it.
+- **Downloads are local.** The files are fetched by yt-dlp and muxed by FFmpeg on your own machine. There is no server in the middle and no queue shared with anyone.
+- **Your library is yours.** The queue and the profiles are plain files under your user data folder. Delete them and Creelbox forgets.
 
-**Windows (PowerShell sau Prompt de comandă):**
+## <a id="questions"></a>Întrebări frecvente
+
+<details><summary><strong>Este într-adevăr gratuit?</strong></summary><br/>Da — licență GPLv3, fără nivel premium, fără funcții blocate.</details>
+<details><summary><strong>Ce calități video pot descărca?</strong></summary><br/>Tot ce oferă YouTube: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p, plus doar audio. Fluxurile de 60 fps și HDR se păstrează ca atare, iar descărcarea pas cu pas vă lasă să alegeți AV1, VP9 sau H.264 la fiecare rezoluție.</details>
+<details><summary><strong>Pot extrage doar audio ca MP3?</strong></summary><br/>Da. Alegeți *doar audio* în meniul de formate și selectați MP3, M4A/AAC, Opus sau WAV.</details>
+<details><summary><strong>Cum descarc videoclipuri care necesită un cont YouTube?</strong></summary><br/>Conectați-vă o singură dată în fila Explorare. Creelbox poate apoi descărca videoclipuri pe care contul dvs. le poate viziona: videoclipurile private, videoclipurile cu restricție de vârstă dacă vârsta contului este verificată, plus listele Vizionează mai târziu și Apreciate. Folosește conectarea doar când o descărcare eșuează într-un mod pe care un cont îl poate remedia; restul se descarcă ca înainte. Aceasta este opțiunea **Conectare Explorare**, listată prima și marcată Recomandat în setările cookie-urilor, iar Creelbox o alege pentru dvs. prima dată când deschideți Explorare. Wiki-ul yt-dlp notează că [automatizarea cu conectare poate semnala un cont Google](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), deci un cont secundar este alegerea mai sigură.</details>
+<details><summary><strong>Va continua să funcționeze când YouTube schimbă ceva?</strong></summary><br/>yt-dlp este actualizat automat la pornire, iar Creelbox livrează prompt remedieri când YouTube schimbă ceva. Când o descărcare necesită conectare, Creelbox folosește conectarea dvs. din Explorare, dacă v-ați conectat acolo, iar cookie-urile dintr-un fișier sau din browser sunt disponibile în setările cookie-urilor.</details>
+<details><summary><strong>În ce limbi este disponibil Creelbox?</strong></summary><br/>50 limbi, din start: Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文. Creelbox detectează automat limba sistemului de operare la prima pornire și puteți comuta oricând din selectorul de limbă din bara de instrumente. JSON-urile de limbă folosite la rulare se află în src/shared/i18n/locales/, iar cataloagele PO destinate traducătorilor se află în i18n/locales/ — deschideți un PR pe GitHub pentru a contribui.</details>
+<details><summary><strong>Trebuie să instalez altceva?</strong></summary><br/>Nu. yt-dlp, ffmpeg și ffprobe sunt descărcate automat la prima pornire și păstrate pe calculatorul dvs. După aceea, nu mai este nevoie de nicio configurare suplimentară.</details>
+<details><summary><strong>Pot descărca liste de redare sau canale întregi?</strong></summary><br/>Da — ambele. Lipiți un URL de listă de redare sau de canal (ex. `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); alegeți câte intrări să se scaneze, apoi puneți în coadă toată lista sau alegeți videoclipuri anume. Filtrele pe interval de date vor veni în curând.</details>
+
+## <a id="when-something-goes-wrong"></a>When something goes wrong
+
+Each failed row says what happened in its own words, and the panel beside it holds the log. If you need the app's own log — for an issue report, say — run it from a terminal:
 
 ```powershell
-certutil -hashfile Creelbox-win-x64-Setup.exe SHA256
+# Windows (portable) — PowerShell, from the folder holding the exe
+.\Creelbox-win-x64-Portable.exe --enable-logging --v=1
 ```
-
-**macOS (Terminal):**
 
 ```bash
-shasum -a 256 Creelbox-mac-arm64.dmg
+# macOS
+/Applications/Creelbox.app/Contents/MacOS/Creelbox --enable-logging --v=1
+
+# Linux (AppImage)
+./Creelbox-linux-x64.AppImage --enable-logging --v=1
 ```
 
-**Linux (Terminal):**
+Settings also has a **Save diagnostics** button, which writes a single file with the versions and the recent log, ready to attach.
 
-```bash
-sha256sum Creelbox-linux-x64.AppImage
-```
-
-Doriți o scanare anti-malware terță? Încărcați fișierul pe [VirusTotal](https://www.virustotal.com). Câteva semnalări euristice generice din partea unor motoare minore sunt normale pentru aplicațiile Electron nesemnate; detecțiile răspândite din partea motoarelor majore ar fi o problemă reală.
-
-</details>
-
-<details>
-<summary><strong>📦 Windows: program de instalare sau portabil</strong></summary>
-
-|               | Program de instalare NSIS | `.exe` portabil |
-| ------------- | :----------------------: | :---------------------: |
-| Necesită instalare | Da  | Nu — rulează de oriunde  |
-| Actualizări automate | ✅ în aplicație  | ❌ descărcare manuală  |
-| Viteza de pornire | ✅ mai rapidă  | ⚠️ pornire la rece mai lentă  |
-| Se adaugă în meniul Start |            ✅            |           ❌            |
-| Dezinstalare ușoară |            ✅            | ❌ ștergeți fișierul  |
-
-**Recomandare:** folosiți programul de instalare NSIS pentru actualizări automate și pornire mai rapidă. Folosiți `.exe` portabil pentru varianta fără instalare și fără registry.
-
-</details>
-
----
-
-## <a id="why"></a>⚖️ De ce Creelbox
-
-O comparație directă cu cele mai comune alternative:
-
-|            | Creelbox | Typical free yt-dlp GUI | 4K Video Downloader | JDownloader |     Online converters      | Browser extensions |
-| ---------- | :----: | :---------------------: | :-----------------: | :---------: | :------------------------: | :----------------: |
-| Browser încorporat (navigare, conectare, descărcare) |   ✅   |           ❌            |         ⚠️          |     ❌      |             ❌             |        N/A         |
-| Videoclipuri pe care propriul dvs. cont le poate viziona, fără export de cookie-uri |   ✅   |           ⚠️            |         ⚠️          |     ⚠️      |             ❌             |         ⚠️         |
-| Gratuit, fără nivel premium |   ✅   |           ✅            |         ⚠️          |     ✅      |             ⚠️             |         ⚠️         |
-| Open source |   ✅   |           ✅            |         ❌          |     ❌      |             ❌             |         ⚠️         |
-| Procesare doar locală |   ✅   |           ✅            |         ✅          |     ✅      |             ❌             |         ✅         |
-| Fără limite de utilizare |   ✅   |           ✅            |         ⚠️          |     ✅      |             🚫             |         ⚠️         |
-| Aplicație desktop multiplatformă |   ✅   |           ⚠️            |         ✅          |     ✅      |            N/A             |         ❌         |
-| Subtitrări + SponsorBlock |   ✅   |           ⚠️            |         ⚠️          |     ❌      |             ❌             |         ❌         |
-
-⚠️ = parțial sau doar în nivelul plătit. Conectarea din aplicație a 4K Video Downloader pentru videoclipuri private este o funcție plătită; majoritatea interfețelor grafice gratuite pentru yt-dlp acceptă doar un fișier de cookie-uri sau citesc cookie-urile browserului dvs.
-
-Creelbox este construit pentru un singur lucru: un fișier local curat, fie că lipiți un URL, fie că găsiți videoclipul în Explorare. Fără upsell-uri, fără colectare de date.
-
-### <a id="why-explore"></a>🧭 Ce nu poate face un simplu înveliș pentru yt-dlp: fila Explorare
-
-Majoritatea descărcătoarelor gratuite pentru YouTube sunt o casetă de URL deasupra yt-dlp. Creelbox folosește și el yt-dlp, dar are și **Explorare**, un browser încorporat în aplicație care deschide YouTube sau orice alt site. Explorare adaugă ceea ce o casetă de URL nu poate oferi:
-
-- **Videoclipuri pe care contul dvs. le poate viziona, fără export de cookie-uri** — videoclipurile private, listele Vizionează mai târziu și Apreciate, videoclipurile cu restricție de vârstă pe un cont cu vârsta verificată și paginile de pe alte site-uri care necesită conectarea dvs. Un înveliș simplu are nevoie de un export cookies.txt sau citește cookie-urile browserului dvs. În Creelbox vă conectați o singură dată în Explorare, iar restul se face singur
-- **Fără copiat linkuri** — găsiți un videoclip, o listă de redare sau un canal în Explorare și descărcați-l cu un clic, sau faceți clic dreapta pe orice link din pagină
-- **Blocant de reclame când îl doriți** — un clic pe scut blochează reclamele și trackerele de pe paginile din Explorare
-
----
-
-## <a id="privacy"></a>🔒 Confidențialitate
-
-Descărcările sunt preluate direct prin [yt-dlp](https://github.com/yt-dlp/yt-dlp) de pe YouTube în folderul ales de dvs. — nimic nu trece printr-un server terț. Istoricul de vizionare, istoricul descărcărilor, URL-urile și conținutul fișierelor rămân pe dispozitivul dvs.
-
-**Fără urmărire.** Creelbox trimite doar rapoarte anonime care ne ajută să numărăm utilizatorii și să remediem problemele — niciodată linkurile, videoclipurile, fișierele sau datele conturilor dvs. Le controlați din Setări.
-
-Explorare păstrează propriile autentificări, separat de browserul dvs., iar conectarea se face întotdeauna pe pagina site-ului respectiv. O descărcare folosește autentificarea numai pentru acel site, o citește din nou și își șterge copia la final. Deconectarea din Explorare în Setări șterge autentificările salvate.
-
----
-
-## <a id="faq"></a>❓ Întrebări frecvente
-
-<details>
-<summary><strong>Este într-adevăr gratuit?</strong></summary>
-
-Da — licență GPLv3, fără nivel premium, fără funcții blocate.
-
-</details>
-
-<details>
-<summary><strong>Cu ce se deosebește Creelbox de alte interfețe grafice pentru yt-dlp?</strong></summary>
-
-Majoritatea interfețelor grafice gratuite pentru yt-dlp sunt învelișuri care acceptă doar un link. Creelbox adaugă **Explorare**, un browser încorporat în aplicație care deschide YouTube sau orice alt site: navigați și descărcați fără a copia linkuri, și vă conectați acolo o singură dată pentru a descărca videoclipuri pe care contul dvs. le poate viziona, precum videoclipurile private și listele Vizionează mai târziu și Apreciate, fără export de cookie-uri. Vedeți [De ce Creelbox](#why).
-
-</details>
-
-<details>
-<summary><strong>Ce calități video pot descărca?</strong></summary>
-
-Tot ce oferă YouTube: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p, plus doar audio. Fluxurile de 60 fps și HDR se păstrează ca atare, iar descărcarea pas cu pas vă lasă să alegeți AV1, VP9 sau H.264 la fiecare rezoluție.
-
-</details>
-
-<details>
-<summary><strong>Pot extrage doar audio ca MP3?</strong></summary>
-
-Da. Alegeți *doar audio* în meniul de formate și selectați MP3, M4A/AAC, Opus sau WAV.
-
-</details>
-
-<details>
-<summary><strong>Cum descarc videoclipuri care necesită un cont YouTube?</strong></summary>
-
-Conectați-vă o singură dată în fila Explorare. Creelbox poate apoi descărca videoclipuri pe care contul dvs. le poate viziona: videoclipurile private, videoclipurile cu restricție de vârstă dacă vârsta contului este verificată, plus listele Vizionează mai târziu și Apreciate. Folosește conectarea doar când o descărcare eșuează într-un mod pe care un cont îl poate remedia; restul se descarcă ca înainte. Aceasta este opțiunea **Conectare Explorare**, listată prima și marcată Recomandat în setările cookie-urilor, iar Creelbox o alege pentru dvs. prima dată când deschideți Explorare. Wiki-ul yt-dlp notează că [automatizarea cu conectare poate semnala un cont Google](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), deci un cont secundar este alegerea mai sigură.
-
-</details>
-
-<details>
-<summary><strong>Va continua să funcționeze când YouTube schimbă ceva?</strong></summary>
-
-yt-dlp este actualizat automat la pornire, iar Creelbox livrează prompt remedieri când YouTube schimbă ceva. Când o descărcare necesită conectare, Creelbox folosește conectarea dvs. din Explorare, dacă v-ați conectat acolo, iar cookie-urile dintr-un fișier sau din browser sunt disponibile în setările cookie-urilor.
-
-</details>
-
-<details>
-<summary><strong>În ce limbi este disponibil Creelbox?</strong></summary>
-
-50 limbi, din start: Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文. Creelbox detectează automat limba sistemului de operare la prima pornire și puteți comuta oricând din selectorul de limbă din bara de instrumente. JSON-urile de limbă folosite la rulare se află în src/shared/i18n/locales/, iar cataloagele PO destinate traducătorilor se află în i18n/locales/ — deschideți un PR pe GitHub pentru a contribui.
-
-</details>
-
-<details>
-<summary><strong>Trebuie să instalez altceva?</strong></summary>
-
-Nu. yt-dlp, ffmpeg și ffprobe sunt descărcate automat la prima pornire și păstrate pe calculatorul dvs. După aceea, nu mai este nevoie de nicio configurare suplimentară.
-
-</details>
-
-<details>
-<summary><strong>Pot descărca liste de redare sau canale întregi?</strong></summary>
-
-Da — ambele. Lipiți un URL de listă de redare sau de canal (ex. `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); alegeți câte intrări să se scaneze, apoi puneți în coadă toată lista sau alegeți videoclipuri anume. Filtrele pe interval de date vor veni în curând.
-
-</details>
-
-<details>
-<summary><strong>macOS spune „aplicația este deteriorată” — ce fac?</strong></summary>
-
-Este macOS Gatekeeper care blochează o aplicație nesemnată, nu o deteriorare reală. Vedeți [Prima pornire în macOS](#macos-first-launch) pentru comenzile Terminal care elimină carantina și pornesc Creelbox.
-
-</details>
-
-<details>
-<summary><strong>Este legală descărcarea videoclipurilor YouTube?</strong></summary>
-
-Depinde de țara dvs. și de ceea ce descărcați. Descărcați doar conținut pe care îl dețineți, conținut cu licență care permite descărcarea sau conținut pe care legea din țara dvs. vă permite să îl copiați. Sunteți responsabil să respectați [Termenii și condițiile](https://www.youtube.com/t/terms) YouTube și legile locale privind drepturile de autor. Vedeți [Termeni de utilizare](#terms).
-
-</details>
-
----
-
-## <a id="roadmap"></a>🗺️ Foaie de parcurs
-
-Încă planificate — aproximativ în ordinea priorității:
-
-| Funcționalitate    | Descriere    |
-| ---------------- | ---------------- |
-| **Filtre pentru liste de redare și canale** | Filtre pe interval de date la enumerarea unei liste de redare sau a unui canal |
-| **Preferințe pentru pistele audio YouTube** | Setați o preferință globală pentru limba vorbită a pistei, cu suprascrieri pe profil, când YouTube oferă mai multe piste audio |
-| **Recuperare mai puternică la reîncercare** | O nouă cale de reîncercare pentru descărcările întrerupte de conexiuni la internet nesigure sau problematice |
-| **Panou complet de gestionare a descărcărilor** | Transformarea panoului cozii într-un manager mai complet, inclusiv schimbarea folderelor de destinație pentru elementele din coadă |
-| **Descărcări programate** | Pornirea unei cozi la o oră stabilită (rulări peste noapte) |
-| **Pachet AUR** | Instalare pe Arch Linux și Omarchy cu `yay -S creelbox-bin` |
-
-Aveți în minte o funcționalitate? [Deschideți o cerere](../../../../issues) — contribuțiile comunității modelează prioritatea.
-
----
-
-## <a id="support"></a>💖 Susțineți Creelbox
-
----
-
-## <a id="tech"></a>🛠️ Construit cu
+## <a id="under-the-hood"></a>Construit cu
 
 <details>
 <summary><strong>Tehnologii</strong></summary>
@@ -605,108 +312,22 @@ bun run dist:win     # package Windows targets when run on a supported host
 
 </details>
 
----
+## <a id="contributing"></a>Contributing
 
-## <a id="troubleshooting"></a>🩺 Troubleshooting
+Issues and pull requests are welcome. `CONTRIBUTING.md` has the house rules — conventional commits, a changelog fragment per change, English-only string changes, and the checks that must pass. `AGENTS.md` describes how the codebase is meant to hang together.
 
-<details>
-<summary><strong>🖥️ App won't open / no window appears</strong></summary>
-
-The Creelbox process starts but no window shows up. Most often this is a GPU driver hang during startup. Try, in order:
-
-**1. Check the log.** It records startup, GPU info, and any crash. Path:
-
-| Platform | Path                             |
-| -------- | -------------------------------- |
-| Windows  | `%APPDATA%\creelbox\logs\main.log` |
-| macOS    | `~/Library/Logs/creelbox/main.log` |
-| Linux    | `~/.config/creelbox/logs/main.log` |
-
-**2. Launch with hardware acceleration disabled.** Open a terminal / Command Prompt and run the executable with a flag:
-
-```bash
-# Windows (Portable) — PowerShell, run from the folder containing the exe
-.\Creelbox-win-x64-Portable.exe --disable-gpu
-
-# Windows (Portable) — Command Prompt (cmd.exe), from the same folder
-Creelbox-win-x64-Portable.exe --disable-gpu
-
-# Windows (Installed) — works in both PowerShell and cmd.exe
-"%LOCALAPPDATA%\Programs\Creelbox\Creelbox.exe" --disable-gpu
-
-# macOS
-/Applications/Creelbox.app/Contents/MacOS/Creelbox --disable-gpu
-
-# Linux (AppImage)
-./Creelbox-linux-x64.AppImage --disable-gpu
-```
-
-If that works, the GPU/driver is the cause. Make the change permanent (next step).
-
-**3. Persist the flag via `argv.json`.** Create the file at:
-
-| Platform | Path                                             |
-| -------- | ------------------------------------------------ |
-| Windows  | `%APPDATA%\creelbox\argv.json`                     |
-| macOS    | `~/Library/Application Support/creelbox/argv.json` |
-| Linux    | `~/.config/creelbox/argv.json`                     |
-
-On Flatpak, both `main.log` and `argv.json` live under
-`~/.var/app/io.github.MFayizE.Creelbox/config/creelbox/`
-(for example `logs/main.log`).
-
-With contents:
-
-```json
-{ "disable-hardware-acceleration": true }
-```
-
-Creelbox reads this before opening any window, so it works even when the window never appeared.
-
-**4. Other flags worth trying** (combine if needed): `--disable-software-rasterizer`, `--disable-gpu-sandbox`, `--in-process-gpu`.
-
-**5. Stale window position.** If the window may be opening off-screen (multi-monitor change since last run), delete `<userData>\window-state.json` and relaunch.
-
-**6. Still stuck?** Open an issue with your OS version and any output from running with `--enable-logging --v=1`. If the app window does open, attach the file from **Settings → Save diagnostics file**: it holds both logs and your app details, with your user folder name removed. Otherwise attach `main.log`.
-
-</details>
-
----
-
-## <a id="terms"></a>📜 Termeni de utilizare
+## <a id="terms-of-use"></a>Termeni de utilizare
 
 Creelbox este un instrument destinat exclusiv uzului personal, privat. Sunteți singurul responsabil pentru a vă asigura că descărcările dvs. respectă [Termenii și condițiile](https://www.youtube.com/t/terms) YouTube și legile privind drepturile de autor din jurisdicția dvs. Nu folosiți Creelbox pentru a descărca, reproduce sau distribui conținut pe care nu aveți dreptul să-l folosiți. Dezvoltatorii nu răspund pentru nicio utilizare abuzivă.
 
-## Star History
+## <a id="licence"></a>Licence
 
-<a href="https://www.star-history.com/?repos=MFayizE%2FCreelbox&type=timeline&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&legend=top-left" />
- </picture>
-</a>
+Creelbox is free software under the **GNU GPL v3 or later**: use it, study it, change it, pass it on. It began as a fork of a GPLv3 project by Antonio Orionus, whose copyright notices are kept in `LICENSE` and `THIRD_PARTY_NOTICES.txt` as that licence requires; Creelbox is not that project, carries none of its branding, and is neither endorsed nor supported by its author. Bugs here belong in [this repository](https://github.com/MFayizE/Creelbox/issues).
 
 <div align="center">
-  <sub>GPLv3 · Făcut cu grijă de <a href="https://github.com/MFayizE">@MFayizE</a></sub>
+
+GPLv3 · Făcut cu grijă de <a href="https://github.com/MFayizE">@MFayizE</a>
+
+<sub>Ultima actualizare: 2026-12-14.</sub>
+
 </div>
-
-## Changes from upstream
-
-Creelbox is GPLv3 software derived from Arroxy. Beyond the rename, this fork:
-
-- points the updater and release publishing at this repository, not Arroxy's
-- ships no analytics: the heartbeat collector is unset and analytics default to off
-- ships no diagnostics or feedback upload endpoint
-- removes the donation addresses, QR codes and Sponsor link, which were the
-  upstream maintainer's
-- uses its own icon and application id (`com.creelbox.app`) and its own
-  `creelbox://` link scheme
-- does not publish the `yt-dlp-bridge` or `ytdlp-errors` npm packages, which
-  remain upstream's
-
-FFmpeg and yt-dlp are still fetched from Arroxy's public `arroxy-runtime-binaries`
-releases. Replace those pins with your own before relying on this in production.
-
-Full history is preserved in git; every commit before the fork point is upstream's.
-

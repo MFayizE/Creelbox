@@ -1,12 +1,12 @@
 {
   "om": {
-    "image": "build/banners/om-c1db970c48.jpg",
+    "image": "build/banners/om-14f2853594.jpg",
     "slogan": "Geessituu maxxansi,<br>yookaan salphaatti daawwadhu.",
-    "sha256": "c1db970c489a2fe9a0fcfcc58330f1d6c2482c70d31cf1cf8c7468cf7002c2b8",
+    "sha256": "14f28535948298fe2306956c54732d81f6313c8550a89d389e0a08e12318871c",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/om/Download-row.webp": "93f8f7b6fe5ff74345aa4882eda3df1bdd5b4700648a09cfdc48eddbc377f20b",
+      "build/screenshots/om/Explore-browsing-screenshot.webp": "c31b4ca94ad9105a9bb2ed45642c417f8ac83be89a7dc613de1413f671dd47b4",
+      "build/screenshots/om/Main-screenshot.webp": "8945f841625f6487090de4d3eff97507e802ad7a8d417f6bfae54ddc8d43f5d4",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -78,13 +78,13 @@
     }
   },
   "id": {
-    "image": "build/banners/id-48c625c379.jpg",
+    "image": "build/banners/id-658d4273e2.jpg",
     "slogan": "Tempel tautan,<br>atau jelajahi saja.",
-    "sha256": "48c625c379638aeabc297177e80f38dd35d26da1d5f0faf61dbb9c89acfffb9f",
+    "sha256": "658d4273e2d535bdf2ef0f36e6b6fcb044c5765d54172e98a0c4a0045a4516c7",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/id/Download-row.webp": "c75f26e747ec23e33ae9a397743ff90287497f87e47e41476fd5443b2cb655a0",
+      "build/screenshots/id/Explore-browsing-screenshot.webp": "470cfeceeba3188d3f78a8728a9e2964d08ea4c96d33416ec32ab6b359ed8ca3",
+      "build/screenshots/id/Main-screenshot.webp": "bdc8572ef772394c92a85e1811417a63859c09b9c7076a441522c52c2739ebca",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -156,13 +156,13 @@
     }
   },
   "ca": {
-    "image": "build/banners/ca-784389b3a7.jpg",
+    "image": "build/banners/ca-5e9dcf3d42.jpg",
     "slogan": "Enganxa un enllaç,<br>o simplement navega.",
-    "sha256": "784389b3a7fb1bb8438c39539b27acea7163242952b98fb4d97067ee61bb2471",
+    "sha256": "5e9dcf3d424569fa9148f5df8e9273c008de7cbe4ebdac047b6ca579107aa19f",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/ca/Download-row.webp": "4dab11814e3870e075409903f2c1c005467a2aabd72ca7da3393ccb429e74049",
+      "build/screenshots/ca/Explore-browsing-screenshot.webp": "fb91f4d45123015b39d516cd5b8a5a06908cc152c37e533042e12985ada8703b",
+      "build/screenshots/ca/Main-screenshot.webp": "d34c5713c8426fb517769995047f8f8adab873808efa04260896a8e97f3d7876",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -234,13 +234,13 @@
     }
   },
   "cs": {
-    "image": "build/banners/cs-500aa6b7e4.jpg",
+    "image": "build/banners/cs-96ebadcc6d.jpg",
     "slogan": "Vložte odkaz,<br>nebo jen procházejte web.",
-    "sha256": "500aa6b7e4f04b23e5e586be835b76d1be39a6fa2205f6bfbfcf5f4af7d2bc1c",
+    "sha256": "96ebadcc6d01eb601a7313f0e4fccc4c85321963fa8ccc723c352a028e7b1da5",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/cs/Download-row.webp": "1434704146f6fd84f08326e31141bbaa7089d831d9c3da3edae333b9c1c3b8dd",
+      "build/screenshots/cs/Explore-browsing-screenshot.webp": "c264d12af84dcca7844207d0ee38acc4d8abb103e410da7ed0fe9dbaec4c760b",
+      "build/screenshots/cs/Main-screenshot.webp": "a8545098cbad3f4d61ba68edfdb89f7a5f68b111c7aad8be597502f66f954c0f",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -312,13 +312,13 @@
     }
   },
   "da": {
-    "image": "build/banners/da-fffbe8f72d.jpg",
+    "image": "build/banners/da-258c0d2c74.jpg",
     "slogan": "Indsæt et link,<br>eller gå på opdagelse.",
-    "sha256": "fffbe8f72d35173d21384eab1d228f5057720c2b290c5061d7b5173fb1b2a481",
+    "sha256": "258c0d2c746f9c5977c4d0fde1c3e5932f607c881a07934f036ae2cc542543e6",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/da/Download-row.webp": "2ca21da619cbae2492bfe3d16a36d27bac06c11f2855e864507525e484c9b150",
+      "build/screenshots/da/Explore-browsing-screenshot.webp": "51399c506b5a095e85100600b10263cd01308098787b2095d638e02720742a78",
+      "build/screenshots/da/Main-screenshot.webp": "83b4af3647162f84af0f922a0428f5e422d6879ee42ab7726c6457ea8a5fd023",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -390,13 +390,13 @@
     }
   },
   "de": {
-    "image": "build/banners/de-bbc2d84b79.jpg",
+    "image": "build/banners/de-4f1135f5d1.jpg",
     "slogan": "Link einfügen<br>oder stöbern.",
-    "sha256": "bbc2d84b7928dc684cc075c2e483071db12f408ba98ddfb617e1152574d13cf2",
+    "sha256": "4f1135f5d11b74dd312cbc2d9f4be1f54fcbf246da0a03a1522742b875ba3915",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/de/Download-row.webp": "8b3207e0bdd283f13a6e5b748591a5e3868465abd29b26afe3ccf4755dfcb1e0",
+      "build/screenshots/de/Explore-browsing-screenshot.webp": "6e0e7dbcd6cbc88242b64ef714c36c28375224d6ec10f92f2cbb9a060967b092",
+      "build/screenshots/de/Main-screenshot.webp": "3984758d095b3db2ffed1a9c981b8095da8774e2db0713d93cf6150f162e5108",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -468,13 +468,13 @@
     }
   },
   "et": {
-    "image": "build/banners/et-f152c9e314.jpg",
+    "image": "build/banners/et-cde0c29700.jpg",
     "slogan": "Kleepige link,<br>või lihtsalt sirvige.",
-    "sha256": "f152c9e314aca660b94f692b3cf08a9d4885bbeddca50199ab151cf2db324cab",
+    "sha256": "cde0c29700c4245717b056bb54b52750fe61c8c26e242f3ce604a4065870c468",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/et/Download-row.webp": "9e71cd0ea0fb8b6670a4cb377e83d49b6838d76b6f6e890561ad05050aa101a2",
+      "build/screenshots/et/Explore-browsing-screenshot.webp": "57f558317e3a2b26c4ea92e2a62e98b62f8810c391bbdbc3e4b3143f2397c3f0",
+      "build/screenshots/et/Main-screenshot.webp": "0dbd2f77b1591a08936c3e153433cb35276756a3f076ebd16add454b54863aa2",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -546,13 +546,13 @@
     }
   },
   "en": {
-    "image": "build/banners/en-cf32ed8fa9.jpg",
+    "image": "build/banners/en-b786b69685.jpg",
     "slogan": "Paste a link,<br>or just browse.",
-    "sha256": "cf32ed8fa9413f376afc189d95511ace7a915040f077d076ce7e4e98d12163dd",
+    "sha256": "b786b69685c001f20fee2d40e75574d5ab24a5998bd5c41e7e680f9488270b63",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/en/Download-row.webp": "dc51641eb790973ce63d8cfcc44dea84a370fd07e2e19550e3b3741bfb1e1aa2",
+      "build/screenshots/en/Explore-browsing-screenshot.webp": "4372cec796742790a40b97f90789312604291240f4a7d592749a8f9ae51669e1",
+      "build/screenshots/en/Main-screenshot.webp": "42e7423a82f951eaafd9351a1df5e362c1fdd4a121870ad42a4c1e40d53ee22b",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -624,13 +624,13 @@
     }
   },
   "es": {
-    "image": "build/banners/es-7f181313e6.jpg",
+    "image": "build/banners/es-3db0b4fed2.jpg",
     "slogan": "Pega un enlace<br>o solo navega.",
-    "sha256": "7f181313e6b0019d0818650e1a2638dbc8787f68dc72615fa8ed4c73202819a9",
+    "sha256": "3db0b4fed2a75471a9a799ec5d59c73698c9b012b2b446385a4ea85cf638519a",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/es/Download-row.webp": "b31eacc6162982fe105a21e6c2a2504ab36aa4a49bebefb03f922048015a897c",
+      "build/screenshots/es/Explore-browsing-screenshot.webp": "9634c23096e408507e069495b0a0f39e98525c1f44f5bf6d885a4bf655ef8501",
+      "build/screenshots/es/Main-screenshot.webp": "e131d8cb0733e659714d3835655f778f89ee84dc8d4f242170e5220170007714",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -702,13 +702,13 @@
     }
   },
   "eu": {
-    "image": "build/banners/eu-7a2f016dc6.jpg",
+    "image": "build/banners/eu-60ff2ec88d.jpg",
     "slogan": "Itsatsi esteka bat,<br>edo nabigatu besterik gabe.",
-    "sha256": "7a2f016dc6b4870284c3b4eb93a6629d08d04f97464ded9e3f9b1b87d9a4b879",
+    "sha256": "60ff2ec88d56d9cf3ae12552c3f1bf127d055afe2959075ca7dca9bb880e4abe",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/eu/Download-row.webp": "830a26265803911ac245dff02cfd6feeed6636bf1349d895dd614a755cc18fbb",
+      "build/screenshots/eu/Explore-browsing-screenshot.webp": "f4652f09259ece3310834cc7ce7cba272de28105fddc8a163c0981cbf2ae71c5",
+      "build/screenshots/eu/Main-screenshot.webp": "95f70fcbb397cf6a5ffae4da38c588b72620b11decea2268205d90b2825bc7c4",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -780,13 +780,13 @@
     }
   },
   "fr": {
-    "image": "build/banners/fr-9ade0bd240.jpg",
+    "image": "build/banners/fr-196b2040c8.jpg",
     "slogan": "Collez un lien,<br>ou naviguez.",
-    "sha256": "9ade0bd240fe137cf2b1a292bda2c781b4634dc07a383abfe0203292aa900119",
+    "sha256": "196b2040c8eb413fee2cdcd411664941b0c50c072f884da4fcd60ccb821d9bd8",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/fr/Download-row.webp": "d86b62ce9921504af89e30837c16c52746a0ea3e6ccbbbc373ac897d5a790a5b",
+      "build/screenshots/fr/Explore-browsing-screenshot.webp": "3917cae8bc9b4b251f05478415b4c32e49b27f147584198f135483dca9f1c7e6",
+      "build/screenshots/fr/Main-screenshot.webp": "5a30d87d5377377a55fe97d5f34b4406152845114414717d3645d6a9c5a411ea",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -858,13 +858,13 @@
     }
   },
   "gl": {
-    "image": "build/banners/gl-afd492a6a4.jpg",
+    "image": "build/banners/gl-19dee59628.jpg",
     "slogan": "Pega unha ligazón,<br>ou simplemente navega.",
-    "sha256": "afd492a6a4bd45c3d6ebb5371bfe4058b8805f7cfb3bfcbcce0c00690d26d646",
+    "sha256": "19dee59628a216c69d38c3161c6c57a2271133dca2fc86950d1092976ace8d64",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/gl/Download-row.webp": "775d4b502fa078609e15bf22ddfadd2543ff734490a8e012e88771bc080bde59",
+      "build/screenshots/gl/Explore-browsing-screenshot.webp": "9634c23096e408507e069495b0a0f39e98525c1f44f5bf6d885a4bf655ef8501",
+      "build/screenshots/gl/Main-screenshot.webp": "b178d7b47a6caeedf7f0c93599762818c78119b921ed2d42b17d4237d9ed3e94",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -936,13 +936,13 @@
     }
   },
   "hr": {
-    "image": "build/banners/hr-7243b8be99.jpg",
+    "image": "build/banners/hr-2fd40fdd01.jpg",
     "slogan": "Zalijepite poveznicu,<br>ili pregledavajte web.",
-    "sha256": "7243b8be99c2b5761c6648c156cec92ea9680c2248fae0630946d0d6f31bd373",
+    "sha256": "2fd40fdd016f62c102430c59a1a54382314cf028b6824c8d7ba72224bccd9994",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/hr/Download-row.webp": "a6f40b97b46596397cfc583a3caefef66a253dc78283775e149e8e52ca899683",
+      "build/screenshots/hr/Explore-browsing-screenshot.webp": "9f67ec881f1dd2c5ad35b58cfe3d83bdad7ca34bb3d7e5c5f8bcdd0a3bec248e",
+      "build/screenshots/hr/Main-screenshot.webp": "64547af7b70d0e2855a6d8cc23a2733e414a57b95654a59d664aaa2b594e9719",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -1014,13 +1014,13 @@
     }
   },
   "it": {
-    "image": "build/banners/it-48befcd28c.jpg",
+    "image": "build/banners/it-e3ea140e0e.jpg",
     "slogan": "Incolla un link,<br>o naviga liberamente.",
-    "sha256": "48befcd28ceae31966544dfed20d8eab4d1b783f5027e4eab253e8af8d35bdc8",
+    "sha256": "e3ea140e0e1646a1131bbfd781cf1d32efa4a14e435f088df467c9a2aef1d31d",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/it/Download-row.webp": "1e963df17bfabce0e0c282176c113815301fca188afd4f6cc1084a45491c0c8d",
+      "build/screenshots/it/Explore-browsing-screenshot.webp": "3169165b3f6c08018a650dafc423f0b544782b8ff50a08fdb7db1953682ee56f",
+      "build/screenshots/it/Main-screenshot.webp": "ce9c07c798ba2fcb4fd3b07745fbf5e3b87a3c0ed4cddfac3a72a40e56e51627",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -1092,13 +1092,13 @@
     }
   },
   "sw": {
-    "image": "build/banners/sw-a018e7cd35.jpg",
+    "image": "build/banners/sw-4807cf077b.jpg",
     "slogan": "Bandika kiungo,<br>au vinjari tu.",
-    "sha256": "a018e7cd3561bff37b70f1b27d37a33eaebe5ee5f82daadb96493dc7f98daf75",
+    "sha256": "4807cf077b94ec96224438885f47ae1356d651e1feee2390176279171d814224",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/sw/Download-row.webp": "fcfe85e87881ac4af675d0ea32395d424e6e854151035534dfc3070402b5764d",
+      "build/screenshots/sw/Explore-browsing-screenshot.webp": "d9ea047f8bcfce9f527b247945fc0b2e77d261d8becae896346f43b1d2597194",
+      "build/screenshots/sw/Main-screenshot.webp": "2f34a5742acfa32fe635fe7f5b50b0922cfd9ba7d80d8535999f6c97671443a9",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -1170,13 +1170,13 @@
     }
   },
   "lv": {
-    "image": "build/banners/lv-4c63537ba9.jpg",
+    "image": "build/banners/lv-f9b862451c.jpg",
     "slogan": "Ielīmējiet saiti,<br>vai vienkārši pārlūkojiet.",
-    "sha256": "4c63537ba9644f546c1fd0db732b1883a6c287470c6c35507ecf3ba7e2d183c2",
+    "sha256": "f9b862451cdaed4b924b26ccb25e26e8343ce574de838e25a77823851313b612",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/lv/Download-row.webp": "2d05f6e08fe6990af401c83b33626e357876eb121a77dd938a705acdb3b62752",
+      "build/screenshots/lv/Explore-browsing-screenshot.webp": "76f45a93215b1e705f3d3cb2efa483bc36a66bebe6a335bca0a99fa2e4c75d43",
+      "build/screenshots/lv/Main-screenshot.webp": "07ffdeff83385331a6caf72e355a5f90cac4e87ed732ada510afb727642dd6ac",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -1248,13 +1248,13 @@
     }
   },
   "lt": {
-    "image": "build/banners/lt-e80bb845b1.jpg",
+    "image": "build/banners/lt-36da9f8ed2.jpg",
     "slogan": "Įklijuokite nuorodą,<br>arba tiesiog naršykite.",
-    "sha256": "e80bb845b1667d98034f749aef7b7e9973a3fb76ea77752897b59d0296b83957",
+    "sha256": "36da9f8ed2835969cef224a1b5082677a98c420b20c2ed765aa143ffc4afb415",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/lt/Download-row.webp": "93a168dad094f9e9071b60f6fdbcb2c8ece103dfc70423acd8062cf02d22c3a8",
+      "build/screenshots/lt/Explore-browsing-screenshot.webp": "32feaac5d76376b0cfcc29a624bef5e3f022f5b2e1d1f6bc28d7e7b9a28cd99f",
+      "build/screenshots/lt/Main-screenshot.webp": "81d2c48c7e402691a5da86c6b3e9e317b9804055c98a8f287bd482a5cc1f6e81",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -1326,13 +1326,13 @@
     }
   },
   "hu": {
-    "image": "build/banners/hu-7736a73716.jpg",
+    "image": "build/banners/hu-c12a4e7ece.jpg",
     "slogan": "Illesszen be egy hivatkozást,<br>vagy csak böngésszen.",
-    "sha256": "7736a73716fb0fc123afe698b07816177ed89c67a8079608bf3356b5bab6961a",
+    "sha256": "c12a4e7eced0fce847835f1771f2f545b729272822de5520780c5778daea3ac6",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/hu/Download-row.webp": "f0d15599e3be4cd7fb87a27bb77496a0012bfa87222df41fcd2ca85addfbfb52",
+      "build/screenshots/hu/Explore-browsing-screenshot.webp": "061bd7f56eeddca7b74de73155aa022443216f4f70fd27f608df016ac142f0e4",
+      "build/screenshots/hu/Main-screenshot.webp": "a1bb9422e05f531b073ab368e0c2003c6d2a70a1d847dbd737a95b425d05370e",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -1404,13 +1404,13 @@
     }
   },
   "nl": {
-    "image": "build/banners/nl-69f016a0d8.jpg",
+    "image": "build/banners/nl-75f47634a3.jpg",
     "slogan": "Plak een link,<br>of surf gewoon rond.",
-    "sha256": "69f016a0d8eb483bfb586eacf4f812c36a7866521589134fa3d24c866ddf17d4",
+    "sha256": "75f47634a38140b8a7fa9f5b7f4840ef4d5a9d36cf9c0f7fb92f7c813bb44def",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/nl/Download-row.webp": "20d4af8bc83bc8daa1d33727b4414dd2224271a8411be42120234bb8f97cba90",
+      "build/screenshots/nl/Explore-browsing-screenshot.webp": "3e2c21a064788dd4938209c612d6cf3e583c0d7bc8ef2c58dac2932da9e6f226",
+      "build/screenshots/nl/Main-screenshot.webp": "0656fa003c6b7b3672ff35cc17116f88e387df74733579247dee2e0d48801984",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -1482,13 +1482,13 @@
     }
   },
   "nb": {
-    "image": "build/banners/nb-70c599a084.jpg",
+    "image": "build/banners/nb-406619e54b.jpg",
     "slogan": "Lim inn en lenke,<br>eller bare surf.",
-    "sha256": "70c599a08493b8f7781081a8f889caccac20b049226f717ff074e13d86bac540",
+    "sha256": "406619e54b9b3c9877d95b16af6e66626d6518b6924c92669dea4faa3cbb3795",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/nb/Download-row.webp": "4eac064d83f5cc5151239ffd71a4f0912efc16f7b9a33ea28cf7015eed608ed4",
+      "build/screenshots/nb/Explore-browsing-screenshot.webp": "225a3e1f449a0a7c032936869b9874a1a38d7abd59c3fc155079b945cc4f82f2",
+      "build/screenshots/nb/Main-screenshot.webp": "ddd068a0288c7f811b79390351e45c2ac55498db7db30c0f22d1dd2e50742a6e",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -1560,13 +1560,13 @@
     }
   },
   "uz": {
-    "image": "build/banners/uz-7182af0c04.jpg",
+    "image": "build/banners/uz-fcdef53b17.jpg",
     "slogan": "Havolani joylashtiring,<br>yoki shunchaki ko'rib chiqing.",
-    "sha256": "7182af0c040389de5db84feda3c070f90197dc7aca38e1da290dbfd5f38601a1",
+    "sha256": "fcdef53b177b925d6cd9d5e2ab685865a017560f537b327d9cdb118dc54631e8",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/uz/Download-row.webp": "99d19ce6394b5f3e4115478798be04f14181b396019a7fcb64476f57c9b3740d",
+      "build/screenshots/uz/Explore-browsing-screenshot.webp": "94132df4c96e951015a79f63aae1e3e6cf900c97cd71a0a006717fb48827bd1c",
+      "build/screenshots/uz/Main-screenshot.webp": "895fa3b8cb427b994fa3b673c392950e0750366da72fb4d7826faea7036bfeec",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -1638,13 +1638,13 @@
     }
   },
   "pl": {
-    "image": "build/banners/pl-4759c5969a.jpg",
+    "image": "build/banners/pl-2085d6a575.jpg",
     "slogan": "Wklej link,<br>lub po prostu przeglądaj.",
-    "sha256": "4759c5969aa80153bcadec1f94051cb2f2008aca1a2c759568eb4b0d2513c6b2",
+    "sha256": "2085d6a575c9b36b37191d83f07c91a42eb56ccdcceb07800165898b2a11e51f",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/pl/Download-row.webp": "c3014aebf2a5a2a92f28871ec564e69bcb32b5346b29e42b3bae61650459d7df",
+      "build/screenshots/pl/Explore-browsing-screenshot.webp": "cfb8a875b143337b3eb89f9dfc042600358bb96eedaf5f85e8e0b5bc1bcf7426",
+      "build/screenshots/pl/Main-screenshot.webp": "af3e7a23e5176b812985c240d42d3775d52e36df90ab607bb91cb2933ec54a07",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -1716,13 +1716,13 @@
     }
   },
   "pt": {
-    "image": "build/banners/pt-0f8b8c2138.jpg",
+    "image": "build/banners/pt-149562a9f7.jpg",
     "slogan": "Cole um link<br>ou só navegue.",
-    "sha256": "0f8b8c2138bf2d37c1a8bbb52fbfbe3ece61d28da846520c9cc697faf922706d",
+    "sha256": "149562a9f762b108bef65fef2f48ac2a175ce2e30069d58af28969199e4ca4f1",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/pt/Download-row.webp": "509c9bfd2ecaf86f452876a3dff746ae6184905b7c0a424c6852d5b371c0ee4a",
+      "build/screenshots/pt/Explore-browsing-screenshot.webp": "aadc911c3e7c23732e6d845f37798f4fd1469078025cc8d0db20ca2323d59b87",
+      "build/screenshots/pt/Main-screenshot.webp": "debc563b07a07bb3691f630339cca4caa4106a7c7619b536efd008902e112364",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -1794,13 +1794,13 @@
     }
   },
   "ro": {
-    "image": "build/banners/ro-4db6d3c3a7.jpg",
+    "image": "build/banners/ro-8f2f717ade.jpg",
     "slogan": "Lipiți un link,<br>sau pur și simplu navigați.",
-    "sha256": "4db6d3c3a72bf92f161f4b88b719d7bb6ef9bf67ea313b19c5f3cf7ce4ad7cf8",
+    "sha256": "8f2f717adea89aa45346f1e4bd5982f113151d7e86308af2ae99fa576b2f57b8",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/ro/Download-row.webp": "b7b2da635cdfd0f032c30a56b7dbd49168c5d5ac7a225b925eef969656ea0ab0",
+      "build/screenshots/ro/Explore-browsing-screenshot.webp": "63e6d35040da5f6ed7a192a0a2ec6ae064503b5951fd15eea40db9620e88eb19",
+      "build/screenshots/ro/Main-screenshot.webp": "f8e821f51de44414d5a0f21e4a6df0104d36f9bd62bc36ec27a2f90493b59728",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -1872,13 +1872,13 @@
     }
   },
   "sk": {
-    "image": "build/banners/sk-3847137ff2.jpg",
+    "image": "build/banners/sk-35c3f6edf3.jpg",
     "slogan": "Vložte odkaz,<br>alebo len prehliadajte web.",
-    "sha256": "3847137ff2199b450543b55940bf88787eb19092371b7e96b48144314851af38",
+    "sha256": "35c3f6edf376b5b57fa247bf6a1cc655c0c567f3a3489b3049f42e1142542d49",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/sk/Download-row.webp": "e08daa119984c5937b7b14fff0ec383088d4d9ca382a00f0821c613834bc5112",
+      "build/screenshots/sk/Explore-browsing-screenshot.webp": "1ecd8d9499b83ea56bc67bf392d4fd74f541c207c72002fe201bce0e3c90f9d9",
+      "build/screenshots/sk/Main-screenshot.webp": "3dab5d90f6308ceb0aee74e82cf14bffd6259edbfbd70aa298df97d10b75b1d5",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -1950,13 +1950,13 @@
     }
   },
   "sl": {
-    "image": "build/banners/sl-aaa085868b.jpg",
+    "image": "build/banners/sl-aee3cf5da8.jpg",
     "slogan": "Prilepite povezavo,<br>ali preprosto brskajte.",
-    "sha256": "aaa085868bd11684d48e69a051433b711123e7962db442da1077080d9d05686b",
+    "sha256": "aee3cf5da89bcdfb9a919ed736a0124bf98915b71a113ad416256d31d287757c",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/sl/Download-row.webp": "ecbc63eb62a0419645867fcb05b366368c430b0a4faa0cf513dbaf0e6a495c87",
+      "build/screenshots/sl/Explore-browsing-screenshot.webp": "14d7f2f1bbc9688438acf7b5ddd0640066a12e4df9a28533b860064b340ffd33",
+      "build/screenshots/sl/Main-screenshot.webp": "7fecbe5245b2cb4639ee695cd65511cd59395f1d1aa4d016c64fd45d18d2b0fa",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -2028,13 +2028,13 @@
     }
   },
   "fi": {
-    "image": "build/banners/fi-012b25f5fc.jpg",
+    "image": "build/banners/fi-a0cca4398d.jpg",
     "slogan": "Liitä linkki,<br>tai selaa vain.",
-    "sha256": "012b25f5fcd8e4440c37d258379393bee4db1cb5c1ad3b24ae1fa0be52b24c5b",
+    "sha256": "a0cca4398da65a67db3c1289995067aeb70536af08990d87fa79f6621ba6091e",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/fi/Download-row.webp": "b9b253a13ca8db8c55a168eb3f03ec7060adb9524cb954497fbc75af3dc9a9e7",
+      "build/screenshots/fi/Explore-browsing-screenshot.webp": "a4110bc7348daaa3ae6d5d11d2aedd914b159c3ed2aedfc2c66a18f1b98b29cf",
+      "build/screenshots/fi/Main-screenshot.webp": "2734f0a8f9d09926e682f9aec141eee7b9d26f8231b63b432d0a97d9220631fb",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -2106,13 +2106,13 @@
     }
   },
   "sv": {
-    "image": "build/banners/sv-774db9e98d.jpg",
+    "image": "build/banners/sv-f8b4f13caf.jpg",
     "slogan": "Klistra in en länk,<br>eller surfa bara.",
-    "sha256": "774db9e98d59ba1b5a0f2b5533c6409b809a553a9fe2ab1094e36a2461c57697",
+    "sha256": "f8b4f13cafa5da3abdb35caa8c7493a536792df759e21ce7f99a3930d8b37d26",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/sv/Download-row.webp": "b842fbc360fea1c17a101fc7496d07d1501e419ef0af45b6126a1473f051af09",
+      "build/screenshots/sv/Explore-browsing-screenshot.webp": "a711ea28ee17856a9fde67c75733451b3649de6cd7b9a9920dd290dfeb75ddd5",
+      "build/screenshots/sv/Main-screenshot.webp": "116e03cd06715dbe1bbbb5a77b8f9f4e7d78e923cd8b7775c4f651b5db44dede",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -2184,13 +2184,13 @@
     }
   },
   "vi": {
-    "image": "build/banners/vi-858a3c6306.jpg",
+    "image": "build/banners/vi-3b946feaa4.jpg",
     "slogan": "Dán một liên kết,<br>hoặc chỉ cần duyệt web.",
-    "sha256": "858a3c630643076b536a300f9c53103a70f1c06f7b85773fea3b5a777318b5d0",
+    "sha256": "3b946feaa4ee35cd58351edd443983a079982fcec5e5dd1dc702d27ff416c722",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/vi/Download-row.webp": "1e23ba3e9cd678e9beda367d664a6c90d588f798b2d1d0c662ab45fbe6e61945",
+      "build/screenshots/vi/Explore-browsing-screenshot.webp": "d6ed0106d95ebeef1c8c4c2ee1b7422fa871cfae6e2a44bdf02ced921464bccf",
+      "build/screenshots/vi/Main-screenshot.webp": "19ab8446a0639aa28dff4d6b17013e11a464ec8f7fefe8bed80130fed9593210",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -2262,13 +2262,13 @@
     }
   },
   "tr": {
-    "image": "build/banners/tr-938708d476.jpg",
+    "image": "build/banners/tr-bd005eac6d.jpg",
     "slogan": "Bir bağlantı yapıştır,<br>ya da sadece göz at.",
-    "sha256": "938708d4763a68f2106fdf5433ad865ce703ab59f16d8a4aa7b0cf6f709ab7d1",
+    "sha256": "bd005eac6d9396c7d1b727694d39fe20469843d632286328eba19be20a1eeee2",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/tr/Download-row.webp": "5fb1cd9354c77051af33c9d36167cc5e7868b4613a7dc4446fdf7c766571b2b0",
+      "build/screenshots/tr/Explore-browsing-screenshot.webp": "ce1c4692a3005059bc8a5731b75bbc8c823399d4687b3fdb4f014a6e83d5c332",
+      "build/screenshots/tr/Main-screenshot.webp": "ac27541999a51713b2389600300c5e8c9146df8c41884fc23cc319b312d7a132",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -2340,13 +2340,13 @@
     }
   },
   "am": {
-    "image": "build/banners/am-2609033aab.jpg",
+    "image": "build/banners/am-fb78d70e1c.jpg",
     "slogan": "አገናኝ ይለጥፉ፣<br>ወይም በቀላሉ ያስሱ።",
-    "sha256": "2609033aab5866a3c3d4bcb917ce80261e20e695cb39f5cc8ed5c93c6ccf3bc0",
+    "sha256": "fb78d70e1cb1db09bd0b43ff9c913cada765c2c942a970d86ac1df62374b6ce0",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/am/Download-row.webp": "57153bb3ad310b80a4056e00b47ae0fb2aed59bc773d2675f00efaf0ea9b2c15",
+      "build/screenshots/am/Explore-browsing-screenshot.webp": "034cc38058c35998ebafaebd18e9f9966fcc0ac683fbe9e86fcf16d9f9c256af",
+      "build/screenshots/am/Main-screenshot.webp": "16dece1241a183050b1b472b2ac3061fa2c4b6db7719eab7ba8e2869b8a0a3be",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -2398,13 +2398,13 @@
     }
   },
   "he": {
-    "image": "build/banners/he-b38321c4a4.jpg",
+    "image": "build/banners/he-1aafbb7d41.jpg",
     "slogan": "הדביקו קישור,<br>או פשוט גלשו.",
-    "sha256": "b38321c4a405dc9a9096d5c50fb7379b961637659fb8a390bc41a51a112e169a",
+    "sha256": "1aafbb7d41663103c8cad7581dc96746c6020ee02e3a4ed7d3bbaffd41d1c267",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/he/Download-row.webp": "65a84ed0d52802d5e4b97e0530112165e2b31ea4ffb1fbed8b208b99a0c6f379",
+      "build/screenshots/he/Explore-browsing-screenshot.webp": "7f40af1decde1ad5bfee92d22d7a3da6728a7ce2acc97b5a2132106cf4011051",
+      "build/screenshots/he/Main-screenshot.webp": "4e4956cc56e661c14b946e185f602acb5dd2ffb167cd33e90492f7bbe677f381",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -2464,13 +2464,13 @@
     }
   },
   "ar": {
-    "image": "build/banners/ar-0d9919b278.jpg",
+    "image": "build/banners/ar-8196eebb18.jpg",
     "slogan": "ألصق رابطًا،<br>أو تصفّح مباشرةً.",
-    "sha256": "0d9919b2781a7a31c4ef9b2ad7840b7d39389f03a0fcdbff53c1b6d3f5fc912b",
+    "sha256": "8196eebb18d10e820a0ac1ea158ac782e01b3d9a52e5fed1c72b1e0d88b5ef1a",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/ar/Download-row.webp": "a2a06ecd4418d5d14ef2af1037d3626d242a1cfc4708ba6aaddde43a244aab79",
+      "build/screenshots/ar/Explore-browsing-screenshot.webp": "4edb227a2a09274aa6890bfe34b1e0ada78923569fe2205610c4160b319d67ed",
+      "build/screenshots/ar/Main-screenshot.webp": "265df22c20d0ae2e3cf21a212b0658c0bcffe8b526bcfb74fcd73e6964efb957",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -2530,13 +2530,13 @@
     }
   },
   "ur": {
-    "image": "build/banners/ur-6778abeb2e.jpg",
+    "image": "build/banners/ur-2745f3f9af.jpg",
     "slogan": "لنک پیسٹ کریں،<br>یا براہِ راست براؤز کریں۔",
-    "sha256": "6778abeb2ea15e9fd35213b7cf009e012ad4c211591c285d401a40747731b331",
+    "sha256": "2745f3f9af61e89330664dc1afc492e4a701577d067cda0c03cb656a1270876e",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/ur/Download-row.webp": "9b70477f27c184ddca86c8b25c775f97e1a8f44db0cfcb567c792fc9fb069e67",
+      "build/screenshots/ur/Explore-browsing-screenshot.webp": "74795af42de0809e357af08866fabced09c7fd7ba5839a608d8c7edce62cfec8",
+      "build/screenshots/ur/Main-screenshot.webp": "b7890c858170d2827fbea1a2527e4067180532093ac1bb84a7e699adf29ae96b",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -2596,13 +2596,13 @@
     }
   },
   "ps": {
-    "image": "build/banners/ps-0a81397b19.jpg",
+    "image": "build/banners/ps-b11299e702.jpg",
     "slogan": "یو لینک پیسټ کړئ،<br>یا یوازې لټون وکړئ.",
-    "sha256": "0a81397b19a76e76c15c650d6b4fe2bc49e19e4d4a864748a651df9df3e15b6f",
+    "sha256": "b11299e702ff2c1bea38a0b219ae981614719fd4f447ea9d8f12c6dd2cb2b32c",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/ps/Download-row.webp": "3d37bb4f834bee72d195c6e2f8813f3d6d2eed2b59554579bff4007419f68cb2",
+      "build/screenshots/ps/Explore-browsing-screenshot.webp": "d789c1f6b8e8930a279766d3c3e25b2fba27812d4ad12607db909752fdf4f954",
+      "build/screenshots/ps/Main-screenshot.webp": "eb986c594e6d6481b8fef57b42b5b18008b374c49c334d1539aa1ace6c7f7934",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -2662,13 +2662,13 @@
     }
   },
   "fa": {
-    "image": "build/banners/fa-0be0c106c4.jpg",
+    "image": "build/banners/fa-5f23822a4e.jpg",
     "slogan": "پیوندی بچسبانید،<br>یا فقط مرور کنید.",
-    "sha256": "0be0c106c4f1d64b0fa3c61a77e0e4ff8c6fd7ceb5e6e0c9db6bb9a95e3f38cb",
+    "sha256": "5f23822a4e6f7ad9eb12e9140ab16b535068e720b20922e7ad8ff79eded93c83",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/fa/Download-row.webp": "df783082e10ecc229b07c59a96aa77deacf6c93620a33fb9dc74e831f00bf9be",
+      "build/screenshots/fa/Explore-browsing-screenshot.webp": "3bc3e2d3547dc3d701e337e4c67dc7e36045563c939354f0bfabb0fe451d5e0e",
+      "build/screenshots/fa/Main-screenshot.webp": "ee86abd859d4392fee683fe09d21456daafbe7964435a58a91fdba8228a3d0d2",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -2728,13 +2728,13 @@
     }
   },
   "bn": {
-    "image": "build/banners/bn-c7178de0f9.jpg",
+    "image": "build/banners/bn-8e32e54b1a.jpg",
     "slogan": "একটি লিংক পেস্ট করুন,<br>অথবা শুধু ব্রাউজ করুন।",
-    "sha256": "c7178de0f9363eeaf89e8e421f058e7dc75f8fdbe924609a938398ce38affb52",
+    "sha256": "8e32e54b1a15ed14c488b5ec6adde8346b6bfb1fddb5c95ee440666c6e6b3b2f",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/bn/Download-row.webp": "76ed9821b0cb99a121157727e962e69fb2f9db27a70a8a2bf57fb5830f5c6ff3",
+      "build/screenshots/bn/Explore-browsing-screenshot.webp": "b6b03cc886a760e24d741caf57380857e3082de5f9ddde5767d8c208527594be",
+      "build/screenshots/bn/Main-screenshot.webp": "30a2f0aa2d613a0644e2193de3f2ae59ef4eeaa9e11f5a7df395bec7bff12a65",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -2786,13 +2786,13 @@
     }
   },
   "hi": {
-    "image": "build/banners/hi-507b52239f.jpg",
+    "image": "build/banners/hi-71072ca592.jpg",
     "slogan": "लिंक पेस्ट करें,<br>या सीधे ब्राउज़ करें।",
-    "sha256": "507b52239f646af6392a8312aba6e1c2781ec005aea32f556a9a2263f816f706",
+    "sha256": "71072ca592a5305c3a8c5cf9b97ae382c0b3c53e39dd188bab3e928d9ed2d125",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/hi/Download-row.webp": "db3f69081ae6ffd8786e51466bc13a2a5b20fdde92b31c45d0318fe210399e23",
+      "build/screenshots/hi/Explore-browsing-screenshot.webp": "47b149c8542672149fdc9d108b553c008bc28dc312b1e8175c7794b603981b7c",
+      "build/screenshots/hi/Main-screenshot.webp": "44b4da083136388688f45d75769d0c8566a0b49467daa7a2069fc5cf80b3e2c4",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -2844,13 +2844,13 @@
     }
   },
   "th": {
-    "image": "build/banners/th-bc5fbbd321.jpg",
+    "image": "build/banners/th-c30633cd99.jpg",
     "slogan": "วางลิงก์<br>หรือเพียงแค่เรียกดู",
-    "sha256": "bc5fbbd32131ec3ee4eabc5e9540b33d6f1dc0f75205ea0a698981564449a4f4",
+    "sha256": "c30633cd99c1dd1dd16d66efe6ec022e9849b321021df7b947680b624a0acfb7",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/th/Download-row.webp": "d85fa7d7ee95c21b77b05ac1e2006c5af683244263d784135c28d870de488a77",
+      "build/screenshots/th/Explore-browsing-screenshot.webp": "2da4e664a89270c4ccbdd5426ee8570e0fc6d9c5be5736c7275a91336d1e61de",
+      "build/screenshots/th/Main-screenshot.webp": "9e6ba59a202553620d1b09eb898c5aba8cbfc3b078731e9acdf630d620521783",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -2902,13 +2902,13 @@
     }
   },
   "my": {
-    "image": "build/banners/my-ae814c1cc4.jpg",
+    "image": "build/banners/my-7fd6cc8788.jpg",
     "slogan": "လင့်ခ်တစ်ခုကို ကူးထည့်ပါ၊<br>သို့မဟုတ် ဝဘ်ဆိုက်များကိုသာ ကြည့်ရှုပါ။",
-    "sha256": "ae814c1cc448027cbeb0065e78411a95435d2fb00fcbfe18d6dd3a1bb32ad4f5",
+    "sha256": "7fd6cc87889452580bbe0bf81fc88ebc17160e0f65c4360bae8527ad8822af82",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/my/Download-row.webp": "7805899cec409b027807ee87d40672c89145e3c69b9db296cb87a7e25eab018a",
+      "build/screenshots/my/Explore-browsing-screenshot.webp": "8ed8545e552047ce10396c3d18e16a064b022d50205406e871b131993dd5aa1c",
+      "build/screenshots/my/Main-screenshot.webp": "00c3ac73eb022e20cf155c36c2b3169b2796a0b7a0dc715e8c01411b2c45c1cd",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -2960,13 +2960,13 @@
     }
   },
   "km": {
-    "image": "build/banners/km-372fb4e35c.jpg",
+    "image": "build/banners/km-874db2722f.jpg",
     "slogan": "បិទភ្ជាប់តំណ<br>ឬគ្រាន់តែរុករក។",
-    "sha256": "372fb4e35c7289d0fd22a9bb4701b9db5a188a6d9e7b1861a49bcc2205912dec",
+    "sha256": "874db2722faccff6affc6a5d851df54a26e165d03b80f516f98e985f7b16676c",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/km/Download-row.webp": "4b1157cf70afc52f72e78cd987d9c8ecd14036b1ee08cfcc117d1e4a331f7417",
+      "build/screenshots/km/Explore-browsing-screenshot.webp": "d8d163e9402c073a9d57177c03f4cc3e8e068be73be123922eaecb1198acdc5c",
+      "build/screenshots/km/Main-screenshot.webp": "b4e257b2dfcb874a31a8e814fbfa88bf3b7797eafd93eb775039b0c14c997596",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -3018,13 +3018,13 @@
     }
   },
   "el": {
-    "image": "build/banners/el-4dd0c126e5.jpg",
+    "image": "build/banners/el-bb6b3e7941.jpg",
     "slogan": "Επικόλλησε έναν σύνδεσμο,<br>ή απλώς περιηγήσου.",
-    "sha256": "4dd0c126e5c4670393f34eb958ccba0ecfc7b387298195f0769ec1a85730a972",
+    "sha256": "bb6b3e7941917ef771fb91d16d9c894a6c16f79c813ca51d8e2f1b7b5445e04a",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/el/Download-row.webp": "bc4330f20a79ebdf566790278c9d75c896ab08fa0eeb568bddb307e60b10a2d3",
+      "build/screenshots/el/Explore-browsing-screenshot.webp": "d5dd9215175735ad483ad3ed4b43af5c01cc8b019436123f97d2757b4eb08906",
+      "build/screenshots/el/Main-screenshot.webp": "9005299088afe10b9ae97d3a727c0f0bf53d0ddda0d74804a0ae91f28a9b17f6",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -3096,13 +3096,13 @@
     }
   },
   "bg": {
-    "image": "build/banners/bg-858d82ca17.jpg",
+    "image": "build/banners/bg-6c9225e873.jpg",
     "slogan": "Поставете връзка,<br>или просто разглеждайте.",
-    "sha256": "858d82ca17dfae9e13e1f19120dd6f4a8a534f94ec52718e52604f233650d6d3",
+    "sha256": "6c9225e87355a6d8401c96a8a0b92b33bee18ce3467c516ee28f8c3086e066b7",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/bg/Download-row.webp": "6fa41f030c4eccc44cdb8488677a0dc39797d39c4d329c08c41b99ffd3535ce4",
+      "build/screenshots/bg/Explore-browsing-screenshot.webp": "93763e9a03c59ec06fdbde42c82c234283c2bb12ed888ed6a75849df1ce5913e",
+      "build/screenshots/bg/Main-screenshot.webp": "a7c1d0e5f227b28bb015dfdc2036bf2e7f157eab36db26afa8c120b7fcc191e7",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -3174,13 +3174,13 @@
     }
   },
   "ru": {
-    "image": "build/banners/ru-5997002bb2.jpg",
+    "image": "build/banners/ru-738fad7f6f.jpg",
     "slogan": "Вставьте ссылку<br>или просто листайте.",
-    "sha256": "5997002bb23ca88b8330817d9a000ccb037f69c8095e812a430b2ce8697a77b4",
+    "sha256": "738fad7f6f7dfedb2f6380d895ca76e06d71ee7f525259df2093a6dd60cbe6c0",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/ru/Download-row.webp": "b19e2cec6cd2ae72642ee2a29a77b3f899b6edda77aff96c6891a48245562417",
+      "build/screenshots/ru/Explore-browsing-screenshot.webp": "0551b363a81f2cb062507f69dd6c80e92a4251f01f294713beca605bec3e2566",
+      "build/screenshots/ru/Main-screenshot.webp": "2dbcd81ad8711867a9ffdc2f5e1403a5c2eedf151b2fe394dfa84ec8bd67c641",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -3252,13 +3252,13 @@
     }
   },
   "sr": {
-    "image": "build/banners/sr-9f3aee4d49.jpg",
+    "image": "build/banners/sr-ccc5c61f32.jpg",
     "slogan": "Налепи везу,<br>или једноставно прегледај сајтове.",
-    "sha256": "9f3aee4d497f6a2377fde04a0fe5bb78060a3e8e71f87a8a0a2f0b9ed2c626ab",
+    "sha256": "ccc5c61f322dcbe2120530eb315e4f4a3573a06b957bd8afbb28332b96703f25",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/sr/Download-row.webp": "67ccf812ef0380ccb24d161d1ff303d09715fb671e8c49f34aa660894a434185",
+      "build/screenshots/sr/Explore-browsing-screenshot.webp": "e4588dde3140091c983a7e0b63c7555c5fe27197ef41b991167b760c8b8edf89",
+      "build/screenshots/sr/Main-screenshot.webp": "59788c1f9be3ca89e8918952712b9f5cf0790dd6747b8d19b586942a645ca9fa",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -3330,13 +3330,13 @@
     }
   },
   "uk": {
-    "image": "build/banners/uk-b009f8f498.jpg",
+    "image": "build/banners/uk-827122f1dd.jpg",
     "slogan": "Встав посилання,<br>або просто переглядай сайти.",
-    "sha256": "b009f8f498246ced065aff849115a2b86af7bde87f83af502efc34054ad3afb6",
+    "sha256": "827122f1dd4689d8b4427eea9dafbe3625a98e7fe4f4c3275c26e83b680e0bc6",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/uk/Download-row.webp": "6f14d659ff28f27bfa3d75c749aa1ce6ba4f51525c3e1b75e9995abf46c3efb2",
+      "build/screenshots/uk/Explore-browsing-screenshot.webp": "16427ffabf31ffa313675cb1a3cd247ecb52ea25962473c53c5abb69cdadf1a7",
+      "build/screenshots/uk/Main-screenshot.webp": "77d2dfc3cb41e7d62ec3eace0886cdbc876f8156d6b3b6df2f42b0e2be985570",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -3408,13 +3408,13 @@
     }
   },
   "zh": {
-    "image": "build/banners/zh-fa11458ac4.jpg",
+    "image": "build/banners/zh-0cb4c88550.jpg",
     "slogan": "粘贴链接，<br>或直接浏览。",
-    "sha256": "fa11458ac4e9359b560969ebc39b7d5a13d010f6abafd4b6e48fde717f31423b",
+    "sha256": "0cb4c8855004d681be08343d570c1f6884c91afb4675a0a2de2d1ca53ba48a16",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/zh/Download-row.webp": "d931e30bc778eeb59977fc90ccfe8e8308ef5f04c696275bfdcf90e57eb5a2ae",
+      "build/screenshots/zh/Explore-browsing-screenshot.webp": "5518a633a451d15d868aa9c31048657816643dd00a7bec497fb076b700f30f0c",
+      "build/screenshots/zh/Main-screenshot.webp": "34c8f6f8159a393a72427f203b0257e432f4caf9091f9f915f772c825a10acf4",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -3858,13 +3858,13 @@
     }
   },
   "ja": {
-    "image": "build/banners/ja-59a780e580.jpg",
+    "image": "build/banners/ja-62e180b5ae.jpg",
     "slogan": "リンクを貼り付けるか、<br>そのままブラウズ。",
-    "sha256": "59a780e5800dddddb127d97eaad647de3169e19392aabedbef4abb28f7278bea",
+    "sha256": "62e180b5ae6c3d3c482ce6f496a8b2722888394d9e07f8ec943b252fa65793ad",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/ja/Download-row.webp": "9dd5cdc8597e440a6a6d1354b1d2e27bab3d50bb3462803a292f9d4c4f5ca948",
+      "build/screenshots/ja/Explore-browsing-screenshot.webp": "25542164106d0b8bfb0fff9c986ca3e5257a5a8e24e4a898f9c24f1bd2085e23",
+      "build/screenshots/ja/Main-screenshot.webp": "fd219ccd8a791a49d4c89a1d3703333898c6387f4a72a226f696b1cb9dbf9887",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -4400,13 +4400,13 @@
     }
   },
   "ko": {
-    "image": "build/banners/ko-2675496b96.jpg",
+    "image": "build/banners/ko-70f98aef77.jpg",
     "slogan": "링크를 붙여넣거나,<br>자유롭게 둘러보세요.",
-    "sha256": "2675496b9620e634a2b2df87208b55d0e62b4075fa38d400cec260972fd8775f",
+    "sha256": "70f98aef7755125c9bb2e154f00eee9b94bc95b7114da13986e438c1fe5648a9",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/ko/Download-row.webp": "c5c311df66deb61c39b38c6f8fdaa2bd4cdad869f2ec5712a16285a3bc815070",
+      "build/screenshots/ko/Explore-browsing-screenshot.webp": "0470c702f15ec57422ad9b1382d3a846d72aadfab48ae8e1ee792815f03ede4c",
+      "build/screenshots/ko/Main-screenshot.webp": "a712798bbeb4786f1b52bd1e92a1476e3f78e271d6c68cd049b22e6f9e74a3be",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
@@ -4942,13 +4942,13 @@
     }
   },
   "zh-Hant": {
-    "image": "build/banners/zh-Hant-4a57574d3a.jpg",
+    "image": "build/banners/zh-Hant-9905419d6e.jpg",
     "slogan": "貼上連結，<br>或隨意瀏覽。",
-    "sha256": "4a57574d3a9e1ce0e4242e0c8417150185698010457102cc34fd97e3a1027258",
+    "sha256": "9905419d6e35ecf208924f7e083ccfa5148f64b2107aa4fe87343ca6bd770cfc",
     "sources": {
-      "build/screenshots/en/Download-row.webp": "bf02b1411a5bbc505935a29707cbc4fc2162907f890cb5a02331027e59f57630",
-      "build/screenshots/en/Explore-browsing-screenshot.webp": "78cc273fb9f14f422ebea8b005a3957e391f66c0eebfaa01becbc9d1a1c4fd59",
-      "build/screenshots/en/Main-screenshot.webp": "0c012db2a65bea02b915b1d716192d824dbd9e2270c7483ce365bc8b00952b82",
+      "build/screenshots/zh-Hant/Download-row.webp": "c3a1813866d6d57425f0a62d93fde91d4608b96880ae884be9da4fe506c2a7d7",
+      "build/screenshots/zh-Hant/Explore-browsing-screenshot.webp": "1ae98b2a73694fc1a1bb5c2b1bc334e1b9c18ba10a9d0cee01afe89b801d62db",
+      "build/screenshots/zh-Hant/Main-screenshot.webp": "1b1f597558ff93f6699b519b6a0cd8edd944b54f631fb0285a08cbc2d8446f92",
       "node_modules/@fontsource/inter/600.css": "28c3e6cf056708cf439c53d3ed761614c20a9100dc339c6b65afade6ae6b383f",
       "node_modules/@fontsource/inter/700.css": "04467075eced641537eaf1c7cd1d85223bf4e18dbfc0a3ba4a478239dbba7d04",
       "node_modules/@fontsource/inter/files/inter-cyrillic-600-normal.woff": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",

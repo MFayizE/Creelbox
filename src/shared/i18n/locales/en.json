@@ -1,14 +1,14 @@
 {
 	"about": {
 		"button": "About",
-		"forkNotice": "A fork of Arroxy by Antonio Orionus. Not Arroxy, and not endorsed by its maintainer.",
+		"forkNotice": "Built on a GPLv3 project by Antonio Orionus. Independent of it, and not endorsed by its author.",
 		"githubLink": "GitHub",
-		"headlineSubtitle": "The universal video downloader",
+		"headlineSubtitle": "Downloader with a browser built in",
 		"licenseLine": "GPLv3 · by Mohamed Fayis Elayodath",
 		"meta": "Version {{version}} • Free & Open Source • Windows, macOS & Linux",
 		"openTitle": "About Creelbox",
 		"reportIssue": "Report an issue",
-		"tagline": "Fast, friendly downloader for YouTube and 2000+ other sites.",
+		"tagline": "Paste a link, or browse to it. YouTube and 2000+ other sites.",
 		"thirdPartyNotices": "View third-party notices",
 		"websiteLink": "Website"
 	},

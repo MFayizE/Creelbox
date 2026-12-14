@@ -71,17 +71,6 @@ const SHOTS: readonly Shot[] = [
 		},
 		spotlight: ['[data-testid="audio-column"]', '[role="listbox"]']
 	},
-	{
-		name: 'Surround audio',
-		file: 'Dolby-audio-support-screenshot',
-		query: 'scenario=probe-audio-surround',
-		height: 840,
-		ready: '[data-slot="radio-group"] [data-checked]:has-text("E-AC-3")',
-		prepare: async page => {
-			await page.getByRole('radio', {name: /E-AC-3/}).click()
-		},
-		spotlight: ['[data-testid="audio-column"]']
-	},
 	{name: '8K HDR video', file: '8K-HDR-video-screenshot', appstream: true, query: 'scenario=single-8k-hdr', height: 840, ready: '[data-testid="video-column"] [data-checked]', spotlight: ['[data-testid="video-column"]']},
 	{
 		name: 'Subtitles',

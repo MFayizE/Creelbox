@@ -1,210 +1,126 @@
 <div align="center">
-  <img src="../../build/banners/sr-9f3aee4d49.jpg" alt="Налепи везу или једноставно прегледај сајтове. Екран за URL и уграђени прегледач апликације Creelbox, са преузимањем у току." width="1200" />
+  <img src="../../build/banners/sr-ccc5c61f32.jpg" alt="Налепи везу или једноставно прегледај сајтове. Екран за URL и уграђени прегледач апликације Creelbox, са преузимањем у току." width="1200" />
 
 # Creelbox
 
-> **Creelbox is a fork of [Arroxy](https://github.com/Arroxy/Arroxy), and is not Arroxy.**
-> It is not published, endorsed or supported by Arroxy's maintainer. The Arroxy name and
-> logo belong to Antonio Orionus and are not used here. Do not report Creelbox bugs to
-> the Arroxy project.
-
 Бесплатан програм отвореног кода за преузимање са YouTube-а и више од 2000 сајтова, са уграђеним прегледачем. За Windows, macOS и Linux.
 
-<p>
-  <img src="https://img.shields.io/badge/%D0%A3%D0%B3%D1%80%D0%B0%D1%92%D0%B5%D0%BD%20%D0%BF%D1%80%D0%B5%D0%B3%D0%BB%D0%B5%D0%B4%D0%B0%D1%87-30363d?style=flat" alt="Уграђен прегледач" height="22" />
-  <img src="https://img.shields.io/badge/%D0%A2%D0%B2%D0%BE%D1%98%20%D0%BD%D0%B0%D0%BB%D0%BE%D0%B3-30363d?style=flat" alt="Твој налог" height="22" />
-  <img src="https://img.shields.io/badge/%D0%94%D0%BE%208K-30363d?style=flat" alt="До 8K" height="22" />
-  <img src="https://img.shields.io/badge/60%20%D0%BA%D0%B0%D0%B4%D1%80%D0%BE%D0%B2%D0%B0%2F%D1%81-30363d?style=flat" alt="60 кадрова/с" height="22" />
-  <img src="https://img.shields.io/badge/HDR-30363d?style=flat" alt="HDR" height="22" />
-  <img src="https://img.shields.io/badge/Dolby%20%D0%B7%D0%B2%D1%83%D0%BA-30363d?style=flat" alt="Dolby звук" height="22" />
-  <img src="https://img.shields.io/badge/%D0%94%D0%B5%D0%BE%20%D0%B2%D0%B8%D0%B4%D0%B5%D0%B0-30363d?style=flat" alt="Део видеа" height="22" />
-  <img src="https://img.shields.io/badge/%D0%9F%D0%BB%D0%B5%D1%98%D0%BB%D0%B8%D1%81%D1%82%D0%B5-30363d?style=flat" alt="Плејлисте" height="22" />
-  <img src="https://img.shields.io/badge/Shorts-30363d?style=flat" alt="Shorts" height="22" />
-  <img src="https://img.shields.io/badge/MP3-30363d?style=flat" alt="MP3" height="22" />
-  <img src="https://img.shields.io/badge/%D0%A2%D0%B8%D1%82%D0%BB%D0%BE%D0%B2%D0%B8-30363d?style=flat" alt="Титлови" height="22" />
-  <img src="https://img.shields.io/badge/SponsorBlock-30363d?style=flat" alt="SponsorBlock" height="22" />
-  <img src="https://img.shields.io/badge/%2B2000%20%D1%81%D0%B0%D1%98%D1%82%D0%BE%D0%B2%D0%B0-30363d?style=flat" alt="+2000 сајтова" height="22" />
-</p>
+**No ads. No accounts. No upsell. Nothing leaves your machine but the download itself.**
 
-[**↓ Инсталирај Creelbox**](#install) &nbsp;·&nbsp; [**Веб-сајт**](https://creelbox.com/)
+[**↓ Инсталирај Creelbox**](#install) &nbsp;·&nbsp; [Build from source](#under-the-hood)
 
-[Windows: прво покретање](#windows-first-launch) · [macOS: прво покретање](#macos-first-launch) · [Linux: прво покретање](#linux-first-launch)
-
-[![Издање](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=blueviolet)](https://github.com/MFayizE/Creelbox/releases/latest) [![Изградња](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Лиценца](https://img.shields.io/badge/license-GPLv3-blue) ![Језици](https://img.shields.io/badge/i18n-50_languages-blue)
+[![Издање](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Изградња](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Лиценца](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18) ![Језици](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
 **Читај на:** [Afaan Oromoo](README.om.md) · [Bahasa Indonesia](README.id.md) · [Català](README.ca.md) · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Deutsch](README.de.md) · [Eesti](README.et.md) · [English](../../README.md) · [Español](README.es.md) · [Euskara](README.eu.md) · [Français](README.fr.md) · [Galego](README.gl.md) · [Hrvatski](README.hr.md) · [Italiano](README.it.md) · [Kiswahili](README.sw.md) · [Latviešu](README.lv.md) · [Lietuvių](README.lt.md) · [Magyar](README.hu.md) · [Nederlands](README.nl.md) · [Norsk bokmål](README.nb.md) · [O'zbekcha](README.uz.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Română](README.ro.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md) · [Suomi](README.fi.md) · [Svenska](README.sv.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [አማርኛ](README.am.md) · [עברית](README.he.md) · [العربية](README.ar.md) · [اردو](README.ur.md) · [پښتو](README.ps.md) · [فارسی](README.fa.md) · [বাংলা](README.bn.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [မြန်မာဘာသာ](README.my.md) · [ខ្មែរ](README.km.md) · [Ελληνικά](README.el.md) · [Български](README.bg.md) · [Русский](README.ru.md) · **Српски** · [Українська](README.uk.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [繁體中文](README.zh-Hant.md)
 
-<table>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Main-screenshot.webp" alt="Creelbox — Quick Download home" /></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing YouTube, with the Download button for the active profile" /></td>
-  </tr>
-</table>
-
-Без реклама, ограничења коришћења и наметања плаћених надоградњи.
-
-[![Ask a question or report a bug](https://img.shields.io/badge/Ask%20a%20question%20or%20report%20a%20bug-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/issues)
-
-Ако вам Creelbox уштеди времена, ⭐ помаже другима да га пронађу.
-
 </div>
 
-## Прегледај, пријави се, преузми
-
-**Налепи линк или прегледај сајтове у апликацији.** На картици Истраживање преузми видео, плејлисту или канал који гледаш, или кликни десним тастером на линк да преузмеш његов садржај.
-
-Пријави се једном на сваки сајт да преузимаш садржај ком твој налог има приступ — укључујући приватне видео снимке и листе „Гледај касније“ и „Видео снимци који ти се свиђају“. Извоз колачића није потребан. [Више о Истраживању](#why-explore).
-
-_Последње ажурирање: 2026-12-12._
-
----
+<table>
+  <tr>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/sr/Main-screenshot.webp" alt="Creelbox — the URL screen with a link ready to download" /></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/sr/Explore-browsing-screenshot.webp" alt="Creelbox — Explore browsing a video page, with the download button for the active profile" /></td>
+  </tr>
+</table>
 
 ## Садржај
 
-- [✨ Функционалности](#features)
-- [📥 Инсталација и прво покретање](#install)
-  - [Windows: прво покретање](#windows-first-launch)
-  - [macOS: прво покретање](#macos-first-launch)
-  - [Зашто можете видети упозорење](#why-warning)
-  - [Linux: прво покретање](#linux-first-launch)
-  - [Верификујте преузимање (SHA256)](#verify)
-- [⚖️ Зашто Creelbox](#why)
-- [🔒 Приватност](#privacy)
-- [❓ ЧПП](#faq)
-- [🗺️ Планови](#roadmap)
-- [💖 Подржи Creelbox](#support)
-- [🛠️ Израђено помоћу](#tech)
-- [📜 Услови коришћења](#terms)
+- [Three ways to start a download](#three-ways-to-start-a-download)
+- [The four screens](#the-four-screens)
+- [What it can fetch](#what-it-can-fetch)
+- [Sites](#sites)
+- [Инсталација и прво покретање](#install)
+- [Приватност](#privacy)
+- [ЧПП](#questions)
+- [When something goes wrong](#when-something-goes-wrong)
+- [Израђено помоћу](#under-the-hood)
+- [Contributing](#contributing)
+- [Услови коришћења](#terms-of-use) · [Licence](#licence)
 
----
+## <a id="three-ways-to-start-a-download"></a>Three ways to start a download
 
-## <a id="features"></a>✨ Функционалности
+| | |
+| --- | --- |
+| **Paste a link** | Copy an address anywhere and Creelbox has it waiting when you switch to it. One click sends it to the queue with your chosen profile; one more opens the full format picker instead. |
+| **Browse to it** | Explore is a real browser inside the app, with tabs. Find the video the way you normally would, then press Download. Right-click any link to send that one instead. |
+| **Use the hotkey** | A global shortcut grabs whatever link is on the clipboard without bringing the window forward, so a download can start while you keep reading. |
 
-<table align="center" width="100%">
+## <a id="the-four-screens"></a>The four screens
+
+### URL
+
+Where a link becomes a download. Paste one and Creelbox reads what is actually there — a single video, a playlist, a channel, a live stream — and offers the choices that fit it. Several links at once are fine: each gets its own row.
+
+<div align="center"><img src="../../build/screenshots/sr/Bulk-urls-mode-screenshot.webp" alt="Creelbox — several links pasted at once, each with its own row" width="820" /></div>
+
+### Explore
+
+A browser with its own tabs, each one live: leave a tab and come back to find it where you left it, still scrolled, still playing. Sign in to a site here and Creelbox can fetch what your own account can see, with no cookie file to export. A detector lists every playable stream on the page.
+
+<div align="center"><img src="../../build/screenshots/sr/Explore-screenshot.webp" alt="Creelbox — Explore, suggesting a secondary account before you sign in" width="820" /></div>
+
+### Downloads
+
+Everything in flight and everything finished, as a table you can sort and search or as cards. Filter by state, by what a row saves, or by the site it came from. Tick several and act on them together. Each row carries the one action its state calls for, and the panel beside it holds the detail, the files written, and the log of what actually happened.
+
+<div align="center"><img src="../../build/screenshots/sr/Downloading-in-parallel-screenshot.webp" alt="Creelbox — the Downloads screen with several transfers running" width="820" /></div>
+
+### Profiles
+
+A profile is a saved answer to "how should this be downloaded" — format, quality, subtitles, where it lands, how it is named. Pin the ones you use, switch between them from any screen, and set a different one per playlist item when a single answer will not do.
+
+<table>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing a video page, with the Download button for the active profile" width="760" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Explore</b><br/>Прегледајте YouTube или било који други сајт унутар Creelbox-ја и преузмите страницу на којој сте са активним профилом</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Explore-screenshot.webp" alt="Creelbox — Explore first-run screen recommending a secondary account" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Први екран Explore-а</b><br/>Кратак поглед на Explore и зашто је помоћни налог безбеднија пријава</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Downloads-attention-screenshot.webp" alt="Creelbox — Downloads with a link preparing, a failed link offering Sign in in Explore, and a playlist waiting for a choice" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Преузимања вам показују шта чека вас</b><br/>Линкови се припремају у позадини; неуспели нуди решење, дугачка плејлиста чека ваш избор</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Part-of-video-screenshot.webp" alt="Creelbox — Part of a video: a range bar with start and end times, chapter chips and an exact-cut option" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Преузмите само део видеа</b><br/>Изаберите почетак и крај или поглавље — Creelbox чува само тај опсег</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/8K-HDR-video-screenshot.webp" alt="Creelbox — Format screen for an 8K HDR 60 fps video: AV1 and VP9 in HDR10 and SDR, H.264 up to 1080p, Dolby, AAC and Opus audio" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>8K HDR при 60 fps</b><br/>Свака резолуција, кодек и HDR ток који видео нуди, једно поред другог</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Profile-editor-screenshot.webp" alt="Creelbox — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Уређивач профила</b><br/>Подесите профил: тип фајла, резолуцију, титлове, одредиште, шаблон назива фајла и још много тога</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-screenshot.webp" alt="Creelbox — the main screen side by side in dark and light" width="760" /><br/><sub><b>Тамно или светло, стакло или једноставно</b><br/>Четири изгледа за избор: стаклени панели преко покретног неба или мирне једнобојне површине, сваки у тамној и светлој теми</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>Профили по ставкама плејлисте</b><br/>Дајте сваком видеу сопствени профил — неке архивирајте у 4K, а остале сачувајте само као звук</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Main-screenshot.webp" alt="Creelbox — Quick Download home" /><br/><sub><b>Почетна брзог преузимања</b><br/>Налепите URL и одмах преузмите са активним профилом</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Download-profiles-screenshot.webp" alt="Creelbox — Download profiles" /><br/><sub><b>Поново употребљиви профили преузимања</b><br/>Сачувајте формат, квалитет и излаз као поставке — користите за свако преузимање</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Multi-lang-audio-support-screenshot.webp" alt="Creelbox — Multi-language audio" /><br/><sub><b>Вишејезичне аудио траке</b><br/>Изаберите тачан језик звука који видео носи</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Dolby-audio-support-screenshot.webp" alt="Creelbox — Surround / Dolby audio" /><br/><sub><b>Сараунд / Dolby звук</b><br/>Траке 5.1 и Dolby се препознају и чувају</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Bulk-urls-mode-screenshot.webp" alt="Creelbox — Bulk URL mode" /><br/><sub><b>Режим масовних URL-ова</b><br/>Налепите листу, аутоматско уклањање дупликата, ставите све у ред одједном</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Downloading-in-parallel-screenshot.webp" alt="Creelbox — Parallel download queue" /><br/><sub><b>Паралелни ред преузимања</b><br/>Више преузимања истовремено уз праћење уживо</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/sr/Download-profiles-screenshot.webp" alt="Creelbox — the profiles a download can use" /></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/sr/Profile-editor-screenshot.webp" alt="Creelbox — editing a profile: format, quality, subtitles, destination and filename" /></td>
   </tr>
 </table>
 
-<details open>
-<summary><strong>🧭 Explore: прегледајте веб унутар Creelbox-ја</strong></summary>
+## <a id="what-it-can-fetch"></a>What it can fetch
 
-- **Explore картица** — прегледајте YouTube или било који други сајт унутар Creelbox-ја и преузимајте шта нађете без копирања линкова. **Преузми · *ваш профил*** ставља у ред видео, плејлисту или канал који гледате; стрелица поред мења профиле, а чаробни штапић отвара вођено преузимање корак по корак за избор формата, титлова и још тога
-- **Преузимање десним кликом** — кликните десним тастером на било који линк видеа, плејлисте или канала у Explore-у да бисте га преузели са својим профилом, изабрали други профил у **Преузми са профилом**, отворили преузимање корак по корак или копирали линк. Не морате прво да отварате сваки видео
-- **Компактан распоред** — један клик у траци са алаткама Explore-а премешта Creelbox-јеве картице у њу и даје страници више простора
-- **Адресна трака** — унесите упит да претражите YouTube или било коју веб адресу да отворите тај сајт
-- **Преузимања која захтевају налог** — пријавите се једном у Истраживању и Creelbox може да преузима видеа које ваш налог може да гледа: ваша приватна видеа, видеа са старосним ограничењем ако је налог верификован по узрасту, као и ваше листе „Гледај касније“ и „Свиђа ми се“. Пријавите се и на другим сајтовима, а њихова преузимања користе ту пријаву када им затреба. Creelbox и даље прво преузима без пријаве и користи вашу пријаву у Истраживању само када преузимање не успе из разлога који налог може да реши
-- **Користите помоћни налог** — први екран Explore-а објашњава зашто: преузимање преко налога носи извесан ризик да тај налог буде ограничен. Одјавите се из Explore-а у Подешавањима кад год желите да заборавите пријаве
-- **Блокатор огласа** — подразумевано је искључен. Један клик на штит у траци са алаткама Explore-а блокира огласе и трекере на његовим страницама, без утицаја на преузимања. YouTube се може опирати блокаторима огласа за пријављене налоге
+### Picture and sound
 
-</details>
+- Up to **8K (4320p)**, through 4K UHD, 1440p, 1080p, 720p and below
+- **60 fps and HDR10** kept as they are, never flattened
+- **AV1, VP9 and H.264** — pick the codec, or let a profile prefer one
+- **Surround and Dolby** audio tracks where a site offers them
+- **Several audio languages** on one video, chosen per download
+- **Audio only**, kept as-is or converted to MP3, M4A, Opus, WAV or FLAC
 
-<details>
-<summary><strong>🎞️ Квалитет и формати</strong></summary>
+<table>
+  <tr>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/sr/8K-HDR-video-screenshot.webp" alt="Creelbox — the format picker for an 8K HDR 60fps video" /></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/sr/Multi-lang-audio-support-screenshot.webp" alt="Creelbox — choosing between several audio languages on one video" /></td>
+  </tr>
+</table>
 
-- До **8K (4320p)**, 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p
-- **Висок број сличица и HDR** задржани без измена — 60 fps, HDR10
-- **Zvuk** — izvezi samo audio kao MP3, M4A/AAC, Opus ili WAV. U interaktivnim preuzimanjima izaberi izvorne surround/Dolby trake izvora (AC-3, E-AC-3, 5.1, DRC) kada su dostupne, ili podesi globalnu podrazumevanu opciju **Daj prednost surround / Dolby**
-- **Профили са циљем** — *Најбоља слика* (AV1 · VP9) или *Паметни TV* (MP4 · H.264), сачувани као Аутоматски, MP4, MKV или WebM без поновног кодирања. HDR је *Аутоматски* (само када ваш екран може да га прикаже), *SDR* или *HDR*
-- **Сваки кодек у свакој резолуцији** — преузимање корак по корак приказује AV1, VP9 и H.264 један поред другог за сваку резолуцију, па можете изабрати онај који ваш TV или програм за монтажу може да репродукује
-- **Знајте шта ток заиста јесте** — означене су резолуције које је YouTube увећао помоћу вештачке интелигенције, аудио језици синхронизовани вештачком интелигенцијом, токови са побољшаним битрејтом, видео снимци од 360° и оштећене копије или копије са воденим жигом. Профили прескачу токове увећане вештачком интелигенцијом осим ако их не дозволите
+### Choosing what to take
 
-</details>
+- **Part of a video** — drag a range, or pick chapters, with an exact cut when you need the frame
+- **Playlists and channels** — all of it, the first N, or the ones you tick
+- **Subtitles** in any language the site has, embedded or beside the file, with automatic captions when there is nothing else
+- **SponsorBlock** segments marked as chapters or cut out
+- **Thumbnails, chapters and metadata** written into the file
 
-<details>
-<summary><strong>🛡️ Приватност и контрола</strong></summary>
+<div align="center"><img src="../../build/screenshots/sr/Part-of-video-screenshot.webp" alt="Creelbox — taking part of a video, with a range bar and chapter chips" width="640" /></div>
 
-- 100% локална обрада — преузимања иду директно са YouTube-а на ваш диск
-- Без пријаве, без колачића, без повезаног Google налога
-- Фајлови се чувају директно у фасциклу коју одаберете
+### Where it goes
 
-</details>
+- A folder per profile, or one for everything
+- Filenames from a template — title, uploader, date, resolution, index
+- Playlists kept as folders, with an `.m3u` beside them
+- Several downloads at once, with a speed cap if you want one
 
-<details>
-<summary><strong>⚡ Радни ток</strong></summary>
+<div align="center"><img src="../../build/screenshots/sr/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — giving individual playlist items their own profile" width="820" /></div>
 
-- **Глобална пречица за преузимање** — копирајте линк у било којој апликацији и притисните `Ctrl+Shift+D` (`Cmd+Shift+D` на macOS); Creelbox га ставља у ред са вашим активним профилом без отварања прозора, а обавештење то потврђује. Подразумевано укључено, пречица се може променити
-- **Флексибилни начини покретања** — изабери вођено једно преузимање, бирач плејлиста/канала, bulk URL paste, Quick Download са сачуваним подразумеваним опцијама или прегледање и преузимање из Explore-а
-- **Централни ред за преузимања** — сваки single, playlist, bulk или quick посао стиже на једно место за напредак, паузу, наставак, отказивање, поновни покушај и контролу приоритета
-- **Праћење клипборда** — копирајте линк ка видеу и он попуњава поље за URL кад се вратите у Creelbox, уз **Опозови** ако то нисте хтели. Док је Creelbox заузет, линк чека да се вратите на картицу „URL“ (искључује се у Подешавањима)
-- **Аутоматско чишћење URL-ова** — уклања параметре праћења (`si`, `pp`, `utm_*`, `fbclid`, `gclid`) и распакује `youtube.com/redirect` линкове
-- **Режим трака** — затварање прозора одржава преузимања у позадини
-- **50 језика** — аутоматски препознаје системски локалитет, могуће пребацивање у било ком тренутку
-- **Синхронизација плејлисте** — поново проверава плејлисту у односу на локални фолдер да би прескочио већ преузете видео снимке; прави `.m3u` фајл плејлисте који се ажурира после сваког преузетог видеа
-- **Контроле брзине и pacing-а** — ограничи download bandwidth, подеси колико делова видеа се преузима истовремено и додај кашњења између request-ова уз пресете (*Искључено · Уравнотежено · Опрезно · Прилагођено*)
-- **Шаблони назива датотека** — именујте преузимања како желите помоћу `{title}`, `{uploader}`, `{id}`, `{date}`, `{year}`, `{resolution}`, `{site}`, `{categories}`, `{artist}`, `{album}`, `{track}` и `{playlist_index}`, глобално или по профилу преузимања
-- **Истовремена преузимања и аутоматско понављање** — изабери колико преузимања из реда се одвија истовремено и пусти Creelbox да понови преузимање које је наишло на проблем са мрежом или сервером, чекајући дуже пре сваког покушаја
-- **Профили по ставкама плејлисте** — доделите сваком видеу на плејлисти сопствени профил преузимања уместо једног подешавања за целу листу, па једним проласком неке можете да архивирате у пуном квалитету, а остале да сачувате само као звук
-- **Quick Download ради у позадини** — линк се одмах појављује у Преузимањима и припрема се тамо, напомена са дугметом **Прикажи** то потврђује, а поље за URL се празни за следећи линк. Покрените колико год желите док се претходни припремају
-- **Преузимања вам показују шта чека вас** — ако Creelbox не може да прочита линк, његов ред каже зашто и нуди решење: „Покушај поново“, укључивање колачића или пријаву у Explore-у. Са искљученим колачићима, **Пријава преко Explore-а** понавља покушај за вас чим се пријавите. Плејлиста дужа од вашег ограничења учитавања чека у свом реду да изаберете целу, прве ставке или преглед. Картица Преузимања броји редове који чекају вас
-- **Преузми само део видеа** — изабери почетак и крај, или поглавље, на екрану Формат и Creelbox чува само тај опсег, а у називу је опсег иза ID-а видеа. Резови падају на најближи кључни кадар; укључи прецизан рез да би се уместо тога поново кодирало
-- **Уклањај завршена преузимања** — опционо: завршено преузимање нестаје са листе 5 секунди касније. Његове датотеке остају на диску, а неуспела преузимања остају на листи
-- **Величина и Недостаје у Преузимањима** — колона **Величина** која се може сортирати показује колико простора заузима свако преузимање, а **Недостаје** означава датотеке премештене или обрисане ван Creelbox-ја
-- **Aurora или Минималистички, тамна или светла** — стаклени панели преко покретног неба или мирне пуне површине; пребацуј из подножја. Рачунари без графичког убрзања аутоматски добијају Минималистички
-- **Трака менија на Mac-у** — на macOS-у отвори Подешавања (`Cmd+,`), подеси ограничење брзине преузимања, промени стил и тему, а из траке менија отвори дневнике или сачувај датотеку дијагностике
-- **Измените профил из било ког преузимања** — подесите преузимање, па ажурирајте профил од ког је кренуло (уз преглед онога што се мења) или сачувајте подешавања као нови профил. При промени профила Creelbox пита да ли да задржи ваше измене
+## <a id="sites"></a>Sites
 
-</details>
+YouTube is the one Creelbox knows best, and the one its sign-in flow is built around. Everything yt-dlp supports works too — over two thousand sites, from Vimeo and SoundCloud to Twitch and Bandcamp. Paste a link and Creelbox will tell you what it found.
 
-<details>
-<summary><strong>📝 Титлови и постобрада</strong></summary>
-
-- **Титлови** у SRT, VTT или ASS формату — ручни или аутоматски генерисани, на свим доступним језицима
-- Чувај поред видеа, уграђај у `.mkv`, или организуј у потфасциклу `Subtitles/`
-- **Пакети само са титловима** — налепите листу URL адреса или отворите плејлисту, изаберите Титлови и добијте само датотеке титлова за сваки видео
-- **SponsorBlock** — прескочи или означи поглављима спонзоре, интра, аутра, самопромоције
-- **Уграђени метаподаци** — наслов, датум учитавања, канал, опис, минијатура и маркери поглавља уписани у фајл
-
-</details>
-
-<details>
-<summary><strong>🌐 YouTube + 2000 сајтова</strong></summary>
-
-- **YouTube — у потпуности** — видео снимци, Shorts, канали, пlejliste, YouTube Music и подкасти обрађени као извори прве класе
-- **Преко 2000 других сајтова** путем yt-dlp-а — Twitch, TikTok, Dailymotion, VK, SoundCloud, Bandcamp, archive.org, Streamable и многи други
-- **Само аудио и титлови** раде на свaком подржаном сaјту, не само на YouTube-у
-- Ако сajт промени нешто, yt-dlp испоручује исправке недељно, а Creelbox аутоматски ажурира бинарни фajл при покретању
-
-</details>
-
----
-
-## <a id="install"></a>📥 Инсталација и прво покретање
+## <a id="install"></a>Инсталација и прво покретање
 
 **Захтеви:** Windows 10/11 · macOS 13+ (Intel или Apple Silicon) · Linux (AppImage, Flatpak или tar.gz).
 
-**Windows** — download the installer or the portable build from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
+**Windows** — the installer or the portable build, from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
 
 **macOS**
 
@@ -214,15 +130,11 @@ brew install --cask MFayizE/creelbox/creelbox
 
 **Linux**
 
-AppImage:
-
 ```bash
+# AppImage
 curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
-```
 
-Flatpak:
-
-```bash
+# Flatpak
 curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
@@ -238,7 +150,7 @@ curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/insta
 [**Преузмите најновије издање →**](https://github.com/MFayizE/Creelbox/releases/latest)
 
 <details>
-<summary><strong><a id="windows-first-launch"></a>🪟 Windows: прво покретање</strong></summary>
+<summary><strong><a id="windows-first-launch"></a>Windows: прво покретање</strong></summary>
 
 При prvom покретању можете видети **«Windows protected your PC»** или **«Unknown publisher»**. Ово се односи на `Creelbox-win-x64-Setup.exe` и `Creelbox-win-x64-Portable.exe`. Creelbox је бесплатан и отвореног кода, а Windows верзије нису потписане плаћеним сертификатом — због тога SmartScreen означава ове фајлове. То **не** значи аутоматски да је Creelbox несигуран. Да бисте наставили:
 
@@ -247,272 +159,69 @@ curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/insta
   <img src="../../build/win-smartscreen-run-anyway.png" width="46%" alt="SmartScreen dialog after expanding More info, showing the "Run anyway" button" />
 </div>
 
-1. Кликните **More info**.
-2. Кликните **Run anyway**.
-
-#### Ако Windows Defender означи или уклони фајл
-
-Defender хеуристика понекад означава непотписане NSIS инсталатере и Electron преносиве верзије као сумњиве. Ако Defender стави у карантин `Creelbox-win-x64-Setup.exe` или `Creelbox-win-x64-Portable.exe`, вратите га из **Windows Security → Virus & threat protection → Protection history**, а затим додајте Creelbox извршни фајл као дозвољену ставку под **Manage settings → Add or remove exclusions**. Као и у случају SmartScreen-а, покретач је недостајући потпис издавача, а не откривен малвер.
-
-> Преузимајте Creelbox искључиво са званичне GitHub Releases странице. Ако сте добили фајл са другог сајта или вам је неко послао, обришите га и преузмите свежу копију из званичног извора. Изворни код је јаван, тако да га можете сами прегледати или компајлирати ако желите.
-
 </details>
 
 <details>
-<summary><strong><a id="macos-first-launch"></a>🍎 macOS: прво покретање</strong></summary>
+<summary><strong><a id="macos-first-launch"></a>macOS: прво покретање</strong></summary>
 
-Creelbox још увек није потписан кодом за macOS, па Gatekeeper након инсталације из DMG-а може приказати застрашујући дијалог *"Creelbox.app is damaged and can't be opened"*. Та порука значи да је macOS ставио непотписану апликацију у quarantine; не значи да су фајлови апликације стварно оштећени. На актуелном macOS-у поуздано решење је Terminal:
-
-1. Превуците `Creelbox.app` са монтираног DMG у `/Applications`.
-2. Отворите Terminal и покрените ове две команде:
+The Homebrew cask handles this for you. If you downloaded the `.dmg` directly, macOS will say the app cannot be checked; open it from Finder with **Control-click → Open**, or clear the quarantine flag:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/Creelbox.app
-open /Applications/Creelbox.app
 ```
 
-Прва команда уклања quarantine атрибут са ваше инсталиране копије Creelbox. Друга покреће апликацију. `sudo` може затражити лозинку за Mac; Terminal не приказује знакове док је куцате.
-
-**Apple Silicon vs Intel:** на Mac рачунару са процесором серије M (M1 / M2 / M3 / M4), преузмите DMG за `arm64`. На Intel Mac рачунарима, преузмите DMG за `x64`. Покретање погрешне верзије ради преко Rosetta, али је приметно спорије.
-
-> macOS верзије се производе путем CI на Apple Silicon и Intel покретачима. Ако наиђете на проблеме, [отворите пријаву](../../../../issues) — повратне информације корисника macOS-а активно обликују циклус тестирања.
-
 </details>
 
 <details>
-<summary><strong><a id="why-warning"></a>⚠️ Зашто можете видети упозорење</strong></summary>
+<summary><strong><a id="linux-first-launch"></a>Linux: прво покретање</strong></summary>
 
-Creelbox је open-source пројекат са GPLv3 лиценцом. Windows и macOS верзије **нису потписане кодом** — сертификати Apple Developer ID и Windows EV за потписивање кода коштају стотине долара годишње, које независни пројекат плаћа из сопственог џепа. Без тих потписа, Windows SmartScreen и macOS Gatekeeper ће вас упозорити при првом покретању. Упозорења значе *да ваш оперативни систем не препознаје издавача* — не значе да је Creelbox малвер.
-
-Три начина да сами проверите Creelbox, по растућој строгости:
-
-- **Прочитајте изворни код.** Свака линија је на [GitHub](https://github.com/MFayizE/Creelbox)-у и можете [изградити апликацију из изворног кода](#tech).
-- **Проверите SHA256.** Упоредите свој фајл са објављеним [`SHA256SUMS`](../../../../releases/latest) — погледајте [Верификујте преузимање](#verify) испод.
-- **Покрените скенирање треће стране.** Отпремите фајл на [VirusTotal](https://www.virustotal.com).
-
-</details>
-
-<details>
-<summary><strong><a id="linux-first-launch"></a>🐧 Linux: прво покретање</strong></summary>
-
-AppImage-ови се покрећу директно — без инсталације. Само треба означити фајл као извршни.
-
-**Менаџер фајлова:** кликните десним тастером на `.AppImage` → **Своjства** → **Дозволе** → омогућите **Дозволи извршавање фајла као програм**, затим двокликните.
-
-**Терминал:**
+The AppImage needs the executable bit (`chmod +x`). Flatpak and tar.gz builds run as they are. On Wayland, Creelbox uses the portal for file dialogs.
 
 ```bash
 chmod +x Creelbox-linux-x64.AppImage
 ./Creelbox-linux-x64.AppImage
 ```
 
-Ако покретање и даље не успе, покрените без монтирања — FUSE пакет није потребан:
-
-```bash
-./Creelbox-linux-x64.AppImage --appimage-extract-and-run
-```
-
-**Опционална интеграција са десктопом:** инсталирајте [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher) једном, и свака AppImage коју двокликнете аутоматски се региструје у менију покретача — без ручног креирања `.desktop` фајлова.
-
-**Обична архива (без FUSE, без инсталације):**
-
-`.tar.gz` издање је иста апликација без AppImage омотача — распакујте било где и покрените. Без инсталатера и без FUSE пакета.
-
-```bash
-tar xzf Creelbox-linux-x64.tar.gz
-./Creelbox-linux-x64/creelbox
-```
-
-**Linux преузимања на страници издања су само x86_64.** На ARM64 машинама (Raspberry Pi, Asahi Linux) Flatpak се инсталира, али не успева при покретању уз `bwrap: execvp ldconfig: Exec format error`.
-
 </details>
 
-<details>
-<summary><strong><a id="verify"></a>🔐 Верификујте преузимање (SHA256)</strong></summary>
+## <a id="privacy"></a>Приватност
 
-Свако издање објављује `SHA256SUMS` фајл поред бинарних датотека. Да бисте проверили да ваше преузимање није оштећено или измењено у транзиту, хешујте свој фајл локално и упоредите га са линијом у `SHA256SUMS`. Отворите страницу најновијег издања → **Assets** → преузмите `SHA256SUMS`.
+- **Nothing is sent anywhere.** No telemetry, no analytics, no crash reporting, no account. The only traffic Creelbox makes is to the sites you point it at, and to GitHub for its own updates and for yt-dlp and FFmpeg.
+- **Sign-ins stay on your machine.** When you sign in inside Explore, the session lives in a browser profile on your disk, in its own partition. Creelbox never reads it out, never copies it, and never uploads it.
+- **Downloads are local.** The files are fetched by yt-dlp and muxed by FFmpeg on your own machine. There is no server in the middle and no queue shared with anyone.
+- **Your library is yours.** The queue and the profiles are plain files under your user data folder. Delete them and Creelbox forgets.
 
-**Windows (PowerShell or Command Prompt):**
+## <a id="questions"></a>ЧПП
+
+<details><summary><strong>Је ли заиста бесплатно?</strong></summary><br/>Да — GPLv3 лиценца, без премијум нивоа, без ограничавања функција.</details>
+<details><summary><strong>Које квалитете видеа могу да преузмем?</strong></summary><br/>Све што YouTube служи: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p, плус само аудио. Токови са 60 fps и HDR задржавају се без измена, а преузимање корак по корак вам омогућава да за сваку резолуцију изаберете AV1, VP9 или H.264.</details>
+<details><summary><strong>Могу ли извући само аудио као MP3?</strong></summary><br/>Da. Izaberi *samo audio* u meniju formata, pa zatim MP3, M4A/AAC, Opus ili WAV.</details>
+<details><summary><strong>Како да преузмем видеа за која је потребан YouTube налог?</strong></summary><br/>Пријавите се једном у картици Истраживање. Creelbox тада може да преузима видеа које ваш налог може да гледа: ваша приватна видеа, видеа са старосним ограничењем ако је налог верификован по узрасту, као и ваше листе „Гледај касније“ и „Свиђа ми се“. Пријаву користи само када преузимање не успе из разлога који налог може да реши; све остало се преузима као и раније. То је опција **Пријава у Истраживању**, наведена прва и означена као „Препоручено“ у подешавањима колачића, а Creelbox је сам бира када први пут отворите Истраживање. Документација yt-dlp-а напомиње да [аутоматизација са пријављеним налогом може означити ваш Google налог](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), па је безбедније користити помоћни налог.</details>
+<details><summary><strong>Хоће ли наставити да ради кад YouTube нешто промени?</strong></summary><br/>yt-dlp се аутоматски ажурира при покретању, а Creelbox брзо објављује исправке када YouTube нешто промени. Када преузимање захтева пријаву, Creelbox користи вашу пријаву у Истраживању ако сте се тамо пријавили, а у подешавањима колачића доступни су и колачићи из датотеке или вашег прегледача.</details>
+<details><summary><strong>На којим је језицима Creelbox доступан?</strong></summary><br/>50 језика је доступно одмах: Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文. Creelbox при првом покретању аутоматски препознаје језик оперативног система, а језик можеш променити у било ком тренутку преко бирача језика у траци са алаткама. Runtime locale JSON је у src/shared/i18n/locales/, а PO каталози за преводиоце су у i18n/locales/ — отвори PR на GitHub-у да допринесеш.</details>
+<details><summary><strong>Да ли треба да инсталирам нешто друго?</strong></summary><br/>Не. yt-dlp, ffmpeg и ffprobe се аутоматски преузимају при првом покретању и кеширају на вашем рачунару. Након тога није потребно додатно подешавање.</details>
+<details><summary><strong>Могу ли преузети плејлисте или целе канале?</strong></summary><br/>Да — обоје. Налепи playlist или channel URL (нпр. `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); изабери колико entries да се скенира, па стави целу листу у queue или изабери појединачне видео снимке. Date-range filters стижу ускоро.</details>
+
+## <a id="when-something-goes-wrong"></a>When something goes wrong
+
+Each failed row says what happened in its own words, and the panel beside it holds the log. If you need the app's own log — for an issue report, say — run it from a terminal:
 
 ```powershell
-certutil -hashfile Creelbox-win-x64-Setup.exe SHA256
+# Windows (portable) — PowerShell, from the folder holding the exe
+.\Creelbox-win-x64-Portable.exe --enable-logging --v=1
 ```
-
-**macOS (Terminal):**
 
 ```bash
-shasum -a 256 Creelbox-mac-arm64.dmg
+# macOS
+/Applications/Creelbox.app/Contents/MacOS/Creelbox --enable-logging --v=1
+
+# Linux (AppImage)
+./Creelbox-linux-x64.AppImage --enable-logging --v=1
 ```
 
-**Linux (Terminal):**
+Settings also has a **Save diagnostics** button, which writes a single file with the versions and the recent log, ready to attach.
 
-```bash
-sha256sum Creelbox-linux-x64.AppImage
-```
-
-Желите скенирање малвера треће стране? Отпремите фајл на [VirusTotal](https://www.virustotal.com). Неколико генеричко-хеуристичких означавања од стране мањих машина је нормално за непотписане Electron апликације; масовна откривања од стране главних машина би представљала прави разлог за забринутост.
-
-</details>
-
-<details>
-<summary><strong>📦 Windows: Инсталатер vs Преносиви</strong></summary>
-
-|               | NSIS Инсталатер | Преносиви `.exe` |
-| ------------- | :----------------------: | :---------------------: |
-| Потребна инсталација | Да  | Не — покрени са било ког места  |
-| Аутоматска ажурирања | ✅ унутар апликације  | ❌ ручно преузимање  |
-| Брзина покретања | ✅ брже  | ⚠️ спорије хладно покретање  |
-| Додаје у Start мени |            ✅            |           ❌            |
-| Лако деинсталирање |            ✅            | ❌ обришите фајл  |
-
-**Препорука:** користите NSIS инсталатер за аутоматска ажурирања и брже покретање. Користите преносиви `.exe` за опцију без инсталације и регистра.
-
-</details>
-
----
-
-## <a id="why"></a>⚖️ Зашто Creelbox
-
-Поређење са најчешћим алтернативама:
-
-|            | Creelbox | Typical free yt-dlp GUI | 4K Video Downloader | JDownloader |     Online converters      | Browser extensions |
-| ---------- | :----: | :---------------------: | :-----------------: | :---------: | :------------------------: | :----------------: |
-| Уграђени прегледач (прегледање, пријава, преузимање) |   ✅   |           ❌            |         ⚠️          |     ❌      |             ❌             |        N/A         |
-| Видео снимци које ваш налог може да гледа, без извоза колачића |   ✅   |           ⚠️            |         ⚠️          |     ⚠️      |             ❌             |         ⚠️         |
-| Бесплатно, без премијум нивоа |   ✅   |           ✅            |         ⚠️          |     ✅      |             ⚠️             |         ⚠️         |
-| Отворени код |   ✅   |           ✅            |         ❌          |     ❌      |             ❌             |         ⚠️         |
-| Само локална обрада |   ✅   |           ✅            |         ✅          |     ✅      |             ❌             |         ✅         |
-| Без ограничења употребе |   ✅   |           ✅            |         ⚠️          |     ✅      |             🚫             |         ⚠️         |
-| Кроссплатформна десктоп апликација |   ✅   |           ⚠️            |         ✅          |     ✅      |            N/A             |         ❌         |
-| Титлови + SponsorBlock |   ✅   |           ⚠️            |         ⚠️          |     ❌      |             ❌             |         ❌         |
-
-⚠️ = делимично или само у плаћеној верзији. Пријава унутар апликације за приватна видеа у 4K Video Downloader-у је плаћена функција; већина бесплатних GUI-ја за yt-dlp прихвата само фајл са колачићима или чита колачиће из вашег веб претраживача.
-
-Creelbox је направљен за једну ствар: чист локални фајл, било да налепите URL или пронађете видео у Explore-у. Без додатне продаје, без прикупљања података.
-
-### <a id="why-explore"></a>🧭 Шта обичан омотач за yt-dlp не може: картица Explore
-
-Већина бесплатних YouTube преузимача је само поље за URL изнад yt-dlp-а. Creelbox такође користи yt-dlp, али има и **Истраживање**, прегледач уграђен у апликацију који отвара YouTube или било који други сајт. Истраживање додаје оно што поље за URL не може:
-
-- **Видео снимци које ваш налог може да гледа, без извоза колачића** — ваши приватни видео снимци, ваше листе „Гледај касније“ и „Свиђа ми се“, видеа са старосним ограничењем на налогу верификованом по узрасту и странице на другим сајтовима које захтевају вашу пријаву. Обичном омотачу треба извоз cookies.txt или чита колачиће вашег веб прегледача. У Creelbox-ју се једном пријавите у Истраживању, а он ради остало
-- **Без копирања линкова** — пронађите видео, плејлисту или канал у Explore-у и преузмите га једним кликом, или кликните десним тастером на било који линк на страници
-- **Блокатор огласа када вам затреба** — један клик на штит блокира огласе и трекере на страницама Explore-а
-
----
-
-## <a id="privacy"></a>🔒 Приватност
-
-Преузимања се преузимају директно преко [yt-dlp](https://github.com/yt-dlp/yt-dlp) са YouTube-а у фасциклу коју одаберете — ништа не пролази кроз сервер треће стране. Историја гледања, историја преузимања, URL-ови и садржај фајлова остају на вашем уређају.
-
-**Без праћења.** Creelbox шаље само анонимне извештаје који нам помажу да бројимо кориснике и решавамо проблеме — никада твоје линкове, видео снимке, датотеке или податке о налозима. Њима управљаш у Подешавањима.
-
-Истраживање чува сопствене пријаве, одвојено од твог прегледача, а увек се пријављујеш на страници самог сајта. Преузимање користи пријаву само за тај сајт, сваки пут је чита изнова и потом брише своју копију. Одјављивање из Истраживања у Подешавањима брише сачуване пријаве.
-
----
-
-## <a id="faq"></a>❓ ЧПП
-
-<details>
-<summary><strong>Је ли заиста бесплатно?</strong></summary>
-
-Да — GPLv3 лиценца, без премијум нивоа, без ограничавања функција.
-
-</details>
-
-<details>
-<summary><strong>По чему се Creelbox разликује од других GUI-ја за yt-dlp?</strong></summary>
-
-Већина бесплатних GUI-ја за yt-dlp су омотачи који примају само линк. Creelbox додаје **Истраживање**, прегледач уграђен у апликацију који отвара YouTube или било који други сајт: прегледате и преузимате без копирања линкова, а када се тамо једном пријавите, можете да преузимате видеа које ваш налог може да гледа, као што су приватна видеа, као и листе „Гледај касније“ и „Свиђа ми се“, без извоза колачића. Погледајте [Зашто Creelbox](#why).
-
-</details>
-
-<details>
-<summary><strong>Које квалитете видеа могу да преузмем?</strong></summary>
-
-Све што YouTube служи: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p, плус само аудио. Токови са 60 fps и HDR задржавају се без измена, а преузимање корак по корак вам омогућава да за сваку резолуцију изаберете AV1, VP9 или H.264.
-
-</details>
-
-<details>
-<summary><strong>Могу ли извући само аудио као MP3?</strong></summary>
-
-Da. Izaberi *samo audio* u meniju formata, pa zatim MP3, M4A/AAC, Opus ili WAV.
-
-</details>
-
-<details>
-<summary><strong>Како да преузмем видеа за која је потребан YouTube налог?</strong></summary>
-
-Пријавите се једном у картици Истраживање. Creelbox тада може да преузима видеа које ваш налог може да гледа: ваша приватна видеа, видеа са старосним ограничењем ако је налог верификован по узрасту, као и ваше листе „Гледај касније“ и „Свиђа ми се“. Пријаву користи само када преузимање не успе из разлога који налог може да реши; све остало се преузима као и раније. То је опција **Пријава у Истраживању**, наведена прва и означена као „Препоручено“ у подешавањима колачића, а Creelbox је сам бира када први пут отворите Истраживање. Документација yt-dlp-а напомиње да [аутоматизација са пријављеним налогом може означити ваш Google налог](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), па је безбедније користити помоћни налог.
-
-</details>
-
-<details>
-<summary><strong>Хоће ли наставити да ради кад YouTube нешто промени?</strong></summary>
-
-yt-dlp се аутоматски ажурира при покретању, а Creelbox брзо објављује исправке када YouTube нешто промени. Када преузимање захтева пријаву, Creelbox користи вашу пријаву у Истраживању ако сте се тамо пријавили, а у подешавањима колачића доступни су и колачићи из датотеке или вашег прегледача.
-
-</details>
-
-<details>
-<summary><strong>На којим је језицима Creelbox доступан?</strong></summary>
-
-50 језика је доступно одмах: Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文. Creelbox при првом покретању аутоматски препознаје језик оперативног система, а језик можеш променити у било ком тренутку преко бирача језика у траци са алаткама. Runtime locale JSON је у src/shared/i18n/locales/, а PO каталози за преводиоце су у i18n/locales/ — отвори PR на GitHub-у да допринесеш.
-
-</details>
-
-<details>
-<summary><strong>Да ли треба да инсталирам нешто друго?</strong></summary>
-
-Не. yt-dlp, ffmpeg и ffprobe се аутоматски преузимају при првом покретању и кеширају на вашем рачунару. Након тога није потребно додатно подешавање.
-
-</details>
-
-<details>
-<summary><strong>Могу ли преузети плејлисте или целе канале?</strong></summary>
-
-Да — обоје. Налепи playlist или channel URL (нпр. `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); изабери колико entries да се скенира, па стави целу листу у queue или изабери појединачне видео снимке. Date-range filters стижу ускоро.
-
-</details>
-
-<details>
-<summary><strong>macOS каже да је "апликација оштећена" — шта да радим?</strong></summary>
-
-То је macOS Gatekeeper који блокира непотписану апликацију, а не стварно оштећење. Команде Terminal-а за уклањање quarantine-а и покретање Creelbox погледајте у [macOS first launch](#macos-first-launch).
-
-</details>
-
-<details>
-<summary><strong>Да ли је преузимање YouTube видеа законито?</strong></summary>
-
-Зависи од ваше државе и од тога шта преузимате. Преузимајте само садржај који поседујете, садржај чије је преузимање лиценцирано или садржај који закон у вашој држави дозвољава да копирате. Одговорни сте за поштовање YouTube-ових [Услова коришћења](https://www.youtube.com/t/terms) и локалних закона о ауторским правима. Погледајте [Услове коришћења](#terms).
-
-</details>
-
----
-
-## <a id="roadmap"></a>🗺️ Планови
-
-И даље планирано — приближно по приоритету:
-
-| Функционалност    | Опис    |
-| ---------------- | ---------------- |
-| **Филтери плејлисти и канала** | Date-range filters при набрајању playlist-а или channel-а |
-| **Подешавања YouTube аудио трака** | Подесите жељену говорну језичку траку за целу апликацију, уз override по профилу када YouTube нуди више аудио трака |
-| **Јаче recovery преко retry механизма** | Нова retry путања за преузимања прекинута непоузданом или проблематичном интернет везом |
-| **Пун drawer менаџер преузимања** | Претворити queue drawer у потпунији менаџер, укључујући промену одредишних фасцикли за ставке у реду |
-| **Заказана преузимања** | Покрените ред у одређено доба (ноћна покретања) |
-| **AUR пакет** | Инсталација на Arch Linux и Omarchy помоћу `yay -S creelbox-bin` |
-
-Имате функционалност на уму? [Отворите захтев](../../../../issues) — улаз заједнице обликује приоритет.
-
----
-
-## <a id="support"></a>💖 Подржи Creelbox
-
----
-
-## <a id="tech"></a>🛠️ Израђено помоћу
+## <a id="under-the-hood"></a>Израђено помоћу
 
 <details>
 <summary><strong>Стек технологија</strong></summary>
@@ -603,108 +312,22 @@ bun run dist:win     # пакетирање Windows циљева на подрж
 
 </details>
 
----
+## <a id="contributing"></a>Contributing
 
-## <a id="troubleshooting"></a>🩺 Troubleshooting
+Issues and pull requests are welcome. `CONTRIBUTING.md` has the house rules — conventional commits, a changelog fragment per change, English-only string changes, and the checks that must pass. `AGENTS.md` describes how the codebase is meant to hang together.
 
-<details>
-<summary><strong>🖥️ App won't open / no window appears</strong></summary>
-
-The Creelbox process starts but no window shows up. Most often this is a GPU driver hang during startup. Try, in order:
-
-**1. Check the log.** It records startup, GPU info, and any crash. Path:
-
-| Platform | Path                             |
-| -------- | -------------------------------- |
-| Windows  | `%APPDATA%\creelbox\logs\main.log` |
-| macOS    | `~/Library/Logs/creelbox/main.log` |
-| Linux    | `~/.config/creelbox/logs/main.log` |
-
-**2. Launch with hardware acceleration disabled.** Open a terminal / Command Prompt and run the executable with a flag:
-
-```bash
-# Windows (Portable) — PowerShell, run from the folder containing the exe
-.\Creelbox-win-x64-Portable.exe --disable-gpu
-
-# Windows (Portable) — Command Prompt (cmd.exe), from the same folder
-Creelbox-win-x64-Portable.exe --disable-gpu
-
-# Windows (Installed) — works in both PowerShell and cmd.exe
-"%LOCALAPPDATA%\Programs\Creelbox\Creelbox.exe" --disable-gpu
-
-# macOS
-/Applications/Creelbox.app/Contents/MacOS/Creelbox --disable-gpu
-
-# Linux (AppImage)
-./Creelbox-linux-x64.AppImage --disable-gpu
-```
-
-If that works, the GPU/driver is the cause. Make the change permanent (next step).
-
-**3. Persist the flag via `argv.json`.** Create the file at:
-
-| Platform | Path                                             |
-| -------- | ------------------------------------------------ |
-| Windows  | `%APPDATA%\creelbox\argv.json`                     |
-| macOS    | `~/Library/Application Support/creelbox/argv.json` |
-| Linux    | `~/.config/creelbox/argv.json`                     |
-
-On Flatpak, both `main.log` and `argv.json` live under
-`~/.var/app/io.github.MFayizE.Creelbox/config/creelbox/`
-(for example `logs/main.log`).
-
-With contents:
-
-```json
-{ "disable-hardware-acceleration": true }
-```
-
-Creelbox reads this before opening any window, so it works even when the window never appeared.
-
-**4. Other flags worth trying** (combine if needed): `--disable-software-rasterizer`, `--disable-gpu-sandbox`, `--in-process-gpu`.
-
-**5. Stale window position.** If the window may be opening off-screen (multi-monitor change since last run), delete `<userData>\window-state.json` and relaunch.
-
-**6. Still stuck?** Open an issue with your OS version and any output from running with `--enable-logging --v=1`. If the app window does open, attach the file from **Settings → Save diagnostics file**: it holds both logs and your app details, with your user folder name removed. Otherwise attach `main.log`.
-
-</details>
-
----
-
-## <a id="terms"></a>📜 Услови коришћења
+## <a id="terms-of-use"></a>Услови коришћења
 
 Creelbox је алат искључиво за личну, приватну употребу. Ви сте искључиво одговорни за осигурање да ваша преузимања буду у складу са [Условима коришћења](https://www.youtube.com/t/terms) YouTube-а и законима о ауторским правима у вашој јурисдикцији. Немојте користити Creelbox за преузимање, репродукцију или дистрибуцију садржаја за који немате право коришћења. Програмери нису одговорни за злоупотребу.
 
-## Star History
+## <a id="licence"></a>Licence
 
-<a href="https://www.star-history.com/?repos=MFayizE%2FCreelbox&type=timeline&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&legend=top-left" />
- </picture>
-</a>
+Creelbox is free software under the **GNU GPL v3 or later**: use it, study it, change it, pass it on. It began as a fork of a GPLv3 project by Antonio Orionus, whose copyright notices are kept in `LICENSE` and `THIRD_PARTY_NOTICES.txt` as that licence requires; Creelbox is not that project, carries none of its branding, and is neither endorsed nor supported by its author. Bugs here belong in [this repository](https://github.com/MFayizE/Creelbox/issues).
 
 <div align="center">
-  <sub>GPLv3 Лиценца · Са пажњом израдио <a href="https://github.com/MFayizE">@MFayizE</a></sub>
+
+GPLv3 Лиценца · Са пажњом израдио <a href="https://github.com/MFayizE">@MFayizE</a>
+
+<sub>Последње ажурирање: 2026-12-14.</sub>
+
 </div>
-
-## Changes from upstream
-
-Creelbox is GPLv3 software derived from Arroxy. Beyond the rename, this fork:
-
-- points the updater and release publishing at this repository, not Arroxy's
-- ships no analytics: the heartbeat collector is unset and analytics default to off
-- ships no diagnostics or feedback upload endpoint
-- removes the donation addresses, QR codes and Sponsor link, which were the
-  upstream maintainer's
-- uses its own icon and application id (`com.creelbox.app`) and its own
-  `creelbox://` link scheme
-- does not publish the `yt-dlp-bridge` or `ytdlp-errors` npm packages, which
-  remain upstream's
-
-FFmpeg and yt-dlp are still fetched from Arroxy's public `arroxy-runtime-binaries`
-releases. Replace those pins with your own before relying on this in production.
-
-Full history is preserved in git; every commit before the fork point is upstream's.
-

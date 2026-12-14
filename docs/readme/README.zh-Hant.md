@@ -1,212 +1,126 @@
 <div align="center">
-  <img src="../../build/banners/zh-Hant-4a57574d3a.jpg" alt="貼上連結，或隨意瀏覽。Creelbox 的網址畫面與內建瀏覽器，正在進行下載。" width="1200" />
+  <img src="../../build/banners/zh-Hant-9905419d6e.jpg" alt="貼上連結，或隨意瀏覽。Creelbox 的網址畫面與內建瀏覽器，正在進行下載。" width="1200" />
 
 # Creelbox
 
-> **Creelbox is a fork of [Arroxy](https://github.com/Arroxy/Arroxy), and is not Arroxy.**
-> It is not published, endorsed or supported by Arroxy's maintainer. The Arroxy name and
-> logo belong to Antonio Orionus and are not used here. Do not report Creelbox bugs to
-> the Arroxy project.
-
 適用於 YouTube 和 2000 多個網站的免費開源下載工具，內建瀏覽器。支援 Windows、macOS 和 Linux。
 
-<p>
-  <img src="https://img.shields.io/badge/%E5%85%A7%E5%BB%BA%E7%80%8F%E8%A6%BD%E5%99%A8-30363d?style=flat" alt="內建瀏覽器" height="22" />
-  <img src="https://img.shields.io/badge/%E4%BD%BF%E7%94%A8%E8%87%AA%E5%B7%B1%E7%9A%84%E5%B8%B3%E8%99%9F%E7%99%BB%E5%85%A5-30363d?style=flat" alt="使用自己的帳號登入" height="22" />
-  <img src="https://img.shields.io/badge/%E6%9C%80%E9%AB%98%208K-30363d?style=flat" alt="最高 8K" height="22" />
-  <img src="https://img.shields.io/badge/60%20%E5%BD%B1%E6%A0%BC%2F%E7%A7%92-30363d?style=flat" alt="60 影格/秒" height="22" />
-  <img src="https://img.shields.io/badge/HDR-30363d?style=flat" alt="HDR" height="22" />
-  <img src="https://img.shields.io/badge/Dolby%20%E9%9F%B3%E8%A8%8A-30363d?style=flat" alt="Dolby 音訊" height="22" />
-  <img src="https://img.shields.io/badge/%E5%BD%B1%E7%89%87%E7%89%87%E6%AE%B5-30363d?style=flat" alt="影片片段" height="22" />
-  <img src="https://img.shields.io/badge/%E6%92%AD%E6%94%BE%E6%B8%85%E5%96%AE-30363d?style=flat" alt="播放清單" height="22" />
-  <img src="https://img.shields.io/badge/Shorts-30363d?style=flat" alt="Shorts" height="22" />
-  <img src="https://img.shields.io/badge/MP3-30363d?style=flat" alt="MP3" height="22" />
-  <img src="https://img.shields.io/badge/%E5%AD%97%E5%B9%95-30363d?style=flat" alt="字幕" height="22" />
-  <img src="https://img.shields.io/badge/SponsorBlock-30363d?style=flat" alt="SponsorBlock" height="22" />
-  <img src="https://img.shields.io/badge/2000%20%E5%A4%9A%E5%80%8B%E7%B6%B2%E7%AB%99-30363d?style=flat" alt="2000 多個網站" height="22" />
-</p>
+**No ads. No accounts. No upsell. Nothing leaves your machine but the download itself.**
 
-[**↓ 安裝 Creelbox**](#install) &nbsp;·&nbsp; [**官網**](https://creelbox.com/)
+[**↓ 安裝 Creelbox**](#install) &nbsp;·&nbsp; [Build from source](#under-the-hood)
 
-[Windows 首次啟動](#windows-first-launch) · [macOS 首次啟動](#macos-first-launch) · [Linux 首次啟動](#linux-first-launch)
-
-[![釋出](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=blueviolet)](https://github.com/MFayizE/Creelbox/releases/latest) [![建置](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![授權條款](https://img.shields.io/badge/license-GPLv3-blue) ![語言](https://img.shields.io/badge/i18n-50_languages-blue)
+[![釋出](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![建置](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![授權條款](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18) ![語言](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
 **閱讀語言：** [Afaan Oromoo](README.om.md) · [Bahasa Indonesia](README.id.md) · [Català](README.ca.md) · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Deutsch](README.de.md) · [Eesti](README.et.md) · [English](../../README.md) · [Español](README.es.md) · [Euskara](README.eu.md) · [Français](README.fr.md) · [Galego](README.gl.md) · [Hrvatski](README.hr.md) · [Italiano](README.it.md) · [Kiswahili](README.sw.md) · [Latviešu](README.lv.md) · [Lietuvių](README.lt.md) · [Magyar](README.hu.md) · [Nederlands](README.nl.md) · [Norsk bokmål](README.nb.md) · [O'zbekcha](README.uz.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Română](README.ro.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md) · [Suomi](README.fi.md) · [Svenska](README.sv.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [አማርኛ](README.am.md) · [עברית](README.he.md) · [العربية](README.ar.md) · [اردو](README.ur.md) · [پښتو](README.ps.md) · [فارسی](README.fa.md) · [বাংলা](README.bn.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [မြန်မာဘာသာ](README.my.md) · [ខ្មែរ](README.km.md) · [Ελληνικά](README.el.md) · [Български](README.bg.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **繁體中文**
 
-<table>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Main-screenshot.webp" alt="Creelbox — Quick Download home" /></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing YouTube, with the Download button for the active profile" /></td>
-  </tr>
-</table>
-
-無廣告、無使用限制，也不會誘導你付費升級。
-
-[![Ask a question or report a bug](https://img.shields.io/badge/Ask%20a%20question%20or%20report%20a%20bug-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/issues)
-
-如果 Creelbox 幫你節省了時間，點個 ⭐ 讓更多人發現它。
-
 </div>
 
-## 瀏覽、登入、下載
-
-**貼上連結，或直接在應用程式內瀏覽。** 在探索分頁下載你正在瀏覽的影片、播放清單或頻道，也可以對連結按右鍵進行下載。
-
-在某個網站登入一次，即可下載你的帳號有權存取的內容，包括私人影片、「稍後觀看」和「喜歡的影片」清單。無需匯出 Cookie。[進一步瞭解探索](#why-explore)。
-
-_最後更新：2026-12-12。_
-
-> 🌐 這是 AI 輔助翻譯。[英文 README](../../README.md) 是內容基準。發現錯誤？歡迎 [建立 PR](../../../../pulls)。
-
----
+<table>
+  <tr>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/zh-Hant/Main-screenshot.webp" alt="Creelbox — the URL screen with a link ready to download" /></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/zh-Hant/Explore-browsing-screenshot.webp" alt="Creelbox — Explore browsing a video page, with the download button for the active profile" /></td>
+  </tr>
+</table>
 
 ## 目錄
 
-- [✨ 功能](#features)
-- [📥 安裝和首次啟動](#install)
-  - [Windows 首次啟動](#windows-first-launch)
-  - [macOS 首次啟動](#macos-first-launch)
-  - [為什麼可能會看到警告](#why-warning)
-  - [Linux 首次啟動](#linux-first-launch)
-  - [驗證你的下載（SHA256）](#verify)
-- [⚖️ 為什麼選 Creelbox](#why)
-- [🔒 隱私](#privacy)
-- [❓ 常見問題](#faq)
-- [🗺️ 開發藍圖](#roadmap)
-- [💖 支援 Creelbox](#support)
-- [🛠️ 技術堆疊](#tech)
-- [📜 使用條款](#terms)
+- [Three ways to start a download](#three-ways-to-start-a-download)
+- [The four screens](#the-four-screens)
+- [What it can fetch](#what-it-can-fetch)
+- [Sites](#sites)
+- [安裝和首次啟動](#install)
+- [隱私](#privacy)
+- [常見問題](#questions)
+- [When something goes wrong](#when-something-goes-wrong)
+- [技術堆疊](#under-the-hood)
+- [Contributing](#contributing)
+- [使用條款](#terms-of-use) · [Licence](#licence)
 
----
+## <a id="three-ways-to-start-a-download"></a>Three ways to start a download
 
-## <a id="features"></a>✨ 功能
+| | |
+| --- | --- |
+| **Paste a link** | Copy an address anywhere and Creelbox has it waiting when you switch to it. One click sends it to the queue with your chosen profile; one more opens the full format picker instead. |
+| **Browse to it** | Explore is a real browser inside the app, with tabs. Find the video the way you normally would, then press Download. Right-click any link to send that one instead. |
+| **Use the hotkey** | A global shortcut grabs whatever link is on the clipboard without bringing the window forward, so a download can start while you keep reading. |
 
-<table align="center" width="100%">
+## <a id="the-four-screens"></a>The four screens
+
+### URL
+
+Where a link becomes a download. Paste one and Creelbox reads what is actually there — a single video, a playlist, a channel, a live stream — and offers the choices that fit it. Several links at once are fine: each gets its own row.
+
+<div align="center"><img src="../../build/screenshots/zh-Hant/Bulk-urls-mode-screenshot.webp" alt="Creelbox — several links pasted at once, each with its own row" width="820" /></div>
+
+### Explore
+
+A browser with its own tabs, each one live: leave a tab and come back to find it where you left it, still scrolled, still playing. Sign in to a site here and Creelbox can fetch what your own account can see, with no cookie file to export. A detector lists every playable stream on the page.
+
+<div align="center"><img src="../../build/screenshots/zh-Hant/Explore-screenshot.webp" alt="Creelbox — Explore, suggesting a secondary account before you sign in" width="820" /></div>
+
+### Downloads
+
+Everything in flight and everything finished, as a table you can sort and search or as cards. Filter by state, by what a row saves, or by the site it came from. Tick several and act on them together. Each row carries the one action its state calls for, and the panel beside it holds the detail, the files written, and the log of what actually happened.
+
+<div align="center"><img src="../../build/screenshots/zh-Hant/Downloading-in-parallel-screenshot.webp" alt="Creelbox — the Downloads screen with several transfers running" width="820" /></div>
+
+### Profiles
+
+A profile is a saved answer to "how should this be downloaded" — format, quality, subtitles, where it lands, how it is named. Pin the ones you use, switch between them from any screen, and set a different one per playlist item when a single answer will not do.
+
+<table>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing a video page, with the Download button for the active profile" width="760" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Explore</b><br/>在 Creelbox 內瀏覽 YouTube 或任何其他網站，用目前設定下載你正在看的頁面</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Explore-screenshot.webp" alt="Creelbox — Explore first-run screen recommending a secondary account" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Explore 首屏</b><br/>快速了解 Explore，以及為什麼用備用帳號登入更安全</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Downloads-attention-screenshot.webp" alt="Creelbox — Downloads with a link preparing, a failed link offering Sign in in Explore, and a playlist waiting for a choice" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>「下載」告訴你哪些需要處理</b><br/>連結在背景準備；失敗的會提供解決辦法，較長的播放清單則等你選擇</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Part-of-video-screenshot.webp" alt="Creelbox — Part of a video: a range bar with start and end times, chapter chips and an exact-cut option" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>只下載影片的一部分</b><br/>選擇開始與結束時間，或某個章節 — Creelbox 只會儲存該範圍</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/8K-HDR-video-screenshot.webp" alt="Creelbox — Format screen for an 8K HDR 60 fps video: AV1 and VP9 in HDR10 and SDR, H.264 up to 1080p, Dolby, AAC and Opus audio" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>8K HDR 60 幀</b><br/>影片提供的每種解析度、編碼與 HDR 串流，並排呈現</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Profile-editor-screenshot.webp" alt="Creelbox — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>設定檔編輯器</b><br/>細部調整設定檔：檔案類型、解析度、字幕、儲存位置、檔名範本等</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-screenshot.webp" alt="Creelbox — the main screen side by side in dark and light" width="760" /><br/><sub><b>深色或淺色，玻璃或純色</b><br/>四種外觀任你選：動態天空上的玻璃面板，或安靜的純色介面，皆提供深色與淺色</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>播放清單逐項設定</b><br/>為每個影片指定各自的設定——部分存為 4K，其餘僅存為音訊</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Main-screenshot.webp" alt="Creelbox — Quick Download home" /><br/><sub><b>快速下載首頁</b><br/>貼上網址，用目前設定一鍵下載</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Download-profiles-screenshot.webp" alt="Creelbox — Download profiles" /><br/><sub><b>可重複使用的下載設定</b><br/>將格式、畫質和輸出儲存為預設——每次下載重複使用</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Multi-lang-audio-support-screenshot.webp" alt="Creelbox — Multi-language audio" /><br/><sub><b>多語言音軌</b><br/>精確選擇影片自帶的音訊語言</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Dolby-audio-support-screenshot.webp" alt="Creelbox — Surround / Dolby audio" /><br/><sub><b>環繞聲 / Dolby 音訊</b><br/>識別並保留 5.1 和 Dolby 音軌</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Bulk-urls-mode-screenshot.webp" alt="Creelbox — Bulk URL mode" /><br/><sub><b>批次網址模式</b><br/>貼上清單，自動去重，一次全部加入佇列</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Downloading-in-parallel-screenshot.webp" alt="Creelbox — Parallel download queue" /><br/><sub><b>並行下載佇列</b><br/>多個下載同時進行，即時顯示進度</sub></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/zh-Hant/Download-profiles-screenshot.webp" alt="Creelbox — the profiles a download can use" /></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/zh-Hant/Profile-editor-screenshot.webp" alt="Creelbox — editing a profile: format, quality, subtitles, destination and filename" /></td>
   </tr>
 </table>
 
-<details open>
-<summary><strong>🧭 Explore：在 Creelbox 內瀏覽網頁</strong></summary>
+## <a id="what-it-can-fetch"></a>What it can fetch
 
-- **Explore 分頁** — 在 Creelbox 內瀏覽 YouTube 或任何其他網站，不必複製連結就能下載你找到的內容。**下載 · *你的設定*** 會把你正在看的影片、播放清單或頻道加入佇列；旁邊的箭頭可切換設定，魔術棒則開啟逐步下載，讓你選擇格式、字幕等
-- **按右鍵下載** — 在 Explore 中對任何影片、播放清單或頻道連結按右鍵，即可用你的設定下載、從 **使用設定檔下載** 選擇其他設定、開啟逐步下載，或複製連結。不必先逐一開啟影片
-- **精簡版面** — 在 Explore 工具列按一下，就會把 Creelbox 的分頁移進去，讓頁面有更多空間
-- **位址列** — 輸入文字即可搜尋 YouTube，或輸入任何網址開啟該網站
-- **需要帳號的下載** — 在 Explore 登入一次，Creelbox 就能下載你的帳號可觀看的影片：你的私人影片、已通過年齡驗證的帳號可看的年齡限制影片，以及你的「稍後觀看」和「喜歡的影片」清單。你也可以在 Explore 登入其他網站，這些網站的下載在需要時會使用該登入。Creelbox 仍預設先在未登入狀態下下載，只有當下載因帳號可解決的原因失敗時才會使用你在 Explore 的登入
-- **建議使用備用帳號** — Explore 的首屏會說明原因：使用帳號下載有一定風險，該帳號可能被限制。想清除所有登入時，隨時可在設定中登出 Explore
-- **廣告攔截** — 預設關閉。點一下 Explore 工具列上的盾牌，即可攔截其頁面上的廣告和追蹤器，不影響下載。對已登入的帳號，YouTube 可能會抵制廣告攔截
+### Picture and sound
 
-</details>
+- Up to **8K (4320p)**, through 4K UHD, 1440p, 1080p, 720p and below
+- **60 fps and HDR10** kept as they are, never flattened
+- **AV1, VP9 and H.264** — pick the codec, or let a profile prefer one
+- **Surround and Dolby** audio tracks where a site offers them
+- **Several audio languages** on one video, chosen per download
+- **Audio only**, kept as-is or converted to MP3, M4A, Opus, WAV or FLAC
 
-<details>
-<summary><strong>🎞️ 畫質與格式</strong></summary>
+<table>
+  <tr>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/zh-Hant/8K-HDR-video-screenshot.webp" alt="Creelbox — the format picker for an 8K HDR 60fps video" /></td>
+    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/zh-Hant/Multi-lang-audio-support-screenshot.webp" alt="Creelbox — choosing between several audio languages on one video" /></td>
+  </tr>
+</table>
 
-- 最高 **8K（4320p）**、4K UHD（2160p）、1440p、1080p、720p、480p、360p
-- **高影格率與 HDR**依原樣保留 — 60 fps、HDR10
-- **音訊** — 將僅音訊匯出為 MP3、M4A/AAC、Opus 或 WAV。在互動式下載中，可用時選擇來源的原生環繞聲/Dolby 音軌（AC-3、E-AC-3、5.1、DRC），或設定全域預設 **優先環繞聲 / Dolby**
-- **有目標的設定檔** — *最佳畫質*（AV1 · VP9）或 *智慧型電視*（MP4 · H.264），不重新編碼即可儲存為自動、MP4、MKV 或 WebM。HDR 可選 *自動*（僅在螢幕能顯示時）、*SDR* 或 *HDR*
-- **每種解析度都有每種編碼** — 逐步下載會在每個解析度下並列顯示 AV1、VP9 和 H.264，讓你挑選電視或剪輯軟體能播放的那一種
-- **看清串流的真實情況** — YouTube 以 AI 放大的尺寸、AI 配音的音訊語言、增強位元率的串流、360° 影片，以及損毀或有浮水印的副本都會被標示。除非你允許，設定檔會略過 AI 放大的串流
+### Choosing what to take
 
-</details>
+- **Part of a video** — drag a range, or pick chapters, with an exact cut when you need the frame
+- **Playlists and channels** — all of it, the first N, or the ones you tick
+- **Subtitles** in any language the site has, embedded or beside the file, with automatic captions when there is nothing else
+- **SponsorBlock** segments marked as chapters or cut out
+- **Thumbnails, chapters and metadata** written into the file
 
-<details>
-<summary><strong>🛡️ 隱私與控制</strong></summary>
+<div align="center"><img src="../../build/screenshots/zh-Hant/Part-of-video-screenshot.webp" alt="Creelbox — taking part of a video, with a range bar and chapter chips" width="640" /></div>
 
-- 100% 本機處理 — 下載直接從 YouTube 到你的硬碟
-- 無登入、無 Cookie、無 Google 帳號繫結
-- 檔案直接儲存到你選擇的資料夾
+### Where it goes
 
-</details>
+- A folder per profile, or one for everything
+- Filenames from a template — title, uploader, date, resolution, index
+- Playlists kept as folders, with an `.m3u` beside them
+- Several downloads at once, with a speed cap if you want one
 
-<details>
-<summary><strong>⚡ 工作流程</strong></summary>
+<div align="center"><img src="../../build/screenshots/zh-Hant/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — giving individual playlist items their own profile" width="820" /></div>
 
-- **全域下載快速鍵** — 在任意應用中複製連結後按 `Ctrl+Shift+D`（macOS 為 `Cmd+Shift+D`），Creelbox 會用目前設定直接加入佇列，無需開啟視窗，並以通知確認。預設開啟，可重新繫結
-- **靈活的開始模式** — 選擇引導式單個下載、播放清單/頻道選擇器、批次貼上 URL、使用已儲存預設值的 Quick Download，或在 Explore 中瀏覽並下載
-- **中央下載佇列** — 單個、播放清單、批次或快速任務都會進入同一個地方，用於查看進度、暫停、繼續、取消、重試和控制優先順序
-- **剪貼簿監控** — 複製影片連結後，回到 Creelbox 時會自動填入 URL 輸入框；若不是你想要的，可以按 **復原**。Creelbox 忙碌時，連結會等你回到「URL」分頁再填入（可在設定中關閉）
-- **自動清理 URL** — 剝除追蹤參數（`si`、`pp`、`utm_*`、`fbclid`、`gclid`）並展開 `youtube.com/redirect` 跳轉連結
-- **托盤模式** — 關閉視窗後下載在後臺繼續執行
-- **50 種語言** — 自動檢測系統語系，可隨時切換
-- **播放清單同步** — 將播放清單與本機資料夾重新比對，跳過已下載的影片；建立一個 `.m3u` 播放清單檔案，並在每個影片下載後更新
-- **速度和節奏控制** — 限制下載頻寬、設定同時取得影片的分段數量，並用預設新增請求延遲（*關閉 · 平衡 · 謹慎 · 自訂*）
-- **檔名模板** — 使用 `{title}`、`{uploader}`、`{id}`、`{date}`、`{year}`、`{resolution}`、`{site}`、`{categories}`、`{artist}`、`{album}`、`{track}` 和 `{playlist_index}` 依你的方式命名下載檔案，可全域設定或按下載設定分別設定
-- **同時下載數與自動重試** — 選擇佇列中同時進行的下載數量，讓遇到網路或伺服器問題的下載由 Creelbox 自動重試，每次嘗試前等待更久
-- **播放清單逐項設定** — 為播放清單中的每個影片分配各自的下載設定，而不是整份清單用同一套設定，一次即可將部分影片存為完整畫質、其餘僅存為音訊
-- **Quick Download 在背景執行** — 連結會立即出現在「下載」中並在那裡準備，附有 **檢視** 的提示加以確認，URL 輸入框隨即清空，方便貼上下一個連結。前面的還在準備時，可以繼續開始任意多個
-- **「下載」會告訴你哪些需要處理** — Creelbox 讀取不了某個連結時，該列會說明原因並提供解決辦法：重試、開啟 Cookie，或在 Explore 登入。Cookie 關閉時，登入後點選 **使用 Explore 登入** 會幫你重試。超過載入上限的播放清單會在其所在列等你選擇：全部、前幾個，或先檢閱。「下載」分頁會顯示等你處理的列數
-- **只下載影片的一部分** — 在「Format」畫面選擇開始與結束時間或某個章節，Creelbox 就只儲存該範圍，檔名會在影片 ID 後加上該範圍。剪輯點會落在最近的關鍵影格上；開啟精確剪輯則改為重新編碼
-- **自動移除已完成的下載** — 選用：已完成的下載會在 5 秒後從清單中消失。檔案仍保留在磁碟上，失敗的下載則會留在清單中
-- **「下載」中的大小與缺少** — 可排序的 **大小** 欄顯示每個下載佔用多少空間，**缺少** 則標示在 Creelbox 之外被移動或刪除的檔案
-- **Aurora 或極簡，深色或淺色** — 在流動天空上的玻璃面板，或安靜的純色表面；可從頁尾切換。沒有圖形加速的電腦會自動使用極簡
-- **Mac 選單列** — 在 macOS 上，可從選單列開啟設定（`Cmd+,`）、設定下載速度限制、切換樣式與主題，並開啟記錄或儲存診斷檔案
-- **從任何下載修改設定檔** — 調整某個下載後，可以更新它所依據的設定檔（附變更預覽），或將這些設定另存為新設定檔。切換設定檔時會詢問是否保留你的修改
+## <a id="sites"></a>Sites
 
-</details>
+YouTube is the one Creelbox knows best, and the one its sign-in flow is built around. Everything yt-dlp supports works too — over two thousand sites, from Vimeo and SoundCloud to Twitch and Bandcamp. Paste a link and Creelbox will tell you what it found.
 
-<details>
-<summary><strong>📝 字幕與後處理</strong></summary>
-
-- **字幕**以 SRT、VTT 或 ASS 格式下載 — 手動或自動生成，支援任意可用語言
-- 儲存到影片旁邊、嵌入 `.mkv`，或整理到 `Subtitles/` 子資料夾
-- **僅字幕批次** — 貼上網址清單或開啟播放清單，選擇「字幕」，即可只取得每部影片的字幕檔案
-- **SponsorBlock** — 跳過或章節標記贊助商、片頭、片尾、自我推廣片段
-- **嵌入後設資料** — 標題、上傳日期、頻道、描述、封面圖和章節標記寫入檔案
-
-</details>
-
-<details>
-<summary><strong>🌐 YouTube + 2000 個網站</strong></summary>
-
-- **YouTube，全面支援** — 影片、Shorts、頻道、播放清單、YouTube Music 和Podcast作為一等來源處理
-- **透過 yt-dlp 支援 2000+ 個其他網站** — Twitch、TikTok、Dailymotion、VK、SoundCloud、Bandcamp、archive.org、Streamable 等眾多網站
-- **僅音訊和字幕**在所有支援的網站上均可使用，不限於 YouTube
-- 若某個網站發生變化，yt-dlp 每週釋出修復，Creelbox 在啟動時自動更新二進位檔
-
-</details>
-
----
-
-## <a id="install"></a>📥 安裝和首次啟動
+## <a id="install"></a>安裝和首次啟動
 
 **系統需求：** Windows 10/11 · macOS 13+（Intel 或 Apple Silicon）· Linux（AppImage、Flatpak 或 tar.gz）。
 
-**Windows** — download the installer or the portable build from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
+**Windows** — the installer or the portable build, from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
 
 **macOS**
 
@@ -216,15 +130,11 @@ brew install --cask MFayizE/creelbox/creelbox
 
 **Linux**
 
-AppImage:
-
 ```bash
+# AppImage
 curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
-```
 
-Flatpak:
-
-```bash
+# Flatpak
 curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
@@ -240,7 +150,7 @@ curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/insta
 [**取得最新版本 →**](https://github.com/MFayizE/Creelbox/releases/latest)
 
 <details>
-<summary><strong><a id="windows-first-launch"></a>🪟 Windows 首次啟動</strong></summary>
+<summary><strong><a id="windows-first-launch"></a>Windows 首次啟動</strong></summary>
 
 首次啟動時，您可能會看到 **«Windows protected your PC»** 或 **«Unknown publisher»**。這適用於 `Creelbox-win-x64-Setup.exe` 和 `Creelbox-win-x64-Portable.exe`。Creelbox 是免費開源軟體，Windows 版本未使用付費憑證籤名，這正是 SmartScreen 將它們標示的原因。這**不**代表 Creelbox 自動就是不安全的。要繼續操作：
 
@@ -249,272 +159,69 @@ curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/insta
   <img src="../../build/win-smartscreen-run-anyway.png" width="46%" alt="SmartScreen dialog after expanding More info, showing the "Run anyway" button" />
 </div>
 
-1. 點選 **More info**。
-2. 點選 **Run anyway**。
-
-#### 如果 Windows Defender 標記或刪除了檔案
-
-Defender 啟發式規則有時會將未簽名的 NSIS 安裝套件和 Electron 可攜版標記為可疑。如果 Defender 隔離了 `Creelbox-win-x64-Setup.exe` 或 `Creelbox-win-x64-Portable.exe`，請從 **Windows Security → Virus & threat protection → Protection history** 還原，然後在 **Manage settings → Add or remove exclusions** 中將 Creelbox 可執行檔案新增為允許項。與 SmartScreen 一樣，觸發原因是缺少釋出者簽名，而非檢測到惡意軟體。
-
-> 請僅從官方 GitHub Releases 頁面下載 Creelbox。如果您從其他網站取得了該檔案，或有人傳送給您，請刪除它並從官方來源重新下載。原始碼是公開的，如果您願意，可以自行審查或編譯 Creelbox。
-
 </details>
 
 <details>
-<summary><strong><a id="macos-first-launch"></a>🍎 macOS 首次啟動</strong></summary>
+<summary><strong><a id="macos-first-launch"></a>macOS 首次啟動</strong></summary>
 
-Creelbox 還沒有為 macOS 進行程式碼簽名，所以從 DMG 安裝後，Gatekeeper 可能會顯示嚇人的 *"Creelbox.app is damaged and can't be opened"* 對話方塊。這個提示表示 macOS 將未簽名應用放入了 quarantine；並不表示應用檔案真的損壞。目前 macOS 上可靠的修復方式是 Terminal：
-
-1. 將 `Creelbox.app` 從掛載的 DMG 拖入 `/Applications`。
-2. 開啟 Terminal，執行這兩條指令：
+The Homebrew cask handles this for you. If you downloaded the `.dmg` directly, macOS will say the app cannot be checked; open it from Finder with **Control-click → Open**, or clear the quarantine flag:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/Creelbox.app
-open /Applications/Creelbox.app
 ```
 
-第一條指令會從已安裝的 Creelbox 副本中移除 quarantine 屬性。第二條指令會啟動應用。`sudo` 可能會要求輸入你的 Mac 密碼；Terminal 在輸入時不會顯示字元。
-
-**Apple Silicon vs Intel：** 在搭載 M 系列晶片（M1 / M2 / M3 / M4）的 Mac 上，請下載 `arm64` DMG。在 Intel Mac 上，請下載 `x64` DMG。執行錯誤版本仍可透過 Rosetta 啟動，但速度會明顯變慢。
-
-> macOS 建置透過 CI 在 Apple Silicon 和 Intel runner 上生成。如遇問題，請 [建立 issue](../../../../issues) — macOS 使用者意見回饋會直接影響 macOS 測試週期。
-
 </details>
 
 <details>
-<summary><strong><a id="why-warning"></a>⚠️ 為什麼可能會看到警告</strong></summary>
+<summary><strong><a id="linux-first-launch"></a>Linux 首次啟動</strong></summary>
 
-Creelbox 是開源軟體，採用 GPLv3 授權條款。Windows 和 macOS 版本**未經程式碼簽名** — Apple Developer ID 和 Windows EV 程式碼簽名憑證每年各需數百美元，對於獨立專案來說完全自掏腰包。沒有這些簽名，Windows SmartScreen 和 macOS Gatekeeper 在首次啟動時會向你發出警告。這些警告的意思是*你的系統不認識該釋出者* — 並不意味著 Creelbox 是惡意軟體。
-
-三種自行驗證 Creelbox 的方式，按嚴格程度遞增：
-
-- **查看原始碼。** 每一行都在 [GitHub](https://github.com/MFayizE/Creelbox) 上，你也可以[從原始碼建置](#tech)。
-- **驗證 SHA256。** 將你的檔案與釋出的 [`SHA256SUMS`](../../../../releases/latest) 對比 — 見下方[驗證你的下載](#verify)。
-- **執行第三方掃描。** 將檔案上傳至 [VirusTotal](https://www.virustotal.com)。
-
-</details>
-
-<details>
-<summary><strong><a id="linux-first-launch"></a>🐧 Linux 首次啟動</strong></summary>
-
-AppImage 直接執行 — 無需安裝。只需將檔案標記為可執行。
-
-**檔案管理器：** 右鍵 `.AppImage` → **屬性** → **許可權** → 啟用 **允許作為程式執行**，然後雙擊執行。
-
-**終端：**
+The AppImage needs the executable bit (`chmod +x`). Flatpak and tar.gz builds run as they are. On Wayland, Creelbox uses the portal for file dialogs.
 
 ```bash
 chmod +x Creelbox-linux-x64.AppImage
 ./Creelbox-linux-x64.AppImage
 ```
 
-如果仍無法啟動，可以不掛載直接執行 — 無需 FUSE 軟體包：
-
-```bash
-./Creelbox-linux-x64.AppImage --appimage-extract-and-run
-```
-
-**可選桌面整合：** 安裝一次 [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher)，此後雙擊任意 AppImage 即可自動註冊到啟動器選單 — 無需手動建立 `.desktop` 檔案。
-
-**普通壓縮包（無需 FUSE，無需安裝）：**
-
-`.tar.gz` 版本就是去掉 AppImage 外殼的同一個應用 — 解壓到任意位置直接執行。無需安裝程式，也無需 FUSE 軟體包。
-
-```bash
-tar xzf Creelbox-linux-x64.tar.gz
-./Creelbox-linux-x64/creelbox
-```
-
-**釋出頁面上的 Linux 下載僅提供 x86_64。** 在 ARM64 裝置（樹莓派、Asahi Linux）上 Flatpak 可以安裝，但啟動時會失敗並報 `bwrap: execvp ldconfig: Exec format error`。
-
 </details>
 
-<details>
-<summary><strong><a id="verify"></a>🔐 驗證你的下載（SHA256）</strong></summary>
+## <a id="privacy"></a>隱私
 
-每次釋出都會在二進位檔旁邊附上 `SHA256SUMS` 檔案。為確認下載檔案在傳輸過程中未被損壞或篡改，請在本機對檔案進行雜湊計算，並與 `SHA256SUMS` 中對應的行進行比對。開啟最新發布頁 → **Assets** → 下載 `SHA256SUMS`。
+- **Nothing is sent anywhere.** No telemetry, no analytics, no crash reporting, no account. The only traffic Creelbox makes is to the sites you point it at, and to GitHub for its own updates and for yt-dlp and FFmpeg.
+- **Sign-ins stay on your machine.** When you sign in inside Explore, the session lives in a browser profile on your disk, in its own partition. Creelbox never reads it out, never copies it, and never uploads it.
+- **Downloads are local.** The files are fetched by yt-dlp and muxed by FFmpeg on your own machine. There is no server in the middle and no queue shared with anyone.
+- **Your library is yours.** The queue and the profiles are plain files under your user data folder. Delete them and Creelbox forgets.
 
-**Windows (PowerShell or Command Prompt):**
+## <a id="questions"></a>常見問題
+
+<details><summary><strong>真的免費嗎？</strong></summary><br/>是的 — GPLv3 授權條款，無付費版，無功能限制。</details>
+<details><summary><strong>能下載哪些影片畫質？</strong></summary><br/>YouTube 提供的都行：8K（4320p）、4K UHD（2160p）、1440p、1080p、720p、480p、360p，以及純音訊。60 fps 和 HDR 流依原樣保留，逐步下載還能讓你在每個解析度下選擇 AV1、VP9 或 H.264。</details>
+<details><summary><strong>能將音訊提取為 MP3 嗎？</strong></summary><br/>可以。在格式選單裡選擇*僅音訊*，然後選擇 MP3、M4A/AAC、Opus 或 WAV。</details>
+<details><summary><strong>如何下載需要 YouTube 帳號的影片？</strong></summary><br/>在 Explore 分頁中登入一次。之後 Creelbox 就能下載你的帳號可觀看的影片：你的私人影片、已通過年齡驗證的帳號可看的年齡限制影片，以及你的「稍後觀看」和「喜歡的影片」清單。只有當下載因帳號可解決的原因失敗時才會使用該登入，其他下載與之前一樣。這就是 Cookie 設定中的 **Explore 登入** 選項，排在第一位並標有「推薦」，首次開啟 Explore 時 Creelbox 會為你選取它。yt-dlp 的 wiki 指出[已登入狀態下的自動化可能會標記 Google 帳號](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies)，因此使用備用帳號是更安全的選擇。</details>
+<details><summary><strong>YouTube 更新後還能繼續使用嗎？</strong></summary><br/>yt-dlp 在啟動時自動更新，YouTube 一旦發生變化，Creelbox 會及時釋出修復。當下載需要登入時，如果你已在 Explore 中登入，Creelbox 會使用該登入；Cookie 設定中還可使用來自檔案或瀏覽器的 Cookie。</details>
+<details><summary><strong>Creelbox 支援哪些語言？</strong></summary><br/>立即可用的 50 種語言：Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文。 Creelbox 會在首次啟動時自動檢測作業系統語言，你也可以隨時從工具列的語言選擇器切換。Runtime locale JSON 位於 src/shared/i18n/locales/，面向譯者的 PO catalog 位於 i18n/locales/ — 歡迎在 GitHub 上建立 PR 貢獻。</details>
+<details><summary><strong>需要額外安裝其他軟體嗎？</strong></summary><br/>不需要。yt-dlp、ffmpeg 和 ffprobe 會在首次啟動時自動下載並快取到你的電腦上。之後無需任何額外設定。</details>
+<details><summary><strong>能下載播放清單或整個頻道嗎？</strong></summary><br/>可以，兩者都支援。貼上播放清單或頻道 URL（例如 `youtube.com/@handle`、`/channel/UC…`、`/c/Name`、`/user/Old`）；選擇要掃描的項目數量，然後將整個清單加入佇列或選擇特定影片。日期範圍篩選即將推出。</details>
+
+## <a id="when-something-goes-wrong"></a>When something goes wrong
+
+Each failed row says what happened in its own words, and the panel beside it holds the log. If you need the app's own log — for an issue report, say — run it from a terminal:
 
 ```powershell
-certutil -hashfile Creelbox-win-x64-Setup.exe SHA256
+# Windows (portable) — PowerShell, from the folder holding the exe
+.\Creelbox-win-x64-Portable.exe --enable-logging --v=1
 ```
-
-**macOS (Terminal):**
 
 ```bash
-shasum -a 256 Creelbox-mac-arm64.dmg
+# macOS
+/Applications/Creelbox.app/Contents/MacOS/Creelbox --enable-logging --v=1
+
+# Linux (AppImage)
+./Creelbox-linux-x64.AppImage --enable-logging --v=1
 ```
 
-**Linux (Terminal):**
+Settings also has a **Save diagnostics** button, which writes a single file with the versions and the recent log, ready to attach.
 
-```bash
-sha256sum Creelbox-linux-x64.AppImage
-```
-
-想要第三方惡意軟體掃描？將檔案上傳到 [VirusTotal](https://www.virustotal.com)。小型引擎給出少量通用啟發式標記對於未簽名的 Electron 應用程式來說屬於正常；主流引擎大面積檢測才是真正值得警惕的情況。
-
-</details>
-
-<details>
-<summary><strong>📦 Windows：安裝版 vs 可攜版</strong></summary>
-
-|               | NSIS 安裝版 | 可攜版 `.exe` |
-| ------------- | :----------------------: | :---------------------: |
-| 需要安裝 | 是  | 否 — 任意位置直接執行  |
-| 自動更新 | ✅ 應用程式內更新  | ❌ 需手動下載  |
-| 啟動速度 | ✅ 更快  | ⚠️ 冷啟動較慢  |
-| 新增到開始選單 |            ✅            |           ❌            |
-| 解除安裝方便 |            ✅            | ❌ 刪除檔案即可  |
-
-**建議：** 使用 NSIS 安裝版以獲得自動更新和更快的啟動速度。使用可攜版 `.exe` 實現免安裝、不寫登錄檔。
-
-</details>
-
----
-
-## <a id="why"></a>⚖️ 為什麼選 Creelbox
-
-與最常見的替代方案逐項比較：
-
-|            | Creelbox | Typical free yt-dlp GUI | 4K Video Downloader | JDownloader |     Online converters      | Browser extensions |
-| ---------- | :----: | :---------------------: | :-----------------: | :---------: | :------------------------: | :----------------: |
-| 內建瀏覽器（瀏覽、登入、下載） |   ✅   |           ❌            |         ⚠️          |     ❌      |             ❌             |        N/A         |
-| 不必匯出 Cookie，就能下載你的帳號可觀看的影片 |   ✅   |           ⚠️            |         ⚠️          |     ⚠️      |             ❌             |         ⚠️         |
-| 免費，無付費版 |   ✅   |           ✅            |         ⚠️          |     ✅      |             ⚠️             |         ⚠️         |
-| 開源 |   ✅   |           ✅            |         ❌          |     ❌      |             ❌             |         ⚠️         |
-| 僅本機處理 |   ✅   |           ✅            |         ✅          |     ✅      |             ❌             |         ✅         |
-| 無使用上限 |   ✅   |           ✅            |         ⚠️          |     ✅      |             🚫             |         ⚠️         |
-| 跨平台桌面應用程式 |   ✅   |           ⚠️            |         ✅          |     ✅      |            N/A             |         ❌         |
-| 字幕 + SponsorBlock |   ✅   |           ⚠️            |         ⚠️          |     ❌      |             ❌             |         ❌         |
-
-⚠️ = 部分支援，或僅限付費版。4K Video Downloader 用於私人影片的應用程式內登入是付費功能；多數免費的 yt-dlp 圖形介面只接受 Cookie 檔案，或讀取你網頁瀏覽器中的 Cookie。
-
-Creelbox 只做一件事：無論你是貼上連結，還是在 Explore 中找到影片，都能取得乾淨的本機檔案。無付費推銷、無資料收集。
-
-### <a id="why-explore"></a>🧭 單純的 yt-dlp 包裝程式做不到的事：Explore 分頁
-
-多數免費的 YouTube 下載器只是在 yt-dlp 之上加一個網址輸入框。Creelbox 同樣使用 yt-dlp，但它還有 **Explore**，一個內建於應用程式中的瀏覽器，可開啟 YouTube 或任何其他網站。Explore 補上了網址輸入框做不到的功能：
-
-- **不必匯出 Cookie，就能下載你的帳號可觀看的影片** — 你的私人影片、你的「稍後觀看」和「喜歡的影片」清單、已通過年齡驗證的帳號上的年齡限制影片，以及其他網站上需要你登入的頁面。單純的包裝程式需要你匯出 cookies.txt，或讀取你網頁瀏覽器中的 Cookie。在 Creelbox 中，你只要在 Explore 登入一次，其餘的都交給它處理
-- **不必複製連結** — 在 Explore 中找到影片、播放清單或頻道，一鍵即可下載，或對頁面上的任何連結按右鍵
-- **需要時再開啟廣告攔截** — 點一下盾牌，Explore 就會攔截其頁面上的廣告和追蹤器
-
----
-
-## <a id="privacy"></a>🔒 隱私
-
-下載透過 [yt-dlp](https://github.com/yt-dlp/yt-dlp) 直接從 YouTube 取得到你選擇的資料夾 — 不經過任何第三方伺服器。觀看歷史、下載歷史、URL 和檔案內容均保留在你的裝置上。
-
-**不進行追蹤。** Creelbox 只傳送匿名報告，用於統計使用者人數和修正問題，絕不會傳送你的連結、影片、檔案或帳號。你可以在設定中控制這些報告。
-
-探索單獨儲存登入資訊，與瀏覽器分開，登入一律在網站自己的頁面上完成。每次下載只會使用對應網站的登入資訊，使用時重新讀取，並在結束後刪除其副本。在設定中登出探索後，儲存的登入資訊也會被清除。
-
----
-
-## <a id="faq"></a>❓ 常見問題
-
-<details>
-<summary><strong>真的免費嗎？</strong></summary>
-
-是的 — GPLv3 授權條款，無付費版，無功能限制。
-
-</details>
-
-<details>
-<summary><strong>Creelbox 和其他 yt-dlp 圖形介面有什麼不同？</strong></summary>
-
-多數免費的 yt-dlp 圖形介面只是接收連結的包裝程式。Creelbox 加入了 **Explore**，一個內建於應用程式中的瀏覽器，可開啟 YouTube 或任何其他網站：你可以邊瀏覽邊下載，無需複製連結；只要在其中登入一次，就能下載你的帳號可觀看的影片，例如你的私人影片，以及你的「稍後觀看」和「喜歡的影片」清單，無需匯出 Cookie。參見[為什麼選 Creelbox](#why)。
-
-</details>
-
-<details>
-<summary><strong>能下載哪些影片畫質？</strong></summary>
-
-YouTube 提供的都行：8K（4320p）、4K UHD（2160p）、1440p、1080p、720p、480p、360p，以及純音訊。60 fps 和 HDR 流依原樣保留，逐步下載還能讓你在每個解析度下選擇 AV1、VP9 或 H.264。
-
-</details>
-
-<details>
-<summary><strong>能將音訊提取為 MP3 嗎？</strong></summary>
-
-可以。在格式選單裡選擇*僅音訊*，然後選擇 MP3、M4A/AAC、Opus 或 WAV。
-
-</details>
-
-<details>
-<summary><strong>如何下載需要 YouTube 帳號的影片？</strong></summary>
-
-在 Explore 分頁中登入一次。之後 Creelbox 就能下載你的帳號可觀看的影片：你的私人影片、已通過年齡驗證的帳號可看的年齡限制影片，以及你的「稍後觀看」和「喜歡的影片」清單。只有當下載因帳號可解決的原因失敗時才會使用該登入，其他下載與之前一樣。這就是 Cookie 設定中的 **Explore 登入** 選項，排在第一位並標有「推薦」，首次開啟 Explore 時 Creelbox 會為你選取它。yt-dlp 的 wiki 指出[已登入狀態下的自動化可能會標記 Google 帳號](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies)，因此使用備用帳號是更安全的選擇。
-
-</details>
-
-<details>
-<summary><strong>YouTube 更新後還能繼續使用嗎？</strong></summary>
-
-yt-dlp 在啟動時自動更新，YouTube 一旦發生變化，Creelbox 會及時釋出修復。當下載需要登入時，如果你已在 Explore 中登入，Creelbox 會使用該登入；Cookie 設定中還可使用來自檔案或瀏覽器的 Cookie。
-
-</details>
-
-<details>
-<summary><strong>Creelbox 支援哪些語言？</strong></summary>
-
-立即可用的 50 種語言：Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文。 Creelbox 會在首次啟動時自動檢測作業系統語言，你也可以隨時從工具列的語言選擇器切換。Runtime locale JSON 位於 src/shared/i18n/locales/，面向譯者的 PO catalog 位於 i18n/locales/ — 歡迎在 GitHub 上建立 PR 貢獻。
-
-</details>
-
-<details>
-<summary><strong>需要額外安裝其他軟體嗎？</strong></summary>
-
-不需要。yt-dlp、ffmpeg 和 ffprobe 會在首次啟動時自動下載並快取到你的電腦上。之後無需任何額外設定。
-
-</details>
-
-<details>
-<summary><strong>能下載播放清單或整個頻道嗎？</strong></summary>
-
-可以，兩者都支援。貼上播放清單或頻道 URL（例如 `youtube.com/@handle`、`/channel/UC…`、`/c/Name`、`/user/Old`）；選擇要掃描的項目數量，然後將整個清單加入佇列或選擇特定影片。日期範圍篩選即將推出。
-
-</details>
-
-<details>
-<summary><strong>macOS 提示"應用已損壞" — 怎麼處理？</strong></summary>
-
-這是 macOS Gatekeeper 在攔截未簽名應用，並非真正損壞。請查看 [macOS first launch](#macos-first-launch)，其中有移除 quarantine 並啟動 Creelbox 的 Terminal 指令。
-
-</details>
-
-<details>
-<summary><strong>下載 YouTube 影片合法嗎？</strong></summary>
-
-這取決於你所在的國家以及你下載的內容。只下載你自己擁有的內容、已獲授權下載的內容，或你所在國家的法律允許你複製的內容。你需要自行負責遵守 YouTube 的[服務條款](https://www.youtube.com/t/terms)及當地著作權法律。參見[使用條款](#terms)。
-
-</details>
-
----
-
-## <a id="roadmap"></a>🗺️ 開發藍圖
-
-仍在計劃中 — 大致按優先順序排序：
-
-| 功能    | 描述    |
-| ---------------- | ---------------- |
-| **播放清單與頻道篩選** | 列舉播放清單或頻道時的日期範圍篩選 |
-| **YouTube 音軌偏好** | 當 YouTube 提供多個音軌時，設定全應用程式預設口語音軌，並允許每個設定單獨覆蓋 |
-| **更強的重試恢復** | 為不穩定或有問題的網路連線中斷的下載提供新的重試路徑 |
-| **完整下載管理器面板** | 將佇列面板擴充套件為更完整的管理器，包括為排隊專案更改目標資料夾 |
-| **定時下載** | 在設定時間啟動佇列（適合連夜批次下載） |
-| **AUR 套件** | 在 Arch Linux 與 Omarchy 上以 `yay -S creelbox-bin` 安裝 |
-
-有想法？[提交請求](../../../../issues) — 社羣意見決定優先順序。
-
----
-
-## <a id="support"></a>💖 支援 Creelbox
-
----
-
-## <a id="tech"></a>🛠️ 技術堆疊
+## <a id="under-the-hood"></a>技術堆疊
 
 <details>
 <summary><strong>Stack</strong></summary>
@@ -605,108 +312,22 @@ bun run dist:win     # 在受支援的主機上打包 Windows 目標
 
 </details>
 
----
+## <a id="contributing"></a>Contributing
 
-## <a id="troubleshooting"></a>🩺 Troubleshooting
+Issues and pull requests are welcome. `CONTRIBUTING.md` has the house rules — conventional commits, a changelog fragment per change, English-only string changes, and the checks that must pass. `AGENTS.md` describes how the codebase is meant to hang together.
 
-<details>
-<summary><strong>🖥️ App won't open / no window appears</strong></summary>
-
-The Creelbox process starts but no window shows up. Most often this is a GPU driver hang during startup. Try, in order:
-
-**1. Check the log.** It records startup, GPU info, and any crash. Path:
-
-| Platform | Path                             |
-| -------- | -------------------------------- |
-| Windows  | `%APPDATA%\creelbox\logs\main.log` |
-| macOS    | `~/Library/Logs/creelbox/main.log` |
-| Linux    | `~/.config/creelbox/logs/main.log` |
-
-**2. Launch with hardware acceleration disabled.** Open a terminal / Command Prompt and run the executable with a flag:
-
-```bash
-# Windows (Portable) — PowerShell, run from the folder containing the exe
-.\Creelbox-win-x64-Portable.exe --disable-gpu
-
-# Windows (Portable) — Command Prompt (cmd.exe), from the same folder
-Creelbox-win-x64-Portable.exe --disable-gpu
-
-# Windows (Installed) — works in both PowerShell and cmd.exe
-"%LOCALAPPDATA%\Programs\Creelbox\Creelbox.exe" --disable-gpu
-
-# macOS
-/Applications/Creelbox.app/Contents/MacOS/Creelbox --disable-gpu
-
-# Linux (AppImage)
-./Creelbox-linux-x64.AppImage --disable-gpu
-```
-
-If that works, the GPU/driver is the cause. Make the change permanent (next step).
-
-**3. Persist the flag via `argv.json`.** Create the file at:
-
-| Platform | Path                                             |
-| -------- | ------------------------------------------------ |
-| Windows  | `%APPDATA%\creelbox\argv.json`                     |
-| macOS    | `~/Library/Application Support/creelbox/argv.json` |
-| Linux    | `~/.config/creelbox/argv.json`                     |
-
-On Flatpak, both `main.log` and `argv.json` live under
-`~/.var/app/io.github.MFayizE.Creelbox/config/creelbox/`
-(for example `logs/main.log`).
-
-With contents:
-
-```json
-{ "disable-hardware-acceleration": true }
-```
-
-Creelbox reads this before opening any window, so it works even when the window never appeared.
-
-**4. Other flags worth trying** (combine if needed): `--disable-software-rasterizer`, `--disable-gpu-sandbox`, `--in-process-gpu`.
-
-**5. Stale window position.** If the window may be opening off-screen (multi-monitor change since last run), delete `<userData>\window-state.json` and relaunch.
-
-**6. Still stuck?** Open an issue with your OS version and any output from running with `--enable-logging --v=1`. If the app window does open, attach the file from **Settings → Save diagnostics file**: it holds both logs and your app details, with your user folder name removed. Otherwise attach `main.log`.
-
-</details>
-
----
-
-## <a id="terms"></a>📜 使用條款
+## <a id="terms-of-use"></a>使用條款
 
 Creelbox 僅供個人私人使用。你需要自行確保下載行為符合 YouTube 的[服務條款](https://www.youtube.com/t/terms)及你所在地區的版權法律。請勿使用 Creelbox 下載、複製或分發你不享有權利的內容。開發者對任何濫用行為不承擔責任。
 
-## Star History
+## <a id="licence"></a>Licence
 
-<a href="https://www.star-history.com/?repos=MFayizE%2FCreelbox&type=timeline&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&legend=top-left" />
- </picture>
-</a>
+Creelbox is free software under the **GNU GPL v3 or later**: use it, study it, change it, pass it on. It began as a fork of a GPLv3 project by Antonio Orionus, whose copyright notices are kept in `LICENSE` and `THIRD_PARTY_NOTICES.txt` as that licence requires; Creelbox is not that project, carries none of its branding, and is neither endorsed nor supported by its author. Bugs here belong in [this repository](https://github.com/MFayizE/Creelbox/issues).
 
 <div align="center">
-  <sub>GPLv3 授權條款 · 由 <a href="https://github.com/MFayizE">@MFayizE</a> 用心打造</sub>
+
+GPLv3 授權條款 · 由 <a href="https://github.com/MFayizE">@MFayizE</a> 用心打造
+
+<sub>最後更新：2026-12-14。</sub>
+
 </div>
-
-## Changes from upstream
-
-Creelbox is GPLv3 software derived from Arroxy. Beyond the rename, this fork:
-
-- points the updater and release publishing at this repository, not Arroxy's
-- ships no analytics: the heartbeat collector is unset and analytics default to off
-- ships no diagnostics or feedback upload endpoint
-- removes the donation addresses, QR codes and Sponsor link, which were the
-  upstream maintainer's
-- uses its own icon and application id (`com.creelbox.app`) and its own
-  `creelbox://` link scheme
-- does not publish the `yt-dlp-bridge` or `ytdlp-errors` npm packages, which
-  remain upstream's
-
-FFmpeg and yt-dlp are still fetched from Arroxy's public `arroxy-runtime-binaries`
-releases. Replace those pins with your own before relying on this in production.
-
-Full history is preserved in git; every commit before the fork point is upstream's.
-
