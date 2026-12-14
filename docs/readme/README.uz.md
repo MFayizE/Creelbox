@@ -6,22 +6,22 @@
   <img alt="Creelbox" src="../../brand/logo/wordmark-primary.svg" height="58">
 </picture>
 
-YouTube va 2000 dan ortiq saytdan yuklab olish uchun ichki brauzerga ega bepul, ochiq kodli dastur. Windows, macOS va Linux uchun.
+YouTube va 2 000+ boshqa saytlar uchun **universal desktop video yuklab oluvchi** — haqiqiy ichki brauzer bilan.<br />Bepul, ochiq manbali va **Windows, macOS hamda Linux** tizimlarida sizniki.
 
-**No ads. No accounts. No upsell. Nothing leaves your machine but the download itself.**
+**Reklamasiz. Hisoblarsiz. Pullik takliflarsiz. Qurilmangizdan yuklab olishning o'zidan boshqa hech narsa chiqmaydi.**
 
-[![Reliz](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Qurish](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Litsenziya](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Tillar](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![Reliz](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Qurish](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Platformalar](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Litsenziya](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Tillar](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**↓ Creelbox'ni o'rnating**](#install) &nbsp;·&nbsp; [Explore the screens](#the-four-screens) &nbsp;·&nbsp; [Build from source](#under-the-hood) &nbsp;·&nbsp; [Report an issue](https://github.com/MFayizE/Creelbox/issues)
+[**↓ Creelbox'ni o'rnating**](#install) &nbsp;·&nbsp; [Ekranlar bilan tanishish](#the-four-screens) &nbsp;·&nbsp; [Manbadan qurish](#under-the-hood) &nbsp;·&nbsp; [Muammo haqida xabar berish](https://github.com/MFayizE/Creelbox/issues)
 
-<img src="../../build/banners/uz-a37d761c8d.jpg" alt="Havolani joylashtiring yoki shunchaki saytlarni ko'rib chiqing. Creelbox dasturining URL ekrani va o'rnatilgan brauzeri, yuklab olish davom etmoqda." width="1200" />
+<img src="../../build/banners/uz-a37d761c8d.jpg" alt="Creelbox: yuklab olishga tayyor havolali URL ekrani, ichki brauzer yonida." width="1200" />
 
-[3 Ways to Pull](#three-ways-to-start-a-download) · [The 4 Screens](#the-four-screens) · [What It Fetches](#what-it-can-fetch) · [2,000+ Sites](#sites) · [Install](#install) · [Privacy](#privacy) · [FAQ](#questions) · [Build](#under-the-hood)
+[3 xil boshlash usuli](#three-ways-to-start-a-download) · [4 ta ekran](#the-four-screens) · [Nimalarni oladi](#what-it-can-fetch) · [2 000+ sayt](#sites) · [O'rnatish](#install) · [Maxfiylik](#privacy) · [Savol-javob](#questions) · [Qurish](#under-the-hood)
 
 </div>
 
 <details>
-<summary>🌐 Read this README in 50 languages</summary>
+<summary>🌐 Ushbu README ni 50 tilda o'qing</summary>
 
 <br/>
 
@@ -31,112 +31,112 @@ YouTube va 2000 dan ortiq saytdan yuklab olish uchun ichki brauzerga ega bepul, 
 
 ---
 
-## <a id="three-ways-to-start-a-download"></a>Three ways to start a download
+## <a id="three-ways-to-start-a-download"></a>Yuklab olishni boshlashning uch usuli
 
-| 📋 Paste a link | 🧭 Browse to it | ⚡ Use the hotkey |
+| 📋 Havolani joylang | 🧭 Brauzerda oching | ⚡ Tez tugmadan foydalaning |
 | :--- | :--- | :--- |
-| Copy an address anywhere and Creelbox has it waiting when you switch back. One click sends it straight to the queue with your active profile; one more opens the step-by-step format picker. | **Explore** is a real multi-tab browser built right into the app. Find a video the way you normally would, click **Download**, right-click any link, or grab multiple streams via the page detector. | Press the global shortcut (`Ctrl+Shift+D` / `Cmd+Shift+D`) from any app to queue whatever link is on your clipboard without switching windows, so downloads start while you keep reading. |
+| Istalgan joyda manzilni nusxalang va Creelbox'ga qaytganingizda u sizni kutib turadi. Bir marta bosish uni faol profilingiz bilan to'g'ridan-to'g'ri navbatga yuboradi; yana bir marta bosish bosqichma-bosqich format tanlagichni ochadi. | **Kashfiyot** — ilovaning o'ziga o'rnatilgan haqiqiy ko'p varaqli brauzer. Videoni odatdagidek toping, **Yuklab olish** tugmasini bosing, istalgan havolani sichqonchaning o'ng tugmasi bilan bosing yoki sahifa aniqlagichi orqali bir nechta oqimni oling. | Oynalarni almashtirmasdan buferdagi havolani navbatga qo'yish uchun istalgan ilovadan global tez tugmani (`Ctrl+Shift+D` / `Cmd+Shift+D`) bosing — siz o'qishda davom etayotganingizda yuklab olishlar boshlanadi. |
 
-## <a id="the-four-screens"></a>The four screens
+## <a id="the-four-screens"></a>To'rtta ekran
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h3>1. URL — Single links & batches</h3>
-      <p>Paste one link and Creelbox reads what is actually there — a single video, playlist, channel, or live stream — and offers the choices that fit. Paste several links at once and duplicates are cleaned automatically.</p>
+      <h3>1. URL — Yakka havolalar va to'plamlar</h3>
+      <p>Bitta havolani joylang va Creelbox unda aslida nima borligini — yakka video, pleylist, kanal yoki jonli efir — o'qib, mos variantlarni taklif qiladi. Bir vaqtda bir nechta havolani joylasangiz, dublikatlar avtomatik tozalanadi.</p>
       <img src="../../build/screenshots/uz/Main-screenshot.webp" alt="Creelbox — URL stream deck with link ready to download" />
     </td>
     <td width="50%" valign="top">
-      <h3>2. Explore — Built-in live browser</h3>
-      <p>A real browser with live tabs: leave a tab and return to find it still scrolled and playing. Sign in once here to fetch private or member videos with no cookie file to export, plus a stream detector for the current page.</p>
+      <h3>2. Kashfiyot — O'rnatilgan jonli brauzer</h3>
+      <p>Jonli varaqlarga ega haqiqiy brauzer: varaqdan chiqib qaytsangiz ham, u o'sha joyida va ijro etishda davom etayotgan bo'ladi. Cookie faylini eksport qilmasdan yopiq yoki a'zolar uchun videolarni olish uchun shu yerda bir marta tizimga kiring, shuningdek joriy sahifa uchun oqim aniqlagichidan foydalaning.</p>
       <img src="../../build/screenshots/uz/Explore-browsing-screenshot.webp" alt="Creelbox — Explore built-in browser" />
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3>3. Downloads — Queue & inspector</h3>
-      <p>Everything in flight and finished, as a sortable/searchable table or spacious cards. Filter by status, type, or site; batch-act on ticked rows; inspect written files, paths, and raw logs in the side panel.</p>
+      <h3>3. Yuklamalar — Navbat va inspektor</h3>
+      <p>Jarayondagi va tugallangan barcha yuklamalar saralanadigan/qidiriladigan jadval yoki keng kartalar ko'rinishida. Holat, tur yoki sayt bo'yicha filtrlang; belgilangan qatorlarda ommaviy amallar bajaring; yozilgan fayllar, yo'llar va xom jurnallarni yon panelda tekshiring.</p>
       <img src="../../build/screenshots/uz/Downloading-in-parallel-screenshot.webp" alt="Creelbox — Downloads queue and live inspector" />
     </td>
     <td width="50%" valign="top">
-      <h3>4. Profiles — Saved download recipes</h3>
-      <p>A profile is a saved answer to <em>"how should this be downloaded?"</em> — resolution, codec, subtitles, SponsorBlock, folder, and filename. Pin up to 5 to the URL Quick Bar or assign per playlist item.</p>
+      <h3>4. Profillar — Saqlangan yuklab olish sozlamalari</h3>
+      <p>Profil — <em>«bu qanday yuklab olinishi kerak?»</em> degan savolga saqlangan javob: ruxsat, kodek, subtitrlar, SponsorBlock, papka va fayl nomi. URL tezkor paneliga 5 tagacha qadang yoki pleylistning har bir elementi uchun alohida belgilang.</p>
       <img src="../../build/screenshots/uz/Download-profiles-screenshot.webp" alt="Creelbox — Download Profiles studio" />
     </td>
   </tr>
 </table>
 
 <details>
-<summary>📸 More screenshots — Bulk URLs, Profile editor, Explore sign-in, 8K HDR, Trimming & Themes</summary>
+<summary>📸 Ko'proq skrinshotlar — Ommaviy URLlar, Profil muharriri, Kashfiyot orqali kirish, 8K HDR, Kesish va Mavzular</summary>
 
 <br/>
 
 <table>
   <tr>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/uz/Bulk-urls-mode-screenshot.webp" alt="Bulk URLs batch rows" /><br/>
-      <sub>Bulk URLs batch rows</sub>
+      <img src="../../build/screenshots/uz/Bulk-urls-mode-screenshot.webp" alt="Ommaviy URLlar to'plam qatorlari" /><br/>
+      <sub>Ommaviy URLlar to'plam qatorlari</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/uz/Profile-editor-screenshot.webp" alt="Profile editor & filename tokens" /><br/>
-      <sub>Profile editor & filename tokens</sub>
+      <img src="../../build/screenshots/uz/Profile-editor-screenshot.webp" alt="Profil muharriri va fayl nomi tokenlari" /><br/>
+      <sub>Profil muharriri va fayl nomi tokenlari</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/uz/Explore-screenshot.webp" alt="Explore sign-in safety guidance" /><br/>
-      <sub>Explore sign-in safety guidance</sub>
+      <img src="../../build/screenshots/uz/Explore-screenshot.webp" alt="Kashfiyot orqali kirish xavfsizligi bo'yicha yo'riqnoma" /><br/>
+      <sub>Kashfiyot orqali kirish xavfsizligi bo'yicha yo'riqnoma</sub>
     </td>
   </tr>
   <tr>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/uz/8K-HDR-video-screenshot.webp" alt="8K HDR & codec selection" /><br/>
-      <sub>8K HDR & codec selection</sub>
+      <img src="../../build/screenshots/uz/8K-HDR-video-screenshot.webp" alt="8K HDR va kodek tanlash" /><br/>
+      <sub>8K HDR va kodek tanlash</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/uz/Multi-lang-audio-support-screenshot.webp" alt="Multi-language audio tracks" /><br/>
-      <sub>Multi-language audio tracks</sub>
+      <img src="../../build/screenshots/uz/Multi-lang-audio-support-screenshot.webp" alt="Ko'p tilli audio treklar" /><br/>
+      <sub>Ko'p tilli audio treklar</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/uz/Part-of-video-screenshot.webp" alt="Range slider & chapter clips" /><br/>
-      <sub>Range slider & chapter clips</sub>
+      <img src="../../build/screenshots/uz/Part-of-video-screenshot.webp" alt="Diapazon slayderi va bob kliplari" /><br/>
+      <sub>Diapazon slayderi va bob kliplari</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="../../build/screenshots/uz/Per-item-playlist-profiles-screenshot.webp" alt="Per-item playlist profile overrides" /><br/>
-      <sub>Per-item playlist profile overrides</sub>
+      <img src="../../build/screenshots/uz/Per-item-playlist-profiles-screenshot.webp" alt="Har bir pleylist elementi uchun profil almashtirishlari" /><br/>
+      <sub>Har bir pleylist elementi uchun profil almashtirishlari</sub>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="../../build/screenshots/uz/Themes-screenshot.webp" alt="Dark & Light themes" /><br/>
-      <sub>Dark & Light themes</sub>
+      <img src="../../build/screenshots/uz/Themes-screenshot.webp" alt="Qorong'i va yorug' mavzular" /><br/>
+      <sub>Qorong'i va yorug' mavzular</sub>
     </td>
   </tr>
 </table>
 
 </details>
 
-## <a id="what-it-can-fetch"></a>What it can fetch
+## <a id="what-it-can-fetch"></a>Nimalarni yuklab olishi mumkin
 
-| 🎬 Picture and sound | 🎯 Choosing what to take | 📁 Where it goes |
+| 🎬 Tasvir va ovoz | 🎯 Nimani olishni tanlash | 📁 Qayerga saqlanadi |
 | :--- | :--- | :--- |
-| • Up to **8K (4320p) / 4K HDR10** at 60 fps or compact 480p–720p<br/>• **Best picture (AV1 · VP9)** or **Smart TV (MP4 · H.264)**<br/>• Skips YouTube **AI-upscaled** streams by default<br/>• Compatible stereo, **Surround / Dolby** audio & multi-language tracks<br/>• **Audio only** (kept as-is or MP3, M4A, Opus, WAV, FLAC) & subtitles only | • Single videos, Mixes, playlists, channels & live streams<br/>• Pick ranges (e.g., `1–10`), chapters, frame-exact trims or specific tracks<br/>• **Assign different profiles per playlist item**<br/>• **SponsorBlock** — mark as chapters or cut 7 segment categories<br/>• Embed chapters, metadata, cover art & `.m3u` playlists | • Global destination or per-profile folder overrides<br/>• Automatic profile & playlist subfolders with `.m3u` lists<br/>• **14 filename tokens** (`{title}`, `{uploader}`, `{id}`, `{date}`, `{resolution}`, `{playlist_index}`…)<br/>• Use `/` in templates to auto-sort into nested folders<br/>• Gentle request pacing & speed caps to prevent rate-limits |
+| • **8K (4320p) / 4K HDR10** 60 fps gacha yoki ixcham 480p–720p<br/>• **Eng yaxshi tasvir (AV1 · VP9)** yoki **Aqlli TV (MP4 · H.264)**<br/>• Standart bo'yicha YouTube'ning **SI kattalashtirgan** oqimlarini o'tkazib yuboradi<br/>• Mos stereo, **Surround / Dolby** audio va ko'p tilli treklar<br/>• **Faqat audio** (asl holicha yoki MP3, M4A, Opus, WAV, FLAC) va faqat subtitrlar | • Yakka videolar, Mixlar, pleylistlar, kanallar va jonli efirlar<br/>• Diapazonlar (mas., `1–10`), boblar, kadrgacha aniq kesishlar yoki aniq treklarni tanlang<br/>• **Har bir pleylist elementiga turli profillarni belgilang**<br/>• **SponsorBlock** — boblar sifatida belgilash yoki 7 ta segment toifasini kesib tashlash<br/>• Boblar, metama'lumotlar, muqova rasmi va `.m3u` pleylistlarni joylash | • Umumiy manzil yoki har bir profil uchun alohida papka almashtirishlari<br/>• `.m3u` ro'yxatli avtomatik profil va pleylist pastki jildlari<br/>• **14 ta fayl nomi tokeni** (`{title}`, `{uploader}`, `{id}`, `{date}`, `{resolution}`, `{playlist_index}`…)<br/>• Ichma-ich papkalarga avtomatik saralash uchun shablonlarda `/` dan foydalaning<br/>• Cheklovlarning oldini olish uchun yumshoq so'rov sur'ati va tezlik chegaralari |
 
-## <a id="sites"></a>Sites
+## <a id="sites"></a>Saytlar
 
-Creelbox downloads from **YouTube** and **2,000+ other video, audio, and broadcast sites** — including Vimeo, Twitch, SoundCloud, Bandcamp, Reddit, Dailymotion, and PeerTube. Powered by runtime-managed `yt-dlp` and `FFmpeg` engines that update automatically inside the app with zero command-line setup.
+Creelbox **YouTube** va **2 000+ boshqa video, audio va translyatsiya saytlaridan** — jumladan Vimeo, Twitch, SoundCloud, Bandcamp, Reddit, Dailymotion va PeerTube'dan yuklab oladi. Buyruqlar qatorida hech qanday sozlashsiz ilova ichida avtomatik yangilanadigan, runtime'da boshqariluvchi `yt-dlp` va `FFmpeg` mexanizmlari asosida ishlaydi.
 
-## <a id="install"></a>📥 O'rnatish va birinchi ishga tushirish
+## <a id="install"></a>📥 O'rnatish
 
-**Talablar:** Windows 10/11 · macOS 13+ (Intel yoki Apple Silicon) · Linux (AppImage, Flatpak yoki tar.gz).
+**Talablar:** Windows 10/11 (x64) · macOS 13+ (Apple Silicon va Intel) · Linux (AppImage, Flatpak yoki tar.gz) — Python, FFmpeg yoki CLI vositalari talab qilinmaydi.
 
-| Platforma | Format | Notes |
+| Platforma | Yuklab olish | Eslatmalar |
 | :--- | :--- | :--- |
-| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Standard NSIS installer (`Setup.exe`) or zero-install Portable (`.exe`). |
-| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Drag to `Applications` (Apple Silicon & Intel), or install via Homebrew cask. |
-| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), Flatpak bundle, or portable `.tar.gz` archive. |
-| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**Oxirgi relizni oling →**](https://github.com/MFayizE/Creelbox/releases/latest) |
+| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Standart NSIS o'rnatuvchisi (`Setup.exe`) yoki o'rnatishsiz Portable (`.exe`). |
+| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | `Applications` ga sudrab olib boring (Apple Silicon va Intel) yoki Homebrew cask orqali o'rnating. |
+| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), Flatpak paketi yoki ko'chma `.tar.gz` arxivi. |
+| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**Oxirgi relizni yuklab olish**](https://github.com/MFayizE/Creelbox/releases/latest) |
 
 <details>
-<summary><strong>Homebrew & one-line shell installer commands</strong></summary>
+<summary><strong>Homebrew va bir qatorli shell o'rnatish buyruqlari</strong></summary>
 
 <br/>
 
@@ -151,30 +151,30 @@ curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/insta
 curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
-To'plamlar faqat x86_64 uchun. `curl` yo'qmi? `curl -fsSL` o'rniga `wget -qO-` ishlating.
+O'rnatish skripti qurilmangiz uchun mos tuzilmani tanlaydi va uni PATH ga qo'shadi.
 
 </details>
 
 <details>
-<summary><strong><a id="windows-first-launch"></a>Windows da birinchi ishga tushirish</strong></summary>
+<summary><strong><a id="windows-first-launch"></a>Windows: birinchi ishga tushirish</strong></summary>
 
 <br/>
 
-Birinchi ishga tushirishda **"Windows protected your PC"** yoki **"Unknown publisher"** xabarini ko'rishingiz mumkin. Bu `Creelbox-win-x64-Setup.exe` va `Creelbox-win-x64-Portable.exe` ikkisiga ham tegishli. Creelbox bepul va ochiq manbali dastur bo'lib, Windows qurilmalari pulli sertifikat bilan imzolanmagan, shuning uchun SmartScreen ularni belgilaydi. Bu Creelbox xavfli ekanligini **avtomatik ravishda** anglatmaydi. Davom etish uchun:
+Creelbox hali kod imzosi bilan imzolanmagan, shuning uchun birinchi marta Windows SmartScreen sizni ogohlantiradi. **More info**, so'ng **Run anyway** ni tanlang. Har bir reliz bilan chop etiladigan nazorat yig'indilari (checksum) faylni ishga tushirishdan oldin tekshirish imkonini beradi.
 
 <div align="center">
-  <img src="../../build/win-smartscreen-more-info.png" width="46%" alt="SmartScreen "Windows protected your PC" dialogi, "More info" havolasi ta'kidlangan holda" />
-  <img src="../../build/win-smartscreen-run-anyway.png" width="46%" alt="More info kengaytirilgandan so'ng SmartScreen dialogi, "Run anyway" tugmasi ko'rsatilgan holda" />
+  <img src="../../build/win-smartscreen-more-info.png" width="46%" alt="Windows SmartScreen, More info ta'kidlangan holda" />
+  <img src="../../build/win-smartscreen-run-anyway.png" width="46%" alt="Windows SmartScreen, Run anyway ta'kidlangan holda" />
 </div>
 
 </details>
 
 <details>
-<summary><strong><a id="macos-first-launch"></a>macOS da birinchi ishga tushirish</strong></summary>
+<summary><strong><a id="macos-first-launch"></a>macOS: birinchi ishga tushirish</strong></summary>
 
 <br/>
 
-The Homebrew cask handles this for you. If you downloaded the `.dmg` directly, macOS will say the app cannot be checked; open it from Finder with **Control-click → Open**, or clear the quarantine flag:
+Homebrew cask buni siz uchun avtomatik hal qiladi. Agar `.dmg` faylini to'g'ridan-to'g'ri yuklab olgan bo'lsangiz, macOS ilovani tekshirib bo'lmasligini aytadi; uni Finder'dan **Control-click → Open** orqali oching yoki karantin bayrog'ini tozalang:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/Creelbox.app
@@ -183,11 +183,11 @@ xattr -dr com.apple.quarantine /Applications/Creelbox.app
 </details>
 
 <details>
-<summary><strong><a id="linux-first-launch"></a>Linux da birinchi ishga tushirish</strong></summary>
+<summary><strong><a id="linux-first-launch"></a>Linux: birinchi ishga tushirish</strong></summary>
 
 <br/>
 
-The AppImage needs the executable bit (`chmod +x`). Flatpak and tar.gz builds run as they are. On Wayland, Creelbox uses the portal for file dialogs.
+AppImage uchun bajarish ruxsati (`chmod +x`) kerak bo'ladi. Flatpak va tar.gz tuzilmalari shundayligicha ishlaydi. Wayland'da Creelbox fayl oynalari uchun portaldan foydalanadi.
 
 ```bash
 chmod +x Creelbox-linux-x64.AppImage
@@ -199,74 +199,74 @@ chmod +x Creelbox-linux-x64.AppImage
 ## <a id="privacy"></a>Maxfiylik
 
 > [!TIP]
-> **Local-first by design.** Creelbox has no user accounts, no ads, and no tracking. Your downloads, profiles, and Explore browser sessions stay strictly on your own machine.
+> **Loyihalashdan mahalliy ustuvorlik.** Creelbox'da foydalanuvchi hisoblari, reklama va kuzatuv yo'q. Yuklamalaringiz, profillaringiz va Kashfiyot brauzeri sessiyalaringiz qat'iy ravishda o'z qurilmangizda qoladi.
 
-- **Nothing leaves without asking.** The only traffic Creelbox makes by default is to the sites you point it at, and to GitHub for its own updates and runtime `yt-dlp` / `FFmpeg` tools.
-- **Optional anonymous heartbeat (off by default):** If enabled under *Settings → Behaviour*, sends a daily ping with only app version, install channel, OS, language, country, and engine setup health — **never IDs, URLs, video titles, or filenames**.
-- **Sign-ins stay partitioned.** Sessions in Explore live in an isolated browser profile on disk; Creelbox never reads, copies, or uploads them.
-- **Your library is plain files.** Queue state and profiles sit in your user data folder; delete them and Creelbox forgets. *Save diagnostics* strips your OS username/path before bundling logs.
+- **So'ramasdan hech narsa chiqib ketmaydi.** Creelbox standart holatda yuboradigan yagona trafik — siz ko'rsatgan saytlarga hamda o'z yangilanishlari va runtime `yt-dlp` / `FFmpeg` vositalari uchun GitHub'ga bo'lgan so'rovlardir.
+- **Ixtiyoriy anonim signal (standart o'chiq):** *Sozlamalar → Xatti-harakat* ostida yoqilsa, kuniga bir marta faqat ilova versiyasi, o'rnatish kanali, OT, til, mamlakat va mexanizmni sozlash holatini yuboradi — **hech qachon ID, URL, video sarlavhalari yoki fayl nomlari yuborilmaydi**.
+- **Kirishlar ajratilgan holda saqlanadi.** Kashfiyotdagi sessiyalar diskda alohida brauzer profilida saqlanadi; Creelbox ularni hech qachon o'qimaydi, nusxalamaydi yoki yuklamaydi.
+- **Kutubxonangiz oddiy fayllardir.** Navbat holati va profillar foydalanuvchi ma'lumotlari papkangizda turadi; ularni o'chirsangiz, Creelbox hammasini unutadi. *Diagnostika faylini saqlash* jurnallarni jamlashdan oldin OT foydalanuvchi nomingiz/yo'lingizni olib tashlaydi.
 
 > [!WARNING]
-> **Account notice when using Cookies / Explore sign-in:** Sites like YouTube may flag — and sometimes restrict — accounts whose cookies are used by download tools. If you sign in inside Explore for private or age-restricted videos, use a secondary account when possible.
+> **Cookies / Kashfiyot orqali kirishdan foydalanishda hisob haqida eslatma:** YouTube kabi saytlar cookieslari yuklab olish vositalari tomonidan ishlatiladigan hisoblarni belgilashi — va ba'zida cheklashi — mumkin. Agar yopiq yoki yosh cheklovli videolar uchun Kashfiyot ichida kirsangiz, iloji boricha qo'shimcha hisobdan foydalaning.
 
-## <a id="questions"></a>Ko'p so'raladigan savollar
+## <a id="questions"></a>Savollar
 
-<details><summary><strong>YouTube nimadir o'zgartirsa ham ishlashda davom etadimi?</strong></summary>
+<details><summary><strong>Nega «Eng yaxshi tasvir» (AV1 / VP9) ba'zan QuickTime yoki eski televizorlarda ijro etilmaydi?</strong></summary>
 
-<br/>yt-dlp ishga tushirishda avtomatik yangilanadi, va YouTube biror narsani o'zgartirganda Creelbox tezlik bilan tuzatishlarni chiqaradi. Yuklab olish uchun tizimga kirish kerak bo'lganda, Explore'da tizimga kirgan bo'lsangiz Creelbox Explore orqali kirishingizdan foydalanadi, fayldagi yoki brauzeringizdagi kukilar esa kuki sozlamalarida mavjud.
-
-</details>
-
-<details><summary><strong>Creelbox qanday tillarda mavjud?</strong></summary>
-
-<br/>50 til darhol mavjud: Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文. Creelbox birinchi ishga tushirilganda operatsion tizimingiz tilini avtomatik aniqlaydi, va tilni asboblar panelidagi tanlagichdan istalgan vaqtda almashtirishingiz mumkin. Runtime locale JSON src/shared/i18n/locales/ ichida, tarjimonlar uchun PO catalog esa i18n/locales/ ichida — hissa qo‘shish uchun GitHub’da PR oching.
+<br/>AV1 va VP9 eng kichik fayl hajmida eng tiniq sifatni beradi hamda VLC, mpv va zamonaviy brauzerlarda muammosiz ijro etiladi. Eski televizorlar, QuickTime yoki video muharrirlarida kafolatlangan moslik uchun istalgan **Aqlli TV (MP4 · H.264)** profilini tanlang.
 
 </details>
 
-<details><summary><strong>Qanday video sifatlarini yuklab olishim mumkin?</strong></summary>
+<details><summary><strong>Faqat audioni olsam yoki katta pleylistlarda cheklovlardan qochsam bo'ladimi?</strong></summary>
 
-<br/>YouTube uzatadigan har qanday narsa: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p va faqat audio. 60 fps va HDR oqimlari o'zgarmagan holda saqlanadi, bosqichma-bosqich yuklab olish esa har bir ruxsatda AV1, VP9 yoki H.264 ni tanlash imkonini beradi.
-
-</details>
-
-<details><summary><strong>Bu haqiqatan ham bepulmi?</strong></summary>
-
-<br/>Ha — GPLv3 litsenziyalangan, premium daraja yo'q, xususiyat cheklash yo'q.
+<br/>Ha — audioni asl holicha ajratib oling yoki muqova rasmi va teglari joylangan holda MP3, M4A, Opus, WAV yoxud FLAC ga aylantiring. Katta pleylistlar uchun *Sozlamalar → Tarmoq* ostida **Yumshoq yuklamalar**ni *Muvozanatli* yoki *Ehtiyotkor* da saqlang va *Bir vaqtda yuklamalar*ni pastroq (1–2) qo'ying.
 
 </details>
 
-<details><summary><strong>Faqat audioni MP3 sifatida chiqarib olishim mumkinmi?</strong></summary>
+<details><summary><strong>Nega yuklab oluvchi ichida brauzer bor?</strong></summary>
 
-<br/>Ha. Format menyusidan *faqat audio* ni tanlang va MP3, M4A/AAC, Opus yoki WAV ni belgilang.
-
-</details>
-
-<details><summary><strong>Hisob talab qiladigan YouTube videolarini qanday yuklab olaman?</strong></summary>
-
-<br/>Explore bo'limida bir marta tizimga kiring. Shunda Creelbox hisobingiz ko'ra oladigan videolarni yuklab oladi: yopiq videolaringizni, hisob yoshi tasdiqlangan bo'lsa yosh chegarali videolarni hamda “Keyinroq ko'rish” va “Yoqqanlar” ro'yxatlaringizni. U tizimga kirishdan faqat yuklab olish hisob tuzata oladigan tarzda muvaffaqiyatsiz bo'lganda foydalanadi; qolgan hamma narsa avvalgidek yuklanadi. Bu kuki sozlamalarida birinchi turadigan va Tavsiya etiladi deb belgilangan **Explore orqali kirish** variantidir, Creelbox uni Explore'ni birinchi ochganingizda siz uchun tanlaydi. yt-dlp wiki sahifasida [tizimga kirilgan holatdagi avtomatlashtirish Google hisobini belgilashi mumkinligi haqida ogohlantirish berilgan](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), shuning uchun qo'shimcha hisob xavfsizroq tanlovdir.
+<br/>Chunki ba'zi videolar faqat ularni ko'ra oladigan hisob uchun mavjud va videoni topish uning manzilini nusxalashdan osonroq. Kashfiyot ichida tizimga kirish Creelbox'ga cookie faylini eksport qilmasdan o'zingizning yopiq videolaringizni, «Keyinroq ko'rish» va Yoqtirgan videolar ro'yxatlaringizni yuklab olish imkonini beradi.
 
 </details>
 
-<details><summary><strong>Boshqa narsalarni o'rnatishim kerakmi?</strong></summary>
+<details><summary><strong>yt-dlp yoki FFmpeg ni o'zim o'rnatishim kerakmi?</strong></summary>
 
-<br/>Yo‘q. yt-dlp, ffmpeg va ffprobe birinchi ishga tushirishda avtomatik yuklab olinadi va kompyuteringizda keshlanadi. Undan keyin qo‘shimcha sozlash shart emas.
-
-</details>
-
-<details><summary><strong>Playlist yoki butun kanallarni yuklab olishim mumkinmi?</strong></summary>
-
-<br/>Ha — ikkalasi ham. Playlist yoki kanal URLini joylang (masalan, `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); nechta yozuv skanerlanishini tanlang, keyin butun ro‘yxatni navbatga qo‘ying yoki alohida videolarni tanlang. Sana oralig‘i filtrlari tez orada keladi.
+<br/>Yo'q. Creelbox birinchi ishga tushirilishda ikkalasini ham yuklab oladi va yt-dlp ni o'zi yangilab boradi. FFmpeg esa bir marta o'rnatiladi va yangilanishlar davomida saqlanadi.
 
 </details>
 
-## <a id="when-something-goes-wrong"></a>When something goes wrong
+<details><summary><strong>Ikkinchi hisobdan foydalanish yaxshi fikrmi?</strong></summary>
 
-1. **Inspect the row log:** On the *Downloads* screen, select the failed item and open the **Logs** tab in the right-hand inspector to see the exact engine message.
-2. **Save a diagnostics file:** Go to *Settings → Behaviour → Save diagnostics* to bundle versions and recent logs with your user folder path stripped.
-3. **Open an issue:** Attach that bundle on [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) so we can reproduce and fix it quickly.
+<br/>YouTube uchun, ha. Bitta hisobdan ko'p yuklab olish unga e'tiborni tortishi mumkin. Creelbox shu sababli birinchi foydalanishda qo'shimcha hisobni tavsiya qiladi, tanlov esa o'zingizda.
+
+</details>
+
+<details><summary><strong>Sayt o'zgarganda u ishlamay qoladimi?</strong></summary>
+
+<br/>Ba'zida, qisqa muddatga. Moslashadigan qism bu yt-dlp bo'lib, Creelbox uni avtomatik yangilab turadi, shuning uchun aksariyat nosozliklar ilovani yangilamasdan o'z-o'zidan tuzaladi.
+
+</details>
+
+<details><summary><strong>Ilova nechta tilda ishlaydi?</strong></summary>
+
+<br/>Interfeys 50 ta tilga tarjima qilingan va standart bo'yicha tizimingiz tiliga amal qiladi.
+
+</details>
+
+<details><summary><strong>Bu qonuniymi?</strong></summary>
+
+<br/>Olish huquqingiz bor narsani yuklab olish qonuniy. Huquqingiz bo'lmagan narsani yuklab olish esa yo'q, va hech bir vosita buni o'zgartirmaydi. Quyidagi shartlarga qarang.
+
+</details>
+
+## <a id="when-something-goes-wrong"></a>Xatolik yuz berganda
+
+1. **Qator jurnalini tekshiring:** *Yuklamalar* ekranida muvaffaqiyatsiz elementni tanlang va mexanizmning aniq xabarini ko'rish uchun o'ng tomondagi inspektorda **Jurnallar** varag'ini oching.
+2. **Diagnostika faylini saqlang:** Versiyalar va oxirgi jurnallarni foydalanuvchi papkasi yo'lisiz bitta faylga jamlash uchun *Sozlamalar → Xatti-harakat → Diagnostika faylini saqlash* ga o'ting.
+3. **Issue oching:** Muammoni tezroq takrorlab tuzatishimiz uchun o'sha faylni [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) ga biriktiring.
 
 <details>
-<summary><strong>Launch from terminal for verbose startup logs (<code>--enable-logging --v=1</code>)</strong></summary>
+<summary><strong>Batafsil ishga tushish jurnallari uchun terminaldan ishga tushiring (<code>--enable-logging --v=1</code>)</strong></summary>
 
 <br/>
 
@@ -283,37 +283,37 @@ chmod +x Creelbox-linux-x64.AppImage
 ./Creelbox-linux-x64.AppImage --enable-logging --v=1
 ```
 
-Attach the generated file or terminal output to your issue report.
+Yaratilgan fayl yoki terminal natijasini muammo haqidagi xabaringizga biriktiring.
 
 </details>
 
-## <a id="under-the-hood"></a>Qurish texnologiyalari
+## <a id="under-the-hood"></a>Texnik tafsilotlar
 
 <details>
-<summary><strong>Stack</strong></summary>
+<summary><strong>Texnik stek</strong></summary>
 
-- **Electron** — platformlararo desktop qobig'i
+- **Electron** — platformalararo desktop qobig'i
 - **React 19** + **TypeScript** — UI
 - **Tailwind CSS v4** — stilizatsiya
 - **Zustand** — holat boshqaruvi
-- **yt-dlp** + **ffmpeg** — yuklab olish va mux mexanizmi (ikkalasi ham runtime’da olinadi: yt-dlp yangilanib turadi, ffmpeg/ffprobe esa bir marta o‘rnatiladi va yangilanishlar davomida saqlanadi)
+- **yt-dlp** + **ffmpeg** — yuklab olish va birlashtirish (mux) mexanizmi (runtime'da olinadi: yt-dlp yangilanib turadi, ffmpeg/ffprobe bir marta o'rnatiladi va yangilanishlar davomida saqlanadi)
 - **Vite** + **electron-vite** — qurish vositalari
-- **Vitest** + **Playwright** — birlik va uchdan-uchgacha testlar
+- **Vitest** + **Playwright** — birlik va end-to-end testlar
 
 </details>
 
 <details>
-<summary><strong>Manba koddan qurish</strong></summary>
+<summary><strong>Talablar va platformani sozlash — Barcha platformalar, Windows, macOS va Linux</strong></summary>
 
-### Talablar — barcha platformalar uchun
+### Barcha platformalar
 
-| Vosita  | Versiya | O'rnatish |
-| ------- | ------- | --------- |
-| Git     | istalgan | [git-scm.com](https://git-scm.com) |
+| Vosita | Versiya | O'rnatish |
+| --- | --- | --- |
+| Git | istalgan | [git-scm.com](https://git-scm.com) |
 | Node.js | 24.21.0 | `mise install` yoki `.node-version` |
-| Bun     | 1.4.2  | `mise install` yoki `package.json` `packageManager` |
+| Bun | 1.4.2 | `mise install` yoki `package.json` `packageManager` |
 
-Tavsiya: `mise` ni o'rnating, so'ng checkout ichida `mise install` ni ishga tushiring. Mise bo'lmasa, `bun run bootstrap` dan oldin Node.js'ni `.node-version` dan va Bun'ni `package.json` dan qo'lda faollashtiring.
+Tavsiya: `mise` ni o'rnating, so'ng checkout ichida `mise install` ni ishga tushiring. Mise bo'lmasa, `bun run bootstrap` dan oldin Node.js ni `.node-version` dan va Bun ni `package.json` dan qo'lda faollashtiring.
 
 ### Windows
 
@@ -321,7 +321,7 @@ Tavsiya: `mise` ni o'rnating, so'ng checkout ichida `mise install` ni ishga tush
 powershell -c "irm bun.sh/install.ps1 | iex"
 ```
 
-Mahalliy rebuildlar uchun Visual Studio Build Tools va Python kerak bo'lishi mumkin.
+Mahalliy qayta qurishlar (native rebuilds) uchun Visual Studio Build Tools (Desktop development with C++) va Python kerak bo'lishi mumkin.
 
 ### macOS
 
@@ -333,12 +333,7 @@ xcode-select --install
 Klon qilgandan so'ng checkout ichida `mise trust && mise install` ni ishga tushiring. Agar shellingiz allaqachon `fnm`, `nvm` yoki Homebrew orqali o'rnatilgan Bun ishlatsa, Creelbox Node.js 24.21.0 va Bun 1.4.2 ni olishi uchun `~/.zshrc` da mise ni faollashtiring:
 
 ```bash
-printf '
-# mise
-if command -v mise >/dev/null 2>&1; then
-  eval "$(mise activate zsh)"
-fi
-' >> ~/.zshrc
+printf '\n# mise\nif command -v mise >/dev/null 2>&1; then\n  eval "$(mise activate zsh)"\nfi\n' >> ~/.zshrc
 exec zsh
 ```
 
@@ -347,12 +342,14 @@ exec zsh
 ```bash
 curl -fsSL https://bun.sh/install | bash
 
-# Build va Electron ish vaqti bog'liqliklari
+# Build + Electron ish vaqti bog'liqliklari
 sudo apt install -y build-essential python3 tar libgtk-3-0 libnss3 libasound2t64
 
 # Faqat E2E testlar uchun (Electron displeyni talab qiladi)
 sudo apt install -y xvfb
 ```
+
+</details>
 
 ### Klonlash va ishga tushirish
 
@@ -360,33 +357,31 @@ sudo apt install -y xvfb
 git clone https://github.com/MFayizE/Creelbox
 cd Creelbox
 mise trust
-mise install           # tavsiya; pinned tools qo'lda faollashtirilgan bo'lsa o'tkazib yuboring
+mise install
 bun run bootstrap
 bun run doctor
-bun run dev            # Vite renderer bilan Electron app
+bun run dev
 ```
 
-### Tarqatish paketini qurish
+### Qurish va paketlash
 
 ```bash
 bun run build        # turni tekshirish + kompilyatsiya
 bun run dist         # joriy OT uchun paketlash
-bun run dist:win     # supported host'da Windows targets paketlash
+bun run dist:win     # qo'llab-quvvatlanadigan xostda Windows nishonlarini paketlash
 ```
 
-> `bun run bootstrap` bog'liqliklarni o'rnatadi, Electron app bog'liqliklarini rebuild qiladi, Electron'ni tekshiradi, development uchun embedded ffmpeg/ffprobe tayyorlaydi va Playwright Chromium'ni o'rnatadi. Release build'larda yt-dlp, ffmpeg va ffprobe runtime'da app data folder ichida manage qilinadi; ularning hech biri installer ichida kelmaydi.
+> `bun run bootstrap` bog'liqliklarni o'rnatadi, Electron mahalliy modullarini qayta quradi, Electron'ni tekshiradi, ishlab chiqish uchun o'rnatilgan ffmpeg/ffprobe ni tayyorlaydi va Playwright Chromium'ni o'rnatadi. Reliz tuzilmalari yt-dlp, ffmpeg va ffprobe ni runtime'da ilova ma'lumotlari papkangizga toza tarzda yuklab oladi — ularning hech biri o'rnatuvchi ichida kelmaydi.
 
-</details>
+## <a id="contributing"></a>Hissa qo'shish
 
-## <a id="contributing"></a>Contributing
+Xatoliklar haqidagi hisobotlar, tarjimalar (50 til), UI sayqallash va pull request'lar mamnuniyat bilan qabul qilinadi. Conventional commits, o'zgarishlar jurnali (changelog) qismlari, faqat inglizcha PR qoidalari va majburiy tekshiruvlar uchun [`CONTRIBUTING.md`](../../CONTRIBUTING.md) ni, kod bazasi arxitekturasi uchun esa [`AGENTS.md`](../../AGENTS.md) ni o'qing.
 
-Bug reports, translations (50 languages), UI polish, and pull requests are welcome. Read [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for conventional commits, changelog fragments, English-only PR rules, and required checks, and [`AGENTS.md`](../../AGENTS.md) for codebase architecture.
+## <a id="terms-of-use"></a><a id="licence"></a>Foydalanish shartlari va litsenziya
 
-## <a id="terms-of-use"></a><a id="licence"></a>Foydalanish shartlari
+Creelbox — shaxsiy foydalanish uchun umumiy maqsadli desktop vosita. U bilan nima yuklab olishingiz va bunga huquqingiz bor-yo'qligi — jumladan sayt shartlari va yashash joyingizdagi mualliflik huquqi qonunlari bo'yicha javobgarlik o'z zimmangizda. Foydalanish huquqingiz bo'lmagan ishlarni nusxalash yoki tarqatish uchun undan foydalanmang; mualliflar noto'g'ri foydalanish uchun hech qanday javobgarlikni o'z zimmasiga olmaydi.
 
-Creelbox faqat shaxsiy, xususiy foydalanish uchun mo'ljallangan vosita. Siz yuklab olishlaringiz YouTube ning [Foydalanish Shartlari](https://www.youtube.com/t/terms) va yurisdiktsiyangizning mualliflik huquqi qonunlariga muvofiqligini ta'minlash uchun yagona javobgarsiz. Creelbox ni foydalanish huquqingiz bo'lmagan kontentni yuklab olish, ko'paytirish yoki tarqatish uchun ishlatmang. Ishlab chiquvchilar har qanday suiiste'mollik uchun javobgar emas.
-
-Released under the [**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) — free, open source, and yours to keep. Creelbox began as a fork of a GPLv3 project by Antonio Orionus, whose copyright notices stay in `LICENSE` and `THIRD_PARTY_NOTICES.txt` as that licence requires; Creelbox is not that project, carries none of its branding, and is neither endorsed nor supported by its author. Bugs here belong in [this repository](https://github.com/MFayizE/Creelbox/issues).
+[**GNU General Public License v3.0 yoki undan keyingi (GPLv3)**](../../LICENSE) ostida chiqarilgan — bepul, ochiq manbali va sizniki. Creelbox Antonio Orionus yaratgan GPLv3 loyihasining forki sifatida boshlangan bo'lib, ushbu litsenziya talabiga ko'ra uning mualliflik huquqi bildirishnomalari `LICENSE` va `THIRD_PARTY_NOTICES.txt` da saqlanadi; Creelbox o'sha loyiha emas, uning hech qanday brendingini olib yurmaydi hamda uning muallifi tomonidan ma'qullanmaydi va qo'llab-quvvatlanmaydi. Bu yerdagi xatoliklar [ushbu repozitoriyga](https://github.com/MFayizE/Creelbox/issues) tegishli.
 
 ---
 
@@ -398,7 +393,7 @@ Released under the [**GNU General Public License v3.0 or later (GPLv3)**](../../
   <img alt="Creelbox" src="../../brand/logo/monogram-primary.svg" width="38" height="25">
 </picture>
 
-GPLv3 Litsenziyasi · <a href="https://github.com/MFayizE">@MFayizE</a> tomonidan mehnat bilan yaratilgan · <a href="#top">↑ Back to top</a>
+GPLv3 · <a href="https://github.com/MFayizE">@MFayizE</a> tomonidan yaratilgan · <a href="#top">↑ Yuqoriga qaytish</a>
 
 <sub>Oxirgi yangilanish: 2026-12-14.</sub>
 

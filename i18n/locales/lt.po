@@ -11,21 +11,37 @@ msgctxt "about.button"
 msgid "About"
 msgstr "Apie"
 
+msgctxt "about.forkNotice"
+msgid "Built on a GPLv3 project by Antonio Orionus. Independent of it, and not endorsed by its author."
+msgstr "Sukurta GPLv3 projekto, kurį sukūrė Antonio Orionus, pagrindu. Nuo jo nepriklausoma ir jo autoriaus nepatvirtinta."
+
 msgctxt "about.githubLink"
 msgid "GitHub"
 msgstr "GitHub"
 
+msgctxt "about.headlineSubtitle"
+msgid "Downloader with a browser built in"
+msgstr "Atsisiuntimo programa su integruota naršykle"
+
 msgctxt "about.licenseLine"
-msgid "GPLv3 · by Antonio Orionus"
-msgstr "GPLv3 · sukūrė Antonio Orionus"
+msgid "GPLv3 · by Mohamed Fayis Elayodath"
+msgstr "GPLv3 · sukūrė Mohamed Fayis Elayodath"
+
+msgctxt "about.meta"
+msgid "Version {{version}} • Free & Open Source • Windows, macOS & Linux"
+msgstr "Versija {{version}} • Nemokama ir atvirojo kodo • Windows, macOS ir Linux"
 
 msgctxt "about.openTitle"
 msgid "About Creelbox"
 msgstr "Apie „Creelbox“"
 
+msgctxt "about.reportIssue"
+msgid "Report an issue"
+msgstr "Pranešti apie problemą"
+
 msgctxt "about.tagline"
-msgid "Fast, friendly downloader for YouTube and 2000+ other sites."
-msgstr "Greita ir patogi YouTube bei daugiau nei 2000 kitų svetainių atsisiuntimo programa."
+msgid "Paste a link, or browse to it. YouTube and 2000+ other sites."
+msgstr "Įklijuokite nuorodą arba tiesiog naršykite. YouTube ir daugiau nei 2000 kitų svetainių."
 
 msgctxt "about.thirdPartyNotices"
 msgid "View third-party notices"
@@ -70,14 +86,6 @@ msgstr "Žurnalai"
 msgctxt "app.saveDiagnostics"
 msgid "Save diagnostics file"
 msgstr "Įrašyti diagnostikos failą"
-
-msgctxt "app.saveDiagnosticsDescription"
-msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
-msgstr "Sudeda jūsų žurnalus ir programos informaciją į vieną failą aplanke „Atsisiuntimai“, kurį galite pridėti prie GitHub pranešimo apie problemą. Jūsų naudotojo aplanko pavadinimas pašalinamas; vaizdo įrašų nuorodos ir pavadinimai lieka."
-
-msgctxt "app.styleHint"
-msgid "New: choose Aurora or Minimal here"
-msgstr "Nauja: čia pasirinkite „Aurora“ arba „Minimalistinis“"
 
 msgctxt "app.theme"
 msgid "Theme"
@@ -187,38 +195,6 @@ msgctxt "dialogs.rendererCrashed.reload"
 msgid "Reload"
 msgstr "Įkelti iš naujo"
 
-msgctxt "donate.copied"
-msgid "Copied!"
-msgstr "Nukopijuota!"
-
-msgctxt "donate.copyAddress"
-msgid "Copy address"
-msgstr "Kopijuoti adresą"
-
-msgctxt "donate.description"
-msgid "Creelbox is free and open-source, with no ads or paid tier. Donations are optional and buy no influence over the roadmap."
-msgstr "Creelbox yra nemokama ir atvirojo kodo, be reklamų ir mokamo plano. Aukos neprivalomos ir nesuteikia įtakos plėtros planams."
-
-msgctxt "donate.footerLabel"
-msgid "Donate"
-msgstr "Paaukoti"
-
-msgctxt "donate.footerTooltip"
-msgid "Support Creelbox"
-msgstr "Paremti Creelbox"
-
-msgctxt "donate.qrAlt"
-msgid "{{coin}} donation address QR code"
-msgstr "{{coin}} aukos adreso QR kodas"
-
-msgctxt "donate.title"
-msgid "Support Creelbox"
-msgstr "Paremkite Creelbox"
-
-msgctxt "donate.warning"
-msgid "Crypto payments are irreversible. Send only on the network shown, and compare the whole address."
-msgstr "Kriptovaliutų mokėjimai negrįžtami. Siųskite tik nurodytu tinklu ir palyginkite visą adresą."
-
 msgctxt "errors.noSubtitlesIn"
 msgid "This video has no subtitles in {{languages}}."
 msgstr "Šiame vaizdo įraše nėra subtitrų šiomis kalbomis: {{languages}}."
@@ -254,6 +230,10 @@ msgstr "Svetainė blokuoja šio ryšio užklausas. Bandykite dar kartą vėliau.
 msgctxt "errors.ytdlp.loginRequired"
 msgid "This video needs a signed-in account."
 msgstr "Šiam vaizdo įrašui reikia prisijungusios paskyros."
+
+msgctxt "errors.ytdlp.mediaUrlRefused"
+msgid "The site refused the media link after reading the page, which usually means the link expired or the extractor is out of date. Retry to fetch a fresh one; if it keeps failing, update yt-dlp in Settings."
+msgstr "Nuskaičiusi puslapį svetainė atmetė medijos nuorodą – paprastai tai reiškia, kad nuoroda nebegalioja arba ištraukiklis paseno. Bandykite dar kartą, kad gautumėte naują nuorodą; jei nepavyksta toliau, atnaujinkite yt-dlp skiltyje „Parametrai“."
 
 msgctxt "errors.ytdlp.missingDependency"
 msgid "Creelbox could not find FFmpeg or FFprobe. Run setup again or set an FFmpeg location, then retry the download."
@@ -323,6 +303,50 @@ msgctxt "explore.error.retry"
 msgid "Retry"
 msgstr "Bandyti dar kartą"
 
+msgctxt "explore.home.body"
+msgid "Browse ad-free inside Creelbox. Right-click any video, playlist or Short to pull it with your active profile."
+msgstr "Naršykite be reklamų Creelbox viduje. Spustelėkite dešiniuoju pelės mygtuku bet kurį vaizdo įrašą, grojaraštį ar Short, kad atsisiųstumėte jį su savo aktyviu profiliu."
+
+msgctxt "explore.home.dial.archive"
+msgid "Films, concerts and talks"
+msgstr "Filmai, koncertai ir paskaitos"
+
+msgctxt "explore.home.dial.bandcamp"
+msgid "Full albums and FLAC"
+msgstr "Visi albumai ir FLAC"
+
+msgctxt "explore.home.dial.dailymotion"
+msgid "HD broadcast streams"
+msgstr "HD transliacijų srautai"
+
+msgctxt "explore.home.dial.reddit"
+msgid "Video with its audio merged"
+msgstr "Vaizdo įrašas su sujungtu garsu"
+
+msgctxt "explore.home.dial.soundcloud"
+msgid "Sets, mixes and lossless"
+msgstr "Rinkiniai, miksai ir be nuostolių"
+
+msgctxt "explore.home.dial.twitch"
+msgid "Past broadcasts and clips"
+msgstr "Praėjusios transliacijos ir klipai"
+
+msgctxt "explore.home.dial.vimeo"
+msgid "4K ProRes and cinema"
+msgstr "4K ProRes ir kinas"
+
+msgctxt "explore.home.dial.youtube"
+msgid "Videos, Shorts and mixes"
+msgstr "Vaizdo įrašai, Shorts ir Mix"
+
+msgctxt "explore.home.titleAccent"
+msgid "2,000+ supported sites"
+msgstr "2000+ palaikomų svetainių"
+
+msgctxt "explore.home.titleLead"
+msgid "Explore"
+msgstr "Naršymas"
+
 msgctxt "explore.linkCallout.body"
 msgid "Right-click any video, playlist or channel link on the page to download it with your active profile, pick another profile, or open the step-by-step flow."
 msgstr "Dešiniuoju pelės mygtuku spustelėkite bet kurią puslapio vaizdo įrašo, grojaraščio ar kanalo nuorodą, kad atsisiųstumėte ją naudodami aktyvų profilį, pasirinktumėte kitą profilį arba atvertumėte žingsnis po žingsnio eigą."
@@ -354,6 +378,10 @@ msgstr "Atsisiųsti įkėlimus fone"
 msgctxt "explore.linkMenu.background.watchLater"
 msgid "Download Watch later in the background"
 msgstr "Atsisiųsti „Žiūrėti vėliau“ fone"
+
+msgctxt "explore.linkMenu.chooseFromList"
+msgid "Choose what to download…"
+msgstr "Pasirinkti, ką atsisiųsti…"
 
 msgctxt "explore.linkMenu.copyLink"
 msgid "Copy link"
@@ -447,10 +475,6 @@ msgctxt "explore.nudge.useExplore"
 msgid "Use Explore sign-in"
 msgstr "Naudoti prisijungimą per Naršymą"
 
-msgctxt "explore.settings.description"
-msgid "Browse YouTube or any other site inside Creelbox, and sign in for videos that need an account."
-msgstr "Naršykite YouTube ar bet kurią kitą svetainę Creelbox viduje ir prisijunkite, kad pasiektumėte vaizdo įrašus, kuriems reikia paskyros."
-
 msgctxt "explore.settings.idleUnload"
 msgid "Free memory while away"
 msgstr "Atlaisvinti atmintį, kai nenaudojama"
@@ -495,13 +519,117 @@ msgctxt "explore.settings.signOutDescription"
 msgid "Clears your sign-ins and browsing data in Explore, on every site."
 msgstr "Išvalo jūsų prisijungimus ir naršymo duomenis Naršyme visose svetainėse."
 
-msgctxt "explore.settings.title"
-msgid "Explore"
-msgstr "Naršymas"
+msgctxt "explore.sniffer.activeProfile"
+msgid "Active profile"
+msgstr "Aktyvus profilis"
+
+#. Plural form "few" for lt: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "explore.sniffer.detected_few"
+msgid "{{count}} detected"
+msgstr "{{count}} aptikti"
+
+#. Plural form "many" for lt: used for fractional counts and other values not covered by the other forms.
+msgctxt "explore.sniffer.detected_many"
+msgid "{{count}} detected"
+msgstr "{{count}} aptikta"
+
+#. Plural form "one" for lt: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "explore.sniffer.detected_one"
+msgid "{{count}} detected"
+msgstr "{{count}} aptiktas"
+
+#. Plural form "other" for lt: used for counts like 0, 10, 11, 12, 13, 14.
+msgctxt "explore.sniffer.detected_other"
+msgid "{{count}} detected"
+msgstr "{{count}} aptikta"
+
+msgctxt "explore.sniffer.empty"
+msgid "Nothing playable found on this page."
+msgstr "Šiame puslapyje nerasta nieko, ką būtų galima atkurti."
+
+msgctxt "explore.sniffer.failed"
+msgid "Could not read this page."
+msgstr "Nepavyko nuskaityti šio puslapio."
+
+#. Plural form "few" for lt: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "explore.sniffer.found_few"
+msgid "{{count}} playable streams on this page"
+msgstr "{{count}} atkuriami srautai šiame puslapyje"
+
+#. Plural form "many" for lt: used for fractional counts and other values not covered by the other forms.
+msgctxt "explore.sniffer.found_many"
+msgid "{{count}} playable streams on this page"
+msgstr "{{count}} atkuriamo srauto šiame puslapyje"
+
+#. Plural form "one" for lt: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "explore.sniffer.found_one"
+msgid "{{count}} playable stream on this page"
+msgstr "{{count}} atkuriamas srautas šiame puslapyje"
+
+#. Plural form "other" for lt: used for counts like 0, 10, 11, 12, 13, 14.
+msgctxt "explore.sniffer.found_other"
+msgid "{{count}} playable streams on this page"
+msgstr "{{count}} atkuriamų srautų šiame puslapyje"
+
+msgctxt "explore.sniffer.open"
+msgid "Streams on this page"
+msgstr "Srautai šiame puslapyje"
+
+msgctxt "explore.sniffer.pickSome"
+msgid "Pick a stream above"
+msgstr "Pasirinkite srautą aukščiau"
+
+msgctxt "explore.sniffer.pullOne"
+msgid "Download {{title}}"
+msgstr "Atsisiųsti {{title}}"
+
+#. Plural form "few" for lt: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "explore.sniffer.pullSelected_few"
+msgid "Download {{count}} selected"
+msgstr "Atsisiųsti {{count}} pasirinktus"
+
+#. Plural form "many" for lt: used for fractional counts and other values not covered by the other forms.
+msgctxt "explore.sniffer.pullSelected_many"
+msgid "Download {{count}} selected"
+msgstr "Atsisiųsti {{count}} pasirinkto"
+
+#. Plural form "one" for lt: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "explore.sniffer.pullSelected_one"
+msgid "Download {{count}} selected"
+msgstr "Atsisiųsti {{count}} pasirinktą"
+
+#. Plural form "other" for lt: used for counts like 0, 10, 11, 12, 13, 14.
+msgctxt "explore.sniffer.pullSelected_other"
+msgid "Download {{count}} selected"
+msgstr "Atsisiųsti {{count}} pasirinktų"
+
+msgctxt "explore.sniffer.reading"
+msgid "Reading the page…"
+msgstr "Skaitomas puslapis…"
+
+msgctxt "explore.sniffer.title"
+msgid "Detected on page"
+msgstr "Aptikta puslapyje"
 
 msgctxt "explore.tabLabel"
 msgid "Explore"
 msgstr "Naršymas"
+
+msgctxt "explore.tabs.aria"
+msgid "Open pages"
+msgstr "Atverti puslapiai"
+
+msgctxt "explore.tabs.close"
+msgid "Close this page"
+msgstr "Užverti šį puslapį"
+
+msgctxt "explore.tabs.open"
+msgid "New page"
+msgstr "Naujas puslapis"
+
+msgctxt "explore.tabs.untitled"
+msgid "New page"
+msgstr "Naujas puslapis"
 
 msgctxt "explore.toolbar.adBlock.accountNote"
 msgid "YouTube may push back on ad blockers for signed-in accounts."
@@ -510,6 +638,26 @@ msgstr "YouTube gali priešintis skelbimų blokavimui prisijungusiose paskyrose.
 msgctxt "explore.toolbar.adBlock.aria"
 msgid "Ad blocker"
 msgstr "Skelbimų blokatorius"
+
+#. Plural form "few" for lt: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "explore.toolbar.adBlock.blocked_few"
+msgid "{{count}} requests blocked on this page"
+msgstr "Šiame puslapyje užblokuotos {{count}} užklausos"
+
+#. Plural form "many" for lt: used for fractional counts and other values not covered by the other forms.
+msgctxt "explore.toolbar.adBlock.blocked_many"
+msgid "{{count}} requests blocked on this page"
+msgstr "Šiame puslapyje užblokuota {{count}} užklausos"
+
+#. Plural form "one" for lt: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "explore.toolbar.adBlock.blocked_one"
+msgid "{{count}} request blocked on this page"
+msgstr "Šiame puslapyje užblokuota {{count}} užklausa"
+
+#. Plural form "other" for lt: used for counts like 0, 10, 11, 12, 13, 14.
+msgctxt "explore.toolbar.adBlock.blocked_other"
+msgid "{{count}} requests blocked on this page"
+msgstr "Šiame puslapyje užblokuota {{count}} užklausų"
 
 msgctxt "explore.toolbar.adBlock.off"
 msgid "Ad blocker: off — click to turn on"
@@ -539,6 +687,14 @@ msgctxt "explore.toolbar.aria"
 msgid "Explore browser controls"
 msgstr "Naršymo valdikliai"
 
+msgctxt "explore.toolbar.autoDownload.aria"
+msgid "Auto-download copied links"
+msgstr "Automatiškai atsisiųsti nukopijuotas nuorodas"
+
+msgctxt "explore.toolbar.autoDownload.hint"
+msgid "Auto-download copied links with {{profileName}}"
+msgstr "Automatiškai atsisiųsti nukopijuotas nuorodas su {{profileName}}"
+
 msgctxt "explore.toolbar.back"
 msgid "Back"
 msgstr "Atgal"
@@ -555,6 +711,14 @@ msgctxt "explore.toolbar.downloadWithProfile"
 msgid "Download · {{profileName}}"
 msgstr "Atsisiųsti · {{profileName}}"
 
+msgctxt "explore.toolbar.focus"
+msgid "Cinema focus"
+msgstr "Kino režimas"
+
+msgctxt "explore.toolbar.focusExit"
+msgid "Leave cinema focus"
+msgstr "Išeiti iš kino režimo"
+
 msgctxt "explore.toolbar.forward"
 msgid "Forward"
 msgstr "Pirmyn"
@@ -568,12 +732,16 @@ msgid "Open a video, playlist, or channel to download it"
 msgstr "Atverkite vaizdo įrašą, grojaraštį ar kanalą, kad jį atsisiųstumėte"
 
 msgctxt "explore.toolbar.home"
-msgid "YouTube home"
-msgstr "YouTube pagrindinis"
+msgid "Explore home"
+msgstr "Naršymo pradžia"
 
 msgctxt "explore.toolbar.interactiveHint"
 msgid "Interactive Download: choose format, subtitles and more…"
 msgstr "Interaktyvus atsisiuntimas: pasirinkite formatą, subtitrus ir dar daugiau…"
+
+msgctxt "explore.toolbar.mute"
+msgid "Mute this page"
+msgstr "Nutildyti šį puslapį"
 
 msgctxt "explore.toolbar.refusedHint"
 msgid "Explore can't open that address."
@@ -582,6 +750,18 @@ msgstr "Naršymas negali atverti to adreso."
 msgctxt "explore.toolbar.reload"
 msgid "Reload"
 msgstr "Įkelti iš naujo"
+
+msgctxt "explore.toolbar.scheme.insecure"
+msgid "Not encrypted"
+msgstr "Nešifruotas"
+
+msgctxt "explore.toolbar.scheme.none"
+msgid "No page loaded"
+msgstr "Puslapis neįkeltas"
+
+msgctxt "explore.toolbar.scheme.secure"
+msgid "Encrypted connection"
+msgstr "Šifruotas ryšys"
 
 msgctxt "explore.toolbar.searchTooLong"
 msgid "That search is too long."
@@ -594,6 +774,10 @@ msgstr "Šis vaizdo įrašas"
 msgctxt "explore.toolbar.thisVideoHint"
 msgid "Download just this video with {{profileName}}"
 msgstr "Atsisiųsti tik šį vaizdo įrašą su {{profileName}}"
+
+msgctxt "explore.toolbar.unmute"
+msgid "Unmute this page"
+msgstr "Įjungti šio puslapio garsą"
 
 msgctxt "explore.toolbar.zoom.hint"
 msgid "Page zoom: {{percent}}%"
@@ -810,6 +994,10 @@ msgstr "Šis aplankas jūsų sistemai per giliai. Atsisiuntimas vis tiek gali ne
 msgctxt "notifications.filenameTemplateCannotFit"
 msgid "This video's name can't fit every part of your template, so the default name was used."
 msgstr "Šio vaizdo įrašo pavadinimas netelpa į visas jūsų šablono dalis, todėl naudotas numatytasis pavadinimas."
+
+msgctxt "notifications.folderPickerFailed"
+msgid "Could not open the folder picker."
+msgstr "Nepavyko atverti aplanko parinkiklio."
 
 msgctxt "notifications.folderSelectFailed"
 msgid "Could not open the folder picker."
@@ -1183,6 +1371,10 @@ msgctxt "playlistPresets.videoFormatDesc.mp4"
 msgid "Prefer H.264 video + AAC audio in MP4 when possible"
 msgstr "Jei įmanoma, teikti pirmenybę H.264 vaizdui + AAC garsui MP4 faile"
 
+msgctxt "queue.addUrl"
+msgid "Add URL"
+msgstr "Pridėti URL"
+
 msgctxt "queue.artifact.companion"
 msgid "Companion"
 msgstr "Papildomas failas"
@@ -1236,8 +1428,8 @@ msgid "Remove each download from the list a few seconds after it finishes. Files
 msgstr "Pašalinti kiekvieną atsisiuntimą iš sąrašo praėjus kelioms sekundėms po jo pabaigos. Failai lieka jūsų aplanke."
 
 msgctxt "queue.autoRemoveCompleted.label"
-msgid "Auto-clear done"
-msgstr "Valyti baigtus"
+msgid "Auto-clear"
+msgstr "Automatinis valymas"
 
 msgctxt "queue.cancelAllTitle"
 msgid "Cancel all active and pending downloads"
@@ -1359,6 +1551,10 @@ msgctxt "queue.empty"
 msgid "Queued downloads will appear here"
 msgstr "Eilėje esantys atsisiuntimai bus rodomi čia"
 
+msgctxt "queue.emptyDescription"
+msgid "Downloads you start from the URL box, from Explore, or with the global hotkey land here."
+msgstr "Čia patenka atsisiuntimai, kuriuos pradedate iš URL lauko, Naršymo arba visuotiniu sparčiuoju klavišu."
+
 msgctxt "queue.filterAll"
 msgid "All"
 msgstr "Visi"
@@ -1367,13 +1563,177 @@ msgctxt "queue.filtersLabel"
 msgid "Queue status filters"
 msgstr "Eilės būsenos filtrai"
 
+msgctxt "queue.find.allSites"
+msgid "All sites"
+msgstr "Visos svetainės"
+
+msgctxt "queue.find.clear"
+msgid "Clear"
+msgstr "Išvalyti"
+
+msgctxt "queue.find.media.all"
+msgid "All types"
+msgstr "Visi tipai"
+
+msgctxt "queue.find.media.audio"
+msgid "Audio only"
+msgstr "Tik garsas"
+
+msgctxt "queue.find.media.subtitles"
+msgid "Subtitles"
+msgstr "Subtitrai"
+
+msgctxt "queue.find.media.video"
+msgid "Video"
+msgstr "Vaizdo įrašas"
+
+msgctxt "queue.find.mediaLabel"
+msgid "Filter by what it saves"
+msgstr "Filtruoti pagal tai, kas įrašoma"
+
+msgctxt "queue.find.noMatches"
+msgid "No downloads match your filters"
+msgstr "Nėra atsisiuntimų, atitinkančių jūsų filtrus"
+
+msgctxt "queue.find.noMatchesDescription"
+msgid "Try clearing the search or switching back to All."
+msgstr "Pabandykite išvalyti paiešką arba grįžti prie „Visi“."
+
+msgctxt "queue.find.placeholder"
+msgid "Search title, URL, format…"
+msgstr "Ieškoti pavadinimo, URL, formato…"
+
+msgctxt "queue.find.reset"
+msgid "Reset filters"
+msgstr "Atkurti filtrus"
+
+msgctxt "queue.find.siteLabel"
+msgid "Filter by site"
+msgstr "Filtruoti pagal svetainę"
+
 msgctxt "queue.globalActionsLabel"
 msgid "All items"
 msgstr "Visi elementai"
 
-msgctxt "queue.header"
-msgid "Downloads"
-msgstr "Atsisiuntimai"
+msgctxt "queue.inspector.added"
+msgid "Added"
+msgstr "Pridėta"
+
+msgctxt "queue.inspector.copied"
+msgid "Copied"
+msgstr "Nukopijuota"
+
+msgctxt "queue.inspector.copyLink"
+msgid "Copy link"
+msgstr "Kopijuoti nuorodą"
+
+msgctxt "queue.inspector.copyLogs"
+msgid "Copy diagnostic log"
+msgstr "Kopijuoti diagnostikos žurnalą"
+
+msgctxt "queue.inspector.details"
+msgid "Details"
+msgstr "Išsami informacija"
+
+msgctxt "queue.inspector.emptyDescription"
+msgid "Pick a row to see where it came from, what it is saving and which files it made."
+msgstr "Pasirinkite eilutę, kad pamatytumėte, iš kur ji atkeliavo, ką įrašo ir kokius failus sukūrė."
+
+msgctxt "queue.inspector.emptyTitle"
+msgid "Nothing selected"
+msgstr "Nieko nepasirinkta"
+
+msgctxt "queue.inspector.errorTitle"
+msgid "Couldn't complete transfer"
+msgstr "Nepavyko užbaigti perdavimo"
+
+msgctxt "queue.inspector.files"
+msgid "Files ({{count}})"
+msgstr "Failai ({{count}})"
+
+msgctxt "queue.inspector.finished"
+msgid "Finished"
+msgstr "Baigta"
+
+msgctxt "queue.inspector.format"
+msgid "Format"
+msgstr "Formatas"
+
+msgctxt "queue.inspector.inspectLogs"
+msgid "Inspect logs"
+msgstr "Peržiūrėti žurnalus"
+
+msgctxt "queue.inspector.label"
+msgid "Download details"
+msgstr "Atsisiuntimo informacija"
+
+msgctxt "queue.inspector.logs"
+msgid "Logs"
+msgstr "Žurnalai"
+
+msgctxt "queue.inspector.missing"
+msgid "Missing"
+msgstr "Trūksta"
+
+msgctxt "queue.inspector.noFiles"
+msgid "No files yet."
+msgstr "Kol kas failų nėra."
+
+msgctxt "queue.inspector.noLogs"
+msgid "Nothing yet. A log covers the run you are in; it is not kept across restarts."
+msgstr "Kol kas nieko. Žurnalas apima dabartinį paleidimą; paleidus iš naujo jis neišsaugomas."
+
+msgctxt "queue.inspector.notSet"
+msgid "Not set"
+msgstr "Nenustatyta"
+
+msgctxt "queue.inspector.off"
+msgid "Off"
+msgstr "Išjungta"
+
+msgctxt "queue.inspector.openFolder"
+msgid "Open"
+msgstr "Atverti"
+
+msgctxt "queue.inspector.progress"
+msgid "Progress"
+msgstr "Eiga"
+
+msgctxt "queue.inspector.remove"
+msgid "Remove"
+msgstr "Pašalinti"
+
+msgctxt "queue.inspector.retryNow"
+msgid "Retry Now"
+msgstr "Bandyti dabar"
+
+msgctxt "queue.inspector.savingTo"
+msgid "Saving to"
+msgstr "Įrašoma į"
+
+msgctxt "queue.inspector.source"
+msgid "Source"
+msgstr "Šaltinis"
+
+msgctxt "queue.inspector.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "queue.inspector.state"
+msgid "State"
+msgstr "Būsena"
+
+msgctxt "queue.inspector.subtitles"
+msgid "Subtitles"
+msgstr "Subtitrai"
+
+msgctxt "queue.inspector.unknown"
+msgid "Unknown"
+msgstr "Nežinoma"
+
+msgctxt "queue.inspectorToggle"
+msgid "Show or hide the details panel"
+msgstr "Rodyti arba slėpti išsamios informacijos skydelį"
 
 msgctxt "queue.item.audioKept"
 msgid "Sound not removed"
@@ -1395,6 +1755,10 @@ msgctxt "queue.item.openDestinationFolder"
 msgid "Open destination folder"
 msgstr "Atverti paskirties aplanką"
 
+msgctxt "queue.item.openDestinationFolderShort"
+msgid "Reveal"
+msgstr "Rodyti"
+
 msgctxt "queue.item.pause"
 msgid "Pause"
 msgstr "Pristabdyti"
@@ -1406,6 +1770,10 @@ msgstr "Tik laukiantiems"
 msgctxt "queue.item.pullNow"
 msgid "Pull now — skip the queue"
 msgstr "Atsisiųsti dabar – praleisti eilę"
+
+msgctxt "queue.item.pullNowShort"
+msgid "Prioritize"
+msgstr "Pirmiau"
 
 msgctxt "queue.item.qualityLimited"
 msgid "Limited to {{height}}p"
@@ -1487,6 +1855,10 @@ msgctxt "queue.item.waitingHint"
 msgid "{{site}} is rate-limiting this connection. Creelbox fetches this link's details after {{time}}, so the limit can clear."
 msgstr "{{site}} riboja šio ryšio užklausų skaičių. Creelbox gaus šios nuorodos informaciją po {{time}}, kad apribojimas galėtų išnykti."
 
+msgctxt "queue.item.waitingHintDownload"
+msgid "{{site}} is rate-limiting this connection. Creelbox starts no download from {{site}} before {{time}}, so the limit can clear."
+msgstr "{{site}} riboja šio ryšio užklausų skaičių. Creelbox nepradės jokio atsisiuntimo iš {{site}} iki {{time}}, kad apribojimas galėtų išnykti."
+
 msgctxt "queue.listOffer.dismiss"
 msgid "Dismiss"
 msgstr "Atmesti"
@@ -1543,6 +1915,10 @@ msgctxt "queue.listOffer.hint"
 msgid "Adds the list as its own row. This video is left out."
 msgstr "Sąrašas įtraukiamas kaip atskira eilutė. Šis vaizdo įrašas praleidžiamas."
 
+msgctxt "queue.pauseAll"
+msgid "Pause All"
+msgstr "Pristabdyti viską"
+
 msgctxt "queue.pauseAllTitle"
 msgid "Pause every active download and stop new ones from starting"
 msgstr "Pristabdyti kiekvieną aktyvų atsisiuntimą ir neleisti pradėti naujų"
@@ -1550,6 +1926,38 @@ msgstr "Pristabdyti kiekvieną aktyvų atsisiuntimą ir neleisti pradėti naujų
 msgctxt "queue.pausedBanner"
 msgid "The queue is paused — waiting items won't start until you resume it"
 msgstr "Eilė pristabdyta – laukiantys elementai neprasidės, kol jos neatnaujinsite"
+
+msgctxt "queue.quickAdd.cancel"
+msgid "Cancel"
+msgstr "Atšaukti"
+
+msgctxt "queue.quickAdd.confirm"
+msgid "Add to queue"
+msgstr "Įtraukti į eilę"
+
+msgctxt "queue.quickAdd.description"
+msgid "Downloads it with the profile in force. The URL screen is where a download is set up in full."
+msgstr "Atsisiunčia naudojant aktyvų profilį. URL ekrane atsisiuntimą galima sukonfigūruoti išsamiai."
+
+msgctxt "queue.quickAdd.placeholder"
+msgid "https://www.youtube.com/watch?v=…"
+msgstr "https://www.youtube.com/watch?v=…"
+
+msgctxt "queue.quickAdd.profileLabel"
+msgid "Downloads with"
+msgstr "Atsisiunčia su"
+
+msgctxt "queue.quickAdd.title"
+msgid "Add a link to the queue"
+msgstr "Įtraukti nuorodą į eilę"
+
+msgctxt "queue.quickAdd.urlLabel"
+msgid "Link"
+msgstr "Nuoroda"
+
+msgctxt "queue.resumeAll"
+msgid "Resume All"
+msgstr "Tęsti viską"
 
 msgctxt "queue.resumeAllTitle"
 msgid "Resume paused downloads and let the queue keep going"
@@ -1559,17 +1967,125 @@ msgctxt "queue.resumeQueueAction"
 msgid "Resume queue"
 msgstr "Tęsti eilę"
 
-msgctxt "queue.selectedActionsLabel"
-msgid "Selected items"
-msgstr "Pasirinkti elementai"
+#. Plural form "few" for lt: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "queue.retryFailed_few"
+msgid "Retry Failed ({{count}})"
+msgstr "Kartoti nepavykusius ({{count}})"
 
-msgctxt "queue.selectionSummary"
-msgid "{{selected}} selected · {{total}} total"
-msgstr "Pasirinkta {{selected}} · iš viso {{total}}"
+#. Plural form "many" for lt: used for fractional counts and other values not covered by the other forms.
+msgctxt "queue.retryFailed_many"
+msgid "Retry Failed ({{count}})"
+msgstr "Kartoti nepavykusio ({{count}})"
+
+#. Plural form "one" for lt: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "queue.retryFailed_one"
+msgid "Retry Failed ({{count}})"
+msgstr "Kartoti nepavykusį ({{count}})"
+
+#. Plural form "other" for lt: used for counts like 0, 10, 11, 12, 13, 14.
+msgctxt "queue.retryFailed_other"
+msgid "Retry Failed ({{count}})"
+msgstr "Kartoti nepavykusių ({{count}})"
+
+msgctxt "queue.select.all"
+msgid "Select every download shown"
+msgstr "Pasirinkti visus rodomus atsisiuntimus"
+
+msgctxt "queue.select.clear"
+msgid "Clear"
+msgstr "Išvalyti"
+
+#. Plural form "few" for lt: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "queue.select.count_few"
+msgid "{{count}} selected"
+msgstr "Pasirinkti {{count}}"
+
+#. Plural form "many" for lt: used for fractional counts and other values not covered by the other forms.
+msgctxt "queue.select.count_many"
+msgid "{{count}} selected"
+msgstr "Pasirinkta {{count}}"
+
+#. Plural form "one" for lt: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "queue.select.count_one"
+msgid "{{count}} selected"
+msgstr "Pasirinktas {{count}}"
+
+#. Plural form "other" for lt: used for counts like 0, 10, 11, 12, 13, 14.
+msgctxt "queue.select.count_other"
+msgid "{{count}} selected"
+msgstr "Pasirinkta {{count}}"
+
+msgctxt "queue.select.row"
+msgid "Select {{title}}"
+msgstr "Pasirinkti {{title}}"
+
+msgctxt "queue.sort.addedDesc"
+msgid "Newest first"
+msgstr "Naujausi pirmiausia"
+
+msgctxt "queue.sort.label"
+msgid "Sort the queue"
+msgstr "Rikiuoti eilę"
+
+msgctxt "queue.sort.progressDesc"
+msgid "Progress"
+msgstr "Eiga"
+
+msgctxt "queue.sort.sizeDesc"
+msgid "Largest size"
+msgstr "Didžiausias dydis"
+
+msgctxt "queue.sort.statusAsc"
+msgid "Status"
+msgstr "Būsena"
+
+msgctxt "queue.sort.titleAsc"
+msgid "Title A–Z"
+msgstr "Pavadinimas A–Ž"
+
+msgctxt "queue.statusGroup.active"
+msgid "Active"
+msgstr "Aktyvūs"
+
+msgctxt "queue.statusGroup.all"
+msgid "All"
+msgstr "Visi"
+
+msgctxt "queue.statusGroup.done"
+msgid "Completed"
+msgstr "Baigti"
+
+msgctxt "queue.statusGroup.error"
+msgid "Error"
+msgstr "Klaidos"
+
+msgctxt "queue.statusGroup.paused"
+msgid "Paused"
+msgstr "Pristabdyti"
+
+msgctxt "queue.statusStrip.build"
+msgid "Creelbox {{version}}"
+msgstr "Creelbox {{version}}"
+
+msgctxt "queue.statusStrip.profile"
+msgid "Profile: {{name}}"
+msgstr "Profilis: {{name}}"
+
+msgctxt "queue.statusStrip.switchProfile"
+msgid "Change the profile in force: {{name}}"
+msgstr "Keisti aktyvų profilį: {{name}}"
+
+msgctxt "queue.summaryBar"
+msgid "{{active}} active • {{paused}} paused • {{done}} completed • {{error}} errors"
+msgstr "Aktyvių: {{active}} • Pristabdytų: {{paused}} • Baigtų: {{done}} • Klaidų: {{error}}"
 
 msgctxt "queue.tabLabel"
 msgid "Downloads"
 msgstr "Atsisiuntimai"
+
+msgctxt "queue.table.actions"
+msgid "Actions"
+msgstr "Veiksmai"
 
 msgctxt "queue.table.added"
 msgid "Added"
@@ -1663,6 +2179,38 @@ msgctxt "queue.tabTip"
 msgid "Downloads live in the Downloads tab now — open it anytime to track progress."
 msgstr "Atsisiuntimai dabar rodomi skirtuke „Atsisiuntimai“ – atverkite jį bet kada, kad stebėtumėte eigą."
 
+#. Plural form "few" for lt: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "queue.totalCount_few"
+msgid "{{count}} total"
+msgstr "Iš viso {{count}}"
+
+#. Plural form "many" for lt: used for fractional counts and other values not covered by the other forms.
+msgctxt "queue.totalCount_many"
+msgid "{{count}} total"
+msgstr "Iš viso {{count}}"
+
+#. Plural form "one" for lt: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "queue.totalCount_one"
+msgid "{{count}} total"
+msgstr "Iš viso {{count}}"
+
+#. Plural form "other" for lt: used for counts like 0, 10, 11, 12, 13, 14.
+msgctxt "queue.totalCount_other"
+msgid "{{count}} total"
+msgstr "Iš viso {{count}}"
+
+msgctxt "queue.view.cards"
+msgid "Show as cards"
+msgstr "Rodyti kaip korteles"
+
+msgctxt "queue.view.label"
+msgid "How downloads are shown"
+msgstr "Kaip rodomi atsisiuntimai"
+
+msgctxt "queue.view.table"
+msgid "Show as a table"
+msgstr "Rodyti kaip lentelę"
+
 msgctxt "releaseNotes.continue"
 msgid "Continue"
 msgstr "Tęsti"
@@ -1734,6 +2282,14 @@ msgstr "Patikrinkite interneto ryšį ir bandykite dar kartą."
 msgctxt "repair.causes.downloadFailed.title"
 msgid "Couldn't download what Creelbox needs"
 msgstr "Nepavyko atsisiųsti to, ko reikia Creelbox"
+
+msgctxt "repair.causes.downloadStalled.body"
+msgid "Your connection to the download server is too slow or keeps dropping. Try again."
+msgstr "Jūsų ryšys su atsisiuntimo serveriu per lėtas arba nuolat nutrūksta. Bandykite dar kartą."
+
+msgctxt "repair.causes.downloadStalled.title"
+msgid "The download stopped moving"
+msgstr "Atsisiuntimas sustojo"
 
 msgctxt "repair.causes.extractFailed.body"
 msgid "Try again to download it fresh."
@@ -1842,10 +2398,6 @@ msgstr "Sąranka sustojo"
 msgctxt "repair.title"
 msgid "Setup needs your help"
 msgstr "Sąrankai reikia jūsų pagalbos"
-
-msgctxt "selectionOrder.editorTitle"
-msgid "How this profile picks"
-msgstr "Kaip šis profilis renkasi"
 
 msgctxt "selectionOrder.rank.aacFileType.label"
 msgid "AAC audio"
@@ -2038,6 +2590,326 @@ msgstr "Kodėl šis?"
 msgctxt "selectionOrder.whyTitle"
 msgid "Why the profile picked this"
 msgstr "Kodėl profilis pasirinko šį"
+
+msgctxt "settings.appearance.aboutDesc"
+msgid "Version and licence, sharing, and telling us what is wrong."
+msgstr "Versija ir licencija, dalijimasis ir pranešimas, jei kas nors neveikia."
+
+msgctxt "settings.appearance.language"
+msgid "Language"
+msgstr "Kalba"
+
+msgctxt "settings.appearance.languageDesc"
+msgid "Creelbox speaks fifty."
+msgstr "Creelbox kalba penkiasdešimčia kalbų."
+
+msgctxt "settings.appearance.theme"
+msgid "Theme"
+msgstr "Tema"
+
+msgctxt "settings.appearance.themeCycleSub"
+msgid "The rail button cycles the same setting"
+msgstr "Šoninės juostos mygtukas perjungia tą patį parametrą"
+
+msgctxt "settings.appearance.themeDarkSub"
+msgid "Creelbox dark ink"
+msgstr "Creelbox tamsusis rašalas"
+
+msgctxt "settings.appearance.themeDesc"
+msgid "Follow the system, or pick light or dark. The rail button cycles the same setting."
+msgstr "Sekti sistemą arba pasirinkti šviesiąją ar tamsiąją. Šoninės juostos mygtukas perjungia tą patį parametrą."
+
+msgctxt "settings.appearance.themeLightSub"
+msgid "Clean mint & white"
+msgstr "Švarus mėtinis ir baltas"
+
+msgctxt "settings.appearance.themeSystemSub"
+msgid "Follow OS appearance"
+msgstr "Sekti OS išvaizdą"
+
+msgctxt "settings.appearance.zoom"
+msgid "Interface size"
+msgstr "Sąsajos dydis"
+
+msgctxt "settings.appearance.zoomDesc"
+msgid "Scales every screen."
+msgstr "Keičia kiekvieno ekrano mastelį."
+
+msgctxt "settings.autoSaved"
+msgid "Auto-saved"
+msgstr "Automatiškai įrašyta"
+
+msgctxt "settings.behavior.reportsFootnote"
+msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
+msgstr "Sudeda jūsų žurnalus ir programos informaciją į vieną failą aplanke „Atsisiuntimai“, kurį galite pridėti prie GitHub pranešimo apie problemą. Jūsų naudotojo aplanko pavadinimas pašalinamas; vaizdo įrašų nuorodos ir pavadinimai lieka."
+
+msgctxt "settings.files.resetDefault"
+msgid "Reset default"
+msgstr "Atkurti numatytąjį"
+
+msgctxt "settings.groups.about"
+msgid "About Creelbox"
+msgstr "Apie Creelbox"
+
+msgctxt "settings.groups.appearance"
+msgid "Appearance"
+msgstr "Išvaizda"
+
+msgctxt "settings.groups.atOnce"
+msgid "At the same time"
+msgstr "Vienu metu"
+
+msgctxt "settings.groups.connection"
+msgid "Connection"
+msgstr "Ryšys"
+
+msgctxt "settings.groups.cookies"
+msgid "Cookies"
+msgstr "Slapukai"
+
+msgctxt "settings.groups.explore"
+msgid "Explore"
+msgstr "Naršymas"
+
+msgctxt "settings.groups.failures"
+msgid "When something goes wrong"
+msgstr "Kai kažkas nepavyksta"
+
+msgctxt "settings.groups.files"
+msgid "Names and folders"
+msgstr "Pavadinimai ir aplankai"
+
+msgctxt "settings.groups.media"
+msgid "Media preferences"
+msgstr "Medijos nuostatos"
+
+msgctxt "settings.groups.pacing"
+msgid "Pacing"
+msgstr "Tempas"
+
+msgctxt "settings.groups.playlists"
+msgid "Playlists"
+msgstr "Grojaraščiai"
+
+msgctxt "settings.groups.shortcut"
+msgid "Shortcut"
+msgstr "Spartusis klavišas"
+
+msgctxt "settings.groups.speed"
+msgid "Speed"
+msgstr "Greitis"
+
+msgctxt "settings.groups.whileRunning"
+msgid "While it runs"
+msgstr "Kol programa veikia"
+
+msgctxt "settings.nav.about"
+msgid "About"
+msgstr "Apie"
+
+msgctxt "settings.nav.appearance"
+msgid "Appearance"
+msgstr "Išvaizda"
+
+msgctxt "settings.nav.behavior"
+msgid "Behaviour"
+msgstr "Elgesys"
+
+msgctxt "settings.nav.cookies"
+msgid "Cookies"
+msgstr "Slapukai"
+
+msgctxt "settings.nav.downloads"
+msgid "Downloads"
+msgstr "Atsisiuntimai"
+
+msgctxt "settings.nav.explore"
+msgid "Explore"
+msgstr "Naršymas"
+
+msgctxt "settings.nav.files"
+msgid "Files and folders"
+msgstr "Failai ir aplankai"
+
+msgctxt "settings.nav.heading"
+msgid "Settings"
+msgstr "Parametrai"
+
+msgctxt "settings.nav.label"
+msgid "Settings sections"
+msgstr "Parametrų skiltys"
+
+msgctxt "settings.nav.network"
+msgid "Network"
+msgstr "Tinklas"
+
+msgctxt "settings.nav.playlists"
+msgid "Playlists"
+msgstr "Grojaraščiai"
+
+msgctxt "settings.nav.profiles"
+msgid "Profiles"
+msgstr "Profiliai"
+
+msgctxt "settings.navGroup.browser"
+msgid "Browser & Auth"
+msgstr "Naršyklė ir prisijungimas"
+
+msgctxt "settings.navGroup.engine"
+msgid "Engine & Network"
+msgstr "Variklis ir tinklas"
+
+msgctxt "settings.navGroup.general"
+msgid "General"
+msgstr "Bendrieji"
+
+msgctxt "settings.navGroup.system"
+msgid "System"
+msgstr "Sistema"
+
+msgctxt "settings.navPill.all"
+msgid "All"
+msgstr "Visi"
+
+msgctxt "settings.navPill.hidden"
+msgid "Hidden"
+msgstr "Paslėpti"
+
+msgctxt "settings.navPill.off"
+msgid "Off"
+msgstr "Išjungta"
+
+msgctxt "settings.network.pacingValuesSub"
+msgid "Values are in seconds"
+msgstr "Reikšmės sekundėmis"
+
+msgctxt "settings.savedFlash"
+msgid "Saved ✓"
+msgstr "Įrašyta ✓"
+
+msgctxt "settings.search.clear"
+msgid "Clear"
+msgstr "Išvalyti"
+
+msgctxt "settings.search.empty"
+msgid "Nothing in settings matches “{{query}}”."
+msgstr "Parametruose niekas neatitinka „{{query}}“."
+
+msgctxt "settings.search.placeholder"
+msgid "Search settings… (Ctrl+F)"
+msgstr "Ieškoti parametruose… (Ctrl+F)"
+
+#. Plural form "few" for lt: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "settings.search.resultsCount_few"
+msgid "Matched {{count}} sections — edit directly below."
+msgstr "Rastos {{count}} skiltys – redaguokite tiesiogiai žemiau."
+
+#. Plural form "many" for lt: used for fractional counts and other values not covered by the other forms.
+msgctxt "settings.search.resultsCount_many"
+msgid "Matched {{count}} sections — edit directly below."
+msgstr "Rasta {{count}} skilties – redaguokite tiesiogiai žemiau."
+
+#. Plural form "one" for lt: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "settings.search.resultsCount_one"
+msgid "Matched {{count}} section — edit directly below."
+msgstr "Rasta {{count}} skiltis – redaguokite tiesiogiai žemiau."
+
+#. Plural form "other" for lt: used for counts like 0, 10, 11, 12, 13, 14.
+msgctxt "settings.search.resultsCount_other"
+msgid "Matched {{count}} sections — edit directly below."
+msgstr "Rasta {{count}} skilčių – redaguokite tiesiogiai žemiau."
+
+msgctxt "settings.search.resultsHeading"
+msgid "Search results for “{{query}}”"
+msgstr "Paieškos rezultatai pagal „{{query}}“"
+
+msgctxt "settings.sections.about.lede"
+msgid "What this is, and how to tell us something about it."
+msgstr "Kas tai yra ir kaip mums apie tai pranešti."
+
+msgctxt "settings.sections.about.title"
+msgid "About"
+msgstr "Apie"
+
+msgctxt "settings.sections.appearance.lede"
+msgid "How the window looks and what language it speaks."
+msgstr "Kaip atrodo langas ir kokia kalba jis kalba."
+
+msgctxt "settings.sections.appearance.title"
+msgid "Appearance"
+msgstr "Išvaizda"
+
+msgctxt "settings.sections.behavior.lede"
+msgid "What the app does while it runs, and what it leaves behind."
+msgstr "Ką programa daro veikdama ir ką palieka po savęs."
+
+msgctxt "settings.sections.behavior.title"
+msgid "Behaviour"
+msgstr "Elgesys"
+
+msgctxt "settings.sections.cookies.lede"
+msgid "How Creelbox proves to a site that you are signed in."
+msgstr "Kaip Creelbox svetainei įrodo, kad esate prisijungę."
+
+msgctxt "settings.sections.cookies.title"
+msgid "Cookies"
+msgstr "Slapukai"
+
+msgctxt "settings.sections.downloads.lede"
+msgid "How many things run at once, and what happens when one fails."
+msgstr "Kiek užduočių vykdoma vienu metu ir kas nutinka vienai nepavykus."
+
+msgctxt "settings.sections.downloads.title"
+msgid "Downloads"
+msgstr "Atsisiuntimai"
+
+msgctxt "settings.sections.explore.lede"
+msgid "The browser built into Creelbox, and the sign-in it keeps."
+msgstr "Į Creelbox integruota naršyklė ir joje išsaugotas prisijungimas."
+
+msgctxt "settings.sections.explore.title"
+msgid "Explore"
+msgstr "Naršymas"
+
+msgctxt "settings.sections.files.lede"
+msgid "What a finished download is called and where it lands."
+msgstr "Kaip pavadinamas baigtas atsisiuntimas ir kur jis patenka."
+
+msgctxt "settings.sections.files.title"
+msgid "Files and folders"
+msgstr "Failai ir aplankai"
+
+msgctxt "settings.sections.network.lede"
+msgid "How requests leave this machine, and how fast they go out."
+msgstr "Kaip užklausos palieka šį kompiuterį ir kokiu greičiu jos siunčiamos."
+
+msgctxt "settings.sections.network.title"
+msgid "Network"
+msgstr "Tinklas"
+
+msgctxt "settings.sections.playlists.lede"
+msgid "How much of a long list Creelbox looks at before you choose."
+msgstr "Kiek ilgo sąrašo Creelbox peržiūri prieš jums pasirenkant."
+
+msgctxt "settings.sections.playlists.title"
+msgid "Playlists"
+msgstr "Grojaraščiai"
+
+msgctxt "settings.sections.profiles.lede"
+msgid "Which track and which picture Creelbox reaches for first."
+msgstr "Kurio takelio ir kurio vaizdo Creelbox siekia pirmiausia."
+
+msgctxt "settings.sections.profiles.title"
+msgid "Profiles"
+msgstr "Profiliai"
+
+msgctxt "settings.stepper.decrease"
+msgid "Fewer: {{label}}"
+msgstr "Mažiau: {{label}}"
+
+msgctxt "settings.stepper.increase"
+msgid "More: {{label}}"
+msgstr "Daugiau: {{label}}"
 
 msgctxt "share.copied"
 msgid "Copied!"
@@ -2251,6 +3123,10 @@ msgctxt "status.retryingTransfer"
 msgid "Connection stalled, retrying ({{attempt}}/{{total}})…"
 msgstr "Ryšys užstrigo, bandoma dar kartą ({{attempt}}/{{total}})…"
 
+msgctxt "status.retryingWithoutSignIn"
+msgid "Trying again without your Explore sign-in…"
+msgstr "Bandoma dar kartą be jūsų Naršymo prisijungimo…"
+
 msgctxt "status.signingInWithExplore"
 msgid "Signing in with your Explore account…"
 msgstr "Prisijungiama naudojant jūsų Naršymo paskyrą…"
@@ -2359,6 +3235,22 @@ msgctxt "tray.tooltip"
 msgid "Creelbox"
 msgstr "Creelbox"
 
+msgctxt "update.availablePill"
+msgid "v{{version}} ready"
+msgstr "v{{version}} paruošta"
+
+msgctxt "update.checkFailed"
+msgid "Could not check for updates"
+msgstr "Nepavyko patikrinti, ar yra naujinimų"
+
+msgctxt "update.checkForUpdates"
+msgid "Check for updates"
+msgstr "Tikrinti, ar yra naujinimų"
+
+msgctxt "update.checking"
+msgid "Checking…"
+msgstr "Tikrinama…"
+
 msgctxt "update.copied"
 msgid "Copied command to clipboard"
 msgstr "Komanda nukopijuota į iškarpinę"
@@ -2382,6 +3274,10 @@ msgstr "Atsisiųsti DMG ↗"
 msgctxt "update.downloading"
 msgid "Downloading…"
 msgstr "Atsisiunčiama…"
+
+msgctxt "update.downloadingPercent"
+msgid "Downloading {{percent}}%"
+msgstr "Atsisiunčiama {{percent}} %"
 
 msgctxt "update.install"
 msgid "Install & Restart"
@@ -2423,6 +3319,10 @@ msgctxt "update.upgrading"
 msgid "Upgrading…"
 msgstr "Atnaujinama…"
 
+msgctxt "update.upToDate"
+msgid "Up to date"
+msgstr "Naujausia versija"
+
 #. Plural form "few" for lt: used for counts like 2, 3, 4, 5, 6, 7.
 msgctxt "videoCard.chapters_few"
 msgid "{{count}} chapters"
@@ -2448,12 +3348,12 @@ msgid "Loading…"
 msgstr "Įkeliama…"
 
 msgctxt "videoCodec.auto"
-msgid "Auto"
-msgstr "Automatinis"
+msgid "Auto (AV1 first)"
+msgstr "Automatinis (pirmiausia AV1)"
 
 msgctxt "videoCodec.description"
-msgid "Which codec to take first among streams of the same height. Auto keeps yt-dlp's own order, which favours AV1, the smallest; H.264 plays on older TVs and phones."
-msgstr "Kurį kodeką rinktis pirmiausia tarp tokio paties aukščio srautų. Automatinis režimas palieka paties yt-dlp tvarką, kuri teikia pirmenybę mažiausiam AV1; H.264 atkuriamas senesniuose televizoriuose ir telefonuose."
+msgid "Which codec to take first among streams of the same height. Auto keeps Creelbox's order: AV1 first, the smallest files, then VP9; H.264 plays on older TVs and phones."
+msgstr "Kurį kodeką rinktis pirmiausia tarp tokio paties aukščio srautų. Automatinis režimas palieka Creelbox tvarką: pirmiausia AV1 (mažiausi failai), tada VP9; H.264 atkuriamas senesniuose televizoriuose ir telefonuose."
 
 msgctxt "videoCodec.h264"
 msgid "H.264 first"
@@ -2471,43 +3371,109 @@ msgctxt "videoCodec.vp9"
 msgid "VP9 first"
 msgstr "Pirmiausia VP9"
 
-msgctxt "wizard.bulk.acceptedCount"
-msgid "Ready"
-msgstr "Paruošta"
+msgctxt "wizard.blueprint.batchFootnote"
+msgid "Each video resolves your chosen tier independently"
+msgstr "Kiekvienas vaizdo įrašas pasirinktą lygį pritaiko atskirai"
 
-msgctxt "wizard.bulk.description"
-msgid "Paste video, playlist, channel, search, or audio URLs. Creelbox will clean duplicates before queueing."
-msgstr "Įklijuokite vaizdo įrašų, grojaraščių, kanalų, paieškos arba garso URL. Creelbox prieš įtraukdama į eilę pašalins pasikartojimus."
+msgctxt "wizard.blueprint.collagePill"
+msgid "{{selected}} / {{total}} videos"
+msgstr "{{selected}} / {{total}} vaizdo įrašų"
 
-msgctxt "wizard.bulk.emptyPreview"
-msgid "Paste one or more URLs to preview the batch."
-msgstr "Įklijuokite vieną ar kelis URL, kad peržiūrėtumėte paketą."
+msgctxt "wizard.blueprint.downloadNow"
+msgid "Download Now"
+msgstr "Atsisiųsti dabar"
 
-msgctxt "wizard.bulk.ignoredCount"
-msgid "Ignored"
-msgstr "Ignoruota"
+msgctxt "wizard.blueprint.items"
+msgid "Items"
+msgstr "Elementai"
 
-msgctxt "wizard.bulk.needsAtLeastOne"
-msgid "Add at least one supported URL to continue."
-msgstr "Norėdami tęsti, pridėkite bent vieną palaikomą URL."
+msgctxt "wizard.blueprint.itemsCount"
+msgid "{{selected}} of {{total}} videos"
+msgstr "{{selected}} iš {{total}} vaizdo įrašų"
 
-msgctxt "wizard.bulk.reject.duplicate"
-msgid "Duplicate"
-msgstr "Pasikartoja"
+msgctxt "wizard.blueprint.loadedCount"
+msgid "Playlist ({{count}} loaded)"
+msgstr "Grojaraštis (įkelta {{count}})"
 
-msgctxt "wizard.bulk.textareaLabel"
-msgid "URL list"
-msgstr "URL sąrašas"
+msgctxt "wizard.blueprint.mixedProfiles"
+msgid "Mixed profiles ({{count}})"
+msgstr "Mišrūs profiliai ({{count}})"
 
-msgctxt "wizard.bulk.textareaPlaceholder"
-msgid ""
-"https://example.com/video-1\n"
-"https://example.com/video-2\n"
-"https://example.com/video-3"
-msgstr ""
-"https://video.example/one\n"
-"https://video.example/two\n"
-"https://video.example/three"
+msgctxt "wizard.blueprint.none"
+msgid "None"
+msgstr "Nėra"
+
+msgctxt "wizard.blueprint.noneSelected"
+msgid "None selected"
+msgstr "Nieko nepasirinkta"
+
+msgctxt "wizard.blueprint.off"
+msgid "Off"
+msgstr "Išjungta"
+
+msgctxt "wizard.blueprint.perItem"
+msgid "Per item"
+msgstr "Kiekvienam elementui"
+
+msgctxt "wizard.blueprint.perProfileFolders"
+msgid "Each profile's folder"
+msgstr "Kiekvieno profilio aplankas"
+
+msgctxt "wizard.blueprint.pillWithSize"
+msgid "Blueprint · {{size}}"
+msgstr "Planas · {{size}}"
+
+msgctxt "wizard.blueprint.probedReady"
+msgid "Probed & ready"
+msgstr "Nuskaityta ir paruošta"
+
+#. Plural form "few" for lt: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "wizard.blueprint.queueNowCount_few"
+msgid "Queue {{count}} Items Now"
+msgstr "Įtraukti {{count}} elementus į eilę dabar"
+
+#. Plural form "many" for lt: used for fractional counts and other values not covered by the other forms.
+msgctxt "wizard.blueprint.queueNowCount_many"
+msgid "Queue {{count}} Items Now"
+msgstr "Įtraukti {{count}} elemento į eilę dabar"
+
+#. Plural form "one" for lt: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "wizard.blueprint.queueNowCount_one"
+msgid "Queue {{count}} Item Now"
+msgstr "Įtraukti {{count}} elementą į eilę dabar"
+
+#. Plural form "other" for lt: used for counts like 0, 10, 11, 12, 13, 14.
+msgctxt "wizard.blueprint.queueNowCount_other"
+msgid "Queue {{count}} Items Now"
+msgstr "Įtraukti {{count}} elementų į eilę dabar"
+
+msgctxt "wizard.blueprint.sbChapters"
+msgid "Chapters"
+msgstr "Skyriai"
+
+msgctxt "wizard.blueprint.sbRemove"
+msgid "Remove"
+msgstr "Pašalinti"
+
+msgctxt "wizard.blueprint.sbWithCount"
+msgid "{{mode}} ({{count}})"
+msgstr "{{mode}} ({{count}})"
+
+msgctxt "wizard.blueprint.singleFootnote"
+msgid "Uses your chosen format and save options"
+msgstr "Naudoja jūsų pasirinktą formatą ir įrašymo parinktis"
+
+msgctxt "wizard.blueprint.singleItem"
+msgid "1 video"
+msgstr "1 vaizdo įrašas"
+
+msgctxt "wizard.blueprint.singleTag"
+msgid "Single"
+msgstr "Pavienis"
+
+msgctxt "wizard.blueprint.trigger"
+msgid "Blueprint"
+msgstr "Planas"
 
 msgctxt "wizard.bulk.title"
 msgid "Bulk URLs"
@@ -2617,10 +3583,6 @@ msgctxt "wizard.confirm.labelVideo"
 msgid "Video"
 msgstr "Vaizdas"
 
-msgctxt "wizard.confirm.landIn"
-msgid "Your file will land in"
-msgstr "Jūsų failas bus įrašytas į"
-
 #. Plural form "few" for lt: used for counts like 2, 3, 4, 5, 6, 7.
 msgctxt "wizard.confirm.landInMultiProfile_few"
 msgid "They'll land in the {{count}} destinations below"
@@ -2669,13 +3631,25 @@ msgctxt "wizard.confirm.profileBreakdownHeading"
 msgid "Profiles in this batch"
 msgstr "Šio paketo profiliai"
 
-msgctxt "wizard.confirm.pullIt"
-msgid "Pull it! ↓"
-msgstr "Atsisiųsti! ↓"
+#. Plural form "few" for lt: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "wizard.confirm.queueCountButton_few"
+msgid "Queue {{count}} Items"
+msgstr "Įtraukti {{count}} elementus į eilę"
 
-msgctxt "wizard.confirm.pullItTooltip"
-msgid "Skips the queue — starts now, runs alongside other active downloads"
-msgstr "Praleidžia eilę – prasideda dabar ir vykdomas kartu su kitais aktyviais atsisiuntimais"
+#. Plural form "many" for lt: used for fractional counts and other values not covered by the other forms.
+msgctxt "wizard.confirm.queueCountButton_many"
+msgid "Queue {{count}} Items"
+msgstr "Įtraukti {{count}} elemento į eilę"
+
+#. Plural form "one" for lt: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "wizard.confirm.queueCountButton_one"
+msgid "Queue {{count}} Item"
+msgstr "Įtraukti {{count}} elementą į eilę"
+
+#. Plural form "other" for lt: used for counts like 0, 10, 11, 12, 13, 14.
+msgctxt "wizard.confirm.queueCountButton_other"
+msgid "Queue {{count}} Items"
+msgstr "Įtraukti {{count}} elementų į eilę"
 
 msgctxt "wizard.confirm.readyHeadline"
 msgid "Ready to pull it in!"
@@ -2733,6 +3707,10 @@ msgctxt "wizard.folder.pictures"
 msgid "Pictures"
 msgstr "Paveikslėliai"
 
+msgctxt "wizard.folder.subfolder.hint"
+msgid "Keeps playlists and batches cleanly organized"
+msgstr "Padeda tvarkingai laikyti grojaraščius ir paketus"
+
 msgctxt "wizard.folder.subfolder.invalid"
 msgid "Folder name has invalid characters"
 msgstr "Aplanko pavadinime yra netinkamų simbolių"
@@ -2748,6 +3726,14 @@ msgstr "Įrašyti į poaplankį"
 msgctxt "wizard.folder.videos"
 msgid "Movies"
 msgstr "Filmai"
+
+msgctxt "wizard.footer.skipToSave"
+msgid "Skip to Save & Queue"
+msgstr "Pereiti prie „Įrašyti ir į eilę“"
+
+msgctxt "wizard.footer.stepProgress"
+msgid "Step {{current}} of {{total}}"
+msgstr "{{current}} žingsnis iš {{total}}"
 
 msgctxt "wizard.formats.audio"
 msgid "Audio"
@@ -2808,6 +3794,14 @@ msgstr "Nuskaitymas apribotas"
 msgctxt "wizard.formats.botWall.retryCta"
 msgid "Retry"
 msgstr "Bandyti dar kartą"
+
+msgctxt "wizard.formats.codecFilter.all"
+msgid "All"
+msgstr "Visi"
+
+msgctxt "wizard.formats.codecFilter.label"
+msgid "Show one codec"
+msgstr "Rodyti vieną kodeką"
 
 msgctxt "wizard.formats.convert.bitrate"
 msgid "Bitrate"
@@ -3245,25 +4239,53 @@ msgctxt "wizard.formats.savesAs.reset"
 msgid "WebM can't hold {{codec}}, so the file type went back to Auto."
 msgstr "WebM negali talpinti {{codec}}, todėl failo tipas grąžintas į „Automatinis“."
 
-msgctxt "wizard.formats.savesAs.value"
-msgid "Saves as .{{ext}}"
-msgstr "Įrašoma kaip .{{ext}}"
-
 msgctxt "wizard.formats.sizeUnknown"
 msgid "Size unknown"
 msgstr "Dydis nežinomas"
 
-msgctxt "wizard.formats.skipToConfirm"
-msgid "Skip to confirm"
-msgstr "Pereiti prie patvirtinimo"
-
-msgctxt "wizard.formats.skipToConfirmTooltip"
-msgid "Uses your saved preferences for all remaining steps. To change a setting, continue step by step instead — your choice will be saved for next time."
-msgstr "Visuose likusiuose žingsniuose naudoja jūsų įrašytas nuostatas. Jei norite pakeisti parametrą, tęskite žingsnis po žingsnio – jūsų pasirinkimas bus įrašytas kitam kartui."
-
 msgctxt "wizard.formats.sniffing"
 msgid "Sniffing out the best formats for you…"
 msgstr "Ieškoma geriausių formatų jums…"
+
+msgctxt "wizard.formats.table.bitrate"
+msgid "Bitrate"
+msgstr "Sparta"
+
+msgctxt "wizard.formats.table.choose"
+msgid "Choose a stream"
+msgstr "Pasirinkti srautą"
+
+msgctxt "wizard.formats.table.codec"
+msgid "Codec"
+msgstr "Kodekas"
+
+msgctxt "wizard.formats.table.details"
+msgid "Details"
+msgstr "Išsami informacija"
+
+msgctxt "wizard.formats.table.fps"
+msgid "FPS"
+msgstr "Kadr./s"
+
+msgctxt "wizard.formats.table.notes"
+msgid "Notes"
+msgstr "Pastabos"
+
+msgctxt "wizard.formats.table.quality"
+msgid "Quality"
+msgstr "Kokybė"
+
+msgctxt "wizard.formats.table.range"
+msgid "Range"
+msgstr "Dinamika"
+
+msgctxt "wizard.formats.table.resolution"
+msgid "Resolution"
+msgstr "Skiriamoji geba"
+
+msgctxt "wizard.formats.table.size"
+msgid "Size"
+msgstr "Dydis"
 
 msgctxt "wizard.formats.total"
 msgid "Total"
@@ -3276,6 +4298,14 @@ msgstr "Vaizdas"
 msgctxt "wizard.formats.withAudio"
 msgid "with audio"
 msgstr "su garsu"
+
+msgctxt "wizard.header.backToExplore"
+msgid "Explore"
+msgstr "Naršymas"
+
+msgctxt "wizard.header.backToUrlDeck"
+msgid "URL Deck"
+msgstr "URL pultas"
 
 msgctxt "wizard.listPrompt.backgroundHint"
 msgid "With {{profileName}}. If it has more than {{count}} videos, Downloads asks how many."
@@ -3392,6 +4422,14 @@ msgstr "Nustatykite tik atidarytą vaizdo įrašą. Sąrašas neįkeliamas."
 msgctxt "wizard.listPrompt.withProfile"
 msgid "With {{profileName}}"
 msgstr "Profilis: {{profileName}}"
+
+msgctxt "wizard.options.outputTitle"
+msgid "Output & Metadata Options"
+msgstr "Išvesties ir metaduomenų parinktys"
+
+msgctxt "wizard.options.sponsorBlockTitle"
+msgid "SponsorBlock Filtering"
+msgstr "SponsorBlock filtravimas"
 
 msgctxt "wizard.output.embedChapters.description"
 msgid "Chapter markers navigable in any modern player."
@@ -3661,6 +4699,14 @@ msgctxt "wizard.playlist.headingGeneric"
 msgid "Videos to download"
 msgstr "Atsisiunčiami vaizdo įrašai"
 
+msgctxt "wizard.playlist.inlineBatchDefault"
+msgid "Batch default"
+msgstr "Paketo numatytasis"
+
+msgctxt "wizard.playlist.inlineProfilesToggle"
+msgid "Inline per-item profiles"
+msgstr "Profiliai kiekvienam elementui eilutėje"
+
 #. Plural form "few" for lt: used for counts like 2, 3, 4, 5, 6, 7.
 msgctxt "wizard.playlist.itemCount_few"
 msgid "{{count}} videos"
@@ -3680,46 +4726,6 @@ msgstr "{{count}} vaizdo įrašas"
 msgctxt "wizard.playlist.itemCount_other"
 msgid "{{count}} videos"
 msgstr "{{count}} vaizdo įrašų"
-
-#. Plural form "few" for lt: used for counts like 2, 3, 4, 5, 6, 7.
-msgctxt "wizard.playlist.itemCountAudio_few"
-msgid "{{count}} tracks"
-msgstr "{{count}} takeliai"
-
-#. Plural form "many" for lt: used for fractional counts and other values not covered by the other forms.
-msgctxt "wizard.playlist.itemCountAudio_many"
-msgid "{{count}} tracks"
-msgstr "{{count}} takelio"
-
-#. Plural form "one" for lt: used for counts like 1, 21, 31, 41, 51, 61.
-msgctxt "wizard.playlist.itemCountAudio_one"
-msgid "{{count}} track"
-msgstr "{{count}} takelis"
-
-#. Plural form "other" for lt: used for counts like 0, 10, 11, 12, 13, 14.
-msgctxt "wizard.playlist.itemCountAudio_other"
-msgid "{{count}} tracks"
-msgstr "{{count}} takelių"
-
-#. Plural form "few" for lt: used for counts like 2, 3, 4, 5, 6, 7.
-msgctxt "wizard.playlist.itemCountBulk_few"
-msgid "{{count}} URLs"
-msgstr "{{count}} URL"
-
-#. Plural form "many" for lt: used for fractional counts and other values not covered by the other forms.
-msgctxt "wizard.playlist.itemCountBulk_many"
-msgid "{{count}} URLs"
-msgstr "{{count}} URL"
-
-#. Plural form "one" for lt: used for counts like 1, 21, 31, 41, 51, 61.
-msgctxt "wizard.playlist.itemCountBulk_one"
-msgid "{{count}} URL"
-msgstr "{{count}} URL"
-
-#. Plural form "other" for lt: used for counts like 0, 10, 11, 12, 13, 14.
-msgctxt "wizard.playlist.itemCountBulk_other"
-msgid "{{count}} URLs"
-msgstr "{{count}} URL"
 
 msgctxt "wizard.playlist.loadingItems"
 msgid "Fetching playlist…"
@@ -3813,6 +4819,10 @@ msgctxt "wizard.playlist.rangeApply"
 msgid "Apply range"
 msgstr "Taikyti intervalą"
 
+msgctxt "wizard.playlist.rangeApplyShort"
+msgid "Apply"
+msgstr "Taikyti"
+
 msgctxt "wizard.playlist.rangeFrom"
 msgid "From"
 msgstr "Nuo"
@@ -3865,29 +4875,33 @@ msgctxt "wizard.playlist.restore"
 msgid "Restore"
 msgstr "Atkurti"
 
+msgctxt "wizard.playlist.rowSelectionTip"
+msgid "Tip: Click any row to toggle selection"
+msgstr "Patarimas: spustelėkite bet kurią eilutę, kad pakeistumėte pasirinkimą"
+
+msgctxt "wizard.playlist.searchClear"
+msgid "Clear search"
+msgstr "Išvalyti paiešką"
+
+msgctxt "wizard.playlist.searchEmptyDesc"
+msgid "Try another keyword or clear the filter to show all loaded items."
+msgstr "Pabandykite kitą raktažodį arba išvalykite filtrą, kad būtų rodomi visi įkelti elementai."
+
+msgctxt "wizard.playlist.searchEmptyTitle"
+msgid "No matching items"
+msgstr "Atitinkančių elementų nėra"
+
+msgctxt "wizard.playlist.searchPlaceholder"
+msgid "Filter playlist tracks by song, artist, or URL…"
+msgstr "Filtruoti grojaraščio įrašus pagal dainą, atlikėją ar URL…"
+
 msgctxt "wizard.playlist.selectAll"
 msgid "Select all"
 msgstr "Pasirinkti viską"
 
-#. Plural form "few" for lt: used for counts like 2, 3, 4, 5, 6, 7.
-msgctxt "wizard.playlist.selectedCount_few"
-msgid "{{count}} selected"
-msgstr "Pasirinkta: {{count}}"
-
-#. Plural form "many" for lt: used for fractional counts and other values not covered by the other forms.
-msgctxt "wizard.playlist.selectedCount_many"
-msgid "{{count}} selected"
-msgstr "Pasirinkta: {{count}}"
-
-#. Plural form "one" for lt: used for counts like 1, 21, 31, 41, 51, 61.
-msgctxt "wizard.playlist.selectedCount_one"
-msgid "{{count}} selected"
-msgstr "Pasirinkta: {{count}}"
-
-#. Plural form "other" for lt: used for counts like 0, 10, 11, 12, 13, 14.
-msgctxt "wizard.playlist.selectedCount_other"
-msgid "{{count}} selected"
-msgstr "Pasirinkta: {{count}}"
+msgctxt "wizard.playlist.selectedTotalTag"
+msgid "{{selected}} of {{total}} selected"
+msgstr "Pasirinkta {{selected}} iš {{total}}"
 
 msgctxt "wizard.playlist.selectNone"
 msgid "Select none"
@@ -3896,6 +4910,10 @@ msgstr "Nepasirinkti nieko"
 msgctxt "wizard.playlist.sortApi"
 msgid "Playlist order"
 msgstr "Grojaraščio tvarka"
+
+msgctxt "wizard.playlist.sortDurationAsc"
+msgid "Shortest"
+msgstr "Trumpiausi"
 
 msgctxt "wizard.playlist.sortFetchingDates"
 msgid "Fetching upload dates…"
@@ -3972,6 +4990,10 @@ msgstr "{{count}} elementas"
 msgctxt "wizard.playlistPresets.itemCount_other"
 msgid "{{count}} items"
 msgstr "{{count}} elementų"
+
+msgctxt "wizard.playlistPresets.selectedCount"
+msgid "{{count}} selected"
+msgstr "Pasirinkta: {{count}}"
 
 msgctxt "wizard.playlistPresets.subhead"
 msgid "Each video resolves the chosen tier independently — heterogeneous playlists work without surprises."
@@ -4060,10 +5082,6 @@ msgstr "Keisti bendrąjį"
 msgctxt "wizard.profileEditor.action.chooseFolder"
 msgid "Choose destination folder"
 msgstr "Pasirinkti paskirties aplanką"
-
-msgctxt "wizard.profileEditor.action.chooseIcon"
-msgid "Choose profile icon"
-msgstr "Pasirinkti profilio piktogramą"
 
 msgctxt "wizard.profileEditor.action.removeLanguage"
 msgid "Remove {{code}}"
@@ -4193,6 +5211,10 @@ msgctxt "wizard.profileEditor.dialogTitle"
 msgid "Download Profile"
 msgstr "Atsisiuntimo profilis"
 
+msgctxt "wizard.profileEditor.dialogTitleNamed"
+msgid "Edit profile — {{profileName}}"
+msgstr "Redaguoti profilį – {{profileName}}"
+
 msgctxt "wizard.profileEditor.error.changeGlobalDestination"
 msgid "Could not change global destination."
 msgstr "Nepavyko pakeisti bendrosios paskirties."
@@ -4229,10 +5251,6 @@ msgctxt "wizard.profileEditor.field.languages"
 msgid "Languages"
 msgstr "Kalbos"
 
-msgctxt "wizard.profileEditor.field.name"
-msgid "Profile name"
-msgstr "Profilio pavadinimas"
-
 msgctxt "wizard.profileEditor.field.nameAndIcon"
 msgid "Profile name and icon"
 msgstr "Profilio pavadinimas ir piktograma"
@@ -4244,6 +5262,14 @@ msgstr "Originalus garsas"
 msgctxt "wizard.profileEditor.field.overridePath"
 msgid "Profile override path"
 msgstr "Profilio pakeitimo kelias"
+
+msgctxt "wizard.profileEditor.field.pinToUrl"
+msgid "Pin to URL quick profiles"
+msgstr "Prisegti prie URL sparčiųjų profilių"
+
+msgctxt "wizard.profileEditor.field.pinToUrlHint"
+msgid "Show in the 1-click switch bar on the URL screen (max {{count}})"
+msgstr "Rodyti 1 spustelėjimo perjungimo juostoje URL ekrane (daugiausia {{count}})"
 
 msgctxt "wizard.profileEditor.field.quality"
 msgid "Quality"
@@ -4293,6 +5319,10 @@ msgctxt "wizard.profileEditor.goal.smartTv.tag"
 msgid "MP4 · H.264"
 msgstr "MP4 · H.264"
 
+msgctxt "wizard.profileEditor.howProfilePicks"
+msgid "How this profile picks"
+msgstr "Kaip šis profilis renkasi"
+
 msgctxt "wizard.profileEditor.icon.archive"
 msgid "Archive"
 msgstr "Archyvas"
@@ -4332,6 +5362,10 @@ msgstr "Tinklalaidė"
 msgctxt "wizard.profileEditor.icon.video"
 msgid "Video"
 msgstr "Vaizdo įrašas"
+
+msgctxt "wizard.profileEditor.iconSelected"
+msgid "Icon: {{label}}"
+msgstr "Piktograma: {{label}}"
 
 msgctxt "wizard.profileEditor.mediaMode.audioOnly.description"
 msgid "Music or podcasts"
@@ -4381,14 +5415,6 @@ msgctxt "wizard.profileEditor.note.subtitlesOnly"
 msgid "This profile queues subtitle files only. Video, audio, SponsorBlock, and media conversion are skipped."
 msgstr "Šis profilis į eilę įtraukia tik subtitrų failus. Vaizdas, garsas, SponsorBlock ir medijos konvertavimas praleidžiami."
 
-msgctxt "wizard.profileEditor.panel.advanced.description"
-msgid "Profiles inherit the global destination unless you set a profile override."
-msgstr "Profiliai paveldi bendrąją paskirtį, nebent nustatysite profilio pakeitimą."
-
-msgctxt "wizard.profileEditor.panel.advanced.title"
-msgid "Advanced options"
-msgstr "Išplėstinės parinktys"
-
 msgctxt "wizard.profileEditor.panel.downloadType.description"
 msgid "Choose the primary way you want to download."
 msgstr "Pasirinkite pagrindinį atsisiuntimo būdą."
@@ -4396,6 +5422,14 @@ msgstr "Pasirinkite pagrindinį atsisiuntimo būdą."
 msgctxt "wizard.profileEditor.panel.downloadType.title"
 msgid "Download type"
 msgstr "Atsisiuntimo tipas"
+
+msgctxt "wizard.profileEditor.panel.extras.description"
+msgid "The extra files this profile writes, and the parts it skips."
+msgstr "Papildomi failai, kuriuos įrašo šis profilis, ir dalys, kurias praleidžia."
+
+msgctxt "wizard.profileEditor.panel.extras.title"
+msgid "Extras"
+msgstr "Papildai"
 
 msgctxt "wizard.profileEditor.panel.identity.description"
 msgid "Name and icon shown in Quick Download, Bulk URLs, and profile lists."
@@ -4428,6 +5462,14 @@ msgstr "Įjungta: {{count}}"
 msgctxt "wizard.profileEditor.panel.output.title"
 msgid "Output options"
 msgstr "Išvesties parinktys"
+
+msgctxt "wizard.profileEditor.panel.saving.description"
+msgid "Where this profile saves, and the name each file takes."
+msgstr "Kur šis profilis įrašo ir kokį pavadinimą gauna kiekvienas failas."
+
+msgctxt "wizard.profileEditor.panel.saving.title"
+msgid "Where it saves"
+msgstr "Kur įrašoma"
 
 msgctxt "wizard.profileEditor.panel.sponsorBlock.title"
 msgid "SponsorBlock"
@@ -4481,6 +5523,34 @@ msgctxt "wizard.profileEditor.subtitleSource.manualOnly"
 msgid "Manual only"
 msgstr "Tik rankiniai"
 
+msgctxt "wizard.profileEditor.tabBadge.audio"
+msgid "Audio"
+msgstr "Garsas"
+
+msgctxt "wizard.profileEditor.tabBadge.best"
+msgid "Best"
+msgstr "Geriausias"
+
+msgctxt "wizard.profileEditor.tabBadge.subtitles"
+msgid "Subs"
+msgstr "Subt."
+
+msgctxt "wizard.profileEditor.tabs.basics"
+msgid "Basics & Media"
+msgstr "Pagrindai ir medija"
+
+msgctxt "wizard.profileEditor.tabs.extras"
+msgid "Extras & SB"
+msgstr "Papildai ir SB"
+
+msgctxt "wizard.profileEditor.tabs.save"
+msgid "Where it saves"
+msgstr "Kur įrašoma"
+
+msgctxt "wizard.profileEditor.tabs.subtitles"
+msgid "Subtitles"
+msgstr "Subtitrai"
+
 msgctxt "wizard.profileSwitchRow.helpAria"
 msgid "{{label}} help"
 msgstr "{{label}} žinynas"
@@ -4508,14 +5578,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.areas.subtitles"
 msgid "subtitles"
 msgstr "subtitrai"
-
-msgctxt "wizard.review.callout.body"
-msgid "Subtitles, SponsorBlock, extras like the thumbnail, folder and file name used to be separate steps. Click a row to change it."
-msgstr "Subtitrai, SponsorBlock, papildai (pvz., miniatiūra), aplankas ir failo pavadinimas anksčiau buvo atskiri žingsniai. Spustelėkite eilutę, kad ją pakeistumėte."
-
-msgctxt "wizard.review.callout.title"
-msgid "All the other settings are on this page now"
-msgstr "Visi kiti parametrai dabar šiame puslapyje"
 
 msgctxt "wizard.review.changed"
 msgid "Changed from {{profile}}: {{areas}}. Applies to this download only."
@@ -4564,10 +5626,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.rows.subtitles"
 msgid "Subtitles"
 msgstr "Subtitrai"
-
-msgctxt "wizard.review.rowsHeading"
-msgid "Everything else"
-msgstr "Viskas kita"
 
 msgctxt "wizard.review.save.action"
 msgid "Save profile"
@@ -4705,9 +5763,17 @@ msgctxt "wizard.steps.folder"
 msgid "Save"
 msgstr "Įrašyti"
 
+msgctxt "wizard.steps.formatAndQuality"
+msgid "Format & Quality"
+msgstr "Formatas ir kokybė"
+
 msgctxt "wizard.steps.formats"
 msgid "Format"
 msgstr "Formatas"
+
+msgctxt "wizard.steps.options"
+msgid "SponsorBlock & Output"
+msgstr "SponsorBlock ir išvestis"
 
 msgctxt "wizard.steps.output"
 msgid "Output"
@@ -4733,6 +5799,10 @@ msgctxt "wizard.steps.review"
 msgid "Review"
 msgstr "Peržiūra"
 
+msgctxt "wizard.steps.saveAndQueue"
+msgid "Save & Queue"
+msgstr "Įrašyti ir į eilę"
+
 msgctxt "wizard.steps.sponsorblock"
 msgid "SponsorBlock"
 msgstr "SponsorBlock"
@@ -4744,6 +5814,10 @@ msgstr "Subtitrai"
 msgctxt "wizard.steps.url"
 msgid "URL"
 msgstr "URL"
+
+msgctxt "wizard.stepsNav"
+msgid "Download steps"
+msgstr "Atsisiuntimo žingsniai"
 
 msgctxt "wizard.subtitles.autoAssNote"
 msgid "Auto-captions will be saved as SRT instead of ASS — for YouTube videos they're cleaned of rolling-cue duplication, which our ASS converter can't replicate yet."
@@ -4813,13 +5887,53 @@ msgctxt "wizard.subtitles.sectionManual"
 msgid "Manual"
 msgstr "Rankiniai"
 
+msgctxt "wizard.summary.estimated"
+msgid "Estimated"
+msgstr "Numatoma"
+
+msgctxt "wizard.summary.extras"
+msgid "Extras"
+msgstr "Papildai"
+
+msgctxt "wizard.summary.format"
+msgid "Format"
+msgstr "Formatas"
+
+msgctxt "wizard.summary.label"
+msgid "What this download will do"
+msgstr "Ką atliks šis atsisiuntimas"
+
+msgctxt "wizard.summary.notSet"
+msgid "Not set"
+msgstr "Nenustatyta"
+
+msgctxt "wizard.summary.savingTo"
+msgid "Saving to"
+msgstr "Įrašoma į"
+
+msgctxt "wizard.summary.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "wizard.summary.subtitles"
+msgid "Subtitles"
+msgstr "Subtitrai"
+
+msgctxt "wizard.summary.unknownSize"
+msgid "Not known"
+msgstr "Nežinoma"
+
+msgctxt "wizard.summary.untitled"
+msgid "Not probed yet"
+msgstr "Dar nenuskaityta"
+
 msgctxt "wizard.tabsNavAria"
 msgid "Download profile navigation"
 msgstr "Atsisiuntimo profilių naršymas"
 
-msgctxt "wizard.url.advanced"
-msgid "Advanced"
-msgstr "Išplėstiniai"
+msgctxt "wizard.title"
+msgid "Interactive Download"
+msgstr "Interaktyvus atsisiuntimas"
 
 msgctxt "wizard.url.autoRemoveCompleted.description"
 msgid "Takes a download off the Downloads list a few seconds after it finishes. The files stay in your folder; failed and cancelled downloads stay in the list."
@@ -4840,14 +5954,6 @@ msgstr "Kartoti nepavykusius atsisiuntimus"
 msgctxt "wizard.url.autoRetry.unit"
 msgid "times"
 msgstr "k."
-
-msgctxt "wizard.url.bulkButton"
-msgid "Bulk URLs"
-msgstr "Kelios nuorodos"
-
-msgctxt "wizard.url.bulkTooltip"
-msgid "Add and queue multiple URLs."
-msgstr "Pridėkite kelis URL ir įtraukite juos į eilę."
 
 msgctxt "wizard.url.clearAria"
 msgid "Clear URL"
@@ -4873,10 +5979,6 @@ msgctxt "wizard.url.clipboard.readFailed"
 msgid "Couldn't read the clipboard — paste the link into the field instead"
 msgstr "Nepavyko nuskaityti iškarpinės – įklijuokite nuorodą į lauką"
 
-msgctxt "wizard.url.clipboard.replacedLink"
-msgid "Replaced with copied link"
-msgstr "Pakeista nukopijuota nuoroda"
-
 msgctxt "wizard.url.clipboard.toggle"
 msgid "Watch clipboard"
 msgstr "Stebėti iškarpinę"
@@ -4884,10 +5986,6 @@ msgstr "Stebėti iškarpinę"
 msgctxt "wizard.url.clipboard.toggleDescription"
 msgid "Auto-fill the URL field when you copy a video link."
 msgstr "Automatiškai užpildyti URL lauką, kai nukopijuojate vaizdo įrašo nuorodą."
-
-msgctxt "wizard.url.clipboard.undo"
-msgid "Undo"
-msgstr "Anuliuoti"
 
 msgctxt "wizard.url.closeToTray.toggle"
 msgid "Hide to tray on close"
@@ -4953,10 +6051,6 @@ msgctxt "wizard.url.cookies.enabledButNoFile"
 msgid "Pick a file to use cookies"
 msgstr "Pasirinkite failą, kad naudotumėte slapukus"
 
-msgctxt "wizard.url.cookies.exploreDescription"
-msgid "Uses your Explore sign-in only when a download needs it."
-msgstr "Jūsų prisijungimas per Naršymą naudojamas tik tada, kai to reikia atsisiuntimui."
-
 msgctxt "wizard.url.cookies.exploreDisabled"
 msgid "The Explore tab is off, so downloads don't use your Explore sign-in. Turn it on under Explore below."
 msgstr "Skirtukas „Naršymas“ išjungtas, todėl atsisiuntimai nenaudoja jūsų prisijungimo per Naršymą. Įjunkite jį žemiau skiltyje „Naršymas“."
@@ -4985,6 +6079,22 @@ msgctxt "wizard.url.cookies.placeholder"
 msgid "No file selected"
 msgstr "Failas nepasirinktas"
 
+msgctxt "wizard.url.cookies.profileHelp"
+msgid "For a browser that isn't listed, like Floorp, Helium or Falkon, pick the one it's built on (Firefox or Chromium) and choose its profile folder. If you don't see the folder, type its path in the folder dialog."
+msgstr "Naršyklei, kurios nėra sąraše, pavyzdžiui, Floorp, Helium ar Falkon, pasirinkite tą, kurios pagrindu ji sukurta (Firefox arba Chromium), ir nurodykite jos profilio aplanką. Jei aplanko nematote, įveskite jo kelią aplanko dialogo lange."
+
+msgctxt "wizard.url.cookies.profileHiddenLinux"
+msgid "Profile folders are hidden: press Ctrl+H in the folder dialog to show them."
+msgstr "Profilio aplankai yra paslėpti: paspauskite Ctrl+H aplanko dialogo lange, kad juos parodytumėte."
+
+msgctxt "wizard.url.cookies.profileLabel"
+msgid "Profile folder (optional)"
+msgstr "Profilio aplankas (nebūtina)"
+
+msgctxt "wizard.url.cookies.profilePlaceholder"
+msgid "The browser's default profile"
+msgstr "Numatytasis naršyklės profilis"
+
 msgctxt "wizard.url.cookies.recommended"
 msgid "Recommended"
 msgstr "Rekomenduojama"
@@ -4992,6 +6102,14 @@ msgstr "Rekomenduojama"
 msgctxt "wizard.url.cookies.risk"
 msgid "Risk: a cookies.txt contains every logged-in session for that browser — keep it private."
 msgstr "Rizika: cookies.txt turi visas tos naršyklės prisijungusias sesijas – laikykite jį privatų."
+
+msgctxt "wizard.url.cookies.signInStoppedWorking"
+msgid "{{site}} stopped working with your sign-in"
+msgstr "{{site}} nustojo veikti su jūsų prisijungimu"
+
+msgctxt "wizard.url.cookies.signInStoppedWorkingDetail"
+msgid "Downloads from {{site}} now run signed out. Sign in to {{site}} again in <explore>Explore</explore>, and Creelbox will use it."
+msgstr "Atsisiuntimai iš {{site}} dabar vykdomi atsijungus. Prisijunkite prie {{site}} iš naujo skirtuke <explore>Naršymas</explore>, ir Creelbox juo pasinaudos."
 
 msgctxt "wizard.url.cookies.sourceBrowser"
 msgid "Browser"
@@ -5016,6 +6134,242 @@ msgstr "Išjungta"
 msgctxt "wizard.url.cookies.toggleDescription"
 msgid "Helps with videos your own account can watch, like your private videos."
 msgstr "Padeda su vaizdo įrašais, kuriuos gali žiūrėti jūsų paskyra, pavyzdžiui, su jūsų privačiais vaizdo įrašais."
+
+msgctxt "wizard.url.cookies.useSignInAgain"
+msgid "Use my sign-in again"
+msgstr "Vėl naudoti mano prisijungimą"
+
+msgctxt "wizard.url.deck.allProfiles"
+msgid "All {{count}} profiles & custom"
+msgstr "Visi {{count}} profiliai ir pasirinktiniai"
+
+msgctxt "wizard.url.deck.autoDownloadHint"
+msgid "A link you copy starts straight away with {{profileName}}"
+msgstr "Nukopijuota nuoroda pradedama iškart su {{profileName}}"
+
+msgctxt "wizard.url.deck.autoDownloadTitle"
+msgid "Auto-download copied links"
+msgstr "Automatiškai atsisiųsti nukopijuotas nuorodas"
+
+msgctxt "wizard.url.deck.batchPlaceholder"
+msgid "Paste multiple URLs (one per line) — Creelbox automatically removes duplicates…"
+msgstr "Įklijuokite kelis URL (po vieną eilutėje) – Creelbox automatiškai pašalina pasikartojimus…"
+
+#. Plural form "few" for lt: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "wizard.url.deck.batchPull_few"
+msgid "Pull {{count}} URLs"
+msgstr "Atsisiųsti {{count}} URL"
+
+#. Plural form "many" for lt: used for fractional counts and other values not covered by the other forms.
+msgctxt "wizard.url.deck.batchPull_many"
+msgid "Pull {{count}} URLs"
+msgstr "Atsisiųsti {{count}} URL"
+
+#. Plural form "one" for lt: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "wizard.url.deck.batchPull_one"
+msgid "Pull {{count}} URL"
+msgstr "Atsisiųsti {{count}} URL"
+
+#. Plural form "other" for lt: used for counts like 0, 10, 11, 12, 13, 14.
+msgctxt "wizard.url.deck.batchPull_other"
+msgid "Pull {{count}} URLs"
+msgstr "Atsisiųsti {{count}} URL"
+
+#. Plural form "few" for lt: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "wizard.url.deck.batchReady_few"
+msgid "Ready {{count}} URLs"
+msgstr "Paruošti {{count}} URL"
+
+#. Plural form "many" for lt: used for fractional counts and other values not covered by the other forms.
+msgctxt "wizard.url.deck.batchReady_many"
+msgid "Ready {{count}} URLs"
+msgstr "Paruošta {{count}} URL"
+
+#. Plural form "one" for lt: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "wizard.url.deck.batchReady_one"
+msgid "Ready {{count}} URL"
+msgstr "Paruoštas {{count}} URL"
+
+#. Plural form "other" for lt: used for counts like 0, 10, 11, 12, 13, 14.
+msgctxt "wizard.url.deck.batchReady_other"
+msgid "Ready {{count}} URLs"
+msgstr "Paruošta {{count}} URL"
+
+msgctxt "wizard.url.deck.batchRemove"
+msgid "Remove {{url}}"
+msgstr "Pašalinti {{url}}"
+
+msgctxt "wizard.url.deck.batchScope"
+msgid "Applies the active profile to every item"
+msgstr "Pritaiko aktyvų profilį kiekvienam elementui"
+
+msgctxt "wizard.url.deck.clipboardDismiss"
+msgid "Dismiss"
+msgstr "Atmesti"
+
+msgctxt "wizard.url.deck.clipboardTitle"
+msgid "Link on clipboard"
+msgstr "Nuoroda iškarpinėje"
+
+msgctxt "wizard.url.deck.clipboardUse"
+msgid "Use link"
+msgstr "Naudoti nuorodą"
+
+#. Plural form "few" for lt: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "wizard.url.deck.dedupe_few"
+msgid "{{count}} duplicates cleaned"
+msgstr "Pašalinti {{count}} pasikartojimai"
+
+#. Plural form "many" for lt: used for fractional counts and other values not covered by the other forms.
+msgctxt "wizard.url.deck.dedupe_many"
+msgid "{{count}} duplicates cleaned"
+msgstr "Pašalinta {{count}} pasikartojimo"
+
+#. Plural form "one" for lt: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "wizard.url.deck.dedupe_one"
+msgid "{{count}} duplicate cleaned"
+msgstr "Pašalintas {{count}} pasikartojimas"
+
+#. Plural form "other" for lt: used for counts like 0, 10, 11, 12, 13, 14.
+msgctxt "wizard.url.deck.dedupe_other"
+msgid "{{count}} duplicates cleaned"
+msgstr "Pašalinta {{count}} pasikartojimų"
+
+msgctxt "wizard.url.deck.headingAccent"
+msgid "pull it clean."
+msgstr "atsisiųskite švariai."
+
+msgctxt "wizard.url.deck.headingLead"
+msgid "Drop a link,"
+msgstr "Įmeskite nuorodą,"
+
+msgctxt "wizard.url.deck.modeBatch"
+msgid "Batch Paste"
+msgstr "Kelios nuorodos"
+
+msgctxt "wizard.url.deck.modeLabel"
+msgid "One link or a list"
+msgstr "Viena nuoroda arba sąrašas"
+
+msgctxt "wizard.url.deck.modeSmart"
+msgid "Smart URL"
+msgstr "Išmanusis URL"
+
+msgctxt "wizard.url.deck.output"
+msgid "Output"
+msgstr "Išvestis"
+
+#. Plural form "few" for lt: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "wizard.url.deck.peekEntries_few"
+msgid "{{count}} items"
+msgstr "{{count}} elementai"
+
+#. Plural form "many" for lt: used for fractional counts and other values not covered by the other forms.
+msgctxt "wizard.url.deck.peekEntries_many"
+msgid "{{count}} items"
+msgstr "{{count}} elemento"
+
+#. Plural form "one" for lt: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "wizard.url.deck.peekEntries_one"
+msgid "{{count}} item"
+msgstr "{{count}} elementas"
+
+#. Plural form "other" for lt: used for counts like 0, 10, 11, 12, 13, 14.
+msgctxt "wizard.url.deck.peekEntries_other"
+msgid "{{count}} items"
+msgstr "{{count}} elementų"
+
+msgctxt "wizard.url.deck.peekFailed"
+msgid "Could not read this link. The buttons below still work."
+msgstr "Nepavyko nuskaityti šios nuorodos. Žemiau esantys mygtukai vis tiek veikia."
+
+msgctxt "wizard.url.deck.peekLooking"
+msgid "Reading the link…"
+msgstr "Skaitoma nuoroda…"
+
+msgctxt "wizard.url.deck.peekPickTracks"
+msgid "Pick tracks"
+msgstr "Pasirinkti takelius"
+
+msgctxt "wizard.url.deck.peekSizeApprox"
+msgid "~{{size}} est."
+msgstr "~{{size}} apytiksl."
+
+msgctxt "wizard.url.deck.peekWillPull"
+msgid "Will pull: {{what}}"
+msgstr "Atsisiųs: {{what}}"
+
+msgctxt "wizard.url.deck.pinnedDockCount"
+msgid "{{used}} / {{total}} pinned"
+msgstr "Prisegta {{used}} / {{total}}"
+
+msgctxt "wizard.url.deck.pinnedDockMeta"
+msgid "Drag cards here to reorder • Click pin on any profile below"
+msgstr "Vilkite korteles čia, kad pakeistumėte tvarką • Spustelėkite smeigtuką ant bet kurio profilio žemiau"
+
+msgctxt "wizard.url.deck.pinnedDockTitle"
+msgid "URL quick profiles — 1-click switch"
+msgstr "URL spartieji profiliai – perjungimas 1 spustelėjimu"
+
+msgctxt "wizard.url.deck.placeholder"
+msgid "Paste any URL — or multiple links (one per line)…"
+msgstr "Įklijuokite bet kokį URL – arba kelias nuorodas (po vieną eilutėje)…"
+
+msgctxt "wizard.url.deck.pullsClear"
+msgid "Clear completed"
+msgstr "Išvalyti baigtus"
+
+#. Plural form "few" for lt: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "wizard.url.deck.pullsMore_few"
+msgid "{{count}} more in Downloads"
+msgstr "Dar {{count}} skirtuke „Atsisiuntimai“"
+
+#. Plural form "many" for lt: used for fractional counts and other values not covered by the other forms.
+msgctxt "wizard.url.deck.pullsMore_many"
+msgid "{{count}} more in Downloads"
+msgstr "Dar {{count}} skirtuke „Atsisiuntimai“"
+
+#. Plural form "one" for lt: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "wizard.url.deck.pullsMore_one"
+msgid "{{count}} more in Downloads"
+msgstr "Dar {{count}} skirtuke „Atsisiuntimai“"
+
+#. Plural form "other" for lt: used for counts like 0, 10, 11, 12, 13, 14.
+msgctxt "wizard.url.deck.pullsMore_other"
+msgid "{{count}} more in Downloads"
+msgstr "Dar {{count}} skirtuke „Atsisiuntimai“"
+
+msgctxt "wizard.url.deck.pullsOpen"
+msgid "Open Downloads"
+msgstr "Atverti „Atsisiuntimus“"
+
+msgctxt "wizard.url.deck.pullsTitle"
+msgid "Active & recent pulls"
+msgstr "Aktyvūs ir naujausi atsisiuntimai"
+
+msgctxt "wizard.url.deck.quickProfiles"
+msgid "Quick profiles — 1-click switch"
+msgstr "Spartieji profiliai – perjungimas 1 spustelėjimu"
+
+msgctxt "wizard.url.deck.ready"
+msgid "YouTube & 2,000+ sites ready"
+msgstr "YouTube ir 2000+ svetainių paruošta"
+
+msgctxt "wizard.url.deck.smartDisabledHint"
+msgid "Batch mode stays on while multiple links are in the box."
+msgstr "Paketo režimas lieka įjungtas, kol lauke yra kelios nuorodos."
+
+msgctxt "wizard.url.deck.subtitle"
+msgid "Paste a single video, playlist, or multiple URLs — Creelbox adapts automatically."
+msgstr "Įklijuokite vieną vaizdo įrašą, grojaraštį arba kelis URL – Creelbox prisitaiko automatiškai."
+
+msgctxt "wizard.url.deck.switchProfile"
+msgid "Switch profile"
+msgstr "Perjungti profilį"
+
+msgctxt "wizard.url.deck.title"
+msgid "URL stream deck"
+msgstr "URL srautų pultas"
 
 msgctxt "wizard.url.downloadConnections.description"
 msgid "Speeds up large downloads by fetching several parts of a video at once. Higher values raise the chance a site limits you."
@@ -5137,14 +6491,6 @@ msgctxt "wizard.url.hotkey.reset"
 msgid "Reset to default"
 msgstr "Atkurti numatytąjį"
 
-msgctxt "wizard.url.hotkey.sectionDescription"
-msgid "Download whatever link you copy, from any app, without opening Creelbox."
-msgstr "Atsisiųskite bet kokią nukopijuotą nuorodą iš bet kurios programos neatidarę Creelbox."
-
-msgctxt "wizard.url.hotkey.sectionTitle"
-msgid "Global hotkey"
-msgstr "Visuotinis spartusis klavišas"
-
 msgctxt "wizard.url.hotkey.test"
 msgid "Test"
 msgstr "Išbandyti"
@@ -5193,17 +6539,9 @@ msgctxt "wizard.url.limitRate.off"
 msgid "Off"
 msgstr "Išjungta"
 
-msgctxt "wizard.url.mascotBusy"
-msgid "Downloading in the background… I can multitask 😎"
-msgstr "Atsisiunčiu fone… moku daryti kelis darbus 😎"
-
 msgctxt "wizard.url.mascotCollection"
 msgid "Quick queues loaded items with {{profileName}}. Interactive lets you inspect or select items first."
 msgstr "Greitasis režimas į eilę įtraukia įkeltus elementus su profiliu {{profileName}}. Interaktyvus leidžia pirmiausia peržiūrėti ar pasirinkti elementus."
-
-msgctxt "wizard.url.mascotIdle"
-msgid "Drop a link and let Creelbox pull it ✨"
-msgstr "Įmeskite nuorodą ir leiskite Creelbox ją atsisiųsti ✨"
 
 msgctxt "wizard.url.mascotSingle"
 msgid "Quick starts one download with {{profileName}}. Use Interactive for one-off changes."
@@ -5305,17 +6643,9 @@ msgctxt "wizard.url.openedLink.added"
 msgid "Link opened in Creelbox"
 msgstr "Nuoroda atidaryta programoje Creelbox"
 
-msgctxt "wizard.url.openedLink.replaced"
-msgid "Replaced with the link opened in Creelbox"
-msgstr "Pakeista programoje Creelbox atidaryta nuoroda"
-
 msgctxt "wizard.url.pasteLink"
 msgid "Paste link"
 msgstr "Įklijuoti nuorodą"
-
-msgctxt "wizard.url.placeholder"
-msgid "https://..."
-msgstr "https://..."
 
 msgctxt "wizard.url.playlistProbeLimit.current"
 msgid "Current limit: {{count}} items"
@@ -5441,9 +6771,17 @@ msgctxt "wizard.url.playlistScope.to"
 msgid "to"
 msgstr "iki"
 
+msgctxt "wizard.url.profile.active"
+msgid "Active"
+msgstr "Aktyvus"
+
 msgctxt "wizard.url.profile.activeLabel"
 msgid "Active profile"
 msgstr "Aktyvus profilis"
+
+msgctxt "wizard.url.profile.activeUnpinned"
+msgid "Active: {{profileName}} (not pinned)"
+msgstr "Aktyvus: {{profileName}} (neprisegtas)"
 
 msgctxt "wizard.url.profile.badgeBuiltIn"
 msgid "Built-in"
@@ -5457,9 +6795,21 @@ msgctxt "wizard.url.profile.badgeDisabled"
 msgid "Hidden"
 msgstr "Paslėptas"
 
+msgctxt "wizard.url.profile.badgeGlobal"
+msgid "Global"
+msgstr "Bendras"
+
 msgctxt "wizard.url.profile.badgeModified"
 msgid "Modified"
 msgstr "Pakeistas"
+
+msgctxt "wizard.url.profile.badgeOff"
+msgid "Off"
+msgstr "Išjungta"
+
+msgctxt "wizard.url.profile.badgeOn"
+msgid "On"
+msgstr "Įjungta"
 
 msgctxt "wizard.url.profile.builtinName.audio-only"
 msgid "Audio only"
@@ -5513,9 +6863,37 @@ msgctxt "wizard.url.profile.builtinName.subtitles-only"
 msgid "Subtitles only"
 msgstr "Tik subtitrai"
 
+msgctxt "wizard.url.profile.capabilityOverride"
+msgid "Override"
+msgstr "Pakeitimas"
+
+msgctxt "wizard.url.profile.capabilitySponsorBlock"
+msgid "SB"
+msgstr "SB"
+
+msgctxt "wizard.url.profile.capabilitySubtitles"
+msgid "+Subs"
+msgstr "+Subt."
+
 msgctxt "wizard.url.profile.changeGlobalDestination"
 msgid "Change global destination"
 msgstr "Keisti bendrąją paskirtį"
+
+msgctxt "wizard.url.profile.chooseFolder"
+msgid "Choose another folder…"
+msgstr "Pasirinkti kitą aplanką…"
+
+msgctxt "wizard.url.profile.custom"
+msgid "Custom"
+msgstr "Pasirinktinis"
+
+msgctxt "wizard.url.profile.density.grid"
+msgid "Grid view"
+msgstr "Tinklelio rodinys"
+
+msgctxt "wizard.url.profile.density.list"
+msgid "Compact list"
+msgstr "Kompaktiškas sąrašas"
 
 msgctxt "wizard.url.profile.destinationDetail.global"
 msgid "Using global destination"
@@ -5549,17 +6927,61 @@ msgctxt "wizard.url.profile.editActive"
 msgid "Edit active profile"
 msgstr "Redaguoti aktyvų profilį"
 
-msgctxt "wizard.url.profile.enableHint"
-msgid "Hidden profiles stay here but disappear from every profile picker."
-msgstr "Paslėpti profiliai lieka čia, bet dingsta iš visų profilių parinkiklių."
+msgctxt "wizard.url.profile.emptySlotHint"
+msgid "Pin below"
+msgstr "Prisegti žemiau"
+
+msgctxt "wizard.url.profile.emptySlotTitle"
+msgid "Slot #{{index}}"
+msgstr "Vieta #{{index}}"
 
 msgctxt "wizard.url.profile.enableToggleAria"
 msgid "Show profile in pickers: {{profileName}}"
 msgstr "Rodyti profilį parinkikliuose: {{profileName}}"
 
+msgctxt "wizard.url.profile.filter.all"
+msgid "All"
+msgstr "Visi"
+
+msgctxt "wizard.url.profile.filter.audio"
+msgid "Audio & subs"
+msgstr "Garsas ir subt."
+
+msgctxt "wizard.url.profile.filter.custom"
+msgid "Custom"
+msgstr "Pasirinktiniai"
+
+msgctxt "wizard.url.profile.filter.hidden"
+msgid "Hidden"
+msgstr "Paslėpti"
+
+msgctxt "wizard.url.profile.filter.pinned"
+msgid "Pinned to URL"
+msgstr "Prisegti prie URL"
+
+msgctxt "wizard.url.profile.filter.video"
+msgid "Video"
+msgstr "Vaizdas"
+
+msgctxt "wizard.url.profile.hidden"
+msgid "Hidden"
+msgstr "Paslėptas"
+
+msgctxt "wizard.url.profile.hiddenToggle"
+msgid "Hidden"
+msgstr "Paslėptas"
+
 msgctxt "wizard.url.profile.lastEnabledHint"
 msgid "Keep at least one profile available."
 msgstr "Palikite bent vieną profilį prieinamą."
+
+msgctxt "wizard.url.profile.libraryEmpty"
+msgid "No profile matches that."
+msgstr "Joks profilis to neatitinka."
+
+msgctxt "wizard.url.profile.libraryEmptyClear"
+msgid "Clear search and filter"
+msgstr "Išvalyti paiešką ir filtrą"
 
 msgctxt "wizard.url.profile.manageProfiles"
 msgid "Manage profiles"
@@ -5572,6 +6994,10 @@ msgstr "Keiskite aktyvų profilį greitajam atsisiuntimui, kelioms nuorodoms ir 
 msgctxt "wizard.url.profile.menuTitle"
 msgid "Switch profile"
 msgstr "Perjungti profilį"
+
+msgctxt "wizard.url.profile.modified"
+msgid "Modified"
+msgstr "Pakeistas"
 
 msgctxt "wizard.url.profile.movableProfile"
 msgid "movable profile"
@@ -5609,29 +7035,49 @@ msgctxt "wizard.url.profile.outputMissing"
 msgid "This profile saves to a folder that isn't set. Choose a folder in the profile, or set it back to the default."
 msgstr "Šis profilis įrašo į aplanką, kuris nenustatytas. Pasirinkite aplanką profilyje arba grąžinkite numatytąjį."
 
-msgctxt "wizard.url.profile.panelDescription"
-msgid "Create, select, edit, or remove reusable download setups."
-msgstr "Kurkite, pasirinkite, redaguokite ar šalinkite pakartotinai naudojamas atsisiuntimo sąrankas."
-
 msgctxt "wizard.url.profile.panelTitle"
 msgid "Download Profiles"
 msgstr "Atsisiuntimo profiliai"
+
+msgctxt "wizard.url.profile.pinAria"
+msgid "Pin {{profileName}} to the URL screen"
+msgstr "Prisegti {{profileName}} prie URL ekrano"
+
+msgctxt "wizard.url.profile.pinnedFull"
+msgid "The URL screen shows {{count}} at a time. Pin more and they wait for a free slot."
+msgstr "URL ekrane vienu metu rodoma {{count}}. Prisegus daugiau, jie lauks laisvos vietos."
+
+msgctxt "wizard.url.profile.previewOnUrl"
+msgid "Preview on URL screen"
+msgstr "Peržiūra URL ekrane"
 
 msgctxt "wizard.url.profile.remove"
 msgid "Remove"
 msgstr "Pašalinti"
 
-msgctxt "wizard.url.profile.reorderHint"
-msgid "Drag a profile to move it. Every profile picker follows this order."
-msgstr "Vilkite profilį, kad jį perkeltumėte. Visi profilių parinkikliai laikosi šios tvarkos."
-
 msgctxt "wizard.url.profile.reset"
 msgid "Reset"
 msgstr "Atkurti"
 
+msgctxt "wizard.url.profile.resetOrder"
+msgid "Reset order"
+msgstr "Atkurti tvarką"
+
 msgctxt "wizard.url.profile.savesTo"
 msgid "Saves to"
 msgstr "Išsaugoma į"
+
+msgctxt "wizard.url.profile.searchLabel"
+msgid "Search profiles"
+msgstr "Ieškoti profilių"
+
+msgctxt "wizard.url.profile.searchPlaceholder"
+msgid "Search profiles, 4K, H.264…"
+msgstr "Ieškoti profilių, 4K, H.264…"
+
+msgctxt "wizard.url.profile.selected"
+msgid "Selected"
+msgstr "Pasirinktas"
 
 msgctxt "wizard.url.profile.switchAria"
 msgid "Switch download profile: {{profileName}}"
@@ -5640,6 +7086,30 @@ msgstr "Perjungti atsisiuntimo profilį: {{profileName}}"
 msgctxt "wizard.url.profile.switchTitle"
 msgid "Switch download profile"
 msgstr "Perjungti atsisiuntimo profilį"
+
+msgctxt "wizard.url.profile.unpinAria"
+msgid "Unpin {{profileName}} from the URL screen"
+msgstr "Atsegti {{profileName}} nuo URL ekrano"
+
+msgctxt "wizard.url.profile.urlSlot"
+msgid "URL #{{index}}"
+msgstr "URL #{{index}}"
+
+msgctxt "wizard.url.profile.use"
+msgid "Use"
+msgstr "Naudoti"
+
+msgctxt "wizard.url.profile.useGlobalFolder"
+msgid "Use the global folder"
+msgstr "Naudoti bendrąjį aplanką"
+
+msgctxt "wizard.url.profile.visible"
+msgid "Visible"
+msgstr "Matomas"
+
+msgctxt "wizard.url.profile.visibleBadge"
+msgid "{{visible}} visible • {{pinned}} pinned to URL"
+msgstr "{{visible}} matomi • {{pinned}} prisegti prie URL"
 
 msgctxt "wizard.url.proxy.clear"
 msgid "Clear"
@@ -5692,54 +7162,6 @@ msgstr "Siųsti anonimines veikimo ir sąrankos ataskaitas"
 msgctxt "wizard.url.reports.toggleDescription"
 msgid "No tracking. Once a day, an anonymous heartbeat sends the app version, install channel, OS, language, country and roughly how long ago Creelbox was installed, so we can count active and new users. When Creelbox sets up or updates its download engine or media tools, it also reports whether that worked and roughly how long it took. No IDs, URLs, video titles or filenames."
 msgstr "Jokio sekimo. Kartą per dieną anoniminis veikimo signalas išsiunčia programos versiją, diegimo kanalą, OS, kalbą, šalį ir apytiksliai, prieš kiek laiko Creelbox buvo įdiegta, kad galėtume suskaičiuoti aktyvius ir naujus naudotojus. Kai Creelbox nustato arba atnaujina atsisiuntimo variklį ar medijos įrankius, ji taip pat praneša, ar tai pavyko ir apytiksliai kiek laiko užtruko. Jokių ID, URL, vaizdo įrašų pavadinimų ar failų pavadinimų."
-
-msgctxt "wizard.url.settings.behaviorDescription"
-msgid "Global behavior that affects profile-driven downloads too."
-msgstr "Bendrasis elgesys, turintis įtakos ir pagal profilį vykdomiems atsisiuntimams."
-
-msgctxt "wizard.url.settings.behaviorHeading"
-msgid "Download behavior"
-msgstr "Atsisiuntimo elgesys"
-
-msgctxt "wizard.url.settings.inputHeading"
-msgid "Input"
-msgstr "Įvestis"
-
-msgctxt "wizard.url.style.aurora.description"
-msgid "Glass panels over a moving sky. Needs graphics acceleration."
-msgstr "Stikliniai skydeliai virš judančio dangaus. Reikia grafikos spartinimo."
-
-msgctxt "wizard.url.style.aurora.label"
-msgid "Aurora"
-msgstr "Aurora"
-
-msgctxt "wizard.url.style.minimal.description"
-msgid "Solid, quiet surfaces. Runs light on any computer."
-msgstr "Vientisi, ramūs paviršiai. Lengvai veikia bet kuriame kompiuteryje."
-
-msgctxt "wizard.url.style.minimal.label"
-msgid "Minimal"
-msgstr "Minimalistinis"
-
-msgctxt "wizard.url.style.modeDescription"
-msgid "Both styles come in light and dark."
-msgstr "Abu stiliai turi šviesųjį ir tamsųjį variantą."
-
-msgctxt "wizard.url.style.modeLabel"
-msgid "Style"
-msgstr "Stilius"
-
-msgctxt "wizard.url.style.panelDescription"
-msgid "How Creelbox looks. Switch between light and dark in the footer."
-msgstr "Kaip atrodo Creelbox. Šviesųjį ir tamsųjį režimą perjunkite poraštėje."
-
-msgctxt "wizard.url.style.panelTitle"
-msgid "Appearance"
-msgstr "Išvaizda"
-
-msgctxt "wizard.url.style.unavailableNotice"
-msgid "{{style}} needs graphics acceleration, which isn't available right now, so Creelbox is showing {{fallback}}."
-msgstr "{{style}} reikia grafikos spartinimo, kuris šiuo metu nepasiekiamas, todėl Creelbox rodo {{fallback}}."
 
 msgctxt "wizard.url.tabs.profiles"
 msgid "Profiles"

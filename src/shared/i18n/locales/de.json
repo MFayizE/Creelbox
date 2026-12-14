@@ -1,10 +1,14 @@
 {
 	"about": {
 		"button": "Info",
+		"forkNotice": "Basiert auf einem GPLv3-Projekt von Antonio Orionus. Unabhängig davon und nicht von dessen Autor unterstützt.",
 		"githubLink": "GitHub",
-		"licenseLine": "GPLv3 · von Antonio Orionus",
+		"headlineSubtitle": "Downloader mit integriertem Browser",
+		"licenseLine": "GPLv3 · von Mohamed Fayis Elayodath",
+		"meta": "Version {{version}} • Kostenlos & Open Source • Windows, macOS & Linux",
 		"openTitle": "Über Creelbox",
-		"tagline": "Schneller, freundlicher Downloader für YouTube und über 2000 weitere Seiten.",
+		"reportIssue": "Problem melden",
+		"tagline": "Link einfügen oder direkt hinsurfen. YouTube und über 2000 weitere Seiten.",
 		"thirdPartyNotices": "Drittanbieter-Hinweise anzeigen",
 		"websiteLink": "Website"
 	},
@@ -20,8 +24,6 @@
 		"feedbackNudge": "Gefällt dir Creelbox? Ich freue mich über dein Feedback! 💬",
 		"logs": "Protokolle",
 		"saveDiagnostics": "Diagnosedatei speichern",
-		"saveDiagnosticsDescription": "Fasst Protokolle und App-Details in einer Datei im Downloads-Ordner zusammen, bereit zum Anhängen an ein GitHub-Issue. Der Name des Benutzerordners wird entfernt; Videolinks und -titel bleiben erhalten.",
-		"styleHint": "Neu: Aurora oder Minimal hier auswählen",
 		"theme": "Farbschema",
 		"zoomIn": "Vergrößern",
 		"zoomOut": "Verkleinern"
@@ -57,16 +59,6 @@
 			"reload": "Neu laden"
 		}
 	},
-	"donate": {
-		"copied": "Kopiert!",
-		"copyAddress": "Adresse kopieren",
-		"description": "Creelbox ist kostenlos und Open Source, ohne Werbung und ohne Bezahlstufe. Spenden sind freiwillig und verschaffen keinen Einfluss auf die Roadmap.",
-		"footerLabel": "Spenden",
-		"footerTooltip": "Creelbox unterstützen",
-		"qrAlt": "QR-Code der {{coin}}-Spendenadresse",
-		"title": "Creelbox unterstützen",
-		"warning": "Krypto-Zahlungen sind unumkehrbar. Sende nur über das angezeigte Netzwerk und vergleiche die gesamte Adresse."
-	},
 	"errors": {
 		"noSubtitlesIn": "Dieses Video hat keine Untertitel auf {{languages}}.",
 		"ytdlp": {
@@ -78,6 +70,7 @@
 			"geoBlocked": "Dieses Video ist in deiner Region nicht verfügbar.",
 			"ipBlock": "Die Website blockiert Anfragen von dieser Verbindung. Versuche es später erneut.",
 			"loginRequired": "Dieses Video erfordert ein angemeldetes Konto.",
+			"mediaUrlRefused": "Die Website hat den Medienlink nach dem Laden der Seite abgelehnt. Meist ist der Link abgelaufen oder der Extraktor ist veraltet. Versuche es erneut, um einen neuen Link abzurufen; falls es weiterhin fehlschlägt, aktualisiere yt-dlp in den Einstellungen.",
 			"missingDependency": "Creelbox konnte FFmpeg oder FFprobe nicht finden. Führe die Einrichtung erneut aus oder lege einen FFmpeg-Speicherort fest und versuche den Download dann erneut.",
 			"network": "Netzwerkfehler. Überprüfe deine Verbindung und versuche es erneut.",
 			"noSubtitles": "Dieses Video hat keine Untertitel in den angeforderten Sprachen.",
@@ -100,6 +93,21 @@
 			"proxyTitle": "Entdecken kann sich nicht über deinen Proxy verbinden",
 			"retry": "Erneut versuchen"
 		},
+		"home": {
+			"body": "Surfe werbefrei direkt in Creelbox. Klicke mit der rechten Maustaste auf ein Video, eine Playlist oder ein Short, um es mit deinem aktiven Profil herunterzuladen.",
+			"dial": {
+				"archive": "Filme, Konzerte und Vorträge",
+				"bandcamp": "Komplette Alben und FLAC",
+				"dailymotion": "HD-Sendestreams",
+				"reddit": "Video mit zusammengeführtem Audio",
+				"soundcloud": "Sets, Mixe und Lossless",
+				"twitch": "Vergangene Streams und Clips",
+				"vimeo": "4K ProRes und Kino",
+				"youtube": "Videos, Shorts und Mixe"
+			},
+			"titleAccent": "Über 2.000 unterstützte Seiten",
+			"titleLead": "Entdecken"
+		},
 		"linkCallout": {
 			"body": "Klicke auf der Seite mit der rechten Maustaste auf einen Video-, Playlist- oder Kanal-Link. So lädst du mit deinem aktiven Profil herunter, wählst ein anderes Profil oder öffnest den Interaktiven Download.",
 			"title": "Rechtsklick auf einen Link zum Herunterladen"
@@ -113,6 +121,7 @@
 				"uploads": "Die Uploads im Hintergrund herunterladen",
 				"watchLater": "„Später ansehen“ im Hintergrund herunterladen"
 			},
+			"chooseFromList": "Auswählen, was geladen werden soll…",
 			"copyLink": "Link kopieren",
 			"downloadFirst": "Die ersten {{count}} herunterladen",
 			"downloadThisVideo": "Dieses Video herunterladen · {{profileName}}",
@@ -144,7 +153,6 @@
 			"useExplore": "Entdecken-Anmeldung nutzen"
 		},
 		"settings": {
-			"description": "Durchstöbere YouTube oder jede andere Website in Creelbox und melde dich für Videos an, die ein Konto erfordern.",
 			"idleUnload": "Arbeitsspeicher im Hintergrund freigeben",
 			"idleUnloadDescription": "Schließt nach 5 Minuten auf einem anderen Tab die YouTube-Startseite oder -Suchseite. Beim Zurückkehren wird sie neu geladen, was einige Sekunden dauert.",
 			"searchEngine": "Suchmaschine",
@@ -155,14 +163,37 @@
 			"signOutConfirm": "Abmelden",
 			"signOutConfirmBody": "Dadurch werden deine Anmeldungen und die Browserdaten in Entdecken auf allen Websites gelöscht. Downloads, die ein Konto erfordern, schlagen fehl, bis du dich erneut anmeldest.",
 			"signOutConfirmTitle": "Von Entdecken abmelden?",
-			"signOutDescription": "Löscht deine Anmeldungen und die Browserdaten in Entdecken, auf allen Websites.",
-			"title": "Entdecken"
+			"signOutDescription": "Löscht deine Anmeldungen und die Browserdaten in Entdecken, auf allen Websites."
+		},
+		"sniffer": {
+			"activeProfile": "Aktives Profil",
+			"detected_one": "{{count}} erkannt",
+			"detected_other": "{{count}} erkannt",
+			"empty": "Auf dieser Seite wurde nichts Abspielbares gefunden.",
+			"failed": "Diese Seite konnte nicht gelesen werden.",
+			"found_one": "{{count}} abspielbarer Stream auf dieser Seite",
+			"found_other": "{{count}} abspielbare Streams auf dieser Seite",
+			"open": "Streams auf dieser Seite",
+			"pickSome": "Wähle oben einen Stream aus",
+			"pullOne": "{{title}} herunterladen",
+			"pullSelected_one": "{{count}} ausgewählten herunterladen",
+			"pullSelected_other": "{{count}} ausgewählte herunterladen",
+			"reading": "Seite wird gelesen…",
+			"title": "Auf der Seite erkannt"
 		},
 		"tabLabel": "Entdecken",
+		"tabs": {
+			"aria": "Geöffnete Seiten",
+			"close": "Diese Seite schließen",
+			"open": "Neue Seite",
+			"untitled": "Neue Seite"
+		},
 		"toolbar": {
 			"adBlock": {
 				"accountNote": "YouTube kann bei angemeldeten Konten gegen Werbeblocker vorgehen.",
 				"aria": "Werbeblocker",
+				"blocked_one": "{{count}} Anfrage auf dieser Seite blockiert",
+				"blocked_other": "{{count}} Anfragen auf dieser Seite blockiert",
 				"off": "Werbeblocker: aus — zum Einschalten klicken",
 				"on": "Werbeblocker: an — zum Ausschalten klicken",
 				"starting": "Werbeblocker: startet — zum Ausschalten klicken",
@@ -171,20 +202,33 @@
 			"addressAria": "Adresse",
 			"addressPlaceholder": "{{engine}} durchsuchen oder beliebige Website öffnen (Vimeo, Instagram…)",
 			"aria": "Entdecken-Browsersteuerung",
+			"autoDownload": {
+				"aria": "Kopierte Links automatisch herunterladen",
+				"hint": "Kopierte Links automatisch mit {{profileName}} herunterladen"
+			},
 			"back": "Zurück",
 			"compactLayout": "Kompaktes Layout",
 			"download": "Download",
 			"downloadWithProfile": "Download · {{profileName}}",
+			"focus": "Kino-Fokus",
+			"focusExit": "Kino-Fokus beenden",
 			"forward": "Vorwärts",
 			"fullLayout": "Volles Layout anzeigen",
 			"grabUnavailable": "Öffne ein Video, eine Playlist oder einen Kanal, um herunterzuladen",
-			"home": "YouTube-Startseite",
+			"home": "Entdecken-Startseite",
 			"interactiveHint": "Interaktiver Download: Format, Untertitel und mehr wählen…",
+			"mute": "Diese Seite stummschalten",
 			"refusedHint": "Entdecken kann diese Adresse nicht öffnen.",
 			"reload": "Neu laden",
+			"scheme": {
+				"insecure": "Nicht verschlüsselt",
+				"none": "Keine Seite geladen",
+				"secure": "Verschlüsselte Verbindung"
+			},
 			"searchTooLong": "Diese Suche ist zu lang.",
 			"thisVideo": "Dieses Video",
 			"thisVideoHint": "Nur dieses Video mit {{profileName}} herunterladen",
+			"unmute": "Stummschaltung aufheben",
 			"zoom": {
 				"hint": "Seitenzoom: {{percent}}%",
 				"in": "Vergrößern",
@@ -255,6 +299,7 @@
 		"exploreSignOutFailed": "Abmelden von Entdecken fehlgeschlagen. Versuche es erneut.",
 		"filenameFolderTooDeep": "Dieser Ordner ist zu tief verschachtelt für dein System. Der Download kann trotzdem fehlschlagen — wähle einen kürzeren Ordner.",
 		"filenameTemplateCannotFit": "Der Name dieses Videos passt nicht in jeden Teil deiner Vorlage, daher wurde der Standardname verwendet.",
+		"folderPickerFailed": "Die Ordnerauswahl konnte nicht geöffnet werden.",
 		"folderSelectFailed": "Die Ordnerauswahl konnte nicht geöffnet werden.",
 		"hotkey": {
 			"alreadyQueued": "Bereits in der Warteschlange — keine Kopie hinzugefügt",
@@ -353,6 +398,7 @@
 		}
 	},
 	"queue": {
+		"addUrl": "URL hinzufügen",
 		"artifact": {
 			"companion": "Begleitdatei",
 			"description": "Beschreibung",
@@ -366,7 +412,7 @@
 		"attentionBadge_other": "{{count}} Downloads brauchen deine Aufmerksamkeit",
 		"autoRemoveCompleted": {
 			"hint": "Jeden Download wenige Sekunden nach dem Abschluss aus der Liste entfernen. Die Dateien bleiben in deinem Ordner.",
-			"label": "Fertige automatisch entfernen"
+			"label": "Autom. entfernen"
 		},
 		"cancelAllTitle": "Alle aktiven und ausstehenden Downloads abbrechen",
 		"choice": {
@@ -398,19 +444,69 @@
 		},
 		"clearTitle": "Abgeschlossene Downloads entfernen",
 		"empty": "Eingereihte Downloads erscheinen hier",
+		"emptyDescription": "Downloads, die du über das URL-Feld, über Entdecken oder per globalem Tastenkürzel startest, landen hier.",
 		"filterAll": "Alle",
 		"filtersLabel": "Statusfilter der Warteschlange",
+		"find": {
+			"allSites": "Alle Seiten",
+			"clear": "Leeren",
+			"media": {
+				"all": "Alle Typen",
+				"audio": "Nur Audio",
+				"subtitles": "Untertitel",
+				"video": "Video"
+			},
+			"mediaLabel": "Nach Dateityp filtern",
+			"noMatches": "Keine Downloads entsprechen deinen Filtern",
+			"noMatchesDescription": "Leere die Suche oder wechsle zurück zu „Alle“.",
+			"placeholder": "Titel, URL, Format suchen…",
+			"reset": "Filter zurücksetzen",
+			"siteLabel": "Nach Seite filtern"
+		},
 		"globalActionsLabel": "Alle Elemente",
-		"header": "Downloads",
+		"inspector": {
+			"added": "Hinzugefügt",
+			"copied": "Kopiert",
+			"copyLink": "Link kopieren",
+			"copyLogs": "Diagnoseprotokoll kopieren",
+			"details": "Details",
+			"emptyDescription": "Wähle eine Zeile aus, um Quelle, Speicherziel und erzeugte Dateien zu sehen.",
+			"emptyTitle": "Nichts ausgewählt",
+			"errorTitle": "Übertragung fehlgeschlagen",
+			"files": "Dateien ({{count}})",
+			"finished": "Abgeschlossen",
+			"format": "Format",
+			"inspectLogs": "Protokolle ansehen",
+			"label": "Download-Details",
+			"logs": "Protokolle",
+			"missing": "Fehlt",
+			"noFiles": "Noch keine Dateien.",
+			"noLogs": "Noch nichts vorhanden. Ein Protokoll gilt nur für die laufende Sitzung und wird beim Neustart nicht behalten.",
+			"notSet": "Nicht festgelegt",
+			"off": "Aus",
+			"openFolder": "Öffnen",
+			"progress": "Fortschritt",
+			"remove": "Entfernen",
+			"retryNow": "Jetzt erneut versuchen",
+			"savingTo": "Speichern in",
+			"source": "Quelle",
+			"sponsorBlock": "SponsorBlock",
+			"state": "Status",
+			"subtitles": "Untertitel",
+			"unknown": "Unbekannt"
+		},
+		"inspectorToggle": "Detailbereich ein- oder ausblenden",
 		"item": {
 			"audioKept": "Ton nicht entfernt",
 			"audioKeptSubtitlesFailed": "Ton nicht entfernt · einige Untertitel fehlgeschlagen",
 			"cancel": "Abbrechen",
 			"defaultError": "Download fehlgeschlagen",
 			"openDestinationFolder": "Zielordner öffnen",
+			"openDestinationFolderShort": "Anzeigen",
 			"pause": "Pause",
 			"pendingOnly": "Nur ausstehende",
 			"pullNow": "Jetzt starten — Warteschlange überspringen",
+			"pullNowShort": "Vorziehen",
 			"qualityLimited": "Begrenzt auf {{height}}p",
 			"qualityLimitedSubtitlesFailed": "Begrenzt auf {{height}}p · einige Untertitel fehlgeschlagen",
 			"remove": "Entfernen",
@@ -430,7 +526,8 @@
 			"statusRunning": "Lädt herunter",
 			"subtitleLanguagesMissing": "Keine Untertitel auf {{languages}}",
 			"waitingForSite": "Wartet auf {{site}} bis {{time}}",
-			"waitingHint": "{{site}} drosselt diese Verbindung. Creelbox ruft die Details dieses Links nach {{time}} ab, damit sich das Limit lösen kann."
+			"waitingHint": "{{site}} drosselt diese Verbindung. Creelbox ruft die Details dieses Links nach {{time}} ab, damit sich das Limit lösen kann.",
+			"waitingHintDownload": "{{site}} drosselt diese Verbindung. Creelbox startet vor {{time}} keinen Download von {{site}}, damit das Limit abklingen kann."
 		},
 		"listOffer": {
 			"dismiss": "Schließen",
@@ -452,15 +549,55 @@
 			},
 			"hint": "Fügt die Liste als eigene Zeile hinzu. Dieses Video bleibt außen vor."
 		},
+		"pauseAll": "Alle pausieren",
 		"pauseAllTitle": "Alle aktiven Downloads pausieren",
 		"pausedBanner": "Die Warteschlange ist pausiert — wartende Downloads starten erst, wenn du sie fortsetzt",
+		"quickAdd": {
+			"cancel": "Abbrechen",
+			"confirm": "Zur Warteschlange hinzufügen",
+			"description": "Lädt ihn mit dem aktiven Profil herunter. Auf dem URL-Bildschirm lässt sich ein Download vollständig einrichten.",
+			"placeholder": "https://www.youtube.com/watch?v=…",
+			"profileLabel": "Lädt mit",
+			"title": "Link zur Warteschlange hinzufügen",
+			"urlLabel": "Link"
+		},
+		"resumeAll": "Alle fortsetzen",
 		"resumeAllTitle": "Pausierte Downloads fortsetzen und die Warteschlange weiterlaufen lassen",
 		"resumeQueueAction": "Warteschlange fortsetzen",
-		"selectedActionsLabel": "Ausgewählte Elemente",
-		"selectionSummary": "{{selected}} ausgewählt · {{total}} gesamt",
+		"retryFailed_one": "Fehlgeschlagenen wiederholen ({{count}})",
+		"retryFailed_other": "Fehlgeschlagene wiederholen ({{count}})",
+		"select": {
+			"all": "Alle angezeigten Downloads auswählen",
+			"clear": "Auswahl aufheben",
+			"count_one": "{{count}} ausgewählt",
+			"count_other": "{{count}} ausgewählt",
+			"row": "{{title}} auswählen"
+		},
+		"sort": {
+			"addedDesc": "Neueste zuerst",
+			"label": "Warteschlange sortieren",
+			"progressDesc": "Fortschritt",
+			"sizeDesc": "Größte zuerst",
+			"statusAsc": "Status",
+			"titleAsc": "Titel A–Z"
+		},
+		"statusGroup": {
+			"active": "Aktiv",
+			"all": "Alle",
+			"done": "Abgeschlossen",
+			"error": "Fehler",
+			"paused": "Pausiert"
+		},
+		"statusStrip": {
+			"build": "Creelbox {{version}}",
+			"profile": "Profil: {{name}}",
+			"switchProfile": "Aktives Profil wechseln: {{name}}"
+		},
+		"summaryBar": "{{active}} aktiv • {{paused}} pausiert • {{done}} abgeschlossen • {{error}} Fehler",
 		"tabLabel": "Downloads",
 		"tabTip": "Downloads findest du jetzt im Downloads-Tab — öffne ihn jederzeit, um den Fortschritt zu verfolgen.",
 		"table": {
+			"actions": "Aktionen",
 			"added": "Hinzugefügt",
 			"artifacts": "Ausgabedateien",
 			"columnDropped": "Spalte „{{column}}“ abgelegt.",
@@ -483,6 +620,13 @@
 			"sortBy": "Nach {{label}} sortieren",
 			"status": "Status",
 			"title": "Titel"
+		},
+		"totalCount_one": "{{count}} gesamt",
+		"totalCount_other": "{{count}} gesamt",
+		"view": {
+			"cards": "Als Karten anzeigen",
+			"label": "Darstellung der Downloads",
+			"table": "Als Tabelle anzeigen"
 		}
 	},
 	"releaseNotes": {
@@ -514,6 +658,10 @@
 			"downloadFailed": {
 				"body": "Überprüfe deine Internetverbindung und versuche es dann erneut.",
 				"title": "Was Creelbox braucht, konnte nicht heruntergeladen werden"
+			},
+			"downloadStalled": {
+				"body": "Deine Verbindung zum Download-Server ist zu langsam oder bricht immer wieder ab. Versuche es erneut.",
+				"title": "Der Download ist stehen geblieben"
 			},
 			"extractFailed": {
 				"body": "Versuche es erneut, um es neu herunterzuladen.",
@@ -569,7 +717,6 @@
 		"title": "Einrichtung braucht deine Hilfe"
 	},
 	"selectionOrder": {
-		"editorTitle": "So wählt dieses Profil aus",
 		"rank": {
 			"aacFileType": {
 				"label": "AAC-Audio",
@@ -669,6 +816,127 @@
 		"whyLabel": "Warum dieser?",
 		"whyTitle": "Warum das Profil das gewählt hat"
 	},
+	"settings": {
+		"appearance": {
+			"aboutDesc": "Version und Lizenz, Teilen und Fehler melden.",
+			"language": "Sprache",
+			"languageDesc": "Creelbox spricht fünfzig Sprachen.",
+			"theme": "Farbschema",
+			"themeCycleSub": "Die Schaltfläche in der Seitenleiste wechselt dieselbe Einstellung durch",
+			"themeDarkSub": "Dunkles Creelbox-Farbschema",
+			"themeDesc": "Dem System folgen oder Hell bzw. Dunkel wählen. Die Schaltfläche in der Seitenleiste wechselt dieselbe Einstellung durch.",
+			"themeLightSub": "Klares Mint & Weiß",
+			"themeSystemSub": "Systemdarstellung folgen",
+			"zoom": "Oberflächengröße",
+			"zoomDesc": "Skaliert jeden Bildschirm."
+		},
+		"autoSaved": "Automatisch gespeichert",
+		"behavior": {
+			"reportsFootnote": "Legt deine Protokolle und App-Details in einer Datei im Downloads-Ordner ab, bereit zum Anhängen an ein GitHub-Issue. Der Name deines Benutzerordners wird entfernt; Videolinks und -titel bleiben erhalten."
+		},
+		"files": {
+			"resetDefault": "Standard wiederherstellen"
+		},
+		"groups": {
+			"about": "Über Creelbox",
+			"appearance": "Aussehen",
+			"atOnce": "Gleichzeitig",
+			"connection": "Verbindung",
+			"cookies": "Cookies",
+			"explore": "Entdecken",
+			"failures": "Wenn etwas schiefgeht",
+			"files": "Namen und Ordner",
+			"media": "Medieneinstellungen",
+			"pacing": "Taktung",
+			"playlists": "Playlists",
+			"shortcut": "Tastenkürzel",
+			"speed": "Geschwindigkeit",
+			"whileRunning": "Während der Ausführung"
+		},
+		"nav": {
+			"about": "Info",
+			"appearance": "Aussehen",
+			"behavior": "Verhalten",
+			"cookies": "Cookies",
+			"downloads": "Downloads",
+			"explore": "Entdecken",
+			"files": "Dateien und Ordner",
+			"heading": "Einstellungen",
+			"label": "Einstellungsbereiche",
+			"network": "Netzwerk",
+			"playlists": "Playlists",
+			"profiles": "Profile"
+		},
+		"navGroup": {
+			"browser": "Browser & Anmeldung",
+			"engine": "Engine & Netzwerk",
+			"general": "Allgemein",
+			"system": "System"
+		},
+		"navPill": {
+			"all": "Alle",
+			"hidden": "Ausgeblendet",
+			"off": "Aus"
+		},
+		"network": {
+			"pacingValuesSub": "Werte in Sekunden"
+		},
+		"savedFlash": "Gespeichert ✓",
+		"search": {
+			"clear": "Leeren",
+			"empty": "Keine Einstellung passt zu „{{query}}“.",
+			"placeholder": "Einstellungen durchsuchen… (Strg+F)",
+			"resultsCount_one": "{{count}} Bereich gefunden — direkt unten bearbeiten.",
+			"resultsCount_other": "{{count}} Bereiche gefunden — direkt unten bearbeiten.",
+			"resultsHeading": "Suchergebnisse für „{{query}}“"
+		},
+		"sections": {
+			"about": {
+				"lede": "Worum es hier geht und wie du uns Rückmeldung geben kannst.",
+				"title": "Info"
+			},
+			"appearance": {
+				"lede": "Wie das Fenster aussieht und welche Sprache es spricht.",
+				"title": "Aussehen"
+			},
+			"behavior": {
+				"lede": "Was die App während der Ausführung tut und was sie hinterlässt.",
+				"title": "Verhalten"
+			},
+			"cookies": {
+				"lede": "Wie Creelbox einer Website zeigt, dass du angemeldet bist.",
+				"title": "Cookies"
+			},
+			"downloads": {
+				"lede": "Wie viele Vorgänge gleichzeitig laufen und was bei einem Fehler passiert.",
+				"title": "Downloads"
+			},
+			"explore": {
+				"lede": "Der in Creelbox integrierte Browser und die gespeicherte Anmeldung.",
+				"title": "Entdecken"
+			},
+			"files": {
+				"lede": "Wie ein fertiger Download heißt und wo er landet.",
+				"title": "Dateien und Ordner"
+			},
+			"network": {
+				"lede": "Wie Anfragen diesen Rechner verlassen und wie schnell sie hinausgehen.",
+				"title": "Netzwerk"
+			},
+			"playlists": {
+				"lede": "Wie viel von einer langen Liste Creelbox lädt, bevor du auswählst.",
+				"title": "Playlists"
+			},
+			"profiles": {
+				"lede": "Welche Spur und welches Bild Creelbox zuerst wählt.",
+				"title": "Profile"
+			}
+		},
+		"stepper": {
+			"decrease": "Weniger: {{label}}",
+			"increase": "Mehr: {{label}}"
+		}
+	},
 	"share": {
 		"copied": "Kopiert!",
 		"copyLink": "Link kopieren",
@@ -731,6 +999,7 @@
 		"remintingToken": "YouTube-Download wird erneut vorbereitet…",
 		"retryingSponsorBlock": "SponsorBlock nicht verfügbar, erneuter Versuch ({{attempt}}/{{total}})…",
 		"retryingTransfer": "Verbindung hängt, erneuter Versuch ({{attempt}}/{{total}})…",
+		"retryingWithoutSignIn": "Erneuter Versuch ohne deine Entdecken-Anmeldung…",
 		"signingInWithExplore": "Anmeldung mit deinem Entdecken-Konto…",
 		"sleepingBetweenRequests": "Warte {{seconds}}s, um Limits zu vermeiden…",
 		"startingYtdlp": "Download-Engine wird gestartet…",
@@ -765,12 +1034,17 @@
 		"tooltip": "Creelbox"
 	},
 	"update": {
+		"availablePill": "v{{version}} bereit",
+		"checkFailed": "Prüfung auf Updates fehlgeschlagen",
+		"checkForUpdates": "Nach Updates suchen",
+		"checking": "Suche läuft…",
 		"copied": "Befehl in die Zwischenablage kopiert",
 		"copy": "Befehl in die Zwischenablage kopieren",
 		"dismiss": "Update-Banner schließen",
 		"download": "Herunterladen ↗",
 		"downloadDmg": "DMG herunterladen ↗",
 		"downloading": "Wird heruntergeladen…",
+		"downloadingPercent": "Wird heruntergeladen ({{percent}} %)",
 		"install": "Installieren & neu starten",
 		"installFailed": "Update fehlgeschlagen",
 		"message": {
@@ -782,6 +1056,7 @@
 		},
 		"retry": "Erneut versuchen",
 		"runAndRestart": "Ausführen & neu starten",
+		"upToDate": "Aktuell",
 		"upgrading": "Wird aktualisiert…"
 	},
 	"videoCard": {
@@ -790,25 +1065,40 @@
 		"titlePlaceholder": "Wird geladen…"
 	},
 	"videoCodec": {
-		"auto": "Auto",
-		"description": "Welcher Codec bei Streams gleicher Höhe zuerst gewählt wird. Auto behält die eigene Reihenfolge von yt-dlp bei, die AV1, den kleinsten, bevorzugt; H.264 läuft auf älteren Fernsehern und Handys.",
+		"auto": "Auto (zuerst AV1)",
+		"description": "Welcher Codec bei Streams gleicher Höhe zuerst gewählt wird. Auto behält die Reihenfolge von Creelbox bei: zuerst AV1, die kleinsten Dateien, dann VP9; H.264 läuft auf älteren Fernsehern und Handys.",
 		"h264": "Zuerst H.264",
 		"label": "Video-Codec",
 		"smartTv": "Smart-TV nimmt immer H.264.",
 		"vp9": "Zuerst VP9"
 	},
 	"wizard": {
+		"blueprint": {
+			"batchFootnote": "Jedes Video löst deine gewählte Stufe unabhängig auf",
+			"collagePill": "{{selected}} / {{total}} Videos",
+			"downloadNow": "Jetzt herunterladen",
+			"items": "Elemente",
+			"itemsCount": "{{selected}} von {{total}} Videos",
+			"loadedCount": "Playlist ({{count}} geladen)",
+			"mixedProfiles": "Gemischte Profile ({{count}})",
+			"none": "Keine",
+			"noneSelected": "Keine ausgewählt",
+			"off": "Aus",
+			"perItem": "Pro Element",
+			"perProfileFolders": "Ordner des jeweiligen Profils",
+			"pillWithSize": "Übersicht · {{size}}",
+			"probedReady": "Geprüft & bereit",
+			"queueNowCount_one": "{{count}} Element jetzt einreihen",
+			"queueNowCount_other": "{{count}} Elemente jetzt einreihen",
+			"sbChapters": "Kapitel",
+			"sbRemove": "Entfernen",
+			"sbWithCount": "{{mode}} ({{count}})",
+			"singleFootnote": "Verwendet dein gewähltes Format und deine Speicheroptionen",
+			"singleItem": "1 Video",
+			"singleTag": "Einzeln",
+			"trigger": "Übersicht"
+		},
 		"bulk": {
-			"acceptedCount": "Bereit",
-			"description": "Füge Video-, Playlist-, Kanal-, Such- oder Audio-URLs ein. Creelbox bereinigt Duplikate vor dem Einreihen.",
-			"emptyPreview": "Füge eine oder mehrere URLs ein, um den Stapel anzuzeigen.",
-			"ignoredCount": "Ignoriert",
-			"needsAtLeastOne": "Füge mindestens eine unterstützte URL hinzu, um fortzufahren.",
-			"reject": {
-				"duplicate": "Duplikat"
-			},
-			"textareaLabel": "URL-Liste",
-			"textareaPlaceholder": "https://video.example/one\nhttps://video.example/two\nhttps://video.example/three",
 			"title": "Bulk-URLs"
 		},
 		"confirm": {
@@ -829,15 +1119,14 @@
 			"labelSize": "Größe",
 			"labelSubtitles": "Untertitel",
 			"labelVideo": "Video",
-			"landIn": "Deine Datei landet in",
 			"landInMultiProfile_one": "Es landet im Ziel unten",
 			"landInMultiProfile_other": "Sie landen in den {{count}} Zielen unten",
 			"nothingToDownload": "Das Profil „Nur Untertitel“ ist aktiv, aber es ist keine Untertitelsprache ausgewählt — es wird nichts heruntergeladen.",
 			"profileBreakdownCount_one": "{{count}} Element",
 			"profileBreakdownCount_other": "{{count}} Elemente",
 			"profileBreakdownHeading": "Profile in diesem Stapel",
-			"pullIt": "Hol's rein! ↓",
-			"pullItTooltip": "Startet sofort — läuft parallel zu anderen aktiven Downloads",
+			"queueCountButton_one": "{{count}} Element einreihen",
+			"queueCountButton_other": "{{count}} Elemente einreihen",
 			"readyHeadline": "Bereit zum Herunterladen!",
 			"sizeUnknown": "Unbekannt",
 			"subtitleEmbedAudioOnly": "Subtitle-embed zu sidecar geändert – Audiospuren unterstützen keine eingebetteten Untertitel-Streams.",
@@ -855,11 +1144,16 @@
 			"music": "Musik",
 			"pictures": "Bilder",
 			"subfolder": {
+				"hint": "Hält Playlists und Stapel sauber organisiert",
 				"invalid": "Ordnername enthält ungültige Zeichen",
 				"placeholder": "z. B. Vorlesungen",
 				"toggle": "In Unterordner speichern"
 			},
 			"videos": "Filme"
+		},
+		"footer": {
+			"skipToSave": "Zu Speichern & Warteschlange springen",
+			"stepProgress": "Schritt {{current}} von {{total}}"
 		},
 		"formats": {
 			"audio": "Audio",
@@ -875,6 +1169,10 @@
 				"enableRetryCta": "Cookies aktivieren und erneut versuchen",
 				"heading": "YouTube hat diese Abfrage eingeschränkt",
 				"retryCta": "Erneut versuchen"
+			},
+			"codecFilter": {
+				"all": "Alle",
+				"label": "Einen Codec anzeigen"
 			},
 			"convert": {
 				"bitrate": "Bitrate",
@@ -1021,16 +1319,29 @@
 			"resolutionUnknown": "Unbekannte Auflösung",
 			"savesAs": {
 				"label": "Speichern als",
-				"reset": "WebM kann {{codec}} nicht enthalten, deshalb ist der Dateityp wieder Auto.",
-				"value": "Wird als .{{ext}} gespeichert"
+				"reset": "WebM kann {{codec}} nicht enthalten, deshalb ist der Dateityp wieder Auto."
 			},
 			"sizeUnknown": "Größe unbekannt",
-			"skipToConfirm": "Zur Bestätigung überspringen",
-			"skipToConfirmTooltip": "Verwendet deine gespeicherten Einstellungen für alle verbleibenden Schritte. Um eine Einstellung zu ändern, fahre stattdessen Schritt für Schritt fort – deine Wahl wird für das nächste Mal gespeichert.",
 			"sniffing": "Suche die besten Formate für dich…",
+			"table": {
+				"bitrate": "Bitrate",
+				"choose": "Stream wählen",
+				"codec": "Codec",
+				"details": "Details",
+				"fps": "FPS",
+				"notes": "Hinweise",
+				"quality": "Qualität",
+				"range": "Bereich",
+				"resolution": "Auflösung",
+				"size": "Größe"
+			},
 			"total": "Gesamt",
 			"video": "Video",
 			"withAudio": "mit Audio"
+		},
+		"header": {
+			"backToExplore": "Entdecken",
+			"backToUrlDeck": "URL-Deck"
 		},
 		"listPrompt": {
 			"backgroundHint": "Mit {{profileName}}. Hat sie mehr als {{count}} Videos, fragt Downloads nach, wie viele.",
@@ -1066,6 +1377,10 @@
 			"videoLabel": "Nur dieses Video",
 			"videoPickHint": "Richte nur das Video ein, das du geöffnet hast. Die Liste wird nicht geladen.",
 			"withProfile": "Mit {{profileName}}"
+		},
+		"options": {
+			"outputTitle": "Ausgabe- & Metadatenoptionen",
+			"sponsorBlockTitle": "SponsorBlock-Filterung"
 		},
 		"output": {
 			"embedChapters": {
@@ -1149,10 +1464,8 @@
 			"durationUnknown": "live",
 			"heading": "Playlist-Elemente",
 			"headingGeneric": "Videos zum Herunterladen",
-			"itemCountAudio_one": "{{count}} Titel",
-			"itemCountAudio_other": "{{count}} Titel",
-			"itemCountBulk_one": "{{count}} URL",
-			"itemCountBulk_other": "{{count}} URLs",
+			"inlineBatchDefault": "Stapel-Standard",
+			"inlineProfilesToggle": "Profile direkt pro Element",
 			"itemCount_one": "{{count}} video",
 			"itemCount_other": "{{count}} videos",
 			"loadingItems": "Playlist wird geladen…",
@@ -1172,6 +1485,7 @@
 			"probeLimitAlertTitle": "Playlist-Scan ist begrenzt",
 			"probeLimitAlertTitleGeneric": "Scan ist begrenzt",
 			"rangeApply": "Bereich übernehmen",
+			"rangeApplyShort": "Übernehmen",
 			"rangeFrom": "Von",
 			"rangeTo": "Bis",
 			"removeFromListCount_one": "{{count}} aus der Liste entfernen",
@@ -1179,11 +1493,16 @@
 			"removedCount_one": "{{count}} entfernt",
 			"removedCount_other": "{{count}} entfernt",
 			"restore": "Wiederherstellen",
+			"rowSelectionTip": "Tipp: Klicke auf eine Zeile, um die Auswahl umzuschalten",
+			"searchClear": "Suche leeren",
+			"searchEmptyDesc": "Probiere ein anderes Stichwort oder leere den Filter, um alle geladenen Elemente anzuzeigen.",
+			"searchEmptyTitle": "Keine passenden Elemente",
+			"searchPlaceholder": "Playlist-Einträge nach Titel, Künstler oder URL filtern…",
 			"selectAll": "Alle auswählen",
 			"selectNone": "Keine auswählen",
-			"selectedCount_one": "{{count}} ausgewählt",
-			"selectedCount_other": "{{count}} ausgewählt",
+			"selectedTotalTag": "{{selected}} von {{total}} ausgewählt",
 			"sortApi": "Playlist-Reihenfolge",
+			"sortDurationAsc": "Kürzeste zuerst",
 			"sortFetchingDates": "Upload-Daten werden geladen…",
 			"sortLabel": "Sortieren",
 			"sortUploadAsc": "Älteste zuerst",
@@ -1202,6 +1521,7 @@
 			"heading": "Qualität für den Stapel wählen",
 			"itemCount_one": "{{count}} Element",
 			"itemCount_other": "{{count}} Elemente",
+			"selectedCount": "{{count}} ausgewählt",
 			"subhead": "Jedes Video löst die gewählte Stufe unabhängig auf — heterogene Playlists funktionieren ohne Überraschungen."
 		},
 		"playlistProfiles": {
@@ -1223,7 +1543,6 @@
 			"action": {
 				"changeGlobalShort": "Global ändern",
 				"chooseFolder": "Zielordner wählen",
-				"chooseIcon": "Profilsymbol wählen",
 				"removeLanguage": "{{code}} entfernen",
 				"reset": "Profil zurücksetzen",
 				"resetDisabledHint": "Dieses Profil verwendet bereits die integrierten Einstellungen",
@@ -1263,6 +1582,7 @@
 			},
 			"dialogDescription": "Eine wiederverwendbare Konfiguration für Schnell-Download, Massen-URLs und Playlists.",
 			"dialogTitle": "Download-Profil",
+			"dialogTitleNamed": "Profil bearbeiten — {{profileName}}",
 			"error": {
 				"changeGlobalDestination": "Globales Ziel konnte nicht geändert werden.",
 				"folderPicker": "Die Ordnerauswahl konnte nicht geöffnet werden. Gib den Pfad manuell ein.",
@@ -1275,10 +1595,11 @@
 				"goal": "Optimieren für",
 				"icon": "Profilsymbol",
 				"languages": "Sprachen",
-				"name": "Profilname",
 				"nameAndIcon": "Profilname und -symbol",
 				"nativeAudio": "Natives Audio",
 				"overridePath": "Pfad der Profil-Überschreibung",
+				"pinToUrl": "An URL-Schnellprofile anheften",
+				"pinToUrlHint": "In der 1-Klick-Leiste auf dem URL-Bildschirm anzeigen (max. {{count}})",
 				"quality": "Qualität",
 				"resolution": "Auflösung",
 				"source": "Quelle",
@@ -1298,6 +1619,7 @@
 					"tag": "MP4 · H.264"
 				}
 			},
+			"howProfilePicks": "So wählt dieses Profil aus",
 			"icon": {
 				"archive": "Archiv",
 				"audio": "Audio",
@@ -1310,6 +1632,7 @@
 				"podcast": "Podcast",
 				"video": "Video"
 			},
+			"iconSelected": "Symbol: {{label}}",
 			"mediaMode": {
 				"audioOnly": {
 					"description": "Musik oder Podcasts"
@@ -1335,13 +1658,13 @@
 				"subtitlesOnly": "Dieses Profil stellt nur Untertiteldateien in die Warteschlange. Video, Audio, SponsorBlock und Medienkonvertierung werden übersprungen."
 			},
 			"panel": {
-				"advanced": {
-					"description": "Profile übernehmen das globale Ziel, sofern du keine Profil-Überschreibung festlegst.",
-					"title": "Erweiterte Optionen"
-				},
 				"downloadType": {
 					"description": "Wähle die primäre Art, wie du herunterladen möchtest.",
 					"title": "Download-Typ"
+				},
+				"extras": {
+					"description": "Die zusätzlichen Dateien, die dieses Profil schreibt, und die Teile, die es überspringt.",
+					"title": "Extras"
 				},
 				"identity": {
 					"description": "Name und Symbol, die in Schnell-Download, Massen-URLs und Profillisten angezeigt werden.",
@@ -1351,6 +1674,10 @@
 					"enabledCount_one": "{{count}} aktiviert",
 					"enabledCount_other": "{{count}} aktiviert",
 					"title": "Ausgabeoptionen"
+				},
+				"saving": {
+					"description": "Wo dieses Profil speichert und welchen Namen jede Datei erhält.",
+					"title": "Speicherort"
 				},
 				"sponsorBlock": {
 					"title": "SponsorBlock"
@@ -1375,6 +1702,17 @@
 				"manualAndAuto": "Manuell und automatisch",
 				"manualFirst": "Zuerst manuell, dann automatisch",
 				"manualOnly": "Nur manuell"
+			},
+			"tabBadge": {
+				"audio": "Audio",
+				"best": "Beste",
+				"subtitles": "UT"
+			},
+			"tabs": {
+				"basics": "Basis & Medien",
+				"extras": "Extras & SB",
+				"save": "Speicherort",
+				"subtitles": "Untertitel"
 			}
 		},
 		"profileSwitchRow": {
@@ -1388,10 +1726,6 @@
 				"saveTo": "Ordner",
 				"sponsorBlock": "SponsorBlock",
 				"subtitles": "Untertitel"
-			},
-			"callout": {
-				"body": "Untertitel, SponsorBlock, Extras wie das Thumbnail, Ordner und Dateiname waren früher eigene Schritte. Klicke auf eine Zeile, um sie zu ändern.",
-				"title": "Alle anderen Einstellungen sind jetzt auf dieser Seite"
 			},
 			"changeFormat": "Format ändern",
 			"changed": "Geändert gegenüber {{profile}}: {{areas}}. Gilt nur für diesen Download.",
@@ -1409,7 +1743,6 @@
 				"sponsorBlock": "SponsorBlock",
 				"subtitles": "Untertitel"
 			},
-			"rowsHeading": "Alles andere",
 			"save": {
 				"action": "Profil speichern",
 				"description": "Speichert diese Einstellungen als Profil, das Sie nächstes Mal wählen können. Ihr Profil „Schnelldownload“ bleibt unverändert.",
@@ -1462,17 +1795,21 @@
 		"steps": {
 			"confirm": "Bestätigen",
 			"folder": "Speichern",
+			"formatAndQuality": "Format & Qualität",
 			"formats": "Format",
+			"options": "SponsorBlock & Ausgabe",
 			"output": "Ausgabe",
 			"playlistItems": "Wiedergabeliste",
 			"playlistItemsGeneric": "Videos",
 			"playlistPresets": "Qualität",
 			"playlistProfiles": "Profile",
 			"review": "Prüfen",
+			"saveAndQueue": "Speichern & Warteschlange",
 			"sponsorblock": "SponsorBlock",
 			"subtitles": "Untertitel",
 			"url": "URL"
 		},
+		"stepsNav": "Download-Schritte",
 		"subtitles": {
 			"autoAssNote": "Auto-Untertitel werden als SRT statt ASS gespeichert — sie werden immer von YouTubes rollenden Cue-Duplikaten bereinigt, was unser ASS-Konverter noch nicht abbilden kann.",
 			"autoBadge": "Auto",
@@ -1496,9 +1833,21 @@
 			"sectionAuto": "Automatisch generiert",
 			"sectionManual": "Manuell"
 		},
+		"summary": {
+			"estimated": "Geschätzt",
+			"extras": "Extras",
+			"format": "Format",
+			"label": "Was dieser Download tut",
+			"notSet": "Nicht festgelegt",
+			"savingTo": "Speichern in",
+			"sponsorBlock": "SponsorBlock",
+			"subtitles": "Untertitel",
+			"unknownSize": "Unbekannt",
+			"untitled": "Noch nicht geprüft"
+		},
 		"tabsNavAria": "Download-Profil-Navigation",
+		"title": "Interaktiver Download",
 		"url": {
-			"advanced": "Erweitert",
 			"autoRemoveCompleted": {
 				"description": "Nimmt einen Download wenige Sekunden nach dem Abschluss aus der Downloads-Liste. Die Dateien bleiben in deinem Ordner; fehlgeschlagene und abgebrochene Downloads bleiben in der Liste.",
 				"label": "Fertige Downloads automatisch entfernen"
@@ -1508,8 +1857,6 @@
 				"label": "Fehlgeschlagene Downloads wiederholen",
 				"unit": "mal"
 			},
-			"bulkButton": "Bulk-URLs",
-			"bulkTooltip": "Mehrere URLs hinzufügen und in die Warteschlange stellen.",
 			"clearAria": "URL löschen",
 			"clipboard": {
 				"autofilledLink": "Link aus der Zwischenablage hinzugefügt",
@@ -1519,10 +1866,8 @@
 				},
 				"noLink": "Kein Link in der Zwischenablage",
 				"readFailed": "Die Zwischenablage konnte nicht gelesen werden — füge den Link stattdessen ins Feld ein",
-				"replacedLink": "Durch kopierten Link ersetzt",
 				"toggle": "Zwischenablage beobachten",
-				"toggleDescription": "Füllt das URL-Feld automatisch aus, wenn ein YouTube-Link kopiert wird.",
-				"undo": "Rückgängig"
+				"toggleDescription": "Füllt das URL-Feld automatisch aus, wenn ein YouTube-Link kopiert wird."
 			},
 			"closeToTray": {
 				"toggle": "Beim Schließen in die Taskleiste minimieren",
@@ -1547,7 +1892,6 @@
 				"clear": "Entfernen",
 				"enabledButNoBrowser": "Wähle einen Browser, um Cookies zu nutzen",
 				"enabledButNoFile": "Wähle eine Datei aus, um Cookies zu nutzen",
-				"exploreDescription": "Verwendet deine Entdecken-Anmeldung nur, wenn ein Download sie braucht.",
 				"exploreDisabled": "Der Entdecken-Tab ist aus, daher verwenden Downloads deine Entdecken-Anmeldung nicht. Schalte ihn unten unter Entdecken ein.",
 				"extensionChrome": "cookies.txt LOKAL holen (Chrome)",
 				"extensionFirefox": "cookies.txt (Firefox)",
@@ -1555,14 +1899,66 @@
 				"helpLink": "Wie exportiere ich Cookies?",
 				"openExplore": "Entdecken öffnen",
 				"placeholder": "Keine Datei ausgewählt",
+				"profileHelp": "Wähle bei einem nicht aufgeführten Browser wie Floorp, Helium oder Falkon die Basis, auf der er aufbaut (Firefox oder Chromium), und wähle dann seinen Profilordner aus. Wenn der Ordner nicht sichtbar ist, gib seinen Pfad direkt im Ordnerdialog ein.",
+				"profileHiddenLinux": "Profilordner sind ausgeblendet: Drücke Strg+H im Ordnerdialog, um sie anzuzeigen.",
+				"profileLabel": "Profilordner (optional)",
+				"profilePlaceholder": "Das Standardprofil des Browsers",
 				"recommended": "Empfohlen",
 				"risk": "Risiko: Eine cookies.txt enthält alle angemeldeten Sitzungen dieses Browsers — halte sie geheim.",
+				"signInStoppedWorking": "{{site}} funktioniert mit deiner Anmeldung nicht mehr",
+				"signInStoppedWorkingDetail": "Downloads von {{site}} laufen jetzt abgemeldet. Melde dich in <explore>Entdecken</explore> erneut bei {{site}} an, und Creelbox verwendet diese Anmeldung.",
 				"sourceBrowser": "Browser",
 				"sourceExplore": "Entdecken-Anmeldung",
 				"sourceFile": "Datei",
 				"sourceLabel": "Cookies-Quelle",
 				"sourceOff": "Aus",
-				"toggleDescription": "Hilft bei Videos, die dein eigenes Konto ansehen darf, etwa deinen privaten Videos."
+				"toggleDescription": "Hilft bei Videos, die dein eigenes Konto ansehen darf, etwa deinen privaten Videos.",
+				"useSignInAgain": "Meine Anmeldung wieder nutzen"
+			},
+			"deck": {
+				"allProfiles": "Alle {{count}} Profile & eigene",
+				"autoDownloadHint": "Ein kopierter Link startet sofort mit {{profileName}}",
+				"autoDownloadTitle": "Kopierte Links automatisch herunterladen",
+				"batchPlaceholder": "Mehrere URLs einfügen (eine pro Zeile) — Creelbox entfernt Duplikate automatisch…",
+				"batchPull_one": "{{count}} URL laden",
+				"batchPull_other": "{{count}} URLs laden",
+				"batchReady_one": "{{count}} URL bereit",
+				"batchReady_other": "{{count}} URLs bereit",
+				"batchRemove": "{{url}} entfernen",
+				"batchScope": "Wendet das aktive Profil auf jedes Element an",
+				"clipboardDismiss": "Verwerfen",
+				"clipboardTitle": "Link in der Zwischenablage",
+				"clipboardUse": "Link verwenden",
+				"dedupe_one": "{{count}} Duplikat entfernt",
+				"dedupe_other": "{{count}} Duplikate entfernt",
+				"headingAccent": "sauber laden.",
+				"headingLead": "Link einfügen,",
+				"modeBatch": "Stapel-Einfügen",
+				"modeLabel": "Ein Link oder eine Liste",
+				"modeSmart": "Smarte URL",
+				"output": "Ausgabe",
+				"peekEntries_one": "{{count}} Element",
+				"peekEntries_other": "{{count}} Elemente",
+				"peekFailed": "Dieser Link konnte nicht gelesen werden. Die Schaltflächen unten funktionieren trotzdem.",
+				"peekLooking": "Link wird gelesen…",
+				"peekPickTracks": "Titel wählen",
+				"peekSizeApprox": "~{{size}} gesch.",
+				"peekWillPull": "Lädt: {{what}}",
+				"pinnedDockCount": "{{used}} / {{total}} angeheftet",
+				"pinnedDockMeta": "Karten hierher ziehen zum Sortieren • Unten bei jedem Profil auf die Stecknadel klicken",
+				"pinnedDockTitle": "URL-Schnellprofile — 1-Klick-Wechsel",
+				"placeholder": "Beliebige URL einfügen — oder mehrere Links (einer pro Zeile)…",
+				"pullsClear": "Fertige entfernen",
+				"pullsMore_one": "{{count}} weiterer in Downloads",
+				"pullsMore_other": "{{count}} weitere in Downloads",
+				"pullsOpen": "Downloads öffnen",
+				"pullsTitle": "Aktive & letzte Downloads",
+				"quickProfiles": "Schnellprofile — 1-Klick-Wechsel",
+				"ready": "YouTube & über 2.000 Seiten bereit",
+				"smartDisabledHint": "Der Stapelmodus bleibt aktiv, solange mehrere Links im Feld stehen.",
+				"subtitle": "Füge ein einzelnes Video, eine Playlist oder mehrere URLs ein — Creelbox passt sich automatisch an.",
+				"switchProfile": "Profil wechseln",
+				"title": "URL-Stream-Deck"
 			},
 			"downloadConnections": {
 				"description": "Beschleunigt große Downloads, indem mehrere Teile eines Videos gleichzeitig geladen werden. Höhere Werte erhöhen die Wahrscheinlichkeit, dass eine Seite dich drosselt.",
@@ -1607,8 +2003,6 @@
 				"globalLabel": "Globales Kürzel",
 				"recording": "Tasten drücken…",
 				"reset": "Auf Standard zurücksetzen",
-				"sectionDescription": "Lädt jeden kopierten Link aus jeder App herunter, ohne Creelbox zu öffnen.",
-				"sectionTitle": "Globales Tastenkürzel",
 				"test": "Testen",
 				"toggle": "Globales Tastenkürzel aktivieren",
 				"toggleDescriptionDetail": "Kopiere in einer beliebigen App einen Videolink und drücke das Kürzel: Creelbox reiht ihn mit deinem aktiven Profil ein, ohne das Fenster zu wechseln. Bei einem Link zu einem Video in einer Playlist wird das Video heruntergeladen."
@@ -1624,9 +2018,7 @@
 				"label": "Download-Geschwindigkeitslimit",
 				"off": "Aus"
 			},
-			"mascotBusy": "Lade im Hintergrund… ich kann mehrere Dinge gleichzeitig 😎",
 			"mascotCollection": "Schnelldownload reiht die geladenen Elemente mit {{profileName}} in die Warteschlange ein. Mit „Interaktiver Download“ kannst du die Elemente zuerst ansehen oder auswählen.",
-			"mascotIdle": "Wirf einen Link rein und lass Creelbox ihn holen ✨",
 			"mascotSingle": "Schnelldownload startet einen Download mit {{profileName}}. Für einmalige Änderungen nutze „Interaktiver Download“.",
 			"mascotVideoInList": "Dieser Link nennt ein Video und die Liste, in der es steht: Lade nur das Video herunter oder die Liste.",
 			"nativeAudioPreference": {
@@ -1664,11 +2056,9 @@
 				}
 			},
 			"openedLink": {
-				"added": "Link in Creelbox geöffnet",
-				"replaced": "Durch den in Creelbox geöffneten Link ersetzt"
+				"added": "Link in Creelbox geöffnet"
 			},
 			"pasteLink": "Link einfügen",
-			"placeholder": "https://www.youtube.com/watch?v=...",
 			"playlistProbeLimit": {
 				"current": "Aktuelles Limit: {{count}} Einträge",
 				"custom": "Benutzerdefiniert…",
@@ -1705,11 +2095,16 @@
 				"to": "bis"
 			},
 			"profile": {
+				"active": "Aktiv",
 				"activeLabel": "Aktives Profil",
+				"activeUnpinned": "Aktiv: {{profileName}} (nicht angeheftet)",
 				"badgeBuiltIn": "Integriert",
 				"badgeCustom": "Benutzerdefiniert",
 				"badgeDisabled": "Ausgeblendet",
+				"badgeGlobal": "Global",
 				"badgeModified": "Geändert",
+				"badgeOff": "Aus",
+				"badgeOn": "An",
 				"builtinName": {
 					"audio-only": "Nur Audio",
 					"balanced": "Ausgewogen 720p",
@@ -1725,7 +2120,16 @@
 					"small-file": "Kleine Datei 480p",
 					"subtitles-only": "Nur Untertitel"
 				},
+				"capabilityOverride": "Überschreibung",
+				"capabilitySponsorBlock": "SB",
+				"capabilitySubtitles": "+UT",
 				"changeGlobalDestination": "Globales Ziel ändern",
+				"chooseFolder": "Anderen Ordner wählen…",
+				"custom": "Benutzerdefiniert",
+				"density": {
+					"grid": "Rasteransicht",
+					"list": "Kompakte Liste"
+				},
 				"destinationDetail": {
 					"global": "Verwendet globales Ziel",
 					"globalSubfolder": "Verwendet globales Ziel + Profil-Unterordner",
@@ -1736,12 +2140,26 @@
 				"destinationFallback": "Ziel",
 				"edit": "Bearbeiten",
 				"editActive": "Aktives Profil bearbeiten",
-				"enableHint": "Ausgeblendete Profile bleiben hier, verschwinden aber aus jeder Profilauswahl.",
+				"emptySlotHint": "Unten anheften",
+				"emptySlotTitle": "Platz #{{index}}",
 				"enableToggleAria": "Profil in Auswahl anzeigen: {{profileName}}",
+				"filter": {
+					"all": "Alle",
+					"audio": "Audio & UT",
+					"custom": "Eigene",
+					"hidden": "Ausgeblendet",
+					"pinned": "An URL geheftet",
+					"video": "Video"
+				},
+				"hidden": "Ausgeblendet",
+				"hiddenToggle": "Ausgeblendet",
 				"lastEnabledHint": "Mindestens ein Profil verfügbar halten.",
+				"libraryEmpty": "Kein Profil passt dazu.",
+				"libraryEmptyClear": "Suche und Filter zurücksetzen",
 				"manageProfiles": "Profile verwalten",
 				"menuDescription": "Ändere das aktive Profil für Quick Download, Bulk-URLs und Playlists.",
 				"menuTitle": "Profil wechseln",
+				"modified": "Geändert",
 				"movableProfile": "verschiebbares Profil",
 				"moveCancelled": "Verschieben abgebrochen. Profil „{{profileName}}“ bleibt an Position {{position}} von {{count}}.",
 				"moveDropped": "Profil „{{profileName}}“ an Position {{position}} von {{count}} abgelegt.",
@@ -1751,14 +2169,25 @@
 				"movePickedUp": "Profil „{{profileName}}“ aufgenommen. Es steht an Position {{position}} von {{count}}.",
 				"newProfile": "Neues Profil",
 				"outputMissing": "Dieses Profil speichert in einem Ordner, der nicht festgelegt ist. Wähle im Profil einen Ordner oder setze es auf den Standard zurück.",
-				"panelDescription": "Erstelle, wähle, bearbeite oder entferne wiederverwendbare Download-Einstellungen.",
 				"panelTitle": "Download-Profile",
+				"pinAria": "{{profileName}} an den URL-Bildschirm anheften",
+				"pinnedFull": "Der URL-Bildschirm zeigt {{count}} gleichzeitig. Wenn du mehr anheftest, warten sie auf einen freien Platz.",
+				"previewOnUrl": "Vorschau auf dem URL-Bildschirm",
 				"remove": "Entfernen",
-				"reorderHint": "Profil ziehen, um es zu verschieben. Jede Profilauswahl folgt dieser Reihenfolge.",
 				"reset": "Zurücksetzen",
+				"resetOrder": "Reihenfolge zurücksetzen",
 				"savesTo": "Speichert in",
+				"searchLabel": "Profile durchsuchen",
+				"searchPlaceholder": "Profile, 4K, H.264 suchen…",
+				"selected": "Ausgewählt",
 				"switchAria": "Download-Profil wechseln: {{profileName}}",
-				"switchTitle": "Download-Profil wechseln"
+				"switchTitle": "Download-Profil wechseln",
+				"unpinAria": "{{profileName}} vom URL-Bildschirm lösen",
+				"urlSlot": "URL #{{index}}",
+				"use": "Verwenden",
+				"useGlobalFolder": "Globalen Ordner verwenden",
+				"visible": "Sichtbar",
+				"visibleBadge": "{{visible}} sichtbar • {{pinned}} an URL geheftet"
 			},
 			"proxy": {
 				"clear": "Löschen",
@@ -1776,26 +2205,6 @@
 			"reports": {
 				"toggle": "Anonyme Lebenszeichen- und Einrichtungsberichte senden",
 				"toggleDescription": "Kein Tracking. Einmal am Tag sendet ein anonymes Lebenszeichen App-Version, Installationskanal, Betriebssystem, Sprache, Land und ungefähr, wie lange Creelbox schon installiert ist, damit wir aktive und neue Nutzer zählen können. Wenn Creelbox seine Download-Engine oder Medientools einrichtet oder aktualisiert, meldet es außerdem, ob das geklappt hat und wie lange es ungefähr gedauert hat. Keine IDs, URLs, Videotitel oder Dateinamen."
-			},
-			"settings": {
-				"behaviorDescription": "Globales Verhalten, das auch profilgesteuerte Downloads betrifft.",
-				"behaviorHeading": "Downloadverhalten",
-				"inputHeading": "Eingabe"
-			},
-			"style": {
-				"aurora": {
-					"description": "Glaspaneele über einem bewegten Himmel. Braucht Grafikbeschleunigung.",
-					"label": "Aurora"
-				},
-				"minimal": {
-					"description": "Ruhige, einfarbige Flächen. Läuft auf jedem Computer flüssig.",
-					"label": "Minimal"
-				},
-				"modeDescription": "Beide Stile gibt es in Hell und Dunkel.",
-				"modeLabel": "Stil",
-				"panelDescription": "So sieht Creelbox aus. Wechsle in der Fußzeile zwischen Hell und Dunkel.",
-				"panelTitle": "Aussehen",
-				"unavailableNotice": "{{style}} braucht Grafikbeschleunigung, die gerade nicht verfügbar ist. Deshalb zeigt Creelbox {{fallback}}."
 			},
 			"tabs": {
 				"profiles": "Profile",

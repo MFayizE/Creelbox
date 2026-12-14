@@ -11,21 +11,37 @@ msgctxt "about.button"
 msgid "About"
 msgstr "Σχετικά"
 
+msgctxt "about.forkNotice"
+msgid "Built on a GPLv3 project by Antonio Orionus. Independent of it, and not endorsed by its author."
+msgstr "Βασισμένο σε ένα έργο GPLv3 του Antonio Orionus. Ανεξάρτητο από αυτό και δεν υποστηρίζεται από τον δημιουργό του."
+
 msgctxt "about.githubLink"
 msgid "GitHub"
 msgstr "GitHub"
 
+msgctxt "about.headlineSubtitle"
+msgid "Downloader with a browser built in"
+msgstr "Πρόγραμμα λήψης με ενσωματωμένο πρόγραμμα περιήγησης"
+
 msgctxt "about.licenseLine"
-msgid "GPLv3 · by Antonio Orionus"
-msgstr "GPLv3 · από Antonio Orionus"
+msgid "GPLv3 · by Mohamed Fayis Elayodath"
+msgstr "GPLv3 · από Mohamed Fayis Elayodath"
+
+msgctxt "about.meta"
+msgid "Version {{version}} • Free & Open Source • Windows, macOS & Linux"
+msgstr "Έκδοση {{version}} • Ελεύθερο & Ανοιχτού Κώδικα • Windows, macOS & Linux"
 
 msgctxt "about.openTitle"
 msgid "About Creelbox"
 msgstr "Σχετικά με το Creelbox"
 
+msgctxt "about.reportIssue"
+msgid "Report an issue"
+msgstr "Αναφορά προβλήματος"
+
 msgctxt "about.tagline"
-msgid "Fast, friendly downloader for YouTube and 2000+ other sites."
-msgstr "Γρήγορο και φιλικό πρόγραμμα λήψης για το YouTube και 2000+ άλλους ιστότοπους."
+msgid "Paste a link, or browse to it. YouTube and 2000+ other sites."
+msgstr "Επικολλήστε έναν σύνδεσμο ή περιηγηθείτε σε αυτόν. YouTube και 2000+ άλλοι ιστότοποι."
 
 msgctxt "about.thirdPartyNotices"
 msgid "View third-party notices"
@@ -70,14 +86,6 @@ msgstr "Αρχεία καταγραφής"
 msgctxt "app.saveDiagnostics"
 msgid "Save diagnostics file"
 msgstr "Αποθήκευση αρχείου διαγνωστικών"
-
-msgctxt "app.saveDiagnosticsDescription"
-msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
-msgstr "Συγκεντρώνει τα αρχεία καταγραφής και τις λεπτομέρειες της εφαρμογής σε ένα αρχείο στον φάκελο Λήψεις, έτοιμο για επισύναψη σε ένα issue στο GitHub. Το όνομα του φακέλου χρήστη αφαιρείται· οι σύνδεσμοι και οι τίτλοι των βίντεο παραμένουν."
-
-msgctxt "app.styleHint"
-msgid "New: choose Aurora or Minimal here"
-msgstr "Νέο: επιλέξτε Aurora ή Μινιμαλιστικό εδώ"
 
 msgctxt "app.theme"
 msgid "Theme"
@@ -177,38 +185,6 @@ msgctxt "dialogs.rendererCrashed.reload"
 msgid "Reload"
 msgstr "Ανανέωση"
 
-msgctxt "donate.copied"
-msgid "Copied!"
-msgstr "Αντιγράφηκε!"
-
-msgctxt "donate.copyAddress"
-msgid "Copy address"
-msgstr "Αντιγραφή διεύθυνσης"
-
-msgctxt "donate.description"
-msgid "Creelbox is free and open-source, with no ads or paid tier. Donations are optional and buy no influence over the roadmap."
-msgstr "Το Creelbox είναι δωρεάν και ανοιχτού κώδικα, χωρίς διαφημίσεις ή επί πληρωμή πακέτο. Οι δωρεές είναι προαιρετικές και δεν δίνουν επιρροή στον οδικό χάρτη."
-
-msgctxt "donate.footerLabel"
-msgid "Donate"
-msgstr "Δωρεά"
-
-msgctxt "donate.footerTooltip"
-msgid "Support Creelbox"
-msgstr "Υποστηρίξτε το Creelbox"
-
-msgctxt "donate.qrAlt"
-msgid "{{coin}} donation address QR code"
-msgstr "Κωδικός QR της διεύθυνσης δωρεάς {{coin}}"
-
-msgctxt "donate.title"
-msgid "Support Creelbox"
-msgstr "Υποστηρίξτε το Creelbox"
-
-msgctxt "donate.warning"
-msgid "Crypto payments are irreversible. Send only on the network shown, and compare the whole address."
-msgstr "Οι πληρωμές κρυπτονομισμάτων είναι μη αναστρέψιμες. Στείλτε μόνο μέσω του δικτύου που εμφανίζεται και συγκρίνετε ολόκληρη τη διεύθυνση."
-
 msgctxt "errors.noSubtitlesIn"
 msgid "This video has no subtitles in {{languages}}."
 msgstr "Αυτό το βίντεο δεν έχει υπότιτλους στα {{languages}}."
@@ -244,6 +220,10 @@ msgstr "Ο ιστότοπος μπλοκάρει αιτήματα από αυτ�
 msgctxt "errors.ytdlp.loginRequired"
 msgid "This video needs a signed-in account."
 msgstr "Αυτό το βίντεο απαιτεί λογαριασμό με σύνδεση."
+
+msgctxt "errors.ytdlp.mediaUrlRefused"
+msgid "The site refused the media link after reading the page, which usually means the link expired or the extractor is out of date. Retry to fetch a fresh one; if it keeps failing, update yt-dlp in Settings."
+msgstr "Ο ιστότοπος απέρριψε τον σύνδεσμο πολυμέσων μετά την ανάγνωση της σελίδας, κάτι που συνήθως σημαίνει ότι ο σύνδεσμος έληξε ή ο εξάγωγας είναι παλιός. Δοκιμάστε ξανά για να λάβετε έναν νέο· αν συνεχίσει να αποτυγχάνει, ενημερώστε τη Μηχανή λήψης στις Ρυθμίσεις."
 
 msgctxt "errors.ytdlp.missingDependency"
 msgid "Creelbox could not find FFmpeg or FFprobe. Run setup again or set an FFmpeg location, then retry the download."
@@ -313,6 +293,50 @@ msgctxt "explore.error.retry"
 msgid "Retry"
 msgstr "Επανάληψη"
 
+msgctxt "explore.home.body"
+msgid "Browse ad-free inside Creelbox. Right-click any video, playlist or Short to pull it with your active profile."
+msgstr "Περιηγηθείτε χωρίς διαφημίσεις μέσα στο Creelbox. Κάντε δεξί κλικ σε οποιοδήποτε βίντεο, λίστα αναπαραγωγής ή Short για να το κατεβάσετε με το ενεργό προφίλ σας."
+
+msgctxt "explore.home.dial.archive"
+msgid "Films, concerts and talks"
+msgstr "Ταινίες, συναυλίες και ομιλίες"
+
+msgctxt "explore.home.dial.bandcamp"
+msgid "Full albums and FLAC"
+msgstr "Ολόκληρα άλμπουμ και FLAC"
+
+msgctxt "explore.home.dial.dailymotion"
+msgid "HD broadcast streams"
+msgstr "Ροές εκπομπών HD"
+
+msgctxt "explore.home.dial.reddit"
+msgid "Video with its audio merged"
+msgstr "Βίντεο με συγχωνευμένο ήχο"
+
+msgctxt "explore.home.dial.soundcloud"
+msgid "Sets, mixes and lossless"
+msgstr "Σετ, μίξεις και lossless"
+
+msgctxt "explore.home.dial.twitch"
+msgid "Past broadcasts and clips"
+msgstr "Παλαιότερες εκπομπές και κλιπ"
+
+msgctxt "explore.home.dial.vimeo"
+msgid "4K ProRes and cinema"
+msgstr "4K ProRes και κινηματογράφος"
+
+msgctxt "explore.home.dial.youtube"
+msgid "Videos, Shorts and mixes"
+msgstr "Βίντεο, Shorts και μίξεις"
+
+msgctxt "explore.home.titleAccent"
+msgid "2,000+ supported sites"
+msgstr "2.000+ υποστηριζόμενοι ιστότοποι"
+
+msgctxt "explore.home.titleLead"
+msgid "Explore"
+msgstr "Εξερεύνηση"
+
 msgctxt "explore.linkCallout.body"
 msgid "Right-click any video, playlist or channel link on the page to download it with your active profile, pick another profile, or open the step-by-step flow."
 msgstr "Κάνε δεξί κλικ σε οποιονδήποτε σύνδεσμο βίντεο, λίστας αναπαραγωγής ή καναλιού στη σελίδα για να τον κατεβάσεις με το ενεργό προφίλ σου, να διαλέξεις άλλο προφίλ ή να ανοίξεις τη Διαδραστική λήψη."
@@ -344,6 +368,10 @@ msgstr "Λήψη των ανεβασμένων βίντεο στο παρασκ�
 msgctxt "explore.linkMenu.background.watchLater"
 msgid "Download Watch later in the background"
 msgstr "Λήψη της «Παρακολούθηση αργότερα» στο παρασκήνιο"
+
+msgctxt "explore.linkMenu.chooseFromList"
+msgid "Choose what to download…"
+msgstr "Επιλέξτε τι να κατεβάσετε…"
 
 msgctxt "explore.linkMenu.copyLink"
 msgid "Copy link"
@@ -437,10 +465,6 @@ msgctxt "explore.nudge.useExplore"
 msgid "Use Explore sign-in"
 msgstr "Χρήση σύνδεσης Εξερεύνησης"
 
-msgctxt "explore.settings.description"
-msgid "Browse YouTube or any other site inside Creelbox, and sign in for videos that need an account."
-msgstr "Περιηγήσου στο YouTube ή σε οποιονδήποτε άλλο ιστότοπο μέσα στο Creelbox και συνδέσου για βίντεο που απαιτούν λογαριασμό."
-
 msgctxt "explore.settings.idleUnload"
 msgid "Free memory while away"
 msgstr "Αποδέσμευση μνήμης στο παρασκήνιο"
@@ -485,13 +509,87 @@ msgctxt "explore.settings.signOutDescription"
 msgid "Clears your sign-ins and browsing data in Explore, on every site."
 msgstr "Διαγράφει τις συνδέσεις σου και τα δεδομένα περιήγησης στην Εξερεύνηση, σε κάθε ιστότοπο."
 
-msgctxt "explore.settings.title"
-msgid "Explore"
-msgstr "Εξερεύνηση"
+msgctxt "explore.sniffer.activeProfile"
+msgid "Active profile"
+msgstr "Ενεργό προφίλ"
+
+#. Plural form "one" for el: used for counts like 1.
+msgctxt "explore.sniffer.detected_one"
+msgid "{{count}} detected"
+msgstr "{{count}} εντοπίστηκε"
+
+#. Plural form "other" for el: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.sniffer.detected_other"
+msgid "{{count}} detected"
+msgstr "{{count}} εντοπίστηκαν"
+
+msgctxt "explore.sniffer.empty"
+msgid "Nothing playable found on this page."
+msgstr "Δεν βρέθηκε τίποτα αναπαραγώγιμο σε αυτή τη σελίδα."
+
+msgctxt "explore.sniffer.failed"
+msgid "Could not read this page."
+msgstr "Δεν ήταν δυνατή η ανάγνωση αυτής της σελίδας."
+
+#. Plural form "one" for el: used for counts like 1.
+msgctxt "explore.sniffer.found_one"
+msgid "{{count}} playable stream on this page"
+msgstr "{{count}} αναπαραγώγιμη ροή σε αυτή τη σελίδα"
+
+#. Plural form "other" for el: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.sniffer.found_other"
+msgid "{{count}} playable streams on this page"
+msgstr "{{count}} αναπαραγώγιμες ροές σε αυτή τη σελίδα"
+
+msgctxt "explore.sniffer.open"
+msgid "Streams on this page"
+msgstr "Ροές σε αυτή τη σελίδα"
+
+msgctxt "explore.sniffer.pickSome"
+msgid "Pick a stream above"
+msgstr "Επιλέξτε μια ροή παραπάνω"
+
+msgctxt "explore.sniffer.pullOne"
+msgid "Download {{title}}"
+msgstr "Λήψη {{title}}"
+
+#. Plural form "one" for el: used for counts like 1.
+msgctxt "explore.sniffer.pullSelected_one"
+msgid "Download {{count}} selected"
+msgstr "Λήψη {{count}} επιλεγμένου"
+
+#. Plural form "other" for el: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.sniffer.pullSelected_other"
+msgid "Download {{count}} selected"
+msgstr "Λήψη {{count}} επιλεγμένων"
+
+msgctxt "explore.sniffer.reading"
+msgid "Reading the page…"
+msgstr "Ανάγνωση της σελίδας…"
+
+msgctxt "explore.sniffer.title"
+msgid "Detected on page"
+msgstr "Εντοπίστηκαν στη σελίδα"
 
 msgctxt "explore.tabLabel"
 msgid "Explore"
 msgstr "Εξερεύνηση"
+
+msgctxt "explore.tabs.aria"
+msgid "Open pages"
+msgstr "Ανοιχτές σελίδες"
+
+msgctxt "explore.tabs.close"
+msgid "Close this page"
+msgstr "Κλείσιμο αυτής της σελίδας"
+
+msgctxt "explore.tabs.open"
+msgid "New page"
+msgstr "Νέα σελίδα"
+
+msgctxt "explore.tabs.untitled"
+msgid "New page"
+msgstr "Νέα σελίδα"
 
 msgctxt "explore.toolbar.adBlock.accountNote"
 msgid "YouTube may push back on ad blockers for signed-in accounts."
@@ -500,6 +598,16 @@ msgstr "Το YouTube μπορεί να αντιδράσει στη φραγή δ
 msgctxt "explore.toolbar.adBlock.aria"
 msgid "Ad blocker"
 msgstr "Φραγή διαφημίσεων"
+
+#. Plural form "one" for el: used for counts like 1.
+msgctxt "explore.toolbar.adBlock.blocked_one"
+msgid "{{count}} request blocked on this page"
+msgstr "{{count}} αίτημα αποκλείστηκε σε αυτή τη σελίδα"
+
+#. Plural form "other" for el: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.toolbar.adBlock.blocked_other"
+msgid "{{count}} requests blocked on this page"
+msgstr "{{count}} αιτήματα αποκλείστηκαν σε αυτή τη σελίδα"
 
 msgctxt "explore.toolbar.adBlock.off"
 msgid "Ad blocker: off — click to turn on"
@@ -529,6 +637,14 @@ msgctxt "explore.toolbar.aria"
 msgid "Explore browser controls"
 msgstr "Στοιχεία ελέγχου του προγράμματος περιήγησης της Εξερεύνησης"
 
+msgctxt "explore.toolbar.autoDownload.aria"
+msgid "Auto-download copied links"
+msgstr "Αυτόματη λήψη αντιγραμμένων συνδέσμων"
+
+msgctxt "explore.toolbar.autoDownload.hint"
+msgid "Auto-download copied links with {{profileName}}"
+msgstr "Αυτόματη λήψη αντιγραμμένων συνδέσμων με {{profileName}}"
+
 msgctxt "explore.toolbar.back"
 msgid "Back"
 msgstr "Πίσω"
@@ -545,6 +661,14 @@ msgctxt "explore.toolbar.downloadWithProfile"
 msgid "Download · {{profileName}}"
 msgstr "Λήψη · {{profileName}}"
 
+msgctxt "explore.toolbar.focus"
+msgid "Cinema focus"
+msgstr "Εστίαση κινηματογράφου"
+
+msgctxt "explore.toolbar.focusExit"
+msgid "Leave cinema focus"
+msgstr "Έξοδος από την εστίαση κινηματογράφου"
+
 msgctxt "explore.toolbar.forward"
 msgid "Forward"
 msgstr "Μπροστά"
@@ -558,12 +682,16 @@ msgid "Open a video, playlist, or channel to download it"
 msgstr "Άνοιξε ένα βίντεο, μια λίστα αναπαραγωγής ή ένα κανάλι για λήψη"
 
 msgctxt "explore.toolbar.home"
-msgid "YouTube home"
-msgstr "Αρχική του YouTube"
+msgid "Explore home"
+msgstr "Αρχική Εξερεύνησης"
 
 msgctxt "explore.toolbar.interactiveHint"
 msgid "Interactive Download: choose format, subtitles and more…"
 msgstr "Διαδραστική λήψη: επίλεξε μορφή, υπότιτλους και άλλα…"
+
+msgctxt "explore.toolbar.mute"
+msgid "Mute this page"
+msgstr "Σίγαση αυτής της σελίδας"
 
 msgctxt "explore.toolbar.refusedHint"
 msgid "Explore can't open that address."
@@ -572,6 +700,18 @@ msgstr "Η Εξερεύνηση δεν μπορεί να ανοίξει αυτή
 msgctxt "explore.toolbar.reload"
 msgid "Reload"
 msgstr "Ανανέωση"
+
+msgctxt "explore.toolbar.scheme.insecure"
+msgid "Not encrypted"
+msgstr "Μη κρυπτογραφημένο"
+
+msgctxt "explore.toolbar.scheme.none"
+msgid "No page loaded"
+msgstr "Δεν έχει φορτωθεί σελίδα"
+
+msgctxt "explore.toolbar.scheme.secure"
+msgid "Encrypted connection"
+msgstr "Κρυπτογραφημένη σύνδεση"
 
 msgctxt "explore.toolbar.searchTooLong"
 msgid "That search is too long."
@@ -584,6 +724,10 @@ msgstr "Αυτό το βίντεο"
 msgctxt "explore.toolbar.thisVideoHint"
 msgid "Download just this video with {{profileName}}"
 msgstr "Λήψη μόνο αυτού του βίντεο με το προφίλ {{profileName}}"
+
+msgctxt "explore.toolbar.unmute"
+msgid "Unmute this page"
+msgstr "Κατάργηση σίγασης αυτής της σελίδας"
 
 msgctxt "explore.toolbar.zoom.hint"
 msgid "Page zoom: {{percent}}%"
@@ -790,6 +934,10 @@ msgstr "Αυτός ο φάκελος είναι πολύ βαθύς για το 
 msgctxt "notifications.filenameTemplateCannotFit"
 msgid "This video's name can't fit every part of your template, so the default name was used."
 msgstr "Το όνομα αυτού του βίντεο δεν χωράει σε κάθε μέρος του προτύπου σας, γι' αυτό χρησιμοποιήθηκε το προεπιλεγμένο όνομα."
+
+msgctxt "notifications.folderPickerFailed"
+msgid "Could not open the folder picker."
+msgstr "Δεν ήταν δυνατή η επιλογή του φακέλου."
 
 msgctxt "notifications.folderSelectFailed"
 msgid "Could not open the folder picker."
@@ -1093,6 +1241,10 @@ msgctxt "playlistPresets.videoFormatDesc.mp4"
 msgid "Prefer H.264 video + AAC audio in MP4 when possible"
 msgstr "Προτιμάται H.264 + AAC, κοντέινερ MP4 · βέλτιστη προσπάθεια"
 
+msgctxt "queue.addUrl"
+msgid "Add URL"
+msgstr "Προσθήκη URL"
+
 msgctxt "queue.artifact.companion"
 msgid "Companion"
 msgstr "Συνοδευτικό αρχείο"
@@ -1136,7 +1288,7 @@ msgid "Remove each download from the list a few seconds after it finishes. Files
 msgstr "Αφαιρεί κάθε λήψη από τη λίστα λίγα δευτερόλεπτα αφού ολοκληρωθεί. Τα αρχεία παραμένουν στον φάκελό σας."
 
 msgctxt "queue.autoRemoveCompleted.label"
-msgid "Auto-clear done"
+msgid "Auto-clear"
 msgstr "Αυτόματη εκκαθάριση"
 
 msgctxt "queue.cancelAllTitle"
@@ -1239,6 +1391,10 @@ msgctxt "queue.empty"
 msgid "Queued downloads will appear here"
 msgstr "Οι λήψεις στην ουρά θα εμφανιστούν εδώ"
 
+msgctxt "queue.emptyDescription"
+msgid "Downloads you start from the URL box, from Explore, or with the global hotkey land here."
+msgstr "Οι λήψεις που ξεκινάτε από το πλαίσιο URL, από την Εξερεύνηση ή με το καθολικό πλήκτρο συντόμευσης εμφανίζονται εδώ."
+
 msgctxt "queue.filterAll"
 msgid "All"
 msgstr "Όλα"
@@ -1247,13 +1403,177 @@ msgctxt "queue.filtersLabel"
 msgid "Queue status filters"
 msgstr "Φίλτρα κατάστασης ουράς"
 
+msgctxt "queue.find.allSites"
+msgid "All sites"
+msgstr "Όλοι οι ιστότοποι"
+
+msgctxt "queue.find.clear"
+msgid "Clear"
+msgstr "Εκκαθάριση"
+
+msgctxt "queue.find.media.all"
+msgid "All types"
+msgstr "Όλοι οι τύποι"
+
+msgctxt "queue.find.media.audio"
+msgid "Audio only"
+msgstr "Μόνο ήχος"
+
+msgctxt "queue.find.media.subtitles"
+msgid "Subtitles"
+msgstr "Υπότιτλοι"
+
+msgctxt "queue.find.media.video"
+msgid "Video"
+msgstr "Βίντεο"
+
+msgctxt "queue.find.mediaLabel"
+msgid "Filter by what it saves"
+msgstr "Φιλτράρισμα ανά τύπο αρχείου"
+
+msgctxt "queue.find.noMatches"
+msgid "No downloads match your filters"
+msgstr "Καμία λήψη δεν ταιριάζει με τα φίλτρα σας"
+
+msgctxt "queue.find.noMatchesDescription"
+msgid "Try clearing the search or switching back to All."
+msgstr "Δοκιμάστε να εκκαθαρίσετε την αναζήτηση ή να επιστρέψετε στο Όλα."
+
+msgctxt "queue.find.placeholder"
+msgid "Search title, URL, format…"
+msgstr "Αναζήτηση τίτλου, URL, μορφής…"
+
+msgctxt "queue.find.reset"
+msgid "Reset filters"
+msgstr "Επαναφορά φίλτρων"
+
+msgctxt "queue.find.siteLabel"
+msgid "Filter by site"
+msgstr "Φιλτράρισμα ανά ιστότοπο"
+
 msgctxt "queue.globalActionsLabel"
 msgid "All items"
 msgstr "Όλα τα στοιχεία"
 
-msgctxt "queue.header"
-msgid "Downloads"
-msgstr "Λήψεις"
+msgctxt "queue.inspector.added"
+msgid "Added"
+msgstr "Προστέθηκε"
+
+msgctxt "queue.inspector.copied"
+msgid "Copied"
+msgstr "Αντιγράφηκε"
+
+msgctxt "queue.inspector.copyLink"
+msgid "Copy link"
+msgstr "Αντιγραφή συνδέσμου"
+
+msgctxt "queue.inspector.copyLogs"
+msgid "Copy diagnostic log"
+msgstr "Αντιγραφή διαγνωστικού αρχείου καταγραφής"
+
+msgctxt "queue.inspector.details"
+msgid "Details"
+msgstr "Λεπτομέρειες"
+
+msgctxt "queue.inspector.emptyDescription"
+msgid "Pick a row to see where it came from, what it is saving and which files it made."
+msgstr "Επιλέξτε μια σειρά για να δείτε από πού προήλθε, τι αποθηκεύει και ποια αρχεία δημιούργησε."
+
+msgctxt "queue.inspector.emptyTitle"
+msgid "Nothing selected"
+msgstr "Δεν έχει επιλεγεί τίποτα"
+
+msgctxt "queue.inspector.errorTitle"
+msgid "Couldn't complete transfer"
+msgstr "Δεν ήταν δυνατή η ολοκλήρωση της μεταφοράς"
+
+msgctxt "queue.inspector.files"
+msgid "Files ({{count}})"
+msgstr "Αρχεία ({{count}})"
+
+msgctxt "queue.inspector.finished"
+msgid "Finished"
+msgstr "Ολοκληρώθηκε"
+
+msgctxt "queue.inspector.format"
+msgid "Format"
+msgstr "Μορφή"
+
+msgctxt "queue.inspector.inspectLogs"
+msgid "Inspect logs"
+msgstr "Επιθεώρηση αρχείων καταγραφής"
+
+msgctxt "queue.inspector.label"
+msgid "Download details"
+msgstr "Λεπτομέρειες λήψης"
+
+msgctxt "queue.inspector.logs"
+msgid "Logs"
+msgstr "Αρχεία καταγραφής"
+
+msgctxt "queue.inspector.missing"
+msgid "Missing"
+msgstr "Λείπει"
+
+msgctxt "queue.inspector.noFiles"
+msgid "No files yet."
+msgstr "Δεν υπάρχουν αρχεία ακόμα."
+
+msgctxt "queue.inspector.noLogs"
+msgid "Nothing yet. A log covers the run you are in; it is not kept across restarts."
+msgstr "Τίποτα ακόμα. Ένα αρχείο καταγραφής καλύπτει την τρέχουσα εκτέλεση· δεν διατηρείται μετά από επανεκκινήσεις."
+
+msgctxt "queue.inspector.notSet"
+msgid "Not set"
+msgstr "Δεν έχει οριστεί"
+
+msgctxt "queue.inspector.off"
+msgid "Off"
+msgstr "Απενεργοποιημένο"
+
+msgctxt "queue.inspector.openFolder"
+msgid "Open"
+msgstr "Άνοιγμα"
+
+msgctxt "queue.inspector.progress"
+msgid "Progress"
+msgstr "Πρόοδος"
+
+msgctxt "queue.inspector.remove"
+msgid "Remove"
+msgstr "Αφαίρεση"
+
+msgctxt "queue.inspector.retryNow"
+msgid "Retry Now"
+msgstr "Επανάληψη τώρα"
+
+msgctxt "queue.inspector.savingTo"
+msgid "Saving to"
+msgstr "Αποθήκευση σε"
+
+msgctxt "queue.inspector.source"
+msgid "Source"
+msgstr "Πηγή"
+
+msgctxt "queue.inspector.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "queue.inspector.state"
+msgid "State"
+msgstr "Κατάσταση"
+
+msgctxt "queue.inspector.subtitles"
+msgid "Subtitles"
+msgstr "Υπότιτλοι"
+
+msgctxt "queue.inspector.unknown"
+msgid "Unknown"
+msgstr "Άγνωστο"
+
+msgctxt "queue.inspectorToggle"
+msgid "Show or hide the details panel"
+msgstr "Εμφάνιση ή απόκρυψη του πίνακα λεπτομερειών"
 
 msgctxt "queue.item.audioKept"
 msgid "Sound not removed"
@@ -1275,6 +1595,10 @@ msgctxt "queue.item.openDestinationFolder"
 msgid "Open destination folder"
 msgstr "Άνοιγμα φακέλου προορισμού"
 
+msgctxt "queue.item.openDestinationFolderShort"
+msgid "Reveal"
+msgstr "Εμφάνιση"
+
 msgctxt "queue.item.pause"
 msgid "Pause"
 msgstr "Παύση"
@@ -1286,6 +1610,10 @@ msgstr "Μόνο σε εκκρεμότητα"
 msgctxt "queue.item.pullNow"
 msgid "Pull now — skip the queue"
 msgstr "Λήψη τώρα — παράκαμψη ουράς"
+
+msgctxt "queue.item.pullNowShort"
+msgid "Prioritize"
+msgstr "Προτεραιότητα"
 
 msgctxt "queue.item.qualityLimited"
 msgid "Limited to {{height}}p"
@@ -1367,6 +1695,10 @@ msgctxt "queue.item.waitingHint"
 msgid "{{site}} is rate-limiting this connection. Creelbox fetches this link's details after {{time}}, so the limit can clear."
 msgstr "Το {{site}} περιορίζει τον ρυθμό αιτημάτων αυτής της σύνδεσης. Το Creelbox θα πάρει τις λεπτομέρειες αυτού του συνδέσμου μετά τις {{time}}, ώστε να προλάβει να λήξει ο περιορισμός."
 
+msgctxt "queue.item.waitingHintDownload"
+msgid "{{site}} is rate-limiting this connection. Creelbox starts no download from {{site}} before {{time}}, so the limit can clear."
+msgstr "Ο ιστότοπος {{site}} περιορίζει τη σύνδεση. Το Creelbox δεν ξεκινά λήψη από τον {{site}} πριν από τις {{time}}, ώστε να εκκαθαριστεί το όριο."
+
 msgctxt "queue.listOffer.dismiss"
 msgid "Dismiss"
 msgstr "Απόρριψη"
@@ -1423,6 +1755,10 @@ msgctxt "queue.listOffer.hint"
 msgid "Adds the list as its own row. This video is left out."
 msgstr "Προσθέτει τη λίστα ως ξεχωριστή γραμμή. Αυτό το βίντεο δεν συμπεριλαμβάνεται."
 
+msgctxt "queue.pauseAll"
+msgid "Pause All"
+msgstr "Παύση όλων"
+
 msgctxt "queue.pauseAllTitle"
 msgid "Pause every active download and stop new ones from starting"
 msgstr "Παύση όλων των ενεργών λήψεων"
@@ -1430,6 +1766,38 @@ msgstr "Παύση όλων των ενεργών λήψεων"
 msgctxt "queue.pausedBanner"
 msgid "The queue is paused — waiting items won't start until you resume it"
 msgstr "Η ουρά είναι σε παύση — οι εκκρεμείς λήψεις δεν θα ξεκινήσουν μέχρι να τη συνεχίσεις"
+
+msgctxt "queue.quickAdd.cancel"
+msgid "Cancel"
+msgstr "Ακύρωση"
+
+msgctxt "queue.quickAdd.confirm"
+msgid "Add to queue"
+msgstr "Προσθήκη στην ουρά"
+
+msgctxt "queue.quickAdd.description"
+msgid "Downloads it with the profile in force. The URL screen is where a download is set up in full."
+msgstr "Πραγματοποιεί λήψη με το ενεργό προφίλ. Η οθόνη URL είναι το σημείο όπου ρυθμίζεται πλήρως μια λήψη."
+
+msgctxt "queue.quickAdd.placeholder"
+msgid "https://www.youtube.com/watch?v=…"
+msgstr "https://www.youtube.com/watch?v=…"
+
+msgctxt "queue.quickAdd.profileLabel"
+msgid "Downloads with"
+msgstr "Λήψεις με"
+
+msgctxt "queue.quickAdd.title"
+msgid "Add a link to the queue"
+msgstr "Προσθήκη συνδέσμου στην ουρά"
+
+msgctxt "queue.quickAdd.urlLabel"
+msgid "Link"
+msgstr "Σύνδεσμος"
+
+msgctxt "queue.resumeAll"
+msgid "Resume All"
+msgstr "Συνέχιση όλων"
 
 msgctxt "queue.resumeAllTitle"
 msgid "Resume paused downloads and let the queue keep going"
@@ -1439,17 +1807,105 @@ msgctxt "queue.resumeQueueAction"
 msgid "Resume queue"
 msgstr "Συνέχιση ουράς"
 
-msgctxt "queue.selectedActionsLabel"
-msgid "Selected items"
-msgstr "Επιλεγμένα στοιχεία"
+#. Plural form "one" for el: used for counts like 1.
+msgctxt "queue.retryFailed_one"
+msgid "Retry Failed ({{count}})"
+msgstr "Επανάληψη αποτυχημένων ({{count}})"
 
-msgctxt "queue.selectionSummary"
-msgid "{{selected}} selected · {{total}} total"
-msgstr "{{selected}} επιλεγμένα · {{total}} σύνολο"
+#. Plural form "other" for el: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "queue.retryFailed_other"
+msgid "Retry Failed ({{count}})"
+msgstr "Επανάληψη αποτυχημένων ({{count}})"
+
+msgctxt "queue.select.all"
+msgid "Select every download shown"
+msgstr "Επιλογή κάθε λήψης που εμφανίζεται"
+
+msgctxt "queue.select.clear"
+msgid "Clear"
+msgstr "Εκκαθάριση"
+
+#. Plural form "one" for el: used for counts like 1.
+msgctxt "queue.select.count_one"
+msgid "{{count}} selected"
+msgstr "{{count}} επιλεγμένο"
+
+#. Plural form "other" for el: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "queue.select.count_other"
+msgid "{{count}} selected"
+msgstr "{{count}} επιλεγμένα"
+
+msgctxt "queue.select.row"
+msgid "Select {{title}}"
+msgstr "Επιλογή {{title}}"
+
+msgctxt "queue.sort.addedDesc"
+msgid "Newest first"
+msgstr "Πιο πρόσφατα πρώτα"
+
+msgctxt "queue.sort.label"
+msgid "Sort the queue"
+msgstr "Ταξινόμηση ουράς"
+
+msgctxt "queue.sort.progressDesc"
+msgid "Progress"
+msgstr "Πρόοδος"
+
+msgctxt "queue.sort.sizeDesc"
+msgid "Largest size"
+msgstr "Μεγαλύτερο μέγεθος"
+
+msgctxt "queue.sort.statusAsc"
+msgid "Status"
+msgstr "Κατάσταση"
+
+msgctxt "queue.sort.titleAsc"
+msgid "Title A–Z"
+msgstr "Τίτλος Α–Ω"
+
+msgctxt "queue.statusGroup.active"
+msgid "Active"
+msgstr "Ενεργές"
+
+msgctxt "queue.statusGroup.all"
+msgid "All"
+msgstr "Όλες"
+
+msgctxt "queue.statusGroup.done"
+msgid "Completed"
+msgstr "Ολοκληρωμένες"
+
+msgctxt "queue.statusGroup.error"
+msgid "Error"
+msgstr "Σφάλμα"
+
+msgctxt "queue.statusGroup.paused"
+msgid "Paused"
+msgstr "Σε παύση"
+
+msgctxt "queue.statusStrip.build"
+msgid "Creelbox {{version}}"
+msgstr "Creelbox {{version}}"
+
+msgctxt "queue.statusStrip.profile"
+msgid "Profile: {{name}}"
+msgstr "Προφίλ: {{name}}"
+
+msgctxt "queue.statusStrip.switchProfile"
+msgid "Change the profile in force: {{name}}"
+msgstr "Αλλαγή του ενεργού προφίλ: {{name}}"
+
+msgctxt "queue.summaryBar"
+msgid "{{active}} active • {{paused}} paused • {{done}} completed • {{error}} errors"
+msgstr "{{active}} ενεργές • {{paused}} σε παύση • {{done}} ολοκληρωμένες • {{error}} σφάλματα"
 
 msgctxt "queue.tabLabel"
 msgid "Downloads"
 msgstr "Λήψεις"
+
+msgctxt "queue.table.actions"
+msgid "Actions"
+msgstr "Ενέργειες"
 
 msgctxt "queue.table.added"
 msgid "Added"
@@ -1543,6 +1999,28 @@ msgctxt "queue.tabTip"
 msgid "Downloads live in the Downloads tab now — open it anytime to track progress."
 msgstr "Οι λήψεις βρίσκονται πλέον στην καρτέλα Λήψεις — άνοιξέ τη όποτε θέλεις για να παρακολουθείς την πρόοδο."
 
+#. Plural form "one" for el: used for counts like 1.
+msgctxt "queue.totalCount_one"
+msgid "{{count}} total"
+msgstr "{{count}} συνολικά"
+
+#. Plural form "other" for el: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "queue.totalCount_other"
+msgid "{{count}} total"
+msgstr "{{count}} συνολικά"
+
+msgctxt "queue.view.cards"
+msgid "Show as cards"
+msgstr "Εμφάνιση ως κάρτες"
+
+msgctxt "queue.view.label"
+msgid "How downloads are shown"
+msgstr "Πώς εμφανίζονται οι λήψεις"
+
+msgctxt "queue.view.table"
+msgid "Show as a table"
+msgstr "Εμφάνιση ως πίνακας"
+
 msgctxt "releaseNotes.continue"
 msgid "Continue"
 msgstr "Συνέχεια"
@@ -1614,6 +2092,14 @@ msgstr "Έλεγξε τη σύνδεσή σου στο διαδίκτυο και
 msgctxt "repair.causes.downloadFailed.title"
 msgid "Couldn't download what Creelbox needs"
 msgstr "Δεν ήταν δυνατή η λήψη όσων χρειάζεται το Creelbox"
+
+msgctxt "repair.causes.downloadStalled.body"
+msgid "Your connection to the download server is too slow or keeps dropping. Try again."
+msgstr "Η σύνδεσή σας με τον διακομιστή λήψης είναι πολύ αργή ή διακόπτεται συνεχώς. Δοκιμάστε ξανά."
+
+msgctxt "repair.causes.downloadStalled.title"
+msgid "The download stopped moving"
+msgstr "Η λήψη σταμάτησε να προχωρά"
 
 msgctxt "repair.causes.extractFailed.body"
 msgid "Try again to download it fresh."
@@ -1722,10 +2208,6 @@ msgstr "Η ρύθμιση σταμάτησε"
 msgctxt "repair.title"
 msgid "Setup needs your help"
 msgstr "Η ρύθμιση χρειάζεται τη βοήθειά σου"
-
-msgctxt "selectionOrder.editorTitle"
-msgid "How this profile picks"
-msgstr "Πώς επιλέγει αυτό το προφίλ"
 
 msgctxt "selectionOrder.rank.aacFileType.label"
 msgid "AAC audio"
@@ -1918,6 +2400,316 @@ msgstr "Γιατί αυτό;"
 msgctxt "selectionOrder.whyTitle"
 msgid "Why the profile picked this"
 msgstr "Γιατί το προφίλ επέλεξε αυτό"
+
+msgctxt "settings.appearance.aboutDesc"
+msgid "Version and licence, sharing, and telling us what is wrong."
+msgstr "Έκδοση και άδεια, κοινή χρήση και αναφορά προβλημάτων."
+
+msgctxt "settings.appearance.language"
+msgid "Language"
+msgstr "Γλώσσα"
+
+msgctxt "settings.appearance.languageDesc"
+msgid "Creelbox speaks fifty."
+msgstr "Το Creelbox μιλάει πενήντα γλώσσες."
+
+msgctxt "settings.appearance.theme"
+msgid "Theme"
+msgstr "Θέμα"
+
+msgctxt "settings.appearance.themeCycleSub"
+msgid "The rail button cycles the same setting"
+msgstr "Το κουμπί της ράγας εναλλάσσει την ίδια ρύθμιση"
+
+msgctxt "settings.appearance.themeDarkSub"
+msgid "Creelbox dark ink"
+msgstr "Σκούρο μελάνι Creelbox"
+
+msgctxt "settings.appearance.themeDesc"
+msgid "Follow the system, or pick light or dark. The rail button cycles the same setting."
+msgstr "Ακολουθήστε το σύστημα ή επιλέξτε ανοιχτό ή σκούρο θέμα. Το κουμπί της ράγας εναλλάσσει την ίδια ρύθμιση."
+
+msgctxt "settings.appearance.themeLightSub"
+msgid "Clean mint & white"
+msgstr "Καθαρό μέντα & λευκό"
+
+msgctxt "settings.appearance.themeSystemSub"
+msgid "Follow OS appearance"
+msgstr "Ακολουθήστε την εμφάνιση του λειτουργικού συστήματος"
+
+msgctxt "settings.appearance.zoom"
+msgid "Interface size"
+msgstr "Μέγεθος διεπαφής"
+
+msgctxt "settings.appearance.zoomDesc"
+msgid "Scales every screen."
+msgstr "Κλιμακώνει κάθε οθόνη."
+
+msgctxt "settings.autoSaved"
+msgid "Auto-saved"
+msgstr "Αυτόματη αποθήκευση"
+
+msgctxt "settings.behavior.reportsFootnote"
+msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
+msgstr "Τοποθετεί τα αρχεία καταγραφής και τις λεπτομέρειες της εφαρμογής σε ένα αρχείο στις Λήψεις, έτοιμο για επισύναψη σε ένα ζήτημα στο GitHub. Το όνομα του φακέλου χρήστη αφαιρείται· οι σύνδεσμοι και οι τίτλοι βίντεο παραμένουν."
+
+msgctxt "settings.files.resetDefault"
+msgid "Reset default"
+msgstr "Επαναφορά προεπιλογής"
+
+msgctxt "settings.groups.about"
+msgid "About Creelbox"
+msgstr "Σχετικά με το Creelbox"
+
+msgctxt "settings.groups.appearance"
+msgid "Appearance"
+msgstr "Εμφάνιση"
+
+msgctxt "settings.groups.atOnce"
+msgid "At the same time"
+msgstr "Ταυτόχρονα"
+
+msgctxt "settings.groups.connection"
+msgid "Connection"
+msgstr "Σύνδεση"
+
+msgctxt "settings.groups.cookies"
+msgid "Cookies"
+msgstr "Αρχεία cookie"
+
+msgctxt "settings.groups.explore"
+msgid "Explore"
+msgstr "Εξερεύνηση"
+
+msgctxt "settings.groups.failures"
+msgid "When something goes wrong"
+msgstr "Όταν κάτι πάει στραβά"
+
+msgctxt "settings.groups.files"
+msgid "Names and folders"
+msgstr "Ονόματα και φάκελοι"
+
+msgctxt "settings.groups.media"
+msgid "Media preferences"
+msgstr "Προτιμήσεις πολυμέσων"
+
+msgctxt "settings.groups.pacing"
+msgid "Pacing"
+msgstr "Ρυθμός"
+
+msgctxt "settings.groups.playlists"
+msgid "Playlists"
+msgstr "Λίστες αναπαραγωγής"
+
+msgctxt "settings.groups.shortcut"
+msgid "Shortcut"
+msgstr "Συντόμευση"
+
+msgctxt "settings.groups.speed"
+msgid "Speed"
+msgstr "Ταχύτητα"
+
+msgctxt "settings.groups.whileRunning"
+msgid "While it runs"
+msgstr "Κατά την εκτέλεση"
+
+msgctxt "settings.nav.about"
+msgid "About"
+msgstr "Σχετικά"
+
+msgctxt "settings.nav.appearance"
+msgid "Appearance"
+msgstr "Εμφάνιση"
+
+msgctxt "settings.nav.behavior"
+msgid "Behaviour"
+msgstr "Συμπεριφορά"
+
+msgctxt "settings.nav.cookies"
+msgid "Cookies"
+msgstr "Αρχεία cookie"
+
+msgctxt "settings.nav.downloads"
+msgid "Downloads"
+msgstr "Λήψεις"
+
+msgctxt "settings.nav.explore"
+msgid "Explore"
+msgstr "Εξερεύνηση"
+
+msgctxt "settings.nav.files"
+msgid "Files and folders"
+msgstr "Αρχεία και φάκελοι"
+
+msgctxt "settings.nav.heading"
+msgid "Settings"
+msgstr "Ρυθμίσεις"
+
+msgctxt "settings.nav.label"
+msgid "Settings sections"
+msgstr "Ενότητες ρυθμίσεων"
+
+msgctxt "settings.nav.network"
+msgid "Network"
+msgstr "Δίκτυο"
+
+msgctxt "settings.nav.playlists"
+msgid "Playlists"
+msgstr "Λίστες αναπαραγωγής"
+
+msgctxt "settings.nav.profiles"
+msgid "Profiles"
+msgstr "Προφίλ"
+
+msgctxt "settings.navGroup.browser"
+msgid "Browser & Auth"
+msgstr "Πρόγραμμα περιήγησης & Πιστοποίηση"
+
+msgctxt "settings.navGroup.engine"
+msgid "Engine & Network"
+msgstr "Μηχανή & Δίκτυο"
+
+msgctxt "settings.navGroup.general"
+msgid "General"
+msgstr "Γενικά"
+
+msgctxt "settings.navGroup.system"
+msgid "System"
+msgstr "Σύστημα"
+
+msgctxt "settings.navPill.all"
+msgid "All"
+msgstr "Όλα"
+
+msgctxt "settings.navPill.hidden"
+msgid "Hidden"
+msgstr "Κρυφά"
+
+msgctxt "settings.navPill.off"
+msgid "Off"
+msgstr "Απενεργοποιημένο"
+
+msgctxt "settings.network.pacingValuesSub"
+msgid "Values are in seconds"
+msgstr "Οι τιμές είναι σε δευτερόλεπτα"
+
+msgctxt "settings.savedFlash"
+msgid "Saved ✓"
+msgstr "Αποθηκεύτηκε ✓"
+
+msgctxt "settings.search.clear"
+msgid "Clear"
+msgstr "Εκκαθάριση"
+
+msgctxt "settings.search.empty"
+msgid "Nothing in settings matches “{{query}}”."
+msgstr "Τίποτα στις ρυθμίσεις δεν ταιριάζει με το “{{query}}”."
+
+msgctxt "settings.search.placeholder"
+msgid "Search settings… (Ctrl+F)"
+msgstr "Αναζήτηση ρυθμίσεων… (Ctrl+F)"
+
+#. Plural form "one" for el: used for counts like 1.
+msgctxt "settings.search.resultsCount_one"
+msgid "Matched {{count}} section — edit directly below."
+msgstr "Βρέθηκε {{count}} ενότητα — επεξεργαστείτε απευθείας παρακάτω."
+
+#. Plural form "other" for el: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "settings.search.resultsCount_other"
+msgid "Matched {{count}} sections — edit directly below."
+msgstr "Βρέθηκαν {{count}} ενότητες — επεξεργαστείτε απευθείας παρακάτω."
+
+msgctxt "settings.search.resultsHeading"
+msgid "Search results for “{{query}}”"
+msgstr "Αποτελέσματα αναζήτησης για “{{query}}”"
+
+msgctxt "settings.sections.about.lede"
+msgid "What this is, and how to tell us something about it."
+msgstr "Τι είναι αυτό και πώς να μας πείτε κάτι σχετικά με αυτό."
+
+msgctxt "settings.sections.about.title"
+msgid "About"
+msgstr "Σχετικά"
+
+msgctxt "settings.sections.appearance.lede"
+msgid "How the window looks and what language it speaks."
+msgstr "Πώς φαίνεται το παράθυρο και ποια γλώσσα μιλάει."
+
+msgctxt "settings.sections.appearance.title"
+msgid "Appearance"
+msgstr "Εμφάνιση"
+
+msgctxt "settings.sections.behavior.lede"
+msgid "What the app does while it runs, and what it leaves behind."
+msgstr "Τι κάνει η εφαρμογή κατά την εκτέλεση και τι αφήνει πίσω της."
+
+msgctxt "settings.sections.behavior.title"
+msgid "Behaviour"
+msgstr "Συμπεριφορά"
+
+msgctxt "settings.sections.cookies.lede"
+msgid "How Creelbox proves to a site that you are signed in."
+msgstr "Πώς το Creelbox αποδεικνύει σε έναν ιστότοπο ότι είστε συνδεδεμένοι."
+
+msgctxt "settings.sections.cookies.title"
+msgid "Cookies"
+msgstr "Αρχεία cookie"
+
+msgctxt "settings.sections.downloads.lede"
+msgid "How many things run at once, and what happens when one fails."
+msgstr "Πόσα πράγματα εκτελούνται ταυτόχρονα και τι συμβαίνει όταν κάποιο αποτυγχάνει."
+
+msgctxt "settings.sections.downloads.title"
+msgid "Downloads"
+msgstr "Λήψεις"
+
+msgctxt "settings.sections.explore.lede"
+msgid "The browser built into Creelbox, and the sign-in it keeps."
+msgstr "Το πρόγραμμα περιήγησης ενσωματωμένο στο Creelbox και η σύνδεση που διατηρεί."
+
+msgctxt "settings.sections.explore.title"
+msgid "Explore"
+msgstr "Εξερεύνηση"
+
+msgctxt "settings.sections.files.lede"
+msgid "What a finished download is called and where it lands."
+msgstr "Πώς ονομάζεται μια ολοκληρωμένη λήψη και πού αποθηκεύεται."
+
+msgctxt "settings.sections.files.title"
+msgid "Files and folders"
+msgstr "Αρχεία και φάκελοι"
+
+msgctxt "settings.sections.network.lede"
+msgid "How requests leave this machine, and how fast they go out."
+msgstr "Πώς τα αιτήματα φεύγουν από αυτό το μηχάνημα και πόσο γρήγορα βγαίνουν."
+
+msgctxt "settings.sections.network.title"
+msgid "Network"
+msgstr "Δίκτυο"
+
+msgctxt "settings.sections.playlists.lede"
+msgid "How much of a long list Creelbox looks at before you choose."
+msgstr "Πόσο μέρος μιας μεγάλης λίστας εξετάζει το Creelbox πριν επιλέξετε."
+
+msgctxt "settings.sections.playlists.title"
+msgid "Playlists"
+msgstr "Λίστες αναπαραγωγής"
+
+msgctxt "settings.sections.profiles.lede"
+msgid "Which track and which picture Creelbox reaches for first."
+msgstr "Ποιο κομμάτι και ποια εικόνα επιλέγει πρώτα το Creelbox."
+
+msgctxt "settings.sections.profiles.title"
+msgid "Profiles"
+msgstr "Προφίλ"
+
+msgctxt "settings.stepper.decrease"
+msgid "Fewer: {{label}}"
+msgstr "Λιγότερα: {{label}}"
+
+msgctxt "settings.stepper.increase"
+msgid "More: {{label}}"
+msgstr "Περισσότερα: {{label}}"
 
 msgctxt "share.copied"
 msgid "Copied!"
@@ -2121,6 +2913,10 @@ msgctxt "status.retryingTransfer"
 msgid "Connection stalled, retrying ({{attempt}}/{{total}})…"
 msgstr "Η σύνδεση κόλλησε, νέα προσπάθεια ({{attempt}}/{{total}})…"
 
+msgctxt "status.retryingWithoutSignIn"
+msgid "Trying again without your Explore sign-in…"
+msgstr "Επανάληψη χωρίς τη σύνδεσή σας στην Εξερεύνηση…"
+
 msgctxt "status.signingInWithExplore"
 msgid "Signing in with your Explore account…"
 msgstr "Σύνδεση με τον λογαριασμό σου στην Εξερεύνηση…"
@@ -2219,6 +3015,22 @@ msgctxt "tray.tooltip"
 msgid "Creelbox"
 msgstr "Creelbox"
 
+msgctxt "update.availablePill"
+msgid "v{{version}} ready"
+msgstr "v{{version}} έτοιμη"
+
+msgctxt "update.checkFailed"
+msgid "Could not check for updates"
+msgstr "Δεν ήταν δυνατός ο έλεγχος για ενημερώσεις"
+
+msgctxt "update.checkForUpdates"
+msgid "Check for updates"
+msgstr "Έλεγχος για ενημερώσεις"
+
+msgctxt "update.checking"
+msgid "Checking…"
+msgstr "Έλεγχος…"
+
 msgctxt "update.copied"
 msgid "Copied command to clipboard"
 msgstr "Η εντολή αντιγράφηκε στο πρόχειρο"
@@ -2242,6 +3054,10 @@ msgstr "Λήψη DMG ↗"
 msgctxt "update.downloading"
 msgid "Downloading…"
 msgstr "Λήψη…"
+
+msgctxt "update.downloadingPercent"
+msgid "Downloading {{percent}}%"
+msgstr "Λήψη {{percent}}%"
 
 msgctxt "update.install"
 msgid "Install & Restart"
@@ -2283,6 +3099,10 @@ msgctxt "update.upgrading"
 msgid "Upgrading…"
 msgstr "Αναβάθμιση…"
 
+msgctxt "update.upToDate"
+msgid "Up to date"
+msgstr "Ενημερωμένο"
+
 #. Plural form "one" for el: used for counts like 1.
 msgctxt "videoCard.chapters_one"
 msgid "{{count}} chapter"
@@ -2298,12 +3118,12 @@ msgid "Loading…"
 msgstr "Φόρτωση…"
 
 msgctxt "videoCodec.auto"
-msgid "Auto"
-msgstr "Αυτόματο"
+msgid "Auto (AV1 first)"
+msgstr "Αυτόματο (AV1 πρώτα)"
 
 msgctxt "videoCodec.description"
-msgid "Which codec to take first among streams of the same height. Auto keeps yt-dlp's own order, which favours AV1, the smallest; H.264 plays on older TVs and phones."
-msgstr "Ποιος κωδικοποιητής επιλέγεται πρώτος ανάμεσα σε ροές ίδιου ύψους. Το Αυτόματο διατηρεί την ίδια τη σειρά του yt-dlp, η οποία ευνοεί το AV1, τον μικρότερο· το H.264 παίζει σε παλαιότερες τηλεοράσεις και κινητά."
+msgid "Which codec to take first among streams of the same height. Auto keeps Creelbox's order: AV1 first, the smallest files, then VP9; H.264 plays on older TVs and phones."
+msgstr "Ποιον κωδικοποιητή να επιλέξετε πρώτα ανάμεσα σε ροές ίδιου ύψους. Το Αυτόματο διατηρεί τη σειρά του Creelbox: AV1 πρώτα, τα μικρότερα αρχεία, μετά VP9· το H.264 παίζει σε παλαιότερες τηλεοράσεις και κινητά."
 
 msgctxt "videoCodec.h264"
 msgid "H.264 first"
@@ -2321,43 +3141,99 @@ msgctxt "videoCodec.vp9"
 msgid "VP9 first"
 msgstr "Πρώτα VP9"
 
-msgctxt "wizard.bulk.acceptedCount"
-msgid "Ready"
-msgstr "Έτοιμα"
+msgctxt "wizard.blueprint.batchFootnote"
+msgid "Each video resolves your chosen tier independently"
+msgstr "Κάθε βίντεο επιλύει το επίπεδο που επιλέξατε ανεξάρτητα"
 
-msgctxt "wizard.bulk.description"
-msgid "Paste video, playlist, channel, search, or audio URLs. Creelbox will clean duplicates before queueing."
-msgstr "Επικόλλησε URL βίντεο, playlist, καναλιού, αναζήτησης ή ήχου. Το Creelbox θα καθαρίσει τα διπλότυπα πριν τα βάλει στην ουρά."
+msgctxt "wizard.blueprint.collagePill"
+msgid "{{selected}} / {{total}} videos"
+msgstr "{{selected}} / {{total}} βίντεο"
 
-msgctxt "wizard.bulk.emptyPreview"
-msgid "Paste one or more URLs to preview the batch."
-msgstr "Επικολλήστε ένα ή περισσότερα URL για προεπισκόπηση της παρτίδας."
+msgctxt "wizard.blueprint.downloadNow"
+msgid "Download Now"
+msgstr "Λήψη τώρα"
 
-msgctxt "wizard.bulk.ignoredCount"
-msgid "Ignored"
-msgstr "Αγνοήθηκαν"
+msgctxt "wizard.blueprint.items"
+msgid "Items"
+msgstr "Αντικείμενα"
 
-msgctxt "wizard.bulk.needsAtLeastOne"
-msgid "Add at least one supported URL to continue."
-msgstr "Προσθέστε τουλάχιστον ένα υποστηριζόμενο URL για συνέχεια."
+msgctxt "wizard.blueprint.itemsCount"
+msgid "{{selected}} of {{total}} videos"
+msgstr "{{selected}} από {{total}} βίντεο"
 
-msgctxt "wizard.bulk.reject.duplicate"
-msgid "Duplicate"
-msgstr "Διπλότυπο"
+msgctxt "wizard.blueprint.loadedCount"
+msgid "Playlist ({{count}} loaded)"
+msgstr "Λίστα αναπαραγωγής ({{count}} φορτωμένα)"
 
-msgctxt "wizard.bulk.textareaLabel"
-msgid "URL list"
-msgstr "Λίστα URL"
+msgctxt "wizard.blueprint.mixedProfiles"
+msgid "Mixed profiles ({{count}})"
+msgstr "Μικτά προφίλ ({{count}})"
 
-msgctxt "wizard.bulk.textareaPlaceholder"
-msgid ""
-"https://example.com/video-1\n"
-"https://example.com/video-2\n"
-"https://example.com/video-3"
-msgstr ""
-"https://video.example/one\n"
-"https://video.example/two\n"
-"https://video.example/three"
+msgctxt "wizard.blueprint.none"
+msgid "None"
+msgstr "Κανένα"
+
+msgctxt "wizard.blueprint.noneSelected"
+msgid "None selected"
+msgstr "Δεν επιλέχθηκε κανένα"
+
+msgctxt "wizard.blueprint.off"
+msgid "Off"
+msgstr "Απενεργοποιημένο"
+
+msgctxt "wizard.blueprint.perItem"
+msgid "Per item"
+msgstr "Ανά αντικείμενο"
+
+msgctxt "wizard.blueprint.perProfileFolders"
+msgid "Each profile's folder"
+msgstr "Φάκελος κάθε προφίλ"
+
+msgctxt "wizard.blueprint.pillWithSize"
+msgid "Blueprint · {{size}}"
+msgstr "Προσχέδιο · {{size}}"
+
+msgctxt "wizard.blueprint.probedReady"
+msgid "Probed & ready"
+msgstr "Εξετάστηκε & έτοιμο"
+
+#. Plural form "one" for el: used for counts like 1.
+msgctxt "wizard.blueprint.queueNowCount_one"
+msgid "Queue {{count}} Item Now"
+msgstr "Προσθήκη {{count}} αντικειμένου στην ουρά τώρα"
+
+#. Plural form "other" for el: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.blueprint.queueNowCount_other"
+msgid "Queue {{count}} Items Now"
+msgstr "Προσθήκη {{count}} αντικειμένων στην ουρά τώρα"
+
+msgctxt "wizard.blueprint.sbChapters"
+msgid "Chapters"
+msgstr "Κεφάλαια"
+
+msgctxt "wizard.blueprint.sbRemove"
+msgid "Remove"
+msgstr "Αφαίρεση"
+
+msgctxt "wizard.blueprint.sbWithCount"
+msgid "{{mode}} ({{count}})"
+msgstr "{{mode}} ({{count}})"
+
+msgctxt "wizard.blueprint.singleFootnote"
+msgid "Uses your chosen format and save options"
+msgstr "Χρησιμοποιεί τη μορφή και τις επιλογές αποθήκευσης που επιλέξατε"
+
+msgctxt "wizard.blueprint.singleItem"
+msgid "1 video"
+msgstr "1 βίντεο"
+
+msgctxt "wizard.blueprint.singleTag"
+msgid "Single"
+msgstr "Μεμονωμένο"
+
+msgctxt "wizard.blueprint.trigger"
+msgid "Blueprint"
+msgstr "Προσχέδιο"
 
 msgctxt "wizard.bulk.title"
 msgid "Bulk URLs"
@@ -2437,10 +3313,6 @@ msgctxt "wizard.confirm.labelVideo"
 msgid "Video"
 msgstr "Βίντεο"
 
-msgctxt "wizard.confirm.landIn"
-msgid "Your file will land in"
-msgstr "Το αρχείο σου θα αποθηκευτεί στο"
-
 #. Plural form "one" for el: used for counts like 1.
 msgctxt "wizard.confirm.landInMultiProfile_one"
 msgid "It'll land in the destination below"
@@ -2469,13 +3341,15 @@ msgctxt "wizard.confirm.profileBreakdownHeading"
 msgid "Profiles in this batch"
 msgstr "Προφίλ σε αυτήν την παρτίδα"
 
-msgctxt "wizard.confirm.pullIt"
-msgid "Pull it! ↓"
-msgstr "Κατέβασέ το! ↓"
+#. Plural form "one" for el: used for counts like 1.
+msgctxt "wizard.confirm.queueCountButton_one"
+msgid "Queue {{count}} Item"
+msgstr "Προσθήκη {{count}} αντικειμένου στην ουρά"
 
-msgctxt "wizard.confirm.pullItTooltip"
-msgid "Skips the queue — starts now, runs alongside other active downloads"
-msgstr "Ξεκινά αμέσως — εκτελείται παράλληλα με άλλες ενεργές λήψεις"
+#. Plural form "other" for el: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.confirm.queueCountButton_other"
+msgid "Queue {{count}} Items"
+msgstr "Προσθήκη {{count}} αντικειμένων στην ουρά"
 
 msgctxt "wizard.confirm.readyHeadline"
 msgid "Ready to pull it in!"
@@ -2533,6 +3407,10 @@ msgctxt "wizard.folder.pictures"
 msgid "Pictures"
 msgstr "Εικόνες"
 
+msgctxt "wizard.folder.subfolder.hint"
+msgid "Keeps playlists and batches cleanly organized"
+msgstr "Διατηρεί τις λίστες αναπαραγωγής και τις παρτίδες καθαρά οργανωμένες"
+
 msgctxt "wizard.folder.subfolder.invalid"
 msgid "Folder name has invalid characters"
 msgstr "Το όνομα φακέλου περιέχει μη έγκυρους χαρακτήρες"
@@ -2548,6 +3426,14 @@ msgstr "Αποθήκευση σε υποφάκελο"
 msgctxt "wizard.folder.videos"
 msgid "Movies"
 msgstr "Ταινίες"
+
+msgctxt "wizard.footer.skipToSave"
+msgid "Skip to Save & Queue"
+msgstr "Μετάβαση στην Αποθήκευση & Ουρά"
+
+msgctxt "wizard.footer.stepProgress"
+msgid "Step {{current}} of {{total}}"
+msgstr "Βήμα {{current}} από {{total}}"
 
 msgctxt "wizard.formats.audio"
 msgid "Audio"
@@ -2598,6 +3484,14 @@ msgstr "Το YouTube περιόρισε αυτή την ανίχνευση"
 msgctxt "wizard.formats.botWall.retryCta"
 msgid "Retry"
 msgstr "Επανάληψη"
+
+msgctxt "wizard.formats.codecFilter.all"
+msgid "All"
+msgstr "Όλα"
+
+msgctxt "wizard.formats.codecFilter.label"
+msgid "Show one codec"
+msgstr "Εμφάνιση ενός κωδικοποιητή"
 
 msgctxt "wizard.formats.convert.bitrate"
 msgid "Bitrate"
@@ -3035,25 +3929,53 @@ msgctxt "wizard.formats.savesAs.reset"
 msgid "WebM can't hold {{codec}}, so the file type went back to Auto."
 msgstr "Το WebM δεν υποστηρίζει {{codec}}, οπότε ο τύπος αρχείου επανήλθε σε Αυτόματο."
 
-msgctxt "wizard.formats.savesAs.value"
-msgid "Saves as .{{ext}}"
-msgstr "Αποθηκεύεται ως .{{ext}}"
-
 msgctxt "wizard.formats.sizeUnknown"
 msgid "Size unknown"
 msgstr "Άγνωστο μέγεθος"
 
-msgctxt "wizard.formats.skipToConfirm"
-msgid "Skip to confirm"
-msgstr "Μετάβαση στην επιβεβαίωση"
-
-msgctxt "wizard.formats.skipToConfirmTooltip"
-msgid "Uses your saved preferences for all remaining steps. To change a setting, continue step by step instead — your choice will be saved for next time."
-msgstr "Χρησιμοποιεί τις αποθηκευμένες προτιμήσεις σας για όλα τα υπόλοιπα βήματα. Για να αλλάξετε μια ρύθμιση, συνεχίστε βήμα προς βήμα — η επιλογή σας θα αποθηκευτεί για την επόμενη φορά."
-
 msgctxt "wizard.formats.sniffing"
 msgid "Sniffing out the best formats for you…"
 msgstr "Ανακαλύπτω τις καλύτερες μορφές για σένα…"
+
+msgctxt "wizard.formats.table.bitrate"
+msgid "Bitrate"
+msgstr "Ρυθμός bit"
+
+msgctxt "wizard.formats.table.choose"
+msgid "Choose a stream"
+msgstr "Επιλέξτε μια ροή"
+
+msgctxt "wizard.formats.table.codec"
+msgid "Codec"
+msgstr "Κωδικοποιητής"
+
+msgctxt "wizard.formats.table.details"
+msgid "Details"
+msgstr "Λεπτομέρειες"
+
+msgctxt "wizard.formats.table.fps"
+msgid "FPS"
+msgstr "FPS"
+
+msgctxt "wizard.formats.table.notes"
+msgid "Notes"
+msgstr "Σημειώσεις"
+
+msgctxt "wizard.formats.table.quality"
+msgid "Quality"
+msgstr "Ποιότητα"
+
+msgctxt "wizard.formats.table.range"
+msgid "Range"
+msgstr "Εύρος"
+
+msgctxt "wizard.formats.table.resolution"
+msgid "Resolution"
+msgstr "Ανάλυση"
+
+msgctxt "wizard.formats.table.size"
+msgid "Size"
+msgstr "Μέγεθος"
 
 msgctxt "wizard.formats.total"
 msgid "Total"
@@ -3066,6 +3988,14 @@ msgstr "Βίντεο"
 msgctxt "wizard.formats.withAudio"
 msgid "with audio"
 msgstr "με ήχο"
+
+msgctxt "wizard.header.backToExplore"
+msgid "Explore"
+msgstr "Εξερεύνηση"
+
+msgctxt "wizard.header.backToUrlDeck"
+msgid "URL Deck"
+msgstr "Πάνελ URL"
 
 msgctxt "wizard.listPrompt.backgroundHint"
 msgid "With {{profileName}}. If it has more than {{count}} videos, Downloads asks how many."
@@ -3182,6 +4112,14 @@ msgstr "Ρύθμιση μόνο του βίντεο που άνοιξες. Η λ
 msgctxt "wizard.listPrompt.withProfile"
 msgid "With {{profileName}}"
 msgstr "Με το προφίλ {{profileName}}"
+
+msgctxt "wizard.options.outputTitle"
+msgid "Output & Metadata Options"
+msgstr "Επιλογές εξόδου & μεταδεδομένων"
+
+msgctxt "wizard.options.sponsorBlockTitle"
+msgid "SponsorBlock Filtering"
+msgstr "Φιλτράρισμα SponsorBlock"
 
 msgctxt "wizard.output.embedChapters.description"
 msgid "Chapter markers navigable in any modern player."
@@ -3431,6 +4369,14 @@ msgctxt "wizard.playlist.headingGeneric"
 msgid "Videos to download"
 msgstr "Βίντεο για λήψη"
 
+msgctxt "wizard.playlist.inlineBatchDefault"
+msgid "Batch default"
+msgstr "Προεπιλογή παρτίδας"
+
+msgctxt "wizard.playlist.inlineProfilesToggle"
+msgid "Inline per-item profiles"
+msgstr "Ενσωματωμένα προφίλ ανά αντικείμενο"
+
 #. Plural form "one" for el: used for counts like 1.
 msgctxt "wizard.playlist.itemCount_one"
 msgid "{{count}} video"
@@ -3440,26 +4386,6 @@ msgstr "{{count}} βίντεο"
 msgctxt "wizard.playlist.itemCount_other"
 msgid "{{count}} videos"
 msgstr "{{count}} βίντεο"
-
-#. Plural form "one" for el: used for counts like 1.
-msgctxt "wizard.playlist.itemCountAudio_one"
-msgid "{{count}} track"
-msgstr "{{count}} κομμάτι"
-
-#. Plural form "other" for el: used for counts like 0, 2, 3, 4, 5, 6.
-msgctxt "wizard.playlist.itemCountAudio_other"
-msgid "{{count}} tracks"
-msgstr "{{count}} κομμάτια"
-
-#. Plural form "one" for el: used for counts like 1.
-msgctxt "wizard.playlist.itemCountBulk_one"
-msgid "{{count}} URL"
-msgstr "{{count}} σύνδεσμος"
-
-#. Plural form "other" for el: used for counts like 0, 2, 3, 4, 5, 6.
-msgctxt "wizard.playlist.itemCountBulk_other"
-msgid "{{count}} URLs"
-msgstr "{{count}} σύνδεσμοι"
 
 msgctxt "wizard.playlist.loadingItems"
 msgid "Fetching playlist…"
@@ -3533,6 +4459,10 @@ msgctxt "wizard.playlist.rangeApply"
 msgid "Apply range"
 msgstr "Εφαρμογή εύρους"
 
+msgctxt "wizard.playlist.rangeApplyShort"
+msgid "Apply"
+msgstr "Εφαρμογή"
+
 msgctxt "wizard.playlist.rangeFrom"
 msgid "From"
 msgstr "Από"
@@ -3565,19 +4495,33 @@ msgctxt "wizard.playlist.restore"
 msgid "Restore"
 msgstr "Επαναφορά"
 
+msgctxt "wizard.playlist.rowSelectionTip"
+msgid "Tip: Click any row to toggle selection"
+msgstr "Συμβουλή: Κάντε κλικ σε οποιαδήποτε σειρά για εναλλαγή επιλογής"
+
+msgctxt "wizard.playlist.searchClear"
+msgid "Clear search"
+msgstr "Εκκαθάριση αναζήτησης"
+
+msgctxt "wizard.playlist.searchEmptyDesc"
+msgid "Try another keyword or clear the filter to show all loaded items."
+msgstr "Δοκιμάστε άλλη λέξη-κλειδί ή εκκαθαρίστε το φίλτρο για να εμφανιστούν όλα τα φορτωμένα αντικείμενα."
+
+msgctxt "wizard.playlist.searchEmptyTitle"
+msgid "No matching items"
+msgstr "Δεν βρέθηκαν αντικείμενα"
+
+msgctxt "wizard.playlist.searchPlaceholder"
+msgid "Filter playlist tracks by song, artist, or URL…"
+msgstr "Φιλτράρισμα κομματιών λίστας αναπαραγωγής ανά τραγούδι, καλλιτέχνη ή URL…"
+
 msgctxt "wizard.playlist.selectAll"
 msgid "Select all"
 msgstr "Επιλογή όλων"
 
-#. Plural form "one" for el: used for counts like 1.
-msgctxt "wizard.playlist.selectedCount_one"
-msgid "{{count}} selected"
-msgstr "{{count}} επιλεγμένο"
-
-#. Plural form "other" for el: used for counts like 0, 2, 3, 4, 5, 6.
-msgctxt "wizard.playlist.selectedCount_other"
-msgid "{{count}} selected"
-msgstr "{{count}} επιλεγμένα"
+msgctxt "wizard.playlist.selectedTotalTag"
+msgid "{{selected}} of {{total}} selected"
+msgstr "{{selected}} από {{total}} επιλεγμένα"
 
 msgctxt "wizard.playlist.selectNone"
 msgid "Select none"
@@ -3586,6 +4530,10 @@ msgstr "Αποεπιλογή όλων"
 msgctxt "wizard.playlist.sortApi"
 msgid "Playlist order"
 msgstr "Σειρά αναπαραγωγής"
+
+msgctxt "wizard.playlist.sortDurationAsc"
+msgid "Shortest"
+msgstr "Συντομότερα"
 
 msgctxt "wizard.playlist.sortFetchingDates"
 msgid "Fetching upload dates…"
@@ -3652,6 +4600,10 @@ msgstr "{{count}} στοιχείο"
 msgctxt "wizard.playlistPresets.itemCount_other"
 msgid "{{count}} items"
 msgstr "{{count}} στοιχεία"
+
+msgctxt "wizard.playlistPresets.selectedCount"
+msgid "{{count}} selected"
+msgstr "{{count}} επιλεγμένα"
 
 msgctxt "wizard.playlistPresets.subhead"
 msgid "Each video resolves the chosen tier independently — heterogeneous playlists work without surprises."
@@ -3720,10 +4672,6 @@ msgstr "Αλλαγή γενικού"
 msgctxt "wizard.profileEditor.action.chooseFolder"
 msgid "Choose destination folder"
 msgstr "Επιλογή φακέλου προορισμού"
-
-msgctxt "wizard.profileEditor.action.chooseIcon"
-msgid "Choose profile icon"
-msgstr "Επιλογή εικονιδίου προφίλ"
 
 msgctxt "wizard.profileEditor.action.removeLanguage"
 msgid "Remove {{code}}"
@@ -3853,6 +4801,10 @@ msgctxt "wizard.profileEditor.dialogTitle"
 msgid "Download Profile"
 msgstr "Προφίλ λήψης"
 
+msgctxt "wizard.profileEditor.dialogTitleNamed"
+msgid "Edit profile — {{profileName}}"
+msgstr "Επεξεργασία προφίλ — {{profileName}}"
+
 msgctxt "wizard.profileEditor.error.changeGlobalDestination"
 msgid "Could not change global destination."
 msgstr "Δεν ήταν δυνατή η αλλαγή του γενικού προορισμού."
@@ -3889,10 +4841,6 @@ msgctxt "wizard.profileEditor.field.languages"
 msgid "Languages"
 msgstr "Γλώσσες"
 
-msgctxt "wizard.profileEditor.field.name"
-msgid "Profile name"
-msgstr "Όνομα προφίλ"
-
 msgctxt "wizard.profileEditor.field.nameAndIcon"
 msgid "Profile name and icon"
 msgstr "Όνομα και εικονίδιο προφίλ"
@@ -3904,6 +4852,14 @@ msgstr "Εγγενής ήχος"
 msgctxt "wizard.profileEditor.field.overridePath"
 msgid "Profile override path"
 msgstr "Διαδρομή παράκαμψης προφίλ"
+
+msgctxt "wizard.profileEditor.field.pinToUrl"
+msgid "Pin to URL quick profiles"
+msgstr "Καρφίτσωμα στα γρήγορα προφίλ URL"
+
+msgctxt "wizard.profileEditor.field.pinToUrlHint"
+msgid "Show in the 1-click switch bar on the URL screen (max {{count}})"
+msgstr "Εμφάνιση στη γραμμή εναλλαγής 1 κλικ στην οθόνη URL (μέγιστο {{count}})"
 
 msgctxt "wizard.profileEditor.field.quality"
 msgid "Quality"
@@ -3953,6 +4909,10 @@ msgctxt "wizard.profileEditor.goal.smartTv.tag"
 msgid "MP4 · H.264"
 msgstr "MP4 · H.264"
 
+msgctxt "wizard.profileEditor.howProfilePicks"
+msgid "How this profile picks"
+msgstr "Πώς επιλέγει αυτό το προφίλ"
+
 msgctxt "wizard.profileEditor.icon.archive"
 msgid "Archive"
 msgstr "Αρχείο"
@@ -3992,6 +4952,10 @@ msgstr "Podcast"
 msgctxt "wizard.profileEditor.icon.video"
 msgid "Video"
 msgstr "Βίντεο"
+
+msgctxt "wizard.profileEditor.iconSelected"
+msgid "Icon: {{label}}"
+msgstr "Εικονίδιο: {{label}}"
 
 msgctxt "wizard.profileEditor.mediaMode.audioOnly.description"
 msgid "Music or podcasts"
@@ -4041,14 +5005,6 @@ msgctxt "wizard.profileEditor.note.subtitlesOnly"
 msgid "This profile queues subtitle files only. Video, audio, SponsorBlock, and media conversion are skipped."
 msgstr "Αυτό το προφίλ βάζει στην ουρά μόνο αρχεία υποτίτλων. Το βίντεο, ο ήχος, το SponsorBlock και η μετατροπή μέσων παραλείπονται."
 
-msgctxt "wizard.profileEditor.panel.advanced.description"
-msgid "Profiles inherit the global destination unless you set a profile override."
-msgstr "Τα προφίλ κληρονομούν τον γενικό προορισμό εκτός αν ορίσετε παράκαμψη προφίλ."
-
-msgctxt "wizard.profileEditor.panel.advanced.title"
-msgid "Advanced options"
-msgstr "Σύνθετες επιλογές"
-
 msgctxt "wizard.profileEditor.panel.downloadType.description"
 msgid "Choose the primary way you want to download."
 msgstr "Επιλέξτε τον κύριο τρόπο με τον οποίο θέλετε να κατεβάζετε."
@@ -4056,6 +5012,14 @@ msgstr "Επιλέξτε τον κύριο τρόπο με τον οποίο θ�
 msgctxt "wizard.profileEditor.panel.downloadType.title"
 msgid "Download type"
 msgstr "Τύπος λήψης"
+
+msgctxt "wizard.profileEditor.panel.extras.description"
+msgid "The extra files this profile writes, and the parts it skips."
+msgstr "Τα επιπλέον αρχεία που γράφει αυτό το προφίλ και τα μέρη που παραλείπει."
+
+msgctxt "wizard.profileEditor.panel.extras.title"
+msgid "Extras"
+msgstr "Επιπλέον"
 
 msgctxt "wizard.profileEditor.panel.identity.description"
 msgid "Name and icon shown in Quick Download, Bulk URLs, and profile lists."
@@ -4078,6 +5042,14 @@ msgstr "{{count}} ενεργά"
 msgctxt "wizard.profileEditor.panel.output.title"
 msgid "Output options"
 msgstr "Επιλογές εξόδου"
+
+msgctxt "wizard.profileEditor.panel.saving.description"
+msgid "Where this profile saves, and the name each file takes."
+msgstr "Πού αποθηκεύει αυτό το προφίλ και το όνομα που παίρνει κάθε αρχείο."
+
+msgctxt "wizard.profileEditor.panel.saving.title"
+msgid "Where it saves"
+msgstr "Πού αποθηκεύει"
 
 msgctxt "wizard.profileEditor.panel.sponsorBlock.title"
 msgid "SponsorBlock"
@@ -4131,6 +5103,34 @@ msgctxt "wizard.profileEditor.subtitleSource.manualOnly"
 msgid "Manual only"
 msgstr "Μόνο χειροκίνητα"
 
+msgctxt "wizard.profileEditor.tabBadge.audio"
+msgid "Audio"
+msgstr "Ήχος"
+
+msgctxt "wizard.profileEditor.tabBadge.best"
+msgid "Best"
+msgstr "Καλύτερο"
+
+msgctxt "wizard.profileEditor.tabBadge.subtitles"
+msgid "Subs"
+msgstr "Υπότιτλοι"
+
+msgctxt "wizard.profileEditor.tabs.basics"
+msgid "Basics & Media"
+msgstr "Βασικά & Πολυμέσα"
+
+msgctxt "wizard.profileEditor.tabs.extras"
+msgid "Extras & SB"
+msgstr "Επιπλέον & SB"
+
+msgctxt "wizard.profileEditor.tabs.save"
+msgid "Where it saves"
+msgstr "Πού αποθηκεύει"
+
+msgctxt "wizard.profileEditor.tabs.subtitles"
+msgid "Subtitles"
+msgstr "Υπότιτλοι"
+
 msgctxt "wizard.profileSwitchRow.helpAria"
 msgid "{{label}} help"
 msgstr "Βοήθεια για {{label}}"
@@ -4158,14 +5158,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.areas.subtitles"
 msgid "subtitles"
 msgstr "υπότιτλοι"
-
-msgctxt "wizard.review.callout.body"
-msgid "Subtitles, SponsorBlock, extras like the thumbnail, folder and file name used to be separate steps. Click a row to change it."
-msgstr "Οι υπότιτλοι, το SponsorBlock, τα επιπλέον όπως η μικρογραφία, ο φάκελος και το όνομα αρχείου ήταν παλιότερα ξεχωριστά βήματα. Κάντε κλικ σε μια γραμμή για να την αλλάξετε."
-
-msgctxt "wizard.review.callout.title"
-msgid "All the other settings are on this page now"
-msgstr "Όλες οι άλλες ρυθμίσεις βρίσκονται τώρα σε αυτή τη σελίδα"
 
 msgctxt "wizard.review.changed"
 msgid "Changed from {{profile}}: {{areas}}. Applies to this download only."
@@ -4214,10 +5206,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.rows.subtitles"
 msgid "Subtitles"
 msgstr "Υπότιτλοι"
-
-msgctxt "wizard.review.rowsHeading"
-msgid "Everything else"
-msgstr "Όλα τα υπόλοιπα"
 
 msgctxt "wizard.review.save.action"
 msgid "Save profile"
@@ -4355,9 +5343,17 @@ msgctxt "wizard.steps.folder"
 msgid "Save"
 msgstr "Αποθήκευση"
 
+msgctxt "wizard.steps.formatAndQuality"
+msgid "Format & Quality"
+msgstr "Μορφή & Ποιότητα"
+
 msgctxt "wizard.steps.formats"
 msgid "Format"
 msgstr "Μορφή"
+
+msgctxt "wizard.steps.options"
+msgid "SponsorBlock & Output"
+msgstr "SponsorBlock & Έξοδος"
 
 msgctxt "wizard.steps.output"
 msgid "Output"
@@ -4383,6 +5379,10 @@ msgctxt "wizard.steps.review"
 msgid "Review"
 msgstr "Επισκόπηση"
 
+msgctxt "wizard.steps.saveAndQueue"
+msgid "Save & Queue"
+msgstr "Αποθήκευση & Ουρά"
+
 msgctxt "wizard.steps.sponsorblock"
 msgid "SponsorBlock"
 msgstr "SponsorBlock"
@@ -4394,6 +5394,10 @@ msgstr "Υπότιτλοι"
 msgctxt "wizard.steps.url"
 msgid "URL"
 msgstr "URL"
+
+msgctxt "wizard.stepsNav"
+msgid "Download steps"
+msgstr "Βήματα λήψης"
 
 msgctxt "wizard.subtitles.autoAssNote"
 msgid "Auto-captions will be saved as SRT instead of ASS — for YouTube videos they're cleaned of rolling-cue duplication, which our ASS converter can't replicate yet."
@@ -4463,13 +5467,53 @@ msgctxt "wizard.subtitles.sectionManual"
 msgid "Manual"
 msgstr "Χειροκίνητο"
 
+msgctxt "wizard.summary.estimated"
+msgid "Estimated"
+msgstr "Εκτιμώμενο"
+
+msgctxt "wizard.summary.extras"
+msgid "Extras"
+msgstr "Επιπλέον"
+
+msgctxt "wizard.summary.format"
+msgid "Format"
+msgstr "Μορφή"
+
+msgctxt "wizard.summary.label"
+msgid "What this download will do"
+msgstr "Τι θα κάνει αυτή η λήψη"
+
+msgctxt "wizard.summary.notSet"
+msgid "Not set"
+msgstr "Δεν έχει οριστεί"
+
+msgctxt "wizard.summary.savingTo"
+msgid "Saving to"
+msgstr "Αποθήκευση σε"
+
+msgctxt "wizard.summary.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "wizard.summary.subtitles"
+msgid "Subtitles"
+msgstr "Υπότιτλοι"
+
+msgctxt "wizard.summary.unknownSize"
+msgid "Not known"
+msgstr "Άγνωστο"
+
+msgctxt "wizard.summary.untitled"
+msgid "Not probed yet"
+msgstr "Δεν έχει εξεταστεί ακόμα"
+
 msgctxt "wizard.tabsNavAria"
 msgid "Download profile navigation"
 msgstr "Πλοήγηση προφίλ λήψης"
 
-msgctxt "wizard.url.advanced"
-msgid "Advanced"
-msgstr "Για προχωρημένους"
+msgctxt "wizard.title"
+msgid "Interactive Download"
+msgstr "Διαδραστική λήψη"
 
 msgctxt "wizard.url.autoRemoveCompleted.description"
 msgid "Takes a download off the Downloads list a few seconds after it finishes. The files stay in your folder; failed and cancelled downloads stay in the list."
@@ -4490,14 +5534,6 @@ msgstr "Επανάληψη αποτυχημένων λήψεων"
 msgctxt "wizard.url.autoRetry.unit"
 msgid "times"
 msgstr "φορές"
-
-msgctxt "wizard.url.bulkButton"
-msgid "Bulk URLs"
-msgstr "Μαζικά URL"
-
-msgctxt "wizard.url.bulkTooltip"
-msgid "Add and queue multiple URLs."
-msgstr "Πρόσθεσε και βάλε στην ουρά πολλά URL."
 
 msgctxt "wizard.url.clearAria"
 msgid "Clear URL"
@@ -4523,10 +5559,6 @@ msgctxt "wizard.url.clipboard.readFailed"
 msgid "Couldn't read the clipboard — paste the link into the field instead"
 msgstr "Δεν ήταν δυνατή η ανάγνωση του πρόχειρου — επικόλλησε τον σύνδεσμο στο πεδίο"
 
-msgctxt "wizard.url.clipboard.replacedLink"
-msgid "Replaced with copied link"
-msgstr "Αντικαταστάθηκε με τον αντιγραμμένο σύνδεσμο"
-
 msgctxt "wizard.url.clipboard.toggle"
 msgid "Watch clipboard"
 msgstr "Παρακολούθηση πρόχειρου"
@@ -4534,10 +5566,6 @@ msgstr "Παρακολούθηση πρόχειρου"
 msgctxt "wizard.url.clipboard.toggleDescription"
 msgid "Auto-fill the URL field when you copy a video link."
 msgstr "Αυτόματη συμπλήρωση του πεδίου URL όταν αντιγράφεις σύνδεσμο YouTube."
-
-msgctxt "wizard.url.clipboard.undo"
-msgid "Undo"
-msgstr "Αναίρεση"
 
 msgctxt "wizard.url.closeToTray.toggle"
 msgid "Hide to tray on close"
@@ -4603,10 +5631,6 @@ msgctxt "wizard.url.cookies.enabledButNoFile"
 msgid "Pick a file to use cookies"
 msgstr "Επέλεξε αρχείο για χρήση cookies"
 
-msgctxt "wizard.url.cookies.exploreDescription"
-msgid "Uses your Explore sign-in only when a download needs it."
-msgstr "Χρησιμοποιεί τη σύνδεσή σου στην Εξερεύνηση μόνο όταν τη χρειάζεται μια λήψη."
-
 msgctxt "wizard.url.cookies.exploreDisabled"
 msgid "The Explore tab is off, so downloads don't use your Explore sign-in. Turn it on under Explore below."
 msgstr "Η καρτέλα Εξερεύνηση είναι απενεργοποιημένη, οπότε οι λήψεις δεν χρησιμοποιούν τη σύνδεσή σου στην Εξερεύνηση. Ενεργοποίησέ την στην ενότητα Εξερεύνηση παρακάτω."
@@ -4635,6 +5659,22 @@ msgctxt "wizard.url.cookies.placeholder"
 msgid "No file selected"
 msgstr "Δεν έχει επιλεγεί αρχείο"
 
+msgctxt "wizard.url.cookies.profileHelp"
+msgid "For a browser that isn't listed, like Floorp, Helium or Falkon, pick the one it's built on (Firefox or Chromium) and choose its profile folder. If you don't see the folder, type its path in the folder dialog."
+msgstr "Για ένα πρόγραμμα περιήγησης που δεν αναφέρεται, όπως το Floorp, το Helium ή το Falkon, επιλέξτε αυτό στο οποίο βασίζεται (Firefox ή Chromium) και επιλέξτε τον φάκελο προφίλ του. Αν δεν βλέπετε τον φάκελο, πληκτρολογήστε τη διαδρομή του στο παράθυρο διαλόγου φακέλων."
+
+msgctxt "wizard.url.cookies.profileHiddenLinux"
+msgid "Profile folders are hidden: press Ctrl+H in the folder dialog to show them."
+msgstr "Οι φάκελοι προφίλ είναι κρυφοί: πατήστε Ctrl+H στο παράθυρο διαλόγου φακέλων για να τους εμφανίσετε."
+
+msgctxt "wizard.url.cookies.profileLabel"
+msgid "Profile folder (optional)"
+msgstr "Φάκελος προφίλ (προαιρετικό)"
+
+msgctxt "wizard.url.cookies.profilePlaceholder"
+msgid "The browser's default profile"
+msgstr "Το προεπιλεγμένο προφίλ του προγράμματος περιήγησης"
+
 msgctxt "wizard.url.cookies.recommended"
 msgid "Recommended"
 msgstr "Προτεινόμενο"
@@ -4642,6 +5682,14 @@ msgstr "Προτεινόμενο"
 msgctxt "wizard.url.cookies.risk"
 msgid "Risk: a cookies.txt contains every logged-in session for that browser — keep it private."
 msgstr "Κίνδυνος: το cookies.txt περιέχει κάθε συνδεδεμένη συνεδρία του προγράμματος περιήγησης — κράτα το ιδιωτικό."
+
+msgctxt "wizard.url.cookies.signInStoppedWorking"
+msgid "{{site}} stopped working with your sign-in"
+msgstr "Ο ιστότοπος {{site}} σταμάτησε να λειτουργεί με τη σύνδεσή σας"
+
+msgctxt "wizard.url.cookies.signInStoppedWorkingDetail"
+msgid "Downloads from {{site}} now run signed out. Sign in to {{site}} again in <explore>Explore</explore>, and Creelbox will use it."
+msgstr "Οι λήψεις από τον {{site}} εκτελούνται πλέον αποσυνδεδεμένες. Συνδεθείτε ξανά στον {{site}} στην <explore>Εξερεύνηση</explore> και το Creelbox θα τη χρησιμοποιήσει."
 
 msgctxt "wizard.url.cookies.sourceBrowser"
 msgid "Browser"
@@ -4666,6 +5714,192 @@ msgstr "Απενεργοποιημένο"
 msgctxt "wizard.url.cookies.toggleDescription"
 msgid "Helps with videos your own account can watch, like your private videos."
 msgstr "Βοηθά με βίντεο που μπορεί να δει ο δικός σου λογαριασμός, όπως τα ιδιωτικά σου βίντεο."
+
+msgctxt "wizard.url.cookies.useSignInAgain"
+msgid "Use my sign-in again"
+msgstr "Χρήση της σύνδεσής μου ξανά"
+
+msgctxt "wizard.url.deck.allProfiles"
+msgid "All {{count}} profiles & custom"
+msgstr "Όλα τα {{count}} προφίλ & προσαρμοσμένα"
+
+msgctxt "wizard.url.deck.autoDownloadHint"
+msgid "A link you copy starts straight away with {{profileName}}"
+msgstr "Ένας σύνδεσμος που αντιγράφετε ξεκινά αμέσως με το {{profileName}}"
+
+msgctxt "wizard.url.deck.autoDownloadTitle"
+msgid "Auto-download copied links"
+msgstr "Αυτόματη λήψη αντιγραμμένων συνδέσμων"
+
+msgctxt "wizard.url.deck.batchPlaceholder"
+msgid "Paste multiple URLs (one per line) — Creelbox automatically removes duplicates…"
+msgstr "Επικολλήστε πολλαπλά URL (ένα ανά γραμμή) — Το Creelbox αφαιρεί αυτόματα τα διπλότυπα…"
+
+#. Plural form "one" for el: used for counts like 1.
+msgctxt "wizard.url.deck.batchPull_one"
+msgid "Pull {{count}} URL"
+msgstr "Λήψη {{count}} URL"
+
+#. Plural form "other" for el: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.batchPull_other"
+msgid "Pull {{count}} URLs"
+msgstr "Λήψη {{count}} URL"
+
+#. Plural form "one" for el: used for counts like 1.
+msgctxt "wizard.url.deck.batchReady_one"
+msgid "Ready {{count}} URL"
+msgstr "Έτοιμο {{count}} URL"
+
+#. Plural form "other" for el: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.batchReady_other"
+msgid "Ready {{count}} URLs"
+msgstr "Έτοιμα {{count}} URL"
+
+msgctxt "wizard.url.deck.batchRemove"
+msgid "Remove {{url}}"
+msgstr "Αφαίρεση {{url}}"
+
+msgctxt "wizard.url.deck.batchScope"
+msgid "Applies the active profile to every item"
+msgstr "Εφαρμόζει το ενεργό προφίλ σε κάθε αντικείμενο"
+
+msgctxt "wizard.url.deck.clipboardDismiss"
+msgid "Dismiss"
+msgstr "Απόρριψη"
+
+msgctxt "wizard.url.deck.clipboardTitle"
+msgid "Link on clipboard"
+msgstr "Σύνδεσμος στο πρόχειρο"
+
+msgctxt "wizard.url.deck.clipboardUse"
+msgid "Use link"
+msgstr "Χρήση συνδέσμου"
+
+#. Plural form "one" for el: used for counts like 1.
+msgctxt "wizard.url.deck.dedupe_one"
+msgid "{{count}} duplicate cleaned"
+msgstr "{{count}} διπλότυπο καθαρίστηκε"
+
+#. Plural form "other" for el: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.dedupe_other"
+msgid "{{count}} duplicates cleaned"
+msgstr "{{count}} διπλότυπα καθαρίστηκαν"
+
+msgctxt "wizard.url.deck.headingAccent"
+msgid "pull it clean."
+msgstr "κατεβάστε το καθαρά."
+
+msgctxt "wizard.url.deck.headingLead"
+msgid "Drop a link,"
+msgstr "Αποθέστε έναν σύνδεσμο,"
+
+msgctxt "wizard.url.deck.modeBatch"
+msgid "Batch Paste"
+msgstr "Επικόλληση παρτίδας"
+
+msgctxt "wizard.url.deck.modeLabel"
+msgid "One link or a list"
+msgstr "Ένας σύνδεσμος ή μια λίστα"
+
+msgctxt "wizard.url.deck.modeSmart"
+msgid "Smart URL"
+msgstr "Έξυπνο URL"
+
+msgctxt "wizard.url.deck.output"
+msgid "Output"
+msgstr "Έξοδος"
+
+#. Plural form "one" for el: used for counts like 1.
+msgctxt "wizard.url.deck.peekEntries_one"
+msgid "{{count}} item"
+msgstr "{{count}} αντικείμενο"
+
+#. Plural form "other" for el: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.peekEntries_other"
+msgid "{{count}} items"
+msgstr "{{count}} αντικείμενα"
+
+msgctxt "wizard.url.deck.peekFailed"
+msgid "Could not read this link. The buttons below still work."
+msgstr "Δεν ήταν δυνατή η ανάγνωση αυτού του συνδέσμου. Τα παρακάτω κουμπιά εξακολουθούν να λειτουργούν."
+
+msgctxt "wizard.url.deck.peekLooking"
+msgid "Reading the link…"
+msgstr "Ανάγνωση του συνδέσμου…"
+
+msgctxt "wizard.url.deck.peekPickTracks"
+msgid "Pick tracks"
+msgstr "Επιλογή κομματιών"
+
+msgctxt "wizard.url.deck.peekSizeApprox"
+msgid "~{{size}} est."
+msgstr "~{{size}} εκτ."
+
+msgctxt "wizard.url.deck.peekWillPull"
+msgid "Will pull: {{what}}"
+msgstr "Θα κατεβάσει: {{what}}"
+
+msgctxt "wizard.url.deck.pinnedDockCount"
+msgid "{{used}} / {{total}} pinned"
+msgstr "{{used}} / {{total}} καρφιτσωμένα"
+
+msgctxt "wizard.url.deck.pinnedDockMeta"
+msgid "Drag cards here to reorder • Click pin on any profile below"
+msgstr "Σύρετε κάρτες εδώ για αναδιάταξη • Κάντε κλικ στην καρφίτσα σε οποιοδήποτε προφίλ παρακάτω"
+
+msgctxt "wizard.url.deck.pinnedDockTitle"
+msgid "URL quick profiles — 1-click switch"
+msgstr "Γρήγορα προφίλ URL — εναλλαγή 1 κλικ"
+
+msgctxt "wizard.url.deck.placeholder"
+msgid "Paste any URL — or multiple links (one per line)…"
+msgstr "Επικολλήστε οποιοδήποτε URL — ή πολλαπλούς συνδέσμους (ένα ανά γραμμή)…"
+
+msgctxt "wizard.url.deck.pullsClear"
+msgid "Clear completed"
+msgstr "Εκκαθάριση ολοκληρωμένων"
+
+#. Plural form "one" for el: used for counts like 1.
+msgctxt "wizard.url.deck.pullsMore_one"
+msgid "{{count}} more in Downloads"
+msgstr "{{count}} ακόμα στις Λήψεις"
+
+#. Plural form "other" for el: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.pullsMore_other"
+msgid "{{count}} more in Downloads"
+msgstr "{{count}} ακόμα στις Λήψεις"
+
+msgctxt "wizard.url.deck.pullsOpen"
+msgid "Open Downloads"
+msgstr "Άνοιγμα Λήψεων"
+
+msgctxt "wizard.url.deck.pullsTitle"
+msgid "Active & recent pulls"
+msgstr "Ενεργές & πρόσφατες λήψεις"
+
+msgctxt "wizard.url.deck.quickProfiles"
+msgid "Quick profiles — 1-click switch"
+msgstr "Γρήγορα προφίλ — εναλλαγή 1 κλικ"
+
+msgctxt "wizard.url.deck.ready"
+msgid "YouTube & 2,000+ sites ready"
+msgstr "YouTube & 2.000+ ιστότοποι έτοιμοι"
+
+msgctxt "wizard.url.deck.smartDisabledHint"
+msgid "Batch mode stays on while multiple links are in the box."
+msgstr "Η λειτουργία παρτίδας παραμένει ενεργή όσο υπάρχουν πολλαπλοί σύνδεσμοι στο πλαίσιο."
+
+msgctxt "wizard.url.deck.subtitle"
+msgid "Paste a single video, playlist, or multiple URLs — Creelbox adapts automatically."
+msgstr "Επικολλήστε ένα μεμονωμένο βίντεο, λίστα αναπαραγωγής ή πολλαπλά URL — Το Creelbox προσαρμόζεται αυτόματα."
+
+msgctxt "wizard.url.deck.switchProfile"
+msgid "Switch profile"
+msgstr "Εναλλαγή προφίλ"
+
+msgctxt "wizard.url.deck.title"
+msgid "URL stream deck"
+msgstr "Πάνελ ροής URL"
 
 msgctxt "wizard.url.downloadConnections.description"
 msgid "Speeds up large downloads by fetching several parts of a video at once. Higher values raise the chance a site limits you."
@@ -4787,14 +6021,6 @@ msgctxt "wizard.url.hotkey.reset"
 msgid "Reset to default"
 msgstr "Επαναφορά στις προεπιλογές"
 
-msgctxt "wizard.url.hotkey.sectionDescription"
-msgid "Download whatever link you copy, from any app, without opening Creelbox."
-msgstr "Κατεβάστε οποιονδήποτε σύνδεσμο αντιγράψατε, από οποιαδήποτε εφαρμογή, χωρίς να ανοίξετε το Creelbox."
-
-msgctxt "wizard.url.hotkey.sectionTitle"
-msgid "Global hotkey"
-msgstr "Καθολική συντόμευση"
-
 msgctxt "wizard.url.hotkey.test"
 msgid "Test"
 msgstr "Δοκιμή"
@@ -4843,17 +6069,9 @@ msgctxt "wizard.url.limitRate.off"
 msgid "Off"
 msgstr "Ανενεργό"
 
-msgctxt "wizard.url.mascotBusy"
-msgid "Downloading in the background… I can multitask 😎"
-msgstr "Λήψη στο παρασκήνιο… Ξέρω να κάνω πολλά μαζί 😎"
-
 msgctxt "wizard.url.mascotCollection"
 msgid "Quick queues loaded items with {{profileName}}. Interactive lets you inspect or select items first."
 msgstr "Η Γρήγορη λήψη βάζει στην ουρά τα φορτωμένα στοιχεία με το {{profileName}}. Η Διαδραστική λήψη σου επιτρέπει να τα ελέγξεις ή να τα επιλέξεις πρώτα."
-
-msgctxt "wizard.url.mascotIdle"
-msgid "Drop a link and let Creelbox pull it ✨"
-msgstr "Ρίξε έναν σύνδεσμο και άσε το Creelbox να το κατεβάσει ✨"
 
 msgctxt "wizard.url.mascotSingle"
 msgid "Quick starts one download with {{profileName}}. Use Interactive for one-off changes."
@@ -4955,17 +6173,9 @@ msgctxt "wizard.url.openedLink.added"
 msgid "Link opened in Creelbox"
 msgstr "Ο σύνδεσμος άνοιξε στο Creelbox"
 
-msgctxt "wizard.url.openedLink.replaced"
-msgid "Replaced with the link opened in Creelbox"
-msgstr "Αντικαταστάθηκε με τον σύνδεσμο που άνοιξε στο Creelbox"
-
 msgctxt "wizard.url.pasteLink"
 msgid "Paste link"
 msgstr "Επικόλληση συνδέσμου"
-
-msgctxt "wizard.url.placeholder"
-msgid "https://..."
-msgstr "https://www.youtube.com/watch?v=..."
 
 msgctxt "wizard.url.playlistProbeLimit.current"
 msgid "Current limit: {{count}} items"
@@ -5091,9 +6301,17 @@ msgctxt "wizard.url.playlistScope.to"
 msgid "to"
 msgstr "έως"
 
+msgctxt "wizard.url.profile.active"
+msgid "Active"
+msgstr "Ενεργό"
+
 msgctxt "wizard.url.profile.activeLabel"
 msgid "Active profile"
 msgstr "Ενεργό προφίλ"
+
+msgctxt "wizard.url.profile.activeUnpinned"
+msgid "Active: {{profileName}} (not pinned)"
+msgstr "Ενεργό: {{profileName}} (δεν είναι καρφιτσωμένο)"
 
 msgctxt "wizard.url.profile.badgeBuiltIn"
 msgid "Built-in"
@@ -5107,9 +6325,21 @@ msgctxt "wizard.url.profile.badgeDisabled"
 msgid "Hidden"
 msgstr "Κρυφό"
 
+msgctxt "wizard.url.profile.badgeGlobal"
+msgid "Global"
+msgstr "Καθολικό"
+
 msgctxt "wizard.url.profile.badgeModified"
 msgid "Modified"
 msgstr "Τροποποιημένο"
+
+msgctxt "wizard.url.profile.badgeOff"
+msgid "Off"
+msgstr "Απενεργοποιημένο"
+
+msgctxt "wizard.url.profile.badgeOn"
+msgid "On"
+msgstr "Ενεργοποιημένο"
 
 msgctxt "wizard.url.profile.builtinName.audio-only"
 msgid "Audio only"
@@ -5163,9 +6393,37 @@ msgctxt "wizard.url.profile.builtinName.subtitles-only"
 msgid "Subtitles only"
 msgstr "Μόνο υπότιτλοι"
 
+msgctxt "wizard.url.profile.capabilityOverride"
+msgid "Override"
+msgstr "Παράκαμψη"
+
+msgctxt "wizard.url.profile.capabilitySponsorBlock"
+msgid "SB"
+msgstr "SB"
+
+msgctxt "wizard.url.profile.capabilitySubtitles"
+msgid "+Subs"
+msgstr "+Υπότιτλοι"
+
 msgctxt "wizard.url.profile.changeGlobalDestination"
 msgid "Change global destination"
 msgstr "Αλλαγή καθολικού προορισμού"
+
+msgctxt "wizard.url.profile.chooseFolder"
+msgid "Choose another folder…"
+msgstr "Επιλογή άλλου φακέλου…"
+
+msgctxt "wizard.url.profile.custom"
+msgid "Custom"
+msgstr "Προσαρμοσμένο"
+
+msgctxt "wizard.url.profile.density.grid"
+msgid "Grid view"
+msgstr "Προβολή πλέγματος"
+
+msgctxt "wizard.url.profile.density.list"
+msgid "Compact list"
+msgstr "Συμπαγής λίστα"
 
 msgctxt "wizard.url.profile.destinationDetail.global"
 msgid "Using global destination"
@@ -5199,17 +6457,61 @@ msgctxt "wizard.url.profile.editActive"
 msgid "Edit active profile"
 msgstr "Επεξεργασία ενεργού προφίλ"
 
-msgctxt "wizard.url.profile.enableHint"
-msgid "Hidden profiles stay here but disappear from every profile picker."
-msgstr "Τα κρυφά προφίλ παραμένουν εδώ, αλλά εξαφανίζονται από κάθε επιλογέα."
+msgctxt "wizard.url.profile.emptySlotHint"
+msgid "Pin below"
+msgstr "Καρφίτσωμα παρακάτω"
+
+msgctxt "wizard.url.profile.emptySlotTitle"
+msgid "Slot #{{index}}"
+msgstr "Θέση #{{index}}"
 
 msgctxt "wizard.url.profile.enableToggleAria"
 msgid "Show profile in pickers: {{profileName}}"
 msgstr "Εμφάνιση προφίλ στις επιλογές: {{profileName}}"
 
+msgctxt "wizard.url.profile.filter.all"
+msgid "All"
+msgstr "Όλα"
+
+msgctxt "wizard.url.profile.filter.audio"
+msgid "Audio & subs"
+msgstr "Ήχος & υπότιτλοι"
+
+msgctxt "wizard.url.profile.filter.custom"
+msgid "Custom"
+msgstr "Προσαρμοσμένο"
+
+msgctxt "wizard.url.profile.filter.hidden"
+msgid "Hidden"
+msgstr "Κρυφά"
+
+msgctxt "wizard.url.profile.filter.pinned"
+msgid "Pinned to URL"
+msgstr "Καρφιτσωμένα στο URL"
+
+msgctxt "wizard.url.profile.filter.video"
+msgid "Video"
+msgstr "Βίντεο"
+
+msgctxt "wizard.url.profile.hidden"
+msgid "Hidden"
+msgstr "Κρυφά"
+
+msgctxt "wizard.url.profile.hiddenToggle"
+msgid "Hidden"
+msgstr "Κρυφά"
+
 msgctxt "wizard.url.profile.lastEnabledHint"
 msgid "Keep at least one profile available."
 msgstr "Διατηρήστε τουλάχιστον ένα διαθέσιμο προφίλ."
+
+msgctxt "wizard.url.profile.libraryEmpty"
+msgid "No profile matches that."
+msgstr "Κανένα προφίλ δεν ταιριάζει με αυτό."
+
+msgctxt "wizard.url.profile.libraryEmptyClear"
+msgid "Clear search and filter"
+msgstr "Εκκαθάριση αναζήτησης και φίλτρου"
 
 msgctxt "wizard.url.profile.manageProfiles"
 msgid "Manage profiles"
@@ -5222,6 +6524,10 @@ msgstr "Άλλαξε το ενεργό προφίλ για Γρήγορη λήψ
 msgctxt "wizard.url.profile.menuTitle"
 msgid "Switch profile"
 msgstr "Αλλαγή προφίλ"
+
+msgctxt "wizard.url.profile.modified"
+msgid "Modified"
+msgstr "Τροποποιημένο"
 
 msgctxt "wizard.url.profile.movableProfile"
 msgid "movable profile"
@@ -5259,29 +6565,49 @@ msgctxt "wizard.url.profile.outputMissing"
 msgid "This profile saves to a folder that isn't set. Choose a folder in the profile, or set it back to the default."
 msgstr "Αυτό το προφίλ αποθηκεύει σε φάκελο που δεν έχει οριστεί. Διάλεξε έναν φάκελο στο προφίλ ή επανάφερέ το στην προεπιλογή."
 
-msgctxt "wizard.url.profile.panelDescription"
-msgid "Create, select, edit, or remove reusable download setups."
-msgstr "Δημιουργήστε, επιλέξτε, επεξεργαστείτε ή αφαιρέστε επαναχρησιμοποιήσιμες ρυθμίσεις λήψης."
-
 msgctxt "wizard.url.profile.panelTitle"
 msgid "Download Profiles"
 msgstr "Προφίλ λήψης"
+
+msgctxt "wizard.url.profile.pinAria"
+msgid "Pin {{profileName}} to the URL screen"
+msgstr "Καρφίτσωμα {{profileName}} στην οθόνη URL"
+
+msgctxt "wizard.url.profile.pinnedFull"
+msgid "The URL screen shows {{count}} at a time. Pin more and they wait for a free slot."
+msgstr "Η οθόνη URL εμφανίζει {{count}} τη φορά. Καρφιτσώστε περισσότερα και θα περιμένουν για μια ελεύθερη θέση."
+
+msgctxt "wizard.url.profile.previewOnUrl"
+msgid "Preview on URL screen"
+msgstr "Προεπισκόπηση στην οθόνη URL"
 
 msgctxt "wizard.url.profile.remove"
 msgid "Remove"
 msgstr "Αφαίρεση"
 
-msgctxt "wizard.url.profile.reorderHint"
-msgid "Drag a profile to move it. Every profile picker follows this order."
-msgstr "Σύρε ένα προφίλ για να το μετακινήσεις. Κάθε επιλογέας προφίλ ακολουθεί αυτή τη σειρά."
-
 msgctxt "wizard.url.profile.reset"
 msgid "Reset"
 msgstr "Επαναφορά"
 
+msgctxt "wizard.url.profile.resetOrder"
+msgid "Reset order"
+msgstr "Επαναφορά σειράς"
+
 msgctxt "wizard.url.profile.savesTo"
 msgid "Saves to"
 msgstr "Αποθηκεύεται σε"
+
+msgctxt "wizard.url.profile.searchLabel"
+msgid "Search profiles"
+msgstr "Αναζήτηση προφίλ"
+
+msgctxt "wizard.url.profile.searchPlaceholder"
+msgid "Search profiles, 4K, H.264…"
+msgstr "Αναζήτηση προφίλ, 4K, H.264…"
+
+msgctxt "wizard.url.profile.selected"
+msgid "Selected"
+msgstr "Επιλεγμένο"
 
 msgctxt "wizard.url.profile.switchAria"
 msgid "Switch download profile: {{profileName}}"
@@ -5290,6 +6616,30 @@ msgstr "Αλλαγή προφίλ λήψης: {{profileName}}"
 msgctxt "wizard.url.profile.switchTitle"
 msgid "Switch download profile"
 msgstr "Αλλαγή προφίλ λήψης"
+
+msgctxt "wizard.url.profile.unpinAria"
+msgid "Unpin {{profileName}} from the URL screen"
+msgstr "Ξεκαρφίτσωμα {{profileName}} από την οθόνη URL"
+
+msgctxt "wizard.url.profile.urlSlot"
+msgid "URL #{{index}}"
+msgstr "URL #{{index}}"
+
+msgctxt "wizard.url.profile.use"
+msgid "Use"
+msgstr "Χρήση"
+
+msgctxt "wizard.url.profile.useGlobalFolder"
+msgid "Use the global folder"
+msgstr "Χρήση του καθολικού φακέλου"
+
+msgctxt "wizard.url.profile.visible"
+msgid "Visible"
+msgstr "Ορατό"
+
+msgctxt "wizard.url.profile.visibleBadge"
+msgid "{{visible}} visible • {{pinned}} pinned to URL"
+msgstr "{{visible}} ορατά • {{pinned}} καρφιτσωμένα στο URL"
 
 msgctxt "wizard.url.proxy.clear"
 msgid "Clear"
@@ -5342,54 +6692,6 @@ msgstr "Αποστολή ανώνυμου σήματος και αναφορών
 msgctxt "wizard.url.reports.toggleDescription"
 msgid "No tracking. Once a day, an anonymous heartbeat sends the app version, install channel, OS, language, country and roughly how long ago Creelbox was installed, so we can count active and new users. When Creelbox sets up or updates its download engine or media tools, it also reports whether that worked and roughly how long it took. No IDs, URLs, video titles or filenames."
 msgstr "Χωρίς παρακολούθηση. Μία φορά την ημέρα, ένα ανώνυμο σήμα στέλνει την έκδοση της εφαρμογής, το κανάλι εγκατάστασης, το λειτουργικό σύστημα, τη γλώσσα, τη χώρα και περίπου πόσο καιρό πριν εγκαταστάθηκε το Creelbox, για να μετράμε τους ενεργούς και τους νέους χρήστες. Όταν το Creelbox ρυθμίζει ή ενημερώνει τη μηχανή λήψης ή τα εργαλεία πολυμέσων, αναφέρει επίσης αν τα κατάφερε και περίπου πόσο χρόνο πήρε. Χωρίς αναγνωριστικά, URL, τίτλους βίντεο ή ονόματα αρχείων."
-
-msgctxt "wizard.url.settings.behaviorDescription"
-msgid "Global behavior that affects profile-driven downloads too."
-msgstr "Γενική συμπεριφορά που επηρεάζει και τις λήψεις που ελέγχονται από προφίλ."
-
-msgctxt "wizard.url.settings.behaviorHeading"
-msgid "Download behavior"
-msgstr "Συμπεριφορά λήψης"
-
-msgctxt "wizard.url.settings.inputHeading"
-msgid "Input"
-msgstr "Είσοδος"
-
-msgctxt "wizard.url.style.aurora.description"
-msgid "Glass panels over a moving sky. Needs graphics acceleration."
-msgstr "Γυάλινα πάνελ πάνω από έναν κινούμενο ουρανό. Απαιτεί επιτάχυνση γραφικών."
-
-msgctxt "wizard.url.style.aurora.label"
-msgid "Aurora"
-msgstr "Aurora"
-
-msgctxt "wizard.url.style.minimal.description"
-msgid "Solid, quiet surfaces. Runs light on any computer."
-msgstr "Συμπαγείς, ήρεμες επιφάνειες. Τρέχει ελαφριά σε κάθε υπολογιστή."
-
-msgctxt "wizard.url.style.minimal.label"
-msgid "Minimal"
-msgstr "Μινιμαλιστικό"
-
-msgctxt "wizard.url.style.modeDescription"
-msgid "Both styles come in light and dark."
-msgstr "Και τα δύο στιλ διατίθενται σε ανοιχτόχρωμη και σκούρα εμφάνιση."
-
-msgctxt "wizard.url.style.modeLabel"
-msgid "Style"
-msgstr "Στιλ"
-
-msgctxt "wizard.url.style.panelDescription"
-msgid "How Creelbox looks. Switch between light and dark in the footer."
-msgstr "Πώς φαίνεται το Creelbox. Εναλλάξου μεταξύ ανοιχτόχρωμης και σκούρας εμφάνισης στο υποσέλιδο."
-
-msgctxt "wizard.url.style.panelTitle"
-msgid "Appearance"
-msgstr "Εμφάνιση"
-
-msgctxt "wizard.url.style.unavailableNotice"
-msgid "{{style}} needs graphics acceleration, which isn't available right now, so Creelbox is showing {{fallback}}."
-msgstr "Το {{style}} χρειάζεται επιτάχυνση γραφικών, που δεν είναι διαθέσιμη αυτή τη στιγμή, γι' αυτό το Creelbox δείχνει {{fallback}}."
 
 msgctxt "wizard.url.tabs.profiles"
 msgid "Profiles"

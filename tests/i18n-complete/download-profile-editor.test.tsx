@@ -19,7 +19,7 @@ describe('DownloadProfileEditor in a translated locale', () => {
 
 			expect(await screen.findByText('Profilidentität')).toBeInTheDocument()
 			expect(screen.getByText('Download-Typ')).toBeInTheDocument()
-			expect(screen.getByLabelText('Profilsymbol wählen')).toBeInTheDocument()
+			expect(screen.getByLabelText('Profilsymbol')).toBeInTheDocument()
 			// A missing catalog entry renders the key itself, which still satisfies
 			// a testid-based assertion.
 			expect(document.body.textContent).not.toMatch(/wizard\.profileEditor\./)

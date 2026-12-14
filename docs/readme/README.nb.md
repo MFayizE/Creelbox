@@ -6,22 +6,22 @@
   <img alt="Creelbox" src="../../brand/logo/wordmark-primary.svg" height="58">
 </picture>
 
-Gratis nedlaster med åpen kildekode for YouTube og over 2000 nettsteder, med innebygd nettleser. For Windows, macOS og Linux.
+**Den universelle videonedlasteren for skrivebordet** for YouTube og over 2000 andre nettsteder — med en ekte innebygd nettleser.<br />Gratis, åpen kildekode og din til odel og eie på **Windows, macOS og Linux**.
 
-**No ads. No accounts. No upsell. Nothing leaves your machine but the download itself.**
+**Ingen reklame. Ingen kontoer. Ingen mersalg. Ingenting forlater maskinen din bortsett fra selve nedlastingen.**
 
-[![Utgivelse](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Bygg](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Lisens](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Språk](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![Utgivelse](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Bygg](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Plattformer](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Lisens](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Språk](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**↓ Installer Creelbox**](#install) &nbsp;·&nbsp; [Explore the screens](#the-four-screens) &nbsp;·&nbsp; [Build from source](#under-the-hood) &nbsp;·&nbsp; [Report an issue](https://github.com/MFayizE/Creelbox/issues)
+[**↓ Installer Creelbox**](#install) &nbsp;·&nbsp; [Utforsk skjermbildene](#the-four-screens) &nbsp;·&nbsp; [Bygg fra kildekode](#under-the-hood) &nbsp;·&nbsp; [Rapporter et problem](https://github.com/MFayizE/Creelbox/issues)
 
-<img src="../../build/banners/nb-69df928763.jpg" alt="Lim inn en lenke, eller bare surf. URL-skjermen og den innebygde nettleseren i Creelbox, med en nedlasting som pågår." width="1200" />
+<img src="../../build/banners/nb-69df928763.jpg" alt="Creelbox: URL-skjermen med en lenke klar til nedlasting, ved siden av den innebygde nettleseren." width="1200" />
 
-[3 Ways to Pull](#three-ways-to-start-a-download) · [The 4 Screens](#the-four-screens) · [What It Fetches](#what-it-can-fetch) · [2,000+ Sites](#sites) · [Install](#install) · [Privacy](#privacy) · [FAQ](#questions) · [Build](#under-the-hood)
+[3 måter å hente på](#three-ways-to-start-a-download) · [De 4 skjermene](#the-four-screens) · [Hva den henter](#what-it-can-fetch) · [2000+ nettsteder](#sites) · [Installer](#install) · [Personvern](#privacy) · [Spørsmål](#questions) · [Bygg](#under-the-hood)
 
 </div>
 
 <details>
-<summary>🌐 Read this README in 50 languages</summary>
+<summary>🌐 Les denne README-en på 50 språk</summary>
 
 <br/>
 
@@ -31,112 +31,112 @@ Gratis nedlaster med åpen kildekode for YouTube og over 2000 nettsteder, med in
 
 ---
 
-## <a id="three-ways-to-start-a-download"></a>Three ways to start a download
+## <a id="three-ways-to-start-a-download"></a>Tre måter å starte en nedlasting på
 
-| 📋 Paste a link | 🧭 Browse to it | ⚡ Use the hotkey |
+| 📋 Lim inn en lenke | 🧭 Surf til den | ⚡ Bruk hurtigtasten |
 | :--- | :--- | :--- |
-| Copy an address anywhere and Creelbox has it waiting when you switch back. One click sends it straight to the queue with your active profile; one more opens the step-by-step format picker. | **Explore** is a real multi-tab browser built right into the app. Find a video the way you normally would, click **Download**, right-click any link, or grab multiple streams via the page detector. | Press the global shortcut (`Ctrl+Shift+D` / `Cmd+Shift+D`) from any app to queue whatever link is on your clipboard without switching windows, so downloads start while you keep reading. |
+| Kopier en adresse hvor som helst, så har Creelbox den klar når du bytter tilbake. Ett klikk sender den rett til køen med den aktive profilen din; ett klikk til åpner den trinnvise formatvelgeren. | **Utforsk** er en ekte nettleser med flere faner bygget rett inn i appen. Finn en video slik du pleier, klikk på **Last ned**, høyreklikk på en hvilken som helst lenke, eller hent flere strømmer via sidedetektoren. | Trykk på den globale snarveien (`Ctrl+Shift+D` / `Cmd+Shift+D`) fra en hvilken som helst app for å legge lenken på utklippstavlen i køen uten å bytte vindu, slik at nedlastingene starter mens du leser videre. |
 
-## <a id="the-four-screens"></a>The four screens
+## <a id="the-four-screens"></a>De fire skjermene
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h3>1. URL — Single links & batches</h3>
-      <p>Paste one link and Creelbox reads what is actually there — a single video, playlist, channel, or live stream — and offers the choices that fit. Paste several links at once and duplicates are cleaned automatically.</p>
+      <h3>1. URL — Enkeltlenker og grupper</h3>
+      <p>Lim inn én lenke, så leser Creelbox hva som faktisk ligger der — en enkelt video, spilleliste, kanal eller direktesending — og tilbyr valgene som passer. Lim inn flere lenker samtidig, så fjernes duplikater automatisk.</p>
       <img src="../../build/screenshots/nb/Main-screenshot.webp" alt="Creelbox — URL stream deck with link ready to download" />
     </td>
     <td width="50%" valign="top">
-      <h3>2. Explore — Built-in live browser</h3>
-      <p>A real browser with live tabs: leave a tab and return to find it still scrolled and playing. Sign in once here to fetch private or member videos with no cookie file to export, plus a stream detector for the current page.</p>
+      <h3>2. Utforsk — Innebygd ekte nettleser</h3>
+      <p>En ekte nettleser med levende faner: forlat en fane og kom tilbake til samme rulleposisjon og avspilling. Logg på én gang her for å hente private videoer eller medlemsvideoer uten å eksportere noen informasjonskapselfil, pluss en strømdetektor for den gjeldende siden.</p>
       <img src="../../build/screenshots/nb/Explore-browsing-screenshot.webp" alt="Creelbox — Explore built-in browser" />
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3>3. Downloads — Queue & inspector</h3>
-      <p>Everything in flight and finished, as a sortable/searchable table or spacious cards. Filter by status, type, or site; batch-act on ticked rows; inspect written files, paths, and raw logs in the side panel.</p>
+      <h3>3. Nedlastinger — Kø og detaljer</h3>
+      <p>Alt som pågår og er fullført, som en sorterbar og søkbar tabell eller romslige kort. Filtrer etter status, type eller nettsted; utfør massehandlinger på avkryssede rader; og se skrevne filer, baner og rå logger i sidepanelet.</p>
       <img src="../../build/screenshots/nb/Downloading-in-parallel-screenshot.webp" alt="Creelbox — Downloads queue and live inspector" />
     </td>
     <td width="50%" valign="top">
-      <h3>4. Profiles — Saved download recipes</h3>
-      <p>A profile is a saved answer to <em>"how should this be downloaded?"</em> — resolution, codec, subtitles, SponsorBlock, folder, and filename. Pin up to 5 to the URL Quick Bar or assign per playlist item.</p>
+      <h3>4. Profiler — Lagrede nedlastingsoppskrifter</h3>
+      <p>En profil er et lagret svar på <em>«hvordan skal dette lastes ned?»</em> — oppløsning, kodek, undertekster, SponsorBlock, mappe og filnavn. Fest opptil 5 til hurtiglinjen på URL-skjermen eller tildel per spillelisteelement.</p>
       <img src="../../build/screenshots/nb/Download-profiles-screenshot.webp" alt="Creelbox — Download Profiles studio" />
     </td>
   </tr>
 </table>
 
 <details>
-<summary>📸 More screenshots — Bulk URLs, Profile editor, Explore sign-in, 8K HDR, Trimming & Themes</summary>
+<summary>📸 Flere skjermbilder — Flere URL-er, Profilredigering, Utforsk-pålogging, 8K HDR, Klipping og Temaer</summary>
 
 <br/>
 
 <table>
   <tr>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/nb/Bulk-urls-mode-screenshot.webp" alt="Bulk URLs batch rows" /><br/>
-      <sub>Bulk URLs batch rows</sub>
+      <img src="../../build/screenshots/nb/Bulk-urls-mode-screenshot.webp" alt="Rader for flere URL-er" /><br/>
+      <sub>Rader for flere URL-er</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/nb/Profile-editor-screenshot.webp" alt="Profile editor & filename tokens" /><br/>
-      <sub>Profile editor & filename tokens</sub>
+      <img src="../../build/screenshots/nb/Profile-editor-screenshot.webp" alt="Profilredigering og filnavn-tokens" /><br/>
+      <sub>Profilredigering og filnavn-tokens</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/nb/Explore-screenshot.webp" alt="Explore sign-in safety guidance" /><br/>
-      <sub>Explore sign-in safety guidance</sub>
+      <img src="../../build/screenshots/nb/Explore-screenshot.webp" alt="Sikkerhetsveiledning for Utforsk-pålogging" /><br/>
+      <sub>Sikkerhetsveiledning for Utforsk-pålogging</sub>
     </td>
   </tr>
   <tr>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/nb/8K-HDR-video-screenshot.webp" alt="8K HDR & codec selection" /><br/>
-      <sub>8K HDR & codec selection</sub>
+      <img src="../../build/screenshots/nb/8K-HDR-video-screenshot.webp" alt="8K HDR og valg av kodek" /><br/>
+      <sub>8K HDR og valg av kodek</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/nb/Multi-lang-audio-support-screenshot.webp" alt="Multi-language audio tracks" /><br/>
-      <sub>Multi-language audio tracks</sub>
+      <img src="../../build/screenshots/nb/Multi-lang-audio-support-screenshot.webp" alt="Lydspor på flere språk" /><br/>
+      <sub>Lydspor på flere språk</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/nb/Part-of-video-screenshot.webp" alt="Range slider & chapter clips" /><br/>
-      <sub>Range slider & chapter clips</sub>
+      <img src="../../build/screenshots/nb/Part-of-video-screenshot.webp" alt="Områdebryter og kapittelklipp" /><br/>
+      <sub>Områdebryter og kapittelklipp</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="../../build/screenshots/nb/Per-item-playlist-profiles-screenshot.webp" alt="Per-item playlist profile overrides" /><br/>
-      <sub>Per-item playlist profile overrides</sub>
+      <img src="../../build/screenshots/nb/Per-item-playlist-profiles-screenshot.webp" alt="Overstyring av profil per spillelisteelement" /><br/>
+      <sub>Overstyring av profil per spillelisteelement</sub>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="../../build/screenshots/nb/Themes-screenshot.webp" alt="Dark & Light themes" /><br/>
-      <sub>Dark & Light themes</sub>
+      <img src="../../build/screenshots/nb/Themes-screenshot.webp" alt="Mørkt og lyst tema" /><br/>
+      <sub>Mørkt og lyst tema</sub>
     </td>
   </tr>
 </table>
 
 </details>
 
-## <a id="what-it-can-fetch"></a>What it can fetch
+## <a id="what-it-can-fetch"></a>Hva den kan hente
 
-| 🎬 Picture and sound | 🎯 Choosing what to take | 📁 Where it goes |
+| 🎬 Bilde og lyd | 🎯 Velge hva som skal tas med | 📁 Hvor det havner |
 | :--- | :--- | :--- |
-| • Up to **8K (4320p) / 4K HDR10** at 60 fps or compact 480p–720p<br/>• **Best picture (AV1 · VP9)** or **Smart TV (MP4 · H.264)**<br/>• Skips YouTube **AI-upscaled** streams by default<br/>• Compatible stereo, **Surround / Dolby** audio & multi-language tracks<br/>• **Audio only** (kept as-is or MP3, M4A, Opus, WAV, FLAC) & subtitles only | • Single videos, Mixes, playlists, channels & live streams<br/>• Pick ranges (e.g., `1–10`), chapters, frame-exact trims or specific tracks<br/>• **Assign different profiles per playlist item**<br/>• **SponsorBlock** — mark as chapters or cut 7 segment categories<br/>• Embed chapters, metadata, cover art & `.m3u` playlists | • Global destination or per-profile folder overrides<br/>• Automatic profile & playlist subfolders with `.m3u` lists<br/>• **14 filename tokens** (`{title}`, `{uploader}`, `{id}`, `{date}`, `{resolution}`, `{playlist_index}`…)<br/>• Use `/` in templates to auto-sort into nested folders<br/>• Gentle request pacing & speed caps to prevent rate-limits |
+| • Opptil **8K (4320p) / 4K HDR10** i 60 fps eller kompakt 480p–720p<br/>• **Beste bilde (AV1 · VP9)** eller **Smart-TV (MP4 · H.264)**<br/>• Hopper over YouTubes **KI-oppskalerte** strømmer som standard<br/>• Kompatibel stereo, **Surround / Dolby**-lyd og flerspråklige spor<br/>• **Bare lyd** (beholdt som den er eller MP3, M4A, Opus, WAV, FLAC) og bare undertekster | • Enkeltvideoer, Mixer, spillelister, kanaler og direktesendinger<br/>• Velg områder (f.eks. `1–10`), kapitler, bildenøyaktig klipping eller bestemte spor<br/>• **Tildel ulike profiler per spillelisteelement**<br/>• **SponsorBlock** — marker som kapitler eller klipp ut 7 segmentkategorier<br/>• Bygg inn kapitler, metadata, omslagsbilde og `.m3u`-spillelister | • Global målmappe eller overstyring per profil<br/>• Automatiske undermapper for profil og spilleliste med `.m3u`-lister<br/>• **14 filnavn-tokens** (`{title}`, `{uploader}`, `{id}`, `{date}`, `{resolution}`, `{playlist_index}`…)<br/>• Bruk `/` i maler for å sortere automatisk inn i nøstede mapper<br/>• Skånsomt forespørselstempo og hastighetsgrenser for å unngå begrensninger |
 
-## <a id="sites"></a>Sites
+## <a id="sites"></a>Nettsteder
 
-Creelbox downloads from **YouTube** and **2,000+ other video, audio, and broadcast sites** — including Vimeo, Twitch, SoundCloud, Bandcamp, Reddit, Dailymotion, and PeerTube. Powered by runtime-managed `yt-dlp` and `FFmpeg` engines that update automatically inside the app with zero command-line setup.
+Creelbox laster ned fra **YouTube** og **over 2000 andre video-, lyd- og kringkastingsnettsteder** — inkludert Vimeo, Twitch, SoundCloud, Bandcamp, Reddit, Dailymotion og PeerTube. Drevet av `yt-dlp`- og `FFmpeg`-motorer som oppdateres automatisk inne i appen uten kommandolinjeoppsett.
 
-## <a id="install"></a>📥 Installasjon og første oppstart
+## <a id="install"></a>📥 Installer
 
-**Systemkrav:** Windows 10/11 · macOS 13+ (Intel eller Apple Silicon) · Linux (AppImage, Flatpak eller tar.gz).
+**Krav:** Windows 10/11 (x64) · macOS 13+ (Apple Silicon og Intel) · Linux (AppImage, Flatpak eller tar.gz) — ingen Python, FFmpeg eller CLI-verktøy kreves.
 
-| Plattform | Direkte nedlasting | Notes |
+| Plattform | Nedlasting | Merknader |
 | :--- | :--- | :--- |
-| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Standard NSIS installer (`Setup.exe`) or zero-install Portable (`.exe`). |
-| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Drag to `Applications` (Apple Silicon & Intel), or install via Homebrew cask. |
-| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), Flatpak bundle, or portable `.tar.gz` archive. |
-| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**Alle utgivelsesfiler →**](https://github.com/MFayizE/Creelbox/releases/latest) |
+| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Standard NSIS-installasjonsprogram (`Setup.exe`) eller bærbar versjon uten installasjon (`.exe`). |
+| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Dra til `Applications` (Apple Silicon og Intel), eller installer via Homebrew-cask. |
+| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), Flatpak-pakke eller bærbart `.tar.gz`-arkiv. |
+| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**Hent nyeste utgivelse**](https://github.com/MFayizE/Creelbox/releases/latest) |
 
 <details>
-<summary><strong>Homebrew & one-line shell installer commands</strong></summary>
+<summary><strong>Homebrew- og énlinjers skallkommandoer for installasjon</strong></summary>
 
 <br/>
 
@@ -151,30 +151,30 @@ curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/insta
 curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
-Byggene er bare for x86_64. Mangler du `curl`? Bytt `curl -fsSL` med `wget -qO-`.
+Installasjonsskriptet velger riktig bygg for maskinen din og legger det i PATH.
 
 </details>
 
 <details>
-<summary><strong><a id="windows-first-launch"></a>Første oppstart på Windows</strong></summary>
+<summary><strong><a id="windows-first-launch"></a>Windows: første oppstart</strong></summary>
 
 <br/>
 
-Ved første oppstart kan du se **«Windows har beskyttet PC-en»** eller **«Ukjent utgiver».** Dette gjelder både `Creelbox-win-x64-Setup.exe` og `Creelbox-win-x64-Portable.exe`. Creelbox er gratis og har åpen kildekode, og Windows-byggene er ikke kodesignert med et betalt sertifikat, og derfor flagger SmartScreen dem. Det betyr **ikke** automatisk at Creelbox er utrygt. Slik fortsetter du:
+Creelbox er ikke kodesignert ennå, så Windows SmartScreen vil advare deg første gang. Velg **Mer informasjon**, og deretter **Kjør likevel**. Kontrollsummene som publiseres med hver utgivelse lar deg verifisere filen før du kjører den.
 
 <div align="center">
-  <img src="../../build/win-smartscreen-more-info.png" width="46%" alt="SmartScreen-dialogen «Windows har beskyttet PC-en» med lenken «Mer informasjon» uthevet" />
-  <img src="../../build/win-smartscreen-run-anyway.png" width="46%" alt="SmartScreen-dialogen etter at Mer informasjon er utvidet, med knappen «Kjør likevel»" />
+  <img src="../../build/win-smartscreen-more-info.png" width="46%" alt="Windows SmartScreen, med Mer informasjon uthevet" />
+  <img src="../../build/win-smartscreen-run-anyway.png" width="46%" alt="Windows SmartScreen, med Kjør likevel uthevet" />
 </div>
 
 </details>
 
 <details>
-<summary><strong><a id="macos-first-launch"></a>Første oppstart på macOS</strong></summary>
+<summary><strong><a id="macos-first-launch"></a>macOS: første oppstart</strong></summary>
 
 <br/>
 
-The Homebrew cask handles this for you. If you downloaded the `.dmg` directly, macOS will say the app cannot be checked; open it from Finder with **Control-click → Open**, or clear the quarantine flag:
+Homebrew-casken ordner dette for deg. Hvis du lastet ned `.dmg`-filen direkte, vil macOS si at appen ikke kan kontrolleres; åpne den fra Finder med **Control-klikk → Åpne**, eller fjern karanteneflagget:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/Creelbox.app
@@ -183,11 +183,11 @@ xattr -dr com.apple.quarantine /Applications/Creelbox.app
 </details>
 
 <details>
-<summary><strong><a id="linux-first-launch"></a>Første oppstart på Linux</strong></summary>
+<summary><strong><a id="linux-first-launch"></a>Linux: første oppstart</strong></summary>
 
 <br/>
 
-The AppImage needs the executable bit (`chmod +x`). Flatpak and tar.gz builds run as they are. On Wayland, Creelbox uses the portal for file dialogs.
+AppImage trenger kjørbar-biten (`chmod +x`). Flatpak- og tar.gz-bygg kjører som de er. På Wayland bruker Creelbox portalen for fildialoger.
 
 ```bash
 chmod +x Creelbox-linux-x64.AppImage
@@ -199,74 +199,74 @@ chmod +x Creelbox-linux-x64.AppImage
 ## <a id="privacy"></a>Personvern
 
 > [!TIP]
-> **Local-first by design.** Creelbox has no user accounts, no ads, and no tracking. Your downloads, profiles, and Explore browser sessions stay strictly on your own machine.
+> **Lokalt først, av design.** Creelbox har ingen brukerkontoer, ingen reklame og ingen sporing. Nedlastingene, profilene og nettleserøktene dine i Utforsk forblir utelukkende på din egen maskin.
 
-- **Nothing leaves without asking.** The only traffic Creelbox makes by default is to the sites you point it at, and to GitHub for its own updates and runtime `yt-dlp` / `FFmpeg` tools.
-- **Optional anonymous heartbeat (off by default):** If enabled under *Settings → Behaviour*, sends a daily ping with only app version, install channel, OS, language, country, and engine setup health — **never IDs, URLs, video titles, or filenames**.
-- **Sign-ins stay partitioned.** Sessions in Explore live in an isolated browser profile on disk; Creelbox never reads, copies, or uploads them.
-- **Your library is plain files.** Queue state and profiles sit in your user data folder; delete them and Creelbox forgets. *Save diagnostics* strips your OS username/path before bundling logs.
+- **Ingenting forlater maskinen uten å spørre.** Den eneste trafikken Creelbox lager som standard er til nettstedene du peker den mot, og til GitHub for egne oppdateringer og kjøretidsverktøyene `yt-dlp` / `FFmpeg`.
+- **Valgfritt anonymt hjerteslag (av som standard):** Hvis slått på under *Innstillinger → Atferd*, sendes et daglig ping med bare appversjon, installasjonskanal, OS, språk, land og tilstanden til nedlastingsmotorens oppsett — **aldri ID-er, URL-er, videotitler eller filnavn**.
+- **Pålogginger holdes adskilt.** Økter i Utforsk ligger i en isolert nettleserprofil på disken; Creelbox leser, kopierer eller laster dem aldri opp.
+- **Biblioteket ditt er rene filer.** Køtilstand og profiler ligger i brukerdatamappen din; sletter du dem, glemmer Creelbox. *Lagre diagnosefil* fjerner OS-brukernavn og bane før loggene pakkes.
 
 > [!WARNING]
-> **Account notice when using Cookies / Explore sign-in:** Sites like YouTube may flag — and sometimes restrict — accounts whose cookies are used by download tools. If you sign in inside Explore for private or age-restricted videos, use a secondary account when possible.
+> **Kontovarsel ved bruk av informasjonskapsler / Utforsk-pålogging:** Nettsteder som YouTube kan flagge — og noen ganger begrense — kontoer hvis informasjonskapsler brukes av nedlastingsverktøy. Hvis du logger på inne i Utforsk for private eller aldersbegrensede videoer, bruk helst en sekundær konto når det er mulig.
 
-## <a id="questions"></a>Vanlige spørsmål
+## <a id="questions"></a>Spørsmål
 
-<details><summary><strong>Vil det fortsette å fungere når YouTube endrer noe?</strong></summary>
+<details><summary><strong>Hvorfor spilles «Beste bilde» (AV1 / VP9) noen ganger ikke av i QuickTime eller på eldre TV-er?</strong></summary>
 
-<br/>yt-dlp oppdateres automatisk ved oppstart, og Creelbox leverer rettelser raskt når YouTube endrer noe. Når en nedlasting krever pålogging, bruker Creelbox Utforsk-påloggingen din hvis du har logget på der, og informasjonskapsler fra en fil eller nettleseren din er tilgjengelige i innstillingene for informasjonskapsler.
-
-</details>
-
-<details><summary><strong>Hvilke språk er Creelbox tilgjengelig på?</strong></summary>
-
-<br/>50 språk, rett ut av boksen: Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文. Creelbox oppdager språket i operativsystemet ditt automatisk ved første oppstart, og du kan bytte når som helst fra språkvelgeren i verktøylinjen. JSON-filene for språk under kjøring ligger i src/shared/i18n/locales/, og PO-katalogene for oversettere ligger i i18n/locales/ — åpne en PR på GitHub for å bidra.
+<br/>AV1 og VP9 gir skarpest kvalitet ved minst filstørrelse og spilles av uten problemer i VLC, mpv og moderne nettlesere. For garantert kompatibilitet på eldre TV-er, QuickTime eller videoredigeringsprogrammer velger du en **Smart-TV (MP4 · H.264)**-profil.
 
 </details>
 
-<details><summary><strong>Hvilke videokvaliteter kan jeg laste ned?</strong></summary>
+<details><summary><strong>Kan jeg hente bare lyden eller unngå forespørselsgrenser på store spillelister?</strong></summary>
 
-<br/>Alt YouTube leverer: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p, pluss bare lyd. Strømmer med 60 fps og HDR bevares som de er, og trinn-for-trinn-nedlastingen lar deg velge AV1, VP9 eller H.264 i hver oppløsning.
-
-</details>
-
-<details><summary><strong>Er det virkelig gratis?</strong></summary>
-
-<br/>Ja — lisensiert under GPLv3, uten betalt nivå og uten funksjonsbegrensninger.
+<br/>Ja — hent ut lyden som den er, eller konverter til MP3, M4A, Opus, WAV eller FLAC med omslagsbilde og tagger innebygd. For store spillelister bør du la **Skånsomme nedlastinger** stå på *Balansert* eller *Forsiktig* under *Innstillinger → Nettverk*, og holde *Samtidige nedlastinger* lavt (1–2).
 
 </details>
 
-<details><summary><strong>Kan jeg hente ut bare lyden som MP3?</strong></summary>
+<details><summary><strong>Hvorfor en nettleser inni en nedlaster?</strong></summary>
 
-<br/>Ja. Velg *bare lyd* i formatmenyen og velg MP3, M4A/AAC, Opus eller WAV.
-
-</details>
-
-<details><summary><strong>Hvordan laster jeg ned videoer som krever en YouTube-konto?</strong></summary>
-
-<br/>Logg på én gang i fanen Utforsk. Creelbox kan da laste ned videoer kontoen din kan se: de private videoene dine, videoer med aldersgrense hvis kontoen er aldersverifisert, og listene dine Se senere og Likte videoer. Den bruker påloggingen bare når en nedlasting feiler på en måte en konto kan rette opp; alt annet lastes ned som før. Dette er valget **Utforsk-pålogging**, oppført først og merket Anbefalt i innstillingene for informasjonskapsler, og Creelbox velger det for deg første gang du åpner Utforsk. Wikien til yt-dlp påpeker at [automatisering med pålogging kan føre til at en Google-konto flagges](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), så en sekundær konto er det tryggere valget.
+<br/>Fordi enkelte videoer bare finnes for en konto som kan se dem, og fordi det er enklere å finne en video enn å kopiere adressen dens. Når du logger på inne i Utforsk, kan Creelbox hente dine egne private videoer samt listene Se senere og Likte videoer uten at du trenger å eksportere en informasjonskapselfil.
 
 </details>
 
-<details><summary><strong>Må jeg installere noe annet?</strong></summary>
+<details><summary><strong>Må jeg installere yt-dlp eller FFmpeg selv?</strong></summary>
 
-<br/>Nei. yt-dlp, ffmpeg og ffprobe lastes ned automatisk ved første oppstart og bufres på maskinen din. Etter det trengs ikke noe ekstra oppsett.
-
-</details>
-
-<details><summary><strong>Kan jeg laste ned spillelister eller hele kanaler?</strong></summary>
-
-<br/>Ja — begge deler. Lim inn en spilleliste-URL eller en kanal-URL (f.eks. `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); velg hvor mange oppføringer som skal skannes, og legg deretter hele listen i køen eller velg bestemte videoer. Filtre for datoområde kommer snart.
+<br/>Nei. Creelbox henter begge ved første kjøring og holder yt-dlp oppdatert på egen hånd. FFmpeg installeres én gang og beholdes på tvers av oppdateringer.
 
 </details>
 
-## <a id="when-something-goes-wrong"></a>When something goes wrong
+<details><summary><strong>Er en sekundær konto lurt?</strong></summary>
 
-1. **Inspect the row log:** On the *Downloads* screen, select the failed item and open the **Logs** tab in the right-hand inspector to see the exact engine message.
-2. **Save a diagnostics file:** Go to *Settings → Behaviour → Save diagnostics* to bundle versions and recent logs with your user folder path stripped.
-3. **Open an issue:** Attach that bundle on [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) so we can reproduce and fix it quickly.
+<br/>For YouTube, ja. Mye nedlasting fra én konto kan tiltrekke seg oppmerksomhet. Creelbox foreslår en sekundær konto ved første gangs bruk av den grunnen, og valget er ditt.
+
+</details>
+
+<details><summary><strong>Slutter den å virke når et nettsted endrer seg?</strong></summary>
+
+<br/>Av og til, kortvarig. Det er yt-dlp som tilpasser seg, og Creelbox holder den oppdatert automatisk, så de fleste feil fikser seg selv uten en appoppdatering.
+
+</details>
+
+<details><summary><strong>Hvor mange språk snakker appen?</strong></summary>
+
+<br/>Grensesnittet er oversatt til 50 språk og følger systemet ditt som standard.
+
+</details>
+
+<details><summary><strong>Er dette lovlig?</strong></summary>
+
+<br/>Å laste ned noe du har rett til å ha er lovlig. Å laste ned noe du ikke har rett til er det ikke, og ingen verktøy endrer på det. Se vilkårene nedenfor.
+
+</details>
+
+## <a id="when-something-goes-wrong"></a>Når noe går galt
+
+1. **Undersøk radloggen:** På skjermen *Nedlastinger* velger du det mislykkede elementet og åpner fanen **Logger** i detaljpanelet til høyre for å se den nøyaktige meldingen fra nedlastingsmotoren.
+2. **Lagre en diagnosefil:** Gå til *Innstillinger → Atferd → Lagre diagnosefil* for å samle versjoner og nylige logger med brukermappebanen din fjernet.
+3. **Opprett en sak:** Legg ved den pakken på [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) så vi raskt kan gjenskape og rette feilen.
 
 <details>
-<summary><strong>Launch from terminal for verbose startup logs (<code>--enable-logging --v=1</code>)</strong></summary>
+<summary><strong>Start fra terminal for utførlige oppstartslogger (<code>--enable-logging --v=1</code>)</strong></summary>
 
 <br/>
 
@@ -283,35 +283,35 @@ chmod +x Creelbox-linux-x64.AppImage
 ./Creelbox-linux-x64.AppImage --enable-logging --v=1
 ```
 
-Attach the generated file or terminal output to your issue report.
+Legg ved den genererte filen eller terminalutdataene i problemrapporten din.
 
 </details>
 
-## <a id="under-the-hood"></a>Bygget med
+## <a id="under-the-hood"></a>Under panseret
 
 <details>
 <summary><strong>Teknologi</strong></summary>
 
 - **Electron** — plattformuavhengig skrivebordsskall
 - **React 19** + **TypeScript** — brukergrensesnitt
-- **Tailwind CSS v4** — stiling
+- **Tailwind CSS v4** — styling
 - **Zustand** — tilstandshåndtering
-- **yt-dlp** + **ffmpeg** — nedlastings- og muxing-motor (begge hentes under kjøring: yt-dlp holdes oppdatert, ffmpeg/ffprobe installeres én gang og beholdes på tvers av oppdateringer)
+- **yt-dlp** + **ffmpeg** — nedlastings- og muxing-motor (hentes under kjøring: yt-dlp holdes oppdatert, ffmpeg/ffprobe installeres én gang og beholdes på tvers av oppdateringer)
 - **Vite** + **electron-vite** — byggeverktøy
 - **Vitest** + **Playwright** — enhetstester og ende-til-ende-tester
 
 </details>
 
 <details>
-<summary><strong>Bygg fra kildekode</strong></summary>
+<summary><strong>Forutsetninger og plattformoppsett — Alle plattformer, Windows, macOS og Linux</strong></summary>
 
-### Forutsetninger – alle plattformer
+### Alle plattformer
 
 | Verktøy | Versjon | Installasjon |
-| ------- | ------- | ------- |
-| Git     | alle    | [git-scm.com](https://git-scm.com) |
+| --- | --- | --- |
+| Git | alle | [git-scm.com](https://git-scm.com) |
 | Node.js | 24.21.0 | `mise install` eller `.node-version` |
-| Bun     | 1.4.2  | `mise install` eller `package.json` `packageManager` |
+| Bun | 1.4.2 | `mise install` eller `package.json` `packageManager` |
 
 Anbefalt: installer `mise`, og kjør deretter `mise install` i det utsjekkede prosjektet. Uten mise må du aktivere Node.js fra `.node-version` og Bun fra `package.json` manuelt før `bun run bootstrap`.
 
@@ -321,7 +321,7 @@ Anbefalt: installer `mise`, og kjør deretter `mise install` i det utsjekkede pr
 powershell -c "irm bun.sh/install.ps1 | iex"
 ```
 
-Visual Studio Build Tools og Python kan være nødvendig for native ombygginger.
+Visual Studio Build Tools (skrivebordsutvikling med C++) og Python kan være nødvendig for native ombygginger.
 
 ### macOS
 
@@ -333,12 +333,7 @@ xcode-select --install
 Etter kloning kjører du `mise trust && mise install` fra det utsjekkede prosjektet. Hvis skallet ditt allerede bruker `fnm`, `nvm` eller en Bun fra Homebrew, aktiverer du mise i `~/.zshrc` slik at Creelbox får Node.js 24.21.0 og Bun 1.4.2:
 
 ```bash
-printf '
-# mise
-if command -v mise >/dev/null 2>&1; then
-  eval "$(mise activate zsh)"
-fi
-' >> ~/.zshrc
+printf '\n# mise\nif command -v mise >/dev/null 2>&1; then\n  eval "$(mise activate zsh)"\nfi\n' >> ~/.zshrc
 exec zsh
 ```
 
@@ -347,12 +342,14 @@ exec zsh
 ```bash
 curl -fsSL https://bun.sh/install | bash
 
-# Build + Electron runtime deps
+# Bygg- og Electron-kjøretidsavhengigheter
 sudo apt install -y build-essential python3 tar libgtk-3-0 libnss3 libasound2t64
 
-# E2E tests only (Electron needs a display)
+# Kun E2E-tester (Electron trenger en skjerm)
 sudo apt install -y xvfb
 ```
+
+</details>
 
 ### Klon og kjør
 
@@ -360,33 +357,31 @@ sudo apt install -y xvfb
 git clone https://github.com/MFayizE/Creelbox
 cd Creelbox
 mise trust
-mise install           # recommended; skip if you manually activated the pinned tools
+mise install
 bun run bootstrap
 bun run doctor
-bun run dev            # Electron app against the Vite renderer
+bun run dev
 ```
 
-### Bygg en distribuerbar pakke
+### Bygg og pakk
 
 ```bash
-bun run build        # typecheck + compile
-bun run dist         # package for current OS
-bun run dist:win     # package Windows targets when run on a supported host
+bun run build        # typekontroll + kompilering
+bun run dist         # pakk for gjeldende OS
+bun run dist:win     # pakk Windows-mål når kjørt på en støttet vert
 ```
 
-> `bun run bootstrap` installerer avhengigheter, bygger Electron-appens avhengigheter på nytt, verifiserer Electron, klargjør innebygd ffmpeg/ffprobe for utvikling og installerer Playwright Chromium. Utgivelsesbygg håndterer yt-dlp, ffmpeg og ffprobe under kjøring i appdatamappen din; ingen av dem følger med i installasjonsprogrammet.
+> `bun run bootstrap` installerer avhengigheter, bygger Electron-native-moduler på nytt, verifiserer Electron, klargjør innebygd ffmpeg/ffprobe for utvikling og installerer Playwright Chromium. Utgivelsesbygg henter yt-dlp, ffmpeg og ffprobe rent under kjøring i appdatamappen din — ingen følger med inne i installasjonsprogrammet.
 
-</details>
+## <a id="contributing"></a>Bidra
 
-## <a id="contributing"></a>Contributing
+Feilrapporter, oversettelser (50 språk), finpuss av grensesnittet og pull-forespørsler er velkomne. Les [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for konvensjonelle commits, endringsloggfragmenter, regler for kun engelsk i PR-er og påkrevde kontroller, samt [`AGENTS.md`](../../AGENTS.md) for arkitekturen til kodebasen.
 
-Bug reports, translations (50 languages), UI polish, and pull requests are welcome. Read [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for conventional commits, changelog fragments, English-only PR rules, and required checks, and [`AGENTS.md`](../../AGENTS.md) for codebase architecture.
+## <a id="terms-of-use"></a><a id="licence"></a>Bruksvilkår og lisens
 
-## <a id="terms-of-use"></a><a id="licence"></a>Bruksvilkår
+Creelbox er et generelt skrivebordsverktøy til personlig bruk. Hva du laster ned med det, og om du har rett til det, er ditt eget ansvar — inkludert nettstedsvilkår og opphavsrettslovene der du bor. Ikke bruk det til å kopiere eller videredistribuere arbeid du ikke har rett til; utviklerne påtar seg intet ansvar for misbruk.
 
-Creelbox er et verktøy kun for personlig, privat bruk. Du er alene ansvarlig for at nedlastingene dine overholder YouTubes [bruksvilkår](https://www.youtube.com/t/terms) og opphavsrettslovene i din jurisdiksjon. Ikke bruk Creelbox til å laste ned, gjengi eller distribuere innhold du ikke har rett til å bruke. Utviklerne er ikke ansvarlige for misbruk.
-
-Released under the [**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) — free, open source, and yours to keep. Creelbox began as a fork of a GPLv3 project by Antonio Orionus, whose copyright notices stay in `LICENSE` and `THIRD_PARTY_NOTICES.txt` as that licence requires; Creelbox is not that project, carries none of its branding, and is neither endorsed nor supported by its author. Bugs here belong in [this repository](https://github.com/MFayizE/Creelbox/issues).
+Utgitt under [**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) — gratis, åpen kildekode og din til odel og eie. Creelbox begynte som en fork av et GPLv3-prosjekt av Antonio Orionus, hvis opphavsrettsmerknader forblir i `LICENSE` og `THIRD_PARTY_NOTICES.txt` slik lisensen krever; Creelbox er ikke det prosjektet, bærer ingen av dets merkevarebygging, og er verken anbefalt eller støttet av opphavsmannen. Feil her hører hjemme i [dette repositoriet](https://github.com/MFayizE/Creelbox/issues).
 
 ---
 
@@ -398,7 +393,7 @@ Released under the [**GNU General Public License v3.0 or later (GPLv3)**](../../
   <img alt="Creelbox" src="../../brand/logo/monogram-primary.svg" width="38" height="25">
 </picture>
 
-GPLv3 · Laget med omtanke av <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ Back to top</a>
+GPLv3 · Bygget av <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ Tilbake til toppen</a>
 
 <sub>Sist oppdatert: 2026-12-14.</sub>
 

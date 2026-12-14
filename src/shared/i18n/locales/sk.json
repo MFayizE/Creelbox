@@ -1,10 +1,14 @@
 {
 	"about": {
 		"button": "O aplikácii",
+		"forkNotice": "Postavené na projekte GPLv3 od Antonia Orionusa. Nezávislé od neho a neschválené jeho autorom.",
 		"githubLink": "GitHub",
-		"licenseLine": "GPLv3 · od Antonia Orionusa",
+		"headlineSubtitle": "Nástroj na sťahovanie so vstavaným prehliadačom",
+		"licenseLine": "GPLv3 · od Mohameda Fayisa Elayodatha",
+		"meta": "Verzia {{version}} • Slobodný a otvorený softvér • Windows, macOS a Linux",
 		"openTitle": "O aplikácii Creelbox",
-		"tagline": "Rýchly a prívetivý nástroj na sťahovanie z YouTube a viac ako 2000 ďalších webov.",
+		"reportIssue": "Nahlásiť problém",
+		"tagline": "Prilepte odkaz alebo k nemu prejdite. YouTube a viac ako 2000 ďalších webov.",
 		"thirdPartyNotices": "Zobraziť upozornenia o softvéri tretích strán",
 		"websiteLink": "Webová stránka"
 	},
@@ -20,8 +24,6 @@
 		"feedbackNudge": "Páči sa vám Creelbox? Rád by som sa dozvedel váš názor! 💬",
 		"logs": "Protokoly",
 		"saveDiagnostics": "Uložiť diagnostický súbor",
-		"saveDiagnosticsDescription": "Uloží vaše protokoly a údaje o aplikácii do jedného súboru v priečinku Stiahnuté súbory, pripraveného na priloženie k hláseniu na GitHube. Názov vášho používateľského priečinka sa odstráni; odkazy na videá a názvy zostanú.",
-		"styleHint": "Novinka: tu si môžete vybrať Aurora alebo Minimal",
 		"theme": "Motív",
 		"zoomIn": "Priblížiť",
 		"zoomOut": "Oddialiť"
@@ -59,16 +61,6 @@
 			"reload": "Načítať znova"
 		}
 	},
-	"donate": {
-		"copied": "Skopírované!",
-		"copyAddress": "Kopírovať adresu",
-		"description": "Creelbox je zadarmo a s otvoreným zdrojovým kódom, bez reklám a platenej verzie. Dary sú dobrovoľné a nekupujú žiadny vplyv na plán vývoja.",
-		"footerLabel": "Prispieť",
-		"footerTooltip": "Podporiť Creelbox",
-		"qrAlt": "QR kód darovacej adresy {{coin}}",
-		"title": "Podporiť Creelbox",
-		"warning": "Platby v kryptomenách sú nevratné. Posielajte iba v zobrazenej sieti a porovnajte celú adresu."
-	},
 	"errors": {
 		"noSubtitlesIn": "Toto video nemá titulky v jazykoch: {{languages}}.",
 		"ytdlp": {
@@ -80,6 +72,7 @@
 			"geoBlocked": "Toto video nie je dostupné vo vašom regióne.",
 			"ipBlock": "Web blokuje požiadavky z tohto pripojenia. Skúste to neskôr.",
 			"loginRequired": "Toto video vyžaduje prihlásený účet.",
+			"mediaUrlRefused": "Stránka odmietla odkaz na médium po načítaní stránky, čo zvyčajne znamená, že odkaz vypršal alebo je extraktor zastaraný. Skúste to znova, aby ste získali čerstvý odkaz; ak to stále zlyháva, aktualizujte Sťahovací nástroj v Nastaveniach.",
 			"missingDependency": "Creelbox nenašiel FFmpeg ani FFprobe. Spustite nastavenie znova alebo nastavte umiestnenie FFmpeg a potom skúste sťahovanie zopakovať.",
 			"network": "Chyba siete. Skontrolujte pripojenie a skúste to znova.",
 			"noSubtitles": "Toto video nemá titulky v požadovaných jazykoch.",
@@ -102,6 +95,21 @@
 			"proxyTitle": "Funkcia Preskúmať sa nemôže pripojiť cez váš server proxy",
 			"retry": "Skúsiť znova"
 		},
+		"home": {
+			"body": "Prehliadajte bez reklám v aplikácii Creelbox. Kliknite pravým tlačidlom na akékoľvek video, zoznam skladieb alebo Short, aby ste ho stiahli pomocou aktívneho profilu.",
+			"dial": {
+				"archive": "Filmy, koncerty a prednášky",
+				"bandcamp": "Celé albumy a FLAC",
+				"dailymotion": "HD vysielacie streamy",
+				"reddit": "Video so zlúčeným zvukom",
+				"soundcloud": "Sety, mixy a bezstratové formáty",
+				"twitch": "Minulé vysielania a klipy",
+				"vimeo": "4K ProRes a kino",
+				"youtube": "Videá, Shorts a mixy"
+			},
+			"titleAccent": "2 000+ podporovaných webov",
+			"titleLead": "Preskúmať"
+		},
 		"linkCallout": {
 			"body": "Kliknite pravým tlačidlom na ľubovoľný odkaz na video, zoznam skladieb alebo kanál na stránke, aby ste ho stiahli s aktívnym profilom, vybrali iný profil alebo otvorili postup krok za krokom.",
 			"title": "Odkaz stiahnete pravým kliknutím"
@@ -115,6 +123,7 @@
 				"uploads": "Stiahnuť nahrané videá na pozadí",
 				"watchLater": "Stiahnuť „Pozrieť neskôr“ na pozadí"
 			},
+			"chooseFromList": "Vyberte, čo chcete stiahnuť…",
 			"copyLink": "Kopírovať odkaz",
 			"downloadFirst": "Stiahnuť prvých {{count}}",
 			"downloadThisVideo": "Stiahnuť toto video · {{profileName}}",
@@ -146,7 +155,6 @@
 			"useExplore": "Použiť prihlásenie z Preskúmať"
 		},
 		"settings": {
-			"description": "Prehliadajte YouTube alebo iný web priamo v aplikácii Creelbox a prihláste sa kvôli videám, ktoré vyžadujú účet.",
 			"idleUnload": "Uvoľniť pamäť počas neprítomnosti",
 			"idleUnloadDescription": "Po 5 minútach na inej karte zatvorí domovskú stránku YouTube alebo stránku s výsledkami vyhľadávania. Po návrate sa načíta znova, čo trvá niekoľko sekúnd.",
 			"searchEngine": "Vyhľadávač",
@@ -157,14 +165,45 @@
 			"signOutConfirm": "Odhlásiť sa",
 			"signOutConfirmBody": "Tým sa vymažú vaše prihlásenia a údaje o prehliadaní v Preskúmať na všetkých weboch. Sťahovania, ktoré vyžadujú účet, budú zlyhávať, kým sa znova neprihlásite.",
 			"signOutConfirmTitle": "Odhlásiť sa z Preskúmať?",
-			"signOutDescription": "Vymaže vaše prihlásenia a údaje o prehliadaní v Preskúmať na všetkých weboch.",
-			"title": "Preskúmať"
+			"signOutDescription": "Vymaže vaše prihlásenia a údaje o prehliadaní v Preskúmať na všetkých weboch."
+		},
+		"sniffer": {
+			"activeProfile": "Aktívny profil",
+			"detected_few": "{{count}} zistené",
+			"detected_many": "{{count}} zistených",
+			"detected_one": "{{count}} zistený",
+			"detected_other": "{{count}} zistených",
+			"empty": "Na tejto stránke sa nenašlo nič prehrávateľné.",
+			"failed": "Nepodarilo sa prečítať túto stránku.",
+			"found_few": "{{count}} prehrávateľné streamy na tejto stránke",
+			"found_many": "{{count}} prehrávateľných streamov na tejto stránke",
+			"found_one": "{{count}} prehrávateľný stream na tejto stránke",
+			"found_other": "{{count}} prehrávateľných streamov na tejto stránke",
+			"open": "Streamy na tejto stránke",
+			"pickSome": "Vyberte stream vyššie",
+			"pullOne": "Stiahnuť {{title}}",
+			"pullSelected_few": "Stiahnuť {{count}} vybrané",
+			"pullSelected_many": "Stiahnuť {{count}} vybraných",
+			"pullSelected_one": "Stiahnuť {{count}} vybraný",
+			"pullSelected_other": "Stiahnuť {{count}} vybraných",
+			"reading": "Čítam stránku…",
+			"title": "Zistené na stránke"
 		},
 		"tabLabel": "Preskúmať",
+		"tabs": {
+			"aria": "Otvorené stránky",
+			"close": "Zavrieť túto stránku",
+			"open": "Nová stránka",
+			"untitled": "Nová stránka"
+		},
 		"toolbar": {
 			"adBlock": {
 				"accountNote": "YouTube môže robiť problémy blokovačom reklám pri prihlásených účtoch.",
 				"aria": "Blokovač reklám",
+				"blocked_few": "{{count}} požiadavky zablokované na tejto stránke",
+				"blocked_many": "{{count}} požiadaviek zablokovaných na tejto stránke",
+				"blocked_one": "{{count}} požiadavka zablokovaná na tejto stránke",
+				"blocked_other": "{{count}} požiadaviek zablokovaných na tejto stránke",
 				"off": "Blokovač reklám: vypnutý – kliknutím zapnete",
 				"on": "Blokovač reklám: zapnutý – kliknutím vypnete",
 				"starting": "Blokovač reklám: spúšťa sa – kliknutím vypnete",
@@ -173,20 +212,33 @@
 			"addressAria": "Adresa",
 			"addressPlaceholder": "Hľadajte vo vyhľadávači {{engine}} alebo otvorte ľubovoľný web (Vimeo, Instagram…)",
 			"aria": "Ovládacie prvky prehliadača Preskúmať",
+			"autoDownload": {
+				"aria": "Automaticky sťahovať skopírované odkazy",
+				"hint": "Automaticky sťahovať skopírované odkazy pomocou {{profileName}}"
+			},
 			"back": "Späť",
 			"compactLayout": "Kompaktné rozloženie",
 			"download": "Stiahnuť",
 			"downloadWithProfile": "Stiahnuť · {{profileName}}",
+			"focus": "Kino režim",
+			"focusExit": "Opustiť kino režim",
 			"forward": "Dopredu",
 			"fullLayout": "Zobraziť úplné rozloženie",
 			"grabUnavailable": "Otvorte video, zoznam skladieb alebo kanál, aby ste ho mohli stiahnuť",
-			"home": "Domovská stránka YouTube",
+			"home": "Domovská stránka Preskúmať",
 			"interactiveHint": "Interaktívne sťahovanie: vyberte formát, titulky a ďalšie…",
+			"mute": "Stlmiť túto stránku",
 			"refusedHint": "Preskúmať túto adresu nemôže otvoriť.",
 			"reload": "Načítať znova",
+			"scheme": {
+				"insecure": "Nešifrované",
+				"none": "Žiadna načítaná stránka",
+				"secure": "Šifrované pripojenie"
+			},
 			"searchTooLong": "Toto vyhľadávanie je príliš dlhé.",
 			"thisVideo": "Toto video",
 			"thisVideoHint": "Stiahnuť iba toto video s profilom {{profileName}}",
+			"unmute": "Zrušiť stlmenie tejto stránky",
 			"zoom": {
 				"hint": "Priblíženie stránky: {{percent}} %",
 				"in": "Priblížiť",
@@ -259,6 +311,7 @@
 		"exploreSignOutFailed": "Odhlásenie z Preskúmať sa nepodarilo. Skúste to znova.",
 		"filenameFolderTooDeep": "Tento priečinok je pre váš systém príliš hlboko vnorený. Sťahovanie môže stále zlyhať – vyberte kratšiu cestu.",
 		"filenameTemplateCannotFit": "Názov tohto videa sa nezmestí do všetkých častí vašej šablóny, preto sa použil predvolený názov.",
+		"folderPickerFailed": "Nepodarilo sa otvoriť výber priečinka.",
 		"folderSelectFailed": "Nepodarilo sa otvoriť výber priečinka.",
 		"hotkey": {
 			"alreadyQueued": "Už je v rade – kópia sa nepridala",
@@ -371,6 +424,7 @@
 		}
 	},
 	"queue": {
+		"addUrl": "Pridať URL",
 		"artifact": {
 			"companion": "Sprievodný súbor",
 			"description": "Popis",
@@ -422,19 +476,69 @@
 		},
 		"clearTitle": "Vymazať dokončené sťahovania",
 		"empty": "Tu sa zobrazia sťahovania zaradené do radu",
+		"emptyDescription": "Sťahovania, ktoré spustíte z poľa URL, z Preskúmať alebo pomocou globálnej klávesovej skratky, sa zobrazia tu.",
 		"filterAll": "Všetky",
 		"filtersLabel": "Filtre stavu radu",
+		"find": {
+			"allSites": "Všetky weby",
+			"clear": "Vymazať",
+			"media": {
+				"all": "Všetky typy",
+				"audio": "Iba zvuk",
+				"subtitles": "Titulky",
+				"video": "Video"
+			},
+			"mediaLabel": "Filtrovať podľa toho, čo sa ukladá",
+			"noMatches": "Žiadne sťahovania nezodpovedajú vašim filtrom",
+			"noMatchesDescription": "Skúste vymazať vyhľadávanie alebo prepnúť späť na Všetky.",
+			"placeholder": "Hľadať názov, URL, formát…",
+			"reset": "Resetovať filtre",
+			"siteLabel": "Filtrovať podľa webu"
+		},
 		"globalActionsLabel": "Všetky položky",
-		"header": "Sťahovania",
+		"inspector": {
+			"added": "Pridané",
+			"copied": "Skopírované",
+			"copyLink": "Kopírovať odkaz",
+			"copyLogs": "Kopírovať diagnostický záznam",
+			"details": "Podrobnosti",
+			"emptyDescription": "Vyberte riadok, aby ste videli, odkiaľ pochádza, čo sa ukladá a aké súbory vytvoril.",
+			"emptyTitle": "Nič nie je vybrané",
+			"errorTitle": "Nepodarilo sa dokončiť prenos",
+			"files": "Súbory ({{count}})",
+			"finished": "Dokončené",
+			"format": "Formát",
+			"inspectLogs": "Skontrolovať záznamy",
+			"label": "Podrobnosti sťahovania",
+			"logs": "Záznamy",
+			"missing": "Chýba",
+			"noFiles": "Zatiaľ žiadne súbory.",
+			"noLogs": "Zatiaľ nič. Záznam pokrýva aktuálne spustenie; po reštarte sa neuchováva.",
+			"notSet": "Nenastavené",
+			"off": "Vypnuté",
+			"openFolder": "Otvoriť",
+			"progress": "Priebeh",
+			"remove": "Odstrániť",
+			"retryNow": "Skúsiť znova",
+			"savingTo": "Ukladá sa do",
+			"source": "Zdroj",
+			"sponsorBlock": "SponsorBlock",
+			"state": "Stav",
+			"subtitles": "Titulky",
+			"unknown": "Neznáme"
+		},
+		"inspectorToggle": "Zobraziť alebo skryť panel podrobností",
 		"item": {
 			"audioKept": "Zvuk nebol odstránený",
 			"audioKeptSubtitlesFailed": "Zvuk nebol odstránený · niektoré titulky zlyhali",
 			"cancel": "Zrušiť",
 			"defaultError": "Sťahovanie zlyhalo",
 			"openDestinationFolder": "Otvoriť cieľový priečinok",
+			"openDestinationFolderShort": "Otvoriť priečinok",
 			"pause": "Pozastaviť",
 			"pendingOnly": "Iba čakajúce",
 			"pullNow": "Stiahnuť hneď – preskočiť rad",
+			"pullNowShort": "Uprednostniť",
 			"qualityLimited": "Obmedzené na {{height}}p",
 			"qualityLimitedSubtitlesFailed": "Obmedzené na {{height}}p · niektoré titulky zlyhali",
 			"remove": "Odstrániť",
@@ -454,7 +558,8 @@
 			"statusRunning": "Sťahuje sa",
 			"subtitleLanguagesMissing": "Žiadne titulky v jazykoch: {{languages}}",
 			"waitingForSite": "Čaká na {{site}} do {{time}}",
-			"waitingHint": "{{site}} obmedzuje počet požiadaviek z tohto pripojenia. Creelbox načíta podrobnosti tohto odkazu po {{time}}, aby sa limit mohol uvoľniť."
+			"waitingHint": "{{site}} obmedzuje počet požiadaviek z tohto pripojenia. Creelbox načíta podrobnosti tohto odkazu po {{time}}, aby sa limit mohol uvoľniť.",
+			"waitingHintDownload": "{{site}} obmedzuje toto pripojenie. Creelbox nespustí žiadne sťahovanie z {{site}} pred {{time}}, aby sa limit mohol vymazať."
 		},
 		"listOffer": {
 			"dismiss": "Zavrieť",
@@ -476,15 +581,59 @@
 			},
 			"hint": "Pridá zoznam ako samostatný riadok. Toto video sa vynechá."
 		},
+		"pauseAll": "Pozastaviť všetko",
 		"pauseAllTitle": "Pozastaviť všetky aktívne sťahovania a zabrániť spusteniu nových",
 		"pausedBanner": "Rad je pozastavený – čakajúce položky sa nespustia, kým ho neobnovíte",
+		"quickAdd": {
+			"cancel": "Zrušiť",
+			"confirm": "Pridať do radu",
+			"description": "Sťahuje pomocou aktívneho profilu. Obrazovka URL je miesto, kde sa sťahovanie nastavuje v plnom rozsahu.",
+			"placeholder": "https://www.youtube.com/watch?v=…",
+			"profileLabel": "Sťahuje pomocou",
+			"title": "Pridať odkaz do radu",
+			"urlLabel": "Odkaz"
+		},
+		"resumeAll": "Obnoviť všetko",
 		"resumeAllTitle": "Obnoviť pozastavené sťahovania a nechať rad pokračovať",
 		"resumeQueueAction": "Obnoviť rad",
-		"selectedActionsLabel": "Vybrané položky",
-		"selectionSummary": "Vybrané: {{selected}} · spolu: {{total}}",
+		"retryFailed_few": "Skúsiť znova zlyhané ({{count}})",
+		"retryFailed_many": "Skúsiť znova zlyhané ({{count}})",
+		"retryFailed_one": "Skúsiť znova zlyhané ({{count}})",
+		"retryFailed_other": "Skúsiť znova zlyhané ({{count}})",
+		"select": {
+			"all": "Vybrať všetky zobrazené sťahovania",
+			"clear": "Vymazať",
+			"count_few": "{{count}} vybrané",
+			"count_many": "{{count}} vybraných",
+			"count_one": "{{count}} vybraný",
+			"count_other": "{{count}} vybraných",
+			"row": "Vybrať {{title}}"
+		},
+		"sort": {
+			"addedDesc": "Najnovšie najprv",
+			"label": "Zoradiť rad",
+			"progressDesc": "Priebeh",
+			"sizeDesc": "Najväčšia veľkosť",
+			"statusAsc": "Stav",
+			"titleAsc": "Názov A–Z"
+		},
+		"statusGroup": {
+			"active": "Aktívne",
+			"all": "Všetky",
+			"done": "Dokončené",
+			"error": "Chyba",
+			"paused": "Pozastavené"
+		},
+		"statusStrip": {
+			"build": "Creelbox {{version}}",
+			"profile": "Profil: {{name}}",
+			"switchProfile": "Zmeniť aktívny profil: {{name}}"
+		},
+		"summaryBar": "{{active}} aktívne • {{paused}} pozastavené • {{done}} dokončené • {{error}} chýb",
 		"tabLabel": "Sťahovania",
 		"tabTip": "Sťahovania sú teraz na karte Sťahovania – otvorte ju kedykoľvek a sledujte priebeh.",
 		"table": {
+			"actions": "Akcie",
 			"added": "Pridané",
 			"artifacts": "Súbory",
 			"columnDropped": "Stĺpec {{column}} bol presunutý.",
@@ -507,6 +656,15 @@
 			"sortBy": "Zoradiť podľa: {{label}}",
 			"status": "Stav",
 			"title": "Názov"
+		},
+		"totalCount_few": "{{count}} celkovo",
+		"totalCount_many": "{{count}} celkovo",
+		"totalCount_one": "{{count}} celkovo",
+		"totalCount_other": "{{count}} celkovo",
+		"view": {
+			"cards": "Zobraziť ako karty",
+			"label": "Ako sa zobrazujú sťahovania",
+			"table": "Zobraziť ako tabuľku"
 		}
 	},
 	"releaseNotes": {
@@ -538,6 +696,10 @@
 			"downloadFailed": {
 				"body": "Skontrolujte pripojenie na internet a skúste to znova.",
 				"title": "Nepodarilo sa stiahnuť, čo Creelbox potrebuje"
+			},
+			"downloadStalled": {
+				"body": "Vaše pripojenie k sťahovaciemu serveru je príliš pomalé alebo neustále vypadáva. Skúste to znova.",
+				"title": "Sťahovanie sa zastavilo"
 			},
 			"extractFailed": {
 				"body": "Skúste to znova a stiahnite ho nanovo.",
@@ -593,7 +755,6 @@
 		"title": "Nastavenie potrebuje vašu pomoc"
 	},
 	"selectionOrder": {
-		"editorTitle": "Ako tento profil vyberá",
 		"rank": {
 			"aacFileType": {
 				"label": "Zvuk AAC",
@@ -693,6 +854,129 @@
 		"whyLabel": "Prečo tento?",
 		"whyTitle": "Prečo to profil vybral"
 	},
+	"settings": {
+		"appearance": {
+			"aboutDesc": "Verzia a licencia, zdieľanie a nahlásenie problémov.",
+			"language": "Jazyk",
+			"languageDesc": "Creelbox hovorí päťdesiatimi jazykmi.",
+			"theme": "Motív",
+			"themeCycleSub": "Tlačidlo na lište cykluje rovnaké nastavenie",
+			"themeDarkSub": "Tmavý atrament Creelbox",
+			"themeDesc": "Postupujte podľa systému alebo si vyberte svetlý či tmavý motív. Tlačidlo na lište cykluje rovnaké nastavenie.",
+			"themeLightSub": "Čistá mätová a biela",
+			"themeSystemSub": "Postupovať podľa vzhľadu OS",
+			"zoom": "Veľkosť rozhrania",
+			"zoomDesc": "Škáluje každú obrazovku."
+		},
+		"autoSaved": "Automaticky uložené",
+		"behavior": {
+			"reportsFootnote": "Vloží vaše záznamy a podrobnosti o aplikácii do jedného súboru v priečinku Sťahovania, pripraveného na pripojenie k problému na GitHub. Názov vášho používateľského priečinka sa odstráni; odkazy na videá a názvy zostanú."
+		},
+		"files": {
+			"resetDefault": "Resetovať na predvolené"
+		},
+		"groups": {
+			"about": "O aplikácii Creelbox",
+			"appearance": "Vzhľad",
+			"atOnce": "Súčasne",
+			"connection": "Pripojenie",
+			"cookies": "Cookies",
+			"explore": "Preskúmať",
+			"failures": "Keď sa niečo pokazí",
+			"files": "Názvy a priečinky",
+			"media": "Predvoľby médií",
+			"pacing": "Tempo",
+			"playlists": "Zoznamy skladieb",
+			"shortcut": "Skratka",
+			"speed": "Rýchlosť",
+			"whileRunning": "Počas behu"
+		},
+		"nav": {
+			"about": "O aplikácii",
+			"appearance": "Vzhľad",
+			"behavior": "Správanie",
+			"cookies": "Cookies",
+			"downloads": "Sťahovania",
+			"explore": "Preskúmať",
+			"files": "Súbory a priečinky",
+			"heading": "Nastavenia",
+			"label": "Sekcie nastavení",
+			"network": "Sieť",
+			"playlists": "Zoznamy skladieb",
+			"profiles": "Profily"
+		},
+		"navGroup": {
+			"browser": "Prehliadač a autentifikácia",
+			"engine": "Sťahovací nástroj a sieť",
+			"general": "Všeobecné",
+			"system": "Systém"
+		},
+		"navPill": {
+			"all": "Všetky",
+			"hidden": "Skryté",
+			"off": "Vypnuté"
+		},
+		"network": {
+			"pacingValuesSub": "Hodnoty sú v sekundách"
+		},
+		"savedFlash": "Uložené ✓",
+		"search": {
+			"clear": "Vymazať",
+			"empty": "V nastaveniach sa nič nezhoduje s „{{query}}“.",
+			"placeholder": "Hľadať v nastaveniach… (Ctrl+F)",
+			"resultsCount_few": "Nájdené {{count}} sekcie — upravte priamo nižšie.",
+			"resultsCount_many": "Nájdených {{count}} sekcií — upravte priamo nižšie.",
+			"resultsCount_one": "Nájdená {{count}} sekcia — upravte priamo nižšie.",
+			"resultsCount_other": "Nájdených {{count}} sekcií — upravte priamo nižšie.",
+			"resultsHeading": "Výsledky vyhľadávania pre „{{query}}“"
+		},
+		"sections": {
+			"about": {
+				"lede": "Čo to je a ako nám o tom niečo povedať.",
+				"title": "O aplikácii"
+			},
+			"appearance": {
+				"lede": "Ako vyzerá okno a akým jazykom hovorí.",
+				"title": "Vzhľad"
+			},
+			"behavior": {
+				"lede": "Čo aplikácia robí počas behu a čo po sebe zanecháva.",
+				"title": "Správanie"
+			},
+			"cookies": {
+				"lede": "Ako Creelbox dokazuje stránke, že ste prihlásení.",
+				"title": "Cookies"
+			},
+			"downloads": {
+				"lede": "Koľko vecí beží naraz a čo sa stane, keď jedna zlyhá.",
+				"title": "Sťahovania"
+			},
+			"explore": {
+				"lede": "Prehliadač vstavaný v Creelboxe a prihlásenie, ktoré si udržiava.",
+				"title": "Preskúmať"
+			},
+			"files": {
+				"lede": "Ako sa volá dokončené sťahovanie a kam sa ukladá.",
+				"title": "Súbory a priečinky"
+			},
+			"network": {
+				"lede": "Ako požiadavky opúšťajú tento stroj a ako rýchlo odchádzajú.",
+				"title": "Sieť"
+			},
+			"playlists": {
+				"lede": "Koľko z dlhého zoznamu Creelbox skontroluje, než si vyberiete.",
+				"title": "Zoznamy skladieb"
+			},
+			"profiles": {
+				"lede": "Ktorú stopu a ktorý obraz Creelbox vyberie ako prvý.",
+				"title": "Profily"
+			}
+		},
+		"stepper": {
+			"decrease": "Menej: {{label}}",
+			"increase": "Viac: {{label}}"
+		}
+	},
 	"share": {
 		"copied": "Skopírované!",
 		"copyLink": "Kopírovať odkaz",
@@ -757,6 +1041,7 @@
 		"remintingToken": "Sťahovanie z YouTube sa pripravuje znova…",
 		"retryingSponsorBlock": "SponsorBlock nie je dostupný, opakuje sa ({{attempt}}/{{total}})…",
 		"retryingTransfer": "Pripojenie sa zaseklo, opakuje sa ({{attempt}}/{{total}})…",
+		"retryingWithoutSignIn": "Skúšam znova bez vášho prihlásenia v Preskúmať…",
 		"signingInWithExplore": "Prihlasuje sa pomocou vášho účtu z Preskúmať…",
 		"sleepingBetweenRequests": "Čaká sa {{seconds}} s, aby sa predišlo obmedzeniam rýchlosti…",
 		"startingYtdlp": "Spúšťa sa sťahovací nástroj…",
@@ -793,12 +1078,17 @@
 		"tooltip": "Creelbox"
 	},
 	"update": {
+		"availablePill": "v{{version}} pripravená",
+		"checkFailed": "Nepodarilo sa skontrolovať aktualizácie",
+		"checkForUpdates": "Skontrolovať aktualizácie",
+		"checking": "Kontrolujem…",
 		"copied": "Príkaz bol skopírovaný do schránky",
 		"copy": "Kopírovať príkaz do schránky",
 		"dismiss": "Zavrieť banner aktualizácie",
 		"download": "Stiahnuť ↗",
 		"downloadDmg": "Stiahnuť DMG ↗",
 		"downloading": "Sťahuje sa…",
+		"downloadingPercent": "Sťahujem {{percent}}%",
 		"install": "Nainštalovať a reštartovať",
 		"installFailed": "Aktualizácia zlyhala",
 		"message": {
@@ -810,6 +1100,7 @@
 		},
 		"retry": "Skúsiť znova",
 		"runAndRestart": "Spustiť a reštartovať",
+		"upToDate": "Aktuálne",
 		"upgrading": "Aktualizuje sa…"
 	},
 	"videoCard": {
@@ -820,25 +1111,42 @@
 		"titlePlaceholder": "Načítava sa…"
 	},
 	"videoCodec": {
-		"auto": "Auto",
-		"description": "Ktorý kodek sa má uprednostniť medzi streamami rovnakej výšky. Možnosť Auto zachová vlastné poradie yt-dlp, ktoré uprednostňuje AV1, najmenší; H.264 sa prehrá na starších televízoroch a telefónoch.",
+		"auto": "Auto (AV1 najprv)",
+		"description": "Ktorý kodek uprednostniť medzi streamami rovnakej výšky. Auto zachováva poradie Creelboxu: AV1 najprv, najmenšie súbory, potom VP9; H.264 sa prehráva na starších TV a telefónoch.",
 		"h264": "Najprv H.264",
 		"label": "Kodek videa",
 		"smartTv": "Smart TV vždy použije H.264.",
 		"vp9": "Najprv VP9"
 	},
 	"wizard": {
+		"blueprint": {
+			"batchFootnote": "Každé video rieši vami zvolenú úroveň nezávisle",
+			"collagePill": "{{selected}} / {{total}} videí",
+			"downloadNow": "Stiahnuť teraz",
+			"items": "Položky",
+			"itemsCount": "{{selected}} z {{total}} videí",
+			"loadedCount": "Zoznam skladieb ({{count}} načítaných)",
+			"mixedProfiles": "Zmiešané profily ({{count}})",
+			"none": "Žiadne",
+			"noneSelected": "Nič nevybrané",
+			"off": "Vypnuté",
+			"perItem": "Na položku",
+			"perProfileFolders": "Priečinok každého profilu",
+			"pillWithSize": "Plán · {{size}}",
+			"probedReady": "Preskúmané a pripravené",
+			"queueNowCount_few": "Pridať {{count}} položky do radu",
+			"queueNowCount_many": "Pridať {{count}} položiek do radu",
+			"queueNowCount_one": "Pridať {{count}} položku do radu",
+			"queueNowCount_other": "Pridať {{count}} položiek do radu",
+			"sbChapters": "Kapitoly",
+			"sbRemove": "Odstrániť",
+			"sbWithCount": "{{mode}} ({{count}})",
+			"singleFootnote": "Používa vami zvolený formát a možnosti ukladania",
+			"singleItem": "1 video",
+			"singleTag": "Jednotlivé",
+			"trigger": "Plán"
+		},
 		"bulk": {
-			"acceptedCount": "Pripravené",
-			"description": "Vložte adresy URL videí, zoznamov skladieb, kanálov, vyhľadávaní alebo zvukových súborov. Creelbox pred zaradením do radu odstráni duplikáty.",
-			"emptyPreview": "Vložte jednu alebo viac adries URL a zobrazte ukážku dávky.",
-			"ignoredCount": "Ignorované",
-			"needsAtLeastOne": "Ak chcete pokračovať, pridajte aspoň jednu podporovanú adresu URL.",
-			"reject": {
-				"duplicate": "Duplikát"
-			},
-			"textareaLabel": "Zoznam adries URL",
-			"textareaPlaceholder": "https://video.example/one\nhttps://video.example/two\nhttps://video.example/three",
 			"title": "Hromadné adresy URL"
 		},
 		"confirm": {
@@ -865,7 +1173,6 @@
 			"labelSize": "Veľkosť",
 			"labelSubtitles": "Titulky",
 			"labelVideo": "Video",
-			"landIn": "Váš súbor sa uloží do",
 			"landInMultiProfile_few": "Uložia sa do {{count}} cieľov nižšie",
 			"landInMultiProfile_many": "Uložia sa do {{count}} cieľov nižšie",
 			"landInMultiProfile_one": "Uloží sa do cieľa nižšie",
@@ -876,8 +1183,10 @@
 			"profileBreakdownCount_one": "{{count}} položka",
 			"profileBreakdownCount_other": "{{count}} položiek",
 			"profileBreakdownHeading": "Profily v tejto dávke",
-			"pullIt": "Stiahnuť! ↓",
-			"pullItTooltip": "Preskočí rad – spustí sa hneď a beží popri ostatných aktívnych sťahovaniach",
+			"queueCountButton_few": "Pridať {{count}} položky do radu",
+			"queueCountButton_many": "Pridať {{count}} položiek do radu",
+			"queueCountButton_one": "Pridať {{count}} položku do radu",
+			"queueCountButton_other": "Pridať {{count}} položiek do radu",
 			"readyHeadline": "Pripravené na stiahnutie!",
 			"sizeUnknown": "Neznáma",
 			"subtitleEmbedAudioOnly": "Vloženie titulkov bolo zmenené na samostatný súbor – zvukové stopy nepodporujú vložené titulky.",
@@ -895,11 +1204,16 @@
 			"music": "Hudba",
 			"pictures": "Obrázky",
 			"subfolder": {
+				"hint": "Udržuje zoznamy skladieb a dávky prehľadne usporiadané",
 				"invalid": "Názov priečinka obsahuje neplatné znaky",
 				"placeholder": "napr. prednášky",
 				"toggle": "Uložiť do podpriečinka"
 			},
 			"videos": "Filmy"
+		},
+		"footer": {
+			"skipToSave": "Preskočiť na Uložiť a pridať do radu",
+			"stepProgress": "Krok {{current}} z {{total}}"
 		},
 		"formats": {
 			"audio": "Zvuk",
@@ -917,6 +1231,10 @@
 				"enableRetryCta": "Zapnúť cookie a skúsiť znova",
 				"heading": "Zisťovanie podrobností bolo obmedzené",
 				"retryCta": "Skúsiť znova"
+			},
+			"codecFilter": {
+				"all": "Všetky",
+				"label": "Zobraziť jeden kodek"
 			},
 			"convert": {
 				"bitrate": "Bitová rýchlosť",
@@ -1063,16 +1381,29 @@
 			"resolutionUnknown": "Neznáme rozlíšenie",
 			"savesAs": {
 				"label": "Uloží sa ako",
-				"reset": "WebM nepojme {{codec}}, preto sa typ súboru vrátil na Auto.",
-				"value": "uloží sa ako .{{ext}}"
+				"reset": "WebM nepojme {{codec}}, preto sa typ súboru vrátil na Auto."
 			},
 			"sizeUnknown": "Veľkosť nie je známa",
-			"skipToConfirm": "Preskočiť na potvrdenie",
-			"skipToConfirmTooltip": "Pre všetky zostávajúce kroky použije vaše uložené predvoľby. Ak chcete zmeniť nastavenie, pokračujte radšej krok za krokom – vaša voľba sa uloží pre nabudúce.",
 			"sniffing": "Hľadajú sa pre vás najlepšie formáty…",
+			"table": {
+				"bitrate": "Bitrate",
+				"choose": "Vyberte stream",
+				"codec": "Kodek",
+				"details": "Podrobnosti",
+				"fps": "FPS",
+				"notes": "Poznámky",
+				"quality": "Kvalita",
+				"range": "Rozsah",
+				"resolution": "Rozlíšenie",
+				"size": "Veľkosť"
+			},
 			"total": "Spolu",
 			"video": "Video",
 			"withAudio": "so zvukom"
+		},
+		"header": {
+			"backToExplore": "Preskúmať",
+			"backToUrlDeck": "URL Deck"
 		},
 		"listPrompt": {
 			"backgroundHint": "S profilom {{profileName}}. Ak má viac ako {{count}} videí, karta Sťahovania sa opýta, koľko ich stiahnuť.",
@@ -1108,6 +1439,10 @@
 			"videoLabel": "Iba toto video",
 			"videoPickHint": "Nastavte iba otvorené video. Zoznam sa nenačíta.",
 			"withProfile": "S profilom {{profileName}}"
+		},
+		"options": {
+			"outputTitle": "Možnosti výstupu a metadát",
+			"sponsorBlockTitle": "Filtrovanie SponsorBlock"
 		},
 		"output": {
 			"embedChapters": {
@@ -1195,14 +1530,8 @@
 			"durationUnknown": "naživo",
 			"heading": "Položky zoznamu skladieb",
 			"headingGeneric": "Videá na stiahnutie",
-			"itemCountAudio_few": "{{count}} stopy",
-			"itemCountAudio_many": "{{count}} stopy",
-			"itemCountAudio_one": "{{count}} stopa",
-			"itemCountAudio_other": "{{count}} stôp",
-			"itemCountBulk_few": "{{count}} adresy URL",
-			"itemCountBulk_many": "{{count}} adresy URL",
-			"itemCountBulk_one": "{{count}} adresa URL",
-			"itemCountBulk_other": "{{count}} adries URL",
+			"inlineBatchDefault": "Predvolené pre dávku",
+			"inlineProfilesToggle": "Vložené profily na položku",
 			"itemCount_few": "{{count}} videá",
 			"itemCount_many": "{{count}} videa",
 			"itemCount_one": "{{count}} video",
@@ -1228,6 +1557,7 @@
 			"probeLimitAlertTitle": "Prehľadávanie zoznamu skladieb je obmedzené",
 			"probeLimitAlertTitleGeneric": "Prehľadávanie je obmedzené",
 			"rangeApply": "Použiť rozsah",
+			"rangeApplyShort": "Použiť",
 			"rangeFrom": "Od",
 			"rangeTo": "Do",
 			"removeFromListCount_few": "Odstrániť zo zoznamu: {{count}}",
@@ -1239,13 +1569,16 @@
 			"removedCount_one": "Odstránené: {{count}}",
 			"removedCount_other": "Odstránené: {{count}}",
 			"restore": "Obnoviť",
+			"rowSelectionTip": "Tip: Kliknutím na akýkoľvek riadok prepnete výber",
+			"searchClear": "Vymazať vyhľadávanie",
+			"searchEmptyDesc": "Skúste iné kľúčové slovo alebo vymažte filter, aby sa zobrazili všetky načítané položky.",
+			"searchEmptyTitle": "Žiadne zodpovedajúce položky",
+			"searchPlaceholder": "Filtrovať skladby v zozname podľa piesne, interpreta alebo URL…",
 			"selectAll": "Vybrať všetko",
 			"selectNone": "Zrušiť výber",
-			"selectedCount_few": "Vybrané: {{count}}",
-			"selectedCount_many": "Vybrané: {{count}}",
-			"selectedCount_one": "Vybrané: {{count}}",
-			"selectedCount_other": "Vybrané: {{count}}",
+			"selectedTotalTag": "{{selected}} z {{total}} vybraných",
 			"sortApi": "Poradie v zozname skladieb",
+			"sortDurationAsc": "Najkratšie",
 			"sortFetchingDates": "Zisťujú sa dátumy nahratia…",
 			"sortLabel": "Zoradiť",
 			"sortUploadAsc": "Najstaršie prvé",
@@ -1266,6 +1599,7 @@
 			"itemCount_many": "{{count}} položky",
 			"itemCount_one": "{{count}} položka",
 			"itemCount_other": "{{count}} položiek",
+			"selectedCount": "{{count}} vybraných",
 			"subhead": "Každé video vyhodnotí vybranú úroveň samostatne – aj nesúrodé zoznamy skladieb fungujú bez prekvapení."
 		},
 		"playlistProfiles": {
@@ -1291,7 +1625,6 @@
 			"action": {
 				"changeGlobalShort": "Zmeniť globálne",
 				"chooseFolder": "Vybrať cieľový priečinok",
-				"chooseIcon": "Vybrať ikonu profilu",
 				"removeLanguage": "Odstrániť {{code}}",
 				"reset": "Obnoviť profil",
 				"resetDisabledHint": "Tento profil už používa vstavané nastavenia",
@@ -1331,6 +1664,7 @@
 			},
 			"dialogDescription": "Jedno opakovane použiteľné nastavenie pre rýchle sťahovanie, hromadné adresy URL a zoznamy skladieb.",
 			"dialogTitle": "Profil sťahovania",
+			"dialogTitleNamed": "Upraviť profil — {{profileName}}",
 			"error": {
 				"changeGlobalDestination": "Globálny cieľ sa nepodarilo zmeniť.",
 				"folderPicker": "Výber priečinka sa nepodarilo otvoriť. Zadajte cestu ručne.",
@@ -1343,10 +1677,11 @@
 				"goal": "Optimalizovať pre",
 				"icon": "Ikona profilu",
 				"languages": "Jazyky",
-				"name": "Názov profilu",
 				"nameAndIcon": "Názov a ikona profilu",
 				"nativeAudio": "Pôvodný zvuk",
 				"overridePath": "Cesta prepísania profilu",
+				"pinToUrl": "Pripnúť k rýchlym profilom URL",
+				"pinToUrlHint": "Zobraziť v lište prepínania na 1 kliknutie na obrazovke URL (max {{count}})",
 				"quality": "Kvalita",
 				"resolution": "Rozlíšenie",
 				"source": "Zdroj",
@@ -1366,6 +1701,7 @@
 					"tag": "MP4 · H.264"
 				}
 			},
+			"howProfilePicks": "Ako tento profil vyberá",
 			"icon": {
 				"archive": "Archív",
 				"audio": "Zvuk",
@@ -1378,6 +1714,7 @@
 				"podcast": "Podcast",
 				"video": "Video"
 			},
+			"iconSelected": "Ikona: {{label}}",
 			"mediaMode": {
 				"audioOnly": {
 					"description": "Hudba alebo podcasty"
@@ -1403,13 +1740,13 @@
 				"subtitlesOnly": "Tento profil zaradí do radu iba súbory titulkov. Video, zvuk, SponsorBlock a konverzia médií sa preskočia."
 			},
 			"panel": {
-				"advanced": {
-					"description": "Profily dedia globálny cieľ, ak nenastavíte prepísanie profilu.",
-					"title": "Rozšírené možnosti"
-				},
 				"downloadType": {
 					"description": "Vyberte hlavný spôsob sťahovania.",
 					"title": "Typ sťahovania"
+				},
+				"extras": {
+					"description": "Extra súbory, ktoré tento profil zapisuje, a časti, ktoré preskakuje.",
+					"title": "Extra"
 				},
 				"identity": {
 					"description": "Názov a ikona zobrazené v rýchlom sťahovaní, hromadných adresách URL a zoznamoch profilov.",
@@ -1421,6 +1758,10 @@
 					"enabledCount_one": "{{count}} zapnutá",
 					"enabledCount_other": "{{count}} zapnutých",
 					"title": "Možnosti výstupu"
+				},
+				"saving": {
+					"description": "Kam tento profil ukladá a aký názov každý súbor dostane.",
+					"title": "Kam ukladá"
 				},
 				"sponsorBlock": {
 					"title": "SponsorBlock"
@@ -1445,6 +1786,17 @@
 				"manualAndAuto": "Ručné aj automatické",
 				"manualFirst": "Najprv ručné, potom automatické",
 				"manualOnly": "Iba ručné"
+			},
+			"tabBadge": {
+				"audio": "Zvuk",
+				"best": "Najlepšie",
+				"subtitles": "Titulky"
+			},
+			"tabs": {
+				"basics": "Základy a médiá",
+				"extras": "Extra a SB",
+				"save": "Kam ukladá",
+				"subtitles": "Titulky"
 			}
 		},
 		"profileSwitchRow": {
@@ -1458,10 +1810,6 @@
 				"saveTo": "priečinok",
 				"sponsorBlock": "SponsorBlock",
 				"subtitles": "titulky"
-			},
-			"callout": {
-				"body": "Titulky, SponsorBlock, doplnky ako miniatúra, priečinok a názov súboru boli predtým samostatné kroky. Kliknutím na riadok ho zmeníte.",
-				"title": "Všetky ostatné nastavenia sú teraz na tejto stránke"
 			},
 			"changeFormat": "Zmeniť formát",
 			"changed": "Zmenené oproti profilu {{profile}}: {{areas}}. Platí iba pre toto sťahovanie.",
@@ -1479,7 +1827,6 @@
 				"sponsorBlock": "SponsorBlock",
 				"subtitles": "Titulky"
 			},
-			"rowsHeading": "Všetko ostatné",
 			"save": {
 				"action": "Uložiť profil",
 				"description": "Uloží tieto nastavenia ako profil, ktorý si môžete vybrať nabudúce. Váš profil rýchleho sťahovania zostane rovnaký.",
@@ -1532,17 +1879,21 @@
 		"steps": {
 			"confirm": "Potvrdenie",
 			"folder": "Uloženie",
+			"formatAndQuality": "Formát a kvalita",
 			"formats": "Formát",
+			"options": "SponsorBlock a výstup",
 			"output": "Výstup",
 			"playlistItems": "Zoznam skladieb",
 			"playlistItemsGeneric": "Videá",
 			"playlistPresets": "Kvalita",
 			"playlistProfiles": "Profily",
 			"review": "Kontrola",
+			"saveAndQueue": "Uložiť a pridať do radu",
 			"sponsorblock": "SponsorBlock",
 			"subtitles": "Titulky",
 			"url": "URL"
 		},
+		"stepsNav": "Kroky sťahovania",
 		"subtitles": {
 			"autoAssNote": "Automatické titulky sa uložia ako SRT namiesto ASS – pri videách z YouTube sa očistia od duplicít plynulých titulkov, čo náš prevodník ASS zatiaľ nedokáže.",
 			"autoBadge": "Auto",
@@ -1566,9 +1917,21 @@
 			"sectionAuto": "Automaticky generované",
 			"sectionManual": "Ručné"
 		},
+		"summary": {
+			"estimated": "Odhadované",
+			"extras": "Extra",
+			"format": "Formát",
+			"label": "Čo toto sťahovanie urobí",
+			"notSet": "Nenastavené",
+			"savingTo": "Ukladá sa do",
+			"sponsorBlock": "SponsorBlock",
+			"subtitles": "Titulky",
+			"unknownSize": "Neznáme",
+			"untitled": "Zatiaľ neskúmané"
+		},
 		"tabsNavAria": "Navigácia profilov sťahovania",
+		"title": "Interaktívne sťahovanie",
 		"url": {
-			"advanced": "Rozšírené",
 			"autoRemoveCompleted": {
 				"description": "Odstráni sťahovanie zo zoznamu Sťahovania niekoľko sekúnd po jeho dokončení. Súbory zostanú vo vašom priečinku; zlyhané a zrušené sťahovania zostanú v zozname.",
 				"label": "Odstraňovať dokončené sťahovania"
@@ -1578,8 +1941,6 @@
 				"label": "Opakovať zlyhané sťahovania",
 				"unit": "krát"
 			},
-			"bulkButton": "Hromadné adresy URL",
-			"bulkTooltip": "Pridať viac adries URL a zaradiť ich do radu.",
 			"clearAria": "Vymazať adresu URL",
 			"clipboard": {
 				"autofilledLink": "Odkaz pridaný zo schránky",
@@ -1589,10 +1950,8 @@
 				},
 				"noLink": "V schránke nie je žiadny odkaz",
 				"readFailed": "Schránku sa nepodarilo prečítať – vložte odkaz do poľa",
-				"replacedLink": "Nahradené skopírovaným odkazom",
 				"toggle": "Sledovať schránku",
-				"toggleDescription": "Pri skopírovaní odkazu na video automaticky vyplní pole adresy URL.",
-				"undo": "Vrátiť späť"
+				"toggleDescription": "Pri skopírovaní odkazu na video automaticky vyplní pole adresy URL."
 			},
 			"closeToTray": {
 				"toggle": "Pri zatvorení skryť do lišty",
@@ -1617,7 +1976,6 @@
 				"clear": "Vymazať",
 				"enabledButNoBrowser": "Ak chcete použiť súbory cookie, vyberte prehliadač",
 				"enabledButNoFile": "Ak chcete použiť súbory cookie, vyberte súbor",
-				"exploreDescription": "Prihlásenie z Preskúmať použije iba vtedy, keď ho sťahovanie potrebuje.",
 				"exploreDisabled": "Karta Preskúmať je vypnutá, preto sťahovania nepoužívajú vaše prihlásenie z Preskúmať. Zapnite ju nižšie v sekcii Preskúmať.",
 				"extensionChrome": "Získať cookies.txt LOKÁLNE (Chrome)",
 				"extensionFirefox": "cookies.txt (Firefox)",
@@ -1625,14 +1983,76 @@
 				"helpLink": "Ako exportovať súbory cookie?",
 				"openExplore": "Otvoriť Preskúmať",
 				"placeholder": "Nie je vybraný žiadny súbor",
+				"profileHelp": "Pre prehliadač, ktorý nie je v zozname, ako Floorp, Helium alebo Falkon, vyberte ten, na ktorom je postavený (Firefox alebo Chromium) a zvoľte jeho profilový priečinok. Ak priečinok nevidíte, zadajte jeho cestu v dialógu priečinkov.",
+				"profileHiddenLinux": "Profilové priečinky sú skryté: stlačte Ctrl+H v dialógu priečinkov, aby ste ich zobrazili.",
+				"profileLabel": "Profilový priečinok (voliteľné)",
+				"profilePlaceholder": "Predvolený profil prehliadača",
 				"recommended": "Odporúčané",
 				"risk": "Riziko: súbor cookies.txt obsahuje všetky prihlásené relácie daného prehliadača – uchovajte ho v súkromí.",
+				"signInStoppedWorking": "{{site}} prestal fungovať s vaším prihlásením",
+				"signInStoppedWorkingDetail": "Sťahovania z {{site}} teraz prebiehajú odhlásené. Prihláste sa do {{site}} znova v <explore>Preskúmať</explore> a Creelbox to použije.",
 				"sourceBrowser": "Prehliadač",
 				"sourceExplore": "Prihlásenie z Preskúmať",
 				"sourceFile": "Súbor",
 				"sourceLabel": "Zdroj súborov cookie",
 				"sourceOff": "Vypnuté",
-				"toggleDescription": "Pomáha pri videách, ktoré môže sledovať váš vlastný účet, napríklad pri súkromných videách."
+				"toggleDescription": "Pomáha pri videách, ktoré môže sledovať váš vlastný účet, napríklad pri súkromných videách.",
+				"useSignInAgain": "Použiť moje prihlásenie znova"
+			},
+			"deck": {
+				"allProfiles": "Všetkých {{count}} profilov a vlastné",
+				"autoDownloadHint": "Odkaz, ktorý skopírujete, sa spustí okamžite pomocou {{profileName}}",
+				"autoDownloadTitle": "Automaticky sťahovať skopírované odkazy",
+				"batchPlaceholder": "Prilepte viacero URL (jedna na riadok) — Creelbox automaticky odstráni duplikáty…",
+				"batchPull_few": "Stiahnuť {{count}} URL",
+				"batchPull_many": "Stiahnuť {{count}} URL",
+				"batchPull_one": "Stiahnuť {{count}} URL",
+				"batchPull_other": "Stiahnuť {{count}} URL",
+				"batchReady_few": "Pripravené {{count}} URL",
+				"batchReady_many": "Pripravených {{count}} URL",
+				"batchReady_one": "Pripravená {{count}} URL",
+				"batchReady_other": "Pripravených {{count}} URL",
+				"batchRemove": "Odstrániť {{url}}",
+				"batchScope": "Aplikuje aktívny profil na každú položku",
+				"clipboardDismiss": "Zrušiť",
+				"clipboardTitle": "Odkaz v schránke",
+				"clipboardUse": "Použiť odkaz",
+				"dedupe_few": "{{count}} duplikáty vyčistené",
+				"dedupe_many": "{{count}} duplikátov vyčistených",
+				"dedupe_one": "{{count}} duplikát vyčistený",
+				"dedupe_other": "{{count}} duplikátov vyčistených",
+				"headingAccent": "stiahnite ho čisto.",
+				"headingLead": "Vložte odkaz,",
+				"modeBatch": "Dávkové vloženie",
+				"modeLabel": "Jeden odkaz alebo zoznam",
+				"modeSmart": "Inteligentná URL",
+				"output": "Výstup",
+				"peekEntries_few": "{{count}} položky",
+				"peekEntries_many": "{{count}} položiek",
+				"peekEntries_one": "{{count}} položka",
+				"peekEntries_other": "{{count}} položiek",
+				"peekFailed": "Nepodarilo sa prečítať tento odkaz. Tlačidlá nižšie stále fungujú.",
+				"peekLooking": "Čítam odkaz…",
+				"peekPickTracks": "Vybrať stopy",
+				"peekSizeApprox": "~{{size}} odhad",
+				"peekWillPull": "Stiahne: {{what}}",
+				"pinnedDockCount": "{{used}} / {{total}} pripnutých",
+				"pinnedDockMeta": "Potiahnite karty sem pre zmenu poradia • Kliknite na špendlík na akomkoľvek profile nižšie",
+				"pinnedDockTitle": "Rýchle profily URL — prepínanie na 1 kliknutie",
+				"placeholder": "Prilepte akúkoľvek URL — alebo viacero odkazov (jeden na riadok)…",
+				"pullsClear": "Vymazať dokončené",
+				"pullsMore_few": "{{count}} ďalšie v Sťahovaniach",
+				"pullsMore_many": "{{count}} ďalších v Sťahovaniach",
+				"pullsMore_one": "{{count}} ďalší v Sťahovaniach",
+				"pullsMore_other": "{{count}} ďalších v Sťahovaniach",
+				"pullsOpen": "Otvoriť Sťahovania",
+				"pullsTitle": "Aktívne a nedávne sťahovania",
+				"quickProfiles": "Rýchle profily — prepínanie na 1 kliknutie",
+				"ready": "YouTube a 2 000+ webov pripravených",
+				"smartDisabledHint": "Dávkový režim zostáva zapnutý, kým sú v poli viaceré odkazy.",
+				"subtitle": "Prilepte jedno video, zoznam skladieb alebo viacero URL — Creelbox sa prispôsobí automaticky.",
+				"switchProfile": "Prepnúť profil",
+				"title": "Panel URL streamov"
 			},
 			"downloadConnections": {
 				"description": "Zrýchli veľké sťahovania tým, že načíta niekoľko častí videa naraz. Vyššie hodnoty zvyšujú šancu, že vás web obmedzí.",
@@ -1677,8 +2097,6 @@
 				"globalLabel": "Globálna skratka",
 				"recording": "Stlačte klávesy…",
 				"reset": "Obnoviť predvolené",
-				"sectionDescription": "Stiahnite akýkoľvek skopírovaný odkaz z ľubovoľnej aplikácie bez otvorenia Creelbox.",
-				"sectionTitle": "Globálna klávesová skratka",
 				"test": "Otestovať",
 				"toggle": "Povoliť globálnu klávesovú skratku",
 				"toggleDescriptionDetail": "Skopírujte odkaz na video v ľubovoľnej aplikácii a stlačte skratku: Creelbox ho zaradí do radu s vaším aktívnym profilom, bez prepínania okien. Odkaz na video v zozname skladieb stiahne iba toto video."
@@ -1694,9 +2112,7 @@
 				"label": "Limit rýchlosti sťahovania",
 				"off": "Vypnuté"
 			},
-			"mascotBusy": "Sťahujem na pozadí… Zvládam viac vecí naraz 😎",
 			"mascotCollection": "Rýchle sťahovanie zaradí načítané položky do radu s profilom {{profileName}}. Interaktívne vám umožní položky najprv skontrolovať alebo vybrať.",
-			"mascotIdle": "Vložte odkaz a nechajte Creelbox, nech ho stiahne ✨",
 			"mascotSingle": "Rýchle sťahovanie spustí jedno sťahovanie s profilom {{profileName}}. Pre jednorazové zmeny použite Interaktívne.",
 			"mascotVideoInList": "Tento odkaz označuje video aj zoznam, v ktorom sa nachádza: stiahnite iba video, alebo zoznam.",
 			"nativeAudioPreference": {
@@ -1734,11 +2150,9 @@
 				}
 			},
 			"openedLink": {
-				"added": "Odkaz otvorený v Creelbox",
-				"replaced": "Nahradené odkazom otvoreným v Creelbox"
+				"added": "Odkaz otvorený v Creelbox"
 			},
 			"pasteLink": "Vložiť odkaz",
-			"placeholder": "https://...",
 			"playlistProbeLimit": {
 				"current": "Aktuálny limit: {{count}} položiek",
 				"custom": "Vlastné…",
@@ -1775,11 +2189,16 @@
 				"to": "do"
 			},
 			"profile": {
+				"active": "Aktívny",
 				"activeLabel": "Aktívny profil",
+				"activeUnpinned": "Aktívny: {{profileName}} (nepripnutý)",
 				"badgeBuiltIn": "Vstavaný",
 				"badgeCustom": "Vlastný",
 				"badgeDisabled": "Skrytý",
+				"badgeGlobal": "Globálny",
 				"badgeModified": "Upravený",
+				"badgeOff": "Vypnuté",
+				"badgeOn": "Zapnuté",
 				"builtinName": {
 					"audio-only": "Iba zvuk",
 					"balanced": "Vyvážené 720p",
@@ -1795,7 +2214,16 @@
 					"small-file": "Malý súbor 480p",
 					"subtitles-only": "Iba titulky"
 				},
+				"capabilityOverride": "Prepísať",
+				"capabilitySponsorBlock": "SB",
+				"capabilitySubtitles": "+Titulky",
 				"changeGlobalDestination": "Zmeniť globálny cieľ",
+				"chooseFolder": "Vybrať iný priečinok…",
+				"custom": "Vlastné",
+				"density": {
+					"grid": "Zobrazenie mriežky",
+					"list": "Kompaktný zoznam"
+				},
 				"destinationDetail": {
 					"global": "Používa sa globálny cieľ",
 					"globalSubfolder": "Používa sa globálny cieľ + podpriečinok profilu",
@@ -1806,12 +2234,26 @@
 				"destinationFallback": "Cieľ",
 				"edit": "Upraviť",
 				"editActive": "Upraviť aktívny profil",
-				"enableHint": "Skryté profily tu zostanú, ale zmiznú zo všetkých výberov profilov.",
+				"emptySlotHint": "Pripnúť nižšie",
+				"emptySlotTitle": "Slot #{{index}}",
 				"enableToggleAria": "Zobraziť profil vo výberoch: {{profileName}}",
+				"filter": {
+					"all": "Všetky",
+					"audio": "Zvuk a titulky",
+					"custom": "Vlastné",
+					"hidden": "Skryté",
+					"pinned": "Pripnuté k URL",
+					"video": "Video"
+				},
+				"hidden": "Skryté",
+				"hiddenToggle": "Skryté",
 				"lastEnabledHint": "Ponechajte dostupný aspoň jeden profil.",
+				"libraryEmpty": "Žiadny profil sa nezhoduje.",
+				"libraryEmptyClear": "Vymazať vyhľadávanie a filter",
 				"manageProfiles": "Spravovať profily",
 				"menuDescription": "Zmeňte aktívny profil pre rýchle sťahovanie, hromadné adresy URL a zoznamy skladieb.",
 				"menuTitle": "Prepnúť profil",
+				"modified": "Upravené",
 				"movableProfile": "presúvateľný profil",
 				"moveCancelled": "Presun bol zrušený. {{profileName}} zostáva na pozícii {{position}} z {{count}}.",
 				"moveDropped": "{{profileName}} bol umiestnený na pozíciu {{position}} z {{count}}.",
@@ -1821,14 +2263,25 @@
 				"movePickedUp": "{{profileName}} bol zdvihnutý. Je na pozícii {{position}} z {{count}}.",
 				"newProfile": "Nový profil",
 				"outputMissing": "Tento profil ukladá do priečinka, ktorý nie je nastavený. Vyberte v profile priečinok alebo vráťte predvolené nastavenie.",
-				"panelDescription": "Vytvárajte, vyberajte, upravujte alebo odstraňujte opakovane použiteľné nastavenia sťahovania.",
 				"panelTitle": "Profily sťahovania",
+				"pinAria": "Pripnúť {{profileName}} k obrazovke URL",
+				"pinnedFull": "Obrazovka URL zobrazuje {{count}} naraz. Pripnite viac a počkajú na voľný slot.",
+				"previewOnUrl": "Ukážka na obrazovke URL",
 				"remove": "Odstrániť",
-				"reorderHint": "Presuňte profil potiahnutím. Všetky výbery profilov dodržiavajú toto poradie.",
 				"reset": "Obnoviť",
+				"resetOrder": "Resetovať poradie",
 				"savesTo": "Ukladá do",
+				"searchLabel": "Hľadať profily",
+				"searchPlaceholder": "Hľadať profily, 4K, H.264…",
+				"selected": "Vybrané",
 				"switchAria": "Prepnúť profil sťahovania: {{profileName}}",
-				"switchTitle": "Prepnúť profil sťahovania"
+				"switchTitle": "Prepnúť profil sťahovania",
+				"unpinAria": "Odopnúť {{profileName}} z obrazovky URL",
+				"urlSlot": "URL #{{index}}",
+				"use": "Použiť",
+				"useGlobalFolder": "Použiť globálny priečinok",
+				"visible": "Viditeľné",
+				"visibleBadge": "{{visible}} viditeľných • {{pinned}} pripnutých k URL"
 			},
 			"proxy": {
 				"clear": "Vymazať",
@@ -1846,26 +2299,6 @@
 			"reports": {
 				"toggle": "Odosielať anonymné signály o aktivite a správy o nastavení",
 				"toggleDescription": "Žiadne sledovanie. Raz denne anonymný signál o aktivite odošle verziu aplikácie, inštalačný kanál, operačný systém, jazyk, krajinu a približne ako dávno bol Creelbox nainštalovaný, aby sme mohli spočítať aktívnych a nových používateľov. Keď Creelbox nastavuje alebo aktualizuje sťahovací nástroj či mediálne nástroje, odošle aj informáciu, či sa to podarilo a približne ako dlho to trvalo. Žiadne ID, adresy URL, názvy videí ani názvy súborov."
-			},
-			"settings": {
-				"behaviorDescription": "Globálne správanie, ktoré ovplyvňuje aj sťahovania riadené profilmi.",
-				"behaviorHeading": "Správanie sťahovania",
-				"inputHeading": "Vstup"
-			},
-			"style": {
-				"aurora": {
-					"description": "Sklenené panely nad pohyblivou oblohou. Vyžaduje grafickú akceleráciu.",
-					"label": "Aurora"
-				},
-				"minimal": {
-					"description": "Plné, pokojné plochy. Beží nenáročne na každom počítači.",
-					"label": "Minimal"
-				},
-				"modeDescription": "Oba štýly sú dostupné vo svetlom aj tmavom režime.",
-				"modeLabel": "Štýl",
-				"panelDescription": "Ako Creelbox vyzerá. Medzi svetlým a tmavým režimom prepínate v pätičke.",
-				"panelTitle": "Vzhľad",
-				"unavailableNotice": "{{style}} vyžaduje grafickú akceleráciu, ktorá momentálne nie je dostupná, preto Creelbox zobrazuje {{fallback}}."
 			},
 			"tabs": {
 				"profiles": "Profily",

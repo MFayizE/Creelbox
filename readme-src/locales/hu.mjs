@@ -5,22 +5,22 @@ const TECH_CONTENT = `<details>
 - **React 19** + **TypeScript** — felhasználói felület
 - **Tailwind CSS v4** — stílusok
 - **Zustand** — állapotkezelés
-- **yt-dlp** + **ffmpeg** — letöltő- és muxolómotor (mindkettő futásidőben töltődik le: a yt-dlp naprakészen marad, az ffmpeg/ffprobe egyszer települ, és a frissítések után is megmarad)
+- **yt-dlp** + **ffmpeg** — letöltő- és muxolómotor (futásidőben töltődik le: a yt-dlp naprakészen marad, az ffmpeg/ffprobe egyszer települ, és a frissítések után is megmarad)
 - **Vite** + **electron-vite** — buildeszközök
 - **Vitest** + **Playwright** — egység- és végpontok közötti tesztek
 
 </details>
 
 <details>
-<summary><strong>Fordítás forráskódból</strong></summary>
+<summary><strong>Előfeltételek &amp; platformbeállítás — Minden platform, Windows, macOS &amp; Linux</strong></summary>
 
-### Előfeltételek — minden platformon
+### Minden platform
 
-| Eszköz  | Verzió  | Telepítés |
-| ------- | ------- | ------- |
-| Git     | bármely | [git-scm.com](https://git-scm.com) |
+| Eszköz | Verzió | Telepítés |
+| --- | --- | --- |
+| Git | bármely | [git-scm.com](https://git-scm.com) |
 | Node.js | 24.21.0 | \`mise install\` vagy \`.node-version\` |
-| Bun     | 1.4.2  | \`mise install\` vagy \`package.json\` \`packageManager\` |
+| Bun | 1.4.2 | \`mise install\` vagy \`package.json\` \`packageManager\` |
 
 Ajánlott: telepítse a \`mise\`-t, majd futtassa a \`mise install\` parancsot a checkoutban. Mise nélkül a \`bun run bootstrap\` előtt kézzel aktiválja a Node.js-t a \`.node-version\`, a Bunt pedig a \`package.json\` alapján.
 
@@ -30,7 +30,7 @@ Ajánlott: telepítse a \`mise\`-t, majd futtassa a \`mise install\` parancsot a
 powershell -c "irm bun.sh/install.ps1 | iex"
 \`\`\`
 
-A natív újrafordításokhoz szükség lehet a Visual Studio Build Tools és a Python telepítésére.
+A natív újrafordításokhoz szükség lehet a Visual Studio Build Tools (Asztali fejlesztés C++ nyelven) és a Python telepítésére.
 
 ### macOS
 
@@ -39,10 +39,10 @@ brew install mise
 xcode-select --install
 \`\`\`
 
-Klónozás után futtassa a \`mise trust && mise install\` parancsot a checkoutban. Ha a shell már \`fnm\`-et, \`nvm\`-et vagy Homebrew-s Bunt használ, aktiválja a mise-t a \`~/.zshrc\` fájlban, hogy az Creelbox a Node.js 24.21.0 és a Bun 1.4.2 verziót kapja:
+Klónozás után futtassa a \`mise trust && mise install\` parancsot a checkoutban. Ha a shell már \`fnm\`-et, \`nvm\`-et vagy Homebrew-s Bunt használ, aktiválja a mise-t a \`~/.zshrc\` fájlban, hogy a Creelbox a Node.js 24.21.0 és a Bun 1.4.2 verziót kapja:
 
 \`\`\`bash
-printf '\n# mise\nif command -v mise >/dev/null 2>&1; then\n  eval "$(mise activate zsh)"\nfi\n' >> ~/.zshrc
+printf '\\n# mise\\nif command -v mise >/dev/null 2>&1; then\\n  eval "$(mise activate zsh)"\\nfi\\n' >> ~/.zshrc
 exec zsh
 \`\`\`
 
@@ -58,19 +58,21 @@ sudo apt install -y build-essential python3 tar libgtk-3-0 libnss3 libasound2t64
 sudo apt install -y xvfb
 \`\`\`
 
-### Klónozás és futtatás
+</details>
+
+### Klónozás &amp; futtatás
 
 \`\`\`bash
 git clone https://github.com/MFayizE/Creelbox
 cd Creelbox
 mise trust
-mise install           # ajánlott; kihagyható, ha kézzel aktiválta a rögzített eszközöket
+mise install
 bun run bootstrap
 bun run doctor
-bun run dev            # Electron-alkalmazás a Vite rendererrel
+bun run dev
 \`\`\`
 
-### Terjeszthető csomag készítése
+### Fordítás &amp; csomagolás
 
 \`\`\`bash
 bun run build        # típusellenőrzés + fordítás
@@ -78,390 +80,146 @@ bun run dist         # csomagolás az aktuális operációs rendszerre
 bun run dist:win     # Windows-célok csomagolása támogatott gépen futtatva
 \`\`\`
 
-> A \`bun run bootstrap\` telepíti a függőségeket, újrafordítja az Electron-alkalmazás függőségeit, ellenőrzi az Electront, előkészíti a fejlesztéshez beágyazott ffmpeg/ffprobe-ot, és telepíti a Playwright Chromiumot. A kiadási buildek a yt-dlp-t, az ffmpeg-et és az ffprobe-ot futásidőben, az alkalmazásadatok mappájában kezelik; egyik sem kerül a telepítőbe.
-
-</details>`;
+> A \`bun run bootstrap\` telepíti a függőségeket, újrafordítja az Electron natív moduljait, ellenőrzi az Electront, előkészíti a fejlesztéshez beágyazott ffmpeg/ffprobe-ot, és telepíti a Playwright Chromiumot. A kiadási buildek a yt-dlp-t, az ffmpeg-et és az ffprobe-ot tisztán futásidőben, az alkalmazásadatok mappájában töltik le — egyik sem kerül a telepítőbe.`;
 
 export const hu = {
-  icon_alt: "Az Creelbox kabalája",
-  hero_image_alt: "Illesszen be egy hivatkozást, vagy egyszerűen böngésszen. Az Creelbox URL-képernyője és beépített böngészője, folyamatban lévő letöltéssel.",
+  icon_alt: "A Creelbox ikonja",
+  hero_image_alt: "Creelbox: a letöltésre kész hivatkozást mutató URL-képernyő a beépített böngésző mellett.",
   hero_banner_line1: "Illesszen be egy hivatkozást,",
   hero_banner_line2: "vagy csak böngésszen.",
-  title: "Ingyenes, nyílt forráskódú letöltő a YouTube-hoz és több mint 2000 webhelyhez, beépített böngészővel. Windowsra, macOS-re és Linuxra.",
-  hero_promise: "Reklámok, használati korlátok és kéretlen fizetős ajánlatok nélkül.",
-  intro_workflow_h2: "Böngésszen, jelentkezzen be, töltsön le",
-  intro_workflow: "**Illesszen be egy hivatkozást, vagy böngésszen az alkalmazáson belül.** A Felfedezés lapon letöltheti az éppen megtekintett videót, lejátszási listát vagy csatornát, vagy kattintson jobb gombbal egy hivatkozásra a letöltéséhez.",
-  intro_signin: "Jelentkezzen be egyszer minden webhelyre, hogy letölthesse a fiókja számára hozzáférhető tartalmakat, köztük a privát videókat, a Megnézendő és a Kedvelt videók listáit. Nincs szükség a sütik exportálására. [További információ a Felfedezésről](#why-explore).",
-  dl_requirements: "**Követelmények:** Windows 10/11 · macOS 13+ (Intel vagy Apple Silicon) · Linux (AppImage, Flatpak vagy tar.gz).",
-  chip_browser: "Beépített böngésző",
-  chip_signin: "Saját bejelentkezés",
-  chip_resolution: "Akár 8K",
-  chip_framerate: "60 képkocka/mp",
-  chip_dolby: "Dolby-hang",
-  chip_clip: "Videórészlet",
-  chip_playlists: "Lejátszási listák",
-  chip_subtitles: "Feliratok",
-  chip_sites: "+2000 webhely",
-  privacy_anonymous_reports: "**Nincs követés.** Az Creelbox csak névtelen jelentéseket küld, amelyek segítenek megszámolni a felhasználókat és kijavítani a hibákat — az Ön hivatkozásait, videóit, fájljait és fiókadatait soha. Ezeket a Beállításokban szabályozhatja.",
-  privacy_explore_sign_ins: "A Felfedezés a böngészőjétől elkülönítve tárolja saját bejelentkezéseit, és mindig a webhely saját oldalán jelentkezik be. Egy letöltés csak az adott webhelyhez használja a bejelentkezést, minden alkalommal újra beolvassa, majd törli a másolatát. Ha a Beállításokban kijelentkezik a Felfedezésből, a tárolt bejelentkezések törlődnek.",
-  chip_browser_encoded: "Be%C3%A9p%C3%ADtett%20b%C3%B6ng%C3%A9sz%C5%91",
-  chip_signin_encoded: "Saj%C3%A1t%20bejelentkez%C3%A9s",
-  chip_resolution_encoded: "Ak%C3%A1r%208K",
-  chip_framerate_encoded: "60%20k%C3%A9pkocka%2Fmp",
-  chip_dolby_encoded: "Dolby--hang",
-  chip_clip_encoded: "Vide%C3%B3r%C3%A9szlet",
-  chip_playlists_encoded: "Lej%C3%A1tsz%C3%A1si%20list%C3%A1k",
-  chip_subtitles_encoded: "Feliratok",
-  chip_sites_encoded: "%2B2000%20webhely",
+  title: "**Az univerzális asztali videóletöltő** YouTube-hoz és több mint 2000 másik webhelyhez — valódi beépített böngészővel.<br />Ingyenes, nyílt forráskódú, és örökre az Öné **Windowsra, macOS-re és Linuxra**.",
+  tagline: "Nincsenek hirdetések. Nincsenek fiókok. Nincsenek kéretlen ajánlatok. Semmi nem hagyja el a gépét, csak maga a letöltés.",
   read_in_label: "Olvassa el ezen a nyelven:",
+  read_in_summary: "Olvassa el ezt a README-t {{LANG_COUNT}} nyelven",
   badge_release_alt: "Kiadás",
   badge_build_alt: "Build",
+  badge_platforms_alt: "Platformok",
   badge_license_alt: "Licenc",
   badge_i18n_alt: "Nyelvek",
-  discord_badge_text: "Csatlakozzon a Discord--közösséghez",
-  discord_badge_encoded: "Csatlakozzon%20a%20Discord--k%C3%B6z%C3%B6ss%C3%A9ghez",
   cta_latest: "↓ Az Creelbox telepítése",
-  cta_website: "Webhely",
-  website_url: "https://creelbox.com/",
-  star_cta: "Ha az Creelbox időt spórol Önnek, egy ⭐ segít másoknak megtalálni.",
-  ai_notice: "> 🌐 Ez a fordítás MI támogatásával készült. Az [angol README](README.md) az irányadó forrás. Hibát talált? [Nyisson egy PR-t](../../pulls).",
+  cta_screens: "Képernyők bemutatása",
+  cta_source: "Fordítás forráskódból",
+  cta_issue: "Hiba jelentése",
   last_updated: "Utolsó frissítés: {{LAST_UPDATED}}.",
   toc_heading: "Tartalom",
-  why_h2: "Miért az Creelbox",
-  features_h2: "Funkciók",
-  dl_h2: "Telepítés és első indítás",
-  privacy_h2: "Adatvédelem",
-  faq_h2: "GYIK",
-  roadmap_h2: "Ütemterv",
-  tech_h2: "Ezzel készült",
-  why_intro: "Összehasonlítás a leggyakoribb alternatívákkal:",
-  why_r1: "Ingyenes, nincs prémium szint",
-  why_r2: "Nyílt forráskód",
-  why_r3: "Kizárólag helyi feldolgozás",
-  why_r5: "Nincsenek használati korlátok",
-  why_r6: "Platformfüggetlen asztali alkalmazás",
-  why_r7: "Feliratok + SponsorBlock",
-  why_r8: "Beépített böngésző (böngészés, bejelentkezés, letöltés)",
-  why_r9: "Olyan videók, amelyeket a fiókja megnézhet, sütik exportálása nélkül",
-  why_table_note:
-    "⚠️ = részben, vagy csak fizetős szinten. A 4K Video Downloader alkalmazáson belüli bejelentkezése a privát videókhoz fizetős funkció; a legtöbb ingyenes yt-dlp-grafikus felület csak sütifájlt fogad el, vagy a webböngészője sütijeit olvassa.",
-  why_summary:
-    "Az Creelbox egyetlen dologra készült: egy tiszta, helyi fájlra, akár URL-t illeszt be, akár a Felfedezésben találja meg a videót. Nincsenek kéretlen ajánlatok, nincs adatgyűjtés.",
-  why_explore_h3: "Amire egy egyszerű yt-dlp-burkoló nem képes: a Felfedezés lap",
-  why_explore_intro:
-    "A legtöbb ingyenes YouTube-letöltő egy URL-mező a yt-dlp tetején. Az Creelbox is a yt-dlp-t használja, de van egy **Felfedezése** is: egy az alkalmazásba épített böngésző, amely megnyitja a YouTube-ot vagy bármely más webhelyet. A Felfedezés azt adja hozzá, amit egy URL-mező nem tud:",
-  why_explore_1:
-    "**Olyan videók, amelyeket a fiókja megnézhet, sütik exportálása nélkül** — a privát videói, a Megnézendő és a Kedvelt listái, a korhatáros videók korhatár-ellenőrzött fiókkal, valamint más webhelyek bejelentkezést igénylő oldalai. Egy egyszerű burkolónak cookies.txt-exportra van szüksége, vagy a webböngésző sütijeit kell olvasnia. Az Creelboxban egyszer bejelentkezik a Felfedezésben, a többit az Creelbox elvégzi",
-  why_explore_4:
-    "**Nincs hivatkozásmásolás** — keressen meg egy videót, lejátszási listát vagy csatornát a Felfedezésben, és töltse le egy kattintással, vagy kattintson jobb gombbal bármely hivatkozásra az oldalon",
-  why_explore_5:
-    "**Hirdetésblokkoló, ha kell** — egy kattintás a pajzsra letiltja a hirdetéseket és a nyomkövetőket a Felfedezés oldalain",
-  feat_explore_h3: "Felfedezés: böngészés az interneten az Creelboxban",
-  feat_explore_1:
-    "**Felfedezés lap** — böngésszen a YouTube-on vagy bármely más webhelyen az Creelboxban, és töltse le a talált tartalmat hivatkozások másolása nélkül. A **Letöltés · *a profilja*** sorba állítja a nézett videót, lejátszási listát vagy csatornát; a mellette lévő nyíl profilt vált, a varázspálca pedig megnyitja a lépésenkénti letöltést a formátumok, feliratok és egyebek kiválasztásához",
-  feat_explore_6:
-    "**Jobb kattintásos letöltés** — kattintson jobb gombbal bármely videó-, lejátszási lista- vagy csatornahivatkozásra a Felfedezésben, hogy letöltse a profiljával, válasszon másik profilt a **Letöltés ezzel:** menüből, nyissa meg a lépésenkénti letöltést, vagy másolja a hivatkozást. Nem kell előbb megnyitni az egyes videókat",
-  feat_explore_7:
-    "**Kompakt elrendezés** — egy kattintás a Felfedezés eszköztárán áthelyezi az Creelbox lapjait az eszköztárba, és több helyet ad az oldalnak",
-  feat_explore_2:
-    "**Címsor** — írjon be keresést a YouTube-on, vagy adjon meg bármilyen webcímet az adott webhely megnyitásához",
-  feat_explore_3:
-    "**Fiókot igénylő letöltések** — jelentkezzen be egyszer a Felfedezésben, és az Creelbox letöltheti azokat a videókat, amelyeket a fiókja megnézhet: a privát videóit, a korhatáros videókat, ha a fiók korhatár-ellenőrzött, valamint a Megnézendő és a Kedvelt listáit. Más webhelyekre is bejelentkezhet ott, és azok letöltései ezt a bejelentkezést használják, ha szükséges. Az Creelbox továbbra is előbb kijelentkezve tölt le, és csak akkor használja a Felfedezés-bejelentkezést, ha a letöltés olyan módon hibásodik meg, amit egy fiók orvosolhat",
-  feat_explore_4:
-    "**Használjon másodlagos fiókot** — a Felfedezés első képernyője elmagyarázza az okát: a fiókkal való letöltés kockázatot hordoz, hogy a fiókot korlátozzák. A Beállításokban bármikor kijelentkezhet a Felfedezésből, hogy elfelejtse a bejelentkezéseit",
-  feat_explore_5:
-    "**Hirdetésblokkoló** — alapból ki van kapcsolva. Egy kattintás a pajzsra a Felfedezés eszköztárán letiltja a hirdetéseket és a nyomkövetőket az oldalain, a letöltéseket nem érintve. A YouTube ellenállhat a hirdetésblokkolóknak a bejelentkezett fiókoknál",
-  feat_quality_h3: "Minőség és formátumok",
-  feat_quality_1: "Akár **8K (4320p)**, 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p",
-  feat_quality_2: "**Magas képkockasebesség és HDR** változatlanul megőrizve — 60 fps, HDR10",
-  feat_quality_3:
-    "**Hang** — exportáljon csak hangot MP3, M4A/AAC, Opus vagy WAV formátumban. Az interaktív letöltésekben válassza ki a forrás eredeti térhatású/Dolby hangsávjait (AC-3, E-AC-3, 5.1, DRC), ha elérhetők, vagy állítson be globális **Térhatású / Dolby előnyben** alapértelmezést",
-  feat_quality_4:
-    "**Célhoz kötött profilok** — *Legjobb kép* (AV1 · VP9) vagy *Okostévé* (MP4 · H.264), mentve Automatikus, MP4, MKV vagy WebM formátumban újrakódolás nélkül. A HDR lehet *Automatikus* (csak ha a képernyő meg tudja jeleníteni), *SDR* vagy *HDR*",
-  feat_quality_5:
-    "**Minden kodek minden felbontásban** — a lépésenkénti letöltés egymás mellett listázza az AV1-et, a VP9-et és a H.264-et minden felbontásnál, így kiválaszthatja azt, amelyet a tévéje vagy a szerkesztője lejátszik",
-  feat_quality_6:
-    "**Tudja meg, mi valójában egy adatfolyam** — megjelöli a YouTube által MI-vel felskálázott méreteket, az MI-vel szinkronizált hangnyelveket, a megnövelt bitrátájú adatfolyamokat, a 360°-os videókat, valamint a sérült vagy vízjeles példányokat. A profilok kihagyják az MI-vel felskálázott adatfolyamokat, hacsak nem engedélyezi őket",
-  feat_privacy_h3: "Adatvédelem és felügyelet",
-  feat_privacy_1:
-    "100%-ban helyi feldolgozás — a letöltések közvetlenül a YouTube-ról a lemezre kerülnek",
-  feat_privacy_2: "**Nyílt forráskód** — minden sor ellenőrizhető, GPLv3 licenc alatt",
-  feat_privacy_3: "A fájlok közvetlenül a kiválasztott mappába kerülnek",
-  feat_workflow_h3: "Munkafolyamat",
-  feat_workflow_12:
-    "**Globális letöltési gyorsbillentyű** — másoljon ki egy hivatkozást bármely alkalmazásban, és nyomja meg a `Ctrl+Shift+D` billentyűparancsot (macOS-en `Cmd+Shift+D`); az Creelbox az aktív profillal sorba állítja az ablak megnyitása nélkül, és értesítés jelzi. Alapból be van kapcsolva, átállítható",
-  feat_workflow_1:
-    "**Rugalmas indítási módok** — válasszon vezetett egyedi letöltést, lejátszási lista/csatorna választót, tömeges URL-beillesztést, Gyorsletöltést mentett alapértelmezésekkel, vagy böngésszen és töltsön le a Felfedezésből",
-  feat_workflow_2:
-    "**Központi letöltési sor** — minden egyedi, lejátszási listás, tömeges vagy gyors feladat egy helyre kerül a haladás, a szüneteltetés, a folytatás, a megszakítás, az újrapróbálás és a prioritáskezelés számára",
-  feat_workflow_3:
-    "**Vágólap figyelése** — másoljon ki egy videóhivatkozást, és az Creelboxba visszatérve kitölti az URL-mezőt, **Visszavonás** lehetőséggel, ha nem ezt akarta. Amíg az Creelbox elfoglalt, a hivatkozás vár, amíg vissza nem tér az URL lapra (a Beállításokban kikapcsolható)",
-  feat_workflow_4:
-    "**Automatikus URL-tisztítás** — eltávolítja a követőparamétereket (`si`, `pp`, `utm_*`, `fbclid`, `gclid`), és feloldja a `youtube.com/redirect` hivatkozásokat",
-  feat_workflow_5:
-    "**Tálcamód** — az ablak bezárása után a letöltések a háttérben tovább futnak",
-  feat_workflow_6:
-    "**{{LANG_COUNT}} nyelv** — automatikusan felismeri a rendszer nyelvét, bármikor váltható",
-  feat_workflow_7:
-    "**Lejátszási lista szinkronizálása** — vizsgálja át újra a lejátszási listát egy helyi mappával szemben, hogy kihagyja a már letöltött videókat; `.m3u` lejátszásilista-fájlt készít, amely minden videó letöltésekor frissül",
-  feat_workflow_8:
-    "**Sebesség- és ütemezésvezérlők** — korlátozza a letöltési sávszélességet, állítsa be, hány részt tölt le egyszerre egy videóból, és adjon hozzá kéréskésleltetést előbeállításokkal (*Ki · Kiegyensúlyozott · Óvatos · Egyéni*)",
-  feat_workflow_9:
-    "**Fájlnévsablonok** — nevezze el a letöltéseket saját ízlése szerint a `{title}`, `{uploader}`, `{id}`, `{date}`, `{year}`, `{resolution}`, `{site}`, `{categories}`, `{artist}`, `{album}`, `{track}` és `{playlist_index}` tokenekkel, globálisan vagy letöltési profilonként",
-  feat_workflow_10:
-    "**Egyidejű letöltések és automatikus újrapróbálás** — válassza ki, hány sorba állított letöltés fusson egyszerre, és hagyja, hogy az Creelbox újrapróbálja a hálózati vagy kiszolgálói problémába ütköző letöltést, minden kísérlet előtt egyre hosszabb ideig várva",
-  feat_workflow_11:
-    "**Lejátszásilista-elemenkénti profilok** — rendeljen a lejátszási lista minden videójához saját letöltési profilt a teljes listára vonatkozó egyetlen beállítás helyett, így egyetlen menetben egyeseket teljes minőségben archiválhat, a többit pedig csak hangként mentheti",
-  feat_workflow_13:
-    "**A Gyorsletöltés a háttérben működik** — a hivatkozás azonnal megjelenik a Letöltésekben, és ott készül elő, a **Megtekintés** gombos értesítés jelzi, az URL-mező pedig kiürül a következő hivatkozásnak. Indítson el annyit, amennyit szeretne, amíg a korábbiak előkészülnek",
-  feat_workflow_14:
-    "**A Letöltések megmondja, mi igényli Önt** — ha az Creelbox nem tudja beolvasni a hivatkozást, a sora megmondja az okot, és felajánlja a javítást: Újra, sütik bekapcsolása vagy bejelentkezés a Felfedezésben. Kikapcsolt sütiknél a **Bejelentkezés a Felfedezéssel** újrapróbálja Ön helyett, amint bejelentkezett. A betöltési korlátnál hosszabb lejátszási lista a sorában várja, hogy válasszon: az egészet, az első elemeket vagy egy áttekintést. A Letöltések lap megszámolja az Önre váró sorokat",
-  feat_workflow_15:
-    "**Csak a videó egy részének letöltése** — válasszon kezdetet és véget vagy egy fejezetet a Formátum képernyőn, és az Creelbox csak azt a tartományt menti, a videóazonosító után a tartománnyal elnevezve. A vágások a legközelebbi kulcsképkockára esnek; kapcsolja be a pontos vágást az újrakódoláshoz",
-  feat_workflow_16:
-    "**Befejezett letöltések eltávolítása** — nem kötelező: a befejezett letöltés 5 másodperc múlva eltűnik a listáról. A fájlok a lemezen maradnak, a sikertelen letöltések pedig a listán",
-  feat_workflow_17:
-    "**Méret és Hiányzik a Letöltésekben** — a rendezhető **Méret** oszlop megmutatja, mennyi helyet foglal az egyes letöltés, a **Hiányzik** pedig megjelöli az Creelboxn kívül áthelyezett vagy törölt fájlokat",
-  feat_workflow_18:
-    "**Aurora vagy Minimal, sötét vagy világos** — üvegpanelek mozgó égbolt fölött, vagy nyugodt, tömör felületek; a láblécben válthat. A grafikus gyorsítás nélküli számítógépek automatikusan Minimalt kapnak",
-  feat_workflow_19:
-    "**Mac menüsor** — macOS-en nyissa meg a Beállításokat (`Cmd+,`), állítsa be a letöltési sebességkorlátot, váltson stílust és témát, nyissa meg a naplókat vagy mentsen diagnosztikai fájlt a menüsorból",
-  feat_workflow_20:
-    "**Profil módosítása bármely letöltésből** — finomhangoljon egy letöltést, majd frissítse a profilt, amelyből indult (a változások előnézetével), vagy mentse a beállításokat új profilként. A profilváltás megkérdezi, megtartja-e a módosításokat",
-  feat_post_h3: "Feliratok és utófeldolgozás",
-  feat_post_1:
-    "**Feliratok** SRT, VTT vagy ASS formátumban — kézi vagy automatikusan generált, bármely elérhető nyelven",
-  feat_post_2:
-    "Mentés a videó mellé, beágyazás `.mkv`-be, vagy rendezés `Subtitles/` almappába",
-  feat_post_3:
-    "**SponsorBlock** — szponzorok, bevezetők, zárások, önreklámok átugrása vagy fejezetként jelölése",
-  feat_post_4:
-    "**Beágyazott metaadatok** — a cím, a feltöltés dátuma, a csatorna, a leírás, a miniatűr és a fejezetjelölők a fájlba íródnak",
-  feat_post_5:
-    "**Csak feliratos kötegek** — illesszen be URL-listát vagy nyisson meg egy lejátszási listát, válassza a Feliratok lehetőséget, és csak a feliratfájlokat kapja meg minden videóhoz",
-  feat_sites_h3: "YouTube + 2000 webhely",
-  feat_sites_1:
-    "**A YouTube teljes körűen** — Videók, Shorts, Csatornák, Lejátszási listák, YouTube Music és Podcastok elsőrangú forrásként kezelve",
-  feat_sites_2:
-    "**2000+ más webhely** a yt-dlp-n keresztül — Twitch, TikTok, Dailymotion, VK, SoundCloud, Bandcamp, archive.org, Streamable és sok más",
-  feat_sites_3:
-    "**Csak hang és feliratok** minden támogatott webhelyen működik, nem csak a YouTube-on",
-  feat_sites_4:
-    "Ha egy webhely megváltozik, a yt-dlp hetente ad ki javításokat, az Creelbox pedig induláskor automatikusan frissíti a binárist",
-  shot1_cap:
-    "<b>Gyorsletöltés kezdőlap</b><br/>Illesszen be egy URL-t, és azonnal töltse le az aktív profillal",
-  shot2_cap:
-    "<b>Újrahasználható letöltési profilok</b><br/>Mentsen formátum-, minőség- és kimeneti előbeállításokat — használja újra letöltésenként",
-  shot3_cap:
-    "<b>Többnyelvű hangsávok</b><br/>Válassza ki a videóhoz tartozó pontos hangnyelvet",
-  shot4_cap:
-    "<b>Térhatású / Dolby hang</b><br/>Az 5.1-es és a Dolby hangsávok felismerve és megőrizve",
-  shot5_cap:
-    "<b>Tömeges URL mód</b><br/>Illesszen be egy listát, automatikus ismétlődés-szűrés, és az összeset egyszerre sorba állíthatja",
-  shot6_cap:
-    "<b>Párhuzamos letöltési sor</b><br/>Több letöltés egyszerre, élő haladással",
-  hotkey_fig_alt:
-    "Az Creelbox globális letöltési gyorsbillentyűje — Ctrl+Shift+D Windowson és Linuxon, Cmd+Shift+D macOS-en, a kimásolt hivatkozást közvetlenül a letöltési sorba küldve",
-  hotkey_fig_cap:
-    "<b>Globális letöltési gyorsbillentyű</b><br/>Másoljon ki egy hivatkozást bárhol, nyomja meg egyszer — a sorba kerül, és elindul a letöltés",
-  shot7_cap: "<b>Lejátszásilista-elemenkénti profilok</b><br/>Adjon minden videónak saját profilt — egyeseket archiváljon 4K-ban, a többit mentse csak hangként",
-  shot8_cap:
-    "<b>Felfedezés</b><br/>Böngésszen a YouTube-on vagy bármely más webhelyen az Creelboxban, és töltse le az éppen nézett oldalt az aktív profillal",
-  shot9_cap:
-    "<b>A Felfedezés első képernyője</b><br/>Rövid bemutató a Felfedezésről, és arról, miért biztonságosabb a másodlagos fiókkal való bejelentkezés",
-  shot10_cap:
-    "<b>A Letöltések megmondja, mi igényli Önt</b><br/>A hivatkozások a háttérben készülnek elő; a sikertelen felajánlja a javítást, a hosszú lejátszási lista a választására vár",
-  shot11_cap:
-    "<b>Csak a videó egy részének letöltése</b><br/>Válasszon kezdetet és véget vagy egy fejezetet — az Creelbox csak azt a tartományt menti",
-  shot12_cap:
-    "<b>Profilszerkesztő</b><br/>Hangolja a profilt: fájltípus, felbontás, feliratok, célmappa, fájlnévsablon és egyebek",
-  shot13_cap:
-    "<b>Sötét vagy világos, üveg vagy tömör</b><br/>Négy megjelenés közül választhat: üvegpanelek mozgó égbolt fölött vagy nyugodt, tömör felületek, mindegyik sötét és világos változatban",
-  shot14_cap:
-    "<b>8K HDR 60 fps-sel</b><br/>A videó által kínált minden felbontás, kodek és HDR-adatfolyam egymás mellett",
+  nav_start: "A letöltés 3 módja",
+  nav_screens: "A 4 képernyő",
+  nav_can: "Mit tud letölteni",
+  nav_sites: "2000+ webhely",
+  nav_install: "Telepítés",
+  nav_privacy: "Adatvédelem",
+  nav_faq: "GYIK",
+  nav_tech: "Build",
+  start_h2: "A letöltés indításának három módja",
+  start_paste_h3: "Illesszen be egy hivatkozást",
+  start_paste: "Másoljon ki bárhol egy címet, és amikor visszavált, a Creelbox már várja vele. Egy kattintással azonnal a sorba küldheti az aktív profillal; még eggyel pedig megnyithatja a lépésenkénti formátumválasztót.",
+  start_browse_h3: "Böngésszen odáig",
+  start_browse: "A **Felfedezés** egy valódi, több lapos böngésző, közvetlenül az alkalmazásba építve. Keresse meg a videót a szokásos módon, kattintson a **Letöltés** gombra, kattintson jobb gombbal bármelyik hivatkozásra, vagy szerezzen be több adatfolyamot az oldalészlelővel.",
+  start_hotkey_h3: "Használja a gyorsbillentyűt",
+  start_hotkey: "Nyomja meg a globális gyorsbillentyűt (`Ctrl+Shift+D` / `Cmd+Shift+D`) bármelyik alkalmazásban, hogy ablakváltás nélkül sorba állítsa a vágólapon lévő hivatkozást — így a letöltések elindulnak, miközben tovább olvas.",
+  screens_h2: "A négy képernyő",
+  screen_url_h3: "URL",
+  screen_url_subtitle: "Egyedi hivatkozások és kötegek",
+  screen_url: "Illesszen be egy hivatkozást, és a Creelbox felismeri, mi található ott valójában — egyetlen videó, lejátszási lista, csatorna vagy élő közvetítés —, majd a megfelelő lehetőségeket kínálja fel. Ha egyszerre több hivatkozást illeszt be, az ismétlődéseket automatikusan megtisztítja.",
+  screen_explore_h3: "Felfedezés",
+  screen_explore_subtitle: "Beépített élő böngésző",
+  screen_explore: "Valódi böngésző élő lapokkal: hagyjon el egy lapot, és visszatérve ugyanott, görgetve és lejátszás közben találja. Jelentkezzen be itt egyszer a privát vagy tagoknak szóló videók letöltéséhez sütifájl exportálása nélkül, valamint használja az aktuális oldalhoz tartozó adatfolyam-észlelőt.",
+  screen_downloads_h3: "Letöltések",
+  screen_downloads_subtitle: "Sor és vizsgálópanel",
+  screen_downloads: "Minden folyamatban lévő és befejezett elem rendezhető/kereshető táblázatként vagy tágas kártyákként. Szűrhet állapot, típus vagy webhely szerint; végezhet tömeges műveleteket a bejelölt sorokon; és megtekintheti a kiírt fájlokat, elérési utakat és nyers naplókat az oldalsó panelen.",
+  screen_profiles_h3: "Profilok",
+  screen_profiles_subtitle: "Mentett letöltési receptek",
+  screen_profiles: "A profil egy mentett válasz arra, hogy <em>„hogyan legyen ez letöltve?”</em> — felbontás, kodek, feliratok, SponsorBlock, mappa és fájlnév. Rögzítsen legfeljebb 5-öt az URL gyorssávjára, vagy rendeljen profilt lejátszásilista-elemenként.",
+  more_screenshots_summary: "További képernyőképek — Tömeges URL-ek, Profilszerkesztő, Felfedezés-bejelentkezés, 8K HDR, Vágás és Témák",
+  shot_bulk_cap: "Tömeges URL-ek kötegelt sorai",
+  shot_editor_cap: "Profilszerkesztő és fájlnévtokenek",
+  shot_explore_cap: "Felfedezés-bejelentkezési biztonsági útmutató",
+  shot_8k_cap: "8K HDR és kodekválasztás",
+  shot_audio_cap: "Többnyelvű hangsávok",
+  shot_part_cap: "Tartománycsúszka és fejezetklipek",
+  shot_per_item_cap: "Lejátszásilista-elemenkénti profilfelülbírálások",
+  shot_themes_cap: "Sötét és világos témák",
+  can_h2: "Mit tud letölteni",
+  can_quality_h3: "Kép és hang",
+  can_quality_summary: "• Akár **8K (4320p) / 4K HDR10** 60 fps mellett, vagy kompakt 480p–720p<br/>• **Legjobb kép (AV1 · VP9)** vagy **Okostévé (MP4 · H.264)**<br/>• Alapértelmezés szerint kihagyja a YouTube **MI-vel felskálázott** adatfolyamait<br/>• Kompatibilis sztereó, **Térhatású / Dolby** hang és többnyelvű hangsávok<br/>• **Csak hang** (változatlanul, vagy MP3, M4A, Opus, WAV, FLAC) és csak feliratok",
+  can_quality_1: "Akár **8K (4320p)**, a 4K UHD, 1440p, 1080p, 720p és kisebb felbontásokon át",
+  can_quality_2: "A **60 fps és a HDR10** változatlanul megmarad, soha nem laposodik el",
+  can_quality_3: "**AV1, VP9 és H.264** — válassza ki a kodeket, vagy hagyja, hogy egy profil előnyben részesítsen egyet",
+  can_quality_4: "**Térhatású és Dolby** hangsávok, ahol a webhely kínálja őket",
+  can_quality_5: "**Több hangnyelv** egyetlen videón, letöltésenként kiválasztva",
+  can_quality_6: "**Csak hang**, változatlanul megtartva vagy MP3, M4A, Opus, WAV vagy FLAC formátumba alakítva",
+  can_pick_h3: "Kiválasztás",
+  can_pick_summary: "• Egyedi videók, Mixek, lejátszási listák, csatornák és élő közvetítések<br/>• Tartományok (`1–10`), fejezetek, képkockapontos vágások vagy adott sávok kiválasztása<br/>• **Különböző profilok hozzárendelése lejátszásilista-elemenként**<br/>• **SponsorBlock** — megjelölés fejezetként vagy 7 szegmenskategória kivágása<br/>• Fejezetek, metaadatok, borítókép és `.m3u` lejátszási listák beágyazása",
+  can_pick_1: "**A videó egy része** — húzzon ki egy tartományt, vagy válasszon fejezeteket, pontos vágással, ha képkockára van szüksége",
+  can_pick_2: "**Lejátszási listák és csatornák** — az egész, az első N darab, vagy azok, amelyeket bejelöl",
+  can_pick_3: "**Feliratok** bármely nyelven, amelyet a webhely kínál, beágyazva vagy a fájl mellett, automatikus feliratokkal, ha nincs más",
+  can_pick_4: "**SponsorBlock**-szakaszok fejezetként jelölve vagy kivágva",
+  can_pick_5: "**Miniatűrök, fejezetek és metaadatok** a fájlba írva",
+  can_where_h3: "Hová kerül",
+  can_where_summary: "• Globális célmappa vagy profilonkénti mappafelülbírálás<br/>• Automatikus profil- és lejátszásilista-almappák `.m3u` listákkal<br/>• **14 fájlnévtoken** (`{title}`, `{uploader}`, `{id}`, `{date}`, `{resolution}`, `{playlist_index}`…)<br/>• Használjon `/` jelet a sablonokban az egymásba ágyazott mappákba rendezéshez<br/>• Kíméletes kérésütemezés és sebességkorlátok a sebességkorlátozások elkerülésére",
+  can_where_1: "Profilonként egy mappa, vagy egyetlen mappa mindennek",
+  can_where_2: "Fájlnevek sablonból — cím, feltöltő, dátum, felbontás, sorszám",
+  can_where_3: "Mappaként kezelt lejátszási listák, mellettük egy `.m3u` fájllal",
+  can_where_4: "Több letöltés egyszerre, kívánság szerint sebességkorláttal",
+  sites_h2: "Webhelyek",
+  sites_line: "A Creelbox letölt a **YouTube-ról** és **több mint 2000 másik videó-, hang- és közvetítő webhelyről** — köztük a Vimeóról, a Twitchről, a SoundCloudról, a Bandcampről, a Redditről, a Dailymotionről és a PeerTube-ról. Futásidőben kezelt `yt-dlp` és `FFmpeg` motorokra épül, amelyek automatikusan frissülnek az alkalmazáson belül, parancssori beállítás nélkül.",
+  dl_h2: "Telepítés",
+  dl_requirements: "**Követelmények:** Windows 10/11 (x64) · macOS 13+ (Apple Silicon és Intel) · Linux (AppImage, Flatpak vagy tar.gz) — nincs szükség Pythonra, FFmpegre vagy parancssori eszközökre.",
+  dl_oneline_note: "A telepítőszkript kiválasztja a gépéhez illő buildet, és elhelyezi a PATH-on.",
   dl_platform_col: "Platform",
-  dl_format_col: "Közvetlen letöltés",
-  dl_oneline_note:
-    "A buildek csak x86_64-esek. Nincs `curl`? Cserélje a `curl -fsSL` parancsot `wget -qO-`-ra.",
-  dl_win_scoop:
-    "Inkább a Scoopot szereti? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`",
-  dl_win_format: "Telepítő (NSIS) vagy hordozható `.exe`",
-  dl_mac_format: "`.dmg` (Intel + Apple Silicon)",
-  dl_linux_format: "`.AppImage` vagy `.flatpak` (homokozóban)",
-  dl_grab: "Az összes kiadási fájl →",
-  dl_pkg_h3: "Telepítés csomagkezelővel",
-  dl_channel_col: "Csatorna",
-  dl_command_col: "Parancs",
-  dl_win_h3: "Windows: Telepítő vagy hordozható",
-  dl_win_col_installer: "NSIS-telepítő",
-  dl_win_col_portable: "Hordozható `.exe`",
-  dl_win_r1: "Telepítés szükséges",
-  dl_win_r1_installer: "Igen",
-  dl_win_r1_portable: "Nem — bárhonnan futtatható",
-  dl_win_r2: "Automatikus frissítések",
-  dl_win_r2_installer: "✅ az alkalmazásban",
-  dl_win_r2_portable: "❌ kézi letöltés",
-  dl_win_r3: "Indulási sebesség",
-  dl_win_r3_installer: "✅ gyorsabb",
-  dl_win_r3_portable: "⚠️ lassabb hidegindítás",
-  dl_win_r4: "Felkerül a Start menübe",
-  dl_win_r5: "Egyszerű eltávolítás",
-  dl_win_r5_portable: "❌ törölje a fájlt",
-  dl_win_rec:
-    "**Javaslat:** használja az NSIS-telepítőt az automatikus frissítésekhez és a gyorsabb induláshoz. A hordozható `.exe` telepítés és beállításjegyzék-bejegyzés nélküli megoldás.",
-  dl_win_smartscreen_h4: "Windows SmartScreen figyelmeztetés",
-  dl_win_smartscreen_intro:
-    'Az első indításkor megjelenhet a **„A Windows megvédte a számítógépét”** vagy az **„Ismeretlen közzétevő”** üzenet. Ez mind az `Creelbox-win-x64-Setup.exe`, mind az `Creelbox-win-x64-Portable.exe` fájlra vonatkozik. Az Creelbox ingyenes és nyílt forráskódú, a Windows-buildek pedig nincsenek fizetős tanúsítvánnyal kódaláírva, ezért jelzi őket a SmartScreen. Ez **nem** jelenti automatikusan, hogy az Creelbox nem biztonságos. A folytatáshoz:',
-  dl_win_smartscreen_step1: "Kattintson a **További információ** lehetőségre.",
-  dl_win_smartscreen_step2: "Kattintson a **Futtatás mindenképpen** gombra.",
-  dl_win_smartscreen_official:
-    "Az Creelboxt csak a hivatalos GitHub Releases oldalról töltse le. Ha a fájlt másik webhelyről szerezte, vagy valaki elküldte Önnek, törölje, és töltsön le egy friss példányt a hivatalos forrásból. A forráskód nyilvános, így megvizsgálhatja, vagy ha szeretné, maga is lefordíthatja az Creelboxt.",
-  dl_macos_h3: "Első indítás macOS-en",
-  dl_macos_warning:
-    "Az Creelbox még nincs kódaláírva, ezért a macOS Gatekeeper az első indításkor megjelenítheti a sérült alkalmazásra vonatkozó figyelmeztetést. Ez várható — nem a fájl tényleges sérülését jelzi.",
-  dl_macos_m1_h4: "Terminálos módszer:",
-  dl_macos_step1: "Húzza az `Creelbox.app` fájlt a csatolt DMG-ből az `/Applications` mappába.",
-  dl_macos_step2:
-    "Nyissa meg a Terminált, és futtassa: `sudo xattr -dr com.apple.quarantine /Applications/Creelbox.app`.",
-  dl_macos_step3: "Futtassa: `open /Applications/Creelbox.app`.",
-  dl_macos_step4:
-    "Ha az alkalmazás elérési útja más, cserélje az `/Applications/Creelbox.app` részt a telepítés helyére.",
-  dl_macos_step5:
-    "Adja meg a Mac jelszavát, ha a `sudo` kéri.",
-  dl_macos_after:
-    "A karantén eltávolítása után az Creelbox normálisan megnyílik.",
-  dl_macos_m2_h4: "Terminálos módszer:",
-  dl_macos_note:
-    "A macOS-buildek CI-n készülnek Apple Silicon és Intel futtatókon. Ha problémába ütközik, [nyisson egy hibajegyet](../../issues) — a macOS-felhasználók visszajelzései aktívan alakítják a macOS-tesztelési ciklust.",
-  dl_linux_h3: "Első indítás Linuxon",
-  dl_linux_intro:
-    "Az AppImage-ek közvetlenül futnak — telepítés nélkül. Csak futtathatóként kell megjelölni a fájlt.",
-  dl_linux_m1_text:
-    "**Fájlkezelő:** kattintson jobb gombbal az `.AppImage` fájlra → **Tulajdonságok** → **Jogosultságok** → kapcsolja be a **Fájl futtatásának engedélyezése programként** lehetőséget, majd kattintson rá duplán.",
-  dl_linux_m2_h4: "Terminál:",
-  dl_linux_fuse_text: "Ha az indítás még mindig sikertelen, futtassa csatolás nélkül — FUSE-csomag nem szükséges:",
-  dl_linux_targz_h4: "Egyszerű tarball (FUSE és telepítés nélkül):",
-  dl_linux_targz_text: "A `.tar.gz` build ugyanaz az alkalmazás az AppImage-burkoló nélkül — bárhol kicsomagolhatja és futtathatja. Nincs szükség telepítőre és FUSE-csomagra.",
-  dl_linux_arch_note: "**A kiadási oldalon található Linux-letöltések csak x86_64-esek.** ARM64-es gépeken (Raspberry Pi, Asahi Linux) a Flatpak még települ, majd indításkor `bwrap: execvp ldconfig: Exec format error` hibával meghiúsul.",
-  dl_warning_h3: "Miért jelenhet meg figyelmeztetés",
-  dl_warning_p1:
-    "Az Creelbox nyílt forráskódú és GPLv3 licenc alatt áll. A Windows- és macOS-buildek **nincsenek kódaláírva** — az Apple Developer ID és a Windows EV kódaláíró tanúsítványok egyenként évi több száz dollárba kerülnek, amit egy indie projekt saját zsebből fizet. E aláírások nélkül a Windows SmartScreen és a macOS Gatekeeper figyelmeztet az első indításkor. A figyelmeztetések azt jelentik, hogy *az operációs rendszer nem ismeri fel a közzétevőt* — nem azt, hogy az Creelbox kártevő.",
-  dl_warning_p2:
-    "Három módja az Creelbox saját ellenőrzésének, növekvő alaposság szerint:\n\n- **Olvassa el a forráskódot.** Minden sor elérhető a [GitHubon](https://github.com/MFayizE/Creelbox), és [lefordíthatja forráskódból](#tech).\n- **Ellenőrizze az SHA256-ot.** Vesse össze a fájlt a közzétett [`SHA256SUMS`](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) fájllal — lásd lent: [A letöltés ellenőrzése](#verify).\n- **Futtasson külső vizsgálatot.** Töltse fel a fájlt a [VirusTotalra](https://www.virustotal.com).",
-
-  dl_win_first_h3: "Első indítás Windowson",
-  shot_smartscreen_more_alt:
-    'A SmartScreen „A Windows megvédte a számítógépét” párbeszédpanelje, kiemelt „További információ” hivatkozással',
-  shot_smartscreen_run_alt:
-    'A SmartScreen párbeszédpanelje a További információ kibontása után, a „Futtatás mindenképpen” gombbal',
-  dl_win_defender_h4: "Ha a Windows Defender megjelöli vagy eltávolítja a fájlt",
-  dl_win_defender_p:
-    "A Defender heurisztikái olykor gyanúsként jelölik az aláíratlan NSIS-telepítőket és az Electron hordozható változatokat. Ha a Defender karanténba helyezi az `Creelbox-win-x64-Setup.exe` vagy az `Creelbox-win-x64-Portable.exe` fájlt, állítsa vissza a **Windows-biztonság → Vírus- és fenyegetésvédelem → Védelmi előzmények** részből, majd adja hozzá az Creelbox végrehajtható fájlját engedélyezett elemként a **Beállítások kezelése → Kizárások hozzáadása vagy eltávolítása** menüpontban. A SmartScreenhez hasonlóan itt is a hiányzó közzétevői aláírás a kiváltó ok, nem észlelt kártevő.",
-
-  dl_macos_first_h3: "Első indítás macOS-en",
-  dl_macos_intro:
-    "Az Creelbox macOS-buildjei ad-hoc aláírtak, de az Apple nem hitelesítette őket, ezért a Gatekeeper az első indításkor blokkolja őket az *„Creelbox.app” nem nyitható meg — az Apple nem tudta ellenőrizni, hogy az „Creelbox.app” mentes a kártevőktől* üzenettel. Ez azt jelenti, hogy a macOS nem tudja az Apple-lel ellenőrizni az alkalmazást, nem azt, hogy a fájlokkal bármi gond lenne. A Homebrew-val való telepítés teljesen elkerüli ezt a párbeszédpanelt. Ha a DMG-t használta, egyetlen terminálparancs megoldja:",
-  dl_macos_sequoia_h4: "Terminálos megoldás a jelenlegi macOS-hez",
-  dl_macos_sequoia_intro:
-    "Használja a Terminált, miután az Creelboxt az Alkalmazások mappába másolta:",
-  dl_macos_sequoia_step1:
-    "Húzza az `Creelbox.app` fájlt a csatolt DMG-ből az `/Applications` mappába.",
-  dl_macos_sequoia_step2:
-    "Nyissa meg a Terminált, és futtassa ezt a két parancsot:",
-  dl_macos_sequoia_step3:
-    "Az Creelbox indításához futtassa: `open /Applications/Creelbox.app`.",
-  dl_macos_sequoia_step4:
-    "Ha az alkalmazás elérési útja más, cserélje az `/Applications/Creelbox.app` részt a telepítés helyére.",
-  dl_macos_sonoma_h4: "Terminálos megoldás régebbi macOS-hez",
-  dl_macos_sonoma_step1:
-    "Húzza az `Creelbox.app` fájlt a csatolt DMG-ből az `/Applications` mappába.",
-  dl_macos_sonoma_step2:
-    "Nyissa meg a Terminált, és távolítsa el a karantént az `/Applications/Creelbox.app` fájlról.",
-  dl_macos_sonoma_step3:
-    "A karantén eltávolítása után indítsa el az Creelboxt a Terminálból vagy a Finderből.",
-  dl_macos_damaged_h4:
-    "Gatekeeper-karantén javítása",
-  dl_macos_damaged_p:
-    "Az első parancs eltávolítja a karanténattribútumot, amelyet a macOS a fájl letöltésekor csatolt hozzá; a második elindítja az alkalmazást. Általában nincs szükség a `sudo`-ra, mert az `/Applications` mappában lévő példány az Öné — csak akkor adja hozzá, ha jogosultsági hibát kap.",
-  dl_macos_arch_note:
-    "**Apple Silicon vagy Intel:** M-sorozatú Macen (M1 / M2 / M3 / M4) az `arm64` DMG-t töltse le. Intel Macen az `x64` DMG-t. A rossz build is működik a Rosettán keresztül, de érezhetően lassabb.",
-
-  dl_linux_first_h3: "Első indítás Linuxon",
-  dl_linux_appimagelauncher:
-    "**Opcionális asztali integráció:** telepítse egyszer az [AppImageLaunchert](https://github.com/TheAssassin/AppImageLauncher), és minden duplán kattintott AppImage automatikusan bekerül az indítómenübe — kézi `.desktop` fájl nélkül.",
-
-  dl_verify_h3: "A letöltés ellenőrzése (SHA256)",
-  dl_verify_intro:
-    "Minden kiadás a binárisok mellett közzétesz egy `SHA256SUMS` fájlt is. Annak ellenőrzéséhez, hogy a letöltés nem sérült meg, és nem módosították szállítás közben, számítsa ki helyben a fájl hash-ét, és vesse össze a `SHA256SUMS` megfelelő sorával. Nyissa meg a legújabb kiadás oldalát → **Assets** → töltse le a `SHA256SUMS` fájlt.",
-  dl_verify_win_label: "Windows (PowerShell vagy Parancssor):",
-  dl_verify_mac_label: "macOS (Terminál):",
-  dl_verify_linux_label: "Linux (Terminál):",
-  dl_verify_vt_text:
-    "Külső kártevővizsgálatot szeretne? Töltse fel a fájlt a [VirusTotalra](https://www.virustotal.com). Néhány általános heurisztikus jelzés kisebb motoroktól normális az aláíratlan Electron-alkalmazásoknál; a nagy motorok széles körű észlelései viszont valódi aggodalomra adnának okot.",
-
-  dl_pm_intro:
-    "Más csatornát részesítene előnyben? Ezek is működnek, és minden kiadással lépést tartanak.",
-
-  privacy_p1:
-    "A letöltések közvetlenül a [yt-dlp](https://github.com/yt-dlp/yt-dlp) segítségével töltődnek le a YouTube-ról a kiválasztott mappába — semmi sem megy át külső kiszolgálón. A megtekintési előzmények, a letöltési előzmények, az URL-ek és a fájltartalom az eszközén marad.",
-  faq_q1: "Tényleg ingyenes?",
-  faq_a1: "Igen — GPLv3 licenc alatt, prémium szint és funkciókorlátozás nélkül.",
-  faq_q11: "Miben különbözik az Creelbox más yt-dlp grafikus felületektől?",
-  faq_a11:
-    "A legtöbb ingyenes yt-dlp grafikus felület csak burkoló, amely egy hivatkozást fogad. Az Creelbox hozzáadja a **Felfedezést**, egy az alkalmazásba épített böngészőt, amely megnyitja a YouTube-ot vagy bármely más webhelyet: hivatkozásmásolás nélkül böngészhet és tölthet le, és ott egyszer bejelentkezve olyan videókat is letölthet, amelyeket a fiókja megnézhet, például a privát videóit, valamint a Megnézendő és a Kedvelt listáit, sütiexport nélkül. Lásd: [Miért az Creelbox](#why).",
-  faq_q2: "Milyen videóminőségeket tölthetek le?",
-  faq_a2:
-    "Bármit, amit a YouTube kiszolgál: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p, valamint csak hang. A 60 fps-es és HDR-adatfolyamok változatlanul megmaradnak, a lépésenkénti letöltés pedig lehetővé teszi az AV1, a VP9 vagy a H.264 kiválasztását minden felbontásnál.",
-  faq_q3: "Kinyerhetem csak a hangot MP3-ként?",
-  faq_a3:
-    "Igen. Válassza a *csak hang* lehetőséget a formátummenüben, majd az MP3-at, M4A/AAC-t, Opust vagy WAV-ot.",
-  faq_q4: "Hogyan tölthetek le YouTube-fiókot igénylő videókat?",
-  faq_a4:
-    "Jelentkezzen be egyszer a Felfedezés lapon. Az Creelbox ezután letöltheti azokat a videókat, amelyeket a fiókja megnézhet: a privát videóit, a korhatáros videókat, ha a fiók korhatár-ellenőrzött, valamint a Megnézendő és a Kedvelt listáit. A bejelentkezést csak akkor használja, ha a letöltés olyan módon hibásodik meg, amit egy fiók orvosolhat; minden más a korábbiak szerint töltődik le. Ez a **Felfedezés-bejelentkezés** lehetőség, amely a sütibeállításokban az első helyen áll és Ajánlottként van megjelölve, az Creelbox pedig a Felfedezés első megnyitásakor kiválasztja Önnek. A yt-dlp wikije megjegyzi, hogy [a bejelentkezett automatizálás megjelölheti a Google-fiókot](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), ezért a másodlagos fiók a biztonságosabb választás.",
-  faq_q5: "Tovább fog működni, ha a YouTube módosít valamit?",
-  faq_a5:
-    "A yt-dlp induláskor automatikusan frissül, az Creelbox pedig gyorsan ad ki javításokat, ha a YouTube módosít valamit. Ha a letöltéshez bejelentkezés kell, az Creelbox a Felfedezés-bejelentkezést használja, ha ott bejelentkezett, a fájlból vagy a böngészőből származó sütik pedig elérhetők a sütibeállításokban.",
-  faq_q6: "Milyen nyelveken érhető el az Creelbox?",
-  faq_a6:
-    "{{LANG_COUNT}} nyelven, azonnal használhatóan: {{LANG_NAME_LIST}}. Az Creelbox az első indításkor automatikusan felismeri az operációs rendszer nyelvét, és bármikor válthat az eszköztár nyelvválasztójával. A futásidejű nyelvi JSON a src/shared/i18n/locales/ mappában található, a fordítóknak szánt PO-katalógusok pedig az i18n/locales/ mappában — a közreműködéshez nyisson egy PR-t a GitHubon.",
-  faq_q7: "Kell még valamit telepítenem?",
-  faq_a7:
-    "Nem. A yt-dlp, az ffmpeg és az ffprobe az első indításkor automatikusan letöltődik, és a gépen gyorsítótárba kerül. Ezután nincs szükség további beállításra.",
-  faq_q8: "Letölthetek lejátszási listákat vagy teljes csatornákat?",
-  faq_a8:
-    "Igen — mindkettőt. Illesszen be egy lejátszási lista vagy csatorna URL-jét (pl. `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); válassza ki, hány bejegyzést vizsgáljon át, majd állítsa sorba a teljes listát, vagy válasszon ki egyes videókat. A dátumtartomány-szűrők hamarosan érkeznek.",
-  faq_q9: 'A macOS azt mondja, „az alkalmazás sérült” — mit tegyek?',
-  faq_a9:
-    'Ez a macOS Gatekeeper, amely egy aláíratlan alkalmazást blokkol, nem tényleges sérülés. Lásd az [Első indítás macOS-en](#macos-first-launch) részt a karantént eltávolító és az Creelboxt elindító terminálparancsokért.',
-  faq_q10: "Legális a YouTube-videók letöltése?",
-  faq_a10:
-    "Ez az országától és attól függ, mit tölt le. Csak olyan tartalmat töltsön le, amely az Öné, amelyet letöltésre licenceltek, vagy amelynek másolását az országa törvényei megengedik. Önnek kell gondoskodnia a YouTube [Szolgáltatási feltételeinek](https://www.youtube.com/t/terms) és a helyi szerzői jogi törvényeknek való megfelelésről. Lásd: [Felhasználási feltételek](#terms).",
-  plan_intro: "Még tervben van — nagyjából fontossági sorrendben:",
-  plan_col1: "Funkció",
-  plan_col2: "Leírás",
-  plan_r1_name: "**Lejátszási lista- és csatornaszűrők**",
-  plan_r1_desc: "Dátumtartomány-szűrők lejátszási lista vagy csatorna felsorolásakor",
-  plan_r2_name: "**YouTube-hangsáv-beállítások**",
-  plan_r2_desc:
-    "Alkalmazásszintű beszélt nyelvi hangsáv-beállítás, profilonkénti felülbírálással, ha a YouTube több hangsávot kínál",
-  plan_r3_name: "**Erősebb újrapróbálási helyreállítás**",
-  plan_r3_desc:
-    "Új újrapróbálási út a megbízhatatlan vagy problémás internetkapcsolat miatt megszakadt letöltésekhez",
-  plan_r4_name: "**Teljes letöltéskezelő panel**",
-  plan_r4_desc:
-    "A sorpanel teljesebb kezelővé alakítása, beleértve a sorba állított elemek célmappáinak módosítását",
-  plan_r5_name: "**Ütemezett letöltések**",
-  plan_r5_desc: "Sor indítása megadott időpontban (éjszakai futtatások)",
-  plan_r9_name: "**AUR-csomag**",
-  plan_r9_desc: "Telepítés Arch Linuxra és Omarchyra: `yay -S creelbox-bin`",
-  plan_cta:
-    "Van egy ötlete egy funkcióhoz? [Nyisson egy kérést](../../issues) — a közösség véleménye alakítja a prioritást.",
+  dl_format_col: "Letöltés",
+  dl_notes_col: "Megjegyzések",
+  dl_win_package_note: "Hagyományos NSIS-telepítő (`Setup.exe`) vagy telepítést nem igénylő hordozható (`.exe`).",
+  dl_mac_package_note: "Húzza az `Applications` mappába (Apple Silicon és Intel), vagy telepítse Homebrew caskon keresztül.",
+  dl_linux_package_note: "AppImage (`chmod +x`), Flatpak csomag vagy hordozható `.tar.gz` archívum.",
+  dl_cli_summary: "Homebrew és egysoros parancssori telepítőparancsok",
+  dl_grab: "Legújabb kiadás letöltése",
+  dl_win_first_h3: "Windows: első indítás",
+  dl_win_smartscreen_intro: "A Creelbox még nincs kódaláírva, ezért a Windows SmartScreen első alkalommal figyelmeztetést jelenít meg. Válassza a **További információ**, majd a **Futtatás mindenképpen** lehetőséget. Az egyes kiadásokhoz közzétett ellenőrzőösszegekkel futtatás előtt ellenőrizheti a fájlt.",
+  dl_macos_first_h3: "macOS: első indítás",
+  dl_macos_first: "A Homebrew cask ezt elintézi Ön helyett. Ha közvetlenül a `.dmg` fájlt töltötte le, a macOS azt fogja jelezni, hogy az alkalmazás nem ellenőrizhető; nyissa meg a Finderből **Control-kattintás → Megnyitás** paranccsal, vagy törölje a karanténjelzőt:",
+  dl_linux_first_h3: "Linux: első indítás",
+  dl_linux_first: "Az AppImage-nek szüksége van a futtatási jogosultságra (`chmod +x`). A Flatpak és a tar.gz buildek úgy futnak, ahogy vannak. Waylanden a Creelbox a portált használja a fájlpárbeszédpanelekhez.",
+  shot_smartscreen_more_alt: "A Windows SmartScreen kiemelt További információ hivatkozással",
+  shot_smartscreen_run_alt: "A Windows SmartScreen kiemelt Futtatás mindenképpen gombbal",
+  privacy_h2: "Adatvédelem",
+  privacy_tip_title: "Alapból helyi működés.",
+  privacy_tip_body: "A Creelboxban nincsenek felhasználói fiókok, hirdetések és nyomkövetés. A letöltései, profiljai és a Felfedezés böngésző-munkamenetei szigorúan a saját gépén maradnak.",
+  privacy_1: "**Semmi nem távozik kérés nélkül.** A Creelbox alapértelmezés szerint kizárólag az Ön által megadott webhelyekkel, valamint a saját frissítéseihez és a futásidejű `yt-dlp` / `FFmpeg` eszközökhöz a GitHubbal kommunikál.",
+  privacy_2: "**Választható névtelen életjel (alapértelmezés szerint ki van kapcsolva):** Ha engedélyezi a *Beállítások → Viselkedés* alatt, naponta egyszer küld egy jelzést, amely csak az alkalmazás verzióját, a telepítési csatornát, az operációs rendszert, a nyelvet, az országot és a motor beállításának állapotát tartalmazza — **soha nem tartalmaz azonosítókat, URL-eket, videócímeket vagy fájlneveket**.",
+  privacy_3: "**A bejelentkezések elkülönítve maradnak.** A Felfedezés munkamenetei egy elszigetelt böngészőprofilban élnek a lemezen; a Creelbox soha nem olvassa be, nem másolja és nem tölti fel őket.",
+  privacy_4: "**A könyvtára egyszerű fájlokból áll.** A sor állapota és a profilok a felhasználói adatmappában találhatók; törölje őket, és a Creelbox mindent elfelejt. A *Diagnosztikai fájl mentése* eltávolítja az operációs rendszer felhasználónevét/elérési útját a naplók csomagolása előtt.",
+  privacy_warn_title: "Fiókfigyelmeztetés Sütik / Felfedezés-bejelentkezés használatakor:",
+  privacy_warn_body: "Az olyan webhelyek, mint a YouTube, megjelölhetik — és olykor korlátozhatják is — azokat a fiókokat, amelyek sütijeit letöltőeszközök használják. Ha privát vagy korhatáros videókhoz jelentkezik be a Felfedezésben, lehetőség szerint használjon másodlagos fiókot.",
+  faq_h2: "Kérdések",
+  faq_q1: "Magamnak kell telepítenem a yt-dlp-t vagy az FFmpeget?",
+  faq_a1: "Nem. A Creelbox az első indításkor mindkettőt letölti, és a yt-dlp-t magától naprakészen tartja. Az FFmpeg egyszer települ, és a frissítések során megmarad.",
+  faq_q2: "Miért van böngésző egy letöltőben?",
+  faq_a2: "Mert bizonyos videók csak olyan fiók számára érhetők el, amely jogosult látni őket, és mert könnyebb megtalálni egy videót, mint kimásolni a címét. A Felfedezésben való bejelentkezéssel a Creelbox sütifájl exportálása nélkül is le tudja tölteni a saját privát videóit, valamint a Megtekintés később és a Kedvelt videók listáit.",
+  faq_q3: "Jó ötlet egy másodlagos fiók?",
+  faq_a3: "A YouTube esetében igen. Egyetlen fiókról történő intenzív letöltés felhívhatja rá a figyelmet. A Creelbox ezért javasol másodlagos fiókot az első használatkor, de a döntés az Öné.",
+  faq_q4: "Elromlik, ha egy webhely megváltozik?",
+  faq_a4: "Néha, rövid időre. A yt-dlp alkalmazkodik a változásokhoz, a Creelbox pedig automatikusan frissíti, így a legtöbb hiba alkalmazásfrissítés nélkül, magától megoldódik.",
+  faq_q5: "Miért nem játszható le néha a „Legjobb kép” (AV1 / VP9) a QuickTime-ban vagy régebbi tévéken?",
+  faq_a5: "Az AV1 és a VP9 nyújtja a legélesebb minőséget a legkisebb fájlméret mellett, és gond nélkül lejátszható a VLC-ben, az mpv-ben és a modern böngészőkben. A régebbi tévékkel, a QuickTime-mal vagy videószerkesztőkkel való garantált kompatibilitásért válassza bármelyik **Okostévé (MP4 · H.264)** profilt.",
+  faq_q6: "Letölthetek csak hangot, vagy elkerülhetem a sebességkorlátozást nagy lejátszási listáknál?",
+  faq_a6: "Igen — kinyerheti a hangot változatlanul, vagy átalakíthatja MP3, M4A, Opus, WAV vagy FLAC formátumba, beágyazott borítóképpel és címkékkel. Nagy lejátszási listák esetén tartsa a **Kíméletes letöltés** beállítást *Kiegyensúlyozott* vagy *Óvatos* értéken a *Beállítások → Hálózat* alatt, az *Egyidejű letöltések* értékét pedig alacsonyan (1–2).",
+  faq_q7: "Hány nyelven beszél az alkalmazás?",
+  faq_a7: "A felület {{LANG_COUNT}} nyelvre van lefordítva, és alapértelmezés szerint követi a rendszer nyelvét.",
+  faq_q8: "Ez legális?",
+  faq_a8: "Olyasmit letölteni, amire jogosultsága van, igen. Olyasmit letölteni, amire nincs, nem, és ezen egyetlen eszköz sem változtat. Lásd az alábbi feltételeket.",
+  trouble_h2: "Ha valami nem sikerül",
+  trouble_intro: "1. **Ellenőrizze a sor naplóját:** A *Letöltések* képernyőn jelölje ki a sikertelen elemet, és nyissa meg a **Naplók** fület a jobb oldali vizsgálópanelben a pontos motorüzenet megtekintéséhez.\n2. **Mentsen diagnosztikai fájlt:** Lépjen a *Beállítások → Viselkedés → Diagnosztikai fájl mentése* menüpontra a verziók és a legutóbbi naplók összecsomagolásához (a felhasználói mappa elérési útja el lesz távolítva).\n3. **Nyisson egy hibajegyet:** Csatolja a csomagot a [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) oldalon, hogy gyorsan reprodukálhassuk és kijavíthassuk.",
+  trouble_terminal_summary: "Indítás terminálból részletes indítási naplókkal (<code>--enable-logging --v=1</code>)",
+  trouble_logs_note: "Csatolja a létrehozott fájlt vagy a terminál kimenetét a hibajelentéshez.",
+  tech_h2: "A motorháztető alatt",
   tech_content: TECH_CONTENT,
-  support_h2: "Az Creelbox támogatása",
-  support_line: "Az Creelbox ingyenes és GPLv3 licenc alatt áll — nincs reklám, nincs követés, nincs fizetős szint. Ha időt spórol Önnek, támogathatja a fejlesztést Bitcoinnal, Tronnal vagy Ethereummal: a címek a [DONATE.md](DONATE.md) fájlban találhatók, amely az egyetlen hivatalos forrásuk. Az Creelbox soha nem küld Önnek címet e-mailben vagy közvetlen üzenetben. A tároló csillagozása, a hibák jelentése és a fordítások javítása ugyanilyen sokat segít.",
-  tos_h2: "Felhasználási feltételek",
-  tos_note:
-    "Az Creelbox kizárólag személyes, privát használatra szánt eszköz. Kizárólag Ön felel azért, hogy a letöltései megfeleljenek a YouTube [Szolgáltatási feltételeinek](https://www.youtube.com/t/terms) és a joghatósága szerzői jogi törvényeinek. Ne használja az Creelboxt olyan tartalom letöltésére, sokszorosítására vagy terjesztésére, amelynek felhasználására nincs joga. A fejlesztők nem felelnek a visszaélésekért.",
-  footer_credit:
-    'GPLv3 · Gondosan készítette: <a href="https://github.com/MFayizE">@MFayizE</a>',
+  contrib_h2: "Közreműködés",
+  contrib_line: "Hibajelentések, fordítások ({{LANG_COUNT}} nyelv), felületi finomítások és pull requestek egyaránt szívesen látottak. Olvassa el a [`CONTRIBUTING.md`](CONTRIBUTING.md) fájlt a conventional commitokról, a változásnapló-töredékekről, a csak angol nyelvű PR-szabályokról és a kötelező ellenőrzésekről, valamint az [`AGENTS.md`](AGENTS.md) fájlt a kódbázis felépítéséről.",
+  tos_h2: "Felhasználási feltételek &amp; Licenc",
+  tos_note: "A Creelbox személyes használatra szánt általános célú asztali eszköz. Ön felel azért, mit tölt le vele, és van-e hozzá joga — beleértve a webhelyek feltételeit és a lakóhelye szerinti szerzői jogi törvényeket. Ne használja olyan mű másolására vagy terjesztésére, amelyre nincs jogosultsága; a szerzők nem vállalnak felelősséget a visszaélésekért.",
+  license_h2: "Licenc",
+  license_note: "A [**GNU General Public License v3.0 vagy újabb (GPLv3)**](LICENSE) alatt jelenik meg — ingyenes, nyílt forráskódú, és az Öné marad. A Creelbox Antonio Orionus egy GPLv3-as projektjének elágazásaként indult, akinek szerzői jogi megjegyzései a licenc előírásának megfelelően megmaradnak a `LICENSE` és `THIRD_PARTY_NOTICES.txt` fájlokban; a Creelbox nem az a projekt, nem viseli annak arculatát, és a szerzője sem támogatja vagy tartja karban. Az itt talált hibák [ebbe a tárolóba](https://github.com/MFayizE/Creelbox/issues) tartoznak.",
+  back_to_top: "↑ Vissza a tetejére",
+  footer_credit: "GPLv3 · Készítette: <a href=\"https://github.com/MFayizE\">@MFayizE</a>",
 };

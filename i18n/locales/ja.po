@@ -11,21 +11,37 @@ msgctxt "about.button"
 msgid "About"
 msgstr "情報"
 
+msgctxt "about.forkNotice"
+msgid "Built on a GPLv3 project by Antonio Orionus. Independent of it, and not endorsed by its author."
+msgstr "Antonio Orionus による GPLv3 プロジェクトを基盤としています。本プロジェクトは独立しており、作者による承認を受けたものではありません。"
+
 msgctxt "about.githubLink"
 msgid "GitHub"
 msgstr "GitHub"
 
+msgctxt "about.headlineSubtitle"
+msgid "Downloader with a browser built in"
+msgstr "ブラウザ内蔵ダウンローダー"
+
 msgctxt "about.licenseLine"
-msgid "GPLv3 · by Antonio Orionus"
-msgstr "GPLv3 · 作者 Antonio Orionus"
+msgid "GPLv3 · by Mohamed Fayis Elayodath"
+msgstr "GPLv3 · 作者 Mohamed Fayis Elayodath"
+
+msgctxt "about.meta"
+msgid "Version {{version}} • Free & Open Source • Windows, macOS & Linux"
+msgstr "バージョン {{version}} • フリー＆オープンソース • Windows, macOS & Linux"
 
 msgctxt "about.openTitle"
 msgid "About Creelbox"
 msgstr "Creelbox について"
 
+msgctxt "about.reportIssue"
+msgid "Report an issue"
+msgstr "問題を報告"
+
 msgctxt "about.tagline"
-msgid "Fast, friendly downloader for YouTube and 2000+ other sites."
-msgstr "YouTube と 2000 以上の他サイトに対応する、高速で使いやすいダウンローダー。"
+msgid "Paste a link, or browse to it. YouTube and 2000+ other sites."
+msgstr "リンクを貼り付けるか、ブラウザで開いてください。YouTube や 2000 以上のサイトに対応しています。"
 
 msgctxt "about.thirdPartyNotices"
 msgid "View third-party notices"
@@ -70,14 +86,6 @@ msgstr "ログ"
 msgctxt "app.saveDiagnostics"
 msgid "Save diagnostics file"
 msgstr "診断ファイルを保存"
-
-msgctxt "app.saveDiagnosticsDescription"
-msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
-msgstr "ログとアプリの情報を「ダウンロード」フォルダー内の1つのファイルにまとめます。GitHub の Issue にそのまま添付できます。ユーザーフォルダー名は削除されますが、動画のリンクとタイトルは残ります。"
-
-msgctxt "app.styleHint"
-msgid "New: choose Aurora or Minimal here"
-msgstr "新機能：ここでオーロラかミニマルを選べます"
 
 msgctxt "app.theme"
 msgid "Theme"
@@ -172,38 +180,6 @@ msgctxt "dialogs.rendererCrashed.reload"
 msgid "Reload"
 msgstr "再読み込み"
 
-msgctxt "donate.copied"
-msgid "Copied!"
-msgstr "コピーしました！"
-
-msgctxt "donate.copyAddress"
-msgid "Copy address"
-msgstr "アドレスをコピー"
-
-msgctxt "donate.description"
-msgid "Creelbox is free and open-source, with no ads or paid tier. Donations are optional and buy no influence over the roadmap."
-msgstr "Creelbox は無料のオープンソースで、広告も有料プランもありません。寄付は任意で、ロードマップへの影響力は得られません。"
-
-msgctxt "donate.footerLabel"
-msgid "Donate"
-msgstr "寄付"
-
-msgctxt "donate.footerTooltip"
-msgid "Support Creelbox"
-msgstr "Creelbox を支援"
-
-msgctxt "donate.qrAlt"
-msgid "{{coin}} donation address QR code"
-msgstr "{{coin}} 寄付アドレスの QR コード"
-
-msgctxt "donate.title"
-msgid "Support Creelbox"
-msgstr "Creelbox を支援"
-
-msgctxt "donate.warning"
-msgid "Crypto payments are irreversible. Send only on the network shown, and compare the whole address."
-msgstr "暗号資産の送金は取り消せません。表示されたネットワークでのみ送金し、アドレス全体を照合してください。"
-
 msgctxt "errors.noSubtitlesIn"
 msgid "This video has no subtitles in {{languages}}."
 msgstr "この動画には、{{languages}}の字幕がありません。"
@@ -239,6 +215,10 @@ msgstr "サイトがこの接続からのリクエストをブロックしてい
 msgctxt "errors.ytdlp.loginRequired"
 msgid "This video needs a signed-in account."
 msgstr "この動画にはサインイン済みのアカウントが必要です。"
+
+msgctxt "errors.ytdlp.mediaUrlRefused"
+msgid "The site refused the media link after reading the page, which usually means the link expired or the extractor is out of date. Retry to fetch a fresh one; if it keeps failing, update yt-dlp in Settings."
+msgstr "ページ読み込み後、サイトがメディアリンクを拒否しました。これはリンクの有効期限切れか、エクストラクターが古いことを意味します。再試行して新しいリンクを取得してください。それでも失敗する場合は、設定からダウンロードエンジンを更新してください。"
 
 msgctxt "errors.ytdlp.missingDependency"
 msgid "Creelbox could not find FFmpeg or FFprobe. Run setup again or set an FFmpeg location, then retry the download."
@@ -308,6 +288,50 @@ msgctxt "explore.error.retry"
 msgid "Retry"
 msgstr "再試行"
 
+msgctxt "explore.home.body"
+msgid "Browse ad-free inside Creelbox. Right-click any video, playlist or Short to pull it with your active profile."
+msgstr "Creelbox 内で広告なしでブラウジング。動画、プレイリスト、またはショート動画を右クリックして、アクティブなプロフィールでダウンロードできます。"
+
+msgctxt "explore.home.dial.archive"
+msgid "Films, concerts and talks"
+msgstr "映画、コンサート、トーク"
+
+msgctxt "explore.home.dial.bandcamp"
+msgid "Full albums and FLAC"
+msgstr "フルアルバムと FLAC"
+
+msgctxt "explore.home.dial.dailymotion"
+msgid "HD broadcast streams"
+msgstr "HD 放送ストリーム"
+
+msgctxt "explore.home.dial.reddit"
+msgid "Video with its audio merged"
+msgstr "音声統合済み動画"
+
+msgctxt "explore.home.dial.soundcloud"
+msgid "Sets, mixes and lossless"
+msgstr "セット、ミックス、ロスレス"
+
+msgctxt "explore.home.dial.twitch"
+msgid "Past broadcasts and clips"
+msgstr "過去の放送とクリップ"
+
+msgctxt "explore.home.dial.vimeo"
+msgid "4K ProRes and cinema"
+msgstr "4K ProRes とシネマ"
+
+msgctxt "explore.home.dial.youtube"
+msgid "Videos, Shorts and mixes"
+msgstr "動画、ショート動画、ミックス"
+
+msgctxt "explore.home.titleAccent"
+msgid "2,000+ supported sites"
+msgstr "2,000 以上の対応サイト"
+
+msgctxt "explore.home.titleLead"
+msgid "Explore"
+msgstr "探索"
+
 msgctxt "explore.linkCallout.body"
 msgid "Right-click any video, playlist or channel link on the page to download it with your active profile, pick another profile, or open the step-by-step flow."
 msgstr "ページ内の動画・プレイリスト・チャンネルのリンクを右クリックすると、アクティブなプロフィールでダウンロードしたり、別のプロフィールを選んだり、インタラクティブダウンロードを開いたりできます。"
@@ -339,6 +363,10 @@ msgstr "アップロード動画をバックグラウンドでダウンロード
 msgctxt "explore.linkMenu.background.watchLater"
 msgid "Download Watch later in the background"
 msgstr "「後で見る」をバックグラウンドでダウンロード"
+
+msgctxt "explore.linkMenu.chooseFromList"
+msgid "Choose what to download…"
+msgstr "ダウンロード対象を選択…"
 
 msgctxt "explore.linkMenu.copyLink"
 msgid "Copy link"
@@ -432,10 +460,6 @@ msgctxt "explore.nudge.useExplore"
 msgid "Use Explore sign-in"
 msgstr "「探索」のログインを使う"
 
-msgctxt "explore.settings.description"
-msgid "Browse YouTube or any other site inside Creelbox, and sign in for videos that need an account."
-msgstr "Creelbox内でYouTubeなどのサイトを閲覧し、アカウントが必要な動画のためにログインできます。"
-
 msgctxt "explore.settings.idleUnload"
 msgid "Free memory while away"
 msgstr "離れている間にメモリを解放"
@@ -480,13 +504,72 @@ msgctxt "explore.settings.signOutDescription"
 msgid "Clears your sign-ins and browsing data in Explore, on every site."
 msgstr "「探索」内のすべてのサイトのログイン情報と閲覧データを消去します。"
 
-msgctxt "explore.settings.title"
-msgid "Explore"
-msgstr "探索"
+msgctxt "explore.sniffer.activeProfile"
+msgid "Active profile"
+msgstr "アクティブなプロフィール"
+
+#. Plural form "other" for ja: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "explore.sniffer.detected_other"
+msgid "{{count}} detected"
+msgstr "{{count}} 件を検出"
+
+msgctxt "explore.sniffer.empty"
+msgid "Nothing playable found on this page."
+msgstr "このページで再生可能なものは見つかりませんでした。"
+
+msgctxt "explore.sniffer.failed"
+msgid "Could not read this page."
+msgstr "このページを読み込めませんでした。"
+
+#. Plural form "other" for ja: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "explore.sniffer.found_other"
+msgid "{{count}} playable streams on this page"
+msgstr "このページで {{count}} 件のストリームを検出"
+
+msgctxt "explore.sniffer.open"
+msgid "Streams on this page"
+msgstr "このページのストリーム"
+
+msgctxt "explore.sniffer.pickSome"
+msgid "Pick a stream above"
+msgstr "上のストリームを選択してください"
+
+msgctxt "explore.sniffer.pullOne"
+msgid "Download {{title}}"
+msgstr "{{title}} をダウンロード"
+
+#. Plural form "other" for ja: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "explore.sniffer.pullSelected_other"
+msgid "Download {{count}} selected"
+msgstr "選択した {{count}} 件をダウンロード"
+
+msgctxt "explore.sniffer.reading"
+msgid "Reading the page…"
+msgstr "ページを読み込み中…"
+
+msgctxt "explore.sniffer.title"
+msgid "Detected on page"
+msgstr "ページ上で検出"
 
 msgctxt "explore.tabLabel"
 msgid "Explore"
 msgstr "探索"
+
+msgctxt "explore.tabs.aria"
+msgid "Open pages"
+msgstr "開いているページ"
+
+msgctxt "explore.tabs.close"
+msgid "Close this page"
+msgstr "このページを閉じる"
+
+msgctxt "explore.tabs.open"
+msgid "New page"
+msgstr "新しいページ"
+
+msgctxt "explore.tabs.untitled"
+msgid "New page"
+msgstr "新しいページ"
 
 msgctxt "explore.toolbar.adBlock.accountNote"
 msgid "YouTube may push back on ad blockers for signed-in accounts."
@@ -495,6 +578,11 @@ msgstr "サインイン中のアカウントでは、YouTube が広告ブロッ�
 msgctxt "explore.toolbar.adBlock.aria"
 msgid "Ad blocker"
 msgstr "広告ブロック"
+
+#. Plural form "other" for ja: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "explore.toolbar.adBlock.blocked_other"
+msgid "{{count}} requests blocked on this page"
+msgstr "このページで {{count}} 件のリクエストをブロック"
 
 msgctxt "explore.toolbar.adBlock.off"
 msgid "Ad blocker: off — click to turn on"
@@ -524,6 +612,14 @@ msgctxt "explore.toolbar.aria"
 msgid "Explore browser controls"
 msgstr "現在のページ"
 
+msgctxt "explore.toolbar.autoDownload.aria"
+msgid "Auto-download copied links"
+msgstr "コピーしたリンクを自動ダウンロード"
+
+msgctxt "explore.toolbar.autoDownload.hint"
+msgid "Auto-download copied links with {{profileName}}"
+msgstr "{{profileName}} を使用してコピーしたリンクを自動ダウンロード"
+
 msgctxt "explore.toolbar.back"
 msgid "Back"
 msgstr "戻る"
@@ -540,6 +636,14 @@ msgctxt "explore.toolbar.downloadWithProfile"
 msgid "Download · {{profileName}}"
 msgstr "ダウンロード · {{profileName}}"
 
+msgctxt "explore.toolbar.focus"
+msgid "Cinema focus"
+msgstr "シネマフォーカス"
+
+msgctxt "explore.toolbar.focusExit"
+msgid "Leave cinema focus"
+msgstr "シネマフォーカスを終了"
+
 msgctxt "explore.toolbar.forward"
 msgid "Forward"
 msgstr "進む"
@@ -553,12 +657,16 @@ msgid "Open a video, playlist, or channel to download it"
 msgstr "動画、プレイリスト、チャンネルを開くとダウンロードできます"
 
 msgctxt "explore.toolbar.home"
-msgid "YouTube home"
-msgstr "YouTubeホーム"
+msgid "Explore home"
+msgstr "探索ホーム"
 
 msgctxt "explore.toolbar.interactiveHint"
 msgid "Interactive Download: choose format, subtitles and more…"
 msgstr "インタラクティブダウンロード：形式や字幕などを選択…"
+
+msgctxt "explore.toolbar.mute"
+msgid "Mute this page"
+msgstr "このページをミュート"
 
 msgctxt "explore.toolbar.refusedHint"
 msgid "Explore can't open that address."
@@ -567,6 +675,18 @@ msgstr "「探索」ではそのアドレスを開けません。"
 msgctxt "explore.toolbar.reload"
 msgid "Reload"
 msgstr "再読み込み"
+
+msgctxt "explore.toolbar.scheme.insecure"
+msgid "Not encrypted"
+msgstr "暗号化されていません"
+
+msgctxt "explore.toolbar.scheme.none"
+msgid "No page loaded"
+msgstr "ページが読み込まれていません"
+
+msgctxt "explore.toolbar.scheme.secure"
+msgid "Encrypted connection"
+msgstr "暗号化された接続"
 
 msgctxt "explore.toolbar.searchTooLong"
 msgid "That search is too long."
@@ -579,6 +699,10 @@ msgstr "この動画だけ"
 msgctxt "explore.toolbar.thisVideoHint"
 msgid "Download just this video with {{profileName}}"
 msgstr "この動画だけを {{profileName}} でダウンロード"
+
+msgctxt "explore.toolbar.unmute"
+msgid "Unmute this page"
+msgstr "このページのミュートを解除"
 
 msgctxt "explore.toolbar.zoom.hint"
 msgid "Page zoom: {{percent}}%"
@@ -780,6 +904,10 @@ msgstr "このフォルダーはシステムに対して階層が深すぎます
 msgctxt "notifications.filenameTemplateCannotFit"
 msgid "This video's name can't fit every part of your template, so the default name was used."
 msgstr "この動画の名前はテンプレートのすべての部分に収まらないため、既定の名前を使用しました。"
+
+msgctxt "notifications.folderPickerFailed"
+msgid "Could not open the folder picker."
+msgstr "フォルダー選択画面を開けませんでした。"
 
 msgctxt "notifications.folderSelectFailed"
 msgid "Could not open the folder picker."
@@ -1048,6 +1176,10 @@ msgctxt "playlistPresets.videoFormatDesc.mp4"
 msgid "Prefer H.264 video + AAC audio in MP4 when possible"
 msgstr "H.264 + AAC を優先、MP4 コンテナ · 可能な範囲で"
 
+msgctxt "queue.addUrl"
+msgid "Add URL"
+msgstr "URL を追加"
+
 msgctxt "queue.artifact.companion"
 msgid "Companion"
 msgstr "関連ファイル"
@@ -1086,8 +1218,8 @@ msgid "Remove each download from the list a few seconds after it finishes. Files
 msgstr "各ダウンロードを完了の数秒後に一覧から外します。ファイルはフォルダーに残ります。"
 
 msgctxt "queue.autoRemoveCompleted.label"
-msgid "Auto-clear done"
-msgstr "完了後に自動クリア"
+msgid "Auto-clear"
+msgstr "自動クリア"
 
 msgctxt "queue.cancelAllTitle"
 msgid "Cancel all active and pending downloads"
@@ -1179,6 +1311,10 @@ msgctxt "queue.empty"
 msgid "Queued downloads will appear here"
 msgstr "キューに入れたダウンロードがここに表示されます"
 
+msgctxt "queue.emptyDescription"
+msgid "Downloads you start from the URL box, from Explore, or with the global hotkey land here."
+msgstr "URL ボックス、探索、またはグローバルホットキーから開始したダウンロードがここに表示されます。"
+
 msgctxt "queue.filterAll"
 msgid "All"
 msgstr "すべて"
@@ -1187,13 +1323,177 @@ msgctxt "queue.filtersLabel"
 msgid "Queue status filters"
 msgstr "キュー状態フィルター"
 
+msgctxt "queue.find.allSites"
+msgid "All sites"
+msgstr "すべてのサイト"
+
+msgctxt "queue.find.clear"
+msgid "Clear"
+msgstr "クリア"
+
+msgctxt "queue.find.media.all"
+msgid "All types"
+msgstr "すべてのタイプ"
+
+msgctxt "queue.find.media.audio"
+msgid "Audio only"
+msgstr "音声のみ"
+
+msgctxt "queue.find.media.subtitles"
+msgid "Subtitles"
+msgstr "字幕"
+
+msgctxt "queue.find.media.video"
+msgid "Video"
+msgstr "動画"
+
+msgctxt "queue.find.mediaLabel"
+msgid "Filter by what it saves"
+msgstr "保存形式でフィルター"
+
+msgctxt "queue.find.noMatches"
+msgid "No downloads match your filters"
+msgstr "フィルターに一致するダウンロードはありません"
+
+msgctxt "queue.find.noMatchesDescription"
+msgid "Try clearing the search or switching back to All."
+msgstr "検索をクリアするか、「すべて」に戻してみてください。"
+
+msgctxt "queue.find.placeholder"
+msgid "Search title, URL, format…"
+msgstr "タイトル、URL、形式を検索…"
+
+msgctxt "queue.find.reset"
+msgid "Reset filters"
+msgstr "フィルターをリセット"
+
+msgctxt "queue.find.siteLabel"
+msgid "Filter by site"
+msgstr "サイトでフィルター"
+
 msgctxt "queue.globalActionsLabel"
 msgid "All items"
 msgstr "すべての項目"
 
-msgctxt "queue.header"
-msgid "Downloads"
-msgstr "ダウンロード"
+msgctxt "queue.inspector.added"
+msgid "Added"
+msgstr "追加日時"
+
+msgctxt "queue.inspector.copied"
+msgid "Copied"
+msgstr "コピー日時"
+
+msgctxt "queue.inspector.copyLink"
+msgid "Copy link"
+msgstr "リンクをコピー"
+
+msgctxt "queue.inspector.copyLogs"
+msgid "Copy diagnostic log"
+msgstr "診断ログをコピー"
+
+msgctxt "queue.inspector.details"
+msgid "Details"
+msgstr "詳細"
+
+msgctxt "queue.inspector.emptyDescription"
+msgid "Pick a row to see where it came from, what it is saving and which files it made."
+msgstr "行を選択すると、ソース、保存内容、作成されたファイルを確認できます。"
+
+msgctxt "queue.inspector.emptyTitle"
+msgid "Nothing selected"
+msgstr "未選択"
+
+msgctxt "queue.inspector.errorTitle"
+msgid "Couldn't complete transfer"
+msgstr "転送を完了できませんでした"
+
+msgctxt "queue.inspector.files"
+msgid "Files ({{count}})"
+msgstr "ファイル ({{count}})"
+
+msgctxt "queue.inspector.finished"
+msgid "Finished"
+msgstr "完了"
+
+msgctxt "queue.inspector.format"
+msgid "Format"
+msgstr "形式"
+
+msgctxt "queue.inspector.inspectLogs"
+msgid "Inspect logs"
+msgstr "ログを確認"
+
+msgctxt "queue.inspector.label"
+msgid "Download details"
+msgstr "ダウンロード詳細"
+
+msgctxt "queue.inspector.logs"
+msgid "Logs"
+msgstr "ログ"
+
+msgctxt "queue.inspector.missing"
+msgid "Missing"
+msgstr "欠落"
+
+msgctxt "queue.inspector.noFiles"
+msgid "No files yet."
+msgstr "まだファイルはありません。"
+
+msgctxt "queue.inspector.noLogs"
+msgid "Nothing yet. A log covers the run you are in; it is not kept across restarts."
+msgstr "まだ何もありません。ログは現在の実行内容をカバーするものであり、再起動後には保持されません。"
+
+msgctxt "queue.inspector.notSet"
+msgid "Not set"
+msgstr "未設定"
+
+msgctxt "queue.inspector.off"
+msgid "Off"
+msgstr "オフ"
+
+msgctxt "queue.inspector.openFolder"
+msgid "Open"
+msgstr "開く"
+
+msgctxt "queue.inspector.progress"
+msgid "Progress"
+msgstr "進捗"
+
+msgctxt "queue.inspector.remove"
+msgid "Remove"
+msgstr "削除"
+
+msgctxt "queue.inspector.retryNow"
+msgid "Retry Now"
+msgstr "今すぐ再試行"
+
+msgctxt "queue.inspector.savingTo"
+msgid "Saving to"
+msgstr "保存先"
+
+msgctxt "queue.inspector.source"
+msgid "Source"
+msgstr "ソース"
+
+msgctxt "queue.inspector.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "queue.inspector.state"
+msgid "State"
+msgstr "状態"
+
+msgctxt "queue.inspector.subtitles"
+msgid "Subtitles"
+msgstr "字幕"
+
+msgctxt "queue.inspector.unknown"
+msgid "Unknown"
+msgstr "不明"
+
+msgctxt "queue.inspectorToggle"
+msgid "Show or hide the details panel"
+msgstr "詳細パネルの表示/非表示を切り替え"
 
 msgctxt "queue.item.audioKept"
 msgid "Sound not removed"
@@ -1215,6 +1515,10 @@ msgctxt "queue.item.openDestinationFolder"
 msgid "Open destination folder"
 msgstr "保存先フォルダーを開く"
 
+msgctxt "queue.item.openDestinationFolderShort"
+msgid "Reveal"
+msgstr "表示"
+
 msgctxt "queue.item.pause"
 msgid "Pause"
 msgstr "一時停止"
@@ -1226,6 +1530,10 @@ msgstr "保留中のみ"
 msgctxt "queue.item.pullNow"
 msgid "Pull now — skip the queue"
 msgstr "今すぐ開始 — キューをスキップ"
+
+msgctxt "queue.item.pullNowShort"
+msgid "Prioritize"
+msgstr "優先"
 
 msgctxt "queue.item.qualityLimited"
 msgid "Limited to {{height}}p"
@@ -1307,6 +1615,10 @@ msgctxt "queue.item.waitingHint"
 msgid "{{site}} is rate-limiting this connection. Creelbox fetches this link's details after {{time}}, so the limit can clear."
 msgstr "{{site}} がこの接続のリクエストを制限しています。制限が解除されるよう、Creelbox は {{time}} 以降にこのリンクの詳細を取得します。"
 
+msgctxt "queue.item.waitingHintDownload"
+msgid "{{site}} is rate-limiting this connection. Creelbox starts no download from {{site}} before {{time}}, so the limit can clear."
+msgstr "{{site}} がこの接続をレート制限しています。制限を解除するため、Creelbox は {{time}} まで {{site}} からのダウンロードを開始しません。"
+
 msgctxt "queue.listOffer.dismiss"
 msgid "Dismiss"
 msgstr "閉じる"
@@ -1363,6 +1675,10 @@ msgctxt "queue.listOffer.hint"
 msgid "Adds the list as its own row. This video is left out."
 msgstr "リストを独立した行として追加します。この動画は含まれません。"
 
+msgctxt "queue.pauseAll"
+msgid "Pause All"
+msgstr "すべて一時停止"
+
 msgctxt "queue.pauseAllTitle"
 msgid "Pause every active download and stop new ones from starting"
 msgstr "すべてのアクティブなダウンロードを一時停止"
@@ -1370,6 +1686,38 @@ msgstr "すべてのアクティブなダウンロードを一時停止"
 msgctxt "queue.pausedBanner"
 msgid "The queue is paused — waiting items won't start until you resume it"
 msgstr "キューは一時停止中です — 待機中の項目は再開するまで開始されません"
+
+msgctxt "queue.quickAdd.cancel"
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgctxt "queue.quickAdd.confirm"
+msgid "Add to queue"
+msgstr "キューに追加"
+
+msgctxt "queue.quickAdd.description"
+msgid "Downloads it with the profile in force. The URL screen is where a download is set up in full."
+msgstr "適用中のプロフィールでダウンロードします。URL 画面ではダウンロードの詳細設定が可能です。"
+
+msgctxt "queue.quickAdd.placeholder"
+msgid "https://www.youtube.com/watch?v=…"
+msgstr "https://www.youtube.com/watch?v=…"
+
+msgctxt "queue.quickAdd.profileLabel"
+msgid "Downloads with"
+msgstr "ダウンロードに使用"
+
+msgctxt "queue.quickAdd.title"
+msgid "Add a link to the queue"
+msgstr "リンクをキューに追加"
+
+msgctxt "queue.quickAdd.urlLabel"
+msgid "Link"
+msgstr "リンク"
+
+msgctxt "queue.resumeAll"
+msgid "Resume All"
+msgstr "すべて再開"
 
 msgctxt "queue.resumeAllTitle"
 msgid "Resume paused downloads and let the queue keep going"
@@ -1379,17 +1727,95 @@ msgctxt "queue.resumeQueueAction"
 msgid "Resume queue"
 msgstr "キューを再開"
 
-msgctxt "queue.selectedActionsLabel"
-msgid "Selected items"
-msgstr "選択した項目"
+#. Plural form "other" for ja: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "queue.retryFailed_other"
+msgid "Retry Failed ({{count}})"
+msgstr "失敗したダウンロードを再試行 ({{count}})"
 
-msgctxt "queue.selectionSummary"
-msgid "{{selected}} selected · {{total}} total"
-msgstr "{{selected}} 件選択 · 合計 {{total}} 件"
+msgctxt "queue.select.all"
+msgid "Select every download shown"
+msgstr "表示中のすべてのダウンロードを選択"
+
+msgctxt "queue.select.clear"
+msgid "Clear"
+msgstr "クリア"
+
+#. Plural form "other" for ja: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "queue.select.count_other"
+msgid "{{count}} selected"
+msgstr "{{count}} 件を選択"
+
+msgctxt "queue.select.row"
+msgid "Select {{title}}"
+msgstr "{{title}} を選択"
+
+msgctxt "queue.sort.addedDesc"
+msgid "Newest first"
+msgstr "新しい順"
+
+msgctxt "queue.sort.label"
+msgid "Sort the queue"
+msgstr "キューを並べ替え"
+
+msgctxt "queue.sort.progressDesc"
+msgid "Progress"
+msgstr "進捗"
+
+msgctxt "queue.sort.sizeDesc"
+msgid "Largest size"
+msgstr "サイズが大きい順"
+
+msgctxt "queue.sort.statusAsc"
+msgid "Status"
+msgstr "ステータス"
+
+msgctxt "queue.sort.titleAsc"
+msgid "Title A–Z"
+msgstr "タイトル A–Z"
+
+msgctxt "queue.statusGroup.active"
+msgid "Active"
+msgstr "アクティブ"
+
+msgctxt "queue.statusGroup.all"
+msgid "All"
+msgstr "すべて"
+
+msgctxt "queue.statusGroup.done"
+msgid "Completed"
+msgstr "完了"
+
+msgctxt "queue.statusGroup.error"
+msgid "Error"
+msgstr "エラー"
+
+msgctxt "queue.statusGroup.paused"
+msgid "Paused"
+msgstr "一時停止"
+
+msgctxt "queue.statusStrip.build"
+msgid "Creelbox {{version}}"
+msgstr "Creelbox {{version}}"
+
+msgctxt "queue.statusStrip.profile"
+msgid "Profile: {{name}}"
+msgstr "プロフィール: {{name}}"
+
+msgctxt "queue.statusStrip.switchProfile"
+msgid "Change the profile in force: {{name}}"
+msgstr "アクティブなプロフィールを変更: {{name}}"
+
+msgctxt "queue.summaryBar"
+msgid "{{active}} active • {{paused}} paused • {{done}} completed • {{error}} errors"
+msgstr "{{active}} アクティブ • {{paused}} 一時停止 • {{done}} 完了 • {{error}} エラー"
 
 msgctxt "queue.tabLabel"
 msgid "Downloads"
 msgstr "ダウンロード"
+
+msgctxt "queue.table.actions"
+msgid "Actions"
+msgstr "アクション"
 
 msgctxt "queue.table.added"
 msgid "Added"
@@ -1483,6 +1909,23 @@ msgctxt "queue.tabTip"
 msgid "Downloads live in the Downloads tab now — open it anytime to track progress."
 msgstr "ダウンロードは ダウンロード タブに移動しました — 進行状況はいつでもここで確認できます。"
 
+#. Plural form "other" for ja: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "queue.totalCount_other"
+msgid "{{count}} total"
+msgstr "合計 {{count}} 件"
+
+msgctxt "queue.view.cards"
+msgid "Show as cards"
+msgstr "カード表示"
+
+msgctxt "queue.view.label"
+msgid "How downloads are shown"
+msgstr "ダウンロードの表示方法"
+
+msgctxt "queue.view.table"
+msgid "Show as a table"
+msgstr "テーブル表示"
+
 msgctxt "releaseNotes.continue"
 msgid "Continue"
 msgstr "続行"
@@ -1554,6 +1997,14 @@ msgstr "インターネット接続を確認して、もう一度お試しくだ
 msgctxt "repair.causes.downloadFailed.title"
 msgid "Couldn't download what Creelbox needs"
 msgstr "Creelbox に必要なものをダウンロードできませんでした"
+
+msgctxt "repair.causes.downloadStalled.body"
+msgid "Your connection to the download server is too slow or keeps dropping. Try again."
+msgstr "ダウンロードサーバーへの接続が遅すぎるか、切断され続けています。もう一度お試しください。"
+
+msgctxt "repair.causes.downloadStalled.title"
+msgid "The download stopped moving"
+msgstr "ダウンロードが停止しました"
 
 msgctxt "repair.causes.extractFailed.body"
 msgid "Try again to download it fresh."
@@ -1662,10 +2113,6 @@ msgstr "セットアップが停止しました"
 msgctxt "repair.title"
 msgid "Setup needs your help"
 msgstr "セットアップにサポートが必要です"
-
-msgctxt "selectionOrder.editorTitle"
-msgid "How this profile picks"
-msgstr "このプロフィールの選び方"
 
 msgctxt "selectionOrder.rank.aacFileType.label"
 msgid "AAC audio"
@@ -1858,6 +2305,311 @@ msgstr "なぜこれ?"
 msgctxt "selectionOrder.whyTitle"
 msgid "Why the profile picked this"
 msgstr "プロフィールがこれを選んだ理由"
+
+msgctxt "settings.appearance.aboutDesc"
+msgid "Version and licence, sharing, and telling us what is wrong."
+msgstr "バージョン、ライセンス、共有、および問題の報告について。"
+
+msgctxt "settings.appearance.language"
+msgid "Language"
+msgstr "言語"
+
+msgctxt "settings.appearance.languageDesc"
+msgid "Creelbox speaks fifty."
+msgstr "Creelbox は 50 言語に対応しています。"
+
+msgctxt "settings.appearance.theme"
+msgid "Theme"
+msgstr "テーマ"
+
+msgctxt "settings.appearance.themeCycleSub"
+msgid "The rail button cycles the same setting"
+msgstr "レールボタンで設定を循環します"
+
+msgctxt "settings.appearance.themeDarkSub"
+msgid "Creelbox dark ink"
+msgstr "Creelbox ダークインク"
+
+msgctxt "settings.appearance.themeDesc"
+msgid "Follow the system, or pick light or dark. The rail button cycles the same setting."
+msgstr "システムに従うか、ライトまたはダークを選択します。レールボタンで設定を循環します。"
+
+msgctxt "settings.appearance.themeLightSub"
+msgid "Clean mint & white"
+msgstr "クリーンなミント＆ホワイト"
+
+msgctxt "settings.appearance.themeSystemSub"
+msgid "Follow OS appearance"
+msgstr "OS の外観に従う"
+
+msgctxt "settings.appearance.zoom"
+msgid "Interface size"
+msgstr "インターフェースサイズ"
+
+msgctxt "settings.appearance.zoomDesc"
+msgid "Scales every screen."
+msgstr "すべての画面をスケーリングします。"
+
+msgctxt "settings.autoSaved"
+msgid "Auto-saved"
+msgstr "自動保存済み"
+
+msgctxt "settings.behavior.reportsFootnote"
+msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
+msgstr "ログとアプリの詳細を「ダウンロード」フォルダー内の 1 つのファイルにまとめ、GitHub の問題報告に添付できるようにします。ユーザーフォルダー名は削除されますが、動画リンクとタイトルは残ります。"
+
+msgctxt "settings.files.resetDefault"
+msgid "Reset default"
+msgstr "デフォルトにリセット"
+
+msgctxt "settings.groups.about"
+msgid "About Creelbox"
+msgstr "Creelbox について"
+
+msgctxt "settings.groups.appearance"
+msgid "Appearance"
+msgstr "外観"
+
+msgctxt "settings.groups.atOnce"
+msgid "At the same time"
+msgstr "同時実行"
+
+msgctxt "settings.groups.connection"
+msgid "Connection"
+msgstr "接続"
+
+msgctxt "settings.groups.cookies"
+msgid "Cookies"
+msgstr "クッキー"
+
+msgctxt "settings.groups.explore"
+msgid "Explore"
+msgstr "探索"
+
+msgctxt "settings.groups.failures"
+msgid "When something goes wrong"
+msgstr "エラー発生時"
+
+msgctxt "settings.groups.files"
+msgid "Names and folders"
+msgstr "名前とフォルダー"
+
+msgctxt "settings.groups.media"
+msgid "Media preferences"
+msgstr "メディア設定"
+
+msgctxt "settings.groups.pacing"
+msgid "Pacing"
+msgstr "ペース配分"
+
+msgctxt "settings.groups.playlists"
+msgid "Playlists"
+msgstr "プレイリスト"
+
+msgctxt "settings.groups.shortcut"
+msgid "Shortcut"
+msgstr "ショートカット"
+
+msgctxt "settings.groups.speed"
+msgid "Speed"
+msgstr "速度"
+
+msgctxt "settings.groups.whileRunning"
+msgid "While it runs"
+msgstr "実行中"
+
+msgctxt "settings.nav.about"
+msgid "About"
+msgstr "概要"
+
+msgctxt "settings.nav.appearance"
+msgid "Appearance"
+msgstr "外観"
+
+msgctxt "settings.nav.behavior"
+msgid "Behaviour"
+msgstr "動作"
+
+msgctxt "settings.nav.cookies"
+msgid "Cookies"
+msgstr "クッキー"
+
+msgctxt "settings.nav.downloads"
+msgid "Downloads"
+msgstr "ダウンロード"
+
+msgctxt "settings.nav.explore"
+msgid "Explore"
+msgstr "探索"
+
+msgctxt "settings.nav.files"
+msgid "Files and folders"
+msgstr "ファイルとフォルダー"
+
+msgctxt "settings.nav.heading"
+msgid "Settings"
+msgstr "設定"
+
+msgctxt "settings.nav.label"
+msgid "Settings sections"
+msgstr "設定セクション"
+
+msgctxt "settings.nav.network"
+msgid "Network"
+msgstr "ネットワーク"
+
+msgctxt "settings.nav.playlists"
+msgid "Playlists"
+msgstr "プレイリスト"
+
+msgctxt "settings.nav.profiles"
+msgid "Profiles"
+msgstr "プロフィール"
+
+msgctxt "settings.navGroup.browser"
+msgid "Browser & Auth"
+msgstr "ブラウザと認証"
+
+msgctxt "settings.navGroup.engine"
+msgid "Engine & Network"
+msgstr "エンジンとネットワーク"
+
+msgctxt "settings.navGroup.general"
+msgid "General"
+msgstr "全般"
+
+msgctxt "settings.navGroup.system"
+msgid "System"
+msgstr "システム"
+
+msgctxt "settings.navPill.all"
+msgid "All"
+msgstr "すべて"
+
+msgctxt "settings.navPill.hidden"
+msgid "Hidden"
+msgstr "非表示"
+
+msgctxt "settings.navPill.off"
+msgid "Off"
+msgstr "オフ"
+
+msgctxt "settings.network.pacingValuesSub"
+msgid "Values are in seconds"
+msgstr "値は秒単位です"
+
+msgctxt "settings.savedFlash"
+msgid "Saved ✓"
+msgstr "保存済み ✓"
+
+msgctxt "settings.search.clear"
+msgid "Clear"
+msgstr "クリア"
+
+msgctxt "settings.search.empty"
+msgid "Nothing in settings matches “{{query}}”."
+msgstr "設定内に「{{query}}」に一致するものはありません。"
+
+msgctxt "settings.search.placeholder"
+msgid "Search settings… (Ctrl+F)"
+msgstr "設定を検索… (Ctrl+F)"
+
+#. Plural form "other" for ja: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "settings.search.resultsCount_other"
+msgid "Matched {{count}} sections — edit directly below."
+msgstr "{{count}} 件のセクションが一致しました — 以下で直接編集してください。"
+
+msgctxt "settings.search.resultsHeading"
+msgid "Search results for “{{query}}”"
+msgstr "「{{query}}」の検索結果"
+
+msgctxt "settings.sections.about.lede"
+msgid "What this is, and how to tell us something about it."
+msgstr "本アプリについて、およびフィードバックの方法。"
+
+msgctxt "settings.sections.about.title"
+msgid "About"
+msgstr "概要"
+
+msgctxt "settings.sections.appearance.lede"
+msgid "How the window looks and what language it speaks."
+msgstr "ウィンドウの外観と言語設定。"
+
+msgctxt "settings.sections.appearance.title"
+msgid "Appearance"
+msgstr "外観"
+
+msgctxt "settings.sections.behavior.lede"
+msgid "What the app does while it runs, and what it leaves behind."
+msgstr "実行中のアプリの動作と、残されるデータについて。"
+
+msgctxt "settings.sections.behavior.title"
+msgid "Behaviour"
+msgstr "動作"
+
+msgctxt "settings.sections.cookies.lede"
+msgid "How Creelbox proves to a site that you are signed in."
+msgstr "Creelbox がサイトへのサインインを証明する方法。"
+
+msgctxt "settings.sections.cookies.title"
+msgid "Cookies"
+msgstr "クッキー"
+
+msgctxt "settings.sections.downloads.lede"
+msgid "How many things run at once, and what happens when one fails."
+msgstr "同時ダウンロード数と、失敗時の動作。"
+
+msgctxt "settings.sections.downloads.title"
+msgid "Downloads"
+msgstr "ダウンロード"
+
+msgctxt "settings.sections.explore.lede"
+msgid "The browser built into Creelbox, and the sign-in it keeps."
+msgstr "Creelbox 内蔵ブラウザとサインイン状態の保持。"
+
+msgctxt "settings.sections.explore.title"
+msgid "Explore"
+msgstr "探索"
+
+msgctxt "settings.sections.files.lede"
+msgid "What a finished download is called and where it lands."
+msgstr "ダウンロード完了後のファイル名と保存先。"
+
+msgctxt "settings.sections.files.title"
+msgid "Files and folders"
+msgstr "ファイルとフォルダー"
+
+msgctxt "settings.sections.network.lede"
+msgid "How requests leave this machine, and how fast they go out."
+msgstr "リクエストの送信方法と速度制限。"
+
+msgctxt "settings.sections.network.title"
+msgid "Network"
+msgstr "ネットワーク"
+
+msgctxt "settings.sections.playlists.lede"
+msgid "How much of a long list Creelbox looks at before you choose."
+msgstr "選択前に Creelbox が読み込むリストの範囲。"
+
+msgctxt "settings.sections.playlists.title"
+msgid "Playlists"
+msgstr "プレイリスト"
+
+msgctxt "settings.sections.profiles.lede"
+msgid "Which track and which picture Creelbox reaches for first."
+msgstr "Creelbox が優先的に選択するトラックと画質。"
+
+msgctxt "settings.sections.profiles.title"
+msgid "Profiles"
+msgstr "プロフィール"
+
+msgctxt "settings.stepper.decrease"
+msgid "Fewer: {{label}}"
+msgstr "少なめ: {{label}}"
+
+msgctxt "settings.stepper.increase"
+msgid "More: {{label}}"
+msgstr "増やす: {{label}}"
 
 msgctxt "share.copied"
 msgid "Copied!"
@@ -2056,6 +2808,10 @@ msgctxt "status.retryingTransfer"
 msgid "Connection stalled, retrying ({{attempt}}/{{total}})…"
 msgstr "接続が停滞、再試行中 ({{attempt}}/{{total}})…"
 
+msgctxt "status.retryingWithoutSignIn"
+msgid "Trying again without your Explore sign-in…"
+msgstr "探索のサインインなしで再試行中…"
+
 msgctxt "status.signingInWithExplore"
 msgid "Signing in with your Explore account…"
 msgstr "「探索」のアカウントでログインしています…"
@@ -2149,6 +2905,22 @@ msgctxt "tray.tooltip"
 msgid "Creelbox"
 msgstr "Creelbox"
 
+msgctxt "update.availablePill"
+msgid "v{{version}} ready"
+msgstr "v{{version}} 利用可能"
+
+msgctxt "update.checkFailed"
+msgid "Could not check for updates"
+msgstr "アップデートを確認できませんでした"
+
+msgctxt "update.checkForUpdates"
+msgid "Check for updates"
+msgstr "アップデートを確認"
+
+msgctxt "update.checking"
+msgid "Checking…"
+msgstr "確認中…"
+
 msgctxt "update.copied"
 msgid "Copied command to clipboard"
 msgstr "コマンドをクリップボードにコピーしました"
@@ -2172,6 +2944,10 @@ msgstr "DMG をダウンロード ↗"
 msgctxt "update.downloading"
 msgid "Downloading…"
 msgstr "ダウンロード中…"
+
+msgctxt "update.downloadingPercent"
+msgid "Downloading {{percent}}%"
+msgstr "ダウンロード中 {{percent}}%"
 
 msgctxt "update.install"
 msgid "Install & Restart"
@@ -2213,6 +2989,10 @@ msgctxt "update.upgrading"
 msgid "Upgrading…"
 msgstr "アップグレード中…"
 
+msgctxt "update.upToDate"
+msgid "Up to date"
+msgstr "最新の状態です"
+
 #. Plural form "other" for ja: used for counts like 0, 1, 2, 3, 4, 5.
 msgctxt "videoCard.chapters_other"
 msgid "{{count}} chapters"
@@ -2223,12 +3003,12 @@ msgid "Loading…"
 msgstr "読み込み中…"
 
 msgctxt "videoCodec.auto"
-msgid "Auto"
-msgstr "自動"
+msgid "Auto (AV1 first)"
+msgstr "自動 (AV1 優先)"
 
 msgctxt "videoCodec.description"
-msgid "Which codec to take first among streams of the same height. Auto keeps yt-dlp's own order, which favours AV1, the smallest; H.264 plays on older TVs and phones."
-msgstr "同じ高さのストリームのうち、最初に選ぶコーデックです。自動では yt-dlp 自身の順序を保ち、その順序では最小の AV1 が優先され、H.264 は古いテレビやスマホでも再生できます。"
+msgid "Which codec to take first among streams of the same height. Auto keeps Creelbox's order: AV1 first, the smallest files, then VP9; H.264 plays on older TVs and phones."
+msgstr "同じ高さのストリームのうち、最初に選ぶコーデックです。自動では Creelbox の順序（AV1 優先、最小ファイルサイズ、次に VP9）を維持します。H.264 は古いテレビやスマホでも再生できます。"
 
 msgctxt "videoCodec.h264"
 msgid "H.264 first"
@@ -2246,43 +3026,94 @@ msgctxt "videoCodec.vp9"
 msgid "VP9 first"
 msgstr "VP9 を優先"
 
-msgctxt "wizard.bulk.acceptedCount"
-msgid "Ready"
-msgstr "準備完了"
+msgctxt "wizard.blueprint.batchFootnote"
+msgid "Each video resolves your chosen tier independently"
+msgstr "各動画は選択したティアに従って個別に解決されます"
 
-msgctxt "wizard.bulk.description"
-msgid "Paste video, playlist, channel, search, or audio URLs. Creelbox will clean duplicates before queueing."
-msgstr "動画、プレイリスト、チャンネル、検索、または音声の URL を貼り付けてください。Creelbox はキューに追加する前に重複を整理します。"
+msgctxt "wizard.blueprint.collagePill"
+msgid "{{selected}} / {{total}} videos"
+msgstr "{{selected}} / {{total}} 件の動画"
 
-msgctxt "wizard.bulk.emptyPreview"
-msgid "Paste one or more URLs to preview the batch."
-msgstr "一括内容を確認するには、URL を 1 件以上貼り付けてください。"
+msgctxt "wizard.blueprint.downloadNow"
+msgid "Download Now"
+msgstr "今すぐダウンロード"
 
-msgctxt "wizard.bulk.ignoredCount"
-msgid "Ignored"
-msgstr "無視"
+msgctxt "wizard.blueprint.items"
+msgid "Items"
+msgstr "アイテム"
 
-msgctxt "wizard.bulk.needsAtLeastOne"
-msgid "Add at least one supported URL to continue."
-msgstr "続行するには、対応している URL を少なくとも 1 件追加してください。"
+msgctxt "wizard.blueprint.itemsCount"
+msgid "{{selected}} of {{total}} videos"
+msgstr "{{total}} 件中 {{selected}} 件の動画"
 
-msgctxt "wizard.bulk.reject.duplicate"
-msgid "Duplicate"
-msgstr "重複"
+msgctxt "wizard.blueprint.loadedCount"
+msgid "Playlist ({{count}} loaded)"
+msgstr "プレイリスト ({{count}} 件読み込み済み)"
 
-msgctxt "wizard.bulk.textareaLabel"
-msgid "URL list"
-msgstr "URL リスト"
+msgctxt "wizard.blueprint.mixedProfiles"
+msgid "Mixed profiles ({{count}})"
+msgstr "混合プロフィール ({{count}})"
 
-msgctxt "wizard.bulk.textareaPlaceholder"
-msgid ""
-"https://example.com/video-1\n"
-"https://example.com/video-2\n"
-"https://example.com/video-3"
-msgstr ""
-"https://video.example/one\n"
-"https://video.example/two\n"
-"https://video.example/three"
+msgctxt "wizard.blueprint.none"
+msgid "None"
+msgstr "なし"
+
+msgctxt "wizard.blueprint.noneSelected"
+msgid "None selected"
+msgstr "未選択"
+
+msgctxt "wizard.blueprint.off"
+msgid "Off"
+msgstr "オフ"
+
+msgctxt "wizard.blueprint.perItem"
+msgid "Per item"
+msgstr "アイテムごと"
+
+msgctxt "wizard.blueprint.perProfileFolders"
+msgid "Each profile's folder"
+msgstr "各プロフィールのフォルダー"
+
+msgctxt "wizard.blueprint.pillWithSize"
+msgid "Blueprint · {{size}}"
+msgstr "ブループリント · {{size}}"
+
+msgctxt "wizard.blueprint.probedReady"
+msgid "Probed & ready"
+msgstr "調査済み・準備完了"
+
+#. Plural form "other" for ja: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.blueprint.queueNowCount_other"
+msgid "Queue {{count}} Items Now"
+msgstr "{{count}} 件を今すぐキューに追加"
+
+msgctxt "wizard.blueprint.sbChapters"
+msgid "Chapters"
+msgstr "チャプター"
+
+msgctxt "wizard.blueprint.sbRemove"
+msgid "Remove"
+msgstr "削除"
+
+msgctxt "wizard.blueprint.sbWithCount"
+msgid "{{mode}} ({{count}})"
+msgstr "{{mode}} ({{count}})"
+
+msgctxt "wizard.blueprint.singleFootnote"
+msgid "Uses your chosen format and save options"
+msgstr "選択した形式と保存オプションを使用します"
+
+msgctxt "wizard.blueprint.singleItem"
+msgid "1 video"
+msgstr "1 件の動画"
+
+msgctxt "wizard.blueprint.singleTag"
+msgid "Single"
+msgstr "シングル"
+
+msgctxt "wizard.blueprint.trigger"
+msgid "Blueprint"
+msgstr "ブループリント"
 
 msgctxt "wizard.bulk.title"
 msgid "Bulk URLs"
@@ -2347,10 +3178,6 @@ msgctxt "wizard.confirm.labelVideo"
 msgid "Video"
 msgstr "動画"
 
-msgctxt "wizard.confirm.landIn"
-msgid "Your file will land in"
-msgstr "ファイルの保存先:"
-
 #. Plural form "other" for ja: used for counts like 0, 1, 2, 3, 4, 5.
 msgctxt "wizard.confirm.landInMultiProfile_other"
 msgid "They'll land in the {{count}} destinations below"
@@ -2369,13 +3196,10 @@ msgctxt "wizard.confirm.profileBreakdownHeading"
 msgid "Profiles in this batch"
 msgstr "このバッチのプロフィール"
 
-msgctxt "wizard.confirm.pullIt"
-msgid "Pull it! ↓"
-msgstr "取得! ↓"
-
-msgctxt "wizard.confirm.pullItTooltip"
-msgid "Skips the queue — starts now, runs alongside other active downloads"
-msgstr "すぐ開始 — 他のアクティブなダウンロードと並行実行"
+#. Plural form "other" for ja: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.confirm.queueCountButton_other"
+msgid "Queue {{count}} Items"
+msgstr "{{count}} 件をキューに追加"
 
 msgctxt "wizard.confirm.readyHeadline"
 msgid "Ready to pull it in!"
@@ -2433,6 +3257,10 @@ msgctxt "wizard.folder.pictures"
 msgid "Pictures"
 msgstr "ピクチャ"
 
+msgctxt "wizard.folder.subfolder.hint"
+msgid "Keeps playlists and batches cleanly organized"
+msgstr "プレイリストやバッチを整理して保持します"
+
 msgctxt "wizard.folder.subfolder.invalid"
 msgid "Folder name has invalid characters"
 msgstr "フォルダ名に無効な文字が含まれています"
@@ -2448,6 +3276,14 @@ msgstr "サブフォルダーに保存"
 msgctxt "wizard.folder.videos"
 msgid "Movies"
 msgstr "ムービー"
+
+msgctxt "wizard.footer.skipToSave"
+msgid "Skip to Save & Queue"
+msgstr "保存してキューに追加へスキップ"
+
+msgctxt "wizard.footer.stepProgress"
+msgid "Step {{current}} of {{total}}"
+msgstr "ステップ {{current}} / {{total}}"
 
 msgctxt "wizard.formats.audio"
 msgid "Audio"
@@ -2493,6 +3329,14 @@ msgstr "YouTubeがこの取得を制限しました"
 msgctxt "wizard.formats.botWall.retryCta"
 msgid "Retry"
 msgstr "再試行"
+
+msgctxt "wizard.formats.codecFilter.all"
+msgid "All"
+msgstr "すべて"
+
+msgctxt "wizard.formats.codecFilter.label"
+msgid "Show one codec"
+msgstr "1 つのコーデックを表示"
 
 msgctxt "wizard.formats.convert.bitrate"
 msgid "Bitrate"
@@ -2930,25 +3774,53 @@ msgctxt "wizard.formats.savesAs.reset"
 msgid "WebM can't hold {{codec}}, so the file type went back to Auto."
 msgstr "WebM では {{codec}} を格納できないため、ファイル形式を自動に戻しました。"
 
-msgctxt "wizard.formats.savesAs.value"
-msgid "Saves as .{{ext}}"
-msgstr ".{{ext}} として保存されます"
-
 msgctxt "wizard.formats.sizeUnknown"
 msgid "Size unknown"
 msgstr "サイズ不明"
 
-msgctxt "wizard.formats.skipToConfirm"
-msgid "Skip to confirm"
-msgstr "確認へスキップ"
-
-msgctxt "wizard.formats.skipToConfirmTooltip"
-msgid "Uses your saved preferences for all remaining steps. To change a setting, continue step by step instead — your choice will be saved for next time."
-msgstr "残りのすべてのステップに保存済みの設定を使用します。設定を変更するには、ステップごとに進んでください — 選択内容は次回のために保存されます。"
-
 msgctxt "wizard.formats.sniffing"
 msgid "Sniffing out the best formats for you…"
 msgstr "あなたに最適な形式を探しています…"
+
+msgctxt "wizard.formats.table.bitrate"
+msgid "Bitrate"
+msgstr "ビットレート"
+
+msgctxt "wizard.formats.table.choose"
+msgid "Choose a stream"
+msgstr "ストリームを選択"
+
+msgctxt "wizard.formats.table.codec"
+msgid "Codec"
+msgstr "コーデック"
+
+msgctxt "wizard.formats.table.details"
+msgid "Details"
+msgstr "詳細"
+
+msgctxt "wizard.formats.table.fps"
+msgid "FPS"
+msgstr "FPS"
+
+msgctxt "wizard.formats.table.notes"
+msgid "Notes"
+msgstr "備考"
+
+msgctxt "wizard.formats.table.quality"
+msgid "Quality"
+msgstr "品質"
+
+msgctxt "wizard.formats.table.range"
+msgid "Range"
+msgstr "範囲"
+
+msgctxt "wizard.formats.table.resolution"
+msgid "Resolution"
+msgstr "解像度"
+
+msgctxt "wizard.formats.table.size"
+msgid "Size"
+msgstr "サイズ"
 
 msgctxt "wizard.formats.total"
 msgid "Total"
@@ -2961,6 +3833,14 @@ msgstr "動画"
 msgctxt "wizard.formats.withAudio"
 msgid "with audio"
 msgstr "音声付き"
+
+msgctxt "wizard.header.backToExplore"
+msgid "Explore"
+msgstr "探索"
+
+msgctxt "wizard.header.backToUrlDeck"
+msgid "URL Deck"
+msgstr "URL デッキ"
 
 msgctxt "wizard.listPrompt.backgroundHint"
 msgid "With {{profileName}}. If it has more than {{count}} videos, Downloads asks how many."
@@ -3077,6 +3957,14 @@ msgstr "開いた動画だけを設定します。リストは読み込みませ
 msgctxt "wizard.listPrompt.withProfile"
 msgid "With {{profileName}}"
 msgstr "{{profileName}} を使用"
+
+msgctxt "wizard.options.outputTitle"
+msgid "Output & Metadata Options"
+msgstr "出力とメタデータのオプション"
+
+msgctxt "wizard.options.sponsorBlockTitle"
+msgid "SponsorBlock Filtering"
+msgstr "SponsorBlock フィルター"
 
 msgctxt "wizard.output.embedChapters.description"
 msgid "Chapter markers navigable in any modern player."
@@ -3316,20 +4204,18 @@ msgctxt "wizard.playlist.headingGeneric"
 msgid "Videos to download"
 msgstr "ダウンロードする動画"
 
+msgctxt "wizard.playlist.inlineBatchDefault"
+msgid "Batch default"
+msgstr "バッチデフォルト"
+
+msgctxt "wizard.playlist.inlineProfilesToggle"
+msgid "Inline per-item profiles"
+msgstr "アイテムごとのインラインプロフィール"
+
 #. Plural form "other" for ja: used for counts like 0, 1, 2, 3, 4, 5.
 msgctxt "wizard.playlist.itemCount_other"
 msgid "{{count}} videos"
 msgstr "{{count}} 本の動画"
-
-#. Plural form "other" for ja: used for counts like 0, 1, 2, 3, 4, 5.
-msgctxt "wizard.playlist.itemCountAudio_other"
-msgid "{{count}} tracks"
-msgstr "{{count}} 曲"
-
-#. Plural form "other" for ja: used for counts like 0, 1, 2, 3, 4, 5.
-msgctxt "wizard.playlist.itemCountBulk_other"
-msgid "{{count}} URLs"
-msgstr "{{count}} 件の URL"
 
 msgctxt "wizard.playlist.loadingItems"
 msgid "Fetching playlist…"
@@ -3393,6 +4279,10 @@ msgctxt "wizard.playlist.rangeApply"
 msgid "Apply range"
 msgstr "範囲を適用"
 
+msgctxt "wizard.playlist.rangeApplyShort"
+msgid "Apply"
+msgstr "適用"
+
 msgctxt "wizard.playlist.rangeFrom"
 msgid "From"
 msgstr "開始"
@@ -3415,14 +4305,33 @@ msgctxt "wizard.playlist.restore"
 msgid "Restore"
 msgstr "元に戻す"
 
+msgctxt "wizard.playlist.rowSelectionTip"
+msgid "Tip: Click any row to toggle selection"
+msgstr "ヒント: 行をクリックして選択を切り替え"
+
+msgctxt "wizard.playlist.searchClear"
+msgid "Clear search"
+msgstr "検索をクリア"
+
+msgctxt "wizard.playlist.searchEmptyDesc"
+msgid "Try another keyword or clear the filter to show all loaded items."
+msgstr "別のキーワードを試すか、フィルターをクリアして読み込まれたすべてのアイテムを表示してください。"
+
+msgctxt "wizard.playlist.searchEmptyTitle"
+msgid "No matching items"
+msgstr "一致するアイテムなし"
+
+msgctxt "wizard.playlist.searchPlaceholder"
+msgid "Filter playlist tracks by song, artist, or URL…"
+msgstr "曲、アーティスト、URL でプレイリストをフィルター…"
+
 msgctxt "wizard.playlist.selectAll"
 msgid "Select all"
 msgstr "すべて選択"
 
-#. Plural form "other" for ja: used for counts like 0, 1, 2, 3, 4, 5.
-msgctxt "wizard.playlist.selectedCount_other"
-msgid "{{count}} selected"
-msgstr "{{count}} 件選択中"
+msgctxt "wizard.playlist.selectedTotalTag"
+msgid "{{selected}} of {{total}} selected"
+msgstr "{{total}} 件中 {{selected}} 件を選択"
 
 msgctxt "wizard.playlist.selectNone"
 msgid "Select none"
@@ -3431,6 +4340,10 @@ msgstr "すべて解除"
 msgctxt "wizard.playlist.sortApi"
 msgid "Playlist order"
 msgstr "プレイリスト順"
+
+msgctxt "wizard.playlist.sortDurationAsc"
+msgid "Shortest"
+msgstr "短い順"
 
 msgctxt "wizard.playlist.sortFetchingDates"
 msgid "Fetching upload dates…"
@@ -3493,6 +4406,10 @@ msgctxt "wizard.playlistPresets.itemCount_other"
 msgid "{{count}} items"
 msgstr "{{count}} 件"
 
+msgctxt "wizard.playlistPresets.selectedCount"
+msgid "{{count}} selected"
+msgstr "{{count}} 件を選択"
+
 msgctxt "wizard.playlistPresets.subhead"
 msgid "Each video resolves the chosen tier independently — heterogeneous playlists work without surprises."
 msgstr "各動画が選択した画質ティアを独立して解決します — 異なる動画が混在するPlaylistも問題なく処理できます。"
@@ -3550,10 +4467,6 @@ msgstr "全体設定を変更"
 msgctxt "wizard.profileEditor.action.chooseFolder"
 msgid "Choose destination folder"
 msgstr "保存先フォルダーを選択"
-
-msgctxt "wizard.profileEditor.action.chooseIcon"
-msgid "Choose profile icon"
-msgstr "プロフィールアイコンを選択"
 
 msgctxt "wizard.profileEditor.action.removeLanguage"
 msgid "Remove {{code}}"
@@ -3683,6 +4596,10 @@ msgctxt "wizard.profileEditor.dialogTitle"
 msgid "Download Profile"
 msgstr "ダウンロードプロフィール"
 
+msgctxt "wizard.profileEditor.dialogTitleNamed"
+msgid "Edit profile — {{profileName}}"
+msgstr "プロフィールを編集 — {{profileName}}"
+
 msgctxt "wizard.profileEditor.error.changeGlobalDestination"
 msgid "Could not change global destination."
 msgstr "全体の保存先を変更できませんでした。"
@@ -3719,10 +4636,6 @@ msgctxt "wizard.profileEditor.field.languages"
 msgid "Languages"
 msgstr "言語"
 
-msgctxt "wizard.profileEditor.field.name"
-msgid "Profile name"
-msgstr "プロフィール名"
-
 msgctxt "wizard.profileEditor.field.nameAndIcon"
 msgid "Profile name and icon"
 msgstr "プロフィール名とアイコン"
@@ -3734,6 +4647,14 @@ msgstr "ネイティブ音声"
 msgctxt "wizard.profileEditor.field.overridePath"
 msgid "Profile override path"
 msgstr "プロフィール個別設定のパス"
+
+msgctxt "wizard.profileEditor.field.pinToUrl"
+msgid "Pin to URL quick profiles"
+msgstr "URL クイックプロフィールにピン留め"
+
+msgctxt "wizard.profileEditor.field.pinToUrlHint"
+msgid "Show in the 1-click switch bar on the URL screen (max {{count}})"
+msgstr "URL 画面の 1 クリック切り替えバーに表示 (最大 {{count}} 件)"
 
 msgctxt "wizard.profileEditor.field.quality"
 msgid "Quality"
@@ -3783,6 +4704,10 @@ msgctxt "wizard.profileEditor.goal.smartTv.tag"
 msgid "MP4 · H.264"
 msgstr "MP4 · H.264"
 
+msgctxt "wizard.profileEditor.howProfilePicks"
+msgid "How this profile picks"
+msgstr "このプロフィールの選択方法"
+
 msgctxt "wizard.profileEditor.icon.archive"
 msgid "Archive"
 msgstr "アーカイブ"
@@ -3822,6 +4747,10 @@ msgstr "ポッドキャスト"
 msgctxt "wizard.profileEditor.icon.video"
 msgid "Video"
 msgstr "動画"
+
+msgctxt "wizard.profileEditor.iconSelected"
+msgid "Icon: {{label}}"
+msgstr "アイコン: {{label}}"
 
 msgctxt "wizard.profileEditor.mediaMode.audioOnly.description"
 msgid "Music or podcasts"
@@ -3871,14 +4800,6 @@ msgctxt "wizard.profileEditor.note.subtitlesOnly"
 msgid "This profile queues subtitle files only. Video, audio, SponsorBlock, and media conversion are skipped."
 msgstr "このプロフィールは字幕ファイルのみをキューに追加します。動画、音声、SponsorBlock、メディア変換はスキップされます。"
 
-msgctxt "wizard.profileEditor.panel.advanced.description"
-msgid "Profiles inherit the global destination unless you set a profile override."
-msgstr "プロフィール個別設定を指定しない限り、全体の保存先が引き継がれます。"
-
-msgctxt "wizard.profileEditor.panel.advanced.title"
-msgid "Advanced options"
-msgstr "詳細オプション"
-
 msgctxt "wizard.profileEditor.panel.downloadType.description"
 msgid "Choose the primary way you want to download."
 msgstr "主にどの方法でダウンロードするかを選びます。"
@@ -3886,6 +4807,14 @@ msgstr "主にどの方法でダウンロードするかを選びます。"
 msgctxt "wizard.profileEditor.panel.downloadType.title"
 msgid "Download type"
 msgstr "ダウンロードの種類"
+
+msgctxt "wizard.profileEditor.panel.extras.description"
+msgid "The extra files this profile writes, and the parts it skips."
+msgstr "このプロフィールが書き出す追加ファイルと、スキップする部分。"
+
+msgctxt "wizard.profileEditor.panel.extras.title"
+msgid "Extras"
+msgstr "エクストラ"
 
 msgctxt "wizard.profileEditor.panel.identity.description"
 msgid "Name and icon shown in Quick Download, Bulk URLs, and profile lists."
@@ -3903,6 +4832,14 @@ msgstr "{{count}} 件有効"
 msgctxt "wizard.profileEditor.panel.output.title"
 msgid "Output options"
 msgstr "出力オプション"
+
+msgctxt "wizard.profileEditor.panel.saving.description"
+msgid "Where this profile saves, and the name each file takes."
+msgstr "このプロフィールの保存先とファイル名の命名規則。"
+
+msgctxt "wizard.profileEditor.panel.saving.title"
+msgid "Where it saves"
+msgstr "保存先"
 
 msgctxt "wizard.profileEditor.panel.sponsorBlock.title"
 msgid "SponsorBlock"
@@ -3956,6 +4893,34 @@ msgctxt "wizard.profileEditor.subtitleSource.manualOnly"
 msgid "Manual only"
 msgstr "手動のみ"
 
+msgctxt "wizard.profileEditor.tabBadge.audio"
+msgid "Audio"
+msgstr "音声"
+
+msgctxt "wizard.profileEditor.tabBadge.best"
+msgid "Best"
+msgstr "最高"
+
+msgctxt "wizard.profileEditor.tabBadge.subtitles"
+msgid "Subs"
+msgstr "字幕"
+
+msgctxt "wizard.profileEditor.tabs.basics"
+msgid "Basics & Media"
+msgstr "基本とメディア"
+
+msgctxt "wizard.profileEditor.tabs.extras"
+msgid "Extras & SB"
+msgstr "エクストラと SB"
+
+msgctxt "wizard.profileEditor.tabs.save"
+msgid "Where it saves"
+msgstr "保存先"
+
+msgctxt "wizard.profileEditor.tabs.subtitles"
+msgid "Subtitles"
+msgstr "字幕"
+
 msgctxt "wizard.profileSwitchRow.helpAria"
 msgid "{{label}} help"
 msgstr "{{label}}のヘルプ"
@@ -3983,14 +4948,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.areas.subtitles"
 msgid "subtitles"
 msgstr "字幕"
-
-msgctxt "wizard.review.callout.body"
-msgid "Subtitles, SponsorBlock, extras like the thumbnail, folder and file name used to be separate steps. Click a row to change it."
-msgstr "字幕、SponsorBlock、サムネイルなどの追加項目、フォルダー、ファイル名は、以前は別々のステップでした。行をクリックすると変更できます。"
-
-msgctxt "wizard.review.callout.title"
-msgid "All the other settings are on this page now"
-msgstr "その他の設定はすべてこのページに移りました"
 
 msgctxt "wizard.review.changed"
 msgid "Changed from {{profile}}: {{areas}}. Applies to this download only."
@@ -4039,10 +4996,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.rows.subtitles"
 msgid "Subtitles"
 msgstr "字幕"
-
-msgctxt "wizard.review.rowsHeading"
-msgid "Everything else"
-msgstr "その他すべて"
 
 msgctxt "wizard.review.save.action"
 msgid "Save profile"
@@ -4180,9 +5133,17 @@ msgctxt "wizard.steps.folder"
 msgid "Save"
 msgstr "保存先"
 
+msgctxt "wizard.steps.formatAndQuality"
+msgid "Format & Quality"
+msgstr "形式と品質"
+
 msgctxt "wizard.steps.formats"
 msgid "Format"
 msgstr "形式"
+
+msgctxt "wizard.steps.options"
+msgid "SponsorBlock & Output"
+msgstr "SponsorBlock と出力"
 
 msgctxt "wizard.steps.output"
 msgid "Output"
@@ -4208,6 +5169,10 @@ msgctxt "wizard.steps.review"
 msgid "Review"
 msgstr "確認"
 
+msgctxt "wizard.steps.saveAndQueue"
+msgid "Save & Queue"
+msgstr "保存してキューに追加"
+
 msgctxt "wizard.steps.sponsorblock"
 msgid "SponsorBlock"
 msgstr "SponsorBlock"
@@ -4219,6 +5184,10 @@ msgstr "字幕"
 msgctxt "wizard.steps.url"
 msgid "URL"
 msgstr "URL"
+
+msgctxt "wizard.stepsNav"
+msgid "Download steps"
+msgstr "ダウンロードステップ"
 
 msgctxt "wizard.subtitles.autoAssNote"
 msgid "Auto-captions will be saved as SRT instead of ASS — for YouTube videos they're cleaned of rolling-cue duplication, which our ASS converter can't replicate yet."
@@ -4288,13 +5257,53 @@ msgctxt "wizard.subtitles.sectionManual"
 msgid "Manual"
 msgstr "手動"
 
+msgctxt "wizard.summary.estimated"
+msgid "Estimated"
+msgstr "推定"
+
+msgctxt "wizard.summary.extras"
+msgid "Extras"
+msgstr "エクストラ"
+
+msgctxt "wizard.summary.format"
+msgid "Format"
+msgstr "形式"
+
+msgctxt "wizard.summary.label"
+msgid "What this download will do"
+msgstr "このダウンロードの動作"
+
+msgctxt "wizard.summary.notSet"
+msgid "Not set"
+msgstr "未設定"
+
+msgctxt "wizard.summary.savingTo"
+msgid "Saving to"
+msgstr "保存先"
+
+msgctxt "wizard.summary.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "wizard.summary.subtitles"
+msgid "Subtitles"
+msgstr "字幕"
+
+msgctxt "wizard.summary.unknownSize"
+msgid "Not known"
+msgstr "不明"
+
+msgctxt "wizard.summary.untitled"
+msgid "Not probed yet"
+msgstr "未調査"
+
 msgctxt "wizard.tabsNavAria"
 msgid "Download profile navigation"
 msgstr "ダウンロードプロフィールナビゲーション"
 
-msgctxt "wizard.url.advanced"
-msgid "Advanced"
-msgstr "詳細設定"
+msgctxt "wizard.title"
+msgid "Interactive Download"
+msgstr "インタラクティブダウンロード"
 
 msgctxt "wizard.url.autoRemoveCompleted.description"
 msgid "Takes a download off the Downloads list a few seconds after it finishes. The files stay in your folder; failed and cancelled downloads stay in the list."
@@ -4315,14 +5324,6 @@ msgstr "失敗したダウンロードを再試行"
 msgctxt "wizard.url.autoRetry.unit"
 msgid "times"
 msgstr "回"
-
-msgctxt "wizard.url.bulkButton"
-msgid "Bulk URLs"
-msgstr "一括 URL"
-
-msgctxt "wizard.url.bulkTooltip"
-msgid "Add and queue multiple URLs."
-msgstr "複数の URL を追加してキューに入れます。"
 
 msgctxt "wizard.url.clearAria"
 msgid "Clear URL"
@@ -4348,10 +5349,6 @@ msgctxt "wizard.url.clipboard.readFailed"
 msgid "Couldn't read the clipboard — paste the link into the field instead"
 msgstr "クリップボードを読み取れませんでした — 代わりにリンクを入力欄に貼り付けてください"
 
-msgctxt "wizard.url.clipboard.replacedLink"
-msgid "Replaced with copied link"
-msgstr "コピーしたリンクに置き換えました"
-
 msgctxt "wizard.url.clipboard.toggle"
 msgid "Watch clipboard"
 msgstr "クリップボードを監視"
@@ -4359,10 +5356,6 @@ msgstr "クリップボードを監視"
 msgctxt "wizard.url.clipboard.toggleDescription"
 msgid "Auto-fill the URL field when you copy a video link."
 msgstr "YouTubeのリンクをコピーすると自動的にURLフィールドに入力します。"
-
-msgctxt "wizard.url.clipboard.undo"
-msgid "Undo"
-msgstr "元に戻す"
 
 msgctxt "wizard.url.closeToTray.toggle"
 msgid "Hide to tray on close"
@@ -4428,10 +5421,6 @@ msgctxt "wizard.url.cookies.enabledButNoFile"
 msgid "Pick a file to use cookies"
 msgstr "Cookieを使うにはファイルを選択してください"
 
-msgctxt "wizard.url.cookies.exploreDescription"
-msgid "Uses your Explore sign-in only when a download needs it."
-msgstr "ダウンロードに必要なときだけ、「探索」のログインを使用します。"
-
 msgctxt "wizard.url.cookies.exploreDisabled"
 msgid "The Explore tab is off, so downloads don't use your Explore sign-in. Turn it on under Explore below."
 msgstr "「探索」タブがオフのため、ダウンロードに「探索」のログインは使われません。下の「探索」でオンにしてください。"
@@ -4460,6 +5449,22 @@ msgctxt "wizard.url.cookies.placeholder"
 msgid "No file selected"
 msgstr "ファイルが選択されていません"
 
+msgctxt "wizard.url.cookies.profileHelp"
+msgid "For a browser that isn't listed, like Floorp, Helium or Falkon, pick the one it's built on (Firefox or Chromium) and choose its profile folder. If you don't see the folder, type its path in the folder dialog."
+msgstr "Floorp、Helium、Falkon など、リストにないブラウザの場合は、ベースとなっているブラウザ（Firefox または Chromium）を選択し、そのプロフィールフォルダーを指定してください。フォルダーが見つからない場合は、フォルダーダイアログにパスを直接入力してください。"
+
+msgctxt "wizard.url.cookies.profileHiddenLinux"
+msgid "Profile folders are hidden: press Ctrl+H in the folder dialog to show them."
+msgstr "プロフィールフォルダーは非表示です。フォルダーダイアログで Ctrl+H を押すと表示されます。"
+
+msgctxt "wizard.url.cookies.profileLabel"
+msgid "Profile folder (optional)"
+msgstr "プロフィールフォルダー (オプション)"
+
+msgctxt "wizard.url.cookies.profilePlaceholder"
+msgid "The browser's default profile"
+msgstr "ブラウザのデフォルトプロフィール"
+
 msgctxt "wizard.url.cookies.recommended"
 msgid "Recommended"
 msgstr "おすすめ"
@@ -4467,6 +5472,14 @@ msgstr "おすすめ"
 msgctxt "wizard.url.cookies.risk"
 msgid "Risk: a cookies.txt contains every logged-in session for that browser — keep it private."
 msgstr "注意: cookies.txt にはそのブラウザのすべてのログイン情報が含まれます — 取り扱いに注意してください。"
+
+msgctxt "wizard.url.cookies.signInStoppedWorking"
+msgid "{{site}} stopped working with your sign-in"
+msgstr "{{site}} でのサインインが機能しなくなりました"
+
+msgctxt "wizard.url.cookies.signInStoppedWorkingDetail"
+msgid "Downloads from {{site}} now run signed out. Sign in to {{site}} again in <explore>Explore</explore>, and Creelbox will use it."
+msgstr "{{site}} からのダウンロードは現在サインアウト状態で実行されています。<explore>探索</explore> で再度 {{site}} にサインインすれば、Creelbox がそれを使用します。"
 
 msgctxt "wizard.url.cookies.sourceBrowser"
 msgid "Browser"
@@ -4491,6 +5504,167 @@ msgstr "オフ"
 msgctxt "wizard.url.cookies.toggleDescription"
 msgid "Helps with videos your own account can watch, like your private videos."
 msgstr "非公開動画など、ご自分のアカウントで視聴できる動画で役立ちます。"
+
+msgctxt "wizard.url.cookies.useSignInAgain"
+msgid "Use my sign-in again"
+msgstr "サインインを再利用"
+
+msgctxt "wizard.url.deck.allProfiles"
+msgid "All {{count}} profiles & custom"
+msgstr "全 {{count}} プロフィールとカスタム"
+
+msgctxt "wizard.url.deck.autoDownloadHint"
+msgid "A link you copy starts straight away with {{profileName}}"
+msgstr "コピーしたリンクは {{profileName}} で即座に開始されます"
+
+msgctxt "wizard.url.deck.autoDownloadTitle"
+msgid "Auto-download copied links"
+msgstr "コピーしたリンクを自動ダウンロード"
+
+msgctxt "wizard.url.deck.batchPlaceholder"
+msgid "Paste multiple URLs (one per line) — Creelbox automatically removes duplicates…"
+msgstr "複数の URL を貼り付け (1 行に 1 つ) — Creelbox が重複を自動的に削除します…"
+
+#. Plural form "other" for ja: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.url.deck.batchPull_other"
+msgid "Pull {{count}} URLs"
+msgstr "{{count}} 件の URL を取得"
+
+#. Plural form "other" for ja: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.url.deck.batchReady_other"
+msgid "Ready {{count}} URLs"
+msgstr "{{count}} 件の URL を準備"
+
+msgctxt "wizard.url.deck.batchRemove"
+msgid "Remove {{url}}"
+msgstr "{{url}} を削除"
+
+msgctxt "wizard.url.deck.batchScope"
+msgid "Applies the active profile to every item"
+msgstr "アクティブなプロフィールをすべてのアイテムに適用"
+
+msgctxt "wizard.url.deck.clipboardDismiss"
+msgid "Dismiss"
+msgstr "閉じる"
+
+msgctxt "wizard.url.deck.clipboardTitle"
+msgid "Link on clipboard"
+msgstr "クリップボードのリンク"
+
+msgctxt "wizard.url.deck.clipboardUse"
+msgid "Use link"
+msgstr "リンクを使用"
+
+#. Plural form "other" for ja: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.url.deck.dedupe_other"
+msgid "{{count}} duplicates cleaned"
+msgstr "{{count}} 件の重複を削除しました"
+
+msgctxt "wizard.url.deck.headingAccent"
+msgid "pull it clean."
+msgstr "クリーンに取得。"
+
+msgctxt "wizard.url.deck.headingLead"
+msgid "Drop a link,"
+msgstr "リンクをドロップして、"
+
+msgctxt "wizard.url.deck.modeBatch"
+msgid "Batch Paste"
+msgstr "バッチ貼り付け"
+
+msgctxt "wizard.url.deck.modeLabel"
+msgid "One link or a list"
+msgstr "1 つのリンクまたはリスト"
+
+msgctxt "wizard.url.deck.modeSmart"
+msgid "Smart URL"
+msgstr "スマート URL"
+
+msgctxt "wizard.url.deck.output"
+msgid "Output"
+msgstr "出力"
+
+#. Plural form "other" for ja: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.url.deck.peekEntries_other"
+msgid "{{count}} items"
+msgstr "{{count}} 件のアイテム"
+
+msgctxt "wizard.url.deck.peekFailed"
+msgid "Could not read this link. The buttons below still work."
+msgstr "このリンクを読み込めませんでした。以下のボタンは引き続き使用できます。"
+
+msgctxt "wizard.url.deck.peekLooking"
+msgid "Reading the link…"
+msgstr "リンクを読み込み中…"
+
+msgctxt "wizard.url.deck.peekPickTracks"
+msgid "Pick tracks"
+msgstr "トラックを選択"
+
+msgctxt "wizard.url.deck.peekSizeApprox"
+msgid "~{{size}} est."
+msgstr "約 {{size}} (推定)"
+
+msgctxt "wizard.url.deck.peekWillPull"
+msgid "Will pull: {{what}}"
+msgstr "取得対象: {{what}}"
+
+msgctxt "wizard.url.deck.pinnedDockCount"
+msgid "{{used}} / {{total}} pinned"
+msgstr "{{used}} / {{total}} 件をピン留め"
+
+msgctxt "wizard.url.deck.pinnedDockMeta"
+msgid "Drag cards here to reorder • Click pin on any profile below"
+msgstr "カードをドラッグして並べ替え • 下のプロフィールのピンをクリック"
+
+msgctxt "wizard.url.deck.pinnedDockTitle"
+msgid "URL quick profiles — 1-click switch"
+msgstr "URL クイックプロフィール — 1 クリック切り替え"
+
+msgctxt "wizard.url.deck.placeholder"
+msgid "Paste any URL — or multiple links (one per line)…"
+msgstr "URL を貼り付け — または複数のリンク (1 行に 1 つ)…"
+
+msgctxt "wizard.url.deck.pullsClear"
+msgid "Clear completed"
+msgstr "完了分をクリア"
+
+#. Plural form "other" for ja: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.url.deck.pullsMore_other"
+msgid "{{count}} more in Downloads"
+msgstr "ダウンロードにあと {{count}} 件"
+
+msgctxt "wizard.url.deck.pullsOpen"
+msgid "Open Downloads"
+msgstr "ダウンロードを開く"
+
+msgctxt "wizard.url.deck.pullsTitle"
+msgid "Active & recent pulls"
+msgstr "アクティブおよび最近の取得"
+
+msgctxt "wizard.url.deck.quickProfiles"
+msgid "Quick profiles — 1-click switch"
+msgstr "クイックプロフィール — 1 クリック切り替え"
+
+msgctxt "wizard.url.deck.ready"
+msgid "YouTube & 2,000+ sites ready"
+msgstr "YouTube および 2,000 以上のサイトに対応"
+
+msgctxt "wizard.url.deck.smartDisabledHint"
+msgid "Batch mode stays on while multiple links are in the box."
+msgstr "ボックス内に複数のリンクがある間はバッチモードが有効になります。"
+
+msgctxt "wizard.url.deck.subtitle"
+msgid "Paste a single video, playlist, or multiple URLs — Creelbox adapts automatically."
+msgstr "動画、プレイリスト、または複数の URL を貼り付けると、Creelbox が自動的に適応します。"
+
+msgctxt "wizard.url.deck.switchProfile"
+msgid "Switch profile"
+msgstr "プロフィールを切り替え"
+
+msgctxt "wizard.url.deck.title"
+msgid "URL stream deck"
+msgstr "URL ストリームデッキ"
 
 msgctxt "wizard.url.downloadConnections.description"
 msgid "Speeds up large downloads by fetching several parts of a video at once. Higher values raise the chance a site limits you."
@@ -4612,14 +5786,6 @@ msgctxt "wizard.url.hotkey.reset"
 msgid "Reset to default"
 msgstr "デフォルトにリセット"
 
-msgctxt "wizard.url.hotkey.sectionDescription"
-msgid "Download whatever link you copy, from any app, without opening Creelbox."
-msgstr "コピーしたリンクを、Creelbox を開かずにどのアプリからでもダウンロードします。"
-
-msgctxt "wizard.url.hotkey.sectionTitle"
-msgid "Global hotkey"
-msgstr "グローバルホットキー"
-
 msgctxt "wizard.url.hotkey.test"
 msgid "Test"
 msgstr "テスト"
@@ -4668,17 +5834,9 @@ msgctxt "wizard.url.limitRate.off"
 msgid "Off"
 msgstr "オフ"
 
-msgctxt "wizard.url.mascotBusy"
-msgid "Downloading in the background… I can multitask 😎"
-msgstr "バックグラウンドでダウンロード中… マルチタスクは得意なんだ 😎"
-
 msgctxt "wizard.url.mascotCollection"
 msgid "Quick queues loaded items with {{profileName}}. Interactive lets you inspect or select items first."
 msgstr "クイックダウンロードは読み込んだ項目を{{profileName}}でキューに追加します。インタラクティブダウンロードなら、先に項目を確認・選択できます。"
-
-msgctxt "wizard.url.mascotIdle"
-msgid "Drop a link and let Creelbox pull it ✨"
-msgstr "リンクを入れて、あとは Creelbox に引っぱってもらおう ✨"
 
 msgctxt "wizard.url.mascotSingle"
 msgid "Quick starts one download with {{profileName}}. Use Interactive for one-off changes."
@@ -4780,17 +5938,9 @@ msgctxt "wizard.url.openedLink.added"
 msgid "Link opened in Creelbox"
 msgstr "リンクをCreelboxで開きました"
 
-msgctxt "wizard.url.openedLink.replaced"
-msgid "Replaced with the link opened in Creelbox"
-msgstr "Creelboxで開いたリンクに置き換えました"
-
 msgctxt "wizard.url.pasteLink"
 msgid "Paste link"
 msgstr "リンクを貼り付け"
-
-msgctxt "wizard.url.placeholder"
-msgid "https://..."
-msgstr "https://www.youtube.com/watch?v=..."
 
 msgctxt "wizard.url.playlistProbeLimit.current"
 msgid "Current limit: {{count}} items"
@@ -4916,9 +6066,17 @@ msgctxt "wizard.url.playlistScope.to"
 msgid "to"
 msgstr "〜"
 
+msgctxt "wizard.url.profile.active"
+msgid "Active"
+msgstr "アクティブ"
+
 msgctxt "wizard.url.profile.activeLabel"
 msgid "Active profile"
 msgstr "アクティブなプロフィール"
+
+msgctxt "wizard.url.profile.activeUnpinned"
+msgid "Active: {{profileName}} (not pinned)"
+msgstr "アクティブ: {{profileName}} (ピン留めなし)"
 
 msgctxt "wizard.url.profile.badgeBuiltIn"
 msgid "Built-in"
@@ -4932,9 +6090,21 @@ msgctxt "wizard.url.profile.badgeDisabled"
 msgid "Hidden"
 msgstr "非表示"
 
+msgctxt "wizard.url.profile.badgeGlobal"
+msgid "Global"
+msgstr "グローバル"
+
 msgctxt "wizard.url.profile.badgeModified"
 msgid "Modified"
 msgstr "変更済み"
+
+msgctxt "wizard.url.profile.badgeOff"
+msgid "Off"
+msgstr "オフ"
+
+msgctxt "wizard.url.profile.badgeOn"
+msgid "On"
+msgstr "オン"
 
 msgctxt "wizard.url.profile.builtinName.audio-only"
 msgid "Audio only"
@@ -4988,9 +6158,37 @@ msgctxt "wizard.url.profile.builtinName.subtitles-only"
 msgid "Subtitles only"
 msgstr "字幕のみ"
 
+msgctxt "wizard.url.profile.capabilityOverride"
+msgid "Override"
+msgstr "上書き"
+
+msgctxt "wizard.url.profile.capabilitySponsorBlock"
+msgid "SB"
+msgstr "SB"
+
+msgctxt "wizard.url.profile.capabilitySubtitles"
+msgid "+Subs"
+msgstr "+字幕"
+
 msgctxt "wizard.url.profile.changeGlobalDestination"
 msgid "Change global destination"
 msgstr "グローバル保存先を変更"
+
+msgctxt "wizard.url.profile.chooseFolder"
+msgid "Choose another folder…"
+msgstr "別のフォルダーを選択…"
+
+msgctxt "wizard.url.profile.custom"
+msgid "Custom"
+msgstr "カスタム"
+
+msgctxt "wizard.url.profile.density.grid"
+msgid "Grid view"
+msgstr "グリッド表示"
+
+msgctxt "wizard.url.profile.density.list"
+msgid "Compact list"
+msgstr "コンパクトリスト"
 
 msgctxt "wizard.url.profile.destinationDetail.global"
 msgid "Using global destination"
@@ -5024,17 +6222,61 @@ msgctxt "wizard.url.profile.editActive"
 msgid "Edit active profile"
 msgstr "アクティブなプロフィールを編集"
 
-msgctxt "wizard.url.profile.enableHint"
-msgid "Hidden profiles stay here but disappear from every profile picker."
-msgstr "非表示のプロフィールはここに残りますが、すべてのピッカーから消えます。"
+msgctxt "wizard.url.profile.emptySlotHint"
+msgid "Pin below"
+msgstr "下にピン留め"
+
+msgctxt "wizard.url.profile.emptySlotTitle"
+msgid "Slot #{{index}}"
+msgstr "スロット #{{index}}"
 
 msgctxt "wizard.url.profile.enableToggleAria"
 msgid "Show profile in pickers: {{profileName}}"
 msgstr "ピッカーでプロフィールを表示: {{profileName}}"
 
+msgctxt "wizard.url.profile.filter.all"
+msgid "All"
+msgstr "すべて"
+
+msgctxt "wizard.url.profile.filter.audio"
+msgid "Audio & subs"
+msgstr "音声と字幕"
+
+msgctxt "wizard.url.profile.filter.custom"
+msgid "Custom"
+msgstr "カスタム"
+
+msgctxt "wizard.url.profile.filter.hidden"
+msgid "Hidden"
+msgstr "非表示"
+
+msgctxt "wizard.url.profile.filter.pinned"
+msgid "Pinned to URL"
+msgstr "URL にピン留め"
+
+msgctxt "wizard.url.profile.filter.video"
+msgid "Video"
+msgstr "動画"
+
+msgctxt "wizard.url.profile.hidden"
+msgid "Hidden"
+msgstr "非表示"
+
+msgctxt "wizard.url.profile.hiddenToggle"
+msgid "Hidden"
+msgstr "非表示"
+
 msgctxt "wizard.url.profile.lastEnabledHint"
 msgid "Keep at least one profile available."
 msgstr "少なくとも1つのプロフィールを有効にしてください。"
+
+msgctxt "wizard.url.profile.libraryEmpty"
+msgid "No profile matches that."
+msgstr "一致するプロフィールはありません。"
+
+msgctxt "wizard.url.profile.libraryEmptyClear"
+msgid "Clear search and filter"
+msgstr "検索とフィルターをクリア"
 
 msgctxt "wizard.url.profile.manageProfiles"
 msgid "Manage profiles"
@@ -5047,6 +6289,10 @@ msgstr "クイックダウンロード、一括 URL、プレイリストで使�
 msgctxt "wizard.url.profile.menuTitle"
 msgid "Switch profile"
 msgstr "プロフィールを切り替え"
+
+msgctxt "wizard.url.profile.modified"
+msgid "Modified"
+msgstr "変更済み"
 
 msgctxt "wizard.url.profile.movableProfile"
 msgid "movable profile"
@@ -5084,29 +6330,49 @@ msgctxt "wizard.url.profile.outputMissing"
 msgid "This profile saves to a folder that isn't set. Choose a folder in the profile, or set it back to the default."
 msgstr "このプロフィールの保存先フォルダーが設定されていません。プロフィールでフォルダーを選ぶか、既定に戻してください。"
 
-msgctxt "wizard.url.profile.panelDescription"
-msgid "Create, select, edit, or remove reusable download setups."
-msgstr "再利用できるダウンロード設定を作成、選択、編集、削除します。"
-
 msgctxt "wizard.url.profile.panelTitle"
 msgid "Download Profiles"
 msgstr "ダウンロードプロフィール"
+
+msgctxt "wizard.url.profile.pinAria"
+msgid "Pin {{profileName}} to the URL screen"
+msgstr "{{profileName}} を URL 画面にピン留め"
+
+msgctxt "wizard.url.profile.pinnedFull"
+msgid "The URL screen shows {{count}} at a time. Pin more and they wait for a free slot."
+msgstr "URL 画面には一度に {{count}} 件表示されます。さらにピン留めすると、空きスロットができるまで待機します。"
+
+msgctxt "wizard.url.profile.previewOnUrl"
+msgid "Preview on URL screen"
+msgstr "URL 画面でプレビュー"
 
 msgctxt "wizard.url.profile.remove"
 msgid "Remove"
 msgstr "削除"
 
-msgctxt "wizard.url.profile.reorderHint"
-msgid "Drag a profile to move it. Every profile picker follows this order."
-msgstr "プロフィールをドラッグして移動します。すべてのピッカーがこの順序に従います。"
-
 msgctxt "wizard.url.profile.reset"
 msgid "Reset"
 msgstr "リセット"
 
+msgctxt "wizard.url.profile.resetOrder"
+msgid "Reset order"
+msgstr "順序をリセット"
+
 msgctxt "wizard.url.profile.savesTo"
 msgid "Saves to"
 msgstr "保存先"
+
+msgctxt "wizard.url.profile.searchLabel"
+msgid "Search profiles"
+msgstr "プロフィールを検索"
+
+msgctxt "wizard.url.profile.searchPlaceholder"
+msgid "Search profiles, 4K, H.264…"
+msgstr "プロフィール、4K、H.264 を検索…"
+
+msgctxt "wizard.url.profile.selected"
+msgid "Selected"
+msgstr "選択済み"
 
 msgctxt "wizard.url.profile.switchAria"
 msgid "Switch download profile: {{profileName}}"
@@ -5115,6 +6381,30 @@ msgstr "ダウンロードプロフィールを切り替え: {{profileName}}"
 msgctxt "wizard.url.profile.switchTitle"
 msgid "Switch download profile"
 msgstr "ダウンロードプロフィールを切り替え"
+
+msgctxt "wizard.url.profile.unpinAria"
+msgid "Unpin {{profileName}} from the URL screen"
+msgstr "{{profileName}} のピン留めを解除"
+
+msgctxt "wizard.url.profile.urlSlot"
+msgid "URL #{{index}}"
+msgstr "URL #{{index}}"
+
+msgctxt "wizard.url.profile.use"
+msgid "Use"
+msgstr "使用"
+
+msgctxt "wizard.url.profile.useGlobalFolder"
+msgid "Use the global folder"
+msgstr "グローバルフォルダーを使用"
+
+msgctxt "wizard.url.profile.visible"
+msgid "Visible"
+msgstr "表示"
+
+msgctxt "wizard.url.profile.visibleBadge"
+msgid "{{visible}} visible • {{pinned}} pinned to URL"
+msgstr "{{visible}} 件表示 • {{pinned}} 件を URL にピン留め"
 
 msgctxt "wizard.url.proxy.clear"
 msgid "Clear"
@@ -5167,54 +6457,6 @@ msgstr "匿名のハートビートとセットアップレポートを送信"
 msgctxt "wizard.url.reports.toggleDescription"
 msgid "No tracking. Once a day, an anonymous heartbeat sends the app version, install channel, OS, language, country and roughly how long ago Creelbox was installed, so we can count active and new users. When Creelbox sets up or updates its download engine or media tools, it also reports whether that worked and roughly how long it took. No IDs, URLs, video titles or filenames."
 msgstr "トラッキングはありません。1日1回、匿名のハートビートでアプリのバージョン、インストール方法、OS、言語、国、Creelboxをインストールしてからのおおよその期間を送信し、アクティブユーザーと新規ユーザーの数を数えます。Creelbox がダウンロードエンジンやメディアツールをセットアップまたは更新したときは、成功したかどうかとおおよその所要時間も報告します。ID、URL、動画タイトル、ファイル名は含まれません。"
-
-msgctxt "wizard.url.settings.behaviorDescription"
-msgid "Global behavior that affects profile-driven downloads too."
-msgstr "プロフィールによるダウンロードにも影響する全体の動作です。"
-
-msgctxt "wizard.url.settings.behaviorHeading"
-msgid "Download behavior"
-msgstr "ダウンロードの動作"
-
-msgctxt "wizard.url.settings.inputHeading"
-msgid "Input"
-msgstr "入力"
-
-msgctxt "wizard.url.style.aurora.description"
-msgid "Glass panels over a moving sky. Needs graphics acceleration."
-msgstr "動く空の上にガラスのパネルが浮かびます。グラフィックスアクセラレーションが必要です。"
-
-msgctxt "wizard.url.style.aurora.label"
-msgid "Aurora"
-msgstr "オーロラ"
-
-msgctxt "wizard.url.style.minimal.description"
-msgid "Solid, quiet surfaces. Runs light on any computer."
-msgstr "ソリッドで落ち着いた画面。どのパソコンでも軽く動きます。"
-
-msgctxt "wizard.url.style.minimal.label"
-msgid "Minimal"
-msgstr "ミニマル"
-
-msgctxt "wizard.url.style.modeDescription"
-msgid "Both styles come in light and dark."
-msgstr "どちらのスタイルもライトとダークに対応しています。"
-
-msgctxt "wizard.url.style.modeLabel"
-msgid "Style"
-msgstr "スタイル"
-
-msgctxt "wizard.url.style.panelDescription"
-msgid "How Creelbox looks. Switch between light and dark in the footer."
-msgstr "Creelboxの見た目です。ライトとダークはフッターで切り替えられます。"
-
-msgctxt "wizard.url.style.panelTitle"
-msgid "Appearance"
-msgstr "外観"
-
-msgctxt "wizard.url.style.unavailableNotice"
-msgid "{{style}} needs graphics acceleration, which isn't available right now, so Creelbox is showing {{fallback}}."
-msgstr "{{style}}にはグラフィックスアクセラレーションが必要ですが、今は使えないため、Creelboxは{{fallback}}を表示しています。"
 
 msgctxt "wizard.url.tabs.profiles"
 msgid "Profiles"

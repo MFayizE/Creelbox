@@ -6,22 +6,22 @@
   <img alt="Creelbox" src="../../brand/logo/wordmark-primary.svg" height="58">
 </picture>
 
-Trình tải miễn phí, mã nguồn mở cho YouTube và hơn 2000 trang web, có trình duyệt tích hợp. Dành cho Windows, macOS và Linux.
+**Trình tải xuống video máy tính đa năng** cho YouTube và hơn 2.000 trang web khác — với trình duyệt thực được tích hợp sẵn.<br />Miễn phí, mã nguồn mở và thuộc quyền sở hữu của bạn trên **Windows, macOS và Linux**.
 
-**No ads. No accounts. No upsell. Nothing leaves your machine but the download itself.**
+**Không quảng cáo. Không tài khoản. Không chào mời nâng cấp. Không có gì rời khỏi máy của bạn ngoại trừ chính tệp tải xuống.**
 
-[![Phiên bản](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Build](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Giấy phép](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Ngôn ngữ](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![Phiên bản](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Build](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Nền tảng](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Giấy phép](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Ngôn ngữ](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**↓ Cài đặt Creelbox**](#install) &nbsp;·&nbsp; [Explore the screens](#the-four-screens) &nbsp;·&nbsp; [Build from source](#under-the-hood) &nbsp;·&nbsp; [Report an issue](https://github.com/MFayizE/Creelbox/issues)
+[**↓ Cài đặt Creelbox**](#install) &nbsp;·&nbsp; [Khám phá các màn hình](#the-four-screens) &nbsp;·&nbsp; [Build từ mã nguồn](#under-the-hood) &nbsp;·&nbsp; [Báo cáo sự cố](https://github.com/MFayizE/Creelbox/issues)
 
-<img src="../../build/banners/vi-681cc7fcb8.jpg" alt="Dán một liên kết hoặc chỉ cần duyệt web. Màn hình URL và trình duyệt tích hợp của Creelbox, với một lượt tải xuống đang diễn ra." width="1200" />
+<img src="../../build/banners/vi-681cc7fcb8.jpg" alt="Creelbox: màn hình URL với một liên kết sẵn sàng để tải xuống, bên cạnh trình duyệt tích hợp." width="1200" />
 
-[3 Ways to Pull](#three-ways-to-start-a-download) · [The 4 Screens](#the-four-screens) · [What It Fetches](#what-it-can-fetch) · [2,000+ Sites](#sites) · [Install](#install) · [Privacy](#privacy) · [FAQ](#questions) · [Build](#under-the-hood)
+[3 cách để tải xuống](#three-ways-to-start-a-download) · [4 màn hình](#the-four-screens) · [Khả năng tải xuống](#what-it-can-fetch) · [Hơn 2.000 trang web](#sites) · [Cài đặt](#install) · [Quyền riêng tư](#privacy) · [Câu hỏi thường gặp](#questions) · [Build](#under-the-hood)
 
 </div>
 
 <details>
-<summary>🌐 Read this README in 50 languages</summary>
+<summary>🌐 Đọc tệp README này bằng 50 ngôn ngữ</summary>
 
 <br/>
 
@@ -31,112 +31,112 @@ Trình tải miễn phí, mã nguồn mở cho YouTube và hơn 2000 trang web, 
 
 ---
 
-## <a id="three-ways-to-start-a-download"></a>Three ways to start a download
+## <a id="three-ways-to-start-a-download"></a>Ba cách để bắt đầu tải xuống
 
-| 📋 Paste a link | 🧭 Browse to it | ⚡ Use the hotkey |
+| 📋 Dán liên kết | 🧭 Duyệt đến video | ⚡ Sử dụng phím tắt |
 | :--- | :--- | :--- |
-| Copy an address anywhere and Creelbox has it waiting when you switch back. One click sends it straight to the queue with your active profile; one more opens the step-by-step format picker. | **Explore** is a real multi-tab browser built right into the app. Find a video the way you normally would, click **Download**, right-click any link, or grab multiple streams via the page detector. | Press the global shortcut (`Ctrl+Shift+D` / `Cmd+Shift+D`) from any app to queue whatever link is on your clipboard without switching windows, so downloads start while you keep reading. |
+| Sao chép địa chỉ ở bất kỳ đâu và Creelbox sẽ chờ sẵn khi bạn quay lại. Một cú nhấp chuột sẽ gửi thẳng liên kết đó vào hàng đợi với hồ sơ đang hoạt động của bạn; thêm một cú nhấp nữa sẽ mở trình chọn định dạng từng bước. | **Khám phá** là một trình duyệt đa tab thực sự được tích hợp ngay trong ứng dụng. Tìm video theo cách bạn vẫn thường làm, nhấp vào **Tải xuống**, nhấp chuột phải vào bất kỳ liên kết nào hoặc lấy nhiều luồng thông qua trình phát hiện trang. | Nhấn phím tắt toàn cục (`Ctrl+Shift+D` / `Cmd+Shift+D`) từ bất kỳ ứng dụng nào để đưa liên kết trong khay nhớ tạm vào hàng đợi mà không cần chuyển đổi cửa sổ, nhờ đó quá trình tải xuống bắt đầu trong khi bạn vẫn tiếp tục đọc. |
 
-## <a id="the-four-screens"></a>The four screens
+## <a id="the-four-screens"></a>Bốn màn hình
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h3>1. URL — Single links & batches</h3>
-      <p>Paste one link and Creelbox reads what is actually there — a single video, playlist, channel, or live stream — and offers the choices that fit. Paste several links at once and duplicates are cleaned automatically.</p>
+      <h3>1. URL — Liên kết đơn lẻ & hàng loạt</h3>
+      <p>Dán một liên kết và Creelbox sẽ đọc nội dung thực tế — một video đơn lẻ, danh sách phát, kênh hoặc luồng trực tiếp — và đưa ra các lựa chọn phù hợp. Dán nhiều liên kết cùng lúc và các bản sao sẽ được tự động làm sạch.</p>
       <img src="../../build/screenshots/vi/Main-screenshot.webp" alt="Creelbox — URL stream deck with link ready to download" />
     </td>
     <td width="50%" valign="top">
-      <h3>2. Explore — Built-in live browser</h3>
-      <p>A real browser with live tabs: leave a tab and return to find it still scrolled and playing. Sign in once here to fetch private or member videos with no cookie file to export, plus a stream detector for the current page.</p>
+      <h3>2. Khám phá — Trình duyệt trực tiếp tích hợp</h3>
+      <p>Một trình duyệt thực sự với các tab trực tiếp: rời khỏi một tab và quay lại để thấy nó vẫn giữ nguyên vị trí cuộn và đang phát. Đăng nhập một lần tại đây để lấy các video riêng tư hoặc video dành cho hội viên mà không cần xuất tệp cookie, cộng với trình phát hiện luồng cho trang hiện tại.</p>
       <img src="../../build/screenshots/vi/Explore-browsing-screenshot.webp" alt="Creelbox — Explore built-in browser" />
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3>3. Downloads — Queue & inspector</h3>
-      <p>Everything in flight and finished, as a sortable/searchable table or spacious cards. Filter by status, type, or site; batch-act on ticked rows; inspect written files, paths, and raw logs in the side panel.</p>
+      <h3>3. Tải xuống — Hàng đợi & trình kiểm tra</h3>
+      <p>Mọi thứ đang tải và đã hoàn tất, dưới dạng bảng có thể sắp xếp/tìm kiếm hoặc các thẻ rộng rãi. Lọc theo trạng thái, loại hoặc trang web; thực hiện hàng loạt trên các hàng đã chọn; kiểm tra các tệp đã ghi, đường dẫn và nhật ký thô trong bảng điều khiển bên cạnh.</p>
       <img src="../../build/screenshots/vi/Downloading-in-parallel-screenshot.webp" alt="Creelbox — Downloads queue and live inspector" />
     </td>
     <td width="50%" valign="top">
-      <h3>4. Profiles — Saved download recipes</h3>
-      <p>A profile is a saved answer to <em>"how should this be downloaded?"</em> — resolution, codec, subtitles, SponsorBlock, folder, and filename. Pin up to 5 to the URL Quick Bar or assign per playlist item.</p>
+      <h3>4. Hồ sơ — Công thức tải xuống đã lưu</h3>
+      <p>Hồ sơ là câu trả lời đã lưu cho câu hỏi <em>"video này nên được tải xuống như thế nào?"</em> — độ phân giải, codec, phụ đề, SponsorBlock, thư mục và tên tệp. Ghim tối đa 5 hồ sơ vào Thanh nhanh URL hoặc gán cho từng mục trong danh sách phát.</p>
       <img src="../../build/screenshots/vi/Download-profiles-screenshot.webp" alt="Creelbox — Download Profiles studio" />
     </td>
   </tr>
 </table>
 
 <details>
-<summary>📸 More screenshots — Bulk URLs, Profile editor, Explore sign-in, 8K HDR, Trimming & Themes</summary>
+<summary>📸 Xem thêm ảnh chụp màn hình — URL hàng loạt, Trình chỉnh sửa hồ sơ, Đăng nhập Khám phá, 8K HDR, Cắt video & Chủ đề</summary>
 
 <br/>
 
 <table>
   <tr>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/vi/Bulk-urls-mode-screenshot.webp" alt="Bulk URLs batch rows" /><br/>
-      <sub>Bulk URLs batch rows</sub>
+      <img src="../../build/screenshots/vi/Bulk-urls-mode-screenshot.webp" alt="Các hàng hàng loạt URL" /><br/>
+      <sub>Các hàng hàng loạt URL</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/vi/Profile-editor-screenshot.webp" alt="Profile editor & filename tokens" /><br/>
-      <sub>Profile editor & filename tokens</sub>
+      <img src="../../build/screenshots/vi/Profile-editor-screenshot.webp" alt="Trình chỉnh sửa hồ sơ & các token tên tệp" /><br/>
+      <sub>Trình chỉnh sửa hồ sơ & các token tên tệp</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/vi/Explore-screenshot.webp" alt="Explore sign-in safety guidance" /><br/>
-      <sub>Explore sign-in safety guidance</sub>
+      <img src="../../build/screenshots/vi/Explore-screenshot.webp" alt="Hướng dẫn an toàn khi đăng nhập Khám phá" /><br/>
+      <sub>Hướng dẫn an toàn khi đăng nhập Khám phá</sub>
     </td>
   </tr>
   <tr>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/vi/8K-HDR-video-screenshot.webp" alt="8K HDR & codec selection" /><br/>
-      <sub>8K HDR & codec selection</sub>
+      <img src="../../build/screenshots/vi/8K-HDR-video-screenshot.webp" alt="Lựa chọn 8K HDR & codec" /><br/>
+      <sub>Lựa chọn 8K HDR & codec</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/vi/Multi-lang-audio-support-screenshot.webp" alt="Multi-language audio tracks" /><br/>
-      <sub>Multi-language audio tracks</sub>
+      <img src="../../build/screenshots/vi/Multi-lang-audio-support-screenshot.webp" alt="Các bản âm thanh đa ngôn ngữ" /><br/>
+      <sub>Các bản âm thanh đa ngôn ngữ</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/vi/Part-of-video-screenshot.webp" alt="Range slider & chapter clips" /><br/>
-      <sub>Range slider & chapter clips</sub>
+      <img src="../../build/screenshots/vi/Part-of-video-screenshot.webp" alt="Thanh trượt phạm vi & clip chương" /><br/>
+      <sub>Thanh trượt phạm vi & clip chương</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="../../build/screenshots/vi/Per-item-playlist-profiles-screenshot.webp" alt="Per-item playlist profile overrides" /><br/>
-      <sub>Per-item playlist profile overrides</sub>
+      <img src="../../build/screenshots/vi/Per-item-playlist-profiles-screenshot.webp" alt="Ghi đè hồ sơ cho từng mục danh sách phát" /><br/>
+      <sub>Ghi đè hồ sơ cho từng mục danh sách phát</sub>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="../../build/screenshots/vi/Themes-screenshot.webp" alt="Dark & Light themes" /><br/>
-      <sub>Dark & Light themes</sub>
+      <img src="../../build/screenshots/vi/Themes-screenshot.webp" alt="Chủ đề Tối & Sáng" /><br/>
+      <sub>Chủ đề Tối & Sáng</sub>
     </td>
   </tr>
 </table>
 
 </details>
 
-## <a id="what-it-can-fetch"></a>What it can fetch
+## <a id="what-it-can-fetch"></a>Những gì ứng dụng có thể lấy
 
-| 🎬 Picture and sound | 🎯 Choosing what to take | 📁 Where it goes |
+| 🎬 Hình ảnh và âm thanh | 🎯 Chọn nội dung cần tải | 📁 Nơi lưu trữ |
 | :--- | :--- | :--- |
-| • Up to **8K (4320p) / 4K HDR10** at 60 fps or compact 480p–720p<br/>• **Best picture (AV1 · VP9)** or **Smart TV (MP4 · H.264)**<br/>• Skips YouTube **AI-upscaled** streams by default<br/>• Compatible stereo, **Surround / Dolby** audio & multi-language tracks<br/>• **Audio only** (kept as-is or MP3, M4A, Opus, WAV, FLAC) & subtitles only | • Single videos, Mixes, playlists, channels & live streams<br/>• Pick ranges (e.g., `1–10`), chapters, frame-exact trims or specific tracks<br/>• **Assign different profiles per playlist item**<br/>• **SponsorBlock** — mark as chapters or cut 7 segment categories<br/>• Embed chapters, metadata, cover art & `.m3u` playlists | • Global destination or per-profile folder overrides<br/>• Automatic profile & playlist subfolders with `.m3u` lists<br/>• **14 filename tokens** (`{title}`, `{uploader}`, `{id}`, `{date}`, `{resolution}`, `{playlist_index}`…)<br/>• Use `/` in templates to auto-sort into nested folders<br/>• Gentle request pacing & speed caps to prevent rate-limits |
+| • Lên đến **8K (4320p) / 4K HDR10** ở 60 fps hoặc 480p–720p nhỏ gọn<br/>• **Best picture (AV1 · VP9)** hoặc **Smart TV (MP4 · H.264)**<br/>• Mặc định bỏ qua các luồng **AI-upscaled** của YouTube<br/>• Âm thanh stereo, **Surround / Dolby** tương thích & các bản đa ngôn ngữ<br/>• **Audio only** (giữ nguyên hoặc MP3, M4A, Opus, WAV, FLAC) & chỉ phụ đề | • Video đơn lẻ, Mix, danh sách phát, kênh & luồng trực tiếp<br/>• Chọn phạm vi (ví dụ: `1–10`), chương, cắt chính xác từng khung hình hoặc các bản nhạc cụ thể<br/>• **Gán các hồ sơ khác nhau cho từng mục danh sách phát**<br/>• **SponsorBlock** — đánh dấu thành chương hoặc cắt bỏ 7 danh mục phân đoạn<br/>• Nhúng chương, siêu dữ liệu, ảnh bìa & danh sách `.m3u` | • Điểm đến chung hoặc ghi đè thư mục theo từng hồ sơ<br/>• Tự động tạo thư mục con cho hồ sơ & danh sách phát với danh sách `.m3u`<br/>• **14 token tên tệp** (`{title}`, `{uploader}`, `{id}`, `{date}`, `{resolution}`, `{playlist_index}`…)<br/>• Sử dụng `/` trong mẫu để tự động sắp xếp vào các thư mục lồng nhau<br/>• Điều tiết tốc độ tải xuống để tránh giới hạn tốc độ |
 
-## <a id="sites"></a>Sites
+## <a id="sites"></a>Trang web
 
-Creelbox downloads from **YouTube** and **2,000+ other video, audio, and broadcast sites** — including Vimeo, Twitch, SoundCloud, Bandcamp, Reddit, Dailymotion, and PeerTube. Powered by runtime-managed `yt-dlp` and `FFmpeg` engines that update automatically inside the app with zero command-line setup.
+Creelbox tải xuống từ **YouTube** và **hơn 2.000 trang web video, âm thanh và phát sóng khác** — bao gồm Vimeo, Twitch, SoundCloud, Bandcamp, Reddit, Dailymotion và PeerTube. Được vận hành bởi bộ máy `yt-dlp` và `FFmpeg` do ứng dụng quản lý, tự động cập nhật bên trong ứng dụng mà không cần thiết lập dòng lệnh.
 
-## <a id="install"></a>📥 Cài đặt và lần khởi chạy đầu tiên
+## <a id="install"></a>📥 Cài đặt
 
-**Yêu cầu:** Windows 10/11 · macOS 13+ (Intel hoặc Apple Silicon) · Linux (AppImage, Flatpak hoặc tar.gz).
+**Yêu cầu:** Windows 10/11 (x64) · macOS 13+ (Apple Silicon & Intel) · Linux (AppImage, Flatpak hoặc tar.gz) — không cần Python, FFmpeg hoặc công cụ CLI.
 
-| Nền tảng | Định dạng | Notes |
+| Nền tảng | Tải xuống | Ghi chú |
 | :--- | :--- | :--- |
-| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Standard NSIS installer (`Setup.exe`) or zero-install Portable (`.exe`). |
-| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Drag to `Applications` (Apple Silicon & Intel), or install via Homebrew cask. |
-| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), Flatpak bundle, or portable `.tar.gz` archive. |
-| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**Tải phiên bản mới nhất →**](https://github.com/MFayizE/Creelbox/releases/latest) |
+| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Trình cài đặt NSIS tiêu chuẩn (`Setup.exe`) hoặc bản Portable không cần cài đặt (`.exe`). |
+| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Kéo vào `Applications` (Apple Silicon & Intel) hoặc cài đặt qua Homebrew cask. |
+| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), gói Flatpak hoặc tệp lưu trữ `.tar.gz` portable. |
+| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**Tải phiên bản mới nhất**](https://github.com/MFayizE/Creelbox/releases/latest) |
 
 <details>
-<summary><strong>Homebrew & one-line shell installer commands</strong></summary>
+<summary><strong>Lệnh Homebrew & trình cài đặt shell một dòng</strong></summary>
 
 <br/>
 
@@ -151,30 +151,30 @@ curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/insta
 curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
-Bản dựng chỉ dành cho x86_64. Không có `curl`? Thay `curl -fsSL` bằng `wget -qO-`.
+Tập lệnh cài đặt sẽ chọn bản dựng phù hợp cho máy của bạn và đưa nó vào PATH.
 
 </details>
 
 <details>
-<summary><strong><a id="windows-first-launch"></a>Lần đầu khởi động trên Windows</strong></summary>
+<summary><strong><a id="windows-first-launch"></a>Windows: khởi chạy lần đầu</strong></summary>
 
 <br/>
 
-Khi khởi động lần đầu, bạn có thể thấy **"Windows protected your PC"** hoặc **"Unknown publisher."** Điều này áp dụng cho cả `Creelbox-win-x64-Setup.exe` và `Creelbox-win-x64-Portable.exe`. Creelbox là phần mềm miễn phí và mã nguồn mở, các bản build trên Windows không được ký mã bằng chứng chỉ có phí, đó là lý do SmartScreen gắn cờ chúng. Điều này **không** tự động có nghĩa là Creelbox không an toàn. Để tiếp tục:
+Creelbox chưa được ký mã, vì vậy Windows SmartScreen sẽ cảnh báo bạn trong lần đầu tiên. Chọn **Thông tin thêm**, sau đó chọn **Vẫn chạy**. Các mã kiểm tra được công bố cùng với mỗi bản phát hành cho phép bạn xác minh tệp trước khi chạy.
 
 <div align="center">
-  <img src="../../build/win-smartscreen-more-info.png" width="46%" alt="Hộp thoại SmartScreen "Windows protected your PC" với liên kết "More info" được làm nổi bật" />
-  <img src="../../build/win-smartscreen-run-anyway.png" width="46%" alt="Hộp thoại SmartScreen sau khi mở rộng More info, hiển thị nút "Run anyway"" />
+  <img src="../../build/win-smartscreen-more-info.png" width="46%" alt="Windows SmartScreen, với Thông tin thêm được làm nổi bật" />
+  <img src="../../build/win-smartscreen-run-anyway.png" width="46%" alt="Windows SmartScreen, với Vẫn chạy được làm nổi bật" />
 </div>
 
 </details>
 
 <details>
-<summary><strong><a id="macos-first-launch"></a>Lần đầu khởi động trên macOS</strong></summary>
+<summary><strong><a id="macos-first-launch"></a>macOS: khởi chạy lần đầu</strong></summary>
 
 <br/>
 
-The Homebrew cask handles this for you. If you downloaded the `.dmg` directly, macOS will say the app cannot be checked; open it from Finder with **Control-click → Open**, or clear the quarantine flag:
+Homebrew cask sẽ xử lý việc này cho bạn. Nếu bạn đã tải xuống tệp `.dmg` trực tiếp, macOS sẽ thông báo ứng dụng không thể kiểm tra; hãy mở ứng dụng từ Finder bằng **Control-click → Mở**, hoặc xóa cờ kiểm dịch:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/Creelbox.app
@@ -183,11 +183,11 @@ xattr -dr com.apple.quarantine /Applications/Creelbox.app
 </details>
 
 <details>
-<summary><strong><a id="linux-first-launch"></a>Lần đầu khởi động trên Linux</strong></summary>
+<summary><strong><a id="linux-first-launch"></a>Linux: khởi chạy lần đầu</strong></summary>
 
 <br/>
 
-The AppImage needs the executable bit (`chmod +x`). Flatpak and tar.gz builds run as they are. On Wayland, Creelbox uses the portal for file dialogs.
+AppImage cần bit thực thi (`chmod +x`). Các bản dựng Flatpak và tar.gz chạy bình thường. Trên Wayland, Creelbox sử dụng cổng cho các hộp thoại tệp.
 
 ```bash
 chmod +x Creelbox-linux-x64.AppImage
@@ -199,74 +199,74 @@ chmod +x Creelbox-linux-x64.AppImage
 ## <a id="privacy"></a>Quyền riêng tư
 
 > [!TIP]
-> **Local-first by design.** Creelbox has no user accounts, no ads, and no tracking. Your downloads, profiles, and Explore browser sessions stay strictly on your own machine.
+> **Ưu tiên cục bộ theo thiết kế.** Creelbox không có tài khoản người dùng, không quảng cáo và không theo dõi. Các lượt tải xuống, hồ sơ và phiên trình duyệt Khám phá của bạn được giữ nghiêm ngặt trên máy của riêng bạn.
 
-- **Nothing leaves without asking.** The only traffic Creelbox makes by default is to the sites you point it at, and to GitHub for its own updates and runtime `yt-dlp` / `FFmpeg` tools.
-- **Optional anonymous heartbeat (off by default):** If enabled under *Settings → Behaviour*, sends a daily ping with only app version, install channel, OS, language, country, and engine setup health — **never IDs, URLs, video titles, or filenames**.
-- **Sign-ins stay partitioned.** Sessions in Explore live in an isolated browser profile on disk; Creelbox never reads, copies, or uploads them.
-- **Your library is plain files.** Queue state and profiles sit in your user data folder; delete them and Creelbox forgets. *Save diagnostics* strips your OS username/path before bundling logs.
+- **Không có gì rời đi mà không được hỏi.** Lưu lượng truy cập duy nhất mà Creelbox tạo ra theo mặc định là đến các trang web bạn chỉ định và đến GitHub để tự cập nhật và cập nhật các công cụ `yt-dlp` / `FFmpeg`.
+- **Nhịp tim ẩn danh tùy chọn (mặc định tắt):** Nếu được bật trong *Cài đặt → Hành vi*, ứng dụng sẽ gửi một ping hàng ngày chỉ chứa phiên bản ứng dụng, kênh cài đặt, hệ điều hành, ngôn ngữ, quốc gia và tình trạng thiết lập bộ máy — **không bao giờ gửi ID, URL, tiêu đề video hoặc tên tệp**.
+- **Đăng nhập được phân vùng.** Các phiên trong Khám phá nằm trong một hồ sơ trình duyệt cô lập trên đĩa; Creelbox không bao giờ đọc, sao chép hoặc tải chúng lên.
+- **Thư viện của bạn là các tệp thuần túy.** Trạng thái hàng đợi và hồ sơ nằm trong thư mục dữ liệu người dùng của bạn; xóa chúng và Creelbox sẽ quên. *Lưu chẩn đoán* sẽ xóa tên người dùng/đường dẫn hệ điều hành của bạn trước khi đóng gói nhật ký.
 
 > [!WARNING]
-> **Account notice when using Cookies / Explore sign-in:** Sites like YouTube may flag — and sometimes restrict — accounts whose cookies are used by download tools. If you sign in inside Explore for private or age-restricted videos, use a secondary account when possible.
+> **Thông báo tài khoản khi sử dụng Cookie / Đăng nhập Khám phá:** Các trang web như YouTube có thể gắn cờ — và đôi khi hạn chế — các tài khoản có cookie được sử dụng bởi các công cụ tải xuống. Nếu bạn đăng nhập trong Khám phá để xem các video riêng tư hoặc video giới hạn độ tuổi, hãy sử dụng tài khoản phụ nếu có thể.
 
-## <a id="questions"></a>Câu hỏi thường gặp
+## <a id="questions"></a>Câu hỏi
 
-<details><summary><strong>Ứng dụng có tiếp tục hoạt động khi YouTube thay đổi gì đó không?</strong></summary>
+<details><summary><strong>Tại sao "Best picture" (AV1 / VP9) đôi khi không phát được trong QuickTime hoặc TV cũ?</strong></summary>
 
-<br/>yt-dlp được cập nhật tự động khi khởi động, và Creelbox nhanh chóng phát hành các bản sửa lỗi khi YouTube thay đổi điều gì đó. Khi một lượt tải cần đăng nhập, Creelbox dùng đăng nhập Explore của bạn nếu bạn đã đăng nhập ở đó, và cookie từ tệp hoặc trình duyệt có sẵn trong cài đặt cookie.
-
-</details>
-
-<details><summary><strong>Creelbox có sẵn bằng những ngôn ngữ nào?</strong></summary>
-
-<br/>50 ngôn ngữ có sẵn ngay: Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文. Creelbox tự động phát hiện ngôn ngữ hệ điều hành của bạn trong lần khởi chạy đầu tiên, và bạn có thể đổi bất cứ lúc nào từ bộ chọn ngôn ngữ trên thanh công cụ. Runtime locale JSON nằm trong src/shared/i18n/locales/, còn catalog PO dành cho người dịch nằm trong i18n/locales/ — hãy mở PR trên GitHub để đóng góp.
+<br/>AV1 và VP9 mang lại chất lượng sắc nét nhất với kích thước tệp nhỏ nhất và phát sạch sẽ trong VLC, mpv và các trình duyệt hiện đại. Để đảm bảo khả năng tương thích trên các TV cũ, QuickTime hoặc trình chỉnh sửa video, hãy chọn bất kỳ hồ sơ **Smart TV (MP4 · H.264)** nào.
 
 </details>
 
-<details><summary><strong>Tôi có thể tải xuống chất lượng video nào?</strong></summary>
+<details><summary><strong>Tôi có thể chỉ lấy âm thanh hoặc tránh giới hạn tốc độ trên các danh sách phát lớn không?</strong></summary>
 
-<br/>Bất kỳ thứ gì YouTube cung cấp: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p, cùng với chỉ âm thanh. Các luồng 60 fps và HDR được giữ nguyên, và trình tải từng bước cho phép bạn chọn AV1, VP9 hoặc H.264 ở từng độ phân giải.
-
-</details>
-
-<details><summary><strong>Thực sự miễn phí không?</strong></summary>
-
-<br/>Có — giấy phép GPLv3, không có gói cao cấp, không khóa tính năng.
+<br/>Có — trích xuất âm thanh nguyên bản hoặc chuyển đổi sang MP3, M4A, Opus, WAV hoặc FLAC với ảnh bìa và thẻ được nhúng. Đối với danh sách phát lớn, hãy giữ **Tải xuống nhẹ nhàng** ở mức *Cân bằng* hoặc *Cẩn thận* trong *Cài đặt → Mạng* và giữ số lượng *Tải xuống cùng lúc* ở mức thấp (1–2).
 
 </details>
 
-<details><summary><strong>Tôi có thể trích xuất chỉ âm thanh dạng MP3 không?</strong></summary>
+<details><summary><strong>Tại sao lại có trình duyệt bên trong trình tải xuống?</strong></summary>
 
-<br/>Có. Chọn *chỉ âm thanh* trong menu định dạng rồi chọn MP3, M4A/AAC, Opus hoặc WAV.
-
-</details>
-
-<details><summary><strong>Làm sao để tải video cần tài khoản YouTube?</strong></summary>
-
-<br/>Hãy đăng nhập một lần trong tab Explore. Sau đó Creelbox có thể tải các video mà tài khoản của bạn xem được: video riêng tư của bạn, video giới hạn độ tuổi nếu tài khoản đã xác minh tuổi, cùng danh sách Xem sau và Video đã thích của bạn. Creelbox chỉ dùng đăng nhập này khi một lượt tải thất bại theo cách mà tài khoản có thể khắc phục; mọi thứ khác vẫn tải như trước. Đây là lựa chọn **Đăng nhập Explore** trong cài đặt cookie, được xếp đầu tiên và gắn nhãn Khuyên dùng, và Creelbox tự chọn nó cho bạn lần đầu bạn mở Explore. Wiki của yt-dlp lưu ý rằng [tự động hóa khi đã đăng nhập có thể gắn cờ tài khoản Google](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), nên tài khoản phụ là lựa chọn an toàn hơn.
+<br/>Vì một số video chỉ tồn tại cho tài khoản có thể xem chúng và vì việc tìm video dễ dàng hơn là sao chép địa chỉ của nó. Đăng nhập trong Khám phá có nghĩa là Creelbox có thể lấy các video riêng tư, danh sách Xem sau và Video đã thích của bạn mà bạn không cần xuất tệp cookie.
 
 </details>
 
-<details><summary><strong>Tôi có cần cài đặt thêm gì không?</strong></summary>
+<details><summary><strong>Tôi có cần tự cài đặt yt-dlp hoặc FFmpeg không?</strong></summary>
 
-<br/>Không. yt-dlp, ffmpeg và ffprobe được tải xuống tự động khi khởi động lần đầu và được lưu vào bộ nhớ đệm trên máy của bạn. Sau đó, không cần thiết lập thêm gì.
-
-</details>
-
-<details><summary><strong>Tôi có thể tải xuống danh sách phát hoặc toàn bộ kênh không?</strong></summary>
-
-<br/>Có — cả hai. Dán URL playlist hoặc kênh (ví dụ `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); chọn số mục cần quét, rồi đưa cả danh sách vào hàng đợi hoặc chọn từng video. Bộ lọc theo khoảng ngày sẽ có sớm.
+<br/>Không. Creelbox sẽ tự lấy cả hai trong lần chạy đầu tiên và tự cập nhật yt-dlp. FFmpeg được cài đặt một lần và giữ nguyên qua các bản cập nhật.
 
 </details>
 
-## <a id="when-something-goes-wrong"></a>When something goes wrong
+<details><summary><strong>Sử dụng tài khoản thứ hai có phải là ý hay không?</strong></summary>
 
-1. **Inspect the row log:** On the *Downloads* screen, select the failed item and open the **Logs** tab in the right-hand inspector to see the exact engine message.
-2. **Save a diagnostics file:** Go to *Settings → Behaviour → Save diagnostics* to bundle versions and recent logs with your user folder path stripped.
-3. **Open an issue:** Attach that bundle on [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) so we can reproduce and fix it quickly.
+<br/>Đối với YouTube, có. Việc tải xuống quá nhiều từ một tài khoản có thể gây chú ý. Creelbox đề xuất một tài khoản phụ trong lần sử dụng đầu tiên vì lý do đó, và quyền lựa chọn là của bạn.
+
+</details>
+
+<details><summary><strong>Ứng dụng có bị hỏng khi trang web thay đổi không?</strong></summary>
+
+<br/>Đôi khi, trong thời gian ngắn. yt-dlp là công cụ thích ứng, và Creelbox tự động cập nhật nó, vì vậy hầu hết các lỗi sẽ tự khắc phục mà không cần cập nhật ứng dụng.
+
+</details>
+
+<details><summary><strong>Ứng dụng hỗ trợ bao nhiêu ngôn ngữ?</strong></summary>
+
+<br/>Giao diện được dịch sang 50 ngôn ngữ và mặc định tuân theo hệ thống của bạn.
+
+</details>
+
+<details><summary><strong>Việc này có hợp pháp không?</strong></summary>
+
+<br/>Tải xuống nội dung mà bạn có quyền sở hữu là hợp pháp. Tải xuống nội dung bạn không có quyền là không hợp pháp, và không có công cụ nào thay đổi điều đó. Xem các điều khoản bên dưới.
+
+</details>
+
+## <a id="when-something-goes-wrong"></a>Khi có sự cố xảy ra
+
+1. **Kiểm tra nhật ký hàng:** Trên màn hình *Tải xuống*, chọn mục bị lỗi và mở tab **Nhật ký** trong trình kiểm tra bên phải để xem thông báo chính xác của bộ máy.
+2. **Lưu tệp chẩn đoán:** Đi tới *Cài đặt → Hành vi → Lưu chẩn đoán* để đóng gói các phiên bản và nhật ký gần đây với đường dẫn thư mục người dùng của bạn đã được xóa.
+3. **Mở một vấn đề:** Đính kèm gói đó trên [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) để chúng tôi có thể tái tạo và khắc phục nhanh chóng.
 
 <details>
-<summary><strong>Launch from terminal for verbose startup logs (<code>--enable-logging --v=1</code>)</strong></summary>
+<summary><strong>Khởi chạy từ terminal để xem nhật ký khởi động chi tiết (<code>--enable-logging --v=1</code>)</strong></summary>
 
 <br/>
 
@@ -283,11 +283,11 @@ chmod +x Creelbox-linux-x64.AppImage
 ./Creelbox-linux-x64.AppImage --enable-logging --v=1
 ```
 
-Attach the generated file or terminal output to your issue report.
+Đính kèm tệp đã tạo hoặc đầu ra terminal vào báo cáo sự cố của bạn.
 
 </details>
 
-## <a id="under-the-hood"></a>Được xây dựng với
+## <a id="under-the-hood"></a>Dưới nắp máy
 
 <details>
 <summary><strong>Stack</strong></summary>
@@ -296,24 +296,24 @@ Attach the generated file or terminal output to your issue report.
 - **React 19** + **TypeScript** — UI
 - **Tailwind CSS v4** — tạo kiểu
 - **Zustand** — quản lý trạng thái
-- **yt-dlp** + **ffmpeg** — công cụ tải xuống và ghép luồng (cả hai đều được lấy lúc chạy: yt-dlp luôn được cập nhật, ffmpeg/ffprobe được cài một lần và giữ nguyên qua các lần cập nhật)
+- **yt-dlp** + **ffmpeg** — bộ máy tải xuống và ghép luồng (được lấy lúc chạy: yt-dlp luôn được cập nhật, ffmpeg/ffprobe được cài một lần và giữ nguyên qua các bản cập nhật)
 - **Vite** + **electron-vite** — công cụ build
 - **Vitest** + **Playwright** — kiểm thử đơn vị và end-to-end
 
 </details>
 
 <details>
-<summary><strong>Build từ mã nguồn</strong></summary>
+<summary><strong>Điều kiện tiên quyết &amp; thiết lập nền tảng — Tất cả nền tảng, Windows, macOS &amp; Linux</strong></summary>
 
-### Điều kiện tiên quyết — mọi nền tảng
+### Tất cả nền tảng
 
 | Công cụ | Phiên bản | Cài đặt |
-| -------- | --------- | ------- |
-| Git     | bất kỳ  | [git-scm.com](https://git-scm.com) |
+| --- | --- | --- |
+| Git | bất kỳ | [git-scm.com](https://git-scm.com) |
 | Node.js | 24.21.0 | `mise install` hoặc `.node-version` |
-| Bun     | 1.4.2  | `mise install` hoặc `package.json` `packageManager` |
+| Bun | 1.4.2 | `mise install` hoặc `package.json` `packageManager` |
 
-Khuyến nghị: cài `mise`, rồi chạy `mise install` trong checkout. Nếu không dùng mise, hãy kích hoạt thủ công Node.js từ `.node-version` và Bun từ `package.json` trước `bun run bootstrap`.
+Khuyến nghị: cài `mise`, sau đó chạy `mise install` trong checkout. Nếu không có mise, hãy kích hoạt thủ công Node.js từ `.node-version` và Bun từ `package.json` trước khi chạy `bun run bootstrap`.
 
 ### Windows
 
@@ -321,7 +321,7 @@ Khuyến nghị: cài `mise`, rồi chạy `mise install` trong checkout. Nếu 
 powershell -c "irm bun.sh/install.ps1 | iex"
 ```
 
-Visual Studio Build Tools và Python có thể cần cho các rebuild gốc.
+Visual Studio Build Tools (Phát triển máy tính để bàn với C++) và Python có thể cần thiết cho các bản rebuild gốc.
 
 ### macOS
 
@@ -330,15 +330,10 @@ brew install mise
 xcode-select --install
 ```
 
-Sau khi clone, chạy `mise trust && mise install` trong checkout. Nếu shell của bạn đã dùng `fnm`, `nvm`, hoặc Bun từ Homebrew, hãy kích hoạt mise trong `~/.zshrc` để Creelbox dùng Node.js 24.21.0 và Bun 1.4.2:
+Sau khi clone, chạy `mise trust && mise install` từ checkout. Nếu shell của bạn đã sử dụng `fnm`, `nvm` hoặc Bun từ Homebrew, hãy kích hoạt mise trong `~/.zshrc` để Creelbox nhận được Node.js 24.21.0 và Bun 1.4.2:
 
 ```bash
-printf '
-# mise
-if command -v mise >/dev/null 2>&1; then
-  eval "$(mise activate zsh)"
-fi
-' >> ~/.zshrc
+printf '\n# mise\nif command -v mise >/dev/null 2>&1; then\n  eval "$(mise activate zsh)"\nfi\n' >> ~/.zshrc
 exec zsh
 ```
 
@@ -347,46 +342,46 @@ exec zsh
 ```bash
 curl -fsSL https://bun.sh/install | bash
 
-# Phụ thuộc build và runtime Electron
+# Phụ thuộc build + runtime Electron
 sudo apt install -y build-essential python3 tar libgtk-3-0 libnss3 libasound2t64
 
-# E2E tests only (Electron needs a display)
+# Chỉ kiểm thử E2E (Electron cần màn hình)
 sudo apt install -y xvfb
 ```
 
-### Clone & chạy
+</details>
+
+### Clone &amp; chạy
 
 ```bash
 git clone https://github.com/MFayizE/Creelbox
 cd Creelbox
 mise trust
-mise install           # khuyến nghị; bỏ qua nếu đã kích hoạt thủ công các công cụ đã ghim
+mise install
 bun run bootstrap
 bun run doctor
-bun run dev            # app Electron với Vite renderer
+bun run dev
 ```
 
-### Tạo bản phân phối
+### Build &amp; đóng gói
 
 ```bash
 bun run build        # kiểm tra kiểu + biên dịch
 bun run dist         # đóng gói cho OS hiện tại
-bun run dist:win     # đóng gói mục tiêu Windows trên host được hỗ trợ
+bun run dist:win     # đóng gói mục tiêu Windows khi chạy trên host được hỗ trợ
 ```
 
-> `bun run bootstrap` cài dependencies, rebuild dependencies của app Electron, xác minh Electron, chuẩn bị ffmpeg/ffprobe nhúng cho phát triển và cài Playwright Chromium. Các bản phát hành quản lý yt-dlp, ffmpeg và ffprobe lúc runtime trong thư mục dữ liệu ứng dụng; không cái nào được đóng gói trong trình cài đặt.
+> `bun run bootstrap` cài đặt các phụ thuộc, rebuild các module gốc của Electron, xác minh Electron, chuẩn bị ffmpeg/ffprobe nhúng cho phát triển và cài đặt Playwright Chromium. Các bản phát hành lấy yt-dlp, ffmpeg và ffprobe sạch sẽ lúc runtime trong thư mục dữ liệu ứng dụng của bạn — không có gì được đóng gói bên trong trình cài đặt.
 
-</details>
+## <a id="contributing"></a>Đóng góp
 
-## <a id="contributing"></a>Contributing
+Báo cáo lỗi, bản dịch (50 ngôn ngữ), cải thiện UI và các pull request đều được hoan nghênh. Đọc [`CONTRIBUTING.md`](../../CONTRIBUTING.md) để biết các cam kết thông thường, các đoạn nhật ký thay đổi, quy tắc PR chỉ bằng tiếng Anh và các kiểm tra bắt buộc, và [`AGENTS.md`](../../AGENTS.md) để biết kiến trúc cơ sở mã.
 
-Bug reports, translations (50 languages), UI polish, and pull requests are welcome. Read [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for conventional commits, changelog fragments, English-only PR rules, and required checks, and [`AGENTS.md`](../../AGENTS.md) for codebase architecture.
+## <a id="terms-of-use"></a><a id="licence"></a>Điều khoản sử dụng &amp; Giấy phép
 
-## <a id="terms-of-use"></a><a id="licence"></a>Điều khoản sử dụng
+Creelbox là công cụ máy tính để bàn đa năng dành cho mục đích sử dụng cá nhân. Những gì bạn tải xuống bằng công cụ này và liệu bạn có quyền tải xuống hay không là trách nhiệm của bạn — bao gồm các điều khoản của trang web và luật bản quyền nơi bạn sinh sống. Không sử dụng nó để sao chép hoặc phân phối lại tác phẩm mà bạn không có quyền; các tác giả không chịu trách nhiệm về việc lạm dụng.
 
-Creelbox là công cụ chỉ dành cho mục đích sử dụng cá nhân, riêng tư. Bạn hoàn toàn chịu trách nhiệm đảm bảo các tải xuống của mình tuân thủ [Điều khoản dịch vụ](https://www.youtube.com/t/terms) của YouTube và luật bản quyền tại khu vực pháp lý của bạn. Không sử dụng Creelbox để tải xuống, sao chép hoặc phân phối nội dung mà bạn không có quyền sử dụng. Các nhà phát triển không chịu trách nhiệm về bất kỳ hành vi lạm dụng nào.
-
-Released under the [**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) — free, open source, and yours to keep. Creelbox began as a fork of a GPLv3 project by Antonio Orionus, whose copyright notices stay in `LICENSE` and `THIRD_PARTY_NOTICES.txt` as that licence requires; Creelbox is not that project, carries none of its branding, and is neither endorsed nor supported by its author. Bugs here belong in [this repository](https://github.com/MFayizE/Creelbox/issues).
+Được phát hành theo [**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) — miễn phí, mã nguồn mở và thuộc quyền sở hữu của bạn. Creelbox bắt đầu như một bản fork của dự án GPLv3 bởi Antonio Orionus, các thông báo bản quyền của dự án đó vẫn nằm trong `LICENSE` và `THIRD_PARTY_NOTICES.txt` theo yêu cầu của giấy phép đó; Creelbox không phải là dự án đó, không mang thương hiệu của dự án đó và không được xác nhận hay hỗ trợ bởi tác giả của dự án đó. Các lỗi ở đây thuộc về [kho lưu trữ này](https://github.com/MFayizE/Creelbox/issues).
 
 ---
 
@@ -398,7 +393,7 @@ Released under the [**GNU General Public License v3.0 or later (GPLv3)**](../../
   <img alt="Creelbox" src="../../brand/logo/monogram-primary.svg" width="38" height="25">
 </picture>
 
-Giấy phép GPLv3 · Được tạo ra với tâm huyết bởi <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ Back to top</a>
+GPLv3 · Được xây dựng bởi <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ Quay lại đầu trang</a>
 
 <sub>Cập nhật lần cuối: 2026-12-14.</sub>
 

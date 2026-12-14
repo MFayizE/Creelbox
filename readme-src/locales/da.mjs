@@ -5,22 +5,22 @@ const TECH_CONTENT = `<details>
 - **React 19** + **TypeScript** — brugerflade
 - **Tailwind CSS v4** — styling
 - **Zustand** — tilstandshåndtering
-- **yt-dlp** + **ffmpeg** — download- og mux-motor (begge hentes under kørsel: yt-dlp holdes opdateret, ffmpeg/ffprobe installeres én gang og bevares på tværs af opdateringer)
+- **yt-dlp** + **ffmpeg** — download- og mux-motor (hentes under kørsel: yt-dlp holdes opdateret, ffmpeg/ffprobe installeres én gang og bevares på tværs af opdateringer)
 - **Vite** + **electron-vite** — byggeværktøjer
 - **Vitest** + **Playwright** — enheds- og end-to-end-tests
 
 </details>
 
 <details>
-<summary><strong>Byg fra kildekode</strong></summary>
+<summary><strong>Forudsætninger &amp; platformsopsætning — Alle platforme, Windows, macOS &amp; Linux</strong></summary>
 
-### Forudsætninger — alle platforme
+### Alle platforme
 
 | Værktøj | Version | Installation |
-| ------- | ------- | ------- |
-| Git     | enhver  | [git-scm.com](https://git-scm.com) |
+| --- | --- | --- |
+| Git | enhver | [git-scm.com](https://git-scm.com) |
 | Node.js | 24.21.0 | \`mise install\` eller \`.node-version\` |
-| Bun     | 1.4.2  | \`mise install\` eller \`package.json\` \`packageManager\` |
+| Bun | 1.4.2 | \`mise install\` eller \`package.json\` \`packageManager\` |
 
 Anbefalet: installer \`mise\`, og kør derefter \`mise install\` i checkouten. Uden mise skal du manuelt aktivere Node.js fra \`.node-version\` og Bun fra \`package.json\` før \`bun run bootstrap\`.
 
@@ -30,7 +30,7 @@ Anbefalet: installer \`mise\`, og kør derefter \`mise install\` i checkouten. U
 powershell -c "irm bun.sh/install.ps1 | iex"
 \`\`\`
 
-Visual Studio Build Tools og Python kan være nødvendige til native genopbygninger.
+Visual Studio Build Tools (Desktop development with C++) og Python kan være nødvendige til native genopbygninger.
 
 ### macOS
 
@@ -42,7 +42,7 @@ xcode-select --install
 Når du har klonet, så kør \`mise trust && mise install\` fra checkouten. Hvis din shell allerede bruger \`fnm\`, \`nvm\` eller en Homebrew-Bun, så aktivér mise i \`~/.zshrc\`, så Creelbox får Node.js 24.21.0 og Bun 1.4.2:
 
 \`\`\`bash
-printf '\n# mise\nif command -v mise >/dev/null 2>&1; then\n  eval "$(mise activate zsh)"\nfi\n' >> ~/.zshrc
+printf '\\n# mise\\nif command -v mise >/dev/null 2>&1; then\\n  eval "$(mise activate zsh)"\\nfi\\n' >> ~/.zshrc
 exec zsh
 \`\`\`
 
@@ -58,19 +58,21 @@ sudo apt install -y build-essential python3 tar libgtk-3-0 libnss3 libasound2t64
 sudo apt install -y xvfb
 \`\`\`
 
-### Klon og kør
+</details>
+
+### Klon &amp; kør
 
 \`\`\`bash
 git clone https://github.com/MFayizE/Creelbox
 cd Creelbox
 mise trust
-mise install           # recommended; skip if you manually activated the pinned tools
+mise install
 bun run bootstrap
 bun run doctor
-bun run dev            # Electron app against the Vite renderer
+bun run dev
 \`\`\`
 
-### Byg en distribuerbar pakke
+### Byg &amp; pak
 
 \`\`\`bash
 bun run build        # typecheck + compile
@@ -78,393 +80,146 @@ bun run dist         # package for current OS
 bun run dist:win     # package Windows targets when run on a supported host
 \`\`\`
 
-> \`bun run bootstrap\` installerer afhængigheder, genopbygger Electron-appens afhængigheder, verificerer Electron, klargør indlejret ffmpeg/ffprobe til udvikling og installerer Playwright Chromium. Release-builds administrerer yt-dlp, ffmpeg og ffprobe under kørsel i din apps datamappe; ingen af dem følger med i installationsprogrammet.
-
-</details>`;
+> \`bun run bootstrap\` installerer afhængigheder, genopbygger Electrons native moduler, verificerer Electron, klargør indlejret ffmpeg/ffprobe til udvikling og installerer Playwright Chromium. Release-builds henter yt-dlp, ffmpeg og ffprobe rent under kørsel i din appdatamappe — ingen af dem følger med i installationsprogrammet.`;
 
 export const da = {
-  icon_alt: "Creelbox-maskot",
-  hero_image_alt: "Indsæt et link, eller gå bare på opdagelse. Creelboxs URL-skærm og indbyggede browser med en igangværende download.",
+  icon_alt: "Creelbox-ikon",
+  hero_image_alt: "Creelbox: URL-skærmen med et link klar til download ved siden af den indbyggede browser.",
   hero_banner_line1: "Indsæt et link,",
   hero_banner_line2: "eller gå på opdagelse.",
-  title: "Gratis downloader med åben kildekode til YouTube og over 2000 websteder, med indbygget browser. Til Windows, macOS og Linux.",
-  hero_promise: "Ingen reklamer, brugsgrænser eller mersalg.",
-  intro_workflow_h2: "Surf, log ind, download",
-  intro_workflow: "**Indsæt et link, eller surf i appen.** Brug fanen Udforsk til at downloade den video, afspilningsliste eller kanal, du ser på, eller højreklik på et link for at downloade det.",
-  intro_signin: "Log ind én gang på hvert websted for at downloade indhold, din konto har adgang til, herunder private videoer og listerne Se senere og Videoer, du kan lide. Ingen eksport af cookies nødvendig. [Mere om Udforsk](#why-explore).",
-  dl_requirements: "**Systemkrav:** Windows 10/11 · macOS 13+ (Intel eller Apple Silicon) · Linux (AppImage, Flatpak eller tar.gz).",
-  chip_browser: "Indbygget browser",
-  chip_signin: "Dit eget login",
-  chip_resolution: "Op til 8K",
-  chip_framerate: "60 fps",
-  chip_dolby: "Dolby-lyd",
-  chip_clip: "En del af en video",
-  chip_playlists: "Afspilningslister",
-  chip_subtitles: "Undertekster",
-  chip_sites: "+2000 websteder",
-  privacy_anonymous_reports: "**Ingen sporing.** Creelbox sender kun anonyme rapporter, der hjælper os med at tælle brugere og løse problemer — aldrig dine links, videoer, filer eller konti. Du styrer dem under Indstillinger.",
-  privacy_explore_sign_ins: "Udforsk har sine egne logins, adskilt fra din browser, og du logger altid ind på webstedets egen side. Et download bruger kun et login til det pågældende websted, læser det på ny og sletter sin kopi bagefter. Når du logger ud af Udforsk under Indstillinger, slettes de gemte logins.",
-  chip_browser_encoded: "Indbygget%20browser",
-  chip_signin_encoded: "Dit%20eget%20login",
-  chip_resolution_encoded: "Op%20til%208K",
-  chip_framerate_encoded: "60%20fps",
-  chip_dolby_encoded: "Dolby--lyd",
-  chip_clip_encoded: "En%20del%20af%20en%20video",
-  chip_playlists_encoded: "Afspilningslister",
-  chip_subtitles_encoded: "Undertekster",
-  chip_sites_encoded: "%2B2000%20websteder",
+  title: "**Den universelle desktop-videodownloader** til YouTube og over 2.000 andre websteder — med en rigtig indbygget browser.<br />Gratis, open source og din til at beholde på **Windows, macOS og Linux**.",
+  tagline: "Ingen reklamer. Ingen konti. Intet mersalg. Intet forlader din computer ud over selve downloadet.",
   read_in_label: "Læs på:",
+  read_in_summary: "Læs denne README på {{LANG_COUNT}} sprog",
   badge_release_alt: "Udgivelse",
   badge_build_alt: "Build",
+  badge_platforms_alt: "Platforme",
   badge_license_alt: "Licens",
   badge_i18n_alt: "Sprog",
-  discord_badge_text: "Deltag i Discord-fællesskabet",
-  discord_badge_encoded: "Deltag%20i%20Discord--f%C3%A6llesskabet",
   cta_latest: "↓ Installer Creelbox",
-  cta_website: "Websted",
-  website_url: "https://creelbox.com/",
-  star_cta: "Hvis Creelbox sparer dig tid, hjælper en ⭐ andre med at finde den.",
-  ai_notice:
-    "> 🌐 Denne oversættelse er lavet med hjælp fra AI. [Den engelske README](README.md) er den gældende kilde. Fundet en fejl? [Åbn en PR](../../pulls).",
+  cta_screens: "Udforsk skærmene",
+  cta_source: "Byg fra kildekode",
+  cta_issue: "Rapportér et problem",
   last_updated: "Sidst opdateret: {{LAST_UPDATED}}.",
   toc_heading: "Indhold",
-  why_h2: "Hvorfor Creelbox",
-  features_h2: "Funktioner",
-  dl_h2: "Installation og første start",
-  privacy_h2: "Privatliv",
-  faq_h2: "Ofte stillede spørgsmål",
-  roadmap_h2: "Køreplan",
-  tech_h2: "Bygget med",
-  why_intro: "En sammenligning side om side med de mest almindelige alternativer:",
-  why_r1: "Gratis, intet premium-niveau",
-  why_r2: "Open source",
-  why_r3: "Kun lokal behandling",
-  why_r5: "Ingen brugsgrænser",
-  why_r6: "Desktop-app på tværs af platforme",
-  why_r7: "Undertekster + SponsorBlock",
-  why_r8: "Indbygget browser (surf, log ind, download)",
-  why_r9: "Videoer, som din egen konto kan se, uden at eksportere cookies",
-  why_table_note:
-    "⚠️ = delvist eller kun på et betalt niveau. Indlogning i appen til private videoer i 4K Video Downloader er en betalt funktion; de fleste gratis yt-dlp-grænseflader accepterer kun en cookiefil eller læser din webbrowsers cookies.",
-  why_summary:
-    "Creelbox er bygget til én ting: en ren lokal fil, uanset om du indsætter en URL eller finder videoen i Udforsk. Intet mersalg, ingen dataindsamling.",
-  why_explore_h3: "Det, en almindelig yt-dlp-indpakning ikke kan: fanen Udforsk",
-  why_explore_intro:
-    "De fleste gratis YouTube-downloadere er et URL-felt oven på yt-dlp. Creelbox bruger også yt-dlp, men har desuden **Udforsk**, en browser indbygget i appen, der åbner YouTube eller et hvilket som helst andet websted. Udforsk tilføjer det, som et URL-felt ikke kan:",
-  why_explore_1:
-    "**Videoer, som din konto kan se, uden at eksportere cookies** — dine private videoer, dine lister Se senere og Synes godt om, aldersbegrænsede videoer på en aldersverificeret konto og sider på andre websteder, der kræver dit login. En almindelig indpakning kræver en cookies.txt-eksport eller læser din webbrowsers cookies. I Creelbox logger du ind én gang i Udforsk, og resten klarer den selv",
-  why_explore_4:
-    "**Ingen kopiering af links** — find en video, afspilningsliste eller kanal i Udforsk, og download den med ét klik, eller højreklik på et vilkårligt link på siden",
-  why_explore_5:
-    "**Reklameblokering, når du vil have den** — ét klik på skjoldet blokerer reklamer og sporing på Udforsks sider",
-  feat_explore_h3: "Udforsk: surf på nettet i Creelbox",
-  feat_explore_1:
-    "**Fanen Udforsk** — surf på YouTube eller et hvilket som helst andet websted i Creelbox, og download det, du finder, uden at kopiere links. **Download · *din profil*** sætter den video, afspilningsliste eller kanal, du kigger på, i kø; pilen ved siden af skifter profil, og tryllestaven åbner trin-for-trin-downloadet, hvor du kan vælge formater, undertekster og mere",
-  feat_explore_6:
-    "**Højreklik for at downloade** — højreklik på et video-, afspilningslisten- eller kanallink i Udforsk for at downloade det med din profil, vælge en anden profil under **Download med**, åbne trin-for-trin-downloadet eller kopiere linket. Du behøver ikke åbne hver video først",
-  feat_explore_7:
-    "**Kompakt layout** — ét klik på Udforsks værktøjslinje flytter Creelboxs faner derind og giver siden mere plads",
-  feat_explore_2:
-    "**Adresselinje** — skriv for at søge på YouTube, eller indtast en vilkårlig webadresse for at åbne det websted",
-  feat_explore_3:
-    "**Downloads, der kræver en konto** — log ind én gang i Udforsk, og Creelbox kan downloade videoer, som din konto kan se: dine private videoer, aldersbegrænsede videoer, hvis kontoen er aldersverificeret, og dine lister Se senere og Synes godt om. Log også ind på andre websteder der, så bruger deres downloads det login, når de har brug for det. Creelbox downloader stadig først uden at være logget ind og bruger kun dit login i Udforsk, når et download fejler på en måde, som en konto kan rette",
-  feat_explore_4:
-    "**Brug en sekundær konto** — Udforsks første skærmbillede forklarer hvorfor: at downloade med en konto indebærer en vis risiko for, at kontoen bliver begrænset. Log ud af Udforsk under Indstillinger, når du vil glemme dine logins",
-  feat_explore_5:
-    "**Reklameblokering** — slået fra som standard. Ét klik på skjoldet på Udforsks værktøjslinje blokerer reklamer og sporing på dens sider uden at påvirke downloads. YouTube kan modarbejde reklameblokkere for konti, der er logget ind",
-  feat_quality_h3: "Kvalitet og formater",
-  feat_quality_1: "Op til **8K (4320p)**, 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p",
-  feat_quality_2: "**Høj billedfrekvens og HDR** bevares uændret — 60 fps, HDR10",
-  feat_quality_3:
-    "**Lyd** — eksportér kun lyd som MP3, M4A/AAC, Opus eller WAV. I interaktive downloads kan du vælge kildens originale surround/Dolby-spor (AC-3, E-AC-3, 5.1, DRC), når de findes, eller angive en global standard med **Foretræk surround / Dolby**",
-  feat_quality_4:
-    "**Profiler med et mål** — *Bedste billede* (AV1 · VP9) eller *Smart TV* (MP4 · H.264), gemt som Auto, MP4, MKV eller WebM uden genkodning. HDR er *Auto* (kun når din skærm kan vise det), *SDR* eller *HDR*",
-  feat_quality_5:
-    "**Alle codecs ved alle opløsninger** — trin-for-trin-downloadet viser AV1, VP9 og H.264 side om side ved hver opløsning, så du kan vælge den, dit tv eller redigeringsprogram afspiller",
-  feat_quality_6:
-    "**Vid, hvad en stream egentlig er** — størrelser, YouTube har opskaleret med AI, AI-dubbede lydsprog, streams med forbedret bitrate, 360°-videoer og beskadigede kopier eller kopier med vandmærke er markeret. Profiler springer AI-opskalerede streams over, medmindre du tillader dem",
-  feat_privacy_h3: "Privatliv og kontrol",
-  feat_privacy_1:
-    "100 % lokal behandling — downloads går direkte fra YouTube til din disk",
-  feat_privacy_2: "**Open source** — hver eneste linje kan gennemses, GPLv3-licenseret",
-  feat_privacy_3: "Filer gemmes direkte i den mappe, du vælger",
-  feat_workflow_h3: "Arbejdsgang",
-  feat_workflow_12:
-    "**Global genvejstast til download** — kopiér et link i en hvilken som helst app, og tryk på `Ctrl+Shift+D` (`Cmd+Shift+D` på macOS); Creelbox sætter det i kø med din aktive profil uden at åbne vinduet, og en meddelelse bekræfter det. Slået til som standard, kan tilpasses",
-  feat_workflow_1:
-    "**Fleksible startmåder** — vælg et guidet enkelt download, udvælgelse af afspilningsliste/kanal, indsættelse af flere URL'er på én gang, Hurtig download med gemte standarder, eller surf og download fra Udforsk",
-  feat_workflow_2:
-    "**Central downloadkø** — hvert enkelt-, afspilningslistes-, bulk- eller hurtigjob havner ét sted med fremskridt samt styring af pause, genoptagelse, annullering, nyt forsøg og prioritet",
-  feat_workflow_3:
-    "**Overvågning af udklipsholder** — kopiér et videolink, så udfyldes URL-feltet, når du vender tilbage til Creelbox, med **Fortryd**, hvis du ikke mente det. Mens Creelbox er optaget, venter linket, til du er tilbage på URL-fanen (slå det fra under Indstillinger)",
-  feat_workflow_4:
-    "**Automatisk oprydning af URL'er** — fjerner sporingsparametre (`si`, `pp`, `utm_*`, `fbclid`, `gclid`) og pakker `youtube.com/redirect`-links ud",
-  feat_workflow_5:
-    "**Systembakketilstand** — når du lukker vinduet, kører downloads videre i baggrunden",
-  feat_workflow_6:
-    "**{{LANG_COUNT}} sprog** — registrerer automatisk systemets sprog, kan skiftes når som helst",
-  feat_workflow_7:
-    "**Synkronisering af afspilningslister** — scan en afspilningsliste igen mod en lokal mappe for at springe allerede downloadede videoer over; opretter en `.m3u`-afspilningslistefil, der opdateres, efterhånden som hver video downloades",
-  feat_workflow_8:
-    "**Kontrol af hastighed og tempo** — begræns downloadbåndbredden, angiv hvor mange dele af en video der downloades samtidig, og tilføj forsinkelser mellem anmodninger med forudindstillinger (*Fra · Afbalanceret · Forsigtig · Tilpasset*)",
-  feat_workflow_9:
-    "**Skabeloner til filnavne** — navngiv downloads, som du vil, med `{title}`, `{uploader}`, `{id}`, `{date}`, `{year}`, `{resolution}`, `{site}`, `{categories}`, `{artist}`, `{album}`, `{track}` og `{playlist_index}`, globalt eller pr. downloadprofil",
-  feat_workflow_10:
-    "**Downloads ad gangen og automatisk nyt forsøg** — vælg, hvor mange downloads i køen der kører samtidig, og lad Creelbox prøve igen med et download, der ramte et netværks- eller serverproblem, med længere ventetid før hvert forsøg",
-  feat_workflow_11:
-    "**Profiler pr. element i afspilningslister** — giv hver video i en afspilningsliste sin egen downloadprofil i stedet for én indstilling til hele listen, så du i én omgang kan arkivere nogle i fuld kvalitet og gemme resten som kun lyd",
-  feat_workflow_13:
-    "**Hurtig download virker i baggrunden** — linket dukker straks op i Downloads og klargøres dér, en note med **Vis** bekræfter det, og URL-feltet ryddes til næste link. Start så mange, du vil, mens tidligere klargøres",
-  feat_workflow_14:
-    "**Downloads fortæller, hvad der har brug for dig** — hvis Creelbox ikke kan læse et link, fortæller rækken hvorfor og tilbyder løsningen: Prøv igen, slå cookies til, eller log ind i Udforsk. Med cookies slået fra prøver **Log ind i Udforsk** igen for dig, når du er logget ind. En afspilningsliste, der er længere end din indlæsningsgrænse, venter på sin række på, at du vælger hele listen, de første eller en gennemgang. Fanen Downloads tæller de rækker, der venter på dig",
-  feat_workflow_15:
-    "**Download kun en del af en video** — vælg en start og slut eller et kapitel på formatskærmen, så gemmer Creelbox kun det interval, navngivet med intervallet efter video-id'et. Klip lander på det nærmeste keyframe; slå præcist klip til for i stedet at genkode",
-  feat_workflow_16:
-    "**Fjern færdige downloads** — valgfrit: et færdigt download forlader listen 5 sekunder senere. Filerne bliver på disken, og mislykkede downloads bliver på listen",
-  feat_workflow_17:
-    "**Størrelse og Mangler i Downloads** — en kolonne **Størrelse**, der kan sorteres, viser, hvor meget plads hvert download fylder, og **Mangler** markerer filer, der er flyttet eller slettet uden for Creelbox",
-  feat_workflow_18:
-    "**Aurora eller Minimal, mørk eller lys** — glaspaneler over en bevægelig himmel eller rolige solide flader; skift fra sidefoden. Computere uden grafikacceleration får automatisk Minimal",
-  feat_workflow_19:
-    "**Menulinjen på Mac** — på macOS kan du åbne Indstillinger (`Cmd+,`), angive grænsen for downloadhastighed, skifte stil og tema og åbne logfiler eller gemme en diagnosticeringsfil fra menulinjen",
-  feat_workflow_20:
-    "**Skift en profil fra et hvilket som helst download** — justér et download, og opdater derefter den profil, det startede fra (med en forhåndsvisning af, hvad der ændres), eller gem indstillingerne som en ny profil. Når du skifter profil, bliver du spurgt, om du vil beholde dine ændringer",
-  feat_post_h3: "Undertekster og efterbehandling",
-  feat_post_1:
-    "**Undertekster** i SRT, VTT eller ASS — manuelle eller automatisk genererede, på alle tilgængelige sprog",
-  feat_post_2:
-    "Gem ved siden af videoen, indlejr i `.mkv`, eller organisér i en undermappe `Subtitles/`",
-  feat_post_3:
-    "**SponsorBlock** — spring sponsorer, intros, outros og selvpromovering over, eller markér dem som kapitler",
-  feat_post_4:
-    "**Indlejret metadata** — titel, uploaddato, kanal, beskrivelse, miniature og kapitelmarkeringer skrives ind i filen",
-  feat_post_5:
-    "**Partier med kun undertekster** — indsæt en liste med URL'er, eller åbn en afspilningsliste, vælg Undertekster, og få kun undertekstfilerne til hver video",
-  feat_sites_h3: "YouTube + 2000 websteder",
-  feat_sites_1:
-    "**YouTube i sin helhed** — Videoer, Shorts, kanaler, afspilningslister, YouTube Music og podcasts håndteres som førsteklasses kilder",
-  feat_sites_2:
-    "**Over 2000 andre websteder** via yt-dlp — Twitch, TikTok, Dailymotion, VK, SoundCloud, Bandcamp, archive.org, Streamable og mange flere",
-  feat_sites_3:
-    "**Kun lyd og undertekster** virker på alle understøttede websteder, ikke kun YouTube",
-  feat_sites_4:
-    "Hvis et websted ændrer sig, udgiver yt-dlp rettelser hver uge, og Creelbox opdaterer automatisk binærfilen ved start",
-  shot1_cap:
-    "<b>Startsiden i Hurtig download</b><br/>Indsæt en URL, og hent den med det samme med din aktive profil",
-  shot2_cap:
-    "<b>Genbrugelige downloadprofiler</b><br/>Gem format, kvalitet og output som forudindstillinger — genbrug dem pr. download",
-  shot3_cap:
-    "<b>Flersprogede lydspor</b><br/>Vælg præcis det lydsprog, en video leveres med",
-  shot4_cap:
-    "<b>Surround- / Dolby-lyd</b><br/>5.1- og Dolby-spor registreres og bevares",
-  shot5_cap:
-    "<b>Bulk-URL-tilstand</b><br/>Indsæt en liste, fjern dubletter automatisk, og sæt alle i kø på én gang",
-  shot6_cap:
-    "<b>Parallel downloadkø</b><br/>Flere downloads på én gang med live fremskridt",
-  hotkey_fig_alt:
-    "Creelboxs globale genvejstast til download — Ctrl+Shift+D på Windows og Linux, Cmd+Shift+D på macOS, sender det kopierede link direkte ind i downloadkøen",
-  hotkey_fig_cap:
-    "<b>Global genvejstast til download</b><br/>Kopiér et link et vilkårligt sted, tryk én gang — det havner i køen og begynder at downloade",
-  shot7_cap:
-    "<b>Profiler pr. element i afspilningslister</b><br/>Giv hver video sin egen profil — arkivér nogle i 4K, gem resten som kun lyd",
-  shot8_cap:
-    "<b>Udforsk</b><br/>Surf på YouTube eller et hvilket som helst andet websted i Creelbox, og download den side, du er på, med din aktive profil",
-  shot9_cap:
-    "<b>Udforsks første skærmbillede</b><br/>Et hurtigt kig på Udforsk og hvorfor en sekundær konto er det sikreste login",
-  shot10_cap:
-    "<b>Downloads fortæller, hvad der har brug for dig</b><br/>Links klargøres i baggrunden; et mislykket link tilbyder sin løsning, en lang afspilningsliste venter på dit valg",
-  shot11_cap:
-    "<b>Download kun en del af en video</b><br/>Vælg en start og slut eller et kapitel — Creelbox gemmer kun det interval",
-  shot12_cap:
-    "<b>Profileditor</b><br/>Justér en profil: filtype, opløsning, undertekster, mål, skabelon til filnavne og mere",
-  shot13_cap:
-    "<b>Mørk eller lys, glas eller solid</b><br/>Fire udseender at vælge imellem: glaspaneler over en bevægelig himmel eller rolige solide flader, hver i mørk og lys",
-  shot14_cap:
-    "<b>8K HDR ved 60 fps</b><br/>Alle opløsninger, codecs og HDR-streams, en video tilbyder, side om side",
+  nav_start: "3 måder at hente på",
+  nav_screens: "De 4 skærme",
+  nav_can: "Hvad den kan hente",
+  nav_sites: "2.000+ websteder",
+  nav_install: "Installer",
+  nav_privacy: "Privatliv",
+  nav_faq: "Ofte stillede spørgsmål",
+  nav_tech: "Byg",
+  start_h2: "Tre måder at starte et download på",
+  start_paste_h3: "Indsæt et link",
+  start_paste: "Kopiér en adresse hvor som helst, så har Creelbox den klar, når du skifter tilbage. Ét klik sender den direkte i køen med din aktive profil; ét klik mere åbner den trinvise formatvælger.",
+  start_browse_h3: "Surf frem til det",
+  start_browse: "**Udforsk** er en rigtig browser med flere faner indbygget direkte i appen. Find en video, som du plejer, klik på **Download**, højreklik på et link, eller hent flere streams via sidedetektoren.",
+  start_hotkey_h3: "Brug genvejstasten",
+  start_hotkey: "Tryk på den globale genvej (`Ctrl+Shift+D` / `Cmd+Shift+D`) fra en hvilken som helst app for at sætte det link, der ligger i din udklipsholder, i kø uden at skifte vindue, så downloads starter, mens du læser videre.",
+  screens_h2: "De fire skærme",
+  screen_url_h3: "URL",
+  screen_url_subtitle: "Enkelte links & partier",
+  screen_url: "Indsæt ét link, så læser Creelbox, hvad der faktisk er der — en enkelt video, afspilningsliste, kanal eller livestream — og tilbyder de valg, der passer. Indsæt flere links på én gang, så ryddes dubletter automatisk.",
+  screen_explore_h3: "Udforsk",
+  screen_explore_subtitle: "Indbygget live-browser",
+  screen_explore: "En rigtig browser med levende faner: forlad en fane og vend tilbage til, at den stadig er rullet ned og afspiller. Log ind én gang her for at hente private videoer eller medlemsvideoer uden at eksportere en cookiefil, plus en streamdetektor til den aktuelle side.",
+  screen_downloads_h3: "Downloads",
+  screen_downloads_subtitle: "Kø & inspektør",
+  screen_downloads: "Alt, der er i gang og færdigt, som en tabel, der kan sorteres og søges i, eller rummelige kort. Filtrér efter status, type eller websted; udfør massehandlinger på afkrydsede rækker; se gemte filer, stier og rå logfiler i sidepanelet.",
+  screen_profiles_h3: "Profiler",
+  screen_profiles_subtitle: "Gemte downloadopskrifter",
+  screen_profiles: "En profil er et gemt svar på <em>»hvordan skal dette downloades?«</em> — opløsning, codec, undertekster, SponsorBlock, mappe og filnavn. Fastgør op til 5 til hurtiglinjen på URL-skærmen, eller tildel pr. element i en afspilningsliste.",
+  more_screenshots_summary: "Flere skærmbilleder — Bulk-URL'er, Profilredigering, Login i Udforsk, 8K HDR, Trimning & Temaer",
+  shot_bulk_cap: "Bulk-URL'er i rækker",
+  shot_editor_cap: "Profilredigering & filnavnsmærker",
+  shot_explore_cap: "Sikkerhedsvejledning til login i Udforsk",
+  shot_8k_cap: "8K HDR & valg af codec",
+  shot_audio_cap: "Flersprogede lydspor",
+  shot_part_cap: "Intervalskyder & kapitelklip",
+  shot_per_item_cap: "Profil-tilsidesættelser pr. element i afspilningslister",
+  shot_themes_cap: "Mørkt & lyst tema",
+  can_h2: "Hvad den kan hente",
+  can_quality_h3: "Billede og lyd",
+  can_quality_summary: "• Op til **8K (4320p) / 4K HDR10** ved 60 fps eller kompakt 480p–720p<br/>• **Bedste billede (AV1 · VP9)** eller **Smart TV (MP4 · H.264)**<br/>• Springer YouTubes **AI-opskalerede** streams over som standard<br/>• Kompatibel stereo, **Surround / Dolby**-lyd & flersprogede spor<br/>• **Kun lyd** (beholdt som den er eller MP3, M4A, Opus, WAV, FLAC) & kun undertekster",
+  can_quality_1: "Op til **8K (4320p)**, gennem 4K UHD, 1440p, 1080p, 720p og derunder",
+  can_quality_2: "**60 fps og HDR10** bevares, som de er, uden at blive fladet ud",
+  can_quality_3: "**AV1, VP9 og H.264** — vælg codec, eller lad en profil foretrække én",
+  can_quality_4: "**Surround- og Dolby**-lydspor, hvor et websted tilbyder dem",
+  can_quality_5: "**Flere lydsprog** på én video, valgt pr. download",
+  can_quality_6: "**Kun lyd**, beholdt som den er eller konverteret til MP3, M4A, Opus, WAV eller FLAC",
+  can_pick_h3: "Vælg, hvad du vil have med",
+  can_pick_summary: "• Enkelte videoer, Mixes, afspilningslister, kanaler & livestreams<br/>• Vælg intervaller (f.eks. `1–10`), kapitler, billednøjagtige klip eller bestemte spor<br/>• **Tildel forskellige profiler pr. element i en afspilningsliste**<br/>• **SponsorBlock** — markér som kapitler eller klip 7 segmentkategorier ud<br/>• Indlejr kapitler, metadata, coverbillede & `.m3u`-afspilningslister",
+  can_pick_1: "**En del af en video** — træk et interval, eller vælg kapitler, med et præcist klip, når billedet skal sidde på rammen",
+  can_pick_2: "**Afspilningslister og kanaler** — det hele, de første N eller dem, du krydser af",
+  can_pick_3: "**Undertekster** på ethvert sprog, webstedet har, indlejret eller ved siden af filen, med automatiske undertekster, når der ikke er andet",
+  can_pick_4: "**SponsorBlock**-segmenter markeret som kapitler eller klippet ud",
+  can_pick_5: "**Miniaturer, kapitler og metadata** skrevet ind i filen",
+  can_where_h3: "Hvor det ender",
+  can_where_summary: "• Globalt mål eller mappe-tilsidesættelser pr. profil<br/>• Automatiske undermapper til profiler & afspilningslister med `.m3u`-lister<br/>• **14 filnavnsmærker** (`{title}`, `{uploader}`, `{id}`, `{date}`, `{resolution}`, `{playlist_index}`…)<br/>• Brug `/` i skabeloner for automatisk at sortere i indlejrede mapper<br/>• Skånsomt anmodningstempo & hastighedsgrænser for at undgå hastighedsbegrænsning",
+  can_where_1: "En mappe pr. profil, eller én til det hele",
+  can_where_2: "Filnavne ud fra en skabelon — titel, uploader, dato, opløsning, indeks",
+  can_where_3: "Afspilningslister gemt som mapper med en `.m3u` ved siden af",
+  can_where_4: "Flere downloads samtidig, med en hastighedsgrænse hvis du ønsker det",
+  sites_h2: "Websteder",
+  sites_line: "Creelbox downloader fra **YouTube** og **over 2.000 andre video-, lyd- og udsendelseswebsteder** — herunder Vimeo, Twitch, SoundCloud, Bandcamp, Reddit, Dailymotion og PeerTube. Drevet af `yt-dlp`- og `FFmpeg`-motorer, der håndteres under kørsel og opdateres automatisk i appen uden opsætning via kommandolinjen.",
+  dl_h2: "Installer",
+  dl_requirements: "**Systemkrav:** Windows 10/11 (x64) · macOS 13+ (Apple Silicon & Intel) · Linux (AppImage, Flatpak eller tar.gz) — hverken Python, FFmpeg eller CLI-værktøjer er påkrævet.",
+  dl_oneline_note: "Installationsscriptet vælger det rigtige build til din maskine og føjer det til din PATH.",
   dl_platform_col: "Platform",
-  dl_format_col: "Direkte download",
-  dl_oneline_note:
-    "Builds findes kun til x86_64. Ingen `curl`? Skift `curl -fsSL` ud med `wget -qO-`.",
-  dl_win_scoop:
-    "Foretrækker du Scoop? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`",
-  dl_win_format: "Installationsprogram (NSIS) eller bærbar `.exe`",
-  dl_mac_format: "`.dmg` (Intel + Apple Silicon)",
-  dl_linux_format: "`.AppImage` eller `.flatpak` (i sandkasse)",
-  dl_grab: "Alle udgivelsesfiler →",
-  dl_pkg_h3: "Installer via pakkehåndtering",
-  dl_channel_col: "Kanal",
-  dl_command_col: "Kommando",
-  dl_win_h3: "Windows: installationsprogram vs. bærbar",
-  dl_win_col_installer: "NSIS-installationsprogram",
-  dl_win_col_portable: "Bærbar `.exe`",
-  dl_win_r1: "Kræver installation",
-  dl_win_r1_installer: "Ja",
-  dl_win_r1_portable: "Nej — kør hvor som helst",
-  dl_win_r2: "Automatiske opdateringer",
-  dl_win_r2_installer: "✅ i appen",
-  dl_win_r2_portable: "❌ manuelt download",
-  dl_win_r3: "Starthastighed",
-  dl_win_r3_installer: "✅ hurtigere",
-  dl_win_r3_portable: "⚠️ langsommere koldstart",
-  dl_win_r4: "Føjes til Start-menuen",
-  dl_win_r5: "Nem afinstallering",
-  dl_win_r5_portable: "❌ slet filen",
-  dl_win_rec:
-    "**Anbefaling:** brug NSIS-installationsprogrammet for automatiske opdateringer og hurtigere start. Brug den bærbare `.exe` til en løsning uden installation og uden registreringsdatabase.",
-  dl_win_smartscreen_h4: "Advarsel fra Windows SmartScreen",
-  dl_win_smartscreen_intro:
-    "Ved første start kan du se **»Windows har beskyttet din pc«** eller **»Ukendt udgiver«.** Det gælder både `Creelbox-win-x64-Setup.exe` og `Creelbox-win-x64-Portable.exe`. Creelbox er gratis og open source, og Windows-buildene er ikke kodesignerede med et betalt certifikat, hvilket er grunden til, at SmartScreen markerer dem. Det betyder **ikke** automatisk, at Creelbox er usikker. Sådan fortsætter du:",
-  dl_win_smartscreen_step1: "Klik på **Flere oplysninger**.",
-  dl_win_smartscreen_step2: "Klik på **Kør alligevel**.",
-  dl_win_smartscreen_official:
-    "Download kun Creelbox fra den officielle GitHub Releases-side. Hvis du har fået filen fra et andet websted, eller nogen har sendt den til dig, så slet den, og download en ny kopi fra den officielle kilde. Kildekoden er offentlig, så du kan gennemse den eller bygge Creelbox selv, hvis du foretrækker det.",
-  dl_macos_h3: "Første start på macOS",
-  dl_macos_warning:
-    "Creelbox er endnu ikke kodesigneret, så macOS Gatekeeper kan vise advarslen om en beskadiget app ved første start. Det er forventet — det er ikke tegn på en egentlig filskade.",
-  dl_macos_m1_h4: "Terminalmetode:",
-  dl_macos_step1: "Træk `Creelbox.app` fra den monterede DMG ind i `/Applications`.",
-  dl_macos_step2:
-    "Åbn Terminal, og kør `sudo xattr -dr com.apple.quarantine /Applications/Creelbox.app`.",
-  dl_macos_step3: "Kør `open /Applications/Creelbox.app`.",
-  dl_macos_step4:
-    "Hvis appens sti er en anden, så erstat `/Applications/Creelbox.app` med den sti, du installerede til.",
-  dl_macos_step5:
-    "Indtast din Mac-adgangskode, hvis `sudo` beder om den.",
-  dl_macos_after:
-    "Når karantænen er fjernet, åbner Creelbox normalt.",
-  dl_macos_m2_h4: "Terminalmetode:",
-  dl_macos_note:
-    "macOS-builds produceres via CI på Apple Silicon- og Intel-runners. Hvis du løber ind i problemer, så [opret et issue](../../issues) — feedback fra macOS-brugere former aktivt macOS-testforløbet.",
-  dl_linux_h3: "Første start på Linux",
-  dl_linux_intro:
-    "AppImages kører direkte — ingen installation. Du skal blot markere filen som eksekverbar.",
-  dl_linux_m1_text:
-    "**Filhåndtering:** højreklik på `.AppImage` → **Egenskaber** → **Tilladelser** → slå **Tillad at udføre fil som program** til, og dobbeltklik derefter.",
-  dl_linux_m2_h4: "Terminal:",
-  dl_linux_fuse_text: "Hvis starten stadig fejler, så kør den uden at montere — ingen FUSE-pakke nødvendig:",
-  dl_linux_targz_h4: "Almindelig tarball (ingen FUSE, ingen installation):",
-  dl_linux_targz_text: "`.tar.gz`-buildet er den samme app uden AppImage-indpakningen — udpak det hvor som helst, og kør det. Intet installationsprogram og ingen FUSE-pakke nødvendig.",
-  dl_linux_arch_note: "**Linux-downloads på udgivelsessiden findes kun til x86_64.** På ARM64-maskiner (Raspberry Pi, Asahi Linux) installeres Flatpak stadig, men fejler derefter ved start med `bwrap: execvp ldconfig: Exec format error`.",
-  dl_warning_h3: "Hvorfor du kan se en advarsel",
-  dl_warning_p1:
-    "Creelbox er open source og GPLv3-licenseret. Windows- og macOS-buildene er **ikke kodesignerede** — Apple Developer ID og Windows EV-kodesigneringscertifikater koster hver især hundredvis af dollars om året, som et indieprojekt betaler af egen lomme. Uden disse signaturer advarer Windows SmartScreen og macOS Gatekeeper dig ved første start. Advarslerne betyder, at *dit OS ikke genkender udgiveren* — de betyder ikke, at Creelbox er malware.",
-  dl_warning_p2:
-    "Tre måder at verificere Creelbox på selv, i stigende grad af grundighed:\n\n- **Læs kildekoden.** Hver eneste linje ligger på [GitHub](https://github.com/MFayizE/Creelbox), og du kan [bygge den fra kildekode](#tech).\n- **Kontrollér SHA256.** Sammenlign din fil med de offentliggjorte [`SHA256SUMS`](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) — se [Verificér dit download](#verify) nedenfor.\n- **Kør en scanning hos tredjepart.** Upload filen til [VirusTotal](https://www.virustotal.com).",
-
-  dl_win_first_h3: "Første start på Windows",
-  shot_smartscreen_more_alt:
-    "SmartScreen-dialogen »Windows har beskyttet din pc« med linket »Flere oplysninger« fremhævet",
-  shot_smartscreen_run_alt:
-    "SmartScreen-dialogen efter udvidelse af Flere oplysninger, med knappen »Kør alligevel«",
-  dl_win_defender_h4: "Hvis Windows Defender markerer eller fjerner filen",
-  dl_win_defender_p:
-    "Heuristikker i Defender markerer nogle gange usignerede NSIS-installationsprogrammer og bærbare Electron-programmer som mistænkelige. Hvis Defender sætter `Creelbox-win-x64-Setup.exe` eller `Creelbox-win-x64-Portable.exe` i karantæne, så gendan den fra **Windows-sikkerhed → Beskyttelse mod virus og trusler → Beskyttelseshistorik**, og tilføj derefter Creelboxs programfil som tilladt element under **Administrer indstillinger → Tilføj eller fjern udeladelser**. Ligesom med SmartScreen er udløseren den manglende udgiversignatur, ikke fundet malware.",
-
-  dl_macos_first_h3: "Første start på macOS",
-  dl_macos_intro:
-    "Creelboxs macOS-builds er ad hoc-signerede, men ikke notariseret af Apple, så Gatekeeper blokerer den første start med *»Creelbox.app« blev ikke åbnet — Apple kunne ikke bekræfte, at »Creelbox.app« er fri for skadelig software*. Det betyder, at macOS ikke kan kontrollere appen hos Apple, ikke at der er noget galt med filerne. Hvis du installerer med Homebrew, undgår du helt denne dialog. Hvis du brugte DMG'en, fjerner én Terminal-kommando den:",
-  dl_macos_sequoia_h4: "Terminal-løsning til nuværende macOS",
-  dl_macos_sequoia_intro:
-    "Brug Terminal, når du har kopieret Creelbox til Programmer:",
-  dl_macos_sequoia_step1:
-    "Træk `Creelbox.app` fra den monterede DMG ind i `/Applications`.",
-  dl_macos_sequoia_step2:
-    "Åbn Terminal, og kør disse to kommandoer:",
-  dl_macos_sequoia_step3:
-    "Kør `open /Applications/Creelbox.app` for at starte Creelbox.",
-  dl_macos_sequoia_step4:
-    "Hvis appens sti er en anden, så erstat `/Applications/Creelbox.app` med den sti, du installerede til.",
-  dl_macos_sonoma_h4: "Terminal-løsning til ældre macOS",
-  dl_macos_sonoma_step1:
-    "Træk `Creelbox.app` fra den monterede DMG ind i `/Applications`.",
-  dl_macos_sonoma_step2:
-    "Åbn Terminal, og fjern karantænen fra `/Applications/Creelbox.app`.",
-  dl_macos_sonoma_step3:
-    "Start Creelbox fra Terminal eller Finder, når karantænen er fjernet.",
-  dl_macos_damaged_h4:
-    "Løsning på Gatekeeper-karantæne",
-  dl_macos_damaged_p:
-    "Den første kommando fjerner den karantæneattribut, som macOS tilføjede, da filen blev downloadet; den anden starter appen. Du behøver normalt ikke `sudo`, fordi kopien i `/Applications` tilhører dig — tilføj den kun, hvis du får en fejl om tilladelser.",
-  dl_macos_arch_note:
-    "**Apple Silicon vs. Intel:** på en Mac med M-serien (M1 / M2 / M3 / M4) skal du downloade `arm64`-DMG'en. På Intel-Mac'er skal du downloade `x64`-DMG'en. Hvis du kører den forkerte build, virker det stadig via Rosetta, men mærkbart langsommere.",
-
-  dl_linux_first_h3: "Første start på Linux",
-  dl_linux_appimagelauncher:
-    "**Valgfri skrivebordsintegration:** installer [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher) én gang, så bliver enhver AppImage, du dobbeltklikker på, automatisk registreret i din startmenu — ingen manuel `.desktop`-fil nødvendig.",
-
-  dl_verify_h3: "Verificér dit download (SHA256)",
-  dl_verify_intro:
-    "Hver udgivelse offentliggør en `SHA256SUMS`-fil ved siden af binærfilerne. For at kontrollere, at dit download ikke blev beskadiget eller manipuleret undervejs, skal du beregne hashen af din fil lokalt og sammenligne den med linjen i `SHA256SUMS`. Åbn siden med den seneste udgivelse → **Assets** → download `SHA256SUMS`.",
-  dl_verify_win_label: "Windows (PowerShell eller Kommandoprompt):",
-  dl_verify_mac_label: "macOS (Terminal):",
-  dl_verify_linux_label: "Linux (Terminal):",
-  dl_verify_vt_text:
-    "Vil du have en malwarescanning hos tredjepart? Upload filen til [VirusTotal](https://www.virustotal.com). Et par generiske heuristiske markeringer fra mindre motorer er normalt for usignerede Electron-apps; udbredte registreringer fra store motorer ville være en reel bekymring.",
-
-  dl_pm_intro:
-    "Foretrækker du en anden kanal? Disse virker også, og de følger med hver udgivelse.",
-
-  privacy_p1:
-    "Downloads hentes direkte via [yt-dlp](https://github.com/yt-dlp/yt-dlp) fra YouTube til den mappe, du vælger — intet sendes via en tredjepartsserver. Visningshistorik, downloadhistorik, URL'er og filindhold bliver på din enhed.",
-  faq_q1: "Er det virkelig gratis?",
-  faq_a1: "Ja — GPLv3-licenseret, intet premium-niveau, ingen låste funktioner.",
-  faq_q11: "Hvordan adskiller Creelbox sig fra andre yt-dlp-grænseflader?",
-  faq_a11:
-    "De fleste gratis yt-dlp-grænseflader er indpakninger, der kun tager et link. Creelbox tilføjer **Udforsk**, en browser indbygget i appen, der åbner YouTube eller et hvilket som helst andet websted: du surfer og downloader uden at kopiere links, og du logger ind der én gang for at downloade videoer, som din konto kan se, f.eks. dine private videoer og dine lister Se senere og Synes godt om, uden cookie-eksport. Se [Hvorfor Creelbox](#why).",
-  faq_q2: "Hvilke videokvaliteter kan jeg downloade?",
-  faq_a2:
-    "Alt, hvad YouTube leverer: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p samt kun lyd. 60 fps- og HDR-streams bevares uændret, og trin-for-trin-downloadet lader dig vælge AV1, VP9 eller H.264 ved hver opløsning.",
-  faq_q3: "Kan jeg udtrække kun lyden som MP3?",
-  faq_a3:
-    "Ja. Vælg *kun lyd* i formatmenuen, og vælg MP3, M4A/AAC, Opus eller WAV.",
-  faq_q4: "Hvordan downloader jeg videoer, der kræver en YouTube-konto?",
-  faq_a4:
-    "Log ind én gang under fanen Udforsk. Creelbox kan derefter downloade videoer, som din konto kan se: dine private videoer, aldersbegrænsede videoer, hvis kontoen er aldersverificeret, og dine lister Se senere og Synes godt om. Den bruger kun loginet, når et download fejler på en måde, som en konto kan rette; alt andet downloades som før. Det er valget **Login i Udforsk**, som står først og er markeret Anbefalet i cookieindstillingerne, og Creelbox vælger det for dig, første gang du åbner Udforsk. yt-dlp's wiki bemærker, at [automatisering med login kan få en Google-konto markeret](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), så en sekundær konto er det sikreste valg.",
-  faq_q5: "Vil det blive ved med at virke, når YouTube ændrer noget?",
-  faq_a5:
-    "yt-dlp opdateres automatisk ved start, og Creelbox udgiver hurtigt rettelser, når YouTube ændrer noget. Når et download kræver et login, bruger Creelbox dit login i Udforsk, hvis du har logget ind der, og cookies fra en fil eller din browser findes i cookieindstillingerne.",
-  faq_q6: "Hvilke sprog findes Creelbox på?",
-  faq_a6:
-    "{{LANG_COUNT}} sprog, klar til brug: {{LANG_NAME_LIST}}. Creelbox registrerer automatisk dit operativsystems sprog ved første start, og du kan til enhver tid skifte i sprogvælgeren på værktøjslinjen. JSON-filerne med sprogene under kørsel ligger i src/shared/i18n/locales/, og PO-kataloger til oversættere ligger i i18n/locales/ — åbn en PR på GitHub for at bidrage.",
-  faq_q7: "Skal jeg installere andet?",
-  faq_a7:
-    "Nej. yt-dlp, ffmpeg og ffprobe downloades automatisk ved første start og gemmes på din maskine. Derefter er ingen yderligere opsætning nødvendig.",
-  faq_q8: "Kan jeg downloade afspilningslister eller hele kanaler?",
-  faq_a8:
-    "Ja — begge dele. Indsæt en URL til en afspilningsliste eller en kanal (f.eks. `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); vælg, hvor mange elementer der skal scannes, og sæt derefter hele listen i kø, eller vælg bestemte videoer. Filtre efter datointerval kommer snart.",
-  faq_q9: "macOS siger, at »appen er beskadiget« — hvad gør jeg?",
-  faq_a9:
-    "Det er macOS Gatekeeper, der blokerer en usigneret app, ikke en egentlig skade. Se [Første start på macOS](#macos-first-launch) for Terminal-kommandoerne, der fjerner karantænen og starter Creelbox.",
-  faq_q10: "Er det lovligt at downloade YouTube-videoer?",
-  faq_a10:
-    "Det afhænger af dit land og af, hvad du downloader. Download kun indhold, du ejer, indhold, der er licenseret til download, eller indhold, som loven i dit land lader dig kopiere. Du er ansvarlig for at overholde YouTubes [servicevilkår](https://www.youtube.com/t/terms) og din lokale ophavsretslovgivning. Se [Brugsvilkår](#terms).",
-  plan_intro: "Stadig planlagt — nogenlunde i prioriteret rækkefølge:",
-  plan_col1: "Funktion",
-  plan_col2: "Beskrivelse",
-  plan_r1_name: "**Filtre til afspilningslister og kanaler**",
-  plan_r1_desc: "Filtre efter datointerval, når en afspilningsliste eller kanal opregnes",
-  plan_r2_name: "**Præferencer for YouTube-lydspor**",
-  plan_r2_desc:
-    "Angiv en præference for talt sprog i hele appen, med tilsidesættelser pr. profil, når YouTube tilbyder flere lydspor",
-  plan_r3_name: "**Stærkere gendannelse ved nyt forsøg**",
-  plan_r3_desc:
-    "En ny sti til nyt forsøg for downloads, der afbrydes af upålidelige eller problematiske internetforbindelser",
-  plan_r4_name: "**Fuld downloadstyring i skuffen**",
-  plan_r4_desc:
-    "Gør køskuffen til en mere komplet styring, herunder ændring af målmapper for elementer i køen",
-  plan_r5_name: "**Planlagte downloads**",
-  plan_r5_desc: "Start en kø på et bestemt tidspunkt (kørsler om natten)",
-  plan_r9_name: "**AUR-pakke**",
-  plan_r9_desc: "Installer på Arch Linux og Omarchy med `yay -S creelbox-bin`",
-  plan_cta:
-    "Har du en funktion i tankerne? [Opret en anmodning](../../issues) — input fra fællesskabet er med til at afgøre prioriteten.",
+  dl_format_col: "Download",
+  dl_notes_col: "Noter",
+  dl_win_package_note: "Standard NSIS-installationsprogram (`Setup.exe`) eller bærbar version uden installation (`.exe`).",
+  dl_mac_package_note: "Træk til `Applications` (Apple Silicon & Intel), eller installer via Homebrew cask.",
+  dl_linux_package_note: "AppImage (`chmod +x`), Flatpak-pakke eller bærbart `.tar.gz`-arkiv.",
+  dl_cli_summary: "Homebrew- & énlinjes shell-installationskommandoer",
+  dl_grab: "Hent den seneste udgivelse",
+  dl_win_first_h3: "Windows: første start",
+  dl_win_smartscreen_intro: "Creelbox er endnu ikke kodesigneret, så Windows SmartScreen advarer dig første gang. Vælg **Flere oplysninger**, og derefter **Kør alligevel**. De kontrolsummer, der udgives med hver version, lader dig verificere filen, før du kører den.",
+  dl_macos_first_h3: "macOS: første start",
+  dl_macos_first: "Homebrew cask klarer dette for dig. Hvis du har downloadet `.dmg`-filen direkte, vil macOS sige, at appen ikke kan kontrolleres; åbn den fra Finder med **Control-klik → Åbn**, eller fjern karantæneflaget:",
+  dl_linux_first_h3: "Linux: første start",
+  dl_linux_first: "AppImage kræver eksekveringsrettigheden (`chmod +x`). Flatpak- og tar.gz-builds kører direkte. På Wayland bruger Creelbox portalen til fildialoger.",
+  shot_smartscreen_more_alt: "Windows SmartScreen med Flere oplysninger fremhævet",
+  shot_smartscreen_run_alt: "Windows SmartScreen med Kør alligevel fremhævet",
+  privacy_h2: "Privatliv",
+  privacy_tip_title: "Lokal først af design.",
+  privacy_tip_body: "Creelbox har ingen brugerkonti, ingen reklamer og ingen sporing. Dine downloads, profiler og browser-sessioner i Udforsk bliver strengt på din egen maskine.",
+  privacy_1: "**Intet forlader maskinen uden at spørge.** Den eneste trafik, Creelbox laver som standard, går til de websteder, du peger den på, og til GitHub for sine egne opdateringer samt værktøjerne `yt-dlp` / `FFmpeg` under kørsel.",
+  privacy_2: "**Valgfrit anonymt livstegn (slået fra som standard):** Hvis det er aktiveret under *Indstillinger → Adfærd*, sendes et dagligt ping med kun appversion, installationskanal, OS, sprog, land og opsætningstilstand for motoren — **aldrig id'er, URL'er, videotitler eller filnavne**.",
+  privacy_3: "**Logins forbliver adskilt.** Sessioner i Udforsk ligger i en isoleret browserprofil på disken; Creelbox læser, kopierer eller uploader dem aldrig.",
+  privacy_4: "**Dit bibliotek er almindelige filer.** Køtilstand og profiler ligger i din brugerdatamappe; slet dem, så glemmer Creelbox det. *Gem diagnosticeringsfil* fjerner dit OS-brugernavn/sti, før logfilerne pakkes.",
+  privacy_warn_title: "Kontobemærkning ved brug af Cookies / login i Udforsk:",
+  privacy_warn_body: "Websteder som YouTube kan markere — og nogle gange begrænse — konti, hvis cookies bruges af downloadværktøjer. Hvis du logger ind i Udforsk for at hente private eller aldersbegrænsede videoer, bør du bruge en sekundær konto, når det er muligt.",
+  faq_h2: "Ofte stillede spørgsmål",
+  faq_q1: "Skal jeg selv installere yt-dlp eller FFmpeg?",
+  faq_a1: "Nej. Creelbox henter begge ved første kørsel og holder selv yt-dlp opdateret. FFmpeg installeres én gang og bevares på tværs af opdateringer.",
+  faq_q2: "Hvorfor er der en browser inde i en downloader?",
+  faq_a2: "Fordi nogle videoer kun findes for en konto, der kan se dem, og fordi det er nemmere at finde en video end at kopiere dens adresse. Når du logger ind i Udforsk, kan Creelbox hente dine egne private videoer samt listerne Se senere og Videoer, du synes godt om, uden at du skal eksportere en cookiefil.",
+  faq_q3: "Er en sekundær konto en god idé?",
+  faq_a3: "Til YouTube, ja. Kraftig download fra én konto kan tiltrække opmærksomhed. Creelbox foreslår af samme grund en sekundær konto ved første brug, og valget er dit.",
+  faq_q4: "Går det i stykker, når et websted ændrer sig?",
+  faq_a4: "Sommetider, kortvarigt. yt-dlp er det, der tilpasser sig, og Creelbox holder den automatisk opdateret, så de fleste nedbrud retter sig selv uden en appopdatering.",
+  faq_q5: "Hvorfor vil »Bedste billede« (AV1 / VP9) nogle gange ikke afspille i QuickTime eller på ældre tv?",
+  faq_a5: "AV1 og VP9 leverer den skarpeste kvalitet ved den mindste filstørrelse og afspilles problemfrit i VLC, mpv og moderne browsere. For garanteret kompatibilitet på ældre tv, i QuickTime eller i videoredigeringsprogrammer kan du vælge en hvilken som helst **Smart TV (MP4 · H.264)**-profil.",
+  faq_q6: "Kan jeg nøjes med lyden eller undgå hastighedsgrænser på store afspilningslister?",
+  faq_a6: "Ja — udtræk lyden, som den er, eller konvertér til MP3, M4A, Opus, WAV eller FLAC med indlejret coverbillede og tags. Ved store afspilningslister bør du holde **Skånsomme downloads** på *Afbalanceret* eller *Forsigtig* under *Indstillinger → Netværk* og holde *Downloads ad gangen* lavt (1–2).",
+  faq_q7: "Hvor mange sprog taler appen?",
+  faq_a7: "Brugerfladen er oversat til {{LANG_COUNT}} sprog og følger som standard dit system.",
+  faq_q8: "Er dette lovligt?",
+  faq_a8: "At downloade noget, du har ret til at have, er. At downloade noget, du ikke har ret til, er ikke, og intet værktøj ændrer på det. Se vilkårene nedenfor.",
+  trouble_h2: "Når noget går galt",
+  trouble_intro: "1. **Se rækkens log:** På skærmen *Downloads* vælger du det mislykkede element og åbner fanen **Logfiler** i inspektøren til højre for at se den præcise meddelelse fra download-motoren.\n2. **Gem en diagnosticeringsfil:** Gå til *Indstillinger → Adfærd → Gem diagnosticeringsfil* for at samle versioner og seneste logfiler med stien til din brugermappe fjernet.\n3. **Åbn et issue:** Vedhæft den pakke på [GitHub Issues](https://github.com/MFayizE/Creelbox/issues), så vi hurtigt kan genskabe og rette fejlen.",
+  trouble_terminal_summary: "Start fra terminalen for udførlige opstartslogfiler (<code>--enable-logging --v=1</code>)",
+  trouble_logs_note: "Vedhæft den genererede fil eller terminaloutputtet til din fejlrapport.",
+  tech_h2: "Under motorhjelmen",
   tech_content: TECH_CONTENT,
-  support_h2: "Støt Creelbox",
-  support_line:
-    "Creelbox er gratis og GPLv3-licenseret — ingen reklamer, ingen sporing, intet betalt niveau. Hvis den sparer dig tid, kan du støtte udviklingen med Bitcoin, Tron eller Ethereum: adresserne står i [DONATE.md](DONATE.md), som er den eneste officielle kilde til dem. Creelbox vil aldrig sende dig en adresse via e-mail eller direkte besked. At give repoet en stjerne, rapportere fejl og forbedre oversættelser hjælper lige så meget.",
-  tos_h2: "Brugsvilkår",
-  tos_note:
-    "Creelbox er et værktøj udelukkende til personlig, privat brug. Du er alene ansvarlig for at sikre, at dine downloads overholder YouTubes [servicevilkår](https://www.youtube.com/t/terms) og ophavsretslovgivningen i dit retssystem. Brug ikke Creelbox til at downloade, gengive eller distribuere indhold, du ikke har ret til at bruge. Udviklerne er ikke ansvarlige for misbrug.",
-  footer_credit:
-    'GPLv3 · Lavet med omhu af <a href="https://github.com/MFayizE">@MFayizE</a>',
+  contrib_h2: "Bidrag",
+  contrib_line: "Fejlrapporter, oversættelser ({{LANG_COUNT}} sprog), UI-finpudsning og pull requests er velkomne. Læs [`CONTRIBUTING.md`](CONTRIBUTING.md) for konventionelle commits, changelog-fragmenter, regler om kun-engelske PR'er og påkrævede kontroller, samt [`AGENTS.md`](AGENTS.md) for kodebasens arkitektur.",
+  tos_h2: "Brugsvilkår &amp; Licens",
+  tos_note: "Creelbox er et generelt desktopværktøj til personlig brug. Hvad du downloader med det, og om du har ret til det, er dit ansvar at vurdere — herunder websteders vilkår og ophavsretslovgivningen, hvor du bor. Brug det ikke til at kopiere eller videredistribuere værker, du ikke har ret til; forfatterne påtager sig intet ansvar for misbrug.",
+  license_h2: "Licens",
+  license_note: "Udgivet under [**GNU General Public License v3.0 or later (GPLv3)**](LICENSE) — gratis, open source og din til at beholde. Creelbox begyndte som en fork af et GPLv3-projekt af Antonio Orionus, hvis ophavsretsmeddelelser forbliver i `LICENSE` og `THIRD_PARTY_NOTICES.txt`, som denne licens kræver; Creelbox er ikke det projekt, bærer intet af dets branding og er hverken godkendt eller understøttet af dets ophavsmand. Fejl her hører til i [dette repository](https://github.com/MFayizE/Creelbox/issues).",
+  back_to_top: "↑ Tilbage til toppen",
+  footer_credit: "GPLv3 · Bygget af <a href=\"https://github.com/MFayizE\">@MFayizE</a>",
 };

@@ -1,10 +1,14 @@
 {
 	"about": {
 		"button": "Info",
+		"forkNotice": "Gebouwd op een GPLv3-project van Antonio Orionus. Staat hier los van en wordt niet door de auteur ervan onderschreven.",
 		"githubLink": "GitHub",
-		"licenseLine": "GPLv3 · door Antonio Orionus",
+		"headlineSubtitle": "Downloader met ingebouwde browser",
+		"licenseLine": "GPLv3 · door Mohamed Fayis Elayodath",
+		"meta": "Versie {{version}} • Gratis & open source • Windows, macOS & Linux",
 		"openTitle": "Over Creelbox",
-		"tagline": "Snelle, gebruiksvriendelijke downloader voor YouTube en 2000+ andere sites.",
+		"reportIssue": "Een probleem melden",
+		"tagline": "Plak een link of surf erheen. YouTube en 2000+ andere sites.",
 		"thirdPartyNotices": "Kennisgevingen van derden bekijken",
 		"websiteLink": "Website"
 	},
@@ -20,8 +24,6 @@
 		"feedbackNudge": "Bevalt Creelbox je? Ik hoor graag van je! 💬",
 		"logs": "Logboeken",
 		"saveDiagnostics": "Diagnosebestand opslaan",
-		"saveDiagnosticsDescription": "Zet je logboeken en app-gegevens in één bestand in Downloads, klaar om aan een GitHub-issue toe te voegen. Je gebruikersmapnaam wordt verwijderd; videolinks en titels blijven staan.",
-		"styleHint": "Nieuw: kies hier Aurora of Minimal",
 		"theme": "Thema",
 		"zoomIn": "Inzoomen",
 		"zoomOut": "Uitzoomen"
@@ -57,16 +59,6 @@
 			"reload": "Opnieuw laden"
 		}
 	},
-	"donate": {
-		"copied": "Gekopieerd!",
-		"copyAddress": "Adres kopiëren",
-		"description": "Creelbox is gratis en open source, zonder advertenties of betaald abonnement. Donaties zijn vrijwillig en geven geen invloed op de roadmap.",
-		"footerLabel": "Doneren",
-		"footerTooltip": "Steun Creelbox",
-		"qrAlt": "QR-code van het {{coin}}-donatieadres",
-		"title": "Steun Creelbox",
-		"warning": "Cryptobetalingen zijn onomkeerbaar. Verstuur alleen via het getoonde netwerk en vergelijk het hele adres."
-	},
 	"errors": {
 		"noSubtitlesIn": "Deze video heeft geen ondertitels in {{languages}}.",
 		"ytdlp": {
@@ -78,6 +70,7 @@
 			"geoBlocked": "Deze video is niet beschikbaar in jouw regio.",
 			"ipBlock": "De site blokkeert verzoeken van deze verbinding. Probeer het later opnieuw.",
 			"loginRequired": "Voor deze video is een aangemeld account nodig.",
+			"mediaUrlRefused": "De site weigerde de medialink na het lezen van de pagina. Meestal betekent dit dat de link is verlopen of de extractor verouderd is. Probeer het opnieuw voor een nieuwe link; blijft het mislukken, werk dan yt-dlp bij in Instellingen.",
 			"missingDependency": "Creelbox kon FFmpeg of FFprobe niet vinden. Voer de installatie opnieuw uit of stel een FFmpeg-locatie in en probeer de download daarna opnieuw.",
 			"network": "Netwerkfout. Controleer je verbinding en probeer het opnieuw.",
 			"noSubtitles": "Deze video heeft geen ondertitels in de gevraagde talen.",
@@ -100,6 +93,21 @@
 			"proxyTitle": "Verkennen kan geen verbinding maken via je proxy",
 			"retry": "Opnieuw proberen"
 		},
+		"home": {
+			"body": "Surf zonder advertenties in Creelbox. Klik met rechts op een video, afspeellijst of Short om die met je actieve profiel binnen te halen.",
+			"dial": {
+				"archive": "Films, concerten en lezingen",
+				"bandcamp": "Volledige albums en FLAC",
+				"dailymotion": "HD-uitzendingen en streams",
+				"reddit": "Video met samengevoegde audio",
+				"soundcloud": "Sets, mixen en lossless",
+				"twitch": "Eerdere uitzendingen en clips",
+				"vimeo": "4K ProRes en cinema",
+				"youtube": "Video’s, Shorts en mixen"
+			},
+			"titleAccent": "2.000+ ondersteunde sites",
+			"titleLead": "Verkennen"
+		},
 		"linkCallout": {
 			"body": "Klik met de rechtermuisknop op een video-, afspeellijst- of kanaallink op de pagina om te downloaden met je actieve profiel, een ander profiel te kiezen of de stapsgewijze flow te openen.",
 			"title": "Klik met rechts op een link om te downloaden"
@@ -113,6 +121,7 @@
 				"uploads": "De uploads op de achtergrond downloaden",
 				"watchLater": "Later bekijken op de achtergrond downloaden"
 			},
+			"chooseFromList": "Kies wat je wilt downloaden…",
 			"copyLink": "Link kopiëren",
 			"downloadFirst": "De eerste {{count}} downloaden",
 			"downloadThisVideo": "Deze video downloaden · {{profileName}}",
@@ -144,7 +153,6 @@
 			"useExplore": "Aanmelding in Verkennen gebruiken"
 		},
 		"settings": {
-			"description": "Surf op YouTube of een andere site in Creelbox en meld je aan voor video’s waarvoor een account nodig is.",
 			"idleUnload": "Geheugen vrijgeven bij afwezigheid",
 			"idleUnloadDescription": "Na 5 minuten op een ander tabblad wordt de YouTube-startpagina of zoekpagina gesloten. Bij terugkeer wordt hij opnieuw geladen, wat een paar seconden duurt.",
 			"searchEngine": "Zoekmachine",
@@ -155,14 +163,37 @@
 			"signOutConfirm": "Afmelden",
 			"signOutConfirmBody": "Hiermee worden je aanmeldingen en browsegegevens in Verkennen gewist, voor alle sites. Downloads waarvoor een account nodig is, mislukken tot je je opnieuw aanmeldt.",
 			"signOutConfirmTitle": "Afmelden bij Verkennen?",
-			"signOutDescription": "Wist je aanmeldingen en browsegegevens in Verkennen, voor alle sites.",
-			"title": "Verkennen"
+			"signOutDescription": "Wist je aanmeldingen en browsegegevens in Verkennen, voor alle sites."
+		},
+		"sniffer": {
+			"activeProfile": "Actief profiel",
+			"detected_one": "{{count}} gevonden",
+			"detected_other": "{{count}} gevonden",
+			"empty": "Niets afspeelbaars gevonden op deze pagina.",
+			"failed": "Deze pagina kon niet worden gelezen.",
+			"found_one": "{{count}} afspeelbare stream op deze pagina",
+			"found_other": "{{count}} afspeelbare streams op deze pagina",
+			"open": "Streams op deze pagina",
+			"pickSome": "Kies hierboven een stream",
+			"pullOne": "{{title}} downloaden",
+			"pullSelected_one": "{{count}} geselecteerde downloaden",
+			"pullSelected_other": "{{count}} geselecteerde downloaden",
+			"reading": "Pagina lezen…",
+			"title": "Gevonden op pagina"
 		},
 		"tabLabel": "Verkennen",
+		"tabs": {
+			"aria": "Geopende pagina’s",
+			"close": "Deze pagina sluiten",
+			"open": "Nieuwe pagina",
+			"untitled": "Nieuwe pagina"
+		},
 		"toolbar": {
 			"adBlock": {
 				"accountNote": "YouTube kan bij aangemelde accounts bezwaren hebben tegen advertentieblokkers.",
 				"aria": "Advertentieblokkering",
+				"blocked_one": "{{count}} verzoek geblokkeerd op deze pagina",
+				"blocked_other": "{{count}} verzoeken geblokkeerd op deze pagina",
 				"off": "Advertentieblokkering: uit — klik om in te schakelen",
 				"on": "Advertentieblokkering: aan — klik om uit te schakelen",
 				"starting": "Advertentieblokkering: starten — klik om uit te schakelen",
@@ -171,20 +202,33 @@
 			"addressAria": "Adres",
 			"addressPlaceholder": "Zoek op {{engine}} of open een site (Vimeo, Instagram…)",
 			"aria": "Browserbediening van Verkennen",
+			"autoDownload": {
+				"aria": "Gekopieerde links automatisch downloaden",
+				"hint": "Gekopieerde links automatisch downloaden met {{profileName}}"
+			},
 			"back": "Terug",
 			"compactLayout": "Compacte weergave",
 			"download": "Downloaden",
 			"downloadWithProfile": "Downloaden · {{profileName}}",
+			"focus": "Bioscoopfocus",
+			"focusExit": "Bioscoopfocus verlaten",
 			"forward": "Vooruit",
 			"fullLayout": "Volledige weergave tonen",
 			"grabUnavailable": "Open een video, afspeellijst of kanaal om te downloaden",
-			"home": "YouTube-startpagina",
+			"home": "Startpagina van Verkennen",
 			"interactiveHint": "Interactief downloaden: kies formaat, ondertitels en meer…",
+			"mute": "Geluid van deze pagina dempen",
 			"refusedHint": "Verkennen kan dat adres niet openen.",
 			"reload": "Opnieuw laden",
+			"scheme": {
+				"insecure": "Niet versleuteld",
+				"none": "Geen pagina geladen",
+				"secure": "Versleutelde verbinding"
+			},
 			"searchTooLong": "Die zoekopdracht is te lang.",
 			"thisVideo": "Deze video",
 			"thisVideoHint": "Alleen deze video downloaden met {{profileName}}",
+			"unmute": "Geluid van deze pagina inschakelen",
 			"zoom": {
 				"hint": "Paginazoom: {{percent}}%",
 				"in": "Inzoomen",
@@ -255,6 +299,7 @@
 		"exploreSignOutFailed": "Afmelden bij Verkennen is niet gelukt. Probeer het opnieuw.",
 		"filenameFolderTooDeep": "Deze map zit te diep voor je systeem. De download kan nog steeds mislukken — kies een kortere map.",
 		"filenameTemplateCannotFit": "De naam van deze video past niet in elk onderdeel van je sjabloon, dus de standaardnaam is gebruikt.",
+		"folderPickerFailed": "De mapkiezer kon niet worden geopend.",
 		"folderSelectFailed": "De mapkiezer kon niet worden geopend.",
 		"hotkey": {
 			"alreadyQueued": "Staat al in de wachtrij — geen kopie toegevoegd",
@@ -353,6 +398,7 @@
 		}
 	},
 	"queue": {
+		"addUrl": "URL toevoegen",
 		"artifact": {
 			"companion": "Bijbehorend",
 			"description": "Beschrijving",
@@ -366,7 +412,7 @@
 		"attentionBadge_other": "{{count}} downloads vragen je aandacht",
 		"autoRemoveCompleted": {
 			"hint": "Verwijder elke download een paar seconden na voltooiing uit de lijst. Bestanden blijven in je map staan.",
-			"label": "Voltooide automatisch wissen"
+			"label": "Automatisch wissen"
 		},
 		"cancelAllTitle": "Alle actieve en wachtende downloads annuleren",
 		"choice": {
@@ -398,19 +444,69 @@
 		},
 		"clearTitle": "Voltooide downloads wissen",
 		"empty": "Downloads in de wachtrij verschijnen hier",
+		"emptyDescription": "Downloads die je start vanuit het URL-veld, vanuit Verkennen of met de algemene sneltoets komen hier terecht.",
 		"filterAll": "Alles",
 		"filtersLabel": "Statusfilters van de wachtrij",
+		"find": {
+			"allSites": "Alle sites",
+			"clear": "Wissen",
+			"media": {
+				"all": "Alle typen",
+				"audio": "Alleen audio",
+				"subtitles": "Ondertitels",
+				"video": "Video"
+			},
+			"mediaLabel": "Filteren op wat wordt opgeslagen",
+			"noMatches": "Geen downloads komen overeen met je filters",
+			"noMatchesDescription": "Wis de zoekopdracht of schakel terug naar Alles.",
+			"placeholder": "Zoek op titel, URL, formaat…",
+			"reset": "Filters herstellen",
+			"siteLabel": "Filteren op site"
+		},
 		"globalActionsLabel": "Alle items",
-		"header": "Downloads",
+		"inspector": {
+			"added": "Toegevoegd",
+			"copied": "Gekopieerd",
+			"copyLink": "Link kopiëren",
+			"copyLogs": "Diagnoselogboek kopiëren",
+			"details": "Details",
+			"emptyDescription": "Kies een rij om te zien waar de download vandaan komt, wat er wordt opgeslagen en welke bestanden zijn gemaakt.",
+			"emptyTitle": "Niets geselecteerd",
+			"errorTitle": "Overdracht kon niet worden voltooid",
+			"files": "Bestanden ({{count}})",
+			"finished": "Voltooid",
+			"format": "Formaat",
+			"inspectLogs": "Logboeken bekijken",
+			"label": "Downloaddetails",
+			"logs": "Logboeken",
+			"missing": "Ontbreekt",
+			"noFiles": "Nog geen bestanden.",
+			"noLogs": "Nog niets. Een logboek geldt alleen voor de huidige sessie en wordt niet bewaard na opnieuw starten.",
+			"notSet": "Niet ingesteld",
+			"off": "Uit",
+			"openFolder": "Openen",
+			"progress": "Voortgang",
+			"remove": "Verwijderen",
+			"retryNow": "Nu opnieuw proberen",
+			"savingTo": "Opslaan in",
+			"source": "Bron",
+			"sponsorBlock": "SponsorBlock",
+			"state": "Status",
+			"subtitles": "Ondertitels",
+			"unknown": "Onbekend"
+		},
+		"inspectorToggle": "Detailpaneel tonen of verbergen",
 		"item": {
 			"audioKept": "Geluid niet verwijderd",
 			"audioKeptSubtitlesFailed": "Geluid niet verwijderd · sommige ondertitels mislukt",
 			"cancel": "Annuleren",
 			"defaultError": "Download mislukt",
 			"openDestinationFolder": "Doelmap openen",
+			"openDestinationFolderShort": "Tonen",
 			"pause": "Pauzeren",
 			"pendingOnly": "Alleen wachtende",
 			"pullNow": "Nu binnenhalen — wachtrij overslaan",
+			"pullNowShort": "Voorrang geven",
 			"qualityLimited": "Beperkt tot {{height}}p",
 			"qualityLimitedSubtitlesFailed": "Beperkt tot {{height}}p · sommige ondertitels mislukt",
 			"remove": "Verwijderen",
@@ -430,7 +526,8 @@
 			"statusRunning": "Downloaden",
 			"subtitleLanguagesMissing": "Geen ondertitels in {{languages}}",
 			"waitingForSite": "Wacht op {{site}} tot {{time}}",
-			"waitingHint": "{{site}} beperkt deze verbinding. Creelbox haalt de details van deze link op na {{time}}, zodat de limiet kan verdwijnen."
+			"waitingHint": "{{site}} beperkt deze verbinding. Creelbox haalt de details van deze link op na {{time}}, zodat de limiet kan verdwijnen.",
+			"waitingHintDownload": "{{site}} beperkt deze verbinding. Creelbox start geen download vanaf {{site}} vóór {{time}}, zodat de limiet kan verdwijnen."
 		},
 		"listOffer": {
 			"dismiss": "Sluiten",
@@ -452,15 +549,55 @@
 			},
 			"hint": "Voegt de lijst toe als eigen rij. Deze video blijft erbuiten."
 		},
+		"pauseAll": "Alles pauzeren",
 		"pauseAllTitle": "Alle actieve downloads pauzeren en voorkomen dat nieuwe starten",
 		"pausedBanner": "De wachtrij is gepauzeerd — wachtende items starten pas als je hervat",
+		"quickAdd": {
+			"cancel": "Annuleren",
+			"confirm": "Toevoegen aan wachtrij",
+			"description": "Downloadt dit met het actieve profiel. Op het URL-scherm stel je een download volledig in.",
+			"placeholder": "https://www.youtube.com/watch?v=…",
+			"profileLabel": "Downloadt met",
+			"title": "Een link toevoegen aan de wachtrij",
+			"urlLabel": "Link"
+		},
+		"resumeAll": "Alles hervatten",
 		"resumeAllTitle": "Gepauzeerde downloads hervatten en de wachtrij laten doorlopen",
 		"resumeQueueAction": "Wachtrij hervatten",
-		"selectedActionsLabel": "Geselecteerde items",
-		"selectionSummary": "{{selected}} geselecteerd · {{total}} totaal",
+		"retryFailed_one": "Mislukte opnieuw proberen ({{count}})",
+		"retryFailed_other": "Mislukte opnieuw proberen ({{count}})",
+		"select": {
+			"all": "Elke getoonde download selecteren",
+			"clear": "Wissen",
+			"count_one": "{{count}} geselecteerd",
+			"count_other": "{{count}} geselecteerd",
+			"row": "{{title}} selecteren"
+		},
+		"sort": {
+			"addedDesc": "Nieuwste eerst",
+			"label": "Wachtrij sorteren",
+			"progressDesc": "Voortgang",
+			"sizeDesc": "Grootste bestand",
+			"statusAsc": "Status",
+			"titleAsc": "Titel A–Z"
+		},
+		"statusGroup": {
+			"active": "Actief",
+			"all": "Alles",
+			"done": "Voltooid",
+			"error": "Fout",
+			"paused": "Gepauzeerd"
+		},
+		"statusStrip": {
+			"build": "Creelbox {{version}}",
+			"profile": "Profiel: {{name}}",
+			"switchProfile": "Actief profiel wijzigen: {{name}}"
+		},
+		"summaryBar": "{{active}} actief • {{paused}} gepauzeerd • {{done}} voltooid • {{error}} fouten",
 		"tabLabel": "Downloads",
 		"tabTip": "Downloads staan nu op het tabblad Downloads — open het wanneer je wilt om de voortgang te volgen.",
 		"table": {
+			"actions": "Acties",
 			"added": "Toegevoegd",
 			"artifacts": "Artefacten",
 			"columnDropped": "Kolom {{column}} neergezet.",
@@ -483,6 +620,13 @@
 			"sortBy": "Sorteren op {{label}}",
 			"status": "Status",
 			"title": "Titel"
+		},
+		"totalCount_one": "{{count}} totaal",
+		"totalCount_other": "{{count}} totaal",
+		"view": {
+			"cards": "Als kaarten tonen",
+			"label": "Hoe downloads worden getoond",
+			"table": "Als tabel tonen"
 		}
 	},
 	"releaseNotes": {
@@ -514,6 +658,10 @@
 			"downloadFailed": {
 				"body": "Controleer je internetverbinding en probeer het opnieuw.",
 				"title": "Wat Creelbox nodig heeft kon niet worden gedownload"
+			},
+			"downloadStalled": {
+				"body": "Je verbinding met de downloadserver is te traag of valt steeds weg. Probeer het opnieuw.",
+				"title": "De download liep vast"
 			},
 			"extractFailed": {
 				"body": "Probeer het opnieuw om het opnieuw te downloaden.",
@@ -569,7 +717,6 @@
 		"title": "De installatie heeft je hulp nodig"
 	},
 	"selectionOrder": {
-		"editorTitle": "Hoe dit profiel kiest",
 		"rank": {
 			"aacFileType": {
 				"label": "AAC-audio",
@@ -669,6 +816,127 @@
 		"whyLabel": "Waarom deze?",
 		"whyTitle": "Waarom het profiel dit koos"
 	},
+	"settings": {
+		"appearance": {
+			"aboutDesc": "Versie en licentie, delen en doorgeven wat er misgaat.",
+			"language": "Taal",
+			"languageDesc": "Creelbox spreekt vijftig talen.",
+			"theme": "Thema",
+			"themeCycleSub": "De knop in de zijbalk schakelt dezelfde instelling om",
+			"themeDarkSub": "Creelbox donkere inkt",
+			"themeDesc": "Volg het systeem of kies licht of donker. De knop in de zijbalk schakelt dezelfde instelling om.",
+			"themeLightSub": "Helder mint & wit",
+			"themeSystemSub": "Uiterlijk van besturingssysteem volgen",
+			"zoom": "Interfacegrootte",
+			"zoomDesc": "Schaalt elk scherm."
+		},
+		"autoSaved": "Automatisch opgeslagen",
+		"behavior": {
+			"reportsFootnote": "Zet je logboeken en app-gegevens in één bestand in Downloads, klaar om aan een GitHub-issue toe te voegen. Je gebruikersmapnaam wordt verwijderd; videolinks en titels blijven staan."
+		},
+		"files": {
+			"resetDefault": "Standaard herstellen"
+		},
+		"groups": {
+			"about": "Over Creelbox",
+			"appearance": "Uiterlijk",
+			"atOnce": "Tegelijkertijd",
+			"connection": "Verbinding",
+			"cookies": "Cookies",
+			"explore": "Verkennen",
+			"failures": "Als er iets misgaat",
+			"files": "Namen en mappen",
+			"media": "Mediavoorkeuren",
+			"pacing": "Tempo",
+			"playlists": "Afspeellijsten",
+			"shortcut": "Sneltoets",
+			"speed": "Snelheid",
+			"whileRunning": "Tijdens het uitvoeren"
+		},
+		"nav": {
+			"about": "Over",
+			"appearance": "Uiterlijk",
+			"behavior": "Gedrag",
+			"cookies": "Cookies",
+			"downloads": "Downloads",
+			"explore": "Verkennen",
+			"files": "Bestanden en mappen",
+			"heading": "Instellingen",
+			"label": "Instellingensecties",
+			"network": "Netwerk",
+			"playlists": "Afspeellijsten",
+			"profiles": "Profielen"
+		},
+		"navGroup": {
+			"browser": "Browser & Aanmelding",
+			"engine": "Downloadengine & Netwerk",
+			"general": "Algemeen",
+			"system": "Systeem"
+		},
+		"navPill": {
+			"all": "Alles",
+			"hidden": "Verborgen",
+			"off": "Uit"
+		},
+		"network": {
+			"pacingValuesSub": "Waarden zijn in seconden"
+		},
+		"savedFlash": "Opgeslagen ✓",
+		"search": {
+			"clear": "Wissen",
+			"empty": "Niets in de instellingen komt overeen met ‘{{query}}’.",
+			"placeholder": "Instellingen doorzoeken… (Ctrl+F)",
+			"resultsCount_one": "{{count}} sectie gevonden — bewerk direct hieronder.",
+			"resultsCount_other": "{{count}} secties gevonden — bewerk direct hieronder.",
+			"resultsHeading": "Zoekresultaten voor ‘{{query}}’"
+		},
+		"sections": {
+			"about": {
+				"lede": "Wat dit is en hoe je ons er iets over kunt laten weten.",
+				"title": "Over"
+			},
+			"appearance": {
+				"lede": "Hoe het venster eruitziet en welke taal het spreekt.",
+				"title": "Uiterlijk"
+			},
+			"behavior": {
+				"lede": "Wat de app doet tijdens het uitvoeren en wat hij achterlaat.",
+				"title": "Gedrag"
+			},
+			"cookies": {
+				"lede": "Hoe Creelbox aan een site bewijst dat je bent aangemeld.",
+				"title": "Cookies"
+			},
+			"downloads": {
+				"lede": "Hoeveel dingen tegelijk draaien en wat er gebeurt als er een mislukt.",
+				"title": "Downloads"
+			},
+			"explore": {
+				"lede": "De browser die in Creelbox is ingebouwd en de aanmelding die hij bewaart.",
+				"title": "Verkennen"
+			},
+			"files": {
+				"lede": "Hoe een voltooide download heet en waar hij belandt.",
+				"title": "Bestanden en mappen"
+			},
+			"network": {
+				"lede": "Hoe verzoeken dit apparaat verlaten en hoe snel ze gaan.",
+				"title": "Netwerk"
+			},
+			"playlists": {
+				"lede": "Hoeveel van een lange lijst Creelbox bekijkt voordat je kiest.",
+				"title": "Afspeellijsten"
+			},
+			"profiles": {
+				"lede": "Welke track en welk beeld Creelbox als eerste kiest.",
+				"title": "Profielen"
+			}
+		},
+		"stepper": {
+			"decrease": "Minder: {{label}}",
+			"increase": "Meer: {{label}}"
+		}
+	},
 	"share": {
 		"copied": "Gekopieerd!",
 		"copyLink": "Link kopiëren",
@@ -731,6 +999,7 @@
 		"remintingToken": "YouTube-download opnieuw voorbereiden…",
 		"retryingSponsorBlock": "SponsorBlock niet beschikbaar, opnieuw proberen ({{attempt}}/{{total}})…",
 		"retryingTransfer": "Verbinding bleef hangen, opnieuw proberen ({{attempt}}/{{total}})…",
+		"retryingWithoutSignIn": "Opnieuw proberen zonder je aanmelding in Verkennen…",
 		"signingInWithExplore": "Aanmelden met je Verkennen-account…",
 		"sleepingBetweenRequests": "{{seconds}} s wachten om limieten te voorkomen…",
 		"startingYtdlp": "De downloadengine starten…",
@@ -765,12 +1034,17 @@
 		"tooltip": "Creelbox"
 	},
 	"update": {
+		"availablePill": "v{{version}} beschikbaar",
+		"checkFailed": "Kon niet controleren op updates",
+		"checkForUpdates": "Controleren op updates",
+		"checking": "Controleren…",
 		"copied": "Opdracht naar klembord gekopieerd",
 		"copy": "Opdracht naar klembord kopiëren",
 		"dismiss": "Updatebanner sluiten",
 		"download": "Downloaden ↗",
 		"downloadDmg": "DMG downloaden ↗",
 		"downloading": "Downloaden…",
+		"downloadingPercent": "Downloaden {{percent}}%",
 		"install": "Installeren en opnieuw starten",
 		"installFailed": "Bijwerken mislukt",
 		"message": {
@@ -782,6 +1056,7 @@
 		},
 		"retry": "Opnieuw proberen",
 		"runAndRestart": "Uitvoeren en opnieuw starten",
+		"upToDate": "Bijgewerkt",
 		"upgrading": "Bijwerken…"
 	},
 	"videoCard": {
@@ -790,25 +1065,40 @@
 		"titlePlaceholder": "Laden…"
 	},
 	"videoCodec": {
-		"auto": "Automatisch",
-		"description": "Welke codec als eerste wordt gekozen bij streams van dezelfde hoogte. Automatisch behoudt de eigen volgorde van yt-dlp, die AV1 (de kleinste) bevoordeelt; H.264 speelt af op oudere tv’s en telefoons.",
+		"auto": "Automatisch (AV1 eerst)",
+		"description": "Welke codec als eerste wordt gekozen bij streams van dezelfde hoogte. Automatisch behoudt de volgorde van Creelbox: AV1 eerst, de kleinste bestanden, daarna VP9; H.264 speelt af op oudere tv’s en telefoons.",
 		"h264": "H.264 eerst",
 		"label": "Videocodec",
 		"smartTv": "Smart-tv neemt altijd H.264.",
 		"vp9": "VP9 eerst"
 	},
 	"wizard": {
+		"blueprint": {
+			"batchFootnote": "Elke video bepaalt het gekozen niveau zelfstandig",
+			"collagePill": "{{selected}} / {{total}} video’s",
+			"downloadNow": "Nu downloaden",
+			"items": "Items",
+			"itemsCount": "{{selected}} van {{total}} video’s",
+			"loadedCount": "Afspeellijst ({{count}} geladen)",
+			"mixedProfiles": "Gemengde profielen ({{count}})",
+			"none": "Geen",
+			"noneSelected": "Niets geselecteerd",
+			"off": "Uit",
+			"perItem": "Per item",
+			"perProfileFolders": "Map van elk profiel",
+			"pillWithSize": "Blauwdruk · {{size}}",
+			"probedReady": "Geanalyseerd en klaar",
+			"queueNowCount_one": "{{count}} item in wachtrij zetten",
+			"queueNowCount_other": "{{count}} items in wachtrij zetten",
+			"sbChapters": "Hoofdstukken",
+			"sbRemove": "Verwijderen",
+			"sbWithCount": "{{mode}} ({{count}})",
+			"singleFootnote": "Gebruikt je gekozen formaat en opslagopties",
+			"singleItem": "1 video",
+			"singleTag": "Enkel",
+			"trigger": "Blauwdruk"
+		},
 		"bulk": {
-			"acceptedCount": "Klaar",
-			"description": "Plak video-, afspeellijst-, kanaal-, zoek- of audio-URL’s. Creelbox verwijdert duplicaten voordat ze in de wachtrij komen.",
-			"emptyPreview": "Plak een of meer URL’s om een voorbeeld van de batch te zien.",
-			"ignoredCount": "Genegeerd",
-			"needsAtLeastOne": "Voeg minstens één ondersteunde URL toe om door te gaan.",
-			"reject": {
-				"duplicate": "Duplicaat"
-			},
-			"textareaLabel": "URL-lijst",
-			"textareaPlaceholder": "https://video.example/one\nhttps://video.example/two\nhttps://video.example/three",
 			"title": "Meerdere URL’s"
 		},
 		"confirm": {
@@ -829,15 +1119,14 @@
 			"labelSize": "Grootte",
 			"labelSubtitles": "Ondertitels",
 			"labelVideo": "Video",
-			"landIn": "Je bestand komt terecht in",
 			"landInMultiProfile_one": "Het komt terecht in de bestemming hieronder",
 			"landInMultiProfile_other": "Ze komen terecht in de {{count}} bestemmingen hieronder",
 			"nothingToDownload": "Het profiel ‘Alleen ondertitels’ is actief, maar er is geen ondertiteltaal geselecteerd — er wordt niets gedownload.",
 			"profileBreakdownCount_one": "{{count}} item",
 			"profileBreakdownCount_other": "{{count}} items",
 			"profileBreakdownHeading": "Profielen in deze batch",
-			"pullIt": "Binnenhalen! ↓",
-			"pullItTooltip": "Slaat de wachtrij over — start nu, naast andere actieve downloads",
+			"queueCountButton_one": "{{count}} item in wachtrij zetten",
+			"queueCountButton_other": "{{count}} items in wachtrij zetten",
 			"readyHeadline": "Klaar om binnen te halen!",
 			"sizeUnknown": "Onbekend",
 			"subtitleEmbedAudioOnly": "Ondertitels insluiten is gewijzigd in los bestand — audiotracks ondersteunen geen ingesloten ondertitelstreams.",
@@ -855,11 +1144,16 @@
 			"music": "Muziek",
 			"pictures": "Afbeeldingen",
 			"subfolder": {
+				"hint": "Houdt afspeellijsten en batches netjes geordend",
 				"invalid": "Mapnaam bevat ongeldige tekens",
 				"placeholder": "bijv. colleges",
 				"toggle": "Opslaan in submap"
 			},
 			"videos": "Films"
+		},
+		"footer": {
+			"skipToSave": "Naar Opslaan & wachtrij",
+			"stepProgress": "Stap {{current}} van {{total}}"
 		},
 		"formats": {
 			"audio": "Audio",
@@ -875,6 +1169,10 @@
 				"enableRetryCta": "Cookies inschakelen en opnieuw proberen",
 				"heading": "Analyse was beperkt",
 				"retryCta": "Opnieuw proberen"
+			},
+			"codecFilter": {
+				"all": "Alle",
+				"label": "Eén codec tonen"
 			},
 			"convert": {
 				"bitrate": "Bitrate",
@@ -1021,16 +1319,29 @@
 			"resolutionUnknown": "Onbekende resolutie",
 			"savesAs": {
 				"label": "Opslaan als",
-				"reset": "WebM kan {{codec}} niet bevatten, dus het bestandstype is teruggezet op Automatisch.",
-				"value": "Wordt opgeslagen als .{{ext}}"
+				"reset": "WebM kan {{codec}} niet bevatten, dus het bestandstype is teruggezet op Automatisch."
 			},
 			"sizeUnknown": "Grootte onbekend",
-			"skipToConfirm": "Naar bevestigen",
-			"skipToConfirmTooltip": "Gebruikt je opgeslagen voorkeuren voor alle resterende stappen. Ga stap voor stap verder om een instelling te wijzigen — je keuze wordt de volgende keer onthouden.",
 			"sniffing": "De beste formaten voor je opsporen…",
+			"table": {
+				"bitrate": "Bitrate",
+				"choose": "Kies een stream",
+				"codec": "Codec",
+				"details": "Details",
+				"fps": "FPS",
+				"notes": "Opmerkingen",
+				"quality": "Kwaliteit",
+				"range": "Bereik",
+				"resolution": "Resolutie",
+				"size": "Grootte"
+			},
 			"total": "Totaal",
 			"video": "Video",
 			"withAudio": "met audio"
+		},
+		"header": {
+			"backToExplore": "Verkennen",
+			"backToUrlDeck": "URL-deck"
 		},
 		"listPrompt": {
 			"backgroundHint": "Met {{profileName}}. Bevat de lijst meer dan {{count}} video’s, dan vraagt Downloads hoeveel.",
@@ -1066,6 +1377,10 @@
 			"videoLabel": "Alleen deze video",
 			"videoPickHint": "Stel alleen de video in die je hebt geopend. De lijst wordt niet geladen.",
 			"withProfile": "Met {{profileName}}"
+		},
+		"options": {
+			"outputTitle": "Uitvoer- & metagegevensopties",
+			"sponsorBlockTitle": "SponsorBlock-filtering"
 		},
 		"output": {
 			"embedChapters": {
@@ -1149,10 +1464,8 @@
 			"durationUnknown": "live",
 			"heading": "Afspeellijstitems",
 			"headingGeneric": "Te downloaden video’s",
-			"itemCountAudio_one": "{{count}} track",
-			"itemCountAudio_other": "{{count}} tracks",
-			"itemCountBulk_one": "{{count}} URL",
-			"itemCountBulk_other": "{{count}} URL’s",
+			"inlineBatchDefault": "Batchstandaard",
+			"inlineProfilesToggle": "Profielen per item in lijst",
 			"itemCount_one": "{{count}} video",
 			"itemCount_other": "{{count}} video’s",
 			"loadingItems": "Afspeellijst ophalen…",
@@ -1172,6 +1485,7 @@
 			"probeLimitAlertTitle": "Scan van afspeellijst is beperkt",
 			"probeLimitAlertTitleGeneric": "Scan is beperkt",
 			"rangeApply": "Bereik toepassen",
+			"rangeApplyShort": "Toepassen",
 			"rangeFrom": "Van",
 			"rangeTo": "Tot",
 			"removeFromListCount_one": "{{count}} uit lijst verwijderen",
@@ -1179,11 +1493,16 @@
 			"removedCount_one": "{{count}} verwijderd",
 			"removedCount_other": "{{count}} verwijderd",
 			"restore": "Herstellen",
+			"rowSelectionTip": "Tip: klik op een rij om de selectie om te schakelen",
+			"searchClear": "Zoekopdracht wissen",
+			"searchEmptyDesc": "Probeer een ander trefwoord of wis het filter om alle geladen items te tonen.",
+			"searchEmptyTitle": "Geen overeenkomende items",
+			"searchPlaceholder": "Filter afspeellijsttracks op nummer, artiest of URL…",
 			"selectAll": "Alles selecteren",
 			"selectNone": "Niets selecteren",
-			"selectedCount_one": "{{count}} geselecteerd",
-			"selectedCount_other": "{{count}} geselecteerd",
+			"selectedTotalTag": "{{selected}} van {{total}} geselecteerd",
 			"sortApi": "Volgorde van afspeellijst",
+			"sortDurationAsc": "Kortste",
 			"sortFetchingDates": "Uploaddatums ophalen…",
 			"sortLabel": "Sorteren",
 			"sortUploadAsc": "Oudste eerst",
@@ -1202,6 +1521,7 @@
 			"heading": "Kies de kwaliteit voor de batch",
 			"itemCount_one": "{{count}} item",
 			"itemCount_other": "{{count}} items",
+			"selectedCount": "{{count}} geselecteerd",
 			"subhead": "Elke video bepaalt het gekozen niveau zelfstandig — gemengde afspeellijsten werken zonder verrassingen."
 		},
 		"playlistProfiles": {
@@ -1223,7 +1543,6 @@
 			"action": {
 				"changeGlobalShort": "Algemeen wijzigen",
 				"chooseFolder": "Doelmap kiezen",
-				"chooseIcon": "Profielpictogram kiezen",
 				"removeLanguage": "{{code}} verwijderen",
 				"reset": "Profiel herstellen",
 				"resetDisabledHint": "Dit profiel gebruikt al de ingebouwde instellingen",
@@ -1263,6 +1582,7 @@
 			},
 			"dialogDescription": "Eén herbruikbare configuratie voor Snel downloaden, Meerdere URL’s en afspeellijsten.",
 			"dialogTitle": "Downloadprofiel",
+			"dialogTitleNamed": "Profiel bewerken — {{profileName}}",
 			"error": {
 				"changeGlobalDestination": "De algemene bestemming kon niet worden gewijzigd.",
 				"folderPicker": "De mapkiezer kon niet worden geopend. Voer handmatig een pad in.",
@@ -1275,10 +1595,11 @@
 				"goal": "Optimaliseren voor",
 				"icon": "Profielpictogram",
 				"languages": "Talen",
-				"name": "Profielnaam",
 				"nameAndIcon": "Profielnaam en pictogram",
 				"nativeAudio": "Oorspronkelijke audio",
 				"overridePath": "Pad van profielvervanging",
+				"pinToUrl": "Vastmaken aan URL-snelprofielen",
+				"pinToUrlHint": "Tonen in de 1-klik-wisselbalk op het URL-scherm (max. {{count}})",
 				"quality": "Kwaliteit",
 				"resolution": "Resolutie",
 				"source": "Bron",
@@ -1298,6 +1619,7 @@
 					"tag": "MP4 · H.264"
 				}
 			},
+			"howProfilePicks": "Hoe dit profiel kiest",
 			"icon": {
 				"archive": "Archief",
 				"audio": "Audio",
@@ -1310,6 +1632,7 @@
 				"podcast": "Podcast",
 				"video": "Video"
 			},
+			"iconSelected": "Pictogram: {{label}}",
 			"mediaMode": {
 				"audioOnly": {
 					"description": "Muziek of podcasts"
@@ -1335,13 +1658,13 @@
 				"subtitlesOnly": "Dit profiel zet alleen ondertitelbestanden in de wachtrij. Video, audio, SponsorBlock en mediaconversie worden overgeslagen."
 			},
 			"panel": {
-				"advanced": {
-					"description": "Profielen nemen de algemene bestemming over, tenzij je een profielvervanging instelt.",
-					"title": "Geavanceerde opties"
-				},
 				"downloadType": {
 					"description": "Kies de primaire manier waarop je wilt downloaden.",
 					"title": "Downloadtype"
+				},
+				"extras": {
+					"description": "De extra bestanden die dit profiel schrijft en de delen die het overslaat.",
+					"title": "Extra’s"
 				},
 				"identity": {
 					"description": "Naam en pictogram zoals getoond bij Snel downloaden, Meerdere URL’s en in profiellijsten.",
@@ -1351,6 +1674,10 @@
 					"enabledCount_one": "{{count}} ingeschakeld",
 					"enabledCount_other": "{{count}} ingeschakeld",
 					"title": "Uitvoeropties"
+				},
+				"saving": {
+					"description": "Waar dit profiel opslaat en welke naam elk bestand krijgt.",
+					"title": "Waar het opslaat"
 				},
 				"sponsorBlock": {
 					"title": "SponsorBlock"
@@ -1375,6 +1702,17 @@
 				"manualAndAuto": "Handmatig en automatisch",
 				"manualFirst": "Eerst handmatig, dan automatisch",
 				"manualOnly": "Alleen handmatig"
+			},
+			"tabBadge": {
+				"audio": "Audio",
+				"best": "Beste",
+				"subtitles": "Ondert."
+			},
+			"tabs": {
+				"basics": "Basis & media",
+				"extras": "Extra’s & SB",
+				"save": "Waar het opslaat",
+				"subtitles": "Ondertitels"
 			}
 		},
 		"profileSwitchRow": {
@@ -1388,10 +1726,6 @@
 				"saveTo": "map",
 				"sponsorBlock": "SponsorBlock",
 				"subtitles": "ondertitels"
-			},
-			"callout": {
-				"body": "Ondertitels, SponsorBlock, extra’s zoals de miniatuur, map en bestandsnaam waren vroeger aparte stappen. Klik op een rij om hem te wijzigen.",
-				"title": "Alle andere instellingen staan nu op deze pagina"
 			},
 			"changeFormat": "Formaat wijzigen",
 			"changed": "Gewijzigd ten opzichte van {{profile}}: {{areas}}. Geldt alleen voor deze download.",
@@ -1409,7 +1743,6 @@
 				"sponsorBlock": "SponsorBlock",
 				"subtitles": "Ondertitels"
 			},
-			"rowsHeading": "Al het andere",
 			"save": {
 				"action": "Profiel opslaan",
 				"description": "Bewaart deze instellingen als profiel dat je de volgende keer kunt kiezen. Je profiel voor Snel downloaden blijft ongewijzigd.",
@@ -1462,17 +1795,21 @@
 		"steps": {
 			"confirm": "Bevestigen",
 			"folder": "Opslaan",
+			"formatAndQuality": "Formaat & kwaliteit",
 			"formats": "Formaat",
+			"options": "SponsorBlock & uitvoer",
 			"output": "Uitvoer",
 			"playlistItems": "Afspeellijst",
 			"playlistItemsGeneric": "Video’s",
 			"playlistPresets": "Kwaliteit",
 			"playlistProfiles": "Profielen",
 			"review": "Controleren",
+			"saveAndQueue": "Opslaan & wachtrij",
 			"sponsorblock": "SponsorBlock",
 			"subtitles": "Ondertitels",
 			"url": "URL"
 		},
+		"stepsNav": "Downloadstappen",
 		"subtitles": {
 			"autoAssNote": "Automatische ondertitels worden opgeslagen als SRT in plaats van ASS — voor YouTube-video’s worden ze ontdaan van dubbele rollende regels, wat onze ASS-converter nog niet kan.",
 			"autoBadge": "Auto",
@@ -1496,9 +1833,21 @@
 			"sectionAuto": "Automatisch gegenereerd",
 			"sectionManual": "Handmatig"
 		},
+		"summary": {
+			"estimated": "Geschat",
+			"extras": "Extra’s",
+			"format": "Formaat",
+			"label": "Wat deze download gaat doen",
+			"notSet": "Niet ingesteld",
+			"savingTo": "Opslaan in",
+			"sponsorBlock": "SponsorBlock",
+			"subtitles": "Ondertitels",
+			"unknownSize": "Onbekend",
+			"untitled": "Nog niet geanalyseerd"
+		},
 		"tabsNavAria": "Navigatie van downloadprofielen",
+		"title": "Interactief downloaden",
 		"url": {
-			"advanced": "Geavanceerd",
 			"autoRemoveCompleted": {
 				"description": "Haalt een download enkele seconden na voltooiing uit de lijst Downloads. De bestanden blijven in je map; mislukte en geannuleerde downloads blijven in de lijst.",
 				"label": "Voltooide downloads verwijderen"
@@ -1508,8 +1857,6 @@
 				"label": "Mislukte downloads opnieuw proberen",
 				"unit": "keer"
 			},
-			"bulkButton": "Meerdere URL’s",
-			"bulkTooltip": "Voeg meerdere URL’s toe en zet ze in de wachtrij.",
 			"clearAria": "URL wissen",
 			"clipboard": {
 				"autofilledLink": "Link toegevoegd vanaf klembord",
@@ -1519,10 +1866,8 @@
 				},
 				"noLink": "Geen link op je klembord",
 				"readFailed": "Kon het klembord niet lezen — plak de link in plaats daarvan in het veld",
-				"replacedLink": "Vervangen door gekopieerde link",
 				"toggle": "Klembord in de gaten houden",
-				"toggleDescription": "Vult het URL-veld automatisch in wanneer je een videolink kopieert.",
-				"undo": "Ongedaan maken"
+				"toggleDescription": "Vult het URL-veld automatisch in wanneer je een videolink kopieert."
 			},
 			"closeToTray": {
 				"toggle": "Bij sluiten naar systeemvak",
@@ -1547,7 +1892,6 @@
 				"clear": "Wissen",
 				"enabledButNoBrowser": "Kies een browser om cookies te gebruiken",
 				"enabledButNoFile": "Kies een bestand om cookies te gebruiken",
-				"exploreDescription": "Gebruikt je aanmelding in Verkennen alleen wanneer een download die nodig heeft.",
 				"exploreDisabled": "Het tabblad Verkennen staat uit, dus downloads gebruiken je aanmelding in Verkennen niet. Schakel het hieronder in bij Verkennen.",
 				"extensionChrome": "Extensie Get cookies.txt LOCALLY (Chrome)",
 				"extensionFirefox": "cookies.txt (Firefox)",
@@ -1555,14 +1899,66 @@
 				"helpLink": "Hoe exporteer ik cookies?",
 				"openExplore": "Verkennen openen",
 				"placeholder": "Geen bestand geselecteerd",
+				"profileHelp": "Voor een browser die niet in de lijst staat, zoals Floorp, Helium of Falkon, kies je waarop die is gebaseerd (Firefox of Chromium) en kies je de profielmap ervan. Zie je de map niet, typ dan het pad in het mapvenster.",
+				"profileHiddenLinux": "Profielmappen zijn verborgen: druk op Ctrl+H in het mapvenster om ze te tonen.",
+				"profileLabel": "Profielmap (optioneel)",
+				"profilePlaceholder": "Het standaardprofiel van de browser",
 				"recommended": "Aanbevolen",
 				"risk": "Risico: een cookies.txt bevat elke aangemelde sessie van die browser — houd het privé.",
+				"signInStoppedWorking": "{{site}} werkt niet meer met je aanmelding",
+				"signInStoppedWorkingDetail": "Downloads van {{site}} worden nu afgemeld uitgevoerd. Meld je opnieuw aan bij {{site}} in <explore>Verkennen</explore>, dan gebruikt Creelbox die aanmelding.",
 				"sourceBrowser": "Browser",
 				"sourceExplore": "Aanmelding in Verkennen",
 				"sourceFile": "Bestand",
 				"sourceLabel": "Cookiebron",
 				"sourceOff": "Uit",
-				"toggleDescription": "Helpt bij video’s die je eigen account kan bekijken, zoals je privévideo’s."
+				"toggleDescription": "Helpt bij video’s die je eigen account kan bekijken, zoals je privévideo’s.",
+				"useSignInAgain": "Mijn aanmelding opnieuw gebruiken"
+			},
+			"deck": {
+				"allProfiles": "Alle {{count}} profielen & aangepast",
+				"autoDownloadHint": "Een link die je kopieert start direct met {{profileName}}",
+				"autoDownloadTitle": "Gekopieerde links automatisch downloaden",
+				"batchPlaceholder": "Plak meerdere URL’s (één per regel) — Creelbox verwijdert automatisch duplicaten…",
+				"batchPull_one": "{{count}} URL binnenhalen",
+				"batchPull_other": "{{count}} URL’s binnenhalen",
+				"batchReady_one": "{{count}} URL klaar",
+				"batchReady_other": "{{count}} URL’s klaar",
+				"batchRemove": "{{url}} verwijderen",
+				"batchScope": "Past het actieve profiel op elk item toe",
+				"clipboardDismiss": "Negeren",
+				"clipboardTitle": "Link op klembord",
+				"clipboardUse": "Link gebruiken",
+				"dedupe_one": "{{count}} duplicaat verwijderd",
+				"dedupe_other": "{{count}} duplicaten verwijderd",
+				"headingAccent": "haal hem strak binnen.",
+				"headingLead": "Plak een link,",
+				"modeBatch": "Meerdere plakken",
+				"modeLabel": "Eén link of een lijst",
+				"modeSmart": "Slimme URL",
+				"output": "Uitvoer",
+				"peekEntries_one": "{{count}} item",
+				"peekEntries_other": "{{count}} items",
+				"peekFailed": "Deze link kon niet worden gelezen. De knoppen hieronder werken nog wel.",
+				"peekLooking": "Link lezen…",
+				"peekPickTracks": "Tracks kiezen",
+				"peekSizeApprox": "~{{size}} gesch.",
+				"peekWillPull": "Haalt binnen: {{what}}",
+				"pinnedDockCount": "{{used}} / {{total}} vastgemaakt",
+				"pinnedDockMeta": "Sleep kaarten hierheen om te herschikken • Klik op het speldje op een profiel hieronder",
+				"pinnedDockTitle": "URL-snelprofielen — wisselen met 1 klik",
+				"placeholder": "Plak een URL — of meerdere links (één per regel)…",
+				"pullsClear": "Voltooide wissen",
+				"pullsMore_one": "Nog {{count}} in Downloads",
+				"pullsMore_other": "Nog {{count}} in Downloads",
+				"pullsOpen": "Downloads openen",
+				"pullsTitle": "Actieve & recente downloads",
+				"quickProfiles": "Snelprofielen — wisselen met 1 klik",
+				"ready": "YouTube & 2.000+ sites klaar",
+				"smartDisabledHint": "Batchmodus blijft aan zolang er meerdere links in het vak staan.",
+				"subtitle": "Plak één video, een afspeellijst of meerdere URL’s — Creelbox past zich automatisch aan.",
+				"switchProfile": "Van profiel wisselen",
+				"title": "URL-streamdeck"
 			},
 			"downloadConnections": {
 				"description": "Versnelt grote downloads door meerdere delen van een video tegelijk op te halen. Hogere waarden vergroten de kans dat een site je beperkt.",
@@ -1607,8 +2003,6 @@
 				"globalLabel": "Algemene sneltoets",
 				"recording": "Druk op toetsen…",
 				"reset": "Standaard herstellen",
-				"sectionDescription": "Download elke link die je kopieert, vanuit elke app, zonder Creelbox te openen.",
-				"sectionTitle": "Algemene sneltoets",
 				"test": "Testen",
 				"toggle": "Algemene sneltoets inschakelen",
 				"toggleDescriptionDetail": "Kopieer in een willekeurige app een videolink en druk op de sneltoets: Creelbox zet hem met je actieve profiel in de wachtrij, zonder van venster te wisselen. Bij een link naar een video in een afspeellijst wordt de video gedownload."
@@ -1624,9 +2018,7 @@
 				"label": "Downloadsnelheidslimiet",
 				"off": "Uit"
 			},
-			"mascotBusy": "Bezig met downloaden op de achtergrond… ik kan multitasken 😎",
 			"mascotCollection": "Snel zet geladen items in de wachtrij met {{profileName}}. Met Interactief kun je items eerst bekijken of selecteren.",
-			"mascotIdle": "Plak een link en laat Creelbox hem binnenhalen ✨",
 			"mascotSingle": "Snel start één download met {{profileName}}. Gebruik Interactief voor eenmalige wijzigingen.",
 			"mascotVideoInList": "Deze link noemt een video en de lijst waarin hij staat: download alleen de video, of de lijst.",
 			"nativeAudioPreference": {
@@ -1664,11 +2056,9 @@
 				}
 			},
 			"openedLink": {
-				"added": "Link geopend in Creelbox",
-				"replaced": "Vervangen door de link die in Creelbox is geopend"
+				"added": "Link geopend in Creelbox"
 			},
 			"pasteLink": "Link plakken",
-			"placeholder": "https://...",
 			"playlistProbeLimit": {
 				"current": "Huidige limiet: {{count}} items",
 				"custom": "Aangepast…",
@@ -1705,11 +2095,16 @@
 				"to": "tot"
 			},
 			"profile": {
+				"active": "Actief",
 				"activeLabel": "Actief profiel",
+				"activeUnpinned": "Actief: {{profileName}} (niet vastgemaakt)",
 				"badgeBuiltIn": "Ingebouwd",
 				"badgeCustom": "Aangepast",
 				"badgeDisabled": "Verborgen",
+				"badgeGlobal": "Algemeen",
 				"badgeModified": "Gewijzigd",
+				"badgeOff": "Uit",
+				"badgeOn": "Aan",
 				"builtinName": {
 					"audio-only": "Alleen audio",
 					"balanced": "Gebalanceerd 720p",
@@ -1725,7 +2120,16 @@
 					"small-file": "Klein bestand 480p",
 					"subtitles-only": "Alleen ondertitels"
 				},
+				"capabilityOverride": "Vervanging",
+				"capabilitySponsorBlock": "SB",
+				"capabilitySubtitles": "+Ondert.",
 				"changeGlobalDestination": "Algemene bestemming wijzigen",
+				"chooseFolder": "Andere map kiezen…",
+				"custom": "Aangepast",
+				"density": {
+					"grid": "Rasterweergave",
+					"list": "Compacte lijst"
+				},
 				"destinationDetail": {
 					"global": "Algemene bestemming wordt gebruikt",
 					"globalSubfolder": "Algemene bestemming + profielsubmap wordt gebruikt",
@@ -1736,12 +2140,26 @@
 				"destinationFallback": "Bestemming",
 				"edit": "Bewerken",
 				"editActive": "Actief profiel bewerken",
-				"enableHint": "Verborgen profielen blijven hier staan maar verdwijnen uit elke profielkeuzelijst.",
+				"emptySlotHint": "Hieronder vastmaken",
+				"emptySlotTitle": "Sleuf #{{index}}",
 				"enableToggleAria": "Profiel tonen in keuzelijsten: {{profileName}}",
+				"filter": {
+					"all": "Alles",
+					"audio": "Audio & ondert.",
+					"custom": "Aangepast",
+					"hidden": "Verborgen",
+					"pinned": "Vastgemaakt aan URL",
+					"video": "Video"
+				},
+				"hidden": "Verborgen",
+				"hiddenToggle": "Verborgen",
 				"lastEnabledHint": "Houd minstens één profiel beschikbaar.",
+				"libraryEmpty": "Geen profiel komt daarmee overeen.",
+				"libraryEmptyClear": "Zoekopdracht en filter wissen",
 				"manageProfiles": "Profielen beheren",
 				"menuDescription": "Wijzig het actieve profiel voor Snel downloaden, Meerdere URL’s en afspeellijsten.",
 				"menuTitle": "Van profiel wisselen",
+				"modified": "Gewijzigd",
 				"movableProfile": "verplaatsbaar profiel",
 				"moveCancelled": "Verplaatsen geannuleerd. {{profileName}} blijft op positie {{position}} van {{count}}.",
 				"moveDropped": "{{profileName}} neergezet op positie {{position}} van {{count}}.",
@@ -1751,14 +2169,25 @@
 				"movePickedUp": "{{profileName}} opgepakt. Het staat op positie {{position}} van {{count}}.",
 				"newProfile": "Nieuw profiel",
 				"outputMissing": "Dit profiel slaat op in een map die niet is ingesteld. Kies een map in het profiel of zet het terug op de standaard.",
-				"panelDescription": "Maak herbruikbare downloadconfiguraties, selecteer, bewerk of verwijder ze.",
 				"panelTitle": "Downloadprofielen",
+				"pinAria": "{{profileName}} vastmaken aan het URL-scherm",
+				"pinnedFull": "Het URL-scherm toont er {{count}} tegelijk. Maak er meer vast, dan wachten ze op een vrije plek.",
+				"previewOnUrl": "Voorbeeld op URL-scherm",
 				"remove": "Verwijderen",
-				"reorderHint": "Sleep een profiel om het te verplaatsen. Elke profielkeuzelijst volgt deze volgorde.",
 				"reset": "Herstellen",
+				"resetOrder": "Volgorde herstellen",
 				"savesTo": "Slaat op in",
+				"searchLabel": "Profielen doorzoeken",
+				"searchPlaceholder": "Zoek op profiel, 4K, H.264…",
+				"selected": "Geselecteerd",
 				"switchAria": "Van downloadprofiel wisselen: {{profileName}}",
-				"switchTitle": "Van downloadprofiel wisselen"
+				"switchTitle": "Van downloadprofiel wisselen",
+				"unpinAria": "{{profileName}} losmaken van het URL-scherm",
+				"urlSlot": "URL #{{index}}",
+				"use": "Gebruiken",
+				"useGlobalFolder": "De algemene map gebruiken",
+				"visible": "Zichtbaar",
+				"visibleBadge": "{{visible}} zichtbaar • {{pinned}} vastgemaakt aan URL"
 			},
 			"proxy": {
 				"clear": "Wissen",
@@ -1776,26 +2205,6 @@
 			"reports": {
 				"toggle": "Anonieme heartbeat- en installatierapporten verzenden",
 				"toggleDescription": "Geen tracking. Eén keer per dag stuurt een anonieme heartbeat de appversie, het installatiekanaal, het besturingssysteem, de taal, het land en ongeveer hoe lang geleden Creelbox is geïnstalleerd, zodat we actieve en nieuwe gebruikers kunnen tellen. Wanneer Creelbox zijn downloadengine of mediatools installeert of bijwerkt, meldt het ook of dat is gelukt en ongeveer hoe lang het duurde. Geen ID’s, URL’s, videotitels of bestandsnamen."
-			},
-			"settings": {
-				"behaviorDescription": "Algemeen gedrag dat ook van invloed is op downloads via profielen.",
-				"behaviorHeading": "Downloadgedrag",
-				"inputHeading": "Invoer"
-			},
-			"style": {
-				"aurora": {
-					"description": "Glazen panelen boven een bewegende hemel. Vereist grafische versnelling.",
-					"label": "Aurora"
-				},
-				"minimal": {
-					"description": "Effen, rustige vlakken. Draait licht op elke computer.",
-					"label": "Minimal"
-				},
-				"modeDescription": "Beide stijlen zijn beschikbaar in licht en donker.",
-				"modeLabel": "Stijl",
-				"panelDescription": "Hoe Creelbox eruitziet. Wissel onderaan tussen licht en donker.",
-				"panelTitle": "Weergave",
-				"unavailableNotice": "{{style}} vereist grafische versnelling, die nu niet beschikbaar is, dus Creelbox toont {{fallback}}."
 			},
 			"tabs": {
 				"profiles": "Profielen",

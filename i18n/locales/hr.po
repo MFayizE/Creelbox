@@ -11,21 +11,37 @@ msgctxt "about.button"
 msgid "About"
 msgstr "O programu"
 
+msgctxt "about.forkNotice"
+msgid "Built on a GPLv3 project by Antonio Orionus. Independent of it, and not endorsed by its author."
+msgstr "Izgrađeno na GPLv3 projektu Antonija Orionusa. Neovisno o njemu i bez podrške njegovog autora."
+
 msgctxt "about.githubLink"
 msgid "GitHub"
 msgstr "GitHub"
 
+msgctxt "about.headlineSubtitle"
+msgid "Downloader with a browser built in"
+msgstr "Program za preuzimanje s ugrađenim preglednikom"
+
 msgctxt "about.licenseLine"
-msgid "GPLv3 · by Antonio Orionus"
-msgstr "GPLv3 · autor: Antonio Orionus"
+msgid "GPLv3 · by Mohamed Fayis Elayodath"
+msgstr "GPLv3 · autor: Mohamed Fayis Elayodath"
+
+msgctxt "about.meta"
+msgid "Version {{version}} • Free & Open Source • Windows, macOS & Linux"
+msgstr "Verzija {{version}} • Besplatan i otvorenog koda • Windows, macOS i Linux"
 
 msgctxt "about.openTitle"
 msgid "About Creelbox"
 msgstr "O programu Creelbox"
 
+msgctxt "about.reportIssue"
+msgid "Report an issue"
+msgstr "Prijavi problem"
+
 msgctxt "about.tagline"
-msgid "Fast, friendly downloader for YouTube and 2000+ other sites."
-msgstr "Brz i jednostavan program za preuzimanje s YouTubea i više od 2000 drugih web-mjesta."
+msgid "Paste a link, or browse to it. YouTube and 2000+ other sites."
+msgstr "Zalijepite poveznicu ili je pronađite pregledavanjem. YouTube i više od 2000 drugih web-mjesta."
 
 msgctxt "about.thirdPartyNotices"
 msgid "View third-party notices"
@@ -70,14 +86,6 @@ msgstr "Zapisnici"
 msgctxt "app.saveDiagnostics"
 msgid "Save diagnostics file"
 msgstr "Spremi datoteku s dijagnostikom"
-
-msgctxt "app.saveDiagnosticsDescription"
-msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
-msgstr "Sprema vaše zapisnike i podatke o aplikaciji u jednu datoteku u mapi Preuzimanja, spremnu za prilaganje GitHub prijavi. Naziv vaše korisničke mape se uklanja; poveznice i naslovi videozapisa ostaju."
-
-msgctxt "app.styleHint"
-msgid "New: choose Aurora or Minimal here"
-msgstr "Novo: ovdje odaberite Aurora ili Minimal"
 
 msgctxt "app.theme"
 msgid "Theme"
@@ -182,38 +190,6 @@ msgctxt "dialogs.rendererCrashed.reload"
 msgid "Reload"
 msgstr "Ponovno učitaj"
 
-msgctxt "donate.copied"
-msgid "Copied!"
-msgstr "Kopirano!"
-
-msgctxt "donate.copyAddress"
-msgid "Copy address"
-msgstr "Kopiraj adresu"
-
-msgctxt "donate.description"
-msgid "Creelbox is free and open-source, with no ads or paid tier. Donations are optional and buy no influence over the roadmap."
-msgstr "Creelbox je besplatan i otvorenog koda, bez oglasa i plaćene razine. Donacije su dobrovoljne i ne daju utjecaj na plan razvoja."
-
-msgctxt "donate.footerLabel"
-msgid "Donate"
-msgstr "Doniraj"
-
-msgctxt "donate.footerTooltip"
-msgid "Support Creelbox"
-msgstr "Podržite Creelbox"
-
-msgctxt "donate.qrAlt"
-msgid "{{coin}} donation address QR code"
-msgstr "QR kod adrese za donaciju ({{coin}})"
-
-msgctxt "donate.title"
-msgid "Support Creelbox"
-msgstr "Podržite Creelbox"
-
-msgctxt "donate.warning"
-msgid "Crypto payments are irreversible. Send only on the network shown, and compare the whole address."
-msgstr "Plaćanja kriptovalutama su nepovratna. Šaljite samo na prikazanoj mreži i usporedite cijelu adresu."
-
 msgctxt "errors.noSubtitlesIn"
 msgid "This video has no subtitles in {{languages}}."
 msgstr "Ovaj videozapis nema titlove na jezicima: {{languages}}."
@@ -249,6 +225,10 @@ msgstr "Web-mjesto blokira zahtjeve s ove veze. Pokušajte ponovo kasnije."
 msgctxt "errors.ytdlp.loginRequired"
 msgid "This video needs a signed-in account."
 msgstr "Ovaj videozapis zahtijeva prijavljeni račun."
+
+msgctxt "errors.ytdlp.mediaUrlRefused"
+msgid "The site refused the media link after reading the page, which usually means the link expired or the extractor is out of date. Retry to fetch a fresh one; if it keeps failing, update yt-dlp in Settings."
+msgstr "Web-mjesto je odbilo poveznicu na medij nakon čitanja stranice, što obično znači da je poveznica istekla ili je izdvajač zastario. Pokušajte ponovo da biste dohvatili novu; ako i dalje ne uspijeva, ažurirajte yt-dlp u Postavkama."
 
 msgctxt "errors.ytdlp.missingDependency"
 msgid "Creelbox could not find FFmpeg or FFprobe. Run setup again or set an FFmpeg location, then retry the download."
@@ -318,6 +298,50 @@ msgctxt "explore.error.retry"
 msgid "Retry"
 msgstr "Pokušaj ponovo"
 
+msgctxt "explore.home.body"
+msgid "Browse ad-free inside Creelbox. Right-click any video, playlist or Short to pull it with your active profile."
+msgstr "Pregledavajte bez oglasa unutar programa Creelbox. Desnom tipkom miša kliknite bilo koji videozapis, popis za reprodukciju ili Short kako biste ga preuzeli svojim aktivnim profilom."
+
+msgctxt "explore.home.dial.archive"
+msgid "Films, concerts and talks"
+msgstr "Filmovi, koncerti i predavanja"
+
+msgctxt "explore.home.dial.bandcamp"
+msgid "Full albums and FLAC"
+msgstr "Cijeli albumi i FLAC"
+
+msgctxt "explore.home.dial.dailymotion"
+msgid "HD broadcast streams"
+msgstr "HD prijenosi emitiranja"
+
+msgctxt "explore.home.dial.reddit"
+msgid "Video with its audio merged"
+msgstr "Videozapis sa spojenim zvukom"
+
+msgctxt "explore.home.dial.soundcloud"
+msgid "Sets, mixes and lossless"
+msgstr "Setovi, miksevi i zvuk bez gubitaka"
+
+msgctxt "explore.home.dial.twitch"
+msgid "Past broadcasts and clips"
+msgstr "Prethodni prijenosi i isječci"
+
+msgctxt "explore.home.dial.vimeo"
+msgid "4K ProRes and cinema"
+msgstr "4K ProRes i kinematografija"
+
+msgctxt "explore.home.dial.youtube"
+msgid "Videos, Shorts and mixes"
+msgstr "Videozapisi, Shorts i miksevi"
+
+msgctxt "explore.home.titleAccent"
+msgid "2,000+ supported sites"
+msgstr "više od 2000 podržanih web-mjesta"
+
+msgctxt "explore.home.titleLead"
+msgid "Explore"
+msgstr "Istraži"
+
 msgctxt "explore.linkCallout.body"
 msgid "Right-click any video, playlist or channel link on the page to download it with your active profile, pick another profile, or open the step-by-step flow."
 msgstr "Desnom tipkom miša kliknite bilo koju poveznicu na videozapis, popis za reprodukciju ili kanal na stranici da biste je preuzeli s aktivnim profilom, odabrali drugi profil ili otvorili tijek korak po korak."
@@ -349,6 +373,10 @@ msgstr "Preuzmi objave kanala u pozadini"
 msgctxt "explore.linkMenu.background.watchLater"
 msgid "Download Watch later in the background"
 msgstr "Preuzmi „Gledaj poslije” u pozadini"
+
+msgctxt "explore.linkMenu.chooseFromList"
+msgid "Choose what to download…"
+msgstr "Odaberite što preuzeti…"
 
 msgctxt "explore.linkMenu.copyLink"
 msgid "Copy link"
@@ -442,10 +470,6 @@ msgctxt "explore.nudge.useExplore"
 msgid "Use Explore sign-in"
 msgstr "Koristi prijavu u Istraži"
 
-msgctxt "explore.settings.description"
-msgid "Browse YouTube or any other site inside Creelbox, and sign in for videos that need an account."
-msgstr "Pregledavajte YouTube ili bilo koje drugo web-mjesto unutar Creelboxja i prijavite se za videozapise koji zahtijevaju račun."
-
 msgctxt "explore.settings.idleUnload"
 msgid "Free memory while away"
 msgstr "Oslobodi memoriju tijekom odsutnosti"
@@ -490,13 +514,102 @@ msgctxt "explore.settings.signOutDescription"
 msgid "Clears your sign-ins and browsing data in Explore, on every site."
 msgstr "Briše vaše prijave i podatke pregledavanja u Istraži, na svim web-mjestima."
 
-msgctxt "explore.settings.title"
-msgid "Explore"
-msgstr "Istraži"
+msgctxt "explore.sniffer.activeProfile"
+msgid "Active profile"
+msgstr "Aktivni profil"
+
+#. Plural form "few" for hr: used for counts like 2, 3, 4, 22, 23, 24.
+msgctxt "explore.sniffer.detected_few"
+msgid "{{count}} detected"
+msgstr "Otkriveno: {{count}}"
+
+#. Plural form "one" for hr: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "explore.sniffer.detected_one"
+msgid "{{count}} detected"
+msgstr "Otkriveno: {{count}}"
+
+#. Plural form "other" for hr: used for counts like 0, 5, 6, 7, 8, 9.
+msgctxt "explore.sniffer.detected_other"
+msgid "{{count}} detected"
+msgstr "Otkriveno: {{count}}"
+
+msgctxt "explore.sniffer.empty"
+msgid "Nothing playable found on this page."
+msgstr "Na ovoj stranici nije pronađeno ništa za reprodukciju."
+
+msgctxt "explore.sniffer.failed"
+msgid "Could not read this page."
+msgstr "Nije bilo moguće pročitati ovu stranicu."
+
+#. Plural form "few" for hr: used for counts like 2, 3, 4, 22, 23, 24.
+msgctxt "explore.sniffer.found_few"
+msgid "{{count}} playable streams on this page"
+msgstr "{{count}} toka za reprodukciju na ovoj stranici"
+
+#. Plural form "one" for hr: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "explore.sniffer.found_one"
+msgid "{{count}} playable stream on this page"
+msgstr "{{count}} tok za reprodukciju na ovoj stranici"
+
+#. Plural form "other" for hr: used for counts like 0, 5, 6, 7, 8, 9.
+msgctxt "explore.sniffer.found_other"
+msgid "{{count}} playable streams on this page"
+msgstr "{{count}} tokova za reprodukciju na ovoj stranici"
+
+msgctxt "explore.sniffer.open"
+msgid "Streams on this page"
+msgstr "Tokovi na ovoj stranici"
+
+msgctxt "explore.sniffer.pickSome"
+msgid "Pick a stream above"
+msgstr "Odaberite tok iznad"
+
+msgctxt "explore.sniffer.pullOne"
+msgid "Download {{title}}"
+msgstr "Preuzmi {{title}}"
+
+#. Plural form "few" for hr: used for counts like 2, 3, 4, 22, 23, 24.
+msgctxt "explore.sniffer.pullSelected_few"
+msgid "Download {{count}} selected"
+msgstr "Preuzmi {{count}} odabrana"
+
+#. Plural form "one" for hr: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "explore.sniffer.pullSelected_one"
+msgid "Download {{count}} selected"
+msgstr "Preuzmi {{count}} odabrani"
+
+#. Plural form "other" for hr: used for counts like 0, 5, 6, 7, 8, 9.
+msgctxt "explore.sniffer.pullSelected_other"
+msgid "Download {{count}} selected"
+msgstr "Preuzmi {{count}} odabranih"
+
+msgctxt "explore.sniffer.reading"
+msgid "Reading the page…"
+msgstr "Čitanje stranice…"
+
+msgctxt "explore.sniffer.title"
+msgid "Detected on page"
+msgstr "Otkriveno na stranici"
 
 msgctxt "explore.tabLabel"
 msgid "Explore"
 msgstr "Istraži"
+
+msgctxt "explore.tabs.aria"
+msgid "Open pages"
+msgstr "Otvorene stranice"
+
+msgctxt "explore.tabs.close"
+msgid "Close this page"
+msgstr "Zatvori ovu stranicu"
+
+msgctxt "explore.tabs.open"
+msgid "New page"
+msgstr "Nova stranica"
+
+msgctxt "explore.tabs.untitled"
+msgid "New page"
+msgstr "Nova stranica"
 
 msgctxt "explore.toolbar.adBlock.accountNote"
 msgid "YouTube may push back on ad blockers for signed-in accounts."
@@ -505,6 +618,21 @@ msgstr "YouTube može praviti poteškoće blokatorima oglasa za prijavljene rač
 msgctxt "explore.toolbar.adBlock.aria"
 msgid "Ad blocker"
 msgstr "Blokator oglasa"
+
+#. Plural form "few" for hr: used for counts like 2, 3, 4, 22, 23, 24.
+msgctxt "explore.toolbar.adBlock.blocked_few"
+msgid "{{count}} requests blocked on this page"
+msgstr "{{count}} blokirana zahtjeva na ovoj stranici"
+
+#. Plural form "one" for hr: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "explore.toolbar.adBlock.blocked_one"
+msgid "{{count}} request blocked on this page"
+msgstr "{{count}} blokiran zahtjev na ovoj stranici"
+
+#. Plural form "other" for hr: used for counts like 0, 5, 6, 7, 8, 9.
+msgctxt "explore.toolbar.adBlock.blocked_other"
+msgid "{{count}} requests blocked on this page"
+msgstr "{{count}} blokiranih zahtjeva na ovoj stranici"
 
 msgctxt "explore.toolbar.adBlock.off"
 msgid "Ad blocker: off — click to turn on"
@@ -534,6 +662,14 @@ msgctxt "explore.toolbar.aria"
 msgid "Explore browser controls"
 msgstr "Kontrole preglednika Istraži"
 
+msgctxt "explore.toolbar.autoDownload.aria"
+msgid "Auto-download copied links"
+msgstr "Automatsko preuzimanje kopiranih poveznica"
+
+msgctxt "explore.toolbar.autoDownload.hint"
+msgid "Auto-download copied links with {{profileName}}"
+msgstr "Automatski preuzmi kopirane poveznice s profilom {{profileName}}"
+
 msgctxt "explore.toolbar.back"
 msgid "Back"
 msgstr "Natrag"
@@ -550,6 +686,14 @@ msgctxt "explore.toolbar.downloadWithProfile"
 msgid "Download · {{profileName}}"
 msgstr "Preuzmi · {{profileName}}"
 
+msgctxt "explore.toolbar.focus"
+msgid "Cinema focus"
+msgstr "Kino fokus"
+
+msgctxt "explore.toolbar.focusExit"
+msgid "Leave cinema focus"
+msgstr "Napusti kino fokus"
+
 msgctxt "explore.toolbar.forward"
 msgid "Forward"
 msgstr "Naprijed"
@@ -563,12 +707,16 @@ msgid "Open a video, playlist, or channel to download it"
 msgstr "Otvorite videozapis, popis za reprodukciju ili kanal da biste ga preuzeli"
 
 msgctxt "explore.toolbar.home"
-msgid "YouTube home"
-msgstr "Početna stranica YouTubea"
+msgid "Explore home"
+msgstr "Početna stranica Istraži"
 
 msgctxt "explore.toolbar.interactiveHint"
 msgid "Interactive Download: choose format, subtitles and more…"
 msgstr "Interaktivno preuzimanje: odaberite format, titlove i više…"
+
+msgctxt "explore.toolbar.mute"
+msgid "Mute this page"
+msgstr "Isključi zvuk stranice"
 
 msgctxt "explore.toolbar.refusedHint"
 msgid "Explore can't open that address."
@@ -577,6 +725,18 @@ msgstr "Istraži ne može otvoriti tu adresu."
 msgctxt "explore.toolbar.reload"
 msgid "Reload"
 msgstr "Ponovno učitaj"
+
+msgctxt "explore.toolbar.scheme.insecure"
+msgid "Not encrypted"
+msgstr "Nije šifrirano"
+
+msgctxt "explore.toolbar.scheme.none"
+msgid "No page loaded"
+msgstr "Stranica nije učitana"
+
+msgctxt "explore.toolbar.scheme.secure"
+msgid "Encrypted connection"
+msgstr "Šifrirana veza"
 
 msgctxt "explore.toolbar.searchTooLong"
 msgid "That search is too long."
@@ -589,6 +749,10 @@ msgstr "Ovaj videozapis"
 msgctxt "explore.toolbar.thisVideoHint"
 msgid "Download just this video with {{profileName}}"
 msgstr "Preuzmi samo ovaj videozapis s profilom {{profileName}}"
+
+msgctxt "explore.toolbar.unmute"
+msgid "Unmute this page"
+msgstr "Uključi zvuk stranice"
 
 msgctxt "explore.toolbar.zoom.hint"
 msgid "Page zoom: {{percent}}%"
@@ -800,6 +964,10 @@ msgstr "Ova je mapa preduboko za vaš sustav. Preuzimanje bi i dalje moglo propa
 msgctxt "notifications.filenameTemplateCannotFit"
 msgid "This video's name can't fit every part of your template, so the default name was used."
 msgstr "Naziv ovog videozapisa ne može sadržavati sve dijelove vašeg predloška pa je upotrijebljen zadani naziv."
+
+msgctxt "notifications.folderPickerFailed"
+msgid "Could not open the folder picker."
+msgstr "Odabir mape nije se mogao otvoriti."
 
 msgctxt "notifications.folderSelectFailed"
 msgid "Could not open the folder picker."
@@ -1138,6 +1306,10 @@ msgctxt "playlistPresets.videoFormatDesc.mp4"
 msgid "Prefer H.264 video + AAC audio in MP4 when possible"
 msgstr "Ako je moguće, preferira H.264 video + AAC audio u MP4 datoteci"
 
+msgctxt "queue.addUrl"
+msgid "Add URL"
+msgstr "Dodaj URL"
+
 msgctxt "queue.artifact.companion"
 msgid "Companion"
 msgstr "Prateća"
@@ -1186,8 +1358,8 @@ msgid "Remove each download from the list a few seconds after it finishes. Files
 msgstr "Uklanja svako preuzimanje s popisa nekoliko sekundi nakon završetka. Datoteke ostaju u vašoj mapi."
 
 msgctxt "queue.autoRemoveCompleted.label"
-msgid "Auto-clear done"
-msgstr "Automatski ukloni završeno"
+msgid "Auto-clear"
+msgstr "Automatsko čišćenje"
 
 msgctxt "queue.cancelAllTitle"
 msgid "Cancel all active and pending downloads"
@@ -1299,6 +1471,10 @@ msgctxt "queue.empty"
 msgid "Queued downloads will appear here"
 msgstr "Ovdje će se prikazati preuzimanja u redu"
 
+msgctxt "queue.emptyDescription"
+msgid "Downloads you start from the URL box, from Explore, or with the global hotkey land here."
+msgstr "Preuzimanja koja pokrenete iz okvira za URL, iz Istraži ili globalnim prečacem stižu ovdje."
+
 msgctxt "queue.filterAll"
 msgid "All"
 msgstr "Sve"
@@ -1307,13 +1483,177 @@ msgctxt "queue.filtersLabel"
 msgid "Queue status filters"
 msgstr "Filtri statusa reda"
 
+msgctxt "queue.find.allSites"
+msgid "All sites"
+msgstr "Sva web-mjesta"
+
+msgctxt "queue.find.clear"
+msgid "Clear"
+msgstr "Očisti"
+
+msgctxt "queue.find.media.all"
+msgid "All types"
+msgstr "Sve vrste"
+
+msgctxt "queue.find.media.audio"
+msgid "Audio only"
+msgstr "Samo audio"
+
+msgctxt "queue.find.media.subtitles"
+msgid "Subtitles"
+msgstr "Titlovi"
+
+msgctxt "queue.find.media.video"
+msgid "Video"
+msgstr "Video"
+
+msgctxt "queue.find.mediaLabel"
+msgid "Filter by what it saves"
+msgstr "Filtriraj po vrsti spremanja"
+
+msgctxt "queue.find.noMatches"
+msgid "No downloads match your filters"
+msgstr "Nijedno preuzimanje ne odgovara vašim filtrima"
+
+msgctxt "queue.find.noMatchesDescription"
+msgid "Try clearing the search or switching back to All."
+msgstr "Pokušajte očistiti pretragu ili se prebaciti natrag na Sve."
+
+msgctxt "queue.find.placeholder"
+msgid "Search title, URL, format…"
+msgstr "Pretražite naslov, URL, format…"
+
+msgctxt "queue.find.reset"
+msgid "Reset filters"
+msgstr "Poništi filtre"
+
+msgctxt "queue.find.siteLabel"
+msgid "Filter by site"
+msgstr "Filtriraj po web-mjestu"
+
 msgctxt "queue.globalActionsLabel"
 msgid "All items"
 msgstr "Sve stavke"
 
-msgctxt "queue.header"
-msgid "Downloads"
-msgstr "Preuzimanja"
+msgctxt "queue.inspector.added"
+msgid "Added"
+msgstr "Dodano"
+
+msgctxt "queue.inspector.copied"
+msgid "Copied"
+msgstr "Kopirano"
+
+msgctxt "queue.inspector.copyLink"
+msgid "Copy link"
+msgstr "Kopiraj poveznicu"
+
+msgctxt "queue.inspector.copyLogs"
+msgid "Copy diagnostic log"
+msgstr "Kopiraj dijagnostički zapisnik"
+
+msgctxt "queue.inspector.details"
+msgid "Details"
+msgstr "Pojedinosti"
+
+msgctxt "queue.inspector.emptyDescription"
+msgid "Pick a row to see where it came from, what it is saving and which files it made."
+msgstr "Odaberite redak da biste vidjeli odakle dolazi, što sprema i koje je datoteke izradio."
+
+msgctxt "queue.inspector.emptyTitle"
+msgid "Nothing selected"
+msgstr "Ništa nije odabrano"
+
+msgctxt "queue.inspector.errorTitle"
+msgid "Couldn't complete transfer"
+msgstr "Prijenos nije bilo moguće dovršiti"
+
+msgctxt "queue.inspector.files"
+msgid "Files ({{count}})"
+msgstr "Datoteke ({{count}})"
+
+msgctxt "queue.inspector.finished"
+msgid "Finished"
+msgstr "Završeno"
+
+msgctxt "queue.inspector.format"
+msgid "Format"
+msgstr "Format"
+
+msgctxt "queue.inspector.inspectLogs"
+msgid "Inspect logs"
+msgstr "Pregledaj zapisnike"
+
+msgctxt "queue.inspector.label"
+msgid "Download details"
+msgstr "Pojedinosti preuzimanja"
+
+msgctxt "queue.inspector.logs"
+msgid "Logs"
+msgstr "Zapisnici"
+
+msgctxt "queue.inspector.missing"
+msgid "Missing"
+msgstr "Nedostaje"
+
+msgctxt "queue.inspector.noFiles"
+msgid "No files yet."
+msgstr "Još nema datoteka."
+
+msgctxt "queue.inspector.noLogs"
+msgid "Nothing yet. A log covers the run you are in; it is not kept across restarts."
+msgstr "Još nema zapisa. Zapisnik obuhvaća trenutačnu sesiju i ne čuva se nakon ponovnog pokretanja."
+
+msgctxt "queue.inspector.notSet"
+msgid "Not set"
+msgstr "Nije postavljeno"
+
+msgctxt "queue.inspector.off"
+msgid "Off"
+msgstr "Isključeno"
+
+msgctxt "queue.inspector.openFolder"
+msgid "Open"
+msgstr "Otvori"
+
+msgctxt "queue.inspector.progress"
+msgid "Progress"
+msgstr "Napredak"
+
+msgctxt "queue.inspector.remove"
+msgid "Remove"
+msgstr "Ukloni"
+
+msgctxt "queue.inspector.retryNow"
+msgid "Retry Now"
+msgstr "Pokušaj odmah"
+
+msgctxt "queue.inspector.savingTo"
+msgid "Saving to"
+msgstr "Spremanje u"
+
+msgctxt "queue.inspector.source"
+msgid "Source"
+msgstr "Izvor"
+
+msgctxt "queue.inspector.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "queue.inspector.state"
+msgid "State"
+msgstr "Stanje"
+
+msgctxt "queue.inspector.subtitles"
+msgid "Subtitles"
+msgstr "Titlovi"
+
+msgctxt "queue.inspector.unknown"
+msgid "Unknown"
+msgstr "Nepoznato"
+
+msgctxt "queue.inspectorToggle"
+msgid "Show or hide the details panel"
+msgstr "Prikaži ili sakrij ploču s pojedinostima"
 
 msgctxt "queue.item.audioKept"
 msgid "Sound not removed"
@@ -1335,6 +1675,10 @@ msgctxt "queue.item.openDestinationFolder"
 msgid "Open destination folder"
 msgstr "Otvori odredišnu mapu"
 
+msgctxt "queue.item.openDestinationFolderShort"
+msgid "Reveal"
+msgstr "Prikaži"
+
 msgctxt "queue.item.pause"
 msgid "Pause"
 msgstr "Pauziraj"
@@ -1346,6 +1690,10 @@ msgstr "Samo stavke na čekanju"
 msgctxt "queue.item.pullNow"
 msgid "Pull now — skip the queue"
 msgstr "Preuzmi odmah — preskoči red"
+
+msgctxt "queue.item.pullNowShort"
+msgid "Prioritize"
+msgstr "Prioritet"
 
 msgctxt "queue.item.qualityLimited"
 msgid "Limited to {{height}}p"
@@ -1427,6 +1775,10 @@ msgctxt "queue.item.waitingHint"
 msgid "{{site}} is rate-limiting this connection. Creelbox fetches this link's details after {{time}}, so the limit can clear."
 msgstr "{{site}} ograničava broj zahtjeva s ove veze. Creelbox dohvaća pojedinosti ove poveznice nakon {{time}} kako bi se ograničenje moglo ukloniti."
 
+msgctxt "queue.item.waitingHintDownload"
+msgid "{{site}} is rate-limiting this connection. Creelbox starts no download from {{site}} before {{time}}, so the limit can clear."
+msgstr "{{site}} ograničava ovu vezu. Creelbox neće pokretati preuzimanja s web-mjesta {{site}} prije {{time}}, kako bi se ograničenje moglo ukloniti."
+
 msgctxt "queue.listOffer.dismiss"
 msgid "Dismiss"
 msgstr "Odbaci"
@@ -1483,6 +1835,10 @@ msgctxt "queue.listOffer.hint"
 msgid "Adds the list as its own row. This video is left out."
 msgstr "Dodaje popis kao zaseban redak. Ovaj videozapis je izostavljen."
 
+msgctxt "queue.pauseAll"
+msgid "Pause All"
+msgstr "Pauziraj sve"
+
 msgctxt "queue.pauseAllTitle"
 msgid "Pause every active download and stop new ones from starting"
 msgstr "Pauziraj svako aktivno preuzimanje i spriječi pokretanje novih"
@@ -1490,6 +1846,38 @@ msgstr "Pauziraj svako aktivno preuzimanje i spriječi pokretanje novih"
 msgctxt "queue.pausedBanner"
 msgid "The queue is paused — waiting items won't start until you resume it"
 msgstr "Red je pauziran — stavke na čekanju neće se pokrenuti dok ga ne nastavite"
+
+msgctxt "queue.quickAdd.cancel"
+msgid "Cancel"
+msgstr "Odustani"
+
+msgctxt "queue.quickAdd.confirm"
+msgid "Add to queue"
+msgstr "Dodaj u red"
+
+msgctxt "queue.quickAdd.description"
+msgid "Downloads it with the profile in force. The URL screen is where a download is set up in full."
+msgstr "Preuzima ga s aktivnim profilom. Zaslon za URL služi za potpuno postavljanje preuzimanja."
+
+msgctxt "queue.quickAdd.placeholder"
+msgid "https://www.youtube.com/watch?v=…"
+msgstr "https://www.youtube.com/watch?v=…"
+
+msgctxt "queue.quickAdd.profileLabel"
+msgid "Downloads with"
+msgstr "Preuzima se s"
+
+msgctxt "queue.quickAdd.title"
+msgid "Add a link to the queue"
+msgstr "Dodaj poveznicu u red"
+
+msgctxt "queue.quickAdd.urlLabel"
+msgid "Link"
+msgstr "Poveznica"
+
+msgctxt "queue.resumeAll"
+msgid "Resume All"
+msgstr "Nastavi sve"
 
 msgctxt "queue.resumeAllTitle"
 msgid "Resume paused downloads and let the queue keep going"
@@ -1499,17 +1887,115 @@ msgctxt "queue.resumeQueueAction"
 msgid "Resume queue"
 msgstr "Nastavi red"
 
-msgctxt "queue.selectedActionsLabel"
-msgid "Selected items"
-msgstr "Odabrane stavke"
+#. Plural form "few" for hr: used for counts like 2, 3, 4, 22, 23, 24.
+msgctxt "queue.retryFailed_few"
+msgid "Retry Failed ({{count}})"
+msgstr "Ponovi neuspjela ({{count}})"
 
-msgctxt "queue.selectionSummary"
-msgid "{{selected}} selected · {{total}} total"
-msgstr "Odabrano: {{selected}} · ukupno: {{total}}"
+#. Plural form "one" for hr: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "queue.retryFailed_one"
+msgid "Retry Failed ({{count}})"
+msgstr "Ponovi neuspjelo ({{count}})"
+
+#. Plural form "other" for hr: used for counts like 0, 5, 6, 7, 8, 9.
+msgctxt "queue.retryFailed_other"
+msgid "Retry Failed ({{count}})"
+msgstr "Ponovi neuspjelo ({{count}})"
+
+msgctxt "queue.select.all"
+msgid "Select every download shown"
+msgstr "Odaberi svako prikazano preuzimanje"
+
+msgctxt "queue.select.clear"
+msgid "Clear"
+msgstr "Očisti"
+
+#. Plural form "few" for hr: used for counts like 2, 3, 4, 22, 23, 24.
+msgctxt "queue.select.count_few"
+msgid "{{count}} selected"
+msgstr "Odabrano: {{count}}"
+
+#. Plural form "one" for hr: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "queue.select.count_one"
+msgid "{{count}} selected"
+msgstr "Odabrano: {{count}}"
+
+#. Plural form "other" for hr: used for counts like 0, 5, 6, 7, 8, 9.
+msgctxt "queue.select.count_other"
+msgid "{{count}} selected"
+msgstr "Odabrano: {{count}}"
+
+msgctxt "queue.select.row"
+msgid "Select {{title}}"
+msgstr "Odaberi {{title}}"
+
+msgctxt "queue.sort.addedDesc"
+msgid "Newest first"
+msgstr "Najnovije prvo"
+
+msgctxt "queue.sort.label"
+msgid "Sort the queue"
+msgstr "Sortiraj red"
+
+msgctxt "queue.sort.progressDesc"
+msgid "Progress"
+msgstr "Napredak"
+
+msgctxt "queue.sort.sizeDesc"
+msgid "Largest size"
+msgstr "Najveća veličina"
+
+msgctxt "queue.sort.statusAsc"
+msgid "Status"
+msgstr "Status"
+
+msgctxt "queue.sort.titleAsc"
+msgid "Title A–Z"
+msgstr "Naslov A–Ž"
+
+msgctxt "queue.statusGroup.active"
+msgid "Active"
+msgstr "Aktivno"
+
+msgctxt "queue.statusGroup.all"
+msgid "All"
+msgstr "Sve"
+
+msgctxt "queue.statusGroup.done"
+msgid "Completed"
+msgstr "Dovršeno"
+
+msgctxt "queue.statusGroup.error"
+msgid "Error"
+msgstr "Pogreška"
+
+msgctxt "queue.statusGroup.paused"
+msgid "Paused"
+msgstr "Pauzirano"
+
+msgctxt "queue.statusStrip.build"
+msgid "Creelbox {{version}}"
+msgstr "Creelbox {{version}}"
+
+msgctxt "queue.statusStrip.profile"
+msgid "Profile: {{name}}"
+msgstr "Profil: {{name}}"
+
+msgctxt "queue.statusStrip.switchProfile"
+msgid "Change the profile in force: {{name}}"
+msgstr "Promijeni aktivni profil: {{name}}"
+
+msgctxt "queue.summaryBar"
+msgid "{{active}} active • {{paused}} paused • {{done}} completed • {{error}} errors"
+msgstr "Aktivno: {{active}} • Pauzirano: {{paused}} • Dovršeno: {{done}} • Pogreške: {{error}}"
 
 msgctxt "queue.tabLabel"
 msgid "Downloads"
 msgstr "Preuzimanja"
+
+msgctxt "queue.table.actions"
+msgid "Actions"
+msgstr "Radnje"
 
 msgctxt "queue.table.added"
 msgid "Added"
@@ -1603,6 +2089,33 @@ msgctxt "queue.tabTip"
 msgid "Downloads live in the Downloads tab now — open it anytime to track progress."
 msgstr "Preuzimanja su sada na kartici Preuzimanja — otvorite je kad god želite pratiti napredak."
 
+#. Plural form "few" for hr: used for counts like 2, 3, 4, 22, 23, 24.
+msgctxt "queue.totalCount_few"
+msgid "{{count}} total"
+msgstr "Ukupno: {{count}}"
+
+#. Plural form "one" for hr: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "queue.totalCount_one"
+msgid "{{count}} total"
+msgstr "Ukupno: {{count}}"
+
+#. Plural form "other" for hr: used for counts like 0, 5, 6, 7, 8, 9.
+msgctxt "queue.totalCount_other"
+msgid "{{count}} total"
+msgstr "Ukupno: {{count}}"
+
+msgctxt "queue.view.cards"
+msgid "Show as cards"
+msgstr "Prikaži kao kartice"
+
+msgctxt "queue.view.label"
+msgid "How downloads are shown"
+msgstr "Način prikaza preuzimanja"
+
+msgctxt "queue.view.table"
+msgid "Show as a table"
+msgstr "Prikaži kao tablicu"
+
 msgctxt "releaseNotes.continue"
 msgid "Continue"
 msgstr "Nastavi"
@@ -1674,6 +2187,14 @@ msgstr "Provjerite internetsku vezu pa pokušajte ponovo."
 msgctxt "repair.causes.downloadFailed.title"
 msgid "Couldn't download what Creelbox needs"
 msgstr "Nije bilo moguće preuzeti ono što Creelbox treba"
+
+msgctxt "repair.causes.downloadStalled.body"
+msgid "Your connection to the download server is too slow or keeps dropping. Try again."
+msgstr "Vaša veza s poslužiteljem za preuzimanje je prespora ili se stalno prekida. Pokušajte ponovo."
+
+msgctxt "repair.causes.downloadStalled.title"
+msgid "The download stopped moving"
+msgstr "Preuzimanje je stalo"
 
 msgctxt "repair.causes.extractFailed.body"
 msgid "Try again to download it fresh."
@@ -1782,10 +2303,6 @@ msgstr "Postavljanje je zaustavljeno"
 msgctxt "repair.title"
 msgid "Setup needs your help"
 msgstr "Postavljanje treba vašu pomoć"
-
-msgctxt "selectionOrder.editorTitle"
-msgid "How this profile picks"
-msgstr "Kako ovaj profil bira"
 
 msgctxt "selectionOrder.rank.aacFileType.label"
 msgid "AAC audio"
@@ -1978,6 +2495,321 @@ msgstr "Zašto ovaj?"
 msgctxt "selectionOrder.whyTitle"
 msgid "Why the profile picked this"
 msgstr "Zašto je profil odabrao ovo"
+
+msgctxt "settings.appearance.aboutDesc"
+msgid "Version and licence, sharing, and telling us what is wrong."
+msgstr "Verzija i licencija, dijeljenje i prijava problema."
+
+msgctxt "settings.appearance.language"
+msgid "Language"
+msgstr "Jezik"
+
+msgctxt "settings.appearance.languageDesc"
+msgid "Creelbox speaks fifty."
+msgstr "Creelbox govori pedeset jezika."
+
+msgctxt "settings.appearance.theme"
+msgid "Theme"
+msgstr "Tema"
+
+msgctxt "settings.appearance.themeCycleSub"
+msgid "The rail button cycles the same setting"
+msgstr "Gumb na bočnoj traci mijenja istu postavku"
+
+msgctxt "settings.appearance.themeDarkSub"
+msgid "Creelbox dark ink"
+msgstr "Tamna tinta programa Creelbox"
+
+msgctxt "settings.appearance.themeDesc"
+msgid "Follow the system, or pick light or dark. The rail button cycles the same setting."
+msgstr "Pratite sustav ili odaberite svijetlu ili tamnu temu. Gumb na bočnoj traci mijenja istu postavku."
+
+msgctxt "settings.appearance.themeLightSub"
+msgid "Clean mint & white"
+msgstr "Čista menta i bijela"
+
+msgctxt "settings.appearance.themeSystemSub"
+msgid "Follow OS appearance"
+msgstr "Prati izgled OS-a"
+
+msgctxt "settings.appearance.zoom"
+msgid "Interface size"
+msgstr "Veličina sučelja"
+
+msgctxt "settings.appearance.zoomDesc"
+msgid "Scales every screen."
+msgstr "Skalira svaki zaslon."
+
+msgctxt "settings.autoSaved"
+msgid "Auto-saved"
+msgstr "Automatski spremljeno"
+
+msgctxt "settings.behavior.reportsFootnote"
+msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
+msgstr "Sprema vaše zapisnike i podatke o aplikaciji u jednu datoteku u mapi Preuzimanja, spremnu za prilaganje GitHub prijavi. Naziv vaše korisničke mape se uklanja; poveznice i naslovi videozapisa ostaju."
+
+msgctxt "settings.files.resetDefault"
+msgid "Reset default"
+msgstr "Vrati na zadano"
+
+msgctxt "settings.groups.about"
+msgid "About Creelbox"
+msgstr "O programu Creelbox"
+
+msgctxt "settings.groups.appearance"
+msgid "Appearance"
+msgstr "Izgled"
+
+msgctxt "settings.groups.atOnce"
+msgid "At the same time"
+msgstr "Istodobno"
+
+msgctxt "settings.groups.connection"
+msgid "Connection"
+msgstr "Veza"
+
+msgctxt "settings.groups.cookies"
+msgid "Cookies"
+msgstr "Kolačići"
+
+msgctxt "settings.groups.explore"
+msgid "Explore"
+msgstr "Istraži"
+
+msgctxt "settings.groups.failures"
+msgid "When something goes wrong"
+msgstr "Kad nešto pođe po zlu"
+
+msgctxt "settings.groups.files"
+msgid "Names and folders"
+msgstr "Nazivi i mape"
+
+msgctxt "settings.groups.media"
+msgid "Media preferences"
+msgstr "Postavke medija"
+
+msgctxt "settings.groups.pacing"
+msgid "Pacing"
+msgstr "Tempo"
+
+msgctxt "settings.groups.playlists"
+msgid "Playlists"
+msgstr "Popisi za reprodukciju"
+
+msgctxt "settings.groups.shortcut"
+msgid "Shortcut"
+msgstr "Prečac"
+
+msgctxt "settings.groups.speed"
+msgid "Speed"
+msgstr "Brzina"
+
+msgctxt "settings.groups.whileRunning"
+msgid "While it runs"
+msgstr "Tijekom rada"
+
+msgctxt "settings.nav.about"
+msgid "About"
+msgstr "O programu"
+
+msgctxt "settings.nav.appearance"
+msgid "Appearance"
+msgstr "Izgled"
+
+msgctxt "settings.nav.behavior"
+msgid "Behaviour"
+msgstr "Ponašanje"
+
+msgctxt "settings.nav.cookies"
+msgid "Cookies"
+msgstr "Kolačići"
+
+msgctxt "settings.nav.downloads"
+msgid "Downloads"
+msgstr "Preuzimanja"
+
+msgctxt "settings.nav.explore"
+msgid "Explore"
+msgstr "Istraži"
+
+msgctxt "settings.nav.files"
+msgid "Files and folders"
+msgstr "Datoteke i mape"
+
+msgctxt "settings.nav.heading"
+msgid "Settings"
+msgstr "Postavke"
+
+msgctxt "settings.nav.label"
+msgid "Settings sections"
+msgstr "Odjeljci postavki"
+
+msgctxt "settings.nav.network"
+msgid "Network"
+msgstr "Mreža"
+
+msgctxt "settings.nav.playlists"
+msgid "Playlists"
+msgstr "Popisi za reprodukciju"
+
+msgctxt "settings.nav.profiles"
+msgid "Profiles"
+msgstr "Profili"
+
+msgctxt "settings.navGroup.browser"
+msgid "Browser & Auth"
+msgstr "Preglednik i prijava"
+
+msgctxt "settings.navGroup.engine"
+msgid "Engine & Network"
+msgstr "Mehanizam i mreža"
+
+msgctxt "settings.navGroup.general"
+msgid "General"
+msgstr "Općenito"
+
+msgctxt "settings.navGroup.system"
+msgid "System"
+msgstr "Sustav"
+
+msgctxt "settings.navPill.all"
+msgid "All"
+msgstr "Sve"
+
+msgctxt "settings.navPill.hidden"
+msgid "Hidden"
+msgstr "Skriveno"
+
+msgctxt "settings.navPill.off"
+msgid "Off"
+msgstr "Isključeno"
+
+msgctxt "settings.network.pacingValuesSub"
+msgid "Values are in seconds"
+msgstr "Vrijednosti su u sekundama"
+
+msgctxt "settings.savedFlash"
+msgid "Saved ✓"
+msgstr "Spremljeno ✓"
+
+msgctxt "settings.search.clear"
+msgid "Clear"
+msgstr "Očisti"
+
+msgctxt "settings.search.empty"
+msgid "Nothing in settings matches “{{query}}”."
+msgstr "Ništa u postavkama ne odgovara upitu „{{query}}”."
+
+msgctxt "settings.search.placeholder"
+msgid "Search settings… (Ctrl+F)"
+msgstr "Pretraži postavke… (Ctrl+F)"
+
+#. Plural form "few" for hr: used for counts like 2, 3, 4, 22, 23, 24.
+msgctxt "settings.search.resultsCount_few"
+msgid "Matched {{count}} sections — edit directly below."
+msgstr "Pronađena {{count}} odjeljka — uredite izravno u nastavku."
+
+#. Plural form "one" for hr: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "settings.search.resultsCount_one"
+msgid "Matched {{count}} section — edit directly below."
+msgstr "Pronađen {{count}} odjeljak — uredite izravno u nastavku."
+
+#. Plural form "other" for hr: used for counts like 0, 5, 6, 7, 8, 9.
+msgctxt "settings.search.resultsCount_other"
+msgid "Matched {{count}} sections — edit directly below."
+msgstr "Pronađeno {{count}} odjeljaka — uredite izravno u nastavku."
+
+msgctxt "settings.search.resultsHeading"
+msgid "Search results for “{{query}}”"
+msgstr "Rezultati pretrage za „{{query}}”"
+
+msgctxt "settings.sections.about.lede"
+msgid "What this is, and how to tell us something about it."
+msgstr "Što je ovo i kako nam možete javiti nešto o programu."
+
+msgctxt "settings.sections.about.title"
+msgid "About"
+msgstr "O programu"
+
+msgctxt "settings.sections.appearance.lede"
+msgid "How the window looks and what language it speaks."
+msgstr "Kako prozor izgleda i kojim jezikom govori."
+
+msgctxt "settings.sections.appearance.title"
+msgid "Appearance"
+msgstr "Izgled"
+
+msgctxt "settings.sections.behavior.lede"
+msgid "What the app does while it runs, and what it leaves behind."
+msgstr "Što aplikacija radi tijekom rada i što ostavlja za sobom."
+
+msgctxt "settings.sections.behavior.title"
+msgid "Behaviour"
+msgstr "Ponašanje"
+
+msgctxt "settings.sections.cookies.lede"
+msgid "How Creelbox proves to a site that you are signed in."
+msgstr "Kako Creelbox dokazuje web-mjestu da ste prijavljeni."
+
+msgctxt "settings.sections.cookies.title"
+msgid "Cookies"
+msgstr "Kolačići"
+
+msgctxt "settings.sections.downloads.lede"
+msgid "How many things run at once, and what happens when one fails."
+msgstr "Koliko se zadataka izvodi istodobno i što se događa kad neki ne uspije."
+
+msgctxt "settings.sections.downloads.title"
+msgid "Downloads"
+msgstr "Preuzimanja"
+
+msgctxt "settings.sections.explore.lede"
+msgid "The browser built into Creelbox, and the sign-in it keeps."
+msgstr "Preglednik ugrađen u Creelbox i prijava koju čuva."
+
+msgctxt "settings.sections.explore.title"
+msgid "Explore"
+msgstr "Istraži"
+
+msgctxt "settings.sections.files.lede"
+msgid "What a finished download is called and where it lands."
+msgstr "Kako se naziva dovršeno preuzimanje i gdje se sprema."
+
+msgctxt "settings.sections.files.title"
+msgid "Files and folders"
+msgstr "Datoteke i mape"
+
+msgctxt "settings.sections.network.lede"
+msgid "How requests leave this machine, and how fast they go out."
+msgstr "Kako zahtjevi napuštaju ovo računalo i kojom brzinom odlaze."
+
+msgctxt "settings.sections.network.title"
+msgid "Network"
+msgstr "Mreža"
+
+msgctxt "settings.sections.playlists.lede"
+msgid "How much of a long list Creelbox looks at before you choose."
+msgstr "Koliki dio dugog popisa Creelbox pregleda prije vašeg odabira."
+
+msgctxt "settings.sections.playlists.title"
+msgid "Playlists"
+msgstr "Popisi za reprodukciju"
+
+msgctxt "settings.sections.profiles.lede"
+msgid "Which track and which picture Creelbox reaches for first."
+msgstr "Koji zapis i koju sliku Creelbox prvo odabire."
+
+msgctxt "settings.sections.profiles.title"
+msgid "Profiles"
+msgstr "Profili"
+
+msgctxt "settings.stepper.decrease"
+msgid "Fewer: {{label}}"
+msgstr "Manje: {{label}}"
+
+msgctxt "settings.stepper.increase"
+msgid "More: {{label}}"
+msgstr "Više: {{label}}"
 
 msgctxt "share.copied"
 msgid "Copied!"
@@ -2186,6 +3018,10 @@ msgctxt "status.retryingTransfer"
 msgid "Connection stalled, retrying ({{attempt}}/{{total}})…"
 msgstr "Veza je zastala, ponovni pokušaj ({{attempt}}/{{total}})…"
 
+msgctxt "status.retryingWithoutSignIn"
+msgid "Trying again without your Explore sign-in…"
+msgstr "Ponovni pokušaj bez vaše prijave u Istraži…"
+
 msgctxt "status.signingInWithExplore"
 msgid "Signing in with your Explore account…"
 msgstr "Prijava vašim računom iz Istraži…"
@@ -2289,6 +3125,22 @@ msgctxt "tray.tooltip"
 msgid "Creelbox"
 msgstr "Creelbox"
 
+msgctxt "update.availablePill"
+msgid "v{{version}} ready"
+msgstr "v{{version}} spremna"
+
+msgctxt "update.checkFailed"
+msgid "Could not check for updates"
+msgstr "Nije bilo moguće provjeriti ažuriranja"
+
+msgctxt "update.checkForUpdates"
+msgid "Check for updates"
+msgstr "Provjeri ažuriranja"
+
+msgctxt "update.checking"
+msgid "Checking…"
+msgstr "Provjera…"
+
 msgctxt "update.copied"
 msgid "Copied command to clipboard"
 msgstr "Naredba kopirana u međuspremnik"
@@ -2312,6 +3164,10 @@ msgstr "Preuzmi DMG ↗"
 msgctxt "update.downloading"
 msgid "Downloading…"
 msgstr "Preuzimanje…"
+
+msgctxt "update.downloadingPercent"
+msgid "Downloading {{percent}}%"
+msgstr "Preuzimanje {{percent}}%"
 
 msgctxt "update.install"
 msgid "Install & Restart"
@@ -2353,6 +3209,10 @@ msgctxt "update.upgrading"
 msgid "Upgrading…"
 msgstr "Nadogradnja…"
 
+msgctxt "update.upToDate"
+msgid "Up to date"
+msgstr "Ažurirano"
+
 #. Plural form "few" for hr: used for counts like 2, 3, 4, 22, 23, 24.
 msgctxt "videoCard.chapters_few"
 msgid "{{count}} chapters"
@@ -2373,12 +3233,12 @@ msgid "Loading…"
 msgstr "Učitavanje…"
 
 msgctxt "videoCodec.auto"
-msgid "Auto"
-msgstr "Automatski"
+msgid "Auto (AV1 first)"
+msgstr "Automatski (prvo AV1)"
 
 msgctxt "videoCodec.description"
-msgid "Which codec to take first among streams of the same height. Auto keeps yt-dlp's own order, which favours AV1, the smallest; H.264 plays on older TVs and phones."
-msgstr "Koji se kodek prvi uzima među tokovima iste visine. Automatski zadržava vlastiti redoslijed yt-dlp-a, koji favorizira AV1, najmanji; H.264 se reproducira na starijim televizorima i telefonima."
+msgid "Which codec to take first among streams of the same height. Auto keeps Creelbox's order: AV1 first, the smallest files, then VP9; H.264 plays on older TVs and phones."
+msgstr "Koji se kodek prvi uzima među tokovima iste visine. Automatski zadržava redoslijed programa Creelbox: prvo AV1, najmanje datoteke, zatim VP9; H.264 se reproducira na starijim televizorima i telefonima."
 
 msgctxt "videoCodec.h264"
 msgid "H.264 first"
@@ -2396,43 +3256,104 @@ msgctxt "videoCodec.vp9"
 msgid "VP9 first"
 msgstr "Prvo VP9"
 
-msgctxt "wizard.bulk.acceptedCount"
-msgid "Ready"
-msgstr "Spremno"
+msgctxt "wizard.blueprint.batchFootnote"
+msgid "Each video resolves your chosen tier independently"
+msgstr "Svaki videozapis zasebno razrješava odabranu razinu"
 
-msgctxt "wizard.bulk.description"
-msgid "Paste video, playlist, channel, search, or audio URLs. Creelbox will clean duplicates before queueing."
-msgstr "Zalijepite URL-ove videozapisa, popisa za reprodukciju, kanala, pretraga ili zvuka. Creelbox će ukloniti duplikate prije stavljanja u red."
+msgctxt "wizard.blueprint.collagePill"
+msgid "{{selected}} / {{total}} videos"
+msgstr "{{selected}} / {{total}} videozapisa"
 
-msgctxt "wizard.bulk.emptyPreview"
-msgid "Paste one or more URLs to preview the batch."
-msgstr "Zalijepite jedan ili više URL-ova za pregled skupa."
+msgctxt "wizard.blueprint.downloadNow"
+msgid "Download Now"
+msgstr "Preuzmi odmah"
 
-msgctxt "wizard.bulk.ignoredCount"
-msgid "Ignored"
-msgstr "Zanemareno"
+msgctxt "wizard.blueprint.items"
+msgid "Items"
+msgstr "Stavke"
 
-msgctxt "wizard.bulk.needsAtLeastOne"
-msgid "Add at least one supported URL to continue."
-msgstr "Dodajte barem jedan podržani URL za nastavak."
+msgctxt "wizard.blueprint.itemsCount"
+msgid "{{selected}} of {{total}} videos"
+msgstr "{{selected}} od {{total}} videozapisa"
 
-msgctxt "wizard.bulk.reject.duplicate"
-msgid "Duplicate"
-msgstr "Duplikat"
+msgctxt "wizard.blueprint.loadedCount"
+msgid "Playlist ({{count}} loaded)"
+msgstr "Popis za reprodukciju (učitano: {{count}})"
 
-msgctxt "wizard.bulk.textareaLabel"
-msgid "URL list"
-msgstr "Popis URL-ova"
+msgctxt "wizard.blueprint.mixedProfiles"
+msgid "Mixed profiles ({{count}})"
+msgstr "Mješoviti profili ({{count}})"
 
-msgctxt "wizard.bulk.textareaPlaceholder"
-msgid ""
-"https://example.com/video-1\n"
-"https://example.com/video-2\n"
-"https://example.com/video-3"
-msgstr ""
-"https://video.example/one\n"
-"https://video.example/two\n"
-"https://video.example/three"
+msgctxt "wizard.blueprint.none"
+msgid "None"
+msgstr "Nema"
+
+msgctxt "wizard.blueprint.noneSelected"
+msgid "None selected"
+msgstr "Ništa nije odabrano"
+
+msgctxt "wizard.blueprint.off"
+msgid "Off"
+msgstr "Isključeno"
+
+msgctxt "wizard.blueprint.perItem"
+msgid "Per item"
+msgstr "Po stavci"
+
+msgctxt "wizard.blueprint.perProfileFolders"
+msgid "Each profile's folder"
+msgstr "Mapa svakog profila"
+
+msgctxt "wizard.blueprint.pillWithSize"
+msgid "Blueprint · {{size}}"
+msgstr "Nacrt · {{size}}"
+
+msgctxt "wizard.blueprint.probedReady"
+msgid "Probed & ready"
+msgstr "Provjereno i spremno"
+
+#. Plural form "few" for hr: used for counts like 2, 3, 4, 22, 23, 24.
+msgctxt "wizard.blueprint.queueNowCount_few"
+msgid "Queue {{count}} Items Now"
+msgstr "Stavi {{count}} stavke u red odmah"
+
+#. Plural form "one" for hr: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "wizard.blueprint.queueNowCount_one"
+msgid "Queue {{count}} Item Now"
+msgstr "Stavi {{count}} stavku u red odmah"
+
+#. Plural form "other" for hr: used for counts like 0, 5, 6, 7, 8, 9.
+msgctxt "wizard.blueprint.queueNowCount_other"
+msgid "Queue {{count}} Items Now"
+msgstr "Stavi {{count}} stavki u red odmah"
+
+msgctxt "wizard.blueprint.sbChapters"
+msgid "Chapters"
+msgstr "Poglavlja"
+
+msgctxt "wizard.blueprint.sbRemove"
+msgid "Remove"
+msgstr "Ukloni"
+
+msgctxt "wizard.blueprint.sbWithCount"
+msgid "{{mode}} ({{count}})"
+msgstr "{{mode}} ({{count}})"
+
+msgctxt "wizard.blueprint.singleFootnote"
+msgid "Uses your chosen format and save options"
+msgstr "Koristi vaš odabrani format i mogućnosti spremanja"
+
+msgctxt "wizard.blueprint.singleItem"
+msgid "1 video"
+msgstr "1 videozapis"
+
+msgctxt "wizard.blueprint.singleTag"
+msgid "Single"
+msgstr "Pojedinačno"
+
+msgctxt "wizard.blueprint.trigger"
+msgid "Blueprint"
+msgstr "Nacrt"
 
 msgctxt "wizard.bulk.title"
 msgid "Bulk URLs"
@@ -2527,10 +3448,6 @@ msgctxt "wizard.confirm.labelVideo"
 msgid "Video"
 msgstr "Video"
 
-msgctxt "wizard.confirm.landIn"
-msgid "Your file will land in"
-msgstr "Vaša će datoteka biti spremljena u"
-
 #. Plural form "few" for hr: used for counts like 2, 3, 4, 22, 23, 24.
 msgctxt "wizard.confirm.landInMultiProfile_few"
 msgid "They'll land in the {{count}} destinations below"
@@ -2569,13 +3486,20 @@ msgctxt "wizard.confirm.profileBreakdownHeading"
 msgid "Profiles in this batch"
 msgstr "Profili u ovom skupu"
 
-msgctxt "wizard.confirm.pullIt"
-msgid "Pull it! ↓"
-msgstr "Preuzmi! ↓"
+#. Plural form "few" for hr: used for counts like 2, 3, 4, 22, 23, 24.
+msgctxt "wizard.confirm.queueCountButton_few"
+msgid "Queue {{count}} Items"
+msgstr "Stavi {{count}} stavke u red"
 
-msgctxt "wizard.confirm.pullItTooltip"
-msgid "Skips the queue — starts now, runs alongside other active downloads"
-msgstr "Preskače red — počinje odmah i izvodi se uz ostala aktivna preuzimanja"
+#. Plural form "one" for hr: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "wizard.confirm.queueCountButton_one"
+msgid "Queue {{count}} Item"
+msgstr "Stavi {{count}} stavku u red"
+
+#. Plural form "other" for hr: used for counts like 0, 5, 6, 7, 8, 9.
+msgctxt "wizard.confirm.queueCountButton_other"
+msgid "Queue {{count}} Items"
+msgstr "Stavi {{count}} stavki u red"
 
 msgctxt "wizard.confirm.readyHeadline"
 msgid "Ready to pull it in!"
@@ -2633,6 +3557,10 @@ msgctxt "wizard.folder.pictures"
 msgid "Pictures"
 msgstr "Slike"
 
+msgctxt "wizard.folder.subfolder.hint"
+msgid "Keeps playlists and batches cleanly organized"
+msgstr "Drži popise za reprodukciju i skupove uredno organiziranima"
+
 msgctxt "wizard.folder.subfolder.invalid"
 msgid "Folder name has invalid characters"
 msgstr "Naziv mape sadrži nevažeće znakove"
@@ -2648,6 +3576,14 @@ msgstr "Spremi u podmapu"
 msgctxt "wizard.folder.videos"
 msgid "Movies"
 msgstr "Filmovi"
+
+msgctxt "wizard.footer.skipToSave"
+msgid "Skip to Save & Queue"
+msgstr "Preskoči na Spremanje i red"
+
+msgctxt "wizard.footer.stepProgress"
+msgid "Step {{current}} of {{total}}"
+msgstr "Korak {{current}} od {{total}}"
 
 msgctxt "wizard.formats.audio"
 msgid "Audio"
@@ -2703,6 +3639,14 @@ msgstr "Provjera je ograničena"
 msgctxt "wizard.formats.botWall.retryCta"
 msgid "Retry"
 msgstr "Pokušaj ponovo"
+
+msgctxt "wizard.formats.codecFilter.all"
+msgid "All"
+msgstr "Sve"
+
+msgctxt "wizard.formats.codecFilter.label"
+msgid "Show one codec"
+msgstr "Prikaži jedan kodek"
 
 msgctxt "wizard.formats.convert.bitrate"
 msgid "Bitrate"
@@ -3140,25 +4084,53 @@ msgctxt "wizard.formats.savesAs.reset"
 msgid "WebM can't hold {{codec}}, so the file type went back to Auto."
 msgstr "WebM ne podržava {{codec}} pa je vrsta datoteke vraćena na Automatski."
 
-msgctxt "wizard.formats.savesAs.value"
-msgid "Saves as .{{ext}}"
-msgstr "Sprema se kao .{{ext}}"
-
 msgctxt "wizard.formats.sizeUnknown"
 msgid "Size unknown"
 msgstr "Veličina nepoznata"
 
-msgctxt "wizard.formats.skipToConfirm"
-msgid "Skip to confirm"
-msgstr "Preskoči na potvrdu"
-
-msgctxt "wizard.formats.skipToConfirmTooltip"
-msgid "Uses your saved preferences for all remaining steps. To change a setting, continue step by step instead — your choice will be saved for next time."
-msgstr "Koristi vaše spremljene postavke za sve preostale korake. Da biste promijenili postavku, nastavite korak po korak — vaš će odabir biti spremljen za sljedeći put."
-
 msgctxt "wizard.formats.sniffing"
 msgid "Sniffing out the best formats for you…"
 msgstr "Traženje najboljih formata za vas…"
+
+msgctxt "wizard.formats.table.bitrate"
+msgid "Bitrate"
+msgstr "Brzina prijenosa"
+
+msgctxt "wizard.formats.table.choose"
+msgid "Choose a stream"
+msgstr "Odaberite tok"
+
+msgctxt "wizard.formats.table.codec"
+msgid "Codec"
+msgstr "Kodek"
+
+msgctxt "wizard.formats.table.details"
+msgid "Details"
+msgstr "Pojedinosti"
+
+msgctxt "wizard.formats.table.fps"
+msgid "FPS"
+msgstr "FPS"
+
+msgctxt "wizard.formats.table.notes"
+msgid "Notes"
+msgstr "Napomene"
+
+msgctxt "wizard.formats.table.quality"
+msgid "Quality"
+msgstr "Kvaliteta"
+
+msgctxt "wizard.formats.table.range"
+msgid "Range"
+msgstr "Raspon"
+
+msgctxt "wizard.formats.table.resolution"
+msgid "Resolution"
+msgstr "Razlučivost"
+
+msgctxt "wizard.formats.table.size"
+msgid "Size"
+msgstr "Veličina"
 
 msgctxt "wizard.formats.total"
 msgid "Total"
@@ -3171,6 +4143,14 @@ msgstr "Video"
 msgctxt "wizard.formats.withAudio"
 msgid "with audio"
 msgstr "sa zvukom"
+
+msgctxt "wizard.header.backToExplore"
+msgid "Explore"
+msgstr "Istraži"
+
+msgctxt "wizard.header.backToUrlDeck"
+msgid "URL Deck"
+msgstr "URL ploča"
 
 msgctxt "wizard.listPrompt.backgroundHint"
 msgid "With {{profileName}}. If it has more than {{count}} videos, Downloads asks how many."
@@ -3287,6 +4267,14 @@ msgstr "Postavite samo videozapis koji ste otvorili. Popis se ne učitava."
 msgctxt "wizard.listPrompt.withProfile"
 msgid "With {{profileName}}"
 msgstr "Profil: {{profileName}}"
+
+msgctxt "wizard.options.outputTitle"
+msgid "Output & Metadata Options"
+msgstr "Mogućnosti izlaza i metapodataka"
+
+msgctxt "wizard.options.sponsorBlockTitle"
+msgid "SponsorBlock Filtering"
+msgstr "Filtriranje SponsorBlockom"
 
 msgctxt "wizard.output.embedChapters.description"
 msgid "Chapter markers navigable in any modern player."
@@ -3546,6 +4534,14 @@ msgctxt "wizard.playlist.headingGeneric"
 msgid "Videos to download"
 msgstr "Videozapisi za preuzimanje"
 
+msgctxt "wizard.playlist.inlineBatchDefault"
+msgid "Batch default"
+msgstr "Zadano za skup"
+
+msgctxt "wizard.playlist.inlineProfilesToggle"
+msgid "Inline per-item profiles"
+msgstr "Ugrađeni profili po stavci"
+
 #. Plural form "few" for hr: used for counts like 2, 3, 4, 22, 23, 24.
 msgctxt "wizard.playlist.itemCount_few"
 msgid "{{count}} videos"
@@ -3560,36 +4556,6 @@ msgstr "{{count}} videozapis"
 msgctxt "wizard.playlist.itemCount_other"
 msgid "{{count}} videos"
 msgstr "{{count}} videozapisa"
-
-#. Plural form "few" for hr: used for counts like 2, 3, 4, 22, 23, 24.
-msgctxt "wizard.playlist.itemCountAudio_few"
-msgid "{{count}} tracks"
-msgstr "{{count}} zapisa"
-
-#. Plural form "one" for hr: used for counts like 1, 21, 31, 41, 51, 61.
-msgctxt "wizard.playlist.itemCountAudio_one"
-msgid "{{count}} track"
-msgstr "{{count}} zapis"
-
-#. Plural form "other" for hr: used for counts like 0, 5, 6, 7, 8, 9.
-msgctxt "wizard.playlist.itemCountAudio_other"
-msgid "{{count}} tracks"
-msgstr "{{count}} zapisa"
-
-#. Plural form "few" for hr: used for counts like 2, 3, 4, 22, 23, 24.
-msgctxt "wizard.playlist.itemCountBulk_few"
-msgid "{{count}} URLs"
-msgstr "{{count}} URL-a"
-
-#. Plural form "one" for hr: used for counts like 1, 21, 31, 41, 51, 61.
-msgctxt "wizard.playlist.itemCountBulk_one"
-msgid "{{count}} URL"
-msgstr "{{count}} URL"
-
-#. Plural form "other" for hr: used for counts like 0, 5, 6, 7, 8, 9.
-msgctxt "wizard.playlist.itemCountBulk_other"
-msgid "{{count}} URLs"
-msgstr "{{count}} URL-ova"
 
 msgctxt "wizard.playlist.loadingItems"
 msgid "Fetching playlist…"
@@ -3673,6 +4639,10 @@ msgctxt "wizard.playlist.rangeApply"
 msgid "Apply range"
 msgstr "Primijeni raspon"
 
+msgctxt "wizard.playlist.rangeApplyShort"
+msgid "Apply"
+msgstr "Primijeni"
+
 msgctxt "wizard.playlist.rangeFrom"
 msgid "From"
 msgstr "Od"
@@ -3715,24 +4685,33 @@ msgctxt "wizard.playlist.restore"
 msgid "Restore"
 msgstr "Vrati"
 
+msgctxt "wizard.playlist.rowSelectionTip"
+msgid "Tip: Click any row to toggle selection"
+msgstr "Savjet: Kliknite bilo koji redak za uključivanje ili isključivanje odabira"
+
+msgctxt "wizard.playlist.searchClear"
+msgid "Clear search"
+msgstr "Očisti pretragu"
+
+msgctxt "wizard.playlist.searchEmptyDesc"
+msgid "Try another keyword or clear the filter to show all loaded items."
+msgstr "Pokušajte s drugom ključnom riječi ili očistite filtar da biste prikazali sve učitane stavke."
+
+msgctxt "wizard.playlist.searchEmptyTitle"
+msgid "No matching items"
+msgstr "Nema odgovarajućih stavki"
+
+msgctxt "wizard.playlist.searchPlaceholder"
+msgid "Filter playlist tracks by song, artist, or URL…"
+msgstr "Filtrirajte zapise na popisu po pjesmi, izvođaču ili URL-u…"
+
 msgctxt "wizard.playlist.selectAll"
 msgid "Select all"
 msgstr "Odaberi sve"
 
-#. Plural form "few" for hr: used for counts like 2, 3, 4, 22, 23, 24.
-msgctxt "wizard.playlist.selectedCount_few"
-msgid "{{count}} selected"
-msgstr "Odabrano: {{count}}"
-
-#. Plural form "one" for hr: used for counts like 1, 21, 31, 41, 51, 61.
-msgctxt "wizard.playlist.selectedCount_one"
-msgid "{{count}} selected"
-msgstr "Odabrano: {{count}}"
-
-#. Plural form "other" for hr: used for counts like 0, 5, 6, 7, 8, 9.
-msgctxt "wizard.playlist.selectedCount_other"
-msgid "{{count}} selected"
-msgstr "Odabrano: {{count}}"
+msgctxt "wizard.playlist.selectedTotalTag"
+msgid "{{selected}} of {{total}} selected"
+msgstr "Odabrano {{selected}} od {{total}}"
 
 msgctxt "wizard.playlist.selectNone"
 msgid "Select none"
@@ -3741,6 +4720,10 @@ msgstr "Poništi odabir"
 msgctxt "wizard.playlist.sortApi"
 msgid "Playlist order"
 msgstr "Redoslijed popisa"
+
+msgctxt "wizard.playlist.sortDurationAsc"
+msgid "Shortest"
+msgstr "Najkraće"
 
 msgctxt "wizard.playlist.sortFetchingDates"
 msgid "Fetching upload dates…"
@@ -3812,6 +4795,10 @@ msgstr "{{count}} stavka"
 msgctxt "wizard.playlistPresets.itemCount_other"
 msgid "{{count}} items"
 msgstr "{{count}} stavki"
+
+msgctxt "wizard.playlistPresets.selectedCount"
+msgid "{{count}} selected"
+msgstr "Odabrano: {{count}}"
 
 msgctxt "wizard.playlistPresets.subhead"
 msgid "Each video resolves the chosen tier independently — heterogeneous playlists work without surprises."
@@ -3890,10 +4877,6 @@ msgstr "Promijeni globalno"
 msgctxt "wizard.profileEditor.action.chooseFolder"
 msgid "Choose destination folder"
 msgstr "Odaberi odredišnu mapu"
-
-msgctxt "wizard.profileEditor.action.chooseIcon"
-msgid "Choose profile icon"
-msgstr "Odaberi ikonu profila"
 
 msgctxt "wizard.profileEditor.action.removeLanguage"
 msgid "Remove {{code}}"
@@ -4023,6 +5006,10 @@ msgctxt "wizard.profileEditor.dialogTitle"
 msgid "Download Profile"
 msgstr "Profil preuzimanja"
 
+msgctxt "wizard.profileEditor.dialogTitleNamed"
+msgid "Edit profile — {{profileName}}"
+msgstr "Uredi profil — {{profileName}}"
+
 msgctxt "wizard.profileEditor.error.changeGlobalDestination"
 msgid "Could not change global destination."
 msgstr "Globalno odredište nije bilo moguće promijeniti."
@@ -4059,10 +5046,6 @@ msgctxt "wizard.profileEditor.field.languages"
 msgid "Languages"
 msgstr "Jezici"
 
-msgctxt "wizard.profileEditor.field.name"
-msgid "Profile name"
-msgstr "Naziv profila"
-
 msgctxt "wizard.profileEditor.field.nameAndIcon"
 msgid "Profile name and icon"
 msgstr "Naziv i ikona profila"
@@ -4074,6 +5057,14 @@ msgstr "Izvorni zvuk"
 msgctxt "wizard.profileEditor.field.overridePath"
 msgid "Profile override path"
 msgstr "Putanja zamjene profila"
+
+msgctxt "wizard.profileEditor.field.pinToUrl"
+msgid "Pin to URL quick profiles"
+msgstr "Prikvači na brze profile URL-a"
+
+msgctxt "wizard.profileEditor.field.pinToUrlHint"
+msgid "Show in the 1-click switch bar on the URL screen (max {{count}})"
+msgstr "Prikaži u traci za prebacivanje jednim klikom na zaslonu URL-a (maks. {{count}})"
 
 msgctxt "wizard.profileEditor.field.quality"
 msgid "Quality"
@@ -4123,6 +5114,10 @@ msgctxt "wizard.profileEditor.goal.smartTv.tag"
 msgid "MP4 · H.264"
 msgstr "MP4 · H.264"
 
+msgctxt "wizard.profileEditor.howProfilePicks"
+msgid "How this profile picks"
+msgstr "Kako ovaj profil bira"
+
 msgctxt "wizard.profileEditor.icon.archive"
 msgid "Archive"
 msgstr "Arhiva"
@@ -4162,6 +5157,10 @@ msgstr "Podcast"
 msgctxt "wizard.profileEditor.icon.video"
 msgid "Video"
 msgstr "Video"
+
+msgctxt "wizard.profileEditor.iconSelected"
+msgid "Icon: {{label}}"
+msgstr "Ikona: {{label}}"
 
 msgctxt "wizard.profileEditor.mediaMode.audioOnly.description"
 msgid "Music or podcasts"
@@ -4211,14 +5210,6 @@ msgctxt "wizard.profileEditor.note.subtitlesOnly"
 msgid "This profile queues subtitle files only. Video, audio, SponsorBlock, and media conversion are skipped."
 msgstr "Ovaj profil stavlja u red samo datoteke s titlovima. Video, zvuk, SponsorBlock i pretvorba medija se preskaču."
 
-msgctxt "wizard.profileEditor.panel.advanced.description"
-msgid "Profiles inherit the global destination unless you set a profile override."
-msgstr "Profili nasljeđuju globalno odredište osim ako postavite zamjenu profila."
-
-msgctxt "wizard.profileEditor.panel.advanced.title"
-msgid "Advanced options"
-msgstr "Napredne mogućnosti"
-
 msgctxt "wizard.profileEditor.panel.downloadType.description"
 msgid "Choose the primary way you want to download."
 msgstr "Odaberite primarni način preuzimanja."
@@ -4226,6 +5217,14 @@ msgstr "Odaberite primarni način preuzimanja."
 msgctxt "wizard.profileEditor.panel.downloadType.title"
 msgid "Download type"
 msgstr "Vrsta preuzimanja"
+
+msgctxt "wizard.profileEditor.panel.extras.description"
+msgid "The extra files this profile writes, and the parts it skips."
+msgstr "Dodatne datoteke koje ovaj profil zapisuje i dijelovi koje preskače."
+
+msgctxt "wizard.profileEditor.panel.extras.title"
+msgid "Extras"
+msgstr "Dodaci"
 
 msgctxt "wizard.profileEditor.panel.identity.description"
 msgid "Name and icon shown in Quick Download, Bulk URLs, and profile lists."
@@ -4253,6 +5252,14 @@ msgstr "Uključeno: {{count}}"
 msgctxt "wizard.profileEditor.panel.output.title"
 msgid "Output options"
 msgstr "Mogućnosti izlaza"
+
+msgctxt "wizard.profileEditor.panel.saving.description"
+msgid "Where this profile saves, and the name each file takes."
+msgstr "Gdje ovaj profil sprema i koji naziv dobiva svaka datoteka."
+
+msgctxt "wizard.profileEditor.panel.saving.title"
+msgid "Where it saves"
+msgstr "Gdje se sprema"
 
 msgctxt "wizard.profileEditor.panel.sponsorBlock.title"
 msgid "SponsorBlock"
@@ -4306,6 +5313,34 @@ msgctxt "wizard.profileEditor.subtitleSource.manualOnly"
 msgid "Manual only"
 msgstr "Samo ručni"
 
+msgctxt "wizard.profileEditor.tabBadge.audio"
+msgid "Audio"
+msgstr "Audio"
+
+msgctxt "wizard.profileEditor.tabBadge.best"
+msgid "Best"
+msgstr "Najbolje"
+
+msgctxt "wizard.profileEditor.tabBadge.subtitles"
+msgid "Subs"
+msgstr "Titlovi"
+
+msgctxt "wizard.profileEditor.tabs.basics"
+msgid "Basics & Media"
+msgstr "Osnove i mediji"
+
+msgctxt "wizard.profileEditor.tabs.extras"
+msgid "Extras & SB"
+msgstr "Dodaci i SB"
+
+msgctxt "wizard.profileEditor.tabs.save"
+msgid "Where it saves"
+msgstr "Gdje se sprema"
+
+msgctxt "wizard.profileEditor.tabs.subtitles"
+msgid "Subtitles"
+msgstr "Titlovi"
+
 msgctxt "wizard.profileSwitchRow.helpAria"
 msgid "{{label}} help"
 msgstr "{{label}} – pomoć"
@@ -4333,14 +5368,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.areas.subtitles"
 msgid "subtitles"
 msgstr "titlovi"
-
-msgctxt "wizard.review.callout.body"
-msgid "Subtitles, SponsorBlock, extras like the thumbnail, folder and file name used to be separate steps. Click a row to change it."
-msgstr "Titlovi, SponsorBlock, dodaci poput sličice, mapa i naziv datoteke prije su bili zasebni koraci. Kliknite redak da ga promijenite."
-
-msgctxt "wizard.review.callout.title"
-msgid "All the other settings are on this page now"
-msgstr "Sve ostale postavke sada su na ovoj stranici"
 
 msgctxt "wizard.review.changed"
 msgid "Changed from {{profile}}: {{areas}}. Applies to this download only."
@@ -4389,10 +5416,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.rows.subtitles"
 msgid "Subtitles"
 msgstr "Titlovi"
-
-msgctxt "wizard.review.rowsHeading"
-msgid "Everything else"
-msgstr "Sve ostalo"
 
 msgctxt "wizard.review.save.action"
 msgid "Save profile"
@@ -4530,9 +5553,17 @@ msgctxt "wizard.steps.folder"
 msgid "Save"
 msgstr "Spremi"
 
+msgctxt "wizard.steps.formatAndQuality"
+msgid "Format & Quality"
+msgstr "Format i kvaliteta"
+
 msgctxt "wizard.steps.formats"
 msgid "Format"
 msgstr "Format"
+
+msgctxt "wizard.steps.options"
+msgid "SponsorBlock & Output"
+msgstr "SponsorBlock i izlaz"
 
 msgctxt "wizard.steps.output"
 msgid "Output"
@@ -4558,6 +5589,10 @@ msgctxt "wizard.steps.review"
 msgid "Review"
 msgstr "Pregled"
 
+msgctxt "wizard.steps.saveAndQueue"
+msgid "Save & Queue"
+msgstr "Spremanje i red"
+
 msgctxt "wizard.steps.sponsorblock"
 msgid "SponsorBlock"
 msgstr "SponsorBlock"
@@ -4569,6 +5604,10 @@ msgstr "Titlovi"
 msgctxt "wizard.steps.url"
 msgid "URL"
 msgstr "URL"
+
+msgctxt "wizard.stepsNav"
+msgid "Download steps"
+msgstr "Koraci preuzimanja"
 
 msgctxt "wizard.subtitles.autoAssNote"
 msgid "Auto-captions will be saved as SRT instead of ASS — for YouTube videos they're cleaned of rolling-cue duplication, which our ASS converter can't replicate yet."
@@ -4638,13 +5677,53 @@ msgctxt "wizard.subtitles.sectionManual"
 msgid "Manual"
 msgstr "Ručni"
 
+msgctxt "wizard.summary.estimated"
+msgid "Estimated"
+msgstr "Procijenjeno"
+
+msgctxt "wizard.summary.extras"
+msgid "Extras"
+msgstr "Dodaci"
+
+msgctxt "wizard.summary.format"
+msgid "Format"
+msgstr "Format"
+
+msgctxt "wizard.summary.label"
+msgid "What this download will do"
+msgstr "Što će ovo preuzimanje učiniti"
+
+msgctxt "wizard.summary.notSet"
+msgid "Not set"
+msgstr "Nije postavljeno"
+
+msgctxt "wizard.summary.savingTo"
+msgid "Saving to"
+msgstr "Spremanje u"
+
+msgctxt "wizard.summary.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "wizard.summary.subtitles"
+msgid "Subtitles"
+msgstr "Titlovi"
+
+msgctxt "wizard.summary.unknownSize"
+msgid "Not known"
+msgstr "Nepoznato"
+
+msgctxt "wizard.summary.untitled"
+msgid "Not probed yet"
+msgstr "Još nije provjereno"
+
 msgctxt "wizard.tabsNavAria"
 msgid "Download profile navigation"
 msgstr "Navigacija profila preuzimanja"
 
-msgctxt "wizard.url.advanced"
-msgid "Advanced"
-msgstr "Napredno"
+msgctxt "wizard.title"
+msgid "Interactive Download"
+msgstr "Interaktivno preuzimanje"
 
 msgctxt "wizard.url.autoRemoveCompleted.description"
 msgid "Takes a download off the Downloads list a few seconds after it finishes. The files stay in your folder; failed and cancelled downloads stay in the list."
@@ -4665,14 +5744,6 @@ msgstr "Ponovi neuspjela preuzimanja"
 msgctxt "wizard.url.autoRetry.unit"
 msgid "times"
 msgstr "puta"
-
-msgctxt "wizard.url.bulkButton"
-msgid "Bulk URLs"
-msgstr "Više URL-ova"
-
-msgctxt "wizard.url.bulkTooltip"
-msgid "Add and queue multiple URLs."
-msgstr "Dodajte i stavite u red više URL-ova."
 
 msgctxt "wizard.url.clearAria"
 msgid "Clear URL"
@@ -4698,10 +5769,6 @@ msgctxt "wizard.url.clipboard.readFailed"
 msgid "Couldn't read the clipboard — paste the link into the field instead"
 msgstr "Međuspremnik nije moguće pročitati — zalijepite poveznicu u polje"
 
-msgctxt "wizard.url.clipboard.replacedLink"
-msgid "Replaced with copied link"
-msgstr "Zamijenjeno kopiranom poveznicom"
-
 msgctxt "wizard.url.clipboard.toggle"
 msgid "Watch clipboard"
 msgstr "Prati međuspremnik"
@@ -4709,10 +5776,6 @@ msgstr "Prati međuspremnik"
 msgctxt "wizard.url.clipboard.toggleDescription"
 msgid "Auto-fill the URL field when you copy a video link."
 msgstr "Automatski ispunjava polje URL-a kad kopirate poveznicu na videozapis."
-
-msgctxt "wizard.url.clipboard.undo"
-msgid "Undo"
-msgstr "Poništi"
 
 msgctxt "wizard.url.closeToTray.toggle"
 msgid "Hide to tray on close"
@@ -4778,10 +5841,6 @@ msgctxt "wizard.url.cookies.enabledButNoFile"
 msgid "Pick a file to use cookies"
 msgstr "Odaberite datoteku za korištenje kolačića"
 
-msgctxt "wizard.url.cookies.exploreDescription"
-msgid "Uses your Explore sign-in only when a download needs it."
-msgstr "Koristi vašu prijavu u Istraži samo kad je preuzimanje treba."
-
 msgctxt "wizard.url.cookies.exploreDisabled"
 msgid "The Explore tab is off, so downloads don't use your Explore sign-in. Turn it on under Explore below."
 msgstr "Kartica Istraži je isključena pa preuzimanja ne koriste vašu prijavu u Istraži. Uključite je pod Istraži u nastavku."
@@ -4810,6 +5869,22 @@ msgctxt "wizard.url.cookies.placeholder"
 msgid "No file selected"
 msgstr "Nije odabrana datoteka"
 
+msgctxt "wizard.url.cookies.profileHelp"
+msgid "For a browser that isn't listed, like Floorp, Helium or Falkon, pick the one it's built on (Firefox or Chromium) and choose its profile folder. If you don't see the folder, type its path in the folder dialog."
+msgstr "Za preglednik koji nije na popisu, kao što su Floorp, Helium ili Falkon, odaberite onaj na kojem se temelji (Firefox ili Chromium) i odaberite njegovu mapu profila. Ako ne vidite mapu, upišite njezinu putanju u dijaloškom okviru mape."
+
+msgctxt "wizard.url.cookies.profileHiddenLinux"
+msgid "Profile folders are hidden: press Ctrl+H in the folder dialog to show them."
+msgstr "Mape profila su skrivene: pritisnite Ctrl+H u dijaloškom okviru mape da biste ih prikazali."
+
+msgctxt "wizard.url.cookies.profileLabel"
+msgid "Profile folder (optional)"
+msgstr "Mapa profila (neobavezno)"
+
+msgctxt "wizard.url.cookies.profilePlaceholder"
+msgid "The browser's default profile"
+msgstr "Zadani profil preglednika"
+
 msgctxt "wizard.url.cookies.recommended"
 msgid "Recommended"
 msgstr "Preporučeno"
@@ -4817,6 +5892,14 @@ msgstr "Preporučeno"
 msgctxt "wizard.url.cookies.risk"
 msgid "Risk: a cookies.txt contains every logged-in session for that browser — keep it private."
 msgstr "Rizik: cookies.txt sadrži sve prijavljene sesije tog preglednika — čuvajte ga privatnim."
+
+msgctxt "wizard.url.cookies.signInStoppedWorking"
+msgid "{{site}} stopped working with your sign-in"
+msgstr "{{site}} je prestao raditi s vašom prijavom"
+
+msgctxt "wizard.url.cookies.signInStoppedWorkingDetail"
+msgid "Downloads from {{site}} now run signed out. Sign in to {{site}} again in <explore>Explore</explore>, and Creelbox will use it."
+msgstr "Preuzimanja s web-mjesta {{site}} sada se izvode bez prijave. Ponovo se prijavite na {{site}} u kartici <explore>Istraži</explore> i Creelbox će koristiti tu prijavu."
 
 msgctxt "wizard.url.cookies.sourceBrowser"
 msgid "Browser"
@@ -4841,6 +5924,217 @@ msgstr "Isključeno"
 msgctxt "wizard.url.cookies.toggleDescription"
 msgid "Helps with videos your own account can watch, like your private videos."
 msgstr "Pomaže kod videozapisa koje može gledati vaš račun, poput privatnih videozapisa."
+
+msgctxt "wizard.url.cookies.useSignInAgain"
+msgid "Use my sign-in again"
+msgstr "Ponovo koristi moju prijavu"
+
+msgctxt "wizard.url.deck.allProfiles"
+msgid "All {{count}} profiles & custom"
+msgstr "Svih {{count}} profila i prilagođeni"
+
+msgctxt "wizard.url.deck.autoDownloadHint"
+msgid "A link you copy starts straight away with {{profileName}}"
+msgstr "Poveznica koju kopirate pokreće se odmah s profilom {{profileName}}"
+
+msgctxt "wizard.url.deck.autoDownloadTitle"
+msgid "Auto-download copied links"
+msgstr "Automatsko preuzimanje kopiranih poveznica"
+
+msgctxt "wizard.url.deck.batchPlaceholder"
+msgid "Paste multiple URLs (one per line) — Creelbox automatically removes duplicates…"
+msgstr "Zalijepite više URL-ova (jedan po retku) — Creelbox automatski uklanja duplikate…"
+
+#. Plural form "few" for hr: used for counts like 2, 3, 4, 22, 23, 24.
+msgctxt "wizard.url.deck.batchPull_few"
+msgid "Pull {{count}} URLs"
+msgstr "Preuzmi {{count}} URL-a"
+
+#. Plural form "one" for hr: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "wizard.url.deck.batchPull_one"
+msgid "Pull {{count}} URL"
+msgstr "Preuzmi {{count}} URL"
+
+#. Plural form "other" for hr: used for counts like 0, 5, 6, 7, 8, 9.
+msgctxt "wizard.url.deck.batchPull_other"
+msgid "Pull {{count}} URLs"
+msgstr "Preuzmi {{count}} URL-ova"
+
+#. Plural form "few" for hr: used for counts like 2, 3, 4, 22, 23, 24.
+msgctxt "wizard.url.deck.batchReady_few"
+msgid "Ready {{count}} URLs"
+msgstr "Spremna {{count}} URL-a"
+
+#. Plural form "one" for hr: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "wizard.url.deck.batchReady_one"
+msgid "Ready {{count}} URL"
+msgstr "Spreman {{count}} URL"
+
+#. Plural form "other" for hr: used for counts like 0, 5, 6, 7, 8, 9.
+msgctxt "wizard.url.deck.batchReady_other"
+msgid "Ready {{count}} URLs"
+msgstr "Spremno {{count}} URL-ova"
+
+msgctxt "wizard.url.deck.batchRemove"
+msgid "Remove {{url}}"
+msgstr "Ukloni {{url}}"
+
+msgctxt "wizard.url.deck.batchScope"
+msgid "Applies the active profile to every item"
+msgstr "Primjenjuje aktivni profil na svaku stavku"
+
+msgctxt "wizard.url.deck.clipboardDismiss"
+msgid "Dismiss"
+msgstr "Odbaci"
+
+msgctxt "wizard.url.deck.clipboardTitle"
+msgid "Link on clipboard"
+msgstr "Poveznica u međuspremniku"
+
+msgctxt "wizard.url.deck.clipboardUse"
+msgid "Use link"
+msgstr "Upotrijebi poveznicu"
+
+#. Plural form "few" for hr: used for counts like 2, 3, 4, 22, 23, 24.
+msgctxt "wizard.url.deck.dedupe_few"
+msgid "{{count}} duplicates cleaned"
+msgstr "Uklonjena {{count}} duplikata"
+
+#. Plural form "one" for hr: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "wizard.url.deck.dedupe_one"
+msgid "{{count}} duplicate cleaned"
+msgstr "Uklonjen {{count}} duplikat"
+
+#. Plural form "other" for hr: used for counts like 0, 5, 6, 7, 8, 9.
+msgctxt "wizard.url.deck.dedupe_other"
+msgid "{{count}} duplicates cleaned"
+msgstr "Uklonjeno {{count}} duplikata"
+
+msgctxt "wizard.url.deck.headingAccent"
+msgid "pull it clean."
+msgstr "preuzmite čisto."
+
+msgctxt "wizard.url.deck.headingLead"
+msgid "Drop a link,"
+msgstr "Ubaci poveznicu,"
+
+msgctxt "wizard.url.deck.modeBatch"
+msgid "Batch Paste"
+msgstr "Skupno lijepljenje"
+
+msgctxt "wizard.url.deck.modeLabel"
+msgid "One link or a list"
+msgstr "Jedna poveznica ili popis"
+
+msgctxt "wizard.url.deck.modeSmart"
+msgid "Smart URL"
+msgstr "Pametni URL"
+
+msgctxt "wizard.url.deck.output"
+msgid "Output"
+msgstr "Izlaz"
+
+#. Plural form "few" for hr: used for counts like 2, 3, 4, 22, 23, 24.
+msgctxt "wizard.url.deck.peekEntries_few"
+msgid "{{count}} items"
+msgstr "{{count}} stavke"
+
+#. Plural form "one" for hr: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "wizard.url.deck.peekEntries_one"
+msgid "{{count}} item"
+msgstr "{{count}} stavka"
+
+#. Plural form "other" for hr: used for counts like 0, 5, 6, 7, 8, 9.
+msgctxt "wizard.url.deck.peekEntries_other"
+msgid "{{count}} items"
+msgstr "{{count}} stavki"
+
+msgctxt "wizard.url.deck.peekFailed"
+msgid "Could not read this link. The buttons below still work."
+msgstr "Nije bilo moguće pročitati ovu poveznicu. Gumbi u nastavku i dalje rade."
+
+msgctxt "wizard.url.deck.peekLooking"
+msgid "Reading the link…"
+msgstr "Čitanje poveznice…"
+
+msgctxt "wizard.url.deck.peekPickTracks"
+msgid "Pick tracks"
+msgstr "Odaberite zapise"
+
+msgctxt "wizard.url.deck.peekSizeApprox"
+msgid "~{{size}} est."
+msgstr "~{{size}} procj."
+
+msgctxt "wizard.url.deck.peekWillPull"
+msgid "Will pull: {{what}}"
+msgstr "Preuzet će se: {{what}}"
+
+msgctxt "wizard.url.deck.pinnedDockCount"
+msgid "{{used}} / {{total}} pinned"
+msgstr "Prikvačeno {{used}} / {{total}}"
+
+msgctxt "wizard.url.deck.pinnedDockMeta"
+msgid "Drag cards here to reorder • Click pin on any profile below"
+msgstr "Povucite kartice ovamo za promjenu redoslijeda • Kliknite pribadaču na bilo kojem profilu u nastavku"
+
+msgctxt "wizard.url.deck.pinnedDockTitle"
+msgid "URL quick profiles — 1-click switch"
+msgstr "Brzi profili URL-a — prebacivanje jednim klikom"
+
+msgctxt "wizard.url.deck.placeholder"
+msgid "Paste any URL — or multiple links (one per line)…"
+msgstr "Zalijepite bilo koji URL — ili više poveznica (jednu po retku)…"
+
+msgctxt "wizard.url.deck.pullsClear"
+msgid "Clear completed"
+msgstr "Očisti dovršeno"
+
+#. Plural form "few" for hr: used for counts like 2, 3, 4, 22, 23, 24.
+msgctxt "wizard.url.deck.pullsMore_few"
+msgid "{{count}} more in Downloads"
+msgstr "Još {{count}} u Preuzimanjima"
+
+#. Plural form "one" for hr: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "wizard.url.deck.pullsMore_one"
+msgid "{{count}} more in Downloads"
+msgstr "Još {{count}} u Preuzimanjima"
+
+#. Plural form "other" for hr: used for counts like 0, 5, 6, 7, 8, 9.
+msgctxt "wizard.url.deck.pullsMore_other"
+msgid "{{count}} more in Downloads"
+msgstr "Još {{count}} u Preuzimanjima"
+
+msgctxt "wizard.url.deck.pullsOpen"
+msgid "Open Downloads"
+msgstr "Otvori Preuzimanja"
+
+msgctxt "wizard.url.deck.pullsTitle"
+msgid "Active & recent pulls"
+msgstr "Aktivna i nedavna preuzimanja"
+
+msgctxt "wizard.url.deck.quickProfiles"
+msgid "Quick profiles — 1-click switch"
+msgstr "Brzi profili — prebacivanje jednim klikom"
+
+msgctxt "wizard.url.deck.ready"
+msgid "YouTube & 2,000+ sites ready"
+msgstr "YouTube i više od 2000 web-mjesta spremni"
+
+msgctxt "wizard.url.deck.smartDisabledHint"
+msgid "Batch mode stays on while multiple links are in the box."
+msgstr "Skupni način ostaje uključen dok je u polju više poveznica."
+
+msgctxt "wizard.url.deck.subtitle"
+msgid "Paste a single video, playlist, or multiple URLs — Creelbox adapts automatically."
+msgstr "Zalijepite pojedinačni videozapis, popis za reprodukciju ili više URL-ova — Creelbox se automatski prilagođava."
+
+msgctxt "wizard.url.deck.switchProfile"
+msgid "Switch profile"
+msgstr "Promijeni profil"
+
+msgctxt "wizard.url.deck.title"
+msgid "URL stream deck"
+msgstr "URL ploča za preuzimanje"
 
 msgctxt "wizard.url.downloadConnections.description"
 msgid "Speeds up large downloads by fetching several parts of a video at once. Higher values raise the chance a site limits you."
@@ -4962,14 +6256,6 @@ msgctxt "wizard.url.hotkey.reset"
 msgid "Reset to default"
 msgstr "Vrati na zadano"
 
-msgctxt "wizard.url.hotkey.sectionDescription"
-msgid "Download whatever link you copy, from any app, without opening Creelbox."
-msgstr "Preuzmite bilo koju poveznicu koju kopirate, iz bilo koje aplikacije, bez otvaranja Creelboxja."
-
-msgctxt "wizard.url.hotkey.sectionTitle"
-msgid "Global hotkey"
-msgstr "Globalni prečac"
-
 msgctxt "wizard.url.hotkey.test"
 msgid "Test"
 msgstr "Testiraj"
@@ -5018,17 +6304,9 @@ msgctxt "wizard.url.limitRate.off"
 msgid "Off"
 msgstr "Isključeno"
 
-msgctxt "wizard.url.mascotBusy"
-msgid "Downloading in the background… I can multitask 😎"
-msgstr "Preuzimam u pozadini… mogu raditi više stvari odjednom 😎"
-
 msgctxt "wizard.url.mascotCollection"
 msgid "Quick queues loaded items with {{profileName}}. Interactive lets you inspect or select items first."
 msgstr "Brzo preuzimanje stavlja u red učitane stavke s profilom {{profileName}}. Interaktivno vam omogućuje da prvo pregledate ili odaberete stavke."
-
-msgctxt "wizard.url.mascotIdle"
-msgid "Drop a link and let Creelbox pull it ✨"
-msgstr "Zalijepite poveznicu i pustite da je Creelbox preuzme ✨"
 
 msgctxt "wizard.url.mascotSingle"
 msgid "Quick starts one download with {{profileName}}. Use Interactive for one-off changes."
@@ -5130,17 +6408,9 @@ msgctxt "wizard.url.openedLink.added"
 msgid "Link opened in Creelbox"
 msgstr "Poveznica otvorena u aplikaciji Creelbox"
 
-msgctxt "wizard.url.openedLink.replaced"
-msgid "Replaced with the link opened in Creelbox"
-msgstr "Zamijenjeno poveznicom otvorenom u aplikaciji Creelbox"
-
 msgctxt "wizard.url.pasteLink"
 msgid "Paste link"
 msgstr "Zalijepi poveznicu"
-
-msgctxt "wizard.url.placeholder"
-msgid "https://..."
-msgstr "https://..."
 
 msgctxt "wizard.url.playlistProbeLimit.current"
 msgid "Current limit: {{count}} items"
@@ -5266,9 +6536,17 @@ msgctxt "wizard.url.playlistScope.to"
 msgid "to"
 msgstr "do"
 
+msgctxt "wizard.url.profile.active"
+msgid "Active"
+msgstr "Aktivno"
+
 msgctxt "wizard.url.profile.activeLabel"
 msgid "Active profile"
 msgstr "Aktivni profil"
+
+msgctxt "wizard.url.profile.activeUnpinned"
+msgid "Active: {{profileName}} (not pinned)"
+msgstr "Aktivno: {{profileName}} (nije prikvačeno)"
 
 msgctxt "wizard.url.profile.badgeBuiltIn"
 msgid "Built-in"
@@ -5282,9 +6560,21 @@ msgctxt "wizard.url.profile.badgeDisabled"
 msgid "Hidden"
 msgstr "Skriven"
 
+msgctxt "wizard.url.profile.badgeGlobal"
+msgid "Global"
+msgstr "Globalno"
+
 msgctxt "wizard.url.profile.badgeModified"
 msgid "Modified"
 msgstr "Izmijenjen"
+
+msgctxt "wizard.url.profile.badgeOff"
+msgid "Off"
+msgstr "Isključeno"
+
+msgctxt "wizard.url.profile.badgeOn"
+msgid "On"
+msgstr "Uključeno"
 
 msgctxt "wizard.url.profile.builtinName.audio-only"
 msgid "Audio only"
@@ -5338,9 +6628,37 @@ msgctxt "wizard.url.profile.builtinName.subtitles-only"
 msgid "Subtitles only"
 msgstr "Samo titlovi"
 
+msgctxt "wizard.url.profile.capabilityOverride"
+msgid "Override"
+msgstr "Zamjena"
+
+msgctxt "wizard.url.profile.capabilitySponsorBlock"
+msgid "SB"
+msgstr "SB"
+
+msgctxt "wizard.url.profile.capabilitySubtitles"
+msgid "+Subs"
+msgstr "+Titlovi"
+
 msgctxt "wizard.url.profile.changeGlobalDestination"
 msgid "Change global destination"
 msgstr "Promijeni globalno odredište"
+
+msgctxt "wizard.url.profile.chooseFolder"
+msgid "Choose another folder…"
+msgstr "Odaberite drugu mapu…"
+
+msgctxt "wizard.url.profile.custom"
+msgid "Custom"
+msgstr "Prilagođeno"
+
+msgctxt "wizard.url.profile.density.grid"
+msgid "Grid view"
+msgstr "Mrežni prikaz"
+
+msgctxt "wizard.url.profile.density.list"
+msgid "Compact list"
+msgstr "Kompaktni popis"
 
 msgctxt "wizard.url.profile.destinationDetail.global"
 msgid "Using global destination"
@@ -5374,17 +6692,61 @@ msgctxt "wizard.url.profile.editActive"
 msgid "Edit active profile"
 msgstr "Uredi aktivni profil"
 
-msgctxt "wizard.url.profile.enableHint"
-msgid "Hidden profiles stay here but disappear from every profile picker."
-msgstr "Skriveni profili ostaju ovdje, ali nestaju iz svakog birača profila."
+msgctxt "wizard.url.profile.emptySlotHint"
+msgid "Pin below"
+msgstr "Prikvačite u nastavku"
+
+msgctxt "wizard.url.profile.emptySlotTitle"
+msgid "Slot #{{index}}"
+msgstr "Mjesto #{{index}}"
 
 msgctxt "wizard.url.profile.enableToggleAria"
 msgid "Show profile in pickers: {{profileName}}"
 msgstr "Prikaži profil u biračima: {{profileName}}"
 
+msgctxt "wizard.url.profile.filter.all"
+msgid "All"
+msgstr "Sve"
+
+msgctxt "wizard.url.profile.filter.audio"
+msgid "Audio & subs"
+msgstr "Audio i titlovi"
+
+msgctxt "wizard.url.profile.filter.custom"
+msgid "Custom"
+msgstr "Prilagođeni"
+
+msgctxt "wizard.url.profile.filter.hidden"
+msgid "Hidden"
+msgstr "Skriveni"
+
+msgctxt "wizard.url.profile.filter.pinned"
+msgid "Pinned to URL"
+msgstr "Prikvačeno na URL"
+
+msgctxt "wizard.url.profile.filter.video"
+msgid "Video"
+msgstr "Video"
+
+msgctxt "wizard.url.profile.hidden"
+msgid "Hidden"
+msgstr "Skriveno"
+
+msgctxt "wizard.url.profile.hiddenToggle"
+msgid "Hidden"
+msgstr "Skriveno"
+
 msgctxt "wizard.url.profile.lastEnabledHint"
 msgid "Keep at least one profile available."
 msgstr "Zadržite barem jedan dostupan profil."
+
+msgctxt "wizard.url.profile.libraryEmpty"
+msgid "No profile matches that."
+msgstr "Nijedan profil ne odgovara tome."
+
+msgctxt "wizard.url.profile.libraryEmptyClear"
+msgid "Clear search and filter"
+msgstr "Očisti pretragu i filtar"
 
 msgctxt "wizard.url.profile.manageProfiles"
 msgid "Manage profiles"
@@ -5397,6 +6759,10 @@ msgstr "Promijenite aktivni profil za brzo preuzimanje, Više URL-ova i popise z
 msgctxt "wizard.url.profile.menuTitle"
 msgid "Switch profile"
 msgstr "Promijeni profil"
+
+msgctxt "wizard.url.profile.modified"
+msgid "Modified"
+msgstr "Izmijenjeno"
 
 msgctxt "wizard.url.profile.movableProfile"
 msgid "movable profile"
@@ -5434,29 +6800,49 @@ msgctxt "wizard.url.profile.outputMissing"
 msgid "This profile saves to a folder that isn't set. Choose a folder in the profile, or set it back to the default."
 msgstr "Ovaj profil sprema u mapu koja nije postavljena. Odaberite mapu u profilu ili ga vratite na zadanu."
 
-msgctxt "wizard.url.profile.panelDescription"
-msgid "Create, select, edit, or remove reusable download setups."
-msgstr "Izradite, odaberite, uredite ili uklonite višekratne postavke preuzimanja."
-
 msgctxt "wizard.url.profile.panelTitle"
 msgid "Download Profiles"
 msgstr "Profili preuzimanja"
+
+msgctxt "wizard.url.profile.pinAria"
+msgid "Pin {{profileName}} to the URL screen"
+msgstr "Prikvači {{profileName}} na zaslon URL-a"
+
+msgctxt "wizard.url.profile.pinnedFull"
+msgid "The URL screen shows {{count}} at a time. Pin more and they wait for a free slot."
+msgstr "Zaslon URL-a prikazuje {{count}} odjednom. Prikvačite li ih više, čekat će slobodno mjesto."
+
+msgctxt "wizard.url.profile.previewOnUrl"
+msgid "Preview on URL screen"
+msgstr "Pregled na zaslonu URL-a"
 
 msgctxt "wizard.url.profile.remove"
 msgid "Remove"
 msgstr "Ukloni"
 
-msgctxt "wizard.url.profile.reorderHint"
-msgid "Drag a profile to move it. Every profile picker follows this order."
-msgstr "Povucite profil da ga premjestite. Svaki birač profila prati ovaj redoslijed."
-
 msgctxt "wizard.url.profile.reset"
 msgid "Reset"
 msgstr "Vrati"
 
+msgctxt "wizard.url.profile.resetOrder"
+msgid "Reset order"
+msgstr "Vrati redoslijed"
+
 msgctxt "wizard.url.profile.savesTo"
 msgid "Saves to"
 msgstr "Sprema u"
+
+msgctxt "wizard.url.profile.searchLabel"
+msgid "Search profiles"
+msgstr "Pretraži profile"
+
+msgctxt "wizard.url.profile.searchPlaceholder"
+msgid "Search profiles, 4K, H.264…"
+msgstr "Pretraži profile, 4K, H.264…"
+
+msgctxt "wizard.url.profile.selected"
+msgid "Selected"
+msgstr "Odabrano"
 
 msgctxt "wizard.url.profile.switchAria"
 msgid "Switch download profile: {{profileName}}"
@@ -5465,6 +6851,30 @@ msgstr "Promijeni profil preuzimanja: {{profileName}}"
 msgctxt "wizard.url.profile.switchTitle"
 msgid "Switch download profile"
 msgstr "Promijeni profil preuzimanja"
+
+msgctxt "wizard.url.profile.unpinAria"
+msgid "Unpin {{profileName}} from the URL screen"
+msgstr "Otkvači {{profileName}} sa zaslona URL-a"
+
+msgctxt "wizard.url.profile.urlSlot"
+msgid "URL #{{index}}"
+msgstr "URL #{{index}}"
+
+msgctxt "wizard.url.profile.use"
+msgid "Use"
+msgstr "Koristi"
+
+msgctxt "wizard.url.profile.useGlobalFolder"
+msgid "Use the global folder"
+msgstr "Koristi globalnu mapu"
+
+msgctxt "wizard.url.profile.visible"
+msgid "Visible"
+msgstr "Vidljivo"
+
+msgctxt "wizard.url.profile.visibleBadge"
+msgid "{{visible}} visible • {{pinned}} pinned to URL"
+msgstr "Vidljivo: {{visible}} • Prikvačeno na URL: {{pinned}}"
 
 msgctxt "wizard.url.proxy.clear"
 msgid "Clear"
@@ -5517,54 +6927,6 @@ msgstr "Šalji anonimne signale aktivnosti i izvješća o postavljanju"
 msgctxt "wizard.url.reports.toggleDescription"
 msgid "No tracking. Once a day, an anonymous heartbeat sends the app version, install channel, OS, language, country and roughly how long ago Creelbox was installed, so we can count active and new users. When Creelbox sets up or updates its download engine or media tools, it also reports whether that worked and roughly how long it took. No IDs, URLs, video titles or filenames."
 msgstr "Bez praćenja. Jednom dnevno anonimni signal aktivnosti šalje verziju aplikacije, kanal instalacije, OS, jezik, državu i otprilike koliko je prošlo od instalacije Creelboxja, kako bismo mogli brojati aktivne i nove korisnike. Kad Creelbox postavlja ili ažurira svoj mehanizam za preuzimanje ili medijske alate, također javlja je li uspjelo i otprilike koliko je trajalo. Bez ID-ova, URL-ova, naslova videozapisa ili naziva datoteka."
-
-msgctxt "wizard.url.settings.behaviorDescription"
-msgid "Global behavior that affects profile-driven downloads too."
-msgstr "Globalno ponašanje koje utječe i na preuzimanja vođena profilom."
-
-msgctxt "wizard.url.settings.behaviorHeading"
-msgid "Download behavior"
-msgstr "Ponašanje preuzimanja"
-
-msgctxt "wizard.url.settings.inputHeading"
-msgid "Input"
-msgstr "Unos"
-
-msgctxt "wizard.url.style.aurora.description"
-msgid "Glass panels over a moving sky. Needs graphics acceleration."
-msgstr "Staklene ploče nad pokretnim nebom. Zahtijeva grafičko ubrzanje."
-
-msgctxt "wizard.url.style.aurora.label"
-msgid "Aurora"
-msgstr "Aurora"
-
-msgctxt "wizard.url.style.minimal.description"
-msgid "Solid, quiet surfaces. Runs light on any computer."
-msgstr "Čvrste, mirne površine. Lagano radi na bilo kojem računalu."
-
-msgctxt "wizard.url.style.minimal.label"
-msgid "Minimal"
-msgstr "Minimal"
-
-msgctxt "wizard.url.style.modeDescription"
-msgid "Both styles come in light and dark."
-msgstr "Oba stila dolaze u svijetloj i tamnoj verziji."
-
-msgctxt "wizard.url.style.modeLabel"
-msgid "Style"
-msgstr "Stil"
-
-msgctxt "wizard.url.style.panelDescription"
-msgid "How Creelbox looks. Switch between light and dark in the footer."
-msgstr "Kako Creelbox izgleda. Prebacujte između svijetle i tamne u podnožju."
-
-msgctxt "wizard.url.style.panelTitle"
-msgid "Appearance"
-msgstr "Izgled"
-
-msgctxt "wizard.url.style.unavailableNotice"
-msgid "{{style}} needs graphics acceleration, which isn't available right now, so Creelbox is showing {{fallback}}."
-msgstr "{{style}} zahtijeva grafičko ubrzanje, koje trenutačno nije dostupno, pa Creelbox prikazuje {{fallback}}."
 
 msgctxt "wizard.url.tabs.profiles"
 msgid "Profiles"

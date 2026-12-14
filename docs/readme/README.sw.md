@@ -6,22 +6,22 @@
   <img alt="Creelbox" src="../../brand/logo/wordmark-primary.svg" height="58">
 </picture>
 
-Kipakuzi cha bure na chanzo wazi cha YouTube na zaidi ya tovuti 2000, chenye kivinjari kilichojengewa ndani. Kwa Windows, macOS, na Linux.
+**Kipakuzi cha video cha mezani kwa wote** kwa YouTube na tovuti nyingine 2,000+ — chenye kivinjari halisi kilichojengewa ndani.<br />Cha bure, chanzo wazi, na chako milele kwenye **Windows, macOS, na Linux**.
 
-**No ads. No accounts. No upsell. Nothing leaves your machine but the download itself.**
+**Hakuna matangazo. Hakuna akaunti. Hakuna ushawishi wa kununua. Hakuna kinachoondoka kwenye mashine yako isipokuwa upakuaji wenyewe.**
 
-[![Toleo](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Ujenzi](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Leseni](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Lugha](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![Toleo](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Ujenzi](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Mifumo](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Leseni](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Lugha](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**↓ Sakinisha Creelbox**](#install) &nbsp;·&nbsp; [Explore the screens](#the-four-screens) &nbsp;·&nbsp; [Build from source](#under-the-hood) &nbsp;·&nbsp; [Report an issue](https://github.com/MFayizE/Creelbox/issues)
+[**↓ Sakinisha Creelbox**](#install) &nbsp;·&nbsp; [Tazama skrini](#the-four-screens) &nbsp;·&nbsp; [Jenga kutoka chanzo](#under-the-hood) &nbsp;·&nbsp; [Ripoti tatizo](https://github.com/MFayizE/Creelbox/issues)
 
-<img src="../../build/banners/sw-36eff48d82.jpg" alt="Bandika kiungo, au vinjari tu. Skrini ya URL na kivinjari kilichojengewa ndani cha Creelbox, pamoja na upakuaji unaoendelea." width="1200" />
+<img src="../../build/banners/sw-36eff48d82.jpg" alt="Creelbox: skrini ya URL yenye kiungo kilicho tayari kupakuliwa, kando ya kivinjari kilichojengewa ndani." width="1200" />
 
-[3 Ways to Pull](#three-ways-to-start-a-download) · [The 4 Screens](#the-four-screens) · [What It Fetches](#what-it-can-fetch) · [2,000+ Sites](#sites) · [Install](#install) · [Privacy](#privacy) · [FAQ](#questions) · [Build](#under-the-hood)
+[Njia 3 za Kupakua](#three-ways-to-start-a-download) · [Skrini 4](#the-four-screens) · [Kinachopakuliwa](#what-it-can-fetch) · [Tovuti 2,000+](#sites) · [Sakinisha](#install) · [Faragha](#privacy) · [Maswali](#questions) · [Jenga](#under-the-hood)
 
 </div>
 
 <details>
-<summary>🌐 Read this README in 50 languages</summary>
+<summary>🌐 Soma README hii katika lugha 50</summary>
 
 <br/>
 
@@ -31,112 +31,112 @@ Kipakuzi cha bure na chanzo wazi cha YouTube na zaidi ya tovuti 2000, chenye kiv
 
 ---
 
-## <a id="three-ways-to-start-a-download"></a>Three ways to start a download
+## <a id="three-ways-to-start-a-download"></a>Njia tatu za kuanza upakuaji
 
-| 📋 Paste a link | 🧭 Browse to it | ⚡ Use the hotkey |
+| 📋 Bandika kiungo | 🧭 Vinjari kukifikia | ⚡ Tumia njia ya mkato |
 | :--- | :--- | :--- |
-| Copy an address anywhere and Creelbox has it waiting when you switch back. One click sends it straight to the queue with your active profile; one more opens the step-by-step format picker. | **Explore** is a real multi-tab browser built right into the app. Find a video the way you normally would, click **Download**, right-click any link, or grab multiple streams via the page detector. | Press the global shortcut (`Ctrl+Shift+D` / `Cmd+Shift+D`) from any app to queue whatever link is on your clipboard without switching windows, so downloads start while you keep reading. |
+| Nakili anwani popote na Creelbox itakuwa inakusubiri ukirudi. Mbofyo mmoja huipeleka moja kwa moja kwenye foleni kwa wasifu wako unaotumika; mwingine hufungua kichagua umbizo cha hatua kwa hatua. | **Gundua** ni kivinjari halisi chenye vichupo vingi kilichojengwa moja kwa moja ndani ya programu. Tafuta video kama kawaida, bofya **Pakua**, bofya kulia kiungo chochote, au chukua mitiririko mingi kupitia kigunduzi cha ukurasa. | Bonyeza njia ya mkato ya kimataifa (`Ctrl+Shift+D` / `Cmd+Shift+D`) kutoka programu yoyote ili kuweka kwenye foleni kiungo chochote kilicho kwenye ubao wako wa kunakili bila kubadilisha madirisha, ili vipakuliwa vianze ukiendelea kusoma. |
 
-## <a id="the-four-screens"></a>The four screens
+## <a id="the-four-screens"></a>Skrini nne
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h3>1. URL — Single links & batches</h3>
-      <p>Paste one link and Creelbox reads what is actually there — a single video, playlist, channel, or live stream — and offers the choices that fit. Paste several links at once and duplicates are cleaned automatically.</p>
+      <h3>1. URL — Viungo kimoja na makundi</h3>
+      <p>Bandika kiungo kimoja na Creelbox husoma kilichopo hasa — video moja, orodha ya kucheza, kituo, au mtiririko wa moja kwa moja — na kutoa chaguo zinazofaa. Bandika viungo kadhaa kwa wakati mmoja na nakala huondolewa kiotomatiki.</p>
       <img src="../../build/screenshots/sw/Main-screenshot.webp" alt="Creelbox — URL stream deck with link ready to download" />
     </td>
     <td width="50%" valign="top">
-      <h3>2. Explore — Built-in live browser</h3>
-      <p>A real browser with live tabs: leave a tab and return to find it still scrolled and playing. Sign in once here to fetch private or member videos with no cookie file to export, plus a stream detector for the current page.</p>
+      <h3>2. Gundua — Kivinjari hai kilichojengewa ndani</h3>
+      <p>Kivinjari halisi chenye vichupo hai: acha kichupo na urudi kukikuta bado kimepiga hatua ulipoacha na kinacheza. Ingia mara moja hapa ili kupakua video za faragha au za wanachama bila kuhamisha faili ya vidakuzi, pamoja na kigunduzi cha mitiririko kwa ukurasa wa sasa.</p>
       <img src="../../build/screenshots/sw/Explore-browsing-screenshot.webp" alt="Creelbox — Explore built-in browser" />
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3>3. Downloads — Queue & inspector</h3>
-      <p>Everything in flight and finished, as a sortable/searchable table or spacious cards. Filter by status, type, or site; batch-act on ticked rows; inspect written files, paths, and raw logs in the side panel.</p>
+      <h3>3. Vipakuliwa — Foleni na mkaguzi</h3>
+      <p>Kila kitu kinachoendelea na kilichokamilika, kama jedwali linaloweza kupangwa/kutafutwa au kadi pana. Chuja kwa hali, aina, au tovuti; chukua hatua za pamoja kwenye safu mlalo zilizotiwa alama; kagua faili zilizoandikwa, njia, na kumbukumbu ghafi kwenye kidirisha cha pembeni.</p>
       <img src="../../build/screenshots/sw/Downloading-in-parallel-screenshot.webp" alt="Creelbox — Downloads queue and live inspector" />
     </td>
     <td width="50%" valign="top">
-      <h3>4. Profiles — Saved download recipes</h3>
-      <p>A profile is a saved answer to <em>"how should this be downloaded?"</em> — resolution, codec, subtitles, SponsorBlock, folder, and filename. Pin up to 5 to the URL Quick Bar or assign per playlist item.</p>
+      <h3>4. Wasifu — Mipangilio ya upakuaji iliyohifadhiwa</h3>
+      <p>Wasifu ni jibu lililohifadhiwa kwa swali la <em>"hii ipakuliwe vipi?"</em> — azimio, kodeki, manukuu, SponsorBlock, folda, na jina la faili. Bandika hadi 5 kwenye Upau wa Haraka wa URL au weka kwa kila kipengee cha orodha ya kucheza.</p>
       <img src="../../build/screenshots/sw/Download-profiles-screenshot.webp" alt="Creelbox — Download Profiles studio" />
     </td>
   </tr>
 </table>
 
 <details>
-<summary>📸 More screenshots — Bulk URLs, Profile editor, Explore sign-in, 8K HDR, Trimming & Themes</summary>
+<summary>📸 Picha zaidi za skrini — URL nyingi, Kihariri cha wasifu, Kuingia kwa Gundua, 8K HDR, Kukata na Mandhari</summary>
 
 <br/>
 
 <table>
   <tr>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/sw/Bulk-urls-mode-screenshot.webp" alt="Bulk URLs batch rows" /><br/>
-      <sub>Bulk URLs batch rows</sub>
+      <img src="../../build/screenshots/sw/Bulk-urls-mode-screenshot.webp" alt="Safu za kundi la URL nyingi" /><br/>
+      <sub>Safu za kundi la URL nyingi</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/sw/Profile-editor-screenshot.webp" alt="Profile editor & filename tokens" /><br/>
-      <sub>Profile editor & filename tokens</sub>
+      <img src="../../build/screenshots/sw/Profile-editor-screenshot.webp" alt="Kihariri cha wasifu na tokeni za majina ya faili" /><br/>
+      <sub>Kihariri cha wasifu na tokeni za majina ya faili</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/sw/Explore-screenshot.webp" alt="Explore sign-in safety guidance" /><br/>
-      <sub>Explore sign-in safety guidance</sub>
+      <img src="../../build/screenshots/sw/Explore-screenshot.webp" alt="Mwongozo wa usalama wa kuingia katika Gundua" /><br/>
+      <sub>Mwongozo wa usalama wa kuingia katika Gundua</sub>
     </td>
   </tr>
   <tr>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/sw/8K-HDR-video-screenshot.webp" alt="8K HDR & codec selection" /><br/>
-      <sub>8K HDR & codec selection</sub>
+      <img src="../../build/screenshots/sw/8K-HDR-video-screenshot.webp" alt="Uchaguzi wa 8K HDR na kodeki" /><br/>
+      <sub>Uchaguzi wa 8K HDR na kodeki</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/sw/Multi-lang-audio-support-screenshot.webp" alt="Multi-language audio tracks" /><br/>
-      <sub>Multi-language audio tracks</sub>
+      <img src="../../build/screenshots/sw/Multi-lang-audio-support-screenshot.webp" alt="Nyimbo za sauti za lugha nyingi" /><br/>
+      <sub>Nyimbo za sauti za lugha nyingi</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/sw/Part-of-video-screenshot.webp" alt="Range slider & chapter clips" /><br/>
-      <sub>Range slider & chapter clips</sub>
+      <img src="../../build/screenshots/sw/Part-of-video-screenshot.webp" alt="Kitelezi cha masafa na vipande vya sura" /><br/>
+      <sub>Kitelezi cha masafa na vipande vya sura</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="../../build/screenshots/sw/Per-item-playlist-profiles-screenshot.webp" alt="Per-item playlist profile overrides" /><br/>
-      <sub>Per-item playlist profile overrides</sub>
+      <img src="../../build/screenshots/sw/Per-item-playlist-profiles-screenshot.webp" alt="Ubatilishaji wa wasifu kwa kila kipengee cha orodha ya kucheza" /><br/>
+      <sub>Ubatilishaji wa wasifu kwa kila kipengee cha orodha ya kucheza</sub>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="../../build/screenshots/sw/Themes-screenshot.webp" alt="Dark & Light themes" /><br/>
-      <sub>Dark & Light themes</sub>
+      <img src="../../build/screenshots/sw/Themes-screenshot.webp" alt="Mandhari ya Giza na Mwanga" /><br/>
+      <sub>Mandhari ya Giza na Mwanga</sub>
     </td>
   </tr>
 </table>
 
 </details>
 
-## <a id="what-it-can-fetch"></a>What it can fetch
+## <a id="what-it-can-fetch"></a>Kinachoweza kupakua
 
-| 🎬 Picture and sound | 🎯 Choosing what to take | 📁 Where it goes |
+| 🎬 Picha na sauti | 🎯 Kuchagua cha kuchukua | 📁 Mahali inapoenda |
 | :--- | :--- | :--- |
-| • Up to **8K (4320p) / 4K HDR10** at 60 fps or compact 480p–720p<br/>• **Best picture (AV1 · VP9)** or **Smart TV (MP4 · H.264)**<br/>• Skips YouTube **AI-upscaled** streams by default<br/>• Compatible stereo, **Surround / Dolby** audio & multi-language tracks<br/>• **Audio only** (kept as-is or MP3, M4A, Opus, WAV, FLAC) & subtitles only | • Single videos, Mixes, playlists, channels & live streams<br/>• Pick ranges (e.g., `1–10`), chapters, frame-exact trims or specific tracks<br/>• **Assign different profiles per playlist item**<br/>• **SponsorBlock** — mark as chapters or cut 7 segment categories<br/>• Embed chapters, metadata, cover art & `.m3u` playlists | • Global destination or per-profile folder overrides<br/>• Automatic profile & playlist subfolders with `.m3u` lists<br/>• **14 filename tokens** (`{title}`, `{uploader}`, `{id}`, `{date}`, `{resolution}`, `{playlist_index}`…)<br/>• Use `/` in templates to auto-sort into nested folders<br/>• Gentle request pacing & speed caps to prevent rate-limits |
+| • Hadi **8K (4320p) / 4K HDR10** kwa 60 fps au 480p–720p ndogo<br/>• **Picha bora (AV1 · VP9)** au **Runinga janja (MP4 · H.264)**<br/>• Huruka mitiririko ya YouTube **iliyokuzwa kwa AI** kwa chaguo-msingi<br/>• Stereo inayooana, sauti ya **Surround / Dolby** na nyimbo za lugha nyingi<br/>• **Sauti pekee** (kama ilivyo au MP3, M4A, Opus, WAV, FLAC) na manukuu pekee | • Video moja, Mix, orodha za kucheza, vituo na mitiririko ya moja kwa moja<br/>• Chagua masafa (mf., `1–10`), sura, ukataji kamili wa fremu au nyimbo mahususi<br/>• **Weka wasifu tofauti kwa kila kipengee cha orodha ya kucheza**<br/>• **SponsorBlock** — weka alama kama sura au kata kategoria 7 za sehemu<br/>• Ingiza sura, metadata, picha ya jalada na orodha za kucheza za `.m3u` | • Mahali pa jumla au ubatilishaji wa folda kwa kila wasifu<br/>• Folda ndogo za kiotomatiki za wasifu na orodha za kucheza zenye orodha za `.m3u`<br/>• **Tokeni 14 za majina ya faili** (`{title}`, `{uploader}`, `{id}`, `{date}`, `{resolution}`, `{playlist_index}`…)<br/>• Tumia `/` kwenye violezo kupanga kiotomatiki katika folda zilizo ndani ya nyingine<br/>• Kasi tulivu ya maombi na vikomo vya kasi ili kuzuia vikwazo vya tovuti |
 
-## <a id="sites"></a>Sites
+## <a id="sites"></a>Tovuti
 
-Creelbox downloads from **YouTube** and **2,000+ other video, audio, and broadcast sites** — including Vimeo, Twitch, SoundCloud, Bandcamp, Reddit, Dailymotion, and PeerTube. Powered by runtime-managed `yt-dlp` and `FFmpeg` engines that update automatically inside the app with zero command-line setup.
+Creelbox hupakua kutoka **YouTube** na **tovuti nyingine 2,000+ za video, sauti, na matangazo** — zikiwemo Vimeo, Twitch, SoundCloud, Bandcamp, Reddit, Dailymotion, na PeerTube. Inaendeshwa na injini za `yt-dlp` na `FFmpeg` zinazosimamiwa wakati wa runtime ambazo husasishwa kiotomatiki ndani ya programu bila usanidi wowote wa mstari wa amri.
 
-## <a id="install"></a>📥 Sakinisha na uzinduzi wa kwanza
+## <a id="install"></a>📥 Sakinisha
 
-**Mahitaji:** Windows 10/11 · macOS 13+ (Intel au Apple Silicon) · Linux (AppImage, Flatpak, au tar.gz).
+**Mahitaji:** Windows 10/11 (x64) · macOS 13+ (Apple Silicon na Intel) · Linux (AppImage, Flatpak au tar.gz) — haihitaji Python, FFmpeg, wala zana za CLI.
 
-| Jukwaa | Fomati | Notes |
+| Jukwaa | Pakua | Maelezo |
 | :--- | :--- | :--- |
-| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Standard NSIS installer (`Setup.exe`) or zero-install Portable (`.exe`). |
-| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Drag to `Applications` (Apple Silicon & Intel), or install via Homebrew cask. |
-| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), Flatpak bundle, or portable `.tar.gz` archive. |
-| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**Pata toleo la hivi karibuni →**](https://github.com/MFayizE/Creelbox/releases/latest) |
+| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Kisakinishi cha kawaida cha NSIS (`Setup.exe`) au Inayobebeka bila kusakinisha (`.exe`). |
+| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Buruta hadi `Applications` (Apple Silicon na Intel), au sakinisha kupitia Homebrew cask. |
+| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), kifurushi cha Flatpak, au kumbukumbu inayobebeka ya `.tar.gz`. |
+| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**Pata toleo la hivi karibuni**](https://github.com/MFayizE/Creelbox/releases/latest) |
 
 <details>
-<summary><strong>Homebrew & one-line shell installer commands</strong></summary>
+<summary><strong>Amri za Homebrew na kisakinishi cha shell cha mstari mmoja</strong></summary>
 
 <br/>
 
@@ -151,30 +151,30 @@ curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/insta
 curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
-Matoleo ni ya x86_64 pekee. Huna `curl`? Badilisha `curl -fsSL` kuwa `wget -qO-`.
+Hati ya usakinishaji huchagua toleo sahihi kwa mashine yako na kuliweka kwenye PATH yako.
 
 </details>
 
 <details>
-<summary><strong><a id="windows-first-launch"></a>Uzinduzi wa kwanza wa Windows</strong></summary>
+<summary><strong><a id="windows-first-launch"></a>Windows: uzinduzi wa kwanza</strong></summary>
 
 <br/>
 
-Wakati wa uzinduzi wa kwanza unaweza kuona **"Windows protected your PC"** au **"Unknown publisher."** Hii inatumika kwa `Creelbox-win-x64-Setup.exe` na `Creelbox-win-x64-Portable.exe`. Creelbox ni bure na chanzo wazi, na ujenzi wa Windows haujasainiwa kwa cheti cha malipo, ndiyo maana SmartScreen huipiga bendera. Hii **haimaanishi** kiotomatiki kwamba Creelbox si salama. Ili kuendelea:
+Creelbox bado haijasainiwa kwa cheti cha msimbo, kwa hivyo Windows SmartScreen itakuonya mara ya kwanza. Chagua **More info**, kisha **Run anyway**. Checksum zinazochapishwa na kila toleo hukuruhusu kuthibitisha faili kabla ya kuiendesha.
 
 <div align="center">
-  <img src="../../build/win-smartscreen-more-info.png" width="46%" alt="SmartScreen "Windows protected your PC" dialog with the "More info" link highlighted" />
-  <img src="../../build/win-smartscreen-run-anyway.png" width="46%" alt="SmartScreen dialog after expanding More info, showing the "Run anyway" button" />
+  <img src="../../build/win-smartscreen-more-info.png" width="46%" alt="Windows SmartScreen, More info ikiwa imeangaziwa" />
+  <img src="../../build/win-smartscreen-run-anyway.png" width="46%" alt="Windows SmartScreen, Run anyway ikiwa imeangaziwa" />
 </div>
 
 </details>
 
 <details>
-<summary><strong><a id="macos-first-launch"></a>Uzinduzi wa kwanza wa macOS</strong></summary>
+<summary><strong><a id="macos-first-launch"></a>macOS: uzinduzi wa kwanza</strong></summary>
 
 <br/>
 
-The Homebrew cask handles this for you. If you downloaded the `.dmg` directly, macOS will say the app cannot be checked; open it from Finder with **Control-click → Open**, or clear the quarantine flag:
+Homebrew cask inakushughulikia hili. Ikiwa ulipakua `.dmg` moja kwa moja, macOS itasema programu haiwezi kukaguliwa; ifungue kutoka Finder kwa **Control-bofya → Open**, au futa alama ya quarantine:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/Creelbox.app
@@ -183,11 +183,11 @@ xattr -dr com.apple.quarantine /Applications/Creelbox.app
 </details>
 
 <details>
-<summary><strong><a id="linux-first-launch"></a>Uzinduzi wa kwanza wa Linux</strong></summary>
+<summary><strong><a id="linux-first-launch"></a>Linux: uzinduzi wa kwanza</strong></summary>
 
 <br/>
 
-The AppImage needs the executable bit (`chmod +x`). Flatpak and tar.gz builds run as they are. On Wayland, Creelbox uses the portal for file dialogs.
+AppImage inahitaji ruhusa ya kutekelezwa (`chmod +x`). Matoleo ya Flatpak na tar.gz huendeshwa kama yalivyo. Kwenye Wayland, Creelbox hutumia portal kwa vidirisha vya faili.
 
 ```bash
 chmod +x Creelbox-linux-x64.AppImage
@@ -199,74 +199,74 @@ chmod +x Creelbox-linux-x64.AppImage
 ## <a id="privacy"></a>Faragha
 
 > [!TIP]
-> **Local-first by design.** Creelbox has no user accounts, no ads, and no tracking. Your downloads, profiles, and Explore browser sessions stay strictly on your own machine.
+> **Imejengwa kwa msingi wa mahali hapo.** Creelbox haina akaunti za watumiaji, haina matangazo, na haina ufuatiliaji. Vipakuliwa vyako, wasifu wako, na vikao vya kivinjari cha Gundua hubaki kwenye mashine yako mwenyewe pekee.
 
-- **Nothing leaves without asking.** The only traffic Creelbox makes by default is to the sites you point it at, and to GitHub for its own updates and runtime `yt-dlp` / `FFmpeg` tools.
-- **Optional anonymous heartbeat (off by default):** If enabled under *Settings → Behaviour*, sends a daily ping with only app version, install channel, OS, language, country, and engine setup health — **never IDs, URLs, video titles, or filenames**.
-- **Sign-ins stay partitioned.** Sessions in Explore live in an isolated browser profile on disk; Creelbox never reads, copies, or uploads them.
-- **Your library is plain files.** Queue state and profiles sit in your user data folder; delete them and Creelbox forgets. *Save diagnostics* strips your OS username/path before bundling logs.
+- **Hakuna kinachoondoka bila kuomba.** Trafiki pekee ambayo Creelbox hutuma kwa chaguo-msingi ni kwenda kwenye tovuti unazoielekeza, na kwenda GitHub kwa masasisho yake yenyewe na zana za runtime za `yt-dlp` / `FFmpeg`.
+- **Ishara ya hiari isiyo na jina (imezimwa kwa chaguo-msingi):** Ikiwashwa chini ya *Mipangilio → Tabia*, hutuma ishara ya kila siku yenye toleo la programu, njia ya usakinishaji, OS, lugha, nchi, na hali ya usanidi wa injini pekee — **kamwe haitumi vitambulisho, URL, majina ya video, wala majina ya faili**.
+- **Kuingia hubaki kimetengwa.** Vikao katika Gundua huishi katika wasifu wa kivinjari uliotengwa kwenye diski; Creelbox kamwe haisomi, hainakili, wala haipakii.
+- **Maktaba yako ni faili za kawaida.** Hali ya foleni na wasifu viko katika folda yako ya data ya mtumiaji; vifute na Creelbox itasahau. *Hifadhi faili la uchunguzi* huondoa jina lako la mtumiaji/njia ya OS kabla ya kufunga kumbukumbu.
 
 > [!WARNING]
-> **Account notice when using Cookies / Explore sign-in:** Sites like YouTube may flag — and sometimes restrict — accounts whose cookies are used by download tools. If you sign in inside Explore for private or age-restricted videos, use a secondary account when possible.
+> **Taarifa ya akaunti unapotumia Vidakuzi / kuingia kwa Gundua:** Tovuti kama YouTube zinaweza kuweka alama — na wakati mwingine kuwekea vikwazo — akaunti ambazo vidakuzi vyake vinatumiwa na zana za kupakua. Ukiingia ndani ya Gundua kwa ajili ya video za faragha au zenye kikomo cha umri, tumia akaunti ya pili inapowezekana.
 
-## <a id="questions"></a>Maswali Yanayoulizwa Mara kwa Mara
+## <a id="questions"></a>Maswali
 
-<details><summary><strong>Je, itaendelea kufanya kazi YouTube ikibadilisha kitu?</strong></summary>
+<details><summary><strong>Kwa nini "Picha bora" (AV1 / VP9) wakati mwingine haichezi katika QuickTime au TV za zamani?</strong></summary>
 
-<br/>yt-dlp husasishwa kiotomatiki wakati wa uzinduzi, na Creelbox hutuma marekebisho haraka YouTube inapobadilisha kitu. Upakuaji unapohitaji kuingia, Creelbox hutumia kuingia kwako kwa Gundua ikiwa umeingia huko, na vidakuzi kutoka kwenye faili au kivinjari chako vinapatikana katika mipangilio ya vidakuzi.
-
-</details>
-
-<details><summary><strong>Creelbox inapatikana katika lugha zipi?</strong></summary>
-
-<br/>Lugha 50 zipo tayari: Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文. Creelbox hutambua lugha ya mfumo wako wa uendeshaji kiotomatiki inapofunguliwa mara ya kwanza, na unaweza kubadilisha wakati wowote kupitia kiteuzi cha lugha kwenye upau wa zana. Runtime locale JSON ziko src/shared/i18n/locales/, na catalog za PO kwa watafsiri ziko i18n/locales/ — fungua PR kwenye GitHub ili kuchangia.
+<br/>AV1 na VP9 hutoa ubora mkali zaidi katika ukubwa mdogo zaidi wa faili na hucheza vizuri katika VLC, mpv, na vivinjari vya kisasa. Kwa upatanifu wa uhakika kwenye TV za zamani, QuickTime, au vihariri vya video, chagua wasifu wowote wa **Runinga janja (MP4 · H.264)**.
 
 </details>
 
-<details><summary><strong>Ninaweza kupakua ubora gani wa video?</strong></summary>
+<details><summary><strong>Je, ninaweza kuchukua sauti pekee au kuepuka vikwazo vya kasi kwenye orodha kubwa za kucheza?</strong></summary>
 
-<br/>Chochote YouTube kinatoa: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p, pamoja na sauti pekee. Mtiririko wa fps 60 na HDR huhifadhiwa kama ulivyo, na upakuaji wa hatua kwa hatua hukuruhusu kuchagua AV1, VP9 au H.264 katika kila azimio.
-
-</details>
-
-<details><summary><strong>Je, ni bure kweli kweli?</strong></summary>
-
-<br/>Ndiyo — leseni ya GPLv3, hakuna ngazi ya malipo, hakuna kizuizi cha vipengele.
+<br/>Ndiyo — chomoa sauti kama ilivyo au ubadilishe kuwa MP3, M4A, Opus, WAV, au FLAC ikiwa na picha ya jalada na lebo zimeingizwa. Kwa orodha kubwa za kucheza, acha **Upakuaji wa taratibu** kwenye *Uwiano* au *Uangalifu* chini ya *Mipangilio → Mtandao* na weka *Upakuaji kwa wakati mmoja* chini (1–2).
 
 </details>
 
-<details><summary><strong>Je, ninaweza kutoa sauti pekee kama MP3?</strong></summary>
+<details><summary><strong>Kwa nini kivinjari ndani ya kipakuzi?</strong></summary>
 
-<br/>Ndiyo. Chagua *sauti pekee* kwenye menyu ya fomati kisha uchague MP3, M4A/AAC, Opus au WAV.
-
-</details>
-
-<details><summary><strong>Ninawezaje kupakua video zinazohitaji akaunti ya YouTube?</strong></summary>
-
-<br/>Ingia mara moja kwenye kichupo cha Gundua. Kisha Creelbox inaweza kupakua video ambazo akaunti yako inaweza kutazama: video zako za faragha, video zenye kikomo cha umri ikiwa umri wa akaunti umethibitishwa, na orodha zako za Tazama Baadaye na Zilizopendwa. Hutumia kuingia huko tu pale upakuaji unaposhindwa kwa njia ambayo akaunti inaweza kurekebisha; kila kitu kingine hupakuliwa kama kawaida. Hili ni chaguo la **Kuingia kwa Gundua**, lililoorodheshwa kwanza na kuwekewa alama ya Inapendekezwa katika mipangilio ya vidakuzi, na Creelbox hulichagua kwa ajili yako mara ya kwanza unapofungua Gundua. Wiki ya yt-dlp inaeleza kwamba [otomatiki ya akaunti iliyoingia inaweza kuweka alama kwenye akaunti ya Google](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies); kwa hiyo akaunti ya pili ndiyo chaguo salama zaidi.
+<br/>Kwa sababu baadhi ya video zipo kwa akaunti inayoweza kuziona pekee, na kwa sababu kutafuta video ni rahisi kuliko kunakili anwani yake. Kuingia ndani ya Gundua kunamaanisha Creelbox inaweza kupakua video zako za faragha, orodha za Tazama baadaye na Video ulizopenda bila wewe kuhamisha faili ya vidakuzi.
 
 </details>
 
-<details><summary><strong>Je, ninahitaji kusakinisha kitu kingine chochote?</strong></summary>
+<details><summary><strong>Je, ninahitaji kusakinisha yt-dlp au FFmpeg mwenyewe?</strong></summary>
 
-<br/>Hapana. yt-dlp, ffmpeg na ffprobe hupakuliwa kiotomatiki wakati wa uzinduzi wa kwanza na kuhifadhiwa kwenye kifaa chako. Baada ya hapo, hakuna usanidi wa ziada unaohitajika.
-
-</details>
-
-<details><summary><strong>Je, ninaweza kupakua orodha za kucheza au vituo vyote?</strong></summary>
-
-<br/>Ndiyo — zote mbili. Bandika URL ya playlist au channel (mf. `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); chagua idadi ya vipengee vya kuchanganua, kisha weka orodha yote kwenye foleni au chagua video maalum. Vichujio vya tarehe vinakuja hivi karibuni.
+<br/>Hapana. Creelbox hupakua zote mbili inapoendeshwa mara ya kwanza na hudumisha yt-dlp ikiwa ya kisasa yenyewe. FFmpeg husakinishwa mara moja na huhifadhiwa katika masasisho yote.
 
 </details>
 
-## <a id="when-something-goes-wrong"></a>When something goes wrong
+<details><summary><strong>Je, akaunti ya pili ni wazo zuri?</strong></summary>
 
-1. **Inspect the row log:** On the *Downloads* screen, select the failed item and open the **Logs** tab in the right-hand inspector to see the exact engine message.
-2. **Save a diagnostics file:** Go to *Settings → Behaviour → Save diagnostics* to bundle versions and recent logs with your user folder path stripped.
-3. **Open an issue:** Attach that bundle on [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) so we can reproduce and fix it quickly.
+<br/>Kwa YouTube, ndiyo. Upakuaji mwingi kutoka kwa akaunti moja unaweza kuvutia umakini kwake. Creelbox inapendekeza akaunti ya pili katika matumizi ya kwanza kwa sababu hiyo, na chaguo ni lako.
+
+</details>
+
+<details><summary><strong>Je, itaharibika tovuti ikibadilika?</strong></summary>
+
+<br/>Wakati mwingine, kwa muda mfupi. yt-dlp ndiyo hubadilika kuendana, na Creelbox huiweka ikiwa imesasishwa kiotomatiki, kwa hivyo hitilafu nyingi hujirekebisha zenyewe bila sasisho la programu.
+
+</details>
+
+<details><summary><strong>Programu inazungumza lugha ngapi?</strong></summary>
+
+<br/>Kiolesura kimetafsiriwa katika lugha 50 na hufuata mfumo wako kwa chaguo-msingi.
+
+</details>
+
+<details><summary><strong>Je, hili ni halali?</strong></summary>
+
+<br/>Kupakua kitu ambacho una haki ya kuwa nacho ni halali. Kupakua kitu ambacho huna haki nacho si halali, na hakuna zana inayobadilisha hilo. Tazama masharti hapa chini.
+
+</details>
+
+## <a id="when-something-goes-wrong"></a>Jambo linapoharibika
+
+1. **Kagua kumbukumbu ya safu:** Kwenye skrini ya *Vipakuliwa*, chagua kipengee kilichoshindwa na ufungue kichupo cha **Kumbukumbu** kwenye mkaguzi wa kulia ili kuona ujumbe kamili wa injini.
+2. **Hifadhi faili la uchunguzi:** Nenda kwenye *Mipangilio → Tabia → Hifadhi faili la uchunguzi* ili kufunga matoleo na kumbukumbu za hivi karibuni huku njia ya folda yako ya mtumiaji ikiwa imeondolewa.
+3. **Fungua ripoti ya tatizo:** Ambatisha kifurushi hicho kwenye [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) ili tuweze kulirudia na kulirekebisha haraka.
 
 <details>
-<summary><strong>Launch from terminal for verbose startup logs (<code>--enable-logging --v=1</code>)</strong></summary>
+<summary><strong>Zindua kutoka kwa terminal ili kupata kumbukumbu za kina za uzinduzi (<code>--enable-logging --v=1</code>)</strong></summary>
 
 <br/>
 
@@ -283,11 +283,11 @@ chmod +x Creelbox-linux-x64.AppImage
 ./Creelbox-linux-x64.AppImage --enable-logging --v=1
 ```
 
-Attach the generated file or terminal output to your issue report.
+Ambatisha faili iliyozalishwa au matokeo ya terminal kwenye ripoti yako ya tatizo.
 
 </details>
 
-## <a id="under-the-hood"></a>Imejengwa na
+## <a id="under-the-hood"></a>Chini ya kifuniko
 
 <details>
 <summary><strong>Stack</strong></summary>
@@ -303,15 +303,15 @@ Attach the generated file or terminal output to your issue report.
 </details>
 
 <details>
-<summary><strong>Jenga kutoka chanzo</strong></summary>
+<summary><strong>Mahitaji ya awali &amp; usanidi wa jukwaa — Mifumo yote, Windows, macOS &amp; Linux</strong></summary>
 
-### Mahitaji ya awali — mifumo yote
+### Mifumo yote
 
-| Zana    | Toleo   | Usanidi |
-| ------- | ------- | ------- |
-| Git     | yoyote  | [git-scm.com](https://git-scm.com) |
+| Zana | Toleo | Usanidi |
+| --- | --- | --- |
+| Git | yoyote | [git-scm.com](https://git-scm.com) |
 | Node.js | 24.21.0 | `mise install` au `.node-version` |
-| Bun     | 1.4.2  | `mise install` au `package.json` `packageManager` |
+| Bun | 1.4.2 | `mise install` au `package.json` `packageManager` |
 
 Inapendekezwa: sakinisha `mise`, kisha endesha `mise install` ndani ya checkout. Bila mise, washa Node.js kutoka `.node-version` na Bun kutoka `package.json` kabla ya `bun run bootstrap`.
 
@@ -321,7 +321,7 @@ Inapendekezwa: sakinisha `mise`, kisha endesha `mise install` ndani ya checkout.
 powershell -c "irm bun.sh/install.ps1 | iex"
 ```
 
-Visual Studio Build Tools na Python zinaweza kuhitajika kwa rebuild za asili.
+Visual Studio Build Tools (Desktop development with C++) na Python zinaweza kuhitajika kwa rebuild za asili.
 
 ### macOS
 
@@ -333,12 +333,7 @@ xcode-select --install
 Baada ya ku-clone, endesha `mise trust && mise install` ndani ya checkout. Ikiwa shell yako tayari inatumia `fnm`, `nvm`, au Bun ya Homebrew, wezesha mise katika `~/.zshrc` ili Creelbox itumie Node.js 24.21.0 na Bun 1.4.2:
 
 ```bash
-printf '
-# mise
-if command -v mise >/dev/null 2>&1; then
-  eval "$(mise activate zsh)"
-fi
-' >> ~/.zshrc
+printf '\n# mise\nif command -v mise >/dev/null 2>&1; then\n  eval "$(mise activate zsh)"\nfi\n' >> ~/.zshrc
 exec zsh
 ```
 
@@ -354,19 +349,21 @@ sudo apt install -y build-essential python3 tar libgtk-3-0 libnss3 libasound2t64
 sudo apt install -y xvfb
 ```
 
-### Clone na uendeshe
+</details>
+
+### Clone &amp; endesha
 
 ```bash
 git clone https://github.com/MFayizE/Creelbox
 cd Creelbox
 mise trust
-mise install           # inapendekezwa; ruka kama umewezesha zana zilizopiniwa mwenyewe
+mise install
 bun run bootstrap
 bun run doctor
-bun run dev            # programu ya Electron dhidi ya Vite renderer
+bun run dev
 ```
 
-### Jenga faili la usambazaji
+### Jenga &amp; funga
 
 ```bash
 bun run build        # ukaguzi wa aina + mkusanyiko
@@ -374,19 +371,17 @@ bun run dist         # funga kwa OS ya sasa
 bun run dist:win     # funga malengo ya Windows kwenye host inayotumika
 ```
 
-> `bun run bootstrap` husakinisha utegemezi, hujenga upya utegemezi wa programu ya Electron, huthibitisha Electron, huandaa ffmpeg/ffprobe zilizopachikwa kwa maendeleo, na husakinisha Playwright Chromium. Matoleo rasmi husimamia yt-dlp, ffmpeg na ffprobe wakati wa runtime kwenye folda ya data ya programu; hakuna kati yake kinachokuja ndani ya kisakinishi.
+> `bun run bootstrap` husakinisha utegemezi, hujenga upya moduli za asili za Electron, huthibitisha Electron, huandaa ffmpeg/ffprobe zilizopachikwa kwa maendeleo, na husakinisha Playwright Chromium. Matoleo rasmi husimamia yt-dlp, ffmpeg, na ffprobe wakati wa runtime kwenye folda ya data ya programu — hakuna kati yake kinachokuja ndani ya kisakinishi.
 
-</details>
+## <a id="contributing"></a>Kuchangia
 
-## <a id="contributing"></a>Contributing
+Ripoti za hitilafu, tafsiri (lugha 50), maboresho ya kiolesura, na maombi ya kuvuta (PR) yanakaribishwa. Soma [`CONTRIBUTING.md`](../../CONTRIBUTING.md) kwa maelezo ya conventional commits, vipande vya changelog, kanuni za PR za Kiingereza pekee, na ukaguzi unaohitajika, na [`AGENTS.md`](../../AGENTS.md) kwa usanifu wa msimbo.
 
-Bug reports, translations (50 languages), UI polish, and pull requests are welcome. Read [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for conventional commits, changelog fragments, English-only PR rules, and required checks, and [`AGENTS.md`](../../AGENTS.md) for codebase architecture.
+## <a id="terms-of-use"></a><a id="licence"></a>Masharti ya matumizi &amp; Leseni
 
-## <a id="terms-of-use"></a><a id="licence"></a>Masharti ya matumizi
+Creelbox ni zana ya mezani ya matumizi ya jumla kwa matumizi binafsi. Unachopakua kwayo, na kama una haki ya kufanya hivyo, ni jukumu lako kujibu — ikiwa ni pamoja na masharti ya tovuti na sheria ya hakimiliki mahali unapoishi. Usiitumie kunakili au kusambaza tena kazi ambazo huna haki nazo; waandishi hawakubali dhima yoyote kwa matumizi mabaya.
 
-Creelbox ni zana ya matumizi ya kibinafsi na ya faragha tu. Unawajibika peke yako kuhakikisha maudhui unayopakua yanafuata [Masharti ya Huduma](https://www.youtube.com/t/terms) ya YouTube na sheria za haki miliki za mamlaka yako. Usitumie Creelbox kupakua, kunakili, au kusambaza maudhui ambayo huna haki ya kuyatumia. Waendelezaji hawana jukumu lolote kwa matumizi mabaya.
-
-Released under the [**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) — free, open source, and yours to keep. Creelbox began as a fork of a GPLv3 project by Antonio Orionus, whose copyright notices stay in `LICENSE` and `THIRD_PARTY_NOTICES.txt` as that licence requires; Creelbox is not that project, carries none of its branding, and is neither endorsed nor supported by its author. Bugs here belong in [this repository](https://github.com/MFayizE/Creelbox/issues).
+Imetolewa chini ya [**GNU General Public License v3.0 au baadaye (GPLv3)**](../../LICENSE) — bure, chanzo wazi, na yako milele. Creelbox ilianza kama tawi la mradi wa GPLv3 wa Antonio Orionus, ambaye notisi zake za hakimiliki zinabaki katika `LICENSE` na `THIRD_PARTY_NOTICES.txt` kama leseni hiyo inavyohitaji; Creelbox si mradi huo, haibebi chapa yake yoyote, na haijaidhinishwa wala kuungwa mkono na mwandishi wake. Hitilafu hapa zinapaswa kuripotiwa katika [hazina hii](https://github.com/MFayizE/Creelbox/issues).
 
 ---
 
@@ -398,7 +393,7 @@ Released under the [**GNU General Public License v3.0 or later (GPLv3)**](../../
   <img alt="Creelbox" src="../../brand/logo/monogram-primary.svg" width="38" height="25">
 </picture>
 
-Leseni ya GPLv3 · Imetengenezwa kwa uangalifu na <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ Back to top</a>
+GPLv3 · Imejengwa na <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ Rudi juu</a>
 
 <sub>Imesasishwa mara ya mwisho: 2026-12-14.</sub>
 

@@ -6,22 +6,22 @@
   <img alt="Creelbox" src="../../brand/logo/wordmark-primary.svg" height="58">
 </picture>
 
-د YouTube او له 2000 څخه زیاتو سایټونو لپاره وړیا او پرانیستې سرچینې ډاونلوډر، له جوړ شوي براوزر سره. د Windows، macOS او Linux لپاره.
+**د ډیسکټاپ لپاره د ویډیو نړیوال ډاونلوډر** د YouTube او له 2,000 څخه د زیاتو نورو سایټونو لپاره — له یو ریښتیني جوړ شوي براوزر سره.<br />وړیا، پرانیستې سرچینه، او ستاسو په **Windows، macOS، او Linux** کې د تل لپاره.
 
-**No ads. No accounts. No upsell. Nothing leaves your machine but the download itself.**
+**هیڅ اعلان نشته. هیڅ اکاونټ نشته. هیڅ اضافي پلور نشته. د ډاونلوډ پرته بل هیڅ شی ستاسو له ماشین څخه نه وځي.**
 
-[![خپرونه](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![جوړونه](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![جواز](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![ژبې](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![خپرونه](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![جوړونه](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![پلیټفارمونه](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![جواز](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![ژبې](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**↓ Creelbox نصب کړئ**](#install) &nbsp;·&nbsp; [Explore the screens](#the-four-screens) &nbsp;·&nbsp; [Build from source](#under-the-hood) &nbsp;·&nbsp; [Report an issue](https://github.com/MFayizE/Creelbox/issues)
+[**↓ Creelbox نصب کړئ**](#install) &nbsp;·&nbsp; [پرده‌ګانې وپلټئ](#the-four-screens) &nbsp;·&nbsp; [له سرچینې جوړ کړئ](#under-the-hood) &nbsp;·&nbsp; [یوه ستونزه راپور کړئ](https://github.com/MFayizE/Creelbox/issues)
 
-<img src="../../build/banners/ps-679a33bccf.jpg" alt="یو لینک پیسټ کړئ، یا یوازې لټون وکړئ. د Creelbox د وېب پتې پرده او دننه جوړ شوی براوزر، په داسې حال کې چې یو ډاونلوډ روان دی." width="1200" />
+<img src="../../build/banners/ps-679a33bccf.jpg" alt="Creelbox: د وېب پتې پرده چې یو لینک د ډاونلوډ لپاره چمتو دی، د جوړ شوي براوزر تر څنګ." width="1200" />
 
-[3 Ways to Pull](#three-ways-to-start-a-download) · [The 4 Screens](#the-four-screens) · [What It Fetches](#what-it-can-fetch) · [2,000+ Sites](#sites) · [Install](#install) · [Privacy](#privacy) · [FAQ](#questions) · [Build](#under-the-hood)
+[د ډاونلوډ 3 لارې](#three-ways-to-start-a-download) · [4 پرده‌ګانې](#the-four-screens) · [څه شی ترلاسه کوي](#what-it-can-fetch) · [2,000+ سایټونه](#sites) · [نصب](#install) · [محرمیت](#privacy) · [مکرر پوښتنې](#questions) · [جوړول](#under-the-hood)
 
 </div>
 
 <details>
-<summary>🌐 Read this README in 50 languages</summary>
+<summary>🌐 دا README په 50 ژبو ولولئ</summary>
 
 <br/>
 
@@ -31,112 +31,112 @@
 
 ---
 
-## <a id="three-ways-to-start-a-download"></a>Three ways to start a download
+## <a id="three-ways-to-start-a-download"></a>د ډاونلوډ پیلولو درې لارې
 
-| 📋 Paste a link | 🧭 Browse to it | ⚡ Use the hotkey |
+| 📋 یو لینک پیسټ کړئ | 🧭 لټون وکړئ | ⚡ د هټکي (Hotkey) کارول |
 | :--- | :--- | :--- |
-| Copy an address anywhere and Creelbox has it waiting when you switch back. One click sends it straight to the queue with your active profile; one more opens the step-by-step format picker. | **Explore** is a real multi-tab browser built right into the app. Find a video the way you normally would, click **Download**, right-click any link, or grab multiple streams via the page detector. | Press the global shortcut (`Ctrl+Shift+D` / `Cmd+Shift+D`) from any app to queue whatever link is on your clipboard without switching windows, so downloads start while you keep reading. |
+| په هر ځای کې یو ادرس کاپي کړئ او Creelbox به یې ستاسو د بېرته راتګ پر مهال چمتو ساتلی وي. یو کلیک یې ستاسو د فعال پروفایل سره مستقیم قطار ته استوي؛ یو بل کلیک د ګام په ګام بڼې ټاکونکی پرانیزي. | **سپړنه** یو ریښتینی څو-ټب براوزر دی چې مستقیم په اپلیکیشن کې جوړ شوی. ویډیو په هغه ډول ومومئ چې معمولاً یې مومئ، **ډاونلوډ** کلیک کړئ، په هر لینک ښي کلیک وکړئ، یا د پاڼې د کشف کونکي له لارې څو سټریمونه ترلاسه کړئ. | له هر اپلیکیشن څخه نړیوال شارټ کټ (`Ctrl+Shift+D` / `Cmd+Shift+D`) کېکاږئ ترڅو هر هغه لینک چې ستاسو په کلپ بورډ کې وي پرته له دې چې کړکۍ بدله کړئ قطار ته اضافه کړئ، نو ډاونلوډونه پیل کېږي پداسې حال کې چې تاسو لوستلو ته دوام ورکوئ. |
 
-## <a id="the-four-screens"></a>The four screens
+## <a id="the-four-screens"></a>څلور پرده‌ګانې
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h3>1. URL — Single links & batches</h3>
-      <p>Paste one link and Creelbox reads what is actually there — a single video, playlist, channel, or live stream — and offers the choices that fit. Paste several links at once and duplicates are cleaned automatically.</p>
+      <h3>1. URL — یوازیني لینکونه او بستې</h3>
+      <p>یو لینک پیسټ کړئ او Creelbox لولي چې هلته څه شته — یوه ویډیو، پلیلیسټ، چینل، یا ژوندی سټریم — او هغه انتخابونه وړاندې کوي چې مناسب وي. څو لینکونه په یوځل پیسټ کړئ او تکراري لینکونه په اوتومات ډول پاکېږي.</p>
       <img src="../../build/screenshots/ps/Main-screenshot.webp" alt="Creelbox — URL stream deck with link ready to download" />
     </td>
     <td width="50%" valign="top">
-      <h3>2. Explore — Built-in live browser</h3>
-      <p>A real browser with live tabs: leave a tab and return to find it still scrolled and playing. Sign in once here to fetch private or member videos with no cookie file to export, plus a stream detector for the current page.</p>
+      <h3>2. سپړنه — جوړ شوی ژوندی براوزر</h3>
+      <p>یو ریښتینی براوزر له ژوندیو ټبونو سره: یو ټب پرېږدئ او بېرته راشئ، هغه به لا هم سکرول شوی او په حال د خپرېدو وي. دلته یو ځل ننوځئ ترڅو شخصي یا د غړو ویډیوګانې د کوکي فایل د صادرولو پرته ترلاسه کړئ، سربېره پر دې د اوسنۍ پاڼې لپاره د سټریم کشف کونکی هم شته.</p>
       <img src="../../build/screenshots/ps/Explore-browsing-screenshot.webp" alt="Creelbox — Explore built-in browser" />
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3>3. Downloads — Queue & inspector</h3>
-      <p>Everything in flight and finished, as a sortable/searchable table or spacious cards. Filter by status, type, or site; batch-act on ticked rows; inspect written files, paths, and raw logs in the side panel.</p>
+      <h3>3. ډاونلوډونه — قطار او انسپکټر</h3>
+      <p>هر څه چې په حال د ډاونلوډ دي او بشپړ شوي، د ترتیب وړ/د لټون وړ جدول یا پراخو کارتونو په بڼه. د حالت، ډول، یا سایټ له مخې فلټر کړئ؛ په ټاکل شویو قطارونو کې ډله ایز عمل وکړئ؛ په اړخیز پینل کې لیکل شوي فایلونه، لارې، او خام لاګونه وڅېړئ.</p>
       <img src="../../build/screenshots/ps/Downloading-in-parallel-screenshot.webp" alt="Creelbox — Downloads queue and live inspector" />
     </td>
     <td width="50%" valign="top">
-      <h3>4. Profiles — Saved download recipes</h3>
-      <p>A profile is a saved answer to <em>"how should this be downloaded?"</em> — resolution, codec, subtitles, SponsorBlock, folder, and filename. Pin up to 5 to the URL Quick Bar or assign per playlist item.</p>
+      <h3>4. پروفایلونه — د ډاونلوډ خوندي شوي ترکیبونه</h3>
+      <p>یو پروفایل د دې پوښتنې خوندي شوی ځواب دی چې <em>"دا څنګه باید ډاونلوډ شي؟"</em> — ریزولوشن، کوډیک، فرعي سرلیکونه، SponsorBlock، فولډر، او د فایل نوم. تر 5 پورې پروفایلونه د URL چټک بار ته پین کړئ یا د پلیلیسټ هر توکي ته ځانګړي کړئ.</p>
       <img src="../../build/screenshots/ps/Download-profiles-screenshot.webp" alt="Creelbox — Download Profiles studio" />
     </td>
   </tr>
 </table>
 
 <details>
-<summary>📸 More screenshots — Bulk URLs, Profile editor, Explore sign-in, 8K HDR, Trimming & Themes</summary>
+<summary>📸 نور سکرین شاټونه — د URL بستې، د پروفایل اېډیټر، د سپړنې ننوتل، 8K HDR، تراش کول او موضوعات</summary>
 
 <br/>
 
 <table>
   <tr>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/ps/Bulk-urls-mode-screenshot.webp" alt="Bulk URLs batch rows" /><br/>
-      <sub>Bulk URLs batch rows</sub>
+      <img src="../../build/screenshots/ps/Bulk-urls-mode-screenshot.webp" alt="د URL د بستې قطارونه" /><br/>
+      <sub>د URL د بستې قطارونه</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/ps/Profile-editor-screenshot.webp" alt="Profile editor & filename tokens" /><br/>
-      <sub>Profile editor & filename tokens</sub>
+      <img src="../../build/screenshots/ps/Profile-editor-screenshot.webp" alt="د پروفایل اېډیټر او د فایل نوم ټوکنونه" /><br/>
+      <sub>د پروفایل اېډیټر او د فایل نوم ټوکنونه</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/ps/Explore-screenshot.webp" alt="Explore sign-in safety guidance" /><br/>
-      <sub>Explore sign-in safety guidance</sub>
+      <img src="../../build/screenshots/ps/Explore-screenshot.webp" alt="د سپړنې د ننوتلو خوندیتوب لارښود" /><br/>
+      <sub>د سپړنې د ننوتلو خوندیتوب لارښود</sub>
     </td>
   </tr>
   <tr>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/ps/8K-HDR-video-screenshot.webp" alt="8K HDR & codec selection" /><br/>
-      <sub>8K HDR & codec selection</sub>
+      <img src="../../build/screenshots/ps/8K-HDR-video-screenshot.webp" alt="8K HDR او د کوډیک انتخاب" /><br/>
+      <sub>8K HDR او د کوډیک انتخاب</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/ps/Multi-lang-audio-support-screenshot.webp" alt="Multi-language audio tracks" /><br/>
-      <sub>Multi-language audio tracks</sub>
+      <img src="../../build/screenshots/ps/Multi-lang-audio-support-screenshot.webp" alt="د څو ژبو آډیو ټریکونه" /><br/>
+      <sub>د څو ژبو آډیو ټریکونه</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/ps/Part-of-video-screenshot.webp" alt="Range slider & chapter clips" /><br/>
-      <sub>Range slider & chapter clips</sub>
+      <img src="../../build/screenshots/ps/Part-of-video-screenshot.webp" alt="د رینج سلایډر او د څپرکي کلپونه" /><br/>
+      <sub>د رینج سلایډر او د څپرکي کلپونه</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="../../build/screenshots/ps/Per-item-playlist-profiles-screenshot.webp" alt="Per-item playlist profile overrides" /><br/>
-      <sub>Per-item playlist profile overrides</sub>
+      <img src="../../build/screenshots/ps/Per-item-playlist-profiles-screenshot.webp" alt="د پلیلیسټ هر توکي لپاره د پروفایل بدلول" /><br/>
+      <sub>د پلیلیسټ هر توکي لپاره د پروفایل بدلول</sub>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="../../build/screenshots/ps/Themes-screenshot.webp" alt="Dark & Light themes" /><br/>
-      <sub>Dark & Light themes</sub>
+      <img src="../../build/screenshots/ps/Themes-screenshot.webp" alt="تور او سپین موضوعات" /><br/>
+      <sub>تور او سپین موضوعات</sub>
     </td>
   </tr>
 </table>
 
 </details>
 
-## <a id="what-it-can-fetch"></a>What it can fetch
+## <a id="what-it-can-fetch"></a>څه شی ترلاسه کولی شي
 
-| 🎬 Picture and sound | 🎯 Choosing what to take | 📁 Where it goes |
+| 🎬 انځور او غږ | 🎯 د څه شی اخیستلو انتخاب | 📁 چیرته ځي |
 | :--- | :--- | :--- |
-| • Up to **8K (4320p) / 4K HDR10** at 60 fps or compact 480p–720p<br/>• **Best picture (AV1 · VP9)** or **Smart TV (MP4 · H.264)**<br/>• Skips YouTube **AI-upscaled** streams by default<br/>• Compatible stereo, **Surround / Dolby** audio & multi-language tracks<br/>• **Audio only** (kept as-is or MP3, M4A, Opus, WAV, FLAC) & subtitles only | • Single videos, Mixes, playlists, channels & live streams<br/>• Pick ranges (e.g., `1–10`), chapters, frame-exact trims or specific tracks<br/>• **Assign different profiles per playlist item**<br/>• **SponsorBlock** — mark as chapters or cut 7 segment categories<br/>• Embed chapters, metadata, cover art & `.m3u` playlists | • Global destination or per-profile folder overrides<br/>• Automatic profile & playlist subfolders with `.m3u` lists<br/>• **14 filename tokens** (`{title}`, `{uploader}`, `{id}`, `{date}`, `{resolution}`, `{playlist_index}`…)<br/>• Use `/` in templates to auto-sort into nested folders<br/>• Gentle request pacing & speed caps to prevent rate-limits |
+| • تر **8K (4320p) / 4K HDR10** پورې په 60 fps یا کمپیکٹ 480p–720p کې<br/>• **غوره انځور (AV1 · VP9)** یا **Smart TV (MP4 · H.264)**<br/>• د YouTube **AI-upscaled** سټریمونه په ډیفالټ ډول له پامه غورځوي<br/>• د مطابقت وړ سټریو، **Surround / Dolby** آډیو او څو ژبو ټریکونه<br/>• **یوازې آډیو** (لکه څنګه چې وي یا MP3، M4A، Opus، WAV، FLAC) او یوازې فرعي سرلیکونه | • یوازینۍ ویډیوګانې، مکسونه، پلیلیسټونه، چینلونه او ژوندي سټریمونه<br/>• رینجونه وټاکئ (د بېلګې په توګه، `1–10`)، څپرکي، د چوکاټ دقیق تراشونه یا ځانګړي ټریکونه<br/>• **د پلیلیسټ هر توکي لپاره مختلف پروفایلونه وټاکئ**<br/>• **SponsorBlock** — د څپرکو په توګه نښه کړئ یا 7 برخې کټګورۍ پرې کړئ<br/>• څپرکي، میټاډاټا، د پوښ هنر او `.m3u` پلیلیسټونه ځای پر ځای کړئ | • نړیوال منزل یا د هر پروفایل لپاره د فولډر بدلول<br/>• د اتوماتیک پروفایل او پلیلیسټ فرعي فولډرونه د `.m3u` لیستونو سره<br/>• **14 د فایل نوم ټوکنونه** (`{title}`, `{uploader}`, `{id}`, `{date}`, `{resolution}`, `{playlist_index}`…)<br/>• په ټیمپلیټونو کې `/` وکاروئ ترڅو په نیسټډ فولډرونو کې په اوتومات ډول ترتیب شي<br/>• د نرخ محدودیتونو مخنیوي لپاره نرم غوښتنې او د سرعت حدونه |
 
-## <a id="sites"></a>Sites
+## <a id="sites"></a>سایټونه
 
-Creelbox downloads from **YouTube** and **2,000+ other video, audio, and broadcast sites** — including Vimeo, Twitch, SoundCloud, Bandcamp, Reddit, Dailymotion, and PeerTube. Powered by runtime-managed `yt-dlp` and `FFmpeg` engines that update automatically inside the app with zero command-line setup.
+Creelbox له **YouTube** او **2,000+ نورو ویډیو، آډیو، او خپرونو سایټونو** څخه ډاونلوډ کوي — په شمول د Vimeo، Twitch، SoundCloud، Bandcamp، Reddit، Dailymotion، او PeerTube. د رن ټایم لخوا اداره شوي `yt-dlp` او `FFmpeg` انجنونو لخوا ځواکمن شوی چې په اپلیکیشن کې په اوتومات ډول تازه کېږي پرته له کوم کمانډ لاین تنظیم.
 
-## <a id="install"></a>📥 نصب او لومړی پیل
+## <a id="install"></a>📥 نصب
 
-**اړتیاوې:** Windows 10/11 · macOS 13+ (Intel یا Apple Silicon) · Linux (AppImage، Flatpak یا tar.gz).
+**اړتیاوې:** Windows 10/11 (x64) · macOS 13+ (Apple Silicon & Intel) · Linux (AppImage، Flatpak یا tar.gz) — هیڅ Python، FFmpeg، یا CLI وسیلو ته اړتیا نشته.
 
-| پلیټفارم | بڼه | Notes |
+| پلیټفارم | ډاونلوډ | یادښتونه |
 | :--- | :--- | :--- |
-| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Standard NSIS installer (`Setup.exe`) or zero-install Portable (`.exe`). |
-| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Drag to `Applications` (Apple Silicon & Intel), or install via Homebrew cask. |
-| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), Flatpak bundle, or portable `.tar.gz` archive. |
-| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**وروستۍ خپرونه واخلئ →**](https://github.com/MFayizE/Creelbox/releases/latest) |
+| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | معیاري NSIS انسټالر (`Setup.exe`) یا د پورټ ایبل (`.exe`) چې نصب ته اړتیا نلري. |
+| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | د `Applications` فولډر ته یې کش کړئ (Apple Silicon & Intel)، یا د Homebrew cask له لارې نصب کړئ. |
+| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`)، Flatpak بنډل، یا پورټ ایبل `.tar.gz` آرشیف. |
+| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**وروستۍ خپرونه ترلاسه کړئ**](https://github.com/MFayizE/Creelbox/releases/latest) |
 
 <details>
-<summary><strong>Homebrew & one-line shell installer commands</strong></summary>
+<summary><strong>Homebrew او د یوې کرښې شیل نصبولو کمانډونه</strong></summary>
 
 <br/>
 
@@ -151,30 +151,30 @@ curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/insta
 curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
-جوړښتونه یوازې د x86_64 لپاره دي. `curl` نشته؟ `curl -fsSL` په `wget -qO-` بدل کړئ.
+د نصبولو سکریپټ ستاسو د ماشین لپاره سم جوړښت غوره کوي او ستاسو په PATH کې یې اچوي.
 
 </details>
 
 <details>
-<summary><strong><a id="windows-first-launch"></a>Windows لومړی پیل</strong></summary>
+<summary><strong><a id="windows-first-launch"></a>Windows: لومړی پیل</strong></summary>
 
 <br/>
 
-د لومړي پیلولو پر مهال ممکن وګورئ **"Windows protected your PC"** یا **"Unknown publisher."** دا د دواړو `Creelbox-win-x64-Setup.exe` او `Creelbox-win-x64-Portable.exe` پر لور پلي کیږي. Creelbox وړیا او خلاصه سرچینه ده او د Windows جوړونې د پیسو ورکولو سند سره کوډ لاسلیک شوي نه دي، له همدې امله SmartScreen یې بیرغ کوي. دا **اوتومات** معنی نه لري چې Creelbox خطرناک ده. د دوام لپاره:
+Creelbox لا تر اوسه کوډ-سائن شوی نه دی، نو Windows SmartScreen به لومړی ځل تاسو ته خبرداری درکړي. **More info** وټاکئ، بیا **Run anyway**. د هرې خپرونې سره خپاره شوي چیکسمونه تاسو ته اجازه درکوي چې فایل د چلولو دمخه تایید کړئ.
 
 <div align="center">
-  <img src="../../build/win-smartscreen-more-info.png" width="46%" alt="SmartScreen "Windows protected your PC" د "More info" لینک د روښانه کولو سره ډیالوګ" />
-  <img src="../../build/win-smartscreen-run-anyway.png" width="46%" alt="SmartScreen د More info پراخولو وروسته ډیالوګ، د "Run anyway" تڼۍ ښودلو سره" />
+  <img src="../../build/win-smartscreen-more-info.png" width="46%" alt="Windows SmartScreen، د More info روښانه شوي سره" />
+  <img src="../../build/win-smartscreen-run-anyway.png" width="46%" alt="Windows SmartScreen، د Run anyway روښانه شوي سره" />
 </div>
 
 </details>
 
 <details>
-<summary><strong><a id="macos-first-launch"></a>macOS لومړی پیل</strong></summary>
+<summary><strong><a id="macos-first-launch"></a>macOS: لومړی پیل</strong></summary>
 
 <br/>
 
-The Homebrew cask handles this for you. If you downloaded the `.dmg` directly, macOS will say the app cannot be checked; open it from Finder with **Control-click → Open**, or clear the quarantine flag:
+د Homebrew cask دا ستاسو لپاره اداره کوي. که تاسو `.dmg` په مستقیم ډول ډاونلوډ کړی وي، macOS به ووایي چې اپلیکیشن نشي تایید کیدی؛ دا له Finder څخه د **Control-click → Open** سره پرانیزئ، یا د قرنطین بیرغ پاک کړئ:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/Creelbox.app
@@ -183,11 +183,11 @@ xattr -dr com.apple.quarantine /Applications/Creelbox.app
 </details>
 
 <details>
-<summary><strong><a id="linux-first-launch"></a>Linux لومړی پیل</strong></summary>
+<summary><strong><a id="linux-first-launch"></a>Linux: لومړی پیل</strong></summary>
 
 <br/>
 
-The AppImage needs the executable bit (`chmod +x`). Flatpak and tar.gz builds run as they are. On Wayland, Creelbox uses the portal for file dialogs.
+AppImage د اجرا وړ بټ (`chmod +x`) ته اړتیا لري. Flatpak او tar.gz جوړښتونه لکه څنګه چې دي چلیږي. په Wayland کې، Creelbox د فایل ډیالوګونو لپاره پورټل کاروي.
 
 ```bash
 chmod +x Creelbox-linux-x64.AppImage
@@ -199,74 +199,74 @@ chmod +x Creelbox-linux-x64.AppImage
 ## <a id="privacy"></a>محرمیت
 
 > [!TIP]
-> **Local-first by design.** Creelbox has no user accounts, no ads, and no tracking. Your downloads, profiles, and Explore browser sessions stay strictly on your own machine.
+> **په ډیزاین کې محلي-لومړی.** Creelbox هیڅ کارن اکاونټ، هیڅ اعلان، او هیڅ تعقیب نلري. ستاسو ډاونلوډونه، پروفایلونه، او د سپړنې براوزر سیشنونه په کلکه ستاسو په خپل ماشین کې پاتې کېږي.
 
-- **Nothing leaves without asking.** The only traffic Creelbox makes by default is to the sites you point it at, and to GitHub for its own updates and runtime `yt-dlp` / `FFmpeg` tools.
-- **Optional anonymous heartbeat (off by default):** If enabled under *Settings → Behaviour*, sends a daily ping with only app version, install channel, OS, language, country, and engine setup health — **never IDs, URLs, video titles, or filenames**.
-- **Sign-ins stay partitioned.** Sessions in Explore live in an isolated browser profile on disk; Creelbox never reads, copies, or uploads them.
-- **Your library is plain files.** Queue state and profiles sit in your user data folder; delete them and Creelbox forgets. *Save diagnostics* strips your OS username/path before bundling logs.
+- **هیڅ شی د پوښتنې پرته نه وځي.** یوازینی ترافیک چې Creelbox په ډیفالټ ډول جوړوي هغه سایټونو ته دي چې تاسو یې ورته اشاره کوئ، او GitHub ته د خپلو تازه معلوماتو او رن ټایم `yt-dlp` / `FFmpeg` وسیلو لپاره.
+- **اختیاري نامعلوم هارټ بیټ (په ډیفالټ بند دی):** که د *Settings → Behaviour* لاندې فعال شي، هره ورځ یو پینګ لیږي چې یوازې د اپلیکیشن نسخه، د نصب کولو چینل، OS، ژبه، هیواد، او د انجن تنظیم روغتیا لري — **هیڅکله ID، URL، د ویډیو سرلیکونه، یا د فایل نومونه نه.**
+- **ننوتل جلا پاتې کېږي.** په سپړنه کې سیشنونه په ډیسک کې په یو جلا براوزر پروفایل کې ژوند کوي؛ Creelbox هیڅکله دوی نه لولي، کاپي کوي، یا اپلوډ کوي.
+- **ستاسو کتابتون ساده فایلونه دي.** د قطار حالت او پروفایلونه ستاسو د کارن ډیټا فولډر کې ناست دي؛ دوی حذف کړئ او Creelbox هېروي. *Save diagnostics* ستاسو د OS کارن نوم/لاره د لاګونو بنډل کولو دمخه لرې کوي.
 
 > [!WARNING]
-> **Account notice when using Cookies / Explore sign-in:** Sites like YouTube may flag — and sometimes restrict — accounts whose cookies are used by download tools. If you sign in inside Explore for private or age-restricted videos, use a secondary account when possible.
+> **د اکاونټ خبرتیا کله چې کوکیز / د سپړنې ننوتل کاروئ:** سایټونه لکه YouTube ممکن هغه اکاونټونه بیرغ کړي — او ځینې وختونه محدود کړي — چې کوکیز یې د ډاونلوډ وسیلو لخوا کارول کېږي. که تاسو د شخصي یا عمر محدود ویډیوګانو لپاره په سپړنه کې ننوځئ، کله چې امکان ولري دوهم اکاونټ وکاروئ.
 
-## <a id="questions"></a>مکرر پوښتنې
+## <a id="questions"></a>پوښتنې
 
-<details><summary><strong>ایا کله چې YouTube یو شی بدل کوي کار کوي؟</strong></summary>
+<details><summary><strong>ولې "Best picture" (AV1 / VP9) ځینې وختونه په QuickTime یا زړو تلویزیونونو کې نه چلیږي؟</strong></summary>
 
-<br/>yt-dlp د لانچ پر مهال اتومات تازه کیږي، او Creelbox هغه وخت چې YouTube یو شی بدل کړي په چټکۍ سره فکسونه لیږدوي. کله چې ډاونلوډ ته sign in پکار وي، که تاسو په Explore کې sign in کړی وي Creelbox ستاسو Explore sign in کاروي، او د فایل یا browser کوکیز د کوکیز په تنظیماتو کې شته.
-
-</details>
-
-<details><summary><strong>Creelbox د کومو ژبو لپاره شته دی؟</strong></summary>
-
-<br/>50 ژبې له مخکې چمتو دي: Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文. Creelbox په لومړي پیل کې ستاسو د عملیاتي سیسټم ژبه په اتومات ډول پېژني، او تاسو یې هر وخت د تولبار د ژبې له ټاکونکي څخه بدلولای شئ. Runtime locale JSON په src/shared/i18n/locales/ کې دی، او د ژباړونکو PO catalog په i18n/locales/ کې دی — د مرستې لپاره په GitHub کې PR پرانیزئ.
+<br/>AV1 او VP9 په کوچني فایل اندازه کې ترټولو تیز کیفیت وړاندې کوي او په VLC، mpv، او عصري براوزرونو کې په پاکه توګه چلیږي. په زړو تلویزیونونو، QuickTime، یا ویډیو اېډیټرونو کې د تضمین شوي مطابقت لپاره، هر **Smart TV (MP4 · H.264)** پروفایل وټاکئ.
 
 </details>
 
-<details><summary><strong>کومې ویډیو کیفیتونه ډاونلوډ کولی شم؟</strong></summary>
+<details><summary><strong>ایا زه کولی شم یوازې آډیو واخلم یا په لویو پلیلیسټونو کې د نرخ محدودیتونو څخه مخنیوی وکړم؟</strong></summary>
 
-<br/>هر هغه شی چې YouTube وړاندې کوي: 8K (4320p)، 4K UHD (2160p)، 1440p، 1080p، 720p، 480p، 360p، او یوازې اوډیو. 60 fps او HDR سټریمونه لکه چې دي ساتل کیږي، او ګام په ګام ډاونلوډ تاسو ته اجازه درکوي چې په هر ریزولوشن کې AV1، VP9 یا H.264 وټاکئ.
-
-</details>
-
-<details><summary><strong>ایا دا واقعیا وړیا ده؟</strong></summary>
-
-<br/>هو — د GPLv3 جواز، هیڅ پریمیم کچه، هیڅ د ځانګړتیا محدودیت نشته.
+<br/>هو — آډیو لکه څنګه چې وي استخراج کړئ یا په MP3، M4A، Opus، WAV، یا FLAC کې د پوښ هنر او ټګونو سره بدل کړئ. د لویو پلیلیسټونو لپاره، **Gentle downloads** په *Balanced* یا *Careful* کې د *Settings → Network* لاندې وساتئ او *Downloads at once* ټیټ (1–2) وساتئ.
 
 </details>
 
-<details><summary><strong>ایا کولی شم یوازې اوډیو د MP3 په توګه وباسم؟</strong></summary>
+<details><summary><strong>ولې په ډاونلوډر کې براوزر؟</strong></summary>
 
-<br/>هو. د format menu کې *یوازې آډیو* وټاکئ او بیا MP3، M4A/AAC، Opus یا WAV غوره کړئ.
-
-</details>
-
-<details><summary><strong>هغه ویډیوګانې څنګه ډاونلوډ کړم چې د YouTube اکاونټ ته اړتیا لري؟</strong></summary>
-
-<br/>په Explore ټب کې یو ځل sign in وکړئ. بیا Creelbox کولی شي هغه ویډیوګانې ډاونلوډ کړي چې ستاسو اکاونټ یې لیدلی شي: ستاسو شخصي ویډیوګانې، د عمر محدودیت لرونکې ویډیوګانې که اکاونټ د عمر لپاره تایید شوی وي، او ستاسو Watch Later او Liked لیستونه. دا sign in یوازې هغه وخت کاروي چې ډاونلوډ په داسې ډول ناکام شي چې اکاونټ یې سمولی شي؛ نور هر څه لکه مخکې ډاونلوډېږي. دا د **Explore sign in** انتخاب دی، چې د کوکیز په تنظیماتو کې لومړی لیست شوی او Recommended نښه لري، او Creelbox یې ستاسو لپاره لومړی ځل چې Explore پرانیزئ غوره کوي. د yt-dlp ویکي یاد کوي چې [د sign in سره اتومات کول کولی شي د ګوګل اکاونټ بیرغ کړي](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies)، نو دوهم اکاونټ خوندي انتخاب دی.
+<br/>ځکه چې ځینې ویډیوګانې یوازې د هغه اکاونټ لپاره شتون لري چې دوی یې لیدلی شي، او ځکه چې د ویډیو موندل د هغې د ادرس کاپي کولو څخه اسانه دي. په سپړنه کې ننوتل پدې معنی دي چې Creelbox کولی شي ستاسو شخصي ویډیوګانې، Watch Later او Liked لیستونه ترلاسه کړي پرته لدې چې تاسو د کوکي فایل صادر کړئ.
 
 </details>
 
-<details><summary><strong>ایا ما ته بل شی نصب کولو ته اړتیا ده؟</strong></summary>
+<details><summary><strong>ایا زه اړتیا لرم چې yt-dlp یا FFmpeg پخپله نصب کړم؟</strong></summary>
 
-<br/>نه. yt-dlp، ffmpeg او ffprobe د لومړي پیل پر مهال اوتومات ډاونلوډ او ستاسو په ماشین کې کېچ کېږي. له دې وروسته، کوم اضافي ترتیب ته اړتیا نشته.
-
-</details>
-
-<details><summary><strong>ایا کولی شم پلیلیسټونه یا ټول چینلونه ډاونلوډ کړم؟</strong></summary>
-
-<br/>هو — دواړه. د playlist یا channel URL پیسټ کړئ (لکه `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`)؛ وټاکئ چې څو entries scan شي، بیا ټول لیست queue کړئ یا ځانګړي ویډیوګانې وټاکئ. د date-range filters ژر راځي.
+<br/>نه. Creelbox دواړه په لومړي پیل کې ترلاسه کوي او yt-dlp په خپلواک ډول تازه ساتي. FFmpeg یو ځل نصب کېږي او د تازه معلوماتو په اوږدو کې ساتل کېږي.
 
 </details>
 
-## <a id="when-something-goes-wrong"></a>When something goes wrong
+<details><summary><strong>ایا دوهم اکاونټ ښه نظر دی؟</strong></summary>
 
-1. **Inspect the row log:** On the *Downloads* screen, select the failed item and open the **Logs** tab in the right-hand inspector to see the exact engine message.
-2. **Save a diagnostics file:** Go to *Settings → Behaviour → Save diagnostics* to bundle versions and recent logs with your user folder path stripped.
-3. **Open an issue:** Attach that bundle on [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) so we can reproduce and fix it quickly.
+<br/>د یوټیوب لپاره، هو. له یو حساب څخه ډیر ډاونلوډ کول ممکن د دې حساب پام ځانته راواړوي. Creelbox د همدې دلیل لپاره د لومړي ځل کارولو پر مهال د یو ثانوي حساب وړاندیز کوي، او انتخاب ستاسو دی.
+
+</details>
+
+<details><summary><strong>ایا دا به مات شي کله چې یو سایټ بدل شي؟</strong></summary>
+
+<br/>کله ناکله، په لنډه توګه. yt-dlp هغه څه دي چې تطبیق کېږي، او Creelbox دا په اوتومات ډول تازه ساتي، نو ډیری ماتېدنه پخپله د اپلیکیشن تازه کولو پرته سمېږي.
+
+</details>
+
+<details><summary><strong>اپلیکیشن څو ژبې خبرې کوي؟</strong></summary>
+
+<br/>انٹرفیس په 50 ژبو ژباړل شوی او په ډیفالټ ډول ستاسو سیسټم تعقیبوي.
+
+</details>
+
+<details><summary><strong>ایا دا قانوني دی؟</strong></summary>
+
+<br/>د هغه څه ډاونلوډ کول چې تاسو یې د درلودلو حق لرئ قانوني دي. د هغه څه ډاونلوډ کول چې تاسو یې حق نلرئ قانوني ندي، او هیڅ وسیله دا نه بدلوي. لاندې شرایط وګورئ.
+
+</details>
+
+## <a id="when-something-goes-wrong"></a>کله چې یو څه غلط شي
+
+1. **د قطار لاګ وڅېړئ:** د *Downloads* پرده کې، ناکام شوی توکی وټاکئ او په ښي اړخ انسپکټر کې د **Logs** ټب پرانیزئ ترڅو د انجن دقیق پیغام وګورئ.
+2. **د تشخیص فایل خوندي کړئ:** *Settings → Behaviour → Save diagnostics* ته لاړ شئ ترڅو نسخې او وروستي لاګونه ستاسو د کارن فولډر لارې سره بنډل کړئ.
+3. **یوه ستونزه پرانیزئ:** هغه بنډل په [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) کې ضمیمه کړئ ترڅو موږ وکولی شو دا په چټکۍ سره بیا تولید او حل کړو.
 
 <details>
-<summary><strong>Launch from terminal for verbose startup logs (<code>--enable-logging --v=1</code>)</strong></summary>
+<summary><strong>د تفصيلي پیل لاګونو لپاره له ټرمینل څخه پیل کړئ (<code>--enable-logging --v=1</code>)</strong></summary>
 
 <br/>
 
@@ -283,37 +283,37 @@ chmod +x Creelbox-linux-x64.AppImage
 ./Creelbox-linux-x64.AppImage --enable-logging --v=1
 ```
 
-Attach the generated file or terminal output to your issue report.
+جوړ شوی فایل یا د ټرمینل محصول خپل د ستونزې راپور ته ضمیمه کړئ.
 
 </details>
 
-## <a id="under-the-hood"></a>د جوړولو ټیکنالوژي
+## <a id="under-the-hood"></a>د پردې تر شا
 
 <details>
-<summary><strong>ټیک سټیک</strong></summary>
+<summary><strong>سټیک</strong></summary>
 
-- **Electron** — د ډیسکټاپ کراس-پلیټفارم شیل
-- **React 19** + **TypeScript** — کارونکي انٹرفیس
-- **Tailwind CSS v4** — ستایل کول
+- **Electron** — د کراس-پلیټفارم ډیسکټاپ شیل
+- **React 19** + **TypeScript** — UI
+- **Tailwind CSS v4** — سټایل کول
 - **Zustand** — د حالت مدیریت
-- **yt-dlp** + **ffmpeg** — د ډاونلوډ او mux انجن (دواړه د runtime پر مهال راوړل کېږي: yt-dlp تازه ساتل کېږي، ffmpeg/ffprobe یو ځل نصبېږي او د تازه کولو وروسته هم پاتې کېږي)
+- **yt-dlp** + **ffmpeg** — د ډاونلوډ او mux انجن (په رن ټایم کې ترلاسه شوی: yt-dlp تازه ساتل کېږي، ffmpeg/ffprobe یو ځل نصب کېږي او د تازه معلوماتو په اوږدو کې ساتل کېږي)
 - **Vite** + **electron-vite** — د جوړولو وسیلې
-- **Vitest** + **Playwright** — د واحد او له سره تر سره ازموینې
+- **Vitest** + **Playwright** — د واحد او پای-تر-پای ازموینې
 
 </details>
 
 <details>
-<summary><strong>له سرچینې جوړول</strong></summary>
+<summary><strong>اړتیاوې او د پلیټفارم تنظیم — ټول پلیټفارمونه، Windows، macOS او Linux</strong></summary>
 
-### مخکینۍ شرطونه — ټولې پلیټفارمونه
+### ټول پلیټفارمونه
 
-| وسیله  | نسخه | نصب |
-| ------- | ------- | ------- |
-| Git     | هر     | [git-scm.com](https://git-scm.com) |
+| وسیله | نسخه | نصب |
+| --- | --- | --- |
+| Git | هر | [git-scm.com](https://git-scm.com) |
 | Node.js | 24.21.0 | `mise install` یا `.node-version` |
-| Bun     | 1.4.2  | `mise install` یا `package.json` `packageManager` |
+| Bun | 1.4.2 | `mise install` یا `package.json` `packageManager` |
 
-سپارښتنه: `mise` نصب کړئ، بیا په checkout کې `mise install` وچلوئ. که mise نه کاروئ، د `bun run bootstrap` نه مخکې Node.js له `.node-version` او Bun له `package.json` څخه په لاسي ډول فعال کړئ.
+سپارښتنه: `mise` نصب کړئ، بیا په چیک آوټ کې `mise install` چل کړئ. د mise پرته، د `bun run bootstrap` دمخه په لاسي ډول Node.js له `.node-version` او Bun له `package.json` څخه فعال کړئ.
 
 ### Windows
 
@@ -321,7 +321,7 @@ Attach the generated file or terminal output to your issue report.
 powershell -c "irm bun.sh/install.ps1 | iex"
 ```
 
-د اصلي rebuilds لپاره Visual Studio Build Tools او Python ته اړتیا کېدای شي.
+د اصلي بیا جوړولو لپاره Visual Studio Build Tools (د C++ سره ډیسکټاپ پراختیا) او Python ته اړتیا لیدل کیدی شي.
 
 ### macOS
 
@@ -330,15 +330,10 @@ brew install mise
 xcode-select --install
 ```
 
-له clone وروسته، په checkout کې `mise trust && mise install` وچلوئ. که ستاسو shell له مخکې `fnm`، `nvm`، يا د Homebrew Bun کاروي، نو په `~/.zshrc` کې mise فعال کړئ څو Creelbox د Node.js 24.21.0 او Bun 1.4.2 وکاروي:
+د کلون کولو وروسته، په چیک آوټ کې `mise trust && mise install` چل کړئ. که ستاسو شیل دمخه `fnm`، `nvm`، یا Homebrew Bun کاروي، mise په `~/.zshrc` کې فعال کړئ ترڅو Creelbox د Node.js 24.21.0 او Bun 1.4.2 ترلاسه کړي:
 
 ```bash
-printf '
-# mise
-if command -v mise >/dev/null 2>&1; then
-  eval "$(mise activate zsh)"
-fi
-' >> ~/.zshrc
+printf '\n# mise\nif command -v mise >/dev/null 2>&1; then\n  eval "$(mise activate zsh)"\nfi\n' >> ~/.zshrc
 exec zsh
 ```
 
@@ -347,46 +342,46 @@ exec zsh
 ```bash
 curl -fsSL https://bun.sh/install | bash
 
-# د build او Electron د چلولو وابستګۍ
+# د جوړولو + Electron رن ټایم انحصارونه
 sudo apt install -y build-essential python3 tar libgtk-3-0 libnss3 libasound2t64
 
-# یوازې E2E ازموینې (Electron ته ښکاره کیدو ته اړتیا ده)
+# یوازې E2E ازموینې (Electron یو نندارې ته اړتیا لري)
 sudo apt install -y xvfb
 ```
 
-### کلون کول او چلول
+</details>
+
+### کلون او چلول
 
 ```bash
 git clone https://github.com/MFayizE/Creelbox
 cd Creelbox
 mise trust
-mise install           # سپارښتنه؛ که pinned tools مو لاسي فعال کړي وي پرېږدئ
+mise install
 bun run bootstrap
 bun run doctor
-bun run dev            # Electron app د Vite renderer سره
+bun run dev
 ```
 
-### د توزیع وړ جوړول
+### جوړول او پیکیج کول
 
 ```bash
-bun run build        # د ډول ازموینه + کمپایل
+bun run build        # د ډول چک + کمپایل
 bun run dist         # د اوسني OS لپاره پیکیج کول
-bun run dist:win     # په supported host کې د Windows targets پیکیج کول
+bun run dist:win     # د Windows هدفونه پیکیج کړئ کله چې په ملاتړ شوي کوربه کې چلیږي
 ```
 
-> `bun run bootstrap` dependencies نصبوي، د Electron app dependencies بیا جوړوي، Electron تاییدوي، د development لپاره embedded ffmpeg/ffprobe چمتو کوي، او Playwright Chromium نصبوي. د release builds yt-dlp، ffmpeg او ffprobe په runtime کې د app data folder کې manage کوي؛ هیڅ یو یې د installer دننه نه راځي.
+> `bun run bootstrap` انحصارونه نصبوي، د Electron اصلي ماډلونه بیا جوړوي، Electron تاییدوي، د پراختیا لپاره ځای پر ځای شوي ffmpeg/ffprobe چمتو کوي، او Playwright Chromium نصبوي. د خپرولو جوړښتونه yt-dlp، ffmpeg، او ffprobe په رن ټایم کې ستاسو د اپلیکیشن ډیټا فولډر کې په پاکه توګه ترلاسه کوي — هیڅ یو د انسټالر دننه نه لیږدول کېږي.
 
-</details>
+## <a id="contributing"></a>مرسته کول
 
-## <a id="contributing"></a>Contributing
+د بګ راپورونه، ژباړې (50 ژبې)، د UI پالش، او پل ریکوسټونه ښه راغلاست دي. د دودیزو کمټونو، چینج لاګ ټوټو، یوازې انګلیسي PR قواعدو، او اړینو چکونو لپاره [`CONTRIBUTING.md`](../../CONTRIBUTING.md) ولولئ، او د کوډ بیس جوړښت لپاره [`AGENTS.md`](../../AGENTS.md) ولولئ.
 
-Bug reports, translations (50 languages), UI polish, and pull requests are welcome. Read [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for conventional commits, changelog fragments, English-only PR rules, and required checks, and [`AGENTS.md`](../../AGENTS.md) for codebase architecture.
+## <a id="terms-of-use"></a><a id="licence"></a>د کارولو شرایط او جواز
 
-## <a id="terms-of-use"></a><a id="licence"></a>د کارولو شرایط
+Creelbox د شخصي کارونې لپاره د عمومي هدف ډیسکټاپ وسیله ده. هغه څه چې تاسو یې ورسره ډاونلوډ کوئ، او ایا تاسو یې حق لرئ، ستاسو د ځواب ویلو مسؤلیت دی — په شمول د سایټ شرایط او د کاپي رایټ قانون چیرې چې تاسو ژوند کوئ. دا د هغه کار کاپي یا بیا ویشلو لپاره مه کاروئ چې تاسو یې حق نلرئ؛ لیکوالان د ناوړه ګټې اخیستنې لپاره هیڅ مسؤلیت نه مني.
 
-Creelbox یوازې د شخصي، خصوصي کارولو لپاره یوه وسیله ده. تاسو یوازې مسؤل یاست چې ستاسو ډاونلوډونه د YouTube د [د کارولو شرایطو](https://www.youtube.com/t/terms) او ستاسو د قضایي سیمې د کاپي رایټ قوانینو سره مطابقت لري. د Creelbox د ډاونلوډ، تکرار، یا د هغه منځپانګې توزیع لپاره مه کاروئ چې تاسو حق نه لرئ وکاروئ. پراختیا کونکي د هر ناسم کارولو لپاره مسؤل نه دي.
-
-Released under the [**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) — free, open source, and yours to keep. Creelbox began as a fork of a GPLv3 project by Antonio Orionus, whose copyright notices stay in `LICENSE` and `THIRD_PARTY_NOTICES.txt` as that licence requires; Creelbox is not that project, carries none of its branding, and is neither endorsed nor supported by its author. Bugs here belong in [this repository](https://github.com/MFayizE/Creelbox/issues).
+د [**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) لاندې خپور شوی — وړیا، پرانیستې سرچینه، او ستاسو د ساتلو لپاره. Creelbox د انتونیو اوریونس لخوا د GPLv3 پروژې د فورک په توګه پیل شو، چې د کاپي رایټ خبرتیاوې یې په `LICENSE` او `THIRD_PARTY_NOTICES.txt` کې پاتې دي لکه څنګه چې دا جواز غوښتنه کوي؛ Creelbox هغه پروژه نه ده، هیڅ برانډینګ یې نه لري، او نه د هغې د لیکوال لخوا تایید یا ملاتړ شوی. دلته بګونه په [دې مخزن](https://github.com/MFayizE/Creelbox/issues) کې پورې اړه لري.
 
 ---
 
@@ -398,7 +393,7 @@ Released under the [**GNU General Public License v3.0 or later (GPLv3)**](../../
   <img alt="Creelbox" src="../../brand/logo/monogram-primary.svg" width="38" height="25">
 </picture>
 
-GPLv3 · د مینې سره جوړ شوی <a href="https://github.com/MFayizE">@MFayizE</a> لخوا · <a href="#top">↑ Back to top</a>
+GPLv3 · د <a href="https://github.com/MFayizE">@MFayizE</a> لخوا جوړ شوی · <a href="#top">↑ پورته ته بېرته</a>
 
 <sub>وروستی تازه کول: 2026-12-14.</sub>
 

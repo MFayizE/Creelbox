@@ -12,15 +12,15 @@ const TECH_CONTENT = `<details>
 </details>
 
 <details>
-<summary><strong>Jenga kutoka chanzo</strong></summary>
+<summary><strong>Mahitaji ya awali &amp; usanidi wa jukwaa — Mifumo yote, Windows, macOS &amp; Linux</strong></summary>
 
-### Mahitaji ya awali — mifumo yote
+### Mifumo yote
 
-| Zana    | Toleo   | Usanidi |
-| ------- | ------- | ------- |
-| Git     | yoyote  | [git-scm.com](https://git-scm.com) |
+| Zana | Toleo | Usanidi |
+| --- | --- | --- |
+| Git | yoyote | [git-scm.com](https://git-scm.com) |
 | Node.js | 24.21.0 | \`mise install\` au \`.node-version\` |
-| Bun     | 1.4.2  | \`mise install\` au \`package.json\` \`packageManager\` |
+| Bun | 1.4.2 | \`mise install\` au \`package.json\` \`packageManager\` |
 
 Inapendekezwa: sakinisha \`mise\`, kisha endesha \`mise install\` ndani ya checkout. Bila mise, washa Node.js kutoka \`.node-version\` na Bun kutoka \`package.json\` kabla ya \`bun run bootstrap\`.
 
@@ -30,7 +30,7 @@ Inapendekezwa: sakinisha \`mise\`, kisha endesha \`mise install\` ndani ya check
 powershell -c "irm bun.sh/install.ps1 | iex"
 \`\`\`
 
-Visual Studio Build Tools na Python zinaweza kuhitajika kwa rebuild za asili.
+Visual Studio Build Tools (Desktop development with C++) na Python zinaweza kuhitajika kwa rebuild za asili.
 
 ### macOS
 
@@ -42,7 +42,7 @@ xcode-select --install
 Baada ya ku-clone, endesha \`mise trust && mise install\` ndani ya checkout. Ikiwa shell yako tayari inatumia \`fnm\`, \`nvm\`, au Bun ya Homebrew, wezesha mise katika \`~/.zshrc\` ili Creelbox itumie Node.js 24.21.0 na Bun 1.4.2:
 
 \`\`\`bash
-printf '\n# mise\nif command -v mise >/dev/null 2>&1; then\n  eval "$(mise activate zsh)"\nfi\n' >> ~/.zshrc
+printf '\\n# mise\\nif command -v mise >/dev/null 2>&1; then\\n  eval "$(mise activate zsh)"\\nfi\\n' >> ~/.zshrc
 exec zsh
 \`\`\`
 
@@ -58,19 +58,21 @@ sudo apt install -y build-essential python3 tar libgtk-3-0 libnss3 libasound2t64
 sudo apt install -y xvfb
 \`\`\`
 
-### Clone na uendeshe
+</details>
+
+### Clone &amp; endesha
 
 \`\`\`bash
 git clone https://github.com/MFayizE/Creelbox
 cd Creelbox
 mise trust
-mise install           # inapendekezwa; ruka kama umewezesha zana zilizopiniwa mwenyewe
+mise install
 bun run bootstrap
 bun run doctor
-bun run dev            # programu ya Electron dhidi ya Vite renderer
+bun run dev
 \`\`\`
 
-### Jenga faili la usambazaji
+### Jenga &amp; funga
 
 \`\`\`bash
 bun run build        # ukaguzi wa aina + mkusanyiko
@@ -78,376 +80,146 @@ bun run dist         # funga kwa OS ya sasa
 bun run dist:win     # funga malengo ya Windows kwenye host inayotumika
 \`\`\`
 
-> \`bun run bootstrap\` husakinisha utegemezi, hujenga upya utegemezi wa programu ya Electron, huthibitisha Electron, huandaa ffmpeg/ffprobe zilizopachikwa kwa maendeleo, na husakinisha Playwright Chromium. Matoleo rasmi husimamia yt-dlp, ffmpeg na ffprobe wakati wa runtime kwenye folda ya data ya programu; hakuna kati yake kinachokuja ndani ya kisakinishi.
-
-</details>`;
+> \`bun run bootstrap\` husakinisha utegemezi, hujenga upya moduli za asili za Electron, huthibitisha Electron, huandaa ffmpeg/ffprobe zilizopachikwa kwa maendeleo, na husakinisha Playwright Chromium. Matoleo rasmi husimamia yt-dlp, ffmpeg, na ffprobe wakati wa runtime kwenye folda ya data ya programu — hakuna kati yake kinachokuja ndani ya kisakinishi.`;
 
 export const sw = {
   icon_alt: "Nembo ya Creelbox",
-  hero_image_alt: "Bandika kiungo, au vinjari tu. Skrini ya URL na kivinjari kilichojengewa ndani cha Creelbox, pamoja na upakuaji unaoendelea.",
+  hero_image_alt: "Creelbox: skrini ya URL yenye kiungo kilicho tayari kupakuliwa, kando ya kivinjari kilichojengewa ndani.",
   hero_banner_line1: "Bandika kiungo,",
   hero_banner_line2: "au vinjari tu.",
-  title: "Kipakuzi cha bure na chanzo wazi cha YouTube na zaidi ya tovuti 2000, chenye kivinjari kilichojengewa ndani. Kwa Windows, macOS, na Linux.",
-  hero_promise: "Hakuna matangazo, vikomo vya matumizi, wala ushawishi wa kununua vipengele vya ziada.",
-  intro_workflow_h2: "Vinjari, ingia, pakua",
-  intro_workflow: "**Bandika kiungo au vinjari ndani ya programu.** Tumia kichupo cha Gundua kupakua video, orodha ya kucheza, au kituo unachotazama, au bofya kiungo kwa kitufe cha kulia ili kukipakua.",
-  intro_signin: "Ingia mara moja kwenye kila tovuti ili kupakua maudhui ambayo akaunti yako inaweza kufikia — yakiwemo video zako za faragha na orodha za Tazama Baadaye na Video Ulizopenda. Huhitaji kuhamisha vidakuzi. [Zaidi kuhusu Gundua](#why-explore).",
-  dl_requirements: "**Mahitaji:** Windows 10/11 · macOS 13+ (Intel au Apple Silicon) · Linux (AppImage, Flatpak, au tar.gz).",
-  chip_browser: "Kivinjari ndani",
-  chip_signin: "Akaunti yako mwenyewe",
-  chip_resolution: "Hadi 8K",
-  chip_framerate: "Fremu 60/s",
-  chip_dolby: "Sauti ya Dolby",
-  chip_clip: "Sehemu ya video",
-  chip_playlists: "Orodha za kucheza",
-  chip_subtitles: "Manukuu",
-  chip_sites: "+tovuti 2000",
-  privacy_anonymous_reports: "**Hakuna ufuatiliaji.** Creelbox hutuma ripoti zisizo na utambulisho pekee zinazotusaidia kuhesabu watumiaji na kurekebisha matatizo — kamwe haitumi viungo, video, faili au taarifa za akaunti zako. Unazidhibiti katika Mipangilio.",
-  privacy_explore_sign_ins: "Gundua huhifadhi taarifa zake za kuingia, tofauti na kivinjari chako, na daima unaingia kwenye ukurasa wa tovuti yenyewe. Upakuaji hutumia taarifa za kuingia kwa tovuti hiyo tu, huzisoma upya kila mara na kufuta nakala yake baada ya hapo. Kutoka kwenye akaunti za Gundua katika Mipangilio hufuta taarifa za kuingia zilizohifadhiwa.",
-  chip_browser_encoded: "Kivinjari%20ndani",
-  chip_signin_encoded: "Akaunti%20yako%20mwenyewe",
-  chip_resolution_encoded: "Hadi%208K",
-  chip_framerate_encoded: "Fremu%2060%2Fs",
-  chip_dolby_encoded: "Sauti%20ya%20Dolby",
-  chip_clip_encoded: "Sehemu%20ya%20video",
-  chip_playlists_encoded: "Orodha%20za%20kucheza",
-  chip_subtitles_encoded: "Manukuu",
-  chip_sites_encoded: "%2Btovuti%202000",
+  title: "**Kipakuzi cha video cha mezani kwa wote** kwa YouTube na tovuti nyingine 2,000+ — chenye kivinjari halisi kilichojengewa ndani.<br />Cha bure, chanzo wazi, na chako milele kwenye **Windows, macOS, na Linux**.",
+  tagline: "Hakuna matangazo. Hakuna akaunti. Hakuna ushawishi wa kununua. Hakuna kinachoondoka kwenye mashine yako isipokuwa upakuaji wenyewe.",
   read_in_label: "Soma kwa:",
+  read_in_summary: "Soma README hii katika lugha {{LANG_COUNT}}",
   badge_release_alt: "Toleo",
   badge_build_alt: "Ujenzi",
+  badge_platforms_alt: "Mifumo",
   badge_license_alt: "Leseni",
   badge_i18n_alt: "Lugha",
-  discord_badge_text: "Jiunge na jumuiya ya Discord",
-  discord_badge_encoded: "Jiunge%20na%20jumuiya%20ya%20Discord",
   cta_latest: "↓ Sakinisha Creelbox",
-  cta_website: "Tovuti",
-  website_url: "https://creelbox.com/",
-  star_cta: "Ikiwa Creelbox inakuokoa muda, ⭐ inasaidia wengine kuipata.",
-  ai_notice: "",
+  cta_screens: "Tazama skrini",
+  cta_source: "Jenga kutoka chanzo",
+  cta_issue: "Ripoti tatizo",
   last_updated: "Imesasishwa mara ya mwisho: {{LAST_UPDATED}}.",
   toc_heading: "Yaliyomo",
-  why_h2: "Kwa Nini Creelbox",
-  features_h2: "Vipengele",
-  dl_h2: "Sakinisha na uzinduzi wa kwanza",
-  privacy_h2: "Faragha",
-  faq_h2: "Maswali Yanayoulizwa Mara kwa Mara",
-  roadmap_h2: "Ramani ya Barabara",
-  tech_h2: "Imejengwa na",
-  why_intro: "Ulinganisho wa pamoja na mbadala za kawaida zaidi:",
-  why_r1: "Bure, hakuna ngazi ya malipo",
-  why_r2: "Chanzo wazi",
-  why_r3: "Usindikaji wa mahali hapo tu",
-  why_r5: "Hakuna vikwazo vya matumizi",
-  why_r6: "Programu ya mezani inayofanya kazi kwenye mifumo yote",
-  why_r7: "Manukuu + SponsorBlock",
-  why_r8: "Kivinjari kilichojengewa ndani (vinjari, ingia, pakua)",
-  why_r9:
-    "Video ambazo akaunti yako inaweza kutazama, bila kuhamisha vidakuzi",
-  why_table_note:
-    "⚠️ = kwa sehemu, au kwenye kiwango cha kulipia pekee. Kuingia ndani ya programu kwa video za faragha katika 4K Video Downloader ni kipengele cha kulipia; GUI nyingi za bure za yt-dlp hukubali faili ya vidakuzi pekee au husoma vidakuzi vya kivinjari chako cha wavuti.",
-  why_summary:
-    "Creelbox imejengwa kwa jambo moja: faili safi la mahali hapo, iwe unabandika URL au unapata video katika Explore. Hakuna mauzo ya ziada, hakuna ukusanyaji wa data.",
-  why_explore_h3:
-    "Kile ambacho kifuniko cha kawaida cha yt-dlp hakiwezi: kichupo cha Explore",
-  why_explore_intro:
-    "Vipakuzi vingi vya bure vya YouTube ni kisanduku cha URL juu ya yt-dlp tu. Creelbox pia hutumia yt-dlp, lakini ina **Gundua** pia, kivinjari kilichojengwa ndani ya programu kinachofungua YouTube au tovuti nyingine yoyote. Gundua huongeza kile ambacho kisanduku cha URL hakiwezi:",
-  why_explore_1:
-    "**Video ambazo akaunti yako inaweza kutazama, bila kuhamisha vidakuzi** — video zako za faragha, orodha zako za Tazama Baadaye na Zilizopendwa, video zenye kikomo cha umri kwenye akaunti iliyothibitishwa umri, na kurasa za tovuti nyingine zinazohitaji kuingia kwako. Kifuniko cha kawaida kinahitaji faili ya cookies.txt iliyohamishwa au husoma vidakuzi vya kivinjari chako cha wavuti. Katika Creelbox unaingia mara moja katika Gundua na inashughulikia mengine yote",
-  why_explore_4:
-    "**Hakuna kunakili viungo** — tafuta video, playlist, au channel katika Explore na uipakue kwa kubofya mara moja, au bofya kulia kiungo chochote kwenye ukurasa",
-  why_explore_5:
-    "**Kizuia matangazo ukitaka** — kubofya ngao mara moja huzuia matangazo na vifuatiliaji kwenye kurasa za Explore",
-  feat_explore_h3: "Explore: vinjari wavuti ndani ya Creelbox",
-  feat_explore_1: "**Kichupo cha Explore** — vinjari YouTube au tovuti nyingine yoyote ndani ya Creelbox na upakue unachopata bila kunakili viungo. **Pakua · *wasifu wako*** huweka kwenye foleni video, playlist, au channel unayotazama; mshale ulio kando hubadilisha wasifu, na kijiti cha uchawi hufungua upakuaji wa hatua kwa hatua wa kuchagua fomati, manukuu, na zaidi",
-  feat_explore_6: "**Bofya kulia ili kupakua** — bofya kulia kiungo chochote cha video, playlist au channel katika Explore ili kukipakua kwa wasifu wako, kuchagua wasifu mwingine kutoka **Pakua kwa**, kufungua upakuaji wa hatua kwa hatua, au kunakili kiungo. Hakuna haja ya kufungua kila video kwanza",
-  feat_explore_7:
-    "**Mpangilio mshikamano** — kubofya mara moja kwenye upau wa zana wa Explore huhamishia vichupo vya Creelbox ndani yake na kuipa ukurasa nafasi zaidi",
-  feat_explore_2: "**Upau wa anwani** — andika kutafuta YouTube au andika anwani yoyote ya wavuti kufungua tovuti hiyo",
-  feat_explore_3: "**Upakuaji unaohitaji akaunti** — ingia mara moja katika Gundua na Creelbox inaweza kupakua video ambazo akaunti yako inaweza kutazama: video zako za faragha, video zenye kikomo cha umri ikiwa umri wa akaunti umethibitishwa, na orodha zako za Tazama Baadaye na Zilizopendwa. Ingia pia kwenye tovuti nyingine humo, na upakuaji wao hutumia kuingia huko pale unapohitajika. Creelbox bado hupakua kwanza bila kuingia na hutumia kuingia kwako kwa Gundua tu pale upakuaji unaposhindwa kwa njia ambayo akaunti inaweza kurekebisha",
-  feat_explore_4: "**Tumia akaunti ya pili** — skrini ya kwanza ya Explore inaeleza sababu: kupakua kwa akaunti kuna hatari fulani ya akaunti hiyo kuwekewa vikwazo. Toka kwenye Explore kupitia Mipangilio wakati wowote unapotaka kusahau kuingia kwako kote",
-  feat_explore_5: "**Kizuia matangazo** — kimezimwa kwa chaguomsingi. Kubofya ngao mara moja kwenye upau wa zana wa Explore huzuia matangazo na vifuatiliaji kwenye kurasa zake, bila kuathiri upakuaji. YouTube inaweza kupinga vizuia matangazo kwa akaunti zilizoingia",
-  feat_quality_h3: "Ubora na fomati",
-  feat_quality_1: "Hadi **8K (4320p)**, 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p",
-  feat_quality_2:
-    "**Kiwango cha juu cha fremu na HDR** vimehifadhiwa kama vilivyo — fps 60, HDR10",
-  feat_quality_3:
-    "**Sauti** — hamisha sauti pekee kama MP3, M4A/AAC, Opus au WAV. Katika upakuaji wa mwingiliano, chagua nyimbo asili za surround/Dolby za chanzo (AC-3, E-AC-3, 5.1, DRC) zinapopatikana, au weka chaguo-msingi la jumla **Pendelea surround / Dolby**",
-  feat_quality_4:
-    "**Wasifu wenye lengo** — *Picha bora* (AV1 · VP9) au *Runinga janja* (MP4 · H.264), huhifadhiwa kama Otomatiki, MP4, MKV, au WebM bila kusimba upya. HDR ni *Otomatiki* (tu skrini yako inapoweza kuionyesha), *SDR*, au *HDR*",
-  feat_quality_5:
-    "**Kila kodeki katika kila azimio** — upakuaji wa hatua kwa hatua huorodhesha AV1, VP9 na H.264 kando kwa kando katika kila azimio, ili uchague ile ambayo TV yako au kihariri chako kinacheza",
-  feat_quality_6:
-    "**Jua mtiririko ulivyo hasa** — ukubwa ambao YouTube imekuza kwa AI, lugha za sauti zilizotafsiriwa na AI, mitiririko yenye bitrate iliyoboreshwa, video za 360° na nakala zilizoharibika au zenye alama-maji huwekewa alama. Wasifu huruka mitiririko iliyokuzwa kwa AI isipokuwa uiruhusu",
-  feat_privacy_h3: "Faragha na udhibiti",
-  feat_privacy_1:
-    "Usindikaji wa mahali hapo 100% — maudhui yanashuka moja kwa moja kutoka YouTube hadi kwenye diski yako",
-  feat_privacy_2:
-    "Hakuna kuingia, hakuna vidakuzi, hakuna akaunti ya Google iliyounganishwa",
-  feat_privacy_3: "Faili zimehifadhiwa moja kwa moja kwenye folda unayochagua",
-  feat_workflow_h3: "Mtiririko wa kazi",
-  feat_workflow_12: "**Njia ya mkato ya kupakua kwa mfumo mzima** — nakili kiungo katika programu yoyote kisha bonyeza `Ctrl+Shift+D` (`Cmd+Shift+D` kwenye macOS); Creelbox huikiweka kwenye foleni kwa wasifu wako unaotumika bila kufungua dirisha, na arifa huthibitisha. Imewashwa kwa chaguo-msingi, inaweza kubadilishwa",
-  feat_workflow_1: "**Njia rahisi za kuanza** — chagua upakuaji mmoja unaoongozwa, kichagua playlist/channel, kubandika URL nyingi, Quick Download kwa mipangilio chaguomsingi iliyohifadhiwa, au vinjari na upakue kutoka Explore",
-  feat_workflow_2:
-    "**Foleni kuu ya upakuaji** — kazi ya single, playlist, bulk, au quick yote huingia sehemu moja kwa maendeleo, kusitisha, kuendelea, kughairi, kujaribu tena, na udhibiti wa kipaumbele",
-  feat_workflow_3:
-    "**Ufuatiliaji wa ubao wa kunakili** — nakili kiungo cha video na kitajaza sehemu ya URL ukirudi kwenye Creelbox, pamoja na **Tendua** ikiwa hukukusudia. Creelbox ikiwa na shughuli, kiungo husubiri hadi urudi kwenye kichupo cha URL (kizime katika Mipangilio)",
-  feat_workflow_4:
-    "**Usafi wa URL kiotomatiki** — huondoa vigezo vya ufuatiliaji (`si`, `pp`, `utm_*`, `fbclid`, `gclid`) na kufungua viungo vya `youtube.com/redirect`",
-  feat_workflow_5:
-    "**Hali ya tray** — kufunga dirisha kunaacha maudhui kuendelea kupakuliwa nyuma ya skrini",
-  feat_workflow_6:
-    "**Lugha {{LANG_COUNT}}** — hutambua locale ya mfumo kiotomatiki, unaweza kubadilisha wakati wowote",
-  feat_workflow_7:
-    "**Usawazishaji wa orodha ya kucheza** — hukagua tena orodha ya kucheza dhidi ya folda ya ndani ili kuruka video zilizopakuliwa tayari; hutengeneza faili ya orodha ya kucheza `.m3u` inayosasishwa kila video inapopakuliwa",
-  feat_workflow_8:
-    "**Udhibiti wa kasi na pacing** — weka kikomo cha bandwidth ya upakuaji, weka ni sehemu ngapi za video zinapakuliwa kwa wakati mmoja, na ongeza ucheleweshaji wa maombi kwa mipangilio (*Zima · Uwiano · Tahadhari · Maalum*)",
-  feat_workflow_9:
-    "**Violezo vya majina ya faili** — taja upakuaji jinsi unavyotaka kwa `{title}`, `{uploader}`, `{id}`, `{date}`, `{year}`, `{resolution}`, `{site}`, `{categories}`, `{artist}`, `{album}`, `{track}` na `{playlist_index}`, kwa jumla au kwa kila wasifu wa upakuaji",
-  feat_workflow_10:
-    "**Upakuaji kwa wakati mmoja na kujaribu tena kiotomatiki** — chagua upakuaji mangapi wa foleni unaendelea kwa wakati mmoja, na acha Creelbox ajaribu tena upakuaji uliokumbwa na hitilafu ya mtandao au seva, akisubiri muda mrefu zaidi kabla ya kila jaribio",
-  feat_workflow_11:
-    "**Wasifu kwa kila kipengele cha orodha ya kucheza** — mpe kila video katika orodha ya kucheza wasifu wake wa upakuaji badala ya mpangilio mmoja kwa orodha nzima, ili pasi moja iweze kuhifadhi baadhi kwa ubora kamili na kuhifadhi zilizobaki kama sauti pekee",
-  feat_workflow_13: "**Quick Download hufanya kazi chinichini** — kiungo huonekana mara moja katika Vipakuliwa na kuandaliwa huko, ujumbe wenye **Tazama** unathibitisha, na sehemu ya URL husafishwa kwa kiungo kinachofuata. Anzisha nyingi upendavyo huku zile za awali zikiandaliwa",
-  feat_workflow_14: "**Vipakuliwa hukuambia kinachokuhitaji** — ikiwa Creelbox haiwezi kusoma kiungo, safu yake inaeleza sababu na kutoa suluhisho: Jaribu tena, washa vidakuzi, au ingia katika Explore. Vidakuzi vikiwa vimezimwa, **Ingia kwa Explore** hujaribu tena kwa ajili yako ukishaingia. Playlist ndefu kuliko kikomo chako cha kupakia husubiri kwenye safu yake ili uchague yote, za kwanza, au ukaguzi. Kichupo cha Vipakuliwa kinahesabu safu zinazokusubiri",
-  feat_workflow_15:
-    "**Pakua sehemu tu ya video** — chagua mwanzo na mwisho, au sura, kwenye skrini ya Umbizo na Creelbox huhifadhi kipindi hicho tu, kikiwa na jina lenye kipindi baada ya kitambulisho cha video. Ukataji hutua kwenye fremu kuu iliyo karibu zaidi; washa ukataji kamili ili kusimba upya badala yake",
-  feat_workflow_16:
-    "**Ondoa kiotomatiki vipakuzi vilivyokamilika** — hiari: upakuaji uliokamilika huondoka kwenye orodha baada ya sekunde 5. Faili zake hubaki kwenye diski, na upakuaji ulioshindwa hubaki kwenye orodha",
-  feat_workflow_17:
-    "**Ukubwa na Haipo katika Vipakuliwa** — safu ya **Ukubwa** inayoweza kupangwa inaonyesha kila upakuaji unatumia nafasi kiasi gani, na **Haipo** huashiria faili zilizohamishwa au kufutwa nje ya Creelbox",
-  feat_workflow_18:
-    "**Aurora au Rahisi, giza au mwanga** — paneli za kioo juu ya anga linalosogea, au nyuso tulivu thabiti; badilisha kutoka kijachini. Kompyuta zisizo na kasi ya michoro hupata Rahisi kiotomatiki",
-  feat_workflow_19:
-    "**Upau wa menyu wa Mac** — kwenye macOS, fungua Mipangilio (`Cmd+,`), weka kikomo cha kasi ya kupakua, badilisha mtindo na mandhari, na fungua kumbukumbu au hifadhi faili la uchunguzi kutoka kwenye upau wa menyu",
-  feat_workflow_20:
-    "**Badilisha wasifu kutoka kwa upakuaji wowote** — rekebisha upakuaji, kisha sasisha wasifu ulioanzia (pamoja na onyesho la kinachobadilika) au hifadhi mipangilio kama wasifu mpya. Unapobadilisha wasifu, unaulizwa kama uhifadhi mabadiliko yako",
-  feat_post_h3: "Manukuu na usindikaji wa baada ya kupakua",
-  feat_post_1:
-    "**Manukuu** katika SRT, VTT, au ASS — ya mkono au yaliyozalishwa kiotomatiki, katika lugha yoyote inayopatikana",
-  feat_post_2:
-    "Hifadhi karibu na video, ingiza ndani ya `.mkv`, au panga katika folda ndogo ya `Subtitles/`",
-  feat_post_3:
-    "**SponsorBlock** — ruka au weka alama za sehemu kwenye wadhamini, utangulizi, mwisho, matangazo binafsi",
-  feat_post_4:
-    "**Metadata iliyowekwa** — kichwa, tarehe ya kupakia, chaneli, maelezo, picha ndogo, na alama za sura zimeandikwa ndani ya faili",
-  feat_post_5:
-    "**Mafungu ya manukuu pekee** — bandika orodha ya URL au fungua orodha ya kucheza, chagua Manukuu, na upate faili za manukuu pekee kwa kila video",
-  feat_sites_h3: "YouTube + Tovuti 2000",
-  feat_sites_1:
-    "**YouTube kamili** — Video, Shorts, Vituo, Orodha za Kucheza, YouTube Music na Podikasti zinashughulikiwa kama vyanzo vya daraja la kwanza",
-  feat_sites_2:
-    "**Tovuti 2000+ nyingine** kupitia yt-dlp — Twitch, TikTok, Dailymotion, VK, SoundCloud, Bandcamp, archive.org, Streamable na nyingi zaidi",
-  feat_sites_3:
-    "**Sauti pekee na manukuu** yanafanya kazi kwenye kila tovuti inayoungwa mkono, si YouTube peke yake",
-  feat_sites_4:
-    "Tovuti ikibadilika, yt-dlp hutoa marekebisho kila wiki na Creelbox husasisha binary kiotomatiki wakati wa uzinduzi",
-  shot1_cap:
-    "<b>Ukurasa wa Upakuaji wa haraka</b><br/>Bandika URL na uipakue papo hapo kwa wasifu wako amilifu",
-  shot2_cap:
-    "<b>Wasifu wa upakuaji unaoweza kutumika tena</b><br/>Hifadhi muundo, ubora na matokeo kama mipangilio — tumia tena kwa kila upakuaji",
-  shot3_cap:
-    "<b>Nyimbo za sauti za lugha nyingi</b><br/>Chagua lugha kamili ya sauti inayokuja na video",
-  shot4_cap:
-    "<b>Sauti ya Surround / Dolby</b><br/>Nyimbo za 5.1 na Dolby zinatambuliwa na kuhifadhiwa",
-  shot5_cap:
-    "<b>Hali ya URL nyingi</b><br/>Bandika orodha, ondoa nakala kiotomatiki, panga zote kwa pamoja",
-  shot6_cap:
-    "<b>Foleni ya upakuaji sambamba</b><br/>Upakuaji kadhaa kwa wakati mmoja na maendeleo ya moja kwa moja",
-  hotkey_fig_alt: "Njia ya mkato ya kupakua kwa mfumo mzima ya Creelbox — Ctrl+Shift+D kwenye Windows na Linux, Cmd+Shift+D kwenye macOS, hupeleka kiungo kilichonakiliwa moja kwa moja kwenye foleni ya upakuaji",
-  hotkey_fig_cap: "<b>Njia ya mkato ya kupakua kwa mfumo mzima</b><br/>Nakili kiungo popote, bonyeza mara moja — huingia kwenye foleni na upakuaji huanza",
-  shot7_cap: "<b>Wasifu kwa kila kipengele cha orodha ya kucheza</b><br/>Mpe kila video wasifu wake — hifadhi baadhi kwa 4K, hifadhi zilizobaki kama sauti pekee",
-  shot8_cap: "<b>Explore</b><br/>Vinjari YouTube au tovuti nyingine yoyote ndani ya Creelbox na upakue ukurasa ulioko kwa wasifu wako unaotumika",
-  shot9_cap: "<b>Skrini ya kwanza ya Explore</b><br/>Mtazamo wa haraka wa Explore, na kwa nini akaunti ya pili ndiyo njia salama zaidi ya kuingia",
-  shot10_cap: "<b>Vipakuliwa hukuambia kinachokuhitaji</b><br/>Viungo huandaliwa chinichini; kilichoshindwa hutoa suluhisho lake, playlist ndefu husubiri chaguo lako",
-  shot11_cap: "<b>Pakua sehemu tu ya video</b><br/>Chagua mwanzo na mwisho, au sura — Creelbox huhifadhi sehemu hiyo pekee",
-  shot12_cap: "<b>Kihariri cha wasifu</b><br/>Rekebisha wasifu: aina ya faili, ubora, manukuu, mahali pa kuhifadhi, kiolezo cha jina la faili na mengineyo",
-  shot13_cap: "<b>Giza au mwanga, kioo au imara</b><br/>Mionekano minne ya kuchagua: paneli za kioo juu ya anga linalosonga au nyuso imara tulivu, kila mmoja katika giza na mwanga",
-  shot14_cap: "<b>8K HDR kwa fps 60</b><br/>Kila ubora, kodeki na mtiririko wa HDR ambao video inatoa, kando kwa kando",
+  nav_start: "Njia 3 za Kupakua",
+  nav_screens: "Skrini 4",
+  nav_can: "Kinachopakuliwa",
+  nav_sites: "Tovuti 2,000+",
+  nav_install: "Sakinisha",
+  nav_privacy: "Faragha",
+  nav_faq: "Maswali",
+  nav_tech: "Jenga",
+  start_h2: "Njia tatu za kuanza upakuaji",
+  start_paste_h3: "Bandika kiungo",
+  start_paste: "Nakili anwani popote na Creelbox itakuwa inakusubiri ukirudi. Mbofyo mmoja huipeleka moja kwa moja kwenye foleni kwa wasifu wako unaotumika; mwingine hufungua kichagua umbizo cha hatua kwa hatua.",
+  start_browse_h3: "Vinjari kukifikia",
+  start_browse: "**Gundua** ni kivinjari halisi chenye vichupo vingi kilichojengwa moja kwa moja ndani ya programu. Tafuta video kama kawaida, bofya **Pakua**, bofya kulia kiungo chochote, au chukua mitiririko mingi kupitia kigunduzi cha ukurasa.",
+  start_hotkey_h3: "Tumia njia ya mkato",
+  start_hotkey: "Bonyeza njia ya mkato ya kimataifa (`Ctrl+Shift+D` / `Cmd+Shift+D`) kutoka programu yoyote ili kuweka kwenye foleni kiungo chochote kilicho kwenye ubao wako wa kunakili bila kubadilisha madirisha, ili vipakuliwa vianze ukiendelea kusoma.",
+  screens_h2: "Skrini nne",
+  screen_url_h3: "URL",
+  screen_url_subtitle: "Viungo kimoja na makundi",
+  screen_url: "Bandika kiungo kimoja na Creelbox husoma kilichopo hasa — video moja, orodha ya kucheza, kituo, au mtiririko wa moja kwa moja — na kutoa chaguo zinazofaa. Bandika viungo kadhaa kwa wakati mmoja na nakala huondolewa kiotomatiki.",
+  screen_explore_h3: "Gundua",
+  screen_explore_subtitle: "Kivinjari hai kilichojengewa ndani",
+  screen_explore: "Kivinjari halisi chenye vichupo hai: acha kichupo na urudi kukikuta bado kimepiga hatua ulipoacha na kinacheza. Ingia mara moja hapa ili kupakua video za faragha au za wanachama bila kuhamisha faili ya vidakuzi, pamoja na kigunduzi cha mitiririko kwa ukurasa wa sasa.",
+  screen_downloads_h3: "Vipakuliwa",
+  screen_downloads_subtitle: "Foleni na mkaguzi",
+  screen_downloads: "Kila kitu kinachoendelea na kilichokamilika, kama jedwali linaloweza kupangwa/kutafutwa au kadi pana. Chuja kwa hali, aina, au tovuti; chukua hatua za pamoja kwenye safu mlalo zilizotiwa alama; kagua faili zilizoandikwa, njia, na kumbukumbu ghafi kwenye kidirisha cha pembeni.",
+  screen_profiles_h3: "Wasifu",
+  screen_profiles_subtitle: "Mipangilio ya upakuaji iliyohifadhiwa",
+  screen_profiles: "Wasifu ni jibu lililohifadhiwa kwa swali la <em>\"hii ipakuliwe vipi?\"</em> — azimio, kodeki, manukuu, SponsorBlock, folda, na jina la faili. Bandika hadi 5 kwenye Upau wa Haraka wa URL au weka kwa kila kipengee cha orodha ya kucheza.",
+  more_screenshots_summary: "Picha zaidi za skrini — URL nyingi, Kihariri cha wasifu, Kuingia kwa Gundua, 8K HDR, Kukata na Mandhari",
+  shot_bulk_cap: "Safu za kundi la URL nyingi",
+  shot_editor_cap: "Kihariri cha wasifu na tokeni za majina ya faili",
+  shot_explore_cap: "Mwongozo wa usalama wa kuingia katika Gundua",
+  shot_8k_cap: "Uchaguzi wa 8K HDR na kodeki",
+  shot_audio_cap: "Nyimbo za sauti za lugha nyingi",
+  shot_part_cap: "Kitelezi cha masafa na vipande vya sura",
+  shot_per_item_cap: "Ubatilishaji wa wasifu kwa kila kipengee cha orodha ya kucheza",
+  shot_themes_cap: "Mandhari ya Giza na Mwanga",
+  can_h2: "Kinachoweza kupakua",
+  can_quality_h3: "Picha na sauti",
+  can_quality_summary: "• Hadi **8K (4320p) / 4K HDR10** kwa 60 fps au 480p–720p ndogo<br/>• **Picha bora (AV1 · VP9)** au **Runinga janja (MP4 · H.264)**<br/>• Huruka mitiririko ya YouTube **iliyokuzwa kwa AI** kwa chaguo-msingi<br/>• Stereo inayooana, sauti ya **Surround / Dolby** na nyimbo za lugha nyingi<br/>• **Sauti pekee** (kama ilivyo au MP3, M4A, Opus, WAV, FLAC) na manukuu pekee",
+  can_quality_1: "Hadi **8K (4320p)**, kupitia 4K UHD, 1440p, 1080p, 720p na chini yake",
+  can_quality_2: "**60 fps na HDR10** huhifadhiwa kama zilivyo, bila kusawazishwa",
+  can_quality_3: "**AV1, VP9 na H.264** — chagua kodeki, au acha wasifu upendelee moja",
+  can_quality_4: "Nyimbo za sauti za **Surround na Dolby** pale tovuti inapozitoa",
+  can_quality_5: "**Lugha kadhaa za sauti** kwenye video moja, zinazochaguliwa kwa kila upakuaji",
+  can_quality_6: "**Sauti pekee**, iliyohifadhiwa kama ilivyo au kubadilishwa kuwa MP3, M4A, Opus, WAV au FLAC",
+  can_pick_h3: "Kuchagua cha kuchukua",
+  can_pick_summary: "• Video moja, Mix, orodha za kucheza, vituo na mitiririko ya moja kwa moja<br/>• Chagua masafa (mf., `1–10`), sura, ukataji kamili wa fremu au nyimbo mahususi<br/>• **Weka wasifu tofauti kwa kila kipengee cha orodha ya kucheza**<br/>• **SponsorBlock** — weka alama kama sura au kata kategoria 7 za sehemu<br/>• Ingiza sura, metadata, picha ya jalada na orodha za kucheza za `.m3u`",
+  can_pick_1: "**Sehemu ya video** — buruta masafa, au chagua sura, pamoja na ukataji kamili unapohitaji fremu halisi",
+  can_pick_2: "**Orodha za kucheza na vituo** — zote, N za kwanza, au zile unazotia alama",
+  can_pick_3: "**Manukuu** katika lugha yoyote ambayo tovuti inayo, yakiingizwa ndani au karibu na faili, pamoja na manukuu ya kiotomatiki kukiwa hakuna mengine",
+  can_pick_4: "Sehemu za **SponsorBlock** zikiwa zimewekwa alama kama sura au kukatwa",
+  can_pick_5: "**Picha ndogo, sura na metadata** zikiwa zimeandikwa ndani ya faili",
+  can_where_h3: "Mahali inapoenda",
+  can_where_summary: "• Mahali pa jumla au ubatilishaji wa folda kwa kila wasifu<br/>• Folda ndogo za kiotomatiki za wasifu na orodha za kucheza zenye orodha za `.m3u`<br/>• **Tokeni 14 za majina ya faili** (`{title}`, `{uploader}`, `{id}`, `{date}`, `{resolution}`, `{playlist_index}`…)<br/>• Tumia `/` kwenye violezo kupanga kiotomatiki katika folda zilizo ndani ya nyingine<br/>• Kasi tulivu ya maombi na vikomo vya kasi ili kuzuia vikwazo vya tovuti",
+  can_where_1: "Folda moja kwa kila wasifu, au moja kwa vyote",
+  can_where_2: "Majina ya faili kutoka kwenye kiolezo — kichwa, mpakiaji, tarehe, azimio, faharasa",
+  can_where_3: "Orodha za kucheza zikihifadhiwa kama folda, zikiwa na `.m3u` kando yake",
+  can_where_4: "Vipakuliwa kadhaa kwa wakati mmoja, pamoja na kikomo cha kasi ukitaka",
+  sites_h2: "Tovuti",
+  sites_line: "Creelbox hupakua kutoka **YouTube** na **tovuti nyingine 2,000+ za video, sauti, na matangazo** — zikiwemo Vimeo, Twitch, SoundCloud, Bandcamp, Reddit, Dailymotion, na PeerTube. Inaendeshwa na injini za `yt-dlp` na `FFmpeg` zinazosimamiwa wakati wa runtime ambazo husasishwa kiotomatiki ndani ya programu bila usanidi wowote wa mstari wa amri.",
+  dl_h2: "Sakinisha",
+  dl_requirements: "**Mahitaji:** Windows 10/11 (x64) · macOS 13+ (Apple Silicon na Intel) · Linux (AppImage, Flatpak au tar.gz) — haihitaji Python, FFmpeg, wala zana za CLI.",
+  dl_oneline_note: "Hati ya usakinishaji huchagua toleo sahihi kwa mashine yako na kuliweka kwenye PATH yako.",
   dl_platform_col: "Jukwaa",
-  dl_format_col: "Fomati",
-  dl_oneline_note:
-    "Matoleo ni ya x86_64 pekee. Huna `curl`? Badilisha `curl -fsSL` kuwa `wget -qO-`.",
-  dl_win_scoop:
-    "Unapendelea Scoop? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`",
-  dl_win_format: "Kisanidi (NSIS) au Inayobebeka `.exe`",
-  dl_mac_format: "`.dmg` (Intel + Apple Silicon)",
-  dl_linux_format: "`.AppImage` au `.flatpak` (imewekwa sanduku)",
-  dl_grab: "Pata toleo la hivi karibuni →",
-  dl_pkg_h3: "Sanidi kupitia meneja wa pakiti",
-  dl_channel_col: "Njia",
-  dl_command_col: "Amri",
-  dl_win_h3: "Windows: Kisanidi dhidi ya Inayobebeka",
-  dl_win_col_installer: "Kisanidi cha NSIS",
-  dl_win_col_portable: "Inayobebeka `.exe`",
-  dl_win_r1: "Usanidi unahitajika",
-  dl_win_r1_installer: "Ndiyo",
-  dl_win_r1_portable: "Hapana — endesha kutoka mahali popote",
-  dl_win_r2: "Masasisho ya kiotomatiki",
-  dl_win_r2_installer: "✅ ndani ya programu",
-  dl_win_r2_portable: "❌ upakuaji wa mkono",
-  dl_win_r3: "Kasi ya uzinduzi",
-  dl_win_r3_installer: "✅ ya haraka zaidi",
-  dl_win_r3_portable: "⚠️ mwanzo wa polepole baridi",
-  dl_win_r4: "Inaongeza kwenye Menyu ya Kuanza",
-  dl_win_r5: "Kuondoa kwa urahisi",
-  dl_win_r5_portable: "❌ futa faili",
-  dl_win_rec:
-    "**Pendekezo:** tumia kisanidi cha NSIS kwa masasisho ya kiotomatiki na uzinduzi wa haraka. Tumia `.exe` inayobebeka kwa chaguo lisilo na usanidi na bila usajili.",
-  dl_win_smartscreen_h4: "Onyo la Windows SmartScreen",
-  dl_win_smartscreen_intro:
-    'Wakati wa uzinduzi wa kwanza unaweza kuona **"Windows protected your PC"** au **"Unknown publisher."** Hii inatumika kwa `Creelbox-win-x64-Setup.exe` na `Creelbox-win-x64-Portable.exe`. Creelbox ni bure na chanzo wazi, na ujenzi wa Windows haujasainiwa kwa cheti cha malipo, ndiyo maana SmartScreen huipiga bendera. Hii **haimaanishi** kiotomatiki kwamba Creelbox si salama. Ili kuendelea:',
-  dl_win_smartscreen_step1: "Bonyeza **More info**.",
-  dl_win_smartscreen_step2: "Bonyeza **Run anyway**.",
-  dl_win_smartscreen_official:
-    "Pakua Creelbox tu kutoka ukurasa rasmi wa GitHub Releases. Ukipata faili kutoka tovuti nyingine au mtu akikutumia, ifute na upakue nakala mpya kutoka chanzo rasmi. Msimbo wa chanzo ni wa umma, hivyo unaweza kuukagua au kuijenga Creelbox mwenyewe ukitaka.",
-  dl_macos_h3: "Uzinduzi wa kwanza kwenye macOS",
-  dl_macos_warning:
-    "Creelbox bado haijasainiwa kwa nambari, kwa hivyo macOS Gatekeeper inaweza kuonyesha onyo la programu kuonekana imeharibika wakati wa uzinduzi wa kwanza. Hii inatarajiwa — haimaanishi faili zimeharibika kweli.",
-  dl_macos_m1_h4: "Njia ya Terminal:",
-  dl_macos_step1:
-    "Buruta `Creelbox.app` kutoka DMG iliyofunguliwa hadi `/Applications`.",
-  dl_macos_step2:
-    "Fungua Terminal na uendeshe `sudo xattr -dr com.apple.quarantine /Applications/Creelbox.app`.",
-  dl_macos_step3: "Endesha `open /Applications/Creelbox.app`.",
-  dl_macos_step4:
-    "Ikiwa njia ya app ni tofauti, badilisha `/Applications/Creelbox.app` na njia uliyoisakinisha.",
-  dl_macos_step5:
-    "Weka nenosiri la Mac yako ikiwa `sudo` italiomba.",
-  dl_macos_after:
-    "Baada ya quarantine kuondolewa, Creelbox hufunguka kawaida.",
-  dl_macos_m2_h4: "Njia ya Terminal:",
-  dl_macos_note:
-    "Ujenzi wa macOS hufanywa kupitia CI kwenye vichakataji vya Apple Silicon na Intel. Ukipata matatizo, tafadhali [fungua tatizo](../../issues) — maoni kutoka kwa watumiaji wa macOS yanaathiri kikamilifu mzunguko wa majaribio ya macOS.",
-  dl_linux_h3: "Uzinduzi wa kwanza kwenye Linux",
-  dl_linux_intro:
-    "AppImages zinaendesha moja kwa moja — hakuna usanidi. Unahitaji tu kuweka faili kama inayoweza kutekelezwa.",
-  dl_linux_m1_text:
-    "**Kidhibiti cha faili:** bonyeza kulia `.AppImage` → **Properties** → **Permissions** → wezesha **Allow executing file as program**, kisha bonyeza mara mbili.",
-  dl_linux_m2_h4: "Terminal:",
-  dl_linux_fuse_text: "Ikiwa uzinduzi bado unashindwa, iendeshe bila kupachika — hakuna kifurushi cha FUSE kinachohitajika:",
-  dl_linux_targz_h4: "Tarball ya kawaida (hakuna FUSE, hakuna usakinishaji):",
-  dl_linux_targz_text: "Toleo la `.tar.gz` ni programu ile ile bila kifuniko cha AppImage — ifungue popote kisha uiendeshe. Hakuna kisakinishi wala kifurushi cha FUSE.",
-  dl_linux_arch_note: "**Vipakuliwa vya Linux kwenye ukurasa wa matoleo ni vya x86_64 pekee.** Kwenye mashine za ARM64 (Raspberry Pi, Asahi Linux) Flatpak husakinishwa lakini hushindwa kuanza ikitoa `bwrap: execvp ldconfig: Exec format error`.",
-  dl_warning_h3: "Kwa nini unaweza kuona onyo",
-  dl_warning_p1:
-    "Creelbox ni chanzo wazi na ina leseni ya GPLv3. Ujenzi wa Windows na macOS **haujasainiwa kwa nambari** — cheti cha Apple Developer ID na Windows EV cha kutia saini msimbo huchangia mamia ya dola kwa mwaka, ambayo mradi wa kujitegemea hulipa mfukoni mwake. Bila saini hizo, Windows SmartScreen na macOS Gatekeeper watakuonya wakati wa uzinduzi wa kwanza. Maonyo hayo yanamaanisha *mfumo wako wa uendeshaji haukuitambua kampuni inayotoa programu* — hayamaanishi kwamba Creelbox ni programu hasidi.",
-  dl_warning_p2:
-    "Njia tatu za kuthibitisha Creelbox mwenyewe, kwa uthabiti unaozidi:\n\n- **Soma msimbo wa chanzo.** Kila mstari uko kwenye [GitHub](https://github.com/MFayizE/Creelbox) na unaweza [kuijenga kutoka chanzo](#tech).\n- **Angalia SHA256.** Linganisha faili yako na [`SHA256SUMS`](../../releases/latest) iliyochapishwa — tazama [Thibitisha upakuaji wako](#verify) hapa chini.\n- **Fanya ukaguzi wa tatu.** Pakia faili kwenye [VirusTotal](https://www.virustotal.com).",
-
-  dl_win_first_h3: "Uzinduzi wa kwanza wa Windows",
-  shot_smartscreen_more_alt:
-    'SmartScreen "Windows protected your PC" dialog with the "More info" link highlighted',
-  shot_smartscreen_run_alt:
-    'SmartScreen dialog after expanding More info, showing the "Run anyway" button',
-  dl_win_defender_h4: "Ikiwa Windows Defender inaweka bendera au kuondoa faili",
-  dl_win_defender_p:
-    "Heuristics za Defender wakati mwingine huweka bendera kwenye visanidi visivyosainiwa vya NSIS na portable za Electron kama zinazoshukiwa. Ikiwa Defender inaweka karantini `Creelbox-win-x64-Setup.exe` au `Creelbox-win-x64-Portable.exe`, irudishe kutoka **Windows Security → Virus & threat protection → Protection history**, kisha ongeza faili inayoweza kutekelezwa ya Creelbox kama kipengele kinachoruhusiwa chini ya **Manage settings → Add or remove exclusions**. Kama ilivyo na SmartScreen, kisababishi ni saini ya mchapishaji inayokosekana, si programu hasidi iliyogunduliwa.",
-
-  dl_macos_first_h3: "Uzinduzi wa kwanza wa macOS",
-  dl_macos_intro:
-    "Creelbox bado haijasainiwa kwa macOS, kwa hivyo Gatekeeper inaweza kuonyesha ujumbe wa kutisha *\"Creelbox.app is damaged and can't be opened\"* baada ya kuisakinisha kutoka DMG. Ujumbe huo unamaanisha macOS imeweka programu isiyosainiwa kwenye quarantine; haumaanishi faili za programu zimeharibika kweli. Kwenye macOS za sasa, suluhisho la kuaminika ni Terminal:",
-  dl_macos_sequoia_h4: "Suluhisho la Terminal kwa macOS ya sasa",
-  dl_macos_sequoia_intro:
-    "Tumia Terminal baada ya kunakili Creelbox kwenda Applications:",
-  dl_macos_sequoia_step1:
-    "Buruta `Creelbox.app` kutoka kwenye DMG iliyopachikwa hadi `/Applications`.",
-  dl_macos_sequoia_step2:
-    "Fungua Terminal na uendeshe amri hizi mbili:",
-  dl_macos_sequoia_step3:
-    "Endesha `open /Applications/Creelbox.app` ili kuzindua Creelbox.",
-  dl_macos_sequoia_step4:
-    "Ikiwa njia ya app ni tofauti, badilisha `/Applications/Creelbox.app` na njia uliyoisakinisha.",
-  dl_macos_sonoma_h4: "Suluhisho la Terminal kwa macOS za zamani",
-  dl_macos_sonoma_step1:
-    "Buruta `Creelbox.app` kutoka kwenye DMG iliyopachikwa hadi `/Applications`.",
-  dl_macos_sonoma_step2:
-    "Fungua Terminal na uondoe quarantine kutoka `/Applications/Creelbox.app`.",
-  dl_macos_sonoma_step3:
-    "Zindua Creelbox kutoka Terminal au Finder baada ya quarantine kuondolewa.",
-  dl_macos_damaged_h4:
-    "Suluhisho la quarantine ya Gatekeeper",
-  dl_macos_damaged_p:
-    "Amri ya kwanza huondoa sifa ya quarantine kutoka kwenye nakala yako ya Creelbox iliyosakinishwa. Ya pili huzindua programu. `sudo` inaweza kukuuliza nenosiri la Mac yako; Terminal haitaonyesha herufi unapoliandika.",
-  dl_macos_arch_note:
-    "**Apple Silicon vs Intel:** kwenye Mac ya mfululizo wa M (M1 / M2 / M3 / M4), pakua DMG ya `arm64`. Kwenye Mac za Intel, pakua DMG ya `x64`. Kuendesha build isiyo sahihi bado kunafanya kazi kupitia Rosetta lakini ni polepole zaidi kwa kiasi kinachoonekana.",
-
-  dl_linux_first_h3: "Uzinduzi wa kwanza wa Linux",
-  dl_linux_appimagelauncher:
-    "**Uunganishaji wa hiari wa desktop:** sakinisha [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher) mara moja, na AppImage yoyote unayobonyeza mara mbili itasajiliwa kiotomatiki kwenye menyu yako ya uzinduzi — hakuna faili ya `.desktop` ya mkono inayohitajika.",
-
-  dl_verify_h3: "Thibitisha upakuaji wako (SHA256)",
-  dl_verify_intro:
-    "Kila toleo linachapisha faili ya `SHA256SUMS` pamoja na faili za binary. Ili kuangalia kwamba upakuaji wako haukuharibiwa au kubadilishwa wakati wa usafirishaji, hesabu hash ya faili yako mahali hapo na ulinganishe mstari katika `SHA256SUMS`. Fungua ukurasa wa toleo la hivi karibuni → **Assets** → pakua `SHA256SUMS`.",
-  dl_verify_win_label: "Windows (PowerShell or Command Prompt):",
-  dl_verify_mac_label: "macOS (Terminal):",
-  dl_verify_linux_label: "Linux (Terminal):",
-  dl_verify_vt_text:
-    "Unataka ukaguzi wa programu hasidi wa mtu wa tatu? Pakia faili kwenye [VirusTotal](https://www.virustotal.com). Bendera chache za heuristic za jumla kutoka kwa injini ndogo ni za kawaida kwa programu za Electron zisizosainiwa; ugunduzi ulioenea kutoka kwa injini kubwa ungekuwa wasiwasi wa kweli.",
-
-  dl_pm_intro:
-    "Tayari unatumia meneja wa pakiti? Unaweza kuruka njia ya upakuaji wa mkono.",
-
-  privacy_p1:
-    "Maudhui hupakuliwa moja kwa moja kupitia [yt-dlp](https://github.com/yt-dlp/yt-dlp) kutoka YouTube hadi kwenye folda unayochagua — hakuna kitu kinachopita kwenye seva ya mtu wa tatu. Historia ya kutazama, historia ya kupakua, URL, na maudhui ya faili yanabaki kwenye kifaa chako.",
-  faq_q1: "Je, ni bure kweli kweli?",
-  faq_a1:
-    "Ndiyo — leseni ya GPLv3, hakuna ngazi ya malipo, hakuna kizuizi cha vipengele.",
-  faq_q11: "Creelbox ina tofauti gani na GUI nyingine za yt-dlp?",
-  faq_a11:
-    "GUI nyingi za bure za yt-dlp ni vifuniko vinavyopokea kiungo tu. Creelbox inaongeza **Gundua**, kivinjari kilichojengwa ndani ya programu kinachofungua YouTube au tovuti nyingine yoyote: unavinjari na kupakua bila kunakili viungo, na unaingia humo mara moja ili kupakua video ambazo akaunti yako inaweza kutazama, kama video zako za faragha na orodha zako za Tazama Baadaye na Zilizopendwa, bila kuhamisha vidakuzi. Angalia [Kwa Nini Creelbox](#why).",
-  faq_q2: "Ninaweza kupakua ubora gani wa video?",
-  faq_a2:
-    "Chochote YouTube kinatoa: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p, pamoja na sauti pekee. Mtiririko wa fps 60 na HDR huhifadhiwa kama ulivyo, na upakuaji wa hatua kwa hatua hukuruhusu kuchagua AV1, VP9 au H.264 katika kila azimio.",
-  faq_q3: "Je, ninaweza kutoa sauti pekee kama MP3?",
-  faq_a3:
-    "Ndiyo. Chagua *sauti pekee* kwenye menyu ya fomati kisha uchague MP3, M4A/AAC, Opus au WAV.",
-  faq_q4: "Ninawezaje kupakua video zinazohitaji akaunti ya YouTube?",
-  faq_a4: "Ingia mara moja kwenye kichupo cha Gundua. Kisha Creelbox inaweza kupakua video ambazo akaunti yako inaweza kutazama: video zako za faragha, video zenye kikomo cha umri ikiwa umri wa akaunti umethibitishwa, na orodha zako za Tazama Baadaye na Zilizopendwa. Hutumia kuingia huko tu pale upakuaji unaposhindwa kwa njia ambayo akaunti inaweza kurekebisha; kila kitu kingine hupakuliwa kama kawaida. Hili ni chaguo la **Kuingia kwa Gundua**, lililoorodheshwa kwanza na kuwekewa alama ya Inapendekezwa katika mipangilio ya vidakuzi, na Creelbox hulichagua kwa ajili yako mara ya kwanza unapofungua Gundua. Wiki ya yt-dlp inaeleza kwamba [otomatiki ya akaunti iliyoingia inaweza kuweka alama kwenye akaunti ya Google](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies); kwa hiyo akaunti ya pili ndiyo chaguo salama zaidi.",
-  faq_q5: "Je, itaendelea kufanya kazi YouTube ikibadilisha kitu?",
-  faq_a5: "yt-dlp husasishwa kiotomatiki wakati wa uzinduzi, na Creelbox hutuma marekebisho haraka YouTube inapobadilisha kitu. Upakuaji unapohitaji kuingia, Creelbox hutumia kuingia kwako kwa Gundua ikiwa umeingia huko, na vidakuzi kutoka kwenye faili au kivinjari chako vinapatikana katika mipangilio ya vidakuzi.",
-  faq_q6: "Creelbox inapatikana katika lugha zipi?",
-  faq_a6:
-    "Lugha {{LANG_COUNT}} zipo tayari: {{LANG_NAME_LIST}}. Creelbox hutambua lugha ya mfumo wako wa uendeshaji kiotomatiki inapofunguliwa mara ya kwanza, na unaweza kubadilisha wakati wowote kupitia kiteuzi cha lugha kwenye upau wa zana. Runtime locale JSON ziko src/shared/i18n/locales/, na catalog za PO kwa watafsiri ziko i18n/locales/ — fungua PR kwenye GitHub ili kuchangia.",
-  faq_q7: "Je, ninahitaji kusakinisha kitu kingine chochote?",
-  faq_a7:
-    "Hapana. yt-dlp, ffmpeg na ffprobe hupakuliwa kiotomatiki wakati wa uzinduzi wa kwanza na kuhifadhiwa kwenye kifaa chako. Baada ya hapo, hakuna usanidi wa ziada unaohitajika.",
-  faq_q8: "Je, ninaweza kupakua orodha za kucheza au vituo vyote?",
-  faq_a8:
-    "Ndiyo — zote mbili. Bandika URL ya playlist au channel (mf. `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); chagua idadi ya vipengee vya kuchanganua, kisha weka orodha yote kwenye foleni au chagua video maalum. Vichujio vya tarehe vinakuja hivi karibuni.",
-  faq_q9: 'macOS inasema "programu imeharibiwa" — nifanye nini?',
-  faq_a9:
-    "Hiyo ni macOS Gatekeeper inayozuia programu isiyosainiwa, si uharibifu wa kweli. Tazama [macOS first launch](#macos-first-launch) kwa amri za Terminal zinazoondoa quarantine na kuzindua Creelbox.",
-  faq_q10: "Je, ni halali kupakua video za YouTube?",
-  faq_a10:
-    "Inategemea nchi yako na unachopakua. Pakua tu maudhui unayomiliki, maudhui yenye leseni ya kupakuliwa, au maudhui ambayo sheria ya nchi yako inakuruhusu kunakili. Unawajibika kufuata [Masharti ya Huduma](https://www.youtube.com/t/terms) ya YouTube na sheria za haki miliki za mamlaka yako. Angalia [Masharti ya matumizi](#terms).",
-  plan_intro: "Bado imepangwa — takriban kwa mpangilio wa kipaumbele:",
-  plan_col1: "Kipengele",
-  plan_col2: "Maelezo",
-  plan_r1_name: "**Vichujio vya orodha za kucheza na vituo**",
-  plan_r1_desc:
-    "Vichujio vya muda wa tarehe unapoorodhesha playlist au channel",
-  plan_r2_name: "**Mapendeleo ya track za sauti za YouTube**",
-  plan_r2_desc:
-    "Weka upendeleo wa track ya lugha ya mazungumzo kwa app nzima, na override kwa kila profile YouTube inapotoa track nyingi za sauti",
-  plan_r3_name: "**Urejeshaji imara kwa retry**",
-  plan_r3_desc:
-    "Njia mpya ya retry kwa upakuaji uliokatizwa na miunganisho ya internet isiyotegemeka au yenye matatizo",
-  plan_r4_name: "**Drawer kamili ya msimamizi wa upakuaji**",
-  plan_r4_desc:
-    "Kubadilisha queue drawer kuwa manager kamili zaidi, ikijumuisha kubadilisha folder za destination kwa vipengee vilivyo kwenye foleni",
-  plan_r5_name: "**Upakuaji uliopangwa**",
-  plan_r5_desc: "Anza foleni kwa wakati uliowekwa (uendeshaji wa usiku)",
-  plan_r9_name: "**Kifurushi cha AUR**",
-  plan_r9_desc: "Sakinisha kwenye Arch Linux na Omarchy kwa `yay -S creelbox-bin`",
-  plan_cta:
-    "Una kipengele unachofikiria? [Fungua ombi](../../issues) — maoni ya jamii huathiri kipaumbele.",
+  dl_format_col: "Pakua",
+  dl_notes_col: "Maelezo",
+  dl_win_package_note: "Kisakinishi cha kawaida cha NSIS (`Setup.exe`) au Inayobebeka bila kusakinisha (`.exe`).",
+  dl_mac_package_note: "Buruta hadi `Applications` (Apple Silicon na Intel), au sakinisha kupitia Homebrew cask.",
+  dl_linux_package_note: "AppImage (`chmod +x`), kifurushi cha Flatpak, au kumbukumbu inayobebeka ya `.tar.gz`.",
+  dl_cli_summary: "Amri za Homebrew na kisakinishi cha shell cha mstari mmoja",
+  dl_grab: "Pata toleo la hivi karibuni",
+  dl_win_first_h3: "Windows: uzinduzi wa kwanza",
+  dl_win_smartscreen_intro: "Creelbox bado haijasainiwa kwa cheti cha msimbo, kwa hivyo Windows SmartScreen itakuonya mara ya kwanza. Chagua **More info**, kisha **Run anyway**. Checksum zinazochapishwa na kila toleo hukuruhusu kuthibitisha faili kabla ya kuiendesha.",
+  dl_macos_first_h3: "macOS: uzinduzi wa kwanza",
+  dl_macos_first: "Homebrew cask inakushughulikia hili. Ikiwa ulipakua `.dmg` moja kwa moja, macOS itasema programu haiwezi kukaguliwa; ifungue kutoka Finder kwa **Control-bofya → Open**, au futa alama ya quarantine:",
+  dl_linux_first_h3: "Linux: uzinduzi wa kwanza",
+  dl_linux_first: "AppImage inahitaji ruhusa ya kutekelezwa (`chmod +x`). Matoleo ya Flatpak na tar.gz huendeshwa kama yalivyo. Kwenye Wayland, Creelbox hutumia portal kwa vidirisha vya faili.",
+  shot_smartscreen_more_alt: "Windows SmartScreen, More info ikiwa imeangaziwa",
+  shot_smartscreen_run_alt: "Windows SmartScreen, Run anyway ikiwa imeangaziwa",
+  privacy_h2: "Faragha",
+  privacy_tip_title: "Imejengwa kwa msingi wa mahali hapo.",
+  privacy_tip_body: "Creelbox haina akaunti za watumiaji, haina matangazo, na haina ufuatiliaji. Vipakuliwa vyako, wasifu wako, na vikao vya kivinjari cha Gundua hubaki kwenye mashine yako mwenyewe pekee.",
+  privacy_1: "**Hakuna kinachoondoka bila kuomba.** Trafiki pekee ambayo Creelbox hutuma kwa chaguo-msingi ni kwenda kwenye tovuti unazoielekeza, na kwenda GitHub kwa masasisho yake yenyewe na zana za runtime za `yt-dlp` / `FFmpeg`.",
+  privacy_2: "**Ishara ya hiari isiyo na jina (imezimwa kwa chaguo-msingi):** Ikiwashwa chini ya *Mipangilio → Tabia*, hutuma ishara ya kila siku yenye toleo la programu, njia ya usakinishaji, OS, lugha, nchi, na hali ya usanidi wa injini pekee — **kamwe haitumi vitambulisho, URL, majina ya video, wala majina ya faili**.",
+  privacy_3: "**Kuingia hubaki kimetengwa.** Vikao katika Gundua huishi katika wasifu wa kivinjari uliotengwa kwenye diski; Creelbox kamwe haisomi, hainakili, wala haipakii.",
+  privacy_4: "**Maktaba yako ni faili za kawaida.** Hali ya foleni na wasifu viko katika folda yako ya data ya mtumiaji; vifute na Creelbox itasahau. *Hifadhi faili la uchunguzi* huondoa jina lako la mtumiaji/njia ya OS kabla ya kufunga kumbukumbu.",
+  privacy_warn_title: "Taarifa ya akaunti unapotumia Vidakuzi / kuingia kwa Gundua:",
+  privacy_warn_body: "Tovuti kama YouTube zinaweza kuweka alama — na wakati mwingine kuwekea vikwazo — akaunti ambazo vidakuzi vyake vinatumiwa na zana za kupakua. Ukiingia ndani ya Gundua kwa ajili ya video za faragha au zenye kikomo cha umri, tumia akaunti ya pili inapowezekana.",
+  faq_h2: "Maswali",
+  faq_q1: "Je, ninahitaji kusakinisha yt-dlp au FFmpeg mwenyewe?",
+  faq_a1: "Hapana. Creelbox hupakua zote mbili inapoendeshwa mara ya kwanza na hudumisha yt-dlp ikiwa ya kisasa yenyewe. FFmpeg husakinishwa mara moja na huhifadhiwa katika masasisho yote.",
+  faq_q2: "Kwa nini kivinjari ndani ya kipakuzi?",
+  faq_a2: "Kwa sababu baadhi ya video zipo kwa akaunti inayoweza kuziona pekee, na kwa sababu kutafuta video ni rahisi kuliko kunakili anwani yake. Kuingia ndani ya Gundua kunamaanisha Creelbox inaweza kupakua video zako za faragha, orodha za Tazama baadaye na Video ulizopenda bila wewe kuhamisha faili ya vidakuzi.",
+  faq_q3: "Je, akaunti ya pili ni wazo zuri?",
+  faq_a3: "Kwa YouTube, ndiyo. Upakuaji mwingi kutoka kwa akaunti moja unaweza kuvutia umakini kwake. Creelbox inapendekeza akaunti ya pili katika matumizi ya kwanza kwa sababu hiyo, na chaguo ni lako.",
+  faq_q4: "Je, itaharibika tovuti ikibadilika?",
+  faq_a4: "Wakati mwingine, kwa muda mfupi. yt-dlp ndiyo hubadilika kuendana, na Creelbox huiweka ikiwa imesasishwa kiotomatiki, kwa hivyo hitilafu nyingi hujirekebisha zenyewe bila sasisho la programu.",
+  faq_q5: "Kwa nini \"Picha bora\" (AV1 / VP9) wakati mwingine haichezi katika QuickTime au TV za zamani?",
+  faq_a5: "AV1 na VP9 hutoa ubora mkali zaidi katika ukubwa mdogo zaidi wa faili na hucheza vizuri katika VLC, mpv, na vivinjari vya kisasa. Kwa upatanifu wa uhakika kwenye TV za zamani, QuickTime, au vihariri vya video, chagua wasifu wowote wa **Runinga janja (MP4 · H.264)**.",
+  faq_q6: "Je, ninaweza kuchukua sauti pekee au kuepuka vikwazo vya kasi kwenye orodha kubwa za kucheza?",
+  faq_a6: "Ndiyo — chomoa sauti kama ilivyo au ubadilishe kuwa MP3, M4A, Opus, WAV, au FLAC ikiwa na picha ya jalada na lebo zimeingizwa. Kwa orodha kubwa za kucheza, acha **Upakuaji wa taratibu** kwenye *Uwiano* au *Uangalifu* chini ya *Mipangilio → Mtandao* na weka *Upakuaji kwa wakati mmoja* chini (1–2).",
+  faq_q7: "Programu inazungumza lugha ngapi?",
+  faq_a7: "Kiolesura kimetafsiriwa katika lugha {{LANG_COUNT}} na hufuata mfumo wako kwa chaguo-msingi.",
+  faq_q8: "Je, hili ni halali?",
+  faq_a8: "Kupakua kitu ambacho una haki ya kuwa nacho ni halali. Kupakua kitu ambacho huna haki nacho si halali, na hakuna zana inayobadilisha hilo. Tazama masharti hapa chini.",
+  trouble_h2: "Jambo linapoharibika",
+  trouble_intro: "1. **Kagua kumbukumbu ya safu:** Kwenye skrini ya *Vipakuliwa*, chagua kipengee kilichoshindwa na ufungue kichupo cha **Kumbukumbu** kwenye mkaguzi wa kulia ili kuona ujumbe kamili wa injini.\n2. **Hifadhi faili la uchunguzi:** Nenda kwenye *Mipangilio → Tabia → Hifadhi faili la uchunguzi* ili kufunga matoleo na kumbukumbu za hivi karibuni huku njia ya folda yako ya mtumiaji ikiwa imeondolewa.\n3. **Fungua ripoti ya tatizo:** Ambatisha kifurushi hicho kwenye [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) ili tuweze kulirudia na kulirekebisha haraka.",
+  trouble_terminal_summary: "Zindua kutoka kwa terminal ili kupata kumbukumbu za kina za uzinduzi (<code>--enable-logging --v=1</code>)",
+  trouble_logs_note: "Ambatisha faili iliyozalishwa au matokeo ya terminal kwenye ripoti yako ya tatizo.",
+  tech_h2: "Chini ya kifuniko",
   tech_content: TECH_CONTENT,
-  support_h2: "Saidia Creelbox",
-  support_line: "Creelbox ni bure na ina leseni ya GPLv3 — hakuna matangazo, hakuna ufuatiliaji, hakuna toleo la kulipia. Ikiwa inakuokolea muda, unaweza kusaidia maendeleo yake kwa Bitcoin, Tron au Ethereum: anwani zipo katika [DONATE.md](DONATE.md), ambacho ndicho chanzo rasmi pekee cha anwani hizo. Creelbox haitakutumia kamwe anwani kwa barua pepe au ujumbe wa moja kwa moja. Kuipa repo nyota, kuripoti hitilafu, na kuboresha tafsiri kunasaidia vivyo hivyo.",
-  tos_h2: "Masharti ya matumizi",
-  tos_note:
-    "Creelbox ni zana ya matumizi ya kibinafsi na ya faragha tu. Unawajibika peke yako kuhakikisha maudhui unayopakua yanafuata [Masharti ya Huduma](https://www.youtube.com/t/terms) ya YouTube na sheria za haki miliki za mamlaka yako. Usitumie Creelbox kupakua, kunakili, au kusambaza maudhui ambayo huna haki ya kuyatumia. Waendelezaji hawana jukumu lolote kwa matumizi mabaya.",
-  footer_credit:
-    'Leseni ya GPLv3 · Imetengenezwa kwa uangalifu na <a href="https://github.com/MFayizE">@MFayizE</a>',
+  contrib_h2: "Kuchangia",
+  contrib_line: "Ripoti za hitilafu, tafsiri (lugha {{LANG_COUNT}}), maboresho ya kiolesura, na maombi ya kuvuta (PR) yanakaribishwa. Soma [`CONTRIBUTING.md`](CONTRIBUTING.md) kwa maelezo ya conventional commits, vipande vya changelog, kanuni za PR za Kiingereza pekee, na ukaguzi unaohitajika, na [`AGENTS.md`](AGENTS.md) kwa usanifu wa msimbo.",
+  tos_h2: "Masharti ya matumizi &amp; Leseni",
+  tos_note: "Creelbox ni zana ya mezani ya matumizi ya jumla kwa matumizi binafsi. Unachopakua kwayo, na kama una haki ya kufanya hivyo, ni jukumu lako kujibu — ikiwa ni pamoja na masharti ya tovuti na sheria ya hakimiliki mahali unapoishi. Usiitumie kunakili au kusambaza tena kazi ambazo huna haki nazo; waandishi hawakubali dhima yoyote kwa matumizi mabaya.",
+  license_h2: "Leseni",
+  license_note: "Imetolewa chini ya [**GNU General Public License v3.0 au baadaye (GPLv3)**](LICENSE) — bure, chanzo wazi, na yako milele. Creelbox ilianza kama tawi la mradi wa GPLv3 wa Antonio Orionus, ambaye notisi zake za hakimiliki zinabaki katika `LICENSE` na `THIRD_PARTY_NOTICES.txt` kama leseni hiyo inavyohitaji; Creelbox si mradi huo, haibebi chapa yake yoyote, na haijaidhinishwa wala kuungwa mkono na mwandishi wake. Hitilafu hapa zinapaswa kuripotiwa katika [hazina hii](https://github.com/MFayizE/Creelbox/issues).",
+  back_to_top: "↑ Rudi juu",
+  footer_credit: "GPLv3 · Imejengwa na <a href=\"https://github.com/MFayizE\">@MFayizE</a>",
 };

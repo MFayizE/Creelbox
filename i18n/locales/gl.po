@@ -11,21 +11,37 @@ msgctxt "about.button"
 msgid "About"
 msgstr "Acerca de"
 
+msgctxt "about.forkNotice"
+msgid "Built on a GPLv3 project by Antonio Orionus. Independent of it, and not endorsed by its author."
+msgstr "Baseado nun proxecto GPLv3 de Antonio Orionus. Independente del e non avalado polo seu autor."
+
 msgctxt "about.githubLink"
 msgid "GitHub"
 msgstr "GitHub"
 
+msgctxt "about.headlineSubtitle"
+msgid "Downloader with a browser built in"
+msgstr "Descargador cun navegador integrado"
+
 msgctxt "about.licenseLine"
-msgid "GPLv3 · by Antonio Orionus"
-msgstr "GPLv3 · de Antonio Orionus"
+msgid "GPLv3 · by Mohamed Fayis Elayodath"
+msgstr "GPLv3 · de Mohamed Fayis Elayodath"
+
+msgctxt "about.meta"
+msgid "Version {{version}} • Free & Open Source • Windows, macOS & Linux"
+msgstr "Versión {{version}} • Gratuíto e de código aberto • Windows, macOS e Linux"
 
 msgctxt "about.openTitle"
 msgid "About Creelbox"
 msgstr "Acerca de Creelbox"
 
+msgctxt "about.reportIssue"
+msgid "Report an issue"
+msgstr "Informar dun problema"
+
 msgctxt "about.tagline"
-msgid "Fast, friendly downloader for YouTube and 2000+ other sites."
-msgstr "Descargador rápido e amigable para YouTube e máis de 2000 sitios."
+msgid "Paste a link, or browse to it. YouTube and 2000+ other sites."
+msgstr "Pega unha ligazón ou navega ata ela. YouTube e máis de 2000 sitios."
 
 msgctxt "about.thirdPartyNotices"
 msgid "View third-party notices"
@@ -70,14 +86,6 @@ msgstr "Rexistros"
 msgctxt "app.saveDiagnostics"
 msgid "Save diagnostics file"
 msgstr "Gardar ficheiro de diagnóstico"
-
-msgctxt "app.saveDiagnosticsDescription"
-msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
-msgstr "Reúne os teus rexistros e os datos da aplicación nun só ficheiro en Descargas, listo para anexar a unha incidencia de GitHub. O nome do teu cartafol de usuario elimínase; as ligazóns e os títulos dos vídeos manteñense."
-
-msgctxt "app.styleHint"
-msgid "New: choose Aurora or Minimal here"
-msgstr "Novo: escolle Aurora ou Minimal aquí"
 
 msgctxt "app.theme"
 msgid "Theme"
@@ -177,38 +185,6 @@ msgctxt "dialogs.rendererCrashed.reload"
 msgid "Reload"
 msgstr "Recargar"
 
-msgctxt "donate.copied"
-msgid "Copied!"
-msgstr "Copiado!"
-
-msgctxt "donate.copyAddress"
-msgid "Copy address"
-msgstr "Copiar enderezo"
-
-msgctxt "donate.description"
-msgid "Creelbox is free and open-source, with no ads or paid tier. Donations are optional and buy no influence over the roadmap."
-msgstr "Creelbox é gratuíto e de código aberto, sen anuncios nin nivel de pagamento. As doazóns son opcionais e non dan ningunha influencia sobre a folla de ruta."
-
-msgctxt "donate.footerLabel"
-msgid "Donate"
-msgstr "Doar"
-
-msgctxt "donate.footerTooltip"
-msgid "Support Creelbox"
-msgstr "Apoiar Creelbox"
-
-msgctxt "donate.qrAlt"
-msgid "{{coin}} donation address QR code"
-msgstr "Código QR do enderezo de doazón de {{coin}}"
-
-msgctxt "donate.title"
-msgid "Support Creelbox"
-msgstr "Apoiar Creelbox"
-
-msgctxt "donate.warning"
-msgid "Crypto payments are irreversible. Send only on the network shown, and compare the whole address."
-msgstr "Os pagamentos con criptomoedas son irreversibles. Envía só pola rede indicada e comproba o enderezo completo."
-
 msgctxt "errors.noSubtitlesIn"
 msgid "This video has no subtitles in {{languages}}."
 msgstr "Este vídeo non ten subtítulos en {{languages}}."
@@ -244,6 +220,10 @@ msgstr "O sitio está bloqueando as solicitudes desta conexión. Tenta de novo m
 msgctxt "errors.ytdlp.loginRequired"
 msgid "This video needs a signed-in account."
 msgstr "Este vídeo require unha conta con sesión iniciada."
+
+msgctxt "errors.ytdlp.mediaUrlRefused"
+msgid "The site refused the media link after reading the page, which usually means the link expired or the extractor is out of date. Retry to fetch a fresh one; if it keeps failing, update yt-dlp in Settings."
+msgstr "O sitio rexeitou a ligazón multimedia despois de ler a páxina, o que adoita significar que a ligazón caducou ou que o extractor está desactualizado. Tenta de novo para obter unha nova; se segue fallando, actualiza yt-dlp na Configuración."
 
 msgctxt "errors.ytdlp.missingDependency"
 msgid "Creelbox could not find FFmpeg or FFprobe. Run setup again or set an FFmpeg location, then retry the download."
@@ -313,6 +293,50 @@ msgctxt "explore.error.retry"
 msgid "Retry"
 msgstr "Tentar de novo"
 
+msgctxt "explore.home.body"
+msgid "Browse ad-free inside Creelbox. Right-click any video, playlist or Short to pull it with your active profile."
+msgstr "Navega sen anuncios dentro de Creelbox. Fai clic co botón dereito en calquera vídeo, lista de reprodución ou Short para descargalo co teu perfil activo."
+
+msgctxt "explore.home.dial.archive"
+msgid "Films, concerts and talks"
+msgstr "Películas, concertos e charlas"
+
+msgctxt "explore.home.dial.bandcamp"
+msgid "Full albums and FLAC"
+msgstr "Álbums completos e FLAC"
+
+msgctxt "explore.home.dial.dailymotion"
+msgid "HD broadcast streams"
+msgstr "Emisións en HD"
+
+msgctxt "explore.home.dial.reddit"
+msgid "Video with its audio merged"
+msgstr "Vídeo co seu audio combinado"
+
+msgctxt "explore.home.dial.soundcloud"
+msgid "Sets, mixes and lossless"
+msgstr "Sesións, mesturas e audio sen perdas"
+
+msgctxt "explore.home.dial.twitch"
+msgid "Past broadcasts and clips"
+msgstr "Emisións pasadas e clips"
+
+msgctxt "explore.home.dial.vimeo"
+msgid "4K ProRes and cinema"
+msgstr "4K ProRes e cine"
+
+msgctxt "explore.home.dial.youtube"
+msgid "Videos, Shorts and mixes"
+msgstr "Vídeos, Shorts e Mixes"
+
+msgctxt "explore.home.titleAccent"
+msgid "2,000+ supported sites"
+msgstr "Máis de 2000 sitios compatibles"
+
+msgctxt "explore.home.titleLead"
+msgid "Explore"
+msgstr "Explorar"
+
 msgctxt "explore.linkCallout.body"
 msgid "Right-click any video, playlist or channel link on the page to download it with your active profile, pick another profile, or open the step-by-step flow."
 msgstr "Fai clic co botón dereito en calquera ligazón de vídeo, lista de reprodución ou canle da páxina para descargala co teu perfil activo, escoller outro perfil ou abrir o fluxo paso a paso."
@@ -344,6 +368,10 @@ msgstr "Descargar os vídeos subidos en segundo plano"
 msgctxt "explore.linkMenu.background.watchLater"
 msgid "Download Watch later in the background"
 msgstr "Descargar Ver máis tarde en segundo plano"
+
+msgctxt "explore.linkMenu.chooseFromList"
+msgid "Choose what to download…"
+msgstr "Escoller que descargar…"
 
 msgctxt "explore.linkMenu.copyLink"
 msgid "Copy link"
@@ -437,10 +465,6 @@ msgctxt "explore.nudge.useExplore"
 msgid "Use Explore sign-in"
 msgstr "Usar o inicio de sesión de Explorar"
 
-msgctxt "explore.settings.description"
-msgid "Browse YouTube or any other site inside Creelbox, and sign in for videos that need an account."
-msgstr "Navega por YouTube ou por calquera outro sitio dentro de Creelbox e inicia sesión para ver vídeos que requiren unha conta."
-
 msgctxt "explore.settings.idleUnload"
 msgid "Free memory while away"
 msgstr "Liberar memoria cando non estea en uso"
@@ -485,13 +509,87 @@ msgctxt "explore.settings.signOutDescription"
 msgid "Clears your sign-ins and browsing data in Explore, on every site."
 msgstr "Borra os teus inicios de sesión e os datos de navegación en Explorar, en todos os sitios."
 
-msgctxt "explore.settings.title"
-msgid "Explore"
-msgstr "Explorar"
+msgctxt "explore.sniffer.activeProfile"
+msgid "Active profile"
+msgstr "Perfil activo"
+
+#. Plural form "one" for gl: used for counts like 1.
+msgctxt "explore.sniffer.detected_one"
+msgid "{{count}} detected"
+msgstr "{{count}} detectado"
+
+#. Plural form "other" for gl: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.sniffer.detected_other"
+msgid "{{count}} detected"
+msgstr "{{count}} detectados"
+
+msgctxt "explore.sniffer.empty"
+msgid "Nothing playable found on this page."
+msgstr "Non se atopou nada reproducible nesta páxina."
+
+msgctxt "explore.sniffer.failed"
+msgid "Could not read this page."
+msgstr "Non se puido ler esta páxina."
+
+#. Plural form "one" for gl: used for counts like 1.
+msgctxt "explore.sniffer.found_one"
+msgid "{{count}} playable stream on this page"
+msgstr "{{count}} fluxo reproducible nesta páxina"
+
+#. Plural form "other" for gl: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.sniffer.found_other"
+msgid "{{count}} playable streams on this page"
+msgstr "{{count}} fluxos reproducibles nesta páxina"
+
+msgctxt "explore.sniffer.open"
+msgid "Streams on this page"
+msgstr "Fluxos nesta páxina"
+
+msgctxt "explore.sniffer.pickSome"
+msgid "Pick a stream above"
+msgstr "Escolle un fluxo arriba"
+
+msgctxt "explore.sniffer.pullOne"
+msgid "Download {{title}}"
+msgstr "Descargar {{title}}"
+
+#. Plural form "one" for gl: used for counts like 1.
+msgctxt "explore.sniffer.pullSelected_one"
+msgid "Download {{count}} selected"
+msgstr "Descargar {{count}} seleccionado"
+
+#. Plural form "other" for gl: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.sniffer.pullSelected_other"
+msgid "Download {{count}} selected"
+msgstr "Descargar {{count}} seleccionados"
+
+msgctxt "explore.sniffer.reading"
+msgid "Reading the page…"
+msgstr "Lendo a páxina…"
+
+msgctxt "explore.sniffer.title"
+msgid "Detected on page"
+msgstr "Detectado na páxina"
 
 msgctxt "explore.tabLabel"
 msgid "Explore"
 msgstr "Explorar"
+
+msgctxt "explore.tabs.aria"
+msgid "Open pages"
+msgstr "Páxinas abertas"
+
+msgctxt "explore.tabs.close"
+msgid "Close this page"
+msgstr "Pechar esta páxina"
+
+msgctxt "explore.tabs.open"
+msgid "New page"
+msgstr "Páxina nova"
+
+msgctxt "explore.tabs.untitled"
+msgid "New page"
+msgstr "Páxina nova"
 
 msgctxt "explore.toolbar.adBlock.accountNote"
 msgid "YouTube may push back on ad blockers for signed-in accounts."
@@ -500,6 +598,16 @@ msgstr "YouTube pode poñer trabas aos bloqueadores de anuncios en contas con se
 msgctxt "explore.toolbar.adBlock.aria"
 msgid "Ad blocker"
 msgstr "Bloqueador de anuncios"
+
+#. Plural form "one" for gl: used for counts like 1.
+msgctxt "explore.toolbar.adBlock.blocked_one"
+msgid "{{count}} request blocked on this page"
+msgstr "{{count}} solicitude bloqueada nesta páxina"
+
+#. Plural form "other" for gl: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.toolbar.adBlock.blocked_other"
+msgid "{{count}} requests blocked on this page"
+msgstr "{{count}} solicitudes bloqueadas nesta páxina"
 
 msgctxt "explore.toolbar.adBlock.off"
 msgid "Ad blocker: off — click to turn on"
@@ -529,6 +637,14 @@ msgctxt "explore.toolbar.aria"
 msgid "Explore browser controls"
 msgstr "Controis do navegador de Explorar"
 
+msgctxt "explore.toolbar.autoDownload.aria"
+msgid "Auto-download copied links"
+msgstr "Descargar automaticamente as ligazóns copiadas"
+
+msgctxt "explore.toolbar.autoDownload.hint"
+msgid "Auto-download copied links with {{profileName}}"
+msgstr "Descarga automaticamente as ligazóns copiadas con {{profileName}}"
+
 msgctxt "explore.toolbar.back"
 msgid "Back"
 msgstr "Atrás"
@@ -545,6 +661,14 @@ msgctxt "explore.toolbar.downloadWithProfile"
 msgid "Download · {{profileName}}"
 msgstr "Descargar · {{profileName}}"
 
+msgctxt "explore.toolbar.focus"
+msgid "Cinema focus"
+msgstr "Modo cinema"
+
+msgctxt "explore.toolbar.focusExit"
+msgid "Leave cinema focus"
+msgstr "Saír do modo cinema"
+
 msgctxt "explore.toolbar.forward"
 msgid "Forward"
 msgstr "Adiante"
@@ -558,12 +682,16 @@ msgid "Open a video, playlist, or channel to download it"
 msgstr "Abre un vídeo, lista de reprodución ou canle para descargalo"
 
 msgctxt "explore.toolbar.home"
-msgid "YouTube home"
-msgstr "Inicio de YouTube"
+msgid "Explore home"
+msgstr "Inicio de Explorar"
 
 msgctxt "explore.toolbar.interactiveHint"
 msgid "Interactive Download: choose format, subtitles and more…"
 msgstr "Descarga interactiva: escolle formato, subtítulos e máis…"
+
+msgctxt "explore.toolbar.mute"
+msgid "Mute this page"
+msgstr "Silenciar esta páxina"
 
 msgctxt "explore.toolbar.refusedHint"
 msgid "Explore can't open that address."
@@ -572,6 +700,18 @@ msgstr "Explorar non pode abrir ese enderezo."
 msgctxt "explore.toolbar.reload"
 msgid "Reload"
 msgstr "Recargar"
+
+msgctxt "explore.toolbar.scheme.insecure"
+msgid "Not encrypted"
+msgstr "Sen cifrar"
+
+msgctxt "explore.toolbar.scheme.none"
+msgid "No page loaded"
+msgstr "Ningunha páxina cargada"
+
+msgctxt "explore.toolbar.scheme.secure"
+msgid "Encrypted connection"
+msgstr "Conexión cifrada"
 
 msgctxt "explore.toolbar.searchTooLong"
 msgid "That search is too long."
@@ -584,6 +724,10 @@ msgstr "Este vídeo"
 msgctxt "explore.toolbar.thisVideoHint"
 msgid "Download just this video with {{profileName}}"
 msgstr "Descargar só este vídeo con {{profileName}}"
+
+msgctxt "explore.toolbar.unmute"
+msgid "Unmute this page"
+msgstr "Activar o son desta páxina"
 
 msgctxt "explore.toolbar.zoom.hint"
 msgid "Page zoom: {{percent}}%"
@@ -790,6 +934,10 @@ msgstr "Este cartafol é demasiado profundo para o teu sistema. A descarga aínd
 msgctxt "notifications.filenameTemplateCannotFit"
 msgid "This video's name can't fit every part of your template, so the default name was used."
 msgstr "O nome deste vídeo non cabe en todas as partes do teu modelo, así que se usou o nome predeterminado."
+
+msgctxt "notifications.folderPickerFailed"
+msgid "Could not open the folder picker."
+msgstr "Non se puido abrir o selector de cartafoles."
 
 msgctxt "notifications.folderSelectFailed"
 msgid "Could not open the folder picker."
@@ -1093,6 +1241,10 @@ msgctxt "playlistPresets.videoFormatDesc.mp4"
 msgid "Prefer H.264 video + AAC audio in MP4 when possible"
 msgstr "Prefire vídeo H.264 + audio AAC en MP4 cando sexa posible"
 
+msgctxt "queue.addUrl"
+msgid "Add URL"
+msgstr "Engadir URL"
+
 msgctxt "queue.artifact.companion"
 msgid "Companion"
 msgstr "Complementario"
@@ -1136,8 +1288,8 @@ msgid "Remove each download from the list a few seconds after it finishes. Files
 msgstr "Quita cada descarga da lista uns segundos despois de rematar. Os ficheiros quedan no teu cartafol."
 
 msgctxt "queue.autoRemoveCompleted.label"
-msgid "Auto-clear done"
-msgstr "Limpar as feitas"
+msgid "Auto-clear"
+msgstr "Limpeza automática"
 
 msgctxt "queue.cancelAllTitle"
 msgid "Cancel all active and pending downloads"
@@ -1239,6 +1391,10 @@ msgctxt "queue.empty"
 msgid "Queued downloads will appear here"
 msgstr "As descargas en cola aparecerán aquí"
 
+msgctxt "queue.emptyDescription"
+msgid "Downloads you start from the URL box, from Explore, or with the global hotkey land here."
+msgstr "As descargas que inicies desde o cadro de URL, desde Explorar ou co atallo global aparecerán aquí."
+
 msgctxt "queue.filterAll"
 msgid "All"
 msgstr "Todas"
@@ -1247,13 +1403,177 @@ msgctxt "queue.filtersLabel"
 msgid "Queue status filters"
 msgstr "Filtros de estado da cola"
 
+msgctxt "queue.find.allSites"
+msgid "All sites"
+msgstr "Todos os sitios"
+
+msgctxt "queue.find.clear"
+msgid "Clear"
+msgstr "Borrar"
+
+msgctxt "queue.find.media.all"
+msgid "All types"
+msgstr "Todos os tipos"
+
+msgctxt "queue.find.media.audio"
+msgid "Audio only"
+msgstr "Só audio"
+
+msgctxt "queue.find.media.subtitles"
+msgid "Subtitles"
+msgstr "Subtítulos"
+
+msgctxt "queue.find.media.video"
+msgid "Video"
+msgstr "Vídeo"
+
+msgctxt "queue.find.mediaLabel"
+msgid "Filter by what it saves"
+msgstr "Filtrar polo que garda"
+
+msgctxt "queue.find.noMatches"
+msgid "No downloads match your filters"
+msgstr "Ningunha descarga coincide cos teus filtros"
+
+msgctxt "queue.find.noMatchesDescription"
+msgid "Try clearing the search or switching back to All."
+msgstr "Proba a borrar a busca ou volver a Todas."
+
+msgctxt "queue.find.placeholder"
+msgid "Search title, URL, format…"
+msgstr "Buscar título, URL, formato…"
+
+msgctxt "queue.find.reset"
+msgid "Reset filters"
+msgstr "Restablecer filtros"
+
+msgctxt "queue.find.siteLabel"
+msgid "Filter by site"
+msgstr "Filtrar por sitio"
+
 msgctxt "queue.globalActionsLabel"
 msgid "All items"
 msgstr "Todos os elementos"
 
-msgctxt "queue.header"
-msgid "Downloads"
-msgstr "Descargas"
+msgctxt "queue.inspector.added"
+msgid "Added"
+msgstr "Engadida"
+
+msgctxt "queue.inspector.copied"
+msgid "Copied"
+msgstr "Copiado"
+
+msgctxt "queue.inspector.copyLink"
+msgid "Copy link"
+msgstr "Copiar ligazón"
+
+msgctxt "queue.inspector.copyLogs"
+msgid "Copy diagnostic log"
+msgstr "Copiar rexistro de diagnóstico"
+
+msgctxt "queue.inspector.details"
+msgid "Details"
+msgstr "Detalles"
+
+msgctxt "queue.inspector.emptyDescription"
+msgid "Pick a row to see where it came from, what it is saving and which files it made."
+msgstr "Escolle unha fila para ver de onde vén, que está a gardar e que ficheiros creou."
+
+msgctxt "queue.inspector.emptyTitle"
+msgid "Nothing selected"
+msgstr "Non hai nada seleccionado"
+
+msgctxt "queue.inspector.errorTitle"
+msgid "Couldn't complete transfer"
+msgstr "Non se puido completar a transferencia"
+
+msgctxt "queue.inspector.files"
+msgid "Files ({{count}})"
+msgstr "Ficheiros ({{count}})"
+
+msgctxt "queue.inspector.finished"
+msgid "Finished"
+msgstr "Rematada"
+
+msgctxt "queue.inspector.format"
+msgid "Format"
+msgstr "Formato"
+
+msgctxt "queue.inspector.inspectLogs"
+msgid "Inspect logs"
+msgstr "Inspeccionar rexistros"
+
+msgctxt "queue.inspector.label"
+msgid "Download details"
+msgstr "Detalles da descarga"
+
+msgctxt "queue.inspector.logs"
+msgid "Logs"
+msgstr "Rexistros"
+
+msgctxt "queue.inspector.missing"
+msgid "Missing"
+msgstr "Falta"
+
+msgctxt "queue.inspector.noFiles"
+msgid "No files yet."
+msgstr "Aínda non hai ficheiros."
+
+msgctxt "queue.inspector.noLogs"
+msgid "Nothing yet. A log covers the run you are in; it is not kept across restarts."
+msgstr "Aínda non hai nada. O rexistro abrangue a sesión actual; non se conserva entre reinicios."
+
+msgctxt "queue.inspector.notSet"
+msgid "Not set"
+msgstr "Sen definir"
+
+msgctxt "queue.inspector.off"
+msgid "Off"
+msgstr "Desactivado"
+
+msgctxt "queue.inspector.openFolder"
+msgid "Open"
+msgstr "Abrir"
+
+msgctxt "queue.inspector.progress"
+msgid "Progress"
+msgstr "Progreso"
+
+msgctxt "queue.inspector.remove"
+msgid "Remove"
+msgstr "Quitar"
+
+msgctxt "queue.inspector.retryNow"
+msgid "Retry Now"
+msgstr "Tentar de novo agora"
+
+msgctxt "queue.inspector.savingTo"
+msgid "Saving to"
+msgstr "Gardando en"
+
+msgctxt "queue.inspector.source"
+msgid "Source"
+msgstr "Orixe"
+
+msgctxt "queue.inspector.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "queue.inspector.state"
+msgid "State"
+msgstr "Estado"
+
+msgctxt "queue.inspector.subtitles"
+msgid "Subtitles"
+msgstr "Subtítulos"
+
+msgctxt "queue.inspector.unknown"
+msgid "Unknown"
+msgstr "Descoñecido"
+
+msgctxt "queue.inspectorToggle"
+msgid "Show or hide the details panel"
+msgstr "Amosar ou agochar o panel de detalles"
 
 msgctxt "queue.item.audioKept"
 msgid "Sound not removed"
@@ -1275,6 +1595,10 @@ msgctxt "queue.item.openDestinationFolder"
 msgid "Open destination folder"
 msgstr "Abrir cartafol de destino"
 
+msgctxt "queue.item.openDestinationFolderShort"
+msgid "Reveal"
+msgstr "Amosar"
+
 msgctxt "queue.item.pause"
 msgid "Pause"
 msgstr "Pausar"
@@ -1286,6 +1610,10 @@ msgstr "Só pendentes"
 msgctxt "queue.item.pullNow"
 msgid "Pull now — skip the queue"
 msgstr "Descargar agora: saltar a cola"
+
+msgctxt "queue.item.pullNowShort"
+msgid "Prioritize"
+msgstr "Priorizar"
 
 msgctxt "queue.item.qualityLimited"
 msgid "Limited to {{height}}p"
@@ -1367,6 +1695,10 @@ msgctxt "queue.item.waitingHint"
 msgid "{{site}} is rate-limiting this connection. Creelbox fetches this link's details after {{time}}, so the limit can clear."
 msgstr "{{site}} está limitando as solicitudes desta conexión. Creelbox obterá os datos desta ligazón despois de {{time}}, para que o límite se levante."
 
+msgctxt "queue.item.waitingHintDownload"
+msgid "{{site}} is rate-limiting this connection. Creelbox starts no download from {{site}} before {{time}}, so the limit can clear."
+msgstr "{{site}} está limitando esta conexión. Creelbox non comezará ningunha descarga de {{site}} antes das {{time}}, para que o límite se levante."
+
 msgctxt "queue.listOffer.dismiss"
 msgid "Dismiss"
 msgstr "Ignorar"
@@ -1423,6 +1755,10 @@ msgctxt "queue.listOffer.hint"
 msgid "Adds the list as its own row. This video is left out."
 msgstr "Engade a lista como unha fila propia. Este vídeo queda fóra."
 
+msgctxt "queue.pauseAll"
+msgid "Pause All"
+msgstr "Pausar todo"
+
 msgctxt "queue.pauseAllTitle"
 msgid "Pause every active download and stop new ones from starting"
 msgstr "Pausar todas as descargas activas e impedir que comecen outras novas"
@@ -1430,6 +1766,38 @@ msgstr "Pausar todas as descargas activas e impedir que comecen outras novas"
 msgctxt "queue.pausedBanner"
 msgid "The queue is paused — waiting items won't start until you resume it"
 msgstr "A cola está en pausa: os elementos en espera non comezarán ata que a retomes"
+
+msgctxt "queue.quickAdd.cancel"
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgctxt "queue.quickAdd.confirm"
+msgid "Add to queue"
+msgstr "Engadir á cola"
+
+msgctxt "queue.quickAdd.description"
+msgid "Downloads it with the profile in force. The URL screen is where a download is set up in full."
+msgstr "Descárgao co perfil activo. A pantalla de URL é onde se configura unha descarga por completo."
+
+msgctxt "queue.quickAdd.placeholder"
+msgid "https://www.youtube.com/watch?v=…"
+msgstr "https://www.youtube.com/watch?v=…"
+
+msgctxt "queue.quickAdd.profileLabel"
+msgid "Downloads with"
+msgstr "Descárgase con"
+
+msgctxt "queue.quickAdd.title"
+msgid "Add a link to the queue"
+msgstr "Engadir unha ligazón á cola"
+
+msgctxt "queue.quickAdd.urlLabel"
+msgid "Link"
+msgstr "Ligazón"
+
+msgctxt "queue.resumeAll"
+msgid "Resume All"
+msgstr "Retomar todo"
 
 msgctxt "queue.resumeAllTitle"
 msgid "Resume paused downloads and let the queue keep going"
@@ -1439,17 +1807,105 @@ msgctxt "queue.resumeQueueAction"
 msgid "Resume queue"
 msgstr "Retomar cola"
 
-msgctxt "queue.selectedActionsLabel"
-msgid "Selected items"
-msgstr "Elementos seleccionados"
+#. Plural form "one" for gl: used for counts like 1.
+msgctxt "queue.retryFailed_one"
+msgid "Retry Failed ({{count}})"
+msgstr "Reintentar fallida ({{count}})"
 
-msgctxt "queue.selectionSummary"
-msgid "{{selected}} selected · {{total}} total"
-msgstr "{{selected}} seleccionados · {{total}} en total"
+#. Plural form "other" for gl: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "queue.retryFailed_other"
+msgid "Retry Failed ({{count}})"
+msgstr "Reintentar fallidas ({{count}})"
+
+msgctxt "queue.select.all"
+msgid "Select every download shown"
+msgstr "Seleccionar todas as descargas amosadas"
+
+msgctxt "queue.select.clear"
+msgid "Clear"
+msgstr "Borrar"
+
+#. Plural form "one" for gl: used for counts like 1.
+msgctxt "queue.select.count_one"
+msgid "{{count}} selected"
+msgstr "{{count}} seleccionado"
+
+#. Plural form "other" for gl: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "queue.select.count_other"
+msgid "{{count}} selected"
+msgstr "{{count}} seleccionados"
+
+msgctxt "queue.select.row"
+msgid "Select {{title}}"
+msgstr "Seleccionar {{title}}"
+
+msgctxt "queue.sort.addedDesc"
+msgid "Newest first"
+msgstr "Máis recentes primeiro"
+
+msgctxt "queue.sort.label"
+msgid "Sort the queue"
+msgstr "Ordenar a cola"
+
+msgctxt "queue.sort.progressDesc"
+msgid "Progress"
+msgstr "Progreso"
+
+msgctxt "queue.sort.sizeDesc"
+msgid "Largest size"
+msgstr "Maior tamaño"
+
+msgctxt "queue.sort.statusAsc"
+msgid "Status"
+msgstr "Estado"
+
+msgctxt "queue.sort.titleAsc"
+msgid "Title A–Z"
+msgstr "Título A–Z"
+
+msgctxt "queue.statusGroup.active"
+msgid "Active"
+msgstr "Activas"
+
+msgctxt "queue.statusGroup.all"
+msgid "All"
+msgstr "Todas"
+
+msgctxt "queue.statusGroup.done"
+msgid "Completed"
+msgstr "Completadas"
+
+msgctxt "queue.statusGroup.error"
+msgid "Error"
+msgstr "Erro"
+
+msgctxt "queue.statusGroup.paused"
+msgid "Paused"
+msgstr "Pausadas"
+
+msgctxt "queue.statusStrip.build"
+msgid "Creelbox {{version}}"
+msgstr "Creelbox {{version}}"
+
+msgctxt "queue.statusStrip.profile"
+msgid "Profile: {{name}}"
+msgstr "Perfil: {{name}}"
+
+msgctxt "queue.statusStrip.switchProfile"
+msgid "Change the profile in force: {{name}}"
+msgstr "Cambiar o perfil activo: {{name}}"
+
+msgctxt "queue.summaryBar"
+msgid "{{active}} active • {{paused}} paused • {{done}} completed • {{error}} errors"
+msgstr "{{active}} activas • {{paused}} pausadas • {{done}} completadas • {{error}} erros"
 
 msgctxt "queue.tabLabel"
 msgid "Downloads"
 msgstr "Descargas"
+
+msgctxt "queue.table.actions"
+msgid "Actions"
+msgstr "Accións"
 
 msgctxt "queue.table.added"
 msgid "Added"
@@ -1543,6 +1999,28 @@ msgctxt "queue.tabTip"
 msgid "Downloads live in the Downloads tab now — open it anytime to track progress."
 msgstr "As descargas están agora na lapela Descargas: ábrea cando queiras para seguir o progreso."
 
+#. Plural form "one" for gl: used for counts like 1.
+msgctxt "queue.totalCount_one"
+msgid "{{count}} total"
+msgstr "{{count}} en total"
+
+#. Plural form "other" for gl: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "queue.totalCount_other"
+msgid "{{count}} total"
+msgstr "{{count}} en total"
+
+msgctxt "queue.view.cards"
+msgid "Show as cards"
+msgstr "Amosar como tarxetas"
+
+msgctxt "queue.view.label"
+msgid "How downloads are shown"
+msgstr "Como se amosan as descargas"
+
+msgctxt "queue.view.table"
+msgid "Show as a table"
+msgstr "Amosar como táboa"
+
 msgctxt "releaseNotes.continue"
 msgid "Continue"
 msgstr "Continuar"
@@ -1614,6 +2092,14 @@ msgstr "Comproba a conexión a Internet e tenta de novo."
 msgctxt "repair.causes.downloadFailed.title"
 msgid "Couldn't download what Creelbox needs"
 msgstr "Non se puido descargar o que Creelbox necesita"
+
+msgctxt "repair.causes.downloadStalled.body"
+msgid "Your connection to the download server is too slow or keeps dropping. Try again."
+msgstr "A túa conexión co servidor de descargas é demasiado lenta ou córtase seguido. Tenta de novo."
+
+msgctxt "repair.causes.downloadStalled.title"
+msgid "The download stopped moving"
+msgstr "A descarga quedou detida"
 
 msgctxt "repair.causes.extractFailed.body"
 msgid "Try again to download it fresh."
@@ -1722,10 +2208,6 @@ msgstr "A configuración detívose"
 msgctxt "repair.title"
 msgid "Setup needs your help"
 msgstr "A configuración necesita a túa axuda"
-
-msgctxt "selectionOrder.editorTitle"
-msgid "How this profile picks"
-msgstr "Como escolle este perfil"
 
 msgctxt "selectionOrder.rank.aacFileType.label"
 msgid "AAC audio"
@@ -1918,6 +2400,316 @@ msgstr "Por que este?"
 msgctxt "selectionOrder.whyTitle"
 msgid "Why the profile picked this"
 msgstr "Por que o perfil escolleu isto"
+
+msgctxt "settings.appearance.aboutDesc"
+msgid "Version and licence, sharing, and telling us what is wrong."
+msgstr "Versión e licenza, compartir e avisarnos cando algo vai mal."
+
+msgctxt "settings.appearance.language"
+msgid "Language"
+msgstr "Idioma"
+
+msgctxt "settings.appearance.languageDesc"
+msgid "Creelbox speaks fifty."
+msgstr "Creelbox fala cincuenta idiomas."
+
+msgctxt "settings.appearance.theme"
+msgid "Theme"
+msgstr "Tema"
+
+msgctxt "settings.appearance.themeCycleSub"
+msgid "The rail button cycles the same setting"
+msgstr "O botón da barra lateral alterna esta mesma opción"
+
+msgctxt "settings.appearance.themeDarkSub"
+msgid "Creelbox dark ink"
+msgstr "Tinta escura de Creelbox"
+
+msgctxt "settings.appearance.themeDesc"
+msgid "Follow the system, or pick light or dark. The rail button cycles the same setting."
+msgstr "Segue o sistema ou escolle claro ou escuro. O botón da barra lateral alterna esta mesma opción."
+
+msgctxt "settings.appearance.themeLightSub"
+msgid "Clean mint & white"
+msgstr "Menta limpa e branco"
+
+msgctxt "settings.appearance.themeSystemSub"
+msgid "Follow OS appearance"
+msgstr "Seguir a aparencia do SO"
+
+msgctxt "settings.appearance.zoom"
+msgid "Interface size"
+msgstr "Tamaño da interface"
+
+msgctxt "settings.appearance.zoomDesc"
+msgid "Scales every screen."
+msgstr "Escala todas as pantallas."
+
+msgctxt "settings.autoSaved"
+msgid "Auto-saved"
+msgstr "Gardado automaticamente"
+
+msgctxt "settings.behavior.reportsFootnote"
+msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
+msgstr "Reúne os teus rexistros e os datos da aplicación nun só ficheiro en Descargas, listo para anexar a unha incidencia de GitHub. O nome do teu cartafol de usuario elimínase; as ligazóns e os títulos dos vídeos manteñense."
+
+msgctxt "settings.files.resetDefault"
+msgid "Reset default"
+msgstr "Restablecer o valor predeterminado"
+
+msgctxt "settings.groups.about"
+msgid "About Creelbox"
+msgstr "Acerca de Creelbox"
+
+msgctxt "settings.groups.appearance"
+msgid "Appearance"
+msgstr "Aparencia"
+
+msgctxt "settings.groups.atOnce"
+msgid "At the same time"
+msgstr "Ao mesmo tempo"
+
+msgctxt "settings.groups.connection"
+msgid "Connection"
+msgstr "Conexión"
+
+msgctxt "settings.groups.cookies"
+msgid "Cookies"
+msgstr "Cookies"
+
+msgctxt "settings.groups.explore"
+msgid "Explore"
+msgstr "Explorar"
+
+msgctxt "settings.groups.failures"
+msgid "When something goes wrong"
+msgstr "Cando algo sae mal"
+
+msgctxt "settings.groups.files"
+msgid "Names and folders"
+msgstr "Nomes e cartafoles"
+
+msgctxt "settings.groups.media"
+msgid "Media preferences"
+msgstr "Preferencias multimedia"
+
+msgctxt "settings.groups.pacing"
+msgid "Pacing"
+msgstr "Ritmo"
+
+msgctxt "settings.groups.playlists"
+msgid "Playlists"
+msgstr "Listas de reprodución"
+
+msgctxt "settings.groups.shortcut"
+msgid "Shortcut"
+msgstr "Atallo"
+
+msgctxt "settings.groups.speed"
+msgid "Speed"
+msgstr "Velocidade"
+
+msgctxt "settings.groups.whileRunning"
+msgid "While it runs"
+msgstr "Mentres se executa"
+
+msgctxt "settings.nav.about"
+msgid "About"
+msgstr "Acerca de"
+
+msgctxt "settings.nav.appearance"
+msgid "Appearance"
+msgstr "Aparencia"
+
+msgctxt "settings.nav.behavior"
+msgid "Behaviour"
+msgstr "Comportamento"
+
+msgctxt "settings.nav.cookies"
+msgid "Cookies"
+msgstr "Cookies"
+
+msgctxt "settings.nav.downloads"
+msgid "Downloads"
+msgstr "Descargas"
+
+msgctxt "settings.nav.explore"
+msgid "Explore"
+msgstr "Explorar"
+
+msgctxt "settings.nav.files"
+msgid "Files and folders"
+msgstr "Ficheiros e cartafoles"
+
+msgctxt "settings.nav.heading"
+msgid "Settings"
+msgstr "Configuración"
+
+msgctxt "settings.nav.label"
+msgid "Settings sections"
+msgstr "Seccións da configuración"
+
+msgctxt "settings.nav.network"
+msgid "Network"
+msgstr "Rede"
+
+msgctxt "settings.nav.playlists"
+msgid "Playlists"
+msgstr "Listas de reprodución"
+
+msgctxt "settings.nav.profiles"
+msgid "Profiles"
+msgstr "Perfís"
+
+msgctxt "settings.navGroup.browser"
+msgid "Browser & Auth"
+msgstr "Navegador e acceso"
+
+msgctxt "settings.navGroup.engine"
+msgid "Engine & Network"
+msgstr "Motor e rede"
+
+msgctxt "settings.navGroup.general"
+msgid "General"
+msgstr "Xeral"
+
+msgctxt "settings.navGroup.system"
+msgid "System"
+msgstr "Sistema"
+
+msgctxt "settings.navPill.all"
+msgid "All"
+msgstr "Todo"
+
+msgctxt "settings.navPill.hidden"
+msgid "Hidden"
+msgstr "Ocultos"
+
+msgctxt "settings.navPill.off"
+msgid "Off"
+msgstr "Desactivado"
+
+msgctxt "settings.network.pacingValuesSub"
+msgid "Values are in seconds"
+msgstr "Os valores están en segundos"
+
+msgctxt "settings.savedFlash"
+msgid "Saved ✓"
+msgstr "Gardado ✓"
+
+msgctxt "settings.search.clear"
+msgid "Clear"
+msgstr "Borrar"
+
+msgctxt "settings.search.empty"
+msgid "Nothing in settings matches “{{query}}”."
+msgstr "Nada na configuración coincide con «{{query}}»."
+
+msgctxt "settings.search.placeholder"
+msgid "Search settings… (Ctrl+F)"
+msgstr "Buscar na configuración… (Ctrl+F)"
+
+#. Plural form "one" for gl: used for counts like 1.
+msgctxt "settings.search.resultsCount_one"
+msgid "Matched {{count}} section — edit directly below."
+msgstr "Coincide {{count}} sección — edítaa directamente abaixo."
+
+#. Plural form "other" for gl: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "settings.search.resultsCount_other"
+msgid "Matched {{count}} sections — edit directly below."
+msgstr "Coinciden {{count}} seccións — edítaas directamente abaixo."
+
+msgctxt "settings.search.resultsHeading"
+msgid "Search results for “{{query}}”"
+msgstr "Resultados da busca para «{{query}}»"
+
+msgctxt "settings.sections.about.lede"
+msgid "What this is, and how to tell us something about it."
+msgstr "Que é isto e como contarnos algo ao respecto."
+
+msgctxt "settings.sections.about.title"
+msgid "About"
+msgstr "Acerca de"
+
+msgctxt "settings.sections.appearance.lede"
+msgid "How the window looks and what language it speaks."
+msgstr "Como se ve a xanela e que idioma fala."
+
+msgctxt "settings.sections.appearance.title"
+msgid "Appearance"
+msgstr "Aparencia"
+
+msgctxt "settings.sections.behavior.lede"
+msgid "What the app does while it runs, and what it leaves behind."
+msgstr "Que fai a aplicación mentres se executa e que deixa atrás."
+
+msgctxt "settings.sections.behavior.title"
+msgid "Behaviour"
+msgstr "Comportamento"
+
+msgctxt "settings.sections.cookies.lede"
+msgid "How Creelbox proves to a site that you are signed in."
+msgstr "Como Creelbox demostra a un sitio que tes a sesión iniciada."
+
+msgctxt "settings.sections.cookies.title"
+msgid "Cookies"
+msgstr "Cookies"
+
+msgctxt "settings.sections.downloads.lede"
+msgid "How many things run at once, and what happens when one fails."
+msgstr "Cantas descargas se executan á vez e que pasa cando unha falla."
+
+msgctxt "settings.sections.downloads.title"
+msgid "Downloads"
+msgstr "Descargas"
+
+msgctxt "settings.sections.explore.lede"
+msgid "The browser built into Creelbox, and the sign-in it keeps."
+msgstr "O navegador integrado en Creelbox e o inicio de sesión que conserva."
+
+msgctxt "settings.sections.explore.title"
+msgid "Explore"
+msgstr "Explorar"
+
+msgctxt "settings.sections.files.lede"
+msgid "What a finished download is called and where it lands."
+msgstr "Como se chama unha descarga rematada e onde se garda."
+
+msgctxt "settings.sections.files.title"
+msgid "Files and folders"
+msgstr "Ficheiros e cartafoles"
+
+msgctxt "settings.sections.network.lede"
+msgid "How requests leave this machine, and how fast they go out."
+msgstr "Como saen as solicitudes deste equipo e a que velocidade."
+
+msgctxt "settings.sections.network.title"
+msgid "Network"
+msgstr "Rede"
+
+msgctxt "settings.sections.playlists.lede"
+msgid "How much of a long list Creelbox looks at before you choose."
+msgstr "Canto dunha lista longa examina Creelbox antes de que escollas."
+
+msgctxt "settings.sections.playlists.title"
+msgid "Playlists"
+msgstr "Listas de reprodución"
+
+msgctxt "settings.sections.profiles.lede"
+msgid "Which track and which picture Creelbox reaches for first."
+msgstr "Que pista e que imaxe escolle Creelbox primeiro."
+
+msgctxt "settings.sections.profiles.title"
+msgid "Profiles"
+msgstr "Perfís"
+
+msgctxt "settings.stepper.decrease"
+msgid "Fewer: {{label}}"
+msgstr "Menos: {{label}}"
+
+msgctxt "settings.stepper.increase"
+msgid "More: {{label}}"
+msgstr "Máis: {{label}}"
 
 msgctxt "share.copied"
 msgid "Copied!"
@@ -2121,6 +2913,10 @@ msgctxt "status.retryingTransfer"
 msgid "Connection stalled, retrying ({{attempt}}/{{total}})…"
 msgstr "A conexión quedou parada, tentando de novo ({{attempt}}/{{total}})…"
 
+msgctxt "status.retryingWithoutSignIn"
+msgid "Trying again without your Explore sign-in…"
+msgstr "Tentando de novo sen o teu inicio de sesión en Explorar…"
+
 msgctxt "status.signingInWithExplore"
 msgid "Signing in with your Explore account…"
 msgstr "Iniciando sesión coa túa conta de Explorar…"
@@ -2219,6 +3015,22 @@ msgctxt "tray.tooltip"
 msgid "Creelbox"
 msgstr "Creelbox"
 
+msgctxt "update.availablePill"
+msgid "v{{version}} ready"
+msgstr "v{{version}} lista"
+
+msgctxt "update.checkFailed"
+msgid "Could not check for updates"
+msgstr "Non se puido comprobar se hai actualizacións"
+
+msgctxt "update.checkForUpdates"
+msgid "Check for updates"
+msgstr "Comprobar actualizacións"
+
+msgctxt "update.checking"
+msgid "Checking…"
+msgstr "Comprobando…"
+
 msgctxt "update.copied"
 msgid "Copied command to clipboard"
 msgstr "Comando copiado ao portapapeis"
@@ -2242,6 +3054,10 @@ msgstr "Descargar DMG ↗"
 msgctxt "update.downloading"
 msgid "Downloading…"
 msgstr "Descargando…"
+
+msgctxt "update.downloadingPercent"
+msgid "Downloading {{percent}}%"
+msgstr "Descargando {{percent}}%"
 
 msgctxt "update.install"
 msgid "Install & Restart"
@@ -2283,6 +3099,10 @@ msgctxt "update.upgrading"
 msgid "Upgrading…"
 msgstr "Actualizando…"
 
+msgctxt "update.upToDate"
+msgid "Up to date"
+msgstr "Actualizado"
+
 #. Plural form "one" for gl: used for counts like 1.
 msgctxt "videoCard.chapters_one"
 msgid "{{count}} chapter"
@@ -2298,12 +3118,12 @@ msgid "Loading…"
 msgstr "Cargando…"
 
 msgctxt "videoCodec.auto"
-msgid "Auto"
-msgstr "Automático"
+msgid "Auto (AV1 first)"
+msgstr "Automático (AV1 primeiro)"
 
 msgctxt "videoCodec.description"
-msgid "Which codec to take first among streams of the same height. Auto keeps yt-dlp's own order, which favours AV1, the smallest; H.264 plays on older TVs and phones."
-msgstr "Que códec tomar primeiro entre fluxos da mesma altura. Automático mantén a orde propia de yt-dlp, que favorece AV1, o máis pequeno; H.264 reprodúcese en televisores e teléfonos máis antigos."
+msgid "Which codec to take first among streams of the same height. Auto keeps Creelbox's order: AV1 first, the smallest files, then VP9; H.264 plays on older TVs and phones."
+msgstr "Que códec tomar primeiro entre fluxos da mesma altura. Automático mantén a orde de Creelbox: primeiro AV1, os ficheiros máis pequenos, e despois VP9; H.264 reprodúcese en televisores e teléfonos máis antigos."
 
 msgctxt "videoCodec.h264"
 msgid "H.264 first"
@@ -2321,43 +3141,99 @@ msgctxt "videoCodec.vp9"
 msgid "VP9 first"
 msgstr "Primeiro VP9"
 
-msgctxt "wizard.bulk.acceptedCount"
-msgid "Ready"
-msgstr "Listos"
+msgctxt "wizard.blueprint.batchFootnote"
+msgid "Each video resolves your chosen tier independently"
+msgstr "Cada vídeo resolve o nivel escollido por separado"
 
-msgctxt "wizard.bulk.description"
-msgid "Paste video, playlist, channel, search, or audio URLs. Creelbox will clean duplicates before queueing."
-msgstr "Pega URLs de vídeos, listas de reprodución, canles, buscas ou audio. Creelbox eliminará os duplicados antes de poñer en cola."
+msgctxt "wizard.blueprint.collagePill"
+msgid "{{selected}} / {{total}} videos"
+msgstr "{{selected}} / {{total}} vídeos"
 
-msgctxt "wizard.bulk.emptyPreview"
-msgid "Paste one or more URLs to preview the batch."
-msgstr "Pega unha ou máis URLs para previsualizar o lote."
+msgctxt "wizard.blueprint.downloadNow"
+msgid "Download Now"
+msgstr "Descargar agora"
 
-msgctxt "wizard.bulk.ignoredCount"
-msgid "Ignored"
-msgstr "Ignorados"
+msgctxt "wizard.blueprint.items"
+msgid "Items"
+msgstr "Elementos"
 
-msgctxt "wizard.bulk.needsAtLeastOne"
-msgid "Add at least one supported URL to continue."
-msgstr "Engade polo menos unha URL compatible para continuar."
+msgctxt "wizard.blueprint.itemsCount"
+msgid "{{selected}} of {{total}} videos"
+msgstr "{{selected}} de {{total}} vídeos"
 
-msgctxt "wizard.bulk.reject.duplicate"
-msgid "Duplicate"
-msgstr "Duplicado"
+msgctxt "wizard.blueprint.loadedCount"
+msgid "Playlist ({{count}} loaded)"
+msgstr "Lista ({{count}} cargados)"
 
-msgctxt "wizard.bulk.textareaLabel"
-msgid "URL list"
-msgstr "Lista de URLs"
+msgctxt "wizard.blueprint.mixedProfiles"
+msgid "Mixed profiles ({{count}})"
+msgstr "Perfís mixtos ({{count}})"
 
-msgctxt "wizard.bulk.textareaPlaceholder"
-msgid ""
-"https://example.com/video-1\n"
-"https://example.com/video-2\n"
-"https://example.com/video-3"
-msgstr ""
-"https://video.example/one\n"
-"https://video.example/two\n"
-"https://video.example/three"
+msgctxt "wizard.blueprint.none"
+msgid "None"
+msgstr "Ningún"
+
+msgctxt "wizard.blueprint.noneSelected"
+msgid "None selected"
+msgstr "Ningún seleccionado"
+
+msgctxt "wizard.blueprint.off"
+msgid "Off"
+msgstr "Desactivado"
+
+msgctxt "wizard.blueprint.perItem"
+msgid "Per item"
+msgstr "Por elemento"
+
+msgctxt "wizard.blueprint.perProfileFolders"
+msgid "Each profile's folder"
+msgstr "Cartafol de cada perfil"
+
+msgctxt "wizard.blueprint.pillWithSize"
+msgid "Blueprint · {{size}}"
+msgstr "Esquema · {{size}}"
+
+msgctxt "wizard.blueprint.probedReady"
+msgid "Probed & ready"
+msgstr "Analizado e listo"
+
+#. Plural form "one" for gl: used for counts like 1.
+msgctxt "wizard.blueprint.queueNowCount_one"
+msgid "Queue {{count}} Item Now"
+msgstr "Poñer {{count}} elemento na cola agora"
+
+#. Plural form "other" for gl: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.blueprint.queueNowCount_other"
+msgid "Queue {{count}} Items Now"
+msgstr "Poñer {{count}} elementos na cola agora"
+
+msgctxt "wizard.blueprint.sbChapters"
+msgid "Chapters"
+msgstr "Capítulos"
+
+msgctxt "wizard.blueprint.sbRemove"
+msgid "Remove"
+msgstr "Quitar"
+
+msgctxt "wizard.blueprint.sbWithCount"
+msgid "{{mode}} ({{count}})"
+msgstr "{{mode}} ({{count}})"
+
+msgctxt "wizard.blueprint.singleFootnote"
+msgid "Uses your chosen format and save options"
+msgstr "Usa o formato e as opcións de gardado que escolliches"
+
+msgctxt "wizard.blueprint.singleItem"
+msgid "1 video"
+msgstr "1 vídeo"
+
+msgctxt "wizard.blueprint.singleTag"
+msgid "Single"
+msgstr "Individual"
+
+msgctxt "wizard.blueprint.trigger"
+msgid "Blueprint"
+msgstr "Esquema"
 
 msgctxt "wizard.bulk.title"
 msgid "Bulk URLs"
@@ -2437,10 +3313,6 @@ msgctxt "wizard.confirm.labelVideo"
 msgid "Video"
 msgstr "Vídeo"
 
-msgctxt "wizard.confirm.landIn"
-msgid "Your file will land in"
-msgstr "O teu ficheiro gardarase en"
-
 #. Plural form "one" for gl: used for counts like 1.
 msgctxt "wizard.confirm.landInMultiProfile_one"
 msgid "It'll land in the destination below"
@@ -2469,13 +3341,15 @@ msgctxt "wizard.confirm.profileBreakdownHeading"
 msgid "Profiles in this batch"
 msgstr "Perfís neste lote"
 
-msgctxt "wizard.confirm.pullIt"
-msgid "Pull it! ↓"
-msgstr "Descárgao! ↓"
+#. Plural form "one" for gl: used for counts like 1.
+msgctxt "wizard.confirm.queueCountButton_one"
+msgid "Queue {{count}} Item"
+msgstr "Poñer {{count}} elemento na cola"
 
-msgctxt "wizard.confirm.pullItTooltip"
-msgid "Skips the queue — starts now, runs alongside other active downloads"
-msgstr "Salta a cola: comeza agora e execútase xunto coas outras descargas activas"
+#. Plural form "other" for gl: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.confirm.queueCountButton_other"
+msgid "Queue {{count}} Items"
+msgstr "Poñer {{count}} elementos na cola"
 
 msgctxt "wizard.confirm.readyHeadline"
 msgid "Ready to pull it in!"
@@ -2533,6 +3407,10 @@ msgctxt "wizard.folder.pictures"
 msgid "Pictures"
 msgstr "Imaxes"
 
+msgctxt "wizard.folder.subfolder.hint"
+msgid "Keeps playlists and batches cleanly organized"
+msgstr "Mantén as listas e os lotes ben organizados"
+
 msgctxt "wizard.folder.subfolder.invalid"
 msgid "Folder name has invalid characters"
 msgstr "O nome do cartafol ten caracteres non válidos"
@@ -2548,6 +3426,14 @@ msgstr "Gardar nun subcartafol"
 msgctxt "wizard.folder.videos"
 msgid "Movies"
 msgstr "Películas"
+
+msgctxt "wizard.footer.skipToSave"
+msgid "Skip to Save & Queue"
+msgstr "Ir a Gardar e cola"
+
+msgctxt "wizard.footer.stepProgress"
+msgid "Step {{current}} of {{total}}"
+msgstr "Paso {{current}} de {{total}}"
 
 msgctxt "wizard.formats.audio"
 msgid "Audio"
@@ -2598,6 +3484,14 @@ msgstr "A análise foi limitada"
 msgctxt "wizard.formats.botWall.retryCta"
 msgid "Retry"
 msgstr "Tentar de novo"
+
+msgctxt "wizard.formats.codecFilter.all"
+msgid "All"
+msgstr "Todos"
+
+msgctxt "wizard.formats.codecFilter.label"
+msgid "Show one codec"
+msgstr "Amosar un códec"
 
 msgctxt "wizard.formats.convert.bitrate"
 msgid "Bitrate"
@@ -3035,25 +3929,53 @@ msgctxt "wizard.formats.savesAs.reset"
 msgid "WebM can't hold {{codec}}, so the file type went back to Auto."
 msgstr "WebM non pode conter {{codec}}, así que o tipo de ficheiro volveu a Automático."
 
-msgctxt "wizard.formats.savesAs.value"
-msgid "Saves as .{{ext}}"
-msgstr "Gárdase como .{{ext}}"
-
 msgctxt "wizard.formats.sizeUnknown"
 msgid "Size unknown"
 msgstr "Tamaño descoñecido"
 
-msgctxt "wizard.formats.skipToConfirm"
-msgid "Skip to confirm"
-msgstr "Ir á confirmación"
-
-msgctxt "wizard.formats.skipToConfirmTooltip"
-msgid "Uses your saved preferences for all remaining steps. To change a setting, continue step by step instead — your choice will be saved for next time."
-msgstr "Usa as túas preferencias gardadas en todos os pasos restantes. Para cambiar unha opción, continúa paso a paso: a túa escolla gardarase para a próxima vez."
-
 msgctxt "wizard.formats.sniffing"
 msgid "Sniffing out the best formats for you…"
 msgstr "Buscando os mellores formatos para ti…"
+
+msgctxt "wizard.formats.table.bitrate"
+msgid "Bitrate"
+msgstr "Taxa de bits"
+
+msgctxt "wizard.formats.table.choose"
+msgid "Choose a stream"
+msgstr "Escolle un fluxo"
+
+msgctxt "wizard.formats.table.codec"
+msgid "Codec"
+msgstr "Códec"
+
+msgctxt "wizard.formats.table.details"
+msgid "Details"
+msgstr "Detalles"
+
+msgctxt "wizard.formats.table.fps"
+msgid "FPS"
+msgstr "FPS"
+
+msgctxt "wizard.formats.table.notes"
+msgid "Notes"
+msgstr "Notas"
+
+msgctxt "wizard.formats.table.quality"
+msgid "Quality"
+msgstr "Calidade"
+
+msgctxt "wizard.formats.table.range"
+msgid "Range"
+msgstr "Rango"
+
+msgctxt "wizard.formats.table.resolution"
+msgid "Resolution"
+msgstr "Resolución"
+
+msgctxt "wizard.formats.table.size"
+msgid "Size"
+msgstr "Tamaño"
 
 msgctxt "wizard.formats.total"
 msgid "Total"
@@ -3066,6 +3988,14 @@ msgstr "Vídeo"
 msgctxt "wizard.formats.withAudio"
 msgid "with audio"
 msgstr "con audio"
+
+msgctxt "wizard.header.backToExplore"
+msgid "Explore"
+msgstr "Explorar"
+
+msgctxt "wizard.header.backToUrlDeck"
+msgid "URL Deck"
+msgstr "Panel de URL"
 
 msgctxt "wizard.listPrompt.backgroundHint"
 msgid "With {{profileName}}. If it has more than {{count}} videos, Downloads asks how many."
@@ -3182,6 +4112,14 @@ msgstr "Configura só o vídeo que abriches. A lista non se carga."
 msgctxt "wizard.listPrompt.withProfile"
 msgid "With {{profileName}}"
 msgstr "Con {{profileName}}"
+
+msgctxt "wizard.options.outputTitle"
+msgid "Output & Metadata Options"
+msgstr "Opcións de saída e metadatos"
+
+msgctxt "wizard.options.sponsorBlockTitle"
+msgid "SponsorBlock Filtering"
+msgstr "Filtrado de SponsorBlock"
 
 msgctxt "wizard.output.embedChapters.description"
 msgid "Chapter markers navigable in any modern player."
@@ -3431,6 +4369,14 @@ msgctxt "wizard.playlist.headingGeneric"
 msgid "Videos to download"
 msgstr "Vídeos para descargar"
 
+msgctxt "wizard.playlist.inlineBatchDefault"
+msgid "Batch default"
+msgstr "Predeterminado do lote"
+
+msgctxt "wizard.playlist.inlineProfilesToggle"
+msgid "Inline per-item profiles"
+msgstr "Perfís por elemento en liña"
+
 #. Plural form "one" for gl: used for counts like 1.
 msgctxt "wizard.playlist.itemCount_one"
 msgid "{{count}} video"
@@ -3440,26 +4386,6 @@ msgstr "{{count}} vídeo"
 msgctxt "wizard.playlist.itemCount_other"
 msgid "{{count}} videos"
 msgstr "{{count}} vídeos"
-
-#. Plural form "one" for gl: used for counts like 1.
-msgctxt "wizard.playlist.itemCountAudio_one"
-msgid "{{count}} track"
-msgstr "{{count}} pista"
-
-#. Plural form "other" for gl: used for counts like 0, 2, 3, 4, 5, 6.
-msgctxt "wizard.playlist.itemCountAudio_other"
-msgid "{{count}} tracks"
-msgstr "{{count}} pistas"
-
-#. Plural form "one" for gl: used for counts like 1.
-msgctxt "wizard.playlist.itemCountBulk_one"
-msgid "{{count}} URL"
-msgstr "{{count}} URL"
-
-#. Plural form "other" for gl: used for counts like 0, 2, 3, 4, 5, 6.
-msgctxt "wizard.playlist.itemCountBulk_other"
-msgid "{{count}} URLs"
-msgstr "{{count}} URLs"
 
 msgctxt "wizard.playlist.loadingItems"
 msgid "Fetching playlist…"
@@ -3533,6 +4459,10 @@ msgctxt "wizard.playlist.rangeApply"
 msgid "Apply range"
 msgstr "Aplicar intervalo"
 
+msgctxt "wizard.playlist.rangeApplyShort"
+msgid "Apply"
+msgstr "Aplicar"
+
 msgctxt "wizard.playlist.rangeFrom"
 msgid "From"
 msgstr "Desde"
@@ -3565,19 +4495,33 @@ msgctxt "wizard.playlist.restore"
 msgid "Restore"
 msgstr "Restaurar"
 
+msgctxt "wizard.playlist.rowSelectionTip"
+msgid "Tip: Click any row to toggle selection"
+msgstr "Consello: fai clic en calquera fila para cambiar a selección"
+
+msgctxt "wizard.playlist.searchClear"
+msgid "Clear search"
+msgstr "Borrar busca"
+
+msgctxt "wizard.playlist.searchEmptyDesc"
+msgid "Try another keyword or clear the filter to show all loaded items."
+msgstr "Proba con outra palabra ou borra o filtro para amosar todos os elementos cargados."
+
+msgctxt "wizard.playlist.searchEmptyTitle"
+msgid "No matching items"
+msgstr "Non hai elementos coincidentes"
+
+msgctxt "wizard.playlist.searchPlaceholder"
+msgid "Filter playlist tracks by song, artist, or URL…"
+msgstr "Filtrar pistas da lista por canción, artista ou URL…"
+
 msgctxt "wizard.playlist.selectAll"
 msgid "Select all"
 msgstr "Seleccionar todo"
 
-#. Plural form "one" for gl: used for counts like 1.
-msgctxt "wizard.playlist.selectedCount_one"
-msgid "{{count}} selected"
-msgstr "{{count}} seleccionado"
-
-#. Plural form "other" for gl: used for counts like 0, 2, 3, 4, 5, 6.
-msgctxt "wizard.playlist.selectedCount_other"
-msgid "{{count}} selected"
-msgstr "{{count}} seleccionados"
+msgctxt "wizard.playlist.selectedTotalTag"
+msgid "{{selected}} of {{total}} selected"
+msgstr "{{selected}} de {{total}} seleccionados"
 
 msgctxt "wizard.playlist.selectNone"
 msgid "Select none"
@@ -3586,6 +4530,10 @@ msgstr "Non seleccionar ningún"
 msgctxt "wizard.playlist.sortApi"
 msgid "Playlist order"
 msgstr "Orde da lista"
+
+msgctxt "wizard.playlist.sortDurationAsc"
+msgid "Shortest"
+msgstr "Máis curtos"
 
 msgctxt "wizard.playlist.sortFetchingDates"
 msgid "Fetching upload dates…"
@@ -3652,6 +4600,10 @@ msgstr "{{count}} elemento"
 msgctxt "wizard.playlistPresets.itemCount_other"
 msgid "{{count}} items"
 msgstr "{{count}} elementos"
+
+msgctxt "wizard.playlistPresets.selectedCount"
+msgid "{{count}} selected"
+msgstr "{{count}} seleccionados"
 
 msgctxt "wizard.playlistPresets.subhead"
 msgid "Each video resolves the chosen tier independently — heterogeneous playlists work without surprises."
@@ -3720,10 +4672,6 @@ msgstr "Cambiar global"
 msgctxt "wizard.profileEditor.action.chooseFolder"
 msgid "Choose destination folder"
 msgstr "Escoller cartafol de destino"
-
-msgctxt "wizard.profileEditor.action.chooseIcon"
-msgid "Choose profile icon"
-msgstr "Escoller icona do perfil"
 
 msgctxt "wizard.profileEditor.action.removeLanguage"
 msgid "Remove {{code}}"
@@ -3853,6 +4801,10 @@ msgctxt "wizard.profileEditor.dialogTitle"
 msgid "Download Profile"
 msgstr "Perfil de descarga"
 
+msgctxt "wizard.profileEditor.dialogTitleNamed"
+msgid "Edit profile — {{profileName}}"
+msgstr "Editar perfil — {{profileName}}"
+
 msgctxt "wizard.profileEditor.error.changeGlobalDestination"
 msgid "Could not change global destination."
 msgstr "Non se puido cambiar o destino global."
@@ -3889,10 +4841,6 @@ msgctxt "wizard.profileEditor.field.languages"
 msgid "Languages"
 msgstr "Idiomas"
 
-msgctxt "wizard.profileEditor.field.name"
-msgid "Profile name"
-msgstr "Nome do perfil"
-
 msgctxt "wizard.profileEditor.field.nameAndIcon"
 msgid "Profile name and icon"
 msgstr "Nome e icona do perfil"
@@ -3904,6 +4852,14 @@ msgstr "Audio nativo"
 msgctxt "wizard.profileEditor.field.overridePath"
 msgid "Profile override path"
 msgstr "Ruta de sobrescritura do perfil"
+
+msgctxt "wizard.profileEditor.field.pinToUrl"
+msgid "Pin to URL quick profiles"
+msgstr "Fixar nos perfís rápidos de URL"
+
+msgctxt "wizard.profileEditor.field.pinToUrlHint"
+msgid "Show in the 1-click switch bar on the URL screen (max {{count}})"
+msgstr "Amosar na barra de cambio nun clic da pantalla de URL (máx. {{count}})"
 
 msgctxt "wizard.profileEditor.field.quality"
 msgid "Quality"
@@ -3953,6 +4909,10 @@ msgctxt "wizard.profileEditor.goal.smartTv.tag"
 msgid "MP4 · H.264"
 msgstr "MP4 · H.264"
 
+msgctxt "wizard.profileEditor.howProfilePicks"
+msgid "How this profile picks"
+msgstr "Como escolle este perfil"
+
 msgctxt "wizard.profileEditor.icon.archive"
 msgid "Archive"
 msgstr "Arquivo"
@@ -3992,6 +4952,10 @@ msgstr "Podcast"
 msgctxt "wizard.profileEditor.icon.video"
 msgid "Video"
 msgstr "Vídeo"
+
+msgctxt "wizard.profileEditor.iconSelected"
+msgid "Icon: {{label}}"
+msgstr "Icona: {{label}}"
 
 msgctxt "wizard.profileEditor.mediaMode.audioOnly.description"
 msgid "Music or podcasts"
@@ -4041,14 +5005,6 @@ msgctxt "wizard.profileEditor.note.subtitlesOnly"
 msgid "This profile queues subtitle files only. Video, audio, SponsorBlock, and media conversion are skipped."
 msgstr "Este perfil pon en cola só ficheiros de subtítulos. Omítense o vídeo, o audio, SponsorBlock e a conversión multimedia."
 
-msgctxt "wizard.profileEditor.panel.advanced.description"
-msgid "Profiles inherit the global destination unless you set a profile override."
-msgstr "Os perfís herdan o destino global a non ser que definas unha sobrescritura do perfil."
-
-msgctxt "wizard.profileEditor.panel.advanced.title"
-msgid "Advanced options"
-msgstr "Opcións avanzadas"
-
 msgctxt "wizard.profileEditor.panel.downloadType.description"
 msgid "Choose the primary way you want to download."
 msgstr "Escolle a forma principal na que queres descargar."
@@ -4056,6 +5012,14 @@ msgstr "Escolle a forma principal na que queres descargar."
 msgctxt "wizard.profileEditor.panel.downloadType.title"
 msgid "Download type"
 msgstr "Tipo de descarga"
+
+msgctxt "wizard.profileEditor.panel.extras.description"
+msgid "The extra files this profile writes, and the parts it skips."
+msgstr "Os ficheiros adicionais que escribe este perfil e as partes que omite."
+
+msgctxt "wizard.profileEditor.panel.extras.title"
+msgid "Extras"
+msgstr "Extras"
 
 msgctxt "wizard.profileEditor.panel.identity.description"
 msgid "Name and icon shown in Quick Download, Bulk URLs, and profile lists."
@@ -4078,6 +5042,14 @@ msgstr "{{count}} activadas"
 msgctxt "wizard.profileEditor.panel.output.title"
 msgid "Output options"
 msgstr "Opcións de saída"
+
+msgctxt "wizard.profileEditor.panel.saving.description"
+msgid "Where this profile saves, and the name each file takes."
+msgstr "Onde garda este perfil e o nome que toma cada ficheiro."
+
+msgctxt "wizard.profileEditor.panel.saving.title"
+msgid "Where it saves"
+msgstr "Onde se garda"
 
 msgctxt "wizard.profileEditor.panel.sponsorBlock.title"
 msgid "SponsorBlock"
@@ -4131,6 +5103,34 @@ msgctxt "wizard.profileEditor.subtitleSource.manualOnly"
 msgid "Manual only"
 msgstr "Só manuais"
 
+msgctxt "wizard.profileEditor.tabBadge.audio"
+msgid "Audio"
+msgstr "Audio"
+
+msgctxt "wizard.profileEditor.tabBadge.best"
+msgid "Best"
+msgstr "Mellor"
+
+msgctxt "wizard.profileEditor.tabBadge.subtitles"
+msgid "Subs"
+msgstr "Subt."
+
+msgctxt "wizard.profileEditor.tabs.basics"
+msgid "Basics & Media"
+msgstr "Básico e multimedia"
+
+msgctxt "wizard.profileEditor.tabs.extras"
+msgid "Extras & SB"
+msgstr "Extras e SB"
+
+msgctxt "wizard.profileEditor.tabs.save"
+msgid "Where it saves"
+msgstr "Onde se garda"
+
+msgctxt "wizard.profileEditor.tabs.subtitles"
+msgid "Subtitles"
+msgstr "Subtítulos"
+
 msgctxt "wizard.profileSwitchRow.helpAria"
 msgid "{{label}} help"
 msgstr "Axuda de {{label}}"
@@ -4158,14 +5158,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.areas.subtitles"
 msgid "subtitles"
 msgstr "subtítulos"
-
-msgctxt "wizard.review.callout.body"
-msgid "Subtitles, SponsorBlock, extras like the thumbnail, folder and file name used to be separate steps. Click a row to change it."
-msgstr "Os subtítulos, SponsorBlock, os extras como a miniatura, o cartafol e o nome do ficheiro eran antes pasos separados. Fai clic nunha fila para cambiala."
-
-msgctxt "wizard.review.callout.title"
-msgid "All the other settings are on this page now"
-msgstr "Agora todas as demais opcións están nesta páxina"
 
 msgctxt "wizard.review.changed"
 msgid "Changed from {{profile}}: {{areas}}. Applies to this download only."
@@ -4214,10 +5206,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.rows.subtitles"
 msgid "Subtitles"
 msgstr "Subtítulos"
-
-msgctxt "wizard.review.rowsHeading"
-msgid "Everything else"
-msgstr "Todo o demais"
 
 msgctxt "wizard.review.save.action"
 msgid "Save profile"
@@ -4355,9 +5343,17 @@ msgctxt "wizard.steps.folder"
 msgid "Save"
 msgstr "Gardar"
 
+msgctxt "wizard.steps.formatAndQuality"
+msgid "Format & Quality"
+msgstr "Formato e calidade"
+
 msgctxt "wizard.steps.formats"
 msgid "Format"
 msgstr "Formato"
+
+msgctxt "wizard.steps.options"
+msgid "SponsorBlock & Output"
+msgstr "SponsorBlock e saída"
 
 msgctxt "wizard.steps.output"
 msgid "Output"
@@ -4383,6 +5379,10 @@ msgctxt "wizard.steps.review"
 msgid "Review"
 msgstr "Revisión"
 
+msgctxt "wizard.steps.saveAndQueue"
+msgid "Save & Queue"
+msgstr "Gardar e cola"
+
 msgctxt "wizard.steps.sponsorblock"
 msgid "SponsorBlock"
 msgstr "SponsorBlock"
@@ -4394,6 +5394,10 @@ msgstr "Subtítulos"
 msgctxt "wizard.steps.url"
 msgid "URL"
 msgstr "URL"
+
+msgctxt "wizard.stepsNav"
+msgid "Download steps"
+msgstr "Pasos da descarga"
 
 msgctxt "wizard.subtitles.autoAssNote"
 msgid "Auto-captions will be saved as SRT instead of ASS — for YouTube videos they're cleaned of rolling-cue duplication, which our ASS converter can't replicate yet."
@@ -4463,13 +5467,53 @@ msgctxt "wizard.subtitles.sectionManual"
 msgid "Manual"
 msgstr "Manuais"
 
+msgctxt "wizard.summary.estimated"
+msgid "Estimated"
+msgstr "Estimado"
+
+msgctxt "wizard.summary.extras"
+msgid "Extras"
+msgstr "Extras"
+
+msgctxt "wizard.summary.format"
+msgid "Format"
+msgstr "Formato"
+
+msgctxt "wizard.summary.label"
+msgid "What this download will do"
+msgstr "Que fará esta descarga"
+
+msgctxt "wizard.summary.notSet"
+msgid "Not set"
+msgstr "Sen definir"
+
+msgctxt "wizard.summary.savingTo"
+msgid "Saving to"
+msgstr "Gardando en"
+
+msgctxt "wizard.summary.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "wizard.summary.subtitles"
+msgid "Subtitles"
+msgstr "Subtítulos"
+
+msgctxt "wizard.summary.unknownSize"
+msgid "Not known"
+msgstr "Descoñecido"
+
+msgctxt "wizard.summary.untitled"
+msgid "Not probed yet"
+msgstr "Aínda sen analizar"
+
 msgctxt "wizard.tabsNavAria"
 msgid "Download profile navigation"
 msgstr "Navegación de perfís de descarga"
 
-msgctxt "wizard.url.advanced"
-msgid "Advanced"
-msgstr "Avanzado"
+msgctxt "wizard.title"
+msgid "Interactive Download"
+msgstr "Descarga interactiva"
 
 msgctxt "wizard.url.autoRemoveCompleted.description"
 msgid "Takes a download off the Downloads list a few seconds after it finishes. The files stay in your folder; failed and cancelled downloads stay in the list."
@@ -4490,14 +5534,6 @@ msgstr "Tentar de novo as descargas fallidas"
 msgctxt "wizard.url.autoRetry.unit"
 msgid "times"
 msgstr "veces"
-
-msgctxt "wizard.url.bulkButton"
-msgid "Bulk URLs"
-msgstr "URLs en lote"
-
-msgctxt "wizard.url.bulkTooltip"
-msgid "Add and queue multiple URLs."
-msgstr "Engade e pon en cola varias URLs."
 
 msgctxt "wizard.url.clearAria"
 msgid "Clear URL"
@@ -4523,10 +5559,6 @@ msgctxt "wizard.url.clipboard.readFailed"
 msgid "Couldn't read the clipboard — paste the link into the field instead"
 msgstr "Non se puido ler o portapapeis: pega a ligazón no campo"
 
-msgctxt "wizard.url.clipboard.replacedLink"
-msgid "Replaced with copied link"
-msgstr "Substituída pola ligazón copiada"
-
 msgctxt "wizard.url.clipboard.toggle"
 msgid "Watch clipboard"
 msgstr "Vixiar o portapapeis"
@@ -4534,10 +5566,6 @@ msgstr "Vixiar o portapapeis"
 msgctxt "wizard.url.clipboard.toggleDescription"
 msgid "Auto-fill the URL field when you copy a video link."
 msgstr "Énchese o campo da URL automaticamente cando copias a ligazón dun vídeo."
-
-msgctxt "wizard.url.clipboard.undo"
-msgid "Undo"
-msgstr "Desfacer"
 
 msgctxt "wizard.url.closeToTray.toggle"
 msgid "Hide to tray on close"
@@ -4603,10 +5631,6 @@ msgctxt "wizard.url.cookies.enabledButNoFile"
 msgid "Pick a file to use cookies"
 msgstr "Escolle un ficheiro para usar cookies"
 
-msgctxt "wizard.url.cookies.exploreDescription"
-msgid "Uses your Explore sign-in only when a download needs it."
-msgstr "Usa o teu inicio de sesión en Explorar só cando unha descarga o precisa."
-
 msgctxt "wizard.url.cookies.exploreDisabled"
 msgid "The Explore tab is off, so downloads don't use your Explore sign-in. Turn it on under Explore below."
 msgstr "A lapela Explorar está desactivada, así que as descargas non usan o teu inicio de sesión en Explorar. Actívaa en Explorar, máis abaixo."
@@ -4635,6 +5659,22 @@ msgctxt "wizard.url.cookies.placeholder"
 msgid "No file selected"
 msgstr "Ningún ficheiro seleccionado"
 
+msgctxt "wizard.url.cookies.profileHelp"
+msgid "For a browser that isn't listed, like Floorp, Helium or Falkon, pick the one it's built on (Firefox or Chromium) and choose its profile folder. If you don't see the folder, type its path in the folder dialog."
+msgstr "Para un navegador que non estea na lista, como Floorp, Helium ou Falkon, escolle aquel no que se basea (Firefox ou Chromium) e selecciona o seu cartafol de perfil. Se non ves o cartafol, escribe a súa ruta no cadro de selección."
+
+msgctxt "wizard.url.cookies.profileHiddenLinux"
+msgid "Profile folders are hidden: press Ctrl+H in the folder dialog to show them."
+msgstr "Os cartafoles de perfil están agochados: preme Ctrl+H no selector de cartafoles para amosalos."
+
+msgctxt "wizard.url.cookies.profileLabel"
+msgid "Profile folder (optional)"
+msgstr "Cartafol de perfil (opcional)"
+
+msgctxt "wizard.url.cookies.profilePlaceholder"
+msgid "The browser's default profile"
+msgstr "O perfil predeterminado do navegador"
+
 msgctxt "wizard.url.cookies.recommended"
 msgid "Recommended"
 msgstr "Recomendado"
@@ -4642,6 +5682,14 @@ msgstr "Recomendado"
 msgctxt "wizard.url.cookies.risk"
 msgid "Risk: a cookies.txt contains every logged-in session for that browser — keep it private."
 msgstr "Risco: un cookies.txt contén todas as sesións iniciadas dese navegador; mantenno privado."
+
+msgctxt "wizard.url.cookies.signInStoppedWorking"
+msgid "{{site}} stopped working with your sign-in"
+msgstr "{{site}} deixou de funcionar co teu inicio de sesión"
+
+msgctxt "wizard.url.cookies.signInStoppedWorkingDetail"
+msgid "Downloads from {{site}} now run signed out. Sign in to {{site}} again in <explore>Explore</explore>, and Creelbox will use it."
+msgstr "As descargas de {{site}} agora execútanse sen sesión iniciada. Inicia sesión en {{site}} de novo en <explore>Explorar</explore> e Creelbox usaraa."
 
 msgctxt "wizard.url.cookies.sourceBrowser"
 msgid "Browser"
@@ -4666,6 +5714,192 @@ msgstr "Desactivado"
 msgctxt "wizard.url.cookies.toggleDescription"
 msgid "Helps with videos your own account can watch, like your private videos."
 msgstr "Axuda cos vídeos que a túa propia conta pode ver, como os teus vídeos privados."
+
+msgctxt "wizard.url.cookies.useSignInAgain"
+msgid "Use my sign-in again"
+msgstr "Usar o meu inicio de sesión de novo"
+
+msgctxt "wizard.url.deck.allProfiles"
+msgid "All {{count}} profiles & custom"
+msgstr "Os {{count}} perfís e os personalizados"
+
+msgctxt "wizard.url.deck.autoDownloadHint"
+msgid "A link you copy starts straight away with {{profileName}}"
+msgstr "Calquera ligazón que copies comeza de inmediato con {{profileName}}"
+
+msgctxt "wizard.url.deck.autoDownloadTitle"
+msgid "Auto-download copied links"
+msgstr "Descargar automaticamente as ligazóns copiadas"
+
+msgctxt "wizard.url.deck.batchPlaceholder"
+msgid "Paste multiple URLs (one per line) — Creelbox automatically removes duplicates…"
+msgstr "Pega varias URLs (unha por liña) — Creelbox elimina automaticamente os duplicados…"
+
+#. Plural form "one" for gl: used for counts like 1.
+msgctxt "wizard.url.deck.batchPull_one"
+msgid "Pull {{count}} URL"
+msgstr "Descargar {{count}} URL"
+
+#. Plural form "other" for gl: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.batchPull_other"
+msgid "Pull {{count}} URLs"
+msgstr "Descargar {{count}} URLs"
+
+#. Plural form "one" for gl: used for counts like 1.
+msgctxt "wizard.url.deck.batchReady_one"
+msgid "Ready {{count}} URL"
+msgstr "{{count}} URL lista"
+
+#. Plural form "other" for gl: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.batchReady_other"
+msgid "Ready {{count}} URLs"
+msgstr "{{count}} URLs listas"
+
+msgctxt "wizard.url.deck.batchRemove"
+msgid "Remove {{url}}"
+msgstr "Quitar {{url}}"
+
+msgctxt "wizard.url.deck.batchScope"
+msgid "Applies the active profile to every item"
+msgstr "Aplica o perfil activo a todos os elementos"
+
+msgctxt "wizard.url.deck.clipboardDismiss"
+msgid "Dismiss"
+msgstr "Descartar"
+
+msgctxt "wizard.url.deck.clipboardTitle"
+msgid "Link on clipboard"
+msgstr "Ligazón no portapapeis"
+
+msgctxt "wizard.url.deck.clipboardUse"
+msgid "Use link"
+msgstr "Usar ligazón"
+
+#. Plural form "one" for gl: used for counts like 1.
+msgctxt "wizard.url.deck.dedupe_one"
+msgid "{{count}} duplicate cleaned"
+msgstr "{{count}} duplicado eliminado"
+
+#. Plural form "other" for gl: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.dedupe_other"
+msgid "{{count}} duplicates cleaned"
+msgstr "{{count}} duplicados eliminados"
+
+msgctxt "wizard.url.deck.headingAccent"
+msgid "pull it clean."
+msgstr "descárgaa sen rodeos."
+
+msgctxt "wizard.url.deck.headingLead"
+msgid "Drop a link,"
+msgstr "Solta unha ligazón,"
+
+msgctxt "wizard.url.deck.modeBatch"
+msgid "Batch Paste"
+msgstr "Pegado en lote"
+
+msgctxt "wizard.url.deck.modeLabel"
+msgid "One link or a list"
+msgstr "Unha ligazón ou unha lista"
+
+msgctxt "wizard.url.deck.modeSmart"
+msgid "Smart URL"
+msgstr "URL intelixente"
+
+msgctxt "wizard.url.deck.output"
+msgid "Output"
+msgstr "Saída"
+
+#. Plural form "one" for gl: used for counts like 1.
+msgctxt "wizard.url.deck.peekEntries_one"
+msgid "{{count}} item"
+msgstr "{{count}} elemento"
+
+#. Plural form "other" for gl: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.peekEntries_other"
+msgid "{{count}} items"
+msgstr "{{count}} elementos"
+
+msgctxt "wizard.url.deck.peekFailed"
+msgid "Could not read this link. The buttons below still work."
+msgstr "Non se puido ler esta ligazón. Os botóns de abaixo seguen funcionando."
+
+msgctxt "wizard.url.deck.peekLooking"
+msgid "Reading the link…"
+msgstr "Lendo a ligazón…"
+
+msgctxt "wizard.url.deck.peekPickTracks"
+msgid "Pick tracks"
+msgstr "Escoller pistas"
+
+msgctxt "wizard.url.deck.peekSizeApprox"
+msgid "~{{size}} est."
+msgstr "~{{size}} est."
+
+msgctxt "wizard.url.deck.peekWillPull"
+msgid "Will pull: {{what}}"
+msgstr "Descargarase: {{what}}"
+
+msgctxt "wizard.url.deck.pinnedDockCount"
+msgid "{{used}} / {{total}} pinned"
+msgstr "{{used}} / {{total}} fixados"
+
+msgctxt "wizard.url.deck.pinnedDockMeta"
+msgid "Drag cards here to reorder • Click pin on any profile below"
+msgstr "Arrastra tarxetas aquí para reordenar • Fai clic no alfinete de calquera perfil abaixo"
+
+msgctxt "wizard.url.deck.pinnedDockTitle"
+msgid "URL quick profiles — 1-click switch"
+msgstr "Perfís rápidos de URL — cambio nun clic"
+
+msgctxt "wizard.url.deck.placeholder"
+msgid "Paste any URL — or multiple links (one per line)…"
+msgstr "Pega calquera URL — ou varias ligazóns (unha por liña)…"
+
+msgctxt "wizard.url.deck.pullsClear"
+msgid "Clear completed"
+msgstr "Limpar completadas"
+
+#. Plural form "one" for gl: used for counts like 1.
+msgctxt "wizard.url.deck.pullsMore_one"
+msgid "{{count}} more in Downloads"
+msgstr "{{count}} máis en Descargas"
+
+#. Plural form "other" for gl: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.pullsMore_other"
+msgid "{{count}} more in Downloads"
+msgstr "{{count}} máis en Descargas"
+
+msgctxt "wizard.url.deck.pullsOpen"
+msgid "Open Downloads"
+msgstr "Abrir Descargas"
+
+msgctxt "wizard.url.deck.pullsTitle"
+msgid "Active & recent pulls"
+msgstr "Descargas activas e recentes"
+
+msgctxt "wizard.url.deck.quickProfiles"
+msgid "Quick profiles — 1-click switch"
+msgstr "Perfís rápidos — cambio nun clic"
+
+msgctxt "wizard.url.deck.ready"
+msgid "YouTube & 2,000+ sites ready"
+msgstr "YouTube e máis de 2000 sitios listos"
+
+msgctxt "wizard.url.deck.smartDisabledHint"
+msgid "Batch mode stays on while multiple links are in the box."
+msgstr "O modo por lotes segue activo mentres haxa varias ligazóns no cadro."
+
+msgctxt "wizard.url.deck.subtitle"
+msgid "Paste a single video, playlist, or multiple URLs — Creelbox adapts automatically."
+msgstr "Pega un só vídeo, unha lista de reprodución ou varias URLs — Creelbox adáptase automaticamente."
+
+msgctxt "wizard.url.deck.switchProfile"
+msgid "Switch profile"
+msgstr "Cambiar de perfil"
+
+msgctxt "wizard.url.deck.title"
+msgid "URL stream deck"
+msgstr "Panel de URL"
 
 msgctxt "wizard.url.downloadConnections.description"
 msgid "Speeds up large downloads by fetching several parts of a video at once. Higher values raise the chance a site limits you."
@@ -4787,14 +6021,6 @@ msgctxt "wizard.url.hotkey.reset"
 msgid "Reset to default"
 msgstr "Restablecer o valor predeterminado"
 
-msgctxt "wizard.url.hotkey.sectionDescription"
-msgid "Download whatever link you copy, from any app, without opening Creelbox."
-msgstr "Descarga calquera ligazón que copies, desde calquera aplicación, sen abrir Creelbox."
-
-msgctxt "wizard.url.hotkey.sectionTitle"
-msgid "Global hotkey"
-msgstr "Atallo global"
-
 msgctxt "wizard.url.hotkey.test"
 msgid "Test"
 msgstr "Probar"
@@ -4843,17 +6069,9 @@ msgctxt "wizard.url.limitRate.off"
 msgid "Off"
 msgstr "Desactivado"
 
-msgctxt "wizard.url.mascotBusy"
-msgid "Downloading in the background… I can multitask 😎"
-msgstr "Descargando en segundo plano… Podo facer varias cousas á vez 😎"
-
 msgctxt "wizard.url.mascotCollection"
 msgid "Quick queues loaded items with {{profileName}}. Interactive lets you inspect or select items first."
 msgstr "Rápida pon en cola os elementos cargados con {{profileName}}. Interactiva permite inspeccionar ou seleccionar elementos primeiro."
-
-msgctxt "wizard.url.mascotIdle"
-msgid "Drop a link and let Creelbox pull it ✨"
-msgstr "Solta unha ligazón e deixa que Creelbox a descargue ✨"
 
 msgctxt "wizard.url.mascotSingle"
 msgid "Quick starts one download with {{profileName}}. Use Interactive for one-off changes."
@@ -4955,17 +6173,9 @@ msgctxt "wizard.url.openedLink.added"
 msgid "Link opened in Creelbox"
 msgstr "Ligazón aberta en Creelbox"
 
-msgctxt "wizard.url.openedLink.replaced"
-msgid "Replaced with the link opened in Creelbox"
-msgstr "Substituída pola ligazón aberta en Creelbox"
-
 msgctxt "wizard.url.pasteLink"
 msgid "Paste link"
 msgstr "Pegar ligazón"
-
-msgctxt "wizard.url.placeholder"
-msgid "https://..."
-msgstr "https://..."
 
 msgctxt "wizard.url.playlistProbeLimit.current"
 msgid "Current limit: {{count}} items"
@@ -5091,9 +6301,17 @@ msgctxt "wizard.url.playlistScope.to"
 msgid "to"
 msgstr "ata"
 
+msgctxt "wizard.url.profile.active"
+msgid "Active"
+msgstr "Activo"
+
 msgctxt "wizard.url.profile.activeLabel"
 msgid "Active profile"
 msgstr "Perfil activo"
+
+msgctxt "wizard.url.profile.activeUnpinned"
+msgid "Active: {{profileName}} (not pinned)"
+msgstr "Activo: {{profileName}} (sen fixar)"
 
 msgctxt "wizard.url.profile.badgeBuiltIn"
 msgid "Built-in"
@@ -5107,9 +6325,21 @@ msgctxt "wizard.url.profile.badgeDisabled"
 msgid "Hidden"
 msgstr "Oculto"
 
+msgctxt "wizard.url.profile.badgeGlobal"
+msgid "Global"
+msgstr "Global"
+
 msgctxt "wizard.url.profile.badgeModified"
 msgid "Modified"
 msgstr "Modificado"
+
+msgctxt "wizard.url.profile.badgeOff"
+msgid "Off"
+msgstr "Desactivado"
+
+msgctxt "wizard.url.profile.badgeOn"
+msgid "On"
+msgstr "Activado"
 
 msgctxt "wizard.url.profile.builtinName.audio-only"
 msgid "Audio only"
@@ -5163,9 +6393,37 @@ msgctxt "wizard.url.profile.builtinName.subtitles-only"
 msgid "Subtitles only"
 msgstr "Só subtítulos"
 
+msgctxt "wizard.url.profile.capabilityOverride"
+msgid "Override"
+msgstr "Sobrescritura"
+
+msgctxt "wizard.url.profile.capabilitySponsorBlock"
+msgid "SB"
+msgstr "SB"
+
+msgctxt "wizard.url.profile.capabilitySubtitles"
+msgid "+Subs"
+msgstr "+Subt."
+
 msgctxt "wizard.url.profile.changeGlobalDestination"
 msgid "Change global destination"
 msgstr "Cambiar o destino global"
+
+msgctxt "wizard.url.profile.chooseFolder"
+msgid "Choose another folder…"
+msgstr "Escoller outro cartafol…"
+
+msgctxt "wizard.url.profile.custom"
+msgid "Custom"
+msgstr "Personalizado"
+
+msgctxt "wizard.url.profile.density.grid"
+msgid "Grid view"
+msgstr "Vista en grella"
+
+msgctxt "wizard.url.profile.density.list"
+msgid "Compact list"
+msgstr "Lista compacta"
 
 msgctxt "wizard.url.profile.destinationDetail.global"
 msgid "Using global destination"
@@ -5199,17 +6457,61 @@ msgctxt "wizard.url.profile.editActive"
 msgid "Edit active profile"
 msgstr "Editar o perfil activo"
 
-msgctxt "wizard.url.profile.enableHint"
-msgid "Hidden profiles stay here but disappear from every profile picker."
-msgstr "Os perfís ocultos quedan aquí pero desaparecen de todos os selectores de perfil."
+msgctxt "wizard.url.profile.emptySlotHint"
+msgid "Pin below"
+msgstr "Fixar abaixo"
+
+msgctxt "wizard.url.profile.emptySlotTitle"
+msgid "Slot #{{index}}"
+msgstr "Espazo #{{index}}"
 
 msgctxt "wizard.url.profile.enableToggleAria"
 msgid "Show profile in pickers: {{profileName}}"
 msgstr "Amosar o perfil nos selectores: {{profileName}}"
 
+msgctxt "wizard.url.profile.filter.all"
+msgid "All"
+msgstr "Todos"
+
+msgctxt "wizard.url.profile.filter.audio"
+msgid "Audio & subs"
+msgstr "Audio e subtítulos"
+
+msgctxt "wizard.url.profile.filter.custom"
+msgid "Custom"
+msgstr "Personalizados"
+
+msgctxt "wizard.url.profile.filter.hidden"
+msgid "Hidden"
+msgstr "Ocultos"
+
+msgctxt "wizard.url.profile.filter.pinned"
+msgid "Pinned to URL"
+msgstr "Fixados na URL"
+
+msgctxt "wizard.url.profile.filter.video"
+msgid "Video"
+msgstr "Vídeo"
+
+msgctxt "wizard.url.profile.hidden"
+msgid "Hidden"
+msgstr "Oculto"
+
+msgctxt "wizard.url.profile.hiddenToggle"
+msgid "Hidden"
+msgstr "Oculto"
+
 msgctxt "wizard.url.profile.lastEnabledHint"
 msgid "Keep at least one profile available."
 msgstr "Mantén polo menos un perfil dispoñible."
+
+msgctxt "wizard.url.profile.libraryEmpty"
+msgid "No profile matches that."
+msgstr "Ningún perfil coincide con iso."
+
+msgctxt "wizard.url.profile.libraryEmptyClear"
+msgid "Clear search and filter"
+msgstr "Borrar busca e filtro"
 
 msgctxt "wizard.url.profile.manageProfiles"
 msgid "Manage profiles"
@@ -5222,6 +6524,10 @@ msgstr "Cambia o perfil activo para Descarga rápida, URLs en lote e listas de r
 msgctxt "wizard.url.profile.menuTitle"
 msgid "Switch profile"
 msgstr "Cambiar de perfil"
+
+msgctxt "wizard.url.profile.modified"
+msgid "Modified"
+msgstr "Modificado"
 
 msgctxt "wizard.url.profile.movableProfile"
 msgid "movable profile"
@@ -5259,29 +6565,49 @@ msgctxt "wizard.url.profile.outputMissing"
 msgid "This profile saves to a folder that isn't set. Choose a folder in the profile, or set it back to the default."
 msgstr "Este perfil gárdase nun cartafol que non está definido. Escolle un cartafol no perfil ou volve ao predeterminado."
 
-msgctxt "wizard.url.profile.panelDescription"
-msgid "Create, select, edit, or remove reusable download setups."
-msgstr "Crea, selecciona, edita ou quita configuracións de descarga reutilizables."
-
 msgctxt "wizard.url.profile.panelTitle"
 msgid "Download Profiles"
 msgstr "Perfís de descarga"
+
+msgctxt "wizard.url.profile.pinAria"
+msgid "Pin {{profileName}} to the URL screen"
+msgstr "Fixar {{profileName}} na pantalla de URL"
+
+msgctxt "wizard.url.profile.pinnedFull"
+msgid "The URL screen shows {{count}} at a time. Pin more and they wait for a free slot."
+msgstr "A pantalla de URL amosa {{count}} á vez. Se fixas máis, agardarán por un oco libre."
+
+msgctxt "wizard.url.profile.previewOnUrl"
+msgid "Preview on URL screen"
+msgstr "Previsualizar na pantalla de URL"
 
 msgctxt "wizard.url.profile.remove"
 msgid "Remove"
 msgstr "Quitar"
 
-msgctxt "wizard.url.profile.reorderHint"
-msgid "Drag a profile to move it. Every profile picker follows this order."
-msgstr "Arrastra un perfil para movelo. Todos os selectores de perfil seguen esta orde."
-
 msgctxt "wizard.url.profile.reset"
 msgid "Reset"
 msgstr "Restablecer"
 
+msgctxt "wizard.url.profile.resetOrder"
+msgid "Reset order"
+msgstr "Restablecer orde"
+
 msgctxt "wizard.url.profile.savesTo"
 msgid "Saves to"
 msgstr "Gárdase en"
+
+msgctxt "wizard.url.profile.searchLabel"
+msgid "Search profiles"
+msgstr "Buscar perfís"
+
+msgctxt "wizard.url.profile.searchPlaceholder"
+msgid "Search profiles, 4K, H.264…"
+msgstr "Buscar perfís, 4K, H.264…"
+
+msgctxt "wizard.url.profile.selected"
+msgid "Selected"
+msgstr "Seleccionado"
 
 msgctxt "wizard.url.profile.switchAria"
 msgid "Switch download profile: {{profileName}}"
@@ -5290,6 +6616,30 @@ msgstr "Cambiar o perfil de descarga: {{profileName}}"
 msgctxt "wizard.url.profile.switchTitle"
 msgid "Switch download profile"
 msgstr "Cambiar o perfil de descarga"
+
+msgctxt "wizard.url.profile.unpinAria"
+msgid "Unpin {{profileName}} from the URL screen"
+msgstr "Desfixar {{profileName}} da pantalla de URL"
+
+msgctxt "wizard.url.profile.urlSlot"
+msgid "URL #{{index}}"
+msgstr "URL #{{index}}"
+
+msgctxt "wizard.url.profile.use"
+msgid "Use"
+msgstr "Usar"
+
+msgctxt "wizard.url.profile.useGlobalFolder"
+msgid "Use the global folder"
+msgstr "Usar o cartafol global"
+
+msgctxt "wizard.url.profile.visible"
+msgid "Visible"
+msgstr "Visible"
+
+msgctxt "wizard.url.profile.visibleBadge"
+msgid "{{visible}} visible • {{pinned}} pinned to URL"
+msgstr "{{visible}} visibles • {{pinned}} fixados na URL"
 
 msgctxt "wizard.url.proxy.clear"
 msgid "Clear"
@@ -5342,54 +6692,6 @@ msgstr "Enviar sinais anónimos de actividade e de configuración"
 msgctxt "wizard.url.reports.toggleDescription"
 msgid "No tracking. Once a day, an anonymous heartbeat sends the app version, install channel, OS, language, country and roughly how long ago Creelbox was installed, so we can count active and new users. When Creelbox sets up or updates its download engine or media tools, it also reports whether that worked and roughly how long it took. No IDs, URLs, video titles or filenames."
 msgstr "Sen seguimento. Unha vez ao día, unha sinal anónima envía a versión da aplicación, a canle de instalación, o SO, o idioma, o país e aproximadamente canto tempo hai que se instalou Creelbox, para poder contar os usuarios activos e novos. Cando Creelbox configura ou actualiza o seu motor de descarga ou as ferramentas multimedia, tamén informa de se funcionou e aproximadamente canto tardou. Sen IDs, URLs, títulos de vídeos nin nomes de ficheiros."
-
-msgctxt "wizard.url.settings.behaviorDescription"
-msgid "Global behavior that affects profile-driven downloads too."
-msgstr "Comportamento global que tamén afecta ás descargas guiadas por perfís."
-
-msgctxt "wizard.url.settings.behaviorHeading"
-msgid "Download behavior"
-msgstr "Comportamento das descargas"
-
-msgctxt "wizard.url.settings.inputHeading"
-msgid "Input"
-msgstr "Entrada"
-
-msgctxt "wizard.url.style.aurora.description"
-msgid "Glass panels over a moving sky. Needs graphics acceleration."
-msgstr "Paneis de vidro sobre un ceo en movemento. Precisa aceleración gráfica."
-
-msgctxt "wizard.url.style.aurora.label"
-msgid "Aurora"
-msgstr "Aurora"
-
-msgctxt "wizard.url.style.minimal.description"
-msgid "Solid, quiet surfaces. Runs light on any computer."
-msgstr "Superficies sólidas e tranquilas. Funciona con soltura en calquera equipo."
-
-msgctxt "wizard.url.style.minimal.label"
-msgid "Minimal"
-msgstr "Minimal"
-
-msgctxt "wizard.url.style.modeDescription"
-msgid "Both styles come in light and dark."
-msgstr "Os dous estilos existen en claro e escuro."
-
-msgctxt "wizard.url.style.modeLabel"
-msgid "Style"
-msgstr "Estilo"
-
-msgctxt "wizard.url.style.panelDescription"
-msgid "How Creelbox looks. Switch between light and dark in the footer."
-msgstr "O aspecto de Creelbox. Cambia entre claro e escuro no pé."
-
-msgctxt "wizard.url.style.panelTitle"
-msgid "Appearance"
-msgstr "Aparencia"
-
-msgctxt "wizard.url.style.unavailableNotice"
-msgid "{{style}} needs graphics acceleration, which isn't available right now, so Creelbox is showing {{fallback}}."
-msgstr "{{style}} precisa aceleración gráfica, que non está dispoñible agora, así que Creelbox está amosando {{fallback}}."
 
 msgctxt "wizard.url.tabs.profiles"
 msgid "Profiles"

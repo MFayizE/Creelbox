@@ -1,28 +1,28 @@
 const TECH_CONTENT = `<details>
-<summary><strong>Stack</strong></summary>
+<summary><strong>ቁልል</strong></summary>
 
-- **Electron** — ለሁሉም ዓይነት ሥርዓተ ክወና የሚሠራ የዴስክቶፕ ቅጥፈት
+- **Electron** — የመድረክ-አቋራጭ የዴስክቶፕ ሼል
 - **React 19** + **TypeScript** — UI
 - **Tailwind CSS v4** — ቅጥ አሠጣጥ
 - **Zustand** — የሁኔታ አስተዳደር
-- **yt-dlp** + **ffmpeg** — የማውረድ እና mux ሞተር (ሁለቱም በ runtime ይወርዳሉ፤ yt-dlp ወቅታዊ ሆኖ ይቆያል፣ ffmpeg/ffprobe አንድ ጊዜ ተጭነው ከዝማኔዎች በኋላም ይቀጥላሉ)
+- **yt-dlp** + **ffmpeg** — የማውረድ እና mux የማውረጃ ሞተር (በ runtime ይወርዳል፡ yt-dlp ወቅታዊ ሆኖ ይቆያል፣ ffmpeg/ffprobe አንድ ጊዜ ተጭነው ከዝማኔዎች በኋላም ይቀጥላሉ)
 - **Vite** + **electron-vite** — የግንባታ መሣሪያዎች
 - **Vitest** + **Playwright** — የአሃዳዊ እና ከጫፍ-ወደ-ጫፍ ፈተናዎች
 
 </details>
 
 <details>
-<summary><strong>ከምንጩ ግንባታ</strong></summary>
+<summary><strong>ቅድመ ሁኔታዎች &amp; የመድረክ ማዋቀር — ሁሉም መድረኮች፣ Windows፣ macOS &amp; Linux</strong></summary>
 
-### ቅድመ ሁኔታዎች — ለሁሉም ዓይነት ሥርዓቶች
+### ሁሉም መድረኮች
 
-| መሣሪያ  | ስሪት    | ጫን |
-| ------- | ------- | ------- |
-| Git     | any     | [git-scm.com](https://git-scm.com) |
+| መሣሪያ | ስሪት | ጫን |
+| --- | --- | --- |
+| Git | ማንኛውም | [git-scm.com](https://git-scm.com) |
 | Node.js | 24.21.0 | \`mise install\` ወይም \`.node-version\` |
-| Bun     | 1.4.2  | \`mise install\` ወይም \`package.json\` \`packageManager\` |
+| Bun | 1.4.2 | \`mise install\` ወይም \`package.json\` \`packageManager\` |
 
-የሚመከር: \`mise\` ይጫኑ፣ ከዚያ checkout ውስጥ \`mise install\` ያሂዱ። mise ካልተጠቀሙ፣ \`bun run bootstrap\` ከመሮጡ በፊት Node.jsን ከ\`.node-version\` እና Bunን ከ\`package.json\` በእጅ ያንቁ።
+የሚመከር: \`mise\` ይጫኑ፣ ከዚያ በቼክአውት ውስጥ \`mise install\` ያሂዱ። mise ከሌለ፣ \`bun run bootstrap\` ከመሮጡ በፊት Node.jsን ከ\`.node-version\` እና Bunን ከ\`package.json\` በእጅ ያንቁ።
 
 ### Windows
 
@@ -30,7 +30,7 @@ const TECH_CONTENT = `<details>
 powershell -c "irm bun.sh/install.ps1 | iex"
 \`\`\`
 
-ለ native rebuilds Visual Studio Build Tools እና Python ሊያስፈልጉ ይችላሉ።
+ለ native rebuilds የ Visual Studio Build Tools (Desktop development with C++) እና Python ሊያስፈልጉ ይችላሉ።
 
 ### macOS
 
@@ -39,10 +39,10 @@ brew install mise
 xcode-select --install
 \`\`\`
 
-ከ clone በኋላ በ checkout ውስጥ \`mise trust && mise install\` ያስኪዱ። shell እርስዎ አስቀድሞ \`fnm\`፣ \`nvm\` ወይም Homebrew Bun የሚጠቀም ከሆነ፣ Creelbox Node.js 24.21.0 እና Bun 1.4.2 እንዲጠቀም \`~/.zshrc\` ውስጥ mise ን ያንቁ:
+ከ clone በኋላ በቼክአውት ውስጥ \`mise trust && mise install\` ያሂዱ። shellዎ አስቀድሞ \`fnm\`፣ \`nvm\` ወይም Homebrew Bun የሚጠቀም ከሆነ፣ Creelbox Node.js 24.21.0 እና Bun 1.4.2 እንዲጠቀም \`~/.zshrc\` ውስጥ miseን ያንቁ:
 
 \`\`\`bash
-printf '\n# mise\nif command -v mise >/dev/null 2>&1; then\n  eval "$(mise activate zsh)"\nfi\n' >> ~/.zshrc
+printf '\\n# mise\\nif command -v mise >/dev/null 2>&1; then\\n  eval "$(mise activate zsh)"\\nfi\\n' >> ~/.zshrc
 exec zsh
 \`\`\`
 
@@ -51,399 +51,175 @@ exec zsh
 \`\`\`bash
 curl -fsSL https://bun.sh/install | bash
 
-# Build እና Electron runtime deps
+# Build + Electron runtime deps
 sudo apt install -y build-essential python3 tar libgtk-3-0 libnss3 libasound2t64
 
 # E2E tests only (Electron needs a display)
 sudo apt install -y xvfb
 \`\`\`
 
-### ቅዳና አሂድ
+</details>
+
+### Clone &amp; አሂድ
 
 \`\`\`bash
 git clone https://github.com/MFayizE/Creelbox
 cd Creelbox
 mise trust
-mise install           # የሚመከር፤ pinned tools በእጅ ካነቃችሁ ይዝለሉት
+mise install
 bun run bootstrap
 bun run doctor
-bun run dev            # Electron app ከ Vite renderer ጋር
+bun run dev
 \`\`\`
 
-### ሊሰራጭ የሚችል ፋይል ምንጭ
+### Build &amp; ጥቅል
 
 \`\`\`bash
 bun run build        # typecheck + compile
-bun run dist         # package for current OS
-bun run dist:win     # supported host ላይ Windows targets package ማድረግ
+bun run dist         # ለአሁኑ OS ጥቅል
+bun run dist:win     # በሚደገፍ አስተናጋጅ ላይ ሲሮጥ የ Windows ኢላማዎችን ጥቅል ያድርጉ
 \`\`\`
 
-> \`bun run bootstrap\` dependencies ይጭናል፣ Electron app dependencies rebuild ያደርጋል፣ Electron ያረጋግጣል፣ ለ development embedded ffmpeg/ffprobe ያዘጋጃል፣ እና Playwright Chromium ይጭናል። በRelease builds ውስጥ yt-dlp፣ ffmpeg እና ffprobe በ runtime በ app data folder ውስጥ managed ይሆናሉ፤ አንዳቸውም በ installer ውስጥ አይካተቱም።
-
-</details>`;
+> \`bun run bootstrap\` ጥገኞችን ይጭናል፣ Electron native ሞጁሎችን እንደገና ይገነባል፣ Electronን ያረጋግጣል፣ ለልማት የተከተተ ffmpeg/ffprobe ያዘጋጃል፣ እና Playwright Chromium ይጭናል። የልቀት ግንባታዎች yt-dlp፣ ffmpeg እና ffprobeን በመተግበሪያ ውሂብ አቃፊዎ ውስጥ በ runtime በንጽህና ያመጣሉ — አንዳቸውም በጫኙ ውስጥ አይላኩም።`;
 
 export const am = {
-  icon_alt: "የ Creelbox መሸፈኛ",
-  hero_image_alt: "አገናኝ ይለጥፉ፣ ወይም በቀላሉ ያስሱ። የCreelbox ዩአርኤል ማያ ገጽ እና አብሮ የተሰራው አሳሽ፣ ማውረድ በሂደት ላይ እያለ።",
+  icon_alt: "የ Creelbox ምልክት",
+  hero_image_alt: "Creelbox፡ አገናኝ ለመውረድ ዝግጁ የሆነበት የዩአርኤል ማያ ገጽ፣ አብሮ ከተሰራው አሳሽ ጎን።",
   hero_banner_line1: "አገናኝ ይለጥፉ፣",
   hero_banner_line2: "ወይም በቀላሉ ያስሱ።",
-  title: "አብሮ የተሠራ አሳሽ ያለው ነፃና ክፍት ምንጭ የYouTube እና የ2000+ ጣቢያዎች ማውረጃ። ለWindows፣ macOS እና Linux።",
-  hero_promise: "ማስታወቂያ፣ የአጠቃቀም ገደብ ወይም ተጨማሪ ግዢ ማበረታቻ የለም።",
-  intro_workflow_h2: "ያስሱ፣ ይግቡ፣ ያውርዱ",
-  intro_workflow: "**አገናኝ ይለጥፉ ወይም በመተግበሪያው ውስጥ ያስሱ።** እየተመለከቱት ያለውን ቪዲዮ፣ አጫዋች ዝርዝር ወይም ቻናል ለማውረድ የዳሰሳ ትርን ይጠቀሙ፣ ወይም አገናኙን ለማውረድ በቀኝ ጠቅ ያድርጉበት።",
-  intro_signin: "ሒሳብዎ ማየት የሚችለውን ይዘት ለማውረድ ወደ ጣቢያው አንድ ጊዜ ይግቡ፤ የግል ቪዲዮዎችዎን፣ የ“በኋላ ይመልከቱ” እና የወደዷቸው ቪዲዮዎች ዝርዝሮችንም ያካትታል። ኩኪዎችን ወደ ውጭ መላክ አያስፈልግም። [ስለ ዳሰሳ ተጨማሪ](#why-explore)።",
-  dl_requirements: "**መስፈርቶች፦** Windows 10/11 · macOS 13+ (Intel ወይም Apple Silicon) · Linux (AppImage፣ Flatpak ወይም tar.gz)።",
-  chip_browser: "አብሮ የተሠራ አሳሽ",
-  chip_signin: "የራስዎ መግቢያ",
-  chip_resolution: "እስከ 8K",
-  chip_framerate: "60 ፍሬሞች/ሰከንድ",
-  chip_dolby: "Dolby ድምፅ",
-  chip_clip: "የቪዲዮ ክፍል",
-  chip_playlists: "አጫዋች ዝርዝሮች",
-  chip_subtitles: "የትርጉም ጽሑፎች",
-  chip_sites: "+2000 ጣቢያዎች",
-  privacy_anonymous_reports: "**ክትትል የለም።** Creelbox የሚልከው ተጠቃሚዎችን ለመቁጠርና ችግሮችን ለማስተካከል የሚረዱ ማንነት የማይገልጹ ሪፖርቶችን ብቻ ነው፤ አገናኞችዎን፣ ቪዲዮዎችዎን፣ ፋይሎችዎን ወይም ሒሳቦችዎን ፈጽሞ አይልክም። በቅንብሮች ውስጥ እርስዎ ይቆጣጠሯቸዋል።",
-  privacy_explore_sign_ins: "ዳሰሳ ከአሳሽዎ የተለዩ የራሱን መግቢያዎች ያስቀምጣል፣ ሁልጊዜም በጣቢያው በራሱ ገጽ ላይ ይገባሉ። አንድ ማውረድ መግቢያውን ለዚያ ጣቢያ ብቻ ይጠቀማል፣ በእያንዳንዱ ጊዜ አዲስ ያነበዋል እና በኋላ ቅጂውን ይሰርዛል። በቅንብሮች ውስጥ ከዳሰሳ መውጣት የተቀመጡትን መግቢያዎች ያስወግዳል።",
-  chip_browser_encoded: "%E1%8A%A0%E1%89%A5%E1%88%AE%20%E1%8B%A8%E1%89%B0%E1%88%A0%E1%88%AB%20%E1%8A%A0%E1%88%B3%E1%88%BD",
-  chip_signin_encoded: "%E1%8B%A8%E1%88%AB%E1%88%B5%E1%8B%8E%20%E1%88%98%E1%8C%8D%E1%89%A2%E1%8B%AB",
-  chip_resolution_encoded: "%E1%8A%A5%E1%88%B5%E1%8A%A8%208K",
-  chip_framerate_encoded: "60%20%E1%8D%8D%E1%88%AC%E1%88%9E%E1%89%BD%2F%E1%88%B0%E1%8A%A8%E1%8A%95%E1%8B%B5",
-  chip_dolby_encoded: "Dolby%20%E1%8B%B5%E1%88%9D%E1%8D%85",
-  chip_clip_encoded: "%E1%8B%A8%E1%89%AA%E1%8B%B2%E1%8B%AE%20%E1%8A%AD%E1%8D%8D%E1%88%8D",
-  chip_playlists_encoded: "%E1%8A%A0%E1%8C%AB%E1%8B%8B%E1%89%BD%20%E1%8B%9D%E1%88%AD%E1%8B%9D%E1%88%AE%E1%89%BD",
-  chip_subtitles_encoded: "%E1%8B%A8%E1%89%B5%E1%88%AD%E1%8C%89%E1%88%9D%20%E1%8C%BD%E1%88%91%E1%8D%8E%E1%89%BD",
-  chip_sites_encoded: "%2B2000%20%E1%8C%A3%E1%89%A2%E1%8B%AB%E1%8B%8E%E1%89%BD",
+  title: "**ሁለንተናዊ የዴስክቶፕ ቪዲዮ ማውረጃ** ለYouTube እና ለ2,000+ ሌሎች ጣቢያዎች — አብሮ የተሰራ እውነተኛ አሳሽ ያለው።<br />ነፃ፣ ክፍት ምንጭ፣ እና በ**Windows፣ macOS እና Linux** ላይ የእርስዎ ነው።",
+  tagline: "ማስታወቂያ የለም። መለያ የለም። ተጨማሪ ሽያጭ የለም። ከማውረዱ በስተቀር ምንም ነገር ከኮምፒውተርዎ አይወጣም።",
   read_in_label: "አንብብ በ:",
+  read_in_summary: "ይህንን README በ{{LANG_COUNT}} ቋንቋዎች ያንብቡ",
   badge_release_alt: "ስሪት",
   badge_build_alt: "ግንባታ",
+  badge_platforms_alt: "መድረኮች",
   badge_license_alt: "ፈቃድ",
   badge_i18n_alt: "ቋንቋዎች",
-  discord_badge_text: "የDiscord ማህበረሰብን ይቀላቀሉ",
-  discord_badge_encoded:
-    "%E1%8B%A8Discord%20%E1%88%9B%E1%88%85%E1%89%A0%E1%88%A8%E1%88%B0%E1%89%A5%E1%8A%95%20%E1%8B%AD%E1%89%80%E1%88%8B%E1%89%80%E1%88%89",
   cta_latest: "↓ Creelboxን ይጫኑ",
-  cta_website: "ድር ጣቢያ",
-  website_url: "https://creelbox.com/",
-  star_cta: "Creelbox ጊዜ ካስቆጠበዎ፣ ⭐ ሌሎች እንዲያገኙት ይረዳል።",
-  ai_notice: "",
+  cta_screens: "ማያ ገጾቹን ያስሱ",
+  cta_source: "ከምንጭ ይገንቡ",
+  cta_issue: "ችግር ሪፖርት ያድርጉ",
   last_updated: "መጨረሻ የተዘመነው፦ {{LAST_UPDATED}}።",
   toc_heading: "ዝርዝር",
-  why_h2: "ለምን Creelbox",
-  features_h2: "ባህሪያት",
-  dl_h2: "መጫን እና የመጀመሪያ ማስነሳት",
-  privacy_h2: "ግላዊነት",
-  faq_h2: "ተደጋጋሚ ጥያቄዎች",
-  roadmap_h2: "ወደፊት ዕቅድ",
-  tech_h2: "ከምን ተሠርቷል",
-  why_intro: "ከተለመዱ አማራጮች ጋር ጎን ለጎን ማወዳደሪያ:",
-  why_r1: "ነፃ፣ ምንም ፕሪሚየም ደረጃ የለም",
-  why_r2: "ምን ኮድ ያለው",
-  why_r3: "አካባቢያዊ ሂደት ብቻ",
-  why_r5: "ምንም የአጠቃቀም ወሰን",
-  why_r6: "ለሁሉም ዓይነት ሥርዓቶች የሚሠራ የዴስክቶፕ አፕ",
-  why_r7: "ንዑስ ርዕሶች + SponsorBlock",
-  why_r8: "አብሮ የተሠራ browser (ያስሱ፣ ይግቡ፣ ያውርዱ)",
-  why_r9: "ሒሳብዎ ማየት የሚችላቸው ቪዲዮዎች፣ ኩኪዎችን ወደ ውጭ ሳይልኩ",
-  why_table_note:
-    "⚠️ = በከፊል፣ ወይም በሚከፈልበት ደረጃ ብቻ። በ4K Video Downloader ውስጥ ለግል ቪዲዮዎች በአፑ ውስጥ መግባት የሚከፈልበት ባህሪ ነው፤ አብዛኞቹ ነፃ የyt-dlp GUIዎች የኩኪ ፋይል ብቻ ይቀበላሉ ወይም የድር browserዎን ኩኪዎች ያነባሉ።",
-  why_summary:
-    "Creelbox ለአንድ ነገር ብቻ ተሠርቷል: URL ቢለጥፉም ሆነ ቪዲዮውን በExplore ውስጥ ቢያገኙት፣ ንጹህ አካባቢያዊ ፋይል። ምንም ሽያጭ፣ ምንም የዳታ ስብስብ።",
-  why_explore_h3: "ቀላል የyt-dlp መጠቅለያ የማይችለው: የExplore ትር",
-  why_explore_intro:
-    "አብዛኞቹ ነፃ የYouTube አውራጆች በyt-dlp ላይ የተቀመጠ የURL ሳጥን ብቻ ናቸው። Creelbox ደግሞ yt-dlp ይጠቀማል፣ ግን **ዳሰሳ**ም አለው፣ በአፑ ውስጥ አብሮ የተሠራ፣ YouTubeን ወይም ማንኛውንም ሌላ ጣቢያ የሚከፍት browser። ዳሰሳ የURL ሳጥን የማይችለውን ይጨምራል፦",
-  why_explore_1:
-    "**ሒሳብዎ ማየት የሚችላቸው ቪዲዮዎች፣ ኩኪዎችን ወደ ውጭ ሳይልኩ** — የግል ቪዲዮዎችዎ፣ የ“በኋላ ይመልከቱ” እና የወደዷቸው ቪዲዮዎች ዝርዝሮችዎ፣ በዕድሜ በተረጋገጠ ሒሳብ ላይ ዕድሜ-የተገደቡ ቪዲዮዎች፣ እና መግቢያዎን የሚፈልጉ የሌሎች ጣቢያዎች ገጾች። ቀላል መጠቅለያ cookies.txt ወደ ውጭ መላክ ይፈልጋል ወይም የድር browserዎን ኩኪዎች ያነባል። በCreelbox ውስጥ በዳሰሳ አንድ ጊዜ ይገባሉ፣ ቀሪውን ራሱ ይሠራል",
-  why_explore_4:
-    "**ሊንክ መገልበጥ አያስፈልግም** — በExplore ውስጥ ቪዲዮ፣ playlist ወይም channel ያግኙ እና በአንድ ጠቅታ ያውርዱ፣ ወይም በገጹ ላይ ማንኛውንም ሊንክ በቀኝ ጠቅ ያድርጉ",
-  why_explore_5:
-    "**ማስታወቂያ ማገጃ ሲፈልጉ** — በጋሻው ላይ አንድ ጠቅታ በExplore ገጾች ላይ ማስታወቂያዎችን እና መከታተያዎችን ያግዳል",
-  feat_explore_h3:
-    "Explore: ድሩን በCreelbox ውስጥ ያስሱ",
-  feat_explore_1:
-    "**Explore ትር** — YouTubeን ወይም ማንኛውንም ሌላ ጣቢያ በCreelbox ውስጥ ያስሱ እና ያገኙትን ሊንክ ሳይገለብጡ ያውርዱ። **አውርድ · *መገለጫዎ*** እየተመለከቱት ያለውን ቪዲዮ፣ playlist ወይም channel በወረፋ ያስገባል፤ ከጎኑ ያለው ቀስት መገለጫዎችን ይቀይራል፣ የአስማት ዘንግ ደግሞ ቅርጸቶችን፣ ንዑስ ርዕሶችን እና ሌሎችን ለመምረጥ ደረጃ በደረጃ ማውረድን ይከፍታል",
-  feat_explore_6: "**ለማውረድ በቀኝ ጠቅ ያድርጉ** — በExplore ውስጥ ማንኛውንም የቪዲዮ፣ playlist ወይም channel ሊንክ በቀኝ ጠቅ አድርገው በመገለጫዎ ያውርዱ፣ ከ**በመገለጫ አውርድ** ሌላ መገለጫ ይምረጡ፣ ደረጃ በደረጃ ማውረድን ይክፈቱ ወይም ሊንኩን ይቅዱ። እያንዳንዱን ቪዲዮ አስቀድሞ መክፈት አያስፈልግም",
-  feat_explore_7: "**የታመቀ አቀማመጥ** — በExplore የመሳሪያ አሞሌ ውስጥ በአንድ ጠቅታ የCreelbox ትሮችን ወደዚያ ያንቀሳቅሳል እና ገጹ ተጨማሪ ቦታ ያገኛል",
-  feat_explore_2:
-    "**የአድራሻ አሞሌ** — YouTube ለመፈለግ ይተይቡ፣ ወይም ማንኛውንም የድር አድራሻ አስገብተው ያንን ጣቢያ ይክፈቱ",
-  feat_explore_3:
-    "**ሒሳብ የሚፈልጉ ማውረዶች** — በዳሰሳ ውስጥ አንድ ጊዜ ይግቡ እና Creelbox ሒሳብዎ ማየት የሚችላቸውን ቪዲዮዎች ማውረድ ይችላል፦ የግል ቪዲዮዎችዎ፣ ሒሳቡ በዕድሜ ከተረጋገጠ ዕድሜ-የተገደቡ ቪዲዮዎች፣ እንዲሁም የ“በኋላ ይመልከቱ” እና የወደዷቸው ቪዲዮዎች ዝርዝሮችዎ። ወደ ሌሎች ጣቢያዎችም እዚያ ይግቡ፣ ማውረዶቻቸውም ሲያስፈልግ ያንን መግቢያ ይጠቀማሉ። Creelbox አሁንም መጀመሪያ ሳይገባ ያወርዳል፣ እና የዳሰሳ መግቢያዎን የሚጠቀመው ማውረድ ሒሳብ ሊያስተካክለው በሚችል መንገድ ሲወድቅ ብቻ ነው",
-  feat_explore_4:
-    "**ሁለተኛ ሒሳብ ይጠቀሙ** — የExplore የመጀመሪያ ማያ ለምን እንደሆነ ያብራራል፡ በሒሳብ ማውረድ ያ ሒሳብ የመገደብ የተወሰነ አደጋ አለው። መግቢያዎችዎን ለመርሳት በፈለጉት ጊዜ ከSettings ከExplore ይውጡ",
-  feat_explore_5:
-    "**የማስታወቂያ ማገጃ** — በነባሪ ጠፍቷል። በExplore የመሳሪያ አሞሌ ላይ ባለው ጋሻ ላይ አንድ ጠቅታ በገጾቹ ላይ ማስታወቂያዎችን እና መከታተያዎችን ያግዳል፣ ማውረዶችን ሳይነካ። YouTube ለገቡ ሒሳቦች የማስታወቂያ ማገጃዎችን ሊቋቋም ይችላል",
-  feat_quality_h3: "ጥራት እና ቅርጸቶች",
-  feat_quality_1: "እስከ **8K (4320p)**፣ 4K UHD (2160p)፣ 1440p፣ 1080p፣ 720p፣ 480p፣ 360p",
-  feat_quality_2: "**ፈጣን የፍሬም ፍጥነት እና HDR** እንዳሉ ተጠብቀው — 60 fps፣ HDR10",
-  feat_quality_3:
-    "**ድምፅ** — ኦዲዮ ብቻን ወደ MP3፣ M4A/AAC፣ Opus ወይም WAV ማውጣት። በinteractive downloads ውስጥ ካሉ የምንጩን native surround/Dolby ትራኮች (AC-3፣ E-AC-3፣ 5.1፣ DRC) ይምረጡ፣ ወይም ዓለም አቀፍ **surround / Dolby ን ይመርጡ** ነባሪ ያቀናብሩ",
-  feat_quality_4: "**ግብ ያላቸው መገለጫዎች** — *ምርጥ ምስል* (AV1 · VP9) ወይም *ስማርት TV* (MP4 · H.264)፣ ዳግም ኮድ ሳይደረግ እንደ ራስ-ሰር፣ MP4፣ MKV ወይም WebM ይቀመጣሉ። HDR *ራስ-ሰር* (ማያዎ ማሳየት ሲችል ብቻ)፣ *SDR* ወይም *HDR* ነው",
-  feat_quality_5:
-    "**እያንዳንዱ ኮዴክ በእያንዳንዱ ጥራት መጠን** — ደረጃ በደረጃ ማውረድ AV1፣ VP9 እና H.264ን በእያንዳንዱ ጥራት መጠን ጎን ለጎን ይዘረዝራል፣ ስለዚህ ቲቪዎ ወይም አርታኢዎ የሚያጫውተውን መምረጥ ይችላሉ",
-  feat_quality_6:
-    "**ዥረቱ በእርግጥ ምን እንደሆነ ይወቁ** — YouTube በAI የሰፋቸው መጠኖች፣ በAI የተተረጎሙ የድምፅ ቋንቋዎች፣ የተሻሻለ ቢትሬት ያላቸው ዥረቶች፣ 360° ቪዲዮዎች እና የተበላሹ ወይም የውሃ ምልክት ያላቸው ቅጂዎች ምልክት ይደረግባቸዋል። እርስዎ ካልፈቀዱ በቀር መገለጫዎች በAI የተሰፉ ዥረቶችን ይዘላሉ",
-  feat_privacy_h3: "ግላዊነት እና ቁጥጥር",
-  feat_privacy_1: "100% አካባቢያዊ ሂደት — ማውረዶች ቀጥታ ከ YouTube ወደ ዲስክዎ ይሄዳሉ",
-  feat_privacy_2: "ምንም ግባ፣ ምንም ኩኪ፣ ምንም Google ሒሳብ አልተያያዘም",
-  feat_privacy_3: "ፋይሎች ወደ መረጡት አቃፊ ቀጥታ ተቀምጠዋል",
-  feat_workflow_h3: "የሥራ ፍሰት",
-  feat_workflow_12: "**አጠቃላይ የማውረድ አቋራጭ** — በማንኛውም መተግበሪያ ውስጥ አገናኝ ይቅዱና `Ctrl+Shift+D` (በmacOS ላይ `Cmd+Shift+D`) ይጫኑ፤ Creelbox መስኮቱን ሳይከፍት በንቁ መገለጫዎ ወደ ወረፋ ያስገባዋል፣ ማሳወቂያም ያረጋግጣል። በነባሪ የነቃ፣ እንደገና ሊመደብ የሚችል",
-  feat_workflow_1:
-    "**ተለዋዋጭ የመጀመሪያ ሁነታዎች** — የተመራ ነጠላ ማውረድ፣ የplaylist/channel መምረጫ፣ ብዙ URL መለጠፍ፣ በተቀመጡ ነባሪዎች Quick Download፣ ወይም ከExplore ማሰስና ማውረድ ይምረጡ",
-  feat_workflow_2:
-    "**ማዕከላዊ የማውረድ ወረፋ** — ነጠላ፣ playlist፣ bulk፣ ወይም quick ሥራ ሁሉ ለሂደት፣ ለማቆም፣ ለመቀጠል፣ ለመሰረዝ፣ እንደገና ለመሞከር እና ለቅድሚያ ቁጥጥር በአንድ ቦታ ይመጣል",
-  feat_workflow_3:
-    "**ክሊፕቦርድ ክትትል** — የቪዲዮ ሊንክ ይቅዱ፣ ወደ Creelbox ሲመለሱም የURL መስኩን ይሞላል፤ ሳያስቡት ከሆነ **ቀልብስ** አለ። Creelbox ሥራ ላይ ሲሆን ሊንኩ ወደ URL ትር እስኪመለሱ ይጠብቃል (በቅንብሮች ውስጥ ያጥፉት)",
-  feat_workflow_4:
-    "**URL ን ራስ ሰር ያጥሩ** — ትራኪንግ ፓራሜትሮችን (`si`፣ `pp`፣ `utm_*`፣ `fbclid`፣ `gclid`) ያስወግዳሉ እና `youtube.com/redirect` ሊንኮችን ያሰናስሉ",
-  feat_workflow_5: "**ትሬ ሁነታ** — መስኮቱን መዝጋት ማውረዶቹን በጀርባ ያስቀጥላሉ",
-  feat_workflow_6: "**{{LANG_COUNT}} ቋንቋዎች** — የስርዓት አካባቢን በራስ-ሰር ያገኛል፣ በማንኛውም ጊዜ መቀየር ይቻላል",
-  feat_workflow_7:
-    "**የአጫዋች ዝርዝር ማመሳሰል** — አስቀድሞ የወረዱ ቪዲዮዎችን ለመዝለል አጫዋች ዝርዝርን ከአካባቢያዊ ፎልደር ጋር ዳግም ይፈትሻል፤ እያንዳንዱ ቪዲዮ ሲወርድ የሚዘምን `.m3u` የአጫዋች ዝርዝር ፋይል ይፈጥራል",
-  feat_workflow_8:
-    "**የፍጥነት እና pacing መቆጣጠሪያዎች** — የማውረድ bandwidth ይገድቡ፣ የቪዲዮ ስንት ክፍሎች በአንድ ጊዜ እንደሚወርዱ ያዘጋጁ፣ እና በpresets (*ጠፍቷል · ሚዛናዊ · ጥንቁቅ · ብጁ*) በጥያቄዎች መካከል መዘግየት ያክሉ",
-  feat_workflow_9:
-    "**የፋይል ስም አብነቶች** — `{title}`፣ `{uploader}`፣ `{id}`፣ `{date}`፣ `{year}`፣ `{resolution}`፣ `{site}`፣ `{categories}`፣ `{artist}`፣ `{album}`፣ `{track}` እና `{playlist_index}` በመጠቀም ውርዶችዎን በፈለጉት መንገድ ይሰይሙ፤ በአጠቃላይ ወይም በእያንዳንዱ የማውረድ መገለጫ",
-  feat_workflow_10:
-    "**በአንድ ጊዜ ዳውንሎዶች እና ራስ-ሰር ድጋሚ ሙከራ** — በአንድ ጊዜ ስንት የተሰለፉ ዳውንሎዶች እንደሚሄዱ ይምረጡ፣ እና የኔትወርክ ወይም የሰርቨር ችግር ያጋጠመውን ዳውንሎድ Creelbox በእያንዳንዱ ሙከራ መካከል ረዘም ብሎ በመጠበቅ እንደገና ይሞክር",
-  feat_workflow_11:
-    "**በአጫዋች ዝርዝር ውስጥ ለእያንዳንዱ ንጥል መገለጫ** — ለመላው ዝርዝር አንድ ቅንብር ከመጠቀም ይልቅ በአጫዋች ዝርዝር ውስጥ ላለ እያንዳንዱ ቪዲዮ የራሱን የማውረድ መገለጫ ይመድቡ፤ በአንድ ዙር አንዳንዶቹን በሙሉ ጥራት ማከማቸት እና ቀሪዎቹን ድምፅ-ብቻ አድርጎ ማስቀመጥ ይቻላል",
-  feat_workflow_13:
-    "**Quick Download በጀርባ ይሠራል** — ሊንኩ ወዲያውኑ በዳውንሎዶች ውስጥ ይታያል እና እዚያ ይዘጋጃል፣ **View** ያለው ማስታወሻ ያረጋግጣል፣ እና የURL መስክ ለቀጣዩ ሊንክ ይጸዳል። ቀዳሚዎቹ እየተዘጋጁ ሳለ የፈለጉትን ያህል ይጀምሩ",
-  feat_workflow_14:
-    "**ዳውንሎዶች ምን እንደሚያስፈልግዎ ይነግርዎታል** — Creelbox ሊንክ ማንበብ ካልቻለ፣ ረድፉ ምክንያቱን ይናገራል እና መፍትሔውን ያቀርባል፡ እንደገና ሞክር፣ ኩኪዎችን ማብራት፣ ወይም በExplore መግባት። ኩኪዎች ሲጠፉ፣ ከገቡ በኋላ **በExplore ግባ** ለእርስዎ እንደገና ይሞክረዋል። ከጭነት ገደብዎ የሚረዝም playlist ሁሉንም፣ የመጀመሪያዎቹን ወይም ግምገማ እስኪመርጡ በረድፉ ላይ ይጠብቃል። የዳውንሎዶች ትር እርስዎን የሚጠብቁ ረድፎችን ይቆጥራል",
-  feat_workflow_15:
-    "**የቪዲዮውን አንድ ክፍል ብቻ ያውርዱ** — በቅርጸት ማያ ላይ መጀመሪያና መጨረሻ ወይም አንድ ምዕራፍ ይምረጡ፣ Creelbox ያንን ክልል ብቻ ያስቀምጣል፤ ስሙም ከቪዲዮ መታወቂያው በኋላ ክልሉን ይይዛል። ቁረጣዎች በቅርቡ ባለው ቁልፍ ፍሬም ላይ ያርፋሉ፤ በምትኩ ዳግም ኮድ ለማድረግ ትክክለኛ ቁረጣን ያብሩ",
-  feat_workflow_16:
-    "**የተጠናቀቁ ዳውንሎዶችን በራስ-ሰር አስወግድ** — አማራጭ፦ የተጠናቀቀ ዳውንሎድ ከ5 ሰከንድ በኋላ ከዝርዝሩ ይወጣል። ፋይሎቹ በዲስክ ላይ ይቀራሉ፣ የከሸፉ ዳውንሎዶች ደግሞ በዝርዝሩ ውስጥ ይቆያሉ",
-  feat_workflow_17:
-    "**በዳውንሎዶች ውስጥ መጠን እና ጠፍቷል** — ሊደረደር የሚችል **መጠን** አምድ እያንዳንዱ ዳውንሎድ ምን ያህል ቦታ እንደሚይዝ ያሳያል፣ **ጠፍቷል** ደግሞ ከCreelbox ውጭ የተንቀሳቀሱ ወይም የተሰረዙ ፋይሎችን ምልክት ያደርጋል",
-  feat_workflow_18:
-    "**Aurora ወይም ቀላል፣ ጨለማ ወይም ብርሃን** — በሚንቀሳቀስ ሰማይ ላይ የመስታወት ፓነሎች፣ ወይም ጸጥ ያሉ ጠጣር ገጾች፤ ከግርጌ ይቀያይሩ። የግራፊክስ ማፋጠን የሌላቸው ኮምፒውተሮች ቀላልን በራስ-ሰር ያገኛሉ",
-  feat_workflow_19:
-    "**የMac ሜኑ አሞሌ** — በmacOS ላይ ቅንብሮችን (`Cmd+,`) ይክፈቱ፣ የማውረድ ፍጥነት ገደብ ያዘጋጁ፣ ዘይቤና ገጽታ ይቀይሩ፣ እንዲሁም ምዝግቦችን ይክፈቱ ወይም የምርመራ ፋይል ከሜኑ አሞሌ ያስቀምጡ",
-  feat_workflow_20:
-    "**ከማንኛውም ማውረድ መገለጫ ይቀይሩ** — ማውረዱን ያስተካክሉ፣ ከዚያ የተጀመረበትን መገለጫ ያዘምኑ (ምን እንደሚለወጥ በቅድመ እይታ) ወይም ቅንብሮቹን እንደ አዲስ መገለጫ ያስቀምጡ። መገለጫ ሲቀይሩ ማስተካከያዎችዎን ማቆየት እንደሚፈልጉ ይጠየቃሉ",
-  feat_post_h3: "ንዑስ ርዕሶች እና ድህረ-ሂደት",
-  feat_post_1:
-    "**ንዑስ ርዕሶች** በ SRT፣ VTT፣ ወይም ASS — እጅ ወይም ራስ ሰር የተፈጠሩ፣ በማንኛውም ቋንቋ",
-  feat_post_2: "ከቪዲዮ ጎን ያቆዩ፣ ወደ `.mkv` ያካቱ፣ ወይም ወደ `Subtitles/` ንዑስ አቃፊ ያዘጋጁ",
-  feat_post_3:
-    "**SponsorBlock** — ስፖንሰሮችን፣ ምዕራፍ ምልክቶችን፣ ወደፊት ምዕራፎችን፣ ራስ ሰር ማስታወቂያዎችን ዝለሉ ወይም ምዕራፍ ምልክት ያድርጉ",
-  feat_post_4:
-    "**የተካተተ ሜታዳታ** — ርዕስ፣ የሰቀሉ ቀን፣ ቻናል፣ ዝርዝር፣ አናት ስእል፣ እና ምዕራፍ ምልክቶች ወደ ፋይሉ ተጽፈዋል",
-  feat_post_5:
-    "**ንዑስ ርዕስ ብቻ በጅምላ** — የዩአርኤሎች ዝርዝር ይለጥፉ ወይም ፕሌይሊስት ይክፈቱ፣ ንዑስ ርዕሶችን ይምረጡ፣ እና ለእያንዳንዱ ቪዲዮ የመግለጫ ጽሑፍ ፋይሎችን ብቻ ያግኙ",
-  feat_sites_h3: "YouTube + 2000 ጣቢያዎች",
-  feat_sites_1:
-    "**YouTube ሙሉ** — ቪዲዮዎች፣ Shorts፣ ቻናሎች፣ ፕሌይሊስቶች፣ YouTube Music እና ፖድካስቶች እንደ ቀዳሚ ምንጮች ይታሰባሉ",
-  feat_sites_2:
-    "**2000+ ሌሎች ጣቢያዎች** በyt-dlp አማካኝነት — Twitch, TikTok, Dailymotion, VK, SoundCloud, Bandcamp, archive.org, Streamable እና ሌሎች ብዙ",
-  feat_sites_3:
-    "**ኦዲዮ ብቻ እና ጽሑፍ ርዕሶች** ሁሉም ተደጋፊ ጣቢያዎች ላይ ይሠራሉ፣ YouTube ብቻ ሳይሆን",
-  feat_sites_4:
-    "ጣቢያ ሲቀይር yt-dlp በሳምንት ውስጥ ማሻሻያዎችን ይልካሉ፣ Creelbox ደግሞ ሲጀምር binary ን ራስ-ሰር ያዘምናሉ",
-  shot1_cap: "<b>የፈጣን ማውረድ መነሻ</b><br/>URL ይለጥፉ እና በነቃ መገለጫዎ ወዲያውኑ ያውርዱ",
-  shot2_cap:
-    "<b>እንደገና ጥቅም ላይ የሚውሉ የማውረድ መገለጫዎች</b><br/>ቅርጸት፣ ጥራት እና ውጤትን እንደ ቅድመ-ቅንብር ያስቀምጡ — በእያንዳንዱ ማውረድ ይጠቀሙ",
-  shot3_cap: "<b>የብዙ ቋንቋ ድምፅ ትራኮች</b><br/>ቪዲዮ የያዘውን ትክክለኛ የድምፅ ቋንቋ ይምረጡ",
-  shot4_cap: "<b>Surround / Dolby ድምፅ</b><br/>5.1 እና Dolby ትራኮች ተለይተው ይጠበቃሉ",
-  shot5_cap:
-    "<b>የጅምላ URL ሁነታ</b><br/>ዝርዝር ይለጥፉ፣ ድግግሞሾችን በራስ-ሰር ያስወግዱ፣ ሁሉንም በአንድ ጊዜ ያሰልፉ",
-  shot6_cap: "<b>ትይዩ የማውረድ ሰልፍ</b><br/>በቀጥታ እድገት ብዙ ማውረዶች በአንድ ጊዜ",
-  hotkey_fig_alt: "የCreelbox አጠቃላይ የማውረድ አቋራጭ — በWindows እና Linux ላይ Ctrl+Shift+D፣ በmacOS ላይ Cmd+Shift+D፣ የተቀዳውን አገናኝ በቀጥታ ወደ ማውረጃ ወረፋ ይልካል",
-  hotkey_fig_cap: "<b>አጠቃላይ የማውረድ አቋራጭ</b><br/>የትም ቦታ አገናኝ ይቅዱ፣ አንድ ጊዜ ይጫኑ — ወደ ወረፋ ገብቶ ማውረድ ይጀምራል",
-  shot7_cap: "<b>ለእያንዳንዱ ንጥል የአጫዋች ዝርዝር መገለጫዎች</b><br/>ለእያንዳንዱ ቪዲዮ የራሱን መገለጫ ይስጡ — አንዳንዶቹን በ4K ያከማቹ፣ ቀሪዎቹን ድምፅ-ብቻ አድርገው ያስቀምጡ",
-  shot8_cap:
-    "<b>Explore</b><br/>YouTubeን ወይም ማንኛውንም ሌላ ጣቢያ በCreelbox ውስጥ ያስሱ እና ያሉበትን ገጽ በንቁ መገለጫዎ ያውርዱ",
-  shot9_cap:
-    "<b>የExplore የመጀመሪያ ማያ</b><br/>ስለ Explore አጭር እይታ፣ እና ሁለተኛ ሒሳብ ለምን ደህንነቱ የተጠበቀ መግቢያ እንደሆነ",
-  shot10_cap:
-    "<b>ዳውንሎዶች ምን እንደሚያስፈልግዎ ይነግርዎታል</b><br/>ሊንኮች በጀርባ ይዘጋጃሉ፤ የወደቀው መፍትሔ ያቀርባል፣ ረጅም playlist ምርጫዎን ይጠብቃል",
-  shot11_cap:
-    "<b>የቪዲዮውን የተወሰነ ክፍል ብቻ ያውርዱ</b><br/>መጀመሪያና መጨረሻ ወይም ምዕራፍ ይምረጡ — Creelbox ያንን ክልል ብቻ ያስቀምጣል",
-  shot12_cap:
-    "<b>የመገለጫ አርታዒ</b><br/>መገለጫን ያስተካክሉ፦ የፋይል ዓይነት፣ ጥራት፣ ንዑስ ርዕሶች፣ መድረሻ፣ የፋይል ስም አብነት እና ሌሎችም",
-  shot13_cap:
-    "<b>ጨለማ ወይም ብርሃን፣ መስታወት ወይም ጠንካራ</b><br/>የሚመረጡ አራት ገጽታዎች፦ በሚንቀሳቀስ ሰማይ ላይ የመስታወት ፓነሎች ወይም ጸጥ ያሉ ጠንካራ ገጽታዎች፣ እያንዳንዳቸው በጨለማና በብርሃን",
-  shot14_cap:
-    "<b>8K HDR በ60 fps</b><br/>ቪዲዮው የሚያቀርበው እያንዳንዱ ጥራት፣ ኮዴክ እና HDR ዥረት፣ ጎን ለጎን",
+  nav_start: "የማውረጃ 3 መንገዶች",
+  nav_screens: "4ቱ ማያ ገጾች",
+  nav_can: "ምን ማውረድ ይችላል",
+  nav_sites: "2,000+ ጣቢያዎች",
+  nav_install: "ጫን",
+  nav_privacy: "ግላዊነት",
+  nav_faq: "ተደጋጋሚ ጥያቄዎች",
+  nav_tech: "ግንባታ",
+  start_h2: "ማውረድ ለመጀመር ሶስት መንገዶች",
+  start_paste_h3: "አገናኝ ይለጥፉ",
+  start_paste: "አድራሻ በማንኛውም ቦታ ይቅዱ እና ወደ Creelbox ሲመለሱ ዝግጁ ሆኖ ይጠብቅዎታል። በአንድ ጠቅታ ገቢር መገለጫዎ ወደ ወረፋው ይልከዋል፤ ሌላ ጠቅታ ደግሞ የቅርጸት መምረጫውን ደረጃ በደረጃ ይከፍታል።",
+  start_browse_h3: "ወደ እሱ ያስሱ",
+  start_browse: "**ዳሰሳ** በመተግበሪያው ውስጥ የተሰራ እውነተኛ ባለብዙ-ትር አሳሽ ነው። ቪዲዮን በተለመደው መንገድ ያግኙ፣ **አውርድ** የሚለውን ይጫኑ፣ በማንኛውም አገናኝ ላይ በቀኝ ጠቅ ያድርጉ፣ ወይም በገጽ መፈለጊያ በኩል ብዙ ዥረቶችን ይያዙ።",
+  start_hotkey_h3: "የቁልፍ ሰሌዳ አቋራጭ ይጠቀሙ",
+  start_hotkey: "ማንኛውንም አገናኝ ወደ ወረፋ ለመጨመር ከማንኛውም መተግበሪያ የቁልፍ ሰሌዳ አቋራጩን (`Ctrl+Shift+D` / `Cmd+Shift+D`) ይጫኑ። መስኮቶችን መቀያየር አያስፈልግም፣ ስለዚህ እርስዎ ማንበብዎን ሲቀጥሉ ማውረዱ ይጀምራል።",
+  screens_h2: "አራቱ ማያ ገጾች",
+  screen_url_h3: "ዩአርኤል",
+  screen_url_subtitle: "ነጠላ አገናኞች እና ባች",
+  screen_url: "አንድ አገናኝ ይለጥፉ እና Creelbox እዚያ ያለውን ነገር ያነባል — ነጠላ ቪዲዮ፣ አጫዋች ዝርዝር፣ ቻናል ወይም የቀጥታ ስርጭት — እና የሚስማሙ ምርጫዎችን ያቀርባል። ብዙ አገናኞችን በአንድ ጊዜ ይለጥፉ እና ብዜቶች በራስ-ሰር ይጸዳሉ።",
+  screen_explore_h3: "ዳሰሳ",
+  screen_explore_subtitle: "አብሮ የተሰራ የቀጥታ አሳሽ",
+  screen_explore: "የቀጥታ ትሮች ያለው እውነተኛ አሳሽ፡ ትርን ትተው ሲመለሱ አሁንም እንደተሸበለለ እና እየተጫወተ ያገኙታል። የግል ወይም የአባል ቪዲዮዎችን ለማምጣት እዚህ አንድ ጊዜ ይግቡ፣ ኩኪ ፋይል መላክ አያስፈልግም፣ በተጨማሪም ለአሁኑ ገጽ የዥረት መፈለጊያ አለው።",
+  screen_downloads_h3: "ማውረዶች",
+  screen_downloads_subtitle: "ወረፋ እና መርማሪ",
+  screen_downloads: "በሂደት ላይ ያሉ እና የተጠናቀቁ ነገሮች ሁሉ፣ እንደ ሊደረደር/ሊፈለግ የሚችል ሰንጠረዥ ወይም ሰፊ ካርዶች። በሁኔታ፣ በአይነት ወይም በጣቢያ ያጣሩ፤ በተመረጡ ረድፎች ላይ በቡድን እርምጃ ይውሰዱ፤ የተጻፉ ፋይሎችን፣ መንገዶችን እና ጥሬ ምዝግብ ማስታወሻዎችን በጎን ፓነል ውስጥ ይመርምሩ።",
+  screen_profiles_h3: "መገለጫዎች",
+  screen_profiles_subtitle: "የተቀመጡ የማውረጃ የምግብ አዘገጃጀቶች",
+  screen_profiles: "መገለጫ ማለት <em>\"ይህ እንዴት መውረድ አለበት?\"</em> ለሚለው ጥያቄ የተቀመጠ መልስ ነው — ጥራት፣ ኮዴክ፣ ንዑስ ርዕሶች፣ SponsorBlock፣ አቃፊ እና የፋይል ስም ይካተታሉ። እስከ 5 የሚደርሱትን ወደ ዩአርኤል ፈጣን አሞሌ ይሰኩ ወይም ለእያንዳንዱ አጫዋች ዝርዝር ንጥል ይመድቡ።",
+  more_screenshots_summary: "ተጨማሪ ቅጽበታዊ ገጽ እይታዎች — የጅምላ ዩአርኤሎች፣ የመገለጫ አርታኢ፣ የዳሰሳ መግቢያ፣ 8K HDR፣ መቁረጥ እና ገጽታዎች",
+  shot_bulk_cap: "የጅምላ ዩአርኤሎች ባች ረድፎች",
+  shot_editor_cap: "የመገለጫ አርታኢ እና የፋይል ስም ምልክቶች",
+  shot_explore_cap: "የዳሰሳ መግቢያ ደህንነት መመሪያ",
+  shot_8k_cap: "8K HDR እና ኮዴክ ምርጫ",
+  shot_audio_cap: "ባለብዙ ቋንቋ የድምጽ ትራኮች",
+  shot_part_cap: "የክልል ተንሸራታች እና የምዕራፍ ክሊፖች",
+  shot_per_item_cap: "ለእያንዳንዱ ንጥል የአጫዋች ዝርዝር መገለጫ መሻሪያዎች",
+  shot_themes_cap: "የጨለማ እና የብርሃን ገጽታዎች",
+  can_h2: "ምን ማውረድ ይችላል",
+  can_quality_h3: "ምስል እና ድምጽ",
+  can_quality_summary: "• እስከ **8K (4320p) / 4K HDR10** በ 60 fps ወይም የታመቀ 480p–720p<br/>• **ምርጥ ምስል (AV1 · VP9)** ወይም **Smart TV (MP4 · H.264)**<br/>• የYouTube **AI-የተሻሻሉ** ዥረቶችን በነባሪ ይዘላል<br/>• ተኳሃኝ ስቴሪዮ፣ **Surround / Dolby** ድምጽ እና ባለብዙ ቋንቋ ትራኮች<br/>• **ድምጽ ብቻ** (እንደነበረው ወይም MP3፣ M4A፣ Opus፣ WAV፣ FLAC) እና ንዑስ ርዕሶች ብቻ",
+  can_quality_1: "እስከ **8K (4320p)**፣ በ 4K UHD፣ 1440p፣ 1080p፣ 720p እና ከዚያ በታች",
+  can_quality_2: "**60 fps እና HDR10** እንደነበሩ ይጠበቃሉ፣ ፈጽሞ አይቀነሱም",
+  can_quality_3: "**AV1፣ VP9 እና H.264** — ኮዴኩን ይምረጡ፣ ወይም መገለጫ አንዱን እንዲመርጥ ይፍቀዱ",
+  can_quality_4: "**Surround እና Dolby** የድምጽ ትራኮች ጣቢያው ሲያቀርባቸው",
+  can_quality_5: "**በርካታ የድምጽ ቋንቋዎች** በአንድ ቪዲዮ ላይ፣ በእያንዳንዱ ማውረድ የተመረጡ",
+  can_quality_6: "**ድምጽ ብቻ**፣ እንደነበረው ወይም ወደ MP3፣ M4A፣ Opus፣ WAV ወይም FLAC የተቀየረ",
+  can_pick_h3: "ምን እንደሚወሰድ መምረጥ",
+  can_pick_summary: "• ነጠላ ቪዲዮዎች፣ Mixes፣ አጫዋች ዝርዝሮች፣ ቻናሎች እና የቀጥታ ስርጭቶች<br/>• ክልሎችን ይምረጡ (ለምሳሌ `1–10`)፣ ምዕራፎች፣ ፍሬም-ትክክለኛ መቁረጫዎች ወይም የተወሰኑ ትራኮች<br/>• **ለእያንዳንዱ አጫዋች ዝርዝር ንጥል የተለያዩ መገለጫዎችን ይመድቡ**<br/>• **SponsorBlock** — እንደ ምዕራፎች ምልክት ያድርጉ ወይም 7 የክፍል ምድቦችን ይቁረጡ<br/>• ምዕራፎችን፣ ሜታዳታን፣ የሽፋን ምስልን እና `.m3u` አጫዋች ዝርዝሮችን ይክተቱ",
+  can_pick_1: "**የቪዲዮ ክፍል** — ክልል ይጎትቱ፣ ወይም ምዕራፎችን ይምረጡ፣ ፍሬሙን በትክክል መቁረጥ ሲፈልጉ",
+  can_pick_2: "**አጫዋች ዝርዝሮች እና ቻናሎች** — ሁሉም፣ የመጀመሪያዎቹ N፣ ወይም ምልክት ያደረጉባቸው",
+  can_pick_3: "**ንዑስ ርዕሶች** ጣቢያው ባለው በማንኛውም ቋንቋ፣ የተከተቱ ወይም ከፋይሉ ጎን፣ ሌላ ምንም በማይኖርበት ጊዜ አውቶማቲክ መግለጫ ጽሑፎች",
+  can_pick_4: "**SponsorBlock** ክፍሎች እንደ ምዕራፎች ምልክት የተደረገባቸው ወይም የተቆረጡ",
+  can_pick_5: "**ጥፍር አከሎች፣ ምዕራፎች እና ሜታዳታ** በፋይሉ ውስጥ የተጻፉ",
+  can_where_h3: "ወዴት እንደሚሄድ",
+  can_where_summary: "• ዓለም አቀፍ መድረሻ ወይም ለእያንዳንዱ መገለጫ የአቃፊ መሻሪያዎች<br/>• አውቶማቲክ መገለጫ እና አጫዋች ዝርዝር ንዑስ አቃፊዎች ከ `.m3u` ዝርዝሮች ጋር<br/>• **14 የፋይል ስም ምልክቶች** (`{title}`, `{uploader}`, `{id}`, `{date}`, `{resolution}`, `{playlist_index}`…)<br/>• ወደ ተደራራቢ አቃፊዎች በራስ-ሰር ለመደርደር በ አብነቶች ውስጥ `/` ይጠቀሙ<br/>• የፍጥነት ገደቦችን ለመከላከል የዋህ ጥያቄ ፍጥነት እና የፍጥነት ጣሪያዎች",
+  can_where_1: "ለእያንዳንዱ መገለጫ አንድ አቃፊ፣ ወይም ለሁሉም ነገር አንድ",
+  can_where_2: "ከአብነት የፋይል ስሞች — ርዕስ፣ ሰቃይ፣ ቀን፣ ጥራት፣ መረጃ ጠቋሚ",
+  can_where_3: "አጫዋች ዝርዝሮች እንደ አቃፊዎች ይጠበቃሉ፣ ከጎናቸው `.m3u` ፋይል ጋር",
+  can_where_4: "በርካታ ማውረዶች በአንድ ጊዜ፣ ከፈለጉ የፍጥነት ጣሪያ ያለው",
+  sites_h2: "ጣቢያዎች",
+  sites_line: "Creelbox ከ**YouTube** እና **2,000+ ሌሎች የቪዲዮ፣ የድምጽ እና የስርጭት ጣቢያዎች** ያወርዳል — Vimeo፣ Twitch፣ SoundCloud፣ Bandcamp፣ Reddit፣ Dailymotion እና PeerTubeን ጨምሮ። በ runtime የሚተዳደሩ `yt-dlp` እና `FFmpeg` የማውረጃ ሞተሮች የተጎለበተ ሲሆን እነዚህም በመተግበሪያው ውስጥ በራስ-ሰር ይዘመናሉ፣ ምንም የትእዛዝ መስመር ማዋቀር አያስፈልግም።",
+  dl_h2: "ጫን",
+  dl_requirements: "**መስፈርቶች:** Windows 10/11 (x64) · macOS 13+ (Apple Silicon & Intel) · Linux (AppImage፣ Flatpak ወይም tar.gz) — ምንም Python፣ FFmpeg ወይም CLI መሳሪያዎች አያስፈልጉም።",
+  dl_oneline_note: "የጫኝ ስክሪፕቱ ለማሽንዎ ትክክለኛውን ግንባታ ይመርጣል እና በ PATHዎ ላይ ያስቀምጠዋል።",
   dl_platform_col: "ሥርዓተ ክወና",
-  dl_format_col: "ቅርጸት",
-  dl_oneline_note:
-    "ግንባታዎቹ ለx86_64 ብቻ ናቸው። `curl` የለም? `curl -fsSL` በ`wget -qO-` ይተኩ።",
-  dl_win_scoop:
-    "Scoop ይመርጣሉ? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`",
-  dl_win_format: "ጫኝ (NSIS) ወይም ተጓዥ `.exe`",
-  dl_mac_format: "`.dmg` (Intel + Apple Silicon)",
-  dl_linux_format: "`.AppImage` ወይም `.flatpak` (ለቅርቅብ)",
-  dl_grab: "የቅርብ ጊዜ ስሪት ይያዙ →",
-  dl_pkg_h3: "በፓኬጅ አስተዳዳሪ ጫን",
-  dl_channel_col: "ቻናል",
-  dl_command_col: "ትዕዛዝ",
-  dl_win_h3: "Windows: ጫኝ vs ተጓዥ",
-  dl_win_col_installer: "NSIS ጫኝ",
-  dl_win_col_portable: "ተጓዥ `.exe`",
-  dl_win_r1: "ጫሌ ያስፈልጋል",
-  dl_win_r1_installer: "አዎ",
-  dl_win_r1_portable: "አይ — ከየትኛውም ቦታ አሂዱ",
-  dl_win_r2: "ራስ ሰር ዝማኔዎች",
-  dl_win_r2_installer: "✅ በአፕ ውስጥ",
-  dl_win_r2_portable: "❌ እጅ ማውረድ",
-  dl_win_r3: "የጅምር ፍጥነት",
-  dl_win_r3_installer: "✅ ፈጣን",
-  dl_win_r3_portable: "⚠️ ዘገምተኛ ቀዝቃዛ ጅምር",
-  dl_win_r4: "ወደ ጅምር ምናሌ ይጨምራሉ",
-  dl_win_r5: "ቀላል ማስወገጃ",
-  dl_win_r5_portable: "❌ ፋይሉን ሰርዙ",
-  dl_win_rec:
-    "**ምክር:** ለራስ ሰር ዝማኔዎች እና ፈጣን ጅምር NSIS ጫኝ ይጠቀሙ። ምንም ጫሌ፣ ምንም ሬጂስትሪ ለሌለው አማራጭ ተጓዥ `.exe` ይጠቀሙ።",
-  dl_win_smartscreen_h4: "Windows SmartScreen ማስጠንቀቂያ",
-  dl_win_smartscreen_intro:
-    'በመጀመሪያ ጊዜ ሲጀምሩ **"Windows protected your PC"** ወይም **"Unknown publisher"** ሊያዩ ይችላሉ። ይህ ለ `Creelbox-win-x64-Setup.exe` እና `Creelbox-win-x64-Portable.exe` ሁለቱም ይሠራሉ። Creelbox ነፃ እና ምን ኮድ ያለው ሲሆን የ Windows ቅጅዎቹ ባለ ክፍያ የምስክር ወረቀት ተፈርመዋ አይደሉም፣ ስለዚህ SmartScreen ያሳዩዋቸዋል። ይህ Creelbox ደህና ያልሆነ ማለት **አልሆነም**። ለቀጠሉ:',
-  dl_win_smartscreen_step1: "**More info** ጠቅ ያድርጉ።",
-  dl_win_smartscreen_step2: "**Run anyway** ጠቅ ያድርጉ።",
-  dl_win_smartscreen_official:
-    "Creelbox'ን ከይፋዊው GitHub Releases ገጽ ብቻ ያውርዱ። ፋይሉን ሌላ ድር ጣቢያ ካወረዱ ወይም ሌሎች ከላኩልዎ፣ ሰርዘው ከይፋዊ ምንጩ አዲስ ቅጅ ያውርዱ። ምንጩ ህዝባዊ ስለሆነ ራስዎ ሊፈትሹ ወይም Creelbox'ን ሊሠሩ ይችላሉ።",
-  dl_macos_h3: "በ macOS ላይ ለመጀመሪያ ጊዜ አስጀምር",
-  dl_macos_warning:
-    "Creelbox እስካሁን ኮድ አልተፈረመም፣ ስለዚህ macOS Gatekeeper በመጀመሪያ ማስነሳት የተጎዳ መተግበሪያ ማስጠንቀቂያ ሊያሳይ ይችላል። ይህ የሚጠበቅ ነው — ፋይሎቹ በእውነት ተጎድተዋል ማለት አይደለም።",
-  dl_macos_m1_h4: "የTerminal ዘዴ:",
-  dl_macos_step1: "ከተከፈተው DMG `Creelbox.app`ን ወደ `/Applications` ይጎትቱ።",
-  dl_macos_step2:
-    "Terminal ይክፈቱና `sudo xattr -dr com.apple.quarantine /Applications/Creelbox.app` ያስኪዱ።",
-  dl_macos_step3: "`open /Applications/Creelbox.app` ያስኪዱ።",
-  dl_macos_step4:
-    "የapp መንገድ ከተለየ፣ `/Applications/Creelbox.app`ን በጫኑበት መንገድ ይተኩ።",
-  dl_macos_step5: "`sudo` ከጠየቀ የMac የይለፍ ቃልዎን ያስገቡ።",
-  dl_macos_after: "quarantine ከተወገደ በኋላ Creelbox በመደበኛ ሁኔታ ይከፈታል።",
-  dl_macos_m2_h4: "የTerminal ዘዴ:",
-  dl_macos_note:
-    "macOS ሕንጻዎች ከ Apple Silicon እና Intel ሩጫዎች በ CI ላይ ይሠራሉ። ችግር ካጋጠምዎ፣ [ጉዳይ ይክፈቱ](../../issues) — ከ macOS ተጠቃሚዎች ያለው ምላሽ የ macOS ፈተና ዑደቱን ቀጥታ ይቀርፃሉ።",
-  dl_linux_h3: "በ Linux ላይ ለመጀመሪያ ጊዜ አስጀምር",
-  dl_linux_intro:
-    "AppImages ቀጥታ ይሠራሉ — ምንም ጫሌ አያስፈልጋቸውም። ፋይሉን ሊፈጸም እንደሚችል ብቻ ምልክት ማድረግ ያስፈልጋሉ።",
-  dl_linux_m1_text:
-    "**ፋይል አስተዳዳሪ:** `.AppImage` ላይ ቀኝ ጠቅ ያድርጉ → **Properties** → **Permissions** → **Allow executing file as program** ያብሩ፣ ከዛ ሁለቴ ጠቅ ያድርጉ።",
-  dl_linux_m2_h4: "ቴርሚናል:",
-  dl_linux_fuse_text: "አስጀምሩ አሁንም ካልሆነ ሳይጫን አስሂዱት — የFUSE ጥቅል አያስፈልግም፦",
-  dl_linux_targz_h4: "ተራ ታርቦል (FUSE የለም፣ ጫና የለም)፦",
-  dl_linux_targz_text: "የ`.tar.gz` ግንባታ ያው መተግበሪያ ነው ያለ AppImage መጠቅለያ — የትም ፈትታችሁ አስሂዱት። ጫኚም የFUSE ጥቅልም አያስፈልግም።",
-  dl_linux_arch_note: "**በተለቀቀው ገጽ ላይ ያሉት የሊኑክስ ማውረጃዎች x86_64 ብቻ ናቸው።** በARM64 ማሽኖች (Raspberry Pi፣ Asahi Linux) ላይ Flatpak ይጫናል ግን ሲጀመር በ`bwrap: execvp ldconfig: Exec format error` ይወድቃል።",
-  dl_warning_h3: "ለምን ማስጠንቀቂያ ሊታዩዎ ይችላሉ",
-  dl_warning_p1:
-    "Creelbox ምን ኮድ ያለው (open-source) እና GPLv3 ፈቃድ ያለው ነው። የ Windows እና macOS ቅጅዎቹ **ኮድ አልተፈረመባቸውም** — Apple Developer ID እና Windows EV ኮድ-ፊርማ ሰርቲፊኬቶቹ እያንዳንዳቸው በዓመት በመቶዎች ዶላር ያስወጣሉ፣ ይህ ነጻ ፕሮጀክት ከኪሳቸው ይከፍላሉ። ያነዚህ ፊርሞች ሳይኖሩ፣ Windows SmartScreen እና macOS Gatekeeper በመጀመሪያ አስጀማሪ ያስጠነቅቋቸዋል። ማስጠንቀቂያዎቹ *ሥርዓተ ክወናዎ ናሸርን አይለይም* ማለት ናቸው — Creelbox ተንኮል-አዘል ሶፍትዌር ነው ማለት አይደሉም።",
-  dl_warning_p2:
-    "Creelbox ን ራስዎ ለማረጋገጥ ሦስት መንገዶች፣ ከፍ እያለ በሚሄድ ጥብቅነት:\n\n- **ምንጩን ያንብቡ።** ሁሉም መስመሮች [GitHub](https://github.com/MFayizE/Creelbox) ላይ ናቸው፣ እናም [ከምንጩ ሊሠሩ](#tech) ይችላሉ።\n- **SHA256ን ያረጋግጡ።** ፋይልዎን ከታተሙት [`SHA256SUMS`](../../releases/latest) ጋር ያዛምዱ — ከዚህ በታች [ማውረዱን ያረጋግጡ](#verify) ይመልከቱ።\n- **የሦስተኛ ወገን ቅኝት ያካሂዱ።** ፋይሉን ወደ [VirusTotal](https://www.virustotal.com) ይጫኑ።",
-
-  dl_win_first_h3: "Windows ላይ ለመጀመሪያ ጊዜ አስጀምር",
-  shot_smartscreen_more_alt:
-    'SmartScreen "Windows protected your PC" መልዕክት ሳጥን፣ "More info" ሊንክ ተጎልቶ ከሚታይ ጋር',
-  shot_smartscreen_run_alt:
-    'More info ከተከፈተ በኋላ SmartScreen መልዕክት ሳጥን፣ "Run anyway" ቁልፍ ከሚታይ ጋር',
-  dl_win_defender_h4: "Windows Defender ፋይሉን ቢሰምናቸው ወይም ቢያስወግዳቸው",
-  dl_win_defender_p:
-    "Defender ሂዩሪስቲክስ አንዳንድ ጊዜ ያልተፈረሙ NSIS ጫኞችን እና Electron ተጓዥዎችን ጥርጣሬ አዘል ብሎ ሊሰምናቸው ይችላሉ። Defender `Creelbox-win-x64-Setup.exe` ወይም `Creelbox-win-x64-Portable.exe` ን ካቆጠቆጠ፣ ከ **Windows Security → Virus & threat protection → Protection history** ይመልሱ፣ ከዛ Creelbox ን ሊፈጸም የሚችልን ፋይል **Manage settings → Add or remove exclusions** ስር ፈቀደ ሆኖ ያክሉ። እንደ SmartScreen ሁሉ፣ ምክንያቱ አልተገኘ ተንኮል-አዘል ሶፍትዌር ሳይሆን የጎደለ ናሸር ፊርማ ነው።",
-
-  dl_macos_first_h3: "macOS ላይ ለመጀመሪያ ጊዜ አስጀምር",
-  dl_macos_intro:
-    "Creelbox ለ macOS እስካሁን ኮድ አልተፈረመም፣ ስለዚህ Gatekeeper ከ DMG ከጫኑት በኋላ አስፈሪውን *\"Creelbox.app is damaged and can't be opened\"* መልዕክት ሊያሳይ ይችላል። ይህ መልዕክት macOS ያልተፈረመ app በquarantine ውስጥ አስገብቶታል ማለት ነው፤ የapp ፋይሎች በእውነት ተጎድተዋል ማለት አይደለም። በአሁኑ macOS ላይ አስተማማኙ መፍትሔ Terminal ነው:",
-  dl_macos_sequoia_h4: "ለአሁኑ macOS የTerminal መፍትሔ",
-  dl_macos_sequoia_intro:
-    "Creelboxን ወደ Applications ከገለበጡ በኋላ Terminal ይጠቀሙ:",
-  dl_macos_sequoia_step1:
-    "ከተቀጠለው DMG ውስጥ `Creelbox.app` ን ወደ `/Applications` ጎትቱ።",
-  dl_macos_sequoia_step2:
-    "Terminal ይክፈቱና እነዚህን ሁለት ትዕዛዞች ያስኪዱ:",
-  dl_macos_sequoia_step3:
-    "Creelboxን ለማስነሳት `open /Applications/Creelbox.app` ያስኪዱ።",
-  dl_macos_sequoia_step4:
-    "የapp መንገድ ከተለየ፣ `/Applications/Creelbox.app`ን በጫኑበት መንገድ ይተኩ።",
-  dl_macos_sonoma_h4: "ለአሮጌ macOS የTerminal መፍትሔ",
-  dl_macos_sonoma_step1:
-    "ከተቀጠለው DMG ውስጥ `Creelbox.app` ን ወደ `/Applications` ጎትቱ።",
-  dl_macos_sonoma_step2:
-    "Terminal ይክፈቱና quarantine ከ `/Applications/Creelbox.app` ያስወግዱ።",
-  dl_macos_sonoma_step3:
-    "quarantine ከተወገደ በኋላ Creelboxን ከTerminal ወይም Finder ያስነሱ።",
-  dl_macos_damaged_h4: "የGatekeeper quarantine መፍትሔ",
-  dl_macos_damaged_p:
-    "የመጀመሪያው ትዕዛዝ ከተጫነው የCreelbox ቅጂዎ quarantine attribute ያስወግዳል። ሁለተኛው appን ያስነሳል። `sudo` የMac የይለፍ ቃልዎን ሊጠይቅ ይችላል፤ Terminal ሲጻፍ ምልክቶችን አያሳይም።",
-  dl_macos_arch_note:
-    "**Apple Silicon vs Intel:** M-ሰሪ Mac ላይ (M1 / M2 / M3 / M4)፣ `arm64` DMG ያውርዱ። Intel Mac ላይ፣ `x64` DMG ያውርዱ። የተሳሳተ ቅጅ ማሂደት Rosetta በኩል ይሠራሉ ነገር ግን በግልጽ ዘገምተኛ ነው።",
-
-  dl_linux_first_h3: "Linux ላይ ለመጀመሪያ ጊዜ አስጀምር",
-  dl_linux_appimagelauncher:
-    "**አማራጭ የዴስክቶፕ ውህደት:** [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher) ን አንድ ጊዜ ጫኑ፣ ሁለቴ ጠቅ ያደርጉበት ማንኛውም AppImage በጀምር ምናሌዎ ውስጥ ራስ-ሰር ይመዘገባሉ — ምንም እጅ `.desktop` ፋይል አያስፈልጋቸውም።",
-
-  dl_verify_h3: "ማውረዱን ያረጋግጡ (SHA256)",
-  dl_verify_intro:
-    "ሁሉም ስሪቶቹ ከሁለትዮሽ ፋይሎቹ ጎን `SHA256SUMS` ፋይልን ያሳትማሉ። ማውረዱ ሳይበላሽ ወይም ሳይሻሻል እንደደረሰ ለማረጋገጥ፣ ፋይልዎን ሃሽ ያድርጉ እና `SHA256SUMS` ውስጥ ካለው መስመር ጋር ያዛምዱ። ቅርቡን ስሪት ገጽ ይክፈቱ → **Assets** → `SHA256SUMS` ያውርዱ።",
-  dl_verify_win_label: "Windows (PowerShell ወይም Command Prompt):",
-  dl_verify_mac_label: "macOS (Terminal):",
-  dl_verify_linux_label: "Linux (Terminal):",
-  dl_verify_vt_text:
-    "የሦስተኛ ወገን ተንኮል-አዘል ሶፍትዌር ቅኝት ይፈልጋሉ? ፋይሉን [VirusTotal](https://www.virustotal.com) ላይ ይጫኑ። ከቀዳሚ ሞተሮቹ ጥቂት ሂዩሪስቲክ ምልክቶቹ ፊርማ ላልተደረገባቸው Electron አፖ ዘወትር ናቸው; ከዋና ሞተሮቹ ሰፊ ምልክቶቹ ሐቀኛ ጉዳይ ሊሆኑ ይችላሉ።",
-
-  dl_pm_intro: "አስቀድሞ የፓኬጅ አስተዳዳሪ ይጠቀማሉ? ሰነዳዊ ማውረዱን መዝለፍ ይቻሉ።",
-
-  privacy_p1:
-    "ማውረዶቹ ቀጥታ በ [yt-dlp](https://github.com/yt-dlp/yt-dlp) ከ YouTube ወደ መረጡት አቃፊ ይወርዳሉ — ምንም ሦስተኛ ወገን ሰርቨር አይሆንም። የእይታ ታሪክ፣ የማውረድ ታሪክ፣ URLs፣ እና የፋይሎቹ ይዘቶች በመሳሪያዎ ላይ ይቆያሉ።",
-  faq_q1: "በርግጥ ነፃ ነው?",
-  faq_a1: "አዎ — GPLv3 ፈቃድ አለው፣ ምንም ፕሪሚየም ደረጃ፣ ምንም ባህሪ ቁጥጥር የለም።",
-  faq_q11: "Creelbox ከሌሎች የyt-dlp GUIዎች በምን ይለያል?",
-  faq_a11:
-    "አብዛኞቹ ነፃ የyt-dlp GUIዎች ሊንክ ብቻ የሚቀበሉ መጠቅለያዎች ናቸው። Creelbox **ዳሰሳ**ን ይጨምራል፣ በአፑ ውስጥ አብሮ የተሠራ፣ YouTubeን ወይም ማንኛውንም ሌላ ጣቢያ የሚከፍት browser: ሊንክ ሳይገለብጡ ያስሳሉ እና ያወርዳሉ፣ እንዲሁም ሒሳብዎ ማየት የሚችላቸውን ቪዲዮዎች፣ ለምሳሌ የግል ቪዲዮዎችዎን እና የ“በኋላ ይመልከቱ” እና የወደዷቸው ቪዲዮዎች ዝርዝሮችዎን ለማውረድ እዚያ አንድ ጊዜ ይገባሉ፣ ኩኪዎችን ወደ ውጭ መላክ ሳያስፈልግ። [ለምን Creelbox](#why) ይመልከቱ።",
-  faq_q2: "ምን ዓይነት ቪዲዮ ጥራቶች ማውረድ እችላሉ?",
-  faq_a2:
-    "YouTube የሚሰጣቸው ሁሉ: 8K (4320p)፣ 4K UHD (2160p)፣ 1440p፣ 1080p፣ 720p፣ 480p፣ 360p፣ እና ድምፅ ብቻ። 60 fps እና HDR ዥረቶች እንዳሉ ይጠበቃሉ፤ ደረጃ በደረጃ ማውረዱም በእያንዳንዱ ጥራት መጠን AV1፣ VP9 ወይም H.264 እንዲመርጡ ያስችልዎታል።",
-  faq_q3: "ድምፁን ብቻ MP3 አድርጎ ማቅረብ ይቻላሉ?",
-  faq_a3: "አዎ። በፎርማት ሜኑ ውስጥ *ኦዲዮ ብቻ* ምረጥ እና MP3፣ M4A/AAC፣ Opus ወይም WAV ምረጥ።",
-  faq_q4: "YouTube ሒሳብ የሚፈልጉ ቪዲዮዎችን እንዴት አወርዳለሁ?",
-  faq_a4:
-    "በዳሰሳ ትር ውስጥ አንድ ጊዜ ይግቡ። ከዚያ Creelbox ሒሳብዎ ማየት የሚችላቸውን ቪዲዮዎች ማውረድ ይችላል፦ የግል ቪዲዮዎችዎ፣ ሒሳቡ በዕድሜ ከተረጋገጠ ዕድሜ-የተገደቡ ቪዲዮዎች፣ እንዲሁም የ“በኋላ ይመልከቱ” እና የወደዷቸው ቪዲዮዎች ዝርዝሮችዎ። መግቢያውን የሚጠቀመው ማውረድ ሒሳብ ሊያስተካክለው በሚችል መንገድ ሲወድቅ ብቻ ነው፤ የቀረው ሁሉ እንደ ቀድሞው ይወርዳል። ይህ **የዳሰሳ መግቢያ** ምርጫ ነው፣ በኩኪ ቅንብሮች ውስጥ መጀመሪያ የተዘረዘረ እና “የሚመከር” ተብሎ የተመለከተ፣ እና ዳሰሳን ለመጀመሪያ ጊዜ ሲከፍቱ Creelbox ራሱ ይመርጣል። የ yt-dlp ዊኪ [በመግቢያ የሚደረግ አውቶሜሽን የ Google ሒሳብን ሊያመለክት እንደሚችል](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies) ያስታውቃል፣ ስለዚህ ሁለተኛ ሒሳብ ጥንቃቄ ያለው ምርጫ ነው።",
-  faq_q5: "YouTube ሲቀያየር አሁንም ይሠራሉ?",
-  faq_a5:
-    "yt-dlp በማስነሻ ላይ በራሱ ይዘምናል፣ YouTube አንድ ነገር ሲቀይር ደግሞ Creelbox ማስተካከያዎችን በፍጥነት ያደርሳል። ማውረድ መግቢያ ሲፈልግ፣ እዚያ ከገቡ Creelbox የዳሰሳ መግቢያዎን ይጠቀማል፣ እና ከፋይል ወይም ከbrowser የሚመጡ ኩኪዎች በኩኪ ቅንብሮች ውስጥ ይገኛሉ።",
-  faq_q6: "Creelbox በምን ቋንቋዎች ይገኛሉ?",
-  faq_a6:
-    "{{LANG_COUNT}} ቋንቋዎች ወዲያውኑ ይገኛሉ፦ {{LANG_NAME_LIST}}። Creelbox በመጀመሪያ ሲጀመር የእርስዎን የስርዓተ ክወና ቋንቋ በራስ-ሰር ያውቃል፣ እና በመሳሪያ አሞሌው ውስጥ ካለው ቋንቋ መራጭ በማንኛውም ጊዜ መቀየር ይችላሉ። Runtime locale JSON በ src/shared/i18n/locales/ ውስጥ ይኖራል፣ የተርጓሚዎች PO ካታሎጎች ደግሞ በ i18n/locales/ ውስጥ ይኖራሉ — ለመሳተፍ GitHub ላይ PR ይክፈቱ።",
-  faq_q7: "ሌላ ነገር ጫን ያስፈልጋሉ?",
-  faq_a7:
-    "አይ። yt-dlp፣ ffmpeg እና ffprobe በመጀመሪያ አስጀማሪ ራስ-ሰር ይወርዳሉ እና በማሽንዎ ላይ ይቀመጣሉ። ከዚያ ተጨማሪ setup አያስፈልግም።",
-  faq_q8: "ፕሌይሊስቶች ወይም ሙሉ ቻናሎች ማውረድ ይቻላሉ?",
-  faq_a8:
-    "አዎ — ሁለቱም። የplaylist ወይም channel URL ይለጥፉ (ለምሳሌ `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); ስንት ግቤቶች እንዲቃኙ ይምረጡ፣ ከዚያም ሙሉውን ዝርዝር ወደ ወረፋ ያክሉ ወይም ቪዲዮዎችን በተናጠል ይምረጡ። የቀን ክልል ማጣሪያዎች በቅርቡ ይመጣሉ።",
-  faq_q9: 'macOS "አፕ ተጎድቷል" ይላሉ — ምን ማድረግ አለብኝ?',
-  faq_a9:
-    "ያ macOS Gatekeeper ያልተፈረመ app እየከለከለ ነው፣ እውነተኛ ጉዳት አይደለም። quarantine ለማስወገድ እና Creelboxን ለማስነሳት የTerminal ትዕዛዞችን በ[macOS first launch](#macos-first-launch) ይመልከቱ።",
-  faq_q10: "YouTube ቪዲዮዎች ማውረድ ሕጋዊ ነው?",
-  faq_a10:
-    "እንደ ሀገርዎና እንደሚያወርዱት ይዘት ይወሰናል። የራስዎ የሆነ ይዘት፣ ለማውረድ ፈቃድ ያለው ይዘት፣ ወይም የሀገርዎ ሕግ እንዲገለብጡ የሚፈቅድልዎትን ይዘት ብቻ ያውርዱ። የYouTube [የአገልግሎት ደንቦችን](https://www.youtube.com/t/terms) እና የአካባቢዎን የቅጂ መብት ሕጎች ማክበር ኃላፊነትዎ ነው። [የአጠቃቀም ደንቦችን](#terms) ይመልከቱ።",
-  plan_intro: "አሁንም የታቀደ — በግምት በቅድሚያ ቅደም ተከተል:",
-  plan_col1: "ባህሪ",
-  plan_col2: "ዝርዝር",
-  plan_r1_name: "**የፕሌይሊስት እና ቻናል ማጣሪያዎች**",
-  plan_r1_desc: "playlist ወይም channel ሲዘረዝሩ የቀን ክልል ማጣሪያዎች",
-  plan_r2_name: "**የYouTube ድምጽ ትራክ ምርጫዎች**",
-  plan_r2_desc:
-    "YouTube ብዙ የድምጽ ትራኮች ሲሰጥ በapp ሙሉ የንግግር ቋንቋ ትራክ ምርጫ ያዘጋጁ፣ በprofile ደረጃ override ያድርጉ",
-  plan_r3_name: "**የተጠናከረ ዳግም ሙከራ መልሶ ማገገም**",
-  plan_r3_desc:
-    "በማይታመን ወይም ችግኝ ያለው የኢንተርኔት ግንኙነት የተቋረጡ ማውረዶችን ለመቀጠል አዲስ የዳግም ሙከራ መንገድ",
-  plan_r4_name: "**ሙሉ የማውረድ አስተዳዳሪ መሳቢያ**",
-  plan_r4_desc:
-    "የqueue መሳቢያውን ወደ ሙሉ አስተዳዳሪ መቀየር፣ ለተሰለፉ ንጥሎች destination folder መቀየርን ጨምሮ",
-  plan_r5_name: "**የቀጠሮ ማውረዶች**",
-  plan_r5_desc: "ወረፋ በተወሰነ ሰዓት ጀምሩ (ሌሊት ሂደቶች)",
-  plan_r9_name: "**የAUR ጥቅል**",
-  plan_r9_desc: "በArch Linux እና Omarchy ላይ በ`yay -S creelbox-bin` ይጫኑ",
-  plan_cta: "ባህሪ ሀሳብ አለዎ? [ጥያቄ ይክፈቱ](../../issues) — ማህበረሰቡ አስተዋጽኦ ቅድሚያ ይወስናሉ።",
+  dl_format_col: "አውርድ",
+  dl_notes_col: "ማስታወሻዎች",
+  dl_win_package_note: "መደበኛ NSIS ጫኝ (`Setup.exe`) ወይም ጫኝ-አልባ ተንቀሳቃሽ (`.exe`)።",
+  dl_mac_package_note: "ወደ `Applications` ይጎትቱ (Apple Silicon & Intel)፣ ወይም በ Homebrew cask በኩል ይጫኑ።",
+  dl_linux_package_note: "AppImage (`chmod +x`)፣ Flatpak ጥቅል፣ ወይም ተንቀሳቃሽ `.tar.gz` መዝገብ።",
+  dl_cli_summary: "Homebrew እና የአንድ መስመር ሼል ጫኝ ትዕዛዞች",
+  dl_grab: "የቅርብ ጊዜውን ስሪት ያግኙ",
+  dl_win_first_h3: "Windows: የመጀመሪያ ማስጀመሪያ",
+  dl_win_smartscreen_intro: "Creelbox ገና በኮድ አልተፈረመም፣ ስለዚህ Windows SmartScreen ለመጀመሪያ ጊዜ ያስጠነቅቀዎታል። **ተጨማሪ መረጃ**ን ይምረጡ፣ ከዚያ **ለማንኛውም ያሂዱ**። በእያንዳንዱ ልቀት የታተሙት የቼክ ድምሮች ከማሄድዎ በፊት ፋይሉን እንዲያረጋግጡ ያስችሉዎታል።",
+  dl_macos_first_h3: "macOS: የመጀመሪያ ማስጀመሪያ",
+  dl_macos_first: "የ Homebrew cask ይህንን ይይዝልዎታል። `.dmg` ፋይሉን በቀጥታ ካወረዱ፣ macOS መተግበሪያው መረጋገጥ እንደማይችል ይናገራል፤ ከ Finder በ **Control-click → Open** ይክፈቱት፣ ወይም የኳራንቲን ባንዲራውን ያጽዱ፡",
+  dl_linux_first_h3: "Linux: የመጀመሪያ ማስጀመሪያ",
+  dl_linux_first: "AppImage ሊፈጸም የሚችል ቢት (`chmod +x`) ይፈልጋል። Flatpak እና tar.gz ግንባታዎች እንደነበሩ ይሰራሉ። በ Wayland ላይ፣ Creelbox ለፋይል መገናኛዎች ፖርታል ይጠቀማል።",
+  shot_smartscreen_more_alt: "Windows SmartScreen፣ ተጨማሪ መረጃ ጎልቶ የሚታይበት",
+  shot_smartscreen_run_alt: "Windows SmartScreen፣ ለማንኛውም ያሂዱ ጎልቶ የሚታይበት",
+  privacy_h2: "ግላዊነት",
+  privacy_tip_title: "በንድፍ የአካባቢ-መጀመሪያ።",
+  privacy_tip_body: "Creelbox የተጠቃሚ መለያዎች፣ ማስታወቂያዎች እና ክትትል የሉትም። ማውረዶችዎ፣ መገለጫዎችዎ እና የዳሰሳ አሳሽ ክፍለ-ጊዜዎችዎ በእርስዎ ማሽን ላይ ብቻ ይቆያሉ።",
+  privacy_1: "**ሳይጠየቅ ምንም ነገር አይወጣም።** Creelbox በነባሪ የሚያደርገው ብቸኛው ትራፊክ እርስዎ ወደሚያመለክቷቸው ጣቢያዎች እና ለራሱ ዝመናዎች እና የ runtime `yt-dlp` / `FFmpeg` መሳሪያዎች ወደ GitHub ነው።",
+  privacy_2: "**አማራጭ ስም-አልባ የልብ ምት (በነባሪ ጠፍቷል):** በ *ቅንብሮች → ባህሪ* ስር ከነቃ፣ የመተግበሪያ ስሪት፣ የመጫኛ ቻናል፣ OS፣ ቋንቋ፣ ሀገር እና የማውረጃ ሞተር ማዋቀር ጤናን ብቻ የያዘ ዕለታዊ ፒንግ ይልካል — **መታወቂያዎችን፣ ዩአርኤሎችን፣ የቪዲዮ ርዕሶችን ወይም የፋይል ስሞችን ፈጽሞ አይልክም**።",
+  privacy_3: "**መግቢያዎች ተለይተው ይቆያሉ።** በዳሰሳ ውስጥ ያሉ ክፍለ-ጊዜዎች በዲስክ ላይ በተገለለ የአሳሽ መገለጫ ውስጥ ይኖራሉ፤ Creelbox ፈጽሞ አያነባቸውም፣ አይገለብጣቸውም ወይም አይሰቅላቸውም።",
+  privacy_4: "**የእርስዎ ቤተ-መጽሐፍት ተራ ፋይሎች ናቸው።** የወረፋ ሁኔታ እና መገለጫዎች በተጠቃሚ ውሂብ አቃፊዎ ውስጥ ይቀመጣሉ፤ ይሰርዟቸው እና Creelbox ይረሳቸዋል። *ምርመራዎችን አስቀምጥ* ምዝግብ ማስታወሻዎችን ከመሰብሰቡ በፊት የ OS የተጠቃሚ ስምዎን/መንገድዎን ያጸዳል።",
+  privacy_warn_title: "ኩኪዎችን / የዳሰሳ መግቢያን ሲጠቀሙ የመለያ ማስታወቂያ፡",
+  privacy_warn_body: "እንደ YouTube ያሉ ጣቢያዎች ኩኪዎቻቸው በማውረጃ መሳሪያዎች ጥቅም ላይ የሚውሉ መለያዎችን ምልክት ሊያደርጉ — እና አንዳንድ ጊዜ ሊገድቡ — ይችላሉ። ለግል ወይም ለዕድሜ-የተገደቡ ቪዲዮዎች በዳሰሳ ውስጥ ከገቡ፣ በሚቻልበት ጊዜ ሁለተኛ መለያ ይጠቀሙ።",
+  faq_h2: "ጥያቄዎች",
+  faq_q1: "yt-dlp ወይም FFmpegን እኔ ራሴ መጫን አለብኝ?",
+  faq_a1: "አይ። Creelbox ሁለቱንም በመጀመሪያ ማስጀመሪያ ያመጣል እና yt-dlpን በራሱ ወቅታዊ ያደርገዋል። FFmpeg አንድ ጊዜ ተጭኖ በዝማኔዎች ጊዜ ይቆያል።",
+  faq_q2: "ለምን በማውረጃ ውስጥ አሳሽ?",
+  faq_a2: "ምክንያቱም አንዳንድ ቪዲዮዎች ሊያዩዋቸው ለሚችሉ መለያዎች ብቻ ስለሚኖሩ፣ እና ቪዲዮ ማግኘት አድራሻውን ከመቅዳት የበለጠ ቀላል ስለሆነ። በዳሰሳ ውስጥ መግባት ማለት Creelbox ኩኪ ፋይል ሳይልኩ የራስዎን የግል ቪዲዮዎች፣ በኋላ ይመልከቱ እና የወደዷቸው ዝርዝሮችን ማምጣት ይችላል ማለት ነው።",
+  faq_q3: "ሁለተኛ መለያ ጥሩ ሀሳብ ነው?",
+  faq_a3: "ለYouTube፣ አዎ። ከአንድ መለያ ብዙ ማውረድ ትኩረት ሊስብ ይችላል። Creelbox ለዚያ ምክንያት በመጀመሪያ አጠቃቀም ላይ ሁለተኛ መለያ ይጠቁማል፣ እና ምርጫው የእርስዎ ነው።",
+  faq_q4: "ጣቢያ ሲቀየር ይሰበራል?",
+  faq_a4: "አንዳንድ ጊዜ፣ በአጭር ጊዜ። yt-dlp የሚላመደው ነው፣ እና Creelbox በራስ-ሰር ወቅታዊ ያደርገዋል፣ ስለዚህ አብዛኛዎቹ መቋረጦች ያለ መተግበሪያ ዝመና በራሳቸው ይስተካከላሉ።",
+  faq_q5: "ለምን \"ምርጥ ምስል\" (AV1 / VP9) አንዳንድ ጊዜ በ QuickTime ወይም በአሮጌ ቲቪዎች አይጫወትም?",
+  faq_a5: "AV1 እና VP9 በጣም ጥርት ያለ ጥራት በትንሽ ፋይል መጠን ያቀርባሉ እና በ VLC፣ mpv እና ዘመናዊ አሳሾች ውስጥ በንጽህና ይጫወታሉ። በአሮጌ ቲቪዎች፣ QuickTime ወይም የቪዲዮ አርታኢዎች ላይ ለተረጋገጠ ተኳኋኝነት፣ ማንኛውንም **Smart TV (MP4 · H.264)** መገለጫ ይምረጡ።",
+  faq_q6: "ድምጹን ብቻ መውሰድ ወይም በትላልቅ አጫዋች ዝርዝሮች ላይ የፍጥነት ገደቦችን ማስወገድ እችላለሁ?",
+  faq_a6: "አዎ — ድምጽን እንደነበረው ያውጡ ወይም ወደ MP3፣ M4A፣ Opus፣ WAV ወይም FLAC ከሽፋን ምስል እና ከተከተቱ መለያዎች ጋር ይቀይሩ። ለትላልቅ አጫዋች ዝርዝሮች፣ *ቅንብሮች → አውታረ መረብ* ስር *የዋህ ማውረዶችን* በ *ሚዛናዊ* ወይም *ጥንቃቄ* ላይ ያቆዩ እና *ማውረዶችን በአንድ ጊዜ* ዝቅተኛ (1–2) ያድርጉ።",
+  faq_q7: "መተግበሪያው ስንት ቋንቋዎችን ይናገራል?",
+  faq_a7: "በይነገጹ ወደ {{LANG_COUNT}} ቋንቋዎች ተተርጉሟል እና በነባሪ የእርስዎን ስርዓት ይከተላል።",
+  faq_q8: "ይህ ህጋዊ ነው?",
+  faq_a8: "የማግኘት መብት ያለዎትን ነገር ማውረድ ህጋዊ ነው። የሌለዎትን ማውረድ ህጋዊ አይደለም፣ እና ምንም መሳሪያ ያንን አይቀይርም። ከታች ያሉትን ደንቦች ይመልከቱ።",
+  trouble_h2: "ችግር ሲፈጠር",
+  trouble_intro: "1. **የረድፍ ምዝግብ ማስታወሻውን ይመርምሩ:** በማውረዶች ማያ ገጽ ላይ፣ ያልተሳካውን ንጥል ይምረጡ እና ትክክለኛውን የማውረጃ ሞተር መልእክት ለማየት በቀኝ በኩል ባለው መርማሪ ውስጥ ያለውን **ምዝግብ ማስታወሻዎች** ትር ይክፈቱ።\n2. **የምርመራ ፋይል ያስቀምጡ:** ስሪቶችን እና የቅርብ ጊዜ ምዝግብ ማስታወሻዎችን የተጠቃሚ አቃፊ መንገድዎ ተወግዶ ለመሰብሰብ ወደ *ቅንብሮች → ባህሪ → ምርመራዎችን አስቀምጥ* ይሂዱ።\n3. **ችግር ይክፈቱ:** በፍጥነት መባዛት እና ማስተካከል እንድንችል ያንን ጥቅል በ [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) ላይ ያያይዙ።",
+  trouble_terminal_summary: "ለዝርዝር ማስጀመሪያ ምዝግብ ማስታወሻዎች ከተርሚናል ያስጀምሩ (<code>--enable-logging --v=1</code>)",
+  trouble_logs_note: "የተፈጠረውን ፋይል ወይም የተርሚናል ውጤት ለችግር ሪፖርትዎ ያያይዙ።",
+  tech_h2: "ከመከለያው በታች",
   tech_content: TECH_CONTENT,
-  support_h2: "Creelbox ይደግፉ",
-  support_line: "Creelbox ነፃ እና በGPLv3 ፈቃድ የተሰጠ ነው — ምንም ማስታወቂያ፣ ምንም ክትትል፣ ምንም የክፍያ ደረጃ የለም። ጊዜዎን ከቆጠበልዎ፣ ልማቱን በBitcoin፣ Tron ወይም Ethereum መደገፍ ይችላሉ፦ አድራሻዎቹ በ[DONATE.md](DONATE.md) ውስጥ ናቸው፣ ይህም ለእነሱ ብቸኛው ኦፊሴላዊ ምንጭ ነው። Creelbox አድራሻ በኢሜይል ወይም በቀጥታ መልዕክት በጭራሽ አይልክልዎትም። ሪፖውን ኮከብ ማድረግ፣ ስህተቶችን ሪፖርት ማድረግ እና ትርጉሞችን ማሻሻል እኩል ይረዳል።",
-  tos_h2: "የአጠቃቀም ደንቦች",
-  tos_note:
-    "Creelbox ለግል፣ ሚስጥራዊ አጠቃቀም ብቻ ሶፍትዌር ነው። ማውረዶቹ የ YouTube [የአገልግሎት ደንቦቹን](https://www.youtube.com/t/terms) እና የቦታዎ የቅጂ መብት ሕጎቹን ማክበር ሙሉ ኃላፊነትዎ ነው። Creelbox ን ለማውረድ፣ ለማባዛት ወይም ሊጠቀሙበት የማይፈቅዱ ይዘቶችን ለማሰራጨት አይጠቀሙ። ገንቢዎቹ ለምን ዓይነት አላግባብ አጠቃቀም ኃላፊነት አይወስዱም።",
-  footer_credit:
-    'GPLv3 · Made with care by <a href="https://github.com/MFayizE">@MFayizE</a>',
+  contrib_h2: "አስተዋጽኦ ማድረግ",
+  contrib_line: "የሳንካ ሪፖርቶች፣ ትርጉሞች ({{LANG_COUNT}} ቋንቋዎች)፣ የ UI ማሻሻያ እና የ pull requests እንኳን ደህና መጡ። ለተለመዱ ኮሚቶች፣ የለውጥ ማስታወሻ ቁርጥራጮች፣ የእንግሊዝኛ-ብቻ PR ህጎች እና አስፈላጊ ፍተሻዎች [`CONTRIBUTING.md`](CONTRIBUTING.md)ን ያንብቡ፣ እና ለኮድ ቤዝ አርክቴክቸር [`AGENTS.md`](AGENTS.md)ን ያንብቡ።",
+  tos_h2: "የአጠቃቀም ደንቦች &amp; ፈቃድ",
+  tos_note: "Creelbox ለግል ጥቅም የሚውል ሁለገብ የዴስክቶፕ መሳሪያ ነው። በእሱ የሚያወርዱት ነገር፣ እና የማውረድ መብት እንዳለዎት፣ የእርስዎ መልስ ነው — የጣቢያ ደንቦችን እና የሚኖሩበትን የቅጂ መብት ህግ ጨምሮ። መብት የሌለዎትን ስራ ለመቅዳት ወይም እንደገና ለማሰራጨት አይጠቀሙበት፤ ደራሲዎቹ ለተሳሳተ አጠቃቀም ምንም አይነት ሃላፊነት አይወስዱም።",
+  license_h2: "ፈቃድ",
+  license_note: "በ [**GNU General Public License v3.0 or later (GPLv3)**](LICENSE) ስር የተለቀቀ — ነፃ፣ ክፍት ምንጭ እና የእርስዎ ነው። Creelbox የጀመረው በአንቶኒዮ ኦሪዮነስ የ GPLv3 ፕሮጀክት ፎርክ ሆኖ ነው፣ የእሱ የቅጂ መብት ማስታወቂያዎች ያ ፈቃድ እንደሚጠይቀው በ `LICENSE` እና `THIRD_PARTY_NOTICES.txt` ውስጥ ይቆያሉ፤ Creelbox ያ ፕሮጀክት አይደለም፣ ምንም አይነት የምርት ስሙን አይይዝም፣ እና በደራሲው አልተደገፈም ወይም አልተረዳም። እዚህ ያሉ ሳንካዎች [በዚህ ማከማቻ](https://github.com/MFayizE/Creelbox/issues) ውስጥ መቅረብ አለባቸው።",
+  back_to_top: "↑ ወደ ላይ ተመለስ",
+  footer_credit: "GPLv3 · የተገነባው በ <a href=\"https://github.com/MFayizE\">@MFayizE</a>",
 };

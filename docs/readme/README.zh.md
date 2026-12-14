@@ -6,22 +6,22 @@
   <img alt="Creelbox" src="../../brand/logo/wordmark-primary.svg" height="58">
 </picture>
 
-适用于 YouTube 和 2000 多个网站的免费开源下载器，内置浏览器。支持 Windows、macOS 和 Linux。
+**通用的桌面视频下载器**，适用于 YouTube 和 2000 多个其他网站，并内置了真正的浏览器。<br />免费、开源，可在 **Windows、macOS 和 Linux** 上永久使用。
 
-**No ads. No accounts. No upsell. Nothing leaves your machine but the download itself.**
+**无广告。无账号。无推销。除了下载内容本身，没有任何数据会离开你的机器。**
 
-[![发布](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![构建](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![许可证](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![语言](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![发布](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![构建](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![平台](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![许可证](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![语言](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**↓ 安装 Creelbox**](#install) &nbsp;·&nbsp; [Explore the screens](#the-four-screens) &nbsp;·&nbsp; [Build from source](#under-the-hood) &nbsp;·&nbsp; [Report an issue](https://github.com/MFayizE/Creelbox/issues)
+[**↓ 安装 Creelbox**](#install) &nbsp;·&nbsp; [探索界面](#the-four-screens) &nbsp;·&nbsp; [从源码构建](#under-the-hood) &nbsp;·&nbsp; [报告问题](https://github.com/MFayizE/Creelbox/issues)
 
-<img src="../../build/banners/zh-35c469541d.jpg" alt="粘贴链接，或随意浏览。Creelbox 的网址界面和内置浏览器，正在进行下载。" width="1200" />
+<img src="../../build/banners/zh-35c469541d.jpg" alt="Creelbox：网址界面，链接已就绪，可随时下载，旁边是内置浏览器。" width="1200" />
 
-[3 Ways to Pull](#three-ways-to-start-a-download) · [The 4 Screens](#the-four-screens) · [What It Fetches](#what-it-can-fetch) · [2,000+ Sites](#sites) · [Install](#install) · [Privacy](#privacy) · [FAQ](#questions) · [Build](#under-the-hood)
+[3 种下载方式](#three-ways-to-start-a-download) · [4 个界面](#the-four-screens) · [功能概览](#what-it-can-fetch) · [2000+ 网站](#sites) · [安装](#install) · [隐私](#privacy) · [常见问题](#questions) · [构建](#under-the-hood)
 
 </div>
 
 <details>
-<summary>🌐 Read this README in 50 languages</summary>
+<summary>🌐 阅读 50 种语言版本的 README</summary>
 
 <br/>
 
@@ -31,112 +31,112 @@
 
 ---
 
-## <a id="three-ways-to-start-a-download"></a>Three ways to start a download
+## <a id="three-ways-to-start-a-download"></a>三种开始下载的方式
 
-| 📋 Paste a link | 🧭 Browse to it | ⚡ Use the hotkey |
+| 📋 粘贴链接 | 🧭 浏览下载 | ⚡ 使用快捷键 |
 | :--- | :--- | :--- |
-| Copy an address anywhere and Creelbox has it waiting when you switch back. One click sends it straight to the queue with your active profile; one more opens the step-by-step format picker. | **Explore** is a real multi-tab browser built right into the app. Find a video the way you normally would, click **Download**, right-click any link, or grab multiple streams via the page detector. | Press the global shortcut (`Ctrl+Shift+D` / `Cmd+Shift+D`) from any app to queue whatever link is on your clipboard without switching windows, so downloads start while you keep reading. |
+| 在任何地方复制地址，当你切换回 Creelbox 时，它已准备就绪。点击一次即可使用当前活动配置将其直接发送到队列；再点一次即可打开分步格式选择器。 | **探索**是一个内置于应用中的多标签页浏览器。像往常一样找到视频，点击**下载**，右键点击任意链接，或通过页面检测器获取多个流。 | 在任何应用中按下全局快捷键（`Ctrl+Shift+D` / `Cmd+Shift+D`），无需切换窗口即可将剪贴板中的链接加入队列，让你在阅读的同时开始下载。 |
 
-## <a id="the-four-screens"></a>The four screens
+## <a id="the-four-screens"></a>四个界面
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h3>1. URL — Single links & batches</h3>
-      <p>Paste one link and Creelbox reads what is actually there — a single video, playlist, channel, or live stream — and offers the choices that fit. Paste several links at once and duplicates are cleaned automatically.</p>
+      <h3>1. URL — 单个链接与批量下载</h3>
+      <p>粘贴一个链接，Creelbox 会读取其内容（单个视频、播放列表、频道或直播），并提供合适的选项。一次粘贴多个链接时，会自动清理重复项。</p>
       <img src="../../build/screenshots/zh/Main-screenshot.webp" alt="Creelbox — URL stream deck with link ready to download" />
     </td>
     <td width="50%" valign="top">
-      <h3>2. Explore — Built-in live browser</h3>
-      <p>A real browser with live tabs: leave a tab and return to find it still scrolled and playing. Sign in once here to fetch private or member videos with no cookie file to export, plus a stream detector for the current page.</p>
+      <h3>2. 探索 — 内置实时浏览器</h3>
+      <p>一个带有实时标签页的真实浏览器：离开标签页后返回，它仍保持滚动位置和播放状态。在此登录一次即可获取私密或会员视频，无需导出 cookie 文件，此外还提供当前页面的流检测功能。</p>
       <img src="../../build/screenshots/zh/Explore-browsing-screenshot.webp" alt="Creelbox — Explore built-in browser" />
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3>3. Downloads — Queue & inspector</h3>
-      <p>Everything in flight and finished, as a sortable/searchable table or spacious cards. Filter by status, type, or site; batch-act on ticked rows; inspect written files, paths, and raw logs in the side panel.</p>
+      <h3>3. 下载 — 队列与检查器</h3>
+      <p>所有进行中和已完成的任务，以可排序/可搜索的表格或宽敞的卡片形式呈现。按状态、类型或网站筛选；对勾选的行进行批量操作；在侧面板中检查已写入的文件、路径和原始日志。</p>
       <img src="../../build/screenshots/zh/Downloading-in-parallel-screenshot.webp" alt="Creelbox — Downloads queue and live inspector" />
     </td>
     <td width="50%" valign="top">
-      <h3>4. Profiles — Saved download recipes</h3>
-      <p>A profile is a saved answer to <em>"how should this be downloaded?"</em> — resolution, codec, subtitles, SponsorBlock, folder, and filename. Pin up to 5 to the URL Quick Bar or assign per playlist item.</p>
+      <h3>4. 配置 — 保存的下载方案</h3>
+      <p>配置是针对<em>“该如何下载？”</em>这一问题的预设答案，包含分辨率、编码、字幕、SponsorBlock、文件夹和文件名。最多可将 5 个配置固定到 URL 快速栏，或为播放列表中的每一项指定配置。</p>
       <img src="../../build/screenshots/zh/Download-profiles-screenshot.webp" alt="Creelbox — Download Profiles studio" />
     </td>
   </tr>
 </table>
 
 <details>
-<summary>📸 More screenshots — Bulk URLs, Profile editor, Explore sign-in, 8K HDR, Trimming & Themes</summary>
+<summary>📸 更多截图 — 批量 URL、配置编辑器、探索登录、8K HDR、剪辑与主题</summary>
 
 <br/>
 
 <table>
   <tr>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/zh/Bulk-urls-mode-screenshot.webp" alt="Bulk URLs batch rows" /><br/>
-      <sub>Bulk URLs batch rows</sub>
+      <img src="../../build/screenshots/zh/Bulk-urls-mode-screenshot.webp" alt="批量 URL 行" /><br/>
+      <sub>批量 URL 行</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/zh/Profile-editor-screenshot.webp" alt="Profile editor & filename tokens" /><br/>
-      <sub>Profile editor & filename tokens</sub>
+      <img src="../../build/screenshots/zh/Profile-editor-screenshot.webp" alt="配置编辑器与文件名令牌" /><br/>
+      <sub>配置编辑器与文件名令牌</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/zh/Explore-screenshot.webp" alt="Explore sign-in safety guidance" /><br/>
-      <sub>Explore sign-in safety guidance</sub>
+      <img src="../../build/screenshots/zh/Explore-screenshot.webp" alt="探索登录安全指南" /><br/>
+      <sub>探索登录安全指南</sub>
     </td>
   </tr>
   <tr>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/zh/8K-HDR-video-screenshot.webp" alt="8K HDR & codec selection" /><br/>
-      <sub>8K HDR & codec selection</sub>
+      <img src="../../build/screenshots/zh/8K-HDR-video-screenshot.webp" alt="8K HDR 与编码选择" /><br/>
+      <sub>8K HDR 与编码选择</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/zh/Multi-lang-audio-support-screenshot.webp" alt="Multi-language audio tracks" /><br/>
-      <sub>Multi-language audio tracks</sub>
+      <img src="../../build/screenshots/zh/Multi-lang-audio-support-screenshot.webp" alt="多语言音轨" /><br/>
+      <sub>多语言音轨</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/zh/Part-of-video-screenshot.webp" alt="Range slider & chapter clips" /><br/>
-      <sub>Range slider & chapter clips</sub>
+      <img src="../../build/screenshots/zh/Part-of-video-screenshot.webp" alt="范围滑块与章节片段" /><br/>
+      <sub>范围滑块与章节片段</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="../../build/screenshots/zh/Per-item-playlist-profiles-screenshot.webp" alt="Per-item playlist profile overrides" /><br/>
-      <sub>Per-item playlist profile overrides</sub>
+      <img src="../../build/screenshots/zh/Per-item-playlist-profiles-screenshot.webp" alt="播放列表单项配置覆盖" /><br/>
+      <sub>播放列表单项配置覆盖</sub>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="../../build/screenshots/zh/Themes-screenshot.webp" alt="Dark & Light themes" /><br/>
-      <sub>Dark & Light themes</sub>
+      <img src="../../build/screenshots/zh/Themes-screenshot.webp" alt="深色与浅色主题" /><br/>
+      <sub>深色与浅色主题</sub>
     </td>
   </tr>
 </table>
 
 </details>
 
-## <a id="what-it-can-fetch"></a>What it can fetch
+## <a id="what-it-can-fetch"></a>功能概览
 
-| 🎬 Picture and sound | 🎯 Choosing what to take | 📁 Where it goes |
+| 🎬 画质与音质 | 🎯 选择内容 | 📁 存储位置 |
 | :--- | :--- | :--- |
-| • Up to **8K (4320p) / 4K HDR10** at 60 fps or compact 480p–720p<br/>• **Best picture (AV1 · VP9)** or **Smart TV (MP4 · H.264)**<br/>• Skips YouTube **AI-upscaled** streams by default<br/>• Compatible stereo, **Surround / Dolby** audio & multi-language tracks<br/>• **Audio only** (kept as-is or MP3, M4A, Opus, WAV, FLAC) & subtitles only | • Single videos, Mixes, playlists, channels & live streams<br/>• Pick ranges (e.g., `1–10`), chapters, frame-exact trims or specific tracks<br/>• **Assign different profiles per playlist item**<br/>• **SponsorBlock** — mark as chapters or cut 7 segment categories<br/>• Embed chapters, metadata, cover art & `.m3u` playlists | • Global destination or per-profile folder overrides<br/>• Automatic profile & playlist subfolders with `.m3u` lists<br/>• **14 filename tokens** (`{title}`, `{uploader}`, `{id}`, `{date}`, `{resolution}`, `{playlist_index}`…)<br/>• Use `/` in templates to auto-sort into nested folders<br/>• Gentle request pacing & speed caps to prevent rate-limits |
+| • 最高支持 **8K (4320p) / 4K HDR10** 60 fps 或紧凑的 480p–720p<br/>• **Best picture (AV1 · VP9)** 或 **Smart TV (MP4 · H.264)**<br/>• 默认跳过 YouTube **AI 放大**流<br/>• 兼容立体声、**环绕声 / Dolby** 音频及多语言音轨<br/>• **Audio only**（保持原样或转为 MP3、M4A、Opus、WAV、FLAC）及仅字幕 | • 单个视频、Mix、播放列表、频道及直播<br/>• 选择范围（例如 `1–10`）、章节、精确到帧的剪辑或特定音轨<br/>• **为播放列表中的每一项指定不同配置**<br/>• **SponsorBlock** — 标记为章节或剪掉 7 类片段<br/>• 嵌入章节、元数据、封面及 `.m3u` 播放列表 | • 全局目标文件夹或按配置覆盖文件夹<br/>• 自动配置及播放列表子文件夹，附带 `.m3u` 列表<br/>• **14 个文件名令牌** (`{title}`, `{uploader}`, `{id}`, `{date}`, `{resolution}`, `{playlist_index}`…)<br/>• 在模板中使用 `/` 自动分类到嵌套文件夹<br/>• 温和的请求频率与速度限制，防止触发速率限制 |
 
-## <a id="sites"></a>Sites
+## <a id="sites"></a>支持网站
 
-Creelbox downloads from **YouTube** and **2,000+ other video, audio, and broadcast sites** — including Vimeo, Twitch, SoundCloud, Bandcamp, Reddit, Dailymotion, and PeerTube. Powered by runtime-managed `yt-dlp` and `FFmpeg` engines that update automatically inside the app with zero command-line setup.
+Creelbox 可从 **YouTube** 和 **2000 多个其他视频、音频及广播网站**下载内容，包括 Vimeo、Twitch、SoundCloud、Bandcamp、Reddit、Dailymotion 和 PeerTube。由运行时管理的 `yt-dlp` 和 `FFmpeg` 下载引擎驱动，在应用内自动更新，无需任何命令行配置。
 
-## <a id="install"></a>📥 安装和首次启动
+## <a id="install"></a>📥 安装
 
-**系统要求：** Windows 10/11 · macOS 13+（Intel 或 Apple Silicon）· Linux（AppImage、Flatpak 或 tar.gz）。
+**系统要求：** Windows 10/11 (x64) · macOS 13+ (Apple Silicon & Intel) · Linux (AppImage, Flatpak 或 tar.gz) — 无需 Python、FFmpeg 或 CLI 工具。
 
-| 平台 | 格式 | Notes |
+| 平台 | 下载 | 说明 |
 | :--- | :--- | :--- |
-| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Standard NSIS installer (`Setup.exe`) or zero-install Portable (`.exe`). |
-| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Drag to `Applications` (Apple Silicon & Intel), or install via Homebrew cask. |
-| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), Flatpak bundle, or portable `.tar.gz` archive. |
-| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**获取最新版本 →**](https://github.com/MFayizE/Creelbox/releases/latest) |
+| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | 标准 NSIS 安装程序 (`Setup.exe`) 或无需安装的便携版 (`.exe`)。 |
+| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | 拖动到 `应用程序` (Apple Silicon & Intel)，或通过 Homebrew cask 安装。 |
+| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`)、Flatpak 包或便携版 `.tar.gz` 归档。 |
+| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**获取最新版本**](https://github.com/MFayizE/Creelbox/releases/latest) |
 
 <details>
-<summary><strong>Homebrew & one-line shell installer commands</strong></summary>
+<summary><strong>Homebrew 和单行 shell 安装命令</strong></summary>
 
 <br/>
 
@@ -151,30 +151,30 @@ curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/insta
 curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
-仅提供 x86_64 版本。没有 `curl`？请将 `curl -fsSL` 换成 `wget -qO-`。
+安装脚本会自动为你的机器选择正确的构建版本并将其添加到 PATH。
 
 </details>
 
 <details>
-<summary><strong><a id="windows-first-launch"></a>Windows 首次启动</strong></summary>
+<summary><strong><a id="windows-first-launch"></a>Windows：首次启动</strong></summary>
 
 <br/>
 
-首次启动时，您可能会看到 **«Windows protected your PC»** 或 **«Unknown publisher»**。这适用于 `Creelbox-win-x64-Setup.exe` 和 `Creelbox-win-x64-Portable.exe`。Creelbox 是免费开源软件，Windows 版本未使用付费证书签名，这正是 SmartScreen 标记它们的原因。这**不**代表 Creelbox 自动就是不安全的。要继续操作：
+Creelbox 尚未进行代码签名，因此 Windows SmartScreen 首次运行时会发出警告。请选择**更多信息**，然后选择**仍要运行**。每个版本发布的校验和可让你在运行前验证文件。
 
 <div align="center">
-  <img src="../../build/win-smartscreen-more-info.png" width="46%" alt="SmartScreen "Windows protected your PC" dialog with the "More info" link highlighted" />
-  <img src="../../build/win-smartscreen-run-anyway.png" width="46%" alt="SmartScreen dialog after expanding More info, showing the "Run anyway" button" />
+  <img src="../../build/win-smartscreen-more-info.png" width="46%" alt="Windows SmartScreen，突出显示“更多信息”" />
+  <img src="../../build/win-smartscreen-run-anyway.png" width="46%" alt="Windows SmartScreen，突出显示“仍要运行”" />
 </div>
 
 </details>
 
 <details>
-<summary><strong><a id="macos-first-launch"></a>macOS 首次启动</strong></summary>
+<summary><strong><a id="macos-first-launch"></a>macOS：首次启动</strong></summary>
 
 <br/>
 
-The Homebrew cask handles this for you. If you downloaded the `.dmg` directly, macOS will say the app cannot be checked; open it from Finder with **Control-click → Open**, or clear the quarantine flag:
+Homebrew cask 会为你处理。如果你直接下载了 `.dmg`，macOS 会提示无法验证该应用；请在 Finder 中通过**按住 Control 键点击 → 打开**，或清除隔离标志：
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/Creelbox.app
@@ -183,11 +183,11 @@ xattr -dr com.apple.quarantine /Applications/Creelbox.app
 </details>
 
 <details>
-<summary><strong><a id="linux-first-launch"></a>Linux 首次启动</strong></summary>
+<summary><strong><a id="linux-first-launch"></a>Linux：首次启动</strong></summary>
 
 <br/>
 
-The AppImage needs the executable bit (`chmod +x`). Flatpak and tar.gz builds run as they are. On Wayland, Creelbox uses the portal for file dialogs.
+AppImage 需要可执行权限 (`chmod +x`)。Flatpak 和 tar.gz 构建版本可直接运行。在 Wayland 上，Creelbox 使用 portal 进行文件对话框操作。
 
 ```bash
 chmod +x Creelbox-linux-x64.AppImage
@@ -199,74 +199,74 @@ chmod +x Creelbox-linux-x64.AppImage
 ## <a id="privacy"></a>隐私
 
 > [!TIP]
-> **Local-first by design.** Creelbox has no user accounts, no ads, and no tracking. Your downloads, profiles, and Explore browser sessions stay strictly on your own machine.
+> **设计上优先考虑本地化。** Creelbox 没有用户账号、广告或追踪。你的下载、配置和探索浏览器会话严格保留在你的机器上。
 
-- **Nothing leaves without asking.** The only traffic Creelbox makes by default is to the sites you point it at, and to GitHub for its own updates and runtime `yt-dlp` / `FFmpeg` tools.
-- **Optional anonymous heartbeat (off by default):** If enabled under *Settings → Behaviour*, sends a daily ping with only app version, install channel, OS, language, country, and engine setup health — **never IDs, URLs, video titles, or filenames**.
-- **Sign-ins stay partitioned.** Sessions in Explore live in an isolated browser profile on disk; Creelbox never reads, copies, or uploads them.
-- **Your library is plain files.** Queue state and profiles sit in your user data folder; delete them and Creelbox forgets. *Save diagnostics* strips your OS username/path before bundling logs.
+- **未经询问，绝不外传。** Creelbox 默认产生的唯一流量是针对你指向的网站，以及针对 GitHub 以获取自身更新和运行时 `yt-dlp` / `FFmpeg` 工具。
+- **可选的匿名心跳（默认关闭）：** 如果在 *设置 → 行为* 中启用，则发送每日 ping，仅包含应用版本、安装渠道、操作系统、语言、国家和引擎设置健康状况 — **绝不包含 ID、URL、视频标题或文件名**。
+- **登录信息保持隔离。** 探索中的会话存在于磁盘上隔离的浏览器配置中；Creelbox 从不读取、复制或上传它们。
+- **你的库就是普通文件。** 队列状态和配置位于你的用户数据文件夹中；删除它们，Creelbox 就会遗忘。*保存诊断信息*会在打包日志前剥离你的操作系统用户名/路径。
 
 > [!WARNING]
-> **Account notice when using Cookies / Explore sign-in:** Sites like YouTube may flag — and sometimes restrict — accounts whose cookies are used by download tools. If you sign in inside Explore for private or age-restricted videos, use a secondary account when possible.
+> **使用 Cookie / 探索登录时的账号注意事项：** YouTube 等网站可能会标记（有时会限制）下载工具所使用 Cookie 的账号。如果你为了私密或年龄限制视频而在探索中登录，请尽可能使用辅助账号。
 
 ## <a id="questions"></a>常见问题
 
-<details><summary><strong>YouTube 更新后还能继续使用吗？</strong></summary>
+<details><summary><strong>为什么“Best picture” (AV1 / VP9) 有时无法在 QuickTime 或旧电视上播放？</strong></summary>
 
-<br/>yt-dlp 在启动时自动更新，YouTube 一旦发生变化，Creelbox 会及时发布修复。当下载需要登录时，如果你已在 Explore 中登录，Creelbox 会使用该登录；Cookie 设置中还可使用来自文件或浏览器的 Cookie。
-
-</details>
-
-<details><summary><strong>Creelbox 支持哪些语言？</strong></summary>
-
-<br/>开箱即用的 50 种语言：Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文。 Creelbox 会在首次启动时自动检测操作系统语言，你也可以随时从工具栏的语言选择器切换。Runtime locale JSON 位于 src/shared/i18n/locales/，面向译者的 PO catalog 位于 i18n/locales/ — 欢迎在 GitHub 上打开 PR 贡献。
+<br/>AV1 和 VP9 以最小的文件大小提供最清晰的画质，并在 VLC、mpv 和现代浏览器中流畅播放。若要在旧电视、QuickTime 或视频编辑器上保证兼容性，请选择任意 **Smart TV (MP4 · H.264)** 配置。
 
 </details>
 
-<details><summary><strong>能下载哪些视频画质？</strong></summary>
+<details><summary><strong>我可以只下载音频或避免大播放列表的速率限制吗？</strong></summary>
 
-<br/>YouTube 提供的都行：8K（4320p）、4K UHD（2160p）、1440p、1080p、720p、480p、360p，以及纯音频。60 fps 和 HDR 流原样保留，分步下载还能让你在每个分辨率下选择 AV1、VP9 或 H.264。
-
-</details>
-
-<details><summary><strong>真的免费吗？</strong></summary>
-
-<br/>是的 — GPLv3 许可证，无付费版，无功能门槛。
+<br/>可以 — 提取音频并保持原样，或转换为 MP3、M4A、Opus、WAV 或 FLAC，并嵌入封面和标签。对于大型播放列表，请在 *设置 → 网络* 中将 **Gentle downloads** 设置为 *Balanced* 或 *Careful*，并保持 *Downloads at once* 较低（1–2）。
 
 </details>
 
-<details><summary><strong>能将音频提取为 MP3 吗？</strong></summary>
+<details><summary><strong>为什么下载器里要内置浏览器？</strong></summary>
 
-<br/>可以。在格式菜单里选择*仅音频*，然后选择 MP3、M4A/AAC、Opus 或 WAV。
-
-</details>
-
-<details><summary><strong>如何下载需要 YouTube 账号的视频？</strong></summary>
-
-<br/>在 Explore 标签页中登录一次。之后 Creelbox 就能下载你的账号可观看的视频：你的私享视频、已通过年龄验证的账号可看的年龄限制视频，以及你的“稍后观看”和“赞过的视频”列表。只有当下载因账号可解决的原因失败时才会使用该登录，其他下载与之前一样。这就是 Cookie 设置中的 **Explore 登录** 选项，排在第一位并标有“推荐”，首次打开 Explore 时 Creelbox 会为你选中它。yt-dlp 的 wiki 指出[已登录状态下的自动化可能会标记 Google 账号](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies)，因此使用备用账号是更安全的选择。
+<br/>因为有些视频只有登录账号才能看到，而且查找视频比复制地址更方便。在探索中登录意味着 Creelbox 可以获取你的私密视频、“稍后观看”和“点赞”列表，无需你导出 cookie 文件。
 
 </details>
 
-<details><summary><strong>需要额外安装其他软件吗？</strong></summary>
+<details><summary><strong>我需要自己安装 yt-dlp 或 FFmpeg 吗？</strong></summary>
 
-<br/>不需要。yt-dlp、ffmpeg 和 ffprobe 会在首次启动时自动下载并缓存到你的机器上。之后无需任何额外配置。
-
-</details>
-
-<details><summary><strong>能下载播放列表或整个频道吗？</strong></summary>
-
-<br/>可以，两者都支持。粘贴播放列表或频道 URL（例如 `youtube.com/@handle`、`/channel/UC…`、`/c/Name`、`/user/Old`）；选择要扫描的条目数量，然后将整个列表加入队列或选择特定视频。日期范围筛选即将推出。
+<br/>不需要。Creelbox 会在首次运行时获取两者，并自行保持 yt-dlp 更新。FFmpeg 安装一次后会在更新中保留。
 
 </details>
 
-## <a id="when-something-goes-wrong"></a>When something goes wrong
+<details><summary><strong>使用第二个账号是个好主意吗？</strong></summary>
 
-1. **Inspect the row log:** On the *Downloads* screen, select the failed item and open the **Logs** tab in the right-hand inspector to see the exact engine message.
-2. **Save a diagnostics file:** Go to *Settings → Behaviour → Save diagnostics* to bundle versions and recent logs with your user folder path stripped.
-3. **Open an issue:** Attach that bundle on [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) so we can reproduce and fix it quickly.
+<br/>对于 YouTube 来说，是的。从一个账号频繁下载可能会引起注意。出于这个原因，Creelbox 在首次使用时建议使用辅助账号，选择权在你。
+
+</details>
+
+<details><summary><strong>网站变动时它会失效吗？</strong></summary>
+
+<br/>有时会短暂失效。yt-dlp 负责适配，而 Creelbox 会自动保持其更新，因此大多数故障无需更新应用即可自动修复。
+
+</details>
+
+<details><summary><strong>应用支持多少种语言？</strong></summary>
+
+<br/>界面已翻译为 50 种语言，默认跟随你的系统设置。
+
+</details>
+
+<details><summary><strong>这合法吗？</strong></summary>
+
+<br/>下载你有权拥有的内容是合法的。下载你无权拥有的内容则不然，任何工具都无法改变这一点。请参阅下方的条款。
+
+</details>
+
+## <a id="when-something-goes-wrong"></a>遇到问题时
+
+1. **检查行日志：** 在*下载*界面，选择失败的项目并打开右侧检查器中的**日志**标签页，查看具体的引擎消息。
+2. **保存诊断文件：** 前往 *设置 → 行为 → 保存诊断信息*，将版本和近期日志打包，并剥离你的用户文件夹路径。
+3. **提交问题：** 将该包附在 [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) 上，以便我们快速复现并修复。
 
 <details>
-<summary><strong>Launch from terminal for verbose startup logs (<code>--enable-logging --v=1</code>)</strong></summary>
+<summary><strong>从终端启动以获取详细的启动日志 (<code>--enable-logging --v=1</code>)</strong></summary>
 
 <br/>
 
@@ -283,37 +283,37 @@ chmod +x Creelbox-linux-x64.AppImage
 ./Creelbox-linux-x64.AppImage --enable-logging --v=1
 ```
 
-Attach the generated file or terminal output to your issue report.
+将生成的文件或终端输出附在你的问题报告中。
 
 </details>
 
 ## <a id="under-the-hood"></a>技术栈
 
 <details>
-<summary><strong>Stack</strong></summary>
+<summary><strong>栈</strong></summary>
 
 - **Electron** — 跨平台桌面外壳
 - **React 19** + **TypeScript** — UI
 - **Tailwind CSS v4** — 样式
 - **Zustand** — 状态管理
-- **yt-dlp** + **ffmpeg** — 下载与混流引擎（两者都在运行时获取：yt-dlp 保持最新，ffmpeg/ffprobe 只安装一次并在更新后保留）
+- **yt-dlp** + **ffmpeg** — 下载与混流引擎（运行时获取：yt-dlp 保持更新，ffmpeg/ffprobe 安装一次并在更新中保留）
 - **Vite** + **electron-vite** — 构建工具
 - **Vitest** + **Playwright** — 单元测试与端到端测试
 
 </details>
 
 <details>
-<summary><strong>从源码构建</strong></summary>
+<summary><strong>前置要求与平台设置 — 所有平台、Windows、macOS 和 Linux</strong></summary>
 
-### 前置要求 — 所有平台
+### 所有平台
 
-| 工具    | 版本 | 安装 |
-| ------- | ------- | ------- |
-| Git     | 任意     | [git-scm.com](https://git-scm.com) |
+| 工具 | 版本 | 安装 |
+| --- | --- | --- |
+| Git | 任意 | [git-scm.com](https://git-scm.com) |
 | Node.js | 24.21.0 | `mise install` 或 `.node-version` |
-| Bun     | 1.4.2  | `mise install` 或 `package.json` `packageManager` |
+| Bun | 1.4.2 | `mise install` 或 `package.json` `packageManager` |
 
-推荐安装 `mise`，然后在 checkout 中运行 `mise install`。如果不用 mise，请先按 `.node-version` 手动启用 Node.js，并按 `package.json` 启用 Bun，再运行 `bun run bootstrap`。
+推荐：安装 `mise`，然后在 checkout 中运行 `mise install`。如果不使用 mise，请在 `bun run bootstrap` 之前手动从 `.node-version` 激活 Node.js，并从 `package.json` 激活 Bun。
 
 ### Windows
 
@@ -321,7 +321,7 @@ Attach the generated file or terminal output to your issue report.
 powershell -c "irm bun.sh/install.ps1 | iex"
 ```
 
-原生 rebuild 可能需要 Visual Studio Build Tools 和 Python。
+原生重建可能需要 Visual Studio Build Tools（桌面开发 C++）和 Python。
 
 ### macOS
 
@@ -330,29 +330,26 @@ brew install mise
 xcode-select --install
 ```
 
-克隆后，在 checkout 中运行 `mise trust && mise install`。如果你的 shell 已经使用 `fnm`、`nvm` 或 Homebrew Bun，请在 `~/.zshrc` 中启用 mise，让 Creelbox 使用 Node.js 24.21.0 和 Bun 1.4.2：
+克隆后，在 checkout 中运行 `mise trust && mise install`。如果你的 shell 已经使用 `fnm`、`nvm` 或 Homebrew Bun，请在 `~/.zshrc` 中激活 mise，以便 Creelbox 获取 Node.js 24.21.0 和 Bun 1.4.2：
 
 ```bash
-printf '
-# mise
-if command -v mise >/dev/null 2>&1; then
-  eval "$(mise activate zsh)"
-fi
-' >> ~/.zshrc
+printf '\n# mise\nif command -v mise >/dev/null 2>&1; then\n  eval "$(mise activate zsh)"\nfi\n' >> ~/.zshrc
 exec zsh
 ```
 
-### Linux（Ubuntu / Debian）
+### Linux (Ubuntu / Debian)
 
 ```bash
 curl -fsSL https://bun.sh/install | bash
 
-# 构建和 Electron 运行时依赖
+# 构建 + Electron 运行时依赖
 sudo apt install -y build-essential python3 tar libgtk-3-0 libnss3 libasound2t64
 
 # 仅 E2E 测试（Electron 需要显示器）
 sudo apt install -y xvfb
 ```
+
+</details>
 
 ### 克隆并运行
 
@@ -360,33 +357,31 @@ sudo apt install -y xvfb
 git clone https://github.com/MFayizE/Creelbox
 cd Creelbox
 mise trust
-mise install           # 推荐；如果已手动启用固定版本工具，可跳过
+mise install
 bun run bootstrap
 bun run doctor
-bun run dev            # 使用 Vite renderer 运行 Electron 应用
+bun run dev
 ```
 
-### 打包发行版
+### 构建与打包
 
 ```bash
 bun run build        # 类型检查 + 编译
-bun run dist         # 为当前系统打包
+bun run dist         # 为当前操作系统打包
 bun run dist:win     # 在受支持的主机上打包 Windows 目标
 ```
 
-> `bun run bootstrap` 会安装依赖、重建 Electron 应用依赖、验证 Electron、为开发准备嵌入式 ffmpeg/ffprobe，并安装 Playwright Chromium。发布版本在运行时于应用数据目录中管理 yt-dlp、ffmpeg 和 ffprobe；它们都不包含在安装程序中。
+> `bun run bootstrap` 会安装依赖、重建 Electron 原生模块、验证 Electron、为开发准备嵌入式 ffmpeg/ffprobe，并安装 Playwright Chromium。发布版本在运行时于应用数据文件夹中干净地获取 yt-dlp、ffmpeg 和 ffprobe — 安装程序中不包含这些内容。
 
-</details>
+## <a id="contributing"></a>贡献
 
-## <a id="contributing"></a>Contributing
+欢迎提交错误报告、翻译（50 种语言）、UI 优化和 pull requests。阅读 [`CONTRIBUTING.md`](../../CONTRIBUTING.md) 了解常规提交、变更日志片段、仅限英文的 PR 规则及必要检查，阅读 [`AGENTS.md`](../../AGENTS.md) 了解代码库架构。
 
-Bug reports, translations (50 languages), UI polish, and pull requests are welcome. Read [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for conventional commits, changelog fragments, English-only PR rules, and required checks, and [`AGENTS.md`](../../AGENTS.md) for codebase architecture.
+## <a id="terms-of-use"></a><a id="licence"></a>使用条款与许可
 
-## <a id="terms-of-use"></a><a id="licence"></a>使用条款
+Creelbox 是用于个人用途的通用桌面工具。你用它下载什么，以及你是否有权下载，由你自己负责 — 包括网站条款和你所在地区的版权法。请勿使用它复制或分发你无权处理的作品；作者对滥用行为不承担任何责任。
 
-Creelbox 仅供个人私人使用。你需要自行确保下载行为符合 YouTube 的[服务条款](https://www.youtube.com/t/terms)及你所在地区的版权法律。请勿使用 Creelbox 下载、复制或分发你不享有权利的内容。开发者对任何滥用行为不承担责任。
-
-Released under the [**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) — free, open source, and yours to keep. Creelbox began as a fork of a GPLv3 project by Antonio Orionus, whose copyright notices stay in `LICENSE` and `THIRD_PARTY_NOTICES.txt` as that licence requires; Creelbox is not that project, carries none of its branding, and is neither endorsed nor supported by its author. Bugs here belong in [this repository](https://github.com/MFayizE/Creelbox/issues).
+基于 [**GNU 通用公共许可协议 v3.0 或更高版本 (GPLv3)**](../../LICENSE) 发布 — 免费、开源，归你所有。Creelbox 最初是 Antonio Orionus 的 GPLv3 项目的分支，其版权声明按照许可要求保留在 `LICENSE` 和 `THIRD_PARTY_NOTICES.txt` 中；Creelbox 不是该项目，不带有其任何品牌，也不受其作者认可或支持。此处的错误请提交至 [此仓库](https://github.com/MFayizE/Creelbox/issues)。
 
 ---
 
@@ -398,7 +393,7 @@ Released under the [**GNU General Public License v3.0 or later (GPLv3)**](../../
   <img alt="Creelbox" src="../../brand/logo/monogram-primary.svg" width="38" height="25">
 </picture>
 
-GPLv3 许可证 · 由 <a href="https://github.com/MFayizE">@MFayizE</a> 用心打造 · <a href="#top">↑ Back to top</a>
+GPLv3 · 由 <a href="https://github.com/MFayizE">@MFayizE</a> 构建 · <a href="#top">↑ 回到顶部</a>
 
 <sub>最后更新：2026-12-14。</sub>
 

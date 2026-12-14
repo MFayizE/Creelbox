@@ -1,10 +1,14 @@
 {
 	"about": {
 		"button": "O programu",
+		"forkNotice": "Izgrađeno na GPLv3 projektu Antonija Orionusa. Neovisno o njemu i bez podrške njegovog autora.",
 		"githubLink": "GitHub",
-		"licenseLine": "GPLv3 · autor: Antonio Orionus",
+		"headlineSubtitle": "Program za preuzimanje s ugrađenim preglednikom",
+		"licenseLine": "GPLv3 · autor: Mohamed Fayis Elayodath",
+		"meta": "Verzija {{version}} • Besplatan i otvorenog koda • Windows, macOS i Linux",
 		"openTitle": "O programu Creelbox",
-		"tagline": "Brz i jednostavan program za preuzimanje s YouTubea i više od 2000 drugih web-mjesta.",
+		"reportIssue": "Prijavi problem",
+		"tagline": "Zalijepite poveznicu ili je pronađite pregledavanjem. YouTube i više od 2000 drugih web-mjesta.",
 		"thirdPartyNotices": "Prikaži obavijesti o softveru trećih strana",
 		"websiteLink": "Web-mjesto"
 	},
@@ -20,8 +24,6 @@
 		"feedbackNudge": "Sviđa vam se Creelbox? Rado bismo čuli vaše mišljenje! 💬",
 		"logs": "Zapisnici",
 		"saveDiagnostics": "Spremi datoteku s dijagnostikom",
-		"saveDiagnosticsDescription": "Sprema vaše zapisnike i podatke o aplikaciji u jednu datoteku u mapi Preuzimanja, spremnu za prilaganje GitHub prijavi. Naziv vaše korisničke mape se uklanja; poveznice i naslovi videozapisa ostaju.",
-		"styleHint": "Novo: ovdje odaberite Aurora ili Minimal",
 		"theme": "Tema",
 		"zoomIn": "Povećaj",
 		"zoomOut": "Smanji"
@@ -58,16 +60,6 @@
 			"reload": "Ponovno učitaj"
 		}
 	},
-	"donate": {
-		"copied": "Kopirano!",
-		"copyAddress": "Kopiraj adresu",
-		"description": "Creelbox je besplatan i otvorenog koda, bez oglasa i plaćene razine. Donacije su dobrovoljne i ne daju utjecaj na plan razvoja.",
-		"footerLabel": "Doniraj",
-		"footerTooltip": "Podržite Creelbox",
-		"qrAlt": "QR kod adrese za donaciju ({{coin}})",
-		"title": "Podržite Creelbox",
-		"warning": "Plaćanja kriptovalutama su nepovratna. Šaljite samo na prikazanoj mreži i usporedite cijelu adresu."
-	},
 	"errors": {
 		"noSubtitlesIn": "Ovaj videozapis nema titlove na jezicima: {{languages}}.",
 		"ytdlp": {
@@ -79,6 +71,7 @@
 			"geoBlocked": "Ovaj videozapis nije dostupan u vašoj regiji.",
 			"ipBlock": "Web-mjesto blokira zahtjeve s ove veze. Pokušajte ponovo kasnije.",
 			"loginRequired": "Ovaj videozapis zahtijeva prijavljeni račun.",
+			"mediaUrlRefused": "Web-mjesto je odbilo poveznicu na medij nakon čitanja stranice, što obično znači da je poveznica istekla ili je izdvajač zastario. Pokušajte ponovo da biste dohvatili novu; ako i dalje ne uspijeva, ažurirajte yt-dlp u Postavkama.",
 			"missingDependency": "Creelbox nije mogao pronaći FFmpeg ili FFprobe. Ponovno pokrenite postavljanje ili postavite lokaciju FFmpega pa ponovo pokušajte preuzimanje.",
 			"network": "Mrežna pogreška. Provjerite vezu i pokušajte ponovo.",
 			"noSubtitles": "Ovaj videozapis nema titlove na traženim jezicima.",
@@ -101,6 +94,21 @@
 			"proxyTitle": "Istraži se ne može povezati putem vašeg proxyja",
 			"retry": "Pokušaj ponovo"
 		},
+		"home": {
+			"body": "Pregledavajte bez oglasa unutar programa Creelbox. Desnom tipkom miša kliknite bilo koji videozapis, popis za reprodukciju ili Short kako biste ga preuzeli svojim aktivnim profilom.",
+			"dial": {
+				"archive": "Filmovi, koncerti i predavanja",
+				"bandcamp": "Cijeli albumi i FLAC",
+				"dailymotion": "HD prijenosi emitiranja",
+				"reddit": "Videozapis sa spojenim zvukom",
+				"soundcloud": "Setovi, miksevi i zvuk bez gubitaka",
+				"twitch": "Prethodni prijenosi i isječci",
+				"vimeo": "4K ProRes i kinematografija",
+				"youtube": "Videozapisi, Shorts i miksevi"
+			},
+			"titleAccent": "više od 2000 podržanih web-mjesta",
+			"titleLead": "Istraži"
+		},
 		"linkCallout": {
 			"body": "Desnom tipkom miša kliknite bilo koju poveznicu na videozapis, popis za reprodukciju ili kanal na stranici da biste je preuzeli s aktivnim profilom, odabrali drugi profil ili otvorili tijek korak po korak.",
 			"title": "Desnom tipkom kliknite poveznicu da je preuzmete"
@@ -114,6 +122,7 @@
 				"uploads": "Preuzmi objave kanala u pozadini",
 				"watchLater": "Preuzmi „Gledaj poslije” u pozadini"
 			},
+			"chooseFromList": "Odaberite što preuzeti…",
 			"copyLink": "Kopiraj poveznicu",
 			"downloadFirst": "Preuzmi prvih {{count}}",
 			"downloadThisVideo": "Preuzmi ovaj videozapis · {{profileName}}",
@@ -145,7 +154,6 @@
 			"useExplore": "Koristi prijavu u Istraži"
 		},
 		"settings": {
-			"description": "Pregledavajte YouTube ili bilo koje drugo web-mjesto unutar Creelboxja i prijavite se za videozapise koji zahtijevaju račun.",
 			"idleUnload": "Oslobodi memoriju tijekom odsutnosti",
 			"idleUnloadDescription": "Nakon 5 minuta na drugoj kartici zatvara početnu stranicu ili stranicu pretraživanja YouTubea. Povratak je ponovno učitava, što traje nekoliko sekundi.",
 			"searchEngine": "Tražilica",
@@ -156,14 +164,41 @@
 			"signOutConfirm": "Odjavi me",
 			"signOutConfirmBody": "Time se brišu vaše prijave i podaci pregledavanja u Istraži, na svim web-mjestima. Preuzimanja koja zahtijevaju račun neće uspjeti dok se ponovo ne prijavite.",
 			"signOutConfirmTitle": "Odjaviti se iz Istraži?",
-			"signOutDescription": "Briše vaše prijave i podatke pregledavanja u Istraži, na svim web-mjestima.",
-			"title": "Istraži"
+			"signOutDescription": "Briše vaše prijave i podatke pregledavanja u Istraži, na svim web-mjestima."
+		},
+		"sniffer": {
+			"activeProfile": "Aktivni profil",
+			"detected_few": "Otkriveno: {{count}}",
+			"detected_one": "Otkriveno: {{count}}",
+			"detected_other": "Otkriveno: {{count}}",
+			"empty": "Na ovoj stranici nije pronađeno ništa za reprodukciju.",
+			"failed": "Nije bilo moguće pročitati ovu stranicu.",
+			"found_few": "{{count}} toka za reprodukciju na ovoj stranici",
+			"found_one": "{{count}} tok za reprodukciju na ovoj stranici",
+			"found_other": "{{count}} tokova za reprodukciju na ovoj stranici",
+			"open": "Tokovi na ovoj stranici",
+			"pickSome": "Odaberite tok iznad",
+			"pullOne": "Preuzmi {{title}}",
+			"pullSelected_few": "Preuzmi {{count}} odabrana",
+			"pullSelected_one": "Preuzmi {{count}} odabrani",
+			"pullSelected_other": "Preuzmi {{count}} odabranih",
+			"reading": "Čitanje stranice…",
+			"title": "Otkriveno na stranici"
 		},
 		"tabLabel": "Istraži",
+		"tabs": {
+			"aria": "Otvorene stranice",
+			"close": "Zatvori ovu stranicu",
+			"open": "Nova stranica",
+			"untitled": "Nova stranica"
+		},
 		"toolbar": {
 			"adBlock": {
 				"accountNote": "YouTube može praviti poteškoće blokatorima oglasa za prijavljene račune.",
 				"aria": "Blokator oglasa",
+				"blocked_few": "{{count}} blokirana zahtjeva na ovoj stranici",
+				"blocked_one": "{{count}} blokiran zahtjev na ovoj stranici",
+				"blocked_other": "{{count}} blokiranih zahtjeva na ovoj stranici",
 				"off": "Blokator oglasa: isključen — kliknite da ga uključite",
 				"on": "Blokator oglasa: uključen — kliknite da ga isključite",
 				"starting": "Blokator oglasa: pokreće se — kliknite da ga isključite",
@@ -172,20 +207,33 @@
 			"addressAria": "Adresa",
 			"addressPlaceholder": "Pretražite {{engine}} ili otvorite bilo koje web-mjesto (Vimeo, Instagram…)",
 			"aria": "Kontrole preglednika Istraži",
+			"autoDownload": {
+				"aria": "Automatsko preuzimanje kopiranih poveznica",
+				"hint": "Automatski preuzmi kopirane poveznice s profilom {{profileName}}"
+			},
 			"back": "Natrag",
 			"compactLayout": "Kompaktan raspored",
 			"download": "Preuzmi",
 			"downloadWithProfile": "Preuzmi · {{profileName}}",
+			"focus": "Kino fokus",
+			"focusExit": "Napusti kino fokus",
 			"forward": "Naprijed",
 			"fullLayout": "Prikaži puni raspored",
 			"grabUnavailable": "Otvorite videozapis, popis za reprodukciju ili kanal da biste ga preuzeli",
-			"home": "Početna stranica YouTubea",
+			"home": "Početna stranica Istraži",
 			"interactiveHint": "Interaktivno preuzimanje: odaberite format, titlove i više…",
+			"mute": "Isključi zvuk stranice",
 			"refusedHint": "Istraži ne može otvoriti tu adresu.",
 			"reload": "Ponovno učitaj",
+			"scheme": {
+				"insecure": "Nije šifrirano",
+				"none": "Stranica nije učitana",
+				"secure": "Šifrirana veza"
+			},
 			"searchTooLong": "Ta je pretraga predugačka.",
 			"thisVideo": "Ovaj videozapis",
 			"thisVideoHint": "Preuzmi samo ovaj videozapis s profilom {{profileName}}",
+			"unmute": "Uključi zvuk stranice",
 			"zoom": {
 				"hint": "Zumiranje stranice: {{percent}}%",
 				"in": "Povećaj",
@@ -257,6 +305,7 @@
 		"exploreSignOutFailed": "Odjava iz Istraži nije uspjela. Pokušajte ponovo.",
 		"filenameFolderTooDeep": "Ova je mapa preduboko za vaš sustav. Preuzimanje bi i dalje moglo propasti — odaberite plići put.",
 		"filenameTemplateCannotFit": "Naziv ovog videozapisa ne može sadržavati sve dijelove vašeg predloška pa je upotrijebljen zadani naziv.",
+		"folderPickerFailed": "Odabir mape nije se mogao otvoriti.",
 		"folderSelectFailed": "Odabir mape nije se mogao otvoriti.",
 		"hotkey": {
 			"alreadyQueued": "Već je u redu — kopija nije dodana",
@@ -362,6 +411,7 @@
 		}
 	},
 	"queue": {
+		"addUrl": "Dodaj URL",
 		"artifact": {
 			"companion": "Prateća",
 			"description": "Opis",
@@ -376,7 +426,7 @@
 		"attentionBadge_other": "{{count}} preuzimanja zahtijeva vašu pažnju",
 		"autoRemoveCompleted": {
 			"hint": "Uklanja svako preuzimanje s popisa nekoliko sekundi nakon završetka. Datoteke ostaju u vašoj mapi.",
-			"label": "Automatski ukloni završeno"
+			"label": "Automatsko čišćenje"
 		},
 		"cancelAllTitle": "Otkaži sva aktivna i nadolazeća preuzimanja",
 		"choice": {
@@ -410,19 +460,69 @@
 		},
 		"clearTitle": "Očisti završena preuzimanja",
 		"empty": "Ovdje će se prikazati preuzimanja u redu",
+		"emptyDescription": "Preuzimanja koja pokrenete iz okvira za URL, iz Istraži ili globalnim prečacem stižu ovdje.",
 		"filterAll": "Sve",
 		"filtersLabel": "Filtri statusa reda",
+		"find": {
+			"allSites": "Sva web-mjesta",
+			"clear": "Očisti",
+			"media": {
+				"all": "Sve vrste",
+				"audio": "Samo audio",
+				"subtitles": "Titlovi",
+				"video": "Video"
+			},
+			"mediaLabel": "Filtriraj po vrsti spremanja",
+			"noMatches": "Nijedno preuzimanje ne odgovara vašim filtrima",
+			"noMatchesDescription": "Pokušajte očistiti pretragu ili se prebaciti natrag na Sve.",
+			"placeholder": "Pretražite naslov, URL, format…",
+			"reset": "Poništi filtre",
+			"siteLabel": "Filtriraj po web-mjestu"
+		},
 		"globalActionsLabel": "Sve stavke",
-		"header": "Preuzimanja",
+		"inspector": {
+			"added": "Dodano",
+			"copied": "Kopirano",
+			"copyLink": "Kopiraj poveznicu",
+			"copyLogs": "Kopiraj dijagnostički zapisnik",
+			"details": "Pojedinosti",
+			"emptyDescription": "Odaberite redak da biste vidjeli odakle dolazi, što sprema i koje je datoteke izradio.",
+			"emptyTitle": "Ništa nije odabrano",
+			"errorTitle": "Prijenos nije bilo moguće dovršiti",
+			"files": "Datoteke ({{count}})",
+			"finished": "Završeno",
+			"format": "Format",
+			"inspectLogs": "Pregledaj zapisnike",
+			"label": "Pojedinosti preuzimanja",
+			"logs": "Zapisnici",
+			"missing": "Nedostaje",
+			"noFiles": "Još nema datoteka.",
+			"noLogs": "Još nema zapisa. Zapisnik obuhvaća trenutačnu sesiju i ne čuva se nakon ponovnog pokretanja.",
+			"notSet": "Nije postavljeno",
+			"off": "Isključeno",
+			"openFolder": "Otvori",
+			"progress": "Napredak",
+			"remove": "Ukloni",
+			"retryNow": "Pokušaj odmah",
+			"savingTo": "Spremanje u",
+			"source": "Izvor",
+			"sponsorBlock": "SponsorBlock",
+			"state": "Stanje",
+			"subtitles": "Titlovi",
+			"unknown": "Nepoznato"
+		},
+		"inspectorToggle": "Prikaži ili sakrij ploču s pojedinostima",
 		"item": {
 			"audioKept": "Zvuk nije uklonjen",
 			"audioKeptSubtitlesFailed": "Zvuk nije uklonjen · neki titlovi nisu uspjeli",
 			"cancel": "Otkaži",
 			"defaultError": "Preuzimanje nije uspjelo",
 			"openDestinationFolder": "Otvori odredišnu mapu",
+			"openDestinationFolderShort": "Prikaži",
 			"pause": "Pauziraj",
 			"pendingOnly": "Samo stavke na čekanju",
 			"pullNow": "Preuzmi odmah — preskoči red",
+			"pullNowShort": "Prioritet",
 			"qualityLimited": "Ograničeno na {{height}}p",
 			"qualityLimitedSubtitlesFailed": "Ograničeno na {{height}}p · neki titlovi nisu uspjeli",
 			"remove": "Ukloni",
@@ -442,7 +542,8 @@
 			"statusRunning": "Preuzimanje",
 			"subtitleLanguagesMissing": "Nema titlova na jezicima: {{languages}}",
 			"waitingForSite": "Čeka {{site}} do {{time}}",
-			"waitingHint": "{{site}} ograničava broj zahtjeva s ove veze. Creelbox dohvaća pojedinosti ove poveznice nakon {{time}} kako bi se ograničenje moglo ukloniti."
+			"waitingHint": "{{site}} ograničava broj zahtjeva s ove veze. Creelbox dohvaća pojedinosti ove poveznice nakon {{time}} kako bi se ograničenje moglo ukloniti.",
+			"waitingHintDownload": "{{site}} ograničava ovu vezu. Creelbox neće pokretati preuzimanja s web-mjesta {{site}} prije {{time}}, kako bi se ograničenje moglo ukloniti."
 		},
 		"listOffer": {
 			"dismiss": "Odbaci",
@@ -464,15 +565,57 @@
 			},
 			"hint": "Dodaje popis kao zaseban redak. Ovaj videozapis je izostavljen."
 		},
+		"pauseAll": "Pauziraj sve",
 		"pauseAllTitle": "Pauziraj svako aktivno preuzimanje i spriječi pokretanje novih",
 		"pausedBanner": "Red je pauziran — stavke na čekanju neće se pokrenuti dok ga ne nastavite",
+		"quickAdd": {
+			"cancel": "Odustani",
+			"confirm": "Dodaj u red",
+			"description": "Preuzima ga s aktivnim profilom. Zaslon za URL služi za potpuno postavljanje preuzimanja.",
+			"placeholder": "https://www.youtube.com/watch?v=…",
+			"profileLabel": "Preuzima se s",
+			"title": "Dodaj poveznicu u red",
+			"urlLabel": "Poveznica"
+		},
+		"resumeAll": "Nastavi sve",
 		"resumeAllTitle": "Nastavi pauzirana preuzimanja i dopusti redu da nastavi",
 		"resumeQueueAction": "Nastavi red",
-		"selectedActionsLabel": "Odabrane stavke",
-		"selectionSummary": "Odabrano: {{selected}} · ukupno: {{total}}",
+		"retryFailed_few": "Ponovi neuspjela ({{count}})",
+		"retryFailed_one": "Ponovi neuspjelo ({{count}})",
+		"retryFailed_other": "Ponovi neuspjelo ({{count}})",
+		"select": {
+			"all": "Odaberi svako prikazano preuzimanje",
+			"clear": "Očisti",
+			"count_few": "Odabrano: {{count}}",
+			"count_one": "Odabrano: {{count}}",
+			"count_other": "Odabrano: {{count}}",
+			"row": "Odaberi {{title}}"
+		},
+		"sort": {
+			"addedDesc": "Najnovije prvo",
+			"label": "Sortiraj red",
+			"progressDesc": "Napredak",
+			"sizeDesc": "Najveća veličina",
+			"statusAsc": "Status",
+			"titleAsc": "Naslov A–Ž"
+		},
+		"statusGroup": {
+			"active": "Aktivno",
+			"all": "Sve",
+			"done": "Dovršeno",
+			"error": "Pogreška",
+			"paused": "Pauzirano"
+		},
+		"statusStrip": {
+			"build": "Creelbox {{version}}",
+			"profile": "Profil: {{name}}",
+			"switchProfile": "Promijeni aktivni profil: {{name}}"
+		},
+		"summaryBar": "Aktivno: {{active}} • Pauzirano: {{paused}} • Dovršeno: {{done}} • Pogreške: {{error}}",
 		"tabLabel": "Preuzimanja",
 		"tabTip": "Preuzimanja su sada na kartici Preuzimanja — otvorite je kad god želite pratiti napredak.",
 		"table": {
+			"actions": "Radnje",
 			"added": "Dodano",
 			"artifacts": "Artefakti",
 			"columnDropped": "Stupac {{column}} je spušten.",
@@ -495,6 +638,14 @@
 			"sortBy": "Sortiraj po: {{label}}",
 			"status": "Status",
 			"title": "Naslov"
+		},
+		"totalCount_few": "Ukupno: {{count}}",
+		"totalCount_one": "Ukupno: {{count}}",
+		"totalCount_other": "Ukupno: {{count}}",
+		"view": {
+			"cards": "Prikaži kao kartice",
+			"label": "Način prikaza preuzimanja",
+			"table": "Prikaži kao tablicu"
 		}
 	},
 	"releaseNotes": {
@@ -526,6 +677,10 @@
 			"downloadFailed": {
 				"body": "Provjerite internetsku vezu pa pokušajte ponovo.",
 				"title": "Nije bilo moguće preuzeti ono što Creelbox treba"
+			},
+			"downloadStalled": {
+				"body": "Vaša veza s poslužiteljem za preuzimanje je prespora ili se stalno prekida. Pokušajte ponovo.",
+				"title": "Preuzimanje je stalo"
 			},
 			"extractFailed": {
 				"body": "Pokušajte ponovo da ga preuzmete iznova.",
@@ -581,7 +736,6 @@
 		"title": "Postavljanje treba vašu pomoć"
 	},
 	"selectionOrder": {
-		"editorTitle": "Kako ovaj profil bira",
 		"rank": {
 			"aacFileType": {
 				"label": "AAC audio",
@@ -681,6 +835,128 @@
 		"whyLabel": "Zašto ovaj?",
 		"whyTitle": "Zašto je profil odabrao ovo"
 	},
+	"settings": {
+		"appearance": {
+			"aboutDesc": "Verzija i licencija, dijeljenje i prijava problema.",
+			"language": "Jezik",
+			"languageDesc": "Creelbox govori pedeset jezika.",
+			"theme": "Tema",
+			"themeCycleSub": "Gumb na bočnoj traci mijenja istu postavku",
+			"themeDarkSub": "Tamna tinta programa Creelbox",
+			"themeDesc": "Pratite sustav ili odaberite svijetlu ili tamnu temu. Gumb na bočnoj traci mijenja istu postavku.",
+			"themeLightSub": "Čista menta i bijela",
+			"themeSystemSub": "Prati izgled OS-a",
+			"zoom": "Veličina sučelja",
+			"zoomDesc": "Skalira svaki zaslon."
+		},
+		"autoSaved": "Automatski spremljeno",
+		"behavior": {
+			"reportsFootnote": "Sprema vaše zapisnike i podatke o aplikaciji u jednu datoteku u mapi Preuzimanja, spremnu za prilaganje GitHub prijavi. Naziv vaše korisničke mape se uklanja; poveznice i naslovi videozapisa ostaju."
+		},
+		"files": {
+			"resetDefault": "Vrati na zadano"
+		},
+		"groups": {
+			"about": "O programu Creelbox",
+			"appearance": "Izgled",
+			"atOnce": "Istodobno",
+			"connection": "Veza",
+			"cookies": "Kolačići",
+			"explore": "Istraži",
+			"failures": "Kad nešto pođe po zlu",
+			"files": "Nazivi i mape",
+			"media": "Postavke medija",
+			"pacing": "Tempo",
+			"playlists": "Popisi za reprodukciju",
+			"shortcut": "Prečac",
+			"speed": "Brzina",
+			"whileRunning": "Tijekom rada"
+		},
+		"nav": {
+			"about": "O programu",
+			"appearance": "Izgled",
+			"behavior": "Ponašanje",
+			"cookies": "Kolačići",
+			"downloads": "Preuzimanja",
+			"explore": "Istraži",
+			"files": "Datoteke i mape",
+			"heading": "Postavke",
+			"label": "Odjeljci postavki",
+			"network": "Mreža",
+			"playlists": "Popisi za reprodukciju",
+			"profiles": "Profili"
+		},
+		"navGroup": {
+			"browser": "Preglednik i prijava",
+			"engine": "Mehanizam i mreža",
+			"general": "Općenito",
+			"system": "Sustav"
+		},
+		"navPill": {
+			"all": "Sve",
+			"hidden": "Skriveno",
+			"off": "Isključeno"
+		},
+		"network": {
+			"pacingValuesSub": "Vrijednosti su u sekundama"
+		},
+		"savedFlash": "Spremljeno ✓",
+		"search": {
+			"clear": "Očisti",
+			"empty": "Ništa u postavkama ne odgovara upitu „{{query}}”.",
+			"placeholder": "Pretraži postavke… (Ctrl+F)",
+			"resultsCount_few": "Pronađena {{count}} odjeljka — uredite izravno u nastavku.",
+			"resultsCount_one": "Pronađen {{count}} odjeljak — uredite izravno u nastavku.",
+			"resultsCount_other": "Pronađeno {{count}} odjeljaka — uredite izravno u nastavku.",
+			"resultsHeading": "Rezultati pretrage za „{{query}}”"
+		},
+		"sections": {
+			"about": {
+				"lede": "Što je ovo i kako nam možete javiti nešto o programu.",
+				"title": "O programu"
+			},
+			"appearance": {
+				"lede": "Kako prozor izgleda i kojim jezikom govori.",
+				"title": "Izgled"
+			},
+			"behavior": {
+				"lede": "Što aplikacija radi tijekom rada i što ostavlja za sobom.",
+				"title": "Ponašanje"
+			},
+			"cookies": {
+				"lede": "Kako Creelbox dokazuje web-mjestu da ste prijavljeni.",
+				"title": "Kolačići"
+			},
+			"downloads": {
+				"lede": "Koliko se zadataka izvodi istodobno i što se događa kad neki ne uspije.",
+				"title": "Preuzimanja"
+			},
+			"explore": {
+				"lede": "Preglednik ugrađen u Creelbox i prijava koju čuva.",
+				"title": "Istraži"
+			},
+			"files": {
+				"lede": "Kako se naziva dovršeno preuzimanje i gdje se sprema.",
+				"title": "Datoteke i mape"
+			},
+			"network": {
+				"lede": "Kako zahtjevi napuštaju ovo računalo i kojom brzinom odlaze.",
+				"title": "Mreža"
+			},
+			"playlists": {
+				"lede": "Koliki dio dugog popisa Creelbox pregleda prije vašeg odabira.",
+				"title": "Popisi za reprodukciju"
+			},
+			"profiles": {
+				"lede": "Koji zapis i koju sliku Creelbox prvo odabire.",
+				"title": "Profili"
+			}
+		},
+		"stepper": {
+			"decrease": "Manje: {{label}}",
+			"increase": "Više: {{label}}"
+		}
+	},
 	"share": {
 		"copied": "Kopirano!",
 		"copyLink": "Kopiraj poveznicu",
@@ -744,6 +1020,7 @@
 		"remintingToken": "Ponovna priprema YouTube preuzimanja…",
 		"retryingSponsorBlock": "SponsorBlock nije dostupan, ponovni pokušaj ({{attempt}}/{{total}})…",
 		"retryingTransfer": "Veza je zastala, ponovni pokušaj ({{attempt}}/{{total}})…",
+		"retryingWithoutSignIn": "Ponovni pokušaj bez vaše prijave u Istraži…",
 		"signingInWithExplore": "Prijava vašim računom iz Istraži…",
 		"sleepingBetweenRequests": "Čekanje {{seconds}} s radi izbjegavanja ograničenja…",
 		"startingYtdlp": "Pokretanje mehanizma za preuzimanje…",
@@ -779,12 +1056,17 @@
 		"tooltip": "Creelbox"
 	},
 	"update": {
+		"availablePill": "v{{version}} spremna",
+		"checkFailed": "Nije bilo moguće provjeriti ažuriranja",
+		"checkForUpdates": "Provjeri ažuriranja",
+		"checking": "Provjera…",
 		"copied": "Naredba kopirana u međuspremnik",
 		"copy": "Kopiraj naredbu u međuspremnik",
 		"dismiss": "Odbaci obavijest o ažuriranju",
 		"download": "Preuzmi ↗",
 		"downloadDmg": "Preuzmi DMG ↗",
 		"downloading": "Preuzimanje…",
+		"downloadingPercent": "Preuzimanje {{percent}}%",
 		"install": "Instaliraj i ponovo pokreni",
 		"installFailed": "Ažuriranje nije uspjelo",
 		"message": {
@@ -796,6 +1078,7 @@
 		},
 		"retry": "Pokušaj ponovo",
 		"runAndRestart": "Pokreni i ponovo pokreni",
+		"upToDate": "Ažurirano",
 		"upgrading": "Nadogradnja…"
 	},
 	"videoCard": {
@@ -805,25 +1088,41 @@
 		"titlePlaceholder": "Učitavanje…"
 	},
 	"videoCodec": {
-		"auto": "Automatski",
-		"description": "Koji se kodek prvi uzima među tokovima iste visine. Automatski zadržava vlastiti redoslijed yt-dlp-a, koji favorizira AV1, najmanji; H.264 se reproducira na starijim televizorima i telefonima.",
+		"auto": "Automatski (prvo AV1)",
+		"description": "Koji se kodek prvi uzima među tokovima iste visine. Automatski zadržava redoslijed programa Creelbox: prvo AV1, najmanje datoteke, zatim VP9; H.264 se reproducira na starijim televizorima i telefonima.",
 		"h264": "Prvo H.264",
 		"label": "Video kodek",
 		"smartTv": "Smart TV uvijek uzima H.264.",
 		"vp9": "Prvo VP9"
 	},
 	"wizard": {
+		"blueprint": {
+			"batchFootnote": "Svaki videozapis zasebno razrješava odabranu razinu",
+			"collagePill": "{{selected}} / {{total}} videozapisa",
+			"downloadNow": "Preuzmi odmah",
+			"items": "Stavke",
+			"itemsCount": "{{selected}} od {{total}} videozapisa",
+			"loadedCount": "Popis za reprodukciju (učitano: {{count}})",
+			"mixedProfiles": "Mješoviti profili ({{count}})",
+			"none": "Nema",
+			"noneSelected": "Ništa nije odabrano",
+			"off": "Isključeno",
+			"perItem": "Po stavci",
+			"perProfileFolders": "Mapa svakog profila",
+			"pillWithSize": "Nacrt · {{size}}",
+			"probedReady": "Provjereno i spremno",
+			"queueNowCount_few": "Stavi {{count}} stavke u red odmah",
+			"queueNowCount_one": "Stavi {{count}} stavku u red odmah",
+			"queueNowCount_other": "Stavi {{count}} stavki u red odmah",
+			"sbChapters": "Poglavlja",
+			"sbRemove": "Ukloni",
+			"sbWithCount": "{{mode}} ({{count}})",
+			"singleFootnote": "Koristi vaš odabrani format i mogućnosti spremanja",
+			"singleItem": "1 videozapis",
+			"singleTag": "Pojedinačno",
+			"trigger": "Nacrt"
+		},
 		"bulk": {
-			"acceptedCount": "Spremno",
-			"description": "Zalijepite URL-ove videozapisa, popisa za reprodukciju, kanala, pretraga ili zvuka. Creelbox će ukloniti duplikate prije stavljanja u red.",
-			"emptyPreview": "Zalijepite jedan ili više URL-ova za pregled skupa.",
-			"ignoredCount": "Zanemareno",
-			"needsAtLeastOne": "Dodajte barem jedan podržani URL za nastavak.",
-			"reject": {
-				"duplicate": "Duplikat"
-			},
-			"textareaLabel": "Popis URL-ova",
-			"textareaPlaceholder": "https://video.example/one\nhttps://video.example/two\nhttps://video.example/three",
 			"title": "Više URL-ova"
 		},
 		"confirm": {
@@ -847,7 +1146,6 @@
 			"labelSize": "Veličina",
 			"labelSubtitles": "Titlovi",
 			"labelVideo": "Video",
-			"landIn": "Vaša će datoteka biti spremljena u",
 			"landInMultiProfile_few": "Datoteke će biti spremljene u {{count}} odredišta u nastavku",
 			"landInMultiProfile_one": "Datoteka će biti spremljena u odredište u nastavku",
 			"landInMultiProfile_other": "Datoteke će biti spremljene u {{count}} odredišta u nastavku",
@@ -856,8 +1154,9 @@
 			"profileBreakdownCount_one": "{{count}} stavka",
 			"profileBreakdownCount_other": "{{count}} stavki",
 			"profileBreakdownHeading": "Profili u ovom skupu",
-			"pullIt": "Preuzmi! ↓",
-			"pullItTooltip": "Preskače red — počinje odmah i izvodi se uz ostala aktivna preuzimanja",
+			"queueCountButton_few": "Stavi {{count}} stavke u red",
+			"queueCountButton_one": "Stavi {{count}} stavku u red",
+			"queueCountButton_other": "Stavi {{count}} stavki u red",
 			"readyHeadline": "Spremno za preuzimanje!",
 			"sizeUnknown": "Nepoznato",
 			"subtitleEmbedAudioOnly": "Ugradnja titlova promijenjena je u zasebnu datoteku — audio zapisi ne podržavaju ugrađene tokove titlova.",
@@ -875,11 +1174,16 @@
 			"music": "Glazba",
 			"pictures": "Slike",
 			"subfolder": {
+				"hint": "Drži popise za reprodukciju i skupove uredno organiziranima",
 				"invalid": "Naziv mape sadrži nevažeće znakove",
 				"placeholder": "npr. predavanja",
 				"toggle": "Spremi u podmapu"
 			},
 			"videos": "Filmovi"
+		},
+		"footer": {
+			"skipToSave": "Preskoči na Spremanje i red",
+			"stepProgress": "Korak {{current}} od {{total}}"
 		},
 		"formats": {
 			"audio": "Audio",
@@ -896,6 +1200,10 @@
 				"enableRetryCta": "Uključi kolačiće i pokušaj ponovo",
 				"heading": "Provjera je ograničena",
 				"retryCta": "Pokušaj ponovo"
+			},
+			"codecFilter": {
+				"all": "Sve",
+				"label": "Prikaži jedan kodek"
 			},
 			"convert": {
 				"bitrate": "Brzina prijenosa",
@@ -1042,16 +1350,29 @@
 			"resolutionUnknown": "Nepoznata razlučivost",
 			"savesAs": {
 				"label": "Sprema se kao",
-				"reset": "WebM ne podržava {{codec}} pa je vrsta datoteke vraćena na Automatski.",
-				"value": "Sprema se kao .{{ext}}"
+				"reset": "WebM ne podržava {{codec}} pa je vrsta datoteke vraćena na Automatski."
 			},
 			"sizeUnknown": "Veličina nepoznata",
-			"skipToConfirm": "Preskoči na potvrdu",
-			"skipToConfirmTooltip": "Koristi vaše spremljene postavke za sve preostale korake. Da biste promijenili postavku, nastavite korak po korak — vaš će odabir biti spremljen za sljedeći put.",
 			"sniffing": "Traženje najboljih formata za vas…",
+			"table": {
+				"bitrate": "Brzina prijenosa",
+				"choose": "Odaberite tok",
+				"codec": "Kodek",
+				"details": "Pojedinosti",
+				"fps": "FPS",
+				"notes": "Napomene",
+				"quality": "Kvaliteta",
+				"range": "Raspon",
+				"resolution": "Razlučivost",
+				"size": "Veličina"
+			},
 			"total": "Ukupno",
 			"video": "Video",
 			"withAudio": "sa zvukom"
+		},
+		"header": {
+			"backToExplore": "Istraži",
+			"backToUrlDeck": "URL ploča"
 		},
 		"listPrompt": {
 			"backgroundHint": "S profilom {{profileName}}. Ako ima više od {{count}} videozapisa, Preuzimanja pitaju koliko ih preuzeti.",
@@ -1087,6 +1408,10 @@
 			"videoLabel": "Samo ovaj videozapis",
 			"videoPickHint": "Postavite samo videozapis koji ste otvorili. Popis se ne učitava.",
 			"withProfile": "Profil: {{profileName}}"
+		},
+		"options": {
+			"outputTitle": "Mogućnosti izlaza i metapodataka",
+			"sponsorBlockTitle": "Filtriranje SponsorBlockom"
 		},
 		"output": {
 			"embedChapters": {
@@ -1172,12 +1497,8 @@
 			"durationUnknown": "uživo",
 			"heading": "Stavke popisa za reprodukciju",
 			"headingGeneric": "Videozapisi za preuzimanje",
-			"itemCountAudio_few": "{{count}} zapisa",
-			"itemCountAudio_one": "{{count}} zapis",
-			"itemCountAudio_other": "{{count}} zapisa",
-			"itemCountBulk_few": "{{count}} URL-a",
-			"itemCountBulk_one": "{{count}} URL",
-			"itemCountBulk_other": "{{count}} URL-ova",
+			"inlineBatchDefault": "Zadano za skup",
+			"inlineProfilesToggle": "Ugrađeni profili po stavci",
 			"itemCount_few": "{{count}} videozapisa",
 			"itemCount_one": "{{count}} videozapis",
 			"itemCount_other": "{{count}} videozapisa",
@@ -1200,6 +1521,7 @@
 			"probeLimitAlertTitle": "Pregled popisa za reprodukciju je ograničen",
 			"probeLimitAlertTitleGeneric": "Pregled je ograničen",
 			"rangeApply": "Primijeni raspon",
+			"rangeApplyShort": "Primijeni",
 			"rangeFrom": "Od",
 			"rangeTo": "Do",
 			"removeFromListCount_few": "Ukloni s popisa ({{count}})",
@@ -1209,12 +1531,16 @@
 			"removedCount_one": "Uklonjeno: {{count}}",
 			"removedCount_other": "Uklonjeno: {{count}}",
 			"restore": "Vrati",
+			"rowSelectionTip": "Savjet: Kliknite bilo koji redak za uključivanje ili isključivanje odabira",
+			"searchClear": "Očisti pretragu",
+			"searchEmptyDesc": "Pokušajte s drugom ključnom riječi ili očistite filtar da biste prikazali sve učitane stavke.",
+			"searchEmptyTitle": "Nema odgovarajućih stavki",
+			"searchPlaceholder": "Filtrirajte zapise na popisu po pjesmi, izvođaču ili URL-u…",
 			"selectAll": "Odaberi sve",
 			"selectNone": "Poništi odabir",
-			"selectedCount_few": "Odabrano: {{count}}",
-			"selectedCount_one": "Odabrano: {{count}}",
-			"selectedCount_other": "Odabrano: {{count}}",
+			"selectedTotalTag": "Odabrano {{selected}} od {{total}}",
 			"sortApi": "Redoslijed popisa",
+			"sortDurationAsc": "Najkraće",
 			"sortFetchingDates": "Dohvaćanje datuma otpremanja…",
 			"sortLabel": "Sortiraj",
 			"sortUploadAsc": "Najstarije prvo",
@@ -1234,6 +1560,7 @@
 			"itemCount_few": "{{count}} stavke",
 			"itemCount_one": "{{count}} stavka",
 			"itemCount_other": "{{count}} stavki",
+			"selectedCount": "Odabrano: {{count}}",
 			"subhead": "Svaki videozapis zasebno razrješava odabranu razinu — raznorodni popisi za reprodukciju rade bez iznenađenja."
 		},
 		"playlistProfiles": {
@@ -1257,7 +1584,6 @@
 			"action": {
 				"changeGlobalShort": "Promijeni globalno",
 				"chooseFolder": "Odaberi odredišnu mapu",
-				"chooseIcon": "Odaberi ikonu profila",
 				"removeLanguage": "Ukloni {{code}}",
 				"reset": "Vrati profil",
 				"resetDisabledHint": "Ovaj profil već koristi ugrađene postavke",
@@ -1297,6 +1623,7 @@
 			},
 			"dialogDescription": "Jedno višekratno postavljanje za brzo preuzimanje, više URL-ova i popise za reprodukciju.",
 			"dialogTitle": "Profil preuzimanja",
+			"dialogTitleNamed": "Uredi profil — {{profileName}}",
 			"error": {
 				"changeGlobalDestination": "Globalno odredište nije bilo moguće promijeniti.",
 				"folderPicker": "Odabir mape nije se mogao otvoriti. Unesite putanju ručno.",
@@ -1309,10 +1636,11 @@
 				"goal": "Optimiziraj za",
 				"icon": "Ikona profila",
 				"languages": "Jezici",
-				"name": "Naziv profila",
 				"nameAndIcon": "Naziv i ikona profila",
 				"nativeAudio": "Izvorni zvuk",
 				"overridePath": "Putanja zamjene profila",
+				"pinToUrl": "Prikvači na brze profile URL-a",
+				"pinToUrlHint": "Prikaži u traci za prebacivanje jednim klikom na zaslonu URL-a (maks. {{count}})",
 				"quality": "Kvaliteta",
 				"resolution": "Razlučivost",
 				"source": "Izvor",
@@ -1332,6 +1660,7 @@
 					"tag": "MP4 · H.264"
 				}
 			},
+			"howProfilePicks": "Kako ovaj profil bira",
 			"icon": {
 				"archive": "Arhiva",
 				"audio": "Audio",
@@ -1344,6 +1673,7 @@
 				"podcast": "Podcast",
 				"video": "Video"
 			},
+			"iconSelected": "Ikona: {{label}}",
 			"mediaMode": {
 				"audioOnly": {
 					"description": "Glazba ili podcasti"
@@ -1369,13 +1699,13 @@
 				"subtitlesOnly": "Ovaj profil stavlja u red samo datoteke s titlovima. Video, zvuk, SponsorBlock i pretvorba medija se preskaču."
 			},
 			"panel": {
-				"advanced": {
-					"description": "Profili nasljeđuju globalno odredište osim ako postavite zamjenu profila.",
-					"title": "Napredne mogućnosti"
-				},
 				"downloadType": {
 					"description": "Odaberite primarni način preuzimanja.",
 					"title": "Vrsta preuzimanja"
+				},
+				"extras": {
+					"description": "Dodatne datoteke koje ovaj profil zapisuje i dijelovi koje preskače.",
+					"title": "Dodaci"
 				},
 				"identity": {
 					"description": "Naziv i ikona prikazani u brzom preuzimanju, Više URL-ova i popisima profila.",
@@ -1386,6 +1716,10 @@
 					"enabledCount_one": "Uključeno: {{count}}",
 					"enabledCount_other": "Uključeno: {{count}}",
 					"title": "Mogućnosti izlaza"
+				},
+				"saving": {
+					"description": "Gdje ovaj profil sprema i koji naziv dobiva svaka datoteka.",
+					"title": "Gdje se sprema"
 				},
 				"sponsorBlock": {
 					"title": "SponsorBlock"
@@ -1410,6 +1744,17 @@
 				"manualAndAuto": "Ručni i automatski",
 				"manualFirst": "Prvo ručni, zatim automatski",
 				"manualOnly": "Samo ručni"
+			},
+			"tabBadge": {
+				"audio": "Audio",
+				"best": "Najbolje",
+				"subtitles": "Titlovi"
+			},
+			"tabs": {
+				"basics": "Osnove i mediji",
+				"extras": "Dodaci i SB",
+				"save": "Gdje se sprema",
+				"subtitles": "Titlovi"
 			}
 		},
 		"profileSwitchRow": {
@@ -1423,10 +1768,6 @@
 				"saveTo": "mapa",
 				"sponsorBlock": "SponsorBlock",
 				"subtitles": "titlovi"
-			},
-			"callout": {
-				"body": "Titlovi, SponsorBlock, dodaci poput sličice, mapa i naziv datoteke prije su bili zasebni koraci. Kliknite redak da ga promijenite.",
-				"title": "Sve ostale postavke sada su na ovoj stranici"
 			},
 			"changeFormat": "Promijeni format",
 			"changed": "Promijenjeno u odnosu na {{profile}}: {{areas}}. Vrijedi samo za ovo preuzimanje.",
@@ -1444,7 +1785,6 @@
 				"sponsorBlock": "SponsorBlock",
 				"subtitles": "Titlovi"
 			},
-			"rowsHeading": "Sve ostalo",
 			"save": {
 				"action": "Spremi profil",
 				"description": "Zadržava ove postavke kao profil koji možete odabrati sljedeći put. Vaš profil brzog preuzimanja ostaje isti.",
@@ -1497,17 +1837,21 @@
 		"steps": {
 			"confirm": "Potvrda",
 			"folder": "Spremi",
+			"formatAndQuality": "Format i kvaliteta",
 			"formats": "Format",
+			"options": "SponsorBlock i izlaz",
 			"output": "Izlaz",
 			"playlistItems": "Popis",
 			"playlistItemsGeneric": "Videozapisi",
 			"playlistPresets": "Kvaliteta",
 			"playlistProfiles": "Profili",
 			"review": "Pregled",
+			"saveAndQueue": "Spremanje i red",
 			"sponsorblock": "SponsorBlock",
 			"subtitles": "Titlovi",
 			"url": "URL"
 		},
+		"stepsNav": "Koraci preuzimanja",
 		"subtitles": {
 			"autoAssNote": "Automatski titlovi spremit će se kao SRT umjesto ASS — za YouTube videozapise očišćeni su od dupliciranja klizećih natpisa, što naš ASS pretvarač još ne može replicirati.",
 			"autoBadge": "Auto",
@@ -1531,9 +1875,21 @@
 			"sectionAuto": "Automatski generirani",
 			"sectionManual": "Ručni"
 		},
+		"summary": {
+			"estimated": "Procijenjeno",
+			"extras": "Dodaci",
+			"format": "Format",
+			"label": "Što će ovo preuzimanje učiniti",
+			"notSet": "Nije postavljeno",
+			"savingTo": "Spremanje u",
+			"sponsorBlock": "SponsorBlock",
+			"subtitles": "Titlovi",
+			"unknownSize": "Nepoznato",
+			"untitled": "Još nije provjereno"
+		},
 		"tabsNavAria": "Navigacija profila preuzimanja",
+		"title": "Interaktivno preuzimanje",
 		"url": {
-			"advanced": "Napredno",
 			"autoRemoveCompleted": {
 				"description": "Uklanja preuzimanje s popisa Preuzimanja nekoliko sekundi nakon završetka. Datoteke ostaju u vašoj mapi; neuspjela i otkazana preuzimanja ostaju na popisu.",
 				"label": "Ukloni završena preuzimanja"
@@ -1543,8 +1899,6 @@
 				"label": "Ponovi neuspjela preuzimanja",
 				"unit": "puta"
 			},
-			"bulkButton": "Više URL-ova",
-			"bulkTooltip": "Dodajte i stavite u red više URL-ova.",
 			"clearAria": "Očisti URL",
 			"clipboard": {
 				"autofilledLink": "Poveznica dodana iz međuspremnika",
@@ -1554,10 +1908,8 @@
 				},
 				"noLink": "U međuspremniku nema poveznice",
 				"readFailed": "Međuspremnik nije moguće pročitati — zalijepite poveznicu u polje",
-				"replacedLink": "Zamijenjeno kopiranom poveznicom",
 				"toggle": "Prati međuspremnik",
-				"toggleDescription": "Automatski ispunjava polje URL-a kad kopirate poveznicu na videozapis.",
-				"undo": "Poništi"
+				"toggleDescription": "Automatski ispunjava polje URL-a kad kopirate poveznicu na videozapis."
 			},
 			"closeToTray": {
 				"toggle": "Sakrij u traku pri zatvaranju",
@@ -1582,7 +1934,6 @@
 				"clear": "Očisti",
 				"enabledButNoBrowser": "Odaberite preglednik za korištenje kolačića",
 				"enabledButNoFile": "Odaberite datoteku za korištenje kolačića",
-				"exploreDescription": "Koristi vašu prijavu u Istraži samo kad je preuzimanje treba.",
 				"exploreDisabled": "Kartica Istraži je isključena pa preuzimanja ne koriste vašu prijavu u Istraži. Uključite je pod Istraži u nastavku.",
 				"extensionChrome": "Proširenje Get cookies.txt LOCALLY (Chrome)",
 				"extensionFirefox": "cookies.txt (Firefox)",
@@ -1590,14 +1941,71 @@
 				"helpLink": "Kako izvesti kolačiće?",
 				"openExplore": "Otvori Istraži",
 				"placeholder": "Nije odabrana datoteka",
+				"profileHelp": "Za preglednik koji nije na popisu, kao što su Floorp, Helium ili Falkon, odaberite onaj na kojem se temelji (Firefox ili Chromium) i odaberite njegovu mapu profila. Ako ne vidite mapu, upišite njezinu putanju u dijaloškom okviru mape.",
+				"profileHiddenLinux": "Mape profila su skrivene: pritisnite Ctrl+H u dijaloškom okviru mape da biste ih prikazali.",
+				"profileLabel": "Mapa profila (neobavezno)",
+				"profilePlaceholder": "Zadani profil preglednika",
 				"recommended": "Preporučeno",
 				"risk": "Rizik: cookies.txt sadrži sve prijavljene sesije tog preglednika — čuvajte ga privatnim.",
+				"signInStoppedWorking": "{{site}} je prestao raditi s vašom prijavom",
+				"signInStoppedWorkingDetail": "Preuzimanja s web-mjesta {{site}} sada se izvode bez prijave. Ponovo se prijavite na {{site}} u kartici <explore>Istraži</explore> i Creelbox će koristiti tu prijavu.",
 				"sourceBrowser": "Preglednik",
 				"sourceExplore": "Prijava u Istraži",
 				"sourceFile": "Datoteka",
 				"sourceLabel": "Izvor kolačića",
 				"sourceOff": "Isključeno",
-				"toggleDescription": "Pomaže kod videozapisa koje može gledati vaš račun, poput privatnih videozapisa."
+				"toggleDescription": "Pomaže kod videozapisa koje može gledati vaš račun, poput privatnih videozapisa.",
+				"useSignInAgain": "Ponovo koristi moju prijavu"
+			},
+			"deck": {
+				"allProfiles": "Svih {{count}} profila i prilagođeni",
+				"autoDownloadHint": "Poveznica koju kopirate pokreće se odmah s profilom {{profileName}}",
+				"autoDownloadTitle": "Automatsko preuzimanje kopiranih poveznica",
+				"batchPlaceholder": "Zalijepite više URL-ova (jedan po retku) — Creelbox automatski uklanja duplikate…",
+				"batchPull_few": "Preuzmi {{count}} URL-a",
+				"batchPull_one": "Preuzmi {{count}} URL",
+				"batchPull_other": "Preuzmi {{count}} URL-ova",
+				"batchReady_few": "Spremna {{count}} URL-a",
+				"batchReady_one": "Spreman {{count}} URL",
+				"batchReady_other": "Spremno {{count}} URL-ova",
+				"batchRemove": "Ukloni {{url}}",
+				"batchScope": "Primjenjuje aktivni profil na svaku stavku",
+				"clipboardDismiss": "Odbaci",
+				"clipboardTitle": "Poveznica u međuspremniku",
+				"clipboardUse": "Upotrijebi poveznicu",
+				"dedupe_few": "Uklonjena {{count}} duplikata",
+				"dedupe_one": "Uklonjen {{count}} duplikat",
+				"dedupe_other": "Uklonjeno {{count}} duplikata",
+				"headingAccent": "preuzmite čisto.",
+				"headingLead": "Ubaci poveznicu,",
+				"modeBatch": "Skupno lijepljenje",
+				"modeLabel": "Jedna poveznica ili popis",
+				"modeSmart": "Pametni URL",
+				"output": "Izlaz",
+				"peekEntries_few": "{{count}} stavke",
+				"peekEntries_one": "{{count}} stavka",
+				"peekEntries_other": "{{count}} stavki",
+				"peekFailed": "Nije bilo moguće pročitati ovu poveznicu. Gumbi u nastavku i dalje rade.",
+				"peekLooking": "Čitanje poveznice…",
+				"peekPickTracks": "Odaberite zapise",
+				"peekSizeApprox": "~{{size}} procj.",
+				"peekWillPull": "Preuzet će se: {{what}}",
+				"pinnedDockCount": "Prikvačeno {{used}} / {{total}}",
+				"pinnedDockMeta": "Povucite kartice ovamo za promjenu redoslijeda • Kliknite pribadaču na bilo kojem profilu u nastavku",
+				"pinnedDockTitle": "Brzi profili URL-a — prebacivanje jednim klikom",
+				"placeholder": "Zalijepite bilo koji URL — ili više poveznica (jednu po retku)…",
+				"pullsClear": "Očisti dovršeno",
+				"pullsMore_few": "Još {{count}} u Preuzimanjima",
+				"pullsMore_one": "Još {{count}} u Preuzimanjima",
+				"pullsMore_other": "Još {{count}} u Preuzimanjima",
+				"pullsOpen": "Otvori Preuzimanja",
+				"pullsTitle": "Aktivna i nedavna preuzimanja",
+				"quickProfiles": "Brzi profili — prebacivanje jednim klikom",
+				"ready": "YouTube i više od 2000 web-mjesta spremni",
+				"smartDisabledHint": "Skupni način ostaje uključen dok je u polju više poveznica.",
+				"subtitle": "Zalijepite pojedinačni videozapis, popis za reprodukciju ili više URL-ova — Creelbox se automatski prilagođava.",
+				"switchProfile": "Promijeni profil",
+				"title": "URL ploča za preuzimanje"
 			},
 			"downloadConnections": {
 				"description": "Ubrzava velika preuzimanja dohvaćanjem više dijelova videozapisa odjednom. Veće vrijednosti povećavaju vjerojatnost da vas web-mjesto ograniči.",
@@ -1642,8 +2050,6 @@
 				"globalLabel": "Globalni prečac",
 				"recording": "Pritisnite tipke…",
 				"reset": "Vrati na zadano",
-				"sectionDescription": "Preuzmite bilo koju poveznicu koju kopirate, iz bilo koje aplikacije, bez otvaranja Creelboxja.",
-				"sectionTitle": "Globalni prečac",
 				"test": "Testiraj",
 				"toggle": "Uključi globalni prečac",
 				"toggleDescriptionDetail": "Kopirajte poveznicu na videozapis u bilo kojoj aplikaciji i pritisnite prečac: Creelbox je stavlja u red s vašim aktivnim profilom, bez prebacivanja prozora. Poveznica na videozapis u popisu za reprodukciju preuzima videozapis."
@@ -1659,9 +2065,7 @@
 				"label": "Ograničenje brzine preuzimanja",
 				"off": "Isključeno"
 			},
-			"mascotBusy": "Preuzimam u pozadini… mogu raditi više stvari odjednom 😎",
 			"mascotCollection": "Brzo preuzimanje stavlja u red učitane stavke s profilom {{profileName}}. Interaktivno vam omogućuje da prvo pregledate ili odaberete stavke.",
-			"mascotIdle": "Zalijepite poveznicu i pustite da je Creelbox preuzme ✨",
 			"mascotSingle": "Brzo pokreće jedno preuzimanje s profilom {{profileName}}. Za jednokratne promjene upotrijebite Interaktivno.",
 			"mascotVideoInList": "Ova poveznica navodi videozapis i popis u kojem se nalazi: preuzmite samo videozapis ili popis.",
 			"nativeAudioPreference": {
@@ -1699,11 +2103,9 @@
 				}
 			},
 			"openedLink": {
-				"added": "Poveznica otvorena u aplikaciji Creelbox",
-				"replaced": "Zamijenjeno poveznicom otvorenom u aplikaciji Creelbox"
+				"added": "Poveznica otvorena u aplikaciji Creelbox"
 			},
 			"pasteLink": "Zalijepi poveznicu",
-			"placeholder": "https://...",
 			"playlistProbeLimit": {
 				"current": "Trenutačno ograničenje: {{count}} stavki",
 				"custom": "Prilagođeno…",
@@ -1740,11 +2142,16 @@
 				"to": "do"
 			},
 			"profile": {
+				"active": "Aktivno",
 				"activeLabel": "Aktivni profil",
+				"activeUnpinned": "Aktivno: {{profileName}} (nije prikvačeno)",
 				"badgeBuiltIn": "Ugrađeni",
 				"badgeCustom": "Prilagođeni",
 				"badgeDisabled": "Skriven",
+				"badgeGlobal": "Globalno",
 				"badgeModified": "Izmijenjen",
+				"badgeOff": "Isključeno",
+				"badgeOn": "Uključeno",
 				"builtinName": {
 					"audio-only": "Samo audio",
 					"balanced": "Uravnoteženo 720p",
@@ -1760,7 +2167,16 @@
 					"small-file": "Mala datoteka 480p",
 					"subtitles-only": "Samo titlovi"
 				},
+				"capabilityOverride": "Zamjena",
+				"capabilitySponsorBlock": "SB",
+				"capabilitySubtitles": "+Titlovi",
 				"changeGlobalDestination": "Promijeni globalno odredište",
+				"chooseFolder": "Odaberite drugu mapu…",
+				"custom": "Prilagođeno",
+				"density": {
+					"grid": "Mrežni prikaz",
+					"list": "Kompaktni popis"
+				},
 				"destinationDetail": {
 					"global": "Koristi se globalno odredište",
 					"globalSubfolder": "Koristi se globalno odredište + podmapa profila",
@@ -1771,12 +2187,26 @@
 				"destinationFallback": "Odredište",
 				"edit": "Uredi",
 				"editActive": "Uredi aktivni profil",
-				"enableHint": "Skriveni profili ostaju ovdje, ali nestaju iz svakog birača profila.",
+				"emptySlotHint": "Prikvačite u nastavku",
+				"emptySlotTitle": "Mjesto #{{index}}",
 				"enableToggleAria": "Prikaži profil u biračima: {{profileName}}",
+				"filter": {
+					"all": "Sve",
+					"audio": "Audio i titlovi",
+					"custom": "Prilagođeni",
+					"hidden": "Skriveni",
+					"pinned": "Prikvačeno na URL",
+					"video": "Video"
+				},
+				"hidden": "Skriveno",
+				"hiddenToggle": "Skriveno",
 				"lastEnabledHint": "Zadržite barem jedan dostupan profil.",
+				"libraryEmpty": "Nijedan profil ne odgovara tome.",
+				"libraryEmptyClear": "Očisti pretragu i filtar",
 				"manageProfiles": "Upravljaj profilima",
 				"menuDescription": "Promijenite aktivni profil za brzo preuzimanje, Više URL-ova i popise za reprodukciju.",
 				"menuTitle": "Promijeni profil",
+				"modified": "Izmijenjeno",
 				"movableProfile": "profil koji se može premjestiti",
 				"moveCancelled": "Premještanje otkazano. {{profileName}} ostaje na poziciji {{position}} od {{count}}.",
 				"moveDropped": "{{profileName}} ispušten na poziciju {{position}} od {{count}}.",
@@ -1786,14 +2216,25 @@
 				"movePickedUp": "Podignut {{profileName}}. Nalazi se na poziciji {{position}} od {{count}}.",
 				"newProfile": "Novi profil",
 				"outputMissing": "Ovaj profil sprema u mapu koja nije postavljena. Odaberite mapu u profilu ili ga vratite na zadanu.",
-				"panelDescription": "Izradite, odaberite, uredite ili uklonite višekratne postavke preuzimanja.",
 				"panelTitle": "Profili preuzimanja",
+				"pinAria": "Prikvači {{profileName}} na zaslon URL-a",
+				"pinnedFull": "Zaslon URL-a prikazuje {{count}} odjednom. Prikvačite li ih više, čekat će slobodno mjesto.",
+				"previewOnUrl": "Pregled na zaslonu URL-a",
 				"remove": "Ukloni",
-				"reorderHint": "Povucite profil da ga premjestite. Svaki birač profila prati ovaj redoslijed.",
 				"reset": "Vrati",
+				"resetOrder": "Vrati redoslijed",
 				"savesTo": "Sprema u",
+				"searchLabel": "Pretraži profile",
+				"searchPlaceholder": "Pretraži profile, 4K, H.264…",
+				"selected": "Odabrano",
 				"switchAria": "Promijeni profil preuzimanja: {{profileName}}",
-				"switchTitle": "Promijeni profil preuzimanja"
+				"switchTitle": "Promijeni profil preuzimanja",
+				"unpinAria": "Otkvači {{profileName}} sa zaslona URL-a",
+				"urlSlot": "URL #{{index}}",
+				"use": "Koristi",
+				"useGlobalFolder": "Koristi globalnu mapu",
+				"visible": "Vidljivo",
+				"visibleBadge": "Vidljivo: {{visible}} • Prikvačeno na URL: {{pinned}}"
 			},
 			"proxy": {
 				"clear": "Očisti",
@@ -1811,26 +2252,6 @@
 			"reports": {
 				"toggle": "Šalji anonimne signale aktivnosti i izvješća o postavljanju",
 				"toggleDescription": "Bez praćenja. Jednom dnevno anonimni signal aktivnosti šalje verziju aplikacije, kanal instalacije, OS, jezik, državu i otprilike koliko je prošlo od instalacije Creelboxja, kako bismo mogli brojati aktivne i nove korisnike. Kad Creelbox postavlja ili ažurira svoj mehanizam za preuzimanje ili medijske alate, također javlja je li uspjelo i otprilike koliko je trajalo. Bez ID-ova, URL-ova, naslova videozapisa ili naziva datoteka."
-			},
-			"settings": {
-				"behaviorDescription": "Globalno ponašanje koje utječe i na preuzimanja vođena profilom.",
-				"behaviorHeading": "Ponašanje preuzimanja",
-				"inputHeading": "Unos"
-			},
-			"style": {
-				"aurora": {
-					"description": "Staklene ploče nad pokretnim nebom. Zahtijeva grafičko ubrzanje.",
-					"label": "Aurora"
-				},
-				"minimal": {
-					"description": "Čvrste, mirne površine. Lagano radi na bilo kojem računalu.",
-					"label": "Minimal"
-				},
-				"modeDescription": "Oba stila dolaze u svijetloj i tamnoj verziji.",
-				"modeLabel": "Stil",
-				"panelDescription": "Kako Creelbox izgleda. Prebacujte između svijetle i tamne u podnožju.",
-				"panelTitle": "Izgled",
-				"unavailableNotice": "{{style}} zahtijeva grafičko ubrzanje, koje trenutačno nije dostupno, pa Creelbox prikazuje {{fallback}}."
 			},
 			"tabs": {
 				"profiles": "Profili",

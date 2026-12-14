@@ -6,22 +6,22 @@
   <img alt="Creelbox" src="../../brand/logo/wordmark-primary.svg" height="58">
 </picture>
 
-Безкоштовний завантажувач із відкритим кодом для YouTube і понад 2000 сайтів, із вбудованим браузером. Для Windows, macOS та Linux.
+**Універсальний завантажувач відео для робочого столу** для YouTube та понад 2000 інших сайтів — із вбудованим справжнім браузером.<br />Безкоштовний, з відкритим кодом, для **Windows, macOS та Linux**.
 
-**No ads. No accounts. No upsell. Nothing leaves your machine but the download itself.**
+**Жодної реклами. Жодних облікових записів. Жодних нав'язувань. Ніщо не залишає ваш комп'ютер, окрім самого завантаження.**
 
-[![Реліз](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Збірка](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Ліцензія](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Мови](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![Реліз](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Збірка](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Платформи](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Ліцензія](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Мови](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**↓ Установити Creelbox**](#install) &nbsp;·&nbsp; [Explore the screens](#the-four-screens) &nbsp;·&nbsp; [Build from source](#under-the-hood) &nbsp;·&nbsp; [Report an issue](https://github.com/MFayizE/Creelbox/issues)
+[**↓ Установити Creelbox**](#install) &nbsp;·&nbsp; [Огляд екранів](#the-four-screens) &nbsp;·&nbsp; [Збірка з вихідного коду](#under-the-hood) &nbsp;·&nbsp; [Повідомити про проблему](https://github.com/MFayizE/Creelbox/issues)
 
-<img src="../../build/banners/uk-d8506b5a80.jpg" alt="Встав посилання або просто переглядай сайти. Екран URL і вбудований браузер Creelbox із завантаженням у процесі." width="1200" />
+<img src="../../build/banners/uk-d8506b5a80.jpg" alt="Creelbox: екран URL із посиланням, готовим до завантаження, поруч із вбудованим браузером." width="1200" />
 
-[3 Ways to Pull](#three-ways-to-start-a-download) · [The 4 Screens](#the-four-screens) · [What It Fetches](#what-it-can-fetch) · [2,000+ Sites](#sites) · [Install](#install) · [Privacy](#privacy) · [FAQ](#questions) · [Build](#under-the-hood)
+[3 способи завантаження](#three-ways-to-start-a-download) · [4 екрани](#the-four-screens) · [Що він завантажує](#what-it-can-fetch) · [2000+ сайтів](#sites) · [Встановлення](#install) · [Конфіденційність](#privacy) · [FAQ](#questions) · [Збірка](#under-the-hood)
 
 </div>
 
 <details>
-<summary>🌐 Read this README in 50 languages</summary>
+<summary>🌐 Читати цей README 50 мовами</summary>
 
 <br/>
 
@@ -31,112 +31,112 @@
 
 ---
 
-## <a id="three-ways-to-start-a-download"></a>Three ways to start a download
+## <a id="three-ways-to-start-a-download"></a>Три способи почати завантаження
 
-| 📋 Paste a link | 🧭 Browse to it | ⚡ Use the hotkey |
+| 📋 Вставте посилання | 🧭 Перейдіть до відео | ⚡ Використовуйте гарячу клавішу |
 | :--- | :--- | :--- |
-| Copy an address anywhere and Creelbox has it waiting when you switch back. One click sends it straight to the queue with your active profile; one more opens the step-by-step format picker. | **Explore** is a real multi-tab browser built right into the app. Find a video the way you normally would, click **Download**, right-click any link, or grab multiple streams via the page detector. | Press the global shortcut (`Ctrl+Shift+D` / `Cmd+Shift+D`) from any app to queue whatever link is on your clipboard without switching windows, so downloads start while you keep reading. |
+| Скопіюйте адресу будь-де, і Creelbox чекатиме на неї, коли ви повернетеся. Один клік відправляє посилання прямо в чергу з вашим активним профілем; ще один відкриває покроковий вибір формату. | **Огляд** — це справжній багато вкладковий браузер, вбудований у програму. Знайдіть відео звичним способом, натисніть **Завантажити**, клацніть правою кнопкою миші на будь-яке посилання або захопіть кілька потоків через детектор сторінки. | Натисніть глобальну комбінацію клавіш (`Ctrl+Shift+D` / `Cmd+Shift+D`) з будь-якої програми, щоб додати посилання з буфера обміну в чергу, не перемикаючи вікна, щоб завантаження почалися, поки ви продовжуєте читати. |
 
-## <a id="the-four-screens"></a>The four screens
+## <a id="the-four-screens"></a>Чотири екрани
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h3>1. URL — Single links & batches</h3>
-      <p>Paste one link and Creelbox reads what is actually there — a single video, playlist, channel, or live stream — and offers the choices that fit. Paste several links at once and duplicates are cleaned automatically.</p>
+      <h3>1. URL — Окремі посилання та пакети</h3>
+      <p>Вставте одне посилання, і Creelbox розпізнає, що там — окреме відео, плейлист, канал або пряма трансляція — і запропонує відповідні варіанти. Вставте кілька посилань одночасно, і дублікати будуть автоматично видалені.</p>
       <img src="../../build/screenshots/uk/Main-screenshot.webp" alt="Creelbox — URL stream deck with link ready to download" />
     </td>
     <td width="50%" valign="top">
-      <h3>2. Explore — Built-in live browser</h3>
-      <p>A real browser with live tabs: leave a tab and return to find it still scrolled and playing. Sign in once here to fetch private or member videos with no cookie file to export, plus a stream detector for the current page.</p>
+      <h3>2. Огляд — Вбудований браузер</h3>
+      <p>Справжній браузер із живими вкладками: залиште вкладку і поверніться до неї, вона залишиться прокрученою та відтворюваною. Увійдіть один раз тут, щоб завантажувати приватні відео або відео для підписників без експорту файлів cookie, а також використовуйте детектор потоків для поточної сторінки.</p>
       <img src="../../build/screenshots/uk/Explore-browsing-screenshot.webp" alt="Creelbox — Explore built-in browser" />
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3>3. Downloads — Queue & inspector</h3>
-      <p>Everything in flight and finished, as a sortable/searchable table or spacious cards. Filter by status, type, or site; batch-act on ticked rows; inspect written files, paths, and raw logs in the side panel.</p>
+      <h3>3. Завантаження — Черга та інспектор</h3>
+      <p>Усе, що завантажується та завершено, у вигляді таблиці з можливістю сортування/пошуку або зручних карток. Фільтруйте за статусом, типом або сайтом; виконуйте пакетні дії з позначеними рядками; перевіряйте записані файли, шляхи та необроблені логи на бічній панелі.</p>
       <img src="../../build/screenshots/uk/Downloading-in-parallel-screenshot.webp" alt="Creelbox — Downloads queue and live inspector" />
     </td>
     <td width="50%" valign="top">
-      <h3>4. Profiles — Saved download recipes</h3>
-      <p>A profile is a saved answer to <em>"how should this be downloaded?"</em> — resolution, codec, subtitles, SponsorBlock, folder, and filename. Pin up to 5 to the URL Quick Bar or assign per playlist item.</p>
+      <h3>4. Профілі — Збережені рецепти завантаження</h3>
+      <p>Профіль — це збережена відповідь на запитання <em>«як це має бути завантажено?»</em> — роздільна здатність, кодек, субтитри, SponsorBlock, папка та назва файлу. Закріпіть до 5 профілів на панелі швидкого доступу URL або призначте їх для кожного елемента плейлиста.</p>
       <img src="../../build/screenshots/uk/Download-profiles-screenshot.webp" alt="Creelbox — Download Profiles studio" />
     </td>
   </tr>
 </table>
 
 <details>
-<summary>📸 More screenshots — Bulk URLs, Profile editor, Explore sign-in, 8K HDR, Trimming & Themes</summary>
+<summary>📸 Більше скриншотів — пакетні URL, редактор профілів, вхід в Огляд, 8K HDR, обрізка та теми</summary>
 
 <br/>
 
 <table>
   <tr>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/uk/Bulk-urls-mode-screenshot.webp" alt="Bulk URLs batch rows" /><br/>
-      <sub>Bulk URLs batch rows</sub>
+      <img src="../../build/screenshots/uk/Bulk-urls-mode-screenshot.webp" alt="Рядки пакетних URL" /><br/>
+      <sub>Рядки пакетних URL</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/uk/Profile-editor-screenshot.webp" alt="Profile editor & filename tokens" /><br/>
-      <sub>Profile editor & filename tokens</sub>
+      <img src="../../build/screenshots/uk/Profile-editor-screenshot.webp" alt="Редактор профілів та токени назв файлів" /><br/>
+      <sub>Редактор профілів та токени назв файлів</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/uk/Explore-screenshot.webp" alt="Explore sign-in safety guidance" /><br/>
-      <sub>Explore sign-in safety guidance</sub>
+      <img src="../../build/screenshots/uk/Explore-screenshot.webp" alt="Поради щодо безпеки входу в Огляд" /><br/>
+      <sub>Поради щодо безпеки входу в Огляд</sub>
     </td>
   </tr>
   <tr>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/uk/8K-HDR-video-screenshot.webp" alt="8K HDR & codec selection" /><br/>
-      <sub>8K HDR & codec selection</sub>
+      <img src="../../build/screenshots/uk/8K-HDR-video-screenshot.webp" alt="8K HDR та вибір кодека" /><br/>
+      <sub>8K HDR та вибір кодека</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/uk/Multi-lang-audio-support-screenshot.webp" alt="Multi-language audio tracks" /><br/>
-      <sub>Multi-language audio tracks</sub>
+      <img src="../../build/screenshots/uk/Multi-lang-audio-support-screenshot.webp" alt="Багатомовні аудіодоріжки" /><br/>
+      <sub>Багатомовні аудіодоріжки</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
-      <img src="../../build/screenshots/uk/Part-of-video-screenshot.webp" alt="Range slider & chapter clips" /><br/>
-      <sub>Range slider & chapter clips</sub>
+      <img src="../../build/screenshots/uk/Part-of-video-screenshot.webp" alt="Повзунок діапазону та кліпи розділів" /><br/>
+      <sub>Повзунок діапазону та кліпи розділів</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="../../build/screenshots/uk/Per-item-playlist-profiles-screenshot.webp" alt="Per-item playlist profile overrides" /><br/>
-      <sub>Per-item playlist profile overrides</sub>
+      <img src="../../build/screenshots/uk/Per-item-playlist-profiles-screenshot.webp" alt="Перевизначення профілю для кожного елемента плейлиста" /><br/>
+      <sub>Перевизначення профілю для кожного елемента плейлиста</sub>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="../../build/screenshots/uk/Themes-screenshot.webp" alt="Dark & Light themes" /><br/>
-      <sub>Dark & Light themes</sub>
+      <img src="../../build/screenshots/uk/Themes-screenshot.webp" alt="Темна та світла теми" /><br/>
+      <sub>Темна та світла теми</sub>
     </td>
   </tr>
 </table>
 
 </details>
 
-## <a id="what-it-can-fetch"></a>What it can fetch
+## <a id="what-it-can-fetch"></a>Що він може завантажити
 
-| 🎬 Picture and sound | 🎯 Choosing what to take | 📁 Where it goes |
+| 🎬 Зображення та звук | 🎯 Вибір контенту | 📁 Куди зберігати |
 | :--- | :--- | :--- |
-| • Up to **8K (4320p) / 4K HDR10** at 60 fps or compact 480p–720p<br/>• **Best picture (AV1 · VP9)** or **Smart TV (MP4 · H.264)**<br/>• Skips YouTube **AI-upscaled** streams by default<br/>• Compatible stereo, **Surround / Dolby** audio & multi-language tracks<br/>• **Audio only** (kept as-is or MP3, M4A, Opus, WAV, FLAC) & subtitles only | • Single videos, Mixes, playlists, channels & live streams<br/>• Pick ranges (e.g., `1–10`), chapters, frame-exact trims or specific tracks<br/>• **Assign different profiles per playlist item**<br/>• **SponsorBlock** — mark as chapters or cut 7 segment categories<br/>• Embed chapters, metadata, cover art & `.m3u` playlists | • Global destination or per-profile folder overrides<br/>• Automatic profile & playlist subfolders with `.m3u` lists<br/>• **14 filename tokens** (`{title}`, `{uploader}`, `{id}`, `{date}`, `{resolution}`, `{playlist_index}`…)<br/>• Use `/` in templates to auto-sort into nested folders<br/>• Gentle request pacing & speed caps to prevent rate-limits |
+| • До **8K (4320p) / 4K HDR10** при 60 кадрах/с або компактні 480p–720p<br/>• **Найкраща якість зображення (AV1 · VP9)** або **Smart TV (MP4 · H.264)**<br/>• Пропускає YouTube-потоки, **покращені ШІ**, за замовчуванням<br/>• Сумісний стерео, **об'ємний / Dolby** звук та багатомовні доріжки<br/>• **Лише аудіо** (збережене як є або MP3, M4A, Opus, WAV, FLAC) та лише субтитри | • Окремі відео, мікси, плейлисти, канали та прямі трансляції<br/>• Вибір діапазонів (наприклад, `1–10`), розділів, точна обрізка за кадрами або конкретні доріжки<br/>• **Призначення різних профілів для кожного елемента плейлиста**<br/>• **SponsorBlock** — позначення як розділи або вирізання 7 категорій сегментів<br/>• Вбудовування розділів, метаданих, обкладинок та `.m3u` плейлистів | • Глобальне місце призначення або перевизначення папки для кожного профілю<br/>• Автоматичні підпапки для профілів та плейлистів зі списками `.m3u`<br/>• **14 токенів назв файлів** (`{title}`, `{uploader}`, `{id}`, `{date}`, `{resolution}`, `{playlist_index}`…)<br/>• Використовуйте `/` у шаблонах для автоматичного сортування у вкладені папки<br/>• Плавне регулювання запитів та обмеження швидкості для запобігання лімітам |
 
-## <a id="sites"></a>Sites
+## <a id="sites"></a>Сайти
 
-Creelbox downloads from **YouTube** and **2,000+ other video, audio, and broadcast sites** — including Vimeo, Twitch, SoundCloud, Bandcamp, Reddit, Dailymotion, and PeerTube. Powered by runtime-managed `yt-dlp` and `FFmpeg` engines that update automatically inside the app with zero command-line setup.
+Creelbox завантажує з **YouTube** та **2000+ інших сайтів з відео, аудіо та трансляціями** — включаючи Vimeo, Twitch, SoundCloud, Bandcamp, Reddit, Dailymotion та PeerTube. Працює на базі рушіїв `yt-dlp` та `FFmpeg`, які автоматично оновлюються всередині програми без налаштування через командний рядок.
 
-## <a id="install"></a>📥 Встановлення та перший запуск
+## <a id="install"></a>📥 Встановлення
 
-**Вимоги:** Windows 10/11 · macOS 13+ (Intel або Apple Silicon) · Linux (AppImage, Flatpak або tar.gz).
+**Вимоги:** Windows 10/11 (x64) · macOS 13+ (Apple Silicon та Intel) · Linux (AppImage, Flatpak або tar.gz) — Python, FFmpeg або CLI-інструменти не потрібні.
 
-| Платформа | Формат | Notes |
+| Платформа | Завантажити | Примітки |
 | :--- | :--- | :--- |
-| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Standard NSIS installer (`Setup.exe`) or zero-install Portable (`.exe`). |
-| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Drag to `Applications` (Apple Silicon & Intel), or install via Homebrew cask. |
-| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), Flatpak bundle, or portable `.tar.gz` archive. |
-| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**Завантажити останній реліз →**](https://github.com/MFayizE/Creelbox/releases/latest) |
+| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Стандартний інсталятор NSIS (`Setup.exe`) або портативна версія без встановлення (`.exe`). |
+| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Перетягніть у `Applications` (Apple Silicon та Intel) або встановіть через Homebrew cask. |
+| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), пакет Flatpak або портативний архів `.tar.gz`. |
+| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**Отримати останній реліз**](https://github.com/MFayizE/Creelbox/releases/latest) |
 
 <details>
-<summary><strong>Homebrew & one-line shell installer commands</strong></summary>
+<summary><strong>Команди Homebrew та однорядковий скрипт встановлення</strong></summary>
 
 <br/>
 
@@ -151,7 +151,7 @@ curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/insta
 curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
-Збірки лише x86_64. Немає `curl`? Замініть `curl -fsSL` на `wget -qO-`.
+Інсталяційний скрипт вибирає правильну збірку для вашої машини та додає її до вашого PATH.
 
 </details>
 
@@ -160,11 +160,11 @@ curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/insta
 
 <br/>
 
-При першому запуску ви можете побачити **«Windows protected your PC»** або **«Unknown publisher»**. Це стосується як `Creelbox-win-x64-Setup.exe`, так і `Creelbox-win-x64-Portable.exe`. Creelbox є безкоштовним і відкритим, а Windows-збірки не підписані платним сертифікатом — саме тому SmartScreen їх позначає. Це **не** означає автоматично, що Creelbox небезпечний. Щоб продовжити:
+Creelbox ще не має цифрового підпису, тому Windows SmartScreen попередить вас під час першого запуску. Виберіть **Докладніше**, а потім **Виконати в будь-якому разі**. Контрольні суми, опубліковані з кожним релізом, дозволяють перевірити файл перед запуском.
 
 <div align="center">
-  <img src="../../build/win-smartscreen-more-info.png" width="46%" alt="SmartScreen "Windows protected your PC" dialog with the "More info" link highlighted" />
-  <img src="../../build/win-smartscreen-run-anyway.png" width="46%" alt="SmartScreen dialog after expanding More info, showing the "Run anyway" button" />
+  <img src="../../build/win-smartscreen-more-info.png" width="46%" alt="Windows SmartScreen, виділено посилання Докладніше" />
+  <img src="../../build/win-smartscreen-run-anyway.png" width="46%" alt="Windows SmartScreen, виділено кнопку Виконати в будь-якому разі" />
 </div>
 
 </details>
@@ -174,7 +174,7 @@ curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/insta
 
 <br/>
 
-The Homebrew cask handles this for you. If you downloaded the `.dmg` directly, macOS will say the app cannot be checked; open it from Finder with **Control-click → Open**, or clear the quarantine flag:
+Homebrew cask зробить це за вас. Якщо ви завантажили `.dmg` безпосередньо, macOS скаже, що програму неможливо перевірити; відкрийте її через Finder за допомогою **Control-клік → Відкрити** або зніміть прапорець карантину:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/Creelbox.app
@@ -187,7 +187,7 @@ xattr -dr com.apple.quarantine /Applications/Creelbox.app
 
 <br/>
 
-The AppImage needs the executable bit (`chmod +x`). Flatpak and tar.gz builds run as they are. On Wayland, Creelbox uses the portal for file dialogs.
+AppImage потребує біта виконання (`chmod +x`). Збірки Flatpak та tar.gz працюють одразу. У Wayland Creelbox використовує портал для діалогів файлів.
 
 ```bash
 chmod +x Creelbox-linux-x64.AppImage
@@ -199,74 +199,74 @@ chmod +x Creelbox-linux-x64.AppImage
 ## <a id="privacy"></a>Конфіденційність
 
 > [!TIP]
-> **Local-first by design.** Creelbox has no user accounts, no ads, and no tracking. Your downloads, profiles, and Explore browser sessions stay strictly on your own machine.
+> **Локальність за дизайном.** Creelbox не має облікових записів користувачів, реклами та відстеження. Ваші завантаження, профілі та сесії браузера Огляд залишаються виключно на вашому комп'ютері.
 
-- **Nothing leaves without asking.** The only traffic Creelbox makes by default is to the sites you point it at, and to GitHub for its own updates and runtime `yt-dlp` / `FFmpeg` tools.
-- **Optional anonymous heartbeat (off by default):** If enabled under *Settings → Behaviour*, sends a daily ping with only app version, install channel, OS, language, country, and engine setup health — **never IDs, URLs, video titles, or filenames**.
-- **Sign-ins stay partitioned.** Sessions in Explore live in an isolated browser profile on disk; Creelbox never reads, copies, or uploads them.
-- **Your library is plain files.** Queue state and profiles sit in your user data folder; delete them and Creelbox forgets. *Save diagnostics* strips your OS username/path before bundling logs.
+- **Ніщо не залишає програму без запиту.** Єдиний трафік, який Creelbox створює за замовчуванням, — це запити до сайтів, на які ви вказуєте, та до GitHub для власних оновлень та інструментів `yt-dlp` / `FFmpeg`.
+- **Додатковий анонімний heartbeat (вимкнено за замовчуванням):** Якщо ввімкнено в *Налаштування → Поведінка*, надсилає щоденний пінг лише з версією програми, каналом встановлення, ОС, мовою, країною та станом рушія — **ніколи не надсилає ID, URL, назви відео чи файлів**.
+- **Входи в акаунти залишаються розділеними.** Сесії в Огляді живуть в ізольованому профілі браузера на диску; Creelbox ніколи не читає, не копіює та не завантажує їх.
+- **Ваша бібліотека — це звичайні файли.** Стан черги та профілі знаходяться у вашій папці даних користувача; видаліть їх, і Creelbox забуде все. *Збереження діагностики* видаляє ім'я користувача ОС/шлях перед пакуванням логів.
 
 > [!WARNING]
-> **Account notice when using Cookies / Explore sign-in:** Sites like YouTube may flag — and sometimes restrict — accounts whose cookies are used by download tools. If you sign in inside Explore for private or age-restricted videos, use a secondary account when possible.
+> **Примітка щодо облікових записів при використанні Cookies / входу в Огляд:** Сайти, такі як YouTube, можуть позначати — і іноді обмежувати — облікові записи, чиї cookies використовуються інструментами завантаження. Якщо ви входите в Огляд для приватних відео або відео з віковими обмеженнями, за можливості використовуйте додатковий обліковий запис.
 
-## <a id="questions"></a>Часті запитання
+## <a id="questions"></a>Запитання
 
-<details><summary><strong>Чи продовжить він працювати, якщо YouTube щось зміниться?</strong></summary>
+<details><summary><strong>Чому «Найкраща якість зображення» (AV1 / VP9) іноді не відтворюється в QuickTime або на старих телевізорах?</strong></summary>
 
-<br/>yt-dlp автоматично оновлюється під час запуску, а Creelbox оперативно випускає виправлення, коли YouTube щось змінює. Коли для завантаження потрібен вхід, Creelbox використовує ваш вхід в Explore, якщо ви там увійшли, а cookies з файлу чи браузера доступні в налаштуваннях cookies.
-
-</details>
-
-<details><summary><strong>Якими мовами доступний Creelbox?</strong></summary>
-
-<br/>50 мов доступні одразу: Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文. Creelbox автоматично визначає мову операційної системи під час першого запуску, а перемкнути її можна будь-коли через вибір мови на панелі інструментів. Runtime locale JSON зберігається в src/shared/i18n/locales/, а PO-каталоги для перекладачів — в i18n/locales/ — відкрийте PR на GitHub, щоб долучитися.
+<br/>AV1 та VP9 забезпечують найвищу якість при найменшому розмірі файлу і чисто відтворюються у VLC, mpv та сучасних браузерах. Для гарантованої сумісності на старих телевізорах, QuickTime або відеоредакторах вибирайте будь-який профіль **Smart TV (MP4 · H.264)**.
 
 </details>
 
-<details><summary><strong>Які якості відео можна завантажувати?</strong></summary>
+<details><summary><strong>Чи можу я взяти лише аудіо або уникнути обмежень швидкості на великих плейлистах?</strong></summary>
 
-<br/>Будь-які, що пропонує YouTube: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p, а також лише аудіо. Потоки 60 fps і HDR зберігаються як є, а покрокове завантаження дає змогу вибрати AV1, VP9 або H.264 для кожної роздільної здатності.
-
-</details>
-
-<details><summary><strong>Це справді безкоштовно?</strong></summary>
-
-<br/>Так — ліцензія GPLv3, без преміум-рівня, без заблокованих функцій.
+<br/>Так — витягніть аудіо як є або конвертуйте в MP3, M4A, Opus, WAV або FLAC із вбудованою обкладинкою та тегами. Для великих плейлистів залиште **Плавні завантаження** у режимі *Збалансований* або *Обережний* у *Налаштування → Мережа* і тримайте *Завантажень одночасно* на низькому рівні (1–2).
 
 </details>
 
-<details><summary><strong>Чи можна витягти лише аудіо як MP3?</strong></summary>
+<details><summary><strong>Навіщо браузер у завантажувачі?</strong></summary>
 
-<br/>Так. Обери *лише аудіо* в меню форматів, а потім MP3, M4A/AAC, Opus або WAV.
-
-</details>
-
-<details><summary><strong>Як завантажувати відео, для яких потрібен акаунт YouTube?</strong></summary>
-
-<br/>Увійдіть один раз на вкладці Explore. Після цього Creelbox зможе завантажувати відео, доступні вашому акаунту: приватні, з віковим обмеженням (якщо акаунт підтверджено за віком), а також ваші списки «Дивитися пізніше» та «Вподобані». Цей вхід використовується, лише коли завантаження зривається з причини, яку може вирішити акаунт; усе інше завантажується як і раніше. Це варіант **Вхід через Explore**: він стоїть першим і позначений «Рекомендовано» в налаштуваннях cookies, а Creelbox обирає його сам, коли ви вперше відкриваєте Explore. У вікі yt-dlp зазначено, що [автоматизація з входом в акаунт може позначити акаунт Google](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), тож безпечніше використовувати другий акаунт.
+<br/>Тому що деякі відео існують лише для облікового запису, який може їх бачити, і тому що знайти відео легше, ніж копіювати його адресу. Вхід в Огляд означає, що Creelbox може завантажувати ваші приватні відео, списки «Дивитися пізніше» та «Вподобані» без необхідності експортувати файл cookie.
 
 </details>
 
-<details><summary><strong>Чи потрібно щось встановлювати додатково?</strong></summary>
+<details><summary><strong>Чи потрібно мені самому встановлювати yt-dlp або FFmpeg?</strong></summary>
 
-<br/>Ні. yt-dlp, ffmpeg і ffprobe автоматично завантажуються при першому запуску й кешуються на вашій машині. Після цього жодних додаткових налаштувань не потрібно.
-
-</details>
-
-<details><summary><strong>Чи можна завантажувати плейлисти або цілі канали?</strong></summary>
-
-<br/>Так — і те, й інше. Вставте URL playlist або channel (наприклад, `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); виберіть, скільки entries сканувати, а потім додайте весь список у queue або виберіть окремі відео. Date-range filters з’являться незабаром.
+<br/>Ні. Creelbox отримує обидва при першому запуску і самостійно підтримує актуальність yt-dlp. FFmpeg встановлюється один раз і зберігається між оновленнями.
 
 </details>
 
-## <a id="when-something-goes-wrong"></a>When something goes wrong
+<details><summary><strong>Чи варто використовувати другий обліковий запис?</strong></summary>
 
-1. **Inspect the row log:** On the *Downloads* screen, select the failed item and open the **Logs** tab in the right-hand inspector to see the exact engine message.
-2. **Save a diagnostics file:** Go to *Settings → Behaviour → Save diagnostics* to bundle versions and recent logs with your user folder path stripped.
-3. **Open an issue:** Attach that bundle on [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) so we can reproduce and fix it quickly.
+<br/>Для YouTube — так. Інтенсивне завантаження з одного облікового запису може привернути увагу. З цієї причини Creelbox пропонує використовувати додатковий обліковий запис при першому запуску, вибір за вами.
+
+</details>
+
+<details><summary><strong>Чи зламається програма, якщо сайт змінить щось?</strong></summary>
+
+<br/>Іноді, ненадовго. yt-dlp адаптується, і Creelbox автоматично оновлює його, тому більшість проблем вирішуються самі собою без оновлення програми.
+
+</details>
+
+<details><summary><strong>Скількома мовами розмовляє програма?</strong></summary>
+
+<br/>Інтерфейс перекладено 50 мовами, і він за замовчуванням відповідає вашій системі.
+
+</details>
+
+<details><summary><strong>Чи це законно?</strong></summary>
+
+<br/>Завантаження того, на що ви маєте право, — законно. Завантаження того, на що ви не маєте права, — ні, і жоден інструмент цього не змінить. Дивіться умови нижче.
+
+</details>
+
+## <a id="when-something-goes-wrong"></a>Коли щось йде не так
+
+1. **Перевірте лог рядка:** На екрані *Завантаження* виберіть невдалий елемент і відкрийте вкладку **Логи** в інспекторі праворуч, щоб побачити точне повідомлення рушія.
+2. **Збережіть файл діагностики:** Перейдіть у *Налаштування → Поведінка → Зберегти діагностику*, щоб зібрати версії та останні логи з видаленим шляхом до вашої папки користувача.
+3. **Відкрийте проблему:** Прикріпіть цей пакет на [GitHub Issues](https://github.com/MFayizE/Creelbox/issues), щоб ми могли швидко відтворити та виправити її.
 
 <details>
-<summary><strong>Launch from terminal for verbose startup logs (<code>--enable-logging --v=1</code>)</strong></summary>
+<summary><strong>Запускайте з термінала для детальних логів запуску (<code>--enable-logging --v=1</code>)</strong></summary>
 
 <br/>
 
@@ -283,37 +283,37 @@ chmod +x Creelbox-linux-x64.AppImage
 ./Creelbox-linux-x64.AppImage --enable-logging --v=1
 ```
 
-Attach the generated file or terminal output to your issue report.
+Прикріпіть згенерований файл або вивід термінала до вашого звіту про проблему.
 
 </details>
 
 ## <a id="under-the-hood"></a>Технології
 
 <details>
-<summary><strong>Stack</strong></summary>
+<summary><strong>Стек</strong></summary>
 
 - **Electron** — крос-платформна настільна оболонка
 - **React 19** + **TypeScript** — інтерфейс
 - **Tailwind CSS v4** — стилізація
 - **Zustand** — керування станом
-- **yt-dlp** + **ffmpeg** — рушій завантаження та мультиплексування (обидва отримуються під час роботи: yt-dlp підтримується актуальним, ffmpeg/ffprobe встановлюються один раз і зберігаються між оновленнями)
+- **yt-dlp** + **ffmpeg** — рушій завантаження та мультиплексування (отримуються під час роботи: yt-dlp підтримується актуальним, ffmpeg/ffprobe встановлюються один раз і зберігаються між оновленнями)
 - **Vite** + **electron-vite** — збірка
 - **Vitest** + **Playwright** — модульні та наскрізні тести
 
 </details>
 
 <details>
-<summary><strong>Збірка з вихідного коду</strong></summary>
+<summary><strong>Передумови та налаштування платформи — Windows, macOS та Linux</strong></summary>
 
-### Передумови — всі платформи
+### Всі платформи
 
-| Інструмент | Версія  | Встановлення |
-| ---------- | ------- | ------------ |
-| Git        | будь-яка | [git-scm.com](https://git-scm.com) |
-| Node.js    | 24.21.0 | `mise install` або `.node-version` |
-| Bun        | 1.4.2  | `mise install` або `package.json` `packageManager` |
+| Інструмент | Версія | Встановлення |
+| --- | --- | --- |
+| Git | будь-яка | [git-scm.com](https://git-scm.com) |
+| Node.js | 24.21.0 | `mise install` або `.node-version` |
+| Bun | 1.4.2 | `mise install` або `package.json` `packageManager` |
 
-Рекомендовано: встановіть `mise`, а потім запустіть `mise install` у checkout. Без mise вручну активуйте Node.js з `.node-version` і Bun з `package.json` перед `bun run bootstrap`.
+Рекомендовано: встановіть `mise`, потім запустіть `mise install` у checkout. Без mise вручну активуйте Node.js з `.node-version` та Bun з `package.json` перед `bun run bootstrap`.
 
 ### Windows
 
@@ -321,7 +321,7 @@ Attach the generated file or terminal output to your issue report.
 powershell -c "irm bun.sh/install.ps1 | iex"
 ```
 
-Visual Studio Build Tools і Python можуть знадобитися для нативних перебудов.
+Visual Studio Build Tools (Desktop development with C++) та Python можуть знадобитися для нативних перебудов.
 
 ### macOS
 
@@ -330,15 +330,10 @@ brew install mise
 xcode-select --install
 ```
 
-Після клонування запустіть `mise trust && mise install` у checkout. Якщо ваш shell уже використовує `fnm`, `nvm` або Bun з Homebrew, активуйте mise у `~/.zshrc`, щоб Creelbox отримав Node.js 24.21.0 і Bun 1.4.2:
+Після клонування запустіть `mise trust && mise install` у checkout. Якщо ваш shell уже використовує `fnm`, `nvm` або Homebrew Bun, активуйте mise у `~/.zshrc`, щоб Creelbox отримав Node.js 24.21.0 та Bun 1.4.2:
 
 ```bash
-printf '
-# mise
-if command -v mise >/dev/null 2>&1; then
-  eval "$(mise activate zsh)"
-fi
-' >> ~/.zshrc
+printf '\n# mise\nif command -v mise >/dev/null 2>&1; then\n  eval "$(mise activate zsh)"\nfi\n' >> ~/.zshrc
 exec zsh
 ```
 
@@ -347,12 +342,14 @@ exec zsh
 ```bash
 curl -fsSL https://bun.sh/install | bash
 
-# Залежності збірки та середовища виконання Electron
+# Залежності збірки + середовища виконання Electron
 sudo apt install -y build-essential python3 tar libgtk-3-0 libnss3 libasound2t64
 
 # Лише для E2E-тестів (Electron потребує дисплея)
 sudo apt install -y xvfb
 ```
+
+</details>
 
 ### Клонування та запуск
 
@@ -360,13 +357,13 @@ sudo apt install -y xvfb
 git clone https://github.com/MFayizE/Creelbox
 cd Creelbox
 mise trust
-mise install           # рекомендовано; пропустіть, якщо закріплені інструменти активовані вручну
+mise install
 bun run bootstrap
 bun run doctor
-bun run dev            # Electron-застосунок із Vite-рендерером
+bun run dev
 ```
 
-### Збірка дистрибутиву
+### Збірка та пакування
 
 ```bash
 bun run build        # перевірка типів + компіляція
@@ -374,19 +371,17 @@ bun run dist         # пакування для поточної ОС
 bun run dist:win     # пакування Windows-цілей на підтримуваному хості
 ```
 
-> `bun run bootstrap` встановлює залежності, перебудовує залежності Electron-застосунку, перевіряє Electron, готує вбудовані ffmpeg/ffprobe для розробки та встановлює Playwright Chromium. Релізні збірки керують yt-dlp, ffmpeg і ffprobe під час роботи в папці даних застосунку; жоден із них не входить до інсталятора.
+> `bun run bootstrap` встановлює залежності, перебудовує нативні модулі Electron, перевіряє Electron, готує вбудовані ffmpeg/ffprobe для розробки та встановлює Playwright Chromium. Релізні збірки отримують yt-dlp, ffmpeg та ffprobe під час роботи у вашій папці даних програми — жоден із них не входить до інсталятора.
 
-</details>
+## <a id="contributing"></a>Внесок
 
-## <a id="contributing"></a>Contributing
+Звіти про помилки, переклади (50 мов), покращення інтерфейсу та pull requests вітаються. Читайте [`CONTRIBUTING.md`](../../CONTRIBUTING.md) щодо конвенційних комітів, фрагментів списку змін, правил PR лише англійською мовою та обов'язкових перевірок, а також [`AGENTS.md`](../../AGENTS.md) щодо архітектури коду.
 
-Bug reports, translations (50 languages), UI polish, and pull requests are welcome. Read [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for conventional commits, changelog fragments, English-only PR rules, and required checks, and [`AGENTS.md`](../../AGENTS.md) for codebase architecture.
+## <a id="terms-of-use"></a><a id="licence"></a>Умови використання та ліцензія
 
-## <a id="terms-of-use"></a><a id="licence"></a>Умови використання
+Creelbox — це універсальний настільний інструмент для особистого використання. Що ви завантажуєте з його допомогою і чи маєте ви на це право — вирішувати вам, включаючи умови сайтів та закон про авторське право у вашій країні. Не використовуйте його для копіювання або розповсюдження робіт, на які ви не маєте прав; автори не несуть відповідальності за зловживання.
 
-Creelbox — інструмент виключно для особистого, приватного використання. Ви одноосібно відповідаєте за те, щоб ваші завантаження відповідали [Умовам використання](https://www.youtube.com/t/terms) YouTube та авторському праву вашої юрисдикції. Не використовуйте Creelbox для завантаження, відтворення чи розповсюдження контенту, на який ви не маєте прав. Розробники не несуть відповідальності за зловживання.
-
-Released under the [**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) — free, open source, and yours to keep. Creelbox began as a fork of a GPLv3 project by Antonio Orionus, whose copyright notices stay in `LICENSE` and `THIRD_PARTY_NOTICES.txt` as that licence requires; Creelbox is not that project, carries none of its branding, and is neither endorsed nor supported by its author. Bugs here belong in [this repository](https://github.com/MFayizE/Creelbox/issues).
+Випущено під [**GNU General Public License v3.0 або пізнішої (GPLv3)**](../../LICENSE) — безкоштовно, з відкритим кодом. Creelbox почався як форк проєкту GPLv3 від Antonio Orionus, чиї повідомлення про авторські права залишаються в `LICENSE` та `THIRD_PARTY_NOTICES.txt`, як того вимагає ліцензія; Creelbox не є тим проєктом, не несе жодного його брендингу і не підтримується його автором. Помилки тут слід повідомляти в [цей репозиторій](https://github.com/MFayizE/Creelbox/issues).
 
 ---
 
@@ -398,7 +393,7 @@ Released under the [**GNU General Public License v3.0 or later (GPLv3)**](../../
   <img alt="Creelbox" src="../../brand/logo/monogram-primary.svg" width="38" height="25">
 </picture>
 
-Ліцензія GPLv3 · Зроблено з турботою <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ Back to top</a>
+GPLv3 · Створено <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ На початок</a>
 
 <sub>Останнє оновлення: 2026-12-14.</sub>
 

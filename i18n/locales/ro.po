@@ -11,21 +11,37 @@ msgctxt "about.button"
 msgid "About"
 msgstr "Despre"
 
+msgctxt "about.forkNotice"
+msgid "Built on a GPLv3 project by Antonio Orionus. Independent of it, and not endorsed by its author."
+msgstr "Bazat pe un proiect GPLv3 al lui Antonio Orionus. Independent de acesta și neaprobat de autorul său."
+
 msgctxt "about.githubLink"
 msgid "GitHub"
 msgstr "GitHub"
 
+msgctxt "about.headlineSubtitle"
+msgid "Downloader with a browser built in"
+msgstr "Program de descărcare cu browser încorporat"
+
 msgctxt "about.licenseLine"
-msgid "GPLv3 · by Antonio Orionus"
-msgstr "GPLv3 · de Antonio Orionus"
+msgid "GPLv3 · by Mohamed Fayis Elayodath"
+msgstr "GPLv3 · de Mohamed Fayis Elayodath"
+
+msgctxt "about.meta"
+msgid "Version {{version}} • Free & Open Source • Windows, macOS & Linux"
+msgstr "Versiunea {{version}} • Gratuit și open-source • Windows, macOS și Linux"
 
 msgctxt "about.openTitle"
 msgid "About Creelbox"
 msgstr "Despre Creelbox"
 
+msgctxt "about.reportIssue"
+msgid "Report an issue"
+msgstr "Raportează o problemă"
+
 msgctxt "about.tagline"
-msgid "Fast, friendly downloader for YouTube and 2000+ other sites."
-msgstr "Descărcător rapid și prietenos pentru YouTube și peste 2000 de alte site-uri."
+msgid "Paste a link, or browse to it. YouTube and 2000+ other sites."
+msgstr "Lipiți un link sau navigați la el. YouTube și peste 2000 de alte site-uri."
 
 msgctxt "about.thirdPartyNotices"
 msgid "View third-party notices"
@@ -70,14 +86,6 @@ msgstr "Jurnale"
 msgctxt "app.saveDiagnostics"
 msgid "Save diagnostics file"
 msgstr "Salvează fișierul de diagnosticare"
-
-msgctxt "app.saveDiagnosticsDescription"
-msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
-msgstr "Pune jurnalele și detaliile aplicației într-un singur fișier în Descărcări, gata de atașat la o problemă GitHub. Numele folderului de utilizator este eliminat; linkurile și titlurile videoclipurilor rămân."
-
-msgctxt "app.styleHint"
-msgid "New: choose Aurora or Minimal here"
-msgstr "Nou: alegeți aici Aurora sau Minimal"
 
 msgctxt "app.theme"
 msgid "Theme"
@@ -182,38 +190,6 @@ msgctxt "dialogs.rendererCrashed.reload"
 msgid "Reload"
 msgstr "Reîncarcă"
 
-msgctxt "donate.copied"
-msgid "Copied!"
-msgstr "Copiat!"
-
-msgctxt "donate.copyAddress"
-msgid "Copy address"
-msgstr "Copiază adresa"
-
-msgctxt "donate.description"
-msgid "Creelbox is free and open-source, with no ads or paid tier. Donations are optional and buy no influence over the roadmap."
-msgstr "Creelbox este gratuit și open-source, fără reclame și fără nivel plătit. Donațiile sunt opționale și nu oferă nicio influență asupra foii de parcurs."
-
-msgctxt "donate.footerLabel"
-msgid "Donate"
-msgstr "Donează"
-
-msgctxt "donate.footerTooltip"
-msgid "Support Creelbox"
-msgstr "Susțineți Creelbox"
-
-msgctxt "donate.qrAlt"
-msgid "{{coin}} donation address QR code"
-msgstr "Cod QR cu adresa de donație {{coin}}"
-
-msgctxt "donate.title"
-msgid "Support Creelbox"
-msgstr "Susțineți Creelbox"
-
-msgctxt "donate.warning"
-msgid "Crypto payments are irreversible. Send only on the network shown, and compare the whole address."
-msgstr "Plățile în criptomonede sunt ireversibile. Trimiteți doar în rețeaua afișată și comparați adresa completă."
-
 msgctxt "errors.noSubtitlesIn"
 msgid "This video has no subtitles in {{languages}}."
 msgstr "Acest videoclip nu are subtitrări în {{languages}}."
@@ -249,6 +225,10 @@ msgstr "Site-ul blochează cererile din această conexiune. Încercați din nou 
 msgctxt "errors.ytdlp.loginRequired"
 msgid "This video needs a signed-in account."
 msgstr "Acest videoclip necesită un cont conectat."
+
+msgctxt "errors.ytdlp.mediaUrlRefused"
+msgid "The site refused the media link after reading the page, which usually means the link expired or the extractor is out of date. Retry to fetch a fresh one; if it keeps failing, update yt-dlp in Settings."
+msgstr "Site-ul a refuzat linkul media după citirea paginii, ceea ce înseamnă de obicei că linkul a expirat sau extractorul este depășit. Reîncercați pentru a prelua unul nou; dacă tot eșuează, actualizați yt-dlp în Setări."
 
 msgctxt "errors.ytdlp.missingDependency"
 msgid "Creelbox could not find FFmpeg or FFprobe. Run setup again or set an FFmpeg location, then retry the download."
@@ -318,6 +298,50 @@ msgctxt "explore.error.retry"
 msgid "Retry"
 msgstr "Reîncercați"
 
+msgctxt "explore.home.body"
+msgid "Browse ad-free inside Creelbox. Right-click any video, playlist or Short to pull it with your active profile."
+msgstr "Navigați fără reclame în interiorul Creelbox. Faceți clic dreapta pe orice videoclip, listă de redare sau Short pentru a-l descărca cu profilul activ."
+
+msgctxt "explore.home.dial.archive"
+msgid "Films, concerts and talks"
+msgstr "Filme, concerte și conferințe"
+
+msgctxt "explore.home.dial.bandcamp"
+msgid "Full albums and FLAC"
+msgstr "Albume complete și FLAC"
+
+msgctxt "explore.home.dial.dailymotion"
+msgid "HD broadcast streams"
+msgstr "Fluxuri de transmisie HD"
+
+msgctxt "explore.home.dial.reddit"
+msgid "Video with its audio merged"
+msgstr "Video cu audio îmbinat"
+
+msgctxt "explore.home.dial.soundcloud"
+msgid "Sets, mixes and lossless"
+msgstr "Seturi, mixuri și lossless"
+
+msgctxt "explore.home.dial.twitch"
+msgid "Past broadcasts and clips"
+msgstr "Transmisii trecute și clipuri"
+
+msgctxt "explore.home.dial.vimeo"
+msgid "4K ProRes and cinema"
+msgstr "4K ProRes și cinema"
+
+msgctxt "explore.home.dial.youtube"
+msgid "Videos, Shorts and mixes"
+msgstr "Videoclipuri, Shorts și mixuri"
+
+msgctxt "explore.home.titleAccent"
+msgid "2,000+ supported sites"
+msgstr "peste 2.000 de site-uri acceptate"
+
+msgctxt "explore.home.titleLead"
+msgid "Explore"
+msgstr "Explorare"
+
 msgctxt "explore.linkCallout.body"
 msgid "Right-click any video, playlist or channel link on the page to download it with your active profile, pick another profile, or open the step-by-step flow."
 msgstr "Faceți clic dreapta pe orice link de videoclip, listă de redare sau canal din pagină pentru a-l descărca cu profilul activ, a alege alt profil sau a deschide fluxul pas cu pas."
@@ -349,6 +373,10 @@ msgstr "Descarcă încărcările în fundal"
 msgctxt "explore.linkMenu.background.watchLater"
 msgid "Download Watch later in the background"
 msgstr "Descarcă „Redă mai târziu” în fundal"
+
+msgctxt "explore.linkMenu.chooseFromList"
+msgid "Choose what to download…"
+msgstr "Alegeți ce să descărcați…"
 
 msgctxt "explore.linkMenu.copyLink"
 msgid "Copy link"
@@ -442,10 +470,6 @@ msgctxt "explore.nudge.useExplore"
 msgid "Use Explore sign-in"
 msgstr "Folosește conectarea din Explorare"
 
-msgctxt "explore.settings.description"
-msgid "Browse YouTube or any other site inside Creelbox, and sign in for videos that need an account."
-msgstr "Navigați pe YouTube sau pe orice alt site în Creelbox și conectați-vă pentru videoclipuri care necesită un cont."
-
 msgctxt "explore.settings.idleUnload"
 msgid "Free memory while away"
 msgstr "Eliberează memoria când sunteți plecat"
@@ -490,13 +514,102 @@ msgctxt "explore.settings.signOutDescription"
 msgid "Clears your sign-ins and browsing data in Explore, on every site."
 msgstr "Șterge conectările și datele de navigare din Explorare, pe toate site-urile."
 
-msgctxt "explore.settings.title"
-msgid "Explore"
-msgstr "Explorare"
+msgctxt "explore.sniffer.activeProfile"
+msgid "Active profile"
+msgstr "Profil activ"
+
+#. Plural form "few" for ro: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.sniffer.detected_few"
+msgid "{{count}} detected"
+msgstr "{{count}} detectate"
+
+#. Plural form "one" for ro: used for counts like 1.
+msgctxt "explore.sniffer.detected_one"
+msgid "{{count}} detected"
+msgstr "{{count}} detectat"
+
+#. Plural form "other" for ro: used for counts like 20, 21, 22, 23, 24, 25.
+msgctxt "explore.sniffer.detected_other"
+msgid "{{count}} detected"
+msgstr "{{count}} detectate"
+
+msgctxt "explore.sniffer.empty"
+msgid "Nothing playable found on this page."
+msgstr "Nu s-a găsit nimic redabil pe această pagină."
+
+msgctxt "explore.sniffer.failed"
+msgid "Could not read this page."
+msgstr "Nu s-a putut citi această pagină."
+
+#. Plural form "few" for ro: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.sniffer.found_few"
+msgid "{{count}} playable streams on this page"
+msgstr "{{count}} fluxuri redabile pe această pagină"
+
+#. Plural form "one" for ro: used for counts like 1.
+msgctxt "explore.sniffer.found_one"
+msgid "{{count}} playable stream on this page"
+msgstr "{{count}} flux redabil pe această pagină"
+
+#. Plural form "other" for ro: used for counts like 20, 21, 22, 23, 24, 25.
+msgctxt "explore.sniffer.found_other"
+msgid "{{count}} playable streams on this page"
+msgstr "{{count}} de fluxuri redabile pe această pagină"
+
+msgctxt "explore.sniffer.open"
+msgid "Streams on this page"
+msgstr "Fluxuri pe această pagină"
+
+msgctxt "explore.sniffer.pickSome"
+msgid "Pick a stream above"
+msgstr "Alegeți un flux de mai sus"
+
+msgctxt "explore.sniffer.pullOne"
+msgid "Download {{title}}"
+msgstr "Descarcă {{title}}"
+
+#. Plural form "few" for ro: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.sniffer.pullSelected_few"
+msgid "Download {{count}} selected"
+msgstr "Descarcă {{count}} selectate"
+
+#. Plural form "one" for ro: used for counts like 1.
+msgctxt "explore.sniffer.pullSelected_one"
+msgid "Download {{count}} selected"
+msgstr "Descarcă {{count}} selectat"
+
+#. Plural form "other" for ro: used for counts like 20, 21, 22, 23, 24, 25.
+msgctxt "explore.sniffer.pullSelected_other"
+msgid "Download {{count}} selected"
+msgstr "Descarcă {{count}} selectate"
+
+msgctxt "explore.sniffer.reading"
+msgid "Reading the page…"
+msgstr "Se citește pagina…"
+
+msgctxt "explore.sniffer.title"
+msgid "Detected on page"
+msgstr "Detectate pe pagină"
 
 msgctxt "explore.tabLabel"
 msgid "Explore"
 msgstr "Explorare"
+
+msgctxt "explore.tabs.aria"
+msgid "Open pages"
+msgstr "Pagini deschise"
+
+msgctxt "explore.tabs.close"
+msgid "Close this page"
+msgstr "Închide această pagină"
+
+msgctxt "explore.tabs.open"
+msgid "New page"
+msgstr "Pagină nouă"
+
+msgctxt "explore.tabs.untitled"
+msgid "New page"
+msgstr "Pagină nouă"
 
 msgctxt "explore.toolbar.adBlock.accountNote"
 msgid "YouTube may push back on ad blockers for signed-in accounts."
@@ -505,6 +618,21 @@ msgstr "YouTube poate opune rezistență blocantelor de reclame pentru conturile
 msgctxt "explore.toolbar.adBlock.aria"
 msgid "Ad blocker"
 msgstr "Blocant de reclame"
+
+#. Plural form "few" for ro: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.toolbar.adBlock.blocked_few"
+msgid "{{count}} requests blocked on this page"
+msgstr "{{count}} cereri blocate pe această pagină"
+
+#. Plural form "one" for ro: used for counts like 1.
+msgctxt "explore.toolbar.adBlock.blocked_one"
+msgid "{{count}} request blocked on this page"
+msgstr "{{count}} cerere blocată pe această pagină"
+
+#. Plural form "other" for ro: used for counts like 20, 21, 22, 23, 24, 25.
+msgctxt "explore.toolbar.adBlock.blocked_other"
+msgid "{{count}} requests blocked on this page"
+msgstr "{{count}} de cereri blocate pe această pagină"
 
 msgctxt "explore.toolbar.adBlock.off"
 msgid "Ad blocker: off — click to turn on"
@@ -534,6 +662,14 @@ msgctxt "explore.toolbar.aria"
 msgid "Explore browser controls"
 msgstr "Comenzile browserului Explorare"
 
+msgctxt "explore.toolbar.autoDownload.aria"
+msgid "Auto-download copied links"
+msgstr "Descarcă automat linkurile copiate"
+
+msgctxt "explore.toolbar.autoDownload.hint"
+msgid "Auto-download copied links with {{profileName}}"
+msgstr "Descarcă automat linkurile copiate cu {{profileName}}"
+
 msgctxt "explore.toolbar.back"
 msgid "Back"
 msgstr "Înapoi"
@@ -550,6 +686,14 @@ msgctxt "explore.toolbar.downloadWithProfile"
 msgid "Download · {{profileName}}"
 msgstr "Descarcă · {{profileName}}"
 
+msgctxt "explore.toolbar.focus"
+msgid "Cinema focus"
+msgstr "Mod cinema"
+
+msgctxt "explore.toolbar.focusExit"
+msgid "Leave cinema focus"
+msgstr "Ieși din modul cinema"
+
 msgctxt "explore.toolbar.forward"
 msgid "Forward"
 msgstr "Înainte"
@@ -563,12 +707,16 @@ msgid "Open a video, playlist, or channel to download it"
 msgstr "Deschideți un videoclip, o listă de redare sau un canal pentru a-l descărca"
 
 msgctxt "explore.toolbar.home"
-msgid "YouTube home"
-msgstr "Pagina principală YouTube"
+msgid "Explore home"
+msgstr "Pagina principală Explorare"
 
 msgctxt "explore.toolbar.interactiveHint"
 msgid "Interactive Download: choose format, subtitles and more…"
 msgstr "Descărcare interactivă: alegeți formatul, subtitrările și altele…"
+
+msgctxt "explore.toolbar.mute"
+msgid "Mute this page"
+msgstr "Dezactivează sunetul paginii"
 
 msgctxt "explore.toolbar.refusedHint"
 msgid "Explore can't open that address."
@@ -577,6 +725,18 @@ msgstr "Explorare nu poate deschide această adresă."
 msgctxt "explore.toolbar.reload"
 msgid "Reload"
 msgstr "Reîncarcă"
+
+msgctxt "explore.toolbar.scheme.insecure"
+msgid "Not encrypted"
+msgstr "Necriptată"
+
+msgctxt "explore.toolbar.scheme.none"
+msgid "No page loaded"
+msgstr "Nicio pagină încărcată"
+
+msgctxt "explore.toolbar.scheme.secure"
+msgid "Encrypted connection"
+msgstr "Conexiune criptată"
 
 msgctxt "explore.toolbar.searchTooLong"
 msgid "That search is too long."
@@ -589,6 +749,10 @@ msgstr "Acest videoclip"
 msgctxt "explore.toolbar.thisVideoHint"
 msgid "Download just this video with {{profileName}}"
 msgstr "Descarcă doar acest videoclip cu {{profileName}}"
+
+msgctxt "explore.toolbar.unmute"
+msgid "Unmute this page"
+msgstr "Activează sunetul paginii"
 
 msgctxt "explore.toolbar.zoom.hint"
 msgid "Page zoom: {{percent}}%"
@@ -800,6 +964,10 @@ msgstr "Acest folder este prea adânc pentru sistemul dvs. Descărcarea poate to
 msgctxt "notifications.filenameTemplateCannotFit"
 msgid "This video's name can't fit every part of your template, so the default name was used."
 msgstr "Numele acestui videoclip nu poate cuprinde toate părțile șablonului dvs., așa că s-a folosit numele implicit."
+
+msgctxt "notifications.folderPickerFailed"
+msgid "Could not open the folder picker."
+msgstr "Nu s-a putut deschide selectorul de foldere."
 
 msgctxt "notifications.folderSelectFailed"
 msgid "Could not open the folder picker."
@@ -1138,6 +1306,10 @@ msgctxt "playlistPresets.videoFormatDesc.mp4"
 msgid "Prefer H.264 video + AAC audio in MP4 when possible"
 msgstr "Preferă video H.264 + audio AAC în MP4 când este posibil"
 
+msgctxt "queue.addUrl"
+msgid "Add URL"
+msgstr "Adaugă URL"
+
 msgctxt "queue.artifact.companion"
 msgid "Companion"
 msgstr "Însoțitor"
@@ -1186,8 +1358,8 @@ msgid "Remove each download from the list a few seconds after it finishes. Files
 msgstr "Elimină fiecare descărcare din listă la câteva secunde după ce se termină. Fișierele rămân în folder."
 
 msgctxt "queue.autoRemoveCompleted.label"
-msgid "Auto-clear done"
-msgstr "Curăță automat finalizatele"
+msgid "Auto-clear"
+msgstr "Curăță automat"
 
 msgctxt "queue.cancelAllTitle"
 msgid "Cancel all active and pending downloads"
@@ -1299,6 +1471,10 @@ msgctxt "queue.empty"
 msgid "Queued downloads will appear here"
 msgstr "Descărcările din coadă vor apărea aici"
 
+msgctxt "queue.emptyDescription"
+msgid "Downloads you start from the URL box, from Explore, or with the global hotkey land here."
+msgstr "Descărcările pornite din caseta URL, din Explorare sau cu comanda rapidă globală ajung aici."
+
 msgctxt "queue.filterAll"
 msgid "All"
 msgstr "Toate"
@@ -1307,13 +1483,177 @@ msgctxt "queue.filtersLabel"
 msgid "Queue status filters"
 msgstr "Filtre după starea cozii"
 
+msgctxt "queue.find.allSites"
+msgid "All sites"
+msgstr "Toate site-urile"
+
+msgctxt "queue.find.clear"
+msgid "Clear"
+msgstr "Șterge"
+
+msgctxt "queue.find.media.all"
+msgid "All types"
+msgstr "Toate tipurile"
+
+msgctxt "queue.find.media.audio"
+msgid "Audio only"
+msgstr "Doar audio"
+
+msgctxt "queue.find.media.subtitles"
+msgid "Subtitles"
+msgstr "Subtitrări"
+
+msgctxt "queue.find.media.video"
+msgid "Video"
+msgstr "Video"
+
+msgctxt "queue.find.mediaLabel"
+msgid "Filter by what it saves"
+msgstr "Filtrează după ce salvează"
+
+msgctxt "queue.find.noMatches"
+msgid "No downloads match your filters"
+msgstr "Nicio descărcare nu corespunde filtrelor"
+
+msgctxt "queue.find.noMatchesDescription"
+msgid "Try clearing the search or switching back to All."
+msgstr "Încercați să goliți căutarea sau să reveniți la Toate."
+
+msgctxt "queue.find.placeholder"
+msgid "Search title, URL, format…"
+msgstr "Caută titlu, URL, format…"
+
+msgctxt "queue.find.reset"
+msgid "Reset filters"
+msgstr "Resetează filtrele"
+
+msgctxt "queue.find.siteLabel"
+msgid "Filter by site"
+msgstr "Filtrează după site"
+
 msgctxt "queue.globalActionsLabel"
 msgid "All items"
 msgstr "Toate elementele"
 
-msgctxt "queue.header"
-msgid "Downloads"
-msgstr "Descărcări"
+msgctxt "queue.inspector.added"
+msgid "Added"
+msgstr "Adăugat"
+
+msgctxt "queue.inspector.copied"
+msgid "Copied"
+msgstr "Copiat"
+
+msgctxt "queue.inspector.copyLink"
+msgid "Copy link"
+msgstr "Copiază linkul"
+
+msgctxt "queue.inspector.copyLogs"
+msgid "Copy diagnostic log"
+msgstr "Copiază jurnalul de diagnosticare"
+
+msgctxt "queue.inspector.details"
+msgid "Details"
+msgstr "Detalii"
+
+msgctxt "queue.inspector.emptyDescription"
+msgid "Pick a row to see where it came from, what it is saving and which files it made."
+msgstr "Alegeți un rând pentru a vedea de unde provine, ce salvează și ce fișiere a creat."
+
+msgctxt "queue.inspector.emptyTitle"
+msgid "Nothing selected"
+msgstr "Nimic selectat"
+
+msgctxt "queue.inspector.errorTitle"
+msgid "Couldn't complete transfer"
+msgstr "Nu s-a putut finaliza transferul"
+
+msgctxt "queue.inspector.files"
+msgid "Files ({{count}})"
+msgstr "Fișiere ({{count}})"
+
+msgctxt "queue.inspector.finished"
+msgid "Finished"
+msgstr "Finalizat"
+
+msgctxt "queue.inspector.format"
+msgid "Format"
+msgstr "Format"
+
+msgctxt "queue.inspector.inspectLogs"
+msgid "Inspect logs"
+msgstr "Inspectează jurnalele"
+
+msgctxt "queue.inspector.label"
+msgid "Download details"
+msgstr "Detalii descărcare"
+
+msgctxt "queue.inspector.logs"
+msgid "Logs"
+msgstr "Jurnale"
+
+msgctxt "queue.inspector.missing"
+msgid "Missing"
+msgstr "Lipsă"
+
+msgctxt "queue.inspector.noFiles"
+msgid "No files yet."
+msgstr "Niciun fișier încă."
+
+msgctxt "queue.inspector.noLogs"
+msgid "Nothing yet. A log covers the run you are in; it is not kept across restarts."
+msgstr "Nimic încă. Un jurnal acoperă sesiunea curentă; nu se păstrează între reporniri."
+
+msgctxt "queue.inspector.notSet"
+msgid "Not set"
+msgstr "Nesetat"
+
+msgctxt "queue.inspector.off"
+msgid "Off"
+msgstr "Dezactivat"
+
+msgctxt "queue.inspector.openFolder"
+msgid "Open"
+msgstr "Deschide"
+
+msgctxt "queue.inspector.progress"
+msgid "Progress"
+msgstr "Progres"
+
+msgctxt "queue.inspector.remove"
+msgid "Remove"
+msgstr "Elimină"
+
+msgctxt "queue.inspector.retryNow"
+msgid "Retry Now"
+msgstr "Reîncearcă acum"
+
+msgctxt "queue.inspector.savingTo"
+msgid "Saving to"
+msgstr "Salvare în"
+
+msgctxt "queue.inspector.source"
+msgid "Source"
+msgstr "Sursă"
+
+msgctxt "queue.inspector.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "queue.inspector.state"
+msgid "State"
+msgstr "Stare"
+
+msgctxt "queue.inspector.subtitles"
+msgid "Subtitles"
+msgstr "Subtitrări"
+
+msgctxt "queue.inspector.unknown"
+msgid "Unknown"
+msgstr "Necunoscut"
+
+msgctxt "queue.inspectorToggle"
+msgid "Show or hide the details panel"
+msgstr "Afișează sau ascunde panoul de detalii"
 
 msgctxt "queue.item.audioKept"
 msgid "Sound not removed"
@@ -1335,6 +1675,10 @@ msgctxt "queue.item.openDestinationFolder"
 msgid "Open destination folder"
 msgstr "Deschide folderul de destinație"
 
+msgctxt "queue.item.openDestinationFolderShort"
+msgid "Reveal"
+msgstr "Arată"
+
 msgctxt "queue.item.pause"
 msgid "Pause"
 msgstr "Pauză"
@@ -1346,6 +1690,10 @@ msgstr "Doar în așteptare"
 msgctxt "queue.item.pullNow"
 msgid "Pull now — skip the queue"
 msgstr "Descarcă acum — sari peste coadă"
+
+msgctxt "queue.item.pullNowShort"
+msgid "Prioritize"
+msgstr "Prioritizează"
 
 msgctxt "queue.item.qualityLimited"
 msgid "Limited to {{height}}p"
@@ -1427,6 +1775,10 @@ msgctxt "queue.item.waitingHint"
 msgid "{{site}} is rate-limiting this connection. Creelbox fetches this link's details after {{time}}, so the limit can clear."
 msgstr "{{site}} limitează cererile din această conexiune. Creelbox preia detaliile acestui link după {{time}}, astfel încât limita să poată dispărea."
 
+msgctxt "queue.item.waitingHintDownload"
+msgid "{{site}} is rate-limiting this connection. Creelbox starts no download from {{site}} before {{time}}, so the limit can clear."
+msgstr "{{site}} limitează cererile din această conexiune. Creelbox nu pornește nicio descărcare de pe {{site}} înainte de {{time}}, astfel încât limita să poată dispărea."
+
 msgctxt "queue.listOffer.dismiss"
 msgid "Dismiss"
 msgstr "Respinge"
@@ -1483,6 +1835,10 @@ msgctxt "queue.listOffer.hint"
 msgid "Adds the list as its own row. This video is left out."
 msgstr "Adaugă lista ca rând separat. Acest videoclip rămâne în afara ei."
 
+msgctxt "queue.pauseAll"
+msgid "Pause All"
+msgstr "Pauză la toate"
+
 msgctxt "queue.pauseAllTitle"
 msgid "Pause every active download and stop new ones from starting"
 msgstr "Întrerupe fiecare descărcare activă și împiedică pornirea altora noi"
@@ -1490,6 +1846,38 @@ msgstr "Întrerupe fiecare descărcare activă și împiedică pornirea altora n
 msgctxt "queue.pausedBanner"
 msgid "The queue is paused — waiting items won't start until you resume it"
 msgstr "Coada este în pauză — elementele în așteptare nu vor porni până o reluați"
+
+msgctxt "queue.quickAdd.cancel"
+msgid "Cancel"
+msgstr "Anulare"
+
+msgctxt "queue.quickAdd.confirm"
+msgid "Add to queue"
+msgstr "Adaugă în coadă"
+
+msgctxt "queue.quickAdd.description"
+msgid "Downloads it with the profile in force. The URL screen is where a download is set up in full."
+msgstr "Se descarcă cu profilul activ. Ecranul URL este locul unde o descărcare se configurează complet."
+
+msgctxt "queue.quickAdd.placeholder"
+msgid "https://www.youtube.com/watch?v=…"
+msgstr "https://www.youtube.com/watch?v=…"
+
+msgctxt "queue.quickAdd.profileLabel"
+msgid "Downloads with"
+msgstr "Se descarcă cu"
+
+msgctxt "queue.quickAdd.title"
+msgid "Add a link to the queue"
+msgstr "Adaugă un link în coadă"
+
+msgctxt "queue.quickAdd.urlLabel"
+msgid "Link"
+msgstr "Link"
+
+msgctxt "queue.resumeAll"
+msgid "Resume All"
+msgstr "Reia toate"
 
 msgctxt "queue.resumeAllTitle"
 msgid "Resume paused downloads and let the queue keep going"
@@ -1499,17 +1887,115 @@ msgctxt "queue.resumeQueueAction"
 msgid "Resume queue"
 msgstr "Reia coada"
 
-msgctxt "queue.selectedActionsLabel"
-msgid "Selected items"
-msgstr "Elemente selectate"
+#. Plural form "few" for ro: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "queue.retryFailed_few"
+msgid "Retry Failed ({{count}})"
+msgstr "Reîncearcă eșuatele ({{count}})"
 
-msgctxt "queue.selectionSummary"
-msgid "{{selected}} selected · {{total}} total"
-msgstr "{{selected}} selectate · {{total}} în total"
+#. Plural form "one" for ro: used for counts like 1.
+msgctxt "queue.retryFailed_one"
+msgid "Retry Failed ({{count}})"
+msgstr "Reîncearcă eșuatele ({{count}})"
+
+#. Plural form "other" for ro: used for counts like 20, 21, 22, 23, 24, 25.
+msgctxt "queue.retryFailed_other"
+msgid "Retry Failed ({{count}})"
+msgstr "Reîncearcă eșuatele ({{count}})"
+
+msgctxt "queue.select.all"
+msgid "Select every download shown"
+msgstr "Selectează toate descărcările afișate"
+
+msgctxt "queue.select.clear"
+msgid "Clear"
+msgstr "Șterge"
+
+#. Plural form "few" for ro: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "queue.select.count_few"
+msgid "{{count}} selected"
+msgstr "{{count}} selectate"
+
+#. Plural form "one" for ro: used for counts like 1.
+msgctxt "queue.select.count_one"
+msgid "{{count}} selected"
+msgstr "{{count}} selectat"
+
+#. Plural form "other" for ro: used for counts like 20, 21, 22, 23, 24, 25.
+msgctxt "queue.select.count_other"
+msgid "{{count}} selected"
+msgstr "{{count}} selectate"
+
+msgctxt "queue.select.row"
+msgid "Select {{title}}"
+msgstr "Selectează {{title}}"
+
+msgctxt "queue.sort.addedDesc"
+msgid "Newest first"
+msgstr "Cele mai noi primele"
+
+msgctxt "queue.sort.label"
+msgid "Sort the queue"
+msgstr "Sortează coada"
+
+msgctxt "queue.sort.progressDesc"
+msgid "Progress"
+msgstr "Progres"
+
+msgctxt "queue.sort.sizeDesc"
+msgid "Largest size"
+msgstr "Dimensiunea cea mai mare"
+
+msgctxt "queue.sort.statusAsc"
+msgid "Status"
+msgstr "Stare"
+
+msgctxt "queue.sort.titleAsc"
+msgid "Title A–Z"
+msgstr "Titlu A–Z"
+
+msgctxt "queue.statusGroup.active"
+msgid "Active"
+msgstr "Active"
+
+msgctxt "queue.statusGroup.all"
+msgid "All"
+msgstr "Toate"
+
+msgctxt "queue.statusGroup.done"
+msgid "Completed"
+msgstr "Finalizate"
+
+msgctxt "queue.statusGroup.error"
+msgid "Error"
+msgstr "Eroare"
+
+msgctxt "queue.statusGroup.paused"
+msgid "Paused"
+msgstr "În pauză"
+
+msgctxt "queue.statusStrip.build"
+msgid "Creelbox {{version}}"
+msgstr "Creelbox {{version}}"
+
+msgctxt "queue.statusStrip.profile"
+msgid "Profile: {{name}}"
+msgstr "Profil: {{name}}"
+
+msgctxt "queue.statusStrip.switchProfile"
+msgid "Change the profile in force: {{name}}"
+msgstr "Schimbă profilul activ: {{name}}"
+
+msgctxt "queue.summaryBar"
+msgid "{{active}} active • {{paused}} paused • {{done}} completed • {{error}} errors"
+msgstr "{{active}} active • {{paused}} în pauză • {{done}} finalizate • {{error}} erori"
 
 msgctxt "queue.tabLabel"
 msgid "Downloads"
 msgstr "Descărcări"
+
+msgctxt "queue.table.actions"
+msgid "Actions"
+msgstr "Acțiuni"
 
 msgctxt "queue.table.added"
 msgid "Added"
@@ -1603,6 +2089,33 @@ msgctxt "queue.tabTip"
 msgid "Downloads live in the Downloads tab now — open it anytime to track progress."
 msgstr "Descărcările se află acum în fila Descărcări — deschideți-o oricând pentru a urmări progresul."
 
+#. Plural form "few" for ro: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "queue.totalCount_few"
+msgid "{{count}} total"
+msgstr "{{count}} în total"
+
+#. Plural form "one" for ro: used for counts like 1.
+msgctxt "queue.totalCount_one"
+msgid "{{count}} total"
+msgstr "{{count}} în total"
+
+#. Plural form "other" for ro: used for counts like 20, 21, 22, 23, 24, 25.
+msgctxt "queue.totalCount_other"
+msgid "{{count}} total"
+msgstr "{{count}} în total"
+
+msgctxt "queue.view.cards"
+msgid "Show as cards"
+msgstr "Afișează ca carduri"
+
+msgctxt "queue.view.label"
+msgid "How downloads are shown"
+msgstr "Modul de afișare a descărcărilor"
+
+msgctxt "queue.view.table"
+msgid "Show as a table"
+msgstr "Afișează ca tabel"
+
 msgctxt "releaseNotes.continue"
 msgid "Continue"
 msgstr "Continuare"
@@ -1674,6 +2187,14 @@ msgstr "Verificați conexiunea la internet, apoi încercați din nou."
 msgctxt "repair.causes.downloadFailed.title"
 msgid "Couldn't download what Creelbox needs"
 msgstr "Nu s-a putut descărca ce are nevoie Creelbox"
+
+msgctxt "repair.causes.downloadStalled.body"
+msgid "Your connection to the download server is too slow or keeps dropping. Try again."
+msgstr "Conexiunea dvs. la serverul de descărcare este prea lentă sau se întrerupe constant. Încercați din nou."
+
+msgctxt "repair.causes.downloadStalled.title"
+msgid "The download stopped moving"
+msgstr "Descărcarea s-a blocat"
 
 msgctxt "repair.causes.extractFailed.body"
 msgid "Try again to download it fresh."
@@ -1782,10 +2303,6 @@ msgstr "Configurarea s-a oprit"
 msgctxt "repair.title"
 msgid "Setup needs your help"
 msgstr "Configurarea are nevoie de ajutorul dvs."
-
-msgctxt "selectionOrder.editorTitle"
-msgid "How this profile picks"
-msgstr "Cum alege acest profil"
 
 msgctxt "selectionOrder.rank.aacFileType.label"
 msgid "AAC audio"
@@ -1978,6 +2495,321 @@ msgstr "De ce acesta?"
 msgctxt "selectionOrder.whyTitle"
 msgid "Why the profile picked this"
 msgstr "De ce a ales profilul acest flux"
+
+msgctxt "settings.appearance.aboutDesc"
+msgid "Version and licence, sharing, and telling us what is wrong."
+msgstr "Versiune și licență, distribuire și raportarea problemelor."
+
+msgctxt "settings.appearance.language"
+msgid "Language"
+msgstr "Limbă"
+
+msgctxt "settings.appearance.languageDesc"
+msgid "Creelbox speaks fifty."
+msgstr "Creelbox vorbește cincizeci de limbi."
+
+msgctxt "settings.appearance.theme"
+msgid "Theme"
+msgstr "Temă"
+
+msgctxt "settings.appearance.themeCycleSub"
+msgid "The rail button cycles the same setting"
+msgstr "Butonul din bară parcurge aceeași setare"
+
+msgctxt "settings.appearance.themeDarkSub"
+msgid "Creelbox dark ink"
+msgstr "Cerneală întunecată Creelbox"
+
+msgctxt "settings.appearance.themeDesc"
+msgid "Follow the system, or pick light or dark. The rail button cycles the same setting."
+msgstr "Urmează sistemul sau alegeți tema luminoasă ori întunecată. Butonul din bară parcurge aceeași setare."
+
+msgctxt "settings.appearance.themeLightSub"
+msgid "Clean mint & white"
+msgstr "Mentă curată și alb"
+
+msgctxt "settings.appearance.themeSystemSub"
+msgid "Follow OS appearance"
+msgstr "Urmează aspectul sistemului de operare"
+
+msgctxt "settings.appearance.zoom"
+msgid "Interface size"
+msgstr "Dimensiunea interfeței"
+
+msgctxt "settings.appearance.zoomDesc"
+msgid "Scales every screen."
+msgstr "Scalează fiecare ecran."
+
+msgctxt "settings.autoSaved"
+msgid "Auto-saved"
+msgstr "Salvat automat"
+
+msgctxt "settings.behavior.reportsFootnote"
+msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
+msgstr "Pune jurnalele și detaliile aplicației într-un singur fișier în Descărcări, gata de atașat la o problemă GitHub. Numele folderului de utilizator este eliminat; linkurile și titlurile videoclipurilor rămân."
+
+msgctxt "settings.files.resetDefault"
+msgid "Reset default"
+msgstr "Resetează la implicit"
+
+msgctxt "settings.groups.about"
+msgid "About Creelbox"
+msgstr "Despre Creelbox"
+
+msgctxt "settings.groups.appearance"
+msgid "Appearance"
+msgstr "Aspect"
+
+msgctxt "settings.groups.atOnce"
+msgid "At the same time"
+msgstr "Simultan"
+
+msgctxt "settings.groups.connection"
+msgid "Connection"
+msgstr "Conexiune"
+
+msgctxt "settings.groups.cookies"
+msgid "Cookies"
+msgstr "Cookie-uri"
+
+msgctxt "settings.groups.explore"
+msgid "Explore"
+msgstr "Explorare"
+
+msgctxt "settings.groups.failures"
+msgid "When something goes wrong"
+msgstr "Când ceva nu merge bine"
+
+msgctxt "settings.groups.files"
+msgid "Names and folders"
+msgstr "Nume și foldere"
+
+msgctxt "settings.groups.media"
+msgid "Media preferences"
+msgstr "Preferințe media"
+
+msgctxt "settings.groups.pacing"
+msgid "Pacing"
+msgstr "Ritm"
+
+msgctxt "settings.groups.playlists"
+msgid "Playlists"
+msgstr "Liste de redare"
+
+msgctxt "settings.groups.shortcut"
+msgid "Shortcut"
+msgstr "Comandă rapidă"
+
+msgctxt "settings.groups.speed"
+msgid "Speed"
+msgstr "Viteză"
+
+msgctxt "settings.groups.whileRunning"
+msgid "While it runs"
+msgstr "În timpul rulării"
+
+msgctxt "settings.nav.about"
+msgid "About"
+msgstr "Despre"
+
+msgctxt "settings.nav.appearance"
+msgid "Appearance"
+msgstr "Aspect"
+
+msgctxt "settings.nav.behavior"
+msgid "Behaviour"
+msgstr "Comportament"
+
+msgctxt "settings.nav.cookies"
+msgid "Cookies"
+msgstr "Cookie-uri"
+
+msgctxt "settings.nav.downloads"
+msgid "Downloads"
+msgstr "Descărcări"
+
+msgctxt "settings.nav.explore"
+msgid "Explore"
+msgstr "Explorare"
+
+msgctxt "settings.nav.files"
+msgid "Files and folders"
+msgstr "Fișiere și foldere"
+
+msgctxt "settings.nav.heading"
+msgid "Settings"
+msgstr "Setări"
+
+msgctxt "settings.nav.label"
+msgid "Settings sections"
+msgstr "Secțiuni de setări"
+
+msgctxt "settings.nav.network"
+msgid "Network"
+msgstr "Rețea"
+
+msgctxt "settings.nav.playlists"
+msgid "Playlists"
+msgstr "Liste de redare"
+
+msgctxt "settings.nav.profiles"
+msgid "Profiles"
+msgstr "Profiluri"
+
+msgctxt "settings.navGroup.browser"
+msgid "Browser & Auth"
+msgstr "Browser și autentificare"
+
+msgctxt "settings.navGroup.engine"
+msgid "Engine & Network"
+msgstr "Motor și rețea"
+
+msgctxt "settings.navGroup.general"
+msgid "General"
+msgstr "General"
+
+msgctxt "settings.navGroup.system"
+msgid "System"
+msgstr "Sistem"
+
+msgctxt "settings.navPill.all"
+msgid "All"
+msgstr "Toate"
+
+msgctxt "settings.navPill.hidden"
+msgid "Hidden"
+msgstr "Ascunse"
+
+msgctxt "settings.navPill.off"
+msgid "Off"
+msgstr "Dezactivat"
+
+msgctxt "settings.network.pacingValuesSub"
+msgid "Values are in seconds"
+msgstr "Valorile sunt în secunde"
+
+msgctxt "settings.savedFlash"
+msgid "Saved ✓"
+msgstr "Salvat ✓"
+
+msgctxt "settings.search.clear"
+msgid "Clear"
+msgstr "Șterge"
+
+msgctxt "settings.search.empty"
+msgid "Nothing in settings matches “{{query}}”."
+msgstr "Nimic din setări nu corespunde cu „{{query}}”."
+
+msgctxt "settings.search.placeholder"
+msgid "Search settings… (Ctrl+F)"
+msgstr "Caută în setări… (Ctrl+F)"
+
+#. Plural form "few" for ro: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "settings.search.resultsCount_few"
+msgid "Matched {{count}} sections — edit directly below."
+msgstr "S-au găsit {{count}} secțiuni — editați direct mai jos."
+
+#. Plural form "one" for ro: used for counts like 1.
+msgctxt "settings.search.resultsCount_one"
+msgid "Matched {{count}} section — edit directly below."
+msgstr "S-a găsit {{count}} secțiune — editați direct mai jos."
+
+#. Plural form "other" for ro: used for counts like 20, 21, 22, 23, 24, 25.
+msgctxt "settings.search.resultsCount_other"
+msgid "Matched {{count}} sections — edit directly below."
+msgstr "S-au găsit {{count}} de secțiuni — editați direct mai jos."
+
+msgctxt "settings.search.resultsHeading"
+msgid "Search results for “{{query}}”"
+msgstr "Rezultate ale căutării pentru „{{query}}”"
+
+msgctxt "settings.sections.about.lede"
+msgid "What this is, and how to tell us something about it."
+msgstr "Ce este aplicația și cum ne puteți transmite ceva despre ea."
+
+msgctxt "settings.sections.about.title"
+msgid "About"
+msgstr "Despre"
+
+msgctxt "settings.sections.appearance.lede"
+msgid "How the window looks and what language it speaks."
+msgstr "Cum arată fereastra și în ce limbă vorbește."
+
+msgctxt "settings.sections.appearance.title"
+msgid "Appearance"
+msgstr "Aspect"
+
+msgctxt "settings.sections.behavior.lede"
+msgid "What the app does while it runs, and what it leaves behind."
+msgstr "Ce face aplicația în timpul rulării și ce lasă în urmă."
+
+msgctxt "settings.sections.behavior.title"
+msgid "Behaviour"
+msgstr "Comportament"
+
+msgctxt "settings.sections.cookies.lede"
+msgid "How Creelbox proves to a site that you are signed in."
+msgstr "Cum dovedește Creelbox unui site că sunteți conectat."
+
+msgctxt "settings.sections.cookies.title"
+msgid "Cookies"
+msgstr "Cookie-uri"
+
+msgctxt "settings.sections.downloads.lede"
+msgid "How many things run at once, and what happens when one fails."
+msgstr "Câte descărcări rulează simultan și ce se întâmplă când una eșuează."
+
+msgctxt "settings.sections.downloads.title"
+msgid "Downloads"
+msgstr "Descărcări"
+
+msgctxt "settings.sections.explore.lede"
+msgid "The browser built into Creelbox, and the sign-in it keeps."
+msgstr "Browserul încorporat în Creelbox și conectarea pe care o păstrează."
+
+msgctxt "settings.sections.explore.title"
+msgid "Explore"
+msgstr "Explorare"
+
+msgctxt "settings.sections.files.lede"
+msgid "What a finished download is called and where it lands."
+msgstr "Cum se numește o descărcare finalizată și unde ajunge."
+
+msgctxt "settings.sections.files.title"
+msgid "Files and folders"
+msgstr "Fișiere și foldere"
+
+msgctxt "settings.sections.network.lede"
+msgid "How requests leave this machine, and how fast they go out."
+msgstr "Cum pleacă cererile de pe acest calculator și cât de repede ies."
+
+msgctxt "settings.sections.network.title"
+msgid "Network"
+msgstr "Rețea"
+
+msgctxt "settings.sections.playlists.lede"
+msgid "How much of a long list Creelbox looks at before you choose."
+msgstr "Cât dintr-o listă lungă examinează Creelbox înainte să alegeți."
+
+msgctxt "settings.sections.playlists.title"
+msgid "Playlists"
+msgstr "Liste de redare"
+
+msgctxt "settings.sections.profiles.lede"
+msgid "Which track and which picture Creelbox reaches for first."
+msgstr "Ce pistă și ce imagine alege Creelbox prima dată."
+
+msgctxt "settings.sections.profiles.title"
+msgid "Profiles"
+msgstr "Profiluri"
+
+msgctxt "settings.stepper.decrease"
+msgid "Fewer: {{label}}"
+msgstr "Mai puține: {{label}}"
+
+msgctxt "settings.stepper.increase"
+msgid "More: {{label}}"
+msgstr "Mai multe: {{label}}"
 
 msgctxt "share.copied"
 msgid "Copied!"
@@ -2186,6 +3018,10 @@ msgctxt "status.retryingTransfer"
 msgid "Connection stalled, retrying ({{attempt}}/{{total}})…"
 msgstr "Conexiune blocată, se reîncearcă ({{attempt}}/{{total}})…"
 
+msgctxt "status.retryingWithoutSignIn"
+msgid "Trying again without your Explore sign-in…"
+msgstr "Se încearcă din nou fără conectarea dvs. din Explorare…"
+
 msgctxt "status.signingInWithExplore"
 msgid "Signing in with your Explore account…"
 msgstr "Conectare cu contul dvs. din Explorare…"
@@ -2289,6 +3125,22 @@ msgctxt "tray.tooltip"
 msgid "Creelbox"
 msgstr "Creelbox"
 
+msgctxt "update.availablePill"
+msgid "v{{version}} ready"
+msgstr "v{{version}} disponibilă"
+
+msgctxt "update.checkFailed"
+msgid "Could not check for updates"
+msgstr "Nu s-a putut verifica dacă există actualizări"
+
+msgctxt "update.checkForUpdates"
+msgid "Check for updates"
+msgstr "Caută actualizări"
+
+msgctxt "update.checking"
+msgid "Checking…"
+msgstr "Se verifică…"
+
 msgctxt "update.copied"
 msgid "Copied command to clipboard"
 msgstr "Comanda a fost copiată în clipboard"
@@ -2312,6 +3164,10 @@ msgstr "Descarcă DMG ↗"
 msgctxt "update.downloading"
 msgid "Downloading…"
 msgstr "Se descarcă…"
+
+msgctxt "update.downloadingPercent"
+msgid "Downloading {{percent}}%"
+msgstr "Se descarcă {{percent}}%"
 
 msgctxt "update.install"
 msgid "Install & Restart"
@@ -2353,6 +3209,10 @@ msgctxt "update.upgrading"
 msgid "Upgrading…"
 msgstr "Se actualizează…"
 
+msgctxt "update.upToDate"
+msgid "Up to date"
+msgstr "La zi"
+
 #. Plural form "few" for ro: used for counts like 0, 2, 3, 4, 5, 6.
 msgctxt "videoCard.chapters_few"
 msgid "{{count}} chapters"
@@ -2373,12 +3233,12 @@ msgid "Loading…"
 msgstr "Se încarcă…"
 
 msgctxt "videoCodec.auto"
-msgid "Auto"
-msgstr "Auto"
+msgid "Auto (AV1 first)"
+msgstr "Auto (întâi AV1)"
 
 msgctxt "videoCodec.description"
-msgid "Which codec to take first among streams of the same height. Auto keeps yt-dlp's own order, which favours AV1, the smallest; H.264 plays on older TVs and phones."
-msgstr "Ce codec se ia primul dintre fluxurile cu aceeași înălțime. Auto păstrează ordinea proprie yt-dlp, care favorizează AV1, cel mai mic; H.264 se redă pe televizoare și telefoane mai vechi."
+msgid "Which codec to take first among streams of the same height. Auto keeps Creelbox's order: AV1 first, the smallest files, then VP9; H.264 plays on older TVs and phones."
+msgstr "Ce codec se ia primul dintre fluxurile cu aceeași înălțime. Auto păstrează ordinea Creelbox: întâi AV1, cele mai mici fișiere, apoi VP9; H.264 se redă pe televizoare și telefoane mai vechi."
 
 msgctxt "videoCodec.h264"
 msgid "H.264 first"
@@ -2396,43 +3256,104 @@ msgctxt "videoCodec.vp9"
 msgid "VP9 first"
 msgstr "Întâi VP9"
 
-msgctxt "wizard.bulk.acceptedCount"
-msgid "Ready"
-msgstr "Gata"
+msgctxt "wizard.blueprint.batchFootnote"
+msgid "Each video resolves your chosen tier independently"
+msgstr "Fiecare videoclip își rezolvă independent nivelul ales"
 
-msgctxt "wizard.bulk.description"
-msgid "Paste video, playlist, channel, search, or audio URLs. Creelbox will clean duplicates before queueing."
-msgstr "Lipiți URL-uri de videoclipuri, liste de redare, canale, căutări sau fișiere audio. Creelbox elimină duplicatele înainte de a le adăuga în coadă."
+msgctxt "wizard.blueprint.collagePill"
+msgid "{{selected}} / {{total}} videos"
+msgstr "{{selected}} / {{total}} videoclipuri"
 
-msgctxt "wizard.bulk.emptyPreview"
-msgid "Paste one or more URLs to preview the batch."
-msgstr "Lipiți unul sau mai multe URL-uri pentru a previzualiza lotul."
+msgctxt "wizard.blueprint.downloadNow"
+msgid "Download Now"
+msgstr "Descarcă acum"
 
-msgctxt "wizard.bulk.ignoredCount"
-msgid "Ignored"
-msgstr "Ignorate"
+msgctxt "wizard.blueprint.items"
+msgid "Items"
+msgstr "Elemente"
 
-msgctxt "wizard.bulk.needsAtLeastOne"
-msgid "Add at least one supported URL to continue."
-msgstr "Adăugați cel puțin un URL acceptat pentru a continua."
+msgctxt "wizard.blueprint.itemsCount"
+msgid "{{selected}} of {{total}} videos"
+msgstr "{{selected}} din {{total}} videoclipuri"
 
-msgctxt "wizard.bulk.reject.duplicate"
-msgid "Duplicate"
-msgstr "Duplicat"
+msgctxt "wizard.blueprint.loadedCount"
+msgid "Playlist ({{count}} loaded)"
+msgstr "Listă de redare ({{count}} încărcate)"
 
-msgctxt "wizard.bulk.textareaLabel"
-msgid "URL list"
-msgstr "Listă de URL-uri"
+msgctxt "wizard.blueprint.mixedProfiles"
+msgid "Mixed profiles ({{count}})"
+msgstr "Profiluri mixte ({{count}})"
 
-msgctxt "wizard.bulk.textareaPlaceholder"
-msgid ""
-"https://example.com/video-1\n"
-"https://example.com/video-2\n"
-"https://example.com/video-3"
-msgstr ""
-"https://video.example/one\n"
-"https://video.example/two\n"
-"https://video.example/three"
+msgctxt "wizard.blueprint.none"
+msgid "None"
+msgstr "Niciunul"
+
+msgctxt "wizard.blueprint.noneSelected"
+msgid "None selected"
+msgstr "Nimic selectat"
+
+msgctxt "wizard.blueprint.off"
+msgid "Off"
+msgstr "Dezactivat"
+
+msgctxt "wizard.blueprint.perItem"
+msgid "Per item"
+msgstr "Pe element"
+
+msgctxt "wizard.blueprint.perProfileFolders"
+msgid "Each profile's folder"
+msgstr "Folderul fiecărui profil"
+
+msgctxt "wizard.blueprint.pillWithSize"
+msgid "Blueprint · {{size}}"
+msgstr "Plan · {{size}}"
+
+msgctxt "wizard.blueprint.probedReady"
+msgid "Probed & ready"
+msgstr "Sondat și gata"
+
+#. Plural form "few" for ro: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.blueprint.queueNowCount_few"
+msgid "Queue {{count}} Items Now"
+msgstr "Adaugă {{count}} elemente în coadă acum"
+
+#. Plural form "one" for ro: used for counts like 1.
+msgctxt "wizard.blueprint.queueNowCount_one"
+msgid "Queue {{count}} Item Now"
+msgstr "Adaugă {{count}} element în coadă acum"
+
+#. Plural form "other" for ro: used for counts like 20, 21, 22, 23, 24, 25.
+msgctxt "wizard.blueprint.queueNowCount_other"
+msgid "Queue {{count}} Items Now"
+msgstr "Adaugă {{count}} de elemente în coadă acum"
+
+msgctxt "wizard.blueprint.sbChapters"
+msgid "Chapters"
+msgstr "Capitole"
+
+msgctxt "wizard.blueprint.sbRemove"
+msgid "Remove"
+msgstr "Elimină"
+
+msgctxt "wizard.blueprint.sbWithCount"
+msgid "{{mode}} ({{count}})"
+msgstr "{{mode}} ({{count}})"
+
+msgctxt "wizard.blueprint.singleFootnote"
+msgid "Uses your chosen format and save options"
+msgstr "Folosește formatul și opțiunile de salvare alese"
+
+msgctxt "wizard.blueprint.singleItem"
+msgid "1 video"
+msgstr "1 videoclip"
+
+msgctxt "wizard.blueprint.singleTag"
+msgid "Single"
+msgstr "Individual"
+
+msgctxt "wizard.blueprint.trigger"
+msgid "Blueprint"
+msgstr "Plan"
 
 msgctxt "wizard.bulk.title"
 msgid "Bulk URLs"
@@ -2527,10 +3448,6 @@ msgctxt "wizard.confirm.labelVideo"
 msgid "Video"
 msgstr "Video"
 
-msgctxt "wizard.confirm.landIn"
-msgid "Your file will land in"
-msgstr "Fișierul dvs. va ajunge în"
-
 #. Plural form "few" for ro: used for counts like 0, 2, 3, 4, 5, 6.
 msgctxt "wizard.confirm.landInMultiProfile_few"
 msgid "They'll land in the {{count}} destinations below"
@@ -2569,13 +3486,20 @@ msgctxt "wizard.confirm.profileBreakdownHeading"
 msgid "Profiles in this batch"
 msgstr "Profiluri din acest lot"
 
-msgctxt "wizard.confirm.pullIt"
-msgid "Pull it! ↓"
-msgstr "Descarcă! ↓"
+#. Plural form "few" for ro: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.confirm.queueCountButton_few"
+msgid "Queue {{count}} Items"
+msgstr "Adaugă {{count}} elemente în coadă"
 
-msgctxt "wizard.confirm.pullItTooltip"
-msgid "Skips the queue — starts now, runs alongside other active downloads"
-msgstr "Sare peste coadă — pornește acum, rulează alături de alte descărcări active"
+#. Plural form "one" for ro: used for counts like 1.
+msgctxt "wizard.confirm.queueCountButton_one"
+msgid "Queue {{count}} Item"
+msgstr "Adaugă {{count}} element în coadă"
+
+#. Plural form "other" for ro: used for counts like 20, 21, 22, 23, 24, 25.
+msgctxt "wizard.confirm.queueCountButton_other"
+msgid "Queue {{count}} Items"
+msgstr "Adaugă {{count}} de elemente în coadă"
 
 msgctxt "wizard.confirm.readyHeadline"
 msgid "Ready to pull it in!"
@@ -2633,6 +3557,10 @@ msgctxt "wizard.folder.pictures"
 msgid "Pictures"
 msgstr "Imagini"
 
+msgctxt "wizard.folder.subfolder.hint"
+msgid "Keeps playlists and batches cleanly organized"
+msgstr "Păstrează listele de redare și loturile bine organizate"
+
 msgctxt "wizard.folder.subfolder.invalid"
 msgid "Folder name has invalid characters"
 msgstr "Numele folderului conține caractere nevalide"
@@ -2648,6 +3576,14 @@ msgstr "Salvează într-un subfolder"
 msgctxt "wizard.folder.videos"
 msgid "Movies"
 msgstr "Filme"
+
+msgctxt "wizard.footer.skipToSave"
+msgid "Skip to Save & Queue"
+msgstr "Sari la Salvare și coadă"
+
+msgctxt "wizard.footer.stepProgress"
+msgid "Step {{current}} of {{total}}"
+msgstr "Pasul {{current}} din {{total}}"
 
 msgctxt "wizard.formats.audio"
 msgid "Audio"
@@ -2703,6 +3639,14 @@ msgstr "Sondarea a fost limitată"
 msgctxt "wizard.formats.botWall.retryCta"
 msgid "Retry"
 msgstr "Reîncercați"
+
+msgctxt "wizard.formats.codecFilter.all"
+msgid "All"
+msgstr "Toate"
+
+msgctxt "wizard.formats.codecFilter.label"
+msgid "Show one codec"
+msgstr "Afișează un singur codec"
 
 msgctxt "wizard.formats.convert.bitrate"
 msgid "Bitrate"
@@ -3140,25 +4084,53 @@ msgctxt "wizard.formats.savesAs.reset"
 msgid "WebM can't hold {{codec}}, so the file type went back to Auto."
 msgstr "WebM nu poate conține {{codec}}, așa că tipul fișierului a revenit la Auto."
 
-msgctxt "wizard.formats.savesAs.value"
-msgid "Saves as .{{ext}}"
-msgstr "Se salvează ca .{{ext}}"
-
 msgctxt "wizard.formats.sizeUnknown"
 msgid "Size unknown"
 msgstr "Dimensiune necunoscută"
 
-msgctxt "wizard.formats.skipToConfirm"
-msgid "Skip to confirm"
-msgstr "Treceți la confirmare"
-
-msgctxt "wizard.formats.skipToConfirmTooltip"
-msgid "Uses your saved preferences for all remaining steps. To change a setting, continue step by step instead — your choice will be saved for next time."
-msgstr "Folosește preferințele salvate pentru toți pașii rămași. Pentru a schimba o setare, continuați pas cu pas — alegerea dvs. va fi salvată pentru data viitoare."
-
 msgctxt "wizard.formats.sniffing"
 msgid "Sniffing out the best formats for you…"
 msgstr "Căutăm cele mai bune formate pentru dvs.…"
+
+msgctxt "wizard.formats.table.bitrate"
+msgid "Bitrate"
+msgstr "Bitrate"
+
+msgctxt "wizard.formats.table.choose"
+msgid "Choose a stream"
+msgstr "Alegeți un flux"
+
+msgctxt "wizard.formats.table.codec"
+msgid "Codec"
+msgstr "Codec"
+
+msgctxt "wizard.formats.table.details"
+msgid "Details"
+msgstr "Detalii"
+
+msgctxt "wizard.formats.table.fps"
+msgid "FPS"
+msgstr "FPS"
+
+msgctxt "wizard.formats.table.notes"
+msgid "Notes"
+msgstr "Note"
+
+msgctxt "wizard.formats.table.quality"
+msgid "Quality"
+msgstr "Calitate"
+
+msgctxt "wizard.formats.table.range"
+msgid "Range"
+msgstr "Gamă"
+
+msgctxt "wizard.formats.table.resolution"
+msgid "Resolution"
+msgstr "Rezoluție"
+
+msgctxt "wizard.formats.table.size"
+msgid "Size"
+msgstr "Dimensiune"
 
 msgctxt "wizard.formats.total"
 msgid "Total"
@@ -3171,6 +4143,14 @@ msgstr "Video"
 msgctxt "wizard.formats.withAudio"
 msgid "with audio"
 msgstr "cu audio"
+
+msgctxt "wizard.header.backToExplore"
+msgid "Explore"
+msgstr "Explorare"
+
+msgctxt "wizard.header.backToUrlDeck"
+msgid "URL Deck"
+msgstr "Panou URL"
 
 msgctxt "wizard.listPrompt.backgroundHint"
 msgid "With {{profileName}}. If it has more than {{count}} videos, Downloads asks how many."
@@ -3287,6 +4267,14 @@ msgstr "Configurați doar videoclipul pe care l-ați deschis. Lista nu se încar
 msgctxt "wizard.listPrompt.withProfile"
 msgid "With {{profileName}}"
 msgstr "Profil: {{profileName}}"
+
+msgctxt "wizard.options.outputTitle"
+msgid "Output & Metadata Options"
+msgstr "Opțiuni de ieșire și metadate"
+
+msgctxt "wizard.options.sponsorBlockTitle"
+msgid "SponsorBlock Filtering"
+msgstr "Filtrare SponsorBlock"
 
 msgctxt "wizard.output.embedChapters.description"
 msgid "Chapter markers navigable in any modern player."
@@ -3546,6 +4534,14 @@ msgctxt "wizard.playlist.headingGeneric"
 msgid "Videos to download"
 msgstr "Videoclipuri de descărcat"
 
+msgctxt "wizard.playlist.inlineBatchDefault"
+msgid "Batch default"
+msgstr "Implicit pentru lot"
+
+msgctxt "wizard.playlist.inlineProfilesToggle"
+msgid "Inline per-item profiles"
+msgstr "Profiluri în linie pe element"
+
 #. Plural form "few" for ro: used for counts like 0, 2, 3, 4, 5, 6.
 msgctxt "wizard.playlist.itemCount_few"
 msgid "{{count}} videos"
@@ -3560,36 +4556,6 @@ msgstr "{{count}} videoclip"
 msgctxt "wizard.playlist.itemCount_other"
 msgid "{{count}} videos"
 msgstr "{{count}} de videoclipuri"
-
-#. Plural form "few" for ro: used for counts like 0, 2, 3, 4, 5, 6.
-msgctxt "wizard.playlist.itemCountAudio_few"
-msgid "{{count}} tracks"
-msgstr "{{count}} piese"
-
-#. Plural form "one" for ro: used for counts like 1.
-msgctxt "wizard.playlist.itemCountAudio_one"
-msgid "{{count}} track"
-msgstr "{{count}} piesă"
-
-#. Plural form "other" for ro: used for counts like 20, 21, 22, 23, 24, 25.
-msgctxt "wizard.playlist.itemCountAudio_other"
-msgid "{{count}} tracks"
-msgstr "{{count}} de piese"
-
-#. Plural form "few" for ro: used for counts like 0, 2, 3, 4, 5, 6.
-msgctxt "wizard.playlist.itemCountBulk_few"
-msgid "{{count}} URLs"
-msgstr "{{count}} URL-uri"
-
-#. Plural form "one" for ro: used for counts like 1.
-msgctxt "wizard.playlist.itemCountBulk_one"
-msgid "{{count}} URL"
-msgstr "{{count}} URL"
-
-#. Plural form "other" for ro: used for counts like 20, 21, 22, 23, 24, 25.
-msgctxt "wizard.playlist.itemCountBulk_other"
-msgid "{{count}} URLs"
-msgstr "{{count}} de URL-uri"
 
 msgctxt "wizard.playlist.loadingItems"
 msgid "Fetching playlist…"
@@ -3673,6 +4639,10 @@ msgctxt "wizard.playlist.rangeApply"
 msgid "Apply range"
 msgstr "Aplică intervalul"
 
+msgctxt "wizard.playlist.rangeApplyShort"
+msgid "Apply"
+msgstr "Aplică"
+
 msgctxt "wizard.playlist.rangeFrom"
 msgid "From"
 msgstr "De la"
@@ -3715,24 +4685,33 @@ msgctxt "wizard.playlist.restore"
 msgid "Restore"
 msgstr "Restaurează"
 
+msgctxt "wizard.playlist.rowSelectionTip"
+msgid "Tip: Click any row to toggle selection"
+msgstr "Sfat: faceți clic pe orice rând pentru a comuta selecția"
+
+msgctxt "wizard.playlist.searchClear"
+msgid "Clear search"
+msgstr "Șterge căutarea"
+
+msgctxt "wizard.playlist.searchEmptyDesc"
+msgid "Try another keyword or clear the filter to show all loaded items."
+msgstr "Încercați alt cuvânt cheie sau ștergeți filtrul pentru a afișa toate elementele încărcate."
+
+msgctxt "wizard.playlist.searchEmptyTitle"
+msgid "No matching items"
+msgstr "Niciun element corespunzător"
+
+msgctxt "wizard.playlist.searchPlaceholder"
+msgid "Filter playlist tracks by song, artist, or URL…"
+msgstr "Filtrează piesele din listă după melodie, artist sau URL…"
+
 msgctxt "wizard.playlist.selectAll"
 msgid "Select all"
 msgstr "Selectează tot"
 
-#. Plural form "few" for ro: used for counts like 0, 2, 3, 4, 5, 6.
-msgctxt "wizard.playlist.selectedCount_few"
-msgid "{{count}} selected"
-msgstr "{{count}} selectate"
-
-#. Plural form "one" for ro: used for counts like 1.
-msgctxt "wizard.playlist.selectedCount_one"
-msgid "{{count}} selected"
-msgstr "{{count}} selectat"
-
-#. Plural form "other" for ro: used for counts like 20, 21, 22, 23, 24, 25.
-msgctxt "wizard.playlist.selectedCount_other"
-msgid "{{count}} selected"
-msgstr "{{count}} selectate"
+msgctxt "wizard.playlist.selectedTotalTag"
+msgid "{{selected}} of {{total}} selected"
+msgstr "{{selected}} din {{total}} selectate"
 
 msgctxt "wizard.playlist.selectNone"
 msgid "Select none"
@@ -3741,6 +4720,10 @@ msgstr "Nu selecta nimic"
 msgctxt "wizard.playlist.sortApi"
 msgid "Playlist order"
 msgstr "Ordinea listei"
+
+msgctxt "wizard.playlist.sortDurationAsc"
+msgid "Shortest"
+msgstr "Cele mai scurte"
 
 msgctxt "wizard.playlist.sortFetchingDates"
 msgid "Fetching upload dates…"
@@ -3812,6 +4795,10 @@ msgstr "{{count}} element"
 msgctxt "wizard.playlistPresets.itemCount_other"
 msgid "{{count}} items"
 msgstr "{{count}} de elemente"
+
+msgctxt "wizard.playlistPresets.selectedCount"
+msgid "{{count}} selected"
+msgstr "{{count}} selectate"
 
 msgctxt "wizard.playlistPresets.subhead"
 msgid "Each video resolves the chosen tier independently — heterogeneous playlists work without surprises."
@@ -3890,10 +4877,6 @@ msgstr "Schimbă global"
 msgctxt "wizard.profileEditor.action.chooseFolder"
 msgid "Choose destination folder"
 msgstr "Alege folderul de destinație"
-
-msgctxt "wizard.profileEditor.action.chooseIcon"
-msgid "Choose profile icon"
-msgstr "Alege pictograma profilului"
 
 msgctxt "wizard.profileEditor.action.removeLanguage"
 msgid "Remove {{code}}"
@@ -4023,6 +5006,10 @@ msgctxt "wizard.profileEditor.dialogTitle"
 msgid "Download Profile"
 msgstr "Profil de descărcare"
 
+msgctxt "wizard.profileEditor.dialogTitleNamed"
+msgid "Edit profile — {{profileName}}"
+msgstr "Editați profilul — {{profileName}}"
+
 msgctxt "wizard.profileEditor.error.changeGlobalDestination"
 msgid "Could not change global destination."
 msgstr "Nu s-a putut schimba destinația globală."
@@ -4059,10 +5046,6 @@ msgctxt "wizard.profileEditor.field.languages"
 msgid "Languages"
 msgstr "Limbi"
 
-msgctxt "wizard.profileEditor.field.name"
-msgid "Profile name"
-msgstr "Numele profilului"
-
 msgctxt "wizard.profileEditor.field.nameAndIcon"
 msgid "Profile name and icon"
 msgstr "Numele și pictograma profilului"
@@ -4074,6 +5057,14 @@ msgstr "Audio nativ"
 msgctxt "wizard.profileEditor.field.overridePath"
 msgid "Profile override path"
 msgstr "Calea de suprascriere a profilului"
+
+msgctxt "wizard.profileEditor.field.pinToUrl"
+msgid "Pin to URL quick profiles"
+msgstr "Fixează la profilurile rapide URL"
+
+msgctxt "wizard.profileEditor.field.pinToUrlHint"
+msgid "Show in the 1-click switch bar on the URL screen (max {{count}})"
+msgstr "Afișează în bara de comutare cu 1 clic pe ecranul URL (max. {{count}})"
 
 msgctxt "wizard.profileEditor.field.quality"
 msgid "Quality"
@@ -4123,6 +5114,10 @@ msgctxt "wizard.profileEditor.goal.smartTv.tag"
 msgid "MP4 · H.264"
 msgstr "MP4 · H.264"
 
+msgctxt "wizard.profileEditor.howProfilePicks"
+msgid "How this profile picks"
+msgstr "Cum alege acest profil"
+
 msgctxt "wizard.profileEditor.icon.archive"
 msgid "Archive"
 msgstr "Arhivă"
@@ -4162,6 +5157,10 @@ msgstr "Podcast"
 msgctxt "wizard.profileEditor.icon.video"
 msgid "Video"
 msgstr "Video"
+
+msgctxt "wizard.profileEditor.iconSelected"
+msgid "Icon: {{label}}"
+msgstr "Pictogramă: {{label}}"
 
 msgctxt "wizard.profileEditor.mediaMode.audioOnly.description"
 msgid "Music or podcasts"
@@ -4211,14 +5210,6 @@ msgctxt "wizard.profileEditor.note.subtitlesOnly"
 msgid "This profile queues subtitle files only. Video, audio, SponsorBlock, and media conversion are skipped."
 msgstr "Acest profil pune în coadă doar fișiere de subtitrare. Video, audio, SponsorBlock și conversia media sunt omise."
 
-msgctxt "wizard.profileEditor.panel.advanced.description"
-msgid "Profiles inherit the global destination unless you set a profile override."
-msgstr "Profilurile moștenesc destinația globală, cu excepția cazului în care setați o suprascriere de profil."
-
-msgctxt "wizard.profileEditor.panel.advanced.title"
-msgid "Advanced options"
-msgstr "Opțiuni avansate"
-
 msgctxt "wizard.profileEditor.panel.downloadType.description"
 msgid "Choose the primary way you want to download."
 msgstr "Alegeți modul principal în care doriți să descărcați."
@@ -4226,6 +5217,14 @@ msgstr "Alegeți modul principal în care doriți să descărcați."
 msgctxt "wizard.profileEditor.panel.downloadType.title"
 msgid "Download type"
 msgstr "Tip de descărcare"
+
+msgctxt "wizard.profileEditor.panel.extras.description"
+msgid "The extra files this profile writes, and the parts it skips."
+msgstr "Fișierele suplimentare pe care le scrie acest profil și părțile pe care le omite."
+
+msgctxt "wizard.profileEditor.panel.extras.title"
+msgid "Extras"
+msgstr "Extra"
 
 msgctxt "wizard.profileEditor.panel.identity.description"
 msgid "Name and icon shown in Quick Download, Bulk URLs, and profile lists."
@@ -4253,6 +5252,14 @@ msgstr "{{count}} activate"
 msgctxt "wizard.profileEditor.panel.output.title"
 msgid "Output options"
 msgstr "Opțiuni de ieșire"
+
+msgctxt "wizard.profileEditor.panel.saving.description"
+msgid "Where this profile saves, and the name each file takes."
+msgstr "Unde salvează acest profil și ce nume primește fiecare fișier."
+
+msgctxt "wizard.profileEditor.panel.saving.title"
+msgid "Where it saves"
+msgstr "Unde salvează"
 
 msgctxt "wizard.profileEditor.panel.sponsorBlock.title"
 msgid "SponsorBlock"
@@ -4306,6 +5313,34 @@ msgctxt "wizard.profileEditor.subtitleSource.manualOnly"
 msgid "Manual only"
 msgstr "Doar manuale"
 
+msgctxt "wizard.profileEditor.tabBadge.audio"
+msgid "Audio"
+msgstr "Audio"
+
+msgctxt "wizard.profileEditor.tabBadge.best"
+msgid "Best"
+msgstr "Cel mai bun"
+
+msgctxt "wizard.profileEditor.tabBadge.subtitles"
+msgid "Subs"
+msgstr "Subt."
+
+msgctxt "wizard.profileEditor.tabs.basics"
+msgid "Basics & Media"
+msgstr "De bază și media"
+
+msgctxt "wizard.profileEditor.tabs.extras"
+msgid "Extras & SB"
+msgstr "Extra și SB"
+
+msgctxt "wizard.profileEditor.tabs.save"
+msgid "Where it saves"
+msgstr "Unde salvează"
+
+msgctxt "wizard.profileEditor.tabs.subtitles"
+msgid "Subtitles"
+msgstr "Subtitrări"
+
 msgctxt "wizard.profileSwitchRow.helpAria"
 msgid "{{label}} help"
 msgstr "Ajutor pentru {{label}}"
@@ -4333,14 +5368,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.areas.subtitles"
 msgid "subtitles"
 msgstr "subtitrări"
-
-msgctxt "wizard.review.callout.body"
-msgid "Subtitles, SponsorBlock, extras like the thumbnail, folder and file name used to be separate steps. Click a row to change it."
-msgstr "Subtitrările, SponsorBlock, extrele precum miniatura, folderul și numele fișierului erau înainte pași separați. Faceți clic pe un rând pentru a-l modifica."
-
-msgctxt "wizard.review.callout.title"
-msgid "All the other settings are on this page now"
-msgstr "Toate celelalte setări se află acum pe această pagină"
 
 msgctxt "wizard.review.changed"
 msgid "Changed from {{profile}}: {{areas}}. Applies to this download only."
@@ -4389,10 +5416,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.rows.subtitles"
 msgid "Subtitles"
 msgstr "Subtitrări"
-
-msgctxt "wizard.review.rowsHeading"
-msgid "Everything else"
-msgstr "Restul setărilor"
 
 msgctxt "wizard.review.save.action"
 msgid "Save profile"
@@ -4530,9 +5553,17 @@ msgctxt "wizard.steps.folder"
 msgid "Save"
 msgstr "Salvare"
 
+msgctxt "wizard.steps.formatAndQuality"
+msgid "Format & Quality"
+msgstr "Format și calitate"
+
 msgctxt "wizard.steps.formats"
 msgid "Format"
 msgstr "Format"
+
+msgctxt "wizard.steps.options"
+msgid "SponsorBlock & Output"
+msgstr "SponsorBlock și ieșire"
 
 msgctxt "wizard.steps.output"
 msgid "Output"
@@ -4558,6 +5589,10 @@ msgctxt "wizard.steps.review"
 msgid "Review"
 msgstr "Examinare"
 
+msgctxt "wizard.steps.saveAndQueue"
+msgid "Save & Queue"
+msgstr "Salvare și coadă"
+
 msgctxt "wizard.steps.sponsorblock"
 msgid "SponsorBlock"
 msgstr "SponsorBlock"
@@ -4569,6 +5604,10 @@ msgstr "Subtitrări"
 msgctxt "wizard.steps.url"
 msgid "URL"
 msgstr "URL"
+
+msgctxt "wizard.stepsNav"
+msgid "Download steps"
+msgstr "Pașii descărcării"
 
 msgctxt "wizard.subtitles.autoAssNote"
 msgid "Auto-captions will be saved as SRT instead of ASS — for YouTube videos they're cleaned of rolling-cue duplication, which our ASS converter can't replicate yet."
@@ -4638,13 +5677,53 @@ msgctxt "wizard.subtitles.sectionManual"
 msgid "Manual"
 msgstr "Manuale"
 
+msgctxt "wizard.summary.estimated"
+msgid "Estimated"
+msgstr "Estimat"
+
+msgctxt "wizard.summary.extras"
+msgid "Extras"
+msgstr "Extra"
+
+msgctxt "wizard.summary.format"
+msgid "Format"
+msgstr "Format"
+
+msgctxt "wizard.summary.label"
+msgid "What this download will do"
+msgstr "Ce va face această descărcare"
+
+msgctxt "wizard.summary.notSet"
+msgid "Not set"
+msgstr "Nesetat"
+
+msgctxt "wizard.summary.savingTo"
+msgid "Saving to"
+msgstr "Salvare în"
+
+msgctxt "wizard.summary.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "wizard.summary.subtitles"
+msgid "Subtitles"
+msgstr "Subtitrări"
+
+msgctxt "wizard.summary.unknownSize"
+msgid "Not known"
+msgstr "Necunoscută"
+
+msgctxt "wizard.summary.untitled"
+msgid "Not probed yet"
+msgstr "Nesondat încă"
+
 msgctxt "wizard.tabsNavAria"
 msgid "Download profile navigation"
 msgstr "Navigare între profilurile de descărcare"
 
-msgctxt "wizard.url.advanced"
-msgid "Advanced"
-msgstr "Avansat"
+msgctxt "wizard.title"
+msgid "Interactive Download"
+msgstr "Descărcare interactivă"
 
 msgctxt "wizard.url.autoRemoveCompleted.description"
 msgid "Takes a download off the Downloads list a few seconds after it finishes. The files stay in your folder; failed and cancelled downloads stay in the list."
@@ -4665,14 +5744,6 @@ msgstr "Reîncearcă descărcările eșuate"
 msgctxt "wizard.url.autoRetry.unit"
 msgid "times"
 msgstr "ori"
-
-msgctxt "wizard.url.bulkButton"
-msgid "Bulk URLs"
-msgstr "URL-uri în bloc"
-
-msgctxt "wizard.url.bulkTooltip"
-msgid "Add and queue multiple URLs."
-msgstr "Adăugați și puneți în coadă mai multe URL-uri."
 
 msgctxt "wizard.url.clearAria"
 msgid "Clear URL"
@@ -4698,10 +5769,6 @@ msgctxt "wizard.url.clipboard.readFailed"
 msgid "Couldn't read the clipboard — paste the link into the field instead"
 msgstr "Clipboardul nu a putut fi citit — lipiți linkul în câmp"
 
-msgctxt "wizard.url.clipboard.replacedLink"
-msgid "Replaced with copied link"
-msgstr "Înlocuit cu linkul copiat"
-
 msgctxt "wizard.url.clipboard.toggle"
 msgid "Watch clipboard"
 msgstr "Urmărește clipboardul"
@@ -4709,10 +5776,6 @@ msgstr "Urmărește clipboardul"
 msgctxt "wizard.url.clipboard.toggleDescription"
 msgid "Auto-fill the URL field when you copy a video link."
 msgstr "Completează automat câmpul URL când copiați un link de videoclip."
-
-msgctxt "wizard.url.clipboard.undo"
-msgid "Undo"
-msgstr "Anulează"
 
 msgctxt "wizard.url.closeToTray.toggle"
 msgid "Hide to tray on close"
@@ -4778,10 +5841,6 @@ msgctxt "wizard.url.cookies.enabledButNoFile"
 msgid "Pick a file to use cookies"
 msgstr "Alegeți un fișier pentru a folosi cookie-urile"
 
-msgctxt "wizard.url.cookies.exploreDescription"
-msgid "Uses your Explore sign-in only when a download needs it."
-msgstr "Folosește conectarea din Explorare doar când o descărcare are nevoie de ea."
-
 msgctxt "wizard.url.cookies.exploreDisabled"
 msgid "The Explore tab is off, so downloads don't use your Explore sign-in. Turn it on under Explore below."
 msgstr "Fila Explorare este dezactivată, deci descărcările nu folosesc conectarea din Explorare. Activați-o în Explorare, mai jos."
@@ -4810,6 +5869,22 @@ msgctxt "wizard.url.cookies.placeholder"
 msgid "No file selected"
 msgstr "Niciun fișier selectat"
 
+msgctxt "wizard.url.cookies.profileHelp"
+msgid "For a browser that isn't listed, like Floorp, Helium or Falkon, pick the one it's built on (Firefox or Chromium) and choose its profile folder. If you don't see the folder, type its path in the folder dialog."
+msgstr "Pentru un browser care nu este în listă, precum Floorp, Helium sau Falkon, alegeți browserul pe care se bazează (Firefox sau Chromium) și selectați folderul său de profil. Dacă nu vedeți folderul, tastați calea acestuia în dialogul de selecție a folderului."
+
+msgctxt "wizard.url.cookies.profileHiddenLinux"
+msgid "Profile folders are hidden: press Ctrl+H in the folder dialog to show them."
+msgstr "Folderele de profil sunt ascunse: apăsați Ctrl+H în dialogul de selecție pentru a le afișa."
+
+msgctxt "wizard.url.cookies.profileLabel"
+msgid "Profile folder (optional)"
+msgstr "Folder de profil (opțional)"
+
+msgctxt "wizard.url.cookies.profilePlaceholder"
+msgid "The browser's default profile"
+msgstr "Profilul implicit al browserului"
+
 msgctxt "wizard.url.cookies.recommended"
 msgid "Recommended"
 msgstr "Recomandat"
@@ -4817,6 +5892,14 @@ msgstr "Recomandat"
 msgctxt "wizard.url.cookies.risk"
 msgid "Risk: a cookies.txt contains every logged-in session for that browser — keep it private."
 msgstr "Risc: un fișier cookies.txt conține toate sesiunile conectate din acel browser — păstrați-l privat."
+
+msgctxt "wizard.url.cookies.signInStoppedWorking"
+msgid "{{site}} stopped working with your sign-in"
+msgstr "{{site}} nu mai funcționează cu conectarea dvs."
+
+msgctxt "wizard.url.cookies.signInStoppedWorkingDetail"
+msgid "Downloads from {{site}} now run signed out. Sign in to {{site}} again in <explore>Explore</explore>, and Creelbox will use it."
+msgstr "Descărcările de pe {{site}} rulează acum fără autentificare. Conectați-vă din nou la {{site}} în <explore>Explorare</explore>, iar Creelbox va folosi acea sesiune."
 
 msgctxt "wizard.url.cookies.sourceBrowser"
 msgid "Browser"
@@ -4841,6 +5924,217 @@ msgstr "Dezactivat"
 msgctxt "wizard.url.cookies.toggleDescription"
 msgid "Helps with videos your own account can watch, like your private videos."
 msgstr "Ajută la videoclipurile pe care le poate viziona propriul dvs. cont, precum videoclipurile private."
+
+msgctxt "wizard.url.cookies.useSignInAgain"
+msgid "Use my sign-in again"
+msgstr "Folosește din nou conectarea mea"
+
+msgctxt "wizard.url.deck.allProfiles"
+msgid "All {{count}} profiles & custom"
+msgstr "Toate cele {{count}} profiluri și personalizate"
+
+msgctxt "wizard.url.deck.autoDownloadHint"
+msgid "A link you copy starts straight away with {{profileName}}"
+msgstr "Orice link copiat pornește imediat cu {{profileName}}"
+
+msgctxt "wizard.url.deck.autoDownloadTitle"
+msgid "Auto-download copied links"
+msgstr "Descarcă automat linkurile copiate"
+
+msgctxt "wizard.url.deck.batchPlaceholder"
+msgid "Paste multiple URLs (one per line) — Creelbox automatically removes duplicates…"
+msgstr "Lipiți mai multe URL-uri (câte unul pe linie) — Creelbox elimină automat duplicatele…"
+
+#. Plural form "few" for ro: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.batchPull_few"
+msgid "Pull {{count}} URLs"
+msgstr "Descarcă {{count}} URL-uri"
+
+#. Plural form "one" for ro: used for counts like 1.
+msgctxt "wizard.url.deck.batchPull_one"
+msgid "Pull {{count}} URL"
+msgstr "Descarcă {{count}} URL"
+
+#. Plural form "other" for ro: used for counts like 20, 21, 22, 23, 24, 25.
+msgctxt "wizard.url.deck.batchPull_other"
+msgid "Pull {{count}} URLs"
+msgstr "Descarcă {{count}} de URL-uri"
+
+#. Plural form "few" for ro: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.batchReady_few"
+msgid "Ready {{count}} URLs"
+msgstr "{{count}} URL-uri pregătite"
+
+#. Plural form "one" for ro: used for counts like 1.
+msgctxt "wizard.url.deck.batchReady_one"
+msgid "Ready {{count}} URL"
+msgstr "{{count}} URL pregătit"
+
+#. Plural form "other" for ro: used for counts like 20, 21, 22, 23, 24, 25.
+msgctxt "wizard.url.deck.batchReady_other"
+msgid "Ready {{count}} URLs"
+msgstr "{{count}} de URL-uri pregătite"
+
+msgctxt "wizard.url.deck.batchRemove"
+msgid "Remove {{url}}"
+msgstr "Elimină {{url}}"
+
+msgctxt "wizard.url.deck.batchScope"
+msgid "Applies the active profile to every item"
+msgstr "Aplică profilul activ fiecărui element"
+
+msgctxt "wizard.url.deck.clipboardDismiss"
+msgid "Dismiss"
+msgstr "Respinge"
+
+msgctxt "wizard.url.deck.clipboardTitle"
+msgid "Link on clipboard"
+msgstr "Link în clipboard"
+
+msgctxt "wizard.url.deck.clipboardUse"
+msgid "Use link"
+msgstr "Folosește linkul"
+
+#. Plural form "few" for ro: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.dedupe_few"
+msgid "{{count}} duplicates cleaned"
+msgstr "{{count}} duplicate eliminate"
+
+#. Plural form "one" for ro: used for counts like 1.
+msgctxt "wizard.url.deck.dedupe_one"
+msgid "{{count}} duplicate cleaned"
+msgstr "{{count}} duplicat eliminat"
+
+#. Plural form "other" for ro: used for counts like 20, 21, 22, 23, 24, 25.
+msgctxt "wizard.url.deck.dedupe_other"
+msgid "{{count}} duplicates cleaned"
+msgstr "{{count}} de duplicate eliminate"
+
+msgctxt "wizard.url.deck.headingAccent"
+msgid "pull it clean."
+msgstr "descărcați curat."
+
+msgctxt "wizard.url.deck.headingLead"
+msgid "Drop a link,"
+msgstr "Lipiți un link,"
+
+msgctxt "wizard.url.deck.modeBatch"
+msgid "Batch Paste"
+msgstr "Lipire în bloc"
+
+msgctxt "wizard.url.deck.modeLabel"
+msgid "One link or a list"
+msgstr "Un link sau o listă"
+
+msgctxt "wizard.url.deck.modeSmart"
+msgid "Smart URL"
+msgstr "URL inteligent"
+
+msgctxt "wizard.url.deck.output"
+msgid "Output"
+msgstr "Ieșire"
+
+#. Plural form "few" for ro: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.peekEntries_few"
+msgid "{{count}} items"
+msgstr "{{count}} elemente"
+
+#. Plural form "one" for ro: used for counts like 1.
+msgctxt "wizard.url.deck.peekEntries_one"
+msgid "{{count}} item"
+msgstr "{{count}} element"
+
+#. Plural form "other" for ro: used for counts like 20, 21, 22, 23, 24, 25.
+msgctxt "wizard.url.deck.peekEntries_other"
+msgid "{{count}} items"
+msgstr "{{count}} de elemente"
+
+msgctxt "wizard.url.deck.peekFailed"
+msgid "Could not read this link. The buttons below still work."
+msgstr "Nu s-a putut citi acest link. Butoanele de mai jos funcționează în continuare."
+
+msgctxt "wizard.url.deck.peekLooking"
+msgid "Reading the link…"
+msgstr "Se citește linkul…"
+
+msgctxt "wizard.url.deck.peekPickTracks"
+msgid "Pick tracks"
+msgstr "Alegeți pistele"
+
+msgctxt "wizard.url.deck.peekSizeApprox"
+msgid "~{{size}} est."
+msgstr "~{{size}} est."
+
+msgctxt "wizard.url.deck.peekWillPull"
+msgid "Will pull: {{what}}"
+msgstr "Va descărca: {{what}}"
+
+msgctxt "wizard.url.deck.pinnedDockCount"
+msgid "{{used}} / {{total}} pinned"
+msgstr "{{used}} / {{total}} fixate"
+
+msgctxt "wizard.url.deck.pinnedDockMeta"
+msgid "Drag cards here to reorder • Click pin on any profile below"
+msgstr "Trageți cardurile aici pentru a reordona • Faceți clic pe fixare pe orice profil de mai jos"
+
+msgctxt "wizard.url.deck.pinnedDockTitle"
+msgid "URL quick profiles — 1-click switch"
+msgstr "Profiluri rapide URL — comutare cu 1 clic"
+
+msgctxt "wizard.url.deck.placeholder"
+msgid "Paste any URL — or multiple links (one per line)…"
+msgstr "Lipiți orice URL — sau mai multe linkuri (câte unul pe linie)…"
+
+msgctxt "wizard.url.deck.pullsClear"
+msgid "Clear completed"
+msgstr "Șterge finalizatele"
+
+#. Plural form "few" for ro: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.pullsMore_few"
+msgid "{{count}} more in Downloads"
+msgstr "Încă {{count}} în Descărcări"
+
+#. Plural form "one" for ro: used for counts like 1.
+msgctxt "wizard.url.deck.pullsMore_one"
+msgid "{{count}} more in Downloads"
+msgstr "Încă {{count}} în Descărcări"
+
+#. Plural form "other" for ro: used for counts like 20, 21, 22, 23, 24, 25.
+msgctxt "wizard.url.deck.pullsMore_other"
+msgid "{{count}} more in Downloads"
+msgstr "Încă {{count}} în Descărcări"
+
+msgctxt "wizard.url.deck.pullsOpen"
+msgid "Open Downloads"
+msgstr "Deschide Descărcări"
+
+msgctxt "wizard.url.deck.pullsTitle"
+msgid "Active & recent pulls"
+msgstr "Descărcări active și recente"
+
+msgctxt "wizard.url.deck.quickProfiles"
+msgid "Quick profiles — 1-click switch"
+msgstr "Profiluri rapide — comutare cu 1 clic"
+
+msgctxt "wizard.url.deck.ready"
+msgid "YouTube & 2,000+ sites ready"
+msgstr "Pregătit pentru YouTube și peste 2.000 de site-uri"
+
+msgctxt "wizard.url.deck.smartDisabledHint"
+msgid "Batch mode stays on while multiple links are in the box."
+msgstr "Modul în bloc rămâne activ cât timp sunt mai multe linkuri în casetă."
+
+msgctxt "wizard.url.deck.subtitle"
+msgid "Paste a single video, playlist, or multiple URLs — Creelbox adapts automatically."
+msgstr "Lipiți un singur videoclip, o listă de redare sau mai multe URL-uri — Creelbox se adaptează automat."
+
+msgctxt "wizard.url.deck.switchProfile"
+msgid "Switch profile"
+msgstr "Schimbă profilul"
+
+msgctxt "wizard.url.deck.title"
+msgid "URL stream deck"
+msgstr "Panou de fluxuri URL"
 
 msgctxt "wizard.url.downloadConnections.description"
 msgid "Speeds up large downloads by fetching several parts of a video at once. Higher values raise the chance a site limits you."
@@ -4962,14 +6256,6 @@ msgctxt "wizard.url.hotkey.reset"
 msgid "Reset to default"
 msgstr "Resetează la valoarea implicită"
 
-msgctxt "wizard.url.hotkey.sectionDescription"
-msgid "Download whatever link you copy, from any app, without opening Creelbox."
-msgstr "Descărcați orice link copiați, din orice aplicație, fără a deschide Creelbox."
-
-msgctxt "wizard.url.hotkey.sectionTitle"
-msgid "Global hotkey"
-msgstr "Comandă rapidă globală"
-
 msgctxt "wizard.url.hotkey.test"
 msgid "Test"
 msgstr "Testează"
@@ -5018,17 +6304,9 @@ msgctxt "wizard.url.limitRate.off"
 msgid "Off"
 msgstr "Dezactivat"
 
-msgctxt "wizard.url.mascotBusy"
-msgid "Downloading in the background… I can multitask 😎"
-msgstr "Descarc în fundal… pot face mai multe deodată 😎"
-
 msgctxt "wizard.url.mascotCollection"
 msgid "Quick queues loaded items with {{profileName}}. Interactive lets you inspect or select items first."
 msgstr "Descărcarea rapidă pune în coadă elementele încărcate cu {{profileName}}. Descărcarea interactivă vă lasă să inspectați sau să selectați mai întâi elementele."
-
-msgctxt "wizard.url.mascotIdle"
-msgid "Drop a link and let Creelbox pull it ✨"
-msgstr "Lăsați un link și Creelbox îl descarcă ✨"
 
 msgctxt "wizard.url.mascotSingle"
 msgid "Quick starts one download with {{profileName}}. Use Interactive for one-off changes."
@@ -5130,17 +6408,9 @@ msgctxt "wizard.url.openedLink.added"
 msgid "Link opened in Creelbox"
 msgstr "Link deschis în Creelbox"
 
-msgctxt "wizard.url.openedLink.replaced"
-msgid "Replaced with the link opened in Creelbox"
-msgstr "Înlocuit cu linkul deschis în Creelbox"
-
 msgctxt "wizard.url.pasteLink"
 msgid "Paste link"
 msgstr "Lipiți linkul"
-
-msgctxt "wizard.url.placeholder"
-msgid "https://..."
-msgstr "https://..."
 
 msgctxt "wizard.url.playlistProbeLimit.current"
 msgid "Current limit: {{count}} items"
@@ -5266,9 +6536,17 @@ msgctxt "wizard.url.playlistScope.to"
 msgid "to"
 msgstr "până la"
 
+msgctxt "wizard.url.profile.active"
+msgid "Active"
+msgstr "Activ"
+
 msgctxt "wizard.url.profile.activeLabel"
 msgid "Active profile"
 msgstr "Profil activ"
+
+msgctxt "wizard.url.profile.activeUnpinned"
+msgid "Active: {{profileName}} (not pinned)"
+msgstr "Activ: {{profileName}} (nefixat)"
 
 msgctxt "wizard.url.profile.badgeBuiltIn"
 msgid "Built-in"
@@ -5282,9 +6560,21 @@ msgctxt "wizard.url.profile.badgeDisabled"
 msgid "Hidden"
 msgstr "Ascuns"
 
+msgctxt "wizard.url.profile.badgeGlobal"
+msgid "Global"
+msgstr "Global"
+
 msgctxt "wizard.url.profile.badgeModified"
 msgid "Modified"
 msgstr "Modificat"
+
+msgctxt "wizard.url.profile.badgeOff"
+msgid "Off"
+msgstr "Dezactivat"
+
+msgctxt "wizard.url.profile.badgeOn"
+msgid "On"
+msgstr "Activat"
 
 msgctxt "wizard.url.profile.builtinName.audio-only"
 msgid "Audio only"
@@ -5338,9 +6628,37 @@ msgctxt "wizard.url.profile.builtinName.subtitles-only"
 msgid "Subtitles only"
 msgstr "Doar subtitrări"
 
+msgctxt "wizard.url.profile.capabilityOverride"
+msgid "Override"
+msgstr "Suprascriere"
+
+msgctxt "wizard.url.profile.capabilitySponsorBlock"
+msgid "SB"
+msgstr "SB"
+
+msgctxt "wizard.url.profile.capabilitySubtitles"
+msgid "+Subs"
+msgstr "+Subt."
+
 msgctxt "wizard.url.profile.changeGlobalDestination"
 msgid "Change global destination"
 msgstr "Schimbă destinația globală"
+
+msgctxt "wizard.url.profile.chooseFolder"
+msgid "Choose another folder…"
+msgstr "Alegeți alt folder…"
+
+msgctxt "wizard.url.profile.custom"
+msgid "Custom"
+msgstr "Personalizat"
+
+msgctxt "wizard.url.profile.density.grid"
+msgid "Grid view"
+msgstr "Vizualizare grilă"
+
+msgctxt "wizard.url.profile.density.list"
+msgid "Compact list"
+msgstr "Listă compactă"
 
 msgctxt "wizard.url.profile.destinationDetail.global"
 msgid "Using global destination"
@@ -5374,17 +6692,61 @@ msgctxt "wizard.url.profile.editActive"
 msgid "Edit active profile"
 msgstr "Editează profilul activ"
 
-msgctxt "wizard.url.profile.enableHint"
-msgid "Hidden profiles stay here but disappear from every profile picker."
-msgstr "Profilurile ascunse rămân aici, dar dispar din toate selectoarele de profil."
+msgctxt "wizard.url.profile.emptySlotHint"
+msgid "Pin below"
+msgstr "Fixați mai jos"
+
+msgctxt "wizard.url.profile.emptySlotTitle"
+msgid "Slot #{{index}}"
+msgstr "Poziția #{{index}}"
 
 msgctxt "wizard.url.profile.enableToggleAria"
 msgid "Show profile in pickers: {{profileName}}"
 msgstr "Afișează profilul în selectoare: {{profileName}}"
 
+msgctxt "wizard.url.profile.filter.all"
+msgid "All"
+msgstr "Toate"
+
+msgctxt "wizard.url.profile.filter.audio"
+msgid "Audio & subs"
+msgstr "Audio și subt."
+
+msgctxt "wizard.url.profile.filter.custom"
+msgid "Custom"
+msgstr "Personalizate"
+
+msgctxt "wizard.url.profile.filter.hidden"
+msgid "Hidden"
+msgstr "Ascunse"
+
+msgctxt "wizard.url.profile.filter.pinned"
+msgid "Pinned to URL"
+msgstr "Fixate pe URL"
+
+msgctxt "wizard.url.profile.filter.video"
+msgid "Video"
+msgstr "Video"
+
+msgctxt "wizard.url.profile.hidden"
+msgid "Hidden"
+msgstr "Ascuns"
+
+msgctxt "wizard.url.profile.hiddenToggle"
+msgid "Hidden"
+msgstr "Ascunse"
+
 msgctxt "wizard.url.profile.lastEnabledHint"
 msgid "Keep at least one profile available."
 msgstr "Păstrați cel puțin un profil disponibil."
+
+msgctxt "wizard.url.profile.libraryEmpty"
+msgid "No profile matches that."
+msgstr "Niciun profil nu corespunde."
+
+msgctxt "wizard.url.profile.libraryEmptyClear"
+msgid "Clear search and filter"
+msgstr "Șterge căutarea și filtrul"
 
 msgctxt "wizard.url.profile.manageProfiles"
 msgid "Manage profiles"
@@ -5397,6 +6759,10 @@ msgstr "Schimbați profilul activ pentru Descărcare rapidă, URL-uri în bloc �
 msgctxt "wizard.url.profile.menuTitle"
 msgid "Switch profile"
 msgstr "Schimbă profilul"
+
+msgctxt "wizard.url.profile.modified"
+msgid "Modified"
+msgstr "Modificat"
 
 msgctxt "wizard.url.profile.movableProfile"
 msgid "movable profile"
@@ -5434,29 +6800,49 @@ msgctxt "wizard.url.profile.outputMissing"
 msgid "This profile saves to a folder that isn't set. Choose a folder in the profile, or set it back to the default."
 msgstr "Acest profil salvează într-un folder care nu este setat. Alegeți un folder în profil sau reveniți la cel implicit."
 
-msgctxt "wizard.url.profile.panelDescription"
-msgid "Create, select, edit, or remove reusable download setups."
-msgstr "Creați, selectați, editați sau eliminați configurații de descărcare reutilizabile."
-
 msgctxt "wizard.url.profile.panelTitle"
 msgid "Download Profiles"
 msgstr "Profiluri de descărcare"
+
+msgctxt "wizard.url.profile.pinAria"
+msgid "Pin {{profileName}} to the URL screen"
+msgstr "Fixează {{profileName}} pe ecranul URL"
+
+msgctxt "wizard.url.profile.pinnedFull"
+msgid "The URL screen shows {{count}} at a time. Pin more and they wait for a free slot."
+msgstr "Ecranul URL afișează {{count}} odată. Dacă fixați mai multe, vor aștepta o poziție liberă."
+
+msgctxt "wizard.url.profile.previewOnUrl"
+msgid "Preview on URL screen"
+msgstr "Previzualizare pe ecranul URL"
 
 msgctxt "wizard.url.profile.remove"
 msgid "Remove"
 msgstr "Elimină"
 
-msgctxt "wizard.url.profile.reorderHint"
-msgid "Drag a profile to move it. Every profile picker follows this order."
-msgstr "Trageți un profil pentru a-l muta. Toate selectoarele de profil urmează această ordine."
-
 msgctxt "wizard.url.profile.reset"
 msgid "Reset"
 msgstr "Resetează"
 
+msgctxt "wizard.url.profile.resetOrder"
+msgid "Reset order"
+msgstr "Resetează ordinea"
+
 msgctxt "wizard.url.profile.savesTo"
 msgid "Saves to"
 msgstr "Se salvează în"
+
+msgctxt "wizard.url.profile.searchLabel"
+msgid "Search profiles"
+msgstr "Caută profiluri"
+
+msgctxt "wizard.url.profile.searchPlaceholder"
+msgid "Search profiles, 4K, H.264…"
+msgstr "Caută profiluri, 4K, H.264…"
+
+msgctxt "wizard.url.profile.selected"
+msgid "Selected"
+msgstr "Selectat"
 
 msgctxt "wizard.url.profile.switchAria"
 msgid "Switch download profile: {{profileName}}"
@@ -5465,6 +6851,30 @@ msgstr "Schimbă profilul de descărcare: {{profileName}}"
 msgctxt "wizard.url.profile.switchTitle"
 msgid "Switch download profile"
 msgstr "Schimbă profilul de descărcare"
+
+msgctxt "wizard.url.profile.unpinAria"
+msgid "Unpin {{profileName}} from the URL screen"
+msgstr "Anulează fixarea {{profileName}} de pe ecranul URL"
+
+msgctxt "wizard.url.profile.urlSlot"
+msgid "URL #{{index}}"
+msgstr "URL #{{index}}"
+
+msgctxt "wizard.url.profile.use"
+msgid "Use"
+msgstr "Folosește"
+
+msgctxt "wizard.url.profile.useGlobalFolder"
+msgid "Use the global folder"
+msgstr "Folosește folderul global"
+
+msgctxt "wizard.url.profile.visible"
+msgid "Visible"
+msgstr "Vizibil"
+
+msgctxt "wizard.url.profile.visibleBadge"
+msgid "{{visible}} visible • {{pinned}} pinned to URL"
+msgstr "{{visible}} vizibile • {{pinned}} fixate pe URL"
 
 msgctxt "wizard.url.proxy.clear"
 msgid "Clear"
@@ -5517,54 +6927,6 @@ msgstr "Trimite semnal anonim și rapoarte de configurare"
 msgctxt "wizard.url.reports.toggleDescription"
 msgid "No tracking. Once a day, an anonymous heartbeat sends the app version, install channel, OS, language, country and roughly how long ago Creelbox was installed, so we can count active and new users. When Creelbox sets up or updates its download engine or media tools, it also reports whether that worked and roughly how long it took. No IDs, URLs, video titles or filenames."
 msgstr "Fără urmărire. O dată pe zi, un semnal anonim trimite versiunea aplicației, canalul de instalare, sistemul de operare, limba, țara și aproximativ cât timp a trecut de la instalarea Creelbox, ca să putem număra utilizatorii activi și noi. Când Creelbox configurează sau actualizează motorul de descărcare ori instrumentele media, raportează și dacă a reușit și aproximativ cât a durat. Fără ID-uri, URL-uri, titluri de videoclipuri sau nume de fișiere."
-
-msgctxt "wizard.url.settings.behaviorDescription"
-msgid "Global behavior that affects profile-driven downloads too."
-msgstr "Comportament global care afectează și descărcările conduse de profil."
-
-msgctxt "wizard.url.settings.behaviorHeading"
-msgid "Download behavior"
-msgstr "Comportamentul descărcărilor"
-
-msgctxt "wizard.url.settings.inputHeading"
-msgid "Input"
-msgstr "Intrare"
-
-msgctxt "wizard.url.style.aurora.description"
-msgid "Glass panels over a moving sky. Needs graphics acceleration."
-msgstr "Panouri de sticlă peste un cer în mișcare. Necesită accelerare grafică."
-
-msgctxt "wizard.url.style.aurora.label"
-msgid "Aurora"
-msgstr "Aurora"
-
-msgctxt "wizard.url.style.minimal.description"
-msgid "Solid, quiet surfaces. Runs light on any computer."
-msgstr "Suprafețe pline, discrete. Rulează ușor pe orice computer."
-
-msgctxt "wizard.url.style.minimal.label"
-msgid "Minimal"
-msgstr "Minimal"
-
-msgctxt "wizard.url.style.modeDescription"
-msgid "Both styles come in light and dark."
-msgstr "Ambele stiluri există în variantă luminoasă și întunecată."
-
-msgctxt "wizard.url.style.modeLabel"
-msgid "Style"
-msgstr "Stil"
-
-msgctxt "wizard.url.style.panelDescription"
-msgid "How Creelbox looks. Switch between light and dark in the footer."
-msgstr "Cum arată Creelbox. Comutați între luminos și întunecat din subsol."
-
-msgctxt "wizard.url.style.panelTitle"
-msgid "Appearance"
-msgstr "Aspect"
-
-msgctxt "wizard.url.style.unavailableNotice"
-msgid "{{style}} needs graphics acceleration, which isn't available right now, so Creelbox is showing {{fallback}}."
-msgstr "{{style}} necesită accelerare grafică, care nu este disponibilă acum, așa că Creelbox afișează {{fallback}}."
 
 msgctxt "wizard.url.tabs.profiles"
 msgid "Profiles"

@@ -1,10 +1,14 @@
 {
 	"about": {
 		"button": "حول",
+		"forkNotice": "مبني على مشروع GPLv3 بواسطة Antonio Orionus. مستقل عنه، وغير معتمد من قبل مؤلفه.",
 		"githubLink": "GitHub",
-		"licenseLine": "GPLv3 · بواسطة Antonio Orionus",
+		"headlineSubtitle": "برنامج تنزيل مع متصفح مدمج",
+		"licenseLine": "GPLv3 · بواسطة Mohamed Fayis Elayodath",
+		"meta": "الإصدار {{version}} • مجاني ومفتوح المصدر • Windows و macOS و Linux",
 		"openTitle": "حول Creelbox",
-		"tagline": "محمّل سريع وسهل الاستخدام لـ YouTube وأكثر من 2000 موقع آخر.",
+		"reportIssue": "الإبلاغ عن مشكلة",
+		"tagline": "ألصق رابطاً، أو تصفح للوصول إليه. YouTube وأكثر من 2000 موقع آخر.",
 		"thirdPartyNotices": "عرض إشعارات الطرف الثالث",
 		"websiteLink": "موقع الويب"
 	},
@@ -20,8 +24,6 @@
 		"feedbackNudge": "هل تستمتع بـ Creelbox؟ يسعدني سماع رأيك! 💬",
 		"logs": "السجلات",
 		"saveDiagnostics": "حفظ ملف التشخيص",
-		"saveDiagnosticsDescription": "يجمع السجلات وتفاصيل التطبيق في ملف واحد داخل مجلد التنزيلات، جاهز لإرفاقه ببلاغ على GitHub. يُحذف اسم مجلد المستخدم الخاص بك، وتبقى روابط الفيديوهات وعناوينها.",
-		"styleHint": "جديد: اختر Aurora أو بسيط من هنا",
 		"theme": "المظهر",
 		"zoomIn": "تكبير",
 		"zoomOut": "تصغير"
@@ -61,16 +63,6 @@
 			"reload": "إعادة التحميل"
 		}
 	},
-	"donate": {
-		"copied": "تم النسخ!",
-		"copyAddress": "نسخ العنوان",
-		"description": "Creelbox مجاني ومفتوح المصدر، بلا إعلانات ولا باقة مدفوعة. التبرعات اختيارية ولا تمنح أي تأثير على خارطة الطريق.",
-		"footerLabel": "تبرّع",
-		"footerTooltip": "ادعم Creelbox",
-		"qrAlt": "رمز QR لعنوان التبرع بعملة {{coin}}",
-		"title": "ادعم Creelbox",
-		"warning": "مدفوعات العملات المشفّرة لا يمكن التراجع عنها. أرسل فقط عبر الشبكة المعروضة وقارن العنوان بالكامل."
-	},
 	"errors": {
 		"noSubtitlesIn": "لا يحتوي هذا الفيديو على ترجمات باللغات: {{languages}}.",
 		"ytdlp": {
@@ -82,6 +74,7 @@
 			"geoBlocked": "هذا الفيديو غير متاح في منطقتك.",
 			"ipBlock": "يحظر الموقع الطلبات الواردة من هذا الاتصال. أعد المحاولة لاحقًا.",
 			"loginRequired": "يحتاج هذا الفيديو إلى حساب مسجَّل الدخول.",
+			"mediaUrlRefused": "رفض الموقع رابط الوسائط بعد قراءة الصفحة، وهذا يعني عادةً أن الرابط قد انتهت صلاحيته أو أن المستخرج قديم. أعد المحاولة لجلب رابط جديد؛ إذا استمر الفشل، قم بتحديث محرّك التنزيل في الإعدادات.",
 			"missingDependency": "تعذّر على Creelbox العثور على FFmpeg أو FFprobe. شغّل الإعداد مرة أخرى أو حدّد موقع FFmpeg، ثم أعد محاولة التنزيل.",
 			"network": "خطأ في الشبكة. تحقق من اتصالك وأعد المحاولة.",
 			"noSubtitles": "لا يحتوي هذا الفيديو على ترجمات باللغات المطلوبة.",
@@ -104,6 +97,21 @@
 			"proxyTitle": "يتعذّر على «استكشاف» الاتصال عبر الوكيل الخاص بك",
 			"retry": "إعادة المحاولة"
 		},
+		"home": {
+			"body": "تصفح بدون إعلانات داخل Creelbox. انقر بزر الماوس الأيمن على أي فيديو أو قائمة تشغيل أو Short لسحبه باستخدام ملف التنزيل النشط.",
+			"dial": {
+				"archive": "أفلام وحفلات ومحاضرات",
+				"bandcamp": "ألبومات كاملة و FLAC",
+				"dailymotion": "بث عالي الدقة",
+				"reddit": "فيديو مع دمج الصوت الخاص به",
+				"soundcloud": "مجموعات ومزيج وصيغ بدون فقدان",
+				"twitch": "بث ومقاطع سابقة",
+				"vimeo": "4K ProRes وسينما",
+				"youtube": "فيديوهات و Shorts ومزيج"
+			},
+			"titleAccent": "أكثر من 2000 موقع مدعوم",
+			"titleLead": "استكشاف"
+		},
 		"linkCallout": {
 			"body": "انقر بزر الماوس الأيمن على أي رابط فيديو أو قائمة تشغيل أو قناة في الصفحة لتنزيله باستخدام ملف التعريف النشط، أو اختر ملف تعريف آخر، أو افتح التنزيل التفاعلي.",
 			"title": "انقر بزر الماوس الأيمن على رابط لتنزيله"
@@ -117,6 +125,7 @@
 				"uploads": "تنزيل الفيديوهات المرفوعة في الخلفية",
 				"watchLater": "تنزيل «المشاهدة لاحقًا» في الخلفية"
 			},
+			"chooseFromList": "اختر ما تريد تنزيله…",
 			"copyLink": "نسخ الرابط",
 			"downloadFirst": "تنزيل أول {{count}}",
 			"downloadThisVideo": "تنزيل هذا الفيديو · {{profileName}}",
@@ -148,7 +157,6 @@
 			"useExplore": "استخدم تسجيل الدخول في «استكشاف»"
 		},
 		"settings": {
-			"description": "تصفّح YouTube أو أي موقع آخر داخل Creelbox، وسجّل الدخول للفيديوهات التي تتطلب حساباً.",
 			"idleUnload": "تحرير الذاكرة أثناء الابتعاد",
 			"idleUnloadDescription": "بعد 5 دقائق في علامة تبويب أخرى، تُغلَق صفحة YouTube الرئيسية أو صفحة البحث. عند العودة يُعاد تحميلها، ويستغرق ذلك بضع ثوانٍ.",
 			"searchEngine": "محرك البحث",
@@ -159,14 +167,53 @@
 			"signOutConfirm": "تسجيل الخروج",
 			"signOutConfirmBody": "سيؤدي هذا إلى مسح عمليات تسجيل دخولك وبيانات التصفح في «استكشاف»، على كل المواقع. ستفشل التنزيلات التي تتطلب حساباً حتى تسجّل الدخول مجدداً.",
 			"signOutConfirmTitle": "تسجيل الخروج من «استكشاف»؟",
-			"signOutDescription": "يمسح عمليات تسجيل دخولك وبيانات التصفح في «استكشاف»، على كل المواقع.",
-			"title": "استكشاف"
+			"signOutDescription": "يمسح عمليات تسجيل دخولك وبيانات التصفح في «استكشاف»، على كل المواقع."
+		},
+		"sniffer": {
+			"activeProfile": "ملف التنزيل النشط",
+			"detected_few": "تم اكتشاف {{count}} عناصر",
+			"detected_many": "تم اكتشاف {{count}} عنصراً",
+			"detected_one": "تم اكتشاف عنصر واحد",
+			"detected_other": "تم اكتشاف {{count}} عنصراً",
+			"detected_two": "تم اكتشاف عنصرين",
+			"detected_zero": "لم يتم اكتشاف أي شيء",
+			"empty": "لم يتم العثور على أي شيء قابل للتشغيل في هذه الصفحة.",
+			"failed": "تعذر قراءة هذه الصفحة.",
+			"found_few": "{{count}} تدفقات قابلة للتشغيل في هذه الصفحة",
+			"found_many": "{{count}} تدفقاً قابلاً للتشغيل في هذه الصفحة",
+			"found_one": "تدفق واحد قابل للتشغيل في هذه الصفحة",
+			"found_other": "{{count}} تدفقاً قابلاً للتشغيل في هذه الصفحة",
+			"found_two": "تدفقان قابلان للتشغيل في هذه الصفحة",
+			"found_zero": "لا توجد تدفقات قابلة للتشغيل في هذه الصفحة",
+			"open": "التدفقات في هذه الصفحة",
+			"pickSome": "اختر تدفقاً من الأعلى",
+			"pullOne": "تنزيل {{title}}",
+			"pullSelected_few": "تنزيل {{count}} عناصر محددة",
+			"pullSelected_many": "تنزيل {{count}} عنصراً محدداً",
+			"pullSelected_one": "تنزيل العنصر المحدد",
+			"pullSelected_other": "تنزيل {{count}} عنصراً محدداً",
+			"pullSelected_two": "تنزيل العنصرين المحددين",
+			"pullSelected_zero": "تنزيل 0 محدد",
+			"reading": "قراءة الصفحة…",
+			"title": "تم اكتشافه في الصفحة"
 		},
 		"tabLabel": "استكشاف",
+		"tabs": {
+			"aria": "الصفحات المفتوحة",
+			"close": "إغلاق هذه الصفحة",
+			"open": "صفحة جديدة",
+			"untitled": "صفحة جديدة"
+		},
 		"toolbar": {
 			"adBlock": {
 				"accountNote": "قد يقاوم YouTube مانعات الإعلانات للحسابات المسجَّل دخولها.",
 				"aria": "مانع الإعلانات",
+				"blocked_few": "تم حظر {{count}} طلبات في هذه الصفحة",
+				"blocked_many": "تم حظر {{count}} طلباً في هذه الصفحة",
+				"blocked_one": "تم حظر طلب واحد في هذه الصفحة",
+				"blocked_other": "تم حظر {{count}} طلباً في هذه الصفحة",
+				"blocked_two": "تم حظر طلبين في هذه الصفحة",
+				"blocked_zero": "لم يتم حظر أي طلبات في هذه الصفحة",
 				"off": "مانع الإعلانات: متوقف — انقر للتشغيل",
 				"on": "مانع الإعلانات: يعمل — انقر للإيقاف",
 				"starting": "مانع الإعلانات: قيد البدء — انقر للإيقاف",
@@ -175,20 +222,33 @@
 			"addressAria": "العنوان",
 			"addressPlaceholder": "ابحث في {{engine}} أو افتح أي موقع (Vimeo وInstagram…)",
 			"aria": "عناصر تحكم متصفح «استكشاف»",
+			"autoDownload": {
+				"aria": "تنزيل الروابط المنسوخة تلقائياً",
+				"hint": "تنزيل الروابط المنسوخة تلقائياً باستخدام {{profileName}}"
+			},
 			"back": "رجوع",
 			"compactLayout": "تخطيط مضغوط",
 			"download": "تنزيل",
 			"downloadWithProfile": "تنزيل · {{profileName}}",
+			"focus": "تركيز السينما",
+			"focusExit": "مغادرة تركيز السينما",
 			"forward": "للأمام",
 			"fullLayout": "إظهار التخطيط الكامل",
 			"grabUnavailable": "افتح فيديو أو قائمة تشغيل أو قناة لتنزيلها",
-			"home": "الصفحة الرئيسية لـ YouTube",
+			"home": "الصفحة الرئيسية لاستكشاف",
 			"interactiveHint": "تنزيل تفاعلي: اختر الصيغة والترجمات وغير ذلك…",
+			"mute": "كتم صوت هذه الصفحة",
 			"refusedHint": "لا يمكن لـ«استكشاف» فتح هذا العنوان.",
 			"reload": "إعادة التحميل",
+			"scheme": {
+				"insecure": "غير مشفر",
+				"none": "لم يتم تحميل أي صفحة",
+				"secure": "اتصال مشفر"
+			},
 			"searchTooLong": "عبارة البحث هذه طويلة جدًا.",
 			"thisVideo": "هذا الفيديو فقط",
 			"thisVideoHint": "تنزيل هذا الفيديو فقط باستخدام {{profileName}}",
+			"unmute": "إلغاء كتم صوت هذه الصفحة",
 			"zoom": {
 				"hint": "تكبير الصفحة: {{percent}}%",
 				"in": "تكبير",
@@ -263,6 +323,7 @@
 		"exploreSignOutFailed": "تعذّر تسجيل الخروج من «استكشاف». حاول مرة أخرى.",
 		"filenameFolderTooDeep": "هذا المجلد عميق جدًا بالنسبة لنظامك. قد يفشل التنزيل رغم ذلك — اختر مجلدًا أقصر.",
 		"filenameTemplateCannotFit": "اسم هذا الفيديو لا يتّسع لكل أجزاء القالب، لذلك استُخدم الاسم الافتراضي.",
+		"folderPickerFailed": "تعذر فتح منتقي المجلدات.",
 		"folderSelectFailed": "تعذّر فتح مُحدِّد المجلدات.",
 		"hotkey": {
 			"alreadyQueued": "في قائمة الانتظار بالفعل — لم تُضف نسخة",
@@ -389,6 +450,7 @@
 		}
 	},
 	"queue": {
+		"addUrl": "إضافة رابط",
 		"artifact": {
 			"companion": "ملف مرافق",
 			"description": "الوصف",
@@ -406,7 +468,7 @@
 		"attentionBadge_zero": "يحتاج انتباهك: {{count}}",
 		"autoRemoveCompleted": {
 			"hint": "يزيل كل تنزيل من القائمة بعد ثوانٍ قليلة من اكتماله. تبقى الملفات في مجلدك.",
-			"label": "مسح تلقائي عند الاكتمال"
+			"label": "مسح تلقائي"
 		},
 		"cancelAllTitle": "إلغاء جميع التنزيلات النشطة والمعلقة",
 		"choice": {
@@ -446,19 +508,69 @@
 		},
 		"clearTitle": "مسح التنزيلات المكتملة",
 		"empty": "ستظهر التنزيلات الموضوعة في قائمة الانتظار هنا",
+		"emptyDescription": "التنزيلات التي تبدأها من مربع الرابط، أو من استكشاف، أو باستخدام الاختصار العالمي تظهر هنا.",
 		"filterAll": "الكل",
 		"filtersLabel": "مرشحات حالة قائمة الانتظار",
+		"find": {
+			"allSites": "جميع المواقع",
+			"clear": "مسح",
+			"media": {
+				"all": "جميع الأنواع",
+				"audio": "صوت فقط",
+				"subtitles": "ترجمة",
+				"video": "فيديو"
+			},
+			"mediaLabel": "التصفية حسب ما يتم حفظه",
+			"noMatches": "لا توجد تنزيلات تطابق عوامل التصفية الخاصة بك",
+			"noMatchesDescription": "حاول مسح البحث أو العودة إلى الكل.",
+			"placeholder": "البحث عن العنوان، الرابط، التنسيق…",
+			"reset": "إعادة تعيين عوامل التصفية",
+			"siteLabel": "التصفية حسب الموقع"
+		},
 		"globalActionsLabel": "كل العناصر",
-		"header": "التنزيلات",
+		"inspector": {
+			"added": "تمت الإضافة",
+			"copied": "تم النسخ",
+			"copyLink": "نسخ الرابط",
+			"copyLogs": "نسخ سجل التشخيص",
+			"details": "التفاصيل",
+			"emptyDescription": "اختر صفاً لمعرفة مصدره، وما يتم حفظه، والملفات التي تم إنشاؤها.",
+			"emptyTitle": "لم يتم تحديد شيء",
+			"errorTitle": "تعذر إكمال النقل",
+			"files": "الملفات ({{count}})",
+			"finished": "تم الانتهاء",
+			"format": "التنسيق",
+			"inspectLogs": "فحص السجلات",
+			"label": "تفاصيل التنزيل",
+			"logs": "السجلات",
+			"missing": "مفقود",
+			"noFiles": "لا توجد ملفات بعد.",
+			"noLogs": "لا شيء بعد. يغطي السجل التشغيل الحالي؛ ولا يتم الاحتفاظ به عبر عمليات إعادة التشغيل.",
+			"notSet": "غير محدد",
+			"off": "إيقاف",
+			"openFolder": "فتح",
+			"progress": "التقدم",
+			"remove": "إزالة",
+			"retryNow": "إعادة المحاولة الآن",
+			"savingTo": "الحفظ في",
+			"source": "المصدر",
+			"sponsorBlock": "SponsorBlock",
+			"state": "الحالة",
+			"subtitles": "الترجمة",
+			"unknown": "غير معروف"
+		},
+		"inspectorToggle": "إظهار أو إخفاء لوحة التفاصيل",
 		"item": {
 			"audioKept": "لم تتم إزالة الصوت",
 			"audioKeptSubtitlesFailed": "لم تتم إزالة الصوت · تعذّر تنزيل بعض الترجمات",
 			"cancel": "إلغاء",
 			"defaultError": "فشل التنزيل",
 			"openDestinationFolder": "فتح مجلد الوجهة",
+			"openDestinationFolderShort": "كشف",
 			"pause": "إيقاف مؤقت",
 			"pendingOnly": "المعلقة فقط",
 			"pullNow": "تنزيل الآن — تجاوز القائمة",
+			"pullNowShort": "إعطاء الأولوية",
 			"qualityLimited": "محدود بدقة {{height}}p",
 			"qualityLimitedSubtitlesFailed": "محدود بدقة {{height}}p · تعذّر تنزيل بعض الترجمات",
 			"remove": "إزالة",
@@ -478,7 +590,8 @@
 			"statusRunning": "جارٍ التنزيل",
 			"subtitleLanguagesMissing": "لا توجد ترجمات باللغات: {{languages}}",
 			"waitingForSite": "بانتظار {{site}} حتى {{time}}",
-			"waitingHint": "يحدّ {{site}} من معدّل الطلبات على هذا الاتصال. يجلب Creelbox تفاصيل هذا الرابط بعد {{time}} ليزول الحدّ."
+			"waitingHint": "يحدّ {{site}} من معدّل الطلبات على هذا الاتصال. يجلب Creelbox تفاصيل هذا الرابط بعد {{time}} ليزول الحدّ.",
+			"waitingHintDownload": "{{site}} يحد من سرعة هذا الاتصال. لن يبدأ Creelbox أي تنزيل من {{site}} قبل {{time}}، حتى يتم رفع الحد."
 		},
 		"listOffer": {
 			"dismiss": "إغلاق",
@@ -500,15 +613,63 @@
 			},
 			"hint": "يضيف القائمة كصف مستقل. يُستثنى هذا الفيديو."
 		},
+		"pauseAll": "إيقاف الكل مؤقتاً",
 		"pauseAllTitle": "إيقاف جميع التنزيلات النشطة مؤقتاً",
 		"pausedBanner": "القائمة متوقفة مؤقتًا — العناصر المنتظرة لن تبدأ حتى تستأنفها",
+		"quickAdd": {
+			"cancel": "إلغاء",
+			"confirm": "إضافة إلى قائمة الانتظار",
+			"description": "تنزيله باستخدام ملف التنزيل النشط. شاشة الرابط هي المكان الذي يتم فيه إعداد التنزيل بالكامل.",
+			"placeholder": "https://www.youtube.com/watch?v=…",
+			"profileLabel": "التنزيل باستخدام",
+			"title": "إضافة رابط إلى قائمة الانتظار",
+			"urlLabel": "رابط"
+		},
+		"resumeAll": "استئناف الكل",
 		"resumeAllTitle": "استئناف التنزيلات المتوقفة والسماح للقائمة بالمتابعة",
 		"resumeQueueAction": "استئناف القائمة",
-		"selectedActionsLabel": "العناصر المحددة",
-		"selectionSummary": "{{selected}} محدد · {{total}} إجمالاً",
+		"retryFailed_few": "إعادة محاولة الفاشلة ({{count}})",
+		"retryFailed_many": "إعادة محاولة الفاشلة ({{count}})",
+		"retryFailed_one": "إعادة محاولة الفاشلة (1)",
+		"retryFailed_other": "إعادة محاولة الفاشلة ({{count}})",
+		"retryFailed_two": "إعادة محاولة الفاشلة (2)",
+		"retryFailed_zero": "إعادة محاولة الفاشلة (0)",
+		"select": {
+			"all": "تحديد كل تنزيل معروض",
+			"clear": "مسح",
+			"count_few": "{{count}} عناصر محددة",
+			"count_many": "{{count}} عنصراً محدداً",
+			"count_one": "عنصر واحد محدد",
+			"count_other": "{{count}} عنصراً محدداً",
+			"count_two": "عنصران محددان",
+			"count_zero": "0 محدد",
+			"row": "تحديد {{title}}"
+		},
+		"sort": {
+			"addedDesc": "الأحدث أولاً",
+			"label": "فرز قائمة الانتظار",
+			"progressDesc": "التقدم",
+			"sizeDesc": "الحجم الأكبر",
+			"statusAsc": "الحالة",
+			"titleAsc": "العنوان أ-ي"
+		},
+		"statusGroup": {
+			"active": "نشط",
+			"all": "الكل",
+			"done": "مكتمل",
+			"error": "خطأ",
+			"paused": "متوقف مؤقتاً"
+		},
+		"statusStrip": {
+			"build": "Creelbox {{version}}",
+			"profile": "ملف التنزيل: {{name}}",
+			"switchProfile": "تغيير ملف التنزيل النشط: {{name}}"
+		},
+		"summaryBar": "{{active}} نشط • {{paused}} متوقف مؤقتاً • {{done}} مكتمل • {{error}} أخطاء",
 		"tabLabel": "التنزيلات",
 		"tabTip": "أصبحت التنزيلات في تبويب التنزيلات الآن — افتحه في أي وقت لمتابعة التقدّم.",
 		"table": {
+			"actions": "الإجراءات",
 			"added": "أُضيف",
 			"artifacts": "الملفات الناتجة",
 			"columnDropped": "تم إفلات عمود {{column}}.",
@@ -531,6 +692,17 @@
 			"sortBy": "فرز حسب {{label}}",
 			"status": "الحالة",
 			"title": "العنوان"
+		},
+		"totalCount_few": "{{count}} عناصر إجمالي",
+		"totalCount_many": "{{count}} عنصراً إجمالي",
+		"totalCount_one": "عنصر واحد إجمالي",
+		"totalCount_other": "{{count}} عنصراً إجمالي",
+		"totalCount_two": "عنصران إجمالي",
+		"totalCount_zero": "0 إجمالي",
+		"view": {
+			"cards": "عرض كبطاقات",
+			"label": "كيفية عرض التنزيلات",
+			"table": "عرض كجدول"
 		}
 	},
 	"releaseNotes": {
@@ -562,6 +734,10 @@
 			"downloadFailed": {
 				"body": "تحقّق من اتصالك بالإنترنت، ثم حاول مرة أخرى.",
 				"title": "تعذّر تنزيل ما يحتاجه Creelbox"
+			},
+			"downloadStalled": {
+				"body": "اتصالك بخادم التنزيل بطيء جداً أو يستمر في الانقطاع. حاول مجدداً.",
+				"title": "توقف التنزيل عن التقدم"
 			},
 			"extractFailed": {
 				"body": "حاول مرة أخرى لتنزيله من جديد.",
@@ -617,7 +793,6 @@
 		"title": "الإعداد يحتاج مساعدتك"
 	},
 	"selectionOrder": {
-		"editorTitle": "كيف يختار ملف التعريف هذا",
 		"rank": {
 			"aacFileType": {
 				"label": "صوت AAC",
@@ -717,6 +892,131 @@
 		"whyLabel": "لماذا هذا؟",
 		"whyTitle": "لماذا اختار ملف التعريف هذا"
 	},
+	"settings": {
+		"appearance": {
+			"aboutDesc": "الإصدار والترخيص، والمشاركة، وإخبارنا بما هو خطأ.",
+			"language": "اللغة",
+			"languageDesc": "Creelbox يتحدث خمسين لغة.",
+			"theme": "السمة",
+			"themeCycleSub": "زر الشريط يقوم بتدوير نفس الإعداد",
+			"themeDarkSub": "حبر Creelbox الداكن",
+			"themeDesc": "اتبع النظام، أو اختر الفاتح أو الداكن. زر الشريط يقوم بتدوير نفس الإعداد.",
+			"themeLightSub": "نعناع نظيف وأبيض",
+			"themeSystemSub": "اتبع مظهر نظام التشغيل",
+			"zoom": "حجم الواجهة",
+			"zoomDesc": "يغير حجم كل شاشة."
+		},
+		"autoSaved": "تم الحفظ تلقائياً",
+		"behavior": {
+			"reportsFootnote": "يضع سجلاتك وتفاصيل التطبيق في ملف واحد في التنزيلات، جاهز للإرفاق بمشكلة على GitHub. يتم إزالة اسم مجلد المستخدم الخاص بك؛ بينما تبقى روابط وعناوين الفيديو."
+		},
+		"files": {
+			"resetDefault": "إعادة التعيين إلى الافتراضي"
+		},
+		"groups": {
+			"about": "حول Creelbox",
+			"appearance": "المظهر",
+			"atOnce": "في نفس الوقت",
+			"connection": "الاتصال",
+			"cookies": "ملفات تعريف الارتباط",
+			"explore": "استكشاف",
+			"failures": "عند حدوث خطأ",
+			"files": "الأسماء والمجلدات",
+			"media": "تفضيلات الوسائط",
+			"pacing": "الوتيرة",
+			"playlists": "قوائم التشغيل",
+			"shortcut": "الاختصار",
+			"speed": "السرعة",
+			"whileRunning": "أثناء التشغيل"
+		},
+		"nav": {
+			"about": "حول",
+			"appearance": "المظهر",
+			"behavior": "السلوك",
+			"cookies": "ملفات تعريف الارتباط",
+			"downloads": "التنزيلات",
+			"explore": "استكشاف",
+			"files": "الملفات والمجلدات",
+			"heading": "الإعدادات",
+			"label": "أقسام الإعدادات",
+			"network": "الشبكة",
+			"playlists": "قوائم التشغيل",
+			"profiles": "ملفات التنزيل"
+		},
+		"navGroup": {
+			"browser": "المتصفح والمصادقة",
+			"engine": "المحرك والشبكة",
+			"general": "عام",
+			"system": "النظام"
+		},
+		"navPill": {
+			"all": "الكل",
+			"hidden": "مخفي",
+			"off": "إيقاف"
+		},
+		"network": {
+			"pacingValuesSub": "القيم بالثواني"
+		},
+		"savedFlash": "تم الحفظ ✓",
+		"search": {
+			"clear": "مسح",
+			"empty": "لا يوجد شيء في الإعدادات يطابق “{{query}}”.",
+			"placeholder": "البحث في الإعدادات… (Ctrl+F)",
+			"resultsCount_few": "تمت مطابقة {{count}} أقسام — قم بالتحرير مباشرة أدناه.",
+			"resultsCount_many": "تمت مطابقة {{count}} قسماً — قم بالتحرير مباشرة أدناه.",
+			"resultsCount_one": "تمت مطابقة قسم واحد — قم بالتحرير مباشرة أدناه.",
+			"resultsCount_other": "تمت مطابقة {{count}} قسماً — قم بالتحرير مباشرة أدناه.",
+			"resultsCount_two": "تمت مطابقة قسمين — قم بالتحرير مباشرة أدناه.",
+			"resultsCount_zero": "تمت مطابقة 0 قسم — قم بالتحرير مباشرة أدناه.",
+			"resultsHeading": "نتائج البحث عن “{{query}}”"
+		},
+		"sections": {
+			"about": {
+				"lede": "ما هذا، وكيف تخبرنا بشيء عنه.",
+				"title": "حول"
+			},
+			"appearance": {
+				"lede": "كيف تبدو النافذة وما هي اللغة التي تتحدث بها.",
+				"title": "المظهر"
+			},
+			"behavior": {
+				"lede": "ما يفعله التطبيق أثناء تشغيله، وما يتركه خلفه.",
+				"title": "السلوك"
+			},
+			"cookies": {
+				"lede": "كيف يثبت Creelbox للموقع أنك قمت بتسجيل الدخول.",
+				"title": "ملفات تعريف الارتباط"
+			},
+			"downloads": {
+				"lede": "كم عدد الأشياء التي تعمل في وقت واحد، وماذا يحدث عند فشل أحدها.",
+				"title": "التنزيلات"
+			},
+			"explore": {
+				"lede": "المتصفح المدمج في Creelbox، وتسجيل الدخول الذي يحتفظ به.",
+				"title": "استكشاف"
+			},
+			"files": {
+				"lede": "ما يسمى التنزيل المكتمل وأين ينتهي به المطاف.",
+				"title": "الملفات والمجلدات"
+			},
+			"network": {
+				"lede": "كيف تغادر الطلبات هذا الجهاز، ومدى سرعة خروجها.",
+				"title": "الشبكة"
+			},
+			"playlists": {
+				"lede": "مقدار القائمة الطويلة التي ينظر إليها Creelbox قبل أن تختار.",
+				"title": "قوائم التشغيل"
+			},
+			"profiles": {
+				"lede": "أي مسار وأي صورة يصل إليها Creelbox أولاً.",
+				"title": "ملفات التنزيل"
+			}
+		},
+		"stepper": {
+			"decrease": "أقل: {{label}}",
+			"increase": "أكثر: {{label}}"
+		}
+	},
 	"share": {
 		"copied": "تم النسخ!",
 		"copyLink": "نسخ الرابط",
@@ -783,6 +1083,7 @@
 		"remintingToken": "جارٍ تحضير تنزيل YouTube مرة أخرى…",
 		"retryingSponsorBlock": "SponsorBlock غير متاح، جارٍ إعادة المحاولة ({{attempt}}/{{total}})…",
 		"retryingTransfer": "تعذّر الاتصال، جارٍ إعادة المحاولة ({{attempt}}/{{total}})…",
+		"retryingWithoutSignIn": "إعادة المحاولة بدون تسجيل دخول استكشاف الخاص بك…",
 		"signingInWithExplore": "جارٍ تسجيل الدخول بحسابك في «استكشاف»…",
 		"sleepingBetweenRequests": "الانتظار {{seconds}} ثانية لتجنب تجاوز الحد…",
 		"startingYtdlp": "جارٍ بدء محرّك التنزيل…",
@@ -821,12 +1122,17 @@
 		"tooltip": "Creelbox"
 	},
 	"update": {
+		"availablePill": "الإصدار {{version}} جاهز",
+		"checkFailed": "تعذر التحقق من وجود تحديثات",
+		"checkForUpdates": "التحقق من وجود تحديثات",
+		"checking": "جاري التحقق…",
 		"copied": "تم نسخ الأمر إلى الحافظة",
 		"copy": "نسخ الأمر إلى الحافظة",
 		"dismiss": "إخفاء شريط التحديث",
 		"download": "تنزيل ↗",
 		"downloadDmg": "تنزيل DMG ↗",
 		"downloading": "جارٍ التنزيل…",
+		"downloadingPercent": "جاري التنزيل {{percent}}%",
 		"install": "تثبيت وإعادة التشغيل",
 		"installFailed": "فشل التحديث",
 		"message": {
@@ -838,6 +1144,7 @@
 		},
 		"retry": "إعادة المحاولة",
 		"runAndRestart": "تشغيل وإعادة التشغيل",
+		"upToDate": "محدث",
 		"upgrading": "جارٍ الترقية…"
 	},
 	"videoCard": {
@@ -850,25 +1157,44 @@
 		"titlePlaceholder": "جارٍ التحميل…"
 	},
 	"videoCodec": {
-		"auto": "تلقائي",
-		"description": "أي ترميز يُؤخذ أولاً بين التدفقات ذات الارتفاع نفسه. يُبقي «تلقائي» ترتيب yt-dlp الخاص، وهو يفضّل AV1 الأصغر حجماً، بينما يعمل H.264 على التلفزيونات والهواتف الأقدم.",
+		"auto": "تلقائي (AV1 أولاً)",
+		"description": "أي ترميز يجب أخذه أولاً بين التدفقات ذات الارتفاع نفسه. يحافظ «تلقائي» على ترتيب Creelbox: AV1 أولاً، ثم أصغر الملفات، ثم VP9؛ يعمل H.264 على أجهزة التلفزيون والهواتف القديمة.",
 		"h264": "H.264 أولاً",
 		"label": "ترميز الفيديو",
 		"smartTv": "يعتمد «تلفاز ذكي» ترميز H.264 دائماً.",
 		"vp9": "VP9 أولاً"
 	},
 	"wizard": {
+		"blueprint": {
+			"batchFootnote": "كل فيديو يحلل المستوى الذي اخترته بشكل مستقل",
+			"collagePill": "{{selected}} / {{total}} فيديو",
+			"downloadNow": "تنزيل الآن",
+			"items": "العناصر",
+			"itemsCount": "{{selected}} من {{total}} فيديو",
+			"loadedCount": "قائمة التشغيل (تم تحميل {{count}})",
+			"mixedProfiles": "ملفات تنزيل مختلطة ({{count}})",
+			"none": "لا شيء",
+			"noneSelected": "لم يتم تحديد شيء",
+			"off": "إيقاف",
+			"perItem": "لكل عنصر",
+			"perProfileFolders": "مجلد كل ملف تنزيل",
+			"pillWithSize": "المخطط · {{size}}",
+			"probedReady": "تم الفحص وجاهز",
+			"queueNowCount_few": "إضافة {{count}} عناصر إلى قائمة الانتظار الآن",
+			"queueNowCount_many": "إضافة {{count}} عنصراً إلى قائمة الانتظار الآن",
+			"queueNowCount_one": "إضافة عنصر واحد إلى قائمة الانتظار الآن",
+			"queueNowCount_other": "إضافة {{count}} عنصراً إلى قائمة الانتظار الآن",
+			"queueNowCount_two": "إضافة عنصرين إلى قائمة الانتظار الآن",
+			"queueNowCount_zero": "إضافة 0 عنصر إلى قائمة الانتظار الآن",
+			"sbChapters": "الفصول",
+			"sbRemove": "إزالة",
+			"sbWithCount": "{{mode}} ({{count}})",
+			"singleFootnote": "يستخدم التنسيق وخيارات الحفظ التي اخترتها",
+			"singleItem": "فيديو واحد",
+			"singleTag": "فردي",
+			"trigger": "المخطط"
+		},
 		"bulk": {
-			"acceptedCount": "جاهزة",
-			"description": "الصق روابط فيديو أو قائمة تشغيل أو قناة أو بحث أو صوت. سيزيل Creelbox التكرارات قبل إضافتها إلى الطابور.",
-			"emptyPreview": "الصق رابطًا واحدًا أو أكثر لمعاينة الدفعة.",
-			"ignoredCount": "متجاهلة",
-			"needsAtLeastOne": "أضف رابطًا مدعومًا واحدًا على الأقل للمتابعة.",
-			"reject": {
-				"duplicate": "مكرر"
-			},
-			"textareaLabel": "قائمة الروابط",
-			"textareaPlaceholder": "https://video.example/one\nhttps://video.example/two\nhttps://video.example/three",
 			"title": "روابط متعددة"
 		},
 		"confirm": {
@@ -901,7 +1227,6 @@
 			"labelSize": "الحجم",
 			"labelSubtitles": "الترجمات",
 			"labelVideo": "فيديو",
-			"landIn": "سيُحفظ ملفك في",
 			"landInMultiProfile_few": "سيُحفظ في {{count}} وجهات أدناه",
 			"landInMultiProfile_many": "سيُحفظ في {{count}} وجهة أدناه",
 			"landInMultiProfile_one": "سيُحفظ في الوجهة أدناه",
@@ -916,8 +1241,12 @@
 			"profileBreakdownCount_two": "عنصران",
 			"profileBreakdownCount_zero": "{{count}} عنصر",
 			"profileBreakdownHeading": "ملفات التنزيل في هذه الدفعة",
-			"pullIt": "اسحبه! ↓",
-			"pullItTooltip": "يبدأ فوراً — يعمل جنباً إلى جنب مع التنزيلات النشطة الأخرى",
+			"queueCountButton_few": "إضافة {{count}} عناصر إلى قائمة الانتظار",
+			"queueCountButton_many": "إضافة {{count}} عنصراً إلى قائمة الانتظار",
+			"queueCountButton_one": "إضافة عنصر واحد إلى قائمة الانتظار",
+			"queueCountButton_other": "إضافة {{count}} عنصراً إلى قائمة الانتظار",
+			"queueCountButton_two": "إضافة عنصرين إلى قائمة الانتظار",
+			"queueCountButton_zero": "إضافة 0 عنصر إلى قائمة الانتظار",
 			"readyHeadline": "جاهز للتنزيل!",
 			"sizeUnknown": "غير معروف",
 			"subtitleEmbedAudioOnly": "تم تغيير Subtitle embed إلى sidecar — مسارات الصوت لا تدعم مسارات الترجمة المضمّنة.",
@@ -935,11 +1264,16 @@
 			"music": "الموسيقى",
 			"pictures": "الصور",
 			"subfolder": {
+				"hint": "يحافظ على تنظيم قوائم التشغيل والدفعات بشكل نظيف",
 				"invalid": "اسم المجلد يحتوي على أحرف غير صالحة",
 				"placeholder": "مثال: المحاضرات",
 				"toggle": "الحفظ داخل مجلد فرعي"
 			},
 			"videos": "الأفلام"
+		},
+		"footer": {
+			"skipToSave": "تخطي إلى الحفظ وقائمة الانتظار",
+			"stepProgress": "الخطوة {{current}} من {{total}}"
 		},
 		"formats": {
 			"audio": "صوت",
@@ -959,6 +1293,10 @@
 				"enableRetryCta": "تفعيل الكوكيز وإعادة المحاولة",
 				"heading": "YouTube قيّد هذا الفحص",
 				"retryCta": "إعادة المحاولة"
+			},
+			"codecFilter": {
+				"all": "الكل",
+				"label": "إظهار ترميز واحد"
 			},
 			"convert": {
 				"bitrate": "معدل البت",
@@ -1105,16 +1443,29 @@
 			"resolutionUnknown": "دقة غير معروفة",
 			"savesAs": {
 				"label": "يُحفظ كـ",
-				"reset": "لا يدعم WebM الترميز {{codec}}، لذا عاد نوع الملف إلى تلقائي.",
-				"value": "يُحفظ بصيغة .{{ext}}"
+				"reset": "لا يدعم WebM الترميز {{codec}}، لذا عاد نوع الملف إلى تلقائي."
 			},
 			"sizeUnknown": "الحجم غير معروف",
-			"skipToConfirm": "تخطَّ إلى التأكيد",
-			"skipToConfirmTooltip": "يستخدم تفضيلاتك المحفوظة لجميع الخطوات المتبقية. لتغيير إعداد ما، تابع خطوةً بخطوة — وسيُحفظ اختيارك للمرة القادمة.",
 			"sniffing": "جارٍ البحث عن أفضل الصيغ لك…",
+			"table": {
+				"bitrate": "معدل البت",
+				"choose": "اختر تدفقاً",
+				"codec": "الترميز",
+				"details": "التفاصيل",
+				"fps": "إطار في الثانية",
+				"notes": "ملاحظات",
+				"quality": "الجودة",
+				"range": "النطاق",
+				"resolution": "الدقة",
+				"size": "الحجم"
+			},
 			"total": "الإجمالي",
 			"video": "فيديو",
 			"withAudio": "مع صوت"
+		},
+		"header": {
+			"backToExplore": "استكشاف",
+			"backToUrlDeck": "سطح الرابط"
 		},
 		"listPrompt": {
 			"backgroundHint": "باستخدام {{profileName}}. إذا زاد عدد الفيديوهات على {{count}}، يسأل «التنزيلات» عن العدد.",
@@ -1150,6 +1501,10 @@
 			"videoLabel": "هذا الفيديو فقط",
 			"videoPickHint": "اضبط الفيديو الذي فتحته فقط. لا تُحمَّل القائمة.",
 			"withProfile": "باستخدام {{profileName}}"
+		},
+		"options": {
+			"outputTitle": "خيارات الإخراج والبيانات الوصفية",
+			"sponsorBlockTitle": "تصفية SponsorBlock"
 		},
 		"output": {
 			"embedChapters": {
@@ -1241,18 +1596,8 @@
 			"durationUnknown": "مباشر",
 			"heading": "عناصر القائمة",
 			"headingGeneric": "الفيديوهات المراد تنزيلها",
-			"itemCountAudio_few": "{{count}} مقاطع صوتية",
-			"itemCountAudio_many": "{{count}} مقطعًا صوتيًا",
-			"itemCountAudio_one": "{{count}} مقطع صوتي",
-			"itemCountAudio_other": "{{count}} مقطع صوتي",
-			"itemCountAudio_two": "مقطعان صوتيان",
-			"itemCountAudio_zero": "{{count}} مقطع صوتي",
-			"itemCountBulk_few": "{{count}} روابط",
-			"itemCountBulk_many": "{{count}} رابطًا",
-			"itemCountBulk_one": "{{count}} رابط",
-			"itemCountBulk_other": "{{count}} رابط",
-			"itemCountBulk_two": "رابطان",
-			"itemCountBulk_zero": "{{count}} رابط",
+			"inlineBatchDefault": "الافتراضي للدفعة",
+			"inlineProfilesToggle": "ملفات تنزيل مضمنة لكل عنصر",
 			"itemCount_few": "{{count}} مقاطع فيديو",
 			"itemCount_many": "{{count}} فيديو",
 			"itemCount_one": "{{count}} فيديو",
@@ -1284,6 +1629,7 @@
 			"probeLimitAlertTitle": "فحص قائمة التشغيل محدود",
 			"probeLimitAlertTitleGeneric": "الفحص محدود",
 			"rangeApply": "تطبيق النطاق",
+			"rangeApplyShort": "تطبيق",
 			"rangeFrom": "من",
 			"rangeTo": "إلى",
 			"removeFromListCount_few": "إزالة {{count}} من القائمة",
@@ -1299,15 +1645,16 @@
 			"removedCount_two": "تمت إزالة اثنين",
 			"removedCount_zero": "تمت إزالة {{count}}",
 			"restore": "استعادة",
+			"rowSelectionTip": "نصيحة: انقر فوق أي صف لتبديل التحديد",
+			"searchClear": "مسح البحث",
+			"searchEmptyDesc": "جرب كلمة رئيسية أخرى أو امسح عامل التصفية لإظهار جميع العناصر المحملة.",
+			"searchEmptyTitle": "لا توجد عناصر مطابقة",
+			"searchPlaceholder": "تصفية مسارات قائمة التشغيل حسب الأغنية، الفنان، أو الرابط…",
 			"selectAll": "تحديد الكل",
 			"selectNone": "إلغاء تحديد الكل",
-			"selectedCount_few": "{{count}} محددة",
-			"selectedCount_many": "{{count}} محدد",
-			"selectedCount_one": "{{count}} محدد",
-			"selectedCount_other": "{{count}} محدد",
-			"selectedCount_two": "محدّدان",
-			"selectedCount_zero": "{{count}} محدد",
+			"selectedTotalTag": "{{selected}} من {{total}} محدد",
 			"sortApi": "ترتيب قائمة التشغيل",
+			"sortDurationAsc": "الأقصر",
 			"sortFetchingDates": "جارٍ جلب تواريخ الرفع…",
 			"sortLabel": "فرز",
 			"sortUploadAsc": "الأقدم أولاً",
@@ -1330,6 +1677,7 @@
 			"itemCount_other": "{{count}} عنصر",
 			"itemCount_two": "عنصران",
 			"itemCount_zero": "{{count}} عنصر",
+			"selectedCount": "{{count}} محدد",
 			"subhead": "يحل كل فيديو المستوى المختار بشكل مستقل — قوائم التشغيل غير المتجانسة تعمل بدون مفاجآت."
 		},
 		"playlistProfiles": {
@@ -1359,7 +1707,6 @@
 			"action": {
 				"changeGlobalShort": "تغيير العام",
 				"chooseFolder": "اختيار مجلد الوجهة",
-				"chooseIcon": "اختيار أيقونة الملف",
 				"removeLanguage": "إزالة {{code}}",
 				"reset": "إعادة تعيين الملف",
 				"resetDisabledHint": "يستخدم هذا الملف الإعدادات المدمجة بالفعل",
@@ -1399,6 +1746,7 @@
 			},
 			"dialogDescription": "إعداد واحد قابل لإعادة الاستخدام للتنزيل السريع وروابط الدُفعات وقوائم التشغيل.",
 			"dialogTitle": "ملف التنزيل",
+			"dialogTitleNamed": "تحرير ملف التنزيل — {{profileName}}",
 			"error": {
 				"changeGlobalDestination": "تعذّر تغيير الوجهة العامة.",
 				"folderPicker": "تعذّر فتح مُحدِّد المجلدات. أدخل المسار يدويًا.",
@@ -1411,10 +1759,11 @@
 				"goal": "تحسين من أجل",
 				"icon": "أيقونة الملف",
 				"languages": "اللغات",
-				"name": "اسم الملف",
 				"nameAndIcon": "اسم الملف وأيقونته",
 				"nativeAudio": "الصوت الأصلي",
 				"overridePath": "مسار تجاوز الملف",
+				"pinToUrl": "تثبيت في ملفات التنزيل السريعة للرابط",
+				"pinToUrlHint": "إظهار في شريط التبديل بنقرة واحدة على شاشة الرابط (الحد الأقصى {{count}})",
 				"quality": "الجودة",
 				"resolution": "الدقة",
 				"source": "المصدر",
@@ -1434,6 +1783,7 @@
 					"tag": "MP4 · H.264"
 				}
 			},
+			"howProfilePicks": "كيف يختار ملف التنزيل هذا",
 			"icon": {
 				"archive": "أرشيف",
 				"audio": "صوت",
@@ -1446,6 +1796,7 @@
 				"podcast": "بودكاست",
 				"video": "فيديو"
 			},
+			"iconSelected": "الأيقونة: {{label}}",
 			"mediaMode": {
 				"audioOnly": {
 					"description": "موسيقى أو بودكاست"
@@ -1471,13 +1822,13 @@
 				"subtitlesOnly": "يضيف هذا الملف ملفات الترجمة فقط إلى القائمة. ويتم تخطّي الفيديو والصوت وSponsorBlock وتحويل الوسائط."
 			},
 			"panel": {
-				"advanced": {
-					"description": "ترث الملفات الوجهة العامة ما لم تُعيّن تجاوزًا للملف.",
-					"title": "خيارات متقدمة"
-				},
 				"downloadType": {
 					"description": "اختر الطريقة الأساسية التي تريد التنزيل بها.",
 					"title": "نوع التنزيل"
+				},
+				"extras": {
+					"description": "الملفات الإضافية التي يكتبها ملف التنزيل هذا، والأجزاء التي يتخطاها.",
+					"title": "إضافات"
 				},
 				"identity": {
 					"description": "الاسم والأيقونة الظاهران في التنزيل السريع وروابط الدُفعات وقوائم الملفات.",
@@ -1491,6 +1842,10 @@
 					"enabledCount_two": "مفعّلان",
 					"enabledCount_zero": "{{count}} مفعّل",
 					"title": "خيارات الإخراج"
+				},
+				"saving": {
+					"description": "أين يحفظ ملف التنزيل هذا، والاسم الذي يأخذه كل ملف.",
+					"title": "أين يحفظ"
 				},
 				"sponsorBlock": {
 					"title": "SponsorBlock"
@@ -1515,6 +1870,17 @@
 				"manualAndAuto": "يدوية وتلقائية",
 				"manualFirst": "يدوية أولاً ثم تلقائية",
 				"manualOnly": "يدوية فقط"
+			},
+			"tabBadge": {
+				"audio": "صوت",
+				"best": "الأفضل",
+				"subtitles": "ترجمة"
+			},
+			"tabs": {
+				"basics": "الأساسيات والوسائط",
+				"extras": "الإضافات و SB",
+				"save": "أين يحفظ",
+				"subtitles": "الترجمة"
 			}
 		},
 		"profileSwitchRow": {
@@ -1528,10 +1894,6 @@
 				"saveTo": "المجلد",
 				"sponsorBlock": "SponsorBlock",
 				"subtitles": "الترجمات"
-			},
-			"callout": {
-				"body": "كانت الترجمات وSponsorBlock والإضافات مثل الصورة المصغرة والمجلد واسم الملف خطوات منفصلة. انقر على صف لتغييره.",
-				"title": "كل الإعدادات الأخرى موجودة في هذه الصفحة الآن"
 			},
 			"changeFormat": "تغيير الصيغة",
 			"changed": "تغيّر عن {{profile}}: {{areas}}. ينطبق على هذا التنزيل فقط.",
@@ -1549,7 +1911,6 @@
 				"sponsorBlock": "SponsorBlock",
 				"subtitles": "الترجمات"
 			},
-			"rowsHeading": "كل شيء آخر",
 			"save": {
 				"action": "حفظ ملف التعريف",
 				"description": "يحفظ هذه الإعدادات كملف تعريف يمكنك اختياره في المرة القادمة. يبقى ملف التعريف الخاص بالتنزيل السريع كما هو.",
@@ -1602,17 +1963,21 @@
 		"steps": {
 			"confirm": "تأكيد",
 			"folder": "حفظ",
+			"formatAndQuality": "التنسيق والجودة",
 			"formats": "الصيغة",
+			"options": "SponsorBlock والإخراج",
 			"output": "الإخراج",
 			"playlistItems": "قائمة التشغيل",
 			"playlistItemsGeneric": "فيديوهات",
 			"playlistPresets": "الجودة",
 			"playlistProfiles": "الملفات الشخصية",
 			"review": "مراجعة",
+			"saveAndQueue": "الحفظ وقائمة الانتظار",
 			"sponsorblock": "SponsorBlock",
 			"subtitles": "الترجمات",
 			"url": "URL"
 		},
+		"stepsNav": "خطوات التنزيل",
 		"subtitles": {
 			"autoAssNote": "ستُحفظ الترجمات التلقائية بصيغة SRT بدلاً من ASS — يتم دائماً تنظيفها من تكرارات YouTube المتدحرجة التي لا يستطيع محوّل ASS لدينا إعادة إنتاجها بعد.",
 			"autoBadge": "تلقائي",
@@ -1636,9 +2001,21 @@
 			"sectionAuto": "مولّد تلقائياً",
 			"sectionManual": "يدوي"
 		},
+		"summary": {
+			"estimated": "تقديري",
+			"extras": "إضافات",
+			"format": "التنسيق",
+			"label": "ما سيفعله هذا التنزيل",
+			"notSet": "غير محدد",
+			"savingTo": "الحفظ في",
+			"sponsorBlock": "SponsorBlock",
+			"subtitles": "الترجمة",
+			"unknownSize": "غير معروف",
+			"untitled": "لم يتم فحصه بعد"
+		},
 		"tabsNavAria": "التنقل في ملفات التنزيل",
+		"title": "تنزيل تفاعلي",
 		"url": {
-			"advanced": "متقدم",
 			"autoRemoveCompleted": {
 				"description": "يزيل التنزيل من قائمة التنزيلات بعد ثوانٍ قليلة من اكتماله. تبقى الملفات في مجلدك، وتبقى التنزيلات الفاشلة والملغاة في القائمة.",
 				"label": "إزالة التنزيلات المكتملة تلقائيًا"
@@ -1648,8 +2025,6 @@
 				"label": "إعادة محاولة التنزيلات الفاشلة",
 				"unit": "مرات"
 			},
-			"bulkButton": "روابط متعددة",
-			"bulkTooltip": "أضف روابط متعددة وضعها في قائمة الانتظار.",
 			"clearAria": "مسح الرابط",
 			"clipboard": {
 				"autofilledLink": "تمت إضافة الرابط من الحافظة",
@@ -1659,10 +2034,8 @@
 				},
 				"noLink": "لا يوجد رابط في الحافظة",
 				"readFailed": "تعذّرت قراءة الحافظة — الصق الرابط في الحقل بدلاً من ذلك",
-				"replacedLink": "تم الاستبدال بالرابط المنسوخ",
 				"toggle": "مراقبة الحافظة",
-				"toggleDescription": "يملأ حقل الرابط تلقائياً عند نسخ رابط YouTube.",
-				"undo": "تراجع"
+				"toggleDescription": "يملأ حقل الرابط تلقائياً عند نسخ رابط YouTube."
 			},
 			"closeToTray": {
 				"toggle": "الإخفاء في علبة النظام عند الإغلاق",
@@ -1687,7 +2060,6 @@
 				"clear": "مسح",
 				"enabledButNoBrowser": "اختر متصفحاً لاستخدام الكوكيز",
 				"enabledButNoFile": "اختر ملفاً لاستخدام الكوكيز",
-				"exploreDescription": "يستخدم تسجيل دخولك في «استكشاف» فقط عندما يحتاجه التنزيل.",
 				"exploreDisabled": "تبويب «استكشاف» متوقف، لذا لا تستخدم التنزيلات تسجيل دخولك في «استكشاف». فعّله من قسم «استكشاف» أدناه.",
 				"extensionChrome": "احصل على cookies.txt محلياً (Chrome)",
 				"extensionFirefox": "cookies.txt (Firefox)",
@@ -1695,14 +2067,86 @@
 				"helpLink": "كيف أصدّر الكوكيز؟",
 				"openExplore": "افتح «استكشاف»",
 				"placeholder": "لم يتم اختيار ملف",
+				"profileHelp": "للمتصفح غير المدرج، مثل Floorp أو Helium أو Falkon، اختر المتصفح الذي بني عليه (Firefox أو Chromium) واختر مجلد ملف التنزيل الخاص به. إذا لم ترَ المجلد، اكتب مساره في مربع حوار المجلد.",
+				"profileHiddenLinux": "مجلدات ملفات التنزيل مخفية: اضغط Ctrl+H في مربع حوار المجلد لإظهارها.",
+				"profileLabel": "مجلد ملف التنزيل (اختياري)",
+				"profilePlaceholder": "ملف التنزيل الافتراضي للمتصفح",
 				"recommended": "موصى به",
 				"risk": "تحذير: يحتوي cookies.txt على جميع جلسات تسجيل الدخول لذلك المتصفح — احتفظ به سرياً.",
+				"signInStoppedWorking": "{{site}} توقف عن العمل مع تسجيل دخولك",
+				"signInStoppedWorkingDetail": "تنزيلات {{site}} تعمل الآن بدون تسجيل دخول. سجل الدخول إلى {{site}} مرة أخرى في <explore>استكشاف</explore>، وسيقوم Creelbox باستخدامه.",
 				"sourceBrowser": "متصفح",
 				"sourceExplore": "تسجيل الدخول في «استكشاف»",
 				"sourceFile": "ملف",
 				"sourceLabel": "مصدر الكوكيز",
 				"sourceOff": "إيقاف",
-				"toggleDescription": "يفيد مع الفيديوهات التي يستطيع حسابك مشاهدتها، مثل فيديوهاتك الخاصة."
+				"toggleDescription": "يفيد مع الفيديوهات التي يستطيع حسابك مشاهدتها، مثل فيديوهاتك الخاصة.",
+				"useSignInAgain": "استخدام تسجيل دخولي مرة أخرى"
+			},
+			"deck": {
+				"allProfiles": "جميع {{count}} ملفات التنزيل والمخصصة",
+				"autoDownloadHint": "الرابط الذي تنسخه يبدأ مباشرة باستخدام {{profileName}}",
+				"autoDownloadTitle": "تنزيل الروابط المنسوخة تلقائياً",
+				"batchPlaceholder": "ألصق روابط متعددة (واحد لكل سطر) — يقوم Creelbox تلقائياً بإزالة التكرارات…",
+				"batchPull_few": "سحب {{count}} روابط",
+				"batchPull_many": "سحب {{count}} رابطاً",
+				"batchPull_one": "سحب رابط واحد",
+				"batchPull_other": "سحب {{count}} رابطاً",
+				"batchPull_two": "سحب رابطين",
+				"batchPull_zero": "سحب 0 رابط",
+				"batchReady_few": "جاهز {{count}} روابط",
+				"batchReady_many": "جاهز {{count}} رابطاً",
+				"batchReady_one": "جاهز رابط واحد",
+				"batchReady_other": "جاهز {{count}} رابطاً",
+				"batchReady_two": "جاهز رابطين",
+				"batchReady_zero": "جاهز 0 رابط",
+				"batchRemove": "إزالة {{url}}",
+				"batchScope": "يطبق ملف التنزيل النشط على كل عنصر",
+				"clipboardDismiss": "رفض",
+				"clipboardTitle": "رابط في الحافظة",
+				"clipboardUse": "استخدام الرابط",
+				"dedupe_few": "تم تنظيف {{count}} تكرارات",
+				"dedupe_many": "تم تنظيف {{count}} تكراراً",
+				"dedupe_one": "تم تنظيف تكرار واحد",
+				"dedupe_other": "تم تنظيف {{count}} تكراراً",
+				"dedupe_two": "تم تنظيف تكرارين",
+				"dedupe_zero": "تم تنظيف 0 تكرار",
+				"headingAccent": "اسحبه نظيفاً.",
+				"headingLead": "أفلت رابطاً،",
+				"modeBatch": "لصق دفعة",
+				"modeLabel": "رابط واحد أو قائمة",
+				"modeSmart": "رابط ذكي",
+				"output": "الإخراج",
+				"peekEntries_few": "{{count}} عناصر",
+				"peekEntries_many": "{{count}} عنصراً",
+				"peekEntries_one": "عنصر واحد",
+				"peekEntries_other": "{{count}} عنصراً",
+				"peekEntries_two": "عنصران",
+				"peekEntries_zero": "0 عنصر",
+				"peekFailed": "تعذر قراءة هذا الرابط. الأزرار أدناه لا تزال تعمل.",
+				"peekLooking": "قراءة الرابط…",
+				"peekPickTracks": "اختر المسارات",
+				"peekSizeApprox": "~{{size}} تقديري",
+				"peekWillPull": "سيتم سحب: {{what}}",
+				"pinnedDockCount": "{{used}} / {{total}} مثبت",
+				"pinnedDockMeta": "اسحب البطاقات هنا لإعادة الترتيب • انقر فوق تثبيت على أي ملف تنزيل أدناه",
+				"pinnedDockTitle": "ملفات التنزيل السريعة للرابط — تبديل بنقرة واحدة",
+				"placeholder": "ألصق أي رابط — أو روابط متعددة (واحد لكل سطر)…",
+				"pullsClear": "مسح المكتمل",
+				"pullsMore_few": "{{count}} المزيد في التنزيلات",
+				"pullsMore_many": "{{count}} المزيد في التنزيلات",
+				"pullsMore_one": "عنصر واحد المزيد في التنزيلات",
+				"pullsMore_other": "{{count}} المزيد في التنزيلات",
+				"pullsMore_two": "عنصران المزيد في التنزيلات",
+				"pullsMore_zero": "0 المزيد في التنزيلات",
+				"pullsOpen": "فتح التنزيلات",
+				"pullsTitle": "السحوبات النشطة والأخيرة",
+				"quickProfiles": "ملفات التنزيل السريعة — تبديل بنقرة واحدة",
+				"ready": "YouTube وأكثر من 2000 موقع جاهز",
+				"smartDisabledHint": "يظل وضع الدفعة قيد التشغيل أثناء وجود روابط متعددة في المربع.",
+				"subtitle": "ألصق فيديو واحداً، أو قائمة تشغيل، أو روابط متعددة — يتكيف Creelbox تلقائياً.",
+				"switchProfile": "تبديل ملف التنزيل",
+				"title": "سطح رابط التنزيل"
 			},
 			"downloadConnections": {
 				"description": "يسرّع التنزيلات الكبيرة عبر جلب عدة أجزاء من الفيديو في وقت واحد. القيم الأعلى تزيد احتمال أن يقيّدك الموقع.",
@@ -1747,8 +2191,6 @@
 				"globalLabel": "اختصار عام",
 				"recording": "اضغط المفاتيح…",
 				"reset": "إعادة إلى الافتراضي",
-				"sectionDescription": "نزّل أي رابط تنسخه من أي تطبيق دون فتح Creelbox.",
-				"sectionTitle": "اختصار عام",
 				"test": "اختبار",
 				"toggle": "تفعيل الاختصار العام",
 				"toggleDescriptionDetail": "انسخ رابط فيديو في أي تطبيق واضغط الاختصار: يضيفه Creelbox إلى قائمة الانتظار بملف التعريف النشط دون تبديل النوافذ. رابط فيديو ضمن قائمة تشغيل يُنزِّل الفيديو وحده."
@@ -1764,9 +2206,7 @@
 				"label": "حد سرعة التنزيل",
 				"off": "إيقاف"
 			},
-			"mascotBusy": "جارٍ التنزيل في الخلفية… أستطيع تعدد المهام 😎",
 			"mascotCollection": "يضيف التنزيل السريع العناصر المحمّلة إلى قائمة الانتظار باستخدام {{profileName}}. أما التنزيل التفاعلي فيتيح لك فحص العناصر أو تحديدها أولًا.",
-			"mascotIdle": "أرسل رابطًا ودع Creelbox يسحبه ✨",
 			"mascotSingle": "يبدأ التنزيل السريع تنزيلًا واحدًا باستخدام {{profileName}}. استخدم التنزيل التفاعلي لإجراء تغييرات لمرة واحدة.",
 			"mascotVideoInList": "يشير هذا الرابط إلى فيديو والقائمة التي يتبع لها: نزّل الفيديو وحده أو القائمة.",
 			"nativeAudioPreference": {
@@ -1804,11 +2244,9 @@
 				}
 			},
 			"openedLink": {
-				"added": "تم فتح الرابط في Creelbox",
-				"replaced": "تم الاستبدال بالرابط المفتوح في Creelbox"
+				"added": "تم فتح الرابط في Creelbox"
 			},
 			"pasteLink": "لصق الرابط",
-			"placeholder": "https://www.youtube.com/watch?v=...",
 			"playlistProbeLimit": {
 				"current": "الحد الحالي: {{count}} عناصر",
 				"custom": "مخصص…",
@@ -1845,11 +2283,16 @@
 				"to": "إلى"
 			},
 			"profile": {
+				"active": "نشط",
 				"activeLabel": "ملف التعريف النشط",
+				"activeUnpinned": "نشط: {{profileName}} (غير مثبت)",
 				"badgeBuiltIn": "مدمج",
 				"badgeCustom": "مخصص",
 				"badgeDisabled": "مخفي",
+				"badgeGlobal": "عالمي",
 				"badgeModified": "معدّل",
+				"badgeOff": "إيقاف",
+				"badgeOn": "تشغيل",
 				"builtinName": {
 					"audio-only": "صوت فقط",
 					"balanced": "متوازن 720p",
@@ -1865,7 +2308,16 @@
 					"small-file": "ملف صغير 480p",
 					"subtitles-only": "ترجمات فقط"
 				},
+				"capabilityOverride": "تجاوز",
+				"capabilitySponsorBlock": "SB",
+				"capabilitySubtitles": "+ترجمة",
 				"changeGlobalDestination": "تغيير وجهة الحفظ العامة",
+				"chooseFolder": "اختر مجلداً آخر…",
+				"custom": "مخصص",
+				"density": {
+					"grid": "عرض الشبكة",
+					"list": "قائمة مدمجة"
+				},
 				"destinationDetail": {
 					"global": "استخدام الوجهة العامة",
 					"globalSubfolder": "استخدام الوجهة العامة + المجلد الفرعي للملف",
@@ -1876,12 +2328,26 @@
 				"destinationFallback": "الوجهة",
 				"edit": "تعديل",
 				"editActive": "تعديل ملف التعريف النشط",
-				"enableHint": "تبقى الملفات المخفية هنا لكنها تختفي من كل القوائم.",
+				"emptySlotHint": "ثبت أدناه",
+				"emptySlotTitle": "الفتحة #{{index}}",
 				"enableToggleAria": "إظهار الملف في القوائم: {{profileName}}",
+				"filter": {
+					"all": "الكل",
+					"audio": "صوت وترجمة",
+					"custom": "مخصص",
+					"hidden": "مخفي",
+					"pinned": "مثبت في الرابط",
+					"video": "فيديو"
+				},
+				"hidden": "مخفي",
+				"hiddenToggle": "مخفي",
 				"lastEnabledHint": "أبقِ ملفًا واحدًا متاحًا على الأقل.",
+				"libraryEmpty": "لا يوجد ملف تنزيل يطابق ذلك.",
+				"libraryEmptyClear": "مسح البحث وعامل التصفية",
 				"manageProfiles": "إدارة ملفات التعريف",
 				"menuDescription": "غيّر ملف التعريف النشط للتنزيل السريع وعناوين URL المتعددة وقوائم التشغيل.",
 				"menuTitle": "تبديل ملف التعريف",
+				"modified": "تم التعديل",
 				"movableProfile": "ملف قابل للنقل",
 				"moveCancelled": "تم إلغاء النقل. يبقى {{profileName}} في الموضع {{position}} من {{count}}.",
 				"moveDropped": "تم إفلات {{profileName}} في الموضع {{position}} من {{count}}.",
@@ -1891,14 +2357,25 @@
 				"movePickedUp": "تم التقاط {{profileName}}. موضعه {{position}} من {{count}}.",
 				"newProfile": "ملف تعريف جديد",
 				"outputMissing": "يحفظ ملف التعريف هذا في مجلد غير محدد. اختر مجلدًا في ملف التعريف، أو أعده إلى الإعداد الافتراضي.",
-				"panelDescription": "أنشئ إعدادات تنزيل قابلة لإعادة الاستخدام أو اخترها أو عدّلها أو أزلها.",
 				"panelTitle": "ملفات التنزيل الشخصية",
+				"pinAria": "تثبيت {{profileName}} في شاشة الرابط",
+				"pinnedFull": "تعرض شاشة الرابط {{count}} في المرة الواحدة. ثبت المزيد وسينتظرون فتحة فارغة.",
+				"previewOnUrl": "معاينة على شاشة الرابط",
 				"remove": "إزالة",
-				"reorderHint": "اسحب ملفًا لنقله. تتبع كل قوائم الملفات هذا الترتيب.",
 				"reset": "إعادة ضبط",
+				"resetOrder": "إعادة تعيين الترتيب",
 				"savesTo": "يُحفظ في",
+				"searchLabel": "البحث في ملفات التنزيل",
+				"searchPlaceholder": "البحث في ملفات التنزيل، 4K، H.264…",
+				"selected": "محدد",
 				"switchAria": "تبديل ملف تعريف التنزيل: {{profileName}}",
-				"switchTitle": "تبديل ملف تعريف التنزيل"
+				"switchTitle": "تبديل ملف تعريف التنزيل",
+				"unpinAria": "إلغاء تثبيت {{profileName}} من شاشة الرابط",
+				"urlSlot": "رابط #{{index}}",
+				"use": "استخدام",
+				"useGlobalFolder": "استخدام المجلد العالمي",
+				"visible": "مرئي",
+				"visibleBadge": "{{visible}} مرئي • {{pinned}} مثبت في الرابط"
 			},
 			"proxy": {
 				"clear": "مسح",
@@ -1916,26 +2393,6 @@
 			"reports": {
 				"toggle": "إرسال نبضة مجهولة وتقارير الإعداد",
 				"toggleDescription": "بلا تتبّع. مرة واحدة يوميًا، ترسل نبضة مجهولة إصدار التطبيق وقناة التثبيت ونظام التشغيل واللغة والبلد والمدة التقريبية منذ تثبيت Creelbox، لنتمكن من عدّ المستخدمين النشطين والجدد. وعندما يُعِدّ Creelbox محرّك التنزيل أو أدوات الوسائط أو يحدّثها، يبلغ أيضًا عمّا إذا نجح ذلك وكم استغرق تقريبًا. لا معرّفات ولا عناوين URL ولا عناوين فيديوهات ولا أسماء ملفات."
-			},
-			"settings": {
-				"behaviorDescription": "سلوك عام يؤثر أيضًا على التنزيلات المُدارة بواسطة الملفات الشخصية.",
-				"behaviorHeading": "سلوك التنزيل",
-				"inputHeading": "إدخال"
-			},
-			"style": {
-				"aurora": {
-					"description": "ألواح زجاجية فوق سماء متحركة. تحتاج إلى تسريع الرسومات.",
-					"label": "Aurora"
-				},
-				"minimal": {
-					"description": "أسطح صلبة وهادئة. تعمل بخفة على أي جهاز كمبيوتر.",
-					"label": "بسيط"
-				},
-				"modeDescription": "كلا النمطين متاح بالوضع الفاتح والداكن.",
-				"modeLabel": "النمط",
-				"panelDescription": "هكذا يبدو Creelbox. بدّل بين الفاتح والداكن من أسفل النافذة.",
-				"panelTitle": "المظهر",
-				"unavailableNotice": "يحتاج {{style}} إلى تسريع الرسومات وهو غير متاح الآن، لذلك يعرض Creelbox {{fallback}}."
 			},
 			"tabs": {
 				"profiles": "الملفات الشخصية",

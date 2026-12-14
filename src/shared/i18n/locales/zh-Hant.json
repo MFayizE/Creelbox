@@ -1,10 +1,14 @@
 {
 	"about": {
 		"button": "關於",
+		"forkNotice": "基於 Antonio Orionus 的 GPLv3 專案構建。與該專案無關，且未經其作者背書。",
 		"githubLink": "GitHub",
-		"licenseLine": "GPLv3 · 作者 Antonio Orionus",
+		"headlineSubtitle": "內建瀏覽器的下載工具",
+		"licenseLine": "GPLv3 · 作者 Mohamed Fayis Elayodath",
+		"meta": "版本 {{version}} • 免費與開源 • Windows, macOS 與 Linux",
 		"openTitle": "關於 Creelbox",
-		"tagline": "快速、好用的下載工具，支援 YouTube 與其他 2000 多個網站。",
+		"reportIssue": "回報問題",
+		"tagline": "貼上連結或瀏覽至該處。支援 YouTube 與其他 2000 多個網站。",
 		"thirdPartyNotices": "檢視第三方聲明",
 		"websiteLink": "網站"
 	},
@@ -20,8 +24,6 @@
 		"feedbackNudge": "喜歡 Creelbox 嗎？很期待聽聽你的想法！💬",
 		"logs": "記錄",
 		"saveDiagnostics": "儲存診斷檔案",
-		"saveDiagnosticsDescription": "將記錄與應用程式詳細資料整理成「下載」資料夾中的單一檔案，可直接附加到 GitHub issue。你的使用者資料夾名稱會被移除；影片連結與標題則會保留。",
-		"styleHint": "新功能：在這裡選擇 Aurora 或極簡",
 		"theme": "主題",
 		"zoomIn": "放大",
 		"zoomOut": "縮小"
@@ -56,16 +58,6 @@
 			"reload": "重新載入"
 		}
 	},
-	"donate": {
-		"copied": "已複製！",
-		"copyAddress": "複製地址",
-		"description": "Creelbox 免費開源，沒有廣告，也沒有付費方案。捐贈完全自願，不會換取對產品路線圖的任何影響。",
-		"footerLabel": "捐贈",
-		"footerTooltip": "支持 Creelbox",
-		"qrAlt": "{{coin}} 捐贈地址 QR 碼",
-		"title": "支持 Creelbox",
-		"warning": "加密貨幣轉帳無法撤銷。請僅透過所示網路傳送，並核對完整地址。"
-	},
 	"errors": {
 		"noSubtitlesIn": "此影片沒有{{languages}}的字幕。",
 		"ytdlp": {
@@ -77,6 +69,7 @@
 			"geoBlocked": "此影片在你的地區無法觀看。",
 			"ipBlock": "該網站正在封鎖來自此連線的請求。請稍後再試。",
 			"loginRequired": "此影片需要已登入的帳號。",
+			"mediaUrlRefused": "網站讀取頁面後拒絕了媒體連結，這通常表示連結已過期或提取器已過時。請重試以獲取新連結；若持續失敗，請在「設定」中更新下載引擎。",
 			"missingDependency": "Creelbox 找不到 FFmpeg 或 FFprobe。請重新執行設定，或指定 FFmpeg 位置，然後重試下載。",
 			"network": "網路錯誤。請檢查連線後重試。",
 			"noSubtitles": "此影片沒有所要求語言的字幕。",
@@ -99,6 +92,21 @@
 			"proxyTitle": "「探索」無法透過你的代理伺服器連線",
 			"retry": "重試"
 		},
+		"home": {
+			"body": "在 Creelbox 內無廣告瀏覽。右鍵點擊任何影片、播放清單或 Short，即可使用您啟用的設定檔進行下載。",
+			"dial": {
+				"archive": "電影、音樂會與演講",
+				"bandcamp": "完整專輯與 FLAC",
+				"dailymotion": "高畫質廣播串流",
+				"reddit": "合併音訊的影片",
+				"soundcloud": "合輯、混音與無損音訊",
+				"twitch": "過往直播與精華片段",
+				"vimeo": "4K ProRes 與電影",
+				"youtube": "影片、Shorts 與混音"
+			},
+			"titleAccent": "支援 2,000 多個網站",
+			"titleLead": "探索"
+		},
 		"linkCallout": {
 			"body": "在頁面上任何影片、播放清單或頻道連結上按右鍵，即可用目前設定檔下載、改選其他設定檔，或開啟互動式下載。",
 			"title": "在連結上按右鍵即可下載"
@@ -112,6 +120,7 @@
 				"uploads": "在背景下載上傳內容",
 				"watchLater": "在背景下載「稍後觀看」"
 			},
+			"chooseFromList": "選擇要下載的內容…",
 			"copyLink": "複製連結",
 			"downloadFirst": "下載前 {{count}} 部",
 			"downloadThisVideo": "下載此影片 · {{profileName}}",
@@ -143,7 +152,6 @@
 			"useExplore": "使用「探索」中的登入"
 		},
 		"settings": {
-			"description": "在 Creelbox 中瀏覽 YouTube 或任何其他網站，並登入以存取需要帳戶的影片。",
 			"idleUnload": "離開時釋放記憶體",
 			"idleUnloadDescription": "在其他分頁停留 5 分鐘後，關閉 YouTube 首頁或搜尋頁面。返回時會重新載入，需要幾秒鐘。",
 			"searchEngine": "搜尋引擎",
@@ -154,14 +162,33 @@
 			"signOutConfirm": "登出",
 			"signOutConfirmBody": "這會清除「探索」中所有網站的登入資訊和瀏覽資料。需要帳戶的下載將會失敗，直到你重新登入。",
 			"signOutConfirmTitle": "要登出「探索」嗎？",
-			"signOutDescription": "清除「探索」中所有網站的登入資訊和瀏覽資料。",
-			"title": "探索"
+			"signOutDescription": "清除「探索」中所有網站的登入資訊和瀏覽資料。"
+		},
+		"sniffer": {
+			"activeProfile": "啟用中的設定檔",
+			"detected_other": "偵測到 {{count}} 個項目",
+			"empty": "此頁面未發現可播放的內容。",
+			"failed": "無法讀取此頁面。",
+			"found_other": "此頁面有 {{count}} 個可播放的串流",
+			"open": "此頁面的串流",
+			"pickSome": "從上方選擇一個串流",
+			"pullOne": "下載 {{title}}",
+			"pullSelected_other": "下載已選的 {{count}} 個項目",
+			"reading": "正在讀取頁面…",
+			"title": "頁面上偵測到的內容"
 		},
 		"tabLabel": "探索",
+		"tabs": {
+			"aria": "開啟的頁面",
+			"close": "關閉此頁面",
+			"open": "新頁面",
+			"untitled": "新頁面"
+		},
 		"toolbar": {
 			"adBlock": {
 				"accountNote": "對於已登入的帳號，YouTube 可能會抵制廣告攔截。",
 				"aria": "廣告攔截",
+				"blocked_other": "此頁面已阻擋 {{count}} 個請求",
 				"off": "廣告攔截：已關閉 — 點一下開啟",
 				"on": "廣告攔截：已開啟 — 點一下關閉",
 				"starting": "廣告攔截：啟動中 — 點一下關閉",
@@ -170,20 +197,33 @@
 			"addressAria": "位址",
 			"addressPlaceholder": "使用 {{engine}} 搜尋或開啟任何網站（Vimeo、Instagram…）",
 			"aria": "目前頁面",
+			"autoDownload": {
+				"aria": "自動下載已複製的連結",
+				"hint": "使用 {{profileName}} 自動下載已複製的連結"
+			},
 			"back": "上一頁",
 			"compactLayout": "精簡版面",
 			"download": "下載",
 			"downloadWithProfile": "下載 · {{profileName}}",
+			"focus": "劇院模式",
+			"focusExit": "離開劇院模式",
 			"forward": "下一頁",
 			"fullLayout": "顯示完整版面",
 			"grabUnavailable": "開啟影片、播放清單或頻道即可下載",
-			"home": "YouTube 首頁",
+			"home": "探索首頁",
 			"interactiveHint": "互動式下載：選擇格式、字幕等…",
+			"mute": "將此頁面靜音",
 			"refusedHint": "「探索」無法開啟該位址。",
 			"reload": "重新載入",
+			"scheme": {
+				"insecure": "未加密",
+				"none": "未載入頁面",
+				"secure": "加密連線"
+			},
 			"searchTooLong": "搜尋內容太長。",
 			"thisVideo": "此影片",
 			"thisVideoHint": "使用 {{profileName}} 僅下載此影片",
+			"unmute": "取消此頁面靜音",
 			"zoom": {
 				"hint": "頁面縮放：{{percent}}%",
 				"in": "放大",
@@ -253,6 +293,7 @@
 		"exploreSignOutFailed": "無法登出「探索」，請再試一次。",
 		"filenameFolderTooDeep": "此資料夾的路徑層級對你的系統而言過深。下載仍可能失敗——請選擇路徑較短的資料夾。",
 		"filenameTemplateCannotFit": "此影片名稱無法放入範本的每個部分，因此改用預設名稱。",
+		"folderPickerFailed": "無法開啟資料夾選擇器。",
 		"folderSelectFailed": "無法開啟資料夾選擇器。",
 		"hotkey": {
 			"alreadyQueued": "已在佇列中——未新增副本",
@@ -344,6 +385,7 @@
 		}
 	},
 	"queue": {
+		"addUrl": "新增網址",
 		"artifact": {
 			"companion": "附屬檔案",
 			"description": "描述",
@@ -356,7 +398,7 @@
 		"attentionBadge_other": "{{count}} 個下載需要你處理",
 		"autoRemoveCompleted": {
 			"hint": "每個下載完成幾秒後，自動從清單中移除。檔案仍保留在你的資料夾中。",
-			"label": "完成後自動清除"
+			"label": "自動清除"
 		},
 		"cancelAllTitle": "取消所有進行中與等待中的下載",
 		"choice": {
@@ -386,19 +428,69 @@
 		},
 		"clearTitle": "清除已完成的下載",
 		"empty": "排入佇列的下載會顯示在這裡",
+		"emptyDescription": "您從網址列、探索或全域快速鍵啟動的下載項目會顯示在此處。",
 		"filterAll": "全部",
 		"filtersLabel": "佇列狀態篩選器",
+		"find": {
+			"allSites": "所有網站",
+			"clear": "清除",
+			"media": {
+				"all": "所有類型",
+				"audio": "僅音訊",
+				"subtitles": "字幕",
+				"video": "影片"
+			},
+			"mediaLabel": "依儲存內容篩選",
+			"noMatches": "沒有符合您篩選條件的下載項目",
+			"noMatchesDescription": "請嘗試清除搜尋或切換回「所有」。",
+			"placeholder": "搜尋標題、網址、格式…",
+			"reset": "重設篩選",
+			"siteLabel": "依網站篩選"
+		},
 		"globalActionsLabel": "所有項目",
-		"header": "下載",
+		"inspector": {
+			"added": "已新增",
+			"copied": "已複製",
+			"copyLink": "複製連結",
+			"copyLogs": "複製診斷日誌",
+			"details": "詳細資訊",
+			"emptyDescription": "選擇一列以查看其來源、儲存內容以及產生的檔案。",
+			"emptyTitle": "未選擇任何項目",
+			"errorTitle": "無法完成傳輸",
+			"files": "檔案 ({{count}})",
+			"finished": "已完成",
+			"format": "格式",
+			"inspectLogs": "檢查日誌",
+			"label": "下載詳細資訊",
+			"logs": "日誌",
+			"missing": "遺失",
+			"noFiles": "尚無檔案。",
+			"noLogs": "尚無內容。日誌僅涵蓋當前執行階段；重啟後不會保留。",
+			"notSet": "未設定",
+			"off": "關閉",
+			"openFolder": "開啟",
+			"progress": "進度",
+			"remove": "移除",
+			"retryNow": "立即重試",
+			"savingTo": "儲存至",
+			"source": "來源",
+			"sponsorBlock": "SponsorBlock",
+			"state": "狀態",
+			"subtitles": "字幕",
+			"unknown": "未知"
+		},
+		"inspectorToggle": "顯示或隱藏詳細資訊面板",
 		"item": {
 			"audioKept": "未移除聲音",
 			"audioKeptSubtitlesFailed": "未移除聲音 · 部分字幕無法下載",
 			"cancel": "取消",
 			"defaultError": "下載失敗",
 			"openDestinationFolder": "開啟目的地資料夾",
+			"openDestinationFolderShort": "顯示",
 			"pause": "暫停",
 			"pendingOnly": "僅等待中",
 			"pullNow": "立即下載——略過佇列",
+			"pullNowShort": "優先處理",
 			"qualityLimited": "限制為 {{height}}p",
 			"qualityLimitedSubtitlesFailed": "限制為 {{height}}p · 部分字幕無法下載",
 			"remove": "移除",
@@ -418,7 +510,8 @@
 			"statusRunning": "正在下載",
 			"subtitleLanguagesMissing": "沒有{{languages}}的字幕",
 			"waitingForSite": "等待 {{site}}，直到 {{time}}",
-			"waitingHint": "{{site}} 正在限制此連線的請求頻率。Creelbox 會在 {{time}} 後擷取此連結的詳細資料，讓限制得以解除。"
+			"waitingHint": "{{site}} 正在限制此連線的請求頻率。Creelbox 會在 {{time}} 後擷取此連結的詳細資料，讓限制得以解除。",
+			"waitingHintDownload": "{{site}} 正在限制此連線的速度。Creelbox 在 {{time}} 之前不會從 {{site}} 啟動任何下載，以便解除限制。"
 		},
 		"listOffer": {
 			"dismiss": "關閉",
@@ -440,15 +533,53 @@
 			},
 			"hint": "將清單當作單獨一列加入。此影片不包含在內。"
 		},
+		"pauseAll": "全部暫停",
 		"pauseAllTitle": "暫停所有進行中的下載，並阻止新下載開始",
 		"pausedBanner": "佇列已暫停——在你繼續佇列前，等待中的項目不會開始",
+		"quickAdd": {
+			"cancel": "取消",
+			"confirm": "加入佇列",
+			"description": "使用當前啟用的設定檔進行下載。網址畫面可供完整設定下載項目。",
+			"placeholder": "https://www.youtube.com/watch?v=…",
+			"profileLabel": "下載設定檔",
+			"title": "將連結加入佇列",
+			"urlLabel": "連結"
+		},
+		"resumeAll": "全部繼續",
 		"resumeAllTitle": "繼續已暫停的下載，並讓佇列繼續處理",
 		"resumeQueueAction": "繼續佇列",
-		"selectedActionsLabel": "已選項目",
-		"selectionSummary": "已選 {{selected}} 個 · 共 {{total}} 個",
+		"retryFailed_other": "重試失敗項目 ({{count}})",
+		"select": {
+			"all": "選取所有顯示的下載項目",
+			"clear": "清除",
+			"count_other": "已選取 {{count}} 個",
+			"row": "選取 {{title}}"
+		},
+		"sort": {
+			"addedDesc": "最新優先",
+			"label": "排序佇列",
+			"progressDesc": "進度",
+			"sizeDesc": "檔案大小",
+			"statusAsc": "狀態",
+			"titleAsc": "標題 A–Z"
+		},
+		"statusGroup": {
+			"active": "執行中",
+			"all": "全部",
+			"done": "已完成",
+			"error": "錯誤",
+			"paused": "已暫停"
+		},
+		"statusStrip": {
+			"build": "Creelbox {{version}}",
+			"profile": "設定檔：{{name}}",
+			"switchProfile": "變更當前啟用的設定檔：{{name}}"
+		},
+		"summaryBar": "{{active}} 個執行中 • {{paused}} 個已暫停 • {{done}} 個已完成 • {{error}} 個錯誤",
 		"tabLabel": "下載",
 		"tabTip": "下載項目現在位於「下載」分頁——你可以隨時開啟以追蹤進度。",
 		"table": {
+			"actions": "動作",
 			"added": "加入時間",
 			"artifacts": "產出檔案",
 			"columnDropped": "已放下 {{column}} 欄。",
@@ -471,6 +602,12 @@
 			"sortBy": "依 {{label}} 排序",
 			"status": "狀態",
 			"title": "標題"
+		},
+		"totalCount_other": "總計 {{count}} 個",
+		"view": {
+			"cards": "以卡片顯示",
+			"label": "下載項目顯示方式",
+			"table": "以表格顯示"
 		}
 	},
 	"releaseNotes": {
@@ -502,6 +639,10 @@
 			"downloadFailed": {
 				"body": "請檢查網路連線，然後再試一次。",
 				"title": "無法下載 Creelbox 所需的內容"
+			},
+			"downloadStalled": {
+				"body": "您與下載伺服器的連線過慢或持續中斷。請再試一次。",
+				"title": "下載已停止"
 			},
 			"extractFailed": {
 				"body": "請再試一次，重新下載一次。",
@@ -557,7 +698,6 @@
 		"title": "設定需要你的協助"
 	},
 	"selectionOrder": {
-		"editorTitle": "此設定檔的選擇方式",
 		"rank": {
 			"aacFileType": {
 				"label": "AAC 音訊",
@@ -657,6 +797,126 @@
 		"whyLabel": "為什麼選這個？",
 		"whyTitle": "設定檔為什麼選了這個"
 	},
+	"settings": {
+		"appearance": {
+			"aboutDesc": "版本與授權、分享，以及回報問題。",
+			"language": "語言",
+			"languageDesc": "Creelbox 支援五十種語言。",
+			"theme": "佈景主題",
+			"themeCycleSub": "側邊欄按鈕可循環切換此設定",
+			"themeDarkSub": "Creelbox 深色模式",
+			"themeDesc": "跟隨系統設定，或選擇淺色/深色模式。側邊欄按鈕可循環切換此設定。",
+			"themeLightSub": "簡潔薄荷白",
+			"themeSystemSub": "跟隨作業系統外觀",
+			"zoom": "介面大小",
+			"zoomDesc": "縮放所有畫面。"
+		},
+		"autoSaved": "已自動儲存",
+		"behavior": {
+			"reportsFootnote": "將您的日誌與應用程式詳細資訊匯出至「下載」資料夾中的單一檔案，以便附加至 GitHub 問題。您的使用者資料夾名稱會被移除；影片連結與標題則會保留。"
+		},
+		"files": {
+			"resetDefault": "重設為預設值"
+		},
+		"groups": {
+			"about": "關於 Creelbox",
+			"appearance": "外觀",
+			"atOnce": "同時執行",
+			"connection": "連線",
+			"cookies": "瀏覽器 Cookie",
+			"explore": "探索",
+			"failures": "發生錯誤時",
+			"files": "名稱與資料夾",
+			"media": "媒體偏好設定",
+			"pacing": "節奏",
+			"playlists": "播放清單",
+			"shortcut": "快速鍵",
+			"speed": "速度",
+			"whileRunning": "執行期間"
+		},
+		"nav": {
+			"about": "關於",
+			"appearance": "外觀",
+			"behavior": "行為",
+			"cookies": "瀏覽器 Cookie",
+			"downloads": "下載",
+			"explore": "探索",
+			"files": "檔案與資料夾",
+			"heading": "設定",
+			"label": "設定區段",
+			"network": "網路",
+			"playlists": "播放清單",
+			"profiles": "設定檔"
+		},
+		"navGroup": {
+			"browser": "瀏覽器與驗證",
+			"engine": "引擎與網路",
+			"general": "一般",
+			"system": "系統"
+		},
+		"navPill": {
+			"all": "全部",
+			"hidden": "隱藏",
+			"off": "關閉"
+		},
+		"network": {
+			"pacingValuesSub": "數值單位為秒"
+		},
+		"savedFlash": "已儲存 ✓",
+		"search": {
+			"clear": "清除",
+			"empty": "設定中沒有符合「{{query}}」的項目。",
+			"placeholder": "搜尋設定… (Ctrl+F)",
+			"resultsCount_other": "符合 {{count}} 個區段 — 請在下方直接編輯。",
+			"resultsHeading": "「{{query}}」的搜尋結果"
+		},
+		"sections": {
+			"about": {
+				"lede": "關於本軟體，以及如何回報問題。",
+				"title": "關於"
+			},
+			"appearance": {
+				"lede": "視窗外觀與顯示語言。",
+				"title": "外觀"
+			},
+			"behavior": {
+				"lede": "應用程式執行期間的行為，以及留下的檔案。",
+				"title": "行為"
+			},
+			"cookies": {
+				"lede": "Creelbox 如何向網站證明您已登入。",
+				"title": "Cookie 設定"
+			},
+			"downloads": {
+				"lede": "同時執行的下載數量，以及失敗時的處理方式。",
+				"title": "下載"
+			},
+			"explore": {
+				"lede": "Creelbox 內建的瀏覽器及其登入狀態。",
+				"title": "探索"
+			},
+			"files": {
+				"lede": "已完成下載的檔案命名方式與儲存位置。",
+				"title": "檔案與資料夾"
+			},
+			"network": {
+				"lede": "請求離開本機的方式與速度。",
+				"title": "網路"
+			},
+			"playlists": {
+				"lede": "在您選擇之前，Creelbox 會預覽播放清單的長度。",
+				"title": "播放清單"
+			},
+			"profiles": {
+				"lede": "Creelbox 優先選取的音軌與畫質。",
+				"title": "設定檔"
+			}
+		},
+		"stepper": {
+			"decrease": "減少：{{label}}",
+			"increase": "增加：{{label}}"
+		}
+	},
 	"share": {
 		"copied": "已複製！",
 		"copyLink": "複製連結",
@@ -718,6 +978,7 @@
 		"remintingToken": "正在重新準備 YouTube 下載…",
 		"retryingSponsorBlock": "SponsorBlock 無法使用，正在重試（{{attempt}}/{{total}}）…",
 		"retryingTransfer": "連線停滯，正在重試（{{attempt}}/{{total}}）…",
+		"retryingWithoutSignIn": "正在嘗試不使用您的探索登入狀態重新下載…",
 		"signingInWithExplore": "正在使用你在「探索」中的帳戶登入…",
 		"sleepingBetweenRequests": "正在等待 {{seconds}} 秒以避免頻率限制…",
 		"startingYtdlp": "正在啟動下載引擎…",
@@ -751,12 +1012,17 @@
 		"tooltip": "Creelbox"
 	},
 	"update": {
+		"availablePill": "v{{version}} 已就緒",
+		"checkFailed": "無法檢查更新",
+		"checkForUpdates": "檢查更新",
+		"checking": "檢查中…",
 		"copied": "已將指令複製到剪貼簿",
 		"copy": "將指令複製到剪貼簿",
 		"dismiss": "關閉更新橫幅",
 		"download": "下載 ↗",
 		"downloadDmg": "下載 DMG ↗",
 		"downloading": "正在下載…",
+		"downloadingPercent": "下載中 {{percent}}%",
 		"install": "安裝並重新啟動",
 		"installFailed": "更新失敗",
 		"message": {
@@ -768,6 +1034,7 @@
 		},
 		"retry": "重試",
 		"runAndRestart": "執行並重新啟動",
+		"upToDate": "已是最新版本",
 		"upgrading": "正在升級…"
 	},
 	"videoCard": {
@@ -775,25 +1042,39 @@
 		"titlePlaceholder": "載入中…"
 	},
 	"videoCodec": {
-		"auto": "自動",
-		"description": "在高度相同的串流中，優先採用哪種編解碼器。自動會沿用 yt-dlp 自身的順序，該順序偏好體積最小的 AV1；H.264 可在較舊的電視和手機上播放。",
+		"auto": "自動 (優先 AV1)",
+		"description": "在高度相同的串流中，優先採用的編解碼器。自動模式會沿用 Creelbox 的順序：優先 AV1（體積最小），接著是 VP9；H.264 可在較舊的電視和手機上播放。",
 		"h264": "優先 H.264",
 		"label": "影片編解碼器",
 		"smartTv": "智慧型電視一律採用 H.264。",
 		"vp9": "優先 VP9"
 	},
 	"wizard": {
+		"blueprint": {
+			"batchFootnote": "每部影片會獨立解析您選擇的層級",
+			"collagePill": "{{selected}} / {{total}} 部影片",
+			"downloadNow": "立即下載",
+			"items": "項目",
+			"itemsCount": "{{selected}} / {{total}} 部影片",
+			"loadedCount": "播放清單 (已載入 {{count}} 個)",
+			"mixedProfiles": "混合設定檔 ({{count}})",
+			"none": "無",
+			"noneSelected": "未選擇任何項目",
+			"off": "關閉",
+			"perItem": "個別項目",
+			"perProfileFolders": "各設定檔資料夾",
+			"pillWithSize": "藍圖 · {{size}}",
+			"probedReady": "已探測並就緒",
+			"queueNowCount_other": "立即將 {{count}} 個項目加入佇列",
+			"sbChapters": "章節",
+			"sbRemove": "移除",
+			"sbWithCount": "{{mode}} ({{count}})",
+			"singleFootnote": "使用您選擇的格式與儲存選項",
+			"singleItem": "1 部影片",
+			"singleTag": "單一",
+			"trigger": "藍圖"
+		},
 		"bulk": {
-			"acceptedCount": "就緒",
-			"description": "貼上影片、播放清單、頻道、搜尋或音訊 URL。Creelbox 會先清除重複項目，再加入佇列。",
-			"emptyPreview": "貼上一個或多個 URL 以預覽批次。",
-			"ignoredCount": "已忽略",
-			"needsAtLeastOne": "請加入至少一個支援的 URL 才能繼續。",
-			"reject": {
-				"duplicate": "重複"
-			},
-			"textareaLabel": "URL 清單",
-			"textareaPlaceholder": "https://video.example/one\nhttps://video.example/two\nhttps://video.example/three",
 			"title": "批次 URL"
 		},
 		"confirm": {
@@ -811,13 +1092,11 @@
 			"labelSize": "大小",
 			"labelSubtitles": "字幕",
 			"labelVideo": "影片",
-			"landIn": "你的檔案將儲存至",
 			"landInMultiProfile_other": "它們將儲存至下方 {{count}} 個目的地",
 			"nothingToDownload": "已啟用「僅字幕」設定檔，但未選擇字幕語言——不會下載任何內容。",
 			"profileBreakdownCount_other": "{{count}} 個項目",
 			"profileBreakdownHeading": "此批次中的設定檔",
-			"pullIt": "下載吧！↓",
-			"pullItTooltip": "略過佇列——立即開始，與其他進行中的下載同時執行",
+			"queueCountButton_other": "將 {{count}} 個項目加入佇列",
 			"readyHeadline": "準備好下載了！",
 			"sizeUnknown": "未知",
 			"subtitleEmbedAudioOnly": "字幕嵌入已改為獨立檔案——音軌不支援嵌入式字幕串流。",
@@ -835,11 +1114,16 @@
 			"music": "音樂",
 			"pictures": "圖片",
 			"subfolder": {
+				"hint": "保持播放清單與批次下載整潔有序",
 				"invalid": "資料夾名稱含有無效字元",
 				"placeholder": "例如：講座",
 				"toggle": "儲存到子資料夾"
 			},
 			"videos": "影片"
+		},
+		"footer": {
+			"skipToSave": "跳至儲存與佇列",
+			"stepProgress": "步驟 {{current}} / {{total}}"
 		},
 		"formats": {
 			"audio": "音訊",
@@ -854,6 +1138,10 @@
 				"enableRetryCta": "啟用 Cookie 並重試",
 				"heading": "探查受到限制",
 				"retryCta": "重試"
+			},
+			"codecFilter": {
+				"all": "全部",
+				"label": "顯示單一編解碼器"
 			},
 			"convert": {
 				"bitrate": "位元率",
@@ -1000,16 +1288,29 @@
 			"resolutionUnknown": "解析度未知",
 			"savesAs": {
 				"label": "儲存為",
-				"reset": "WebM 無法容納 {{codec}}，因此檔案類型已改回自動。",
-				"value": "將儲存為 .{{ext}}"
+				"reset": "WebM 無法容納 {{codec}}，因此檔案類型已改回自動。"
 			},
 			"sizeUnknown": "大小未知",
-			"skipToConfirm": "跳至確認",
-			"skipToConfirmTooltip": "將已儲存的偏好套用至所有剩餘步驟。若要變更設定，請改為逐步繼續——你的選擇會儲存供下次使用。",
 			"sniffing": "正在為你尋找最佳格式…",
+			"table": {
+				"bitrate": "位元率",
+				"choose": "選擇串流",
+				"codec": "編解碼器",
+				"details": "詳細資訊",
+				"fps": "FPS",
+				"notes": "備註",
+				"quality": "品質",
+				"range": "範圍",
+				"resolution": "解析度",
+				"size": "大小"
+			},
 			"total": "總計",
 			"video": "影片",
 			"withAudio": "含音訊"
+		},
+		"header": {
+			"backToExplore": "探索",
+			"backToUrlDeck": "網址面板"
 		},
 		"listPrompt": {
 			"backgroundHint": "使用 {{profileName}}。如果超過 {{count}} 部影片，「下載」會詢問要下載多少部。",
@@ -1045,6 +1346,10 @@
 			"videoLabel": "僅此影片",
 			"videoPickHint": "僅設定你開啟的影片。不會載入清單。",
 			"withProfile": "使用 {{profileName}}"
+		},
+		"options": {
+			"outputTitle": "輸出與中繼資料選項",
+			"sponsorBlockTitle": "SponsorBlock 篩選"
 		},
 		"output": {
 			"embedChapters": {
@@ -1126,8 +1431,8 @@
 			"durationUnknown": "直播",
 			"heading": "播放清單項目",
 			"headingGeneric": "要下載的影片",
-			"itemCountAudio_other": "{{count}} 個音軌",
-			"itemCountBulk_other": "{{count}} 個 URL",
+			"inlineBatchDefault": "批次預設值",
+			"inlineProfilesToggle": "啟用個別項目設定檔",
 			"itemCount_other": "{{count}} 部影片",
 			"loadingItems": "正在擷取播放清單…",
 			"loadingItemsGeneric": "正在擷取影片…",
@@ -1144,15 +1449,22 @@
 			"probeLimitAlertTitle": "播放清單掃描有上限",
 			"probeLimitAlertTitleGeneric": "掃描有上限",
 			"rangeApply": "套用範圍",
+			"rangeApplyShort": "套用",
 			"rangeFrom": "從",
 			"rangeTo": "至",
 			"removeFromListCount_other": "從清單移除 {{count}} 個",
 			"removedCount_other": "已移除 {{count}} 個",
 			"restore": "還原",
+			"rowSelectionTip": "提示：點擊任一列以切換選取狀態",
+			"searchClear": "清除搜尋",
+			"searchEmptyDesc": "請嘗試其他關鍵字或清除篩選以顯示所有已載入的項目。",
+			"searchEmptyTitle": "沒有符合的項目",
+			"searchPlaceholder": "依歌曲、演出者或網址篩選播放清單曲目…",
 			"selectAll": "全選",
 			"selectNone": "全不選",
-			"selectedCount_other": "已選 {{count}} 個",
+			"selectedTotalTag": "{{selected}} / {{total}} 已選取",
 			"sortApi": "播放清單順序",
+			"sortDurationAsc": "最短",
 			"sortFetchingDates": "正在擷取上傳日期…",
 			"sortLabel": "排序",
 			"sortUploadAsc": "最舊優先",
@@ -1170,6 +1482,7 @@
 		"playlistPresets": {
 			"heading": "選擇批次畫質",
 			"itemCount_other": "{{count}} 個項目",
+			"selectedCount": "已選取 {{count}} 個",
 			"subhead": "每部影片會獨立解析所選層級——混合格式的播放清單也能如預期運作。"
 		},
 		"playlistProfiles": {
@@ -1189,7 +1502,6 @@
 			"action": {
 				"changeGlobalShort": "變更全域設定",
 				"chooseFolder": "選擇目的地資料夾",
-				"chooseIcon": "選擇設定檔圖示",
 				"removeLanguage": "移除 {{code}}",
 				"reset": "重設設定檔",
 				"resetDisabledHint": "此設定檔已使用內建設定",
@@ -1229,6 +1541,7 @@
 			},
 			"dialogDescription": "一套可重複用於快速下載、批次 URL 與播放清單的設定。",
 			"dialogTitle": "下載設定檔",
+			"dialogTitleNamed": "編輯設定檔 — {{profileName}}",
 			"error": {
 				"changeGlobalDestination": "無法變更全域目的地。",
 				"folderPicker": "無法開啟資料夾選擇器，請手動輸入路徑。",
@@ -1241,10 +1554,11 @@
 				"goal": "最佳化目標",
 				"icon": "設定檔圖示",
 				"languages": "語言",
-				"name": "設定檔名稱",
 				"nameAndIcon": "設定檔名稱與圖示",
 				"nativeAudio": "原生音訊",
 				"overridePath": "設定檔覆寫路徑",
+				"pinToUrl": "釘選至網址快速設定檔",
+				"pinToUrlHint": "顯示在網址畫面的 1 鍵切換列中 (最多 {{count}} 個)",
 				"quality": "畫質",
 				"resolution": "解析度",
 				"source": "來源",
@@ -1264,6 +1578,7 @@
 					"tag": "MP4 · H.264"
 				}
 			},
+			"howProfilePicks": "此設定檔的選取方式",
 			"icon": {
 				"archive": "封存",
 				"audio": "音訊",
@@ -1276,6 +1591,7 @@
 				"podcast": "播客",
 				"video": "影片"
 			},
+			"iconSelected": "圖示：{{label}}",
 			"mediaMode": {
 				"audioOnly": {
 					"description": "音樂或 Podcast"
@@ -1301,13 +1617,13 @@
 				"subtitlesOnly": "此設定檔只會將字幕檔案加入佇列。影片、音訊、SponsorBlock 與媒體轉換皆會略過。"
 			},
 			"panel": {
-				"advanced": {
-					"description": "設定檔會沿用全域目的地，除非你設定設定檔覆寫。",
-					"title": "進階選項"
-				},
 				"downloadType": {
 					"description": "選擇主要的下載方式。",
 					"title": "下載類型"
+				},
+				"extras": {
+					"description": "此設定檔寫入的額外檔案，以及略過的內容。",
+					"title": "額外內容"
 				},
 				"identity": {
 					"description": "顯示於快速下載、批次 URL 與設定檔清單中的名稱及圖示。",
@@ -1316,6 +1632,10 @@
 				"output": {
 					"enabledCount_other": "已啟用 {{count}} 項",
 					"title": "輸出選項"
+				},
+				"saving": {
+					"description": "此設定檔的儲存位置，以及每個檔案的命名方式。",
+					"title": "儲存位置"
 				},
 				"sponsorBlock": {
 					"title": "SponsorBlock"
@@ -1340,6 +1660,17 @@
 				"manualAndAuto": "手動與自動",
 				"manualFirst": "手動優先，其次自動",
 				"manualOnly": "僅手動"
+			},
+			"tabBadge": {
+				"audio": "音訊",
+				"best": "最佳",
+				"subtitles": "字幕"
+			},
+			"tabs": {
+				"basics": "基礎與媒體",
+				"extras": "額外內容與 SB",
+				"save": "儲存位置",
+				"subtitles": "字幕"
 			}
 		},
 		"profileSwitchRow": {
@@ -1353,10 +1684,6 @@
 				"saveTo": "資料夾",
 				"sponsorBlock": "SponsorBlock",
 				"subtitles": "字幕"
-			},
-			"callout": {
-				"body": "字幕、SponsorBlock、縮圖等額外項目、資料夾和檔名以前是個別的步驟。點選某一列即可變更。",
-				"title": "其他所有設定現在都在這個頁面"
 			},
 			"changeFormat": "變更格式",
 			"changed": "與 {{profile}} 相比有變更：{{areas}}。僅套用於這次下載。",
@@ -1374,7 +1701,6 @@
 				"sponsorBlock": "SponsorBlock",
 				"subtitles": "字幕"
 			},
-			"rowsHeading": "其他設定",
 			"save": {
 				"action": "儲存設定檔",
 				"description": "將這些設定儲存為設定檔，下次可直接選用。快速下載設定檔維持不變。",
@@ -1427,17 +1753,21 @@
 		"steps": {
 			"confirm": "確認",
 			"folder": "儲存",
+			"formatAndQuality": "格式與品質",
 			"formats": "格式",
+			"options": "SponsorBlock 與輸出",
 			"output": "輸出",
 			"playlistItems": "播放清單",
 			"playlistItemsGeneric": "影片",
 			"playlistPresets": "畫質",
 			"playlistProfiles": "設定檔",
 			"review": "檢視",
+			"saveAndQueue": "儲存與佇列",
 			"sponsorblock": "SponsorBlock",
 			"subtitles": "字幕",
 			"url": "URL"
 		},
+		"stepsNav": "下載步驟",
 		"subtitles": {
 			"autoAssNote": "自動產生的字幕將儲存為 SRT，而非 ASS——YouTube 影片會清除捲動字幕的重複內容，目前我們的 ASS 轉換器還無法重現這項處理。",
 			"autoBadge": "自動",
@@ -1461,9 +1791,21 @@
 			"sectionAuto": "自動產生",
 			"sectionManual": "手動"
 		},
+		"summary": {
+			"estimated": "預估",
+			"extras": "額外內容",
+			"format": "格式",
+			"label": "此下載項目的動作",
+			"notSet": "未設定",
+			"savingTo": "儲存至",
+			"sponsorBlock": "SponsorBlock",
+			"subtitles": "字幕",
+			"unknownSize": "未知",
+			"untitled": "尚未探測"
+		},
 		"tabsNavAria": "下載設定檔導覽",
+		"title": "互動式下載",
 		"url": {
-			"advanced": "進階",
 			"autoRemoveCompleted": {
 				"description": "下載完成幾秒後，將其從「下載」清單中移除。檔案仍保留在你的資料夾中；失敗和已取消的下載會留在清單中。",
 				"label": "自動移除已完成的下載"
@@ -1473,8 +1815,6 @@
 				"label": "重試失敗的下載",
 				"unit": "次"
 			},
-			"bulkButton": "批次 URL",
-			"bulkTooltip": "新增多個 URL 並排入佇列。",
 			"clearAria": "清除 URL",
 			"clipboard": {
 				"autofilledLink": "已從剪貼簿新增連結",
@@ -1484,10 +1824,8 @@
 				},
 				"noLink": "剪貼簿中沒有連結",
 				"readFailed": "無法讀取剪貼簿——請改為將連結貼到欄位中",
-				"replacedLink": "已替換為複製的連結",
 				"toggle": "監看剪貼簿",
-				"toggleDescription": "複製影片連結時自動填入 URL 欄位。",
-				"undo": "復原"
+				"toggleDescription": "複製影片連結時自動填入 URL 欄位。"
 			},
 			"closeToTray": {
 				"toggle": "關閉時隱藏到系統匣",
@@ -1512,7 +1850,6 @@
 				"clear": "清除",
 				"enabledButNoBrowser": "選擇要使用 Cookie 的瀏覽器",
 				"enabledButNoFile": "選擇要使用 Cookie 的檔案",
-				"exploreDescription": "僅在下載需要時才使用你在「探索」中的登入。",
 				"exploreDisabled": "「探索」分頁已關閉，因此下載不會使用你在「探索」中的登入。請在下方的「探索」中開啟。",
 				"extensionChrome": "在本機取得 cookies.txt（Chrome）",
 				"extensionFirefox": "cookies.txt（Firefox）",
@@ -1520,14 +1857,61 @@
 				"helpLink": "如何匯出 Cookie？",
 				"openExplore": "開啟「探索」",
 				"placeholder": "未選擇檔案",
+				"profileHelp": "若瀏覽器未列出（如 Floorp、Helium 或 Falkon），請選擇其基礎瀏覽器（Firefox 或 Chromium）並選取其設定檔資料夾。若未看到資料夾，請在資料夾對話框中輸入路徑。",
+				"profileHiddenLinux": "設定檔資料夾為隱藏狀態：在資料夾對話框中按 Ctrl+H 即可顯示。",
+				"profileLabel": "設定檔資料夾 (選填)",
+				"profilePlaceholder": "瀏覽器的預設設定檔",
 				"recommended": "建議",
 				"risk": "風險：cookies.txt 包含該瀏覽器所有已登入的工作階段——請妥善保密。",
+				"signInStoppedWorking": "{{site}} 已停止支援您的登入狀態",
+				"signInStoppedWorkingDetail": "從 {{site}} 下載時將改為未登入狀態。請在 <explore>探索</explore> 中重新登入 {{site}}，Creelbox 將會使用該登入狀態。",
 				"sourceBrowser": "瀏覽器",
 				"sourceExplore": "「探索」登入",
 				"sourceFile": "檔案",
 				"sourceLabel": "Cookie 來源",
 				"sourceOff": "關閉",
-				"toggleDescription": "有助於下載你的帳號可觀看的影片，例如你的私人影片。"
+				"toggleDescription": "有助於下載你的帳號可觀看的影片，例如你的私人影片。",
+				"useSignInAgain": "再次使用我的登入狀態"
+			},
+			"deck": {
+				"allProfiles": "所有 {{count}} 個設定檔與自訂項目",
+				"autoDownloadHint": "您複製的連結將立即使用 {{profileName}} 開始下載",
+				"autoDownloadTitle": "自動下載已複製的連結",
+				"batchPlaceholder": "貼上多個網址（每行一個）— Creelbox 會自動移除重複項目…",
+				"batchPull_other": "下載 {{count}} 個網址",
+				"batchReady_other": "準備 {{count}} 個網址",
+				"batchRemove": "移除 {{url}}",
+				"batchScope": "將啟用中的設定檔套用至所有項目",
+				"clipboardDismiss": "關閉",
+				"clipboardTitle": "剪貼簿中的連結",
+				"clipboardUse": "使用連結",
+				"dedupe_other": "已清理 {{count}} 個重複項目",
+				"headingAccent": "乾淨下載。",
+				"headingLead": "放入連結，",
+				"modeBatch": "批次貼上",
+				"modeLabel": "單一連結或清單",
+				"modeSmart": "智慧網址",
+				"output": "輸出",
+				"peekEntries_other": "{{count}} 個項目",
+				"peekFailed": "無法讀取此連結。下方的按鈕仍可使用。",
+				"peekLooking": "正在讀取連結…",
+				"peekPickTracks": "選擇曲目",
+				"peekSizeApprox": "預估 ~{{size}}",
+				"peekWillPull": "將下載：{{what}}",
+				"pinnedDockCount": "{{used}} / {{total}} 已釘選",
+				"pinnedDockMeta": "拖曳卡片以重新排序 • 點擊下方任一設定檔的釘選圖示",
+				"pinnedDockTitle": "網址快速設定檔 — 1 鍵切換",
+				"placeholder": "貼上任何網址 — 或多個連結（每行一個）…",
+				"pullsClear": "清除已完成項目",
+				"pullsMore_other": "下載佇列中還有 {{count}} 個項目",
+				"pullsOpen": "開啟下載佇列",
+				"pullsTitle": "執行中與最近的下載",
+				"quickProfiles": "快速設定檔 — 1 鍵切換",
+				"ready": "YouTube 與 2,000 多個網站已就緒",
+				"smartDisabledHint": "當網址列中有超過一個連結時，批次模式將保持啟用。",
+				"subtitle": "貼上單一影片、播放清單或多個網址 — Creelbox 會自動調整。",
+				"switchProfile": "切換設定檔",
+				"title": "網址串流面板"
 			},
 			"downloadConnections": {
 				"description": "同時擷取影片的多個部分以加快大型下載。數值越高，越可能遭網站限制。",
@@ -1572,8 +1956,6 @@
 				"globalLabel": "全域快捷鍵",
 				"recording": "按下按鍵…",
 				"reset": "重設為預設值",
-				"sectionDescription": "不用開啟 Creelbox，就能下載從任何應用程式複製的連結。",
-				"sectionTitle": "全域快捷鍵",
 				"test": "測試",
 				"toggle": "啟用全域快捷鍵",
 				"toggleDescriptionDetail": "在任何應用程式中複製影片連結並按下快捷鍵：Creelbox 會使用目前的設定檔將它加入佇列，無需切換視窗。播放清單中的影片連結只會下載該影片。"
@@ -1589,9 +1971,7 @@
 				"label": "下載速度限制",
 				"off": "關閉"
 			},
-			"mascotBusy": "正在背景下載…我可以同時處理多項工作 😎",
 			"mascotCollection": "快速下載會以 {{profileName}} 將已載入的項目加入佇列。互動式下載可讓你先檢視或選取項目。",
-			"mascotIdle": "貼上連結，讓 Creelbox 幫你下載 ✨",
 			"mascotSingle": "快速下載會以 {{profileName}} 開始一次下載。需要一次性調整時，請使用互動式下載。",
 			"mascotVideoInList": "此連結同時指向一部影片及其所在的清單：請選擇只下載該影片，還是下載整個清單。",
 			"nativeAudioPreference": {
@@ -1629,11 +2009,9 @@
 				}
 			},
 			"openedLink": {
-				"added": "已在 Creelbox 中開啟連結",
-				"replaced": "已替換為在 Creelbox 中開啟的連結"
+				"added": "已在 Creelbox 中開啟連結"
 			},
 			"pasteLink": "貼上連結",
-			"placeholder": "https://...",
 			"playlistProbeLimit": {
 				"current": "目前上限：{{count}} 個項目",
 				"custom": "自訂…",
@@ -1670,11 +2048,16 @@
 				"to": "至"
 			},
 			"profile": {
+				"active": "啟用中",
 				"activeLabel": "目前設定檔",
+				"activeUnpinned": "啟用中：{{profileName}} (未釘選)",
 				"badgeBuiltIn": "內建",
 				"badgeCustom": "自訂",
 				"badgeDisabled": "已隱藏",
+				"badgeGlobal": "全域",
 				"badgeModified": "已修改",
+				"badgeOff": "關閉",
+				"badgeOn": "開啟",
 				"builtinName": {
 					"audio-only": "僅音訊",
 					"balanced": "平衡 720p",
@@ -1690,7 +2073,16 @@
 					"small-file": "小檔案 480p",
 					"subtitles-only": "僅字幕"
 				},
+				"capabilityOverride": "覆寫",
+				"capabilitySponsorBlock": "SB",
+				"capabilitySubtitles": "+字幕",
 				"changeGlobalDestination": "變更全域目的地",
+				"chooseFolder": "選擇其他資料夾…",
+				"custom": "自訂",
+				"density": {
+					"grid": "網格檢視",
+					"list": "精簡清單"
+				},
 				"destinationDetail": {
 					"global": "使用全域目的地",
 					"globalSubfolder": "使用全域目的地 + 設定檔子資料夾",
@@ -1701,12 +2093,26 @@
 				"destinationFallback": "目的地",
 				"edit": "編輯",
 				"editActive": "編輯目前設定檔",
-				"enableHint": "隱藏的設定檔會保留在這裡，但不會出現在任何設定檔選取器中。",
+				"emptySlotHint": "在下方釘選",
+				"emptySlotTitle": "插槽 #{{index}}",
 				"enableToggleAria": "在選取器中顯示設定檔：{{profileName}}",
+				"filter": {
+					"all": "全部",
+					"audio": "音訊與字幕",
+					"custom": "自訂",
+					"hidden": "隱藏",
+					"pinned": "已釘選至網址",
+					"video": "影片"
+				},
+				"hidden": "隱藏",
+				"hiddenToggle": "隱藏",
 				"lastEnabledHint": "至少保留一個可用的設定檔。",
+				"libraryEmpty": "沒有符合的設定檔。",
+				"libraryEmptyClear": "清除搜尋與篩選",
 				"manageProfiles": "管理設定檔",
 				"menuDescription": "變更快速下載、批次 URL 與播放清單使用的設定檔。",
 				"menuTitle": "切換設定檔",
+				"modified": "已修改",
 				"movableProfile": "可移動的設定檔",
 				"moveCancelled": "已取消移動。{{profileName}} 仍位於第 {{position}} 個，共 {{count}} 個。",
 				"moveDropped": "已將 {{profileName}} 放在第 {{position}} 個，共 {{count}} 個。",
@@ -1716,14 +2122,25 @@
 				"movePickedUp": "已拿起 {{profileName}}。目前位於第 {{position}} 個，共 {{count}} 個。",
 				"newProfile": "新增設定檔",
 				"outputMissing": "此設定檔儲存到的資料夾尚未設定。請在設定檔中選擇資料夾，或將其還原為預設值。",
-				"panelDescription": "建立、選取、編輯或移除可重複使用的下載設定。",
 				"panelTitle": "下載設定檔",
+				"pinAria": "將 {{profileName}} 釘選至網址畫面",
+				"pinnedFull": "網址畫面一次顯示 {{count}} 個。釘選更多項目時，它們將等待空位。",
+				"previewOnUrl": "在網址畫面預覽",
 				"remove": "移除",
-				"reorderHint": "拖曳設定檔即可移動。所有設定檔選取器都會依照這個順序排列。",
 				"reset": "重設",
+				"resetOrder": "重設順序",
 				"savesTo": "儲存到",
+				"searchLabel": "搜尋設定檔",
+				"searchPlaceholder": "搜尋設定檔、4K、H.264…",
+				"selected": "已選取",
 				"switchAria": "切換下載設定檔：{{profileName}}",
-				"switchTitle": "切換下載設定檔"
+				"switchTitle": "切換下載設定檔",
+				"unpinAria": "取消釘選 {{profileName}}",
+				"urlSlot": "網址 #{{index}}",
+				"use": "使用",
+				"useGlobalFolder": "使用全域資料夾",
+				"visible": "可見",
+				"visibleBadge": "{{visible}} 個可見 • {{pinned}} 個已釘選至網址"
 			},
 			"proxy": {
 				"clear": "清除",
@@ -1741,26 +2158,6 @@
 			"reports": {
 				"toggle": "傳送匿名心跳訊號和設定報告",
 				"toggleDescription": "不追蹤。每天一次，匿名心跳訊號會傳送應用程式版本、安裝管道、作業系統、語言、國家/地區，以及 Creelbox 大約是多久前安裝的，用來統計活躍使用者和新使用者。Creelbox 設定或更新其下載引擎或媒體工具時，也會回報是否成功以及大約耗時。不包含 ID、URL、影片標題或檔名。"
-			},
-			"settings": {
-				"behaviorDescription": "也會影響設定檔下載的全域行為。",
-				"behaviorHeading": "下載行為",
-				"inputHeading": "輸入"
-			},
-			"style": {
-				"aurora": {
-					"description": "動態天空上的玻璃面板。需要圖形加速。",
-					"label": "Aurora"
-				},
-				"minimal": {
-					"description": "純色、安靜的介面。在任何電腦上都能流暢執行。",
-					"label": "極簡"
-				},
-				"modeDescription": "兩種風格都有淺色和深色。",
-				"modeLabel": "風格",
-				"panelDescription": "Creelbox 的外觀。可在底部列切換淺色和深色。",
-				"panelTitle": "外觀",
-				"unavailableNotice": "{{style}} 需要圖形加速，但目前無法使用，所以 Creelbox 正在顯示{{fallback}}。"
 			},
 			"tabs": {
 				"profiles": "設定檔",

@@ -11,21 +11,37 @@ msgctxt "about.button"
 msgid "About"
 msgstr "Teave"
 
+msgctxt "about.forkNotice"
+msgid "Built on a GPLv3 project by Antonio Orionus. Independent of it, and not endorsed by its author."
+msgstr "Loodud Antonio Orionuse GPLv3 projekti põhjal. Sellest sõltumatu ega ole selle autori poolt heaks kiidetud."
+
 msgctxt "about.githubLink"
 msgid "GitHub"
 msgstr "GitHub"
 
+msgctxt "about.headlineSubtitle"
+msgid "Downloader with a browser built in"
+msgstr "Sisseehitatud brauseriga allalaadija"
+
 msgctxt "about.licenseLine"
-msgid "GPLv3 · by Antonio Orionus"
-msgstr "GPLv3 · autor Antonio Orionus"
+msgid "GPLv3 · by Mohamed Fayis Elayodath"
+msgstr "GPLv3 · autor Mohamed Fayis Elayodath"
+
+msgctxt "about.meta"
+msgid "Version {{version}} • Free & Open Source • Windows, macOS & Linux"
+msgstr "Versioon {{version}} • Tasuta ja avatud lähtekoodiga • Windows, macOS ja Linux"
 
 msgctxt "about.openTitle"
 msgid "About Creelbox"
 msgstr "Teave Creelbox kohta"
 
+msgctxt "about.reportIssue"
+msgid "Report an issue"
+msgstr "Teata veast"
+
 msgctxt "about.tagline"
-msgid "Fast, friendly downloader for YouTube and 2000+ other sites."
-msgstr "Kiire ja mugav allalaadija YouTube’i ja 2000+ muu saidi jaoks."
+msgid "Paste a link, or browse to it. YouTube and 2000+ other sites."
+msgstr "Kleepige link või sirvige selleni. YouTube ja üle 2000 muu saidi."
 
 msgctxt "about.thirdPartyNotices"
 msgid "View third-party notices"
@@ -70,14 +86,6 @@ msgstr "Logid"
 msgctxt "app.saveDiagnostics"
 msgid "Save diagnostics file"
 msgstr "Salvesta diagnostikafail"
-
-msgctxt "app.saveDiagnosticsDescription"
-msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
-msgstr "Paneb teie logid ja rakenduse andmed ühte faili kausta Allalaadimised, mis on valmis GitHubi probleemiaruandele lisamiseks. Teie kasutajakausta nimi eemaldatakse; videolingid ja pealkirjad jäävad alles."
-
-msgctxt "app.styleHint"
-msgid "New: choose Aurora or Minimal here"
-msgstr "Uus: valige siin Aurora või Minimaalne"
 
 msgctxt "app.theme"
 msgid "Theme"
@@ -177,38 +185,6 @@ msgctxt "dialogs.rendererCrashed.reload"
 msgid "Reload"
 msgstr "Laadi uuesti"
 
-msgctxt "donate.copied"
-msgid "Copied!"
-msgstr "Kopeeritud!"
-
-msgctxt "donate.copyAddress"
-msgid "Copy address"
-msgstr "Kopeeri aadress"
-
-msgctxt "donate.description"
-msgid "Creelbox is free and open-source, with no ads or paid tier. Donations are optional and buy no influence over the roadmap."
-msgstr "Creelbox on tasuta ja avatud lähtekoodiga, ilma reklaamide ja tasulise versioonita. Annetused on vabatahtlikud ega anna mõju arenduskavale."
-
-msgctxt "donate.footerLabel"
-msgid "Donate"
-msgstr "Anneta"
-
-msgctxt "donate.footerTooltip"
-msgid "Support Creelbox"
-msgstr "Toeta Creelboxt"
-
-msgctxt "donate.qrAlt"
-msgid "{{coin}} donation address QR code"
-msgstr "{{coin}} annetusaadressi QR-kood"
-
-msgctxt "donate.title"
-msgid "Support Creelbox"
-msgstr "Toeta Creelboxt"
-
-msgctxt "donate.warning"
-msgid "Crypto payments are irreversible. Send only on the network shown, and compare the whole address."
-msgstr "Krüptomaksed on tagasipööramatud. Saatke ainult kuvatud võrgus ja kontrollige kogu aadressi."
-
 msgctxt "errors.noSubtitlesIn"
 msgid "This video has no subtitles in {{languages}}."
 msgstr "Sellel videol pole subtiitreid keeltes: {{languages}}."
@@ -244,6 +220,10 @@ msgstr "Sait blokeerib sellelt ühenduselt tulevad päringud. Proovige hiljem uu
 msgctxt "errors.ytdlp.loginRequired"
 msgid "This video needs a signed-in account."
 msgstr "See video nõuab sisselogitud kontot."
+
+msgctxt "errors.ytdlp.mediaUrlRefused"
+msgid "The site refused the media link after reading the page, which usually means the link expired or the extractor is out of date. Retry to fetch a fresh one; if it keeps failing, update yt-dlp in Settings."
+msgstr "Sait keeldus pärast lehe lugemist meedialingist, mis tähendab tavaliselt, et link on aegunud või ekstraktor on vananenud. Uue lingi toomiseks proovige uuesti; kui tõrge kordub, uuendage sätetes yt-dlp-d."
 
 msgctxt "errors.ytdlp.missingDependency"
 msgid "Creelbox could not find FFmpeg or FFprobe. Run setup again or set an FFmpeg location, then retry the download."
@@ -313,6 +293,50 @@ msgctxt "explore.error.retry"
 msgid "Retry"
 msgstr "Proovi uuesti"
 
+msgctxt "explore.home.body"
+msgid "Browse ad-free inside Creelbox. Right-click any video, playlist or Short to pull it with your active profile."
+msgstr "Sirvige Creelboxis reklaamivabalt. Paremklõpsake mis tahes videot, esitusloendit või Shortsi, et see oma aktiivse profiiliga alla laadida."
+
+msgctxt "explore.home.dial.archive"
+msgid "Films, concerts and talks"
+msgstr "Filmid, kontserdid ja loengud"
+
+msgctxt "explore.home.dial.bandcamp"
+msgid "Full albums and FLAC"
+msgstr "Täisalbumid ja FLAC"
+
+msgctxt "explore.home.dial.dailymotion"
+msgid "HD broadcast streams"
+msgstr "HD-ülekanded"
+
+msgctxt "explore.home.dial.reddit"
+msgid "Video with its audio merged"
+msgstr "Video koos ühendatud heliga"
+
+msgctxt "explore.home.dial.soundcloud"
+msgid "Sets, mixes and lossless"
+msgstr "Setid, miksid ja kadudeta heli"
+
+msgctxt "explore.home.dial.twitch"
+msgid "Past broadcasts and clips"
+msgstr "Varasemad ülekanded ja klipid"
+
+msgctxt "explore.home.dial.vimeo"
+msgid "4K ProRes and cinema"
+msgstr "4K ProRes ja kino"
+
+msgctxt "explore.home.dial.youtube"
+msgid "Videos, Shorts and mixes"
+msgstr "Videod, Shortsid ja miksid"
+
+msgctxt "explore.home.titleAccent"
+msgid "2,000+ supported sites"
+msgstr "üle 2000 toetatud saidi"
+
+msgctxt "explore.home.titleLead"
+msgid "Explore"
+msgstr "Avasta"
+
 msgctxt "explore.linkCallout.body"
 msgid "Right-click any video, playlist or channel link on the page to download it with your active profile, pick another profile, or open the step-by-step flow."
 msgstr "Paremklõpsake lehel mis tahes video-, esitusloendi- või kanalilinki, et see oma aktiivse profiiliga alla laadida, valida teine profiil või avada samm-sammuline voog."
@@ -344,6 +368,10 @@ msgstr "Laadi üleslaaditud videod alla taustal"
 msgctxt "explore.linkMenu.background.watchLater"
 msgid "Download Watch later in the background"
 msgstr "Laadi loend Vaata hiljem alla taustal"
+
+msgctxt "explore.linkMenu.chooseFromList"
+msgid "Choose what to download…"
+msgstr "Valige, mida alla laadida…"
 
 msgctxt "explore.linkMenu.copyLink"
 msgid "Copy link"
@@ -437,10 +465,6 @@ msgctxt "explore.nudge.useExplore"
 msgid "Use Explore sign-in"
 msgstr "Kasuta Avasta sisselogimist"
 
-msgctxt "explore.settings.description"
-msgid "Browse YouTube or any other site inside Creelbox, and sign in for videos that need an account."
-msgstr "Sirvige Creelboxs YouTube’i või mis tahes muud saiti ja logige sisse videote jaoks, mis nõuavad kontot."
-
 msgctxt "explore.settings.idleUnload"
 msgid "Free memory while away"
 msgstr "Vabasta mälu eemal olles"
@@ -485,13 +509,87 @@ msgctxt "explore.settings.signOutDescription"
 msgid "Clears your sign-ins and browsing data in Explore, on every site."
 msgstr "Kustutab Avastas kõik teie sisselogimised ja sirvimisandmed kõigil saitidel."
 
-msgctxt "explore.settings.title"
-msgid "Explore"
-msgstr "Avasta"
+msgctxt "explore.sniffer.activeProfile"
+msgid "Active profile"
+msgstr "Aktiivne profiil"
+
+#. Plural form "one" for et: used for counts like 1.
+msgctxt "explore.sniffer.detected_one"
+msgid "{{count}} detected"
+msgstr "{{count}} tuvastatud"
+
+#. Plural form "other" for et: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.sniffer.detected_other"
+msgid "{{count}} detected"
+msgstr "{{count}} tuvastatud"
+
+msgctxt "explore.sniffer.empty"
+msgid "Nothing playable found on this page."
+msgstr "Sellelt lehelt ei leitud midagi esitatavat."
+
+msgctxt "explore.sniffer.failed"
+msgid "Could not read this page."
+msgstr "Seda lehte ei õnnestunud lugeda."
+
+#. Plural form "one" for et: used for counts like 1.
+msgctxt "explore.sniffer.found_one"
+msgid "{{count}} playable stream on this page"
+msgstr "{{count}} esitatav voog sellel lehel"
+
+#. Plural form "other" for et: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.sniffer.found_other"
+msgid "{{count}} playable streams on this page"
+msgstr "{{count}} esitatavat voogu sellel lehel"
+
+msgctxt "explore.sniffer.open"
+msgid "Streams on this page"
+msgstr "Vood sellel lehel"
+
+msgctxt "explore.sniffer.pickSome"
+msgid "Pick a stream above"
+msgstr "Valige ülalolev voog"
+
+msgctxt "explore.sniffer.pullOne"
+msgid "Download {{title}}"
+msgstr "Laadi alla {{title}}"
+
+#. Plural form "one" for et: used for counts like 1.
+msgctxt "explore.sniffer.pullSelected_one"
+msgid "Download {{count}} selected"
+msgstr "Laadi alla {{count}} valitud"
+
+#. Plural form "other" for et: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.sniffer.pullSelected_other"
+msgid "Download {{count}} selected"
+msgstr "Laadi alla {{count}} valitud"
+
+msgctxt "explore.sniffer.reading"
+msgid "Reading the page…"
+msgstr "Lehe lugemine…"
+
+msgctxt "explore.sniffer.title"
+msgid "Detected on page"
+msgstr "Lehelt tuvastatud"
 
 msgctxt "explore.tabLabel"
 msgid "Explore"
 msgstr "Avasta"
+
+msgctxt "explore.tabs.aria"
+msgid "Open pages"
+msgstr "Avatud lehed"
+
+msgctxt "explore.tabs.close"
+msgid "Close this page"
+msgstr "Sulge see leht"
+
+msgctxt "explore.tabs.open"
+msgid "New page"
+msgstr "Uus leht"
+
+msgctxt "explore.tabs.untitled"
+msgid "New page"
+msgstr "Uus leht"
 
 msgctxt "explore.toolbar.adBlock.accountNote"
 msgid "YouTube may push back on ad blockers for signed-in accounts."
@@ -500,6 +598,16 @@ msgstr "YouTube võib sisselogitud kontode puhul reklaamiblokeerijatele vastu t�
 msgctxt "explore.toolbar.adBlock.aria"
 msgid "Ad blocker"
 msgstr "Reklaamiblokeerija"
+
+#. Plural form "one" for et: used for counts like 1.
+msgctxt "explore.toolbar.adBlock.blocked_one"
+msgid "{{count}} request blocked on this page"
+msgstr "{{count}} päring sellel lehel blokeeritud"
+
+#. Plural form "other" for et: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.toolbar.adBlock.blocked_other"
+msgid "{{count}} requests blocked on this page"
+msgstr "{{count}} päringut sellel lehel blokeeritud"
 
 msgctxt "explore.toolbar.adBlock.off"
 msgid "Ad blocker: off — click to turn on"
@@ -529,6 +637,14 @@ msgctxt "explore.toolbar.aria"
 msgid "Explore browser controls"
 msgstr "Avasta brauseri juhtelemendid"
 
+msgctxt "explore.toolbar.autoDownload.aria"
+msgid "Auto-download copied links"
+msgstr "Laadi kopeeritud lingid automaatselt alla"
+
+msgctxt "explore.toolbar.autoDownload.hint"
+msgid "Auto-download copied links with {{profileName}}"
+msgstr "Laadi kopeeritud lingid automaatselt alla profiiliga {{profileName}}"
+
 msgctxt "explore.toolbar.back"
 msgid "Back"
 msgstr "Tagasi"
@@ -545,6 +661,14 @@ msgctxt "explore.toolbar.downloadWithProfile"
 msgid "Download · {{profileName}}"
 msgstr "Laadi alla · {{profileName}}"
 
+msgctxt "explore.toolbar.focus"
+msgid "Cinema focus"
+msgstr "Kinorežiim"
+
+msgctxt "explore.toolbar.focusExit"
+msgid "Leave cinema focus"
+msgstr "Välju kinorežiimist"
+
 msgctxt "explore.toolbar.forward"
 msgid "Forward"
 msgstr "Edasi"
@@ -558,12 +682,16 @@ msgid "Open a video, playlist, or channel to download it"
 msgstr "Allalaadimiseks avage video, esitusloend või kanal"
 
 msgctxt "explore.toolbar.home"
-msgid "YouTube home"
-msgstr "YouTube’i avaleht"
+msgid "Explore home"
+msgstr "Avasta avaleht"
 
 msgctxt "explore.toolbar.interactiveHint"
 msgid "Interactive Download: choose format, subtitles and more…"
 msgstr "Interaktiivne allalaadimine: valige vorming, subtiitrid ja muu…"
+
+msgctxt "explore.toolbar.mute"
+msgid "Mute this page"
+msgstr "Vaigista see leht"
 
 msgctxt "explore.toolbar.refusedHint"
 msgid "Explore can't open that address."
@@ -572,6 +700,18 @@ msgstr "Avasta ei saa seda aadressi avada."
 msgctxt "explore.toolbar.reload"
 msgid "Reload"
 msgstr "Laadi uuesti"
+
+msgctxt "explore.toolbar.scheme.insecure"
+msgid "Not encrypted"
+msgstr "Krüptimata"
+
+msgctxt "explore.toolbar.scheme.none"
+msgid "No page loaded"
+msgstr "Ühtegi lehte pole laaditud"
+
+msgctxt "explore.toolbar.scheme.secure"
+msgid "Encrypted connection"
+msgstr "Krüptitud ühendus"
 
 msgctxt "explore.toolbar.searchTooLong"
 msgid "That search is too long."
@@ -584,6 +724,10 @@ msgstr "See video"
 msgctxt "explore.toolbar.thisVideoHint"
 msgid "Download just this video with {{profileName}}"
 msgstr "Laadi alla ainult see video profiiliga {{profileName}}"
+
+msgctxt "explore.toolbar.unmute"
+msgid "Unmute this page"
+msgstr "Lülita selle lehe heli sisse"
 
 msgctxt "explore.toolbar.zoom.hint"
 msgid "Page zoom: {{percent}}%"
@@ -790,6 +934,10 @@ msgstr "See kaust on teie süsteemi jaoks liiga sügaval. Allalaadimine võib en
 msgctxt "notifications.filenameTemplateCannotFit"
 msgid "This video's name can't fit every part of your template, so the default name was used."
 msgstr "Selle video nimesse ei mahu kõik teie malli osad, seega kasutati vaikenime."
+
+msgctxt "notifications.folderPickerFailed"
+msgid "Could not open the folder picker."
+msgstr "Kaustavalijat ei õnnestunud avada."
 
 msgctxt "notifications.folderSelectFailed"
 msgid "Could not open the folder picker."
@@ -1093,6 +1241,10 @@ msgctxt "playlistPresets.videoFormatDesc.mp4"
 msgid "Prefer H.264 video + AAC audio in MP4 when possible"
 msgstr "Eelista võimaluse korral MP4 sees H.264 videot + AAC heli"
 
+msgctxt "queue.addUrl"
+msgid "Add URL"
+msgstr "Lisa URL"
+
 msgctxt "queue.artifact.companion"
 msgid "Companion"
 msgstr "Kaasfail"
@@ -1136,8 +1288,8 @@ msgid "Remove each download from the list a few seconds after it finishes. Files
 msgstr "Eemaldab iga allalaadimise loendist mõni sekund pärast selle lõppu. Failid jäävad teie kausta."
 
 msgctxt "queue.autoRemoveCompleted.label"
-msgid "Auto-clear done"
-msgstr "Tühjenda valmis automaatselt"
+msgid "Auto-clear"
+msgstr "Automaatne tühjendamine"
 
 msgctxt "queue.cancelAllTitle"
 msgid "Cancel all active and pending downloads"
@@ -1239,6 +1391,10 @@ msgctxt "queue.empty"
 msgid "Queued downloads will appear here"
 msgstr "Järjekorda pandud allalaadimised ilmuvad siia"
 
+msgctxt "queue.emptyDescription"
+msgid "Downloads you start from the URL box, from Explore, or with the global hotkey land here."
+msgstr "URL-i väljalt, vahekaardilt Avasta või globaalse kiirklahviga alustatud allalaadimised ilmuvad siia."
+
 msgctxt "queue.filterAll"
 msgid "All"
 msgstr "Kõik"
@@ -1247,13 +1403,177 @@ msgctxt "queue.filtersLabel"
 msgid "Queue status filters"
 msgstr "Järjekorra olekufiltrid"
 
+msgctxt "queue.find.allSites"
+msgid "All sites"
+msgstr "Kõik saidid"
+
+msgctxt "queue.find.clear"
+msgid "Clear"
+msgstr "Tühjenda"
+
+msgctxt "queue.find.media.all"
+msgid "All types"
+msgstr "Kõik tüübid"
+
+msgctxt "queue.find.media.audio"
+msgid "Audio only"
+msgstr "Ainult heli"
+
+msgctxt "queue.find.media.subtitles"
+msgid "Subtitles"
+msgstr "Subtiitrid"
+
+msgctxt "queue.find.media.video"
+msgid "Video"
+msgstr "Video"
+
+msgctxt "queue.find.mediaLabel"
+msgid "Filter by what it saves"
+msgstr "Filtreeri salvestatava sisu järgi"
+
+msgctxt "queue.find.noMatches"
+msgid "No downloads match your filters"
+msgstr "Ükski allalaadimine ei vasta filtritele"
+
+msgctxt "queue.find.noMatchesDescription"
+msgid "Try clearing the search or switching back to All."
+msgstr "Proovige otsing tühjendada või lülituda tagasi valikule Kõik."
+
+msgctxt "queue.find.placeholder"
+msgid "Search title, URL, format…"
+msgstr "Otsi pealkirja, URL-i, vormingut…"
+
+msgctxt "queue.find.reset"
+msgid "Reset filters"
+msgstr "Lähtesta filtrid"
+
+msgctxt "queue.find.siteLabel"
+msgid "Filter by site"
+msgstr "Filtreeri saidi järgi"
+
 msgctxt "queue.globalActionsLabel"
 msgid "All items"
 msgstr "Kõik üksused"
 
-msgctxt "queue.header"
-msgid "Downloads"
-msgstr "Allalaadimised"
+msgctxt "queue.inspector.added"
+msgid "Added"
+msgstr "Lisatud"
+
+msgctxt "queue.inspector.copied"
+msgid "Copied"
+msgstr "Kopeeritud"
+
+msgctxt "queue.inspector.copyLink"
+msgid "Copy link"
+msgstr "Kopeeri link"
+
+msgctxt "queue.inspector.copyLogs"
+msgid "Copy diagnostic log"
+msgstr "Kopeeri diagnostikalogi"
+
+msgctxt "queue.inspector.details"
+msgid "Details"
+msgstr "Üksikasjad"
+
+msgctxt "queue.inspector.emptyDescription"
+msgid "Pick a row to see where it came from, what it is saving and which files it made."
+msgstr "Valige rida, et näha, kust see pärineb, mida salvestatakse ja millised failid loodi."
+
+msgctxt "queue.inspector.emptyTitle"
+msgid "Nothing selected"
+msgstr "Midagi pole valitud"
+
+msgctxt "queue.inspector.errorTitle"
+msgid "Couldn't complete transfer"
+msgstr "Edastust ei õnnestunud lõpetada"
+
+msgctxt "queue.inspector.files"
+msgid "Files ({{count}})"
+msgstr "Failid ({{count}})"
+
+msgctxt "queue.inspector.finished"
+msgid "Finished"
+msgstr "Lõpetatud"
+
+msgctxt "queue.inspector.format"
+msgid "Format"
+msgstr "Vorming"
+
+msgctxt "queue.inspector.inspectLogs"
+msgid "Inspect logs"
+msgstr "Vaata logisid"
+
+msgctxt "queue.inspector.label"
+msgid "Download details"
+msgstr "Allalaadimise üksikasjad"
+
+msgctxt "queue.inspector.logs"
+msgid "Logs"
+msgstr "Logid"
+
+msgctxt "queue.inspector.missing"
+msgid "Missing"
+msgstr "Puudub"
+
+msgctxt "queue.inspector.noFiles"
+msgid "No files yet."
+msgstr "Faile veel pole."
+
+msgctxt "queue.inspector.noLogs"
+msgid "Nothing yet. A log covers the run you are in; it is not kept across restarts."
+msgstr "Siin pole veel midagi. Logi hõlmab ainult praegust käitamist ega säili taaskäivitamiste vahel."
+
+msgctxt "queue.inspector.notSet"
+msgid "Not set"
+msgstr "Määramata"
+
+msgctxt "queue.inspector.off"
+msgid "Off"
+msgstr "Väljas"
+
+msgctxt "queue.inspector.openFolder"
+msgid "Open"
+msgstr "Ava"
+
+msgctxt "queue.inspector.progress"
+msgid "Progress"
+msgstr "Edenemine"
+
+msgctxt "queue.inspector.remove"
+msgid "Remove"
+msgstr "Eemalda"
+
+msgctxt "queue.inspector.retryNow"
+msgid "Retry Now"
+msgstr "Proovi kohe uuesti"
+
+msgctxt "queue.inspector.savingTo"
+msgid "Saving to"
+msgstr "Salvestatakse kausta"
+
+msgctxt "queue.inspector.source"
+msgid "Source"
+msgstr "Allikas"
+
+msgctxt "queue.inspector.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "queue.inspector.state"
+msgid "State"
+msgstr "Olek"
+
+msgctxt "queue.inspector.subtitles"
+msgid "Subtitles"
+msgstr "Subtiitrid"
+
+msgctxt "queue.inspector.unknown"
+msgid "Unknown"
+msgstr "Teadmata"
+
+msgctxt "queue.inspectorToggle"
+msgid "Show or hide the details panel"
+msgstr "Kuva või peida üksikasjade paneel"
 
 msgctxt "queue.item.audioKept"
 msgid "Sound not removed"
@@ -1275,6 +1595,10 @@ msgctxt "queue.item.openDestinationFolder"
 msgid "Open destination folder"
 msgstr "Ava sihtkaust"
 
+msgctxt "queue.item.openDestinationFolderShort"
+msgid "Reveal"
+msgstr "Näita"
+
 msgctxt "queue.item.pause"
 msgid "Pause"
 msgstr "Peata"
@@ -1286,6 +1610,10 @@ msgstr "Ainult ootel"
 msgctxt "queue.item.pullNow"
 msgid "Pull now — skip the queue"
 msgstr "Käivita kohe – jäta järjekord vahele"
+
+msgctxt "queue.item.pullNowShort"
+msgid "Prioritize"
+msgstr "Eelista"
 
 msgctxt "queue.item.qualityLimited"
 msgid "Limited to {{height}}p"
@@ -1367,6 +1695,10 @@ msgctxt "queue.item.waitingHint"
 msgid "{{site}} is rate-limiting this connection. Creelbox fetches this link's details after {{time}}, so the limit can clear."
 msgstr "{{site}} piirab selle ühenduse päringuid. Creelbox toob selle lingi üksikasjad pärast kellaaega {{time}}, et piirang jõuaks lõppeda."
 
+msgctxt "queue.item.waitingHintDownload"
+msgid "{{site}} is rate-limiting this connection. Creelbox starts no download from {{site}} before {{time}}, so the limit can clear."
+msgstr "{{site}} piirab selle ühenduse päringuid. Creelbox ei alusta saidilt {{site}} ühtegi allalaadimist enne kellaaega {{time}}, et piirang jõuaks lõppeda."
+
 msgctxt "queue.listOffer.dismiss"
 msgid "Dismiss"
 msgstr "Sule"
@@ -1423,6 +1755,10 @@ msgctxt "queue.listOffer.hint"
 msgid "Adds the list as its own row. This video is left out."
 msgstr "Lisab loendi eraldi reana. See video jäetakse välja."
 
+msgctxt "queue.pauseAll"
+msgid "Pause All"
+msgstr "Peata kõik"
+
 msgctxt "queue.pauseAllTitle"
 msgid "Pause every active download and stop new ones from starting"
 msgstr "Peata kõik aktiivsed allalaadimised ja takista uute algust"
@@ -1430,6 +1766,38 @@ msgstr "Peata kõik aktiivsed allalaadimised ja takista uute algust"
 msgctxt "queue.pausedBanner"
 msgid "The queue is paused — waiting items won't start until you resume it"
 msgstr "Järjekord on peatatud – ootel üksused ei käivitu, kuni selle jätkate"
+
+msgctxt "queue.quickAdd.cancel"
+msgid "Cancel"
+msgstr "Loobu"
+
+msgctxt "queue.quickAdd.confirm"
+msgid "Add to queue"
+msgstr "Lisa järjekorda"
+
+msgctxt "queue.quickAdd.description"
+msgid "Downloads it with the profile in force. The URL screen is where a download is set up in full."
+msgstr "Laaditakse alla kehtiva profiiliga. URL-i kuval saab allalaadimise seadistada üksikasjalikult."
+
+msgctxt "queue.quickAdd.placeholder"
+msgid "https://www.youtube.com/watch?v=…"
+msgstr "https://www.youtube.com/watch?v=…"
+
+msgctxt "queue.quickAdd.profileLabel"
+msgid "Downloads with"
+msgstr "Laaditakse alla profiiliga"
+
+msgctxt "queue.quickAdd.title"
+msgid "Add a link to the queue"
+msgstr "Lisa link järjekorda"
+
+msgctxt "queue.quickAdd.urlLabel"
+msgid "Link"
+msgstr "Link"
+
+msgctxt "queue.resumeAll"
+msgid "Resume All"
+msgstr "Jätka kõiki"
 
 msgctxt "queue.resumeAllTitle"
 msgid "Resume paused downloads and let the queue keep going"
@@ -1439,17 +1807,105 @@ msgctxt "queue.resumeQueueAction"
 msgid "Resume queue"
 msgstr "Jätka järjekorda"
 
-msgctxt "queue.selectedActionsLabel"
-msgid "Selected items"
-msgstr "Valitud üksused"
+#. Plural form "one" for et: used for counts like 1.
+msgctxt "queue.retryFailed_one"
+msgid "Retry Failed ({{count}})"
+msgstr "Proovi ebaõnnestunut uuesti ({{count}})"
 
-msgctxt "queue.selectionSummary"
-msgid "{{selected}} selected · {{total}} total"
-msgstr "{{selected}} valitud · {{total}} kokku"
+#. Plural form "other" for et: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "queue.retryFailed_other"
+msgid "Retry Failed ({{count}})"
+msgstr "Proovi ebaõnnestunuid uuesti ({{count}})"
+
+msgctxt "queue.select.all"
+msgid "Select every download shown"
+msgstr "Vali kõik kuvatud allalaadimised"
+
+msgctxt "queue.select.clear"
+msgid "Clear"
+msgstr "Tühjenda"
+
+#. Plural form "one" for et: used for counts like 1.
+msgctxt "queue.select.count_one"
+msgid "{{count}} selected"
+msgstr "{{count}} valitud"
+
+#. Plural form "other" for et: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "queue.select.count_other"
+msgid "{{count}} selected"
+msgstr "{{count}} valitud"
+
+msgctxt "queue.select.row"
+msgid "Select {{title}}"
+msgstr "Vali {{title}}"
+
+msgctxt "queue.sort.addedDesc"
+msgid "Newest first"
+msgstr "Uusimad enne"
+
+msgctxt "queue.sort.label"
+msgid "Sort the queue"
+msgstr "Sordi järjekord"
+
+msgctxt "queue.sort.progressDesc"
+msgid "Progress"
+msgstr "Edenemine"
+
+msgctxt "queue.sort.sizeDesc"
+msgid "Largest size"
+msgstr "Suurim maht"
+
+msgctxt "queue.sort.statusAsc"
+msgid "Status"
+msgstr "Olek"
+
+msgctxt "queue.sort.titleAsc"
+msgid "Title A–Z"
+msgstr "Pealkiri A–Z"
+
+msgctxt "queue.statusGroup.active"
+msgid "Active"
+msgstr "Aktiivsed"
+
+msgctxt "queue.statusGroup.all"
+msgid "All"
+msgstr "Kõik"
+
+msgctxt "queue.statusGroup.done"
+msgid "Completed"
+msgstr "Lõpetatud"
+
+msgctxt "queue.statusGroup.error"
+msgid "Error"
+msgstr "Tõrge"
+
+msgctxt "queue.statusGroup.paused"
+msgid "Paused"
+msgstr "Peatatud"
+
+msgctxt "queue.statusStrip.build"
+msgid "Creelbox {{version}}"
+msgstr "Creelbox {{version}}"
+
+msgctxt "queue.statusStrip.profile"
+msgid "Profile: {{name}}"
+msgstr "Profiil: {{name}}"
+
+msgctxt "queue.statusStrip.switchProfile"
+msgid "Change the profile in force: {{name}}"
+msgstr "Muuda kehtivat profiili: {{name}}"
+
+msgctxt "queue.summaryBar"
+msgid "{{active}} active • {{paused}} paused • {{done}} completed • {{error}} errors"
+msgstr "{{active}} aktiivne • {{paused}} peatatud • {{done}} lõpetatud • {{error}} tõrget"
 
 msgctxt "queue.tabLabel"
 msgid "Downloads"
 msgstr "Allalaadimised"
+
+msgctxt "queue.table.actions"
+msgid "Actions"
+msgstr "Toimingud"
 
 msgctxt "queue.table.added"
 msgid "Added"
@@ -1543,6 +1999,28 @@ msgctxt "queue.tabTip"
 msgid "Downloads live in the Downloads tab now — open it anytime to track progress."
 msgstr "Allalaadimised asuvad nüüd vahekaardil Allalaadimised – avage see igal ajal edenemise jälgimiseks."
 
+#. Plural form "one" for et: used for counts like 1.
+msgctxt "queue.totalCount_one"
+msgid "{{count}} total"
+msgstr "{{count}} kokku"
+
+#. Plural form "other" for et: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "queue.totalCount_other"
+msgid "{{count}} total"
+msgstr "{{count}} kokku"
+
+msgctxt "queue.view.cards"
+msgid "Show as cards"
+msgstr "Kuva kaartidena"
+
+msgctxt "queue.view.label"
+msgid "How downloads are shown"
+msgstr "Kuidas allalaadimisi kuvatakse"
+
+msgctxt "queue.view.table"
+msgid "Show as a table"
+msgstr "Kuva tabelina"
+
 msgctxt "releaseNotes.continue"
 msgid "Continue"
 msgstr "Jätka"
@@ -1614,6 +2092,14 @@ msgstr "Kontrollige oma internetiühendust ja proovige uuesti."
 msgctxt "repair.causes.downloadFailed.title"
 msgid "Couldn't download what Creelbox needs"
 msgstr "Creelbox vajaliku allalaadimine ebaõnnestus"
+
+msgctxt "repair.causes.downloadStalled.body"
+msgid "Your connection to the download server is too slow or keeps dropping. Try again."
+msgstr "Teie ühendus allalaadimisserveriga on liiga aeglane või katkeb pidevalt. Proovige uuesti."
+
+msgctxt "repair.causes.downloadStalled.title"
+msgid "The download stopped moving"
+msgstr "Allalaadimine jäi seisma"
 
 msgctxt "repair.causes.extractFailed.body"
 msgid "Try again to download it fresh."
@@ -1722,10 +2208,6 @@ msgstr "Seadistamine peatus"
 msgctxt "repair.title"
 msgid "Setup needs your help"
 msgstr "Seadistamine vajab teie abi"
-
-msgctxt "selectionOrder.editorTitle"
-msgid "How this profile picks"
-msgstr "Kuidas see profiil valib"
 
 msgctxt "selectionOrder.rank.aacFileType.label"
 msgid "AAC audio"
@@ -1918,6 +2400,316 @@ msgstr "Miks see?"
 msgctxt "selectionOrder.whyTitle"
 msgid "Why the profile picked this"
 msgstr "Miks profiil selle valis"
+
+msgctxt "settings.appearance.aboutDesc"
+msgid "Version and licence, sharing, and telling us what is wrong."
+msgstr "Versioon ja litsents, jagamine ning vigadest teatamine."
+
+msgctxt "settings.appearance.language"
+msgid "Language"
+msgstr "Keel"
+
+msgctxt "settings.appearance.languageDesc"
+msgid "Creelbox speaks fifty."
+msgstr "Creelbox räägib viiekümnes keeles."
+
+msgctxt "settings.appearance.theme"
+msgid "Theme"
+msgstr "Kujundus"
+
+msgctxt "settings.appearance.themeCycleSub"
+msgid "The rail button cycles the same setting"
+msgstr "Külgriba nupp vahetab sama sätet"
+
+msgctxt "settings.appearance.themeDarkSub"
+msgid "Creelbox dark ink"
+msgstr "Creelboxi tume tint"
+
+msgctxt "settings.appearance.themeDesc"
+msgid "Follow the system, or pick light or dark. The rail button cycles the same setting."
+msgstr "Järgige süsteemi või valige hele või tume kujundus. Külgriba nupp vahetab sama sätet."
+
+msgctxt "settings.appearance.themeLightSub"
+msgid "Clean mint & white"
+msgstr "Puhas münt ja valge"
+
+msgctxt "settings.appearance.themeSystemSub"
+msgid "Follow OS appearance"
+msgstr "Järgi OS-i välimust"
+
+msgctxt "settings.appearance.zoom"
+msgid "Interface size"
+msgstr "Liidese suurus"
+
+msgctxt "settings.appearance.zoomDesc"
+msgid "Scales every screen."
+msgstr "Skaleerib iga ekraani."
+
+msgctxt "settings.autoSaved"
+msgid "Auto-saved"
+msgstr "Automaatselt salvestatud"
+
+msgctxt "settings.behavior.reportsFootnote"
+msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
+msgstr "Paneb teie logid ja rakenduse andmed ühte faili kausta Allalaadimised, mis on valmis GitHubi probleemiaruandele lisamiseks. Teie kasutajakausta nimi eemaldatakse; videolingid ja pealkirjad jäävad alles."
+
+msgctxt "settings.files.resetDefault"
+msgid "Reset default"
+msgstr "Lähtesta vaikeväärtus"
+
+msgctxt "settings.groups.about"
+msgid "About Creelbox"
+msgstr "Teave Creelboxi kohta"
+
+msgctxt "settings.groups.appearance"
+msgid "Appearance"
+msgstr "Välimus"
+
+msgctxt "settings.groups.atOnce"
+msgid "At the same time"
+msgstr "Üheaegselt"
+
+msgctxt "settings.groups.connection"
+msgid "Connection"
+msgstr "Ühendus"
+
+msgctxt "settings.groups.cookies"
+msgid "Cookies"
+msgstr "Küpsised"
+
+msgctxt "settings.groups.explore"
+msgid "Explore"
+msgstr "Avasta"
+
+msgctxt "settings.groups.failures"
+msgid "When something goes wrong"
+msgstr "Kui midagi läheb valesti"
+
+msgctxt "settings.groups.files"
+msgid "Names and folders"
+msgstr "Nimed ja kaustad"
+
+msgctxt "settings.groups.media"
+msgid "Media preferences"
+msgstr "Meediaeelistused"
+
+msgctxt "settings.groups.pacing"
+msgid "Pacing"
+msgstr "Tempo"
+
+msgctxt "settings.groups.playlists"
+msgid "Playlists"
+msgstr "Esitusloendid"
+
+msgctxt "settings.groups.shortcut"
+msgid "Shortcut"
+msgstr "Kiirklahv"
+
+msgctxt "settings.groups.speed"
+msgid "Speed"
+msgstr "Kiirus"
+
+msgctxt "settings.groups.whileRunning"
+msgid "While it runs"
+msgstr "Töötamise ajal"
+
+msgctxt "settings.nav.about"
+msgid "About"
+msgstr "Teave"
+
+msgctxt "settings.nav.appearance"
+msgid "Appearance"
+msgstr "Välimus"
+
+msgctxt "settings.nav.behavior"
+msgid "Behaviour"
+msgstr "Käitumine"
+
+msgctxt "settings.nav.cookies"
+msgid "Cookies"
+msgstr "Küpsised"
+
+msgctxt "settings.nav.downloads"
+msgid "Downloads"
+msgstr "Allalaadimised"
+
+msgctxt "settings.nav.explore"
+msgid "Explore"
+msgstr "Avasta"
+
+msgctxt "settings.nav.files"
+msgid "Files and folders"
+msgstr "Failid ja kaustad"
+
+msgctxt "settings.nav.heading"
+msgid "Settings"
+msgstr "Sätted"
+
+msgctxt "settings.nav.label"
+msgid "Settings sections"
+msgstr "Sätete jaotised"
+
+msgctxt "settings.nav.network"
+msgid "Network"
+msgstr "Võrk"
+
+msgctxt "settings.nav.playlists"
+msgid "Playlists"
+msgstr "Esitusloendid"
+
+msgctxt "settings.nav.profiles"
+msgid "Profiles"
+msgstr "Profiilid"
+
+msgctxt "settings.navGroup.browser"
+msgid "Browser & Auth"
+msgstr "Brauser ja autentimine"
+
+msgctxt "settings.navGroup.engine"
+msgid "Engine & Network"
+msgstr "Mootor ja võrk"
+
+msgctxt "settings.navGroup.general"
+msgid "General"
+msgstr "Üldine"
+
+msgctxt "settings.navGroup.system"
+msgid "System"
+msgstr "Süsteem"
+
+msgctxt "settings.navPill.all"
+msgid "All"
+msgstr "Kõik"
+
+msgctxt "settings.navPill.hidden"
+msgid "Hidden"
+msgstr "Peidetud"
+
+msgctxt "settings.navPill.off"
+msgid "Off"
+msgstr "Väljas"
+
+msgctxt "settings.network.pacingValuesSub"
+msgid "Values are in seconds"
+msgstr "Väärtused on sekundites"
+
+msgctxt "settings.savedFlash"
+msgid "Saved ✓"
+msgstr "Salvestatud ✓"
+
+msgctxt "settings.search.clear"
+msgid "Clear"
+msgstr "Tühjenda"
+
+msgctxt "settings.search.empty"
+msgid "Nothing in settings matches “{{query}}”."
+msgstr "Sätetes ei vasta miski päringule „{{query}}“."
+
+msgctxt "settings.search.placeholder"
+msgid "Search settings… (Ctrl+F)"
+msgstr "Otsi sätetest… (Ctrl+F)"
+
+#. Plural form "one" for et: used for counts like 1.
+msgctxt "settings.search.resultsCount_one"
+msgid "Matched {{count}} section — edit directly below."
+msgstr "Leiti {{count}} jaotis — muutke otse allpool."
+
+#. Plural form "other" for et: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "settings.search.resultsCount_other"
+msgid "Matched {{count}} sections — edit directly below."
+msgstr "Leiti {{count}} jaotist — muutke otse allpool."
+
+msgctxt "settings.search.resultsHeading"
+msgid "Search results for “{{query}}”"
+msgstr "Otsingutulemused päringule „{{query}}“"
+
+msgctxt "settings.sections.about.lede"
+msgid "What this is, and how to tell us something about it."
+msgstr "Mis see on ja kuidas meile sellest teada anda."
+
+msgctxt "settings.sections.about.title"
+msgid "About"
+msgstr "Teave"
+
+msgctxt "settings.sections.appearance.lede"
+msgid "How the window looks and what language it speaks."
+msgstr "Kuidas aken välja näeb ja mis keelt see räägib."
+
+msgctxt "settings.sections.appearance.title"
+msgid "Appearance"
+msgstr "Välimus"
+
+msgctxt "settings.sections.behavior.lede"
+msgid "What the app does while it runs, and what it leaves behind."
+msgstr "Mida rakendus töötamise ajal teeb ja mida alles jätab."
+
+msgctxt "settings.sections.behavior.title"
+msgid "Behaviour"
+msgstr "Käitumine"
+
+msgctxt "settings.sections.cookies.lede"
+msgid "How Creelbox proves to a site that you are signed in."
+msgstr "Kuidas Creelbox tõestab saidile, et olete sisse logitud."
+
+msgctxt "settings.sections.cookies.title"
+msgid "Cookies"
+msgstr "Küpsised"
+
+msgctxt "settings.sections.downloads.lede"
+msgid "How many things run at once, and what happens when one fails."
+msgstr "Kui palju asju korraga töötab ja mis juhtub, kui mõni ebaõnnestub."
+
+msgctxt "settings.sections.downloads.title"
+msgid "Downloads"
+msgstr "Allalaadimised"
+
+msgctxt "settings.sections.explore.lede"
+msgid "The browser built into Creelbox, and the sign-in it keeps."
+msgstr "Creelboxi sisseehitatud brauser ja selle hoitav sisselogimine."
+
+msgctxt "settings.sections.explore.title"
+msgid "Explore"
+msgstr "Avasta"
+
+msgctxt "settings.sections.files.lede"
+msgid "What a finished download is called and where it lands."
+msgstr "Kuidas lõpetatud allalaadimine nimetatakse ja kuhu see salvestatakse."
+
+msgctxt "settings.sections.files.title"
+msgid "Files and folders"
+msgstr "Failid ja kaustad"
+
+msgctxt "settings.sections.network.lede"
+msgid "How requests leave this machine, and how fast they go out."
+msgstr "Kuidas päringud sellest arvutist väljuvad ja kui kiiresti need liiguvad."
+
+msgctxt "settings.sections.network.title"
+msgid "Network"
+msgstr "Võrk"
+
+msgctxt "settings.sections.playlists.lede"
+msgid "How much of a long list Creelbox looks at before you choose."
+msgstr "Kui suurt osa pikast loendist Creelbox enne teie valikut vaatab."
+
+msgctxt "settings.sections.playlists.title"
+msgid "Playlists"
+msgstr "Esitusloendid"
+
+msgctxt "settings.sections.profiles.lede"
+msgid "Which track and which picture Creelbox reaches for first."
+msgstr "Millise raja ja pildi Creelbox esimesena valib."
+
+msgctxt "settings.sections.profiles.title"
+msgid "Profiles"
+msgstr "Profiilid"
+
+msgctxt "settings.stepper.decrease"
+msgid "Fewer: {{label}}"
+msgstr "Vähem: {{label}}"
+
+msgctxt "settings.stepper.increase"
+msgid "More: {{label}}"
+msgstr "Rohkem: {{label}}"
 
 msgctxt "share.copied"
 msgid "Copied!"
@@ -2121,6 +2913,10 @@ msgctxt "status.retryingTransfer"
 msgid "Connection stalled, retrying ({{attempt}}/{{total}})…"
 msgstr "Ühendus soikus, proovin uuesti ({{attempt}}/{{total}})…"
 
+msgctxt "status.retryingWithoutSignIn"
+msgid "Trying again without your Explore sign-in…"
+msgstr "Proovin uuesti ilma teie Avasta sisselogimiseta…"
+
 msgctxt "status.signingInWithExplore"
 msgid "Signing in with your Explore account…"
 msgstr "Sisselogimine teie Avasta kontoga…"
@@ -2219,6 +3015,22 @@ msgctxt "tray.tooltip"
 msgid "Creelbox"
 msgstr "Creelbox"
 
+msgctxt "update.availablePill"
+msgid "v{{version}} ready"
+msgstr "v{{version}} valmis"
+
+msgctxt "update.checkFailed"
+msgid "Could not check for updates"
+msgstr "Uuendusi ei õnnestunud kontrollida"
+
+msgctxt "update.checkForUpdates"
+msgid "Check for updates"
+msgstr "Kontrolli uuendusi"
+
+msgctxt "update.checking"
+msgid "Checking…"
+msgstr "Kontrollimine…"
+
 msgctxt "update.copied"
 msgid "Copied command to clipboard"
 msgstr "Käsk kopeeriti lõikelauale"
@@ -2242,6 +3054,10 @@ msgstr "Laadi alla DMG ↗"
 msgctxt "update.downloading"
 msgid "Downloading…"
 msgstr "Allalaadimine…"
+
+msgctxt "update.downloadingPercent"
+msgid "Downloading {{percent}}%"
+msgstr "Allalaadimine {{percent}}%"
 
 msgctxt "update.install"
 msgid "Install & Restart"
@@ -2283,6 +3099,10 @@ msgctxt "update.upgrading"
 msgid "Upgrading…"
 msgstr "Uuendamine…"
 
+msgctxt "update.upToDate"
+msgid "Up to date"
+msgstr "Ajakohane"
+
 #. Plural form "one" for et: used for counts like 1.
 msgctxt "videoCard.chapters_one"
 msgid "{{count}} chapter"
@@ -2298,12 +3118,12 @@ msgid "Loading…"
 msgstr "Laadimine…"
 
 msgctxt "videoCodec.auto"
-msgid "Auto"
-msgstr "Automaatne"
+msgid "Auto (AV1 first)"
+msgstr "Automaatne (AV1 esimesena)"
 
 msgctxt "videoCodec.description"
-msgid "Which codec to take first among streams of the same height. Auto keeps yt-dlp's own order, which favours AV1, the smallest; H.264 plays on older TVs and phones."
-msgstr "Millist koodekit eelistada sama kõrgusega voogude seas. Automaatne jätab yt-dlp enda järjekorra, mis eelistab väikseimat, AV1; H.264 töötab vanemates teleritest ja telefonides."
+msgid "Which codec to take first among streams of the same height. Auto keeps Creelbox's order: AV1 first, the smallest files, then VP9; H.264 plays on older TVs and phones."
+msgstr "Millist koodekit eelistada sama kõrgusega voogude seas. Automaatne säilitab Creelboxi järjekorra: esmalt AV1, väikseimad failid, seejärel VP9; H.264 töötab vanemates telerites ja telefonides."
 
 msgctxt "videoCodec.h264"
 msgid "H.264 first"
@@ -2321,43 +3141,99 @@ msgctxt "videoCodec.vp9"
 msgid "VP9 first"
 msgstr "VP9 esimesena"
 
-msgctxt "wizard.bulk.acceptedCount"
-msgid "Ready"
-msgstr "Valmis"
+msgctxt "wizard.blueprint.batchFootnote"
+msgid "Each video resolves your chosen tier independently"
+msgstr "Iga video lahendab valitud astme eraldi"
 
-msgctxt "wizard.bulk.description"
-msgid "Paste video, playlist, channel, search, or audio URLs. Creelbox will clean duplicates before queueing."
-msgstr "Kleepige video-, esitusloendi-, kanali-, otsingu- või heli-URL-id. Creelbox puhastab dubleerivad enne järjekorda lisamist."
+msgctxt "wizard.blueprint.collagePill"
+msgid "{{selected}} / {{total}} videos"
+msgstr "{{selected}} / {{total}} videot"
 
-msgctxt "wizard.bulk.emptyPreview"
-msgid "Paste one or more URLs to preview the batch."
-msgstr "Partii eelvaate nägemiseks kleepige üks või mitu URL-i."
+msgctxt "wizard.blueprint.downloadNow"
+msgid "Download Now"
+msgstr "Laadi kohe alla"
 
-msgctxt "wizard.bulk.ignoredCount"
-msgid "Ignored"
-msgstr "Eiratud"
+msgctxt "wizard.blueprint.items"
+msgid "Items"
+msgstr "Üksused"
 
-msgctxt "wizard.bulk.needsAtLeastOne"
-msgid "Add at least one supported URL to continue."
-msgstr "Jätkamiseks lisage vähemalt üks toetatud URL."
+msgctxt "wizard.blueprint.itemsCount"
+msgid "{{selected}} of {{total}} videos"
+msgstr "{{selected}} / {{total}} videot"
 
-msgctxt "wizard.bulk.reject.duplicate"
-msgid "Duplicate"
-msgstr "Duplikaat"
+msgctxt "wizard.blueprint.loadedCount"
+msgid "Playlist ({{count}} loaded)"
+msgstr "Esitusloend ({{count}} laaditud)"
 
-msgctxt "wizard.bulk.textareaLabel"
-msgid "URL list"
-msgstr "URL-ide loend"
+msgctxt "wizard.blueprint.mixedProfiles"
+msgid "Mixed profiles ({{count}})"
+msgstr "Mitu profiili ({{count}})"
 
-msgctxt "wizard.bulk.textareaPlaceholder"
-msgid ""
-"https://example.com/video-1\n"
-"https://example.com/video-2\n"
-"https://example.com/video-3"
-msgstr ""
-"https://video.example/one\n"
-"https://video.example/two\n"
-"https://video.example/three"
+msgctxt "wizard.blueprint.none"
+msgid "None"
+msgstr "Puudub"
+
+msgctxt "wizard.blueprint.noneSelected"
+msgid "None selected"
+msgstr "Midagi pole valitud"
+
+msgctxt "wizard.blueprint.off"
+msgid "Off"
+msgstr "Väljas"
+
+msgctxt "wizard.blueprint.perItem"
+msgid "Per item"
+msgstr "Üksuse kohta"
+
+msgctxt "wizard.blueprint.perProfileFolders"
+msgid "Each profile's folder"
+msgstr "Iga profiili kaust"
+
+msgctxt "wizard.blueprint.pillWithSize"
+msgid "Blueprint · {{size}}"
+msgstr "Kavand · {{size}}"
+
+msgctxt "wizard.blueprint.probedReady"
+msgid "Probed & ready"
+msgstr "Kontrollitud ja valmis"
+
+#. Plural form "one" for et: used for counts like 1.
+msgctxt "wizard.blueprint.queueNowCount_one"
+msgid "Queue {{count}} Item Now"
+msgstr "Pane {{count}} üksus kohe järjekorda"
+
+#. Plural form "other" for et: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.blueprint.queueNowCount_other"
+msgid "Queue {{count}} Items Now"
+msgstr "Pane {{count}} üksust kohe järjekorda"
+
+msgctxt "wizard.blueprint.sbChapters"
+msgid "Chapters"
+msgstr "Peatükid"
+
+msgctxt "wizard.blueprint.sbRemove"
+msgid "Remove"
+msgstr "Eemalda"
+
+msgctxt "wizard.blueprint.sbWithCount"
+msgid "{{mode}} ({{count}})"
+msgstr "{{mode}} ({{count}})"
+
+msgctxt "wizard.blueprint.singleFootnote"
+msgid "Uses your chosen format and save options"
+msgstr "Kasutab teie valitud vormingut ja salvestussätteid"
+
+msgctxt "wizard.blueprint.singleItem"
+msgid "1 video"
+msgstr "1 video"
+
+msgctxt "wizard.blueprint.singleTag"
+msgid "Single"
+msgstr "Üksik"
+
+msgctxt "wizard.blueprint.trigger"
+msgid "Blueprint"
+msgstr "Kavand"
 
 msgctxt "wizard.bulk.title"
 msgid "Bulk URLs"
@@ -2437,10 +3313,6 @@ msgctxt "wizard.confirm.labelVideo"
 msgid "Video"
 msgstr "Video"
 
-msgctxt "wizard.confirm.landIn"
-msgid "Your file will land in"
-msgstr "Teie fail salvestatakse kausta"
-
 #. Plural form "one" for et: used for counts like 1.
 msgctxt "wizard.confirm.landInMultiProfile_one"
 msgid "It'll land in the destination below"
@@ -2469,13 +3341,15 @@ msgctxt "wizard.confirm.profileBreakdownHeading"
 msgid "Profiles in this batch"
 msgstr "Selle partii profiilid"
 
-msgctxt "wizard.confirm.pullIt"
-msgid "Pull it! ↓"
-msgstr "Lae alla! ↓"
+#. Plural form "one" for et: used for counts like 1.
+msgctxt "wizard.confirm.queueCountButton_one"
+msgid "Queue {{count}} Item"
+msgstr "Pane {{count}} üksus järjekorda"
 
-msgctxt "wizard.confirm.pullItTooltip"
-msgid "Skips the queue — starts now, runs alongside other active downloads"
-msgstr "Jätab järjekorra vahele – algab kohe ja töötab koos teiste aktiivsete allalaadimistega"
+#. Plural form "other" for et: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.confirm.queueCountButton_other"
+msgid "Queue {{count}} Items"
+msgstr "Pane {{count}} üksust järjekorda"
 
 msgctxt "wizard.confirm.readyHeadline"
 msgid "Ready to pull it in!"
@@ -2533,6 +3407,10 @@ msgctxt "wizard.folder.pictures"
 msgid "Pictures"
 msgstr "Pildid"
 
+msgctxt "wizard.folder.subfolder.hint"
+msgid "Keeps playlists and batches cleanly organized"
+msgstr "Hoiab esitusloendid ja partiid korrastatuna"
+
 msgctxt "wizard.folder.subfolder.invalid"
 msgid "Folder name has invalid characters"
 msgstr "Kausta nimes on kehtetuid märke"
@@ -2548,6 +3426,14 @@ msgstr "Salvesta alamkausta"
 msgctxt "wizard.folder.videos"
 msgid "Movies"
 msgstr "Filmid"
+
+msgctxt "wizard.footer.skipToSave"
+msgid "Skip to Save & Queue"
+msgstr "Liigu salvestamise ja järjekorra juurde"
+
+msgctxt "wizard.footer.stepProgress"
+msgid "Step {{current}} of {{total}}"
+msgstr "Samm {{current}} / {{total}}"
 
 msgctxt "wizard.formats.audio"
 msgid "Audio"
@@ -2598,6 +3484,14 @@ msgstr "Päring oli piiratud"
 msgctxt "wizard.formats.botWall.retryCta"
 msgid "Retry"
 msgstr "Proovi uuesti"
+
+msgctxt "wizard.formats.codecFilter.all"
+msgid "All"
+msgstr "Kõik"
+
+msgctxt "wizard.formats.codecFilter.label"
+msgid "Show one codec"
+msgstr "Kuva üks koodek"
 
 msgctxt "wizard.formats.convert.bitrate"
 msgid "Bitrate"
@@ -3035,25 +3929,53 @@ msgctxt "wizard.formats.savesAs.reset"
 msgid "WebM can't hold {{codec}}, so the file type went back to Auto."
 msgstr "WebM ei mahuta koodekit {{codec}}, seega naasis failitüüp väärtusele Automaatne."
 
-msgctxt "wizard.formats.savesAs.value"
-msgid "Saves as .{{ext}}"
-msgstr "Salvestatakse kui .{{ext}}"
-
 msgctxt "wizard.formats.sizeUnknown"
 msgid "Size unknown"
 msgstr "Suurus teadmata"
 
-msgctxt "wizard.formats.skipToConfirm"
-msgid "Skip to confirm"
-msgstr "Jätka kinnitamiseni"
-
-msgctxt "wizard.formats.skipToConfirmTooltip"
-msgid "Uses your saved preferences for all remaining steps. To change a setting, continue step by step instead — your choice will be saved for next time."
-msgstr "Kasutab kõigi ülejäänud sammude jaoks teie salvestatud eelistusi. Sätte muutmiseks jätkake hoopis samm-sammult – teie valik salvestatakse järgmiseks korraks."
-
 msgctxt "wizard.formats.sniffing"
 msgid "Sniffing out the best formats for you…"
 msgstr "Otsin teile parimaid vorminguid…"
+
+msgctxt "wizard.formats.table.bitrate"
+msgid "Bitrate"
+msgstr "Bitikiirus"
+
+msgctxt "wizard.formats.table.choose"
+msgid "Choose a stream"
+msgstr "Valige voog"
+
+msgctxt "wizard.formats.table.codec"
+msgid "Codec"
+msgstr "Koodek"
+
+msgctxt "wizard.formats.table.details"
+msgid "Details"
+msgstr "Üksikasjad"
+
+msgctxt "wizard.formats.table.fps"
+msgid "FPS"
+msgstr "FPS"
+
+msgctxt "wizard.formats.table.notes"
+msgid "Notes"
+msgstr "Märkused"
+
+msgctxt "wizard.formats.table.quality"
+msgid "Quality"
+msgstr "Kvaliteet"
+
+msgctxt "wizard.formats.table.range"
+msgid "Range"
+msgstr "Vahemik"
+
+msgctxt "wizard.formats.table.resolution"
+msgid "Resolution"
+msgstr "Eraldusvõime"
+
+msgctxt "wizard.formats.table.size"
+msgid "Size"
+msgstr "Suurus"
 
 msgctxt "wizard.formats.total"
 msgid "Total"
@@ -3066,6 +3988,14 @@ msgstr "Video"
 msgctxt "wizard.formats.withAudio"
 msgid "with audio"
 msgstr "heliga"
+
+msgctxt "wizard.header.backToExplore"
+msgid "Explore"
+msgstr "Avasta"
+
+msgctxt "wizard.header.backToUrlDeck"
+msgid "URL Deck"
+msgstr "URL-i paneel"
 
 msgctxt "wizard.listPrompt.backgroundHint"
 msgid "With {{profileName}}. If it has more than {{count}} videos, Downloads asks how many."
@@ -3182,6 +4112,14 @@ msgstr "Seadistage ainult avatud video. Loendit ei laadita."
 msgctxt "wizard.listPrompt.withProfile"
 msgid "With {{profileName}}"
 msgstr "Profiiliga {{profileName}}"
+
+msgctxt "wizard.options.outputTitle"
+msgid "Output & Metadata Options"
+msgstr "Väljundi ja metaandmete valikud"
+
+msgctxt "wizard.options.sponsorBlockTitle"
+msgid "SponsorBlock Filtering"
+msgstr "SponsorBlocki filtreerimine"
 
 msgctxt "wizard.output.embedChapters.description"
 msgid "Chapter markers navigable in any modern player."
@@ -3431,6 +4369,14 @@ msgctxt "wizard.playlist.headingGeneric"
 msgid "Videos to download"
 msgstr "Allalaaditavad videod"
 
+msgctxt "wizard.playlist.inlineBatchDefault"
+msgid "Batch default"
+msgstr "Partii vaikeväärtus"
+
+msgctxt "wizard.playlist.inlineProfilesToggle"
+msgid "Inline per-item profiles"
+msgstr "Üksusepõhised profiilid reas"
+
 #. Plural form "one" for et: used for counts like 1.
 msgctxt "wizard.playlist.itemCount_one"
 msgid "{{count}} video"
@@ -3440,26 +4386,6 @@ msgstr "{{count}} video"
 msgctxt "wizard.playlist.itemCount_other"
 msgid "{{count}} videos"
 msgstr "{{count}} videot"
-
-#. Plural form "one" for et: used for counts like 1.
-msgctxt "wizard.playlist.itemCountAudio_one"
-msgid "{{count}} track"
-msgstr "{{count}} lugu"
-
-#. Plural form "other" for et: used for counts like 0, 2, 3, 4, 5, 6.
-msgctxt "wizard.playlist.itemCountAudio_other"
-msgid "{{count}} tracks"
-msgstr "{{count}} lugu"
-
-#. Plural form "one" for et: used for counts like 1.
-msgctxt "wizard.playlist.itemCountBulk_one"
-msgid "{{count}} URL"
-msgstr "{{count}} URL"
-
-#. Plural form "other" for et: used for counts like 0, 2, 3, 4, 5, 6.
-msgctxt "wizard.playlist.itemCountBulk_other"
-msgid "{{count}} URLs"
-msgstr "{{count}} URL-i"
 
 msgctxt "wizard.playlist.loadingItems"
 msgid "Fetching playlist…"
@@ -3533,6 +4459,10 @@ msgctxt "wizard.playlist.rangeApply"
 msgid "Apply range"
 msgstr "Rakenda vahemik"
 
+msgctxt "wizard.playlist.rangeApplyShort"
+msgid "Apply"
+msgstr "Rakenda"
+
 msgctxt "wizard.playlist.rangeFrom"
 msgid "From"
 msgstr "Alates"
@@ -3565,19 +4495,33 @@ msgctxt "wizard.playlist.restore"
 msgid "Restore"
 msgstr "Taasta"
 
+msgctxt "wizard.playlist.rowSelectionTip"
+msgid "Tip: Click any row to toggle selection"
+msgstr "Nipp: valiku lülitamiseks klõpsake mis tahes real"
+
+msgctxt "wizard.playlist.searchClear"
+msgid "Clear search"
+msgstr "Tühjenda otsing"
+
+msgctxt "wizard.playlist.searchEmptyDesc"
+msgid "Try another keyword or clear the filter to show all loaded items."
+msgstr "Kõigi laaditud üksuste nägemiseks proovige teist märksõna või tühjendage filter."
+
+msgctxt "wizard.playlist.searchEmptyTitle"
+msgid "No matching items"
+msgstr "Vastavaid üksusi pole"
+
+msgctxt "wizard.playlist.searchPlaceholder"
+msgid "Filter playlist tracks by song, artist, or URL…"
+msgstr "Filtreeri esitusloendi lugusid laulu, esitaja või URL-i järgi…"
+
 msgctxt "wizard.playlist.selectAll"
 msgid "Select all"
 msgstr "Vali kõik"
 
-#. Plural form "one" for et: used for counts like 1.
-msgctxt "wizard.playlist.selectedCount_one"
-msgid "{{count}} selected"
-msgstr "{{count}} valitud"
-
-#. Plural form "other" for et: used for counts like 0, 2, 3, 4, 5, 6.
-msgctxt "wizard.playlist.selectedCount_other"
-msgid "{{count}} selected"
-msgstr "{{count}} valitud"
+msgctxt "wizard.playlist.selectedTotalTag"
+msgid "{{selected}} of {{total}} selected"
+msgstr "{{selected}} / {{total}} valitud"
 
 msgctxt "wizard.playlist.selectNone"
 msgid "Select none"
@@ -3586,6 +4530,10 @@ msgstr "Tühista valik"
 msgctxt "wizard.playlist.sortApi"
 msgid "Playlist order"
 msgstr "Esitusloendi järjekord"
+
+msgctxt "wizard.playlist.sortDurationAsc"
+msgid "Shortest"
+msgstr "Lühimad"
 
 msgctxt "wizard.playlist.sortFetchingDates"
 msgid "Fetching upload dates…"
@@ -3652,6 +4600,10 @@ msgstr "{{count}} üksus"
 msgctxt "wizard.playlistPresets.itemCount_other"
 msgid "{{count}} items"
 msgstr "{{count}} üksust"
+
+msgctxt "wizard.playlistPresets.selectedCount"
+msgid "{{count}} selected"
+msgstr "{{count}} valitud"
 
 msgctxt "wizard.playlistPresets.subhead"
 msgid "Each video resolves the chosen tier independently — heterogeneous playlists work without surprises."
@@ -3720,10 +4672,6 @@ msgstr "Muuda globaalset"
 msgctxt "wizard.profileEditor.action.chooseFolder"
 msgid "Choose destination folder"
 msgstr "Vali sihtkaust"
-
-msgctxt "wizard.profileEditor.action.chooseIcon"
-msgid "Choose profile icon"
-msgstr "Vali profiili ikoon"
 
 msgctxt "wizard.profileEditor.action.removeLanguage"
 msgid "Remove {{code}}"
@@ -3853,6 +4801,10 @@ msgctxt "wizard.profileEditor.dialogTitle"
 msgid "Download Profile"
 msgstr "Allalaadimisprofiil"
 
+msgctxt "wizard.profileEditor.dialogTitleNamed"
+msgid "Edit profile — {{profileName}}"
+msgstr "Muuda profiili — {{profileName}}"
+
 msgctxt "wizard.profileEditor.error.changeGlobalDestination"
 msgid "Could not change global destination."
 msgstr "Globaalset sihtkohta ei õnnestunud muuta."
@@ -3889,10 +4841,6 @@ msgctxt "wizard.profileEditor.field.languages"
 msgid "Languages"
 msgstr "Keeled"
 
-msgctxt "wizard.profileEditor.field.name"
-msgid "Profile name"
-msgstr "Profiili nimi"
-
 msgctxt "wizard.profileEditor.field.nameAndIcon"
 msgid "Profile name and icon"
 msgstr "Profiili nimi ja ikoon"
@@ -3904,6 +4852,14 @@ msgstr "Algne heli"
 msgctxt "wizard.profileEditor.field.overridePath"
 msgid "Profile override path"
 msgstr "Profiili alistuse tee"
+
+msgctxt "wizard.profileEditor.field.pinToUrl"
+msgid "Pin to URL quick profiles"
+msgstr "Kinnita URL-i kiirprofiilidele"
+
+msgctxt "wizard.profileEditor.field.pinToUrlHint"
+msgid "Show in the 1-click switch bar on the URL screen (max {{count}})"
+msgstr "Kuva URL-i kuval ühe klõpsu vahetusribal (maks {{count}})"
 
 msgctxt "wizard.profileEditor.field.quality"
 msgid "Quality"
@@ -3953,6 +4909,10 @@ msgctxt "wizard.profileEditor.goal.smartTv.tag"
 msgid "MP4 · H.264"
 msgstr "MP4 · H.264"
 
+msgctxt "wizard.profileEditor.howProfilePicks"
+msgid "How this profile picks"
+msgstr "Kuidas see profiil valib"
+
 msgctxt "wizard.profileEditor.icon.archive"
 msgid "Archive"
 msgstr "Arhiiv"
@@ -3992,6 +4952,10 @@ msgstr "Taskuhääling"
 msgctxt "wizard.profileEditor.icon.video"
 msgid "Video"
 msgstr "Video"
+
+msgctxt "wizard.profileEditor.iconSelected"
+msgid "Icon: {{label}}"
+msgstr "Ikoon: {{label}}"
 
 msgctxt "wizard.profileEditor.mediaMode.audioOnly.description"
 msgid "Music or podcasts"
@@ -4041,14 +5005,6 @@ msgctxt "wizard.profileEditor.note.subtitlesOnly"
 msgid "This profile queues subtitle files only. Video, audio, SponsorBlock, and media conversion are skipped."
 msgstr "See profiil lisab järjekorda ainult subtiitrifailid. Video, heli, SponsorBlock ja meediateisendus jäetakse vahele."
 
-msgctxt "wizard.profileEditor.panel.advanced.description"
-msgid "Profiles inherit the global destination unless you set a profile override."
-msgstr "Profiilid pärivad globaalse sihtkoha, kui te profiili alistust ei määra."
-
-msgctxt "wizard.profileEditor.panel.advanced.title"
-msgid "Advanced options"
-msgstr "Täpsemad valikud"
-
 msgctxt "wizard.profileEditor.panel.downloadType.description"
 msgid "Choose the primary way you want to download."
 msgstr "Valige peamine allalaadimisviis."
@@ -4056,6 +5012,14 @@ msgstr "Valige peamine allalaadimisviis."
 msgctxt "wizard.profileEditor.panel.downloadType.title"
 msgid "Download type"
 msgstr "Allalaadimise tüüp"
+
+msgctxt "wizard.profileEditor.panel.extras.description"
+msgid "The extra files this profile writes, and the parts it skips."
+msgstr "Lisafailid, mille see profiil salvestab, ja osad, mille see vahele jätab."
+
+msgctxt "wizard.profileEditor.panel.extras.title"
+msgid "Extras"
+msgstr "Lisad"
 
 msgctxt "wizard.profileEditor.panel.identity.description"
 msgid "Name and icon shown in Quick Download, Bulk URLs, and profile lists."
@@ -4078,6 +5042,14 @@ msgstr "{{count}} lubatud"
 msgctxt "wizard.profileEditor.panel.output.title"
 msgid "Output options"
 msgstr "Väljundi valikud"
+
+msgctxt "wizard.profileEditor.panel.saving.description"
+msgid "Where this profile saves, and the name each file takes."
+msgstr "Kuhu see profiil salvestab ja millise nime iga fail saab."
+
+msgctxt "wizard.profileEditor.panel.saving.title"
+msgid "Where it saves"
+msgstr "Kuhu salvestatakse"
 
 msgctxt "wizard.profileEditor.panel.sponsorBlock.title"
 msgid "SponsorBlock"
@@ -4131,6 +5103,34 @@ msgctxt "wizard.profileEditor.subtitleSource.manualOnly"
 msgid "Manual only"
 msgstr "Ainult käsitsi"
 
+msgctxt "wizard.profileEditor.tabBadge.audio"
+msgid "Audio"
+msgstr "Heli"
+
+msgctxt "wizard.profileEditor.tabBadge.best"
+msgid "Best"
+msgstr "Parim"
+
+msgctxt "wizard.profileEditor.tabBadge.subtitles"
+msgid "Subs"
+msgstr "Subt"
+
+msgctxt "wizard.profileEditor.tabs.basics"
+msgid "Basics & Media"
+msgstr "Põhiandmed ja meedia"
+
+msgctxt "wizard.profileEditor.tabs.extras"
+msgid "Extras & SB"
+msgstr "Lisad ja SB"
+
+msgctxt "wizard.profileEditor.tabs.save"
+msgid "Where it saves"
+msgstr "Kuhu salvestatakse"
+
+msgctxt "wizard.profileEditor.tabs.subtitles"
+msgid "Subtitles"
+msgstr "Subtiitrid"
+
 msgctxt "wizard.profileSwitchRow.helpAria"
 msgid "{{label}} help"
 msgstr "{{label}} – abi"
@@ -4158,14 +5158,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.areas.subtitles"
 msgid "subtitles"
 msgstr "subtiitrid"
-
-msgctxt "wizard.review.callout.body"
-msgid "Subtitles, SponsorBlock, extras like the thumbnail, folder and file name used to be separate steps. Click a row to change it."
-msgstr "Subtiitrid, SponsorBlock, lisad nagu pisipilt, kaust ja failinimi olid varem eraldi sammud. Muutmiseks klõpsake real."
-
-msgctxt "wizard.review.callout.title"
-msgid "All the other settings are on this page now"
-msgstr "Kõik muud sätted on nüüd siin lehel"
 
 msgctxt "wizard.review.changed"
 msgid "Changed from {{profile}}: {{areas}}. Applies to this download only."
@@ -4214,10 +5206,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.rows.subtitles"
 msgid "Subtitles"
 msgstr "Subtiitrid"
-
-msgctxt "wizard.review.rowsHeading"
-msgid "Everything else"
-msgstr "Kõik muu"
 
 msgctxt "wizard.review.save.action"
 msgid "Save profile"
@@ -4355,9 +5343,17 @@ msgctxt "wizard.steps.folder"
 msgid "Save"
 msgstr "Salvesta"
 
+msgctxt "wizard.steps.formatAndQuality"
+msgid "Format & Quality"
+msgstr "Vorming ja kvaliteet"
+
 msgctxt "wizard.steps.formats"
 msgid "Format"
 msgstr "Vorming"
+
+msgctxt "wizard.steps.options"
+msgid "SponsorBlock & Output"
+msgstr "SponsorBlock ja väljund"
 
 msgctxt "wizard.steps.output"
 msgid "Output"
@@ -4383,6 +5379,10 @@ msgctxt "wizard.steps.review"
 msgid "Review"
 msgstr "Ülevaade"
 
+msgctxt "wizard.steps.saveAndQueue"
+msgid "Save & Queue"
+msgstr "Salvestamine ja järjekord"
+
 msgctxt "wizard.steps.sponsorblock"
 msgid "SponsorBlock"
 msgstr "SponsorBlock"
@@ -4394,6 +5394,10 @@ msgstr "Subtiitrid"
 msgctxt "wizard.steps.url"
 msgid "URL"
 msgstr "URL"
+
+msgctxt "wizard.stepsNav"
+msgid "Download steps"
+msgstr "Allalaadimise sammud"
 
 msgctxt "wizard.subtitles.autoAssNote"
 msgid "Auto-captions will be saved as SRT instead of ASS — for YouTube videos they're cleaned of rolling-cue duplication, which our ASS converter can't replicate yet."
@@ -4463,13 +5467,53 @@ msgctxt "wizard.subtitles.sectionManual"
 msgid "Manual"
 msgstr "Käsitsi"
 
+msgctxt "wizard.summary.estimated"
+msgid "Estimated"
+msgstr "Hinnanguliselt"
+
+msgctxt "wizard.summary.extras"
+msgid "Extras"
+msgstr "Lisad"
+
+msgctxt "wizard.summary.format"
+msgid "Format"
+msgstr "Vorming"
+
+msgctxt "wizard.summary.label"
+msgid "What this download will do"
+msgstr "Mida see allalaadimine teeb"
+
+msgctxt "wizard.summary.notSet"
+msgid "Not set"
+msgstr "Määramata"
+
+msgctxt "wizard.summary.savingTo"
+msgid "Saving to"
+msgstr "Salvestatakse kausta"
+
+msgctxt "wizard.summary.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "wizard.summary.subtitles"
+msgid "Subtitles"
+msgstr "Subtiitrid"
+
+msgctxt "wizard.summary.unknownSize"
+msgid "Not known"
+msgstr "Teadmata"
+
+msgctxt "wizard.summary.untitled"
+msgid "Not probed yet"
+msgstr "Veel kontrollimata"
+
 msgctxt "wizard.tabsNavAria"
 msgid "Download profile navigation"
 msgstr "Allalaadimisprofiili navigeerimine"
 
-msgctxt "wizard.url.advanced"
-msgid "Advanced"
-msgstr "Täpsemalt"
+msgctxt "wizard.title"
+msgid "Interactive Download"
+msgstr "Interaktiivne allalaadimine"
 
 msgctxt "wizard.url.autoRemoveCompleted.description"
 msgid "Takes a download off the Downloads list a few seconds after it finishes. The files stay in your folder; failed and cancelled downloads stay in the list."
@@ -4490,14 +5534,6 @@ msgstr "Proovi ebaõnnestunud allalaadimisi uuesti"
 msgctxt "wizard.url.autoRetry.unit"
 msgid "times"
 msgstr "korda"
-
-msgctxt "wizard.url.bulkButton"
-msgid "Bulk URLs"
-msgstr "Hulgi-URL-id"
-
-msgctxt "wizard.url.bulkTooltip"
-msgid "Add and queue multiple URLs."
-msgstr "Lisa ja pane järjekorda mitu URL-i."
 
 msgctxt "wizard.url.clearAria"
 msgid "Clear URL"
@@ -4523,10 +5559,6 @@ msgctxt "wizard.url.clipboard.readFailed"
 msgid "Couldn't read the clipboard — paste the link into the field instead"
 msgstr "Lõikelauda ei õnnestunud lugeda – kleepige link selle asemel väljale"
 
-msgctxt "wizard.url.clipboard.replacedLink"
-msgid "Replaced with copied link"
-msgstr "Asendati kopeeritud lingiga"
-
 msgctxt "wizard.url.clipboard.toggle"
 msgid "Watch clipboard"
 msgstr "Jälgi lõikelauda"
@@ -4534,10 +5566,6 @@ msgstr "Jälgi lõikelauda"
 msgctxt "wizard.url.clipboard.toggleDescription"
 msgid "Auto-fill the URL field when you copy a video link."
 msgstr "Täidab URL-välja automaatselt, kui kopeerite videolingi."
-
-msgctxt "wizard.url.clipboard.undo"
-msgid "Undo"
-msgstr "Võta tagasi"
 
 msgctxt "wizard.url.closeToTray.toggle"
 msgid "Hide to tray on close"
@@ -4603,10 +5631,6 @@ msgctxt "wizard.url.cookies.enabledButNoFile"
 msgid "Pick a file to use cookies"
 msgstr "Küpsiste kasutamiseks valige fail"
 
-msgctxt "wizard.url.cookies.exploreDescription"
-msgid "Uses your Explore sign-in only when a download needs it."
-msgstr "Kasutab teie Avasta sisselogimist ainult siis, kui allalaadimine seda vajab."
-
 msgctxt "wizard.url.cookies.exploreDisabled"
 msgid "The Explore tab is off, so downloads don't use your Explore sign-in. Turn it on under Explore below."
 msgstr "Vahekaart Avasta on väljas, seega allalaadimised ei kasuta teie Avasta sisselogimist. Lülitage see sisse allpool jaotises Avasta."
@@ -4635,6 +5659,22 @@ msgctxt "wizard.url.cookies.placeholder"
 msgid "No file selected"
 msgstr "Faili pole valitud"
 
+msgctxt "wizard.url.cookies.profileHelp"
+msgid "For a browser that isn't listed, like Floorp, Helium or Falkon, pick the one it's built on (Firefox or Chromium) and choose its profile folder. If you don't see the folder, type its path in the folder dialog."
+msgstr "Brauseri puhul, mida loendis pole (nt Floorp, Helium või Falkon), valige brauser, millel see põhineb (Firefox või Chromium), ning valige selle profiilikaust. Kui te kausta ei näe, tippige selle tee kaustadialoogi."
+
+msgctxt "wizard.url.cookies.profileHiddenLinux"
+msgid "Profile folders are hidden: press Ctrl+H in the folder dialog to show them."
+msgstr "Profiilikaustad on peidetud: nende kuvamiseks vajutage kaustadialoogis Ctrl+H."
+
+msgctxt "wizard.url.cookies.profileLabel"
+msgid "Profile folder (optional)"
+msgstr "Profiilikaust (valikuline)"
+
+msgctxt "wizard.url.cookies.profilePlaceholder"
+msgid "The browser's default profile"
+msgstr "Brauseri vaikeprofiil"
+
 msgctxt "wizard.url.cookies.recommended"
 msgid "Recommended"
 msgstr "Soovitatav"
@@ -4642,6 +5682,14 @@ msgstr "Soovitatav"
 msgctxt "wizard.url.cookies.risk"
 msgid "Risk: a cookies.txt contains every logged-in session for that browser — keep it private."
 msgstr "Risk: cookies.txt sisaldab kõiki selle brauseri sisselogitud seansse – hoidke see privaatsena."
+
+msgctxt "wizard.url.cookies.signInStoppedWorking"
+msgid "{{site}} stopped working with your sign-in"
+msgstr "{{site}} lõpetas teie sisselogimisega töötamise"
+
+msgctxt "wizard.url.cookies.signInStoppedWorkingDetail"
+msgid "Downloads from {{site}} now run signed out. Sign in to {{site}} again in <explore>Explore</explore>, and Creelbox will use it."
+msgstr "Allalaadimised saidilt {{site}} toimuvad nüüd välja logituna. Logige saidil {{site}} uuesti sisse vahekaardil <explore>Avasta</explore> ja Creelbox kasutab seda."
 
 msgctxt "wizard.url.cookies.sourceBrowser"
 msgid "Browser"
@@ -4666,6 +5714,192 @@ msgstr "Väljas"
 msgctxt "wizard.url.cookies.toggleDescription"
 msgid "Helps with videos your own account can watch, like your private videos."
 msgstr "Aitab videote puhul, mida Teie enda konto näeb, näiteks Teie privaatsed videod."
+
+msgctxt "wizard.url.cookies.useSignInAgain"
+msgid "Use my sign-in again"
+msgstr "Kasuta minu sisselogimist uuesti"
+
+msgctxt "wizard.url.deck.allProfiles"
+msgid "All {{count}} profiles & custom"
+msgstr "Kõik {{count}} profiili ja kohandatud"
+
+msgctxt "wizard.url.deck.autoDownloadHint"
+msgid "A link you copy starts straight away with {{profileName}}"
+msgstr "Kopeeritud link käivitub kohe profiiliga {{profileName}}"
+
+msgctxt "wizard.url.deck.autoDownloadTitle"
+msgid "Auto-download copied links"
+msgstr "Laadi kopeeritud lingid automaatselt alla"
+
+msgctxt "wizard.url.deck.batchPlaceholder"
+msgid "Paste multiple URLs (one per line) — Creelbox automatically removes duplicates…"
+msgstr "Kleepige mitu URL-i (üks rea kohta) — Creelbox eemaldab duplikaadid automaatselt…"
+
+#. Plural form "one" for et: used for counts like 1.
+msgctxt "wizard.url.deck.batchPull_one"
+msgid "Pull {{count}} URL"
+msgstr "Laadi {{count}} URL"
+
+#. Plural form "other" for et: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.batchPull_other"
+msgid "Pull {{count}} URLs"
+msgstr "Laadi {{count}} URL-i"
+
+#. Plural form "one" for et: used for counts like 1.
+msgctxt "wizard.url.deck.batchReady_one"
+msgid "Ready {{count}} URL"
+msgstr "Valmis {{count}} URL"
+
+#. Plural form "other" for et: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.batchReady_other"
+msgid "Ready {{count}} URLs"
+msgstr "Valmis {{count}} URL-i"
+
+msgctxt "wizard.url.deck.batchRemove"
+msgid "Remove {{url}}"
+msgstr "Eemalda {{url}}"
+
+msgctxt "wizard.url.deck.batchScope"
+msgid "Applies the active profile to every item"
+msgstr "Rakendab aktiivse profiili igale üksusele"
+
+msgctxt "wizard.url.deck.clipboardDismiss"
+msgid "Dismiss"
+msgstr "Sule"
+
+msgctxt "wizard.url.deck.clipboardTitle"
+msgid "Link on clipboard"
+msgstr "Link lõikelaual"
+
+msgctxt "wizard.url.deck.clipboardUse"
+msgid "Use link"
+msgstr "Kasuta linki"
+
+#. Plural form "one" for et: used for counts like 1.
+msgctxt "wizard.url.deck.dedupe_one"
+msgid "{{count}} duplicate cleaned"
+msgstr "{{count}} duplikaat eemaldatud"
+
+#. Plural form "other" for et: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.dedupe_other"
+msgid "{{count}} duplicates cleaned"
+msgstr "{{count}} duplikaati eemaldatud"
+
+msgctxt "wizard.url.deck.headingAccent"
+msgid "pull it clean."
+msgstr "laadige puhtalt alla."
+
+msgctxt "wizard.url.deck.headingLead"
+msgid "Drop a link,"
+msgstr "Lisage link,"
+
+msgctxt "wizard.url.deck.modeBatch"
+msgid "Batch Paste"
+msgstr "Hulgikleepimine"
+
+msgctxt "wizard.url.deck.modeLabel"
+msgid "One link or a list"
+msgstr "Üks link või loend"
+
+msgctxt "wizard.url.deck.modeSmart"
+msgid "Smart URL"
+msgstr "Nutikas URL"
+
+msgctxt "wizard.url.deck.output"
+msgid "Output"
+msgstr "Väljund"
+
+#. Plural form "one" for et: used for counts like 1.
+msgctxt "wizard.url.deck.peekEntries_one"
+msgid "{{count}} item"
+msgstr "{{count}} üksus"
+
+#. Plural form "other" for et: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.peekEntries_other"
+msgid "{{count}} items"
+msgstr "{{count}} üksust"
+
+msgctxt "wizard.url.deck.peekFailed"
+msgid "Could not read this link. The buttons below still work."
+msgstr "Seda linki ei õnnestunud lugeda. Allolevad nupud töötavad endiselt."
+
+msgctxt "wizard.url.deck.peekLooking"
+msgid "Reading the link…"
+msgstr "Lingi lugemine…"
+
+msgctxt "wizard.url.deck.peekPickTracks"
+msgid "Pick tracks"
+msgstr "Vali rajad"
+
+msgctxt "wizard.url.deck.peekSizeApprox"
+msgid "~{{size}} est."
+msgstr "~{{size}} hinnang."
+
+msgctxt "wizard.url.deck.peekWillPull"
+msgid "Will pull: {{what}}"
+msgstr "Laaditakse alla: {{what}}"
+
+msgctxt "wizard.url.deck.pinnedDockCount"
+msgid "{{used}} / {{total}} pinned"
+msgstr "{{used}} / {{total}} kinnitatud"
+
+msgctxt "wizard.url.deck.pinnedDockMeta"
+msgid "Drag cards here to reorder • Click pin on any profile below"
+msgstr "Ümberjärjestamiseks lohistage kaarte siia • Klõpsake mis tahes alloleval profiilil kinnitusnuppu"
+
+msgctxt "wizard.url.deck.pinnedDockTitle"
+msgid "URL quick profiles — 1-click switch"
+msgstr "URL-i kiirprofiilid — ühe klõpsuga vahetus"
+
+msgctxt "wizard.url.deck.placeholder"
+msgid "Paste any URL — or multiple links (one per line)…"
+msgstr "Kleepige mis tahes URL — või mitu linki (üks rea kohta)…"
+
+msgctxt "wizard.url.deck.pullsClear"
+msgid "Clear completed"
+msgstr "Tühjenda lõpetatud"
+
+#. Plural form "one" for et: used for counts like 1.
+msgctxt "wizard.url.deck.pullsMore_one"
+msgid "{{count}} more in Downloads"
+msgstr "Veel {{count}} jaotises Allalaadimised"
+
+#. Plural form "other" for et: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.pullsMore_other"
+msgid "{{count}} more in Downloads"
+msgstr "Veel {{count}} jaotises Allalaadimised"
+
+msgctxt "wizard.url.deck.pullsOpen"
+msgid "Open Downloads"
+msgstr "Ava Allalaadimised"
+
+msgctxt "wizard.url.deck.pullsTitle"
+msgid "Active & recent pulls"
+msgstr "Aktiivsed ja hiljutised allalaadimised"
+
+msgctxt "wizard.url.deck.quickProfiles"
+msgid "Quick profiles — 1-click switch"
+msgstr "Kiirprofiilid — ühe klõpsuga vahetus"
+
+msgctxt "wizard.url.deck.ready"
+msgid "YouTube & 2,000+ sites ready"
+msgstr "YouTube ja üle 2000 saidi on valmis"
+
+msgctxt "wizard.url.deck.smartDisabledHint"
+msgid "Batch mode stays on while multiple links are in the box."
+msgstr "Hulgirežiim jääb sisselülitatuks, kuni väljal on mitu linki."
+
+msgctxt "wizard.url.deck.subtitle"
+msgid "Paste a single video, playlist, or multiple URLs — Creelbox adapts automatically."
+msgstr "Kleepige üksik video, esitusloend või mitu URL-i — Creelbox kohandub automaatselt."
+
+msgctxt "wizard.url.deck.switchProfile"
+msgid "Switch profile"
+msgstr "Vaheta profiili"
+
+msgctxt "wizard.url.deck.title"
+msgid "URL stream deck"
+msgstr "URL-i voopaneel"
 
 msgctxt "wizard.url.downloadConnections.description"
 msgid "Speeds up large downloads by fetching several parts of a video at once. Higher values raise the chance a site limits you."
@@ -4787,14 +6021,6 @@ msgctxt "wizard.url.hotkey.reset"
 msgid "Reset to default"
 msgstr "Lähtesta vaikeväärtusele"
 
-msgctxt "wizard.url.hotkey.sectionDescription"
-msgid "Download whatever link you copy, from any app, without opening Creelbox."
-msgstr "Laadige alla iga kopeeritud link mis tahes rakendusest, Creelboxt avamata."
-
-msgctxt "wizard.url.hotkey.sectionTitle"
-msgid "Global hotkey"
-msgstr "Globaalne kiirklahv"
-
 msgctxt "wizard.url.hotkey.test"
 msgid "Test"
 msgstr "Testi"
@@ -4843,17 +6069,9 @@ msgctxt "wizard.url.limitRate.off"
 msgid "Off"
 msgstr "Väljas"
 
-msgctxt "wizard.url.mascotBusy"
-msgid "Downloading in the background… I can multitask 😎"
-msgstr "Allalaadimine taustal… Oskan mitut asja korraga 😎"
-
 msgctxt "wizard.url.mascotCollection"
 msgid "Quick queues loaded items with {{profileName}}. Interactive lets you inspect or select items first."
 msgstr "Kiire paneb laaditud üksused järjekorda profiiliga {{profileName}}. Interaktiivne laseb üksusi enne uurida või valida."
-
-msgctxt "wizard.url.mascotIdle"
-msgid "Drop a link and let Creelbox pull it ✨"
-msgstr "Kleepige link ja las Creelbox selle alla laeb ✨"
 
 msgctxt "wizard.url.mascotSingle"
 msgid "Quick starts one download with {{profileName}}. Use Interactive for one-off changes."
@@ -4955,17 +6173,9 @@ msgctxt "wizard.url.openedLink.added"
 msgid "Link opened in Creelbox"
 msgstr "Link avati Creelboxs"
 
-msgctxt "wizard.url.openedLink.replaced"
-msgid "Replaced with the link opened in Creelbox"
-msgstr "Asendati Creelboxs avatud lingiga"
-
 msgctxt "wizard.url.pasteLink"
 msgid "Paste link"
 msgstr "Kleebi link"
-
-msgctxt "wizard.url.placeholder"
-msgid "https://..."
-msgstr "https://..."
 
 msgctxt "wizard.url.playlistProbeLimit.current"
 msgid "Current limit: {{count}} items"
@@ -5091,9 +6301,17 @@ msgctxt "wizard.url.playlistScope.to"
 msgid "to"
 msgstr "kuni"
 
+msgctxt "wizard.url.profile.active"
+msgid "Active"
+msgstr "Aktiivne"
+
 msgctxt "wizard.url.profile.activeLabel"
 msgid "Active profile"
 msgstr "Aktiivne profiil"
+
+msgctxt "wizard.url.profile.activeUnpinned"
+msgid "Active: {{profileName}} (not pinned)"
+msgstr "Aktiivne: {{profileName}} (pole kinnitatud)"
 
 msgctxt "wizard.url.profile.badgeBuiltIn"
 msgid "Built-in"
@@ -5107,9 +6325,21 @@ msgctxt "wizard.url.profile.badgeDisabled"
 msgid "Hidden"
 msgstr "Peidetud"
 
+msgctxt "wizard.url.profile.badgeGlobal"
+msgid "Global"
+msgstr "Globaalne"
+
 msgctxt "wizard.url.profile.badgeModified"
 msgid "Modified"
 msgstr "Muudetud"
+
+msgctxt "wizard.url.profile.badgeOff"
+msgid "Off"
+msgstr "Väljas"
+
+msgctxt "wizard.url.profile.badgeOn"
+msgid "On"
+msgstr "Sees"
 
 msgctxt "wizard.url.profile.builtinName.audio-only"
 msgid "Audio only"
@@ -5163,9 +6393,37 @@ msgctxt "wizard.url.profile.builtinName.subtitles-only"
 msgid "Subtitles only"
 msgstr "Ainult subtiitrid"
 
+msgctxt "wizard.url.profile.capabilityOverride"
+msgid "Override"
+msgstr "Alistus"
+
+msgctxt "wizard.url.profile.capabilitySponsorBlock"
+msgid "SB"
+msgstr "SB"
+
+msgctxt "wizard.url.profile.capabilitySubtitles"
+msgid "+Subs"
+msgstr "+Subt"
+
 msgctxt "wizard.url.profile.changeGlobalDestination"
 msgid "Change global destination"
 msgstr "Muuda globaalset sihtkohta"
+
+msgctxt "wizard.url.profile.chooseFolder"
+msgid "Choose another folder…"
+msgstr "Vali muu kaust…"
+
+msgctxt "wizard.url.profile.custom"
+msgid "Custom"
+msgstr "Kohandatud"
+
+msgctxt "wizard.url.profile.density.grid"
+msgid "Grid view"
+msgstr "Ruudustikvaade"
+
+msgctxt "wizard.url.profile.density.list"
+msgid "Compact list"
+msgstr "Kompaktne loend"
 
 msgctxt "wizard.url.profile.destinationDetail.global"
 msgid "Using global destination"
@@ -5199,17 +6457,61 @@ msgctxt "wizard.url.profile.editActive"
 msgid "Edit active profile"
 msgstr "Muuda aktiivset profiili"
 
-msgctxt "wizard.url.profile.enableHint"
-msgid "Hidden profiles stay here but disappear from every profile picker."
-msgstr "Peidetud profiilid jäävad siia, kuid kaovad kõigist profiilivalijatest."
+msgctxt "wizard.url.profile.emptySlotHint"
+msgid "Pin below"
+msgstr "Kinnitage allpool"
+
+msgctxt "wizard.url.profile.emptySlotTitle"
+msgid "Slot #{{index}}"
+msgstr "Koht #{{index}}"
 
 msgctxt "wizard.url.profile.enableToggleAria"
 msgid "Show profile in pickers: {{profileName}}"
 msgstr "Kuva profiil valijates: {{profileName}}"
 
+msgctxt "wizard.url.profile.filter.all"
+msgid "All"
+msgstr "Kõik"
+
+msgctxt "wizard.url.profile.filter.audio"
+msgid "Audio & subs"
+msgstr "Heli ja subtiitrid"
+
+msgctxt "wizard.url.profile.filter.custom"
+msgid "Custom"
+msgstr "Kohandatud"
+
+msgctxt "wizard.url.profile.filter.hidden"
+msgid "Hidden"
+msgstr "Peidetud"
+
+msgctxt "wizard.url.profile.filter.pinned"
+msgid "Pinned to URL"
+msgstr "Kinnitatud URL-ile"
+
+msgctxt "wizard.url.profile.filter.video"
+msgid "Video"
+msgstr "Video"
+
+msgctxt "wizard.url.profile.hidden"
+msgid "Hidden"
+msgstr "Peidetud"
+
+msgctxt "wizard.url.profile.hiddenToggle"
+msgid "Hidden"
+msgstr "Peidetud"
+
 msgctxt "wizard.url.profile.lastEnabledHint"
 msgid "Keep at least one profile available."
 msgstr "Jätke vähemalt üks profiil saadavale."
+
+msgctxt "wizard.url.profile.libraryEmpty"
+msgid "No profile matches that."
+msgstr "Ükski profiil ei vasta sellele."
+
+msgctxt "wizard.url.profile.libraryEmptyClear"
+msgid "Clear search and filter"
+msgstr "Tühjenda otsing ja filter"
 
 msgctxt "wizard.url.profile.manageProfiles"
 msgid "Manage profiles"
@@ -5222,6 +6524,10 @@ msgstr "Muutke kiirallalaadimise, hulgi-URL-ide ja esitusloendite aktiivset prof
 msgctxt "wizard.url.profile.menuTitle"
 msgid "Switch profile"
 msgstr "Vaheta profiili"
+
+msgctxt "wizard.url.profile.modified"
+msgid "Modified"
+msgstr "Muudetud"
 
 msgctxt "wizard.url.profile.movableProfile"
 msgid "movable profile"
@@ -5259,29 +6565,49 @@ msgctxt "wizard.url.profile.outputMissing"
 msgid "This profile saves to a folder that isn't set. Choose a folder in the profile, or set it back to the default."
 msgstr "See profiil salvestab kausta, mida pole määratud. Valige profiilis kaust või lähtestage see vaikeväärtusele."
 
-msgctxt "wizard.url.profile.panelDescription"
-msgid "Create, select, edit, or remove reusable download setups."
-msgstr "Looge, valige, muutke või eemaldage taaskasutatavaid allalaadimisseadistusi."
-
 msgctxt "wizard.url.profile.panelTitle"
 msgid "Download Profiles"
 msgstr "Allalaadimisprofiilid"
+
+msgctxt "wizard.url.profile.pinAria"
+msgid "Pin {{profileName}} to the URL screen"
+msgstr "Kinnita {{profileName}} URL-i kuvale"
+
+msgctxt "wizard.url.profile.pinnedFull"
+msgid "The URL screen shows {{count}} at a time. Pin more and they wait for a free slot."
+msgstr "URL-i kuval näidatakse korraga {{count}}. Kinnitage rohkem ja need ootavad vaba kohta."
+
+msgctxt "wizard.url.profile.previewOnUrl"
+msgid "Preview on URL screen"
+msgstr "Eelvaade URL-i kuval"
 
 msgctxt "wizard.url.profile.remove"
 msgid "Remove"
 msgstr "Eemalda"
 
-msgctxt "wizard.url.profile.reorderHint"
-msgid "Drag a profile to move it. Every profile picker follows this order."
-msgstr "Lohistage profiil teisaldamiseks. Kõik profiilivalijad järgivad seda järjekorda."
-
 msgctxt "wizard.url.profile.reset"
 msgid "Reset"
 msgstr "Lähtesta"
 
+msgctxt "wizard.url.profile.resetOrder"
+msgid "Reset order"
+msgstr "Lähtesta järjekord"
+
 msgctxt "wizard.url.profile.savesTo"
 msgid "Saves to"
 msgstr "Salvestab kausta"
+
+msgctxt "wizard.url.profile.searchLabel"
+msgid "Search profiles"
+msgstr "Otsi profiile"
+
+msgctxt "wizard.url.profile.searchPlaceholder"
+msgid "Search profiles, 4K, H.264…"
+msgstr "Otsi profiile, 4K, H.264…"
+
+msgctxt "wizard.url.profile.selected"
+msgid "Selected"
+msgstr "Valitud"
 
 msgctxt "wizard.url.profile.switchAria"
 msgid "Switch download profile: {{profileName}}"
@@ -5290,6 +6616,30 @@ msgstr "Vaheta allalaadimisprofiili: {{profileName}}"
 msgctxt "wizard.url.profile.switchTitle"
 msgid "Switch download profile"
 msgstr "Vaheta allalaadimisprofiili"
+
+msgctxt "wizard.url.profile.unpinAria"
+msgid "Unpin {{profileName}} from the URL screen"
+msgstr "Eemalda {{profileName}} kinnitus URL-i kuvalt"
+
+msgctxt "wizard.url.profile.urlSlot"
+msgid "URL #{{index}}"
+msgstr "URL #{{index}}"
+
+msgctxt "wizard.url.profile.use"
+msgid "Use"
+msgstr "Kasuta"
+
+msgctxt "wizard.url.profile.useGlobalFolder"
+msgid "Use the global folder"
+msgstr "Kasuta globaalset kausta"
+
+msgctxt "wizard.url.profile.visible"
+msgid "Visible"
+msgstr "Nähtav"
+
+msgctxt "wizard.url.profile.visibleBadge"
+msgid "{{visible}} visible • {{pinned}} pinned to URL"
+msgstr "{{visible}} nähtav • {{pinned}} URL-ile kinnitatud"
 
 msgctxt "wizard.url.proxy.clear"
 msgid "Clear"
@@ -5342,54 +6692,6 @@ msgstr "Saada anonüümseid elusolekuaruandeid ja seadistusaruandeid"
 msgctxt "wizard.url.reports.toggleDescription"
 msgid "No tracking. Once a day, an anonymous heartbeat sends the app version, install channel, OS, language, country and roughly how long ago Creelbox was installed, so we can count active and new users. When Creelbox sets up or updates its download engine or media tools, it also reports whether that worked and roughly how long it took. No IDs, URLs, video titles or filenames."
 msgstr "Jälgimist pole. Kord päevas saadab anonüümne elusolekusignaal rakenduse versiooni, paigalduskanali, operatsioonisüsteemi, keele, riigi ja umbkaudu selle, kui kaua aega tagasi Creelbox paigaldati, et saaksime aktiivseid ja uusi kasutajaid kokku lugeda. Kui Creelbox seadistab või uuendab allalaadimismootorit või meediatööriistu, teatab see ka, kas see õnnestus ja umbkaudu kui kaua see aega võttis. Ei mingeid ID-sid, URL-e, videopealkirju ega failinimesid."
-
-msgctxt "wizard.url.settings.behaviorDescription"
-msgid "Global behavior that affects profile-driven downloads too."
-msgstr "Globaalne käitumine, mis mõjutab ka profiilipõhiseid allalaadimisi."
-
-msgctxt "wizard.url.settings.behaviorHeading"
-msgid "Download behavior"
-msgstr "Allalaadimise käitumine"
-
-msgctxt "wizard.url.settings.inputHeading"
-msgid "Input"
-msgstr "Sisend"
-
-msgctxt "wizard.url.style.aurora.description"
-msgid "Glass panels over a moving sky. Needs graphics acceleration."
-msgstr "Klaaspaneelid liikuva taeva kohal. Vajab graafikakiirendust."
-
-msgctxt "wizard.url.style.aurora.label"
-msgid "Aurora"
-msgstr "Aurora"
-
-msgctxt "wizard.url.style.minimal.description"
-msgid "Solid, quiet surfaces. Runs light on any computer."
-msgstr "Ühtlased, vaiksed pinnad. Töötab kergelt igas arvutis."
-
-msgctxt "wizard.url.style.minimal.label"
-msgid "Minimal"
-msgstr "Minimaalne"
-
-msgctxt "wizard.url.style.modeDescription"
-msgid "Both styles come in light and dark."
-msgstr "Mõlemad stiilid on olemas heleda ja tumedana."
-
-msgctxt "wizard.url.style.modeLabel"
-msgid "Style"
-msgstr "Stiil"
-
-msgctxt "wizard.url.style.panelDescription"
-msgid "How Creelbox looks. Switch between light and dark in the footer."
-msgstr "Kuidas Creelbox välja näeb. Heleda ja tumeda vahel lülitate jaluses."
-
-msgctxt "wizard.url.style.panelTitle"
-msgid "Appearance"
-msgstr "Välimus"
-
-msgctxt "wizard.url.style.unavailableNotice"
-msgid "{{style}} needs graphics acceleration, which isn't available right now, so Creelbox is showing {{fallback}}."
-msgstr "{{style}} vajab graafikakiirendust, mis pole praegu saadaval, seega kuvab Creelbox stiili {{fallback}}."
 
 msgctxt "wizard.url.tabs.profiles"
 msgid "Profiles"

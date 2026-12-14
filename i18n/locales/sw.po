@@ -11,21 +11,37 @@ msgctxt "about.button"
 msgid "About"
 msgstr "Kuhusu"
 
+msgctxt "about.forkNotice"
+msgid "Built on a GPLv3 project by Antonio Orionus. Independent of it, and not endorsed by its author."
+msgstr "Imejengwa juu ya mradi wa GPLv3 wa Antonio Orionus. Inajitegemea na haijaidhinishwa na mwandishi wake."
+
 msgctxt "about.githubLink"
 msgid "GitHub"
 msgstr "GitHub"
 
+msgctxt "about.headlineSubtitle"
+msgid "Downloader with a browser built in"
+msgstr "Kipakuzi chenye kivinjari kilichojengewa ndani"
+
 msgctxt "about.licenseLine"
-msgid "GPLv3 · by Antonio Orionus"
-msgstr "GPLv3 · na Antonio Orionus"
+msgid "GPLv3 · by Mohamed Fayis Elayodath"
+msgstr "GPLv3 · na Mohamed Fayis Elayodath"
+
+msgctxt "about.meta"
+msgid "Version {{version}} • Free & Open Source • Windows, macOS & Linux"
+msgstr "Toleo {{version}} • Bure na Chanzo Wazi • Windows, macOS na Linux"
 
 msgctxt "about.openTitle"
 msgid "About Creelbox"
 msgstr "Kuhusu Creelbox"
 
+msgctxt "about.reportIssue"
+msgid "Report an issue"
+msgstr "Ripoti tatizo"
+
 msgctxt "about.tagline"
-msgid "Fast, friendly downloader for YouTube and 2000+ other sites."
-msgstr "Kipakua cha haraka na rahisi kwa YouTube na tovuti nyingine 2000+."
+msgid "Paste a link, or browse to it. YouTube and 2000+ other sites."
+msgstr "Bandika kiungo, au vinjari kukifikia. YouTube na tovuti nyingine 2000+."
 
 msgctxt "about.thirdPartyNotices"
 msgid "View third-party notices"
@@ -70,14 +86,6 @@ msgstr "Kumbukumbu"
 msgctxt "app.saveDiagnostics"
 msgid "Save diagnostics file"
 msgstr "Hifadhi faili la uchunguzi"
-
-msgctxt "app.saveDiagnosticsDescription"
-msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
-msgstr "Huweka kumbukumbu na maelezo ya programu katika faili moja ndani ya folda ya Downloads, tayari kuambatishwa kwenye issue ya GitHub. Jina la folda yako ya mtumiaji huondolewa; viungo na majina ya video hubaki."
-
-msgctxt "app.styleHint"
-msgid "New: choose Aurora or Minimal here"
-msgstr "Mpya: chagua Aurora au Rahisi hapa"
 
 msgctxt "app.theme"
 msgid "Theme"
@@ -177,38 +185,6 @@ msgctxt "dialogs.rendererCrashed.reload"
 msgid "Reload"
 msgstr "Pakia upya"
 
-msgctxt "donate.copied"
-msgid "Copied!"
-msgstr "Imenakiliwa!"
-
-msgctxt "donate.copyAddress"
-msgid "Copy address"
-msgstr "Nakili anwani"
-
-msgctxt "donate.description"
-msgid "Creelbox is free and open-source, with no ads or paid tier. Donations are optional and buy no influence over the roadmap."
-msgstr "Creelbox ni bure na chanzo huria, bila matangazo wala mpango wa kulipia. Michango ni ya hiari na haitoi ushawishi wowote kwenye ramani ya maendeleo."
-
-msgctxt "donate.footerLabel"
-msgid "Donate"
-msgstr "Changia"
-
-msgctxt "donate.footerTooltip"
-msgid "Support Creelbox"
-msgstr "Saidia Creelbox"
-
-msgctxt "donate.qrAlt"
-msgid "{{coin}} donation address QR code"
-msgstr "Msimbo wa QR wa anwani ya mchango ya {{coin}}"
-
-msgctxt "donate.title"
-msgid "Support Creelbox"
-msgstr "Saidia Creelbox"
-
-msgctxt "donate.warning"
-msgid "Crypto payments are irreversible. Send only on the network shown, and compare the whole address."
-msgstr "Malipo ya kripto hayawezi kurudishwa. Tuma kwa mtandao ulioonyeshwa pekee na linganisha anwani nzima."
-
 msgctxt "errors.noSubtitlesIn"
 msgid "This video has no subtitles in {{languages}}."
 msgstr "Video hii haina manukuu katika lugha: {{languages}}."
@@ -244,6 +220,10 @@ msgstr "Tovuti inazuia maombi kutoka kwa muunganisho huu. Jaribu tena baadaye."
 msgctxt "errors.ytdlp.loginRequired"
 msgid "This video needs a signed-in account."
 msgstr "Video hii inahitaji akaunti iliyoingia."
+
+msgctxt "errors.ytdlp.mediaUrlRefused"
+msgid "The site refused the media link after reading the page, which usually means the link expired or the extractor is out of date. Retry to fetch a fresh one; if it keeps failing, update yt-dlp in Settings."
+msgstr "Tovuti ilikataa kiungo cha midia baada ya kusoma ukurasa, jambo ambalo kwa kawaida humaanisha muda wa kiungo umeisha au kichanganuzi kimepitwa na wakati. Jaribu tena ili kupata kipya; kikiendelea kushindwa, sasisha yt-dlp katika Mipangilio."
 
 msgctxt "errors.ytdlp.missingDependency"
 msgid "Creelbox could not find FFmpeg or FFprobe. Run setup again or set an FFmpeg location, then retry the download."
@@ -313,6 +293,50 @@ msgctxt "explore.error.retry"
 msgid "Retry"
 msgstr "Jaribu tena"
 
+msgctxt "explore.home.body"
+msgid "Browse ad-free inside Creelbox. Right-click any video, playlist or Short to pull it with your active profile."
+msgstr "Vinjari bila matangazo ndani ya Creelbox. Bofya kulia video, orodha ya kucheza au Short yoyote ili kuipakua kwa wasifu wako unaotumika."
+
+msgctxt "explore.home.dial.archive"
+msgid "Films, concerts and talks"
+msgstr "Filamu, matamasha na hotuba"
+
+msgctxt "explore.home.dial.bandcamp"
+msgid "Full albums and FLAC"
+msgstr "Albamu kamili na FLAC"
+
+msgctxt "explore.home.dial.dailymotion"
+msgid "HD broadcast streams"
+msgstr "Mitiririko ya matangazo ya HD"
+
+msgctxt "explore.home.dial.reddit"
+msgid "Video with its audio merged"
+msgstr "Video ikiwa imeunganishwa na sauti yake"
+
+msgctxt "explore.home.dial.soundcloud"
+msgid "Sets, mixes and lossless"
+msgstr "Seti, miksi na sauti isiyopoteza ubora"
+
+msgctxt "explore.home.dial.twitch"
+msgid "Past broadcasts and clips"
+msgstr "Matangazo yaliyopita na vipande"
+
+msgctxt "explore.home.dial.vimeo"
+msgid "4K ProRes and cinema"
+msgstr "4K ProRes na sinema"
+
+msgctxt "explore.home.dial.youtube"
+msgid "Videos, Shorts and mixes"
+msgstr "Video, Shorts na miksi"
+
+msgctxt "explore.home.titleAccent"
+msgid "2,000+ supported sites"
+msgstr "Tovuti 2,000+ zinazoungwa mkono"
+
+msgctxt "explore.home.titleLead"
+msgid "Explore"
+msgstr "Gundua"
+
 msgctxt "explore.linkCallout.body"
 msgid "Right-click any video, playlist or channel link on the page to download it with your active profile, pick another profile, or open the step-by-step flow."
 msgstr "Bofya kulia kiungo chochote cha video, orodha ya kucheza au kituo kwenye ukurasa ili kukipakua kwa wasifu unaotumika, kuchagua wasifu mwingine, au kufungua upakuaji shirikishi."
@@ -344,6 +368,10 @@ msgstr "Pakua video zilizopakiwa nyuma ya pazia"
 msgctxt "explore.linkMenu.background.watchLater"
 msgid "Download Watch later in the background"
 msgstr "Pakua Tazama baadaye nyuma ya pazia"
+
+msgctxt "explore.linkMenu.chooseFromList"
+msgid "Choose what to download…"
+msgstr "Chagua cha kupakua…"
 
 msgctxt "explore.linkMenu.copyLink"
 msgid "Copy link"
@@ -437,10 +465,6 @@ msgctxt "explore.nudge.useExplore"
 msgid "Use Explore sign-in"
 msgstr "Tumia kuingia kwenye Gundua"
 
-msgctxt "explore.settings.description"
-msgid "Browse YouTube or any other site inside Creelbox, and sign in for videos that need an account."
-msgstr "Vinjari YouTube au tovuti nyingine yoyote ndani ya Creelbox, na uingie kwa video zinazohitaji akaunti."
-
 msgctxt "explore.settings.idleUnload"
 msgid "Free memory while away"
 msgstr "Achilia kumbukumbu ukiwa mbali"
@@ -485,13 +509,87 @@ msgctxt "explore.settings.signOutDescription"
 msgid "Clears your sign-ins and browsing data in Explore, on every site."
 msgstr "Inafuta akaunti ulizoingia na data ya kuvinjari ndani ya Gundua, kwenye kila tovuti."
 
-msgctxt "explore.settings.title"
-msgid "Explore"
-msgstr "Gundua"
+msgctxt "explore.sniffer.activeProfile"
+msgid "Active profile"
+msgstr "Wasifu unaotumika"
+
+#. Plural form "one" for sw: used for counts like 1.
+msgctxt "explore.sniffer.detected_one"
+msgid "{{count}} detected"
+msgstr "{{count}} imegunduliwa"
+
+#. Plural form "other" for sw: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.sniffer.detected_other"
+msgid "{{count}} detected"
+msgstr "{{count}} zimegunduliwa"
+
+msgctxt "explore.sniffer.empty"
+msgid "Nothing playable found on this page."
+msgstr "Hakuna kinachochezeka kilichopatikana kwenye ukurasa huu."
+
+msgctxt "explore.sniffer.failed"
+msgid "Could not read this page."
+msgstr "Haikuweza kusoma ukurasa huu."
+
+#. Plural form "one" for sw: used for counts like 1.
+msgctxt "explore.sniffer.found_one"
+msgid "{{count}} playable stream on this page"
+msgstr "Mtiririko {{count}} unaochezeka kwenye ukurasa huu"
+
+#. Plural form "other" for sw: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.sniffer.found_other"
+msgid "{{count}} playable streams on this page"
+msgstr "Mitiririko {{count}} inayochezeka kwenye ukurasa huu"
+
+msgctxt "explore.sniffer.open"
+msgid "Streams on this page"
+msgstr "Mitiririko kwenye ukurasa huu"
+
+msgctxt "explore.sniffer.pickSome"
+msgid "Pick a stream above"
+msgstr "Chagua mtiririko hapo juu"
+
+msgctxt "explore.sniffer.pullOne"
+msgid "Download {{title}}"
+msgstr "Pakua {{title}}"
+
+#. Plural form "one" for sw: used for counts like 1.
+msgctxt "explore.sniffer.pullSelected_one"
+msgid "Download {{count}} selected"
+msgstr "Pakua {{count}} iliyochaguliwa"
+
+#. Plural form "other" for sw: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.sniffer.pullSelected_other"
+msgid "Download {{count}} selected"
+msgstr "Pakua {{count}} zilizochaguliwa"
+
+msgctxt "explore.sniffer.reading"
+msgid "Reading the page…"
+msgstr "Inasoma ukurasa…"
+
+msgctxt "explore.sniffer.title"
+msgid "Detected on page"
+msgstr "Zilizogunduliwa kwenye ukurasa"
 
 msgctxt "explore.tabLabel"
 msgid "Explore"
 msgstr "Gundua"
+
+msgctxt "explore.tabs.aria"
+msgid "Open pages"
+msgstr "Kurasa zilizo wazi"
+
+msgctxt "explore.tabs.close"
+msgid "Close this page"
+msgstr "Funga ukurasa huu"
+
+msgctxt "explore.tabs.open"
+msgid "New page"
+msgstr "Ukurasa mpya"
+
+msgctxt "explore.tabs.untitled"
+msgid "New page"
+msgstr "Ukurasa mpya"
 
 msgctxt "explore.toolbar.adBlock.accountNote"
 msgid "YouTube may push back on ad blockers for signed-in accounts."
@@ -500,6 +598,16 @@ msgstr "YouTube inaweza kupinga vizuia matangazo kwa akaunti zilizoingia."
 msgctxt "explore.toolbar.adBlock.aria"
 msgid "Ad blocker"
 msgstr "Kizuia matangazo"
+
+#. Plural form "one" for sw: used for counts like 1.
+msgctxt "explore.toolbar.adBlock.blocked_one"
+msgid "{{count}} request blocked on this page"
+msgstr "Ombi {{count}} limezuiwa kwenye ukurasa huu"
+
+#. Plural form "other" for sw: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "explore.toolbar.adBlock.blocked_other"
+msgid "{{count}} requests blocked on this page"
+msgstr "Maombi {{count}} yamezuiwa kwenye ukurasa huu"
 
 msgctxt "explore.toolbar.adBlock.off"
 msgid "Ad blocker: off — click to turn on"
@@ -529,6 +637,14 @@ msgctxt "explore.toolbar.aria"
 msgid "Explore browser controls"
 msgstr "Vidhibiti vya kivinjari cha Gundua"
 
+msgctxt "explore.toolbar.autoDownload.aria"
+msgid "Auto-download copied links"
+msgstr "Pakua viungo vilivyonakiliwa kiotomatiki"
+
+msgctxt "explore.toolbar.autoDownload.hint"
+msgid "Auto-download copied links with {{profileName}}"
+msgstr "Pakua viungo vilivyonakiliwa kiotomatiki kwa {{profileName}}"
+
 msgctxt "explore.toolbar.back"
 msgid "Back"
 msgstr "Rudi"
@@ -545,6 +661,14 @@ msgctxt "explore.toolbar.downloadWithProfile"
 msgid "Download · {{profileName}}"
 msgstr "Pakua · {{profileName}}"
 
+msgctxt "explore.toolbar.focus"
+msgid "Cinema focus"
+msgstr "Mwonekano wa sinema"
+
+msgctxt "explore.toolbar.focusExit"
+msgid "Leave cinema focus"
+msgstr "Ondoka kwenye mwonekano wa sinema"
+
 msgctxt "explore.toolbar.forward"
 msgid "Forward"
 msgstr "Mbele"
@@ -558,12 +682,16 @@ msgid "Open a video, playlist, or channel to download it"
 msgstr "Fungua video, orodha ya kucheza au kituo ili kupakua"
 
 msgctxt "explore.toolbar.home"
-msgid "YouTube home"
-msgstr "Mwanzo wa YouTube"
+msgid "Explore home"
+msgstr "Mwanzo wa Gundua"
 
 msgctxt "explore.toolbar.interactiveHint"
 msgid "Interactive Download: choose format, subtitles and more…"
 msgstr "Upakuaji shirikishi: chagua fomati, manukuu na zaidi…"
+
+msgctxt "explore.toolbar.mute"
+msgid "Mute this page"
+msgstr "Zima sauti ya ukurasa huu"
 
 msgctxt "explore.toolbar.refusedHint"
 msgid "Explore can't open that address."
@@ -572,6 +700,18 @@ msgstr "Gundua haiwezi kufungua anwani hiyo."
 msgctxt "explore.toolbar.reload"
 msgid "Reload"
 msgstr "Pakia upya"
+
+msgctxt "explore.toolbar.scheme.insecure"
+msgid "Not encrypted"
+msgstr "Haijasimbwa kwa njia fiche"
+
+msgctxt "explore.toolbar.scheme.none"
+msgid "No page loaded"
+msgstr "Hakuna ukurasa uliopakiwa"
+
+msgctxt "explore.toolbar.scheme.secure"
+msgid "Encrypted connection"
+msgstr "Muunganisho uliosimbwa kwa njia fiche"
 
 msgctxt "explore.toolbar.searchTooLong"
 msgid "That search is too long."
@@ -584,6 +724,10 @@ msgstr "Video hii"
 msgctxt "explore.toolbar.thisVideoHint"
 msgid "Download just this video with {{profileName}}"
 msgstr "Pakua video hii pekee kwa {{profileName}}"
+
+msgctxt "explore.toolbar.unmute"
+msgid "Unmute this page"
+msgstr "Washa sauti ya ukurasa huu"
 
 msgctxt "explore.toolbar.zoom.hint"
 msgid "Page zoom: {{percent}}%"
@@ -790,6 +934,10 @@ msgstr "Folda hii ina kina kirefu mno kwa mfumo wako. Upakuaji bado unaweza kush
 msgctxt "notifications.filenameTemplateCannotFit"
 msgid "This video's name can't fit every part of your template, so the default name was used."
 msgstr "Jina la video hii haliwezi kutoshea kila sehemu ya kiolezo chako, kwa hivyo jina chaguo-msingi limetumika."
+
+msgctxt "notifications.folderPickerFailed"
+msgid "Could not open the folder picker."
+msgstr "Haikuweza kufungua kichagua folda."
 
 msgctxt "notifications.folderSelectFailed"
 msgid "Could not open the folder picker."
@@ -1093,6 +1241,10 @@ msgctxt "playlistPresets.videoFormatDesc.mp4"
 msgid "Prefer H.264 video + AAC audio in MP4 when possible"
 msgstr "H.264 + AAC inapendelewa, kontena MP4 · juhudi bora"
 
+msgctxt "queue.addUrl"
+msgid "Add URL"
+msgstr "Ongeza URL"
+
 msgctxt "queue.artifact.companion"
 msgid "Companion"
 msgstr "Faili saidizi"
@@ -1136,8 +1288,8 @@ msgid "Remove each download from the list a few seconds after it finishes. Files
 msgstr "Huondoa kila kipakuzi kwenye orodha sekunde chache baada ya kukamilika. Faili hubaki kwenye folda yako."
 
 msgctxt "queue.autoRemoveCompleted.label"
-msgid "Auto-clear done"
-msgstr "Futa kiotomatiki ikikamilika"
+msgid "Auto-clear"
+msgstr "Futa kiotomatiki"
 
 msgctxt "queue.cancelAllTitle"
 msgid "Cancel all active and pending downloads"
@@ -1239,6 +1391,10 @@ msgctxt "queue.empty"
 msgid "Queued downloads will appear here"
 msgstr "Vipakuliwa vilivyowekwa kwenye foleni vitaonekana hapa"
 
+msgctxt "queue.emptyDescription"
+msgid "Downloads you start from the URL box, from Explore, or with the global hotkey land here."
+msgstr "Vipakuliwa unavyoanzisha kutoka kwenye kisanduku cha URL, kutoka Gundua, au kwa njia ya mkato ya kimataifa huja hapa."
+
 msgctxt "queue.filterAll"
 msgid "All"
 msgstr "Zote"
@@ -1247,13 +1403,177 @@ msgctxt "queue.filtersLabel"
 msgid "Queue status filters"
 msgstr "Vichujio vya hali ya foleni"
 
+msgctxt "queue.find.allSites"
+msgid "All sites"
+msgstr "Tovuti zote"
+
+msgctxt "queue.find.clear"
+msgid "Clear"
+msgstr "Futa"
+
+msgctxt "queue.find.media.all"
+msgid "All types"
+msgstr "Aina zote"
+
+msgctxt "queue.find.media.audio"
+msgid "Audio only"
+msgstr "Sauti pekee"
+
+msgctxt "queue.find.media.subtitles"
+msgid "Subtitles"
+msgstr "Manukuu"
+
+msgctxt "queue.find.media.video"
+msgid "Video"
+msgstr "Video"
+
+msgctxt "queue.find.mediaLabel"
+msgid "Filter by what it saves"
+msgstr "Chuja kwa kinachohifadhiwa"
+
+msgctxt "queue.find.noMatches"
+msgid "No downloads match your filters"
+msgstr "Hakuna vipakuliwa vinavyolingana na vichujio vyako"
+
+msgctxt "queue.find.noMatchesDescription"
+msgid "Try clearing the search or switching back to All."
+msgstr "Jaribu kufuta utafutaji au kurudi kwenye Zote."
+
+msgctxt "queue.find.placeholder"
+msgid "Search title, URL, format…"
+msgstr "Tafuta kichwa, URL, umbizo…"
+
+msgctxt "queue.find.reset"
+msgid "Reset filters"
+msgstr "Weka upya vichujio"
+
+msgctxt "queue.find.siteLabel"
+msgid "Filter by site"
+msgstr "Chuja kwa tovuti"
+
 msgctxt "queue.globalActionsLabel"
 msgid "All items"
 msgstr "Vipengee vyote"
 
-msgctxt "queue.header"
-msgid "Downloads"
-msgstr "Vipakuliwa"
+msgctxt "queue.inspector.added"
+msgid "Added"
+msgstr "Imeongezwa"
+
+msgctxt "queue.inspector.copied"
+msgid "Copied"
+msgstr "Imenakiliwa"
+
+msgctxt "queue.inspector.copyLink"
+msgid "Copy link"
+msgstr "Nakili kiungo"
+
+msgctxt "queue.inspector.copyLogs"
+msgid "Copy diagnostic log"
+msgstr "Nakili kumbukumbu ya uchunguzi"
+
+msgctxt "queue.inspector.details"
+msgid "Details"
+msgstr "Maelezo"
+
+msgctxt "queue.inspector.emptyDescription"
+msgid "Pick a row to see where it came from, what it is saving and which files it made."
+msgstr "Chagua safu mlalo ili kuona ilikotoka, inachohifadhi na faili ilizotengeneza."
+
+msgctxt "queue.inspector.emptyTitle"
+msgid "Nothing selected"
+msgstr "Hakuna kilichochaguliwa"
+
+msgctxt "queue.inspector.errorTitle"
+msgid "Couldn't complete transfer"
+msgstr "Haikuweza kukamilisha uhamishaji"
+
+msgctxt "queue.inspector.files"
+msgid "Files ({{count}})"
+msgstr "Faili ({{count}})"
+
+msgctxt "queue.inspector.finished"
+msgid "Finished"
+msgstr "Imekamilika"
+
+msgctxt "queue.inspector.format"
+msgid "Format"
+msgstr "Umbizo"
+
+msgctxt "queue.inspector.inspectLogs"
+msgid "Inspect logs"
+msgstr "Kagua kumbukumbu"
+
+msgctxt "queue.inspector.label"
+msgid "Download details"
+msgstr "Maelezo ya upakuaji"
+
+msgctxt "queue.inspector.logs"
+msgid "Logs"
+msgstr "Kumbukumbu"
+
+msgctxt "queue.inspector.missing"
+msgid "Missing"
+msgstr "Haipo"
+
+msgctxt "queue.inspector.noFiles"
+msgid "No files yet."
+msgstr "Hakuna faili bado."
+
+msgctxt "queue.inspector.noLogs"
+msgid "Nothing yet. A log covers the run you are in; it is not kept across restarts."
+msgstr "Hakuna kitu bado. Kumbukumbu inahusu kipindi cha sasa pekee; haihifadhiwi programu ikianzishwa upya."
+
+msgctxt "queue.inspector.notSet"
+msgid "Not set"
+msgstr "Haijawekwa"
+
+msgctxt "queue.inspector.off"
+msgid "Off"
+msgstr "Imezimwa"
+
+msgctxt "queue.inspector.openFolder"
+msgid "Open"
+msgstr "Fungua"
+
+msgctxt "queue.inspector.progress"
+msgid "Progress"
+msgstr "Maendeleo"
+
+msgctxt "queue.inspector.remove"
+msgid "Remove"
+msgstr "Ondoa"
+
+msgctxt "queue.inspector.retryNow"
+msgid "Retry Now"
+msgstr "Jaribu tena sasa"
+
+msgctxt "queue.inspector.savingTo"
+msgid "Saving to"
+msgstr "Inahifadhiwa kwenye"
+
+msgctxt "queue.inspector.source"
+msgid "Source"
+msgstr "Chanzo"
+
+msgctxt "queue.inspector.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "queue.inspector.state"
+msgid "State"
+msgstr "Hali"
+
+msgctxt "queue.inspector.subtitles"
+msgid "Subtitles"
+msgstr "Manukuu"
+
+msgctxt "queue.inspector.unknown"
+msgid "Unknown"
+msgstr "Haijulikani"
+
+msgctxt "queue.inspectorToggle"
+msgid "Show or hide the details panel"
+msgstr "Onyesha au ficha kidirisha cha maelezo"
 
 msgctxt "queue.item.audioKept"
 msgid "Sound not removed"
@@ -1275,6 +1595,10 @@ msgctxt "queue.item.openDestinationFolder"
 msgid "Open destination folder"
 msgstr "Fungua folda lengwa"
 
+msgctxt "queue.item.openDestinationFolderShort"
+msgid "Reveal"
+msgstr "Onyesha"
+
 msgctxt "queue.item.pause"
 msgid "Pause"
 msgstr "Simamisha"
@@ -1286,6 +1610,10 @@ msgstr "Vinavyosubiri pekee"
 msgctxt "queue.item.pullNow"
 msgid "Pull now — skip the queue"
 msgstr "Pakua sasa — ruka foleni"
+
+msgctxt "queue.item.pullNowShort"
+msgid "Prioritize"
+msgstr "Tanguliza"
 
 msgctxt "queue.item.qualityLimited"
 msgid "Limited to {{height}}p"
@@ -1367,6 +1695,10 @@ msgctxt "queue.item.waitingHint"
 msgid "{{site}} is rate-limiting this connection. Creelbox fetches this link's details after {{time}}, so the limit can clear."
 msgstr "{{site}} inabana maombi kutoka kwa muunganisho huu. Creelbox itapata maelezo ya kiungo hiki baada ya {{time}}, ili kikomo kiondoke."
 
+msgctxt "queue.item.waitingHintDownload"
+msgid "{{site}} is rate-limiting this connection. Creelbox starts no download from {{site}} before {{time}}, so the limit can clear."
+msgstr "{{site}} inabana kasi ya muunganisho huu. Creelbox haitaanzisha upakuaji wowote kutoka {{site}} kabla ya {{time}}, ili kikomo kiondoke."
+
 msgctxt "queue.listOffer.dismiss"
 msgid "Dismiss"
 msgstr "Funga"
@@ -1423,6 +1755,10 @@ msgctxt "queue.listOffer.hint"
 msgid "Adds the list as its own row. This video is left out."
 msgstr "Inaongeza orodha kama safu yake yenyewe. Video hii haijajumuishwa."
 
+msgctxt "queue.pauseAll"
+msgid "Pause All"
+msgstr "Simamisha Zote"
+
 msgctxt "queue.pauseAllTitle"
 msgid "Pause every active download and stop new ones from starting"
 msgstr "Simamisha vipakuzi vyote vinavyoendelea"
@@ -1430,6 +1766,38 @@ msgstr "Simamisha vipakuzi vyote vinavyoendelea"
 msgctxt "queue.pausedBanner"
 msgid "The queue is paused — waiting items won't start until you resume it"
 msgstr "Foleni imesimamishwa — vipakuzi vinavyosubiri havitaanza hadi ukiendeleza"
+
+msgctxt "queue.quickAdd.cancel"
+msgid "Cancel"
+msgstr "Ghairi"
+
+msgctxt "queue.quickAdd.confirm"
+msgid "Add to queue"
+msgstr "Ongeza kwenye foleni"
+
+msgctxt "queue.quickAdd.description"
+msgid "Downloads it with the profile in force. The URL screen is where a download is set up in full."
+msgstr "Hupakua kwa wasifu unaotumika. Skrini ya URL ndipo upakuaji unaposanidiwa kikamilifu."
+
+msgctxt "queue.quickAdd.placeholder"
+msgid "https://www.youtube.com/watch?v=…"
+msgstr "https://www.youtube.com/watch?v=…"
+
+msgctxt "queue.quickAdd.profileLabel"
+msgid "Downloads with"
+msgstr "Hupakua kwa"
+
+msgctxt "queue.quickAdd.title"
+msgid "Add a link to the queue"
+msgstr "Ongeza kiungo kwenye foleni"
+
+msgctxt "queue.quickAdd.urlLabel"
+msgid "Link"
+msgstr "Kiungo"
+
+msgctxt "queue.resumeAll"
+msgid "Resume All"
+msgstr "Endeleza Zote"
 
 msgctxt "queue.resumeAllTitle"
 msgid "Resume paused downloads and let the queue keep going"
@@ -1439,17 +1807,105 @@ msgctxt "queue.resumeQueueAction"
 msgid "Resume queue"
 msgstr "Endeleza foleni"
 
-msgctxt "queue.selectedActionsLabel"
-msgid "Selected items"
-msgstr "Vipengee vilivyochaguliwa"
+#. Plural form "one" for sw: used for counts like 1.
+msgctxt "queue.retryFailed_one"
+msgid "Retry Failed ({{count}})"
+msgstr "Jaribu tena kilichoshindwa ({{count}})"
 
-msgctxt "queue.selectionSummary"
-msgid "{{selected}} selected · {{total}} total"
-msgstr "{{selected}} zimechaguliwa · jumla {{total}}"
+#. Plural form "other" for sw: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "queue.retryFailed_other"
+msgid "Retry Failed ({{count}})"
+msgstr "Jaribu tena vilivyoshindwa ({{count}})"
+
+msgctxt "queue.select.all"
+msgid "Select every download shown"
+msgstr "Chagua kila upakuaji unaoonyeshwa"
+
+msgctxt "queue.select.clear"
+msgid "Clear"
+msgstr "Futa"
+
+#. Plural form "one" for sw: used for counts like 1.
+msgctxt "queue.select.count_one"
+msgid "{{count}} selected"
+msgstr "{{count}} kimechaguliwa"
+
+#. Plural form "other" for sw: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "queue.select.count_other"
+msgid "{{count}} selected"
+msgstr "{{count}} vimechaguliwa"
+
+msgctxt "queue.select.row"
+msgid "Select {{title}}"
+msgstr "Chagua {{title}}"
+
+msgctxt "queue.sort.addedDesc"
+msgid "Newest first"
+msgstr "Mpya kwanza"
+
+msgctxt "queue.sort.label"
+msgid "Sort the queue"
+msgstr "Panga foleni"
+
+msgctxt "queue.sort.progressDesc"
+msgid "Progress"
+msgstr "Maendeleo"
+
+msgctxt "queue.sort.sizeDesc"
+msgid "Largest size"
+msgstr "Ukubwa mkubwa zaidi"
+
+msgctxt "queue.sort.statusAsc"
+msgid "Status"
+msgstr "Hali"
+
+msgctxt "queue.sort.titleAsc"
+msgid "Title A–Z"
+msgstr "Kichwa A–Z"
+
+msgctxt "queue.statusGroup.active"
+msgid "Active"
+msgstr "Vinavyoendelea"
+
+msgctxt "queue.statusGroup.all"
+msgid "All"
+msgstr "Zote"
+
+msgctxt "queue.statusGroup.done"
+msgid "Completed"
+msgstr "Vilivyokamilika"
+
+msgctxt "queue.statusGroup.error"
+msgid "Error"
+msgstr "Hitilafu"
+
+msgctxt "queue.statusGroup.paused"
+msgid "Paused"
+msgstr "Vilivyositishwa"
+
+msgctxt "queue.statusStrip.build"
+msgid "Creelbox {{version}}"
+msgstr "Creelbox {{version}}"
+
+msgctxt "queue.statusStrip.profile"
+msgid "Profile: {{name}}"
+msgstr "Wasifu: {{name}}"
+
+msgctxt "queue.statusStrip.switchProfile"
+msgid "Change the profile in force: {{name}}"
+msgstr "Badilisha wasifu unaotumika: {{name}}"
+
+msgctxt "queue.summaryBar"
+msgid "{{active}} active • {{paused}} paused • {{done}} completed • {{error}} errors"
+msgstr "{{active}} vinavyoendelea • {{paused}} vilivyositishwa • {{done}} vilivyokamilika • {{error}} hitilafu"
 
 msgctxt "queue.tabLabel"
 msgid "Downloads"
 msgstr "Vipakuliwa"
+
+msgctxt "queue.table.actions"
+msgid "Actions"
+msgstr "Vitendo"
 
 msgctxt "queue.table.added"
 msgid "Added"
@@ -1543,6 +1999,28 @@ msgctxt "queue.tabTip"
 msgid "Downloads live in the Downloads tab now — open it anytime to track progress."
 msgstr "Vipakuliwa sasa viko kwenye kichupo cha Vipakuliwa — kifungue wakati wowote kufuatilia maendeleo."
 
+#. Plural form "one" for sw: used for counts like 1.
+msgctxt "queue.totalCount_one"
+msgid "{{count}} total"
+msgstr "{{count}} jumla"
+
+#. Plural form "other" for sw: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "queue.totalCount_other"
+msgid "{{count}} total"
+msgstr "{{count}} jumla"
+
+msgctxt "queue.view.cards"
+msgid "Show as cards"
+msgstr "Onyesha kama kadi"
+
+msgctxt "queue.view.label"
+msgid "How downloads are shown"
+msgstr "Jinsi vipakuliwa vinavyoonyeshwa"
+
+msgctxt "queue.view.table"
+msgid "Show as a table"
+msgstr "Onyesha kama jedwali"
+
 msgctxt "releaseNotes.continue"
 msgid "Continue"
 msgstr "Endelea"
@@ -1614,6 +2092,14 @@ msgstr "Angalia muunganisho wako wa intaneti, kisha jaribu tena."
 msgctxt "repair.causes.downloadFailed.title"
 msgid "Couldn't download what Creelbox needs"
 msgstr "Imeshindwa kupakua kinachohitajika na Creelbox"
+
+msgctxt "repair.causes.downloadStalled.body"
+msgid "Your connection to the download server is too slow or keeps dropping. Try again."
+msgstr "Muunganisho wako kwa seva ya upakuaji ni wa polepole mno au unakatika mara kwa mara. Jaribu tena."
+
+msgctxt "repair.causes.downloadStalled.title"
+msgid "The download stopped moving"
+msgstr "Upakuaji ulikwama"
 
 msgctxt "repair.causes.extractFailed.body"
 msgid "Try again to download it fresh."
@@ -1722,10 +2208,6 @@ msgstr "Usanidi umesimamishwa"
 msgctxt "repair.title"
 msgid "Setup needs your help"
 msgstr "Usanidi unahitaji msaada wako"
-
-msgctxt "selectionOrder.editorTitle"
-msgid "How this profile picks"
-msgstr "Jinsi wasifu huu unavyochagua"
 
 msgctxt "selectionOrder.rank.aacFileType.label"
 msgid "AAC audio"
@@ -1918,6 +2400,316 @@ msgstr "Kwa nini hii?"
 msgctxt "selectionOrder.whyTitle"
 msgid "Why the profile picked this"
 msgstr "Kwa nini wasifu ulichagua hii"
+
+msgctxt "settings.appearance.aboutDesc"
+msgid "Version and licence, sharing, and telling us what is wrong."
+msgstr "Toleo na leseni, kushiriki, na kutuambia tatizo lilipo."
+
+msgctxt "settings.appearance.language"
+msgid "Language"
+msgstr "Lugha"
+
+msgctxt "settings.appearance.languageDesc"
+msgid "Creelbox speaks fifty."
+msgstr "Creelbox inazungumza lugha hamsini."
+
+msgctxt "settings.appearance.theme"
+msgid "Theme"
+msgstr "Mandhari"
+
+msgctxt "settings.appearance.themeCycleSub"
+msgid "The rail button cycles the same setting"
+msgstr "Kitufe cha pembeni hubadilisha mpangilio huo huo kwa mzunguko"
+
+msgctxt "settings.appearance.themeDarkSub"
+msgid "Creelbox dark ink"
+msgstr "Wino mweusi wa Creelbox"
+
+msgctxt "settings.appearance.themeDesc"
+msgid "Follow the system, or pick light or dark. The rail button cycles the same setting."
+msgstr "Fuata mfumo, au chagua mwanga au giza. Kitufe cha pembeni hubadilisha mpangilio huo huo kwa mzunguko."
+
+msgctxt "settings.appearance.themeLightSub"
+msgid "Clean mint & white"
+msgstr "Minti safi na nyeupe"
+
+msgctxt "settings.appearance.themeSystemSub"
+msgid "Follow OS appearance"
+msgstr "Fuata mwonekano wa mfumo"
+
+msgctxt "settings.appearance.zoom"
+msgid "Interface size"
+msgstr "Ukubwa wa kiolesura"
+
+msgctxt "settings.appearance.zoomDesc"
+msgid "Scales every screen."
+msgstr "Hukuza au kupunguza kila skrini."
+
+msgctxt "settings.autoSaved"
+msgid "Auto-saved"
+msgstr "Imehifadhiwa kiotomatiki"
+
+msgctxt "settings.behavior.reportsFootnote"
+msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
+msgstr "Huweka kumbukumbu na maelezo ya programu katika faili moja ndani ya folda ya Downloads, tayari kuambatishwa kwenye tatizo la GitHub. Jina la folda yako ya mtumiaji huondolewa; viungo na majina ya video hubaki."
+
+msgctxt "settings.files.resetDefault"
+msgid "Reset default"
+msgstr "Rejesha chaguo-msingi"
+
+msgctxt "settings.groups.about"
+msgid "About Creelbox"
+msgstr "Kuhusu Creelbox"
+
+msgctxt "settings.groups.appearance"
+msgid "Appearance"
+msgstr "Mwonekano"
+
+msgctxt "settings.groups.atOnce"
+msgid "At the same time"
+msgstr "Kwa wakati mmoja"
+
+msgctxt "settings.groups.connection"
+msgid "Connection"
+msgstr "Muunganisho"
+
+msgctxt "settings.groups.cookies"
+msgid "Cookies"
+msgstr "Vidakuzi"
+
+msgctxt "settings.groups.explore"
+msgid "Explore"
+msgstr "Gundua"
+
+msgctxt "settings.groups.failures"
+msgid "When something goes wrong"
+msgstr "Jambo linapoharibika"
+
+msgctxt "settings.groups.files"
+msgid "Names and folders"
+msgstr "Majina na folda"
+
+msgctxt "settings.groups.media"
+msgid "Media preferences"
+msgstr "Mapendeleo ya midia"
+
+msgctxt "settings.groups.pacing"
+msgid "Pacing"
+msgstr "Kasi ya maombi"
+
+msgctxt "settings.groups.playlists"
+msgid "Playlists"
+msgstr "Orodha za kucheza"
+
+msgctxt "settings.groups.shortcut"
+msgid "Shortcut"
+msgstr "Njia ya mkato"
+
+msgctxt "settings.groups.speed"
+msgid "Speed"
+msgstr "Kasi"
+
+msgctxt "settings.groups.whileRunning"
+msgid "While it runs"
+msgstr "Wakati inapoendesha"
+
+msgctxt "settings.nav.about"
+msgid "About"
+msgstr "Kuhusu"
+
+msgctxt "settings.nav.appearance"
+msgid "Appearance"
+msgstr "Mwonekano"
+
+msgctxt "settings.nav.behavior"
+msgid "Behaviour"
+msgstr "Tabia"
+
+msgctxt "settings.nav.cookies"
+msgid "Cookies"
+msgstr "Vidakuzi"
+
+msgctxt "settings.nav.downloads"
+msgid "Downloads"
+msgstr "Vipakuliwa"
+
+msgctxt "settings.nav.explore"
+msgid "Explore"
+msgstr "Gundua"
+
+msgctxt "settings.nav.files"
+msgid "Files and folders"
+msgstr "Faili na folda"
+
+msgctxt "settings.nav.heading"
+msgid "Settings"
+msgstr "Mipangilio"
+
+msgctxt "settings.nav.label"
+msgid "Settings sections"
+msgstr "Sehemu za mipangilio"
+
+msgctxt "settings.nav.network"
+msgid "Network"
+msgstr "Mtandao"
+
+msgctxt "settings.nav.playlists"
+msgid "Playlists"
+msgstr "Orodha za kucheza"
+
+msgctxt "settings.nav.profiles"
+msgid "Profiles"
+msgstr "Wasifu"
+
+msgctxt "settings.navGroup.browser"
+msgid "Browser & Auth"
+msgstr "Kivinjari na Uthibitishaji"
+
+msgctxt "settings.navGroup.engine"
+msgid "Engine & Network"
+msgstr "Injini na Mtandao"
+
+msgctxt "settings.navGroup.general"
+msgid "General"
+msgstr "Jumla"
+
+msgctxt "settings.navGroup.system"
+msgid "System"
+msgstr "Mfumo"
+
+msgctxt "settings.navPill.all"
+msgid "All"
+msgstr "Yote"
+
+msgctxt "settings.navPill.hidden"
+msgid "Hidden"
+msgstr "Zilizofichwa"
+
+msgctxt "settings.navPill.off"
+msgid "Off"
+msgstr "Imezimwa"
+
+msgctxt "settings.network.pacingValuesSub"
+msgid "Values are in seconds"
+msgstr "Thamani ziko kwa sekunde"
+
+msgctxt "settings.savedFlash"
+msgid "Saved ✓"
+msgstr "Imehifadhiwa ✓"
+
+msgctxt "settings.search.clear"
+msgid "Clear"
+msgstr "Futa"
+
+msgctxt "settings.search.empty"
+msgid "Nothing in settings matches “{{query}}”."
+msgstr "Hakuna chochote katika mipangilio kinacholingana na “{{query}}”."
+
+msgctxt "settings.search.placeholder"
+msgid "Search settings… (Ctrl+F)"
+msgstr "Tafuta mipangilio… (Ctrl+F)"
+
+#. Plural form "one" for sw: used for counts like 1.
+msgctxt "settings.search.resultsCount_one"
+msgid "Matched {{count}} section — edit directly below."
+msgstr "Sehemu {{count}} imelingana — hariri moja kwa moja hapa chini."
+
+#. Plural form "other" for sw: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "settings.search.resultsCount_other"
+msgid "Matched {{count}} sections — edit directly below."
+msgstr "Sehemu {{count}} zimelingana — hariri moja kwa moja hapa chini."
+
+msgctxt "settings.search.resultsHeading"
+msgid "Search results for “{{query}}”"
+msgstr "Matokeo ya utafutaji wa “{{query}}”"
+
+msgctxt "settings.sections.about.lede"
+msgid "What this is, and how to tell us something about it."
+msgstr "Hii ni nini, na jinsi ya kutuambia jambo kuihusu."
+
+msgctxt "settings.sections.about.title"
+msgid "About"
+msgstr "Kuhusu"
+
+msgctxt "settings.sections.appearance.lede"
+msgid "How the window looks and what language it speaks."
+msgstr "Jinsi dirisha linavyoonekana na lugha linayozungumza."
+
+msgctxt "settings.sections.appearance.title"
+msgid "Appearance"
+msgstr "Mwonekano"
+
+msgctxt "settings.sections.behavior.lede"
+msgid "What the app does while it runs, and what it leaves behind."
+msgstr "Programu inachofanya inapoendesha, na inachokiacha nyuma."
+
+msgctxt "settings.sections.behavior.title"
+msgid "Behaviour"
+msgstr "Tabia"
+
+msgctxt "settings.sections.cookies.lede"
+msgid "How Creelbox proves to a site that you are signed in."
+msgstr "Jinsi Creelbox inavyothibitishia tovuti kuwa umeingia."
+
+msgctxt "settings.sections.cookies.title"
+msgid "Cookies"
+msgstr "Vidakuzi"
+
+msgctxt "settings.sections.downloads.lede"
+msgid "How many things run at once, and what happens when one fails."
+msgstr "Mambo mangapi huenda kwa wakati mmoja, na kinachotokea moja likishindwa."
+
+msgctxt "settings.sections.downloads.title"
+msgid "Downloads"
+msgstr "Vipakuliwa"
+
+msgctxt "settings.sections.explore.lede"
+msgid "The browser built into Creelbox, and the sign-in it keeps."
+msgstr "Kivinjari kilichojengwa ndani ya Creelbox, na kuingia inakohifadhi."
+
+msgctxt "settings.sections.explore.title"
+msgid "Explore"
+msgstr "Gundua"
+
+msgctxt "settings.sections.files.lede"
+msgid "What a finished download is called and where it lands."
+msgstr "Jinsi upakuaji uliokamilika unavyoitwa na mahali unapofika."
+
+msgctxt "settings.sections.files.title"
+msgid "Files and folders"
+msgstr "Faili na folda"
+
+msgctxt "settings.sections.network.lede"
+msgid "How requests leave this machine, and how fast they go out."
+msgstr "Jinsi maombi yanavyoondoka kwenye mashine hii, na kasi ya kutoka kwake."
+
+msgctxt "settings.sections.network.title"
+msgid "Network"
+msgstr "Mtandao"
+
+msgctxt "settings.sections.playlists.lede"
+msgid "How much of a long list Creelbox looks at before you choose."
+msgstr "Kiasi gani cha orodha ndefu Creelbox hukagua kabla hujachagua."
+
+msgctxt "settings.sections.playlists.title"
+msgid "Playlists"
+msgstr "Orodha za kucheza"
+
+msgctxt "settings.sections.profiles.lede"
+msgid "Which track and which picture Creelbox reaches for first."
+msgstr "Wimbo upi na picha ipi Creelbox huchagua kwanza."
+
+msgctxt "settings.sections.profiles.title"
+msgid "Profiles"
+msgstr "Wasifu"
+
+msgctxt "settings.stepper.decrease"
+msgid "Fewer: {{label}}"
+msgstr "Punguza: {{label}}"
+
+msgctxt "settings.stepper.increase"
+msgid "More: {{label}}"
+msgstr "Ongeza: {{label}}"
 
 msgctxt "share.copied"
 msgid "Copied!"
@@ -2121,6 +2913,10 @@ msgctxt "status.retryingTransfer"
 msgid "Connection stalled, retrying ({{attempt}}/{{total}})…"
 msgstr "Muunganisho umekwama, inajaribu tena ({{attempt}}/{{total}})…"
 
+msgctxt "status.retryingWithoutSignIn"
+msgid "Trying again without your Explore sign-in…"
+msgstr "Inajaribu tena bila kuingia kwako kwenye Gundua…"
+
 msgctxt "status.signingInWithExplore"
 msgid "Signing in with your Explore account…"
 msgstr "Inaingia kwa akaunti yako ya Gundua…"
@@ -2219,6 +3015,22 @@ msgctxt "tray.tooltip"
 msgid "Creelbox"
 msgstr "Creelbox"
 
+msgctxt "update.availablePill"
+msgid "v{{version}} ready"
+msgstr "v{{version}} tayari"
+
+msgctxt "update.checkFailed"
+msgid "Could not check for updates"
+msgstr "Haikuweza kukagua masasisho"
+
+msgctxt "update.checkForUpdates"
+msgid "Check for updates"
+msgstr "Kagua masasisho"
+
+msgctxt "update.checking"
+msgid "Checking…"
+msgstr "Inakagua…"
+
 msgctxt "update.copied"
 msgid "Copied command to clipboard"
 msgstr "Amri imenakiliwa kwenye ubao wa kunakili"
@@ -2242,6 +3054,10 @@ msgstr "Pakua DMG ↗"
 msgctxt "update.downloading"
 msgid "Downloading…"
 msgstr "Inapakua…"
+
+msgctxt "update.downloadingPercent"
+msgid "Downloading {{percent}}%"
+msgstr "Inapakua {{percent}}%"
 
 msgctxt "update.install"
 msgid "Install & Restart"
@@ -2283,6 +3099,10 @@ msgctxt "update.upgrading"
 msgid "Upgrading…"
 msgstr "Inasasisha…"
 
+msgctxt "update.upToDate"
+msgid "Up to date"
+msgstr "Imesasishwa"
+
 #. Plural form "one" for sw: used for counts like 1.
 msgctxt "videoCard.chapters_one"
 msgid "{{count}} chapter"
@@ -2298,12 +3118,12 @@ msgid "Loading…"
 msgstr "Inapakia…"
 
 msgctxt "videoCodec.auto"
-msgid "Auto"
-msgstr "Otomatiki"
+msgid "Auto (AV1 first)"
+msgstr "Otomatiki (AV1 kwanza)"
 
 msgctxt "videoCodec.description"
-msgid "Which codec to take first among streams of the same height. Auto keeps yt-dlp's own order, which favours AV1, the smallest; H.264 plays on older TVs and phones."
-msgstr "Kodeki ipi ichukuliwe kwanza kati ya mitiririko yenye urefu sawa. Otomatiki huhifadhi mpangilio wa yt-dlp wenyewe, unaopendelea AV1, ndogo zaidi; H.264 huchezwa kwenye TV na simu za zamani."
+msgid "Which codec to take first among streams of the same height. Auto keeps Creelbox's order: AV1 first, the smallest files, then VP9; H.264 plays on older TVs and phones."
+msgstr "Kodeki ipi ichukuliwe kwanza kati ya mitiririko yenye urefu sawa. Otomatiki huhifadhi mpangilio wa Creelbox: AV1 kwanza, faili ndogo zaidi, kisha VP9; H.264 huchezwa kwenye TV na simu za zamani."
 
 msgctxt "videoCodec.h264"
 msgid "H.264 first"
@@ -2321,43 +3141,99 @@ msgctxt "videoCodec.vp9"
 msgid "VP9 first"
 msgstr "VP9 kwanza"
 
-msgctxt "wizard.bulk.acceptedCount"
-msgid "Ready"
-msgstr "Tayari"
+msgctxt "wizard.blueprint.batchFootnote"
+msgid "Each video resolves your chosen tier independently"
+msgstr "Kila video hutatua kiwango ulichochagua kwa kujitegemea"
 
-msgctxt "wizard.bulk.description"
-msgid "Paste video, playlist, channel, search, or audio URLs. Creelbox will clean duplicates before queueing."
-msgstr "Bandika URL za video, orodha ya kucheza, kituo, utafutaji, au sauti. Creelbox itaondoa nakala kabla ya kuweka kwenye foleni."
+msgctxt "wizard.blueprint.collagePill"
+msgid "{{selected}} / {{total}} videos"
+msgstr "Video {{selected}} / {{total}}"
 
-msgctxt "wizard.bulk.emptyPreview"
-msgid "Paste one or more URLs to preview the batch."
-msgstr "Bandika URL moja au zaidi ili kuona kundi."
+msgctxt "wizard.blueprint.downloadNow"
+msgid "Download Now"
+msgstr "Pakua Sasa"
 
-msgctxt "wizard.bulk.ignoredCount"
-msgid "Ignored"
-msgstr "Zimepuuzwa"
+msgctxt "wizard.blueprint.items"
+msgid "Items"
+msgstr "Vipengee"
 
-msgctxt "wizard.bulk.needsAtLeastOne"
-msgid "Add at least one supported URL to continue."
-msgstr "Ongeza angalau URL moja inayotumika ili kuendelea."
+msgctxt "wizard.blueprint.itemsCount"
+msgid "{{selected}} of {{total}} videos"
+msgstr "Video {{selected}} kati ya {{total}}"
 
-msgctxt "wizard.bulk.reject.duplicate"
-msgid "Duplicate"
-msgstr "Imerudiwa"
+msgctxt "wizard.blueprint.loadedCount"
+msgid "Playlist ({{count}} loaded)"
+msgstr "Orodha ya kucheza ({{count}} zimepakiwa)"
 
-msgctxt "wizard.bulk.textareaLabel"
-msgid "URL list"
-msgstr "Orodha ya URL"
+msgctxt "wizard.blueprint.mixedProfiles"
+msgid "Mixed profiles ({{count}})"
+msgstr "Wasifu mchanganyiko ({{count}})"
 
-msgctxt "wizard.bulk.textareaPlaceholder"
-msgid ""
-"https://example.com/video-1\n"
-"https://example.com/video-2\n"
-"https://example.com/video-3"
-msgstr ""
-"https://video.example/one\n"
-"https://video.example/two\n"
-"https://video.example/three"
+msgctxt "wizard.blueprint.none"
+msgid "None"
+msgstr "Hakuna"
+
+msgctxt "wizard.blueprint.noneSelected"
+msgid "None selected"
+msgstr "Hakuna kilichochaguliwa"
+
+msgctxt "wizard.blueprint.off"
+msgid "Off"
+msgstr "Imezimwa"
+
+msgctxt "wizard.blueprint.perItem"
+msgid "Per item"
+msgstr "Kwa kila kipengee"
+
+msgctxt "wizard.blueprint.perProfileFolders"
+msgid "Each profile's folder"
+msgstr "Folda ya kila wasifu"
+
+msgctxt "wizard.blueprint.pillWithSize"
+msgid "Blueprint · {{size}}"
+msgstr "Mpango · {{size}}"
+
+msgctxt "wizard.blueprint.probedReady"
+msgid "Probed & ready"
+msgstr "Imekaguliwa na iko tayari"
+
+#. Plural form "one" for sw: used for counts like 1.
+msgctxt "wizard.blueprint.queueNowCount_one"
+msgid "Queue {{count}} Item Now"
+msgstr "Weka Kipengee {{count}} Foleni Sasa"
+
+#. Plural form "other" for sw: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.blueprint.queueNowCount_other"
+msgid "Queue {{count}} Items Now"
+msgstr "Weka Vipengee {{count}} Foleni Sasa"
+
+msgctxt "wizard.blueprint.sbChapters"
+msgid "Chapters"
+msgstr "Sura"
+
+msgctxt "wizard.blueprint.sbRemove"
+msgid "Remove"
+msgstr "Ondoa"
+
+msgctxt "wizard.blueprint.sbWithCount"
+msgid "{{mode}} ({{count}})"
+msgstr "{{mode}} ({{count}})"
+
+msgctxt "wizard.blueprint.singleFootnote"
+msgid "Uses your chosen format and save options"
+msgstr "Hutumia umbizo na chaguo zako za kuhifadhi ulizochagua"
+
+msgctxt "wizard.blueprint.singleItem"
+msgid "1 video"
+msgstr "Video 1"
+
+msgctxt "wizard.blueprint.singleTag"
+msgid "Single"
+msgstr "Moja"
+
+msgctxt "wizard.blueprint.trigger"
+msgid "Blueprint"
+msgstr "Mpango"
 
 msgctxt "wizard.bulk.title"
 msgid "Bulk URLs"
@@ -2437,10 +3313,6 @@ msgctxt "wizard.confirm.labelVideo"
 msgid "Video"
 msgstr "Video"
 
-msgctxt "wizard.confirm.landIn"
-msgid "Your file will land in"
-msgstr "Faili yako itawekwa kwenye"
-
 #. Plural form "one" for sw: used for counts like 1.
 msgctxt "wizard.confirm.landInMultiProfile_one"
 msgid "It'll land in the destination below"
@@ -2469,13 +3341,15 @@ msgctxt "wizard.confirm.profileBreakdownHeading"
 msgid "Profiles in this batch"
 msgstr "Wasifu katika kundi hili"
 
-msgctxt "wizard.confirm.pullIt"
-msgid "Pull it! ↓"
-msgstr "Pakua sasa! ↓"
+#. Plural form "one" for sw: used for counts like 1.
+msgctxt "wizard.confirm.queueCountButton_one"
+msgid "Queue {{count}} Item"
+msgstr "Weka Kipengee {{count}} Foleni"
 
-msgctxt "wizard.confirm.pullItTooltip"
-msgid "Skips the queue — starts now, runs alongside other active downloads"
-msgstr "Inaanza mara moja — inafanya kazi pamoja na vipakuzi vingine vinavyofanya kazi"
+#. Plural form "other" for sw: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.confirm.queueCountButton_other"
+msgid "Queue {{count}} Items"
+msgstr "Weka Vipengee {{count}} Foleni"
 
 msgctxt "wizard.confirm.readyHeadline"
 msgid "Ready to pull it in!"
@@ -2533,6 +3407,10 @@ msgctxt "wizard.folder.pictures"
 msgid "Pictures"
 msgstr "Picha"
 
+msgctxt "wizard.folder.subfolder.hint"
+msgid "Keeps playlists and batches cleanly organized"
+msgstr "Hupanga orodha za kucheza na makundi kwa mpangilio safi"
+
 msgctxt "wizard.folder.subfolder.invalid"
 msgid "Folder name has invalid characters"
 msgstr "Jina la saraka lina herufi batili"
@@ -2548,6 +3426,14 @@ msgstr "Hifadhi ndani ya saraka ndogo"
 msgctxt "wizard.folder.videos"
 msgid "Movies"
 msgstr "Sinema"
+
+msgctxt "wizard.footer.skipToSave"
+msgid "Skip to Save & Queue"
+msgstr "Ruka hadi Hifadhi na Foleni"
+
+msgctxt "wizard.footer.stepProgress"
+msgid "Step {{current}} of {{total}}"
+msgstr "Hatua ya {{current}} kati ya {{total}}"
 
 msgctxt "wizard.formats.audio"
 msgid "Audio"
@@ -2598,6 +3484,14 @@ msgstr "YouTube ilipunguza uchunguzi huu"
 msgctxt "wizard.formats.botWall.retryCta"
 msgid "Retry"
 msgstr "Jaribu tena"
+
+msgctxt "wizard.formats.codecFilter.all"
+msgid "All"
+msgstr "Zote"
+
+msgctxt "wizard.formats.codecFilter.label"
+msgid "Show one codec"
+msgstr "Onyesha kodeki moja"
 
 msgctxt "wizard.formats.convert.bitrate"
 msgid "Bitrate"
@@ -3035,25 +3929,53 @@ msgctxt "wizard.formats.savesAs.reset"
 msgid "WebM can't hold {{codec}}, so the file type went back to Auto."
 msgstr "WebM haiwezi kubeba {{codec}}, kwa hivyo aina ya faili imerudi kuwa Otomatiki."
 
-msgctxt "wizard.formats.savesAs.value"
-msgid "Saves as .{{ext}}"
-msgstr "Huhifadhiwa kama .{{ext}}"
-
 msgctxt "wizard.formats.sizeUnknown"
 msgid "Size unknown"
 msgstr "Ukubwa haujulikani"
 
-msgctxt "wizard.formats.skipToConfirm"
-msgid "Skip to confirm"
-msgstr "Ruka hadi uthibitisho"
-
-msgctxt "wizard.formats.skipToConfirmTooltip"
-msgid "Uses your saved preferences for all remaining steps. To change a setting, continue step by step instead — your choice will be saved for next time."
-msgstr "Inatumia mapendeleo yako yaliyohifadhiwa kwa hatua zote zilizobaki. Ili kubadilisha mipangilio, endelea hatua kwa hatua badala yake — chaguo lako litahifadhiwa kwa wakati ujao."
-
 msgctxt "wizard.formats.sniffing"
 msgid "Sniffing out the best formats for you…"
 msgstr "Natafuta maumbo bora kwako…"
+
+msgctxt "wizard.formats.table.bitrate"
+msgid "Bitrate"
+msgstr "Kiwango cha biti"
+
+msgctxt "wizard.formats.table.choose"
+msgid "Choose a stream"
+msgstr "Chagua mtiririko"
+
+msgctxt "wizard.formats.table.codec"
+msgid "Codec"
+msgstr "Kodeki"
+
+msgctxt "wizard.formats.table.details"
+msgid "Details"
+msgstr "Maelezo"
+
+msgctxt "wizard.formats.table.fps"
+msgid "FPS"
+msgstr "FPS"
+
+msgctxt "wizard.formats.table.notes"
+msgid "Notes"
+msgstr "Maelezo"
+
+msgctxt "wizard.formats.table.quality"
+msgid "Quality"
+msgstr "Ubora"
+
+msgctxt "wizard.formats.table.range"
+msgid "Range"
+msgstr "Masafa"
+
+msgctxt "wizard.formats.table.resolution"
+msgid "Resolution"
+msgstr "Azimio"
+
+msgctxt "wizard.formats.table.size"
+msgid "Size"
+msgstr "Ukubwa"
 
 msgctxt "wizard.formats.total"
 msgid "Total"
@@ -3066,6 +3988,14 @@ msgstr "Video"
 msgctxt "wizard.formats.withAudio"
 msgid "with audio"
 msgstr "yenye sauti"
+
+msgctxt "wizard.header.backToExplore"
+msgid "Explore"
+msgstr "Gundua"
+
+msgctxt "wizard.header.backToUrlDeck"
+msgid "URL Deck"
+msgstr "Jukwaa la URL"
 
 msgctxt "wizard.listPrompt.backgroundHint"
 msgid "With {{profileName}}. If it has more than {{count}} videos, Downloads asks how many."
@@ -3182,6 +4112,14 @@ msgstr "Sanidi video uliyofungua pekee. Orodha haijapakiwa."
 msgctxt "wizard.listPrompt.withProfile"
 msgid "With {{profileName}}"
 msgstr "Kwa {{profileName}}"
+
+msgctxt "wizard.options.outputTitle"
+msgid "Output & Metadata Options"
+msgstr "Chaguo za Matokeo na Metadata"
+
+msgctxt "wizard.options.sponsorBlockTitle"
+msgid "SponsorBlock Filtering"
+msgstr "Uchujaji wa SponsorBlock"
 
 msgctxt "wizard.output.embedChapters.description"
 msgid "Chapter markers navigable in any modern player."
@@ -3431,6 +4369,14 @@ msgctxt "wizard.playlist.headingGeneric"
 msgid "Videos to download"
 msgstr "Video za kupakua"
 
+msgctxt "wizard.playlist.inlineBatchDefault"
+msgid "Batch default"
+msgstr "Chaguo-msingi la kundi"
+
+msgctxt "wizard.playlist.inlineProfilesToggle"
+msgid "Inline per-item profiles"
+msgstr "Wasifu wa kila kipengee mstari kwa mstari"
+
 #. Plural form "one" for sw: used for counts like 1.
 msgctxt "wizard.playlist.itemCount_one"
 msgid "{{count}} video"
@@ -3440,26 +4386,6 @@ msgstr "{{count}} video"
 msgctxt "wizard.playlist.itemCount_other"
 msgid "{{count}} videos"
 msgstr "{{count}} video"
-
-#. Plural form "one" for sw: used for counts like 1.
-msgctxt "wizard.playlist.itemCountAudio_one"
-msgid "{{count}} track"
-msgstr "{{count}} wimbo"
-
-#. Plural form "other" for sw: used for counts like 0, 2, 3, 4, 5, 6.
-msgctxt "wizard.playlist.itemCountAudio_other"
-msgid "{{count}} tracks"
-msgstr "{{count}} nyimbo"
-
-#. Plural form "one" for sw: used for counts like 1.
-msgctxt "wizard.playlist.itemCountBulk_one"
-msgid "{{count}} URL"
-msgstr "{{count}} URL"
-
-#. Plural form "other" for sw: used for counts like 0, 2, 3, 4, 5, 6.
-msgctxt "wizard.playlist.itemCountBulk_other"
-msgid "{{count}} URLs"
-msgstr "{{count}} URL"
 
 msgctxt "wizard.playlist.loadingItems"
 msgid "Fetching playlist…"
@@ -3533,6 +4459,10 @@ msgctxt "wizard.playlist.rangeApply"
 msgid "Apply range"
 msgstr "Tumia masafa"
 
+msgctxt "wizard.playlist.rangeApplyShort"
+msgid "Apply"
+msgstr "Tumia"
+
 msgctxt "wizard.playlist.rangeFrom"
 msgid "From"
 msgstr "Kutoka"
@@ -3565,19 +4495,33 @@ msgctxt "wizard.playlist.restore"
 msgid "Restore"
 msgstr "Rejesha"
 
+msgctxt "wizard.playlist.rowSelectionTip"
+msgid "Tip: Click any row to toggle selection"
+msgstr "Dokezo: Bofya safu mlalo yoyote kubadilisha uchaguzi"
+
+msgctxt "wizard.playlist.searchClear"
+msgid "Clear search"
+msgstr "Futa utafutaji"
+
+msgctxt "wizard.playlist.searchEmptyDesc"
+msgid "Try another keyword or clear the filter to show all loaded items."
+msgstr "Jaribu neno jingine au futa kichujio ili kuonyesha vipengee vyote vilivyopakiwa."
+
+msgctxt "wizard.playlist.searchEmptyTitle"
+msgid "No matching items"
+msgstr "Hakuna vipengee vinavyolingana"
+
+msgctxt "wizard.playlist.searchPlaceholder"
+msgid "Filter playlist tracks by song, artist, or URL…"
+msgstr "Chuja nyimbo za orodha ya kucheza kwa wimbo, msanii, au URL…"
+
 msgctxt "wizard.playlist.selectAll"
 msgid "Select all"
 msgstr "Chagua yote"
 
-#. Plural form "one" for sw: used for counts like 1.
-msgctxt "wizard.playlist.selectedCount_one"
-msgid "{{count}} selected"
-msgstr "{{count}} imechaguliwa"
-
-#. Plural form "other" for sw: used for counts like 0, 2, 3, 4, 5, 6.
-msgctxt "wizard.playlist.selectedCount_other"
-msgid "{{count}} selected"
-msgstr "{{count}} zimechaguliwa"
+msgctxt "wizard.playlist.selectedTotalTag"
+msgid "{{selected}} of {{total}} selected"
+msgstr "{{selected}} kati ya {{total}} zimechaguliwa"
 
 msgctxt "wizard.playlist.selectNone"
 msgid "Select none"
@@ -3586,6 +4530,10 @@ msgstr "Futa uchaguzi wote"
 msgctxt "wizard.playlist.sortApi"
 msgid "Playlist order"
 msgstr "Mpangilio wa orodha"
+
+msgctxt "wizard.playlist.sortDurationAsc"
+msgid "Shortest"
+msgstr "Fupi zaidi"
 
 msgctxt "wizard.playlist.sortFetchingDates"
 msgid "Fetching upload dates…"
@@ -3652,6 +4600,10 @@ msgstr "{{count}} kipande"
 msgctxt "wizard.playlistPresets.itemCount_other"
 msgid "{{count}} items"
 msgstr "{{count}} vipande"
+
+msgctxt "wizard.playlistPresets.selectedCount"
+msgid "{{count}} selected"
+msgstr "{{count}} zimechaguliwa"
 
 msgctxt "wizard.playlistPresets.subhead"
 msgid "Each video resolves the chosen tier independently — heterogeneous playlists work without surprises."
@@ -3720,10 +4672,6 @@ msgstr "Badilisha ya jumla"
 msgctxt "wizard.profileEditor.action.chooseFolder"
 msgid "Choose destination folder"
 msgstr "Chagua folda lengwa"
-
-msgctxt "wizard.profileEditor.action.chooseIcon"
-msgid "Choose profile icon"
-msgstr "Chagua aikoni ya wasifu"
 
 msgctxt "wizard.profileEditor.action.removeLanguage"
 msgid "Remove {{code}}"
@@ -3853,6 +4801,10 @@ msgctxt "wizard.profileEditor.dialogTitle"
 msgid "Download Profile"
 msgstr "Wasifu wa upakuaji"
 
+msgctxt "wizard.profileEditor.dialogTitleNamed"
+msgid "Edit profile — {{profileName}}"
+msgstr "Hariri wasifu — {{profileName}}"
+
 msgctxt "wizard.profileEditor.error.changeGlobalDestination"
 msgid "Could not change global destination."
 msgstr "Imeshindwa kubadilisha lengo la jumla."
@@ -3889,10 +4841,6 @@ msgctxt "wizard.profileEditor.field.languages"
 msgid "Languages"
 msgstr "Lugha"
 
-msgctxt "wizard.profileEditor.field.name"
-msgid "Profile name"
-msgstr "Jina la wasifu"
-
 msgctxt "wizard.profileEditor.field.nameAndIcon"
 msgid "Profile name and icon"
 msgstr "Jina na aikoni ya wasifu"
@@ -3904,6 +4852,14 @@ msgstr "Sauti asili"
 msgctxt "wizard.profileEditor.field.overridePath"
 msgid "Profile override path"
 msgstr "Njia ya ubatilishaji wa wasifu"
+
+msgctxt "wizard.profileEditor.field.pinToUrl"
+msgid "Pin to URL quick profiles"
+msgstr "Bandika kwenye wasifu wa haraka wa URL"
+
+msgctxt "wizard.profileEditor.field.pinToUrlHint"
+msgid "Show in the 1-click switch bar on the URL screen (max {{count}})"
+msgstr "Onyesha kwenye upau wa kubadilisha kwa mbofyo 1 katika skrini ya URL (juu {{count}})"
 
 msgctxt "wizard.profileEditor.field.quality"
 msgid "Quality"
@@ -3953,6 +4909,10 @@ msgctxt "wizard.profileEditor.goal.smartTv.tag"
 msgid "MP4 · H.264"
 msgstr "MP4 · H.264"
 
+msgctxt "wizard.profileEditor.howProfilePicks"
+msgid "How this profile picks"
+msgstr "Jinsi wasifu huu unavyochagua"
+
 msgctxt "wizard.profileEditor.icon.archive"
 msgid "Archive"
 msgstr "Kumbukumbu"
@@ -3992,6 +4952,10 @@ msgstr "Podikasti"
 msgctxt "wizard.profileEditor.icon.video"
 msgid "Video"
 msgstr "Video"
+
+msgctxt "wizard.profileEditor.iconSelected"
+msgid "Icon: {{label}}"
+msgstr "Aikoni: {{label}}"
 
 msgctxt "wizard.profileEditor.mediaMode.audioOnly.description"
 msgid "Music or podcasts"
@@ -4041,14 +5005,6 @@ msgctxt "wizard.profileEditor.note.subtitlesOnly"
 msgid "This profile queues subtitle files only. Video, audio, SponsorBlock, and media conversion are skipped."
 msgstr "Wasifu huu huweka foleni faili za manukuu pekee. Video, sauti, SponsorBlock na ubadilishaji wa media hurukwa."
 
-msgctxt "wizard.profileEditor.panel.advanced.description"
-msgid "Profiles inherit the global destination unless you set a profile override."
-msgstr "Wasifu hurithi lengo la jumla isipokuwa uweke ubatilishaji wa wasifu."
-
-msgctxt "wizard.profileEditor.panel.advanced.title"
-msgid "Advanced options"
-msgstr "Chaguo za kina"
-
 msgctxt "wizard.profileEditor.panel.downloadType.description"
 msgid "Choose the primary way you want to download."
 msgstr "Chagua njia kuu unayotaka kupakua."
@@ -4056,6 +5012,14 @@ msgstr "Chagua njia kuu unayotaka kupakua."
 msgctxt "wizard.profileEditor.panel.downloadType.title"
 msgid "Download type"
 msgstr "Aina ya upakuaji"
+
+msgctxt "wizard.profileEditor.panel.extras.description"
+msgid "The extra files this profile writes, and the parts it skips."
+msgstr "Faili za ziada ambazo wasifu huu huandika, na sehemu zinazorukwa."
+
+msgctxt "wizard.profileEditor.panel.extras.title"
+msgid "Extras"
+msgstr "Vya ziada"
 
 msgctxt "wizard.profileEditor.panel.identity.description"
 msgid "Name and icon shown in Quick Download, Bulk URLs, and profile lists."
@@ -4078,6 +5042,14 @@ msgstr "{{count}} zimewashwa"
 msgctxt "wizard.profileEditor.panel.output.title"
 msgid "Output options"
 msgstr "Chaguo za matokeo"
+
+msgctxt "wizard.profileEditor.panel.saving.description"
+msgid "Where this profile saves, and the name each file takes."
+msgstr "Mahali wasifu huu unahifadhi, na jina ambalo kila faili huchukua."
+
+msgctxt "wizard.profileEditor.panel.saving.title"
+msgid "Where it saves"
+msgstr "Mahali pa kuhifadhi"
 
 msgctxt "wizard.profileEditor.panel.sponsorBlock.title"
 msgid "SponsorBlock"
@@ -4131,6 +5103,34 @@ msgctxt "wizard.profileEditor.subtitleSource.manualOnly"
 msgid "Manual only"
 msgstr "Kwa mkono pekee"
 
+msgctxt "wizard.profileEditor.tabBadge.audio"
+msgid "Audio"
+msgstr "Sauti"
+
+msgctxt "wizard.profileEditor.tabBadge.best"
+msgid "Best"
+msgstr "Bora"
+
+msgctxt "wizard.profileEditor.tabBadge.subtitles"
+msgid "Subs"
+msgstr "Manukuu"
+
+msgctxt "wizard.profileEditor.tabs.basics"
+msgid "Basics & Media"
+msgstr "Msingi na Midia"
+
+msgctxt "wizard.profileEditor.tabs.extras"
+msgid "Extras & SB"
+msgstr "Vya ziada na SB"
+
+msgctxt "wizard.profileEditor.tabs.save"
+msgid "Where it saves"
+msgstr "Mahali pa kuhifadhi"
+
+msgctxt "wizard.profileEditor.tabs.subtitles"
+msgid "Subtitles"
+msgstr "Manukuu"
+
 msgctxt "wizard.profileSwitchRow.helpAria"
 msgid "{{label}} help"
 msgstr "Msaada wa {{label}}"
@@ -4158,14 +5158,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.areas.subtitles"
 msgid "subtitles"
 msgstr "manukuu"
-
-msgctxt "wizard.review.callout.body"
-msgid "Subtitles, SponsorBlock, extras like the thumbnail, folder and file name used to be separate steps. Click a row to change it."
-msgstr "Manukuu, SponsorBlock, vya ziada kama picha ndogo, folda na jina la faili zamani zilikuwa hatua tofauti. Bofya safu ili kuibadilisha."
-
-msgctxt "wizard.review.callout.title"
-msgid "All the other settings are on this page now"
-msgstr "Mipangilio mingine yote sasa iko kwenye ukurasa huu"
 
 msgctxt "wizard.review.changed"
 msgid "Changed from {{profile}}: {{areas}}. Applies to this download only."
@@ -4214,10 +5206,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.rows.subtitles"
 msgid "Subtitles"
 msgstr "Manukuu"
-
-msgctxt "wizard.review.rowsHeading"
-msgid "Everything else"
-msgstr "Mengine yote"
 
 msgctxt "wizard.review.save.action"
 msgid "Save profile"
@@ -4355,9 +5343,17 @@ msgctxt "wizard.steps.folder"
 msgid "Save"
 msgstr "Hifadhi"
 
+msgctxt "wizard.steps.formatAndQuality"
+msgid "Format & Quality"
+msgstr "Umbizo na Ubora"
+
 msgctxt "wizard.steps.formats"
 msgid "Format"
 msgstr "Umbizo"
+
+msgctxt "wizard.steps.options"
+msgid "SponsorBlock & Output"
+msgstr "SponsorBlock na Matokeo"
 
 msgctxt "wizard.steps.output"
 msgid "Output"
@@ -4383,6 +5379,10 @@ msgctxt "wizard.steps.review"
 msgid "Review"
 msgstr "Kagua"
 
+msgctxt "wizard.steps.saveAndQueue"
+msgid "Save & Queue"
+msgstr "Hifadhi na Foleni"
+
 msgctxt "wizard.steps.sponsorblock"
 msgid "SponsorBlock"
 msgstr "SponsorBlock"
@@ -4394,6 +5394,10 @@ msgstr "Manukuu"
 msgctxt "wizard.steps.url"
 msgid "URL"
 msgstr "URL"
+
+msgctxt "wizard.stepsNav"
+msgid "Download steps"
+msgstr "Hatua za upakuaji"
 
 msgctxt "wizard.subtitles.autoAssNote"
 msgid "Auto-captions will be saved as SRT instead of ASS — for YouTube videos they're cleaned of rolling-cue duplication, which our ASS converter can't replicate yet."
@@ -4463,13 +5467,53 @@ msgctxt "wizard.subtitles.sectionManual"
 msgid "Manual"
 msgstr "Ya mkono"
 
+msgctxt "wizard.summary.estimated"
+msgid "Estimated"
+msgstr "Makadirio"
+
+msgctxt "wizard.summary.extras"
+msgid "Extras"
+msgstr "Vya ziada"
+
+msgctxt "wizard.summary.format"
+msgid "Format"
+msgstr "Umbizo"
+
+msgctxt "wizard.summary.label"
+msgid "What this download will do"
+msgstr "Upakuaji huu utafanya nini"
+
+msgctxt "wizard.summary.notSet"
+msgid "Not set"
+msgstr "Haijawekwa"
+
+msgctxt "wizard.summary.savingTo"
+msgid "Saving to"
+msgstr "Inahifadhiwa kwenye"
+
+msgctxt "wizard.summary.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "wizard.summary.subtitles"
+msgid "Subtitles"
+msgstr "Manukuu"
+
+msgctxt "wizard.summary.unknownSize"
+msgid "Not known"
+msgstr "Haijulikani"
+
+msgctxt "wizard.summary.untitled"
+msgid "Not probed yet"
+msgstr "Haijakaguliwa bado"
+
 msgctxt "wizard.tabsNavAria"
 msgid "Download profile navigation"
 msgstr "Urambazaji wa wasifu wa upakuaji"
 
-msgctxt "wizard.url.advanced"
-msgid "Advanced"
-msgstr "Hali ya juu"
+msgctxt "wizard.title"
+msgid "Interactive Download"
+msgstr "Upakuaji shirikishi"
 
 msgctxt "wizard.url.autoRemoveCompleted.description"
 msgid "Takes a download off the Downloads list a few seconds after it finishes. The files stay in your folder; failed and cancelled downloads stay in the list."
@@ -4490,14 +5534,6 @@ msgstr "Jaribu tena upakuaji ulioshindwa"
 msgctxt "wizard.url.autoRetry.unit"
 msgid "times"
 msgstr "mara"
-
-msgctxt "wizard.url.bulkButton"
-msgid "Bulk URLs"
-msgstr "URL nyingi"
-
-msgctxt "wizard.url.bulkTooltip"
-msgid "Add and queue multiple URLs."
-msgstr "Ongeza na weka foleni URL nyingi."
 
 msgctxt "wizard.url.clearAria"
 msgid "Clear URL"
@@ -4523,10 +5559,6 @@ msgctxt "wizard.url.clipboard.readFailed"
 msgid "Couldn't read the clipboard — paste the link into the field instead"
 msgstr "Imeshindwa kusoma ubao wa kunakili — bandika kiungo kwenye sehemu hiyo badala yake"
 
-msgctxt "wizard.url.clipboard.replacedLink"
-msgid "Replaced with copied link"
-msgstr "Imebadilishwa na kiungo kilichonakiliwa"
-
 msgctxt "wizard.url.clipboard.toggle"
 msgid "Watch clipboard"
 msgstr "Angalia ubao wa kunakili"
@@ -4534,10 +5566,6 @@ msgstr "Angalia ubao wa kunakili"
 msgctxt "wizard.url.clipboard.toggleDescription"
 msgid "Auto-fill the URL field when you copy a video link."
 msgstr "Jaza sehemu ya URL kiotomatiki unaponakili kiungo cha YouTube."
-
-msgctxt "wizard.url.clipboard.undo"
-msgid "Undo"
-msgstr "Tendua"
 
 msgctxt "wizard.url.closeToTray.toggle"
 msgid "Hide to tray on close"
@@ -4603,10 +5631,6 @@ msgctxt "wizard.url.cookies.enabledButNoFile"
 msgid "Pick a file to use cookies"
 msgstr "Chagua faili kutumia vidakuzi"
 
-msgctxt "wizard.url.cookies.exploreDescription"
-msgid "Uses your Explore sign-in only when a download needs it."
-msgstr "Hutumia kuingia kwako kwenye Gundua tu pale upakuaji unapohitaji."
-
 msgctxt "wizard.url.cookies.exploreDisabled"
 msgid "The Explore tab is off, so downloads don't use your Explore sign-in. Turn it on under Explore below."
 msgstr "Kichupo cha Gundua kimezimwa, kwa hiyo upakuaji hautumii kuingia kwako kwenye Gundua. Kiwashe katika sehemu ya Gundua hapa chini."
@@ -4635,6 +5659,22 @@ msgctxt "wizard.url.cookies.placeholder"
 msgid "No file selected"
 msgstr "Hakuna faili iliyochaguliwa"
 
+msgctxt "wizard.url.cookies.profileHelp"
+msgid "For a browser that isn't listed, like Floorp, Helium or Falkon, pick the one it's built on (Firefox or Chromium) and choose its profile folder. If you don't see the folder, type its path in the folder dialog."
+msgstr "Kwa kivinjari ambacho hakijaorodheshwa, kama Floorp, Helium au Falkon, chagua kile kilichojengwa juu yake (Firefox au Chromium) na uchague folda yake ya wasifu. Ikiwa huoni folda, chapa njia yake kwenye kidirisha cha folda."
+
+msgctxt "wizard.url.cookies.profileHiddenLinux"
+msgid "Profile folders are hidden: press Ctrl+H in the folder dialog to show them."
+msgstr "Folda za wasifu zimefichwa: bonyeza Ctrl+H kwenye kidirisha cha folda ili kuzionyesha."
+
+msgctxt "wizard.url.cookies.profileLabel"
+msgid "Profile folder (optional)"
+msgstr "Folda ya wasifu (hiari)"
+
+msgctxt "wizard.url.cookies.profilePlaceholder"
+msgid "The browser's default profile"
+msgstr "Wasifu chaguo-msingi wa kivinjari"
+
 msgctxt "wizard.url.cookies.recommended"
 msgid "Recommended"
 msgstr "Inapendekezwa"
@@ -4642,6 +5682,14 @@ msgstr "Inapendekezwa"
 msgctxt "wizard.url.cookies.risk"
 msgid "Risk: a cookies.txt contains every logged-in session for that browser — keep it private."
 msgstr "Hatari: cookies.txt ina vikao vyote vilivyoingia kwa kivinjari hicho — weka siri."
+
+msgctxt "wizard.url.cookies.signInStoppedWorking"
+msgid "{{site}} stopped working with your sign-in"
+msgstr "{{site}} iliacha kufanya kazi na kuingia kwako"
+
+msgctxt "wizard.url.cookies.signInStoppedWorkingDetail"
+msgid "Downloads from {{site}} now run signed out. Sign in to {{site}} again in <explore>Explore</explore>, and Creelbox will use it."
+msgstr "Vipakuliwa kutoka {{site}} sasa vinaendeshwa bila kuingia. Ingia kwenye {{site}} tena katika <explore>Gundua</explore>, na Creelbox itakitumia."
 
 msgctxt "wizard.url.cookies.sourceBrowser"
 msgid "Browser"
@@ -4666,6 +5714,192 @@ msgstr "Zima"
 msgctxt "wizard.url.cookies.toggleDescription"
 msgid "Helps with videos your own account can watch, like your private videos."
 msgstr "Husaidia kwa video ambazo akaunti yako mwenyewe inaweza kutazama, kama video zako za faragha."
+
+msgctxt "wizard.url.cookies.useSignInAgain"
+msgid "Use my sign-in again"
+msgstr "Tumia kuingia kwangu tena"
+
+msgctxt "wizard.url.deck.allProfiles"
+msgid "All {{count}} profiles & custom"
+msgstr "Wasifu wote {{count}} na maalum"
+
+msgctxt "wizard.url.deck.autoDownloadHint"
+msgid "A link you copy starts straight away with {{profileName}}"
+msgstr "Kiungo unachonakili huanza mara moja kwa {{profileName}}"
+
+msgctxt "wizard.url.deck.autoDownloadTitle"
+msgid "Auto-download copied links"
+msgstr "Pakua viungo vilivyonakiliwa kiotomatiki"
+
+msgctxt "wizard.url.deck.batchPlaceholder"
+msgid "Paste multiple URLs (one per line) — Creelbox automatically removes duplicates…"
+msgstr "Bandika URL nyingi (moja kwa kila mstari) — Creelbox huondoa nakala kiotomatiki…"
+
+#. Plural form "one" for sw: used for counts like 1.
+msgctxt "wizard.url.deck.batchPull_one"
+msgid "Pull {{count}} URL"
+msgstr "Pakua URL {{count}}"
+
+#. Plural form "other" for sw: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.batchPull_other"
+msgid "Pull {{count}} URLs"
+msgstr "Pakua URL {{count}}"
+
+#. Plural form "one" for sw: used for counts like 1.
+msgctxt "wizard.url.deck.batchReady_one"
+msgid "Ready {{count}} URL"
+msgstr "URL {{count}} iko tayari"
+
+#. Plural form "other" for sw: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.batchReady_other"
+msgid "Ready {{count}} URLs"
+msgstr "URL {{count}} ziko tayari"
+
+msgctxt "wizard.url.deck.batchRemove"
+msgid "Remove {{url}}"
+msgstr "Ondoa {{url}}"
+
+msgctxt "wizard.url.deck.batchScope"
+msgid "Applies the active profile to every item"
+msgstr "Hutumia wasifu unaotumika kwa kila kipengee"
+
+msgctxt "wizard.url.deck.clipboardDismiss"
+msgid "Dismiss"
+msgstr "Funga"
+
+msgctxt "wizard.url.deck.clipboardTitle"
+msgid "Link on clipboard"
+msgstr "Kiungo kwenye ubao wa kunakili"
+
+msgctxt "wizard.url.deck.clipboardUse"
+msgid "Use link"
+msgstr "Tumia kiungo"
+
+#. Plural form "one" for sw: used for counts like 1.
+msgctxt "wizard.url.deck.dedupe_one"
+msgid "{{count}} duplicate cleaned"
+msgstr "Nakala {{count}} imeondolewa"
+
+#. Plural form "other" for sw: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.dedupe_other"
+msgid "{{count}} duplicates cleaned"
+msgstr "Nakala {{count}} zimeondolewa"
+
+msgctxt "wizard.url.deck.headingAccent"
+msgid "pull it clean."
+msgstr "kipakue safi."
+
+msgctxt "wizard.url.deck.headingLead"
+msgid "Drop a link,"
+msgstr "Weka kiungo,"
+
+msgctxt "wizard.url.deck.modeBatch"
+msgid "Batch Paste"
+msgstr "Bandika kwa Kundi"
+
+msgctxt "wizard.url.deck.modeLabel"
+msgid "One link or a list"
+msgstr "Kiungo kimoja au orodha"
+
+msgctxt "wizard.url.deck.modeSmart"
+msgid "Smart URL"
+msgstr "URL Mahiri"
+
+msgctxt "wizard.url.deck.output"
+msgid "Output"
+msgstr "Matokeo"
+
+#. Plural form "one" for sw: used for counts like 1.
+msgctxt "wizard.url.deck.peekEntries_one"
+msgid "{{count}} item"
+msgstr "Kipengee {{count}}"
+
+#. Plural form "other" for sw: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.peekEntries_other"
+msgid "{{count}} items"
+msgstr "Vipengee {{count}}"
+
+msgctxt "wizard.url.deck.peekFailed"
+msgid "Could not read this link. The buttons below still work."
+msgstr "Haikuweza kusoma kiungo hiki. Vitufe vilivyo hapa chini bado vinafanya kazi."
+
+msgctxt "wizard.url.deck.peekLooking"
+msgid "Reading the link…"
+msgstr "Inasoma kiungo…"
+
+msgctxt "wizard.url.deck.peekPickTracks"
+msgid "Pick tracks"
+msgstr "Chagua nyimbo"
+
+msgctxt "wizard.url.deck.peekSizeApprox"
+msgid "~{{size}} est."
+msgstr "takr. ~{{size}}"
+
+msgctxt "wizard.url.deck.peekWillPull"
+msgid "Will pull: {{what}}"
+msgstr "Itapakua: {{what}}"
+
+msgctxt "wizard.url.deck.pinnedDockCount"
+msgid "{{used}} / {{total}} pinned"
+msgstr "{{used}} / {{total}} zimebandikwa"
+
+msgctxt "wizard.url.deck.pinnedDockMeta"
+msgid "Drag cards here to reorder • Click pin on any profile below"
+msgstr "Buruta kadi hapa kupanga upya • Bofya pini kwenye wasifu wowote hapa chini"
+
+msgctxt "wizard.url.deck.pinnedDockTitle"
+msgid "URL quick profiles — 1-click switch"
+msgstr "Wasifu wa haraka wa URL — badilisha kwa mbofyo 1"
+
+msgctxt "wizard.url.deck.placeholder"
+msgid "Paste any URL — or multiple links (one per line)…"
+msgstr "Bandika URL yoyote — au viungo vingi (kimoja kwa kila mstari)…"
+
+msgctxt "wizard.url.deck.pullsClear"
+msgid "Clear completed"
+msgstr "Futa vilivyokamilika"
+
+#. Plural form "one" for sw: used for counts like 1.
+msgctxt "wizard.url.deck.pullsMore_one"
+msgid "{{count}} more in Downloads"
+msgstr "{{count}} zaidi katika Vipakuliwa"
+
+#. Plural form "other" for sw: used for counts like 0, 2, 3, 4, 5, 6.
+msgctxt "wizard.url.deck.pullsMore_other"
+msgid "{{count}} more in Downloads"
+msgstr "{{count}} zaidi katika Vipakuliwa"
+
+msgctxt "wizard.url.deck.pullsOpen"
+msgid "Open Downloads"
+msgstr "Fungua Vipakuliwa"
+
+msgctxt "wizard.url.deck.pullsTitle"
+msgid "Active & recent pulls"
+msgstr "Vipakuliwa vinavyoendelea na vya hivi karibuni"
+
+msgctxt "wizard.url.deck.quickProfiles"
+msgid "Quick profiles — 1-click switch"
+msgstr "Wasifu wa haraka — badilisha kwa mbofyo 1"
+
+msgctxt "wizard.url.deck.ready"
+msgid "YouTube & 2,000+ sites ready"
+msgstr "YouTube na tovuti 2,000+ ziko tayari"
+
+msgctxt "wizard.url.deck.smartDisabledHint"
+msgid "Batch mode stays on while multiple links are in the box."
+msgstr "Hali ya kundi hubaki imewashwa wakati viungo vingi viko kwenye kisanduku."
+
+msgctxt "wizard.url.deck.subtitle"
+msgid "Paste a single video, playlist, or multiple URLs — Creelbox adapts automatically."
+msgstr "Bandika video moja, orodha ya kucheza, au URL nyingi — Creelbox hujirekebisha kiotomatiki."
+
+msgctxt "wizard.url.deck.switchProfile"
+msgid "Switch profile"
+msgstr "Badilisha wasifu"
+
+msgctxt "wizard.url.deck.title"
+msgid "URL stream deck"
+msgstr "Jukwaa la mitiririko la URL"
 
 msgctxt "wizard.url.downloadConnections.description"
 msgid "Speeds up large downloads by fetching several parts of a video at once. Higher values raise the chance a site limits you."
@@ -4787,14 +6021,6 @@ msgctxt "wizard.url.hotkey.reset"
 msgid "Reset to default"
 msgstr "Rejesha chaguo-msingi"
 
-msgctxt "wizard.url.hotkey.sectionDescription"
-msgid "Download whatever link you copy, from any app, without opening Creelbox."
-msgstr "Pakua kiungo chochote unachonakili, kutoka programu yoyote, bila kufungua Creelbox."
-
-msgctxt "wizard.url.hotkey.sectionTitle"
-msgid "Global hotkey"
-msgstr "Njia ya mkato ya kimataifa"
-
 msgctxt "wizard.url.hotkey.test"
 msgid "Test"
 msgstr "Jaribu"
@@ -4843,17 +6069,9 @@ msgctxt "wizard.url.limitRate.off"
 msgid "Off"
 msgstr "Imezimwa"
 
-msgctxt "wizard.url.mascotBusy"
-msgid "Downloading in the background… I can multitask 😎"
-msgstr "Inapakua nyuma ya pazia… Ninaweza kufanya mambo mengi kwa wakati mmoja 😎"
-
 msgctxt "wizard.url.mascotCollection"
 msgid "Quick queues loaded items with {{profileName}}. Interactive lets you inspect or select items first."
 msgstr "Upakuaji wa haraka huweka vipengee vilivyopakiwa kwenye foleni kwa kutumia {{profileName}}. Upakuaji shirikishi hukuruhusu kukagua au kuchagua vipengee kwanza."
-
-msgctxt "wizard.url.mascotIdle"
-msgid "Drop a link and let Creelbox pull it ✨"
-msgstr "Weka kiungo, Creelbox aipakue ✨"
 
 msgctxt "wizard.url.mascotSingle"
 msgid "Quick starts one download with {{profileName}}. Use Interactive for one-off changes."
@@ -4955,17 +6173,9 @@ msgctxt "wizard.url.openedLink.added"
 msgid "Link opened in Creelbox"
 msgstr "Kiungo kimefunguliwa katika Creelbox"
 
-msgctxt "wizard.url.openedLink.replaced"
-msgid "Replaced with the link opened in Creelbox"
-msgstr "Kimebadilishwa na kiungo kilichofunguliwa katika Creelbox"
-
 msgctxt "wizard.url.pasteLink"
 msgid "Paste link"
 msgstr "Bandika kiungo"
-
-msgctxt "wizard.url.placeholder"
-msgid "https://..."
-msgstr "https://www.youtube.com/watch?v=..."
 
 msgctxt "wizard.url.playlistProbeLimit.current"
 msgid "Current limit: {{count}} items"
@@ -5091,9 +6301,17 @@ msgctxt "wizard.url.playlistScope.to"
 msgid "to"
 msgstr "hadi"
 
+msgctxt "wizard.url.profile.active"
+msgid "Active"
+msgstr "Inatumika"
+
 msgctxt "wizard.url.profile.activeLabel"
 msgid "Active profile"
 msgstr "Wasifu unaotumika"
+
+msgctxt "wizard.url.profile.activeUnpinned"
+msgid "Active: {{profileName}} (not pinned)"
+msgstr "Inatumika: {{profileName}} (haijabandikwa)"
 
 msgctxt "wizard.url.profile.badgeBuiltIn"
 msgid "Built-in"
@@ -5107,9 +6325,21 @@ msgctxt "wizard.url.profile.badgeDisabled"
 msgid "Hidden"
 msgstr "Imefichwa"
 
+msgctxt "wizard.url.profile.badgeGlobal"
+msgid "Global"
+msgstr "Jumla"
+
 msgctxt "wizard.url.profile.badgeModified"
 msgid "Modified"
 msgstr "Imebadilishwa"
+
+msgctxt "wizard.url.profile.badgeOff"
+msgid "Off"
+msgstr "Imezimwa"
+
+msgctxt "wizard.url.profile.badgeOn"
+msgid "On"
+msgstr "Imewashwa"
 
 msgctxt "wizard.url.profile.builtinName.audio-only"
 msgid "Audio only"
@@ -5163,9 +6393,37 @@ msgctxt "wizard.url.profile.builtinName.subtitles-only"
 msgid "Subtitles only"
 msgstr "Manukuu peke yake"
 
+msgctxt "wizard.url.profile.capabilityOverride"
+msgid "Override"
+msgstr "Ubatilishaji"
+
+msgctxt "wizard.url.profile.capabilitySponsorBlock"
+msgid "SB"
+msgstr "SB"
+
+msgctxt "wizard.url.profile.capabilitySubtitles"
+msgid "+Subs"
+msgstr "+Manukuu"
+
 msgctxt "wizard.url.profile.changeGlobalDestination"
 msgid "Change global destination"
 msgstr "Badilisha mahali pa kuhifadhi kwa jumla"
+
+msgctxt "wizard.url.profile.chooseFolder"
+msgid "Choose another folder…"
+msgstr "Chagua folda nyingine…"
+
+msgctxt "wizard.url.profile.custom"
+msgid "Custom"
+msgstr "Maalum"
+
+msgctxt "wizard.url.profile.density.grid"
+msgid "Grid view"
+msgstr "Mwonekano wa gridi"
+
+msgctxt "wizard.url.profile.density.list"
+msgid "Compact list"
+msgstr "Orodha fupi"
 
 msgctxt "wizard.url.profile.destinationDetail.global"
 msgid "Using global destination"
@@ -5199,17 +6457,61 @@ msgctxt "wizard.url.profile.editActive"
 msgid "Edit active profile"
 msgstr "Hariri wasifu unaotumika"
 
-msgctxt "wizard.url.profile.enableHint"
-msgid "Hidden profiles stay here but disappear from every profile picker."
-msgstr "Wasifu uliofichwa unabaki hapa lakini unatoweka kwenye vichaguzi vyote."
+msgctxt "wizard.url.profile.emptySlotHint"
+msgid "Pin below"
+msgstr "Bandika hapa chini"
+
+msgctxt "wizard.url.profile.emptySlotTitle"
+msgid "Slot #{{index}}"
+msgstr "Nafasi #{{index}}"
 
 msgctxt "wizard.url.profile.enableToggleAria"
 msgid "Show profile in pickers: {{profileName}}"
 msgstr "Onyesha wasifu kwenye vichaguzi: {{profileName}}"
 
+msgctxt "wizard.url.profile.filter.all"
+msgid "All"
+msgstr "Zote"
+
+msgctxt "wizard.url.profile.filter.audio"
+msgid "Audio & subs"
+msgstr "Sauti na manukuu"
+
+msgctxt "wizard.url.profile.filter.custom"
+msgid "Custom"
+msgstr "Maalum"
+
+msgctxt "wizard.url.profile.filter.hidden"
+msgid "Hidden"
+msgstr "Zilizofichwa"
+
+msgctxt "wizard.url.profile.filter.pinned"
+msgid "Pinned to URL"
+msgstr "Zilizobandikwa kwenye URL"
+
+msgctxt "wizard.url.profile.filter.video"
+msgid "Video"
+msgstr "Video"
+
+msgctxt "wizard.url.profile.hidden"
+msgid "Hidden"
+msgstr "Imefichwa"
+
+msgctxt "wizard.url.profile.hiddenToggle"
+msgid "Hidden"
+msgstr "Imefichwa"
+
 msgctxt "wizard.url.profile.lastEnabledHint"
 msgid "Keep at least one profile available."
 msgstr "Weka angalau wasifu mmoja unapatikana."
+
+msgctxt "wizard.url.profile.libraryEmpty"
+msgid "No profile matches that."
+msgstr "Hakuna wasifu unaolingana na hilo."
+
+msgctxt "wizard.url.profile.libraryEmptyClear"
+msgid "Clear search and filter"
+msgstr "Futa utafutaji na kichujio"
 
 msgctxt "wizard.url.profile.manageProfiles"
 msgid "Manage profiles"
@@ -5222,6 +6524,10 @@ msgstr "Badilisha wasifu unaotumika kwa Quick Download, URL nyingi na orodha za 
 msgctxt "wizard.url.profile.menuTitle"
 msgid "Switch profile"
 msgstr "Badilisha wasifu"
+
+msgctxt "wizard.url.profile.modified"
+msgid "Modified"
+msgstr "Imebadilishwa"
 
 msgctxt "wizard.url.profile.movableProfile"
 msgid "movable profile"
@@ -5259,29 +6565,49 @@ msgctxt "wizard.url.profile.outputMissing"
 msgid "This profile saves to a folder that isn't set. Choose a folder in the profile, or set it back to the default."
 msgstr "Wasifu huu huhifadhi kwenye folda ambayo haijawekwa. Chagua folda kwenye wasifu, au uirudishe kwenye chaguo-msingi."
 
-msgctxt "wizard.url.profile.panelDescription"
-msgid "Create, select, edit, or remove reusable download setups."
-msgstr "Unda, chagua, hariri, au ondoa mipangilio ya upakuaji inayoweza kutumika tena."
-
 msgctxt "wizard.url.profile.panelTitle"
 msgid "Download Profiles"
 msgstr "Wasifu wa upakuaji"
+
+msgctxt "wizard.url.profile.pinAria"
+msgid "Pin {{profileName}} to the URL screen"
+msgstr "Bandika {{profileName}} kwenye skrini ya URL"
+
+msgctxt "wizard.url.profile.pinnedFull"
+msgid "The URL screen shows {{count}} at a time. Pin more and they wait for a free slot."
+msgstr "Skrini ya URL huonyesha {{count}} kwa wakati mmoja. Ukibandika zaidi, husubiri nafasi wazi."
+
+msgctxt "wizard.url.profile.previewOnUrl"
+msgid "Preview on URL screen"
+msgstr "Hakiki kwenye skrini ya URL"
 
 msgctxt "wizard.url.profile.remove"
 msgid "Remove"
 msgstr "Ondoa"
 
-msgctxt "wizard.url.profile.reorderHint"
-msgid "Drag a profile to move it. Every profile picker follows this order."
-msgstr "Buruta wasifu ili kuusogeza. Kila kichaguzi cha wasifu kinafuata mpangilio huu."
-
 msgctxt "wizard.url.profile.reset"
 msgid "Reset"
 msgstr "Weka upya"
 
+msgctxt "wizard.url.profile.resetOrder"
+msgid "Reset order"
+msgstr "Weka upya mpangilio"
+
 msgctxt "wizard.url.profile.savesTo"
 msgid "Saves to"
 msgstr "Huhifadhi kwenye"
+
+msgctxt "wizard.url.profile.searchLabel"
+msgid "Search profiles"
+msgstr "Tafuta wasifu"
+
+msgctxt "wizard.url.profile.searchPlaceholder"
+msgid "Search profiles, 4K, H.264…"
+msgstr "Tafuta wasifu, 4K, H.264…"
+
+msgctxt "wizard.url.profile.selected"
+msgid "Selected"
+msgstr "Imechaguliwa"
 
 msgctxt "wizard.url.profile.switchAria"
 msgid "Switch download profile: {{profileName}}"
@@ -5290,6 +6616,30 @@ msgstr "Badilisha wasifu wa kupakua: {{profileName}}"
 msgctxt "wizard.url.profile.switchTitle"
 msgid "Switch download profile"
 msgstr "Badilisha wasifu wa kupakua"
+
+msgctxt "wizard.url.profile.unpinAria"
+msgid "Unpin {{profileName}} from the URL screen"
+msgstr "Bandua {{profileName}} kutoka kwenye skrini ya URL"
+
+msgctxt "wizard.url.profile.urlSlot"
+msgid "URL #{{index}}"
+msgstr "URL #{{index}}"
+
+msgctxt "wizard.url.profile.use"
+msgid "Use"
+msgstr "Tumia"
+
+msgctxt "wizard.url.profile.useGlobalFolder"
+msgid "Use the global folder"
+msgstr "Tumia folda ya jumla"
+
+msgctxt "wizard.url.profile.visible"
+msgid "Visible"
+msgstr "Inaonekana"
+
+msgctxt "wizard.url.profile.visibleBadge"
+msgid "{{visible}} visible • {{pinned}} pinned to URL"
+msgstr "{{visible}} zinaonekana • {{pinned}} zimebandikwa kwenye URL"
 
 msgctxt "wizard.url.proxy.clear"
 msgid "Clear"
@@ -5342,54 +6692,6 @@ msgstr "Tuma ishara isiyo na jina na ripoti za usanidi"
 msgctxt "wizard.url.reports.toggleDescription"
 msgid "No tracking. Once a day, an anonymous heartbeat sends the app version, install channel, OS, language, country and roughly how long ago Creelbox was installed, so we can count active and new users. When Creelbox sets up or updates its download engine or media tools, it also reports whether that worked and roughly how long it took. No IDs, URLs, video titles or filenames."
 msgstr "Hakuna ufuatiliaji. Mara moja kwa siku, ishara isiyo na jina hutuma toleo la programu, njia ya usakinishaji, mfumo wa uendeshaji, lugha, nchi na takriban muda uliopita tangu Creelbox iliposakinishwa, ili tuweze kuhesabu watumiaji hai na wapya. Creelbox inaposanidi au kusasisha injini yake ya upakuaji au zana za midia, pia huripoti kama ilifanikiwa na takriban ilichukua muda gani. Hakuna vitambulisho, URL, majina ya video wala majina ya faili."
-
-msgctxt "wizard.url.settings.behaviorDescription"
-msgid "Global behavior that affects profile-driven downloads too."
-msgstr "Tabia ya jumla inayothibiti pia upakuaji unaotumia wasifu."
-
-msgctxt "wizard.url.settings.behaviorHeading"
-msgid "Download behavior"
-msgstr "Tabia ya kupakua"
-
-msgctxt "wizard.url.settings.inputHeading"
-msgid "Input"
-msgstr "Ingizo"
-
-msgctxt "wizard.url.style.aurora.description"
-msgid "Glass panels over a moving sky. Needs graphics acceleration."
-msgstr "Paneli za kioo juu ya anga linalosogea. Zinahitaji uongezaji kasi wa michoro."
-
-msgctxt "wizard.url.style.aurora.label"
-msgid "Aurora"
-msgstr "Aurora"
-
-msgctxt "wizard.url.style.minimal.description"
-msgid "Solid, quiet surfaces. Runs light on any computer."
-msgstr "Nyuso imara na tulivu. Inafanya kazi kwa wepesi kwenye kompyuta yoyote."
-
-msgctxt "wizard.url.style.minimal.label"
-msgid "Minimal"
-msgstr "Rahisi"
-
-msgctxt "wizard.url.style.modeDescription"
-msgid "Both styles come in light and dark."
-msgstr "Mitindo yote miwili ina toleo la mwanga na la giza."
-
-msgctxt "wizard.url.style.modeLabel"
-msgid "Style"
-msgstr "Mtindo"
-
-msgctxt "wizard.url.style.panelDescription"
-msgid "How Creelbox looks. Switch between light and dark in the footer."
-msgstr "Jinsi Creelbox inavyoonekana. Badilisha kati ya mwanga na giza chini ya dirisha."
-
-msgctxt "wizard.url.style.panelTitle"
-msgid "Appearance"
-msgstr "Mwonekano"
-
-msgctxt "wizard.url.style.unavailableNotice"
-msgid "{{style}} needs graphics acceleration, which isn't available right now, so Creelbox is showing {{fallback}}."
-msgstr "{{style}} inahitaji uongezaji kasi wa michoro, ambao haupatikani sasa hivi, kwa hiyo Creelbox inaonyesha {{fallback}}."
 
 msgctxt "wizard.url.tabs.profiles"
 msgid "Profiles"

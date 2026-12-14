@@ -11,21 +11,37 @@ msgctxt "about.button"
 msgid "About"
 msgstr "Giới thiệu"
 
+msgctxt "about.forkNotice"
+msgid "Built on a GPLv3 project by Antonio Orionus. Independent of it, and not endorsed by its author."
+msgstr "Được xây dựng trên một dự án GPLv3 của Antonio Orionus. Độc lập với dự án đó và không được tác giả của nó chứng thực."
+
 msgctxt "about.githubLink"
 msgid "GitHub"
 msgstr "GitHub"
 
+msgctxt "about.headlineSubtitle"
+msgid "Downloader with a browser built in"
+msgstr "Trình tải xuống với trình duyệt tích hợp"
+
 msgctxt "about.licenseLine"
-msgid "GPLv3 · by Antonio Orionus"
-msgstr "GPLv3 · bởi Antonio Orionus"
+msgid "GPLv3 · by Mohamed Fayis Elayodath"
+msgstr "GPLv3 · bởi Mohamed Fayis Elayodath"
+
+msgctxt "about.meta"
+msgid "Version {{version}} • Free & Open Source • Windows, macOS & Linux"
+msgstr "Phiên bản {{version}} • Phần mềm tự do & mã nguồn mở • Windows, macOS & Linux"
 
 msgctxt "about.openTitle"
 msgid "About Creelbox"
 msgstr "Giới thiệu về Creelbox"
 
+msgctxt "about.reportIssue"
+msgid "Report an issue"
+msgstr "Báo cáo sự cố"
+
 msgctxt "about.tagline"
-msgid "Fast, friendly downloader for YouTube and 2000+ other sites."
-msgstr "Trình tải xuống nhanh, thân thiện cho YouTube và hơn 2000 trang web khác."
+msgid "Paste a link, or browse to it. YouTube and 2000+ other sites."
+msgstr "Dán liên kết hoặc duyệt đến đó. YouTube và hơn 2000 trang web khác."
 
 msgctxt "about.thirdPartyNotices"
 msgid "View third-party notices"
@@ -70,14 +86,6 @@ msgstr "Nhật ký"
 msgctxt "app.saveDiagnostics"
 msgid "Save diagnostics file"
 msgstr "Lưu tệp chẩn đoán"
-
-msgctxt "app.saveDiagnosticsDescription"
-msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
-msgstr "Gom nhật ký và thông tin ứng dụng vào một tệp trong thư mục Tải xuống, sẵn sàng đính kèm vào issue trên GitHub. Tên thư mục người dùng của bạn sẽ được xóa; liên kết và tiêu đề video vẫn được giữ lại."
-
-msgctxt "app.styleHint"
-msgid "New: choose Aurora or Minimal here"
-msgstr "Mới: chọn Aurora hoặc Tối giản tại đây"
 
 msgctxt "app.theme"
 msgid "Theme"
@@ -172,38 +180,6 @@ msgctxt "dialogs.rendererCrashed.reload"
 msgid "Reload"
 msgstr "Tải lại"
 
-msgctxt "donate.copied"
-msgid "Copied!"
-msgstr "Đã sao chép!"
-
-msgctxt "donate.copyAddress"
-msgid "Copy address"
-msgstr "Sao chép địa chỉ"
-
-msgctxt "donate.description"
-msgid "Creelbox is free and open-source, with no ads or paid tier. Donations are optional and buy no influence over the roadmap."
-msgstr "Creelbox miễn phí và mã nguồn mở, không quảng cáo, không gói trả phí. Quyên góp là tùy chọn và không mang lại ảnh hưởng đến lộ trình phát triển."
-
-msgctxt "donate.footerLabel"
-msgid "Donate"
-msgstr "Ủng hộ"
-
-msgctxt "donate.footerTooltip"
-msgid "Support Creelbox"
-msgstr "Ủng hộ Creelbox"
-
-msgctxt "donate.qrAlt"
-msgid "{{coin}} donation address QR code"
-msgstr "Mã QR địa chỉ quyên góp {{coin}}"
-
-msgctxt "donate.title"
-msgid "Support Creelbox"
-msgstr "Ủng hộ Creelbox"
-
-msgctxt "donate.warning"
-msgid "Crypto payments are irreversible. Send only on the network shown, and compare the whole address."
-msgstr "Thanh toán bằng tiền mã hóa không thể hoàn lại. Chỉ gửi qua mạng được hiển thị và so sánh toàn bộ địa chỉ."
-
 msgctxt "errors.noSubtitlesIn"
 msgid "This video has no subtitles in {{languages}}."
 msgstr "Video này không có phụ đề bằng {{languages}}."
@@ -239,6 +215,10 @@ msgstr "Trang web đang chặn các yêu cầu từ kết nối này. Hãy thử
 msgctxt "errors.ytdlp.loginRequired"
 msgid "This video needs a signed-in account."
 msgstr "Video này cần một tài khoản đã đăng nhập."
+
+msgctxt "errors.ytdlp.mediaUrlRefused"
+msgid "The site refused the media link after reading the page, which usually means the link expired or the extractor is out of date. Retry to fetch a fresh one; if it keeps failing, update yt-dlp in Settings."
+msgstr "Trang web đã từ chối liên kết phương tiện sau khi đọc trang, điều này thường có nghĩa là liên kết đã hết hạn hoặc trình trích xuất đã lỗi thời. Hãy thử lại để lấy liên kết mới; nếu vẫn tiếp tục thất bại, hãy cập nhật bộ máy tải xuống trong Cài đặt."
 
 msgctxt "errors.ytdlp.missingDependency"
 msgid "Creelbox could not find FFmpeg or FFprobe. Run setup again or set an FFmpeg location, then retry the download."
@@ -308,6 +288,50 @@ msgctxt "explore.error.retry"
 msgid "Retry"
 msgstr "Thử lại"
 
+msgctxt "explore.home.body"
+msgid "Browse ad-free inside Creelbox. Right-click any video, playlist or Short to pull it with your active profile."
+msgstr "Duyệt web không quảng cáo bên trong Creelbox. Nhấp chuột phải vào bất kỳ video, danh sách phát hoặc Short nào để tải xuống với hồ sơ đang hoạt động của bạn."
+
+msgctxt "explore.home.dial.archive"
+msgid "Films, concerts and talks"
+msgstr "Phim, buổi hòa nhạc và bài nói chuyện"
+
+msgctxt "explore.home.dial.bandcamp"
+msgid "Full albums and FLAC"
+msgstr "Album đầy đủ và FLAC"
+
+msgctxt "explore.home.dial.dailymotion"
+msgid "HD broadcast streams"
+msgstr "Luồng phát sóng HD"
+
+msgctxt "explore.home.dial.reddit"
+msgid "Video with its audio merged"
+msgstr "Video với âm thanh đã được hợp nhất"
+
+msgctxt "explore.home.dial.soundcloud"
+msgid "Sets, mixes and lossless"
+msgstr "Bộ sưu tập, bản mix và lossless"
+
+msgctxt "explore.home.dial.twitch"
+msgid "Past broadcasts and clips"
+msgstr "Các chương trình phát sóng và clip cũ"
+
+msgctxt "explore.home.dial.vimeo"
+msgid "4K ProRes and cinema"
+msgstr "4K ProRes và điện ảnh"
+
+msgctxt "explore.home.dial.youtube"
+msgid "Videos, Shorts and mixes"
+msgstr "Video, Shorts và bản mix"
+
+msgctxt "explore.home.titleAccent"
+msgid "2,000+ supported sites"
+msgstr "Hơn 2.000 trang web được hỗ trợ"
+
+msgctxt "explore.home.titleLead"
+msgid "Explore"
+msgstr "Khám phá"
+
 msgctxt "explore.linkCallout.body"
 msgid "Right-click any video, playlist or channel link on the page to download it with your active profile, pick another profile, or open the step-by-step flow."
 msgstr "Nhấp chuột phải vào bất kỳ liên kết video, danh sách phát hoặc kênh nào trên trang để tải xuống bằng hồ sơ đang dùng, chọn hồ sơ khác hoặc mở Tải tương tác."
@@ -339,6 +363,10 @@ msgstr "Tải các video đã tải lên ở chế độ nền"
 msgctxt "explore.linkMenu.background.watchLater"
 msgid "Download Watch later in the background"
 msgstr "Tải Xem sau ở chế độ nền"
+
+msgctxt "explore.linkMenu.chooseFromList"
+msgid "Choose what to download…"
+msgstr "Chọn nội dung cần tải xuống…"
 
 msgctxt "explore.linkMenu.copyLink"
 msgid "Copy link"
@@ -432,10 +460,6 @@ msgctxt "explore.nudge.useExplore"
 msgid "Use Explore sign-in"
 msgstr "Dùng đăng nhập Khám phá"
 
-msgctxt "explore.settings.description"
-msgid "Browse YouTube or any other site inside Creelbox, and sign in for videos that need an account."
-msgstr "Duyệt YouTube hoặc bất kỳ trang nào khác trong Creelbox và đăng nhập để xem các video cần tài khoản."
-
 msgctxt "explore.settings.idleUnload"
 msgid "Free memory while away"
 msgstr "Giải phóng bộ nhớ khi vắng mặt"
@@ -480,13 +504,72 @@ msgctxt "explore.settings.signOutDescription"
 msgid "Clears your sign-ins and browsing data in Explore, on every site."
 msgstr "Xóa các lượt đăng nhập và dữ liệu duyệt web của bạn trong Khám phá, trên mọi trang."
 
-msgctxt "explore.settings.title"
-msgid "Explore"
-msgstr "Khám phá"
+msgctxt "explore.sniffer.activeProfile"
+msgid "Active profile"
+msgstr "Hồ sơ đang hoạt động"
+
+#. Plural form "other" for vi: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "explore.sniffer.detected_other"
+msgid "{{count}} detected"
+msgstr "{{count}} đã phát hiện"
+
+msgctxt "explore.sniffer.empty"
+msgid "Nothing playable found on this page."
+msgstr "Không tìm thấy nội dung nào có thể phát trên trang này."
+
+msgctxt "explore.sniffer.failed"
+msgid "Could not read this page."
+msgstr "Không thể đọc trang này."
+
+#. Plural form "other" for vi: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "explore.sniffer.found_other"
+msgid "{{count}} playable streams on this page"
+msgstr "{{count}} luồng có thể phát trên trang này"
+
+msgctxt "explore.sniffer.open"
+msgid "Streams on this page"
+msgstr "Các luồng trên trang này"
+
+msgctxt "explore.sniffer.pickSome"
+msgid "Pick a stream above"
+msgstr "Chọn một luồng ở trên"
+
+msgctxt "explore.sniffer.pullOne"
+msgid "Download {{title}}"
+msgstr "Tải xuống {{title}}"
+
+#. Plural form "other" for vi: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "explore.sniffer.pullSelected_other"
+msgid "Download {{count}} selected"
+msgstr "Tải xuống {{count}} mục đã chọn"
+
+msgctxt "explore.sniffer.reading"
+msgid "Reading the page…"
+msgstr "Đang đọc trang…"
+
+msgctxt "explore.sniffer.title"
+msgid "Detected on page"
+msgstr "Đã phát hiện trên trang"
 
 msgctxt "explore.tabLabel"
 msgid "Explore"
 msgstr "Khám phá"
+
+msgctxt "explore.tabs.aria"
+msgid "Open pages"
+msgstr "Mở các trang"
+
+msgctxt "explore.tabs.close"
+msgid "Close this page"
+msgstr "Đóng trang này"
+
+msgctxt "explore.tabs.open"
+msgid "New page"
+msgstr "Trang mới"
+
+msgctxt "explore.tabs.untitled"
+msgid "New page"
+msgstr "Trang mới"
 
 msgctxt "explore.toolbar.adBlock.accountNote"
 msgid "YouTube may push back on ad blockers for signed-in accounts."
@@ -495,6 +578,11 @@ msgstr "YouTube có thể chống lại trình chặn quảng cáo với các t�
 msgctxt "explore.toolbar.adBlock.aria"
 msgid "Ad blocker"
 msgstr "Trình chặn quảng cáo"
+
+#. Plural form "other" for vi: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "explore.toolbar.adBlock.blocked_other"
+msgid "{{count}} requests blocked on this page"
+msgstr "{{count}} yêu cầu đã bị chặn trên trang này"
 
 msgctxt "explore.toolbar.adBlock.off"
 msgid "Ad blocker: off — click to turn on"
@@ -524,6 +612,14 @@ msgctxt "explore.toolbar.aria"
 msgid "Explore browser controls"
 msgstr "Điều khiển trình duyệt Khám phá"
 
+msgctxt "explore.toolbar.autoDownload.aria"
+msgid "Auto-download copied links"
+msgstr "Tự động tải xuống các liên kết đã sao chép"
+
+msgctxt "explore.toolbar.autoDownload.hint"
+msgid "Auto-download copied links with {{profileName}}"
+msgstr "Tự động tải xuống các liên kết đã sao chép bằng {{profileName}}"
+
 msgctxt "explore.toolbar.back"
 msgid "Back"
 msgstr "Quay lại"
@@ -540,6 +636,14 @@ msgctxt "explore.toolbar.downloadWithProfile"
 msgid "Download · {{profileName}}"
 msgstr "Tải xuống · {{profileName}}"
 
+msgctxt "explore.toolbar.focus"
+msgid "Cinema focus"
+msgstr "Tiêu điểm điện ảnh"
+
+msgctxt "explore.toolbar.focusExit"
+msgid "Leave cinema focus"
+msgstr "Thoát tiêu điểm điện ảnh"
+
 msgctxt "explore.toolbar.forward"
 msgid "Forward"
 msgstr "Tiến tới"
@@ -553,12 +657,16 @@ msgid "Open a video, playlist, or channel to download it"
 msgstr "Mở một video, danh sách phát hoặc kênh để tải xuống"
 
 msgctxt "explore.toolbar.home"
-msgid "YouTube home"
-msgstr "Trang chủ YouTube"
+msgid "Explore home"
+msgstr "Trang chủ Khám phá"
 
 msgctxt "explore.toolbar.interactiveHint"
 msgid "Interactive Download: choose format, subtitles and more…"
 msgstr "Tải tương tác: chọn định dạng, phụ đề và hơn thế…"
+
+msgctxt "explore.toolbar.mute"
+msgid "Mute this page"
+msgstr "Tắt tiếng trang này"
 
 msgctxt "explore.toolbar.refusedHint"
 msgid "Explore can't open that address."
@@ -567,6 +675,18 @@ msgstr "Tab Khám phá không thể mở địa chỉ đó."
 msgctxt "explore.toolbar.reload"
 msgid "Reload"
 msgstr "Tải lại"
+
+msgctxt "explore.toolbar.scheme.insecure"
+msgid "Not encrypted"
+msgstr "Không được mã hóa"
+
+msgctxt "explore.toolbar.scheme.none"
+msgid "No page loaded"
+msgstr "Không có trang nào được tải"
+
+msgctxt "explore.toolbar.scheme.secure"
+msgid "Encrypted connection"
+msgstr "Kết nối được mã hóa"
 
 msgctxt "explore.toolbar.searchTooLong"
 msgid "That search is too long."
@@ -579,6 +699,10 @@ msgstr "Video này"
 msgctxt "explore.toolbar.thisVideoHint"
 msgid "Download just this video with {{profileName}}"
 msgstr "Chỉ tải video này với {{profileName}}"
+
+msgctxt "explore.toolbar.unmute"
+msgid "Unmute this page"
+msgstr "Bật tiếng trang này"
 
 msgctxt "explore.toolbar.zoom.hint"
 msgid "Page zoom: {{percent}}%"
@@ -780,6 +904,10 @@ msgstr "Thư mục này quá sâu đối với hệ thống của bạn. Việc 
 msgctxt "notifications.filenameTemplateCannotFit"
 msgid "This video's name can't fit every part of your template, so the default name was used."
 msgstr "Tên video này không vừa với mọi phần trong mẫu của bạn, nên tên mặc định đã được dùng."
+
+msgctxt "notifications.folderPickerFailed"
+msgid "Could not open the folder picker."
+msgstr "Không thể mở trình chọn thư mục."
 
 msgctxt "notifications.folderSelectFailed"
 msgid "Could not open the folder picker."
@@ -1048,6 +1176,10 @@ msgctxt "playlistPresets.videoFormatDesc.mp4"
 msgid "Prefer H.264 video + AAC audio in MP4 when possible"
 msgstr "Ưu tiên H.264 + AAC, vùng chứa MP4 · cố gắng tốt nhất"
 
+msgctxt "queue.addUrl"
+msgid "Add URL"
+msgstr "Thêm URL"
+
 msgctxt "queue.artifact.companion"
 msgid "Companion"
 msgstr "Tệp đi kèm"
@@ -1086,8 +1218,8 @@ msgid "Remove each download from the list a few seconds after it finishes. Files
 msgstr "Gỡ từng mục tải xuống khỏi danh sách vài giây sau khi hoàn tất. Tệp vẫn nằm trong thư mục của bạn."
 
 msgctxt "queue.autoRemoveCompleted.label"
-msgid "Auto-clear done"
-msgstr "Tự xóa khi xong"
+msgid "Auto-clear"
+msgstr "Tự động xóa"
 
 msgctxt "queue.cancelAllTitle"
 msgid "Cancel all active and pending downloads"
@@ -1179,6 +1311,10 @@ msgctxt "queue.empty"
 msgid "Queued downloads will appear here"
 msgstr "Các lượt tải đã xếp hàng sẽ xuất hiện ở đây"
 
+msgctxt "queue.emptyDescription"
+msgid "Downloads you start from the URL box, from Explore, or with the global hotkey land here."
+msgstr "Các nội dung tải xuống bạn bắt đầu từ hộp URL, từ Khám phá hoặc bằng phím tắt toàn cục sẽ xuất hiện tại đây."
+
 msgctxt "queue.filterAll"
 msgid "All"
 msgstr "Tất cả"
@@ -1187,13 +1323,177 @@ msgctxt "queue.filtersLabel"
 msgid "Queue status filters"
 msgstr "Bộ lọc trạng thái hàng đợi"
 
+msgctxt "queue.find.allSites"
+msgid "All sites"
+msgstr "Tất cả trang web"
+
+msgctxt "queue.find.clear"
+msgid "Clear"
+msgstr "Xóa"
+
+msgctxt "queue.find.media.all"
+msgid "All types"
+msgstr "Tất cả loại"
+
+msgctxt "queue.find.media.audio"
+msgid "Audio only"
+msgstr "Chỉ âm thanh"
+
+msgctxt "queue.find.media.subtitles"
+msgid "Subtitles"
+msgstr "Phụ đề"
+
+msgctxt "queue.find.media.video"
+msgid "Video"
+msgstr "Video"
+
+msgctxt "queue.find.mediaLabel"
+msgid "Filter by what it saves"
+msgstr "Lọc theo nội dung lưu"
+
+msgctxt "queue.find.noMatches"
+msgid "No downloads match your filters"
+msgstr "Không có nội dung tải xuống nào khớp với bộ lọc của bạn"
+
+msgctxt "queue.find.noMatchesDescription"
+msgid "Try clearing the search or switching back to All."
+msgstr "Hãy thử xóa tìm kiếm hoặc chuyển về Tất cả."
+
+msgctxt "queue.find.placeholder"
+msgid "Search title, URL, format…"
+msgstr "Tìm kiếm tiêu đề, URL, định dạng…"
+
+msgctxt "queue.find.reset"
+msgid "Reset filters"
+msgstr "Đặt lại bộ lọc"
+
+msgctxt "queue.find.siteLabel"
+msgid "Filter by site"
+msgstr "Lọc theo trang web"
+
 msgctxt "queue.globalActionsLabel"
 msgid "All items"
 msgstr "Tất cả mục"
 
-msgctxt "queue.header"
-msgid "Downloads"
-msgstr "Tải xuống"
+msgctxt "queue.inspector.added"
+msgid "Added"
+msgstr "Đã thêm"
+
+msgctxt "queue.inspector.copied"
+msgid "Copied"
+msgstr "Đã sao chép"
+
+msgctxt "queue.inspector.copyLink"
+msgid "Copy link"
+msgstr "Sao chép liên kết"
+
+msgctxt "queue.inspector.copyLogs"
+msgid "Copy diagnostic log"
+msgstr "Sao chép nhật ký chẩn đoán"
+
+msgctxt "queue.inspector.details"
+msgid "Details"
+msgstr "Chi tiết"
+
+msgctxt "queue.inspector.emptyDescription"
+msgid "Pick a row to see where it came from, what it is saving and which files it made."
+msgstr "Chọn một hàng để xem nó đến từ đâu, nội dung nó đang lưu và các tệp nó đã tạo."
+
+msgctxt "queue.inspector.emptyTitle"
+msgid "Nothing selected"
+msgstr "Chưa chọn gì"
+
+msgctxt "queue.inspector.errorTitle"
+msgid "Couldn't complete transfer"
+msgstr "Không thể hoàn tất quá trình truyền"
+
+msgctxt "queue.inspector.files"
+msgid "Files ({{count}})"
+msgstr "Tệp ({{count}})"
+
+msgctxt "queue.inspector.finished"
+msgid "Finished"
+msgstr "Đã xong"
+
+msgctxt "queue.inspector.format"
+msgid "Format"
+msgstr "Định dạng"
+
+msgctxt "queue.inspector.inspectLogs"
+msgid "Inspect logs"
+msgstr "Kiểm tra nhật ký"
+
+msgctxt "queue.inspector.label"
+msgid "Download details"
+msgstr "Chi tiết tải xuống"
+
+msgctxt "queue.inspector.logs"
+msgid "Logs"
+msgstr "Nhật ký"
+
+msgctxt "queue.inspector.missing"
+msgid "Missing"
+msgstr "Thiếu"
+
+msgctxt "queue.inspector.noFiles"
+msgid "No files yet."
+msgstr "Chưa có tệp nào."
+
+msgctxt "queue.inspector.noLogs"
+msgid "Nothing yet. A log covers the run you are in; it is not kept across restarts."
+msgstr "Chưa có gì. Nhật ký bao gồm phiên chạy hiện tại; nó không được lưu giữ sau khi khởi động lại."
+
+msgctxt "queue.inspector.notSet"
+msgid "Not set"
+msgstr "Chưa thiết lập"
+
+msgctxt "queue.inspector.off"
+msgid "Off"
+msgstr "Tắt"
+
+msgctxt "queue.inspector.openFolder"
+msgid "Open"
+msgstr "Mở"
+
+msgctxt "queue.inspector.progress"
+msgid "Progress"
+msgstr "Tiến trình"
+
+msgctxt "queue.inspector.remove"
+msgid "Remove"
+msgstr "Xóa"
+
+msgctxt "queue.inspector.retryNow"
+msgid "Retry Now"
+msgstr "Thử lại ngay"
+
+msgctxt "queue.inspector.savingTo"
+msgid "Saving to"
+msgstr "Đang lưu vào"
+
+msgctxt "queue.inspector.source"
+msgid "Source"
+msgstr "Nguồn"
+
+msgctxt "queue.inspector.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "queue.inspector.state"
+msgid "State"
+msgstr "Trạng thái"
+
+msgctxt "queue.inspector.subtitles"
+msgid "Subtitles"
+msgstr "Phụ đề"
+
+msgctxt "queue.inspector.unknown"
+msgid "Unknown"
+msgstr "Không xác định"
+
+msgctxt "queue.inspectorToggle"
+msgid "Show or hide the details panel"
+msgstr "Hiện hoặc ẩn bảng chi tiết"
 
 msgctxt "queue.item.audioKept"
 msgid "Sound not removed"
@@ -1215,6 +1515,10 @@ msgctxt "queue.item.openDestinationFolder"
 msgid "Open destination folder"
 msgstr "Mở thư mục đích"
 
+msgctxt "queue.item.openDestinationFolderShort"
+msgid "Reveal"
+msgstr "Mở thư mục"
+
 msgctxt "queue.item.pause"
 msgid "Pause"
 msgstr "Tạm dừng"
@@ -1226,6 +1530,10 @@ msgstr "Chỉ mục đang chờ"
 msgctxt "queue.item.pullNow"
 msgid "Pull now — skip the queue"
 msgstr "Tải ngay — bỏ qua hàng đợi"
+
+msgctxt "queue.item.pullNowShort"
+msgid "Prioritize"
+msgstr "Ưu tiên"
 
 msgctxt "queue.item.qualityLimited"
 msgid "Limited to {{height}}p"
@@ -1307,6 +1615,10 @@ msgctxt "queue.item.waitingHint"
 msgid "{{site}} is rate-limiting this connection. Creelbox fetches this link's details after {{time}}, so the limit can clear."
 msgstr "{{site}} đang giới hạn tốc độ yêu cầu của kết nối này. Creelbox sẽ lấy chi tiết của liên kết này sau {{time}}, để giới hạn có thể được gỡ."
 
+msgctxt "queue.item.waitingHintDownload"
+msgid "{{site}} is rate-limiting this connection. Creelbox starts no download from {{site}} before {{time}}, so the limit can clear."
+msgstr "{{site}} đang giới hạn tốc độ kết nối này. Creelbox sẽ không bắt đầu tải xuống từ {{site}} trước {{time}} để giới hạn có thể được xóa bỏ."
+
 msgctxt "queue.listOffer.dismiss"
 msgid "Dismiss"
 msgstr "Đóng"
@@ -1363,6 +1675,10 @@ msgctxt "queue.listOffer.hint"
 msgid "Adds the list as its own row. This video is left out."
 msgstr "Thêm danh sách thành một hàng riêng. Video này được bỏ ra ngoài."
 
+msgctxt "queue.pauseAll"
+msgid "Pause All"
+msgstr "Tạm dừng tất cả"
+
 msgctxt "queue.pauseAllTitle"
 msgid "Pause every active download and stop new ones from starting"
 msgstr "Tạm dừng tất cả các tải xuống đang hoạt động"
@@ -1370,6 +1686,38 @@ msgstr "Tạm dừng tất cả các tải xuống đang hoạt động"
 msgctxt "queue.pausedBanner"
 msgid "The queue is paused — waiting items won't start until you resume it"
 msgstr "Hàng đợi đang tạm dừng — các mục đang chờ sẽ không bắt đầu cho đến khi bạn tiếp tục"
+
+msgctxt "queue.quickAdd.cancel"
+msgid "Cancel"
+msgstr "Hủy"
+
+msgctxt "queue.quickAdd.confirm"
+msgid "Add to queue"
+msgstr "Thêm vào hàng đợi"
+
+msgctxt "queue.quickAdd.description"
+msgid "Downloads it with the profile in force. The URL screen is where a download is set up in full."
+msgstr "Tải xuống với hồ sơ đang áp dụng. Màn hình URL là nơi thiết lập tải xuống đầy đủ."
+
+msgctxt "queue.quickAdd.placeholder"
+msgid "https://www.youtube.com/watch?v=…"
+msgstr "https://www.youtube.com/watch?v=…"
+
+msgctxt "queue.quickAdd.profileLabel"
+msgid "Downloads with"
+msgstr "Tải xuống với"
+
+msgctxt "queue.quickAdd.title"
+msgid "Add a link to the queue"
+msgstr "Thêm liên kết vào hàng đợi"
+
+msgctxt "queue.quickAdd.urlLabel"
+msgid "Link"
+msgstr "Liên kết"
+
+msgctxt "queue.resumeAll"
+msgid "Resume All"
+msgstr "Tiếp tục tất cả"
 
 msgctxt "queue.resumeAllTitle"
 msgid "Resume paused downloads and let the queue keep going"
@@ -1379,17 +1727,95 @@ msgctxt "queue.resumeQueueAction"
 msgid "Resume queue"
 msgstr "Tiếp tục hàng đợi"
 
-msgctxt "queue.selectedActionsLabel"
-msgid "Selected items"
-msgstr "Mục đã chọn"
+#. Plural form "other" for vi: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "queue.retryFailed_other"
+msgid "Retry Failed ({{count}})"
+msgstr "Thử lại các mục thất bại ({{count}})"
 
-msgctxt "queue.selectionSummary"
-msgid "{{selected}} selected · {{total}} total"
-msgstr "Đã chọn {{selected}} · tổng {{total}}"
+msgctxt "queue.select.all"
+msgid "Select every download shown"
+msgstr "Chọn mọi nội dung tải xuống được hiển thị"
+
+msgctxt "queue.select.clear"
+msgid "Clear"
+msgstr "Xóa"
+
+#. Plural form "other" for vi: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "queue.select.count_other"
+msgid "{{count}} selected"
+msgstr "{{count}} đã chọn"
+
+msgctxt "queue.select.row"
+msgid "Select {{title}}"
+msgstr "Chọn {{title}}"
+
+msgctxt "queue.sort.addedDesc"
+msgid "Newest first"
+msgstr "Mới nhất trước"
+
+msgctxt "queue.sort.label"
+msgid "Sort the queue"
+msgstr "Sắp xếp hàng đợi"
+
+msgctxt "queue.sort.progressDesc"
+msgid "Progress"
+msgstr "Tiến trình"
+
+msgctxt "queue.sort.sizeDesc"
+msgid "Largest size"
+msgstr "Kích thước lớn nhất"
+
+msgctxt "queue.sort.statusAsc"
+msgid "Status"
+msgstr "Trạng thái"
+
+msgctxt "queue.sort.titleAsc"
+msgid "Title A–Z"
+msgstr "Tiêu đề A–Z"
+
+msgctxt "queue.statusGroup.active"
+msgid "Active"
+msgstr "Đang hoạt động"
+
+msgctxt "queue.statusGroup.all"
+msgid "All"
+msgstr "Tất cả"
+
+msgctxt "queue.statusGroup.done"
+msgid "Completed"
+msgstr "Đã hoàn thành"
+
+msgctxt "queue.statusGroup.error"
+msgid "Error"
+msgstr "Lỗi"
+
+msgctxt "queue.statusGroup.paused"
+msgid "Paused"
+msgstr "Đã tạm dừng"
+
+msgctxt "queue.statusStrip.build"
+msgid "Creelbox {{version}}"
+msgstr "Creelbox {{version}}"
+
+msgctxt "queue.statusStrip.profile"
+msgid "Profile: {{name}}"
+msgstr "Hồ sơ: {{name}}"
+
+msgctxt "queue.statusStrip.switchProfile"
+msgid "Change the profile in force: {{name}}"
+msgstr "Thay đổi hồ sơ đang áp dụng: {{name}}"
+
+msgctxt "queue.summaryBar"
+msgid "{{active}} active • {{paused}} paused • {{done}} completed • {{error}} errors"
+msgstr "{{active}} đang hoạt động • {{paused}} đã tạm dừng • {{done}} đã hoàn thành • {{error}} lỗi"
 
 msgctxt "queue.tabLabel"
 msgid "Downloads"
 msgstr "Tải xuống"
+
+msgctxt "queue.table.actions"
+msgid "Actions"
+msgstr "Hành động"
 
 msgctxt "queue.table.added"
 msgid "Added"
@@ -1483,6 +1909,23 @@ msgctxt "queue.tabTip"
 msgid "Downloads live in the Downloads tab now — open it anytime to track progress."
 msgstr "Các lượt tải xuống giờ nằm trong tab Tải xuống — mở bất cứ lúc nào để theo dõi tiến trình."
 
+#. Plural form "other" for vi: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "queue.totalCount_other"
+msgid "{{count}} total"
+msgstr "Tổng {{count}}"
+
+msgctxt "queue.view.cards"
+msgid "Show as cards"
+msgstr "Hiển thị dạng thẻ"
+
+msgctxt "queue.view.label"
+msgid "How downloads are shown"
+msgstr "Cách hiển thị nội dung tải xuống"
+
+msgctxt "queue.view.table"
+msgid "Show as a table"
+msgstr "Hiển thị dạng bảng"
+
 msgctxt "releaseNotes.continue"
 msgid "Continue"
 msgstr "Tiếp tục"
@@ -1554,6 +1997,14 @@ msgstr "Hãy kiểm tra kết nối internet của bạn rồi thử lại."
 msgctxt "repair.causes.downloadFailed.title"
 msgid "Couldn't download what Creelbox needs"
 msgstr "Không thể tải về những gì Creelbox cần"
+
+msgctxt "repair.causes.downloadStalled.body"
+msgid "Your connection to the download server is too slow or keeps dropping. Try again."
+msgstr "Kết nối của bạn tới máy chủ tải xuống quá chậm hoặc liên tục bị ngắt. Hãy thử lại."
+
+msgctxt "repair.causes.downloadStalled.title"
+msgid "The download stopped moving"
+msgstr "Quá trình tải xuống đã dừng"
 
 msgctxt "repair.causes.extractFailed.body"
 msgid "Try again to download it fresh."
@@ -1662,10 +2113,6 @@ msgstr "Thiết lập đã dừng"
 msgctxt "repair.title"
 msgid "Setup needs your help"
 msgstr "Thiết lập cần sự giúp đỡ của bạn"
-
-msgctxt "selectionOrder.editorTitle"
-msgid "How this profile picks"
-msgstr "Cách hồ sơ này chọn"
 
 msgctxt "selectionOrder.rank.aacFileType.label"
 msgid "AAC audio"
@@ -1858,6 +2305,311 @@ msgstr "Vì sao chọn cái này?"
 msgctxt "selectionOrder.whyTitle"
 msgid "Why the profile picked this"
 msgstr "Vì sao hồ sơ chọn cái này"
+
+msgctxt "settings.appearance.aboutDesc"
+msgid "Version and licence, sharing, and telling us what is wrong."
+msgstr "Phiên bản và giấy phép, chia sẻ và báo cáo sự cố."
+
+msgctxt "settings.appearance.language"
+msgid "Language"
+msgstr "Ngôn ngữ"
+
+msgctxt "settings.appearance.languageDesc"
+msgid "Creelbox speaks fifty."
+msgstr "Creelbox hỗ trợ năm mươi ngôn ngữ."
+
+msgctxt "settings.appearance.theme"
+msgid "Theme"
+msgstr "Chủ đề"
+
+msgctxt "settings.appearance.themeCycleSub"
+msgid "The rail button cycles the same setting"
+msgstr "Nút trên thanh công cụ sẽ xoay vòng cài đặt này"
+
+msgctxt "settings.appearance.themeDarkSub"
+msgid "Creelbox dark ink"
+msgstr "Mực tối Creelbox"
+
+msgctxt "settings.appearance.themeDesc"
+msgid "Follow the system, or pick light or dark. The rail button cycles the same setting."
+msgstr "Theo hệ thống, hoặc chọn sáng hoặc tối. Nút trên thanh công cụ sẽ xoay vòng cài đặt này."
+
+msgctxt "settings.appearance.themeLightSub"
+msgid "Clean mint & white"
+msgstr "Bạc hà sạch và trắng"
+
+msgctxt "settings.appearance.themeSystemSub"
+msgid "Follow OS appearance"
+msgstr "Theo giao diện hệ điều hành"
+
+msgctxt "settings.appearance.zoom"
+msgid "Interface size"
+msgstr "Kích thước giao diện"
+
+msgctxt "settings.appearance.zoomDesc"
+msgid "Scales every screen."
+msgstr "Phóng to/thu nhỏ mọi màn hình."
+
+msgctxt "settings.autoSaved"
+msgid "Auto-saved"
+msgstr "Đã tự động lưu"
+
+msgctxt "settings.behavior.reportsFootnote"
+msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
+msgstr "Đưa nhật ký và chi tiết ứng dụng của bạn vào một tệp trong thư mục Tải xuống, sẵn sàng để đính kèm vào một vấn đề trên GitHub. Tên thư mục người dùng của bạn sẽ bị xóa; liên kết và tiêu đề video vẫn được giữ lại."
+
+msgctxt "settings.files.resetDefault"
+msgid "Reset default"
+msgstr "Đặt lại mặc định"
+
+msgctxt "settings.groups.about"
+msgid "About Creelbox"
+msgstr "Giới thiệu về Creelbox"
+
+msgctxt "settings.groups.appearance"
+msgid "Appearance"
+msgstr "Giao diện"
+
+msgctxt "settings.groups.atOnce"
+msgid "At the same time"
+msgstr "Cùng lúc"
+
+msgctxt "settings.groups.connection"
+msgid "Connection"
+msgstr "Kết nối"
+
+msgctxt "settings.groups.cookies"
+msgid "Cookies"
+msgstr "Cookie"
+
+msgctxt "settings.groups.explore"
+msgid "Explore"
+msgstr "Khám phá"
+
+msgctxt "settings.groups.failures"
+msgid "When something goes wrong"
+msgstr "Khi có sự cố"
+
+msgctxt "settings.groups.files"
+msgid "Names and folders"
+msgstr "Tên và thư mục"
+
+msgctxt "settings.groups.media"
+msgid "Media preferences"
+msgstr "Tùy chọn phương tiện"
+
+msgctxt "settings.groups.pacing"
+msgid "Pacing"
+msgstr "Nhịp độ"
+
+msgctxt "settings.groups.playlists"
+msgid "Playlists"
+msgstr "Danh sách phát"
+
+msgctxt "settings.groups.shortcut"
+msgid "Shortcut"
+msgstr "Phím tắt"
+
+msgctxt "settings.groups.speed"
+msgid "Speed"
+msgstr "Tốc độ"
+
+msgctxt "settings.groups.whileRunning"
+msgid "While it runs"
+msgstr "Trong khi chạy"
+
+msgctxt "settings.nav.about"
+msgid "About"
+msgstr "Giới thiệu"
+
+msgctxt "settings.nav.appearance"
+msgid "Appearance"
+msgstr "Giao diện"
+
+msgctxt "settings.nav.behavior"
+msgid "Behaviour"
+msgstr "Hành vi"
+
+msgctxt "settings.nav.cookies"
+msgid "Cookies"
+msgstr "Cookie"
+
+msgctxt "settings.nav.downloads"
+msgid "Downloads"
+msgstr "Tải xuống"
+
+msgctxt "settings.nav.explore"
+msgid "Explore"
+msgstr "Khám phá"
+
+msgctxt "settings.nav.files"
+msgid "Files and folders"
+msgstr "Tệp và thư mục"
+
+msgctxt "settings.nav.heading"
+msgid "Settings"
+msgstr "Cài đặt"
+
+msgctxt "settings.nav.label"
+msgid "Settings sections"
+msgstr "Các phần cài đặt"
+
+msgctxt "settings.nav.network"
+msgid "Network"
+msgstr "Mạng"
+
+msgctxt "settings.nav.playlists"
+msgid "Playlists"
+msgstr "Danh sách phát"
+
+msgctxt "settings.nav.profiles"
+msgid "Profiles"
+msgstr "Hồ sơ"
+
+msgctxt "settings.navGroup.browser"
+msgid "Browser & Auth"
+msgstr "Trình duyệt & Xác thực"
+
+msgctxt "settings.navGroup.engine"
+msgid "Engine & Network"
+msgstr "Bộ máy & Mạng"
+
+msgctxt "settings.navGroup.general"
+msgid "General"
+msgstr "Chung"
+
+msgctxt "settings.navGroup.system"
+msgid "System"
+msgstr "Hệ thống"
+
+msgctxt "settings.navPill.all"
+msgid "All"
+msgstr "Tất cả"
+
+msgctxt "settings.navPill.hidden"
+msgid "Hidden"
+msgstr "Ẩn"
+
+msgctxt "settings.navPill.off"
+msgid "Off"
+msgstr "Tắt"
+
+msgctxt "settings.network.pacingValuesSub"
+msgid "Values are in seconds"
+msgstr "Các giá trị được tính bằng giây"
+
+msgctxt "settings.savedFlash"
+msgid "Saved ✓"
+msgstr "Đã lưu ✓"
+
+msgctxt "settings.search.clear"
+msgid "Clear"
+msgstr "Xóa"
+
+msgctxt "settings.search.empty"
+msgid "Nothing in settings matches “{{query}}”."
+msgstr "Không có cài đặt nào khớp với “{{query}}”."
+
+msgctxt "settings.search.placeholder"
+msgid "Search settings… (Ctrl+F)"
+msgstr "Tìm kiếm cài đặt… (Ctrl+F)"
+
+#. Plural form "other" for vi: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "settings.search.resultsCount_other"
+msgid "Matched {{count}} sections — edit directly below."
+msgstr "Đã khớp {{count}} phần — chỉnh sửa trực tiếp bên dưới."
+
+msgctxt "settings.search.resultsHeading"
+msgid "Search results for “{{query}}”"
+msgstr "Kết quả tìm kiếm cho “{{query}}”"
+
+msgctxt "settings.sections.about.lede"
+msgid "What this is, and how to tell us something about it."
+msgstr "Đây là gì và cách báo cáo cho chúng tôi."
+
+msgctxt "settings.sections.about.title"
+msgid "About"
+msgstr "Giới thiệu"
+
+msgctxt "settings.sections.appearance.lede"
+msgid "How the window looks and what language it speaks."
+msgstr "Giao diện cửa sổ và ngôn ngữ hiển thị."
+
+msgctxt "settings.sections.appearance.title"
+msgid "Appearance"
+msgstr "Giao diện"
+
+msgctxt "settings.sections.behavior.lede"
+msgid "What the app does while it runs, and what it leaves behind."
+msgstr "Ứng dụng làm gì khi chạy và những gì nó để lại."
+
+msgctxt "settings.sections.behavior.title"
+msgid "Behaviour"
+msgstr "Hành vi"
+
+msgctxt "settings.sections.cookies.lede"
+msgid "How Creelbox proves to a site that you are signed in."
+msgstr "Cách Creelbox chứng minh với trang web rằng bạn đã đăng nhập."
+
+msgctxt "settings.sections.cookies.title"
+msgid "Cookies"
+msgstr "Cookie"
+
+msgctxt "settings.sections.downloads.lede"
+msgid "How many things run at once, and what happens when one fails."
+msgstr "Số lượng tác vụ chạy cùng lúc và những gì xảy ra khi một tác vụ thất bại."
+
+msgctxt "settings.sections.downloads.title"
+msgid "Downloads"
+msgstr "Tải xuống"
+
+msgctxt "settings.sections.explore.lede"
+msgid "The browser built into Creelbox, and the sign-in it keeps."
+msgstr "Trình duyệt tích hợp trong Creelbox và thông tin đăng nhập được lưu giữ."
+
+msgctxt "settings.sections.explore.title"
+msgid "Explore"
+msgstr "Khám phá"
+
+msgctxt "settings.sections.files.lede"
+msgid "What a finished download is called and where it lands."
+msgstr "Tên của tệp tải xuống hoàn tất và nơi lưu trữ."
+
+msgctxt "settings.sections.files.title"
+msgid "Files and folders"
+msgstr "Tệp và thư mục"
+
+msgctxt "settings.sections.network.lede"
+msgid "How requests leave this machine, and how fast they go out."
+msgstr "Cách các yêu cầu rời khỏi máy này và tốc độ thực hiện."
+
+msgctxt "settings.sections.network.title"
+msgid "Network"
+msgstr "Mạng"
+
+msgctxt "settings.sections.playlists.lede"
+msgid "How much of a long list Creelbox looks at before you choose."
+msgstr "Creelbox xem xét bao nhiêu phần của một danh sách dài trước khi bạn chọn."
+
+msgctxt "settings.sections.playlists.title"
+msgid "Playlists"
+msgstr "Danh sách phát"
+
+msgctxt "settings.sections.profiles.lede"
+msgid "Which track and which picture Creelbox reaches for first."
+msgstr "Bản nhạc và hình ảnh nào Creelbox ưu tiên chọn trước."
+
+msgctxt "settings.sections.profiles.title"
+msgid "Profiles"
+msgstr "Hồ sơ"
+
+msgctxt "settings.stepper.decrease"
+msgid "Fewer: {{label}}"
+msgstr "Ít hơn: {{label}}"
+
+msgctxt "settings.stepper.increase"
+msgid "More: {{label}}"
+msgstr "Nhiều hơn: {{label}}"
 
 msgctxt "share.copied"
 msgid "Copied!"
@@ -2056,6 +2808,10 @@ msgctxt "status.retryingTransfer"
 msgid "Connection stalled, retrying ({{attempt}}/{{total}})…"
 msgstr "Kết nối bị treo, đang thử lại ({{attempt}}/{{total}})…"
 
+msgctxt "status.retryingWithoutSignIn"
+msgid "Trying again without your Explore sign-in…"
+msgstr "Đang thử lại mà không cần đăng nhập Khám phá…"
+
 msgctxt "status.signingInWithExplore"
 msgid "Signing in with your Explore account…"
 msgstr "Đang đăng nhập bằng tài khoản của bạn trong Khám phá…"
@@ -2149,6 +2905,22 @@ msgctxt "tray.tooltip"
 msgid "Creelbox"
 msgstr "Creelbox"
 
+msgctxt "update.availablePill"
+msgid "v{{version}} ready"
+msgstr "v{{version}} đã sẵn sàng"
+
+msgctxt "update.checkFailed"
+msgid "Could not check for updates"
+msgstr "Không thể kiểm tra cập nhật"
+
+msgctxt "update.checkForUpdates"
+msgid "Check for updates"
+msgstr "Kiểm tra cập nhật"
+
+msgctxt "update.checking"
+msgid "Checking…"
+msgstr "Đang kiểm tra…"
+
 msgctxt "update.copied"
 msgid "Copied command to clipboard"
 msgstr "Đã sao chép lệnh vào bộ nhớ tạm"
@@ -2172,6 +2944,10 @@ msgstr "Tải DMG ↗"
 msgctxt "update.downloading"
 msgid "Downloading…"
 msgstr "Đang tải xuống…"
+
+msgctxt "update.downloadingPercent"
+msgid "Downloading {{percent}}%"
+msgstr "Đang tải xuống {{percent}}%"
 
 msgctxt "update.install"
 msgid "Install & Restart"
@@ -2213,6 +2989,10 @@ msgctxt "update.upgrading"
 msgid "Upgrading…"
 msgstr "Đang nâng cấp…"
 
+msgctxt "update.upToDate"
+msgid "Up to date"
+msgstr "Đã cập nhật"
+
 #. Plural form "other" for vi: used for counts like 0, 1, 2, 3, 4, 5.
 msgctxt "videoCard.chapters_other"
 msgid "{{count}} chapters"
@@ -2223,12 +3003,12 @@ msgid "Loading…"
 msgstr "Đang tải…"
 
 msgctxt "videoCodec.auto"
-msgid "Auto"
-msgstr "Tự động"
+msgid "Auto (AV1 first)"
+msgstr "Tự động (AV1 trước)"
 
 msgctxt "videoCodec.description"
-msgid "Which codec to take first among streams of the same height. Auto keeps yt-dlp's own order, which favours AV1, the smallest; H.264 plays on older TVs and phones."
-msgstr "Codec nào được lấy trước trong các luồng cùng chiều cao. Tự động giữ nguyên thứ tự riêng của yt-dlp, vốn ưu tiên AV1, nhỏ nhất; H.264 phát được trên TV và điện thoại đời cũ."
+msgid "Which codec to take first among streams of the same height. Auto keeps Creelbox's order: AV1 first, the smallest files, then VP9; H.264 plays on older TVs and phones."
+msgstr "Codec nào được ưu tiên chọn trước trong các luồng cùng chiều cao. Tự động giữ nguyên thứ tự của Creelbox: AV1 trước, các tệp nhỏ nhất, sau đó là VP9; H.264 phát được trên TV và điện thoại đời cũ."
 
 msgctxt "videoCodec.h264"
 msgid "H.264 first"
@@ -2246,43 +3026,94 @@ msgctxt "videoCodec.vp9"
 msgid "VP9 first"
 msgstr "Ưu tiên VP9"
 
-msgctxt "wizard.bulk.acceptedCount"
-msgid "Ready"
-msgstr "Sẵn sàng"
+msgctxt "wizard.blueprint.batchFootnote"
+msgid "Each video resolves your chosen tier independently"
+msgstr "Mỗi video giải quyết cấp độ đã chọn của bạn một cách độc lập"
 
-msgctxt "wizard.bulk.description"
-msgid "Paste video, playlist, channel, search, or audio URLs. Creelbox will clean duplicates before queueing."
-msgstr "Dán URL video, danh sách phát, kênh, tìm kiếm hoặc âm thanh. Creelbox sẽ loại bỏ trùng lặp trước khi đưa vào hàng đợi."
+msgctxt "wizard.blueprint.collagePill"
+msgid "{{selected}} / {{total}} videos"
+msgstr "{{selected}} / {{total}} video"
 
-msgctxt "wizard.bulk.emptyPreview"
-msgid "Paste one or more URLs to preview the batch."
-msgstr "Dán một hoặc nhiều URL để xem trước lô."
+msgctxt "wizard.blueprint.downloadNow"
+msgid "Download Now"
+msgstr "Tải xuống ngay"
 
-msgctxt "wizard.bulk.ignoredCount"
-msgid "Ignored"
-msgstr "Bị bỏ qua"
+msgctxt "wizard.blueprint.items"
+msgid "Items"
+msgstr "Mục"
 
-msgctxt "wizard.bulk.needsAtLeastOne"
-msgid "Add at least one supported URL to continue."
-msgstr "Thêm ít nhất một URL được hỗ trợ để tiếp tục."
+msgctxt "wizard.blueprint.itemsCount"
+msgid "{{selected}} of {{total}} videos"
+msgstr "{{selected}} trên {{total}} video"
 
-msgctxt "wizard.bulk.reject.duplicate"
-msgid "Duplicate"
-msgstr "Trùng lặp"
+msgctxt "wizard.blueprint.loadedCount"
+msgid "Playlist ({{count}} loaded)"
+msgstr "Danh sách phát (đã tải {{count}})"
 
-msgctxt "wizard.bulk.textareaLabel"
-msgid "URL list"
-msgstr "Danh sách URL"
+msgctxt "wizard.blueprint.mixedProfiles"
+msgid "Mixed profiles ({{count}})"
+msgstr "Hồ sơ hỗn hợp ({{count}})"
 
-msgctxt "wizard.bulk.textareaPlaceholder"
-msgid ""
-"https://example.com/video-1\n"
-"https://example.com/video-2\n"
-"https://example.com/video-3"
-msgstr ""
-"https://video.example/one\n"
-"https://video.example/two\n"
-"https://video.example/three"
+msgctxt "wizard.blueprint.none"
+msgid "None"
+msgstr "Không"
+
+msgctxt "wizard.blueprint.noneSelected"
+msgid "None selected"
+msgstr "Chưa chọn gì"
+
+msgctxt "wizard.blueprint.off"
+msgid "Off"
+msgstr "Tắt"
+
+msgctxt "wizard.blueprint.perItem"
+msgid "Per item"
+msgstr "Mỗi mục"
+
+msgctxt "wizard.blueprint.perProfileFolders"
+msgid "Each profile's folder"
+msgstr "Thư mục của mỗi hồ sơ"
+
+msgctxt "wizard.blueprint.pillWithSize"
+msgid "Blueprint · {{size}}"
+msgstr "Bản thiết kế · {{size}}"
+
+msgctxt "wizard.blueprint.probedReady"
+msgid "Probed & ready"
+msgstr "Đã thăm dò & sẵn sàng"
+
+#. Plural form "other" for vi: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.blueprint.queueNowCount_other"
+msgid "Queue {{count}} Items Now"
+msgstr "Đưa {{count}} mục vào hàng đợi ngay"
+
+msgctxt "wizard.blueprint.sbChapters"
+msgid "Chapters"
+msgstr "Chương"
+
+msgctxt "wizard.blueprint.sbRemove"
+msgid "Remove"
+msgstr "Xóa"
+
+msgctxt "wizard.blueprint.sbWithCount"
+msgid "{{mode}} ({{count}})"
+msgstr "{{mode}} ({{count}})"
+
+msgctxt "wizard.blueprint.singleFootnote"
+msgid "Uses your chosen format and save options"
+msgstr "Sử dụng định dạng và tùy chọn lưu đã chọn của bạn"
+
+msgctxt "wizard.blueprint.singleItem"
+msgid "1 video"
+msgstr "1 video"
+
+msgctxt "wizard.blueprint.singleTag"
+msgid "Single"
+msgstr "Đơn lẻ"
+
+msgctxt "wizard.blueprint.trigger"
+msgid "Blueprint"
+msgstr "Bản thiết kế"
 
 msgctxt "wizard.bulk.title"
 msgid "Bulk URLs"
@@ -2347,10 +3178,6 @@ msgctxt "wizard.confirm.labelVideo"
 msgid "Video"
 msgstr "Video"
 
-msgctxt "wizard.confirm.landIn"
-msgid "Your file will land in"
-msgstr "Tệp của bạn sẽ được lưu vào"
-
 #. Plural form "other" for vi: used for counts like 0, 1, 2, 3, 4, 5.
 msgctxt "wizard.confirm.landInMultiProfile_other"
 msgid "They'll land in the {{count}} destinations below"
@@ -2369,13 +3196,10 @@ msgctxt "wizard.confirm.profileBreakdownHeading"
 msgid "Profiles in this batch"
 msgstr "Hồ sơ trong lô này"
 
-msgctxt "wizard.confirm.pullIt"
-msgid "Pull it! ↓"
-msgstr "Tải về! ↓"
-
-msgctxt "wizard.confirm.pullItTooltip"
-msgid "Skips the queue — starts now, runs alongside other active downloads"
-msgstr "Bắt đầu ngay lập tức — chạy song song với các tải xuống đang hoạt động"
+#. Plural form "other" for vi: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.confirm.queueCountButton_other"
+msgid "Queue {{count}} Items"
+msgstr "Đưa {{count}} mục vào hàng đợi"
 
 msgctxt "wizard.confirm.readyHeadline"
 msgid "Ready to pull it in!"
@@ -2433,6 +3257,10 @@ msgctxt "wizard.folder.pictures"
 msgid "Pictures"
 msgstr "Hình ảnh"
 
+msgctxt "wizard.folder.subfolder.hint"
+msgid "Keeps playlists and batches cleanly organized"
+msgstr "Giữ danh sách phát và các lô được sắp xếp gọn gàng"
+
 msgctxt "wizard.folder.subfolder.invalid"
 msgid "Folder name has invalid characters"
 msgstr "Tên thư mục chứa ký tự không hợp lệ"
@@ -2448,6 +3276,14 @@ msgstr "Lưu trong thư mục con"
 msgctxt "wizard.folder.videos"
 msgid "Movies"
 msgstr "Phim"
+
+msgctxt "wizard.footer.skipToSave"
+msgid "Skip to Save & Queue"
+msgstr "Bỏ qua để Lưu & Đưa vào hàng đợi"
+
+msgctxt "wizard.footer.stepProgress"
+msgid "Step {{current}} of {{total}}"
+msgstr "Bước {{current}} trên {{total}}"
 
 msgctxt "wizard.formats.audio"
 msgid "Audio"
@@ -2493,6 +3329,14 @@ msgstr "YouTube đã giới hạn lần kiểm tra này"
 msgctxt "wizard.formats.botWall.retryCta"
 msgid "Retry"
 msgstr "Thử lại"
+
+msgctxt "wizard.formats.codecFilter.all"
+msgid "All"
+msgstr "Tất cả"
+
+msgctxt "wizard.formats.codecFilter.label"
+msgid "Show one codec"
+msgstr "Hiển thị một codec"
 
 msgctxt "wizard.formats.convert.bitrate"
 msgid "Bitrate"
@@ -2930,25 +3774,53 @@ msgctxt "wizard.formats.savesAs.reset"
 msgid "WebM can't hold {{codec}}, so the file type went back to Auto."
 msgstr "WebM không chứa được {{codec}}, nên loại tệp đã quay về Tự động."
 
-msgctxt "wizard.formats.savesAs.value"
-msgid "Saves as .{{ext}}"
-msgstr "Được lưu thành .{{ext}}"
-
 msgctxt "wizard.formats.sizeUnknown"
 msgid "Size unknown"
 msgstr "Không biết kích thước"
 
-msgctxt "wizard.formats.skipToConfirm"
-msgid "Skip to confirm"
-msgstr "Bỏ qua đến xác nhận"
-
-msgctxt "wizard.formats.skipToConfirmTooltip"
-msgid "Uses your saved preferences for all remaining steps. To change a setting, continue step by step instead — your choice will be saved for next time."
-msgstr "Sử dụng tùy chọn đã lưu của bạn cho tất cả các bước còn lại. Để thay đổi một cài đặt, hãy tiếp tục từng bước — lựa chọn của bạn sẽ được lưu cho lần sau."
-
 msgctxt "wizard.formats.sniffing"
 msgid "Sniffing out the best formats for you…"
 msgstr "Đang tìm định dạng tốt nhất cho bạn…"
+
+msgctxt "wizard.formats.table.bitrate"
+msgid "Bitrate"
+msgstr "Tốc độ bit"
+
+msgctxt "wizard.formats.table.choose"
+msgid "Choose a stream"
+msgstr "Chọn một luồng"
+
+msgctxt "wizard.formats.table.codec"
+msgid "Codec"
+msgstr "Codec"
+
+msgctxt "wizard.formats.table.details"
+msgid "Details"
+msgstr "Chi tiết"
+
+msgctxt "wizard.formats.table.fps"
+msgid "FPS"
+msgstr "FPS"
+
+msgctxt "wizard.formats.table.notes"
+msgid "Notes"
+msgstr "Ghi chú"
+
+msgctxt "wizard.formats.table.quality"
+msgid "Quality"
+msgstr "Chất lượng"
+
+msgctxt "wizard.formats.table.range"
+msgid "Range"
+msgstr "Phạm vi"
+
+msgctxt "wizard.formats.table.resolution"
+msgid "Resolution"
+msgstr "Độ phân giải"
+
+msgctxt "wizard.formats.table.size"
+msgid "Size"
+msgstr "Kích thước"
 
 msgctxt "wizard.formats.total"
 msgid "Total"
@@ -2961,6 +3833,14 @@ msgstr "Video"
 msgctxt "wizard.formats.withAudio"
 msgid "with audio"
 msgstr "có âm thanh"
+
+msgctxt "wizard.header.backToExplore"
+msgid "Explore"
+msgstr "Khám phá"
+
+msgctxt "wizard.header.backToUrlDeck"
+msgid "URL Deck"
+msgstr "Bộ URL"
 
 msgctxt "wizard.listPrompt.backgroundHint"
 msgid "With {{profileName}}. If it has more than {{count}} videos, Downloads asks how many."
@@ -3077,6 +3957,14 @@ msgstr "Chỉ thiết lập video bạn đã mở. Danh sách không được t�
 msgctxt "wizard.listPrompt.withProfile"
 msgid "With {{profileName}}"
 msgstr "Dùng {{profileName}}"
+
+msgctxt "wizard.options.outputTitle"
+msgid "Output & Metadata Options"
+msgstr "Tùy chọn đầu ra & siêu dữ liệu"
+
+msgctxt "wizard.options.sponsorBlockTitle"
+msgid "SponsorBlock Filtering"
+msgstr "Lọc SponsorBlock"
 
 msgctxt "wizard.output.embedChapters.description"
 msgid "Chapter markers navigable in any modern player."
@@ -3316,20 +4204,18 @@ msgctxt "wizard.playlist.headingGeneric"
 msgid "Videos to download"
 msgstr "Video để tải xuống"
 
+msgctxt "wizard.playlist.inlineBatchDefault"
+msgid "Batch default"
+msgstr "Mặc định theo lô"
+
+msgctxt "wizard.playlist.inlineProfilesToggle"
+msgid "Inline per-item profiles"
+msgstr "Hồ sơ nội dòng cho mỗi mục"
+
 #. Plural form "other" for vi: used for counts like 0, 1, 2, 3, 4, 5.
 msgctxt "wizard.playlist.itemCount_other"
 msgid "{{count}} videos"
 msgstr "{{count}} video"
-
-#. Plural form "other" for vi: used for counts like 0, 1, 2, 3, 4, 5.
-msgctxt "wizard.playlist.itemCountAudio_other"
-msgid "{{count}} tracks"
-msgstr "{{count}} bản nhạc"
-
-#. Plural form "other" for vi: used for counts like 0, 1, 2, 3, 4, 5.
-msgctxt "wizard.playlist.itemCountBulk_other"
-msgid "{{count}} URLs"
-msgstr "{{count}} URL"
 
 msgctxt "wizard.playlist.loadingItems"
 msgid "Fetching playlist…"
@@ -3393,6 +4279,10 @@ msgctxt "wizard.playlist.rangeApply"
 msgid "Apply range"
 msgstr "Áp dụng phạm vi"
 
+msgctxt "wizard.playlist.rangeApplyShort"
+msgid "Apply"
+msgstr "Áp dụng"
+
 msgctxt "wizard.playlist.rangeFrom"
 msgid "From"
 msgstr "Từ"
@@ -3415,14 +4305,33 @@ msgctxt "wizard.playlist.restore"
 msgid "Restore"
 msgstr "Khôi phục"
 
+msgctxt "wizard.playlist.rowSelectionTip"
+msgid "Tip: Click any row to toggle selection"
+msgstr "Mẹo: Nhấp vào bất kỳ hàng nào để chuyển đổi lựa chọn"
+
+msgctxt "wizard.playlist.searchClear"
+msgid "Clear search"
+msgstr "Xóa tìm kiếm"
+
+msgctxt "wizard.playlist.searchEmptyDesc"
+msgid "Try another keyword or clear the filter to show all loaded items."
+msgstr "Thử từ khóa khác hoặc xóa bộ lọc để hiển thị tất cả các mục đã tải."
+
+msgctxt "wizard.playlist.searchEmptyTitle"
+msgid "No matching items"
+msgstr "Không có mục nào khớp"
+
+msgctxt "wizard.playlist.searchPlaceholder"
+msgid "Filter playlist tracks by song, artist, or URL…"
+msgstr "Lọc các bản nhạc trong danh sách phát theo bài hát, nghệ sĩ hoặc URL…"
+
 msgctxt "wizard.playlist.selectAll"
 msgid "Select all"
 msgstr "Chọn tất cả"
 
-#. Plural form "other" for vi: used for counts like 0, 1, 2, 3, 4, 5.
-msgctxt "wizard.playlist.selectedCount_other"
-msgid "{{count}} selected"
-msgstr "{{count}} đã chọn"
+msgctxt "wizard.playlist.selectedTotalTag"
+msgid "{{selected}} of {{total}} selected"
+msgstr "{{selected}} trên {{total}} đã chọn"
 
 msgctxt "wizard.playlist.selectNone"
 msgid "Select none"
@@ -3431,6 +4340,10 @@ msgstr "Bỏ chọn tất cả"
 msgctxt "wizard.playlist.sortApi"
 msgid "Playlist order"
 msgstr "Thứ tự danh sách phát"
+
+msgctxt "wizard.playlist.sortDurationAsc"
+msgid "Shortest"
+msgstr "Ngắn nhất"
 
 msgctxt "wizard.playlist.sortFetchingDates"
 msgid "Fetching upload dates…"
@@ -3493,6 +4406,10 @@ msgctxt "wizard.playlistPresets.itemCount_other"
 msgid "{{count}} items"
 msgstr "{{count}} mục"
 
+msgctxt "wizard.playlistPresets.selectedCount"
+msgid "{{count}} selected"
+msgstr "{{count}} đã chọn"
+
 msgctxt "wizard.playlistPresets.subhead"
 msgid "Each video resolves the chosen tier independently — heterogeneous playlists work without surprises."
 msgstr "Mỗi video tự xử lý cấp độ đã chọn một cách độc lập — danh sách phát không đồng nhất hoạt động mượt mà."
@@ -3550,10 +4467,6 @@ msgstr "Đổi mặc định chung"
 msgctxt "wizard.profileEditor.action.chooseFolder"
 msgid "Choose destination folder"
 msgstr "Chọn thư mục đích"
-
-msgctxt "wizard.profileEditor.action.chooseIcon"
-msgid "Choose profile icon"
-msgstr "Chọn biểu tượng hồ sơ"
 
 msgctxt "wizard.profileEditor.action.removeLanguage"
 msgid "Remove {{code}}"
@@ -3683,6 +4596,10 @@ msgctxt "wizard.profileEditor.dialogTitle"
 msgid "Download Profile"
 msgstr "Hồ sơ tải xuống"
 
+msgctxt "wizard.profileEditor.dialogTitleNamed"
+msgid "Edit profile — {{profileName}}"
+msgstr "Chỉnh sửa hồ sơ — {{profileName}}"
+
 msgctxt "wizard.profileEditor.error.changeGlobalDestination"
 msgid "Could not change global destination."
 msgstr "Không thể đổi đích chung."
@@ -3719,10 +4636,6 @@ msgctxt "wizard.profileEditor.field.languages"
 msgid "Languages"
 msgstr "Ngôn ngữ"
 
-msgctxt "wizard.profileEditor.field.name"
-msgid "Profile name"
-msgstr "Tên hồ sơ"
-
 msgctxt "wizard.profileEditor.field.nameAndIcon"
 msgid "Profile name and icon"
 msgstr "Tên và biểu tượng hồ sơ"
@@ -3734,6 +4647,14 @@ msgstr "Âm thanh gốc"
 msgctxt "wizard.profileEditor.field.overridePath"
 msgid "Profile override path"
 msgstr "Đường dẫn ghi đè hồ sơ"
+
+msgctxt "wizard.profileEditor.field.pinToUrl"
+msgid "Pin to URL quick profiles"
+msgstr "Ghim vào hồ sơ nhanh URL"
+
+msgctxt "wizard.profileEditor.field.pinToUrlHint"
+msgid "Show in the 1-click switch bar on the URL screen (max {{count}})"
+msgstr "Hiển thị trên thanh chuyển đổi 1 lần nhấp trên màn hình URL (tối đa {{count}})"
 
 msgctxt "wizard.profileEditor.field.quality"
 msgid "Quality"
@@ -3783,6 +4704,10 @@ msgctxt "wizard.profileEditor.goal.smartTv.tag"
 msgid "MP4 · H.264"
 msgstr "MP4 · H.264"
 
+msgctxt "wizard.profileEditor.howProfilePicks"
+msgid "How this profile picks"
+msgstr "Cách hồ sơ này chọn"
+
 msgctxt "wizard.profileEditor.icon.archive"
 msgid "Archive"
 msgstr "Lưu trữ"
@@ -3822,6 +4747,10 @@ msgstr "Podcast"
 msgctxt "wizard.profileEditor.icon.video"
 msgid "Video"
 msgstr "Video"
+
+msgctxt "wizard.profileEditor.iconSelected"
+msgid "Icon: {{label}}"
+msgstr "Biểu tượng: {{label}}"
 
 msgctxt "wizard.profileEditor.mediaMode.audioOnly.description"
 msgid "Music or podcasts"
@@ -3871,14 +4800,6 @@ msgctxt "wizard.profileEditor.note.subtitlesOnly"
 msgid "This profile queues subtitle files only. Video, audio, SponsorBlock, and media conversion are skipped."
 msgstr "Hồ sơ này chỉ đưa tệp phụ đề vào hàng đợi. Video, âm thanh, SponsorBlock và chuyển đổi phương tiện đều bị bỏ qua."
 
-msgctxt "wizard.profileEditor.panel.advanced.description"
-msgid "Profiles inherit the global destination unless you set a profile override."
-msgstr "Hồ sơ kế thừa đích chung trừ khi bạn đặt ghi đè hồ sơ."
-
-msgctxt "wizard.profileEditor.panel.advanced.title"
-msgid "Advanced options"
-msgstr "Tùy chọn nâng cao"
-
 msgctxt "wizard.profileEditor.panel.downloadType.description"
 msgid "Choose the primary way you want to download."
 msgstr "Chọn cách tải xuống chính mà bạn muốn."
@@ -3886,6 +4807,14 @@ msgstr "Chọn cách tải xuống chính mà bạn muốn."
 msgctxt "wizard.profileEditor.panel.downloadType.title"
 msgid "Download type"
 msgstr "Kiểu tải xuống"
+
+msgctxt "wizard.profileEditor.panel.extras.description"
+msgid "The extra files this profile writes, and the parts it skips."
+msgstr "Các tệp bổ sung mà hồ sơ này ghi và các phần nó bỏ qua."
+
+msgctxt "wizard.profileEditor.panel.extras.title"
+msgid "Extras"
+msgstr "Bổ sung"
 
 msgctxt "wizard.profileEditor.panel.identity.description"
 msgid "Name and icon shown in Quick Download, Bulk URLs, and profile lists."
@@ -3903,6 +4832,14 @@ msgstr "Đã bật {{count}}"
 msgctxt "wizard.profileEditor.panel.output.title"
 msgid "Output options"
 msgstr "Tùy chọn đầu ra"
+
+msgctxt "wizard.profileEditor.panel.saving.description"
+msgid "Where this profile saves, and the name each file takes."
+msgstr "Nơi hồ sơ này lưu và tên mỗi tệp."
+
+msgctxt "wizard.profileEditor.panel.saving.title"
+msgid "Where it saves"
+msgstr "Nơi lưu"
 
 msgctxt "wizard.profileEditor.panel.sponsorBlock.title"
 msgid "SponsorBlock"
@@ -3956,6 +4893,34 @@ msgctxt "wizard.profileEditor.subtitleSource.manualOnly"
 msgid "Manual only"
 msgstr "Chỉ thủ công"
 
+msgctxt "wizard.profileEditor.tabBadge.audio"
+msgid "Audio"
+msgstr "Âm thanh"
+
+msgctxt "wizard.profileEditor.tabBadge.best"
+msgid "Best"
+msgstr "Tốt nhất"
+
+msgctxt "wizard.profileEditor.tabBadge.subtitles"
+msgid "Subs"
+msgstr "Phụ đề"
+
+msgctxt "wizard.profileEditor.tabs.basics"
+msgid "Basics & Media"
+msgstr "Cơ bản & Phương tiện"
+
+msgctxt "wizard.profileEditor.tabs.extras"
+msgid "Extras & SB"
+msgstr "Bổ sung & SB"
+
+msgctxt "wizard.profileEditor.tabs.save"
+msgid "Where it saves"
+msgstr "Nơi lưu"
+
+msgctxt "wizard.profileEditor.tabs.subtitles"
+msgid "Subtitles"
+msgstr "Phụ đề"
+
 msgctxt "wizard.profileSwitchRow.helpAria"
 msgid "{{label}} help"
 msgstr "Trợ giúp {{label}}"
@@ -3983,14 +4948,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.areas.subtitles"
 msgid "subtitles"
 msgstr "phụ đề"
-
-msgctxt "wizard.review.callout.body"
-msgid "Subtitles, SponsorBlock, extras like the thumbnail, folder and file name used to be separate steps. Click a row to change it."
-msgstr "Phụ đề, SponsorBlock, các mục bổ sung như hình thu nhỏ, thư mục và tên tệp trước đây là các bước riêng. Nhấp vào một hàng để thay đổi."
-
-msgctxt "wizard.review.callout.title"
-msgid "All the other settings are on this page now"
-msgstr "Mọi cài đặt khác giờ nằm trên trang này"
 
 msgctxt "wizard.review.changed"
 msgid "Changed from {{profile}}: {{areas}}. Applies to this download only."
@@ -4039,10 +4996,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.rows.subtitles"
 msgid "Subtitles"
 msgstr "Phụ đề"
-
-msgctxt "wizard.review.rowsHeading"
-msgid "Everything else"
-msgstr "Mọi thứ khác"
 
 msgctxt "wizard.review.save.action"
 msgid "Save profile"
@@ -4180,9 +5133,17 @@ msgctxt "wizard.steps.folder"
 msgid "Save"
 msgstr "Lưu"
 
+msgctxt "wizard.steps.formatAndQuality"
+msgid "Format & Quality"
+msgstr "Định dạng & Chất lượng"
+
 msgctxt "wizard.steps.formats"
 msgid "Format"
 msgstr "Định dạng"
+
+msgctxt "wizard.steps.options"
+msgid "SponsorBlock & Output"
+msgstr "SponsorBlock & Đầu ra"
 
 msgctxt "wizard.steps.output"
 msgid "Output"
@@ -4208,6 +5169,10 @@ msgctxt "wizard.steps.review"
 msgid "Review"
 msgstr "Xem lại"
 
+msgctxt "wizard.steps.saveAndQueue"
+msgid "Save & Queue"
+msgstr "Lưu & Đưa vào hàng đợi"
+
 msgctxt "wizard.steps.sponsorblock"
 msgid "SponsorBlock"
 msgstr "SponsorBlock"
@@ -4219,6 +5184,10 @@ msgstr "Phụ đề"
 msgctxt "wizard.steps.url"
 msgid "URL"
 msgstr "URL"
+
+msgctxt "wizard.stepsNav"
+msgid "Download steps"
+msgstr "Các bước tải xuống"
 
 msgctxt "wizard.subtitles.autoAssNote"
 msgid "Auto-captions will be saved as SRT instead of ASS — for YouTube videos they're cleaned of rolling-cue duplication, which our ASS converter can't replicate yet."
@@ -4288,13 +5257,53 @@ msgctxt "wizard.subtitles.sectionManual"
 msgid "Manual"
 msgstr "Thủ công"
 
+msgctxt "wizard.summary.estimated"
+msgid "Estimated"
+msgstr "Ước tính"
+
+msgctxt "wizard.summary.extras"
+msgid "Extras"
+msgstr "Bổ sung"
+
+msgctxt "wizard.summary.format"
+msgid "Format"
+msgstr "Định dạng"
+
+msgctxt "wizard.summary.label"
+msgid "What this download will do"
+msgstr "Nội dung tải xuống này sẽ thực hiện"
+
+msgctxt "wizard.summary.notSet"
+msgid "Not set"
+msgstr "Chưa thiết lập"
+
+msgctxt "wizard.summary.savingTo"
+msgid "Saving to"
+msgstr "Đang lưu vào"
+
+msgctxt "wizard.summary.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "wizard.summary.subtitles"
+msgid "Subtitles"
+msgstr "Phụ đề"
+
+msgctxt "wizard.summary.unknownSize"
+msgid "Not known"
+msgstr "Không rõ"
+
+msgctxt "wizard.summary.untitled"
+msgid "Not probed yet"
+msgstr "Chưa thăm dò"
+
 msgctxt "wizard.tabsNavAria"
 msgid "Download profile navigation"
 msgstr "Điều hướng hồ sơ tải xuống"
 
-msgctxt "wizard.url.advanced"
-msgid "Advanced"
-msgstr "Nâng cao"
+msgctxt "wizard.title"
+msgid "Interactive Download"
+msgstr "Interactive Download"
 
 msgctxt "wizard.url.autoRemoveCompleted.description"
 msgid "Takes a download off the Downloads list a few seconds after it finishes. The files stay in your folder; failed and cancelled downloads stay in the list."
@@ -4315,14 +5324,6 @@ msgstr "Thử lại các mục tải thất bại"
 msgctxt "wizard.url.autoRetry.unit"
 msgid "times"
 msgstr "lần"
-
-msgctxt "wizard.url.bulkButton"
-msgid "Bulk URLs"
-msgstr "URL hàng loạt"
-
-msgctxt "wizard.url.bulkTooltip"
-msgid "Add and queue multiple URLs."
-msgstr "Thêm và xếp hàng nhiều URL."
 
 msgctxt "wizard.url.clearAria"
 msgid "Clear URL"
@@ -4348,10 +5349,6 @@ msgctxt "wizard.url.clipboard.readFailed"
 msgid "Couldn't read the clipboard — paste the link into the field instead"
 msgstr "Không đọc được bộ nhớ tạm — hãy dán liên kết vào ô nhập thay thế"
 
-msgctxt "wizard.url.clipboard.replacedLink"
-msgid "Replaced with copied link"
-msgstr "Đã thay bằng liên kết đã sao chép"
-
 msgctxt "wizard.url.clipboard.toggle"
 msgid "Watch clipboard"
 msgstr "Theo dõi bộ nhớ tạm"
@@ -4359,10 +5356,6 @@ msgstr "Theo dõi bộ nhớ tạm"
 msgctxt "wizard.url.clipboard.toggleDescription"
 msgid "Auto-fill the URL field when you copy a video link."
 msgstr "Tự động điền vào trường URL khi bạn sao chép một liên kết YouTube."
-
-msgctxt "wizard.url.clipboard.undo"
-msgid "Undo"
-msgstr "Hoàn tác"
 
 msgctxt "wizard.url.closeToTray.toggle"
 msgid "Hide to tray on close"
@@ -4428,10 +5421,6 @@ msgctxt "wizard.url.cookies.enabledButNoFile"
 msgid "Pick a file to use cookies"
 msgstr "Chọn một tệp để dùng cookies"
 
-msgctxt "wizard.url.cookies.exploreDescription"
-msgid "Uses your Explore sign-in only when a download needs it."
-msgstr "Chỉ dùng đăng nhập Khám phá khi một lượt tải cần đến."
-
 msgctxt "wizard.url.cookies.exploreDisabled"
 msgid "The Explore tab is off, so downloads don't use your Explore sign-in. Turn it on under Explore below."
 msgstr "Tab Khám phá đang tắt nên tải xuống không dùng đăng nhập Khám phá của bạn. Hãy bật ở mục Khám phá bên dưới."
@@ -4460,6 +5449,22 @@ msgctxt "wizard.url.cookies.placeholder"
 msgid "No file selected"
 msgstr "Chưa chọn tệp"
 
+msgctxt "wizard.url.cookies.profileHelp"
+msgid "For a browser that isn't listed, like Floorp, Helium or Falkon, pick the one it's built on (Firefox or Chromium) and choose its profile folder. If you don't see the folder, type its path in the folder dialog."
+msgstr "Đối với trình duyệt không được liệt kê, như Floorp, Helium hoặc Falkon, hãy chọn trình duyệt mà nó dựa trên (Firefox hoặc Chromium) và chọn thư mục hồ sơ của nó. Nếu bạn không thấy thư mục, hãy nhập đường dẫn của nó vào hộp thoại thư mục."
+
+msgctxt "wizard.url.cookies.profileHiddenLinux"
+msgid "Profile folders are hidden: press Ctrl+H in the folder dialog to show them."
+msgstr "Thư mục hồ sơ bị ẩn: nhấn Ctrl+H trong hộp thoại thư mục để hiển thị chúng."
+
+msgctxt "wizard.url.cookies.profileLabel"
+msgid "Profile folder (optional)"
+msgstr "Thư mục hồ sơ (tùy chọn)"
+
+msgctxt "wizard.url.cookies.profilePlaceholder"
+msgid "The browser's default profile"
+msgstr "Hồ sơ mặc định của trình duyệt"
+
 msgctxt "wizard.url.cookies.recommended"
 msgid "Recommended"
 msgstr "Khuyên dùng"
@@ -4467,6 +5472,14 @@ msgstr "Khuyên dùng"
 msgctxt "wizard.url.cookies.risk"
 msgid "Risk: a cookies.txt contains every logged-in session for that browser — keep it private."
 msgstr "Rủi ro: một cookies.txt chứa mọi phiên đăng nhập của trình duyệt đó — hãy giữ bí mật."
+
+msgctxt "wizard.url.cookies.signInStoppedWorking"
+msgid "{{site}} stopped working with your sign-in"
+msgstr "{{site}} đã ngừng hoạt động với thông tin đăng nhập của bạn"
+
+msgctxt "wizard.url.cookies.signInStoppedWorkingDetail"
+msgid "Downloads from {{site}} now run signed out. Sign in to {{site}} again in <explore>Explore</explore>, and Creelbox will use it."
+msgstr "Các nội dung tải xuống từ {{site}} hiện chạy khi đã đăng xuất. Hãy đăng nhập lại vào {{site}} trong <explore>Khám phá</explore> và Creelbox sẽ sử dụng nó."
 
 msgctxt "wizard.url.cookies.sourceBrowser"
 msgid "Browser"
@@ -4491,6 +5504,167 @@ msgstr "Tắt"
 msgctxt "wizard.url.cookies.toggleDescription"
 msgid "Helps with videos your own account can watch, like your private videos."
 msgstr "Hữu ích với các video mà chính tài khoản của bạn xem được, như video riêng tư của bạn."
+
+msgctxt "wizard.url.cookies.useSignInAgain"
+msgid "Use my sign-in again"
+msgstr "Sử dụng lại thông tin đăng nhập của tôi"
+
+msgctxt "wizard.url.deck.allProfiles"
+msgid "All {{count}} profiles & custom"
+msgstr "Tất cả {{count}} hồ sơ & tùy chỉnh"
+
+msgctxt "wizard.url.deck.autoDownloadHint"
+msgid "A link you copy starts straight away with {{profileName}}"
+msgstr "Liên kết bạn sao chép sẽ bắt đầu ngay lập tức với {{profileName}}"
+
+msgctxt "wizard.url.deck.autoDownloadTitle"
+msgid "Auto-download copied links"
+msgstr "Tự động tải xuống các liên kết đã sao chép"
+
+msgctxt "wizard.url.deck.batchPlaceholder"
+msgid "Paste multiple URLs (one per line) — Creelbox automatically removes duplicates…"
+msgstr "Dán nhiều URL (mỗi dòng một URL) — Creelbox tự động xóa các mục trùng lặp…"
+
+#. Plural form "other" for vi: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.url.deck.batchPull_other"
+msgid "Pull {{count}} URLs"
+msgstr "Tải {{count}} URL"
+
+#. Plural form "other" for vi: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.url.deck.batchReady_other"
+msgid "Ready {{count}} URLs"
+msgstr "Sẵn sàng {{count}} URL"
+
+msgctxt "wizard.url.deck.batchRemove"
+msgid "Remove {{url}}"
+msgstr "Xóa {{url}}"
+
+msgctxt "wizard.url.deck.batchScope"
+msgid "Applies the active profile to every item"
+msgstr "Áp dụng hồ sơ đang hoạt động cho mọi mục"
+
+msgctxt "wizard.url.deck.clipboardDismiss"
+msgid "Dismiss"
+msgstr "Bỏ qua"
+
+msgctxt "wizard.url.deck.clipboardTitle"
+msgid "Link on clipboard"
+msgstr "Liên kết trên khay nhớ tạm"
+
+msgctxt "wizard.url.deck.clipboardUse"
+msgid "Use link"
+msgstr "Sử dụng liên kết"
+
+#. Plural form "other" for vi: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.url.deck.dedupe_other"
+msgid "{{count}} duplicates cleaned"
+msgstr "Đã dọn dẹp {{count}} mục trùng lặp"
+
+msgctxt "wizard.url.deck.headingAccent"
+msgid "pull it clean."
+msgstr "tải xuống sạch sẽ."
+
+msgctxt "wizard.url.deck.headingLead"
+msgid "Drop a link,"
+msgstr "Thả liên kết,"
+
+msgctxt "wizard.url.deck.modeBatch"
+msgid "Batch Paste"
+msgstr "Dán theo lô"
+
+msgctxt "wizard.url.deck.modeLabel"
+msgid "One link or a list"
+msgstr "Một liên kết hoặc một danh sách"
+
+msgctxt "wizard.url.deck.modeSmart"
+msgid "Smart URL"
+msgstr "URL thông minh"
+
+msgctxt "wizard.url.deck.output"
+msgid "Output"
+msgstr "Đầu ra"
+
+#. Plural form "other" for vi: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.url.deck.peekEntries_other"
+msgid "{{count}} items"
+msgstr "{{count}} mục"
+
+msgctxt "wizard.url.deck.peekFailed"
+msgid "Could not read this link. The buttons below still work."
+msgstr "Không thể đọc liên kết này. Các nút bên dưới vẫn hoạt động."
+
+msgctxt "wizard.url.deck.peekLooking"
+msgid "Reading the link…"
+msgstr "Đang đọc liên kết…"
+
+msgctxt "wizard.url.deck.peekPickTracks"
+msgid "Pick tracks"
+msgstr "Chọn bản nhạc"
+
+msgctxt "wizard.url.deck.peekSizeApprox"
+msgid "~{{size}} est."
+msgstr "~{{size}} ước tính"
+
+msgctxt "wizard.url.deck.peekWillPull"
+msgid "Will pull: {{what}}"
+msgstr "Sẽ tải: {{what}}"
+
+msgctxt "wizard.url.deck.pinnedDockCount"
+msgid "{{used}} / {{total}} pinned"
+msgstr "{{used}} / {{total}} đã ghim"
+
+msgctxt "wizard.url.deck.pinnedDockMeta"
+msgid "Drag cards here to reorder • Click pin on any profile below"
+msgstr "Kéo thẻ vào đây để sắp xếp lại • Nhấp vào ghim trên bất kỳ hồ sơ nào bên dưới"
+
+msgctxt "wizard.url.deck.pinnedDockTitle"
+msgid "URL quick profiles — 1-click switch"
+msgstr "Hồ sơ nhanh URL — chuyển đổi 1 lần nhấp"
+
+msgctxt "wizard.url.deck.placeholder"
+msgid "Paste any URL — or multiple links (one per line)…"
+msgstr "Dán bất kỳ URL nào — hoặc nhiều liên kết (mỗi dòng một URL)…"
+
+msgctxt "wizard.url.deck.pullsClear"
+msgid "Clear completed"
+msgstr "Xóa các mục đã hoàn thành"
+
+#. Plural form "other" for vi: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.url.deck.pullsMore_other"
+msgid "{{count}} more in Downloads"
+msgstr "Còn {{count}} mục nữa trong Tải xuống"
+
+msgctxt "wizard.url.deck.pullsOpen"
+msgid "Open Downloads"
+msgstr "Mở Tải xuống"
+
+msgctxt "wizard.url.deck.pullsTitle"
+msgid "Active & recent pulls"
+msgstr "Các mục tải xuống đang hoạt động & gần đây"
+
+msgctxt "wizard.url.deck.quickProfiles"
+msgid "Quick profiles — 1-click switch"
+msgstr "Hồ sơ nhanh — chuyển đổi 1 lần nhấp"
+
+msgctxt "wizard.url.deck.ready"
+msgid "YouTube & 2,000+ sites ready"
+msgstr "YouTube & hơn 2.000 trang web đã sẵn sàng"
+
+msgctxt "wizard.url.deck.smartDisabledHint"
+msgid "Batch mode stays on while multiple links are in the box."
+msgstr "Chế độ theo lô vẫn bật khi có nhiều liên kết trong hộp."
+
+msgctxt "wizard.url.deck.subtitle"
+msgid "Paste a single video, playlist, or multiple URLs — Creelbox adapts automatically."
+msgstr "Dán một video, danh sách phát hoặc nhiều URL — Creelbox tự động thích ứng."
+
+msgctxt "wizard.url.deck.switchProfile"
+msgid "Switch profile"
+msgstr "Chuyển hồ sơ"
+
+msgctxt "wizard.url.deck.title"
+msgid "URL stream deck"
+msgstr "Bộ URL"
 
 msgctxt "wizard.url.downloadConnections.description"
 msgid "Speeds up large downloads by fetching several parts of a video at once. Higher values raise the chance a site limits you."
@@ -4612,14 +5786,6 @@ msgctxt "wizard.url.hotkey.reset"
 msgid "Reset to default"
 msgstr "Đặt lại về mặc định"
 
-msgctxt "wizard.url.hotkey.sectionDescription"
-msgid "Download whatever link you copy, from any app, without opening Creelbox."
-msgstr "Tải xuống bất kỳ liên kết bạn sao chép, từ bất kỳ ứng dụng nào, không cần mở Creelbox."
-
-msgctxt "wizard.url.hotkey.sectionTitle"
-msgid "Global hotkey"
-msgstr "Phím tắt toàn cục"
-
 msgctxt "wizard.url.hotkey.test"
 msgid "Test"
 msgstr "Kiểm tra"
@@ -4668,17 +5834,9 @@ msgctxt "wizard.url.limitRate.off"
 msgid "Off"
 msgstr "Tắt"
 
-msgctxt "wizard.url.mascotBusy"
-msgid "Downloading in the background… I can multitask 😎"
-msgstr "Đang tải xuống trong nền… Tôi có thể làm nhiều việc cùng lúc 😎"
-
 msgctxt "wizard.url.mascotCollection"
 msgid "Quick queues loaded items with {{profileName}}. Interactive lets you inspect or select items first."
 msgstr "Tải nhanh xếp các mục đã tải vào hàng đợi với {{profileName}}. Tải tương tác cho phép bạn xem hoặc chọn các mục trước."
-
-msgctxt "wizard.url.mascotIdle"
-msgid "Drop a link and let Creelbox pull it ✨"
-msgstr "Thả một liên kết và để Creelbox kéo về ✨"
 
 msgctxt "wizard.url.mascotSingle"
 msgid "Quick starts one download with {{profileName}}. Use Interactive for one-off changes."
@@ -4780,17 +5938,9 @@ msgctxt "wizard.url.openedLink.added"
 msgid "Link opened in Creelbox"
 msgstr "Đã mở liên kết trong Creelbox"
 
-msgctxt "wizard.url.openedLink.replaced"
-msgid "Replaced with the link opened in Creelbox"
-msgstr "Đã thay bằng liên kết được mở trong Creelbox"
-
 msgctxt "wizard.url.pasteLink"
 msgid "Paste link"
 msgstr "Dán liên kết"
-
-msgctxt "wizard.url.placeholder"
-msgid "https://..."
-msgstr "https://www.youtube.com/watch?v=..."
 
 msgctxt "wizard.url.playlistProbeLimit.current"
 msgid "Current limit: {{count}} items"
@@ -4916,9 +6066,17 @@ msgctxt "wizard.url.playlistScope.to"
 msgid "to"
 msgstr "đến"
 
+msgctxt "wizard.url.profile.active"
+msgid "Active"
+msgstr "Đang hoạt động"
+
 msgctxt "wizard.url.profile.activeLabel"
 msgid "Active profile"
 msgstr "Hồ sơ đang dùng"
+
+msgctxt "wizard.url.profile.activeUnpinned"
+msgid "Active: {{profileName}} (not pinned)"
+msgstr "Đang hoạt động: {{profileName}} (chưa ghim)"
 
 msgctxt "wizard.url.profile.badgeBuiltIn"
 msgid "Built-in"
@@ -4932,9 +6090,21 @@ msgctxt "wizard.url.profile.badgeDisabled"
 msgid "Hidden"
 msgstr "Đã ẩn"
 
+msgctxt "wizard.url.profile.badgeGlobal"
+msgid "Global"
+msgstr "Toàn cục"
+
 msgctxt "wizard.url.profile.badgeModified"
 msgid "Modified"
 msgstr "Đã sửa"
+
+msgctxt "wizard.url.profile.badgeOff"
+msgid "Off"
+msgstr "Tắt"
+
+msgctxt "wizard.url.profile.badgeOn"
+msgid "On"
+msgstr "Bật"
 
 msgctxt "wizard.url.profile.builtinName.audio-only"
 msgid "Audio only"
@@ -4988,9 +6158,37 @@ msgctxt "wizard.url.profile.builtinName.subtitles-only"
 msgid "Subtitles only"
 msgstr "Chỉ phụ đề"
 
+msgctxt "wizard.url.profile.capabilityOverride"
+msgid "Override"
+msgstr "Ghi đè"
+
+msgctxt "wizard.url.profile.capabilitySponsorBlock"
+msgid "SB"
+msgstr "SB"
+
+msgctxt "wizard.url.profile.capabilitySubtitles"
+msgid "+Subs"
+msgstr "+Phụ đề"
+
 msgctxt "wizard.url.profile.changeGlobalDestination"
 msgid "Change global destination"
 msgstr "Đổi thư mục lưu chung"
+
+msgctxt "wizard.url.profile.chooseFolder"
+msgid "Choose another folder…"
+msgstr "Chọn thư mục khác…"
+
+msgctxt "wizard.url.profile.custom"
+msgid "Custom"
+msgstr "Tùy chỉnh"
+
+msgctxt "wizard.url.profile.density.grid"
+msgid "Grid view"
+msgstr "Dạng lưới"
+
+msgctxt "wizard.url.profile.density.list"
+msgid "Compact list"
+msgstr "Danh sách thu gọn"
 
 msgctxt "wizard.url.profile.destinationDetail.global"
 msgid "Using global destination"
@@ -5024,17 +6222,61 @@ msgctxt "wizard.url.profile.editActive"
 msgid "Edit active profile"
 msgstr "Sửa hồ sơ đang dùng"
 
-msgctxt "wizard.url.profile.enableHint"
-msgid "Hidden profiles stay here but disappear from every profile picker."
-msgstr "Hồ sơ ẩn vẫn ở đây nhưng biến mất khỏi mọi bộ chọn."
+msgctxt "wizard.url.profile.emptySlotHint"
+msgid "Pin below"
+msgstr "Ghim bên dưới"
+
+msgctxt "wizard.url.profile.emptySlotTitle"
+msgid "Slot #{{index}}"
+msgstr "Khe #{{index}}"
 
 msgctxt "wizard.url.profile.enableToggleAria"
 msgid "Show profile in pickers: {{profileName}}"
 msgstr "Hiện hồ sơ trong bộ chọn: {{profileName}}"
 
+msgctxt "wizard.url.profile.filter.all"
+msgid "All"
+msgstr "Tất cả"
+
+msgctxt "wizard.url.profile.filter.audio"
+msgid "Audio & subs"
+msgstr "Âm thanh & phụ đề"
+
+msgctxt "wizard.url.profile.filter.custom"
+msgid "Custom"
+msgstr "Tùy chỉnh"
+
+msgctxt "wizard.url.profile.filter.hidden"
+msgid "Hidden"
+msgstr "Ẩn"
+
+msgctxt "wizard.url.profile.filter.pinned"
+msgid "Pinned to URL"
+msgstr "Đã ghim vào URL"
+
+msgctxt "wizard.url.profile.filter.video"
+msgid "Video"
+msgstr "Video"
+
+msgctxt "wizard.url.profile.hidden"
+msgid "Hidden"
+msgstr "Ẩn"
+
+msgctxt "wizard.url.profile.hiddenToggle"
+msgid "Hidden"
+msgstr "Ẩn"
+
 msgctxt "wizard.url.profile.lastEnabledHint"
 msgid "Keep at least one profile available."
 msgstr "Giữ ít nhất một hồ sơ khả dụng."
+
+msgctxt "wizard.url.profile.libraryEmpty"
+msgid "No profile matches that."
+msgstr "Không có hồ sơ nào khớp."
+
+msgctxt "wizard.url.profile.libraryEmptyClear"
+msgid "Clear search and filter"
+msgstr "Xóa tìm kiếm và bộ lọc"
 
 msgctxt "wizard.url.profile.manageProfiles"
 msgid "Manage profiles"
@@ -5047,6 +6289,10 @@ msgstr "Đổi hồ sơ đang dùng cho Tải nhanh, URL hàng loạt và playli
 msgctxt "wizard.url.profile.menuTitle"
 msgid "Switch profile"
 msgstr "Đổi hồ sơ"
+
+msgctxt "wizard.url.profile.modified"
+msgid "Modified"
+msgstr "Đã sửa đổi"
 
 msgctxt "wizard.url.profile.movableProfile"
 msgid "movable profile"
@@ -5084,29 +6330,49 @@ msgctxt "wizard.url.profile.outputMissing"
 msgid "This profile saves to a folder that isn't set. Choose a folder in the profile, or set it back to the default."
 msgstr "Hồ sơ này lưu vào một thư mục chưa được đặt. Hãy chọn thư mục trong hồ sơ, hoặc đặt lại về mặc định."
 
-msgctxt "wizard.url.profile.panelDescription"
-msgid "Create, select, edit, or remove reusable download setups."
-msgstr "Tạo, chọn, chỉnh sửa hoặc xóa các thiết lập tải xuống có thể dùng lại."
-
 msgctxt "wizard.url.profile.panelTitle"
 msgid "Download Profiles"
 msgstr "Hồ sơ tải xuống"
+
+msgctxt "wizard.url.profile.pinAria"
+msgid "Pin {{profileName}} to the URL screen"
+msgstr "Ghim {{profileName}} vào màn hình URL"
+
+msgctxt "wizard.url.profile.pinnedFull"
+msgid "The URL screen shows {{count}} at a time. Pin more and they wait for a free slot."
+msgstr "Màn hình URL hiển thị {{count}} mục cùng lúc. Ghim thêm và chúng sẽ chờ khe trống."
+
+msgctxt "wizard.url.profile.previewOnUrl"
+msgid "Preview on URL screen"
+msgstr "Xem trước trên màn hình URL"
 
 msgctxt "wizard.url.profile.remove"
 msgid "Remove"
 msgstr "Xóa"
 
-msgctxt "wizard.url.profile.reorderHint"
-msgid "Drag a profile to move it. Every profile picker follows this order."
-msgstr "Kéo một hồ sơ để di chuyển. Mọi bộ chọn hồ sơ đều theo thứ tự này."
-
 msgctxt "wizard.url.profile.reset"
 msgid "Reset"
 msgstr "Đặt lại"
 
+msgctxt "wizard.url.profile.resetOrder"
+msgid "Reset order"
+msgstr "Đặt lại thứ tự"
+
 msgctxt "wizard.url.profile.savesTo"
 msgid "Saves to"
 msgstr "Lưu vào"
+
+msgctxt "wizard.url.profile.searchLabel"
+msgid "Search profiles"
+msgstr "Tìm kiếm hồ sơ"
+
+msgctxt "wizard.url.profile.searchPlaceholder"
+msgid "Search profiles, 4K, H.264…"
+msgstr "Tìm kiếm hồ sơ, 4K, H.264…"
+
+msgctxt "wizard.url.profile.selected"
+msgid "Selected"
+msgstr "Đã chọn"
 
 msgctxt "wizard.url.profile.switchAria"
 msgid "Switch download profile: {{profileName}}"
@@ -5115,6 +6381,30 @@ msgstr "Đổi hồ sơ tải xuống: {{profileName}}"
 msgctxt "wizard.url.profile.switchTitle"
 msgid "Switch download profile"
 msgstr "Đổi hồ sơ tải xuống"
+
+msgctxt "wizard.url.profile.unpinAria"
+msgid "Unpin {{profileName}} from the URL screen"
+msgstr "Bỏ ghim {{profileName}} khỏi màn hình URL"
+
+msgctxt "wizard.url.profile.urlSlot"
+msgid "URL #{{index}}"
+msgstr "URL #{{index}}"
+
+msgctxt "wizard.url.profile.use"
+msgid "Use"
+msgstr "Sử dụng"
+
+msgctxt "wizard.url.profile.useGlobalFolder"
+msgid "Use the global folder"
+msgstr "Sử dụng thư mục toàn cục"
+
+msgctxt "wizard.url.profile.visible"
+msgid "Visible"
+msgstr "Hiển thị"
+
+msgctxt "wizard.url.profile.visibleBadge"
+msgid "{{visible}} visible • {{pinned}} pinned to URL"
+msgstr "{{visible}} hiển thị • {{pinned}} đã ghim vào URL"
 
 msgctxt "wizard.url.proxy.clear"
 msgid "Clear"
@@ -5167,54 +6457,6 @@ msgstr "Gửi tín hiệu ẩn danh và báo cáo thiết lập"
 msgctxt "wizard.url.reports.toggleDescription"
 msgid "No tracking. Once a day, an anonymous heartbeat sends the app version, install channel, OS, language, country and roughly how long ago Creelbox was installed, so we can count active and new users. When Creelbox sets up or updates its download engine or media tools, it also reports whether that worked and roughly how long it took. No IDs, URLs, video titles or filenames."
 msgstr "Không theo dõi. Mỗi ngày một lần, một tín hiệu ẩn danh gửi phiên bản ứng dụng, kênh cài đặt, hệ điều hành, ngôn ngữ, quốc gia và khoảng thời gian đã trôi qua kể từ khi cài đặt Creelbox để chúng tôi đếm số người dùng đang hoạt động và người dùng mới. Khi Creelbox thiết lập hoặc cập nhật bộ máy tải xuống hoặc công cụ đa phương tiện, nó cũng báo cáo việc đó có thành công hay không và mất khoảng bao lâu. Không có ID, URL, tiêu đề video hay tên tệp."
-
-msgctxt "wizard.url.settings.behaviorDescription"
-msgid "Global behavior that affects profile-driven downloads too."
-msgstr "Hành vi toàn cục cũng ảnh hưởng đến các tải xuống do hồ sơ điều khiển."
-
-msgctxt "wizard.url.settings.behaviorHeading"
-msgid "Download behavior"
-msgstr "Hành vi tải xuống"
-
-msgctxt "wizard.url.settings.inputHeading"
-msgid "Input"
-msgstr "Đầu vào"
-
-msgctxt "wizard.url.style.aurora.description"
-msgid "Glass panels over a moving sky. Needs graphics acceleration."
-msgstr "Các bảng kính trên bầu trời chuyển động. Cần tăng tốc đồ họa."
-
-msgctxt "wizard.url.style.aurora.label"
-msgid "Aurora"
-msgstr "Aurora"
-
-msgctxt "wizard.url.style.minimal.description"
-msgid "Solid, quiet surfaces. Runs light on any computer."
-msgstr "Bề mặt đặc, yên tĩnh. Chạy nhẹ trên mọi máy tính."
-
-msgctxt "wizard.url.style.minimal.label"
-msgid "Minimal"
-msgstr "Tối giản"
-
-msgctxt "wizard.url.style.modeDescription"
-msgid "Both styles come in light and dark."
-msgstr "Cả hai kiểu giao diện đều có bản sáng và tối."
-
-msgctxt "wizard.url.style.modeLabel"
-msgid "Style"
-msgstr "Kiểu giao diện"
-
-msgctxt "wizard.url.style.panelDescription"
-msgid "How Creelbox looks. Switch between light and dark in the footer."
-msgstr "Giao diện của Creelbox. Chuyển giữa sáng và tối ở chân trang."
-
-msgctxt "wizard.url.style.panelTitle"
-msgid "Appearance"
-msgstr "Giao diện"
-
-msgctxt "wizard.url.style.unavailableNotice"
-msgid "{{style}} needs graphics acceleration, which isn't available right now, so Creelbox is showing {{fallback}}."
-msgstr "{{style}} cần tăng tốc đồ họa, hiện không khả dụng nên Creelbox đang hiển thị {{fallback}}."
 
 msgctxt "wizard.url.tabs.profiles"
 msgid "Profiles"

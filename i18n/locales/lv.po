@@ -11,21 +11,37 @@ msgctxt "about.button"
 msgid "About"
 msgstr "Par lietotni"
 
+msgctxt "about.forkNotice"
+msgid "Built on a GPLv3 project by Antonio Orionus. Independent of it, and not endorsed by its author."
+msgstr "Veidots uz Antonio Orionus GPLv3 projekta bāzes. Neatkarīgs no tā, un tā autors to nav apstiprinājis."
+
 msgctxt "about.githubLink"
 msgid "GitHub"
 msgstr "GitHub"
 
+msgctxt "about.headlineSubtitle"
+msgid "Downloader with a browser built in"
+msgstr "Lejupielādētājs ar iebūvētu pārlūku"
+
 msgctxt "about.licenseLine"
-msgid "GPLv3 · by Antonio Orionus"
-msgstr "GPLv3 · autors Antonio Orionus"
+msgid "GPLv3 · by Mohamed Fayis Elayodath"
+msgstr "GPLv3 · autors Mohamed Fayis Elayodath"
+
+msgctxt "about.meta"
+msgid "Version {{version}} • Free & Open Source • Windows, macOS & Linux"
+msgstr "Versija {{version}} • Bezmaksas un atvērtā koda • Windows, macOS un Linux"
 
 msgctxt "about.openTitle"
 msgid "About Creelbox"
 msgstr "Par Creelbox"
 
+msgctxt "about.reportIssue"
+msgid "Report an issue"
+msgstr "Ziņot par problēmu"
+
 msgctxt "about.tagline"
-msgid "Fast, friendly downloader for YouTube and 2000+ other sites."
-msgstr "Ātrs un draudzīgs lejupielādētājs YouTube un vairāk nekā 2000 citām vietnēm."
+msgid "Paste a link, or browse to it. YouTube and 2000+ other sites."
+msgstr "Ielīmējiet saiti vai atveriet to pārlūkā. YouTube un vairāk nekā 2000 citām vietnēm."
 
 msgctxt "about.thirdPartyNotices"
 msgid "View third-party notices"
@@ -70,14 +86,6 @@ msgstr "Žurnāli"
 msgctxt "app.saveDiagnostics"
 msgid "Save diagnostics file"
 msgstr "Saglabāt diagnostikas failu"
-
-msgctxt "app.saveDiagnosticsDescription"
-msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
-msgstr "Ievieto žurnālus un lietotnes datus vienā failā mapē Lejupielādes, kas ir gatavs pievienošanai GitHub problēmai. Jūsu lietotāja mapes nosaukums tiek noņemts; video saites un nosaukumi paliek."
-
-msgctxt "app.styleHint"
-msgid "New: choose Aurora or Minimal here"
-msgstr "Jaunums: šeit izvēlieties Aurora vai Minimal"
 
 msgctxt "app.theme"
 msgid "Theme"
@@ -182,38 +190,6 @@ msgctxt "dialogs.rendererCrashed.reload"
 msgid "Reload"
 msgstr "Pārlādēt"
 
-msgctxt "donate.copied"
-msgid "Copied!"
-msgstr "Nokopēts!"
-
-msgctxt "donate.copyAddress"
-msgid "Copy address"
-msgstr "Kopēt adresi"
-
-msgctxt "donate.description"
-msgid "Creelbox is free and open-source, with no ads or paid tier. Donations are optional and buy no influence over the roadmap."
-msgstr "Creelbox ir bezmaksas un atvērtā koda, bez reklāmām un maksas līmeņa. Ziedojumi ir brīvprātīgi un neietekmē attīstības plānu."
-
-msgctxt "donate.footerLabel"
-msgid "Donate"
-msgstr "Ziedot"
-
-msgctxt "donate.footerTooltip"
-msgid "Support Creelbox"
-msgstr "Atbalstīt Creelbox"
-
-msgctxt "donate.qrAlt"
-msgid "{{coin}} donation address QR code"
-msgstr "{{coin}} ziedojumu adreses QR kods"
-
-msgctxt "donate.title"
-msgid "Support Creelbox"
-msgstr "Atbalstīt Creelbox"
-
-msgctxt "donate.warning"
-msgid "Crypto payments are irreversible. Send only on the network shown, and compare the whole address."
-msgstr "Kriptovalūtu maksājumi ir neatgriezeniski. Sūtiet tikai norādītajā tīklā un salīdziniet visu adresi."
-
 msgctxt "errors.noSubtitlesIn"
 msgid "This video has no subtitles in {{languages}}."
 msgstr "Šim video nav subtitru valodās: {{languages}}."
@@ -249,6 +225,10 @@ msgstr "Vietne bloķē pieprasījumus no šī savienojuma. Mēģiniet vēlreiz v
 msgctxt "errors.ytdlp.loginRequired"
 msgid "This video needs a signed-in account."
 msgstr "Šim videoklipam nepieciešams pierakstīts konts."
+
+msgctxt "errors.ytdlp.mediaUrlRefused"
+msgid "The site refused the media link after reading the page, which usually means the link expired or the extractor is out of date. Retry to fetch a fresh one; if it keeps failing, update yt-dlp in Settings."
+msgstr "Vietne noraidīja multivides saiti pēc lapas nolasīšanas, kas parasti nozīmē, ka saite ir beigusies vai ieguvējs ir novecojis. Mēģiniet vēlreiz, lai iegūtu jaunu; ja tas turpina neizdoties, atjauniniet yt-dlp sadaļā Iestatījumi."
 
 msgctxt "errors.ytdlp.missingDependency"
 msgid "Creelbox could not find FFmpeg or FFprobe. Run setup again or set an FFmpeg location, then retry the download."
@@ -318,6 +298,50 @@ msgctxt "explore.error.retry"
 msgid "Retry"
 msgstr "Mēģināt vēlreiz"
 
+msgctxt "explore.home.body"
+msgid "Browse ad-free inside Creelbox. Right-click any video, playlist or Short to pull it with your active profile."
+msgstr "Pārlūkojiet bez reklāmām lietotnē Creelbox. Ar peles labo pogu noklikšķiniet uz jebkura video, atskaņošanas saraksta vai Short, lai to lejupielādētu ar savu aktīvo profilu."
+
+msgctxt "explore.home.dial.archive"
+msgid "Films, concerts and talks"
+msgstr "Filmas, koncerti un uzstāšanās"
+
+msgctxt "explore.home.dial.bandcamp"
+msgid "Full albums and FLAC"
+msgstr "Pilni albumi un FLAC"
+
+msgctxt "explore.home.dial.dailymotion"
+msgid "HD broadcast streams"
+msgstr "HD tiešraižu straumes"
+
+msgctxt "explore.home.dial.reddit"
+msgid "Video with its audio merged"
+msgstr "Video ar apvienotu audio"
+
+msgctxt "explore.home.dial.soundcloud"
+msgid "Sets, mixes and lossless"
+msgstr "Seti, miksi un bezzudumu audio"
+
+msgctxt "explore.home.dial.twitch"
+msgid "Past broadcasts and clips"
+msgstr "Iepriekšējās pārraides un klipi"
+
+msgctxt "explore.home.dial.vimeo"
+msgid "4K ProRes and cinema"
+msgstr "4K ProRes un kino"
+
+msgctxt "explore.home.dial.youtube"
+msgid "Videos, Shorts and mixes"
+msgstr "Video, Shorts un miksi"
+
+msgctxt "explore.home.titleAccent"
+msgid "2,000+ supported sites"
+msgstr "2000+ atbalstītu vietņu"
+
+msgctxt "explore.home.titleLead"
+msgid "Explore"
+msgstr "Izpēte"
+
 msgctxt "explore.linkCallout.body"
 msgid "Right-click any video, playlist or channel link on the page to download it with your active profile, pick another profile, or open the step-by-step flow."
 msgstr "Ar peles labo pogu noklikšķiniet uz jebkuras video, atskaņošanas saraksta vai kanāla saites lapā, lai lejupielādētu to ar aktīvo profilu, izvēlētos citu profilu vai atvērtu soli pa solim norisošo plūsmu."
@@ -349,6 +373,10 @@ msgstr "Lejupielādēt kanāla augšupielādētos video fonā"
 msgctxt "explore.linkMenu.background.watchLater"
 msgid "Download Watch later in the background"
 msgstr "Lejupielādēt “Skatīties vēlāk” fonā"
+
+msgctxt "explore.linkMenu.chooseFromList"
+msgid "Choose what to download…"
+msgstr "Izvēlieties, ko lejupielādēt…"
 
 msgctxt "explore.linkMenu.copyLink"
 msgid "Copy link"
@@ -442,10 +470,6 @@ msgctxt "explore.nudge.useExplore"
 msgid "Use Explore sign-in"
 msgstr "Izmantot pierakstīšanos sadaļā Izpēte"
 
-msgctxt "explore.settings.description"
-msgid "Browse YouTube or any other site inside Creelbox, and sign in for videos that need an account."
-msgstr "Pārlūkojiet YouTube vai jebkuru citu vietni Creelbox iekšienē un pierakstieties, lai piekļūtu videoklipiem, kuriem nepieciešams konts."
-
 msgctxt "explore.settings.idleUnload"
 msgid "Free memory while away"
 msgstr "Atbrīvot atmiņu prombūtnes laikā"
@@ -490,13 +514,102 @@ msgctxt "explore.settings.signOutDescription"
 msgid "Clears your sign-ins and browsing data in Explore, on every site."
 msgstr "Dzēš jūsu pierakstīšanās datus un pārlūkošanas datus sadaļā Izpēte visās vietnēs."
 
-msgctxt "explore.settings.title"
-msgid "Explore"
-msgstr "Izpēte"
+msgctxt "explore.sniffer.activeProfile"
+msgid "Active profile"
+msgstr "Aktīvais profils"
+
+#. Plural form "one" for lv: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "explore.sniffer.detected_one"
+msgid "{{count}} detected"
+msgstr "Atrasts {{count}}"
+
+#. Plural form "other" for lv: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "explore.sniffer.detected_other"
+msgid "{{count}} detected"
+msgstr "Atrasti {{count}}"
+
+#. Plural form "zero" for lv: used for counts like 0, 10, 11, 12, 13, 14.
+msgctxt "explore.sniffer.detected_zero"
+msgid "{{count}} detected"
+msgstr "Atrasti {{count}}"
+
+msgctxt "explore.sniffer.empty"
+msgid "Nothing playable found on this page."
+msgstr "Šajā lapā netika atrasts nekas atskaņojams."
+
+msgctxt "explore.sniffer.failed"
+msgid "Could not read this page."
+msgstr "Neizdevās nolasīt šo lapu."
+
+#. Plural form "one" for lv: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "explore.sniffer.found_one"
+msgid "{{count}} playable stream on this page"
+msgstr "Šajā lapā ir {{count}} atskaņojama straume"
+
+#. Plural form "other" for lv: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "explore.sniffer.found_other"
+msgid "{{count}} playable streams on this page"
+msgstr "Šajā lapā ir {{count}} atskaņojamas straumes"
+
+#. Plural form "zero" for lv: used for counts like 0, 10, 11, 12, 13, 14.
+msgctxt "explore.sniffer.found_zero"
+msgid "{{count}} playable streams on this page"
+msgstr "Šajā lapā ir {{count}} atskaņojamu straumju"
+
+msgctxt "explore.sniffer.open"
+msgid "Streams on this page"
+msgstr "Straumes šajā lapā"
+
+msgctxt "explore.sniffer.pickSome"
+msgid "Pick a stream above"
+msgstr "Izvēlieties straumi augstāk"
+
+msgctxt "explore.sniffer.pullOne"
+msgid "Download {{title}}"
+msgstr "Lejupielādēt {{title}}"
+
+#. Plural form "one" for lv: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "explore.sniffer.pullSelected_one"
+msgid "Download {{count}} selected"
+msgstr "Lejupielādēt {{count}} atlasīto"
+
+#. Plural form "other" for lv: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "explore.sniffer.pullSelected_other"
+msgid "Download {{count}} selected"
+msgstr "Lejupielādēt {{count}} atlasītos"
+
+#. Plural form "zero" for lv: used for counts like 0, 10, 11, 12, 13, 14.
+msgctxt "explore.sniffer.pullSelected_zero"
+msgid "Download {{count}} selected"
+msgstr "Lejupielādēt {{count}} atlasītos"
+
+msgctxt "explore.sniffer.reading"
+msgid "Reading the page…"
+msgstr "Lasa lapu…"
+
+msgctxt "explore.sniffer.title"
+msgid "Detected on page"
+msgstr "Atrasts lapā"
 
 msgctxt "explore.tabLabel"
 msgid "Explore"
 msgstr "Izpēte"
+
+msgctxt "explore.tabs.aria"
+msgid "Open pages"
+msgstr "Atvērtās lapas"
+
+msgctxt "explore.tabs.close"
+msgid "Close this page"
+msgstr "Aizvērt šo lapu"
+
+msgctxt "explore.tabs.open"
+msgid "New page"
+msgstr "Jauna lapa"
+
+msgctxt "explore.tabs.untitled"
+msgid "New page"
+msgstr "Jauna lapa"
 
 msgctxt "explore.toolbar.adBlock.accountNote"
 msgid "YouTube may push back on ad blockers for signed-in accounts."
@@ -505,6 +618,21 @@ msgstr "YouTube var pretoties reklāmu bloķētājiem pierakstītiem kontiem."
 msgctxt "explore.toolbar.adBlock.aria"
 msgid "Ad blocker"
 msgstr "Reklāmu bloķētājs"
+
+#. Plural form "one" for lv: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "explore.toolbar.adBlock.blocked_one"
+msgid "{{count}} request blocked on this page"
+msgstr "Šajā lapā bloķēts {{count}} pieprasījums"
+
+#. Plural form "other" for lv: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "explore.toolbar.adBlock.blocked_other"
+msgid "{{count}} requests blocked on this page"
+msgstr "Šajā lapā bloķēti {{count}} pieprasījumi"
+
+#. Plural form "zero" for lv: used for counts like 0, 10, 11, 12, 13, 14.
+msgctxt "explore.toolbar.adBlock.blocked_zero"
+msgid "{{count}} requests blocked on this page"
+msgstr "Šajā lapā bloķēts {{count}} pieprasījumu"
 
 msgctxt "explore.toolbar.adBlock.off"
 msgid "Ad blocker: off — click to turn on"
@@ -534,6 +662,14 @@ msgctxt "explore.toolbar.aria"
 msgid "Explore browser controls"
 msgstr "Izpētes pārlūka vadīklas"
 
+msgctxt "explore.toolbar.autoDownload.aria"
+msgid "Auto-download copied links"
+msgstr "Automātiski lejupielādēt nokopētās saites"
+
+msgctxt "explore.toolbar.autoDownload.hint"
+msgid "Auto-download copied links with {{profileName}}"
+msgstr "Automātiski lejupielādēt nokopētās saites ar profilu {{profileName}}"
+
 msgctxt "explore.toolbar.back"
 msgid "Back"
 msgstr "Atpakaļ"
@@ -550,6 +686,14 @@ msgctxt "explore.toolbar.downloadWithProfile"
 msgid "Download · {{profileName}}"
 msgstr "Lejupielādēt · {{profileName}}"
 
+msgctxt "explore.toolbar.focus"
+msgid "Cinema focus"
+msgstr "Kino fokuss"
+
+msgctxt "explore.toolbar.focusExit"
+msgid "Leave cinema focus"
+msgstr "Iziet no kino fokusa"
+
 msgctxt "explore.toolbar.forward"
 msgid "Forward"
 msgstr "Uz priekšu"
@@ -563,12 +707,16 @@ msgid "Open a video, playlist, or channel to download it"
 msgstr "Atveriet video, atskaņošanas sarakstu vai kanālu, lai to lejupielādētu"
 
 msgctxt "explore.toolbar.home"
-msgid "YouTube home"
-msgstr "YouTube sākums"
+msgid "Explore home"
+msgstr "Izpētes sākums"
 
 msgctxt "explore.toolbar.interactiveHint"
 msgid "Interactive Download: choose format, subtitles and more…"
 msgstr "Interaktīvā lejupielāde: izvēlieties formātu, subtitrus un citu…"
+
+msgctxt "explore.toolbar.mute"
+msgid "Mute this page"
+msgstr "Izslēgt skaņu šai lapai"
 
 msgctxt "explore.toolbar.refusedHint"
 msgid "Explore can't open that address."
@@ -577,6 +725,18 @@ msgstr "Sadaļa Izpēte nevar atvērt šo adresi."
 msgctxt "explore.toolbar.reload"
 msgid "Reload"
 msgstr "Pārlādēt"
+
+msgctxt "explore.toolbar.scheme.insecure"
+msgid "Not encrypted"
+msgstr "Nav šifrēts"
+
+msgctxt "explore.toolbar.scheme.none"
+msgid "No page loaded"
+msgstr "Neviena lapa nav ielādēta"
+
+msgctxt "explore.toolbar.scheme.secure"
+msgid "Encrypted connection"
+msgstr "Šifrēts savienojums"
 
 msgctxt "explore.toolbar.searchTooLong"
 msgid "That search is too long."
@@ -589,6 +749,10 @@ msgstr "Šis video"
 msgctxt "explore.toolbar.thisVideoHint"
 msgid "Download just this video with {{profileName}}"
 msgstr "Lejupielādēt tikai šo video ar profilu {{profileName}}"
+
+msgctxt "explore.toolbar.unmute"
+msgid "Unmute this page"
+msgstr "Ieslēgt skaņu šai lapai"
 
 msgctxt "explore.toolbar.zoom.hint"
 msgid "Page zoom: {{percent}}%"
@@ -800,6 +964,10 @@ msgstr "Šī mape jūsu sistēmai ir pārāk dziļa. Lejupielāde joprojām var 
 msgctxt "notifications.filenameTemplateCannotFit"
 msgid "This video's name can't fit every part of your template, so the default name was used."
 msgstr "Šī video nosaukums nevar ietvert visas jūsu veidnes daļas, tāpēc tika izmantots noklusējuma nosaukums."
+
+msgctxt "notifications.folderPickerFailed"
+msgid "Could not open the folder picker."
+msgstr "Neizdevās atvērt mapes izvēles logu."
 
 msgctxt "notifications.folderSelectFailed"
 msgid "Could not open the folder picker."
@@ -1138,6 +1306,10 @@ msgctxt "playlistPresets.videoFormatDesc.mp4"
 msgid "Prefer H.264 video + AAC audio in MP4 when possible"
 msgstr "Pēc iespējas dot priekšroku H.264 video + AAC audio MP4 failā"
 
+msgctxt "queue.addUrl"
+msgid "Add URL"
+msgstr "Pievienot URL"
+
 msgctxt "queue.artifact.companion"
 msgid "Companion"
 msgstr "Pavadošais"
@@ -1186,8 +1358,8 @@ msgid "Remove each download from the list a few seconds after it finishes. Files
 msgstr "Noņemt katru lejupielādi no saraksta dažas sekundes pēc tās pabeigšanas. Faili paliek jūsu mapē."
 
 msgctxt "queue.autoRemoveCompleted.label"
-msgid "Auto-clear done"
-msgstr "Automātiski notīrīt pabeigtās"
+msgid "Auto-clear"
+msgstr "Automātiski notīrīt"
 
 msgctxt "queue.cancelAllTitle"
 msgid "Cancel all active and pending downloads"
@@ -1299,6 +1471,10 @@ msgctxt "queue.empty"
 msgid "Queued downloads will appear here"
 msgstr "Rindā pievienotās lejupielādes parādīsies šeit"
 
+msgctxt "queue.emptyDescription"
+msgid "Downloads you start from the URL box, from Explore, or with the global hotkey land here."
+msgstr "Lejupielādes, ko sākat no URL lauka, sadaļas Izpēte vai ar globālo īsinājumtaustiņu, nonāk šeit."
+
 msgctxt "queue.filterAll"
 msgid "All"
 msgstr "Visas"
@@ -1307,13 +1483,177 @@ msgctxt "queue.filtersLabel"
 msgid "Queue status filters"
 msgstr "Rindas statusa filtri"
 
+msgctxt "queue.find.allSites"
+msgid "All sites"
+msgstr "Visas vietnes"
+
+msgctxt "queue.find.clear"
+msgid "Clear"
+msgstr "Notīrīt"
+
+msgctxt "queue.find.media.all"
+msgid "All types"
+msgstr "Visi veidi"
+
+msgctxt "queue.find.media.audio"
+msgid "Audio only"
+msgstr "Tikai audio"
+
+msgctxt "queue.find.media.subtitles"
+msgid "Subtitles"
+msgstr "Subtitri"
+
+msgctxt "queue.find.media.video"
+msgid "Video"
+msgstr "Video"
+
+msgctxt "queue.find.mediaLabel"
+msgid "Filter by what it saves"
+msgstr "Filtrēt pēc saglabājamā satura"
+
+msgctxt "queue.find.noMatches"
+msgid "No downloads match your filters"
+msgstr "Neviena lejupielāde neatbilst jūsu filtriem"
+
+msgctxt "queue.find.noMatchesDescription"
+msgid "Try clearing the search or switching back to All."
+msgstr "Mēģiniet notīrīt meklēšanu vai pārslēgties atpakaļ uz Visas."
+
+msgctxt "queue.find.placeholder"
+msgid "Search title, URL, format…"
+msgstr "Meklēt nosaukumu, URL, formātu…"
+
+msgctxt "queue.find.reset"
+msgid "Reset filters"
+msgstr "Atiestatīt filtrus"
+
+msgctxt "queue.find.siteLabel"
+msgid "Filter by site"
+msgstr "Filtrēt pēc vietnes"
+
 msgctxt "queue.globalActionsLabel"
 msgid "All items"
 msgstr "Visi vienumi"
 
-msgctxt "queue.header"
-msgid "Downloads"
-msgstr "Lejupielādes"
+msgctxt "queue.inspector.added"
+msgid "Added"
+msgstr "Pievienots"
+
+msgctxt "queue.inspector.copied"
+msgid "Copied"
+msgstr "Nokopēts"
+
+msgctxt "queue.inspector.copyLink"
+msgid "Copy link"
+msgstr "Kopēt saiti"
+
+msgctxt "queue.inspector.copyLogs"
+msgid "Copy diagnostic log"
+msgstr "Kopēt diagnostikas žurnālu"
+
+msgctxt "queue.inspector.details"
+msgid "Details"
+msgstr "Sīkāka informācija"
+
+msgctxt "queue.inspector.emptyDescription"
+msgid "Pick a row to see where it came from, what it is saving and which files it made."
+msgstr "Izvēlieties rindu, lai redzētu, no kurienes tā nāk, ko tā saglabā un kādus failus izveidoja."
+
+msgctxt "queue.inspector.emptyTitle"
+msgid "Nothing selected"
+msgstr "Nekas nav atlasīts"
+
+msgctxt "queue.inspector.errorTitle"
+msgid "Couldn't complete transfer"
+msgstr "Neizdevās pabeigt pārsūtīšanu"
+
+msgctxt "queue.inspector.files"
+msgid "Files ({{count}})"
+msgstr "Faili ({{count}})"
+
+msgctxt "queue.inspector.finished"
+msgid "Finished"
+msgstr "Pabeigts"
+
+msgctxt "queue.inspector.format"
+msgid "Format"
+msgstr "Formāts"
+
+msgctxt "queue.inspector.inspectLogs"
+msgid "Inspect logs"
+msgstr "Skatīt žurnālus"
+
+msgctxt "queue.inspector.label"
+msgid "Download details"
+msgstr "Lejupielādes informācija"
+
+msgctxt "queue.inspector.logs"
+msgid "Logs"
+msgstr "Žurnāli"
+
+msgctxt "queue.inspector.missing"
+msgid "Missing"
+msgstr "Trūkst"
+
+msgctxt "queue.inspector.noFiles"
+msgid "No files yet."
+msgstr "Vēl nav failu."
+
+msgctxt "queue.inspector.noLogs"
+msgid "Nothing yet. A log covers the run you are in; it is not kept across restarts."
+msgstr "Vēl nekā nav. Žurnāls aptver pašreizējo darbības sesiju; tas netiek saglabāts pēc restartēšanas."
+
+msgctxt "queue.inspector.notSet"
+msgid "Not set"
+msgstr "Nav iestatīts"
+
+msgctxt "queue.inspector.off"
+msgid "Off"
+msgstr "Izslēgts"
+
+msgctxt "queue.inspector.openFolder"
+msgid "Open"
+msgstr "Atvērt"
+
+msgctxt "queue.inspector.progress"
+msgid "Progress"
+msgstr "Progress"
+
+msgctxt "queue.inspector.remove"
+msgid "Remove"
+msgstr "Noņemt"
+
+msgctxt "queue.inspector.retryNow"
+msgid "Retry Now"
+msgstr "Mēģināt tagad"
+
+msgctxt "queue.inspector.savingTo"
+msgid "Saving to"
+msgstr "Saglabā mapē"
+
+msgctxt "queue.inspector.source"
+msgid "Source"
+msgstr "Avots"
+
+msgctxt "queue.inspector.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "queue.inspector.state"
+msgid "State"
+msgstr "Stāvoklis"
+
+msgctxt "queue.inspector.subtitles"
+msgid "Subtitles"
+msgstr "Subtitri"
+
+msgctxt "queue.inspector.unknown"
+msgid "Unknown"
+msgstr "Nezināms"
+
+msgctxt "queue.inspectorToggle"
+msgid "Show or hide the details panel"
+msgstr "Rādīt vai paslēpt informācijas paneli"
 
 msgctxt "queue.item.audioKept"
 msgid "Sound not removed"
@@ -1335,6 +1675,10 @@ msgctxt "queue.item.openDestinationFolder"
 msgid "Open destination folder"
 msgstr "Atvērt mērķa mapi"
 
+msgctxt "queue.item.openDestinationFolderShort"
+msgid "Reveal"
+msgstr "Parādīt"
+
 msgctxt "queue.item.pause"
 msgid "Pause"
 msgstr "Pauzēt"
@@ -1346,6 +1690,10 @@ msgstr "Tikai gaidošie"
 msgctxt "queue.item.pullNow"
 msgid "Pull now — skip the queue"
 msgstr "Sākt tūlīt — izlaist rindu"
+
+msgctxt "queue.item.pullNowShort"
+msgid "Prioritize"
+msgstr "Prioritizēt"
 
 msgctxt "queue.item.qualityLimited"
 msgid "Limited to {{height}}p"
@@ -1427,6 +1775,10 @@ msgctxt "queue.item.waitingHint"
 msgid "{{site}} is rate-limiting this connection. Creelbox fetches this link's details after {{time}}, so the limit can clear."
 msgstr "{{site}} ierobežo pieprasījumu skaitu no šī savienojuma. Creelbox iegūs šīs saites informāciju pēc {{time}}, lai ierobežojums varētu beigties."
 
+msgctxt "queue.item.waitingHintDownload"
+msgid "{{site}} is rate-limiting this connection. Creelbox starts no download from {{site}} before {{time}}, so the limit can clear."
+msgstr "{{site}} ierobežo pieprasījumu skaitu no šī savienojuma. Creelbox nesāks nevienu lejupielādi no {{site}} pirms {{time}}, lai ierobežojums varētu beigties."
+
 msgctxt "queue.listOffer.dismiss"
 msgid "Dismiss"
 msgstr "Noraidīt"
@@ -1483,6 +1835,10 @@ msgctxt "queue.listOffer.hint"
 msgid "Adds the list as its own row. This video is left out."
 msgstr "Pievieno sarakstu kā atsevišķu rindu. Šis video netiek iekļauts."
 
+msgctxt "queue.pauseAll"
+msgid "Pause All"
+msgstr "Pauzēt visu"
+
 msgctxt "queue.pauseAllTitle"
 msgid "Pause every active download and stop new ones from starting"
 msgstr "Pauzēt visas aktīvās lejupielādes un neļaut sākties jaunām"
@@ -1490,6 +1846,38 @@ msgstr "Pauzēt visas aktīvās lejupielādes un neļaut sākties jaunām"
 msgctxt "queue.pausedBanner"
 msgid "The queue is paused — waiting items won't start until you resume it"
 msgstr "Rinda ir pauzēta — gaidošie vienumi nesāksies, kamēr to neatsāksiet"
+
+msgctxt "queue.quickAdd.cancel"
+msgid "Cancel"
+msgstr "Atcelt"
+
+msgctxt "queue.quickAdd.confirm"
+msgid "Add to queue"
+msgstr "Pievienot rindai"
+
+msgctxt "queue.quickAdd.description"
+msgid "Downloads it with the profile in force. The URL screen is where a download is set up in full."
+msgstr "Lejupielādē to ar aktīvo profilu. URL ekrāns ir vieta, kur lejupielādi var pilnībā konfigurēt."
+
+msgctxt "queue.quickAdd.placeholder"
+msgid "https://www.youtube.com/watch?v=…"
+msgstr "https://www.youtube.com/watch?v=…"
+
+msgctxt "queue.quickAdd.profileLabel"
+msgid "Downloads with"
+msgstr "Lejupielādē ar"
+
+msgctxt "queue.quickAdd.title"
+msgid "Add a link to the queue"
+msgstr "Pievienot saiti rindai"
+
+msgctxt "queue.quickAdd.urlLabel"
+msgid "Link"
+msgstr "Saite"
+
+msgctxt "queue.resumeAll"
+msgid "Resume All"
+msgstr "Atsākt visu"
 
 msgctxt "queue.resumeAllTitle"
 msgid "Resume paused downloads and let the queue keep going"
@@ -1499,17 +1887,115 @@ msgctxt "queue.resumeQueueAction"
 msgid "Resume queue"
 msgstr "Atsākt rindu"
 
-msgctxt "queue.selectedActionsLabel"
-msgid "Selected items"
-msgstr "Atlasītie vienumi"
+#. Plural form "one" for lv: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "queue.retryFailed_one"
+msgid "Retry Failed ({{count}})"
+msgstr "Atkārtot neizdevušos ({{count}})"
 
-msgctxt "queue.selectionSummary"
-msgid "{{selected}} selected · {{total}} total"
-msgstr "{{selected}} atlasīti · {{total}} kopā"
+#. Plural form "other" for lv: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "queue.retryFailed_other"
+msgid "Retry Failed ({{count}})"
+msgstr "Atkārtot neizdevušās ({{count}})"
+
+#. Plural form "zero" for lv: used for counts like 0, 10, 11, 12, 13, 14.
+msgctxt "queue.retryFailed_zero"
+msgid "Retry Failed ({{count}})"
+msgstr "Atkārtot neizdevušās ({{count}})"
+
+msgctxt "queue.select.all"
+msgid "Select every download shown"
+msgstr "Atlasīt visas redzamās lejupielādes"
+
+msgctxt "queue.select.clear"
+msgid "Clear"
+msgstr "Notīrīt"
+
+#. Plural form "one" for lv: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "queue.select.count_one"
+msgid "{{count}} selected"
+msgstr "Atlasīts {{count}}"
+
+#. Plural form "other" for lv: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "queue.select.count_other"
+msgid "{{count}} selected"
+msgstr "Atlasīti {{count}}"
+
+#. Plural form "zero" for lv: used for counts like 0, 10, 11, 12, 13, 14.
+msgctxt "queue.select.count_zero"
+msgid "{{count}} selected"
+msgstr "Atlasīti {{count}}"
+
+msgctxt "queue.select.row"
+msgid "Select {{title}}"
+msgstr "Atlasīt {{title}}"
+
+msgctxt "queue.sort.addedDesc"
+msgid "Newest first"
+msgstr "Vispirms jaunākās"
+
+msgctxt "queue.sort.label"
+msgid "Sort the queue"
+msgstr "Kārtot rindu"
+
+msgctxt "queue.sort.progressDesc"
+msgid "Progress"
+msgstr "Progress"
+
+msgctxt "queue.sort.sizeDesc"
+msgid "Largest size"
+msgstr "Vispirms lielākās"
+
+msgctxt "queue.sort.statusAsc"
+msgid "Status"
+msgstr "Statuss"
+
+msgctxt "queue.sort.titleAsc"
+msgid "Title A–Z"
+msgstr "Nosaukums A–Z"
+
+msgctxt "queue.statusGroup.active"
+msgid "Active"
+msgstr "Aktīvās"
+
+msgctxt "queue.statusGroup.all"
+msgid "All"
+msgstr "Visas"
+
+msgctxt "queue.statusGroup.done"
+msgid "Completed"
+msgstr "Pabeigtās"
+
+msgctxt "queue.statusGroup.error"
+msgid "Error"
+msgstr "Kļūda"
+
+msgctxt "queue.statusGroup.paused"
+msgid "Paused"
+msgstr "Pauzētās"
+
+msgctxt "queue.statusStrip.build"
+msgid "Creelbox {{version}}"
+msgstr "Creelbox {{version}}"
+
+msgctxt "queue.statusStrip.profile"
+msgid "Profile: {{name}}"
+msgstr "Profils: {{name}}"
+
+msgctxt "queue.statusStrip.switchProfile"
+msgid "Change the profile in force: {{name}}"
+msgstr "Mainīt aktīvo profilu: {{name}}"
+
+msgctxt "queue.summaryBar"
+msgid "{{active}} active • {{paused}} paused • {{done}} completed • {{error}} errors"
+msgstr "{{active}} aktīvas • {{paused}} pauzētas • {{done}} pabeigtas • {{error}} kļūdas"
 
 msgctxt "queue.tabLabel"
 msgid "Downloads"
 msgstr "Lejupielādes"
+
+msgctxt "queue.table.actions"
+msgid "Actions"
+msgstr "Darbības"
 
 msgctxt "queue.table.added"
 msgid "Added"
@@ -1603,6 +2089,33 @@ msgctxt "queue.tabTip"
 msgid "Downloads live in the Downloads tab now — open it anytime to track progress."
 msgstr "Lejupielādes tagad atrodas cilnē Lejupielādes — atveriet to jebkurā laikā, lai sekotu progresam."
 
+#. Plural form "one" for lv: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "queue.totalCount_one"
+msgid "{{count}} total"
+msgstr "{{count}} kopā"
+
+#. Plural form "other" for lv: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "queue.totalCount_other"
+msgid "{{count}} total"
+msgstr "{{count}} kopā"
+
+#. Plural form "zero" for lv: used for counts like 0, 10, 11, 12, 13, 14.
+msgctxt "queue.totalCount_zero"
+msgid "{{count}} total"
+msgstr "{{count}} kopā"
+
+msgctxt "queue.view.cards"
+msgid "Show as cards"
+msgstr "Rādīt kā kartītes"
+
+msgctxt "queue.view.label"
+msgid "How downloads are shown"
+msgstr "Kā tiek rādītas lejupielādes"
+
+msgctxt "queue.view.table"
+msgid "Show as a table"
+msgstr "Rādīt kā tabulu"
+
 msgctxt "releaseNotes.continue"
 msgid "Continue"
 msgstr "Turpināt"
@@ -1674,6 +2187,14 @@ msgstr "Pārbaudiet interneta savienojumu un mēģiniet vēlreiz."
 msgctxt "repair.causes.downloadFailed.title"
 msgid "Couldn't download what Creelbox needs"
 msgstr "Neizdevās lejupielādēt to, kas Creelbox nepieciešams"
+
+msgctxt "repair.causes.downloadStalled.body"
+msgid "Your connection to the download server is too slow or keeps dropping. Try again."
+msgstr "Jūsu savienojums ar lejupielādes serveri ir pārāk lēns vai regulāri pārtrūkst. Mēģiniet vēlreiz."
+
+msgctxt "repair.causes.downloadStalled.title"
+msgid "The download stopped moving"
+msgstr "Lejupielāde apstājās"
 
 msgctxt "repair.causes.extractFailed.body"
 msgid "Try again to download it fresh."
@@ -1782,10 +2303,6 @@ msgstr "Iestatīšana apturēta"
 msgctxt "repair.title"
 msgid "Setup needs your help"
 msgstr "Iestatīšanai nepieciešama jūsu palīdzība"
-
-msgctxt "selectionOrder.editorTitle"
-msgid "How this profile picks"
-msgstr "Kā šis profils izvēlas"
 
 msgctxt "selectionOrder.rank.aacFileType.label"
 msgid "AAC audio"
@@ -1978,6 +2495,321 @@ msgstr "Kāpēc šī?"
 msgctxt "selectionOrder.whyTitle"
 msgid "Why the profile picked this"
 msgstr "Kāpēc profils izvēlējās šo"
+
+msgctxt "settings.appearance.aboutDesc"
+msgid "Version and licence, sharing, and telling us what is wrong."
+msgstr "Versija un licence, kopīgošana un ziņošana par problēmām."
+
+msgctxt "settings.appearance.language"
+msgid "Language"
+msgstr "Valoda"
+
+msgctxt "settings.appearance.languageDesc"
+msgid "Creelbox speaks fifty."
+msgstr "Creelbox runā piecdesmit valodās."
+
+msgctxt "settings.appearance.theme"
+msgid "Theme"
+msgstr "Motīvs"
+
+msgctxt "settings.appearance.themeCycleSub"
+msgid "The rail button cycles the same setting"
+msgstr "Sānu joslas poga pārslēdz to pašu iestatījumu"
+
+msgctxt "settings.appearance.themeDarkSub"
+msgid "Creelbox dark ink"
+msgstr "Creelbox tumšā tinte"
+
+msgctxt "settings.appearance.themeDesc"
+msgid "Follow the system, or pick light or dark. The rail button cycles the same setting."
+msgstr "Sekot sistēmai vai izvēlēties gaišo vai tumšo. Sānu joslas poga pārslēdz to pašu iestatījumu."
+
+msgctxt "settings.appearance.themeLightSub"
+msgid "Clean mint & white"
+msgstr "Tīrs piparmētru un balts"
+
+msgctxt "settings.appearance.themeSystemSub"
+msgid "Follow OS appearance"
+msgstr "Sekot OS izskatam"
+
+msgctxt "settings.appearance.zoom"
+msgid "Interface size"
+msgstr "Saskarnes izmērs"
+
+msgctxt "settings.appearance.zoomDesc"
+msgid "Scales every screen."
+msgstr "Mērogo katru ekrānu."
+
+msgctxt "settings.autoSaved"
+msgid "Auto-saved"
+msgstr "Automātiski saglabāts"
+
+msgctxt "settings.behavior.reportsFootnote"
+msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
+msgstr "Ievieto žurnālus un lietotnes datus vienā failā mapē Lejupielādes, kas ir gatavs pievienošanai GitHub problēmai. Jūsu lietotāja mapes nosaukums tiek noņemts; video saites un nosaukumi paliek."
+
+msgctxt "settings.files.resetDefault"
+msgid "Reset default"
+msgstr "Atiestatīt uz noklusējumu"
+
+msgctxt "settings.groups.about"
+msgid "About Creelbox"
+msgstr "Par Creelbox"
+
+msgctxt "settings.groups.appearance"
+msgid "Appearance"
+msgstr "Izskats"
+
+msgctxt "settings.groups.atOnce"
+msgid "At the same time"
+msgstr "Vienlaikus"
+
+msgctxt "settings.groups.connection"
+msgid "Connection"
+msgstr "Savienojums"
+
+msgctxt "settings.groups.cookies"
+msgid "Cookies"
+msgstr "Sīkfaili"
+
+msgctxt "settings.groups.explore"
+msgid "Explore"
+msgstr "Izpēte"
+
+msgctxt "settings.groups.failures"
+msgid "When something goes wrong"
+msgstr "Kad kaut kas noiet greizi"
+
+msgctxt "settings.groups.files"
+msgid "Names and folders"
+msgstr "Nosaukumi un mapes"
+
+msgctxt "settings.groups.media"
+msgid "Media preferences"
+msgstr "Multivides preferences"
+
+msgctxt "settings.groups.pacing"
+msgid "Pacing"
+msgstr "Temps"
+
+msgctxt "settings.groups.playlists"
+msgid "Playlists"
+msgstr "Atskaņošanas saraksti"
+
+msgctxt "settings.groups.shortcut"
+msgid "Shortcut"
+msgstr "Īsinājumtaustiņš"
+
+msgctxt "settings.groups.speed"
+msgid "Speed"
+msgstr "Ātrums"
+
+msgctxt "settings.groups.whileRunning"
+msgid "While it runs"
+msgstr "Darbības laikā"
+
+msgctxt "settings.nav.about"
+msgid "About"
+msgstr "Par lietotni"
+
+msgctxt "settings.nav.appearance"
+msgid "Appearance"
+msgstr "Izskats"
+
+msgctxt "settings.nav.behavior"
+msgid "Behaviour"
+msgstr "Darbība"
+
+msgctxt "settings.nav.cookies"
+msgid "Cookies"
+msgstr "Sīkfaili"
+
+msgctxt "settings.nav.downloads"
+msgid "Downloads"
+msgstr "Lejupielādes"
+
+msgctxt "settings.nav.explore"
+msgid "Explore"
+msgstr "Izpēte"
+
+msgctxt "settings.nav.files"
+msgid "Files and folders"
+msgstr "Faili un mapes"
+
+msgctxt "settings.nav.heading"
+msgid "Settings"
+msgstr "Iestatījumi"
+
+msgctxt "settings.nav.label"
+msgid "Settings sections"
+msgstr "Iestatījumu sadaļas"
+
+msgctxt "settings.nav.network"
+msgid "Network"
+msgstr "Tīkls"
+
+msgctxt "settings.nav.playlists"
+msgid "Playlists"
+msgstr "Atskaņošanas saraksti"
+
+msgctxt "settings.nav.profiles"
+msgid "Profiles"
+msgstr "Profili"
+
+msgctxt "settings.navGroup.browser"
+msgid "Browser & Auth"
+msgstr "Pārlūks un autentifikācija"
+
+msgctxt "settings.navGroup.engine"
+msgid "Engine & Network"
+msgstr "Dzinējs un tīkls"
+
+msgctxt "settings.navGroup.general"
+msgid "General"
+msgstr "Vispārīgi"
+
+msgctxt "settings.navGroup.system"
+msgid "System"
+msgstr "Sistēma"
+
+msgctxt "settings.navPill.all"
+msgid "All"
+msgstr "Visi"
+
+msgctxt "settings.navPill.hidden"
+msgid "Hidden"
+msgstr "Paslēpti"
+
+msgctxt "settings.navPill.off"
+msgid "Off"
+msgstr "Izslēgts"
+
+msgctxt "settings.network.pacingValuesSub"
+msgid "Values are in seconds"
+msgstr "Vērtības ir sekundēs"
+
+msgctxt "settings.savedFlash"
+msgid "Saved ✓"
+msgstr "Saglabāts ✓"
+
+msgctxt "settings.search.clear"
+msgid "Clear"
+msgstr "Notīrīt"
+
+msgctxt "settings.search.empty"
+msgid "Nothing in settings matches “{{query}}”."
+msgstr "Nekas iestatījumos neatbilst vaicājumam “{{query}}”."
+
+msgctxt "settings.search.placeholder"
+msgid "Search settings… (Ctrl+F)"
+msgstr "Meklēt iestatījumos… (Ctrl+F)"
+
+#. Plural form "one" for lv: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "settings.search.resultsCount_one"
+msgid "Matched {{count}} section — edit directly below."
+msgstr "Atrasta {{count}} sadaļa — rediģējiet tieši zemāk."
+
+#. Plural form "other" for lv: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "settings.search.resultsCount_other"
+msgid "Matched {{count}} sections — edit directly below."
+msgstr "Atrastas {{count}} sadaļas — rediģējiet tieši zemāk."
+
+#. Plural form "zero" for lv: used for counts like 0, 10, 11, 12, 13, 14.
+msgctxt "settings.search.resultsCount_zero"
+msgid "Matched {{count}} sections — edit directly below."
+msgstr "Atrasts {{count}} sadaļu — rediģējiet tieši zemāk."
+
+msgctxt "settings.search.resultsHeading"
+msgid "Search results for “{{query}}”"
+msgstr "Meklēšanas rezultāti vaicājumam “{{query}}”"
+
+msgctxt "settings.sections.about.lede"
+msgid "What this is, and how to tell us something about it."
+msgstr "Kas tas ir un kā mums par to ziņot."
+
+msgctxt "settings.sections.about.title"
+msgid "About"
+msgstr "Par lietotni"
+
+msgctxt "settings.sections.appearance.lede"
+msgid "How the window looks and what language it speaks."
+msgstr "Kā logs izskatās un kādā valodā tas runā."
+
+msgctxt "settings.sections.appearance.title"
+msgid "Appearance"
+msgstr "Izskats"
+
+msgctxt "settings.sections.behavior.lede"
+msgid "What the app does while it runs, and what it leaves behind."
+msgstr "Ko lietotne dara darbības laikā un ko tā atstāj aiz sevis."
+
+msgctxt "settings.sections.behavior.title"
+msgid "Behaviour"
+msgstr "Darbība"
+
+msgctxt "settings.sections.cookies.lede"
+msgid "How Creelbox proves to a site that you are signed in."
+msgstr "Kā Creelbox pierāda vietnei, ka esat pierakstījies."
+
+msgctxt "settings.sections.cookies.title"
+msgid "Cookies"
+msgstr "Sīkfaili"
+
+msgctxt "settings.sections.downloads.lede"
+msgid "How many things run at once, and what happens when one fails."
+msgstr "Cik uzdevumu darbojas vienlaikus un kas notiek, kad kāds neizdodas."
+
+msgctxt "settings.sections.downloads.title"
+msgid "Downloads"
+msgstr "Lejupielādes"
+
+msgctxt "settings.sections.explore.lede"
+msgid "The browser built into Creelbox, and the sign-in it keeps."
+msgstr "Creelbox iebūvētais pārlūks un tajā saglabātā pierakstīšanās."
+
+msgctxt "settings.sections.explore.title"
+msgid "Explore"
+msgstr "Izpēte"
+
+msgctxt "settings.sections.files.lede"
+msgid "What a finished download is called and where it lands."
+msgstr "Kā tiek nosaukta pabeigta lejupielāde un kur tā nonāk."
+
+msgctxt "settings.sections.files.title"
+msgid "Files and folders"
+msgstr "Faili un mapes"
+
+msgctxt "settings.sections.network.lede"
+msgid "How requests leave this machine, and how fast they go out."
+msgstr "Kā pieprasījumi pamet šo datoru un cik ātri tie tiek sūtīti."
+
+msgctxt "settings.sections.network.title"
+msgid "Network"
+msgstr "Tīkls"
+
+msgctxt "settings.sections.playlists.lede"
+msgid "How much of a long list Creelbox looks at before you choose."
+msgstr "Cik lielu daļu gara saraksta Creelbox pārbauda, pirms jūs izvēlaties."
+
+msgctxt "settings.sections.playlists.title"
+msgid "Playlists"
+msgstr "Atskaņošanas saraksti"
+
+msgctxt "settings.sections.profiles.lede"
+msgid "Which track and which picture Creelbox reaches for first."
+msgstr "Kuru celiņu un kuru attēlu Creelbox izvēlas vispirms."
+
+msgctxt "settings.sections.profiles.title"
+msgid "Profiles"
+msgstr "Profili"
+
+msgctxt "settings.stepper.decrease"
+msgid "Fewer: {{label}}"
+msgstr "Mazāk: {{label}}"
+
+msgctxt "settings.stepper.increase"
+msgid "More: {{label}}"
+msgstr "Vairāk: {{label}}"
 
 msgctxt "share.copied"
 msgid "Copied!"
@@ -2186,6 +3018,10 @@ msgctxt "status.retryingTransfer"
 msgid "Connection stalled, retrying ({{attempt}}/{{total}})…"
 msgstr "Savienojums iesprūdis, mēģina vēlreiz ({{attempt}}/{{total}})…"
 
+msgctxt "status.retryingWithoutSignIn"
+msgid "Trying again without your Explore sign-in…"
+msgstr "Mēģina vēlreiz bez jūsu pierakstīšanās sadaļā Izpēte…"
+
 msgctxt "status.signingInWithExplore"
 msgid "Signing in with your Explore account…"
 msgstr "Piesakās ar jūsu Izpētes kontu…"
@@ -2289,6 +3125,22 @@ msgctxt "tray.tooltip"
 msgid "Creelbox"
 msgstr "Creelbox"
 
+msgctxt "update.availablePill"
+msgid "v{{version}} ready"
+msgstr "Pieejama v{{version}}"
+
+msgctxt "update.checkFailed"
+msgid "Could not check for updates"
+msgstr "Neizdevās pārbaudīt atjauninājumus"
+
+msgctxt "update.checkForUpdates"
+msgid "Check for updates"
+msgstr "Pārbaudīt atjauninājumus"
+
+msgctxt "update.checking"
+msgid "Checking…"
+msgstr "Pārbauda…"
+
 msgctxt "update.copied"
 msgid "Copied command to clipboard"
 msgstr "Komanda nokopēta starpliktuvē"
@@ -2312,6 +3164,10 @@ msgstr "Lejupielādēt DMG ↗"
 msgctxt "update.downloading"
 msgid "Downloading…"
 msgstr "Lejupielādē…"
+
+msgctxt "update.downloadingPercent"
+msgid "Downloading {{percent}}%"
+msgstr "Lejupielādē {{percent}}%"
 
 msgctxt "update.install"
 msgid "Install & Restart"
@@ -2353,6 +3209,10 @@ msgctxt "update.upgrading"
 msgid "Upgrading…"
 msgstr "Jaunina…"
 
+msgctxt "update.upToDate"
+msgid "Up to date"
+msgstr "Atjaunināts"
+
 #. Plural form "one" for lv: used for counts like 1, 21, 31, 41, 51, 61.
 msgctxt "videoCard.chapters_one"
 msgid "{{count}} chapter"
@@ -2373,12 +3233,12 @@ msgid "Loading…"
 msgstr "Notiek ielāde…"
 
 msgctxt "videoCodec.auto"
-msgid "Auto"
-msgstr "Automātiski"
+msgid "Auto (AV1 first)"
+msgstr "Automātiski (vispirms AV1)"
 
 msgctxt "videoCodec.description"
-msgid "Which codec to take first among streams of the same height. Auto keeps yt-dlp's own order, which favours AV1, the smallest; H.264 plays on older TVs and phones."
-msgstr "Kuru kodeku izvēlēties pirmo starp vienāda augstuma straumēm. Automātiskais režīms saglabā paša yt-dlp secību, kas dod priekšroku AV1, mazākajam; H.264 atskaņojas vecākos televizoros un tālruņos."
+msgid "Which codec to take first among streams of the same height. Auto keeps Creelbox's order: AV1 first, the smallest files, then VP9; H.264 plays on older TVs and phones."
+msgstr "Kuru kodeku izvēlēties pirmo starp vienāda augstuma straumēm. Automātiskais režīms saglabā Creelbox secību: vispirms AV1, kas dod mazākos failus, tad VP9; H.264 atskaņojas vecākos televizoros un tālruņos."
 
 msgctxt "videoCodec.h264"
 msgid "H.264 first"
@@ -2396,43 +3256,104 @@ msgctxt "videoCodec.vp9"
 msgid "VP9 first"
 msgstr "Vispirms VP9"
 
-msgctxt "wizard.bulk.acceptedCount"
-msgid "Ready"
-msgstr "Gatavi"
+msgctxt "wizard.blueprint.batchFootnote"
+msgid "Each video resolves your chosen tier independently"
+msgstr "Katrs video izvēlēto kvalitātes līmeni nosaka neatkarīgi"
 
-msgctxt "wizard.bulk.description"
-msgid "Paste video, playlist, channel, search, or audio URLs. Creelbox will clean duplicates before queueing."
-msgstr "Ielīmējiet video, atskaņošanas sarakstu, kanālu, meklēšanas vai audio URL. Creelbox pirms pievienošanas rindai noņems dublikātus."
+msgctxt "wizard.blueprint.collagePill"
+msgid "{{selected}} / {{total}} videos"
+msgstr "{{selected}} / {{total}} video"
 
-msgctxt "wizard.bulk.emptyPreview"
-msgid "Paste one or more URLs to preview the batch."
-msgstr "Ielīmējiet vienu vai vairākus URL, lai priekšskatītu pakotni."
+msgctxt "wizard.blueprint.downloadNow"
+msgid "Download Now"
+msgstr "Lejupielādēt tūlīt"
 
-msgctxt "wizard.bulk.ignoredCount"
-msgid "Ignored"
-msgstr "Ignorēti"
+msgctxt "wizard.blueprint.items"
+msgid "Items"
+msgstr "Vienumi"
 
-msgctxt "wizard.bulk.needsAtLeastOne"
-msgid "Add at least one supported URL to continue."
-msgstr "Lai turpinātu, pievienojiet vismaz vienu atbalstītu URL."
+msgctxt "wizard.blueprint.itemsCount"
+msgid "{{selected}} of {{total}} videos"
+msgstr "{{selected}} no {{total}} video"
 
-msgctxt "wizard.bulk.reject.duplicate"
-msgid "Duplicate"
-msgstr "Dublikāts"
+msgctxt "wizard.blueprint.loadedCount"
+msgid "Playlist ({{count}} loaded)"
+msgstr "Atskaņošanas saraksts (ielādēti {{count}})"
 
-msgctxt "wizard.bulk.textareaLabel"
-msgid "URL list"
-msgstr "URL saraksts"
+msgctxt "wizard.blueprint.mixedProfiles"
+msgid "Mixed profiles ({{count}})"
+msgstr "Jaukti profili ({{count}})"
 
-msgctxt "wizard.bulk.textareaPlaceholder"
-msgid ""
-"https://example.com/video-1\n"
-"https://example.com/video-2\n"
-"https://example.com/video-3"
-msgstr ""
-"https://video.example/one\n"
-"https://video.example/two\n"
-"https://video.example/three"
+msgctxt "wizard.blueprint.none"
+msgid "None"
+msgstr "Nav"
+
+msgctxt "wizard.blueprint.noneSelected"
+msgid "None selected"
+msgstr "Nekas nav atlasīts"
+
+msgctxt "wizard.blueprint.off"
+msgid "Off"
+msgstr "Izslēgts"
+
+msgctxt "wizard.blueprint.perItem"
+msgid "Per item"
+msgstr "Katram vienumam"
+
+msgctxt "wizard.blueprint.perProfileFolders"
+msgid "Each profile's folder"
+msgstr "Katra profila mape"
+
+msgctxt "wizard.blueprint.pillWithSize"
+msgid "Blueprint · {{size}}"
+msgstr "Plāns · {{size}}"
+
+msgctxt "wizard.blueprint.probedReady"
+msgid "Probed & ready"
+msgstr "Pārbaudīts un gatavs"
+
+#. Plural form "one" for lv: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "wizard.blueprint.queueNowCount_one"
+msgid "Queue {{count}} Item Now"
+msgstr "Pievienot rindai {{count}} vienumu tūlīt"
+
+#. Plural form "other" for lv: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "wizard.blueprint.queueNowCount_other"
+msgid "Queue {{count}} Items Now"
+msgstr "Pievienot rindai {{count}} vienumus tūlīt"
+
+#. Plural form "zero" for lv: used for counts like 0, 10, 11, 12, 13, 14.
+msgctxt "wizard.blueprint.queueNowCount_zero"
+msgid "Queue {{count}} Items Now"
+msgstr "Pievienot rindai {{count}} vienumu tūlīt"
+
+msgctxt "wizard.blueprint.sbChapters"
+msgid "Chapters"
+msgstr "Nodaļas"
+
+msgctxt "wizard.blueprint.sbRemove"
+msgid "Remove"
+msgstr "Noņemt"
+
+msgctxt "wizard.blueprint.sbWithCount"
+msgid "{{mode}} ({{count}})"
+msgstr "{{mode}} ({{count}})"
+
+msgctxt "wizard.blueprint.singleFootnote"
+msgid "Uses your chosen format and save options"
+msgstr "Izmanto jūsu izvēlēto formātu un saglabāšanas opcijas"
+
+msgctxt "wizard.blueprint.singleItem"
+msgid "1 video"
+msgstr "1 video"
+
+msgctxt "wizard.blueprint.singleTag"
+msgid "Single"
+msgstr "Atsevišķs"
+
+msgctxt "wizard.blueprint.trigger"
+msgid "Blueprint"
+msgstr "Plāns"
 
 msgctxt "wizard.bulk.title"
 msgid "Bulk URLs"
@@ -2527,10 +3448,6 @@ msgctxt "wizard.confirm.labelVideo"
 msgid "Video"
 msgstr "Video"
 
-msgctxt "wizard.confirm.landIn"
-msgid "Your file will land in"
-msgstr "Jūsu fails nonāks mapē"
-
 #. Plural form "one" for lv: used for counts like 1, 21, 31, 41, 51, 61.
 msgctxt "wizard.confirm.landInMultiProfile_one"
 msgid "It'll land in the destination below"
@@ -2569,13 +3486,20 @@ msgctxt "wizard.confirm.profileBreakdownHeading"
 msgid "Profiles in this batch"
 msgstr "Profili šajā pakotnē"
 
-msgctxt "wizard.confirm.pullIt"
-msgid "Pull it! ↓"
-msgstr "Lejupielādēt ↓"
+#. Plural form "one" for lv: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "wizard.confirm.queueCountButton_one"
+msgid "Queue {{count}} Item"
+msgstr "Pievienot rindai {{count}} vienumu"
 
-msgctxt "wizard.confirm.pullItTooltip"
-msgid "Skips the queue — starts now, runs alongside other active downloads"
-msgstr "Izlaiž rindu — sākas tūlīt, darbojas līdzās citām aktīvajām lejupielādēm"
+#. Plural form "other" for lv: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "wizard.confirm.queueCountButton_other"
+msgid "Queue {{count}} Items"
+msgstr "Pievienot rindai {{count}} vienumus"
+
+#. Plural form "zero" for lv: used for counts like 0, 10, 11, 12, 13, 14.
+msgctxt "wizard.confirm.queueCountButton_zero"
+msgid "Queue {{count}} Items"
+msgstr "Pievienot rindai {{count}} vienumu"
 
 msgctxt "wizard.confirm.readyHeadline"
 msgid "Ready to pull it in!"
@@ -2633,6 +3557,10 @@ msgctxt "wizard.folder.pictures"
 msgid "Pictures"
 msgstr "Attēli"
 
+msgctxt "wizard.folder.subfolder.hint"
+msgid "Keeps playlists and batches cleanly organized"
+msgstr "Uztur atskaņošanas sarakstus un pakotnes kārtīgi sakārtotas"
+
 msgctxt "wizard.folder.subfolder.invalid"
 msgid "Folder name has invalid characters"
 msgstr "Mapes nosaukumā ir nederīgas rakstzīmes"
@@ -2648,6 +3576,14 @@ msgstr "Saglabāt apakšmapē"
 msgctxt "wizard.folder.videos"
 msgid "Movies"
 msgstr "Filmas"
+
+msgctxt "wizard.footer.skipToSave"
+msgid "Skip to Save & Queue"
+msgstr "Pāriet uz Saglabāt un rindā"
+
+msgctxt "wizard.footer.stepProgress"
+msgid "Step {{current}} of {{total}}"
+msgstr "{{current}}. solis no {{total}}"
 
 msgctxt "wizard.formats.audio"
 msgid "Audio"
@@ -2703,6 +3639,14 @@ msgstr "Pārbaude tika ierobežota"
 msgctxt "wizard.formats.botWall.retryCta"
 msgid "Retry"
 msgstr "Mēģināt vēlreiz"
+
+msgctxt "wizard.formats.codecFilter.all"
+msgid "All"
+msgstr "Visi"
+
+msgctxt "wizard.formats.codecFilter.label"
+msgid "Show one codec"
+msgstr "Rādīt vienu kodeku"
 
 msgctxt "wizard.formats.convert.bitrate"
 msgid "Bitrate"
@@ -3140,25 +4084,53 @@ msgctxt "wizard.formats.savesAs.reset"
 msgid "WebM can't hold {{codec}}, so the file type went back to Auto."
 msgstr "WebM nevar saturēt {{codec}}, tāpēc faila tips atgriezts uz Automātiski."
 
-msgctxt "wizard.formats.savesAs.value"
-msgid "Saves as .{{ext}}"
-msgstr "Saglabājas kā .{{ext}}"
-
 msgctxt "wizard.formats.sizeUnknown"
 msgid "Size unknown"
 msgstr "Izmērs nezināms"
 
-msgctxt "wizard.formats.skipToConfirm"
-msgid "Skip to confirm"
-msgstr "Pāriet uz apstiprināšanu"
-
-msgctxt "wizard.formats.skipToConfirmTooltip"
-msgid "Uses your saved preferences for all remaining steps. To change a setting, continue step by step instead — your choice will be saved for next time."
-msgstr "Visos atlikušajos soļos izmanto jūsu saglabātos iestatījumus. Lai mainītu iestatījumu, turpiniet soli pa solim — jūsu izvēle tiks saglabāta nākamajai reizei."
-
 msgctxt "wizard.formats.sniffing"
 msgid "Sniffing out the best formats for you…"
 msgstr "Meklē jums labākos formātus…"
+
+msgctxt "wizard.formats.table.bitrate"
+msgid "Bitrate"
+msgstr "Bitrate"
+
+msgctxt "wizard.formats.table.choose"
+msgid "Choose a stream"
+msgstr "Izvēlieties straumi"
+
+msgctxt "wizard.formats.table.codec"
+msgid "Codec"
+msgstr "Kodeks"
+
+msgctxt "wizard.formats.table.details"
+msgid "Details"
+msgstr "Sīkāk"
+
+msgctxt "wizard.formats.table.fps"
+msgid "FPS"
+msgstr "FPS"
+
+msgctxt "wizard.formats.table.notes"
+msgid "Notes"
+msgstr "Piezīmes"
+
+msgctxt "wizard.formats.table.quality"
+msgid "Quality"
+msgstr "Kvalitāte"
+
+msgctxt "wizard.formats.table.range"
+msgid "Range"
+msgstr "Diapazons"
+
+msgctxt "wizard.formats.table.resolution"
+msgid "Resolution"
+msgstr "Izšķirtspēja"
+
+msgctxt "wizard.formats.table.size"
+msgid "Size"
+msgstr "Izmērs"
 
 msgctxt "wizard.formats.total"
 msgid "Total"
@@ -3171,6 +4143,14 @@ msgstr "Video"
 msgctxt "wizard.formats.withAudio"
 msgid "with audio"
 msgstr "ar audio"
+
+msgctxt "wizard.header.backToExplore"
+msgid "Explore"
+msgstr "Izpēte"
+
+msgctxt "wizard.header.backToUrlDeck"
+msgid "URL Deck"
+msgstr "URL panelis"
 
 msgctxt "wizard.listPrompt.backgroundHint"
 msgid "With {{profileName}}. If it has more than {{count}} videos, Downloads asks how many."
@@ -3287,6 +4267,14 @@ msgstr "Iestatiet tikai atvērto video. Saraksts netiek ielādēts."
 msgctxt "wizard.listPrompt.withProfile"
 msgid "With {{profileName}}"
 msgstr "Profils: {{profileName}}"
+
+msgctxt "wizard.options.outputTitle"
+msgid "Output & Metadata Options"
+msgstr "Izvades un metadatu opcijas"
+
+msgctxt "wizard.options.sponsorBlockTitle"
+msgid "SponsorBlock Filtering"
+msgstr "SponsorBlock filtrēšana"
 
 msgctxt "wizard.output.embedChapters.description"
 msgid "Chapter markers navigable in any modern player."
@@ -3546,6 +4534,14 @@ msgctxt "wizard.playlist.headingGeneric"
 msgid "Videos to download"
 msgstr "Lejupielādējamie video"
 
+msgctxt "wizard.playlist.inlineBatchDefault"
+msgid "Batch default"
+msgstr "Pakotnes noklusējums"
+
+msgctxt "wizard.playlist.inlineProfilesToggle"
+msgid "Inline per-item profiles"
+msgstr "Profili katram vienumam sarakstā"
+
 #. Plural form "one" for lv: used for counts like 1, 21, 31, 41, 51, 61.
 msgctxt "wizard.playlist.itemCount_one"
 msgid "{{count}} video"
@@ -3560,36 +4556,6 @@ msgstr "{{count}} video"
 msgctxt "wizard.playlist.itemCount_zero"
 msgid "{{count}} videos"
 msgstr "{{count}} video"
-
-#. Plural form "one" for lv: used for counts like 1, 21, 31, 41, 51, 61.
-msgctxt "wizard.playlist.itemCountAudio_one"
-msgid "{{count}} track"
-msgstr "{{count}} celiņš"
-
-#. Plural form "other" for lv: used for counts like 2, 3, 4, 5, 6, 7.
-msgctxt "wizard.playlist.itemCountAudio_other"
-msgid "{{count}} tracks"
-msgstr "{{count}} celiņi"
-
-#. Plural form "zero" for lv: used for counts like 0, 10, 11, 12, 13, 14.
-msgctxt "wizard.playlist.itemCountAudio_zero"
-msgid "{{count}} tracks"
-msgstr "{{count}} celiņu"
-
-#. Plural form "one" for lv: used for counts like 1, 21, 31, 41, 51, 61.
-msgctxt "wizard.playlist.itemCountBulk_one"
-msgid "{{count}} URL"
-msgstr "{{count}} URL"
-
-#. Plural form "other" for lv: used for counts like 2, 3, 4, 5, 6, 7.
-msgctxt "wizard.playlist.itemCountBulk_other"
-msgid "{{count}} URLs"
-msgstr "{{count}} URL"
-
-#. Plural form "zero" for lv: used for counts like 0, 10, 11, 12, 13, 14.
-msgctxt "wizard.playlist.itemCountBulk_zero"
-msgid "{{count}} URLs"
-msgstr "{{count}} URL"
 
 msgctxt "wizard.playlist.loadingItems"
 msgid "Fetching playlist…"
@@ -3673,6 +4639,10 @@ msgctxt "wizard.playlist.rangeApply"
 msgid "Apply range"
 msgstr "Lietot diapazonu"
 
+msgctxt "wizard.playlist.rangeApplyShort"
+msgid "Apply"
+msgstr "Lietot"
+
 msgctxt "wizard.playlist.rangeFrom"
 msgid "From"
 msgstr "No"
@@ -3715,24 +4685,33 @@ msgctxt "wizard.playlist.restore"
 msgid "Restore"
 msgstr "Atjaunot"
 
+msgctxt "wizard.playlist.rowSelectionTip"
+msgid "Tip: Click any row to toggle selection"
+msgstr "Padoms: noklikšķiniet uz jebkuras rindas, lai pārslēgtu atlasi"
+
+msgctxt "wizard.playlist.searchClear"
+msgid "Clear search"
+msgstr "Notīrīt meklēšanu"
+
+msgctxt "wizard.playlist.searchEmptyDesc"
+msgid "Try another keyword or clear the filter to show all loaded items."
+msgstr "Izmēģiniet citu atslēgvārdu vai notīriet filtru, lai rādītu visus ielādētos vienumus."
+
+msgctxt "wizard.playlist.searchEmptyTitle"
+msgid "No matching items"
+msgstr "Nav atbilstošu vienumu"
+
+msgctxt "wizard.playlist.searchPlaceholder"
+msgid "Filter playlist tracks by song, artist, or URL…"
+msgstr "Filtrēt atskaņošanas saraksta vienumus pēc nosaukuma, izpildītāja vai URL…"
+
 msgctxt "wizard.playlist.selectAll"
 msgid "Select all"
 msgstr "Atlasīt visu"
 
-#. Plural form "one" for lv: used for counts like 1, 21, 31, 41, 51, 61.
-msgctxt "wizard.playlist.selectedCount_one"
-msgid "{{count}} selected"
-msgstr "Atlasīts {{count}}"
-
-#. Plural form "other" for lv: used for counts like 2, 3, 4, 5, 6, 7.
-msgctxt "wizard.playlist.selectedCount_other"
-msgid "{{count}} selected"
-msgstr "Atlasīti {{count}}"
-
-#. Plural form "zero" for lv: used for counts like 0, 10, 11, 12, 13, 14.
-msgctxt "wizard.playlist.selectedCount_zero"
-msgid "{{count}} selected"
-msgstr "Atlasīti {{count}}"
+msgctxt "wizard.playlist.selectedTotalTag"
+msgid "{{selected}} of {{total}} selected"
+msgstr "Atlasīti {{selected}} no {{total}}"
 
 msgctxt "wizard.playlist.selectNone"
 msgid "Select none"
@@ -3741,6 +4720,10 @@ msgstr "Neatlasīt neko"
 msgctxt "wizard.playlist.sortApi"
 msgid "Playlist order"
 msgstr "Saraksta secība"
+
+msgctxt "wizard.playlist.sortDurationAsc"
+msgid "Shortest"
+msgstr "Vispirms īsākie"
 
 msgctxt "wizard.playlist.sortFetchingDates"
 msgid "Fetching upload dates…"
@@ -3812,6 +4795,10 @@ msgstr "{{count}} vienumi"
 msgctxt "wizard.playlistPresets.itemCount_zero"
 msgid "{{count}} items"
 msgstr "{{count}} vienumu"
+
+msgctxt "wizard.playlistPresets.selectedCount"
+msgid "{{count}} selected"
+msgstr "Atlasīti {{count}}"
 
 msgctxt "wizard.playlistPresets.subhead"
 msgid "Each video resolves the chosen tier independently — heterogeneous playlists work without surprises."
@@ -3890,10 +4877,6 @@ msgstr "Mainīt globālo"
 msgctxt "wizard.profileEditor.action.chooseFolder"
 msgid "Choose destination folder"
 msgstr "Izvēlēties galamērķa mapi"
-
-msgctxt "wizard.profileEditor.action.chooseIcon"
-msgid "Choose profile icon"
-msgstr "Izvēlēties profila ikonu"
 
 msgctxt "wizard.profileEditor.action.removeLanguage"
 msgid "Remove {{code}}"
@@ -4023,6 +5006,10 @@ msgctxt "wizard.profileEditor.dialogTitle"
 msgid "Download Profile"
 msgstr "Lejupielādes profils"
 
+msgctxt "wizard.profileEditor.dialogTitleNamed"
+msgid "Edit profile — {{profileName}}"
+msgstr "Rediģēt profilu — {{profileName}}"
+
 msgctxt "wizard.profileEditor.error.changeGlobalDestination"
 msgid "Could not change global destination."
 msgstr "Neizdevās mainīt globālo galamērķi."
@@ -4059,10 +5046,6 @@ msgctxt "wizard.profileEditor.field.languages"
 msgid "Languages"
 msgstr "Valodas"
 
-msgctxt "wizard.profileEditor.field.name"
-msgid "Profile name"
-msgstr "Profila nosaukums"
-
 msgctxt "wizard.profileEditor.field.nameAndIcon"
 msgid "Profile name and icon"
 msgstr "Profila nosaukums un ikona"
@@ -4074,6 +5057,14 @@ msgstr "Oriģinālais audio"
 msgctxt "wizard.profileEditor.field.overridePath"
 msgid "Profile override path"
 msgstr "Profila nepārklājuma ceļš"
+
+msgctxt "wizard.profileEditor.field.pinToUrl"
+msgid "Pin to URL quick profiles"
+msgstr "Piespraust URL ātrajiem profiliem"
+
+msgctxt "wizard.profileEditor.field.pinToUrlHint"
+msgid "Show in the 1-click switch bar on the URL screen (max {{count}})"
+msgstr "Rādīt 1 klikšķa pārslēgšanas joslā URL ekrānā (maks. {{count}})"
 
 msgctxt "wizard.profileEditor.field.quality"
 msgid "Quality"
@@ -4123,6 +5114,10 @@ msgctxt "wizard.profileEditor.goal.smartTv.tag"
 msgid "MP4 · H.264"
 msgstr "MP4 · H.264"
 
+msgctxt "wizard.profileEditor.howProfilePicks"
+msgid "How this profile picks"
+msgstr "Kā šis profils izvēlas"
+
 msgctxt "wizard.profileEditor.icon.archive"
 msgid "Archive"
 msgstr "Arhīvs"
@@ -4162,6 +5157,10 @@ msgstr "Podkāsts"
 msgctxt "wizard.profileEditor.icon.video"
 msgid "Video"
 msgstr "Video"
+
+msgctxt "wizard.profileEditor.iconSelected"
+msgid "Icon: {{label}}"
+msgstr "Ikona: {{label}}"
 
 msgctxt "wizard.profileEditor.mediaMode.audioOnly.description"
 msgid "Music or podcasts"
@@ -4211,14 +5210,6 @@ msgctxt "wizard.profileEditor.note.subtitlesOnly"
 msgid "This profile queues subtitle files only. Video, audio, SponsorBlock, and media conversion are skipped."
 msgstr "Šis profils rindā pievieno tikai subtitru failus. Video, audio, SponsorBlock un multivides pārvēršana tiek izlaisti."
 
-msgctxt "wizard.profileEditor.panel.advanced.description"
-msgid "Profiles inherit the global destination unless you set a profile override."
-msgstr "Profili manto globālo galamērķi, ja vien neiestatāt profila nepārklājumu."
-
-msgctxt "wizard.profileEditor.panel.advanced.title"
-msgid "Advanced options"
-msgstr "Papildu opcijas"
-
 msgctxt "wizard.profileEditor.panel.downloadType.description"
 msgid "Choose the primary way you want to download."
 msgstr "Izvēlieties galveno lejupielādes veidu."
@@ -4226,6 +5217,14 @@ msgstr "Izvēlieties galveno lejupielādes veidu."
 msgctxt "wizard.profileEditor.panel.downloadType.title"
 msgid "Download type"
 msgstr "Lejupielādes veids"
+
+msgctxt "wizard.profileEditor.panel.extras.description"
+msgid "The extra files this profile writes, and the parts it skips."
+msgstr "Papildu faili, ko šis profils saglabā, un daļas, ko tas izlaiž."
+
+msgctxt "wizard.profileEditor.panel.extras.title"
+msgid "Extras"
+msgstr "Papildu opcijas"
 
 msgctxt "wizard.profileEditor.panel.identity.description"
 msgid "Name and icon shown in Quick Download, Bulk URLs, and profile lists."
@@ -4253,6 +5252,14 @@ msgstr "Ieslēgti {{count}}"
 msgctxt "wizard.profileEditor.panel.output.title"
 msgid "Output options"
 msgstr "Izvades opcijas"
+
+msgctxt "wizard.profileEditor.panel.saving.description"
+msgid "Where this profile saves, and the name each file takes."
+msgstr "Kur šis profils saglabā un kādu nosaukumu saņem katrs fails."
+
+msgctxt "wizard.profileEditor.panel.saving.title"
+msgid "Where it saves"
+msgstr "Saglabāšanas vieta"
 
 msgctxt "wizard.profileEditor.panel.sponsorBlock.title"
 msgid "SponsorBlock"
@@ -4306,6 +5313,34 @@ msgctxt "wizard.profileEditor.subtitleSource.manualOnly"
 msgid "Manual only"
 msgstr "Tikai manuālie"
 
+msgctxt "wizard.profileEditor.tabBadge.audio"
+msgid "Audio"
+msgstr "Audio"
+
+msgctxt "wizard.profileEditor.tabBadge.best"
+msgid "Best"
+msgstr "Labākais"
+
+msgctxt "wizard.profileEditor.tabBadge.subtitles"
+msgid "Subs"
+msgstr "Subtitri"
+
+msgctxt "wizard.profileEditor.tabs.basics"
+msgid "Basics & Media"
+msgstr "Pamati un multivide"
+
+msgctxt "wizard.profileEditor.tabs.extras"
+msgid "Extras & SB"
+msgstr "Papildu un SB"
+
+msgctxt "wizard.profileEditor.tabs.save"
+msgid "Where it saves"
+msgstr "Saglabāšanas vieta"
+
+msgctxt "wizard.profileEditor.tabs.subtitles"
+msgid "Subtitles"
+msgstr "Subtitri"
+
 msgctxt "wizard.profileSwitchRow.helpAria"
 msgid "{{label}} help"
 msgstr "{{label}} palīdzība"
@@ -4333,14 +5368,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.areas.subtitles"
 msgid "subtitles"
 msgstr "subtitrus"
-
-msgctxt "wizard.review.callout.body"
-msgid "Subtitles, SponsorBlock, extras like the thumbnail, folder and file name used to be separate steps. Click a row to change it."
-msgstr "Subtitri, SponsorBlock, papildu opcijas, piemēram, sīktēls, mape un faila nosaukums, agrāk bija atsevišķi soļi. Noklikšķiniet uz rindas, lai to mainītu."
-
-msgctxt "wizard.review.callout.title"
-msgid "All the other settings are on this page now"
-msgstr "Visi pārējie iestatījumi tagad ir šajā lapā"
 
 msgctxt "wizard.review.changed"
 msgid "Changed from {{profile}}: {{areas}}. Applies to this download only."
@@ -4389,10 +5416,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.rows.subtitles"
 msgid "Subtitles"
 msgstr "Subtitri"
-
-msgctxt "wizard.review.rowsHeading"
-msgid "Everything else"
-msgstr "Viss pārējais"
 
 msgctxt "wizard.review.save.action"
 msgid "Save profile"
@@ -4530,9 +5553,17 @@ msgctxt "wizard.steps.folder"
 msgid "Save"
 msgstr "Saglabāt"
 
+msgctxt "wizard.steps.formatAndQuality"
+msgid "Format & Quality"
+msgstr "Formāts un kvalitāte"
+
 msgctxt "wizard.steps.formats"
 msgid "Format"
 msgstr "Formāts"
+
+msgctxt "wizard.steps.options"
+msgid "SponsorBlock & Output"
+msgstr "SponsorBlock un izvade"
 
 msgctxt "wizard.steps.output"
 msgid "Output"
@@ -4558,6 +5589,10 @@ msgctxt "wizard.steps.review"
 msgid "Review"
 msgstr "Pārskats"
 
+msgctxt "wizard.steps.saveAndQueue"
+msgid "Save & Queue"
+msgstr "Saglabāt un rindā"
+
 msgctxt "wizard.steps.sponsorblock"
 msgid "SponsorBlock"
 msgstr "SponsorBlock"
@@ -4569,6 +5604,10 @@ msgstr "Subtitri"
 msgctxt "wizard.steps.url"
 msgid "URL"
 msgstr "URL"
+
+msgctxt "wizard.stepsNav"
+msgid "Download steps"
+msgstr "Lejupielādes soļi"
 
 msgctxt "wizard.subtitles.autoAssNote"
 msgid "Auto-captions will be saved as SRT instead of ASS — for YouTube videos they're cleaned of rolling-cue duplication, which our ASS converter can't replicate yet."
@@ -4638,13 +5677,53 @@ msgctxt "wizard.subtitles.sectionManual"
 msgid "Manual"
 msgstr "Manuālie"
 
+msgctxt "wizard.summary.estimated"
+msgid "Estimated"
+msgstr "Aptuveni"
+
+msgctxt "wizard.summary.extras"
+msgid "Extras"
+msgstr "Papildu opcijas"
+
+msgctxt "wizard.summary.format"
+msgid "Format"
+msgstr "Formāts"
+
+msgctxt "wizard.summary.label"
+msgid "What this download will do"
+msgstr "Ko šī lejupielāde darīs"
+
+msgctxt "wizard.summary.notSet"
+msgid "Not set"
+msgstr "Nav iestatīts"
+
+msgctxt "wizard.summary.savingTo"
+msgid "Saving to"
+msgstr "Saglabā mapē"
+
+msgctxt "wizard.summary.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "wizard.summary.subtitles"
+msgid "Subtitles"
+msgstr "Subtitri"
+
+msgctxt "wizard.summary.unknownSize"
+msgid "Not known"
+msgstr "Nav zināms"
+
+msgctxt "wizard.summary.untitled"
+msgid "Not probed yet"
+msgstr "Vēl nav pārbaudīts"
+
 msgctxt "wizard.tabsNavAria"
 msgid "Download profile navigation"
 msgstr "Lejupielādes profilu navigācija"
 
-msgctxt "wizard.url.advanced"
-msgid "Advanced"
-msgstr "Papildu"
+msgctxt "wizard.title"
+msgid "Interactive Download"
+msgstr "Interaktīvā lejupielāde"
 
 msgctxt "wizard.url.autoRemoveCompleted.description"
 msgid "Takes a download off the Downloads list a few seconds after it finishes. The files stay in your folder; failed and cancelled downloads stay in the list."
@@ -4665,14 +5744,6 @@ msgstr "Atkārtot neizdevušās lejupielādes"
 msgctxt "wizard.url.autoRetry.unit"
 msgid "times"
 msgstr "reizes"
-
-msgctxt "wizard.url.bulkButton"
-msgid "Bulk URLs"
-msgstr "Vairāki URL"
-
-msgctxt "wizard.url.bulkTooltip"
-msgid "Add and queue multiple URLs."
-msgstr "Pievienot rindai vairākus URL."
 
 msgctxt "wizard.url.clearAria"
 msgid "Clear URL"
@@ -4698,10 +5769,6 @@ msgctxt "wizard.url.clipboard.readFailed"
 msgid "Couldn't read the clipboard — paste the link into the field instead"
 msgstr "Neizdevās nolasīt starpliktuvi — ielīmējiet saiti laukā"
 
-msgctxt "wizard.url.clipboard.replacedLink"
-msgid "Replaced with copied link"
-msgstr "Aizstāts ar nokopēto saiti"
-
 msgctxt "wizard.url.clipboard.toggle"
 msgid "Watch clipboard"
 msgstr "Vērot starpliktuvi"
@@ -4709,10 +5776,6 @@ msgstr "Vērot starpliktuvi"
 msgctxt "wizard.url.clipboard.toggleDescription"
 msgid "Auto-fill the URL field when you copy a video link."
 msgstr "Automātiski aizpilda URL lauku, kad nokopējat video saiti."
-
-msgctxt "wizard.url.clipboard.undo"
-msgid "Undo"
-msgstr "Atsaukt"
 
 msgctxt "wizard.url.closeToTray.toggle"
 msgid "Hide to tray on close"
@@ -4778,10 +5841,6 @@ msgctxt "wizard.url.cookies.enabledButNoFile"
 msgid "Pick a file to use cookies"
 msgstr "Izvēlieties failu, lai izmantotu sīkfailus"
 
-msgctxt "wizard.url.cookies.exploreDescription"
-msgid "Uses your Explore sign-in only when a download needs it."
-msgstr "Izmanto jūsu pierakstīšanos sadaļā Izpēte tikai tad, kad lejupielādei tā nepieciešama."
-
 msgctxt "wizard.url.cookies.exploreDisabled"
 msgid "The Explore tab is off, so downloads don't use your Explore sign-in. Turn it on under Explore below."
 msgstr "Cilne Izpēte ir izslēgta, tāpēc lejupielādēs netiek izmantota jūsu pierakstīšanās sadaļā Izpēte. Ieslēdziet to zemāk sadaļā Izpēte."
@@ -4810,6 +5869,22 @@ msgctxt "wizard.url.cookies.placeholder"
 msgid "No file selected"
 msgstr "Fails nav izvēlēts"
 
+msgctxt "wizard.url.cookies.profileHelp"
+msgid "For a browser that isn't listed, like Floorp, Helium or Falkon, pick the one it's built on (Firefox or Chromium) and choose its profile folder. If you don't see the folder, type its path in the folder dialog."
+msgstr "Pārlūkam, kas nav sarakstā, piemēram, Floorp, Helium vai Falkon, izvēlieties to, uz kā tas balstīts (Firefox vai Chromium), un norādiet tā profila mapi. Ja mapi neredzat, ierakstiet tās ceļu mapes izvēles logā."
+
+msgctxt "wizard.url.cookies.profileHiddenLinux"
+msgid "Profile folders are hidden: press Ctrl+H in the folder dialog to show them."
+msgstr "Profila mapes ir paslēptas: nospiediet Ctrl+H mapes izvēles logā, lai tās parādītu."
+
+msgctxt "wizard.url.cookies.profileLabel"
+msgid "Profile folder (optional)"
+msgstr "Profila mape (neobligāta)"
+
+msgctxt "wizard.url.cookies.profilePlaceholder"
+msgid "The browser's default profile"
+msgstr "Pārlūka noklusējuma profils"
+
 msgctxt "wizard.url.cookies.recommended"
 msgid "Recommended"
 msgstr "Ieteicams"
@@ -4817,6 +5892,14 @@ msgstr "Ieteicams"
 msgctxt "wizard.url.cookies.risk"
 msgid "Risk: a cookies.txt contains every logged-in session for that browser — keep it private."
 msgstr "Risks: cookies.txt satur visas šī pārlūka pierakstītās sesijas — glabājiet to privāti."
+
+msgctxt "wizard.url.cookies.signInStoppedWorking"
+msgid "{{site}} stopped working with your sign-in"
+msgstr "{{site}} pārstāja darboties ar jūsu pierakstīšanos"
+
+msgctxt "wizard.url.cookies.signInStoppedWorkingDetail"
+msgid "Downloads from {{site}} now run signed out. Sign in to {{site}} again in <explore>Explore</explore>, and Creelbox will use it."
+msgstr "Lejupielādes no {{site}} tagad notiek bez pierakstīšanās. Pierakstieties vietnē {{site}} vēlreiz sadaļā <explore>Izpēte</explore>, un Creelbox to izmantos."
 
 msgctxt "wizard.url.cookies.sourceBrowser"
 msgid "Browser"
@@ -4841,6 +5924,217 @@ msgstr "Izslēgts"
 msgctxt "wizard.url.cookies.toggleDescription"
 msgid "Helps with videos your own account can watch, like your private videos."
 msgstr "Palīdz ar video, ko var skatīties jūsu pašu konts, piemēram, ar jūsu privātajiem video."
+
+msgctxt "wizard.url.cookies.useSignInAgain"
+msgid "Use my sign-in again"
+msgstr "Vēlreiz izmantot manu pierakstīšanos"
+
+msgctxt "wizard.url.deck.allProfiles"
+msgid "All {{count}} profiles & custom"
+msgstr "Visi {{count}} profili un pielāgotie"
+
+msgctxt "wizard.url.deck.autoDownloadHint"
+msgid "A link you copy starts straight away with {{profileName}}"
+msgstr "Nokopētā saite uzreiz sākas ar profilu {{profileName}}"
+
+msgctxt "wizard.url.deck.autoDownloadTitle"
+msgid "Auto-download copied links"
+msgstr "Automātiski lejupielādēt nokopētās saites"
+
+msgctxt "wizard.url.deck.batchPlaceholder"
+msgid "Paste multiple URLs (one per line) — Creelbox automatically removes duplicates…"
+msgstr "Ielīmējiet vairākus URL (katru savā rindā) — Creelbox automātiski noņem dublikātus…"
+
+#. Plural form "one" for lv: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "wizard.url.deck.batchPull_one"
+msgid "Pull {{count}} URL"
+msgstr "Lejupielādēt {{count}} URL"
+
+#. Plural form "other" for lv: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "wizard.url.deck.batchPull_other"
+msgid "Pull {{count}} URLs"
+msgstr "Lejupielādēt {{count}} URL"
+
+#. Plural form "zero" for lv: used for counts like 0, 10, 11, 12, 13, 14.
+msgctxt "wizard.url.deck.batchPull_zero"
+msgid "Pull {{count}} URLs"
+msgstr "Lejupielādēt {{count}} URL"
+
+#. Plural form "one" for lv: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "wizard.url.deck.batchReady_one"
+msgid "Ready {{count}} URL"
+msgstr "Gatavs {{count}} URL"
+
+#. Plural form "other" for lv: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "wizard.url.deck.batchReady_other"
+msgid "Ready {{count}} URLs"
+msgstr "Gatavi {{count}} URL"
+
+#. Plural form "zero" for lv: used for counts like 0, 10, 11, 12, 13, 14.
+msgctxt "wizard.url.deck.batchReady_zero"
+msgid "Ready {{count}} URLs"
+msgstr "Gatavi {{count}} URL"
+
+msgctxt "wizard.url.deck.batchRemove"
+msgid "Remove {{url}}"
+msgstr "Noņemt {{url}}"
+
+msgctxt "wizard.url.deck.batchScope"
+msgid "Applies the active profile to every item"
+msgstr "Piemēro aktīvo profilu katram vienumam"
+
+msgctxt "wizard.url.deck.clipboardDismiss"
+msgid "Dismiss"
+msgstr "Noraidīt"
+
+msgctxt "wizard.url.deck.clipboardTitle"
+msgid "Link on clipboard"
+msgstr "Saite starpliktuvē"
+
+msgctxt "wizard.url.deck.clipboardUse"
+msgid "Use link"
+msgstr "Izmantot saiti"
+
+#. Plural form "one" for lv: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "wizard.url.deck.dedupe_one"
+msgid "{{count}} duplicate cleaned"
+msgstr "Noņemts {{count}} dublikāts"
+
+#. Plural form "other" for lv: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "wizard.url.deck.dedupe_other"
+msgid "{{count}} duplicates cleaned"
+msgstr "Noņemti {{count}} dublikāti"
+
+#. Plural form "zero" for lv: used for counts like 0, 10, 11, 12, 13, 14.
+msgctxt "wizard.url.deck.dedupe_zero"
+msgid "{{count}} duplicates cleaned"
+msgstr "Noņemts {{count}} dublikātu"
+
+msgctxt "wizard.url.deck.headingAccent"
+msgid "pull it clean."
+msgstr "lejupielādējiet tīri."
+
+msgctxt "wizard.url.deck.headingLead"
+msgid "Drop a link,"
+msgstr "Iemetiet saiti,"
+
+msgctxt "wizard.url.deck.modeBatch"
+msgid "Batch Paste"
+msgstr "Vairāki URL"
+
+msgctxt "wizard.url.deck.modeLabel"
+msgid "One link or a list"
+msgstr "Viena saite vai saraksts"
+
+msgctxt "wizard.url.deck.modeSmart"
+msgid "Smart URL"
+msgstr "Viedais URL"
+
+msgctxt "wizard.url.deck.output"
+msgid "Output"
+msgstr "Izvade"
+
+#. Plural form "one" for lv: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "wizard.url.deck.peekEntries_one"
+msgid "{{count}} item"
+msgstr "{{count}} vienums"
+
+#. Plural form "other" for lv: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "wizard.url.deck.peekEntries_other"
+msgid "{{count}} items"
+msgstr "{{count}} vienumi"
+
+#. Plural form "zero" for lv: used for counts like 0, 10, 11, 12, 13, 14.
+msgctxt "wizard.url.deck.peekEntries_zero"
+msgid "{{count}} items"
+msgstr "{{count}} vienumu"
+
+msgctxt "wizard.url.deck.peekFailed"
+msgid "Could not read this link. The buttons below still work."
+msgstr "Neizdevās nolasīt šo saiti. Zemāk esošās pogas joprojām darbojas."
+
+msgctxt "wizard.url.deck.peekLooking"
+msgid "Reading the link…"
+msgstr "Nolasa saiti…"
+
+msgctxt "wizard.url.deck.peekPickTracks"
+msgid "Pick tracks"
+msgstr "Izvēlēties celiņus"
+
+msgctxt "wizard.url.deck.peekSizeApprox"
+msgid "~{{size}} est."
+msgstr "~{{size}} aptuv."
+
+msgctxt "wizard.url.deck.peekWillPull"
+msgid "Will pull: {{what}}"
+msgstr "Lejupielādēs: {{what}}"
+
+msgctxt "wizard.url.deck.pinnedDockCount"
+msgid "{{used}} / {{total}} pinned"
+msgstr "Piesprausti {{used}} / {{total}}"
+
+msgctxt "wizard.url.deck.pinnedDockMeta"
+msgid "Drag cards here to reorder • Click pin on any profile below"
+msgstr "Velciet kartītes šeit, lai pārkārtotu • Noklikšķiniet uz piespraudes ikonas jebkuram profilam zemāk"
+
+msgctxt "wizard.url.deck.pinnedDockTitle"
+msgid "URL quick profiles — 1-click switch"
+msgstr "URL ātrie profili — pārslēgšana ar 1 klikšķi"
+
+msgctxt "wizard.url.deck.placeholder"
+msgid "Paste any URL — or multiple links (one per line)…"
+msgstr "Ielīmējiet jebkuru URL — vai vairākas saites (katru savā rindā)…"
+
+msgctxt "wizard.url.deck.pullsClear"
+msgid "Clear completed"
+msgstr "Notīrīt pabeigtās"
+
+#. Plural form "one" for lv: used for counts like 1, 21, 31, 41, 51, 61.
+msgctxt "wizard.url.deck.pullsMore_one"
+msgid "{{count}} more in Downloads"
+msgstr "Vēl {{count}} cilnē Lejupielādes"
+
+#. Plural form "other" for lv: used for counts like 2, 3, 4, 5, 6, 7.
+msgctxt "wizard.url.deck.pullsMore_other"
+msgid "{{count}} more in Downloads"
+msgstr "Vēl {{count}} cilnē Lejupielādes"
+
+#. Plural form "zero" for lv: used for counts like 0, 10, 11, 12, 13, 14.
+msgctxt "wizard.url.deck.pullsMore_zero"
+msgid "{{count}} more in Downloads"
+msgstr "Vēl {{count}} cilnē Lejupielādes"
+
+msgctxt "wizard.url.deck.pullsOpen"
+msgid "Open Downloads"
+msgstr "Atvērt Lejupielādes"
+
+msgctxt "wizard.url.deck.pullsTitle"
+msgid "Active & recent pulls"
+msgstr "Aktīvās un nesenās lejupielādes"
+
+msgctxt "wizard.url.deck.quickProfiles"
+msgid "Quick profiles — 1-click switch"
+msgstr "Ātrie profili — pārslēgšana ar 1 klikšķi"
+
+msgctxt "wizard.url.deck.ready"
+msgid "YouTube & 2,000+ sites ready"
+msgstr "YouTube un 2000+ vietņu gatavas"
+
+msgctxt "wizard.url.deck.smartDisabledHint"
+msgid "Batch mode stays on while multiple links are in the box."
+msgstr "Vairāku URL režīms paliek ieslēgts, kamēr laukā ir vairākas saites."
+
+msgctxt "wizard.url.deck.subtitle"
+msgid "Paste a single video, playlist, or multiple URLs — Creelbox adapts automatically."
+msgstr "Ielīmējiet vienu video, atskaņošanas sarakstu vai vairākus URL — Creelbox pielāgojas automātiski."
+
+msgctxt "wizard.url.deck.switchProfile"
+msgid "Switch profile"
+msgstr "Pārslēgt profilu"
+
+msgctxt "wizard.url.deck.title"
+msgid "URL stream deck"
+msgstr "URL vadības panelis"
 
 msgctxt "wizard.url.downloadConnections.description"
 msgid "Speeds up large downloads by fetching several parts of a video at once. Higher values raise the chance a site limits you."
@@ -4962,14 +6256,6 @@ msgctxt "wizard.url.hotkey.reset"
 msgid "Reset to default"
 msgstr "Atiestatīt uz noklusējumu"
 
-msgctxt "wizard.url.hotkey.sectionDescription"
-msgid "Download whatever link you copy, from any app, without opening Creelbox."
-msgstr "Lejupielādējiet jebkuru nokopēto saiti no jebkuras lietotnes, neatverot Creelbox."
-
-msgctxt "wizard.url.hotkey.sectionTitle"
-msgid "Global hotkey"
-msgstr "Globālais īsinājumtaustiņš"
-
 msgctxt "wizard.url.hotkey.test"
 msgid "Test"
 msgstr "Pārbaudīt"
@@ -5018,17 +6304,9 @@ msgctxt "wizard.url.limitRate.off"
 msgid "Off"
 msgstr "Izslēgts"
 
-msgctxt "wizard.url.mascotBusy"
-msgid "Downloading in the background… I can multitask 😎"
-msgstr "Lejupielādēju fonā… Es protu darīt vairākas lietas vienlaikus 😎"
-
 msgctxt "wizard.url.mascotCollection"
 msgid "Quick queues loaded items with {{profileName}}. Interactive lets you inspect or select items first."
 msgstr "Ātrā lejupielāde pievieno rindai ielādētos vienumus ar profilu {{profileName}}. Interaktīvā ļauj vispirms apskatīt vai atlasīt vienumus."
-
-msgctxt "wizard.url.mascotIdle"
-msgid "Drop a link and let Creelbox pull it ✨"
-msgstr "Ievietojiet saiti, un Creelbox to lejupielādēs ✨"
 
 msgctxt "wizard.url.mascotSingle"
 msgid "Quick starts one download with {{profileName}}. Use Interactive for one-off changes."
@@ -5130,17 +6408,9 @@ msgctxt "wizard.url.openedLink.added"
 msgid "Link opened in Creelbox"
 msgstr "Saite atvērta lietotnē Creelbox"
 
-msgctxt "wizard.url.openedLink.replaced"
-msgid "Replaced with the link opened in Creelbox"
-msgstr "Aizstāts ar lietotnē Creelbox atvērto saiti"
-
 msgctxt "wizard.url.pasteLink"
 msgid "Paste link"
 msgstr "Ielīmēt saiti"
-
-msgctxt "wizard.url.placeholder"
-msgid "https://..."
-msgstr "https://..."
 
 msgctxt "wizard.url.playlistProbeLimit.current"
 msgid "Current limit: {{count}} items"
@@ -5266,9 +6536,17 @@ msgctxt "wizard.url.playlistScope.to"
 msgid "to"
 msgstr "līdz"
 
+msgctxt "wizard.url.profile.active"
+msgid "Active"
+msgstr "Aktīvs"
+
 msgctxt "wizard.url.profile.activeLabel"
 msgid "Active profile"
 msgstr "Aktīvais profils"
+
+msgctxt "wizard.url.profile.activeUnpinned"
+msgid "Active: {{profileName}} (not pinned)"
+msgstr "Aktīvs: {{profileName}} (nav piesprausts)"
 
 msgctxt "wizard.url.profile.badgeBuiltIn"
 msgid "Built-in"
@@ -5282,9 +6560,21 @@ msgctxt "wizard.url.profile.badgeDisabled"
 msgid "Hidden"
 msgstr "Paslēpts"
 
+msgctxt "wizard.url.profile.badgeGlobal"
+msgid "Global"
+msgstr "Globālais"
+
 msgctxt "wizard.url.profile.badgeModified"
 msgid "Modified"
 msgstr "Mainīts"
+
+msgctxt "wizard.url.profile.badgeOff"
+msgid "Off"
+msgstr "Izslēgts"
+
+msgctxt "wizard.url.profile.badgeOn"
+msgid "On"
+msgstr "Ieslēgts"
 
 msgctxt "wizard.url.profile.builtinName.audio-only"
 msgid "Audio only"
@@ -5338,9 +6628,37 @@ msgctxt "wizard.url.profile.builtinName.subtitles-only"
 msgid "Subtitles only"
 msgstr "Tikai subtitri"
 
+msgctxt "wizard.url.profile.capabilityOverride"
+msgid "Override"
+msgstr "Nepārklājums"
+
+msgctxt "wizard.url.profile.capabilitySponsorBlock"
+msgid "SB"
+msgstr "SB"
+
+msgctxt "wizard.url.profile.capabilitySubtitles"
+msgid "+Subs"
+msgstr "+Subtitri"
+
 msgctxt "wizard.url.profile.changeGlobalDestination"
 msgid "Change global destination"
 msgstr "Mainīt globālo galamērķi"
+
+msgctxt "wizard.url.profile.chooseFolder"
+msgid "Choose another folder…"
+msgstr "Izvēlēties citu mapi…"
+
+msgctxt "wizard.url.profile.custom"
+msgid "Custom"
+msgstr "Pielāgots"
+
+msgctxt "wizard.url.profile.density.grid"
+msgid "Grid view"
+msgstr "Režģa skats"
+
+msgctxt "wizard.url.profile.density.list"
+msgid "Compact list"
+msgstr "Kompakts saraksts"
 
 msgctxt "wizard.url.profile.destinationDetail.global"
 msgid "Using global destination"
@@ -5374,17 +6692,61 @@ msgctxt "wizard.url.profile.editActive"
 msgid "Edit active profile"
 msgstr "Rediģēt aktīvo profilu"
 
-msgctxt "wizard.url.profile.enableHint"
-msgid "Hidden profiles stay here but disappear from every profile picker."
-msgstr "Paslēptie profili paliek šeit, bet pazūd no katra profilu izvēles saraksta."
+msgctxt "wizard.url.profile.emptySlotHint"
+msgid "Pin below"
+msgstr "Piespraust zemāk"
+
+msgctxt "wizard.url.profile.emptySlotTitle"
+msgid "Slot #{{index}}"
+msgstr "Vieta #{{index}}"
 
 msgctxt "wizard.url.profile.enableToggleAria"
 msgid "Show profile in pickers: {{profileName}}"
 msgstr "Rādīt profilu izvēles sarakstos: {{profileName}}"
 
+msgctxt "wizard.url.profile.filter.all"
+msgid "All"
+msgstr "Visi"
+
+msgctxt "wizard.url.profile.filter.audio"
+msgid "Audio & subs"
+msgstr "Audio un subtitri"
+
+msgctxt "wizard.url.profile.filter.custom"
+msgid "Custom"
+msgstr "Pielāgoti"
+
+msgctxt "wizard.url.profile.filter.hidden"
+msgid "Hidden"
+msgstr "Paslēpti"
+
+msgctxt "wizard.url.profile.filter.pinned"
+msgid "Pinned to URL"
+msgstr "Piesprausti URL"
+
+msgctxt "wizard.url.profile.filter.video"
+msgid "Video"
+msgstr "Video"
+
+msgctxt "wizard.url.profile.hidden"
+msgid "Hidden"
+msgstr "Paslēpts"
+
+msgctxt "wizard.url.profile.hiddenToggle"
+msgid "Hidden"
+msgstr "Paslēpts"
+
 msgctxt "wizard.url.profile.lastEnabledHint"
 msgid "Keep at least one profile available."
 msgstr "Atstājiet pieejamu vismaz vienu profilu."
+
+msgctxt "wizard.url.profile.libraryEmpty"
+msgid "No profile matches that."
+msgstr "Neviens profils tam neatbilst."
+
+msgctxt "wizard.url.profile.libraryEmptyClear"
+msgid "Clear search and filter"
+msgstr "Notīrīt meklēšanu un filtru"
 
 msgctxt "wizard.url.profile.manageProfiles"
 msgid "Manage profiles"
@@ -5397,6 +6759,10 @@ msgstr "Maina aktīvo profilu ātrajai lejupielādei, vairākiem URL un atskaņo
 msgctxt "wizard.url.profile.menuTitle"
 msgid "Switch profile"
 msgstr "Pārslēgt profilu"
+
+msgctxt "wizard.url.profile.modified"
+msgid "Modified"
+msgstr "Mainīts"
 
 msgctxt "wizard.url.profile.movableProfile"
 msgid "movable profile"
@@ -5434,29 +6800,49 @@ msgctxt "wizard.url.profile.outputMissing"
 msgid "This profile saves to a folder that isn't set. Choose a folder in the profile, or set it back to the default."
 msgstr "Šis profils saglabā mapē, kas nav iestatīta. Izvēlieties mapi profilā vai atgrieziet noklusējuma mapi."
 
-msgctxt "wizard.url.profile.panelDescription"
-msgid "Create, select, edit, or remove reusable download setups."
-msgstr "Izveidojiet, izvēlieties, rediģējiet vai noņemiet atkārtoti izmantojamas lejupielādes konfigurācijas."
-
 msgctxt "wizard.url.profile.panelTitle"
 msgid "Download Profiles"
 msgstr "Lejupielādes profili"
+
+msgctxt "wizard.url.profile.pinAria"
+msgid "Pin {{profileName}} to the URL screen"
+msgstr "Piespraust {{profileName}} URL ekrānā"
+
+msgctxt "wizard.url.profile.pinnedFull"
+msgid "The URL screen shows {{count}} at a time. Pin more and they wait for a free slot."
+msgstr "URL ekrānā vienlaikus tiek rādīti {{count}}. Ja piespraudīsiet vairāk, tie gaidīs brīvu vietu."
+
+msgctxt "wizard.url.profile.previewOnUrl"
+msgid "Preview on URL screen"
+msgstr "Priekšskatīt URL ekrānā"
 
 msgctxt "wizard.url.profile.remove"
 msgid "Remove"
 msgstr "Noņemt"
 
-msgctxt "wizard.url.profile.reorderHint"
-msgid "Drag a profile to move it. Every profile picker follows this order."
-msgstr "Velciet profilu, lai to pārvietotu. Visi profilu izvēles saraksti seko šai secībai."
-
 msgctxt "wizard.url.profile.reset"
 msgid "Reset"
 msgstr "Atiestatīt"
 
+msgctxt "wizard.url.profile.resetOrder"
+msgid "Reset order"
+msgstr "Atiestatīt secību"
+
 msgctxt "wizard.url.profile.savesTo"
 msgid "Saves to"
 msgstr "Saglabā mapē"
+
+msgctxt "wizard.url.profile.searchLabel"
+msgid "Search profiles"
+msgstr "Meklēt profilos"
+
+msgctxt "wizard.url.profile.searchPlaceholder"
+msgid "Search profiles, 4K, H.264…"
+msgstr "Meklēt profilus, 4K, H.264…"
+
+msgctxt "wizard.url.profile.selected"
+msgid "Selected"
+msgstr "Atlasīts"
 
 msgctxt "wizard.url.profile.switchAria"
 msgid "Switch download profile: {{profileName}}"
@@ -5465,6 +6851,30 @@ msgstr "Pārslēgt lejupielādes profilu: {{profileName}}"
 msgctxt "wizard.url.profile.switchTitle"
 msgid "Switch download profile"
 msgstr "Pārslēgt lejupielādes profilu"
+
+msgctxt "wizard.url.profile.unpinAria"
+msgid "Unpin {{profileName}} from the URL screen"
+msgstr "Atspraust {{profileName}} no URL ekrāna"
+
+msgctxt "wizard.url.profile.urlSlot"
+msgid "URL #{{index}}"
+msgstr "URL #{{index}}"
+
+msgctxt "wizard.url.profile.use"
+msgid "Use"
+msgstr "Izmantot"
+
+msgctxt "wizard.url.profile.useGlobalFolder"
+msgid "Use the global folder"
+msgstr "Izmantot globālo mapi"
+
+msgctxt "wizard.url.profile.visible"
+msgid "Visible"
+msgstr "Redzams"
+
+msgctxt "wizard.url.profile.visibleBadge"
+msgid "{{visible}} visible • {{pinned}} pinned to URL"
+msgstr "{{visible}} redzami • {{pinned}} piesprausti URL"
 
 msgctxt "wizard.url.proxy.clear"
 msgid "Clear"
@@ -5517,54 +6927,6 @@ msgstr "Sūtīt anonīmus pulsa un iestatīšanas ziņojumus"
 msgctxt "wizard.url.reports.toggleDescription"
 msgid "No tracking. Once a day, an anonymous heartbeat sends the app version, install channel, OS, language, country and roughly how long ago Creelbox was installed, so we can count active and new users. When Creelbox sets up or updates its download engine or media tools, it also reports whether that worked and roughly how long it took. No IDs, URLs, video titles or filenames."
 msgstr "Nekādas izsekošanas. Reizi dienā anonīms pulsa signāls nosūta lietotnes versiju, instalēšanas kanālu, OS, valodu, valsti un aptuveni cik sen Creelbox ir instalēts, lai mēs varētu saskaitīt aktīvos un jaunos lietotājus. Kad Creelbox iestata vai atjaunina lejupielādes dzinēju vai multivides rīkus, tas arī ziņo, vai tas izdevās un cik aptuveni ilgi tas prasīja. Bez ID, URL, video nosaukumiem vai failu nosaukumiem."
-
-msgctxt "wizard.url.settings.behaviorDescription"
-msgid "Global behavior that affects profile-driven downloads too."
-msgstr "Globāla darbība, kas ietekmē arī uz profiliem balstītās lejupielādes."
-
-msgctxt "wizard.url.settings.behaviorHeading"
-msgid "Download behavior"
-msgstr "Lejupielādes darbība"
-
-msgctxt "wizard.url.settings.inputHeading"
-msgid "Input"
-msgstr "Ievade"
-
-msgctxt "wizard.url.style.aurora.description"
-msgid "Glass panels over a moving sky. Needs graphics acceleration."
-msgstr "Stikla paneļi virs kustīgām debesīm. Nepieciešams grafikas paātrinājums."
-
-msgctxt "wizard.url.style.aurora.label"
-msgid "Aurora"
-msgstr "Aurora"
-
-msgctxt "wizard.url.style.minimal.description"
-msgid "Solid, quiet surfaces. Runs light on any computer."
-msgstr "Vienlaidu, mierīgas virsmas. Viegli darbojas jebkurā datorā."
-
-msgctxt "wizard.url.style.minimal.label"
-msgid "Minimal"
-msgstr "Minimal"
-
-msgctxt "wizard.url.style.modeDescription"
-msgid "Both styles come in light and dark."
-msgstr "Abi stili ir pieejami gaišajā un tumšajā variantā."
-
-msgctxt "wizard.url.style.modeLabel"
-msgid "Style"
-msgstr "Stils"
-
-msgctxt "wizard.url.style.panelDescription"
-msgid "How Creelbox looks. Switch between light and dark in the footer."
-msgstr "Kā izskatās Creelbox. Pārslēdzieties starp gaišo un tumšo kājenē."
-
-msgctxt "wizard.url.style.panelTitle"
-msgid "Appearance"
-msgstr "Izskats"
-
-msgctxt "wizard.url.style.unavailableNotice"
-msgid "{{style}} needs graphics acceleration, which isn't available right now, so Creelbox is showing {{fallback}}."
-msgstr "{{style}} nepieciešams grafikas paātrinājums, kas šobrīd nav pieejams, tāpēc Creelbox rāda {{fallback}}."
 
 msgctxt "wizard.url.tabs.profiles"
 msgid "Profiles"

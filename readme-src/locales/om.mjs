@@ -1,28 +1,28 @@
 const TECH_CONTENT = `<details>
-<summary><strong>Stack</strong></summary>
+<summary><strong>Kuusaa teeknoolojii</strong></summary>
 
-- **Electron** — shell desktop wantoota hundaaf kan hojetu
+- **Electron** — sheelii deeskitooppii pilaatfoormii-qaxxaamuraa
 - **React 19** + **TypeScript** — UI
-- **Tailwind CSS v4** — kallattii
-- **Zustand** — bulchiinsa haala
-- **yt-dlp** + **ffmpeg** — injinii buusuu fi walitti makuu (lamaan isaanii runtime irratti fudhatamu: yt-dlp haaraa ta'ee tursiifama, ffmpeg/ffprobe altokko qofa fe'amee fooyya'iinsa booda illee turu)
+- **Tailwind CSS v4** — bifa kennuu
+- **Zustand** — bulchiinsa haalaa
+- **yt-dlp** + **ffmpeg** — injinii buusuu fi walitti makuu (yeroo hojiitti fudhatamu: yt-dlp haaraa ta'ee eegama, ffmpeg/ffprobe altokko fe'amee haaromsa keessa ni tura)
 - **Vite** + **electron-vite** — meeshaalee ijaarsaa
-- **Vitest** + **Playwright** — qormaata unit fi end-to-end
+- **Vitest** + **Playwright** — qormaata yuunitii fi xumuraa-hanga-xumuraa
 
 </details>
 
 <details>
-<summary><strong>Madda irraa ijaari</strong></summary>
+<summary><strong>Ulaagaalee duraa &amp; qindaa'ina pilaatfoormii — Pilaatfoormota hunda, Windows, macOS &amp; Linux</strong></summary>
 
-### Wantoota barbaachisaa — platformoota hundaaf
+### Pilaatfoormota hunda
 
-| Meeshaa | Verzhiyoonii | Fayyadu |
-| ------- | ------- | ------- |
-| Git     | kamiyyuu | [git-scm.com](https://git-scm.com) |
+| Meeshaa | Vershinii | Fe'umsa |
+| --- | --- | --- |
+| Git | kamiyyuu | [git-scm.com](https://git-scm.com) |
 | Node.js | 24.21.0 | \`mise install\` yookaan \`.node-version\` |
-| Bun     | 1.4.2  | \`mise install\` yookaan \`package.json\` \`packageManager\` |
+| Bun | 1.4.2 | \`mise install\` yookaan \`package.json\` \`packageManager\` |
 
-Kan gorfamu: \`mise\` fe'i, sana booda checkout keessatti \`mise install\` hojjedhu. Mise malee, \`bun run bootstrap\` dura Node.js \`.node-version\` irraa fi Bun \`package.json\` irraa harkaan hojiirra oolchi.
+Kan gorfamu: \`mise\` fe'i, sana booda cheekaawutii keessatti \`mise install\` hojjedhu. Mise malee, \`bun run bootstrap\` dura Node.js \`.node-version\` irraa fi Bun \`package.json\` irraa harkaan kakaasi.
 
 ### Windows
 
@@ -30,7 +30,7 @@ Kan gorfamu: \`mise\` fe'i, sana booda checkout keessatti \`mise install\` hojje
 powershell -c "irm bun.sh/install.ps1 | iex"
 \`\`\`
 
-Native rebuilds'f Visual Studio Build Tools fi Python barbaachuu danda'u.
+Ijaarsa deebii dhalootaaf Visual Studio Build Tools (Desktop development with C++) fi Python barbaachisuu danda'u.
 
 ### macOS
 
@@ -39,10 +39,10 @@ brew install mise
 xcode-select --install
 \`\`\`
 
-Erga clone gootee booda checkout keessatti \`mise trust && mise install\` hojjedhu. Yoo shell kee duraan \`fnm\`, \`nvm\`, ykn Homebrew Bun fayyadama ta'e, Creelbox Node.js 24.21.0 fi Bun 1.4.2 akka fayyadamuuf \`~/.zshrc\` keessatti mise kakaasi:
+Erga clone gootee booda cheekaawutii irraa \`mise trust && mise install\` hojjedhu. Yoo sheeliin kee duraan \`fnm\`, \`nvm\`, yookaan Homebrew Bun fayyadama ta'e, Creelbox Node.js 24.21.0 fi Bun 1.4.2 akka argatuuf \`~/.zshrc\` keessatti mise kakaasi:
 
 \`\`\`bash
-printf '\n# mise\nif command -v mise >/dev/null 2>&1; then\n  eval "$(mise activate zsh)"\nfi\n' >> ~/.zshrc
+printf '\\n# mise\\nif command -v mise >/dev/null 2>&1; then\\n  eval "$(mise activate zsh)"\\nfi\\n' >> ~/.zshrc
 exec zsh
 \`\`\`
 
@@ -51,401 +51,175 @@ exec zsh
 \`\`\`bash
 curl -fsSL https://bun.sh/install | bash
 
-# Build fi Electron runtime deps
+# Hirkattummaa ijaarsaa + yeroo hojii Electron
 sudo apt install -y build-essential python3 tar libgtk-3-0 libnss3 libasound2t64
 
-# E2E tests only (Electron needs a display)
+# Qormaata E2E qofaaf (Electron agarsiiftuu barbaada)
 sudo apt install -y xvfb
 \`\`\`
 
-### Clone fi itti fayyadami
+</details>
+
+### Clone godhii &amp; hojjechiisi
 
 \`\`\`bash
 git clone https://github.com/MFayizE/Creelbox
 cd Creelbox
 mise trust
-mise install           # kan gorfamu; pinned tools harkaan hojiirra oolchan yoo ta'e dhiisi
+mise install
 bun run bootstrap
 bun run doctor
-bun run dev            # Electron app Vite renderer waliin
+bun run dev
 \`\`\`
 
-### Faayila rabsuu ijaari
+### Ijaarii &amp; paakeejii godhi
 
 \`\`\`bash
 bun run build        # typecheck + compile
-bun run dist         # OS ammaa kanaaf qindeessi
-bun run dist:win     # supported host irratti Windows targets package godhi
+bun run dist         # OS ammaa kanaaf paakeejii godhi
+bun run dist:win     # host deeggaramu irratti yeroo hojjetamu Windows targets paakeejii godhi
 \`\`\`
 
-> \`bun run bootstrap\` dependencies fe'a, Electron app dependencies rebuild godha, Electron mirkaneessa, development'f embedded ffmpeg/ffprobe qopheessa, Playwright Chromium fe'a. Release builds yt-dlp, ffmpeg fi ffprobe runtime irratti app data folder keessatti manage godhu; tokkoon isaanii iyyuu installer keessa hin jiru.
-
-</details>`;
+> \`bun run bootstrap\` hirkattummaa ni fe'a, moodiyuloota dhalootaa Electron irra deebi'ee ni ijaara, Electron ni mirkaneessa, guddinaaf ffmpeg/ffprobe keessaa ni qopheessa, akkasumas Playwright Chromium ni fe'a. Ijaarsonni gadhiisaa galee daataa appii kee keessatti yeroo hojii irratti yt-dlp, ffmpeg, fi ffprobe qulqullinaan fidu — tokkolleen fe'aa keessa hin ergamu.`;
 
 export const om = {
-  icon_alt: "Creelbox mascot",
-  hero_image_alt: "Geessituu maxxansi, yookaan salphaatti daawwadhu. Iskiriinii URL fi ilaalaa keessaa Creelbox, buufanni adeemaa jiru waliin.",
+  icon_alt: "Mallattoo Creelbox",
+  hero_image_alt: "Creelbox: iskiriinii URL liinkii buusuuf qophaa'e waliin, biraawzara keessaa cinaatti.",
   hero_banner_line1: "Geessituu maxxansi,",
   hero_banner_line2: "yookaan salphaatti daawwadhu.",
-  title: "Buufataa bilisaa fi madda banaa kan YouTube fi marsariitiiwwan 2000 ol, biraawzara keessaa qabu. Windows, macOS fi Linux irratti hojjeta.",
-  hero_promise: "Beeksisni, daangaan itti fayyadamaa fi dhiibbaan tajaajila dabalataa bituu hin jiru.",
-  intro_workflow_h2: "Daawwadhu, seeni, buufadhu",
-  intro_workflow: "**Hidhaa maxxansi, ykn app keessatti daawwadhu.** Tabii Daawwannaa fayyadamuun viidiyoo, tarree taphachiisaa ykn chaanaalii ati daawwattu buufadhu, ykn hidhaa irratti cuqaasa mirgaa godhii buufadhu.",
-  intro_signin: "Qabiyyee akkaawuntiin kee argachuu danda'u buufachuuf marsariitii tokkoon tokkootti al tokko seeni — viidiyoowwan dhuunfaa kee fi tarreewwan “Booda ilaali” fi “Viidiyoowwan ati jaalatte” dabalatee. Kuukkii alatti baasuun hin barbaachisu. [Waa'ee Daawwannaa bal'inaan](#why-explore).",
-  dl_requirements: "**Ulaagaalee:** Windows 10/11 · macOS 13+ (Intel ykn Apple Silicon) · Linux (AppImage, Flatpak ykn tar.gz).",
-  chip_browser: "Biraawzara keessaa",
-  chip_signin: "Akkaawuntii kee",
-  chip_resolution: "Hanga 8K",
-  chip_framerate: "Fureemii 60/s",
-  chip_dolby: "Sagalee Dolby",
-  chip_clip: "Kutaa viidiyoo",
-  chip_playlists: "Tarree taphachiisaa",
-  chip_subtitles: "Barreeffama jalaa",
-  chip_sites: "+marsariitiiwwan 2000",
-  privacy_anonymous_reports: "**Hordoffiin hin jiru.** Creelbox gabaasota maqaa-dhabduu fayyadamtoota lakkaa'uu fi rakkoolee sirreessuuf nu gargaaran qofa erga — hidhaawwan, viidiyoowwan, faayiloota ykn odeeffannoo akkaawuntii keetii gonkumaa hin ergu. Gabaasota kana Qindoomina keessatti to'atta.",
-  privacy_explore_sign_ins: "Daawwannaan seensawwan mataa isaa biraawzara keetii irraa adda baasee kuusa; ati yeroo hunda fuula marsariitichaa mataa isaa irratti seenta. Buufannaan seensa marsariitii sanaaf qofa fayyadama, yeroo hunda haaraatti dubbisa, achiis garagalcha isaa haqa. Qindoomina keessatti Daawwannaa irraa bahuun seensawwan kuufaman haqa.",
-  chip_browser_encoded: "Biraawzara%20keessaa",
-  chip_signin_encoded: "Akkaawuntii%20kee",
-  chip_resolution_encoded: "Hanga%208K",
-  chip_framerate_encoded: "Fureemii%2060%2Fs",
-  chip_dolby_encoded: "Sagalee%20Dolby",
-  chip_clip_encoded: "Kutaa%20viidiyoo",
-  chip_playlists_encoded: "Tarree%20taphachiisaa",
-  chip_subtitles_encoded: "Barreeffama%20jalaa",
-  chip_sites_encoded: "%2Bmarsariitiiwwan%202000",
+  title: "**Buufataa viidiyoo deeskitooppii waliigalaa** YouTube fi marsariitiiwwan 2,000+ biroof — biraawzara dhugaa keessatti ijaarame waliin.<br />Bilisa, madda banaa, fi kan kee ta'ee **Windows, macOS, fi Linux** irratti hojjeta.",
+  tagline: "Beeksisni hin jiru. Herregni hin jiru. Gurgurtaan hin jiru. Buufannaa mataa isaa malee homtuu meeshaa kee keessaa hin bahu.",
   read_in_label: "Afaan:",
+  read_in_summary: "README kana afaanota {{LANG_COUNT}} keessatti dubbisi",
   badge_release_alt: "Baasii",
   badge_build_alt: "Ijaarsaa",
+  badge_platforms_alt: "Pilaatfoormota",
   badge_license_alt: "Hayyama",
   badge_i18n_alt: "Afaanonni",
-  discord_badge_text: "Hawaasa Discord itti makami",
-  discord_badge_encoded: "Hawaasa%20Discord%20itti%20makami",
   cta_latest: "↓ Creelbox fe'i",
-  cta_website: "Marsariitii",
-  website_url: "https://creelbox.com/",
-  star_cta:
-    "Creelbox yeroo si oolfate, ⭐ tokko kan biroo argachuu isaaniif gargaara.",
-  ai_notice: "",
+  cta_screens: "Iskiriinota qoradhu",
+  cta_source: "Madda irraa ijaari",
+  cta_issue: "Rakkoo gabaasi",
   last_updated: "Yeroo dhumaa haaromfame: {{LAST_UPDATED}}.",
   toc_heading: "Qabiyyee",
-  why_h2: "Maaliif Creelbox",
-  features_h2: "Amaloota",
-  dl_h2: "Fe'iitii yeroo jalqabaa banuu",
-  privacy_h2: "Icciitii",
-  faq_h2: "Gaaffilee Deddeebii",
-  roadmap_h2: "Karoora",
-  tech_h2: "Waan itti Ijaare",
-  why_intro:
-    "Waltajjii maayyii walitti bira qabuu filannoolee beekamoo wajjin:",
-  why_r1: "Bilisaa, sadarkaa kafaltii hin qabu",
-  why_r2: "Madda banaa",
-  why_r3: "Naannoo keessatti qofa hojeta",
-  why_r5: "Daangaa fayyadama hin qabu",
-  why_r6: "App desktop platformoota hundaaf",
-  why_r7: "Subtitle + SponsorBlock",
-  why_r8: "Biraawzara app keessatti ijaarame (ilaali, seeni, buusi)",
-  why_r9: "Viidiyoowwan akkaawuntiin kee mataa keetii ilaaluu danda'u, kuukkii utuu hin baasin",
-  why_table_note:
-    "⚠️ = gartokkeen, ykn sadarkaa kafaltii qofa irratti. 4K Video Downloader keessatti seensi app keessaa viidiyoowwan dhuunfaaf amala kafaltiiti; GUI yt-dlp bilisaa baay'een faayila kuukkii qofa fudhatu ykn kuukkii biraawzara weebii keetii dubbisu.",
-  why_summary:
-    "Creelbox waan tokko qofaaf ijaarame: faayila naannoo qulqulluu, URL maxxansitees ykn viidiyoo Explore keessatti argattees. Gurgurtaa dabalataa hin jiru, odeeffannoo walitti qabuu hin jiru.",
-  why_explore_h3: "Waan wraapperiin yt-dlp salphaan hin dandeenye: tabii Explore",
-  why_explore_intro:
-    "Buufattoota YouTube bilisaa baay'een saanduqa URL yt-dlp irratti kaa'ame qofa. Creelbox'n yt-dlp ni fayyadama, garuu **Daawwannaa** illee qaba, biraawzara app keessatti ijaarame kan YouTube ykn marsariitii biraa banu. Daawwannaan waan saanduqni URL hin dandeenye ni dabala:",
-  why_explore_1:
-    "**Viidiyoowwan akkaawuntiin kee ilaaluu danda'u, kuukkii utuu hin baasin** — viidiyoowwan dhuunfaa kee, tarreewwan Booda Ilaali fi Jaallatamte kee, viidiyoowwan umuriin daangeffaman akkaawuntii umuriin isaa mirkanaa'e irratti, fi fuulli marsariitiiwwan biraa seensa kee barbaadan. Wraapperiin salphaan cookies.txt baasuu barbaada ykn kuukkii biraawzara weebii keetii dubbisa. Creelbox keessatti Daawwannaa keessatti altokko seenta, kan hafe isatu hojjeta",
-  why_explore_4:
-    "**Hidhaa garagalchuun hin barbaachisu** — Explore keessatti viidiyoo, playlist, ykn channel barbaadiitii tuqaa tokkoon buusi, ykn fuula irratti hidhaa kamiyyuu mirgaan cuqaasi",
-  why_explore_5:
-    "**Yeroo barbaaddu dhorkaa beeksisaa** — gaachana tuquun fuula Explore irratti beeksisaa fi hordoftoota ni dhorka",
-  feat_explore_h3: "Explore: Weebii Creelbox keessatti ilaali",
-  feat_explore_1: "**Tabii Explore** — YouTube ykn marsariitii biraa Creelbox keessatti ilaaluudhaan waan argatte hidhaa waraabuu malee buufadhu. **Buusi · *piroofaayilii kee*** viidiyoo, playlist, ykn channel ati ilaaltu tarree keessa galcha; xiyyi isa cinaa piroofaayilii jijjiira, ulee falfalaa immoo buufannaa tarkaanfii-tarkaanfiidhaan formaata, barruu jalaa fi kkf filachuuf bana",
-  feat_explore_6: "**Buusuuf mirgaan cuqaasi** — Explore keessatti hidhaa viidiyoo, playlist ykn channel kamiyyuu mirgaan cuqaasiitii piroofaayilii keetiin buusi, **Profaayiliin buusi** irraa piroofaayilii biraa filadhu, buufata tarkaanfii tarkaanfiin bani, ykn hidhaa garagalchi. Tokkoon tokkoon viidiyoo dursa banuun hin barbaachisu",
-  feat_explore_7: "**Qindaa'ina gabaabaa** — Explore keessatti baarii meeshaalee irratti tuqaa tokkoon sabbata Creelbox achitti geessee fuula sanaaf bakka dabalataa kenna",
-  feat_explore_2: "**Bar teessoo** — YouTube barbaaduuf barreessi, ykn teessoo weebii kamiyyuu galchiitii marsariitii sana bani",
-  feat_explore_3: "**Buufannaa akkaawuntii barbaadu** — Daawwannaa keessatti altokko seeni, Creelboxn immoo viidiyoowwan akkaawuntiin kee ilaaluu danda'u buufachuu danda'a: viidiyoowwan dhuunfaa kee, viidiyoowwan umuriin daangeffaman yoo akkaawuntiin umuriin isaa mirkanaa'e, akkasumas tarreewwan Booda Ilaali fi Jaallatamte kee. Marsariitiiwwan biraa irrattis achitti seenuu ni dandeessa, buufannaan isaanii yeroo barbaachisu seensa sana fayyadama. Creelbox ammas dura utuu hin seenin buufata; yeroo buufannaan karaa akkaawuntiin sirreessuu danda'uun hin milkoofnetti qofa seensa Daawwannaa kee fayyadama",
-  feat_explore_4: "**Akkaawuntii lammaffaa fayyadami** — fuula jalqabaa Explore sababa ibsa: akkaawuntiidhaan buufachuun balaa akkaawuntiin sun daangeffamuu tokko of keessaa qaba. Seensawwan hunda irraanfachuu yeroo barbaadde Qindoomina keessaa Explore irraa bahi",
-  feat_explore_5: "**Dhorkaa beeksisaa** — Durtiidhaan cufaadha. Explore kaaba meeshaa irratti gaachana tokko tuquun fuula isaa irratti beeksisaa fi hordoftoota ni dhorka; buufannaan hin tuqamu. YouTube akkaawuntiiwwan seenan irratti dhorkaa beeksisaa mormuu danda'a",
-  feat_quality_h3: "Qulqullina & formatoota",
-  feat_quality_1: "Hanga **8K (4320p)**, 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p",
-  feat_quality_2:
-    "**Frame rate ol'aanaa fi HDR** akka jiranitti eegamu — 60 fps, HDR10",
-  feat_quality_3:
-    "**Sagalee** — sagalee qofa gara MP3, M4A/AAC, Opus yookaan WAV export godhi. Buufataalee wal-qunnamtii keessatti, yoo jiran, sirna sagalee surround/Dolby maddaa (AC-3, E-AC-3, 5.1, DRC) filadhu, yookaan durtii waliigalaa **Surround / Dolby filadhu** kaa'i",
-  feat_quality_4:
-    "**Piroofaayilii kaayyoo qabu** — *Suuraa isa caalu* (AV1 · VP9) ykn *TV smart* (MP4 · H.264), Ofumaa, MP4, MKV, ykn WebM ta'ee deebi'ee koodii gochuu malee olkaa'ama. HDR *Ofumaa* (ispiriin kee yoo agarsiisuu dandeessu qofa), *SDR*, ykn *HDR* dha",
-  feat_quality_5:
-    "**Koodekii hunda ifa bal'ina hunda irratti** — buufanni tarkaanfii tarkaanfiin AV1, VP9 fi H.264 ifa bal'ina tokkoon tokkoon irratti walbira tarreessa, kanaaf isa TV ykn gulaalaan kee taphachiisu filachuu dandeessa",
-  feat_quality_6:
-    "**Stream tokko dhugumaan maal akka ta'e beeki** — hammoota YouTube AI'n guddise, afaanota sagalee AI'n hiikaman, streams bitrate fooyya'e qaban, viidiyoowwan 360° fi garagalchawwan miidhaman ykn mallattoo bishaanii qaban ni mallattoo'u. Piroofaayiloonni yoo ati hin heyyamne malee streams AI'n guddifaman ni darbu",
-  feat_privacy_h3: "Icciitii & to'annaa",
-  feat_privacy_1:
-    "100% naannoo keessatti hojeta — buufannoon kallattiin YouTube irraa disiki kee dhaqa",
-  feat_privacy_2:
-    "Seensuu hin jiru, kuukkii hin jiru, akkaawuntii Google waliin hin hidhu",
-  feat_privacy_3: "Faayiloonni kallattiin foldera filatteen seenu",
-  feat_workflow_h3: "Hojii hordoffii",
-  feat_workflow_12: "**Qabduu ariifachiisaa buufannaa waliigalaa** — appii kamiyyuu keessatti hidhaa waraabii `Ctrl+Shift+D` (macOS irratti `Cmd+Shift+D`) tuqi; Creelbox foddaa utuu hin banin piroofaayilii kee kan hojiirra jiruun tarree keessa galcha, beeksisnis ni mirkaneessa. Durtiidhaan banaa, irra deebi'anii qindeessuun ni danda'ama",
-  feat_workflow_1: "**Haalawwan jalqabaa jijjiiramaa** — buusuu tokko qajeelfamaan, filannoo playlist/channel, URL hedduu maxxansuu, Quick Download filannoowwan duraan kuufamaniin, ykn Explore irraa ilaaluu fi buufachuu filadhu",
-  feat_workflow_2:
-    "**Tarree buusuu giddugaleessaa** — hojii tokko, playlist, bulk, ykn quick hundi bakka tokkotti walitti dhufa: adeemsa, dhaabuu, itti fufsiisuu, haquu, irra deebi’uu, fi dursa to’achuuf",
-  feat_workflow_3:
-    "**Eegaa clipboard** — hidhaa viidiyoo koppii godhi, yeroo gara Creelbox deebitu bakka URL ni guuta, yoo itti hin yaadin ta'e **Deebisi** waliin. Yeroo Creelbox hojiin qabamu, hidhaan hanga ati gara tabii URL deebitutti eega (Qindaa'inoota keessatti cufi)",
-  feat_workflow_4:
-    "**URL of-qulqulleessa** — params hordoffii (`si`, `pp`, `utm_*`, `fbclid`, `gclid`) haqa fi linkiiwwan `youtube.com/redirect` bana",
-  feat_workflow_5:
-    "**Haala tray** — window cufuu buufannoo duubatti itti fufsisee hojechisisa",
-  feat_workflow_6:
-    "**Afaanota {{LANG_COUNT}}** — locale sirnaa ofumaan adda baasa, yeroo kamiyyuu jijjiiramuu danda’a",
-  feat_workflow_7:
-    "**Walsimsiisa playlist** — viidiyoowwan duraan buufaman akka darbaman playlist galmee naannoo waliin irra deebi'ee sakatta'a; faayila playlist `.m3u` viidiyoon tokko tokko buufamu hunda irratti haaromsamu uuma",
-  feat_workflow_8:
-    "**To'annoo saffisaa fi pacing** — bandwidth buusuu daangessi, kutaaleen viidiyoo meeqa yeroo tokkotti akka buufaman qindeessi, fi turtii gaaffii durtii (*Cufaa · Walsimaa · Of eeggannoo · Kan mataa*) waliin dabali",
-  feat_workflow_9:
-    "**Bocquuwwan maqaa faayilii** — `{title}`, `{uploader}`, `{id}`, `{date}`, `{year}`, `{resolution}`, `{site}`, `{categories}`, `{artist}`, `{album}`, `{track}` fi `{playlist_index}` fayyadamuun buufamawwan kee akka feetetti moggaasi, waliigalaan ykn tokkoon tokkoon piroofaayilii buufamaatiif",
-  feat_workflow_10:
-    "**Buufata yeroo tokkotti fi ofumaan irra deebi'uu** — buufanni tarree meeqa yeroo tokkotti akka deemu filadhu, buufata rakkoo networkii yookaan saarvarii qunname immoo Creelbox yaalii tokkoo dura dheeraa eegee irra deebi'ee haa yaalu",
-  feat_workflow_11:
-    "**Profaayiloota buufannaa viidiyoo playlist keessaa tokkoon tokkoon** — sirna tokko guutummaa tarreef fayyadamuu mannaa, viidiyoo playlist keessa jiru hundaaf piroofaayilii buufannaa addaa kennuu dandeessa; kanaanis dabarsa tokkoon garii qulqullina guutuun kuufamee, hafan immoo sagalee qofaan kuufamuu danda'a",
-  feat_workflow_13: "**Quick Download duubatti hojjeta** — hidhaan battaluma Buufata keessatti mul'ata achittis qophaa'a, ergaan **Ilaali** qabu ni mirkaneessa, bakki URL immoo hidhaa itti aanuuf qulqullaa'a. Kanneen duraa utuu qophaa'aa jiranii kan feete baay'ee jalqabi",
-  feat_workflow_14: "**Buufata maal akka si barbaaduu sitti hima** — Creelbox hidhaa dubbisuu yoo hin dandeenye, sarara isaa sababa ibsee furmaata dhiyeessa: Irra deebi'i, kuukkii bani, ykn Explore keessatti seeni. Kuukkiin yeroo cufamu, **Explore'n seeni** erga seentee booda siif irra deebi'a. Playlist daangaa fe'uu kee caalu sarara isaa irratti eegaa jira, hunda, kan jalqabaa ykn ilaalcha akka filattu. Tabiin Buufata sarara si eegaa jiru lakkaa'a",
-  feat_workflow_15:
-    "**Kutaa viidiyoo tokko qofa buufadhu** — much'aa Foormaatii irratti jalqaba fi xumura, ykn boqonnaa filadhu, Creelbox ardii kana qofa olkaa'a; maqaan isaas id viidiyoo booda ardii kanaan moggaafama. Muruun keyframe isa dhiyoo irratti kufa; muruu sirrii banuun immoo deebisee koodii godha",
-  feat_workflow_16:
-    "**Buufata xumuraman ofumaan haqi** — filannoo: buufanni xumurame sekondii 5 booda tarreeffama keessaa ba'a. Faayiloonni isaa kuufama irra turu, buufanni kufe immoo tarreeffama keessa ni jiru",
-  feat_workflow_17:
-    "**Bal'ina fi Hin jiru Buufata keessatti** — gabatee **Bal'ina** tartiibaan qindeessuun buufanni tokkoon tokkoon bakka hammam fudhatu agarsiisa, **Hin jiru** immoo faayiloota Creelbox alaa sochoo'an ykn haqaman mallattoo godha",
-  feat_workflow_18:
-    "**Aurora ykn Salphaa, dukkana ykn ifa** — paanaala galaasaa samii socho'u irra jiru, ykn gar-fuula cimaa callisaa; gadi-fuula irraa jijjiiri. Kompiitaroonni saffisiisaa giraafiksii hin qabne ofumaan Salphaa argatu",
-  feat_workflow_19:
-    "**Baarii menu Mac** — macOS irratti, baarii menu irraa Qindaa'inoota (`Cmd+,`) bani, daangaa saffisa buufannaa kaa'i, taatee fi tiimii jijjiiri, galmee bani ykn faayilii qorannoo olkaa'i",
-  feat_workflow_20:
-    "**Buufata kamirraayyuu piroofaayilii jijjiiri** — buufata tokko sirreessi, achiis piroofaayilii inni irraa jalqabe haaromsi (wanta jijjiiramu dursitee ilaaluun) ykn qindaa'inoota akka piroofaayilii haaraatti olkaa'i. Piroofaayilii yeroo jijjiirtu, sirreeffamoota kee eeguu barbaadduu akka ta'e si gaafata",
-  feat_post_h3: "Subtitle & seensuu boodaa",
-  feat_post_1:
-    "**Subtitles** SRT, VTT, ykn ASS keessatti — harka ykn of-hojeetee, afaan kamiyyuu argamu keessatti",
-  feat_post_2:
-    "Viidiyoo cinaa kuusi, `.mkv` keessatti maksi, ykn foldara `Subtitles/` keessatti qindeessi",
-  feat_post_3:
-    "**SponsorBlock** — beeksisa, seensa, xumura, of-daldala naanna'i ykn boqonnaa godhi",
-  feat_post_4:
-    "**Metadata makame** — mata-duree, guyyaa olkaa'uu, chaanaalii, ibsaa, suuraafi boqonnaa mallattoota faayila keessatti barreessa",
-  feat_post_5:
-    "**Tuuta axxiinii qofa** — tarree URL maxxansi ykn tarree taphaa bani, Axxiinii filadhu, viidiyoo hundaafis faayiloota axxiinii qofa argadhu",
-  feat_sites_h3: "YouTube + Saayitii 2000",
-  feat_sites_1:
-    "**YouTube guutummaatti** — Viidiyoowwan, Shorts, Chaanaalota, Playlistoota, YouTube Music fi Podkaastota madda sadarkaa jalqabaa ta'aniin hojjetamu",
-  feat_sites_2:
-    "**Saayitiiwwan 2000+ biroo** yt-dlp fayyadamuudhaan — Twitch, TikTok, Dailymotion, VK, SoundCloud, Bandcamp, archive.org, Streamable fi kanneen biroo heddu",
-  feat_sites_3:
-    "**Audio qofa fi subtitle** saayitii deeggara hunda irratti hojjeta, YouTube qofa irratti miti",
-  feat_sites_4:
-    "Saayitiin yoo jijjiirames, yt-dlp torban hunda sirreessa erga, Creelbox immoo binary-n yeroo eegaluu ofumaan haaromsa",
-  shot1_cap:
-    "<b>Fuula Buufata saffisaa</b><br/>URL maxxansiitii profaayilii kee kan socho'aadhaan battalumatti buufadhu",
-  shot2_cap:
-    "<b>Profaayiloota buufannaa irra deebi'anii fayyadaman</b><br/>Bocaa, qulqullinaa fi bahii akka durtii olkaa'i — buufannaa hundaaf irra deebi'ii fayyadami",
-  shot3_cap:
-    "<b>Sirna sagalee afaan baay'ee</b><br/>Afaan sagalee sirrii viidiyoon qabu filadhu",
-  shot4_cap:
-    "<b>Sagalee Surround / Dolby</b><br/>Sirni 5.1 fi Dolby ni adda baafamu, ni eegamu",
-  shot5_cap:
-    "<b>Haala URL baay'ee</b><br/>Tarree maxxansi, irra deebii ofumaan haqi, hunda yeroo tokkotti tarreessi",
-  shot6_cap:
-    "<b>Tarree buufannaa walqixaa</b><br/>Buufannaa hedduu yeroo tokkotti, guddina kallattiidhaan",
-  hotkey_fig_alt: "Qabduu ariifachiisaa buufannaa waliigalaa Creelbox — Windows fi Linux irratti Ctrl+Shift+D, macOS irratti Cmd+Shift+D, hidhaa waraabame kallattiin tarree buufannaatti erga",
-  hotkey_fig_cap: "<b>Qabduu ariifachiisaa buufannaa waliigalaa</b><br/>Bakka kamiyyuu hidhaa waraabi, altokko tuqi — tarree seenee buufamuu jalqaba",
-  shot7_cap: "<b>Profaayilii viidiyoo playlist tokkoon tokkoon</b><br/>Viidiyoo hundaaf profaayilii mataa isaa kenni — garii 4K'n kuusi, hafan sagalee qofaan kuusi",
-  shot8_cap: "<b>Explore</b><br/>YouTube ykn marsariitii biraa Creelbox keessatti ilaali, fuula irra jirtu piroofaayilii hojiirra jiruun buufadhu",
-  shot9_cap: "<b>Fuula jalqabaa Explore</b><br/>Explore ilaalcha gabaabaa, akkasumas maaliif akkaawuntiin lammaffaan seensa nageenya qabeessa ta'e",
-  shot10_cap: "<b>Buufata maal akka si barbaaduu sitti hima</b><br/>Hidhaawwan duubatti qophaa'u; kan hin milkoofne furmaata dhiyeessa, playlist dheeraan filannoo kee eega",
-  shot11_cap: "<b>Kutaa viidiyoo tokko qofa buusi</b><br/>Jalqabaa fi dhumaa, yookaan boqonnaa filadhu — Creelbox kutaa sana qofa kuusa",
-  shot12_cap: "<b>Gulaalaa piroofayilii</b><br/>Piroofayilii sirreessi: gosa faayilii, gulaalummaa, hiikkaa jalqabaa, bakka kuusaa, qophii maqaa faayilii fi kkf",
-  shot13_cap: "<b>Dukkana moo ifa, galaasaa moo cimaa</b><br/>Mul'ata afur filachuu dandeessu: paanaalii galaasaa samii socho'u irra jiru yookaan fuula cimaa callisaa, tokkoon tokkoon isaanii dukkanaa fi ifaan",
-  shot14_cap: "<b>8K HDR 60 fps irratti</b><br/>Qulqullina, codec fi HDR stream viidiyoon kennu hunda, cinaa cinaatti",
+  nav_start: "Karaa 3 Buusuu",
+  nav_screens: "Iskiriinota 4n",
+  nav_can: "Maal Akka Fidu",
+  nav_sites: "Saayitiiwwan 2,000+",
+  nav_install: "Fe'i",
+  nav_privacy: "Dhuunfummaa",
+  nav_faq: "Gaaffilee",
+  nav_tech: "Ijaarsa",
+  start_h2: "Karaalee sadii ittiin buufannaa jalqabdu",
+  start_paste_h3: "Liinkii maxxansi",
+  start_paste: "Bakka kamiyyuu teessoo waraabi, yeroo deebitu Creelbox si eegee argita. Cuqaasi tokko piroofaayilii kee hojiirra jiruun kallattiin gara tarreetti erga; tokko dabaluun filataa foormaatii tarkaanfii-tarkaanfii bana.",
+  start_browse_h3: "Itti daawwadhu",
+  start_browse: "**Daawwannaa**n biraawzara dhugaa tab hedduu qabu kan kallattiin appii keessatti ijaarame dha. Viidiyoo akkuma yeroo kaanii barbaadi, **Buusi** cuqaasi, liinkii kamiyyuu irratti right-click godhi, yookaan karaa sakatta'aa fuulaatiin istiriimota hedduu fudhadhu.",
+  start_hotkey_h3: "Furtuu gabaabaa fayyadami",
+  start_hotkey: "Foddaa osoo hin jijjiirin liinkii kliipboordii kee irra jiru kam iyyuu tarree galchuuf appii kamiyyuu irraa furtuu gabaabaa addunyaa (`Ctrl+Shift+D` / `Cmd+Shift+D`) dhiibi, akka ati dubbisuu itti fuftutti buufanni jalqaba.",
+  screens_h2: "Iskiriinota afuran",
+  screen_url_h3: "URL",
+  screen_url_subtitle: "Liinkii tokkichaa fi gareewwan",
+  screen_url: "Liinkii tokko maxxansiitii Creelbox maal akka achi jiru — viidiyoo tokkicha, tarree taphachiisaa, chaanaalii, yookaan tamsaasa kallattii — dubbisee filannoowwan walsiman siif dhiyeessa. Liinkiiwwan hedduu yeroo tokkotti maxxansiitii irra-deddeebi'oonni ofumaan qulqullaa'u.",
+  screen_explore_h3: "Daawwannaa",
+  screen_explore_subtitle: "Biraawzara kallattii keessaa",
+  screen_explore: "Biraawzara dhugaa tab kallattii qabu: tab tokko dhiistee yeroo deebitu akkuma maramuu fi taphachaa jirutti argita. Viidiyoowwan dhuunfaa yookaan miseensaa faayilii cookie erguu malee fiduuf asitti altokko seeni, dabalataanis fuula ammaatiif sakatta'aa istiriimii qaba.",
+  screen_downloads_h3: "Buufata",
+  screen_downloads_subtitle: "Tarree & sakatta'aa",
+  screen_downloads: "Waan adeemaa jiruu fi xumurame hunda, akka gabatee tartiibeffamuu/barbaadamuu yookaan kaardii bal'aatti agarsiisa. Haala, gosa, yookaan saayitiidhaan calali; sararoota mallatteeffaman irratti gareewwaan hojjedhu; faayiloota barreeffaman, daandiiwwan, fi galmeewwan hin qulqullaa'in paanaalii cinaa keessatti qoradhu.",
+  screen_profiles_h3: "Piroofaayiloota",
+  screen_profiles_subtitle: "Qophiiwwan buufataa olkaa'aman",
+  screen_profiles: "Piroofaayiliin deebii olkaa'ame gaaffii <em>\"kun akkamitti buufamuu qaba?\"</em> jedhuuf kennamu dha — ifa bal'ina, koodeekii, axxiinni, SponsorBlock, galee, fi maqaa faayilii. Hanga 5 gara Baarii Ariifataa URLtti qabsiisi yookaan wanta tarree taphachiisaa tokkoon tokkoof ramadi.",
+  more_screenshots_summary: "Suuraalee iskiriinii dabalataa — URL hedduu, Gulaalaa piroofaayilii, Seensa Daawwannaa, 8K HDR, Muruu & Tiimota",
+  shot_bulk_cap: "Sararoota garee URL hedduu",
+  shot_editor_cap: "Gulaalaa piroofaayilii & mallattoolee maqaa faayilii",
+  shot_explore_cap: "Qajeelfama nageenyaa seensa Daawwannaa",
+  shot_8k_cap: "Filannoo 8K HDR & koodeekii",
+  shot_audio_cap: "Tiraakota sagalee afaanota hedduu",
+  shot_part_cap: "Shigiggoo daangaa & kiliippota boqonnaa",
+  shot_per_item_cap: "Bakka bu'iinsa piroofaayilii wanta tarree taphachiisaa tokkoon tokkoo",
+  shot_themes_cap: "Tiimota Gurraachaa fi Ifaa",
+  can_h2: "Waan inni fiduu danda'u",
+  can_quality_h3: "Suuraa fi sagalee",
+  can_quality_summary: "• Hanga **8K (4320p) / 4K HDR10** 60 fps irratti yookaan 480p–720p walitti qabamaa<br/>• **Suuraa isa caalu (AV1 · VP9)** yookaan **TV smart (MP4 · H.264)**<br/>• Istiriimota YouTube **AI'n guddifaman** durtiidhaan darba<br/>• Isteeriyoo walsimu, sagalee **Surround / Dolby** & tiraakota afaanota hedduu<br/>• **Sagalee qofa** (akkuma jirutti eegame yookaan MP3, M4A, Opus, WAV, FLAC) & axxiinni qofa",
+  can_quality_1: "Hanga **8K (4320p)**, 4K UHD, 1440p, 1080p, 720p fi isaa gadiin",
+  can_quality_2: "**60 fps fi HDR10** akkuma jiranitti eegamu, gonkumaa hin diriirfaman",
+  can_quality_3: "**AV1, VP9 fi H.264** — koodeekii filadhu, yookaan piroofaayiliin tokko haa filatu",
+  can_quality_4: "Tiraakota sagalee **Surround fi Dolby** bakka saayitiin dhiyeessutti",
+  can_quality_5: "Viidiyoo tokko irratti **afaanota sagalee hedduu**, buufannaa tokkoon tokkoof filatama",
+  can_quality_6: "**Sagalee qofa**, akkuma jirutti eegame yookaan gara MP3, M4A, Opus, WAV yookaan FLACtti jijjiirame",
+  can_pick_h3: "Waan fudhattu filachuu",
+  can_pick_summary: "• Viidiyoowwan tokkichaa, Mix, tarreewwan taphachiisaa, chaanaalota & tamsaasa kallattii<br/>• Daangaawwan (fkn. `1–10`), boqonnaalee, muruu sirrii fireemii yookaan tiraakota addaa filadhu<br/>• **Wanta tarree taphachiisaa tokkoon tokkoof piroofaayiloota adda addaa ramadi**<br/>• **SponsorBlock** — akka boqonnaatti mallatteessi yookaan kutaalee ramaddii 7 muri<br/>• Boqonnaalee, metadata, suuraa haguugduu & tarreewwan `.m3u` maksi",
+  can_pick_1: "**Kutaa viidiyoo** — daangaa harkisi, yookaan boqonnaalee filadhu, yeroo fireemii barbaadduutti muruu sirriin",
+  can_pick_2: "**Tarreewwan taphachiisaa fi chaanaalota** — hunda isaa, N jalqabaa, yookaan kan ati mallatteessite",
+  can_pick_3: "**Axxiinni** afaan saayitiin qabu kamiyyuu keessatti, faayilii keessatti makame yookaan cinaa isaa, yeroo wanti biraa hin jirretti barruu ofumaa waliin",
+  can_pick_4: "Kutaalee **SponsorBlock** akka boqonnaatti mallatteeffaman yookaan muramanii bahan",
+  can_pick_5: "**Suuraalee xixiqqaa, boqonnaalee fi metadata** faayilii keessatti barreeffaman",
+  can_where_h3: "Eessa akka deemu",
+  can_where_summary: "• Ga'umsa waliigalaa yookaan bakka bu'iinsa galee piroofaayilii tokkoon tokkoo<br/>• Saab-foldariiwwan piroofaayilii fi tarree taphachiisaa ofumaa tarreewwan `.m3u` waliin<br/>• **Mallattoolee maqaa faayilii 14** (`{title}`, `{uploader}`, `{id}`, `{date}`, `{resolution}`, `{playlist_index}`…)<br/>• Gara galmeewwan wal-keessaatti ofumaan qooduuf bocquu keessatti `/` fayyadami<br/>• Daangaa saffisaa ittisuf turtii gaaffii laafaa & daangaa saffisaa",
+  can_where_1: "Piroofaayilii tokkoon tokkoof galee tokko, yookaan waan hundaaf tokko",
+  can_where_2: "Maqaawwan faayilii bocquu irraa — mata-duree, olkaa'aa, guyyaa, ifa bal'ina, tartiiba",
+  can_where_3: "Tarreewwan taphachiisaa akka galeetti eegaman, `.m3u` cinaa isaanii waliin",
+  can_where_4: "Buufannoowwan hedduu yeroo tokkotti, yoo barbaadde daangaa saffisaa waliin",
+  sites_h2: "Saayitiiwwan",
+  sites_line: "Creelbox **YouTube** fi **saayitiiwwan viidiyoo, sagalee fi tamsaasaa 2,000+ biroo** irraa buusa — Vimeo, Twitch, SoundCloud, Bandcamp, Reddit, Dailymotion fi PeerTube dabalatee. Injiniiwwan `yt-dlp` fi `FFmpeg` yeroo hojii bulfaman kan qindaa'ina sarara ajajaa homaa malee ofumaan appii keessatti haaromfamanin hojjeta.",
+  dl_h2: "Fe'i",
+  dl_requirements: "**Ulaagaalee:** Windows 10/11 (x64) · macOS 13+ (Apple Silicon & Intel) · Linux (AppImage, Flatpak yookaan tar.gz) — Python, FFmpeg, yookaan meeshaaleen CLI hin barbaachisan.",
+  dl_oneline_note: "Iskiriippiin fe'umsaa ijaarsa meeshaa keetiif sirrii ta'e filatee PATH kee irratti kaa'a.",
   dl_platform_col: "Platform",
-  dl_format_col: "Format",
-  dl_oneline_note:
-    "Gosti x86_64 qofa. `curl` hin qabduu? `curl -fsSL` bakka `wget -qO-` fayyadami.",
-  dl_win_scoop:
-    "Scoop filattaa? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`",
-  dl_win_format: "Fayyadu (NSIS) ykn Portable `.exe`",
-  dl_mac_format: "`.dmg` (Intel + Apple Silicon)",
-  dl_linux_format: "`.AppImage` ykn `.flatpak` (sandboxed)",
-  dl_grab: "Baasii haaraa fudhachuu →",
-  dl_pkg_h3: "Package manager fayyadamuun fayyadu",
-  dl_channel_col: "Chaanaalii",
-  dl_command_col: "Ajajaa",
-  dl_win_h3: "Windows: Fayyadu vs Portable",
-  dl_win_col_installer: "NSIS Fayyadu",
-  dl_win_col_portable: "Portable `.exe`",
-  dl_win_r1: "Fayyadu barbaachisa",
-  dl_win_r1_installer: "Eeyyee",
-  dl_win_r1_portable: "Lakki — bakka kamiyyuu irraa oofii",
-  dl_win_r2: "Of-haaromeessa",
-  dl_win_r2_installer: "✅ app keessatti",
-  dl_win_r2_portable: "❌ of-harkaan buusi",
-  dl_win_r3: "Saffisa eegaluu",
-  dl_win_r3_installer: "✅ saffisaa",
-  dl_win_r3_portable: "⚠️ yeroo eegaluu jabinaafi gara jabina qabu",
-  dl_win_r4: "Start Menu tti dabalama",
-  dl_win_r5: "Salphatti maqaa itti haquu",
-  dl_win_r5_portable: "❌ faayila haquu",
-  dl_win_rec:
-    "**Gorsa:** Of-haaromeessaa fi saffisa eegaluu gaaariif NSIS fayyadu fayyadami. Fayyadu hin barbaachifne, reejistrii hin barbaachifne filannoof portable `.exe` fayyadami.",
-  dl_win_smartscreen_h4: "Windows SmartScreen akeekkachiisa",
-  dl_win_smartscreen_intro:
-    'Jalqaba banuu irratti **"Windows protected your PC"** ykn **"Unknown publisher"** arguu dandeessa. Kun `Creelbox-win-x64-Setup.exe` fi `Creelbox-win-x64-Portable.exe` lameeniifuu hojjeta. Creelbox bilisaa fi madda banaa dha, ijaarsonni Windows mallattoo kafaltii hin qabne waliin hin mallatteffamne, kanaafuu SmartScreen mallattoo isaanirratti kaa\'a. Kun Creelbox nageenya hin qabu **jechuuf** of-hordofaan miti. Itti fufuuf:',
-  dl_win_smartscreen_step1: "**More info** cuqaasi.",
-  dl_win_smartscreen_step2: "**Run anyway** cuqaasi.",
-  dl_win_smartscreen_official:
-    "Creelbox fuula GitHub Releases mirkaneessaatii qofa buufi. Faayila marsariitii biraatii argatte ykn namni tokko si erge yoo ta'e, haqii fi ganda mirkaneessaatii faayila haaraa buufi. Koodii madda ummataadhaan banaa waan ta'eef, of irraadhaa sakatta'uu ykn Creelbox of irraadhaa ijaaru dandeessa.",
-  dl_macos_h3: "macOS irratti yeroo jalqabaa eegaluu",
-  dl_macos_warning:
-    "Creelbox ammallee mallattoo hin qabdu, kanaaf macOS Gatekeeper yeroo jalqabaa banuutti akeekkachiisa app miidhame jedhu agarsiisuu danda'a. Kun kan eegamu dha — faayiliiwwan dhugumaan miidhaman jechuu miti.",
-  dl_macos_m1_h4: "Mala Terminal:",
-  dl_macos_step1: "`Creelbox.app` DMG irraa gara `/Applications` harkisi.",
-  dl_macos_step2:
-    "Terminal baniitii `sudo xattr -dr com.apple.quarantine /Applications/Creelbox.app` hojjedhu.",
-  dl_macos_step3: "`open /Applications/Creelbox.app` hojjedhu.",
-  dl_macos_step4:
-    "Daandiin app adda yoo ta'e, `/Applications/Creelbox.app` bakka itti feeteen bakka buusi.",
-  dl_macos_step5:
-    "`sudo` yoo gaafate jecha darbii Mac kee galchi.",
-  dl_macos_after:
-    "Quarantine erga haqamee booda Creelbox akka idileetti ni banama.",
-  dl_macos_m2_h4: "Mala Terminal:",
-  dl_macos_note:
-    "Ijaarsi macOS CI irratti Apple Silicon fi Intel runners irratti hojjetama. Rakkoo yoo qabaatte, maaloo [gaaffii bani](../../issues) — yaada fayyadamtootaa macOS irraa yeroo hedduu qabxii qormaata macOS murteessa.",
-  dl_linux_h3: "Linux irratti yeroo jalqabaa eegaluu",
-  dl_linux_intro:
-    "AppImages kallattiin oofuu — fayyadu hin barbaachisu. Faayila akka hojjetu galchuuf qofa mallattaa itti kaa'uun barbaachisa.",
-  dl_linux_m1_text:
-    "**Bulchiinsa faayilaa:** `.AppImage` mirga-cuqaasi → **Properties** → **Permissions** → **Allow executing file as program** dandeessisi, erga lama-cuqaasi.",
-  dl_linux_m2_h4: "Terminal:",
-  dl_linux_fuse_text: "Eegaluun yoo ammallee fashale, osoo hin fe'in isa yaasi — paakejiin FUSE hin barbaachisu:",
-  dl_linux_targz_h4: "Taarboolii salphaa (FUSE hin barbaachisu, ijaarsi hin barbaachisu):",
-  dl_linux_targz_text: "Ijaarsi `.tar.gz` isuma appii sanaa haguuggii AppImage malee — bakka feete baasii yaasi. Ijaarsis ta'e paakejiin FUSE hin barbaachisu.",
-  dl_linux_arch_note: "**Buufannoowwan Linux fuula gadhiisaa irra jiran x86_64 qofaaf.** Maashinoota ARM64 (Raspberry Pi, Asahi Linux) irratti Flatpak ni ijaarama garuu yeroo eegalu `bwrap: execvp ldconfig: Exec format error` jedhee kufa.",
-  dl_warning_h3: "Maaliif akeekkachiisa arguu dandeessa",
-  dl_warning_p1:
-    "Creelbox madda banaa fi hayyama GPLv3 qaba. Ijaarsonni Windows fi macOS **mallattoo hin qaban** — ragaaleen Apple Developer ID fi Windows EV mallattoo koodii kafaltii waggaatti dhibba doolara baay'ee waan gaafataniif, pirojektiin self-funded baasii kana mataa isaarraa kafala. Mallattoo sana malee, Windows SmartScreen fi macOS Gatekeeper yeroo jalqabaatti si akeekachisuu. Akeekkachiisni kun *siistamni kee maxxantiisa hin beeku* jechuudha — Creelbox malwaare dha jechuuf miti.",
-  dl_warning_p2:
-    "Haala sadii Creelbox ofii keetiin mirkaneessuuf, kutaa cimina irraa cimina gaditti:\n\n- **Koodii madda dubbisi.** Sarara hundi [GitHub](https://github.com/MFayizE/Creelbox) irratti jira fi [madda irraa ijaaruuf](#tech) ni danda'ama.\n- **SHA256 mirkaneessi.** Faayila kee [`SHA256SUMS`](../../releases/latest) maxxanfame walitti bira qabbi — armaan gadii [Buufannoo kee mirkaneessi](#verify) ilaali.\n- **Sakattaa miilaafi baasii.** Faayila [VirusTotal](https://www.virustotal.com) irratti fe'i.",
-
-  dl_win_first_h3: "Windows yeroo jalqabaa eegaluu",
-  shot_smartscreen_more_alt:
-    'SmartScreen "Windows protected your PC" dialog with the "More info" link highlighted',
-  shot_smartscreen_run_alt:
-    'SmartScreen dialog after expanding More info, showing the "Run anyway" button',
-  dl_win_defender_h4:
-    "Windows Defender faayila mallattaa itti kaa'e ykn haqe yoo ta'e",
-  dl_win_defender_p:
-    "Heuristics Defender sometimes flag unsigned NSIS installers fi Electron portables akka shakkisiisoo. Defender `Creelbox-win-x64-Setup.exe` ykn `Creelbox-win-x64-Portable.exe` karantinii keessa kaa'e yoo ta'e, **Windows Security → Virus & threat protection → Protection history** irraa deebi'i, erga Creelbox executable **Manage settings → Add or remove exclusions** jalatti wantoota hayyamamaniitti dabalii. SmartScreen wajjin akkuma, kasaara mallattoo maxxantii dhabuu irraa dhufa, malwaare argamuuurraa miti.",
-
-  dl_macos_first_h3: "macOS yeroo jalqabaa eegaluu",
-  dl_macos_intro:
-    "Creelbox ammallee macOS'f mallattoo hin qabdu, kanaaf Gatekeeper erga DMG irraa feete booda diyalogii sodaachisaa *\"Creelbox.app is damaged and can't be opened\"* agarsiisuu danda'a. Ergaan kun macOS app mallattoo hin qabne quarantine keessa kaa'e jechuu dha; faayiliiwwan app dhugumaan miidhaman jechuu miti. macOS ammaa irratti furmaanni amanamaan Terminal dha:",
-  dl_macos_sequoia_h4: "Furmaata Terminal kan macOS ammaa",
-  dl_macos_sequoia_intro:
-    "Creelbox gara Applications erga garagalchitee booda Terminal fayyadami:",
-  dl_macos_sequoia_step1:
-    "`Creelbox.app` DMG ramadame irraa `/Applications` tti harkisi.",
-  dl_macos_sequoia_step2:
-    "Terminal baniitii ajajoota lamaan kana hojjedhu:",
-  dl_macos_sequoia_step3:
-    "Creelbox banuuf `open /Applications/Creelbox.app` hojjedhu.",
-  dl_macos_sequoia_step4:
-    "Daandiin app adda yoo ta'e, `/Applications/Creelbox.app` bakka itti feeteen bakka buusi.",
-  dl_macos_sonoma_h4: "Furmaata Terminal kan macOS durii",
-  dl_macos_sonoma_step1:
-    "`Creelbox.app` DMG ramadame irraa `/Applications` tti harkisi.",
-  dl_macos_sonoma_step2:
-    "Terminal baniitii `/Applications/Creelbox.app` irraa quarantine haqi.",
-  dl_macos_sonoma_step3:
-    "Quarantine erga haqamee booda Creelbox Terminal ykn Finder irraa bani.",
-  dl_macos_damaged_h4:
-    "Furmaata quarantine Gatekeeper",
-  dl_macos_damaged_p:
-    "Ajajni jalqabaa kopi Creelbox kan feete irraa amala quarantine haqa. Inni lammaffaa app banuu dha. `sudo` jecha darbii Mac kee gaafachuu danda'a; Terminal yeroo barreessitu mallattoo hin agarsiisu.",
-  dl_macos_arch_note:
-    "**Apple Silicon vs Intel:** Mac M-series (M1 / M2 / M3 / M4) irratti, `arm64` DMG buusi. Intel Macs irratti, `x64` DMG buusi. Ijaarsaa dogoggora oofuu Rosetta fayyadamuudhaan hojjeta garuu ifa gadi bu'aa.",
-
-  dl_linux_first_h3: "Linux yeroo jalqabaa eegaluu",
-  dl_linux_appimagelauncher:
-    "**Walitti makoo desktop filannoo:** [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher) yeroo tokkoo fayyadi, AppImage lama-cuqaaste kamiyyuu launcher menu keessatti of-dursuudhaan galmeeffama — faayila `.desktop` harkaan barbaachisu hin jiru.",
-
-  dl_verify_h3: "Buufannoo kee mirkaneessi (SHA256)",
-  dl_verify_intro:
-    "Baasii hundi faayila `SHA256SUMS` binary waliin maxxansa. Buufannoon kee darbuu ykn dabsuu hin qabne mirkaneessuuf, faayila naannoo keessatti hash godhi fi sarara `SHA256SUMS` walitti bira qabbi. Fuula baasii haaraa bani → **Assets** → `SHA256SUMS` buusi.",
-  dl_verify_win_label: "Windows (PowerShell or Command Prompt):",
-  dl_verify_mac_label: "macOS (Terminal):",
-  dl_verify_linux_label: "Linux (Terminal):",
-  dl_verify_vt_text:
-    "Sakattaa malwaare miilaafi baasii barbaaddaa? Faayila [VirusTotal](https://www.virustotal.com) irratti fe'i. Mallattoo heuristic yeroo muraasaa injinii xiqqaa irraa arguu Electron apps mallattoo hin qabne bira darbaa; injinii gurguddoo irraa arguu bal'aa rakkoo dhugaa ta'a.",
-
-  dl_pm_intro:
-    "Durumaa package manager fayyadamtaa? Karaa buufannoo harkaa darbuu dandeessa.",
-
-  privacy_p1:
-    "Buufannoonni kallattiin [yt-dlp](https://github.com/yt-dlp/yt-dlp) fayyadamuudhaan YouTube irraa foldera filatteetti darbamu — miila-seerri hunduu sarara servera sadarkaa-sadaffaa tokko keessa darbuu hin qabu. Seenaa ilaaluu, seenaa buufannoo, URLs, fi qabiyyee faayilaa meeshaa kee irratti hafu.",
-  faq_q1: "Dhuguma bilisaa dha?",
-  faq_a1:
-    "Eeyyee — hayyama GPLv3, sadarkaa kafaltii hin jiru, amaloota dhorkamuun hin jiru.",
-  faq_q11: "Creelbox GUI yt-dlp biroo irraa akkamitti adda ta'a?",
-  faq_a11:
-    "GUI yt-dlp bilisaa baay'een wraapperoota hidhaa qofa fudhatanii dha. Creelbox **Daawwannaa** dabala, biraawzara app keessatti ijaarame kan YouTube ykn marsariitii biraa banu: hidhaa utuu hin garagalchin ilaaltee buufatta, viidiyoowwan akkaawuntiin kee ilaaluu danda'u, akka viidiyoowwan dhuunfaa kee fi tarreewwan Booda Ilaali fi Jaallatamte kee, kuukkii utuu hin baasin buufachuuf achitti altokko seenta. [Maaliif Creelbox](#why) ilaali.",
-  faq_q2: "Qulqullina viidiyoo maal buusuu danda'a?",
-  faq_a2:
-    "YouTube tajaajiluu danda'u: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p, sagalee qofas. 60 fps fi HDR streams akka jiranitti eegamu, buufanni tarkaanfii tarkaanfiinis ifa bal'ina tokkoon tokkoon irratti AV1, VP9 ykn H.264 akka filattu si dandeessisa.",
-  faq_q3: "Sagalee qofaa MP3 akka ta'uun baasuu danda'aa?",
-  faq_a3:
-    "Eeyyee. Menu format keessaa *audio qofa* filadhu, booda MP3, M4A/AAC, Opus yookaan WAV filadhu.",
-  faq_q4: "Viidiyoowwan akkaawuntii YouTube barbaadan akkamitti buufadha?",
-  faq_a4: "Tabii Daawwannaa keessatti altokko seeni. Yeroo sana Creelboxn viidiyoowwan akkaawuntiin kee ilaaluu danda'u buufachuu danda'a: viidiyoowwan dhuunfaa kee, viidiyoowwan umuriin daangeffaman yoo akkaawuntiin umuriin isaa mirkanaa'e, akkasumas tarreewwan Booda Ilaali fi Jaallatamte kee. Seensa sana yeroo buufannaan karaa akkaawuntiin sirreessuu danda'uun hin milkoofnetti qofa fayyadama; kan hafe hundi akka duraan buufama. Kun filannoo **Seensa Daawwannaa** dha, qindoomina kuukkii keessatti jalqabaatti tarreeffamee Kan Gorfamu jedhamee mallatteeffame, Creelboxn immoo yeroo jalqabaaf Daawwannaa banattu siif filata. Wiki yt-dlp [automatic akkaawuntii seenaan irratti hundaa'e akkaawuntii Google mallatteessisuu danda'a](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies) jedha; kanaaf akkaawuntiin lammaffaan filannoo nageenya caalu dha.",
-  faq_q5: "YouTube waan tokko jijjiirte itti fufaa hojeta?",
-  faq_a5: "yt-dlp yeroo eegaluu irratti ofumaan haaromfama, fi Creelbox yeroo YouTube waan tokko jijjiirtu ariitiidhaan sirreessa erga. Buufannaan seensa yoo barbaade, Creelbox yoo Daawwannaa keessatti seentee jirta seensa Daawwannaa kee fayyadama, kuukkiin faayila ykn biraawzara irraa immoo qindoomina kuukkii keessatti ni argama.",
-  faq_q6: "Creelbox afaan meeqa keessatti argamu?",
-  faq_a6:
-    "Afaanota {{LANG_COUNT}} battalumatti ni argatta: {{LANG_NAME_LIST}}. Creelbox yeroo jalqaba banamu afaan sirna hojii kee ofumaan adda baasa, akkasumas filataa afaanii toolbar keessa jiru irraa yeroo kamiyyuu jijjiiruu dandeessa. Runtime locale JSON src/shared/i18n/locales/ keessa jira, katalogiin PO hiiktotaaf ammoo i18n/locales/ keessa jira — gumaachuuf GitHub irratti PR bani.",
-  faq_q7: "Waan biraa fayyadu barbaachisaa?",
-  faq_a7:
-    "Lakki. yt-dlp, ffmpeg fi ffprobe jalqaba banuu irratti ofumaan buufamanii meeshaa kee irratti kuufamu. Sana booda qindaaʼinni dabalataa hin barbaachisu.",
-  faq_q8: "Playlist ykn chaanaalii guutuu buusuu danda'aa?",
-  faq_a8:
-    "Eeyyee — lamaan isaaniiyyuu. URL playlist ykn channel maxxansi (fkn. `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); galfata meeqa akka sakatta’u filadhu, ergasii tarree guutuu queue godhi ykn viidiyoo addaa filadhu. Filtraroonni guyyaa gara fuulduraatti dhufu.",
-  faq_q9: 'macOS "app miidhaameera" jedha — maal godhaa?',
-  faq_a9:
-    "Sun macOS Gatekeeper app mallattoo hin qabne dhorku, miidhaa dhugaa miti. Ajajoota Terminal quarantine haquu fi Creelbox banuuf [macOS first launch](#macos-first-launch) ilaali.",
-  faq_q10: "Viidiyoo YouTube buusuu seeraa dha?",
-  faq_a10:
-    "Biyya keetiin fi waan ati buufattuun kan murtaa'u. Qabiyyee ati abbaa qabeenyaa itti taate, qabiyyee buufachuuf hayyama qabu, ykn qabiyyee seerri biyya keetii akka kooppii godhitu si eeyyamu qofa buufadhu. [Dambii Tajaajilaa](https://www.youtube.com/t/terms) YouTube fi seera mirga-qopheessaa naannoo keetii hordofuuf ati itti gaafatamtummaa qabda. [Haala fayyadamaa](#terms) ilaali.",
-  plan_intro: "Amma iyyuu karoorfame — tilmaamaan tartiiba dursaatiin:",
-  plan_col1: "Amalli",
-  plan_col2: "Ibsa",
-  plan_r1_name: "**Playlist & chaanaalii hojjettoota**",
-  plan_r1_desc: "Yeroo playlist ykn channel sakatta’an filtraroota guyyaa",
-  plan_r2_name: "**Filannoo track sagalee YouTube**",
-  plan_r2_desc:
-    "Yoo YouTube track sagalee heddu dhiyeesse, filannoo track afaan dubbii app guutuu keessatti kaa’i; profile tokkoon tokkoon isaatti override godhi",
-  plan_r3_name: "**Deebisanii yaaluun deebisuu cimaa**",
-  plan_r3_desc:
-    "Buufannoowwan walitti hidhamiinsa internetii hin tasgabboofne ykn rakkoo qabuun citeef karaa retry haaraa",
-  plan_r4_name: "**Drawer download manager guutuu**",
-  plan_r4_desc:
-    "Queue drawer gara manager guutuutti guddisuu, items queue keessa jiranif destination folder jijjiiruu dabalatee",
-  plan_r5_name: "**Buufannoo yeroo qabamee**",
-  plan_r5_desc: "Queue yeroo qindaawaa irratti eegali (halkaniidhumaan hojeti)",
-  plan_r9_name: "**Paakeejii AUR**",
-  plan_r9_desc: "Arch Linux fi Omarchy irratti `yay -S creelbox-bin` fayyadamuun fe'i",
-  plan_cta:
-    "Amala yaaddetee jirtaa? [Gaaffii bani](../../issues) — galchiin hawaasaa dursa murteessa.",
+  dl_format_col: "Buusi",
+  dl_notes_col: "Yaadannoo",
+  dl_win_package_note: "Fe'aa NSIS idilee (`Setup.exe`) yookaan Portable fe'uu hin barbaadne (`.exe`).",
+  dl_mac_package_note: "Gara `Applications` harkisi (Apple Silicon & Intel), yookaan karaa Homebrew cask fe'i.",
+  dl_linux_package_note: "AppImage (`chmod +x`), paakeejii Flatpak, yookaan kuusaa `.tar.gz` socho'aa.",
+  dl_cli_summary: "Ajajawwan Homebrew fi fe'aa sheelii sarara-tokkoo",
+  dl_grab: "Gadhiisa haaraa argadhu",
+  dl_win_first_h3: "Windows: jalqaba banuu",
+  dl_win_smartscreen_intro: "Creelbox ammaaf mallattoo koodii hin qabu, kanaafuu Windows SmartScreen yeroo jalqabaaf si akeekkachiisa. **More info** filadhu, itti aansuun **Run anyway**. Cheeksamoonni gadhiisa tokkoon tokkoo waliin maxxanfaman osoo hin hojjechiisin dura faayilii mirkaneeffachuuf si dandeessisu.",
+  dl_macos_first_h3: "macOS: jalqaba banuu",
+  dl_macos_first: "Homebrew cask kana siif hojjeta. Yoo `.dmg` kallattiin buufte, macOS appiin kun mirkanaa'uu hin danda'u jedha; Finder irraa **Control-click → Open** tiin bani, yookaan mallattoo quarantine haqi:",
+  dl_linux_first_h3: "Linux: jalqaba banuu",
+  dl_linux_first: "AppImage bitii hojjetu (`chmod +x`) barbaada. Ijaarsonni Flatpak fi tar.gz akkuma jiranitti hojjetu. Wayland irratti, Creelbox saanduqa faayiliitiif poortaalii fayyadama.",
+  shot_smartscreen_more_alt: "Windows SmartScreen, kan More info irratti calaqqifame",
+  shot_smartscreen_run_alt: "Windows SmartScreen, kan Run anyway irratti calaqqifame",
+  privacy_h2: "Icciitii",
+  privacy_tip_title: "Uumamaan duraan dhuunfaa.",
+  privacy_tip_body: "Creelbox herrega fayyadamaa, beeksisa, fi hordoffii hin qabu. Buufannoowwan, piroofaayiloonni, fi tajaajiloonni biraawzara Daawwannaa kee sirriitti meeshaa kee mataa keetii irratti hafu.",
+  privacy_1: "**Osoo hin gaafatin homtuu hin bahu.** Tiraafikiin Creelbox durtiidhaan uumu saayitiiwwan ati itti akeektu qofatti, fi haaromsa mataa isaa fi meeshaalee yeroo hojii `yt-dlp` / `FFmpeg` f gara GitHub qofa.",
+  privacy_2: "**Dhahannaa maqaa-malee fedhii irratti hundaa'e (durtiidhaan cufaa):** Yoo *Qindaa'inoota → Amala* jalatti baname, guyyaatti ergaa vershinii appii, karaa fe'umsaa, OS, afaan, biyya, fi fayyaa qindaa'ina injinii qofa qabu erga — **gonkumaa ID, URL, mata-duree viidiyoo, yookaan maqaa faayilii hin ergu**.",
+  privacy_3: "**Seensota addaan qoodamanii hafu.** Tajaajiloonni Daawwannaa keessaa piroofaayilii biraawzaraa addaan bahe disikii irra jiru keessa jiraatu; Creelbox gonkumaa hin dubbisu, hin waraabu, yookaan ol hin kaawu.",
+  privacy_4: "**Kuusaan kee faayiloota qullaa dha.** Haalli tarree fi piroofaayiloonni galee daataa fayyadamaa kee keessa taa'u; balleessiitii Creelbox ni dagata. *Faayilii qorannoo olkaa'i* osoo galmee hin hidhin dura maqaa fayyadamaa/daandii OS kee irraa haqa.",
+  privacy_warn_title: "Beeksisa herregaa yeroo Cookies / Seensa Daawwannaa fayyadamtu:",
+  privacy_warn_body: "Saayitiiwwan akka YouTube herregota cookies isaanii meeshaalee buufataatiin fayyadaman mallatteessuu — fi yeroo tokko tokko daangessuu — danda'u. Viidiyoowwan dhuunfaa yookaan umuriin daangeffamaniif Daawwannaa keessatti yoo seente, yeroo danda'amutti herrega lammaffaa fayyadami.",
+  faq_h2: "Gaaffilee",
+  faq_q1: "yt-dlp yookaan FFmpeg ofuma kootiin fe'uun na barbaachisaa?",
+  faq_a1: "Lakki. Creelbox yeroo jalqabaa irratti lamaanuu ni fida, akkasumas yt-dlp ofumaan haaraa ta'ee eega. FFmpeg altokko fe'amee haaromsa keessa ni tura.",
+  faq_q2: "Maaliif biraawzarri buufataa keessa jira?",
+  faq_a2: "Sababiin isaas viidiyoowwan tokko tokko herrega isaan arguu danda'uuf qofa waan jiraniif, akkasumas viidiyoo barbaaduun teessoo isaa waraabuu caalaa salphaa waan ta'eef. Daawwannaa keessatti seenuun Creelbox faayilii cookie osoo hin ergin viidiyoowwan dhuunfaa kee, tarreewwan Booda ilaali fi Jaallataman akka fidu dandeessisa.",
+  faq_q3: "Herregni lammaffaan yaada gaarii dhaa?",
+  faq_a3: "YouTube f, eeyyee. Herrega tokko irraa baay'inaan buusuun xiyyeeffannoo itti harkisuu danda'a. Creelbox sababa kanaaf fayyadama jalqabaa irratti herrega lammaffaa gorsa, filannoonis kan keeti.",
+  faq_q4: "Yeroo saayitiin tokko jijjiiramu ni cabaa?",
+  faq_a4: "Yeroo tokko tokko, yeroo gabaabaaf. Kan walsimsiisu yt-dlp dha, Creelboxis ofumaan haaraa ta'ee waan eeguuf, cabiinsi baay'een haaromsa appii malee ofumaan sirraa'u.",
+  faq_q5: "Maaliif \"Suuraa isa caalu\" (AV1 / VP9) yeroo tokko tokko QuickTime yookaan TVwwan moofaa keessatti hin taphatu?",
+  faq_a5: "AV1 fi VP9 hamma faayilii xiqqaan qulqullina qaraa dhiyeessu, akkasumas VLC, mpv fi biraawzaroota ammayyaa keessatti qulqullinaan taphatu. TVwwan moofaa, QuickTime, yookaan gulaaltota viidiyoo irratti walsimsiisa mirkanaa'eef piroofaayilii **TV smart (MP4 · H.264)** kamiyyuu filadhu.",
+  faq_q6: "Tarreewwan taphachiisaa gurguddoo irratti sagalee qofa fudhachuu yookaan daangaa saffisaa hambisuu nan danda'aa?",
+  faq_a6: "Eeyyee — sagalee akkuma jirutti baasi yookaan suuraa haguugduu fi taagota makaman waliin gara MP3, M4A, Opus, WAV, yookaan FLACtti jijjiiri. Tarreewwan taphachiisaa gurguddaaf, *Qindaa'inoota → Neetworkii* jalatti **Buufata laafaa** *Walsimu* yookaan *Of-eeggannaa* irra kaa'i, *Buufata yeroo tokkotti* ammoo gadi aanaa (1–2) eegi.",
+  faq_q7: "Appiin kun afaanota meeqa dubbata?",
+  faq_a7: "Fuulli isaa afaanota {{LANG_COUNT}} tti hiikameera, akkasumas durtiidhaan sirna kee hordofa.",
+  faq_q8: "Kun seera qabeessaa?",
+  faq_a8: "Waan mirga qabaachuu isaa qabdu buusuun seera qabeessa. Waan hin qabne buusuun miti, meeshaan tokkollees kana hin jijjiiru. Haalawwan gadii ilaali.",
+  trouble_h2: "Yeroo wanti tokko dogoggoraa ta'u",
+  trouble_intro: "1. **Galmee sararaa qoradhu:** Iskiriinii *Buufata* irratti, wanta kufe filadhuutii ergaa injinii sirrii ilaaluuf paanaalii sakatta'aa mirgaa keessatti tab **Galmeewwan** bani.\n2. **Faayilii qorannoo olkaa'i:** Vershinootaa fi galmeewwan dhiyoo daandii galee fayyadamaa kee irraa haqame waliin walitti qabuuf gara *Qindaa'inoota → Amala → Faayilii qorannoo olkaa'i* deemi.\n3. **Dhimma bani:** Dafnee akka irra deebinee mirkaneessinuu fi sirreessinuuf hidhaa sana [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) irratti maxxansi.",
+  trouble_terminal_summary: "Galmee ka'umsaa bal'aaf terminal irraa jalqabi (<code>--enable-logging --v=1</code>)",
+  trouble_logs_note: "Faayilii uumame yookaan bu'aa terminalii gabaasa rakkoo keetti maxxansi.",
+  tech_h2: "Keessa isaa",
   tech_content: TECH_CONTENT,
-  support_h2: "Creelbox Deggeri",
-  support_line: "Creelbox bilisa fi hayyama GPLv3 jala jira — beeksisni hin jiru, hordoffiin hin jiru, fooyya'iinsi kaffaltiin hin jiru. Yoo yeroo siif qusate, guddina isaa Bitcoin, Tron ykn Ethereum'iin deggeruu dandeessa: teessoowwan [DONATE.md](DONATE.md) keessa jiru, innis madda ofiisaa qofa. Creelbox gonkumaa teessoo iimeeliidhaan ykn ergaa kallattiitiin siif hin ergu. Repoo'f urjii kennuun, dogoggora gabaasuu fi hiikkaa fooyyessuun hammuma sana gargaara.",
-  tos_h2: "Hayyama fayyadamuu",
-  tos_note:
-    "Creelbox meeshaa fayyadama dhuunfaa, dhoksaa qofaaf. Buufannoonni kee Dambii Tajaajilaaf YouTube [Terms of Service](https://www.youtube.com/t/terms) fi seeraa mirga-qopheessaa naannoo keetii wajjin walsimuu mirkaneessuu qofaaf itti gaafatamaa taata. Creelbox fayyadamuudhaan mirgaa hin qabne qabiyyee buusuu, haaromsu, ykn raabsuu hin godhin. Guddiftoonni misooma dogoggoraa kamiifis itti gaafatamu hin qaban.",
-  footer_credit:
-    'GPLv3 · Qalbii fi qormaata <a href="https://github.com/MFayizE">@MFayizE</a> tiin hojjetame',
+  contrib_h2: "Gumaachuu",
+  contrib_line: "Gabaasni dogoggoraa, hiikni (afaanota {{LANG_COUNT}}), miidhaginni UI, fi pull requestoonni simatamoo dha. Komitiiwwan baramaa, kutaalee changelog, seerota PR Afaan Ingilizii qofaa, fi sakatta'iinsota barbaachisan ilaaluuf [`CONTRIBUTING.md`](CONTRIBUTING.md), caasaa koodiif ammoo [`AGENTS.md`](AGENTS.md) dubbisi.",
+  tos_h2: "Haalawwan fayyadamaa &amp; Hayyama",
+  tos_note: "Creelbox meeshaa deeskitooppii kaayyoo waliigalaa fayyadama dhuunfaatiif oolu dha. Waan ittiin buuftuu fi mirga qabaachuu kee — haalawwan saayitii fi seera mirga waraabbii bakka jiraattuu dabalatee — deebisuun kan keeti. Hojii mirga hin qabne waraabuu yookaan raabsuuf itti hin fayyadamin; qopheessitoonni dogoggoraan fayyadamuuf itti gaafatamummaa hin fudhatan.",
+  license_h2: "Hayyama",
+  license_note: "[**GNU General Public License v3.0 or later (GPLv3)**](LICENSE) jalatti gadhiifame — bilisa, madda banaa, fi kan kee ta'ee tura. Creelbox akka damee piroojektii GPLv3 Antonio Orionus hojjetee jalqabe, beeksisawwan mirga waraabbii isaas akka hayyamni sun gaafatutti `LICENSE` fi `THIRD_PARTY_NOTICES.txt` keessa turu; Creelbox piroojektii sana miti, mallattoo isaa tokkollee hin baatu, abbaa isaatiinis hin deeggaramu yookaan hin tumsamu. Dogoggorri as jiran [kuusaa kana](https://github.com/MFayizE/Creelbox/issues) keessatti ilaalamu.",
+  back_to_top: "↑ Gara gubbaatti deebi'i",
+  footer_credit: "GPLv3 · <a href=\"https://github.com/MFayizE\">@MFayizE</a> tiin hojjetame",
 };

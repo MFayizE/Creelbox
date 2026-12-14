@@ -1,10 +1,14 @@
 {
 	"about": {
 		"button": "Par lietotni",
+		"forkNotice": "Veidots uz Antonio Orionus GPLv3 projekta bāzes. Neatkarīgs no tā, un tā autors to nav apstiprinājis.",
 		"githubLink": "GitHub",
-		"licenseLine": "GPLv3 · autors Antonio Orionus",
+		"headlineSubtitle": "Lejupielādētājs ar iebūvētu pārlūku",
+		"licenseLine": "GPLv3 · autors Mohamed Fayis Elayodath",
+		"meta": "Versija {{version}} • Bezmaksas un atvērtā koda • Windows, macOS un Linux",
 		"openTitle": "Par Creelbox",
-		"tagline": "Ātrs un draudzīgs lejupielādētājs YouTube un vairāk nekā 2000 citām vietnēm.",
+		"reportIssue": "Ziņot par problēmu",
+		"tagline": "Ielīmējiet saiti vai atveriet to pārlūkā. YouTube un vairāk nekā 2000 citām vietnēm.",
 		"thirdPartyNotices": "Skatīt trešo pušu paziņojumus",
 		"websiteLink": "Vietne"
 	},
@@ -20,8 +24,6 @@
 		"feedbackNudge": "Patīk Creelbox? Labprāt uzzinātu jūsu domas! 💬",
 		"logs": "Žurnāli",
 		"saveDiagnostics": "Saglabāt diagnostikas failu",
-		"saveDiagnosticsDescription": "Ievieto žurnālus un lietotnes datus vienā failā mapē Lejupielādes, kas ir gatavs pievienošanai GitHub problēmai. Jūsu lietotāja mapes nosaukums tiek noņemts; video saites un nosaukumi paliek.",
-		"styleHint": "Jaunums: šeit izvēlieties Aurora vai Minimal",
 		"theme": "Motīvs",
 		"zoomIn": "Tuvināt",
 		"zoomOut": "Tālināt"
@@ -58,16 +60,6 @@
 			"reload": "Pārlādēt"
 		}
 	},
-	"donate": {
-		"copied": "Nokopēts!",
-		"copyAddress": "Kopēt adresi",
-		"description": "Creelbox ir bezmaksas un atvērtā koda, bez reklāmām un maksas līmeņa. Ziedojumi ir brīvprātīgi un neietekmē attīstības plānu.",
-		"footerLabel": "Ziedot",
-		"footerTooltip": "Atbalstīt Creelbox",
-		"qrAlt": "{{coin}} ziedojumu adreses QR kods",
-		"title": "Atbalstīt Creelbox",
-		"warning": "Kriptovalūtu maksājumi ir neatgriezeniski. Sūtiet tikai norādītajā tīklā un salīdziniet visu adresi."
-	},
 	"errors": {
 		"noSubtitlesIn": "Šim video nav subtitru valodās: {{languages}}.",
 		"ytdlp": {
@@ -79,6 +71,7 @@
 			"geoBlocked": "Šis videoklips jūsu reģionā nav pieejams.",
 			"ipBlock": "Vietne bloķē pieprasījumus no šī savienojuma. Mēģiniet vēlreiz vēlāk.",
 			"loginRequired": "Šim videoklipam nepieciešams pierakstīts konts.",
+			"mediaUrlRefused": "Vietne noraidīja multivides saiti pēc lapas nolasīšanas, kas parasti nozīmē, ka saite ir beigusies vai ieguvējs ir novecojis. Mēģiniet vēlreiz, lai iegūtu jaunu; ja tas turpina neizdoties, atjauniniet yt-dlp sadaļā Iestatījumi.",
 			"missingDependency": "Creelbox neatrada FFmpeg vai FFprobe. Palaidiet iestatīšanu vēlreiz vai norādiet FFmpeg atrašanās vietu, tad mēģiniet lejupielādi vēlreiz.",
 			"network": "Tīkla kļūda. Pārbaudiet savienojumu un mēģiniet vēlreiz.",
 			"noSubtitles": "Šim video nav subtitru pieprasītajās valodās.",
@@ -101,6 +94,21 @@
 			"proxyTitle": "Sadaļa Izpēte nevar izveidot savienojumu caur jūsu starpniekserveri",
 			"retry": "Mēģināt vēlreiz"
 		},
+		"home": {
+			"body": "Pārlūkojiet bez reklāmām lietotnē Creelbox. Ar peles labo pogu noklikšķiniet uz jebkura video, atskaņošanas saraksta vai Short, lai to lejupielādētu ar savu aktīvo profilu.",
+			"dial": {
+				"archive": "Filmas, koncerti un uzstāšanās",
+				"bandcamp": "Pilni albumi un FLAC",
+				"dailymotion": "HD tiešraižu straumes",
+				"reddit": "Video ar apvienotu audio",
+				"soundcloud": "Seti, miksi un bezzudumu audio",
+				"twitch": "Iepriekšējās pārraides un klipi",
+				"vimeo": "4K ProRes un kino",
+				"youtube": "Video, Shorts un miksi"
+			},
+			"titleAccent": "2000+ atbalstītu vietņu",
+			"titleLead": "Izpēte"
+		},
 		"linkCallout": {
 			"body": "Ar peles labo pogu noklikšķiniet uz jebkuras video, atskaņošanas saraksta vai kanāla saites lapā, lai lejupielādētu to ar aktīvo profilu, izvēlētos citu profilu vai atvērtu soli pa solim norisošo plūsmu.",
 			"title": "Ar peles labo pogu noklikšķiniet uz saites, lai to lejupielādētu"
@@ -114,6 +122,7 @@
 				"uploads": "Lejupielādēt kanāla augšupielādētos video fonā",
 				"watchLater": "Lejupielādēt “Skatīties vēlāk” fonā"
 			},
+			"chooseFromList": "Izvēlieties, ko lejupielādēt…",
 			"copyLink": "Kopēt saiti",
 			"downloadFirst": "Lejupielādēt pirmos {{count}}",
 			"downloadThisVideo": "Lejupielādēt šo video · {{profileName}}",
@@ -145,7 +154,6 @@
 			"useExplore": "Izmantot pierakstīšanos sadaļā Izpēte"
 		},
 		"settings": {
-			"description": "Pārlūkojiet YouTube vai jebkuru citu vietni Creelbox iekšienē un pierakstieties, lai piekļūtu videoklipiem, kuriem nepieciešams konts.",
 			"idleUnload": "Atbrīvot atmiņu prombūtnes laikā",
 			"idleUnloadDescription": "Pēc 5 minūtēm citā cilnē aizver YouTube sākumlapu vai meklēšanas lapu. Atgriežoties tā tiek pārlādēta, kas aizņem dažas sekundes.",
 			"searchEngine": "Meklētājprogramma",
@@ -156,14 +164,41 @@
 			"signOutConfirm": "Izrakstīties",
 			"signOutConfirmBody": "Tas dzēš jūsu pierakstīšanās datus un pārlūkošanas datus sadaļā Izpēte visās vietnēs. Lejupielādes, kurām nepieciešams konts, neizdosies, līdz pierakstīsities vēlreiz.",
 			"signOutConfirmTitle": "Izrakstīties no sadaļas Izpēte?",
-			"signOutDescription": "Dzēš jūsu pierakstīšanās datus un pārlūkošanas datus sadaļā Izpēte visās vietnēs.",
-			"title": "Izpēte"
+			"signOutDescription": "Dzēš jūsu pierakstīšanās datus un pārlūkošanas datus sadaļā Izpēte visās vietnēs."
+		},
+		"sniffer": {
+			"activeProfile": "Aktīvais profils",
+			"detected_one": "Atrasts {{count}}",
+			"detected_other": "Atrasti {{count}}",
+			"detected_zero": "Atrasti {{count}}",
+			"empty": "Šajā lapā netika atrasts nekas atskaņojams.",
+			"failed": "Neizdevās nolasīt šo lapu.",
+			"found_one": "Šajā lapā ir {{count}} atskaņojama straume",
+			"found_other": "Šajā lapā ir {{count}} atskaņojamas straumes",
+			"found_zero": "Šajā lapā ir {{count}} atskaņojamu straumju",
+			"open": "Straumes šajā lapā",
+			"pickSome": "Izvēlieties straumi augstāk",
+			"pullOne": "Lejupielādēt {{title}}",
+			"pullSelected_one": "Lejupielādēt {{count}} atlasīto",
+			"pullSelected_other": "Lejupielādēt {{count}} atlasītos",
+			"pullSelected_zero": "Lejupielādēt {{count}} atlasītos",
+			"reading": "Lasa lapu…",
+			"title": "Atrasts lapā"
 		},
 		"tabLabel": "Izpēte",
+		"tabs": {
+			"aria": "Atvērtās lapas",
+			"close": "Aizvērt šo lapu",
+			"open": "Jauna lapa",
+			"untitled": "Jauna lapa"
+		},
 		"toolbar": {
 			"adBlock": {
 				"accountNote": "YouTube var pretoties reklāmu bloķētājiem pierakstītiem kontiem.",
 				"aria": "Reklāmu bloķētājs",
+				"blocked_one": "Šajā lapā bloķēts {{count}} pieprasījums",
+				"blocked_other": "Šajā lapā bloķēti {{count}} pieprasījumi",
+				"blocked_zero": "Šajā lapā bloķēts {{count}} pieprasījumu",
 				"off": "Reklāmu bloķētājs: izslēgts — noklikšķiniet, lai ieslēgtu",
 				"on": "Reklāmu bloķētājs: ieslēgts — noklikšķiniet, lai izslēgtu",
 				"starting": "Reklāmu bloķētājs: startē — noklikšķiniet, lai izslēgtu",
@@ -172,20 +207,33 @@
 			"addressAria": "Adrese",
 			"addressPlaceholder": "Meklējiet {{engine}} vai atveriet jebkuru vietni (Vimeo, Instagram…)",
 			"aria": "Izpētes pārlūka vadīklas",
+			"autoDownload": {
+				"aria": "Automātiski lejupielādēt nokopētās saites",
+				"hint": "Automātiski lejupielādēt nokopētās saites ar profilu {{profileName}}"
+			},
 			"back": "Atpakaļ",
 			"compactLayout": "Kompakts izkārtojums",
 			"download": "Lejupielādēt",
 			"downloadWithProfile": "Lejupielādēt · {{profileName}}",
+			"focus": "Kino fokuss",
+			"focusExit": "Iziet no kino fokusa",
 			"forward": "Uz priekšu",
 			"fullLayout": "Rādīt pilnu izkārtojumu",
 			"grabUnavailable": "Atveriet video, atskaņošanas sarakstu vai kanālu, lai to lejupielādētu",
-			"home": "YouTube sākums",
+			"home": "Izpētes sākums",
 			"interactiveHint": "Interaktīvā lejupielāde: izvēlieties formātu, subtitrus un citu…",
+			"mute": "Izslēgt skaņu šai lapai",
 			"refusedHint": "Sadaļa Izpēte nevar atvērt šo adresi.",
 			"reload": "Pārlādēt",
+			"scheme": {
+				"insecure": "Nav šifrēts",
+				"none": "Neviena lapa nav ielādēta",
+				"secure": "Šifrēts savienojums"
+			},
 			"searchTooLong": "Šis meklēšanas vaicājums ir pārāk garš.",
 			"thisVideo": "Šis video",
 			"thisVideoHint": "Lejupielādēt tikai šo video ar profilu {{profileName}}",
+			"unmute": "Ieslēgt skaņu šai lapai",
 			"zoom": {
 				"hint": "Lapas tālummaiņa: {{percent}}%",
 				"in": "Tuvināt",
@@ -257,6 +305,7 @@
 		"exploreSignOutFailed": "Neizdevās izrakstīties no sadaļas Izpēte. Mēģiniet vēlreiz.",
 		"filenameFolderTooDeep": "Šī mape jūsu sistēmai ir pārāk dziļa. Lejupielāde joprojām var neizdoties — izvēlieties īsāku mapi.",
 		"filenameTemplateCannotFit": "Šī video nosaukums nevar ietvert visas jūsu veidnes daļas, tāpēc tika izmantots noklusējuma nosaukums.",
+		"folderPickerFailed": "Neizdevās atvērt mapes izvēles logu.",
 		"folderSelectFailed": "Neizdevās atvērt mapes izvēles logu.",
 		"hotkey": {
 			"alreadyQueued": "Jau rindā — kopija netika pievienota",
@@ -362,6 +411,7 @@
 		}
 	},
 	"queue": {
+		"addUrl": "Pievienot URL",
 		"artifact": {
 			"companion": "Pavadošais",
 			"description": "Apraksts",
@@ -376,7 +426,7 @@
 		"attentionBadge_zero": "{{count}} lejupielāžu nepieciešama jūsu uzmanība",
 		"autoRemoveCompleted": {
 			"hint": "Noņemt katru lejupielādi no saraksta dažas sekundes pēc tās pabeigšanas. Faili paliek jūsu mapē.",
-			"label": "Automātiski notīrīt pabeigtās"
+			"label": "Automātiski notīrīt"
 		},
 		"cancelAllTitle": "Atcelt visas aktīvās un gaidošās lejupielādes",
 		"choice": {
@@ -410,19 +460,69 @@
 		},
 		"clearTitle": "Notīrīt pabeigtās lejupielādes",
 		"empty": "Rindā pievienotās lejupielādes parādīsies šeit",
+		"emptyDescription": "Lejupielādes, ko sākat no URL lauka, sadaļas Izpēte vai ar globālo īsinājumtaustiņu, nonāk šeit.",
 		"filterAll": "Visas",
 		"filtersLabel": "Rindas statusa filtri",
+		"find": {
+			"allSites": "Visas vietnes",
+			"clear": "Notīrīt",
+			"media": {
+				"all": "Visi veidi",
+				"audio": "Tikai audio",
+				"subtitles": "Subtitri",
+				"video": "Video"
+			},
+			"mediaLabel": "Filtrēt pēc saglabājamā satura",
+			"noMatches": "Neviena lejupielāde neatbilst jūsu filtriem",
+			"noMatchesDescription": "Mēģiniet notīrīt meklēšanu vai pārslēgties atpakaļ uz Visas.",
+			"placeholder": "Meklēt nosaukumu, URL, formātu…",
+			"reset": "Atiestatīt filtrus",
+			"siteLabel": "Filtrēt pēc vietnes"
+		},
 		"globalActionsLabel": "Visi vienumi",
-		"header": "Lejupielādes",
+		"inspector": {
+			"added": "Pievienots",
+			"copied": "Nokopēts",
+			"copyLink": "Kopēt saiti",
+			"copyLogs": "Kopēt diagnostikas žurnālu",
+			"details": "Sīkāka informācija",
+			"emptyDescription": "Izvēlieties rindu, lai redzētu, no kurienes tā nāk, ko tā saglabā un kādus failus izveidoja.",
+			"emptyTitle": "Nekas nav atlasīts",
+			"errorTitle": "Neizdevās pabeigt pārsūtīšanu",
+			"files": "Faili ({{count}})",
+			"finished": "Pabeigts",
+			"format": "Formāts",
+			"inspectLogs": "Skatīt žurnālus",
+			"label": "Lejupielādes informācija",
+			"logs": "Žurnāli",
+			"missing": "Trūkst",
+			"noFiles": "Vēl nav failu.",
+			"noLogs": "Vēl nekā nav. Žurnāls aptver pašreizējo darbības sesiju; tas netiek saglabāts pēc restartēšanas.",
+			"notSet": "Nav iestatīts",
+			"off": "Izslēgts",
+			"openFolder": "Atvērt",
+			"progress": "Progress",
+			"remove": "Noņemt",
+			"retryNow": "Mēģināt tagad",
+			"savingTo": "Saglabā mapē",
+			"source": "Avots",
+			"sponsorBlock": "SponsorBlock",
+			"state": "Stāvoklis",
+			"subtitles": "Subtitri",
+			"unknown": "Nezināms"
+		},
+		"inspectorToggle": "Rādīt vai paslēpt informācijas paneli",
 		"item": {
 			"audioKept": "Skaņa nav noņemta",
 			"audioKeptSubtitlesFailed": "Skaņa nav noņemta · daži subtitri neizdevās",
 			"cancel": "Atcelt",
 			"defaultError": "Lejupielāde neizdevās",
 			"openDestinationFolder": "Atvērt mērķa mapi",
+			"openDestinationFolderShort": "Parādīt",
 			"pause": "Pauzēt",
 			"pendingOnly": "Tikai gaidošie",
 			"pullNow": "Sākt tūlīt — izlaist rindu",
+			"pullNowShort": "Prioritizēt",
 			"qualityLimited": "Ierobežots līdz {{height}}p",
 			"qualityLimitedSubtitlesFailed": "Ierobežots līdz {{height}}p · daži subtitri neizdevās",
 			"remove": "Noņemt",
@@ -442,7 +542,8 @@
 			"statusRunning": "Lejupielādē",
 			"subtitleLanguagesMissing": "Nav subtitru valodās: {{languages}}",
 			"waitingForSite": "Gaida {{site}} līdz {{time}}",
-			"waitingHint": "{{site}} ierobežo pieprasījumu skaitu no šī savienojuma. Creelbox iegūs šīs saites informāciju pēc {{time}}, lai ierobežojums varētu beigties."
+			"waitingHint": "{{site}} ierobežo pieprasījumu skaitu no šī savienojuma. Creelbox iegūs šīs saites informāciju pēc {{time}}, lai ierobežojums varētu beigties.",
+			"waitingHintDownload": "{{site}} ierobežo pieprasījumu skaitu no šī savienojuma. Creelbox nesāks nevienu lejupielādi no {{site}} pirms {{time}}, lai ierobežojums varētu beigties."
 		},
 		"listOffer": {
 			"dismiss": "Noraidīt",
@@ -464,15 +565,57 @@
 			},
 			"hint": "Pievieno sarakstu kā atsevišķu rindu. Šis video netiek iekļauts."
 		},
+		"pauseAll": "Pauzēt visu",
 		"pauseAllTitle": "Pauzēt visas aktīvās lejupielādes un neļaut sākties jaunām",
 		"pausedBanner": "Rinda ir pauzēta — gaidošie vienumi nesāksies, kamēr to neatsāksiet",
+		"quickAdd": {
+			"cancel": "Atcelt",
+			"confirm": "Pievienot rindai",
+			"description": "Lejupielādē to ar aktīvo profilu. URL ekrāns ir vieta, kur lejupielādi var pilnībā konfigurēt.",
+			"placeholder": "https://www.youtube.com/watch?v=…",
+			"profileLabel": "Lejupielādē ar",
+			"title": "Pievienot saiti rindai",
+			"urlLabel": "Saite"
+		},
+		"resumeAll": "Atsākt visu",
 		"resumeAllTitle": "Atsākt pauzētās lejupielādes un ļaut rindai turpināt",
 		"resumeQueueAction": "Atsākt rindu",
-		"selectedActionsLabel": "Atlasītie vienumi",
-		"selectionSummary": "{{selected}} atlasīti · {{total}} kopā",
+		"retryFailed_one": "Atkārtot neizdevušos ({{count}})",
+		"retryFailed_other": "Atkārtot neizdevušās ({{count}})",
+		"retryFailed_zero": "Atkārtot neizdevušās ({{count}})",
+		"select": {
+			"all": "Atlasīt visas redzamās lejupielādes",
+			"clear": "Notīrīt",
+			"count_one": "Atlasīts {{count}}",
+			"count_other": "Atlasīti {{count}}",
+			"count_zero": "Atlasīti {{count}}",
+			"row": "Atlasīt {{title}}"
+		},
+		"sort": {
+			"addedDesc": "Vispirms jaunākās",
+			"label": "Kārtot rindu",
+			"progressDesc": "Progress",
+			"sizeDesc": "Vispirms lielākās",
+			"statusAsc": "Statuss",
+			"titleAsc": "Nosaukums A–Z"
+		},
+		"statusGroup": {
+			"active": "Aktīvās",
+			"all": "Visas",
+			"done": "Pabeigtās",
+			"error": "Kļūda",
+			"paused": "Pauzētās"
+		},
+		"statusStrip": {
+			"build": "Creelbox {{version}}",
+			"profile": "Profils: {{name}}",
+			"switchProfile": "Mainīt aktīvo profilu: {{name}}"
+		},
+		"summaryBar": "{{active}} aktīvas • {{paused}} pauzētas • {{done}} pabeigtas • {{error}} kļūdas",
 		"tabLabel": "Lejupielādes",
 		"tabTip": "Lejupielādes tagad atrodas cilnē Lejupielādes — atveriet to jebkurā laikā, lai sekotu progresam.",
 		"table": {
+			"actions": "Darbības",
 			"added": "Pievienots",
 			"artifacts": "Artefakti",
 			"columnDropped": "Kolonna {{column}} nomesta.",
@@ -495,6 +638,14 @@
 			"sortBy": "Kārtot pēc: {{label}}",
 			"status": "Statuss",
 			"title": "Nosaukums"
+		},
+		"totalCount_one": "{{count}} kopā",
+		"totalCount_other": "{{count}} kopā",
+		"totalCount_zero": "{{count}} kopā",
+		"view": {
+			"cards": "Rādīt kā kartītes",
+			"label": "Kā tiek rādītas lejupielādes",
+			"table": "Rādīt kā tabulu"
 		}
 	},
 	"releaseNotes": {
@@ -526,6 +677,10 @@
 			"downloadFailed": {
 				"body": "Pārbaudiet interneta savienojumu un mēģiniet vēlreiz.",
 				"title": "Neizdevās lejupielādēt to, kas Creelbox nepieciešams"
+			},
+			"downloadStalled": {
+				"body": "Jūsu savienojums ar lejupielādes serveri ir pārāk lēns vai regulāri pārtrūkst. Mēģiniet vēlreiz.",
+				"title": "Lejupielāde apstājās"
 			},
 			"extractFailed": {
 				"body": "Mēģiniet vēlreiz, lai lejupielādētu to no jauna.",
@@ -581,7 +736,6 @@
 		"title": "Iestatīšanai nepieciešama jūsu palīdzība"
 	},
 	"selectionOrder": {
-		"editorTitle": "Kā šis profils izvēlas",
 		"rank": {
 			"aacFileType": {
 				"label": "AAC audio",
@@ -681,6 +835,128 @@
 		"whyLabel": "Kāpēc šī?",
 		"whyTitle": "Kāpēc profils izvēlējās šo"
 	},
+	"settings": {
+		"appearance": {
+			"aboutDesc": "Versija un licence, kopīgošana un ziņošana par problēmām.",
+			"language": "Valoda",
+			"languageDesc": "Creelbox runā piecdesmit valodās.",
+			"theme": "Motīvs",
+			"themeCycleSub": "Sānu joslas poga pārslēdz to pašu iestatījumu",
+			"themeDarkSub": "Creelbox tumšā tinte",
+			"themeDesc": "Sekot sistēmai vai izvēlēties gaišo vai tumšo. Sānu joslas poga pārslēdz to pašu iestatījumu.",
+			"themeLightSub": "Tīrs piparmētru un balts",
+			"themeSystemSub": "Sekot OS izskatam",
+			"zoom": "Saskarnes izmērs",
+			"zoomDesc": "Mērogo katru ekrānu."
+		},
+		"autoSaved": "Automātiski saglabāts",
+		"behavior": {
+			"reportsFootnote": "Ievieto žurnālus un lietotnes datus vienā failā mapē Lejupielādes, kas ir gatavs pievienošanai GitHub problēmai. Jūsu lietotāja mapes nosaukums tiek noņemts; video saites un nosaukumi paliek."
+		},
+		"files": {
+			"resetDefault": "Atiestatīt uz noklusējumu"
+		},
+		"groups": {
+			"about": "Par Creelbox",
+			"appearance": "Izskats",
+			"atOnce": "Vienlaikus",
+			"connection": "Savienojums",
+			"cookies": "Sīkfaili",
+			"explore": "Izpēte",
+			"failures": "Kad kaut kas noiet greizi",
+			"files": "Nosaukumi un mapes",
+			"media": "Multivides preferences",
+			"pacing": "Temps",
+			"playlists": "Atskaņošanas saraksti",
+			"shortcut": "Īsinājumtaustiņš",
+			"speed": "Ātrums",
+			"whileRunning": "Darbības laikā"
+		},
+		"nav": {
+			"about": "Par lietotni",
+			"appearance": "Izskats",
+			"behavior": "Darbība",
+			"cookies": "Sīkfaili",
+			"downloads": "Lejupielādes",
+			"explore": "Izpēte",
+			"files": "Faili un mapes",
+			"heading": "Iestatījumi",
+			"label": "Iestatījumu sadaļas",
+			"network": "Tīkls",
+			"playlists": "Atskaņošanas saraksti",
+			"profiles": "Profili"
+		},
+		"navGroup": {
+			"browser": "Pārlūks un autentifikācija",
+			"engine": "Dzinējs un tīkls",
+			"general": "Vispārīgi",
+			"system": "Sistēma"
+		},
+		"navPill": {
+			"all": "Visi",
+			"hidden": "Paslēpti",
+			"off": "Izslēgts"
+		},
+		"network": {
+			"pacingValuesSub": "Vērtības ir sekundēs"
+		},
+		"savedFlash": "Saglabāts ✓",
+		"search": {
+			"clear": "Notīrīt",
+			"empty": "Nekas iestatījumos neatbilst vaicājumam “{{query}}”.",
+			"placeholder": "Meklēt iestatījumos… (Ctrl+F)",
+			"resultsCount_one": "Atrasta {{count}} sadaļa — rediģējiet tieši zemāk.",
+			"resultsCount_other": "Atrastas {{count}} sadaļas — rediģējiet tieši zemāk.",
+			"resultsCount_zero": "Atrasts {{count}} sadaļu — rediģējiet tieši zemāk.",
+			"resultsHeading": "Meklēšanas rezultāti vaicājumam “{{query}}”"
+		},
+		"sections": {
+			"about": {
+				"lede": "Kas tas ir un kā mums par to ziņot.",
+				"title": "Par lietotni"
+			},
+			"appearance": {
+				"lede": "Kā logs izskatās un kādā valodā tas runā.",
+				"title": "Izskats"
+			},
+			"behavior": {
+				"lede": "Ko lietotne dara darbības laikā un ko tā atstāj aiz sevis.",
+				"title": "Darbība"
+			},
+			"cookies": {
+				"lede": "Kā Creelbox pierāda vietnei, ka esat pierakstījies.",
+				"title": "Sīkfaili"
+			},
+			"downloads": {
+				"lede": "Cik uzdevumu darbojas vienlaikus un kas notiek, kad kāds neizdodas.",
+				"title": "Lejupielādes"
+			},
+			"explore": {
+				"lede": "Creelbox iebūvētais pārlūks un tajā saglabātā pierakstīšanās.",
+				"title": "Izpēte"
+			},
+			"files": {
+				"lede": "Kā tiek nosaukta pabeigta lejupielāde un kur tā nonāk.",
+				"title": "Faili un mapes"
+			},
+			"network": {
+				"lede": "Kā pieprasījumi pamet šo datoru un cik ātri tie tiek sūtīti.",
+				"title": "Tīkls"
+			},
+			"playlists": {
+				"lede": "Cik lielu daļu gara saraksta Creelbox pārbauda, pirms jūs izvēlaties.",
+				"title": "Atskaņošanas saraksti"
+			},
+			"profiles": {
+				"lede": "Kuru celiņu un kuru attēlu Creelbox izvēlas vispirms.",
+				"title": "Profili"
+			}
+		},
+		"stepper": {
+			"decrease": "Mazāk: {{label}}",
+			"increase": "Vairāk: {{label}}"
+		}
+	},
 	"share": {
 		"copied": "Nokopēts!",
 		"copyLink": "Kopēt saiti",
@@ -744,6 +1020,7 @@
 		"remintingToken": "Atkārtoti sagatavo YouTube lejupielādi…",
 		"retryingSponsorBlock": "SponsorBlock nav pieejams, mēģina vēlreiz ({{attempt}}/{{total}})…",
 		"retryingTransfer": "Savienojums iesprūdis, mēģina vēlreiz ({{attempt}}/{{total}})…",
+		"retryingWithoutSignIn": "Mēģina vēlreiz bez jūsu pierakstīšanās sadaļā Izpēte…",
 		"signingInWithExplore": "Piesakās ar jūsu Izpētes kontu…",
 		"sleepingBetweenRequests": "Gaida {{seconds}} s, lai izvairītos no ierobežojumiem…",
 		"startingYtdlp": "Startē lejupielādes dzinēju…",
@@ -779,12 +1056,17 @@
 		"tooltip": "Creelbox"
 	},
 	"update": {
+		"availablePill": "Pieejama v{{version}}",
+		"checkFailed": "Neizdevās pārbaudīt atjauninājumus",
+		"checkForUpdates": "Pārbaudīt atjauninājumus",
+		"checking": "Pārbauda…",
 		"copied": "Komanda nokopēta starpliktuvē",
 		"copy": "Kopēt komandu starpliktuvē",
 		"dismiss": "Aizvērt atjauninājuma joslu",
 		"download": "Lejupielādēt ↗",
 		"downloadDmg": "Lejupielādēt DMG ↗",
 		"downloading": "Lejupielādē…",
+		"downloadingPercent": "Lejupielādē {{percent}}%",
 		"install": "Instalēt un restartēt",
 		"installFailed": "Atjaunināšana neizdevās",
 		"message": {
@@ -796,6 +1078,7 @@
 		},
 		"retry": "Mēģināt vēlreiz",
 		"runAndRestart": "Palaist un restartēt",
+		"upToDate": "Atjaunināts",
 		"upgrading": "Jaunina…"
 	},
 	"videoCard": {
@@ -805,25 +1088,41 @@
 		"titlePlaceholder": "Notiek ielāde…"
 	},
 	"videoCodec": {
-		"auto": "Automātiski",
-		"description": "Kuru kodeku izvēlēties pirmo starp vienāda augstuma straumēm. Automātiskais režīms saglabā paša yt-dlp secību, kas dod priekšroku AV1, mazākajam; H.264 atskaņojas vecākos televizoros un tālruņos.",
+		"auto": "Automātiski (vispirms AV1)",
+		"description": "Kuru kodeku izvēlēties pirmo starp vienāda augstuma straumēm. Automātiskais režīms saglabā Creelbox secību: vispirms AV1, kas dod mazākos failus, tad VP9; H.264 atskaņojas vecākos televizoros un tālruņos.",
 		"h264": "Vispirms H.264",
 		"label": "Video kodeks",
 		"smartTv": "Smart TV vienmēr izvēlas H.264.",
 		"vp9": "Vispirms VP9"
 	},
 	"wizard": {
+		"blueprint": {
+			"batchFootnote": "Katrs video izvēlēto kvalitātes līmeni nosaka neatkarīgi",
+			"collagePill": "{{selected}} / {{total}} video",
+			"downloadNow": "Lejupielādēt tūlīt",
+			"items": "Vienumi",
+			"itemsCount": "{{selected}} no {{total}} video",
+			"loadedCount": "Atskaņošanas saraksts (ielādēti {{count}})",
+			"mixedProfiles": "Jaukti profili ({{count}})",
+			"none": "Nav",
+			"noneSelected": "Nekas nav atlasīts",
+			"off": "Izslēgts",
+			"perItem": "Katram vienumam",
+			"perProfileFolders": "Katra profila mape",
+			"pillWithSize": "Plāns · {{size}}",
+			"probedReady": "Pārbaudīts un gatavs",
+			"queueNowCount_one": "Pievienot rindai {{count}} vienumu tūlīt",
+			"queueNowCount_other": "Pievienot rindai {{count}} vienumus tūlīt",
+			"queueNowCount_zero": "Pievienot rindai {{count}} vienumu tūlīt",
+			"sbChapters": "Nodaļas",
+			"sbRemove": "Noņemt",
+			"sbWithCount": "{{mode}} ({{count}})",
+			"singleFootnote": "Izmanto jūsu izvēlēto formātu un saglabāšanas opcijas",
+			"singleItem": "1 video",
+			"singleTag": "Atsevišķs",
+			"trigger": "Plāns"
+		},
 		"bulk": {
-			"acceptedCount": "Gatavi",
-			"description": "Ielīmējiet video, atskaņošanas sarakstu, kanālu, meklēšanas vai audio URL. Creelbox pirms pievienošanas rindai noņems dublikātus.",
-			"emptyPreview": "Ielīmējiet vienu vai vairākus URL, lai priekšskatītu pakotni.",
-			"ignoredCount": "Ignorēti",
-			"needsAtLeastOne": "Lai turpinātu, pievienojiet vismaz vienu atbalstītu URL.",
-			"reject": {
-				"duplicate": "Dublikāts"
-			},
-			"textareaLabel": "URL saraksts",
-			"textareaPlaceholder": "https://video.example/one\nhttps://video.example/two\nhttps://video.example/three",
 			"title": "Vairāki URL"
 		},
 		"confirm": {
@@ -847,7 +1146,6 @@
 			"labelSize": "Izmērs",
 			"labelSubtitles": "Subtitri",
 			"labelVideo": "Video",
-			"landIn": "Jūsu fails nonāks mapē",
 			"landInMultiProfile_one": "Tas nonāks tālāk norādītajā galamērķī",
 			"landInMultiProfile_other": "Tie nonāks tālāk norādītajos galamērķos ({{count}})",
 			"landInMultiProfile_zero": "Tie nonāks tālāk norādītajos galamērķos ({{count}})",
@@ -856,8 +1154,9 @@
 			"profileBreakdownCount_other": "{{count}} vienumi",
 			"profileBreakdownCount_zero": "{{count}} vienumu",
 			"profileBreakdownHeading": "Profili šajā pakotnē",
-			"pullIt": "Lejupielādēt ↓",
-			"pullItTooltip": "Izlaiž rindu — sākas tūlīt, darbojas līdzās citām aktīvajām lejupielādēm",
+			"queueCountButton_one": "Pievienot rindai {{count}} vienumu",
+			"queueCountButton_other": "Pievienot rindai {{count}} vienumus",
+			"queueCountButton_zero": "Pievienot rindai {{count}} vienumu",
 			"readyHeadline": "Gatavs lejupielādei!",
 			"sizeUnknown": "Nezināms",
 			"subtitleEmbedAudioOnly": "Subtitru iegulšana mainīta uz atsevišķu failu — audio ierakstos iegultas subtitru straumes netiek atbalstītas.",
@@ -875,11 +1174,16 @@
 			"music": "Mūzika",
 			"pictures": "Attēli",
 			"subfolder": {
+				"hint": "Uztur atskaņošanas sarakstus un pakotnes kārtīgi sakārtotas",
 				"invalid": "Mapes nosaukumā ir nederīgas rakstzīmes",
 				"placeholder": "piem., lekcijas",
 				"toggle": "Saglabāt apakšmapē"
 			},
 			"videos": "Filmas"
+		},
+		"footer": {
+			"skipToSave": "Pāriet uz Saglabāt un rindā",
+			"stepProgress": "{{current}}. solis no {{total}}"
 		},
 		"formats": {
 			"audio": "Audio",
@@ -896,6 +1200,10 @@
 				"enableRetryCta": "Ieslēgt sīkfailus un mēģināt vēlreiz",
 				"heading": "Pārbaude tika ierobežota",
 				"retryCta": "Mēģināt vēlreiz"
+			},
+			"codecFilter": {
+				"all": "Visi",
+				"label": "Rādīt vienu kodeku"
 			},
 			"convert": {
 				"bitrate": "Bitrate",
@@ -1042,16 +1350,29 @@
 			"resolutionUnknown": "Nezināma izšķirtspēja",
 			"savesAs": {
 				"label": "Saglabā kā",
-				"reset": "WebM nevar saturēt {{codec}}, tāpēc faila tips atgriezts uz Automātiski.",
-				"value": "Saglabājas kā .{{ext}}"
+				"reset": "WebM nevar saturēt {{codec}}, tāpēc faila tips atgriezts uz Automātiski."
 			},
 			"sizeUnknown": "Izmērs nezināms",
-			"skipToConfirm": "Pāriet uz apstiprināšanu",
-			"skipToConfirmTooltip": "Visos atlikušajos soļos izmanto jūsu saglabātos iestatījumus. Lai mainītu iestatījumu, turpiniet soli pa solim — jūsu izvēle tiks saglabāta nākamajai reizei.",
 			"sniffing": "Meklē jums labākos formātus…",
+			"table": {
+				"bitrate": "Bitrate",
+				"choose": "Izvēlieties straumi",
+				"codec": "Kodeks",
+				"details": "Sīkāk",
+				"fps": "FPS",
+				"notes": "Piezīmes",
+				"quality": "Kvalitāte",
+				"range": "Diapazons",
+				"resolution": "Izšķirtspēja",
+				"size": "Izmērs"
+			},
 			"total": "Kopā",
 			"video": "Video",
 			"withAudio": "ar audio"
+		},
+		"header": {
+			"backToExplore": "Izpēte",
+			"backToUrlDeck": "URL panelis"
 		},
 		"listPrompt": {
 			"backgroundHint": "Ar profilu {{profileName}}. Ja tajā ir vairāk nekā {{count}} video, cilne Lejupielādes pajautās, cik lejupielādēt.",
@@ -1087,6 +1408,10 @@
 			"videoLabel": "Tikai šis video",
 			"videoPickHint": "Iestatiet tikai atvērto video. Saraksts netiek ielādēts.",
 			"withProfile": "Profils: {{profileName}}"
+		},
+		"options": {
+			"outputTitle": "Izvades un metadatu opcijas",
+			"sponsorBlockTitle": "SponsorBlock filtrēšana"
 		},
 		"output": {
 			"embedChapters": {
@@ -1172,12 +1497,8 @@
 			"durationUnknown": "tiešraide",
 			"heading": "Atskaņošanas saraksta vienumi",
 			"headingGeneric": "Lejupielādējamie video",
-			"itemCountAudio_one": "{{count}} celiņš",
-			"itemCountAudio_other": "{{count}} celiņi",
-			"itemCountAudio_zero": "{{count}} celiņu",
-			"itemCountBulk_one": "{{count}} URL",
-			"itemCountBulk_other": "{{count}} URL",
-			"itemCountBulk_zero": "{{count}} URL",
+			"inlineBatchDefault": "Pakotnes noklusējums",
+			"inlineProfilesToggle": "Profili katram vienumam sarakstā",
 			"itemCount_one": "{{count}} video",
 			"itemCount_other": "{{count}} video",
 			"itemCount_zero": "{{count}} video",
@@ -1200,6 +1521,7 @@
 			"probeLimitAlertTitle": "Atskaņošanas saraksta pārbaude ir ierobežota",
 			"probeLimitAlertTitleGeneric": "Pārbaude ir ierobežota",
 			"rangeApply": "Lietot diapazonu",
+			"rangeApplyShort": "Lietot",
 			"rangeFrom": "No",
 			"rangeTo": "Līdz",
 			"removeFromListCount_one": "Noņemt {{count}} no saraksta",
@@ -1209,12 +1531,16 @@
 			"removedCount_other": "Noņemti {{count}}",
 			"removedCount_zero": "Noņemti {{count}}",
 			"restore": "Atjaunot",
+			"rowSelectionTip": "Padoms: noklikšķiniet uz jebkuras rindas, lai pārslēgtu atlasi",
+			"searchClear": "Notīrīt meklēšanu",
+			"searchEmptyDesc": "Izmēģiniet citu atslēgvārdu vai notīriet filtru, lai rādītu visus ielādētos vienumus.",
+			"searchEmptyTitle": "Nav atbilstošu vienumu",
+			"searchPlaceholder": "Filtrēt atskaņošanas saraksta vienumus pēc nosaukuma, izpildītāja vai URL…",
 			"selectAll": "Atlasīt visu",
 			"selectNone": "Neatlasīt neko",
-			"selectedCount_one": "Atlasīts {{count}}",
-			"selectedCount_other": "Atlasīti {{count}}",
-			"selectedCount_zero": "Atlasīti {{count}}",
+			"selectedTotalTag": "Atlasīti {{selected}} no {{total}}",
 			"sortApi": "Saraksta secība",
+			"sortDurationAsc": "Vispirms īsākie",
 			"sortFetchingDates": "Iegūst augšupielādes datumus…",
 			"sortLabel": "Kārtot",
 			"sortUploadAsc": "Vispirms vecākie",
@@ -1234,6 +1560,7 @@
 			"itemCount_one": "{{count}} vienums",
 			"itemCount_other": "{{count}} vienumi",
 			"itemCount_zero": "{{count}} vienumu",
+			"selectedCount": "Atlasīti {{count}}",
 			"subhead": "Katrs video izvēlēto līmeni nosaka neatkarīgi — dažādi atskaņošanas saraksti darbojas bez pārsteigumiem."
 		},
 		"playlistProfiles": {
@@ -1257,7 +1584,6 @@
 			"action": {
 				"changeGlobalShort": "Mainīt globālo",
 				"chooseFolder": "Izvēlēties galamērķa mapi",
-				"chooseIcon": "Izvēlēties profila ikonu",
 				"removeLanguage": "Noņemt {{code}}",
 				"reset": "Atiestatīt profilu",
 				"resetDisabledHint": "Šis profils jau izmanto iebūvētos iestatījumus",
@@ -1297,6 +1623,7 @@
 			},
 			"dialogDescription": "Viena atkārtoti izmantojama konfigurācija ātrajai lejupielādei, vairākiem URL un atskaņošanas sarakstiem.",
 			"dialogTitle": "Lejupielādes profils",
+			"dialogTitleNamed": "Rediģēt profilu — {{profileName}}",
 			"error": {
 				"changeGlobalDestination": "Neizdevās mainīt globālo galamērķi.",
 				"folderPicker": "Neizdevās atvērt mapes izvēles logu. Ievadiet ceļu manuāli.",
@@ -1309,10 +1636,11 @@
 				"goal": "Optimizēt",
 				"icon": "Profila ikona",
 				"languages": "Valodas",
-				"name": "Profila nosaukums",
 				"nameAndIcon": "Profila nosaukums un ikona",
 				"nativeAudio": "Oriģinālais audio",
 				"overridePath": "Profila nepārklājuma ceļš",
+				"pinToUrl": "Piespraust URL ātrajiem profiliem",
+				"pinToUrlHint": "Rādīt 1 klikšķa pārslēgšanas joslā URL ekrānā (maks. {{count}})",
 				"quality": "Kvalitāte",
 				"resolution": "Izšķirtspēja",
 				"source": "Avots",
@@ -1332,6 +1660,7 @@
 					"tag": "MP4 · H.264"
 				}
 			},
+			"howProfilePicks": "Kā šis profils izvēlas",
 			"icon": {
 				"archive": "Arhīvs",
 				"audio": "Audio",
@@ -1344,6 +1673,7 @@
 				"podcast": "Podkāsts",
 				"video": "Video"
 			},
+			"iconSelected": "Ikona: {{label}}",
 			"mediaMode": {
 				"audioOnly": {
 					"description": "Mūzika vai podkāsti"
@@ -1369,13 +1699,13 @@
 				"subtitlesOnly": "Šis profils rindā pievieno tikai subtitru failus. Video, audio, SponsorBlock un multivides pārvēršana tiek izlaisti."
 			},
 			"panel": {
-				"advanced": {
-					"description": "Profili manto globālo galamērķi, ja vien neiestatāt profila nepārklājumu.",
-					"title": "Papildu opcijas"
-				},
 				"downloadType": {
 					"description": "Izvēlieties galveno lejupielādes veidu.",
 					"title": "Lejupielādes veids"
+				},
+				"extras": {
+					"description": "Papildu faili, ko šis profils saglabā, un daļas, ko tas izlaiž.",
+					"title": "Papildu opcijas"
 				},
 				"identity": {
 					"description": "Nosaukums un ikona, kas redzami ātrajā lejupielādē, vairākos URL un profilu sarakstos.",
@@ -1386,6 +1716,10 @@
 					"enabledCount_other": "Ieslēgti {{count}}",
 					"enabledCount_zero": "Ieslēgti {{count}}",
 					"title": "Izvades opcijas"
+				},
+				"saving": {
+					"description": "Kur šis profils saglabā un kādu nosaukumu saņem katrs fails.",
+					"title": "Saglabāšanas vieta"
 				},
 				"sponsorBlock": {
 					"title": "SponsorBlock"
@@ -1410,6 +1744,17 @@
 				"manualAndAuto": "Manuālie un automātiskie",
 				"manualFirst": "Vispirms manuālie, tad automātiskie",
 				"manualOnly": "Tikai manuālie"
+			},
+			"tabBadge": {
+				"audio": "Audio",
+				"best": "Labākais",
+				"subtitles": "Subtitri"
+			},
+			"tabs": {
+				"basics": "Pamati un multivide",
+				"extras": "Papildu un SB",
+				"save": "Saglabāšanas vieta",
+				"subtitles": "Subtitri"
 			}
 		},
 		"profileSwitchRow": {
@@ -1423,10 +1768,6 @@
 				"saveTo": "mapi",
 				"sponsorBlock": "SponsorBlock",
 				"subtitles": "subtitrus"
-			},
-			"callout": {
-				"body": "Subtitri, SponsorBlock, papildu opcijas, piemēram, sīktēls, mape un faila nosaukums, agrāk bija atsevišķi soļi. Noklikšķiniet uz rindas, lai to mainītu.",
-				"title": "Visi pārējie iestatījumi tagad ir šajā lapā"
 			},
 			"changeFormat": "Mainīt formātu",
 			"changed": "Mainīts salīdzinājumā ar {{profile}}: {{areas}}. Attiecas tikai uz šo lejupielādi.",
@@ -1444,7 +1785,6 @@
 				"sponsorBlock": "SponsorBlock",
 				"subtitles": "Subtitri"
 			},
-			"rowsHeading": "Viss pārējais",
 			"save": {
 				"action": "Saglabāt profilu",
 				"description": "Saglabā šos iestatījumus kā profilu, ko varēsiet izvēlēties nākamreiz. Jūsu ātrās lejupielādes profils paliek nemainīts.",
@@ -1497,17 +1837,21 @@
 		"steps": {
 			"confirm": "Apstiprināt",
 			"folder": "Saglabāt",
+			"formatAndQuality": "Formāts un kvalitāte",
 			"formats": "Formāts",
+			"options": "SponsorBlock un izvade",
 			"output": "Izvade",
 			"playlistItems": "Saraksts",
 			"playlistItemsGeneric": "Video",
 			"playlistPresets": "Kvalitāte",
 			"playlistProfiles": "Profili",
 			"review": "Pārskats",
+			"saveAndQueue": "Saglabāt un rindā",
 			"sponsorblock": "SponsorBlock",
 			"subtitles": "Subtitri",
 			"url": "URL"
 		},
+		"stepsNav": "Lejupielādes soļi",
 		"subtitles": {
 			"autoAssNote": "Automātiskie paraksti tiks saglabāti kā SRT, nevis ASS — YouTube video tie tiek attīrīti no ritošo parakstu dublēšanās, ko mūsu ASS pārveidotājs vēl nespēj atveidot.",
 			"autoBadge": "Auto",
@@ -1531,9 +1875,21 @@
 			"sectionAuto": "Automātiski ģenerētie",
 			"sectionManual": "Manuālie"
 		},
+		"summary": {
+			"estimated": "Aptuveni",
+			"extras": "Papildu opcijas",
+			"format": "Formāts",
+			"label": "Ko šī lejupielāde darīs",
+			"notSet": "Nav iestatīts",
+			"savingTo": "Saglabā mapē",
+			"sponsorBlock": "SponsorBlock",
+			"subtitles": "Subtitri",
+			"unknownSize": "Nav zināms",
+			"untitled": "Vēl nav pārbaudīts"
+		},
 		"tabsNavAria": "Lejupielādes profilu navigācija",
+		"title": "Interaktīvā lejupielāde",
 		"url": {
-			"advanced": "Papildu",
 			"autoRemoveCompleted": {
 				"description": "Noņem lejupielādi no sadaļas Lejupielādes dažas sekundes pēc tās pabeigšanas. Faili paliek jūsu mapē; neizdevušās un atceltās lejupielādes paliek sarakstā.",
 				"label": "Noņemt pabeigtās lejupielādes"
@@ -1543,8 +1899,6 @@
 				"label": "Atkārtot neizdevušās lejupielādes",
 				"unit": "reizes"
 			},
-			"bulkButton": "Vairāki URL",
-			"bulkTooltip": "Pievienot rindai vairākus URL.",
 			"clearAria": "Notīrīt URL",
 			"clipboard": {
 				"autofilledLink": "Saite pievienota no starpliktuves",
@@ -1554,10 +1908,8 @@
 				},
 				"noLink": "Starpliktuvē nav saites",
 				"readFailed": "Neizdevās nolasīt starpliktuvi — ielīmējiet saiti laukā",
-				"replacedLink": "Aizstāts ar nokopēto saiti",
 				"toggle": "Vērot starpliktuvi",
-				"toggleDescription": "Automātiski aizpilda URL lauku, kad nokopējat video saiti.",
-				"undo": "Atsaukt"
+				"toggleDescription": "Automātiski aizpilda URL lauku, kad nokopējat video saiti."
 			},
 			"closeToTray": {
 				"toggle": "Aizverot paslēpt teknē",
@@ -1582,7 +1934,6 @@
 				"clear": "Notīrīt",
 				"enabledButNoBrowser": "Izvēlieties pārlūku, lai izmantotu sīkfailus",
 				"enabledButNoFile": "Izvēlieties failu, lai izmantotu sīkfailus",
-				"exploreDescription": "Izmanto jūsu pierakstīšanos sadaļā Izpēte tikai tad, kad lejupielādei tā nepieciešama.",
 				"exploreDisabled": "Cilne Izpēte ir izslēgta, tāpēc lejupielādēs netiek izmantota jūsu pierakstīšanās sadaļā Izpēte. Ieslēdziet to zemāk sadaļā Izpēte.",
 				"extensionChrome": "Iegūt cookies.txt LOKĀLI (Chrome)",
 				"extensionFirefox": "cookies.txt (Firefox)",
@@ -1590,14 +1941,71 @@
 				"helpLink": "Kā eksportēt sīkfailus?",
 				"openExplore": "Atvērt Izpēti",
 				"placeholder": "Fails nav izvēlēts",
+				"profileHelp": "Pārlūkam, kas nav sarakstā, piemēram, Floorp, Helium vai Falkon, izvēlieties to, uz kā tas balstīts (Firefox vai Chromium), un norādiet tā profila mapi. Ja mapi neredzat, ierakstiet tās ceļu mapes izvēles logā.",
+				"profileHiddenLinux": "Profila mapes ir paslēptas: nospiediet Ctrl+H mapes izvēles logā, lai tās parādītu.",
+				"profileLabel": "Profila mape (neobligāta)",
+				"profilePlaceholder": "Pārlūka noklusējuma profils",
 				"recommended": "Ieteicams",
 				"risk": "Risks: cookies.txt satur visas šī pārlūka pierakstītās sesijas — glabājiet to privāti.",
+				"signInStoppedWorking": "{{site}} pārstāja darboties ar jūsu pierakstīšanos",
+				"signInStoppedWorkingDetail": "Lejupielādes no {{site}} tagad notiek bez pierakstīšanās. Pierakstieties vietnē {{site}} vēlreiz sadaļā <explore>Izpēte</explore>, un Creelbox to izmantos.",
 				"sourceBrowser": "Pārlūks",
 				"sourceExplore": "Pierakstīšanās sadaļā Izpēte",
 				"sourceFile": "Fails",
 				"sourceLabel": "Sīkfailu avots",
 				"sourceOff": "Izslēgts",
-				"toggleDescription": "Palīdz ar video, ko var skatīties jūsu pašu konts, piemēram, ar jūsu privātajiem video."
+				"toggleDescription": "Palīdz ar video, ko var skatīties jūsu pašu konts, piemēram, ar jūsu privātajiem video.",
+				"useSignInAgain": "Vēlreiz izmantot manu pierakstīšanos"
+			},
+			"deck": {
+				"allProfiles": "Visi {{count}} profili un pielāgotie",
+				"autoDownloadHint": "Nokopētā saite uzreiz sākas ar profilu {{profileName}}",
+				"autoDownloadTitle": "Automātiski lejupielādēt nokopētās saites",
+				"batchPlaceholder": "Ielīmējiet vairākus URL (katru savā rindā) — Creelbox automātiski noņem dublikātus…",
+				"batchPull_one": "Lejupielādēt {{count}} URL",
+				"batchPull_other": "Lejupielādēt {{count}} URL",
+				"batchPull_zero": "Lejupielādēt {{count}} URL",
+				"batchReady_one": "Gatavs {{count}} URL",
+				"batchReady_other": "Gatavi {{count}} URL",
+				"batchReady_zero": "Gatavi {{count}} URL",
+				"batchRemove": "Noņemt {{url}}",
+				"batchScope": "Piemēro aktīvo profilu katram vienumam",
+				"clipboardDismiss": "Noraidīt",
+				"clipboardTitle": "Saite starpliktuvē",
+				"clipboardUse": "Izmantot saiti",
+				"dedupe_one": "Noņemts {{count}} dublikāts",
+				"dedupe_other": "Noņemti {{count}} dublikāti",
+				"dedupe_zero": "Noņemts {{count}} dublikātu",
+				"headingAccent": "lejupielādējiet tīri.",
+				"headingLead": "Iemetiet saiti,",
+				"modeBatch": "Vairāki URL",
+				"modeLabel": "Viena saite vai saraksts",
+				"modeSmart": "Viedais URL",
+				"output": "Izvade",
+				"peekEntries_one": "{{count}} vienums",
+				"peekEntries_other": "{{count}} vienumi",
+				"peekEntries_zero": "{{count}} vienumu",
+				"peekFailed": "Neizdevās nolasīt šo saiti. Zemāk esošās pogas joprojām darbojas.",
+				"peekLooking": "Nolasa saiti…",
+				"peekPickTracks": "Izvēlēties celiņus",
+				"peekSizeApprox": "~{{size}} aptuv.",
+				"peekWillPull": "Lejupielādēs: {{what}}",
+				"pinnedDockCount": "Piesprausti {{used}} / {{total}}",
+				"pinnedDockMeta": "Velciet kartītes šeit, lai pārkārtotu • Noklikšķiniet uz piespraudes ikonas jebkuram profilam zemāk",
+				"pinnedDockTitle": "URL ātrie profili — pārslēgšana ar 1 klikšķi",
+				"placeholder": "Ielīmējiet jebkuru URL — vai vairākas saites (katru savā rindā)…",
+				"pullsClear": "Notīrīt pabeigtās",
+				"pullsMore_one": "Vēl {{count}} cilnē Lejupielādes",
+				"pullsMore_other": "Vēl {{count}} cilnē Lejupielādes",
+				"pullsMore_zero": "Vēl {{count}} cilnē Lejupielādes",
+				"pullsOpen": "Atvērt Lejupielādes",
+				"pullsTitle": "Aktīvās un nesenās lejupielādes",
+				"quickProfiles": "Ātrie profili — pārslēgšana ar 1 klikšķi",
+				"ready": "YouTube un 2000+ vietņu gatavas",
+				"smartDisabledHint": "Vairāku URL režīms paliek ieslēgts, kamēr laukā ir vairākas saites.",
+				"subtitle": "Ielīmējiet vienu video, atskaņošanas sarakstu vai vairākus URL — Creelbox pielāgojas automātiski.",
+				"switchProfile": "Pārslēgt profilu",
+				"title": "URL vadības panelis"
 			},
 			"downloadConnections": {
 				"description": "Paātrina lielas lejupielādes, vienlaikus iegūstot vairākas video daļas. Augstākas vērtības palielina iespēju, ka vietne jūs ierobežos.",
@@ -1642,8 +2050,6 @@
 				"globalLabel": "Globālais īsinājumtaustiņš",
 				"recording": "Nospiediet taustiņus…",
 				"reset": "Atiestatīt uz noklusējumu",
-				"sectionDescription": "Lejupielādējiet jebkuru nokopēto saiti no jebkuras lietotnes, neatverot Creelbox.",
-				"sectionTitle": "Globālais īsinājumtaustiņš",
 				"test": "Pārbaudīt",
 				"toggle": "Ieslēgt globālo īsinājumtaustiņu",
 				"toggleDescriptionDetail": "Nokopējiet video saiti jebkurā lietotnē un nospiediet īsinājumtaustiņu: Creelbox pievienos to rindai ar jūsu aktīvo profilu, nepārslēdzot logus. Saite uz video atskaņošanas sarakstā lejupielādē tikai šo video."
@@ -1659,9 +2065,7 @@
 				"label": "Lejupielādes ātruma ierobežojums",
 				"off": "Izslēgts"
 			},
-			"mascotBusy": "Lejupielādēju fonā… Es protu darīt vairākas lietas vienlaikus 😎",
 			"mascotCollection": "Ātrā lejupielāde pievieno rindai ielādētos vienumus ar profilu {{profileName}}. Interaktīvā ļauj vispirms apskatīt vai atlasīt vienumus.",
-			"mascotIdle": "Ievietojiet saiti, un Creelbox to lejupielādēs ✨",
 			"mascotSingle": "Ātrā lejupielāde sāk vienu lejupielādi ar profilu {{profileName}}. Vienreizējām izmaiņām izmantojiet Interaktīvo.",
 			"mascotVideoInList": "Šī saite norāda uz video un sarakstu, kurā tas atrodas: lejupielādējiet tikai video vai sarakstu.",
 			"nativeAudioPreference": {
@@ -1699,11 +2103,9 @@
 				}
 			},
 			"openedLink": {
-				"added": "Saite atvērta lietotnē Creelbox",
-				"replaced": "Aizstāts ar lietotnē Creelbox atvērto saiti"
+				"added": "Saite atvērta lietotnē Creelbox"
 			},
 			"pasteLink": "Ielīmēt saiti",
-			"placeholder": "https://...",
 			"playlistProbeLimit": {
 				"current": "Pašreizējais limits: {{count}} vienumi",
 				"custom": "Pielāgot…",
@@ -1740,11 +2142,16 @@
 				"to": "līdz"
 			},
 			"profile": {
+				"active": "Aktīvs",
 				"activeLabel": "Aktīvais profils",
+				"activeUnpinned": "Aktīvs: {{profileName}} (nav piesprausts)",
 				"badgeBuiltIn": "Iebūvēts",
 				"badgeCustom": "Pielāgots",
 				"badgeDisabled": "Paslēpts",
+				"badgeGlobal": "Globālais",
 				"badgeModified": "Mainīts",
+				"badgeOff": "Izslēgts",
+				"badgeOn": "Ieslēgts",
 				"builtinName": {
 					"audio-only": "Tikai audio",
 					"balanced": "Sabalansēts 720p",
@@ -1760,7 +2167,16 @@
 					"small-file": "Mazs fails 480p",
 					"subtitles-only": "Tikai subtitri"
 				},
+				"capabilityOverride": "Nepārklājums",
+				"capabilitySponsorBlock": "SB",
+				"capabilitySubtitles": "+Subtitri",
 				"changeGlobalDestination": "Mainīt globālo galamērķi",
+				"chooseFolder": "Izvēlēties citu mapi…",
+				"custom": "Pielāgots",
+				"density": {
+					"grid": "Režģa skats",
+					"list": "Kompakts saraksts"
+				},
 				"destinationDetail": {
 					"global": "Izmanto globālo galamērķi",
 					"globalSubfolder": "Izmanto globālo galamērķi + profila apakšmapi",
@@ -1771,12 +2187,26 @@
 				"destinationFallback": "Galamērķis",
 				"edit": "Rediģēt",
 				"editActive": "Rediģēt aktīvo profilu",
-				"enableHint": "Paslēptie profili paliek šeit, bet pazūd no katra profilu izvēles saraksta.",
+				"emptySlotHint": "Piespraust zemāk",
+				"emptySlotTitle": "Vieta #{{index}}",
 				"enableToggleAria": "Rādīt profilu izvēles sarakstos: {{profileName}}",
+				"filter": {
+					"all": "Visi",
+					"audio": "Audio un subtitri",
+					"custom": "Pielāgoti",
+					"hidden": "Paslēpti",
+					"pinned": "Piesprausti URL",
+					"video": "Video"
+				},
+				"hidden": "Paslēpts",
+				"hiddenToggle": "Paslēpts",
 				"lastEnabledHint": "Atstājiet pieejamu vismaz vienu profilu.",
+				"libraryEmpty": "Neviens profils tam neatbilst.",
+				"libraryEmptyClear": "Notīrīt meklēšanu un filtru",
 				"manageProfiles": "Pārvaldīt profilus",
 				"menuDescription": "Maina aktīvo profilu ātrajai lejupielādei, vairākiem URL un atskaņošanas sarakstiem.",
 				"menuTitle": "Pārslēgt profilu",
+				"modified": "Mainīts",
 				"movableProfile": "pārvietojams profils",
 				"moveCancelled": "Pārvietošana atcelta. {{profileName}} paliek pozīcijā {{position}} no {{count}}.",
 				"moveDropped": "{{profileName}} nomests pozīcijā {{position}} no {{count}}.",
@@ -1786,14 +2216,25 @@
 				"movePickedUp": "Pacelts {{profileName}}. Tas atrodas pozīcijā {{position}} no {{count}}.",
 				"newProfile": "Jauns profils",
 				"outputMissing": "Šis profils saglabā mapē, kas nav iestatīta. Izvēlieties mapi profilā vai atgrieziet noklusējuma mapi.",
-				"panelDescription": "Izveidojiet, izvēlieties, rediģējiet vai noņemiet atkārtoti izmantojamas lejupielādes konfigurācijas.",
 				"panelTitle": "Lejupielādes profili",
+				"pinAria": "Piespraust {{profileName}} URL ekrānā",
+				"pinnedFull": "URL ekrānā vienlaikus tiek rādīti {{count}}. Ja piespraudīsiet vairāk, tie gaidīs brīvu vietu.",
+				"previewOnUrl": "Priekšskatīt URL ekrānā",
 				"remove": "Noņemt",
-				"reorderHint": "Velciet profilu, lai to pārvietotu. Visi profilu izvēles saraksti seko šai secībai.",
 				"reset": "Atiestatīt",
+				"resetOrder": "Atiestatīt secību",
 				"savesTo": "Saglabā mapē",
+				"searchLabel": "Meklēt profilos",
+				"searchPlaceholder": "Meklēt profilus, 4K, H.264…",
+				"selected": "Atlasīts",
 				"switchAria": "Pārslēgt lejupielādes profilu: {{profileName}}",
-				"switchTitle": "Pārslēgt lejupielādes profilu"
+				"switchTitle": "Pārslēgt lejupielādes profilu",
+				"unpinAria": "Atspraust {{profileName}} no URL ekrāna",
+				"urlSlot": "URL #{{index}}",
+				"use": "Izmantot",
+				"useGlobalFolder": "Izmantot globālo mapi",
+				"visible": "Redzams",
+				"visibleBadge": "{{visible}} redzami • {{pinned}} piesprausti URL"
 			},
 			"proxy": {
 				"clear": "Notīrīt",
@@ -1811,26 +2252,6 @@
 			"reports": {
 				"toggle": "Sūtīt anonīmus pulsa un iestatīšanas ziņojumus",
 				"toggleDescription": "Nekādas izsekošanas. Reizi dienā anonīms pulsa signāls nosūta lietotnes versiju, instalēšanas kanālu, OS, valodu, valsti un aptuveni cik sen Creelbox ir instalēts, lai mēs varētu saskaitīt aktīvos un jaunos lietotājus. Kad Creelbox iestata vai atjaunina lejupielādes dzinēju vai multivides rīkus, tas arī ziņo, vai tas izdevās un cik aptuveni ilgi tas prasīja. Bez ID, URL, video nosaukumiem vai failu nosaukumiem."
-			},
-			"settings": {
-				"behaviorDescription": "Globāla darbība, kas ietekmē arī uz profiliem balstītās lejupielādes.",
-				"behaviorHeading": "Lejupielādes darbība",
-				"inputHeading": "Ievade"
-			},
-			"style": {
-				"aurora": {
-					"description": "Stikla paneļi virs kustīgām debesīm. Nepieciešams grafikas paātrinājums.",
-					"label": "Aurora"
-				},
-				"minimal": {
-					"description": "Vienlaidu, mierīgas virsmas. Viegli darbojas jebkurā datorā.",
-					"label": "Minimal"
-				},
-				"modeDescription": "Abi stili ir pieejami gaišajā un tumšajā variantā.",
-				"modeLabel": "Stils",
-				"panelDescription": "Kā izskatās Creelbox. Pārslēdzieties starp gaišo un tumšo kājenē.",
-				"panelTitle": "Izskats",
-				"unavailableNotice": "{{style}} nepieciešams grafikas paātrinājums, kas šobrīd nav pieejams, tāpēc Creelbox rāda {{fallback}}."
 			},
 			"tabs": {
 				"profiles": "Profili",

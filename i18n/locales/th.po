@@ -11,21 +11,37 @@ msgctxt "about.button"
 msgid "About"
 msgstr "เกี่ยวกับ"
 
+msgctxt "about.forkNotice"
+msgid "Built on a GPLv3 project by Antonio Orionus. Independent of it, and not endorsed by its author."
+msgstr "สร้างขึ้นบนโปรเจกต์ GPLv3 โดย Antonio Orionus เป็นอิสระจากโปรเจกต์ดังกล่าวและไม่ได้รับการรับรองโดยผู้เขียน"
+
 msgctxt "about.githubLink"
 msgid "GitHub"
 msgstr "GitHub"
 
+msgctxt "about.headlineSubtitle"
+msgid "Downloader with a browser built in"
+msgstr "โปรแกรมดาวน์โหลดพร้อมเบราว์เซอร์ในตัว"
+
 msgctxt "about.licenseLine"
-msgid "GPLv3 · by Antonio Orionus"
-msgstr "GPLv3 · โดย Antonio Orionus"
+msgid "GPLv3 · by Mohamed Fayis Elayodath"
+msgstr "GPLv3 · โดย Mohamed Fayis Elayodath"
+
+msgctxt "about.meta"
+msgid "Version {{version}} • Free & Open Source • Windows, macOS & Linux"
+msgstr "เวอร์ชัน {{version}} • ฟรีและโอเพนซอร์ส • Windows, macOS และ Linux"
 
 msgctxt "about.openTitle"
 msgid "About Creelbox"
 msgstr "เกี่ยวกับ Creelbox"
 
+msgctxt "about.reportIssue"
+msgid "Report an issue"
+msgstr "รายงานปัญหา"
+
 msgctxt "about.tagline"
-msgid "Fast, friendly downloader for YouTube and 2000+ other sites."
-msgstr "เครื่องมือดาวน์โหลดที่รวดเร็วและใช้งานง่ายสำหรับ YouTube และเว็บไซต์อื่นกว่า 2000 แห่ง"
+msgid "Paste a link, or browse to it. YouTube and 2000+ other sites."
+msgstr "วางลิงก์หรือเรียกดูผ่านเบราว์เซอร์ รองรับ YouTube และเว็บไซต์อื่นกว่า 2,000 แห่ง"
 
 msgctxt "about.thirdPartyNotices"
 msgid "View third-party notices"
@@ -70,14 +86,6 @@ msgstr "บันทึก"
 msgctxt "app.saveDiagnostics"
 msgid "Save diagnostics file"
 msgstr "บันทึกไฟล์การวินิจฉัย"
-
-msgctxt "app.saveDiagnosticsDescription"
-msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
-msgstr "รวมบันทึกและรายละเอียดแอปไว้ในไฟล์เดียวในโฟลเดอร์ดาวน์โหลด พร้อมแนบกับ issue บน GitHub ชื่อโฟลเดอร์ผู้ใช้ของคุณจะถูกลบออก แต่ลิงก์และชื่อวิดีโอจะยังคงอยู่"
-
-msgctxt "app.styleHint"
-msgid "New: choose Aurora or Minimal here"
-msgstr "ใหม่: เลือก Aurora หรือ มินิมอล ได้ที่นี่"
 
 msgctxt "app.theme"
 msgid "Theme"
@@ -172,38 +180,6 @@ msgctxt "dialogs.rendererCrashed.reload"
 msgid "Reload"
 msgstr "โหลดใหม่"
 
-msgctxt "donate.copied"
-msgid "Copied!"
-msgstr "คัดลอกแล้ว!"
-
-msgctxt "donate.copyAddress"
-msgid "Copy address"
-msgstr "คัดลอกที่อยู่"
-
-msgctxt "donate.description"
-msgid "Creelbox is free and open-source, with no ads or paid tier. Donations are optional and buy no influence over the roadmap."
-msgstr "Creelbox ใช้งานฟรีและเป็นโอเพนซอร์ส ไม่มีโฆษณาและไม่มีแพ็กเกจเสียเงิน การบริจาคเป็นทางเลือกและไม่มีผลต่อแผนงานของโครงการ"
-
-msgctxt "donate.footerLabel"
-msgid "Donate"
-msgstr "บริจาค"
-
-msgctxt "donate.footerTooltip"
-msgid "Support Creelbox"
-msgstr "สนับสนุน Creelbox"
-
-msgctxt "donate.qrAlt"
-msgid "{{coin}} donation address QR code"
-msgstr "คิวอาร์โค้ดที่อยู่รับบริจาค {{coin}}"
-
-msgctxt "donate.title"
-msgid "Support Creelbox"
-msgstr "สนับสนุน Creelbox"
-
-msgctxt "donate.warning"
-msgid "Crypto payments are irreversible. Send only on the network shown, and compare the whole address."
-msgstr "การชำระเงินด้วยคริปโตไม่สามารถย้อนกลับได้ ส่งเฉพาะผ่านเครือข่ายที่แสดงไว้ และตรวจสอบที่อยู่ให้ครบทั้งหมด"
-
 msgctxt "errors.noSubtitlesIn"
 msgid "This video has no subtitles in {{languages}}."
 msgstr "วิดีโอนี้ไม่มีคำบรรยายในภาษา {{languages}}"
@@ -239,6 +215,10 @@ msgstr "เว็บไซต์กำลังบล็อกคำขอจา
 msgctxt "errors.ytdlp.loginRequired"
 msgid "This video needs a signed-in account."
 msgstr "วิดีโอนี้ต้องใช้บัญชีที่เข้าสู่ระบบ"
+
+msgctxt "errors.ytdlp.mediaUrlRefused"
+msgid "The site refused the media link after reading the page, which usually means the link expired or the extractor is out of date. Retry to fetch a fresh one; if it keeps failing, update yt-dlp in Settings."
+msgstr "เว็บไซต์ปฏิเสธลิงก์สื่อหลังจากอ่านหน้าเว็บ ซึ่งมักหมายความว่าลิงก์หมดอายุหรือตัวช่วยดาวน์โหลดล้าสมัย โปรดลองใหม่อีกครั้งเพื่อดึงลิงก์ใหม่ หากยังคงล้มเหลว โปรดอัปเดตตัวช่วยดาวน์โหลดในการตั้งค่า"
 
 msgctxt "errors.ytdlp.missingDependency"
 msgid "Creelbox could not find FFmpeg or FFprobe. Run setup again or set an FFmpeg location, then retry the download."
@@ -308,6 +288,50 @@ msgctxt "explore.error.retry"
 msgid "Retry"
 msgstr "ลองอีกครั้ง"
 
+msgctxt "explore.home.body"
+msgid "Browse ad-free inside Creelbox. Right-click any video, playlist or Short to pull it with your active profile."
+msgstr "เรียกดูแบบไม่มีโฆษณาภายใน Creelbox คลิกขวาที่วิดีโอ เพลย์ลิสต์ หรือ Short ใดก็ได้เพื่อดาวน์โหลดด้วยโปรไฟล์ที่คุณใช้งานอยู่"
+
+msgctxt "explore.home.dial.archive"
+msgid "Films, concerts and talks"
+msgstr "ภาพยนตร์ คอนเสิร์ต และการบรรยาย"
+
+msgctxt "explore.home.dial.bandcamp"
+msgid "Full albums and FLAC"
+msgstr "อัลบั้มเต็มและไฟล์ FLAC"
+
+msgctxt "explore.home.dial.dailymotion"
+msgid "HD broadcast streams"
+msgstr "สตรีมออกอากาศความละเอียดสูง"
+
+msgctxt "explore.home.dial.reddit"
+msgid "Video with its audio merged"
+msgstr "วิดีโอพร้อมเสียงที่รวมไว้แล้ว"
+
+msgctxt "explore.home.dial.soundcloud"
+msgid "Sets, mixes and lossless"
+msgstr "ชุดเพลง มิกซ์ และไฟล์แบบไม่สูญเสียข้อมูล"
+
+msgctxt "explore.home.dial.twitch"
+msgid "Past broadcasts and clips"
+msgstr "การออกอากาศย้อนหลังและคลิป"
+
+msgctxt "explore.home.dial.vimeo"
+msgid "4K ProRes and cinema"
+msgstr "4K ProRes และภาพยนตร์"
+
+msgctxt "explore.home.dial.youtube"
+msgid "Videos, Shorts and mixes"
+msgstr "วิดีโอ, Shorts และมิกซ์"
+
+msgctxt "explore.home.titleAccent"
+msgid "2,000+ supported sites"
+msgstr "รองรับกว่า 2,000 เว็บไซต์"
+
+msgctxt "explore.home.titleLead"
+msgid "Explore"
+msgstr "สำรวจ"
+
 msgctxt "explore.linkCallout.body"
 msgid "Right-click any video, playlist or channel link on the page to download it with your active profile, pick another profile, or open the step-by-step flow."
 msgstr "คลิกขวาที่ลิงก์วิดีโอ เพลย์ลิสต์ หรือช่องใดก็ได้ในหน้า เพื่อดาวน์โหลดด้วยโปรไฟล์ที่ใช้อยู่ เลือกโปรไฟล์อื่น หรือเปิดการดาวน์โหลดแบบโต้ตอบ"
@@ -339,6 +363,10 @@ msgstr "ดาวน์โหลดวิดีโอที่อัปโหล
 msgctxt "explore.linkMenu.background.watchLater"
 msgid "Download Watch later in the background"
 msgstr "ดาวน์โหลด “ดูภายหลัง” ในเบื้องหลัง"
+
+msgctxt "explore.linkMenu.chooseFromList"
+msgid "Choose what to download…"
+msgstr "เลือกสิ่งที่ต้องการดาวน์โหลด…"
 
 msgctxt "explore.linkMenu.copyLink"
 msgid "Copy link"
@@ -432,10 +460,6 @@ msgctxt "explore.nudge.useExplore"
 msgid "Use Explore sign-in"
 msgstr "ใช้การลงชื่อเข้าใช้ใน “สำรวจ”"
 
-msgctxt "explore.settings.description"
-msgid "Browse YouTube or any other site inside Creelbox, and sign in for videos that need an account."
-msgstr "เรียกดู YouTube หรือเว็บไซต์อื่น ๆ ใน Creelbox และลงชื่อเข้าใช้สำหรับวิดีโอที่ต้องใช้บัญชี"
-
 msgctxt "explore.settings.idleUnload"
 msgid "Free memory while away"
 msgstr "คืนหน่วยความจำเมื่อไม่ได้ใช้งาน"
@@ -480,13 +504,72 @@ msgctxt "explore.settings.signOutDescription"
 msgid "Clears your sign-ins and browsing data in Explore, on every site."
 msgstr "ล้างการลงชื่อเข้าใช้และข้อมูลการเรียกดูใน “สำรวจ” ในทุกเว็บไซต์"
 
-msgctxt "explore.settings.title"
-msgid "Explore"
-msgstr "สำรวจ"
+msgctxt "explore.sniffer.activeProfile"
+msgid "Active profile"
+msgstr "โปรไฟล์ที่ใช้งานอยู่"
+
+#. Plural form "other" for th: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "explore.sniffer.detected_other"
+msgid "{{count}} detected"
+msgstr "ตรวจพบ {{count}} รายการ"
+
+msgctxt "explore.sniffer.empty"
+msgid "Nothing playable found on this page."
+msgstr "ไม่พบสิ่งที่เล่นได้ในหน้านี้"
+
+msgctxt "explore.sniffer.failed"
+msgid "Could not read this page."
+msgstr "ไม่สามารถอ่านหน้านี้ได้"
+
+#. Plural form "other" for th: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "explore.sniffer.found_other"
+msgid "{{count}} playable streams on this page"
+msgstr "พบ {{count}} สตรีมที่เล่นได้ในหน้านี้"
+
+msgctxt "explore.sniffer.open"
+msgid "Streams on this page"
+msgstr "สตรีมในหน้านี้"
+
+msgctxt "explore.sniffer.pickSome"
+msgid "Pick a stream above"
+msgstr "เลือกสตรีมด้านบน"
+
+msgctxt "explore.sniffer.pullOne"
+msgid "Download {{title}}"
+msgstr "ดาวน์โหลด {{title}}"
+
+#. Plural form "other" for th: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "explore.sniffer.pullSelected_other"
+msgid "Download {{count}} selected"
+msgstr "ดาวน์โหลด {{count}} รายการที่เลือก"
+
+msgctxt "explore.sniffer.reading"
+msgid "Reading the page…"
+msgstr "กำลังอ่านหน้าเว็บ…"
+
+msgctxt "explore.sniffer.title"
+msgid "Detected on page"
+msgstr "ตรวจพบในหน้าเว็บ"
 
 msgctxt "explore.tabLabel"
 msgid "Explore"
 msgstr "สำรวจ"
+
+msgctxt "explore.tabs.aria"
+msgid "Open pages"
+msgstr "เปิดหน้าเว็บ"
+
+msgctxt "explore.tabs.close"
+msgid "Close this page"
+msgstr "ปิดหน้านี้"
+
+msgctxt "explore.tabs.open"
+msgid "New page"
+msgstr "หน้าใหม่"
+
+msgctxt "explore.tabs.untitled"
+msgid "New page"
+msgstr "หน้าใหม่"
 
 msgctxt "explore.toolbar.adBlock.accountNote"
 msgid "YouTube may push back on ad blockers for signed-in accounts."
@@ -495,6 +578,11 @@ msgstr "YouTube อาจต่อต้านตัวบล็อกโฆษ�
 msgctxt "explore.toolbar.adBlock.aria"
 msgid "Ad blocker"
 msgstr "ตัวบล็อกโฆษณา"
+
+#. Plural form "other" for th: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "explore.toolbar.adBlock.blocked_other"
+msgid "{{count}} requests blocked on this page"
+msgstr "บล็อกคำขอ {{count}} รายการในหน้านี้"
 
 msgctxt "explore.toolbar.adBlock.off"
 msgid "Ad blocker: off — click to turn on"
@@ -524,6 +612,14 @@ msgctxt "explore.toolbar.aria"
 msgid "Explore browser controls"
 msgstr "ตัวควบคุมเบราว์เซอร์ของ “สำรวจ”"
 
+msgctxt "explore.toolbar.autoDownload.aria"
+msgid "Auto-download copied links"
+msgstr "ดาวน์โหลดลิงก์ที่คัดลอกมาโดยอัตโนมัติ"
+
+msgctxt "explore.toolbar.autoDownload.hint"
+msgid "Auto-download copied links with {{profileName}}"
+msgstr "ดาวน์โหลดลิงก์ที่คัดลอกมาโดยอัตโนมัติด้วย {{profileName}}"
+
 msgctxt "explore.toolbar.back"
 msgid "Back"
 msgstr "ย้อนกลับ"
@@ -540,6 +636,14 @@ msgctxt "explore.toolbar.downloadWithProfile"
 msgid "Download · {{profileName}}"
 msgstr "ดาวน์โหลด · {{profileName}}"
 
+msgctxt "explore.toolbar.focus"
+msgid "Cinema focus"
+msgstr "โฟกัสโหมดภาพยนตร์"
+
+msgctxt "explore.toolbar.focusExit"
+msgid "Leave cinema focus"
+msgstr "ออกจากโหมดภาพยนตร์"
+
 msgctxt "explore.toolbar.forward"
 msgid "Forward"
 msgstr "ไปข้างหน้า"
@@ -553,12 +657,16 @@ msgid "Open a video, playlist, or channel to download it"
 msgstr "เปิดวิดีโอ เพลย์ลิสต์ หรือช่องเพื่อดาวน์โหลด"
 
 msgctxt "explore.toolbar.home"
-msgid "YouTube home"
-msgstr "หน้าแรก YouTube"
+msgid "Explore home"
+msgstr "หน้าแรกสำรวจ"
 
 msgctxt "explore.toolbar.interactiveHint"
 msgid "Interactive Download: choose format, subtitles and more…"
 msgstr "ดาวน์โหลดแบบโต้ตอบ: เลือกรูปแบบ คำบรรยาย และอื่น ๆ…"
+
+msgctxt "explore.toolbar.mute"
+msgid "Mute this page"
+msgstr "ปิดเสียงหน้านี้"
 
 msgctxt "explore.toolbar.refusedHint"
 msgid "Explore can't open that address."
@@ -567,6 +675,18 @@ msgstr "“สำรวจ” เปิดที่อยู่นั้นไ�
 msgctxt "explore.toolbar.reload"
 msgid "Reload"
 msgstr "โหลดใหม่"
+
+msgctxt "explore.toolbar.scheme.insecure"
+msgid "Not encrypted"
+msgstr "ไม่ได้เข้ารหัส"
+
+msgctxt "explore.toolbar.scheme.none"
+msgid "No page loaded"
+msgstr "ไม่ได้โหลดหน้าเว็บ"
+
+msgctxt "explore.toolbar.scheme.secure"
+msgid "Encrypted connection"
+msgstr "การเชื่อมต่อที่เข้ารหัส"
 
 msgctxt "explore.toolbar.searchTooLong"
 msgid "That search is too long."
@@ -579,6 +699,10 @@ msgstr "วิดีโอนี้"
 msgctxt "explore.toolbar.thisVideoHint"
 msgid "Download just this video with {{profileName}}"
 msgstr "ดาวน์โหลดเฉพาะวิดีโอนี้ด้วย {{profileName}}"
+
+msgctxt "explore.toolbar.unmute"
+msgid "Unmute this page"
+msgstr "เปิดเสียงหน้านี้"
 
 msgctxt "explore.toolbar.zoom.hint"
 msgid "Page zoom: {{percent}}%"
@@ -780,6 +904,10 @@ msgstr "เส้นทางโฟลเดอร์นี้ลึกเกิ
 msgctxt "notifications.filenameTemplateCannotFit"
 msgid "This video's name can't fit every part of your template, so the default name was used."
 msgstr "ชื่อวิดีโอนี้ยาวเกินกว่าจะใส่ในทุกส่วนของแม่แบบ จึงใช้ชื่อเริ่มต้นแทน"
+
+msgctxt "notifications.folderPickerFailed"
+msgid "Could not open the folder picker."
+msgstr "ไม่สามารถเปิดตัวเลือกโฟลเดอร์ได้"
 
 msgctxt "notifications.folderSelectFailed"
 msgid "Could not open the folder picker."
@@ -1048,6 +1176,10 @@ msgctxt "playlistPresets.videoFormatDesc.mp4"
 msgid "Prefer H.264 video + AAC audio in MP4 when possible"
 msgstr "เลือกวิดีโอ H.264 + เสียง AAC ใน MP4 เมื่อเป็นไปได้"
 
+msgctxt "queue.addUrl"
+msgid "Add URL"
+msgstr "เพิ่ม URL"
+
 msgctxt "queue.artifact.companion"
 msgid "Companion"
 msgstr "ไฟล์ประกอบ"
@@ -1086,8 +1218,8 @@ msgid "Remove each download from the list a few seconds after it finishes. Files
 msgstr "นำการดาวน์โหลดแต่ละรายการออกจากรายการไม่กี่วินาทีหลังเสร็จสิ้น ไฟล์ยังอยู่ในโฟลเดอร์ของคุณ"
 
 msgctxt "queue.autoRemoveCompleted.label"
-msgid "Auto-clear done"
-msgstr "ล้างอัตโนมัติเมื่อเสร็จ"
+msgid "Auto-clear"
+msgstr "ล้างอัตโนมัติ"
 
 msgctxt "queue.cancelAllTitle"
 msgid "Cancel all active and pending downloads"
@@ -1179,6 +1311,10 @@ msgctxt "queue.empty"
 msgid "Queued downloads will appear here"
 msgstr "รายการดาวน์โหลดในคิวจะแสดงที่นี่"
 
+msgctxt "queue.emptyDescription"
+msgid "Downloads you start from the URL box, from Explore, or with the global hotkey land here."
+msgstr "การดาวน์โหลดที่คุณเริ่มจากช่อง URL, จากสำรวจ หรือด้วยปุ่มลัดส่วนกลางจะมาอยู่ที่นี่"
+
 msgctxt "queue.filterAll"
 msgid "All"
 msgstr "ทั้งหมด"
@@ -1187,13 +1323,177 @@ msgctxt "queue.filtersLabel"
 msgid "Queue status filters"
 msgstr "ตัวกรองสถานะคิว"
 
+msgctxt "queue.find.allSites"
+msgid "All sites"
+msgstr "ทุกเว็บไซต์"
+
+msgctxt "queue.find.clear"
+msgid "Clear"
+msgstr "ล้าง"
+
+msgctxt "queue.find.media.all"
+msgid "All types"
+msgstr "ทุกประเภท"
+
+msgctxt "queue.find.media.audio"
+msgid "Audio only"
+msgstr "เสียงเท่านั้น"
+
+msgctxt "queue.find.media.subtitles"
+msgid "Subtitles"
+msgstr "คำบรรยาย"
+
+msgctxt "queue.find.media.video"
+msgid "Video"
+msgstr "วิดีโอ"
+
+msgctxt "queue.find.mediaLabel"
+msgid "Filter by what it saves"
+msgstr "กรองตามสิ่งที่บันทึก"
+
+msgctxt "queue.find.noMatches"
+msgid "No downloads match your filters"
+msgstr "ไม่มีการดาวน์โหลดที่ตรงกับตัวกรองของคุณ"
+
+msgctxt "queue.find.noMatchesDescription"
+msgid "Try clearing the search or switching back to All."
+msgstr "ลองล้างการค้นหาหรือเปลี่ยนกลับเป็นทั้งหมด"
+
+msgctxt "queue.find.placeholder"
+msgid "Search title, URL, format…"
+msgstr "ค้นหาชื่อ, URL, รูปแบบ…"
+
+msgctxt "queue.find.reset"
+msgid "Reset filters"
+msgstr "รีเซ็ตตัวกรอง"
+
+msgctxt "queue.find.siteLabel"
+msgid "Filter by site"
+msgstr "กรองตามเว็บไซต์"
+
 msgctxt "queue.globalActionsLabel"
 msgid "All items"
 msgstr "ทุกรายการ"
 
-msgctxt "queue.header"
-msgid "Downloads"
-msgstr "ดาวน์โหลด"
+msgctxt "queue.inspector.added"
+msgid "Added"
+msgstr "เพิ่มเมื่อ"
+
+msgctxt "queue.inspector.copied"
+msgid "Copied"
+msgstr "คัดลอกเมื่อ"
+
+msgctxt "queue.inspector.copyLink"
+msgid "Copy link"
+msgstr "คัดลอกลิงก์"
+
+msgctxt "queue.inspector.copyLogs"
+msgid "Copy diagnostic log"
+msgstr "คัดลอกบันทึกการวินิจฉัย"
+
+msgctxt "queue.inspector.details"
+msgid "Details"
+msgstr "รายละเอียด"
+
+msgctxt "queue.inspector.emptyDescription"
+msgid "Pick a row to see where it came from, what it is saving and which files it made."
+msgstr "เลือกแถวเพื่อดูที่มา สิ่งที่กำลังบันทึก และไฟล์ที่สร้างขึ้น"
+
+msgctxt "queue.inspector.emptyTitle"
+msgid "Nothing selected"
+msgstr "ไม่ได้เลือกรายการ"
+
+msgctxt "queue.inspector.errorTitle"
+msgid "Couldn't complete transfer"
+msgstr "ไม่สามารถถ่ายโอนให้เสร็จสมบูรณ์"
+
+msgctxt "queue.inspector.files"
+msgid "Files ({{count}})"
+msgstr "ไฟล์ ({{count}})"
+
+msgctxt "queue.inspector.finished"
+msgid "Finished"
+msgstr "เสร็จสิ้น"
+
+msgctxt "queue.inspector.format"
+msgid "Format"
+msgstr "รูปแบบ"
+
+msgctxt "queue.inspector.inspectLogs"
+msgid "Inspect logs"
+msgstr "ตรวจสอบบันทึก"
+
+msgctxt "queue.inspector.label"
+msgid "Download details"
+msgstr "รายละเอียดการดาวน์โหลด"
+
+msgctxt "queue.inspector.logs"
+msgid "Logs"
+msgstr "บันทึก"
+
+msgctxt "queue.inspector.missing"
+msgid "Missing"
+msgstr "หายไป"
+
+msgctxt "queue.inspector.noFiles"
+msgid "No files yet."
+msgstr "ยังไม่มีไฟล์"
+
+msgctxt "queue.inspector.noLogs"
+msgid "Nothing yet. A log covers the run you are in; it is not kept across restarts."
+msgstr "ยังไม่มีข้อมูล บันทึกจะครอบคลุมการทำงานปัจจุบันของคุณเท่านั้น และจะไม่ถูกเก็บไว้หลังจากการรีสตาร์ท"
+
+msgctxt "queue.inspector.notSet"
+msgid "Not set"
+msgstr "ไม่ได้ตั้งค่า"
+
+msgctxt "queue.inspector.off"
+msgid "Off"
+msgstr "ปิด"
+
+msgctxt "queue.inspector.openFolder"
+msgid "Open"
+msgstr "เปิด"
+
+msgctxt "queue.inspector.progress"
+msgid "Progress"
+msgstr "ความคืบหน้า"
+
+msgctxt "queue.inspector.remove"
+msgid "Remove"
+msgstr "ลบ"
+
+msgctxt "queue.inspector.retryNow"
+msgid "Retry Now"
+msgstr "ลองใหม่ตอนนี้"
+
+msgctxt "queue.inspector.savingTo"
+msgid "Saving to"
+msgstr "บันทึกไปที่"
+
+msgctxt "queue.inspector.source"
+msgid "Source"
+msgstr "แหล่งที่มา"
+
+msgctxt "queue.inspector.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "queue.inspector.state"
+msgid "State"
+msgstr "สถานะ"
+
+msgctxt "queue.inspector.subtitles"
+msgid "Subtitles"
+msgstr "คำบรรยาย"
+
+msgctxt "queue.inspector.unknown"
+msgid "Unknown"
+msgstr "ไม่ทราบ"
+
+msgctxt "queue.inspectorToggle"
+msgid "Show or hide the details panel"
+msgstr "แสดงหรือซ่อนแผงรายละเอียด"
 
 msgctxt "queue.item.audioKept"
 msgid "Sound not removed"
@@ -1215,6 +1515,10 @@ msgctxt "queue.item.openDestinationFolder"
 msgid "Open destination folder"
 msgstr "เปิดโฟลเดอร์ปลายทาง"
 
+msgctxt "queue.item.openDestinationFolderShort"
+msgid "Reveal"
+msgstr "เปิดตำแหน่งไฟล์"
+
 msgctxt "queue.item.pause"
 msgid "Pause"
 msgstr "หยุดชั่วคราว"
@@ -1226,6 +1530,10 @@ msgstr "เฉพาะที่รออยู่"
 msgctxt "queue.item.pullNow"
 msgid "Pull now — skip the queue"
 msgstr "ดาวน์โหลดตอนนี้ — ข้ามคิว"
+
+msgctxt "queue.item.pullNowShort"
+msgid "Prioritize"
+msgstr "จัดลำดับความสำคัญ"
 
 msgctxt "queue.item.qualityLimited"
 msgid "Limited to {{height}}p"
@@ -1307,6 +1615,10 @@ msgctxt "queue.item.waitingHint"
 msgid "{{site}} is rate-limiting this connection. Creelbox fetches this link's details after {{time}}, so the limit can clear."
 msgstr "{{site}} กำลังจำกัดคำขอจากการเชื่อมต่อนี้ Creelbox จะดึงรายละเอียดของลิงก์นี้หลัง {{time}} เพื่อให้ข้อจำกัดหมดไปก่อน"
 
+msgctxt "queue.item.waitingHintDownload"
+msgid "{{site}} is rate-limiting this connection. Creelbox starts no download from {{site}} before {{time}}, so the limit can clear."
+msgstr "{{site}} กำลังจำกัดอัตราการเชื่อมต่อนี้ Creelbox จะไม่เริ่มดาวน์โหลดจาก {{site}} ก่อน {{time}} เพื่อให้ขีดจำกัดถูกรีเซ็ต"
+
 msgctxt "queue.listOffer.dismiss"
 msgid "Dismiss"
 msgstr "ปิด"
@@ -1363,6 +1675,10 @@ msgctxt "queue.listOffer.hint"
 msgid "Adds the list as its own row. This video is left out."
 msgstr "เพิ่มรายการนี้เป็นแถวแยกต่างหาก ไม่รวมวิดีโอนี้"
 
+msgctxt "queue.pauseAll"
+msgid "Pause All"
+msgstr "หยุดชั่วคราวทั้งหมด"
+
 msgctxt "queue.pauseAllTitle"
 msgid "Pause every active download and stop new ones from starting"
 msgstr "หยุดการดาวน์โหลดที่ทำงานอยู่ทั้งหมดและไม่ให้รายการใหม่เริ่ม"
@@ -1370,6 +1686,38 @@ msgstr "หยุดการดาวน์โหลดที่ทำงาน
 msgctxt "queue.pausedBanner"
 msgid "The queue is paused — waiting items won't start until you resume it"
 msgstr "คิวหยุดชั่วคราว — รายการที่รอจะไม่เริ่มจนกว่าคุณจะทำคิวต่อ"
+
+msgctxt "queue.quickAdd.cancel"
+msgid "Cancel"
+msgstr "ยกเลิก"
+
+msgctxt "queue.quickAdd.confirm"
+msgid "Add to queue"
+msgstr "เพิ่มลงในคิว"
+
+msgctxt "queue.quickAdd.description"
+msgid "Downloads it with the profile in force. The URL screen is where a download is set up in full."
+msgstr "ดาวน์โหลดด้วยโปรไฟล์ที่ใช้งานอยู่ หน้าจอ URL คือที่ที่คุณสามารถตั้งค่าการดาวน์โหลดได้อย่างเต็มรูปแบบ"
+
+msgctxt "queue.quickAdd.placeholder"
+msgid "https://www.youtube.com/watch?v=…"
+msgstr "https://www.youtube.com/watch?v=…"
+
+msgctxt "queue.quickAdd.profileLabel"
+msgid "Downloads with"
+msgstr "ดาวน์โหลดด้วย"
+
+msgctxt "queue.quickAdd.title"
+msgid "Add a link to the queue"
+msgstr "เพิ่มลิงก์ลงในคิว"
+
+msgctxt "queue.quickAdd.urlLabel"
+msgid "Link"
+msgstr "ลิงก์"
+
+msgctxt "queue.resumeAll"
+msgid "Resume All"
+msgstr "ดำเนินการต่อทั้งหมด"
 
 msgctxt "queue.resumeAllTitle"
 msgid "Resume paused downloads and let the queue keep going"
@@ -1379,17 +1727,95 @@ msgctxt "queue.resumeQueueAction"
 msgid "Resume queue"
 msgstr "ทำคิวต่อ"
 
-msgctxt "queue.selectedActionsLabel"
-msgid "Selected items"
-msgstr "รายการที่เลือก"
+#. Plural form "other" for th: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "queue.retryFailed_other"
+msgid "Retry Failed ({{count}})"
+msgstr "ลองใหม่รายการที่ล้มเหลว ({{count}})"
 
-msgctxt "queue.selectionSummary"
-msgid "{{selected}} selected · {{total}} total"
-msgstr "เลือก {{selected}} · ทั้งหมด {{total}}"
+msgctxt "queue.select.all"
+msgid "Select every download shown"
+msgstr "เลือกการดาวน์โหลดทั้งหมดที่แสดง"
+
+msgctxt "queue.select.clear"
+msgid "Clear"
+msgstr "ล้าง"
+
+#. Plural form "other" for th: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "queue.select.count_other"
+msgid "{{count}} selected"
+msgstr "เลือก {{count}} รายการ"
+
+msgctxt "queue.select.row"
+msgid "Select {{title}}"
+msgstr "เลือก {{title}}"
+
+msgctxt "queue.sort.addedDesc"
+msgid "Newest first"
+msgstr "ใหม่ที่สุดก่อน"
+
+msgctxt "queue.sort.label"
+msgid "Sort the queue"
+msgstr "จัดเรียงคิว"
+
+msgctxt "queue.sort.progressDesc"
+msgid "Progress"
+msgstr "ความคืบหน้า"
+
+msgctxt "queue.sort.sizeDesc"
+msgid "Largest size"
+msgstr "ขนาดใหญ่ที่สุด"
+
+msgctxt "queue.sort.statusAsc"
+msgid "Status"
+msgstr "สถานะ"
+
+msgctxt "queue.sort.titleAsc"
+msgid "Title A–Z"
+msgstr "ชื่อ A–Z"
+
+msgctxt "queue.statusGroup.active"
+msgid "Active"
+msgstr "กำลังทำงาน"
+
+msgctxt "queue.statusGroup.all"
+msgid "All"
+msgstr "ทั้งหมด"
+
+msgctxt "queue.statusGroup.done"
+msgid "Completed"
+msgstr "เสร็จสิ้น"
+
+msgctxt "queue.statusGroup.error"
+msgid "Error"
+msgstr "ข้อผิดพลาด"
+
+msgctxt "queue.statusGroup.paused"
+msgid "Paused"
+msgstr "หยุดชั่วคราว"
+
+msgctxt "queue.statusStrip.build"
+msgid "Creelbox {{version}}"
+msgstr "Creelbox {{version}}"
+
+msgctxt "queue.statusStrip.profile"
+msgid "Profile: {{name}}"
+msgstr "โปรไฟล์: {{name}}"
+
+msgctxt "queue.statusStrip.switchProfile"
+msgid "Change the profile in force: {{name}}"
+msgstr "เปลี่ยนโปรไฟล์ที่ใช้งาน: {{name}}"
+
+msgctxt "queue.summaryBar"
+msgid "{{active}} active • {{paused}} paused • {{done}} completed • {{error}} errors"
+msgstr "{{active}} กำลังทำงาน • {{paused}} หยุดชั่วคราว • {{done}} เสร็จสิ้น • {{error}} ข้อผิดพลาด"
 
 msgctxt "queue.tabLabel"
 msgid "Downloads"
 msgstr "ดาวน์โหลด"
+
+msgctxt "queue.table.actions"
+msgid "Actions"
+msgstr "การดำเนินการ"
 
 msgctxt "queue.table.added"
 msgid "Added"
@@ -1483,6 +1909,23 @@ msgctxt "queue.tabTip"
 msgid "Downloads live in the Downloads tab now — open it anytime to track progress."
 msgstr "ตอนนี้รายการดาวน์โหลดอยู่ในแท็บดาวน์โหลด — เปิดดูความคืบหน้าได้ทุกเมื่อ"
 
+#. Plural form "other" for th: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "queue.totalCount_other"
+msgid "{{count}} total"
+msgstr "ทั้งหมด {{count}} รายการ"
+
+msgctxt "queue.view.cards"
+msgid "Show as cards"
+msgstr "แสดงแบบการ์ด"
+
+msgctxt "queue.view.label"
+msgid "How downloads are shown"
+msgstr "วิธีการแสดงการดาวน์โหลด"
+
+msgctxt "queue.view.table"
+msgid "Show as a table"
+msgstr "แสดงแบบตาราง"
+
 msgctxt "releaseNotes.continue"
 msgid "Continue"
 msgstr "ดำเนินการต่อ"
@@ -1554,6 +1997,14 @@ msgstr "ตรวจสอบการเชื่อมต่ออินเท
 msgctxt "repair.causes.downloadFailed.title"
 msgid "Couldn't download what Creelbox needs"
 msgstr "ดาวน์โหลดสิ่งที่ Creelbox ต้องใช้ไม่ได้"
+
+msgctxt "repair.causes.downloadStalled.body"
+msgid "Your connection to the download server is too slow or keeps dropping. Try again."
+msgstr "การเชื่อมต่อของคุณไปยังเซิร์ฟเวอร์ดาวน์โหลดช้าเกินไปหรือหลุดบ่อย โปรดลองใหม่อีกครั้ง"
+
+msgctxt "repair.causes.downloadStalled.title"
+msgid "The download stopped moving"
+msgstr "การดาวน์โหลดหยุดชะงัก"
 
 msgctxt "repair.causes.extractFailed.body"
 msgid "Try again to download it fresh."
@@ -1662,10 +2113,6 @@ msgstr "การตั้งค่าหยุดลง"
 msgctxt "repair.title"
 msgid "Setup needs your help"
 msgstr "การตั้งค่าต้องการความช่วยเหลือจากคุณ"
-
-msgctxt "selectionOrder.editorTitle"
-msgid "How this profile picks"
-msgstr "โปรไฟล์นี้เลือกอย่างไร"
 
 msgctxt "selectionOrder.rank.aacFileType.label"
 msgid "AAC audio"
@@ -1858,6 +2305,311 @@ msgstr "ทำไมเลือกอันนี้"
 msgctxt "selectionOrder.whyTitle"
 msgid "Why the profile picked this"
 msgstr "เหตุผลที่โปรไฟล์เลือกอันนี้"
+
+msgctxt "settings.appearance.aboutDesc"
+msgid "Version and licence, sharing, and telling us what is wrong."
+msgstr "เวอร์ชันและใบอนุญาต การแชร์ และการแจ้งปัญหาให้เราทราบ"
+
+msgctxt "settings.appearance.language"
+msgid "Language"
+msgstr "ภาษา"
+
+msgctxt "settings.appearance.languageDesc"
+msgid "Creelbox speaks fifty."
+msgstr "Creelbox รองรับ 50 ภาษา"
+
+msgctxt "settings.appearance.theme"
+msgid "Theme"
+msgstr "ธีม"
+
+msgctxt "settings.appearance.themeCycleSub"
+msgid "The rail button cycles the same setting"
+msgstr "ปุ่มบนแถบเครื่องมือจะสลับการตั้งค่านี้"
+
+msgctxt "settings.appearance.themeDarkSub"
+msgid "Creelbox dark ink"
+msgstr "หมึกสีเข้มของ Creelbox"
+
+msgctxt "settings.appearance.themeDesc"
+msgid "Follow the system, or pick light or dark. The rail button cycles the same setting."
+msgstr "ใช้ตามระบบ หรือเลือกธีมสว่างหรือมืด ปุ่มบนแถบเครื่องมือจะสลับการตั้งค่านี้"
+
+msgctxt "settings.appearance.themeLightSub"
+msgid "Clean mint & white"
+msgstr "สีมิ้นต์และสีขาวสะอาดตา"
+
+msgctxt "settings.appearance.themeSystemSub"
+msgid "Follow OS appearance"
+msgstr "ใช้ตามลักษณะที่ปรากฏของระบบปฏิบัติการ"
+
+msgctxt "settings.appearance.zoom"
+msgid "Interface size"
+msgstr "ขนาดอินเทอร์เฟซ"
+
+msgctxt "settings.appearance.zoomDesc"
+msgid "Scales every screen."
+msgstr "ปรับขนาดทุกหน้าจอ"
+
+msgctxt "settings.autoSaved"
+msgid "Auto-saved"
+msgstr "บันทึกอัตโนมัติแล้ว"
+
+msgctxt "settings.behavior.reportsFootnote"
+msgid "Puts your logs and app details into one file in Downloads, ready to attach to a GitHub issue. Your user folder name is removed; video links and titles stay."
+msgstr "รวบรวมบันทึกและรายละเอียดแอปของคุณไว้ในไฟล์เดียวในโฟลเดอร์ดาวน์โหลด พร้อมสำหรับแนบไปกับ GitHub issue ชื่อโฟลเดอร์ผู้ใช้ของคุณจะถูกลบออก แต่ลิงก์วิดีโอและชื่อเรื่องจะยังคงอยู่"
+
+msgctxt "settings.files.resetDefault"
+msgid "Reset default"
+msgstr "รีเซ็ตเป็นค่าเริ่มต้น"
+
+msgctxt "settings.groups.about"
+msgid "About Creelbox"
+msgstr "เกี่ยวกับ Creelbox"
+
+msgctxt "settings.groups.appearance"
+msgid "Appearance"
+msgstr "ลักษณะที่ปรากฏ"
+
+msgctxt "settings.groups.atOnce"
+msgid "At the same time"
+msgstr "ในเวลาเดียวกัน"
+
+msgctxt "settings.groups.connection"
+msgid "Connection"
+msgstr "การเชื่อมต่อ"
+
+msgctxt "settings.groups.cookies"
+msgid "Cookies"
+msgstr "คุกกี้"
+
+msgctxt "settings.groups.explore"
+msgid "Explore"
+msgstr "สำรวจ"
+
+msgctxt "settings.groups.failures"
+msgid "When something goes wrong"
+msgstr "เมื่อเกิดข้อผิดพลาด"
+
+msgctxt "settings.groups.files"
+msgid "Names and folders"
+msgstr "ชื่อและโฟลเดอร์"
+
+msgctxt "settings.groups.media"
+msgid "Media preferences"
+msgstr "การตั้งค่าสื่อ"
+
+msgctxt "settings.groups.pacing"
+msgid "Pacing"
+msgstr "การเว้นจังหวะ"
+
+msgctxt "settings.groups.playlists"
+msgid "Playlists"
+msgstr "เพลย์ลิสต์"
+
+msgctxt "settings.groups.shortcut"
+msgid "Shortcut"
+msgstr "ทางลัด"
+
+msgctxt "settings.groups.speed"
+msgid "Speed"
+msgstr "ความเร็ว"
+
+msgctxt "settings.groups.whileRunning"
+msgid "While it runs"
+msgstr "ขณะทำงาน"
+
+msgctxt "settings.nav.about"
+msgid "About"
+msgstr "เกี่ยวกับ"
+
+msgctxt "settings.nav.appearance"
+msgid "Appearance"
+msgstr "ลักษณะที่ปรากฏ"
+
+msgctxt "settings.nav.behavior"
+msgid "Behaviour"
+msgstr "พฤติกรรม"
+
+msgctxt "settings.nav.cookies"
+msgid "Cookies"
+msgstr "คุกกี้"
+
+msgctxt "settings.nav.downloads"
+msgid "Downloads"
+msgstr "ดาวน์โหลด"
+
+msgctxt "settings.nav.explore"
+msgid "Explore"
+msgstr "สำรวจ"
+
+msgctxt "settings.nav.files"
+msgid "Files and folders"
+msgstr "ไฟล์และโฟลเดอร์"
+
+msgctxt "settings.nav.heading"
+msgid "Settings"
+msgstr "การตั้งค่า"
+
+msgctxt "settings.nav.label"
+msgid "Settings sections"
+msgstr "ส่วนการตั้งค่า"
+
+msgctxt "settings.nav.network"
+msgid "Network"
+msgstr "เครือข่าย"
+
+msgctxt "settings.nav.playlists"
+msgid "Playlists"
+msgstr "เพลย์ลิสต์"
+
+msgctxt "settings.nav.profiles"
+msgid "Profiles"
+msgstr "โปรไฟล์"
+
+msgctxt "settings.navGroup.browser"
+msgid "Browser & Auth"
+msgstr "เบราว์เซอร์และการยืนยันตัวตน"
+
+msgctxt "settings.navGroup.engine"
+msgid "Engine & Network"
+msgstr "ตัวช่วยดาวน์โหลดและเครือข่าย"
+
+msgctxt "settings.navGroup.general"
+msgid "General"
+msgstr "ทั่วไป"
+
+msgctxt "settings.navGroup.system"
+msgid "System"
+msgstr "ระบบ"
+
+msgctxt "settings.navPill.all"
+msgid "All"
+msgstr "ทั้งหมด"
+
+msgctxt "settings.navPill.hidden"
+msgid "Hidden"
+msgstr "ซ่อน"
+
+msgctxt "settings.navPill.off"
+msgid "Off"
+msgstr "ปิด"
+
+msgctxt "settings.network.pacingValuesSub"
+msgid "Values are in seconds"
+msgstr "ค่าเป็นวินาที"
+
+msgctxt "settings.savedFlash"
+msgid "Saved ✓"
+msgstr "บันทึกแล้ว ✓"
+
+msgctxt "settings.search.clear"
+msgid "Clear"
+msgstr "ล้าง"
+
+msgctxt "settings.search.empty"
+msgid "Nothing in settings matches “{{query}}”."
+msgstr "ไม่มีการตั้งค่าใดที่ตรงกับ “{{query}}”"
+
+msgctxt "settings.search.placeholder"
+msgid "Search settings… (Ctrl+F)"
+msgstr "ค้นหาการตั้งค่า… (Ctrl+F)"
+
+#. Plural form "other" for th: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "settings.search.resultsCount_other"
+msgid "Matched {{count}} sections — edit directly below."
+msgstr "พบ {{count}} ส่วน — แก้ไขได้โดยตรงด้านล่าง"
+
+msgctxt "settings.search.resultsHeading"
+msgid "Search results for “{{query}}”"
+msgstr "ผลการค้นหาสำหรับ “{{query}}”"
+
+msgctxt "settings.sections.about.lede"
+msgid "What this is, and how to tell us something about it."
+msgstr "นี่คืออะไร และจะแจ้งให้เราทราบเกี่ยวกับปัญหาได้อย่างไร"
+
+msgctxt "settings.sections.about.title"
+msgid "About"
+msgstr "เกี่ยวกับ"
+
+msgctxt "settings.sections.appearance.lede"
+msgid "How the window looks and what language it speaks."
+msgstr "หน้าต่างมีลักษณะอย่างไรและใช้ภาษาอะไร"
+
+msgctxt "settings.sections.appearance.title"
+msgid "Appearance"
+msgstr "ลักษณะที่ปรากฏ"
+
+msgctxt "settings.sections.behavior.lede"
+msgid "What the app does while it runs, and what it leaves behind."
+msgstr "แอปทำอะไรขณะทำงาน และสิ่งที่ทิ้งไว้เบื้องหลัง"
+
+msgctxt "settings.sections.behavior.title"
+msgid "Behaviour"
+msgstr "พฤติกรรม"
+
+msgctxt "settings.sections.cookies.lede"
+msgid "How Creelbox proves to a site that you are signed in."
+msgstr "Creelbox พิสูจน์กับเว็บไซต์ว่าคุณลงชื่อเข้าใช้แล้วอย่างไร"
+
+msgctxt "settings.sections.cookies.title"
+msgid "Cookies"
+msgstr "คุกกี้"
+
+msgctxt "settings.sections.downloads.lede"
+msgid "How many things run at once, and what happens when one fails."
+msgstr "จำนวนรายการที่ทำงานพร้อมกัน และสิ่งที่เกิดขึ้นเมื่อรายการหนึ่งล้มเหลว"
+
+msgctxt "settings.sections.downloads.title"
+msgid "Downloads"
+msgstr "ดาวน์โหลด"
+
+msgctxt "settings.sections.explore.lede"
+msgid "The browser built into Creelbox, and the sign-in it keeps."
+msgstr "เบราว์เซอร์ที่รวมอยู่ใน Creelbox และการลงชื่อเข้าใช้ที่เก็บไว้"
+
+msgctxt "settings.sections.explore.title"
+msgid "Explore"
+msgstr "สำรวจ"
+
+msgctxt "settings.sections.files.lede"
+msgid "What a finished download is called and where it lands."
+msgstr "การดาวน์โหลดที่เสร็จสิ้นมีชื่อว่าอะไรและบันทึกไว้ที่ไหน"
+
+msgctxt "settings.sections.files.title"
+msgid "Files and folders"
+msgstr "ไฟล์และโฟลเดอร์"
+
+msgctxt "settings.sections.network.lede"
+msgid "How requests leave this machine, and how fast they go out."
+msgstr "คำขอออกจากเครื่องนี้อย่างไร และมีความเร็วเท่าใด"
+
+msgctxt "settings.sections.network.title"
+msgid "Network"
+msgstr "เครือข่าย"
+
+msgctxt "settings.sections.playlists.lede"
+msgid "How much of a long list Creelbox looks at before you choose."
+msgstr "Creelbox ตรวจสอบรายการยาวๆ มากน้อยเพียงใดก่อนที่คุณจะเลือก"
+
+msgctxt "settings.sections.playlists.title"
+msgid "Playlists"
+msgstr "เพลย์ลิสต์"
+
+msgctxt "settings.sections.profiles.lede"
+msgid "Which track and which picture Creelbox reaches for first."
+msgstr "Creelbox เลือกแทร็กและภาพใดก่อน"
+
+msgctxt "settings.sections.profiles.title"
+msgid "Profiles"
+msgstr "โปรไฟล์"
+
+msgctxt "settings.stepper.decrease"
+msgid "Fewer: {{label}}"
+msgstr "ลด: {{label}}"
+
+msgctxt "settings.stepper.increase"
+msgid "More: {{label}}"
+msgstr "เพิ่ม: {{label}}"
 
 msgctxt "share.copied"
 msgid "Copied!"
@@ -2056,6 +2808,10 @@ msgctxt "status.retryingTransfer"
 msgid "Connection stalled, retrying ({{attempt}}/{{total}})…"
 msgstr "การเชื่อมต่อค้าง กำลังลองใหม่ ({{attempt}}/{{total}})…"
 
+msgctxt "status.retryingWithoutSignIn"
+msgid "Trying again without your Explore sign-in…"
+msgstr "กำลังลองใหม่อีกครั้งโดยไม่ใช้การลงชื่อเข้าใช้ในสำรวจ…"
+
 msgctxt "status.signingInWithExplore"
 msgid "Signing in with your Explore account…"
 msgstr "กำลังลงชื่อเข้าใช้ด้วยบัญชีของคุณใน “สำรวจ”…"
@@ -2149,6 +2905,22 @@ msgctxt "tray.tooltip"
 msgid "Creelbox"
 msgstr "Creelbox"
 
+msgctxt "update.availablePill"
+msgid "v{{version}} ready"
+msgstr "v{{version}} พร้อมใช้งาน"
+
+msgctxt "update.checkFailed"
+msgid "Could not check for updates"
+msgstr "ไม่สามารถตรวจสอบการอัปเดตได้"
+
+msgctxt "update.checkForUpdates"
+msgid "Check for updates"
+msgstr "ตรวจสอบการอัปเดต"
+
+msgctxt "update.checking"
+msgid "Checking…"
+msgstr "กำลังตรวจสอบ…"
+
 msgctxt "update.copied"
 msgid "Copied command to clipboard"
 msgstr "คัดลอกคำสั่งไปยังคลิปบอร์ดแล้ว"
@@ -2172,6 +2944,10 @@ msgstr "ดาวน์โหลด DMG ↗"
 msgctxt "update.downloading"
 msgid "Downloading…"
 msgstr "กำลังดาวน์โหลด…"
+
+msgctxt "update.downloadingPercent"
+msgid "Downloading {{percent}}%"
+msgstr "กำลังดาวน์โหลด {{percent}}%"
 
 msgctxt "update.install"
 msgid "Install & Restart"
@@ -2213,6 +2989,10 @@ msgctxt "update.upgrading"
 msgid "Upgrading…"
 msgstr "กำลังอัปเกรด…"
 
+msgctxt "update.upToDate"
+msgid "Up to date"
+msgstr "เป็นเวอร์ชันล่าสุดแล้ว"
+
 #. Plural form "other" for th: used for counts like 0, 1, 2, 3, 4, 5.
 msgctxt "videoCard.chapters_other"
 msgid "{{count}} chapters"
@@ -2223,12 +3003,12 @@ msgid "Loading…"
 msgstr "กำลังโหลด…"
 
 msgctxt "videoCodec.auto"
-msgid "Auto"
-msgstr "อัตโนมัติ"
+msgid "Auto (AV1 first)"
+msgstr "อัตโนมัติ (AV1 ก่อน)"
 
 msgctxt "videoCodec.description"
-msgid "Which codec to take first among streams of the same height. Auto keeps yt-dlp's own order, which favours AV1, the smallest; H.264 plays on older TVs and phones."
-msgstr "เลือกโคเดกใดก่อนในบรรดาสตรีมที่มีความสูงเท่ากัน อัตโนมัติจะคงลำดับของ yt-dlp เอง ซึ่งให้ความสำคัญกับ AV1 ที่เล็กที่สุด ส่วน H.264 เล่นได้บนทีวีและโทรศัพท์รุ่นเก่า"
+msgid "Which codec to take first among streams of the same height. Auto keeps Creelbox's order: AV1 first, the smallest files, then VP9; H.264 plays on older TVs and phones."
+msgstr "โคเดกใดที่ควรเลือกก่อนในบรรดาสตรีมที่มีความสูงเท่ากัน ค่าอัตโนมัติจะคงลำดับของ Creelbox ไว้: AV1 ก่อน, ไฟล์ที่เล็กที่สุด, จากนั้นเป็น VP9; H.264 เล่นได้บนทีวีและโทรศัพท์รุ่นเก่า"
 
 msgctxt "videoCodec.h264"
 msgid "H.264 first"
@@ -2246,43 +3026,94 @@ msgctxt "videoCodec.vp9"
 msgid "VP9 first"
 msgstr "VP9 ก่อน"
 
-msgctxt "wizard.bulk.acceptedCount"
-msgid "Ready"
-msgstr "พร้อม"
+msgctxt "wizard.blueprint.batchFootnote"
+msgid "Each video resolves your chosen tier independently"
+msgstr "วิดีโอแต่ละรายการจะเลือกคุณภาพที่คุณกำหนดไว้อย่างอิสระ"
 
-msgctxt "wizard.bulk.description"
-msgid "Paste video, playlist, channel, search, or audio URLs. Creelbox will clean duplicates before queueing."
-msgstr "วาง URL ของวิดีโอ เพลย์ลิสต์ ช่อง การค้นหา หรือเสียง Creelbox จะลบรายการซ้ำก่อนเพิ่มลงคิว"
+msgctxt "wizard.blueprint.collagePill"
+msgid "{{selected}} / {{total}} videos"
+msgstr "{{selected}} / {{total}} วิดีโอ"
 
-msgctxt "wizard.bulk.emptyPreview"
-msgid "Paste one or more URLs to preview the batch."
-msgstr "วาง URL อย่างน้อยหนึ่งรายการเพื่อดูตัวอย่างชุดงาน"
+msgctxt "wizard.blueprint.downloadNow"
+msgid "Download Now"
+msgstr "ดาวน์โหลดตอนนี้"
 
-msgctxt "wizard.bulk.ignoredCount"
-msgid "Ignored"
-msgstr "ละเว้น"
+msgctxt "wizard.blueprint.items"
+msgid "Items"
+msgstr "รายการ"
 
-msgctxt "wizard.bulk.needsAtLeastOne"
-msgid "Add at least one supported URL to continue."
-msgstr "เพิ่ม URL ที่รองรับอย่างน้อยหนึ่งรายการเพื่อดำเนินการต่อ"
+msgctxt "wizard.blueprint.itemsCount"
+msgid "{{selected}} of {{total}} videos"
+msgstr "{{selected}} จาก {{total}} วิดีโอ"
 
-msgctxt "wizard.bulk.reject.duplicate"
-msgid "Duplicate"
-msgstr "ซ้ำ"
+msgctxt "wizard.blueprint.loadedCount"
+msgid "Playlist ({{count}} loaded)"
+msgstr "เพลย์ลิสต์ (โหลดแล้ว {{count}} รายการ)"
 
-msgctxt "wizard.bulk.textareaLabel"
-msgid "URL list"
-msgstr "รายการ URL"
+msgctxt "wizard.blueprint.mixedProfiles"
+msgid "Mixed profiles ({{count}})"
+msgstr "โปรไฟล์ผสม ({{count}})"
 
-msgctxt "wizard.bulk.textareaPlaceholder"
-msgid ""
-"https://example.com/video-1\n"
-"https://example.com/video-2\n"
-"https://example.com/video-3"
-msgstr ""
-"https://video.example/one\n"
-"https://video.example/two\n"
-"https://video.example/three"
+msgctxt "wizard.blueprint.none"
+msgid "None"
+msgstr "ไม่มี"
+
+msgctxt "wizard.blueprint.noneSelected"
+msgid "None selected"
+msgstr "ไม่ได้เลือกรายการ"
+
+msgctxt "wizard.blueprint.off"
+msgid "Off"
+msgstr "ปิด"
+
+msgctxt "wizard.blueprint.perItem"
+msgid "Per item"
+msgstr "ต่อรายการ"
+
+msgctxt "wizard.blueprint.perProfileFolders"
+msgid "Each profile's folder"
+msgstr "โฟลเดอร์ของแต่ละโปรไฟล์"
+
+msgctxt "wizard.blueprint.pillWithSize"
+msgid "Blueprint · {{size}}"
+msgstr "พิมพ์เขียว · {{size}}"
+
+msgctxt "wizard.blueprint.probedReady"
+msgid "Probed & ready"
+msgstr "ตรวจสอบและพร้อมใช้งาน"
+
+#. Plural form "other" for th: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.blueprint.queueNowCount_other"
+msgid "Queue {{count}} Items Now"
+msgstr "เพิ่ม {{count}} รายการลงในคิวตอนนี้"
+
+msgctxt "wizard.blueprint.sbChapters"
+msgid "Chapters"
+msgstr "บท"
+
+msgctxt "wizard.blueprint.sbRemove"
+msgid "Remove"
+msgstr "ลบ"
+
+msgctxt "wizard.blueprint.sbWithCount"
+msgid "{{mode}} ({{count}})"
+msgstr "{{mode}} ({{count}})"
+
+msgctxt "wizard.blueprint.singleFootnote"
+msgid "Uses your chosen format and save options"
+msgstr "ใช้รูปแบบและตัวเลือกการบันทึกที่คุณเลือก"
+
+msgctxt "wizard.blueprint.singleItem"
+msgid "1 video"
+msgstr "1 วิดีโอ"
+
+msgctxt "wizard.blueprint.singleTag"
+msgid "Single"
+msgstr "เดี่ยว"
+
+msgctxt "wizard.blueprint.trigger"
+msgid "Blueprint"
+msgstr "พิมพ์เขียว"
 
 msgctxt "wizard.bulk.title"
 msgid "Bulk URLs"
@@ -2347,10 +3178,6 @@ msgctxt "wizard.confirm.labelVideo"
 msgid "Video"
 msgstr "วิดีโอ"
 
-msgctxt "wizard.confirm.landIn"
-msgid "Your file will land in"
-msgstr "ไฟล์ของคุณจะอยู่ใน"
-
 #. Plural form "other" for th: used for counts like 0, 1, 2, 3, 4, 5.
 msgctxt "wizard.confirm.landInMultiProfile_other"
 msgid "They'll land in the {{count}} destinations below"
@@ -2369,13 +3196,10 @@ msgctxt "wizard.confirm.profileBreakdownHeading"
 msgid "Profiles in this batch"
 msgstr "โปรไฟล์ในชุดงานนี้"
 
-msgctxt "wizard.confirm.pullIt"
-msgid "Pull it! ↓"
-msgstr "ดาวน์โหลดเลย! ↓"
-
-msgctxt "wizard.confirm.pullItTooltip"
-msgid "Skips the queue — starts now, runs alongside other active downloads"
-msgstr "ข้ามคิว — เริ่มตอนนี้และทำงานพร้อมการดาวน์โหลดอื่นที่กำลังทำงาน"
+#. Plural form "other" for th: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.confirm.queueCountButton_other"
+msgid "Queue {{count}} Items"
+msgstr "เพิ่ม {{count}} รายการลงในคิว"
 
 msgctxt "wizard.confirm.readyHeadline"
 msgid "Ready to pull it in!"
@@ -2433,6 +3257,10 @@ msgctxt "wizard.folder.pictures"
 msgid "Pictures"
 msgstr "รูปภาพ"
 
+msgctxt "wizard.folder.subfolder.hint"
+msgid "Keeps playlists and batches cleanly organized"
+msgstr "ช่วยจัดระเบียบเพลย์ลิสต์และชุดการดาวน์โหลดให้สะอาดตา"
+
 msgctxt "wizard.folder.subfolder.invalid"
 msgid "Folder name has invalid characters"
 msgstr "ชื่อโฟลเดอร์มีอักขระที่ใช้ไม่ได้"
@@ -2448,6 +3276,14 @@ msgstr "บันทึกในโฟลเดอร์ย่อย"
 msgctxt "wizard.folder.videos"
 msgid "Movies"
 msgstr "ภาพยนตร์"
+
+msgctxt "wizard.footer.skipToSave"
+msgid "Skip to Save & Queue"
+msgstr "ข้ามไปที่บันทึกและเพิ่มลงคิว"
+
+msgctxt "wizard.footer.stepProgress"
+msgid "Step {{current}} of {{total}}"
+msgstr "ขั้นตอนที่ {{current}} จาก {{total}}"
 
 msgctxt "wizard.formats.audio"
 msgid "Audio"
@@ -2493,6 +3329,14 @@ msgstr "การตรวจสอบถูกจำกัด"
 msgctxt "wizard.formats.botWall.retryCta"
 msgid "Retry"
 msgstr "ลองอีกครั้ง"
+
+msgctxt "wizard.formats.codecFilter.all"
+msgid "All"
+msgstr "ทั้งหมด"
+
+msgctxt "wizard.formats.codecFilter.label"
+msgid "Show one codec"
+msgstr "แสดงหนึ่งโคเดก"
 
 msgctxt "wizard.formats.convert.bitrate"
 msgid "Bitrate"
@@ -2930,25 +3774,53 @@ msgctxt "wizard.formats.savesAs.reset"
 msgid "WebM can't hold {{codec}}, so the file type went back to Auto."
 msgstr "WebM รองรับ {{codec}} ไม่ได้ ประเภทไฟล์จึงกลับไปเป็นอัตโนมัติ"
 
-msgctxt "wizard.formats.savesAs.value"
-msgid "Saves as .{{ext}}"
-msgstr "จะบันทึกเป็น .{{ext}}"
-
 msgctxt "wizard.formats.sizeUnknown"
 msgid "Size unknown"
 msgstr "ไม่ทราบขนาด"
 
-msgctxt "wizard.formats.skipToConfirm"
-msgid "Skip to confirm"
-msgstr "ข้ามไปยืนยัน"
-
-msgctxt "wizard.formats.skipToConfirmTooltip"
-msgid "Uses your saved preferences for all remaining steps. To change a setting, continue step by step instead — your choice will be saved for next time."
-msgstr "ใช้การตั้งค่าที่บันทึกไว้กับขั้นตอนที่เหลือทั้งหมด หากต้องการเปลี่ยนค่า ให้ทำต่อทีละขั้น — ตัวเลือกของคุณจะถูกบันทึกไว้ใช้ครั้งหน้า"
-
 msgctxt "wizard.formats.sniffing"
 msgid "Sniffing out the best formats for you…"
 msgstr "กำลังค้นหารูปแบบที่ดีที่สุดให้คุณ…"
+
+msgctxt "wizard.formats.table.bitrate"
+msgid "Bitrate"
+msgstr "บิตเรต"
+
+msgctxt "wizard.formats.table.choose"
+msgid "Choose a stream"
+msgstr "เลือกสตรีม"
+
+msgctxt "wizard.formats.table.codec"
+msgid "Codec"
+msgstr "โคเดก"
+
+msgctxt "wizard.formats.table.details"
+msgid "Details"
+msgstr "รายละเอียด"
+
+msgctxt "wizard.formats.table.fps"
+msgid "FPS"
+msgstr "FPS"
+
+msgctxt "wizard.formats.table.notes"
+msgid "Notes"
+msgstr "หมายเหตุ"
+
+msgctxt "wizard.formats.table.quality"
+msgid "Quality"
+msgstr "คุณภาพ"
+
+msgctxt "wizard.formats.table.range"
+msgid "Range"
+msgstr "ช่วง"
+
+msgctxt "wizard.formats.table.resolution"
+msgid "Resolution"
+msgstr "ความละเอียด"
+
+msgctxt "wizard.formats.table.size"
+msgid "Size"
+msgstr "ขนาด"
 
 msgctxt "wizard.formats.total"
 msgid "Total"
@@ -2961,6 +3833,14 @@ msgstr "วิดีโอ"
 msgctxt "wizard.formats.withAudio"
 msgid "with audio"
 msgstr "มีเสียง"
+
+msgctxt "wizard.header.backToExplore"
+msgid "Explore"
+msgstr "สำรวจ"
+
+msgctxt "wizard.header.backToUrlDeck"
+msgid "URL Deck"
+msgstr "แผงลิงก์ URL"
 
 msgctxt "wizard.listPrompt.backgroundHint"
 msgid "With {{profileName}}. If it has more than {{count}} videos, Downloads asks how many."
@@ -3077,6 +3957,14 @@ msgstr "ตั้งค่าเฉพาะวิดีโอที่คุณ
 msgctxt "wizard.listPrompt.withProfile"
 msgid "With {{profileName}}"
 msgstr "ใช้ {{profileName}}"
+
+msgctxt "wizard.options.outputTitle"
+msgid "Output & Metadata Options"
+msgstr "ตัวเลือกเอาต์พุตและข้อมูลเมตา"
+
+msgctxt "wizard.options.sponsorBlockTitle"
+msgid "SponsorBlock Filtering"
+msgstr "การกรอง SponsorBlock"
 
 msgctxt "wizard.output.embedChapters.description"
 msgid "Chapter markers navigable in any modern player."
@@ -3316,20 +4204,18 @@ msgctxt "wizard.playlist.headingGeneric"
 msgid "Videos to download"
 msgstr "วิดีโอที่จะดาวน์โหลด"
 
+msgctxt "wizard.playlist.inlineBatchDefault"
+msgid "Batch default"
+msgstr "ค่าเริ่มต้นของชุดการดาวน์โหลด"
+
+msgctxt "wizard.playlist.inlineProfilesToggle"
+msgid "Inline per-item profiles"
+msgstr "โปรไฟล์แบบอินไลน์ต่อรายการ"
+
 #. Plural form "other" for th: used for counts like 0, 1, 2, 3, 4, 5.
 msgctxt "wizard.playlist.itemCount_other"
 msgid "{{count}} videos"
 msgstr "วิดีโอ {{count}} รายการ"
-
-#. Plural form "other" for th: used for counts like 0, 1, 2, 3, 4, 5.
-msgctxt "wizard.playlist.itemCountAudio_other"
-msgid "{{count}} tracks"
-msgstr "แทร็ก {{count}} รายการ"
-
-#. Plural form "other" for th: used for counts like 0, 1, 2, 3, 4, 5.
-msgctxt "wizard.playlist.itemCountBulk_other"
-msgid "{{count}} URLs"
-msgstr "URL {{count}} รายการ"
 
 msgctxt "wizard.playlist.loadingItems"
 msgid "Fetching playlist…"
@@ -3393,6 +4279,10 @@ msgctxt "wizard.playlist.rangeApply"
 msgid "Apply range"
 msgstr "ใช้ช่วง"
 
+msgctxt "wizard.playlist.rangeApplyShort"
+msgid "Apply"
+msgstr "ใช้"
+
 msgctxt "wizard.playlist.rangeFrom"
 msgid "From"
 msgstr "จาก"
@@ -3415,14 +4305,33 @@ msgctxt "wizard.playlist.restore"
 msgid "Restore"
 msgstr "คืนค่า"
 
+msgctxt "wizard.playlist.rowSelectionTip"
+msgid "Tip: Click any row to toggle selection"
+msgstr "เคล็ดลับ: คลิกแถวใดก็ได้เพื่อสลับการเลือก"
+
+msgctxt "wizard.playlist.searchClear"
+msgid "Clear search"
+msgstr "ล้างการค้นหา"
+
+msgctxt "wizard.playlist.searchEmptyDesc"
+msgid "Try another keyword or clear the filter to show all loaded items."
+msgstr "ลองใช้คำหลักอื่นหรือล้างตัวกรองเพื่อแสดงรายการที่โหลดไว้ทั้งหมด"
+
+msgctxt "wizard.playlist.searchEmptyTitle"
+msgid "No matching items"
+msgstr "ไม่มีรายการที่ตรงกัน"
+
+msgctxt "wizard.playlist.searchPlaceholder"
+msgid "Filter playlist tracks by song, artist, or URL…"
+msgstr "กรองแทร็กเพลย์ลิสต์ตามเพลง ศิลปิน หรือ URL…"
+
 msgctxt "wizard.playlist.selectAll"
 msgid "Select all"
 msgstr "เลือกทั้งหมด"
 
-#. Plural form "other" for th: used for counts like 0, 1, 2, 3, 4, 5.
-msgctxt "wizard.playlist.selectedCount_other"
-msgid "{{count}} selected"
-msgstr "เลือก {{count}} รายการ"
+msgctxt "wizard.playlist.selectedTotalTag"
+msgid "{{selected}} of {{total}} selected"
+msgstr "เลือก {{selected}} จาก {{total}}"
 
 msgctxt "wizard.playlist.selectNone"
 msgid "Select none"
@@ -3431,6 +4340,10 @@ msgstr "ไม่เลือกเลย"
 msgctxt "wizard.playlist.sortApi"
 msgid "Playlist order"
 msgstr "ลำดับเพลย์ลิสต์"
+
+msgctxt "wizard.playlist.sortDurationAsc"
+msgid "Shortest"
+msgstr "สั้นที่สุด"
 
 msgctxt "wizard.playlist.sortFetchingDates"
 msgid "Fetching upload dates…"
@@ -3493,6 +4406,10 @@ msgctxt "wizard.playlistPresets.itemCount_other"
 msgid "{{count}} items"
 msgstr "{{count}} รายการ"
 
+msgctxt "wizard.playlistPresets.selectedCount"
+msgid "{{count}} selected"
+msgstr "เลือก {{count}} รายการ"
+
 msgctxt "wizard.playlistPresets.subhead"
 msgid "Each video resolves the chosen tier independently — heterogeneous playlists work without surprises."
 msgstr "แต่ละวิดีโอจะเลือกระดับที่กำหนดแยกกัน — เพลย์ลิสต์ที่หลากหลายจึงทำงานได้ตามคาด"
@@ -3550,10 +4467,6 @@ msgstr "เปลี่ยนค่าทั่วไป"
 msgctxt "wizard.profileEditor.action.chooseFolder"
 msgid "Choose destination folder"
 msgstr "เลือกโฟลเดอร์ปลายทาง"
-
-msgctxt "wizard.profileEditor.action.chooseIcon"
-msgid "Choose profile icon"
-msgstr "เลือกไอคอนโปรไฟล์"
 
 msgctxt "wizard.profileEditor.action.removeLanguage"
 msgid "Remove {{code}}"
@@ -3683,6 +4596,10 @@ msgctxt "wizard.profileEditor.dialogTitle"
 msgid "Download Profile"
 msgstr "โปรไฟล์ดาวน์โหลด"
 
+msgctxt "wizard.profileEditor.dialogTitleNamed"
+msgid "Edit profile — {{profileName}}"
+msgstr "แก้ไขโปรไฟล์ — {{profileName}}"
+
 msgctxt "wizard.profileEditor.error.changeGlobalDestination"
 msgid "Could not change global destination."
 msgstr "เปลี่ยนปลายทางส่วนกลางไม่ได้"
@@ -3719,10 +4636,6 @@ msgctxt "wizard.profileEditor.field.languages"
 msgid "Languages"
 msgstr "ภาษา"
 
-msgctxt "wizard.profileEditor.field.name"
-msgid "Profile name"
-msgstr "ชื่อโปรไฟล์"
-
 msgctxt "wizard.profileEditor.field.nameAndIcon"
 msgid "Profile name and icon"
 msgstr "ชื่อและไอคอนโปรไฟล์"
@@ -3734,6 +4647,14 @@ msgstr "เสียงต้นฉบับ"
 msgctxt "wizard.profileEditor.field.overridePath"
 msgid "Profile override path"
 msgstr "เส้นทางแทนที่ของโปรไฟล์"
+
+msgctxt "wizard.profileEditor.field.pinToUrl"
+msgid "Pin to URL quick profiles"
+msgstr "ปักหมุดไว้ที่โปรไฟล์ด่วนของ URL"
+
+msgctxt "wizard.profileEditor.field.pinToUrlHint"
+msgid "Show in the 1-click switch bar on the URL screen (max {{count}})"
+msgstr "แสดงในแถบสลับ 1 คลิกบนหน้าจอ URL (สูงสุด {{count}} รายการ)"
 
 msgctxt "wizard.profileEditor.field.quality"
 msgid "Quality"
@@ -3783,6 +4704,10 @@ msgctxt "wizard.profileEditor.goal.smartTv.tag"
 msgid "MP4 · H.264"
 msgstr "MP4 · H.264"
 
+msgctxt "wizard.profileEditor.howProfilePicks"
+msgid "How this profile picks"
+msgstr "วิธีการเลือกของโปรไฟล์นี้"
+
 msgctxt "wizard.profileEditor.icon.archive"
 msgid "Archive"
 msgstr "ไฟล์เก็บถาวร"
@@ -3822,6 +4747,10 @@ msgstr "พอดแคสต์"
 msgctxt "wizard.profileEditor.icon.video"
 msgid "Video"
 msgstr "วิดีโอ"
+
+msgctxt "wizard.profileEditor.iconSelected"
+msgid "Icon: {{label}}"
+msgstr "ไอคอน: {{label}}"
 
 msgctxt "wizard.profileEditor.mediaMode.audioOnly.description"
 msgid "Music or podcasts"
@@ -3871,14 +4800,6 @@ msgctxt "wizard.profileEditor.note.subtitlesOnly"
 msgid "This profile queues subtitle files only. Video, audio, SponsorBlock, and media conversion are skipped."
 msgstr "โปรไฟล์นี้เพิ่มเฉพาะไฟล์คำบรรยายลงคิว โดยข้ามวิดีโอ เสียง SponsorBlock และการแปลงสื่อ"
 
-msgctxt "wizard.profileEditor.panel.advanced.description"
-msgid "Profiles inherit the global destination unless you set a profile override."
-msgstr "โปรไฟล์จะใช้ปลายทางส่วนกลาง เว้นแต่คุณจะตั้งค่าปลายทางแทนที่ของโปรไฟล์"
-
-msgctxt "wizard.profileEditor.panel.advanced.title"
-msgid "Advanced options"
-msgstr "ตัวเลือกขั้นสูง"
-
 msgctxt "wizard.profileEditor.panel.downloadType.description"
 msgid "Choose the primary way you want to download."
 msgstr "เลือกวิธีหลักที่ต้องการดาวน์โหลด"
@@ -3886,6 +4807,14 @@ msgstr "เลือกวิธีหลักที่ต้องการด
 msgctxt "wizard.profileEditor.panel.downloadType.title"
 msgid "Download type"
 msgstr "ประเภทการดาวน์โหลด"
+
+msgctxt "wizard.profileEditor.panel.extras.description"
+msgid "The extra files this profile writes, and the parts it skips."
+msgstr "ไฟล์เพิ่มเติมที่โปรไฟล์นี้เขียน และส่วนที่ข้ามไป"
+
+msgctxt "wizard.profileEditor.panel.extras.title"
+msgid "Extras"
+msgstr "ส่วนเสริม"
 
 msgctxt "wizard.profileEditor.panel.identity.description"
 msgid "Name and icon shown in Quick Download, Bulk URLs, and profile lists."
@@ -3903,6 +4832,14 @@ msgstr "เปิดอยู่ {{count}} รายการ"
 msgctxt "wizard.profileEditor.panel.output.title"
 msgid "Output options"
 msgstr "ตัวเลือกผลลัพธ์"
+
+msgctxt "wizard.profileEditor.panel.saving.description"
+msgid "Where this profile saves, and the name each file takes."
+msgstr "ตำแหน่งที่โปรไฟล์นี้บันทึก และชื่อที่แต่ละไฟล์ได้รับ"
+
+msgctxt "wizard.profileEditor.panel.saving.title"
+msgid "Where it saves"
+msgstr "ตำแหน่งที่บันทึก"
 
 msgctxt "wizard.profileEditor.panel.sponsorBlock.title"
 msgid "SponsorBlock"
@@ -3956,6 +4893,34 @@ msgctxt "wizard.profileEditor.subtitleSource.manualOnly"
 msgid "Manual only"
 msgstr "เฉพาะที่ทำเอง"
 
+msgctxt "wizard.profileEditor.tabBadge.audio"
+msgid "Audio"
+msgstr "เสียง"
+
+msgctxt "wizard.profileEditor.tabBadge.best"
+msgid "Best"
+msgstr "ดีที่สุด"
+
+msgctxt "wizard.profileEditor.tabBadge.subtitles"
+msgid "Subs"
+msgstr "คำบรรยาย"
+
+msgctxt "wizard.profileEditor.tabs.basics"
+msgid "Basics & Media"
+msgstr "พื้นฐานและสื่อ"
+
+msgctxt "wizard.profileEditor.tabs.extras"
+msgid "Extras & SB"
+msgstr "ส่วนเสริมและ SB"
+
+msgctxt "wizard.profileEditor.tabs.save"
+msgid "Where it saves"
+msgstr "ตำแหน่งที่บันทึก"
+
+msgctxt "wizard.profileEditor.tabs.subtitles"
+msgid "Subtitles"
+msgstr "คำบรรยาย"
+
 msgctxt "wizard.profileSwitchRow.helpAria"
 msgid "{{label}} help"
 msgstr "ความช่วยเหลือสำหรับ {{label}}"
@@ -3983,14 +4948,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.areas.subtitles"
 msgid "subtitles"
 msgstr "คำบรรยาย"
-
-msgctxt "wizard.review.callout.body"
-msgid "Subtitles, SponsorBlock, extras like the thumbnail, folder and file name used to be separate steps. Click a row to change it."
-msgstr "คำบรรยาย SponsorBlock ส่วนเสริมอย่างภาพขนาดย่อ โฟลเดอร์ และชื่อไฟล์ เคยเป็นขั้นตอนแยกกัน คลิกแถวเพื่อเปลี่ยน"
-
-msgctxt "wizard.review.callout.title"
-msgid "All the other settings are on this page now"
-msgstr "ตอนนี้การตั้งค่าอื่นทั้งหมดอยู่ในหน้านี้แล้ว"
 
 msgctxt "wizard.review.changed"
 msgid "Changed from {{profile}}: {{areas}}. Applies to this download only."
@@ -4039,10 +4996,6 @@ msgstr "SponsorBlock"
 msgctxt "wizard.review.rows.subtitles"
 msgid "Subtitles"
 msgstr "คำบรรยาย"
-
-msgctxt "wizard.review.rowsHeading"
-msgid "Everything else"
-msgstr "อื่น ๆ ทั้งหมด"
 
 msgctxt "wizard.review.save.action"
 msgid "Save profile"
@@ -4180,9 +5133,17 @@ msgctxt "wizard.steps.folder"
 msgid "Save"
 msgstr "บันทึก"
 
+msgctxt "wizard.steps.formatAndQuality"
+msgid "Format & Quality"
+msgstr "รูปแบบและคุณภาพ"
+
 msgctxt "wizard.steps.formats"
 msgid "Format"
 msgstr "รูปแบบ"
+
+msgctxt "wizard.steps.options"
+msgid "SponsorBlock & Output"
+msgstr "SponsorBlock และเอาต์พุต"
 
 msgctxt "wizard.steps.output"
 msgid "Output"
@@ -4208,6 +5169,10 @@ msgctxt "wizard.steps.review"
 msgid "Review"
 msgstr "ตรวจดู"
 
+msgctxt "wizard.steps.saveAndQueue"
+msgid "Save & Queue"
+msgstr "บันทึกและเพิ่มลงคิว"
+
 msgctxt "wizard.steps.sponsorblock"
 msgid "SponsorBlock"
 msgstr "SponsorBlock"
@@ -4219,6 +5184,10 @@ msgstr "คำบรรยาย"
 msgctxt "wizard.steps.url"
 msgid "URL"
 msgstr "URL"
+
+msgctxt "wizard.stepsNav"
+msgid "Download steps"
+msgstr "ขั้นตอนการดาวน์โหลด"
 
 msgctxt "wizard.subtitles.autoAssNote"
 msgid "Auto-captions will be saved as SRT instead of ASS — for YouTube videos they're cleaned of rolling-cue duplication, which our ASS converter can't replicate yet."
@@ -4288,13 +5257,53 @@ msgctxt "wizard.subtitles.sectionManual"
 msgid "Manual"
 msgstr "ทำเอง"
 
+msgctxt "wizard.summary.estimated"
+msgid "Estimated"
+msgstr "โดยประมาณ"
+
+msgctxt "wizard.summary.extras"
+msgid "Extras"
+msgstr "ส่วนเสริม"
+
+msgctxt "wizard.summary.format"
+msgid "Format"
+msgstr "รูปแบบ"
+
+msgctxt "wizard.summary.label"
+msgid "What this download will do"
+msgstr "สิ่งที่การดาวน์โหลดนี้จะทำ"
+
+msgctxt "wizard.summary.notSet"
+msgid "Not set"
+msgstr "ไม่ได้ตั้งค่า"
+
+msgctxt "wizard.summary.savingTo"
+msgid "Saving to"
+msgstr "บันทึกไปที่"
+
+msgctxt "wizard.summary.sponsorBlock"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "wizard.summary.subtitles"
+msgid "Subtitles"
+msgstr "คำบรรยาย"
+
+msgctxt "wizard.summary.unknownSize"
+msgid "Not known"
+msgstr "ไม่ทราบ"
+
+msgctxt "wizard.summary.untitled"
+msgid "Not probed yet"
+msgstr "ยังไม่ได้ตรวจสอบ"
+
 msgctxt "wizard.tabsNavAria"
 msgid "Download profile navigation"
 msgstr "การนำทางโปรไฟล์ดาวน์โหลด"
 
-msgctxt "wizard.url.advanced"
-msgid "Advanced"
-msgstr "ขั้นสูง"
+msgctxt "wizard.title"
+msgid "Interactive Download"
+msgstr "ดาวน์โหลดแบบโต้ตอบ"
 
 msgctxt "wizard.url.autoRemoveCompleted.description"
 msgid "Takes a download off the Downloads list a few seconds after it finishes. The files stay in your folder; failed and cancelled downloads stay in the list."
@@ -4315,14 +5324,6 @@ msgstr "ลองดาวน์โหลดที่ล้มเหลวให
 msgctxt "wizard.url.autoRetry.unit"
 msgid "times"
 msgstr "ครั้ง"
-
-msgctxt "wizard.url.bulkButton"
-msgid "Bulk URLs"
-msgstr "URL แบบกลุ่ม"
-
-msgctxt "wizard.url.bulkTooltip"
-msgid "Add and queue multiple URLs."
-msgstr "เพิ่ม URL หลายรายการลงคิว"
 
 msgctxt "wizard.url.clearAria"
 msgid "Clear URL"
@@ -4348,10 +5349,6 @@ msgctxt "wizard.url.clipboard.readFailed"
 msgid "Couldn't read the clipboard — paste the link into the field instead"
 msgstr "อ่านคลิปบอร์ดไม่ได้ — วางลิงก์ลงในช่องแทน"
 
-msgctxt "wizard.url.clipboard.replacedLink"
-msgid "Replaced with copied link"
-msgstr "แทนที่ด้วยลิงก์ที่คัดลอกแล้ว"
-
 msgctxt "wizard.url.clipboard.toggle"
 msgid "Watch clipboard"
 msgstr "เฝ้าดูคลิปบอร์ด"
@@ -4359,10 +5356,6 @@ msgstr "เฝ้าดูคลิปบอร์ด"
 msgctxt "wizard.url.clipboard.toggleDescription"
 msgid "Auto-fill the URL field when you copy a video link."
 msgstr "กรอกช่อง URL อัตโนมัติเมื่อคุณคัดลอกลิงก์วิดีโอ"
-
-msgctxt "wizard.url.clipboard.undo"
-msgid "Undo"
-msgstr "เลิกทำ"
 
 msgctxt "wizard.url.closeToTray.toggle"
 msgid "Hide to tray on close"
@@ -4428,10 +5421,6 @@ msgctxt "wizard.url.cookies.enabledButNoFile"
 msgid "Pick a file to use cookies"
 msgstr "เลือกไฟล์ที่จะใช้คุกกี้"
 
-msgctxt "wizard.url.cookies.exploreDescription"
-msgid "Uses your Explore sign-in only when a download needs it."
-msgstr "ใช้การลงชื่อเข้าใช้ใน “สำรวจ” เฉพาะเมื่อการดาวน์โหลดต้องใช้"
-
 msgctxt "wizard.url.cookies.exploreDisabled"
 msgid "The Explore tab is off, so downloads don't use your Explore sign-in. Turn it on under Explore below."
 msgstr "แท็บ “สำรวจ” ปิดอยู่ การดาวน์โหลดจึงไม่ใช้การลงชื่อเข้าใช้ใน “สำรวจ” ของคุณ เปิดได้ที่ส่วน “สำรวจ” ด้านล่าง"
@@ -4460,6 +5449,22 @@ msgctxt "wizard.url.cookies.placeholder"
 msgid "No file selected"
 msgstr "ไม่ได้เลือกไฟล์"
 
+msgctxt "wizard.url.cookies.profileHelp"
+msgid "For a browser that isn't listed, like Floorp, Helium or Falkon, pick the one it's built on (Firefox or Chromium) and choose its profile folder. If you don't see the folder, type its path in the folder dialog."
+msgstr "สำหรับเบราว์เซอร์ที่ไม่อยู่ในรายการ เช่น Floorp, Helium หรือ Falkon ให้เลือกเบราว์เซอร์ที่สร้างขึ้นมา (Firefox หรือ Chromium) และเลือกโฟลเดอร์โปรไฟล์ หากคุณไม่เห็นโฟลเดอร์ ให้พิมพ์เส้นทางในกล่องโต้ตอบโฟลเดอร์"
+
+msgctxt "wizard.url.cookies.profileHiddenLinux"
+msgid "Profile folders are hidden: press Ctrl+H in the folder dialog to show them."
+msgstr "โฟลเดอร์โปรไฟล์ถูกซ่อนไว้: กด Ctrl+H ในกล่องโต้ตอบโฟลเดอร์เพื่อแสดง"
+
+msgctxt "wizard.url.cookies.profileLabel"
+msgid "Profile folder (optional)"
+msgstr "โฟลเดอร์โปรไฟล์ (ไม่บังคับ)"
+
+msgctxt "wizard.url.cookies.profilePlaceholder"
+msgid "The browser's default profile"
+msgstr "โปรไฟล์เริ่มต้นของเบราว์เซอร์"
+
 msgctxt "wizard.url.cookies.recommended"
 msgid "Recommended"
 msgstr "แนะนำ"
@@ -4467,6 +5472,14 @@ msgstr "แนะนำ"
 msgctxt "wizard.url.cookies.risk"
 msgid "Risk: a cookies.txt contains every logged-in session for that browser — keep it private."
 msgstr "ความเสี่ยง: cookies.txt มีเซสชันที่ลงชื่อเข้าใช้ทั้งหมดของเบราว์เซอร์นั้น — เก็บเป็นความลับ"
+
+msgctxt "wizard.url.cookies.signInStoppedWorking"
+msgid "{{site}} stopped working with your sign-in"
+msgstr "{{site}} หยุดทำงานกับการลงชื่อเข้าใช้ของคุณ"
+
+msgctxt "wizard.url.cookies.signInStoppedWorkingDetail"
+msgid "Downloads from {{site}} now run signed out. Sign in to {{site}} again in <explore>Explore</explore>, and Creelbox will use it."
+msgstr "การดาวน์โหลดจาก {{site}} ตอนนี้ทำงานโดยไม่ได้ลงชื่อเข้าใช้ ลงชื่อเข้าใช้ {{site}} อีกครั้งใน <explore>สำรวจ</explore> แล้ว Creelbox จะใช้งานได้"
 
 msgctxt "wizard.url.cookies.sourceBrowser"
 msgid "Browser"
@@ -4491,6 +5504,167 @@ msgstr "ปิด"
 msgctxt "wizard.url.cookies.toggleDescription"
 msgid "Helps with videos your own account can watch, like your private videos."
 msgstr "ช่วยกับวิดีโอที่บัญชีของคุณเองดูได้ เช่น วิดีโอส่วนตัวของคุณ"
+
+msgctxt "wizard.url.cookies.useSignInAgain"
+msgid "Use my sign-in again"
+msgstr "ใช้การลงชื่อเข้าใช้ของฉันอีกครั้ง"
+
+msgctxt "wizard.url.deck.allProfiles"
+msgid "All {{count}} profiles & custom"
+msgstr "โปรไฟล์ทั้งหมด {{count}} รายการและกำหนดเอง"
+
+msgctxt "wizard.url.deck.autoDownloadHint"
+msgid "A link you copy starts straight away with {{profileName}}"
+msgstr "ลิงก์ที่คุณคัดลอกจะเริ่มดาวน์โหลดทันทีด้วย {{profileName}}"
+
+msgctxt "wizard.url.deck.autoDownloadTitle"
+msgid "Auto-download copied links"
+msgstr "ดาวน์โหลดลิงก์ที่คัดลอกมาโดยอัตโนมัติ"
+
+msgctxt "wizard.url.deck.batchPlaceholder"
+msgid "Paste multiple URLs (one per line) — Creelbox automatically removes duplicates…"
+msgstr "วางหลาย URL (บรรทัดละหนึ่งรายการ) — Creelbox จะลบรายการที่ซ้ำกันโดยอัตโนมัติ…"
+
+#. Plural form "other" for th: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.url.deck.batchPull_other"
+msgid "Pull {{count}} URLs"
+msgstr "ดึง {{count}} URL"
+
+#. Plural form "other" for th: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.url.deck.batchReady_other"
+msgid "Ready {{count}} URLs"
+msgstr "พร้อม {{count}} URL"
+
+msgctxt "wizard.url.deck.batchRemove"
+msgid "Remove {{url}}"
+msgstr "ลบ {{url}}"
+
+msgctxt "wizard.url.deck.batchScope"
+msgid "Applies the active profile to every item"
+msgstr "ใช้โปรไฟล์ที่ใช้งานอยู่กับทุกรายการ"
+
+msgctxt "wizard.url.deck.clipboardDismiss"
+msgid "Dismiss"
+msgstr "ปิด"
+
+msgctxt "wizard.url.deck.clipboardTitle"
+msgid "Link on clipboard"
+msgstr "ลิงก์บนคลิปบอร์ด"
+
+msgctxt "wizard.url.deck.clipboardUse"
+msgid "Use link"
+msgstr "ใช้ลิงก์"
+
+#. Plural form "other" for th: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.url.deck.dedupe_other"
+msgid "{{count}} duplicates cleaned"
+msgstr "ล้างรายการซ้ำ {{count}} รายการ"
+
+msgctxt "wizard.url.deck.headingAccent"
+msgid "pull it clean."
+msgstr "ดึงข้อมูลให้สะอาด"
+
+msgctxt "wizard.url.deck.headingLead"
+msgid "Drop a link,"
+msgstr "วางลิงก์"
+
+msgctxt "wizard.url.deck.modeBatch"
+msgid "Batch Paste"
+msgstr "วางแบบชุด"
+
+msgctxt "wizard.url.deck.modeLabel"
+msgid "One link or a list"
+msgstr "ลิงก์เดียวหรือรายการ"
+
+msgctxt "wizard.url.deck.modeSmart"
+msgid "Smart URL"
+msgstr "URL อัจฉริยะ"
+
+msgctxt "wizard.url.deck.output"
+msgid "Output"
+msgstr "เอาต์พุต"
+
+#. Plural form "other" for th: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.url.deck.peekEntries_other"
+msgid "{{count}} items"
+msgstr "{{count}} รายการ"
+
+msgctxt "wizard.url.deck.peekFailed"
+msgid "Could not read this link. The buttons below still work."
+msgstr "ไม่สามารถอ่านลิงก์นี้ได้ ปุ่มด้านล่างยังคงใช้งานได้"
+
+msgctxt "wizard.url.deck.peekLooking"
+msgid "Reading the link…"
+msgstr "กำลังอ่านลิงก์…"
+
+msgctxt "wizard.url.deck.peekPickTracks"
+msgid "Pick tracks"
+msgstr "เลือกแทร็ก"
+
+msgctxt "wizard.url.deck.peekSizeApprox"
+msgid "~{{size}} est."
+msgstr "~{{size}} โดยประมาณ"
+
+msgctxt "wizard.url.deck.peekWillPull"
+msgid "Will pull: {{what}}"
+msgstr "จะดึง: {{what}}"
+
+msgctxt "wizard.url.deck.pinnedDockCount"
+msgid "{{used}} / {{total}} pinned"
+msgstr "ปักหมุดแล้ว {{used}} / {{total}}"
+
+msgctxt "wizard.url.deck.pinnedDockMeta"
+msgid "Drag cards here to reorder • Click pin on any profile below"
+msgstr "ลากการ์ดมาที่นี่เพื่อจัดลำดับใหม่ • คลิกปุ่มปักหมุดบนโปรไฟล์ใดก็ได้ด้านล่าง"
+
+msgctxt "wizard.url.deck.pinnedDockTitle"
+msgid "URL quick profiles — 1-click switch"
+msgstr "โปรไฟล์ด่วนของ URL — สลับ 1 คลิก"
+
+msgctxt "wizard.url.deck.placeholder"
+msgid "Paste any URL — or multiple links (one per line)…"
+msgstr "วาง URL ใดก็ได้ — หรือหลายลิงก์ (บรรทัดละหนึ่งรายการ)…"
+
+msgctxt "wizard.url.deck.pullsClear"
+msgid "Clear completed"
+msgstr "ล้างรายการที่เสร็จสิ้น"
+
+#. Plural form "other" for th: used for counts like 0, 1, 2, 3, 4, 5.
+msgctxt "wizard.url.deck.pullsMore_other"
+msgid "{{count}} more in Downloads"
+msgstr "อีก {{count}} รายการในดาวน์โหลด"
+
+msgctxt "wizard.url.deck.pullsOpen"
+msgid "Open Downloads"
+msgstr "เปิดดาวน์โหลด"
+
+msgctxt "wizard.url.deck.pullsTitle"
+msgid "Active & recent pulls"
+msgstr "การดึงข้อมูลที่ใช้งานอยู่และล่าสุด"
+
+msgctxt "wizard.url.deck.quickProfiles"
+msgid "Quick profiles — 1-click switch"
+msgstr "โปรไฟล์ด่วน — สลับ 1 คลิก"
+
+msgctxt "wizard.url.deck.ready"
+msgid "YouTube & 2,000+ sites ready"
+msgstr "พร้อมใช้งานสำหรับ YouTube และกว่า 2,000 เว็บไซต์"
+
+msgctxt "wizard.url.deck.smartDisabledHint"
+msgid "Batch mode stays on while multiple links are in the box."
+msgstr "โหมดชุดจะเปิดอยู่ขณะที่มีหลายลิงก์ในกล่อง"
+
+msgctxt "wizard.url.deck.subtitle"
+msgid "Paste a single video, playlist, or multiple URLs — Creelbox adapts automatically."
+msgstr "วางวิดีโอเดียว เพลย์ลิสต์ หรือหลาย URL — Creelbox จะปรับเปลี่ยนโดยอัตโนมัติ"
+
+msgctxt "wizard.url.deck.switchProfile"
+msgid "Switch profile"
+msgstr "สลับโปรไฟล์"
+
+msgctxt "wizard.url.deck.title"
+msgid "URL stream deck"
+msgstr "แผงสตรีม URL"
 
 msgctxt "wizard.url.downloadConnections.description"
 msgid "Speeds up large downloads by fetching several parts of a video at once. Higher values raise the chance a site limits you."
@@ -4612,14 +5786,6 @@ msgctxt "wizard.url.hotkey.reset"
 msgid "Reset to default"
 msgstr "รีเซ็ตเป็นค่าเริ่มต้น"
 
-msgctxt "wizard.url.hotkey.sectionDescription"
-msgid "Download whatever link you copy, from any app, without opening Creelbox."
-msgstr "ดาวน์โหลดลิงก์ที่คัดลอกจากแอปใดก็ได้โดยไม่ต้องเปิด Creelbox"
-
-msgctxt "wizard.url.hotkey.sectionTitle"
-msgid "Global hotkey"
-msgstr "แป้นลัดส่วนกลาง"
-
 msgctxt "wizard.url.hotkey.test"
 msgid "Test"
 msgstr "ทดสอบ"
@@ -4668,17 +5834,9 @@ msgctxt "wizard.url.limitRate.off"
 msgid "Off"
 msgstr "ปิด"
 
-msgctxt "wizard.url.mascotBusy"
-msgid "Downloading in the background… I can multitask 😎"
-msgstr "กำลังดาวน์โหลดในเบื้องหลัง… ฉันทำหลายอย่างพร้อมกันได้ 😎"
-
 msgctxt "wizard.url.mascotCollection"
 msgid "Quick queues loaded items with {{profileName}}. Interactive lets you inspect or select items first."
 msgstr "ดาวน์โหลดด่วนจะนำรายการที่โหลดแล้วเข้าคิวด้วย {{profileName}} ส่วนดาวน์โหลดแบบโต้ตอบให้คุณตรวจดูหรือเลือกรายการก่อน"
-
-msgctxt "wizard.url.mascotIdle"
-msgid "Drop a link and let Creelbox pull it ✨"
-msgstr "ใส่ลิงก์แล้วปล่อยให้ Creelbox ดาวน์โหลด ✨"
 
 msgctxt "wizard.url.mascotSingle"
 msgid "Quick starts one download with {{profileName}}. Use Interactive for one-off changes."
@@ -4780,17 +5938,9 @@ msgctxt "wizard.url.openedLink.added"
 msgid "Link opened in Creelbox"
 msgstr "เปิดลิงก์ใน Creelbox แล้ว"
 
-msgctxt "wizard.url.openedLink.replaced"
-msgid "Replaced with the link opened in Creelbox"
-msgstr "แทนที่ด้วยลิงก์ที่เปิดใน Creelbox แล้ว"
-
 msgctxt "wizard.url.pasteLink"
 msgid "Paste link"
 msgstr "วางลิงก์"
-
-msgctxt "wizard.url.placeholder"
-msgid "https://..."
-msgstr "https://..."
 
 msgctxt "wizard.url.playlistProbeLimit.current"
 msgid "Current limit: {{count}} items"
@@ -4916,9 +6066,17 @@ msgctxt "wizard.url.playlistScope.to"
 msgid "to"
 msgstr "ถึง"
 
+msgctxt "wizard.url.profile.active"
+msgid "Active"
+msgstr "ใช้งานอยู่"
+
 msgctxt "wizard.url.profile.activeLabel"
 msgid "Active profile"
 msgstr "โปรไฟล์ที่ใช้อยู่"
+
+msgctxt "wizard.url.profile.activeUnpinned"
+msgid "Active: {{profileName}} (not pinned)"
+msgstr "ใช้งานอยู่: {{profileName}} (ไม่ได้ปักหมุด)"
 
 msgctxt "wizard.url.profile.badgeBuiltIn"
 msgid "Built-in"
@@ -4932,9 +6090,21 @@ msgctxt "wizard.url.profile.badgeDisabled"
 msgid "Hidden"
 msgstr "ซ่อนอยู่"
 
+msgctxt "wizard.url.profile.badgeGlobal"
+msgid "Global"
+msgstr "ส่วนกลาง"
+
 msgctxt "wizard.url.profile.badgeModified"
 msgid "Modified"
 msgstr "แก้ไขแล้ว"
+
+msgctxt "wizard.url.profile.badgeOff"
+msgid "Off"
+msgstr "ปิด"
+
+msgctxt "wizard.url.profile.badgeOn"
+msgid "On"
+msgstr "เปิด"
 
 msgctxt "wizard.url.profile.builtinName.audio-only"
 msgid "Audio only"
@@ -4988,9 +6158,37 @@ msgctxt "wizard.url.profile.builtinName.subtitles-only"
 msgid "Subtitles only"
 msgstr "เฉพาะคำบรรยาย"
 
+msgctxt "wizard.url.profile.capabilityOverride"
+msgid "Override"
+msgstr "แทนที่"
+
+msgctxt "wizard.url.profile.capabilitySponsorBlock"
+msgid "SB"
+msgstr "SB"
+
+msgctxt "wizard.url.profile.capabilitySubtitles"
+msgid "+Subs"
+msgstr "+คำบรรยาย"
+
 msgctxt "wizard.url.profile.changeGlobalDestination"
 msgid "Change global destination"
 msgstr "เปลี่ยนปลายทางส่วนกลาง"
+
+msgctxt "wizard.url.profile.chooseFolder"
+msgid "Choose another folder…"
+msgstr "เลือกโฟลเดอร์อื่น…"
+
+msgctxt "wizard.url.profile.custom"
+msgid "Custom"
+msgstr "กำหนดเอง"
+
+msgctxt "wizard.url.profile.density.grid"
+msgid "Grid view"
+msgstr "มุมมองตาราง"
+
+msgctxt "wizard.url.profile.density.list"
+msgid "Compact list"
+msgstr "รายการกะทัดรัด"
 
 msgctxt "wizard.url.profile.destinationDetail.global"
 msgid "Using global destination"
@@ -5024,17 +6222,61 @@ msgctxt "wizard.url.profile.editActive"
 msgid "Edit active profile"
 msgstr "แก้ไขโปรไฟล์ที่ใช้อยู่"
 
-msgctxt "wizard.url.profile.enableHint"
-msgid "Hidden profiles stay here but disappear from every profile picker."
-msgstr "โปรไฟล์ที่ซ่อนจะยังอยู่ที่นี่ แต่ไม่แสดงในตัวเลือกโปรไฟล์ทั้งหมด"
+msgctxt "wizard.url.profile.emptySlotHint"
+msgid "Pin below"
+msgstr "ปักหมุดด้านล่าง"
+
+msgctxt "wizard.url.profile.emptySlotTitle"
+msgid "Slot #{{index}}"
+msgstr "ช่อง #{{index}}"
 
 msgctxt "wizard.url.profile.enableToggleAria"
 msgid "Show profile in pickers: {{profileName}}"
 msgstr "แสดงโปรไฟล์ในตัวเลือก: {{profileName}}"
 
+msgctxt "wizard.url.profile.filter.all"
+msgid "All"
+msgstr "ทั้งหมด"
+
+msgctxt "wizard.url.profile.filter.audio"
+msgid "Audio & subs"
+msgstr "เสียงและคำบรรยาย"
+
+msgctxt "wizard.url.profile.filter.custom"
+msgid "Custom"
+msgstr "กำหนดเอง"
+
+msgctxt "wizard.url.profile.filter.hidden"
+msgid "Hidden"
+msgstr "ซ่อน"
+
+msgctxt "wizard.url.profile.filter.pinned"
+msgid "Pinned to URL"
+msgstr "ปักหมุดไว้ที่ URL"
+
+msgctxt "wizard.url.profile.filter.video"
+msgid "Video"
+msgstr "วิดีโอ"
+
+msgctxt "wizard.url.profile.hidden"
+msgid "Hidden"
+msgstr "ซ่อน"
+
+msgctxt "wizard.url.profile.hiddenToggle"
+msgid "Hidden"
+msgstr "ซ่อน"
+
 msgctxt "wizard.url.profile.lastEnabledHint"
 msgid "Keep at least one profile available."
 msgstr "ต้องมีโปรไฟล์พร้อมใช้งานอย่างน้อยหนึ่งรายการ"
+
+msgctxt "wizard.url.profile.libraryEmpty"
+msgid "No profile matches that."
+msgstr "ไม่มีโปรไฟล์ที่ตรงกัน"
+
+msgctxt "wizard.url.profile.libraryEmptyClear"
+msgid "Clear search and filter"
+msgstr "ล้างการค้นหาและตัวกรอง"
 
 msgctxt "wizard.url.profile.manageProfiles"
 msgid "Manage profiles"
@@ -5047,6 +6289,10 @@ msgstr "เปลี่ยนโปรไฟล์ที่ใช้อยู่
 msgctxt "wizard.url.profile.menuTitle"
 msgid "Switch profile"
 msgstr "สลับโปรไฟล์"
+
+msgctxt "wizard.url.profile.modified"
+msgid "Modified"
+msgstr "แก้ไขแล้ว"
 
 msgctxt "wizard.url.profile.movableProfile"
 msgid "movable profile"
@@ -5084,29 +6330,49 @@ msgctxt "wizard.url.profile.outputMissing"
 msgid "This profile saves to a folder that isn't set. Choose a folder in the profile, or set it back to the default."
 msgstr "โปรไฟล์นี้บันทึกไปยังโฟลเดอร์ที่ยังไม่ได้ตั้งค่า เลือกโฟลเดอร์ในโปรไฟล์ หรือตั้งกลับเป็นค่าเริ่มต้น"
 
-msgctxt "wizard.url.profile.panelDescription"
-msgid "Create, select, edit, or remove reusable download setups."
-msgstr "สร้าง เลือก แก้ไข หรือลบการตั้งค่าดาวน์โหลดที่ใช้ซ้ำได้"
-
 msgctxt "wizard.url.profile.panelTitle"
 msgid "Download Profiles"
 msgstr "โปรไฟล์ดาวน์โหลด"
+
+msgctxt "wizard.url.profile.pinAria"
+msgid "Pin {{profileName}} to the URL screen"
+msgstr "ปักหมุด {{profileName}} ไว้ที่หน้าจอ URL"
+
+msgctxt "wizard.url.profile.pinnedFull"
+msgid "The URL screen shows {{count}} at a time. Pin more and they wait for a free slot."
+msgstr "หน้าจอ URL แสดงได้ครั้งละ {{count}} รายการ ปักหมุดเพิ่มแล้วรายการเหล่านั้นจะรอช่องว่าง"
+
+msgctxt "wizard.url.profile.previewOnUrl"
+msgid "Preview on URL screen"
+msgstr "ดูตัวอย่างบนหน้าจอ URL"
 
 msgctxt "wizard.url.profile.remove"
 msgid "Remove"
 msgstr "นำออก"
 
-msgctxt "wizard.url.profile.reorderHint"
-msgid "Drag a profile to move it. Every profile picker follows this order."
-msgstr "ลากโปรไฟล์เพื่อย้าย ตัวเลือกโปรไฟล์ทุกแห่งจะเรียงตามลำดับนี้"
-
 msgctxt "wizard.url.profile.reset"
 msgid "Reset"
 msgstr "รีเซ็ต"
 
+msgctxt "wizard.url.profile.resetOrder"
+msgid "Reset order"
+msgstr "รีเซ็ตลำดับ"
+
 msgctxt "wizard.url.profile.savesTo"
 msgid "Saves to"
 msgstr "บันทึกไปยัง"
+
+msgctxt "wizard.url.profile.searchLabel"
+msgid "Search profiles"
+msgstr "ค้นหาโปรไฟล์"
+
+msgctxt "wizard.url.profile.searchPlaceholder"
+msgid "Search profiles, 4K, H.264…"
+msgstr "ค้นหาโปรไฟล์, 4K, H.264…"
+
+msgctxt "wizard.url.profile.selected"
+msgid "Selected"
+msgstr "เลือกแล้ว"
 
 msgctxt "wizard.url.profile.switchAria"
 msgid "Switch download profile: {{profileName}}"
@@ -5115,6 +6381,30 @@ msgstr "สลับโปรไฟล์ดาวน์โหลด: {{profileN
 msgctxt "wizard.url.profile.switchTitle"
 msgid "Switch download profile"
 msgstr "สลับโปรไฟล์ดาวน์โหลด"
+
+msgctxt "wizard.url.profile.unpinAria"
+msgid "Unpin {{profileName}} from the URL screen"
+msgstr "เลิกปักหมุด {{profileName}} จากหน้าจอ URL"
+
+msgctxt "wizard.url.profile.urlSlot"
+msgid "URL #{{index}}"
+msgstr "URL #{{index}}"
+
+msgctxt "wizard.url.profile.use"
+msgid "Use"
+msgstr "ใช้"
+
+msgctxt "wizard.url.profile.useGlobalFolder"
+msgid "Use the global folder"
+msgstr "ใช้โฟลเดอร์ส่วนกลาง"
+
+msgctxt "wizard.url.profile.visible"
+msgid "Visible"
+msgstr "มองเห็นได้"
+
+msgctxt "wizard.url.profile.visibleBadge"
+msgid "{{visible}} visible • {{pinned}} pinned to URL"
+msgstr "{{visible}} มองเห็นได้ • {{pinned}} ปักหมุดไว้ที่ URL"
 
 msgctxt "wizard.url.proxy.clear"
 msgid "Clear"
@@ -5167,54 +6457,6 @@ msgstr "ส่งสัญญาณแบบไม่ระบุตัวตน
 msgctxt "wizard.url.reports.toggleDescription"
 msgid "No tracking. Once a day, an anonymous heartbeat sends the app version, install channel, OS, language, country and roughly how long ago Creelbox was installed, so we can count active and new users. When Creelbox sets up or updates its download engine or media tools, it also reports whether that worked and roughly how long it took. No IDs, URLs, video titles or filenames."
 msgstr "ไม่มีการติดตาม วันละครั้ง สัญญาณแบบไม่ระบุตัวตนจะส่งเวอร์ชันแอป ช่องทางการติดตั้ง ระบบปฏิบัติการ ภาษา ประเทศ และระยะเวลาโดยประมาณนับตั้งแต่ติดตั้ง Creelbox เพื่อให้เรานับจำนวนผู้ใช้ที่ใช้งานอยู่และผู้ใช้ใหม่ได้ เมื่อ Creelbox ตั้งค่าหรืออัปเดตตัวช่วยดาวน์โหลดหรือเครื่องมือสื่อ ก็จะรายงานด้วยว่าสำเร็จหรือไม่ และใช้เวลาโดยประมาณเท่าใด โดยไม่มี ID URL ชื่อวิดีโอ หรือชื่อไฟล์"
-
-msgctxt "wizard.url.settings.behaviorDescription"
-msgid "Global behavior that affects profile-driven downloads too."
-msgstr "การทำงานส่วนกลางที่มีผลต่อการดาวน์โหลดผ่านโปรไฟล์ด้วย"
-
-msgctxt "wizard.url.settings.behaviorHeading"
-msgid "Download behavior"
-msgstr "การทำงานของการดาวน์โหลด"
-
-msgctxt "wizard.url.settings.inputHeading"
-msgid "Input"
-msgstr "ข้อมูลเข้า"
-
-msgctxt "wizard.url.style.aurora.description"
-msgid "Glass panels over a moving sky. Needs graphics acceleration."
-msgstr "แผงกระจกเหนือท้องฟ้าที่เคลื่อนไหว ต้องใช้การเร่งความเร็วกราฟิก"
-
-msgctxt "wizard.url.style.aurora.label"
-msgid "Aurora"
-msgstr "Aurora"
-
-msgctxt "wizard.url.style.minimal.description"
-msgid "Solid, quiet surfaces. Runs light on any computer."
-msgstr "พื้นผิวเรียบสงบ ทำงานเบาบนคอมพิวเตอร์ทุกเครื่อง"
-
-msgctxt "wizard.url.style.minimal.label"
-msgid "Minimal"
-msgstr "มินิมอล"
-
-msgctxt "wizard.url.style.modeDescription"
-msgid "Both styles come in light and dark."
-msgstr "ทั้งสองสไตล์มีให้เลือกทั้งโหมดสว่างและโหมดมืด"
-
-msgctxt "wizard.url.style.modeLabel"
-msgid "Style"
-msgstr "สไตล์"
-
-msgctxt "wizard.url.style.panelDescription"
-msgid "How Creelbox looks. Switch between light and dark in the footer."
-msgstr "หน้าตาของ Creelbox สลับระหว่างโหมดสว่างและโหมดมืดได้ที่ส่วนท้าย"
-
-msgctxt "wizard.url.style.panelTitle"
-msgid "Appearance"
-msgstr "รูปลักษณ์"
-
-msgctxt "wizard.url.style.unavailableNotice"
-msgid "{{style}} needs graphics acceleration, which isn't available right now, so Creelbox is showing {{fallback}}."
-msgstr "{{style}} ต้องใช้การเร่งความเร็วกราฟิก ซึ่งตอนนี้ยังใช้ไม่ได้ Creelbox จึงแสดง {{fallback}} แทน"
 
 msgctxt "wizard.url.tabs.profiles"
 msgid "Profiles"

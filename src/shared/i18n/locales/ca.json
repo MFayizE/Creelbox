@@ -1,10 +1,14 @@
 {
 	"about": {
 		"button": "Quant a",
+		"forkNotice": "Basat en un projecte GPLv3 d'Antonio Orionus. N'és independent i no té l'aval del seu autor.",
 		"githubLink": "GitHub",
-		"licenseLine": "GPLv3 · per Antonio Orionus",
+		"headlineSubtitle": "Descarregador amb navegador integrat",
+		"licenseLine": "GPLv3 · per Mohamed Fayis Elayodath",
+		"meta": "Versió {{version}} • Gratuït i de codi obert • Windows, macOS i Linux",
 		"openTitle": "Quant a Creelbox",
-		"tagline": "Un descarregador ràpid i amable per a YouTube i més de 2000 llocs més.",
+		"reportIssue": "Informa d'un problema",
+		"tagline": "Enganxa un enllaç o navega-hi. YouTube i més de 2000 llocs més.",
 		"thirdPartyNotices": "Mostra els avisos de tercers",
 		"websiteLink": "Lloc web"
 	},
@@ -20,8 +24,6 @@
 		"feedbackNudge": "T'agrada Creelbox? M'encantaria saber la teva opinió! 💬",
 		"logs": "Registres",
 		"saveDiagnostics": "Desa el fitxer de diagnòstic",
-		"saveDiagnosticsDescription": "Reuneix els registres i les dades de l'aplicació en un sol fitxer a Descàrregues, a punt per adjuntar-lo a una incidència de GitHub. S'elimina el nom de la teva carpeta d'usuari; els enllaços i els títols dels vídeos es conserven.",
-		"styleHint": "Novetat: tria Aurora o Minimal aquí",
 		"theme": "Tema",
 		"zoomIn": "Amplia",
 		"zoomOut": "Redueix"
@@ -58,16 +60,6 @@
 			"reload": "Torna a carregar"
 		}
 	},
-	"donate": {
-		"copied": "Copiada!",
-		"copyAddress": "Copia l'adreça",
-		"description": "Creelbox és gratuït i de codi obert, sense anuncis ni nivell de pagament. Les donacions són opcionals i no donen cap influència sobre el full de ruta.",
-		"footerLabel": "Dona",
-		"footerTooltip": "Dona suport a Creelbox",
-		"qrAlt": "Codi QR de l'adreça de donació de {{coin}}",
-		"title": "Dona suport a Creelbox",
-		"warning": "Els pagaments amb criptomonedes són irreversibles. Envia només a la xarxa indicada i compara l'adreça sencera."
-	},
 	"errors": {
 		"noSubtitlesIn": "Aquest vídeo no té subtítols en {{languages}}.",
 		"ytdlp": {
@@ -79,6 +71,7 @@
 			"geoBlocked": "Aquest vídeo no està disponible a la teva regió.",
 			"ipBlock": "El lloc està bloquejant les sol·licituds d'aquesta connexió. Torna-ho a provar més tard.",
 			"loginRequired": "Aquest vídeo requereix un compte amb la sessió iniciada.",
+			"mediaUrlRefused": "El lloc ha rebutjat l'enllaç multimèdia després de llegir la pàgina, cosa que normalment vol dir que l'enllaç ha caducat o que l'extractor està desactualitzat. Torna-ho a provar per obtenir-ne un de nou; si continua fallant, actualitza yt-dlp a Configuració.",
 			"missingDependency": "Creelbox no ha trobat FFmpeg ni FFprobe. Torna a executar la configuració o indica la ubicació de FFmpeg i després torna a provar la descàrrega.",
 			"network": "Error de xarxa. Comprova la connexió i torna-ho a provar.",
 			"noSubtitles": "Aquest vídeo no té subtítols en els idiomes sol·licitats.",
@@ -101,6 +94,21 @@
 			"proxyTitle": "Explora no es pot connectar mitjançant el servidor intermediari",
 			"retry": "Torna-ho a provar"
 		},
+		"home": {
+			"body": "Navega sense anuncis dins de Creelbox. Fes clic dret en qualsevol vídeo, llista de reproducció o Short per baixar-lo amb el teu perfil actiu.",
+			"dial": {
+				"archive": "Pel·lícules, concerts i xerrades",
+				"bandcamp": "Àlbums complets i FLAC",
+				"dailymotion": "Emissions en HD",
+				"reddit": "Vídeos amb l'àudio combinat",
+				"soundcloud": "Sessions, mescles i àudio sense pèrdua",
+				"twitch": "Emissions anteriors i clips",
+				"vimeo": "4K ProRes i cinema",
+				"youtube": "Vídeos, Shorts i Mix"
+			},
+			"titleAccent": "Més de 2.000 llocs compatibles",
+			"titleLead": "Explora"
+		},
 		"linkCallout": {
 			"body": "Fes clic amb el botó dret en qualsevol enllaç de vídeo, llista de reproducció o canal de la pàgina per baixar-lo amb el perfil actiu, triar-ne un altre o obrir el flux pas a pas.",
 			"title": "Fes clic dret en un enllaç per baixar-lo"
@@ -114,6 +122,7 @@
 				"uploads": "Descarrega els vídeos penjats en segon pla",
 				"watchLater": "Descarrega Mira-ho més tard en segon pla"
 			},
+			"chooseFromList": "Tria què vols descarregar…",
 			"copyLink": "Copia l'enllaç",
 			"downloadFirst": "Descarrega els primers {{count}}",
 			"downloadThisVideo": "Descarrega aquest vídeo · {{profileName}}",
@@ -145,7 +154,6 @@
 			"useExplore": "Usa l'inici de sessió d'Explora"
 		},
 		"settings": {
-			"description": "Navega per YouTube o per qualsevol altre lloc dins d'Creelbox i inicia la sessió per accedir als vídeos que requereixen un compte.",
 			"idleUnload": "Allibera memòria quan no hi siguis",
 			"idleUnloadDescription": "Després de 5 minuts en una altra pestanya, tanca la pàgina d'inici o de cerca de YouTube. En tornar, es torna a carregar, cosa que triga uns segons.",
 			"searchEngine": "Motor de cerca",
@@ -156,14 +164,41 @@
 			"signOutConfirm": "Tanca la sessió",
 			"signOutConfirmBody": "S'esborren els teus inicis de sessió i les dades de navegació d'Explora, de tots els llocs. Les descàrregues que requereixin un compte fallaran fins que tornis a iniciar la sessió.",
 			"signOutConfirmTitle": "Vols tancar la sessió d'Explora?",
-			"signOutDescription": "Esborra els teus inicis de sessió i les dades de navegació d'Explora, de tots els llocs.",
-			"title": "Explora"
+			"signOutDescription": "Esborra els teus inicis de sessió i les dades de navegació d'Explora, de tots els llocs."
+		},
+		"sniffer": {
+			"activeProfile": "Perfil actiu",
+			"detected_many": "{{count}} detectats",
+			"detected_one": "{{count}} detectat",
+			"detected_other": "{{count}} detectats",
+			"empty": "No s'ha trobat res reproduïble en aquesta pàgina.",
+			"failed": "No s'ha pogut llegir aquesta pàgina.",
+			"found_many": "{{count}} de fluxos reproduïbles en aquesta pàgina",
+			"found_one": "{{count}} flux reproduïble en aquesta pàgina",
+			"found_other": "{{count}} fluxos reproduïbles en aquesta pàgina",
+			"open": "Fluxos en aquesta pàgina",
+			"pickSome": "Tria un flux a dalt",
+			"pullOne": "Descarrega {{title}}",
+			"pullSelected_many": "Descarrega {{count}} seleccionats",
+			"pullSelected_one": "Descarrega {{count}} seleccionat",
+			"pullSelected_other": "Descarrega {{count}} seleccionats",
+			"reading": "Llegint la pàgina…",
+			"title": "Detectat a la pàgina"
 		},
 		"tabLabel": "Explora",
+		"tabs": {
+			"aria": "Pàgines obertes",
+			"close": "Tanca aquesta pàgina",
+			"open": "Pàgina nova",
+			"untitled": "Pàgina nova"
+		},
 		"toolbar": {
 			"adBlock": {
 				"accountNote": "És possible que YouTube posi traves als blocadors d'anuncis als comptes amb la sessió iniciada.",
 				"aria": "Blocador d'anuncis",
+				"blocked_many": "{{count}} de sol·licituds blocades en aquesta pàgina",
+				"blocked_one": "{{count}} sol·licitud blocada en aquesta pàgina",
+				"blocked_other": "{{count}} sol·licituds blocades en aquesta pàgina",
 				"off": "Blocador d'anuncis: desactivat — fes clic per activar-lo",
 				"on": "Blocador d'anuncis: activat — fes clic per desactivar-lo",
 				"starting": "Blocador d'anuncis: iniciant-se — fes clic per desactivar-lo",
@@ -172,20 +207,33 @@
 			"addressAria": "Adreça",
 			"addressPlaceholder": "Cerca a {{engine}} o obre qualsevol lloc (Vimeo, Instagram…)",
 			"aria": "Controls del navegador d'Explora",
+			"autoDownload": {
+				"aria": "Descarrega automàticament els enllaços copiats",
+				"hint": "Descarrega automàticament els enllaços copiats amb {{profileName}}"
+			},
 			"back": "Enrere",
 			"compactLayout": "Disseny compacte",
 			"download": "Descarrega",
 			"downloadWithProfile": "Descarrega · {{profileName}}",
+			"focus": "Mode cinema",
+			"focusExit": "Surt del mode cinema",
 			"forward": "Endavant",
 			"fullLayout": "Mostra el disseny complet",
 			"grabUnavailable": "Obre un vídeo, una llista de reproducció o un canal per baixar-lo",
-			"home": "Inici de YouTube",
+			"home": "Inici d'Explora",
 			"interactiveHint": "Descàrrega interactiva: tria el format, els subtítols i més…",
+			"mute": "Silencia aquesta pàgina",
 			"refusedHint": "Explora no pot obrir aquesta adreça.",
 			"reload": "Torna a carregar",
+			"scheme": {
+				"insecure": "Sense xifrar",
+				"none": "Cap pàgina carregada",
+				"secure": "Connexió xifrada"
+			},
 			"searchTooLong": "Aquesta cerca és massa llarga.",
 			"thisVideo": "Aquest vídeo",
 			"thisVideoHint": "Descarrega només aquest vídeo amb {{profileName}}",
+			"unmute": "Activa el so d'aquesta pàgina",
 			"zoom": {
 				"hint": "Zoom de la pàgina: {{percent}}%",
 				"in": "Amplia",
@@ -257,6 +305,7 @@
 		"exploreSignOutFailed": "No s'ha pogut tancar la sessió d'Explora. Torna-ho a provar.",
 		"filenameFolderTooDeep": "Aquesta carpeta és massa profunda per al teu sistema. La descàrrega encara podria fallar: tria una carpeta més curta.",
 		"filenameTemplateCannotFit": "El nom d'aquest vídeo no pot encabir totes les parts de la plantilla, així que s'ha fet servir el nom predeterminat.",
+		"folderPickerFailed": "No s'ha pogut obrir el selector de carpetes.",
 		"folderSelectFailed": "No s'ha pogut obrir el selector de carpetes.",
 		"hotkey": {
 			"alreadyQueued": "Ja és a la cua: no s'ha afegit cap còpia",
@@ -362,6 +411,7 @@
 		}
 	},
 	"queue": {
+		"addUrl": "Afegeix una URL",
 		"artifact": {
 			"companion": "Complement",
 			"description": "Descripció",
@@ -410,19 +460,69 @@
 		},
 		"clearTitle": "Esborra les descàrregues completades",
 		"empty": "Les descàrregues en cua apareixeran aquí",
+		"emptyDescription": "Les descàrregues que iniciïs des del camp d'URL, des d'Explora o amb la drecera global apareixen aquí.",
 		"filterAll": "Totes",
 		"filtersLabel": "Filtres d'estat de la cua",
+		"find": {
+			"allSites": "Tots els llocs",
+			"clear": "Esborra",
+			"media": {
+				"all": "Tots els tipus",
+				"audio": "Només àudio",
+				"subtitles": "Subtítols",
+				"video": "Vídeo"
+			},
+			"mediaLabel": "Filtra pel tipus de contingut",
+			"noMatches": "Cap descàrrega coincideix amb els filtres",
+			"noMatchesDescription": "Prova d'esborrar la cerca o de tornar a Totes.",
+			"placeholder": "Cerca per títol, URL, format…",
+			"reset": "Restableix els filtres",
+			"siteLabel": "Filtra per lloc"
+		},
 		"globalActionsLabel": "Tots els elements",
-		"header": "Descàrregues",
+		"inspector": {
+			"added": "Afegit",
+			"copied": "Copiat",
+			"copyLink": "Copia l'enllaç",
+			"copyLogs": "Copia el registre de diagnòstic",
+			"details": "Detalls",
+			"emptyDescription": "Tria una fila per veure d'on prové, què està desant i quins fitxers ha creat.",
+			"emptyTitle": "Res seleccionat",
+			"errorTitle": "No s'ha pogut completar la transferència",
+			"files": "Fitxers ({{count}})",
+			"finished": "Acabat",
+			"format": "Format",
+			"inspectLogs": "Inspecciona els registres",
+			"label": "Detalls de la descàrrega",
+			"logs": "Registres",
+			"missing": "Falta",
+			"noFiles": "Encara no hi ha cap fitxer.",
+			"noLogs": "Encara no hi ha res. El registre cobreix només la sessió actual; no es conserva entre reinicis.",
+			"notSet": "Sense definir",
+			"off": "Desactivat",
+			"openFolder": "Obre",
+			"progress": "Progrés",
+			"remove": "Elimina",
+			"retryNow": "Torna-ho a provar ara",
+			"savingTo": "Desant a",
+			"source": "Font",
+			"sponsorBlock": "SponsorBlock",
+			"state": "Estat",
+			"subtitles": "Subtítols",
+			"unknown": "Desconegut"
+		},
+		"inspectorToggle": "Mostra o amaga el tauler de detalls",
 		"item": {
 			"audioKept": "So no eliminat",
 			"audioKeptSubtitlesFailed": "So no eliminat · han fallat alguns subtítols",
 			"cancel": "Cancel·la",
 			"defaultError": "La descàrrega ha fallat",
 			"openDestinationFolder": "Obre la carpeta de destinació",
+			"openDestinationFolderShort": "Mostra",
 			"pause": "Pausa",
 			"pendingOnly": "Només pendents",
 			"pullNow": "Descarrega ara: salta la cua",
+			"pullNowShort": "Prioritza",
 			"qualityLimited": "Limitat a {{height}}p",
 			"qualityLimitedSubtitlesFailed": "Limitat a {{height}}p · han fallat alguns subtítols",
 			"remove": "Elimina",
@@ -442,7 +542,8 @@
 			"statusRunning": "Descarregant",
 			"subtitleLanguagesMissing": "Sense subtítols en {{languages}}",
 			"waitingForSite": "Espera {{site}} fins a {{time}}",
-			"waitingHint": "{{site}} està limitant les sol·licituds d’aquesta connexió. Creelbox obtindrà les dades d’aquest enllaç després de {{time}}, perquè el límit es pugui aixecar."
+			"waitingHint": "{{site}} està limitant les sol·licituds d’aquesta connexió. Creelbox obtindrà les dades d’aquest enllaç després de {{time}}, perquè el límit es pugui aixecar.",
+			"waitingHintDownload": "{{site}} està limitant les sol·licituds d'aquesta connexió. Creelbox no iniciarà cap descàrrega de {{site}} abans de les {{time}}, perquè el límit es pugui aixecar."
 		},
 		"listOffer": {
 			"dismiss": "Descarta",
@@ -464,15 +565,57 @@
 			},
 			"hint": "Afegeix la llista com a fila pròpia. Aquest vídeo queda fora."
 		},
+		"pauseAll": "Posa-ho tot en pausa",
 		"pauseAllTitle": "Posa en pausa totes les descàrregues actives i evita que en comencin de noves",
 		"pausedBanner": "La cua està en pausa: els elements en espera no començaran fins que no la reprenguis",
+		"quickAdd": {
+			"cancel": "Cancel·la",
+			"confirm": "Afegeix a la cua",
+			"description": "Ho descarrega amb el perfil actiu. A la pantalla d'URL pots configurar la descàrrega al detall.",
+			"placeholder": "https://www.youtube.com/watch?v=…",
+			"profileLabel": "Es descarrega amb",
+			"title": "Afegeix un enllaç a la cua",
+			"urlLabel": "Enllaç"
+		},
+		"resumeAll": "Reprèn-ho tot",
 		"resumeAllTitle": "Reprèn les descàrregues en pausa i deixa que la cua continuï",
 		"resumeQueueAction": "Reprèn la cua",
-		"selectedActionsLabel": "Elements seleccionats",
-		"selectionSummary": "{{selected}} seleccionats · {{total}} en total",
+		"retryFailed_many": "Torna a provar les fallides ({{count}})",
+		"retryFailed_one": "Torna a provar les fallides ({{count}})",
+		"retryFailed_other": "Torna a provar les fallides ({{count}})",
+		"select": {
+			"all": "Selecciona totes les descàrregues mostrades",
+			"clear": "Esborra",
+			"count_many": "{{count}} seleccionats",
+			"count_one": "{{count}} seleccionat",
+			"count_other": "{{count}} seleccionats",
+			"row": "Selecciona {{title}}"
+		},
+		"sort": {
+			"addedDesc": "Primer les més recents",
+			"label": "Ordena la cua",
+			"progressDesc": "Progrés",
+			"sizeDesc": "Mida més gran",
+			"statusAsc": "Estat",
+			"titleAsc": "Títol A–Z"
+		},
+		"statusGroup": {
+			"active": "Actives",
+			"all": "Totes",
+			"done": "Completades",
+			"error": "Error",
+			"paused": "En pausa"
+		},
+		"statusStrip": {
+			"build": "Creelbox {{version}}",
+			"profile": "Perfil: {{name}}",
+			"switchProfile": "Canvia el perfil actiu: {{name}}"
+		},
+		"summaryBar": "{{active}} actives • {{paused}} en pausa • {{done}} completades • {{error}} amb error",
 		"tabLabel": "Descàrregues",
 		"tabTip": "Ara les descàrregues són a la pestanya Descàrregues: obre-la quan vulguis per veure'n el progrés.",
 		"table": {
+			"actions": "Accions",
 			"added": "Afegit",
 			"artifacts": "Artefactes",
 			"columnDropped": "S'ha deixat anar la columna {{column}}.",
@@ -495,6 +638,14 @@
 			"sortBy": "Ordena per {{label}}",
 			"status": "Estat",
 			"title": "Títol"
+		},
+		"totalCount_many": "{{count}} en total",
+		"totalCount_one": "{{count}} en total",
+		"totalCount_other": "{{count}} en total",
+		"view": {
+			"cards": "Mostra com a targetes",
+			"label": "Com es mostren les descàrregues",
+			"table": "Mostra com a taula"
 		}
 	},
 	"releaseNotes": {
@@ -526,6 +677,10 @@
 			"downloadFailed": {
 				"body": "Comprova la connexió a internet i torna-ho a provar.",
 				"title": "No s'ha pogut baixar el que Creelbox necessita"
+			},
+			"downloadStalled": {
+				"body": "La connexió amb el servidor de descàrregues és massa lenta o es talla sovint. Torna-ho a provar.",
+				"title": "La descàrrega s'ha aturat"
 			},
 			"extractFailed": {
 				"body": "Torna-ho a provar per baixar-ho de nou.",
@@ -581,7 +736,6 @@
 		"title": "La configuració necessita ajuda"
 	},
 	"selectionOrder": {
-		"editorTitle": "Com tria aquest perfil",
 		"rank": {
 			"aacFileType": {
 				"label": "Àudio AAC",
@@ -681,6 +835,128 @@
 		"whyLabel": "Per què aquest?",
 		"whyTitle": "Per què el perfil ha triat això"
 	},
+	"settings": {
+		"appearance": {
+			"aboutDesc": "Versió i llicència, compartir l'aplicació i informar de problemes.",
+			"language": "Idioma",
+			"languageDesc": "Creelbox parla cinquanta idiomes.",
+			"theme": "Tema",
+			"themeCycleSub": "El botó lateral canvia aquesta mateixa opció",
+			"themeDarkSub": "Tinta fosca de Creelbox",
+			"themeDesc": "Segueix el sistema o tria clar o fosc. El botó lateral canvia aquesta mateixa opció.",
+			"themeLightSub": "Menta net i blanc",
+			"themeSystemSub": "Segueix l'aparença del sistema",
+			"zoom": "Mida de la interfície",
+			"zoomDesc": "Escala totes les pantalles."
+		},
+		"autoSaved": "Desat automàticament",
+		"behavior": {
+			"reportsFootnote": "Reuneix els registres i les dades de l'aplicació en un sol fitxer a Descàrregues, a punt per adjuntar-lo a una incidència de GitHub. S'elimina el nom de la teva carpeta d'usuari; els enllaços i els títols dels vídeos es conserven."
+		},
+		"files": {
+			"resetDefault": "Restableix el valor predeterminat"
+		},
+		"groups": {
+			"about": "Quant a Creelbox",
+			"appearance": "Aparença",
+			"atOnce": "Alhora",
+			"connection": "Connexió",
+			"cookies": "Galetes",
+			"explore": "Explora",
+			"failures": "Quan alguna cosa va malament",
+			"files": "Noms i carpetes",
+			"media": "Preferències multimèdia",
+			"pacing": "Ritme",
+			"playlists": "Llistes de reproducció",
+			"shortcut": "Drecera",
+			"speed": "Velocitat",
+			"whileRunning": "Mentre s'executa"
+		},
+		"nav": {
+			"about": "Quant a",
+			"appearance": "Aparença",
+			"behavior": "Comportament",
+			"cookies": "Galetes",
+			"downloads": "Descàrregues",
+			"explore": "Explora",
+			"files": "Fitxers i carpetes",
+			"heading": "Configuració",
+			"label": "Seccions de configuració",
+			"network": "Xarxa",
+			"playlists": "Llistes de reproducció",
+			"profiles": "Perfils"
+		},
+		"navGroup": {
+			"browser": "Navegador i sessió",
+			"engine": "Motor i xarxa",
+			"general": "General",
+			"system": "Sistema"
+		},
+		"navPill": {
+			"all": "Tot",
+			"hidden": "Ocults",
+			"off": "Desactivat"
+		},
+		"network": {
+			"pacingValuesSub": "Els valors són en segons"
+		},
+		"savedFlash": "Desat ✓",
+		"search": {
+			"clear": "Esborra",
+			"empty": "Res a la configuració coincideix amb «{{query}}».",
+			"placeholder": "Cerca a la configuració… (Ctrl+F)",
+			"resultsCount_many": "S'han trobat {{count}} de seccions — edita-les directament a sota.",
+			"resultsCount_one": "S'ha trobat {{count}} secció — edita-la directament a sota.",
+			"resultsCount_other": "S'han trobat {{count}} seccions — edita-les directament a sota.",
+			"resultsHeading": "Resultats de la cerca per a «{{query}}»"
+		},
+		"sections": {
+			"about": {
+				"lede": "Què és aquesta aplicació i com pots posar-te en contacte amb nosaltres.",
+				"title": "Quant a"
+			},
+			"appearance": {
+				"lede": "Com es veu la finestra i quin idioma parla.",
+				"title": "Aparença"
+			},
+			"behavior": {
+				"lede": "Què fa l'aplicació mentre s'executa i què deixa enrere.",
+				"title": "Comportament"
+			},
+			"cookies": {
+				"lede": "Com demostra Creelbox a un lloc que tens la sessió iniciada.",
+				"title": "Galetes"
+			},
+			"downloads": {
+				"lede": "Quantes descàrregues s'executen alhora i què passa quan una falla.",
+				"title": "Descàrregues"
+			},
+			"explore": {
+				"lede": "El navegador integrat a Creelbox i l'inici de sessió que conserva.",
+				"title": "Explora"
+			},
+			"files": {
+				"lede": "Com s'anomena una descàrrega acabada i on es desa.",
+				"title": "Fitxers i carpetes"
+			},
+			"network": {
+				"lede": "Com surten les sol·licituds d'aquest equip i a quina velocitat.",
+				"title": "Xarxa"
+			},
+			"playlists": {
+				"lede": "Quanta part d'una llista llarga examina Creelbox abans que triïs.",
+				"title": "Llistes de reproducció"
+			},
+			"profiles": {
+				"lede": "Quina pista i quina imatge tria Creelbox primer.",
+				"title": "Perfils"
+			}
+		},
+		"stepper": {
+			"decrease": "Menys: {{label}}",
+			"increase": "Més: {{label}}"
+		}
+	},
 	"share": {
 		"copied": "Copiat!",
 		"copyLink": "Copia l'enllaç",
@@ -744,6 +1020,7 @@
 		"remintingToken": "Preparant de nou la descàrrega de YouTube…",
 		"retryingSponsorBlock": "SponsorBlock no disponible, es reintenta ({{attempt}}/{{total}})…",
 		"retryingTransfer": "La connexió s'ha encallat, es reintenta ({{attempt}}/{{total}})…",
+		"retryingWithoutSignIn": "Tornant-ho a provar sense el teu inici de sessió d'Explora…",
 		"signingInWithExplore": "Iniciant la sessió amb el teu compte d'Explora…",
 		"sleepingBetweenRequests": "Esperant {{seconds}} s per evitar els límits de sol·licituds…",
 		"startingYtdlp": "Iniciant el motor de descàrrega…",
@@ -779,12 +1056,17 @@
 		"tooltip": "Creelbox"
 	},
 	"update": {
+		"availablePill": "v{{version}} a punt",
+		"checkFailed": "No s'han pogut cercar actualitzacions",
+		"checkForUpdates": "Cerca actualitzacions",
+		"checking": "Cercant…",
 		"copied": "Ordre copiada al porta-retalls",
 		"copy": "Copia l'ordre al porta-retalls",
 		"dismiss": "Descarta el bàner d'actualització",
 		"download": "Baixa ↗",
 		"downloadDmg": "Baixa el DMG ↗",
 		"downloading": "Baixant…",
+		"downloadingPercent": "Baixant {{percent}}%",
 		"install": "Instal·la i reinicia",
 		"installFailed": "L'actualització ha fallat",
 		"message": {
@@ -796,6 +1078,7 @@
 		},
 		"retry": "Torna-ho a provar",
 		"runAndRestart": "Executa i reinicia",
+		"upToDate": "Actualitzat",
 		"upgrading": "Actualitzant…"
 	},
 	"videoCard": {
@@ -805,25 +1088,41 @@
 		"titlePlaceholder": "Carregant…"
 	},
 	"videoCodec": {
-		"auto": "Automàtic",
-		"description": "Quin còdec s'agafa primer entre fluxos de la mateixa alçada. Automàtic manté l'ordre propi de yt-dlp, que afavoreix l'AV1, el més petit; l'H.264 es reprodueix en televisors i telèfons més antics.",
+		"auto": "Automàtic (primer AV1)",
+		"description": "Quin còdec s'agafa primer entre fluxos de la mateixa alçada. Automàtic manté l'ordre de Creelbox: primer AV1, els fitxers més petits, i després VP9; l'H.264 es reprodueix en televisors i telèfons més antics.",
 		"h264": "Primer H.264",
 		"label": "Còdec de vídeo",
 		"smartTv": "Smart TV sempre agafa H.264.",
 		"vp9": "Primer VP9"
 	},
 	"wizard": {
+		"blueprint": {
+			"batchFootnote": "Cada vídeo resol el nivell triat per separat",
+			"collagePill": "{{selected}} / {{total}} vídeos",
+			"downloadNow": "Descarrega ara",
+			"items": "Elements",
+			"itemsCount": "{{selected}} de {{total}} vídeos",
+			"loadedCount": "Llista de reproducció ({{count}} carregats)",
+			"mixedProfiles": "Perfils mixtos ({{count}})",
+			"none": "Cap",
+			"noneSelected": "Cap seleccionat",
+			"off": "Desactivat",
+			"perItem": "Per element",
+			"perProfileFolders": "Carpeta de cada perfil",
+			"pillWithSize": "Resum · {{size}}",
+			"probedReady": "Analitzat i a punt",
+			"queueNowCount_many": "Posa {{count}} d'elements a la cua ara",
+			"queueNowCount_one": "Posa {{count}} element a la cua ara",
+			"queueNowCount_other": "Posa {{count}} elements a la cua ara",
+			"sbChapters": "Capítols",
+			"sbRemove": "Elimina",
+			"sbWithCount": "{{mode}} ({{count}})",
+			"singleFootnote": "Fa servir el format i les opcions de desament que has triat",
+			"singleItem": "1 vídeo",
+			"singleTag": "Individual",
+			"trigger": "Resum"
+		},
 		"bulk": {
-			"acceptedCount": "A punt",
-			"description": "Enganxa URL de vídeos, llistes de reproducció, canals, cerques o àudios. Creelbox eliminarà els duplicats abans d'afegir-los a la cua.",
-			"emptyPreview": "Enganxa una o més URL per previsualitzar el lot.",
-			"ignoredCount": "Ignorades",
-			"needsAtLeastOne": "Afegeix almenys una URL compatible per continuar.",
-			"reject": {
-				"duplicate": "Duplicada"
-			},
-			"textareaLabel": "Llista d'URL",
-			"textareaPlaceholder": "https://video.example/one\nhttps://video.example/two\nhttps://video.example/three",
 			"title": "URL en bloc"
 		},
 		"confirm": {
@@ -847,7 +1146,6 @@
 			"labelSize": "Mida",
 			"labelSubtitles": "Subtítols",
 			"labelVideo": "Vídeo",
-			"landIn": "El fitxer es desarà a",
 			"landInMultiProfile_many": "Es desaran a les {{count}} de destinacions següents",
 			"landInMultiProfile_one": "Es desarà a la destinació següent",
 			"landInMultiProfile_other": "Es desaran a les {{count}} destinacions següents",
@@ -856,8 +1154,9 @@
 			"profileBreakdownCount_one": "{{count}} element",
 			"profileBreakdownCount_other": "{{count}} elements",
 			"profileBreakdownHeading": "Perfils d'aquest lot",
-			"pullIt": "Descarrega! ↓",
-			"pullItTooltip": "Salta la cua: comença ara i s'executa amb les altres descàrregues actives",
+			"queueCountButton_many": "Posa {{count}} d'elements a la cua",
+			"queueCountButton_one": "Posa {{count}} element a la cua",
+			"queueCountButton_other": "Posa {{count}} elements a la cua",
 			"readyHeadline": "A punt per descarregar!",
 			"sizeUnknown": "Desconeguda",
 			"subtitleEmbedAudioOnly": "La incrustació de subtítols s'ha canviat a fitxer extern: les pistes d'àudio no admeten fluxos de subtítols incrustats.",
@@ -875,11 +1174,16 @@
 			"music": "Música",
 			"pictures": "Imatges",
 			"subfolder": {
+				"hint": "Manté les llistes i els lots ben organitzats",
 				"invalid": "El nom de la carpeta té caràcters no vàlids",
 				"placeholder": "p. ex., classes",
 				"toggle": "Desa dins d'una subcarpeta"
 			},
 			"videos": "Pel·lícules"
+		},
+		"footer": {
+			"skipToSave": "Salta a Desa i cua",
+			"stepProgress": "Pas {{current}} de {{total}}"
 		},
 		"formats": {
 			"audio": "Àudio",
@@ -896,6 +1200,10 @@
 				"enableRetryCta": "Activa les galetes i torna-ho a provar",
 				"heading": "L'anàlisi s'ha limitat",
 				"retryCta": "Torna-ho a provar"
+			},
+			"codecFilter": {
+				"all": "Tots",
+				"label": "Mostra un sol còdec"
 			},
 			"convert": {
 				"bitrate": "Taxa de bits",
@@ -1042,16 +1350,29 @@
 			"resolutionUnknown": "Resolució desconeguda",
 			"savesAs": {
 				"label": "Es desa com a",
-				"reset": "WebM no pot contenir {{codec}}, així que el tipus de fitxer ha tornat a Automàtic.",
-				"value": "Es desa com a .{{ext}}"
+				"reset": "WebM no pot contenir {{codec}}, així que el tipus de fitxer ha tornat a Automàtic."
 			},
 			"sizeUnknown": "Mida desconeguda",
-			"skipToConfirm": "Salta a la confirmació",
-			"skipToConfirmTooltip": "Usa les preferències desades per a tots els passos restants. Per canviar una opció, continua pas a pas: la teva elecció es desarà per a la propera vegada.",
 			"sniffing": "Buscant els millors formats per a tu…",
+			"table": {
+				"bitrate": "Taxa de bits",
+				"choose": "Tria un flux",
+				"codec": "Còdec",
+				"details": "Detalls",
+				"fps": "FPS",
+				"notes": "Notes",
+				"quality": "Qualitat",
+				"range": "Rang",
+				"resolution": "Resolució",
+				"size": "Mida"
+			},
 			"total": "Total",
 			"video": "Vídeo",
 			"withAudio": "amb àudio"
+		},
+		"header": {
+			"backToExplore": "Explora",
+			"backToUrlDeck": "Panell d'URL"
 		},
 		"listPrompt": {
 			"backgroundHint": "Amb {{profileName}}. Si té més de {{count}} vídeos, Descàrregues pregunta quants.",
@@ -1087,6 +1408,10 @@
 			"videoLabel": "Només aquest vídeo",
 			"videoPickHint": "Configura només el vídeo que has obert. La llista no es carrega.",
 			"withProfile": "Amb {{profileName}}"
+		},
+		"options": {
+			"outputTitle": "Opcions de sortida i metadades",
+			"sponsorBlockTitle": "Filtratge de SponsorBlock"
 		},
 		"output": {
 			"embedChapters": {
@@ -1172,12 +1497,8 @@
 			"durationUnknown": "en directe",
 			"heading": "Elements de la llista",
 			"headingGeneric": "Vídeos per baixar",
-			"itemCountAudio_many": "{{count}} de pistes",
-			"itemCountAudio_one": "{{count}} pista",
-			"itemCountAudio_other": "{{count}} pistes",
-			"itemCountBulk_many": "{{count}} d'URL",
-			"itemCountBulk_one": "{{count}} URL",
-			"itemCountBulk_other": "{{count}} URL",
+			"inlineBatchDefault": "Predeterminat del lot",
+			"inlineProfilesToggle": "Perfils per element en línia",
 			"itemCount_many": "{{count}} de vídeos",
 			"itemCount_one": "{{count}} vídeo",
 			"itemCount_other": "{{count}} vídeos",
@@ -1200,6 +1521,7 @@
 			"probeLimitAlertTitle": "L'exploració de la llista té un límit",
 			"probeLimitAlertTitleGeneric": "L'exploració té un límit",
 			"rangeApply": "Aplica l'interval",
+			"rangeApplyShort": "Aplica",
 			"rangeFrom": "Des de",
 			"rangeTo": "Fins a",
 			"removeFromListCount_many": "Elimina {{count}} de la llista",
@@ -1209,12 +1531,16 @@
 			"removedCount_one": "{{count}} eliminat",
 			"removedCount_other": "{{count}} eliminats",
 			"restore": "Restaura",
+			"rowSelectionTip": "Consell: fes clic en qualsevol fila per commutar la selecció",
+			"searchClear": "Esborra la cerca",
+			"searchEmptyDesc": "Prova una altra paraula clau o esborra el filtre per mostrar tots els elements carregats.",
+			"searchEmptyTitle": "Cap element coincident",
+			"searchPlaceholder": "Filtra les pistes per cançó, artista o URL…",
 			"selectAll": "Selecciona-ho tot",
 			"selectNone": "No en seleccionis cap",
-			"selectedCount_many": "{{count}} seleccionats",
-			"selectedCount_one": "{{count}} seleccionat",
-			"selectedCount_other": "{{count}} seleccionats",
+			"selectedTotalTag": "{{selected}} de {{total}} seleccionats",
 			"sortApi": "Ordre de la llista",
+			"sortDurationAsc": "Més curts",
 			"sortFetchingDates": "Obtenint les dates de pujada…",
 			"sortLabel": "Ordena",
 			"sortUploadAsc": "Primer els més antics",
@@ -1234,6 +1560,7 @@
 			"itemCount_many": "{{count}} d'elements",
 			"itemCount_one": "{{count}} element",
 			"itemCount_other": "{{count}} elements",
+			"selectedCount": "{{count}} seleccionats",
 			"subhead": "Cada vídeo resol el nivell triat per separat: les llistes heterogènies funcionen sense sorpreses."
 		},
 		"playlistProfiles": {
@@ -1257,7 +1584,6 @@
 			"action": {
 				"changeGlobalShort": "Canvia el global",
 				"chooseFolder": "Tria la carpeta de destinació",
-				"chooseIcon": "Tria la icona del perfil",
 				"removeLanguage": "Elimina {{code}}",
 				"reset": "Restableix el perfil",
 				"resetDisabledHint": "Aquest perfil ja fa servir la configuració integrada",
@@ -1297,6 +1623,7 @@
 			},
 			"dialogDescription": "Una configuració reutilitzable per a la Descàrrega ràpida, les URL en bloc i les llistes de reproducció.",
 			"dialogTitle": "Perfil de descàrrega",
+			"dialogTitleNamed": "Edita el perfil — {{profileName}}",
 			"error": {
 				"changeGlobalDestination": "No s'ha pogut canviar la destinació global.",
 				"folderPicker": "No s'ha pogut obrir el selector de carpetes. Introdueix una ruta manualment.",
@@ -1309,10 +1636,11 @@
 				"goal": "Optimitza per a",
 				"icon": "Icona del perfil",
 				"languages": "Idiomes",
-				"name": "Nom del perfil",
 				"nameAndIcon": "Nom i icona del perfil",
 				"nativeAudio": "Àudio original",
 				"overridePath": "Ruta de substitució del perfil",
+				"pinToUrl": "Fixa als perfils ràpids d'URL",
+				"pinToUrlHint": "Mostra a la barra de canvi en 1 clic a la pantalla d'URL (màx. {{count}})",
 				"quality": "Qualitat",
 				"resolution": "Resolució",
 				"source": "Font",
@@ -1332,6 +1660,7 @@
 					"tag": "MP4 · H.264"
 				}
 			},
+			"howProfilePicks": "Com tria aquest perfil",
 			"icon": {
 				"archive": "Arxiu",
 				"audio": "Àudio",
@@ -1344,6 +1673,7 @@
 				"podcast": "Pòdcast",
 				"video": "Vídeo"
 			},
+			"iconSelected": "Icona: {{label}}",
 			"mediaMode": {
 				"audioOnly": {
 					"description": "Música o pòdcasts"
@@ -1369,13 +1699,13 @@
 				"subtitlesOnly": "Aquest perfil només posa a la cua fitxers de subtítols. S'ometen el vídeo, l'àudio, SponsorBlock i la conversió multimèdia."
 			},
 			"panel": {
-				"advanced": {
-					"description": "Els perfils hereten la destinació global tret que defineixis una substitució del perfil.",
-					"title": "Opcions avançades"
-				},
 				"downloadType": {
 					"description": "Tria la forma principal en què vols baixar.",
 					"title": "Tipus de descàrrega"
+				},
+				"extras": {
+					"description": "Els fitxers addicionals que escriu aquest perfil i les parts que omet.",
+					"title": "Extres"
 				},
 				"identity": {
 					"description": "Nom i icona que es mostren a la Descàrrega ràpida, les URL en bloc i les llistes de perfils.",
@@ -1386,6 +1716,10 @@
 					"enabledCount_one": "{{count}} activada",
 					"enabledCount_other": "{{count}} activades",
 					"title": "Opcions de sortida"
+				},
+				"saving": {
+					"description": "On desa aquest perfil i el nom que pren cada fitxer.",
+					"title": "On es desa"
 				},
 				"sponsorBlock": {
 					"title": "SponsorBlock"
@@ -1410,6 +1744,17 @@
 				"manualAndAuto": "Manuals i automàtics",
 				"manualFirst": "Primer manuals, després automàtics",
 				"manualOnly": "Només manuals"
+			},
+			"tabBadge": {
+				"audio": "Àudio",
+				"best": "Millor",
+				"subtitles": "Subt."
+			},
+			"tabs": {
+				"basics": "Bàsics i multimèdia",
+				"extras": "Extres i SB",
+				"save": "On es desa",
+				"subtitles": "Subtítols"
 			}
 		},
 		"profileSwitchRow": {
@@ -1423,10 +1768,6 @@
 				"saveTo": "carpeta",
 				"sponsorBlock": "SponsorBlock",
 				"subtitles": "subtítols"
-			},
-			"callout": {
-				"body": "Els subtítols, SponsorBlock, els extres com la miniatura, la carpeta i el nom del fitxer eren passos separats. Fes clic en una fila per canviar-la.",
-				"title": "Tota la resta de la configuració ara és en aquesta pàgina"
 			},
 			"changeFormat": "Canvia el format",
 			"changed": "Canviat respecte de {{profile}}: {{areas}}. S'aplica només a aquesta descàrrega.",
@@ -1444,7 +1785,6 @@
 				"sponsorBlock": "SponsorBlock",
 				"subtitles": "Subtítols"
 			},
-			"rowsHeading": "Tota la resta",
 			"save": {
 				"action": "Desa el perfil",
 				"description": "Conserva aquesta configuració com a perfil que podràs triar la propera vegada. El teu perfil de Descàrrega ràpida no canvia.",
@@ -1497,17 +1837,21 @@
 		"steps": {
 			"confirm": "Confirma",
 			"folder": "Desa",
+			"formatAndQuality": "Format i qualitat",
 			"formats": "Format",
+			"options": "SponsorBlock i sortida",
 			"output": "Sortida",
 			"playlistItems": "Llista",
 			"playlistItemsGeneric": "Vídeos",
 			"playlistPresets": "Qualitat",
 			"playlistProfiles": "Perfils",
 			"review": "Revisa",
+			"saveAndQueue": "Desa i cua",
 			"sponsorblock": "SponsorBlock",
 			"subtitles": "Subtítols",
 			"url": "URL"
 		},
+		"stepsNav": "Passos de descàrrega",
 		"subtitles": {
 			"autoAssNote": "Els subtítols automàtics es desaran com a SRT en lloc d'ASS: als vídeos de YouTube se'ls treu la duplicació de les indicacions rodants, cosa que el nostre convertidor d'ASS encara no pot replicar.",
 			"autoBadge": "Auto",
@@ -1531,9 +1875,21 @@
 			"sectionAuto": "Autogenerats",
 			"sectionManual": "Manuals"
 		},
+		"summary": {
+			"estimated": "Estimat",
+			"extras": "Extres",
+			"format": "Format",
+			"label": "Què farà aquesta descàrrega",
+			"notSet": "Sense definir",
+			"savingTo": "Desant a",
+			"sponsorBlock": "SponsorBlock",
+			"subtitles": "Subtítols",
+			"unknownSize": "Desconeguda",
+			"untitled": "Encara sense analitzar"
+		},
 		"tabsNavAria": "Navegació dels perfils de descàrrega",
+		"title": "Descàrrega interactiva",
 		"url": {
-			"advanced": "Avançat",
 			"autoRemoveCompleted": {
 				"description": "Treu una descàrrega de la llista de Descàrregues uns segons després d'acabar. Els fitxers es queden a la carpeta; les descàrregues fallides i cancel·lades es queden a la llista.",
 				"label": "Elimina les descàrregues acabades"
@@ -1543,8 +1899,6 @@
 				"label": "Reintenta les descàrregues fallides",
 				"unit": "vegades"
 			},
-			"bulkButton": "URL en bloc",
-			"bulkTooltip": "Afegeix i posa a la cua diverses URL.",
 			"clearAria": "Esborra l'URL",
 			"clipboard": {
 				"autofilledLink": "Enllaç afegit des del porta-retalls",
@@ -1554,10 +1908,8 @@
 				},
 				"noLink": "No hi ha cap enllaç al porta-retalls",
 				"readFailed": "No s'ha pogut llegir el porta-retalls: enganxa l'enllaç al camp",
-				"replacedLink": "Substituït per l'enllaç copiat",
 				"toggle": "Vigila el porta-retalls",
-				"toggleDescription": "Emplena automàticament el camp d'URL quan copies l'enllaç d'un vídeo.",
-				"undo": "Desfés"
+				"toggleDescription": "Emplena automàticament el camp d'URL quan copies l'enllaç d'un vídeo."
 			},
 			"closeToTray": {
 				"toggle": "Amaga a la safata en tancar",
@@ -1582,7 +1934,6 @@
 				"clear": "Esborra",
 				"enabledButNoBrowser": "Tria un navegador per fer servir les galetes",
 				"enabledButNoFile": "Tria un fitxer per fer servir les galetes",
-				"exploreDescription": "Fa servir el teu inici de sessió a Explora només quan una descàrrega el necessita.",
 				"exploreDisabled": "La pestanya Explora està desactivada, així que les descàrregues no fan servir el teu inici de sessió a Explora. Activa-la a Explora, més avall.",
 				"extensionChrome": "Get cookies.txt LOCALLY, extensió per a Chrome",
 				"extensionFirefox": "cookies.txt (Firefox)",
@@ -1590,14 +1941,71 @@
 				"helpLink": "Com puc exportar les galetes?",
 				"openExplore": "Obre Explora",
 				"placeholder": "Cap fitxer seleccionat",
+				"profileHelp": "Per a un navegador que no apareix a la llista, com Floorp, Helium o Falkon, tria aquell en què es basa (Firefox o Chromium) i selecciona la seva carpeta de perfil. Si no veus la carpeta, escriu-ne la ruta al diàleg de carpetes.",
+				"profileHiddenLinux": "Les carpetes de perfil estan ocultes: prem Ctrl+H al diàleg de carpetes per mostrar-les.",
+				"profileLabel": "Carpeta del perfil (opcional)",
+				"profilePlaceholder": "El perfil predeterminat del navegador",
 				"recommended": "Recomanat",
 				"risk": "Risc: un cookies.txt conté totes les sessions iniciades d'aquell navegador; mantén-lo en privat.",
+				"signInStoppedWorking": "{{site}} ha deixat de funcionar amb el teu inici de sessió",
+				"signInStoppedWorkingDetail": "Les descàrregues de {{site}} ara s'executen sense sessió iniciada. Torna a iniciar sessió a {{site}} dins d'<explore>Explora</explore> i Creelbox la farà servir.",
 				"sourceBrowser": "Navegador",
 				"sourceExplore": "Inici de sessió a Explora",
 				"sourceFile": "Fitxer",
 				"sourceLabel": "Font de les galetes",
 				"sourceOff": "Desactivada",
-				"toggleDescription": "Ajuda amb els vídeos que el teu propi compte pot veure, com els teus vídeos privats."
+				"toggleDescription": "Ajuda amb els vídeos que el teu propi compte pot veure, com els teus vídeos privats.",
+				"useSignInAgain": "Torna a fer servir el meu inici de sessió"
+			},
+			"deck": {
+				"allProfiles": "Tots els {{count}} perfils i personalitzats",
+				"autoDownloadHint": "Un enllaç que copiïs comença de seguida amb {{profileName}}",
+				"autoDownloadTitle": "Descarrega automàticament els enllaços copiats",
+				"batchPlaceholder": "Enganxa diverses URL (una per línia) — Creelbox n'elimina els duplicats automàticament…",
+				"batchPull_many": "Descarrega {{count}} d'URL",
+				"batchPull_one": "Descarrega {{count}} URL",
+				"batchPull_other": "Descarrega {{count}} URL",
+				"batchReady_many": "{{count}} d'URL a punt",
+				"batchReady_one": "{{count}} URL a punt",
+				"batchReady_other": "{{count}} URL a punt",
+				"batchRemove": "Elimina {{url}}",
+				"batchScope": "Aplica el perfil actiu a tots els elements",
+				"clipboardDismiss": "Descarta",
+				"clipboardTitle": "Enllaç al porta-retalls",
+				"clipboardUse": "Usa l'enllaç",
+				"dedupe_many": "{{count}} de duplicats eliminats",
+				"dedupe_one": "{{count}} duplicat eliminat",
+				"dedupe_other": "{{count}} duplicats eliminats",
+				"headingAccent": "baixa'l net.",
+				"headingLead": "Deixa un enllaç,",
+				"modeBatch": "Enganxat en bloc",
+				"modeLabel": "Un enllaç o una llista",
+				"modeSmart": "URL intel·ligent",
+				"output": "Sortida",
+				"peekEntries_many": "{{count}} d'elements",
+				"peekEntries_one": "{{count}} element",
+				"peekEntries_other": "{{count}} elements",
+				"peekFailed": "No s'ha pogut llegir aquest enllaç. Els botons de sota continuen funcionant.",
+				"peekLooking": "Llegint l'enllaç…",
+				"peekPickTracks": "Tria pistes",
+				"peekSizeApprox": "~{{size}} est.",
+				"peekWillPull": "Es baixarà: {{what}}",
+				"pinnedDockCount": "{{used}} / {{total}} fixats",
+				"pinnedDockMeta": "Arrossega les targetes aquí per reordenar-les • Fes clic a la xinxeta de qualsevol perfil de sota",
+				"pinnedDockTitle": "Perfils ràpids d'URL — canvi en 1 clic",
+				"placeholder": "Enganxa qualsevol URL — o diversos enllaços (un per línia)…",
+				"pullsClear": "Esborra les completades",
+				"pullsMore_many": "{{count}} més a Descàrregues",
+				"pullsMore_one": "{{count}} més a Descàrregues",
+				"pullsMore_other": "{{count}} més a Descàrregues",
+				"pullsOpen": "Obre Descàrregues",
+				"pullsTitle": "Descàrregues actives i recents",
+				"quickProfiles": "Perfils ràpids — canvi en 1 clic",
+				"ready": "YouTube i més de 2.000 llocs a punt",
+				"smartDisabledHint": "El mode en bloc es manté activat mentre hi hagi diversos enllaços al quadre.",
+				"subtitle": "Enganxa un sol vídeo, una llista de reproducció o diverses URL — Creelbox s'adapta automàticament.",
+				"switchProfile": "Canvia de perfil",
+				"title": "Panell d'URL"
 			},
 			"downloadConnections": {
 				"description": "Accelera les descàrregues grans baixant diverses parts d'un vídeo alhora. Els valors alts augmenten la probabilitat que un lloc et limiti.",
@@ -1642,8 +2050,6 @@
 				"globalLabel": "Drecera global",
 				"recording": "Prem les tecles…",
 				"reset": "Restableix el valor predeterminat",
-				"sectionDescription": "Descarrega qualsevol enllaç que copiïs, des de qualsevol aplicació, sense obrir Creelbox.",
-				"sectionTitle": "Drecera global",
 				"test": "Prova",
 				"toggle": "Activa la drecera global",
 				"toggleDescriptionDetail": "Copia l'enllaç d'un vídeo a qualsevol aplicació i prem la drecera: Creelbox el posa a la cua amb el teu perfil actiu, sense canviar de finestra. Un enllaç a un vídeo d'una llista de reproducció descarrega el vídeo."
@@ -1659,9 +2065,7 @@
 				"label": "Límit de velocitat de descàrrega",
 				"off": "Desactivat"
 			},
-			"mascotBusy": "Descarregant en segon pla… Puc fer diverses coses alhora 😎",
 			"mascotCollection": "La descàrrega ràpida posa a la cua els elements carregats amb {{profileName}}. La interactiva et deixa inspeccionar-los o seleccionar-los abans.",
-			"mascotIdle": "Deixa un enllaç i Creelbox s'encarrega de baixar-lo ✨",
 			"mascotSingle": "La descàrrega ràpida comença una descàrrega amb {{profileName}}. Fes servir la interactiva per a canvis puntuals.",
 			"mascotVideoInList": "Aquest enllaç indica un vídeo i la llista on és: descarrega només el vídeo o la llista.",
 			"nativeAudioPreference": {
@@ -1699,11 +2103,9 @@
 				}
 			},
 			"openedLink": {
-				"added": "Enllaç obert a Creelbox",
-				"replaced": "Substituït per l'enllaç obert a Creelbox"
+				"added": "Enllaç obert a Creelbox"
 			},
 			"pasteLink": "Enganxa l'enllaç",
-			"placeholder": "https://...",
 			"playlistProbeLimit": {
 				"current": "Límit actual: {{count}} elements",
 				"custom": "Personalitzat…",
@@ -1740,11 +2142,16 @@
 				"to": "fins a"
 			},
 			"profile": {
+				"active": "Actiu",
 				"activeLabel": "Perfil actiu",
+				"activeUnpinned": "Actiu: {{profileName}} (no fixat)",
 				"badgeBuiltIn": "Integrat",
 				"badgeCustom": "Personalitzat",
 				"badgeDisabled": "Ocult",
+				"badgeGlobal": "Global",
 				"badgeModified": "Modificat",
+				"badgeOff": "Desactivat",
+				"badgeOn": "Activat",
 				"builtinName": {
 					"audio-only": "Només àudio",
 					"balanced": "Equilibrat 720p",
@@ -1760,7 +2167,16 @@
 					"small-file": "Fitxer petit 480p",
 					"subtitles-only": "Només subtítols"
 				},
+				"capabilityOverride": "Substitució",
+				"capabilitySponsorBlock": "SB",
+				"capabilitySubtitles": "+Subt.",
 				"changeGlobalDestination": "Canvia la destinació global",
+				"chooseFolder": "Tria una altra carpeta…",
+				"custom": "Personalitzat",
+				"density": {
+					"grid": "Vista de graella",
+					"list": "Llista compacta"
+				},
 				"destinationDetail": {
 					"global": "Usa la destinació global",
 					"globalSubfolder": "Usa la destinació global + la subcarpeta del perfil",
@@ -1771,12 +2187,26 @@
 				"destinationFallback": "Destinació",
 				"edit": "Edita",
 				"editActive": "Edita el perfil actiu",
-				"enableHint": "Els perfils ocults es queden aquí, però desapareixen de tots els selectors de perfil.",
+				"emptySlotHint": "Fixa a sota",
+				"emptySlotTitle": "Espai #{{index}}",
 				"enableToggleAria": "Mostra el perfil als selectors: {{profileName}}",
+				"filter": {
+					"all": "Tots",
+					"audio": "Àudio i subtítols",
+					"custom": "Personalitzats",
+					"hidden": "Ocults",
+					"pinned": "Fixats a URL",
+					"video": "Vídeo"
+				},
+				"hidden": "Ocult",
+				"hiddenToggle": "Ocult",
 				"lastEnabledHint": "Mantén almenys un perfil disponible.",
+				"libraryEmpty": "Cap perfil no hi coincideix.",
+				"libraryEmptyClear": "Esborra la cerca i el filtre",
 				"manageProfiles": "Gestiona els perfils",
 				"menuDescription": "Canvia el perfil actiu de la Descàrrega ràpida, les URL en bloc i les llistes de reproducció.",
 				"menuTitle": "Canvia de perfil",
+				"modified": "Modificat",
 				"movableProfile": "perfil que es pot moure",
 				"moveCancelled": "Moviment cancel·lat. {{profileName}} es queda a la posició {{position}} de {{count}}.",
 				"moveDropped": "S'ha deixat {{profileName}} a la posició {{position}} de {{count}}.",
@@ -1786,14 +2216,25 @@
 				"movePickedUp": "S'ha agafat {{profileName}}. És a la posició {{position}} de {{count}}.",
 				"newProfile": "Perfil nou",
 				"outputMissing": "Aquest perfil desa en una carpeta que no està definida. Tria una carpeta al perfil o torna a la predeterminada.",
-				"panelDescription": "Crea, selecciona, edita o elimina configuracions de descàrrega reutilitzables.",
 				"panelTitle": "Perfils de descàrrega",
+				"pinAria": "Fixa {{profileName}} a la pantalla d'URL",
+				"pinnedFull": "La pantalla d'URL en mostra {{count}} alhora. Si en fixes més, esperaran un espai lliure.",
+				"previewOnUrl": "Previsualitza a la pantalla d'URL",
 				"remove": "Elimina",
-				"reorderHint": "Arrossega un perfil per moure'l. Tots els selectors de perfil segueixen aquest ordre.",
 				"reset": "Restableix",
+				"resetOrder": "Restableix l'ordre",
 				"savesTo": "Es desa a",
+				"searchLabel": "Cerca perfils",
+				"searchPlaceholder": "Cerca perfils, 4K, H.264…",
+				"selected": "Seleccionat",
 				"switchAria": "Canvia el perfil de descàrrega: {{profileName}}",
-				"switchTitle": "Canvia el perfil de descàrrega"
+				"switchTitle": "Canvia el perfil de descàrrega",
+				"unpinAria": "Desfixa {{profileName}} de la pantalla d'URL",
+				"urlSlot": "URL #{{index}}",
+				"use": "Usa",
+				"useGlobalFolder": "Usa la carpeta global",
+				"visible": "Visible",
+				"visibleBadge": "{{visible}} visibles • {{pinned}} fixats a URL"
 			},
 			"proxy": {
 				"clear": "Esborra",
@@ -1811,26 +2252,6 @@
 			"reports": {
 				"toggle": "Envia senyals anònims d’activitat i de configuració",
 				"toggleDescription": "Sense seguiment. Un cop al dia, un senyal anònim envia la versió de l'aplicació, el canal d'instal·lació, el sistema operatiu, l'idioma, el país i aproximadament fa quant que s'ha instal·lat Creelbox, per poder comptar els usuaris actius i nous. Quan Creelbox configura o actualitza el seu motor de descàrrega o les eines multimèdia, també informa de si ha funcionat i aproximadament quant ha tardat. Sense identificadors, URL, títols de vídeos ni noms de fitxers."
-			},
-			"settings": {
-				"behaviorDescription": "Comportament global que també afecta les descàrregues basades en perfils.",
-				"behaviorHeading": "Comportament de descàrrega",
-				"inputHeading": "Entrada"
-			},
-			"style": {
-				"aurora": {
-					"description": "Panells de vidre sobre un cel en moviment. Requereix acceleració gràfica.",
-					"label": "Aurora"
-				},
-				"minimal": {
-					"description": "Superfícies sòlides i discretes. Funciona de manera lleugera en qualsevol ordinador.",
-					"label": "Minimal"
-				},
-				"modeDescription": "Tots dos estils tenen versió clara i fosca.",
-				"modeLabel": "Estil",
-				"panelDescription": "Com es veu Creelbox. Canvia entre clar i fosc al peu de pàgina.",
-				"panelTitle": "Aparença",
-				"unavailableNotice": "{{style}} requereix acceleració gràfica, que ara no és disponible, així que Creelbox mostra {{fallback}}."
 			},
 			"tabs": {
 				"profiles": "Perfils",

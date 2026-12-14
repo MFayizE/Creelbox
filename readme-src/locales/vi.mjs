@@ -5,24 +5,24 @@ const TECH_CONTENT = `<details>
 - **React 19** + **TypeScript** — UI
 - **Tailwind CSS v4** — tạo kiểu
 - **Zustand** — quản lý trạng thái
-- **yt-dlp** + **ffmpeg** — công cụ tải xuống và ghép luồng (cả hai đều được lấy lúc chạy: yt-dlp luôn được cập nhật, ffmpeg/ffprobe được cài một lần và giữ nguyên qua các lần cập nhật)
+- **yt-dlp** + **ffmpeg** — bộ máy tải xuống và ghép luồng (được lấy lúc chạy: yt-dlp luôn được cập nhật, ffmpeg/ffprobe được cài một lần và giữ nguyên qua các bản cập nhật)
 - **Vite** + **electron-vite** — công cụ build
 - **Vitest** + **Playwright** — kiểm thử đơn vị và end-to-end
 
 </details>
 
 <details>
-<summary><strong>Build từ mã nguồn</strong></summary>
+<summary><strong>Điều kiện tiên quyết &amp; thiết lập nền tảng — Tất cả nền tảng, Windows, macOS &amp; Linux</strong></summary>
 
-### Điều kiện tiên quyết — mọi nền tảng
+### Tất cả nền tảng
 
 | Công cụ | Phiên bản | Cài đặt |
-| -------- | --------- | ------- |
-| Git     | bất kỳ  | [git-scm.com](https://git-scm.com) |
+| --- | --- | --- |
+| Git | bất kỳ | [git-scm.com](https://git-scm.com) |
 | Node.js | 24.21.0 | \`mise install\` hoặc \`.node-version\` |
-| Bun     | 1.4.2  | \`mise install\` hoặc \`package.json\` \`packageManager\` |
+| Bun | 1.4.2 | \`mise install\` hoặc \`package.json\` \`packageManager\` |
 
-Khuyến nghị: cài \`mise\`, rồi chạy \`mise install\` trong checkout. Nếu không dùng mise, hãy kích hoạt thủ công Node.js từ \`.node-version\` và Bun từ \`package.json\` trước \`bun run bootstrap\`.
+Khuyến nghị: cài \`mise\`, sau đó chạy \`mise install\` trong checkout. Nếu không có mise, hãy kích hoạt thủ công Node.js từ \`.node-version\` và Bun từ \`package.json\` trước khi chạy \`bun run bootstrap\`.
 
 ### Windows
 
@@ -30,7 +30,7 @@ Khuyến nghị: cài \`mise\`, rồi chạy \`mise install\` trong checkout. N�
 powershell -c "irm bun.sh/install.ps1 | iex"
 \`\`\`
 
-Visual Studio Build Tools và Python có thể cần cho các rebuild gốc.
+Visual Studio Build Tools (Phát triển máy tính để bàn với C++) và Python có thể cần thiết cho các bản rebuild gốc.
 
 ### macOS
 
@@ -39,10 +39,10 @@ brew install mise
 xcode-select --install
 \`\`\`
 
-Sau khi clone, chạy \`mise trust && mise install\` trong checkout. Nếu shell của bạn đã dùng \`fnm\`, \`nvm\`, hoặc Bun từ Homebrew, hãy kích hoạt mise trong \`~/.zshrc\` để Creelbox dùng Node.js 24.21.0 và Bun 1.4.2:
+Sau khi clone, chạy \`mise trust && mise install\` từ checkout. Nếu shell của bạn đã sử dụng \`fnm\`, \`nvm\` hoặc Bun từ Homebrew, hãy kích hoạt mise trong \`~/.zshrc\` để Creelbox nhận được Node.js 24.21.0 và Bun 1.4.2:
 
 \`\`\`bash
-printf '\n# mise\nif command -v mise >/dev/null 2>&1; then\n  eval "$(mise activate zsh)"\nfi\n' >> ~/.zshrc
+printf '\\n# mise\\nif command -v mise >/dev/null 2>&1; then\\n  eval "$(mise activate zsh)"\\nfi\\n' >> ~/.zshrc
 exec zsh
 \`\`\`
 
@@ -51,417 +51,175 @@ exec zsh
 \`\`\`bash
 curl -fsSL https://bun.sh/install | bash
 
-# Phụ thuộc build và runtime Electron
+# Phụ thuộc build + runtime Electron
 sudo apt install -y build-essential python3 tar libgtk-3-0 libnss3 libasound2t64
 
-# E2E tests only (Electron needs a display)
+# Chỉ kiểm thử E2E (Electron cần màn hình)
 sudo apt install -y xvfb
 \`\`\`
 
-### Clone & chạy
+</details>
+
+### Clone &amp; chạy
 
 \`\`\`bash
 git clone https://github.com/MFayizE/Creelbox
 cd Creelbox
 mise trust
-mise install           # khuyến nghị; bỏ qua nếu đã kích hoạt thủ công các công cụ đã ghim
+mise install
 bun run bootstrap
 bun run doctor
-bun run dev            # app Electron với Vite renderer
+bun run dev
 \`\`\`
 
-### Tạo bản phân phối
+### Build &amp; đóng gói
 
 \`\`\`bash
 bun run build        # kiểm tra kiểu + biên dịch
 bun run dist         # đóng gói cho OS hiện tại
-bun run dist:win     # đóng gói mục tiêu Windows trên host được hỗ trợ
+bun run dist:win     # đóng gói mục tiêu Windows khi chạy trên host được hỗ trợ
 \`\`\`
 
-> \`bun run bootstrap\` cài dependencies, rebuild dependencies của app Electron, xác minh Electron, chuẩn bị ffmpeg/ffprobe nhúng cho phát triển và cài Playwright Chromium. Các bản phát hành quản lý yt-dlp, ffmpeg và ffprobe lúc runtime trong thư mục dữ liệu ứng dụng; không cái nào được đóng gói trong trình cài đặt.
-
-</details>`;
+> \`bun run bootstrap\` cài đặt các phụ thuộc, rebuild các module gốc của Electron, xác minh Electron, chuẩn bị ffmpeg/ffprobe nhúng cho phát triển và cài đặt Playwright Chromium. Các bản phát hành lấy yt-dlp, ffmpeg và ffprobe sạch sẽ lúc runtime trong thư mục dữ liệu ứng dụng của bạn — không có gì được đóng gói bên trong trình cài đặt.`;
 
 export const vi = {
-  icon_alt: "Linh vật Creelbox",
-  hero_image_alt: "Dán một liên kết hoặc chỉ cần duyệt web. Màn hình URL và trình duyệt tích hợp của Creelbox, với một lượt tải xuống đang diễn ra.",
+  icon_alt: "Biểu tượng Creelbox",
+  hero_image_alt: "Creelbox: màn hình URL với một liên kết sẵn sàng để tải xuống, bên cạnh trình duyệt tích hợp.",
   hero_banner_line1: "Dán một liên kết,",
   hero_banner_line2: "hoặc chỉ cần duyệt web.",
-  title: "Trình tải miễn phí, mã nguồn mở cho YouTube và hơn 2000 trang web, có trình duyệt tích hợp. Dành cho Windows, macOS và Linux.",
-  hero_promise: "Không quảng cáo, giới hạn sử dụng hay chào mời nâng cấp trả phí.",
-  intro_workflow_h2: "Duyệt web, đăng nhập, tải xuống",
-  intro_workflow: "**Dán liên kết hoặc duyệt web ngay trong ứng dụng.** Dùng tab Khám phá để tải video, danh sách phát hoặc kênh bạn đang xem, hoặc nhấp chuột phải vào liên kết để tải nội dung đó.",
-  intro_signin: "Đăng nhập một lần vào từng trang để tải nội dung mà tài khoản của bạn có quyền truy cập — bao gồm video riêng tư, danh sách Xem sau và Video đã thích. Không cần xuất cookie. [Tìm hiểu thêm về Khám phá](#why-explore).",
-  dl_requirements: "**Yêu cầu:** Windows 10/11 · macOS 13+ (Intel hoặc Apple Silicon) · Linux (AppImage, Flatpak hoặc tar.gz).",
-  chip_browser: "Trình duyệt tích hợp",
-  chip_signin: "Tài khoản của bạn",
-  chip_resolution: "Lên đến 8K",
-  chip_framerate: "60 khung hình/giây",
-  chip_dolby: "Âm thanh Dolby",
-  chip_clip: "Một phần video",
-  chip_playlists: "Danh sách phát",
-  chip_subtitles: "Phụ đề",
-  chip_sites: "+2000 trang web",
-  privacy_anonymous_reports: "**Không theo dõi.** Creelbox chỉ gửi báo cáo ẩn danh giúp chúng tôi đếm người dùng và khắc phục sự cố — không bao giờ gửi liên kết, video, tệp hay thông tin tài khoản của bạn. Bạn kiểm soát các báo cáo này trong Cài đặt.",
-  privacy_explore_sign_ins: "Khám phá lưu các phiên đăng nhập riêng, tách biệt với trình duyệt của bạn, và bạn luôn đăng nhập trên trang của chính trang web đó. Mỗi lượt tải chỉ dùng phiên đăng nhập cho trang tương ứng, đọc lại phiên hiện tại và xóa bản sao của mình sau đó. Đăng xuất khỏi Khám phá trong Cài đặt sẽ xóa các phiên đăng nhập đã lưu.",
-  chip_browser_encoded: "Tr%C3%ACnh%20duy%E1%BB%87t%20t%C3%ADch%20h%E1%BB%A3p",
-  chip_signin_encoded: "T%C3%A0i%20kho%E1%BA%A3n%20c%E1%BB%A7a%20b%E1%BA%A1n",
-  chip_resolution_encoded: "L%C3%AAn%20%C4%91%E1%BA%BFn%208K",
-  chip_framerate_encoded: "60%20khung%20h%C3%ACnh%2Fgi%C3%A2y",
-  chip_dolby_encoded: "%C3%82m%20thanh%20Dolby",
-  chip_clip_encoded: "M%E1%BB%99t%20ph%E1%BA%A7n%20video",
-  chip_playlists_encoded: "Danh%20s%C3%A1ch%20ph%C3%A1t",
-  chip_subtitles_encoded: "Ph%E1%BB%A5%20%C4%91%E1%BB%81",
-  chip_sites_encoded: "%2B2000%20trang%20web",
+  title: "**Trình tải xuống video máy tính đa năng** cho YouTube và hơn 2.000 trang web khác — với trình duyệt thực được tích hợp sẵn.<br />Miễn phí, mã nguồn mở và thuộc quyền sở hữu của bạn trên **Windows, macOS và Linux**.",
+  tagline: "Không quảng cáo. Không tài khoản. Không chào mời nâng cấp. Không có gì rời khỏi máy của bạn ngoại trừ chính tệp tải xuống.",
   read_in_label: "Đọc bằng:",
+  read_in_summary: "Đọc tệp README này bằng {{LANG_COUNT}} ngôn ngữ",
   badge_release_alt: "Phiên bản",
   badge_build_alt: "Build",
+  badge_platforms_alt: "Nền tảng",
   badge_license_alt: "Giấy phép",
   badge_i18n_alt: "Ngôn ngữ",
-  discord_badge_text: "Tham gia cộng đồng Discord",
-  discord_badge_encoded:
-    "Tham%20gia%20c%E1%BB%99ng%20%C4%91%E1%BB%93ng%20Discord",
   cta_latest: "↓ Cài đặt Creelbox",
-  cta_website: "Trang web",
-  website_url: "https://creelbox.com/",
-  star_cta:
-    "Nếu Creelbox giúp bạn tiết kiệm thời gian, một ⭐ sẽ giúp người khác tìm thấy nó.",
-  ai_notice: "",
+  cta_screens: "Khám phá các màn hình",
+  cta_source: "Build từ mã nguồn",
+  cta_issue: "Báo cáo sự cố",
   last_updated: "Cập nhật lần cuối: {{LAST_UPDATED}}.",
   toc_heading: "Mục lục",
-  why_h2: "Tại sao chọn Creelbox",
-  features_h2: "Tính năng",
-  dl_h2: "Cài đặt và lần khởi chạy đầu tiên",
-  privacy_h2: "Quyền riêng tư",
-  faq_h2: "Câu hỏi thường gặp",
-  roadmap_h2: "Lộ trình phát triển",
-  tech_h2: "Được xây dựng với",
-  why_intro: "So sánh trực tiếp với các lựa chọn thay thế phổ biến nhất:",
-  why_r1: "Miễn phí, không có gói cao cấp",
-  why_r2: "Mã nguồn mở",
-  why_r3: "Chỉ xử lý cục bộ",
-  why_r5: "Không giới hạn sử dụng",
-  why_r6: "Ứng dụng máy tính để bàn đa nền tảng",
-  why_r7: "Phụ đề + SponsorBlock",
-  why_r8: "Trình duyệt tích hợp (duyệt, đăng nhập, tải xuống)",
-  why_r9:
-    "Video mà tài khoản của bạn xem được, không cần xuất cookie",
-  why_table_note:
-    "⚠️ = một phần, hoặc chỉ có ở gói trả phí. Đăng nhập trong ứng dụng để tải video riêng tư của 4K Video Downloader là tính năng trả phí; hầu hết các GUI yt-dlp miễn phí chỉ nhận file cookie hoặc đọc cookie từ trình duyệt web của bạn.",
-  why_summary:
-    "Creelbox được xây dựng cho một mục đích duy nhất: một file cục bộ sạch, dù bạn dán URL hay tìm thấy video trong Explore. Không upsell, không thu thập dữ liệu.",
-  why_explore_h3:
-    "Điều mà một trình bao yt-dlp đơn thuần không làm được: tab Explore",
-  why_explore_intro:
-    "Hầu hết các trình tải YouTube miễn phí chỉ là một ô nhập URL đặt trên yt-dlp. Creelbox cũng dùng yt-dlp, nhưng còn có **Explore**, một trình duyệt tích hợp sẵn trong ứng dụng, mở được YouTube hoặc bất kỳ trang nào khác. Explore bổ sung những gì một ô nhập URL không làm được:",
-  why_explore_1:
-    "**Video mà tài khoản của bạn xem được, không cần xuất cookie** — video riêng tư của bạn, danh sách Xem sau và Video đã thích của bạn, video giới hạn độ tuổi trên tài khoản đã xác minh tuổi, và các trang ở trang web khác cần đăng nhập của bạn. Một trình bao đơn thuần cần bạn xuất cookies.txt hoặc đọc cookie từ trình duyệt web của bạn. Với Creelbox, bạn chỉ cần đăng nhập một lần trong Explore và nó lo phần còn lại",
-  why_explore_4:
-    "**Không cần sao chép liên kết** — tìm video, danh sách phát hoặc kênh trong Explore rồi tải chỉ với một cú nhấp, hoặc nhấp chuột phải vào bất kỳ liên kết nào trên trang",
-  why_explore_5:
-    "**Trình chặn quảng cáo khi bạn cần** — chỉ một cú nhấp vào biểu tượng khiên là Explore chặn quảng cáo và trình theo dõi trên các trang của nó",
-  feat_explore_h3: "Explore: duyệt web ngay trong Creelbox",
-  feat_explore_1:
-    "**Tab Explore** — duyệt YouTube hoặc bất kỳ trang nào khác ngay trong Creelbox và tải những gì bạn tìm thấy mà không cần sao chép liên kết. **Tải xuống · *hồ sơ của bạn*** đưa video, danh sách phát hoặc kênh bạn đang xem vào hàng đợi; mũi tên bên cạnh để đổi hồ sơ, còn cây đũa phép mở trình tải từng bước để chọn định dạng, phụ đề, v.v.",
-  feat_explore_6: "**Nhấp chuột phải để tải** — nhấp chuột phải vào bất kỳ liên kết video, danh sách phát hoặc kênh nào trong Explore để tải bằng hồ sơ của bạn, chọn hồ sơ khác trong **Tải xuống với**, mở trình tải từng bước hoặc sao chép liên kết. Không cần mở từng video trước",
-  feat_explore_7:
-    "**Bố cục thu gọn** — một cú nhấp trên thanh công cụ của Explore chuyển các tab của Creelbox vào đó và cho trang thêm không gian",
-  feat_explore_2:
-    "**Thanh địa chỉ** — gõ để tìm kiếm trên YouTube, hoặc nhập bất kỳ địa chỉ web nào để mở trang đó",
-  feat_explore_3:
-    "**Tải video cần tài khoản** — đăng nhập một lần trong Explore là Creelbox có thể tải các video mà tài khoản của bạn xem được: video riêng tư của bạn, video giới hạn độ tuổi nếu tài khoản đã xác minh tuổi, cùng danh sách Xem sau và Video đã thích của bạn. Bạn cũng có thể đăng nhập các trang khác tại đó, và các lượt tải từ những trang này sẽ dùng đăng nhập đó khi cần. Creelbox vẫn tải trước tiên khi chưa đăng nhập và chỉ dùng đăng nhập Explore của bạn khi một lượt tải thất bại theo cách mà tài khoản có thể khắc phục",
-  feat_explore_4:
-    "**Dùng tài khoản phụ** — màn hình đầu tiên của Explore giải thích lý do: tải bằng tài khoản có một chút rủi ro tài khoản đó bị hạn chế. Hãy đăng xuất khỏi Explore trong Cài đặt bất cứ khi nào bạn muốn xóa các thông tin đăng nhập",
-  feat_explore_5:
-    "**Trình chặn quảng cáo** — tắt theo mặc định. Một cú nhấp vào biểu tượng khiên trên thanh công cụ của Explore sẽ chặn quảng cáo và trình theo dõi trên các trang của nó mà không ảnh hưởng đến việc tải xuống. YouTube có thể phản ứng với trình chặn quảng cáo đối với tài khoản đã đăng nhập",
-  feat_quality_h3: "Chất lượng & định dạng",
-  feat_quality_1: "Lên tới **8K (4320p)**, 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p",
-  feat_quality_2:
-    "**Tốc độ khung hình cao và HDR** được giữ nguyên — 60 fps, HDR10",
-  feat_quality_3:
-    "**Âm thanh** — xuất chỉ âm thanh thành MP3, M4A/AAC, Opus hoặc WAV. Trong tải xuống tương tác, chọn các bản âm thanh surround/Dolby gốc của nguồn (AC-3, E-AC-3, 5.1, DRC) khi có sẵn, hoặc đặt mặc định toàn cục **Ưu tiên surround / Dolby**",
-  feat_quality_4:
-    "**Hồ sơ theo mục tiêu** — *Hình ảnh đẹp nhất* (AV1 · VP9) hoặc *TV thông minh* (MP4 · H.264), lưu dưới dạng Tự động, MP4, MKV hoặc WebM mà không mã hóa lại. HDR là *Tự động* (chỉ khi màn hình của bạn hiển thị được), *SDR* hoặc *HDR*",
-  feat_quality_5:
-    "**Mọi codec ở mọi độ phân giải** — trình tải từng bước liệt kê AV1, VP9 và H.264 cạnh nhau ở từng độ phân giải, để bạn chọn loại mà TV hoặc phần mềm chỉnh sửa của bạn phát được",
-  feat_quality_6:
-    "**Biết một luồng thực sự là gì** — các kích thước YouTube nâng cấp bằng AI, ngôn ngữ âm thanh lồng tiếng bằng AI, luồng bitrate nâng cao, video 360° và các bản bị hỏng hoặc có hình mờ đều được đánh dấu. Hồ sơ bỏ qua luồng nâng cấp bằng AI trừ khi bạn cho phép",
-  feat_privacy_h3: "Quyền riêng tư & kiểm soát",
-  feat_privacy_1:
-    "Xử lý 100% cục bộ — tải xuống trực tiếp từ YouTube đến ổ đĩa của bạn",
-  feat_privacy_2:
-    "Không đăng nhập, không cookie, không liên kết tài khoản Google",
-  feat_privacy_3: "File được lưu thẳng vào thư mục bạn chọn",
-  feat_workflow_h3: "Quy trình làm việc",
-  feat_workflow_12: "**Phím tắt tải xuống toàn cục** — sao chép một liên kết trong bất kỳ ứng dụng nào rồi nhấn `Ctrl+Shift+D` (`Cmd+Shift+D` trên macOS); Creelbox đưa nó vào hàng đợi với hồ sơ đang dùng mà không mở cửa sổ, và một thông báo xác nhận. Bật sẵn, có thể đổi phím",
-  feat_workflow_1:
-    "**Chế độ bắt đầu linh hoạt** — chọn tải một video có hướng dẫn, bộ chọn playlist/kênh, dán URL hàng loạt, Quick Download với mặc định đã lưu, hoặc duyệt và tải từ Explore",
-  feat_workflow_2:
-    "**Hàng đợi tải xuống trung tâm** — mọi tác vụ đơn lẻ, playlist, hàng loạt hoặc nhanh đều vào một nơi để theo dõi tiến độ, tạm dừng, tiếp tục, hủy, thử lại và điều chỉnh ưu tiên",
-  feat_workflow_3:
-    "**Theo dõi clipboard** — sao chép liên kết video và nó được điền vào ô URL khi bạn quay lại Creelbox, kèm **Hoàn tác** nếu bạn không có ý đó. Khi Creelbox đang bận, liên kết sẽ chờ đến khi bạn quay lại tab URL (tắt trong Cài đặt)",
-  feat_workflow_4:
-    "**Tự làm sạch URL** — loại bỏ các tham số theo dõi (`si`, `pp`, `utm_*`, `fbclid`, `gclid`) và mở gói các liên kết `youtube.com/redirect`",
-  feat_workflow_5:
-    "**Chế độ khay hệ thống** — đóng cửa sổ vẫn tiếp tục tải xuống ở nền",
-  feat_workflow_6:
-    "**{{LANG_COUNT}} ngôn ngữ** — tự động phát hiện ngôn ngữ hệ thống, có thể đổi bất cứ lúc nào",
-  feat_workflow_7:
-    "**Đồng bộ danh sách phát** — quét lại danh sách phát với một thư mục cục bộ để bỏ qua các video đã tải; tạo tệp danh sách phát `.m3u` được cập nhật sau mỗi video tải xuống",
-  feat_workflow_8:
-    "**Điều khiển tốc độ và nhịp tải** — giới hạn băng thông tải xuống, đặt số phần của video được tải cùng lúc và thêm độ trễ giữa các yêu cầu với các thiết lập sẵn (*Tắt · Cân bằng · Thận trọng · Tùy chỉnh*)",
-  feat_workflow_9:
-    "**Mẫu tên tệp** — đặt tên tệp tải về theo ý bạn với `{title}`, `{uploader}`, `{id}`, `{date}`, `{year}`, `{resolution}`, `{site}`, `{categories}`, `{artist}`, `{album}`, `{track}` và `{playlist_index}`, áp dụng chung hoặc theo từng hồ sơ tải xuống",
-  feat_workflow_10:
-    "**Tải cùng lúc và tự động thử lại** — chọn bao nhiêu mục trong hàng đợi được tải cùng lúc, và để Creelbox thử lại một mục gặp sự cố mạng hoặc máy chủ, chờ lâu hơn trước mỗi lần thử",
-  feat_workflow_11:
-    "**Hồ sơ theo từng video trong danh sách phát** — gán cho mỗi video trong danh sách phát hồ sơ tải riêng thay vì một cài đặt chung cho cả danh sách, để một lượt tải có thể lưu trữ một số video ở chất lượng đầy đủ và lưu phần còn lại chỉ dưới dạng âm thanh",
-  feat_workflow_13:
-    "**Quick Download chạy nền** — liên kết hiện ngay trong Tải xuống và được chuẩn bị tại đó, một thông báo có nút **Xem** xác nhận, và ô URL được xóa để nhập liên kết tiếp theo. Bạn có thể bắt đầu bao nhiêu lượt tùy ý trong khi các lượt trước vẫn đang chuẩn bị",
-  feat_workflow_14:
-    "**Tải xuống cho bạn biết điều gì cần bạn xử lý** — nếu Creelbox không đọc được một liên kết, dòng của nó nêu lý do và đề xuất cách khắc phục: Thử lại, bật cookie hoặc đăng nhập trong Explore. Khi cookie tắt, **Đăng nhập bằng Explore** sẽ thử lại giúp bạn sau khi bạn đã đăng nhập. Danh sách phát dài hơn giới hạn tải sẽ chờ trên dòng của nó để bạn chọn toàn bộ, vài video đầu, hoặc xem lại. Tab Tải xuống đếm số dòng đang chờ bạn",
-  feat_workflow_15:
-    "**Chỉ tải một đoạn của video** — chọn điểm bắt đầu và kết thúc, hoặc một chương, trên màn hình Format và Creelbox chỉ lưu đoạn đó, tên tệp ghi khoảng thời gian sau ID video. Điểm cắt rơi vào keyframe gần nhất; bật cắt chính xác để mã hóa lại thay vào đó",
-  feat_workflow_16:
-    "**Tự động gỡ các mục tải xuống đã xong** — tùy chọn: mục tải xuống đã xong sẽ rời khỏi danh sách sau 5 giây. Tệp của nó vẫn còn trên ổ đĩa, còn các mục tải xuống thất bại vẫn nằm trong danh sách",
-  feat_workflow_17:
-    "**Kích thước và Thiếu trong Tải xuống** — cột **Kích thước** có thể sắp xếp cho biết mỗi mục chiếm bao nhiêu dung lượng, còn **Thiếu** đánh dấu các tệp bị di chuyển hoặc xóa bên ngoài Creelbox",
-  feat_workflow_18:
-    "**Aurora hoặc Tối giản, tối hoặc sáng** — các bảng kính trên bầu trời chuyển động, hoặc các bề mặt đặc yên tĩnh; chuyển đổi từ chân trang. Máy tính không có tăng tốc đồ họa sẽ tự động dùng Tối giản",
-  feat_workflow_19:
-    "**Thanh menu Mac** — trên macOS, mở Cài đặt (`Cmd+,`), đặt giới hạn tốc độ tải, đổi kiểu và giao diện, rồi mở nhật ký hoặc lưu tệp chẩn đoán từ thanh menu",
-  feat_workflow_20:
-    "**Đổi hồ sơ từ bất kỳ lượt tải nào** — tinh chỉnh một lượt tải, rồi cập nhật hồ sơ ban đầu của nó (có xem trước những gì thay đổi) hoặc lưu cài đặt thành hồ sơ mới. Khi đổi hồ sơ, Creelbox hỏi bạn có giữ các chỉnh sửa không",
-  feat_post_h3: "Phụ đề & hậu xử lý",
-  feat_post_1:
-    "**Phụ đề** dạng SRT, VTT hoặc ASS — thủ công hoặc tự tạo, trong bất kỳ ngôn ngữ nào có sẵn",
-  feat_post_2:
-    "Lưu cùng thư mục video, nhúng vào `.mkv`, hoặc sắp xếp vào thư mục con `Subtitles/`",
-  feat_post_3:
-    "**SponsorBlock** — bỏ qua hoặc đánh dấu chương cho các đoạn quảng cáo, intro, outro, tự quảng bá",
-  feat_post_4:
-    "**Siêu dữ liệu nhúng** — tiêu đề, ngày tải lên, kênh, mô tả, thumbnail và điểm đánh dấu chương được ghi vào file",
-  feat_post_5:
-    "**Lô chỉ phụ đề** — dán danh sách URL hoặc mở danh sách phát, chọn Phụ đề và chỉ nhận các tệp phụ đề cho mỗi video",
-  feat_sites_h3: "YouTube + 2000 trang",
-  feat_sites_1:
-    "**YouTube đầy đủ** — Video, Shorts, Kênh, Playlist, YouTube Music và Podcast được hỗ trợ như nguồn hạng nhất",
-  feat_sites_2:
-    "**Hơn 2000 trang khác** qua yt-dlp — Twitch, TikTok, Dailymotion, VK, SoundCloud, Bandcamp, archive.org, Streamable và nhiều hơn nữa",
-  feat_sites_3:
-    "**Chỉ âm thanh và phụ đề** hoạt động trên mọi trang được hỗ trợ, không chỉ YouTube",
-  feat_sites_4:
-    "Nếu một trang thay đổi, yt-dlp phát hành bản sửa lỗi hàng tuần và Creelbox tự động cập nhật nhị phân khi khởi động",
-  shot1_cap:
-    "<b>Trang Tải nhanh</b><br/>Dán URL và tải ngay với hồ sơ đang dùng",
-  shot2_cap:
-    "<b>Hồ sơ tải tái sử dụng</b><br/>Lưu định dạng, chất lượng và đầu ra thành cài sẵn — dùng lại cho mỗi lần tải",
-  shot3_cap:
-    "<b>Bản âm thanh đa ngôn ngữ</b><br/>Chọn đúng ngôn ngữ âm thanh video cung cấp",
-  shot4_cap:
-    "<b>Âm thanh Surround / Dolby</b><br/>Nhận diện và giữ nguyên bản 5.1 và Dolby",
-  shot5_cap:
-    "<b>Chế độ URL hàng loạt</b><br/>Dán danh sách, tự loại trùng, xếp hàng tất cả cùng lúc",
-  shot6_cap:
-    "<b>Hàng đợi tải song song</b><br/>Nhiều lượt tải cùng lúc với tiến trình trực tiếp",
-  hotkey_fig_alt: "Phím tắt tải xuống toàn cục của Creelbox — Ctrl+Shift+D trên Windows và Linux, Cmd+Shift+D trên macOS, đưa liên kết đã sao chép thẳng vào hàng đợi tải xuống",
-  hotkey_fig_cap: "<b>Phím tắt tải xuống toàn cục</b><br/>Sao chép liên kết ở bất cứ đâu, nhấn một lần — nó vào hàng đợi và bắt đầu tải",
-  shot7_cap: "<b>Hồ sơ theo từng video trong danh sách phát</b><br/>Cho mỗi video một hồ sơ riêng — lưu trữ một số ở 4K, lưu phần còn lại chỉ dưới dạng âm thanh",
-  shot8_cap:
-    "<b>Explore</b><br/>Duyệt YouTube hoặc bất kỳ trang nào khác ngay trong Creelbox và tải trang bạn đang xem bằng hồ sơ đang dùng",
-  shot9_cap:
-    "<b>Màn hình đầu tiên của Explore</b><br/>Giới thiệu nhanh về Explore, và lý do tài khoản phụ là cách đăng nhập an toàn hơn",
-  shot10_cap:
-    "<b>Tải xuống cho bạn biết điều gì cần bạn xử lý</b><br/>Liên kết được chuẩn bị ở chế độ nền; liên kết lỗi sẽ đề xuất cách khắc phục, danh sách phát dài chờ bạn lựa chọn",
-  shot11_cap:
-    "<b>Chỉ tải một phần của video</b><br/>Chọn điểm bắt đầu và kết thúc, hoặc một chương — Creelbox chỉ lưu đoạn đó",
-  shot12_cap:
-    "<b>Trình chỉnh sửa hồ sơ</b><br/>Tinh chỉnh một hồ sơ: loại tệp, độ phân giải, phụ đề, nơi lưu, mẫu tên tệp và nhiều hơn nữa",
-  shot13_cap:
-    "<b>Tối hoặc sáng, kính hoặc đơn sắc</b><br/>Bốn giao diện để chọn: các khung kính trên bầu trời chuyển động hoặc bề mặt đơn sắc yên tĩnh, mỗi kiểu đều có tối và sáng",
-  shot14_cap: "<b>8K HDR ở 60 fps</b><br/>Mọi độ phân giải, codec và luồng HDR của video, đặt cạnh nhau",
+  nav_start: "3 cách để tải xuống",
+  nav_screens: "4 màn hình",
+  nav_can: "Khả năng tải xuống",
+  nav_sites: "Hơn 2.000 trang web",
+  nav_install: "Cài đặt",
+  nav_privacy: "Quyền riêng tư",
+  nav_faq: "Câu hỏi thường gặp",
+  nav_tech: "Build",
+  start_h2: "Ba cách để bắt đầu tải xuống",
+  start_paste_h3: "Dán liên kết",
+  start_paste: "Sao chép địa chỉ ở bất kỳ đâu và Creelbox sẽ chờ sẵn khi bạn quay lại. Một cú nhấp chuột sẽ gửi thẳng liên kết đó vào hàng đợi với hồ sơ đang hoạt động của bạn; thêm một cú nhấp nữa sẽ mở trình chọn định dạng từng bước.",
+  start_browse_h3: "Duyệt đến video",
+  start_browse: "**Khám phá** là một trình duyệt đa tab thực sự được tích hợp ngay trong ứng dụng. Tìm video theo cách bạn vẫn thường làm, nhấp vào **Tải xuống**, nhấp chuột phải vào bất kỳ liên kết nào hoặc lấy nhiều luồng thông qua trình phát hiện trang.",
+  start_hotkey_h3: "Sử dụng phím tắt",
+  start_hotkey: "Nhấn phím tắt toàn cục (`Ctrl+Shift+D` / `Cmd+Shift+D`) từ bất kỳ ứng dụng nào để đưa liên kết trong khay nhớ tạm vào hàng đợi mà không cần chuyển đổi cửa sổ, nhờ đó quá trình tải xuống bắt đầu trong khi bạn vẫn tiếp tục đọc.",
+  screens_h2: "Bốn màn hình",
+  screen_url_h3: "URL",
+  screen_url_subtitle: "Liên kết đơn lẻ & hàng loạt",
+  screen_url: "Dán một liên kết và Creelbox sẽ đọc nội dung thực tế — một video đơn lẻ, danh sách phát, kênh hoặc luồng trực tiếp — và đưa ra các lựa chọn phù hợp. Dán nhiều liên kết cùng lúc và các bản sao sẽ được tự động làm sạch.",
+  screen_explore_h3: "Khám phá",
+  screen_explore_subtitle: "Trình duyệt trực tiếp tích hợp",
+  screen_explore: "Một trình duyệt thực sự với các tab trực tiếp: rời khỏi một tab và quay lại để thấy nó vẫn giữ nguyên vị trí cuộn và đang phát. Đăng nhập một lần tại đây để lấy các video riêng tư hoặc video dành cho hội viên mà không cần xuất tệp cookie, cộng với trình phát hiện luồng cho trang hiện tại.",
+  screen_downloads_h3: "Tải xuống",
+  screen_downloads_subtitle: "Hàng đợi & trình kiểm tra",
+  screen_downloads: "Mọi thứ đang tải và đã hoàn tất, dưới dạng bảng có thể sắp xếp/tìm kiếm hoặc các thẻ rộng rãi. Lọc theo trạng thái, loại hoặc trang web; thực hiện hàng loạt trên các hàng đã chọn; kiểm tra các tệp đã ghi, đường dẫn và nhật ký thô trong bảng điều khiển bên cạnh.",
+  screen_profiles_h3: "Hồ sơ",
+  screen_profiles_subtitle: "Công thức tải xuống đã lưu",
+  screen_profiles: "Hồ sơ là câu trả lời đã lưu cho câu hỏi <em>\"video này nên được tải xuống như thế nào?\"</em> — độ phân giải, codec, phụ đề, SponsorBlock, thư mục và tên tệp. Ghim tối đa 5 hồ sơ vào Thanh nhanh URL hoặc gán cho từng mục trong danh sách phát.",
+  more_screenshots_summary: "Xem thêm ảnh chụp màn hình — URL hàng loạt, Trình chỉnh sửa hồ sơ, Đăng nhập Khám phá, 8K HDR, Cắt video & Chủ đề",
+  shot_bulk_cap: "Các hàng hàng loạt URL",
+  shot_editor_cap: "Trình chỉnh sửa hồ sơ & các token tên tệp",
+  shot_explore_cap: "Hướng dẫn an toàn khi đăng nhập Khám phá",
+  shot_8k_cap: "Lựa chọn 8K HDR & codec",
+  shot_audio_cap: "Các bản âm thanh đa ngôn ngữ",
+  shot_part_cap: "Thanh trượt phạm vi & clip chương",
+  shot_per_item_cap: "Ghi đè hồ sơ cho từng mục danh sách phát",
+  shot_themes_cap: "Chủ đề Tối & Sáng",
+  can_h2: "Những gì ứng dụng có thể lấy",
+  can_quality_h3: "Hình ảnh và âm thanh",
+  can_quality_summary: "• Lên đến **8K (4320p) / 4K HDR10** ở 60 fps hoặc 480p–720p nhỏ gọn<br/>• **Best picture (AV1 · VP9)** hoặc **Smart TV (MP4 · H.264)**<br/>• Mặc định bỏ qua các luồng **AI-upscaled** của YouTube<br/>• Âm thanh stereo, **Surround / Dolby** tương thích & các bản đa ngôn ngữ<br/>• **Audio only** (giữ nguyên hoặc MP3, M4A, Opus, WAV, FLAC) & chỉ phụ đề",
+  can_quality_1: "Lên đến **8K (4320p)**, thông qua 4K UHD, 1440p, 1080p, 720p và thấp hơn",
+  can_quality_2: "**60 fps và HDR10** được giữ nguyên, không bao giờ bị nén phẳng",
+  can_quality_3: "**AV1, VP9 và H.264** — chọn codec hoặc để hồ sơ ưu tiên một loại",
+  can_quality_4: "Các bản âm thanh **Surround và Dolby** nếu trang web cung cấp",
+  can_quality_5: "**Nhiều ngôn ngữ âm thanh** trên một video, được chọn cho mỗi lần tải xuống",
+  can_quality_6: "**Audio only**, giữ nguyên hoặc chuyển đổi sang MP3, M4A, Opus, WAV hoặc FLAC",
+  can_pick_h3: "Chọn nội dung cần tải",
+  can_pick_summary: "• Video đơn lẻ, Mix, danh sách phát, kênh & luồng trực tiếp<br/>• Chọn phạm vi (ví dụ: `1–10`), chương, cắt chính xác từng khung hình hoặc các bản nhạc cụ thể<br/>• **Gán các hồ sơ khác nhau cho từng mục danh sách phát**<br/>• **SponsorBlock** — đánh dấu thành chương hoặc cắt bỏ 7 danh mục phân đoạn<br/>• Nhúng chương, siêu dữ liệu, ảnh bìa & danh sách `.m3u`",
+  can_pick_1: "**Một phần của video** — kéo phạm vi hoặc chọn chương, với đường cắt chính xác khi bạn cần đúng khung hình",
+  can_pick_2: "**Danh sách phát và kênh** — tất cả, N mục đầu tiên hoặc những mục bạn chọn",
+  can_pick_3: "**Phụ đề** bằng bất kỳ ngôn ngữ nào mà trang web có, nhúng hoặc để cạnh tệp, với phụ đề tự động khi không có gì khác",
+  can_pick_4: "Các phân đoạn **SponsorBlock** được đánh dấu thành chương hoặc cắt bỏ",
+  can_pick_5: "**Hình thu nhỏ, chương và siêu dữ liệu** được ghi vào tệp",
+  can_where_h3: "Nơi lưu trữ",
+  can_where_summary: "• Điểm đến chung hoặc ghi đè thư mục theo từng hồ sơ<br/>• Tự động tạo thư mục con cho hồ sơ & danh sách phát với danh sách `.m3u`<br/>• **14 token tên tệp** (`{title}`, `{uploader}`, `{id}`, `{date}`, `{resolution}`, `{playlist_index}`…)<br/>• Sử dụng `/` trong mẫu để tự động sắp xếp vào các thư mục lồng nhau<br/>• Điều tiết tốc độ tải xuống để tránh giới hạn tốc độ",
+  can_where_1: "Một thư mục cho mỗi hồ sơ hoặc một thư mục cho tất cả",
+  can_where_2: "Tên tệp từ một mẫu — tiêu đề, người tải lên, ngày tháng, độ phân giải, chỉ mục",
+  can_where_3: "Danh sách phát được giữ dưới dạng thư mục, với tệp `.m3u` bên cạnh",
+  can_where_4: "Nhiều lượt tải xuống cùng lúc, với giới hạn tốc độ nếu bạn muốn",
+  sites_h2: "Trang web",
+  sites_line: "Creelbox tải xuống từ **YouTube** và **hơn 2.000 trang web video, âm thanh và phát sóng khác** — bao gồm Vimeo, Twitch, SoundCloud, Bandcamp, Reddit, Dailymotion và PeerTube. Được vận hành bởi bộ máy `yt-dlp` và `FFmpeg` do ứng dụng quản lý, tự động cập nhật bên trong ứng dụng mà không cần thiết lập dòng lệnh.",
+  dl_h2: "Cài đặt",
+  dl_requirements: "**Yêu cầu:** Windows 10/11 (x64) · macOS 13+ (Apple Silicon & Intel) · Linux (AppImage, Flatpak hoặc tar.gz) — không cần Python, FFmpeg hoặc công cụ CLI.",
+  dl_oneline_note: "Tập lệnh cài đặt sẽ chọn bản dựng phù hợp cho máy của bạn và đưa nó vào PATH.",
   dl_platform_col: "Nền tảng",
-  dl_format_col: "Định dạng",
-  dl_oneline_note:
-    "Bản dựng chỉ dành cho x86_64. Không có `curl`? Thay `curl -fsSL` bằng `wget -qO-`.",
-  dl_win_scoop:
-    "Bạn thích Scoop hơn? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`",
-  dl_win_format: "Trình cài đặt (NSIS) hoặc Portable `.exe`",
-  dl_mac_format: "`.dmg` (Intel + Apple Silicon)",
-  dl_linux_format: "`.AppImage` hoặc `.flatpak` (sandbox)",
-  dl_grab: "Tải phiên bản mới nhất →",
-  dl_pkg_h3: "Cài đặt qua trình quản lý gói",
-  dl_channel_col: "Kênh",
-  dl_command_col: "Lệnh",
-  dl_win_h3: "Windows: Trình cài đặt vs Portable",
-  dl_win_col_installer: "NSIS Installer",
-  dl_win_col_portable: "Portable `.exe`",
-  dl_win_r1: "Yêu cầu cài đặt",
-  dl_win_r1_installer: "Có",
-  dl_win_r1_portable: "Không — chạy từ bất cứ đâu",
-  dl_win_r2: "Tự động cập nhật",
-  dl_win_r2_installer: "✅ trong ứng dụng",
-  dl_win_r2_portable: "❌ tải thủ công",
-  dl_win_r3: "Tốc độ khởi động",
-  dl_win_r3_installer: "✅ nhanh hơn",
-  dl_win_r3_portable: "⚠️ khởi động lạnh chậm hơn",
-  dl_win_r4: "Thêm vào Start Menu",
-  dl_win_r5: "Gỡ cài đặt dễ dàng",
-  dl_win_r5_portable: "❌ xóa file là xong",
-  dl_win_rec:
-    "**Khuyến nghị:** sử dụng NSIS installer để có tự động cập nhật và khởi động nhanh hơn. Dùng portable `.exe` nếu bạn muốn không cần cài đặt, không ghi registry.",
-  dl_win_smartscreen_h4: "Cảnh báo Windows SmartScreen",
-  dl_win_smartscreen_intro:
-    'Khi khởi động lần đầu, bạn có thể thấy **"Windows protected your PC"** hoặc **"Unknown publisher."** Điều này áp dụng cho cả `Creelbox-win-x64-Setup.exe` và `Creelbox-win-x64-Portable.exe`. Creelbox là phần mềm miễn phí và mã nguồn mở, các bản build trên Windows không được ký mã bằng chứng chỉ có phí, đó là lý do SmartScreen gắn cờ chúng. Điều này **không** tự động có nghĩa là Creelbox không an toàn. Để tiếp tục:',
-  dl_win_smartscreen_step1: "Nhấp **More info**.",
-  dl_win_smartscreen_step2: "Nhấp **Run anyway**.",
-  dl_win_smartscreen_official:
-    "Chỉ tải Creelbox từ trang GitHub Releases chính thức. Nếu bạn tải file từ trang web khác hoặc ai đó gửi cho bạn, hãy xóa nó và tải bản sao mới từ nguồn chính thức. Mã nguồn là công khai, vì vậy bạn có thể tự kiểm tra hoặc tự build Creelbox nếu muốn.",
-  dl_macos_h3: "Lần đầu khởi động trên macOS",
-  dl_macos_warning:
-    "Creelbox chưa được ký mã, nên macOS Gatekeeper có thể hiển thị cảnh báo ứng dụng bị hỏng trong lần khởi chạy đầu tiên. Đây là điều dự kiến — không có nghĩa là tệp thật sự bị hỏng.",
-  dl_macos_m1_h4: "Cách dùng Terminal:",
-  dl_macos_step1:
-    "Kéo `Creelbox.app` từ DMG đã mở vào `/Applications`.",
-  dl_macos_step2:
-    "Mở Terminal và chạy `sudo xattr -dr com.apple.quarantine /Applications/Creelbox.app`.",
-  dl_macos_step3: "Chạy `open /Applications/Creelbox.app`.",
-  dl_macos_step4:
-    "Nếu đường dẫn ứng dụng khác, hãy thay `/Applications/Creelbox.app` bằng đường dẫn bạn đã cài đặt.",
-  dl_macos_step5:
-    "Nhập mật khẩu Mac nếu `sudo` yêu cầu.",
-  dl_macos_after:
-    "Sau khi gỡ quarantine, Creelbox sẽ mở bình thường.",
-  dl_macos_m2_h4: "Cách dùng Terminal:",
-  dl_macos_note:
-    "Các bản build macOS được tạo qua CI trên máy chủ Apple Silicon và Intel. Nếu gặp sự cố, vui lòng [mở issue](../../issues) — phản hồi từ người dùng macOS ảnh hưởng trực tiếp đến chu kỳ kiểm thử macOS.",
-  dl_linux_h3: "Lần đầu khởi động trên Linux",
-  dl_linux_intro:
-    "AppImages chạy trực tiếp — không cần cài đặt. Bạn chỉ cần đánh dấu file là có thể thực thi.",
-  dl_linux_m1_text:
-    "**Trình quản lý file:** nhấp chuột phải vào `.AppImage` → **Properties** → **Permissions** → bật **Allow executing file as program**, rồi nhấp đúp.",
-  dl_linux_m2_h4: "Terminal:",
-  dl_linux_fuse_text: "Nếu vẫn không khởi động được, hãy chạy mà không cần gắn kết — không cần gói FUSE:",
-  dl_linux_targz_h4: "Tarball thuần (không FUSE, không cài đặt):",
-  dl_linux_targz_text: "Bản `.tar.gz` chính là ứng dụng đó nhưng không có lớp vỏ AppImage — giải nén ở đâu cũng được rồi chạy. Không cần trình cài đặt, không cần gói FUSE.",
-  dl_linux_arch_note: "**Các bản tải Linux trên trang phát hành chỉ có x86_64.** Trên máy ARM64 (Raspberry Pi, Asahi Linux), Flatpak vẫn cài được nhưng khi khởi chạy sẽ lỗi `bwrap: execvp ldconfig: Exec format error`.",
-  dl_warning_h3: "Tại sao bạn có thể thấy cảnh báo",
-  dl_warning_p1:
-    "Creelbox là phần mềm mã nguồn mở theo giấy phép GPLv3. Các bản build trên Windows và macOS **không được ký mã** — chứng chỉ Apple Developer ID và Windows EV code-signing mỗi loại tốn hàng trăm đô la mỗi năm, một dự án độc lập phải tự chi trả. Không có những chữ ký đó, Windows SmartScreen và macOS Gatekeeper sẽ cảnh báo khi khởi động lần đầu. Các cảnh báo có nghĩa là *hệ điều hành của bạn không nhận ra nhà phát hành* — không có nghĩa là Creelbox là phần mềm độc hại.",
-  dl_warning_p2:
-    "Ba cách để tự xác minh Creelbox, theo mức độ nghiêm ngặt tăng dần:\n\n- **Đọc mã nguồn.** Mọi dòng đều có trên [GitHub](https://github.com/MFayizE/Creelbox) và bạn có thể [tự build từ nguồn](#tech).\n- **Kiểm tra SHA256.** So sánh file của bạn với [`SHA256SUMS`](../../releases/latest) đã công bố — xem [Xác minh tải xuống](#verify) bên dưới.\n- **Chạy quét của bên thứ ba.** Tải file lên [VirusTotal](https://www.virustotal.com).",
-
-  dl_win_first_h3: "Lần đầu khởi động trên Windows",
-  shot_smartscreen_more_alt:
-    'Hộp thoại SmartScreen "Windows protected your PC" với liên kết "More info" được làm nổi bật',
-  shot_smartscreen_run_alt:
-    'Hộp thoại SmartScreen sau khi mở rộng More info, hiển thị nút "Run anyway"',
-  dl_win_defender_h4: "Nếu Windows Defender gắn cờ hoặc xóa file",
-  dl_win_defender_p:
-    "Heuristic của Defender đôi khi gắn cờ các trình cài đặt NSIS không được ký và Electron portable là đáng ngờ. Nếu Defender cách ly `Creelbox-win-x64-Setup.exe` hoặc `Creelbox-win-x64-Portable.exe`, hãy khôi phục nó từ **Windows Security → Virus & threat protection → Protection history**, sau đó thêm file thực thi Creelbox làm mục được phép trong **Manage settings → Add or remove exclusions**. Cũng giống SmartScreen, nguyên nhân là thiếu chữ ký nhà phát hành, không phải phần mềm độc hại bị phát hiện.",
-
-  dl_macos_first_h3: "Lần đầu khởi động trên macOS",
-  dl_macos_intro:
-    "Creelbox chưa được ký mã cho macOS, vì vậy Gatekeeper có thể hiển thị hộp thoại đáng sợ *\"Creelbox.app is damaged and can't be opened\"* sau khi bạn cài từ DMG. Thông báo này nghĩa là macOS đã đưa một ứng dụng chưa ký vào quarantine; không có nghĩa là tệp ứng dụng thật sự bị hỏng. Trên macOS hiện tại, cách đáng tin cậy là dùng Terminal:",
-  dl_macos_sequoia_h4: "Sửa bằng Terminal cho macOS hiện tại",
-  dl_macos_sequoia_intro:
-    "Dùng Terminal sau khi sao chép Creelbox vào Applications:",
-  dl_macos_sequoia_step1: "Kéo `Creelbox.app` từ DMG đã gắn vào `/Applications`.",
-  dl_macos_sequoia_step2:
-    "Mở Terminal và chạy hai lệnh này:",
-  dl_macos_sequoia_step3:
-    "Chạy `open /Applications/Creelbox.app` để khởi chạy Creelbox.",
-  dl_macos_sequoia_step4:
-    "Nếu đường dẫn ứng dụng khác, hãy thay `/Applications/Creelbox.app` bằng đường dẫn bạn đã cài đặt.",
-  dl_macos_sonoma_h4: "Sửa bằng Terminal cho macOS cũ hơn",
-  dl_macos_sonoma_step1: "Kéo `Creelbox.app` từ DMG đã gắn vào `/Applications`.",
-  dl_macos_sonoma_step2:
-    "Mở Terminal và xóa quarantine khỏi `/Applications/Creelbox.app`.",
-  dl_macos_sonoma_step3:
-    "Khởi chạy Creelbox từ Terminal hoặc Finder sau khi quarantine được gỡ bỏ.",
-  dl_macos_damaged_h4:
-    "Sửa quarantine của Gatekeeper",
-  dl_macos_damaged_p:
-    "Lệnh đầu tiên xóa thuộc tính quarantine khỏi bản Creelbox đã cài. Lệnh thứ hai khởi chạy ứng dụng. `sudo` có thể hỏi mật khẩu Mac; Terminal sẽ không hiển thị ký tự khi bạn nhập.",
-  dl_macos_arch_note:
-    "**Apple Silicon vs Intel:** trên Mac dòng M (M1 / M2 / M3 / M4), hãy tải DMG `arm64`. Trên Mac Intel, tải DMG `x64`. Chạy bản build sai vẫn hoạt động qua Rosetta nhưng sẽ chậm hơn đáng kể.",
-
-  dl_linux_first_h3: "Lần đầu khởi động trên Linux",
-  dl_linux_appimagelauncher:
-    "**Tích hợp desktop tùy chọn:** cài [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher) một lần, và mọi AppImage bạn nhấp đúp sẽ tự động được đăng ký vào menu launcher — không cần tạo file `.desktop` thủ công.",
-
-  dl_verify_h3: "Xác minh tải xuống của bạn (SHA256)",
-  dl_verify_intro:
-    "Mỗi bản phát hành đều công bố file `SHA256SUMS` cùng với các file nhị phân. Để kiểm tra tải xuống của bạn không bị hỏng hoặc bị giả mạo trong quá trình truyền, hãy băm file cục bộ và so sánh với dòng trong `SHA256SUMS`. Mở trang phát hành mới nhất → **Assets** → tải `SHA256SUMS`.",
-  dl_verify_win_label: "Windows (PowerShell hoặc Command Prompt):",
-  dl_verify_mac_label: "macOS (Terminal):",
-  dl_verify_linux_label: "Linux (Terminal):",
-  dl_verify_vt_text:
-    "Muốn quét phần mềm độc hại bên thứ ba? Tải file lên [VirusTotal](https://www.virustotal.com). Một số cờ heuristic chung từ các engine nhỏ là bình thường với ứng dụng Electron không được ký; phát hiện rộng rãi từ các engine lớn mới là mối lo ngại thực sự.",
-
-  dl_pm_intro:
-    "Đã dùng trình quản lý gói? Bạn có thể bỏ qua đường tải thủ công.",
-
-  privacy_p1:
-    "Tải xuống được lấy trực tiếp qua [yt-dlp](https://github.com/yt-dlp/yt-dlp) từ YouTube đến thư mục bạn chọn — không có gì đi qua máy chủ bên thứ ba. Lịch sử xem, lịch sử tải xuống, URL và nội dung file vẫn ở trên thiết bị của bạn.",
-  faq_q1: "Thực sự miễn phí không?",
-  faq_a1: "Có — giấy phép GPLv3, không có gói cao cấp, không khóa tính năng.",
-  faq_q11: "Creelbox khác gì so với các GUI yt-dlp khác?",
-  faq_a11:
-    "Hầu hết các GUI yt-dlp miễn phí chỉ là trình bao nhận liên kết. Creelbox bổ sung **Explore**, một trình duyệt tích hợp sẵn trong ứng dụng, mở được YouTube hoặc bất kỳ trang nào khác: bạn vừa duyệt vừa tải mà không cần sao chép liên kết, và chỉ cần đăng nhập ở đó một lần để tải các video mà tài khoản của bạn xem được, như video riêng tư cùng danh sách Xem sau và Video đã thích của bạn, không cần xuất cookie. Xem [Tại sao chọn Creelbox](#why).",
-  faq_q2: "Tôi có thể tải xuống chất lượng video nào?",
-  faq_a2:
-    "Bất kỳ thứ gì YouTube cung cấp: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p, cùng với chỉ âm thanh. Các luồng 60 fps và HDR được giữ nguyên, và trình tải từng bước cho phép bạn chọn AV1, VP9 hoặc H.264 ở từng độ phân giải.",
-  faq_q3: "Tôi có thể trích xuất chỉ âm thanh dạng MP3 không?",
-  faq_a3:
-    "Có. Chọn *chỉ âm thanh* trong menu định dạng rồi chọn MP3, M4A/AAC, Opus hoặc WAV.",
-  faq_q4: "Làm sao để tải video cần tài khoản YouTube?",
-  faq_a4:
-    "Hãy đăng nhập một lần trong tab Explore. Sau đó Creelbox có thể tải các video mà tài khoản của bạn xem được: video riêng tư của bạn, video giới hạn độ tuổi nếu tài khoản đã xác minh tuổi, cùng danh sách Xem sau và Video đã thích của bạn. Creelbox chỉ dùng đăng nhập này khi một lượt tải thất bại theo cách mà tài khoản có thể khắc phục; mọi thứ khác vẫn tải như trước. Đây là lựa chọn **Đăng nhập Explore** trong cài đặt cookie, được xếp đầu tiên và gắn nhãn Khuyên dùng, và Creelbox tự chọn nó cho bạn lần đầu bạn mở Explore. Wiki của yt-dlp lưu ý rằng [tự động hóa khi đã đăng nhập có thể gắn cờ tài khoản Google](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), nên tài khoản phụ là lựa chọn an toàn hơn.",
-  faq_q5: "Ứng dụng có tiếp tục hoạt động khi YouTube thay đổi gì đó không?",
-  faq_a5:
-    "yt-dlp được cập nhật tự động khi khởi động, và Creelbox nhanh chóng phát hành các bản sửa lỗi khi YouTube thay đổi điều gì đó. Khi một lượt tải cần đăng nhập, Creelbox dùng đăng nhập Explore của bạn nếu bạn đã đăng nhập ở đó, và cookie từ tệp hoặc trình duyệt có sẵn trong cài đặt cookie.",
-  faq_q6: "Creelbox có sẵn bằng những ngôn ngữ nào?",
-  faq_a6:
-    "{{LANG_COUNT}} ngôn ngữ có sẵn ngay: {{LANG_NAME_LIST}}. Creelbox tự động phát hiện ngôn ngữ hệ điều hành của bạn trong lần khởi chạy đầu tiên, và bạn có thể đổi bất cứ lúc nào từ bộ chọn ngôn ngữ trên thanh công cụ. Runtime locale JSON nằm trong src/shared/i18n/locales/, còn catalog PO dành cho người dịch nằm trong i18n/locales/ — hãy mở PR trên GitHub để đóng góp.",
-  faq_q7: "Tôi có cần cài đặt thêm gì không?",
-  faq_a7:
-    "Không. yt-dlp, ffmpeg và ffprobe được tải xuống tự động khi khởi động lần đầu và được lưu vào bộ nhớ đệm trên máy của bạn. Sau đó, không cần thiết lập thêm gì.",
-  faq_q8: "Tôi có thể tải xuống danh sách phát hoặc toàn bộ kênh không?",
-  faq_a8:
-    "Có — cả hai. Dán URL playlist hoặc kênh (ví dụ `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); chọn số mục cần quét, rồi đưa cả danh sách vào hàng đợi hoặc chọn từng video. Bộ lọc theo khoảng ngày sẽ có sớm.",
-  faq_q9: 'macOS báo "ứng dụng bị hỏng" — tôi phải làm gì?',
-  faq_a9:
-    "Đó là macOS Gatekeeper chặn ứng dụng chưa được ký, không phải file thật sự bị hỏng. Xem [macOS first launch](#macos-first-launch) để biết các lệnh Terminal xóa quarantine và khởi chạy Creelbox.",
-  faq_q10: "Tải video YouTube có hợp pháp không?",
-  faq_a10:
-    "Điều này tùy thuộc vào quốc gia của bạn và nội dung bạn tải. Chỉ tải nội dung thuộc sở hữu của bạn, nội dung được cấp phép cho phép tải xuống, hoặc nội dung mà luật pháp nước bạn cho phép sao chép. Bạn có trách nhiệm tuân thủ [Điều khoản dịch vụ](https://www.youtube.com/t/terms) của YouTube và luật bản quyền tại địa phương của bạn. Xem [Điều khoản sử dụng](#terms).",
-  plan_intro: "Vẫn được lên kế hoạch — theo thứ tự ưu tiên tương đối:",
-  plan_col1: "Tính năng",
-  plan_col2: "Mô tả",
-  plan_r1_name: "**Bộ lọc danh sách phát & kênh**",
-  plan_r1_desc: "Bộ lọc khoảng ngày khi liệt kê playlist hoặc kênh",
-  plan_r2_name: "**Tùy chọn track âm thanh YouTube**",
-  plan_r2_desc:
-    "Đặt tùy chọn track ngôn ngữ nói cho toàn app, với override theo từng profile khi YouTube cung cấp nhiều track âm thanh",
-  plan_r3_name: "**Khôi phục retry mạnh hơn**",
-  plan_r3_desc:
-    "Một đường retry mới cho các lượt tải xuống bị gián đoạn bởi kết nối internet không ổn định hoặc có vấn đề",
-  plan_r4_name: "**Drawer quản lý tải xuống đầy đủ**",
-  plan_r4_desc:
-    "Biến queue drawer thành manager đầy đủ hơn, bao gồm đổi thư mục đích cho các mục đang chờ",
-  plan_r5_name: "**Tải xuống theo lịch**",
-  plan_r5_desc: "Bắt đầu hàng đợi vào thời điểm đặt trước (chạy qua đêm)",
-  plan_r9_name: "**Gói AUR**",
-  plan_r9_desc: "Cài đặt trên Arch Linux và Omarchy bằng `yay -S creelbox-bin`",
-  plan_cta:
-    "Bạn có ý tưởng tính năng? [Mở yêu cầu](../../issues) — ý kiến cộng đồng định hình thứ tự ưu tiên.",
+  dl_format_col: "Tải xuống",
+  dl_notes_col: "Ghi chú",
+  dl_win_package_note: "Trình cài đặt NSIS tiêu chuẩn (`Setup.exe`) hoặc bản Portable không cần cài đặt (`.exe`).",
+  dl_mac_package_note: "Kéo vào `Applications` (Apple Silicon & Intel) hoặc cài đặt qua Homebrew cask.",
+  dl_linux_package_note: "AppImage (`chmod +x`), gói Flatpak hoặc tệp lưu trữ `.tar.gz` portable.",
+  dl_cli_summary: "Lệnh Homebrew & trình cài đặt shell một dòng",
+  dl_grab: "Tải phiên bản mới nhất",
+  dl_win_first_h3: "Windows: khởi chạy lần đầu",
+  dl_win_smartscreen_intro: "Creelbox chưa được ký mã, vì vậy Windows SmartScreen sẽ cảnh báo bạn trong lần đầu tiên. Chọn **Thông tin thêm**, sau đó chọn **Vẫn chạy**. Các mã kiểm tra được công bố cùng với mỗi bản phát hành cho phép bạn xác minh tệp trước khi chạy.",
+  dl_macos_first_h3: "macOS: khởi chạy lần đầu",
+  dl_macos_first: "Homebrew cask sẽ xử lý việc này cho bạn. Nếu bạn đã tải xuống tệp `.dmg` trực tiếp, macOS sẽ thông báo ứng dụng không thể kiểm tra; hãy mở ứng dụng từ Finder bằng **Control-click → Mở**, hoặc xóa cờ kiểm dịch:",
+  dl_linux_first_h3: "Linux: khởi chạy lần đầu",
+  dl_linux_first: "AppImage cần bit thực thi (`chmod +x`). Các bản dựng Flatpak và tar.gz chạy bình thường. Trên Wayland, Creelbox sử dụng cổng cho các hộp thoại tệp.",
+  shot_smartscreen_more_alt: "Windows SmartScreen, với Thông tin thêm được làm nổi bật",
+  shot_smartscreen_run_alt: "Windows SmartScreen, với Vẫn chạy được làm nổi bật",
+  privacy_h2: "Quyền riêng tư",
+  privacy_tip_title: "Ưu tiên cục bộ theo thiết kế.",
+  privacy_tip_body: "Creelbox không có tài khoản người dùng, không quảng cáo và không theo dõi. Các lượt tải xuống, hồ sơ và phiên trình duyệt Khám phá của bạn được giữ nghiêm ngặt trên máy của riêng bạn.",
+  privacy_1: "**Không có gì rời đi mà không được hỏi.** Lưu lượng truy cập duy nhất mà Creelbox tạo ra theo mặc định là đến các trang web bạn chỉ định và đến GitHub để tự cập nhật và cập nhật các công cụ `yt-dlp` / `FFmpeg`.",
+  privacy_2: "**Nhịp tim ẩn danh tùy chọn (mặc định tắt):** Nếu được bật trong *Cài đặt → Hành vi*, ứng dụng sẽ gửi một ping hàng ngày chỉ chứa phiên bản ứng dụng, kênh cài đặt, hệ điều hành, ngôn ngữ, quốc gia và tình trạng thiết lập bộ máy — **không bao giờ gửi ID, URL, tiêu đề video hoặc tên tệp**.",
+  privacy_3: "**Đăng nhập được phân vùng.** Các phiên trong Khám phá nằm trong một hồ sơ trình duyệt cô lập trên đĩa; Creelbox không bao giờ đọc, sao chép hoặc tải chúng lên.",
+  privacy_4: "**Thư viện của bạn là các tệp thuần túy.** Trạng thái hàng đợi và hồ sơ nằm trong thư mục dữ liệu người dùng của bạn; xóa chúng và Creelbox sẽ quên. *Lưu chẩn đoán* sẽ xóa tên người dùng/đường dẫn hệ điều hành của bạn trước khi đóng gói nhật ký.",
+  privacy_warn_title: "Thông báo tài khoản khi sử dụng Cookie / Đăng nhập Khám phá:",
+  privacy_warn_body: "Các trang web như YouTube có thể gắn cờ — và đôi khi hạn chế — các tài khoản có cookie được sử dụng bởi các công cụ tải xuống. Nếu bạn đăng nhập trong Khám phá để xem các video riêng tư hoặc video giới hạn độ tuổi, hãy sử dụng tài khoản phụ nếu có thể.",
+  faq_h2: "Câu hỏi",
+  faq_q1: "Tôi có cần tự cài đặt yt-dlp hoặc FFmpeg không?",
+  faq_a1: "Không. Creelbox sẽ tự lấy cả hai trong lần chạy đầu tiên và tự cập nhật yt-dlp. FFmpeg được cài đặt một lần và giữ nguyên qua các bản cập nhật.",
+  faq_q2: "Tại sao lại có trình duyệt bên trong trình tải xuống?",
+  faq_a2: "Vì một số video chỉ tồn tại cho tài khoản có thể xem chúng và vì việc tìm video dễ dàng hơn là sao chép địa chỉ của nó. Đăng nhập trong Khám phá có nghĩa là Creelbox có thể lấy các video riêng tư, danh sách Xem sau và Video đã thích của bạn mà bạn không cần xuất tệp cookie.",
+  faq_q3: "Sử dụng tài khoản thứ hai có phải là ý hay không?",
+  faq_a3: "Đối với YouTube, có. Việc tải xuống quá nhiều từ một tài khoản có thể gây chú ý. Creelbox đề xuất một tài khoản phụ trong lần sử dụng đầu tiên vì lý do đó, và quyền lựa chọn là của bạn.",
+  faq_q4: "Ứng dụng có bị hỏng khi trang web thay đổi không?",
+  faq_a4: "Đôi khi, trong thời gian ngắn. yt-dlp là công cụ thích ứng, và Creelbox tự động cập nhật nó, vì vậy hầu hết các lỗi sẽ tự khắc phục mà không cần cập nhật ứng dụng.",
+  faq_q5: "Tại sao \"Best picture\" (AV1 / VP9) đôi khi không phát được trong QuickTime hoặc TV cũ?",
+  faq_a5: "AV1 và VP9 mang lại chất lượng sắc nét nhất với kích thước tệp nhỏ nhất và phát sạch sẽ trong VLC, mpv và các trình duyệt hiện đại. Để đảm bảo khả năng tương thích trên các TV cũ, QuickTime hoặc trình chỉnh sửa video, hãy chọn bất kỳ hồ sơ **Smart TV (MP4 · H.264)** nào.",
+  faq_q6: "Tôi có thể chỉ lấy âm thanh hoặc tránh giới hạn tốc độ trên các danh sách phát lớn không?",
+  faq_a6: "Có — trích xuất âm thanh nguyên bản hoặc chuyển đổi sang MP3, M4A, Opus, WAV hoặc FLAC với ảnh bìa và thẻ được nhúng. Đối với danh sách phát lớn, hãy giữ **Tải xuống nhẹ nhàng** ở mức *Cân bằng* hoặc *Cẩn thận* trong *Cài đặt → Mạng* và giữ số lượng *Tải xuống cùng lúc* ở mức thấp (1–2).",
+  faq_q7: "Ứng dụng hỗ trợ bao nhiêu ngôn ngữ?",
+  faq_a7: "Giao diện được dịch sang {{LANG_COUNT}} ngôn ngữ và mặc định tuân theo hệ thống của bạn.",
+  faq_q8: "Việc này có hợp pháp không?",
+  faq_a8: "Tải xuống nội dung mà bạn có quyền sở hữu là hợp pháp. Tải xuống nội dung bạn không có quyền là không hợp pháp, và không có công cụ nào thay đổi điều đó. Xem các điều khoản bên dưới.",
+  trouble_h2: "Khi có sự cố xảy ra",
+  trouble_intro: "1. **Kiểm tra nhật ký hàng:** Trên màn hình *Tải xuống*, chọn mục bị lỗi và mở tab **Nhật ký** trong trình kiểm tra bên phải để xem thông báo chính xác của bộ máy.\n2. **Lưu tệp chẩn đoán:** Đi tới *Cài đặt → Hành vi → Lưu chẩn đoán* để đóng gói các phiên bản và nhật ký gần đây với đường dẫn thư mục người dùng của bạn đã được xóa.\n3. **Mở một vấn đề:** Đính kèm gói đó trên [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) để chúng tôi có thể tái tạo và khắc phục nhanh chóng.",
+  trouble_terminal_summary: "Khởi chạy từ terminal để xem nhật ký khởi động chi tiết (<code>--enable-logging --v=1</code>)",
+  trouble_logs_note: "Đính kèm tệp đã tạo hoặc đầu ra terminal vào báo cáo sự cố của bạn.",
+  tech_h2: "Dưới nắp máy",
   tech_content: TECH_CONTENT,
-  support_h2: "Ủng hộ Creelbox",
-  support_line: "Creelbox miễn phí và có giấy phép GPLv3 — không quảng cáo, không theo dõi, không bản trả phí. Nếu nó giúp bạn tiết kiệm thời gian, bạn có thể ủng hộ việc phát triển bằng Bitcoin, Tron hoặc Ethereum: địa chỉ nằm trong [DONATE.md](DONATE.md), nguồn chính thức duy nhất cho các địa chỉ này. Creelbox sẽ không bao giờ gửi cho bạn địa chỉ qua email hay tin nhắn riêng. Gắn sao cho kho mã, báo lỗi và cải thiện bản dịch cũng giúp ích không kém.",
-  tos_h2: "Điều khoản sử dụng",
-  tos_note:
-    "Creelbox là công cụ chỉ dành cho mục đích sử dụng cá nhân, riêng tư. Bạn hoàn toàn chịu trách nhiệm đảm bảo các tải xuống của mình tuân thủ [Điều khoản dịch vụ](https://www.youtube.com/t/terms) của YouTube và luật bản quyền tại khu vực pháp lý của bạn. Không sử dụng Creelbox để tải xuống, sao chép hoặc phân phối nội dung mà bạn không có quyền sử dụng. Các nhà phát triển không chịu trách nhiệm về bất kỳ hành vi lạm dụng nào.",
-  footer_credit:
-    'Giấy phép GPLv3 · Được tạo ra với tâm huyết bởi <a href="https://github.com/MFayizE">@MFayizE</a>',
+  contrib_h2: "Đóng góp",
+  contrib_line: "Báo cáo lỗi, bản dịch ({{LANG_COUNT}} ngôn ngữ), cải thiện UI và các pull request đều được hoan nghênh. Đọc [`CONTRIBUTING.md`](CONTRIBUTING.md) để biết các cam kết thông thường, các đoạn nhật ký thay đổi, quy tắc PR chỉ bằng tiếng Anh và các kiểm tra bắt buộc, và [`AGENTS.md`](AGENTS.md) để biết kiến trúc cơ sở mã.",
+  tos_h2: "Điều khoản sử dụng &amp; Giấy phép",
+  tos_note: "Creelbox là công cụ máy tính để bàn đa năng dành cho mục đích sử dụng cá nhân. Những gì bạn tải xuống bằng công cụ này và liệu bạn có quyền tải xuống hay không là trách nhiệm của bạn — bao gồm các điều khoản của trang web và luật bản quyền nơi bạn sinh sống. Không sử dụng nó để sao chép hoặc phân phối lại tác phẩm mà bạn không có quyền; các tác giả không chịu trách nhiệm về việc lạm dụng.",
+  license_h2: "Giấy phép",
+  license_note: "Được phát hành theo [**GNU General Public License v3.0 or later (GPLv3)**](LICENSE) — miễn phí, mã nguồn mở và thuộc quyền sở hữu của bạn. Creelbox bắt đầu như một bản fork của dự án GPLv3 bởi Antonio Orionus, các thông báo bản quyền của dự án đó vẫn nằm trong `LICENSE` và `THIRD_PARTY_NOTICES.txt` theo yêu cầu của giấy phép đó; Creelbox không phải là dự án đó, không mang thương hiệu của dự án đó và không được xác nhận hay hỗ trợ bởi tác giả của dự án đó. Các lỗi ở đây thuộc về [kho lưu trữ này](https://github.com/MFayizE/Creelbox/issues).",
+  back_to_top: "↑ Quay lại đầu trang",
+  footer_credit: "GPLv3 · Được xây dựng bởi <a href=\"https://github.com/MFayizE\">@MFayizE</a>",
 };

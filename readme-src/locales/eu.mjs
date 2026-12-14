@@ -2,27 +2,27 @@ const TECH_CONTENT = `<details>
 <summary><strong>Teknologia-pila</strong></summary>
 
 - **Electron** — plataforma anitzeko mahaigaineko oskola
-- **React 19** + **TypeScript** — erabiltzaile-interfazea
+- **React 19** + **TypeScript** — UI
 - **Tailwind CSS v4** — estiloak
 - **Zustand** — egoeraren kudeaketa
-- **yt-dlp** + **ffmpeg** — deskarga- eta muxing-motorra (biak exekuzio-denboran eskuratzen dira: yt-dlp eguneratuta mantentzen da, ffmpeg/ffprobe behin instalatzen dira eta eguneratzeen artean gordetzen dira)
+- **yt-dlp** + **ffmpeg** — deskarga- eta muxing-motorra (exekuzio-denboran eskuratua: yt-dlp eguneratuta mantentzen da, ffmpeg/ffprobe behin instalatzen dira eta eguneratzeen artean mantentzen dira)
 - **Vite** + **electron-vite** — eraikuntza-tresnak
 - **Vitest** + **Playwright** — unitate- eta muturretik muturrerako probak
 
 </details>
 
 <details>
-<summary><strong>Iturburutik eraiki</strong></summary>
+<summary><strong>Aurrebaldintzak eta plataformaren konfigurazioa — Plataforma guztiak, Windows, macOS eta Linux</strong></summary>
 
-### Aurrebaldintzak — plataforma guztiak
+### Plataforma guztiak
 
-| Tresna  | Bertsioa | Instalazioa |
-| ------- | ------- | ------- |
-| Git     | edozein | [git-scm.com](https://git-scm.com) |
+| Tresna | Bertsioa | Instalazioa |
+| --- | --- | --- |
+| Git | edozein | [git-scm.com](https://git-scm.com) |
 | Node.js | 24.21.0 | \`mise install\` edo \`.node-version\` |
-| Bun     | 1.4.2  | \`mise install\` edo \`package.json\` \`packageManager\` |
+| Bun | 1.4.2 | \`mise install\` edo \`package.json\` \`packageManager\` |
 
-Gomendioa: instalatu \`mise\`, eta gero exekutatu \`mise install\` checkout-ean. mise gabe, aktibatu eskuz Node.js \`.node-version\` fitxategitik eta Bun \`package.json\` fitxategitik \`bun run bootstrap\` exekutatu aurretik.
+Gomendatua: instalatu \`mise\`, eta gero exekutatu \`mise install\` checkout-ean. mise gabe, aktibatu eskuz Node.js \`.node-version\` fitxategitik eta Bun \`package.json\` fitxategitik \`bun run bootstrap\` aurretik.
 
 ### Windows
 
@@ -30,7 +30,7 @@ Gomendioa: instalatu \`mise\`, eta gero exekutatu \`mise install\` checkout-ean.
 powershell -c "irm bun.sh/install.ps1 | iex"
 \`\`\`
 
-Baliteke Visual Studio Build Tools eta Python behar izatea berreraikuntza natiboetarako.
+Baliteke Visual Studio Build Tools (Mahaigaineko garapena C++-rekin) eta Python behar izatea berreraikuntza natiboetarako.
 
 ### macOS
 
@@ -39,10 +39,10 @@ brew install mise
 xcode-select --install
 \`\`\`
 
-Klonatu ondoren, exekutatu \`mise trust && mise install\` checkout-etik. Zure shell-ak jada \`fnm\`, \`nvm\` edo Homebrew-eko Bun erabiltzen badu, aktibatu mise \`~/.zshrc\` fitxategian, Creelbox-k Node.js 24.21.0 eta Bun 1.4.2 lor ditzan:
+Klonatu ondoren, exekutatu \`mise trust && mise install\` checkout-etik. Zure shell-ak jada \`fnm\`, \`nvm\` edo Homebrew-eko Bun erabiltzen badu, aktibatu mise \`~/.zshrc\` fitxategian Creelbox-k Node.js 24.21.0 eta Bun 1.4.2 lor ditzan:
 
 \`\`\`bash
-printf '\n# mise\nif command -v mise >/dev/null 2>&1; then\n  eval "$(mise activate zsh)"\nfi\n' >> ~/.zshrc
+printf '\\n# mise\\nif command -v mise >/dev/null 2>&1; then\\n  eval "$(mise activate zsh)"\\nfi\\n' >> ~/.zshrc
 exec zsh
 \`\`\`
 
@@ -58,19 +58,21 @@ sudo apt install -y build-essential python3 tar libgtk-3-0 libnss3 libasound2t64
 sudo apt install -y xvfb
 \`\`\`
 
+</details>
+
 ### Klonatu eta exekutatu
 
 \`\`\`bash
 git clone https://github.com/MFayizE/Creelbox
 cd Creelbox
 mise trust
-mise install           # recommended; skip if you manually activated the pinned tools
+mise install
 bun run bootstrap
 bun run doctor
-bun run dev            # Electron app against the Vite renderer
+bun run dev
 \`\`\`
 
-### Banatzeko pakete bat eraiki
+### Eraiki eta paketatu
 
 \`\`\`bash
 bun run build        # typecheck + compile
@@ -78,390 +80,146 @@ bun run dist         # package for current OS
 bun run dist:win     # package Windows targets when run on a supported host
 \`\`\`
 
-> \`bun run bootstrap\` komandoak mendekotasunak instalatzen ditu, Electron aplikazioaren mendekotasunak berreraikitzen ditu, Electron egiaztatzen du, garapenerako ffmpeg/ffprobe txertatuak prestatzen ditu eta Playwright Chromium instalatzen du. Kaleratze-eraikinek yt-dlp, ffmpeg eta ffprobe kudeatzen dituzte exekuzio-denboran zure aplikazio-datuen karpetan; ez da horietako bat ere instalatzailearen barruan banatzen.
-
-</details>`;
+> \`bun run bootstrap\` komandoak mendekotasunak instalatzen ditu, Electron-en modulu natiboak berreraikitzen ditu, Electron egiaztatzen du, garapenerako txertatutako ffmpeg/ffprobe prestatzen ditu eta Playwright Chromium instalatzen du. Kaleratze-eraikinek yt-dlp, ffmpeg eta ffprobe garbi eskuratzen dituzte exekuzio-denboran zure aplikazio-datuen karpetan — ez da horietako bat ere instalatzailearen barruan sartzen.`;
 
 export const eu = {
-  icon_alt: "Creelbox maskota",
-  hero_image_alt: "Itsatsi esteka bat edo, besterik gabe, nabigatu. Creelbox-ren URL pantaila eta nabigatzaile integratua, deskarga bat abian dela.",
+  icon_alt: "Creelbox ikonoa",
+  hero_image_alt: "Creelbox: URL pantaila deskargatzeko prest dagoen esteka batekin, nabigatzaile integratuaren ondoan.",
   hero_banner_line1: "Itsatsi esteka bat,",
   hero_banner_line2: "edo nabigatu besterik gabe.",
-  title: "YouTube-tik eta 2000 gune baino gehiagotatik deskargatzeko doako eta kode irekiko aplikazioa, nabigatzaile integratuarekin. Windows, macOS eta Linux-erako.",
-  hero_promise: "Iragarkirik, erabilera-mugarik eta ordainpeko eskaintzarik gabe.",
-  intro_workflow_h2: "Arakatu, hasi saioa eta deskargatu",
-  intro_workflow: "**Itsatsi esteka bat, edo arakatu aplikazioaren barruan.** Erabili Esploratu fitxa ikusten ari zaren bideoa, erreprodukzio-zerrenda edo kanala deskargatzeko, edo egin eskuineko klik esteka batean hura deskargatzeko.",
-  intro_signin: "Hasi saioa behin gune bakoitzean zure kontuak atzi dezakeen edukia deskargatzeko, bideo pribatuak eta Geroago ikusteko eta Gustuko dituzun bideoak zerrendak barne. Ez dago cookie-ak esportatu beharrik. [Esploraturi buruz gehiago](#why-explore).",
-  dl_requirements: "**Eskakizunak:** Windows 10/11 · macOS 13+ (Intel edo Apple Silicon) · Linux (AppImage, Flatpak edo tar.gz).",
-  chip_browser: "Nabigatzaile integratua",
-  chip_signin: "Zure saio-hasiera",
-  chip_resolution: "8K-ra arte",
-  chip_framerate: "60 fps",
-  chip_dolby: "Dolby audioa",
-  chip_clip: "Bideo baten zatia",
-  chip_playlists: "Erreprodukzio-zerrendak",
-  chip_subtitles: "Azpitituluak",
-  chip_sites: "+2000 gune",
-  privacy_anonymous_reports: "**Jarraipenik ez.** Creelbox-k erabiltzaileak zenbatzen eta arazoak konpontzen laguntzen diguten txosten anonimoak baino ez ditu bidaltzen; inoiz ez zure estekak, bideoak, fitxategiak edo kontuak. Ezarpenetan kontrolatzen dituzu.",
-  privacy_explore_sign_ins: "Esploratu fitxak bere saio-hasierak gordetzen ditu, zure nabigatzailetik bereizita, eta gunearen orrian bertan hasten duzu saioa beti. Deskarga batek dagokion gunerako bakarrik erabiltzen du saio-hasiera, aldi bakoitzean berriro irakurtzen du eta bere kopia ezabatzen du ondoren. Ezarpenetan Esploratu fitxako saioa amaitzean, gordetako saio-hasierak ezabatzen dira.",
-  chip_browser_encoded: "Nabigatzaile%20integratua",
-  chip_signin_encoded: "Zure%20saio--hasiera",
-  chip_resolution_encoded: "8K--ra%20arte",
-  chip_framerate_encoded: "60%20fps",
-  chip_dolby_encoded: "Dolby%20audioa",
-  chip_clip_encoded: "Bideo%20baten%20zatia",
-  chip_playlists_encoded: "Erreprodukzio--zerrendak",
-  chip_subtitles_encoded: "Azpitituluak",
-  chip_sites_encoded: "%2B2000%20gune",
+  title: "**YouTube-tik eta 2.000+ gunetatik deskargatzeko mahaigaineko bideo-deskargatzaile unibertsala** — benetako nabigatzaile integratu batekin.<br />Librea, kode irekikoa eta zurea betiko **Windows, macOS eta Linux** sistemetan.",
+  tagline: "Iragarkirik gabe. Konturik gabe. Salmenta gehigarririk gabe. Ezer ez da zure makinatik ateratzen, deskarga bera izan ezik.",
   read_in_label: "Irakurri hemen:",
+  read_in_summary: "Irakurri README hau {{LANG_COUNT}} hizkuntzatan",
   badge_release_alt: "Bertsioa",
   badge_build_alt: "Konpilazioa",
+  badge_platforms_alt: "Plataformak",
   badge_license_alt: "Lizentzia",
   badge_i18n_alt: "Hizkuntzak",
-  discord_badge_text: "Sartu Discord komunitatean",
-  discord_badge_encoded: "Sartu%20Discord%20komunitatean",
   cta_latest: "↓ Instalatu Creelbox",
-  cta_website: "Webgunea",
-  website_url: "https://creelbox.com/",
-  star_cta: "Creelbox-k denbora aurrezten badizu, ⭐ batek besteei aurkitzen laguntzen die.",
-  ai_notice: "> 🌐 Itzulpen hau adimen artifizialaren laguntzaz egin da. [README ingelesa](README.md) da iturri nagusia. Akatsen bat aurkitu duzu? [Ireki PR bat](../../pulls).",
+  cta_screens: "Arakatu pantailak",
+  cta_source: "Eraiki iturburutik",
+  cta_issue: "Jakinarazi arazo bat",
   last_updated: "Azken eguneratzea: {{LAST_UPDATED}}.",
   toc_heading: "Edukia",
-  why_h2: "Zergatik Creelbox",
-  features_h2: "Eginbideak",
-  dl_h2: "Instalazioa eta lehen abioa",
-  privacy_h2: "Pribatutasuna",
-  faq_h2: "Maiz egindako galderak",
-  roadmap_h2: "Ibilbide-orria",
-  tech_h2: "Honekin eraikia",
-  why_intro: "Alternatibarik ohikoenekin alderaketa zuzena:",
-  why_r1: "Doakoa, ordainpeko mailarik gabe",
-  why_r2: "Kode irekia",
-  why_r3: "Tokiko prozesamendua soilik",
-  why_r5: "Erabilera-mugarik gabe",
-  why_r6: "Plataforma anitzeko mahaigaineko aplikazioa",
-  why_r7: "Azpitituluak + SponsorBlock",
-  why_r8: "Nabigatzaile integratua (arakatu, hasi saioa, deskargatu)",
-  why_r9: "Zure kontuak ikus ditzakeen bideoak, cookie-ak esportatu gabe",
-  why_table_note:
-    "⚠️ = zati batean, edo ordainpeko mailan bakarrik. 4K Video Downloader-en aplikazioko saio-hasiera bideo pribatuetarako ordainpeko eginbide bat da; yt-dlp-ren GUI libre gehienek cookie-fitxategi bat bakarrik onartzen dute, edo zure web-nabigatzailearen cookie-ak irakurtzen dituzte.",
-  why_summary:
-    "Creelbox gauza bakar baterako eraiki da: tokiko fitxategi garbi bat, URL bat itsatsi edo bideoa Esploratu fitxan aurkitu. Ordainpeko eskaintzarik gabe, daturik bildu gabe.",
-  why_explore_h3: "yt-dlp-ren inguruko wrapper soil batek egin ezin duena: Esploratu fitxa",
-  why_explore_intro:
-    "YouTube-ren deskargatzaile libre gehienak yt-dlp-ren gaineko URL kutxa bat dira. Creelbox-k ere yt-dlp erabiltzen du, baina **Esploratu** ere badu: aplikazioan integratutako nabigatzaile bat, YouTube edo beste edozein gune irekitzen duena. Esploratu fitxak URL kutxa batek eskaini ezin duena gehitzen du:",
-  why_explore_1:
-    "**Zure kontuak ikus ditzakeen bideoak, cookie-ak esportatu gabe** — bideo pribatuak, Ikusteko geroago eta Gustuko zerrendak, adin-murrizketadun bideoak adina egiaztatutako kontu batean, eta zure saio-hasiera behar duten beste guneetako orriak. Wrapper soil batek cookies.txt esportazio bat behar du edo zure web-nabigatzailearen cookie-ak irakurtzen ditu. Creelbox-n behin hasten duzu saioa Esploratu fitxan eta gainerakoa berak egiten du",
-  why_explore_4:
-    "**Estekak kopiatu gabe** — bilatu bideo, erreprodukzio-zerrenda edo kanal bat Esploratu fitxan eta deskargatu klik batekin, edo egin klik eskuineko botoiarekin orriko edozein estekatan",
-  why_explore_5:
-    "**Iragarki-blokeatzailea nahi duzunean** — ezkutuaren gaineko klik batek iragarkiak eta jarraitzaileak blokeatzen ditu Esploratu fitxako orrietan",
-  feat_explore_h3: "Esploratu: arakatu weba Creelbox-ren barruan",
-  feat_explore_1:
-    "**Esploratu fitxa** — arakatu YouTube edo beste edozein gune Creelbox-ren barruan eta deskargatu aurkitzen duzuna estekak kopiatu gabe. **Deskargatu · *zure profila*** aukerak ikusten ari zaren bideoa, erreprodukzio-zerrenda edo kanala jartzen du ilaran; ondoko geziak profilak aldatzen ditu, eta makilak urratsez urratseko deskarga irekitzen du formatuak, azpitituluak eta gehiago aukeratzeko",
-  feat_explore_6:
-    "**Egin klik eskuineko botoiarekin deskargatzeko** — egin klik eskuineko botoiarekin Esploratu fitxako edozein bideo-, erreprodukzio-zerrenda- edo kanal-estekatan zure profilarekin deskargatzeko, aukeratu beste profil bat **Deskargatu honekin** aukeran, ireki urratsez urratseko deskarga, edo kopiatu esteka. Ez da bideo bakoitza lehenik irekitzeko beharrik",
-  feat_explore_7:
-    "**Diseinu trinkoa** — Esploratu fitxako tresna-barrako klik batek Creelbox-ren fitxak bertara eramaten ditu eta orriari leku gehiago ematen dio",
-  feat_explore_2:
-    "**Helbide-barra** — idatzi YouTube-n bilatzeko, edo sartu edozein web-helbide gune hori irekitzeko",
-  feat_explore_3:
-    "**Kontu bat behar duten deskargak** — hasi saioa behin Esploratu fitxan eta Creelbox-k zure kontuak ikus ditzakeen bideoak deskargatu ahal izango ditu: bideo pribatuak, adin-murrizketadunak kontuaren adina egiaztatuta badago, eta Ikusteko geroago eta Gustuko zerrendak. Hasi saioa beste guneetan ere hor, eta haien deskargek saio hori erabiliko dute behar dutenean. Creelbox-k saiorik gabe deskargatzen du lehenik, eta zure Esploratu fitxako saioa kontu batek konpon dezakeen moduan deskarga batek huts egiten duenean bakarrik erabiltzen du",
-  feat_explore_4:
-    "**Erabili bigarren mailako kontu bat** — Esploratu fitxaren lehen pantailak zergatik azaltzen du: kontu batekin deskargatzeak kontu hori mugatua izateko arrisku bat dakar. Amaitu Esploratu fitxako saioa Ezarpenetan zure saio-hasierak ahazteko nahi duzunean",
-  feat_explore_5:
-    "**Iragarki-blokeatzailea** — lehenespenez desaktibatuta. Esploratu fitxako tresna-barrako ezkutuaren gaineko klik batek iragarkiak eta jarraitzaileak blokeatzen ditu bere orrietan, deskargei eragin gabe. YouTube-k iragarki-blokeatzaileei trabak jar diezazkieke saioa hasita duten kontuetan",
-  feat_quality_h3: "Kalitatea eta formatuak",
-  feat_quality_1: "**8K (4320p)** arte, 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p",
-  feat_quality_2: "**Fotograma-tasa altua eta HDR** dauden bezala mantenduta — 60 fps, HDR10",
-  feat_quality_3:
-    "**Audioa** — esportatu audioa soilik MP3, M4A/AAC, Opus edo WAV formatuan. Deskarga interaktiboetan, aukeratu iturriaren inguruko/Dolby pista natiboak (AC-3, E-AC-3, 5.1, DRC) eskuragarri daudenean, edo ezarri **Lehenetsi inguruko audioa / Dolby** lehenespen orokor gisa",
-  feat_quality_4:
-    "**Helburua duten profilak** — *Irudi onena* (AV1 · VP9) edo *Smart TV* (MP4 · H.264), Automatikoa, MP4, MKV edo WebM gisa gordeta birkodetu gabe. HDR *Automatikoa* da (zure pantailak erakutsi dezakeenean bakarrik), *SDR* edo *HDR*",
-  feat_quality_5:
-    "**Kodek guztiak bereizmen guztietan** — urratsez urratseko deskargak AV1, VP9 eta H.264 zerrendatzen ditu bereizmen bakoitzean, aldamenean, zure telebistak edo editoreak erreproduzitzen duena aukeratu ahal izateko",
-  feat_quality_6:
-    "**Jakin zer den korronte bat benetan** — YouTube-k AA bidez handitutako tamainak, AA bidez bikoiztutako audio-hizkuntzak, bit-tasa hobetuko korronteak, 360° bideoak eta kopia hondatuak edo ur-markadunak markatuta daude. Profilek AA bidez handitutako korronteak saltatzen dituzte baimentzen ez badituzu",
-  feat_privacy_h3: "Pribatutasuna eta kontrola",
-  feat_privacy_1:
-    "% 100 tokiko prozesamendua — deskargak zuzenean YouTube-tik zure diskora doaz",
-  feat_privacy_2: "**Kode irekia** — lerro guztiak ikuskatu daitezke, GPLv3 lizentziarekin",
-  feat_privacy_3: "Fitxategiak zuk aukeratutako karpetan gordetzen dira zuzenean",
-  feat_workflow_h3: "Lan-fluxua",
-  feat_workflow_12:
-    "**Deskarga-lasterbide globala** — kopiatu esteka bat edozein aplikaziotan eta sakatu `Ctrl+Shift+D` (`Cmd+Shift+D` macOS-en); Creelbox-k zure profil aktiboarekin jartzen du ilaran leihoa ireki gabe, eta jakinarazpen batek berresten du. Lehenespenez aktibatuta, aldagarria",
-  feat_workflow_1:
-    "**Hasteko modu malguak** — aukeratu deskarga bakarra gidatua, erreprodukzio-zerrenda/kanal hautatzailea, URL masiboen itsatsia, Deskarga bizkorra gordetako lehenespenekin, edo arakatu eta deskargatu Esploratu fitxatik",
-  feat_workflow_2:
-    "**Deskarga-ilara zentrala** — deskarga bakar, erreprodukzio-zerrenda, masibo edo bizkor orok toki bakarrean amaitzen du aurrerapena, etenak, berrekitea, bertan behera uztea, berriro saiatzea eta lehentasuna kontrolatzeko",
-  feat_workflow_3:
-    "**Arbelaren zaintza** — kopiatu bideo-esteka bat eta URL eremua betetzen du Creelbox-ra itzultzean, **Desegin** aukerarekin ez bazenuen nahi. Creelbox lanpetuta dagoenean, esteka URL fitxara itzuli arte itxaroten du (desaktibatu Ezarpenetan)",
-  feat_workflow_4:
-    "**URLen garbiketa automatikoa** — jarraipen-parametroak kentzen ditu (`si`, `pp`, `utm_*`, `fbclid`, `gclid`) eta `youtube.com/redirect` estekak zabaltzen ditu",
-  feat_workflow_5:
-    "**Erretilu modua** — leihoa ixteak deskargak atzeko planoan martxan mantentzen ditu",
-  feat_workflow_6:
-    "**{{LANG_COUNT}} hizkuntza** — sistemaren hizkuntza automatikoki detektatzen du, edonoiz aldagarria",
-  feat_workflow_7:
-    "**Erreprodukzio-zerrenda sinkronizatzea** — berriro eskaneatu erreprodukzio-zerrenda bat tokiko karpeta batekin alderatzeko, jada deskargatutako bideoak saltatzeko; bideo bakoitza deskargatu ahala eguneratzen den `.m3u` erreprodukzio-zerrenda fitxategi bat sortzen du",
-  feat_workflow_8:
-    "**Abiadura- eta erritmo-kontrolak** — mugatu deskargaren banda-zabalera, ezarri bideo baten zenbat zati deskargatzen diren aldi berean, eta gehitu eskaeren atzerapenak aurrezarpenekin (*Desaktibatuta · Orekatua · Zuhurra · Pertsonalizatua*)",
-  feat_workflow_9:
-    "**Fitxategi-izenen txantiloiak** — jarri izena deskargei zure erara `{title}`, `{uploader}`, `{id}`, `{date}`, `{year}`, `{resolution}`, `{site}`, `{categories}`, `{artist}`, `{album}`, `{track}` eta `{playlist_index}` erabiliz, globalki edo deskarga-profil bakoitzeko",
-  feat_workflow_10:
-    "**Aldi berako deskargak eta berriro saiatze automatikoa** — aukeratu ilarako zenbat deskarga exekutatzen diren aldi berean, eta utzi Creelbox-ri sareko edo zerbitzariko arazo bat izan duen deskarga bat berriro saiatzen, saiakera bakoitzaren aurretik gero eta gehiago itxaroten",
-  feat_workflow_11:
-    "**Erreprodukzio-zerrendako elementu bakoitzeko profilak** — esleitu erreprodukzio-zerrendako bideo bakoitzari bere deskarga-profila zerrenda osorako ezarpen bakarraren ordez, pasaldi bakarrean batzuk kalitate osoz artxibatu eta gainerakoak audio soilik gisa gordetzeko",
-  feat_workflow_13:
-    "**Deskarga bizkorra atzeko planoan dabil** — esteka Deskargak fitxan agertzen da berehala eta han prestatzen da, **Ikusi** duen ohar batek berresten du, eta URL eremua garbitzen da hurrengo estekarako. Hasi nahi adina lehenekoak prestatzen ari diren bitartean",
-  feat_workflow_14:
-    "**Deskargak fitxak esaten dizu zerk behar zaituen** — Creelbox-k esteka bat irakurri ezin badu, bere lerroak zergatik dioen eta konponbidea eskaintzen du: Saiatu berriro, aktibatu cookie-ak, edo hasi saioa Esploratu fitxan. Cookie-ak desaktibatuta daudenean, **Hasi saioa Esploratu fitxan** aukerak berriro saiatzen du zuretzat saioa hasi ondoren. Zure kargatze-muga baino luzeagoa den erreprodukzio-zerrenda batek bere lerroan itxaroten du zuk guztia, lehenengoak edo berrikuspen bat aukeratzeko. Deskargak fitxak zuri itxaroten dauden lerroak zenbatzen ditu",
-  feat_workflow_15:
-    "**Deskargatu bideoaren zati bat bakarrik** — aukeratu hasiera eta amaiera, edo kapitulu bat, Formatua pantailan eta Creelbox-k tarte hori bakarrik gordetzen du, bideoaren id-aren ondoren tartearekin izendatuta. Mozketak hurbilen dagoen gako-fotogramara doaz; aktibatu ebaki zehatza horren ordez birkodetzeko",
-  feat_workflow_16:
-    "**Kendu amaitutako deskargak** — aukerakoa: amaitutako deskarga bat zerrendatik desagertzen da 5 segundo geroago. Bere fitxategiak diskoan geratzen dira, eta huts egindako deskargak zerrendan geratzen dira",
-  feat_workflow_17:
-    "**Tamaina eta Falta da Deskargak fitxan** — **Tamaina** zutabe ordenagarri batek deskarga bakoitzak zenbat leku hartzen duen erakusten du, eta **Falta da** aukerak Creelbox-tik kanpo mugitutako edo ezabatutako fitxategiak markatzen ditu",
-  feat_workflow_18:
-    "**Aurora edo Minimal, iluna edo argia** — beirazko panelak zeru higikor baten gainean, edo gainazal solido lasaiak; aldatu oinetik. Grafiko-azelerazio gabeko ordenagailuek Minimal automatikoki jasotzen dute",
-  feat_workflow_19:
-    "**Mac-eko menu-barra** — macOS-en, ireki Ezarpenak (`Cmd+,`), ezarri deskarga-abiaduraren muga, aldatu estiloa eta gaia, eta ireki erregistroak edo gorde diagnostiko-fitxategi bat menu-barratik",
-  feat_workflow_20:
-    "**Aldatu profil bat edozein deskargatik** — doitu deskarga bat, gero eguneratu abiapuntu izan zuen profila (aldatuko denaren aurrebistarekin) edo gorde ezarpenak profil berri gisa. Profila aldatzean galdetzen da zure editatutakoak mantendu nahi dituzun",
-  feat_post_h3: "Azpitituluak eta postprozesamendua",
-  feat_post_1:
-    "**Azpitituluak** SRT, VTT edo ASS formatuan — eskuzkoak edo automatikoki sortuak, erabilgarri dagoen edozein hizkuntzatan",
-  feat_post_2:
-    "Gorde bideoaren ondoan, txertatu `.mkv` fitxategian, edo antolatu `Subtitles/` azpikarpeta batean",
-  feat_post_3:
-    "**SponsorBlock** — saltatu edo markatu kapitulu gisa babesleak, sarrerak, amaierak, autopromozioak",
-  feat_post_4:
-    "**Txertatutako metadatuak** — izenburua, igotze-data, kanala, deskribapena, miniatura eta kapitulu-markak fitxategian idatzita",
-  feat_post_5:
-    "**Azpititulu-multzoak soilik** — itsatsi URL zerrenda bat edo ireki erreprodukzio-zerrenda bat, aukeratu Azpitituluak, eta lortu bideo bakoitzaren azpititulu-fitxategiak bakarrik",
-  feat_sites_h3: "YouTube + 2000 gune",
-  feat_sites_1:
-    "**YouTube, osorik** — Bideoak, Shorts, Kanalak, Erreprodukzio-zerrendak, YouTube Music eta Podcastak lehen mailako iturri gisa kudeatuta",
-  feat_sites_2:
-    "**Beste 2000+ gune** yt-dlp bidez — Twitch, TikTok, Dailymotion, VK, SoundCloud, Bandcamp, archive.org, Streamable eta askoz gehiago",
-  feat_sites_3:
-    "**Audioa soilik eta azpitituluak** onartutako gune guztietan dabiltza, ez YouTube-n bakarrik",
-  feat_sites_4:
-    "Gune batek aldatzen badu, yt-dlp-k asteroko konponketak kaleratzen ditu eta Creelbox-k bitarra automatikoki eguneratzen du abioan",
-  shot1_cap:
-    "<b>Deskarga bizkorraren hasiera</b><br/>Itsatsi URL bat eta deskargatu berehala zure profil aktiboarekin",
-  shot2_cap:
-    "<b>Berrerabil daitezkeen deskarga-profilak</b><br/>Gorde formatu, kalitate eta irteera-aurrezarpenak — berrerabili deskarga bakoitzean",
-  shot3_cap:
-    "<b>Hizkuntza anitzeko audio-pistak</b><br/>Aukeratu bideo batek dakarren audio-hizkuntza zehatza",
-  shot4_cap:
-    "<b>Inguruko / Dolby audioa</b><br/>5.1 eta Dolby pistak detektatu eta mantentzen dira",
-  shot5_cap:
-    "<b>URL masiboen modua</b><br/>Itsatsi zerrenda bat, bikoizketak automatikoki kendu, jarri guztiak ilaran batera",
-  shot6_cap:
-    "<b>Deskarga-ilara paraleloa</b><br/>Hainbat deskarga aldi berean, aurrerapena zuzenean",
-  hotkey_fig_alt:
-    "Creelbox-ren deskarga-lasterbide globala — Ctrl+Shift+D Windows eta Linux-en, Cmd+Shift+D macOS-en, kopiatutako esteka zuzenean deskarga-ilarara bidaliz",
-  hotkey_fig_cap:
-    "<b>Deskarga-lasterbide globala</b><br/>Kopiatu esteka bat edonon, sakatu behin — ilaran sartzen da eta deskargatzen hasten da",
-  shot7_cap: "<b>Erreprodukzio-zerrendako elementu bakoitzeko profilak</b><br/>Eman bideo bakoitzari bere profila — artxibatu batzuk 4K-n, gorde gainerakoak audio soilik gisa",
-  shot8_cap:
-    "<b>Esploratu</b><br/>Arakatu YouTube edo beste edozein gune Creelbox-ren barruan eta deskargatu zauden orria zure profil aktiboarekin",
-  shot9_cap:
-    "<b>Esploratu fitxaren lehen pantaila</b><br/>Esploratu fitxaren begirada azkar bat, eta zergatik den bigarren mailako kontu bat saio-hasiera seguruagoa",
-  shot10_cap:
-    "<b>Deskargak fitxak esaten dizu zerk behar zaituen</b><br/>Estekak atzeko planoan prestatzen dira; huts egin duen batek bere konponbidea eskaintzen du, erreprodukzio-zerrenda luze batek zure aukeraren zain egoten da",
-  shot11_cap:
-    "<b>Deskargatu bideoaren zati bat bakarrik</b><br/>Aukeratu hasiera eta amaiera, edo kapitulu bat — Creelbox-k tarte hori bakarrik gordetzen du",
-  shot12_cap:
-    "<b>Profil-editorea</b><br/>Doitu profil bat: fitxategi-mota, bereizmena, azpitituluak, helburua, fitxategi-izenaren txantiloia eta gehiago",
-  shot13_cap:
-    "<b>Iluna edo argia, beira edo solidoa</b><br/>Lau itxura aukeran: beirazko panelak zeru higikor baten gainean edo gainazal solido lasaiak, bakoitza ilunean eta argian",
-  shot14_cap:
-    "<b>8K HDR 60 fps-ra</b><br/>Bideo batek eskaintzen dituen bereizmen, kodek eta HDR korronte guztiak, aldamenean",
+  nav_start: "Deskargatzeko 3 modu",
+  nav_screens: "4 pantailak",
+  nav_can: "Zer deskargatzen duen",
+  nav_sites: "2.000+ gune",
+  nav_install: "Instalatu",
+  nav_privacy: "Pribatutasuna",
+  nav_faq: "Maiz egindako galderak",
+  nav_tech: "Eraiki",
+  start_h2: "Deskarga bat hasteko hiru modu",
+  start_paste_h3: "Itsatsi esteka bat",
+  start_paste: "Kopiatu helbide bat edonon eta Creelbox-k zain izango du itzultzen zarenean. Klik bakar batek zuzenean ilarara bidaltzen du zure profil aktiboarekin; beste klik batek urratsez urratseko formatu-hautatzailea irekitzen du.",
+  start_browse_h3: "Nabigatu bertara",
+  start_browse: "**Esploratu** aplikazioan bertan integratutako fitxa anitzeko benetako nabigatzaile bat da. Bilatu bideo bat ohi bezala, egin klik **Deskargatu** aukeran, egin klik eskuineko botoiarekin edozein estekatan, edo hartu hainbat korronte orri-detektagailuaren bidez.",
+  start_hotkey_h3: "Erabili lasterbidea",
+  start_hotkey: "Sakatu lasterbide globala (`Ctrl+Shift+D` / `Cmd+Shift+D`) edozein aplikaziotatik arbelean dagoen esteka ilaran jartzeko leihoz aldatu gabe, deskargak irakurtzen jarraitzen duzun bitartean has daitezen.",
+  screens_h2: "Lau pantailak",
+  screen_url_h3: "URLa",
+  screen_url_subtitle: "Esteka bakarrak eta multzoak",
+  screen_url: "Itsatsi esteka bat eta Creelbox-k benetan hor zer dagoen irakurtzen du — bideo bakar bat, erreprodukzio-zerrenda, kanala edo zuzeneko emankizuna — eta egokitzen diren aukerak eskaintzen ditu. Itsatsi hainbat esteka batera eta bikoizketak automatikoki garbitzen dira.",
+  screen_explore_h3: "Esploratu",
+  screen_explore_subtitle: "Zuzeneko nabigatzaile integratua",
+  screen_explore: "Zuzeneko fitxak dituen benetako nabigatzaile bat: utzi fitxa bat eta itzultzean korrituta eta erreproduzitzen jarraitzen duela ikusiko duzu. Hasi saioa behin hemen bideo pribatuak edo kideentzakoak eskuratzeko cookie-fitxategirik esportatu gabe, eta erabili uneko orrirako korronte-detektagailua.",
+  screen_downloads_h3: "Deskargak",
+  screen_downloads_subtitle: "Ilara eta ikuskatzailea",
+  screen_downloads: "Abian dagoen eta amaitutako guztia, ordenatu eta bilatu daitekeen taula gisa edo txartel zabal gisa. Iragazi egoeraren, motaren edo gunearen arabera; eragin multzoka markatutako errenkadei; ikuskatu idatzitako fitxategiak, bide-izenak eta erregistro gordinak alboko panelean.",
+  screen_profiles_h3: "Profilak",
+  screen_profiles_subtitle: "Gordetako deskarga-errezetak",
+  screen_profiles: "Profila <em>\"nola deskargatu behar da hau?\"</em> galderaren erantzun gordea da — bereizmena, kodeka, azpitituluak, SponsorBlock, karpeta eta fitxategi-izena. Ainguratu gehienez 5 URL barra bizkorrean edo esleitu erreprodukzio-zerrendako elementu bakoitzari.",
+  more_screenshots_summary: "Pantaila-argazki gehiago — URL masiboak, Profil-editorea, Esploratu saio-hasiera, 8K HDR, Mozketa eta Gaiak",
+  shot_bulk_cap: "URL masiboen multzo-errenkadak",
+  shot_editor_cap: "Profil-editorea eta fitxategi-izenaren tokenak",
+  shot_explore_cap: "Esploratu saio-hasierako segurtasun-aholkuak",
+  shot_8k_cap: "8K HDR eta kodek-hautapena",
+  shot_audio_cap: "Hizkuntza anitzeko audio-pistak",
+  shot_part_cap: "Tarte-graduatzailea eta kapitulu-klipak",
+  shot_per_item_cap: "Erreprodukzio-zerrendako elementu bakoitzeko profil-gainidazketak",
+  shot_themes_cap: "Gai iluna eta argia",
+  can_h2: "Zer deskarga dezakeen",
+  can_quality_h3: "Irudia eta soinua",
+  can_quality_summary: "• **8K (4320p) / 4K HDR10** arte 60 fps-an edo 480p–720p trinkoan<br/>• **Irudi onena (AV1 · VP9)** edo **Smart TV (MP4 · H.264)**<br/>• YouTube-ko **AA bidez handitutako** korronteak saltatzen ditu lehenespenez<br/>• Estereo bateragarria, **Inguruko / Dolby** audioa eta hizkuntza anitzeko pistak<br/>• **Audioa soilik** (dagoen bezala edo MP3, M4A, Opus, WAV, FLAC) eta azpitituluak soilik",
+  can_quality_1: "**8K (4320p)** arte, 4K UHD, 1440p, 1080p, 720p eta beheragotik pasatuta",
+  can_quality_2: "**60 fps eta HDR10** dauden bezala mantenduta, inoiz zapaldu gabe",
+  can_quality_3: "**AV1, VP9 eta H.264** — aukeratu kodeka, edo utzi profil bati bat lehenesten",
+  can_quality_4: "**Inguruko eta Dolby** audio-pistak guneak eskaintzen dituenean",
+  can_quality_5: "**Hainbat audio-hizkuntza** bideo bakarrean, deskarga bakoitzerako aukeratuta",
+  can_quality_6: "**Audioa soilik**, dagoen bezala mantenduta edo MP3, M4A, Opus, WAV edo FLAC formatura bihurtuta",
+  can_pick_h3: "Zer hartu aukeratzea",
+  can_pick_summary: "• Bideo bakarrak, Mix-ak, erreprodukzio-zerrendak, kanalak eta zuzeneko emankizunak<br/>• Aukeratu tarteak (adib. `1–10`), kapituluak, fotograma zehatzeko mozketak edo pista jakinak<br/>• **Esleitu profil ezberdinak erreprodukzio-zerrendako elementu bakoitzari**<br/>• **SponsorBlock** — markatu kapitulu gisa edo moztu 7 segmentu-kategoria<br/>• Txertatu kapituluak, metadatuak, azala eta `.m3u` erreprodukzio-zerrendak",
+  can_pick_1: "**Bideo baten zatia** — arrastatu tarte bat, edo aukeratu kapituluak, ebaki zehatzarekin fotograma behar duzunean",
+  can_pick_2: "**Erreprodukzio-zerrendak eta kanalak** — dena, lehenengo N-ak, edo markatzen dituzunak",
+  can_pick_3: "**Azpitituluak** guneak duen edozein hizkuntzatan, txertatuta edo fitxategiaren ondoan, azpititulu automatikoekin besterik ez dagoenean",
+  can_pick_4: "**SponsorBlock** segmentuak kapitulu gisa markatuta edo moztuta",
+  can_pick_5: "**Miniaturak, kapituluak eta metadatuak** fitxategian bertan idatzita",
+  can_where_h3: "Nora doan",
+  can_where_summary: "• Helburu orokorra edo profil bakoitzeko karpeta-gainidazketak<br/>• Profilen eta erreprodukzio-zerrenden azpikarpeta automatikoak `.m3u` zerrendekin<br/>• **Fitxategi-izeneko 14 token** (`{title}`, `{uploader}`, `{id}`, `{date}`, `{resolution}`, `{playlist_index}`…)<br/>• Erabili `/` txantiloietan habiaratutako karpetetan automatikoki sailkatzeko<br/>• Eskaera-erritmo leuna eta abiadura-mugak muga-arazoak saihesteko",
+  can_where_1: "Karpeta bat profil bakoitzeko, edo bakarra denetarako",
+  can_where_2: "Fitxategi-izenak txantiloi batetik — izenburua, igotzailea, data, bereizmena, indizea",
+  can_where_3: "Erreprodukzio-zerrendak karpeta gisa gordeta, `.m3u` batekin ondoan",
+  can_where_4: "Hainbat deskarga aldi berean, nahi baduzu abiadura-muga batekin",
+  sites_h2: "Guneak",
+  sites_line: "Creelbox-k **YouTube**-tik eta **2.000+ bideo-, audio- eta emankizun-gunetatik** deskargatzen du — Vimeo, Twitch, SoundCloud, Bandcamp, Reddit, Dailymotion eta PeerTube barne. Exekuzio-denboran kudeatutako `yt-dlp` eta `FFmpeg` motorrekin dabil, aplikazioaren barruan automatikoki eguneratzen direnak komando-lerroko konfiguraziorik gabe.",
+  dl_h2: "Instalatu",
+  dl_requirements: "**Eskakizunak:** Windows 10/11 (x64) · macOS 13+ (Apple Silicon eta Intel) · Linux (AppImage, Flatpak edo tar.gz) — ez da Python, FFmpeg edo CLI tresnarik behar.",
+  dl_oneline_note: "Instalatzaile-scriptak zure makinarako eraikin egokia aukeratzen du eta zure PATHean jartzen du.",
   dl_platform_col: "Plataforma",
-  dl_format_col: "Deskarga zuzena",
-  dl_oneline_note:
-    "Eraikinak x86_64 soilik dira. `curl` ez duzu? Ordeztu `curl -fsSL` hau `wget -qO-` honekin.",
-  dl_win_scoop:
-    "Scoop nahiago? `scoop bucket add creelbox https://github.com/MFayizE/scoop-bucket && scoop install creelbox`",
-  dl_win_format: "Instalatzailea (NSIS) edo `.exe` eramangarria",
-  dl_mac_format: "`.dmg` (Intel + Apple Silicon)",
-  dl_linux_format: "`.AppImage` edo `.flatpak` (sandbox-ean)",
-  dl_grab: "Kaleratzeko aktibo guztiak →",
-  dl_pkg_h3: "Instalatu pakete-kudeatzaile bidez",
-  dl_channel_col: "Kanala",
-  dl_command_col: "Komandoa",
-  dl_win_h3: "Windows: Instalatzailea vs Eramangarria",
-  dl_win_col_installer: "NSIS instalatzailea",
-  dl_win_col_portable: "`.exe` eramangarria",
-  dl_win_r1: "Instalazioa behar da",
-  dl_win_r1_installer: "Bai",
-  dl_win_r1_portable: "Ez — exekutatu edonondik",
-  dl_win_r2: "Eguneratze automatikoak",
-  dl_win_r2_installer: "✅ aplikazioan",
-  dl_win_r2_portable: "❌ eskuzko deskarga",
-  dl_win_r3: "Abiarazte-abiadura",
-  dl_win_r3_installer: "✅ azkarragoa",
-  dl_win_r3_portable: "⚠️ hotzean mantsoagoa",
-  dl_win_r4: "Hasiera menuan gehitzen da",
-  dl_win_r5: "Desinstalatze erraza",
-  dl_win_r5_portable: "❌ ezabatu fitxategia",
-  dl_win_rec:
-    "**Gomendioa:** erabili NSIS instalatzailea eguneratze automatikoetarako eta abiarazte azkarragorako. Erabili `.exe` eramangarria instalaziorik gabeko eta erregistrorik gabeko aukera baterako.",
-  dl_win_smartscreen_h4: "Windows SmartScreen-en abisua",
-  dl_win_smartscreen_intro:
-    "Lehen abioan **«Windows protected your PC»** (Windows-ek zure PCa babestu du) edo **«Unknown publisher»** (argitaratzaile ezezaguna) ikus dezakezu. Hau `Creelbox-win-x64-Setup.exe` eta `Creelbox-win-x64-Portable.exe` fitxategiei aplikatzen zaie. Creelbox doakoa eta kode irekikoa da, eta Windows-eko eraikinak ez daude ordainpeko ziurtagiri batekin kode-sinatuta; horregatik markatzen ditu SmartScreen-ek. Horrek **ez** du automatikoki esan nahi Creelbox ez denik segurua. Jarraitzeko:",
-  dl_win_smartscreen_step1: "Egin klik **Informazio gehiago** aukeran (*More info*).",
-  dl_win_smartscreen_step2: "Egin klik **Exekutatu hala ere** aukeran (*Run anyway*).",
-  dl_win_smartscreen_official:
-    "Deskargatu Creelbox GitHub Releases orri ofizialetik bakarrik. Fitxategia beste webgune batetik lortu baduzu edo norbaitek bidali badizu, ezabatu eta deskargatu kopia berri bat iturri ofizialetik. Iturburu-kodea publikoa da, beraz ikuskatu dezakezu edo nahiago baduzu Creelbox zeuk eraiki.",
-  dl_macos_h3: "macOS-en lehen abioa",
-  dl_macos_warning:
-    "Creelbox oraindik ez dago kode-sinatuta, beraz macOS Gatekeeper-ek aplikazio hondatuaren abisua erakutsi dezake lehen abioan. Hori espero da — ez da fitxategiaren benetako hondaketaren seinale.",
-  dl_macos_m1_h4: "Terminalaren metodoa:",
-  dl_macos_step1: "Arrastatu `Creelbox.app` muntatutako DMG-tik `/Applications` karpetara.",
-  dl_macos_step2:
-    "Ireki Terminala eta exekutatu `sudo xattr -dr com.apple.quarantine /Applications/Creelbox.app`.",
-  dl_macos_step3: "Exekutatu `open /Applications/Creelbox.app`.",
-  dl_macos_step4:
-    "Aplikazioaren bide-izena desberdina bada, ordeztu `/Applications/Creelbox.app` instalatu duzun bide-izenarekin.",
-  dl_macos_step5:
-    "Sartu zure Mac-eko pasahitza `sudo`-k eskatzen badu.",
-  dl_macos_after:
-    "Koarentena kendu ondoren, Creelbox ohiko moduan irekitzen da.",
-  dl_macos_m2_h4: "Terminalaren metodoa:",
-  dl_macos_note:
-    "macOS-eko eraikinak CI bidez sortzen dira Apple Silicon eta Intel exekutatzaileetan. Arazoak badituzu, mesedez [ireki issue bat](../../issues) — macOS erabiltzaileen oharrek macOS probatze-zikloa aktiboki moldatzen dute.",
-  dl_linux_h3: "Linux-en lehen abioa",
-  dl_linux_intro:
-    "AppImage-ak zuzenean exekutatzen dira — instalaziorik gabe. Fitxategia exekutagarri gisa markatu besterik ez duzu behar.",
-  dl_linux_m1_text:
-    "**Fitxategi-kudeatzailea:** egin klik eskuineko botoiarekin `.AppImage` fitxategian → **Propietateak** → **Baimenak** → gaitu **Baimendu fitxategia programa gisa exekutatzea**, eta egin klik bikoitza.",
-  dl_linux_m2_h4: "Terminala:",
-  dl_linux_fuse_text: "Abioak hala ere huts egiten badu, exekutatu muntatu gabe — FUSE paketerik behar gabe:",
-  dl_linux_targz_h4: "Tarball soila (FUSE gabe, instalaziorik gabe):",
-  dl_linux_targz_text: "`.tar.gz` eraikina AppImage-aren bilgarririk gabeko aplikazio bera da — atera edonon eta exekutatu. Instalatzailerik eta FUSE paketerik behar gabe.",
-  dl_linux_arch_note: "**Kaleratze-orriko Linux deskargak x86_64 soilik dira.** ARM64 makinetan (Raspberry Pi, Asahi Linux) Flatpak-a instalatu egiten da, baina abioan huts egiten du `bwrap: execvp ldconfig: Exec format error` mezuarekin.",
-  dl_warning_h3: "Zergatik ikus dezakezun abisu bat",
-  dl_warning_p1:
-    "Creelbox kode irekikoa da eta GPLv3 lizentziarekin dago. Windows eta macOS eraikinak **ez daude kode-sinatuta** — Apple Developer ID eta Windows EV kode-sinatzeko ziurtagiriek urtean ehunka dolar balio dute, eta proiektu independente batek bere poltsikotik ordaintzen du. Sinadura horiek gabe, Windows SmartScreen-ek eta macOS Gatekeeper-ek abisua emango dizute lehen abioan. Abisuek *zure sistema eragileak ez duela argitaratzailea ezagutzen* esan nahi dute — ez dute esan nahi Creelbox malwarea denik.",
-  dl_warning_p2:
-    "Creelbox zeuk egiaztatzeko hiru modu, zorroztasun gero eta handiagoarekin:\n\n- **Irakurri iturburu-kodea.** Lerro guztiak [GitHub](https://github.com/MFayizE/Creelbox)-en daude eta [iturburutik eraiki](#tech) dezakezu.\n- **Egiaztatu SHA256.** Alderatu zure fitxategia argitaratutako [`SHA256SUMS`](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) fitxategiarekin — ikusi [Egiaztatu zure deskarga](#verify) behean.\n- **Exekutatu hirugarrenen azterketa bat.** Igo fitxategia [VirusTotal](https://www.virustotal.com)-era.",
-
-  dl_win_first_h3: "Windows-en lehen abioa",
-  shot_smartscreen_more_alt:
-    "SmartScreen-en «Windows protected your PC» elkarrizketa-koadroa, «More info» esteka nabarmenduta",
-  shot_smartscreen_run_alt:
-    "SmartScreen elkarrizketa-koadroa «More info» zabaldu ondoren, «Run anyway» botoia erakutsiz",
-  dl_win_defender_h4: "Windows Defender-ek fitxategia markatzen edo kentzen badu",
-  dl_win_defender_p:
-    "Defender-en heuristikek batzuetan sinatu gabeko NSIS instalatzaileak eta Electron eramangarriak susmagarri gisa markatzen dituzte. Defender-ek `Creelbox-win-x64-Setup.exe` edo `Creelbox-win-x64-Portable.exe` koarentenan jartzen baditu, leheneratu ezazu **Windows Segurtasuna → Birusen eta mehatxuen babesa → Babes-historia** atalean, eta gehitu gero Creelbox exekutagarria baimendutako elementu gisa **Kudeatu ezarpenak → Gehitu edo kendu bazterketak** atalean. SmartScreen-ekin bezala, abisuaren arrazoia argitaratzailearen sinaduraren falta da, ez detektatutako malwarea.",
-
-  dl_macos_first_h3: "macOS-en lehen abioa",
-  dl_macos_intro:
-    "Creelbox-ren macOS eraikinak ad-hoc sinatuta daude baina Apple-k ez ditu notarizatu, beraz Gatekeeper-ek lehen abioa blokeatzen du *«Creelbox.app» Not Opened — Apple could not verify «Creelbox.app» is free of malware* mezuarekin. Horrek esan nahi du macOS-ek ezin duela aplikazioa Apple-rekin egiaztatu, ez fitxategiekin zerbait gaizki dagoenik. Homebrew-rekin instalatzeak elkarrizketa-koadro hau guztiz saihesten du. DMG erabili baduzu, Terminaleko komando batek garbitzen du:",
-  dl_macos_sequoia_h4: "Terminaleko konponbidea macOS egungoarentzat",
-  dl_macos_sequoia_intro:
-    "Erabili Terminala Creelbox Applications karpetara kopiatu ondoren:",
-  dl_macos_sequoia_step1:
-    "Arrastatu `Creelbox.app` muntatutako DMG-tik `/Applications` karpetara.",
-  dl_macos_sequoia_step2:
-    "Ireki Terminala eta exekutatu bi komando hauek:",
-  dl_macos_sequoia_step3:
-    "Exekutatu `open /Applications/Creelbox.app` Creelbox abiarazteko.",
-  dl_macos_sequoia_step4:
-    "Aplikazioaren bide-izena desberdina bada, ordeztu `/Applications/Creelbox.app` instalatu duzun bide-izenarekin.",
-  dl_macos_sonoma_h4: "Terminaleko konponbidea macOS zaharragoentzat",
-  dl_macos_sonoma_step1:
-    "Arrastatu `Creelbox.app` muntatutako DMG-tik `/Applications` karpetara.",
-  dl_macos_sonoma_step2:
-    "Ireki Terminala eta kendu koarentena `/Applications/Creelbox.app` aplikaziotik.",
-  dl_macos_sonoma_step3:
-    "Abiarazi Creelbox Terminaletik edo Finder-etik koarentena kendu ondoren.",
-  dl_macos_damaged_h4:
-    "Gatekeeper-en koarentenaren konponbidea",
-  dl_macos_damaged_p:
-    "Lehen komandoak fitxategia deskargatu zenean macOS-ek erantsitako koarentena-atributua kentzen du; bigarrenak aplikazioa abiarazten du. Normalean ez duzu `sudo` behar, `/Applications` karpetako kopia zurea delako — gehitu baimen-errore bat jasotzen baduzu soilik.",
-  dl_macos_arch_note:
-    "**Apple Silicon vs Intel:** M serieko Mac batean (M1 / M2 / M3 / M4), deskargatu `arm64` DMG-a. Intel Mac-etan, deskargatu `x64` DMG-a. Eraikin okerra exekutatzeak Rosetta bidez funtzionatzen du, baina nabarmen mantsoagoa da.",
-
-  dl_linux_first_h3: "Linux-en lehen abioa",
-  dl_linux_appimagelauncher:
-    "**Mahaigainarekiko integrazio aukerakoa:** instalatu [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher) behin, eta klik bikoitza egiten diozun AppImage orok zure abiarazle-menuan automatikoki erregistratzen da — `.desktop` fitxategi manualik behar gabe.",
-
-  dl_verify_h3: "Egiaztatu zure deskarga (SHA256)",
-  dl_verify_intro:
-    "Kaleratze bakoitzak `SHA256SUMS` fitxategi bat argitaratzen du bitarren ondoan. Zure deskarga ez dela hondatu edo bidean manipulatu egiaztatzeko, kalkulatu zure fitxategiaren hash-a lokalean eta alderatu `SHA256SUMS` fitxategiko lerroarekin. Ireki azken kaleratzearen orria → **Assets** → deskargatu `SHA256SUMS`.",
-  dl_verify_win_label: "Windows (PowerShell edo Command Prompt):",
-  dl_verify_mac_label: "macOS (Terminala):",
-  dl_verify_linux_label: "Linux (Terminala):",
-  dl_verify_vt_text:
-    "Hirugarrenen malware-azterketa bat nahi? Igo fitxategia [VirusTotal](https://www.virustotal.com)-era. Motor txikien heuristika generikoko adierazle gutxi batzuk normalak dira sinatu gabeko Electron aplikazioetan; motor handien detekzio zabalduak kezkagarriak lirateke.",
-
-  dl_pm_intro:
-    "Beste kanal bat nahiago? Hauek ere balio dute, eta kaleratze bakoitzarekin batera mantentzen dira.",
-
-  privacy_p1:
-    "Deskargak [yt-dlp](https://github.com/yt-dlp/yt-dlp)-ren bidez zuzenean eskuratzen dira YouTube-tik zuk aukeratutako karpetara — ezer ez da hirugarren baten zerbitzaritik igarotzen. Ikusitakoen historia, deskargen historia, URLak eta fitxategien edukia zure gailuan geratzen dira.",
-  faq_q1: "Benetan doakoa da?",
-  faq_a1: "Bai — GPLv3 lizentziarekin, ordainpeko mailarik gabe, eginbideak blokeatu gabe.",
-  faq_q11: "Zertan desberdintzen da Creelbox yt-dlp-ren beste GUI-etatik?",
-  faq_a11:
-    "yt-dlp-ren GUI libre gehienak esteka bat bakarrik onartzen duten wrapper-ak dira. Creelbox-k **Esploratu** gehitzen du, aplikazioan integratutako nabigatzaile bat, YouTube edo beste edozein gune irekitzen duena: estekak kopiatu gabe arakatu eta deskargatzen duzu, eta behin hasten duzu saioa hor zure kontuak ikus ditzakeen bideoak deskargatzeko, hala nola bideo pribatuak eta Ikusteko geroago eta Gustuko zerrendak, cookie-ak esportatu gabe. Ikusi [Zergatik Creelbox](#why).",
-  faq_q2: "Zer bideo-kalitate deskarga ditzaket?",
-  faq_a2:
-    "YouTube-k zerbitzatzen duen edozein: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p, eta audioa soilik. 60 fps-ko eta HDR korronteak dauden bezala mantentzen dira, eta urratsez urratseko deskargak AV1, VP9 edo H.264 aukeratzen uzten du bereizmen bakoitzean.",
-  faq_q3: "Audioa bakarrik atera dezaket MP3 gisa?",
-  faq_a3:
-    "Bai. Aukeratu *audioa soilik* formatu-menuan eta hautatu MP3, M4A/AAC, Opus edo WAV.",
-  faq_q4: "Nola deskargatu YouTube kontu bat behar duten bideoak?",
-  faq_a4:
-    "Hasi saioa behin Esploratu fitxan. Creelbox-k orduan zure kontuak ikus ditzakeen bideoak deskargatu ditzake: bideo pribatuak, adin-murrizketadunak kontuaren adina egiaztatuta badago, eta Ikusteko geroago eta Gustuko zerrendak. Saioa kontu batek konpon dezakeen moduan deskarga batek huts egiten duenean bakarrik erabiltzen du; gainerako guztia lehen bezala deskargatzen da. Hau da cookie-en ezarpenetan lehenik zerrendatutako eta Gomendatua markarekin dagoen **Esploratu fitxako saioa** aukera, eta Creelbox-k zuretzat aukeratzen du Esploratu fitxa lehen aldiz irekitzen duzunean. yt-dlp-ren wikiak dio [saioa hasita duen automatizazioak Google kontu bat markatu dezakeela](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), beraz bigarren mailako kontu bat aukera seguruagoa da.",
-  faq_q5: "Funtzionatzen jarraituko du YouTube-k zerbait aldatzen duenean?",
-  faq_a5:
-    "yt-dlp automatikoki eguneratzen da abioan, eta Creelbox-k konponketak azkar kaleratzen ditu YouTube-k zerbait aldatzen duenean. Deskarga batek saio-hasiera behar duenean, Creelbox-k zure Esploratu fitxako saioa erabiltzen du hor saioa hasi baduzu, eta fitxategi bateko edo zure nabigatzaileko cookie-ak erabilgarri daude cookie-en ezarpenetan.",
-  faq_q6: "Zer hizkuntzatan dago eskuragarri Creelbox?",
-  faq_a6:
-    "{{LANG_COUNT}} hizkuntza, kutxatik atera bezala: {{LANG_NAME_LIST}}. Creelbox-k zure sistema eragilearen hizkuntza automatikoki detektatzen du lehen abioan eta edonoiz alda dezakezu tresna-barrako hizkuntza-hautatzailetik. Exekuzio-denborako hizkuntza JSON-a src/shared/i18n/locales/ karpetan dago, eta itzultzaileentzako PO katalogoak i18n/locales/ karpetan — ireki PR bat GitHub-en laguntzeko.",
-  faq_q7: "Beste ezer instalatu behar dut?",
-  faq_a7:
-    "Ez. yt-dlp, ffmpeg eta ffprobe automatikoki deskargatzen dira lehen abioan eta zure makinan gordetzen dira. Ondoren, ez da konfigurazio gehiagorik behar.",
-  faq_q8: "Erreprodukzio-zerrendak edo kanal osoak deskarga ditzaket?",
-  faq_a8:
-    "Bai — bietan. Itsatsi erreprodukzio-zerrenda baten URLa edo kanal baten URLa (adib. `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); aukeratu zenbat sarrera aztertu, eta gero jarri ilaran zerrenda osoa edo aukeratu bideo zehatzak. Data-tarteko iragazkiak laster etorriko dira.",
-  faq_q9: "macOS-ek dio «aplikazioa hondatuta dago» — zer egin?",
-  faq_a9:
-    "Hori macOS Gatekeeper-ek sinatu gabeko aplikazio bat blokeatzea da, ez benetako hondaketa. Ikusi [macOS-en lehen abioa](#macos-first-launch) koarentena garbitzen eta Creelbox abiarazten duten Terminaleko komandoetarako.",
-  faq_q10: "Legezkoa al da YouTube bideoak deskargatzea?",
-  faq_a10:
-    "Zure herrialdearen eta deskargatzen duzunaren araberakoa da. Deskargatu zureak diren edukiak, deskargatzeko lizentzia duten edukiak edo zure herrialdeko legeak kopiatzen uzten dizkizunak bakarrik. Zu zara YouTube-ren [Zerbitzu-baldintzak](https://www.youtube.com/t/terms) eta zure tokiko copyright-legeak betetzearen arduraduna. Ikusi [Erabilera-baldintzak](#terms).",
-  plan_intro: "Oraindik planifikatuta — lehentasun-ordenaren arabera, gutxi gorabehera:",
-  plan_col1: "Eginbidea",
-  plan_col2: "Deskribapena",
-  plan_r1_name: "**Erreprodukzio-zerrenda eta kanal iragazkiak**",
-  plan_r1_desc: "Data-tarteko iragazkiak erreprodukzio-zerrenda edo kanal bat zerrendatzean",
-  plan_r2_name: "**YouTube-ren audio-pisten lehentasunak**",
-  plan_r2_desc:
-    "Ezarri aplikazio osorako ahozko hizkuntza-pistaren lehentasuna, profil bakoitzeko gainidazketekin YouTube-k audio-pista anitz eskaintzen dituenean",
-  plan_r3_name: "**Berreskuratze sendoagoa berriro saiatzean**",
-  plan_r3_desc:
-    "Berriro saiatzeko bide berri bat Interneteko konexio ez-fidagarri edo arazotsuek eten dituzten deskargetarako",
-  plan_r4_name: "**Deskarga-kudeatzaile oso baten panela**",
-  plan_r4_desc:
-    "Bihurtu ilara-panela kudeatzaile oso bat, ilarako elementuen helburuko karpetak aldatzea barne",
-  plan_r5_name: "**Programatutako deskargak**",
-  plan_r5_desc: "Hasi ilara bat ordu jakin batean (gaueko exekuzioak)",
-  plan_r9_name: "**AUR paketea**",
-  plan_r9_desc: "Instalatu Arch Linux eta Omarchy-n `yay -S creelbox-bin` erabiliz",
-  plan_cta:
-    "Eginbide baten ideia duzu? [Ireki eskaera bat](../../issues) — komunitatearen ekarpenek lehentasuna moldatzen dute.",
+  dl_format_col: "Deskarga",
+  dl_notes_col: "Oharrak",
+  dl_win_package_note: "NSIS instalatzaile estandarra (`Setup.exe`) edo instalaziorik gabeko eramangarria (`.exe`).",
+  dl_mac_package_note: "Arrastatu `Applications` karpetara (Apple Silicon eta Intel), edo instalatu Homebrew cask bidez.",
+  dl_linux_package_note: "AppImage (`chmod +x`), Flatpak paketea, edo `.tar.gz` artxibo eramangarria.",
+  dl_cli_summary: "Homebrew eta lerro bakarreko shell instalatzaile-komandoak",
+  dl_grab: "Eskuratu azken bertsioa",
+  dl_win_first_h3: "Windows: lehen abioa",
+  dl_win_smartscreen_intro: "Creelbox oraindik ez dago kode-sinatuta, beraz Windows SmartScreen-ek abisua emango dizu lehen aldian. Aukeratu **More info** (Informazio gehiago), eta gero **Run anyway** (Exekutatu hala ere). Bertsio bakoitzarekin argitaratutako egiaztatze-batuketek fitxategia exekutatu aurretik egiaztatzeko aukera ematen dizute.",
+  dl_macos_first_h3: "macOS: lehen abioa",
+  dl_macos_first: "Homebrew cask-ak hau kudeatzen du zure ordez. `.dmg` fitxategia zuzenean deskargatu baduzu, macOS-ek esango du aplikazioa ezin dela egiaztatu; ireki Finder-etik **Kontrol-klik → Ireki** erabiliz, edo garbitu berrogeialdi-bandera:",
+  dl_linux_first_h3: "Linux: lehen abioa",
+  dl_linux_first: "AppImage-ak exekuzio-baimena behar du (`chmod +x`). Flatpak eta tar.gz eraikinak dauden bezala exekutatzen dira. Wayland-en, Creelbox-k ataria erabiltzen du fitxategi-elkarrizketetarako.",
+  shot_smartscreen_more_alt: "Windows SmartScreen, More info nabarmenduta",
+  shot_smartscreen_run_alt: "Windows SmartScreen, Run anyway nabarmenduta",
+  privacy_h2: "Pribatutasuna",
+  privacy_tip_title: "Diseinuz tokikoa lehenik.",
+  privacy_tip_body: "Creelbox-k ez du erabiltzaile-konturik, iragarkirik edo jarraipenik. Zure deskargak, profilak eta Esploratu nabigatzaile-saioak zure makinan geratzen dira zorrozki.",
+  privacy_1: "**Ezer ez da ateratzen galdetu gabe.** Creelbox-k lehenespenez egiten duen trafiko bakarra zuk zehaztutako guneetara da, eta GitHub-era bere eguneratzeetarako eta exekuzio-denborako `yt-dlp` / `FFmpeg` tresnetarako.",
+  privacy_2: "**Aukerako seinale anonimoa (desaktibatuta lehenespenez):** *Ezarpenak → Portaera* atalean gaitzen bada, eguneroko ping bat bidaltzen du aplikazioaren bertsioa, instalazio-kanala, sistema eragilea, hizkuntza, herrialdea eta motorraren konfigurazio-egoerarekin soilik — **inoiz ez IDak, URLak, bideo-izenburuak edo fitxategi-izenak**.",
+  privacy_3: "**Saio-hasierak bereizita geratzen dira.** Esploratu fitxako saioak diskoan isolatutako nabigatzaile-profil batean bizi dira; Creelbox-k ez ditu inoiz irakurtzen, kopiatzen edo igotzen.",
+  privacy_4: "**Zure liburutegia fitxategi arruntak dira.** Ilararen egoera eta profilak zure erabiltzaile-datuen karpetan daude; ezabatu itzazu eta Creelbox-k ahazten du. *Gorde diagnostiko-fitxategia* aukerak zure sistema eragileko erabiltzaile-izena/bidea kentzen du erregistroak bildu aurretik.",
+  privacy_warn_title: "Kontu-oharra Cookie-ak / Esploratu saio-hasiera erabiltzean:",
+  privacy_warn_body: "YouTube bezalako guneek deskarga-tresnek erabiltzen dituzten cookie-en kontuak markatu — eta batzuetan mugatu — ditzakete. Bideo pribatuetarako edo adin-murrizketadunetarako Esploratu barruan saioa hasten baduzu, erabili bigarren mailako kontu bat ahal denean.",
+  faq_h2: "Galderak",
+  faq_q1: "yt-dlp edo FFmpeg neuk instalatu behar al ditut?",
+  faq_a1: "Ez. Creelbox-k biak eskuratzen ditu lehen abioan eta yt-dlp eguneratuta mantentzen du bere kabuz. FFmpeg behin instalatzen da eta eguneratzeen artean mantentzen da.",
+  faq_q2: "Zergatik nabigatzaile bat deskargatzaile baten barruan?",
+  faq_a2: "Bideo batzuk ikus ditzakeen kontu batentzat bakarrik daudelako, eta bideo bat bilatzea helbidea kopiatzea baino errazagoa delako. Esploratu barruan saioa hasteak esan nahi du Creelbox-k zure bideo pribatuak, Ikusi geroago eta Gustatu zaizkizun bideoak zerrendak eskuratu ditzakeela cookie-fitxategi bat esportatu gabe.",
+  faq_q3: "Bigarren kontu bat ideia ona al da?",
+  faq_a3: "YouTube-rako, bai. Kontu bakar batetik asko deskargatzeak arreta erakar dezake bertara. Creelbox-k bigarren mailako kontu bat iradokitzen du lehen erabileran arrazoi horrengatik, eta aukera zurea da.",
+  faq_q4: "Hautsi egingo al da gune bat aldatzen denean?",
+  faq_a4: "Batzuetan, laburki. yt-dlp da egokitzen dena, eta Creelbox-k automatikoki mantentzen du eguneratuta, beraz haustura gehienak berez konpontzen dira aplikazioa eguneratu gabe.",
+  faq_q5: "Zergatik ez da batzuetan «Irudi onena» (AV1 / VP9) QuickTime-n edo telebista zaharretan erreproduzitzen?",
+  faq_a5: "AV1-ek eta VP9-k kalitate zorrotzena ematen dute fitxategi-tamaina txikienean, eta garbi erreproduzitzen dira VLC, mpv eta nabigatzaile modernoetan. Telebista zaharretan, QuickTime-n edo bideo-editoreetan bateragarritasun bermatua izateko, aukeratu edozein **Smart TV (MP4 · H.264)** profil.",
+  faq_q6: "Audioa bakarrik har dezaket edo abiadura-mugak saihestu erreprodukzio-zerrenda handietan?",
+  faq_a6: "Bai — atera audioa dagoen bezala edo bihurtu MP3, M4A, Opus, WAV edo FLAC formatura azala eta etiketak txertatuta. Erreprodukzio-zerrenda handietarako, mantendu **Deskarga leunak** *Orekatua* edo *Zuhurra* moduan *Ezarpenak → Sarea* atalean eta mantendu *Aldi berako deskargak* baxu (1–2).",
+  faq_q7: "Zenbat hizkuntzatan mintzo da aplikazioa?",
+  faq_a7: "Interfazea {{LANG_COUNT}} hizkuntzatara itzulita dago eta zure sistemarena jarraitzen du lehenespenez.",
+  faq_q8: "Legezkoa al da hau?",
+  faq_a8: "Edukitzeko eskubidea duzun zerbait deskargatzea bada. Ez duzuna deskargatzea ez da, eta ez du tresna batek ere hori aldatzen. Ikusi beheko baldintzak.",
+  trouble_h2: "Zerbait gaizki doanean",
+  trouble_intro: "1. **Ikuskatu errenkadaren erregistroa:** *Deskargak* pantailan, hautatu huts egindako elementua eta ireki **Erregistroak** fitxa eskuineko ikuskatzailean motorraren mezu zehatza ikusteko.\n2. **Gorde diagnostiko-fitxategi bat:** Joan *Ezarpenak → Portaera → Gorde diagnostiko-fitxategia* aukerara bertsioak eta azken erregistroak biltzeko, zure erabiltzaile-karpetaren bidea kenduta.\n3. **Ireki arazo-txosten bat:** Erantsi pakete hori [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) atalean, azkar erreproduzitu eta konpondu ahal izateko.",
+  trouble_terminal_summary: "Abiarazi terminaletik abio-erregistro xehatuak lortzeko (<code>--enable-logging --v=1</code>)",
+  trouble_logs_note: "Erantsi sortutako fitxategia edo terminaleko irteera zure arazo-txostenari.",
+  tech_h2: "Barrualdea",
   tech_content: TECH_CONTENT,
-  support_h2: "Lagundu Creelbox",
-  support_line: "Creelbox doakoa eta GPLv3 lizentziakoa da — iragarkirik, jarraipenik edo ordainpeko mailarik gabe. Denbora aurrezten badizu, garapena lagun dezakezu Bitcoin, Tron edo Ethereum bidez: helbideak [DONATE.md](DONATE.md) fitxategian daude, eta hori da horien iturri ofizial bakarra. Creelbox-k ez dizu inoiz helbiderik bidaliko posta elektronikoz edo mezu zuzenez. Biltegiari izarra ematea, akatsak jakinaraztea eta itzulpenak hobetzea berdin laguntzen dute.",
-  tos_h2: "Erabilera-baldintzak",
-  tos_note:
-    "Creelbox erabilera pertsonal eta pribaturako tresna bat da soilik. Zu zara bakarrik zure deskargek YouTube-ren [Zerbitzu-baldintzak](https://www.youtube.com/t/terms) eta zure jurisdikzioko copyright-legeak betetzen dituztela ziurtatzeko erantzule. Ez erabili Creelbox erabiltzeko eskubiderik ez duzun edukia deskargatzeko, erreproduzitzeko edo banatzeko. Garatzaileak ez dira erantzule erabilera okerragatik.",
-  footer_credit:
-    'GPLv3 · Arreta handiz egina: <a href="https://github.com/MFayizE">@MFayizE</a>',
+  contrib_h2: "Laguntzea",
+  contrib_line: "Akatsen txostenak, itzulpenak ({{LANG_COUNT}} hizkuntza), UI doikuntzak eta pull request-ak ongi etorriak dira. Irakurri [`CONTRIBUTING.md`](CONTRIBUTING.md) konpromiso konbentzionaletarako, aldaketa-erregistroko zatietarako, ingelesezko PR arauetarako eta derrigorrezko egiaztapenetarako, eta [`AGENTS.md`](AGENTS.md) kode-basearen arkitekturarako.",
+  tos_h2: "Erabilera-baldintzak eta lizentzia",
+  tos_note: "Creelbox erabilera pertsonalerako helburu orokorreko mahaigaineko tresna bat da. Harekin zer deskargatzen duzun, eta horretarako eskubidea duzun ala ez, zeuk erantzun behar duzu — gunearen baldintzak eta bizi zaren tokiko copyright-legea barne. Ez erabili eskubiderik ez duzun lanak kopiatzeko edo birbanatzeko; egileek ez dute erantzukizunik onartzen erabilera okerragatik.",
+  license_h2: "Lizentzia",
+  license_note: "[**GNU General Public License v3.0 edo berriagoa (GPLv3)**](LICENSE) lizentziapean argitaratua — librea, kode irekikoa eta zurea betiko. Creelbox Antonio Orionus-en GPLv3 proiektu baten adarkadura gisa hasi zen, zeinaren copyright-oharrak `LICENSE` eta `THIRD_PARTY_NOTICES.txt` fitxategietan mantentzen diren lizentzia horrek eskatzen duen bezala; Creelbox ez da proiektu hori, ez darama haren markarik, eta ez du haren egileak babesten edo laguntzen. Hemengo akatsak [biltegi honetan](https://github.com/MFayizE/Creelbox/issues) jakinarazi behar dira.",
+  back_to_top: "↑ Itzuli gora",
+  footer_credit: "GPLv3 · Egilea: <a href=\"https://github.com/MFayizE\">@MFayizE</a>",
 };
