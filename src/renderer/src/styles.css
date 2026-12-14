@@ -515,33 +515,8 @@ body {
 	border-bottom: 0;
 }
 
-/* The queue's two columns: the table takes what is left, the inspector is a
-   fixed reading width. Under 1100px the inspector would squeeze the table past
-   usefulness, so it folds away and the row's own expander carries the detail. */
-/* The wizard's three columns: the steps you are walking, the step itself, and
-   what the run will do. Below 1280px the summary folds away (the Review step
-   says the same thing in full), and below 1000px the steps fold too -- the
-   step's own Back button is the way out at that width. */
-.console-three {
-	grid-template-columns: 208px minmax(0, 1fr) 320px;
-	min-height: 0;
-}
-@media (width < 1280px) {
-	.console-three {
-		grid-template-columns: 208px minmax(0, 1fr);
-	}
-	.console-three > .console-side {
-		display: none;
-	}
-}
-@media (width < 1000px) {
-	.console-three {
-		grid-template-columns: minmax(0, 1fr);
-	}
-	.console-three > .console-nav {
-		display: none;
-	}
-}
+/* Desktop Live Blueprint column uses `.console-side`. Below 1020px it moves
+   into the header Sheet drawer so narrow windows keep the stage full-width. */
 
 /* Settings: its sections down the inside edge, the sections themselves beside
    them. Below 900px the nav folds away and the sections run on, each under its
@@ -736,6 +711,16 @@ body {
 	background: var(--wizard-divider) !important;
 }
 
+.bp-pill-overlay {
+	background: rgba(7, 27, 24, 0.88);
+	color: #a7ff00;
+	border-color: rgba(167, 255, 0, 0.45);
+}
+
+.wizard-launch-banner {
+	background: var(--active-card-fill);
+}
+
 @utility wizard-summary-surface {
 	position: relative;
 	overflow: hidden;
@@ -923,7 +908,7 @@ tbody:has(> .queue-manager-row-selected) > .queue-row-continuation {
 	}
 }
 .wizard-step {
-	--wizard-column: 72rem;
+	--wizard-column: 55rem;
 	animation: fade-slide-in 0.2s cubic-bezier(0.4, 0, 0.2, 1) both;
 	flex: 1;
 	display: flex;

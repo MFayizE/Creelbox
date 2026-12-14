@@ -97,7 +97,7 @@ test('Explore escalation signs in only the download that needs an account', asyn
 
 		await clickContinue(page)
 		await expect(page.locator('[data-testid="step-playlist-presets"]')).toBeVisible()
-		await page.getByRole('button', {name: /skip to confirm/i}).click()
+		await page.getByTestId('btn-skip-to-confirm').click()
 		await expect(page.locator('[data-testid="step-confirm"]')).toBeVisible()
 		const queuedAt = Date.now()
 		await page.locator('[data-testid="btn-add-to-queue"]').click()

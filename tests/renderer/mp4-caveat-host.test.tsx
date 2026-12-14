@@ -5,7 +5,7 @@ import {selectionSourceFromOptions} from '@shared/ytdlp/optionSelectionSource.js
 import {defaultAppSettings} from '@shared/constants.js'
 import type {FormatOption} from '@shared/types.js'
 import {useAppStore} from '@renderer/store/useAppStore.js'
-import {StepReview} from '@renderer/components/wizard/StepReview.js'
+import {StepConfirm} from '@renderer/components/wizard/StepConfirm.js'
 import {FormatFooterWarnings} from '@renderer/components/wizard/format/FormatFooterWarnings.js'
 import {buildMockAppApi} from '../shared/mockAppApi.js'
 
@@ -41,6 +41,7 @@ beforeEach(() => {
 	useAppStore.setState({
 		settings: defaultAppSettings('/downloads'),
 		wizardMode: 'single',
+		wizardStep: 'confirm',
 		wizardFormats: FORMATS,
 		wizardFormatSelection: selectionSourceFromOptions(FORMATS),
 		wizardSubtitles: {},
@@ -65,9 +66,9 @@ async function probeAnswered(): Promise<void> {
 	await act(async () => undefined)
 }
 
-describe('Review — MP4 caveat', () => {
+describe('Save & Queue — MP4 caveat', () => {
 	it('warns about VP9 in an MP4 on a Mac, even one that decodes AV1', async () => {
-		render(<StepReview />)
+		render(<StepConfirm />)
 		await probeAnswered()
 
 		expect(screen.getByTestId('review-mp4-caveat')).toHaveTextContent("VP9 in an MP4 won't play video in QuickTime.")
@@ -75,7 +76,7 @@ describe('Review — MP4 caveat', () => {
 
 	it('says nothing about AV1 on a Mac whose chip decodes it', async () => {
 		useAppStore.setState({selectedVideoFormatId: AV1.formatId})
-		render(<StepReview />)
+		render(<StepConfirm />)
 		await probeAnswered()
 
 		expect(screen.queryByTestId('review-mp4-caveat')).not.toBeInTheDocument()
@@ -83,7 +84,7 @@ describe('Review — MP4 caveat', () => {
 
 	it('says nothing on Windows, which has no QuickTime', () => {
 		window.platform = 'win32'
-		render(<StepReview />)
+		render(<StepConfirm />)
 
 		expect(screen.queryByTestId('review-mp4-caveat')).not.toBeInTheDocument()
 	})

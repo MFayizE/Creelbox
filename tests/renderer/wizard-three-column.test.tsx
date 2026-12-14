@@ -3,39 +3,37 @@ import {beforeEach, describe, expect, it} from 'vite-plus/test'
 import {WizardPanel} from '@renderer/components/layout/WizardPanel.js'
 import {useAppStore} from '@renderer/store/useAppStore.js'
 
-// The wizard is three columns: the steps you are walking, the step itself, and
-// what the run will do. The steps used to be an indicator that could only be
-// read; they are a nav now, and `goToStep` is what keeps it honest -- it
-// refuses anything ahead of where you are.
-describe('Console wizard', () => {
+describe('Redesigned wizard shell', () => {
 	beforeEach(() => {
-		useAppStore.setState({wizardStep: 'formats', wizardMode: 'single', wizardTitle: 'Sintel', wizardUrl: 'https://www.youtube.com/watch?v=x'})
+		useAppStore.setState({wizardStep: 'formats', wizardMode: 'single', wizardMediaKind: 'video', selectedVideoFormatId: '137', audioSelection: {kind: 'native', formatId: '140'}, wizardOutputDir: '/downloads', wizardFilenameTemplate: '{title}', wizardTitle: 'Sintel', wizardUrl: 'https://www.youtube.com/watch?v=x'})
 	})
 
-	it('walks the steps down the side, not across the top', () => {
+	it('renders the horizontal stepper header alongside a back-to-home action', () => {
 		render(<WizardPanel />)
 
-		expect(screen.getByTestId('wizard-steps')).toBeInTheDocument()
-		expect(screen.queryByTestId('step-indicator')).not.toBeInTheDocument()
+		expect(screen.getByTestId('wizard-header-back')).toBeInTheDocument()
+		const stepper = screen.getByTestId('wizard-steps')
+		expect(stepper).toBeInTheDocument()
+		expect(stepper.querySelectorAll('[data-section-nav-item]')).toHaveLength(3)
+		expect(screen.getByTestId('wizard-blueprint-trigger')).toBeInTheDocument()
 	})
 
-	it('offers a way back to a step already passed, and none to one ahead', () => {
+	it('marks completed steps done and allows navigating across unlocked steps', () => {
+		useAppStore.setState({wizardStep: 'options'})
 		render(<WizardPanel />)
 
-		const nav = screen.getByTestId('wizard-steps')
-		const items = [...nav.querySelectorAll<HTMLButtonElement>('[data-section-nav-item]')]
-		expect(items.length).toBeGreaterThan(1)
-		// Everything from the current step onward is unreachable; the step's own
-		// controls move you forward, never the nav.
-		const current = items.findIndex(item => item.getAttribute('aria-current') === 'step')
-		expect(current).toBeGreaterThanOrEqual(0)
-		for (const [index, item] of items.entries()) expect(item.disabled).toBe(index >= current)
+		const items = [...screen.getByTestId('wizard-steps').querySelectorAll<HTMLButtonElement>('[data-section-nav-item]')]
+		expect(items[0]).toHaveAttribute('data-done')
+		expect(items[1]).toHaveAttribute('aria-current', 'step')
+		expect(items[0].disabled).toBe(false)
+		expect(items[2].disabled).toBe(false)
 	})
 
-	it('says what the run will do, and what is still undecided', () => {
+	it('renders the live Blueprint summary in both single and playlist modes', () => {
 		render(<WizardPanel />)
 
 		expect(screen.getByTestId('wizard-summary')).toBeInTheDocument()
-		expect(screen.getByTestId('wizard-summary-subtitles')).toHaveTextContent('Not set')
+		expect(screen.getByTestId('wizard-summary-subtitles')).toHaveTextContent('Off')
+		expect(screen.getByTestId('blueprint-queue-now')).toBeInTheDocument()
 	})
 })

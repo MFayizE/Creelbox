@@ -3,18 +3,14 @@ import {useShallow} from 'zustand/react/shallow'
 import {useTranslation} from 'react-i18next'
 import {Clapperboard, Download, FileText, FolderOpen, House, Image, Monitor, Music, type LucideIcon} from 'lucide-react'
 import {useAppStore} from '../../store/useAppStore.js'
-import {Button} from '../ui/button.js'
-import {WizardFooter} from './WizardFooter.js'
 import {FieldError, FieldGroup} from '../ui/field.js'
 import {Input} from '../ui/input.js'
+import {Separator} from '../ui/separator.js'
 import {ToggleGroup} from '../ui/toggle-group.js'
 import {OptionCard} from '../shared/OptionCard.js'
 import {cn, formatHomeRelativePath} from '@renderer/lib/utils.js'
 import {isValidSubfolder} from '@renderer/lib/path.js'
-import {VideoSummaryCard} from '../shared/VideoSummaryCard.js'
-import {SectionLabel} from '../shared/SectionLabel.js'
 import {SettingSwitch} from '../shared/SettingSwitch.js'
-import {folderSelectionInvalid} from '../../store/wizard/singleDownloadReadiness.js'
 
 interface Location {
 	id: string
@@ -30,12 +26,10 @@ function matchLocation(dir: string, locations: Location[]): string {
 
 function LocationOption({loc, path, full}: {loc: Location; path: string | null; full: boolean}): ReactNode {
 	const Icon = loc.icon
-	return <OptionCard value={loc.id} orientation="horizontal" icon={<Icon aria-hidden />} title={loc.label} meta={path} className={cn(full && 'col-span-2')} />
+	return <OptionCard value={loc.id} orientation="horizontal" icon={<Icon aria-hidden />} title={loc.label} meta={path} className={cn(full && 'sm:col-span-2')} />
 }
 
-// Where the file lands: location cards, a custom folder, the subfolder. The
-// batch wizard's Folder step remembers the pick as the global download folder;
-// a single-video Review row (`persist` false) changes this download only.
+// Where the file lands: preset location cards, custom folder chooser, and subfolder.
 export function FolderFields({persist}: {persist: boolean}): ReactNode {
 	const {t} = useTranslation()
 	const {wizardOutputDir, commonPaths, setWizardOutputDir, wizardSubfolderEnabled, wizardSubfolderName, setWizardSubfolderEnabled, setWizardSubfolderName} = useAppStore(
@@ -86,30 +80,31 @@ export function FolderFields({persist}: {persist: boolean}): ReactNode {
 		return formatHomeRelativePath(loc.path, commonPaths)
 	}
 
+	const customFullRow = presets.length % 2 === 0
+
 	return (
-		<div className="flex flex-col gap-4">
-			<div className="flex flex-col gap-1.5">
-				<SectionLabel>{t('wizard.folder.heading')}</SectionLabel>
-				<ToggleGroup
-					value={[selectedId]}
-					onValueChange={values => {
-						const next = values[0]
-						const loc = locations.find(location => location.id === next)
-						if (loc) void handleSelect(loc)
-					}}
-					spacing={1}
-					className="grid w-full grid-cols-2 items-stretch"
-					aria-label={t('wizard.folder.heading')}
-				>
-					{presets.map(loc => (
-						<LocationOption key={loc.id} loc={loc} path={displayPath(loc)} full={false} />
-					))}
-					<LocationOption loc={custom} path={displayPath(custom)} full />
-				</ToggleGroup>
-			</div>
+		<div className="flex flex-col gap-3.5">
+			<ToggleGroup
+				value={[selectedId]}
+				onValueChange={values => {
+					const next = values[0]
+					const loc = locations.find(location => location.id === next)
+					if (loc) void handleSelect(loc)
+				}}
+				spacing={2}
+				className="grid w-full grid-cols-1 items-stretch gap-2 sm:grid-cols-2"
+				aria-label={t('wizard.folder.heading')}
+			>
+				{presets.map(loc => (
+					<LocationOption key={loc.id} loc={loc} path={displayPath(loc)} full={false} />
+				))}
+				<LocationOption loc={custom} path={displayPath(custom)} full={customFullRow} />
+			</ToggleGroup>
+
+			<Separator className="my-0.5" />
 
 			<FieldGroup className="gap-2">
-				<SettingSwitch id="folder-subfolder-toggle" label={t('wizard.folder.subfolder.toggle')} checked={wizardSubfolderEnabled} onCheckedChange={setWizardSubfolderEnabled} />
+				<SettingSwitch id="folder-subfolder-toggle" label={t('wizard.folder.subfolder.toggle')} description={t('wizard.folder.subfolder.hint')} checked={wizardSubfolderEnabled} onCheckedChange={setWizardSubfolderEnabled} />
 				<Input
 					type="text"
 					value={wizardSubfolderName}
@@ -121,37 +116,6 @@ export function FolderFields({persist}: {persist: boolean}): ReactNode {
 				/>
 				{wizardSubfolderEnabled && wizardSubfolderName.trim() !== '' && !isValidSubfolder(wizardSubfolderName) ? <FieldError>{t('wizard.folder.subfolder.invalid')}</FieldError> : null}
 			</FieldGroup>
-		</div>
-	)
-}
-
-export function StepFolderConfirm(): ReactNode {
-	const {t} = useTranslation()
-	const {wizardOutputDir, wizardThumbnail, wizardTitle, wizardDuration, wizardWebpageUrl, advance, back, wizardSubfolderEnabled, wizardSubfolderName} = useAppStore(
-		useShallow(state => ({
-			wizardOutputDir: state.wizardOutputDir,
-			wizardThumbnail: state.wizardThumbnail,
-			wizardTitle: state.wizardTitle,
-			wizardDuration: state.wizardDuration,
-			wizardWebpageUrl: state.wizardWebpageUrl,
-			advance: state.advance,
-			back: state.back,
-			wizardSubfolderEnabled: state.wizardSubfolderEnabled,
-			wizardSubfolderName: state.wizardSubfolderName
-		}))
-	)
-	return (
-		<div className="wizard-step wizard-step-column flex flex-col gap-4" data-testid="step-folder">
-			<VideoSummaryCard thumbnail={wizardThumbnail} title={wizardTitle} duration={wizardDuration} webpageUrl={wizardWebpageUrl} />
-			<FolderFields persist />
-			<WizardFooter>
-				<Button variant="outline" type="button" onClick={back}>
-					{t('common.back')}
-				</Button>
-				<Button variant="glow" type="button" onClick={advance} disabled={folderSelectionInvalid(wizardOutputDir, wizardSubfolderEnabled, wizardSubfolderName)}>
-					{t('common.continue')}
-				</Button>
-			</WizardFooter>
 		</div>
 	)
 }

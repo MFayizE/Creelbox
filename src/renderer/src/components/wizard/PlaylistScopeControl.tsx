@@ -1,11 +1,12 @@
 import {useState, type ReactNode} from 'react'
 import {useShallow} from 'zustand/react/shallow'
-import {SlidersHorizontal} from 'lucide-react'
+import {Play, SlidersHorizontal} from 'lucide-react'
 import type {TFunction} from 'i18next'
 import {useTranslation} from 'react-i18next'
 import {playlistScopeSchema, PLAYLIST_PROBE_LIMIT_MAX, PLAYLIST_PROBE_LIMIT_MIN} from '@shared/schemas.js'
 import type {PlaylistScope} from '@shared/types.js'
 import {resolvePlaylistProbeLimit} from '@shared/networkPacing.js'
+import {classifyUrlIntent} from '@shared/urlIntent.js'
 import {useAppStore} from '../../store/useAppStore.js'
 import {Alert, AlertDescription} from '../ui/alert.js'
 import {Button} from '../ui/button.js'
@@ -26,6 +27,7 @@ interface PlaylistScopeControlProps {
 	applyLabel?: string
 	pendingLabel?: string
 	disabled?: boolean
+	extraActions?: ReactNode
 }
 
 function scopeSummary(scope: PlaylistScope, appLimit: number, t: TFunction): string {
@@ -39,9 +41,9 @@ function errorMessage(error: unknown): string {
 }
 
 // react-doctor-disable-next-line react-doctor/prefer-useReducer -- independent dialog draft fields are clearer as local state than reducer actions here
-export function PlaylistScopeControl({onApplyScope, applyLabel, pendingLabel, disabled = false}: PlaylistScopeControlProps): ReactNode {
+export function PlaylistScopeControl({onApplyScope, applyLabel, pendingLabel, disabled = false, extraActions}: PlaylistScopeControlProps): ReactNode {
 	const {t} = useTranslation()
-	const {playlistScope, setPlaylistScope, settings} = useAppStore(useShallow(state => ({playlistScope: state.playlistScope, setPlaylistScope: state.setPlaylistScope, settings: state.settings})))
+	const {playlistScope, setPlaylistScope, settings, wizardUrl, answerVideoListLink} = useAppStore(useShallow(state => ({playlistScope: state.playlistScope, setPlaylistScope: state.setPlaylistScope, settings: state.settings, wizardUrl: state.wizardUrl, answerVideoListLink: state.answerVideoListLink})))
 	const appLimit = resolvePlaylistProbeLimit(settings?.common)
 	const [open, setOpen] = useState(false)
 	const [applying, setApplying] = useState(false)
@@ -50,6 +52,8 @@ export function PlaylistScopeControl({onApplyScope, applyLabel, pendingLabel, di
 	const [fromDraft, setFromDraft] = useState(playlistScope.items.kind === 'range' ? String(playlistScope.items.from) : '1')
 	const [toDraft, setToDraft] = useState(playlistScope.items.kind === 'range' ? String(playlistScope.items.to) : String(appLimit))
 	const [applyError, setApplyError] = useState<string | null>(null)
+
+	const isVideoInList = classifyUrlIntent(wizardUrl).kind === 'mixed'
 
 	function syncDraftsFromScope(): void {
 		setMode(playlistScope.items.kind)
@@ -96,28 +100,31 @@ export function PlaylistScopeControl({onApplyScope, applyLabel, pendingLabel, di
 	}
 
 	return (
-		<section className="rounded-md border border-border-strong bg-card/40 px-3 py-2.5" data-testid="playlist-scope-control">
-			<div className="flex items-center gap-3">
+		<section className="rounded-xl border border-border bg-secondary px-3 py-2.5" data-testid="playlist-scope-control">
+			<div className="flex flex-wrap items-center justify-between gap-2.5">
 				<div className="min-w-0 flex-1">
 					<SectionLabel>{t('wizard.url.playlistScope.label')}</SectionLabel>
-					<p className="mt-1 truncate text-xs text-foreground" data-testid="playlist-scope-summary">
+					<p className="mt-0.5 truncate text-xs font-semibold text-foreground" data-testid="playlist-scope-summary">
 						{scopeSummary(playlistScope, appLimit, t)}
 					</p>
 				</div>
-				<Button
-					type="button"
-					size="sm"
-					variant="outline"
-					onClick={() => {
-						syncDraftsFromScope()
-						setOpen(true)
-					}}
-					data-testid="playlist-scope-change"
-					disabled={disabled || applying}
-				>
-					<SlidersHorizontal data-icon="inline-start" />
-					{t('wizard.url.playlistScope.change')}
-				</Button>
+				<div className="flex flex-wrap items-center gap-1.5">
+					<Button
+						type="button"
+						size="xs"
+						variant="outline"
+						onClick={() => {
+							syncDraftsFromScope()
+							setOpen(true)
+						}}
+						data-testid="playlist-scope-change"
+						disabled={disabled || applying}
+					>
+						<SlidersHorizontal data-icon="inline-start" aria-hidden />
+						{t('wizard.url.playlistScope.change')}
+					</Button>
+					{extraActions}
+				</div>
 			</div>
 
 			<Dialog open={open} onOpenChange={setOpen}>
@@ -173,16 +180,35 @@ export function PlaylistScopeControl({onApplyScope, applyLabel, pendingLabel, di
 						) : null}
 					</div>
 
-					<DialogFooter>
-						<Button type="button" variant="ghost" onClick={resetDrafts} data-testid="playlist-scope-reset">
-							{t('wizard.url.playlistScope.reset')}
-						</Button>
-						<Button type="button" variant="outline" onClick={() => setOpen(false)}>
-							{t('wizard.url.playlistScope.cancel')}
-						</Button>
-						<Button type="button" onClick={() => void applyScope()} disabled={!parsedScope || applying} data-testid="playlist-scope-apply">
-							{applying ? (pendingLabel ?? t('wizard.url.playlistScope.reloading')) : (applyLabel ?? t('wizard.url.playlistScope.apply'))}
-						</Button>
+					<DialogFooter className="flex-wrap gap-2 sm:justify-between">
+						<div className="flex flex-wrap items-center gap-1.5">
+							{isVideoInList ? (
+								<Button
+									type="button"
+									variant="outline"
+									size="sm"
+									onClick={() => {
+										setOpen(false)
+										void answerVideoListLink(wizardUrl, 'wizard', {kind: 'video'})
+									}}
+									data-testid="playlist-scope-just-video"
+								>
+									<Play className="size-3" aria-hidden />
+									<span>{t('wizard.listPrompt.videoLabel')}</span>
+								</Button>
+							) : null}
+							<Button type="button" variant="ghost" size="sm" onClick={resetDrafts} data-testid="playlist-scope-reset">
+								{t('wizard.url.playlistScope.reset')}
+							</Button>
+						</div>
+						<div className="flex items-center gap-2">
+							<Button type="button" variant="outline" size="sm" onClick={() => setOpen(false)}>
+								{t('wizard.url.playlistScope.cancel')}
+							</Button>
+							<Button type="button" variant="glow" size="sm" onClick={() => void applyScope()} disabled={!parsedScope || applying} data-testid="playlist-scope-apply">
+								{applying ? (pendingLabel ?? t('wizard.url.playlistScope.reloading')) : (applyLabel ?? t('wizard.url.playlistScope.apply'))}
+							</Button>
+						</div>
 					</DialogFooter>
 				</DialogContent>
 			</Dialog>

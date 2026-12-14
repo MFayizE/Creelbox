@@ -208,6 +208,7 @@ export interface ProbeOrchestratorSlice {
 	setPlaylistSortMode: (mode: PlaylistSortMode) => void
 	enterMultiProfileMode: () => void
 	exitMultiProfileMode: () => void
+	commitInlineProfiles: () => void
 	assignPlaylistProfile: (itemIds: string[], ref: DownloadProfileRef) => void
 	resetPlaylistProfile: (itemIds: string[]) => void
 	removePlaylistItems: (itemIds: string[]) => void

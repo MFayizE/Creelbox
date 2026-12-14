@@ -1038,6 +1038,31 @@
 		"vp9": "VP9 first"
 	},
 	"wizard": {
+		"blueprint": {
+			"batchFootnote": "Each video resolves your chosen tier independently",
+			"collagePill": "{{selected}} / {{total}} videos",
+			"downloadNow": "Download Now",
+			"items": "Items",
+			"itemsCount": "{{selected}} of {{total}} videos",
+			"loadedCount": "Playlist ({{count}} loaded)",
+			"mixedProfiles": "Mixed profiles ({{count}})",
+			"none": "None",
+			"noneSelected": "None selected",
+			"off": "Off",
+			"perItem": "Per item",
+			"perProfileFolders": "Each profile's folder",
+			"pillWithSize": "Blueprint · {{size}}",
+			"probedReady": "Probed & ready",
+			"queueNowCount_one": "Queue {{count}} Item Now",
+			"queueNowCount_other": "Queue {{count}} Items Now",
+			"sbChapters": "Chapters",
+			"sbRemove": "Remove",
+			"sbWithCount": "{{mode}} ({{count}})",
+			"singleFootnote": "Uses your chosen format and save options",
+			"singleItem": "1 video",
+			"singleTag": "Single",
+			"trigger": "Blueprint"
+		},
 		"bulk": {
 			"title": "Bulk URLs"
 		},
@@ -1059,15 +1084,14 @@
 			"labelSize": "Size",
 			"labelSubtitles": "Subtitles",
 			"labelVideo": "Video",
-			"landIn": "Your file will land in",
 			"landInMultiProfile_one": "It'll land in the destination below",
 			"landInMultiProfile_other": "They'll land in the {{count}} destinations below",
 			"nothingToDownload": "The Subtitles only profile is active but no subtitle language is selected — nothing will be downloaded.",
 			"profileBreakdownCount_one": "{{count}} item",
 			"profileBreakdownCount_other": "{{count}} items",
 			"profileBreakdownHeading": "Profiles in this batch",
-			"pullIt": "Pull it! ↓",
-			"pullItTooltip": "Skips the queue — starts now, runs alongside other active downloads",
+			"queueCountButton_one": "Queue {{count}} Item",
+			"queueCountButton_other": "Queue {{count}} Items",
 			"readyHeadline": "Ready to pull it in!",
 			"sizeUnknown": "Unknown",
 			"subtitleEmbedAudioOnly": "Subtitle embed changed to sidecar — audio tracks do not support embedded subtitle streams.",
@@ -1085,11 +1109,16 @@
 			"music": "Music",
 			"pictures": "Pictures",
 			"subfolder": {
+				"hint": "Keeps playlists and batches cleanly organized",
 				"invalid": "Folder name has invalid characters",
 				"placeholder": "e.g. lectures",
 				"toggle": "Save inside subfolder"
 			},
 			"videos": "Movies"
+		},
+		"footer": {
+			"skipToSave": "Skip to Save & Queue",
+			"stepProgress": "Step {{current}} of {{total}}"
 		},
 		"formats": {
 			"audio": "Audio",
@@ -1258,8 +1287,6 @@
 				"reset": "WebM can't hold {{codec}}, so the file type went back to Auto."
 			},
 			"sizeUnknown": "Size unknown",
-			"skipToConfirm": "Skip to confirm",
-			"skipToConfirmTooltip": "Uses your saved preferences for all remaining steps. To change a setting, continue step by step instead — your choice will be saved for next time.",
 			"sniffing": "Sniffing out the best formats for you…",
 			"table": {
 				"bitrate": "Bitrate",
@@ -1276,6 +1303,10 @@
 			"total": "Total",
 			"video": "Video",
 			"withAudio": "with audio"
+		},
+		"header": {
+			"backToExplore": "Explore",
+			"backToUrlDeck": "URL Deck"
 		},
 		"listPrompt": {
 			"backgroundHint": "With {{profileName}}. If it has more than {{count}} videos, Downloads asks how many.",
@@ -1311,6 +1342,10 @@
 			"videoLabel": "Just this video",
 			"videoPickHint": "Set up only the video you opened. The list isn't loaded.",
 			"withProfile": "With {{profileName}}"
+		},
+		"options": {
+			"outputTitle": "Output & Metadata Options",
+			"sponsorBlockTitle": "SponsorBlock Filtering"
 		},
 		"output": {
 			"embedChapters": {
@@ -1394,10 +1429,8 @@
 			"durationUnknown": "live",
 			"heading": "Playlist items",
 			"headingGeneric": "Videos to download",
-			"itemCountAudio_one": "{{count}} track",
-			"itemCountAudio_other": "{{count}} tracks",
-			"itemCountBulk_one": "{{count}} URL",
-			"itemCountBulk_other": "{{count}} URLs",
+			"inlineBatchDefault": "Batch default",
+			"inlineProfilesToggle": "Inline per-item profiles",
 			"itemCount_one": "{{count}} video",
 			"itemCount_other": "{{count}} videos",
 			"loadingItems": "Fetching playlist…",
@@ -1417,6 +1450,7 @@
 			"probeLimitAlertTitle": "Playlist scan is capped",
 			"probeLimitAlertTitleGeneric": "Scan is capped",
 			"rangeApply": "Apply range",
+			"rangeApplyShort": "Apply",
 			"rangeFrom": "From",
 			"rangeTo": "To",
 			"removeFromListCount_one": "Remove {{count}} from list",
@@ -1424,11 +1458,16 @@
 			"removedCount_one": "{{count}} removed",
 			"removedCount_other": "{{count}} removed",
 			"restore": "Restore",
+			"rowSelectionTip": "Tip: Click any row to toggle selection",
+			"searchClear": "Clear search",
+			"searchEmptyDesc": "Try another keyword or clear the filter to show all loaded items.",
+			"searchEmptyTitle": "No matching items",
+			"searchPlaceholder": "Filter playlist tracks by song, artist, or URL…",
 			"selectAll": "Select all",
 			"selectNone": "Select none",
-			"selectedCount_one": "{{count}} selected",
-			"selectedCount_other": "{{count}} selected",
+			"selectedTotalTag": "{{selected}} of {{total}} selected",
 			"sortApi": "Playlist order",
+			"sortDurationAsc": "Shortest",
 			"sortFetchingDates": "Fetching upload dates…",
 			"sortLabel": "Sort",
 			"sortUploadAsc": "Oldest first",
@@ -1447,6 +1486,7 @@
 			"heading": "Pick quality for the batch",
 			"itemCount_one": "{{count}} item",
 			"itemCount_other": "{{count}} items",
+			"selectedCount": "{{count}} selected",
 			"subhead": "Each video resolves the chosen tier independently — heterogeneous playlists work without surprises."
 		},
 		"playlistProfiles": {
@@ -1639,10 +1679,6 @@
 				"sponsorBlock": "SponsorBlock",
 				"subtitles": "subtitles"
 			},
-			"callout": {
-				"body": "Subtitles, SponsorBlock, extras like the thumbnail, folder and file name used to be separate steps. Click a row to change it.",
-				"title": "All the other settings are on this page now"
-			},
 			"changeFormat": "Change format",
 			"changed": "Changed from {{profile}}: {{areas}}. Applies to this download only.",
 			"changedFrom": "Changed from {{profile}}:",
@@ -1659,7 +1695,6 @@
 				"sponsorBlock": "SponsorBlock",
 				"subtitles": "Subtitles"
 			},
-			"rowsHeading": "Everything else",
 			"save": {
 				"action": "Save profile",
 				"description": "Keeps these settings as a profile you can pick next time. Your Quick Download profile stays the same.",
@@ -1712,18 +1747,20 @@
 		"steps": {
 			"confirm": "Confirm",
 			"folder": "Save",
+			"formatAndQuality": "Format & Quality",
 			"formats": "Format",
+			"options": "SponsorBlock & Output",
 			"output": "Output",
 			"playlistItems": "Playlist",
 			"playlistItemsGeneric": "Videos",
 			"playlistPresets": "Quality",
 			"playlistProfiles": "Profiles",
 			"review": "Review",
+			"saveAndQueue": "Save & Queue",
 			"sponsorblock": "SponsorBlock",
 			"subtitles": "Subtitles",
 			"url": "URL"
 		},
-		"stepsHeading": "Steps",
 		"stepsNav": "Download steps",
 		"subtitles": {
 			"autoAssNote": "Auto-captions will be saved as SRT instead of ASS — for YouTube videos they're cleaned of rolling-cue duplication, which our ASS converter can't replicate yet.",
@@ -1761,7 +1798,7 @@
 			"untitled": "Not probed yet"
 		},
 		"tabsNavAria": "Download profile navigation",
-		"title": "Download",
+		"title": "Interactive Download",
 		"url": {
 			"autoRemoveCompleted": {
 				"description": "Takes a download off the Downloads list a few seconds after it finishes. The files stay in your folder; failed and cancelled downloads stay in the list.",

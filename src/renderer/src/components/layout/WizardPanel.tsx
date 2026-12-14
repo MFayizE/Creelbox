@@ -1,26 +1,30 @@
 import {Suspense, useEffect, useMemo, useRef, useState, type ReactNode} from 'react'
 import {useTranslation} from 'react-i18next'
+import {useShallow} from 'zustand/react/shallow'
+import {humanSize} from '@shared/format.js'
 import {useAppStore} from '../../store/useAppStore.js'
 import {STEP_REGISTRY} from '../wizard/stepRegistry.js'
-import {buildWizardStepGraph, visibleWizardSteps} from '../../store/wizard/wizardStepGraph.js'
+import {buildWizardStepGraph, visibleWizardSteps, type VisibleWizardStep} from '../../store/wizard/wizardStepGraph.js'
+import {estimateBatchSizeBytes} from '../../store/wizard/batchEstimate.js'
+import {selectWizardReviewState} from '../../store/wizard/wizardReviewState.js'
+import {useFormatSelectionView} from '../../store/formatSelectionView.js'
+import {singleDownloadBlocker} from '../../store/wizard/singleDownloadReadiness.js'
 import {StepError} from '../wizard/StepError.js'
 import {MixedUrlPromptDialog} from '../wizard/MixedUrlPromptDialog.js'
 import {cn} from '@renderer/lib/utils.js'
-import {TopBar} from './TopBar.js'
 import {collectionKindForWizardUrls} from '../../store/wizard/collectionKind.js'
-import {Check} from 'lucide-react'
-import {SectionNav} from '../console/SectionNav.js'
-import {WizardSummary} from '../wizard/WizardSummary.js'
-import {Card} from '../ui/card.js'
+import {WizardHeader} from '../wizard/WizardHeader.js'
+import {WizardSummary, WizardSummaryContent} from '../wizard/WizardSummary.js'
+import {Sheet, SheetContent, SheetHeader, SheetTitle} from '../ui/sheet.js'
 
-// The wizard lives on the same glass stage as the tabs. Overflow stays visible
-// so each step's sticky footer can pin to the scrollport while the step scrolls.
+// Stage sits directly on the canvas wash; each step supplies rounded cards and
+// the sticky footer rests flush on the bottom of the scrollport.
 function WizardStage({enabled, children}: {enabled: boolean; children: ReactNode}): ReactNode {
 	if (!enabled) return children
 	return (
-		<Card variant="glass" data-wizard-stage="" className="flex-1 gap-0 overflow-visible px-6 pt-5 pb-0">
+		<div data-wizard-stage="" className="flex flex-1 flex-col overflow-visible px-4 pt-4 pb-0 sm:px-6 sm:pt-5">
 			{children}
-		</Card>
+		</div>
 	)
 }
 
@@ -29,77 +33,116 @@ function WizardStepFallback(): ReactNode {
 }
 
 export function WizardPanel(): ReactNode {
-	const {t} = useTranslation()
-	const wizardStep = useAppStore(s => s.wizardStep)
-	const wizardMode = useAppStore(s => s.wizardMode)
-	const wizardUrl = useAppStore(s => s.wizardUrl)
-	const wizardWebpageUrl = useAppStore(s => s.wizardWebpageUrl)
-	const playlistSelection = useAppStore(s => s.playlistSelection)
-	const wizardExtractor = useAppStore(s => s.wizardExtractor)
-	const multiProfileMode = useAppStore(s => s.multiProfileMode)
-	const goToStep = useAppStore(s => s.goToStep)
+	const {t, i18n} = useTranslation()
+	const {wizardStep, wizardOrigin, wizardMode, wizardUrl, wizardWebpageUrl, playlistSelection, wizardExtractor, multiProfileMode, wizardMediaKind, selectedPlaylistItemIds, playlistProbeLoading, playlistScopeReloading, goToStep, reset, cancelWizardProbe, formatsLoading} = useAppStore(
+		useShallow(state => ({
+			wizardStep: state.wizardStep,
+			wizardOrigin: state.wizardOrigin,
+			wizardMode: state.wizardMode,
+			wizardUrl: state.wizardUrl,
+			wizardWebpageUrl: state.wizardWebpageUrl,
+			playlistSelection: state.playlistSelection,
+			wizardExtractor: state.wizardExtractor,
+			multiProfileMode: state.multiProfileMode,
+			wizardMediaKind: state.wizardMediaKind,
+			selectedPlaylistItemIds: state.selectedPlaylistItemIds,
+			playlistProbeLoading: state.playlistProbeLoading,
+			playlistScopeReloading: state.playlistScopeReloading,
+			goToStep: state.goToStep,
+			reset: state.reset,
+			cancelWizardProbe: state.cancelWizardProbe,
+			formatsLoading: state.formatsLoading
+		}))
+	)
 
-	const graph = useMemo(() => buildWizardStepGraph({wizardStep, wizardMode, playlistSelection, wizardExtractor, multiProfileMode}), [wizardStep, wizardMode, playlistSelection, wizardExtractor, multiProfileMode])
+	const reviewState = useAppStore(useShallow(selectWizardReviewState))
+	const formatView = useFormatSelectionView()
+	const [blueprintSheetOpen, setBlueprintSheetOpen] = useState(false)
+
+	const graph = useMemo(() => buildWizardStepGraph({wizardStep, wizardMode, playlistSelection, wizardExtractor, multiProfileMode, wizardMediaKind}), [wizardStep, wizardMode, playlistSelection, wizardExtractor, multiProfileMode, wizardMediaKind])
 
 	const visibleSteps = visibleWizardSteps(graph)
-	const activeIndex = graph.activeIndex
+	const postUrlSteps = useMemo(() => visibleSteps.filter((step): step is Exclude<VisibleWizardStep, 'url'> => step !== 'url'), [visibleSteps])
+	const activePostIndex = wizardStep === 'error' ? -1 : postUrlSteps.indexOf(wizardStep as Exclude<VisibleWizardStep, 'url'>)
 	const activeDescriptor = STEP_REGISTRY.find(d => d.id === wizardStep)
 	const isDownloadHome = graph.isDownloadHome
 	const collectionKind = wizardMode === 'playlist' ? collectionKindForWizardUrls(wizardUrl, wizardWebpageUrl) : null
 	const playlistItemsStepLabelKey = collectionKind === 'channel' || collectionKind === 'search' ? 'wizard.steps.playlistItemsGeneric' : 'wizard.steps.playlistItems'
-	// A single video's last step is its Review; a batch keeps Confirm.
-	const stepLabelKey = (stepKey: (typeof visibleSteps)[number]): `wizard.steps.${(typeof visibleSteps)[number] | 'review' | 'playlistItemsGeneric'}` => (stepKey === 'playlistItems' ? playlistItemsStepLabelKey : stepKey === 'confirm' && wizardMode === 'single' ? 'wizard.steps.review' : `wizard.steps.${stepKey}`)
 
-	const prevIndexRef = useRef(activeIndex)
+	const stepLabel = (stepKey: Exclude<VisibleWizardStep, 'url'>): string => {
+		if (stepKey === 'playlistItems') return t(playlistItemsStepLabelKey)
+		if (stepKey === 'playlistPresets' || stepKey === 'formats') return t('wizard.steps.formatAndQuality')
+		if (stepKey === 'options') return t('wizard.steps.options')
+		if (stepKey === 'confirm') return t('wizard.steps.saveAndQueue')
+		return t(`wizard.steps.${stepKey}`)
+	}
+
+	const isBatch = wizardMode === 'playlist' || wizardMode === 'bulk'
+	const batchBlocked = selectedPlaylistItemIds.length === 0 || playlistProbeLoading || playlistScopeReloading
+	const singleConfirmBlocked = !isBatch && singleDownloadBlocker(reviewState) !== null
+	const canJumpForwardFrom = (stepKey: Exclude<VisibleWizardStep, 'url'>, idx: number): boolean => {
+		if (idx <= activePostIndex) return true
+		if (isBatch) return !batchBlocked
+		if (stepKey === 'confirm') return !singleConfirmBlocked
+		return true
+	}
+
+	const batchEstimate = isBatch ? estimateBatchSizeBytes(reviewState) : null
+	const sizeText = isBatch ? (batchEstimate !== null ? `~${humanSize(batchEstimate, i18n.language)}` : null) : formatView.selectedFilesize !== undefined ? humanSize(formatView.selectedFilesize, i18n.language) : null
+	const blueprintPillLabel = sizeText ? t('wizard.blueprint.pillWithSize', {size: sizeText}) : t('wizard.blueprint.trigger')
+
+	const prevIndexRef = useRef(activePostIndex)
 	const [isBackward, setIsBackward] = useState(false)
 
 	useEffect(() => {
-		setIsBackward(activeIndex >= 0 && prevIndexRef.current >= 0 && activeIndex < prevIndexRef.current)
-		prevIndexRef.current = activeIndex
-	}, [activeIndex])
+		setIsBackward(activePostIndex >= 0 && prevIndexRef.current >= 0 && activePostIndex < prevIndexRef.current)
+		prevIndexRef.current = activePostIndex
+	}, [activePostIndex])
+
+	function handleExitWizard(): void {
+		if (formatsLoading || (isBatch && playlistProbeLoading)) {
+			cancelWizardProbe()
+			return
+		}
+		reset()
+	}
 
 	return (
-		// The home brings its own top bar, because its title changes with the
-		// destination; the wizard's is fixed, so it is drawn here. Either way the
-		// bar is flush to the work column's edge and the padding sits inside it.
-		<section className={cn('flex min-h-0 min-w-0 flex-1 flex-col', isBackward ? 'wizard-backward' : 'wizard-forward')} data-testid="wizard-panel">
-			{isDownloadHome ? null : <TopBar heading={t('wizard.title')} />}
-			{/* No bottom padding: the stage's footer is meant to rest on the bottom of
-			    the scrollport, and padding inside the scrolling box holds it 16px off.
-			    The scrollport, named only when it is the one that scrolls: on the home
-			    the scroll belongs to the home's own region, which carries the name
-			    there. One element answers to it at a time, either way. */}
+		<section className={cn('wizard-shell flex min-h-0 min-w-0 flex-1 flex-col', isBackward ? 'wizard-backward' : 'wizard-forward')} data-testid="wizard-panel">
+			{isDownloadHome ? null : (
+				<WizardHeader
+					origin={wizardOrigin}
+					onExitWizard={handleExitWizard}
+					currentStep={wizardStep === 'error' ? undefined : postUrlSteps[activePostIndex]}
+					onSelectStep={step => goToStep(step)}
+					onOpenBlueprint={() => setBlueprintSheetOpen(true)}
+					blueprintPillLabel={blueprintPillLabel}
+					steps={postUrlSteps.map((stepKey, index) => ({value: stepKey, label: stepLabel(stepKey), done: activePostIndex >= 0 && index < activePostIndex, disabled: !canJumpForwardFrom(stepKey, index)}))}
+				/>
+			)}
+
 			{isDownloadHome ? (
 				<div className="flex min-h-0 min-w-0 flex-1 flex-col">
 					<WizardStage enabled={false}>{wizardStep === 'error' ? <StepError /> : activeDescriptor ? <Suspense fallback={<WizardStepFallback />}>{activeDescriptor.render()}</Suspense> : null}</WizardStage>
 					<MixedUrlPromptDialog />
 				</div>
 			) : (
-				// Three columns, as the prototype has them: the steps you are walking,
-				// the step itself, and what the run will do once you are done. The steps
-				// used to be a horizontal indicator that could only be read, never used;
-				// `goToStep` already refuses anything ahead of the current step, so the
-				// nav is a way back to a decision without losing the ones after it.
-				<div className="console-three grid min-h-0 min-w-0 flex-1">
-					{wizardStep === 'error' ? null : (
-						<SectionNav
-							label={t('wizard.stepsNav')}
-							heading={t('wizard.stepsHeading')}
-							testId="wizard-steps"
-							current={visibleSteps[activeIndex] ?? visibleSteps[0] ?? 'url'}
-							onSelect={step => goToStep(step)}
-							items={visibleSteps.map((stepKey, index) => ({value: stepKey, label: t(stepLabelKey(stepKey)), done: index < activeIndex, disabled: index >= activeIndex, badge: index < activeIndex ? <Check aria-hidden className="size-4" /> : undefined}))}
-						/>
-					)}
-
-					{/* No bottom padding: the stage's footer is meant to rest on the bottom
-					    of the scrollport, and padding inside the scrolling box holds it off. */}
-					<div className="flex min-h-0 min-w-0 flex-col overflow-y-auto px-6 pt-3" data-testid="wizard-scrollport">
+				<div className="wizard-body grid min-h-0 min-w-0 flex-1 grid-cols-1 min-[1020px]:grid-cols-[minmax(0,1fr)_320px]">
+					<div className="flex min-h-0 min-w-0 flex-col overflow-y-auto" data-testid="wizard-scrollport">
 						<WizardStage enabled>{wizardStep === 'error' ? <StepError /> : activeDescriptor ? <Suspense fallback={<WizardStepFallback />}>{activeDescriptor.render()}</Suspense> : null}</WizardStage>
 						<MixedUrlPromptDialog />
 					</div>
 
 					{wizardStep === 'error' ? null : <WizardSummary />}
+
+					<Sheet open={blueprintSheetOpen} onOpenChange={setBlueprintSheetOpen}>
+						<SheetContent className="max-w-[min(22rem,calc(100%-2.5rem))] p-0" data-testid="wizard-blueprint-sheet">
+							<SheetHeader className="px-4 py-3 pe-10">
+								<SheetTitle>{t('wizard.blueprint.trigger')}</SheetTitle>
+							</SheetHeader>
+							<WizardSummaryContent className="min-h-0 flex-1" />
+						</SheetContent>
+					</Sheet>
 				</div>
 			)}
 		</section>

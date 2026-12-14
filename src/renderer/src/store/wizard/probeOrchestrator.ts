@@ -534,6 +534,14 @@ export function createProbeOrchestratorSlice(set: SetState, get: GetState): Prob
 			logStep('advance', fromStep, get().wizardStep, pickWizardSnapshot(get()))
 		},
 
+		commitInlineProfiles: () => {
+			const state = get()
+			if (state.selectedPlaylistItemIds.length === 0) return
+			folderScanGeneration += 1
+			set({multiProfileMode: true, wizardStep: 'confirm', wizardError: null, syncedDownloadedIds: [], syncScanState: 'idle'})
+			logStep('advance', state.wizardStep, 'confirm', pickWizardSnapshot(get()))
+		},
+
 		exitMultiProfileMode: () => {
 			const fromStep = get().wizardStep
 			WizardCommands.exitMultiProfileMode(set)
@@ -642,22 +650,29 @@ export function createProbeOrchestratorSlice(set: SetState, get: GetState): Prob
 
 		openReview: row => {
 			const state = get()
-			set({wizardStep: 'confirm', wizardReviewRow: row ?? blockerReviewRow(singleDownloadBlocker(state))})
-			logStep('advance', state.wizardStep, 'confirm', pickWizardSnapshot(get()))
+			const targetStep: WizardStep = row === 'subtitles' || row === 'sponsorBlock' || row === 'extras' ? 'options' : 'confirm'
+			set({wizardStep: targetStep, wizardReviewRow: row ?? blockerReviewRow(singleDownloadBlocker(state))})
+			logStep('advance', state.wizardStep, targetStep, pickWizardSnapshot(get()))
 		},
 
 		setWizardReviewRow: row => set({wizardReviewRow: row}),
 
-		// Steps the user already passed within the run. Leaving the run (the URL
-		// step) is Back's job: it restores the folder and returns to Explore.
+		// Jumps to any reachable step in the current wizard graph (leaving the
+		// run back to the URL deck uses `back()` or the header back button).
 		goToStep: step => {
 			if (step === 'url') return
 			const state = get()
 			const graph = buildWizardStepGraph(state)
 			const targetIndex = graph.steps.indexOf(step as (typeof graph.steps)[number])
-			if (targetIndex < 0 || targetIndex >= graph.activeIndex) return
+			if (targetIndex < 0 || targetIndex === graph.activeIndex) return
+			if (targetIndex > graph.activeIndex) {
+				const isBatch = state.wizardMode === 'playlist' || state.wizardMode === 'bulk'
+				if (isBatch && (state.selectedPlaylistItemIds.length === 0 || state.playlistProbeLoading || state.playlistScopeReloading)) return
+				if (!isBatch && singleDownloadBlocker(state) !== null && step === 'confirm') return
+			}
+			const transition: WizardTransition = targetIndex < graph.activeIndex ? 'back' : 'advance'
 			set({wizardStep: step})
-			logStep('back', state.wizardStep, step, pickWizardSnapshot(get()))
+			logStep(transition, state.wizardStep, step, pickWizardSnapshot(get()))
 		},
 
 		skipToConfirm: () => {
