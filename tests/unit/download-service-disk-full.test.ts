@@ -120,18 +120,24 @@ describe('DownloadService — postprocess ENOSPC reclassification', () => {
 
 describe('DownloadService — retry temp dir ownership', () => {
 	it('cleans a supplied retry temp dir when preflight fails before VideoPhase owns it', async () => {
-		const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'creelbox-retry-preflight-'))
+		const outputDir = await fs.mkdtemp(path.join(os.tmpdir(), 'creelbox-retry-output-'))
+		const tempDir = path.join(outputDir, '.creelbox-temp', 'job-1')
+		await fs.mkdir(tempDir, {recursive: true})
 		await fs.writeFile(path.join(tempDir, 'video.part'), 'partial')
 		vi.mocked(checkDiskSpace).mockResolvedValueOnce({ok: false, freeBytes: 50_000_000, requiredBytes: 200 * 1024 * 1024})
 
 		const {service, recentJobsStore, ytDlp} = makeService()
 		const runSpy = vi.spyOn(ytDlp, 'run').mockResolvedValue(NETWORK_RESULT)
 
-		await service.start({url: YOUTUBE_URL, outputDir: '/tmp', job: DEFAULT_JOB, tempDir})
-		await vi.waitFor(() => expect(recentJobsStore.push).toHaveBeenCalledOnce(), {timeout: 5000})
+		try {
+			await service.start({url: YOUTUBE_URL, outputDir, job: DEFAULT_JOB, tempDir})
+			await vi.waitFor(() => expect(recentJobsStore.push).toHaveBeenCalledOnce(), {timeout: 5000})
 
-		expect(runSpy).not.toHaveBeenCalled()
-		await expect(fs.access(tempDir)).rejects.toThrow()
+			expect(runSpy).not.toHaveBeenCalled()
+			await expect(fs.access(tempDir)).rejects.toThrow()
+		} finally {
+			await fs.rm(outputDir, {recursive: true, force: true})
+		}
 	})
 
 	it('preserves a supplied retry temp dir when VideoPhase creates a fresh resume context', async () => {

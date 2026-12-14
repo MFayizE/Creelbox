@@ -24,7 +24,7 @@ test('Electron queue controls handle hold, priority, cancel, pause queue, and re
 		await expect(page.getByText('Fixture Video 2')).toBeVisible()
 		await expect(page.getByText('Fixture Video 3')).toBeVisible()
 		await clickContinue(page)
-		await page.getByRole('button', {name: /skip to confirm/i}).click()
+		await page.getByTestId('btn-skip-to-confirm').click()
 		await page.locator('[data-testid="btn-add-to-queue"]').click()
 
 		await openQueueTab(page)

@@ -1,5 +1,6 @@
 import {useState, type ReactNode} from 'react'
 import {useTranslation} from 'react-i18next'
+import {useShallow} from 'zustand/react/shallow'
 import {PanelRight, Pause, Play, Plus, RotateCcw} from 'lucide-react'
 import {QUEUE_STATUS} from '@shared/schemas.js'
 import {cn} from '@renderer/lib/utils.js'
@@ -21,7 +22,7 @@ import {QueueQuickAddDialog} from './QueueQuickAddDialog.js'
  */
 export function QueueTopActions(): ReactNode {
 	const {t} = useTranslation()
-	const queue = useAppStore(state => state.queue)
+	const failedIds = useAppStore(useShallow(state => state.queue.flatMap(item => (item.status === QUEUE_STATUS.error ? [item.id] : []))))
 	const schedulerPaused = useAppStore(state => state.schedulerPaused)
 	const pauseAll = useAppStore(state => state.pauseAll)
 	const resumeAll = useAppStore(state => state.resumeAll)
@@ -30,26 +31,24 @@ export function QueueTopActions(): ReactNode {
 	const setInspectorOpen = useAppStore(state => state.setQueueInspectorOpen)
 	const [quickAddOpen, setQuickAddOpen] = useState(false)
 
-	const failed = queue.filter(item => item.status === QUEUE_STATUS.error)
-
 	// The top bar is one fixed row and cannot grow, so below a wide window the
 	// labels go and the icons carry the meaning. They stay in the accessible
 	// name rather than disappearing, so nothing is lost to a screen reader.
 	return (
 		<span className="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2" data-testid="queue-top-actions">
-			{failed.length === 0 ? null : (
+			{failedIds.length === 0 ? null : (
 				<Button
 					type="button"
 					variant="outline"
 					size="default"
 					className="border-destructive/45 bg-destructive/12 font-semibold text-destructive hover:bg-destructive/20"
 					onClick={() => {
-						for (const item of failed) void retryQueueItem(item.id)
+						for (const id of failedIds) void retryQueueItem(id)
 					}}
 					data-testid="queue-retry-failed"
 				>
 					<RotateCcw data-icon="inline-start" aria-hidden />
-					<span className="max-lg:sr-only">{t('queue.retryFailed', {count: failed.length})}</span>
+					<span className="max-lg:sr-only">{t('queue.retryFailed', {count: failedIds.length})}</span>
 				</Button>
 			)}
 			{/* The long sentences in the catalogue were written as tooltips for icon

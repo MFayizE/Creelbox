@@ -247,7 +247,7 @@ function planProbeWorkflow(input: ProbeWorkflowInput, options: WorkflowPlanOptio
 	const scopeArgs = scopePlan ? [scopePlan.ytDlpFlag, scopePlan.ytDlpValue] : []
 	const extractorArgs: string[] = []
 	pushJoined(extractorArgs, 'youtube', 'player_client', input.extractor?.youtube?.playerClient ?? [])
-	const args = [...baseArgs(options, undefined), '--dump-single-json', '--no-quiet', '--flat-playlist', ...modeFlag, ...scopeArgs, ...requestPacingArgs(options.pacing), ...extractorArgs, input.url]
+	const args = [...baseArgs(options, undefined), '--dump-single-json', '--no-quiet', '--flat-playlist', ...modeFlag, ...scopeArgs, ...requestPacingArgs(options.pacing), ...extractorArgs, '--', input.url]
 	const facts: WorkflowPlanFacts = {isMediaDownload: false, dependencies: dependencyFacts(new Map([['yt-dlp', ['execute probe workflow']]]), new Map(), options.detectedDependencies), risks: [], sideEffects: []}
 	if (scopePlan) facts.playlistScope = scopePlan
 	return withFacts({kind: 'probe', args, redactedArgs: [], facts})
@@ -260,14 +260,14 @@ function planInspectWorkflow(input: ManagedInspectWorkflowInput, options: Workfl
 	if (normalized.inspect === 'metadata') args.push('--dump-json')
 	else if (normalized.inspect === 'single-json') args.push('--dump-single-json')
 	else args.push(normalized.inspect === 'formats' ? '--list-formats' : normalized.inspect === 'subtitles' ? '--list-subs' : '--list-thumbnails')
-	args.push(normalized.url)
+	args.push('--', normalized.url)
 	return withFacts({kind: 'inspect', args, redactedArgs: [], facts: {isMediaDownload: false, dependencies: dependencyFacts(new Map([['yt-dlp', ['inspect metadata and lists']]]), optionalInspectDependencies(normalized), options.detectedDependencies), risks: risksForAuth(normalized.auth), sideEffects: []}})
 }
 
 function planSubtitleListingWorkflow(input: SubtitleListingWorkflowInput, options: WorkflowPlanOptions): WorkflowPlan {
 	const extractorArgs: string[] = []
 	pushJoined(extractorArgs, 'youtube', 'player_client', input.extractor?.youtube?.playerClient ?? [])
-	const args = [...baseArgs(options, undefined), '--dump-single-json', '--no-playlist', '--write-subs', '--write-auto-subs', '--sub-langs', 'all', ...requestPacingArgs(options.pacing), ...extractorArgs, input.url]
+	const args = [...baseArgs(options, undefined), '--dump-single-json', '--no-playlist', '--write-subs', '--write-auto-subs', '--sub-langs', 'all', ...requestPacingArgs(options.pacing), ...extractorArgs, '--', input.url]
 	return withFacts({kind: 'subtitle-listing', args, redactedArgs: [], facts: {isMediaDownload: false, dependencies: dependencyFacts(new Map([['yt-dlp', ['list subtitle tracks']]]), new Map(), options.detectedDependencies), risks: [], sideEffects: []}})
 }
 
@@ -307,7 +307,7 @@ function planCallerSubtitlesWorkflow(input: CallerSubtitlesWorkflowInput, option
 		effectiveSubtitleFormat,
 		...callerSubtitlesOutputArgs(input.output),
 		...loadInfoJsonArgs(input.output, input.loadInfoJsonPath, 'loadInfoJsonPath'),
-		...(input.loadInfoJsonPath ? [] : [input.url])
+		...(input.loadInfoJsonPath ? [] : ['--', input.url])
 	]
 	return withFacts({
 		kind: 'subtitles',
@@ -378,7 +378,7 @@ function planCallerMediaWorkflow(input: CallerMediaWorkflowInput, options: Workf
 	args.push(...callerMediaOutputArgs(input.output, {skipDownload, ...(input.resume ? {resume: input.resume} : {})}))
 	appendCallerExtractorArgs(args, input)
 	args.push(...downloadPacingArgs(options.pacing))
-	if (!loadInfoJsonPath) args.push(input.url)
+	if (!loadInfoJsonPath) args.push('--', input.url)
 
 	return withFacts({
 		kind: 'media',
@@ -440,7 +440,7 @@ function planExpertWorkflow(input: ExpertWorkflowInput, options: WorkflowPlanOpt
 	const rawArgs = input.args ?? []
 	const dryRun = input.dryRun !== false
 	const args = dryRun ? ['--simulate', ...rawArgs] : [...rawArgs]
-	if (input.url) args.push(input.url)
+	if (input.url) args.push('--', input.url)
 	return withFacts({
 		kind: 'expert',
 		args,
@@ -477,7 +477,7 @@ function buildManagedDownloadArgs(input: NormalizedManagedDownloadInput, policy:
 	}
 	if (input.kind === 'playlist' && !input.selection.noPlaylist) args.push('--yes-playlist')
 
-	args.push(input.url)
+	args.push('--', input.url)
 	return args
 }
 

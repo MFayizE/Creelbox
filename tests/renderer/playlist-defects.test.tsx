@@ -145,29 +145,22 @@ describe('D1/D3 — StepConfirm playlist-mode rendering', () => {
 		useAppStore.setState({wizardMode: 'playlist', wizardStep: 'confirm', wizardExtractor: 'youtube', playlistTitle: 'My Playlist', playlistItems: PLAYLIST_ENTRIES, selectedPlaylistItemIds: ['p1', 'p2'], playlistSelection: {kind: 'video', tier: '1080', codec: 'best'}, wizardOutputDir: '/tmp/playlists'} as never)
 	}
 
-	it('renders playlist + preset + items + saveTo rows; omits video/audio/subtitles/size rows', () => {
+	it('renders destination + launch banner with preset and count; omits single-video review strip', () => {
 		window.appApi = buildMockApi() as never
 		setPlaylistConfirmState()
 		render(<StepConfirm />)
 
-		expect(screen.getByTestId('confirm-playlist')).toHaveTextContent('My Playlist')
-		expect(screen.getByTestId('confirm-preset')).toBeInTheDocument()
-		expect(screen.getByTestId('confirm-items')).toBeInTheDocument()
-		expect(screen.getByTestId('confirm-saveTo')).toBeInTheDocument()
-
-		expect(screen.queryByTestId('confirm-video')).not.toBeInTheDocument()
-		expect(screen.queryByTestId('confirm-audio')).not.toBeInTheDocument()
-		expect(screen.queryByTestId('confirm-subtitles')).not.toBeInTheDocument()
-		expect(screen.queryByTestId('confirm-size')).not.toBeInTheDocument()
+		expect(screen.getByTestId('confirm-launch-banner')).toHaveTextContent('2 videos')
+		expect(screen.getByTestId('confirm-launch-banner')).toHaveTextContent('Up to 1080p')
+		expect(screen.getByTestId('confirm-saveTo')).toHaveTextContent('/tmp/playlists')
+		expect(screen.queryByTestId('review-format-strip')).not.toBeInTheDocument()
 	})
 
-	it('items row shows selected/total count', () => {
+	it('launch banner shows selected video count', () => {
 		window.appApi = buildMockApi() as never
 		setPlaylistConfirmState()
 		render(<StepConfirm />)
-		const cell = screen.getByTestId('confirm-items')
-		expect(cell.textContent).toMatch(/2/)
-		expect(cell.textContent).toMatch(/3/)
+		expect(screen.getByTestId('confirm-launch-banner')).toHaveTextContent('2 videos')
 	})
 
 	it('disables AddToQueue when no preset selected (playlist mode has no Pull-it CTA)', () => {

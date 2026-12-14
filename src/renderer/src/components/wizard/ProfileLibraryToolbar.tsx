@@ -1,6 +1,6 @@
 import type {ReactNode} from 'react'
 import {useTranslation} from 'react-i18next'
-import {LayoutGrid, type LucideIcon, Rows3, Search} from 'lucide-react'
+import {LayoutGrid, type LucideIcon, Rows3, Search, X} from 'lucide-react'
 import {cn} from '@renderer/lib/utils.js'
 import {Button} from '../ui/button.js'
 import {Input} from '../ui/input.js'
@@ -51,10 +51,15 @@ export function ProfileLibraryToolbar({
 					)
 				})}
 			</div>
-			<div className="flex items-center gap-2">
-				<span className="flex w-60 items-center gap-2 rounded-deck-control border border-border bg-card px-2.5 py-1.5 focus-within:border-primary">
+			<div className="flex flex-wrap items-center gap-2">
+				<span className="flex w-60 max-w-full items-center gap-2 rounded-deck-control border border-border bg-card px-2.5 py-1.5 focus-within:border-primary">
 					<Search aria-hidden className="size-4 shrink-0 text-subtle-foreground" />
 					<Input variant="bare" type="search" value={query} onChange={event => onQuery(event.target.value)} placeholder={t('wizard.url.profile.searchPlaceholder')} aria-label={t('wizard.url.profile.searchLabel')} className="text-deck-action" data-testid="profiles-library-search" />
+					{query ? (
+						<Button type="button" variant="ghost" size="icon-xs" aria-label={t('settings.search.clear')} onClick={() => onQuery('')} className="size-5 shrink-0 text-subtle-foreground" data-testid="profiles-library-search-clear">
+							<X aria-hidden className="size-3" />
+						</Button>
+					) : null}
 				</span>
 				<span className="inline-flex gap-0.5 rounded-deck-chip border border-border bg-card p-0.5">
 					{PROFILE_DENSITIES.map(name => {

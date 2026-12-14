@@ -1,17 +1,17 @@
 // @vitest-environment jsdom
 import {beforeEach, describe, expect, it, vi} from 'vite-plus/test'
-import {render, screen, fireEvent, waitFor, within} from '@testing-library/react'
+import {render, screen, fireEvent, within} from '@testing-library/react'
 import {useAppStore} from '@renderer/store/useAppStore.js'
 import type {ProbeResult, StatusEvent} from '@shared/types.js'
 import {ok} from '../shared/fixtures.js'
 import {buildAppSettings} from '../shared/settingsFixtures.js'
 import {SubtitleFields} from '@renderer/components/wizard/SubtitleFields.js'
-import {StepReview} from '@renderer/components/wizard/StepReview.js'
+import {StepConfirm} from '@renderer/components/wizard/StepConfirm.js'
+import {StepSponsorBlockOutput} from '@renderer/components/wizard/StepSponsorBlockOutput.js'
 import {StepFormatSelect} from '@renderer/components/wizard/StepFormatSelect.js'
 import {BUILTIN_DOWNLOAD_PROFILES} from '@shared/downloadProfiles.js'
 import {wizardSnapshot} from '@renderer/store/wizard/wizardProfileState.js'
 import {selectWizardReviewState} from '@renderer/store/wizard/wizardReviewState.js'
-import {profileDisplayName} from '@renderer/lib/profileName.js'
 import {i18next} from '@shared/i18n/index.js'
 
 const YOUTUBE_URL = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
@@ -435,109 +435,44 @@ function singleState(overrides: Record<string, unknown> = {}): void {
 	})
 }
 
-describe('Review — subtitle row', () => {
+describe('SponsorBlock & Output — subtitle card', () => {
 	it('shows language + format + mode for sidecar', () => {
-		singleState({wizardSubtitleLanguages: ['en']})
-		render(<StepReview />)
-		const value = screen.getByTestId('review-row-subtitles').textContent ?? ''
-		expect(value).toContain('SRT')
-		expect(value).toContain('Next to video')
+		singleState({wizardStep: 'options', wizardSubtitleLanguages: ['en']})
+		render(<StepSponsorBlockOutput />)
+		expect(screen.getByTestId('options-subtitles-card')).toBeInTheDocument()
+		expect(screen.getByTestId('subtitle-fields')).toBeInTheDocument()
 	})
 
-	it('shows language + mode for embed (no format)', () => {
-		singleState({wizardSubtitleLanguages: ['en'], wizardSubtitleMode: 'embed'})
-		render(<StepReview />)
-		const value = screen.getByTestId('review-row-subtitles').textContent ?? ''
-		expect(value).toContain('Embed into video')
-		expect(value).not.toContain('SRT')
+	it('shows embed mode when video is selected', () => {
+		singleState({wizardStep: 'options', wizardSubtitleLanguages: ['en'], wizardSubtitleMode: 'embed'})
+		render(<StepSponsorBlockOutput />)
+		expect(screen.getByTestId('subtitle-embed-note')).toBeInTheDocument()
 	})
 
-	// A run that keeps an edited Embed through a switch to an audio profile.
 	it('shows a kept Embed of an audio run as files in the download folder', () => {
-		singleState({wizardMediaKind: 'audio', selectedVideoFormatId: '', audioSelection: {kind: 'native', formatId: '140'}, wizardSubtitleLanguages: ['en'], wizardSubtitleMode: 'embed'})
-		render(<StepReview />)
-		expect(screen.getByTestId('review-row-subtitles').textContent).toContain('In the download folder')
-		fireEvent.click(screen.getByTestId('review-row-subtitles-toggle'))
+		singleState({wizardStep: 'options', wizardMediaKind: 'audio', selectedVideoFormatId: '', audioSelection: {kind: 'native', formatId: '140'}, wizardSubtitleLanguages: ['en'], wizardSubtitleMode: 'embed'})
+		render(<StepSponsorBlockOutput />)
 		const group = screen.getByRole('group', {name: 'Save as'})
 		expect(within(group).getByRole('button', {name: 'In the download folder'})).toHaveAttribute('aria-pressed', 'true')
 		expect(screen.queryByTestId('subtitle-embed-note')).not.toBeInTheDocument()
-		expect(screen.queryByTestId('review-conflict-subtitleEmbedAudioOnly')).not.toBeInTheDocument()
 
-		// Picking the option it shows makes it the run's own choice.
 		fireEvent.click(within(group).getByRole('button', {name: 'In the download folder'}))
 		expect(useAppStore.getState().wizardSubtitleMode).toBe('sidecar')
 	})
 
 	it('offers no Embed for an audio run (#646)', () => {
-		singleState({wizardMediaKind: 'audio', selectedVideoFormatId: '', audioSelection: {kind: 'native', formatId: '140'}, wizardSubtitleLanguages: ['en']})
-		render(<StepReview />)
-		fireEvent.click(screen.getByTestId('review-row-subtitles-toggle'))
+		singleState({wizardStep: 'options', wizardMediaKind: 'audio', selectedVideoFormatId: '', audioSelection: {kind: 'native', formatId: '140'}, wizardSubtitleLanguages: ['en']})
+		render(<StepSponsorBlockOutput />)
 		const group = screen.getByRole('group', {name: 'Save as'})
 		expect(within(group).queryByRole('button', {name: 'Embed into video'})).not.toBeInTheDocument()
 		expect(within(group).getByRole('button', {name: 'In the download folder'})).toBeInTheDocument()
 	})
-
-	it('names an -orig caption by its language, without "(Original)"', () => {
-		singleState({wizardAutomaticCaptions: {'ja-orig': [{ext: 'vtt', name: 'Japanese (Original)'}]}, wizardSubtitleLanguages: ['ja-orig']})
-		render(<StepReview />)
-		const value = screen.getByTestId('review-row-subtitles').textContent ?? ''
-		expect(value).toContain('Japanese')
-		expect(value).not.toContain('Original')
-	})
-
-	it('shows Off when no languages are selected, and opens the picker in place', () => {
-		singleState()
-		render(<StepReview />)
-		expect(screen.getByTestId('review-row-subtitles').textContent).toContain('Off')
-		fireEvent.click(screen.getByTestId('review-row-subtitles-toggle'))
-		expect(screen.getByTestId('subtitle-fields')).toBeTruthy()
-	})
 })
 
-// The rows are one accordion: one open at a time, each row a heading with a
-// native button (Tab reaches it, Enter and Space toggle it), and Done closes it.
-describe('Review — rows', () => {
-	it('opens one row at a time, each from a heading button', async () => {
-		singleState({wizardReviewRow: null})
-		render(<StepReview />)
-		const subtitles = screen.getByTestId('review-row-subtitles-toggle')
-		const extras = screen.getByTestId('review-row-extras-toggle')
-		expect(subtitles).toHaveAttribute('aria-expanded', 'false')
-
-		fireEvent.click(subtitles)
-		expect(subtitles).toHaveAttribute('aria-expanded', 'true')
-		expect(useAppStore.getState().wizardReviewRow).toBe('subtitles')
-		expect(document.getElementById(subtitles.getAttribute('aria-controls') ?? '')).toContainElement(screen.getByTestId('subtitle-fields'))
-
-		fireEvent.click(extras)
-		expect(useAppStore.getState().wizardReviewRow).toBe('extras')
-		await waitFor(() => expect(screen.queryByTestId('subtitle-fields')).toBeNull())
-		expect(subtitles).toHaveAttribute('aria-expanded', 'false')
-
-		for (const toggle of screen.getAllByTestId(/^review-row-\w+-toggle$/)) {
-			expect(toggle.tagName).toBe('BUTTON')
-			expect(toggle).not.toHaveAttribute('tabindex', '-1')
-			expect(toggle.closest('h3')).not.toBeNull()
-		}
-	})
-
-	it('dims values that are off and brightens ones that are on', () => {
-		singleState({wizardReviewRow: null, wizardSubtitleLanguages: [], wizardEmbedChapters: false, wizardEmbedMetadata: false, wizardEmbedThumbnail: false, wizardWriteDescription: false, wizardWriteThumbnail: false})
-		const {unmount} = render(<StepReview />)
-		expect(screen.getByTestId('review-row-subtitles-value')).toHaveAttribute('data-value-state', 'off')
-		expect(screen.getByTestId('review-row-extras-value')).toHaveAttribute('data-value-state', 'off')
-		expect(screen.getByTestId('review-row-saveTo-value')).toHaveAttribute('data-value-state', 'on')
-		unmount()
-
-		useAppStore.setState({wizardSubtitleLanguages: ['en'], wizardWriteThumbnail: true})
-		render(<StepReview />)
-		expect(screen.getByTestId('review-row-subtitles-value')).toHaveAttribute('data-value-state', 'on')
-		expect(screen.getByTestId('review-row-extras-value')).toHaveAttribute('data-value-state', 'on')
-	})
-
+describe('Save & Queue — single video options and validation', () => {
 	it('shows the total and file type in the footer, not in the format strip', () => {
-		singleState({wizardReviewRow: null, wizardFileType: 'auto'})
-		render(<StepReview />)
+		singleState({wizardStep: 'confirm', wizardFileType: 'auto'})
+		render(<StepConfirm />)
 		const strip = screen.getByTestId('review-format-strip')
 		expect(strip).not.toHaveTextContent('.mp4')
 		expect(strip).not.toHaveTextContent(i18next.t('wizard.formats.savesAs.label'))
@@ -547,44 +482,28 @@ describe('Review — rows', () => {
 	})
 
 	it('changes the file type from the footer', async () => {
-		singleState({wizardReviewRow: null, wizardFileType: 'auto'})
-		render(<StepReview />)
+		singleState({wizardStep: 'confirm', wizardFileType: 'auto'})
+		render(<StepConfirm />)
 		fireEvent.click(screen.getByTestId('saves-as-trigger'))
 		fireEvent.click(await screen.findByTestId('saves-as-option-mkv'))
 		expect(useAppStore.getState().wizardFileType).toBe('mkv')
 		expect(screen.getByTestId('saves-as-trigger')).toHaveTextContent('MKV')
 	})
 
-	it("lists the changed areas with the language's own separators", () => {
+	it('lists the changed areas with the language own separators', () => {
 		const profile = BUILTIN_DOWNLOAD_PROFILES[0]
-		singleState({wizardReviewRow: null, wizardProfile: profile})
+		singleState({wizardStep: 'confirm', wizardProfile: profile})
 		useAppStore.setState({wizardProfileBaseline: wizardSnapshot(selectWizardReviewState(useAppStore.getState()))})
 		useAppStore.setState({wizardFilenameTemplate: '{uploader} - {title}', wizardWriteDescription: !useAppStore.getState().wizardWriteDescription})
-		render(<StepReview />)
+		render(<StepConfirm />)
 
 		expect(screen.getByTestId('review-changed-bar').textContent).toMatch(/\w and \w/)
 		expect(screen.getByTestId('review-changed-bar').textContent).not.toMatch(/\w, \w/)
 	})
 
-	it('marks only the rows this run changed from its profile', () => {
-		const profile = BUILTIN_DOWNLOAD_PROFILES[0]
-		singleState({wizardReviewRow: null, wizardProfile: profile})
-		useAppStore.setState({wizardProfileBaseline: wizardSnapshot(selectWizardReviewState(useAppStore.getState()))})
-		useAppStore.setState({wizardFilenameTemplate: '{uploader} - {title}'})
-		try {
-			render(<StepReview />)
-			expect(screen.getByTestId('review-row-fileName-changed')).toBeInTheDocument()
-			expect(screen.getByTestId('review-row-fileName-toggle').textContent).toContain(`Changed from ${profileDisplayName(profile)}:`)
-			expect(screen.queryByTestId('review-row-subtitles-changed')).toBeNull()
-			expect(screen.queryByTestId('review-row-saveTo-changed')).toBeNull()
-		} finally {
-			useAppStore.setState({wizardProfile: null, wizardProfileBaseline: null})
-		}
-	})
-
 	it('edits the file name with single-video tokens and blocks Download on an invalid template', () => {
-		singleState({wizardReviewRow: 'fileName'})
-		render(<StepReview />)
+		singleState({wizardStep: 'confirm'})
+		render(<StepConfirm />)
 		expect(screen.getByTestId('filename-token-uploader')).toBeInTheDocument()
 		expect(screen.queryByTestId('filename-token-playlist_index')).toBeNull()
 		expect(screen.queryByTestId('filename-token-playlist_title')).toBeNull()
@@ -593,7 +512,6 @@ describe('Review — rows', () => {
 
 		fireEvent.change(screen.getByTestId('review-filename-input'), {target: {value: '{titel}'}})
 		expect(screen.getByTestId('filename-template-error').textContent).toContain('titel')
-		// A screen reader names the error from the input.
 		const errorId = screen.getByTestId('filename-template-error').id
 		expect(errorId).not.toBe('')
 		expect(screen.getByTestId('review-filename-input').getAttribute('aria-describedby')).toBe(errorId)
@@ -603,35 +521,19 @@ describe('Review — rows', () => {
 		expect(screen.queryByTestId('filename-template-error')).toBeNull()
 		expect(screen.getByTestId('filename-template-preview')).toBeInTheDocument()
 		expect(screen.queryByTestId('filename-template-preview-playlist')).toBeNull()
-		// The {id} warning is about playlist sync, which a single video never uses.
 		expect(screen.queryByTestId('filename-template-id-warning')).toBeNull()
 		expect(screen.getByTestId('btn-download')).not.toHaveAttribute('aria-disabled', 'true')
 	})
 
-	it('opens on the row that blocks Download, so its error is in view', () => {
+	it('routes openReview to options for subtitles and confirm for folder', () => {
 		singleState({wizardStep: 'formats', wizardReviewRow: null, wizardFilenameTemplate: '{titel}'})
 		useAppStore.getState().openReview(null)
+		expect(useAppStore.getState().wizardStep).toBe('confirm')
 		expect(useAppStore.getState().wizardReviewRow).toBe('fileName')
-		render(<StepReview />)
-		expect(screen.getByTestId('filename-template-error')).toBeInTheDocument()
-
-		singleState({wizardStep: 'formats', wizardReviewRow: null, wizardOutputDir: ''})
-		useAppStore.getState().openReview(null)
-		expect(useAppStore.getState().wizardReviewRow).toBe('saveTo')
 
 		singleState({wizardStep: 'formats', wizardReviewRow: null})
-		useAppStore.getState().openReview(null)
-		expect(useAppStore.getState().wizardReviewRow).toBeNull()
-	})
-
-	it('closes the open row from its header', () => {
-		singleState({wizardReviewRow: 'fileName'})
-		render(<StepReview />)
-		expect(screen.getByTestId('review-filename-input')).toBeInTheDocument()
-
-		fireEvent.click(screen.getByTestId('review-row-fileName-toggle'))
-		expect(useAppStore.getState().wizardReviewRow).toBeNull()
-		expect(screen.getByTestId('review-row-fileName-toggle')).toHaveAttribute('aria-expanded', 'false')
+		useAppStore.getState().openReview('subtitles')
+		expect(useAppStore.getState().wizardStep).toBe('options')
 	})
 })
 
@@ -708,13 +610,11 @@ describe('Format screen — footer', () => {
 		}
 	})
 
-	// Review opens folded: every row's value already says what it holds.
-	it('Continue opens Review with every row folded', () => {
-		singleState({wizardStep: 'formats', wizardReviewRow: 'subtitles'})
+	it('Continue advances to SponsorBlock & Output in the 3-step single-video flow', () => {
+		singleState({wizardStep: 'formats'})
 		render(<StepFormatSelect />)
 		fireEvent.click(screen.getByTestId('btn-format-continue'))
-		expect(useAppStore.getState().wizardStep).toBe('confirm')
-		expect(useAppStore.getState().wizardReviewRow).toBeNull()
+		expect(useAppStore.getState().wizardStep).toBe('options')
 	})
 
 	it('Continue is disabled in Subtitles with no language', () => {
@@ -739,15 +639,15 @@ describe('Format screen — footer', () => {
 
 describe('Download — subtitles-only safeguards', () => {
 	it('is disabled in Subtitles with no language', () => {
-		singleState({wizardMediaKind: 'subtitles', selectedVideoFormatId: ''})
-		render(<StepReview />)
+		singleState({wizardStep: 'confirm', wizardMediaKind: 'subtitles', selectedVideoFormatId: ''})
+		render(<StepConfirm />)
 		expect(screen.getByTestId('btn-download')).toHaveAttribute('aria-disabled', 'true')
 		expect(screen.getByTestId<HTMLButtonElement>('btn-download-menu').disabled).toBe(true)
 	})
 
 	it('is enabled in Subtitles with at least one language', () => {
-		singleState({wizardMediaKind: 'subtitles', selectedVideoFormatId: '', wizardSubtitleLanguages: ['en']})
-		render(<StepReview />)
+		singleState({wizardStep: 'confirm', wizardMediaKind: 'subtitles', selectedVideoFormatId: '', wizardSubtitleLanguages: ['en']})
+		render(<StepConfirm />)
 		expect(screen.getByTestId('btn-download')).not.toHaveAttribute('aria-disabled', 'true')
 	})
 })

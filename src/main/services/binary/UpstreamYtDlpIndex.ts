@@ -1,6 +1,7 @@
 import path from 'node:path'
 import {mkdir, readFile, writeFile} from 'node:fs/promises'
 import {z} from 'zod'
+import {readRuntimeBinaryIndex} from '@shared/runtimeBinaryManifest.js'
 import type {RuntimeBinaryIndex, RuntimeBinaryManifestEntry} from '@shared/types.js'
 import {YT_DLP_SOURCES, githubYtDlpDownloadUrl, ytDlpTargets} from './YtDlpBinarySource.js'
 
@@ -20,7 +21,14 @@ const CACHE_FILE = 'upstream-ytdlp-index.json'
 // the app well inside GitHub's unauthenticated rate limit.
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000
 
-const releaseSchema = z.object({tag_name: z.string().trim().min(1), assets: z.array(z.object({name: z.string(), size: z.number().int().positive(), browser_download_url: z.url()}))})
+const releaseSchema = z.object({
+	tag_name: z
+		.string()
+		.trim()
+		.min(1)
+		.refine(tag => /^[A-Za-z0-9._-]+$/.test(tag) && !tag.includes('..'), {message: 'Invalid release tag_name'}),
+	assets: z.array(z.object({name: z.string(), size: z.number().int().positive(), browser_download_url: z.url()}))
+})
 const cacheSchema = z.object({fetchedAt: z.iso.datetime({offset: true}), index: z.unknown()})
 
 export type FetchText = (url: string, signal?: AbortSignal) => Promise<string>
@@ -114,8 +122,9 @@ export class UpstreamYtDlpIndexSource {
 		try {
 			const parsed = cacheSchema.parse(JSON.parse(await readFile(this.cachePath, 'utf8')))
 			if (this.now() - Date.parse(parsed.fetchedAt) > CACHE_TTL_MS) return null
-			const index = parsed.index as RuntimeBinaryIndex
-			return index.entries.length > 0 ? index : null
+			const validated = readRuntimeBinaryIndex(parsed.index)
+			if (!validated.ok) return null
+			return validated.value.entries.length > 0 ? validated.value : null
 		} catch {
 			return null
 		}

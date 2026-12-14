@@ -1,15 +1,15 @@
 import {type ReactNode} from 'react'
 import {useShallow} from 'zustand/react/shallow'
 import {useTranslation} from 'react-i18next'
+import {Check} from 'lucide-react'
 import {useAppStore} from '../../store/useAppStore.js'
-import {Separator} from '../ui/separator.js'
-import {WizardStepFooterActions} from './WizardStepFooterActions.js'
 import {ToggleGroup, ToggleGroupItem} from '../ui/toggle-group.js'
+import {Button} from '../ui/button.js'
 import {SPONSORBLOCK_CATEGORIES, SPONSORBLOCK_MODES} from '@shared/schemas.js'
 import type {SponsorBlockMode} from '@shared/types.js'
 import {SectionLabel} from '../shared/SectionLabel.js'
-import {CheckRow} from '../shared/CheckRow.js'
 import {SPONSOR_BLOCK_MODE_LABEL_KEYS} from '@renderer/lib/outputLabels.js'
+import {cn} from '@renderer/lib/utils.js'
 
 const SB_MODE_HINT_KEYS = {off: 'wizard.sponsorblock.modeHint.off', mark: 'wizard.sponsorblock.modeHint.mark', remove: 'wizard.sponsorblock.modeHint.remove'} as const satisfies Record<SponsorBlockMode, string>
 
@@ -17,7 +17,8 @@ function isSponsorBlockMode(value: string | undefined): value is SponsorBlockMod
 	return value !== undefined && (SPONSORBLOCK_MODES as readonly string[]).includes(value)
 }
 
-// The SponsorBlock controls: the batch wizard's step and a Review row.
+// The SponsorBlock controls: rendered inside SponsorBlock & Output step for both
+// single-video and batch runs when the extractor/media supports SponsorBlock.
 export function SponsorBlockFields(): ReactNode {
 	const {t} = useTranslation()
 	const {wizardSponsorBlockMode, wizardSponsorBlockCategories, setSponsorBlockMode, toggleSponsorBlockCategory} = useAppStore(
@@ -27,60 +28,51 @@ export function SponsorBlockFields(): ReactNode {
 	const showCategories = wizardSponsorBlockMode !== 'off'
 
 	return (
-		<div className="flex flex-col gap-1.5">
-			{/* ── Mode ───────────────────────────────────────── */}
-			<div className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-2.5 items-center -mx-1">
-				<SectionLabel render={<span />} className="px-1 shrink-0">
-					{t('wizard.sponsorblock.modeHeading')}
-				</SectionLabel>
-				<ToggleGroup
-					size="sm"
-					variant="outline"
-					value={[wizardSponsorBlockMode]}
-					onValueChange={values => {
-						const next = values[0]
-						if (isSponsorBlockMode(next)) setSponsorBlockMode(next)
-					}}
-					aria-label={t('wizard.sponsorblock.modeHeading')}
-					spacing={1}
-					className="flex-wrap"
-				>
-					{SPONSORBLOCK_MODES.map(mode => (
-						<ToggleGroupItem key={mode} value={mode}>
-							{t(SPONSOR_BLOCK_MODE_LABEL_KEYS[mode])}
-						</ToggleGroupItem>
-					))}
-				</ToggleGroup>
+		<div className="flex flex-col gap-3">
+			<ToggleGroup
+				value={[wizardSponsorBlockMode]}
+				onValueChange={values => {
+					const next = values[0]
+					if (isSponsorBlockMode(next)) setSponsorBlockMode(next)
+				}}
+				aria-label={t('wizard.sponsorblock.modeHeading')}
+				spacing={1}
+				className="grid w-full grid-cols-1 gap-1.5 rounded-xl border border-border bg-secondary p-1 sm:grid-cols-3"
+			>
+				{SPONSORBLOCK_MODES.map(mode => (
+					<ToggleGroupItem key={mode} value={mode} className="h-9 flex-1 rounded-lg border border-transparent font-bold text-muted-foreground hover:text-foreground data-pressed:border-accent-border data-pressed:bg-card data-pressed:text-selected-foreground data-pressed:shadow-xs">
+						{t(SPONSOR_BLOCK_MODE_LABEL_KEYS[mode])}
+					</ToggleGroupItem>
+				))}
+			</ToggleGroup>
 
-				<span />
-				<p className="text-caption text-subtle-foreground leading-snug">{t(SB_MODE_HINT_KEYS[wizardSponsorBlockMode])}</p>
-			</div>
+			<p className="m-0 text-xs leading-relaxed text-muted-foreground">{t(SB_MODE_HINT_KEYS[wizardSponsorBlockMode])}</p>
 
-			{/* ── Categories (visible when mode is not off) ── */}
-			{showCategories && (
-				<>
-					<Separator className="bg-border/50 -mx-6 w-auto my-1.5" />
-					<div data-testid="sb-categories">
-						<SectionLabel className="px-2 pt-1 pb-1.5">{t('wizard.sponsorblock.categoriesHeading')}</SectionLabel>
-						<div className="grid grid-cols-3 gap-1">
-							{SPONSORBLOCK_CATEGORIES.map(cat => {
-								const isChecked = wizardSponsorBlockCategories.includes(cat)
-								return <CheckRow key={cat} id={`sb-cat-${cat}-check`} testId={`sb-cat-${cat}`} label={t(`wizard.sponsorblock.cat.${cat}`)} checked={isChecked} onCheckedChange={() => toggleSponsorBlockCategory(cat)} />
-							})}
-						</div>
+			{showCategories ? (
+				<div className="flex flex-col gap-2 pt-1" data-testid="sb-categories">
+					<SectionLabel>{t('wizard.sponsorblock.categoriesHeading')}</SectionLabel>
+					<div className="flex flex-wrap gap-1.5">
+						{SPONSORBLOCK_CATEGORIES.map(cat => {
+							const isChecked = wizardSponsorBlockCategories.includes(cat)
+							return (
+								<Button
+									key={cat}
+									type="button"
+									size="xs"
+									variant="outline"
+									aria-pressed={isChecked}
+									onClick={() => toggleSponsorBlockCategory(cat)}
+									data-testid={`sb-cat-${cat}`}
+									className={cn('h-7.5 gap-1.5 rounded-full px-3 text-xs font-semibold', isChecked ? 'border-accent-border bg-accent text-selected-foreground hover:bg-accent/85' : 'border-border bg-secondary text-muted-foreground hover:text-foreground')}
+								>
+									{isChecked ? <Check className="size-3 stroke-[2.5]" aria-hidden /> : null}
+									<span>{t(`wizard.sponsorblock.cat.${cat}`)}</span>
+								</Button>
+							)
+						})}
 					</div>
-				</>
-			)}
-		</div>
-	)
-}
-
-export function StepSponsorBlock(): ReactNode {
-	const {advance, back} = useAppStore(useShallow(state => ({advance: state.advance, back: state.back})))
-	return (
-		<div className="wizard-step wizard-step-column flex flex-col gap-1.5" data-testid="step-sponsorblock">
-			<SponsorBlockFields />
-			<WizardStepFooterActions onBack={back} onContinue={advance} />
+				</div>
+			) : null}
 		</div>
 	)
 }

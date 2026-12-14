@@ -1,4 +1,4 @@
-import type {PlaylistSelection} from '@shared/types.js'
+import type {PlaylistSelection, WizardMediaKind} from '@shared/types.js'
 import {playlistSelectionProducesVideo} from '@shared/mediaIntent.js'
 import {isYouTubeExtractor} from '@shared/ytdlp/extractorPredicates.js'
 import {wizardStepNameSchema} from '@shared/schemas.js'
@@ -13,6 +13,7 @@ export interface WizardStepGraphInput {
 	playlistSelection: PlaylistSelection | null
 	wizardExtractor: string
 	multiProfileMode: boolean
+	wizardMediaKind?: WizardMediaKind
 }
 
 export interface WizardStepGraph {
@@ -36,24 +37,24 @@ function isMultiProfile(state: WizardStepGraphInput): boolean {
 	return state.multiProfileMode && isBatchMode(state.wizardMode)
 }
 
+function batchOptionsApplies(state: WizardStepGraphInput): boolean {
+	const hasSponsorBlock = isYouTubeExtractor(state.wizardExtractor) && (state.playlistSelection ? playlistSelectionProducesVideo(state.playlistSelection) : true)
+	const hasOutput = state.playlistSelection?.kind !== 'subtitles'
+	return hasSponsorBlock || hasOutput
+}
+
 function stepApplies(step: VisibleWizardStep, state: WizardStepGraphInput): boolean {
 	if (step === 'url') return true
-	// A single video is two screens: Format (what to download) and Review
-	// (everything else, as rows that open in place).
-	if (!isBatchMode(state.wizardMode)) return step === 'formats' || step === 'confirm'
+	// Single video uses the 3-step horizontal flow: Format & Quality ->
+	// SponsorBlock & Output -> Save & Queue.
+	if (!isBatchMode(state.wizardMode)) return step === 'formats' || step === 'options' || step === 'confirm'
 	if (step === 'formats') return false
 	if (step === 'playlistItems') return true
 	if (step === 'playlistProfiles') return isMultiProfile(state)
 	// A profile carries media, subtitles, SponsorBlock, output and filename, so
 	// every step that would collect them again is redundant in this mode.
 	if (isMultiProfile(state) && step !== 'confirm') return false
-	if (step === 'sponsorblock') {
-		if (!isYouTubeExtractor(state.wizardExtractor)) return false
-		return state.playlistSelection ? playlistSelectionProducesVideo(state.playlistSelection) : true
-	}
-	// Output collects embed/sidecar options for a media file; a subtitles
-	// batch produces none.
-	if (step === 'output') return state.playlistSelection?.kind !== 'subtitles'
+	if (step === 'options') return batchOptionsApplies(state)
 	return true
 }
 

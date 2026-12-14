@@ -62,19 +62,19 @@ describe('argv generation', () => {
 	it('builds metadata args without shell interpolation', () => {
 		const args = planWorkflow({kind: 'inspect', inspect: 'metadata', url: 'https://example.com/watch?v=abc'}, {configFiles: {mode: 'disabled'}}).args
 
-		expect(args).toEqual(['--ignore-config', '--no-warnings', '--dump-json', 'https://example.com/watch?v=abc'])
+		expect(args).toEqual(['--ignore-config', '--no-warnings', '--dump-json', '--', 'https://example.com/watch?v=abc'])
 	})
 
 	it('builds default probe args without extractor overrides', () => {
 		const args = planWorkflow({kind: 'probe', url: 'https://youtu.be/abc'}, {configFiles: {mode: 'disabled'}}).args
 
-		expect(args).toEqual(['--ignore-config', '--dump-single-json', '--no-quiet', '--flat-playlist', '--playlist-end', '101', 'https://youtu.be/abc'])
+		expect(args).toEqual(['--ignore-config', '--dump-single-json', '--no-quiet', '--flat-playlist', '--playlist-end', '101', '--', 'https://youtu.be/abc'])
 	})
 
 	it('emits requested YouTube player client args for probe enrichment', () => {
 		const args = planWorkflow({kind: 'probe', url: 'https://youtu.be/abc', selection: {playlistMode: 'video'}, extractor: {youtube: {playerClient: ['web_embedded']}}}, {configFiles: {mode: 'disabled'}}).args
 
-		expect(args).toEqual(['--ignore-config', '--dump-single-json', '--no-quiet', '--flat-playlist', '--no-playlist', '--extractor-args', 'youtube:player_client=web_embedded', 'https://youtu.be/abc'])
+		expect(args).toEqual(['--ignore-config', '--dump-single-json', '--no-quiet', '--flat-playlist', '--no-playlist', '--extractor-args', 'youtube:player_client=web_embedded', '--', 'https://youtu.be/abc'])
 	})
 
 	it('emits requested YouTube player client args for media downloads', () => {
@@ -273,7 +273,7 @@ describe('workflow planning surface', () => {
 	it('plans expert raw argv as an explicit escape hatch', () => {
 		const plan = planWorkflow({kind: 'expert', args: ['--dump-json'], url: 'https://example.com/video', dryRun: true, output: {}})
 
-		expect(plan.args).toEqual(['--simulate', '--dump-json', 'https://example.com/video'])
+		expect(plan.args).toEqual(['--simulate', '--dump-json', '--', 'https://example.com/video'])
 		expect(plan.redactedArgs).toEqual(plan.args)
 		expect(plan.facts.risks.join(' ')).toMatch(/Expert args/)
 	})
@@ -281,7 +281,7 @@ describe('workflow planning surface', () => {
 	it('treats omitted expert dryRun as simulated with no side effects', () => {
 		const plan = planWorkflow({kind: 'expert', args: ['--dump-json'], url: 'https://example.com/video'})
 
-		expect(plan.args).toEqual(['--simulate', '--dump-json', 'https://example.com/video'])
+		expect(plan.args).toEqual(['--simulate', '--dump-json', '--', 'https://example.com/video'])
 		expect(plan.facts.isMediaDownload).toBe(false)
 		expect(plan.facts.sideEffects).toEqual([])
 	})

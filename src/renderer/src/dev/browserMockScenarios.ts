@@ -161,8 +161,8 @@ type ScenarioKind = 'default' | 'probe' | 'bulk' | 'profile' | 'queue' | 'update
 const PROBE_ERROR_TARGETS = ['wizard', 'quick-download'] as const
 export type ProbeErrorTarget = (typeof PROBE_ERROR_TARGETS)[number]
 
-const SINGLE_NORMAL_MOCK_STEPS = ['formats', 'confirm'] as const
-const PLAYLIST_NORMAL_MOCK_STEPS = ['playlistItems', 'playlistPresets', 'sponsorblock', 'output', 'folder', 'confirm'] as const
+const SINGLE_NORMAL_MOCK_STEPS = ['formats', 'options', 'confirm'] as const
+const PLAYLIST_NORMAL_MOCK_STEPS = ['playlistItems', 'playlistPresets', 'options', 'confirm'] as const
 const BROWSER_MOCK_STEPS = [...new Set([...SINGLE_NORMAL_MOCK_STEPS, ...PLAYLIST_NORMAL_MOCK_STEPS])] as const
 export type BrowserMockStep = (typeof BROWSER_MOCK_STEPS)[number]
 

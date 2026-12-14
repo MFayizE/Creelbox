@@ -55,7 +55,7 @@ describe('HotkeySettingsSection', () => {
 		expect(screen.getByText('Copy a video link in any app and press the shortcut: Creelbox queues it with your active profile, without switching windows. A link to a video in a playlist downloads the video.')).toBeInTheDocument()
 		expect(screen.queryByText('Press the shortcut with a video link on your clipboard.')).toBeNull()
 		expect(toggle()).toHaveAttribute('aria-checked', 'true')
-		expect(screen.getByTestId('profiles-settings-hotkey-chord-value')).toHaveTextContent(formatHotkeyChord(DEFAULTS.hotkeyAccelerator).join(' + '))
+		expect(screen.getByTestId('profiles-settings-hotkey-chord-value')).toHaveTextContent(formatHotkeyChord(DEFAULTS.hotkeyAccelerator).join('+'))
 		expect(screen.getByTestId('profiles-settings-hotkey-test')).toBeDisabled()
 		expect(screen.getByTestId('profiles-settings-hotkey-reset')).toBeDisabled()
 	})
@@ -66,7 +66,7 @@ describe('HotkeySettingsSection', () => {
 		fireEvent.click(screen.getByTestId('profiles-settings-hotkey-reset'))
 
 		await waitFor(() => expect(mockApi.settings.update).toHaveBeenCalledWith({common: {hotkeyAccelerator: DEFAULTS.hotkeyAccelerator}}))
-		await waitFor(() => expect(screen.getByTestId('profiles-settings-hotkey-chord-value')).toHaveTextContent(formatHotkeyChord(DEFAULTS.hotkeyAccelerator).join(' + ')))
+		await waitFor(() => expect(screen.getByTestId('profiles-settings-hotkey-chord-value')).toHaveTextContent(formatHotkeyChord(DEFAULTS.hotkeyAccelerator).join('+')))
 		await waitFor(() => expect(useAppStore.getState().hotkeyRegistration).toBe('registered'))
 	})
 
@@ -91,7 +91,7 @@ describe('HotkeySettingsSection', () => {
 
 		await waitFor(() => expect(mockApi.settings.update).toHaveBeenCalledWith({common: {hotkeyAccelerator: 'Ctrl+Alt+Shift+J'}}))
 		await waitFor(() => expect(screen.getByTestId('profiles-settings-hotkey-change')).toBeInTheDocument())
-		expect(screen.getByTestId('profiles-settings-hotkey-chord-value')).toHaveTextContent(formatHotkeyChord('Ctrl+Alt+Shift+J').join(' + '))
+		expect(screen.getByTestId('profiles-settings-hotkey-chord-value')).toHaveTextContent(formatHotkeyChord('Ctrl+Alt+Shift+J').join('+'))
 	})
 
 	it('records Command before Shift when both modifiers are pressed', async () => {

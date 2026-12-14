@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vite-plus/test'
 import {DEFAULT_DOWNLOAD_RETRY_POLICY, DEFAULT_SOCKET_TIMEOUT_SECONDS, EMBED_SUBTITLE_CONTAINER_EXT, INFO_JSON_DOWNLOAD_RETRY_POLICY, planWorkflow, type WorkflowInput} from '../src/index.js'
 import {parseYtDlpOutputLine} from '../src/parsers.js'
-import {redactArgs} from '../src/redaction.js'
+import {redactArgs, redactText} from '../src/redaction.js'
 import {audioConversionSourceSelector as bridgeConversionSelector} from '../src/audio-conversion.js'
 import {audioConversionSourceSelector} from '../../../tests/shared/nativeAudioSelectors.js'
 
@@ -18,7 +18,7 @@ describe('planWorkflow — probe', () => {
 	it('plans auto playlist probing with flat JSON and an app-limit sentinel', () => {
 		const plan = planWorkflow({kind: 'probe', url: URL})
 
-		expect(plan.args).toEqual(['--dump-single-json', '--no-quiet', '--flat-playlist', '--playlist-end', '101', URL])
+		expect(plan.args).toEqual(['--dump-single-json', '--no-quiet', '--flat-playlist', '--playlist-end', '101', '--', URL])
 		expect(plan.facts.playlistScope).toMatchObject({ytDlpFlag: '--playlist-end', ytDlpValue: '101', requestedCount: 100, sentinel: true})
 		expect(plan.facts.isMediaDownload).toBe(false)
 	})
@@ -488,5 +488,34 @@ describe('type compatibility examples', () => {
 		const request: WorkflowInput = {kind: 'media', url: URL, output: {directory: '/out', template: '%(title)s.%(ext)s'}, selection: {formatSelector: 'bestvideo+bestaudio/best'}, sponsorBlock: {mode: 'mark', categories: ['sponsor']}}
 
 		expect(planWorkflow(request).args).toContain('--sponsorblock-mark')
+	})
+})
+
+describe('workflow CLI option hardening & redaction', () => {
+	it('places -- option terminator immediately before input urls across workflows', () => {
+		const probe = planWorkflow({kind: 'probe', url: '--exec=calc'})
+		expect(probe.args.slice(-2)).toEqual(['--', '--exec=calc'])
+
+		const inspect = planWorkflow({kind: 'inspect', inspect: 'metadata', url: '-oevil'})
+		expect(inspect.args.slice(-2)).toEqual(['--', '-oevil'])
+
+		const listing = planWorkflow({kind: 'subtitle-listing', url: 'https://example.com/v'})
+		expect(listing.args.slice(-2)).toEqual(['--', 'https://example.com/v'])
+
+		const media = planWorkflow({kind: 'media', url: 'https://example.com/v', output: {directory: '/out'}})
+		expect(media.args.slice(-2)).toEqual(['--', 'https://example.com/v'])
+
+		const subs = planWorkflow({kind: 'subtitles', url: 'https://example.com/v', output: {directory: '/out'}, subtitles: {languages: ['en'], format: 'srt'}})
+		expect(subs.args.slice(-2)).toEqual(['--', 'https://example.com/v'])
+	})
+
+	it('redacts embedded proxy and URL credentials from text logs', () => {
+		const redacted = redactText('proxy http://alice:supersecret@127.0.0.1:8080 and socks5://bob:pw@proxy.local:1080 failed')
+		expect(redacted).not.toContain('alice')
+		expect(redacted).not.toContain('supersecret')
+		expect(redacted).not.toContain('bob')
+		expect(redacted).not.toContain('pw')
+		expect(redacted).toContain('http://[REDACTED]@127.0.0.1:8080')
+		expect(redacted).toContain('socks5://[REDACTED]@proxy.local:1080')
 	})
 })

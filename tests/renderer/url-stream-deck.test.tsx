@@ -59,4 +59,19 @@ describe('URL stream deck', () => {
 		expect(useAppStore.getState().wizardUrl).toBe('https://example.com/one\nhttps://example.com/three')
 		expect(screen.getByTestId('profiles-quick-download')).toHaveTextContent('Pull 2 URLs')
 	})
+
+	it('resets batch mode when cleared and disables Smart URL while multiple links remain', () => {
+		render(<StepUrlInput />)
+		expect(screen.getByTestId('deck-blueprint-sample')).toBeInTheDocument()
+
+		fireEvent.click(screen.getByTestId('deck-mode-batch'))
+		expect(screen.getByTestId('deck-mode-batch')).toHaveAttribute('aria-selected', 'true')
+
+		typeUrl(`${VIDEO}&si=tracked123\nhttps://example.com/two`)
+		expect(screen.getByTestId('deck-mode-smart')).toHaveAttribute('aria-disabled', 'true')
+		fireEvent.click(screen.getByTestId('url-clear'))
+
+		expect(useAppStore.getState().wizardUrl).toBe('')
+		expect(screen.getByTestId('deck-mode-smart')).toHaveAttribute('aria-selected', 'true')
+	})
 })

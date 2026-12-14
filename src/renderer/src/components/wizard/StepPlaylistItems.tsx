@@ -1,17 +1,19 @@
-import type {ReactNode} from 'react'
+import {useMemo, useState, type ReactNode} from 'react'
 import {useShallow} from 'zustand/react/shallow'
 import {useTranslation} from 'react-i18next'
 import {Info, Layers} from 'lucide-react'
 import {useAppStore} from '../../store/useAppStore.js'
-import type {BulkMetadataItemStatus, WizardMode} from '../../store/types.js'
 import {Alert, AlertDescription, AlertTitle} from '../ui/alert.js'
+import {Badge} from '../ui/badge.js'
 import {Button} from '../ui/button.js'
+import {Card} from '../ui/card.js'
 import {Empty, EmptyDescription, EmptyHeader, EmptyTitle} from '../ui/empty.js'
 import {Tooltip, TooltipTrigger, TooltipContent} from '../ui/tooltip.js'
 import {WizardStepFooterActions} from './WizardStepFooterActions.js'
-import {isAudioOnlySource} from '@shared/ytdlp/extractorPredicates.js'
-import {enabledDownloadProfiles} from '@shared/downloadProfiles.js'
+import {allDownloadProfiles, enabledDownloadProfiles, resolveChosenDownloadProfile} from '@shared/downloadProfiles.js'
 import {resolvePlaylistProbeLimit} from '@shared/networkPacing.js'
+import type {DownloadProfile, DownloadProfileRef} from '@shared/types.js'
+import {profilePickerOptions} from './profilePickerOptions.js'
 import {PlaylistProbeLimitSelector} from './PlaylistProbeLimitSelector.js'
 import {PlaylistScopeControl} from './PlaylistScopeControl.js'
 import {PlaylistSortControl} from './PlaylistSortControl.js'
@@ -20,9 +22,10 @@ import {PlaylistProbeLoading} from './PlaylistProbeLoading.js'
 import {PlaylistSelectionToolbar} from './PlaylistSelectionToolbar.js'
 import {PlaylistFolderScanStatus, PlaylistFolderSyncNotices} from './PlaylistFolderSyncNotices.js'
 import {PlaylistItemsList} from './PlaylistItemsList.js'
-import {usePlaylistFolderSync, type PlaylistFolderSync} from './usePlaylistFolderSync.js'
+import {usePlaylistFolderSync} from './usePlaylistFolderSync.js'
 import {usePlaylistDeleteShortcut} from './usePlaylistDeleteShortcut.js'
-import {usePlaylistItemsView, type PlaylistItemsView} from './usePlaylistItemsView.js'
+import {usePlaylistItemsView} from './usePlaylistItemsView.js'
+import {cn} from '@renderer/lib/utils.js'
 
 const PLAYLIST_PROBE_SKELETON_ROWS = [
 	{id: 'first', width: 'w-8/12', metaWide: false},
@@ -39,11 +42,11 @@ const PLAYLIST_PROBE_SKELETON_ROWS = [
 
 function PlaylistProbeSkeletonRows({showThumbnail}: {showThumbnail: boolean}): ReactNode {
 	return (
-		<div className="min-h-[12rem] flex-1 overflow-hidden rounded-md border border-border" data-testid="playlist-probe-loading-list" aria-hidden>
+		<div className="min-h-[12rem] flex-1 overflow-hidden rounded-xl border border-border bg-secondary/40" data-testid="playlist-probe-loading-list" aria-hidden>
 			{PLAYLIST_PROBE_SKELETON_ROWS.map(row => (
-				<div key={row.id} className="flex h-14 items-center gap-2 border-b border-border/45 px-3 py-2 last:border-b-0" data-testid="playlist-probe-skeleton-row">
+				<div key={row.id} className="flex h-14 items-center gap-2.5 border-b border-border/45 px-3 py-2 last:border-b-0" data-testid="playlist-probe-skeleton-row">
 					<div className="thumb-shimmer size-4 shrink-0 rounded-sm opacity-75" />
-					{showThumbnail ? <div className="thumb-shimmer h-8 w-[56px] shrink-0 rounded-sm opacity-75" /> : null}
+					{showThumbnail ? <div className="thumb-shimmer h-8 w-[56px] shrink-0 rounded-md opacity-75" /> : null}
 					<div className="min-w-0 flex-1 space-y-1.5">
 						<div className={`thumb-shimmer h-2.5 rounded-full ${row.width}`} />
 						<div className="thumb-shimmer h-2 w-32 rounded-full opacity-65" />
@@ -60,31 +63,25 @@ const GENERIC_COLLECTION_COPY_KEYS = {heading: 'wizard.playlist.headingGeneric',
 
 type PlaylistCopyKeys = typeof PLAYLIST_COPY_KEYS | typeof GENERIC_COLLECTION_COPY_KEYS
 
-// Channels and searches aren't playlists, so they get collection-neutral copy.
-function playlistCopyKeys(wizardMode: WizardMode, wizardUrl: string, wizardWebpageUrl: string): PlaylistCopyKeys {
+function playlistCopyKeys(wizardMode: string, wizardUrl: string, wizardWebpageUrl: string): PlaylistCopyKeys {
 	const collectionKind = wizardMode === 'playlist' ? collectionKindForWizardUrls(wizardUrl, wizardWebpageUrl) : null
 	return collectionKind === 'channel' || collectionKind === 'search' ? GENERIC_COLLECTION_COPY_KEYS : PLAYLIST_COPY_KEYS
 }
 
-function itemCountKey(isBulk: boolean, extractor: string | null): 'wizard.playlist.itemCountBulk' | 'wizard.playlist.itemCountAudio' | 'wizard.playlist.itemCount' {
-	if (isBulk) return 'wizard.playlist.itemCountBulk'
-	return isAudioOnlySource(extractor) ? 'wizard.playlist.itemCountAudio' : 'wizard.playlist.itemCount'
-}
-
-function PlaylistItemsHeading({isBulk, copyKeys, itemCount}: {isBulk: boolean; copyKeys: PlaylistCopyKeys; itemCount: number}): ReactNode {
+function PlaylistItemsHeading({isBulk, copyKeys, selectedCount, totalCount}: {isBulk: boolean; copyKeys: PlaylistCopyKeys; selectedCount: number; totalCount: number}): ReactNode {
 	const {t} = useTranslation()
 	const playlistTitle = useAppStore(s => s.playlistTitle)
-	const wizardExtractor = useAppStore(s => s.wizardExtractor)
 	return (
-		<div className="flex items-baseline justify-between gap-2">
-			<h2 className="text-sm font-semibold truncate">{isBulk ? t('wizard.playlist.bulkHeading') : playlistTitle || t(copyKeys.heading)}</h2>
-			<span className="shrink-0 text-xs text-muted-foreground">{t(itemCountKey(isBulk, wizardExtractor), {count: itemCount})}</span>
+		<div className="flex flex-wrap items-center justify-between gap-2">
+			<h2 className="m-0 min-w-0 flex-1 truncate text-title font-extrabold tracking-tight">{isBulk ? t('wizard.playlist.bulkHeading') : playlistTitle || t(copyKeys.heading)}</h2>
+			<Badge variant="outline" className="shrink-0 rounded-full border-accent-border bg-accent px-2.5 py-0.5 text-caption font-bold text-selected-foreground tabular-nums">
+				{t('wizard.playlist.selectedTotalTag', {selected: selectedCount, total: totalCount})}
+			</Badge>
 		</div>
 	)
 }
 
-// Scope reload + probe-cap notices: a playlist/channel concern, never shown for a bulk intake.
-function PlaylistCollectionNotices({busy, playlistLimit, copyKeys}: {busy: boolean; playlistLimit: number; copyKeys: PlaylistCopyKeys}): ReactNode {
+function PlaylistCollectionNotices({busy, playlistLimit, copyKeys, extraScopeActions}: {busy: boolean; playlistLimit: number; copyKeys: PlaylistCopyKeys; extraScopeActions?: ReactNode}): ReactNode {
 	const {t} = useTranslation()
 	const playlistScopeError = useAppStore(s => s.playlistScopeError)
 	const playlistLikelyCapped = useAppStore(s => s.playlistLikelyCapped)
@@ -93,7 +90,7 @@ function PlaylistCollectionNotices({busy, playlistLimit, copyKeys}: {busy: boole
 	const retryFormatProbe = useAppStore(s => s.retryFormatProbe)
 	return (
 		<>
-			<PlaylistScopeControl applyLabel={t('wizard.url.playlistScope.applyReload')} pendingLabel={t('wizard.url.playlistScope.reloading')} disabled={busy} onApplyScope={reloadPlaylistWithScope} />
+			<PlaylistScopeControl applyLabel={t('wizard.url.playlistScope.applyReload')} pendingLabel={t('wizard.url.playlistScope.reloading')} disabled={busy} onApplyScope={reloadPlaylistWithScope} extraActions={extraScopeActions} />
 
 			{playlistScopeError ? (
 				<Alert variant="warning" data-testid="playlist-scope-error">
@@ -117,8 +114,6 @@ function PlaylistCollectionNotices({busy, playlistLimit, copyKeys}: {busy: boole
 	)
 }
 
-// Bulk URLs has no load-limit control: a pasted list past the limit is cut
-// there, and its own link pasted alone asks how many.
 function BulkCappedNotice({playlistLimit}: {playlistLimit: number}): ReactNode {
 	const {t} = useTranslation()
 	const cappedLists = useAppStore(s => s.bulkCappedLists)
@@ -164,88 +159,18 @@ function PlaylistItemsEmpty(): ReactNode {
 	)
 }
 
-function PlaylistSelectionSummary({selectedCount}: {selectedCount: number}): ReactNode {
-	const {t} = useTranslation()
-	return selectedCount > 0 ? <p className="text-xs text-muted-foreground">{t('wizard.playlist.selectedCount', {count: selectedCount})}</p> : <p className="text-xs text-destructive">{t('wizard.playlist.noSelection')}</p>
-}
-
-interface PlaylistItemsBodyProps {
-	isBulk: boolean
-	view: PlaylistItemsView
-	folderSync: PlaylistFolderSync
-	copyKeys: PlaylistCopyKeys
-	selectedPlaylistItemIds: string[]
-	bulkMetadataById: Record<string, BulkMetadataItemStatus>
-	onSelectedChange: (id: string, selected: boolean) => void
-	onRemove: (ids: string[]) => void
-}
-
-function PlaylistItemsBody({isBulk, view, folderSync, copyKeys, selectedPlaylistItemIds, bulkMetadataById, onSelectedChange, onRemove}: PlaylistItemsBodyProps): ReactNode {
+function PlaylistSearchEmpty({onClear}: {onClear: () => void}): ReactNode {
 	const {t} = useTranslation()
 	return (
-		<>
-			{!isBulk && <PlaylistFolderScanStatus sync={folderSync} />}
-
-			<BulkMetadataProgress />
-
-			{!isBulk && <PlaylistFolderSyncNotices sync={folderSync} noneDescKey={copyKeys.syncNoneDesc} />}
-
-			{view.nestedPlaylistCount > 0 && (
-				<Alert variant="info" data-testid="nested-playlist-hint">
-					<Info />
-					<AlertDescription>{t('wizard.playlist.nestedPlaylistHint', {count: view.nestedPlaylistCount})}</AlertDescription>
-				</Alert>
-			)}
-
-			{view.allRemoved ? (
-				<PlaylistItemsEmpty />
-			) : (
-				<>
-					<PlaylistItemsList
-						visibleItems={view.visibleItems}
-						selectedPlaylistItemIds={selectedPlaylistItemIds}
-						selectedIdSet={view.selectedIdSet}
-						syncedIdSet={view.syncedIdSet}
-						bulkMetadataById={bulkMetadataById}
-						isBulk={isBulk}
-						hasAnyThumbnail={view.hasAnyThumbnail}
-						onSelectedChange={onSelectedChange}
-						onRemove={onRemove}
-					/>
-
-					<PlaylistSelectionSummary selectedCount={selectedPlaylistItemIds.length} />
-				</>
-			)}
-		</>
-	)
-}
-
-function PlaylistItemsFooter({canContinue}: {canContinue: boolean}): ReactNode {
-	const {t} = useTranslation()
-	const back = useAppStore(s => s.back)
-	const confirmPlaylistSelection = useAppStore(s => s.confirmPlaylistSelection)
-	const enterMultiProfileMode = useAppStore(s => s.enterMultiProfileMode)
-	const profiles = useAppStore(s => s.settings?.profiles)
-	// The mode is meaningless with a single profile — nothing to route items
-	// between. Builtins alone already clear this bar, so in practice the
-	// button is offered whenever any playlist item is selected.
-	const canOfferMultiProfile = enabledDownloadProfiles(profiles).length >= 2
-	return (
-		<WizardStepFooterActions onBack={back} onContinue={() => void confirmPlaylistSelection()} continueDisabled={!canContinue}>
-			{canOfferMultiProfile ? (
-				<Tooltip>
-					<TooltipTrigger
-						render={props => (
-							<Button {...props} type="button" variant="outline" size="sm" disabled={!canContinue} onClick={enterMultiProfileMode} data-testid="enter-multi-profile">
-								<Layers size={14} aria-hidden />
-								{t('wizard.playlist.multiProfileEntry')}
-							</Button>
-						)}
-					/>
-					<TooltipContent>{t('wizard.playlist.multiProfileEntryTooltip')}</TooltipContent>
-				</Tooltip>
-			) : null}
-		</WizardStepFooterActions>
+		<Empty variant="stage" className="flex-1 py-8" data-testid="playlist-search-empty">
+			<EmptyHeader>
+				<EmptyTitle>{t('wizard.playlist.searchEmptyTitle')}</EmptyTitle>
+				<EmptyDescription>{t('wizard.playlist.searchEmptyDesc')}</EmptyDescription>
+			</EmptyHeader>
+			<Button type="button" variant="outline" size="sm" onClick={onClear}>
+				{t('wizard.playlist.searchClear')}
+			</Button>
+		</Empty>
 	)
 }
 
@@ -268,7 +193,14 @@ export function StepPlaylistItems(): ReactNode {
 		wizardUrl,
 		wizardWebpageUrl,
 		settings,
-		wizardMode
+		wizardMode,
+		playlistProfileAssignments,
+		assignPlaylistProfile,
+		resetPlaylistProfile,
+		back,
+		confirmPlaylistSelection,
+		commitInlineProfiles,
+		enterMultiProfileMode
 	} = useAppStore(
 		useShallow(state => ({
 			playlistItems: state.playlistItems,
@@ -287,44 +219,134 @@ export function StepPlaylistItems(): ReactNode {
 			wizardUrl: state.wizardUrl,
 			wizardWebpageUrl: state.wizardWebpageUrl,
 			settings: state.settings,
-			wizardMode: state.wizardMode
+			wizardMode: state.wizardMode,
+			playlistProfileAssignments: state.playlistProfileAssignments,
+			assignPlaylistProfile: state.assignPlaylistProfile,
+			resetPlaylistProfile: state.resetPlaylistProfile,
+			back: state.back,
+			confirmPlaylistSelection: state.confirmPlaylistSelection,
+			commitInlineProfiles: state.commitInlineProfiles,
+			enterMultiProfileMode: state.enterMultiProfileMode
 		}))
 	)
-	const isBulk = wizardMode === 'bulk'
 
+	const [searchQuery, setSearchQuery] = useState('')
+	const [inlineProfileMode, setInlineProfileMode] = useState(() => Object.keys(playlistProfileAssignments).length > 0)
+
+	const isBulk = wizardMode === 'bulk'
 	const folderSync = usePlaylistFolderSync()
-	const view = usePlaylistItemsView({playlistItems, removedPlaylistItemIds, selectedPlaylistItemIds, syncedDownloadedIds, playlistSortMode, bulkMetadataStatus, isBulk})
+	const view = usePlaylistItemsView({playlistItems, removedPlaylistItemIds, selectedPlaylistItemIds, syncedDownloadedIds, playlistSortMode, bulkMetadataStatus, isBulk, searchQuery})
 	usePlaylistDeleteShortcut(selectedPlaylistItemIds, removePlaylistItems)
+
+	const profilesPrefs = settings?.profiles
+	const canOfferMultiProfile = enabledDownloadProfiles(profilesPrefs).length >= 2
+	const allProfiles = useMemo(() => allDownloadProfiles(profilesPrefs), [profilesPrefs])
+	const inlineOptions = useMemo(() => profilePickerOptions(profilesPrefs, {current: null}), [profilesPrefs])
+	const assignedProfileById = useMemo(() => {
+		const map = new Map<string, DownloadProfile | null>()
+		for (const [id, ref] of Object.entries(playlistProfileAssignments)) {
+			const resolved = resolveChosenDownloadProfile(ref, profilesPrefs).profile
+			map.set(id, allProfiles.find(p => p.id === resolved.id) ?? resolved)
+		}
+		return map
+	}, [allProfiles, playlistProfileAssignments, profilesPrefs])
+
+	function handleInlineAssign(entryId: string, ref: DownloadProfileRef | null): void {
+		if (!ref) resetPlaylistProfile([entryId])
+		else assignPlaylistProfile([entryId], ref)
+	}
 
 	const playlistLimit = resolvePlaylistProbeLimit(settings?.common)
 	const playlistBusy = playlistProbeLoading || playlistScopeReloading
 	const copyKeys = playlistCopyKeys(wizardMode, wizardUrl, wizardWebpageUrl)
-	// selectedCount is already 0 once every item is removed — removePlaylistItems
-	// prunes the selection — but allRemoved is spelled out here too so Continue's
-	// disabled state doesn't depend on that pruning detail holding forever.
 	const canContinue = selectedPlaylistItemIds.length > 0 && !playlistBusy && !view.allRemoved
+	const hasInlineOverrides = inlineProfileMode && Object.keys(playlistProfileAssignments).length > 0
+	const unremovedCount = playlistItems.length - removedPlaylistItemIds.length
+	const canSortByDuration = useMemo(() => playlistItems.some(entry => entry.isContainer !== true && entry.duration !== undefined), [playlistItems])
+
+	const inlineToggleBtn = canOfferMultiProfile ? (
+		<Button type="button" size="xs" variant="outline" aria-pressed={inlineProfileMode} onClick={() => setInlineProfileMode(open => !open)} disabled={playlistBusy} className={cn(inlineProfileMode && 'border-accent-border bg-accent text-selected-foreground')} data-testid="toggle-inline-profiles">
+			<Layers className="size-3" aria-hidden />
+			<span>{t('wizard.playlist.inlineProfilesToggle')}</span>
+		</Button>
+	) : null
 
 	return (
-		<div className="wizard-step wizard-step-column gap-3" data-testid="step-playlist-items">
-			<div className="flex min-h-0 flex-1 flex-col gap-3 py-3">
-				<PlaylistItemsHeading isBulk={isBulk} copyKeys={copyKeys} itemCount={playlistItems.length} />
+		<div className="wizard-step wizard-step-column flex flex-col gap-3" data-testid="step-playlist-items">
+			<div className="flex min-h-0 flex-1 flex-col gap-3 pb-4">
+				<Card className="flex min-h-0 flex-1 flex-col gap-3 rounded-2xl border border-border bg-card p-4 shadow-none ring-0 sm:p-5">
+					<PlaylistItemsHeading isBulk={isBulk} copyKeys={copyKeys} selectedCount={selectedPlaylistItemIds.length} totalCount={Math.max(0, unremovedCount)} />
 
-				{isBulk ? <BulkCappedNotice playlistLimit={playlistLimit} /> : <PlaylistCollectionNotices busy={playlistBusy} playlistLimit={playlistLimit} copyKeys={copyKeys} />}
+					{isBulk ? (
+						<>
+							<BulkCappedNotice playlistLimit={playlistLimit} />
+							{inlineToggleBtn ? <div className="flex justify-end">{inlineToggleBtn}</div> : null}
+						</>
+					) : (
+						<PlaylistCollectionNotices busy={playlistBusy} playlistLimit={playlistLimit} copyKeys={copyKeys} extraScopeActions={inlineToggleBtn} />
+					)}
 
-				{playlistBusy ? <PlaylistProbeLoading loadingLabel={t(copyKeys.loadingItems)} progress={playlistProbeProgress} limit={playlistLimit} /> : null}
+					{playlistBusy ? <PlaylistProbeLoading loadingLabel={t(copyKeys.loadingItems)} progress={playlistProbeProgress} limit={playlistLimit} /> : null}
 
-				<PlaylistSelectionToolbar busy={playlistBusy} />
+					<PlaylistSelectionToolbar busy={playlistBusy} searchQuery={searchQuery} onSearchChange={setSearchQuery} />
 
-				{!isBulk ? <PlaylistSortControl value={playlistSortMode} onChange={setPlaylistSortMode} canSortByUpload={view.canSortByUpload} isFetching={view.sortFetching} disabled={playlistBusy} /> : null}
+					<PlaylistSortControl value={playlistSortMode} onChange={setPlaylistSortMode} canSortByUpload={view.canSortByUpload} canSortByDuration={canSortByDuration} isFetching={view.sortFetching} disabled={playlistBusy} hideUploadModes={isBulk} />
 
-				{playlistBusy ? (
-					<PlaylistProbeSkeletonRows showThumbnail={playlistItems.length === 0 || view.hasAnyThumbnail} />
-				) : (
-					<PlaylistItemsBody isBulk={isBulk} view={view} folderSync={folderSync} copyKeys={copyKeys} selectedPlaylistItemIds={selectedPlaylistItemIds} bulkMetadataById={bulkMetadataById} onSelectedChange={setPlaylistItemSelected} onRemove={removePlaylistItems} />
-				)}
+					{!isBulk ? <PlaylistFolderScanStatus sync={folderSync} /> : null}
+					{!isBulk ? <PlaylistFolderSyncNotices sync={folderSync} noneDescKey={copyKeys.syncNoneDesc} /> : null}
+
+					<BulkMetadataProgress />
+
+					{view.nestedPlaylistCount > 0 && (
+						<Alert variant="info" data-testid="nested-playlist-hint">
+							<Info />
+							<AlertDescription>{t('wizard.playlist.nestedPlaylistHint', {count: view.nestedPlaylistCount})}</AlertDescription>
+						</Alert>
+					)}
+
+					{playlistBusy ? (
+						<PlaylistProbeSkeletonRows showThumbnail={playlistItems.length === 0 || view.hasAnyThumbnail} />
+					) : view.allRemoved ? (
+						<PlaylistItemsEmpty />
+					) : view.searchFilteredEmpty ? (
+						<PlaylistSearchEmpty onClear={() => setSearchQuery('')} />
+					) : (
+						<PlaylistItemsList
+							visibleItems={view.visibleItems}
+							selectedPlaylistItemIds={selectedPlaylistItemIds}
+							selectedIdSet={view.selectedIdSet}
+							syncedIdSet={view.syncedIdSet}
+							bulkMetadataById={bulkMetadataById}
+							isBulk={isBulk}
+							hasAnyThumbnail={view.hasAnyThumbnail}
+							onSelectedChange={setPlaylistItemSelected}
+							onRemove={removePlaylistItems}
+							inlineProfileMode={inlineProfileMode}
+							assignedProfileById={assignedProfileById}
+							profileOptions={inlineOptions}
+							onAssignProfile={handleInlineAssign}
+						/>
+					)}
+
+					{selectedPlaylistItemIds.length === 0 && !view.allRemoved && !playlistBusy ? <p className="text-xs text-destructive">{t('wizard.playlist.noSelection')}</p> : null}
+				</Card>
 			</div>
 
-			<PlaylistItemsFooter canContinue={canContinue} />
+			<WizardStepFooterActions onBack={back} onContinue={() => (hasInlineOverrides ? commitInlineProfiles() : void confirmPlaylistSelection())} continueDisabled={!canContinue} showSkipToSave={!hasInlineOverrides}>
+				{canOfferMultiProfile ? (
+					<Tooltip>
+						<TooltipTrigger
+							render={props => (
+								<Button {...props} type="button" variant="outline" size="sm" disabled={!canContinue} onClick={enterMultiProfileMode} data-testid="enter-multi-profile">
+									<Layers size={14} aria-hidden />
+									<span>{t('wizard.playlist.multiProfileEntry')}</span>
+								</Button>
+							)}
+						/>
+						<TooltipContent>{t('wizard.playlist.multiProfileEntryTooltip')}</TooltipContent>
+					</Tooltip>
+				) : null}
+			</WizardStepFooterActions>
 		</div>
 	)
 }

@@ -39,7 +39,7 @@ export const FORMAT_MODES = formatModeSchema.options
 export const profilesTabSchema = z.enum(['download', 'explore', 'queue', 'profiles', 'settings'])
 export type ProfilesTab = z.infer<typeof profilesTabSchema>
 
-export const wizardStepNameSchema = z.enum(['url', 'playlistItems', 'playlistPresets', 'playlistProfiles', 'formats', 'sponsorblock', 'output', 'folder', 'confirm', 'error'])
+export const wizardStepNameSchema = z.enum(['url', 'playlistItems', 'playlistPresets', 'playlistProfiles', 'formats', 'options', 'confirm', 'error'])
 export type WizardStepName = z.infer<typeof wizardStepNameSchema>
 
 const PLAYLIST_VIDEO_TIER_VALUES = ['best', '2160', '1440', '1080', '720', '480', '360', '240', '144'] as const
@@ -182,7 +182,7 @@ export const DEFAULT_PLAYLIST_SUBTITLE_SELECTION: PlaylistSubtitleSelection = {k
 // never recomputes them. Upload-time modes need per-row `timestamp`; rows
 // without one sort last, stable in api order. No update-time option — no
 // extractor Creelbox supports provides a modified timestamp.
-export const playlistSortModeSchema = z.enum(['api', 'upload-asc', 'upload-desc'])
+export const playlistSortModeSchema = z.enum(['api', 'upload-asc', 'upload-desc', 'duration-asc'])
 export type PlaylistSortMode = z.infer<typeof playlistSortModeSchema>
 export const PLAYLIST_SORT_MODES = playlistSortModeSchema.options
 

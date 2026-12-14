@@ -1,8 +1,10 @@
 import {useState, type ReactNode} from 'react'
 import {useTranslation} from 'react-i18next'
+import {Search, X} from 'lucide-react'
 import {useAppStore} from '../../store/useAppStore.js'
 import {Button} from '../ui/button.js'
 import {Input} from '../ui/input.js'
+import {InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput} from '../ui/input-group.js'
 
 function RemovedPlaylistItemsRestore({removedCount, onRestore}: {removedCount: number; onRestore: () => void}): ReactNode {
 	const {t} = useTranslation()
@@ -21,8 +23,8 @@ function RemovedPlaylistItemsRestore({removedCount, onRestore}: {removedCount: n
 
 function PlaylistRangeSelect({disabled, onSelectRange}: {disabled: boolean; onSelectRange: (from: number, to: number) => void}): ReactNode {
 	const {t} = useTranslation()
-	const [rangeFrom, setRangeFrom] = useState('')
-	const [rangeTo, setRangeTo] = useState('')
+	const [rangeFrom, setRangeFrom] = useState('1')
+	const [rangeTo, setRangeTo] = useState('10')
 
 	function applyRange(): void {
 		const from = parseInt(rangeFrom, 10)
@@ -31,35 +33,58 @@ function PlaylistRangeSelect({disabled, onSelectRange}: {disabled: boolean; onSe
 	}
 
 	return (
-		<div className="ml-auto flex items-center gap-1">
-			<span className="text-xs text-muted-foreground">{t('wizard.playlist.rangeFrom')}</span>
-			<Input className="h-7 w-14 px-2 text-xs" value={rangeFrom} onChange={e => setRangeFrom(e.target.value)} placeholder="1" disabled={disabled} />
-			<span className="text-xs text-muted-foreground">{t('wizard.playlist.rangeTo')}</span>
-			<Input className="h-7 w-14 px-2 text-xs" value={rangeTo} onChange={e => setRangeTo(e.target.value)} placeholder="10" disabled={disabled} />
-			<Button type="button" variant="outline" size="sm" onClick={applyRange} disabled={disabled}>
-				{t('wizard.playlist.rangeApply')}
+		<div className="inline-flex flex-wrap items-center gap-1.5 rounded-lg border border-border bg-secondary px-2.5 py-1 text-xs text-muted-foreground tabular-nums">
+			<span>{t('wizard.playlist.rangeFrom')}</span>
+			<Input className="h-6.5 w-12 px-1.5 text-center font-mono text-xs" value={rangeFrom} onChange={e => setRangeFrom(e.target.value)} placeholder="1" disabled={disabled} aria-label={t('wizard.playlist.rangeFrom')} />
+			<span>{t('wizard.playlist.rangeTo')}</span>
+			<Input className="h-6.5 w-12 px-1.5 text-center font-mono text-xs" value={rangeTo} onChange={e => setRangeTo(e.target.value)} placeholder="10" disabled={disabled} aria-label={t('wizard.playlist.rangeTo')} />
+			<Button type="button" variant="outline" size="xs" onClick={applyRange} disabled={disabled} className="h-6.5 px-2 text-xs font-semibold" aria-label={t('wizard.playlist.rangeApply')} data-testid="playlist-range-apply">
+				{t('wizard.playlist.rangeApplyShort')}
 			</Button>
 		</div>
 	)
 }
 
-export function PlaylistSelectionToolbar({busy}: {busy: boolean}): ReactNode {
+interface PlaylistSelectionToolbarProps {
+	busy: boolean
+	searchQuery: string
+	onSearchChange: (query: string) => void
+}
+
+export function PlaylistSelectionToolbar({busy, searchQuery, onSearchChange}: PlaylistSelectionToolbarProps): ReactNode {
 	const {t} = useTranslation()
 	const removedCount = useAppStore(s => s.removedPlaylistItemIds.length)
 	const selectAllPlaylistItems = useAppStore(s => s.selectAllPlaylistItems)
 	const selectNonePlaylistItems = useAppStore(s => s.selectNonePlaylistItems)
 	const selectPlaylistRange = useAppStore(s => s.selectPlaylistRange)
 	const restoreRemovedPlaylistItems = useAppStore(s => s.restoreRemovedPlaylistItems)
+
 	return (
-		<div className="flex items-center gap-2 flex-wrap">
-			<Button type="button" variant="outline" size="sm" onClick={selectAllPlaylistItems} disabled={busy}>
-				{t('wizard.playlist.selectAll')}
-			</Button>
-			<Button type="button" variant="outline" size="sm" onClick={selectNonePlaylistItems} disabled={busy}>
-				{t('wizard.playlist.selectNone')}
-			</Button>
-			<RemovedPlaylistItemsRestore removedCount={removedCount} onRestore={restoreRemovedPlaylistItems} />
-			<PlaylistRangeSelect disabled={busy} onSelectRange={selectPlaylistRange} />
+		<div className="flex flex-wrap items-center justify-between gap-2.5">
+			<InputGroup className="min-w-48 flex-1">
+				<InputGroupAddon align="inline-start">
+					<Search className="size-3.5 text-subtle-foreground" aria-hidden />
+				</InputGroupAddon>
+				<InputGroupInput type="search" value={searchQuery} onChange={e => onSearchChange(e.target.value)} placeholder={t('wizard.playlist.searchPlaceholder')} aria-label={t('wizard.playlist.searchPlaceholder')} disabled={busy} data-testid="playlist-search-input" />
+				{searchQuery ? (
+					<InputGroupAddon align="inline-end">
+						<InputGroupButton size="icon-xs" onClick={() => onSearchChange('')} aria-label={t('wizard.playlist.searchClear')}>
+							<X className="size-3.5" aria-hidden />
+						</InputGroupButton>
+					</InputGroupAddon>
+				) : null}
+			</InputGroup>
+
+			<div className="flex flex-wrap items-center gap-1.5">
+				<Button type="button" variant="outline" size="sm" onClick={selectAllPlaylistItems} disabled={busy}>
+					{t('wizard.playlist.selectAll')}
+				</Button>
+				<Button type="button" variant="outline" size="sm" onClick={selectNonePlaylistItems} disabled={busy}>
+					{t('wizard.playlist.selectNone')}
+				</Button>
+				<RemovedPlaylistItemsRestore removedCount={removedCount} onRestore={restoreRemovedPlaylistItems} />
+				<PlaylistRangeSelect disabled={busy} onSelectRange={selectPlaylistRange} />
+			</div>
 		</div>
 	)
 }

@@ -1,7 +1,8 @@
-import {describe, expect, it} from 'vite-plus/test'
-import {cleanUrl} from '@shared/cleanUrl.js'
+import {beforeAll, describe, expect, it} from 'vite-plus/test'
+import {cleanUrl, ensureCleanUrlReady} from '@shared/cleanUrl.js'
 
 describe('cleanUrl — ClearURLs ruleset port', () => {
+	beforeAll(() => ensureCleanUrlReady())
 	it('returns malformed URLs unchanged', () => {
 		expect(cleanUrl('not-a-url')).toBe('not-a-url')
 		expect(cleanUrl('')).toBe('')

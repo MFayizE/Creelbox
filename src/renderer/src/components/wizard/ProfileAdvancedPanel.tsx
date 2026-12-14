@@ -1,16 +1,18 @@
 import type {ReactNode} from 'react'
 import {useTranslation} from 'react-i18next'
 import type {ParseKeys} from 'i18next'
+import {Check} from 'lucide-react'
 import {SPONSORBLOCK_CATEGORIES, SPONSORBLOCK_MODES} from '@shared/schemas.js'
 import type {CommonSettings, SponsorBlockCategory, SponsorBlockMode} from '@shared/types.js'
 import {canDraftEmbedThumbnail, draftDefaultSubfolderName, type DownloadProfileDraft, type DownloadProfileDraftAction, type DownloadProfileDraftValidation, type DownloadProfileMediaMode} from '../../store/wizard/downloadProfileDraft.js'
+import {cn} from '@renderer/lib/utils.js'
 import {Alert, AlertDescription} from '../ui/alert.js'
 import {Badge} from '../ui/badge.js'
+import {Button} from '../ui/button.js'
 import {Checkbox} from '../ui/checkbox.js'
 import {Field, FieldError, FieldGroup, FieldLabel} from '../ui/field.js'
 import {InputGroup, InputGroupInput} from '../ui/input-group.js'
 import {ToggleGroup, ToggleGroupItem} from '../ui/toggle-group.js'
-import {CheckRow} from '../shared/CheckRow.js'
 import {SectionLabel} from '../shared/SectionLabel.js'
 import {SettingSwitch} from '../shared/SettingSwitch.js'
 import {Panel} from '../shared/Panel.js'
@@ -133,7 +135,7 @@ function ProfileOutputSection({draft, onAction}: ProfileOutputSectionProps): Rea
 
 	return (
 		<PanelSection title={t('wizard.profileEditor.panel.output.title')} action={<Badge variant="outline">{t('wizard.profileEditor.panel.output.enabledCount', {count: outputEnabledCount})}</Badge>}>
-			<div className="grid gap-3">
+			<div className="divide-y divide-border [&>*]:py-2.5 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
 				<SettingSwitch id="profile-output-metadata" label={t(EMBED_OPTION_KEYS.metadata.labelKey)} help={t(EMBED_OPTION_KEYS.metadata.descriptionKey)} checked={embedMetadata} onCheckedChange={next => onAction({type: 'set-embed-metadata', embedMetadata: next})} />
 				<SettingSwitch id="profile-output-chapters" label={t(EMBED_OPTION_KEYS.chapters.labelKey)} help={t(EMBED_OPTION_KEYS.chapters.descriptionKey)} checked={embedChapters} onCheckedChange={next => onAction({type: 'set-embed-chapters', embedChapters: next})} />
 				{showEmbedThumbnail ? (
@@ -170,15 +172,17 @@ function ProfileSponsorBlockSection({mediaMode, sponsorBlockMode, sponsorBlockCa
 						onValueChange={value => {
 							if (value[0]) onAction({type: 'set-sponsor-block-mode', sponsorBlockMode: value[0] as SponsorBlockMode})
 						}}
-						className="grid w-full grid-cols-3"
+						className="studio-sb-seg grid w-full grid-cols-1 gap-1 rounded-deck-chip p-1 sm:grid-cols-3"
 					>
 						{SPONSOR_BLOCK_OPTIONS.map(option => (
 							<Hint key={option.value} label={t(SPONSOR_BLOCK_HINT_KEYS[option.value])}>
-								<ToggleGroupItem value={option.value}>{t(option.labelKey)}</ToggleGroupItem>
+								<ToggleGroupItem value={option.value} className="border-0 font-bold" data-testid={`profiles-editor-sb-mode-${option.value}`}>
+									{t(option.labelKey)}
+								</ToggleGroupItem>
 							</Hint>
 						))}
 					</ToggleGroup>
-					{sponsorBlockMode !== 'off' ? <SponsorBlockCategoryList sponsorBlockCategories={sponsorBlockCategories} onAction={onAction} /> : null}
+					{sponsorBlockMode !== 'off' ? <SponsorBlockCategoryList sponsorBlockCategories={sponsorBlockCategories} onAction={onAction} /> : <p className="text-deck-micro text-muted-foreground">{t('wizard.profileEditor.sponsorBlockHint.off')}</p>}
 				</div>
 			) : (
 				<Alert variant="info" size="sm">
@@ -198,12 +202,29 @@ function SponsorBlockCategoryList({sponsorBlockCategories, onAction}: SponsorBlo
 	const {t} = useTranslation()
 
 	return (
-		<div className="grid gap-1.5" data-testid="profiles-editor-sb-categories">
+		<div className="grid gap-2" data-testid="profiles-editor-sb-categories">
 			<SectionLabel>{t('wizard.sponsorblock.categoriesHeading')}</SectionLabel>
-			<div className="grid grid-cols-2 gap-1 sm:grid-cols-3">
-				{SPONSORBLOCK_CATEGORIES.map(category => (
-					<CheckRow key={category} id={`profile-sb-cat-${category}`} testId={`profiles-editor-sb-cat-${category}`} label={t(`wizard.sponsorblock.cat.${category}`)} checked={sponsorBlockCategories.includes(category)} onCheckedChange={() => onAction({type: 'toggle-sponsor-block-category', category})} />
-				))}
+			<div className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-2 sm:grid-cols-3">
+				{SPONSORBLOCK_CATEGORIES.map(category => {
+					const checked = sponsorBlockCategories.includes(category)
+					return (
+						<Button
+							key={category}
+							type="button"
+							variant="outline"
+							role="checkbox"
+							aria-checked={checked}
+							onClick={() => onAction({type: 'toggle-sponsor-block-category', category})}
+							data-testid={`profiles-editor-sb-cat-${category}`}
+							className={cn('h-auto justify-start gap-2 rounded-deck-chip px-2.5 py-2 text-start text-deck-meta', checked ? 'studio-sb-cat-on border-primary bg-accent font-bold text-foreground' : 'border-border bg-card font-semibold text-muted-foreground')}
+						>
+							<span className="studio-sb-cat-chk grid size-4 shrink-0 place-items-center rounded-sm" aria-hidden>
+								{checked ? <Check className="size-2.5" /> : null}
+							</span>
+							<span className="truncate">{t(`wizard.sponsorblock.cat.${category}`)}</span>
+						</Button>
+					)
+				})}
 			</div>
 		</div>
 	)

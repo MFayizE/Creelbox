@@ -1,58 +1,51 @@
 import type {ReactNode} from 'react'
 import {useTranslation} from 'react-i18next'
 import {useShallow} from 'zustand/react/shallow'
-import {Info, MessageCircle, Share2} from 'lucide-react'
+import {ArrowUpRight, Info, MessageCircle, Share2} from 'lucide-react'
 import {ZOOM_MAX, ZOOM_MIN, ZOOM_STEP} from '@shared/schemas.js'
+import {cn} from '@renderer/lib/utils.js'
 import {Button} from '../ui/button.js'
-import {ButtonGroup} from '../ui/button-group.js'
 import {Field, FieldContent, FieldDescription, FieldTitle} from '../ui/field.js'
 import {useAppStore} from '../../store/useAppStore.js'
+import {BrandMark} from '../shared/BrandMark.js'
+import {SettingsGroup} from '../settings/SettingsGroup.js'
 import {isFeedbackConfigured} from './feedbackForms.js'
 import {LanguagePicker} from './LanguagePicker.js'
 import {ThemeToggle} from './ThemeToggle.js'
 
-// Where the control footer went.
-//
-// The Console has no footer row -- its bottom edge is the status strip, which
-// reports rather than controls. These six lived in that row because there was
-// nowhere else to put them; Settings is where they belong, and the rail keeps
-// the one that is worth a click from anywhere (theme).
-//
-// The three-way theme control is still here in full. The rail's button cycles
-// the same setting, so neither place can show a state the other cannot reach.
+const GITHUB_ISSUES_URL = 'https://github.com/MFayizE/Creelbox/issues'
+
 export function AppearanceFields(): ReactNode {
 	const {t} = useTranslation()
 	const {uiZoom, setUiZoom} = useAppStore(useShallow(state => ({uiZoom: state.uiZoom, setUiZoom: state.setUiZoom})))
 
 	return (
 		<>
-			<Field orientation="horizontal" data-testid="setting-theme">
-				<FieldContent>
+			<Field className="gap-2.5" data-testid="setting-theme">
+				<FieldContent className="sr-only">
 					<FieldTitle>{t('settings.appearance.theme')}</FieldTitle>
 					<FieldDescription>{t('settings.appearance.themeDesc')}</FieldDescription>
 				</FieldContent>
-				<ThemeToggle />
+				<ThemeToggle variant="cards" />
 			</Field>
 
-			<Field orientation="horizontal" data-testid="setting-zoom">
+			<Field orientation="horizontal" className="items-center justify-between gap-3" data-testid="setting-zoom">
 				<FieldContent>
 					<FieldTitle>{t('settings.appearance.zoom')}</FieldTitle>
 					<FieldDescription>{t('settings.appearance.zoomDesc')}</FieldDescription>
 				</FieldContent>
-				<div className="flex items-center gap-2">
-					<ButtonGroup>
-						<Button type="button" variant="outline" size="icon-xs" aria-label={t('app.zoomOut')} onClick={() => setUiZoom(uiZoom - ZOOM_STEP)} disabled={uiZoom <= ZOOM_MIN}>
-							−
-						</Button>
-						<Button type="button" variant="outline" size="icon-xs" aria-label={t('app.zoomIn')} onClick={() => setUiZoom(uiZoom + ZOOM_STEP)} disabled={uiZoom >= ZOOM_MAX}>
-							+
-						</Button>
-					</ButtonGroup>
-					<span className="w-10 text-end text-sm text-muted-foreground tabular-nums">{Math.round(uiZoom * 100)}%</span>
+				<div className="inline-flex shrink-0 items-center overflow-hidden rounded-deck-chip border border-border-strong bg-background tabular-nums">
+					<Button type="button" variant="ghost" size="icon-sm" className="rounded-none border-e border-border bg-secondary" aria-label={t('app.zoomOut')} onClick={() => setUiZoom(uiZoom - ZOOM_STEP)} disabled={uiZoom <= ZOOM_MIN}>
+						−
+					</Button>
+					<span className="min-w-16 px-2.5 text-center text-deck-meta font-bold text-foreground">{Math.round(uiZoom * 100)}%</span>
+					<Button type="button" variant="ghost" size="icon-sm" className="rounded-none border-s border-border bg-secondary" aria-label={t('app.zoomIn')} onClick={() => setUiZoom(uiZoom + ZOOM_STEP)} disabled={uiZoom >= ZOOM_MAX}>
+						+
+					</Button>
 				</div>
 			</Field>
 
-			<Field orientation="horizontal" data-testid="setting-language">
+			<Field orientation="horizontal" className="items-center justify-between gap-3" data-testid="setting-language">
 				<FieldContent>
 					<FieldTitle>{t('settings.appearance.language')}</FieldTitle>
 					<FieldDescription>{t('settings.appearance.languageDesc')}</FieldDescription>
@@ -63,36 +56,49 @@ export function AppearanceFields(): ReactNode {
 	)
 }
 
-// What the app is and how to say something about it. Its own section: the
-// prototype files About apart from the look of the window, and these three
-// buttons are the only things in the app that belong there.
 export function AboutActionsFields(): ReactNode {
 	const {t} = useTranslation()
 	const {setAboutDialogOpen, openShareDialog, setFeedbackDialogOpen, language} = useAppStore(useShallow(state => ({setAboutDialogOpen: state.setAboutDialogOpen, openShareDialog: state.openShareDialog, setFeedbackDialogOpen: state.setFeedbackDialogOpen, language: state.language})))
+	const version = window.appVersion || '0.7.4'
+
 	return (
 		<>
-			<Field orientation="horizontal" data-testid="setting-app-actions">
-				<FieldContent>
-					<FieldTitle>{t('settings.appearance.aboutTitle')}</FieldTitle>
-					<FieldDescription>{t('settings.appearance.aboutDesc')}</FieldDescription>
-				</FieldContent>
+			<div className="settings-about-hero flex flex-wrap items-center justify-between gap-4 rounded-2xl p-6" data-testid="about-hero-card">
+				<div className="flex flex-col gap-2">
+					<BrandMark kind="wordmark" className="h-8 w-auto" label="Creelbox" />
+					<p className="settings-about-hero-sub text-label font-semibold tracking-widest uppercase">{t('about.headlineSubtitle')}</p>
+					<p className="settings-about-hero-meta text-deck-meta">{t('about.meta', {version})}</p>
+				</div>
 				<div className="flex flex-wrap items-center gap-2">
-					<Button type="button" variant="outline" size="sm" onClick={() => setAboutDialogOpen(true)} data-testid="btn-about">
+					<Button type="button" variant="glow" size="sm" onClick={() => setAboutDialogOpen(true)} data-testid="btn-about">
 						<Info data-icon="inline-start" aria-hidden />
 						{t('about.button')}
 					</Button>
-					<Button type="button" variant="outline" size="sm" onClick={() => openShareDialog()} data-testid="btn-share">
+					<Button type="button" variant="outline" size="sm" onClick={() => openShareDialog()} className="settings-about-share-btn" data-testid="btn-share">
 						<Share2 data-icon="inline-start" aria-hidden />
 						{t('share.footerLabel')}
 					</Button>
 					{isFeedbackConfigured(language) ? (
-						<Button type="button" variant="outline" size="sm" onClick={() => setFeedbackDialogOpen(true)} data-testid="btn-feedback">
+						<Button type="button" variant="outline" size="sm" onClick={() => setFeedbackDialogOpen(true)} className="settings-about-share-btn" data-testid="btn-feedback">
 							<MessageCircle data-icon="inline-start" aria-hidden />
 							{t('app.feedback')}
 						</Button>
 					) : null}
 				</div>
-			</Field>
+			</div>
+
+			<SettingsGroup heading={t('settings.groups.about')} testId="about-group">
+				<Field orientation="horizontal" className="items-center justify-between gap-3" data-testid="setting-app-actions">
+					<FieldContent>
+						<FieldTitle>{t('settings.appearance.aboutDesc')}</FieldTitle>
+						<FieldDescription>{t('about.licenseLine')}</FieldDescription>
+					</FieldContent>
+					<Button type="button" variant="outline" size="sm" onClick={() => void window.appApi.shell.openExternal(GITHUB_ISSUES_URL)} className={cn('shrink-0')} data-testid="btn-report-issue">
+						{t('about.reportIssue')}
+						<ArrowUpRight data-icon="inline-end" aria-hidden />
+					</Button>
+				</Field>
+			</SettingsGroup>
 		</>
 	)
 }

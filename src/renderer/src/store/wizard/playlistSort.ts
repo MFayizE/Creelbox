@@ -6,11 +6,19 @@ import type {PlaylistEntry, PlaylistSortMode} from '@shared/types.js'
  * (mixes repeat the same video, so selection keys on per-row ids). Sorting only
  * changes render/submission order.
  *
- * Rows without a `timestamp` (hydration pending or failed) sort last, stable
- * among themselves in api order, in both upload modes.
+ * Rows without the sort key (`timestamp` or `duration`) sort last, stable
+ * among themselves in api order.
  */
 export function sortPlaylistEntries(entries: readonly PlaylistEntry[], mode: PlaylistSortMode): PlaylistEntry[] {
 	if (mode === 'api') return [...entries]
+	if (mode === 'duration-asc') {
+		return entries.toSorted((a, b) => {
+			const da = a.duration !== undefined && Number.isFinite(a.duration) ? a.duration : undefined
+			const db = b.duration !== undefined && Number.isFinite(b.duration) ? b.duration : undefined
+			if (da === undefined || db === undefined) return Number(da === undefined) - Number(db === undefined)
+			return da - db
+		})
+	}
 	// toSorted is stable, so ties keep api order.
 	return entries.toSorted((a, b) => {
 		const ta = a.timestamp
@@ -18,4 +26,13 @@ export function sortPlaylistEntries(entries: readonly PlaylistEntry[], mode: Pla
 		if (ta === undefined || tb === undefined) return Number(ta === undefined) - Number(tb === undefined)
 		return mode === 'upload-asc' ? ta - tb : tb - ta
 	})
+}
+
+/**
+ * Filters playlist or bulk items case-insensitively across title, uploader, and URL.
+ */
+export function filterPlaylistEntries(entries: readonly PlaylistEntry[], rawQuery: string): PlaylistEntry[] {
+	const query = rawQuery.trim().toLowerCase()
+	if (!query) return [...entries]
+	return entries.filter(entry => entry.title.toLowerCase().includes(query) || (entry.uploader?.toLowerCase().includes(query) ?? false) || entry.url.toLowerCase().includes(query))
 }

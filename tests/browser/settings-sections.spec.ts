@@ -9,20 +9,25 @@ async function openSettings(page: Page): Promise<void> {
 // The nav is a column beside the section, not a row above it, and it stays
 // put: the section scrolls under it rather than the whole screen moving.
 test('Settings keeps its section beside a nav that stays put', async ({page}) => {
-	await page.setViewportSize({width: 1400, height: 900})
+	await page.setViewportSize({width: 1920, height: 1080})
 	await openSettings(page)
 
 	const box = await page.evaluate(() => {
 		const nav = document.querySelector('[data-testid="settings-sections"]')
 		const scrollport = document.querySelector('[data-testid="settings-scrollport"]')
-		if (!nav || !scrollport) return null
+		const outer = document.querySelector('[data-testid="wizard-scrollport"]')
+		if (!nav || !scrollport || !outer) return null
 		const navRect = nav.getBoundingClientRect()
 		const portRect = scrollport.getBoundingClientRect()
-		return {navWidth: Math.round(navRect.width), sideBySide: portRect.left >= navRect.right - 1}
+		const outerRect = outer.getBoundingClientRect()
+		return {navWidth: Math.round(navRect.width), sideBySide: portRect.left >= navRect.right - 1, flushLeftPx: Math.round(navRect.left - outerRect.left), flushTopPx: Math.round(navRect.top - outerRect.top), flushBottomPx: Math.round(outerRect.bottom - navRect.bottom)}
 	})
 	expect(box).not.toBeNull()
-	expect(box?.navWidth).toBe(208)
+	expect(box?.navWidth).toBe(248)
 	expect(box?.sideBySide).toBe(true)
+	expect(box?.flushLeftPx).toBe(0)
+	expect(box?.flushTopPx).toBe(0)
+	expect(box?.flushBottomPx).toBe(0)
 })
 
 // One section at a time: picking one marks it in the nav and puts its groups
@@ -60,8 +65,10 @@ test('at a narrow window the nav lies down and still reaches every section', asy
 	await openSettings(page)
 
 	const nav = page.getByTestId('settings-sections')
+	const list = page.getByTestId('settings-sections-list')
 	await expect(nav).toBeVisible()
-	expect(await nav.evaluate(element => getComputedStyle(element).flexDirection)).toBe('row')
+	await expect(list).toBeVisible()
+	expect(await list.evaluate(element => getComputedStyle(element).flexDirection)).toBe('row')
 
 	await nav.getByTestId('settings-sections-cookies').click()
 	await expect(page.getByTestId('settings-sections-cookies')).toHaveAttribute('aria-current', 'page')

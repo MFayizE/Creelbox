@@ -89,12 +89,12 @@ const SHOTS: readonly Shot[] = [
 		appstream: true,
 		query: 'scenario=single-review-subtitles',
 		height: 840,
-		ready: '[data-testid="review-row-subtitles"] [data-checked]',
+		ready: '[data-testid="options-subtitles-card"] [data-checked]',
 		prepare: async page => {
 			// A few uploaded languages and the original-language captions, as someone would pick them.
-			for (const code of ['en', 'es', 'ja', 'en-orig']) await page.locator(`[data-testid="review-row-subtitles"] [id$="-${code}-label"]`).click()
+			for (const code of ['en', 'es', 'ja', 'en-orig']) await page.locator(`[data-testid="options-subtitles-card"] [id$="-${code}-label"]`).click()
 		},
-		spotlight: ['[data-testid="review-row-subtitles"]']
+		spotlight: ['[data-testid="options-subtitles-card"]']
 	},
 	{
 		name: 'Bulk URLs',

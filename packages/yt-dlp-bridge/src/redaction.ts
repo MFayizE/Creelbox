@@ -1,12 +1,12 @@
 const SECRET_PATTERNS = [
-	/(po_token=)([^,\s;]+)/gi,
-	/(visitor_data=)([^,\s;]+)/gi,
-	/(password=)([^,\s;]+)/gi,
-	/(access[_-]?token=)([^,\s;&]+)/gi,
-	/(refresh[_-]?token=)([^,\s;&]+)/gi,
+	/(po_token=)([^,\s;"']+)/gi,
+	/(visitor_data=)([^,\s;"']+)/gi,
+	/(password=)([^,\s;"']+)/gi,
+	/(access[_-]?token=)([^,\s;&"']+)/gi,
+	/(refresh[_-]?token=)([^,\s;&"']+)/gi,
 	/(Authorization:\s*Bearer\s+)([A-Za-z0-9._~+/-]+)/gi,
 	/(Cookie:\s*)(.+)$/gim,
-	/([?&](?:sig|signature|token|key|auth|expire|expires|X-Amz-Signature)=)([^&\s]+)/gi
+	/([?&](?:sig|signature|token|key|auth|expire|expires|X-Amz-Signature)=)([^&\s"']+)/gi
 ]
 
 const SECRET_FLAGS = new Set(['--password', '-p', '--twofactor', '-2', '--video-password', '--ap-password', '--client-certificate-password', '--netrc-cmd', '--add-headers', '--cookies', '--cookies-from-browser'])
@@ -23,7 +23,9 @@ function isUnredacted(env: RedactionEnv): boolean {
 
 export function redactText(value: string, replacement = '[REDACTED]', env: RedactionEnv = process.env): string {
 	if (isUnredacted(env)) return value
-	return SECRET_PATTERNS.reduce((text, pattern) => text.replace(pattern, `$1${replacement}`), value)
+	const withoutSecretParams = SECRET_PATTERNS.reduce((text, pattern) => text.replace(pattern, `$1${replacement}`), value)
+	if (!withoutSecretParams.includes('://') || !withoutSecretParams.includes('@')) return withoutSecretParams
+	return withoutSecretParams.replace(/\b([a-z][a-z0-9+.-]{0,15}:\/\/)[^:@\s/"']{1,512}:[^@\s/"']{0,512}@/gi, `$1${replacement}@`)
 }
 
 export function redactArgs(args: string[], env: RedactionEnv = process.env): string[] {

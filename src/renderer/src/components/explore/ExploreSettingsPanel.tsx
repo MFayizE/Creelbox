@@ -70,7 +70,7 @@ export function ExploreSettingsFields(): ReactNode {
 				</Select>
 			</SettingRow>
 			<Field className="gap-1.5">
-				<Button type="button" variant="outline" size="sm" disabled={!canSignOut} onClick={() => setConfirming(true)} data-testid="explore-settings-sign-out">
+				<Button type="button" variant="destructive" size="lg" className="w-full justify-center" disabled={!canSignOut} onClick={() => setConfirming(true)} data-testid="explore-settings-sign-out">
 					<LogOut data-icon="inline-start" aria-hidden />
 					{t('explore.settings.signOut')}
 				</Button>

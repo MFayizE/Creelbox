@@ -710,9 +710,11 @@ describe('QueueService — bulk persist coalescing', () => {
 	})
 
 	it('cancelAll cleans preserved resume temp dirs on pending retried items', async () => {
-		const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'creelbox-resume-cancel-all-'))
+		const outputDir = await fs.mkdtemp(path.join(os.tmpdir(), 'creelbox-resume-cancel-all-'))
+		const tempDir = path.join(outputDir, '.creelbox-temp', 'pending-resume')
+		await fs.mkdir(tempDir, {recursive: true})
 		await fs.writeFile(path.join(tempDir, 'video.part'), 'partial')
-		const pending = makeItem({id: 'pending-resume', status: 'pending', resumeContext: {...RESUME_CONTEXT, tempDir}})
+		const pending = makeItem({id: 'pending-resume', outputDir, status: 'pending', resumeContext: {...RESUME_CONTEXT, tempDir}})
 		const store: QueueStore = {load: vi.fn().mockResolvedValue(ok({items: [pending], schedulerPaused: true})), save: vi.fn().mockResolvedValue(ok(undefined))} as unknown as QueueStore
 		const ds = new FakeDownloadService()
 		ds.cancel.mockResolvedValue(ok({cancelled: false}))
@@ -724,6 +726,7 @@ describe('QueueService — bulk persist coalescing', () => {
 		expect(result.ok).toBe(true)
 		expect(qs.snapshot()[0].status).toBe('cancelled')
 		await expect(fs.access(tempDir)).rejects.toThrow()
+		await fs.rm(outputDir, {recursive: true, force: true})
 	})
 
 	it('clearCompleted persists once regardless of item count', async () => {
@@ -756,14 +759,17 @@ describe('QueueService — bulk persist coalescing', () => {
 
 	it('remove cleans preserved resume temp dir', async () => {
 		const {qs} = makeService()
-		const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'creelbox-resume-remove-'))
+		const outputDir = await fs.mkdtemp(path.join(os.tmpdir(), 'creelbox-resume-remove-'))
+		const tempDir = path.join(outputDir, '.creelbox-temp', 'remove-resume')
+		await fs.mkdir(tempDir, {recursive: true})
 		await fs.writeFile(path.join(tempDir, 'video.part'), 'partial')
-		qs.add([makeItem({id: 'remove-resume', status: 'error', error: {kind: 'network', raw: 'fail'}, resumeContext: {...RESUME_CONTEXT, tempDir}})])
+		qs.add([makeItem({id: 'remove-resume', outputDir, status: 'error', error: {kind: 'network', raw: 'fail'}, resumeContext: {...RESUME_CONTEXT, tempDir}})])
 
 		const result = await qs.remove('remove-resume')
 
 		expect(result.ok).toBe(true)
 		await expect(fs.access(tempDir)).rejects.toThrow()
+		await fs.rm(outputDir, {recursive: true, force: true})
 	})
 
 	it('remove cancels paused-active download before removing row', async () => {
@@ -795,15 +801,18 @@ describe('QueueService — bulk persist coalescing', () => {
 
 	it('clearCompleted cleans preserved resume temp dirs on failed items', async () => {
 		const {qs} = makeService()
-		const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'creelbox-resume-clear-'))
+		const outputDir = await fs.mkdtemp(path.join(os.tmpdir(), 'creelbox-resume-clear-'))
+		const tempDir = path.join(outputDir, '.creelbox-temp', 'clear-resume')
+		await fs.mkdir(tempDir, {recursive: true})
 		await fs.writeFile(path.join(tempDir, 'video.part'), 'partial')
-		qs.add([makeItem({id: 'clear-resume', status: 'error', error: {kind: 'network', raw: 'fail'}, resumeContext: {...RESUME_CONTEXT, tempDir}})])
+		qs.add([makeItem({id: 'clear-resume', outputDir, status: 'error', error: {kind: 'network', raw: 'fail'}, resumeContext: {...RESUME_CONTEXT, tempDir}})])
 
 		const result = await qs.clearCompleted()
 
 		expect(result.ok).toBe(true)
 		expect(qs.snapshot()).toHaveLength(0)
 		await expect(fs.access(tempDir)).rejects.toThrow()
+		await fs.rm(outputDir, {recursive: true, force: true})
 	})
 })
 

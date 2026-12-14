@@ -56,11 +56,11 @@ describe('the site a row came from', () => {
 	})
 
 	it('says nothing when the address does not parse', () => {
-		expect(queueItemSite(at('not a url'))).toBe('')
+		expect(queueItemSite({...at('https://example.com/1'), url: 'not a url'})).toBe('')
 	})
 
 	it('lists each site once, in reading order, leaving out the unreadable', () => {
-		expect(queueSites([at('https://vimeo.com/1'), at('https://www.youtube.com/watch?v=1'), at('https://youtube.com/watch?v=2'), at('nonsense')])).toEqual(['vimeo.com', 'youtube.com'])
+		expect(queueSites([at('https://vimeo.com/1'), at('https://www.youtube.com/watch?v=1'), at('https://youtube.com/watch?v=2'), {...at('https://example.com/2'), url: 'nonsense'}])).toEqual(['vimeo.com', 'youtube.com'])
 	})
 })
 

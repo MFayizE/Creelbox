@@ -13,7 +13,7 @@ const BUN = process.platform === 'win32' ? 'bun.exe' : 'bun'
 let root = ''
 
 function runCatalog(...args: string[]): {status: number | null; output: string} {
-	const result = spawnSync(BUN, [SCRIPT, ...args], {cwd: root, encoding: 'utf8'})
+	const result = spawnSync(BUN, [SCRIPT, ...args], {cwd: root, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024})
 	return {status: result.status, output: `${result.stdout}${result.stderr}`}
 }
 

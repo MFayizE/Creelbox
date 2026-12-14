@@ -62,7 +62,7 @@ function registerInputTempDirCleanup(active: ActiveJob): void {
 	if (!tempDir) return
 	active.disposables.defer(() => {
 		if (shouldPreserveTempData(active, tempDir)) return
-		return cleanupTempDirByPath(tempDir)
+		return cleanupTempDirByPath(tempDir, active.job.outputDir)
 	})
 }
 
@@ -71,7 +71,7 @@ function registerInputTempDirCleanup(active: ActiveJob): void {
 function registerVideoTempDataCleanup(active: ActiveJob, tempDir: string, register: (disposable: Disposable) => void): void {
 	register(() => {
 		if (shouldPreserveTempData(active, tempDir)) return
-		return cleanupTempDirByPath(tempDir)
+		return cleanupTempDirByPath(tempDir, active.job.outputDir)
 	})
 }
 
@@ -88,7 +88,7 @@ async function validResumeContext(item: QueueItem): Promise<QueueResumeContext |
 async function cleanupResumeContext(item: QueueItem): Promise<void> {
 	const tempDir = item.resumeContext?.tempDir
 	if (!tempDir) return
-	await cleanupTempDirByPath(tempDir)
+	await cleanupTempDirByPath(tempDir, item.outputDir)
 }
 
 function prepareItemForPersistence(item: QueueItem): QueueItem | null {

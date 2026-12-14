@@ -1,11 +1,14 @@
-import {useCallback, useEffect, useMemo, useRef, useState, type ReactNode} from 'react'
+import {useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode} from 'react'
 import {useShallow} from 'zustand/react/shallow'
 import {useTranslation} from 'react-i18next'
-import {Compass, Cookie, Download, Folder, Info, Layers, ListVideo, Palette, RefreshCw, SlidersHorizontal, type LucideIcon} from 'lucide-react'
+import {Search, X} from 'lucide-react'
+import {DEFAULTS} from '@shared/constants.js'
 import {useAppStore} from '../../store/useAppStore.js'
 import type {AdvancedSettingsTarget} from '../../store/types.js'
-import {SectionNav} from '../console/SectionNav.js'
+import {Button} from '../ui/button.js'
+import {Input} from '../ui/input.js'
 import {SettingsGroup, SettingsRow} from '../settings/SettingsGroup.js'
+import {SETTINGS_NAV_GROUPS, SETTINGS_SECTIONS, settingsSectionPill, type SettingsSection} from '../settings/settingsSectionsMeta.js'
 import {Field, FieldContent, FieldDescription, FieldLabel} from '../ui/field.js'
 import {InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput} from '../ui/input-group.js'
 import {SettingSwitch} from '../shared/SettingSwitch.js'
@@ -20,63 +23,139 @@ import {AboutActionsFields, AppearanceFields} from '../system/AppPreferencesPane
 const ADVANCED_SETTINGS_TARGET_SECTION: Record<AdvancedSettingsTarget, SettingsSection> = {cookies: 'cookies', network: 'network', hotkey: 'behavior'}
 const ADVANCED_SETTINGS_TARGET_TEST_IDS: Record<AdvancedSettingsTarget, string> = {cookies: 'cookies-source', network: 'network-pacing-section', hotkey: 'hotkey-section'}
 
-// The screen shows one section at a time, as the prototype does. The old shape
-// -- every setting on one scroll, with the nav marking whichever heading had
-// drifted to the top -- is what made the screen feel endless: there was no
-// point at which a reader could tell they had seen all of something.
-//
-// Appearance and Explore are the two the prototype does not name. Its list of
-// eight was drawn from the app's own option labels, and these two are things
-// the app settles that would otherwise have to hide inside Behaviour, where
-// nobody would look for either of them.
-const SECTIONS = [
-	{value: 'appearance', labelKey: 'settings.nav.appearance', icon: Palette},
-	{value: 'downloads', labelKey: 'settings.nav.downloads', icon: Download},
-	{value: 'network', labelKey: 'settings.nav.network', icon: RefreshCw},
-	{value: 'playlists', labelKey: 'settings.nav.playlists', icon: ListVideo},
-	{value: 'cookies', labelKey: 'settings.nav.cookies', icon: Cookie},
-	{value: 'explore', labelKey: 'settings.nav.explore', icon: Compass},
-	{value: 'profiles', labelKey: 'settings.nav.profiles', icon: Layers},
-	{value: 'files', labelKey: 'settings.nav.files', icon: Folder},
-	{value: 'behavior', labelKey: 'settings.nav.behavior', icon: SlidersHorizontal},
-	{value: 'about', labelKey: 'settings.nav.about', icon: Info}
-] as const satisfies readonly {value: string; labelKey: string; icon: LucideIcon}[]
-
-type SettingsSection = (typeof SECTIONS)[number]['value']
-
-export function DownloadProfilesSettingsTab({query = '', onQueryChange}: {query?: string; onQueryChange?: (value: string) => void}): ReactNode {
+export function DownloadProfilesSettingsTab({query: externalQuery, onQueryChange}: {query?: string; onQueryChange?: (value: string) => void}): ReactNode {
 	const {t} = useTranslation()
 	const scrollportRef = useRef<HTMLDivElement>(null)
+	const searchInputRef = useRef<HTMLInputElement>(null)
 	const {current, setCurrent} = useCurrentSection()
 	useAdvancedSettingsAutoScroll()
+	const [internalQuery, setInternalQuery] = useState('')
+	const query = externalQuery ?? internalQuery
+	const setQuery = useCallback(
+		(next: string) => {
+			if (externalQuery === undefined) setInternalQuery(next)
+			onQueryChange?.(next)
+		},
+		[externalQuery, onQueryChange]
+	)
 	const searching = query.trim().length > 0
-	const matches = useRowFilter(scrollportRef, query, current)
+	const {matches, matchedSections} = useRowFilter(scrollportRef, query, current)
+	const savedRecently = useSavedPulse()
+
+	useEffect(() => {
+		function onKeyDown(event: KeyboardEvent): void {
+			if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'f') {
+				if (!searchInputRef.current) return
+				event.preventDefault()
+				searchInputRef.current.focus()
+			}
+		}
+		window.addEventListener('keydown', onKeyDown)
+		return () => window.removeEventListener('keydown', onKeyDown)
+	}, [])
 
 	const goTo = useCallback(
 		(value: SettingsSection) => {
 			setCurrent(value)
-			onQueryChange?.('')
+			setQuery('')
 		},
-		[onQueryChange, setCurrent]
+		[setCurrent, setQuery]
 	)
+
+	const {settings, uiTheme} = useAppStore(useShallow(state => ({settings: state.settings, uiTheme: state.uiTheme})))
+	const appVersion = window.appVersion || '0.7.4'
+
+	const onNavKeyDown = useCallback((event: ReactKeyboardEvent<HTMLElement>) => {
+		const keys = ['ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft', 'Home', 'End']
+		if (!keys.includes(event.key)) return
+		const container = event.currentTarget.closest('[data-section-nav]')
+		if (!container) return
+		const buttons = [...container.querySelectorAll<HTMLElement>('[data-section-nav-item]:not([disabled])')]
+		const at = buttons.indexOf(event.currentTarget)
+		if (at === -1) return
+		event.preventDefault()
+		const forward = event.key === 'ArrowDown' || event.key === 'ArrowRight'
+		const to = event.key === 'Home' ? 0 : event.key === 'End' ? buttons.length - 1 : (at + (forward ? 1 : buttons.length - 1)) % buttons.length
+		buttons[to]?.focus()
+	}, [])
 
 	return (
 		<section className="console-two grid min-h-0 w-full flex-1" data-testid="profiles-settings-tab">
-			<SectionNav label={t('settings.nav.label')} heading={t('settings.nav.heading')} currentAs="page" testId="settings-sections" current={searching ? undefined : current} onSelect={goTo} items={SECTIONS.map(section => ({value: section.value, label: t(section.labelKey), icon: section.icon}))} />
+			<nav aria-label={t('settings.nav.label')} data-section-nav="" className="console-nav flex min-h-0 flex-col gap-3.5 overflow-y-auto px-3 py-4" data-testid="settings-sections">
+				<div className="flex items-center justify-between gap-2 px-1">
+					<h2 className="text-base font-extrabold tracking-tight">{t('settings.nav.heading')}</h2>
+					<span className="settings-saved-pill rounded-full px-2 py-0.5 text-label font-bold" data-testid="settings-saved-badge">
+						{t(savedRecently ? 'settings.savedFlash' : 'settings.autoSaved')}
+					</span>
+				</div>
+
+				<div className="flex h-[34px] items-center gap-1.5 rounded-deck-control border border-border-strong bg-background px-2.5 focus-within:border-primary">
+					<Search aria-hidden className="size-3.5 shrink-0 text-subtle-foreground" />
+					<Input ref={searchInputRef} variant="bare" value={query} onChange={event => setQuery(event.target.value)} placeholder={t('settings.search.placeholder')} aria-label={t('settings.search.placeholder')} className="text-deck-meta" data-testid="settings-search" />
+					{query ? (
+						<Button type="button" variant="ghost" size="icon-xs" aria-label={t('settings.search.clear')} onClick={() => setQuery('')} className="size-5 shrink-0 text-subtle-foreground" data-testid="settings-search-clear">
+							<X aria-hidden className="size-3" />
+						</Button>
+					) : null}
+				</div>
+
+				<div className="console-nav-items flex flex-col gap-3" data-testid="settings-sections-list">
+					{SETTINGS_NAV_GROUPS.map(group => (
+						<div key={group.id} className="contents min-[900px]:flex min-[900px]:flex-col min-[900px]:gap-0.5">
+							<span className="console-nav-group-label px-2.5 pb-0.5 pt-1 text-label font-extrabold tracking-wider text-subtle-foreground uppercase">{t(group.labelKey)}</span>
+							{group.items.map(section => {
+								const Icon = section.icon
+								const isCurrent = !searching && section.value === current
+								const pill = settingsSectionPill(section.value, {uiTheme, settings, appVersion, offLabel: t('settings.navPill.off'), hiddenLabel: t('settings.navPill.hidden'), allLabel: t('settings.navPill.all')})
+								return (
+									<Button
+										key={section.value}
+										type="button"
+										variant="ghost"
+										data-section-nav-item=""
+										aria-label={t(section.labelKey)}
+										aria-current={isCurrent ? 'page' : undefined}
+										onKeyDown={onNavKeyDown}
+										onClick={() => goTo(section.value)}
+										className="console-nav-item h-auto w-full justify-start gap-2 rounded-deck-control px-2.5 py-2 text-deck-action font-semibold text-muted-foreground"
+										data-testid={`settings-sections-${section.value}`}
+									>
+										<Icon aria-hidden className="size-4 shrink-0" />
+										<span data-section-label="" className="min-w-0 flex-1 truncate text-start">
+											{t(section.labelKey)}
+										</span>
+										{pill ? <span className="settings-nav-pill ms-auto hidden max-w-20 truncate rounded-md px-1.5 py-0.5 text-label font-bold min-[900px]:inline">{pill}</span> : null}
+									</Button>
+								)
+							})}
+						</div>
+					))}
+				</div>
+			</nav>
+
 			<div className="flex min-h-0 flex-col">
-				<div ref={scrollportRef} className="@container/settings min-h-0 flex-1 overflow-y-auto px-6 py-5" data-testid="settings-scrollport">
-					<div className="mx-auto flex w-full max-w-[760px] flex-col gap-4">
-						{searching ? null : <SettingsSectionHeading section={current} />}
-						{SECTIONS.map(section => (
+				<div ref={scrollportRef} className="@container/settings min-h-0 flex-1 overflow-y-auto px-4 py-5 sm:px-8 sm:py-7" data-testid="settings-scrollport">
+					<div className="mx-auto flex w-full max-w-[780px] flex-col gap-[18px]">
+						{searching ? (
+							matches > 0 ? (
+								<header className="flex flex-col gap-1" data-testid="settings-search-results-heading">
+									<h1 className="text-2xl font-extrabold tracking-tight">{t('settings.search.resultsHeading', {query: query.trim()})}</h1>
+									<p className="text-deck-body text-muted-foreground">{t('settings.search.resultsCount', {count: matchedSections})}</p>
+								</header>
+							) : null
+						) : (
+							<SettingsSectionHeading section={current} />
+						)}
+						{SETTINGS_SECTIONS.map(section => (
 							<div key={section.value} hidden={!searching && section.value !== current} className="flex flex-col gap-4" data-settings-section={section.value}>
 								{searching ? <SearchSectionLabel label={t(section.labelKey)} /> : null}
 								<SettingsSectionBody section={section.value} />
 							</div>
 						))}
 						{searching && matches === 0 ? (
-							<p className="py-10 text-center text-sm text-subtle-foreground" data-testid="settings-search-empty">
-								{t('settings.search.empty', {query: query.trim()})}
-							</p>
+							<div className="rounded-2xl border border-border bg-card px-6 py-10 text-center" data-testid="settings-search-empty">
+								<p className="text-sm text-muted-foreground">{t('settings.search.empty', {query: query.trim()})}</p>
+							</div>
 						) : null}
 					</div>
 				</div>
@@ -85,46 +164,46 @@ export function DownloadProfilesSettingsTab({query = '', onQueryChange}: {query?
 	)
 }
 
-// The top bar's end, lent to it by the screen: search across every section,
-// and a way back to the defaults for the one on screen.
-export function SettingsTopActions({query, onQueryChange}: {query: string; onQueryChange: (value: string) => void}): ReactNode {
-	const {t} = useTranslation()
-	return (
-		<>
-			<InputGroup className="h-8 w-56">
-				<InputGroupInput value={query} onChange={event => onQueryChange(event.target.value)} placeholder={t('settings.search.placeholder')} aria-label={t('settings.search.placeholder')} data-testid="settings-search" />
-				{query ? (
-					<InputGroupAddon align="inline-end">
-						<InputGroupButton type="button" onClick={() => onQueryChange('')} data-testid="settings-search-clear">
-							{t('settings.search.clear')}
-						</InputGroupButton>
-					</InputGroupAddon>
-				) : null}
-			</InputGroup>
-		</>
-	)
+// Track brief "Saved ✓" confirmation whenever settings or theme/zoom/language updates.
+function useSavedPulse(): boolean {
+	const {settings, uiTheme, uiZoom, language} = useAppStore(useShallow(state => ({settings: state.settings, uiTheme: state.uiTheme, uiZoom: state.uiZoom, language: state.language})))
+	const [pulsing, setPulsing] = useState(false)
+	const mounted = useRef(false)
+	useEffect(() => {
+		if (!mounted.current) {
+			mounted.current = true
+			return
+		}
+		setPulsing(true)
+		const timer = window.setTimeout(() => setPulsing(false), 1400)
+		return () => window.clearTimeout(timer)
+	}, [settings, uiTheme, uiZoom, language])
+	return pulsing
 }
 
 function SearchSectionLabel({label}: {label: string}): ReactNode {
-	return <h2 className="text-caption font-medium tracking-wide text-subtle-foreground uppercase">{label}</h2>
+	return <h2 className="text-caption font-bold tracking-wider text-subtle-foreground uppercase">{label}</h2>
 }
 
 function SettingsSectionHeading({section}: {section: SettingsSection}): ReactNode {
 	const {t} = useTranslation()
 	return (
 		<header className="flex flex-col gap-1" data-testid={`settings-heading-${section}`}>
-			<h2 className="text-xl font-semibold">{t(`settings.sections.${section}.title` as 'settings.sections.appearance.title')}</h2>
-			<p className="text-sm text-subtle-foreground">{t(`settings.sections.${section}.lede` as 'settings.sections.appearance.lede')}</p>
+			<h2 className="text-2xl font-extrabold tracking-tight">{t(`settings.sections.${section}.title` as 'settings.sections.appearance.title')}</h2>
+			<p className="text-deck-body text-muted-foreground">{t(`settings.sections.${section}.lede` as 'settings.sections.appearance.lede')}</p>
 		</header>
 	)
 }
 
 function SettingsSectionBody({section}: {section: SettingsSection}): ReactNode {
 	const {t} = useTranslation()
+	const {settings, setFilenameTemplate} = useAppStore(useShallow(state => ({settings: state.settings, setFilenameTemplate: state.setFilenameTemplate})))
+	const currentTemplate = settings?.common?.filenameTemplate ?? DEFAULTS.filenameTemplate
+
 	switch (section) {
 		case 'appearance':
 			return (
-				<SettingsGroup heading={t('settings.groups.appearance')} testId="app-preferences-section">
+				<SettingsGroup heading={t('settings.groups.appearance')} subtitle={t('settings.appearance.themeCycleSub')} testId="app-preferences-section">
 					<AppearanceFields />
 				</SettingsGroup>
 			)
@@ -148,7 +227,7 @@ function SettingsSectionBody({section}: {section: SettingsSection}): ReactNode {
 					<SettingsGroup heading={t('settings.groups.connection')} testId="network-connection-group">
 						<ProxyUrlField />
 					</SettingsGroup>
-					<SettingsGroup heading={t('settings.groups.pacing')} testId="network-pacing-group">
+					<SettingsGroup heading={t('settings.groups.pacing')} subtitle={t('settings.network.pacingValuesSub')} testId="network-pacing-group">
 						<NetworkPacingSettings />
 					</SettingsGroup>
 				</>
@@ -174,7 +253,15 @@ function SettingsSectionBody({section}: {section: SettingsSection}): ReactNode {
 			)
 		case 'files':
 			return (
-				<SettingsGroup heading={t('settings.groups.files')} testId="files-group">
+				<SettingsGroup
+					heading={t('settings.groups.files')}
+					action={
+						<Button type="button" variant="outline" size="xs" disabled={currentTemplate === DEFAULTS.filenameTemplate} onClick={() => void setFilenameTemplate(DEFAULTS.filenameTemplate)} data-testid="settings-files-reset-default">
+							{t('settings.files.resetDefault')}
+						</Button>
+					}
+					testId="files-group"
+				>
 					<FilenameTemplateSetting />
 				</SettingsGroup>
 			)
@@ -197,31 +284,24 @@ function SettingsSectionBody({section}: {section: SettingsSection}): ReactNode {
 				</>
 			)
 		case 'about':
-			return (
-				<SettingsGroup heading={t('settings.groups.about')} testId="about-group">
-					<AboutActionsFields />
-				</SettingsGroup>
-			)
+			return <AboutActionsFields />
 	}
 }
 
-// Search hides rows rather than re-listing them. The settings this app has are
-// `Field`s and switches of a dozen shapes; asking each one to describe itself
-// to a filter would mean touching every one of them and keeping a second copy
-// of its words in step. Reading what is already on screen cannot fall out of
-// step with what is on screen.
-function useRowFilter(scrollportRef: {current: HTMLDivElement | null}, query: string, current: string): number {
+// Search hides rows rather than re-listing them. Reading what is already on screen keeps copy in sync.
+function useRowFilter(scrollportRef: {current: HTMLDivElement | null}, query: string, current: string): {matches: number; matchedSections: number} {
 	const needle = useMemo(() => query.trim().toLowerCase(), [query])
-	const [matches, setMatches] = useState(0)
+	const [result, setResult] = useState({matches: 0, matchedSections: 0})
 
 	useEffect(() => {
 		const scrollport = scrollportRef.current
 		if (!scrollport) return
 		const rows = [...scrollport.querySelectorAll<HTMLElement>('.settings-group-rows > *')]
 		const groups = [...scrollport.querySelectorAll<HTMLElement>('.settings-group')]
+		const sections = [...scrollport.querySelectorAll<HTMLElement>('[data-settings-section]')]
 		if (!needle) {
-			for (const node of [...rows, ...groups]) node.removeAttribute('data-filtered-out')
-			setMatches(rows.length)
+			for (const node of [...rows, ...groups, ...sections]) node.removeAttribute('data-filtered-out')
+			setResult({matches: rows.length, matchedSections: sections.length})
 			return
 		}
 		let found = 0
@@ -235,19 +315,19 @@ function useRowFilter(scrollportRef: {current: HTMLDivElement | null}, query: st
 			const anyRow = group.querySelector('.settings-group-rows > *:not([data-filtered-out])')
 			group.toggleAttribute('data-filtered-out', !anyRow && !heading.includes(needle))
 		}
-		setMatches(found)
+		let secCount = 0
+		for (const sec of sections) {
+			const visibleGroup = sec.querySelector('.settings-group:not([data-filtered-out])')
+			const match = Boolean(visibleGroup)
+			sec.toggleAttribute('data-filtered-out', !match)
+			if (match) secCount += 1
+		}
+		setResult({matches: found, matchedSections: secCount})
 	}, [needle, current, scrollportRef])
 
-	return matches
+	return result
 }
 
-// A request to open the advanced settings at a target shows that section, then
-// brings the target into view and clears the request.
-//
-// Two steps, not one: the section has to be rendered before anything in it can
-// be scrolled to, so the first pass only chooses the section and remembers what
-// it was after. Doing both in one pass meant reaching for an element that was
-// not on screen yet.
 function useAdvancedSettingsAutoScroll(): void {
 	const {advancedAutoOpen, advancedAutoTarget, setAdvancedAutoOpen, setSettingsSection} = useAppStore(useShallow(state => ({advancedAutoOpen: state.advancedAutoOpen, advancedAutoTarget: state.advancedAutoTarget, setAdvancedAutoOpen: state.setAdvancedAutoOpen, setSettingsSection: state.setSettingsSection})))
 	const settled = useRef<AdvancedSettingsTarget | null>(null)
@@ -259,7 +339,6 @@ function useAdvancedSettingsAutoScroll(): void {
 			setAdvancedAutoOpen(false, advancedAutoTarget)
 			return
 		}
-		// The second pass, once the section the target lives in has rendered.
 		const target = settled.current
 		if (!target) return
 		settled.current = null
@@ -268,12 +347,9 @@ function useAdvancedSettingsAutoScroll(): void {
 	}, [advancedAutoOpen, advancedAutoTarget, setAdvancedAutoOpen, setSettingsSection])
 }
 
-// The section on screen. Held in the store because an "Open advanced settings"
-// link elsewhere in the app names a setting, and whichever section holds it has
-// to be the one that comes up.
 function useCurrentSection(): {current: SettingsSection; setCurrent: (value: SettingsSection) => void} {
 	const {section, setSettingsSection} = useAppStore(useShallow(state => ({section: state.settingsSection, setSettingsSection: state.setSettingsSection})))
-	const current = SECTIONS.some(candidate => candidate.value === section) ? (section as SettingsSection) : SECTIONS[0].value
+	const current = SETTINGS_SECTIONS.some(candidate => candidate.value === section) ? (section as SettingsSection) : SETTINGS_SECTIONS[0].value
 	return {current, setCurrent: setSettingsSection}
 }
 
@@ -306,8 +382,8 @@ function ProxyUrlField(): ReactNode {
 				<FieldLabel htmlFor="profiles-settings-proxy-url">{t('wizard.url.proxy.label')}</FieldLabel>
 				<FieldDescription>{t('wizard.url.proxy.description')}</FieldDescription>
 			</FieldContent>
-			<InputGroup className="h-9">
-				<InputGroupInput id="profiles-settings-proxy-url" type="url" value={proxyUrl} onChange={event => void setProxyUrl(event.target.value)} placeholder={t('wizard.url.proxy.placeholder')} className="text-xs font-mono" data-testid="profiles-settings-proxy-url" />
+			<InputGroup className="h-9.5">
+				<InputGroupInput id="profiles-settings-proxy-url" type="url" value={proxyUrl} onChange={event => void setProxyUrl(event.target.value)} placeholder={t('wizard.url.proxy.placeholder')} className="font-mono text-xs" data-testid="profiles-settings-proxy-url" />
 				<InputGroupAddon align="inline-end">
 					<InputGroupButton type="button" onClick={() => void setProxyUrl('')} disabled={!proxyUrl}>
 						{t('wizard.url.proxy.clear')}

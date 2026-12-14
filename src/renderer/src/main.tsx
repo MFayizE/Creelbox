@@ -4,6 +4,7 @@ import {createRoot} from 'react-dom/client'
 import {App} from './App.js'
 import {initI18n, isRtl} from '@shared/i18n/index.js'
 import {ensureAppBridge, renderBridgeFailure} from './bootstrapBridge.js'
+import {loadKhmerFontIfNeeded} from './khmerFont.js'
 import {readStaticBootSplashPreviewTheme, shouldHoldStaticBootSplash} from './bootstrapPreview.js'
 import {systemLanguage} from './systemLanguage.js'
 import './styles.css'
@@ -30,6 +31,7 @@ async function bootstrap(): Promise<void> {
 	const lang = systemLanguage()
 	// Before createRoot below: the catalogue must be loaded by the first paint.
 	await initI18n(lang)
+	void loadKhmerFontIfNeeded(lang)
 	document.documentElement.lang = lang
 	document.documentElement.dir = isRtl(lang) ? 'rtl' : 'ltr'
 

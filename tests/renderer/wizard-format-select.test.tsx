@@ -7,7 +7,7 @@ import {defaultAppSettings} from '@shared/constants.js'
 import type {AppSettings, DownloadProfile, FormatOption} from '@shared/types.js'
 import {useAppStore} from '@renderer/store/useAppStore.js'
 import {editedProfileDraft, profilePatch, wizardChangedAreas} from '@renderer/store/wizard/wizardProfileState.js'
-import {StepReview} from '@renderer/components/wizard/StepReview.js'
+import {StepConfirm} from '@renderer/components/wizard/StepConfirm.js'
 import {RESET_WIZARD_STATE} from '@renderer/store/wizard/commands.js'
 import {buildMockAppApi} from '../shared/mockAppApi.js'
 
@@ -369,17 +369,17 @@ describe('wizard slice — profiles', () => {
 	})
 })
 
-describe('Review — changed from profile', () => {
+describe('Confirm — changed from profile', () => {
 	it('offers updating the profile or saving a new one', () => {
-		useAppStore.setState({...profilePatch(builtin('hd-1080'), useAppStore.getState()), selectedVideoFormatId: '137', wizardWriteThumbnail: true})
-		render(<StepReview />)
+		useAppStore.setState({...profilePatch(builtin('hd-1080'), useAppStore.getState()), wizardStep: 'confirm', selectedVideoFormatId: '137', wizardWriteThumbnail: true})
+		render(<StepConfirm />)
 		expect(screen.getByTestId('review-update-profile')).toHaveAttribute('aria-label', expect.stringContaining('Full HD 1080p'))
 		expect(screen.getByTestId('review-save-as-profile')).toBeTruthy()
 	})
 
 	it('a file name that does not validate disables Update and Save as, but not Undo', () => {
-		useAppStore.setState({...profilePatch(builtin('hd-1080'), useAppStore.getState()), wizardFilenameTemplate: '{titel}'})
-		render(<StepReview />)
+		useAppStore.setState({...profilePatch(builtin('hd-1080'), useAppStore.getState()), wizardStep: 'confirm', wizardFilenameTemplate: '{titel}'})
+		render(<StepConfirm />)
 		for (const id of ['review-update-profile', 'review-save-as-profile']) {
 			expect(screen.getByTestId(id)).toHaveAttribute('aria-disabled', 'true')
 			fireEvent.click(screen.getByTestId(id))
@@ -391,17 +391,17 @@ describe('Review — changed from profile', () => {
 
 	it("a profile's stored template that does not validate disables only Save as", () => {
 		useAppStore.setState(profilePatch({...builtin('hd-1080'), filename: {kind: 'custom', template: '{titel}'}}, useAppStore.getState()))
-		useAppStore.setState({wizardSponsorBlockMode: 'remove'})
-		render(<StepReview />)
+		useAppStore.setState({wizardStep: 'confirm', wizardSponsorBlockMode: 'remove'})
+		render(<StepConfirm />)
 		expect(screen.getByTestId('review-save-as-profile')).toHaveAttribute('aria-disabled', 'true')
 		expect(screen.getByTestId('review-update-profile')).not.toHaveAttribute('aria-disabled', 'true')
 	})
 
 	it('Update shows what the profile will change, then saves into it', async () => {
 		const saveDownloadProfile = vi.fn().mockResolvedValue(true)
-		useAppStore.setState({...profilePatch(builtin('hd-1080'), useAppStore.getState()), saveDownloadProfile})
+		useAppStore.setState({...profilePatch(builtin('hd-1080'), useAppStore.getState()), wizardStep: 'confirm', saveDownloadProfile})
 		useAppStore.setState({wizardWriteThumbnail: true})
-		render(<StepReview />)
+		render(<StepConfirm />)
 
 		fireEvent.click(screen.getByTestId('review-update-profile'))
 		const row = screen.getByTestId('profile-diff-extras')
@@ -416,12 +416,12 @@ describe('Review — changed from profile', () => {
 	})
 })
 
-describe('Review — a profile write that fails', () => {
+describe('Confirm — a profile write that fails', () => {
 	it('is not reported as saved: the dialog stays open and the run still shows its changes', async () => {
 		const saveDownloadProfile = vi.fn().mockResolvedValue(false)
-		useAppStore.setState({...profilePatch(builtin('hd-1080'), useAppStore.getState()), saveDownloadProfile})
+		useAppStore.setState({...profilePatch(builtin('hd-1080'), useAppStore.getState()), wizardStep: 'confirm', saveDownloadProfile})
 		useAppStore.setState({wizardWriteThumbnail: true})
-		render(<StepReview />)
+		render(<StepConfirm />)
 
 		fireEvent.click(screen.getByTestId('review-update-profile'))
 		fireEvent.click(screen.getByTestId('update-profile-confirm'))
@@ -429,43 +429,5 @@ describe('Review — a profile write that fails', () => {
 		await waitFor(() => expect(saveDownloadProfile).toHaveBeenCalled())
 		expect(screen.getByTestId('update-profile-dialog')).toBeTruthy()
 		expect(wizardChangedAreas(useAppStore.getState())).toEqual(['extras'])
-	})
-})
-
-// Returning users knew Subtitles, SponsorBlock, Output and Folder as separate
-// steps; Review now holds them all on one page.
-describe('Review — one-page callout', () => {
-	function seedReview(common: Partial<AppSettings['common']>): ReturnType<typeof vi.fn> {
-		const dismissReviewCallout = vi.fn().mockResolvedValue(undefined)
-		useAppStore.setState({...profilePatch(builtin('hd-1080'), useAppStore.getState()), settings: {...SETTINGS, common: {...SETTINGS.common, ...common}}, dismissReviewCallout})
-		return dismissReviewCallout
-	}
-
-	it('shows once to a user who has downloaded before', () => {
-		seedReview({successfulDownloadCount: 3})
-		render(<StepReview />)
-		expect(screen.getByTestId('review-page-callout')).toBeTruthy()
-	})
-
-	it('stays hidden for a new user or after it was closed', () => {
-		seedReview({successfulDownloadCount: 0})
-		const {unmount} = render(<StepReview />)
-		expect(screen.queryByTestId('review-page-callout')).toBeNull()
-		unmount()
-		seedReview({successfulDownloadCount: 3, reviewCalloutDismissed: true})
-		render(<StepReview />)
-		expect(screen.queryByTestId('review-page-callout')).toBeNull()
-	})
-
-	it('retires when closed or when the user opens a row', () => {
-		const dismiss = seedReview({successfulDownloadCount: 3})
-		const {unmount} = render(<StepReview />)
-		fireEvent.click(screen.getByTestId('review-page-callout-dismiss'))
-		expect(dismiss).toHaveBeenCalledOnce()
-		unmount()
-		const dismissOnRow = seedReview({successfulDownloadCount: 3})
-		render(<StepReview />)
-		fireEvent.click(screen.getByTestId('review-row-saveTo-toggle'))
-		expect(dismissOnRow).toHaveBeenCalledOnce()
 	})
 })

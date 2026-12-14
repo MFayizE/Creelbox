@@ -1,6 +1,9 @@
 import {useState, useEffect, useMemo, type CSSProperties, type JSX, type ReactNode} from 'react'
 import {useTranslation} from 'react-i18next'
+import {useShallow} from 'zustand/react/shallow'
 import type {DependencyDiagnostic, DependencyId, WarmupProgressEvent} from '@shared/types.js'
+import {useAppStore} from '../../store/useAppStore.js'
+import {shouldShowSplashGreeting} from './splashGreeting.js'
 import {BrandMark} from '../shared/BrandMark.js'
 import {Button} from '../ui/button.js'
 import {RepairPanel} from './RepairPanel.js'
@@ -244,4 +247,25 @@ export function WarmupSplash({initialized, warmupBlocking, warmupDiagnostics, wa
 			</div>
 		</SplashOverlay>
 	)
+}
+
+/**
+ * Subscribes directly to high-frequency warmup progress & download state so `App`
+ * does not re-render the entire workbench tree on every startup splash tick.
+ */
+export function ConnectedWarmupSplash(): JSX.Element | null {
+	const {initialized, warmupBlocking, warmupDiagnostics, warmupProgress, warmupDownloads, showGreeting, setSplashDismissed, cancelWarmup} = useAppStore(
+		useShallow(state => ({
+			initialized: state.initialized,
+			warmupBlocking: state.warmupBlocking,
+			warmupDiagnostics: state.warmupDiagnostics,
+			warmupProgress: state.warmupProgress,
+			warmupDownloads: state.warmupDownloads,
+			showGreeting: shouldShowSplashGreeting(state.settings),
+			setSplashDismissed: state.setSplashDismissed,
+			cancelWarmup: state.cancelWarmup
+		}))
+	)
+
+	return <WarmupSplash initialized={initialized} warmupBlocking={warmupBlocking} warmupDiagnostics={warmupDiagnostics} warmupProgress={warmupProgress} warmupDownloads={warmupDownloads} showGreeting={showGreeting} onDismissed={() => setSplashDismissed(true)} onCancel={cancelWarmup} />
 }

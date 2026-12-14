@@ -275,12 +275,13 @@ export class BinaryManager {
 			ffmpegPackageMaterializer?: FfmpegPackageMaterializerPort
 			probeVerdicts?: ProbeVerdictStore
 			pathLookup?: PathLookup
+			allowRuntimeIndexEnvOverrides?: boolean
 		}
 	) {
 		this.cacheDir = path.join(userDataPath, 'runtime-cache', 'binaries')
 		this.artifactCacheDir = path.join(userDataPath, 'runtime-cache', 'artifact-cache-v1')
 		this.overridesProvider = options?.overridesProvider ?? ((): BinaryOverrides | undefined => undefined)
-		this.runtimeBinaryIndex = options?.runtimeBinaryIndex ?? new RuntimeBinaryIndexService(userDataPath)
+		this.runtimeBinaryIndex = options?.runtimeBinaryIndex ?? new RuntimeBinaryIndexService(userDataPath, {allowEnvOverrides: options?.allowRuntimeIndexEnvOverrides ?? true})
 		this.runtimeBinaryMaterializer = options?.runtimeBinaryMaterializer ?? new RuntimeBinaryMaterializer()
 		this.ffmpegPackages = options?.ffmpegPackageMaterializer ?? new FfmpegPackageMaterializer()
 		this.probeVerdicts = options?.probeVerdicts ?? new ProbeVerdictCache(path.join(userDataPath, 'runtime-cache'))
