@@ -24,7 +24,8 @@ function isUnredacted(env: RedactionEnv): boolean {
 export function redactText(value: string, replacement = '[REDACTED]', env: RedactionEnv = process.env): string {
 	if (isUnredacted(env)) return value
 	const withoutSecretParams = SECRET_PATTERNS.reduce((text, pattern) => text.replace(pattern, `$1${replacement}`), value)
-	return withoutSecretParams.replace(/([a-z][a-z0-9+.-]*:\/\/)([^:@\s/]+):([^@\s/]+)@/gi, `$1${replacement}@`)
+	if (!withoutSecretParams.includes('://') || !withoutSecretParams.includes('@')) return withoutSecretParams
+	return withoutSecretParams.replace(/\b([a-z][a-z0-9+.-]{0,15}:\/\/)[^:@\s/"']{1,512}:[^@\s/"']{0,512}@/gi, `$1${replacement}@`)
 }
 
 export function redactArgs(args: string[], env: RedactionEnv = process.env): string[] {
