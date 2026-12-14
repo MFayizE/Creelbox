@@ -677,7 +677,6 @@ body {
 .console-rail [data-rail-destination][data-active]::before {
 	opacity: 1;
 	background: var(--primary);
-	box-shadow: var(--shadow-accent);
 }
 
 /* On the filled square the badge swaps its colours round, so it stays legible
