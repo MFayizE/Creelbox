@@ -19,10 +19,9 @@ import type {
 	SiteCooldown,
 	StatusEvent,
 	UpdateAvailablePayload,
-	UpdateCheckStatus,
-	UpdateProgressPayload,
 	WarmupProgressEvent
 } from '@shared/types.js'
+import type {UpdateCheckStatus, UpdateProgressPayload} from '@shared/updaterTypes.js'
 import type {IntakeEvent} from '@shared/intake/intakeEvents.js'
 
 // Minimal IpcRenderer shape — only what the api factory uses, no electron dep.

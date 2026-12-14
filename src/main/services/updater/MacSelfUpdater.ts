@@ -11,7 +11,7 @@ import {promisify} from 'node:util'
 import log from 'electron-log/main.js'
 import {z} from 'zod'
 import type {UpdateFeed} from '@main/updateFeed.js'
-import type {UpdateProgressPayload} from '@shared/types.js'
+import type {UpdateProgressPayload} from '@shared/updaterTypes.js'
 
 const execFileAsync = promisify(execFile)
 const logger = log.scope('mac-self-updater')

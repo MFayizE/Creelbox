@@ -1,5 +1,6 @@
 import {create} from 'zustand'
-import type {UpdateAvailablePayload, UpdateCheckStatus, UpdateProgressPayload} from '@shared/types.js'
+import type {UpdateAvailablePayload} from '@shared/types.js'
+import type {UpdateCheckStatus, UpdateProgressPayload} from '@shared/updaterTypes.js'
 import {resolveDownloadUrl} from '../components/system/updateBannerAction.js'
 
 interface UpdateStoreState {

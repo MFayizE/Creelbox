@@ -42,13 +42,12 @@ import type {
 	StartDownloadOutput,
 	StatusEvent,
 	UpdateAvailablePayload,
-	UpdateCheckStatus,
 	UpdateInstallResult,
-	UpdateProgressPayload,
 	WarmUpOutput,
 	WarmupProgressEvent,
 	WizardStepSnapshot
 } from './types.js'
+import type {UpdateCheckStatus, UpdateProgressPayload} from './updaterTypes.js'
 import type {PlaylistManifest} from './playlistManifest.js'
 import type {IntakeAddInput, IntakeTake, IntakeWindowContext} from './intake/intakeSchemas.js'
 import type {IntakeEvent, IntakePlacement} from './intake/intakeEvents.js'

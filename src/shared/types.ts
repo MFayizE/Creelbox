@@ -784,15 +784,6 @@ export interface UpdateAvailablePayload {
 	macSelfUpdateAvailable?: boolean
 }
 
-export interface UpdateProgressPayload {
-	percent: number
-	bytesPerSecond: number
-	transferred: number
-	total: number
-}
-
-export type UpdateCheckStatus = {kind: 'idle'} | {kind: 'checking'} | {kind: 'upToDate'; checkedAt: number} | {kind: 'available'; info: UpdateAvailablePayload} | {kind: 'error'; message: string}
-
 export type UpdateInstallResult = {ok: true} | {ok: false; error: string}
 
 export type WizardTransition = 'submitUrl' | 'advance' | 'back' | 'skipToConfirm' | 'retry' | 'reset' | 'playlistScopeReloadStart' | 'playlistScopeReloadSuccess' | 'playlistScopeReloadFailure' | 'playlistScopeReloadIgnored'

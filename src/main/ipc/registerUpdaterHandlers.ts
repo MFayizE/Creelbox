@@ -8,7 +8,8 @@ import {detectInstallChannel} from '@main/installChannel.js'
 import {resolveUpdateFeed} from '@main/updateFeed.js'
 import {canMoveUnderHomebrew, installCreelboxWithHomebrew, upgradeCreelboxWithHomebrew} from '@main/services/binary/HomebrewRepair.js'
 import {canSelfUpdateMacBundle, installMacZipUpdate} from '@main/services/updater/MacSelfUpdater.js'
-import type {InstallChannel, UpdateAvailablePayload, UpdateCheckStatus, UpdateInstallResult, UpdateProgressPayload} from '@shared/types.js'
+import type {InstallChannel, UpdateAvailablePayload, UpdateInstallResult} from '@shared/types.js'
+import type {UpdateCheckStatus, UpdateProgressPayload} from '@shared/updaterTypes.js'
 import type {QuitGate} from '@main/quitGate.js'
 
 // Channels where the in-app installer should not run — either because an

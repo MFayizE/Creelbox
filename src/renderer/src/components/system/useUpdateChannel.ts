@@ -1,6 +1,7 @@
 import {useEffect} from 'react'
 import {useShallow} from 'zustand/react/shallow'
-import type {UpdateAvailablePayload, UpdateCheckStatus, UpdateProgressPayload} from '@shared/types.js'
+import type {UpdateAvailablePayload} from '@shared/types.js'
+import type {UpdateCheckStatus, UpdateProgressPayload} from '@shared/updaterTypes.js'
 import {useUpdateStore} from '../../store/updateStore.js'
 
 export interface UpdateChannelState {
