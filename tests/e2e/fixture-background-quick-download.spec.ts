@@ -350,7 +350,10 @@ test('a row keeps the profile it was placed with across a window reload', async 
 		await viewFromToast(page, `Couldn't prepare ${toastItemName(url)}`)
 		const rowTestId = (await rows(page).first().getAttribute('data-testid')) ?? ''
 		await expect(page.getByTestId(rowTestId)).toHaveAttribute('data-status', 'error')
-		await expect(page.getByTestId(rowTestId)).toContainText('Balanced 720p')
+		await expect(page.getByTestId(rowTestId)).toContainText('Up to 720p · Best picture')
+		await page.getByTestId(rowTestId).click()
+		await page.getByTestId('queue-inspector-toggle').click()
+		await expect(page.getByTestId('queue-inspector')).toContainText('Balanced 720p')
 
 		const switched = await page.evaluate(async () => (await window.appApi.settings.update({profiles: {active: {kind: 'builtin', id: 'audio-only'}}})).ok)
 		expect(switched).toBe(true)

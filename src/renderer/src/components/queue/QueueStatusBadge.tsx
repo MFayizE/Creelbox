@@ -24,7 +24,7 @@ export function QueueStatusBadge({item, testId, stateTone}: {item: QueueItem; te
 	const {t} = useTranslation()
 	const meta = QUEUE_STATUS_META[item.status]
 	return (
-		<Badge variant={meta.variant} size="sm" className="h-auto min-h-4.5 max-w-full min-w-0 shrink-0 justify-start whitespace-nowrap py-0.5 text-start leading-tight tracking-wide uppercase" data-testid={testId} data-state-tone={stateTone}>
+		<Badge variant={meta.variant} size="sm" className="h-auto min-h-4.5 max-w-full min-w-0 shrink justify-start whitespace-normal py-0.5 text-start leading-tight tracking-wide uppercase" data-testid={testId} data-state-tone={stateTone}>
 			{meta.icon}
 			<span data-slot="badge-label" className="min-w-0">
 				{t(QUEUE_STATUS_LABEL_KEYS[item.status])}
