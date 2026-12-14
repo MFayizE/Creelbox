@@ -8,35 +8,35 @@ import type {PlaylistEntry, ProbeResult, QueueItem} from '@shared/types.js'
 // workbench without the knob is unchanged.
 
 const SAMPLE_TITLES = [
-	'Northern Lights Over Lofoten in 4K',
-	'Rainforest Rain Sounds for Focus',
-	'Alpine Lakes: A Slow Travel Film',
-	'Ocean Worlds: The Living Reef',
-	'Night Train Through the Mountains',
-	'Coral Reef Life in 8K HDR',
-	'Desert Dunes at Golden Hour',
-	'Iceland Waterfalls from Above',
-	'Jazz Café Live Session',
-	'Cherry Blossom Walk in Kyoto',
-	'Thunderstorm Over the Prairie',
-	'Lighthouse Coast Timelapse',
-	'Wild Horses of the Steppe',
-	'Autumn Forest Ambience',
-	'City Lights at Blue Hour',
-	'Snowfall in a Mountain Cabin',
-	'Canyon River Kayak Run'
+	'Tide Pools of the Outer Hebrides',
+	'Slow Ferry to the Northern Isles',
+	'A Year in One Hedgerow',
+	'Harbour Lights, Recorded at Dusk',
+	'Peat, Moss and Standing Water',
+	'The Last Working Lighthouse',
+	'Estuary Birds at Low Water',
+	'Reed Beds in a Rising Wind',
+	'Mending Nets: A Quiet Trade',
+	'Kelp Forests Under Grey Sky',
+	'Night Fishing off the Point',
+	'Salt Marsh Through Four Seasons',
+	'The River from Source to Sea',
+	'Boatyard Winter Work',
+	'Low Cloud Over the Firth',
+	'Creel Boats at First Light',
+	'Rain on the Workshop Roof'
 ] as const
 
+// Creelbox's own: deep forest ink and emerald tones lifted by lime and sage accents.
+// Deliberately atmospheric and cohesive so thumbnails read as calm editorial frames
+// at both 36px queue-row size and full Explore card size.
 const PALETTES = [
-	['#0f2027', '#2c5364', '#7ad7f0'],
-	['#1a1a40', '#7a0bc0', '#fa58b6'],
-	['#134e5e', '#71b280', '#f5f7a8'],
-	['#0b486b', '#f56217', '#ffd194'],
-	['#141e30', '#243b55', '#9aa3c4'],
-	['#1d2b64', '#c06c84', '#f8cdda'],
-	['#000428', '#004e92', '#5ee7df'],
-	['#3a1c71', '#d76d77', '#ffaf7b'],
-	['#0f3443', '#34e89e', '#d9f8c4']
+	['#061815', '#0D352B', '#185442', '#A7FF00'],
+	['#071B18', '#0E3D2E', '#1C624A', '#7FD4A8'],
+	['#081E1A', '#134232', '#266B47', '#D4FF7A'],
+	['#061613', '#0B332C', '#14584C', '#9EE6B8'],
+	['#09201B', '#174835', '#2E7245', '#BEF264'],
+	['#071A17', '#103B34', '#1E6656', '#A7FF00']
 ] as const
 
 // A fixture title that came from the workbench rather than a real-world name.
@@ -56,12 +56,77 @@ export function showcaseTitle(seed: string): string {
 	return SAMPLE_TITLES[hash(seed) % SAMPLE_TITLES.length]
 }
 
+function buildShowcaseScene(kind: number, value: number, palette: readonly [string, string, string, string]): string {
+	const [ink, deep, mid, accent] = palette
+	const glowX = 24 + (value % 52)
+	const stars = Array.from({length: 7}, (_, index) => {
+		const sx = 42 + (((value >> (index * 3)) * 53 + index * 67) % 396)
+		const sy = 18 + (((value >> (index * 2)) * 29 + index * 37) % 108)
+		const r = (index % 3) * 0.45 + 0.9
+		return `<circle cx="${sx}" cy="${sy}" r="${r.toFixed(1)}" fill="${accent}" opacity="${index % 2 === 0 ? '.55' : '.28'}"/>`
+	}).join('')
+
+	switch (kind % 4) {
+		case 0: {
+			// Layered coastal fjord silhouettes over luminous water ripples.
+			const horizon = 166 + (value % 14)
+			const orbY = 66 + ((value >> 3) % 24)
+			return [
+				`<circle cx="${Math.round((glowX / 100) * 480)}" cy="${orbY}" r="34" fill="${accent}" opacity=".16"/>`,
+				`<circle cx="${Math.round((glowX / 100) * 480)}" cy="${orbY}" r="14" fill="${accent}" opacity=".45"/>`,
+				stars,
+				`<path d="M0 ${horizon + 8} Q115 ${horizon - 42} 236 ${horizon - 14} T480 ${horizon - 26} L480 270 L0 270 Z" fill="${mid}" opacity=".68"/>`,
+				`<path d="M0 ${horizon + 24} Q140 ${horizon - 8} 290 ${horizon + 12} T480 ${horizon + 2} L480 270 L0 270 Z" fill="${deep}" opacity=".88"/>`,
+				`<path d="M0 ${horizon + 44} Q180 ${horizon + 26} 350 ${horizon + 38} T480 ${horizon + 30} L480 270 L0 270 Z" fill="${ink}" opacity=".94"/>`,
+				`<path d="M90 ${horizon + 48} Q240 ${horizon + 42} 390 ${horizon + 48}" stroke="${accent}" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".32"/>`
+			].join('')
+		}
+		case 1: {
+			// Smooth auroral wave ribbons across a dark forest backdrop.
+			const lift = (value % 24) - 12
+			return [
+				stars,
+				`<path d="M-20 ${200 + lift} C110 ${110 - lift} 240 ${235 + lift} 500 ${125 - lift} L500 270 L-20 270 Z" fill="${mid}" opacity=".48"/>`,
+				`<path d="M-20 ${218 - lift} C135 ${148 + lift} 300 ${245 - lift} 500 ${160 + lift} L500 270 L-20 270 Z" fill="${deep}" opacity=".76"/>`,
+				`<path d="M-20 ${200 + lift} C110 ${110 - lift} 240 ${235 + lift} 500 ${125 - lift}" stroke="${accent}" stroke-width="2.2" fill="none" opacity=".58"/>`,
+				`<path d="M-20 ${228 - lift} C150 ${178 + lift} 310 ${252 - lift} 500 ${192 + lift}" stroke="${accent}" stroke-width="1.2" fill="none" opacity=".26"/>`
+			].join('')
+		}
+		case 2: {
+			// Twilight ridge and soft directional beam.
+			const beamX = 120 + (value % 240)
+			const spread = 130 + ((value >> 3) % 70)
+			return [
+				stars,
+				`<polygon points="${beamX},38 ${Math.max(0, beamX - spread)},270 ${Math.min(480, beamX + spread)},270" fill="${accent}" opacity=".11"/>`,
+				`<circle cx="${beamX}" cy="58" r="10" fill="${accent}" opacity=".55"/>`,
+				`<path d="M0 210 L118 152 L226 192 L348 134 L480 184 L480 270 L0 270 Z" fill="${mid}" opacity=".62"/>`,
+				`<path d="M0 232 L148 186 L278 214 L395 174 L480 206 L480 270 L0 270 Z" fill="${ink}" opacity=".94"/>`
+			].join('')
+		}
+		default: {
+			// Studio cinema aperture rings with subtle organic contour foreground.
+			const cx = 240 + ((value % 60) - 30)
+			const cy = 126 + (((value >> 3) % 24) - 12)
+			return [
+				stars,
+				`<circle cx="${cx}" cy="${cy}" r="88" stroke="${accent}" stroke-width="1.5" fill="none" opacity=".18"/>`,
+				`<circle cx="${cx}" cy="${cy}" r="58" stroke="${accent}" stroke-width="1.5" fill="${mid}" fill-opacity=".22" opacity=".36"/>`,
+				`<circle cx="${cx}" cy="${cy}" r="26" fill="${accent}" opacity=".16"/>`,
+				`<path d="M0 218 Q160 176 310 212 T480 198 L480 270 L0 270 Z" fill="${ink}" opacity=".92"/>`
+			].join('')
+		}
+	}
+}
+
 export function showcaseArtwork(seed: string): string {
 	const value = hash(seed)
-	const [from, mid, to] = PALETTES[value % PALETTES.length]
-	const horizon = 150 + (value % 60)
-	const sunX = 260 + (value % 180)
-	const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="270" viewBox="0 0 480 270"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${from}"/><stop offset=".6" stop-color="${mid}"/><stop offset="1" stop-color="${to}"/></linearGradient></defs><rect width="480" height="270" fill="url(#g)"/><circle cx="${sunX}" cy="78" r="30" fill="${to}" opacity=".6"/><path d="M0 ${horizon + 40} Q120 ${horizon} 240 ${horizon + 30} T480 ${horizon + 10} V270 H0Z" fill="#000" opacity=".28"/><path d="M0 ${horizon + 70} Q150 ${horizon + 35} 290 ${horizon + 62} T480 ${horizon + 55} V270 H0Z" fill="#000" opacity=".32"/></svg>`
+	const palette = PALETTES[value % PALETTES.length]
+	const [ink, deep, , accent] = palette
+	const glowX = 24 + (value % 52)
+	const glowY = 20 + ((value >> 4) % 34)
+	const scene = buildShowcaseScene(value, value, palette)
+	const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="270" viewBox="0 0 480 270"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${deep}"/><stop offset="1" stop-color="${ink}"/></linearGradient><radialGradient id="h" cx="${glowX}%" cy="${glowY}%" r="72%"><stop offset="0" stop-color="${accent}" stop-opacity=".26"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/></radialGradient><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${ink}" stop-opacity="0"/><stop offset="1" stop-color="${ink}" stop-opacity=".72"/></linearGradient></defs><rect width="480" height="270" fill="url(#g)"/><rect width="480" height="270" fill="url(#h)"/>${scene}<rect x="0" y="196" width="480" height="74" fill="url(#s)"/></svg>`
 	return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`
 }
 

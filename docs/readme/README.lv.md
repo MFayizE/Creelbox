@@ -1,246 +1,164 @@
 <div align="center">
-  <img src="../../build/banners/lv-4c63537ba9.jpg" alt="Ielīmējiet saiti vai vienkārši pārlūkojiet. Creelbox URL ekrāns un iebūvētais pārlūks ar notiekošu lejupielādi." width="1200" />
 
-# Creelbox
-
-> **Creelbox is a fork of [Arroxy](https://github.com/Arroxy/Arroxy), and is not Arroxy.**
-> It is not published, endorsed or supported by Arroxy's maintainer. The Arroxy name and
-> logo belong to Antonio Orionus and are not used here. Do not report Creelbox bugs to
-> the Arroxy project.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../brand/logo/wordmark-reversed.svg">
+  <source media="(prefers-color-scheme: light)" srcset="../../brand/logo/wordmark-primary.svg">
+  <img alt="Creelbox" src="../../brand/logo/wordmark-primary.svg" height="58">
+</picture>
 
 Bezmaksas atvērtā koda lejupielādētājs YouTube un vairāk nekā 2000 vietnēm ar iebūvētu pārlūku. Operētājsistēmām Windows, macOS un Linux.
 
-<p>
-  <img src="https://img.shields.io/badge/Ieb%C5%ABv%C4%93ts%20p%C4%81rl%C5%ABks-30363d?style=flat" alt="Iebūvēts pārlūks" height="22" />
-  <img src="https://img.shields.io/badge/J%C5%ABsu%20pierakst%C4%AB%C5%A1an%C4%81s-30363d?style=flat" alt="Jūsu pierakstīšanās" height="22" />
-  <img src="https://img.shields.io/badge/L%C4%ABdz%208K-30363d?style=flat" alt="Līdz 8K" height="22" />
-  <img src="https://img.shields.io/badge/60%20kadri%2Fs-30363d?style=flat" alt="60 kadri/s" height="22" />
-  <img src="https://img.shields.io/badge/HDR-30363d?style=flat" alt="HDR" height="22" />
-  <img src="https://img.shields.io/badge/Dolby%20audio-30363d?style=flat" alt="Dolby audio" height="22" />
-  <img src="https://img.shields.io/badge/Videoklipa%20da%C4%BCa-30363d?style=flat" alt="Videoklipa daļa" height="22" />
-  <img src="https://img.shields.io/badge/Atska%C5%86o%C5%A1anas%20saraksti-30363d?style=flat" alt="Atskaņošanas saraksti" height="22" />
-  <img src="https://img.shields.io/badge/Shorts-30363d?style=flat" alt="Shorts" height="22" />
-  <img src="https://img.shields.io/badge/MP3-30363d?style=flat" alt="MP3" height="22" />
-  <img src="https://img.shields.io/badge/Subtitri-30363d?style=flat" alt="Subtitri" height="22" />
-  <img src="https://img.shields.io/badge/SponsorBlock-30363d?style=flat" alt="SponsorBlock" height="22" />
-  <img src="https://img.shields.io/badge/%2B2000%20viet%C5%86u-30363d?style=flat" alt="+2000 vietņu" height="22" />
-</p>
+**No ads. No accounts. No upsell. Nothing leaves your machine but the download itself.**
 
-[**↓ Instalēt Creelbox**](#install) &nbsp;·&nbsp; [**Vietne**](https://creelbox.com/)
+[![Laidiens](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Būvējums](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Licence](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Valodas](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[Windows pirmā palaišana](#windows-first-launch) · [macOS pirmā palaišana](#macos-first-launch) · [Linux pirmā palaišana](#linux-first-launch)
+[**↓ Instalēt Creelbox**](#install) &nbsp;·&nbsp; [Explore the screens](#the-four-screens) &nbsp;·&nbsp; [Build from source](#under-the-hood) &nbsp;·&nbsp; [Report an issue](https://github.com/MFayizE/Creelbox/issues)
 
-[![Laidiens](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=blueviolet)](https://github.com/MFayizE/Creelbox/releases/latest) [![Būvējums](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Licence](https://img.shields.io/badge/license-GPLv3-blue) ![Valodas](https://img.shields.io/badge/i18n-50_languages-blue)
+<img src="../../build/banners/lv-192f7bd365.jpg" alt="Ielīmējiet saiti vai vienkārši pārlūkojiet. Creelbox URL ekrāns un iebūvētais pārlūks ar notiekošu lejupielādi." width="1200" />
 
-**Lasīt valodā:** [Afaan Oromoo](README.om.md) · [Bahasa Indonesia](README.id.md) · [Català](README.ca.md) · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Deutsch](README.de.md) · [Eesti](README.et.md) · [English](../../README.md) · [Español](README.es.md) · [Euskara](README.eu.md) · [Français](README.fr.md) · [Galego](README.gl.md) · [Hrvatski](README.hr.md) · [Italiano](README.it.md) · [Kiswahili](README.sw.md) · **Latviešu** · [Lietuvių](README.lt.md) · [Magyar](README.hu.md) · [Nederlands](README.nl.md) · [Norsk bokmål](README.nb.md) · [O'zbekcha](README.uz.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Română](README.ro.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md) · [Suomi](README.fi.md) · [Svenska](README.sv.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [አማርኛ](README.am.md) · [עברית](README.he.md) · [العربية](README.ar.md) · [اردو](README.ur.md) · [پښتو](README.ps.md) · [فارسی](README.fa.md) · [বাংলা](README.bn.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [မြန်မာဘာသာ](README.my.md) · [ខ្មែរ](README.km.md) · [Ελληνικά](README.el.md) · [Български](README.bg.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [繁體中文](README.zh-Hant.md)
-
-<table>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Main-screenshot.webp" alt="Creelbox — Quick Download home" /></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing YouTube, with the Download button for the active profile" /></td>
-  </tr>
-</table>
-
-Bez reklāmām, lietošanas ierobežojumiem un uzmācīgiem pirkumu piedāvājumiem.
-
-[![Ask a question or report a bug](https://img.shields.io/badge/Ask%20a%20question%20or%20report%20a%20bug-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/issues)
-
-Ja Creelbox ietaupa jūsu laiku, ⭐ palīdz citiem to atrast.
+[3 Ways to Pull](#three-ways-to-start-a-download) · [The 4 Screens](#the-four-screens) · [What It Fetches](#what-it-can-fetch) · [2,000+ Sites](#sites) · [Install](#install) · [Privacy](#privacy) · [FAQ](#questions) · [Build](#under-the-hood)
 
 </div>
 
-## Pārlūkojiet, pierakstieties, lejupielādējiet
+<details>
+<summary>🌐 Read this README in 50 languages</summary>
 
-**Ielīmējiet saiti vai pārlūkojiet lietotnē.** Cilnē Izpēte lejupielādējiet videoklipu, atskaņošanas sarakstu vai kanālu, ko skatāties, vai noklikšķiniet uz saites ar peles labo pogu, lai to lejupielādētu.
+<br/>
 
-Vienreiz pierakstieties katrā vietnē, lai lejupielādētu jūsu kontam pieejamu saturu, tostarp privātos videoklipus un sarakstus Skatīties vēlāk un Videoklipi, kas patīk. Sīkfaili nav jāeksportē. [Vairāk par Izpēti](#why-explore).
+[Afaan Oromoo](README.om.md) · [Bahasa Indonesia](README.id.md) · [Català](README.ca.md) · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Deutsch](README.de.md) · [Eesti](README.et.md) · [English](../../README.md) · [Español](README.es.md) · [Euskara](README.eu.md) · [Français](README.fr.md) · [Galego](README.gl.md) · [Hrvatski](README.hr.md) · [Italiano](README.it.md) · [Kiswahili](README.sw.md) · **Latviešu** · [Lietuvių](README.lt.md) · [Magyar](README.hu.md) · [Nederlands](README.nl.md) · [Norsk bokmål](README.nb.md) · [O'zbekcha](README.uz.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Română](README.ro.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md) · [Suomi](README.fi.md) · [Svenska](README.sv.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [አማርኛ](README.am.md) · [עברית](README.he.md) · [العربية](README.ar.md) · [اردو](README.ur.md) · [پښتو](README.ps.md) · [فارسی](README.fa.md) · [বাংলা](README.bn.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [မြန်မာဘာသာ](README.my.md) · [ខ្មែរ](README.km.md) · [Ελληνικά](README.el.md) · [Български](README.bg.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [繁體中文](README.zh-Hant.md)
 
-_Pēdējo reizi atjaunināts: 2026-12-12._
-
-> 🌐 Šis tulkojums tapis ar mākslīgā intelekta atbalstu. [Angļu valodas README](../../README.md) ir primārais avots. Atradāt kļūdu? [Atveriet PR](../../../../pulls).
-
----
-
-## Saturs
-
-- [✨ Iespējas](#features)
-- [📥 Instalēšana un pirmā palaišana](#install)
-  - [Windows pirmā palaišana](#windows-first-launch)
-  - [macOS pirmā palaišana](#macos-first-launch)
-  - [Kāpēc var parādīties brīdinājums](#why-warning)
-  - [Linux pirmā palaišana](#linux-first-launch)
-  - [Pārbaudiet lejupielādi (SHA256)](#verify)
-- [⚖️ Kāpēc Creelbox](#why)
-- [🔒 Privātums](#privacy)
-- [❓ BUJ](#faq)
-- [🗺️ Attīstības plāns](#roadmap)
-- [💖 Atbalstiet Creelbox](#support)
-- [🛠️ Izveidots ar](#tech)
-- [📜 Lietošanas noteikumi](#terms)
+</details>
 
 ---
 
-## <a id="features"></a>✨ Iespējas
+## <a id="three-ways-to-start-a-download"></a>Three ways to start a download
 
-<table align="center" width="100%">
+| 📋 Paste a link | 🧭 Browse to it | ⚡ Use the hotkey |
+| :--- | :--- | :--- |
+| Copy an address anywhere and Creelbox has it waiting when you switch back. One click sends it straight to the queue with your active profile; one more opens the step-by-step format picker. | **Explore** is a real multi-tab browser built right into the app. Find a video the way you normally would, click **Download**, right-click any link, or grab multiple streams via the page detector. | Press the global shortcut (`Ctrl+Shift+D` / `Cmd+Shift+D`) from any app to queue whatever link is on your clipboard without switching windows, so downloads start while you keep reading. |
+
+## <a id="the-four-screens"></a>The four screens
+
+<table>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing a video page, with the Download button for the active profile" width="760" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Izpēte</b><br/>Pārlūkojiet YouTube vai jebkuru citu vietni Creelbox iekšienē un lejupielādējiet lapu, kurā atrodaties, ar savu aktīvo profilu</sub></td>
+    <td width="50%" valign="top">
+      <h3>1. URL — Single links & batches</h3>
+      <p>Paste one link and Creelbox reads what is actually there — a single video, playlist, channel, or live stream — and offers the choices that fit. Paste several links at once and duplicates are cleaned automatically.</p>
+      <img src="../../build/screenshots/lv/Main-screenshot.webp" alt="Creelbox — URL stream deck with link ready to download" />
+    </td>
+    <td width="50%" valign="top">
+      <h3>2. Explore — Built-in live browser</h3>
+      <p>A real browser with live tabs: leave a tab and return to find it still scrolled and playing. Sign in once here to fetch private or member videos with no cookie file to export, plus a stream detector for the current page.</p>
+      <img src="../../build/screenshots/lv/Explore-browsing-screenshot.webp" alt="Creelbox — Explore built-in browser" />
+    </td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Explore-screenshot.webp" alt="Creelbox — Explore first-run screen recommending a secondary account" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Izpētes pirmais ekrāns</b><br/>Īss ieskats sadaļā Izpēte un kāpēc papildu konts ir drošāka pierakstīšanās</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Downloads-attention-screenshot.webp" alt="Creelbox — Downloads with a link preparing, a failed link offering Sign in in Explore, and a playlist waiting for a choice" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Lejupielādes parāda, kam vajadzīga jūsu uzmanība</b><br/>Saites tiek sagatavotas fonā; neizdevusies piedāvā savu risinājumu, garš atskaņošanas saraksts gaida jūsu izvēli</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Part-of-video-screenshot.webp" alt="Creelbox — Part of a video: a range bar with start and end times, chapter chips and an exact-cut option" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Lejupielādējiet tikai video daļu</b><br/>Izvēlieties sākumu un beigas vai nodaļu — Creelbox saglabā tikai šo diapazonu</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/8K-HDR-video-screenshot.webp" alt="Creelbox — Format screen for an 8K HDR 60 fps video: AV1 and VP9 in HDR10 and SDR, H.264 up to 1080p, Dolby, AAC and Opus audio" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>8K HDR ar 60 kadriem sekundē</b><br/>Katra izšķirtspēja, kodeks un HDR straume, ko video piedāvā, blakus</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Profile-editor-screenshot.webp" alt="Creelbox — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Profilu redaktors</b><br/>Pielāgojiet profilu: faila tipu, izšķirtspēju, subtitrus, galamērķi, faila nosaukuma veidni un citu</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-screenshot.webp" alt="Creelbox — the main screen side by side in dark and light" width="760" /><br/><sub><b>Tumšs vai gaišs, stikls vai vienlaidu</b><br/>Četri izskati izvēlei: stikla paneļi virs kustīgām debesīm vai mierīgas vienlaidu virsmas, katrs tumšā un gaišā variantā</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>Atskaņošanas saraksta profili katram vienumam</b><br/>Piešķiriet katram video savu profilu — daļu arhivējiet 4K, pārējo saglabājiet tikai kā audio</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Main-screenshot.webp" alt="Creelbox — Quick Download home" /><br/><sub><b>Ātrās lejupielādes sākums</b><br/>Ielīmējiet URL un nekavējoties lejupielādējiet ar savu aktīvo profilu</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Download-profiles-screenshot.webp" alt="Creelbox — Download profiles" /><br/><sub><b>Atkārtoti izmantojami lejupielādes profili</b><br/>Saglabājiet formāta, kvalitātes un izvades sagataves — izmantojiet atkārtoti katrai lejupielādei</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Multi-lang-audio-support-screenshot.webp" alt="Creelbox — Multi-language audio" /><br/><sub><b>Daudzvalodu audio celiņi</b><br/>Izvēlieties precīzu audio valodu, ar kādu video tiek piegādāts</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Dolby-audio-support-screenshot.webp" alt="Creelbox — Surround / Dolby audio" /><br/><sub><b>Telpiskais / Dolby audio</b><br/>5.1 un Dolby celiņi tiek atpazīti un saglabāti</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Bulk-urls-mode-screenshot.webp" alt="Creelbox — Bulk URL mode" /><br/><sub><b>Vairāku URL režīms</b><br/>Ielīmējiet sarakstu, automātiski noņemiet dublikātus, pievienojiet rindai visu uzreiz</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Downloading-in-parallel-screenshot.webp" alt="Creelbox — Parallel download queue" /><br/><sub><b>Paralēla lejupielāžu rinda</b><br/>Vairākas lejupielādes vienlaikus ar tiešraides progresu</sub></td>
+    <td width="50%" valign="top">
+      <h3>3. Downloads — Queue & inspector</h3>
+      <p>Everything in flight and finished, as a sortable/searchable table or spacious cards. Filter by status, type, or site; batch-act on ticked rows; inspect written files, paths, and raw logs in the side panel.</p>
+      <img src="../../build/screenshots/lv/Downloading-in-parallel-screenshot.webp" alt="Creelbox — Downloads queue and live inspector" />
+    </td>
+    <td width="50%" valign="top">
+      <h3>4. Profiles — Saved download recipes</h3>
+      <p>A profile is a saved answer to <em>"how should this be downloaded?"</em> — resolution, codec, subtitles, SponsorBlock, folder, and filename. Pin up to 5 to the URL Quick Bar or assign per playlist item.</p>
+      <img src="../../build/screenshots/lv/Download-profiles-screenshot.webp" alt="Creelbox — Download Profiles studio" />
+    </td>
   </tr>
 </table>
 
-<details open>
-<summary><strong>🧭 Izpēte: pārlūkojiet tīmekli Creelbox iekšienē</strong></summary>
-
-- **Cilne Izpēte** — pārlūkojiet YouTube vai jebkuru citu vietni Creelbox iekšienē un lejupielādējiet atrasto, nekopējot saites. **Lejupielādēt · *jūsu profils*** pievieno rindai video, atskaņošanas sarakstu vai kanālu, ko skatāties; bulta blakus pārslēdz profilus, bet burvju nūjiņa atver soli pa solim lejupielādi formātu, subtitru un citu opciju izvēlei
-- **Lejupielāde ar peles labo pogu** — ar peles labo pogu noklikšķiniet uz jebkuras video, atskaņošanas saraksta vai kanāla saites sadaļā Izpēte, lai to lejupielādētu ar savu profilu, izvēlētos citu profilu sadaļā **Lejupielādēt ar**, atvērtu soli pa solim lejupielādi vai nokopētu saiti. Nav jāatver katrs video atsevišķi
-- **Kompakts izkārtojums** — viens klikšķis sadaļas Izpēte rīkjoslā pārvieto Creelbox cilnes tajā un dod lapai vairāk vietas
-- **Adreses josla** — rakstiet, lai meklētu YouTube, vai ievadiet jebkuru tīmekļa adresi, lai atvērtu šo vietni
-- **Lejupielādes, kurām nepieciešams konts** — pierakstieties vienreiz sadaļā Izpēte, un Creelbox varēs lejupielādēt videoklipus, ko jūsu konts var skatīties: jūsu privātos videoklipus, vecuma ierobežotus videoklipus, ja konts ir ar apstiprinātu vecumu, kā arī jūsu sarakstus Skatīties vēlāk un Patīk. Tur varat pierakstīties arī citās vietnēs, un to lejupielādēs šī pierakstīšanās tiks izmantota, kad tā būs nepieciešama. Creelbox vispirms joprojām lejupielādē bez pierakstīšanās un izmanto jūsu pierakstīšanos sadaļā Izpēte tikai tad, ja lejupielāde neizdodas tādā veidā, ko konts var novērst
-- **Izmantojiet papildu kontu** — sadaļas Izpēte pirmais ekrāns paskaidro, kāpēc: lejupielāde ar kontu rada zināmu risku, ka šis konts tiks ierobežots. Izrakstieties no sadaļas Izpēte iestatījumos, kad vien vēlaties aizmirst savas pierakstīšanās
-- **Reklāmu bloķētājs** — pēc noklusējuma izslēgts. Viens klikšķis uz vairoga sadaļas Izpēte rīkjoslā bloķē reklāmas un izsekotājus tās lapās, neietekmējot lejupielādes. YouTube var pretoties reklāmu bloķētājiem pierakstītiem kontiem
-
-</details>
-
 <details>
-<summary><strong>🎞️ Kvalitāte un formāti</strong></summary>
+<summary>📸 More screenshots — Bulk URLs, Profile editor, Explore sign-in, 8K HDR, Trimming & Themes</summary>
 
-- Līdz **8K (4320p)**, 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p
-- **Augsts kadru ātrums un HDR** saglabāti nemainīti — 60 kadri/s, HDR10
-- **Audio** — eksportējiet tikai audio kā MP3, M4A/AAC, Opus vai WAV. Interaktīvajās lejupielādēs izvēlieties avota oriģinālos telpiskā/Dolby skaņas celiņus (AC-3, E-AC-3, 5.1, DRC), kad tie ir pieejami, vai iestatiet globālu noklusējumu **Dot priekšroku telpiskajam / Dolby**
-- **Profili ar mērķi** — *Labākais attēls* (AV1 · VP9) vai *Smart TV* (MP4 · H.264), saglabāti kā Automātiski, MP4, MKV vai WebM bez pārkodēšanas. HDR ir *Automātiski* (tikai tad, ja jūsu ekrāns to var attēlot), *SDR* vai *HDR*
-- **Katrs kodeks katrā izšķirtspējā** — soli pa solim lejupielāde uzskaita AV1, VP9 un H.264 blakus katrā izšķirtspējā, lai varētu izvēlēties to, ko atskaņo jūsu televizors vai redaktors
-- **Zini, kas straume patiesībā ir** — izmēri, ko YouTube uzlabojis ar MI, ar MI dublētas audio valodas, straumes ar uzlabotu bitrati, 360° video un bojātas vai ar ūdenszīmi marķētas kopijas ir atzīmētas. Profili izlaiž ar MI uzlabotas straumes, ja vien tās neatļaujat
+<br/>
 
-</details>
-
-<details>
-<summary><strong>🛡️ Privātums un kontrole</strong></summary>
-
-- 100% lokāla apstrāde — lejupielādes iet tieši no YouTube uz jūsu disku
-- **Atvērtais kods** — katra rindiņa pārbaudāma, licencēts ar GPLv3
-- Faili tiek saglabāti tieši jūsu izvēlētajā mapē
-
-</details>
-
-<details>
-<summary><strong>⚡ Darbplūsma</strong></summary>
-
-- **Globālais lejupielādes īsinājumtaustiņš** — nokopējiet saiti jebkurā lietotnē un nospiediet `Ctrl+Shift+D` (`Cmd+Shift+D` sistēmā macOS); Creelbox pievieno to rindai ar jūsu aktīvo profilu, neatverot logu, un paziņojums to apstiprina. Pēc noklusējuma ieslēgts, pārpiešķirams
-- **Elastīgi sākšanas režīmi** — izvēlieties vadītu atsevišķu lejupielādi, atskaņošanas saraksta/kanāla izvēli, vairāku URL ielīmēšanu, ātro lejupielādi ar saglabātiem noklusējumiem vai pārlūkojiet un lejupielādējiet sadaļā Izpēte
-- **Centrāla lejupielāžu rinda** — katrs atsevišķs, atskaņošanas saraksta, vairāku URL vai ātrais uzdevums nonāk vienuviet progresa, pauzes, atsākšanas, atcelšanas, atkārtošanas un prioritātes kontrolei
-- **Starpliktuves vērošana** — nokopējiet video saiti, un tā aizpilda URL lauku, kad atgriežaties Creelbox, ar **Atsaukt**, ja to nevēlējāties. Kamēr Creelbox ir aizņemts, saite gaida, līdz atgriežaties URL cilnē (izslēdzams iestatījumos)
-- **Automātiska URL tīrīšana** — noņem izsekošanas parametrus (`si`, `pp`, `utm_*`, `fbclid`, `gclid`) un atver `youtube.com/redirect` saites
-- **Teknes režīms** — loga aizvēršana ļauj lejupielādēm turpināties fonā
-- **Valodu skaits: 50** — automātiski nosaka sistēmas valodu, pārslēdzams jebkurā laikā
-- **Atskaņošanas saraksta sinhronizēšana** — atkārtoti pārbaudiet atskaņošanas sarakstu pret lokālu mapi, lai izlaistu jau lejupielādētos video; izveido `.m3u` atskaņošanas saraksta failu, kas tiek atjaunināts, katram video lejupielādējoties
-- **Ātruma un tempa vadība** — ierobežojiet lejupielādes joslas platumu, iestatiet, cik video daļu lejupielādējas vienlaikus, un pievienojiet pieprasījumu aizkaves ar sagatavēm (*Izslēgts · Līdzsvarots · Piesardzīgs · Pielāgots*)
-- **Failu nosaukumu veidnes** — nosauciet lejupielādes pēc savas izvēles ar `{title}`, `{uploader}`, `{id}`, `{date}`, `{year}`, `{resolution}`, `{site}`, `{categories}`, `{artist}`, `{album}`, `{track}` un `{playlist_index}`, globāli vai katram lejupielādes profilam
-- **Vienlaicīgas lejupielādes un automātiska atkārtošana** — izvēlieties, cik rindā esošo lejupielāžu darbojas vienlaikus, un ļaujiet Creelbox atkārtot lejupielādi, kas saskārās ar tīkla vai servera problēmu, katru reizi gaidot ilgāk
-- **Atskaņošanas saraksta profili katram vienumam** — piešķiriet katram atskaņošanas saraksta video savu lejupielādes profilu, nevis vienu iestatījumu visam sarakstam, lai vienā piegājienā daļu arhivētu pilnā kvalitātē, bet pārējo saglabātu tikai kā audio
-- **Ātrā lejupielāde darbojas fonā** — saite uzreiz parādās sadaļā Lejupielādes un tiek sagatavota tur, paziņojums ar **Skatīt** to apstiprina, un URL lauks tiek notīrīts nākamajai saitei. Sāciet cik vēlaties, kamēr iepriekšējās tiek sagatavotas
-- **Lejupielādes parāda, kam vajadzīga jūsu uzmanība** — ja Creelbox nevar nolasīt saiti, tās rinda norāda iemeslu un piedāvā risinājumu: Mēģināt vēlreiz, ieslēgt sīkfailus vai pierakstīties sadaļā Izpēte. Ja sīkfaili ir izslēgti, **Pierakstīties sadaļā Izpēte** mēģina vēlreiz jūsu vietā, tiklīdz esat pierakstījies. Atskaņošanas saraksts, kas garāks par jūsu ielādes limitu, gaida savā rindā, lai izvēlētos visu, pirmos vai pārskatu. Cilne Lejupielādes saskaita rindas, kas gaida jūs
-- **Lejupielādējiet tikai video daļu** — ekrānā Formāts izvēlieties sākumu un beigas vai nodaļu, un Creelbox saglabā tikai šo diapazonu, nosaucot to ar diapazonu pēc video id. Griezumi nonāk uz tuvāko atslēgkadru; ieslēdziet precīzu griezumu, lai tā vietā pārkodētu
-- **Noņemt pabeigtās lejupielādes** — pēc izvēles: pabeigta lejupielāde pazūd no saraksta pēc 5 sekundēm. Tās faili paliek diskā, un neizdevušās lejupielādes paliek sarakstā
-- **Izmērs un Trūkst sadaļā Lejupielādes** — kārtojama kolonna **Izmērs** parāda, cik vietas aizņem katra lejupielāde, un **Trūkst** atzīmē failus, kas pārvietoti vai dzēsti ārpus Creelbox
-- **Aurora vai Minimal, tumšs vai gaišs** — stikla paneļi virs kustīgām debesīm vai mierīgas vienlaidu virsmas; pārslēdzieties kājenē. Datori bez grafikas paātrinājuma automātiski saņem Minimal
-- **Mac izvēlņu josla** — sistēmā macOS atveriet iestatījumus (`Cmd+,`), iestatiet lejupielādes ātruma ierobežojumu, pārslēdziet stilu un motīvu un atveriet žurnālus vai saglabājiet diagnostikas failu no izvēlņu joslas
-- **Mainiet profilu no jebkuras lejupielādes** — pielāgojiet lejupielādi, pēc tam atjauniniet profilu, no kura tā sākās (ar izmaiņu priekšskatījumu), vai saglabājiet iestatījumus kā jaunu profilu. Pārslēdzot profilu, tiek jautāts, vai paturēt jūsu labojumus
-
-</details>
-
-<details>
-<summary><strong>📝 Subtitri un pēcapstrāde</strong></summary>
-
-- **Subtitri** formātā SRT, VTT vai ASS — manuāli vai automātiski ģenerēti, jebkurā pieejamā valodā
-- Saglabājiet līdzās video, iegulstiet `.mkv` failā vai sakārtojiet apakšmapē `Subtitles/`
-- **Tikai subtitru pakotnes** — ielīmējiet URL sarakstu vai atveriet atskaņošanas sarakstu, izvēlieties Subtitri un saņemiet tikai parakstu failus katram video
-- **SponsorBlock** — izlaidiet vai atzīmējiet kā nodaļas sponsorus, ievadus, nobeigumus, pašreklāmu
-- **Iegulti metadati** — nosaukums, augšupielādes datums, kanāls, apraksts, sīktēls un nodaļu atzīmes tiek ierakstītas failā
+<table>
+  <tr>
+    <td width="33.3%" align="center" valign="top">
+      <img src="../../build/screenshots/lv/Bulk-urls-mode-screenshot.webp" alt="Bulk URLs batch rows" /><br/>
+      <sub>Bulk URLs batch rows</sub>
+    </td>
+    <td width="33.3%" align="center" valign="top">
+      <img src="../../build/screenshots/lv/Profile-editor-screenshot.webp" alt="Profile editor & filename tokens" /><br/>
+      <sub>Profile editor & filename tokens</sub>
+    </td>
+    <td width="33.3%" align="center" valign="top">
+      <img src="../../build/screenshots/lv/Explore-screenshot.webp" alt="Explore sign-in safety guidance" /><br/>
+      <sub>Explore sign-in safety guidance</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="33.3%" align="center" valign="top">
+      <img src="../../build/screenshots/lv/8K-HDR-video-screenshot.webp" alt="8K HDR & codec selection" /><br/>
+      <sub>8K HDR & codec selection</sub>
+    </td>
+    <td width="33.3%" align="center" valign="top">
+      <img src="../../build/screenshots/lv/Multi-lang-audio-support-screenshot.webp" alt="Multi-language audio tracks" /><br/>
+      <sub>Multi-language audio tracks</sub>
+    </td>
+    <td width="33.3%" align="center" valign="top">
+      <img src="../../build/screenshots/lv/Part-of-video-screenshot.webp" alt="Range slider & chapter clips" /><br/>
+      <sub>Range slider & chapter clips</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="../../build/screenshots/lv/Per-item-playlist-profiles-screenshot.webp" alt="Per-item playlist profile overrides" /><br/>
+      <sub>Per-item playlist profile overrides</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="../../build/screenshots/lv/Themes-screenshot.webp" alt="Dark & Light themes" /><br/>
+      <sub>Dark & Light themes</sub>
+    </td>
+  </tr>
+</table>
 
 </details>
 
-<details>
-<summary><strong>🌐 YouTube + 2000 vietņu</strong></summary>
+## <a id="what-it-can-fetch"></a>What it can fetch
 
-- **YouTube pilnībā** — Video, Shorts, kanāli, atskaņošanas saraksti, YouTube Music un podkāsti tiek apstrādāti kā pilnvērtīgi avoti
-- **2000+ citu vietņu**, izmantojot yt-dlp — Twitch, TikTok, Dailymotion, VK, SoundCloud, Bandcamp, archive.org, Streamable un daudzas citas
-- **Tikai audio un subtitri** darbojas visās atbalstītajās vietnēs, ne tikai YouTube
-- Ja vietne mainās, yt-dlp izlaiž labojumus katru nedēļu, un Creelbox startēšanas brīdī automātiski atjaunina bināro failu
+| 🎬 Picture and sound | 🎯 Choosing what to take | 📁 Where it goes |
+| :--- | :--- | :--- |
+| • Up to **8K (4320p) / 4K HDR10** at 60 fps or compact 480p–720p<br/>• **Best picture (AV1 · VP9)** or **Smart TV (MP4 · H.264)**<br/>• Skips YouTube **AI-upscaled** streams by default<br/>• Compatible stereo, **Surround / Dolby** audio & multi-language tracks<br/>• **Audio only** (kept as-is or MP3, M4A, Opus, WAV, FLAC) & subtitles only | • Single videos, Mixes, playlists, channels & live streams<br/>• Pick ranges (e.g., `1–10`), chapters, frame-exact trims or specific tracks<br/>• **Assign different profiles per playlist item**<br/>• **SponsorBlock** — mark as chapters or cut 7 segment categories<br/>• Embed chapters, metadata, cover art & `.m3u` playlists | • Global destination or per-profile folder overrides<br/>• Automatic profile & playlist subfolders with `.m3u` lists<br/>• **14 filename tokens** (`{title}`, `{uploader}`, `{id}`, `{date}`, `{resolution}`, `{playlist_index}`…)<br/>• Use `/` in templates to auto-sort into nested folders<br/>• Gentle request pacing & speed caps to prevent rate-limits |
 
-</details>
+## <a id="sites"></a>Sites
 
----
+Creelbox downloads from **YouTube** and **2,000+ other video, audio, and broadcast sites** — including Vimeo, Twitch, SoundCloud, Bandcamp, Reddit, Dailymotion, and PeerTube. Powered by runtime-managed `yt-dlp` and `FFmpeg` engines that update automatically inside the app with zero command-line setup.
 
 ## <a id="install"></a>📥 Instalēšana un pirmā palaišana
 
 **Prasības:** Windows 10/11 · macOS 13+ (Intel vai Apple Silicon) · Linux (AppImage, Flatpak vai tar.gz).
 
-**Windows** — download the installer or the portable build from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
+| Platforma | Tiešā lejupielāde | Notes |
+| :--- | :--- | :--- |
+| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Standard NSIS installer (`Setup.exe`) or zero-install Portable (`.exe`). |
+| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Drag to `Applications` (Apple Silicon & Intel), or install via Homebrew cask. |
+| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), Flatpak bundle, or portable `.tar.gz` archive. |
+| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**Visi laidiena resursi →**](https://github.com/MFayizE/Creelbox/releases/latest) |
 
-**macOS**
+<details>
+<summary><strong>Homebrew & one-line shell installer commands</strong></summary>
+
+<br/>
 
 ```bash
+# macOS (Homebrew)
 brew install --cask MFayizE/creelbox/creelbox
-```
 
-**Linux**
-
-AppImage:
-
-```bash
+# Linux — AppImage
 curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
-```
 
-Flatpak:
-
-```bash
+# Linux — Flatpak
 curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
 Būvējumi ir tikai x86_64. Nav `curl`? Nomainiet `curl -fsSL` ar `wget -qO-`.
 
-| Platforma | Tiešā lejupielāde |
-| --- | --- |
-| Windows | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) |
-| macOS | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) |
-| Linux | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) |
-| Verify | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) |
-
-[**Visi laidiena resursi →**](https://github.com/MFayizE/Creelbox/releases/latest)
+</details>
 
 <details>
-<summary><strong><a id="windows-first-launch"></a>🪟 Windows pirmā palaišana</strong></summary>
+<summary><strong><a id="windows-first-launch"></a>Windows pirmā palaišana</strong></summary>
+
+<br/>
 
 Pirmajā palaišanas reizē var parādīties **„Windows aizsargāja jūsu datoru”** (Windows protected your PC) vai **„Nezināms izdevējs”** (Unknown publisher). Tas attiecas gan uz `Creelbox-win-x64-Setup.exe`, gan uz `Creelbox-win-x64-Portable.exe`. Creelbox ir bezmaksas un atvērtā koda, un Windows būvējumi nav parakstīti ar maksas sertifikātu, tāpēc SmartScreen tos atzīmē. Tas **nenozīmē** automātiski, ka Creelbox ir nedrošs. Lai turpinātu:
 
@@ -249,272 +167,127 @@ Pirmajā palaišanas reizē var parādīties **„Windows aizsargāja jūsu dato
   <img src="../../build/win-smartscreen-run-anyway.png" width="46%" alt="SmartScreen dialoglodziņš pēc papildinformācijas izvēršanas, kurā redzama poga „Tik un tā palaist”" />
 </div>
 
-1. Noklikšķiniet uz **Papildinformācija** (More info).
-2. Noklikšķiniet uz **Tik un tā palaist** (Run anyway).
-
-#### Ja Windows Defender atzīmē vai noņem failu
-
-Defender heiristika dažkārt atzīmē neparakstītus NSIS instalētājus un Electron portatīvās versijas kā aizdomīgas. Ja Defender ievieto karantīnā `Creelbox-win-x64-Setup.exe` vai `Creelbox-win-x64-Portable.exe`, atjaunojiet to no **Windows drošība → Aizsardzība pret vīrusiem un draudiem → Aizsardzības vēsture**, pēc tam pievienojiet Creelbox izpildāmo failu kā atļauto vienumu sadaļā **Pārvaldīt iestatījumus → Pievienot vai noņemt izņēmumus**. Tāpat kā ar SmartScreen, iemesls ir trūkstošais izdevēja paraksts, nevis atklāta ļaunprogrammatūra.
-
-> Lejupielādējiet Creelbox tikai no oficiālās GitHub Releases lapas. Ja failu ieguvāt no citas vietnes vai kāds jums to atsūtīja, izdzēsiet to un lejupielādējiet jaunu kopiju no oficiālā avota. Pirmkods ir publisks, tāpēc varat to pārbaudīt vai pats uzbūvēt Creelbox, ja vēlaties.
-
 </details>
 
 <details>
-<summary><strong><a id="macos-first-launch"></a>🍎 macOS pirmā palaišana</strong></summary>
+<summary><strong><a id="macos-first-launch"></a>macOS pirmā palaišana</strong></summary>
 
-Creelbox macOS būvējumi ir parakstīti ad-hoc, bet Apple nav apstiprinājis (notarized), tāpēc Gatekeeper bloķē pirmo palaišanu ar ziņojumu *„Creelbox.app” nav atvērts — Apple nevarēja pārbaudīt, vai „Creelbox.app” nesatur ļaunprogrammatūru*. Tas nozīmē, ka macOS nevar pārbaudīt lietotni ar Apple, nevis ka ar failiem kaut kas nav kārtībā. Instalēšana ar Homebrew šo dialogu pilnībā novērš. Ja izmantojāt DMG, to novērš viena Termināļa komanda:
+<br/>
 
-1. Velciet `Creelbox.app` no pievienotā DMG uz `/Applications`.
-2. Atveriet Termināli un izpildiet šīs divas komandas:
+The Homebrew cask handles this for you. If you downloaded the `.dmg` directly, macOS will say the app cannot be checked; open it from Finder with **Control-click → Open**, or clear the quarantine flag:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/Creelbox.app
-open /Applications/Creelbox.app
 ```
 
-Pirmā komanda noņem karantīnas atribūtu, ko macOS pievienoja, kad fails tika lejupielādēts; otrā palaiž lietotni. Parasti `sudo` nav vajadzīgs, jo kopija mapē `/Applications` pieder jums — pievienojiet to tikai tad, ja saņemat atļauju kļūdu.
-
-**Apple Silicon vai Intel:** M sērijas Mac datorā (M1 / M2 / M3 / M4) lejupielādējiet `arm64` DMG. Intel Mac datoros lejupielādējiet `x64` DMG. Nepareiza būvējuma palaišana joprojām darbojas ar Rosetta, bet ir manāmi lēnāka.
-
-> macOS būvējumi tiek veidoti CI uz Apple Silicon un Intel izpildītājiem. Ja radīsies problēmas, lūdzu, [atveriet problēmu](../../../../issues) — macOS lietotāju atsauksmes aktīvi veido macOS testēšanas ciklu.
-
 </details>
 
 <details>
-<summary><strong><a id="why-warning"></a>⚠️ Kāpēc var parādīties brīdinājums</strong></summary>
+<summary><strong><a id="linux-first-launch"></a>Linux pirmā palaišana</strong></summary>
 
-Creelbox ir atvērtā koda un licencēts ar GPLv3. Windows un macOS būvējumi **nav koda parakstīti** — Apple Developer ID un Windows EV koda parakstīšanas sertifikāti katrs maksā simtiem dolāru gadā, ko neatkarīgs projekts maksā no savas kabatas. Bez šiem parakstiem Windows SmartScreen un macOS Gatekeeper pirmajā palaišanas reizē jūs brīdinās. Brīdinājumi nozīmē, ka *jūsu OS neatpazīst izdevēju* — tie nenozīmē, ka Creelbox ir ļaunprātīga programma.
+<br/>
 
-Trīs veidi, kā pats pārbaudīt Creelbox, augošā stingrības secībā:
-
-- **Izlasiet pirmkodu.** Katra rindiņa ir [GitHub](https://github.com/MFayizE/Creelbox), un varat to [uzbūvēt no pirmkoda](#tech).
-- **Pārbaudiet SHA256.** Salīdziniet savu failu ar publicēto [`SHA256SUMS`](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) — skatiet [Pārbaudiet lejupielādi](#verify) zemāk.
-- **Palaidiet trešās puses skenēšanu.** Augšupielādējiet failu [VirusTotal](https://www.virustotal.com).
-
-</details>
-
-<details>
-<summary><strong><a id="linux-first-launch"></a>🐧 Linux pirmā palaišana</strong></summary>
-
-AppImage darbojas tieši — bez instalēšanas. Jums tikai jāatzīmē fails kā izpildāms.
-
-**Failu pārvaldnieks:** ar peles labo pogu noklikšķiniet uz `.AppImage` → **Rekvizīti** → **Atļaujas** → ieslēdziet **Atļaut izpildīt failu kā programmu**, pēc tam veiciet dubultklikšķi.
-
-**Terminālis:**
+The AppImage needs the executable bit (`chmod +x`). Flatpak and tar.gz builds run as they are. On Wayland, Creelbox uses the portal for file dialogs.
 
 ```bash
 chmod +x Creelbox-linux-x64.AppImage
 ./Creelbox-linux-x64.AppImage
 ```
 
-Ja palaišana joprojām neizdodas, palaidiet bez montēšanas — FUSE pakotne nav nepieciešama:
+</details>
 
-```bash
-./Creelbox-linux-x64.AppImage --appimage-extract-and-run
-```
+## <a id="privacy"></a>Privātums
 
-**Neobligāta darbvirsmas integrācija:** vienreiz instalējiet [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher), un jebkurš AppImage, uz kura veiksiet dubultklikšķi, tiks automātiski reģistrēts jūsu palaidēja izvēlnē — nav nepieciešams manuāls `.desktop` fails.
+> [!TIP]
+> **Local-first by design.** Creelbox has no user accounts, no ads, and no tracking. Your downloads, profiles, and Explore browser sessions stay strictly on your own machine.
 
-**Vienkāršs tarball (bez FUSE, bez instalēšanas):**
+- **Nothing leaves without asking.** The only traffic Creelbox makes by default is to the sites you point it at, and to GitHub for its own updates and runtime `yt-dlp` / `FFmpeg` tools.
+- **Optional anonymous heartbeat (off by default):** If enabled under *Settings → Behaviour*, sends a daily ping with only app version, install channel, OS, language, country, and engine setup health — **never IDs, URLs, video titles, or filenames**.
+- **Sign-ins stay partitioned.** Sessions in Explore live in an isolated browser profile on disk; Creelbox never reads, copies, or uploads them.
+- **Your library is plain files.** Queue state and profiles sit in your user data folder; delete them and Creelbox forgets. *Save diagnostics* strips your OS username/path before bundling logs.
 
-`.tar.gz` būvējums ir tā pati lietotne bez AppImage apvalka — izvelciet to jebkur un palaidiet. Nav nepieciešams ne instalētājs, ne FUSE pakotne.
+> [!WARNING]
+> **Account notice when using Cookies / Explore sign-in:** Sites like YouTube may flag — and sometimes restrict — accounts whose cookies are used by download tools. If you sign in inside Explore for private or age-restricted videos, use a secondary account when possible.
 
-```bash
-tar xzf Creelbox-linux-x64.tar.gz
-./Creelbox-linux-x64/creelbox
-```
+## <a id="questions"></a>BUJ
 
-**Linux lejupielādes laidiena lapā ir tikai x86_64.** ARM64 iekārtās (Raspberry Pi, Asahi Linux) Flatpak joprojām instalējas, bet palaišanas brīdī neizdodas ar `bwrap: execvp ldconfig: Exec format error`.
+<details><summary><strong>Vai tas turpinās darboties, kad YouTube kaut ko maina?</strong></summary>
+
+<br/>yt-dlp tiek automātiski atjaunināts startēšanas brīdī, un Creelbox ātri izlaiž labojumus, kad YouTube kaut ko maina. Kad lejupielādei nepieciešama pierakstīšanās, Creelbox izmanto jūsu pierakstīšanos sadaļā Izpēte, ja tur esat pierakstījies, un sīkfaili no faila vai jūsu pārlūka ir pieejami sīkfailu iestatījumos.
 
 </details>
 
+<details><summary><strong>Kādās valodās Creelbox ir pieejams?</strong></summary>
+
+<br/>Gatavas lietošanai valodas (50): Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文. Creelbox pirmajā palaišanas reizē automātiski nosaka jūsu operētājsistēmas valodu, un jebkurā laikā varat pārslēgties ar valodas izvēlni rīkjoslā. Izpildlaika locale JSON atrodas src/shared/i18n/locales/, bet tulkotājiem paredzētie PO katalogi — i18n/locales/ — atveriet PR vietnē GitHub, lai palīdzētu.
+
+</details>
+
+<details><summary><strong>Kādas video kvalitātes varu lejupielādēt?</strong></summary>
+
+<br/>Jebko, ko piedāvā YouTube: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p, kā arī tikai audio. 60 kadru/s un HDR straumes tiek saglabātas nemainītas, un soli pa solim lejupielāde ļauj katrā izšķirtspējā izvēlēties AV1, VP9 vai H.264.
+
+</details>
+
+<details><summary><strong>Vai tas tiešām ir bezmaksas?</strong></summary>
+
+<br/>Jā — licencēts ar GPLv3, bez maksas līmeņa, bez funkciju ierobežošanas.
+
+</details>
+
+<details><summary><strong>Vai varu izvilkt tikai audio kā MP3?</strong></summary>
+
+<br/>Jā. Formātu izvēlnē izvēlieties *tikai audio* un izvēlieties MP3, M4A/AAC, Opus vai WAV.
+
+</details>
+
+<details><summary><strong>Kā lejupielādēt videoklipus, kuriem nepieciešams YouTube konts?</strong></summary>
+
+<br/>Pierakstieties vienreiz cilnē Izpēte. Pēc tam Creelbox var lejupielādēt videoklipus, ko jūsu konts var skatīties: jūsu privātos videoklipus, vecuma ierobežotus videoklipus, ja konts ir ar apstiprinātu vecumu, kā arī jūsu sarakstus Skatīties vēlāk un Patīk. Tas izmanto pierakstīšanos tikai tad, ja lejupielāde neizdodas tādā veidā, ko konts var novērst; viss pārējais tiek lejupielādēts kā iepriekš. Šī ir izvēle **Pierakstīšanās sadaļā Izpēte**, kas sīkfailu iestatījumos ir uzskaitīta pirmā un atzīmēta kā Ieteicams, un Creelbox to izvēlas jūsu vietā, kad pirmo reizi atverat Izpēti. yt-dlp wiki norāda, ka [automatizācija ar pierakstīšanos var radīt Google konta atzīmēšanu](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), tāpēc papildu konts ir drošāka izvēle.
+
+</details>
+
+<details><summary><strong>Vai man jāinstalē kaut kas cits?</strong></summary>
+
+<br/>Nē. yt-dlp, ffmpeg un ffprobe tiek automātiski lejupielādēti pirmajā palaišanas reizē un kešoti jūsu ierīcē. Pēc tam papildu iestatīšana nav nepieciešama.
+
+</details>
+
+<details><summary><strong>Vai varu lejupielādēt atskaņošanas sarakstus vai veselus kanālus?</strong></summary>
+
+<br/>Jā — abus. Ielīmējiet atskaņošanas saraksta URL vai kanāla URL (piem., `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); izvēlieties, cik ierakstu pārbaudīt, tad pievienojiet rindai visu sarakstu vai izvēlieties konkrētus video. Datumu diapazona filtri drīzumā.
+
+</details>
+
+## <a id="when-something-goes-wrong"></a>When something goes wrong
+
+1. **Inspect the row log:** On the *Downloads* screen, select the failed item and open the **Logs** tab in the right-hand inspector to see the exact engine message.
+2. **Save a diagnostics file:** Go to *Settings → Behaviour → Save diagnostics* to bundle versions and recent logs with your user folder path stripped.
+3. **Open an issue:** Attach that bundle on [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) so we can reproduce and fix it quickly.
+
 <details>
-<summary><strong><a id="verify"></a>🔐 Pārbaudiet lejupielādi (SHA256)</strong></summary>
+<summary><strong>Launch from terminal for verbose startup logs (<code>--enable-logging --v=1</code>)</strong></summary>
 
-Katrs laidiens kopā ar bināro failiem publicē `SHA256SUMS` failu. Lai pārbaudītu, vai jūsu lejupielāde nav bojāta vai pārtvērumā mainīta, lokāli aprēķiniet sava faila jaucējkodu un salīdziniet ar rindu failā `SHA256SUMS`. Atveriet jaunākā laidiena lapu → **Assets** → lejupielādējiet `SHA256SUMS`.
-
-**Windows (PowerShell vai komandu uzvedne):**
+<br/>
 
 ```powershell
-certutil -hashfile Creelbox-win-x64-Setup.exe SHA256
+# Windows (portable) — PowerShell, from the folder holding the exe
+.\Creelbox-win-x64-Portable.exe --enable-logging --v=1
 ```
-
-**macOS (Terminālis):**
 
 ```bash
-shasum -a 256 Creelbox-mac-arm64.dmg
+# macOS
+/Applications/Creelbox.app/Contents/MacOS/Creelbox --enable-logging --v=1
+
+# Linux (AppImage)
+./Creelbox-linux-x64.AppImage --enable-logging --v=1
 ```
 
-**Linux (Terminālis):**
-
-```bash
-sha256sum Creelbox-linux-x64.AppImage
-```
-
-Vēlaties trešās puses ļaunprogrammatūras skenēšanu? Augšupielādējiet failu [VirusTotal](https://www.virustotal.com). Dažas vispārīgas heiristikas atzīmes no mazākiem dzinējiem ir normāla parādība neparakstītām Electron lietotnēm; plaši izplatīta atklāšana no lielajiem dzinējiem būtu reāls iemesls bažām.
+Attach the generated file or terminal output to your issue report.
 
 </details>
 
-<details>
-<summary><strong>📦 Windows: instalētājs vai portatīvā versija</strong></summary>
-
-|               | NSIS instalētājs | Portatīvs `.exe` |
-| ------------- | :----------------------: | :---------------------: |
-| Nepieciešama instalēšana | Jā  | Nē — palaidiet no jebkuras vietas  |
-| Automātiski atjauninājumi | ✅ lietotnē  | ❌ manuāla lejupielāde  |
-| Startēšanas ātrums | ✅ ātrāk  | ⚠️ lēnāka aukstā palaišana  |
-| Pievieno izvēlnei Sākt |            ✅            |           ❌            |
-| Viegla atinstalēšana |            ✅            | ❌ izdzēsiet failu  |
-
-**Ieteikums:** izmantojiet NSIS instalētāju automātiskajiem atjauninājumiem un ātrākai startēšanai. Portatīvo `.exe` izmantojiet variantam bez instalēšanas un bez reģistra ierakstiem.
-
-</details>
-
----
-
-## <a id="why"></a>⚖️ Kāpēc Creelbox
-
-Salīdzinājums ar visbiežāk sastopamajām alternatīvām:
-
-|            | Creelbox | Typical free yt-dlp GUI | 4K Video Downloader | JDownloader |     Online converters      | Browser extensions |
-| ---------- | :----: | :---------------------: | :-----------------: | :---------: | :------------------------: | :----------------: |
-| Iebūvēts pārlūks (pārlūkošana, pierakstīšanās, lejupielāde) |   ✅   |           ❌            |         ⚠️          |     ❌      |             ❌             |        N/A         |
-| Videoklipi, ko jūsu pašu konts var skatīties, bez sīkfailu eksportēšanas |   ✅   |           ⚠️            |         ⚠️          |     ⚠️      |             ❌             |         ⚠️         |
-| Bezmaksas, bez maksas līmeņa |   ✅   |           ✅            |         ⚠️          |     ✅      |             ⚠️             |         ⚠️         |
-| Atvērtais kods |   ✅   |           ✅            |         ❌          |     ❌      |             ❌             |         ⚠️         |
-| Tikai lokāla apstrāde |   ✅   |           ✅            |         ✅          |     ✅      |             ❌             |         ✅         |
-| Bez lietošanas ierobežojumiem |   ✅   |           ✅            |         ⚠️          |     ✅      |             🚫             |         ⚠️         |
-| Starpplatformu darbvirsmas lietotne |   ✅   |           ⚠️            |         ✅          |     ✅      |            N/A             |         ❌         |
-| Subtitri + SponsorBlock |   ✅   |           ⚠️            |         ⚠️          |     ❌      |             ❌             |         ❌         |
-
-⚠️ = daļēji vai tikai maksas līmenī. 4K Video Downloader pierakstīšanās lietotnē privātiem videoklipiem ir maksas funkcija; lielākā daļa bezmaksas yt-dlp grafisko saskarņu pieņem tikai sīkfailu failu vai nolasa jūsu tīmekļa pārlūka sīkfailus.
-
-Creelbox ir veidots vienam mērķim: tīram lokālam failam neatkarīgi no tā, vai ielīmējat URL vai atrodat video sadaļā Izpēte. Bez uzmācīgas pārdošanas, bez datu vākšanas.
-
-### <a id="why-explore"></a>🧭 Ko vienkāršs yt-dlp apvalks nespēj: cilne Izpēte
-
-Lielākā daļa bezmaksas YouTube lejupielādētāju ir URL lodziņš virs yt-dlp. Creelbox arī izmanto yt-dlp, bet tam ir arī **Izpēte** — lietotnē iebūvēts pārlūks, kas atver YouTube vai jebkuru citu vietni. Izpēte piedāvā to, ko URL lodziņš nespēj:
-
-- **Videoklipi, ko jūsu konts var skatīties, bez sīkfailu eksportēšanas** — jūsu privātie videoklipi, jūsu saraksti Skatīties vēlāk un Patīk, vecuma ierobežoti videoklipi kontā ar apstiprinātu vecumu un lapas citās vietnēs, kurām nepieciešama jūsu pierakstīšanās. Vienkāršam apvalkam nepieciešams cookies.txt eksports, vai tas nolasa jūsu tīmekļa pārlūka sīkfailus. Programmā Creelbox pierakstāties vienreiz sadaļā Izpēte, un viss pārējais notiek automātiski
-- **Nav jākopē saites** — atrodiet video, atskaņošanas sarakstu vai kanālu sadaļā Izpēte un lejupielādējiet ar vienu klikšķi vai ar peles labo pogu noklikšķiniet uz jebkuras saites lapā
-- **Reklāmu bloķētājs, kad vēlaties** — viens klikšķis uz vairoga bloķē reklāmas un izsekotājus sadaļas Izpēte lapās
-
----
-
-## <a id="privacy"></a>🔒 Privātums
-
-Lejupielādes tiek iegūtas tieši ar [yt-dlp](https://github.com/yt-dlp/yt-dlp) no YouTube uz jūsu izvēlēto mapi — nekas netiek novirzīts caur trešās puses serveri. Skatīšanās vēsture, lejupielādes vēsture, URL un failu saturs paliek jūsu ierīcē.
-
-**Bez izsekošanas.** Creelbox sūta tikai anonīmus ziņojumus, kas palīdz mums saskaitīt lietotājus un novērst problēmas — nekad jūsu saites, videoklipus, failus vai kontu datus. Tos varat pārvaldīt Iestatījumos.
-
-Izpēte glabā savas pierakstīšanās atsevišķi no jūsu pārlūka, un jūs vienmēr pierakstāties pašas vietnes lapā. Lejupielāde izmanto pierakstīšanos tikai attiecīgajai vietnei, katru reizi nolasa to no jauna un pēc tam izdzēš savu kopiju. Izrakstoties no Izpētes Iestatījumos, saglabātās pierakstīšanās tiek dzēstas.
-
----
-
-## <a id="faq"></a>❓ BUJ
-
-<details>
-<summary><strong>Vai tas tiešām ir bezmaksas?</strong></summary>
-
-Jā — licencēts ar GPLv3, bez maksas līmeņa, bez funkciju ierobežošanas.
-
-</details>
-
-<details>
-<summary><strong>Ar ko Creelbox atšķiras no citām yt-dlp grafiskajām saskarnēm?</strong></summary>
-
-Lielākā daļa bezmaksas yt-dlp grafisko saskarņu ir apvalki, kas pieņem tikai saiti. Creelbox pievieno **Izpēti** — lietotnē iebūvētu pārlūku, kas atver YouTube vai jebkuru citu vietni: jūs pārlūkojat un lejupielādējat, nekopējot saites, un pierakstāties tur vienreiz, lai lejupielādētu videoklipus, ko jūsu konts var skatīties, piemēram, savus privātos videoklipus un sarakstus Skatīties vēlāk un Patīk, bez sīkfailu eksportēšanas. Skatiet [Kāpēc Creelbox](#why).
-
-</details>
-
-<details>
-<summary><strong>Kādas video kvalitātes varu lejupielādēt?</strong></summary>
-
-Jebko, ko piedāvā YouTube: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p, kā arī tikai audio. 60 kadru/s un HDR straumes tiek saglabātas nemainītas, un soli pa solim lejupielāde ļauj katrā izšķirtspējā izvēlēties AV1, VP9 vai H.264.
-
-</details>
-
-<details>
-<summary><strong>Vai varu izvilkt tikai audio kā MP3?</strong></summary>
-
-Jā. Formātu izvēlnē izvēlieties *tikai audio* un izvēlieties MP3, M4A/AAC, Opus vai WAV.
-
-</details>
-
-<details>
-<summary><strong>Kā lejupielādēt videoklipus, kuriem nepieciešams YouTube konts?</strong></summary>
-
-Pierakstieties vienreiz cilnē Izpēte. Pēc tam Creelbox var lejupielādēt videoklipus, ko jūsu konts var skatīties: jūsu privātos videoklipus, vecuma ierobežotus videoklipus, ja konts ir ar apstiprinātu vecumu, kā arī jūsu sarakstus Skatīties vēlāk un Patīk. Tas izmanto pierakstīšanos tikai tad, ja lejupielāde neizdodas tādā veidā, ko konts var novērst; viss pārējais tiek lejupielādēts kā iepriekš. Šī ir izvēle **Pierakstīšanās sadaļā Izpēte**, kas sīkfailu iestatījumos ir uzskaitīta pirmā un atzīmēta kā Ieteicams, un Creelbox to izvēlas jūsu vietā, kad pirmo reizi atverat Izpēti. yt-dlp wiki norāda, ka [automatizācija ar pierakstīšanos var radīt Google konta atzīmēšanu](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), tāpēc papildu konts ir drošāka izvēle.
-
-</details>
-
-<details>
-<summary><strong>Vai tas turpinās darboties, kad YouTube kaut ko maina?</strong></summary>
-
-yt-dlp tiek automātiski atjaunināts startēšanas brīdī, un Creelbox ātri izlaiž labojumus, kad YouTube kaut ko maina. Kad lejupielādei nepieciešama pierakstīšanās, Creelbox izmanto jūsu pierakstīšanos sadaļā Izpēte, ja tur esat pierakstījies, un sīkfaili no faila vai jūsu pārlūka ir pieejami sīkfailu iestatījumos.
-
-</details>
-
-<details>
-<summary><strong>Kādās valodās Creelbox ir pieejams?</strong></summary>
-
-Gatavas lietošanai valodas (50): Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文. Creelbox pirmajā palaišanas reizē automātiski nosaka jūsu operētājsistēmas valodu, un jebkurā laikā varat pārslēgties ar valodas izvēlni rīkjoslā. Izpildlaika locale JSON atrodas src/shared/i18n/locales/, bet tulkotājiem paredzētie PO katalogi — i18n/locales/ — atveriet PR vietnē GitHub, lai palīdzētu.
-
-</details>
-
-<details>
-<summary><strong>Vai man jāinstalē kaut kas cits?</strong></summary>
-
-Nē. yt-dlp, ffmpeg un ffprobe tiek automātiski lejupielādēti pirmajā palaišanas reizē un kešoti jūsu ierīcē. Pēc tam papildu iestatīšana nav nepieciešama.
-
-</details>
-
-<details>
-<summary><strong>Vai varu lejupielādēt atskaņošanas sarakstus vai veselus kanālus?</strong></summary>
-
-Jā — abus. Ielīmējiet atskaņošanas saraksta URL vai kanāla URL (piem., `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); izvēlieties, cik ierakstu pārbaudīt, tad pievienojiet rindai visu sarakstu vai izvēlieties konkrētus video. Datumu diapazona filtri drīzumā.
-
-</details>
-
-<details>
-<summary><strong>macOS saka „lietotne ir bojāta” — ko darīt?</strong></summary>
-
-Tas ir macOS Gatekeeper, kas bloķē neparakstītu lietotni, nevis faktisks bojājums. Skatiet [macOS pirmā palaišana](#macos-first-launch) Termināļa komandām, kas noņem karantīnu un palaiž Creelbox.
-
-</details>
-
-<details>
-<summary><strong>Vai YouTube video lejupielāde ir legāla?</strong></summary>
-
-Tas ir atkarīgs no jūsu valsts un no tā, ko lejupielādējat. Lejupielādējiet tikai saturu, kas pieder jums, saturu, kuram ir licence lejupielādei, vai saturu, ko jūsu valsts likums ļauj kopēt. Jūs esat atbildīgs par YouTube [pakalpojumu sniegšanas noteikumu](https://www.youtube.com/t/terms) un jūsu vietējo autortiesību likumu ievērošanu. Skatiet [Lietošanas noteikumi](#terms).
-
-</details>
-
----
-
-## <a id="roadmap"></a>🗺️ Attīstības plāns
-
-Joprojām plānots — aptuveni prioritārā secībā:
-
-| Iespēja    | Apraksts    |
-| ---------------- | ---------------- |
-| **Atskaņošanas sarakstu un kanālu filtri** | Datumu diapazona filtri, uzskaitot atskaņošanas sarakstu vai kanālu |
-| **YouTube audio celiņu preferences** | Iestatiet visas lietotnes runas valodas celiņa preferenci ar profila pārrakstīšanu, kad YouTube piedāvā vairākus audio celiņus |
-| **Spēcīgāka atkārtošanas atkopšana** | Jauns atkārtošanas ceļš lejupielādēm, ko pārtrauc nestabili vai problemātiski interneta savienojumi |
-| **Pilnīgs lejupielāžu pārvaldnieka panelis** | Pārvērst rindas paneli pilnīgākā pārvaldniekā, tostarp rindā esošo vienumu galamērķa mapju maiņu |
-| **Ieplānotas lejupielādes** | Sākt rindu noteiktā laikā (nakts darbi) |
-| **AUR pakotne** | Instalēšana sistēmās Arch Linux un Omarchy ar `yay -S creelbox-bin` |
-
-Ir ideja par iespēju? [Atveriet pieprasījumu](../../../../issues) — kopienas ieguldījums veido prioritāti.
-
----
-
-## <a id="support"></a>💖 Atbalstiet Creelbox
-
----
-
-## <a id="tech"></a>🛠️ Izveidots ar
+## <a id="under-the-hood"></a>Izveidots ar
 
 <details>
 <summary><strong>Tehnoloģijas</strong></summary>
@@ -605,108 +378,28 @@ bun run dist:win     # Windows mērķi, ja palaists atbalstītā resursdatorā
 
 </details>
 
----
+## <a id="contributing"></a>Contributing
 
-## <a id="troubleshooting"></a>🩺 Troubleshooting
+Bug reports, translations (50 languages), UI polish, and pull requests are welcome. Read [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for conventional commits, changelog fragments, English-only PR rules, and required checks, and [`AGENTS.md`](../../AGENTS.md) for codebase architecture.
 
-<details>
-<summary><strong>🖥️ App won't open / no window appears</strong></summary>
-
-The Creelbox process starts but no window shows up. Most often this is a GPU driver hang during startup. Try, in order:
-
-**1. Check the log.** It records startup, GPU info, and any crash. Path:
-
-| Platform | Path                             |
-| -------- | -------------------------------- |
-| Windows  | `%APPDATA%\creelbox\logs\main.log` |
-| macOS    | `~/Library/Logs/creelbox/main.log` |
-| Linux    | `~/.config/creelbox/logs/main.log` |
-
-**2. Launch with hardware acceleration disabled.** Open a terminal / Command Prompt and run the executable with a flag:
-
-```bash
-# Windows (Portable) — PowerShell, run from the folder containing the exe
-.\Creelbox-win-x64-Portable.exe --disable-gpu
-
-# Windows (Portable) — Command Prompt (cmd.exe), from the same folder
-Creelbox-win-x64-Portable.exe --disable-gpu
-
-# Windows (Installed) — works in both PowerShell and cmd.exe
-"%LOCALAPPDATA%\Programs\Creelbox\Creelbox.exe" --disable-gpu
-
-# macOS
-/Applications/Creelbox.app/Contents/MacOS/Creelbox --disable-gpu
-
-# Linux (AppImage)
-./Creelbox-linux-x64.AppImage --disable-gpu
-```
-
-If that works, the GPU/driver is the cause. Make the change permanent (next step).
-
-**3. Persist the flag via `argv.json`.** Create the file at:
-
-| Platform | Path                                             |
-| -------- | ------------------------------------------------ |
-| Windows  | `%APPDATA%\creelbox\argv.json`                     |
-| macOS    | `~/Library/Application Support/creelbox/argv.json` |
-| Linux    | `~/.config/creelbox/argv.json`                     |
-
-On Flatpak, both `main.log` and `argv.json` live under
-`~/.var/app/io.github.MFayizE.Creelbox/config/creelbox/`
-(for example `logs/main.log`).
-
-With contents:
-
-```json
-{ "disable-hardware-acceleration": true }
-```
-
-Creelbox reads this before opening any window, so it works even when the window never appeared.
-
-**4. Other flags worth trying** (combine if needed): `--disable-software-rasterizer`, `--disable-gpu-sandbox`, `--in-process-gpu`.
-
-**5. Stale window position.** If the window may be opening off-screen (multi-monitor change since last run), delete `<userData>\window-state.json` and relaunch.
-
-**6. Still stuck?** Open an issue with your OS version and any output from running with `--enable-logging --v=1`. If the app window does open, attach the file from **Settings → Save diagnostics file**: it holds both logs and your app details, with your user folder name removed. Otherwise attach `main.log`.
-
-</details>
-
----
-
-## <a id="terms"></a>📜 Lietošanas noteikumi
+## <a id="terms-of-use"></a><a id="licence"></a>Lietošanas noteikumi
 
 Creelbox ir rīks tikai personīgai, privātai lietošanai. Jūs esat vienīgi atbildīgs par to, lai jūsu lejupielādes atbilstu YouTube [pakalpojumu sniegšanas noteikumiem](https://www.youtube.com/t/terms) un jūsu jurisdikcijas autortiesību likumiem. Neizmantojiet Creelbox, lai lejupielādētu, reproducētu vai izplatītu saturu, ko jums nav tiesību izmantot. Izstrādātāji nav atbildīgi par ļaunprātīgu izmantošanu.
 
-## Star History
+Released under the [**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) — free, open source, and yours to keep. Creelbox began as a fork of a GPLv3 project by Antonio Orionus, whose copyright notices stay in `LICENSE` and `THIRD_PARTY_NOTICES.txt` as that licence requires; Creelbox is not that project, carries none of its branding, and is neither endorsed nor supported by its author. Bugs here belong in [this repository](https://github.com/MFayizE/Creelbox/issues).
 
-<a href="https://www.star-history.com/?repos=MFayizE%2FCreelbox&type=timeline&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&legend=top-left" />
- </picture>
-</a>
+---
 
 <div align="center">
-  <sub>GPLv3 · Izveidots ar rūpību: <a href="https://github.com/MFayizE">@MFayizE</a></sub>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../brand/logo/monogram-reversed.svg">
+  <source media="(prefers-color-scheme: light)" srcset="../../brand/logo/monogram-primary.svg">
+  <img alt="Creelbox" src="../../brand/logo/monogram-primary.svg" width="38" height="25">
+</picture>
+
+GPLv3 · Izveidots ar rūpību: <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ Back to top</a>
+
+<sub>Pēdējo reizi atjaunināts: 2026-12-14.</sub>
+
 </div>
-
-## Changes from upstream
-
-Creelbox is GPLv3 software derived from Arroxy. Beyond the rename, this fork:
-
-- points the updater and release publishing at this repository, not Arroxy's
-- ships no analytics: the heartbeat collector is unset and analytics default to off
-- ships no diagnostics or feedback upload endpoint
-- removes the donation addresses, QR codes and Sponsor link, which were the
-  upstream maintainer's
-- uses its own icon and application id (`com.creelbox.app`) and its own
-  `creelbox://` link scheme
-- does not publish the `yt-dlp-bridge` or `ytdlp-errors` npm packages, which
-  remain upstream's
-
-FFmpeg and yt-dlp are still fetched from Arroxy's public `arroxy-runtime-binaries`
-releases. Replace those pins with your own before relying on this in production.
-
-Full history is preserved in git; every commit before the fork point is upstream's.
-

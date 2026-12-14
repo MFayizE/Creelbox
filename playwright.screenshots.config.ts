@@ -26,6 +26,6 @@ export default defineConfig({
 	workers: 6,
 	reporter: 'list',
 	// Reduced motion makes the backdrop draw one still frame instead of animating, so parallel pages don't fight over the CPU.
-	use: {baseURL, headless: true, viewport: {width: 900, height: 760}, deviceScaleFactor: 2, colorScheme: 'dark', reducedMotion: 'reduce'},
+	use: {baseURL, headless: true, viewport: {width: 1160, height: 800}, deviceScaleFactor: 2, colorScheme: 'dark', reducedMotion: 'reduce'},
 	webServer: {command: `bun run vp dev src/renderer --host 127.0.0.1 --port ${port} --strictPort --config src/renderer/vite.config.mjs --mode browser-mock`, url: baseURL, reuseExistingServer: true, timeout: 30_000}
 })

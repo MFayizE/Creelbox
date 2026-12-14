@@ -1,246 +1,164 @@
 <div align="center">
-  <img src="../../build/banners/cs-500aa6b7e4.jpg" alt="Vložte odkaz nebo jen procházejte web. Obrazovka pro zadání URL a vestavěný prohlížeč aplikace Creelbox s probíhajícím stahováním." width="1200" />
 
-# Creelbox
-
-> **Creelbox is a fork of [Arroxy](https://github.com/Arroxy/Arroxy), and is not Arroxy.**
-> It is not published, endorsed or supported by Arroxy's maintainer. The Arroxy name and
-> logo belong to Antonio Orionus and are not used here. Do not report Creelbox bugs to
-> the Arroxy project.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../brand/logo/wordmark-reversed.svg">
+  <source media="(prefers-color-scheme: light)" srcset="../../brand/logo/wordmark-primary.svg">
+  <img alt="Creelbox" src="../../brand/logo/wordmark-primary.svg" height="58">
+</picture>
 
 Bezplatný stahovač s otevřeným zdrojovým kódem pro YouTube a více než 2000 webů, s vestavěným prohlížečem. Pro Windows, macOS a Linux.
 
-<p>
-  <img src="https://img.shields.io/badge/Vestav%C4%9Bn%C3%BD%20prohl%C3%AD%C5%BEe%C4%8D-30363d?style=flat" alt="Vestavěný prohlížeč" height="22" />
-  <img src="https://img.shields.io/badge/Vlastn%C3%AD%20p%C5%99ihl%C3%A1%C5%A1en%C3%AD-30363d?style=flat" alt="Vlastní přihlášení" height="22" />
-  <img src="https://img.shields.io/badge/A%C5%BE%208K-30363d?style=flat" alt="Až 8K" height="22" />
-  <img src="https://img.shields.io/badge/60%20sn.%2Fs-30363d?style=flat" alt="60 sn./s" height="22" />
-  <img src="https://img.shields.io/badge/HDR-30363d?style=flat" alt="HDR" height="22" />
-  <img src="https://img.shields.io/badge/Zvuk%20Dolby-30363d?style=flat" alt="Zvuk Dolby" height="22" />
-  <img src="https://img.shields.io/badge/%C4%8C%C3%A1st%20videa-30363d?style=flat" alt="Část videa" height="22" />
-  <img src="https://img.shields.io/badge/Playlisty-30363d?style=flat" alt="Playlisty" height="22" />
-  <img src="https://img.shields.io/badge/Shorts-30363d?style=flat" alt="Shorts" height="22" />
-  <img src="https://img.shields.io/badge/MP3-30363d?style=flat" alt="MP3" height="22" />
-  <img src="https://img.shields.io/badge/Titulky-30363d?style=flat" alt="Titulky" height="22" />
-  <img src="https://img.shields.io/badge/SponsorBlock-30363d?style=flat" alt="SponsorBlock" height="22" />
-  <img src="https://img.shields.io/badge/%2B2000%20web%C5%AF-30363d?style=flat" alt="+2000 webů" height="22" />
-</p>
+**No ads. No accounts. No upsell. Nothing leaves your machine but the download itself.**
 
-[**↓ Nainstalovat Creelbox**](#install) &nbsp;·&nbsp; [**Web**](https://creelbox.com/)
+[![Vydání](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Sestavení](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Licence](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Jazyky](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[První spuštění ve Windows](#windows-first-launch) · [První spuštění v macOS](#macos-first-launch) · [První spuštění v Linuxu](#linux-first-launch)
+[**↓ Nainstalovat Creelbox**](#install) &nbsp;·&nbsp; [Explore the screens](#the-four-screens) &nbsp;·&nbsp; [Build from source](#under-the-hood) &nbsp;·&nbsp; [Report an issue](https://github.com/MFayizE/Creelbox/issues)
 
-[![Vydání](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=blueviolet)](https://github.com/MFayizE/Creelbox/releases/latest) [![Sestavení](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Licence](https://img.shields.io/badge/license-GPLv3-blue) ![Jazyky](https://img.shields.io/badge/i18n-50_languages-blue)
+<img src="../../build/banners/cs-96df55eabc.jpg" alt="Vložte odkaz nebo jen procházejte web. Obrazovka pro zadání URL a vestavěný prohlížeč aplikace Creelbox s probíhajícím stahováním." width="1200" />
 
-**Číst v jazyce:** [Afaan Oromoo](README.om.md) · [Bahasa Indonesia](README.id.md) · [Català](README.ca.md) · **Čeština** · [Dansk](README.da.md) · [Deutsch](README.de.md) · [Eesti](README.et.md) · [English](../../README.md) · [Español](README.es.md) · [Euskara](README.eu.md) · [Français](README.fr.md) · [Galego](README.gl.md) · [Hrvatski](README.hr.md) · [Italiano](README.it.md) · [Kiswahili](README.sw.md) · [Latviešu](README.lv.md) · [Lietuvių](README.lt.md) · [Magyar](README.hu.md) · [Nederlands](README.nl.md) · [Norsk bokmål](README.nb.md) · [O'zbekcha](README.uz.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Română](README.ro.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md) · [Suomi](README.fi.md) · [Svenska](README.sv.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [አማርኛ](README.am.md) · [עברית](README.he.md) · [العربية](README.ar.md) · [اردو](README.ur.md) · [پښتو](README.ps.md) · [فارسی](README.fa.md) · [বাংলা](README.bn.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [မြန်မာဘာသာ](README.my.md) · [ខ្មែរ](README.km.md) · [Ελληνικά](README.el.md) · [Български](README.bg.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [繁體中文](README.zh-Hant.md)
-
-<table>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Main-screenshot.webp" alt="Creelbox — Quick Download home" /></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing YouTube, with the Download button for the active profile" /></td>
-  </tr>
-</table>
-
-Bez reklam, limitů používání a vnucování placených verzí.
-
-[![Ask a question or report a bug](https://img.shields.io/badge/Ask%20a%20question%20or%20report%20a%20bug-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/issues)
-
-Pokud vám Creelbox šetří čas, ⭐ pomůže ostatním ho najít.
+[3 Ways to Pull](#three-ways-to-start-a-download) · [The 4 Screens](#the-four-screens) · [What It Fetches](#what-it-can-fetch) · [2,000+ Sites](#sites) · [Install](#install) · [Privacy](#privacy) · [FAQ](#questions) · [Build](#under-the-hood)
 
 </div>
 
-## Procházejte, přihlaste se, stahujte
+<details>
+<summary>🌐 Read this README in 50 languages</summary>
 
-**Vložte odkaz nebo procházejte web přímo v aplikaci.** Na kartě Procházení stáhněte video, playlist nebo kanál, který si právě prohlížíte, nebo klikněte pravým tlačítkem na odkaz a stáhněte jej.
+<br/>
 
-Přihlaste se jednou na každém webu a stahujte obsah, ke kterému má váš účet přístup, včetně soukromých videí a seznamů Podívat se později a Označeno „To se mi líbí“. Export cookies není potřeba. [Více o Procházení](#why-explore).
+[Afaan Oromoo](README.om.md) · [Bahasa Indonesia](README.id.md) · [Català](README.ca.md) · **Čeština** · [Dansk](README.da.md) · [Deutsch](README.de.md) · [Eesti](README.et.md) · [English](../../README.md) · [Español](README.es.md) · [Euskara](README.eu.md) · [Français](README.fr.md) · [Galego](README.gl.md) · [Hrvatski](README.hr.md) · [Italiano](README.it.md) · [Kiswahili](README.sw.md) · [Latviešu](README.lv.md) · [Lietuvių](README.lt.md) · [Magyar](README.hu.md) · [Nederlands](README.nl.md) · [Norsk bokmål](README.nb.md) · [O'zbekcha](README.uz.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Română](README.ro.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md) · [Suomi](README.fi.md) · [Svenska](README.sv.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [አማርኛ](README.am.md) · [עברית](README.he.md) · [العربية](README.ar.md) · [اردو](README.ur.md) · [پښتو](README.ps.md) · [فارسی](README.fa.md) · [বাংলা](README.bn.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [မြန်မာဘာသာ](README.my.md) · [ខ្មែរ](README.km.md) · [Ελληνικά](README.el.md) · [Български](README.bg.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [繁體中文](README.zh-Hant.md)
 
-_Poslední aktualizace: 2026-12-12._
-
-> 🌐 Tento překlad vznikl za pomoci AI. [Anglické README](../../README.md) je nadřazeným zdrojem. Našli jste chybu? [Otevřete PR](../../../../pulls).
-
----
-
-## Obsah
-
-- [✨ Funkce](#features)
-- [📥 Instalace a první spuštění](#install)
-  - [První spuštění ve Windows](#windows-first-launch)
-  - [První spuštění v macOS](#macos-first-launch)
-  - [Proč se může zobrazit upozornění](#why-warning)
-  - [První spuštění v Linuxu](#linux-first-launch)
-  - [Ověření stažení (SHA256)](#verify)
-- [⚖️ Proč Creelbox](#why)
-- [🔒 Soukromí](#privacy)
-- [❓ Časté dotazy](#faq)
-- [🗺️ Plán vývoje](#roadmap)
-- [💖 Podpořte Creelbox](#support)
-- [🛠️ Vytvořeno pomocí](#tech)
-- [📜 Podmínky použití](#terms)
+</details>
 
 ---
 
-## <a id="features"></a>✨ Funkce
+## <a id="three-ways-to-start-a-download"></a>Three ways to start a download
 
-<table align="center" width="100%">
+| 📋 Paste a link | 🧭 Browse to it | ⚡ Use the hotkey |
+| :--- | :--- | :--- |
+| Copy an address anywhere and Creelbox has it waiting when you switch back. One click sends it straight to the queue with your active profile; one more opens the step-by-step format picker. | **Explore** is a real multi-tab browser built right into the app. Find a video the way you normally would, click **Download**, right-click any link, or grab multiple streams via the page detector. | Press the global shortcut (`Ctrl+Shift+D` / `Cmd+Shift+D`) from any app to queue whatever link is on your clipboard without switching windows, so downloads start while you keep reading. |
+
+## <a id="the-four-screens"></a>The four screens
+
+<table>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing a video page, with the Download button for the active profile" width="760" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Procházení</b><br/>Procházejte YouTube i jakýkoli jiný web přímo v Creelbox a stáhněte stránku, na které jste, se svým aktivním profilem</sub></td>
+    <td width="50%" valign="top">
+      <h3>1. URL — Single links & batches</h3>
+      <p>Paste one link and Creelbox reads what is actually there — a single video, playlist, channel, or live stream — and offers the choices that fit. Paste several links at once and duplicates are cleaned automatically.</p>
+      <img src="../../build/screenshots/cs/Main-screenshot.webp" alt="Creelbox — URL stream deck with link ready to download" />
+    </td>
+    <td width="50%" valign="top">
+      <h3>2. Explore — Built-in live browser</h3>
+      <p>A real browser with live tabs: leave a tab and return to find it still scrolled and playing. Sign in once here to fetch private or member videos with no cookie file to export, plus a stream detector for the current page.</p>
+      <img src="../../build/screenshots/cs/Explore-browsing-screenshot.webp" alt="Creelbox — Explore built-in browser" />
+    </td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Explore-screenshot.webp" alt="Creelbox — Explore first-run screen recommending a secondary account" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>První obrazovka Procházení</b><br/>Stručný pohled na Procházení a proč je vedlejší účet bezpečnější volbou přihlášení</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Downloads-attention-screenshot.webp" alt="Creelbox — Downloads with a link preparing, a failed link offering Sign in in Explore, and a playlist waiting for a choice" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Stahování vám řekne, co vás potřebuje</b><br/>Odkazy se připravují na pozadí; neúspěšný nabídne řešení, dlouhý playlist čeká na vaši volbu</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Part-of-video-screenshot.webp" alt="Creelbox — Part of a video: a range bar with start and end times, chapter chips and an exact-cut option" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Stáhněte jen část videa</b><br/>Vyberte začátek a konec nebo kapitolu — Creelbox uloží jen tento úsek</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/8K-HDR-video-screenshot.webp" alt="Creelbox — Format screen for an 8K HDR 60 fps video: AV1 and VP9 in HDR10 and SDR, H.264 up to 1080p, Dolby, AAC and Opus audio" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>8K HDR při 60 fps</b><br/>Každé rozlišení, kodek a stream HDR, které video nabízí, vedle sebe</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Profile-editor-screenshot.webp" alt="Creelbox — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Editor profilu</b><br/>Doladěte profil: typ souboru, rozlišení, titulky, cíl, šablonu názvu souboru a další</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-screenshot.webp" alt="Creelbox — the main screen side by side in dark and light" width="760" /><br/><sub><b>Tmavý nebo světlý, sklo nebo plocha</b><br/>Čtyři vzhledy k výběru: skleněné panely nad pohyblivou oblohou nebo klidné plné plochy, každý v tmavé i světlé variantě</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>Profily playlistu pro jednotlivé položky</b><br/>Dejte každému videu vlastní profil — některá archivujte ve 4K, zbytek uložte jen jako zvuk</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Main-screenshot.webp" alt="Creelbox — Quick Download home" /><br/><sub><b>Domovská obrazovka Rychlého stahování</b><br/>Vložte URL a stáhněte ji okamžitě s aktivním profilem</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Download-profiles-screenshot.webp" alt="Creelbox — Download profiles" /><br/><sub><b>Opakovaně použitelné profily stahování</b><br/>Uložte předvolby formátu, kvality a výstupu — použijte je při každém stahování</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Multi-lang-audio-support-screenshot.webp" alt="Creelbox — Multi-language audio" /><br/><sub><b>Zvukové stopy ve více jazycích</b><br/>Vyberte přesný jazyk zvuku, ve kterém video vychází</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Dolby-audio-support-screenshot.webp" alt="Creelbox — Surround / Dolby audio" /><br/><sub><b>Prostorový zvuk / Dolby</b><br/>Stopy 5.1 a Dolby jsou rozpoznány a zachovány</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Bulk-urls-mode-screenshot.webp" alt="Creelbox — Bulk URL mode" /><br/><sub><b>Režim Hromadné URL</b><br/>Vložte seznam, duplicity se odstraní automaticky, všechny najednou zařaďte do fronty</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Downloading-in-parallel-screenshot.webp" alt="Creelbox — Parallel download queue" /><br/><sub><b>Paralelní fronta stahování</b><br/>Několik stahování najednou s průběhem naživo</sub></td>
+    <td width="50%" valign="top">
+      <h3>3. Downloads — Queue & inspector</h3>
+      <p>Everything in flight and finished, as a sortable/searchable table or spacious cards. Filter by status, type, or site; batch-act on ticked rows; inspect written files, paths, and raw logs in the side panel.</p>
+      <img src="../../build/screenshots/cs/Downloading-in-parallel-screenshot.webp" alt="Creelbox — Downloads queue and live inspector" />
+    </td>
+    <td width="50%" valign="top">
+      <h3>4. Profiles — Saved download recipes</h3>
+      <p>A profile is a saved answer to <em>"how should this be downloaded?"</em> — resolution, codec, subtitles, SponsorBlock, folder, and filename. Pin up to 5 to the URL Quick Bar or assign per playlist item.</p>
+      <img src="../../build/screenshots/cs/Download-profiles-screenshot.webp" alt="Creelbox — Download Profiles studio" />
+    </td>
   </tr>
 </table>
 
-<details open>
-<summary><strong>🧭 Procházení: surfujte po webu přímo v Creelbox</strong></summary>
-
-- **Karta Procházení** — procházejte YouTube i jakýkoli jiný web přímo v Creelbox a stahujte, co najdete, bez kopírování odkazů. **Stáhnout · *váš profil*** zařadí do fronty video, playlist nebo kanál, na který se díváte; šipka vedle přepíná profily a hůlka otevře stahování krok za krokem pro výběr formátů, titulků a dalšího
-- **Stahování pravým tlačítkem** — klikněte pravým tlačítkem na libovolný odkaz na video, playlist nebo kanál v Procházení a stáhněte jej se svým profilem, vyberte jiný profil v nabídce **Stáhnout s profilem**, otevřete stahování krok za krokem nebo odkaz zkopírujte. Nemusíte nejdřív otevírat každé video
-- **Kompaktní rozložení** — jedno kliknutí na panelu nástrojů Procházení přesune karty Creelbox do něj a dá stránce více místa
-- **Adresní řádek** — zadáním textu hledejte na YouTube, nebo zadejte libovolnou webovou adresu a otevřete daný web
-- **Stahování, která vyžadují účet** — jednou se přihlaste v Procházení a Creelbox může stahovat videa, která váš účet smí přehrát: soukromá videa, videa s věkovým omezením, pokud má účet ověřený věk, a vaše seznamy Podívat se později a Označeno „To se mi líbí“. Přihlaste se tam i k dalším webům a jejich stahování pak toto přihlášení použije, když ho bude potřebovat. Creelbox stále nejdřív stahuje nepřihlášené a vaše přihlášení z Procházení použije, jen když stahování selže způsobem, který účet vyřeší
-- **Použijte vedlejší účet** — první obrazovka Procházení vysvětluje proč: stahování s účtem s sebou nese určité riziko, že bude účet omezen. Z Procházení se můžete kdykoli odhlásit v Nastavení a zapomenout tak svá přihlášení
-- **Blokování reklam** — ve výchozím stavu vypnuté. Jedno kliknutí na štít na panelu nástrojů Procházení zablokuje reklamy a sledovací prvky na jeho stránkách, aniž by to ovlivnilo stahování. YouTube může u přihlášených účtů blokovače reklam omezovat
-
-</details>
-
 <details>
-<summary><strong>🎞️ Kvalita a formáty</strong></summary>
+<summary>📸 More screenshots — Bulk URLs, Profile editor, Explore sign-in, 8K HDR, Trimming & Themes</summary>
 
-- Až **8K (4320p)**, 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p
-- **Vysoká snímková frekvence a HDR** zachovány beze změny — 60 fps, HDR10
-- **Zvuk** — exportujte samotný zvuk jako MP3, M4A/AAC, Opus nebo WAV. V interaktivním stahování vyberte, je-li k dispozici, nativní prostorové stopy / Dolby ze zdroje (AC-3, E-AC-3, 5.1, DRC), nebo nastavte globální výchozí volbu **Preferovat prostorový zvuk / Dolby**
-- **Profily s cílem** — *Nejlepší obraz* (AV1 · VP9) nebo *Smart TV* (MP4 · H.264), uložené jako Auto, MP4, MKV nebo WebM bez překódování. HDR je *Auto* (jen když ho vaše obrazovka umí zobrazit), *SDR* nebo *HDR*
-- **Každý kodek v každém rozlišení** — stahování krok za krokem uvádí AV1, VP9 a H.264 vedle sebe u každého rozlišení, takže si můžete vybrat ten, který přehraje vaše televize nebo editor
-- **Poznáte, co stream skutečně je** — velikosti zvětšené YouTube pomocí AI, jazyky zvuku nadabované AI, streamy s vylepšeným datovým tokem, videa 360° a poškozené kopie nebo kopie s vodoznakem jsou označeny. Profily přeskakují streamy zvětšené pomocí AI, pokud je nepovolíte
+<br/>
 
-</details>
-
-<details>
-<summary><strong>🛡️ Soukromí a kontrola</strong></summary>
-
-- 100% lokální zpracování — stahování jde přímo z YouTube na váš disk
-- **Otevřený zdrojový kód** — každý řádek lze zkontrolovat, licence GPLv3
-- Soubory se ukládají přímo do složky, kterou zvolíte
-
-</details>
-
-<details>
-<summary><strong>⚡ Pracovní postup</strong></summary>
-
-- **Globální klávesová zkratka pro stahování** — zkopírujte odkaz v libovolné aplikaci a stiskněte `Ctrl+Shift+D` (`Cmd+Shift+D` v macOS); Creelbox jej zařadí do fronty s vaším aktivním profilem, aniž by se otevřelo okno, a potvrdí to oznámením. Ve výchozím stavu zapnuto, lze změnit
-- **Pružné způsoby spuštění** — vyberte si vedené jednotlivé stahování, výběr z playlistu nebo kanálu, hromadné vložení URL, Rychlé stahování s uloženými výchozími hodnotami, nebo procházení a stahování z Procházení
-- **Centrální fronta stahování** — každá jednotlivá, playlistová, hromadná nebo rychlá úloha skončí na jednom místě, kde můžete sledovat průběh, pozastavit, pokračovat, zrušit, zkusit znovu a řídit prioritu
-- **Sledování schránky** — zkopírujte odkaz na video a po návratu do Creelbox se vyplní do pole URL, s možností **Vrátit zpět**, pokud jste to nechtěli. Když je Creelbox zaneprázdněné, odkaz počká, až se vrátíte na kartu URL (vypnete v Nastavení)
-- **Automatické čištění URL** — odstraní sledovací parametry (`si`, `pp`, `utm_*`, `fbclid`, `gclid`) a rozbalí odkazy `youtube.com/redirect`
-- **Režim lišty** — zavření okna ponechá stahování běžet na pozadí
-- **50 jazyků** — automaticky zjistí jazyk systému, kdykoli lze přepnout
-- **Synchronizace playlistů** — znovu projděte playlist a porovnejte ho s lokální složkou, abyste přeskočili již stažená videa; vytvoří soubor playlistu `.m3u`, který se aktualizuje po stažení každého videa
-- **Ovládání rychlosti a prodlev** — omezte šířku pásma, nastavte, kolik částí videa se stahuje najednou, a přidejte prodlevy mezi požadavky pomocí předvoleb (*Vypnuto · Vyvážené · Opatrné · Vlastní*)
-- **Šablony názvů souborů** — pojmenujte stahování po svém pomocí `{title}`, `{uploader}`, `{id}`, `{date}`, `{year}`, `{resolution}`, `{site}`, `{categories}`, `{artist}`, `{album}`, `{track}` a `{playlist_index}`, globálně nebo pro každý profil stahování
-- **Současná stahování a automatické opakování** — zvolte, kolik stahování z fronty běží současně, a nechte Creelbox zopakovat stahování, které narazilo na problém se sítí nebo serverem, s delším čekáním před každým pokusem
-- **Profily playlistu pro jednotlivé položky** — přiřaďte každému videu v playlistu vlastní profil stahování místo jednoho nastavení pro celý seznam, takže jedním během některá videa archivujete v plné kvalitě a zbytek uložíte jen jako zvuk
-- **Rychlé stahování funguje na pozadí** — odkaz se hned objeví ve Stahování a připravuje se tam, poznámka s tlačítkem **Zobrazit** to potvrdí a pole URL se vyčistí pro další odkaz. Spusťte, kolik chcete, zatímco se předchozí připravují
-- **Stahování vám řekne, co vás potřebuje** — pokud Creelbox nemůže odkaz přečíst, jeho řádek řekne proč a nabídne řešení: Zkusit znovu, zapnout cookies nebo se přihlásit v Procházení. Při vypnutých cookies vám **Přihlásit se v Procházení** po přihlášení odkaz zkusí znovu. Playlist delší než váš limit načítání čeká na svém řádku, až vyberete všechna videa, prvních několik nebo přehled. Karta Stahování počítá řádky, které na vás čekají
-- **Stáhněte jen část videa** — na obrazovce Formát vyberte začátek a konec nebo kapitolu a Creelbox uloží jen tento úsek, s rozsahem v názvu za ID videa. Střihy se zarovnají na nejbližší klíčový snímek; zapněte přesný střih, pokud chcete místo toho překódování
-- **Odebírání dokončených stahování** — volitelné: dokončené stahování zmizí ze seznamu o 5 sekund později. Jeho soubory zůstanou na disku a neúspěšná stahování zůstanou v seznamu
-- **Velikost a Chybí ve Stahování** — řaditelný sloupec **Velikost** ukazuje, kolik místa každé stahování zabírá, a **Chybí** označí soubory přesunuté nebo smazané mimo Creelbox
-- **Aurora nebo Minimal, tmavý nebo světlý** — skleněné panely nad pohyblivou oblohou, nebo klidné plné plochy; přepínejte v zápatí. Počítače bez grafické akcelerace dostanou Minimal automaticky
-- **Řádek nabídek v Macu** — v macOS otevřete Nastavení (`Cmd+,`), nastavte limit rychlosti stahování, přepněte styl a motiv a otevřete protokoly nebo uložte diagnostický soubor z řádku nabídek
-- **Změna profilu z libovolného stahování** — upravte stahování a poté aktualizujte profil, ze kterého vzniklo (s náhledem změn), nebo uložte nastavení jako nový profil. Při přepnutí profilu se Creelbox zeptá, zda ponechat vaše úpravy
-
-</details>
-
-<details>
-<summary><strong>📝 Titulky a následné zpracování</strong></summary>
-
-- **Titulky** ve formátu SRT, VTT nebo ASS — ruční nebo automaticky generované, v jakémkoli dostupném jazyce
-- Uložte vedle videa, vložte do `.mkv` nebo uspořádejte do podsložky `Subtitles/`
-- **Dávky pouze s titulky** — vložte seznam URL nebo otevřete playlist, vyberte Titulky a získejte jen soubory titulků ke každému videu
-- **SponsorBlock** — přeskočte nebo označte kapitolami sponzory, úvody, závěry a vlastní propagaci
-- **Vložená metadata** — název, datum nahrání, kanál, popis, miniatura a značky kapitol zapsané do souboru
+<table>
+  <tr>
+    <td width="33.3%" align="center" valign="top">
+      <img src="../../build/screenshots/cs/Bulk-urls-mode-screenshot.webp" alt="Bulk URLs batch rows" /><br/>
+      <sub>Bulk URLs batch rows</sub>
+    </td>
+    <td width="33.3%" align="center" valign="top">
+      <img src="../../build/screenshots/cs/Profile-editor-screenshot.webp" alt="Profile editor & filename tokens" /><br/>
+      <sub>Profile editor & filename tokens</sub>
+    </td>
+    <td width="33.3%" align="center" valign="top">
+      <img src="../../build/screenshots/cs/Explore-screenshot.webp" alt="Explore sign-in safety guidance" /><br/>
+      <sub>Explore sign-in safety guidance</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="33.3%" align="center" valign="top">
+      <img src="../../build/screenshots/cs/8K-HDR-video-screenshot.webp" alt="8K HDR & codec selection" /><br/>
+      <sub>8K HDR & codec selection</sub>
+    </td>
+    <td width="33.3%" align="center" valign="top">
+      <img src="../../build/screenshots/cs/Multi-lang-audio-support-screenshot.webp" alt="Multi-language audio tracks" /><br/>
+      <sub>Multi-language audio tracks</sub>
+    </td>
+    <td width="33.3%" align="center" valign="top">
+      <img src="../../build/screenshots/cs/Part-of-video-screenshot.webp" alt="Range slider & chapter clips" /><br/>
+      <sub>Range slider & chapter clips</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="../../build/screenshots/cs/Per-item-playlist-profiles-screenshot.webp" alt="Per-item playlist profile overrides" /><br/>
+      <sub>Per-item playlist profile overrides</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="../../build/screenshots/cs/Themes-screenshot.webp" alt="Dark & Light themes" /><br/>
+      <sub>Dark & Light themes</sub>
+    </td>
+  </tr>
+</table>
 
 </details>
 
-<details>
-<summary><strong>🌐 YouTube + 2000 webů</strong></summary>
+## <a id="what-it-can-fetch"></a>What it can fetch
 
-- **YouTube v plném rozsahu** — Videa, Shorts, kanály, playlisty, YouTube Music a podcasty jsou plnohodnotné zdroje
-- **Více než 2000 dalších webů** přes yt-dlp — Twitch, TikTok, Dailymotion, VK, SoundCloud, Bandcamp, archive.org, Streamable a mnoho dalších
-- **Pouze zvuk a titulky** fungují na všech podporovaných webech, nejen na YouTube
-- Když se web změní, yt-dlp vydává opravy každý týden a Creelbox při spuštění binární soubor automaticky aktualizuje
+| 🎬 Picture and sound | 🎯 Choosing what to take | 📁 Where it goes |
+| :--- | :--- | :--- |
+| • Up to **8K (4320p) / 4K HDR10** at 60 fps or compact 480p–720p<br/>• **Best picture (AV1 · VP9)** or **Smart TV (MP4 · H.264)**<br/>• Skips YouTube **AI-upscaled** streams by default<br/>• Compatible stereo, **Surround / Dolby** audio & multi-language tracks<br/>• **Audio only** (kept as-is or MP3, M4A, Opus, WAV, FLAC) & subtitles only | • Single videos, Mixes, playlists, channels & live streams<br/>• Pick ranges (e.g., `1–10`), chapters, frame-exact trims or specific tracks<br/>• **Assign different profiles per playlist item**<br/>• **SponsorBlock** — mark as chapters or cut 7 segment categories<br/>• Embed chapters, metadata, cover art & `.m3u` playlists | • Global destination or per-profile folder overrides<br/>• Automatic profile & playlist subfolders with `.m3u` lists<br/>• **14 filename tokens** (`{title}`, `{uploader}`, `{id}`, `{date}`, `{resolution}`, `{playlist_index}`…)<br/>• Use `/` in templates to auto-sort into nested folders<br/>• Gentle request pacing & speed caps to prevent rate-limits |
 
-</details>
+## <a id="sites"></a>Sites
 
----
+Creelbox downloads from **YouTube** and **2,000+ other video, audio, and broadcast sites** — including Vimeo, Twitch, SoundCloud, Bandcamp, Reddit, Dailymotion, and PeerTube. Powered by runtime-managed `yt-dlp` and `FFmpeg` engines that update automatically inside the app with zero command-line setup.
 
 ## <a id="install"></a>📥 Instalace a první spuštění
 
 **Požadavky:** Windows 10/11 · macOS 13+ (Intel nebo Apple Silicon) · Linux (AppImage, Flatpak nebo tar.gz).
 
-**Windows** — download the installer or the portable build from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
+| Platforma | Přímé stažení | Notes |
+| :--- | :--- | :--- |
+| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Standard NSIS installer (`Setup.exe`) or zero-install Portable (`.exe`). |
+| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Drag to `Applications` (Apple Silicon & Intel), or install via Homebrew cask. |
+| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), Flatpak bundle, or portable `.tar.gz` archive. |
+| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**Všechny soubory vydání →**](https://github.com/MFayizE/Creelbox/releases/latest) |
 
-**macOS**
+<details>
+<summary><strong>Homebrew & one-line shell installer commands</strong></summary>
+
+<br/>
 
 ```bash
+# macOS (Homebrew)
 brew install --cask MFayizE/creelbox/creelbox
-```
 
-**Linux**
-
-AppImage:
-
-```bash
+# Linux — AppImage
 curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
-```
 
-Flatpak:
-
-```bash
+# Linux — Flatpak
 curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
 Sestavení jsou pouze pro x86_64. Nemáte `curl`? Nahraďte `curl -fsSL` příkazem `wget -qO-`.
 
-| Platforma | Přímé stažení |
-| --- | --- |
-| Windows | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) |
-| macOS | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) |
-| Linux | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) |
-| Verify | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) |
-
-[**Všechny soubory vydání →**](https://github.com/MFayizE/Creelbox/releases/latest)
+</details>
 
 <details>
-<summary><strong><a id="windows-first-launch"></a>🪟 První spuštění ve Windows</strong></summary>
+<summary><strong><a id="windows-first-launch"></a>První spuštění ve Windows</strong></summary>
+
+<br/>
 
 Při prvním spuštění se může zobrazit **„Systém Windows ochránil váš počítač“** nebo **„Neznámý vydavatel“**. Týká se to souborů `Creelbox-win-x64-Setup.exe` i `Creelbox-win-x64-Portable.exe`. Creelbox je zdarma a s otevřeným zdrojovým kódem a sestavení pro Windows nejsou podepsána placeným certifikátem, proto je SmartScreen označuje. To **automaticky neznamená**, že Creelbox není bezpečné. Postup:
 
@@ -249,272 +167,127 @@ Při prvním spuštění se může zobrazit **„Systém Windows ochránil váš
   <img src="../../build/win-smartscreen-run-anyway.png" width="46%" alt="Dialog SmartScreen po rozbalení Dalších informací s tlačítkem „Přesto spustit“" />
 </div>
 
-1. Klikněte na **Další informace**.
-2. Klikněte na **Přesto spustit**.
-
-#### Pokud Microsoft Defender soubor označí nebo odstraní
-
-Heuristika Defenderu někdy označí nepodepsané instalátory NSIS a přenosné verze Electronu jako podezřelé. Pokud Defender přesune `Creelbox-win-x64-Setup.exe` nebo `Creelbox-win-x64-Portable.exe` do karantény, obnovte jej v části **Zabezpečení Windows → Ochrana před viry a hrozbami → Historie ochrany** a poté přidejte spustitelný soubor Creelbox jako povolenou položku v části **Spravovat nastavení → Přidat nebo odebrat vyloučení**. Stejně jako u SmartScreen je příčinou chybějící podpis vydavatele, ne zjištěný malware.
-
-> Creelbox stahujte jen z oficiální stránky GitHub Releases. Pokud jste soubor získali z jiného webu nebo vám ho někdo poslal, smažte ho a stáhněte si čerstvou kopii z oficiálního zdroje. Zdrojový kód je veřejný, takže jej můžete zkontrolovat nebo si Creelbox sami sestavit.
-
 </details>
 
 <details>
-<summary><strong><a id="macos-first-launch"></a>🍎 První spuštění v macOS</strong></summary>
+<summary><strong><a id="macos-first-launch"></a>První spuštění v macOS</strong></summary>
 
-Sestavení Creelbox pro macOS jsou podepsána ad hoc, ale nejsou notarizována Applem, takže Gatekeeper při prvním spuštění zablokuje otevření hláškou *Aplikaci „Creelbox.app“ nelze otevřít — Apple nemohl ověřit, že „Creelbox.app“ neobsahuje malware*. To znamená, že macOS aplikaci nemůže ověřit u Applu, ne že by se soubory něco stalo. Instalace přes Homebrew se tomuto dialogu zcela vyhne. Pokud jste použili DMG, vyřeší to jeden příkaz v Terminálu:
+<br/>
 
-1. Přetáhněte `Creelbox.app` z připojeného DMG do `/Applications`.
-2. Otevřete Terminál a spusťte tyto dva příkazy:
+The Homebrew cask handles this for you. If you downloaded the `.dmg` directly, macOS will say the app cannot be checked; open it from Finder with **Control-click → Open**, or clear the quarantine flag:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/Creelbox.app
-open /Applications/Creelbox.app
 ```
 
-První příkaz odstraní atribut karantény, který macOS připojil při stažení souboru; druhý aplikaci spustí. `sudo` obvykle nepotřebujete, protože kopie v `/Applications` patří vám — přidejte jej jen při chybě oprávnění.
-
-**Apple Silicon, nebo Intel:** na Macu řady M (M1 / M2 / M3 / M4) stáhněte DMG `arm64`. Na Macích Intel stáhněte DMG `x64`. Špatné sestavení stále funguje přes Rosettu, ale je znatelně pomalejší.
-
-> Sestavení pro macOS vznikají v CI na runnerech Apple Silicon a Intel. Pokud narazíte na potíže, [otevřete hlášení](../../../../issues) — zpětná vazba od uživatelů macOS aktivně utváří testovací cyklus pro macOS.
-
 </details>
 
 <details>
-<summary><strong><a id="why-warning"></a>⚠️ Proč se může zobrazit upozornění</strong></summary>
+<summary><strong><a id="linux-first-launch"></a>První spuštění v Linuxu</strong></summary>
 
-Creelbox má otevřený zdrojový kód a licenci GPLv3. Sestavení pro Windows a macOS **nejsou podepsána kódem** — certifikáty Apple Developer ID a Windows EV stojí každý stovky dolarů ročně, což nezávislý projekt platí z vlastní kapsy. Bez těchto podpisů vás Windows SmartScreen a macOS Gatekeeper při prvním spuštění varují. Upozornění znamenají, že *váš systém vydavatele nezná* — neznamenají, že je Creelbox malware.
+<br/>
 
-Tři způsoby, jak si Creelbox sami ověřit, od nejméně po nejpřísnější:
-
-- **Přečtěte si zdrojový kód.** Každý řádek je na [GitHubu](https://github.com/MFayizE/Creelbox) a můžete [sestavit aplikaci ze zdrojového kódu](#tech).
-- **Zkontrolujte SHA256.** Porovnejte svůj soubor s publikovaným [`SHA256SUMS`](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) — viz [Ověření stažení](#verify) níže.
-- **Spusťte kontrolu třetí stranou.** Nahrajte soubor na [VirusTotal](https://www.virustotal.com).
-
-</details>
-
-<details>
-<summary><strong><a id="linux-first-launch"></a>🐧 První spuštění v Linuxu</strong></summary>
-
-AppImage se spouští přímo — bez instalace. Stačí soubor označit jako spustitelný.
-
-**Správce souborů:** klikněte pravým tlačítkem na `.AppImage` → **Vlastnosti** → **Oprávnění** → zapněte **Povolit spouštění souboru jako programu** a poté dvakrát klikněte.
-
-**Terminál:**
+The AppImage needs the executable bit (`chmod +x`). Flatpak and tar.gz builds run as they are. On Wayland, Creelbox uses the portal for file dialogs.
 
 ```bash
 chmod +x Creelbox-linux-x64.AppImage
 ./Creelbox-linux-x64.AppImage
 ```
 
-Pokud se spuštění stále nezdaří, spusťte jej bez připojení — není potřeba balíček FUSE:
+</details>
 
-```bash
-./Creelbox-linux-x64.AppImage --appimage-extract-and-run
-```
+## <a id="privacy"></a>Soukromí
 
-**Volitelná integrace do systému:** jednou nainstalujte [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher) a každý AppImage, na který dvakrát kliknete, se automaticky zaregistruje do nabídky spouštěče — bez ručního souboru `.desktop`.
+> [!TIP]
+> **Local-first by design.** Creelbox has no user accounts, no ads, and no tracking. Your downloads, profiles, and Explore browser sessions stay strictly on your own machine.
 
-**Prostý tarball (bez FUSE, bez instalace):**
+- **Nothing leaves without asking.** The only traffic Creelbox makes by default is to the sites you point it at, and to GitHub for its own updates and runtime `yt-dlp` / `FFmpeg` tools.
+- **Optional anonymous heartbeat (off by default):** If enabled under *Settings → Behaviour*, sends a daily ping with only app version, install channel, OS, language, country, and engine setup health — **never IDs, URLs, video titles, or filenames**.
+- **Sign-ins stay partitioned.** Sessions in Explore live in an isolated browser profile on disk; Creelbox never reads, copies, or uploads them.
+- **Your library is plain files.** Queue state and profiles sit in your user data folder; delete them and Creelbox forgets. *Save diagnostics* strips your OS username/path before bundling logs.
 
-Sestavení `.tar.gz` je stejná aplikace bez obalu AppImage — rozbalte jej kamkoli a spusťte. Není potřeba instalátor ani balíček FUSE.
+> [!WARNING]
+> **Account notice when using Cookies / Explore sign-in:** Sites like YouTube may flag — and sometimes restrict — accounts whose cookies are used by download tools. If you sign in inside Explore for private or age-restricted videos, use a secondary account when possible.
 
-```bash
-tar xzf Creelbox-linux-x64.tar.gz
-./Creelbox-linux-x64/creelbox
-```
+## <a id="questions"></a>Časté dotazy
 
-**Soubory pro Linux na stránce vydání jsou pouze pro x86_64.** Na počítačích ARM64 (Raspberry Pi, Asahi Linux) se Flatpak sice nainstaluje, ale při spuštění selže s chybou `bwrap: execvp ldconfig: Exec format error`.
+<details><summary><strong>Bude to fungovat, i když YouTube něco změní?</strong></summary>
+
+<br/>yt-dlp se při spuštění aktualizuje automaticky a Creelbox rychle vydává opravy, když YouTube něco změní. Když stahování vyžaduje přihlášení, Creelbox použije vaše přihlášení z Procházení, pokud jste se tam přihlásili, a v nastavení cookies jsou k dispozici cookies ze souboru nebo z vašeho prohlížeče.
 
 </details>
 
+<details><summary><strong>V jakých jazycích je Creelbox dostupné?</strong></summary>
+
+<br/>50 jazyků hned po instalaci: Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文. Creelbox při prvním spuštění automaticky zjistí jazyk vašeho operačního systému a kdykoli jej můžete přepnout ve výběru jazyka na panelu nástrojů. Soubory JSON s jazykovými verzemi pro běh aplikace jsou v src/shared/i18n/locales/ a katalogy PO pro překladatele v i18n/locales/ — přispět můžete otevřením PR na GitHubu.
+
+</details>
+
+<details><summary><strong>Jaké kvality videa mohu stáhnout?</strong></summary>
+
+<br/>Cokoli, co YouTube nabízí: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p, a také samotný zvuk. Streamy 60 fps a HDR se zachovají beze změny a stahování krok za krokem umožňuje vybrat AV1, VP9 nebo H.264 v každém rozlišení.
+
+</details>
+
+<details><summary><strong>Je to opravdu zdarma?</strong></summary>
+
+<br/>Ano — licence GPLv3, bez prémiové verze, bez uzamčených funkcí.
+
+</details>
+
+<details><summary><strong>Mohu extrahovat jen zvuk jako MP3?</strong></summary>
+
+<br/>Ano. V nabídce formátu vyberte *pouze zvuk* a zvolte MP3, M4A/AAC, Opus nebo WAV.
+
+</details>
+
+<details><summary><strong>Jak stáhnu videa, která vyžadují účet YouTube?</strong></summary>
+
+<br/>Jednou se přihlaste na kartě Procházení. Creelbox pak může stahovat videa, která váš účet smí přehrát: soukromá videa, videa s věkovým omezením, pokud má účet ověřený věk, a vaše seznamy Podívat se později a Označeno „To se mi líbí“. Přihlášení použije, jen když stahování selže způsobem, který účet vyřeší; vše ostatní se stahuje jako dřív. Jde o volbu **Přihlášení v Procházení**, která je v nastavení cookies uvedena první a označena jako Doporučeno, a Creelbox ji pro vás zvolí při prvním otevření Procházení. Wiki yt-dlp uvádí, že [automatizace s přihlášením může vést k označení účtu Google](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), takže bezpečnější volbou je vedlejší účet.
+
+</details>
+
+<details><summary><strong>Musím instalovat ještě něco dalšího?</strong></summary>
+
+<br/>Ne. yt-dlp, ffmpeg a ffprobe se při prvním spuštění stáhnou automaticky a uloží do mezipaměti ve vašem počítači. Poté už není potřeba žádné další nastavení.
+
+</details>
+
+<details><summary><strong>Mohu stahovat playlisty nebo celé kanály?</strong></summary>
+
+<br/>Ano — obojí. Vložte URL playlistu nebo kanálu (např. `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); zvolte, kolik položek se má projít, a poté zařaďte do fronty celý seznam nebo vyberte konkrétní videa. Filtry podle rozsahu dat připravujeme.
+
+</details>
+
+## <a id="when-something-goes-wrong"></a>When something goes wrong
+
+1. **Inspect the row log:** On the *Downloads* screen, select the failed item and open the **Logs** tab in the right-hand inspector to see the exact engine message.
+2. **Save a diagnostics file:** Go to *Settings → Behaviour → Save diagnostics* to bundle versions and recent logs with your user folder path stripped.
+3. **Open an issue:** Attach that bundle on [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) so we can reproduce and fix it quickly.
+
 <details>
-<summary><strong><a id="verify"></a>🔐 Ověření stažení (SHA256)</strong></summary>
+<summary><strong>Launch from terminal for verbose startup logs (<code>--enable-logging --v=1</code>)</strong></summary>
 
-Každé vydání zveřejňuje vedle binárních souborů soubor `SHA256SUMS`. Chcete-li ověřit, že se vaše stažení při přenosu nepoškodilo ani nezměnilo, spočítejte lokálně otisk svého souboru a porovnejte jej s řádkem v `SHA256SUMS`. Otevřete stránku nejnovějšího vydání → **Assets** → stáhněte `SHA256SUMS`.
-
-**Windows (PowerShell nebo Příkazový řádek):**
+<br/>
 
 ```powershell
-certutil -hashfile Creelbox-win-x64-Setup.exe SHA256
+# Windows (portable) — PowerShell, from the folder holding the exe
+.\Creelbox-win-x64-Portable.exe --enable-logging --v=1
 ```
-
-**macOS (Terminál):**
 
 ```bash
-shasum -a 256 Creelbox-mac-arm64.dmg
+# macOS
+/Applications/Creelbox.app/Contents/MacOS/Creelbox --enable-logging --v=1
+
+# Linux (AppImage)
+./Creelbox-linux-x64.AppImage --enable-logging --v=1
 ```
 
-**Linux (Terminál):**
-
-```bash
-sha256sum Creelbox-linux-x64.AppImage
-```
-
-Chcete kontrolu malwaru třetí stranou? Nahrajte soubor na [VirusTotal](https://www.virustotal.com). Několik obecných heuristických upozornění od menších antivirových nástrojů je u nepodepsaných aplikací Electron normální; rozsáhlá zjištění od velkých nástrojů by byla skutečným důvodem k obavám.
+Attach the generated file or terminal output to your issue report.
 
 </details>
 
-<details>
-<summary><strong>📦 Windows: instalátor, nebo přenosná verze</strong></summary>
-
-|               | Instalátor NSIS | Přenosný `.exe` |
-| ------------- | :----------------------: | :---------------------: |
-| Vyžaduje instalaci | Ano  | Ne — spustíte odkudkoli  |
-| Automatické aktualizace | ✅ v aplikaci  | ❌ ruční stažení  |
-| Rychlost spuštění | ✅ rychlejší  | ⚠️ pomalejší studený start  |
-| Přidá se do nabídky Start |            ✅            |           ❌            |
-| Snadné odinstalování |            ✅            | ❌ smažte soubor  |
-
-**Doporučení:** použijte instalátor NSIS pro automatické aktualizace a rychlejší spuštění. Přenosný `.exe` použijte, pokud chcete variantu bez instalace a bez zápisů do registru.
-
-</details>
-
----
-
-## <a id="why"></a>⚖️ Proč Creelbox
-
-Srovnání s nejběžnějšími alternativami:
-
-|            | Creelbox | Typical free yt-dlp GUI | 4K Video Downloader | JDownloader |     Online converters      | Browser extensions |
-| ---------- | :----: | :---------------------: | :-----------------: | :---------: | :------------------------: | :----------------: |
-| Vestavěný prohlížeč (procházení, přihlášení, stahování) |   ✅   |           ❌            |         ⚠️          |     ❌      |             ❌             |        N/A         |
-| Videa, která váš vlastní účet smí přehrát, bez exportu cookies |   ✅   |           ⚠️            |         ⚠️          |     ⚠️      |             ❌             |         ⚠️         |
-| Zdarma, bez prémiové verze |   ✅   |           ✅            |         ⚠️          |     ✅      |             ⚠️             |         ⚠️         |
-| Otevřený zdrojový kód |   ✅   |           ✅            |         ❌          |     ❌      |             ❌             |         ⚠️         |
-| Pouze lokální zpracování |   ✅   |           ✅            |         ✅          |     ✅      |             ❌             |         ✅         |
-| Bez omezení využití |   ✅   |           ✅            |         ⚠️          |     ✅      |             🚫             |         ⚠️         |
-| Multiplatformní desktopová aplikace |   ✅   |           ⚠️            |         ✅          |     ✅      |            N/A             |         ❌         |
-| Titulky + SponsorBlock |   ✅   |           ⚠️            |         ⚠️          |     ❌      |             ❌             |         ❌         |
-
-⚠️ = částečně, nebo jen v placené verzi. Přihlášení v aplikaci pro soukromá videa je u 4K Video Downloaderu placená funkce; většina bezplatných grafických rozhraní pro yt-dlp přijímá jen soubor cookies nebo čte cookies vašeho webového prohlížeče.
-
-Creelbox je stvořeno pro jedno: čistý lokální soubor, ať vložíte URL, nebo najdete video v Procházení. Bez vnucování placených verzí, bez sběru dat.
-
-### <a id="why-explore"></a>🧭 Co obyčejný obal yt-dlp neumí: karta Procházení
-
-Většina bezplatných stahovačů z YouTube je jen políčko pro URL nad yt-dlp. Creelbox také používá yt-dlp, ale má navíc **Procházení**, prohlížeč zabudovaný v aplikaci, který otevře YouTube i jakýkoli jiný web. Procházení přidává to, co políčko pro URL nezvládne:
-
-- **Videa, která váš účet smí přehrát, bez exportu cookies** — vaše soukromá videa, seznamy Podívat se později a Označeno „To se mi líbí“, videa s věkovým omezením na účtu s ověřeným věkem a stránky na jiných webech, které vyžadují vaše přihlášení. Běžný obal potřebuje export souboru cookies.txt nebo čte cookies vašeho webového prohlížeče. V Creelbox se jednou přihlásíte v Procházení a zbytek obstará aplikace
-- **Bez kopírování odkazů** — najděte video, playlist nebo kanál v Procházení a stáhněte je jedním kliknutím, nebo klikněte pravým tlačítkem na libovolný odkaz na stránce
-- **Blokování reklam, když chcete** — jedno kliknutí na štít zablokuje reklamy a sledovací prvky na stránkách v Procházení
-
----
-
-## <a id="privacy"></a>🔒 Soukromí
-
-Stahování probíhá přímo přes [yt-dlp](https://github.com/yt-dlp/yt-dlp) z YouTube do složky, kterou zvolíte — nic nejde přes server třetí strany. Historie sledování, historie stahování, URL a obsah souborů zůstávají na vašem zařízení.
-
-**Žádné sledování.** Creelbox odesílá pouze anonymní hlášení, která nám pomáhají počítat uživatele a řešit problémy — nikdy vaše odkazy, videa, soubory ani účty. Můžete je spravovat v Nastavení.
-
-Procházení uchovává vlastní přihlášení odděleně od vašeho prohlížeče a vždy se přihlašujete na stránce samotného webu. Stahování používá přihlášení pouze pro daný web, pokaždé ho načte znovu a svou kopii poté smaže. Odhlášením z Procházení v Nastavení se uložená přihlášení odstraní.
-
----
-
-## <a id="faq"></a>❓ Časté dotazy
-
-<details>
-<summary><strong>Je to opravdu zdarma?</strong></summary>
-
-Ano — licence GPLv3, bez prémiové verze, bez uzamčených funkcí.
-
-</details>
-
-<details>
-<summary><strong>Čím se Creelbox liší od jiných grafických rozhraní pro yt-dlp?</strong></summary>
-
-Většina bezplatných grafických rozhraní pro yt-dlp jsou obaly, které berou jen odkaz. Creelbox přidává **Procházení**, prohlížeč zabudovaný v aplikaci, který otevře YouTube i jakýkoli jiný web: procházíte a stahujete bez kopírování odkazů a jednou se tam přihlásíte, abyste mohli stahovat videa, která váš účet smí přehrát, například soukromá videa a seznamy Podívat se později a Označeno „To se mi líbí“, bez exportu cookies. Viz [Proč Creelbox](#why).
-
-</details>
-
-<details>
-<summary><strong>Jaké kvality videa mohu stáhnout?</strong></summary>
-
-Cokoli, co YouTube nabízí: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p, a také samotný zvuk. Streamy 60 fps a HDR se zachovají beze změny a stahování krok za krokem umožňuje vybrat AV1, VP9 nebo H.264 v každém rozlišení.
-
-</details>
-
-<details>
-<summary><strong>Mohu extrahovat jen zvuk jako MP3?</strong></summary>
-
-Ano. V nabídce formátu vyberte *pouze zvuk* a zvolte MP3, M4A/AAC, Opus nebo WAV.
-
-</details>
-
-<details>
-<summary><strong>Jak stáhnu videa, která vyžadují účet YouTube?</strong></summary>
-
-Jednou se přihlaste na kartě Procházení. Creelbox pak může stahovat videa, která váš účet smí přehrát: soukromá videa, videa s věkovým omezením, pokud má účet ověřený věk, a vaše seznamy Podívat se později a Označeno „To se mi líbí“. Přihlášení použije, jen když stahování selže způsobem, který účet vyřeší; vše ostatní se stahuje jako dřív. Jde o volbu **Přihlášení v Procházení**, která je v nastavení cookies uvedena první a označena jako Doporučeno, a Creelbox ji pro vás zvolí při prvním otevření Procházení. Wiki yt-dlp uvádí, že [automatizace s přihlášením může vést k označení účtu Google](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), takže bezpečnější volbou je vedlejší účet.
-
-</details>
-
-<details>
-<summary><strong>Bude to fungovat, i když YouTube něco změní?</strong></summary>
-
-yt-dlp se při spuštění aktualizuje automaticky a Creelbox rychle vydává opravy, když YouTube něco změní. Když stahování vyžaduje přihlášení, Creelbox použije vaše přihlášení z Procházení, pokud jste se tam přihlásili, a v nastavení cookies jsou k dispozici cookies ze souboru nebo z vašeho prohlížeče.
-
-</details>
-
-<details>
-<summary><strong>V jakých jazycích je Creelbox dostupné?</strong></summary>
-
-50 jazyků hned po instalaci: Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文. Creelbox při prvním spuštění automaticky zjistí jazyk vašeho operačního systému a kdykoli jej můžete přepnout ve výběru jazyka na panelu nástrojů. Soubory JSON s jazykovými verzemi pro běh aplikace jsou v src/shared/i18n/locales/ a katalogy PO pro překladatele v i18n/locales/ — přispět můžete otevřením PR na GitHubu.
-
-</details>
-
-<details>
-<summary><strong>Musím instalovat ještě něco dalšího?</strong></summary>
-
-Ne. yt-dlp, ffmpeg a ffprobe se při prvním spuštění stáhnou automaticky a uloží do mezipaměti ve vašem počítači. Poté už není potřeba žádné další nastavení.
-
-</details>
-
-<details>
-<summary><strong>Mohu stahovat playlisty nebo celé kanály?</strong></summary>
-
-Ano — obojí. Vložte URL playlistu nebo kanálu (např. `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); zvolte, kolik položek se má projít, a poté zařaďte do fronty celý seznam nebo vyberte konkrétní videa. Filtry podle rozsahu dat připravujeme.
-
-</details>
-
-<details>
-<summary><strong>macOS hlásí, že „aplikace je poškozená“ — co mám dělat?</strong></summary>
-
-To macOS Gatekeeper blokuje nepodepsanou aplikaci, nejde o skutečné poškození. Příkazy pro Terminál, které odstraní karanténu a spustí Creelbox, najdete v části [První spuštění v macOS](#macos-first-launch).
-
-</details>
-
-<details>
-<summary><strong>Je stahování videí z YouTube legální?</strong></summary>
-
-Záleží na vaší zemi a na tom, co stahujete. Stahujte jen obsah, který vlastníte, obsah licencovaný ke stahování nebo obsah, který zákon ve vaší zemi dovoluje kopírovat. Za dodržování [Smluvních podmínek](https://www.youtube.com/t/terms) YouTube a místních autorských zákonů odpovídáte vy. Viz [Podmínky použití](#terms).
-
-</details>
-
----
-
-## <a id="roadmap"></a>🗺️ Plán vývoje
-
-Stále plánováno — zhruba v pořadí podle priority:
-
-| Funkce    | Popis    |
-| ---------------- | ---------------- |
-| **Filtry playlistů a kanálů** | Filtry podle rozsahu dat při výpisu playlistu nebo kanálu |
-| **Předvolby zvukové stopy YouTube** | Nastavení preference jazyka mluvené stopy pro celou aplikaci, s přepsáním pro jednotlivé profily, když YouTube nabízí více zvukových stop |
-| **Lepší obnova po opakování** | Nový postup opakování pro stahování přerušená nespolehlivým nebo problematickým připojením k internetu |
-| **Plnohodnotný panel správce stahování** | Proměnit panel fronty v plnohodnotnějšího správce, včetně změny cílových složek u položek ve frontě |
-| **Plánovaná stahování** | Spuštění fronty v zadaný čas (noční běhy) |
-| **Balíček AUR** | Instalace na Arch Linux a Omarchy pomocí `yay -S creelbox-bin` |
-
-Máte nápad na funkci? [Otevřete požadavek](../../../../issues) — názory komunity utvářejí prioritu.
-
----
-
-## <a id="support"></a>💖 Podpořte Creelbox
-
----
-
-## <a id="tech"></a>🛠️ Vytvořeno pomocí
+## <a id="under-the-hood"></a>Vytvořeno pomocí
 
 <details>
 <summary><strong>Technologie</strong></summary>
@@ -605,108 +378,28 @@ bun run dist:win     # package Windows targets when run on a supported host
 
 </details>
 
----
+## <a id="contributing"></a>Contributing
 
-## <a id="troubleshooting"></a>🩺 Troubleshooting
+Bug reports, translations (50 languages), UI polish, and pull requests are welcome. Read [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for conventional commits, changelog fragments, English-only PR rules, and required checks, and [`AGENTS.md`](../../AGENTS.md) for codebase architecture.
 
-<details>
-<summary><strong>🖥️ App won't open / no window appears</strong></summary>
-
-The Creelbox process starts but no window shows up. Most often this is a GPU driver hang during startup. Try, in order:
-
-**1. Check the log.** It records startup, GPU info, and any crash. Path:
-
-| Platform | Path                             |
-| -------- | -------------------------------- |
-| Windows  | `%APPDATA%\creelbox\logs\main.log` |
-| macOS    | `~/Library/Logs/creelbox/main.log` |
-| Linux    | `~/.config/creelbox/logs/main.log` |
-
-**2. Launch with hardware acceleration disabled.** Open a terminal / Command Prompt and run the executable with a flag:
-
-```bash
-# Windows (Portable) — PowerShell, run from the folder containing the exe
-.\Creelbox-win-x64-Portable.exe --disable-gpu
-
-# Windows (Portable) — Command Prompt (cmd.exe), from the same folder
-Creelbox-win-x64-Portable.exe --disable-gpu
-
-# Windows (Installed) — works in both PowerShell and cmd.exe
-"%LOCALAPPDATA%\Programs\Creelbox\Creelbox.exe" --disable-gpu
-
-# macOS
-/Applications/Creelbox.app/Contents/MacOS/Creelbox --disable-gpu
-
-# Linux (AppImage)
-./Creelbox-linux-x64.AppImage --disable-gpu
-```
-
-If that works, the GPU/driver is the cause. Make the change permanent (next step).
-
-**3. Persist the flag via `argv.json`.** Create the file at:
-
-| Platform | Path                                             |
-| -------- | ------------------------------------------------ |
-| Windows  | `%APPDATA%\creelbox\argv.json`                     |
-| macOS    | `~/Library/Application Support/creelbox/argv.json` |
-| Linux    | `~/.config/creelbox/argv.json`                     |
-
-On Flatpak, both `main.log` and `argv.json` live under
-`~/.var/app/io.github.MFayizE.Creelbox/config/creelbox/`
-(for example `logs/main.log`).
-
-With contents:
-
-```json
-{ "disable-hardware-acceleration": true }
-```
-
-Creelbox reads this before opening any window, so it works even when the window never appeared.
-
-**4. Other flags worth trying** (combine if needed): `--disable-software-rasterizer`, `--disable-gpu-sandbox`, `--in-process-gpu`.
-
-**5. Stale window position.** If the window may be opening off-screen (multi-monitor change since last run), delete `<userData>\window-state.json` and relaunch.
-
-**6. Still stuck?** Open an issue with your OS version and any output from running with `--enable-logging --v=1`. If the app window does open, attach the file from **Settings → Save diagnostics file**: it holds both logs and your app details, with your user folder name removed. Otherwise attach `main.log`.
-
-</details>
-
----
-
-## <a id="terms"></a>📜 Podmínky použití
+## <a id="terms-of-use"></a><a id="licence"></a>Podmínky použití
 
 Creelbox je nástroj určený výhradně k osobnímu, soukromému použití. Sami odpovídáte za to, že vaše stahování je v souladu se [Smluvními podmínkami](https://www.youtube.com/t/terms) YouTube a autorskými zákony vaší jurisdikce. Nepoužívejte Creelbox ke stahování, reprodukci ani šíření obsahu, k jehož použití nemáte právo. Vývojáři neodpovídají za žádné zneužití.
 
-## Star History
+Released under the [**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) — free, open source, and yours to keep. Creelbox began as a fork of a GPLv3 project by Antonio Orionus, whose copyright notices stay in `LICENSE` and `THIRD_PARTY_NOTICES.txt` as that licence requires; Creelbox is not that project, carries none of its branding, and is neither endorsed nor supported by its author. Bugs here belong in [this repository](https://github.com/MFayizE/Creelbox/issues).
 
-<a href="https://www.star-history.com/?repos=MFayizE%2FCreelbox&type=timeline&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&legend=top-left" />
- </picture>
-</a>
+---
 
 <div align="center">
-  <sub>GPLv3 · Vytvořeno s péčí uživatelem <a href="https://github.com/MFayizE">@MFayizE</a></sub>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../brand/logo/monogram-reversed.svg">
+  <source media="(prefers-color-scheme: light)" srcset="../../brand/logo/monogram-primary.svg">
+  <img alt="Creelbox" src="../../brand/logo/monogram-primary.svg" width="38" height="25">
+</picture>
+
+GPLv3 · Vytvořeno s péčí uživatelem <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ Back to top</a>
+
+<sub>Poslední aktualizace: 2026-12-14.</sub>
+
 </div>
-
-## Changes from upstream
-
-Creelbox is GPLv3 software derived from Arroxy. Beyond the rename, this fork:
-
-- points the updater and release publishing at this repository, not Arroxy's
-- ships no analytics: the heartbeat collector is unset and analytics default to off
-- ships no diagnostics or feedback upload endpoint
-- removes the donation addresses, QR codes and Sponsor link, which were the
-  upstream maintainer's
-- uses its own icon and application id (`com.creelbox.app`) and its own
-  `creelbox://` link scheme
-- does not publish the `yt-dlp-bridge` or `ytdlp-errors` npm packages, which
-  remain upstream's
-
-FFmpeg and yt-dlp are still fetched from Arroxy's public `arroxy-runtime-binaries`
-releases. Replace those pins with your own before relying on this in production.
-
-Full history is preserved in git; every commit before the fork point is upstream's.
-

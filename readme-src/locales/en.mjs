@@ -5,22 +5,22 @@ const TECH_CONTENT = `<details>
 - **React 19** + **TypeScript** — UI
 - **Tailwind CSS v4** — styling
 - **Zustand** — state management
-- **yt-dlp** + **ffmpeg** — download and mux engine (both fetched at runtime: yt-dlp kept up to date, ffmpeg/ffprobe installed once and kept across updates)
+- **yt-dlp** + **ffmpeg** — download and mux engine (fetched at runtime: yt-dlp kept up to date, ffmpeg/ffprobe installed once and kept across updates)
 - **Vite** + **electron-vite** — build tooling
 - **Vitest** + **Playwright** — unit and end-to-end tests
 
 </details>
 
 <details>
-<summary><strong>Build from source</strong></summary>
+<summary><strong>Prerequisites &amp; platform setup — All platforms, Windows, macOS &amp; Linux</strong></summary>
 
-### Prerequisites — all platforms
+### All platforms
 
-| Tool    | Version | Install |
-| ------- | ------- | ------- |
-| Git     | any     | [git-scm.com](https://git-scm.com) |
+| Tool | Version | Install |
+| --- | --- | --- |
+| Git | any | [git-scm.com](https://git-scm.com) |
 | Node.js | 24.21.0 | \`mise install\` or \`.node-version\` |
-| Bun     | 1.4.2  | \`mise install\` or \`package.json\` \`packageManager\` |
+| Bun | 1.4.2 | \`mise install\` or \`package.json\` \`packageManager\` |
 
 Recommended: install \`mise\`, then run \`mise install\` in the checkout. Without mise, manually activate Node.js from \`.node-version\` and Bun from \`package.json\` before \`bun run bootstrap\`.
 
@@ -30,7 +30,7 @@ Recommended: install \`mise\`, then run \`mise install\` in the checkout. Withou
 powershell -c "irm bun.sh/install.ps1 | iex"
 \`\`\`
 
-Visual Studio Build Tools and Python may be needed for native rebuilds.
+Visual Studio Build Tools (Desktop development with C++) and Python may be needed for native rebuilds.
 
 ### macOS
 
@@ -42,7 +42,7 @@ xcode-select --install
 After cloning, run \`mise trust && mise install\` from the checkout. If your shell already uses \`fnm\`, \`nvm\`, or a Homebrew Bun, activate mise in \`~/.zshrc\` so Creelbox gets Node.js 24.21.0 and Bun 1.4.2:
 
 \`\`\`bash
-printf '\n# mise\nif command -v mise >/dev/null 2>&1; then\n  eval "$(mise activate zsh)"\nfi\n' >> ~/.zshrc
+printf '\\n# mise\\nif command -v mise >/dev/null 2>&1; then\\n  eval "$(mise activate zsh)"\\nfi\\n' >> ~/.zshrc
 exec zsh
 \`\`\`
 
@@ -58,19 +58,21 @@ sudo apt install -y build-essential python3 tar libgtk-3-0 libnss3 libasound2t64
 sudo apt install -y xvfb
 \`\`\`
 
-### Clone & run
+</details>
+
+### Clone &amp; run
 
 \`\`\`bash
 git clone https://github.com/MFayizE/Creelbox
 cd Creelbox
 mise trust
-mise install           # recommended; skip if you manually activated the pinned tools
+mise install
 bun run bootstrap
 bun run doctor
-bun run dev            # Electron app against the Vite renderer
+bun run dev
 \`\`\`
 
-### Build a distributable
+### Build &amp; package
 
 \`\`\`bash
 bun run build        # typecheck + compile
@@ -78,386 +80,161 @@ bun run dist         # package for current OS
 bun run dist:win     # package Windows targets when run on a supported host
 \`\`\`
 
-> \`bun run bootstrap\` installs dependencies, rebuilds Electron app dependencies, verifies Electron, prepares embedded ffmpeg/ffprobe for development, and installs Playwright Chromium. Release builds manage yt-dlp, ffmpeg and ffprobe at runtime in your app data folder; none of them ship inside the installer.
-
-</details>`;
+> \`bun run bootstrap\` installs dependencies, rebuilds Electron native modules, verifies Electron, prepares embedded ffmpeg/ffprobe for development, and installs Playwright Chromium. Release builds fetch yt-dlp, ffmpeg, and ffprobe cleanly at runtime in your app data folder — none ship inside the installer.`;
 
 export const en = {
-  icon_alt: "Creelbox mascot",
-  hero_image_alt: "Paste a link, or just browse. Creelbox's URL screen and built-in browser, with a download in progress.",
+  icon_alt: "Creelbox icon",
+  hero_image_alt: "Creelbox: the URL screen with a link ready to download, beside the built-in browser.",
   hero_banner_line1: "Paste a link,",
   hero_banner_line2: "or just browse.",
-  title: "Free, open-source downloader for YouTube and 2000+ sites, with a built-in browser. For Windows, macOS, and Linux.",
-  hero_promise: "No ads, usage limits, or upsells.",
-  intro_workflow_h2: "Browse, sign in, download",
-  intro_workflow: "**Paste a link, or browse inside the app.** Use the Explore tab to download the video, playlist, or channel you’re browsing, or right-click a link to download it.",
-  intro_signin: "Sign in to a site once to download content your account can access—including private videos, Watch Later, and Liked lists. No cookie export needed. [More about Explore](#why-explore).",
-  dl_requirements: "**Requirements:** Windows 10/11 · macOS 13+ (Intel or Apple Silicon) · Linux (AppImage, Flatpak, or tar.gz).",
-  chip_browser: "Built-in browser",
-  chip_signin: "Your own sign-in",
-  chip_resolution: "Up to 8K",
-  chip_framerate: "60fps",
-  chip_dolby: "Dolby audio",
-  chip_clip: "Part of a video",
-  chip_playlists: "Playlists",
-  chip_subtitles: "Subtitles",
-  chip_sites: "+2000 sites",
-  chip_browser_encoded: "Built--in%20browser",
-  chip_signin_encoded: "Your%20own%20sign--in",
-  chip_resolution_encoded: "Up%20to%208K",
-  chip_framerate_encoded: "60fps",
-  chip_dolby_encoded: "Dolby%20audio",
-  chip_clip_encoded: "Part%20of%20a%20video",
-  chip_playlists_encoded: "Playlists",
-  chip_subtitles_encoded: "Subtitles",
-  chip_sites_encoded: "%2B2000%20sites",
+
+  title: "**The universal desktop video downloader** for YouTube and 2,000+ other sites — with a real browser built in.<br />Free, open source, and yours to keep on **Windows, macOS, and Linux**.",
+  tagline: "No ads. No accounts. No upsell. Nothing leaves your machine but the download itself.",
+
   read_in_label: "Read in:",
+  read_in_summary: "Read this README in {{LANG_COUNT}} languages",
   badge_release_alt: "Release",
   badge_build_alt: "Build",
+  badge_platforms_alt: "Platforms",
   badge_license_alt: "License",
   badge_i18n_alt: "Languages",
-  issues_badge_text: "Ask a question or report a bug",
-  issues_badge_encoded: "Ask%20a%20question%20or%20report%20a%20bug",
-  cta_latest: "↓ Install Creelbox",
-  cta_website: "Website",
-  website_url: "https://creelbox.com/",
-  star_cta: "If Creelbox saves you time, a ⭐ helps others find it.",
-  ai_notice: "",
+  cta_latest: "\u2193 Install Creelbox",
+  cta_screens: "Explore the screens",
+  cta_source: "Build from source",
+  cta_issue: "Report an issue",
   last_updated: "Last updated: {{LAST_UPDATED}}.",
   toc_heading: "Contents",
-  why_h2: "Why Creelbox",
-  features_h2: "Features",
-  dl_h2: "Install and first launch",
-  privacy_h2: "Privacy",
-  faq_h2: "FAQ",
-  roadmap_h2: "Roadmap",
-  tech_h2: "Built with",
-  why_intro: "A side-by-side comparison with the most common alternatives:",
-  why_r1: "Free, no premium tier",
-  why_r2: "Open source",
-  why_r3: "Local processing only",
-  why_r5: "No usage caps",
-  why_r6: "Cross-platform desktop app",
-  why_r7: "Subtitles + SponsorBlock",
-  why_r8: "Built-in browser (browse, sign in, download)",
-  why_r9: "Videos your own account can watch, without exporting cookies",
-  why_table_note:
-    "⚠️ = partly, or only on a paid tier. 4K Video Downloader's in-app sign-in for private videos is a paid feature; most free yt-dlp GUIs only accept a cookies file or read your web browser's cookies.",
-  why_summary:
-    "Creelbox is built for one thing: a clean local file, whether you paste a URL or find the video in Explore. No upsells, no data collection.",
-  why_explore_h3: "What a plain yt-dlp wrapper can't do: the Explore tab",
-  why_explore_intro:
-    "Most free YouTube downloaders are a URL box on top of yt-dlp. Creelbox uses yt-dlp too, but it also has **Explore**, a browser built into the app that opens YouTube or any other site. Explore adds what a URL box can't:",
-  why_explore_1:
-    "**Videos your account can watch, without exporting cookies** — your private videos, your Watch Later and Liked lists, age-restricted videos on an age-verified account, and pages on other sites that need your sign-in. A plain wrapper needs a cookies.txt export or reads your web browser's cookies. In Creelbox you sign in once in Explore and it does the rest",
-  why_explore_4:
-    "**No copying links** — find a video, playlist, or channel in Explore and download it with one click, or right-click any link on the page",
-  why_explore_5:
-    "**Ad blocker when you want it** — one click on the shield blocks ads and trackers on Explore's pages",
-  feat_explore_h3: "Explore: browse the web inside Creelbox",
-  feat_explore_1:
-    "**Explore tab** — browse YouTube or any other site inside Creelbox and download what you find without copying links. **Download · *your profile*** queues the video, playlist, or channel you're looking at; the arrow next to it switches profiles, and the wand opens the step-by-step download for picking formats, subtitles, and more",
-  feat_explore_6:
-    "**Right-click to download** — right-click any video, playlist, or channel link in Explore to download it with your profile, pick another profile from **Download with**, open the step-by-step download, or copy the link. No need to open each video first",
-  feat_explore_7:
-    "**Compact layout** — one click in Explore's toolbar moves Creelbox's tabs into it and gives the page more room",
-  feat_explore_2:
-    "**Address bar** — type to search YouTube, or enter any web address to open that site",
-  feat_explore_3:
-    "**Downloads that need an account** — sign in once in Explore and Creelbox can download videos your account can watch: your private videos, age-restricted videos if the account is age-verified, and your Watch Later and Liked lists. Sign in to other sites there too, and their downloads use that sign-in when they need it. Creelbox still downloads signed out first and only uses your Explore sign-in when a download fails in a way an account can fix",
-  feat_explore_4:
-    "**Use a secondary account** — Explore's first screen explains why: downloading with an account carries some risk of that account being restricted. Sign out of Explore from Settings whenever you want to forget your sign-ins",
-  feat_explore_5:
-    "**Ad blocker** — off by default. One click on the shield in Explore's toolbar blocks ads and trackers on its pages, without affecting downloads. YouTube may push back on ad blockers for signed-in accounts",
-  feat_quality_h3: "Quality & formats",
-  feat_quality_1: "Up to **8K (4320p)**, 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p",
-  feat_quality_2: "**High frame rate and HDR** preserved as-is — 60 fps, HDR10",
-  feat_quality_3:
-    "**Audio** — export audio-only as MP3, M4A/AAC, Opus, or WAV. In interactive downloads, pick the source's native surround/Dolby tracks (AC-3, E-AC-3, 5.1, DRC) when available, or set a global **Prefer surround / Dolby** default",
-  feat_quality_4:
-    "**Profiles with a goal** — *Best picture* (AV1 · VP9) or *Smart TV* (MP4 · H.264), saved as Auto, MP4, MKV, or WebM without re-encoding. HDR is *Auto* (only when your screen can show it), *SDR*, or *HDR*",
-  feat_quality_5:
-    "**Every codec at every resolution** — the step-by-step download lists AV1, VP9 and H.264 side by side at each resolution, so you can pick the one your TV or editor plays",
-  feat_quality_6:
-    "**Know what a stream really is** — sizes YouTube upscaled with AI, AI-dubbed audio languages, enhanced-bitrate streams, 360° videos and damaged or watermarked copies are marked. Profiles skip AI-upscaled streams unless you allow them",
-  feat_privacy_h3: "Privacy & control",
-  feat_privacy_1:
-    "100% local processing — downloads go straight from YouTube to your disk",
-  feat_privacy_2: "**Open source** — every line auditable, GPLv3 licensed",
-  feat_privacy_3: "Files saved straight to the folder you choose",
-  feat_workflow_h3: "Workflow",
-  feat_workflow_12:
-    "**Global download hotkey** — copy a link in any app and press `Ctrl+Shift+D` (`Cmd+Shift+D` on macOS); Creelbox queues it with your active profile without opening the window, and a notification confirms it. On by default, rebindable",
-  feat_workflow_1:
-    "**Flexible start modes** — choose a guided single download, playlist/channel picker, bulk URL paste, Quick Download with saved defaults, or browse and download from Explore",
-  feat_workflow_2:
-    "**Central download queue** — every single, playlist, bulk, or quick job lands in one place for progress, pause, resume, cancel, retry, and priority control",
-  feat_workflow_3:
-    "**Clipboard watch** — copy a video link and it fills the URL field when you come back to Creelbox, with **Undo** if you didn't mean it. While Creelbox is busy, the link waits until you are back on the URL tab (turn it off in Settings)",
-  feat_workflow_4:
-    "**Auto-clean URLs** — strips tracking params (`si`, `pp`, `utm_*`, `fbclid`, `gclid`) and unwraps `youtube.com/redirect` links",
-  feat_workflow_5:
-    "**Tray mode** — closing the window keeps downloads running in the background",
-  feat_workflow_6:
-    "**{{LANG_COUNT}} languages** — auto-detects system locale, switchable any time",
-  feat_workflow_7:
-    "**Playlist sync** — re-scan a playlist against a local folder to skip already-downloaded videos; generates an `.m3u` playlist file updated as each video downloads",
-  feat_workflow_8:
-    "**Speed and pacing controls** — cap download bandwidth, set how many parts of a video download at once, and add request delays with presets (*Off · Balanced · Careful · Custom*)",
-  feat_workflow_9:
-    "**Filename templates** — name downloads your way with `{title}`, `{uploader}`, `{id}`, `{date}`, `{year}`, `{resolution}`, `{site}`, `{categories}`, `{artist}`, `{album}`, `{track}`, and `{playlist_index}`, globally or per download profile",
-  feat_workflow_10:
-    "**Downloads at once and automatic retry** — choose how many queued downloads run at the same time, and let Creelbox retry a download that hit a network or server problem, waiting longer before each attempt",
-  feat_workflow_11:
-    "**Per-item playlist profiles** — assign each video in a playlist its own download profile instead of one setting for the whole list, so a single pass can archive some at full quality and save the rest as audio only",
-  feat_workflow_13:
-    "**Quick Download works in the background** — the link shows up in Downloads right away and prepares there, a note with **View** confirms it, and the URL field clears for the next link. Start as many as you like while earlier ones prepare",
-  feat_workflow_14:
-    "**Downloads tells you what needs you** — if Creelbox can't read a link, its row says why and offers the fix: Retry, turn on cookies, or sign in in Explore. With cookies off, **Sign in with Explore** retries it for you once you're signed in. A playlist longer than your load limit waits on its row for you to pick all of it, the first ones, or a review. The Downloads tab counts the rows waiting for you",
-  feat_workflow_15:
-    "**Download just part of a video** — pick a start and end, or a chapter, on the Format screen and Creelbox saves only that range, named with the range after the video id. Cuts land on the nearest keyframe; turn on exact cut to re-encode instead",
-  feat_workflow_16:
-    "**Remove finished downloads** — optional: a finished download leaves the list 5 seconds later. Its files stay on disk, and failed downloads stay listed",
-  feat_workflow_17:
-    "**Size and Missing in Downloads** — a sortable **Size** column shows how much space each download takes, and **Missing** flags files moved or deleted outside Creelbox",
-  feat_workflow_18:
-    "**Dark or light** — quiet, solid surfaces either way; follow your system or pick one from the footer",
-  feat_workflow_19:
-    "**Mac menu bar** — on macOS, open Settings (`Cmd+,`), set the download speed limit, switch theme, and open logs or save a diagnostics file from the menu bar",
-  feat_workflow_20:
-    "**Change a profile from any download** — tweak a download, then update the profile it started from (with a preview of what changes) or save the settings as a new profile. Switching profile asks whether to keep your edits",
-  feat_post_h3: "Subtitles & post-processing",
-  feat_post_1:
-    "**Subtitles** in SRT, VTT, or ASS — manual or auto-generated, in any available language",
-  feat_post_2:
-    "Save next to the video, embed into `.mkv`, or organize into a `Subtitles/` subfolder",
-  feat_post_3:
-    "**SponsorBlock** — skip or chapter-mark sponsors, intros, outros, self-promos",
-  feat_post_4:
-    "**Embedded metadata** — title, upload date, channel, description, thumbnail, and chapter markers written into the file",
-  feat_post_5:
-    "**Subtitles-only batches** — paste a list of URLs or open a playlist, pick Subtitles, and get only the caption files for every video",
-  feat_sites_h3: "YouTube + 2000 sites",
-  feat_sites_1:
-    "**YouTube, in full** — Videos, Shorts, Channels, Playlists, YouTube Music, and Podcasts handled as first-class sources",
-  feat_sites_2:
-    "**2000+ other sites** via yt-dlp — Twitch, TikTok, Dailymotion, VK, SoundCloud, Bandcamp, archive.org, Streamable, and many more",
-  feat_sites_3:
-    "**Audio-only and subtitles** work across every supported site, not just YouTube",
-  feat_sites_4:
-    "If a site changes, yt-dlp ships fixes weekly and Creelbox auto-updates the binary on launch",
-  shot1_cap:
-    "<b>Quick Download home</b><br/>Paste a URL and pull it instantly with your active profile",
-  shot2_cap:
-    "<b>Reusable download profiles</b><br/>Save format, quality, and output presets — reuse per download",
-  shot3_cap:
-    "<b>Multi-language audio tracks</b><br/>Pick the exact audio language a video ships",
-  shot4_cap:
-    "<b>Surround / Dolby audio</b><br/>5.1 and Dolby tracks detected and preserved",
-  shot5_cap:
-    "<b>Bulk URL mode</b><br/>Paste a list, auto-dedupe, queue them all at once",
-  shot6_cap:
-    "<b>Parallel download queue</b><br/>Several downloads at once with live progress",
-  shot7_cap: "<b>Per-item playlist profiles</b><br/>Give each video its own profile — archive some in 4K, save the rest as audio only",
-  shot8_cap:
-    "<b>Explore</b><br/>Browse YouTube or any other site inside Creelbox and download the page you're on with your active profile",
-  shot9_cap:
-    "<b>Explore's first screen</b><br/>A quick look at Explore, and why a secondary account is the safer sign-in",
-  shot10_cap:
-    "<b>Downloads tells you what needs you</b><br/>Links prepare in the background; a failed one offers its fix, a long playlist waits for your choice",
-  shot11_cap:
-    "<b>Download just part of a video</b><br/>Pick a start and end, or a chapter — Creelbox saves only that range",
-  shot12_cap:
-    "<b>Profile editor</b><br/>Tune a profile: file type, resolution, subtitles, destination, filename template and more",
-  shot13_cap:
-    "<b>Dark or light</b><br/>One quiet, solid look, in the theme you prefer — or whichever your system is set to",
-  shot14_cap:
-    "<b>8K HDR at 60 fps</b><br/>Every resolution, codec and HDR stream a video offers, side by side",
+
+  nav_start: "3 Ways to Pull",
+  nav_screens: "The 4 Screens",
+  nav_can: "What It Fetches",
+  nav_sites: "2,000+ Sites",
+  nav_install: "Install",
+  nav_privacy: "Privacy",
+  nav_faq: "FAQ",
+  nav_tech: "Build",
+
+  start_h2: "Three ways to start a download",
+  start_paste_h3: "Paste a link",
+  start_paste: "Copy an address anywhere and Creelbox has it waiting when you switch back. One click sends it straight to the queue with your active profile; one more opens the step-by-step format picker.",
+  start_browse_h3: "Browse to it",
+  start_browse: "**Explore** is a real multi-tab browser built right into the app. Find a video the way you normally would, click **Download**, right-click any link, or grab multiple streams via the page detector.",
+  start_hotkey_h3: "Use the hotkey",
+  start_hotkey: "Press the global shortcut (`Ctrl+Shift+D` / `Cmd+Shift+D`) from any app to queue whatever link is on your clipboard without switching windows, so downloads start while you keep reading.",
+
+  screens_h2: "The four screens",
+  screen_url_h3: "URL",
+  screen_url_subtitle: "Single links & batches",
+  screen_url: "Paste one link and Creelbox reads what is actually there — a single video, playlist, channel, or live stream — and offers the choices that fit. Paste several links at once and duplicates are cleaned automatically.",
+  screen_explore_h3: "Explore",
+  screen_explore_subtitle: "Built-in live browser",
+  screen_explore: "A real browser with live tabs: leave a tab and return to find it still scrolled and playing. Sign in once here to fetch private or member videos with no cookie file to export, plus a stream detector for the current page.",
+  screen_downloads_h3: "Downloads",
+  screen_downloads_subtitle: "Queue & inspector",
+  screen_downloads: "Everything in flight and finished, as a sortable/searchable table or spacious cards. Filter by status, type, or site; batch-act on ticked rows; inspect written files, paths, and raw logs in the side panel.",
+  screen_profiles_h3: "Profiles",
+  screen_profiles_subtitle: "Saved download recipes",
+  screen_profiles: "A profile is a saved answer to <em>\"how should this be downloaded?\"</em> — resolution, codec, subtitles, SponsorBlock, folder, and filename. Pin up to 5 to the URL Quick Bar or assign per playlist item.",
+  more_screenshots_summary: "More screenshots — Bulk URLs, Profile editor, Explore sign-in, 8K HDR, Trimming & Themes",
+  shot_bulk_cap: "Bulk URLs batch rows",
+  shot_editor_cap: "Profile editor & filename tokens",
+  shot_explore_cap: "Explore sign-in safety guidance",
+  shot_8k_cap: "8K HDR & codec selection",
+  shot_audio_cap: "Multi-language audio tracks",
+  shot_part_cap: "Range slider & chapter clips",
+  shot_per_item_cap: "Per-item playlist profile overrides",
+  shot_themes_cap: "Dark & Light themes",
+
+  can_h2: "What it can fetch",
+  can_quality_h3: "Picture and sound",
+  can_quality_summary: "• Up to **8K (4320p) / 4K HDR10** at 60 fps or compact 480p–720p<br/>• **Best picture (AV1 · VP9)** or **Smart TV (MP4 · H.264)**<br/>• Skips YouTube **AI-upscaled** streams by default<br/>• Compatible stereo, **Surround / Dolby** audio & multi-language tracks<br/>• **Audio only** (kept as-is or MP3, M4A, Opus, WAV, FLAC) & subtitles only",
+  can_quality_1: "Up to **8K (4320p)**, through 4K UHD, 1440p, 1080p, 720p and below",
+  can_quality_2: "**60 fps and HDR10** kept as they are, never flattened",
+  can_quality_3: "**AV1, VP9 and H.264** \u2014 pick the codec, or let a profile prefer one",
+  can_quality_4: "**Surround and Dolby** audio tracks where a site offers them",
+  can_quality_5: "**Several audio languages** on one video, chosen per download",
+  can_quality_6: "**Audio only**, kept as-is or converted to MP3, M4A, Opus, WAV or FLAC",
+  can_pick_h3: "Choosing what to take",
+  can_pick_summary: "• Single videos, Mixes, playlists, channels & live streams<br/>• Pick ranges (e.g., `1–10`), chapters, frame-exact trims or specific tracks<br/>• **Assign different profiles per playlist item**<br/>• **SponsorBlock** — mark as chapters or cut 7 segment categories<br/>• Embed chapters, metadata, cover art & `.m3u` playlists",
+  can_pick_1: "**Part of a video** \u2014 drag a range, or pick chapters, with an exact cut when you need the frame",
+  can_pick_2: "**Playlists and channels** \u2014 all of it, the first N, or the ones you tick",
+  can_pick_3: "**Subtitles** in any language the site has, embedded or beside the file, with automatic captions when there is nothing else",
+  can_pick_4: "**SponsorBlock** segments marked as chapters or cut out",
+  can_pick_5: "**Thumbnails, chapters and metadata** written into the file",
+  can_where_h3: "Where it goes",
+  can_where_summary: "• Global destination or per-profile folder overrides<br/>• Automatic profile & playlist subfolders with `.m3u` lists<br/>• **14 filename tokens** (`{title}`, `{uploader}`, `{id}`, `{date}`, `{resolution}`, `{playlist_index}`…)<br/>• Use `/` in templates to auto-sort into nested folders<br/>• Gentle request pacing & speed caps to prevent rate-limits",
+  can_where_1: "A folder per profile, or one for everything",
+  can_where_2: "Filenames from a template \u2014 title, uploader, date, resolution, index",
+  can_where_3: "Playlists kept as folders, with an `.m3u` beside them",
+  can_where_4: "Several downloads at once, with a speed cap if you want one",
+
+  sites_h2: "Sites",
+  sites_line: "Creelbox downloads from **YouTube** and **2,000+ other video, audio, and broadcast sites** — including Vimeo, Twitch, SoundCloud, Bandcamp, Reddit, Dailymotion, and PeerTube. Powered by runtime-managed `yt-dlp` and `FFmpeg` engines that update automatically inside the app with zero command-line setup.",
+
+  dl_h2: "Install",
+  dl_requirements: "**Requirements:** Windows 10/11 (x64) \u00b7 macOS 13+ (Apple Silicon & Intel) \u00b7 Linux (AppImage, Flatpak or tar.gz) \u2014 no Python, FFmpeg, or CLI tools required.",
+  dl_oneline_note: "The installer script picks the right build for your machine and puts it on your PATH.",
   dl_platform_col: "Platform",
-  dl_format_col: "Direct download",
-  dl_oneline_note:
-    "Builds are x86_64 only. No `curl`? Swap `curl -fsSL` for `wget -qO-`.",
-  dl_win_format: "Installer (NSIS) or Portable `.exe`",
-  dl_mac_format: "`.dmg` (Intel + Apple Silicon)",
-  dl_linux_format: "`.AppImage` or `.flatpak` (sandboxed)",
-  dl_grab: "All release assets →",
-  dl_pkg_h3: "Install via package manager",
-  dl_channel_col: "Channel",
-  dl_command_col: "Command",
-  dl_win_h3: "Windows: Installer vs Portable",
-  dl_win_col_installer: "NSIS Installer",
-  dl_win_col_portable: "Portable `.exe`",
-  dl_win_r1: "Installation required",
-  dl_win_r1_installer: "Yes",
-  dl_win_r1_portable: "No — run from anywhere",
-  dl_win_r2: "Auto-updates",
-  dl_win_r2_installer: "✅ in-app",
-  dl_win_r2_portable: "❌ manual download",
-  dl_win_r3: "Startup speed",
-  dl_win_r3_installer: "✅ faster",
-  dl_win_r3_portable: "⚠️ slower cold start",
-  dl_win_r4: "Adds to Start Menu",
-  dl_win_r5: "Easy uninstall",
-  dl_win_r5_portable: "❌ delete the file",
-  dl_win_rec:
-    "**Recommendation:** use the NSIS installer for auto-updates and faster startup. Use the portable `.exe` for a no-install, no-registry option.",
-  dl_win_smartscreen_h4: "Windows SmartScreen warning",
-  dl_win_smartscreen_intro:
-    'On first launch you may see **"Windows protected your PC"** or **"Unknown publisher."** This applies to both `Creelbox-win-x64-Setup.exe` and `Creelbox-win-x64-Portable.exe`. Creelbox is free and open-source and the Windows builds are not code-signed with a paid certificate, which is why SmartScreen flags them. It does **not** automatically mean Creelbox is unsafe. To continue:',
-  dl_win_smartscreen_step1: "Click **More info**.",
-  dl_win_smartscreen_step2: "Click **Run anyway**.",
-  dl_win_smartscreen_official:
-    "Only download Creelbox from the official GitHub Releases page. If you got the file from another website or someone sent it to you, delete it and download a fresh copy from the official source. The source code is public, so you can inspect it or build Creelbox yourself if you prefer.",
-  dl_macos_h3: "First-time launch on macOS",
-  dl_macos_warning:
-    "Creelbox is not yet code-signed, so macOS Gatekeeper can show the damaged-app warning on first launch. This is expected — it's not a sign of actual file damage.",
-  dl_macos_m1_h4: "Terminal method:",
-  dl_macos_step1: "Drag `Creelbox.app` from the mounted DMG into `/Applications`.",
-  dl_macos_step2:
-    "Open Terminal and run `sudo xattr -dr com.apple.quarantine /Applications/Creelbox.app`.",
-  dl_macos_step3: "Run `open /Applications/Creelbox.app`.",
-  dl_macos_step4:
-    "If the app path is different, replace `/Applications/Creelbox.app` with the path you installed.",
-  dl_macos_step5:
-    "Enter your Mac password if `sudo` asks for it.",
-  dl_macos_after:
-    "After quarantine is removed, Creelbox opens normally.",
-  dl_macos_m2_h4: "Terminal method:",
-  dl_macos_note:
-    "macOS builds are produced via CI on Apple Silicon and Intel runners. If you hit issues, please [open an issue](../../issues) — feedback from macOS users actively shapes the macOS testing cycle.",
-  dl_linux_h3: "First-time launch on Linux",
-  dl_linux_intro:
-    "AppImages run directly — no installation. You just need to mark the file as executable.",
-  dl_linux_m1_text:
-    "**File manager:** right-click the `.AppImage` → **Properties** → **Permissions** → enable **Allow executing file as program**, then double-click.",
-  dl_linux_m2_h4: "Terminal:",
-  dl_linux_fuse_text: "If launch still fails, run it without mounting — no FUSE package needed:",
-  dl_linux_targz_h4: "Plain tarball (no FUSE, no install):",
-  dl_linux_targz_text: "The `.tar.gz` build is the same app without the AppImage wrapper — extract it anywhere and run it. No installer and no FUSE package needed.",
-  dl_linux_arch_note: "**The Linux downloads on the release page are x86_64 only.** On ARM64 machines (Raspberry Pi, Asahi Linux) the Flatpak still installs, then fails at launch with `bwrap: execvp ldconfig: Exec format error`.",
-  dl_warning_h3: "Why you may see a warning",
-  dl_warning_p1:
-    "Creelbox is open-source and GPLv3-licensed. The Windows and macOS builds are **not code-signed** — Apple Developer ID and Windows EV code-signing certificates each cost hundreds of dollars per year, which an indie project pays out of pocket. Without those signatures, Windows SmartScreen and macOS Gatekeeper will warn you on first launch. The warnings mean *your OS doesn't recognize the publisher* — they don't mean Creelbox is malware.",
-  dl_warning_p2:
-    "Three ways to verify Creelbox yourself, in increasing rigor:\n\n- **Read the source.** Every line is on [GitHub](https://github.com/MFayizE/Creelbox) and you can [build it from source](#tech).\n- **Check the SHA256.** Match your file against the published [`SHA256SUMS`](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) — see [Verify your download](#verify) below.\n- **Run a third-party scan.** Upload the file to [VirusTotal](https://www.virustotal.com).",
+  dl_format_col: "Download",
+  dl_notes_col: "Notes",
+  dl_win_package_note: "Standard NSIS installer (`Setup.exe`) or zero-install Portable (`.exe`).",
+  dl_mac_package_note: "Drag to `Applications` (Apple Silicon & Intel), or install via Homebrew cask.",
+  dl_linux_package_note: "AppImage (`chmod +x`), Flatpak bundle, or portable `.tar.gz` archive.",
+  dl_cli_summary: "Homebrew & one-line shell installer commands",
+  dl_grab: "Get the latest release",
+  dl_win_first_h3: "Windows: first launch",
+  dl_win_smartscreen_intro: "Creelbox is not code-signed yet, so Windows SmartScreen will warn you the first time. Choose **More info**, then **Run anyway**. The checksums published with each release let you verify the file before you run it.",
+  dl_macos_first_h3: "macOS: first launch",
+  dl_macos_first: "The Homebrew cask handles this for you. If you downloaded the `.dmg` directly, macOS will say the app cannot be checked; open it from Finder with **Control-click \u2192 Open**, or clear the quarantine flag:",
+  dl_linux_first_h3: "Linux: first launch",
+  dl_linux_first: "The AppImage needs the executable bit (`chmod +x`). Flatpak and tar.gz builds run as they are. On Wayland, Creelbox uses the portal for file dialogs.",
+  shot_smartscreen_more_alt: "Windows SmartScreen, with More info highlighted",
+  shot_smartscreen_run_alt: "Windows SmartScreen, with Run anyway highlighted",
 
-  dl_win_first_h3: "Windows first launch",
-  shot_smartscreen_more_alt:
-    'SmartScreen "Windows protected your PC" dialog with the "More info" link highlighted',
-  shot_smartscreen_run_alt:
-    'SmartScreen dialog after expanding More info, showing the "Run anyway" button',
-  dl_win_defender_h4: "If Windows Defender flags or removes the file",
-  dl_win_defender_p:
-    "Defender heuristics sometimes flag unsigned NSIS installers and Electron portables as suspicious. If Defender quarantines `Creelbox-win-x64-Setup.exe` or `Creelbox-win-x64-Portable.exe`, restore it from **Windows Security → Virus & threat protection → Protection history**, then add the Creelbox executable as an allowed item under **Manage settings → Add or remove exclusions**. As with SmartScreen, the trigger is the missing publisher signature, not detected malware.",
+  privacy_h2: "Privacy",
+  privacy_tip_title: "Local-first by design.",
+  privacy_tip_body: "Creelbox has no user accounts, no ads, and no tracking. Your downloads, profiles, and Explore browser sessions stay strictly on your own machine.",
+  privacy_1: "**Nothing leaves without asking.** The only traffic Creelbox makes by default is to the sites you point it at, and to GitHub for its own updates and runtime `yt-dlp` / `FFmpeg` tools.",
+  privacy_2: "**Optional anonymous heartbeat (off by default):** If enabled under *Settings \u2192 Behaviour*, sends a daily ping with only app version, install channel, OS, language, country, and engine setup health \u2014 **never IDs, URLs, video titles, or filenames**.",
+  privacy_3: "**Sign-ins stay partitioned.** Sessions in Explore live in an isolated browser profile on disk; Creelbox never reads, copies, or uploads them.",
+  privacy_4: "**Your library is plain files.** Queue state and profiles sit in your user data folder; delete them and Creelbox forgets. *Save diagnostics* strips your OS username/path before bundling logs.",
+  privacy_warn_title: "Account notice when using Cookies / Explore sign-in:",
+  privacy_warn_body: "Sites like YouTube may flag \u2014 and sometimes restrict \u2014 accounts whose cookies are used by download tools. If you sign in inside Explore for private or age-restricted videos, use a secondary account when possible.",
 
-  dl_macos_first_h3: "macOS first launch",
-  dl_macos_intro:
-    "Creelbox's macOS builds are ad-hoc signed but not notarized by Apple, so Gatekeeper blocks the first launch with *\"Creelbox.app\" Not Opened — Apple could not verify \"Creelbox.app\" is free of malware*. That means macOS cannot check the app with Apple, not that anything is wrong with the files. Installing with Homebrew avoids this dialog entirely. If you used the DMG, one Terminal command clears it:",
-  dl_macos_sequoia_h4: "Terminal fix for current macOS",
-  dl_macos_sequoia_intro:
-    "Use Terminal after copying Creelbox to Applications:",
-  dl_macos_sequoia_step1:
-    "Drag `Creelbox.app` from the mounted DMG into `/Applications`.",
-  dl_macos_sequoia_step2:
-    "Open Terminal and run these two commands:",
-  dl_macos_sequoia_step3:
-    "Run `open /Applications/Creelbox.app` to launch Creelbox.",
-  dl_macos_sequoia_step4:
-    "If the app path is different, replace `/Applications/Creelbox.app` with the path you installed.",
-  dl_macos_sonoma_h4: "Terminal fix for older macOS",
-  dl_macos_sonoma_step1:
-    "Drag `Creelbox.app` from the mounted DMG into `/Applications`.",
-  dl_macos_sonoma_step2:
-    "Open Terminal and remove quarantine from `/Applications/Creelbox.app`.",
-  dl_macos_sonoma_step3:
-    "Launch Creelbox from Terminal or Finder after quarantine is removed.",
-  dl_macos_damaged_h4:
-    "Gatekeeper quarantine fix",
-  dl_macos_damaged_p:
-    "The first command removes the quarantine attribute macOS attached when the file was downloaded; the second launches the app. You normally do not need `sudo`, because the copy in `/Applications` belongs to you — add it only if you get a permissions error.",
-  dl_macos_arch_note:
-    "**Apple Silicon vs Intel:** on an M-series Mac (M1 / M2 / M3 / M4), download the `arm64` DMG. On Intel Macs, download the `x64` DMG. Running the wrong build still works via Rosetta but is noticeably slower.",
+  faq_h2: "Questions",
+  faq_q1: "Do I need to install yt-dlp or FFmpeg myself?",
+  faq_a1: "No. Creelbox fetches both on first run and keeps yt-dlp current on its own. FFmpeg is installed once and kept across updates.",
+  faq_q2: "Why a browser inside a downloader?",
+  faq_a2: "Because some videos only exist for an account that can see them, and because finding a video is easier than copying its address. Signing in inside Explore means Creelbox can fetch your own private videos, Watch Later and Liked lists without you exporting a cookie file.",
+  faq_q3: "Is a second account a good idea?",
+  faq_a3: "For YouTube, yes. Heavy downloading from one account can draw attention to it. Creelbox suggests a secondary account on first use for that reason, and the choice is yours.",
+  faq_q4: "Will it break when a site changes?",
+  faq_a4: "Sometimes, briefly. yt-dlp is what adapts, and Creelbox keeps it up to date automatically, so most breakages fix themselves without an app update.",
+  faq_q5: "Why does \"Best picture\" (AV1 / VP9) sometimes not play in QuickTime or older TVs?",
+  faq_a5: "AV1 and VP9 deliver the sharpest quality at the smallest file size and play cleanly in VLC, mpv, and modern browsers. For guaranteed compatibility on older TVs, QuickTime, or video editors, pick any **Smart TV (MP4 \u00b7 H.264)** profile.",
+  faq_q6: "Can I take just the audio or avoid rate-limits on big playlists?",
+  faq_a6: "Yes \u2014 extract audio as-is or convert to MP3, M4A, Opus, WAV, or FLAC with cover art and tags embedded. For large playlists, keep **Gentle downloads** on *Balanced* or *Careful* under *Settings \u2192 Network* and keep *Downloads at once* low (1\u20132).",
+  faq_q7: "How many languages does the app speak?",
+  faq_a7: "The interface is translated into {{LANG_COUNT}} languages and follows your system by default.",
+  faq_q8: "Is this legal?",
+  faq_a8: "Downloading something you have the right to have is. Downloading something you do not is not, and no tool changes that. See the terms below.",
 
-  dl_linux_first_h3: "Linux first launch",
-  dl_linux_appimagelauncher:
-    "**Optional desktop integration:** install [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher) once, and any AppImage you double-click gets registered into your launcher menu automatically — no manual `.desktop` file needed.",
+  trouble_h2: "When something goes wrong",
+  trouble_intro: "1. **Inspect the row log:** On the *Downloads* screen, select the failed item and open the **Logs** tab in the right-hand inspector to see the exact engine message.\n2. **Save a diagnostics file:** Go to *Settings \u2192 Behaviour \u2192 Save diagnostics* to bundle versions and recent logs with your user folder path stripped.\n3. **Open an issue:** Attach that bundle on [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) so we can reproduce and fix it quickly.",
+  trouble_terminal_summary: "Launch from terminal for verbose startup logs (<code>--enable-logging --v=1</code>)",
+  trouble_logs_note: "Attach the generated file or terminal output to your issue report.",
 
-  dl_verify_h3: "Verify your download (SHA256)",
-  dl_verify_intro:
-    "Every release publishes a `SHA256SUMS` file alongside the binaries. To check that your download wasn't corrupted or tampered with in transit, hash your file locally and match the line in `SHA256SUMS`. Open the latest release page → **Assets** → download `SHA256SUMS`.",
-  dl_verify_win_label: "Windows (PowerShell or Command Prompt):",
-  dl_verify_mac_label: "macOS (Terminal):",
-  dl_verify_linux_label: "Linux (Terminal):",
-  dl_verify_vt_text:
-    "Want a third-party malware scan? Upload the file at [VirusTotal](https://www.virustotal.com). A handful of generic-heuristic flags from minor engines is normal for unsigned Electron apps; widespread detections from major engines would be a real concern.",
-
-  dl_pm_intro:
-    "Prefer a different channel? These work too, and they stay in step with every release.",
-
-  privacy_p1:
-    "Downloads are fetched directly via [yt-dlp](https://github.com/yt-dlp/yt-dlp) from YouTube to the folder you pick — nothing routed through a third-party server. Watch history, download history, URLs, and file contents stay on your device.",
-  privacy_anonymous_reports:
-    "**No tracking.** Creelbox sends only anonymous reports that help us count users and fix problems — never your links, videos, files or accounts. You control them in Settings.",
-  privacy_explore_sign_ins:
-    "Explore keeps its own sign-ins, separate from your browser, and you always sign in on the site's own page. A download uses a sign-in only for that site, reads it fresh and deletes its copy afterwards. Signing out of Explore in Settings forgets them.",
-  faq_q1: "Is it really free?",
-  faq_a1: "Yes — GPLv3 licensed, no premium tier, no feature gating.",
-  faq_q11: "How is Creelbox different from other yt-dlp GUIs?",
-  faq_a11:
-    "Most free yt-dlp GUIs are wrappers that only take a link. Creelbox adds **Explore**, a browser built into the app that opens YouTube or any other site: you browse and download without copying links, and you sign in there once to download videos your account can watch, like your private videos and your Watch Later and Liked lists, with no cookie export. See [Why Creelbox](#why).",
-  faq_q2: "What video qualities can I download?",
-  faq_a2:
-    "Anything YouTube serves: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p, plus audio-only. 60 fps and HDR streams are preserved as-is, and the step-by-step download lets you pick AV1, VP9 or H.264 at each resolution.",
-  faq_q3: "Can I extract just the audio as MP3?",
-  faq_a3:
-    "Yes. Pick *audio-only* in the format menu and choose MP3, M4A/AAC, Opus, or WAV.",
-  faq_q4: "How do I download videos that need a YouTube account?",
-  faq_a4:
-    "Sign in once in the Explore tab. Creelbox can then download videos your account can watch: your private videos, age-restricted videos if the account is age-verified, and your Watch Later and Liked lists. It uses the sign-in only when a download fails in a way an account can fix; everything else downloads as before. This is the **Explore sign-in** choice, listed first and marked Recommended in the cookie settings, and Creelbox picks it for you the first time you open Explore. yt-dlp's wiki notes that [signed-in automation can flag a Google account](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), so a secondary account is the safer choice.",
-  faq_q5: "Will it keep working when YouTube changes something?",
-  faq_a5:
-    "yt-dlp is updated automatically on launch, and Creelbox ships fixes promptly when YouTube changes something. When a download needs a sign-in, Creelbox uses your Explore sign-in if you've signed in there, and cookies from a file or your browser are available in the cookie settings.",
-  faq_q6: "What languages is Creelbox available in?",
-  faq_a6:
-    "{{LANG_COUNT}} languages, out of the box: {{LANG_NAME_LIST}}. Creelbox auto-detects your operating system's language on first launch and you can switch at any time from the language picker in the toolbar. Runtime locale JSON lives in src/shared/i18n/locales/, and translator-facing PO catalogs live in i18n/locales/ — open a PR on GitHub to contribute.",
-  faq_q7: "Do I need to install anything else?",
-  faq_a7:
-    "No. yt-dlp, ffmpeg and ffprobe are downloaded automatically on first launch and cached on your machine. After that, no extra setup is needed.",
-  faq_q8: "Can I download playlists or whole channels?",
-  faq_a8:
-    "Yes — both. Paste a playlist URL or a channel URL (e.g. `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); choose how many entries to scan, then queue the whole list or pick specific videos. Date-range filters are coming soon.",
-  faq_q9: 'macOS says "the app is damaged" — what do I do?',
-  faq_a9:
-    'That\'s macOS Gatekeeper blocking an unsigned app, not actual damage. See [macOS first launch](#macos-first-launch) for the Terminal commands that clear quarantine and launch Creelbox.',
-  faq_q10: "Is downloading YouTube videos legal?",
-  faq_a10:
-    "It depends on your country and on what you download. Download only content you own, content that is licensed for download, or content the law in your country lets you copy. You are responsible for complying with YouTube's [Terms of Service](https://www.youtube.com/t/terms) and your local copyright laws. See [Terms of use](#terms).",
-  plan_intro: "Still planned — roughly in priority order:",
-  plan_col1: "Feature",
-  plan_col2: "Description",
-  plan_r1_name: "**Playlist & channel filters**",
-  plan_r1_desc: "Date-range filters when enumerating a playlist or channel",
-  plan_r2_name: "**YouTube audio track preferences**",
-  plan_r2_desc:
-    "Set an app-wide spoken-language track preference, with per-profile overrides when YouTube offers multiple audio tracks",
-  plan_r3_name: "**Stronger retry recovery**",
-  plan_r3_desc:
-    "A new retry path for downloads interrupted by unreliable or problematic internet connections",
-  plan_r4_name: "**Full download manager drawer**",
-  plan_r4_desc:
-    "Turn the queue drawer into a fuller manager, including changing destination folders for queued items",
-  plan_r5_name: "**Scheduled downloads**",
-  plan_r5_desc: "Start a queue at a set time (overnight runs)",
-  plan_r9_name: "**AUR package**",
-  plan_r9_desc: "Install on Arch Linux and Omarchy with `yay -S creelbox-bin`",
-  plan_cta:
-    "Have a feature in mind? [Open a request](../../issues) — community input shapes priority.",
+  tech_h2: "Under the hood",
   tech_content: TECH_CONTENT,
-  support_h2: "Support Creelbox",
-  support_line: "Creelbox is free and GPLv3-licensed — no ads, no tracking, no paid tier. If it saves you time, you can support development with Bitcoin, Tron or Ethereum: the addresses are in [DONATE.md](DONATE.md), which is the only official source for them. Creelbox will never send you an address by email or direct message. Starring the repo, reporting bugs, and improving translations help just as much.",
-  tos_h2: "Terms of use",
-  tos_note:
-    "Creelbox is a tool for personal, private use only. You are solely responsible for ensuring your downloads comply with YouTube's [Terms of Service](https://www.youtube.com/t/terms) and the copyright laws of your jurisdiction. Do not use Creelbox to download, reproduce, or distribute content you do not have the right to use. The developers are not liable for any misuse.",
-  footer_credit:
-    'GPLv3 · Forked with care by <a href="https://github.com/MFayizE">@MFayizE</a> from <a href="https://github.com/Arroxy/Arroxy">Arroxy</a> by Antonio Orionus',
+
+  contrib_h2: "Contributing",
+  contrib_line: "Bug reports, translations ({{LANG_COUNT}} languages), UI polish, and pull requests are welcome. Read [`CONTRIBUTING.md`](CONTRIBUTING.md) for conventional commits, changelog fragments, English-only PR rules, and required checks, and [`AGENTS.md`](AGENTS.md) for codebase architecture.",
+
+  tos_h2: "Terms of use &amp; Licence",
+  tos_note: "Creelbox is a general-purpose desktop tool for personal use. What you download with it, and whether you have the right to, is yours to answer \u2014 including site terms and the copyright law where you live. Do not use it to copy or redistribute work you have no right to; the authors accept no liability for misuse.",
+  license_h2: "Licence",
+  license_note: "Released under the [**GNU General Public License v3.0 or later (GPLv3)**](LICENSE) \u2014 free, open source, and yours to keep. Creelbox began as a fork of a GPLv3 project by Antonio Orionus, whose copyright notices stay in `LICENSE` and `THIRD_PARTY_NOTICES.txt` as that licence requires; Creelbox is not that project, carries none of its branding, and is neither endorsed nor supported by its author. Bugs here belong in [this repository](https://github.com/MFayizE/Creelbox/issues).",
+
+  back_to_top: "\u2191 Back to top",
+  footer_credit: 'GPLv3 \u00b7 Built by <a href="https://github.com/MFayizE">@MFayizE</a>',
 };

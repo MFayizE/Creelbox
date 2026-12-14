@@ -1,11 +1,11 @@
-Arroxy — Third-party software notices
+Creelbox — Third-party software notices
 ======================================
 
-Arroxy itself is licensed under the GNU General Public License v3.0 or
-later. The third-party tools listed below are used by Arroxy. Tools 1
-and 2 are downloaded by Arroxy and invoked as separate subprocesses;
-their licenses do not propagate to Arroxy's source code.
-Libraries 3 to 5 are bundled, unmodified, into Arroxy for its optional
+Creelbox itself is licensed under the GNU General Public License v3.0 or
+later. The third-party tools listed below are used by Creelbox. Tools 1
+and 2 are downloaded by Creelbox and invoked as separate subprocesses;
+their licenses do not propagate to Creelbox's source code.
+Libraries 3 to 5 are bundled, unmodified, into Creelbox for its optional
 Explore ad blocker.
 
 -----------------------------------------------------------------------
@@ -13,10 +13,11 @@ Explore ad blocker.
 -----------------------------------------------------------------------
 License: GNU General Public License version 3 (GPLv3)
 
-FFmpeg is not included in Arroxy's installer. On first launch Arroxy
+FFmpeg is not included in Creelbox's installer. On first launch Creelbox
 downloads an approved FFmpeg package for your platform from
-https://github.com/antonio-orionus/arroxy-runtime-binaries/releases
-and keeps it across Arroxy updates.
+https://github.com/MFayizE/creelbox-runtime-binaries/releases, falling
+back to the upstream mirror it was copied from, and keeps it across
+Creelbox updates.
 
 These FFmpeg builds are configured with `--enable-gpl` and include
 GPL-licensed components (libx264, libx265, etc.). Each package contains
@@ -36,7 +37,7 @@ License: The Unlicense (public domain dedication)
 
 yt-dlp is downloaded at runtime from https://github.com/yt-dlp/yt-dlp
 (stable channel) or https://github.com/yt-dlp/yt-dlp-nightly-builds
-(nightly channel). It is not bundled with Arroxy's installer.
+(nightly channel). It is not bundled with Creelbox's installer.
 
 Full Unlicense text: https://unlicense.org/
 

@@ -1,246 +1,164 @@
 <div align="center">
-  <img src="../../build/banners/nl-69f016a0d8.jpg" alt="Plak een link of surf gewoon rond. Het URL-scherm en de ingebouwde browser van Creelbox, met een download die bezig is." width="1200" />
 
-# Creelbox
-
-> **Creelbox is a fork of [Arroxy](https://github.com/Arroxy/Arroxy), and is not Arroxy.**
-> It is not published, endorsed or supported by Arroxy's maintainer. The Arroxy name and
-> logo belong to Antonio Orionus and are not used here. Do not report Creelbox bugs to
-> the Arroxy project.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../brand/logo/wordmark-reversed.svg">
+  <source media="(prefers-color-scheme: light)" srcset="../../brand/logo/wordmark-primary.svg">
+  <img alt="Creelbox" src="../../brand/logo/wordmark-primary.svg" height="58">
+</picture>
 
 Gratis open-source downloader voor YouTube en meer dan 2000 sites, met ingebouwde browser. Voor Windows, macOS en Linux.
 
-<p>
-  <img src="https://img.shields.io/badge/Ingebouwde%20browser-30363d?style=flat" alt="Ingebouwde browser" height="22" />
-  <img src="https://img.shields.io/badge/Je%20eigen%20aanmelding-30363d?style=flat" alt="Je eigen aanmelding" height="22" />
-  <img src="https://img.shields.io/badge/Tot%208K-30363d?style=flat" alt="Tot 8K" height="22" />
-  <img src="https://img.shields.io/badge/60%20fps-30363d?style=flat" alt="60 fps" height="22" />
-  <img src="https://img.shields.io/badge/HDR-30363d?style=flat" alt="HDR" height="22" />
-  <img src="https://img.shields.io/badge/Dolby--audio-30363d?style=flat" alt="Dolby-audio" height="22" />
-  <img src="https://img.shields.io/badge/Deel%20van%20een%20video-30363d?style=flat" alt="Deel van een video" height="22" />
-  <img src="https://img.shields.io/badge/Afspeellijsten-30363d?style=flat" alt="Afspeellijsten" height="22" />
-  <img src="https://img.shields.io/badge/Shorts-30363d?style=flat" alt="Shorts" height="22" />
-  <img src="https://img.shields.io/badge/MP3-30363d?style=flat" alt="MP3" height="22" />
-  <img src="https://img.shields.io/badge/Ondertitels-30363d?style=flat" alt="Ondertitels" height="22" />
-  <img src="https://img.shields.io/badge/SponsorBlock-30363d?style=flat" alt="SponsorBlock" height="22" />
-  <img src="https://img.shields.io/badge/%2B2000%20sites-30363d?style=flat" alt="+2000 sites" height="22" />
-</p>
+**No ads. No accounts. No upsell. Nothing leaves your machine but the download itself.**
 
-[**↓ Creelbox installeren**](#install) &nbsp;·&nbsp; [**Website**](https://creelbox.com/)
+[![Release](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Build](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Licentie](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Talen](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[Eerste start op Windows](#windows-first-launch) · [Eerste start op macOS](#macos-first-launch) · [Eerste start op Linux](#linux-first-launch)
+[**↓ Creelbox installeren**](#install) &nbsp;·&nbsp; [Explore the screens](#the-four-screens) &nbsp;·&nbsp; [Build from source](#under-the-hood) &nbsp;·&nbsp; [Report an issue](https://github.com/MFayizE/Creelbox/issues)
 
-[![Release](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=blueviolet)](https://github.com/MFayizE/Creelbox/releases/latest) [![Build](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Licentie](https://img.shields.io/badge/license-GPLv3-blue) ![Talen](https://img.shields.io/badge/i18n-50_languages-blue)
+<img src="../../build/banners/nl-e9cc4fe73f.jpg" alt="Plak een link of surf gewoon rond. Het URL-scherm en de ingebouwde browser van Creelbox, met een download die bezig is." width="1200" />
 
-**Lees in:** [Afaan Oromoo](README.om.md) · [Bahasa Indonesia](README.id.md) · [Català](README.ca.md) · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Deutsch](README.de.md) · [Eesti](README.et.md) · [English](../../README.md) · [Español](README.es.md) · [Euskara](README.eu.md) · [Français](README.fr.md) · [Galego](README.gl.md) · [Hrvatski](README.hr.md) · [Italiano](README.it.md) · [Kiswahili](README.sw.md) · [Latviešu](README.lv.md) · [Lietuvių](README.lt.md) · [Magyar](README.hu.md) · **Nederlands** · [Norsk bokmål](README.nb.md) · [O'zbekcha](README.uz.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Română](README.ro.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md) · [Suomi](README.fi.md) · [Svenska](README.sv.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [አማርኛ](README.am.md) · [עברית](README.he.md) · [العربية](README.ar.md) · [اردو](README.ur.md) · [پښتو](README.ps.md) · [فارسی](README.fa.md) · [বাংলা](README.bn.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [မြန်မာဘာသာ](README.my.md) · [ខ្មែរ](README.km.md) · [Ελληνικά](README.el.md) · [Български](README.bg.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [繁體中文](README.zh-Hant.md)
-
-<table>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Main-screenshot.webp" alt="Creelbox — Quick Download home" /></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing YouTube, with the Download button for the active profile" /></td>
-  </tr>
-</table>
-
-Geen advertenties, gebruikslimieten of upsells.
-
-[![Ask a question or report a bug](https://img.shields.io/badge/Ask%20a%20question%20or%20report%20a%20bug-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/issues)
-
-Bespaart Creelbox je tijd? Met een ⭐ help je anderen het te vinden.
+[3 Ways to Pull](#three-ways-to-start-a-download) · [The 4 Screens](#the-four-screens) · [What It Fetches](#what-it-can-fetch) · [2,000+ Sites](#sites) · [Install](#install) · [Privacy](#privacy) · [FAQ](#questions) · [Build](#under-the-hood)
 
 </div>
 
-## Surf, meld je aan, download
+<details>
+<summary>🌐 Read this README in 50 languages</summary>
 
-**Plak een link of surf binnen de app.** Gebruik het tabblad Verkennen om de video, afspeellijst of het kanaal te downloaden dat je bekijkt, of klik met de rechtermuisknop op een link om die te downloaden.
+<br/>
 
-Meld je één keer aan op elke site om inhoud te downloaden waartoe je account toegang heeft, waaronder privévideo’s en de lijsten Later bekijken en Video's die ik leuk vind. Je hoeft geen cookies te exporteren. [Meer over Verkennen](#why-explore).
+[Afaan Oromoo](README.om.md) · [Bahasa Indonesia](README.id.md) · [Català](README.ca.md) · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Deutsch](README.de.md) · [Eesti](README.et.md) · [English](../../README.md) · [Español](README.es.md) · [Euskara](README.eu.md) · [Français](README.fr.md) · [Galego](README.gl.md) · [Hrvatski](README.hr.md) · [Italiano](README.it.md) · [Kiswahili](README.sw.md) · [Latviešu](README.lv.md) · [Lietuvių](README.lt.md) · [Magyar](README.hu.md) · **Nederlands** · [Norsk bokmål](README.nb.md) · [O'zbekcha](README.uz.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Română](README.ro.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md) · [Suomi](README.fi.md) · [Svenska](README.sv.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [አማርኛ](README.am.md) · [עברית](README.he.md) · [العربية](README.ar.md) · [اردو](README.ur.md) · [پښتو](README.ps.md) · [فارسی](README.fa.md) · [বাংলা](README.bn.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [မြန်မာဘာသာ](README.my.md) · [ខ្មែរ](README.km.md) · [Ελληνικά](README.el.md) · [Български](README.bg.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [繁體中文](README.zh-Hant.md)
 
-_Laatst bijgewerkt: 2026-12-12._
-
-> 🌐 Deze vertaling is tot stand gekomen met behulp van AI. De [Engelse README](../../README.md) is de leidende bron. Een fout gevonden? [Open een PR](../../../../pulls).
-
----
-
-## Inhoud
-
-- [✨ Functies](#features)
-- [📥 Installatie en eerste start](#install)
-  - [Eerste start op Windows](#windows-first-launch)
-  - [Eerste start op macOS](#macos-first-launch)
-  - [Waarom je een waarschuwing kunt zien](#why-warning)
-  - [Eerste start op Linux](#linux-first-launch)
-  - [Controleer je download (SHA256)](#verify)
-- [⚖️ Waarom Creelbox](#why)
-- [🔒 Privacy](#privacy)
-- [❓ Veelgestelde vragen](#faq)
-- [🗺️ Roadmap](#roadmap)
-- [💖 Steun Creelbox](#support)
-- [🛠️ Gebouwd met](#tech)
-- [📜 Gebruiksvoorwaarden](#terms)
+</details>
 
 ---
 
-## <a id="features"></a>✨ Functies
+## <a id="three-ways-to-start-a-download"></a>Three ways to start a download
 
-<table align="center" width="100%">
+| 📋 Paste a link | 🧭 Browse to it | ⚡ Use the hotkey |
+| :--- | :--- | :--- |
+| Copy an address anywhere and Creelbox has it waiting when you switch back. One click sends it straight to the queue with your active profile; one more opens the step-by-step format picker. | **Explore** is a real multi-tab browser built right into the app. Find a video the way you normally would, click **Download**, right-click any link, or grab multiple streams via the page detector. | Press the global shortcut (`Ctrl+Shift+D` / `Cmd+Shift+D`) from any app to queue whatever link is on your clipboard without switching windows, so downloads start while you keep reading. |
+
+## <a id="the-four-screens"></a>The four screens
+
+<table>
   <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Explore-browsing-screenshot.webp" alt="Creelbox — Explore tab browsing a video page, with the Download button for the active profile" width="760" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Verkennen</b><br/>Surf op YouTube of een andere site in Creelbox en download de pagina waar je bent met je actieve profiel</sub></td>
+    <td width="50%" valign="top">
+      <h3>1. URL — Single links & batches</h3>
+      <p>Paste one link and Creelbox reads what is actually there — a single video, playlist, channel, or live stream — and offers the choices that fit. Paste several links at once and duplicates are cleaned automatically.</p>
+      <img src="../../build/screenshots/nl/Main-screenshot.webp" alt="Creelbox — URL stream deck with link ready to download" />
+    </td>
+    <td width="50%" valign="top">
+      <h3>2. Explore — Built-in live browser</h3>
+      <p>A real browser with live tabs: leave a tab and return to find it still scrolled and playing. Sign in once here to fetch private or member videos with no cookie file to export, plus a stream detector for the current page.</p>
+      <img src="../../build/screenshots/nl/Explore-browsing-screenshot.webp" alt="Creelbox — Explore built-in browser" />
+    </td>
   </tr>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Explore-screenshot.webp" alt="Creelbox — Explore first-run screen recommending a secondary account" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Eerste scherm van Verkennen</b><br/>Een kort overzicht van Verkennen, en waarom een tweede account de veiligere aanmelding is</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Downloads-attention-screenshot.webp" alt="Creelbox — Downloads with a link preparing, a failed link offering Sign in in Explore, and a playlist waiting for a choice" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Downloads laat zien wat jou nodig heeft</b><br/>Links worden op de achtergrond voorbereid; een mislukte biedt zijn oplossing aan, een lange afspeellijst wacht op jouw keuze</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Part-of-video-screenshot.webp" alt="Creelbox — Part of a video: a range bar with start and end times, chapter chips and an exact-cut option" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Download slechts een deel van een video</b><br/>Kies een begin en einde, of een hoofdstuk — Creelbox slaat alleen dat bereik op</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/8K-HDR-video-screenshot.webp" alt="Creelbox — Format screen for an 8K HDR 60 fps video: AV1 and VP9 in HDR10 and SDR, H.264 up to 1080p, Dolby, AAC and Opus audio" width="560" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>8K HDR met 60 fps</b><br/>Elke resolutie, codec en HDR-stream die een video biedt, naast elkaar</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Profile-editor-screenshot.webp" alt="Creelbox — Profile editor with file type, resolution, subtitles, destination, filename template and output options" width="680" /><br/><img src="https://img.shields.io/badge/NEW-blueviolet?style=flat-square" alt="New" /> <sub><b>Profieleditor</b><br/>Stem een profiel af: bestandstype, resolutie, ondertitels, bestemming, sjabloon voor bestandsnaam en meer</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Themes-screenshot.webp" alt="Creelbox — the main screen side by side in dark and light" width="760" /><br/><sub><b>Donker of licht, glas of effen</b><br/>Vier uiterlijken om uit te kiezen: glazen panelen boven een bewegende hemel of rustige effen vlakken, elk in donker en licht</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top" align="center"><img src="../../build/screenshots/en/Per-item-playlist-profiles-screenshot.webp" alt="Creelbox — Per-item playlist profiles" width="760" /><br/><sub><b>Profielen per afspeellijstitem</b><br/>Geef elke video een eigen profiel — archiveer sommige in 4K, bewaar de rest alleen als audio</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Main-screenshot.webp" alt="Creelbox — Quick Download home" /><br/><sub><b>Startscherm Snel downloaden</b><br/>Plak een URL en haal hem direct binnen met je actieve profiel</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Download-profiles-screenshot.webp" alt="Creelbox — Download profiles" /><br/><sub><b>Herbruikbare downloadprofielen</b><br/>Sla voorinstellingen voor formaat, kwaliteit en uitvoer op — hergebruik ze per download</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Multi-lang-audio-support-screenshot.webp" alt="Creelbox — Multi-language audio" /><br/><sub><b>Audiotracks in meerdere talen</b><br/>Kies de exacte audiotaal die een video meelevert</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Dolby-audio-support-screenshot.webp" alt="Creelbox — Surround / Dolby audio" /><br/><sub><b>Surround- / Dolby-audio</b><br/>5.1- en Dolby-tracks worden gedetecteerd en behouden</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Bulk-urls-mode-screenshot.webp" alt="Creelbox — Bulk URL mode" /><br/><sub><b>Modus Meerdere URL’s</b><br/>Plak een lijst, verwijder automatisch duplicaten en zet ze allemaal tegelijk in de wachtrij</sub></td>
-    <td width="50%" valign="top" align="center"><img src="../../build/screenshots/en/Downloading-in-parallel-screenshot.webp" alt="Creelbox — Parallel download queue" /><br/><sub><b>Parallelle downloadwachtrij</b><br/>Meerdere downloads tegelijk met live voortgang</sub></td>
+    <td width="50%" valign="top">
+      <h3>3. Downloads — Queue & inspector</h3>
+      <p>Everything in flight and finished, as a sortable/searchable table or spacious cards. Filter by status, type, or site; batch-act on ticked rows; inspect written files, paths, and raw logs in the side panel.</p>
+      <img src="../../build/screenshots/nl/Downloading-in-parallel-screenshot.webp" alt="Creelbox — Downloads queue and live inspector" />
+    </td>
+    <td width="50%" valign="top">
+      <h3>4. Profiles — Saved download recipes</h3>
+      <p>A profile is a saved answer to <em>"how should this be downloaded?"</em> — resolution, codec, subtitles, SponsorBlock, folder, and filename. Pin up to 5 to the URL Quick Bar or assign per playlist item.</p>
+      <img src="../../build/screenshots/nl/Download-profiles-screenshot.webp" alt="Creelbox — Download Profiles studio" />
+    </td>
   </tr>
 </table>
 
-<details open>
-<summary><strong>🧭 Verkennen: surf op het web in Creelbox</strong></summary>
-
-- **Tabblad Verkennen** — surf op YouTube of een andere site in Creelbox en download wat je vindt zonder links te kopiëren. **Downloaden · *je profiel*** zet de video, afspeellijst of het kanaal waar je naar kijkt in de wachtrij; met de pijl ernaast wissel je van profiel en de toverstaf opent de stapsgewijze download om formaten, ondertitels en meer te kiezen
-- **Klik met rechts om te downloaden** — klik met rechts op een video-, afspeellijst- of kanaallink in Verkennen om te downloaden met je profiel, kies een ander profiel bij **Downloaden met**, open de stapsgewijze download of kopieer de link. Je hoeft niet eerst elke video te openen
-- **Compacte weergave** — met één klik in de werkbalk van Verkennen verhuizen de tabbladen van Creelbox daarheen en krijgt de pagina meer ruimte
-- **Adresbalk** — typ om op YouTube te zoeken, of voer een willekeurig webadres in om die site te openen
-- **Downloads waarvoor een account nodig is** — meld je één keer aan in Verkennen en Creelbox kan video’s downloaden die je account kan bekijken: je privévideo’s, video’s met leeftijdsbeperking als het account leeftijdsgeverifieerd is, en je lijsten Later bekijken en Leuk gevonden. Meld je daar ook aan bij andere sites, dan gebruiken hun downloads die aanmelding wanneer dat nodig is. Creelbox downloadt eerst nog steeds afgemeld en gebruikt je aanmelding in Verkennen alleen wanneer een download mislukt op een manier die een account kan oplossen
-- **Gebruik een tweede account** — het eerste scherm van Verkennen legt uit waarom: downloaden met een account brengt enig risico mee dat dat account wordt beperkt. Meld je wanneer je wilt af bij Verkennen via Instellingen om je aanmeldingen te vergeten
-- **Advertentieblokkering** — standaard uit. Met één klik op het schild in de werkbalk van Verkennen worden advertenties en trackers op de pagina’s geblokkeerd, zonder gevolgen voor downloads. YouTube kan bij aangemelde accounts bezwaren hebben tegen advertentieblokkers
-
-</details>
-
 <details>
-<summary><strong>🎞️ Kwaliteit en formaten</strong></summary>
+<summary>📸 More screenshots — Bulk URLs, Profile editor, Explore sign-in, 8K HDR, Trimming & Themes</summary>
 
-- Tot **8K (4320p)**, 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p
-- **Hoge framerate en HDR** ongewijzigd behouden — 60 fps, HDR10
-- **Audio** — exporteer alleen audio als MP3, M4A/AAC, Opus of WAV. Kies bij interactieve downloads de oorspronkelijke surround-/Dolby-tracks van de bron (AC-3, E-AC-3, 5.1, DRC) wanneer beschikbaar, of stel een algemene standaard **Surround / Dolby verkiezen** in
-- **Profielen met een doel** — *Beste beeld* (AV1 · VP9) of *Smart-tv* (MP4 · H.264), opgeslagen als Automatisch, MP4, MKV of WebM zonder opnieuw te coderen. HDR is *Automatisch* (alleen wanneer je scherm het kan tonen), *SDR* of *HDR*
-- **Elke codec bij elke resolutie** — de stapsgewijze download toont AV1, VP9 en H.264 naast elkaar bij elke resolutie, zodat je kunt kiezen wat je tv of editor afspeelt
-- **Weet wat een stream echt is** — formaten die YouTube met AI heeft opgeschaald, met AI nagesynchroniseerde audiotalen, streams met verbeterde bitrate, 360°-video’s en beschadigde of van watermerk voorziene kopieën worden gemarkeerd. Profielen slaan met AI opgeschaalde streams over, tenzij je ze toestaat
+<br/>
 
-</details>
-
-<details>
-<summary><strong>🛡️ Privacy en controle</strong></summary>
-
-- 100% lokale verwerking — downloads gaan rechtstreeks van YouTube naar je schijf
-- **Open source** — elke regel controleerbaar, GPLv3-licentie
-- Bestanden worden direct opgeslagen in de map die je kiest
-
-</details>
-
-<details>
-<summary><strong>⚡ Werkwijze</strong></summary>
-
-- **Algemene downloadsneltoets** — kopieer een link in een willekeurige app en druk op `Ctrl+Shift+D` (`Cmd+Shift+D` op macOS); Creelbox zet hem met je actieve profiel in de wachtrij zonder het venster te openen, en een melding bevestigt dit. Standaard aan, aanpasbaar
-- **Flexibele startmodi** — kies een begeleide enkele download, een kiezer voor afspeellijsten/kanalen, meerdere URL’s plakken, Snel downloaden met opgeslagen standaarden, of surf en download vanuit Verkennen
-- **Centrale downloadwachtrij** — elke enkele, afspeellijst-, bulk- of snelle taak komt op één plek terecht voor voortgang, pauzeren, hervatten, annuleren, opnieuw proberen en prioriteitsbeheer
-- **Klembordbewaking** — kopieer een videolink en die vult het URL-veld in zodra je terugkomt in Creelbox, met **Ongedaan maken** als je het niet zo bedoelde. Terwijl Creelbox bezig is, wacht de link tot je terug bent op het tabblad met de URL (schakel het uit in Instellingen)
-- **URL’s automatisch opschonen** — verwijdert trackingparameters (`si`, `pp`, `utm_*`, `fbclid`, `gclid`) en pakt `youtube.com/redirect`-links uit
-- **Systeemvakmodus** — als je het venster sluit, blijven downloads op de achtergrond doorlopen
-- **50 talen** — detecteert automatisch de systeemtaal, op elk moment te wisselen
-- **Synchronisatie van afspeellijsten** — scan een afspeellijst opnieuw ten opzichte van een lokale map om reeds gedownloade video’s over te slaan; genereert een `.m3u`-afspeellijstbestand dat wordt bijgewerkt terwijl elke video wordt gedownload
-- **Snelheids- en tempobesturing** — beperk de downloadbandbreedte, stel in hoeveel delen van een video tegelijk worden gedownload en voeg verzoekvertragingen toe met voorinstellingen (*Uit · Gebalanceerd · Voorzichtig · Aangepast*)
-- **Sjablonen voor bestandsnamen** — geef downloads een naam zoals jij wilt met `{title}`, `{uploader}`, `{id}`, `{date}`, `{year}`, `{resolution}`, `{site}`, `{categories}`, `{artist}`, `{album}`, `{track}` en `{playlist_index}`, algemeen of per downloadprofiel
-- **Downloads tegelijk en automatisch opnieuw proberen** — kies hoeveel downloads uit de wachtrij tegelijk lopen en laat Creelbox een download opnieuw proberen die een netwerk- of serverprobleem had, met steeds langere wachttijd voor elke poging
-- **Profielen per afspeellijstitem** — wijs elke video in een afspeellijst een eigen downloadprofiel toe in plaats van één instelling voor de hele lijst, zodat je in één keer sommige in volle kwaliteit kunt archiveren en de rest alleen als audio kunt opslaan
-- **Snel downloaden werkt op de achtergrond** — de link verschijnt meteen in Downloads en wordt daar voorbereid, een melding met **Bekijken** bevestigt dit en het URL-veld wordt leeggemaakt voor de volgende link. Start er zoveel als je wilt terwijl eerdere worden voorbereid
-- **Downloads laat zien wat jou nodig heeft** — als Creelbox een link niet kan lezen, legt de rij uit waarom en biedt de oplossing aan: Opnieuw proberen, cookies inschakelen of aanmelden in Verkennen. Met cookies uit probeert **Aanmelden via Verkennen** het voor je opnieuw zodra je bent aangemeld. Een afspeellijst die langer is dan je laadlimiet wacht op zijn rij tot je alles, de eerste of een controle kiest. Het tabblad Downloads telt de rijen die op jou wachten
-- **Download slechts een deel van een video** — kies een begin en einde, of een hoofdstuk, op het scherm Formaat en Creelbox slaat alleen dat bereik op, met het bereik achter de video-id in de naam. Knippen gebeurt op het dichtstbijzijnde keyframe; schakel exact knippen in om opnieuw te coderen
-- **Voltooide downloads verwijderen** — optioneel: een voltooide download verdwijnt 5 seconden later uit de lijst. De bestanden blijven op schijf staan en mislukte downloads blijven in de lijst
-- **Grootte en Ontbreekt in Downloads** — een sorteerbare kolom **Grootte** toont hoeveel ruimte elke download inneemt en **Ontbreekt** markeert bestanden die buiten Creelbox zijn verplaatst of verwijderd
-- **Aurora of Minimal, donker of licht** — glazen panelen boven een bewegende hemel, of rustige effen vlakken; wissel via de voettekst. Computers zonder grafische versnelling krijgen automatisch Minimal
-- **Mac-menubalk** — open op macOS Instellingen (`Cmd+,`), stel de downloadsnelheidslimiet in, wissel van stijl en thema, en open logboeken of sla een diagnosebestand op via de menubalk
-- **Wijzig een profiel vanuit elke download** — pas een download aan en werk daarna het profiel bij waarmee hij begon (met een voorbeeld van wat er verandert) of sla de instellingen op als nieuw profiel. Bij het wisselen van profiel wordt gevraagd of je je wijzigingen wilt behouden
-
-</details>
-
-<details>
-<summary><strong>📝 Ondertitels en nabewerking</strong></summary>
-
-- **Ondertitels** in SRT, VTT of ASS — handmatig of automatisch gegenereerd, in elke beschikbare taal
-- Opslaan naast de video, insluiten in `.mkv` of ordenen in een submap `Subtitles/`
-- **Batches met alleen ondertitels** — plak een lijst met URL’s of open een afspeellijst, kies Ondertitels en krijg alleen de ondertitelbestanden van elke video
-- **SponsorBlock** — sponsors, intro’s, outro’s en eigen promoties overslaan of als hoofdstuk markeren
-- **Ingesloten metagegevens** — titel, uploaddatum, kanaal, beschrijving, miniatuur en hoofdstukmarkeringen worden in het bestand geschreven
+<table>
+  <tr>
+    <td width="33.3%" align="center" valign="top">
+      <img src="../../build/screenshots/nl/Bulk-urls-mode-screenshot.webp" alt="Bulk URLs batch rows" /><br/>
+      <sub>Bulk URLs batch rows</sub>
+    </td>
+    <td width="33.3%" align="center" valign="top">
+      <img src="../../build/screenshots/nl/Profile-editor-screenshot.webp" alt="Profile editor & filename tokens" /><br/>
+      <sub>Profile editor & filename tokens</sub>
+    </td>
+    <td width="33.3%" align="center" valign="top">
+      <img src="../../build/screenshots/nl/Explore-screenshot.webp" alt="Explore sign-in safety guidance" /><br/>
+      <sub>Explore sign-in safety guidance</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="33.3%" align="center" valign="top">
+      <img src="../../build/screenshots/nl/8K-HDR-video-screenshot.webp" alt="8K HDR & codec selection" /><br/>
+      <sub>8K HDR & codec selection</sub>
+    </td>
+    <td width="33.3%" align="center" valign="top">
+      <img src="../../build/screenshots/nl/Multi-lang-audio-support-screenshot.webp" alt="Multi-language audio tracks" /><br/>
+      <sub>Multi-language audio tracks</sub>
+    </td>
+    <td width="33.3%" align="center" valign="top">
+      <img src="../../build/screenshots/nl/Part-of-video-screenshot.webp" alt="Range slider & chapter clips" /><br/>
+      <sub>Range slider & chapter clips</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="../../build/screenshots/nl/Per-item-playlist-profiles-screenshot.webp" alt="Per-item playlist profile overrides" /><br/>
+      <sub>Per-item playlist profile overrides</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="../../build/screenshots/nl/Themes-screenshot.webp" alt="Dark & Light themes" /><br/>
+      <sub>Dark & Light themes</sub>
+    </td>
+  </tr>
+</table>
 
 </details>
 
-<details>
-<summary><strong>🌐 YouTube + 2000 sites</strong></summary>
+## <a id="what-it-can-fetch"></a>What it can fetch
 
-- **YouTube, volledig** — Video’s, Shorts, kanalen, afspeellijsten, YouTube Music en podcasts worden als volwaardige bronnen behandeld
-- **2000+ andere sites** via yt-dlp — Twitch, TikTok, Dailymotion, VK, SoundCloud, Bandcamp, archive.org, Streamable en nog veel meer
-- **Alleen audio en ondertitels** werken op elke ondersteunde site, niet alleen op YouTube
-- Als een site verandert, brengt yt-dlp wekelijks oplossingen uit en werkt Creelbox het programma bij het opstarten automatisch bij
+| 🎬 Picture and sound | 🎯 Choosing what to take | 📁 Where it goes |
+| :--- | :--- | :--- |
+| • Up to **8K (4320p) / 4K HDR10** at 60 fps or compact 480p–720p<br/>• **Best picture (AV1 · VP9)** or **Smart TV (MP4 · H.264)**<br/>• Skips YouTube **AI-upscaled** streams by default<br/>• Compatible stereo, **Surround / Dolby** audio & multi-language tracks<br/>• **Audio only** (kept as-is or MP3, M4A, Opus, WAV, FLAC) & subtitles only | • Single videos, Mixes, playlists, channels & live streams<br/>• Pick ranges (e.g., `1–10`), chapters, frame-exact trims or specific tracks<br/>• **Assign different profiles per playlist item**<br/>• **SponsorBlock** — mark as chapters or cut 7 segment categories<br/>• Embed chapters, metadata, cover art & `.m3u` playlists | • Global destination or per-profile folder overrides<br/>• Automatic profile & playlist subfolders with `.m3u` lists<br/>• **14 filename tokens** (`{title}`, `{uploader}`, `{id}`, `{date}`, `{resolution}`, `{playlist_index}`…)<br/>• Use `/` in templates to auto-sort into nested folders<br/>• Gentle request pacing & speed caps to prevent rate-limits |
 
-</details>
+## <a id="sites"></a>Sites
 
----
+Creelbox downloads from **YouTube** and **2,000+ other video, audio, and broadcast sites** — including Vimeo, Twitch, SoundCloud, Bandcamp, Reddit, Dailymotion, and PeerTube. Powered by runtime-managed `yt-dlp` and `FFmpeg` engines that update automatically inside the app with zero command-line setup.
 
 ## <a id="install"></a>📥 Installatie en eerste start
 
 **Vereisten:** Windows 10/11 · macOS 13+ (Intel of Apple Silicon) · Linux (AppImage, Flatpak of tar.gz).
 
-**Windows** — download the installer or the portable build from [the latest release](https://github.com/MFayizE/Creelbox/releases/latest).
+| Platform | Directe download | Notes |
+| :--- | :--- | :--- |
+| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Standard NSIS installer (`Setup.exe`) or zero-install Portable (`.exe`). |
+| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Drag to `Applications` (Apple Silicon & Intel), or install via Homebrew cask. |
+| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), Flatpak bundle, or portable `.tar.gz` archive. |
+| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**Alle releasebestanden →**](https://github.com/MFayizE/Creelbox/releases/latest) |
 
-**macOS**
+<details>
+<summary><strong>Homebrew & one-line shell installer commands</strong></summary>
+
+<br/>
 
 ```bash
+# macOS (Homebrew)
 brew install --cask MFayizE/creelbox/creelbox
-```
 
-**Linux**
-
-AppImage:
-
-```bash
+# Linux — AppImage
 curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
-```
 
-Flatpak:
-
-```bash
+# Linux — Flatpak
 curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
 Builds zijn alleen voor x86_64. Geen `curl`? Vervang `curl -fsSL` door `wget -qO-`.
 
-| Platform | Directe download |
-| --- | --- |
-| Windows | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) |
-| macOS | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) |
-| Linux | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) |
-| Verify | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) |
-
-[**Alle releasebestanden →**](https://github.com/MFayizE/Creelbox/releases/latest)
+</details>
 
 <details>
-<summary><strong><a id="windows-first-launch"></a>🪟 Eerste start op Windows</strong></summary>
+<summary><strong><a id="windows-first-launch"></a>Eerste start op Windows</strong></summary>
+
+<br/>
 
 Bij de eerste start zie je mogelijk **„Windows heeft uw pc beveiligd”** of **„Onbekende uitgever”**. Dit geldt voor zowel `Creelbox-win-x64-Setup.exe` als `Creelbox-win-x64-Portable.exe`. Creelbox is gratis en open source en de Windows-builds zijn niet ondertekend met een betaald certificaat, daarom markeert SmartScreen ze. Het betekent **niet** automatisch dat Creelbox onveilig is. Om door te gaan:
 
@@ -249,272 +167,127 @@ Bij de eerste start zie je mogelijk **„Windows heeft uw pc beveiligd”** of *
   <img src="../../build/win-smartscreen-run-anyway.png" width="46%" alt="SmartScreen-dialoog na het uitklappen van Meer info, met de knop „Toch uitvoeren”" />
 </div>
 
-1. Klik op **Meer info**.
-2. Klik op **Toch uitvoeren**.
-
-#### Als Windows Defender het bestand markeert of verwijdert
-
-De heuristiek van Defender markeert niet-ondertekende NSIS-installatieprogramma’s en draagbare Electron-apps soms als verdacht. Als Defender `Creelbox-win-x64-Setup.exe` of `Creelbox-win-x64-Portable.exe` in quarantaine plaatst, herstel het dan via **Windows-beveiliging → Virus- en bedreigingsbeveiliging → Beveiligingsgeschiedenis** en voeg het uitvoerbare bestand van Creelbox daarna toe als toegestaan item onder **Instellingen beheren → Uitsluitingen toevoegen of verwijderen**. Net als bij SmartScreen is de oorzaak de ontbrekende uitgeversondertekening, niet gedetecteerde malware.
-
-> Download Creelbox alleen van de officiële GitHub Releases-pagina. Als je het bestand van een andere website hebt of iemand het naar je heeft gestuurd, verwijder het dan en download een nieuwe kopie van de officiële bron. De broncode is openbaar, dus je kunt hem inspecteren of Creelbox desgewenst zelf bouwen.
-
 </details>
 
 <details>
-<summary><strong><a id="macos-first-launch"></a>🍎 Eerste start op macOS</strong></summary>
+<summary><strong><a id="macos-first-launch"></a>Eerste start op macOS</strong></summary>
 
-De macOS-builds van Creelbox zijn ad-hoc ondertekend maar niet door Apple genotariseerd, dus Gatekeeper blokkeert de eerste start met *„Creelbox.app” is niet geopend — Apple kan niet controleren of „Creelbox.app” vrij is van malware*. Dat betekent dat macOS de app niet bij Apple kan controleren, niet dat er iets mis is met de bestanden. Installeren met Homebrew voorkomt deze dialoog volledig. Als je de DMG hebt gebruikt, lost één Terminal-opdracht het op:
+<br/>
 
-1. Sleep `Creelbox.app` uit de gekoppelde DMG naar `/Applications`.
-2. Open Terminal en voer deze twee opdrachten uit:
+The Homebrew cask handles this for you. If you downloaded the `.dmg` directly, macOS will say the app cannot be checked; open it from Finder with **Control-click → Open**, or clear the quarantine flag:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/Creelbox.app
-open /Applications/Creelbox.app
 ```
 
-De eerste opdracht verwijdert het quarantaineattribuut dat macOS bij het downloaden aan het bestand koppelde; de tweede start de app. Normaal heb je geen `sudo` nodig, omdat de kopie in `/Applications` van jou is — voeg het alleen toe als je een rechtenfout krijgt.
-
-**Apple Silicon versus Intel:** download op een Mac uit de M-serie (M1 / M2 / M3 / M4) de `arm64`-DMG. Download op Intel-Macs de `x64`-DMG. De verkeerde build werkt nog via Rosetta, maar is merkbaar trager.
-
-> macOS-builds worden via CI op Apple Silicon- en Intel-runners gemaakt. Loop je tegen problemen aan, [open dan een issue](../../../../issues) — feedback van macOS-gebruikers bepaalt actief de macOS-testcyclus.
-
 </details>
 
 <details>
-<summary><strong><a id="why-warning"></a>⚠️ Waarom je een waarschuwing kunt zien</strong></summary>
+<summary><strong><a id="linux-first-launch"></a>Eerste start op Linux</strong></summary>
 
-Creelbox is open source met een GPLv3-licentie. De Windows- en macOS-builds zijn **niet ondertekend** — een Apple Developer ID en Windows EV-codeondertekeningscertificaten kosten elk honderden dollars per jaar, wat een indieproject uit eigen zak betaalt. Zonder die handtekeningen waarschuwen Windows SmartScreen en macOS Gatekeeper je bij de eerste start. De waarschuwingen betekenen dat *je besturingssysteem de uitgever niet herkent* — ze betekenen niet dat Creelbox malware is.
+<br/>
 
-Drie manieren om Creelbox zelf te controleren, in oplopende striktheid:
-
-- **Lees de broncode.** Elke regel staat op [GitHub](https://github.com/MFayizE/Creelbox) en je kunt [hem zelf bouwen](#tech).
-- **Controleer de SHA256.** Vergelijk je bestand met de gepubliceerde [`SHA256SUMS`](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) — zie hieronder [Controleer je download](#verify).
-- **Voer een scan door een derde partij uit.** Upload het bestand naar [VirusTotal](https://www.virustotal.com).
-
-</details>
-
-<details>
-<summary><strong><a id="linux-first-launch"></a>🐧 Eerste start op Linux</strong></summary>
-
-AppImages draaien direct — geen installatie. Je hoeft het bestand alleen als uitvoerbaar te markeren.
-
-**Bestandsbeheer:** klik met rechts op de `.AppImage` → **Eigenschappen** → **Rechten** → schakel **Bestand uitvoeren als programma toestaan** in en dubbelklik daarna.
-
-**Terminal:**
+The AppImage needs the executable bit (`chmod +x`). Flatpak and tar.gz builds run as they are. On Wayland, Creelbox uses the portal for file dialogs.
 
 ```bash
 chmod +x Creelbox-linux-x64.AppImage
 ./Creelbox-linux-x64.AppImage
 ```
 
-Als starten nog steeds mislukt, voer het dan uit zonder te koppelen — geen FUSE-pakket nodig:
+</details>
 
-```bash
-./Creelbox-linux-x64.AppImage --appimage-extract-and-run
-```
+## <a id="privacy"></a>Privacy
 
-**Optionele desktopintegratie:** installeer eenmalig [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher), en elke AppImage waarop je dubbelklikt wordt automatisch in je startmenu geregistreerd — geen handmatig `.desktop`-bestand nodig.
+> [!TIP]
+> **Local-first by design.** Creelbox has no user accounts, no ads, and no tracking. Your downloads, profiles, and Explore browser sessions stay strictly on your own machine.
 
-**Gewoon tarball (geen FUSE, geen installatie):**
+- **Nothing leaves without asking.** The only traffic Creelbox makes by default is to the sites you point it at, and to GitHub for its own updates and runtime `yt-dlp` / `FFmpeg` tools.
+- **Optional anonymous heartbeat (off by default):** If enabled under *Settings → Behaviour*, sends a daily ping with only app version, install channel, OS, language, country, and engine setup health — **never IDs, URLs, video titles, or filenames**.
+- **Sign-ins stay partitioned.** Sessions in Explore live in an isolated browser profile on disk; Creelbox never reads, copies, or uploads them.
+- **Your library is plain files.** Queue state and profiles sit in your user data folder; delete them and Creelbox forgets. *Save diagnostics* strips your OS username/path before bundling logs.
 
-De `.tar.gz`-build is dezelfde app zonder de AppImage-verpakking — pak hem ergens uit en voer hem uit. Geen installatieprogramma en geen FUSE-pakket nodig.
+> [!WARNING]
+> **Account notice when using Cookies / Explore sign-in:** Sites like YouTube may flag — and sometimes restrict — accounts whose cookies are used by download tools. If you sign in inside Explore for private or age-restricted videos, use a secondary account when possible.
 
-```bash
-tar xzf Creelbox-linux-x64.tar.gz
-./Creelbox-linux-x64/creelbox
-```
+## <a id="questions"></a>Veelgestelde vragen
 
-**De Linux-downloads op de releasepagina zijn alleen voor x86_64.** Op ARM64-machines (Raspberry Pi, Asahi Linux) installeert de Flatpak nog wel, maar mislukt het starten met `bwrap: execvp ldconfig: Exec format error`.
+<details><summary><strong>Blijft het werken als YouTube iets verandert?</strong></summary>
+
+<br/>yt-dlp wordt bij het opstarten automatisch bijgewerkt en Creelbox brengt snel oplossingen uit als YouTube iets verandert. Wanneer een download een aanmelding nodig heeft, gebruikt Creelbox je aanmelding in Verkennen als je daar bent aangemeld, en cookies uit een bestand of je browser zijn beschikbaar in de cookie-instellingen.
 
 </details>
 
+<details><summary><strong>In welke talen is Creelbox beschikbaar?</strong></summary>
+
+<br/>50 talen, kant-en-klaar: Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文. Creelbox detecteert bij de eerste start automatisch de taal van je besturingssysteem en je kunt op elk moment wisselen via de taalkiezer in de werkbalk. De JSON-bestanden voor de runtime-taal staan in src/shared/i18n/locales/ en de PO-catalogi voor vertalers staan in i18n/locales/ — open een PR op GitHub om bij te dragen.
+
+</details>
+
+<details><summary><strong>Welke videokwaliteiten kan ik downloaden?</strong></summary>
+
+<br/>Alles wat YouTube aanbiedt: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p, plus alleen audio. 60 fps- en HDR-streams blijven ongewijzigd behouden, en met de stapsgewijze download kies je AV1, VP9 of H.264 bij elke resolutie.
+
+</details>
+
+<details><summary><strong>Is het echt gratis?</strong></summary>
+
+<br/>Ja — GPLv3-licentie, geen premiumabonnement, geen beperking van functies.
+
+</details>
+
+<details><summary><strong>Kan ik alleen de audio als MP3 extraheren?</strong></summary>
+
+<br/>Ja. Kies *alleen audio* in het formaatmenu en kies MP3, M4A/AAC, Opus of WAV.
+
+</details>
+
+<details><summary><strong>Hoe download ik video’s waarvoor een YouTube-account nodig is?</strong></summary>
+
+<br/>Meld je één keer aan op het tabblad Verkennen. Creelbox kan dan video’s downloaden die je account kan bekijken: je privévideo’s, video’s met leeftijdsbeperking als het account leeftijdsgeverifieerd is, en je lijsten Later bekijken en Leuk gevonden. Het gebruikt de aanmelding alleen wanneer een download mislukt op een manier die een account kan oplossen; al het andere downloadt zoals voorheen. Dit is de keuze **Aanmelding in Verkennen**, die in de cookie-instellingen als eerste staat en als Aanbevolen is gemarkeerd, en Creelbox kiest die voor je wanneer je Verkennen voor het eerst opent. De wiki van yt-dlp merkt op dat [geautomatiseerd aanmelden een Google-account kan markeren](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), dus een tweede account is de veiligere keuze.
+
+</details>
+
+<details><summary><strong>Moet ik nog iets anders installeren?</strong></summary>
+
+<br/>Nee. yt-dlp, ffmpeg en ffprobe worden bij de eerste start automatisch gedownload en op je computer in de cache bewaard. Daarna is geen extra installatie nodig.
+
+</details>
+
+<details><summary><strong>Kan ik afspeellijsten of hele kanalen downloaden?</strong></summary>
+
+<br/>Ja — allebei. Plak een URL van een afspeellijst of kanaal (bijv. `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); kies hoeveel items er gescand worden en zet daarna de hele lijst in de wachtrij of kies specifieke video’s. Filters op datumbereik komen binnenkort.
+
+</details>
+
+## <a id="when-something-goes-wrong"></a>When something goes wrong
+
+1. **Inspect the row log:** On the *Downloads* screen, select the failed item and open the **Logs** tab in the right-hand inspector to see the exact engine message.
+2. **Save a diagnostics file:** Go to *Settings → Behaviour → Save diagnostics* to bundle versions and recent logs with your user folder path stripped.
+3. **Open an issue:** Attach that bundle on [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) so we can reproduce and fix it quickly.
+
 <details>
-<summary><strong><a id="verify"></a>🔐 Controleer je download (SHA256)</strong></summary>
+<summary><strong>Launch from terminal for verbose startup logs (<code>--enable-logging --v=1</code>)</strong></summary>
 
-Elke release publiceert een `SHA256SUMS`-bestand naast de binaire bestanden. Om te controleren of je download onderweg niet is beschadigd of gemanipuleerd, bereken je lokaal de hash van je bestand en vergelijk je die met de regel in `SHA256SUMS`. Open de pagina van de nieuwste release → **Assets** → download `SHA256SUMS`.
-
-**Windows (PowerShell of Opdrachtprompt):**
+<br/>
 
 ```powershell
-certutil -hashfile Creelbox-win-x64-Setup.exe SHA256
+# Windows (portable) — PowerShell, from the folder holding the exe
+.\Creelbox-win-x64-Portable.exe --enable-logging --v=1
 ```
-
-**macOS (Terminal):**
 
 ```bash
-shasum -a 256 Creelbox-mac-arm64.dmg
+# macOS
+/Applications/Creelbox.app/Contents/MacOS/Creelbox --enable-logging --v=1
+
+# Linux (AppImage)
+./Creelbox-linux-x64.AppImage --enable-logging --v=1
 ```
 
-**Linux (Terminal):**
-
-```bash
-sha256sum Creelbox-linux-x64.AppImage
-```
-
-Wil je een malwarescan door een derde partij? Upload het bestand op [VirusTotal](https://www.virustotal.com). Een handvol meldingen op basis van algemene heuristiek van kleine engines is normaal voor niet-ondertekende Electron-apps; wijdverspreide detecties door grote engines zouden een echte reden tot zorg zijn.
+Attach the generated file or terminal output to your issue report.
 
 </details>
 
-<details>
-<summary><strong>📦 Windows: installatieprogramma versus draagbaar</strong></summary>
-
-|               | NSIS-installatieprogramma | Draagbare `.exe` |
-| ------------- | :----------------------: | :---------------------: |
-| Installatie vereist | Ja  | Nee — overal uit te voeren  |
-| Automatische updates | ✅ in de app  | ❌ handmatig downloaden  |
-| Opstartsnelheid | ✅ sneller  | ⚠️ tragere koude start  |
-| Voegt toe aan het Startmenu |            ✅            |           ❌            |
-| Eenvoudig te verwijderen |            ✅            | ❌ verwijder het bestand  |
-
-**Aanbeveling:** gebruik het NSIS-installatieprogramma voor automatische updates en een snellere start. Gebruik de draagbare `.exe` voor een optie zonder installatie en zonder register.
-
-</details>
-
----
-
-## <a id="why"></a>⚖️ Waarom Creelbox
-
-Een vergelijking naast elkaar met de meest voorkomende alternatieven:
-
-|            | Creelbox | Typical free yt-dlp GUI | 4K Video Downloader | JDownloader |     Online converters      | Browser extensions |
-| ---------- | :----: | :---------------------: | :-----------------: | :---------: | :------------------------: | :----------------: |
-| Ingebouwde browser (surfen, aanmelden, downloaden) |   ✅   |           ❌            |         ⚠️          |     ❌      |             ❌             |        N/A         |
-| Video’s die je eigen account kan bekijken, zonder cookies te exporteren |   ✅   |           ⚠️            |         ⚠️          |     ⚠️      |             ❌             |         ⚠️         |
-| Gratis, geen premiumabonnement |   ✅   |           ✅            |         ⚠️          |     ✅      |             ⚠️             |         ⚠️         |
-| Open source |   ✅   |           ✅            |         ❌          |     ❌      |             ❌             |         ⚠️         |
-| Alleen lokale verwerking |   ✅   |           ✅            |         ✅          |     ✅      |             ❌             |         ✅         |
-| Geen gebruikslimieten |   ✅   |           ✅            |         ⚠️          |     ✅      |             🚫             |         ⚠️         |
-| Platformonafhankelijke desktop-app |   ✅   |           ⚠️            |         ✅          |     ✅      |            N/A             |         ❌         |
-| Ondertitels + SponsorBlock |   ✅   |           ⚠️            |         ⚠️          |     ❌      |             ❌             |         ❌         |
-
-⚠️ = gedeeltelijk, of alleen in een betaald abonnement. De aanmelding in de app voor privévideo’s van 4K Video Downloader is een betaalde functie; de meeste gratis yt-dlp-GUI’s accepteren alleen een cookiebestand of lezen de cookies van je webbrowser.
-
-Creelbox is gebouwd voor één ding: een schoon lokaal bestand, of je nu een URL plakt of de video in Verkennen vindt. Geen upsells, geen gegevensverzameling.
-
-### <a id="why-explore"></a>🧭 Wat een gewone yt-dlp-wrapper niet kan: het tabblad Verkennen
-
-De meeste gratis YouTube-downloaders zijn een URL-vak bovenop yt-dlp. Creelbox gebruikt ook yt-dlp, maar heeft daarnaast **Verkennen**, een in de app ingebouwde browser die YouTube of elke andere site opent. Verkennen voegt toe wat een URL-vak niet kan:
-
-- **Video’s die je account kan bekijken, zonder cookies te exporteren** — je privévideo’s, je lijsten Later bekijken en Leuk gevonden, video’s met leeftijdsbeperking op een leeftijdsgeverifieerd account en pagina’s op andere sites waarvoor je moet zijn aangemeld. Een gewone wrapper heeft een export van cookies.txt nodig of leest de cookies van je webbrowser. In Creelbox meld je je één keer aan in Verkennen en de rest gaat vanzelf
-- **Geen links kopiëren** — vind een video, afspeellijst of kanaal in Verkennen en download met één klik, of klik met rechts op een link op de pagina
-- **Advertentieblokkering wanneer je wilt** — met één klik op het schild worden advertenties en trackers op de pagina’s van Verkennen geblokkeerd
-
----
-
-## <a id="privacy"></a>🔒 Privacy
-
-Downloads worden rechtstreeks via [yt-dlp](https://github.com/yt-dlp/yt-dlp) van YouTube naar de map van je keuze opgehaald — niets loopt via een server van een derde partij. Kijkgeschiedenis, downloadgeschiedenis, URL’s en bestandsinhoud blijven op je apparaat.
-
-**Geen tracking.** Creelbox stuurt alleen anonieme rapporten waarmee we gebruikers kunnen tellen en problemen kunnen oplossen — nooit je links, video's, bestanden of accounts. Je beheert ze in Instellingen.
-
-Verkennen bewaart zijn eigen aanmeldingen, los van je browser, en je meldt je altijd aan op de eigen pagina van de site. Een download gebruikt een aanmelding alleen voor die site, leest die elke keer opnieuw uit en verwijdert zijn kopie daarna. Afmelden bij Verkennen in Instellingen verwijdert de opgeslagen aanmeldingen.
-
----
-
-## <a id="faq"></a>❓ Veelgestelde vragen
-
-<details>
-<summary><strong>Is het echt gratis?</strong></summary>
-
-Ja — GPLv3-licentie, geen premiumabonnement, geen beperking van functies.
-
-</details>
-
-<details>
-<summary><strong>Waarin verschilt Creelbox van andere yt-dlp-GUI’s?</strong></summary>
-
-De meeste gratis yt-dlp-GUI’s zijn wrappers die alleen een link accepteren. Creelbox voegt **Verkennen** toe, een in de app ingebouwde browser die YouTube of elke andere site opent: je surft en downloadt zonder links te kopiëren, en je meldt je daar één keer aan om video’s te downloaden die je account kan bekijken, zoals je privévideo’s en je lijsten Later bekijken en Leuk gevonden, zonder cookie-export. Zie [Waarom Creelbox](#why).
-
-</details>
-
-<details>
-<summary><strong>Welke videokwaliteiten kan ik downloaden?</strong></summary>
-
-Alles wat YouTube aanbiedt: 8K (4320p), 4K UHD (2160p), 1440p, 1080p, 720p, 480p, 360p, plus alleen audio. 60 fps- en HDR-streams blijven ongewijzigd behouden, en met de stapsgewijze download kies je AV1, VP9 of H.264 bij elke resolutie.
-
-</details>
-
-<details>
-<summary><strong>Kan ik alleen de audio als MP3 extraheren?</strong></summary>
-
-Ja. Kies *alleen audio* in het formaatmenu en kies MP3, M4A/AAC, Opus of WAV.
-
-</details>
-
-<details>
-<summary><strong>Hoe download ik video’s waarvoor een YouTube-account nodig is?</strong></summary>
-
-Meld je één keer aan op het tabblad Verkennen. Creelbox kan dan video’s downloaden die je account kan bekijken: je privévideo’s, video’s met leeftijdsbeperking als het account leeftijdsgeverifieerd is, en je lijsten Later bekijken en Leuk gevonden. Het gebruikt de aanmelding alleen wanneer een download mislukt op een manier die een account kan oplossen; al het andere downloadt zoals voorheen. Dit is de keuze **Aanmelding in Verkennen**, die in de cookie-instellingen als eerste staat en als Aanbevolen is gemarkeerd, en Creelbox kiest die voor je wanneer je Verkennen voor het eerst opent. De wiki van yt-dlp merkt op dat [geautomatiseerd aanmelden een Google-account kan markeren](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies), dus een tweede account is de veiligere keuze.
-
-</details>
-
-<details>
-<summary><strong>Blijft het werken als YouTube iets verandert?</strong></summary>
-
-yt-dlp wordt bij het opstarten automatisch bijgewerkt en Creelbox brengt snel oplossingen uit als YouTube iets verandert. Wanneer een download een aanmelding nodig heeft, gebruikt Creelbox je aanmelding in Verkennen als je daar bent aangemeld, en cookies uit een bestand of je browser zijn beschikbaar in de cookie-instellingen.
-
-</details>
-
-<details>
-<summary><strong>In welke talen is Creelbox beschikbaar?</strong></summary>
-
-50 talen, kant-en-klaar: Afaan Oromoo · Bahasa Indonesia · Català · Čeština · Dansk · Deutsch · Eesti · English · Español · Euskara · Français · Galego · Hrvatski · Italiano · Kiswahili · Latviešu · Lietuvių · Magyar · Nederlands · Norsk bokmål · O'zbekcha · Polski · Português · Română · Slovenčina · Slovenščina · Suomi · Svenska · Tiếng Việt · Türkçe · አማርኛ · עברית · العربية · اردو · پښتو · فارسی · বাংলা · हिन्दी · ไทย · မြန်မာဘာသာ · ខ្មែរ · Ελληνικά · Български · Русский · Српски · Українська · 中文 · 日本語 · 한국어 · 繁體中文. Creelbox detecteert bij de eerste start automatisch de taal van je besturingssysteem en je kunt op elk moment wisselen via de taalkiezer in de werkbalk. De JSON-bestanden voor de runtime-taal staan in src/shared/i18n/locales/ en de PO-catalogi voor vertalers staan in i18n/locales/ — open een PR op GitHub om bij te dragen.
-
-</details>
-
-<details>
-<summary><strong>Moet ik nog iets anders installeren?</strong></summary>
-
-Nee. yt-dlp, ffmpeg en ffprobe worden bij de eerste start automatisch gedownload en op je computer in de cache bewaard. Daarna is geen extra installatie nodig.
-
-</details>
-
-<details>
-<summary><strong>Kan ik afspeellijsten of hele kanalen downloaden?</strong></summary>
-
-Ja — allebei. Plak een URL van een afspeellijst of kanaal (bijv. `youtube.com/@handle`, `/channel/UC…`, `/c/Name`, `/user/Old`); kies hoeveel items er gescand worden en zet daarna de hele lijst in de wachtrij of kies specifieke video’s. Filters op datumbereik komen binnenkort.
-
-</details>
-
-<details>
-<summary><strong>macOS zegt „de app is beschadigd” — wat moet ik doen?</strong></summary>
-
-Dat is macOS Gatekeeper die een niet-ondertekende app blokkeert, geen echte schade. Zie [Eerste start op macOS](#macos-first-launch) voor de Terminal-opdrachten die de quarantaine opheffen en Creelbox starten.
-
-</details>
-
-<details>
-<summary><strong>Is het downloaden van YouTube-video’s legaal?</strong></summary>
-
-Dat hangt af van je land en van wat je downloadt. Download alleen inhoud die van jou is, inhoud waarvoor een downloadlicentie bestaat of inhoud die je volgens de wet in jouw land mag kopiëren. Jij bent verantwoordelijk voor het naleven van de [Servicevoorwaarden](https://www.youtube.com/t/terms) van YouTube en de auteursrechtwetgeving in jouw land. Zie [Gebruiksvoorwaarden](#terms).
-
-</details>
-
----
-
-## <a id="roadmap"></a>🗺️ Roadmap
-
-Nog gepland — grofweg in volgorde van prioriteit:
-
-| Functie    | Beschrijving    |
-| ---------------- | ---------------- |
-| **Filters voor afspeellijsten en kanalen** | Filters op datumbereik bij het opsommen van een afspeellijst of kanaal |
-| **Voorkeuren voor YouTube-audiotracks** | Stel een app-brede voorkeur voor de gesproken taal in, met overschrijvingen per profiel wanneer YouTube meerdere audiotracks aanbiedt |
-| **Sterker herstel bij opnieuw proberen** | Een nieuw herstelpad voor downloads die zijn onderbroken door onbetrouwbare of problematische internetverbindingen |
-| **Volledig downloadbeheerpaneel** | Maak van het wachtrijpaneel een completer beheer, inclusief het wijzigen van doelmappen voor items in de wachtrij |
-| **Geplande downloads** | Start een wachtrij op een ingesteld tijdstip (nachtelijke runs) |
-| **AUR-pakket** | Installeer op Arch Linux en Omarchy met `yay -S creelbox-bin` |
-
-Een functie in gedachten? [Dien een verzoek in](../../../../issues) — input uit de community bepaalt de prioriteit.
-
----
-
-## <a id="support"></a>💖 Steun Creelbox
-
----
-
-## <a id="tech"></a>🛠️ Gebouwd met
+## <a id="under-the-hood"></a>Gebouwd met
 
 <details>
 <summary><strong>Stack</strong></summary>
@@ -605,108 +378,28 @@ bun run dist:win     # package Windows targets when run on a supported host
 
 </details>
 
----
+## <a id="contributing"></a>Contributing
 
-## <a id="troubleshooting"></a>🩺 Troubleshooting
+Bug reports, translations (50 languages), UI polish, and pull requests are welcome. Read [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for conventional commits, changelog fragments, English-only PR rules, and required checks, and [`AGENTS.md`](../../AGENTS.md) for codebase architecture.
 
-<details>
-<summary><strong>🖥️ App won't open / no window appears</strong></summary>
-
-The Creelbox process starts but no window shows up. Most often this is a GPU driver hang during startup. Try, in order:
-
-**1. Check the log.** It records startup, GPU info, and any crash. Path:
-
-| Platform | Path                             |
-| -------- | -------------------------------- |
-| Windows  | `%APPDATA%\creelbox\logs\main.log` |
-| macOS    | `~/Library/Logs/creelbox/main.log` |
-| Linux    | `~/.config/creelbox/logs/main.log` |
-
-**2. Launch with hardware acceleration disabled.** Open a terminal / Command Prompt and run the executable with a flag:
-
-```bash
-# Windows (Portable) — PowerShell, run from the folder containing the exe
-.\Creelbox-win-x64-Portable.exe --disable-gpu
-
-# Windows (Portable) — Command Prompt (cmd.exe), from the same folder
-Creelbox-win-x64-Portable.exe --disable-gpu
-
-# Windows (Installed) — works in both PowerShell and cmd.exe
-"%LOCALAPPDATA%\Programs\Creelbox\Creelbox.exe" --disable-gpu
-
-# macOS
-/Applications/Creelbox.app/Contents/MacOS/Creelbox --disable-gpu
-
-# Linux (AppImage)
-./Creelbox-linux-x64.AppImage --disable-gpu
-```
-
-If that works, the GPU/driver is the cause. Make the change permanent (next step).
-
-**3. Persist the flag via `argv.json`.** Create the file at:
-
-| Platform | Path                                             |
-| -------- | ------------------------------------------------ |
-| Windows  | `%APPDATA%\creelbox\argv.json`                     |
-| macOS    | `~/Library/Application Support/creelbox/argv.json` |
-| Linux    | `~/.config/creelbox/argv.json`                     |
-
-On Flatpak, both `main.log` and `argv.json` live under
-`~/.var/app/io.github.MFayizE.Creelbox/config/creelbox/`
-(for example `logs/main.log`).
-
-With contents:
-
-```json
-{ "disable-hardware-acceleration": true }
-```
-
-Creelbox reads this before opening any window, so it works even when the window never appeared.
-
-**4. Other flags worth trying** (combine if needed): `--disable-software-rasterizer`, `--disable-gpu-sandbox`, `--in-process-gpu`.
-
-**5. Stale window position.** If the window may be opening off-screen (multi-monitor change since last run), delete `<userData>\window-state.json` and relaunch.
-
-**6. Still stuck?** Open an issue with your OS version and any output from running with `--enable-logging --v=1`. If the app window does open, attach the file from **Settings → Save diagnostics file**: it holds both logs and your app details, with your user folder name removed. Otherwise attach `main.log`.
-
-</details>
-
----
-
-## <a id="terms"></a>📜 Gebruiksvoorwaarden
+## <a id="terms-of-use"></a><a id="licence"></a>Gebruiksvoorwaarden
 
 Creelbox is een hulpmiddel voor uitsluitend persoonlijk, privégebruik. Je bent zelf volledig verantwoordelijk voor ervoor te zorgen dat je downloads voldoen aan de [Servicevoorwaarden](https://www.youtube.com/t/terms) van YouTube en de auteursrechtwetten van jouw rechtsgebied. Gebruik Creelbox niet om content te downloaden, te reproduceren of te verspreiden waarvoor je geen gebruiksrecht hebt. De ontwikkelaars zijn niet aansprakelijk voor misbruik.
 
-## Star History
+Released under the [**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) — free, open source, and yours to keep. Creelbox began as a fork of a GPLv3 project by Antonio Orionus, whose copyright notices stay in `LICENSE` and `THIRD_PARTY_NOTICES.txt` as that licence requires; Creelbox is not that project, carries none of its branding, and is neither endorsed nor supported by its author. Bugs here belong in [this repository](https://github.com/MFayizE/Creelbox/issues).
 
-<a href="https://www.star-history.com/?repos=MFayizE%2FCreelbox&type=timeline&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=MFayizE/Creelbox&type=timeline&legend=top-left" />
- </picture>
-</a>
+---
 
 <div align="center">
-  <sub>GPLv3 · Met zorg gemaakt door <a href="https://github.com/MFayizE">@MFayizE</a></sub>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../brand/logo/monogram-reversed.svg">
+  <source media="(prefers-color-scheme: light)" srcset="../../brand/logo/monogram-primary.svg">
+  <img alt="Creelbox" src="../../brand/logo/monogram-primary.svg" width="38" height="25">
+</picture>
+
+GPLv3 · Met zorg gemaakt door <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ Back to top</a>
+
+<sub>Laatst bijgewerkt: 2026-12-14.</sub>
+
 </div>
-
-## Changes from upstream
-
-Creelbox is GPLv3 software derived from Arroxy. Beyond the rename, this fork:
-
-- points the updater and release publishing at this repository, not Arroxy's
-- ships no analytics: the heartbeat collector is unset and analytics default to off
-- ships no diagnostics or feedback upload endpoint
-- removes the donation addresses, QR codes and Sponsor link, which were the
-  upstream maintainer's
-- uses its own icon and application id (`com.creelbox.app`) and its own
-  `creelbox://` link scheme
-- does not publish the `yt-dlp-bridge` or `ytdlp-errors` npm packages, which
-  remain upstream's
-
-FFmpeg and yt-dlp are still fetched from Arroxy's public `arroxy-runtime-binaries`
-releases. Replace those pins with your own before relying on this in production.
-
-Full history is preserved in git; every commit before the fork point is upstream's.
-
