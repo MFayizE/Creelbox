@@ -56,7 +56,7 @@ test('every declared journey reaches its expected end state with clean logs', as
 	const archive = process.env.CREELBOX_LOG_ARCHIVE
 	if (archive) fs.mkdirSync(archive, {recursive: true})
 
-	const journeys = journeysForTier(tier)
+	let journeys = journeysForTier(tier)
 	const problems = validateJourneySequence(journeys, tier)
 	if (problems.length > 0) throw new Error(`startup-journeys: tier "${tier}" is not runnable:\n  - ${problems.join('\n  - ')}`)
 
@@ -70,9 +70,13 @@ test('every declared journey reaches its expected end state with clean logs', as
 	if (!inheritedSource && journeys.some(journey => journey.profile.kind === 'inherited')) {
 		const tags = execFileSync('git', ['tag', '--list', 'v*'], {encoding: 'utf8'}).split('\n').filter(Boolean)
 		const previous = previousStableTag(tags, process.env.GITHUB_REF_NAME ?? `v${process.env.npm_package_version ?? ''}`)
-		if (!previous) throw new Error('startup-journeys: no previous stable release found for the inherited journey')
-		console.log(`\n=== generating inherited profile from ${previous}`)
-		inheritedSource = await generateInheritedProfile(previous, path.join(baseDir, 'previous'))
+		if (!previous) {
+			console.log('startup-journeys: no previous stable release found; skipping inherited journey on first release')
+			journeys = journeys.filter(journey => journey.profile.kind !== 'inherited')
+		} else {
+			console.log(`\n=== generating inherited profile from ${previous}`)
+			inheritedSource = await generateInheritedProfile(previous, path.join(baseDir, 'previous'))
+		}
 	}
 
 	const ctx: RunContext = {packagedExe, baseDir, inheritedSource, fakeToolsDir: writeFakeTools(path.join(baseDir, 'fake tools Ω'))}
