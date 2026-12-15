@@ -128,7 +128,7 @@ export function WizardPanel(): ReactNode {
 				</div>
 			) : (
 				<div className="wizard-body grid min-h-0 min-w-0 flex-1 grid-cols-1 min-[1020px]:grid-cols-[minmax(0,1fr)_320px]">
-					<div className="flex min-h-0 min-w-0 flex-col overflow-y-auto" data-testid="wizard-scrollport">
+					<div className="flex min-h-0 min-w-0 flex-col overflow-y-auto scroll-pb-40" data-testid="wizard-scrollport">
 						<WizardStage enabled>{wizardStep === 'error' ? <StepError /> : activeDescriptor ? <Suspense fallback={<WizardStepFallback />}>{activeDescriptor.render()}</Suspense> : null}</WizardStage>
 						<MixedUrlPromptDialog />
 					</div>

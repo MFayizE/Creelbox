@@ -66,11 +66,13 @@ async function openScreen(page: Page, screen: Screen, locale: string): Promise<v
 	// The persisted language lands after the async settings bootstrap. Without
 	// this barrier the sweep measures the English first paint and passes blind.
 	await page.waitForFunction(expected => document.documentElement.lang === expected, locale, {timeout: 15_000})
+	await page.evaluate(async () => document.fonts.ready)
 	if (screen.open) {
+		await page.locator(screen.open.trigger).evaluate(el => el.scrollIntoView({block: 'start'}))
 		await page.click(screen.open.trigger)
 		await page.waitForSelector(screen.open.wait, {timeout: 10_000})
+		await page.evaluate(async () => document.fonts.ready)
 	}
-	await page.evaluate(async () => document.fonts.ready)
 }
 
 async function overflowingToggles(page: Page): Promise<OverflowReport[]> {
