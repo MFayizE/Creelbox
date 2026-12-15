@@ -10,9 +10,9 @@
 
 **광고 없음. 계정 없음. 유도 판매 없음. 다운로드 파일 외에는 어떤 데이터도 컴퓨터 밖으로 유출되지 않습니다.**
 
-[![릴리스](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![빌드](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![Website](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![플랫폼](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![라이선스](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![언어](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![릴리스](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![빌드](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![웹사이트](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![플랫폼](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![라이선스](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![언어](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**Website ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ Creelbox 설치**](#install) &nbsp;·&nbsp; [화면 살펴보기](#the-four-screens) &nbsp;·&nbsp; [소스에서 빌드하기](#under-the-hood) &nbsp;·&nbsp; [문제 신고하기](https://github.com/MFayizE/Creelbox/issues)
+[**웹사이트 ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ Creelbox 설치**](#install) &nbsp;·&nbsp; [화면 살펴보기](#the-four-screens) &nbsp;·&nbsp; [소스에서 빌드하기](#under-the-hood) &nbsp;·&nbsp; [문제 신고하기](https://github.com/MFayizE/Creelbox/issues)
 
 <img src="../../build/banners/ko-25d490e3a5.jpg" alt="Creelbox: 링크를 바로 다운로드할 수 있는 URL 화면과 내장 브라우저" width="1200" />
 

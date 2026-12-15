@@ -10,9 +10,9 @@
 
 **広告なし。アカウント登録不要。アップセルなし。ダウンロードしたファイル以外、何もあなたのマシンから外部へ送信されません。**
 
-[![リリース](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![ビルド](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![Website](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![プラットフォーム](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![ライセンス](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![対応言語](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![リリース](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![ビルド](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![ウェブサイト](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![プラットフォーム](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![ライセンス](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![対応言語](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**Website ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ Creelbox をインストール**](#install) &nbsp;·&nbsp; [画面を見る](#the-four-screens) &nbsp;·&nbsp; [ソースからビルド](#under-the-hood) &nbsp;·&nbsp; [問題を報告](https://github.com/MFayizE/Creelbox/issues)
+[**ウェブサイト ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ Creelbox をインストール**](#install) &nbsp;·&nbsp; [画面を見る](#the-four-screens) &nbsp;·&nbsp; [ソースからビルド](#under-the-hood) &nbsp;·&nbsp; [問題を報告](https://github.com/MFayizE/Creelbox/issues)
 
 <img src="../../build/banners/ja-17dea1a7a0.jpg" alt="リンクを貼り付けるか、そのままブラウズしてください。ダウンロード進行中の Creelbox の URL 画面と内蔵ブラウザー。" width="1200" />
 

@@ -78,6 +78,8 @@ Creelbox has not had a release yet; the first section will appear above this lin
 - The Downloads screen now reads as its design sheet does: short button labels instead of the tooltip sentences that were showing as text, a sort control that was missing entirely, plain-case status pills with their counts, the progress bar taking the row's colour, and one status line that counts the queue the same way the pills do.
 - A page with a long name no longer runs past its tab and over the tab beside it, and coming back to a tab that has not been used yet opens the shelf rather than leaving the previous page on screen under its name.
 - Starts faster with slimmer startup loading and smoother queue progress updates, while tightening browser, download temp-directory, and IPC boundaries across the app.
+- Controls scrolled or tabbed into view in the Interactive Download wizard now clear the sticky bottom action bar on compact or zoomed windows.
+- About and Share now link to the live Creelbox website.
 
 ## Good to know
 

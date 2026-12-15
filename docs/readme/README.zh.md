@@ -10,9 +10,9 @@
 
 **无广告。无账号。无推销。除了下载内容本身，没有任何数据会离开你的机器。**
 
-[![发布](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![构建](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![Website](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![平台](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![许可证](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![语言](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![发布](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![构建](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![官方网站](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![平台](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![许可证](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![语言](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**Website ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ 安装 Creelbox**](#install) &nbsp;·&nbsp; [探索界面](#the-four-screens) &nbsp;·&nbsp; [从源码构建](#under-the-hood) &nbsp;·&nbsp; [报告问题](https://github.com/MFayizE/Creelbox/issues)
+[**官方网站 ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ 安装 Creelbox**](#install) &nbsp;·&nbsp; [探索界面](#the-four-screens) &nbsp;·&nbsp; [从源码构建](#under-the-hood) &nbsp;·&nbsp; [报告问题](https://github.com/MFayizE/Creelbox/issues)
 
 <img src="../../build/banners/zh-35c469541d.jpg" alt="Creelbox：网址界面，链接已就绪，可随时下载，旁边是内置浏览器。" width="1200" />
 
