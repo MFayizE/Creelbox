@@ -10,9 +10,9 @@
 
 **Nincsenek hirdetések. Nincsenek fiókok. Nincsenek kéretlen ajánlatok. Semmi nem hagyja el a gépét, csak maga a letöltés.**
 
-[![Kiadás](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Build](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Platformok](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Licenc](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Nyelvek](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![Kiadás](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Build](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![Website](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![Platformok](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Licenc](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Nyelvek](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**↓ Az Creelbox telepítése**](#install) &nbsp;·&nbsp; [Képernyők bemutatása](#the-four-screens) &nbsp;·&nbsp; [Fordítás forráskódból](#under-the-hood) &nbsp;·&nbsp; [Hiba jelentése](https://github.com/MFayizE/Creelbox/issues)
+[**Website ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ Az Creelbox telepítése**](#install) &nbsp;·&nbsp; [Képernyők bemutatása](#the-four-screens) &nbsp;·&nbsp; [Fordítás forráskódból](#under-the-hood) &nbsp;·&nbsp; [Hiba jelentése](https://github.com/MFayizE/Creelbox/issues)
 
 <img src="../../build/banners/hu-acc39a17a5.jpg" alt="Creelbox: a letöltésre kész hivatkozást mutató URL-képernyő a beépített böngésző mellett." width="1200" />
 
@@ -395,6 +395,6 @@ A [**GNU General Public License v3.0 vagy újabb (GPLv3)**](../../LICENSE) alatt
 
 GPLv3 · Készítette: <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ Vissza a tetejére</a>
 
-<sub>Utolsó frissítés: 2026-12-14.</sub>
+<sub>Utolsó frissítés: 2026-12-15.</sub>
 
 </div>

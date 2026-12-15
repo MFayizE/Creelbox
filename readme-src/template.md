@@ -10,9 +10,9 @@
 
 **{{tagline}}**
 
-[![{{badge_release_alt}}](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![{{badge_build_alt}}](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![{{badge_platforms_alt}}](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![{{badge_license_alt}}](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](LICENSE) ![{{badge_i18n_alt}}](https://img.shields.io/badge/languages-{{LANG_COUNT}}-A7FF00?labelColor=071B18)
+[![{{badge_release_alt}}](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![{{badge_build_alt}}](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![{{badge_website_alt}}](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![{{badge_platforms_alt}}](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![{{badge_license_alt}}](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](LICENSE) ![{{badge_i18n_alt}}](https://img.shields.io/badge/languages-{{LANG_COUNT}}-A7FF00?labelColor=071B18)
 
-[**{{cta_latest}}**](#install) &nbsp;·&nbsp; [{{cta_screens}}](#the-four-screens) &nbsp;·&nbsp; [{{cta_source}}](#under-the-hood) &nbsp;·&nbsp; [{{cta_issue}}](https://github.com/MFayizE/Creelbox/issues)
+[**{{cta_website}} ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**{{cta_latest}}**](#install) &nbsp;·&nbsp; [{{cta_screens}}](#the-four-screens) &nbsp;·&nbsp; [{{cta_source}}](#under-the-hood) &nbsp;·&nbsp; [{{cta_issue}}](https://github.com/MFayizE/Creelbox/issues)
 
 <img src="{{BANNER_IMAGE}}" alt="{{hero_image_alt}}" width="1200" />
 

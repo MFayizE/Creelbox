@@ -10,9 +10,9 @@
 
 **بدون تبلیغات. بدون حساب کاربری. بدون فروش اضافی. هیچ‌چیز جز خودِ دانلود از دستگاه شما خارج نمی‌شود.**
 
-[![انتشار](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![ساخت](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![پلتفرم‌ها](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![مجوز](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![زبان‌ها](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![انتشار](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![ساخت](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![Website](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![پلتفرم‌ها](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![مجوز](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![زبان‌ها](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**↓ نصب Creelbox**](#install) &nbsp;·&nbsp; [کاوش در صفحه‌ها](#the-four-screens) &nbsp;·&nbsp; [ساخت از کد منبع](#under-the-hood) &nbsp;·&nbsp; [گزارش مشکل](https://github.com/MFayizE/Creelbox/issues)
+[**Website ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ نصب Creelbox**](#install) &nbsp;·&nbsp; [کاوش در صفحه‌ها](#the-four-screens) &nbsp;·&nbsp; [ساخت از کد منبع](#under-the-hood) &nbsp;·&nbsp; [گزارش مشکل](https://github.com/MFayizE/Creelbox/issues)
 
 <img src="../../build/banners/fa-6be4cd5a5e.jpg" alt="Creelbox: صفحهٔ نشانی اینترنتی با پیوندی آماده برای دانلود، در کنار مرورگر داخلی." width="1200" />
 
@@ -395,6 +395,6 @@ Creelbox یک ابزار دسکتاپ چندمنظوره برای استفاده
 
 GPLv3 · ساخته‌شده توسط <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ بازگشت به بالا</a>
 
-<sub>آخرین به‌روزرسانی: 2026-12-14.</sub>
+<sub>آخرین به‌روزرسانی: 2026-12-15.</sub>
 
 </div>

@@ -10,9 +10,9 @@
 
 **Hakuna matangazo. Hakuna akaunti. Hakuna ushawishi wa kununua. Hakuna kinachoondoka kwenye mashine yako isipokuwa upakuaji wenyewe.**
 
-[![Toleo](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Ujenzi](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Mifumo](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Leseni](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Lugha](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![Toleo](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Ujenzi](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![Website](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![Mifumo](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Leseni](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Lugha](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**↓ Sakinisha Creelbox**](#install) &nbsp;·&nbsp; [Tazama skrini](#the-four-screens) &nbsp;·&nbsp; [Jenga kutoka chanzo](#under-the-hood) &nbsp;·&nbsp; [Ripoti tatizo](https://github.com/MFayizE/Creelbox/issues)
+[**Website ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ Sakinisha Creelbox**](#install) &nbsp;·&nbsp; [Tazama skrini](#the-four-screens) &nbsp;·&nbsp; [Jenga kutoka chanzo](#under-the-hood) &nbsp;·&nbsp; [Ripoti tatizo](https://github.com/MFayizE/Creelbox/issues)
 
 <img src="../../build/banners/sw-36eff48d82.jpg" alt="Creelbox: skrini ya URL yenye kiungo kilicho tayari kupakuliwa, kando ya kivinjari kilichojengewa ndani." width="1200" />
 
@@ -395,6 +395,6 @@ Imetolewa chini ya [**GNU General Public License v3.0 au baadaye (GPLv3)**](../.
 
 GPLv3 · Imejengwa na <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ Rudi juu</a>
 
-<sub>Imesasishwa mara ya mwisho: 2026-12-14.</sub>
+<sub>Imesasishwa mara ya mwisho: 2026-12-15.</sub>
 
 </div>

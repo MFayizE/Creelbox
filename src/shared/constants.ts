@@ -2,13 +2,13 @@ import type {SubtitleMode, SubtitleFormat, SponsorBlockMode, SponsorBlockCategor
 import type {AppSettings} from './types.js'
 import {DEFAULT_FILENAME_TEMPLATE} from './filenameTemplate.js'
 
-// Public landing site for this fork. creelbox.com is not registered yet.
+// Public landing site for this fork.
 // Whether this build has anywhere to send feedback. Upstream shipped a Tally
 // form per language; this fork ships none, so the entry points stay hidden.
 // Fill in the ids in the renderer's feedbackForms.ts and flip this to true.
 export const FEEDBACK_CONFIGURED = false
 
-export const WEBSITE_URL = 'https://creelbox.com/'
+export const WEBSITE_URL = 'https://mfayize.github.io/creelbox-site/'
 
 // GitHub Releases; one release's page is `${RELEASES_URL}/tag/v<version>`.
 export const RELEASES_URL = 'https://github.com/MFayizE/Creelbox/releases'

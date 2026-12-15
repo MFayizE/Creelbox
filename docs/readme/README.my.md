@@ -10,9 +10,9 @@
 
 **ကြော်ငြာမပါ၊ အကောင့်မလို၊ ရောင်းချမှုမရှိပါ။ ဒေါင်းလုဒ်ဖိုင်မှလွဲ၍ မည်သည့်အရာမျှ သင့်စက်မှ ထွက်မသွားပါ။**
 
-[![Release](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Build](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![ပလပ်ဖောင်းများ](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![လိုင်စင်](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![ဘာသာစကားများ](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![Release](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Build](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![Website](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![ပလပ်ဖောင်းများ](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![လိုင်စင်](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![ဘာသာစကားများ](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**↓ Creelbox ကို ထည့်သွင်းပါ**](#install) &nbsp;·&nbsp; [မျက်နှာပြင်များကို ကြည့်ရှုရန်](#the-four-screens) &nbsp;·&nbsp; [ရင်းမြစ်ကုဒ်မှ တည်ဆောက်ရန်](#under-the-hood) &nbsp;·&nbsp; [ပြဿနာတစ်ခုကို တိုင်ကြားရန်](https://github.com/MFayizE/Creelbox/issues)
+[**Website ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ Creelbox ကို ထည့်သွင်းပါ**](#install) &nbsp;·&nbsp; [မျက်နှာပြင်များကို ကြည့်ရှုရန်](#the-four-screens) &nbsp;·&nbsp; [ရင်းမြစ်ကုဒ်မှ တည်ဆောက်ရန်](#under-the-hood) &nbsp;·&nbsp; [ပြဿနာတစ်ခုကို တိုင်ကြားရန်](https://github.com/MFayizE/Creelbox/issues)
 
 <img src="../../build/banners/my-ff15db969c.jpg" alt="လင့်ခ်တစ်ခုကို ကူးထည့်ရန် အသင့်ဖြစ်နေသော Creelbox ၏ URL မျက်နှာပြင်နှင့် ဘေးတွင်ပါဝင်သည့် ဘရောက်ဇာ။" width="1200" />
 
@@ -395,6 +395,6 @@ Creelbox သည် ကိုယ်ရေးကိုယ်တာအတွက် 
 
 GPLv3 · <a href="https://github.com/MFayizE">@MFayizE</a> မှ တည်ဆောက်ထားသည် · <a href="#top">↑ အပေါ်သို့ ပြန်သွားရန်</a>
 
-<sub>နောက်ဆုံးအပ်ဒိတ်: 2026-12-14။</sub>
+<sub>နောက်ဆုံးအပ်ဒိတ်: 2026-12-15။</sub>
 
 </div>

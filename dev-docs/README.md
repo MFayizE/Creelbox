@@ -15,7 +15,7 @@ This repo is the hub: the others consume what it builds or publishes, and none o
 
 | Repository | Owns | Connection to this repo |
 | --- | --- | --- |
-| `creelbox-site` | The public site at creelbox.com: landing page and its copy in every site language | Its download links point at this repo's `releases/latest/download/<asset>`, so a release needs no step there; it deploys to Cloudflare with its own `bun run deploy` |
+| `creelbox-site` | The public site at [`mfayize.github.io/creelbox-site`](https://mfayize.github.io/creelbox-site/): landing page and live release portal | Its download links point at this repo's `releases/latest/download/<asset>`, so a release needs no step there; it deploys to GitHub Pages on push to `main` |
 | `creelbox-web` (archived) | The old landing site and blog, replaced by `creelbox-site` | None: nothing new goes there, and releases no longer notify it |
 | `creelbox-runtime-binaries` | Signed runtime manifests (yt-dlp, FFmpeg packages) and FFmpeg package releases | Its scheduled workflow checks out this repo and runs the manifest generator from `main`, so pin changes merged here ship without an app release |
 | `creelbox-internal` (private) | Unbuilt plans, research records, maintainer notes | Linked as a gitignored `.internal/` ([agent-setup.md](agent-setup.md)) |

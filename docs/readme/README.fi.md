@@ -10,9 +10,9 @@
 
 **Ei mainoksia. Ei tilejä. Ei lisämyyntiä. Mikään muu kuin itse lataus ei poistu koneeltasi.**
 
-[![Julkaisu](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Koonti](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Alustat](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Lisenssi](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Kielet](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![Julkaisu](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Koonti](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![Website](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![Alustat](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Lisenssi](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Kielet](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**↓ Asenna Creelbox**](#install) &nbsp;·&nbsp; [Tutustu näyttöihin](#the-four-screens) &nbsp;·&nbsp; [Käännä lähdekoodista](#under-the-hood) &nbsp;·&nbsp; [Ilmoita ongelmasta](https://github.com/MFayizE/Creelbox/issues)
+[**Website ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ Asenna Creelbox**](#install) &nbsp;·&nbsp; [Tutustu näyttöihin](#the-four-screens) &nbsp;·&nbsp; [Käännä lähdekoodista](#under-the-hood) &nbsp;·&nbsp; [Ilmoita ongelmasta](https://github.com/MFayizE/Creelbox/issues)
 
 <img src="../../build/banners/fi-291ca9d7b8.jpg" alt="Creelbox: URL-näkymä, jossa linkki on valmiina ladattavaksi, sisäänrakennetun selaimen vieressä." width="1200" />
 
@@ -395,6 +395,6 @@ Julkaistu [**GNU General Public License v3.0 tai uudempi (GPLv3)**](../../LICENS
 
 GPLv3 · Tekijä <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ Takaisin alkuun</a>
 
-<sub>Päivitetty viimeksi: 2026-12-14.</sub>
+<sub>Päivitetty viimeksi: 2026-12-15.</sub>
 
 </div>

@@ -10,9 +10,9 @@
 
 **Tanpa iklan. Tanpa akun. Tanpa penawaran berbayar. Tidak ada yang keluar dari komputer Anda selain unduhan itu sendiri.**
 
-[![Rilis](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Build](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Platform](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Lisensi](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Bahasa](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![Rilis](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Build](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![Website](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![Platform](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Lisensi](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Bahasa](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**↓ Instal Creelbox**](#install) &nbsp;·&nbsp; [Lihat layar aplikasi](#the-four-screens) &nbsp;·&nbsp; [Bangun dari sumber](#under-the-hood) &nbsp;·&nbsp; [Laporkan masalah](https://github.com/MFayizE/Creelbox/issues)
+[**Website ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ Instal Creelbox**](#install) &nbsp;·&nbsp; [Lihat layar aplikasi](#the-four-screens) &nbsp;·&nbsp; [Bangun dari sumber](#under-the-hood) &nbsp;·&nbsp; [Laporkan masalah](https://github.com/MFayizE/Creelbox/issues)
 
 <img src="../../build/banners/id-3c24e85cc6.jpg" alt="Creelbox: layar URL dengan tautan yang siap diunduh, di samping peramban bawaan." width="1200" />
 
@@ -395,6 +395,6 @@ Dirilis di bawah [**GNU General Public License v3.0 atau yang lebih baru (GPLv3)
 
 GPLv3 · Dibangun oleh <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ Kembali ke atas</a>
 
-<sub>Terakhir diperbarui: 2026-12-14.</sub>
+<sub>Terakhir diperbarui: 2026-12-15.</sub>
 
 </div>

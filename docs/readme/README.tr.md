@@ -10,9 +10,9 @@
 
 **Reklam yok. Hesap yok. Satış zorlaması yok. İndirme işleminin kendisi dışında makinenizden hiçbir şey çıkmaz.**
 
-[![Sürüm](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Derleme](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Platformlar](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Lisans](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Diller](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![Sürüm](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Derleme](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![Website](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![Platformlar](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Lisans](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Diller](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**↓ Creelbox'yi kur**](#install) &nbsp;·&nbsp; [Ekranları keşfedin](#the-four-screens) &nbsp;·&nbsp; [Kaynaktan derleyin](#under-the-hood) &nbsp;·&nbsp; [Sorun bildirin](https://github.com/MFayizE/Creelbox/issues)
+[**Website ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ Creelbox'yi kur**](#install) &nbsp;·&nbsp; [Ekranları keşfedin](#the-four-screens) &nbsp;·&nbsp; [Kaynaktan derleyin](#under-the-hood) &nbsp;·&nbsp; [Sorun bildirin](https://github.com/MFayizE/Creelbox/issues)
 
 <img src="../../build/banners/tr-e4888177e7.jpg" alt="Creelbox: URL ekranı ve dahili tarayıcının yanında indirilmeye hazır bir bağlantı." width="1200" />
 
@@ -395,6 +395,6 @@ Creelbox, kişisel kullanım için genel amaçlı bir masaüstü aracıdır. Bun
 
 GPLv3 · <a href="https://github.com/MFayizE">@MFayizE</a> tarafından geliştirilmiştir · <a href="#top">↑ Başa dön</a>
 
-<sub>Son güncelleme: 2026-12-14.</sub>
+<sub>Son güncelleme: 2026-12-15.</sub>
 
 </div>

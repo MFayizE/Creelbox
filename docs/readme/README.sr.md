@@ -10,9 +10,9 @@
 
 **Без реклама. Без налога. Без наметљиве продаје. Ништа не напушта ваш рачунар осим самог преузимања.**
 
-[![Издање](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Изградња](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Платформе](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Лиценца](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Језици](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![Издање](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Изградња](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![Website](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![Платформе](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Лиценца](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Језици](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**↓ Инсталирај Creelbox**](#install) &nbsp;·&nbsp; [Истражите екране](#the-four-screens) &nbsp;·&nbsp; [Изградите из изворног кода](#under-the-hood) &nbsp;·&nbsp; [Пријавите проблем](https://github.com/MFayizE/Creelbox/issues)
+[**Website ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ Инсталирај Creelbox**](#install) &nbsp;·&nbsp; [Истражите екране](#the-four-screens) &nbsp;·&nbsp; [Изградите из изворног кода](#under-the-hood) &nbsp;·&nbsp; [Пријавите проблем](https://github.com/MFayizE/Creelbox/issues)
 
 <img src="../../build/banners/sr-3fe2751fa2.jpg" alt="Creelbox: екран за URL са везом спремном за преузимање, поред уграђеног прегледача." width="1200" />
 
@@ -395,6 +395,6 @@ Creelbox је десктоп алат опште намене за личну у
 
 GPLv3 · Израдио <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ На врх</a>
 
-<sub>Последње ажурирање: 2026-12-14.</sub>
+<sub>Последње ажурирање: 2026-12-15.</sub>
 
 </div>
