@@ -10,9 +10,9 @@
 
 **Reklaamideta. Kontodeta. Lisamüügita. Teie arvutist ei välju midagi peale allalaadimise enda.**
 
-[![Väljalase](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Ehitus](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Platvormid](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Litsents](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Keeled](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![Väljalase](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Ehitus](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![Website](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![Platvormid](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Litsents](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Keeled](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**↓ Paigaldage Creelbox**](#install) &nbsp;·&nbsp; [Tutvuge vaadetega](#the-four-screens) &nbsp;·&nbsp; [Ehitage lähtekoodist](#under-the-hood) &nbsp;·&nbsp; [Teatage veast](https://github.com/MFayizE/Creelbox/issues)
+[**Website ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ Paigaldage Creelbox**](#install) &nbsp;·&nbsp; [Tutvuge vaadetega](#the-four-screens) &nbsp;·&nbsp; [Ehitage lähtekoodist](#under-the-hood) &nbsp;·&nbsp; [Teatage veast](https://github.com/MFayizE/Creelbox/issues)
 
 <img src="../../build/banners/et-1d2f1410b6.jpg" alt="Creelbox: URL-i kuva allalaadimiseks valmis lingiga sisseehitatud brauseri kõrval." width="1200" />
 
@@ -395,6 +395,6 @@ Avaldatud litsentsi [**GNU General Public License v3.0 or later (GPLv3)**](../..
 
 GPLv3 · Loodud <a href="https://github.com/MFayizE">@MFayizE</a> poolt · <a href="#top">↑ Tagasi üles</a>
 
-<sub>Viimati uuendatud: 2026-12-14.</sub>
+<sub>Viimati uuendatud: 2026-12-15.</sub>
 
 </div>

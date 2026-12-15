@@ -10,9 +10,9 @@
 
 **Žiadne reklamy. Žiadne účty. Žiadne vnucovanie predplatného. Z vášho počítača neodchádza nič okrem samotného sťahovania.**
 
-[![Vydanie](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Zostava](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Platformy](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Licencia](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Jazyky](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![Vydanie](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Zostava](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![Website](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![Platformy](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Licencia](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Jazyky](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**↓ Nainštalujte Creelbox**](#install) &nbsp;·&nbsp; [Preskúmajte obrazovky](#the-four-screens) &nbsp;·&nbsp; [Zostaviť zo zdrojového kódu](#under-the-hood) &nbsp;·&nbsp; [Nahlásiť problém](https://github.com/MFayizE/Creelbox/issues)
+[**Website ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ Nainštalujte Creelbox**](#install) &nbsp;·&nbsp; [Preskúmajte obrazovky](#the-four-screens) &nbsp;·&nbsp; [Zostaviť zo zdrojového kódu](#under-the-hood) &nbsp;·&nbsp; [Nahlásiť problém](https://github.com/MFayizE/Creelbox/issues)
 
 <img src="../../build/banners/sk-03e452ff64.jpg" alt="Creelbox: obrazovka URL s odkazom pripraveným na stiahnutie, vedľa vstavaného prehliadača." width="1200" />
 
@@ -395,6 +395,6 @@ Vydané pod licenciou [**GNU General Public License v3.0 or later (GPLv3)**](../
 
 GPLv3 · Vytvoril <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ Späť na začiatok</a>
 
-<sub>Posledná aktualizácia: 2026-12-14.</sub>
+<sub>Posledná aktualizácia: 2026-12-15.</sub>
 
 </div>

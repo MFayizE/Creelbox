@@ -10,9 +10,9 @@
 
 **Sem anúncios. Sem contas. Sem vendas adicionais. Nada sai da sua máquina além do próprio download.**
 
-[![Versão](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Build](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Plataformas](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Licença](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Idiomas](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![Versão](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Build](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![Website](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![Plataformas](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Licença](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Idiomas](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**↓ Instalar Creelbox**](#install) &nbsp;·&nbsp; [Conheça as telas](#the-four-screens) &nbsp;·&nbsp; [Compilar do código-fonte](#under-the-hood) &nbsp;·&nbsp; [Relatar um problema](https://github.com/MFayizE/Creelbox/issues)
+[**Website ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ Instalar Creelbox**](#install) &nbsp;·&nbsp; [Conheça as telas](#the-four-screens) &nbsp;·&nbsp; [Compilar do código-fonte](#under-the-hood) &nbsp;·&nbsp; [Relatar um problema](https://github.com/MFayizE/Creelbox/issues)
 
 <img src="../../build/banners/pt-f3fef0ed41.jpg" alt="Creelbox: a tela de URL com um link pronto para baixar, ao lado do navegador integrado." width="1200" />
 
@@ -395,6 +395,6 @@ Distribuído sob a [**GNU General Public License v3.0 or later (GPLv3)**](../../
 
 GPLv3 · Desenvolvido por <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ Voltar ao topo</a>
 
-<sub>Última atualização: 2026-12-14.</sub>
+<sub>Última atualização: 2026-12-15.</sub>
 
 </div>

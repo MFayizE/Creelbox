@@ -10,9 +10,9 @@
 
 **Bez reklāmām. Bez kontiem. Bez uzmācīgas pārdošanas. Nekas nepamet jūsu datoru, izņemot pašu lejupielādi.**
 
-[![Laidiens](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Būvējums](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Platformas](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Licence](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Valodas](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![Laidiens](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Būvējums](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![Website](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![Platformas](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Licence](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Valodas](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**↓ Instalēt Creelbox**](#install) &nbsp;·&nbsp; [Apskatīt ekrānus](#the-four-screens) &nbsp;·&nbsp; [Būvēt no pirmkoda](#under-the-hood) &nbsp;·&nbsp; [Ziņot par problēmu](https://github.com/MFayizE/Creelbox/issues)
+[**Website ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ Instalēt Creelbox**](#install) &nbsp;·&nbsp; [Apskatīt ekrānus](#the-four-screens) &nbsp;·&nbsp; [Būvēt no pirmkoda](#under-the-hood) &nbsp;·&nbsp; [Ziņot par problēmu](https://github.com/MFayizE/Creelbox/issues)
 
 <img src="../../build/banners/lv-192f7bd365.jpg" alt="Creelbox: URL ekrāns ar lejupielādei gatavu saiti blakus iebūvētajam pārlūkam." width="1200" />
 
@@ -395,6 +395,6 @@ Izlaists ar [**GNU General Public License v3.0 vai jaunāku (GPLv3)**](../../LIC
 
 GPLv3 · Izveidoja <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ Uz augšu</a>
 
-<sub>Pēdējo reizi atjaunināts: 2026-12-14.</sub>
+<sub>Pēdējo reizi atjaunināts: 2026-12-15.</sub>
 
 </div>

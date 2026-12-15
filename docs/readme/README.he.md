@@ -10,9 +10,9 @@
 
 **ללא פרסומות. ללא חשבונות. ללא ניסיונות מכירה. שום דבר לא עוזב את המחשב שלכם מלבד ההורדה עצמה.**
 
-[![גרסה](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![בנייה](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![פלטפורמות](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![רישיון](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![שפות](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![גרסה](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![בנייה](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![Website](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![פלטפורמות](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![רישיון](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![שפות](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**↓ התקנת Creelbox**](#install) &nbsp;·&nbsp; [סיירו במסכים](#the-four-screens) &nbsp;·&nbsp; [בנייה מקוד המקור](#under-the-hood) &nbsp;·&nbsp; [דיווח על תקלה](https://github.com/MFayizE/Creelbox/issues)
+[**Website ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ התקנת Creelbox**](#install) &nbsp;·&nbsp; [סיירו במסכים](#the-four-screens) &nbsp;·&nbsp; [בנייה מקוד המקור](#under-the-hood) &nbsp;·&nbsp; [דיווח על תקלה](https://github.com/MFayizE/Creelbox/issues)
 
 <img src="../../build/banners/he-42594369e8.jpg" alt="Creelbox: מסך כתובת ה-URL עם קישור מוכן להורדה, לצד הדפדפן המובנה." width="1200" />
 
@@ -395,6 +395,6 @@ Creelbox הוא כלי שולחני לשימוש כללי לשימוש אישי.
 
 GPLv3 · נוצר על ידי <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ חזרה למעלה</a>
 
-<sub>עודכן לאחרונה: 2026-12-14.</sub>
+<sub>עודכן לאחרונה: 2026-12-15.</sub>
 
 </div>

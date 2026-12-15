@@ -1,6 +1,6 @@
 # README pipeline
 
-How the public READMEs are generated, translated, and illustrated. The public site, creelbox.com, lives in the `creelbox-site` repo: change site copy there, not here. The old `creelbox-web` repo is archived.
+How the public READMEs are generated, translated, and illustrated. The public site, [mfayize.github.io/creelbox-site](https://mfayize.github.io/creelbox-site/), lives in the `creelbox-site` repo: change site copy there, not here. The old `creelbox-web` repo is archived.
 
 | Source | Generates | Command |
 | --- | --- | --- |
@@ -9,7 +9,7 @@ How the public READMEs are generated, translated, and illustrated. The public si
 - Each locale is its own file under `readme-src/locales/`. `readme-src/strings.mjs` only imports them and exports the ordered `LOCALES` array; edit the per-locale files, not the aggregator.
 - `build.mjs` fills the date into the localized `last_updated` string (its `{{LAST_UPDATED}}`); never hand-edit it. A README keeps the date of the last build that changed its content (the build compares its render with the file on disk, ignoring the stamp), so rebuilding an unchanged README is a no-op and a single-locale edit bumps only that locale. The staged-file rule for `readme-src/**` rebuilds and re-stamps the READMEs into the same commit.
 - A locale missing a key that `en` has renders the English string. A PR adds new strings to `en.mjs` only; the release sync translates them (ADR 0017), and `--strict` (`bun run check:readme`, part of `check:i18n:complete`) fails on any missing or extra key.
-- `website_url` is each locale's link to the website: its own language page where creelbox.com has one, otherwise `https://creelbox.com/` (English).
+- `website_url` is each locale's link to the website: `https://mfayize.github.io/creelbox-site/`.
 
 ## Adding a feature
 

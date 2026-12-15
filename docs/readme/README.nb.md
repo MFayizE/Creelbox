@@ -10,9 +10,9 @@
 
 **Ingen reklame. Ingen kontoer. Ingen mersalg. Ingenting forlater maskinen din bortsett fra selve nedlastingen.**
 
-[![Utgivelse](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Bygg](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) ![Plattformer](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Lisens](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Språk](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![Utgivelse](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Bygg](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![Website](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![Plattformer](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Lisens](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Språk](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**↓ Installer Creelbox**](#install) &nbsp;·&nbsp; [Utforsk skjermbildene](#the-four-screens) &nbsp;·&nbsp; [Bygg fra kildekode](#under-the-hood) &nbsp;·&nbsp; [Rapporter et problem](https://github.com/MFayizE/Creelbox/issues)
+[**Website ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ Installer Creelbox**](#install) &nbsp;·&nbsp; [Utforsk skjermbildene](#the-four-screens) &nbsp;·&nbsp; [Bygg fra kildekode](#under-the-hood) &nbsp;·&nbsp; [Rapporter et problem](https://github.com/MFayizE/Creelbox/issues)
 
 <img src="../../build/banners/nb-69df928763.jpg" alt="Creelbox: URL-skjermen med en lenke klar til nedlasting, ved siden av den innebygde nettleseren." width="1200" />
 
@@ -395,6 +395,6 @@ Utgitt under [**GNU General Public License v3.0 or later (GPLv3)**](../../LICENS
 
 GPLv3 · Bygget av <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ Tilbake til toppen</a>
 
-<sub>Sist oppdatert: 2026-12-14.</sub>
+<sub>Sist oppdatert: 2026-12-15.</sub>
 
 </div>
