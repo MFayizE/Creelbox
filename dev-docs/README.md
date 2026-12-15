@@ -33,6 +33,8 @@ The Flatpak repo is not a separate repository: the release pipeline publishes it
 ## Index
 
 - [agent-setup.md](agent-setup.md) — Tool-neutral agent config: shared `.agents/` sources, `bun run agents:sync` adapters for Claude Code / Codex / OpenCode, and why nothing may depend on a harness plugin.
+- [android-design.md](android-design.md) — Design half of the Android port: the 720 px floor and why phone layouts are new work, byte-identical theme parity and the build-from-tokens rule, the back-gesture dismissal chain, the single notice slot, touch affordances, and the screen-by-screen order.
+- [android-plan.md](android-plan.md) — Functionality half of the Android port: reimplementing the 90-method `AppApi` in Kotlin behind Capacitor, what each domain becomes, Chaquopy/yt-dlp and ffmpeg-kit-next, SAF storage, the 6 h foreground-service budget, Explore's cookie handoff and the Google sign-in it cannot do, gates and phases.
 - [binary-distribution.md](binary-distribution.md) — How ffmpeg/ffprobe (a managed FFmpeg package, ADR 0010) and yt-dlp (fetched at runtime, ADR 0003) reach the app, the Electron-as-Node rule, dev binaries, license attribution, and the upstream-source smoke scripts.
 - [ci-cd-strategy.md](ci-cd-strategy.md) — Single source of truth for CI/CD: every workflow with trigger and ownership, the startup-verification tiers, and `main`'s branch-protection contract.
 - [dependabot-triage.md](dependabot-triage.md) — Algorithm for handling Dependabot PRs. Decision tree, light vs deep review steps, local Claude Code only (no API billing), comment cheatsheet.

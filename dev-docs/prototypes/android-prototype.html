@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Creelbox for Android — Mobile Prototype (Aligned with ANDROID_PLAN.md)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  /* =========================================================================
+     CREELBOX EXACT BRAND PALETTE — MATERIAL 3 TONAL ELEVATION (DARK & LIGHT)
+     ========================================================================= */
+  :root {
+    --ink: #071B18;
+    --primary: #0A1F1B;
+    --secondary: #0E3D2E;
+    --accent: #A6FF00;
+    --subtle: #E7FFE9;
+    --surface: #F8FAF8;
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+  }
+
+  [data-theme="dark"] {
+    --stage-bg: radial-gradient(circle at 22% 10%, rgba(167,255,0,0.09), transparent 38%), #030C0A;
+    --bg: #051411;
+    --surf-1: #091E1A;
+    --surf-2: #0F2B25;
+    --surf-3: #153930;
+    --nav-bg: #071A16;
+    --input: #04110E;
+    --border: rgba(231, 255, 233, 0.085);
+    --border-med: rgba(231, 255, 233, 0.16);
+    --border-acc: rgba(167, 255, 0, 0.50);
+    --fg: #F2FAF6;
+    --fg-2: #9AB7AD;
+    --fg-3: #638278;
+    --acc-fg: #A6FF00;
+    --acc-soft: rgba(167, 255, 0, 0.12);
+    --cta-bg: #A6FF00;
+    --cta-fg: #071B18;
+    --ok: #34D399; --ok-bg: rgba(52, 211, 153, 0.14);
+    --warn: #FBBF24; --warn-bg: rgba(251, 191, 36, 0.12); --warn-bd: rgba(251, 191, 36, 0.34);
+    --err: #FB7185; --err-bg: rgba(251, 113, 133, 0.13); --err-bd: rgba(251, 113, 133, 0.36);
+    --info: #38BDF8; --info-bg: rgba(56, 189, 248, 0.13);
+    --scrim: rgba(2, 10, 8, 0.72);
+    --web-bg: #0F0F0F; --web-fg: #F1F1F1; --web-sub: #A3A3A3;
+  }
+
+  [data-theme="light"] {
+    --stage-bg: radial-gradient(circle at 22% 10%, rgba(167,255,0,0.18), transparent 38%), #E3EDE7;
+    --bg: #F6FAF7;
+    --surf-1: #FFFFFF;
+    --surf-2: #EEF5F0;
+    --surf-3: #E2F4E6;
+    --nav-bg: #FFFFFF;
+    --input: #FFFFFF;
+    --border: #E0ECE4;
+    --border-med: #C4DAD0;
+    --border-acc: #0E3D2E;
+    --fg: #071B18;
+    --fg-2: #48635A;
+    --fg-3: #789289;
+    --acc-fg: #0E3D2E;
+    --acc-soft: #E7FFE9;
+    --cta-bg: #A6FF00;
+    --cta-fg: #071B18;
+    --ok: #059669; --ok-bg: #DCFCE7;
+    --warn: #B45309; --warn-bg: #FFFBEB; --warn-bd: #FCD34D;
+    --err: #DC2626; --err-bg: #FEE2E2; --err-bd: #FCA5A5;
+    --info: #0284C7; --info-bg: #E0F2FE;
+    --scrim: rgba(7, 27, 24, 0.38);
+    --web-bg: #FFFFFF; --web-fg: #111111; --web-sub: #5E5E5E;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--stage-bg); color: var(--fg);
+    display: flex; flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+  }
+  .num { font-variant-numeric: tabular-nums; }
+  .mono { font-family: var(--mono); }
+
+  /* =========================================================================
+     DESKTOP SIMULATOR BAR (AUTO-HIDES ON REAL PHONES < 580px)
+     ========================================================================= */
+  .sim-bar {
+    min-height: 46px; flex-shrink: 0;
+    background: rgba(7, 27, 24, 0.96); color: #fff;
+    border-bottom: 1px solid rgba(167,255,0,0.20);
+    padding: 7px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .sim-grp { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .sim-lbl { font-size: 10px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: #8AB0A3; margin-right: 2px; }
+  .sim-btn {
+    font-family: inherit; font-size: 11.5px; font-weight: 600;
+    background: rgba(255,255,255,0.08); color: #D9EFE6;
+    border: 1px solid rgba(255,255,255,0.14); border-radius: 7px;
+    padding: 5px 9px; cursor: pointer; white-space: nowrap;
+  }
+  .sim-btn:hover { background: rgba(255,255,255,0.16); color: #fff; }
+  .sim-btn.active { background: #A6FF00; color: #071B18; border-color: #A6FF00; font-weight: 700; }
+  .sim-btn.warn { border-color: rgba(251,191,36,0.45); color: #FDE68A; }
+
+  .stage {
+    flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
+    padding: 12px;
+  }
+
+  /* Calibrated Phone / Tablet Viewport (Always fits laptop screens cleanly!) */
+  .device {
+    width: min(392px, 100%); height: min(820px, 100%);
+    background: var(--bg); color: var(--fg);
+    border-radius: 36px; border: 6px solid #132822;
+    box-shadow: 0 28px 88px rgba(0,0,0,0.56), 0 0 0 1px rgba(167,255,0,0.18);
+    display: flex; flex-direction: column; overflow: hidden; position: relative;
+    transition: width .25s var(--ease), border-radius .2s ease;
+  }
+  .device.tablet { width: min(840px, 100%); height: min(740px, 100%); border-radius: 24px; }
+  .device.full { width: 100%; height: 100%; border-radius: 0; border: none; box-shadow: none; }
+
+  @media (max-width: 580px) {
+    .sim-bar { display: none; }
+    .stage { padding: 0; }
+    .device { width: 100% !important; height: 100% !important; border-radius: 0 !important; border: none !important; box-shadow: none !important; }
+  }
+
+  /* =========================================================================
+     ANDROID SYSTEM BAR + NOTIFICATION SHADE
+     ========================================================================= */
+  .sys-bar {
+    height: 30px; flex-shrink: 0; background: var(--bg);
+    padding: 0 18px; display: flex; align-items: center; justify-content: space-between;
+    font-size: 11.5px; font-weight: 700; user-select: none; cursor: pointer; z-index: 30;
+  }
+  .punch { width: 11px; height: 11px; border-radius: 50%; background: #020806; }
+  .device.tablet .punch, .device.full .punch { display: none; }
+  .sys-fgs {
+    font-size: 10px; font-weight: 800; padding: 1px 7px; border-radius: 999px;
+    background: var(--acc-soft); color: var(--acc-fg); display: none;
+  }
+  .sys-fgs.show { display: inline-block; }
+
+  .notif-shade {
+    position: absolute; inset: 0; z-index: 75;
+    background: rgba(4, 15, 12, 0.95); backdrop-filter: blur(18px);
+    padding: 36px 18px 24px; display: flex; flex-direction: column; gap: 14px; color: #F2FAF6;
+    transform: translateY(-105%); transition: transform .25s var(--ease);
+  }
+  .notif-shade.open { transform: translateY(0); }
+  .notif-card {
+    background: #0D2922; border: 1px solid rgba(167,255,0,0.3); border-radius: 18px;
+    padding: 15px 16px; display: flex; flex-direction: column; gap: 10px;
+  }
+
+  /* =========================================================================
+     ADAPTIVE SHELL: 4-TAB MATERIAL 3 BOTTOM BAR (MORPHS TO RAIL ON TABLET!)
+     ========================================================================= */
+  .app-shell { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; position: relative; }
+  .device.tablet .app-shell { flex-direction: row; }
+
+  .main-pane { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; position: relative; }
+
+  /* Clean Spacious Top App Bar */
+  .topbar {
+    height: 56px; flex-shrink: 0; padding: 0 18px;
+    background: var(--bg);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .tb-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .tb-title { font-size: 20px; font-weight: 800; letter-spacing: -0.025em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tb-right { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+
+  .ic-btn {
+    width: 42px; height: 42px; border-radius: 12px; border: none;
+    background: transparent; color: var(--fg-2);
+    display: grid; place-items: center; cursor: pointer; transition: background .14s ease, color .14s ease;
+  }
+  .ic-btn:hover { background: var(--surf-2); color: var(--fg); }
+  .ic-btn.on { background: var(--acc-soft); color: var(--acc-fg); }
+
+  /* Main Scrollable Content (Strict overflow container — never breaks fixed bars!) */
+  .screen-body {
+    flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden;
+    padding: 8px 18px 28px; display: flex; flex-direction: column; gap: 20px;
+    -webkit-overflow-scrolling: touch;
+  }
+  /* Explore locks viewport so ONLY web content scrolls, bottom bar stays pinned! */
+  .screen-body.locked { padding: 0; gap: 0; overflow: hidden; display: flex; flex-direction: column; }
+
+  /* 4-Destination Material 3 Bottom Navigation Bar (Zero Cramping!) */
+  .m3-bar {
+    height: 68px; flex-shrink: 0; background: var(--nav-bg);
+    border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: repeat(4, 1fr); align-items: center;
+    padding: 4px 10px 6px; z-index: 25;
+  }
+  .device.tablet .m3-bar {
+    order: -1; width: 84px; height: auto; border-top: none; border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 16px 6px;
+  }
+  .m3-item {
+    font-family: inherit; background: transparent; border: none; color: var(--fg-2);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    cursor: pointer; min-height: 50px;
+  }
+  .m3-pill {
+    width: 60px; height: 32px; border-radius: 999px;
+    display: grid; place-items: center; position: relative; transition: all .18s var(--ease);
+  }
+  .m3-item.active { color: var(--fg); }
+  .m3-item.active .m3-pill { background: var(--accent); color: var(--ink); }
+  .m3-lbl { font-size: 11.5px; font-weight: 700; }
+  .m3-badge {
+    position: absolute; top: -2px; right: 8px; min-width: 17px; height: 17px; padding: 0 4px;
+    border-radius: 999px; background: var(--accent); color: var(--ink);
+    border: 2px solid var(--nav-bg); font-size: 10px; font-weight: 800; display: grid; place-items: center;
+  }
+  .m3-item.active .m3-badge { background: var(--ink); color: var(--accent); }
+
+  .gest-bar { height: 14px; flex-shrink: 0; background: var(--nav-bg); display: grid; place-items: center; }
+  .gest-bar span { width: 108px; height: 4px; border-radius: 999px; background: var(--border-med); }
+  .device.full .gest-bar { display: none; }
+
+  /* =========================================================================
+     CALM, UNCONGESTED MOBILE PRIMITIVES (48px TOUCH TARGETS, TONAL SURFACES)
+     ========================================================================= */
+  .tonal-card {
+    background: var(--surf-1); border-radius: 20px; padding: 16px 18px;
+    display: flex; flex-direction: column; gap: 12px;
+    border: 1px solid var(--border);
+  }
+  .sec-row {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--fg-3);
+  }
+  .sec-link {
+    font-family: inherit; font-size: 12.5px; font-weight: 700; text-transform: none; letter-spacing: 0;
+    background: none; border: none; color: var(--acc-fg); cursor: pointer;
+  }
+
+  .btn-cta {
+    font-family: inherit; font-size: 15px; font-weight: 800;
+    background: var(--cta-bg); color: var(--cta-fg); border: none; border-radius: 15px;
+    min-height: 50px; padding: 0 20px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    cursor: pointer; transition: transform .12s ease;
+  }
+  .btn-cta:active { transform: scale(.98); }
+  .btn-tonal {
+    font-family: inherit; font-size: 14px; font-weight: 700;
+    background: var(--surf-2); color: var(--fg); border: none; border-radius: 14px;
+    min-height: 48px; padding: 0 16px; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    cursor: pointer;
+  }
+  .btn-tonal.on { background: var(--acc-soft); color: var(--acc-fg); box-shadow: inset 0 0 0 1.5px var(--border-acc); }
+  .btn-tonal.danger { background: var(--err-bg); color: var(--err); }
+  .btn-sm { min-height: 36px; border-radius: 10px; font-size: 12.5px; padding: 0 12px; }
+
+  .chips {
+    display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none;
+    /* Clipped chips must read as scrollable, not broken: fade the trailing edge. */
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%);
+    padding-right: 14px; scroll-padding-right: 14px;
+  }
+  .chips.at-end { -webkit-mask-image: none; mask-image: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  /* Android WebView renders no scrollbar; don't design around one. */
+  .screen-body, .sheet-body, #set-body { scrollbar-width: none; }
+  .screen-body::-webkit-scrollbar, .sheet-body::-webkit-scrollbar, #set-body::-webkit-scrollbar { display: none; }
+  .chip {
+    font-family: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+    background: var(--surf-1); color: var(--fg-2); border: 1px solid var(--border);
+    border-radius: 999px; padding: 8px 14px; min-height: 38px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .gest-bar { cursor: pointer; }
+  .gest-bar:active span { opacity: .55; }
+  .notice-slot { display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
+  .notice-more {
+    font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    align-self: flex-start; background: transparent; color: var(--fg-2);
+    border: 1px solid var(--border); border-radius: 999px; padding: 6px 13px; min-height: 34px;
+  }
+  .chip.active { background: var(--acc-soft); color: var(--acc-fg); border-color: var(--border-acc); font-weight: 700; }
+
+  .badge {
+    font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em;
+    padding: 3px 9px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+  }
+  .badge.running, .badge.finishing { background: var(--acc-soft); color: var(--acc-fg); }
+  .badge.done { background: var(--ok-bg); color: var(--ok); }
+  .badge.paused, .badge.needs-choice { background: var(--warn-bg); color: var(--warn); }
+  .badge.queued, .badge.probing { background: var(--info-bg); color: var(--info); }
+  .badge.error, .badge.cancelled { background: var(--err-bg); color: var(--err); }
+
+  .sw {
+    width: 46px; height: 26px; border-radius: 999px; background: var(--surf-2);
+    border: 1px solid var(--border-med); position: relative; cursor: pointer; flex-shrink: 0;
+  }
+  .sw::after {
+    content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px;
+    border-radius: 50%; background: var(--fg-3); transition: all .16s ease;
+  }
+  .sw.on { background: var(--accent); border-color: var(--accent); }
+  .sw.on::after { left: 23px; background: var(--ink); }
+
+  .prog { height: 5px; border-radius: 999px; background: var(--surf-2); overflow: hidden; }
+  .prog > span { display: block; height: 100%; background: linear-gradient(90deg, #16A34A, #A6FF00); transition: width .35s linear; }
+  .prog.warn > span { background: var(--warn); }
+  .prog.err > span { background: var(--err); }
+
+  /* =========================================================================
+     SPLASH & FIRST-RUN SAF SETUP
+     ========================================================================= */
+  .splash {
+    position: absolute; inset: 0; z-index: 80;
+    background: radial-gradient(circle at 60% 34%, rgba(167,255,0,0.20), transparent 52%),
+                linear-gradient(160deg, #04120F 0%, #071B18 55%, #0E3D2E 100%);
+    color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 18px; padding: 32px; transition: opacity .4s ease, transform .4s var(--ease);
+  }
+  .splash.hide { opacity: 0; transform: scale(1.04); pointer-events: none; }
+  .splash-icon {
+    width: 96px; height: 96px; border-radius: 26px;
+    background: linear-gradient(140deg, #155A42, #071B18);
+    border: 2px solid rgba(167,255,0,0.65);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.55), 0 0 36px rgba(167,255,0,0.22);
+    display: grid; place-items: center;
+  }
+  .splash-track { width: 164px; height: 3.5px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; }
+  .splash-track > span { display: block; height: 100%; width: 0%; background: #A6FF00; transition: width .32s ease; }
+
+  .onboard {
+    position: absolute; inset: 30px 0 14px 0; z-index: 70;
+    background: var(--bg); padding: 26px 20px 22px; display: none; flex-direction: column; justify-content: space-between;
+  }
+  .onboard.show { display: flex; }
+
+  /* =========================================================================
+     PULL SCREEN (CALM, UNCONGESTED HERO COMPOSER)
+     ========================================================================= */
+  .composer {
+    background: var(--surf-1); border: 1.5px solid var(--border-med); border-radius: 22px;
+    padding: 16px; display: flex; flex-direction: column; gap: 14px;
+  }
+  .composer:focus-within { border-color: var(--accent); }
+  .url-ta {
+    width: 100%; border: none; background: transparent; color: var(--fg);
+    font-family: inherit; font-size: 16px; line-height: 1.45; resize: none; outline: none;
+    min-height: 52px; max-height: 130px;
+  }
+  .url-ta::placeholder { color: var(--fg-3); }
+  .recipe-strip {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 11px 13px; border-radius: 13px; background: var(--surf-2); cursor: pointer;
+  }
+
+  /* =========================================================================
+     EXPLORE SCREEN (TRUE LOCKED VIEWPORT + FIXED BOTTOM THUMB BAR)
+     ========================================================================= */
+  .exp-notice {
+    flex-shrink: 0; padding: 9px 14px; background: var(--warn-bg);
+    border-bottom: 1px solid var(--warn-bd); font-size: 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .exp-scroll { flex: 1; min-height: 0; overflow-y: auto; background: var(--web-bg); color: var(--web-fg); }
+  .exp-item { padding: 14px 16px; border-bottom: 1px solid rgba(128,128,128,0.14); display: flex; flex-direction: column; gap: 10px; cursor: pointer; }
+  .exp-poster {
+    width: 100%; aspect-ratio: 16/9; border-radius: 14px; padding: 10px;
+    display: flex; align-items: flex-end; justify-content: space-between;
+  }
+  .exp-dock {
+    flex-shrink: 0; background: var(--nav-bg); border-top: 1px solid var(--border);
+    padding: 9px 12px; display: flex; align-items: center; gap: 7px;
+  }
+  .exp-pill {
+    flex: 1; min-width: 0; height: 42px; background: var(--input);
+    border: 1px solid var(--border-med); border-radius: 999px;
+    padding: 0 7px 0 14px; display: flex; align-items: center; gap: 8px;
+  }
+  .exp-pill span { flex: 1; font-size: 12.5px; color: var(--fg-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sniff-chip {
+    font-family: inherit; font-size: 11.5px; font-weight: 800;
+    background: var(--accent); color: var(--ink); border: none; border-radius: 999px;
+    padding: 5px 10px; cursor: pointer; flex-shrink: 0;
+  }
+
+  /* =========================================================================
+     QUEUE ROWS (MAX 3 LINES, AIRY TOUCH SPACING)
+     ========================================================================= */
+  .alert-banner {
+    padding: 14px 16px; border-radius: 16px;
+    background: var(--warn-bg); border: 1px solid var(--warn-bd);
+    display: flex; flex-direction: column; gap: 10px; font-size: 13px; line-height: 1.45;
+  }
+  .q-row {
+    background: var(--surf-1); border: 1px solid var(--border); border-radius: 18px;
+    padding: 14px 16px; display: flex; flex-direction: column; gap: 11px; cursor: pointer;
+  }
+  .q-row.needs { border-color: var(--warn-bd); background: var(--warn-bg); }
+  .q-row.err { border-color: var(--err-bd); }
+  .q-head { display: flex; align-items: center; gap: 12px; }
+  .q-thumb {
+    width: 56px; height: 42px; border-radius: 10px; flex-shrink: 0;
+    display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 11px;
+  }
+
+  /* =========================================================================
+     SETTINGS FULL-SCREEN STACK (NATIVE ANDROID HIERARCHY — ZERO CONGESTION!)
+     ========================================================================= */
+  .settings-overlay {
+    position: absolute; inset: 0; z-index: 45;
+    background: var(--bg); display: none; flex-direction: column;
+    animation: slideIn .2s var(--ease);
+  }
+  .settings-overlay.open { display: flex; }
+  .set-cat-row {
+    display: flex; align-items: center; gap: 14px; padding: 15px 4px;
+    border-bottom: 1px solid var(--border); cursor: pointer; background: transparent;
+    border-left: none; border-right: none; border-top: none; width: 100%; text-align: left; color: var(--fg); font-family: inherit;
+  }
+  .set-cat-ic {
+    width: 40px; height: 40px; border-radius: 12px; background: var(--surf-2);
+    color: var(--acc-fg); display: grid; place-items: center; flex-shrink: 0;
+  }
+  .set-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 14px 0; border-bottom: 1px solid var(--border);
+  }
+  .set-item:last-child { border-bottom: none; }
+
+  /* =========================================================================
+     MATERIAL 3 BOTTOM SHEET HOST
+     ========================================================================= */
+  .sheet-bg {
+    position: absolute; inset: 0; z-index: 65;
+    background: var(--scrim); backdrop-filter: blur(4px);
+    display: none; align-items: flex-end; justify-content: center;
+  }
+  .sheet-bg.open { display: flex; }
+  .sheet {
+    width: 100%; max-height: 86%; background: var(--surf-1);
+    border-top: 1px solid var(--border-med); border-radius: 26px 26px 0 0;
+    display: flex; flex-direction: column; overflow: hidden; animation: sheetUp .22s var(--ease);
+  }
+  .sheet-handle { width: 38px; height: 4px; border-radius: 999px; background: var(--border-med); margin: 10px auto 4px; flex-shrink: 0; }
+  .sheet-head { padding: 8px 20px 13px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .sheet-body { flex: 1; overflow-y: auto; padding: 18px 20px 24px; display: flex; flex-direction: column; gap: 16px; }
+  .sheet-foot { padding: 12px 20px 18px; border-top: 1px solid var(--border); background: var(--nav-bg); display: flex; gap: 10px; }
+
+  .toast {
+    position: absolute; bottom: 88px; left: 18px; right: 18px; z-index: 88;
+    background: #071B18; color: #fff; border: 1px solid rgba(167,255,0,0.52);
+    padding: 12px 16px; border-radius: 14px; font-size: 13px; font-weight: 600; text-align: center;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.5);
+    opacity: 0; transform: translateY(10px); pointer-events: none; transition: all .2s ease;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  @keyframes sheetUp { from { transform: translateY(38px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  @keyframes slideIn { from { transform: translateX(26px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+</style>
+</head>
+<body>
+
+<!-- DESKTOP ANDROID SCENARIO TESTER (AUTO-HIDES ON REAL PHONES) -->
+<div class="sim-bar">
+  <div class="sim-grp">
+    <span class="sim-lbl">Android Plan Flows</span>
+    <button class="sim-btn active" data-sim="share">↗ Share Sheet (ACTION_SEND)</button>
+    <button class="sim-btn" data-sim="deeplink">🔗 creelbox:// Deep Link</button>
+    <button class="sim-btn" data-sim="notif">🔔 FGS Notification</button>
+    <button class="sim-btn warn" data-sim="metered" id="sim-metered-btn">📶 5G Metered: Off</button>
+    <button class="sim-btn warn" data-sim="timeout">⏱ 6h onTimeout()</button>
+    <button class="sim-btn" data-sim="kill">💀 Process Kill Resume</button>
+    <button class="sim-btn" data-sim="splash">↻ Splash</button>
+  </div>
+  <div class="sim-grp">
+    <button class="sim-btn active" data-dev="phone">Phone</button>
+    <button class="sim-btn" data-dev="tablet">Tablet</button>
+    <button class="sim-btn" data-dev="full">Full</button>
+    <button class="sim-btn" data-sim="theme">Light / Dark</button>
+  </div>
+</div>
+
+<main class="stage">
+  <div class="device" id="device">
+
+    <!-- ADAPTIVE SPLASH & WARMUP (events.onWarmupProgress) -->
+    <div class="splash" id="splash">
+      <div class="splash-icon" id="sp-ee"></div>
+      <div id="sp-word"></div>
+      <div class="splash-track"><span id="sp-bar"></span></div>
+      <div class="mono" style="font-size:11px;color:#8EB2A4;" id="sp-msg">Booting Capacitor 9.2 bridge…</div>
+    </div>
+
+    <!-- ANDROID STATUS BAR (TAP TO PULL NOTIFICATION SHADE) -->
+    <div class="sys-bar" id="sys-bar" title="Tap for Foreground Service notification">
+      <div style="display:flex;align-items:center;gap:7px;" class="num">
+        <span>9:41</span>
+        <span class="sys-fgs show" id="sys-fgs">↓ 64%</span>
+      </div>
+      <div class="punch"></div>
+      <div style="display:flex;align-items:center;gap:7px;" class="num">
+        <span id="sys-net">Wi-Fi</span>
+        <span>94%</span>
+      </div>
+    </div>
+
+    <!-- ANDROID FOREGROUND SERVICE NOTIFICATION SHADE (§4.4) -->
+    <div class="notif-shade" id="notif-shade">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-size:15px;">Android Notifications</strong>
+        <button class="sim-btn" data-act="close-notif">Close</button>
+      </div>
+      <div class="notif-card" id="notif-card"></div>
+      <div style="font-size:12px;color:#8BB0A2;line-height:1.5;">
+        Active downloads run in <code class="mono">dataSync</code> (6h/24h budget on targetSdk 35+). FFmpeg merge runs in a separate <code class="mono">mediaProcessing</code> service for independent headroom.
+      </div>
+    </div>
+
+    <!-- FIRST-RUN SAF STORAGE & SHARE ONBOARDING -->
+    <div class="onboard" id="onboard">
+      <div style="display:flex;flex-direction:column;gap:18px;">
+        <div id="ob-ee"></div>
+        <h1 style="font-size:28px;font-weight:800;letter-spacing:-0.03em;line-height:1.1;">Creelbox for Android.</h1>
+        <p style="font-size:14.5px;color:var(--fg-2);line-height:1.55;">Pick a folder via Android Storage Access Framework so finished downloads copy cleanly out of private storage.</p>
+        <div class="tonal-card">
+          <strong style="font-size:14px;">Save Folder (SAF)</strong>
+          <div class="mono" style="font-size:12px;color:var(--acc-fg);" id="ob-saf">Internal Storage / Downloads / Creelbox</div>
+          <button class="btn-tonal btn-sm" data-act="pick-saf">Choose Folder (ACTION_OPEN_DOCUMENT_TREE)</button>
+        </div>
+        <div class="tonal-card">
+          <strong style="font-size:14px;">Share Sheet Intake</strong>
+          <div style="font-size:13px;color:var(--fg-2);">Tap <strong>Share → Creelbox</strong> inside YouTube, Chrome, or any app. Background clipboard reads aren’t used on Android 10+.</div>
+        </div>
+      </div>
+      <button class="btn-cta" data-act="finish-onboard" style="width:100%;">Continue</button>
+    </div>
+
+    <!-- MAIN ADAPTIVE APP SHELL -->
+    <div class="app-shell">
+      <div class="main-pane">
+        <header class="topbar" id="topbar"></header>
+        <div class="screen-body" id="screen-body"></div>
+
+        <!-- NATIVE ANDROID HIERARCHICAL SETTINGS OVERLAY (ZERO CLUTTER!) -->
+        <div class="settings-overlay" id="settings-overlay">
+          <header class="topbar" id="set-topbar"></header>
+          <div class="screen-body" id="set-body"></div>
+        </div>
+      </div>
+
+      <!-- 4-DESTINATION MATERIAL 3 BOTTOM BAR (MORPHS TO RAIL ON TABLET!) -->
+      <nav class="m3-bar" id="m3-bar" aria-label="Primary"></nav>
+    </div>
+
+    <div class="gest-bar" data-act="sys-back" role="button" tabindex="0" aria-label="Back (swipe or tap)" title="Back — same as the Android gesture"><span></span></div>
+
+    <!-- UNIVERSAL MATERIAL 3 BOTTOM SHEET -->
+    <div class="sheet-bg" id="sheet-bg">
+      <div class="sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <strong style="font-size:16.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="sheet-title"></strong>
+          <button class="ic-btn" data-act="close-sheet" style="width:36px;height:36px;">&#10005;</button>
+        </div>
+        <div class="sheet-body" id="sheet-body"></div>
+        <div class="sheet-foot" id="sheet-foot"></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </div>
+</main>
+
+<script>
+(() => {
+  'use strict';
+
+  // =========================================================================
+  // 1. EXACT CREELBOX VECTOR LOGO ('ee' + 'Creelbox') & MINIMAL 1.85px ICONS
+  // =========================================================================
+  const f = (n) => Number(n.toFixed(2));
+  const eEval = (cx, cy, rx, ry, r, sh = 0) => { const c = Math.cos(r), s = Math.sin(r), u = rx * c, v = ry * s; return { x: cx + u - sh * v, y: cy + v, dx: -rx * s - sh * ry * c, dy: ry * c }; };
+  const eArc = (cx, cy, rx, ry, a1, a2, sh = 0, mv = false) => {
+    const segs = Math.max(1, Math.ceil(Math.abs(a2 - a1) / (Math.PI / 3))), st = (a2 - a1) / segs, k = (4 / 3) * Math.tan(st / 4), out = [];
+    for (let i = 0; i < segs; i++) {
+      const p1 = eEval(cx, cy, rx, ry, a1 + i * st, sh), p2 = eEval(cx, cy, rx, ry, a1 + (i + 1) * st, sh);
+      if (i === 0 && mv) out.push(`M${f(p1.x)} ${f(p1.y)}`);
+      out.push(`C${f(p1.x + k * p1.dx)} ${f(p1.y + k * p1.dy)} ${f(p2.x - k * p2.dx)} ${f(p2.y - k * p2.dy)} ${f(p2.x)} ${f(p2.y)}`);
+    }
+    return out.join(' ');
+  };
+  const lx = (rx, ry, m, c) => {
+    const A = 1/(rx*rx)+(m*m)/(ry*ry), B = (2*m*c)/(ry*ry), C = (c*c)/(ry*ry)-1, sq = Math.sqrt(Math.max(0, B*B-4*A*C));
+    const uL = (-B-sq)/(2*A), uR = (-B+sq)/(2*A);
+    return { L: { rad: Math.atan2((m*uL+c)/ry, uL/rx) }, R: { rad: Math.atan2((m*uR+c)/ry, uR/rx) } };
+  };
+  const nL = (r, ref) => { while (r >= ref) r -= Math.PI*2; while (r < ref - Math.PI*2) r += Math.PI*2; return r; };
+  const nG = (r, ref) => { while (r <= ref) r += Math.PI*2; while (r > ref + Math.PI*2) r -= Math.PI*2; return r; };
+  const mkE = ({ cx, cy, rx, ry, rxi, ryi, sh, sl, v0, ch, end }) => {
+    const oB = lx(rx, ry, sl, v0 + ch), iT = lx(rxi, ryi, sl, v0 - ch), iB = lx(rxi, ryi, sl, v0 + ch);
+    const aS = oB.R.rad, aE = nL((end * Math.PI) / 180, aS), aIL = nG(iB.L.rad, aE), pIE = eEval(cx, cy, rxi, ryi, aE, sh);
+    const out = `${eArc(cx, cy, rx, ry, aS, aE, sh, true)} L${f(pIE.x)} ${f(pIE.y)} ${eArc(cx, cy, rxi, ryi, aE, aIL, sh, false)} Z`;
+    const eS = iT.L.rad > 0 ? iT.L.rad - Math.PI * 2 : iT.L.rad;
+    return `${out} ${eArc(cx, cy, rxi, ryi, eS, nG(iT.R.rad, eS), sh, true)} Z`;
+  };
+  const mkWave = ({ c1x, c2x, cy, rx, ry, rxi, ryi, sh, sl, v0, ch, sDeg, hO, hI }) => {
+    const pS = eEval(c1x, cy, (rx+rxi)/2, (ry+ryi)/2, (sDeg*Math.PI)/180, sh), sL = Math.hypot(-pS.dx, -pS.dy), tS = { x: -pS.dx/sL, y: -pS.dy/sL }, wS = (ry-ryi)/2;
+    const uE = -rxi*0.9, vE = sl*uE+v0, pE = { x: c2x+uE-sh*vE, y: cy+vE }, uF = rxi*1.18, vF = sl*uF+v0, pF = { x: c2x+uF-sh*vF, y: cy+vF };
+    const bL = Math.hypot(1-sh*sl, sl), tB = { x: (1-sh*sl)/bL, y: sl/bL }, wB = ch/Math.hypot(1, sl);
+    const cp1 = { x: pS.x+hO*tS.x, y: pS.y+hO*tS.y }, cp2 = { x: pE.x-hI*tB.x, y: pE.y-hI*tB.y }, top = [], bot = [];
+    for (let i = 0; i <= 8; i++) {
+      const t = i/8, u = 1-t;
+      const x = u*u*u*pS.x + 3*u*u*t*cp1.x + 3*u*t*t*cp2.x + t*t*t*pE.x, y = u*u*u*pS.y + 3*u*u*t*cp1.y + 3*u*t*t*cp2.y + t*t*t*pE.y;
+      const dx = 3*u*u*(cp1.x-pS.x) + 6*u*t*(cp2.x-cp1.x) + 3*t*t*(pE.x-cp2.x), dy = 3*u*u*(cp1.y-pS.y) + 6*u*t*(cp2.y-cp1.y) + 3*t*t*(pE.y-cp2.y);
+      const l = Math.hypot(dx, dy), tx = dx/l, ty = dy/l, b = 0.5-0.5*Math.cos(Math.PI*t), w = wS*(1-b)+wB*b;
+      top.push({ x: x+ty*w, y: y-tx*w, tx, ty }); bot.push({ x: x-ty*w, y: y+tx*w, tx: -tx, ty: -ty });
+    }
+    top.push({ x: pF.x+tB.y*wB, y: pF.y-tB.x*wB, tx: tB.x, ty: tB.y }); bot.push({ x: pF.x-tB.y*wB, y: pF.y+tB.x*wB, tx: -tB.x, ty: -tB.y });
+    const hC = (pts, mv) => { const o = mv ? [`M${f(pts[0].x)} ${f(pts[0].y)}`] : []; for (let i = 0; i < pts.length-1; i++) { const a = pts[i], b = pts[i+1], h = Math.hypot(b.x-a.x, b.y-a.y)/3; o.push(`C${f(a.x+a.tx*h)} ${f(a.y+a.ty*h)} ${f(b.x-b.tx*h)} ${f(b.y-b.ty*h)} ${f(b.x)} ${f(b.y)}`); } return o.join(' '); };
+    const rB = [...bot].reverse();
+    return { d: `${hC(top, true)} L${f(rB[0].x)} ${f(rB[0].y)} ${hC(rB, false)} Z`, g1: { x: f(pS.x+8), y: f(pS.y-2) }, g2: { x: f(pF.x-4), y: f(pF.y+2) } };
+  };
+  const mCfg = { c1x: 75, c2x: 165, cy: 80, rx: 47, ry: 47, rxi: 26.5, ryi: 26.5, sh: 0.14, sl: -0.26, v0: -3.5, ch: 8.2 };
+  const MONO = { l: mkE({ ...mCfg, cx: 75, end: 82 }), r: mkE({ ...mCfg, cx: 165, end: 34 }), w: mkWave({ ...mCfg, sDeg: 92, hO: 32, hI: 27 }) };
+  const WORD = (() => {
+    const cT = (-38*Math.PI)/180, cB = nL((38*Math.PI)/180, cT), cI = eEval(68, 74, 29, 33, cB);
+    const C = `${eArc(68, 74, 50, 52.5, cT, cB, 0, true)} L${f(cI.x)} ${f(cI.y)} ${eArc(68, 74, 29, 33, cB, cT)} Z`;
+    const R = 'M118 48 L137.5 48 L137.5 61.5 C142.5 51.5 151 46.5 162 46.5 L166.5 46.5 L166.5 66.5 L160 66.5 C146.5 66.5 138.5 73.5 138.5 87.5 L138.5 124 L118 124 Z';
+    const ec = { c1x: 204, c2x: 284, cy: 85.5, rx: 40, ry: 40.5, rxi: 21.5, ryi: 22, sh: 0, sl: -0.15, v0: -5.2, ch: 6.8 };
+    const L = 'M333 22 L353.5 22 L353.5 124 L333 124 Z', bj = Math.acos(-20.5/41);
+    const B = `M365 22 L365 124 L385.5 124 L385.5 120.6 ${eArc(406, 85.5, 41, 40.5, bj, -bj)} L385.5 22 Z ${eArc(406, 85.5, 21, 21.5, 0, Math.PI*2, 0, true)} Z`;
+    const O = `${eArc(495, 85.5, 41, 40.5, 0, -Math.PI*2, 0, true)} Z ${eArc(495, 85.5, 21, 21.5, 0, Math.PI*2, 0, true)} Z`;
+    const X = 'M543 48 L571.25 86 L543 124 L566.5 124 L583 101.8 L599.5 124 L623 124 L594.75 86 L623 48 L599.5 48 L583 70.2 L566.5 48 Z';
+    return { C, R, lE: mkE({ ...ec, cx: 204, end: 82 }), rE: mkE({ ...ec, cx: 284, end: 35 }), w: mkWave({ ...ec, sDeg: 92, hO: 29, hI: 24 }), L, B, O, X };
+  })();
+
+  let uid = 0;
+  const eeSvg = (w = 46, dark = true) => {
+    const id = `m${++uid}`, b = dark ? '#FFFFFF' : '#071B18', m = dark ? '#D4FF7A' : '#0E3D2E';
+    return `<svg viewBox="0 0 240 160" width="${w}" height="${Math.round(w*0.67)}" style="display:block;"><defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${MONO.w.g1.x}" y1="${MONO.w.g1.y}" x2="${MONO.w.g2.x}" y2="${MONO.w.g2.y}"><stop offset="0%" stop-color="${b}"/><stop offset="22%" stop-color="${m}"/><stop offset="52%" stop-color="#A6FF00"/><stop offset="82%" stop-color="${m}"/><stop offset="100%" stop-color="${b}"/></linearGradient></defs><path d="${MONO.l}" fill="${b}"/><path d="${MONO.r}" fill="${b}"/><path d="${MONO.w.d}" fill="url(#${id})"/></svg>`;
+  };
+  const wordSvg = (h = 26, dark = true) => {
+    const id = `w${++uid}`, b = dark ? '#FFFFFF' : '#071B18', m = dark ? '#D4FF7A' : '#0E3D2E';
+    return `<svg viewBox="0 0 644 148" height="${h}" style="width:auto;display:block;"><defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${WORD.w.g1.x}" y1="${WORD.w.g1.y}" x2="${WORD.w.g2.x}" y2="${WORD.w.g2.y}"><stop offset="0%" stop-color="${b}"/><stop offset="22%" stop-color="${m}"/><stop offset="52%" stop-color="#A6FF00"/><stop offset="82%" stop-color="${m}"/><stop offset="100%" stop-color="${b}"/></linearGradient></defs><path d="${WORD.C}" fill="${b}"/><path d="${WORD.R}" fill="${b}"/><path d="${WORD.lE}" fill="${b}"/><path d="${WORD.rE}" fill="${b}"/><path d="${WORD.w.d}" fill="url(#${id})"/><path d="${WORD.L}" fill="${b}"/><path d="${WORD.B}" fill="${b}"/><path d="${WORD.O}" fill="${b}"/><path d="${WORD.X}" fill="#A6FF00"/></svg>`;
+  };
+
+  const IC = {
+    link: '<path d="M10 14L14 10"/><path d="M8.5 10.5L6.5 12.5C5.1 13.9 5.1 16.1 6.5 17.5C7.9 18.9 10.1 18.9 11.5 17.5L13.5 15.5"/><path d="M15.5 13.5L17.5 11.5C18.9 10.1 18.9 7.9 17.5 6.5C16.1 5.1 13.9 5.1 12.5 6.5L10.5 8.5"/>',
+    compass: '<circle cx="12" cy="12" r="8.5"/><polygon points="15.8 8.2 13.6 13.6 8.2 15.8 10.4 10.4 15.8 8.2"/>',
+    inbox: '<path d="M4 13V17.5C4 18.9 5.1 20 6.5 20H17.5C18.9 20 20 18.9 20 17.5V13"/><path d="M4 13L6.5 6C6.9 4.8 8 4 9.3 4H14.7C16 4 17.1 4.8 17.5 6L20 13H15.5L14.5 15.5H9.5L8.5 13H4Z"/>',
+    profiles: '<circle cx="9.5" cy="8.5" r="3"/><path d="M4 19C4 16 6.4 14 9.5 14C12.6 14 15 16 15 19"/><circle cx="16.5" cy="9.5" r="2.2"/><path d="M16.5 14.5C18.5 14.5 20 16 20 18.2"/>',
+    settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>',
+    download: '<path d="M12 3.5V15.5"/><path d="M7.5 11.25L12 15.75L16.5 11.25"/><path d="M4 16.5V18.5C4 19.6 4.9 20.5 6 20.5H18C19.1 20.5 20 19.6 20 18.5V16.5"/>',
+    paste: '<rect x="8" y="4" width="8" height="3.5" rx="1"/><path d="M8 5.5H6C4.9 5.5 4 6.4 4 7.5V18.5C4 19.6 4.9 20.5 6 20.5H18C19.1 20.5 20 19.6 20 18.5V7.5C20 6.4 19.1 5.5 18 5.5H16"/>',
+    wand: '<path d="M15 4L20 9L9 20L4 15L15 4Z"/><path d="M12.5 6.5L17.5 11.5"/>',
+    folder: '<path d="M3 7.2C3 6 4 5 5.2 5H9.1C9.7 5 10.3 5.3 10.7 5.8L11.9 7.1C12.3 7.6 12.9 7.9 13.5 7.9H18.8C20 7.9 21 8.9 21 10.1V17.3C21 18.5 20 19.5 18.8 19.5H5.2C4 19.5 3 18.5 3 17.3V7.2Z"/>',
+    film: '<path d="M4 10H20V18.5C20 19.3 19.3 20 18.5 20H5.5C4.7 20 4 19.3 4 18.5V10Z"/><path d="M4 10L6 5H18L20 10M9 5L11 10M14 5L16 10"/>',
+    sliders: '<path d="M4 7H14M18 7H20M4 12H8M12 12H20M4 17H15M19 17H20"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="17" cy="17" r="2"/>',
+    audio: '<path d="M4 14V12A8 8 0 0 1 20 12V14"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/>',
+    sub: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 11H11M13 11H17M7 15H14"/>',
+    scissors: '<circle cx="6.5" cy="7.5" r="2.5"/><circle cx="6.5" cy="16.5" r="2.5"/><path d="M8.5 9L19 17M8.5 15L19 7"/>',
+    pin: '<path d="M12 17V22"/><path d="M5 17H19V15L16.5 12V6H18V4H6V6H7.5V12L5 15V17Z"/>',
+    search: '<circle cx="10.8" cy="10.8" r="6.8"/><path d="M15.8 15.8L20.5 20.5"/>',
+    more: '<circle cx="12" cy="6" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="18" r="1.5" fill="currentColor" stroke="none"/>',
+    shield: '<path d="M12 3.5L5 6.5V11.8C5 16.2 8 19.8 12 21C16 19.8 19 16.2 19 11.8V6.5L12 3.5Z"/><path d="M9.2 12.2L11.1 14.1L15 10.1"/>',
+    cookie: '<path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5 3.5 3.5 0 0 1-3.5-3.5 3.5 3.5 0 0 1-3.5-3.5A3.5 3.5 0 0 1 12 3.5Z"/><circle cx="9.2" cy="11.2" r="1" fill="currentColor"/><circle cx="14.2" cy="15" r="1" fill="currentColor"/>',
+    qr: '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14H17V17M20 14V20H14"/>',
+    back: '<path d="M15 6L9 12L15 18"/>',
+    chev: '<path d="M9 6L15 12L9 18"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5V5M12 19V21.5M4.9 4.9L6.7 6.7M17.3 17.3L19.1 19.1M2.5 12H5M19 12H21.5M4.9 19.1L6.7 17.3M17.3 6.7L19.1 4.9"/>',
+    moon: '<path d="M20.2 14.8A8.5 8.5 0 0 1 9.2 3.8a8.5 8.5 0 1 0 11 11Z"/>',
+    check: '<path d="M5 12.5L9.5 17L19 7.5"/>',
+    retry: '<path d="M19.5 12A7.5 7.5 0 1 1 17.3 6.7"/><path d="M19.5 4.5V8.75H15.25"/>',
+    globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12H20.5M12 3.5C14.5 6 15.5 8.8 15.5 12C15.5 15.2 14.5 18 12 20.5C9.5 18 8.5 15.2 8.5 12C8.5 8.8 9.5 6 12 3.5Z"/>',
+    info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11V16"/><circle cx="12" cy="8" r="0.8" fill="currentColor" stroke="none"/>',
+  };
+  const ic = (n, sz = 19) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex-shrink:0;">${IC[n]}</svg>`;
+
+  // =========================================================================
+  // 2. COMPLETE ANDROID STATE (STRICTLY ALIGNED WITH ANDROID_PLAN.md)
+  // =========================================================================
+  const state = {
+    theme: 'dark',
+    noticesExpanded: false,
+    tab: 'pull', // pull | explore | queue | profiles
+    settingsOpen: false,
+    settingsSub: null, // null (root) | downloads | storage | cookies | explore | network | media | system
+    urlText: '',
+    batchMode: false,
+    queueSearchOpen: false,
+    queueSearch: '',
+    queueFilter: 'all',
+    profFilter: 'all',
+    metered5G: false,
+    fgsTimeout: false,
+    processRecovered: false,
+    safLabel: 'Internal Storage / Downloads / Creelbox',
+    activeProfileId: '720p',
+    quickIds: ['best', '4k', '720p', 'tv1080', 'audio'],
+    exploreSite: 'youtube', // youtube | vimeo | speeddial
+    exploreTabs: [
+      { id: 't1', site: 'youtube', title: 'YouTube — music', url: 'youtube.com/results?search_query=music' },
+      { id: 't2', site: 'vimeo', title: 'Vimeo — Signed In ✓', url: 'vimeo.com/channels/staffpicks' },
+    ],
+    activeExploreTab: 't1',
+    adShield: true,
+    // §6 Sign-ins & Cookies (Non-Google works in Explore; Google uses Desktop import or Manual paste)
+    signIns: [
+      { site: 'vimeo.com', status: 'working', method: 'Explore CookieManager' },
+      { site: 'soundcloud.com', status: 'working', method: 'Explore CookieManager' },
+      { site: 'youtube.com', status: 'blocked', method: 'Google OAuth blocked in WebView (403)' },
+    ],
+    desktopJarImported: false,
+    manualCookieSite: '',
+    siteRequests: ['nebula.tv'],
+    // §5.2 Exact settingLimits.ts Ceilings + Sensible Android Defaults
+    set: {
+      concurrent: 1,     // max 8
+      connections: 4,    // max 16
+      probes: 2,         // max 4
+      retries: 3,        // max 10
+      meteredPolicy: 'pause', // pause | warn | allow
+      speedLimit: 'Off',
+      removeFinished: false,
+      pacing: 'balanced',
+      proxyUrl: '',
+      playlistScan: '100 items',
+      showExplore: true,
+      freeMemAway: true,
+      searchEngine: 'DuckDuckGo',
+      audioPref: 'stereo',
+      hdrPref: 'auto',
+      language: 'English',
+      filenameTpl: '{title} [{id}]',
+    },
+    profiles: [
+      { id: 'best',   name: 'Best available',  icon: 'film',     type: 'video+audio', res: 'Best quality', opt: 'best', codec: 'AV1 · VP9',   sb: 'off',      subs: false, hidden: false, subfolder: 'Best available' },
+      { id: '4k',     name: '4K UHD 2160p',    icon: 'film',     type: 'video+audio', res: 'Up to 4K',     opt: 'best', codec: 'AV1 · VP9',   sb: 'chapters', subs: false, hidden: false, subfolder: '4K UHD 2160p' },
+      { id: '1080p',  name: 'Full HD 1080p',   icon: 'film',     type: 'video+audio', res: 'Up to 1080p',  opt: 'best', codec: 'AV1 · VP9',   sb: 'off',      subs: false, hidden: false, subfolder: 'Full HD 1080p' },
+      { id: '720p',   name: 'Balanced 720p',   icon: 'sliders',  type: 'video+audio', res: 'Up to 720p',   opt: 'best', codec: 'AV1 · VP9',   sb: 'off',      subs: false, hidden: false, subfolder: 'Balanced 720p' },
+      { id: 'tv1080', name: 'Smart TV 1080p',  icon: 'film',     type: 'video+audio', res: 'Up to 1080p',  opt: 'tv',   codec: 'MP4 · H.264', sb: 'off',      subs: false, hidden: false, subfolder: 'Smart TV 1080p' },
+      { id: 'audio',  name: 'Audio only',      icon: 'audio',    type: 'audio',       res: 'Audio only',   opt: 'best', codec: 'Opus · M4A',  sb: 'off',      subs: false, hidden: false, subfolder: 'Audio only' },
+      { id: 'subs',   name: 'Subtitles only',  icon: 'sub',      type: 'subtitles',   res: 'Subtitles',    opt: 'best', codec: 'SRT · VTT',   sb: 'off',      subs: true,  hidden: false, subfolder: 'Subtitles' },
+      { id: '240p',   name: 'Low data 240p',   icon: 'scissors', type: 'video+audio', res: 'Up to 240p',   opt: 'best', codec: 'AV1 · VP9',   sb: 'off',      subs: false, hidden: true,  subfolder: 'Low data 240p' },
+    ],
+    // ALL 8 exact statuses from schemas.ts (§5.3) + SAF 'finishing' (§4.3) + normal/priority lanes
+    queue: [
+      { id: 1, title: 'Vailiyaan de Sardaar (4K HDR)', site: 'youtube.com', status: 'running', fgs: 'dataSync', lane: 'priority', progress: 64, speed: 14.2, format: 'Up to 4K · AV1', size: '412 MB', saf: 'Downloads / Creelbox / 4K UHD', grad: 'linear-gradient(135deg,#091914,#1B5E38,#A6FF00)', files: ['Vailiyaan.f399.part'], log: '[fgs:dataSync] Chaquopy yt-dlp thread #1 · writing filesDir\n[progress] 64% at 14.2 MB/s' },
+      { id: 2, title: 'Nordic Cinema Reel 2026', site: 'vimeo.com', status: 'finishing', fgs: 'mediaProcessing', lane: 'normal', progress: 100, speed: 0, format: 'Smart TV 1080p · H.264', size: '318 MB', saf: 'Downloads / Creelbox / Smart TV', grad: 'linear-gradient(135deg,#0B3B48,#147D54,#38BDF8)', files: ['Nordic Cinema Reel.mp4'], log: '[fgs:mediaProcessing] ffmpeg-kit-next LGPL remux complete\n[saf] Copying filesDir -> SAF tree URI & deleting private copy…' },
+      { id: 3, title: 'Trending Indie Song India (66 videos)', site: 'youtube.com', status: 'needs-choice', fgs: '', lane: 'normal', progress: 0, speed: 0, format: 'Playlist · Tap to pick', size: '66 items', saf: 'Downloads / Creelbox', grad: 'linear-gradient(135deg,#7C2D12,#EA580C,#FDE047)', files: [], log: '[intake] List offer received (66 entries) — awaiting choice' },
+      { id: 4, title: 'SoundCloud Live Modular Set', site: 'soundcloud.com', status: 'probing', fgs: '', lane: 'normal', progress: 0, speed: 0, format: 'Probing formats…', size: '—', saf: 'Downloads / Creelbox / Audio only', grad: 'linear-gradient(135deg,#7C2D12,#C2410C,#FBBF24)', files: [], log: '[probe] Passing Explore CookieManager jar to yt-dlp…' },
+      { id: 5, title: 'Berlin Ambient Session (Lossless)', site: 'bandcamp.com', status: 'queued', fgs: '', lane: 'normal', progress: 0, speed: 0, format: 'Audio only · FLAC', size: '184 MB', saf: 'Downloads / Creelbox / Audio only', grad: 'linear-gradient(135deg,#1E1B4B,#4F46E5,#38BDF8)', files: [], log: '[room] Persisted in normal lane (waiting for slot)' },
+      { id: 6, title: 'Coke Studio Bharat — Ae Ajnabee', site: 'youtube.com', status: 'paused', fgs: '', lane: 'normal', progress: 42, speed: 0, format: 'Balanced 720p · AV1', size: '68 MB', saf: 'Downloads / Creelbox / Balanced 720p', grad: 'linear-gradient(135deg,#064E3B,#10B981,#A6FF00)', files: ['Ae Ajnabee.part'], log: '[room] Paused at 42% (.part saved in filesDir — survives process death)' },
+      { id: 7, title: "Killin' 'Em — Lyric Video", site: 'youtube.com', status: 'error', fgs: '', lane: 'normal', progress: 0, speed: 0, format: 'Audio only · Opus', size: '—', saf: 'Downloads / Creelbox / Audio only', errorMsg: 'Network timeout while probing. Retryable.', grad: 'linear-gradient(135deg,#7F1D1D,#DC2626,#F97316)', files: [], log: '[ERROR] URLError: connection reset by peer' },
+      { id: 8, title: 'Pesamale — Official Music Video', site: 'youtube.com', status: 'done', fgs: '', lane: 'normal', progress: 100, speed: 0, format: 'Balanced 720p · AV1', size: '64 MB', saf: 'Downloads / Creelbox / Balanced 720p', grad: 'linear-gradient(135deg,#064E3B,#0D9488,#A6FF00)', files: ['Pesamale [ps88].mp4', 'Pesamale [ps88].en.srt'], log: '[saf] Written to SAF tree · private filesDir copy deleted' },
+      { id: 9, title: 'Old Live Stream Clip', site: 'twitch.tv', status: 'cancelled', fgs: '', lane: 'normal', progress: 18, speed: 0, format: 'Up to 720p · AV1', size: '—', saf: 'Downloads / Creelbox / Balanced 720p', grad: 'linear-gradient(135deg,#3B0764,#7E22CE,#C084FC)', files: [], log: '[queue] Cancelled by user · temp cleaned' },
+    ],
+    exploreFeed: [
+      { id: 'e1', site: 'youtube', title: 'Vailiyaan de Sardaar — Shashwat Sachdev', sub: 'MarvelMusicVEVO · 6.9M views', dur: '2:18', mix: true, grad: 'linear-gradient(135deg,#091914,#1B5E38,#A6FF00)' },
+      { id: 'e2', site: 'youtube', title: 'Pesamale — Official Music Video | Siri Xander', sub: 'Sony Music South · 55M views', dur: '3:44', mix: true, grad: 'linear-gradient(135deg,#064E3B,#0D9488,#FDE047)' },
+      { id: 'e3', site: 'vimeo', title: 'Nordic Architecture Short Film (4K Private Screener)', sub: 'FrameHaus · Signed in via Explore ✓', dur: '6:14', mix: false, grad: 'linear-gradient(135deg,#0B3B48,#147D54,#38BDF8)' },
+    ],
+    // Active sheet state (clean single dispatcher — zero overwritten onclick leaks!)
+    sheet: null,
+  };
+
+  const getProf = (id = state.activeProfileId) => state.profiles.find(p => p.id === id) || state.profiles[0];
+
+  let toastT = null;
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg; el.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2300);
+  }
+
+  // =========================================================================
+  // 3. SPLASH WARMUP + BACKGROUND DOWNLOAD TICKER
+  // =========================================================================
+  function runSplash(openOnboard = false) {
+    // A restart is a fresh process: clear the transient conditions, or the
+    // "first run" flow can never be demonstrated twice.
+    state.metered5G = false; state.fgsTimeout = false; state.processRecovered = false;
+    state.noticesExpanded = false; state.sheet = null; state.settingsOpen = false;
+    state.settingsSub = null; state.tab = 'pull';
+    const mb = document.getElementById('sim-metered-btn');
+    if (mb) mb.textContent = '\u{1F4F6} 5G Metered: Off';
+    const sh = document.getElementById('notif-shade');
+    if (sh) sh.classList.remove('open');
+    const sb = document.getElementById('sheet-bg');
+    if (sb) sb.classList.remove('open');
+    // Re-render behind the splash: the idle loop only repaints while something is
+    // downloading, so without this the pre-restart screen survives underneath.
+    render();
+    const sp = document.getElementById('splash'), bar = document.getElementById('sp-bar'), msg = document.getElementById('sp-msg');
+    document.getElementById('sp-ee').innerHTML = eeSvg(60, true);
+    document.getElementById('sp-word').innerHTML = wordSvg(32, true);
+    document.getElementById('ob-ee').innerHTML = eeSvg(44, state.theme === 'dark');
+    sp.classList.remove('hide'); bar.style.width = '15%'; msg.textContent = 'Starting Capacitor 9.2 Android bridge…';
+    setTimeout(() => { bar.style.width = '55%'; msg.textContent = 'Warming Chaquopy yt-dlp & ffmpeg-kit-next…'; }, 380);
+    setTimeout(() => { bar.style.width = '100%'; msg.textContent = 'Restoring Room queue & SAF permissions…'; }, 780);
+    setTimeout(() => {
+      sp.classList.add('hide');
+      if (openOnboard) document.getElementById('onboard').classList.add('show');
+    }, 1150);
+  }
+
+  setInterval(() => {
+    let dirty = false;
+    state.queue.forEach(q => {
+      if (q.status === 'running' && !state.metered5G && !state.fgsTimeout) {
+        q.progress = Math.min(100, +(q.progress + 3).toFixed(1));
+        q.speed = +(11 + Math.random() * 7).toFixed(1);
+        if (q.progress >= 100) {
+          q.status = 'finishing'; q.fgs = 'mediaProcessing'; q.speed = 0;
+          setTimeout(() => { q.status = 'done'; q.fgs = ''; q.files = [`${q.title.slice(0,22)}.mp4`]; render(); }, 2200);
+        }
+        dirty = true;
+      }
+    });
+    if (dirty) { renderSysBar(); if (!state.settingsOpen && (state.tab === 'queue' || state.tab === 'pull')) renderScreen(); }
+  }, 1200);
+
+  // =========================================================================
+  // 4. CLEAN DECLARATIVE SHEET ENGINE (ZERO LEAKED LISTENERS)
+  // =========================================================================
+  function showSheet(sheetState) { state.sheet = sheetState; renderSheet(); }
+  function closeSheet() { state.sheet = null; document.getElementById('sheet-bg').classList.remove('open'); }
+
+  function renderSheet() {
+    const bg = document.getElementById('sheet-bg'), s = state.sheet;
+    if (!s) { bg.classList.remove('open'); return; }
+    bg.classList.add('open');
+    const titleEl = document.getElementById('sheet-title');
+    const bodyEl = document.getElementById('sheet-body');
+    const footEl = document.getElementById('sheet-foot');
+    let title = '', body = '', foot = '';
+
+    if (s.kind === 'intake') {
+      // §4.2 Share Sheet (ACTION_SEND) OR creelbox:// Deep Link with List Offer!
+      const p = getProf();
+      title = s.source === 'deeplink' ? 'Opened creelbox:// Link' : 'Shared to Creelbox';
+      body = `
+        <div style="font-size:12px;color:var(--acc-fg);font-weight:700;">${s.source === 'deeplink' ? 'Deep link intent received' : 'ACTION_SEND · text/plain from YouTube'}</div>
+        <div class="tonal-card" style="background:var(--surf-2);">
+          <strong style="font-size:15px;">${s.title}</strong>
+          <div class="mono" style="font-size:11.5px;color:var(--fg-2);">${s.url}</div>
+          ${s.isPlaylist ? '<span class="badge needs-choice" style="align-self:flex-start;">Part of 66-video playlist</span>' : ''}
+        </div>
+        <div class="sec-row"><span>Profile</span></div>
+        <div class="chips">${state.quickIds.map(id => { const pr = getProf(id); return `<button class="chip ${pr.id===state.activeProfileId?'active':''}" data-act="sh-prof" data-id="${pr.id}">${pr.name}</button>`; }).join('')}</div>`;
+      foot = s.isPlaylist
+        ? `<button class="btn-tonal" data-act="intake-playlist" style="flex:1;">Pick Playlist</button><button class="btn-cta" data-act="intake-single" style="flex:1.2;">Just This Video</button>`
+        : `<button class="btn-tonal" data-act="intake-interactive" style="flex:1;">Interactive</button><button class="btn-cta" data-act="intake-single" style="flex:1.3;">Pull (${p.name})</button>`;
+    }
+    else if (s.kind === 'interactive') {
+      title = 'Interactive Download';
+      const step = s.step || 0;
+      body = `<div class="chips">${['1. Items','2. Quality','3. Extras','4. Save'].map((l,i)=>`<button class="chip ${step===i?'active':''}" data-act="iw-step" data-v="${i}">${l}</button>`).join('')}</div>`;
+      if (step === 0) {
+        body += `
+          <div style="font-size:14px;font-weight:700;">${s.title}</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <span class="badge running">${s.count} of 66 selected</span>
+            <button class="btn-tonal btn-sm" data-act="iw-cnt" data-v="66">All 66</button>
+            <button class="btn-tonal btn-sm" data-act="iw-cnt" data-v="10">First 10</button>
+            <button class="btn-tonal btn-sm" data-act="iw-cnt" data-v="1">Just 1</button>
+          </div>
+          <div class="tonal-card" style="gap:0;padding:8px 14px;">
+            ${['01 · DILRUBA DILNASHEEN (2:58)','02 · Aditya Rikhari — SAMJHO NA (2:50)','03 · Ae Ajnabee — Coke Studio (4:30)'].map(t =>
+              `<div class="set-item" style="font-size:13px;"><span>✓ ${t}</span><span style="font-size:11px;color:var(--acc-fg);font-weight:700;">Batch</span></div>`
+            ).join('')}
+          </div>`;
+      } else if (step === 1) {
+        body += `
+          <div class="sec-row"><span>Codec Optimization</span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <button class="btn-tonal ${s.opt==='best'?'on':''}" data-act="iw-opt" data-v="best">Best (AV1·VP9)</button>
+            <button class="btn-tonal ${s.opt==='tv'?'on':''}" data-act="iw-opt" data-v="tv">Smart TV H.264</button>
+          </div>
+          <div class="sec-row"><span>Resolution Ceiling</span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            ${['Best quality','Up to 4K','Up to 1080p','Up to 720p','Up to 480p','Audio only'].map(r =>
+              `<button class="btn-tonal btn-sm ${s.res===r?'on':''}" data-act="iw-res" data-v="${r}">${r}</button>`
+            ).join('')}
+          </div>`;
+      } else if (step === 2) {
+        body += `
+          <div class="sec-row"><span>SponsorBlock</span></div>
+          <div class="chips">${[['off','Off'],['chapters','Mark Chapters'],['remove','Remove']].map(([k,l])=>`<button class="chip ${s.sb===k?'active':''}" data-act="iw-sb" data-v="${k}">${l}</button>`).join('')}</div>
+          <div class="tonal-card" style="gap:0;padding:6px 16px;">
+            <div class="set-item"><span>Embed chapters &amp; metadata</span><div class="sw on"></div></div>
+            <div class="set-item"><span>Generate .m3u playlist</span><div class="sw on"></div></div>
+          </div>`;
+      } else {
+        body += `
+          <div class="tonal-card" style="border-color:var(--border-acc);background:var(--acc-soft);">
+            <strong style="font-size:15.5px;">Queue ${s.count} item${s.count>1?'s':''}</strong>
+            <div style="font-size:13px;color:var(--fg-2);">${s.res} · ${s.opt==='tv'?'MP4 H.264':'AV1/VP9'} · SponsorBlock: ${s.sb}</div>
+            <div class="mono" style="font-size:11.5px;color:var(--acc-fg);">${state.safLabel}</div>
+          </div>`;
+      }
+      foot = `${step > 0 ? '<button class="btn-tonal" data-act="iw-back" style="flex:1;">Back</button>' : ''}<button class="btn-cta" data-act="iw-next" style="flex:1.4;">${step < 3 ? 'Continue →' : `+ Queue ${s.count}`}</button>`;
+    }
+    else if (s.kind === 'queue-detail') {
+      const it = state.queue.find(x => x.id === s.id);
+      if (!it) { closeSheet(); return; }
+      title = it.title;
+      const tab = s.qtab || 'overview';
+      body = `<div class="chips">
+        <button class="chip ${tab==='overview'?'active':''}" data-act="qd-tab" data-v="overview">Overview</button>
+        <button class="chip ${tab==='files'?'active':''}" data-act="qd-tab" data-v="files">Files (${it.files.length})</button>
+        <button class="chip ${tab==='logs'?'active':''}" data-act="qd-tab" data-v="logs">Logs</button>
+      </div>`;
+      if (tab === 'overview') {
+        body += `
+          ${it.status==='error'?`<div class="alert-banner" style="background:var(--err-bg);border-color:var(--err-bd);">${it.errorMsg}</div>`:''}
+          <div class="tonal-card" style="gap:0;padding:4px 16px;">
+            <div class="set-item"><span style="color:var(--fg-2)">Status</span><span class="badge ${it.status}">${it.status==='finishing'?'Finishing… (SAF copy)':it.status}</span></div>
+            <div class="set-item"><span style="color:var(--fg-2)">Queue Lane</span><strong>${it.lane}${it.fgs?` · ${it.fgs}`:''}</strong></div>
+            <div class="set-item"><span style="color:var(--fg-2)">Format</span><strong>${it.format}</strong></div>
+            <div class="set-item"><span style="color:var(--fg-2)">SAF Output</span><strong class="mono" style="font-size:11px;text-align:right;">${it.saf}</strong></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <button class="btn-tonal btn-sm" data-act="qd-priority" data-id="${it.id}">${it.lane==='priority'?'Normal Lane':'⚡ Priority Lane'}</button>
+            <button class="btn-tonal btn-sm" data-act="qd-saf" data-id="${it.id}">${ic('folder',15)} Change SAF</button>
+          </div>`;
+      } else if (tab === 'files') {
+        body += it.files.length
+          ? it.files.map(fl => `<div class="tonal-card" style="flex-direction:row;align-items:center;justify-content:space-between;"><span class="mono" style="font-size:12px;word-break:break-all;">${fl}</span><button class="btn-tonal btn-sm" data-act="open-saf-file">Open</button></div>`).join('')
+          : `<div style="text-align:center;padding:24px;color:var(--fg-2);font-size:13.5px;">Files appear here once written to SAF storage.</div>`;
+      } else {
+        body += `<pre class="mono" style="background:var(--input);border:1px solid var(--border);border-radius:14px;padding:14px;font-size:11.5px;color:var(--fg-2);white-space:pre-wrap;line-height:1.55;">${it.log}</pre>`;
+      }
+      foot = `
+        ${it.status==='done' ? `<button class="btn-cta" data-act="open-saf-file" style="flex:1.4;">Open in Files</button>`
+          : it.status==='error' || it.status==='cancelled' ? `<button class="btn-cta" data-act="qd-retry" data-id="${it.id}" style="flex:1.4;">Retry</button>`
+          : `<button class="btn-cta" data-act="qd-toggle" data-id="${it.id}" style="flex:1.4;">${it.status==='running'?'Pause':'Resume'}</button>`}
+        ${it.status==='running'||it.status==='queued'||it.status==='paused' ? `<button class="btn-tonal danger" data-act="qd-cancel" data-id="${it.id}" style="flex:.8;">Cancel</button>` : `<button class="btn-tonal danger" data-act="qd-remove" data-id="${it.id}" style="flex:.8;">Remove</button>`}`;
+    }
+    else if (s.kind === 'cookies-sync') {
+      // §6 Exact 3 Mitigations in Order: Desktop QR/File + Per-site Manual Paste + Honest Notice
+      title = 'Cookies & Desktop Sync';
+      body = `
+        <div class="alert-banner">
+          <strong>Google sign-in is blocked in Android WebViews (403)</strong>
+          <span>Non-Google sites (Vimeo, SoundCloud…) sign in normally inside Explore. For Google / YouTube private videos, import your signed-in session from Creelbox Desktop.</span>
+        </div>
+        <div class="tonal-card" style="align-items:center;text-align:center;">
+          <div style="width:112px;height:112px;border-radius:16px;border:2px dashed var(--border-acc);display:grid;place-items:center;color:var(--acc-fg);">${ic('qr', 56)}</div>
+          <strong style="font-size:14.5px;">1. Import Encrypted Jar from Desktop</strong>
+          <div style="font-size:12.5px;color:var(--fg-2);">Scan the QR code in Creelbox Desktop or pick an exported encrypted session file.</div>
+          <button class="btn-cta btn-sm" data-act="do-desktop-import" style="width:100%;">Simulate Desktop QR Import ✓</button>
+        </div>
+        <div class="tonal-card">
+          <strong style="font-size:14px;">2. Per-site manual cookie paste (Advanced)</strong>
+          <textarea id="manual-cookie-ta" rows="2" placeholder="Paste Netscape cookie lines for a specific domain…" style="width:100%;border-radius:11px;border:1px solid var(--border-med);background:var(--input);color:var(--fg);padding:10px;font-family:var(--mono);font-size:11.5px;outline:none;"></textarea>
+          <button class="btn-tonal btn-sm" data-act="save-manual-cookie">Save Manual Cookie</button>
+        </div>`;
+    }
+    else if (s.kind === 'profile-picker') {
+      title = 'Choose Active Profile';
+      body = state.profiles.filter(p => !p.hidden).map(p => `
+        <button class="btn-tonal ${p.id===state.activeProfileId?'on':''}" data-act="pick-active-prof" data-id="${p.id}" style="justify-content:space-between;width:100%;">
+          <span style="display:flex;align-items:center;gap:10px;">${ic(p.icon,17)} <span>${p.name}</span></span>
+          <span style="font-size:11.5px;opacity:.78;">${p.codec}</span>
+        </button>`).join('');
+    }
+    else if (s.kind === 'profile-edit') {
+      const d = s.draft;
+      title = d.isNew ? 'New Profile' : `Edit ${d.name}`;
+      body = `
+        <input id="pe-name" value="${d.name}" style="height:46px;border-radius:13px;border:1px solid var(--border-med);background:var(--input);color:var(--fg);padding:0 14px;font-family:inherit;font-size:15px;font-weight:700;" />
+        <div class="sec-row"><span>Codec Optimization</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button class="btn-tonal btn-sm ${d.opt==='best'?'on':''}" data-act="pe-opt" data-v="best">Best (AV1·VP9)</button>
+          <button class="btn-tonal btn-sm ${d.opt==='tv'?'on':''}" data-act="pe-opt" data-v="tv">Smart TV H.264</button>
+        </div>
+        <div class="sec-row"><span>Resolution</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          ${['Best quality','Up to 4K','Up to 1080p','Up to 720p','Up to 480p','Audio only'].map(r=>`<button class="btn-tonal btn-sm ${d.res===r?'on':''}" data-act="pe-res" data-v="${r}">${r}</button>`).join('')}
+        </div>
+        <div class="sec-row"><span>SponsorBlock</span></div>
+        <div class="chips">${[['off','Off'],['chapters','Mark Chapters'],['remove','Remove']].map(([k,l])=>`<button class="chip ${d.sb===k?'active':''}" data-act="pe-sb" data-v="${k}">${l}</button>`).join('')}</div>
+        <div class="tonal-card" style="background:var(--surf-2);gap:6px;">
+          <span style="font-size:11.5px;color:var(--fg-2);">SAF Subfolder</span>
+          <span class="mono" style="font-size:11.5px;color:var(--acc-fg);">${state.safLabel} / ${d.subfolder}</span>
+        </div>`;
+      foot = `<button class="btn-tonal" data-act="close-sheet" style="flex:1;">Cancel</button><button class="btn-cta" data-act="pe-save" style="flex:1.4;">Save Profile</button>`;
+    }
+    else if (s.kind === 'explore-menu') {
+      title = s.item.title;
+      body = `
+        <button class="btn-cta" data-act="em-pull" style="width:100%;">Download · ${getProf().name}</button>
+        ${s.item.mix ? '<button class="btn-tonal" data-act="em-mix" style="width:100%;">Choose tracks from Mix…</button>' : ''}
+        <button class="btn-tonal" data-act="em-int" style="width:100%;">Interactive Download…</button>
+        <button class="btn-tonal" data-act="em-copy" style="width:100%;">Copy Link</button>`;
+    }
+    else if (s.kind === 'explore-sniff') {
+      title = `Detected on Page (${state.exploreFeed.length})`;
+      body = state.exploreFeed.map(v => `
+        <div class="tonal-card" style="flex-direction:row;align-items:center;justify-content:space-between;padding:13px 14px;">
+          <div style="min-width:0;flex:1;"><div style="font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${v.title}</div><div style="font-size:11.5px;color:var(--fg-2);margin-top:2px;">${v.dur} · ${v.site}</div></div>
+          <button class="btn-cta btn-sm" data-act="sniff-pull" data-id="${v.id}">Pull</button>
+        </div>`).join('');
+    }
+    else if (s.kind === 'explore-tabs') {
+      title = 'Explore Tabs';
+      body = state.exploreTabs.map(t => `
+        <button class="btn-tonal ${t.id===state.activeExploreTab?'on':''}" data-act="sw-etab" data-id="${t.id}" style="justify-content:space-between;width:100%;">
+          <span>${t.title}</span><span class="mono" style="font-size:11px;opacity:.7;">${t.site}</span>
+        </button>`).join('');
+    }
+    else if (s.kind === 'updater') {
+      title = 'In-App APK Updater';
+      const st = s.stage || 'found';
+      body = st === 'found' ? `
+        <div class="tonal-card" style="border-color:var(--border-acc);background:var(--acc-soft);">
+          <strong>android-v0.1.1 available (arm64-v8a split APK)</strong>
+          <div style="font-size:12.5px;color:var(--fg-2);">48.4 MB · Bundled yt-dlp + ffmpeg-kit-next v9.0.2 (LGPL-3.0)</div>
+        </div>
+        <div style="font-size:12.5px;color:var(--fg-2);">Downloads from GitHub Releases and installs via Android <code class="mono">REQUEST_INSTALL_PACKAGES</code>.</div>`
+        : `<div class="tonal-card"><strong>Downloading arm64-v8a APK… 100%</strong><div class="prog"><span style="width:100%;"></span></div><div style="font-size:12.5px;color:var(--ok);">SHA-256 verified — ready to hand off to Android package installer.</div></div>`;
+      foot = st === 'found'
+        ? `<button class="btn-cta" data-act="upd-dl" style="width:100%;">Download APK (48.4 MB)</button>`
+        : `<button class="btn-cta" data-act="upd-install" style="width:100%;">Prompt Android Installer</button>`;
+    }
+    else if (s.kind === 'logs') {
+      title = 'In-App Log Viewer';
+      body = `<pre class="mono" style="background:var(--input);border:1px solid var(--border);border-radius:14px;padding:14px;font-size:11px;color:var(--fg-2);white-space:pre-wrap;line-height:1.6;">[09:41:01] Capacitor 9.2.0 WebView booted\n[09:41:02] bootstrapBridge -> AndroidNativeBridge\n[09:41:03] Chaquopy Python 3.12 · yt-dlp ready\n[09:41:03] ffmpeg-kit-next v9.0.2 (LGPL-3.0)\n[09:41:04] Room QueueService hydrated ${state.queue.length} jobs\n[09:41:05] SAF tree persisted: ${state.safLabel}</pre>`;
+      foot = `<button class="btn-cta" data-act="share-diag" style="width:100%;">Save &amp; Share Diagnostics (SAF)</button>`;
+    }
+
+    titleEl.textContent = title;
+    bodyEl.innerHTML = body;
+    footEl.innerHTML = foot;
+    footEl.style.display = foot ? 'flex' : 'none';
+  }
+
+  // =========================================================================
+  // 5. RENDER PRIMARY SCREENS + NATIVE ANDROID HIERARCHICAL SETTINGS
+  // =========================================================================
+  function renderSysBar() {
+    document.getElementById('sys-net').textContent = state.metered5G ? '5G (Metered)' : 'Wi-Fi';
+    const act = state.queue.find(q => q.status === 'running' || q.status === 'finishing');
+    const pill = document.getElementById('sys-fgs');
+    if (act && !state.metered5G && !state.fgsTimeout) {
+      pill.classList.add('show');
+      pill.textContent = act.status === 'finishing' ? 'SAF copy…' : `↓ ${Math.round(act.progress)}%`;
+    } else pill.classList.remove('show');
+
+    document.getElementById('notif-card').innerHTML = act ? `
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-size:12.5px;color:#A6FF00;">Creelbox · ${act.fgs || 'dataSync'}</strong>
+        <span class="mono num" style="font-size:11.5px;color:#9AB7AD;">${Math.round(act.progress)}%</span>
+      </div>
+      <div style="font-size:14.5px;font-weight:700;">${act.title}</div>
+      <div style="font-size:12px;color:#9AB7AD;">${act.status==='finishing' ? 'Finishing… copying from private storage to SAF' : `${act.speed} MB/s · ${act.format}`}</div>
+      <div class="prog"><span style="width:${act.progress}%"></span></div>
+      <div style="display:flex;gap:8px;">
+        <button class="sim-btn active" data-act="notif-open-q">Open Queue</button>
+        <button class="sim-btn" data-act="pause-all">Pause</button>
+      </div>` : `<div style="font-size:13px;color:#9AB7AD;">No active foreground transfer service.</div>`;
+  }
+
+  function renderTopbar() {
+    const tb = document.getElementById('topbar'), dark = state.theme === 'dark';
+    tb.style.display = state.tab === 'explore' ? 'none' : 'flex';
+    const titleHtml = state.tab === 'pull' ? `${eeSvg(30, dark)} <span class="tb-title">Creelbox</span>`
+      : `<span class="tb-title">${state.tab === 'queue' ? 'Downloads' : 'Profiles'}</span>`;
+    tb.innerHTML = `
+      <div class="tb-left">${titleHtml}</div>
+      <div class="tb-right">
+        ${state.tab === 'queue' ? `<button class="ic-btn ${state.queueSearchOpen?'on':''}" data-act="tog-qsearch" title="Search">${ic('search', 20)}</button>` : ''}
+        ${state.tab === 'profiles' ? `<button class="btn-cta btn-sm" data-act="new-prof" style="min-height:36px;margin-right:4px;">+ New</button>` : ''}
+        <button class="ic-btn" data-act="tog-theme" title="Theme">${ic(dark ? 'sun' : 'moon', 20)}</button>
+        <button class="ic-btn" data-act="open-settings" title="Settings">${ic('settings', 20)}</button>
+      </div>`;
+  }
+
+  // ONE notice slot. Three conditions genuinely co-occur (mobile data, backgrounded
+  // overnight, OS-killed), and stacking them pushed the queue off screen entirely.
+  // Highest priority shows expanded; the rest collapse to a tappable count.
+  function activeNotices() {
+    const n = [];
+    if (state.fgsTimeout) n.push({
+      id: 'fgs', tone: 'warn',
+      title: 'Background 6h limit reached (Service.onTimeout)',
+      body: 'Queue paused cleanly to prevent crash. Resume to reset your foreground budget.',
+      cta: 'Resume Queue', act: 'resume-fgs',
+    });
+    if (state.metered5G) n.push({
+      id: '5g', tone: 'warn',
+      title: 'Paused on metered mobile data (5G)',
+      body: 'Set to pause on mobile data in Settings.',
+      cta: 'Resume on 5G', act: 'override-5g',
+    });
+    if (state.processRecovered) n.push({
+      id: 'kill', tone: 'ok',
+      title: 'Restored from Room after process kill',
+      body: 'Paused downloads resume from their saved .part files in private storage.',
+    });
+    return n;
+  }
+
+  function renderNotices() {
+    const n = activeNotices();
+    if (!n.length) return '';
+    const expandAll = state.noticesExpanded;
+    const shown = expandAll ? n : n.slice(0, 1);
+    const rest = n.length - shown.length;
+    const card = (x) => `<div class="alert-banner"${x.tone === 'ok' ? ' style="background:var(--ok-bg);border-color:transparent;"' : ''}>
+        <strong>${x.title}</strong><span>${x.body}</span>
+        ${x.cta ? `<button class="btn-cta btn-sm" data-act="${x.act}" style="align-self:flex-start;">${x.cta}</button>` : ''}
+      </div>`;
+    return `<div class="notice-slot">
+      ${shown.map(card).join('')}
+      ${rest > 0 ? `<button class="notice-more" data-act="notices-toggle">${rest} more notice${rest > 1 ? 's' : ''}</button>` : ''}
+      ${expandAll && n.length > 1 ? `<button class="notice-more" data-act="notices-toggle">Show less</button>` : ''}
+    </div>`;
+  }
+
+  function renderNav() {
+    const badgeCnt = state.queue.filter(q => ['running','finishing','needs-choice','error'].includes(q.status)).length;
+    const tabs = [
+      ['pull', 'Pull', 'link'],
+      ...(state.set.showExplore ? [['explore', 'Explore', 'compass']] : []),
+      ['queue', 'Downloads', 'inbox', badgeCnt],
+      ['profiles', 'Profiles', 'profiles'],
+    ];
+    const bar = document.getElementById('m3-bar');
+    bar.style.gridTemplateColumns = `repeat(${tabs.length}, 1fr)`;
+    bar.innerHTML = tabs.map(([id, lbl, iconName, b]) => `
+      <button class="m3-item ${state.tab === id && !state.settingsOpen ? 'active' : ''}" data-act="nav" data-id="${id}">
+        <span class="m3-pill">${ic(iconName, 20)}${b ? `<span class="m3-badge num">${b}</span>` : ''}</span>
+        <span class="m3-lbl">${lbl}</span>
+      </button>`).join('');
+  }
+
+  function renderScreen() {
+    const body = document.getElementById('screen-body');
+    body.className = `screen-body${state.tab === 'explore' ? ' locked' : ''}`;
+    const prof = getProf();
+
+    // --- TAB 1: PULL (ULTRA-CALM, ZERO CONGESTION) ---
+    if (state.tab === 'pull') {
+      const urls = state.urlText.split(/\r?\n|\s+/).filter(s => /^https?:\/\//i.test(s));
+      const uniq = [...new Set(urls)];
+      const activeJob = state.queue.find(q => q.status === 'running' || q.status === 'finishing');
+
+      body.innerHTML = `
+        <div class="composer">
+          <textarea class="url-ta" id="url-ta" rows="${state.batchMode ? 3 : 2}" placeholder="Paste a video, playlist, or batch of links…">${state.urlText}</textarea>
+          ${uniq.length > 1 ? `<div style="font-size:12.5px;color:var(--acc-fg);font-weight:700;">Batch ready: ${uniq.length} unique URLs${urls.length > uniq.length ? ` (${urls.length - uniq.length} duplicate cleaned)` : ''}</div>` : ''}
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div style="display:flex;gap:7px;">
+              <button class="btn-tonal btn-sm" data-act="paste">${ic('paste',15)} Paste</button>
+              <button class="btn-tonal btn-sm ${state.batchMode?'on':''}" data-act="tog-batch">Batch</button>
+            </div>
+            ${state.urlText ? `<button class="btn-tonal btn-sm" data-act="clear-url">Clear</button>` : ''}
+          </div>
+
+          <div class="recipe-strip" data-act="open-prof-picker">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+              <span style="color:var(--acc-fg);">${ic(prof.icon,18)}</span>
+              <div style="min-width:0;">
+                <div style="font-size:13.5px;font-weight:700;">${prof.name} <span style="font-weight:500;color:var(--fg-2);">· ${prof.codec}</span></div>
+                <div class="mono" style="font-size:11px;color:var(--fg-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">SAF: ${state.safLabel}</div>
+              </div>
+            </div>
+            <span style="color:var(--fg-3);">${ic('chev',17)}</span>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1.35fr;gap:10px;">
+            <button class="btn-tonal" data-act="open-interactive">${ic('wand',17)} Interactive</button>
+            <button class="btn-cta" data-act="quick-pull">${ic('download',18)} ${uniq.length > 1 ? `Pull ${uniq.length}` : 'Quick Pull'}</button>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="sec-row"><span>Quick Profiles</span><button class="sec-link" data-act="nav" data-id="profiles">Manage →</button></div>
+          <div class="chips">
+            ${state.quickIds.map(id => {
+              const p = getProf(id); if (!p || p.hidden) return '';
+              return `<button class="chip ${p.id===state.activeProfileId?'active':''}" data-act="pick-active-prof" data-id="${p.id}">${ic(p.icon,15)} ${p.name}</button>`;
+            }).join('')}
+          </div>
+        </div>
+
+        ${activeJob ? `
+          <div class="tonal-card" data-act="open-q" data-id="${activeJob.id}" style="cursor:pointer;">
+            <div class="sec-row"><span>Active Transfer</span><span class="badge ${activeJob.status}">${activeJob.status==='finishing'?'Finishing…':`${Math.round(activeJob.progress)}%`}</span></div>
+            <div style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${activeJob.title}</div>
+            <div class="prog"><span style="width:${activeJob.progress}%"></span></div>
+          </div>` : `
+          <div class="tonal-card" style="background:var(--surf-2);border:none;">
+            <strong style="font-size:13.5px;">Share directly from YouTube or Chrome</strong>
+            <div style="font-size:12.5px;color:var(--fg-2);line-height:1.5;">Tap <strong>Share → Creelbox</strong> anywhere on Android to queue immediately without switching apps first.</div>
+          </div>`}`;
+      return;
+    }
+
+    // --- TAB 2: EXPLORE (FIXED VIEWPORT — ONLY PAGE SCROLLS, DOCK STAYS LOCKED!) ---
+    if (state.tab === 'explore') {
+      const et = state.exploreTabs.find(t => t.id === state.activeExploreTab) || state.exploreTabs[0];
+      const feed = state.exploreFeed.filter(x => x.site === et.site);
+      body.innerHTML = `
+        ${et.site === 'youtube' ? `
+          <div class="exp-notice">
+            <span><strong>YouTube WebView:</strong> ${state.desktopJarImported ? 'Desktop session active ✓' : 'Google sign-in blocked (403)'}</span>
+            <button class="sec-link" data-act="open-cookies-sync" style="font-size:12px;">${state.desktopJarImported ? 'Manage' : 'Desktop Sync'}</button>
+          </div>` : `
+          <div class="exp-notice" style="background:var(--ok-bg);border-color:transparent;">
+            <span><strong>${et.site}:</strong> Signed in via Explore CookieManager ✓</span>
+          </div>`}
+
+        <div class="exp-scroll">
+          ${feed.map(v => `
+            <div class="exp-item" data-act="open-em" data-id="${v.id}">
+              <div class="exp-poster" style="background:${v.grad};">
+                ${v.mix ? `<span style="background:#A6FF00;color:#071B18;padding:3px 8px;border-radius:6px;font-size:10.5px;font-weight:800;">Mix</span>` : '<span></span>'}
+                <span style="background:rgba(0,0,0,0.8);color:#fff;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:700;">${v.dur}</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+                <div>
+                  <div style="font-size:14.5px;font-weight:700;line-height:1.3;">${v.title}</div>
+                  <div style="font-size:12px;color:var(--web-sub);margin-top:3px;">${v.sub}</div>
+                </div>
+                <button class="ic-btn" data-act="open-em" data-id="${v.id}" style="width:38px;height:38px;color:var(--web-sub);">${ic('more',19)}</button>
+              </div>
+            </div>`).join('')}
+        </div>
+
+        <div class="exp-dock">
+          <div class="exp-pill">
+            <span class="mono">${et.url}</span>
+            <button class="sniff-chip" data-act="open-sniff">${feed.length} found</button>
+          </div>
+          <button class="ic-btn" data-act="open-etabs" style="border:1.5px solid var(--border-med);width:38px;height:38px;font-size:12px;font-weight:800;">${state.exploreTabs.length}</button>
+          <button class="ic-btn ${state.adShield?'on':''}" data-act="tog-shield" style="width:38px;height:38px;" title="Ad-Block">${ic('shield',18)}</button>
+          <button class="ic-btn" data-act="open-settings" style="width:38px;height:38px;" title="Settings">${ic('settings',18)}</button>
+        </div>`;
+      return;
+    }
+
+    // --- TAB 3: QUEUE (ALL 8 REAL STATUSES + SAF FINISHING + CLEAN BANNERS) ---
+    if (state.tab === 'queue') {
+      const f = state.queueFilter, q = state.queueSearch.trim().toLowerCase();
+      const rows = state.queue.filter(it => {
+        if (f === 'active' && !['running','finishing','probing','queued'].includes(it.status)) return false;
+        if (f === 'needs' && it.status !== 'needs-choice') return false;
+        if (f === 'paused' && it.status !== 'paused') return false;
+        if (f === 'done' && it.status !== 'done') return false;
+        if (f === 'failed' && !['error','cancelled'].includes(it.status)) return false;
+        if (q && !`${it.title} ${it.site} ${it.format}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      body.innerHTML = `
+        ${state.queueSearchOpen ? `<input id="q-search-inp" value="${state.queueSearch}" placeholder="Search downloads, sites, formats…" style="height:44px;border-radius:14px;border:1px solid var(--border-med);background:var(--surf-1);color:var(--fg);padding:0 15px;font-family:inherit;font-size:14.5px;outline:none;flex-shrink:0;" />` : ''}
+        ${renderNotices()}
+
+        <div class="chips" style="flex-shrink:0;">
+          ${[['all','All'],['active','Active'],['needs','Needs Choice'],['paused','Paused'],['done','Done'],['failed','Error / Cancelled']].map(([k,l])=>
+            `<button class="chip ${f===k?'active':''}" data-act="qf" data-v="${k}">${l}</button>`
+          ).join('')}
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          ${rows.map(it => `
+            <div class="q-row ${it.status==='needs-choice'?'needs':it.status==='error'?'err':''}" data-act="open-q" data-id="${it.id}">
+              <div class="q-head">
+                <div class="q-thumb" style="background:${it.grad};">${it.lane==='priority'?'⚡':it.site.slice(0,2).toUpperCase()}</div>
+                <div style="flex:1;min-width:0;">
+                  <div style="font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${it.title}</div>
+                  <div style="font-size:12px;color:var(--fg-2);margin-top:3px;">${it.format} · ${it.size}</div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                <span class="badge ${it.status}">
+                  ${it.status==='finishing'?'Finishing… SAF copy':it.status==='running'?`${Math.round(it.progress)}% · ${it.speed} MB/s`:it.status}
+                </span>
+                ${it.status==='needs-choice' ? `<button class="btn-cta btn-sm" data-act="resolve-choice" data-id="${it.id}">Choose</button>`
+                  : it.status==='error' ? `<button class="btn-tonal btn-sm danger" data-act="qd-retry" data-id="${it.id}">${ic('retry',14)} Retry</button>`
+                  : it.status==='running'||it.status==='paused' ? `<button class="btn-tonal btn-sm" data-act="qd-toggle" data-id="${it.id}">${it.status==='running'?'Pause':'Resume'}</button>`
+                  : `<span style="font-size:12px;color:var(--fg-3);">Details →</span>`}
+              </div>
+              ${['running','finishing','paused'].includes(it.status) ? `<div class="prog ${it.status==='paused'?'warn':''}"><span style="width:${it.progress}%"></span></div>` : ''}
+            </div>`).join('')}
+        </div>`;
+      return;
+    }
+
+    // --- TAB 4: PROFILES (SPACIOUS LIST + COMPACT QUICK PINS BAR) ---
+    const pf = state.profFilter;
+    const pList = state.profiles.filter(p => {
+      if (pf === 'video') return p.type === 'video+audio';
+      if (pf === 'audio') return p.type === 'audio' || p.type === 'subtitles';
+      if (pf === 'hidden') return p.hidden;
+      return true;
+    });
+    body.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:9px;">
+        <div class="sec-row"><span>Pinned to Pull Screen (${state.quickIds.length}/5)</span></div>
+        <div class="chips">
+          ${state.quickIds.map((id, i) => {
+            const p = getProf(id); if (!p) return '';
+            return `<button class="chip active" data-act="unpin-p" data-id="${p.id}">${i+1}. ${p.name} ✕</button>`;
+          }).join('')}
+        </div>
+      </div>
+
+      <div class="chips" style="flex-shrink:0;">
+        ${[['all','All'],['video','Video'],['audio','Audio & Subs'],['hidden','Hidden']].map(([k,l])=>`<button class="chip ${pf===k?'active':''}" data-act="pf" data-v="${k}">${l}</button>`).join('')}
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        ${pList.map(p => {
+          const isAct = p.id === state.activeProfileId, isPin = state.quickIds.includes(p.id);
+          return `
+            <div class="tonal-card" style="${isAct?'border-color:var(--accent);background:var(--acc-soft);':''}${p.hidden?'opacity:.58;':''}">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div class="set-cat-ic" style="${isAct?'background:var(--accent);color:var(--ink);':''}">${ic(p.icon,18)}</div>
+                <div style="flex:1;min-width:0;">
+                  <div style="font-size:15px;font-weight:700;display:flex;align-items:center;gap:7px;">${p.name} ${isAct?'<span class="badge running">Active</span>':''}</div>
+                  <div style="font-size:12.5px;color:var(--fg-2);margin-top:2px;">${p.res} · ${p.codec}${p.sb!=='off'?' · SponsorBlock':''}</div>
+                </div>
+                <button class="ic-btn ${isPin?'on':''}" data-act="pin-p" data-id="${p.id}" title="Pin to Pull screen">${ic('pin',17)}</button>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div style="display:flex;gap:8px;">
+                  ${isAct ? '' : `<button class="btn-tonal btn-sm" data-act="pick-active-prof" data-id="${p.id}">Use</button>`}
+                  <button class="btn-tonal btn-sm" data-act="edit-prof" data-id="${p.id}">Edit</button>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--fg-3);">
+                  <span>${p.hidden?'Hidden':'Visible'}</span>
+                  <div class="sw ${p.hidden?'':'on'}" data-act="vis-p" data-id="${p.id}"></div>
+                </div>
+              </div>
+            </div>`;
+        }).join('')}
+      </div>`;
+  }
+
+  // --- NATIVE ANDROID HIERARCHICAL SETTINGS OVERLAY (ZERO CONGESTION!) ---
+  function renderSettings() {
+    const ov = document.getElementById('settings-overlay');
+    ov.classList.toggle('open', state.settingsOpen);
+    if (!state.settingsOpen) return;
+
+    const sub = state.settingsSub, s = state.set;
+    const subTitles = {
+      downloads: 'Downloads & Mobile Data', storage: 'Storage & Filenames (SAF)',
+      cookies: 'Cookies & Sign-Ins', explore: 'Explore Browser',
+      network: 'Network & Playlists', media: 'Media & Appearance', system: 'Diagnostics & Updates',
+    };
+    document.getElementById('set-topbar').innerHTML = `
+      <div class="tb-left">
+        <button class="ic-btn" data-act="${sub ? 'set-back-root' : 'close-settings'}">${ic('back',21)}</button>
+        <span class="tb-title">${sub ? subTitles[sub] : 'Settings'}</span>
+      </div>`;
+
+    const body = document.getElementById('set-body');
+    if (!sub) {
+      const cats = [
+        ['downloads', 'download', 'Downloads & Mobile Data', `${s.concurrent} concurrent · ${s.connections} conns · 5G: ${s.meteredPolicy}`],
+        ['storage',   'folder',   'Storage & Filenames (SAF)', `${state.safLabel}`],
+        ['cookies',   'cookie',   'Cookies & Site Sign-Ins', state.desktopJarImported ? 'Desktop jar imported ✓ · 2 Explore sites' : 'Desktop QR import · Manual paste · 2 sites'],
+        ['explore',   'compass',  'Explore Browser', `${s.showExplore?'Shown':'Hidden'} · Ad-Block · ${s.searchEngine}`],
+        ['network',   'globe',    'Network & Playlists', `Pacing: ${s.pacing} · Scan ${s.playlistScan} · Site requests`],
+        ['media',     'sliders',  'Media & Appearance', `${state.theme} · ${s.audioPref} · HDR ${s.hdrPref}`],
+        ['system',    'info',     'Diagnostics, Logs & Updates', 'android-v0.1.0 (arm64-v8a) · Chaquopy + ffmpeg-kit-next'],
+      ];
+      body.innerHTML = `<div style="display:flex;flex-direction:column;">${cats.map(([id, iconName, title, subLbl]) => `
+        <button class="set-cat-row" data-act="set-sub" data-v="${id}">
+          <span class="set-cat-ic">${ic(iconName, 19)}</span>
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:15px;font-weight:700;">${title}</div>
+            <div style="font-size:12.5px;color:var(--fg-2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${subLbl}</div>
+          </div>
+          <span style="color:var(--fg-3);">${ic('chev',18)}</span>
+        </button>`).join('')}</div>`;
+      return;
+    }
+
+    const stepper = (k, val, max) => `<div style="display:flex;align-items:center;gap:8px;" class="num">
+      <button class="btn-tonal btn-sm" data-act="step-s" data-k="${k}" data-d="-1" data-max="${max}">−</button>
+      <strong style="min-width:22px;text-align:center;">${val}</strong>
+      <button class="btn-tonal btn-sm" data-act="step-s" data-k="${k}" data-d="1" data-max="${max}">+</button>
+    </div>`;
+
+    if (sub === 'downloads') {
+      body.innerHTML = `
+        <div class="tonal-card" style="gap:0;">
+          <div class="set-item"><div><strong>Metered mobile data</strong><div style="font-size:12px;color:var(--fg-2);">Pause or warn on 4G/5G</div></div><button class="btn-tonal btn-sm on" data-act="cycle-s" data-k="meteredPolicy" data-opts="pause,warn,allow">${s.meteredPolicy}</button></div>
+          <div class="set-item"><div><strong>Downloads at once</strong><div style="font-size:12px;color:var(--fg-2);">Max 8 · lower protects phone battery</div></div>${stepper('concurrent', s.concurrent, 8)}</div>
+          <div class="set-item"><div><strong>Download connections</strong><div style="font-size:12px;color:var(--fg-2);">Max 16 fragments per video</div></div>${stepper('connections', s.connections, 16)}</div>
+          <div class="set-item"><div><strong>Links probed at once</strong><div style="font-size:12px;color:var(--fg-2);">Max 4 concurrent probes</div></div>${stepper('probes', s.probes, 4)}</div>
+          <div class="set-item"><div><strong>Auto-retry failed jobs</strong><div style="font-size:12px;color:var(--fg-2);">Max 10 attempts with backoff</div></div>${stepper('retries', s.retries, 10)}</div>
+          <div class="set-item"><div><strong>Remove finished from queue</strong><div style="font-size:12px;color:var(--fg-2);">Files stay safely in your SAF folder</div></div><div class="sw ${s.removeFinished?'on':''}" data-act="sw-s" data-k="removeFinished"></div></div>
+        </div>`;
+    } else if (sub === 'storage') {
+      body.innerHTML = `
+        <div class="tonal-card">
+          <strong>Persisted SAF Tree Folder</strong>
+          <div style="font-size:12.5px;color:var(--fg-2);">Downloads write to fast app-private <code class="mono">filesDir</code>, then copy into SAF and remove the temporary file.</div>
+          <div class="mono" style="font-size:12px;color:var(--acc-fg);">${state.safLabel}</div>
+          <button class="btn-tonal btn-sm" data-act="pick-saf">${ic('folder',16)} Change SAF Folder</button>
+        </div>
+        <div class="tonal-card">
+          <strong>Filename Template</strong>
+          <input id="set-tpl-inp" value="${s.filenameTpl}" class="mono" style="height:42px;border-radius:11px;border:1px solid var(--border-med);background:var(--input);color:var(--fg);padding:0 12px;font-size:12.5px;" />
+          <div class="chips">${['{title}','{uploader}','{id}','{date}','{resolution}','{playlist_index}'].map(tk=>`<button class="chip" data-act="add-tok" data-v="${tk}">${tk}</button>`).join('')}</div>
+        </div>`;
+    } else if (sub === 'cookies') {
+      body.innerHTML = `
+        <div class="tonal-card">
+          <strong>Desktop Session Import &amp; Manual Paste</strong>
+          <div style="font-size:12.5px;color:var(--fg-2);">Google blocks embedded WebView sign-in. Import an encrypted jar from Creelbox Desktop or paste per-site cookies.</div>
+          <button class="btn-cta btn-sm" data-act="open-cookies-sync">${ic('qr',16)} Open Desktop Sync / Manual Paste</button>
+        </div>
+        <div class="tonal-card" style="gap:0;">
+          <div class="sec-row" style="padding-bottom:8px;"><span>Active Site Sign-Ins (signIns)</span></div>
+          ${state.signIns.map(si => `
+            <div class="set-item">
+              <div><strong>${si.site}</strong><div style="font-size:12px;color:var(--fg-2);">${si.method}</div></div>
+              <span class="badge ${si.status==='working'?'done':state.desktopJarImported?'running':'error'}">${si.status==='working'?'Active':state.desktopJarImported?'Desktop Jar':'Blocked'}</span>
+            </div>`).join('')}
+        </div>`;
+    } else if (sub === 'explore') {
+      body.innerHTML = `
+        <div class="tonal-card" style="gap:0;">
+          <div class="set-item"><div><strong>Show Explore tab</strong><div style="font-size:12px;color:var(--fg-2);">Built-in WebView browser</div></div><div class="sw ${s.showExplore?'on':''}" data-act="sw-s" data-k="showExplore"></div></div>
+          <div class="set-item"><div><strong>Free WebView memory while away</strong><div style="font-size:12px;color:var(--fg-2);">Unloads idle tabs after 5 min</div></div><div class="sw ${s.freeMemAway?'on':''}" data-act="sw-s" data-k="freeMemAway"></div></div>
+          <div class="set-item"><div><strong>Search engine</strong></div><button class="btn-tonal btn-sm" data-act="cycle-s" data-k="searchEngine" data-opts="DuckDuckGo,Google,Brave Search">${s.searchEngine}</button></div>
+        </div>
+        <button class="btn-tonal danger" data-act="signout-explore" style="width:100%;">Clear Explore Cookies &amp; Browsing Data</button>`;
+    } else if (sub === 'network') {
+      body.innerHTML = `
+        <div class="tonal-card" style="gap:0;">
+          <div class="set-item"><div><strong>Gentle download pacing</strong><div style="font-size:12px;color:var(--fg-2);">Spaced waits to avoid site blocks</div></div><button class="btn-tonal btn-sm on" data-act="cycle-s" data-k="pacing" data-opts="off,balanced,careful">${s.pacing}</button></div>
+          <div class="set-item"><div><strong>Playlist items to scan</strong><div style="font-size:12px;color:var(--fg-2);">Initial entries scanned on open</div></div><button class="btn-tonal btn-sm" data-act="cycle-s" data-k="playlistScan" data-opts="25 items,50 items,100 items,All items">${s.playlistScan}</button></div>
+        </div>
+        <div class="tonal-card">
+          <strong>Request Site Support (siteRequests)</strong>
+          <div style="font-size:12.5px;color:var(--fg-2);">Log a domain that failed to extract so we can track it.</div>
+          <div style="display:flex;gap:8px;">
+            <input id="site-req-inp" placeholder="example.com" style="flex:1;height:40px;border-radius:10px;border:1px solid var(--border-med);background:var(--input);color:var(--fg);padding:0 12px;font-family:var(--mono);font-size:12.5px;" />
+            <button class="btn-cta btn-sm" data-act="add-site-req">Log</button>
+          </div>
+          <div class="mono" style="font-size:11.5px;color:var(--fg-3);">Requested: ${state.siteRequests.join(', ')}</div>
+        </div>`;
+    } else if (sub === 'media') {
+      body.innerHTML = `
+        <div class="tonal-card" style="gap:0;">
+          <div class="set-item"><div><strong>Theme</strong><div style="font-size:12px;color:var(--fg-2);">Matches Creelbox Dark Ink or Light Surface</div></div><button class="btn-tonal btn-sm on" data-act="tog-theme">${state.theme.toUpperCase()}</button></div>
+          <div class="set-item"><div><strong>Native audio preference</strong></div><button class="btn-tonal btn-sm" data-act="cycle-s" data-k="audioPref" data-opts="stereo,surround">${s.audioPref}</button></div>
+          <div class="set-item"><div><strong>HDR video</strong><div style="font-size:12px;color:var(--fg-2);">Auto matches phone HDR display</div></div><button class="btn-tonal btn-sm" data-act="cycle-s" data-k="hdrPref" data-opts="auto,sdr,hdr">${s.hdrPref.toUpperCase()}</button></div>
+          <div class="set-item"><div><strong>Language</strong><div style="font-size:12px;color:var(--fg-2);">50-locale catalogue reused from renderer</div></div><button class="btn-tonal btn-sm" data-act="cycle-s" data-k="language" data-opts="English,हिन्दी,தமிழ்,Español,Deutsch">${s.language}</button></div>
+        </div>`;
+    } else {
+      body.innerHTML = `
+        <div class="tonal-card">
+          <strong>Creelbox Android · android-v0.1.0</strong>
+          <div style="font-size:12.5px;color:var(--fg-2);line-height:1.55;">
+            ABI: <code class="mono">arm64-v8a</code> split APK · targetSdk 35<br />
+            Engine: Chaquopy CPython + <code class="mono">yt-dlp</code><br />
+            Media: <code class="mono">ffmpeg-kit-next</code> v9.0.2 (LGPL-3.0)<br />
+            Licence: GNU GPL-3.0-or-later
+          </div>
+          <button class="btn-cta btn-sm" data-act="check-updater" style="width:100%;">Check for APK Update (GitHub)</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <button class="btn-tonal btn-sm" data-act="open-logs">In-App Logs</button>
+          <button class="btn-tonal btn-sm" data-act="share-diag">Share Diagnostics</button>
+        </div>`;
+    }
+  }
+
+  function render() {
+    document.documentElement.setAttribute('data-theme', state.theme);
+    renderSysBar();
+    renderTopbar();
+    renderNav();
+    renderScreen();
+    renderSettings();
+    renderSheet();
+  }
+
+  // =========================================================================
+  // 6. SINGLE CLEAN EVENT DISPATCHER (ZERO LEAKS, ZERO BROKEN HANDLERS!)
+  // =========================================================================
+  function enqueue(title, site = 'youtube.com', prof = getProf()) {
+    const pause5g = state.metered5G && state.set.meteredPolicy === 'pause';
+    state.queue.unshift({
+      id: Date.now() + Math.random(), title, site,
+      status: pause5g ? 'paused' : 'running', fgs: pause5g ? '' : 'dataSync', lane: 'normal',
+      progress: pause5g ? 0 : 8, speed: pause5g ? 0 : 13.8, format: `${prof.res} · ${prof.codec}`,
+      size: '136 MB', saf: `${state.safLabel} / ${prof.subfolder}`,
+      grad: 'linear-gradient(135deg,#0B3B48,#147D54,#A6FF00)',
+      files: [], log: `[intake] Queued (${prof.name}) · writing context.filesDir`,
+    });
+    toast(pause5g ? 'Queued (paused on metered 5G)' : `Pulling "${title.slice(0, 26)}…"`);
+  }
+
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+
+    // Close sheet on backdrop click
+    if (t.id === 'sheet-bg') { closeSheet(); return; }
+
+    // Device viewport switcher
+    const dev = t.closest('[data-dev]');
+    if (dev) {
+      document.querySelectorAll('[data-dev]').forEach(b => b.classList.toggle('active', b === dev));
+      const d = document.getElementById('device');
+      d.classList.remove('tablet', 'full');
+      if (dev.dataset.dev !== 'phone') d.classList.add(dev.dataset.dev);
+      return;
+    }
+
+    // Simulator events
+    const sim = t.closest('[data-sim]');
+    if (sim) {
+      const m = sim.dataset.sim;
+      if (m === 'share') showSheet({ kind: 'intake', source: 'share', title: 'Vailiyaan de Sardaar — Mix Playlist', url: 'https://youtu.be/01RAUOLTzBc?list=RD01', isPlaylist: true });
+      else if (m === 'deeplink') showSheet({ kind: 'intake', source: 'deeplink', title: 'creelbox://pull?url=vimeo.com/892410231', url: 'https://vimeo.com/892410231', isPlaylist: false });
+      else if (m === 'notif') document.getElementById('notif-shade').classList.toggle('open');
+      else if (m === 'metered') {
+        state.metered5G = !state.metered5G;
+        document.getElementById('sim-metered-btn').textContent = `📶 5G Metered: ${state.metered5G ? 'ON' : 'Off'}`;
+        if (state.metered5G) { state.settingsOpen = false; state.tab = 'queue'; toast('Metered 5G active — downloads paused'); }
+        render();
+      }
+      else if (m === 'timeout') { state.fgsTimeout = true; state.settingsOpen = false; state.tab = 'queue'; render(); toast('Simulated dataSync 6h Service.onTimeout()'); }
+      else if (m === 'kill') { state.processRecovered = true; state.queue.forEach(q => { if(q.status==='running'){q.status='paused';q.speed=0;} }); state.settingsOpen = false; state.tab = 'queue'; render(); toast('Process killed & restored from Room (.part intact)'); }
+      else if (m === 'splash') runSplash(true);
+      else if (m === 'theme') { state.theme = state.theme === 'dark' ? 'light' : 'dark'; render(); }
+      return;
+    }
+
+    if (t.closest('#sys-bar')) { document.getElementById('notif-shade').classList.toggle('open'); return; }
+
+    // Unified data-act handler
+    const el = t.closest('[data-act]');
+    if (!el) return;
+    const act = el.dataset.act, id = el.dataset.id, v = el.dataset.v;
+    if (['resolve-choice','qd-retry','qd-toggle','unpin-p','pin-p','open-em'].includes(act)) e.stopPropagation();
+
+    switch (act) {
+      case 'nav': state.settingsOpen = false; state.tab = id; render(); break;
+      case 'tog-theme': state.theme = state.theme === 'dark' ? 'light' : 'dark'; render(); break;
+      case 'open-settings': state.settingsOpen = true; state.settingsSub = null; render(); break;
+      case 'close-settings': state.settingsOpen = false; render(); break;
+      case 'set-sub': state.settingsSub = v; renderSettings(); break;
+      case 'set-back-root': state.settingsSub = null; renderSettings(); break;
+      case 'close-notif': document.getElementById('notif-shade').classList.remove('open'); break;
+      case 'notif-open-q': document.getElementById('notif-shade').classList.remove('open'); state.settingsOpen = false; state.tab = 'queue'; render(); break;
+      case 'finish-onboard': document.getElementById('onboard').classList.remove('show'); break;
+      case 'close-sheet': closeSheet(); break;
+      case 'pick-saf':
+        state.safLabel = state.safLabel.includes('SD Card') ? 'Internal Storage / Downloads / Creelbox' : 'SD Card / Movies / Creelbox';
+        const ob = document.getElementById('ob-saf'); if (ob) ob.textContent = state.safLabel;
+        render(); toast(`SAF persisted: ${state.safLabel}`); break;
+
+      // Pull screen
+      case 'paste':
+        state.urlText = state.batchMode ? 'https://youtu.be/01RAUOLTzBc\nhttps://vimeo.com/892410231\nhttps://youtu.be/01RAUOLTzBc' : 'https://www.youtube.com/watch?v=01RAUOLTzBc';
+        renderScreen(); toast('Pasted from clipboard'); break;
+      case 'tog-batch': state.batchMode = !state.batchMode; renderScreen(); break;
+      case 'clear-url': state.urlText = ''; renderScreen(); break;
+      case 'open-prof-picker': showSheet({ kind: 'profile-picker' }); break;
+      case 'pick-active-prof': state.activeProfileId = id; closeSheet(); render(); toast(`Active: ${getProf().name}`); break;
+      case 'sh-prof': state.activeProfileId = id; renderSheet(); break;
+      case 'open-interactive': showSheet({ kind: 'interactive', step: 0, title: 'Selected Link / Playlist', count: 10, opt: 'best', res: 'Up to 1080p', sb: 'off' }); break;
+      case 'quick-pull': {
+        const urls = [...new Set(state.urlText.split(/\r?\n|\s+/).filter(x => /^https?:\/\//i.test(x)))];
+        if (!urls.length) { toast('Tap Paste first or try Share Sheet above'); return; }
+        urls.forEach((u, i) => enqueue(urls.length > 1 ? `Batch Stream #${i+1}` : 'YouTube Stream Capture', u.includes('vimeo')?'vimeo.com':'youtube.com'));
+        state.urlText = ''; state.tab = 'queue'; render(); break;
+      }
+
+      // Intake sheet
+      case 'intake-single': { const ti = state.sheet.title; closeSheet(); enqueue(ti); state.tab = 'queue'; render(); break; }
+      case 'intake-playlist':
+      case 'intake-interactive': { const ti = state.sheet.title; showSheet({ kind: 'interactive', step: 0, title: ti, count: 10, opt: 'best', res: 'Up to 1080p', sb: 'off' }); break; }
+
+      // Interactive sheet
+      case 'iw-step': state.sheet.step = Number(v); renderSheet(); break;
+      case 'iw-cnt': state.sheet.count = Number(v); renderSheet(); break;
+      case 'iw-opt': state.sheet.opt = v; renderSheet(); break;
+      case 'iw-res': state.sheet.res = v; renderSheet(); break;
+      case 'iw-sb': state.sheet.sb = v; renderSheet(); break;
+      case 'iw-back': state.sheet.step--; renderSheet(); break;
+      case 'iw-next':
+        if (state.sheet.step < 3) { state.sheet.step++; renderSheet(); }
+        else {
+          const s = state.sheet;
+          const nc = state.queue.find(x => x.status === 'needs-choice');
+          if (nc) { nc.status = 'running'; nc.fgs = 'dataSync'; nc.progress = 10; nc.speed = 13.5; nc.format = `${s.res} · ${s.count} items`; }
+          else enqueue(`${s.title} (${s.count}x)`, 'youtube.com', { name: s.res, res: s.res, codec: s.opt==='tv'?'H.264':'AV1', subfolder: 'Interactive' });
+          closeSheet(); state.tab = 'queue'; render();
+        }
+        break;
+
+      // Explore
+      case 'open-cookies-sync': showSheet({ kind: 'cookies-sync' }); break;
+      case 'do-desktop-import': state.desktopJarImported = true; closeSheet(); render(); toast('Imported encrypted Desktop cookie jar ✓'); break;
+      case 'save-manual-cookie': closeSheet(); toast('Saved manual per-site Netscape cookies'); break;
+      case 'open-em': { const item = state.exploreFeed.find(x => x.id === id); if (item) showSheet({ kind: 'explore-menu', item }); break; }
+      case 'em-pull': { const it = state.sheet.item; closeSheet(); enqueue(it.title, `${it.site}.com`); break; }
+      case 'em-mix':
+      case 'em-int': { const it = state.sheet.item; showSheet({ kind: 'interactive', step: 0, title: it.title, count: 5, opt: 'best', res: 'Up to 720p', sb: 'off' }); break; }
+      case 'em-copy': closeSheet(); toast('Copied link'); break;
+      case 'open-sniff': showSheet({ kind: 'explore-sniff' }); break;
+      case 'sniff-pull': { const it = state.exploreFeed.find(x => x.id === id); closeSheet(); if (it) enqueue(it.title, `${it.site}.com`); break; }
+      case 'open-etabs': showSheet({ kind: 'explore-tabs' }); break;
+      case 'sw-etab': state.activeExploreTab = id; closeSheet(); renderScreen(); break;
+      case 'tog-shield': state.adShield = !state.adShield; renderScreen(); toast(state.adShield ? 'Ad-Block engine active' : 'Ad-Block paused'); break;
+
+      // Queue
+      case 'tog-qsearch': state.queueSearchOpen = !state.queueSearchOpen; renderTopbar(); renderScreen(); break;
+      case 'qf': state.queueFilter = v; renderScreen(); break;
+      case 'open-q': showSheet({ kind: 'queue-detail', id: Number(id), qtab: 'overview' }); break;
+      case 'qd-tab': state.sheet.qtab = v; renderSheet(); break;
+      case 'resolve-choice': showSheet({ kind: 'interactive', step: 0, title: 'Trending Indie Song India (66 videos)', count: 10, opt: 'best', res: 'Up to 1080p', sb: 'off' }); break;
+      case 'qd-retry': { const it = state.queue.find(x => x.id === Number(id)); if (it) { it.status = 'running'; it.fgs = 'dataSync'; it.progress = 12; it.speed = 13.6; } closeSheet(); render(); toast('Retrying…'); break; }
+      case 'qd-toggle': { const it = state.queue.find(x => x.id === Number(id)); if (it) { it.status = it.status==='running'?'paused':'running'; it.fgs = it.status==='running'?'dataSync':''; it.speed = it.status==='running'?12.8:0; } closeSheet(); render(); break; }
+      case 'qd-cancel': { const it = state.queue.find(x => x.id === Number(id)); if (it) { it.status = 'cancelled'; it.fgs = ''; it.speed = 0; } closeSheet(); render(); toast('Cancelled & cleaned temp file'); break; }
+      case 'qd-remove': state.queue = state.queue.filter(x => x.id !== Number(id)); closeSheet(); render(); toast('Removed item'); break;
+      case 'qd-priority': { const it = state.queue.find(x => x.id === Number(id)); if (it) { it.lane = it.lane==='priority'?'normal':'priority'; render(); toast(`Moved to ${it.lane} lane`); } break; }
+      case 'qd-saf': { const it = state.queue.find(x => x.id === Number(id)); if (it) { it.saf = 'SD Card / Movies / Creelbox'; render(); toast('Updated item SAF output target'); } break; }
+      case 'open-saf-file': toast('Opened via Android ACTION_VIEW'); break;
+      case 'pause-all': state.queue.forEach(x => { if(x.status==='running'){x.status='paused';x.speed=0;} }); document.getElementById('notif-shade').classList.remove('open'); render(); toast('Paused active transfers'); break;
+      case 'notices-toggle': state.noticesExpanded = !state.noticesExpanded; render(); break;
+      case 'override-5g': state.metered5G = false; document.getElementById('sim-metered-btn').textContent = '📶 5G Metered: Off'; render(); toast('Resumed over 5G'); break;
+      case 'resume-fgs': state.fgsTimeout = false; render(); toast('Foreground service budget reset (6h)'); break;
+
+      // Profiles
+      case 'pf': state.profFilter = v; renderScreen(); break;
+      case 'unpin-p': state.quickIds = state.quickIds.filter(x => x !== id); render(); toast('Unpinned from Pull screen'); break;
+      case 'pin-p': {
+        const i = state.quickIds.indexOf(id);
+        if (i >= 0) { state.quickIds.splice(i, 1); toast('Unpinned'); }
+        else { if (state.quickIds.length >= 5) state.quickIds.pop(); state.quickIds.push(id); toast('Pinned to Pull screen'); }
+        render(); break;
+      }
+      case 'vis-p': { const p = getProf(id); p.hidden = !p.hidden; if (p.hidden) state.quickIds = state.quickIds.filter(x => x !== id); render(); break; }
+      case 'new-prof': showSheet({ kind: 'profile-edit', draft: { id: `c-${Date.now()}`, name: 'Mobile 1080p', icon: 'sliders', type: 'video+audio', res: 'Up to 1080p', opt: 'best', codec: 'AV1 · VP9', sb: 'off', subs: false, hidden: false, subfolder: 'Mobile 1080p', isNew: true } }); break;
+      case 'edit-prof': showSheet({ kind: 'profile-edit', draft: { ...structuredClone(getProf(id)), isNew: false } }); break;
+      case 'pe-opt': state.sheet.draft.opt = v; state.sheet.draft.codec = v==='tv'?'MP4 · H.264':'AV1 · VP9'; renderSheet(); break;
+      case 'pe-res': state.sheet.draft.res = v; renderSheet(); break;
+      case 'pe-sb': state.sheet.draft.sb = v; renderSheet(); break;
+      case 'pe-save': {
+        const d = state.sheet.draft, clean = { ...d }; delete clean.isNew;
+        const i = state.profiles.findIndex(x => x.id === clean.id);
+        if (i >= 0) state.profiles[i] = clean; else state.profiles.unshift(clean);
+        closeSheet(); render(); toast(`Saved "${clean.name}"`); break;
+      }
+
+      // Settings
+      case 'step-s': { const k = el.dataset.k, d = Number(el.dataset.d), mx = Number(el.dataset.max); state.set[k] = Math.min(mx, Math.max(1, state.set[k] + d)); renderSettings(); break; }
+      case 'sw-s': { const k = el.dataset.k; state.set[k] = !state.set[k]; if (k==='showExplore' && !state.set.showExplore && state.tab==='explore') state.tab='pull'; render(); break; }
+      case 'cycle-s': { const k = el.dataset.k, opts = el.dataset.opts.split(','); state.set[k] = opts[(opts.indexOf(state.set[k]) + 1) % opts.length]; renderSettings(); break; }
+      case 'add-tok': state.set.filenameTpl = `${state.set.filenameTpl.trim()} ${v}`.trim(); renderSettings(); break;
+      case 'signout-explore': toast('Cleared Explore WebView cookies & data'); break;
+      case 'add-site-req': { const inp = document.getElementById('site-req-inp'); const val = inp.value.trim(); if (val) { state.siteRequests.push(val); renderSettings(); toast(`Logged site request: ${val}`); } break; }
+      case 'check-updater': showSheet({ kind: 'updater', stage: 'found' }); break;
+      case 'upd-dl': state.sheet.stage = 'ready'; renderSheet(); break;
+      case 'upd-install': closeSheet(); toast('Launched Android REQUEST_INSTALL_PACKAGES prompt'); break;
+      case 'open-logs': showSheet({ kind: 'logs' }); break;
+      case 'share-diag': closeSheet(); toast('Saved diagnostics via SAF → Android Share Sheet'); break;
+    }
+  });
+
+  document.addEventListener('input', (e) => {
+    if (e.target.id === 'url-ta') state.urlText = e.target.value;
+    if (e.target.id === 'q-search-inp') { state.queueSearch = e.target.value; renderScreen(); }
+    if (e.target.id === 'set-tpl-inp') state.set.filenameTpl = e.target.value;
+    if (e.target.id === 'pe-name' && state.sheet?.draft) state.sheet.draft.name = e.target.value;
+  });
+
+  // ---------------------------------------------------------------------------
+  // Back gesture. On Android, back is the most-used gesture in the OS and it must
+  // dismiss whatever is on top. The prototype honours it in dismissal order, and
+  // on the root screen it falls back to the Pull tab rather than leaving the app.
+  // Mapped here to Escape and to a hardware/gesture back button in the frame.
+  // ---------------------------------------------------------------------------
+  function goBack() {
+    const shade = document.getElementById('notif-shade');
+    if (shade && shade.classList.contains('open')) { shade.classList.remove('open'); return true; }
+    if (state.sheet) { closeSheet(); return true; }
+    if (state.settingsOpen) {
+      if (state.settingsSub) { state.settingsSub = null; renderSettings(); return true; }
+      state.settingsOpen = false; render(); return true;
+    }
+    if (state.noticesExpanded) { state.noticesExpanded = false; render(); return true; }
+    if (state.queueSearchOpen) { state.queueSearchOpen = false; state.queueSearch = ''; render(); return true; }
+    if (state.tab !== 'pull') { state.tab = 'pull'; render(); return true; }
+    return false; // root: the real app would let Android finish the activity
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { if (goBack()) e.preventDefault(); }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-act="sys-back"]')) { e.preventDefault(); goBack(); }
+  });
+
+  render();
+  runSplash(false);
+})();
+</script>
+</body>
+</html>
