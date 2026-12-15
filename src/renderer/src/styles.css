@@ -1546,6 +1546,14 @@ body [data-wizard-stage] .wizard-footer-surface {
 	-webkit-backdrop-filter: none;
 }
 
+/* On compact zoomed windows (<= 540px tall), a wrapped sticky footer can cover
+   most of the scrollport and intercept pointer events; let it sit in flow. */
+@media (max-height: 540px) {
+	body [data-wizard-stage] .wizard-footer-surface {
+		position: static;
+	}
+}
+
 /* ── Explore built-in browser surfaces & interactive tokens ──────────────── */
 .explore-top-bar {
 	background: var(--surface-chrome);
