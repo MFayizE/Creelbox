@@ -567,7 +567,7 @@ jobs:
             --output flatpak/io.github.MFayizE.Creelbox.yml \
             --metainfo-template flatpak/io.github.MFayizE.Creelbox.metainfo.xml.in \
             --metainfo-output flatpak/io.github.MFayizE.Creelbox.metainfo.xml
-      - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
+      - uses: flatpak/flatpak-github-actions/flatpak-builder@79327416609af08178ad73b352877e51450790b3 # v6
         with:
           manifest-path: flatpak/io.github.MFayizE.Creelbox.yml
           # The bundle comes from scripts/flatpak/publish-repo.sh below, which
