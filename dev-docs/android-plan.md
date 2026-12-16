@@ -7,14 +7,14 @@ deliberately out: they live in [android-design.md](android-design.md). This plan
 app must *do* on Android and how each capability gets there.
 
 Every number here was measured against the repository at the commit this file lands
-on, or read from an upstream source on 2026-12-15. Claims I could not verify are
-marked **UNVERIFIED** and carry the check that would settle them.
+on, or verified against upstream releases and `check` gates. Claims that still need
+device-level benchmarking are marked explicitly.
 
 ---
 
 ## 1. Why this shape
 
-The renderer is already isolated from Electron. Measured:
+The renderer is already isolated from Electron. Measured on the tree:
 
 | Fact | Value | How to re-check |
 | --- | --- | --- |
@@ -23,16 +23,27 @@ The renderer is already isolated from Electron. Measured:
 | Main-process `.ts` files | 241 | `find src/main -name "*.ts" \| wc -l` |
 | Main files importing `electron` | 38 | `grep -rl "from 'electron'" src/main \| wc -l` |
 | Main files using Node builtins | 64 | `grep -rlE "from 'node:(fs\|child_process\|path\|os\|net)" src/main` |
-| Methods on `AppApi` | 90 | `grep -cE "^\s+[a-zA-Z]+\(\|: \(" src/shared/api.ts` |
-| IPC channels bridged in preload | 128 | `grep -c "IPC_CHANNELS\." src/preload/createPreloadApi.ts` |
+| Core methods on `AppApi` | 90 (109 total properties incl. listeners) | `grep -cE "^\s+[a-zA-Z]+\(\|: \(" src/shared/api.ts` |
+| IPC channel references in preload | 128 lines (`136` hits) | `grep -c "IPC_CHANNELS\." src/preload/createPreloadApi.ts` |
 | `src/shared/api.ts` | 223 lines | `wc -l src/shared/api.ts` |
-| Zustand stores | 20 | `ls src/renderer/src/store/ \| wc -l` |
+| Zustand stores (`src/renderer/src/store/`) | 18 files (20 dir entries w/ subfolders) | `ls src/renderer/src/store/ \| wc -l` |
 
-The single exception is `src/renderer/src/main.tsx:1`, which imports
-`electron-log/renderer.js`. One line behind one platform guard.
+There are only two thin Electron assumptions in `src/renderer`:
 
-So the port is: **reimplement `AppApi` on Android.** The UI, the stores and the
-50-locale catalogue come across untouched.
+1. **Renderer logging (`4` files, not 1):** `electron-log/renderer.js` is imported in
+   `src/renderer/src/main.tsx:1`, `src/renderer/src/components/system/FeedbackDialog.tsx:2`,
+   `src/renderer/src/lib/bulkLogger.ts:1`, and `src/renderer/src/lib/quickTimeHost.ts:2`.
+   Resolve via one Vite alias in the Capacitor build (or extract a shared logger module).
+2. **Preload `Window` globals (`src/preload/global.d.ts`):** Preload exposes **4**
+   globals alongside `appApi`: `window.platform` (`10` renderer hits), `window.appVersion`
+   (`8` hits), and `window.runtimeInfo` (`4` hits). Leaving `window.platform` unset makes
+   `hostPlatform()` (`src/renderer/src/lib/platform.ts`) fall back to `'linux'`, which
+   triggers Linux-only copy in `RepairPanel.tsx` and `CookiesSettingsFields.tsx`. The
+   Capacitor bootstrap must explicitly set `window.platform = 'android'`,
+   `window.appVersion`, and `window.runtimeInfo` (`installChannel`).
+
+So the port is: **reimplement `AppApi` and the preload globals on Android.** The UI, the
+stores and the 50-locale catalogue come across untouched.
 
 ### The swap point already exists
 
@@ -58,63 +69,70 @@ third implementation behind the same switch.
 
 ## 2. Verified external facts
 
-| Thing | Status on 2026-12-15 | Source |
+| Thing | Verified status (2026-12-16) | Source |
 | --- | --- | --- |
-| `@capacitor/core`, `@capacitor/android` | **9.2.0** | npm registry `/latest` |
+| `@capacitor/core`, `@capacitor/android` | **9.2.0** (published 2026-12-11) | GitHub API (`ionic-team/capacitor`) |
 | `arthenica/ffmpeg-kit` | **archived 2026-07-02**, 5 859 stars | GitHub API `archived: true` |
-| `arthenica/ffmpeg-kit-next` | **alive**, pushed 2026-12-13, 220 stars, **LGPL-3.0**, releases to v9.0.2, self-described "Official continuation of FFmpegKit" | GitHub API |
-| `chaquo/chaquopy` | alive, pushed 2026-12-10, 1 278 stars | GitHub API |
-| `ffmpegkit-maintained/yt-dlp-android` | alive, pushed 2026-12-08, **4 stars** | GitHub API |
+| `arthenica/ffmpeg-kit-next` | **alive**, **v9.0.2** (LGPL-3.0), **source-only release (`assets: []`, no prebuilt `.aar` binaries)** | GitHub API (`arthenica/ffmpeg-kit-next`) |
+| `chaquo/chaquopy` | **alive**, **17.2.0** (released 2026-10-26) | GitHub API (`chaquo/chaquopy`) |
+| `ffmpegkit-maintained/yt-dlp-android` | alive, 4 stars, GPLv3 | GitHub API |
 | Google OAuth in embedded WebViews | **blocked since 2021-09-30**; `403 disallowed_useragent` | Google Developers Blog |
 | `dataSync` foreground service | **~6 h per 24 h** on targetSdk ≥ 35; then `onTimeout()` → `stopSelf()` or `RemoteServiceException` | developer.android.com |
-| yt-dlp JS runtime requirement | JS runtime (QuickJS) needed since **2025.11.12** for full YouTube | multiple 2026 projects, self-reported — **UNVERIFIED**, confirm against yt-dlp's release notes before pinning |
+| yt-dlp JS runtime requirement | **Confirmed mandatory** for full YouTube (`nsig`/signature decoding); desktop enforces `--js-runtimes` + EJS | `src/main/services/YtDlp.ts:604`, `ytDlpJsRuntime.ts:35` |
 
-Two consequences:
+Three consequences:
 
-- **FFmpeg is not the burden the retirement headline implies.** The original author
-  ships an official continuation that is releasing. No four-ABI self-build forever.
-- **Do not depend on `yt-dlp-android`** (4 stars). Chaquopy with pip `yt-dlp` is safer
-  and licence-cleaner — yt-dlp is Unlicense, that wrapper is GPLv3.
+- **FFmpeg requires an owned NDK `.aar` build.** `ffmpeg-kit-next` (`v9.0.2`, LGPL-3.0)
+  actively maintains FFmpeg 8/9 bindings for Android, but explicitly ships source-only
+  releases with no prebuilt binaries. Compile and publish `.aar` artifacts per ABI once
+  per FFmpeg pin via `creelbox-runtime-binaries` rather than recompiling FFmpeg in app CI.
+- **QuickJS + EJS solver scripts are mandatory in Phase 3.** Desktop already requires a
+  JS runtime (`node` + `--remote-components ejs:github`) for YouTube extraction; Android
+  must ship a compiled QuickJS binary per ABI and bundle/refresh the `yt-dlp-ejs` scripts.
+- **Do not depend on `yt-dlp-android`** (4 stars, GPLv3). Chaquopy with `yt-dlp`
+  (Unlicense) is safer, licence-cleaner, and supports an updatable pure-Python overlay.
 
 ---
 
-## 3. The native layer: what the 90 methods become
+## 3. The native layer: what `AppApi` becomes
 
-Mapped from `src/shared/api.ts` in full. Every domain listed; none skipped.
+Mapped from `src/shared/api.ts` (all 20 namespaces, 109 methods/listeners). None skipped.
 
 ### 3.1 Ports cleanly — Kotlin reimplementation, same contract
 
-| Domain | Methods | Android implementation |
+| Domain | Methods / listeners | Android implementation |
 | --- | --- | --- |
-| `downloads` | probe, probeCancel, probeCancelOwned, start, cancel, pause, resume | Chaquopy → yt-dlp, one Python thread per job |
+| `app.warmUp`, `cancelWarmup`, `setLanguage` | 3 | Initializes CPython/Chaquopy + `yt-dlp` zipapp/EJS check + offscreen PoT `WebView` warmup; sets locale / notification copy |
+| `downloads` | `probe`, `probeCancel`, `probeCancelOwned`, `start`, `cancel`, `pause`, `resume` (7) | Chaquopy → `yt-dlp` running behind an isolated service/worker with cooperative abort hooks + socket timeouts |
 | `queue.cmd` | 16 | Kotlin `QueueService` + Room for persistence |
 | `queue.events` | 6 listeners | Capacitor plugin events over the bridge |
-| `intake` | 8 | straight port; the logic is platform-free |
-| `settings` | get, update | DataStore replaces `electron-store` |
-| `siteRequests` | 5 | pure logic, no platform surface |
-| `signIns` | 3 | pure logic |
-| `playlist` | scanFolder, registerManifest | SAF tree enumeration for `scanFolder` |
-| `diagnostics` | logWizardStep | Logcat |
-| `events` | onStatus, onProgress, onProbeProgress, onWarmupProgress | bridge events |
+| `intake` | 8 | Straight port; placement, probe-retry, and list-offer logic is platform-free |
+| `settings` | `get`, `update` (2) | Jetpack DataStore replaces `electron-store` |
+| `siteRequests` | 5 (`getCooldowns`, `tryNow`, `onCooldownsChanged`, `getHeldProbes`, `onHeldProbesChanged`) | Rate-limit cooldown & held-probe tracking; pure logic |
+| `signIns` | 3 (`getNotWorking`, `useAgain`, `onNotWorkingChanged`) | Pure logic tracking cookies rejected per site (ADR 0022) |
+| `playlist` | `scanFolder`, `registerManifest` (2) | SAF tree enumeration for `scanFolder`; local storage for manifest |
+| `diagnostics` | `logWizardStep` (1) | Structured file log / Logcat |
+| `events` | `onStatus`, `onProgress`, `onProbeProgress`, `onWarmupProgress` (4) | Bridge events |
 
 ### 3.2 Changes meaning
 
 | Domain | What happens |
 | --- | --- |
-| `window` | **Deleted.** 4 methods + listener; only 2 renderer files touch it. |
-| `app.installYtDlpWith{Homebrew,Winget}`, `installFfmpegWith*` | **Deleted.** 4 methods. Both engines ship inside the APK. |
+| `window` | **Deleted.** 4 methods + listener; only `TitleBar.tsx` calls `window.appApi.window.*`. |
+| `app.installYtDlpWith{Homebrew,Winget}`, `installFfmpegWith*` | **Deleted.** 4 methods. Engines ship in APK + runtime `yt-dlp` overlay. |
 | `dialog.chooseFolder` | SAF `ACTION_OPEN_DOCUMENT_TREE`, persisted tree URI. |
-| `dialog.chooseFile`, `chooseExecutable`, `chooseBrowserProfileFolder` | **Deleted.** No user-supplied binaries on Android. |
-| `shell.openFolder` | `ACTION_VIEW` on the tree URI, or the system Files app. |
+| `dialog.chooseFile` | **Kept via SAF `ACTION_OPEN_DOCUMENT`.** Required by `CookiesSettingsFields.tsx:101` for picking Netscape `cookies.txt` files and desktop-cookie-jar exports (not just desktop binary picking). |
+| `dialog.chooseExecutable`, `chooseBrowserProfileFolder` | **Deleted.** No user-supplied executables or desktop browser profile folders on Android. |
+| `shell.openFolder` | `ACTION_VIEW` on the SAF tree URI, or system Files app. |
+| `shell.openExternal` | Android `ACTION_VIEW` / Chrome Custom Tabs (used by Queue links, Update fallback, About, Share, Feedback). |
 | `shell.openBinariesDir` | **Deleted.** |
-| `logs.openDir` | In-app log viewer; no user-visible filesystem. |
-| `logs.saveDiagnostics` | Writes via SAF, then share-sheet. |
-| `updater` | 6 methods reimplemented: in-app APK download + `REQUEST_INSTALL_PACKAGES`. |
+| `logs.openDir`, `saveDiagnostics`, `uploadFeedbackDiagnostic` | `openDir` opens an in-app log viewer; `saveDiagnostics` writes via SAF + Share sheet; `uploadFeedbackDiagnostic` uploads cleanly over HTTPS. |
+| `updater` | 6 methods reimplemented: in-app APK download (ABI-matched split APK) + `REQUEST_INSTALL_PACKAGES` (or store-channel link). |
 | `events.onClipboardUrl` | **Cannot work.** Android 10+ blocks background clipboard reads. Share-sheet intake replaces it (§4.2). |
-| `events.onMenuAction` | No app menu bar on Android; rewire to in-app actions. |
-| `events.onOpenedLink` | Works — `creelbox://` intent filter, plus `ACTION_SEND`. |
-| `hotkey` | **Cannot work.** No global hotkeys. 3 methods deleted. |
-| `localClients` | Out of scope for v1 — already behind the `agentControl` release flag. |
+| `events.onMenuAction` | No app menu bar on Android; rewire or stub to in-app navigation actions. |
+| `events.onOpenedLink`, `links.rendererReady` | Works via `creelbox://` intent filter + `ACTION_SEND`. Note: `creelbox://` link consumption is currently behind `linkScheme: { inRelease: false }` in `src/shared/releaseFlags.ts:24` and must be enabled cleanly. |
+| `hotkey` + `events.onHotkeyOutcome` | **Cannot work.** No global hotkeys. 3 methods + 1 listener deleted. |
+| `localClients` | Out of scope for v1 — already behind `agentControl: { inRelease: false }` in `src/shared/releaseFlags.ts:25`. |
 
 ### 3.3 `explore` — 14 methods, 13 backing files
 
@@ -185,19 +203,34 @@ Downloads run in a `dataSync` foreground service with a progress notification.
 
 ## 5. The download engine
 
-### 5.1 yt-dlp
+### 5.1 yt-dlp, JS runtime & cancellation
 
-Chaquopy embeds CPython and pip-installs `yt-dlp` at build time. Pin the version
-explicitly; the build machine needs the matching Python minor.
+Chaquopy embeds CPython and bundles a pinned `yt-dlp` wheel as a baseline fallback.
+However, freezing `yt-dlp` solely at APK build time would break Creelbox's runtime update
+model (ADR 0003) whenever YouTube changes extractors:
 
-**The JS-runtime requirement is the one unresolved engine question.** If confirmed,
-ship a QuickJS binary alongside and point yt-dlp at it, or YouTube extraction degrades.
-Settle this before phase 4 (§2, UNVERIFIED).
-
-The existing spawn layer already shapes the arguments the Android side must reproduce.
-`src/main/services/YtDlp.ts:277` builds the cookie arguments; `networkPacing.ts` maps
-settings onto `concurrentFragments`. Reuse the argument-building logic by moving it
-into `packages/shared` rather than rewriting it in Kotlin.
+- **Runtime `yt-dlp` overlay:** Fetch SHA256-verified pure-Python `yt-dlp` updates into
+  `context.filesDir` (matching the existing `creelbox-runtime-binaries` manifest flow) and
+  prepend that directory to Python `sys.path` before `import yt_dlp`, falling back to the
+  APK's bundled wheel if offline or corrupt.
+- **JS runtime (mandatory):** Per `src/main/services/YtDlp.ts:604` and
+  `src/main/services/ytDlpJsRuntime.ts:35`, yt-dlp 2026+ requires a JS runtime for YouTube
+  `nsig`/signature decoding. Compile QuickJS per ABI alongside the Chaquopy payload, point
+  `--js-runtimes` at it, and bundle/refresh `yt-dlp-ejs` solver scripts.
+- **Thread cancellation vs process isolation:** Desktop interrupts/kills an OS child
+  process on `pause`/`cancel`. Inside a single JVM process, Python threads under Chaquopy
+  cannot be force-killed while blocked in sockets or C extensions. Either wire
+  `yt-dlp` progress/postprocessor hooks with cooperative cancellation + socket timeouts
+  (plus per-job stdout/stderr capture instead of process-wide `sys.stderr`), **or** isolate
+  Chaquopy workers inside a separate Android service process (`android:process=":ytdlp"`).
+- **`curl_cffi` caveat:** Optional sites requiring `--impersonate` need native wheels
+  compiled for Chaquopy Android ABIs; mark `--impersonate` unsupported unless those wheels
+  are explicitly added later.
+- **Reuse existing argument planning:** `src/shared/networkPacing.ts` is already in
+  `src/shared`, and workflow argument construction (`planWorkflow`, `extractorArgs`,
+  subtitle/media workflow splits) already lives in `packages/yt-dlp-bridge` (consumed by
+  `YtDlp.ts:7,688`). Keep `packages/yt-dlp-bridge` as the shared planner and pass its
+  resulting args + Android's cookie jar, QuickJS runtime path, and proxy options to Python.
 
 ### 5.2 Concurrency
 
@@ -211,38 +244,64 @@ though the sensible *defaults* are lower on a phone:
 | `CONCURRENT_PROBES_MAX` | 4 | Keep. |
 | `AUTO_RETRY_ATTEMPTS_MAX` | 10 | Keep. |
 
-Add a metered-connection check: pause or warn on mobile data by default. Desktop has
-no equivalent, so this is new behaviour, not a port.
+Add a metered-connection check (`ConnectivityManager` metered capability): pause or warn
+on mobile data by default. Desktop has no equivalent, so this is new behaviour, not a port.
 
 ### 5.3 Queue semantics
 
-Eight statuses — `queued`, `probing`, `needs-choice`, `running`, `paused`, `done`,
-`error`, `cancelled` — and two lanes (`normal`, `priority`) come from
-`src/shared/schemas.ts`. All platform-free; Room persists them.
+Nine statuses — `probing`, `needs-choice`, `pending`, `running`, `paused-held`,
+`paused-active`, `done`, `error`, `cancelled` — and two lanes (`normal`, `priority`) are
+defined in `src/shared/schemas.ts:487,513`. (Paused states are split by whether a job
+already spawned and wrote `.part` state vs never started.) All platform-free; Room persists
+them cleanly, with an optional transient display state for the private->SAF copy step.
 
-Pause/resume must survive process death, which Electron never had to handle. A job
-killed mid-flight resumes from yt-dlp's own `.part` file in private storage.
+Pause/resume must survive process death, which Electron never had to handle. A `running`
+job killed mid-flight recovers on restart into `paused-active` (or auto-resumes) from
+`yt-dlp`'s `.part` files in private `filesDir` storage.
 
 ### 5.4 FFmpeg
 
-`ffmpeg-kit-next`, LGPL-3.0. Keep the **LGPL-flavoured** build unless x264/x265
-encoding is genuinely needed — merging and remuxing do not need it. If a GPL build is
-ever linked, `THIRD_PARTY_NOTICES.txt` must say so.
+`ffmpeg-kit-next`, **LGPL-3.0**. Keep the **LGPL-flavoured** build unless x264/x265
+encoding is genuinely needed — merging and remuxing do not need it. Since `v9.0.2`
+publishes source-only releases (`assets: []`), compile the `.aar` per ABI via NDK in CI and
+cache/publish it per FFmpeg pin rather than rebuilding FFmpeg on every APK PR. If a GPL
+build is ever linked, `THIRD_PARTY_NOTICES.txt` must say so.
 
 ---
 
 ## 6. Explore
 
-What ports: browsing, tabs, navigation policy, ad-blocking (the engine is pure logic),
-idle unload, last-page memory, the link menu, page capture.
+What ports with caveats: browsing, tabs, navigation policy, idle unload, last-page
+memory, the link menu, page capture, and content blocking.
 
-**Cookie handoff works.** The app already writes a Netscape jar and passes
-`--cookies <path>` (`src/main/services/netscapeCookieJar.ts`, `YtDlp.ts:262,277`).
-Android's `CookieManager.getCookie(url)` returns the same header, HttpOnly cookies
-included. The mechanism is already the right shape — the luckiest fact in the port.
+- **Ad-blocking (`ExploreAdBlocker.ts`):** Desktop uses `@ghostery/adblocker-electron`
+  wired into Electron's `session.webRequest.onBeforeRequest`, `onHeadersReceived`, a
+  bundled preload, and verified-frame IPC `insertCSS` / `executeJavaScript`. Android
+  `WebView` lacks `onHeadersReceived` and Electron preload IPC. Port the underlying filter
+  rules onto `WebViewClient.shouldInterceptRequest` (network blocks) + `onPageStarted`/
+  `onPageFinished` JS cosmetic injection while keeping the same sign-in-page allowlist
+  bypass (`isSignInPage`).
+- **Dual-`WebView` layering (`ExploreViewport.tsx`):** Mixing a bottom sheet/menu inside
+  the Capacitor `WebView` with a sibling native Explore `WebView` requires explicit bounds,
+  visibility hiding, or bitmap snapshot capture while overlays are open (mirroring
+  desktop `setBounds` / `setVisible` / `capture()`).
 
-**PO tokens port.** `TokenService.ts` mints them by loading youtube.com in a hidden
-window and scraping visitor data; an offscreen `WebView` does exactly that.
+**Cookie handoff works — with format conversion.** Desktop calls `toNetscapeJar`
+(`src/main/services/netscapeCookieJar.ts`) using Electron's structured `Cookie` fields
+(`domain`, `hostOnly`, `path`, `secure`, `httpOnly`, `expirationDate`) filtered by
+`inExploreCookieScope`. Android's `CookieManager.getCookie(url)` returns HttpOnly cookies
+too, **but as a flat `"name=val; ..."` `Cookie:` header string without domain/expiry
+metadata**. The Android cookie adapter must query cookies across the active site scope's
+known origins and either emit valid scoped Netscape lines for `--cookies <path>` or pass
+scoped header pairs without leaking unrelated domains.
+
+**PO tokens port — with a proxy constraint.** `TokenService.ts` +
+`HiddenWindowTokenProvider.ts` mint tokens by loading `youtube.com` in an isolated
+window (`persist:youtube-hidden`), reading `VISITOR_DATA` / `INNERTUBE_CONTEXT`, and
+calling `bevasrs.wpc().mws()`. An offscreen Android `WebView` executes the same JS, **except**
+`androidx.webkit.ProxyController` applies proxy overrides **app-wide across all `WebView`
+instances** rather than to an isolated session partition. If a Creelbox proxy is configured,
+both Explore and the Capacitor shell share it unless traffic is routed inside Kotlin.
 
 **Google account sign-in does not port.** Blocked since 2021 (§2). User-agent spoofing
 is a losing arms race and violates Google's terms. **Do not ship it.**
@@ -253,9 +312,8 @@ that need a sign-in still work, because the cookie mechanism is generic.
 Mitigation, in order of preference:
 
 1. **Cookie import from the desktop app.** Desktop already holds a working signed-in
-   session. Export an encrypted jar, import by QR or file. The only route that
-   preserves the headline feature — and it makes the desktop app more valuable.
-2. Per-site manual cookie paste for advanced users.
+   session. Export an encrypted jar, import by QR or file (`dialog.chooseFile` via SAF).
+2. Per-site manual cookie paste or file pick for advanced users.
 3. Accept the loss for Google properties and say so in the UI. The
    `signIns.getNotWorking` plumbing (ADR 0022) already exists for this message.
 
@@ -271,7 +329,11 @@ UI and CSS performance belong to the design document. What stays here is the run
 - **Event volume.** `queue.events.onTransfer` already sends whole-state payloads on a
   timer. Over a JS bridge this is the highest-frequency traffic in the app; batch or
   throttle it natively before it crosses.
-- **Bundle.** Renderer source is 3.4 MB. Ship as a local asset; no dev server.
+- **Bundle & fonts.** `src/renderer` source is `2.39 MiB` (`2.51 MB`), but the desktop
+  built `out/renderer` bundle grows to **`12.36 MB`** because `package.json` bundles 17
+  `@fontsource/*` packages across 50 locales (Arabic, CJK, Devanagari, Khmer, etc.). Ship
+  as a local asset with no dev server, and subset/strip redundant font packages on Android
+  where system `Noto` fonts already cover non-Latin scripts.
 - **WebView version varies independently of Android version.** Check with
   `adb shell dumpsys webviewupdate`. `android.minWebViewVersion` only shows an error
   page — it updates nothing.
@@ -284,17 +346,20 @@ budget test.
 
 ## 8. Build and release
 
-- `targetSdk` 35+ (required for the FGS rules to apply as designed).
+- `targetSdk` 35+ (required for the FGS rules to apply as designed; see design doc for
+  mandatory edge-to-edge `WindowInsetsCompat` forwarding).
 - ABIs: `arm64-v8a` primary; `armeabi-v7a` and `x86_64` optional. Chaquopy and
-  ffmpeg-kit-next both carry per-ABI payloads, so a universal APK will be large.
-  Ship **split APKs per ABI** plus one universal fallback.
-- **Tag namespace must change.** The release workflow reads the CHANGELOG section
+  `ffmpeg-kit-next` + QuickJS carry native per-ABI payloads, so ship **split APKs per ABI**
+  plus one universal fallback.
+- **Tag namespace must change.** The release workflow reads the `CHANGELOG.md` section
   matching the pushed tag. Desktop `v1.0.0`, Android `android-v0.1.0` — teach the
   workflow before the first Android tag, or that release fails or publishes desktop
   notes.
-- Sideload updates: in-app check against GitHub releases, download, prompt install via
-  `REQUEST_INSTALL_PACKAGES`. Users see "install unknown apps" once.
-- **Licence:** app is GPL-3.0-or-later; ffmpeg-kit-next is LGPL-3.0 — compatible.
+- Sideload updates: in-app check against GitHub Releases for the device ABI's split APK,
+  SHA-256 verification, download, and install prompt via `REQUEST_INSTALL_PACKAGES`. Users
+  see "install unknown apps" once. (Play Store builds must omit self-update APK installs
+  and adhere to store policy constraints on video downloaders.)
+- **Licence:** app is `GPL-3.0-or-later`; `ffmpeg-kit-next` is `LGPL-3.0` — compatible.
 
 ---
 
@@ -318,19 +383,20 @@ Scope each before `apps/android/` exists:
 
 ## 10. Order of work
 
-Nothing starts before desktop 1.0 ships. Layout work runs in parallel from its own
-document; the phases below do not depend on it beyond phase 2 proving the shell boots.
+Desktop 1.0 (`v1.0.0`) has already shipped (Phase 0 complete). Layout work runs in parallel
+from [android-design.md](android-design.md); the phases below do not depend on it beyond
+phase 2 proving the shell boots.
 
 | Phase | Work | Ends with |
 | --- | --- | --- |
-| **0** | Desktop 1.0 ships. | Unblocks everything. |
-| **1** | Extract `packages/shared` + `packages/renderer`; desktop consumes them. No Android code. | Contract compiler-enforced. Valuable alone; reversible. |
-| **2** | Capacitor shell. Renderer boots in a WebView against the existing `browserMock.ts` through the `bootstrapBridge.ts` switch. | Real UI on a real phone, no Kotlin written. |
-| **3** | Kotlin engine: Chaquopy + yt-dlp + ffmpeg-kit-next. Probe and single download, no queue. Settles the JS-runtime question. | One real download on a phone. |
-| **4** | Queue, Room persistence, foreground service, `onTimeout()`, SAF, resume-after-kill. | Real queue surviving backgrounding and process death. |
-| **5** | Explore: WebView tabs, cookie jar → yt-dlp, ad-block engine, PO token. | Explore minus Google sign-in. |
-| **6** | Share sheet, deep links, in-app updater, notifications, metered-data handling. | Feature-complete v1. |
-| **7** | Device-matrix runtime pass (§7), instrumented tests, split APKs, release workflow. | First APK. |
+| **0** | Desktop `1.0.0` ships (**done**). | Unblocks everything. |
+| **1** | Extract `packages/shared` + `packages/renderer` (and logger/platform-global shims); desktop consumes them. Keep `packages/yt-dlp-bridge` unchanged. No Android code. | Contract compiler-enforced. Valuable alone; reversible. |
+| **2** | Capacitor shell. Inject `window.platform = 'android'`, `appVersion`, `runtimeInfo`; renderer boots in a WebView against `browserMock.ts` via `bootstrapBridge.ts`. | Real UI on a real phone, no Kotlin written. |
+| **3** | Kotlin engine: NDK `ffmpeg-kit-next` `.aar` build, QuickJS + EJS solver bundle, Chaquopy + runtime `yt-dlp` zipapp overlay + cancellation hooks. Probe & single download. | One real download on a phone. |
+| **4** | Queue (9 statuses), Room persistence, `dataSync` + `mediaProcessing` foreground services, `onTimeout()`, SAF copy, resume-after-kill. | Real queue surviving backgrounding and process death. |
+| **5** | Explore: native `WebView` + overlay occlusion, scoped Netscape cookie adapter, `shouldInterceptRequest` + JS cosmetic ad-blocker, offscreen PO token `WebView`. | Explore minus Google sign-in. |
+| **6** | Share sheet (`ACTION_SEND`), `creelbox://` flag/intent, `dialog.chooseFile` SAF cookie pick, in-app ABI APK updater, notifications, metered-data policy. | Feature-complete v1. |
+| **7** | Device-matrix runtime pass (§7), font trimming, instrumented tests, split APKs, release workflow. | First APK. |
 
 **Phase 2 is the decision point.** Cheap, and it puts the real UI on a real phone
 before any Kotlin is written.
@@ -341,11 +407,9 @@ before any Kotlin is written.
 
 - **Google account sign-in in Explore.** Blocked at Google's end (§6). The desktop
   cookie-import route is a mitigation, not a restoration.
+- **Sites requiring native `curl_cffi` (`--impersonate`) TLS impersonation.** Out of scope
+  unless Chaquopy Android wheels are compiled for `curl_cffi`.
 - **Clipboard watching and the global hotkey.** Platform-forbidden. The share sheet
   replaces them and is better on a phone, but it is a different interaction.
 - **Anything about layout, theme or touch affordances.** Out of scope by design; see
   [android-design.md](android-design.md).
-
-Two claims in §2 need confirming before anything is pinned: yt-dlp's JS-runtime
-requirement, and what ffmpeg-kit-next's release artefacts actually contain (the API
-confirms releases exist, not their contents). Both block phase 3, not phase 1.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Creelbox for Android — Mobile Prototype (Aligned with ANDROID_PLAN.md)</title>
+<title>Creelbox for Android — Mobile Prototype (Aligned with dev-docs/android-plan.md)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -23,7 +23,7 @@
   }
 
   [data-theme="dark"] {
-    --stage-bg: radial-gradient(circle at 22% 10%, rgba(167,255,0,0.09), transparent 38%), #030C0A;
+    --stage-bg: radial-gradient(circle at 22% 10%, rgba(166,255,0,0.09), transparent 38%), #030C0A;
     --bg: #051411;
     --surf-1: #091E1A;
     --surf-2: #0F2B25;
@@ -32,12 +32,12 @@
     --input: #04110E;
     --border: rgba(231, 255, 233, 0.085);
     --border-med: rgba(231, 255, 233, 0.16);
-    --border-acc: rgba(167, 255, 0, 0.50);
+    --border-acc: rgba(166, 255, 0, 0.50);
     --fg: #F2FAF6;
     --fg-2: #9AB7AD;
     --fg-3: #638278;
     --acc-fg: #A6FF00;
-    --acc-soft: rgba(167, 255, 0, 0.12);
+    --acc-soft: rgba(166, 255, 0, 0.12);
     --cta-bg: #A6FF00;
     --cta-fg: #071B18;
     --ok: #34D399; --ok-bg: rgba(52, 211, 153, 0.14);
@@ -49,7 +49,7 @@
   }
 
   [data-theme="light"] {
-    --stage-bg: radial-gradient(circle at 22% 10%, rgba(167,255,0,0.18), transparent 38%), #E3EDE7;
+    --stage-bg: radial-gradient(circle at 22% 10%, rgba(166,255,0,0.18), transparent 38%), #E3EDE7;
     --bg: #F6FAF7;
     --surf-1: #FFFFFF;
     --surf-2: #EEF5F0;
@@ -91,7 +91,7 @@
   .sim-bar {
     min-height: 46px; flex-shrink: 0;
     background: rgba(7, 27, 24, 0.96); color: #fff;
-    border-bottom: 1px solid rgba(167,255,0,0.20);
+    border-bottom: 1px solid rgba(166,255,0,0.20);
     padding: 7px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
   }
   .sim-grp { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -116,7 +116,7 @@
     width: min(392px, 100%); height: min(820px, 100%);
     background: var(--bg); color: var(--fg);
     border-radius: 36px; border: 6px solid #132822;
-    box-shadow: 0 28px 88px rgba(0,0,0,0.56), 0 0 0 1px rgba(167,255,0,0.18);
+    box-shadow: 0 28px 88px rgba(0,0,0,0.56), 0 0 0 1px rgba(166,255,0,0.18);
     display: flex; flex-direction: column; overflow: hidden; position: relative;
     transition: width .25s var(--ease), border-radius .2s ease;
   }
@@ -153,7 +153,7 @@
   }
   .notif-shade.open { transform: translateY(0); }
   .notif-card {
-    background: #0D2922; border: 1px solid rgba(167,255,0,0.3); border-radius: 18px;
+    background: #0D2922; border: 1px solid rgba(166,255,0,0.3); border-radius: 18px;
     padding: 15px 16px; display: flex; flex-direction: column; gap: 10px;
   }
 
@@ -176,9 +176,9 @@
   .tb-right { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
 
   .ic-btn {
-    width: 42px; height: 42px; border-radius: 12px; border: none;
+    width: 44px; height: 44px; border-radius: 12px; border: none;
     background: transparent; color: var(--fg-2);
-    display: grid; place-items: center; cursor: pointer; transition: background .14s ease, color .14s ease;
+    display: grid; place-items: center; cursor: pointer; transition: background-color .14s ease, color .14s ease;
   }
   .ic-btn:hover { background: var(--surf-2); color: var(--fg); }
   .ic-btn.on { background: var(--acc-soft); color: var(--acc-fg); }
@@ -210,7 +210,7 @@
   }
   .m3-pill {
     width: 60px; height: 32px; border-radius: 999px;
-    display: grid; place-items: center; position: relative; transition: all .18s var(--ease);
+    display: grid; place-items: center; position: relative; transition: background-color .18s var(--ease), color .18s var(--ease), transform .18s var(--ease);
   }
   .m3-item.active { color: var(--fg); }
   .m3-item.active .m3-pill { background: var(--accent); color: var(--ink); }
@@ -258,7 +258,7 @@
   }
   .btn-tonal.on { background: var(--acc-soft); color: var(--acc-fg); box-shadow: inset 0 0 0 1.5px var(--border-acc); }
   .btn-tonal.danger { background: var(--err-bg); color: var(--err); }
-  .btn-sm { min-height: 36px; border-radius: 10px; font-size: 12.5px; padding: 0 12px; }
+  .btn-sm { min-height: 44px; border-radius: 12px; font-size: 13px; padding: 0 14px; }
 
   .chips {
     display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none;
@@ -275,7 +275,7 @@
   .chip {
     font-family: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
     background: var(--surf-1); color: var(--fg-2); border: 1px solid var(--border);
-    border-radius: 999px; padding: 8px 14px; min-height: 38px; cursor: pointer;
+    border-radius: 999px; padding: 8px 14px; min-height: 44px; cursor: pointer;
     display: inline-flex; align-items: center; gap: 6px;
   }
   .gest-bar { cursor: pointer; }
@@ -284,7 +284,7 @@
   .notice-more {
     font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
     align-self: flex-start; background: transparent; color: var(--fg-2);
-    border: 1px solid var(--border); border-radius: 999px; padding: 6px 13px; min-height: 34px;
+    border: 1px solid var(--border); border-radius: 999px; padding: 8px 14px; min-height: 44px;
   }
   .chip.active { background: var(--acc-soft); color: var(--acc-fg); border-color: var(--border-acc); font-weight: 700; }
 
@@ -294,19 +294,20 @@
   }
   .badge.running, .badge.finishing { background: var(--acc-soft); color: var(--acc-fg); }
   .badge.done { background: var(--ok-bg); color: var(--ok); }
-  .badge.paused, .badge.needs-choice { background: var(--warn-bg); color: var(--warn); }
-  .badge.queued, .badge.probing { background: var(--info-bg); color: var(--info); }
+  .badge.paused-held, .badge.paused-active, .badge.needs-choice { background: var(--warn-bg); color: var(--warn); }
+  .badge.pending, .badge.probing { background: var(--info-bg); color: var(--info); }
   .badge.error, .badge.cancelled { background: var(--err-bg); color: var(--err); }
 
   .sw {
     width: 46px; height: 26px; border-radius: 999px; background: var(--surf-2);
     border: 1px solid var(--border-med); position: relative; cursor: pointer; flex-shrink: 0;
+    padding: 9px 0; background-clip: content-box; box-sizing: content-box;
   }
   .sw::after {
-    content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px;
-    border-radius: 50%; background: var(--fg-3); transition: all .16s ease;
+    content: ''; position: absolute; top: 12px; left: 3px; width: 18px; height: 18px;
+    border-radius: 50%; background: var(--fg-3); transition: left .16s ease, background-color .16s ease;
   }
-  .sw.on { background: var(--accent); border-color: var(--accent); }
+  .sw.on { background: var(--accent); background-clip: content-box; border-color: var(--accent); }
   .sw.on::after { left: 23px; background: var(--ink); }
 
   .prog { height: 5px; border-radius: 999px; background: var(--surf-2); overflow: hidden; }
@@ -319,7 +320,7 @@
      ========================================================================= */
   .splash {
     position: absolute; inset: 0; z-index: 80;
-    background: radial-gradient(circle at 60% 34%, rgba(167,255,0,0.20), transparent 52%),
+    background: radial-gradient(circle at 60% 34%, rgba(166,255,0,0.20), transparent 52%),
                 linear-gradient(160deg, #04120F 0%, #071B18 55%, #0E3D2E 100%);
     color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: 18px; padding: 32px; transition: opacity .4s ease, transform .4s var(--ease);
@@ -328,8 +329,8 @@
   .splash-icon {
     width: 96px; height: 96px; border-radius: 26px;
     background: linear-gradient(140deg, #155A42, #071B18);
-    border: 2px solid rgba(167,255,0,0.65);
-    box-shadow: 0 24px 60px rgba(0,0,0,0.55), 0 0 36px rgba(167,255,0,0.22);
+    border: 2px solid rgba(166,255,0,0.65);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.55), 0 0 36px rgba(166,255,0,0.22);
     display: grid; place-items: center;
   }
   .splash-track { width: 164px; height: 3.5px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; }
@@ -455,10 +456,10 @@
 
   .toast {
     position: absolute; bottom: 88px; left: 18px; right: 18px; z-index: 88;
-    background: #071B18; color: #fff; border: 1px solid rgba(167,255,0,0.52);
+    background: #071B18; color: #fff; border: 1px solid rgba(166,255,0,0.52);
     padding: 12px 16px; border-radius: 14px; font-size: 13px; font-weight: 600; text-align: center;
     box-shadow: 0 14px 36px rgba(0,0,0,0.5);
-    opacity: 0; transform: translateY(10px); pointer-events: none; transition: all .2s ease;
+    opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .2s ease, transform .2s ease;
   }
   .toast.show { opacity: 1; transform: translateY(0); }
 
@@ -568,7 +569,7 @@
         <div class="sheet-handle"></div>
         <div class="sheet-head">
           <strong style="font-size:16.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="sheet-title"></strong>
-          <button class="ic-btn" data-act="close-sheet" style="width:36px;height:36px;">&#10005;</button>
+          <button class="ic-btn" data-act="close-sheet">&#10005;</button>
         </div>
         <div class="sheet-body" id="sheet-body"></div>
         <div class="sheet-foot" id="sheet-foot"></div>
@@ -685,7 +686,7 @@
   const ic = (n, sz = 19) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex-shrink:0;">${IC[n]}</svg>`;
 
   // =========================================================================
-  // 2. COMPLETE ANDROID STATE (STRICTLY ALIGNED WITH ANDROID_PLAN.md)
+  // 2. COMPLETE ANDROID STATE (STRICTLY ALIGNED WITH dev-docs/android-plan.md)
   // =========================================================================
   const state = {
     theme: 'dark',
@@ -720,7 +721,9 @@
     ],
     desktopJarImported: false,
     manualCookieSite: '',
-    siteRequests: ['nebula.tv'],
+    cooldowns: [
+      { site: 'youtube.com', waitSec: 42, heldProbes: 1 },
+    ],
     // §5.2 Exact settingLimits.ts Ceilings + Sensible Android Defaults
     set: {
       concurrent: 1,     // max 8
@@ -730,14 +733,14 @@
       meteredPolicy: 'pause', // pause | warn | allow
       speedLimit: 'Off',
       removeFinished: false,
-      pacing: 'balanced',
+      pacing: 'balanced', // off | balanced | careful | custom
       proxyUrl: '',
       playlistScan: '100 items',
       showExplore: true,
       freeMemAway: true,
-      searchEngine: 'DuckDuckGo',
-      audioPref: 'stereo',
-      hdrPref: 'auto',
+      searchEngine: 'DuckDuckGo', // duckduckgo | brave | google | bing | youtube
+      audioPref: 'compatible', // compatible | surround
+      hdrPref: 'auto', // auto | sdr | hdr
       language: 'English',
       filenameTpl: '{title} [{id}]',
     },
@@ -751,17 +754,18 @@
       { id: 'subs',   name: 'Subtitles only',  icon: 'sub',      type: 'subtitles',   res: 'Subtitles',    opt: 'best', codec: 'SRT · VTT',   sb: 'off',      subs: true,  hidden: false, subfolder: 'Subtitles' },
       { id: '240p',   name: 'Low data 240p',   icon: 'scissors', type: 'video+audio', res: 'Up to 240p',   opt: 'best', codec: 'AV1 · VP9',   sb: 'off',      subs: false, hidden: true,  subfolder: 'Low data 240p' },
     ],
-    // ALL 8 exact statuses from schemas.ts (§5.3) + SAF 'finishing' (§4.3) + normal/priority lanes
+    // ALL 9 exact statuses from schemas.ts (§5.3) + transient UI SAF copy ('finishing') + normal/priority lanes
     queue: [
-      { id: 1, title: 'Vailiyaan de Sardaar (4K HDR)', site: 'youtube.com', status: 'running', fgs: 'dataSync', lane: 'priority', progress: 64, speed: 14.2, format: 'Up to 4K · AV1', size: '412 MB', saf: 'Downloads / Creelbox / 4K UHD', grad: 'linear-gradient(135deg,#091914,#1B5E38,#A6FF00)', files: ['Vailiyaan.f399.part'], log: '[fgs:dataSync] Chaquopy yt-dlp thread #1 · writing filesDir\n[progress] 64% at 14.2 MB/s' },
+      { id: 1, title: 'Vailiyaan de Sardaar (4K HDR)', site: 'youtube.com', status: 'running', fgs: 'dataSync', lane: 'priority', progress: 64, speed: 14.2, format: 'Up to 4K · AV1', size: '412 MB', saf: 'Downloads / Creelbox / 4K UHD', grad: 'linear-gradient(135deg,#091914,#1B5E38,#A6FF00)', files: ['Vailiyaan.f399.part'], log: '[fgs:dataSync] Chaquopy yt-dlp worker · writing filesDir\n[progress] 64% at 14.2 MB/s' },
       { id: 2, title: 'Nordic Cinema Reel 2026', site: 'vimeo.com', status: 'finishing', fgs: 'mediaProcessing', lane: 'normal', progress: 100, speed: 0, format: 'Smart TV 1080p · H.264', size: '318 MB', saf: 'Downloads / Creelbox / Smart TV', grad: 'linear-gradient(135deg,#0B3B48,#147D54,#38BDF8)', files: ['Nordic Cinema Reel.mp4'], log: '[fgs:mediaProcessing] ffmpeg-kit-next LGPL remux complete\n[saf] Copying filesDir -> SAF tree URI & deleting private copy…' },
       { id: 3, title: 'Trending Indie Song India (66 videos)', site: 'youtube.com', status: 'needs-choice', fgs: '', lane: 'normal', progress: 0, speed: 0, format: 'Playlist · Tap to pick', size: '66 items', saf: 'Downloads / Creelbox', grad: 'linear-gradient(135deg,#7C2D12,#EA580C,#FDE047)', files: [], log: '[intake] List offer received (66 entries) — awaiting choice' },
-      { id: 4, title: 'SoundCloud Live Modular Set', site: 'soundcloud.com', status: 'probing', fgs: '', lane: 'normal', progress: 0, speed: 0, format: 'Probing formats…', size: '—', saf: 'Downloads / Creelbox / Audio only', grad: 'linear-gradient(135deg,#7C2D12,#C2410C,#FBBF24)', files: [], log: '[probe] Passing Explore CookieManager jar to yt-dlp…' },
-      { id: 5, title: 'Berlin Ambient Session (Lossless)', site: 'bandcamp.com', status: 'queued', fgs: '', lane: 'normal', progress: 0, speed: 0, format: 'Audio only · FLAC', size: '184 MB', saf: 'Downloads / Creelbox / Audio only', grad: 'linear-gradient(135deg,#1E1B4B,#4F46E5,#38BDF8)', files: [], log: '[room] Persisted in normal lane (waiting for slot)' },
-      { id: 6, title: 'Coke Studio Bharat — Ae Ajnabee', site: 'youtube.com', status: 'paused', fgs: '', lane: 'normal', progress: 42, speed: 0, format: 'Balanced 720p · AV1', size: '68 MB', saf: 'Downloads / Creelbox / Balanced 720p', grad: 'linear-gradient(135deg,#064E3B,#10B981,#A6FF00)', files: ['Ae Ajnabee.part'], log: '[room] Paused at 42% (.part saved in filesDir — survives process death)' },
-      { id: 7, title: "Killin' 'Em — Lyric Video", site: 'youtube.com', status: 'error', fgs: '', lane: 'normal', progress: 0, speed: 0, format: 'Audio only · Opus', size: '—', saf: 'Downloads / Creelbox / Audio only', errorMsg: 'Network timeout while probing. Retryable.', grad: 'linear-gradient(135deg,#7F1D1D,#DC2626,#F97316)', files: [], log: '[ERROR] URLError: connection reset by peer' },
-      { id: 8, title: 'Pesamale — Official Music Video', site: 'youtube.com', status: 'done', fgs: '', lane: 'normal', progress: 100, speed: 0, format: 'Balanced 720p · AV1', size: '64 MB', saf: 'Downloads / Creelbox / Balanced 720p', grad: 'linear-gradient(135deg,#064E3B,#0D9488,#A6FF00)', files: ['Pesamale [ps88].mp4', 'Pesamale [ps88].en.srt'], log: '[saf] Written to SAF tree · private filesDir copy deleted' },
-      { id: 9, title: 'Old Live Stream Clip', site: 'twitch.tv', status: 'cancelled', fgs: '', lane: 'normal', progress: 18, speed: 0, format: 'Up to 720p · AV1', size: '—', saf: 'Downloads / Creelbox / Balanced 720p', grad: 'linear-gradient(135deg,#3B0764,#7E22CE,#C084FC)', files: [], log: '[queue] Cancelled by user · temp cleaned' },
+      { id: 4, title: 'SoundCloud Live Modular Set', site: 'soundcloud.com', status: 'probing', fgs: '', lane: 'normal', progress: 0, speed: 0, format: 'Probing formats…', size: '—', saf: 'Downloads / Creelbox / Audio only', grad: 'linear-gradient(135deg,#7C2D12,#C2410C,#FBBF24)', files: [], log: '[probe] Passing scoped Explore cookies to yt-dlp…' },
+      { id: 5, title: 'Berlin Ambient Session (Lossless)', site: 'bandcamp.com', status: 'pending', fgs: '', lane: 'normal', progress: 0, speed: 0, format: 'Audio only · FLAC', size: '184 MB', saf: 'Downloads / Creelbox / Audio only', grad: 'linear-gradient(135deg,#1E1B4B,#4F46E5,#38BDF8)', files: [], log: '[room] Persisted in normal lane (pending slot)' },
+      { id: 6, title: 'Lo-Fi Radio Session (Held)', site: 'bandcamp.com', status: 'paused-held', fgs: '', lane: 'normal', progress: 0, speed: 0, format: 'Audio only · Opus', size: '42 MB', saf: 'Downloads / Creelbox / Audio only', grad: 'linear-gradient(135deg,#0F172A,#334155,#38BDF8)', files: [], log: '[room] paused-held before first spawn' },
+      { id: 7, title: 'Coke Studio Bharat — Ae Ajnabee', site: 'youtube.com', status: 'paused-active', fgs: '', lane: 'normal', progress: 42, speed: 0, format: 'Balanced 720p · AV1', size: '68 MB', saf: 'Downloads / Creelbox / Balanced 720p', grad: 'linear-gradient(135deg,#064E3B,#10B981,#A6FF00)', files: ['Ae Ajnabee.part'], log: '[room] paused-active at 42% (.part saved in filesDir — survives process death)' },
+      { id: 8, title: "Killin' 'Em — Lyric Video", site: 'youtube.com', status: 'error', fgs: '', lane: 'normal', progress: 0, speed: 0, format: 'Audio only · Opus', size: '—', saf: 'Downloads / Creelbox / Audio only', errorMsg: 'Network timeout while probing. Retryable.', grad: 'linear-gradient(135deg,#7F1D1D,#DC2626,#F97316)', files: [], log: '[ERROR] URLError: connection reset by peer' },
+      { id: 9, title: 'Pesamale — Official Music Video', site: 'youtube.com', status: 'done', fgs: '', lane: 'normal', progress: 100, speed: 0, format: 'Balanced 720p · AV1', size: '64 MB', saf: 'Downloads / Creelbox / Balanced 720p', grad: 'linear-gradient(135deg,#064E3B,#0D9488,#A6FF00)', files: ['Pesamale [ps88].mp4', 'Pesamale [ps88].en.srt'], log: '[saf] Written to SAF tree · private filesDir copy deleted' },
+      { id: 10, title: 'Old Live Stream Clip', site: 'twitch.tv', status: 'cancelled', fgs: '', lane: 'normal', progress: 18, speed: 0, format: 'Up to 720p · AV1', size: '—', saf: 'Downloads / Creelbox / Balanced 720p', grad: 'linear-gradient(135deg,#3B0764,#7E22CE,#C084FC)', files: [], log: '[queue] Cancelled by user · temp cleaned' },
     ],
     exploreFeed: [
       { id: 'e1', site: 'youtube', title: 'Vailiyaan de Sardaar — Shashwat Sachdev', sub: 'MarvelMusicVEVO · 6.9M views', dur: '2:18', mix: true, grad: 'linear-gradient(135deg,#091914,#1B5E38,#A6FF00)' },
@@ -943,7 +947,7 @@
         ${it.status==='done' ? `<button class="btn-cta" data-act="open-saf-file" style="flex:1.4;">Open in Files</button>`
           : it.status==='error' || it.status==='cancelled' ? `<button class="btn-cta" data-act="qd-retry" data-id="${it.id}" style="flex:1.4;">Retry</button>`
           : `<button class="btn-cta" data-act="qd-toggle" data-id="${it.id}" style="flex:1.4;">${it.status==='running'?'Pause':'Resume'}</button>`}
-        ${it.status==='running'||it.status==='queued'||it.status==='paused' ? `<button class="btn-tonal danger" data-act="qd-cancel" data-id="${it.id}" style="flex:.8;">Cancel</button>` : `<button class="btn-tonal danger" data-act="qd-remove" data-id="${it.id}" style="flex:.8;">Remove</button>`}`;
+        ${it.status==='running'||it.status==='pending'||it.status==='paused-held'||it.status==='paused-active' ? `<button class="btn-tonal danger" data-act="qd-cancel" data-id="${it.id}" style="flex:.8;">Cancel</button>` : `<button class="btn-tonal danger" data-act="qd-remove" data-id="${it.id}" style="flex:.8;">Remove</button>`}`;
     }
     else if (s.kind === 'cookies-sync') {
       // §6 Exact 3 Mitigations in Order: Desktop QR/File + Per-site Manual Paste + Honest Notice
@@ -1079,7 +1083,7 @@
       <div class="tb-left">${titleHtml}</div>
       <div class="tb-right">
         ${state.tab === 'queue' ? `<button class="ic-btn ${state.queueSearchOpen?'on':''}" data-act="tog-qsearch" title="Search">${ic('search', 20)}</button>` : ''}
-        ${state.tab === 'profiles' ? `<button class="btn-cta btn-sm" data-act="new-prof" style="min-height:36px;margin-right:4px;">+ New</button>` : ''}
+        ${state.tab === 'profiles' ? `<button class="btn-cta btn-sm" data-act="new-prof" style="margin-right:4px;">+ New</button>` : ''}
         <button class="ic-btn" data-act="tog-theme" title="Theme">${ic(dark ? 'sun' : 'moon', 20)}</button>
         <button class="ic-btn" data-act="open-settings" title="Settings">${ic('settings', 20)}</button>
       </div>`;
@@ -1233,7 +1237,7 @@
                   <div style="font-size:14.5px;font-weight:700;line-height:1.3;">${v.title}</div>
                   <div style="font-size:12px;color:var(--web-sub);margin-top:3px;">${v.sub}</div>
                 </div>
-                <button class="ic-btn" data-act="open-em" data-id="${v.id}" style="width:38px;height:38px;color:var(--web-sub);">${ic('more',19)}</button>
+                <button class="ic-btn" data-act="open-em" data-id="${v.id}" style="color:var(--web-sub);">${ic('more',19)}</button>
               </div>
             </div>`).join('')}
         </div>
@@ -1243,9 +1247,9 @@
             <span class="mono">${et.url}</span>
             <button class="sniff-chip" data-act="open-sniff">${feed.length} found</button>
           </div>
-          <button class="ic-btn" data-act="open-etabs" style="border:1.5px solid var(--border-med);width:38px;height:38px;font-size:12px;font-weight:800;">${state.exploreTabs.length}</button>
-          <button class="ic-btn ${state.adShield?'on':''}" data-act="tog-shield" style="width:38px;height:38px;" title="Ad-Block">${ic('shield',18)}</button>
-          <button class="ic-btn" data-act="open-settings" style="width:38px;height:38px;" title="Settings">${ic('settings',18)}</button>
+          <button class="ic-btn" data-act="open-etabs" style="border:1.5px solid var(--border-med);font-size:12px;font-weight:800;">${state.exploreTabs.length}</button>
+          <button class="ic-btn ${state.adShield?'on':''}" data-act="tog-shield" title="Ad-Block">${ic('shield',18)}</button>
+          <button class="ic-btn" data-act="open-settings" title="Settings">${ic('settings',18)}</button>
         </div>`;
       return;
     }
@@ -1254,9 +1258,9 @@
     if (state.tab === 'queue') {
       const f = state.queueFilter, q = state.queueSearch.trim().toLowerCase();
       const rows = state.queue.filter(it => {
-        if (f === 'active' && !['running','finishing','probing','queued'].includes(it.status)) return false;
+        if (f === 'active' && !['running','finishing','probing','pending'].includes(it.status)) return false;
         if (f === 'needs' && it.status !== 'needs-choice') return false;
-        if (f === 'paused' && it.status !== 'paused') return false;
+        if (f === 'paused' && !['paused-held','paused-active'].includes(it.status)) return false;
         if (f === 'done' && it.status !== 'done') return false;
         if (f === 'failed' && !['error','cancelled'].includes(it.status)) return false;
         if (q && !`${it.title} ${it.site} ${it.format}`.toLowerCase().includes(q)) return false;
@@ -1288,10 +1292,10 @@
                 </span>
                 ${it.status==='needs-choice' ? `<button class="btn-cta btn-sm" data-act="resolve-choice" data-id="${it.id}">Choose</button>`
                   : it.status==='error' ? `<button class="btn-tonal btn-sm danger" data-act="qd-retry" data-id="${it.id}">${ic('retry',14)} Retry</button>`
-                  : it.status==='running'||it.status==='paused' ? `<button class="btn-tonal btn-sm" data-act="qd-toggle" data-id="${it.id}">${it.status==='running'?'Pause':'Resume'}</button>`
+                  : it.status==='running'||it.status==='paused-held'||it.status==='paused-active' ? `<button class="btn-tonal btn-sm" data-act="qd-toggle" data-id="${it.id}">${it.status==='running'?'Pause':'Resume'}</button>`
                   : `<span style="font-size:12px;color:var(--fg-3);">Details →</span>`}
               </div>
-              ${['running','finishing','paused'].includes(it.status) ? `<div class="prog ${it.status==='paused'?'warn':''}"><span style="width:${it.progress}%"></span></div>` : ''}
+              ${['running','finishing','paused-active'].includes(it.status) ? `<div class="prog ${it.status==='paused-active'?'warn':''}"><span style="width:${it.progress}%"></span></div>` : ''}
             </div>`).join('')}
         </div>`;
       return;
@@ -1373,7 +1377,7 @@
         ['storage',   'folder',   'Storage & Filenames (SAF)', `${state.safLabel}`],
         ['cookies',   'cookie',   'Cookies & Site Sign-Ins', state.desktopJarImported ? 'Desktop jar imported ✓ · 2 Explore sites' : 'Desktop QR import · Manual paste · 2 sites'],
         ['explore',   'compass',  'Explore Browser', `${s.showExplore?'Shown':'Hidden'} · Ad-Block · ${s.searchEngine}`],
-        ['network',   'globe',    'Network & Playlists', `Pacing: ${s.pacing} · Scan ${s.playlistScan} · Site requests`],
+        ['network',   'globe',    'Network & Playlists', `Pacing: ${s.pacing} · Scan ${s.playlistScan} · ${state.cooldowns.length} cooldown`],
         ['media',     'sliders',  'Media & Appearance', `${state.theme} · ${s.audioPref} · HDR ${s.hdrPref}`],
         ['system',    'info',     'Diagnostics, Logs & Updates', 'android-v0.1.0 (arm64-v8a) · Chaquopy + ffmpeg-kit-next'],
       ];
@@ -1438,29 +1442,29 @@
         <div class="tonal-card" style="gap:0;">
           <div class="set-item"><div><strong>Show Explore tab</strong><div style="font-size:12px;color:var(--fg-2);">Built-in WebView browser</div></div><div class="sw ${s.showExplore?'on':''}" data-act="sw-s" data-k="showExplore"></div></div>
           <div class="set-item"><div><strong>Free WebView memory while away</strong><div style="font-size:12px;color:var(--fg-2);">Unloads idle tabs after 5 min</div></div><div class="sw ${s.freeMemAway?'on':''}" data-act="sw-s" data-k="freeMemAway"></div></div>
-          <div class="set-item"><div><strong>Search engine</strong></div><button class="btn-tonal btn-sm" data-act="cycle-s" data-k="searchEngine" data-opts="DuckDuckGo,Google,Brave Search">${s.searchEngine}</button></div>
+          <div class="set-item"><div><strong>Search engine</strong></div><button class="btn-tonal btn-sm" data-act="cycle-s" data-k="searchEngine" data-opts="DuckDuckGo,Brave,Google,Bing,YouTube">${s.searchEngine}</button></div>
         </div>
         <button class="btn-tonal danger" data-act="signout-explore" style="width:100%;">Clear Explore Cookies &amp; Browsing Data</button>`;
     } else if (sub === 'network') {
       body.innerHTML = `
         <div class="tonal-card" style="gap:0;">
-          <div class="set-item"><div><strong>Gentle download pacing</strong><div style="font-size:12px;color:var(--fg-2);">Spaced waits to avoid site blocks</div></div><button class="btn-tonal btn-sm on" data-act="cycle-s" data-k="pacing" data-opts="off,balanced,careful">${s.pacing}</button></div>
+          <div class="set-item"><div><strong>Gentle download pacing</strong><div style="font-size:12px;color:var(--fg-2);">Spaced waits to avoid site blocks</div></div><button class="btn-tonal btn-sm on" data-act="cycle-s" data-k="pacing" data-opts="off,balanced,careful,custom">${s.pacing}</button></div>
           <div class="set-item"><div><strong>Playlist items to scan</strong><div style="font-size:12px;color:var(--fg-2);">Initial entries scanned on open</div></div><button class="btn-tonal btn-sm" data-act="cycle-s" data-k="playlistScan" data-opts="25 items,50 items,100 items,All items">${s.playlistScan}</button></div>
         </div>
         <div class="tonal-card">
-          <strong>Request Site Support (siteRequests)</strong>
-          <div style="font-size:12.5px;color:var(--fg-2);">Log a domain that failed to extract so we can track it.</div>
-          <div style="display:flex;gap:8px;">
-            <input id="site-req-inp" placeholder="example.com" style="flex:1;height:40px;border-radius:10px;border:1px solid var(--border-med);background:var(--input);color:var(--fg);padding:0 12px;font-family:var(--mono);font-size:12.5px;" />
-            <button class="btn-cta btn-sm" data-act="add-site-req">Log</button>
-          </div>
-          <div class="mono" style="font-size:11.5px;color:var(--fg-3);">Requested: ${state.siteRequests.join(', ')}</div>
+          <strong>Route Cooldowns &amp; Held Probes (siteRequests)</strong>
+          <div style="font-size:12.5px;color:var(--fg-2);">Rate-limit backoffs on the current IP route; tap Try Now to bypass once.</div>
+          ${state.cooldowns.length ? state.cooldowns.map(c => `
+            <div class="set-item">
+              <div><strong class="mono">${c.site}</strong><div style="font-size:12px;color:var(--fg-2);">${c.waitSec}s cooldown · ${c.heldProbes} held probe(s)</div></div>
+              <button class="btn-cta btn-sm" data-act="try-now" data-id="${c.site}">Try Now</button>
+            </div>`).join('') : '<div style="font-size:12.5px;color:var(--fg-3);">No active rate-limit cooldowns.</div>'}
         </div>`;
     } else if (sub === 'media') {
       body.innerHTML = `
         <div class="tonal-card" style="gap:0;">
           <div class="set-item"><div><strong>Theme</strong><div style="font-size:12px;color:var(--fg-2);">Matches Creelbox Dark Ink or Light Surface</div></div><button class="btn-tonal btn-sm on" data-act="tog-theme">${state.theme.toUpperCase()}</button></div>
-          <div class="set-item"><div><strong>Native audio preference</strong></div><button class="btn-tonal btn-sm" data-act="cycle-s" data-k="audioPref" data-opts="stereo,surround">${s.audioPref}</button></div>
+          <div class="set-item"><div><strong>Native audio preference</strong></div><button class="btn-tonal btn-sm" data-act="cycle-s" data-k="audioPref" data-opts="compatible,surround">${s.audioPref}</button></div>
           <div class="set-item"><div><strong>HDR video</strong><div style="font-size:12px;color:var(--fg-2);">Auto matches phone HDR display</div></div><button class="btn-tonal btn-sm" data-act="cycle-s" data-k="hdrPref" data-opts="auto,sdr,hdr">${s.hdrPref.toUpperCase()}</button></div>
           <div class="set-item"><div><strong>Language</strong><div style="font-size:12px;color:var(--fg-2);">50-locale catalogue reused from renderer</div></div><button class="btn-tonal btn-sm" data-act="cycle-s" data-k="language" data-opts="English,हिन्दी,தமிழ்,Español,Deutsch">${s.language}</button></div>
         </div>`;
@@ -1500,7 +1504,7 @@
     const pause5g = state.metered5G && state.set.meteredPolicy === 'pause';
     state.queue.unshift({
       id: Date.now() + Math.random(), title, site,
-      status: pause5g ? 'paused' : 'running', fgs: pause5g ? '' : 'dataSync', lane: 'normal',
+      status: pause5g ? 'paused-held' : 'running', fgs: pause5g ? '' : 'dataSync', lane: 'normal',
       progress: pause5g ? 0 : 8, speed: pause5g ? 0 : 13.8, format: `${prof.res} · ${prof.codec}`,
       size: '136 MB', saf: `${state.safLabel} / ${prof.subfolder}`,
       grad: 'linear-gradient(135deg,#0B3B48,#147D54,#A6FF00)',
@@ -1539,7 +1543,7 @@
         render();
       }
       else if (m === 'timeout') { state.fgsTimeout = true; state.settingsOpen = false; state.tab = 'queue'; render(); toast('Simulated dataSync 6h Service.onTimeout()'); }
-      else if (m === 'kill') { state.processRecovered = true; state.queue.forEach(q => { if(q.status==='running'){q.status='paused';q.speed=0;} }); state.settingsOpen = false; state.tab = 'queue'; render(); toast('Process killed & restored from Room (.part intact)'); }
+      else if (m === 'kill') { state.processRecovered = true; state.queue.forEach(q => { if(q.status==='running'){q.status='paused-active';q.speed=0;} }); state.settingsOpen = false; state.tab = 'queue'; render(); toast('Process killed & restored from Room (.part intact)'); }
       else if (m === 'splash') runSplash(true);
       else if (m === 'theme') { state.theme = state.theme === 'dark' ? 'light' : 'dark'; render(); }
       return;
@@ -1631,13 +1635,13 @@
       case 'qd-tab': state.sheet.qtab = v; renderSheet(); break;
       case 'resolve-choice': showSheet({ kind: 'interactive', step: 0, title: 'Trending Indie Song India (66 videos)', count: 10, opt: 'best', res: 'Up to 1080p', sb: 'off' }); break;
       case 'qd-retry': { const it = state.queue.find(x => x.id === Number(id)); if (it) { it.status = 'running'; it.fgs = 'dataSync'; it.progress = 12; it.speed = 13.6; } closeSheet(); render(); toast('Retrying…'); break; }
-      case 'qd-toggle': { const it = state.queue.find(x => x.id === Number(id)); if (it) { it.status = it.status==='running'?'paused':'running'; it.fgs = it.status==='running'?'dataSync':''; it.speed = it.status==='running'?12.8:0; } closeSheet(); render(); break; }
+      case 'qd-toggle': { const it = state.queue.find(x => x.id === Number(id)); if (it) { it.status = it.status==='running'?'paused-active':'running'; it.fgs = it.status==='running'?'dataSync':''; it.speed = it.status==='running'?12.8:0; } closeSheet(); render(); break; }
       case 'qd-cancel': { const it = state.queue.find(x => x.id === Number(id)); if (it) { it.status = 'cancelled'; it.fgs = ''; it.speed = 0; } closeSheet(); render(); toast('Cancelled & cleaned temp file'); break; }
       case 'qd-remove': state.queue = state.queue.filter(x => x.id !== Number(id)); closeSheet(); render(); toast('Removed item'); break;
       case 'qd-priority': { const it = state.queue.find(x => x.id === Number(id)); if (it) { it.lane = it.lane==='priority'?'normal':'priority'; render(); toast(`Moved to ${it.lane} lane`); } break; }
       case 'qd-saf': { const it = state.queue.find(x => x.id === Number(id)); if (it) { it.saf = 'SD Card / Movies / Creelbox'; render(); toast('Updated item SAF output target'); } break; }
       case 'open-saf-file': toast('Opened via Android ACTION_VIEW'); break;
-      case 'pause-all': state.queue.forEach(x => { if(x.status==='running'){x.status='paused';x.speed=0;} }); document.getElementById('notif-shade').classList.remove('open'); render(); toast('Paused active transfers'); break;
+      case 'pause-all': state.queue.forEach(x => { if(x.status==='running'){x.status='paused-active';x.speed=0;} }); document.getElementById('notif-shade').classList.remove('open'); render(); toast('Paused active transfers'); break;
       case 'notices-toggle': state.noticesExpanded = !state.noticesExpanded; render(); break;
       case 'override-5g': state.metered5G = false; document.getElementById('sim-metered-btn').textContent = '📶 5G Metered: Off'; render(); toast('Resumed over 5G'); break;
       case 'resume-fgs': state.fgsTimeout = false; render(); toast('Foreground service budget reset (6h)'); break;
@@ -1670,7 +1674,7 @@
       case 'cycle-s': { const k = el.dataset.k, opts = el.dataset.opts.split(','); state.set[k] = opts[(opts.indexOf(state.set[k]) + 1) % opts.length]; renderSettings(); break; }
       case 'add-tok': state.set.filenameTpl = `${state.set.filenameTpl.trim()} ${v}`.trim(); renderSettings(); break;
       case 'signout-explore': toast('Cleared Explore WebView cookies & data'); break;
-      case 'add-site-req': { const inp = document.getElementById('site-req-inp'); const val = inp.value.trim(); if (val) { state.siteRequests.push(val); renderSettings(); toast(`Logged site request: ${val}`); } break; }
+      case 'try-now': { state.cooldowns = state.cooldowns.filter(c => c.site !== id); renderSettings(); toast(`Cleared cooldown for ${id}`); break; }
       case 'check-updater': showSheet({ kind: 'updater', stage: 'found' }); break;
       case 'upd-dl': state.sheet.stage = 'ready'; renderSheet(); break;
       case 'upd-install': closeSheet(); toast('Launched Android REQUEST_INSTALL_PACKAGES prompt'); break;

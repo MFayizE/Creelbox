@@ -32,9 +32,9 @@ estimate that assumes otherwise is wrong.
 
 Non-negotiable: identical to desktop.
 
-`src/renderer/src/styles.css` is 1 732 lines with **238 custom properties**, across
-`@theme` (line 21), `:root` (95, 1319), `@layer base` (100), `@theme inline` (1262)
-and `.dark` (1424). Tailwind **4.3.5**.
+`src/renderer/src/styles.css` is 1 732 lines with **179 unique CSS custom properties**
+(242 declarations), across `@theme` (line 21), `:root` (95, 1319), `@layer base` (100),
+`@theme inline` (1262) and `.dark` (1424). Tailwind **4.3.5**.
 
 **The stylesheet ships byte-identical.** No fork, no mobile variant, no override file.
 Theme parity is therefore free, and `tests/unit/style-contract.test.ts` (WCAG AA 4.5:1
@@ -59,7 +59,11 @@ compounds. Anything a token can express must read the token:
 
 ### Android-specific additions — two only
 
-- `env(safe-area-inset-*)` padding on the root shell for notch and gesture bar.
+- Forward `WindowInsetsCompat` (`systemBars` + `displayCutout` + `ime`) from Kotlin into
+  root CSS custom properties rather than relying on `env(safe-area-inset-*)` alone:
+  Android 15 (`targetSdk 35+`) enforces edge-to-edge, and stock Android WebViews often
+  report `0px` for `env()` cutouts or omit IME height changes when the bottom omnibar
+  focuses.
 - Status and navigation bar colours set natively from the same two values the theme
   defines, so system chrome matches rather than approximates.
 
@@ -74,11 +78,11 @@ Desktop assumptions measured in the renderer, each needing a touch answer:
 
 | Assumption | Files | Answer on touch |
 | --- | --- | --- |
-| Tooltips (`Hint`) | **40** | No hover on touch. Tooltip content must be reachable another way — visible labels or long-press. The most widespread single change. |
-| Keyboard shortcuts | 20 | Keep for keyboard users; never the only route. |
-| Context menus | 10 | Long-press. |
+| Tooltips (`Hint`) | **39** import sites (`40` files total) | No hover on touch. Tooltip content must be reachable another way — visible labels or long-press. The most widespread single change. |
+| Keyboard triggers (`onKeyDown` / shortcuts / hotkeys) | 51 | Keep for hardware-keyboard users; never the only route. |
+| Context menus | 10 | Long-press (inside Explore `WebView`, resolve conflicts with Chromium's native link-preview menu via `WebView.HitTestResult`). |
 | `group-hover` reveals | 5 | Always visible, or moved into the row's own actions. |
-| `dnd-kit` drag | 5 | Column reorder is meaningless without the table. Queue reorder needs a touch sensor with an activation delay, or it fights scrolling. |
+| `dnd-kit` drag | 5 | Column reorder is meaningless without the table. Queue reorder fights pull-to-scroll in `useVirtualizer`: use an explicit reorder mode or Move Up/Down actions rather than bare touch drag, and move multi-select out of permanent narrow row checkboxes into long-press / Select mode. |
 | Virtualiser | 4 | Keep — essential on phones. Re-tune `overscan` for fling. |
 
 ### Back is a first-class control
@@ -102,11 +106,11 @@ Ordered by difficulty, measured against components that exist today.
 
 | Screen | Desktop form | Phone form | Difficulty |
 | --- | --- | --- | --- |
-| **Downloads** | table, 10 columns, drag-reorder, virtualised | `QueueCards.tsx` **already exists** with 16 `sm:` rules — promote it to the only phone view, drop the table below 720 px | **Low.** The Downloads rebuild did this work already. |
+| **Downloads** | table, 10 columns, drag-reorder, virtualised | `src/renderer/src/components/queue/QueueCards.tsx` **already exists** with 16 `sm:` rules — promote it to the only phone view, drop the table below 720 px | **Low.** The Downloads rebuild did this work already. |
 | **URL** | one-column wizard | mostly works; format picker becomes a sheet | Low–medium |
 | **Profiles** | two-pane editor | full-screen editor as a pushed route | Medium |
 | **Settings** | wide forms | list → detail navigation | Medium |
-| **Explore** | tab strip + omnibar + native view | tab switcher sheet; omnibar collapses to one field | Medium–high |
+| **Explore** | tab strip + omnibar + native view | tab switcher sheet; bottom omnibar collapses cleanly when IME opens | Medium–high |
 
 ### Navigation
 
@@ -172,8 +176,8 @@ belongs here is what the *stylesheet* costs on a low-end WebView. Measured in ou
 | Property | Occurrences | Action |
 | --- | --- | --- |
 | `animate-*` | 41 | Audit on device; drop any animating layout rather than transform/opacity. |
-| `transition-all` | 7 | Replace with explicit properties — `all` makes the compositor watch everything. |
-| `blur()` / `filter:` | 7 | Measure; classic low-end WebView killers. |
+| `transition-all` | 9 | Replace with explicit properties — `all` makes the compositor watch everything. |
+| `blur()` / `filter:` | 22 (incl. `styles.css`) | Measure; classic low-end WebView killers. |
 | `shadow-{lg,xl,2xl}` | 6 | Cheap when static, expensive on scrolling content. |
 | `backdrop-blur` | 3 | Measure first; likely the three most expensive classes in the app. |
 
@@ -198,7 +202,7 @@ mock backend, so it does not block on Kotlin.
 | **D2** | Downloads at 360 px — promote `QueueCards`, hide the table. | The highest-traffic screen, cheapest win. |
 | **D3** | Notice slot, chip scroll affordance, 44 px targets. | The cross-cutting rules, applied once. |
 | **D4** | URL and Profiles phone layouts. | Intake and configuration usable. |
-| **D5** | The 40 `Hint` call sites — a touch route to every tooltip's content. | No hover-only information. |
+| **D5** | The 39 `Hint` import sites (40 files) — a touch route to every tooltip's content. | No hover-only information. |
 | **D6** | Settings list → detail; Explore tab switcher and omnibar. | Every screen usable at 360 px. |
 | **D7** | Device-matrix pass on the table in §7. | Measured, not assumed. |
 
