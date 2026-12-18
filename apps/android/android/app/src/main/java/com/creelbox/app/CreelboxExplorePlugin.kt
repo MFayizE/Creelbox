@@ -451,11 +451,32 @@ class CreelboxExplorePlugin : Plugin() {
         val js = """
             (function() {
               try {
-                var seen = {};
-                var out = [];
+                var byUrl = {};
+                var order = [];
                 var host = location.hostname.replace(/^www\./, '');
-                function add(rawUrl, title) {
-                  if (!rawUrl || out.length >= 25) return;
+                var durRe = /^\d+:\d+(:\d+)?$/;
+                function clean(t) {
+                  return (t || '').replace(/\s+/g, ' ').trim();
+                }
+                function isGoodTitle(t) {
+                  if (!t || t.length < 3) return false;
+                  if (durRe.test(t)) return false;
+                  if (/^(watch|play|video|shorts?|now playing)$/i.test(t)) return false;
+                  return true;
+                }
+                function findCardTitle(el) {
+                  var card = el.closest('ytm-video-with-context-renderer, ytm-compact-video-renderer, ytm-rich-item-renderer, ytm-reel-item-renderer, ytd-video-renderer, ytd-compact-video-renderer, article, li');
+                  if (card) {
+                    var h = card.querySelector('h3, h4, .media-item-headline, #video-title, [aria-label]');
+                    if (h) {
+                      var ht = clean(h.textContent || h.getAttribute('aria-label') || '');
+                      if (isGoodTitle(ht)) return ht;
+                    }
+                  }
+                  return '';
+                }
+                function add(rawUrl, rawTitle) {
+                  if (!rawUrl) return;
                   var u;
                   try { u = new URL(rawUrl, location.href); } catch(e) { return; }
                   var href = u.href;
@@ -472,20 +493,34 @@ class CreelboxExplorePlugin : Plugin() {
                   } else {
                     return;
                   }
-                  if (seen[href]) return;
-                  seen[href] = true;
-                  var cleanTitle = (title || '').replace(/\s+/g, ' ').trim();
-                  if (!cleanTitle || cleanTitle.length < 3) cleanTitle = href;
-                  out.push({ url: href, title: cleanTitle.slice(0, 100), site: host });
+                  var title = clean(rawTitle);
+                  var existing = byUrl[href];
+                  if (existing) {
+                    if (isGoodTitle(title) && (!isGoodTitle(existing.title) || title.length > existing.title.length)) {
+                      existing.title = title.slice(0, 110);
+                    }
+                    return;
+                  }
+                  if (order.length >= 25) return;
+                  var item = { url: href, title: isGoodTitle(title) ? title.slice(0, 110) : '', site: host };
+                  byUrl[href] = item;
+                  order.push(item);
                 }
                 add(location.href, document.title.replace(/ - YouTube$/i, ''));
                 var anchors = document.querySelectorAll('a[href*="/watch?v="], a[href*="/shorts/"], a[href*="vimeo.com/"], a[href*="/videos/"]');
-                for (var i = 0; i < anchors.length && out.length < 25; i++) {
+                for (var i = 0; i < anchors.length; i++) {
                   var a = anchors[i];
-                  var lbl = a.getAttribute('aria-label') || a.getAttribute('title') || a.innerText || '';
+                  var lbl = clean(a.getAttribute('aria-label') || a.getAttribute('title') || a.innerText || '');
+                  if (!isGoodTitle(lbl)) lbl = findCardTitle(a);
                   add(a.getAttribute('href'), lbl);
                 }
-                return JSON.stringify(out);
+                var finalOut = [];
+                for (var j = 0; j < order.length; j++) {
+                  var it = order[j];
+                  if (!isGoodTitle(it.title)) it.title = it.url.replace(/^https?:\/\/(www\.|m\.)?/, '');
+                  finalOut.push(it);
+                }
+                return JSON.stringify(finalOut);
               } catch(e) { return '[]'; }
             })();
         """.trimIndent()

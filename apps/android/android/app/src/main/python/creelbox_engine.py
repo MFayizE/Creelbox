@@ -515,7 +515,10 @@ def download(
             return
         last_emit = now
         try:
-            progress_cb(json.dumps(payload))
+            if hasattr(progress_cb, "onProgress"):
+                progress_cb.onProgress(json.dumps(payload))
+            else:
+                progress_cb(json.dumps(payload))
         except Exception:
             pass
 
@@ -573,6 +576,7 @@ def download(
     parsed_sub_langs = [lang.strip() for lang in (subtitle_langs or "").split(",") if lang.strip()]
 
     try:
+        emit({"jobId": job_id, "status": "downloading", "percent": 3.0, "speedBps": 0}, force=True)
         # 1. Inspect available formats to decide between HD adaptive muxing vs single-file stream
         adaptive_pair: tuple[dict[str, Any], dict[str, Any], bool] | None = None
         info_meta: dict[str, Any] = {}

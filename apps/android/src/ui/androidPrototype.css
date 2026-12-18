@@ -1094,6 +1094,54 @@ html[data-ime-open='true'] .cb-nav {
 	cursor: pointer;
 }
 
+/* Adaptive Dark Ink Splash Screen (matches android-prototype.html) */
+.cb-splash {
+	position: fixed;
+	inset: 0;
+	z-index: 95;
+	background: radial-gradient(circle at 60% 34%, rgba(166, 255, 0, 0.2), transparent 52%), linear-gradient(160deg, #04120f 0%, #071b18 55%, #0e3d2e 100%);
+	color: #ffffff;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 18px;
+	padding: 32px;
+	transition:
+		opacity 0.35s ease,
+		transform 0.35s var(--ease);
+}
+.cb-splash.hide {
+	opacity: 0;
+	transform: scale(1.04);
+	pointer-events: none;
+}
+.cb-splash-icon {
+	width: 96px;
+	height: 96px;
+	border-radius: 26px;
+	background: linear-gradient(140deg, #155a42, #071b18);
+	border: 2px solid rgba(166, 255, 0, 0.65);
+	box-shadow:
+		0 24px 60px rgba(0, 0, 0, 0.55),
+		0 0 36px rgba(166, 255, 0, 0.22);
+	display: grid;
+	place-items: center;
+}
+.cb-splash-track {
+	width: 164px;
+	height: 4px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.12);
+	overflow: hidden;
+}
+.cb-splash-track > span {
+	display: block;
+	height: 100%;
+	background: #a6ff00;
+	transition: width 0.28s ease;
+}
+
 /* First-Run Onboarding Overlay */
 .cb-onboard {
 	position: fixed;

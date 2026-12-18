@@ -181,6 +181,7 @@ export function AndroidApp(): ReactNode {
 	const [isOffline, setIsOffline] = useState(() => document.documentElement.dataset.networkOffline === 'true')
 	const [prefs, setPrefs] = useState<AndroidPrefsState>(readStoredPrefs)
 	const [profiles, setProfiles] = useState<AndroidProfileSummary[]>(readStoredProfiles)
+	const [splashPhase, setSplashPhase] = useState<'boot' | 'engine' | 'done' | 'hidden'>('boot')
 	const [showOnboarding, setShowOnboarding] = useState<boolean>(() => {
 		try {
 			return window.localStorage.getItem(ONBOARDED_KEY) !== 'true'
@@ -391,12 +392,23 @@ export function AndroidApp(): ReactNode {
 			if (res.ok) setQueueItems(res.data.items)
 		})
 
+		const splashEngineTimer = window.setTimeout(() => {
+			setSplashPhase(p => (p === 'boot' ? 'engine' : p))
+		}, 260)
+
 		void window.appApi.app.warmUp().then(res => {
 			if (res.ok) {
 				const ver = res.data.dependencies['yt-dlp'].versionOutput
 				if (ver) setYtDlpVersion(ver)
 			}
+			setSplashPhase('done')
+			window.setTimeout(() => setSplashPhase('hidden'), 380)
 		})
+
+		const splashSafetyTimer = window.setTimeout(() => {
+			setSplashPhase('done')
+			window.setTimeout(() => setSplashPhase('hidden'), 380)
+		}, 2400)
 
 		void window.appApi.explore.getState().then(res => {
 			if (res.ok) setExploreState(res.data)
@@ -448,6 +460,8 @@ export function AndroidApp(): ReactNode {
 			unsubOpenedLink()
 			void detectedHandlePromise.then(h => h.remove()).catch(() => undefined)
 			netObserver.disconnect()
+			window.clearTimeout(splashEngineTimer)
+			window.clearTimeout(splashSafetyTimer)
 		}
 	}, [enqueueUrls])
 
@@ -621,6 +635,22 @@ export function AndroidApp(): ReactNode {
 					)
 				})}
 			</nav>
+
+			{/* Animated Dark Ink Splash Screen (matches android-prototype.html) */}
+			{splashPhase !== 'hidden' ? (
+				<div className={`cb-splash${splashPhase === 'done' ? ' hide' : ''}`} aria-hidden={splashPhase === 'done'}>
+					<div className="cb-splash-icon">
+						<CreelboxMark dark size={58} />
+					</div>
+					<div style={{fontSize: '26px', fontWeight: 800, letterSpacing: '-0.03em'}}>Creelbox</div>
+					<div className="cb-splash-track">
+						<span style={{width: splashPhase === 'boot' ? '28%' : splashPhase === 'engine' ? '68%' : '100%'}} />
+					</div>
+					<div className="cb-mono" style={{fontSize: '12.5px', color: '#9AB7AD'}}>
+						{splashPhase === 'boot' ? 'Starting Creelbox…' : splashPhase === 'engine' ? 'Preparing download engine…' : 'Ready'}
+					</div>
+				</div>
+			) : null}
 
 			{/* First-Run Onboarding */}
 			{showOnboarding ? (

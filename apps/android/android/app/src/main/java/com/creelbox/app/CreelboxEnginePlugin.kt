@@ -208,6 +208,10 @@ class CreelboxEnginePlugin : Plugin() {
         }
     }
 
+    interface ProgressBridge {
+        fun onProgress(payloadJson: String)
+    }
+
     @PluginMethod
     fun startDownload(call: PluginCall) {
         val jobId = call.getString("jobId")?.trim()
@@ -241,9 +245,8 @@ class CreelboxEnginePlugin : Plugin() {
             try {
                 stagingDir.mkdirs()
 
-                val progressCallback = object {
-                    @Suppress("unused")
-                    fun __call__(payloadJson: String) {
+                val progressCallback = object : ProgressBridge {
+                    override fun onProgress(payloadJson: String) {
                         try {
                             val data = JSObject(payloadJson)
                             notifyListeners("downloadProgress", data)
