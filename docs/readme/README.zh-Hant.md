@@ -10,7 +10,7 @@
 
 **無廣告。無帳號。無推銷。除了下載內容本身，不會有任何資料離開您的電腦。**
 
-[![釋出](https://img.shields.io/github/v/release/MFayizE/creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/creelbox/releases/latest) [![建置](https://img.shields.io/github/actions/workflow/status/MFayizE/creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/creelbox/actions/workflows/release.yml) [![官方網站](https://img.shields.io/badge/Website-creelbox-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox/) ![平台](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![授權條款](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![語言](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![釋出](https://img.shields.io/github/v/release/MFayizE/creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/creelbox/releases/latest) [![建置](https://img.shields.io/github/actions/workflow/status/MFayizE/creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/creelbox/actions/workflows/release.yml) [![官方網站](https://img.shields.io/badge/Website-creelbox-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox/) ![平台](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android-A7FF00?labelColor=071B18) [![授權條款](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![語言](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
 [**官方網站 ↗**](https://mfayize.github.io/creelbox/) &nbsp;·&nbsp; [**↓ 安裝 Creelbox**](#install) &nbsp;·&nbsp; [探索畫面](#the-four-screens) &nbsp;·&nbsp; [從原始碼建置](#under-the-hood) &nbsp;·&nbsp; [回報問題](https://github.com/MFayizE/creelbox/issues)
 
@@ -114,6 +114,31 @@
 
 </details>
 
+## <a id="android"></a>Creelbox for Android
+
+Native mobile experience for **Android 8.0+** — built with Capacitor, embedded `yt-dlp` + QuickJS-ng, lossless on-device `MediaMuxer` HD merging, Share Sheet intake (`Share → Creelbox`), built-in ad-free Explore browser with live page link detection, SAF save folder picker, and background foreground-service downloads.
+
+<table>
+  <tr>
+    <td width="25%" align="center" valign="top">
+      <img src="../../build/screenshots/android/android-pull.png" alt="Pull & Quick Profiles" /><br/>
+      <sub><strong>Pull & Quick Profiles</strong></sub>
+    </td>
+    <td width="25%" align="center" valign="top">
+      <img src="../../build/screenshots/android/android-explore.png" alt="Explore & Live Sniffer" /><br/>
+      <sub><strong>Explore & Live Sniffer</strong></sub>
+    </td>
+    <td width="25%" align="center" valign="top">
+      <img src="../../build/screenshots/android/android-downloads.png" alt="Downloads & Live Progress" /><br/>
+      <sub><strong>Downloads & Live Progress</strong></sub>
+    </td>
+    <td width="25%" align="center" valign="top">
+      <img src="../../build/screenshots/android/android-profiles.png" alt="Custom Profiles" /><br/>
+      <sub><strong>Custom Profiles</strong></sub>
+    </td>
+  </tr>
+</table>
+
 ## <a id="what-it-can-fetch"></a>支援內容
 
 | 🎬 畫質與音質 | 🎯 選擇內容 | 📁 儲存位置 |
@@ -133,6 +158,7 @@ Creelbox 可從 **YouTube** 及 **2,000 多個其他影片、音訊與廣播網�
 | **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | 標準 NSIS 安裝程式 (`Setup.exe`) 或免安裝可攜版 (`.exe`)。 |
 | **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | 拖曳至 `Applications` (Apple Silicon & Intel)，或透過 Homebrew cask 安裝。 |
 | **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`)、Flatpak 套件或可攜式 `.tar.gz` 封存檔。 |
+| **Android** | [![Android APK](https://img.shields.io/badge/Android-APK%20(arm64%20%2F%20universal)-3DDC84?style=for-the-badge&logo=android&logoColor=black)](https://github.com/MFayizE/creelbox/releases) | Android 8.0+ ABI-split APKs (`arm64-v8a`, `x86_64`, or `universal`) with in-app updater. |
 | **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/SHA256SUMS) | [**取得最新版本**](https://github.com/MFayizE/creelbox/releases/latest) |
 
 <details>
