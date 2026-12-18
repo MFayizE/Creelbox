@@ -10,6 +10,7 @@ import {createIntakeMock} from '@renderer/dev/intakeMock.js'
 import type {SharedIntentPayload} from './insetsPlugin.js'
 import {CreelboxEngine, isNativeAndroidEngineAvailable, parseNativeProbeJson, type NativeDownloadProgressEvent} from './androidEnginePlugin.js'
 import {createNativeExploreApi, isNativeAndroidExploreAvailable} from './androidExplorePlugin.js'
+import {createNativeAndroidUpdater} from './androidUpdater.js'
 
 declare const __CREELBOX_ANDROID_VERSION__: string
 
@@ -618,6 +619,18 @@ function createNativeAndroidOverrides(baseApi: AppApi): AppApi {
 				return ok({path: displayName})
 			}
 		},
+		logs: {
+			...baseApi.logs,
+			saveDiagnostics: async () => {
+				const summary = `App version: ${window.appVersion}\nQueued items: ${queueItems.length}\nSAF folder: ${safFolder?.displayName ?? 'Downloads/Creelbox'}`
+				const res = await CreelboxEngine.saveDiagnostics({summary})
+				if (!res.ok) {
+					return fail({code: 'unknown', message: res.message ?? 'Failed to save diagnostics'})
+				}
+				return ok({path: res.savedPath ?? 'Downloads/Creelbox'})
+			}
+		},
+		updater: createNativeAndroidUpdater(window.appVersion),
 		shell: {
 			...baseApi.shell,
 			openFolder: async (targetPath?: string) => {

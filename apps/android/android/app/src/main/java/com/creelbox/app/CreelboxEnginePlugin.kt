@@ -13,10 +13,12 @@ import android.net.Uri
 import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
+import android.provider.Settings
 import android.util.Log
 import androidx.activity.result.ActivityResult
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.content.FileProvider
 import androidx.documentfile.provider.DocumentFile
 import com.chaquo.python.PyObject
 import com.chaquo.python.Python
@@ -31,6 +33,11 @@ import org.json.JSONObject
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
+import java.net.HttpURLConnection
+import java.net.URL
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicInteger
@@ -385,6 +392,155 @@ class CreelboxEnginePlugin : Plugin() {
             } catch (e: Exception) {
                 Log.w(TAG, "openDownloadsFolder failed", e)
                 call.resolve(JSObject().apply { put("opened", false) })
+            }
+        }
+    }
+
+    @PluginMethod
+    fun getDeviceAbi(call: PluginCall) {
+        val abi = Build.SUPPORTED_ABIS.firstOrNull() ?: "arm64-v8a"
+        call.resolve(JSObject().apply { put("abi", abi) })
+    }
+
+    @PluginMethod
+    fun installApkFromUrl(call: PluginCall) {
+        val urlString = call.getString("url")?.trim()
+        if (urlString.isNullOrEmpty() || !urlString.startsWith("https://")) {
+            call.resolve(JSObject().apply {
+                put("ok", false)
+                put("message", "A valid HTTPS APK URL is required")
+            })
+            return
+        }
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !context.packageManager.canRequestPackageInstalls()) {
+            activity.runOnUiThread {
+                try {
+                    val permIntent = Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES).apply {
+                        data = Uri.parse("package:${context.packageName}")
+                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    }
+                    context.startActivity(permIntent)
+                } catch (e: Exception) {
+                    Log.w(TAG, "Could not open unknown app sources settings", e)
+                }
+                call.resolve(JSObject().apply {
+                    put("ok", false)
+                    put("needsPermission", true)
+                    put("message", "Allow Creelbox to install unknown apps, then tap Install again.")
+                })
+            }
+            return
+        }
+
+        executor.execute {
+            val apkFile = File(context.cacheDir, "creelbox-update.apk")
+            try {
+                val conn = (URL(urlString).openConnection() as HttpURLConnection).apply {
+                    connectTimeout = 15_000
+                    readTimeout = 30_000
+                    instanceFollowRedirects = true
+                }
+                conn.connect()
+                if (conn.responseCode !in 200..299) {
+                    throw IllegalStateException("HTTP ${conn.responseCode} downloading update")
+                }
+                val total = conn.contentLengthLong
+                var downloaded = 0L
+                val startMs = System.currentTimeMillis()
+                var lastEmit = 0L
+
+                conn.inputStream.use { input ->
+                    FileOutputStream(apkFile).use { output ->
+                        val buf = ByteArray(64 * 1024)
+                        while (true) {
+                            val read = input.read(buf)
+                            if (read <= 0) break
+                            output.write(buf, 0, read)
+                            downloaded += read
+                            val now = System.currentTimeMillis()
+                            if (now - lastEmit >= 200L) {
+                                lastEmit = now
+                                val elapsedSec = ((now - startMs).coerceAtLeast(1L)) / 1000.0
+                                val bps = (downloaded / elapsedSec).toLong()
+                                val pct = if (total > 0L) ((downloaded * 100.0) / total) else 0.0
+                                notifyListeners("updateProgress", JSObject().apply {
+                                    put("percent", pct)
+                                    put("bytesPerSecond", bps)
+                                    put("transferred", downloaded)
+                                    put("total", if (total > 0L) total else downloaded)
+                                })
+                            }
+                        }
+                    }
+                }
+                conn.disconnect()
+
+                val contentUri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", apkFile)
+                activity.runOnUiThread {
+                    val installIntent = Intent(Intent.ACTION_VIEW).apply {
+                        setDataAndType(contentUri, "application/vnd.android.package-archive")
+                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+                    }
+                    context.startActivity(installIntent)
+                    call.resolve(JSObject().apply { put("ok", true) })
+                }
+            } catch (e: Exception) {
+                Log.e(TAG, "installApkFromUrl failed", e)
+                apkFile.delete()
+                call.resolve(JSObject().apply {
+                    put("ok", false)
+                    put("message", e.message ?: "Failed to download update APK")
+                })
+            }
+        }
+    }
+
+    @PluginMethod
+    fun saveDiagnostics(call: PluginCall) {
+        val extraSummary = call.getString("summary") ?: ""
+        executor.execute {
+            val stamp = SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(Date())
+            val filename = "creelbox-diagnostics-$stamp.txt"
+            val tempFile = File(context.cacheDir, filename)
+            try {
+                val logcatLines = try {
+                    val proc = ProcessBuilder("logcat", "-d", "-t", "200", "-s", "CreelboxEngine", "CreelboxExplore", "CreelboxInsets", "CreelboxDownloadService", "AndroidRuntime")
+                        .redirectErrorStream(true)
+                        .start()
+                    proc.inputStream.bufferedReader().readText()
+                } catch (_: Exception) {
+                    "(logcat unavailable)"
+                }
+
+                val report = buildString {
+                    appendLine("Creelbox Android Diagnostics")
+                    appendLine("Timestamp: $stamp")
+                    appendLine("Device: ${Build.MANUFACTURER} ${Build.MODEL} (Android ${Build.VERSION.RELEASE}, SDK ${Build.VERSION.SDK_INT})")
+                    appendLine("ABIs: ${Build.SUPPORTED_ABIS.joinToString(", ")}")
+                    if (extraSummary.isNotBlank()) {
+                        appendLine()
+                        appendLine(extraSummary)
+                    }
+                    appendLine()
+                    appendLine("--- Recent Logs ---")
+                    appendLine(logcatLines)
+                }
+                tempFile.writeText(report)
+                val saved = copyToPublicDownloads(tempFile, filename, "text/plain", "Creelbox")
+                call.resolve(JSObject().apply {
+                    put("ok", true)
+                    put("savedUri", saved.first)
+                    put("savedPath", saved.second)
+                })
+            } catch (e: Exception) {
+                Log.e(TAG, "saveDiagnostics failed", e)
+                call.resolve(JSObject().apply {
+                    put("ok", false)
+                    put("message", e.message ?: "Failed to save diagnostics")
+                })
+            } finally {
+                tempFile.delete()
             }
         }
     }

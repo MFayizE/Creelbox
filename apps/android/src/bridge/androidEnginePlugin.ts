@@ -36,14 +36,18 @@ export interface CreelboxEnginePlugin {
 	warmUp(): Promise<NativeWarmUpResult>
 	requestNotificationPermission(): Promise<{granted: boolean; requested?: boolean}>
 	getNetworkInfo(): Promise<{connected: boolean; metered: boolean}>
+	getDeviceAbi(): Promise<{abi: string}>
 	chooseFolder(): Promise<{cancelled: boolean; treeUri?: string; displayName?: string}>
 	probe(options: {url: string; playlistMode?: string; jobId?: string}): Promise<{json: string}>
 	startDownload(options: {jobId: string; url: string; formatSelector?: string; audioOnly?: boolean; subfolder?: string; treeUri?: string; title?: string; maxHeight?: number}): Promise<NativeDownloadResult>
 	cancelJob(options: {jobId: string}): Promise<void>
 	openDownloadsFolder(options?: {treeUri?: string}): Promise<{opened: boolean}>
 	openSavedUri(options: {uri: string; mimeType?: string}): Promise<{opened: boolean}>
+	installApkFromUrl(options: {url: string}): Promise<{ok: boolean; needsPermission?: boolean; message?: string}>
+	saveDiagnostics(options: {summary?: string}): Promise<{ok: boolean; savedUri?: string; savedPath?: string; message?: string}>
 	addListener(eventName: 'downloadProgress', listenerFunc: (event: NativeDownloadProgressEvent) => void): Promise<PluginListenerHandle>
 	addListener(eventName: 'fgsTimeout', listenerFunc: (event: {timedOut: boolean}) => void): Promise<PluginListenerHandle>
+	addListener(eventName: 'updateProgress', listenerFunc: (event: {percent: number; bytesPerSecond: number; transferred: number; total: number}) => void): Promise<PluginListenerHandle>
 }
 
 export const CreelboxEngine = registerPlugin<CreelboxEnginePlugin>('CreelboxEngine')
