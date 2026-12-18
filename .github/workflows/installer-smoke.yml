@@ -120,7 +120,7 @@ jobs:
         shell: bash
         run: |
           echo "::warning::Windows Defender flagged the packed output or the pinned FFmpeg package for ${GITHUB_REF_NAME}. The release was NOT blocked. Verify the binaries; if FFmpeg is flagged, approve a clean package (dev-docs/ffmpeg-packages.md)."
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: installer
           path: |
@@ -264,7 +264,7 @@ jobs:
 
       - name: Upload crash dumps + analysis
         if: failure()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: crash-dump-cold
           path: ${{ runner.temp }}/CrashDumps/
@@ -272,7 +272,7 @@ jobs:
 
       - name: Upload runtime smoke logs
         if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: runtime-smoke-logs
           path: |
@@ -315,7 +315,7 @@ jobs:
 
       - name: Upload crash dumps on failure
         if: failure()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: crash-dump-cycle
           path: ${{ runner.temp }}/CrashDumps/
