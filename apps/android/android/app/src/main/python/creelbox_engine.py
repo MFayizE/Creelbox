@@ -220,9 +220,9 @@ def _js_runtime_opts(qjs_path: str | None) -> dict[str, Any]:
     return opts
 
 
-def _is_youtube_bot_check(exc: Exception) -> bool:
+def _should_retry_youtube_client(exc: Exception) -> bool:
     msg = str(exc).lower()
-    return "confirm you" in msg and "not a bot" in msg
+    return ("confirm you" in msg and "not a bot" in msg) or "403" in msg or "forbidden" in msg
 
 
 def _normalize_url(url: str) -> str:
@@ -234,22 +234,11 @@ def _normalize_url(url: str) -> str:
     return trimmed
 
 
-_YT_FAST_EXTRACTOR_ARGS: dict[str, Any] = {
-    "youtube": {
-        "player_client": ["android_vr", "web"],
-    }
-}
-
 _YT_FALLBACK_EXTRACTOR_ARGS: dict[str, Any] = {
     "youtube": {
-        "player_client": ["tv_embedded", "ios", "mweb", "web"],
+        "player_client": ["tv_embedded", "ios", "mweb", "android_vr"],
     }
 }
-
-
-def _is_youtube_url(url: str) -> bool:
-    host = (urllib.parse.urlparse(url).hostname or "").lower()
-    return "youtube.com" in host or host == "youtu.be"
 
 
 def probe(
@@ -295,7 +284,7 @@ def probe(
             with yt_dlp.YoutubeDL(ydl_opts) as ydl:
                 info = ydl.extract_info(url, download=False)
         except Exception as first_exc:
-            if _is_youtube_bot_check(first_exc) and not cookiefile:
+            if _should_retry_youtube_client(first_exc) and not cookiefile:
                 fallback_opts = {**ydl_opts, "extractor_args": _YT_FALLBACK_EXTRACTOR_ARGS}
                 with yt_dlp.YoutubeDL(fallback_opts) as ydl_fb:
                     info = ydl_fb.extract_info(url, download=False)
@@ -613,9 +602,6 @@ def download(
     }
     if cookiefile and os.path.isfile(cookiefile):
         base_opts["cookiefile"] = cookiefile
-    elif _is_youtube_url(url):
-        # android_vr avoids downloading/evaluating YouTube's 2MB base.js in QuickJS, cutting start latency ~4x
-        base_opts["extractor_args"] = _YT_FAST_EXTRACTOR_ARGS
     parsed_sub_langs = [lang.strip() for lang in (subtitle_langs or "").split(",") if lang.strip()]
 
     try:
@@ -630,7 +616,7 @@ def download(
                 with yt_dlp.YoutubeDL({**active_opts, "skip_download": True}) as probe_ydl:
                     extracted = probe_ydl.extract_info(url, download=False)
             except Exception as first_exc:
-                if _is_youtube_bot_check(first_exc) and not cookiefile:
+                if _should_retry_youtube_client(first_exc) and not cookiefile:
                     active_opts = {**base_opts, "extractor_args": _YT_FALLBACK_EXTRACTOR_ARGS}
                     with yt_dlp.YoutubeDL({**active_opts, "skip_download": True}) as probe_ydl_fb:
                         extracted = probe_ydl_fb.extract_info(url, download=False)
@@ -742,7 +728,7 @@ def download(
                 info = ydl.extract_info(url, download=True)
                 prepared_name = ydl.prepare_filename(info) if isinstance(info, dict) else ""
         except Exception as first_exc:
-            if _is_youtube_bot_check(first_exc) and not cookiefile:
+            if _should_retry_youtube_client(first_exc) and not cookiefile:
                 fb_opts = {**ydl_opts, "extractor_args": _YT_FALLBACK_EXTRACTOR_ARGS}
                 with yt_dlp.YoutubeDL(fb_opts) as ydl_fb:
                     info = ydl_fb.extract_info(url, download=True)

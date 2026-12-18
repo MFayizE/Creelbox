@@ -244,7 +244,7 @@ export function InteractiveSheet({url, initialProbe, saveFolderLabel, defaultOpt
 					{/* Step: Playlist Videos Checklist */}
 					{step === 'videos' && isPlaylist && probeResult?.kind === 'playlist' ? (
 						<>
-							<div className="cb-card" style={{padding: '12px 14px', gap: '8px'}}>
+							<div className="cb-card" style={{padding: '12px 14px', gap: '8px', flexShrink: 0}}>
 								<div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px'}}>
 									<div style={{minWidth: 0}}>
 										<div style={{fontSize: '14.5px', fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'}}>{probeResult.playlistTitle}</div>
