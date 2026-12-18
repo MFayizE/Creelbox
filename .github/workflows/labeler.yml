@@ -1,10 +1,12 @@
 name: Labeler
 
-# pull_request_target so fork and Dependabot PRs get a token that can add
-# labels. It checks out nothing from the PR: the action reads only the changed
-# file list and the config on the base branch.
+# pull_request, not pull_request_target: GitHub blocks pull_request_target on
+# public repositories by default (every run was a startup_failure). On
+# pull_request, fork PRs get a read-only token that cannot add labels, so the
+# job skips them instead of failing. Dependabot PRs get the same read-only
+# token and are skipped too; Dependabot labels its own PRs.
 on:
-  pull_request_target:
+  pull_request:
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
@@ -14,6 +16,7 @@ permissions:
 
 jobs:
   label:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     # issues: write lets the action create a configured label that does not
     # exist yet (tests, i18n) instead of failing the run.
