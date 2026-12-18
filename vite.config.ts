@@ -51,7 +51,7 @@ const CHECK_GATES = process.env.CHECK_TESTS_SEPARATELY === '1' ? QUALITY_GATES.f
 // plus --deny-warnings, which `vp check` cannot take. Type-aware rules resolve
 // ytdlp-errors through its built types, so build it first. README sources are
 // skipped: readme-src is rebuilt by its own rule.
-const STAGED_CHECK = `bash -lc 'set -e; args=(); for f in "$@"; do case "$f" in */readme-src/*|readme-src/*) ;; *) args+=("$f");; esac; done; if [ \${#args[@]} -eq 0 ]; then exit 0; fi; bun run errors:build; vp fmt --no-error-on-unmatched-pattern "\${args[@]}"; vp lint --fix --deny-warnings "\${args[@]}"' --`
+const STAGED_CHECK = `bash -lc 'set -e; fmt_args=(); lint_args=(); for f in "$@"; do case "$f" in */readme-src/*|readme-src/*) ;; */apps/android/*|apps/android/*) fmt_args+=("$f");; *) fmt_args+=("$f"); lint_args+=("$f");; esac; done; if [ \${#fmt_args[@]} -eq 0 ]; then exit 0; fi; vp fmt --no-error-on-unmatched-pattern "\${fmt_args[@]}"; if [ \${#lint_args[@]} -gt 0 ]; then bun run errors:build; vp lint --fix --deny-warnings "\${lint_args[@]}"; fi' --`
 
 export default defineConfig({
 	test: {
@@ -108,7 +108,10 @@ export default defineConfig({
 			'**/*.json5',
 			'skills-lock.json',
 			// Captured yt-dlp probes (`bun run probe-sources:capture`): one format per line, as written.
-			'src/renderer/src/dev/probeSources/*.json'
+			'src/renderer/src/dev/probeSources/*.json',
+			'apps/android/android/**',
+			'apps/android/dist/**',
+			'apps/android/node_modules/**'
 		]
 	},
 	lint: {
@@ -134,7 +137,9 @@ export default defineConfig({
 			'workers/**/.wrangler/**',
 			'workers/**/src/worker-configuration.d.ts',
 			// Bundled from workers/feedback-viewer/src/viewer.ts by wrangler's build step.
-			'workers/feedback-viewer/public/creelbox/admin/feedback/viewer.js'
+			'workers/feedback-viewer/public/creelbox/admin/feedback/viewer.js',
+			// Android app owns its own Capacitor dependencies and typecheck/lint gate in android-ci.yml.
+			'apps/android/**'
 		],
 		jsPlugins: [
 			{name: 'react-hooks-js', specifier: 'eslint-plugin-react-hooks'},

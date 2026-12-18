@@ -1,0 +1,1 @@
+**Creelbox for Android.** Pull links, browse sites in Explore with automatic media detection, download HD video and audio in the background with saved profiles, and update yt-dlp directly on Android devices.

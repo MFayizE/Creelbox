@@ -2,12 +2,11 @@ import {useEffect, useState, type ReactNode} from 'react'
 import {Minus, Square, Minimize2, X} from 'lucide-react'
 import {useTranslation} from 'react-i18next'
 import {cn} from '@renderer/lib/utils.js'
+import {isAndroidHost} from '@renderer/lib/platform.js'
 import appIcon from '@renderer/assets/App-icon-HQ.png'
 
 const drag: React.CSSProperties = {WebkitAppRegion: 'drag'} as React.CSSProperties
 const noDrag: React.CSSProperties = {WebkitAppRegion: 'no-drag'} as React.CSSProperties
-
-const isMac = window.platform === 'darwin'
 
 function WinLinuxControls({isMaximized}: {isMaximized: boolean}): ReactNode {
 	const {t} = useTranslation()
@@ -27,12 +26,17 @@ function WinLinuxControls({isMaximized}: {isMaximized: boolean}): ReactNode {
 }
 
 export function TitleBar(): ReactNode {
+	const android = isAndroidHost()
+	const isMac = window.platform === 'darwin'
 	const [isMaximized, setIsMaximized] = useState(false)
 
 	useEffect(() => {
+		if (android) return undefined
 		void window.appApi.window.isMaximized().then(setIsMaximized)
 		return window.appApi.window.onMaximizedChange(setIsMaximized)
-	}, [])
+	}, [android])
+
+	if (android) return null
 
 	return (
 		<div className={cn('chrome-glass flex h-9 shrink-0 select-none items-center border-b border-border', isMac ? 'pl-0 pr-2' : 'pl-4 pr-0')} style={drag} data-testid="title-bar">

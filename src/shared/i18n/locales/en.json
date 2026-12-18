@@ -817,6 +817,10 @@
 		"whyTitle": "Why the profile picked this"
 	},
 	"settings": {
+		"androidWifiOnly": {
+			"description": "Pause downloads on metered cellular data and resume automatically on Wi-Fi.",
+			"label": "Download on Wi-Fi only"
+		},
 		"appearance": {
 			"aboutDesc": "Version and licence, sharing, and telling us what is wrong.",
 			"language": "Language",

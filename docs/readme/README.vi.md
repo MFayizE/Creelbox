@@ -10,7 +10,7 @@
 
 **Không quảng cáo. Không tài khoản. Không chào mời nâng cấp. Không có gì rời khỏi máy của bạn ngoại trừ chính tệp tải xuống.**
 
-[![Phiên bản](https://img.shields.io/github/v/release/MFayizE/creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/creelbox/releases/latest) [![Build](https://img.shields.io/github/actions/workflow/status/MFayizE/creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/creelbox/actions/workflows/release.yml) [![Trang web](https://img.shields.io/badge/Website-creelbox-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox/) ![Nền tảng](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Giấy phép](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Ngôn ngữ](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![Phiên bản](https://img.shields.io/github/v/release/MFayizE/creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/creelbox/releases/latest) [![Build](https://img.shields.io/github/actions/workflow/status/MFayizE/creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/creelbox/actions/workflows/release.yml) [![Trang web](https://img.shields.io/badge/Website-creelbox-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox/) ![Nền tảng](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android-A7FF00?labelColor=071B18) [![Giấy phép](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Ngôn ngữ](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
 [**Trang web ↗**](https://mfayize.github.io/creelbox/) &nbsp;·&nbsp; [**↓ Cài đặt Creelbox**](#install) &nbsp;·&nbsp; [Khám phá các màn hình](#the-four-screens) &nbsp;·&nbsp; [Build từ mã nguồn](#under-the-hood) &nbsp;·&nbsp; [Báo cáo sự cố](https://github.com/MFayizE/creelbox/issues)
 
@@ -114,6 +114,31 @@
 
 </details>
 
+## <a id="android"></a>Creelbox for Android
+
+Native mobile experience for **Android 8.0+** — built with Capacitor, embedded `yt-dlp` + QuickJS-ng, lossless on-device `MediaMuxer` HD merging, Share Sheet intake (`Share → Creelbox`), built-in ad-free Explore browser with live page link detection, SAF save folder picker, and background foreground-service downloads.
+
+<table>
+  <tr>
+    <td width="25%" align="center" valign="top">
+      <img src="../../build/screenshots/android/android-pull.png" alt="Pull & Quick Profiles" /><br/>
+      <sub><strong>Pull & Quick Profiles</strong></sub>
+    </td>
+    <td width="25%" align="center" valign="top">
+      <img src="../../build/screenshots/android/android-explore.png" alt="Explore & Live Sniffer" /><br/>
+      <sub><strong>Explore & Live Sniffer</strong></sub>
+    </td>
+    <td width="25%" align="center" valign="top">
+      <img src="../../build/screenshots/android/android-downloads.png" alt="Downloads & Live Progress" /><br/>
+      <sub><strong>Downloads & Live Progress</strong></sub>
+    </td>
+    <td width="25%" align="center" valign="top">
+      <img src="../../build/screenshots/android/android-profiles.png" alt="Custom Profiles" /><br/>
+      <sub><strong>Custom Profiles</strong></sub>
+    </td>
+  </tr>
+</table>
+
 ## <a id="what-it-can-fetch"></a>Những gì ứng dụng có thể lấy
 
 | 🎬 Hình ảnh và âm thanh | 🎯 Chọn nội dung cần tải | 📁 Nơi lưu trữ |
@@ -133,6 +158,7 @@ Creelbox tải xuống từ **YouTube** và **hơn 2.000 trang web video, âm th
 | **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Trình cài đặt NSIS tiêu chuẩn (`Setup.exe`) hoặc bản Portable không cần cài đặt (`.exe`). |
 | **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Kéo vào `Applications` (Apple Silicon & Intel) hoặc cài đặt qua Homebrew cask. |
 | **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), gói Flatpak hoặc tệp lưu trữ `.tar.gz` portable. |
+| **Android** | [![Android APK](https://img.shields.io/badge/Android-APK%20(arm64%20%2F%20universal)-3DDC84?style=for-the-badge&logo=android&logoColor=black)](https://github.com/MFayizE/creelbox/releases) | Android 8.0+ ABI-split APKs (`arm64-v8a`, `x86_64`, or `universal`) with in-app updater. |
 | **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/SHA256SUMS) | [**Tải phiên bản mới nhất**](https://github.com/MFayizE/creelbox/releases/latest) |
 
 <details>

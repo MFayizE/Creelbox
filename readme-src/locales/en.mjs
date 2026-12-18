@@ -88,7 +88,7 @@ export const en = {
   hero_banner_line1: "Paste a link,",
   hero_banner_line2: "or just browse.",
 
-  title: "**The universal desktop video downloader** for YouTube and 2,000+ other sites — with a real browser built in.<br />Free, open source, and yours to keep on **Windows, macOS, and Linux**.",
+  title: "**The universal video downloader** for YouTube and 2,000+ other sites — with a real browser built in.<br />Free, open source, and yours to keep on **Windows, macOS, Linux, and Android**.",
   tagline: "No ads. No accounts. No upsell. Nothing leaves your machine but the download itself.",
 
   read_in_label: "Read in:",
@@ -147,6 +147,13 @@ export const en = {
   shot_per_item_cap: "Per-item playlist profile overrides",
   shot_themes_cap: "Dark & Light themes",
 
+  android_h2: "Creelbox for Android",
+  android_intro: "Native mobile experience for **Android 8.0+** — built with Capacitor, embedded `yt-dlp` + QuickJS-ng, lossless on-device `MediaMuxer` HD merging, Share Sheet intake (`Share → Creelbox`), built-in ad-free Explore browser with live page link detection, SAF save folder picker, and background foreground-service downloads.",
+  android_shot_pull: "Pull & Quick Profiles",
+  android_shot_explore: "Explore & Live Sniffer",
+  android_shot_downloads: "Downloads & Live Progress",
+  android_shot_profiles: "Custom Profiles",
+
   can_h2: "What it can fetch",
   can_quality_h3: "Picture and sound",
   can_quality_summary: "• Up to **8K (4320p) / 4K HDR10** at 60 fps or compact 480p–720p<br/>• **Best picture (AV1 · VP9)** or **Smart TV (MP4 · H.264)**<br/>• Skips YouTube **AI-upscaled** streams by default<br/>• Compatible stereo, **Surround / Dolby** audio & multi-language tracks<br/>• **Audio only** (kept as-is or MP3, M4A, Opus, WAV, FLAC) & subtitles only",
@@ -174,7 +181,7 @@ export const en = {
   sites_line: "Creelbox downloads from **YouTube** and **2,000+ other video, audio, and broadcast sites** — including Vimeo, Twitch, SoundCloud, Bandcamp, Reddit, Dailymotion, and PeerTube. Powered by runtime-managed `yt-dlp` and `FFmpeg` engines that update automatically inside the app with zero command-line setup.",
 
   dl_h2: "Install",
-  dl_requirements: "**Requirements:** Windows 10/11 (x64) \u00b7 macOS 13+ (Apple Silicon & Intel) \u00b7 Linux (AppImage, Flatpak or tar.gz) \u2014 no Python, FFmpeg, or CLI tools required.",
+  dl_requirements: "**Requirements:** Windows 10/11 (x64) \u00b7 macOS 13+ (Apple Silicon & Intel) \u00b7 Linux (AppImage, Flatpak or tar.gz) \u00b7 Android 8.0+ (APK) \u2014 no Python, FFmpeg, or CLI tools required.",
   dl_oneline_note: "The installer script picks the right build for your machine and puts it on your PATH.",
   dl_platform_col: "Platform",
   dl_format_col: "Download",
@@ -182,6 +189,7 @@ export const en = {
   dl_win_package_note: "Standard NSIS installer (`Setup.exe`) or zero-install Portable (`.exe`).",
   dl_mac_package_note: "Drag to `Applications` (Apple Silicon & Intel), or install via Homebrew cask.",
   dl_linux_package_note: "AppImage (`chmod +x`), Flatpak bundle, or portable `.tar.gz` archive.",
+  dl_android_package_note: "Android 8.0+ ABI-split APKs (`arm64-v8a`, `x86_64`, or `universal`) with in-app updater.",
   dl_cli_summary: "Homebrew & one-line shell installer commands",
   dl_grab: "Get the latest release",
   dl_win_first_h3: "Windows: first launch",

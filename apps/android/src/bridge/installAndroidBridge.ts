@@ -1,0 +1,769 @@
+import {Network} from '@capacitor/network'
+import {fail, ok, type Result} from '@shared/result.js'
+import {QUEUE_STATUS, STATUS_KEY} from '@shared/schemas.js'
+import {admitAgainstLive, canApplyQueueActionToItem} from '@shared/queueActions.js'
+import {illegalTransition, transition, type QueueEvent} from '@shared/queueTransition.js'
+import {requestedSubtitles, requestFetchesAuto} from '@shared/subtitleTracks.js'
+import type {AppSettings, ProbeError, ProbeResult, QueueActionSkippedItem, QueueItem, QueueSchedulerEventPayload, QueueSnapshotPayload, QueueTransferEventPayload, QueueTransferSample} from '@shared/types.js'
+import type {AppApi, SettingsPatch} from '@shared/api.js'
+import {installBrowserMock} from '@renderer/browserMock.js'
+import {createIntakeMock} from '@renderer/dev/intakeMock.js'
+import type {SharedIntentPayload} from './insetsPlugin.js'
+import {CreelboxEngine, isNativeAndroidEngineAvailable, parseNativeProbeJson, type NativeDownloadProgressEvent} from './androidEnginePlugin.js'
+import {createNativeExploreApi, isNativeAndroidExploreAvailable} from './androidExplorePlugin.js'
+import {createNativeAndroidUpdater} from './androidUpdater.js'
+
+declare const __CREELBOX_ANDROID_VERSION__: string
+
+const SETTINGS_STORAGE_KEY = 'creelbox:android:settings:v1'
+const QUEUE_STORAGE_KEY = 'creelbox:android:queue:v1'
+const SAF_FOLDER_STORAGE_KEY = 'creelbox:android:saf-folder:v1'
+const WIFI_ONLY_STORAGE_KEY = 'creelbox:android:wifi-only:v1'
+const openedLinkListeners = new Set<(url: string) => void>()
+const pendingIncomingUrls: string[] = []
+
+interface PersistedSafFolder {
+	treeUri: string
+	displayName: string
+}
+
+function readPersistedSafFolder(): PersistedSafFolder | null {
+	try {
+		const raw = window.localStorage.getItem(SAF_FOLDER_STORAGE_KEY)
+		if (!raw) return null
+		const parsed: unknown = JSON.parse(raw)
+		if (typeof parsed !== 'object' || parsed === null) return null
+		const rec = parsed as Record<string, unknown>
+		if (typeof rec.treeUri === 'string' && rec.treeUri.length > 0 && typeof rec.displayName === 'string') {
+			return {treeUri: rec.treeUri, displayName: rec.displayName}
+		}
+		return null
+	} catch {
+		return null
+	}
+}
+
+function savePersistedSafFolder(folder: PersistedSafFolder | null): void {
+	try {
+		if (!folder) {
+			window.localStorage.removeItem(SAF_FOLDER_STORAGE_KEY)
+			return
+		}
+		window.localStorage.setItem(SAF_FOLDER_STORAGE_KEY, JSON.stringify(folder))
+	} catch {
+		// Ignore quota errors
+	}
+}
+
+function isWifiOnlyEnabled(): boolean {
+	try {
+		return window.localStorage.getItem(WIFI_ONLY_STORAGE_KEY) === 'true'
+	} catch {
+		return false
+	}
+}
+
+function readPersistedQueue(): QueueItem[] {
+	try {
+		const raw = window.localStorage.getItem(QUEUE_STORAGE_KEY)
+		if (!raw) return []
+		const parsed: unknown = JSON.parse(raw)
+		if (!Array.isArray(parsed)) return []
+		// Crash recovery: any item that was `running` when Android killed the process
+		// resumes safely as `paused-active` rather than looking stuck.
+		return (parsed as QueueItem[]).map(item => (item.status === QUEUE_STATUS.running ? {...item, status: QUEUE_STATUS.pausedActive, progressDetail: 'Paused after app restart'} : item))
+	} catch {
+		return []
+	}
+}
+
+let persistQueueTimer: number | null = null
+let pendingPersistItems: readonly QueueItem[] | null = null
+
+function flushPersistedQueue(): void {
+	if (persistQueueTimer !== null) {
+		window.clearTimeout(persistQueueTimer)
+		persistQueueTimer = null
+	}
+	if (!pendingPersistItems) return
+	const snapshot = pendingPersistItems
+	pendingPersistItems = null
+	try {
+		window.localStorage.setItem(QUEUE_STORAGE_KEY, JSON.stringify(snapshot.slice(0, 150)))
+	} catch {
+		// Ignore quota errors
+	}
+}
+
+function savePersistedQueue(items: readonly QueueItem[], immediate = true): void {
+	pendingPersistItems = items
+	if (immediate) {
+		flushPersistedQueue()
+		return
+	}
+	if (persistQueueTimer !== null) return
+	persistQueueTimer = window.setTimeout(() => {
+		persistQueueTimer = null
+		flushPersistedQueue()
+	}, 600)
+}
+
+if (typeof window !== 'undefined') {
+	window.addEventListener('pagehide', flushPersistedQueue)
+	document.addEventListener('visibilitychange', () => {
+		if (document.visibilityState === 'hidden') flushPersistedQueue()
+	})
+}
+
+function resolveMaxHeightFromJob(job: QueueItem['job']): number | undefined {
+	if (job.kind === 'ranged-format' && job.intent.kind !== 'audio-only') {
+		const tier = job.intent.tier
+		if (tier === 'best') return undefined
+		const n = Number(tier)
+		return Number.isFinite(n) && n > 0 ? n : undefined
+	}
+	return undefined
+}
+
+export function dispatchIncomingAndroidUrl(payload: SharedIntentPayload): void {
+	const raw = payload.url.trim()
+	if (!raw) return
+	if (openedLinkListeners.size === 0) {
+		pendingIncomingUrls.push(raw)
+		return
+	}
+	for (const listener of openedLinkListeners) {
+		listener(raw)
+	}
+}
+
+function readPersistedSettings(): Partial<AppSettings> | null {
+	try {
+		const raw = window.localStorage.getItem(SETTINGS_STORAGE_KEY)
+		if (!raw) return null
+		const parsed: unknown = JSON.parse(raw)
+		return typeof parsed === 'object' && parsed !== null ? parsed : null
+	} catch {
+		return null
+	}
+}
+
+function savePersistedSettings(settings: AppSettings): void {
+	try {
+		window.localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings))
+	} catch {
+		// Ignore storage quota errors
+	}
+}
+
+function createNativeAndroidOverrides(baseApi: AppApi): AppApi {
+	const queueItems: QueueItem[] = readPersistedQueue()
+	const queueItemById = new Map<string, QueueItem>(queueItems.map(item => [item.id, item]))
+	const jobLogsById = new Map<string, string[]>()
+	const appendJobLog = (jobId: string, line: string): void => {
+		const list = jobLogsById.get(jobId) ?? []
+		const ts = new Date().toLocaleTimeString([], {hour12: false})
+		list.push(`[${ts}] ${line}`)
+		if (list.length > 80) list.shift()
+		jobLogsById.set(jobId, list)
+	}
+	const formatSpeedMb = (bps?: number): string => (bps && bps > 0 ? `${(bps / (1024 * 1024)).toFixed(1)} MB/s` : '')
+	const formatSizeMb = (bytes?: number | null): string => (bytes && bytes > 0 ? `${(bytes / (1024 * 1024)).toFixed(1)} MB` : '')
+	let safFolder: PersistedSafFolder | null = readPersistedSafFolder()
+	let schedulerPaused = false
+	let pausedByNetwork = false
+	let activeItemId: string | null = null
+	let notifPrompted = false
+	let activeTransfer: Record<string, QueueTransferSample> = {}
+	let activeProbeJobId: string | null = null
+
+	const snapshotListeners = new Set<(payload: QueueSnapshotPayload) => void>()
+	const addedListeners = new Set<(payload: {items: QueueItem[]; atIdx: number}) => void>()
+	const updatedListeners = new Set<(payload: {item: QueueItem}) => void>()
+	const removedListeners = new Set<(payload: {itemId: string}) => void>()
+	const schedulerListeners = new Set<(payload: QueueSchedulerEventPayload) => void>()
+	const transferListeners = new Set<(payload: QueueTransferEventPayload) => void>()
+
+	const emitUpdated = (item: QueueItem): void => {
+		for (const listener of updatedListeners) listener({item})
+	}
+	const emitTransfer = (): void => {
+		const payload: QueueTransferEventPayload = {items: {...activeTransfer}}
+		for (const listener of transferListeners) listener(payload)
+	}
+	const setQueueItem = (nextItem: QueueItem, immediatePersist = true): void => {
+		const idx = queueItems.findIndex(i => i.id === nextItem.id)
+		if (idx < 0) return
+		queueItems[idx] = nextItem
+		queueItemById.set(nextItem.id, nextItem)
+		savePersistedQueue(queueItems, immediatePersist)
+		emitUpdated(nextItem)
+	}
+	const removeQueueItem = (itemId: string): void => {
+		const idx = queueItems.findIndex(i => i.id === itemId)
+		if (idx < 0) return
+		queueItems.splice(idx, 1)
+		queueItemById.delete(itemId)
+		savePersistedQueue(queueItems)
+		for (const listener of removedListeners) listener({itemId})
+	}
+	const isPlaceholder = (item: QueueItem): boolean => item.status === QUEUE_STATUS.probing || item.status === QUEUE_STATUS.needsChoice
+
+	const applyProbeStageEvent = (itemId: string, evt: QueueEvent): Promise<Result<void>> => {
+		const item = queueItemById.get(itemId)
+		if (!item || illegalTransition(item, evt)) return Promise.resolve(fail({code: 'validation', message: `${evt.kind} is a stale signal`}))
+		setQueueItem(transition(item, evt))
+		return Promise.resolve(ok(undefined))
+	}
+
+	// Listen to real Chaquopy yt-dlp download progress ticks
+	void CreelboxEngine.addListener('downloadProgress', (evt: NativeDownloadProgressEvent) => {
+		const current = queueItemById.get(evt.jobId)
+		if (!current || current.status !== QUEUE_STATUS.running) return
+		const isPreparing = evt.status === 'preparing'
+		const isSaving = evt.status === 'saving'
+		const speedStr = formatSpeedMb(evt.speedBps)
+		const dlStr = formatSizeMb(evt.downloadedBytes)
+		const totStr = formatSizeMb(evt.totalBytes)
+		const parts = [`${Math.round(evt.percent)}%`]
+		if (speedStr) parts.push(speedStr)
+		if (dlStr && totStr) parts.push(`${dlStr} / ${totStr}`)
+		else if (dlStr) parts.push(dlStr)
+		const detail = isPreparing ? 'Fetching stream…' : isSaving ? 'Merging & saving to folder…' : parts.join(' · ')
+		const nextTitle = evt.title && evt.title.trim().length > 0 ? evt.title.trim() : current.title
+		const nextThumb = evt.thumbnail && evt.thumbnail.trim().length > 0 ? evt.thumbnail.trim() : current.thumbnail
+		if (evt.title && evt.title.trim().length > 0) appendJobLog(evt.jobId, `Metadata: ${evt.title.trim()}`)
+		if (isSaving) appendJobLog(evt.jobId, 'Merging HD tracks & writing to storage…')
+		setQueueItem({...current, title: nextTitle, thumbnail: nextThumb, progressPercent: isPreparing ? 0 : evt.percent, progressDetail: detail, lastStatus: {key: isSaving ? STATUS_KEY.movingFiles : STATUS_KEY.startingYtdlp}}, false)
+		if (evt.speedBps && evt.speedBps > 0 && !isSaving) {
+			activeTransfer[evt.jobId] = {speedBps: evt.speedBps, etaSeconds: typeof evt.etaSeconds === 'number' ? evt.etaSeconds : undefined}
+		} else {
+			delete activeTransfer[evt.jobId]
+		}
+		emitTransfer()
+	})
+
+	void CreelboxEngine.addListener('fgsTimeout', () => {
+		schedulerPaused = true
+		for (const listener of schedulerListeners) listener({paused: true})
+		for (const item of queueItems) {
+			if (item.status === QUEUE_STATUS.running) {
+				setQueueItem({...item, status: QUEUE_STATUS.pausedActive, progressDetail: 'Paused after 6-hour background limit'})
+			}
+		}
+	})
+
+	void Network.addListener('networkStatusChange', status => {
+		if (!status.connected) {
+			if (activeItemId !== null || queueItems.some(item => item.status === QUEUE_STATUS.pending)) {
+				pausedByNetwork = true
+				for (const item of queueItems) {
+					if (item.status === QUEUE_STATUS.running) {
+						void CreelboxEngine.cancelJob({jobId: item.id})
+						setQueueItem({...item, status: QUEUE_STATUS.pausedActive, progressDetail: 'Waiting for internet connection…'})
+					} else if (item.status === QUEUE_STATUS.pending) {
+						setQueueItem({...item, status: QUEUE_STATUS.pausedHeld, progressDetail: 'Waiting for internet connection…'})
+					}
+				}
+			}
+			return
+		}
+		if (pausedByNetwork) {
+			void CreelboxEngine.getNetworkInfo()
+				.then(net => {
+					if (!net.connected) return
+					if (net.metered && isWifiOnlyEnabled()) return
+					pausedByNetwork = false
+					for (const item of queueItems) {
+						if (item.status === QUEUE_STATUS.pausedActive || item.status === QUEUE_STATUS.pausedHeld) {
+							setQueueItem({...item, status: QUEUE_STATUS.pending, progressDetail: null})
+						}
+					}
+					maybeStartNext()
+				})
+				.catch(() => undefined)
+		}
+	})
+
+	const maybeStartNext = (): void => {
+		if (activeItemId !== null || schedulerPaused) return
+		const next = queueItems.find(item => item.status === QUEUE_STATUS.pending)
+		if (!next) return
+		activeItemId = next.id
+		void runNativeDownload(next)
+	}
+
+	const runNativeDownload = async (item: QueueItem): Promise<void> => {
+		try {
+			const net = await CreelboxEngine.getNetworkInfo()
+			if (!net.connected) {
+				pausedByNetwork = true
+				setQueueItem({...item, status: QUEUE_STATUS.pausedHeld, progressDetail: 'Waiting for internet connection…'})
+				if (activeItemId === item.id) activeItemId = null
+				return
+			}
+			if (net.metered && isWifiOnlyEnabled()) {
+				pausedByNetwork = true
+				setQueueItem({...item, status: QUEUE_STATUS.pausedHeld, progressDetail: 'Waiting for Wi-Fi (metered data paused)'})
+				if (activeItemId === item.id) activeItemId = null
+				return
+			}
+		} catch {
+			// Proceed if network probe fails
+		}
+
+		setQueueItem({...item, status: QUEUE_STATUS.running, progressPercent: 0, progressDetail: 'Starting yt-dlp…', lastStatus: {key: STATUS_KEY.startingYtdlp}, error: null})
+
+		try {
+			if (!notifPrompted) {
+				notifPrompted = true
+				void CreelboxEngine.requestNotificationPermission()
+			}
+			const job = item.job
+			const audioOnly = job.kind === 'audio-convert' || (job.kind === 'ranged-format' && job.intent.kind === 'audio-only')
+			const formatSelector = job.kind === 'single-format' ? job.formatId : job.kind === 'audio-convert' ? (job.formatId ?? '') : job.kind === 'ranged-format' ? (job.formatSelector ?? '') : ''
+			const maxHeight = resolveMaxHeightFromJob(job)
+			const cookieFile = cachedSettings?.common.cookiesMode === 'file' && cachedSettings.common.cookiesPath ? cachedSettings.common.cookiesPath : undefined
+			const jobSubs = job.kind !== 'unresolved' ? job.subtitles : undefined
+			const subLanguages = jobSubs ? requestedSubtitles(jobSubs.request) : []
+			const subtitleLangs = subLanguages.length > 0 ? subLanguages.join(',') : undefined
+			const includeAutoSubs = jobSubs ? requestFetchesAuto(jobSubs.request) : false
+			const res = await CreelboxEngine.startDownload({jobId: item.id, url: item.url, formatSelector, audioOnly, subfolder: '', treeUri: safFolder?.treeUri, title: item.title, maxHeight, cookieFile, subtitleLangs, includeAutoSubs})
+
+			delete activeTransfer[item.id]
+			emitTransfer()
+
+			const latest = queueItemById.get(item.id)
+			if (!latest || latest.status === QUEUE_STATUS.cancelled || latest.status === QUEUE_STATUS.pausedActive) {
+				return
+			}
+
+			if (!res.ok) {
+				if (res.code === 'cancelled') {
+					setQueueItem({...latest, status: QUEUE_STATUS.cancelled, progressDetail: null, finishedAt: new Date().toISOString()})
+				} else {
+					setQueueItem({...latest, status: QUEUE_STATUS.error, progressDetail: null, finishedAt: new Date().toISOString(), error: {kind: 'unknown', raw: res.message ?? 'Download failed'}})
+				}
+				return
+			}
+
+			const now = new Date().toISOString()
+			const outputLabel = safFolder?.displayName ?? 'Downloads/Creelbox'
+			const savedPath = res.savedPath ?? res.savedUri ?? outputLabel
+			const fileName = res.filename ?? `${latest.title}.mp4`
+			const finalTitle = res.title && res.title.trim().length > 0 ? res.title.trim() : latest.title
+			const finalThumb = res.thumbnail && res.thumbnail.trim().length > 0 ? res.thumbnail.trim() : latest.thumbnail
+			appendJobLog(item.id, `Saved ${fileName} (${formatSizeMb(res.fileSize) || 'complete'}) -> ${outputLabel}`)
+			setQueueItem({
+				...latest,
+				title: finalTitle,
+				thumbnail: finalThumb,
+				status: QUEUE_STATUS.done,
+				progressPercent: 100,
+				progressDetail: null,
+				lastStatus: {key: STATUS_KEY.complete},
+				finishedAt: now,
+				outputDir: outputLabel,
+				artifacts: [{id: `${item.id}-media`, kind: 'media', path: res.savedUri ?? savedPath, fileName, sizeBytes: res.fileSize, discoveredAt: now}]
+			})
+		} catch (error) {
+			delete activeTransfer[item.id]
+			emitTransfer()
+			const latest = queueItemById.get(item.id)
+			if (latest && latest.status === QUEUE_STATUS.running) {
+				setQueueItem({...latest, status: QUEUE_STATUS.error, progressDetail: null, finishedAt: new Date().toISOString(), error: {kind: 'unknown', raw: error instanceof Error ? error.message : String(error)}})
+			}
+		} finally {
+			if (activeItemId === item.id) activeItemId = null
+			maybeStartNext()
+		}
+	}
+
+	const probeNative = async (input: Parameters<AppApi['downloads']['probe']>[0]): Promise<Result<ProbeResult, ProbeError>> => {
+		const jobId = input.ownerKey ?? `probe-${Date.now()}`
+		activeProbeJobId = jobId
+		try {
+			const cookieFile = cachedSettings?.common.cookiesMode === 'file' && cachedSettings.common.cookiesPath ? cachedSettings.common.cookiesPath : undefined
+			const raw = await CreelboxEngine.probe({url: input.url, playlistMode: input.playlistMode ?? 'auto', jobId, cookieFile})
+			const parsed = parseNativeProbeJson(raw.json, input.url)
+			if (!parsed.ok) {
+				if (parsed.code === 'cancelled') {
+					return fail({kind: 'other', code: 'cancelled', message: parsed.message})
+				}
+				return fail({kind: 'ytdlp', error: {kind: 'unknown', raw: parsed.message}})
+			}
+			return ok(parsed.data)
+		} catch (error) {
+			return fail({kind: 'other', code: 'unknown', message: error instanceof Error ? error.message : String(error)})
+		} finally {
+			if (activeProbeJobId === jobId) activeProbeJobId = null
+		}
+	}
+
+	let cachedSettings: AppSettings | null = null
+	const getAndroidSettings = async (): Promise<Result<AppSettings>> => {
+		if (cachedSettings) return ok(cachedSettings)
+		const baseRes = await baseApi.settings.get()
+		if (!baseRes.ok) return baseRes
+		const persisted = readPersistedSettings()
+		const persistedDir = persisted?.common?.defaultOutputDir
+		const defaultDir = safFolder?.displayName ?? (persistedDir && persistedDir.length > 0 ? persistedDir : 'Downloads/Creelbox')
+		cachedSettings = {...baseRes.data, common: {...baseRes.data.common, ...(persisted?.common ?? {}), defaultOutputDir: defaultDir}, playlist: {...baseRes.data.playlist, ...(persisted?.playlist ?? {})}, profiles: {...baseRes.data.profiles, ...(persisted?.profiles ?? {})}}
+		return ok(cachedSettings)
+	}
+	// Prime cachedSettings eagerly so synchronous IntakeMockDeps.settings() always has Android defaults.
+	void getAndroidSettings()
+
+	const updateAndroidSettings = async (patch: SettingsPatch): Promise<Result<AppSettings>> => {
+		const cur = await getAndroidSettings()
+		if (!cur.ok) return cur
+		cachedSettings = {...cur.data, common: patch.common ? {...cur.data.common, ...patch.common} : cur.data.common, playlist: patch.playlist ? {...cur.data.playlist, ...patch.playlist} : cur.data.playlist, profiles: patch.profiles ? {...cur.data.profiles, ...patch.profiles} : cur.data.profiles}
+		savePersistedSettings(cachedSettings)
+		return ok(cachedSettings)
+	}
+
+	const queueCmd: AppApi['queue']['cmd'] = {
+		add: toAdd => {
+			const admission = admitAgainstLive(toAdd, queueItems)
+			if (!admission.ok) return Promise.resolve(fail({code: 'conflict', message: `Already queued: ${admission.duplicate.url}`}))
+			const items = admission.admitted
+			const atIdx = queueItems.length
+			queueItems.push(...items)
+			for (const item of items) queueItemById.set(item.id, item)
+			savePersistedQueue(queueItems)
+			for (const listener of addedListeners) listener({items, atIdx})
+			maybeStartNext()
+			return Promise.resolve(ok({ids: items.map(i => i.id), skippedAlreadyQueued: admission.skippedAlreadyQueued}))
+		},
+		getSnapshot: () => Promise.resolve(ok({items: [...queueItems], schedulerPaused})),
+		start: ({itemId}) => {
+			const item = queueItemById.get(itemId)
+			if (item && item.status !== QUEUE_STATUS.done && item.status !== QUEUE_STATUS.cancelled) {
+				setQueueItem({...item, status: QUEUE_STATUS.pending, error: null})
+				maybeStartNext()
+			}
+			return Promise.resolve(ok(undefined))
+		},
+		pause: ({itemId}) => {
+			const item = queueItemById.get(itemId)
+			if (item?.status === QUEUE_STATUS.running) {
+				void CreelboxEngine.cancelJob({jobId: itemId})
+				setQueueItem({...item, status: QUEUE_STATUS.pausedActive})
+			} else if (item?.status === QUEUE_STATUS.pending) {
+				setQueueItem({...item, status: QUEUE_STATUS.pausedHeld})
+			}
+			return Promise.resolve(ok(undefined))
+		},
+		resume: ({itemId}) => {
+			const item = queueItemById.get(itemId)
+			if (item?.status === QUEUE_STATUS.pausedActive || item?.status === QUEUE_STATUS.pausedHeld) {
+				setQueueItem({...item, status: QUEUE_STATUS.pending})
+				maybeStartNext()
+			}
+			return Promise.resolve(ok(undefined))
+		},
+		cancel: ({itemId}) => {
+			const targets = itemId === null ? [...queueItems] : [queueItemById.get(itemId)].filter((x): x is QueueItem => x !== undefined)
+			for (const target of targets) {
+				if (isPlaceholder(target)) {
+					void CreelboxEngine.cancelJob({jobId: target.id})
+					removeQueueItem(target.id)
+				} else {
+					if (target.status === QUEUE_STATUS.running) void CreelboxEngine.cancelJob({jobId: target.id})
+					setQueueItem({...target, status: QUEUE_STATUS.cancelled, progressDetail: null, finishedAt: new Date().toISOString()})
+				}
+			}
+			if (itemId === null && schedulerPaused) {
+				schedulerPaused = false
+				for (const listener of schedulerListeners) listener({paused: false})
+			}
+			return Promise.resolve(ok(undefined))
+		},
+		retry: ({itemId}) => {
+			const item = queueItemById.get(itemId)
+			if (item) {
+				setQueueItem({...item, status: QUEUE_STATUS.pending, progressPercent: 0, error: null})
+				maybeStartNext()
+			}
+			return Promise.resolve(ok(undefined))
+		},
+		clearCompleted: () => {
+			for (const item of [...queueItems]) {
+				if (item.status === QUEUE_STATUS.done) removeQueueItem(item.id)
+			}
+			return Promise.resolve(ok(undefined))
+		},
+		remove: ({itemId}) => {
+			if (activeItemId === itemId) void CreelboxEngine.cancelJob({jobId: itemId})
+			removeQueueItem(itemId)
+			return Promise.resolve(ok(undefined))
+		},
+		replaceProbing: ({itemId, items}) => {
+			const placeholder = queueItemById.get(itemId)
+			if (!placeholder || !isPlaceholder(placeholder)) {
+				return Promise.resolve(fail({code: 'validation', message: 'probing placeholder is no longer active'}))
+			}
+			const atIdx = queueItems.findIndex(i => i.id === itemId)
+			removeQueueItem(itemId)
+			const [only] = items
+			const swapped = placeholder.listOffer && only && items.length === 1 ? [{...only, listOffer: placeholder.listOffer}] : items
+			queueItems.splice(atIdx, 0, ...swapped)
+			for (const item of swapped) queueItemById.set(item.id, item)
+			savePersistedQueue(queueItems)
+			for (const listener of addedListeners) listener({items: swapped, atIdx})
+			maybeStartNext()
+			return Promise.resolve(ok({ids: swapped.map(i => i.id), skippedAlreadyQueued: 0}))
+		},
+		setLane: ({itemId, lane}) => {
+			const item = queueItemById.get(itemId)
+			if (item) setQueueItem({...item, lane})
+			return Promise.resolve(ok(undefined))
+		},
+		applySelectionAction: ({action, itemIds}) => {
+			const appliedIds: string[] = []
+			const skipped: QueueActionSkippedItem[] = []
+			for (const itemId of itemIds) {
+				const item = queueItemById.get(itemId)
+				if (!item) {
+					skipped.push({itemId, reason: 'not-found'})
+					continue
+				}
+				if (!canApplyQueueActionToItem(action, item)) {
+					skipped.push({itemId, status: item.status, reason: 'invalid-status'})
+					continue
+				}
+				if (action === 'pause') {
+					if (item.status === QUEUE_STATUS.running) {
+						void CreelboxEngine.cancelJob({jobId: itemId})
+						setQueueItem({...item, status: QUEUE_STATUS.pausedActive})
+					} else if (item.status === QUEUE_STATUS.pending) {
+						setQueueItem({...item, status: QUEUE_STATUS.pausedHeld})
+					}
+				} else if (action === 'resume' || action === 'retry') {
+					setQueueItem({...item, status: QUEUE_STATUS.pending, error: null})
+				} else if (action === 'cancel') {
+					if (isPlaceholder(item)) removeQueueItem(itemId)
+					else {
+						if (item.status === QUEUE_STATUS.running) void CreelboxEngine.cancelJob({jobId: itemId})
+						setQueueItem({...item, status: QUEUE_STATUS.cancelled, progressDetail: null, finishedAt: new Date().toISOString()})
+					}
+				} else if (action === 'remove') {
+					if (item.status === QUEUE_STATUS.running) void CreelboxEngine.cancelJob({jobId: itemId})
+					removeQueueItem(itemId)
+				}
+				appliedIds.push(itemId)
+			}
+			maybeStartNext()
+			return Promise.resolve(ok({action, appliedIds, skipped}))
+		},
+		pauseAll: () => {
+			schedulerPaused = true
+			for (const listener of schedulerListeners) listener({paused: true})
+			const done: string[] = []
+			for (const item of queueItems) {
+				if (item.status === QUEUE_STATUS.running) {
+					void CreelboxEngine.cancelJob({jobId: item.id})
+					setQueueItem({...item, status: QUEUE_STATUS.pausedActive})
+					done.push(item.id)
+				} else if (item.status === QUEUE_STATUS.pending) {
+					setQueueItem({...item, status: QUEUE_STATUS.pausedHeld})
+					done.push(item.id)
+				}
+			}
+			return Promise.resolve(ok({scheduler: 'paused' as const, done, failed: []}))
+		},
+		resumeAll: () => {
+			schedulerPaused = false
+			for (const listener of schedulerListeners) listener({paused: false})
+			const done: string[] = []
+			for (const item of queueItems) {
+				if (item.status === QUEUE_STATUS.pausedActive || item.status === QUEUE_STATUS.pausedHeld) {
+					setQueueItem({...item, status: QUEUE_STATUS.pending})
+					done.push(item.id)
+				}
+			}
+			maybeStartNext()
+			return Promise.resolve(ok({scheduler: 'running' as const, done, failed: []}))
+		},
+		getLog: input => Promise.resolve(ok(jobLogsById.get(input.itemId) ?? ['No live log entries for this job yet.'])),
+		changeOutputTarget: () => Promise.resolve(ok({outputDir: 'Downloads/Creelbox', items: [], skipped: []}))
+	}
+
+	const intakeNative = createIntakeMock({
+		probe: input => probeNative(input),
+		add: items => queueCmd.add(items),
+		replaceProbing: input => queueCmd.replaceProbing(input),
+		items: () => queueItems,
+		transition: applyProbeStageEvent,
+		settings: () => {
+			if (!cachedSettings) throw new Error('Android settings not yet initialized')
+			return cachedSettings
+		},
+		clearListOffer: (itemId: string) => {
+			const item = queueItemById.get(itemId)
+			if (item?.listOffer) setQueueItem({...item, listOffer: undefined})
+		}
+	})
+
+	return {
+		...baseApi,
+		app: {
+			...baseApi.app,
+			warmUp: async input => {
+				try {
+					if (input?.force) {
+						await CreelboxEngine.updateYtDlp().catch(() => undefined)
+					}
+					const info = await CreelboxEngine.warmUp()
+					const baseWarmup = await baseApi.app.warmUp(input)
+					if (!baseWarmup.ok) return baseWarmup
+					return ok({...baseWarmup.data, dependencies: {...baseWarmup.data.dependencies, 'yt-dlp': {...baseWarmup.data.dependencies['yt-dlp'], state: 'runnable' as const, resolvedPath: `chaquopy:yt-dlp@${info.ytDlpVersion}`, versionOutput: info.ytDlpVersion}}})
+				} catch {
+					return baseApi.app.warmUp(input)
+				}
+			}
+		},
+		downloads: {
+			...baseApi.downloads,
+			probe: probeNative,
+			probeCancel: () => {
+				if (activeProbeJobId) void CreelboxEngine.cancelJob({jobId: activeProbeJobId})
+				return Promise.resolve()
+			},
+			probeCancelOwned: ownerKey => {
+				void CreelboxEngine.cancelJob({jobId: ownerKey})
+				return Promise.resolve()
+			},
+			cancel: input => {
+				const jobId = input?.jobId ?? activeItemId
+				if (jobId) void CreelboxEngine.cancelJob({jobId})
+				return Promise.resolve(ok({cancelled: Boolean(jobId)}))
+			}
+		},
+		settings: {get: getAndroidSettings, update: updateAndroidSettings},
+		intake: intakeNative,
+		explore: isNativeAndroidExploreAvailable() ? createNativeExploreApi() : baseApi.explore,
+		queue: {
+			cmd: queueCmd,
+			events: {
+				onSnapshot: listener => {
+					snapshotListeners.add(listener)
+					return () => snapshotListeners.delete(listener)
+				},
+				onAdded: listener => {
+					addedListeners.add(listener)
+					return () => addedListeners.delete(listener)
+				},
+				onUpdated: listener => {
+					updatedListeners.add(listener)
+					return () => updatedListeners.delete(listener)
+				},
+				onRemoved: listener => {
+					removedListeners.add(listener)
+					return () => removedListeners.delete(listener)
+				},
+				onScheduler: listener => {
+					schedulerListeners.add(listener)
+					return () => schedulerListeners.delete(listener)
+				},
+				onTransfer: listener => {
+					transferListeners.add(listener)
+					return () => transferListeners.delete(listener)
+				}
+			}
+		},
+		dialog: {
+			...baseApi.dialog,
+			chooseFolder: async () => {
+				const picked = await CreelboxEngine.chooseFolder()
+				if (picked.cancelled || !picked.treeUri) {
+					return ok({path: null})
+				}
+				const trimmedName = picked.displayName?.trim()
+				const displayName = trimmedName && trimmedName.length > 0 ? trimmedName : 'Selected Folder'
+				safFolder = {treeUri: picked.treeUri, displayName}
+				savePersistedSafFolder(safFolder)
+				return ok({path: displayName})
+			},
+			chooseFile: async () => {
+				const picked = await CreelboxEngine.chooseFile()
+				if (picked.cancelled || !picked.path) {
+					return ok({path: null})
+				}
+				return ok({path: picked.path})
+			}
+		},
+		logs: {
+			...baseApi.logs,
+			saveDiagnostics: async () => {
+				const summary = `App version: ${window.appVersion}\nQueued items: ${queueItems.length}\nSAF folder: ${safFolder?.displayName ?? 'Downloads/Creelbox'}`
+				const res = await CreelboxEngine.saveDiagnostics({summary})
+				if (!res.ok) {
+					return fail({code: 'unknown', message: res.message ?? 'Failed to save diagnostics'})
+				}
+				return ok({path: res.savedPath ?? 'Downloads/Creelbox'})
+			}
+		},
+		updater: createNativeAndroidUpdater(window.appVersion),
+		shell: {
+			...baseApi.shell,
+			openFolder: async (targetPath?: string) => {
+				if (targetPath && targetPath.startsWith('content://')) {
+					const res = await CreelboxEngine.openSavedUri({uri: targetPath})
+					return ok({opened: res.opened})
+				}
+				const res = await CreelboxEngine.openDownloadsFolder({treeUri: safFolder?.treeUri})
+				return ok({opened: res.opened})
+			},
+			openExternal: (url: string) => {
+				const opened = window.open(url, '_blank', 'noopener,noreferrer') !== null
+				return Promise.resolve(ok({opened}))
+			}
+		}
+	}
+}
+
+export function installAndroidBridge(): void {
+	document.documentElement.dataset.platform = 'android'
+
+	installBrowserMock()
+
+	window.platform = 'android'
+	window.appVersion = typeof __CREELBOX_ANDROID_VERSION__ === 'string' ? __CREELBOX_ANDROID_VERSION__ : '0.1.0'
+	window.runtimeInfo = {arch: 'arm64', osVersion: navigator.userAgent, installChannel: null, systemLanguage: navigator.language || 'en'}
+
+	const baseApi = window.appApi
+	const bridgedApi = isNativeAndroidEngineAvailable() ? createNativeAndroidOverrides(baseApi) : baseApi
+
+	window.appApi = {
+		...bridgedApi,
+		events: {
+			...bridgedApi.events,
+			onOpenedLink: callback => {
+				openedLinkListeners.add(callback)
+				return () => {
+					openedLinkListeners.delete(callback)
+				}
+			}
+		},
+		links: {
+			rendererReady: () => {
+				while (pendingIncomingUrls.length > 0) {
+					const next = pendingIncomingUrls.shift()
+					if (!next) continue
+					for (const listener of openedLinkListeners) {
+						listener(next)
+					}
+				}
+				return Promise.resolve(ok(undefined))
+			}
+		},
+		shell: {
+			...bridgedApi.shell,
+			openExternal: (url: string) => {
+				const opened = window.open(url, '_blank', 'noopener,noreferrer') !== null
+				return Promise.resolve(ok({opened}))
+			}
+		}
+	}
+}

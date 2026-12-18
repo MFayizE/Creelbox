@@ -1,0 +1,789 @@
+"""Creelbox Android native Python engine (Chaquopy + yt-dlp).
+
+Provides probe, progressive/audio download with throttled progress callbacks,
+cooperative cancellation, and runtime pure-Python yt-dlp overlay support.
+"""
+
+from __future__ import annotations
+
+import itertools
+import json
+import mimetypes
+import os
+import shutil
+import sys
+import tempfile
+import threading
+import time
+import urllib.parse
+import urllib.request
+import zipfile
+from typing import Any, Callable
+
+_cancelled_lock = threading.Lock()
+_cancelled_jobs: set[str] = set()
+_overlay_applied = False
+
+
+class _JobCancelled(Exception):
+    """Raised inside yt-dlp hooks when the user cancels or pauses a job."""
+
+
+def _ensure_overlay(overlay_dir: str | None) -> bool:
+    global _overlay_applied
+    if overlay_dir and os.path.isdir(overlay_dir):
+        if overlay_dir not in sys.path:
+            sys.path.insert(0, overlay_dir)
+        _overlay_applied = True
+        return True
+    return _overlay_applied
+
+
+def _is_cancelled(job_id: str) -> bool:
+    with _cancelled_lock:
+        return job_id in _cancelled_jobs
+
+
+def cancel_job(job_id: str) -> None:
+    with _cancelled_lock:
+        _cancelled_jobs.add(job_id)
+
+
+def clear_cancelled(job_id: str) -> None:
+    with _cancelled_lock:
+        _cancelled_jobs.discard(job_id)
+
+
+def engine_info(overlay_dir: str | None = None) -> str:
+    overlay_active = _ensure_overlay(overlay_dir)
+    import yt_dlp
+    import yt_dlp.version
+
+    return json.dumps(
+        {
+            "ok": True,
+            "ytDlpVersion": getattr(yt_dlp.version, "__version__", "unknown"),
+            "pythonVersion": f"{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}",
+            "overlayActive": overlay_active,
+        }
+    )
+
+
+def update_ytdlp_overlay(overlay_dir: str) -> str:
+    """Download the latest pure-Python yt-dlp wheel from PyPI into overlay_dir."""
+    if not overlay_dir:
+        return json.dumps({"ok": False, "message": "overlay_dir is required"})
+    _ensure_overlay(overlay_dir)
+    import yt_dlp.version
+
+    current_version = str(getattr(yt_dlp.version, "__version__", "0"))
+    try:
+        req = urllib.request.Request(
+            "https://pypi.org/pypi/yt-dlp/json",
+            headers={"Accept": "application/json", "User-Agent": "Creelbox-Android"},
+        )
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            meta = json.loads(resp.read().decode("utf-8"))
+        latest_version = str(meta.get("info", {}).get("version") or "")
+        if not latest_version:
+            return json.dumps({"ok": False, "message": "PyPI returned no version"})
+        if latest_version == current_version:
+            return json.dumps({"ok": True, "updated": False, "version": current_version})
+
+        wheel_url = ""
+        for item in meta.get("urls", []):
+            if isinstance(item, dict) and item.get("packagetype") == "bdist_wheel" and isinstance(item.get("url"), str):
+                wheel_url = item["url"]
+                break
+        if not wheel_url:
+            return json.dumps({"ok": False, "message": "No yt-dlp wheel found on PyPI"})
+
+        os.makedirs(overlay_dir, exist_ok=True)
+        with tempfile.TemporaryDirectory() as tmp:
+            whl_path = os.path.join(tmp, "yt_dlp.whl")
+            with urllib.request.urlopen(wheel_url, timeout=60) as wresp, open(whl_path, "wb") as out:
+                shutil.copyfileobj(wresp, out)
+            extract_dir = os.path.join(tmp, "extracted")
+            with zipfile.ZipFile(whl_path, "r") as zf:
+                for member in zf.namelist():
+                    if member.startswith("yt_dlp/") and not member.endswith("/"):
+                        zf.extract(member, extract_dir)
+            src_pkg = os.path.join(extract_dir, "yt_dlp")
+            dst_pkg = os.path.join(overlay_dir, "yt_dlp")
+            if not os.path.isdir(src_pkg):
+                return json.dumps({"ok": False, "message": "Wheel did not contain yt_dlp package"})
+            if os.path.isdir(dst_pkg):
+                shutil.rmtree(dst_pkg)
+            shutil.copytree(src_pkg, dst_pkg)
+
+        if overlay_dir not in sys.path:
+            sys.path.insert(0, overlay_dir)
+        return json.dumps({"ok": True, "updated": True, "previousVersion": current_version, "version": latest_version})
+    except Exception as exc:
+        return json.dumps({"ok": False, "message": str(exc)})
+
+
+def _best_thumbnail(info: dict[str, Any]) -> str:
+    thumb = info.get("thumbnail")
+    if isinstance(thumb, str) and thumb:
+        return thumb
+    thumbs = info.get("thumbnails")
+    if isinstance(thumbs, list) and thumbs:
+        for item in reversed(thumbs):
+            if isinstance(item, dict) and isinstance(item.get("url"), str) and item["url"]:
+                return item["url"]
+    return ""
+
+
+def _map_subtitles(raw_map: Any) -> dict[str, list[dict[str, str]]]:
+    if not isinstance(raw_map, dict):
+        return {}
+    out: dict[str, list[dict[str, str]]] = {}
+    for lang, tracks in raw_map.items():
+        if not isinstance(lang, str) or not isinstance(tracks, list):
+            continue
+        mapped: list[dict[str, str]] = []
+        for tr in tracks:
+            if not isinstance(tr, dict):
+                continue
+            ext = tr.get("ext")
+            if isinstance(ext, str) and ext:
+                entry: dict[str, str] = {"ext": ext}
+                if isinstance(tr.get("name"), str) and tr["name"]:
+                    entry["name"] = tr["name"]
+                mapped.append(entry)
+        if mapped:
+            out[lang] = mapped
+    return out
+
+
+def _map_formats(raw_formats: Any) -> list[dict[str, Any]]:
+    if not isinstance(raw_formats, list):
+        return []
+    out: list[dict[str, Any]] = []
+    for fmt in raw_formats:
+        if not isinstance(fmt, dict):
+            continue
+        fmt_id = fmt.get("format_id")
+        if not isinstance(fmt_id, str) or not fmt_id:
+            continue
+        ext = str(fmt.get("ext") or "mp4")
+        vcodec = str(fmt.get("vcodec") or "none")
+        acodec = str(fmt.get("acodec") or "none")
+        height = fmt.get("height")
+        width = fmt.get("width")
+        fps = fmt.get("fps")
+        tbr = fmt.get("tbr")
+        abr = fmt.get("abr")
+        filesize = fmt.get("filesize") or fmt.get("filesize_approx")
+
+        has_video = vcodec != "none"
+        has_audio = acodec != "none"
+        if not has_video and not has_audio:
+            continue
+
+        quality_parts: list[str] = []
+        if isinstance(height, (int, float)) and height > 0:
+            quality_parts.append(f"{int(height)}p")
+            if isinstance(fps, (int, float)) and fps > 30:
+                quality_parts.append(f"{int(round(fps))}fps")
+        elif has_audio:
+            quality_parts.append(f"{int(round(abr))}kbps" if isinstance(abr, (int, float)) and abr > 0 else "Audio")
+        else:
+            quality_parts.append(str(fmt.get("format_note") or fmt_id))
+
+        out.append(
+            {
+                "formatId": fmt_id,
+                "ext": ext,
+                "quality": " ".join(quality_parts),
+                "height": int(height) if isinstance(height, (int, float)) else None,
+                "width": int(width) if isinstance(width, (int, float)) else None,
+                "fps": float(fps) if isinstance(fps, (int, float)) else None,
+                "vcodec": vcodec,
+                "acodec": acodec,
+                "hasVideo": has_video,
+                "hasAudio": has_audio,
+                "filesize": int(filesize) if isinstance(filesize, (int, float)) and filesize > 0 else None,
+                "tbr": float(tbr) if isinstance(tbr, (int, float)) else None,
+                "abr": float(abr) if isinstance(abr, (int, float)) else None,
+                "formatNote": str(fmt.get("format_note") or ""),
+            }
+        )
+    return out
+
+
+def _js_runtime_opts(qjs_path: str | None) -> dict[str, Any]:
+    opts: dict[str, Any] = {"remote_components": ["ejs:github"]}
+    if qjs_path and os.path.isfile(qjs_path):
+        opts["js_runtimes"] = {"quickjs": {"path": qjs_path}}
+    return opts
+
+
+def _should_retry_youtube_client(exc: Exception) -> bool:
+    msg = str(exc).lower()
+    return ("confirm you" in msg and "not a bot" in msg) or "403" in msg or "forbidden" in msg
+
+
+def _normalize_url(url: str) -> str:
+    trimmed = url.strip()
+    if trimmed.startswith("https://m.youtube.com/"):
+        return "https://www.youtube.com/" + trimmed[len("https://m.youtube.com/") :]
+    if trimmed.startswith("http://m.youtube.com/"):
+        return "https://www.youtube.com/" + trimmed[len("http://m.youtube.com/") :]
+    return trimmed
+
+
+_YT_FALLBACK_EXTRACTOR_ARGS: dict[str, Any] = {
+    "youtube": {
+        "player_client": ["tv_embedded", "ios", "mweb", "android_vr"],
+    }
+}
+
+
+def probe(
+    url: str,
+    overlay_dir: str | None = None,
+    playlist_mode: str = "auto",
+    job_id: str = "",
+    qjs_path: str | None = None,
+    cookiefile: str | None = None,
+) -> str:
+    _ensure_overlay(overlay_dir)
+    if job_id:
+        clear_cancelled(job_id)
+
+    import yt_dlp
+
+    url = _normalize_url(url)
+    want_playlist = playlist_mode == "playlist"
+    if want_playlist:
+        parsed_u = urllib.parse.urlparse(url)
+        host = (parsed_u.hostname or "").lower()
+        qs = urllib.parse.parse_qs(parsed_u.query)
+        list_ids = qs.get("list")
+        if list_ids and list_ids[0] and ("youtube.com" in host or host == "youtu.be"):
+            url = f"https://www.youtube.com/playlist?list={urllib.parse.quote(list_ids[0], safe='')}"
+    ydl_opts: dict[str, Any] = {
+        "quiet": True,
+        "no_warnings": True,
+        "skip_download": True,
+        "socket_timeout": 25,
+        "retries": 2,
+        "noplaylist": playlist_mode == "video",
+        "yes_playlist": want_playlist,
+        "extract_flat": "in_playlist" if playlist_mode != "video" else False,
+        "ignoreerrors": "only_download" if playlist_mode == "video" else True,
+        **_js_runtime_opts(qjs_path),
+    }
+    if cookiefile and os.path.isfile(cookiefile):
+        ydl_opts["cookiefile"] = cookiefile
+
+    try:
+        try:
+            with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+                info = ydl.extract_info(url, download=False)
+        except Exception as first_exc:
+            if _should_retry_youtube_client(first_exc) and not cookiefile:
+                fallback_opts = {**ydl_opts, "extractor_args": _YT_FALLBACK_EXTRACTOR_ARGS}
+                with yt_dlp.YoutubeDL(fallback_opts) as ydl_fb:
+                    info = ydl_fb.extract_info(url, download=False)
+            else:
+                raise
+        if True:
+            if job_id and _is_cancelled(job_id):
+                return json.dumps({"ok": False, "code": "cancelled", "message": "Probe cancelled"})
+            if not isinstance(info, dict):
+                return json.dumps({"ok": False, "code": "parse", "message": "No metadata returned for this link."})
+
+            extractor = str(info.get("extractor") or "generic")
+            extractor_key = str(info.get("extractor_key") or extractor)
+            webpage_url = str(info.get("webpage_url") or url)
+
+            raw_entries = info.get("entries")
+            is_playlist_type = info.get("_type") in ("playlist", "multi_video") or raw_entries is not None
+            if is_playlist_type and raw_entries is not None:
+                # yt-dlp extract_flat frequently returns a generator rather than a list.
+                entries_iter = raw_entries if isinstance(raw_entries, list) else itertools.islice(raw_entries, 200)
+                mapped_entries: list[dict[str, Any]] = []
+                for idx, entry in enumerate(entries_iter):
+                    if len(mapped_entries) >= 200:
+                        break
+                    if not isinstance(entry, dict):
+                        continue
+                    raw_title = str(entry.get("title") or "").strip()
+                    if raw_title in ("[Private video]", "[Deleted video]"):
+                        continue
+                    e_id = str(entry.get("id") or f"entry-{idx + 1}")
+                    e_url = entry.get("webpage_url") or entry.get("url") or ""
+                    is_yt = "youtube" in extractor.lower()
+                    if is_yt and e_id and len(e_id) == 11 and (not isinstance(e_url, str) or not e_url.startswith("http") or "watch?v=" not in e_url):
+                        e_url = f"https://www.youtube.com/watch?v={e_id}"
+                    thumb = _best_thumbnail(entry)
+                    if not thumb and is_yt and e_id and len(e_id) == 11:
+                        thumb = f"https://i.ytimg.com/vi/{e_id}/hqdefault.jpg"
+                    mapped_entries.append(
+                        {
+                            "id": e_id,
+                            "url": str(e_url or url),
+                            "title": raw_title or f"Untitled #{idx + 1}",
+                            "thumbnail": thumb,
+                            "duration": int(entry["duration"]) if isinstance(entry.get("duration"), (int, float)) else None,
+                            "playlistIndex": len(mapped_entries) + 1,
+                            "videoId": str(entry.get("id")) if entry.get("id") else None,
+                            "uploader": str(entry.get("uploader") or entry.get("channel") or "") or None,
+                        }
+                    )
+                return json.dumps(
+                    {
+                        "ok": True,
+                        "kind": "playlist",
+                        "extractor": extractor,
+                        "extractorKey": extractor_key,
+                        "webpageUrl": webpage_url,
+                        "isMultiVideo": info.get("_type") == "multi_video",
+                        "playlistId": str(info.get("id") or "playlist"),
+                        "playlistTitle": str(info.get("title") or "Playlist"),
+                        "entries": mapped_entries,
+                    }
+                )
+
+            formats = _map_formats(info.get("formats"))
+            has_any_video = any(f["hasVideo"] for f in formats)
+            chapters_raw = info.get("chapters")
+            chapters = []
+            if isinstance(chapters_raw, list):
+                for ch in chapters_raw:
+                    if isinstance(ch, dict) and isinstance(ch.get("title"), str):
+                        chapters.append(
+                            {
+                                "title": ch["title"],
+                                "startSeconds": int(ch.get("start_time") or 0),
+                                "endSeconds": int(ch.get("end_time") or 0),
+                            }
+                        )
+
+            return json.dumps(
+                {
+                    "ok": True,
+                    "kind": "video",
+                    "extractor": extractor,
+                    "extractorKey": extractor_key,
+                    "webpageUrl": webpage_url,
+                    "isAudioOnlySource": not has_any_video and len(formats) > 0,
+                    "videoId": str(info.get("id")) if info.get("id") else None,
+                    "title": str(info.get("title") or "Untitled video"),
+                    "thumbnail": _best_thumbnail(info),
+                    "duration": int(info["duration"]) if isinstance(info.get("duration"), (int, float)) else None,
+                    "uploader": str(info.get("uploader") or info.get("channel") or info.get("creator") or "") or None,
+                    "uploadDate": str(info.get("upload_date") or "") or None,
+                    "isLive": bool(info.get("is_live")),
+                    "hasDrm": bool(info.get("has_drm")),
+                    "formats": formats,
+                    "subtitles": _map_subtitles(info.get("subtitles")),
+                    "automaticCaptions": _map_subtitles(info.get("automatic_captions")),
+                    "chapters": chapters,
+                }
+            )
+    except _JobCancelled:
+        return json.dumps({"ok": False, "code": "cancelled", "message": "Probe cancelled"})
+    except Exception as exc:
+        return json.dumps({"ok": False, "code": "ytdlp", "message": str(exc)})
+
+
+def _sanitize_filename(name: str, max_len: int = 110) -> str:
+    cleaned = "".join("_" if ch in '\\/:*?"<>|\r\n\t' else ch for ch in name).strip(" .")
+    if not cleaned:
+        cleaned = "Creelbox Video"
+    return cleaned[:max_len].strip(" .")
+
+
+def _pick_adaptive_pair(
+    formats: list[dict[str, Any]],
+    max_height: int | None,
+) -> tuple[dict[str, Any], dict[str, Any], bool] | None:
+    """Pick the best MediaMuxer-compatible adaptive (video, audio, is_webm) pair."""
+    mp4_videos = [
+        f
+        for f in formats
+        if f.get("url")
+        and f.get("ext") == "mp4"
+        and f.get("vcodec") not in (None, "none")
+        and f.get("acodec") in (None, "none")
+        and str(f.get("protocol") or "").startswith("http")
+        and isinstance(f.get("height"), (int, float))
+        and (max_height is None or int(f["height"]) <= max_height)
+    ]
+    m4a_audios = [
+        f
+        for f in formats
+        if f.get("url")
+        and f.get("ext") == "m4a"
+        and f.get("vcodec") in (None, "none")
+        and f.get("acodec") not in (None, "none")
+        and str(f.get("protocol") or "").startswith("http")
+        and "drc" not in str(f.get("format_id") or "").lower()
+    ]
+    if mp4_videos and m4a_audios:
+        # Prefer H.264 (avc1) for universal Android/TV playback, then HEVC/AV1, highest resolution within ceiling
+        def v_rank(f: dict[str, Any]) -> tuple[int, int, float, float]:
+            vc = str(f.get("vcodec") or "").lower()
+            is_h264 = 1 if vc.startswith("avc") else 0
+            return (int(f.get("height") or 0), is_h264, float(f.get("fps") or 0), float(f.get("tbr") or 0))
+
+        def a_rank(f: dict[str, Any]) -> float:
+            return float(f.get("abr") or f.get("tbr") or 0)
+
+        return (max(mp4_videos, key=v_rank), max(m4a_audios, key=a_rank), False)
+
+    webm_videos = [
+        f
+        for f in formats
+        if f.get("url")
+        and f.get("ext") == "webm"
+        and f.get("vcodec") not in (None, "none")
+        and f.get("acodec") in (None, "none")
+        and str(f.get("protocol") or "").startswith("http")
+        and isinstance(f.get("height"), (int, float))
+        and (max_height is None or int(f["height"]) <= max_height)
+    ]
+    webm_audios = [
+        f
+        for f in formats
+        if f.get("url")
+        and f.get("ext") == "webm"
+        and f.get("vcodec") in (None, "none")
+        and f.get("acodec") not in (None, "none")
+        and str(f.get("protocol") or "").startswith("http")
+        and "drc" not in str(f.get("format_id") or "").lower()
+    ]
+    if webm_videos and webm_audios:
+        v = max(webm_videos, key=lambda f: (int(f.get("height") or 0), float(f.get("fps") or 0), float(f.get("tbr") or 0)))
+        a = max(webm_audios, key=lambda f: float(f.get("abr") or f.get("tbr") or 0))
+        return (v, a, True)
+
+    return None
+
+
+def _download_sidecar_subtitles(
+    yt_dlp_mod: Any,
+    url: str,
+    out_dir: str,
+    media_stem: str,
+    base_opts: dict[str, Any],
+    subtitle_langs: list[str],
+    include_auto_subs: bool,
+) -> tuple[list[dict[str, str]], bool]:
+    """Soft phase-2 subtitle download (ADR 0002): never fails the media download."""
+    if not subtitle_langs:
+        return ([], False)
+    sub_dir = os.path.join(out_dir, "_subs")
+    os.makedirs(sub_dir, exist_ok=True)
+    sub_opts = {
+        **base_opts,
+        "skip_download": True,
+        "writesubtitles": True,
+        "writeautomaticsub": include_auto_subs,
+        "subtitleslangs": subtitle_langs,
+        "subtitlesformat": "vtt/srt/best",
+        "outtmpl": os.path.join(sub_dir, f"{media_stem}.%(ext)s"),
+    }
+    try:
+        with yt_dlp_mod.YoutubeDL(sub_opts) as sub_ydl:
+            sub_ydl.download([url])
+        results: list[dict[str, str]] = []
+        for fname in sorted(os.listdir(sub_dir)):
+            fpath = os.path.join(sub_dir, fname)
+            if not os.path.isfile(fpath):
+                continue
+            ext = os.path.splitext(fname)[1].lower()
+            if ext not in (".vtt", ".srt", ".ass", ".ssa", ".ttml", ".lrc"):
+                continue
+            mime = "text/vtt" if ext == ".vtt" else "application/x-subrip" if ext == ".srt" else "text/plain"
+            results.append({"filePath": fpath, "filename": fname, "mimeType": mime})
+        return (results, False)
+    except Exception:
+        return ([], True)
+
+
+def download(
+    job_id: str,
+    url: str,
+    out_dir: str,
+    format_selector: str = "",
+    audio_only: bool = False,
+    overlay_dir: str | None = None,
+    progress_cb: Callable[[str], None] | None = None,
+    qjs_path: str | None = None,
+    max_height: int | None = None,
+    cookiefile: str | None = None,
+    subtitle_langs: str = "",
+    include_auto_subs: bool = False,
+) -> str:
+    _ensure_overlay(overlay_dir)
+    clear_cancelled(job_id)
+    os.makedirs(out_dir, exist_ok=True)
+
+    import yt_dlp
+
+    url = _normalize_url(url)
+    last_emit = 0.0
+    saw_first_byte = False
+    final_path: dict[str, str] = {"path": ""}
+
+    def emit(payload: dict[str, Any], force: bool = False) -> None:
+        nonlocal last_emit
+        if progress_cb is None:
+            return
+        now = time.monotonic()
+        if not force and (now - last_emit) < 0.08:
+            return
+        last_emit = now
+        try:
+            if hasattr(progress_cb, "onProgress"):
+                progress_cb.onProgress(json.dumps(payload))
+            else:
+                progress_cb(json.dumps(payload))
+        except Exception:
+            pass
+
+    def make_hook(pct_offset: float, pct_scale: float, fallback_total: float = 0.0) -> Callable[[dict[str, Any]], None]:
+        def progress_hook(d: dict[str, Any]) -> None:
+            nonlocal saw_first_byte
+            if _is_cancelled(job_id):
+                raise _JobCancelled()
+            status = d.get("status")
+            if status == "downloading":
+                downloaded = float(d.get("downloaded_bytes") or 0)
+                total = float(d.get("total_bytes") or d.get("total_bytes_estimate") or fallback_total or 0)
+                frag_idx = d.get("fragment_index")
+                frag_cnt = d.get("fragment_count")
+                if total > 0:
+                    raw_pct = min(100.0, (downloaded / total) * 100.0)
+                elif isinstance(frag_idx, (int, float)) and isinstance(frag_cnt, (int, float)) and frag_cnt > 0:
+                    raw_pct = min(100.0, (float(frag_idx) / float(frag_cnt)) * 100.0)
+                else:
+                    raw_pct = 0.0
+                scaled = min(97.0, max(1.0, pct_offset + raw_pct * pct_scale))
+                speed = float(d.get("speed") or 0)
+                eta = d.get("eta")
+                is_first = not saw_first_byte
+                saw_first_byte = True
+                emit(
+                    {
+                        "jobId": job_id,
+                        "status": "downloading",
+                        "percent": round(scaled, 1),
+                        "speedBps": int(speed),
+                        "etaSeconds": int(eta) if isinstance(eta, (int, float)) else None,
+                        "downloadedBytes": int(downloaded),
+                        "totalBytes": int(total) if total > 0 else None,
+                    },
+                    force=is_first,
+                )
+            elif status == "finished":
+                fn = d.get("filename")
+                if isinstance(fn, str) and fn:
+                    final_path["path"] = fn
+
+        return progress_hook
+
+    base_opts: dict[str, Any] = {
+        "quiet": True,
+        "no_warnings": True,
+        "noplaylist": True,
+        "writesubtitles": False,
+        "writeautomaticsub": False,
+        "socket_timeout": 30,
+        "retries": 3,
+        "fragment_retries": 5,
+        "continuedl": True,
+        **_js_runtime_opts(qjs_path),
+    }
+    if cookiefile and os.path.isfile(cookiefile):
+        base_opts["cookiefile"] = cookiefile
+    parsed_sub_langs = [lang.strip() for lang in (subtitle_langs or "").split(",") if lang.strip()]
+
+    try:
+        emit({"jobId": job_id, "status": "preparing", "percent": 0.0, "speedBps": 0}, force=True)
+        # 1. Inspect available formats to decide between HD adaptive muxing vs single-file stream
+        adaptive_pair: tuple[dict[str, Any], dict[str, Any], bool] | None = None
+        info_meta: dict[str, Any] = {}
+        active_opts = dict(base_opts)
+
+        if not audio_only:
+            try:
+                with yt_dlp.YoutubeDL({**active_opts, "skip_download": True}) as probe_ydl:
+                    extracted = probe_ydl.extract_info(url, download=False)
+            except Exception as first_exc:
+                if _should_retry_youtube_client(first_exc) and not cookiefile:
+                    active_opts = {**base_opts, "extractor_args": _YT_FALLBACK_EXTRACTOR_ARGS}
+                    with yt_dlp.YoutubeDL({**active_opts, "skip_download": True}) as probe_ydl_fb:
+                        extracted = probe_ydl_fb.extract_info(url, download=False)
+                else:
+                    raise
+            if _is_cancelled(job_id):
+                return json.dumps({"ok": False, "code": "cancelled", "message": "Download cancelled"})
+            if isinstance(extracted, dict):
+                # Safety guard: if a raw playlist URL somehow reaches download(), unwrap its first playable entry.
+                if extracted.get("_type") in ("playlist", "multi_video") and extracted.get("entries") is not None:
+                    first_entry = next((e for e in extracted["entries"] if isinstance(e, dict)), None)
+                    if first_entry is not None:
+                        entry_url = first_entry.get("webpage_url") or first_entry.get("url")
+                        if isinstance(entry_url, str) and entry_url.startswith("http"):
+                            url = entry_url
+                            with yt_dlp.YoutubeDL({**active_opts, "skip_download": True}) as re_ydl:
+                                re_extracted = re_ydl.extract_info(url, download=False)
+                                if isinstance(re_extracted, dict):
+                                    extracted = re_extracted
+                info_meta = extracted
+                emit(
+                    {
+                        "jobId": job_id,
+                        "status": "downloading",
+                        "percent": 1.0,
+                        "title": str(extracted.get("title") or ""),
+                        "thumbnail": _best_thumbnail(extracted),
+                    },
+                    force=True,
+                )
+                fmts = extracted.get("formats")
+                if isinstance(fmts, list):
+                    # Only pick adaptive if a specific single format without '+' wasn't explicitly forced
+                    if not format_selector or "+" in format_selector:
+                        adaptive_pair = _pick_adaptive_pair(fmts, max_height)
+
+        # 2. Adaptive HD video + audio download -> hand off both tracks to AndroidMediaMuxer
+        if adaptive_pair is not None:
+            v_fmt, a_fmt, is_webm = adaptive_pair
+            v_ext = str(v_fmt.get("ext") or ("webm" if is_webm else "mp4"))
+            a_ext = str(a_fmt.get("ext") or ("webm" if is_webm else "m4a"))
+            v_target = os.path.join(out_dir, f"track_video.{v_ext}")
+            a_target = os.path.join(out_dir, f"track_audio.{a_ext}")
+            v_expected = float(v_fmt.get("filesize") or v_fmt.get("filesize_approx") or 0)
+            a_expected = float(a_fmt.get("filesize") or a_fmt.get("filesize_approx") or 0)
+
+            with yt_dlp.YoutubeDL(
+                {**active_opts, "format": str(v_fmt["format_id"]), "outtmpl": v_target, "progress_hooks": [make_hook(2.0, 0.76, v_expected)]}
+            ) as ydl_v:
+                ydl_v.download([url])
+            if _is_cancelled(job_id):
+                return json.dumps({"ok": False, "code": "cancelled", "message": "Download cancelled"})
+
+            with yt_dlp.YoutubeDL(
+                {**active_opts, "format": str(a_fmt["format_id"]), "outtmpl": a_target, "progress_hooks": [make_hook(78.0, 0.18, a_expected)]}
+            ) as ydl_a:
+                ydl_a.download([url])
+            if _is_cancelled(job_id):
+                return json.dumps({"ok": False, "code": "cancelled", "message": "Download cancelled"})
+
+            emit({"jobId": job_id, "status": "saving", "percent": 98.0, "speedBps": 0}, force=True)
+
+            raw_title = str(info_meta.get("title") or "Creelbox Video")
+            thumb_url = _best_thumbnail(info_meta)
+            title = _sanitize_filename(raw_title)
+            vid_id = str(info_meta.get("id") or "")
+            out_ext = "webm" if is_webm else "mp4"
+            media_stem = f"{title} [{vid_id}]" if vid_id else title
+            out_name = f"{media_stem}.{out_ext}"
+            mime_type = "video/webm" if is_webm else "video/mp4"
+            sub_files, subs_failed = _download_sidecar_subtitles(
+                yt_dlp, url, out_dir, media_stem, active_opts, parsed_sub_langs, include_auto_subs
+            )
+
+            return json.dumps(
+                {
+                    "ok": True,
+                    "needsMux": True,
+                    "isWebm": is_webm,
+                    "videoPath": v_target,
+                    "audioPath": a_target,
+                    "filename": out_name,
+                    "title": raw_title,
+                    "thumbnail": thumb_url,
+                    "mimeType": mime_type,
+                    "height": int(v_fmt.get("height") or 0),
+                    "subtitleFiles": sub_files,
+                    "subtitlesFailed": subs_failed,
+                }
+            )
+
+        # 3. Single-file path (audio-only or progressive stream)
+        if audio_only:
+            effective_format = format_selector or "bestaudio[ext=m4a]/bestaudio/best"
+        elif format_selector and "+" not in format_selector:
+            effective_format = f"{format_selector}/best[vcodec!=none][acodec!=none]/best"
+        else:
+            effective_format = "best[ext=mp4][vcodec!=none][acodec!=none]/best[vcodec!=none][acodec!=none]/best"
+
+        ydl_opts = {
+            **active_opts,
+            "format": effective_format,
+            "outtmpl": os.path.join(out_dir, "%(title).120B [%(id)s].%(ext)s"),
+            "progress_hooks": [make_hook(0.0, 0.98)],
+        }
+
+        try:
+            with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+                info = ydl.extract_info(url, download=True)
+                prepared_name = ydl.prepare_filename(info) if isinstance(info, dict) else ""
+        except Exception as first_exc:
+            if _should_retry_youtube_client(first_exc) and not cookiefile:
+                fb_opts = {**ydl_opts, "extractor_args": _YT_FALLBACK_EXTRACTOR_ARGS}
+                with yt_dlp.YoutubeDL(fb_opts) as ydl_fb:
+                    info = ydl_fb.extract_info(url, download=True)
+                    prepared_name = ydl_fb.prepare_filename(info) if isinstance(info, dict) else ""
+            else:
+                raise
+        if True:
+            if _is_cancelled(job_id):
+                return json.dumps({"ok": False, "code": "cancelled", "message": "Download cancelled"})
+
+            emit({"jobId": job_id, "status": "saving", "percent": 99.0, "speedBps": 0}, force=True)
+
+            resolved = final_path["path"]
+            if not resolved or not os.path.isfile(resolved):
+                if prepared_name and os.path.isfile(prepared_name):
+                    resolved = prepared_name
+            if not resolved or not os.path.isfile(resolved):
+                files = [
+                    os.path.join(out_dir, f)
+                    for f in os.listdir(out_dir)
+                    if os.path.isfile(os.path.join(out_dir, f)) and not f.endswith(".part")
+                ]
+                if files:
+                    resolved = max(files, key=os.path.getmtime)
+
+            if not resolved or not os.path.isfile(resolved):
+                return json.dumps({"ok": False, "code": "no_output", "message": "Download finished but no output file was found."})
+
+            filename = os.path.basename(resolved)
+            media_stem = os.path.splitext(filename)[0]
+            mime_type = mimetypes.guess_type(filename)[0] or ("audio/mp4" if audio_only else "video/mp4")
+            size_bytes = os.path.getsize(resolved)
+            raw_title = str((info.get("title") if isinstance(info, dict) else None) or media_stem)
+            thumb_url = _best_thumbnail(info) if isinstance(info, dict) else ""
+            sub_files, subs_failed = _download_sidecar_subtitles(
+                yt_dlp, url, out_dir, media_stem, active_opts, parsed_sub_langs, include_auto_subs
+            )
+
+            return json.dumps(
+                {
+                    "ok": True,
+                    "needsMux": False,
+                    "filePath": resolved,
+                    "filename": filename,
+                    "title": raw_title,
+                    "thumbnail": thumb_url,
+                    "mimeType": mime_type,
+                    "fileSize": size_bytes,
+                    "subtitleFiles": sub_files,
+                    "subtitlesFailed": subs_failed,
+                }
+            )
+    except _JobCancelled:
+        return json.dumps({"ok": False, "code": "cancelled", "message": "Download cancelled"})
+    except Exception as exc:
+        return json.dumps({"ok": False, "code": "ytdlp", "message": str(exc)})
+    finally:
+        clear_cancelled(job_id)

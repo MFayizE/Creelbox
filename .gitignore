@@ -105,3 +105,15 @@ private
 
 # Bundled from workers/feedback-viewer/src/viewer.ts by wrangler's build step
 workers/feedback-viewer/public/creelbox/admin/feedback/viewer.js
+
+# Android Capacitor build outputs and generated Gradle caches
+apps/android/dist/
+apps/android/node_modules/
+apps/android/android/.gradle/
+apps/android/android/build/
+apps/android/android/app/build/
+apps/android/android/local.properties
+apps/android/android/app/src/main/assets/public/
+apps/android/android/app/src/main/jniLibs/*/libqjs.so
+apps/android/android/capacitor-cordova-android-plugins/
+
