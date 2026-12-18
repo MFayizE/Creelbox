@@ -9,6 +9,7 @@ import {installBrowserMock} from '@renderer/browserMock.js'
 import {createIntakeMock} from '@renderer/dev/intakeMock.js'
 import type {SharedIntentPayload} from './insetsPlugin.js'
 import {CreelboxEngine, isNativeAndroidEngineAvailable, parseNativeProbeJson, type NativeDownloadProgressEvent} from './androidEnginePlugin.js'
+import {createNativeExploreApi, isNativeAndroidExploreAvailable} from './androidExplorePlugin.js'
 
 declare const __CREELBOX_ANDROID_VERSION__: string
 
@@ -573,6 +574,7 @@ function createNativeAndroidOverrides(baseApi: AppApi): AppApi {
 		},
 		settings: {get: getAndroidSettings, update: updateAndroidSettings},
 		intake: intakeNative,
+		explore: isNativeAndroidExploreAvailable() ? createNativeExploreApi() : baseApi.explore,
 		queue: {
 			cmd: queueCmd,
 			events: {
