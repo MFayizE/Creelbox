@@ -7,12 +7,12 @@ import {internalCheckoutDir, internalRepoUrl, linkInternalDir, worktreePaths} fr
 
 describe('internalRepoUrl', () => {
 	it('keeps the SSH host alias and owner of the public remote', () => {
-		expect(internalRepoUrl('git@github-orionus:MFayizE/Creelbox.git')).toBe('git@github-orionus:MFayizE/creelbox-internal.git')
+		expect(internalRepoUrl('git@github-orionus:MFayizE/creelbox.git')).toBe('git@github-orionus:MFayizE/creelbox-internal.git')
 	})
 
 	it('handles HTTPS remotes with or without the .git suffix', () => {
-		expect(internalRepoUrl('https://github.com/MFayizE/Creelbox.git')).toBe('https://github.com/MFayizE/creelbox-internal.git')
-		expect(internalRepoUrl('https://github.com/MFayizE/Creelbox')).toBe('https://github.com/MFayizE/creelbox-internal.git')
+		expect(internalRepoUrl('https://github.com/MFayizE/creelbox.git')).toBe('https://github.com/MFayizE/creelbox-internal.git')
+		expect(internalRepoUrl('https://github.com/MFayizE/creelbox')).toBe('https://github.com/MFayizE/creelbox-internal.git')
 	})
 
 	it('returns null for a remote it cannot parse', () => {

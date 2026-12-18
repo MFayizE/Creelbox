@@ -5,7 +5,7 @@ change it, and pass it on, including for money, as that licence allows.
 
 The licence covers the code. It grants no rights to the name "Creelbox" or to
 the Creelbox icon, which identify the builds published from
-[this repository](https://github.com/MFayizE/Creelbox).
+[this repository](https://github.com/MFayizE/creelbox).
 
 ## You may
 
@@ -41,4 +41,4 @@ their own projects, and nothing here claims any association with them.
 
 ## Questions
 
-[Open an issue](https://github.com/MFayizE/Creelbox/issues).
+[Open an issue](https://github.com/MFayizE/creelbox/issues).

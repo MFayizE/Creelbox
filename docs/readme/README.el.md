@@ -10,9 +10,9 @@
 
 **Χωρίς διαφημίσεις. Χωρίς λογαριασμούς. Χωρίς upsell. Τίποτα δεν φεύγει από το μηχάνημά σας εκτός από την ίδια τη λήψη.**
 
-[![Έκδοση](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Build](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![Ιστότοπος](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![Πλατφόρμες](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Άδεια](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Γλώσσες](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![Έκδοση](https://img.shields.io/github/v/release/MFayizE/creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/creelbox/releases/latest) [![Build](https://img.shields.io/github/actions/workflow/status/MFayizE/creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/creelbox/actions/workflows/release.yml) [![Ιστότοπος](https://img.shields.io/badge/Website-creelbox-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox/) ![Πλατφόρμες](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Άδεια](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Γλώσσες](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**Ιστότοπος ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ Εγκατάσταση του Creelbox**](#install) &nbsp;·&nbsp; [Εξερεύνησε τις οθόνες](#the-four-screens) &nbsp;·&nbsp; [Κατασκευή από πηγαίο κώδικα](#under-the-hood) &nbsp;·&nbsp; [Αναφορά προβλήματος](https://github.com/MFayizE/Creelbox/issues)
+[**Ιστότοπος ↗**](https://mfayize.github.io/creelbox/) &nbsp;·&nbsp; [**↓ Εγκατάσταση του Creelbox**](#install) &nbsp;·&nbsp; [Εξερεύνησε τις οθόνες](#the-four-screens) &nbsp;·&nbsp; [Κατασκευή από πηγαίο κώδικα](#under-the-hood) &nbsp;·&nbsp; [Αναφορά προβλήματος](https://github.com/MFayizE/creelbox/issues)
 
 <img src="../../build/banners/el-2f072f8cf8.jpg" alt="Creelbox: η οθόνη URL με έναν σύνδεσμο έτοιμο για λήψη, δίπλα στο ενσωματωμένο πρόγραμμα περιήγησης." width="1200" />
 
@@ -130,10 +130,10 @@
 
 | Πλατφόρμα | Λήψη | Σημειώσεις |
 | :--- | :--- | :--- |
-| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Τυπικό πρόγραμμα εγκατάστασης NSIS (`Setup.exe`) ή φορητή έκδοση χωρίς εγκατάσταση (`.exe`). |
-| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Σύρε στις `Εφαρμογές` (Apple Silicon & Intel) ή εγκατάστησε μέσω Homebrew cask. |
-| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), πακέτο Flatpak ή φορητό αρχείο `.tar.gz`. |
-| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**Απόκτησε την τελευταία έκδοση**](https://github.com/MFayizE/Creelbox/releases/latest) |
+| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Τυπικό πρόγραμμα εγκατάστασης NSIS (`Setup.exe`) ή φορητή έκδοση χωρίς εγκατάσταση (`.exe`). |
+| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Σύρε στις `Εφαρμογές` (Apple Silicon & Intel) ή εγκατάστησε μέσω Homebrew cask. |
+| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), πακέτο Flatpak ή φορητό αρχείο `.tar.gz`. |
+| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/SHA256SUMS) | [**Απόκτησε την τελευταία έκδοση**](https://github.com/MFayizE/creelbox/releases/latest) |
 
 <details>
 <summary><strong>Εντολές Homebrew & εγκατάστασης με μία γραμμή</strong></summary>
@@ -145,10 +145,10 @@
 brew install --cask MFayizE/creelbox/creelbox
 
 # Linux — AppImage
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --appimage
 
 # Linux — Flatpak
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
 Το σενάριο εγκατάστασης επιλέγει τη σωστή έκδοση για το μηχάνημά σου και την τοποθετεί στο PATH σου.
@@ -263,7 +263,7 @@ chmod +x Creelbox-linux-x64.AppImage
 
 1. **Επιθεώρησε το αρχείο καταγραφής της σειράς:** Στην οθόνη *Λήψεις*, επίλεξε το αποτυχημένο στοιχείο και άνοιξε την καρτέλα **Αρχεία καταγραφής** στον δεξιό επιθεωρητή για να δεις το ακριβές μήνυμα της μηχανής λήψης.
 2. **Αποθήκευσε ένα αρχείο διαγνωστικών:** Πήγαινε στις *Ρυθμίσεις → Συμπεριφορά → Αποθήκευση διαγνωστικών* για να συγκεντρώσεις εκδόσεις και πρόσφατα αρχεία καταγραφής με αφαιρεμένη τη διαδρομή του φακέλου χρήστη.
-3. **Άνοιξε ένα πρόβλημα:** Επισύναψε αυτό το πακέτο στα [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) ώστε να μπορέσουμε να το αναπαράγουμε και να το διορθώσουμε γρήγορα.
+3. **Άνοιξε ένα πρόβλημα:** Επισύναψε αυτό το πακέτο στα [GitHub Issues](https://github.com/MFayizE/creelbox/issues) ώστε να μπορέσουμε να το αναπαράγουμε και να το διορθώσουμε γρήγορα.
 
 <details>
 <summary><strong>Εκκίνηση από το τερματικό για αναλυτικά αρχεία καταγραφής εκκίνησης (<code>--enable-logging --v=1</code>)</strong></summary>
@@ -354,7 +354,7 @@ sudo apt install -y xvfb
 ### Clone &amp; εκτέλεση
 
 ```bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -381,7 +381,7 @@ bun run dist:win     # πακετάρισμα Windows targets όταν εκτε�
 
 Το Creelbox είναι ένα εργαλείο επιτραπέζιου υπολογιστή γενικής χρήσης για προσωπική χρήση. Το τι κατεβάζεις με αυτό και αν έχεις το δικαίωμα να το κάνεις, είναι δική σου ευθύνη — συμπεριλαμβανομένων των όρων του ιστότοπου και της νομοθεσίας περί πνευματικών δικαιωμάτων όπου ζεις. Μην το χρησιμοποιείς για να αντιγράψεις ή να αναδιανείμεις έργο για το οποίο δεν έχεις δικαίωμα· οι συγγραφείς δεν αποδέχονται καμία ευθύνη για κακή χρήση.
 
-Κυκλοφορεί υπό την [**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) — δωρεάν, ανοιχτού κώδικα και δικό σου για χρήση. Το Creelbox ξεκίνησε ως fork ενός έργου GPLv3 από τον Antonio Orionus, του οποίου οι σημειώσεις πνευματικών δικαιωμάτων παραμένουν στο `LICENSE` και στο `THIRD_PARTY_NOTICES.txt` όπως απαιτεί η άδεια· το Creelbox δεν είναι εκείνο το έργο, δεν φέρει κανένα από τα branding του και δεν υποστηρίζεται ούτε εγκρίνεται από τον συγγραφέα του. Σφάλματα εδώ ανήκουν σε [αυτό το αποθετήριο](https://github.com/MFayizE/Creelbox/issues).
+Κυκλοφορεί υπό την [**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) — δωρεάν, ανοιχτού κώδικα και δικό σου για χρήση. Το Creelbox ξεκίνησε ως fork ενός έργου GPLv3 από τον Antonio Orionus, του οποίου οι σημειώσεις πνευματικών δικαιωμάτων παραμένουν στο `LICENSE` και στο `THIRD_PARTY_NOTICES.txt` όπως απαιτεί η άδεια· το Creelbox δεν είναι εκείνο το έργο, δεν φέρει κανένα από τα branding του και δεν υποστηρίζεται ούτε εγκρίνεται από τον συγγραφέα του. Σφάλματα εδώ ανήκουν σε [αυτό το αποθετήριο](https://github.com/MFayizE/creelbox/issues).
 
 ---
 
@@ -395,6 +395,6 @@ bun run dist:win     # πακετάρισμα Windows targets όταν εκτε�
 
 GPLv3 · Δημιουργήθηκε από τον <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ Επιστροφή στην κορυφή</a>
 
-<sub>Τελευταία ενημέρωση: 2026-12-15.</sub>
+<sub>Τελευταία ενημέρωση: 2026-12-18.</sub>
 
 </div>

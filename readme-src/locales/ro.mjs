@@ -63,7 +63,7 @@ sudo apt install -y xvfb
 ### Clonare și rulare
 
 \`\`\`bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -211,7 +211,7 @@ cta_latest: "↓ Instalați Creelbox",
   faq_q8: "Este legal?",
   faq_a8: "Să descărcați ceva ce aveți dreptul să aveți este legal. Să descărcați ceva ce nu aveți dreptul să aveți nu este, iar niciun instrument nu schimbă asta. Consultați termenii de mai jos.",
   trouble_h2: "Când ceva nu merge bine",
-  trouble_intro: "1. **Inspectați jurnalul rândului:** Pe ecranul *Descărcări*, selectați elementul eșuat și deschideți fila **Jurnale** din inspectorul din dreapta pentru a vedea mesajul exact al motorului de descărcare.\n2. **Salvați un fișier de diagnosticare:** Accesați *Setări → Comportament → Salvează fișierul de diagnosticare* pentru a împacheta versiunile și jurnalele recente, cu calea folderului de utilizator eliminată.\n3. **Deschideți o problemă:** Atașați acel pachet pe [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) ca să îl putem reproduce și remedia rapid.",
+  trouble_intro: "1. **Inspectați jurnalul rândului:** Pe ecranul *Descărcări*, selectați elementul eșuat și deschideți fila **Jurnale** din inspectorul din dreapta pentru a vedea mesajul exact al motorului de descărcare.\n2. **Salvați un fișier de diagnosticare:** Accesați *Setări → Comportament → Salvează fișierul de diagnosticare* pentru a împacheta versiunile și jurnalele recente, cu calea folderului de utilizator eliminată.\n3. **Deschideți o problemă:** Atașați acel pachet pe [GitHub Issues](https://github.com/MFayizE/creelbox/issues) ca să îl putem reproduce și remedia rapid.",
   trouble_terminal_summary: "Lansați din terminal pentru jurnale detaliate la pornire (<code>--enable-logging --v=1</code>)",
   trouble_logs_note: "Atașați fișierul generat sau ieșirea din terminal la raportul de problemă.",
   tech_h2: "Sub capotă",
@@ -221,7 +221,7 @@ cta_latest: "↓ Instalați Creelbox",
   tos_h2: "Termeni de utilizare și licență",
   tos_note: "Creelbox este un instrument desktop cu scop general, pentru uz personal. Ceea ce descărcați cu el și dacă aveți dreptul să o faceți sunt aspecte de care răspundeți dvs. — inclusiv termenii site-urilor și legislația privind drepturile de autor din țara în care locuiți. Nu îl folosiți pentru a copia sau redistribui lucrări asupra cărora nu aveți drepturi; autorii nu își asumă nicio răspundere pentru utilizarea abuzivă.",
   license_h2: "Licență",
-  license_note: "Lansat sub [**Licența Publică Generală GNU v3.0 sau ulterioară (GPLv3)**](LICENSE) — gratuit, open-source și al dvs. Creelbox a început ca o ramură a unui proiect GPLv3 al lui Antonio Orionus, ale cărui mențiuni de copyright rămân în `LICENSE` și `THIRD_PARTY_NOTICES.txt` așa cum cere acea licență; Creelbox nu este acel proiect, nu poartă niciun element de brand al acestuia și nu este nici aprobat, nici susținut de autorul său. Erorile de aici aparțin [acestui depozit](https://github.com/MFayizE/Creelbox/issues).",
+  license_note: "Lansat sub [**Licența Publică Generală GNU v3.0 sau ulterioară (GPLv3)**](LICENSE) — gratuit, open-source și al dvs. Creelbox a început ca o ramură a unui proiect GPLv3 al lui Antonio Orionus, ale cărui mențiuni de copyright rămân în `LICENSE` și `THIRD_PARTY_NOTICES.txt` așa cum cere acea licență; Creelbox nu este acel proiect, nu poartă niciun element de brand al acestuia și nu este nici aprobat, nici susținut de autorul său. Erorile de aici aparțin [acestui depozit](https://github.com/MFayizE/creelbox/issues).",
   back_to_top: "↑ Înapoi sus",
   footer_credit: "GPLv3 · Creat de <a href=\"https://github.com/MFayizE\">@MFayizE</a>",
 };

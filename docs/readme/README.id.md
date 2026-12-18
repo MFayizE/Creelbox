@@ -10,9 +10,9 @@
 
 **Tanpa iklan. Tanpa akun. Tanpa penawaran berbayar. Tidak ada yang keluar dari komputer Anda selain unduhan itu sendiri.**
 
-[![Rilis](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Build](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![Situs web](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![Platform](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Lisensi](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Bahasa](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![Rilis](https://img.shields.io/github/v/release/MFayizE/creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/creelbox/releases/latest) [![Build](https://img.shields.io/github/actions/workflow/status/MFayizE/creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/creelbox/actions/workflows/release.yml) [![Situs web](https://img.shields.io/badge/Website-creelbox-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox/) ![Platform](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Lisensi](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Bahasa](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**Situs web ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ Instal Creelbox**](#install) &nbsp;·&nbsp; [Lihat layar aplikasi](#the-four-screens) &nbsp;·&nbsp; [Bangun dari sumber](#under-the-hood) &nbsp;·&nbsp; [Laporkan masalah](https://github.com/MFayizE/Creelbox/issues)
+[**Situs web ↗**](https://mfayize.github.io/creelbox/) &nbsp;·&nbsp; [**↓ Instal Creelbox**](#install) &nbsp;·&nbsp; [Lihat layar aplikasi](#the-four-screens) &nbsp;·&nbsp; [Bangun dari sumber](#under-the-hood) &nbsp;·&nbsp; [Laporkan masalah](https://github.com/MFayizE/creelbox/issues)
 
 <img src="../../build/banners/id-3c24e85cc6.jpg" alt="Creelbox: layar URL dengan tautan yang siap diunduh, di samping peramban bawaan." width="1200" />
 
@@ -130,10 +130,10 @@ Creelbox mengunduh dari **YouTube** dan **2.000+ situs video, audio, dan siaran 
 
 | Platform | Unduh | Catatan |
 | :--- | :--- | :--- |
-| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Penginstal NSIS standar (`Setup.exe`) atau Portabel tanpa instalasi (`.exe`). |
-| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Seret ke `Applications` (Apple Silicon & Intel), atau instal lewat Homebrew cask. |
-| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), bundel Flatpak, atau arsip portabel `.tar.gz`. |
-| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**Dapatkan rilis terbaru**](https://github.com/MFayizE/Creelbox/releases/latest) |
+| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Penginstal NSIS standar (`Setup.exe`) atau Portabel tanpa instalasi (`.exe`). |
+| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Seret ke `Applications` (Apple Silicon & Intel), atau instal lewat Homebrew cask. |
+| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), bundel Flatpak, atau arsip portabel `.tar.gz`. |
+| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/SHA256SUMS) | [**Dapatkan rilis terbaru**](https://github.com/MFayizE/creelbox/releases/latest) |
 
 <details>
 <summary><strong>Perintah penginstal shell satu baris & Homebrew</strong></summary>
@@ -145,10 +145,10 @@ Creelbox mengunduh dari **YouTube** dan **2.000+ situs video, audio, dan siaran 
 brew install --cask MFayizE/creelbox/creelbox
 
 # Linux — AppImage
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --appimage
 
 # Linux — Flatpak
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
 Skrip penginstal memilihkan build yang sesuai untuk komputer Anda dan menambahkannya ke PATH Anda.
@@ -263,7 +263,7 @@ chmod +x Creelbox-linux-x64.AppImage
 
 1. **Periksa log baris:** Di layar *Unduhan*, pilih item yang gagal lalu buka tab **Log** di inspektur sebelah kanan untuk melihat pesan pasti dari mesin pengunduh.
 2. **Simpan file diagnostik:** Buka *Pengaturan → Perilaku → Simpan file diagnostik* untuk menggabungkan versi dan log terbaru dengan jalur folder pengguna Anda yang telah dihapus.
-3. **Buka laporan masalah:** Lampirkan bundel tersebut di [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) agar kami dapat mereproduksi dan memperbaikinya dengan cepat.
+3. **Buka laporan masalah:** Lampirkan bundel tersebut di [GitHub Issues](https://github.com/MFayizE/creelbox/issues) agar kami dapat mereproduksi dan memperbaikinya dengan cepat.
 
 <details>
 <summary><strong>Jalankan dari terminal untuk log permulaan yang rinci (<code>--enable-logging --v=1</code>)</strong></summary>
@@ -354,7 +354,7 @@ sudo apt install -y xvfb
 ### Kloning &amp; jalankan
 
 ```bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -381,7 +381,7 @@ Laporan bug, terjemahan (50 bahasa), penyempurnaan UI, dan pull request sangat k
 
 Creelbox adalah alat desktop serbaguna untuk penggunaan pribadi. Apa yang Anda unduh dengannya, dan apakah Anda berhak melakukannya, merupakan tanggung jawab Anda — termasuk ketentuan situs dan hukum hak cipta di tempat tinggal Anda. Jangan gunakan untuk menyalin atau mendistribusikan ulang karya yang tidak menjadi hak Anda; penulis tidak bertanggung jawab atas penyalahgunaan apa pun.
 
-Dirilis di bawah [**GNU General Public License v3.0 atau yang lebih baru (GPLv3)**](../../LICENSE) — gratis, bersumber terbuka, dan sepenuhnya milik Anda. Creelbox berawal sebagai fork dari proyek GPLv3 oleh Antonio Orionus, yang pemberitahuan hak ciptanya tetap berada di `LICENSE` dan `THIRD_PARTY_NOTICES.txt` sebagaimana diwajibkan lisensi tersebut; Creelbox bukanlah proyek itu, tidak membawa mereknya, dan tidak didukung maupun disponsori oleh pembuatnya. Bug di sini dilaporkan ke [repositori ini](https://github.com/MFayizE/Creelbox/issues).
+Dirilis di bawah [**GNU General Public License v3.0 atau yang lebih baru (GPLv3)**](../../LICENSE) — gratis, bersumber terbuka, dan sepenuhnya milik Anda. Creelbox berawal sebagai fork dari proyek GPLv3 oleh Antonio Orionus, yang pemberitahuan hak ciptanya tetap berada di `LICENSE` dan `THIRD_PARTY_NOTICES.txt` sebagaimana diwajibkan lisensi tersebut; Creelbox bukanlah proyek itu, tidak membawa mereknya, dan tidak didukung maupun disponsori oleh pembuatnya. Bug di sini dilaporkan ke [repositori ini](https://github.com/MFayizE/creelbox/issues).
 
 ---
 
@@ -395,6 +395,6 @@ Dirilis di bawah [**GNU General Public License v3.0 atau yang lebih baru (GPLv3)
 
 GPLv3 · Dibangun oleh <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ Kembali ke atas</a>
 
-<sub>Terakhir diperbarui: 2026-12-15.</sub>
+<sub>Terakhir diperbarui: 2026-12-18.</sub>
 
 </div>

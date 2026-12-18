@@ -195,4 +195,4 @@ fi
 echo
 echo "✓ pushed $TAG"
 echo "  watch CI:  gh run watch"
-echo "  release:   https://github.com/MFayizE/Creelbox/releases/tag/$TAG"
+echo "  release:   https://github.com/MFayizE/creelbox/releases/tag/$TAG"

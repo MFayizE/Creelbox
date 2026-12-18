@@ -63,7 +63,7 @@ sudo apt install -y xvfb
 ### Kloning &amp; jalankan
 
 \`\`\`bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -211,7 +211,7 @@ cta_latest: "↓ Instal Creelbox",
   faq_q8: "Apakah ini legal?",
   faq_a8: "Mengunduh sesuatu yang memang berhak Anda miliki itu legal. Mengunduh sesuatu yang bukan hak Anda tidak legal, dan tidak ada alat yang mengubah hal itu. Lihat ketentuan di bawah.",
   trouble_h2: "Saat terjadi masalah",
-  trouble_intro: "1. **Periksa log baris:** Di layar *Unduhan*, pilih item yang gagal lalu buka tab **Log** di inspektur sebelah kanan untuk melihat pesan pasti dari mesin pengunduh.\n2. **Simpan file diagnostik:** Buka *Pengaturan → Perilaku → Simpan file diagnostik* untuk menggabungkan versi dan log terbaru dengan jalur folder pengguna Anda yang telah dihapus.\n3. **Buka laporan masalah:** Lampirkan bundel tersebut di [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) agar kami dapat mereproduksi dan memperbaikinya dengan cepat.",
+  trouble_intro: "1. **Periksa log baris:** Di layar *Unduhan*, pilih item yang gagal lalu buka tab **Log** di inspektur sebelah kanan untuk melihat pesan pasti dari mesin pengunduh.\n2. **Simpan file diagnostik:** Buka *Pengaturan → Perilaku → Simpan file diagnostik* untuk menggabungkan versi dan log terbaru dengan jalur folder pengguna Anda yang telah dihapus.\n3. **Buka laporan masalah:** Lampirkan bundel tersebut di [GitHub Issues](https://github.com/MFayizE/creelbox/issues) agar kami dapat mereproduksi dan memperbaikinya dengan cepat.",
   trouble_terminal_summary: "Jalankan dari terminal untuk log permulaan yang rinci (<code>--enable-logging --v=1</code>)",
   trouble_logs_note: "Lampirkan file yang dihasilkan atau keluaran terminal ke laporan masalah Anda.",
   tech_h2: "Di balik layar",
@@ -221,7 +221,7 @@ cta_latest: "↓ Instal Creelbox",
   tos_h2: "Ketentuan penggunaan &amp; Lisensi",
   tos_note: "Creelbox adalah alat desktop serbaguna untuk penggunaan pribadi. Apa yang Anda unduh dengannya, dan apakah Anda berhak melakukannya, merupakan tanggung jawab Anda — termasuk ketentuan situs dan hukum hak cipta di tempat tinggal Anda. Jangan gunakan untuk menyalin atau mendistribusikan ulang karya yang tidak menjadi hak Anda; penulis tidak bertanggung jawab atas penyalahgunaan apa pun.",
   license_h2: "Lisensi",
-  license_note: "Dirilis di bawah [**GNU General Public License v3.0 atau yang lebih baru (GPLv3)**](LICENSE) — gratis, bersumber terbuka, dan sepenuhnya milik Anda. Creelbox berawal sebagai fork dari proyek GPLv3 oleh Antonio Orionus, yang pemberitahuan hak ciptanya tetap berada di `LICENSE` dan `THIRD_PARTY_NOTICES.txt` sebagaimana diwajibkan lisensi tersebut; Creelbox bukanlah proyek itu, tidak membawa mereknya, dan tidak didukung maupun disponsori oleh pembuatnya. Bug di sini dilaporkan ke [repositori ini](https://github.com/MFayizE/Creelbox/issues).",
+  license_note: "Dirilis di bawah [**GNU General Public License v3.0 atau yang lebih baru (GPLv3)**](LICENSE) — gratis, bersumber terbuka, dan sepenuhnya milik Anda. Creelbox berawal sebagai fork dari proyek GPLv3 oleh Antonio Orionus, yang pemberitahuan hak ciptanya tetap berada di `LICENSE` dan `THIRD_PARTY_NOTICES.txt` sebagaimana diwajibkan lisensi tersebut; Creelbox bukanlah proyek itu, tidak membawa mereknya, dan tidak didukung maupun disponsori oleh pembuatnya. Bug di sini dilaporkan ke [repositori ini](https://github.com/MFayizE/creelbox/issues).",
   back_to_top: "↑ Kembali ke atas",
   footer_credit: "GPLv3 · Dibangun oleh <a href=\"https://github.com/MFayizE\">@MFayizE</a>",
 };

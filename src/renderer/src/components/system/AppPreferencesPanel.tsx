@@ -14,7 +14,7 @@ import {LanguagePicker} from './LanguagePicker.js'
 import {ThemeToggle} from './ThemeToggle.js'
 import {UpdateCheckControl} from './UpdateCheckControl.js'
 
-const GITHUB_ISSUES_URL = 'https://github.com/MFayizE/Creelbox/issues'
+const GITHUB_ISSUES_URL = 'https://github.com/MFayizE/creelbox/issues'
 
 export function AppearanceFields(): ReactNode {
 	const {t} = useTranslation()

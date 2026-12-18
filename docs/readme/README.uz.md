@@ -10,9 +10,9 @@ YouTube va 2 000+ boshqa saytlar uchun **universal desktop video yuklab oluvchi*
 
 **Reklamasiz. Hisoblarsiz. Pullik takliflarsiz. Qurilmangizdan yuklab olishning o'zidan boshqa hech narsa chiqmaydi.**
 
-[![Reliz](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Qurish](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![Veb-sayt](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![Platformalar](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Litsenziya](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Tillar](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![Reliz](https://img.shields.io/github/v/release/MFayizE/creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/creelbox/releases/latest) [![Qurish](https://img.shields.io/github/actions/workflow/status/MFayizE/creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/creelbox/actions/workflows/release.yml) [![Veb-sayt](https://img.shields.io/badge/Website-creelbox-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox/) ![Platformalar](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Litsenziya](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Tillar](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**Veb-sayt ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ Creelbox'ni o'rnating**](#install) &nbsp;·&nbsp; [Ekranlar bilan tanishish](#the-four-screens) &nbsp;·&nbsp; [Manbadan qurish](#under-the-hood) &nbsp;·&nbsp; [Muammo haqida xabar berish](https://github.com/MFayizE/Creelbox/issues)
+[**Veb-sayt ↗**](https://mfayize.github.io/creelbox/) &nbsp;·&nbsp; [**↓ Creelbox'ni o'rnating**](#install) &nbsp;·&nbsp; [Ekranlar bilan tanishish](#the-four-screens) &nbsp;·&nbsp; [Manbadan qurish](#under-the-hood) &nbsp;·&nbsp; [Muammo haqida xabar berish](https://github.com/MFayizE/creelbox/issues)
 
 <img src="../../build/banners/uz-a37d761c8d.jpg" alt="Creelbox: yuklab olishga tayyor havolali URL ekrani, ichki brauzer yonida." width="1200" />
 
@@ -130,10 +130,10 @@ Creelbox **YouTube** va **2 000+ boshqa video, audio va translyatsiya saytlarida
 
 | Platforma | Yuklab olish | Eslatmalar |
 | :--- | :--- | :--- |
-| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Standart NSIS o'rnatuvchisi (`Setup.exe`) yoki o'rnatishsiz Portable (`.exe`). |
-| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | `Applications` ga sudrab olib boring (Apple Silicon va Intel) yoki Homebrew cask orqali o'rnating. |
-| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), Flatpak paketi yoki ko'chma `.tar.gz` arxivi. |
-| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**Oxirgi relizni yuklab olish**](https://github.com/MFayizE/Creelbox/releases/latest) |
+| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Standart NSIS o'rnatuvchisi (`Setup.exe`) yoki o'rnatishsiz Portable (`.exe`). |
+| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | `Applications` ga sudrab olib boring (Apple Silicon va Intel) yoki Homebrew cask orqali o'rnating. |
+| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), Flatpak paketi yoki ko'chma `.tar.gz` arxivi. |
+| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/SHA256SUMS) | [**Oxirgi relizni yuklab olish**](https://github.com/MFayizE/creelbox/releases/latest) |
 
 <details>
 <summary><strong>Homebrew va bir qatorli shell o'rnatish buyruqlari</strong></summary>
@@ -145,10 +145,10 @@ Creelbox **YouTube** va **2 000+ boshqa video, audio va translyatsiya saytlarida
 brew install --cask MFayizE/creelbox/creelbox
 
 # Linux — AppImage
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --appimage
 
 # Linux — Flatpak
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
 O'rnatish skripti qurilmangiz uchun mos tuzilmani tanlaydi va uni PATH ga qo'shadi.
@@ -263,7 +263,7 @@ chmod +x Creelbox-linux-x64.AppImage
 
 1. **Qator jurnalini tekshiring:** *Yuklamalar* ekranida muvaffaqiyatsiz elementni tanlang va mexanizmning aniq xabarini ko'rish uchun o'ng tomondagi inspektorda **Jurnallar** varag'ini oching.
 2. **Diagnostika faylini saqlang:** Versiyalar va oxirgi jurnallarni foydalanuvchi papkasi yo'lisiz bitta faylga jamlash uchun *Sozlamalar → Xatti-harakat → Diagnostika faylini saqlash* ga o'ting.
-3. **Issue oching:** Muammoni tezroq takrorlab tuzatishimiz uchun o'sha faylni [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) ga biriktiring.
+3. **Issue oching:** Muammoni tezroq takrorlab tuzatishimiz uchun o'sha faylni [GitHub Issues](https://github.com/MFayizE/creelbox/issues) ga biriktiring.
 
 <details>
 <summary><strong>Batafsil ishga tushish jurnallari uchun terminaldan ishga tushiring (<code>--enable-logging --v=1</code>)</strong></summary>
@@ -354,7 +354,7 @@ sudo apt install -y xvfb
 ### Klonlash va ishga tushirish
 
 ```bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -381,7 +381,7 @@ Xatoliklar haqidagi hisobotlar, tarjimalar (50 til), UI sayqallash va pull reque
 
 Creelbox — shaxsiy foydalanish uchun umumiy maqsadli desktop vosita. U bilan nima yuklab olishingiz va bunga huquqingiz bor-yo'qligi — jumladan sayt shartlari va yashash joyingizdagi mualliflik huquqi qonunlari bo'yicha javobgarlik o'z zimmangizda. Foydalanish huquqingiz bo'lmagan ishlarni nusxalash yoki tarqatish uchun undan foydalanmang; mualliflar noto'g'ri foydalanish uchun hech qanday javobgarlikni o'z zimmasiga olmaydi.
 
-[**GNU General Public License v3.0 yoki undan keyingi (GPLv3)**](../../LICENSE) ostida chiqarilgan — bepul, ochiq manbali va sizniki. Creelbox Antonio Orionus yaratgan GPLv3 loyihasining forki sifatida boshlangan bo'lib, ushbu litsenziya talabiga ko'ra uning mualliflik huquqi bildirishnomalari `LICENSE` va `THIRD_PARTY_NOTICES.txt` da saqlanadi; Creelbox o'sha loyiha emas, uning hech qanday brendingini olib yurmaydi hamda uning muallifi tomonidan ma'qullanmaydi va qo'llab-quvvatlanmaydi. Bu yerdagi xatoliklar [ushbu repozitoriyga](https://github.com/MFayizE/Creelbox/issues) tegishli.
+[**GNU General Public License v3.0 yoki undan keyingi (GPLv3)**](../../LICENSE) ostida chiqarilgan — bepul, ochiq manbali va sizniki. Creelbox Antonio Orionus yaratgan GPLv3 loyihasining forki sifatida boshlangan bo'lib, ushbu litsenziya talabiga ko'ra uning mualliflik huquqi bildirishnomalari `LICENSE` va `THIRD_PARTY_NOTICES.txt` da saqlanadi; Creelbox o'sha loyiha emas, uning hech qanday brendingini olib yurmaydi hamda uning muallifi tomonidan ma'qullanmaydi va qo'llab-quvvatlanmaydi. Bu yerdagi xatoliklar [ushbu repozitoriyga](https://github.com/MFayizE/creelbox/issues) tegishli.
 
 ---
 
@@ -395,6 +395,6 @@ Creelbox — shaxsiy foydalanish uchun umumiy maqsadli desktop vosita. U bilan n
 
 GPLv3 · <a href="https://github.com/MFayizE">@MFayizE</a> tomonidan yaratilgan · <a href="#top">↑ Yuqoriga qaytish</a>
 
-<sub>Oxirgi yangilanish: 2026-12-15.</sub>
+<sub>Oxirgi yangilanish: 2026-12-18.</sub>
 
 </div>

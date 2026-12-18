@@ -10,9 +10,9 @@
 
 **Bez reklāmām. Bez kontiem. Bez uzmācīgas pārdošanas. Nekas nepamet jūsu datoru, izņemot pašu lejupielādi.**
 
-[![Laidiens](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Būvējums](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![Vietne](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![Platformas](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Licence](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Valodas](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![Laidiens](https://img.shields.io/github/v/release/MFayizE/creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/creelbox/releases/latest) [![Būvējums](https://img.shields.io/github/actions/workflow/status/MFayizE/creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/creelbox/actions/workflows/release.yml) [![Vietne](https://img.shields.io/badge/Website-creelbox-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox/) ![Platformas](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Licence](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Valodas](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**Vietne ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ Instalēt Creelbox**](#install) &nbsp;·&nbsp; [Apskatīt ekrānus](#the-four-screens) &nbsp;·&nbsp; [Būvēt no pirmkoda](#under-the-hood) &nbsp;·&nbsp; [Ziņot par problēmu](https://github.com/MFayizE/Creelbox/issues)
+[**Vietne ↗**](https://mfayize.github.io/creelbox/) &nbsp;·&nbsp; [**↓ Instalēt Creelbox**](#install) &nbsp;·&nbsp; [Apskatīt ekrānus](#the-four-screens) &nbsp;·&nbsp; [Būvēt no pirmkoda](#under-the-hood) &nbsp;·&nbsp; [Ziņot par problēmu](https://github.com/MFayizE/creelbox/issues)
 
 <img src="../../build/banners/lv-192f7bd365.jpg" alt="Creelbox: URL ekrāns ar lejupielādei gatavu saiti blakus iebūvētajam pārlūkam." width="1200" />
 
@@ -130,10 +130,10 @@ Creelbox lejupielādē no **YouTube** un **2000+ citām video, audio un tiešrai
 
 | Platforma | Lejupielāde | Piezīmes |
 | :--- | :--- | :--- |
-| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Standarta NSIS instalētājs (`Setup.exe`) vai portatīvā versija bez instalēšanas (`.exe`). |
-| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Ievelciet mapē `Applications` (Apple Silicon un Intel) vai instalējiet ar Homebrew cask. |
-| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), Flatpak pakotne vai portatīvais `.tar.gz` arhīvs. |
-| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**Iegūt jaunāko laidienu**](https://github.com/MFayizE/Creelbox/releases/latest) |
+| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Standarta NSIS instalētājs (`Setup.exe`) vai portatīvā versija bez instalēšanas (`.exe`). |
+| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Ievelciet mapē `Applications` (Apple Silicon un Intel) vai instalējiet ar Homebrew cask. |
+| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), Flatpak pakotne vai portatīvais `.tar.gz` arhīvs. |
+| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/SHA256SUMS) | [**Iegūt jaunāko laidienu**](https://github.com/MFayizE/creelbox/releases/latest) |
 
 <details>
 <summary><strong>Homebrew un vienas rindiņas čaulas instalētāja komandas</strong></summary>
@@ -145,10 +145,10 @@ Creelbox lejupielādē no **YouTube** un **2000+ citām video, audio un tiešrai
 brew install --cask MFayizE/creelbox/creelbox
 
 # Linux — AppImage
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --appimage
 
 # Linux — Flatpak
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
 Instalētāja skripts izvēlas jūsu ierīcei atbilstošo būvējumu un pievieno to jūsu PATH.
@@ -263,7 +263,7 @@ chmod +x Creelbox-linux-x64.AppImage
 
 1. **Pārbaudiet rindas žurnālu:** ekrānā *Lejupielādes* atlasiet neizdevušos vienumu un labās puses inspektorā atveriet cilni **Žurnāli**, lai redzētu precīzu dzinēja ziņojumu.
 2. **Saglabājiet diagnostikas failu:** dodieties uz *Iestatījumi → Darbība → Saglabāt diagnostikas failu*, lai apkopotu versijas un nesenos žurnālus ar noņemtu lietotāja mapes ceļu.
-3. **Atveriet problēmas ziņojumu:** pievienojiet šo failu vietnē [GitHub Issues](https://github.com/MFayizE/Creelbox/issues), lai mēs varētu problēmu ātri reproducēt un novērst.
+3. **Atveriet problēmas ziņojumu:** pievienojiet šo failu vietnē [GitHub Issues](https://github.com/MFayizE/creelbox/issues), lai mēs varētu problēmu ātri reproducēt un novērst.
 
 <details>
 <summary><strong>Palaidiet no termināļa, lai iegūtu detalizētus startēšanas žurnālus (<code>--enable-logging --v=1</code>)</strong></summary>
@@ -354,7 +354,7 @@ sudo apt install -y xvfb
 ### Klonēt un palaist
 
 ```bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -381,7 +381,7 @@ Kļūdu ziņojumi, tulkojumi (50 valodas), lietotāja saskarnes pilnveidojumi un
 
 Creelbox ir vispārēja lietojuma darbvirsmas rīks personīgai lietošanai. Par to, ko ar to lejupielādējat un vai jums ir tiesības to darīt, esat atbildīgs jūs pats — tostarp par vietņu noteikumiem un autortiesību likumiem jūsu dzīvesvietā. Neizmantojiet to, lai kopētu vai izplatītu darbus, uz kuriem jums nav tiesību; autori neuzņemas nekādu atbildību par ļaunprātīgu izmantošanu.
 
-Izlaists ar [**GNU General Public License v3.0 vai jaunāku (GPLv3)**](../../LICENSE) — bezmaksas, atvērtā koda un pilnībā jūsu. Creelbox sākās kā Antonio Orionus GPLv3 projekta atzars, kura autortiesību paziņojumi saglabājas failos `LICENSE` un `THIRD_PARTY_NOTICES.txt`, kā to pieprasa šī licence; Creelbox nav tas projekts, neizmanto tā zīmolu, un tā autors to neatbalsta un neapstiprina. Kļūdu ziņojumi jāiesniedz [šajā repozitorijā](https://github.com/MFayizE/Creelbox/issues).
+Izlaists ar [**GNU General Public License v3.0 vai jaunāku (GPLv3)**](../../LICENSE) — bezmaksas, atvērtā koda un pilnībā jūsu. Creelbox sākās kā Antonio Orionus GPLv3 projekta atzars, kura autortiesību paziņojumi saglabājas failos `LICENSE` un `THIRD_PARTY_NOTICES.txt`, kā to pieprasa šī licence; Creelbox nav tas projekts, neizmanto tā zīmolu, un tā autors to neatbalsta un neapstiprina. Kļūdu ziņojumi jāiesniedz [šajā repozitorijā](https://github.com/MFayizE/creelbox/issues).
 
 ---
 
@@ -395,6 +395,6 @@ Izlaists ar [**GNU General Public License v3.0 vai jaunāku (GPLv3)**](../../LIC
 
 GPLv3 · Izveidoja <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ Uz augšu</a>
 
-<sub>Pēdējo reizi atjaunināts: 2026-12-15.</sub>
+<sub>Pēdējo reizi atjaunināts: 2026-12-18.</sub>
 
 </div>

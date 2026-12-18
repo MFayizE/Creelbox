@@ -63,7 +63,7 @@ sudo apt install -y xvfb
 ### Klonla ve çalıştır
 
 \`\`\`bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -211,7 +211,7 @@ cta_latest: "↓ Creelbox'yi kur",
   faq_q8: "Bu yasal mı?",
   faq_a8: "Sahip olma hakkınız olan bir şeyi indirmek yasaldır. Sahip olmadığınız bir şeyi indirmek değildir ve hiçbir araç bunu değiştirmez. Aşağıdaki şartlara bakın.",
   trouble_h2: "Bir şeyler ters gittiğinde",
-  trouble_intro: "1. **Satır günlüğünü inceleyin:** *İndirmeler* ekranında, başarısız olan öğeyi seçin ve tam indirme motoru mesajını görmek için sağ taraftaki denetleyicideki **Günlükler** sekmesini açın.\n2. **Tanılama dosyası kaydedin:** Sürümleri ve son günlükleri kullanıcı klasörü yolunuz temizlenmiş şekilde paketlemek için *Ayarlar → Davranış → Tanılamaları kaydet* kısmına gidin.\n3. **Sorun açın:** Hızlıca yeniden oluşturup düzeltebilmemiz için bu paketi [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) kısmına ekleyin.",
+  trouble_intro: "1. **Satır günlüğünü inceleyin:** *İndirmeler* ekranında, başarısız olan öğeyi seçin ve tam indirme motoru mesajını görmek için sağ taraftaki denetleyicideki **Günlükler** sekmesini açın.\n2. **Tanılama dosyası kaydedin:** Sürümleri ve son günlükleri kullanıcı klasörü yolunuz temizlenmiş şekilde paketlemek için *Ayarlar → Davranış → Tanılamaları kaydet* kısmına gidin.\n3. **Sorun açın:** Hızlıca yeniden oluşturup düzeltebilmemiz için bu paketi [GitHub Issues](https://github.com/MFayizE/creelbox/issues) kısmına ekleyin.",
   trouble_terminal_summary: "Ayrıntılı başlangıç günlükleri için terminalden başlatın (<code>--enable-logging --v=1</code>)",
   trouble_logs_note: "Oluşturulan dosyayı veya terminal çıktısını sorun raporunuza ekleyin.",
   tech_h2: "Teknik detaylar",
@@ -221,7 +221,7 @@ cta_latest: "↓ Creelbox'yi kur",
   tos_h2: "Kullanım şartları ve Lisans",
   tos_note: "Creelbox, kişisel kullanım için genel amaçlı bir masaüstü aracıdır. Bununla ne indirdiğiniz ve indirme hakkınızın olup olmadığı, site şartları ve yaşadığınız yerdeki telif hakkı yasaları dahil olmak üzere sizin sorumluluğunuzdadır. Hakkınız olmayan bir çalışmayı kopyalamak veya yeniden dağıtmak için kullanmayın; yazarlar kötüye kullanım için hiçbir sorumluluk kabul etmez.",
   license_h2: "Lisans",
-  license_note: " [**GNU General Public License v3.0 veya sonrası (GPLv3)**](LICENSE) altında yayınlanmıştır — ücretsiz, açık kaynaklı ve tamamen sizin. Creelbox, telif hakkı bildirimleri bu lisansın gerektirdiği şekilde `LICENSE` ve `THIRD_PARTY_NOTICES.txt` dosyalarında kalan Antonio Orionus'un bir GPLv3 projesinin çatallanması (fork) olarak başlamıştır; Creelbox o proje değildir, markasını taşımaz ve yazarı tarafından desteklenmez veya onaylanmaz. Buradaki hatalar [bu depoya](https://github.com/MFayizE/Creelbox/issues) bildirilmelidir.",
+  license_note: " [**GNU General Public License v3.0 veya sonrası (GPLv3)**](LICENSE) altında yayınlanmıştır — ücretsiz, açık kaynaklı ve tamamen sizin. Creelbox, telif hakkı bildirimleri bu lisansın gerektirdiği şekilde `LICENSE` ve `THIRD_PARTY_NOTICES.txt` dosyalarında kalan Antonio Orionus'un bir GPLv3 projesinin çatallanması (fork) olarak başlamıştır; Creelbox o proje değildir, markasını taşımaz ve yazarı tarafından desteklenmez veya onaylanmaz. Buradaki hatalar [bu depoya](https://github.com/MFayizE/creelbox/issues) bildirilmelidir.",
   back_to_top: "↑ Başa dön",
   footer_credit: "GPLv3 · <a href=\"https://github.com/MFayizE\">@MFayizE</a> tarafından geliştirilmiştir",
 };

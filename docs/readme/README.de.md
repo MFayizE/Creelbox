@@ -10,9 +10,9 @@
 
 **Keine Werbung. Keine Konten. Kein Upselling. Nichts verlässt deinen Rechner außer dem Download selbst.**
 
-[![Release](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Build](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![Webseite](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![Plattformen](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![License](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Languages](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![Release](https://img.shields.io/github/v/release/MFayizE/creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/creelbox/releases/latest) [![Build](https://img.shields.io/github/actions/workflow/status/MFayizE/creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/creelbox/actions/workflows/release.yml) [![Webseite](https://img.shields.io/badge/Website-creelbox-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox/) ![Plattformen](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![License](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Languages](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**Webseite ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ Creelbox installieren**](#install) &nbsp;·&nbsp; [Ansichten entdecken](#the-four-screens) &nbsp;·&nbsp; [Aus dem Quellcode bauen](#under-the-hood) &nbsp;·&nbsp; [Problem melden](https://github.com/MFayizE/Creelbox/issues)
+[**Webseite ↗**](https://mfayize.github.io/creelbox/) &nbsp;·&nbsp; [**↓ Creelbox installieren**](#install) &nbsp;·&nbsp; [Ansichten entdecken](#the-four-screens) &nbsp;·&nbsp; [Aus dem Quellcode bauen](#under-the-hood) &nbsp;·&nbsp; [Problem melden](https://github.com/MFayizE/creelbox/issues)
 
 <img src="../../build/banners/de-65c3dad062.jpg" alt="Creelbox: Der URL-Bildschirm mit einem Link zum Herunterladen, neben dem integrierten Browser." width="1200" />
 
@@ -130,10 +130,10 @@ Creelbox lädt von **YouTube** und **über 2.000 weiteren Video-, Audio- und Bro
 
 | Plattform | Download | Hinweise |
 | :--- | :--- | :--- |
-| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Standard-NSIS-Installer (`Setup.exe`) oder direkt ausführbare Portable-Version (`.exe`). |
-| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | In `Programme` ziehen (Apple Silicon & Intel) oder per Homebrew-Cask installieren. |
-| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), Flatpak-Paket oder portables `.tar.gz`-Archiv. |
-| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**Neuesten Release holen**](https://github.com/MFayizE/Creelbox/releases/latest) |
+| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Standard-NSIS-Installer (`Setup.exe`) oder direkt ausführbare Portable-Version (`.exe`). |
+| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | In `Programme` ziehen (Apple Silicon & Intel) oder per Homebrew-Cask installieren. |
+| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), Flatpak-Paket oder portables `.tar.gz`-Archiv. |
+| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/SHA256SUMS) | [**Neuesten Release holen**](https://github.com/MFayizE/creelbox/releases/latest) |
 
 <details>
 <summary><strong>Homebrew- & Einzeiler-Installationsbefehle für das Terminal</strong></summary>
@@ -145,10 +145,10 @@ Creelbox lädt von **YouTube** und **über 2.000 weiteren Video-, Audio- und Bro
 brew install --cask MFayizE/creelbox/creelbox
 
 # Linux — AppImage
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --appimage
 
 # Linux — Flatpak
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
 Das Installationsskript wählt den passenden Build für deinen Rechner und trägt ihn in deinen PATH ein.
@@ -263,7 +263,7 @@ chmod +x Creelbox-linux-x64.AppImage
 
 1. **Zeilenprotokoll prüfen:** Wähle in der Ansicht *Downloads* den fehlgeschlagenen Eintrag aus und öffne rechts den Tab **Protokolle**, um die genaue Meldung der Engine zu sehen.
 2. **Diagnosedatei speichern:** Gehe zu *Einstellungen → Verhalten → Diagnosedatei speichern*, um Versionen und aktuelle Protokolle ohne deinen Benutzerordner-Pfad zu bündeln.
-3. **Issue eröffnen:** Hänge diese Datei auf [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) an, damit wir das Problem schnell nachstellen und beheben können.
+3. **Issue eröffnen:** Hänge diese Datei auf [GitHub Issues](https://github.com/MFayizE/creelbox/issues) an, damit wir das Problem schnell nachstellen und beheben können.
 
 <details>
 <summary><strong>Aus dem Terminal starten für ausführliche Startprotokolle (<code>--enable-logging --v=1</code>)</strong></summary>
@@ -354,7 +354,7 @@ sudo apt install -y xvfb
 ### Klonen &amp; starten
 
 ```bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -381,7 +381,7 @@ Fehlerberichte, Übersetzungen (50 Sprachen), Feinschliff an der Oberfläche und
 
 Creelbox ist ein universelles Desktop-Werkzeug für den persönlichen Gebrauch. Was du damit herunterlädst und ob du die Rechte dazu hast, liegt in deiner Verantwortung — einschließlich der Nutzungsbedingungen der jeweiligen Seite und des Urheberrechts deines Landes. Verwende es nicht, um Werke ohne Erlaubnis zu kopieren oder weiterzuverbreiten; die Autoren übernehmen keine Haftung für Missbrauch.
 
-Veröffentlicht unter der [**GNU General Public License v3.0 oder neuer (GPLv3)**](../../LICENSE) — kostenlos, Open Source und für dich gemacht. Creelbox begann als Fork eines GPLv3-Projekts von Antonio Orionus, dessen Urheberrechtshinweise gemäß dieser Lizenz in `LICENSE` und `THIRD_PARTY_NOTICES.txt` erhalten bleiben; Creelbox ist nicht jenes Projekt, trägt keines seiner Markenzeichen und wird von dessen Autor weder unterstützt noch gewartet. Fehlerberichte zu dieser App gehören in [dieses Repository](https://github.com/MFayizE/Creelbox/issues).
+Veröffentlicht unter der [**GNU General Public License v3.0 oder neuer (GPLv3)**](../../LICENSE) — kostenlos, Open Source und für dich gemacht. Creelbox begann als Fork eines GPLv3-Projekts von Antonio Orionus, dessen Urheberrechtshinweise gemäß dieser Lizenz in `LICENSE` und `THIRD_PARTY_NOTICES.txt` erhalten bleiben; Creelbox ist nicht jenes Projekt, trägt keines seiner Markenzeichen und wird von dessen Autor weder unterstützt noch gewartet. Fehlerberichte zu dieser App gehören in [dieses Repository](https://github.com/MFayizE/creelbox/issues).
 
 ---
 
@@ -395,6 +395,6 @@ Veröffentlicht unter der [**GNU General Public License v3.0 oder neuer (GPLv3)*
 
 GPLv3 · Erstellt von <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ Nach oben</a>
 
-<sub>Zuletzt aktualisiert: 2026-12-15.</sub>
+<sub>Zuletzt aktualisiert: 2026-12-18.</sub>
 
 </div>

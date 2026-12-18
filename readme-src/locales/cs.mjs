@@ -63,7 +63,7 @@ sudo apt install -y xvfb
 ### Naklonování a spuštění
 
 \`\`\`bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -211,7 +211,7 @@ cta_latest: "↓ Nainstalovat Creelbox",
   faq_q8: "Je to legální?",
   faq_a8: "Stahovat něco, k čemu máte právo, je legální. Stahovat něco, k čemu právo nemáte, není, a žádný nástroj to nemění. Viz podmínky níže.",
   trouble_h2: "Když se něco pokazí",
-  trouble_intro: "1. **Zkontrolujte protokol řádku:** Na obrazovce *Stahování* vyberte neúspěšnou položku a v pravém inspektoru otevřete kartu **Protokoly**, kde uvidíte přesnou zprávu stahovacího modulu.\n2. **Uložte diagnostický soubor:** Přejděte do *Nastavení → Chování → Uložit diagnostický soubor* a zabalte verze i nedávné protokoly s odstraněnou cestou k vaší uživatelské složce.\n3. **Otevřete hlášení:** Přiložte tento balíček v [GitHub Issues](https://github.com/MFayizE/Creelbox/issues), abychom chybu mohli rychle reprodukovat a opravit.",
+  trouble_intro: "1. **Zkontrolujte protokol řádku:** Na obrazovce *Stahování* vyberte neúspěšnou položku a v pravém inspektoru otevřete kartu **Protokoly**, kde uvidíte přesnou zprávu stahovacího modulu.\n2. **Uložte diagnostický soubor:** Přejděte do *Nastavení → Chování → Uložit diagnostický soubor* a zabalte verze i nedávné protokoly s odstraněnou cestou k vaší uživatelské složce.\n3. **Otevřete hlášení:** Přiložte tento balíček v [GitHub Issues](https://github.com/MFayizE/creelbox/issues), abychom chybu mohli rychle reprodukovat a opravit.",
   trouble_terminal_summary: "Spustit z terminálu pro podrobné protokoly spuštění (<code>--enable-logging --v=1</code>)",
   trouble_logs_note: "Přiložte vygenerovaný soubor nebo výstup z terminálu k vašemu hlášení problému.",
   tech_h2: "Pod kapotou",
@@ -221,7 +221,7 @@ cta_latest: "↓ Nainstalovat Creelbox",
   tos_h2: "Podmínky použití a licence",
   tos_note: "Creelbox je univerzální desktopový nástroj pro osobní použití. Za to, co s ním stahujete a zda na to máte právo, odpovídáte vy — včetně podmínek jednotlivých webů a autorského zákona ve vaší zemi. Nepoužívejte jej ke kopírování ani šíření děl, k nimž nemáte oprávnění; autoři nenesou žádnou odpovědnost za zneužití.",
   license_h2: "Licence",
-  license_note: "Vydáno pod licencí [**GNU General Public License v3.0 nebo novější (GPLv3)**](LICENSE) — zdarma, s otevřeným zdrojovým kódem a navždy vaše. Creelbox vznikl jako fork projektu pod licencí GPLv3 od Antonia Orionuse, jehož autorská upozornění zůstávají v souborech `LICENSE` a `THIRD_PARTY_NOTICES.txt`, jak tato licence vyžaduje; Creelbox není tímto projektem, nenese žádnou jeho značku a není jeho autorem podporováno ani schváleno. Chyby zde patří do [tohoto repozitáře](https://github.com/MFayizE/Creelbox/issues).",
+  license_note: "Vydáno pod licencí [**GNU General Public License v3.0 nebo novější (GPLv3)**](LICENSE) — zdarma, s otevřeným zdrojovým kódem a navždy vaše. Creelbox vznikl jako fork projektu pod licencí GPLv3 od Antonia Orionuse, jehož autorská upozornění zůstávají v souborech `LICENSE` a `THIRD_PARTY_NOTICES.txt`, jak tato licence vyžaduje; Creelbox není tímto projektem, nenese žádnou jeho značku a není jeho autorem podporováno ani schváleno. Chyby zde patří do [tohoto repozitáře](https://github.com/MFayizE/creelbox/issues).",
   back_to_top: "↑ Zpět nahoru",
   footer_credit: "GPLv3 · Vytvořil <a href=\"https://github.com/MFayizE\">@MFayizE</a>",
 };

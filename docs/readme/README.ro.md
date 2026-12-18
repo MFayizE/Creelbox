@@ -10,9 +10,9 @@
 
 **Fără reclame. Fără conturi. Fără vânzări suplimentare. Nimic nu părăsește calculatorul dvs. în afară de descărcarea propriu-zisă.**
 
-[![Versiune](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Build](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![Site web](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![Platforme](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Licență](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Limbi](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![Versiune](https://img.shields.io/github/v/release/MFayizE/creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/creelbox/releases/latest) [![Build](https://img.shields.io/github/actions/workflow/status/MFayizE/creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/creelbox/actions/workflows/release.yml) [![Site web](https://img.shields.io/badge/Website-creelbox-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox/) ![Platforme](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Licență](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Limbi](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**Site web ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ Instalați Creelbox**](#install) &nbsp;·&nbsp; [Explorați ecranele](#the-four-screens) &nbsp;·&nbsp; [Compilați din sursă](#under-the-hood) &nbsp;·&nbsp; [Raportați o problemă](https://github.com/MFayizE/Creelbox/issues)
+[**Site web ↗**](https://mfayize.github.io/creelbox/) &nbsp;·&nbsp; [**↓ Instalați Creelbox**](#install) &nbsp;·&nbsp; [Explorați ecranele](#the-four-screens) &nbsp;·&nbsp; [Compilați din sursă](#under-the-hood) &nbsp;·&nbsp; [Raportați o problemă](https://github.com/MFayizE/creelbox/issues)
 
 <img src="../../build/banners/ro-a3132cbc74.jpg" alt="Creelbox: ecranul URL cu un link gata de descărcat, alături de browserul încorporat." width="1200" />
 
@@ -130,10 +130,10 @@ Creelbox descarcă de pe **YouTube** și **peste 2.000 de alte site-uri video, a
 
 | Platformă | Descărcare | Note |
 | :--- | :--- | :--- |
-| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Program de instalare NSIS standard (`Setup.exe`) sau versiune portabilă fără instalare (`.exe`). |
-| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Trageți în `Applications` (Apple Silicon și Intel) sau instalați prin Homebrew cask. |
-| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), pachet Flatpak sau arhivă portabilă `.tar.gz`. |
-| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**Descărcați cea mai recentă versiune**](https://github.com/MFayizE/Creelbox/releases/latest) |
+| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Program de instalare NSIS standard (`Setup.exe`) sau versiune portabilă fără instalare (`.exe`). |
+| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Trageți în `Applications` (Apple Silicon și Intel) sau instalați prin Homebrew cask. |
+| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), pachet Flatpak sau arhivă portabilă `.tar.gz`. |
+| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/SHA256SUMS) | [**Descărcați cea mai recentă versiune**](https://github.com/MFayizE/creelbox/releases/latest) |
 
 <details>
 <summary><strong>Comenzi de instalare cu Homebrew și script pe o singură linie</strong></summary>
@@ -145,10 +145,10 @@ Creelbox descarcă de pe **YouTube** și **peste 2.000 de alte site-uri video, a
 brew install --cask MFayizE/creelbox/creelbox
 
 # Linux — AppImage
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --appimage
 
 # Linux — Flatpak
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
 Scriptul de instalare alege versiunea potrivită pentru calculatorul dvs. și o adaugă în PATH.
@@ -263,7 +263,7 @@ chmod +x Creelbox-linux-x64.AppImage
 
 1. **Inspectați jurnalul rândului:** Pe ecranul *Descărcări*, selectați elementul eșuat și deschideți fila **Jurnale** din inspectorul din dreapta pentru a vedea mesajul exact al motorului de descărcare.
 2. **Salvați un fișier de diagnosticare:** Accesați *Setări → Comportament → Salvează fișierul de diagnosticare* pentru a împacheta versiunile și jurnalele recente, cu calea folderului de utilizator eliminată.
-3. **Deschideți o problemă:** Atașați acel pachet pe [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) ca să îl putem reproduce și remedia rapid.
+3. **Deschideți o problemă:** Atașați acel pachet pe [GitHub Issues](https://github.com/MFayizE/creelbox/issues) ca să îl putem reproduce și remedia rapid.
 
 <details>
 <summary><strong>Lansați din terminal pentru jurnale detaliate la pornire (<code>--enable-logging --v=1</code>)</strong></summary>
@@ -354,7 +354,7 @@ sudo apt install -y xvfb
 ### Clonare și rulare
 
 ```bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -381,7 +381,7 @@ Rapoartele de erori, traducerile (50 limbi), finisările de interfață și cere
 
 Creelbox este un instrument desktop cu scop general, pentru uz personal. Ceea ce descărcați cu el și dacă aveți dreptul să o faceți sunt aspecte de care răspundeți dvs. — inclusiv termenii site-urilor și legislația privind drepturile de autor din țara în care locuiți. Nu îl folosiți pentru a copia sau redistribui lucrări asupra cărora nu aveți drepturi; autorii nu își asumă nicio răspundere pentru utilizarea abuzivă.
 
-Lansat sub [**Licența Publică Generală GNU v3.0 sau ulterioară (GPLv3)**](../../LICENSE) — gratuit, open-source și al dvs. Creelbox a început ca o ramură a unui proiect GPLv3 al lui Antonio Orionus, ale cărui mențiuni de copyright rămân în `LICENSE` și `THIRD_PARTY_NOTICES.txt` așa cum cere acea licență; Creelbox nu este acel proiect, nu poartă niciun element de brand al acestuia și nu este nici aprobat, nici susținut de autorul său. Erorile de aici aparțin [acestui depozit](https://github.com/MFayizE/Creelbox/issues).
+Lansat sub [**Licența Publică Generală GNU v3.0 sau ulterioară (GPLv3)**](../../LICENSE) — gratuit, open-source și al dvs. Creelbox a început ca o ramură a unui proiect GPLv3 al lui Antonio Orionus, ale cărui mențiuni de copyright rămân în `LICENSE` și `THIRD_PARTY_NOTICES.txt` așa cum cere acea licență; Creelbox nu este acel proiect, nu poartă niciun element de brand al acestuia și nu este nici aprobat, nici susținut de autorul său. Erorile de aici aparțin [acestui depozit](https://github.com/MFayizE/creelbox/issues).
 
 ---
 
@@ -395,6 +395,6 @@ Lansat sub [**Licența Publică Generală GNU v3.0 sau ulterioară (GPLv3)**](..
 
 GPLv3 · Creat de <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ Înapoi sus</a>
 
-<sub>Ultima actualizare: 2026-12-15.</sub>
+<sub>Ultima actualizare: 2026-12-18.</sub>
 
 </div>

@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Lets local AI agents and scripts drive the [Creelbox](https://github.com/MFayizE/Creelbox) desktop app: add links, read the queue, wait for downloads, pause and resume. It is an [MCP](https://modelcontextprotocol.io) server on stdio and a command line in one binary, and it speaks the Creelbox **Control API** ([`creelbox-control`](../creelbox-control)) to the running app over a local socket (a named pipe on Windows).
+Lets local AI agents and scripts drive the [Creelbox](https://github.com/MFayizE/creelbox) desktop app: add links, read the queue, wait for downloads, pause and resume. It is an [MCP](https://modelcontextprotocol.io) server on stdio and a command line in one binary, and it speaks the Creelbox **Control API** ([`creelbox-control`](../creelbox-control)) to the running app over a local socket (a named pipe on Windows).
 
 Creelbox has to be running on the same machine, as the same user. The server starts and lists its tools while Creelbox is closed; a tool call then answers "Creelbox is not running. Open Creelbox and try again."
 

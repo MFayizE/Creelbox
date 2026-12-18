@@ -63,7 +63,7 @@ sudo apt install -y xvfb
 ### Klonen &amp; uitvoeren
 
 \`\`\`bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -211,7 +211,7 @@ cta_latest: "↓ Creelbox installeren",
   faq_q8: "Is dit legaal?",
   faq_a8: "Iets downloaden waarop je recht hebt wel. Iets downloaden waarop je geen recht hebt niet, en geen enkele tool verandert dat. Zie de voorwaarden hieronder.",
   trouble_h2: "Als er iets misgaat",
-  trouble_intro: "1. **Bekijk het rijlogboek:** Selecteer op het scherm *Downloads* het mislukte item en open het tabblad **Logboeken** in het rechterpaneel om de exacte melding van de downloadengine te zien.\n2. **Sla een diagnosebestand op:** Ga naar *Instellingen → Gedrag → Diagnosebestand opslaan* om versies en recente logboeken te bundelen, waarbij het pad van je gebruikersmap wordt verwijderd.\n3. **Open een issue:** Voeg die bundel toe op [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) zodat we het probleem snel kunnen reproduceren en oplossen.",
+  trouble_intro: "1. **Bekijk het rijlogboek:** Selecteer op het scherm *Downloads* het mislukte item en open het tabblad **Logboeken** in het rechterpaneel om de exacte melding van de downloadengine te zien.\n2. **Sla een diagnosebestand op:** Ga naar *Instellingen → Gedrag → Diagnosebestand opslaan* om versies en recente logboeken te bundelen, waarbij het pad van je gebruikersmap wordt verwijderd.\n3. **Open een issue:** Voeg die bundel toe op [GitHub Issues](https://github.com/MFayizE/creelbox/issues) zodat we het probleem snel kunnen reproduceren en oplossen.",
   trouble_terminal_summary: "Starten vanuit de terminal voor uitgebreide opstartlogboeken (<code>--enable-logging --v=1</code>)",
   trouble_logs_note: "Voeg het gegenereerde bestand of de terminaluitvoer toe aan je probleemmelding.",
   tech_h2: "Onder de motorkap",
@@ -221,7 +221,7 @@ cta_latest: "↓ Creelbox installeren",
   tos_h2: "Gebruiksvoorwaarden &amp; licentie",
   tos_note: "Creelbox is een algemene desktoptool voor persoonlijk gebruik. Wat je ermee downloadt en of je daar het recht toe hebt, is jouw verantwoordelijkheid — inclusief de voorwaarden van de site en het auteursrecht waar je woont. Gebruik de tool niet om werk te kopiëren of te verspreiden waartoe je geen recht hebt; de auteurs aanvaarden geen aansprakelijkheid voor misbruik.",
   license_h2: "Licentie",
-  license_note: "Uitgebracht onder de [**GNU General Public License v3.0 of hoger (GPLv3)**](LICENSE) — gratis, open source en van jou om te houden. Creelbox begon als een fork van een GPLv3-project van Antonio Orionus, waarvan de auteursrechtvermeldingen in `LICENSE` en `THIRD_PARTY_NOTICES.txt` blijven staan zoals die licentie vereist; Creelbox is niet dat project, draagt niets van de merknaam ervan en wordt niet door de auteur ervan onderschreven of ondersteund. Bugs hier horen thuis in [deze repository](https://github.com/MFayizE/Creelbox/issues).",
+  license_note: "Uitgebracht onder de [**GNU General Public License v3.0 of hoger (GPLv3)**](LICENSE) — gratis, open source en van jou om te houden. Creelbox begon als een fork van een GPLv3-project van Antonio Orionus, waarvan de auteursrechtvermeldingen in `LICENSE` en `THIRD_PARTY_NOTICES.txt` blijven staan zoals die licentie vereist; Creelbox is niet dat project, draagt niets van de merknaam ervan en wordt niet door de auteur ervan onderschreven of ondersteund. Bugs hier horen thuis in [deze repository](https://github.com/MFayizE/creelbox/issues).",
   back_to_top: "↑ Terug naar boven",
   footer_credit: "GPLv3 · Gebouwd door <a href=\"https://github.com/MFayizE\">@MFayizE</a>",
 };

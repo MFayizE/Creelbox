@@ -10,9 +10,9 @@
 
 **ကြော်ငြာမပါ၊ အကောင့်မလို၊ ရောင်းချမှုမရှိပါ။ ဒေါင်းလုဒ်ဖိုင်မှလွဲ၍ မည်သည့်အရာမျှ သင့်စက်မှ ထွက်မသွားပါ။**
 
-[![Release](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Build](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![ဝဘ်ဆိုက်](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![ပလပ်ဖောင်းများ](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![လိုင်စင်](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![ဘာသာစကားများ](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![Release](https://img.shields.io/github/v/release/MFayizE/creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/creelbox/releases/latest) [![Build](https://img.shields.io/github/actions/workflow/status/MFayizE/creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/creelbox/actions/workflows/release.yml) [![ဝဘ်ဆိုက်](https://img.shields.io/badge/Website-creelbox-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox/) ![ပလပ်ဖောင်းများ](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![လိုင်စင်](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![ဘာသာစကားများ](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**ဝဘ်ဆိုက် ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ Creelbox ကို ထည့်သွင်းပါ**](#install) &nbsp;·&nbsp; [မျက်နှာပြင်များကို ကြည့်ရှုရန်](#the-four-screens) &nbsp;·&nbsp; [ရင်းမြစ်ကုဒ်မှ တည်ဆောက်ရန်](#under-the-hood) &nbsp;·&nbsp; [ပြဿနာတစ်ခုကို တိုင်ကြားရန်](https://github.com/MFayizE/Creelbox/issues)
+[**ဝဘ်ဆိုက် ↗**](https://mfayize.github.io/creelbox/) &nbsp;·&nbsp; [**↓ Creelbox ကို ထည့်သွင်းပါ**](#install) &nbsp;·&nbsp; [မျက်နှာပြင်များကို ကြည့်ရှုရန်](#the-four-screens) &nbsp;·&nbsp; [ရင်းမြစ်ကုဒ်မှ တည်ဆောက်ရန်](#under-the-hood) &nbsp;·&nbsp; [ပြဿနာတစ်ခုကို တိုင်ကြားရန်](https://github.com/MFayizE/creelbox/issues)
 
 <img src="../../build/banners/my-ff15db969c.jpg" alt="လင့်ခ်တစ်ခုကို ကူးထည့်ရန် အသင့်ဖြစ်နေသော Creelbox ၏ URL မျက်နှာပြင်နှင့် ဘေးတွင်ပါဝင်သည့် ဘရောက်ဇာ။" width="1200" />
 
@@ -130,10 +130,10 @@ Creelbox သည် **YouTube** နှင့် အခြားဗီဒီယိ
 
 | Platform | ဒေါင်းလုဒ် | မှတ်စုများ |
 | :--- | :--- | :--- |
-| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Standard NSIS installer (`Setup.exe`) သို့မဟုတ် zero-install Portable (`.exe`)။ |
-| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Applications ဖိုင်တွဲသို့ ဆွဲထည့်ပါ (Apple Silicon & Intel) သို့မဟုတ် Homebrew cask မှတစ်ဆင့် ထည့်သွင်းပါ။ |
-| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), Flatpak bundle သို့မဟုတ် portable `.tar.gz` archive။ |
-| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**နောက်ဆုံးထွက်ဗားရှင်းကို ရယူရန် →**](https://github.com/MFayizE/Creelbox/releases/latest) |
+| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Standard NSIS installer (`Setup.exe`) သို့မဟုတ် zero-install Portable (`.exe`)။ |
+| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Applications ဖိုင်တွဲသို့ ဆွဲထည့်ပါ (Apple Silicon & Intel) သို့မဟုတ် Homebrew cask မှတစ်ဆင့် ထည့်သွင်းပါ။ |
+| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), Flatpak bundle သို့မဟုတ် portable `.tar.gz` archive။ |
+| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/SHA256SUMS) | [**နောက်ဆုံးထွက်ဗားရှင်းကို ရယူရန် →**](https://github.com/MFayizE/creelbox/releases/latest) |
 
 <details>
 <summary><strong>Homebrew နှင့် တစ်ကြောင်းတည်းပါသော shell installer command များ</strong></summary>
@@ -145,10 +145,10 @@ Creelbox သည် **YouTube** နှင့် အခြားဗီဒီယိ
 brew install --cask MFayizE/creelbox/creelbox
 
 # Linux — AppImage
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --appimage
 
 # Linux — Flatpak
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
 Installer script သည် သင့်စက်အတွက် မှန်ကန်သော build ကို ရွေးချယ်ပေးပြီး သင့် PATH တွင် ထည့်သွင်းပေးပါမည်။
@@ -263,7 +263,7 @@ chmod +x Creelbox-linux-x64.AppImage
 
 1. **အတန်းမှတ်တမ်းကို စစ်ဆေးပါ:** *Downloads* မျက်နှာပြင်တွင်၊ မအောင်မြင်သော အရာကို ရွေးချယ်ပြီး ညာဘက်ရှိ စစ်ဆေးရေးကိရိယာတွင် **Logs** တက်ဘ်ကို ဖွင့်၍ အင်ဂျင်၏ မက်ဆေ့ချ်ကို ကြည့်ပါ။
 2. **Diagnostics ဖိုင်ကို သိမ်းဆည်းပါ:** ဗားရှင်းများနှင့် မကြာသေးမီက မှတ်တမ်းများကို စုစည်းရန် *Settings → Behaviour → Save diagnostics* သို့ သွားပါ။
-3. **ပြဿနာတစ်ခုကို ဖွင့်ပါ:** ထိုဖိုင်ကို [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) တွင် ပူးတွဲတင်ပြပါ၊ သို့မှသာ ကျွန်ုပ်တို့ ပြန်လည်စစ်ဆေးပြီး အမြန်ဆုံး ပြင်ဆင်ပေးနိုင်ပါမည်။
+3. **ပြဿနာတစ်ခုကို ဖွင့်ပါ:** ထိုဖိုင်ကို [GitHub Issues](https://github.com/MFayizE/creelbox/issues) တွင် ပူးတွဲတင်ပြပါ၊ သို့မှသာ ကျွန်ုပ်တို့ ပြန်လည်စစ်ဆေးပြီး အမြန်ဆုံး ပြင်ဆင်ပေးနိုင်ပါမည်။
 
 <details>
 <summary><strong>အသေးစိတ် မှတ်တမ်းများအတွက် terminal မှတစ်ဆင့် စတင်ပါ (<code>--enable-logging --v=1</code>)</strong></summary>
@@ -354,7 +354,7 @@ sudo apt install -y xvfb
 ### Clone & run
 
 ```bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -381,7 +381,7 @@ Bug တိုင်ကြားခြင်း၊ ဘာသာပြန်ခြ
 
 Creelbox သည် ကိုယ်ရေးကိုယ်တာအတွက် အသုံးပြုသည့် ယေဘုယျသုံး ဒက်စတော့ကိရိယာတစ်ခုဖြစ်သည်။ သင်ဒေါင်းလုဒ်ဆွဲသည့်အရာနှင့် သင်ပိုင်ဆိုင်ခွင့်ရှိမရှိမှာ သင့်တာဝန်သာဖြစ်သည် — ဝဘ်ဆိုက်စည်းကမ်းချက်များနှင့် သင်နေထိုင်ရာနိုင်ငံ၏ မူပိုင်ခွင့်ဥပဒေများ အပါအဝင်ဖြစ်သည်။ သင်ပိုင်ဆိုင်ခွင့်မရှိသော အလုပ်များကို ကူးယူခြင်း သို့မဟုတ် ဖြန့်ဝေခြင်းအတွက် အသုံးမပြုပါနှင့်။ စာရေးသူများသည် အလွဲသုံးမှုအတွက် မည်သည့်တာဝန်မျှ မယူပါ။
 
-[**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) အောက်တွင် ထုတ်ဝေထားသည် — အခမဲ့၊ အရင်းအမြစ်ဖွင့် (Open Source) ဖြစ်သည်။ Creelbox သည် Antonio Orionus ၏ GPLv3 ပရောဂျက်တစ်ခုမှ ခွဲထွက်လာခြင်းဖြစ်ပြီး ၎င်း၏ မူပိုင်ခွင့်အမှတ်အသားများသည် လိုင်စင်လိုအပ်ချက်အရ `LICENSE` နှင့် `THIRD_PARTY_NOTICES.txt` တွင် ရှိနေပါသည်။ Creelbox သည် ထိုပရောဂျက်မဟုတ်ပါ၊ ၎င်း၏ အမှတ်တံဆိပ်ကို အသုံးမပြုပါ၊ ၎င်း၏ စာရေးသူမှ ထောက်ခံခြင်း သို့မဟုတ် ပံ့ပိုးခြင်း မရှိပါ။ ဤနေရာရှိ Bug များကို [ဤ repository](https://github.com/MFayizE/Creelbox/issues) တွင် တိုင်ကြားပါ။
+[**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) အောက်တွင် ထုတ်ဝေထားသည် — အခမဲ့၊ အရင်းအမြစ်ဖွင့် (Open Source) ဖြစ်သည်။ Creelbox သည် Antonio Orionus ၏ GPLv3 ပရောဂျက်တစ်ခုမှ ခွဲထွက်လာခြင်းဖြစ်ပြီး ၎င်း၏ မူပိုင်ခွင့်အမှတ်အသားများသည် လိုင်စင်လိုအပ်ချက်အရ `LICENSE` နှင့် `THIRD_PARTY_NOTICES.txt` တွင် ရှိနေပါသည်။ Creelbox သည် ထိုပရောဂျက်မဟုတ်ပါ၊ ၎င်း၏ အမှတ်တံဆိပ်ကို အသုံးမပြုပါ၊ ၎င်း၏ စာရေးသူမှ ထောက်ခံခြင်း သို့မဟုတ် ပံ့ပိုးခြင်း မရှိပါ။ ဤနေရာရှိ Bug များကို [ဤ repository](https://github.com/MFayizE/creelbox/issues) တွင် တိုင်ကြားပါ။
 
 ---
 
@@ -395,6 +395,6 @@ Creelbox သည် ကိုယ်ရေးကိုယ်တာအတွက် 
 
 GPLv3 · <a href="https://github.com/MFayizE">@MFayizE</a> မှ တည်ဆောက်ထားသည် · <a href="#top">↑ အပေါ်သို့ ပြန်သွားရန်</a>
 
-<sub>နောက်ဆုံးအပ်ဒိတ်: 2026-12-15။</sub>
+<sub>နောက်ဆုံးအပ်ဒိတ်: 2026-12-18။</sub>
 
 </div>

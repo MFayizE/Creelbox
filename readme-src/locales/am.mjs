@@ -63,7 +63,7 @@ sudo apt install -y xvfb
 ### Clone &amp; አሂድ
 
 \`\`\`bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -211,7 +211,7 @@ cta_latest: "↓ Creelboxን ይጫኑ",
   faq_q8: "ይህ ህጋዊ ነው?",
   faq_a8: "የማግኘት መብት ያለዎትን ነገር ማውረድ ህጋዊ ነው። የሌለዎትን ማውረድ ህጋዊ አይደለም፣ እና ምንም መሳሪያ ያንን አይቀይርም። ከታች ያሉትን ደንቦች ይመልከቱ።",
   trouble_h2: "ችግር ሲፈጠር",
-  trouble_intro: "1. **የረድፍ ምዝግብ ማስታወሻውን ይመርምሩ:** በማውረዶች ማያ ገጽ ላይ፣ ያልተሳካውን ንጥል ይምረጡ እና ትክክለኛውን የማውረጃ ሞተር መልእክት ለማየት በቀኝ በኩል ባለው መርማሪ ውስጥ ያለውን **ምዝግብ ማስታወሻዎች** ትር ይክፈቱ።\n2. **የምርመራ ፋይል ያስቀምጡ:** ስሪቶችን እና የቅርብ ጊዜ ምዝግብ ማስታወሻዎችን የተጠቃሚ አቃፊ መንገድዎ ተወግዶ ለመሰብሰብ ወደ *ቅንብሮች → ባህሪ → ምርመራዎችን አስቀምጥ* ይሂዱ።\n3. **ችግር ይክፈቱ:** በፍጥነት መባዛት እና ማስተካከል እንድንችል ያንን ጥቅል በ [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) ላይ ያያይዙ።",
+  trouble_intro: "1. **የረድፍ ምዝግብ ማስታወሻውን ይመርምሩ:** በማውረዶች ማያ ገጽ ላይ፣ ያልተሳካውን ንጥል ይምረጡ እና ትክክለኛውን የማውረጃ ሞተር መልእክት ለማየት በቀኝ በኩል ባለው መርማሪ ውስጥ ያለውን **ምዝግብ ማስታወሻዎች** ትር ይክፈቱ።\n2. **የምርመራ ፋይል ያስቀምጡ:** ስሪቶችን እና የቅርብ ጊዜ ምዝግብ ማስታወሻዎችን የተጠቃሚ አቃፊ መንገድዎ ተወግዶ ለመሰብሰብ ወደ *ቅንብሮች → ባህሪ → ምርመራዎችን አስቀምጥ* ይሂዱ።\n3. **ችግር ይክፈቱ:** በፍጥነት መባዛት እና ማስተካከል እንድንችል ያንን ጥቅል በ [GitHub Issues](https://github.com/MFayizE/creelbox/issues) ላይ ያያይዙ።",
   trouble_terminal_summary: "ለዝርዝር ማስጀመሪያ ምዝግብ ማስታወሻዎች ከተርሚናል ያስጀምሩ (<code>--enable-logging --v=1</code>)",
   trouble_logs_note: "የተፈጠረውን ፋይል ወይም የተርሚናል ውጤት ለችግር ሪፖርትዎ ያያይዙ።",
   tech_h2: "ከመከለያው በታች",
@@ -221,7 +221,7 @@ cta_latest: "↓ Creelboxን ይጫኑ",
   tos_h2: "የአጠቃቀም ደንቦች &amp; ፈቃድ",
   tos_note: "Creelbox ለግል ጥቅም የሚውል ሁለገብ የዴስክቶፕ መሳሪያ ነው። በእሱ የሚያወርዱት ነገር፣ እና የማውረድ መብት እንዳለዎት፣ የእርስዎ መልስ ነው — የጣቢያ ደንቦችን እና የሚኖሩበትን የቅጂ መብት ህግ ጨምሮ። መብት የሌለዎትን ስራ ለመቅዳት ወይም እንደገና ለማሰራጨት አይጠቀሙበት፤ ደራሲዎቹ ለተሳሳተ አጠቃቀም ምንም አይነት ሃላፊነት አይወስዱም።",
   license_h2: "ፈቃድ",
-  license_note: "በ [**GNU General Public License v3.0 or later (GPLv3)**](LICENSE) ስር የተለቀቀ — ነፃ፣ ክፍት ምንጭ እና የእርስዎ ነው። Creelbox የጀመረው በአንቶኒዮ ኦሪዮነስ የ GPLv3 ፕሮጀክት ፎርክ ሆኖ ነው፣ የእሱ የቅጂ መብት ማስታወቂያዎች ያ ፈቃድ እንደሚጠይቀው በ `LICENSE` እና `THIRD_PARTY_NOTICES.txt` ውስጥ ይቆያሉ፤ Creelbox ያ ፕሮጀክት አይደለም፣ ምንም አይነት የምርት ስሙን አይይዝም፣ እና በደራሲው አልተደገፈም ወይም አልተረዳም። እዚህ ያሉ ሳንካዎች [በዚህ ማከማቻ](https://github.com/MFayizE/Creelbox/issues) ውስጥ መቅረብ አለባቸው።",
+  license_note: "በ [**GNU General Public License v3.0 or later (GPLv3)**](LICENSE) ስር የተለቀቀ — ነፃ፣ ክፍት ምንጭ እና የእርስዎ ነው። Creelbox የጀመረው በአንቶኒዮ ኦሪዮነስ የ GPLv3 ፕሮጀክት ፎርክ ሆኖ ነው፣ የእሱ የቅጂ መብት ማስታወቂያዎች ያ ፈቃድ እንደሚጠይቀው በ `LICENSE` እና `THIRD_PARTY_NOTICES.txt` ውስጥ ይቆያሉ፤ Creelbox ያ ፕሮጀክት አይደለም፣ ምንም አይነት የምርት ስሙን አይይዝም፣ እና በደራሲው አልተደገፈም ወይም አልተረዳም። እዚህ ያሉ ሳንካዎች [በዚህ ማከማቻ](https://github.com/MFayizE/creelbox/issues) ውስጥ መቅረብ አለባቸው።",
   back_to_top: "↑ ወደ ላይ ተመለስ",
   footer_credit: "GPLv3 · የተገነባው በ <a href=\"https://github.com/MFayizE\">@MFayizE</a>",
 };

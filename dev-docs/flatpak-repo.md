@@ -17,13 +17,13 @@ Creelbox publishes its own Flatpak repository — the Flatpak counterpart of the
 One line, on any x86_64 distro:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
 `scripts/install.sh --flatpak` installs Flatpak with the system package manager if it is missing (apt, dnf, pacman or zypper; the only `sudo` step), updates an install that already comes from the repo, moves a copy from an old bundle onto the repo in place (it gives that copy's dead origin remote the repo URL and key, then runs `flatpak update`; nothing is removed first, so a failed download leaves the old copy working), refuses to add a per-user copy next to a system-wide one, then installs from the `.flatpakref`. With Flatpak already present, the `.flatpakref` alone does the same job:
 
 ```bash
-flatpak install --user https://MFayizE.github.io/Creelbox/flatpak/io.github.MFayizE.Creelbox.flatpakref
+flatpak install --user https://mfayize.github.io/creelbox/flatpak/io.github.MFayizE.Creelbox.flatpakref
 ```
 
 `scripts/vm/ubu-flatpak-repo-test.sh` runs the script piped into the guest's `sh` (dash) for a fresh install, a re-run and an old-bundle copy — including that copy surviving untouched when the repo is unreachable. The branch that installs Flatpak itself is not exercised there: the guest already has Flatpak, and its `sudo` needs a password.
@@ -40,12 +40,12 @@ The `.flatpakref` install needs nothing else set up: on an installation with no 
 2. `build-flatpak` (read-only) builds from that tarball with `flatpak-builder` into `repo/` (the action's own bundle and artifact are off).
 3. It imports `FLATPAK_GPG_PRIVATE_KEY` and checks its fingerprint against `flatpak/repo-signing-key.asc`.
 4. `publish-repo.sh` signs the app commit (`flatpak build-sign`), rebuilds and signs the summary and appstream data (`flatpak build-update-repo --prune`), copies the repo into `flatpak-site/flatpak/`, writes `creelbox.flatpakrepo`, `io.github.MFayizE.Creelbox.flatpakref` and an index page, and builds `creelbox.flatpak` with `--repo-url` and the key.
-5. The bundle goes to the release as before (`upload-flatpak`); for stable tags the site is uploaded as the Pages artifact.
-6. `publish-flatpak-repo` deploys it with `actions/deploy-pages` after `publish-release`, so the repo never announces a release before the GitHub Release is public.
+5. The bundle goes to the release as before (`upload-flatpak`); for stable tags `flatpak-site/flatpak` is uploaded as a workflow artifact.
+6. `publish-flatpak-repo` updates only `flatpak/` on this repo's `gh-pages` branch after `publish-release` (preserving the website published from `creelbox-web` at the root), so the repo never announces a release before the GitHub Release is public.
 
 The repo is rebuilt from scratch each release and holds only the latest commit. Installed copies still update: OSTree fetches the new commit's objects and reuses what is already on disk.
 
-GitHub Pages is set to deploy from workflows, and the `github-pages` environment allows `v*` tags as well as `main` (tag-triggered releases are rejected otherwise). Pages' soft limits (1 GB site, about 100 GB a month) are far above Creelbox's Flatpak traffic; the repo can move to another static host behind the same URL scheme if that ever changes.
+GitHub Pages serves this repo's `gh-pages` branch: the private `creelbox-web` repo publishes the website to `/` (preserving `flatpak/`), and stable releases publish the signed Flatpak repository to `/flatpak/` (preserving `/`). Pages' soft limits (1 GB site, about 100 GB a month) are far above Creelbox's Flatpak traffic; the repo can move to another static host behind the same URL scheme if that ever changes.
 
 ## The signing key
 

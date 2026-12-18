@@ -63,7 +63,7 @@ sudo apt install -y xvfb
 ### 複製並執行
 
 \`\`\`bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -211,7 +211,7 @@ cta_latest: "↓ 安裝 Creelbox",
   faq_q8: "這合法嗎？",
   faq_a8: "下載您有權擁有的內容是合法的。下載您無權擁有的內容則否，任何工具都無法改變這一點。請參閱下方的條款。",
   trouble_h2: "當發生問題時",
-  trouble_intro: "1. **檢查列日誌：** 在*下載*畫面上，選擇失敗的項目並開啟右側檢查器中的**日誌**分頁，查看確切的引擎訊息。\n2. **儲存診斷檔案：** 前往*設定 → 行為 → 儲存診斷資訊*，將版本與近期日誌打包，並移除您的使用者資料夾路徑。\n3. **開啟問題回報：** 將該壓縮檔附加到 [GitHub Issues](https://github.com/MFayizE/Creelbox/issues)，以便我們快速重現並修復。",
+  trouble_intro: "1. **檢查列日誌：** 在*下載*畫面上，選擇失敗的項目並開啟右側檢查器中的**日誌**分頁，查看確切的引擎訊息。\n2. **儲存診斷檔案：** 前往*設定 → 行為 → 儲存診斷資訊*，將版本與近期日誌打包，並移除您的使用者資料夾路徑。\n3. **開啟問題回報：** 將該壓縮檔附加到 [GitHub Issues](https://github.com/MFayizE/creelbox/issues)，以便我們快速重現並修復。",
   trouble_terminal_summary: "從終端機啟動以取得詳細啟動日誌 (<code>--enable-logging --v=1</code>)",
   trouble_logs_note: "將產生的檔案或終端機輸出附加到您的問題回報中。",
   tech_h2: "技術細節",
@@ -221,7 +221,7 @@ cta_latest: "↓ 安裝 Creelbox",
   tos_h2: "使用條款與授權",
   tos_note: "Creelbox 是一款供個人使用的通用桌面工具。您使用它下載的內容，以及您是否擁有相關權利，皆由您自行負責 — 包括網站條款與您所在地區的版權法。請勿使用它來複製或分發您無權擁有的作品；作者對任何濫用行為不承擔任何責任。",
   license_h2: "授權",
-  license_note: "依據 [**GNU General Public License v3.0 或更新版本 (GPLv3)**](LICENSE) 發布 — 免費、開源，且可永久保留。Creelbox 最初是 Antonio Orionus 的 GPLv3 專案的分支，其版權聲明依該授權要求保留在 `LICENSE` 與 `THIRD_PARTY_NOTICES.txt` 中；Creelbox 並非該專案，不帶有其任何品牌，且未獲得其作者的背書或支援。此處的問題請回報至 [此儲存庫](https://github.com/MFayizE/Creelbox/issues)。",
+  license_note: "依據 [**GNU General Public License v3.0 或更新版本 (GPLv3)**](LICENSE) 發布 — 免費、開源，且可永久保留。Creelbox 最初是 Antonio Orionus 的 GPLv3 專案的分支，其版權聲明依該授權要求保留在 `LICENSE` 與 `THIRD_PARTY_NOTICES.txt` 中；Creelbox 並非該專案，不帶有其任何品牌，且未獲得其作者的背書或支援。此處的問題請回報至 [此儲存庫](https://github.com/MFayizE/creelbox/issues)。",
   back_to_top: "↑ 回到頂部",
   footer_credit: "GPLv3 · 由 <a href=\"https://github.com/MFayizE\">@MFayizE</a> 打造",
 };

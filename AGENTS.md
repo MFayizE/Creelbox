@@ -96,4 +96,4 @@ Release builds bundle no third-party binaries: yt-dlp is fetched and updated at 
 
 ## READMEs
 
-`README.md` and `docs/readme/README.{lang}.md` are generated from `readme-src/`: never edit them or their `Last updated:` stamp. A PR adds strings to `en.mjs` only and never hardcodes the locale list or count; site copy lives in `creelbox-site`. [`dev-docs/readme-pipeline.md`](dev-docs/readme-pipeline.md).
+`README.md` and `docs/readme/README.{lang}.md` are generated from `readme-src/`: never edit them or their `Last updated:` stamp. A PR adds strings to `en.mjs` only and never hardcodes the locale list or count; site copy lives in the private `creelbox-web` repo (published to `gh-pages`). [`dev-docs/readme-pipeline.md`](dev-docs/readme-pipeline.md).

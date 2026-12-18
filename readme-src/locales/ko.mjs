@@ -63,7 +63,7 @@ sudo apt install -y xvfb
 ### 클론 및 실행
 
 \`\`\`bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -211,7 +211,7 @@ cta_latest: "↓ Creelbox 설치",
   faq_q8: "이 프로그램은 합법인가요?",
   faq_a8: "권리가 있는 콘텐츠를 다운로드하는 것은 합법입니다. 권리가 없는 콘텐츠를 다운로드하는 것은 불법이며, 어떤 도구도 이를 바꾸지 못합니다. 아래의 약관을 참고하세요.",
   trouble_h2: "문제가 발생했을 때",
-  trouble_intro: "1. **행 로그 검사:** *다운로드* 화면에서 실패한 항목을 선택하고 오른쪽 검사기의 **로그** 탭을 열어 정확한 엔진 메시지를 확인하세요.\n2. **진단 파일 저장:** *설정 → 동작 → 진단 저장*으로 이동하여 사용자 폴더 경로가 제거된 버전 및 최근 로그를 번들로 내보내세요.\n3. **문제 신고:** [GitHub Issues](https://github.com/MFayizE/Creelbox/issues)에 해당 번들을 첨부해 주시면 빠르게 재현하고 수정할 수 있습니다.",
+  trouble_intro: "1. **행 로그 검사:** *다운로드* 화면에서 실패한 항목을 선택하고 오른쪽 검사기의 **로그** 탭을 열어 정확한 엔진 메시지를 확인하세요.\n2. **진단 파일 저장:** *설정 → 동작 → 진단 저장*으로 이동하여 사용자 폴더 경로가 제거된 버전 및 최근 로그를 번들로 내보내세요.\n3. **문제 신고:** [GitHub Issues](https://github.com/MFayizE/creelbox/issues)에 해당 번들을 첨부해 주시면 빠르게 재현하고 수정할 수 있습니다.",
   trouble_terminal_summary: "자세한 시작 로그를 보려면 터미널에서 실행 (<code>--enable-logging --v=1</code>)",
   trouble_logs_note: "생성된 파일이나 터미널 출력을 문제 신고에 첨부해 주세요.",
   tech_h2: "기술 스택",
@@ -221,7 +221,7 @@ cta_latest: "↓ Creelbox 설치",
   tos_h2: "이용 약관 및 라이선스",
   tos_note: "Creelbox는 개인용 범용 데스크톱 도구입니다. 다운로드하는 콘텐츠와 다운로드 권한 여부는 사이트 약관 및 거주 지역의 저작권법을 포함하여 전적으로 사용자의 책임입니다. 권리가 없는 저작물을 복사하거나 배포하는 데 사용하지 마세요. 개발자는 오용에 대해 어떠한 책임도 지지 않습니다.",
   license_h2: "라이선스",
-  license_note: "[**GNU General Public License v3.0 이상(GPLv3)**](LICENSE)에 따라 배포됩니다 — 무료 오픈 소스이며 자유롭게 사용할 수 있습니다. Creelbox는 Antonio Orionus의 GPLv3 프로젝트 포크로 시작되었으며, 해당 라이선스에 따라 저작권 고지는 `LICENSE` 및 `THIRD_PARTY_NOTICES.txt`에 유지됩니다. Creelbox는 해당 프로젝트가 아니며 브랜딩을 포함하지 않고, 원작자의 보증이나 지원을 받지 않습니다. 버그 신고는 [이 저장소](https://github.com/MFayizE/Creelbox/issues)에 남겨주세요.",
+  license_note: "[**GNU General Public License v3.0 이상(GPLv3)**](LICENSE)에 따라 배포됩니다 — 무료 오픈 소스이며 자유롭게 사용할 수 있습니다. Creelbox는 Antonio Orionus의 GPLv3 프로젝트 포크로 시작되었으며, 해당 라이선스에 따라 저작권 고지는 `LICENSE` 및 `THIRD_PARTY_NOTICES.txt`에 유지됩니다. Creelbox는 해당 프로젝트가 아니며 브랜딩을 포함하지 않고, 원작자의 보증이나 지원을 받지 않습니다. 버그 신고는 [이 저장소](https://github.com/MFayizE/creelbox/issues)에 남겨주세요.",
   back_to_top: "↑ 맨 위로",
   footer_credit: "GPLv3 · 제작: <a href=\"https://github.com/MFayizE\">@MFayizE</a>",
 };
