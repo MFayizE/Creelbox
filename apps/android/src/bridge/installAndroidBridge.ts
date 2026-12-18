@@ -212,7 +212,9 @@ function createNativeAndroidOverrides(baseApi: AppApi): AppApi {
 		if (!current || current.status !== QUEUE_STATUS.running) return
 		const isSaving = evt.status === 'saving'
 		const detail = isSaving ? 'Saving to Downloads/Creelbox…' : `Downloading ${Math.round(evt.percent)}%`
-		setQueueItem({...current, progressPercent: evt.percent, progressDetail: detail, lastStatus: {key: isSaving ? STATUS_KEY.movingFiles : STATUS_KEY.startingYtdlp}}, false)
+		const nextTitle = evt.title && evt.title.trim().length > 0 ? evt.title.trim() : current.title
+		const nextThumb = evt.thumbnail && evt.thumbnail.trim().length > 0 ? evt.thumbnail.trim() : current.thumbnail
+		setQueueItem({...current, title: nextTitle, thumbnail: nextThumb, progressPercent: evt.percent, progressDetail: detail, lastStatus: {key: isSaving ? STATUS_KEY.movingFiles : STATUS_KEY.startingYtdlp}}, false)
 		if (evt.speedBps && evt.speedBps > 0 && !isSaving) {
 			activeTransfer[evt.jobId] = {speedBps: evt.speedBps, etaSeconds: typeof evt.etaSeconds === 'number' ? evt.etaSeconds : undefined}
 		} else {

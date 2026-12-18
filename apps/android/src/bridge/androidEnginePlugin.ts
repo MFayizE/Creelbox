@@ -17,6 +17,8 @@ export interface NativeDownloadProgressEvent {
 	etaSeconds?: number | null
 	downloadedBytes?: number
 	totalBytes?: number | null
+	title?: string
+	thumbnail?: string
 }
 
 export interface NativeDownloadResult {

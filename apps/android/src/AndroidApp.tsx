@@ -215,14 +215,6 @@ export function AndroidApp(): ReactNode {
 				showToast(urls.length > 1 ? `Queued ${urls.length} downloads` : `Queued with ${activeProfile.name}`)
 				setUrlText('')
 				void triggerLightHaptic()
-				// Best-effort title/thumbnail enrichment via live probe in background
-				for (const it of items) {
-					void window.appApi.downloads.probe({url: it.url, playlistMode: 'video', ownerKey: `meta-${it.id}`}).then(pr => {
-						if (pr.ok && pr.data.kind === 'video') {
-							setQueueItems(prev => prev.map(row => (row.id === it.id ? {...row, title: pr.data.kind === 'video' ? pr.data.title : row.title, thumbnail: pr.data.kind === 'video' ? pr.data.thumbnail : row.thumbnail} : row)))
-						}
-					})
-				}
 			} else {
 				showToast(res.error.message)
 			}

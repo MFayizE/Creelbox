@@ -218,6 +218,27 @@ def _js_runtime_opts(qjs_path: str | None) -> dict[str, Any]:
     return opts
 
 
+def _is_youtube_bot_check(exc: Exception) -> bool:
+    msg = str(exc).lower()
+    return "confirm you" in msg and "not a bot" in msg
+
+
+def _normalize_url(url: str) -> str:
+    trimmed = url.strip()
+    if trimmed.startswith("https://m.youtube.com/"):
+        return "https://www.youtube.com/" + trimmed[len("https://m.youtube.com/") :]
+    if trimmed.startswith("http://m.youtube.com/"):
+        return "https://www.youtube.com/" + trimmed[len("http://m.youtube.com/") :]
+    return trimmed
+
+
+_YT_FALLBACK_EXTRACTOR_ARGS: dict[str, Any] = {
+    "youtube": {
+        "player_client": ["android_vr", "tv_embedded", "ios", "mweb"],
+    }
+}
+
+
 def probe(
     url: str,
     overlay_dir: str | None = None,
@@ -232,6 +253,7 @@ def probe(
 
     import yt_dlp
 
+    url = _normalize_url(url)
     ydl_opts: dict[str, Any] = {
         "quiet": True,
         "no_warnings": True,
@@ -246,8 +268,17 @@ def probe(
         ydl_opts["cookiefile"] = cookiefile
 
     try:
-        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-            info = ydl.extract_info(url, download=False)
+        try:
+            with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+                info = ydl.extract_info(url, download=False)
+        except Exception as first_exc:
+            if _is_youtube_bot_check(first_exc) and not cookiefile:
+                fallback_opts = {**ydl_opts, "extractor_args": _YT_FALLBACK_EXTRACTOR_ARGS}
+                with yt_dlp.YoutubeDL(fallback_opts) as ydl_fb:
+                    info = ydl_fb.extract_info(url, download=False)
+            else:
+                raise
+        if True:
             if job_id and _is_cancelled(job_id):
                 return json.dumps({"ok": False, "code": "cancelled", "message": "Probe cancelled"})
             if not isinstance(info, dict):
@@ -471,6 +502,7 @@ def download(
 
     import yt_dlp
 
+    url = _normalize_url(url)
     last_emit = 0.0
     final_path: dict[str, str] = {"path": ""}
 
@@ -537,18 +569,38 @@ def download(
         # 1. Inspect available formats to decide between HD adaptive muxing vs single-file stream
         adaptive_pair: tuple[dict[str, Any], dict[str, Any], bool] | None = None
         info_meta: dict[str, Any] = {}
+        active_opts = dict(base_opts)
+
         if not audio_only:
-            with yt_dlp.YoutubeDL({**base_opts, "skip_download": True}) as probe_ydl:
-                extracted = probe_ydl.extract_info(url, download=False)
-                if _is_cancelled(job_id):
-                    return json.dumps({"ok": False, "code": "cancelled", "message": "Download cancelled"})
-                if isinstance(extracted, dict):
-                    info_meta = extracted
-                    fmts = extracted.get("formats")
-                    if isinstance(fmts, list):
-                        # Only pick adaptive if a specific single format without '+' wasn't explicitly forced
-                        if not format_selector or "+" in format_selector:
-                            adaptive_pair = _pick_adaptive_pair(fmts, max_height)
+            try:
+                with yt_dlp.YoutubeDL({**active_opts, "skip_download": True}) as probe_ydl:
+                    extracted = probe_ydl.extract_info(url, download=False)
+            except Exception as first_exc:
+                if _is_youtube_bot_check(first_exc) and not cookiefile:
+                    active_opts = {**base_opts, "extractor_args": _YT_FALLBACK_EXTRACTOR_ARGS}
+                    with yt_dlp.YoutubeDL({**active_opts, "skip_download": True}) as probe_ydl_fb:
+                        extracted = probe_ydl_fb.extract_info(url, download=False)
+                else:
+                    raise
+            if _is_cancelled(job_id):
+                return json.dumps({"ok": False, "code": "cancelled", "message": "Download cancelled"})
+            if isinstance(extracted, dict):
+                info_meta = extracted
+                emit(
+                    {
+                        "jobId": job_id,
+                        "status": "downloading",
+                        "percent": 1.0,
+                        "title": str(extracted.get("title") or ""),
+                        "thumbnail": _best_thumbnail(extracted),
+                    },
+                    force=True,
+                )
+                fmts = extracted.get("formats")
+                if isinstance(fmts, list):
+                    # Only pick adaptive if a specific single format without '+' wasn't explicitly forced
+                    if not format_selector or "+" in format_selector:
+                        adaptive_pair = _pick_adaptive_pair(fmts, max_height)
 
         # 2. Adaptive HD video + audio download -> hand off both tracks to AndroidMediaMuxer
         if adaptive_pair is not None:
@@ -559,14 +611,14 @@ def download(
             a_target = os.path.join(out_dir, f"track_audio.{a_ext}")
 
             with yt_dlp.YoutubeDL(
-                {**base_opts, "format": str(v_fmt["format_id"]), "outtmpl": v_target, "progress_hooks": [make_hook(0.0, 0.78)]}
+                {**active_opts, "format": str(v_fmt["format_id"]), "outtmpl": v_target, "progress_hooks": [make_hook(0.0, 0.78)]}
             ) as ydl_v:
                 ydl_v.download([url])
             if _is_cancelled(job_id):
                 return json.dumps({"ok": False, "code": "cancelled", "message": "Download cancelled"})
 
             with yt_dlp.YoutubeDL(
-                {**base_opts, "format": str(a_fmt["format_id"]), "outtmpl": a_target, "progress_hooks": [make_hook(78.0, 0.18)]}
+                {**active_opts, "format": str(a_fmt["format_id"]), "outtmpl": a_target, "progress_hooks": [make_hook(78.0, 0.18)]}
             ) as ydl_a:
                 ydl_a.download([url])
             if _is_cancelled(job_id):
@@ -581,7 +633,7 @@ def download(
             out_name = f"{media_stem}.{out_ext}"
             mime_type = "video/webm" if is_webm else "video/mp4"
             sub_files, subs_failed = _download_sidecar_subtitles(
-                yt_dlp, url, out_dir, media_stem, base_opts, parsed_sub_langs, include_auto_subs
+                yt_dlp, url, out_dir, media_stem, active_opts, parsed_sub_langs, include_auto_subs
             )
 
             return json.dumps(
@@ -608,14 +660,25 @@ def download(
             effective_format = "best[ext=mp4][vcodec!=none][acodec!=none]/best[vcodec!=none][acodec!=none]/best"
 
         ydl_opts = {
-            **base_opts,
+            **active_opts,
             "format": effective_format,
             "outtmpl": os.path.join(out_dir, "%(title).120B [%(id)s].%(ext)s"),
             "progress_hooks": [make_hook(0.0, 0.98)],
         }
 
-        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-            info = ydl.extract_info(url, download=True)
+        try:
+            with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+                info = ydl.extract_info(url, download=True)
+                prepared_name = ydl.prepare_filename(info) if isinstance(info, dict) else ""
+        except Exception as first_exc:
+            if _is_youtube_bot_check(first_exc) and not cookiefile:
+                fb_opts = {**ydl_opts, "extractor_args": _YT_FALLBACK_EXTRACTOR_ARGS}
+                with yt_dlp.YoutubeDL(fb_opts) as ydl_fb:
+                    info = ydl_fb.extract_info(url, download=True)
+                    prepared_name = ydl_fb.prepare_filename(info) if isinstance(info, dict) else ""
+            else:
+                raise
+        if True:
             if _is_cancelled(job_id):
                 return json.dumps({"ok": False, "code": "cancelled", "message": "Download cancelled"})
 
@@ -623,10 +686,8 @@ def download(
 
             resolved = final_path["path"]
             if not resolved or not os.path.isfile(resolved):
-                if isinstance(info, dict):
-                    candidate = ydl.prepare_filename(info)
-                    if os.path.isfile(candidate):
-                        resolved = candidate
+                if prepared_name and os.path.isfile(prepared_name):
+                    resolved = prepared_name
             if not resolved or not os.path.isfile(resolved):
                 files = [
                     os.path.join(out_dir, f)
