@@ -10,9 +10,9 @@
 
 **広告なし。アカウント登録不要。アップセルなし。ダウンロードしたファイル以外、何もあなたのマシンから外部へ送信されません。**
 
-[![リリース](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![ビルド](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![ウェブサイト](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![プラットフォーム](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![ライセンス](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![対応言語](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![リリース](https://img.shields.io/github/v/release/MFayizE/creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/creelbox/releases/latest) [![ビルド](https://img.shields.io/github/actions/workflow/status/MFayizE/creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/creelbox/actions/workflows/release.yml) [![ウェブサイト](https://img.shields.io/badge/Website-creelbox-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox/) ![プラットフォーム](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![ライセンス](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![対応言語](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**ウェブサイト ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ Creelbox をインストール**](#install) &nbsp;·&nbsp; [画面を見る](#the-four-screens) &nbsp;·&nbsp; [ソースからビルド](#under-the-hood) &nbsp;·&nbsp; [問題を報告](https://github.com/MFayizE/Creelbox/issues)
+[**ウェブサイト ↗**](https://mfayize.github.io/creelbox/) &nbsp;·&nbsp; [**↓ Creelbox をインストール**](#install) &nbsp;·&nbsp; [画面を見る](#the-four-screens) &nbsp;·&nbsp; [ソースからビルド](#under-the-hood) &nbsp;·&nbsp; [問題を報告](https://github.com/MFayizE/creelbox/issues)
 
 <img src="../../build/banners/ja-17dea1a7a0.jpg" alt="リンクを貼り付けるか、そのままブラウズしてください。ダウンロード進行中の Creelbox の URL 画面と内蔵ブラウザー。" width="1200" />
 
@@ -130,10 +130,10 @@ Creelbox は **YouTube** および **2,000 以上の動画、音声、放送サ�
 
 | プラットフォーム | ダウンロード | 備考 |
 | :--- | :--- | :--- |
-| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | 標準の NSIS インストーラー (`Setup.exe`) またはインストール不要のポータブル版 (`.exe`)。 |
-| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | `Applications` フォルダーにドラッグ（Apple Silicon & Intel）、または Homebrew cask でインストール。 |
-| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`)、Flatpak バンドル、またはポータブルな `.tar.gz` アーカイブ。 |
-| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**最新リリースを入手**](https://github.com/MFayizE/Creelbox/releases/latest) |
+| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | 標準の NSIS インストーラー (`Setup.exe`) またはインストール不要のポータブル版 (`.exe`)。 |
+| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | `Applications` フォルダーにドラッグ（Apple Silicon & Intel）、または Homebrew cask でインストール。 |
+| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`)、Flatpak バンドル、またはポータブルな `.tar.gz` アーカイブ。 |
+| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/SHA256SUMS) | [**最新リリースを入手**](https://github.com/MFayizE/creelbox/releases/latest) |
 
 <details>
 <summary><strong>Homebrew およびワンライナーのシェルインストーラーコマンド</strong></summary>
@@ -145,10 +145,10 @@ Creelbox は **YouTube** および **2,000 以上の動画、音声、放送サ�
 brew install --cask MFayizE/creelbox/creelbox
 
 # Linux — AppImage
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --appimage
 
 # Linux — Flatpak
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
 インストーラースクリプトがマシンに最適なビルドを選択し、PATH に配置します。
@@ -263,7 +263,7 @@ chmod +x Creelbox-linux-x64.AppImage
 
 1. **行のログを検査する:** 「ダウンロード」画面で失敗した項目を選択し、右側のインスペクターの「ログ」タブを開いて、エンジンの正確なメッセージを確認してください。
 2. **診断ファイルを保存する:** 「設定 → 動作 → 診断情報を保存」から、ユーザーフォルダーのパスを削除した状態でバージョンと最近のログをバンドルしてください。
-3. **問題を報告する:** そのバンドルを [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) に添付してください。迅速に再現・修正します。
+3. **問題を報告する:** そのバンドルを [GitHub Issues](https://github.com/MFayizE/creelbox/issues) に添付してください。迅速に再現・修正します。
 
 <details>
 <summary><strong>詳細な起動ログを確認するにはターミナルから起動してください (<code>--enable-logging --v=1</code>)</strong></summary>
@@ -354,7 +354,7 @@ sudo apt install -y xvfb
 ### クローンと実行
 
 ```bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -381,7 +381,7 @@ bun run dist:win     # 対応ホストで Windows ターゲットをパッケー
 
 Creelbox は個人的な使用を目的とした汎用デスクトップツールです。ダウンロードするコンテンツ、およびその権利の有無については、サイトの利用規約や居住地の著作権法を含め、ユーザー自身の責任で判断してください。権利を持たない作品のコピーや再配布には使用しないでください。開発者は誤用に対して一切の責任を負いません。
 
-[**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) の下でリリースされています。無料・オープンソースであり、ずっと使い続けられます。Creelbox は Antonio Orionus 氏による GPLv3 プロジェクトのフォークとして始まりました。同氏の著作権表示はライセンスの要求に従い `LICENSE` および `THIRD_PARTY_NOTICES.txt` に保持されています。Creelbox はそのプロジェクトとは別物であり、ブランドを継承しておらず、作者による推奨やサポートも受けていません。バグ報告は [このリポジトリ](https://github.com/MFayizE/Creelbox/issues) までお願いします。
+[**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) の下でリリースされています。無料・オープンソースであり、ずっと使い続けられます。Creelbox は Antonio Orionus 氏による GPLv3 プロジェクトのフォークとして始まりました。同氏の著作権表示はライセンスの要求に従い `LICENSE` および `THIRD_PARTY_NOTICES.txt` に保持されています。Creelbox はそのプロジェクトとは別物であり、ブランドを継承しておらず、作者による推奨やサポートも受けていません。バグ報告は [このリポジトリ](https://github.com/MFayizE/creelbox/issues) までお願いします。
 
 ---
 
@@ -395,6 +395,6 @@ Creelbox は個人的な使用を目的とした汎用デスクトップツー�
 
 GPLv3 · <a href="https://github.com/MFayizE">@MFayizE</a> により制作 · <a href="#top">↑ トップへ戻る</a>
 
-<sub>最終更新：2026-12-15。</sub>
+<sub>最終更新：2026-12-18。</sub>
 
 </div>

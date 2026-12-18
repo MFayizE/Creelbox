@@ -7,7 +7,7 @@ import {WARMUP_COMPLETED} from './logOracle.js'
 import {awaitWarmupSettled} from './warmupSettled.js'
 
 const STABLE_TAG = /^v(\d+)\.(\d+)\.(\d+)$/
-const REPO = 'MFayizE/Creelbox'
+const REPO = 'MFayizE/creelbox'
 const PROFILE_WRITE_TIMEOUT_MS = 10 * 60 * 1000
 
 function parseStable(tag: string): [number, number, number] | null {

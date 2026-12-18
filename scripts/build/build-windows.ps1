@@ -1,4 +1,4 @@
-﻿#Requires -Version 5.1
+#Requires -Version 5.1
 <#
 .SYNOPSIS
   Build Creelbox from source on a fresh Windows machine.
@@ -24,7 +24,7 @@
   Path to the Creelbox source. Default: current directory.
 
 .PARAMETER CloneRef
-  If set, ignores RepoPath and clones github.com/MFayizE/Creelbox
+  If set, ignores RepoPath and clones github.com/MFayizE/creelbox
   at this tag/branch into ./Creelbox-src. Example: -CloneRef v0.3.1
 
 .PARAMETER OutputDir
@@ -199,7 +199,7 @@ Write-Ok "winget present"
 
 if ($CloneRef -ne '') {
   $RepoPath = Join-Path (Get-Location).Path 'Creelbox-src'
-  Write-Step "fetching MFayizE/Creelbox@$CloneRef -> $RepoPath"
+  Write-Step "fetching MFayizE/creelbox@$CloneRef -> $RepoPath"
   if (-not (Test-CommandExists 'git')) {
     Install-WingetPackage -Id 'Git.Git' -Label 'Git for Windows'
     Update-EnvPath
@@ -207,7 +207,7 @@ if ($CloneRef -ne '') {
   if (Test-Path $RepoPath) {
     Write-Notice "$RepoPath already exists; reusing it as-is. Delete it manually for a clean clone."
   } else {
-    git clone --depth 1 --branch $CloneRef https://github.com/MFayizE/Creelbox.git $RepoPath
+    git clone --depth 1 --branch $CloneRef https://github.com/MFayizE/creelbox.git $RepoPath
     if ($LASTEXITCODE -ne 0) { throw "git clone failed (rc=$LASTEXITCODE)" }
   }
 }

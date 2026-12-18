@@ -607,7 +607,7 @@ jobs:
         # Prerelease bundles leave the repo out: the repo carries stable
         # releases only, and `flatpak update` must not move a beta tester onto it.
         env:
-          FLATPAK_REPO_URL: https://MFayizE.github.io/Creelbox/flatpak
+          FLATPAK_REPO_URL: https://mfayize.github.io/creelbox/flatpak
         run: |
           set -euo pipefail
           extra=()
@@ -619,11 +619,13 @@ jobs:
           name: creelbox-x86_64.flatpak
           path: creelbox.flatpak
           if-no-files-found: error
-      - name: Upload Flatpak repo for GitHub Pages
+      - name: Upload Flatpak repo artifact
         if: ${{ !contains(github.ref_name, '-') }}
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
-          path: flatpak-site
+          name: flatpak-site
+          path: flatpak-site/flatpak
+          if-no-files-found: error
 
   upload-flatpak:
     needs: build-flatpak
@@ -656,18 +658,40 @@ jobs:
     # Scoop bucket and Homebrew tap. Installed copies pick the release up with
     # `flatpak update` or GNOME Software. Stable releases only, and only after
     # the GitHub Release is public, so the repo never runs ahead of it.
+    # Updates only `flatpak/` on `gh-pages` so the website published from the
+    # private `creelbox-web` repo at the root of `gh-pages` stays intact.
     needs: [publish-release, build-flatpak]
     if: ${{ !contains(github.ref_name, '-') }}
     runs-on: ubuntu-latest
     permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}flatpak/
+      contents: write
     steps:
-      - id: deploy
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: flatpak-site
+          path: new-flatpak
+      - name: Update flatpak/ on gh-pages branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          REMOTE="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git clone --depth 1 --branch gh-pages "$REMOTE" pages-repo 2>/dev/null; then
+            cd pages-repo
+            rm -rf flatpak
+          else
+            mkdir pages-repo && cd pages-repo
+            git init -q -b gh-pages
+            git remote add origin "$REMOTE"
+          fi
+          mkdir -p flatpak
+          cp -a ../new-flatpak/. flatpak/
+          touch .nojekyll
+          git config user.name "creelbox-release-bot"
+          git config user.email "release@creelbox.local"
+          git add -A
+          git commit -q -m "flatpak: publish repo for ${GITHUB_REF_NAME}"
+          git push origin gh-pages
 
   publish-scoop:
     needs: publish-release
@@ -715,7 +739,7 @@ jobs:
             '.version = $v
              | .license = $l
              | .description = $d
-             | .url = "https://github.com/MFayizE/Creelbox/releases/download/v\($v)/\($p)"
+             | .url = "https://github.com/MFayizE/creelbox/releases/download/v\($v)/\($p)"
              | .hash = "sha256:\($h)"
              | .bin = $p
              | .shortcuts = [[$p, "Creelbox"]]' \
@@ -766,16 +790,16 @@ jobs:
 
             on_arm do
               sha256 "${HASH_ARM}"
-              url "https://github.com/MFayizE/Creelbox/releases/download/v#{version}/Creelbox-mac-arm64.dmg"
+              url "https://github.com/MFayizE/creelbox/releases/download/v#{version}/Creelbox-mac-arm64.dmg"
             end
             on_intel do
               sha256 "${HASH_X64}"
-              url "https://github.com/MFayizE/Creelbox/releases/download/v#{version}/Creelbox-mac-x64.dmg"
+              url "https://github.com/MFayizE/creelbox/releases/download/v#{version}/Creelbox-mac-x64.dmg"
             end
 
             name "Creelbox"
             desc "Video and audio downloader for YouTube and 2000+ other sites"
-            homepage "https://github.com/MFayizE/Creelbox"
+            homepage "https://github.com/MFayizE/creelbox"
 
             # Electron 44 requires macOS 13; refuse the install on older
             # systems instead of shipping an app that cannot launch. A bare

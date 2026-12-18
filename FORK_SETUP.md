@@ -13,7 +13,7 @@ This file tracks what is still between the code and a first release.
 - Named, iconed and addressed as its own app: `productName` Creelbox,
   `appId` com.creelbox.app, `creelbox://` link scheme, icon set built from the
   brand kit's lime master
-- Updater and publish target `MFayizE/Creelbox`
+- Updater and publish target `MFayizE/creelbox`
 - Telemetry off and unconfigured: heartbeat collector unset,
   `analyticsEnabled` false, feedback endpoint unset and its entry points hidden
   behind `FEEDBACK_CONFIGURED`
@@ -34,7 +34,7 @@ This file tracks what is still between the code and a first release.
 | 6 | `release.yml` publish targets | Not broken: the deleted `flatpak.yml` was a standalone validation workflow, and `build-flatpak` lives inside `release.yml`. But its publish jobs want a Flatpak GPG key, a Scoop bucket and a Homebrew tap this project has none of. Tag-triggered, so it is a first-release decision |
 | ~~7~~ | ~~Translated READMEs~~ | **Done.** All 16 image references resolve across `README.md` and `docs/readme/*`. Two that no harness can take -- the composed global-hotkey figure and a macOS Gatekeeper dialog from a signed build this project does not produce -- were removed rather than faked |
 | 8 | Trademark search | npm, GitHub and DNS are clear for "Creelbox"; USPTO/EUIPO not checked |
-| ~~9~~ | ~~Website~~ | **Done.** `WEBSITE_URL` points to [`https://mfayize.github.io/creelbox-site/`](https://mfayize.github.io/creelbox-site/) backed by the public `MFayizE/creelbox-site` repo on GitHub Pages |
+| ~~9~~ | ~~Website~~ | **Done.** `WEBSITE_URL` points to [`https://mfayize.github.io/creelbox/`](https://mfayize.github.io/creelbox/) built from the private `MFayizE/creelbox-web` repo and published to this repo's `gh-pages` branch |
 | 10 | Feedback | No destination. Either add your own Tally form ids in `src/renderer/src/components/system/feedbackForms.ts` and set `FEEDBACK_CONFIGURED` true, or point the button at this repo's GitHub issues. The nudge's timing and Tally tests are in history at `ce01463a~1` |
 | 11 | Deferred dependency majors | Dependabot raised, and this project closed, PRs for `@testing-library/jest-dom` 7→8, `jsdom` 30→31, `entities` 8→9 and `gettext-parser` 9→10. A closed Dependabot PR is not recreated, so bump these by hand once the ordered upgrade lands |
 | 12 | TypeScript 7 | Deferred, and not for the reason the plan assumed. TypeScript 7 restructured its package: the root export resolves to `lib/version.cjs`, and the compiler API moved under `typescript/unstable/*`, labelled unstable in the export path itself. 27 typechecks fail across the three files that import it — `tests/unit/no-native-title.test.ts`, `tests/unit/renderer-bootstrap.test.ts` and `tests/scripts/dev-env-preinstall.test.ts`. Closed as #5, so Dependabot will not raise it again. Picking it up means rewriting three AST walkers against `typescript/unstable/ast`, or moving them to `oxc-parser`, already in the tree via oxlint |

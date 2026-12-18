@@ -10,9 +10,9 @@
 
 **Không quảng cáo. Không tài khoản. Không chào mời nâng cấp. Không có gì rời khỏi máy của bạn ngoại trừ chính tệp tải xuống.**
 
-[![Phiên bản](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Build](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![Trang web](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![Nền tảng](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Giấy phép](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Ngôn ngữ](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![Phiên bản](https://img.shields.io/github/v/release/MFayizE/creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/creelbox/releases/latest) [![Build](https://img.shields.io/github/actions/workflow/status/MFayizE/creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/creelbox/actions/workflows/release.yml) [![Trang web](https://img.shields.io/badge/Website-creelbox-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox/) ![Nền tảng](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Giấy phép](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Ngôn ngữ](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**Trang web ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ Cài đặt Creelbox**](#install) &nbsp;·&nbsp; [Khám phá các màn hình](#the-four-screens) &nbsp;·&nbsp; [Build từ mã nguồn](#under-the-hood) &nbsp;·&nbsp; [Báo cáo sự cố](https://github.com/MFayizE/Creelbox/issues)
+[**Trang web ↗**](https://mfayize.github.io/creelbox/) &nbsp;·&nbsp; [**↓ Cài đặt Creelbox**](#install) &nbsp;·&nbsp; [Khám phá các màn hình](#the-four-screens) &nbsp;·&nbsp; [Build từ mã nguồn](#under-the-hood) &nbsp;·&nbsp; [Báo cáo sự cố](https://github.com/MFayizE/creelbox/issues)
 
 <img src="../../build/banners/vi-681cc7fcb8.jpg" alt="Creelbox: màn hình URL với một liên kết sẵn sàng để tải xuống, bên cạnh trình duyệt tích hợp." width="1200" />
 
@@ -130,10 +130,10 @@ Creelbox tải xuống từ **YouTube** và **hơn 2.000 trang web video, âm th
 
 | Nền tảng | Tải xuống | Ghi chú |
 | :--- | :--- | :--- |
-| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Trình cài đặt NSIS tiêu chuẩn (`Setup.exe`) hoặc bản Portable không cần cài đặt (`.exe`). |
-| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Kéo vào `Applications` (Apple Silicon & Intel) hoặc cài đặt qua Homebrew cask. |
-| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), gói Flatpak hoặc tệp lưu trữ `.tar.gz` portable. |
-| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**Tải phiên bản mới nhất**](https://github.com/MFayizE/Creelbox/releases/latest) |
+| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Trình cài đặt NSIS tiêu chuẩn (`Setup.exe`) hoặc bản Portable không cần cài đặt (`.exe`). |
+| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Kéo vào `Applications` (Apple Silicon & Intel) hoặc cài đặt qua Homebrew cask. |
+| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), gói Flatpak hoặc tệp lưu trữ `.tar.gz` portable. |
+| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/SHA256SUMS) | [**Tải phiên bản mới nhất**](https://github.com/MFayizE/creelbox/releases/latest) |
 
 <details>
 <summary><strong>Lệnh Homebrew & trình cài đặt shell một dòng</strong></summary>
@@ -145,10 +145,10 @@ Creelbox tải xuống từ **YouTube** và **hơn 2.000 trang web video, âm th
 brew install --cask MFayizE/creelbox/creelbox
 
 # Linux — AppImage
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --appimage
 
 # Linux — Flatpak
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
 Tập lệnh cài đặt sẽ chọn bản dựng phù hợp cho máy của bạn và đưa nó vào PATH.
@@ -263,7 +263,7 @@ chmod +x Creelbox-linux-x64.AppImage
 
 1. **Kiểm tra nhật ký hàng:** Trên màn hình *Tải xuống*, chọn mục bị lỗi và mở tab **Nhật ký** trong trình kiểm tra bên phải để xem thông báo chính xác của bộ máy.
 2. **Lưu tệp chẩn đoán:** Đi tới *Cài đặt → Hành vi → Lưu chẩn đoán* để đóng gói các phiên bản và nhật ký gần đây với đường dẫn thư mục người dùng của bạn đã được xóa.
-3. **Mở một vấn đề:** Đính kèm gói đó trên [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) để chúng tôi có thể tái tạo và khắc phục nhanh chóng.
+3. **Mở một vấn đề:** Đính kèm gói đó trên [GitHub Issues](https://github.com/MFayizE/creelbox/issues) để chúng tôi có thể tái tạo và khắc phục nhanh chóng.
 
 <details>
 <summary><strong>Khởi chạy từ terminal để xem nhật ký khởi động chi tiết (<code>--enable-logging --v=1</code>)</strong></summary>
@@ -354,7 +354,7 @@ sudo apt install -y xvfb
 ### Clone &amp; chạy
 
 ```bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -381,7 +381,7 @@ Báo cáo lỗi, bản dịch (50 ngôn ngữ), cải thiện UI và các pull r
 
 Creelbox là công cụ máy tính để bàn đa năng dành cho mục đích sử dụng cá nhân. Những gì bạn tải xuống bằng công cụ này và liệu bạn có quyền tải xuống hay không là trách nhiệm của bạn — bao gồm các điều khoản của trang web và luật bản quyền nơi bạn sinh sống. Không sử dụng nó để sao chép hoặc phân phối lại tác phẩm mà bạn không có quyền; các tác giả không chịu trách nhiệm về việc lạm dụng.
 
-Được phát hành theo [**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) — miễn phí, mã nguồn mở và thuộc quyền sở hữu của bạn. Creelbox bắt đầu như một bản fork của dự án GPLv3 bởi Antonio Orionus, các thông báo bản quyền của dự án đó vẫn nằm trong `LICENSE` và `THIRD_PARTY_NOTICES.txt` theo yêu cầu của giấy phép đó; Creelbox không phải là dự án đó, không mang thương hiệu của dự án đó và không được xác nhận hay hỗ trợ bởi tác giả của dự án đó. Các lỗi ở đây thuộc về [kho lưu trữ này](https://github.com/MFayizE/Creelbox/issues).
+Được phát hành theo [**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) — miễn phí, mã nguồn mở và thuộc quyền sở hữu của bạn. Creelbox bắt đầu như một bản fork của dự án GPLv3 bởi Antonio Orionus, các thông báo bản quyền của dự án đó vẫn nằm trong `LICENSE` và `THIRD_PARTY_NOTICES.txt` theo yêu cầu của giấy phép đó; Creelbox không phải là dự án đó, không mang thương hiệu của dự án đó và không được xác nhận hay hỗ trợ bởi tác giả của dự án đó. Các lỗi ở đây thuộc về [kho lưu trữ này](https://github.com/MFayizE/creelbox/issues).
 
 ---
 
@@ -395,6 +395,6 @@ Creelbox là công cụ máy tính để bàn đa năng dành cho mục đích s
 
 GPLv3 · Được xây dựng bởi <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ Quay lại đầu trang</a>
 
-<sub>Cập nhật lần cuối: 2026-12-15.</sub>
+<sub>Cập nhật lần cuối: 2026-12-18.</sub>
 
 </div>

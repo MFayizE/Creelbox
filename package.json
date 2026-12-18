@@ -11,7 +11,7 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/MFayizE/Creelbox.git"
+		"url": "git+https://github.com/MFayizE/creelbox.git"
 	},
 	"workspaces": [
 		"packages/*"

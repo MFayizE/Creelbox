@@ -63,7 +63,7 @@ sudo apt install -y xvfb
 ### Clone godhii &amp; hojjechiisi
 
 \`\`\`bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -211,7 +211,7 @@ cta_latest: "↓ Creelbox fe'i",
   faq_q8: "Kun seera qabeessaa?",
   faq_a8: "Waan mirga qabaachuu isaa qabdu buusuun seera qabeessa. Waan hin qabne buusuun miti, meeshaan tokkollees kana hin jijjiiru. Haalawwan gadii ilaali.",
   trouble_h2: "Yeroo wanti tokko dogoggoraa ta'u",
-  trouble_intro: "1. **Galmee sararaa qoradhu:** Iskiriinii *Buufata* irratti, wanta kufe filadhuutii ergaa injinii sirrii ilaaluuf paanaalii sakatta'aa mirgaa keessatti tab **Galmeewwan** bani.\n2. **Faayilii qorannoo olkaa'i:** Vershinootaa fi galmeewwan dhiyoo daandii galee fayyadamaa kee irraa haqame waliin walitti qabuuf gara *Qindaa'inoota → Amala → Faayilii qorannoo olkaa'i* deemi.\n3. **Dhimma bani:** Dafnee akka irra deebinee mirkaneessinuu fi sirreessinuuf hidhaa sana [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) irratti maxxansi.",
+  trouble_intro: "1. **Galmee sararaa qoradhu:** Iskiriinii *Buufata* irratti, wanta kufe filadhuutii ergaa injinii sirrii ilaaluuf paanaalii sakatta'aa mirgaa keessatti tab **Galmeewwan** bani.\n2. **Faayilii qorannoo olkaa'i:** Vershinootaa fi galmeewwan dhiyoo daandii galee fayyadamaa kee irraa haqame waliin walitti qabuuf gara *Qindaa'inoota → Amala → Faayilii qorannoo olkaa'i* deemi.\n3. **Dhimma bani:** Dafnee akka irra deebinee mirkaneessinuu fi sirreessinuuf hidhaa sana [GitHub Issues](https://github.com/MFayizE/creelbox/issues) irratti maxxansi.",
   trouble_terminal_summary: "Galmee ka'umsaa bal'aaf terminal irraa jalqabi (<code>--enable-logging --v=1</code>)",
   trouble_logs_note: "Faayilii uumame yookaan bu'aa terminalii gabaasa rakkoo keetti maxxansi.",
   tech_h2: "Keessa isaa",
@@ -221,7 +221,7 @@ cta_latest: "↓ Creelbox fe'i",
   tos_h2: "Haalawwan fayyadamaa &amp; Hayyama",
   tos_note: "Creelbox meeshaa deeskitooppii kaayyoo waliigalaa fayyadama dhuunfaatiif oolu dha. Waan ittiin buuftuu fi mirga qabaachuu kee — haalawwan saayitii fi seera mirga waraabbii bakka jiraattuu dabalatee — deebisuun kan keeti. Hojii mirga hin qabne waraabuu yookaan raabsuuf itti hin fayyadamin; qopheessitoonni dogoggoraan fayyadamuuf itti gaafatamummaa hin fudhatan.",
   license_h2: "Hayyama",
-  license_note: "[**GNU General Public License v3.0 or later (GPLv3)**](LICENSE) jalatti gadhiifame — bilisa, madda banaa, fi kan kee ta'ee tura. Creelbox akka damee piroojektii GPLv3 Antonio Orionus hojjetee jalqabe, beeksisawwan mirga waraabbii isaas akka hayyamni sun gaafatutti `LICENSE` fi `THIRD_PARTY_NOTICES.txt` keessa turu; Creelbox piroojektii sana miti, mallattoo isaa tokkollee hin baatu, abbaa isaatiinis hin deeggaramu yookaan hin tumsamu. Dogoggorri as jiran [kuusaa kana](https://github.com/MFayizE/Creelbox/issues) keessatti ilaalamu.",
+  license_note: "[**GNU General Public License v3.0 or later (GPLv3)**](LICENSE) jalatti gadhiifame — bilisa, madda banaa, fi kan kee ta'ee tura. Creelbox akka damee piroojektii GPLv3 Antonio Orionus hojjetee jalqabe, beeksisawwan mirga waraabbii isaas akka hayyamni sun gaafatutti `LICENSE` fi `THIRD_PARTY_NOTICES.txt` keessa turu; Creelbox piroojektii sana miti, mallattoo isaa tokkollee hin baatu, abbaa isaatiinis hin deeggaramu yookaan hin tumsamu. Dogoggorri as jiran [kuusaa kana](https://github.com/MFayizE/creelbox/issues) keessatti ilaalamu.",
   back_to_top: "↑ Gara gubbaatti deebi'i",
   footer_credit: "GPLv3 · <a href=\"https://github.com/MFayizE\">@MFayizE</a> tiin hojjetame",
 };

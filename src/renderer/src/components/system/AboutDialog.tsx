@@ -10,8 +10,8 @@ import {useAppStore} from '../../store/useAppStore.js'
 import {UpdateCheckControl} from './UpdateCheckControl.js'
 import appIcon from '../../assets/App-icon-HQ.png'
 
-const GITHUB_URL = 'https://github.com/MFayizE/Creelbox'
-const NOTICES_URL = 'https://github.com/MFayizE/Creelbox/blob/main/THIRD_PARTY_NOTICES.txt'
+const GITHUB_URL = 'https://github.com/MFayizE/creelbox'
+const NOTICES_URL = 'https://github.com/MFayizE/creelbox/blob/main/THIRD_PARTY_NOTICES.txt'
 
 function openExternalUrl(url: string): void {
 	void window.appApi.shell.openExternal(url)

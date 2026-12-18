@@ -63,7 +63,7 @@ sudo apt install -y xvfb
 ### Klonavimas ir paleidimas
 
 \`\`\`bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -211,7 +211,7 @@ cta_latest: "↓ Įdiegti Creelbox",
   faq_q8: "Ar tai legalu?",
   faq_a8: "Atsisiųsti tai, ką turite teisę turėti, yra legalu. Atsisiųsti tai, ko neturite teisės – ne, ir joks įrankis to nepakeičia. Žr. sąlygas žemiau.",
   trouble_h2: "Kai kažkas nepavyksta",
-  trouble_intro: "1. **Patikrinkite eilutės žurnalą:** *Atsisiuntimai* ekrane pasirinkite nepavykusį elementą ir dešiniajame inspektoriuje atverkite skirtuką **Žurnalai**, kad pamatytumėte tikslų variklio pranešimą.\n2. **Įrašykite diagnostikos failą:** eikite į *Parametrai → Elgesys → Įrašyti diagnostikos failą*, kad supakuotumėte versijas ir naujausius žurnalus be jūsų naudotojo aplanko kelio.\n3. **Praneškite apie problemą:** prisekite tą failą [GitHub Issues](https://github.com/MFayizE/Creelbox/issues), kad galėtume greitai atkartoti ir ištaisyti.",
+  trouble_intro: "1. **Patikrinkite eilutės žurnalą:** *Atsisiuntimai* ekrane pasirinkite nepavykusį elementą ir dešiniajame inspektoriuje atverkite skirtuką **Žurnalai**, kad pamatytumėte tikslų variklio pranešimą.\n2. **Įrašykite diagnostikos failą:** eikite į *Parametrai → Elgesys → Įrašyti diagnostikos failą*, kad supakuotumėte versijas ir naujausius žurnalus be jūsų naudotojo aplanko kelio.\n3. **Praneškite apie problemą:** prisekite tą failą [GitHub Issues](https://github.com/MFayizE/creelbox/issues), kad galėtume greitai atkartoti ir ištaisyti.",
   trouble_terminal_summary: "Paleiskite iš terminalo, kad matytumėte išsamius paleidimo žurnalus (<code>--enable-logging --v=1</code>)",
   trouble_logs_note: "Prisekite sugeneruotą failą arba terminalo išvestį prie savo pranešimo apie problemą.",
   tech_h2: "Po gaubtu",
@@ -221,7 +221,7 @@ cta_latest: "↓ Įdiegti Creelbox",
   tos_h2: "Naudojimo sąlygos ir licencija",
   tos_note: "Creelbox yra bendrosios paskirties darbalaukio įrankis asmeniniam naudojimui. Ką su juo atsisiunčiate ir ar turite teisę tai turėti, atsakote jūs patys – įskaitant svetainių sąlygas ir jūsų gyvenamojoje vietoje galiojančius autorių teisių įstatymus. Nenaudokite jo kūriniams, kurių neturite teisės kopijuoti ar platinti; autoriai neprisiima jokios atsakomybės už netinkamą naudojimą.",
   license_h2: "Licencija",
-  license_note: "Išleista pagal [**GNU General Public License v3.0 or later (GPLv3)**](LICENSE) – nemokama, atvirojo kodo ir visada jūsų. Creelbox prasidėjo kaip Antonio Orionus sukurto GPLv3 projekto atšaka, kurio autorių teisių pranešimai lieka failuose `LICENSE` ir `THIRD_PARTY_NOTICES.txt`, kaip reikalauja ši licencija; Creelbox nėra tas projektas, nenaudoja jokios jo prekės ženklo tapatybės ir nėra jo autoriaus nei patvirtinta, nei palaikoma. Šios programos klaidas praneškite [šioje saugykloje](https://github.com/MFayizE/Creelbox/issues).",
+  license_note: "Išleista pagal [**GNU General Public License v3.0 or later (GPLv3)**](LICENSE) – nemokama, atvirojo kodo ir visada jūsų. Creelbox prasidėjo kaip Antonio Orionus sukurto GPLv3 projekto atšaka, kurio autorių teisių pranešimai lieka failuose `LICENSE` ir `THIRD_PARTY_NOTICES.txt`, kaip reikalauja ši licencija; Creelbox nėra tas projektas, nenaudoja jokios jo prekės ženklo tapatybės ir nėra jo autoriaus nei patvirtinta, nei palaikoma. Šios programos klaidas praneškite [šioje saugykloje](https://github.com/MFayizE/creelbox/issues).",
   back_to_top: "↑ Grįžti į viršų",
   footer_credit: "GPLv3 · Sukūrė <a href=\"https://github.com/MFayizE\">@MFayizE</a>",
 };

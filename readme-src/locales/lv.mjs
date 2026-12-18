@@ -63,7 +63,7 @@ sudo apt install -y xvfb
 ### Klonēt un palaist
 
 \`\`\`bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -211,7 +211,7 @@ cta_latest: "↓ Instalēt Creelbox",
   faq_q8: "Vai tas ir likumīgi?",
   faq_a8: "Lejupielādēt to, uz ko jums ir tiesības, ir likumīgi. Lejupielādēt to, uz ko jums tiesību nav, nav likumīgi, un neviens rīks to nemaina. Skatiet tālāk norādītos noteikumus.",
   trouble_h2: "Kad kaut kas noiet greizi",
-  trouble_intro: "1. **Pārbaudiet rindas žurnālu:** ekrānā *Lejupielādes* atlasiet neizdevušos vienumu un labās puses inspektorā atveriet cilni **Žurnāli**, lai redzētu precīzu dzinēja ziņojumu.\n2. **Saglabājiet diagnostikas failu:** dodieties uz *Iestatījumi → Darbība → Saglabāt diagnostikas failu*, lai apkopotu versijas un nesenos žurnālus ar noņemtu lietotāja mapes ceļu.\n3. **Atveriet problēmas ziņojumu:** pievienojiet šo failu vietnē [GitHub Issues](https://github.com/MFayizE/Creelbox/issues), lai mēs varētu problēmu ātri reproducēt un novērst.",
+  trouble_intro: "1. **Pārbaudiet rindas žurnālu:** ekrānā *Lejupielādes* atlasiet neizdevušos vienumu un labās puses inspektorā atveriet cilni **Žurnāli**, lai redzētu precīzu dzinēja ziņojumu.\n2. **Saglabājiet diagnostikas failu:** dodieties uz *Iestatījumi → Darbība → Saglabāt diagnostikas failu*, lai apkopotu versijas un nesenos žurnālus ar noņemtu lietotāja mapes ceļu.\n3. **Atveriet problēmas ziņojumu:** pievienojiet šo failu vietnē [GitHub Issues](https://github.com/MFayizE/creelbox/issues), lai mēs varētu problēmu ātri reproducēt un novērst.",
   trouble_terminal_summary: "Palaidiet no termināļa, lai iegūtu detalizētus startēšanas žurnālus (<code>--enable-logging --v=1</code>)",
   trouble_logs_note: "Pievienojiet izveidoto failu vai termināļa izvadi savam problēmas ziņojumam.",
   tech_h2: "Zem pārsega",
@@ -221,7 +221,7 @@ cta_latest: "↓ Instalēt Creelbox",
   tos_h2: "Lietošanas noteikumi un licence",
   tos_note: "Creelbox ir vispārēja lietojuma darbvirsmas rīks personīgai lietošanai. Par to, ko ar to lejupielādējat un vai jums ir tiesības to darīt, esat atbildīgs jūs pats — tostarp par vietņu noteikumiem un autortiesību likumiem jūsu dzīvesvietā. Neizmantojiet to, lai kopētu vai izplatītu darbus, uz kuriem jums nav tiesību; autori neuzņemas nekādu atbildību par ļaunprātīgu izmantošanu.",
   license_h2: "Licence",
-  license_note: "Izlaists ar [**GNU General Public License v3.0 vai jaunāku (GPLv3)**](LICENSE) — bezmaksas, atvērtā koda un pilnībā jūsu. Creelbox sākās kā Antonio Orionus GPLv3 projekta atzars, kura autortiesību paziņojumi saglabājas failos `LICENSE` un `THIRD_PARTY_NOTICES.txt`, kā to pieprasa šī licence; Creelbox nav tas projekts, neizmanto tā zīmolu, un tā autors to neatbalsta un neapstiprina. Kļūdu ziņojumi jāiesniedz [šajā repozitorijā](https://github.com/MFayizE/Creelbox/issues).",
+  license_note: "Izlaists ar [**GNU General Public License v3.0 vai jaunāku (GPLv3)**](LICENSE) — bezmaksas, atvērtā koda un pilnībā jūsu. Creelbox sākās kā Antonio Orionus GPLv3 projekta atzars, kura autortiesību paziņojumi saglabājas failos `LICENSE` un `THIRD_PARTY_NOTICES.txt`, kā to pieprasa šī licence; Creelbox nav tas projekts, neizmanto tā zīmolu, un tā autors to neatbalsta un neapstiprina. Kļūdu ziņojumi jāiesniedz [šajā repozitorijā](https://github.com/MFayizE/creelbox/issues).",
   back_to_top: "↑ Uz augšu",
   footer_credit: "GPLv3 · Izveidoja <a href=\"https://github.com/MFayizE\">@MFayizE</a>",
 };

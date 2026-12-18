@@ -10,9 +10,9 @@
 
 **Beeksisni hin jiru. Herregni hin jiru. Gurgurtaan hin jiru. Buufannaa mataa isaa malee homtuu meeshaa kee keessaa hin bahu.**
 
-[![Baasii](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Ijaarsaa](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![Weebsaayitii](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![Pilaatfoormota](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Hayyama](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Afaanonni](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![Baasii](https://img.shields.io/github/v/release/MFayizE/creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/creelbox/releases/latest) [![Ijaarsaa](https://img.shields.io/github/actions/workflow/status/MFayizE/creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/creelbox/actions/workflows/release.yml) [![Weebsaayitii](https://img.shields.io/badge/Website-creelbox-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox/) ![Pilaatfoormota](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Hayyama](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Afaanonni](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**Weebsaayitii ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ Creelbox fe'i**](#install) &nbsp;·&nbsp; [Iskiriinota qoradhu](#the-four-screens) &nbsp;·&nbsp; [Madda irraa ijaari](#under-the-hood) &nbsp;·&nbsp; [Rakkoo gabaasi](https://github.com/MFayizE/Creelbox/issues)
+[**Weebsaayitii ↗**](https://mfayize.github.io/creelbox/) &nbsp;·&nbsp; [**↓ Creelbox fe'i**](#install) &nbsp;·&nbsp; [Iskiriinota qoradhu](#the-four-screens) &nbsp;·&nbsp; [Madda irraa ijaari](#under-the-hood) &nbsp;·&nbsp; [Rakkoo gabaasi](https://github.com/MFayizE/creelbox/issues)
 
 <img src="../../build/banners/om-13da5ba710.jpg" alt="Creelbox: iskiriinii URL liinkii buusuuf qophaa'e waliin, biraawzara keessaa cinaatti." width="1200" />
 
@@ -130,10 +130,10 @@ Creelbox **YouTube** fi **saayitiiwwan viidiyoo, sagalee fi tamsaasaa 2,000+ bir
 
 | Platform | Buusi | Yaadannoo |
 | :--- | :--- | :--- |
-| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Fe'aa NSIS idilee (`Setup.exe`) yookaan Portable fe'uu hin barbaadne (`.exe`). |
-| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Gara `Applications` harkisi (Apple Silicon & Intel), yookaan karaa Homebrew cask fe'i. |
-| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), paakeejii Flatpak, yookaan kuusaa `.tar.gz` socho'aa. |
-| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**Gadhiisa haaraa argadhu**](https://github.com/MFayizE/Creelbox/releases/latest) |
+| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Fe'aa NSIS idilee (`Setup.exe`) yookaan Portable fe'uu hin barbaadne (`.exe`). |
+| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Gara `Applications` harkisi (Apple Silicon & Intel), yookaan karaa Homebrew cask fe'i. |
+| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), paakeejii Flatpak, yookaan kuusaa `.tar.gz` socho'aa. |
+| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/SHA256SUMS) | [**Gadhiisa haaraa argadhu**](https://github.com/MFayizE/creelbox/releases/latest) |
 
 <details>
 <summary><strong>Ajajawwan Homebrew fi fe'aa sheelii sarara-tokkoo</strong></summary>
@@ -145,10 +145,10 @@ Creelbox **YouTube** fi **saayitiiwwan viidiyoo, sagalee fi tamsaasaa 2,000+ bir
 brew install --cask MFayizE/creelbox/creelbox
 
 # Linux — AppImage
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --appimage
 
 # Linux — Flatpak
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
 Iskiriippiin fe'umsaa ijaarsa meeshaa keetiif sirrii ta'e filatee PATH kee irratti kaa'a.
@@ -263,7 +263,7 @@ chmod +x Creelbox-linux-x64.AppImage
 
 1. **Galmee sararaa qoradhu:** Iskiriinii *Buufata* irratti, wanta kufe filadhuutii ergaa injinii sirrii ilaaluuf paanaalii sakatta'aa mirgaa keessatti tab **Galmeewwan** bani.
 2. **Faayilii qorannoo olkaa'i:** Vershinootaa fi galmeewwan dhiyoo daandii galee fayyadamaa kee irraa haqame waliin walitti qabuuf gara *Qindaa'inoota → Amala → Faayilii qorannoo olkaa'i* deemi.
-3. **Dhimma bani:** Dafnee akka irra deebinee mirkaneessinuu fi sirreessinuuf hidhaa sana [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) irratti maxxansi.
+3. **Dhimma bani:** Dafnee akka irra deebinee mirkaneessinuu fi sirreessinuuf hidhaa sana [GitHub Issues](https://github.com/MFayizE/creelbox/issues) irratti maxxansi.
 
 <details>
 <summary><strong>Galmee ka'umsaa bal'aaf terminal irraa jalqabi (<code>--enable-logging --v=1</code>)</strong></summary>
@@ -354,7 +354,7 @@ sudo apt install -y xvfb
 ### Clone godhii &amp; hojjechiisi
 
 ```bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -381,7 +381,7 @@ Gabaasni dogoggoraa, hiikni (afaanota 50), miidhaginni UI, fi pull requestoonni 
 
 Creelbox meeshaa deeskitooppii kaayyoo waliigalaa fayyadama dhuunfaatiif oolu dha. Waan ittiin buuftuu fi mirga qabaachuu kee — haalawwan saayitii fi seera mirga waraabbii bakka jiraattuu dabalatee — deebisuun kan keeti. Hojii mirga hin qabne waraabuu yookaan raabsuuf itti hin fayyadamin; qopheessitoonni dogoggoraan fayyadamuuf itti gaafatamummaa hin fudhatan.
 
-[**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) jalatti gadhiifame — bilisa, madda banaa, fi kan kee ta'ee tura. Creelbox akka damee piroojektii GPLv3 Antonio Orionus hojjetee jalqabe, beeksisawwan mirga waraabbii isaas akka hayyamni sun gaafatutti `LICENSE` fi `THIRD_PARTY_NOTICES.txt` keessa turu; Creelbox piroojektii sana miti, mallattoo isaa tokkollee hin baatu, abbaa isaatiinis hin deeggaramu yookaan hin tumsamu. Dogoggorri as jiran [kuusaa kana](https://github.com/MFayizE/Creelbox/issues) keessatti ilaalamu.
+[**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) jalatti gadhiifame — bilisa, madda banaa, fi kan kee ta'ee tura. Creelbox akka damee piroojektii GPLv3 Antonio Orionus hojjetee jalqabe, beeksisawwan mirga waraabbii isaas akka hayyamni sun gaafatutti `LICENSE` fi `THIRD_PARTY_NOTICES.txt` keessa turu; Creelbox piroojektii sana miti, mallattoo isaa tokkollee hin baatu, abbaa isaatiinis hin deeggaramu yookaan hin tumsamu. Dogoggorri as jiran [kuusaa kana](https://github.com/MFayizE/creelbox/issues) keessatti ilaalamu.
 
 ---
 
@@ -395,6 +395,6 @@ Creelbox meeshaa deeskitooppii kaayyoo waliigalaa fayyadama dhuunfaatiif oolu dh
 
 GPLv3 · <a href="https://github.com/MFayizE">@MFayizE</a> tiin hojjetame · <a href="#top">↑ Gara gubbaatti deebi'i</a>
 
-<sub>Yeroo dhumaa haaromfame: 2026-12-15.</sub>
+<sub>Yeroo dhumaa haaromfame: 2026-12-18.</sub>
 
 </div>

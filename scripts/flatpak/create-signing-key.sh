@@ -14,7 +14,7 @@
 # Usage: scripts/flatpak/create-signing-key.sh [--backup FILE] [--force]
 set -euo pipefail
 
-REPO=MFayizE/Creelbox
+REPO=MFayizE/creelbox
 SECRET=FLATPAK_GPG_PRIVATE_KEY
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 public="$root/flatpak/repo-signing-key.asc"

@@ -10,9 +10,9 @@
 
 **Jokių reklamų. Jokių paskyrų. Jokių mokamų pasiūlymų. Niekas nepalieka jūsų kompiuterio, išskyrus patį atsisiuntimą.**
 
-[![Laida](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Kūrinys](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![Svetainė](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![Platformos](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Licencija](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Kalbos](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![Laida](https://img.shields.io/github/v/release/MFayizE/creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/creelbox/releases/latest) [![Kūrinys](https://img.shields.io/github/actions/workflow/status/MFayizE/creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/creelbox/actions/workflows/release.yml) [![Svetainė](https://img.shields.io/badge/Website-creelbox-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox/) ![Platformos](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Licencija](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Kalbos](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**Svetainė ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ Įdiegti Creelbox**](#install) &nbsp;·&nbsp; [Apžiūrėti ekranus](#the-four-screens) &nbsp;·&nbsp; [Kurti iš šaltinio kodo](#under-the-hood) &nbsp;·&nbsp; [Pranešti apie problemą](https://github.com/MFayizE/Creelbox/issues)
+[**Svetainė ↗**](https://mfayize.github.io/creelbox/) &nbsp;·&nbsp; [**↓ Įdiegti Creelbox**](#install) &nbsp;·&nbsp; [Apžiūrėti ekranus](#the-four-screens) &nbsp;·&nbsp; [Kurti iš šaltinio kodo](#under-the-hood) &nbsp;·&nbsp; [Pranešti apie problemą](https://github.com/MFayizE/creelbox/issues)
 
 <img src="../../build/banners/lt-6510fe4516.jpg" alt="Creelbox: URL ekranas su paruošta atsisiųsti nuoroda šalia integruotos naršyklės." width="1200" />
 
@@ -130,10 +130,10 @@ Creelbox atsisiunčia iš **YouTube** ir **daugiau nei 2000 kitų vaizdo, garso 
 
 | Platforma | Atsisiųsti | Pastabos |
 | :--- | :--- | :--- |
-| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Įprasta NSIS diegimo programa (`Setup.exe`) arba nereikalaujanti diegimo nešiojamoji versija (`.exe`). |
-| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Nuvilkite į `Applications` (Apple Silicon ir Intel) arba įdiekite per Homebrew cask. |
-| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), Flatpak paketas arba nešiojamasis `.tar.gz` archyvas. |
-| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**Gauti naujausią laidą**](https://github.com/MFayizE/Creelbox/releases/latest) |
+| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Įprasta NSIS diegimo programa (`Setup.exe`) arba nereikalaujanti diegimo nešiojamoji versija (`.exe`). |
+| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Nuvilkite į `Applications` (Apple Silicon ir Intel) arba įdiekite per Homebrew cask. |
+| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), Flatpak paketas arba nešiojamasis `.tar.gz` archyvas. |
+| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/SHA256SUMS) | [**Gauti naujausią laidą**](https://github.com/MFayizE/creelbox/releases/latest) |
 
 <details>
 <summary><strong>Homebrew ir vienos eilutės apvalkalo diegimo komandos</strong></summary>
@@ -145,10 +145,10 @@ Creelbox atsisiunčia iš **YouTube** ir **daugiau nei 2000 kitų vaizdo, garso 
 brew install --cask MFayizE/creelbox/creelbox
 
 # Linux — AppImage
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --appimage
 
 # Linux — Flatpak
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
 Diegimo scenarijus parenka jūsų įrenginiui tinkamą versiją ir įtraukia ją į PATH.
@@ -263,7 +263,7 @@ chmod +x Creelbox-linux-x64.AppImage
 
 1. **Patikrinkite eilutės žurnalą:** *Atsisiuntimai* ekrane pasirinkite nepavykusį elementą ir dešiniajame inspektoriuje atverkite skirtuką **Žurnalai**, kad pamatytumėte tikslų variklio pranešimą.
 2. **Įrašykite diagnostikos failą:** eikite į *Parametrai → Elgesys → Įrašyti diagnostikos failą*, kad supakuotumėte versijas ir naujausius žurnalus be jūsų naudotojo aplanko kelio.
-3. **Praneškite apie problemą:** prisekite tą failą [GitHub Issues](https://github.com/MFayizE/Creelbox/issues), kad galėtume greitai atkartoti ir ištaisyti.
+3. **Praneškite apie problemą:** prisekite tą failą [GitHub Issues](https://github.com/MFayizE/creelbox/issues), kad galėtume greitai atkartoti ir ištaisyti.
 
 <details>
 <summary><strong>Paleiskite iš terminalo, kad matytumėte išsamius paleidimo žurnalus (<code>--enable-logging --v=1</code>)</strong></summary>
@@ -354,7 +354,7 @@ sudo apt install -y xvfb
 ### Klonavimas ir paleidimas
 
 ```bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -381,7 +381,7 @@ Laukiami pranešimai apie klaidas, vertimai (50 kalbos), sąsajos patobulinimai 
 
 Creelbox yra bendrosios paskirties darbalaukio įrankis asmeniniam naudojimui. Ką su juo atsisiunčiate ir ar turite teisę tai turėti, atsakote jūs patys – įskaitant svetainių sąlygas ir jūsų gyvenamojoje vietoje galiojančius autorių teisių įstatymus. Nenaudokite jo kūriniams, kurių neturite teisės kopijuoti ar platinti; autoriai neprisiima jokios atsakomybės už netinkamą naudojimą.
 
-Išleista pagal [**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) – nemokama, atvirojo kodo ir visada jūsų. Creelbox prasidėjo kaip Antonio Orionus sukurto GPLv3 projekto atšaka, kurio autorių teisių pranešimai lieka failuose `LICENSE` ir `THIRD_PARTY_NOTICES.txt`, kaip reikalauja ši licencija; Creelbox nėra tas projektas, nenaudoja jokios jo prekės ženklo tapatybės ir nėra jo autoriaus nei patvirtinta, nei palaikoma. Šios programos klaidas praneškite [šioje saugykloje](https://github.com/MFayizE/Creelbox/issues).
+Išleista pagal [**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) – nemokama, atvirojo kodo ir visada jūsų. Creelbox prasidėjo kaip Antonio Orionus sukurto GPLv3 projekto atšaka, kurio autorių teisių pranešimai lieka failuose `LICENSE` ir `THIRD_PARTY_NOTICES.txt`, kaip reikalauja ši licencija; Creelbox nėra tas projektas, nenaudoja jokios jo prekės ženklo tapatybės ir nėra jo autoriaus nei patvirtinta, nei palaikoma. Šios programos klaidas praneškite [šioje saugykloje](https://github.com/MFayizE/creelbox/issues).
 
 ---
 
@@ -395,6 +395,6 @@ Išleista pagal [**GNU General Public License v3.0 or later (GPLv3)**](../../LIC
 
 GPLv3 · Sukūrė <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ Grįžti į viršų</a>
 
-<sub>Paskutinį kartą atnaujinta: 2026-12-15.</sub>
+<sub>Paskutinį kartą atnaujinta: 2026-12-18.</sub>
 
 </div>

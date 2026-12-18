@@ -14,7 +14,7 @@
 #
 #   --repo DIR          OSTree repo from flatpak-builder --repo (signed in place)
 #   --site DIR          output: static files to host at URL
-#   --url URL           where the site is served, e.g. https://MFayizE.github.io/Creelbox/flatpak
+#   --url URL           where the site is served, e.g. https://mfayize.github.io/creelbox/flatpak
 #   --gpg-key ID        key that signs commits and the repo summary
 #   --gpg-homedir DIR   GnuPG home holding that key (default: gpg's own)
 #   --bundle FILE       also write a single-file bundle
@@ -92,7 +92,7 @@ cat >"$site/creelbox.flatpakrepo" <<EOF
 [Flatpak Repo]
 Title=Creelbox
 Url=$url/repo/
-Homepage=https://mfayize.github.io/creelbox-site/
+Homepage=https://mfayize.github.io/creelbox/
 Comment=Creelbox's own Flatpak repository
 Description=Updates for the Creelbox Flatpak, published with every stable release.
 GPGKey=$gpg_key_b64
@@ -105,7 +105,7 @@ Name=$APP_ID
 Branch=$BRANCH
 Url=$url/repo/
 SuggestRemoteName=creelbox
-Homepage=https://mfayize.github.io/creelbox-site/
+Homepage=https://mfayize.github.io/creelbox/
 RuntimeRepo=$FLATHUB_REPO
 IsRuntime=false
 GPGKey=$gpg_key_b64
@@ -118,7 +118,7 @@ cat >"$site/index.html" <<EOF
 <h1>Creelbox Flatpak repository</h1>
 <p>Install once, then <code>flatpak update</code> keeps Creelbox current:</p>
 <pre>flatpak install --user $url/$APP_ID.flatpakref</pre>
-<p><a href="$APP_ID.flatpakref">$APP_ID.flatpakref</a> · <a href="creelbox.flatpakrepo">creelbox.flatpakrepo</a> · <a href="https://mfayize.github.io/creelbox-site/">Creelbox website</a></p>
+<p><a href="$APP_ID.flatpakref">$APP_ID.flatpakref</a> · <a href="creelbox.flatpakrepo">creelbox.flatpakrepo</a> · <a href="https://mfayize.github.io/creelbox/">Creelbox website</a></p>
 EOF
 
 if [[ -n $bundle ]]; then

@@ -63,7 +63,7 @@ sudo apt install -y xvfb
 ### שכפול והרצה
 
 \`\`\`bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -211,7 +211,7 @@ cta_latest: "↓ התקנת Creelbox",
   faq_q8: "האם זה חוקי?",
   faq_a8: "הורדת משהו שיש לכם זכות להחזיק בו היא חוקית. הורדת משהו שאין לכם זכות להחזיק בו אינה חוקית, ושום כלי לא משנה זאת. ראו את התנאים להלן.",
   trouble_h2: "כשמשהו משתבש",
-  trouble_intro: "1. **בדקו את יומן השורה:** במסך *הורדות*, בחרו את הפריט שנכשל ופתחו את כרטיסיית **יומנים** במפקח הימני כדי לראות את הודעת מנוע ההורדה המדויקת.\n2. **שמרו קובץ אבחון:** עברו ל-*הגדרות → התנהגות → שמירת אבחון* כדי לארוז גרסאות ויומנים אחרונים עם נתיב תיקיית המשתמש שלכם מוסר.\n3. **פתחו דיווח על תקלה:** צרפו את החבילה הזו ב-[GitHub Issues](https://github.com/MFayizE/Creelbox/issues) כדי שנוכל לשחזר ולתקן זאת במהירות.",
+  trouble_intro: "1. **בדקו את יומן השורה:** במסך *הורדות*, בחרו את הפריט שנכשל ופתחו את כרטיסיית **יומנים** במפקח הימני כדי לראות את הודעת מנוע ההורדה המדויקת.\n2. **שמרו קובץ אבחון:** עברו ל-*הגדרות → התנהגות → שמירת אבחון* כדי לארוז גרסאות ויומנים אחרונים עם נתיב תיקיית המשתמש שלכם מוסר.\n3. **פתחו דיווח על תקלה:** צרפו את החבילה הזו ב-[GitHub Issues](https://github.com/MFayizE/creelbox/issues) כדי שנוכל לשחזר ולתקן זאת במהירות.",
   trouble_terminal_summary: "הפעילו מהטרמינל עבור יומני הפעלה מפורטים (<code>--enable-logging --v=1</code>)",
   trouble_logs_note: "צרפו את הקובץ שנוצר או את פלט הטרמינל לדיווח התקלה שלכם.",
   tech_h2: "מתחת למכסה המנוע",
@@ -221,7 +221,7 @@ cta_latest: "↓ התקנת Creelbox",
   tos_h2: "תנאי שימוש ורישיון",
   tos_note: "Creelbox הוא כלי שולחני לשימוש כללי לשימוש אישי. מה שאתם מורידים איתו, והאם יש לכם זכות לכך, היא אחריות שלכם — כולל תנאי האתר וחוקי זכויות היוצרים במקום מגוריכם. אל תשתמשו בו כדי להעתיק או להפיץ מחדש עבודה שאין לכם זכות עליה; המחברים אינם מקבלים אחריות לשימוש לרעה.",
   license_h2: "רישיון",
-  license_note: "מופץ תחת [**GNU General Public License v3.0 or later (GPLv3)**](LICENSE) — חינמי, בקוד פתוח, ושלכם לשימוש. Creelbox החל כ-fork של פרויקט GPLv3 מאת Antonio Orionus, שהודעות זכויות היוצרים שלו נשארות ב-`LICENSE` וב-`THIRD_PARTY_NOTICES.txt` כפי שהרישיון דורש; Creelbox אינו אותו פרויקט, אינו נושא את המיתוג שלו, ואינו מאושר או נתמך על ידי המחבר שלו. באגים כאן שייכים ל-[מאגר זה](https://github.com/MFayizE/Creelbox/issues).",
+  license_note: "מופץ תחת [**GNU General Public License v3.0 or later (GPLv3)**](LICENSE) — חינמי, בקוד פתוח, ושלכם לשימוש. Creelbox החל כ-fork של פרויקט GPLv3 מאת Antonio Orionus, שהודעות זכויות היוצרים שלו נשארות ב-`LICENSE` וב-`THIRD_PARTY_NOTICES.txt` כפי שהרישיון דורש; Creelbox אינו אותו פרויקט, אינו נושא את המיתוג שלו, ואינו מאושר או נתמך על ידי המחבר שלו. באגים כאן שייכים ל-[מאגר זה](https://github.com/MFayizE/creelbox/issues).",
   back_to_top: "↑ חזרה למעלה",
   footer_credit: "GPLv3 · נוצר על ידי <a href=\"https://github.com/MFayizE\">@MFayizE</a>",
 };

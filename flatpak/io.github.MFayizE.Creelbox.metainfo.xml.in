@@ -37,8 +37,8 @@
 
   <launchable type="desktop-id">io.github.MFayizE.Creelbox.desktop</launchable>
 
-  <url type="homepage">https://github.com/MFayizE/Creelbox</url>
-  <url type="bugtracker">https://github.com/MFayizE/Creelbox/issues</url>
+  <url type="homepage">https://github.com/MFayizE/creelbox</url>
+  <url type="bugtracker">https://github.com/MFayizE/creelbox/issues</url>
 
   <keywords>
     <keyword>youtube</keyword>
@@ -56,23 +56,23 @@
   <screenshots>
     <screenshot type="default">
       <caption>Paste a URL to get started</caption>
-      <image>https://raw.githubusercontent.com/MFayizE/Creelbox/main/build/Main-screenshot.png</image>
+      <image>https://raw.githubusercontent.com/MFayizE/creelbox/main/build/Main-screenshot.png</image>
     </screenshot>
     <screenshot>
       <caption>Pick the resolution, codec and HDR stream, up to 8K</caption>
-      <image>https://raw.githubusercontent.com/MFayizE/Creelbox/main/build/8K-HDR-video-screenshot.png</image>
+      <image>https://raw.githubusercontent.com/MFayizE/creelbox/main/build/8K-HDR-video-screenshot.png</image>
     </screenshot>
     <screenshot>
       <caption>Save format, subtitles and destination in a profile</caption>
-      <image>https://raw.githubusercontent.com/MFayizE/Creelbox/main/build/Profile-editor-screenshot.png</image>
+      <image>https://raw.githubusercontent.com/MFayizE/creelbox/main/build/Profile-editor-screenshot.png</image>
     </screenshot>
     <screenshot>
       <caption>Download queue with parallel progress</caption>
-      <image>https://raw.githubusercontent.com/MFayizE/Creelbox/main/build/Downloading-in-parallel-screenshot.png</image>
+      <image>https://raw.githubusercontent.com/MFayizE/creelbox/main/build/Downloading-in-parallel-screenshot.png</image>
     </screenshot>
     <screenshot>
       <caption>Subtitle language and format selection</caption>
-      <image>https://raw.githubusercontent.com/MFayizE/Creelbox/main/build/Subtitles-screenshot.png</image>
+      <image>https://raw.githubusercontent.com/MFayizE/creelbox/main/build/Subtitles-screenshot.png</image>
     </screenshot>
   </screenshots>
 

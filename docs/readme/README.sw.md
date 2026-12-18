@@ -10,9 +10,9 @@
 
 **Hakuna matangazo. Hakuna akaunti. Hakuna ushawishi wa kununua. Hakuna kinachoondoka kwenye mashine yako isipokuwa upakuaji wenyewe.**
 
-[![Toleo](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Ujenzi](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![Tovuti](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![Mifumo](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Leseni](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Lugha](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![Toleo](https://img.shields.io/github/v/release/MFayizE/creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/creelbox/releases/latest) [![Ujenzi](https://img.shields.io/github/actions/workflow/status/MFayizE/creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/creelbox/actions/workflows/release.yml) [![Tovuti](https://img.shields.io/badge/Website-creelbox-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox/) ![Mifumo](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Leseni](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Lugha](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**Tovuti ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ Sakinisha Creelbox**](#install) &nbsp;·&nbsp; [Tazama skrini](#the-four-screens) &nbsp;·&nbsp; [Jenga kutoka chanzo](#under-the-hood) &nbsp;·&nbsp; [Ripoti tatizo](https://github.com/MFayizE/Creelbox/issues)
+[**Tovuti ↗**](https://mfayize.github.io/creelbox/) &nbsp;·&nbsp; [**↓ Sakinisha Creelbox**](#install) &nbsp;·&nbsp; [Tazama skrini](#the-four-screens) &nbsp;·&nbsp; [Jenga kutoka chanzo](#under-the-hood) &nbsp;·&nbsp; [Ripoti tatizo](https://github.com/MFayizE/creelbox/issues)
 
 <img src="../../build/banners/sw-36eff48d82.jpg" alt="Creelbox: skrini ya URL yenye kiungo kilicho tayari kupakuliwa, kando ya kivinjari kilichojengewa ndani." width="1200" />
 
@@ -130,10 +130,10 @@ Creelbox hupakua kutoka **YouTube** na **tovuti nyingine 2,000+ za video, sauti,
 
 | Jukwaa | Pakua | Maelezo |
 | :--- | :--- | :--- |
-| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Kisakinishi cha kawaida cha NSIS (`Setup.exe`) au Inayobebeka bila kusakinisha (`.exe`). |
-| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Buruta hadi `Applications` (Apple Silicon na Intel), au sakinisha kupitia Homebrew cask. |
-| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), kifurushi cha Flatpak, au kumbukumbu inayobebeka ya `.tar.gz`. |
-| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**Pata toleo la hivi karibuni**](https://github.com/MFayizE/Creelbox/releases/latest) |
+| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Kisakinishi cha kawaida cha NSIS (`Setup.exe`) au Inayobebeka bila kusakinisha (`.exe`). |
+| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Buruta hadi `Applications` (Apple Silicon na Intel), au sakinisha kupitia Homebrew cask. |
+| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), kifurushi cha Flatpak, au kumbukumbu inayobebeka ya `.tar.gz`. |
+| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/SHA256SUMS) | [**Pata toleo la hivi karibuni**](https://github.com/MFayizE/creelbox/releases/latest) |
 
 <details>
 <summary><strong>Amri za Homebrew na kisakinishi cha shell cha mstari mmoja</strong></summary>
@@ -145,10 +145,10 @@ Creelbox hupakua kutoka **YouTube** na **tovuti nyingine 2,000+ za video, sauti,
 brew install --cask MFayizE/creelbox/creelbox
 
 # Linux — AppImage
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --appimage
 
 # Linux — Flatpak
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
 Hati ya usakinishaji huchagua toleo sahihi kwa mashine yako na kuliweka kwenye PATH yako.
@@ -263,7 +263,7 @@ chmod +x Creelbox-linux-x64.AppImage
 
 1. **Kagua kumbukumbu ya safu:** Kwenye skrini ya *Vipakuliwa*, chagua kipengee kilichoshindwa na ufungue kichupo cha **Kumbukumbu** kwenye mkaguzi wa kulia ili kuona ujumbe kamili wa injini.
 2. **Hifadhi faili la uchunguzi:** Nenda kwenye *Mipangilio → Tabia → Hifadhi faili la uchunguzi* ili kufunga matoleo na kumbukumbu za hivi karibuni huku njia ya folda yako ya mtumiaji ikiwa imeondolewa.
-3. **Fungua ripoti ya tatizo:** Ambatisha kifurushi hicho kwenye [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) ili tuweze kulirudia na kulirekebisha haraka.
+3. **Fungua ripoti ya tatizo:** Ambatisha kifurushi hicho kwenye [GitHub Issues](https://github.com/MFayizE/creelbox/issues) ili tuweze kulirudia na kulirekebisha haraka.
 
 <details>
 <summary><strong>Zindua kutoka kwa terminal ili kupata kumbukumbu za kina za uzinduzi (<code>--enable-logging --v=1</code>)</strong></summary>
@@ -354,7 +354,7 @@ sudo apt install -y xvfb
 ### Clone &amp; endesha
 
 ```bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -381,7 +381,7 @@ Ripoti za hitilafu, tafsiri (lugha 50), maboresho ya kiolesura, na maombi ya kuv
 
 Creelbox ni zana ya mezani ya matumizi ya jumla kwa matumizi binafsi. Unachopakua kwayo, na kama una haki ya kufanya hivyo, ni jukumu lako kujibu — ikiwa ni pamoja na masharti ya tovuti na sheria ya hakimiliki mahali unapoishi. Usiitumie kunakili au kusambaza tena kazi ambazo huna haki nazo; waandishi hawakubali dhima yoyote kwa matumizi mabaya.
 
-Imetolewa chini ya [**GNU General Public License v3.0 au baadaye (GPLv3)**](../../LICENSE) — bure, chanzo wazi, na yako milele. Creelbox ilianza kama tawi la mradi wa GPLv3 wa Antonio Orionus, ambaye notisi zake za hakimiliki zinabaki katika `LICENSE` na `THIRD_PARTY_NOTICES.txt` kama leseni hiyo inavyohitaji; Creelbox si mradi huo, haibebi chapa yake yoyote, na haijaidhinishwa wala kuungwa mkono na mwandishi wake. Hitilafu hapa zinapaswa kuripotiwa katika [hazina hii](https://github.com/MFayizE/Creelbox/issues).
+Imetolewa chini ya [**GNU General Public License v3.0 au baadaye (GPLv3)**](../../LICENSE) — bure, chanzo wazi, na yako milele. Creelbox ilianza kama tawi la mradi wa GPLv3 wa Antonio Orionus, ambaye notisi zake za hakimiliki zinabaki katika `LICENSE` na `THIRD_PARTY_NOTICES.txt` kama leseni hiyo inavyohitaji; Creelbox si mradi huo, haibebi chapa yake yoyote, na haijaidhinishwa wala kuungwa mkono na mwandishi wake. Hitilafu hapa zinapaswa kuripotiwa katika [hazina hii](https://github.com/MFayizE/creelbox/issues).
 
 ---
 
@@ -395,6 +395,6 @@ Imetolewa chini ya [**GNU General Public License v3.0 au baadaye (GPLv3)**](../.
 
 GPLv3 · Imejengwa na <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ Rudi juu</a>
 
-<sub>Imesasishwa mara ya mwisho: 2026-12-15.</sub>
+<sub>Imesasishwa mara ya mwisho: 2026-12-18.</sub>
 
 </div>

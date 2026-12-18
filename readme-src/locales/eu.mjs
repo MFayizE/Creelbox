@@ -63,7 +63,7 @@ sudo apt install -y xvfb
 ### Klonatu eta exekutatu
 
 \`\`\`bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -211,7 +211,7 @@ cta_latest: "↓ Instalatu Creelbox",
   faq_q8: "Legezkoa al da hau?",
   faq_a8: "Edukitzeko eskubidea duzun zerbait deskargatzea bada. Ez duzuna deskargatzea ez da, eta ez du tresna batek ere hori aldatzen. Ikusi beheko baldintzak.",
   trouble_h2: "Zerbait gaizki doanean",
-  trouble_intro: "1. **Ikuskatu errenkadaren erregistroa:** *Deskargak* pantailan, hautatu huts egindako elementua eta ireki **Erregistroak** fitxa eskuineko ikuskatzailean motorraren mezu zehatza ikusteko.\n2. **Gorde diagnostiko-fitxategi bat:** Joan *Ezarpenak → Portaera → Gorde diagnostiko-fitxategia* aukerara bertsioak eta azken erregistroak biltzeko, zure erabiltzaile-karpetaren bidea kenduta.\n3. **Ireki arazo-txosten bat:** Erantsi pakete hori [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) atalean, azkar erreproduzitu eta konpondu ahal izateko.",
+  trouble_intro: "1. **Ikuskatu errenkadaren erregistroa:** *Deskargak* pantailan, hautatu huts egindako elementua eta ireki **Erregistroak** fitxa eskuineko ikuskatzailean motorraren mezu zehatza ikusteko.\n2. **Gorde diagnostiko-fitxategi bat:** Joan *Ezarpenak → Portaera → Gorde diagnostiko-fitxategia* aukerara bertsioak eta azken erregistroak biltzeko, zure erabiltzaile-karpetaren bidea kenduta.\n3. **Ireki arazo-txosten bat:** Erantsi pakete hori [GitHub Issues](https://github.com/MFayizE/creelbox/issues) atalean, azkar erreproduzitu eta konpondu ahal izateko.",
   trouble_terminal_summary: "Abiarazi terminaletik abio-erregistro xehatuak lortzeko (<code>--enable-logging --v=1</code>)",
   trouble_logs_note: "Erantsi sortutako fitxategia edo terminaleko irteera zure arazo-txostenari.",
   tech_h2: "Barrualdea",
@@ -221,7 +221,7 @@ cta_latest: "↓ Instalatu Creelbox",
   tos_h2: "Erabilera-baldintzak eta lizentzia",
   tos_note: "Creelbox erabilera pertsonalerako helburu orokorreko mahaigaineko tresna bat da. Harekin zer deskargatzen duzun, eta horretarako eskubidea duzun ala ez, zeuk erantzun behar duzu — gunearen baldintzak eta bizi zaren tokiko copyright-legea barne. Ez erabili eskubiderik ez duzun lanak kopiatzeko edo birbanatzeko; egileek ez dute erantzukizunik onartzen erabilera okerragatik.",
   license_h2: "Lizentzia",
-  license_note: "[**GNU General Public License v3.0 edo berriagoa (GPLv3)**](LICENSE) lizentziapean argitaratua — librea, kode irekikoa eta zurea betiko. Creelbox Antonio Orionus-en GPLv3 proiektu baten adarkadura gisa hasi zen, zeinaren copyright-oharrak `LICENSE` eta `THIRD_PARTY_NOTICES.txt` fitxategietan mantentzen diren lizentzia horrek eskatzen duen bezala; Creelbox ez da proiektu hori, ez darama haren markarik, eta ez du haren egileak babesten edo laguntzen. Hemengo akatsak [biltegi honetan](https://github.com/MFayizE/Creelbox/issues) jakinarazi behar dira.",
+  license_note: "[**GNU General Public License v3.0 edo berriagoa (GPLv3)**](LICENSE) lizentziapean argitaratua — librea, kode irekikoa eta zurea betiko. Creelbox Antonio Orionus-en GPLv3 proiektu baten adarkadura gisa hasi zen, zeinaren copyright-oharrak `LICENSE` eta `THIRD_PARTY_NOTICES.txt` fitxategietan mantentzen diren lizentzia horrek eskatzen duen bezala; Creelbox ez da proiektu hori, ez darama haren markarik, eta ez du haren egileak babesten edo laguntzen. Hemengo akatsak [biltegi honetan](https://github.com/MFayizE/creelbox/issues) jakinarazi behar dira.",
   back_to_top: "↑ Itzuli gora",
   footer_credit: "GPLv3 · Egilea: <a href=\"https://github.com/MFayizE\">@MFayizE</a>",
 };

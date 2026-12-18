@@ -42,7 +42,7 @@ Both registry workflows build tarballs with Bun, then publish through registry t
 
 ## Reporting bugs / requesting features
 
-Use the [issue templates](https://github.com/MFayizE/Creelbox/issues/new/choose). For bugs, include:
+Use the [issue templates](https://github.com/MFayizE/creelbox/issues/new/choose). For bugs, include:
 
 - OS + version (e.g. Windows 11 23H2, macOS 14.4, Ubuntu 24.04)
 - Install channel (NSIS installer, Portable, Scoop, Homebrew, Winget, AppImage, tar.gz, Flatpak, DMG)
@@ -71,7 +71,7 @@ Run `bun run doctor` after setup. It reports the specific missing tool or artifa
 brew install mise
 xcode-select --install
 
-git clone https://github.com/MFayizE/Creelbox.git
+git clone https://github.com/MFayizE/creelbox.git
 cd Creelbox
 mise trust
 mise install
@@ -106,7 +106,7 @@ mise exec -- bun run dev
 ### Cross-platform quick start
 
 ```bash
-git clone https://github.com/MFayizE/Creelbox.git
+git clone https://github.com/MFayizE/creelbox.git
 cd Creelbox
 mise trust
 mise install

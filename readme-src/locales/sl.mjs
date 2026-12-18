@@ -63,7 +63,7 @@ sudo apt install -y xvfb
 ### Kloniranje in zagon
 
 \`\`\`bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -211,7 +211,7 @@ cta_latest: "↓ Namestite Creelbox",
   faq_q8: "Ali je to zakonito?",
   faq_a8: "Prenašanje nečesa, do česar imate pravico, je zakonito. Prenašanje nečesa, do česar je nimate, ni, in nobeno orodje tega ne spremeni. Glejte pogoje spodaj.",
   trouble_h2: "Ko gre kaj narobe",
-  trouble_intro: "1. **Preglejte dnevnik vrstice:** Na zaslonu *Prenosi* izberite neuspešen vnos in odprite zavihek **Dnevniki** v desnem inšpektorju, da vidite točno sporočilo mehanizma.\n2. **Shranite diagnostično datoteko:** Pojdite v *Nastavitve → Vedenje → Shrani diagnostiko*, da združite različice in nedavne dnevnike z odstranjeno potjo do vaše uporabniške mape.\n3. **Odprite težavo:** Priložite ta paket na [GitHub Issues](https://github.com/MFayizE/Creelbox/issues), da ga lahko hitro reproduciramo in odpravimo.",
+  trouble_intro: "1. **Preglejte dnevnik vrstice:** Na zaslonu *Prenosi* izberite neuspešen vnos in odprite zavihek **Dnevniki** v desnem inšpektorju, da vidite točno sporočilo mehanizma.\n2. **Shranite diagnostično datoteko:** Pojdite v *Nastavitve → Vedenje → Shrani diagnostiko*, da združite različice in nedavne dnevnike z odstranjeno potjo do vaše uporabniške mape.\n3. **Odprite težavo:** Priložite ta paket na [GitHub Issues](https://github.com/MFayizE/creelbox/issues), da ga lahko hitro reproduciramo in odpravimo.",
   trouble_terminal_summary: "Zaženite iz terminala za podrobne dnevnike zagona (<code>--enable-logging --v=1</code>)",
   trouble_logs_note: "Priložite ustvarjeno datoteko ali izpis terminala svojemu poročilu o težavi.",
   tech_h2: "Pod pokrovom",
@@ -221,7 +221,7 @@ cta_latest: "↓ Namestite Creelbox",
   tos_h2: "Pogoji uporabe in licenca",
   tos_note: "Creelbox je namizno orodje za splošno uporabo za osebno rabo. Kaj z njim prenašate in ali imate do tega pravico, je vaša odgovornost — vključno s pogoji spletnega mesta in zakoni o avtorskih pravicah, kjer živite. Ne uporabljajte ga za kopiranje ali razširjanje del, do katerih nimate pravice; avtorji ne prevzemajo nobene odgovornosti za zlorabo.",
   license_h2: "Licenca",
-  license_note: "Izdano pod licenco [**GNU General Public License v3.0 ali novejšo (GPLv3)**](LICENSE) — brezplačno, odprtokodno in vaše za uporabo. Creelbox se je začel kot fork projekta GPLv3 avtorja Antonia Orionusa, katerega obvestila o avtorskih pravicah ostajajo v `LICENSE` in `THIRD_PARTY_NOTICES.txt`, kot zahteva ta licenca; Creelbox ni ta projekt, ne nosi nobene njegove blagovne znamke in ga avtor ne podpira niti ne odobrava. Napake tukaj spadajo v [ta repozitorij](https://github.com/MFayizE/Creelbox/issues).",
+  license_note: "Izdano pod licenco [**GNU General Public License v3.0 ali novejšo (GPLv3)**](LICENSE) — brezplačno, odprtokodno in vaše za uporabo. Creelbox se je začel kot fork projekta GPLv3 avtorja Antonia Orionusa, katerega obvestila o avtorskih pravicah ostajajo v `LICENSE` in `THIRD_PARTY_NOTICES.txt`, kot zahteva ta licenca; Creelbox ni ta projekt, ne nosi nobene njegove blagovne znamke in ga avtor ne podpira niti ne odobrava. Napake tukaj spadajo v [ta repozitorij](https://github.com/MFayizE/creelbox/issues).",
   back_to_top: "↑ Nazaj na vrh",
   footer_credit: "GPLv3 · Ustvaril <a href=\"https://github.com/MFayizE\">@MFayizE</a>",
 };

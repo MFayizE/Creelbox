@@ -1,6 +1,6 @@
 # Issue tracker: GitHub
 
-Creelbox's issues live on GitHub at `MFayizE/Creelbox`. Use the `gh` CLI on the `MFayizE` account. Labels and what they mean: [triage-labels.md](triage-labels.md).
+Creelbox's issues live on GitHub at `MFayizE/creelbox`. Use the `gh` CLI on the `MFayizE` account. Labels and what they mean: [triage-labels.md](triage-labels.md).
 
 ## Conventions
 

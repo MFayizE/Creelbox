@@ -63,7 +63,7 @@ sudo apt install -y xvfb
 ### Clone &amp; run
 
 \`\`\`bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -222,7 +222,7 @@ export const en = {
   faq_a8: "Downloading something you have the right to have is. Downloading something you do not is not, and no tool changes that. See the terms below.",
 
   trouble_h2: "When something goes wrong",
-  trouble_intro: "1. **Inspect the row log:** On the *Downloads* screen, select the failed item and open the **Logs** tab in the right-hand inspector to see the exact engine message.\n2. **Save a diagnostics file:** Go to *Settings \u2192 Behaviour \u2192 Save diagnostics* to bundle versions and recent logs with your user folder path stripped.\n3. **Open an issue:** Attach that bundle on [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) so we can reproduce and fix it quickly.",
+  trouble_intro: "1. **Inspect the row log:** On the *Downloads* screen, select the failed item and open the **Logs** tab in the right-hand inspector to see the exact engine message.\n2. **Save a diagnostics file:** Go to *Settings \u2192 Behaviour \u2192 Save diagnostics* to bundle versions and recent logs with your user folder path stripped.\n3. **Open an issue:** Attach that bundle on [GitHub Issues](https://github.com/MFayizE/creelbox/issues) so we can reproduce and fix it quickly.",
   trouble_terminal_summary: "Launch from terminal for verbose startup logs (<code>--enable-logging --v=1</code>)",
   trouble_logs_note: "Attach the generated file or terminal output to your issue report.",
 
@@ -235,7 +235,7 @@ export const en = {
   tos_h2: "Terms of use &amp; Licence",
   tos_note: "Creelbox is a general-purpose desktop tool for personal use. What you download with it, and whether you have the right to, is yours to answer \u2014 including site terms and the copyright law where you live. Do not use it to copy or redistribute work you have no right to; the authors accept no liability for misuse.",
   license_h2: "Licence",
-  license_note: "Released under the [**GNU General Public License v3.0 or later (GPLv3)**](LICENSE) \u2014 free, open source, and yours to keep. Creelbox began as a fork of a GPLv3 project by Antonio Orionus, whose copyright notices stay in `LICENSE` and `THIRD_PARTY_NOTICES.txt` as that licence requires; Creelbox is not that project, carries none of its branding, and is neither endorsed nor supported by its author. Bugs here belong in [this repository](https://github.com/MFayizE/Creelbox/issues).",
+  license_note: "Released under the [**GNU General Public License v3.0 or later (GPLv3)**](LICENSE) \u2014 free, open source, and yours to keep. Creelbox began as a fork of [Arroxy](https://github.com/Arroxy/Arroxy) by [Antonio Orionus](https://github.com/antonio-orionus), whose copyright notices stay in `LICENSE` and `THIRD_PARTY_NOTICES.txt` as that licence requires; Creelbox is not that project, carries none of its branding, and is neither endorsed nor supported by its author. Bugs here belong in [this repository](https://github.com/MFayizE/creelbox/issues).",
 
   back_to_top: "\u2191 Back to top",
   footer_credit: 'GPLv3 \u00b7 Built by <a href="https://github.com/MFayizE">@MFayizE</a>',

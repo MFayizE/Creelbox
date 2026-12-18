@@ -10,9 +10,9 @@
 
 **Ingen reklamer. Ingen konti. Intet mersalg. Intet forlader din computer ud over selve downloadet.**
 
-[![Udgivelse](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Build](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![Hjemmeside](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![Platforme](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Licens](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Sprog](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![Udgivelse](https://img.shields.io/github/v/release/MFayizE/creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/creelbox/releases/latest) [![Build](https://img.shields.io/github/actions/workflow/status/MFayizE/creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/creelbox/actions/workflows/release.yml) [![Hjemmeside](https://img.shields.io/badge/Website-creelbox-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox/) ![Platforme](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Licens](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Sprog](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**Hjemmeside ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ Installer Creelbox**](#install) &nbsp;·&nbsp; [Udforsk skærmene](#the-four-screens) &nbsp;·&nbsp; [Byg fra kildekode](#under-the-hood) &nbsp;·&nbsp; [Rapportér et problem](https://github.com/MFayizE/Creelbox/issues)
+[**Hjemmeside ↗**](https://mfayize.github.io/creelbox/) &nbsp;·&nbsp; [**↓ Installer Creelbox**](#install) &nbsp;·&nbsp; [Udforsk skærmene](#the-four-screens) &nbsp;·&nbsp; [Byg fra kildekode](#under-the-hood) &nbsp;·&nbsp; [Rapportér et problem](https://github.com/MFayizE/creelbox/issues)
 
 <img src="../../build/banners/da-41eb50afe5.jpg" alt="Creelbox: URL-skærmen med et link klar til download ved siden af den indbyggede browser." width="1200" />
 
@@ -130,10 +130,10 @@ Creelbox downloader fra **YouTube** og **over 2.000 andre video-, lyd- og udsend
 
 | Platform | Download | Noter |
 | :--- | :--- | :--- |
-| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Standard NSIS-installationsprogram (`Setup.exe`) eller bærbar version uden installation (`.exe`). |
-| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Træk til `Applications` (Apple Silicon & Intel), eller installer via Homebrew cask. |
-| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), Flatpak-pakke eller bærbart `.tar.gz`-arkiv. |
-| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**Hent den seneste udgivelse**](https://github.com/MFayizE/Creelbox/releases/latest) |
+| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Standard NSIS-installationsprogram (`Setup.exe`) eller bærbar version uden installation (`.exe`). |
+| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Træk til `Applications` (Apple Silicon & Intel), eller installer via Homebrew cask. |
+| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), Flatpak-pakke eller bærbart `.tar.gz`-arkiv. |
+| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/SHA256SUMS) | [**Hent den seneste udgivelse**](https://github.com/MFayizE/creelbox/releases/latest) |
 
 <details>
 <summary><strong>Homebrew- & énlinjes shell-installationskommandoer</strong></summary>
@@ -145,10 +145,10 @@ Creelbox downloader fra **YouTube** og **over 2.000 andre video-, lyd- og udsend
 brew install --cask MFayizE/creelbox/creelbox
 
 # Linux — AppImage
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --appimage
 
 # Linux — Flatpak
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
 Installationsscriptet vælger det rigtige build til din maskine og føjer det til din PATH.
@@ -263,7 +263,7 @@ chmod +x Creelbox-linux-x64.AppImage
 
 1. **Se rækkens log:** På skærmen *Downloads* vælger du det mislykkede element og åbner fanen **Logfiler** i inspektøren til højre for at se den præcise meddelelse fra download-motoren.
 2. **Gem en diagnosticeringsfil:** Gå til *Indstillinger → Adfærd → Gem diagnosticeringsfil* for at samle versioner og seneste logfiler med stien til din brugermappe fjernet.
-3. **Åbn et issue:** Vedhæft den pakke på [GitHub Issues](https://github.com/MFayizE/Creelbox/issues), så vi hurtigt kan genskabe og rette fejlen.
+3. **Åbn et issue:** Vedhæft den pakke på [GitHub Issues](https://github.com/MFayizE/creelbox/issues), så vi hurtigt kan genskabe og rette fejlen.
 
 <details>
 <summary><strong>Start fra terminalen for udførlige opstartslogfiler (<code>--enable-logging --v=1</code>)</strong></summary>
@@ -354,7 +354,7 @@ sudo apt install -y xvfb
 ### Klon &amp; kør
 
 ```bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -381,7 +381,7 @@ Fejlrapporter, oversættelser (50 sprog), UI-finpudsning og pull requests er vel
 
 Creelbox er et generelt desktopværktøj til personlig brug. Hvad du downloader med det, og om du har ret til det, er dit ansvar at vurdere — herunder websteders vilkår og ophavsretslovgivningen, hvor du bor. Brug det ikke til at kopiere eller videredistribuere værker, du ikke har ret til; forfatterne påtager sig intet ansvar for misbrug.
 
-Udgivet under [**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) — gratis, open source og din til at beholde. Creelbox begyndte som en fork af et GPLv3-projekt af Antonio Orionus, hvis ophavsretsmeddelelser forbliver i `LICENSE` og `THIRD_PARTY_NOTICES.txt`, som denne licens kræver; Creelbox er ikke det projekt, bærer intet af dets branding og er hverken godkendt eller understøttet af dets ophavsmand. Fejl her hører til i [dette repository](https://github.com/MFayizE/Creelbox/issues).
+Udgivet under [**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) — gratis, open source og din til at beholde. Creelbox begyndte som en fork af et GPLv3-projekt af Antonio Orionus, hvis ophavsretsmeddelelser forbliver i `LICENSE` og `THIRD_PARTY_NOTICES.txt`, som denne licens kræver; Creelbox er ikke det projekt, bærer intet af dets branding og er hverken godkendt eller understøttet af dets ophavsmand. Fejl her hører til i [dette repository](https://github.com/MFayizE/creelbox/issues).
 
 ---
 
@@ -395,6 +395,6 @@ Udgivet under [**GNU General Public License v3.0 or later (GPLv3)**](../../LICEN
 
 GPLv3 · Bygget af <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ Tilbage til toppen</a>
 
-<sub>Sidst opdateret: 2026-12-15.</sub>
+<sub>Sidst opdateret: 2026-12-18.</sub>
 
 </div>

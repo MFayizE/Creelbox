@@ -10,9 +10,9 @@
 
 **ללא פרסומות. ללא חשבונות. ללא ניסיונות מכירה. שום דבר לא עוזב את המחשב שלכם מלבד ההורדה עצמה.**
 
-[![גרסה](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![בנייה](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![אתר](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![פלטפורמות](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![רישיון](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![שפות](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![גרסה](https://img.shields.io/github/v/release/MFayizE/creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/creelbox/releases/latest) [![בנייה](https://img.shields.io/github/actions/workflow/status/MFayizE/creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/creelbox/actions/workflows/release.yml) [![אתר](https://img.shields.io/badge/Website-creelbox-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox/) ![פלטפורמות](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![רישיון](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![שפות](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**אתר ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ התקנת Creelbox**](#install) &nbsp;·&nbsp; [סיירו במסכים](#the-four-screens) &nbsp;·&nbsp; [בנייה מקוד המקור](#under-the-hood) &nbsp;·&nbsp; [דיווח על תקלה](https://github.com/MFayizE/Creelbox/issues)
+[**אתר ↗**](https://mfayize.github.io/creelbox/) &nbsp;·&nbsp; [**↓ התקנת Creelbox**](#install) &nbsp;·&nbsp; [סיירו במסכים](#the-four-screens) &nbsp;·&nbsp; [בנייה מקוד המקור](#under-the-hood) &nbsp;·&nbsp; [דיווח על תקלה](https://github.com/MFayizE/creelbox/issues)
 
 <img src="../../build/banners/he-42594369e8.jpg" alt="Creelbox: מסך כתובת ה-URL עם קישור מוכן להורדה, לצד הדפדפן המובנה." width="1200" />
 
@@ -130,10 +130,10 @@ Creelbox מוריד מ-**YouTube** וממעל **2,000 אתרי וידאו, שמ�
 
 | פלטפורמה | הורדה | הערות |
 | :--- | :--- | :--- |
-| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | מתקין NSIS סטנדרטי (`Setup.exe`) או גרסה ניידת ללא התקנה (`.exe`). |
-| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | גררו ל-`Applications` (Apple Silicon ו-Intel), או התקינו דרך Homebrew cask. |
-| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), חבילת Flatpak, או ארכיון `.tar.gz` נייד. |
-| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**קבלו את הגרסה האחרונה**](https://github.com/MFayizE/Creelbox/releases/latest) |
+| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | מתקין NSIS סטנדרטי (`Setup.exe`) או גרסה ניידת ללא התקנה (`.exe`). |
+| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | גררו ל-`Applications` (Apple Silicon ו-Intel), או התקינו דרך Homebrew cask. |
+| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), חבילת Flatpak, או ארכיון `.tar.gz` נייד. |
+| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/SHA256SUMS) | [**קבלו את הגרסה האחרונה**](https://github.com/MFayizE/creelbox/releases/latest) |
 
 <details>
 <summary><strong>פקודות Homebrew וסקריפט התקנה בשורה אחת</strong></summary>
@@ -145,10 +145,10 @@ Creelbox מוריד מ-**YouTube** וממעל **2,000 אתרי וידאו, שמ�
 brew install --cask MFayizE/creelbox/creelbox
 
 # Linux — AppImage
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --appimage
 
 # Linux — Flatpak
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
 סקריפט ההתקנה בוחר את הבנייה המתאימה למחשב שלכם ומציב אותה ב-PATH שלכם.
@@ -263,7 +263,7 @@ chmod +x Creelbox-linux-x64.AppImage
 
 1. **בדקו את יומן השורה:** במסך *הורדות*, בחרו את הפריט שנכשל ופתחו את כרטיסיית **יומנים** במפקח הימני כדי לראות את הודעת מנוע ההורדה המדויקת.
 2. **שמרו קובץ אבחון:** עברו ל-*הגדרות → התנהגות → שמירת אבחון* כדי לארוז גרסאות ויומנים אחרונים עם נתיב תיקיית המשתמש שלכם מוסר.
-3. **פתחו דיווח על תקלה:** צרפו את החבילה הזו ב-[GitHub Issues](https://github.com/MFayizE/Creelbox/issues) כדי שנוכל לשחזר ולתקן זאת במהירות.
+3. **פתחו דיווח על תקלה:** צרפו את החבילה הזו ב-[GitHub Issues](https://github.com/MFayizE/creelbox/issues) כדי שנוכל לשחזר ולתקן זאת במהירות.
 
 <details>
 <summary><strong>הפעילו מהטרמינל עבור יומני הפעלה מפורטים (<code>--enable-logging --v=1</code>)</strong></summary>
@@ -354,7 +354,7 @@ sudo apt install -y xvfb
 ### שכפול והרצה
 
 ```bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -381,7 +381,7 @@ bun run dist:win     # אריזה עבור יעדי Windows בעת הרצה על
 
 Creelbox הוא כלי שולחני לשימוש כללי לשימוש אישי. מה שאתם מורידים איתו, והאם יש לכם זכות לכך, היא אחריות שלכם — כולל תנאי האתר וחוקי זכויות היוצרים במקום מגוריכם. אל תשתמשו בו כדי להעתיק או להפיץ מחדש עבודה שאין לכם זכות עליה; המחברים אינם מקבלים אחריות לשימוש לרעה.
 
-מופץ תחת [**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) — חינמי, בקוד פתוח, ושלכם לשימוש. Creelbox החל כ-fork של פרויקט GPLv3 מאת Antonio Orionus, שהודעות זכויות היוצרים שלו נשארות ב-`LICENSE` וב-`THIRD_PARTY_NOTICES.txt` כפי שהרישיון דורש; Creelbox אינו אותו פרויקט, אינו נושא את המיתוג שלו, ואינו מאושר או נתמך על ידי המחבר שלו. באגים כאן שייכים ל-[מאגר זה](https://github.com/MFayizE/Creelbox/issues).
+מופץ תחת [**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) — חינמי, בקוד פתוח, ושלכם לשימוש. Creelbox החל כ-fork של פרויקט GPLv3 מאת Antonio Orionus, שהודעות זכויות היוצרים שלו נשארות ב-`LICENSE` וב-`THIRD_PARTY_NOTICES.txt` כפי שהרישיון דורש; Creelbox אינו אותו פרויקט, אינו נושא את המיתוג שלו, ואינו מאושר או נתמך על ידי המחבר שלו. באגים כאן שייכים ל-[מאגר זה](https://github.com/MFayizE/creelbox/issues).
 
 ---
 
@@ -395,6 +395,6 @@ Creelbox הוא כלי שולחני לשימוש כללי לשימוש אישי.
 
 GPLv3 · נוצר על ידי <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ חזרה למעלה</a>
 
-<sub>עודכן לאחרונה: 2026-12-15.</sub>
+<sub>עודכן לאחרונה: 2026-12-18.</sub>
 
 </div>

@@ -14,7 +14,7 @@
 | -------------------------------------------- | ----------------------------------------------------------------------------- |
 | `pr` (Linux, blocking via branch protection) | blocking; green in CI and verified against a real packaged build (as of 2026-08-30; not re-checked) |
 | `release` (all 3 platforms, on tags)         | blocking. `startup-gate` runs on every `v*` tag and `publish-release` needs it, so a red gate leaves the release a draft. Wired after it passed on all three platforms for the six tags `v0.4.25` to `v0.5.2` |
-| `nightly` (all 3 platforms, scheduled)       | green — 5/5 verdicts on all three platforms as of 2026-08-30 ([run 33309036291](https://github.com/MFayizE/Creelbox/actions/runs/33309036291)); UNVERIFIED since |
+| `nightly` (all 3 platforms, scheduled)       | green — 5/5 verdicts on all three platforms as of 2026-08-30 ([run 33309036291](https://github.com/MFayizE/creelbox/actions/runs/33309036291)); UNVERIFIED since |
 
 Invocation: `CREELBOX_STARTUP_TIER=<tier> PACKAGED_EXE=<exe> bun run verify:startup`.
 

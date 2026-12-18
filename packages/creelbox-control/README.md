@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-The schemas of the Creelbox **Control API**: the small, versioned protocol that programs other than the Creelbox window use to drive the [Creelbox](https://github.com/MFayizE/Creelbox) desktop app. A phone, a local AI agent through the `creelbox-mcp` bridge, and scripts all speak it.
+The schemas of the Creelbox **Control API**: the small, versioned protocol that programs other than the Creelbox window use to drive the [Creelbox](https://github.com/MFayizE/creelbox) desktop app. A phone, a local AI agent through the `creelbox-mcp` bridge, and scripts all speak it.
 
 This package holds [zod](https://zod.dev) schemas for every request, result, event and error, their TypeScript types, and a JSON Schema export for clients that do not use zod. It has no state and does no I/O: connecting to the app is the client's job.
 

@@ -63,7 +63,7 @@ sudo apt install -y xvfb
 ### Klónozás &amp; futtatás
 
 \`\`\`bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -211,7 +211,7 @@ cta_latest: "↓ Az Creelbox telepítése",
   faq_q8: "Ez legális?",
   faq_a8: "Olyasmit letölteni, amire jogosultsága van, igen. Olyasmit letölteni, amire nincs, nem, és ezen egyetlen eszköz sem változtat. Lásd az alábbi feltételeket.",
   trouble_h2: "Ha valami nem sikerül",
-  trouble_intro: "1. **Ellenőrizze a sor naplóját:** A *Letöltések* képernyőn jelölje ki a sikertelen elemet, és nyissa meg a **Naplók** fület a jobb oldali vizsgálópanelben a pontos motorüzenet megtekintéséhez.\n2. **Mentsen diagnosztikai fájlt:** Lépjen a *Beállítások → Viselkedés → Diagnosztikai fájl mentése* menüpontra a verziók és a legutóbbi naplók összecsomagolásához (a felhasználói mappa elérési útja el lesz távolítva).\n3. **Nyisson egy hibajegyet:** Csatolja a csomagot a [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) oldalon, hogy gyorsan reprodukálhassuk és kijavíthassuk.",
+  trouble_intro: "1. **Ellenőrizze a sor naplóját:** A *Letöltések* képernyőn jelölje ki a sikertelen elemet, és nyissa meg a **Naplók** fület a jobb oldali vizsgálópanelben a pontos motorüzenet megtekintéséhez.\n2. **Mentsen diagnosztikai fájlt:** Lépjen a *Beállítások → Viselkedés → Diagnosztikai fájl mentése* menüpontra a verziók és a legutóbbi naplók összecsomagolásához (a felhasználói mappa elérési útja el lesz távolítva).\n3. **Nyisson egy hibajegyet:** Csatolja a csomagot a [GitHub Issues](https://github.com/MFayizE/creelbox/issues) oldalon, hogy gyorsan reprodukálhassuk és kijavíthassuk.",
   trouble_terminal_summary: "Indítás terminálból részletes indítási naplókkal (<code>--enable-logging --v=1</code>)",
   trouble_logs_note: "Csatolja a létrehozott fájlt vagy a terminál kimenetét a hibajelentéshez.",
   tech_h2: "A motorháztető alatt",
@@ -221,7 +221,7 @@ cta_latest: "↓ Az Creelbox telepítése",
   tos_h2: "Felhasználási feltételek &amp; Licenc",
   tos_note: "A Creelbox személyes használatra szánt általános célú asztali eszköz. Ön felel azért, mit tölt le vele, és van-e hozzá joga — beleértve a webhelyek feltételeit és a lakóhelye szerinti szerzői jogi törvényeket. Ne használja olyan mű másolására vagy terjesztésére, amelyre nincs jogosultsága; a szerzők nem vállalnak felelősséget a visszaélésekért.",
   license_h2: "Licenc",
-  license_note: "A [**GNU General Public License v3.0 vagy újabb (GPLv3)**](LICENSE) alatt jelenik meg — ingyenes, nyílt forráskódú, és az Öné marad. A Creelbox Antonio Orionus egy GPLv3-as projektjének elágazásaként indult, akinek szerzői jogi megjegyzései a licenc előírásának megfelelően megmaradnak a `LICENSE` és `THIRD_PARTY_NOTICES.txt` fájlokban; a Creelbox nem az a projekt, nem viseli annak arculatát, és a szerzője sem támogatja vagy tartja karban. Az itt talált hibák [ebbe a tárolóba](https://github.com/MFayizE/Creelbox/issues) tartoznak.",
+  license_note: "A [**GNU General Public License v3.0 vagy újabb (GPLv3)**](LICENSE) alatt jelenik meg — ingyenes, nyílt forráskódú, és az Öné marad. A Creelbox Antonio Orionus egy GPLv3-as projektjének elágazásaként indult, akinek szerzői jogi megjegyzései a licenc előírásának megfelelően megmaradnak a `LICENSE` és `THIRD_PARTY_NOTICES.txt` fájlokban; a Creelbox nem az a projekt, nem viseli annak arculatát, és a szerzője sem támogatja vagy tartja karban. Az itt talált hibák [ebbe a tárolóba](https://github.com/MFayizE/creelbox/issues) tartoznak.",
   back_to_top: "↑ Vissza a tetejére",
   footer_credit: "GPLv3 · Készítette: <a href=\"https://github.com/MFayizE\">@MFayizE</a>",
 };

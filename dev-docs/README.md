@@ -7,7 +7,7 @@ Internal engineering docs — feature designs, architecture notes, system maps.
 - `readme-src/` — README source of truth (English plus every supported locale; see [readme-pipeline.md](readme-pipeline.md)).
 - `AGENTS.md` (with `CLAUDE.md` as a symlink) — agent operating notes (tracked, but keep detail here and link out).
 
-Site content does not belong here: it lives in `creelbox-site` (see below).
+Site content does not belong here: it lives in the private `creelbox-web` repo (see below).
 
 ## Related repositories
 
@@ -15,8 +15,7 @@ This repo is the hub: the others consume what it builds or publishes, and none o
 
 | Repository | Owns | Connection to this repo |
 | --- | --- | --- |
-| `creelbox-site` | The public site at [`mfayize.github.io/creelbox-site`](https://mfayize.github.io/creelbox-site/): landing page and live release portal | Its download links point at this repo's `releases/latest/download/<asset>`, so a release needs no step there; it deploys to GitHub Pages on push to `main` |
-| `creelbox-web` (archived) | The old landing site and blog, replaced by `creelbox-site` | None: nothing new goes there, and releases no longer notify it |
+| `creelbox-web` (private) | The public site at [`mfayize.github.io/creelbox`](https://mfayize.github.io/creelbox/): landing page and live release portal | Its download links point at this repo's `releases/latest/download/<asset>`, and its publish workflow pushes only the built static site (preserving `flatpak/`) to this repo's `gh-pages` branch |
 | `creelbox-runtime-binaries` | Signed runtime manifests (yt-dlp, FFmpeg packages) and FFmpeg package releases | Its scheduled workflow checks out this repo and runs the manifest generator from `main`, so pin changes merged here ship without an app release |
 | `creelbox-internal` (private) | Unbuilt plans, research records, maintainer notes | Linked as a gitignored `.internal/` ([agent-setup.md](agent-setup.md)) |
 | `scoop-bucket`, `homebrew-creelbox`, `winget-pkgs` fork | Package-manager manifests | Written only by the release pipeline here; never edit them by hand |

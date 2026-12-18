@@ -10,9 +10,9 @@
 
 **Жодної реклами. Жодних облікових записів. Жодних нав'язувань. Ніщо не залишає ваш комп'ютер, окрім самого завантаження.**
 
-[![Реліз](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Збірка](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![Вебсайт](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![Платформи](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Ліцензія](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Мови](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![Реліз](https://img.shields.io/github/v/release/MFayizE/creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/creelbox/releases/latest) [![Збірка](https://img.shields.io/github/actions/workflow/status/MFayizE/creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/creelbox/actions/workflows/release.yml) [![Вебсайт](https://img.shields.io/badge/Website-creelbox-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox/) ![Платформи](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Ліцензія](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Мови](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**Вебсайт ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ Установити Creelbox**](#install) &nbsp;·&nbsp; [Огляд екранів](#the-four-screens) &nbsp;·&nbsp; [Збірка з вихідного коду](#under-the-hood) &nbsp;·&nbsp; [Повідомити про проблему](https://github.com/MFayizE/Creelbox/issues)
+[**Вебсайт ↗**](https://mfayize.github.io/creelbox/) &nbsp;·&nbsp; [**↓ Установити Creelbox**](#install) &nbsp;·&nbsp; [Огляд екранів](#the-four-screens) &nbsp;·&nbsp; [Збірка з вихідного коду](#under-the-hood) &nbsp;·&nbsp; [Повідомити про проблему](https://github.com/MFayizE/creelbox/issues)
 
 <img src="../../build/banners/uk-d8506b5a80.jpg" alt="Creelbox: екран URL із посиланням, готовим до завантаження, поруч із вбудованим браузером." width="1200" />
 
@@ -130,10 +130,10 @@ Creelbox завантажує з **YouTube** та **2000+ інших сайті�
 
 | Платформа | Завантажити | Примітки |
 | :--- | :--- | :--- |
-| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Стандартний інсталятор NSIS (`Setup.exe`) або портативна версія без встановлення (`.exe`). |
-| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Перетягніть у `Applications` (Apple Silicon та Intel) або встановіть через Homebrew cask. |
-| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), пакет Flatpak або портативний архів `.tar.gz`. |
-| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**Отримати останній реліз**](https://github.com/MFayizE/Creelbox/releases/latest) |
+| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Стандартний інсталятор NSIS (`Setup.exe`) або портативна версія без встановлення (`.exe`). |
+| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Перетягніть у `Applications` (Apple Silicon та Intel) або встановіть через Homebrew cask. |
+| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), пакет Flatpak або портативний архів `.tar.gz`. |
+| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/SHA256SUMS) | [**Отримати останній реліз**](https://github.com/MFayizE/creelbox/releases/latest) |
 
 <details>
 <summary><strong>Команди Homebrew та однорядковий скрипт встановлення</strong></summary>
@@ -145,10 +145,10 @@ Creelbox завантажує з **YouTube** та **2000+ інших сайті�
 brew install --cask MFayizE/creelbox/creelbox
 
 # Linux — AppImage
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --appimage
 
 # Linux — Flatpak
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
 Інсталяційний скрипт вибирає правильну збірку для вашої машини та додає її до вашого PATH.
@@ -263,7 +263,7 @@ chmod +x Creelbox-linux-x64.AppImage
 
 1. **Перевірте лог рядка:** На екрані *Завантаження* виберіть невдалий елемент і відкрийте вкладку **Логи** в інспекторі праворуч, щоб побачити точне повідомлення рушія.
 2. **Збережіть файл діагностики:** Перейдіть у *Налаштування → Поведінка → Зберегти діагностику*, щоб зібрати версії та останні логи з видаленим шляхом до вашої папки користувача.
-3. **Відкрийте проблему:** Прикріпіть цей пакет на [GitHub Issues](https://github.com/MFayizE/Creelbox/issues), щоб ми могли швидко відтворити та виправити її.
+3. **Відкрийте проблему:** Прикріпіть цей пакет на [GitHub Issues](https://github.com/MFayizE/creelbox/issues), щоб ми могли швидко відтворити та виправити її.
 
 <details>
 <summary><strong>Запускайте з термінала для детальних логів запуску (<code>--enable-logging --v=1</code>)</strong></summary>
@@ -354,7 +354,7 @@ sudo apt install -y xvfb
 ### Клонування та запуск
 
 ```bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -381,7 +381,7 @@ bun run dist:win     # пакування Windows-цілей на підтрим
 
 Creelbox — це універсальний настільний інструмент для особистого використання. Що ви завантажуєте з його допомогою і чи маєте ви на це право — вирішувати вам, включаючи умови сайтів та закон про авторське право у вашій країні. Не використовуйте його для копіювання або розповсюдження робіт, на які ви не маєте прав; автори не несуть відповідальності за зловживання.
 
-Випущено під [**GNU General Public License v3.0 або пізнішої (GPLv3)**](../../LICENSE) — безкоштовно, з відкритим кодом. Creelbox почався як форк проєкту GPLv3 від Antonio Orionus, чиї повідомлення про авторські права залишаються в `LICENSE` та `THIRD_PARTY_NOTICES.txt`, як того вимагає ліцензія; Creelbox не є тим проєктом, не несе жодного його брендингу і не підтримується його автором. Помилки тут слід повідомляти в [цей репозиторій](https://github.com/MFayizE/Creelbox/issues).
+Випущено під [**GNU General Public License v3.0 або пізнішої (GPLv3)**](../../LICENSE) — безкоштовно, з відкритим кодом. Creelbox почався як форк проєкту GPLv3 від Antonio Orionus, чиї повідомлення про авторські права залишаються в `LICENSE` та `THIRD_PARTY_NOTICES.txt`, як того вимагає ліцензія; Creelbox не є тим проєктом, не несе жодного його брендингу і не підтримується його автором. Помилки тут слід повідомляти в [цей репозиторій](https://github.com/MFayizE/creelbox/issues).
 
 ---
 
@@ -395,6 +395,6 @@ Creelbox — це універсальний настільний інструм
 
 GPLv3 · Створено <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ На початок</a>
 
-<sub>Останнє оновлення: 2026-12-15.</sub>
+<sub>Останнє оновлення: 2026-12-18.</sub>
 
 </div>

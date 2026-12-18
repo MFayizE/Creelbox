@@ -10,9 +10,9 @@
 
 **Reklaamideta. Kontodeta. Lisamüügita. Teie arvutist ei välju midagi peale allalaadimise enda.**
 
-[![Väljalase](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Ehitus](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![Veebileht](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![Platvormid](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Litsents](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Keeled](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![Väljalase](https://img.shields.io/github/v/release/MFayizE/creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/creelbox/releases/latest) [![Ehitus](https://img.shields.io/github/actions/workflow/status/MFayizE/creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/creelbox/actions/workflows/release.yml) [![Veebileht](https://img.shields.io/badge/Website-creelbox-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox/) ![Platvormid](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Litsents](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Keeled](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**Veebileht ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ Paigaldage Creelbox**](#install) &nbsp;·&nbsp; [Tutvuge vaadetega](#the-four-screens) &nbsp;·&nbsp; [Ehitage lähtekoodist](#under-the-hood) &nbsp;·&nbsp; [Teatage veast](https://github.com/MFayizE/Creelbox/issues)
+[**Veebileht ↗**](https://mfayize.github.io/creelbox/) &nbsp;·&nbsp; [**↓ Paigaldage Creelbox**](#install) &nbsp;·&nbsp; [Tutvuge vaadetega](#the-four-screens) &nbsp;·&nbsp; [Ehitage lähtekoodist](#under-the-hood) &nbsp;·&nbsp; [Teatage veast](https://github.com/MFayizE/creelbox/issues)
 
 <img src="../../build/banners/et-1d2f1410b6.jpg" alt="Creelbox: URL-i kuva allalaadimiseks valmis lingiga sisseehitatud brauseri kõrval." width="1200" />
 
@@ -130,10 +130,10 @@ Creelbox laadib alla **YouTube’ist** ja **enam kui 2000 muust video-, heli- ja
 
 | Platvorm | Allalaadimine | Märkused |
 | :--- | :--- | :--- |
-| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Tavaline NSIS-paigaldaja (`Setup.exe`) või paigaldamist mittevajav Portable (`.exe`). |
-| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Lohistage kausta `Applications` (Apple Silicon ja Intel) või paigaldage Homebrew caski kaudu. |
-| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), Flatpaki pakett või kaasaskantav `.tar.gz` arhiiv. |
-| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**Hankige uusim väljalase**](https://github.com/MFayizE/Creelbox/releases/latest) |
+| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Tavaline NSIS-paigaldaja (`Setup.exe`) või paigaldamist mittevajav Portable (`.exe`). |
+| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Lohistage kausta `Applications` (Apple Silicon ja Intel) või paigaldage Homebrew caski kaudu. |
+| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), Flatpaki pakett või kaasaskantav `.tar.gz` arhiiv. |
+| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/SHA256SUMS) | [**Hankige uusim väljalase**](https://github.com/MFayizE/creelbox/releases/latest) |
 
 <details>
 <summary><strong>Homebrew ja üherealised kesta paigalduskäsud</strong></summary>
@@ -145,10 +145,10 @@ Creelbox laadib alla **YouTube’ist** ja **enam kui 2000 muust video-, heli- ja
 brew install --cask MFayizE/creelbox/creelbox
 
 # Linux — AppImage
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --appimage
 
 # Linux — Flatpak
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
 Paigaldusskript valib teie masinale sobiva järgu ja lisab selle teie PATH-ile.
@@ -263,7 +263,7 @@ chmod +x Creelbox-linux-x64.AppImage
 
 1. **Vaadake rea logi:** Valige kuval *Allalaadimised* ebaõnnestunud üksus ja avage parempoolses üksikasjade paneelis vahekaart **Logid**, et näha täpset mootori teadet.
 2. **Salvestage diagnostikafail:** Avage *Sätted → Käitumine → Salvesta diagnostikafail*, et pakkida kokku versioonid ja hiljutised logid ilma teie kasutajakausta teeta.
-3. **Avage probleemiaruanne:** Lisage see pakett lehel [GitHub Issues](https://github.com/MFayizE/Creelbox/issues), et saaksime vea kiiresti taasesitada ja parandada.
+3. **Avage probleemiaruanne:** Lisage see pakett lehel [GitHub Issues](https://github.com/MFayizE/creelbox/issues), et saaksime vea kiiresti taasesitada ja parandada.
 
 <details>
 <summary><strong>Käivitage terminalist üksikasjalike käivituslogide jaoks (<code>--enable-logging --v=1</code>)</strong></summary>
@@ -354,7 +354,7 @@ sudo apt install -y xvfb
 ### Kloonimine ja käivitamine
 
 ```bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -381,7 +381,7 @@ Veateated, tõlked (50 keelt), kasutajaliidese lihvimine ja tõmbepäringud on t
 
 Creelbox on üldotstarbeline töölauatööriist isiklikuks kasutamiseks. See, mida sellega alla laadite ja kas teil on selleks õigus, on teie enda vastutus — sealhulgas saidi tingimused ja teie elukoha autoriõiguse seadus. Ärge kasutage seda teoste kopeerimiseks või levitamiseks, milleks teil õigust pole; autorid ei võta väärkasutuse eest mingit vastutust.
 
-Avaldatud litsentsi [**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) all — tasuta, avatud lähtekoodiga ja teie oma. Creelbox sai alguse Antonio Orionuse GPLv3 projekti haruna, kelle autoriõiguse teated jäävad failidesse `LICENSE` ja `THIRD_PARTY_NOTICES.txt`, nagu see litsents nõuab; Creelbox ei ole see projekt, ei kanna selle brändingut ning selle autor ei ole seda kinnitanud ega toeta seda. Selle projekti vead kuuluvad [sellesse hoidlasse](https://github.com/MFayizE/Creelbox/issues).
+Avaldatud litsentsi [**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) all — tasuta, avatud lähtekoodiga ja teie oma. Creelbox sai alguse Antonio Orionuse GPLv3 projekti haruna, kelle autoriõiguse teated jäävad failidesse `LICENSE` ja `THIRD_PARTY_NOTICES.txt`, nagu see litsents nõuab; Creelbox ei ole see projekt, ei kanna selle brändingut ning selle autor ei ole seda kinnitanud ega toeta seda. Selle projekti vead kuuluvad [sellesse hoidlasse](https://github.com/MFayizE/creelbox/issues).
 
 ---
 
@@ -395,6 +395,6 @@ Avaldatud litsentsi [**GNU General Public License v3.0 or later (GPLv3)**](../..
 
 GPLv3 · Loodud <a href="https://github.com/MFayizE">@MFayizE</a> poolt · <a href="#top">↑ Tagasi üles</a>
 
-<sub>Viimati uuendatud: 2026-12-15.</sub>
+<sub>Viimati uuendatud: 2026-12-18.</sub>
 
 </div>

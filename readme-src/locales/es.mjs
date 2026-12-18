@@ -63,7 +63,7 @@ sudo apt install -y xvfb
 ### Clonar y ejecutar
 
 \`\`\`bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -211,7 +211,7 @@ cta_latest: "↓ Instalar Creelbox",
   faq_q8: "¿Es legal?",
   faq_a8: "Descargar algo que tienes derecho a tener lo es. Descargar algo sobre lo que no tienes derecho no lo es, y ninguna herramienta cambia eso. Consulta las condiciones más abajo.",
   trouble_h2: "Cuando algo sale mal",
-  trouble_intro: "1. **Inspecciona el registro de la fila:** En la pantalla *Descargas*, selecciona el elemento fallido y abre la pestaña **Registros** en el inspector derecho para ver el mensaje exacto del motor.\n2. **Guarda un archivo de diagnóstico:** Ve a *Ajustes → Comportamiento → Guardar archivo de diagnóstico* para empaquetar versiones y registros recientes sin la ruta de tu carpeta de usuario.\n3. **Abre un issue:** Adjunta ese archivo en [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) para que podamos reproducirlo y solucionarlo rápido.",
+  trouble_intro: "1. **Inspecciona el registro de la fila:** En la pantalla *Descargas*, selecciona el elemento fallido y abre la pestaña **Registros** en el inspector derecho para ver el mensaje exacto del motor.\n2. **Guarda un archivo de diagnóstico:** Ve a *Ajustes → Comportamiento → Guardar archivo de diagnóstico* para empaquetar versiones y registros recientes sin la ruta de tu carpeta de usuario.\n3. **Abre un issue:** Adjunta ese archivo en [GitHub Issues](https://github.com/MFayizE/creelbox/issues) para que podamos reproducirlo y solucionarlo rápido.",
   trouble_terminal_summary: "Ejecutar desde terminal para ver registros detallados de inicio (<code>--enable-logging --v=1</code>)",
   trouble_logs_note: "Adjunta el archivo generado o la salida de la terminal a tu informe del problema.",
   tech_h2: "Bajo el capó",
@@ -221,7 +221,7 @@ cta_latest: "↓ Instalar Creelbox",
   tos_h2: "Términos de uso y licencia",
   tos_note: "Creelbox es una herramienta de escritorio de propósito general para uso personal. Lo que descargues con ella, y si tienes derecho a hacerlo, es responsabilidad tuya — incluidas las condiciones del sitio y las leyes de propiedad intelectual donde vives. No la uses para copiar ni redistribuir obras sobre las que no tengas derechos; los autores no aceptan ninguna responsabilidad por un mal uso.",
   license_h2: "Licencia",
-  license_note: "Publicado bajo la [**Licencia Pública General de GNU v3.0 o posterior (GPLv3)**](LICENSE) — gratuito, de código abierto y tuyo para siempre. Creelbox comenzó como un fork de un proyecto GPLv3 de Antonio Orionus, cuyos avisos de copyright permanecen en `LICENSE` y `THIRD_PARTY_NOTICES.txt` tal como exige dicha licencia; Creelbox no es ese proyecto, no lleva nada de su marca y no cuenta con el respaldo ni el soporte de su autor. Los errores de esta aplicación deben reportarse en [este repositorio](https://github.com/MFayizE/Creelbox/issues).",
+  license_note: "Publicado bajo la [**Licencia Pública General de GNU v3.0 o posterior (GPLv3)**](LICENSE) — gratuito, de código abierto y tuyo para siempre. Creelbox comenzó como un fork de un proyecto GPLv3 de Antonio Orionus, cuyos avisos de copyright permanecen en `LICENSE` y `THIRD_PARTY_NOTICES.txt` tal como exige dicha licencia; Creelbox no es ese proyecto, no lleva nada de su marca y no cuenta con el respaldo ni el soporte de su autor. Los errores de esta aplicación deben reportarse en [este repositorio](https://github.com/MFayizE/creelbox/issues).",
   back_to_top: "↑ Volver arriba",
   footer_credit: "GPLv3 · Creado por <a href=\"https://github.com/MFayizE\">@MFayizE</a>",
 };

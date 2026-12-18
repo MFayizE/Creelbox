@@ -227,7 +227,7 @@ describe('UpdateBanner integration in App', () => {
 			fireEvent.click(screen.getByRole('button', {name: 'Download DMG ↗'}))
 		})
 
-		expect(openExternal).toHaveBeenCalledWith('https://github.com/MFayizE/Creelbox/releases/tag/v2.0.0')
+		expect(openExternal).toHaveBeenCalledWith('https://github.com/MFayizE/creelbox/releases/tag/v2.0.0')
 	})
 
 	it('Download DMG ↗ dismisses the banner after clicking', async () => {

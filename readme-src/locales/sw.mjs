@@ -63,7 +63,7 @@ sudo apt install -y xvfb
 ### Clone &amp; endesha
 
 \`\`\`bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -211,7 +211,7 @@ cta_latest: "↓ Sakinisha Creelbox",
   faq_q8: "Je, hili ni halali?",
   faq_a8: "Kupakua kitu ambacho una haki ya kuwa nacho ni halali. Kupakua kitu ambacho huna haki nacho si halali, na hakuna zana inayobadilisha hilo. Tazama masharti hapa chini.",
   trouble_h2: "Jambo linapoharibika",
-  trouble_intro: "1. **Kagua kumbukumbu ya safu:** Kwenye skrini ya *Vipakuliwa*, chagua kipengee kilichoshindwa na ufungue kichupo cha **Kumbukumbu** kwenye mkaguzi wa kulia ili kuona ujumbe kamili wa injini.\n2. **Hifadhi faili la uchunguzi:** Nenda kwenye *Mipangilio → Tabia → Hifadhi faili la uchunguzi* ili kufunga matoleo na kumbukumbu za hivi karibuni huku njia ya folda yako ya mtumiaji ikiwa imeondolewa.\n3. **Fungua ripoti ya tatizo:** Ambatisha kifurushi hicho kwenye [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) ili tuweze kulirudia na kulirekebisha haraka.",
+  trouble_intro: "1. **Kagua kumbukumbu ya safu:** Kwenye skrini ya *Vipakuliwa*, chagua kipengee kilichoshindwa na ufungue kichupo cha **Kumbukumbu** kwenye mkaguzi wa kulia ili kuona ujumbe kamili wa injini.\n2. **Hifadhi faili la uchunguzi:** Nenda kwenye *Mipangilio → Tabia → Hifadhi faili la uchunguzi* ili kufunga matoleo na kumbukumbu za hivi karibuni huku njia ya folda yako ya mtumiaji ikiwa imeondolewa.\n3. **Fungua ripoti ya tatizo:** Ambatisha kifurushi hicho kwenye [GitHub Issues](https://github.com/MFayizE/creelbox/issues) ili tuweze kulirudia na kulirekebisha haraka.",
   trouble_terminal_summary: "Zindua kutoka kwa terminal ili kupata kumbukumbu za kina za uzinduzi (<code>--enable-logging --v=1</code>)",
   trouble_logs_note: "Ambatisha faili iliyozalishwa au matokeo ya terminal kwenye ripoti yako ya tatizo.",
   tech_h2: "Chini ya kifuniko",
@@ -221,7 +221,7 @@ cta_latest: "↓ Sakinisha Creelbox",
   tos_h2: "Masharti ya matumizi &amp; Leseni",
   tos_note: "Creelbox ni zana ya mezani ya matumizi ya jumla kwa matumizi binafsi. Unachopakua kwayo, na kama una haki ya kufanya hivyo, ni jukumu lako kujibu — ikiwa ni pamoja na masharti ya tovuti na sheria ya hakimiliki mahali unapoishi. Usiitumie kunakili au kusambaza tena kazi ambazo huna haki nazo; waandishi hawakubali dhima yoyote kwa matumizi mabaya.",
   license_h2: "Leseni",
-  license_note: "Imetolewa chini ya [**GNU General Public License v3.0 au baadaye (GPLv3)**](LICENSE) — bure, chanzo wazi, na yako milele. Creelbox ilianza kama tawi la mradi wa GPLv3 wa Antonio Orionus, ambaye notisi zake za hakimiliki zinabaki katika `LICENSE` na `THIRD_PARTY_NOTICES.txt` kama leseni hiyo inavyohitaji; Creelbox si mradi huo, haibebi chapa yake yoyote, na haijaidhinishwa wala kuungwa mkono na mwandishi wake. Hitilafu hapa zinapaswa kuripotiwa katika [hazina hii](https://github.com/MFayizE/Creelbox/issues).",
+  license_note: "Imetolewa chini ya [**GNU General Public License v3.0 au baadaye (GPLv3)**](LICENSE) — bure, chanzo wazi, na yako milele. Creelbox ilianza kama tawi la mradi wa GPLv3 wa Antonio Orionus, ambaye notisi zake za hakimiliki zinabaki katika `LICENSE` na `THIRD_PARTY_NOTICES.txt` kama leseni hiyo inavyohitaji; Creelbox si mradi huo, haibebi chapa yake yoyote, na haijaidhinishwa wala kuungwa mkono na mwandishi wake. Hitilafu hapa zinapaswa kuripotiwa katika [hazina hii](https://github.com/MFayizE/creelbox/issues).",
   back_to_top: "↑ Rudi juu",
   footer_credit: "GPLv3 · Imejengwa na <a href=\"https://github.com/MFayizE\">@MFayizE</a>",
 };
