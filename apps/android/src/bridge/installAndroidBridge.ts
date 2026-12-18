@@ -1,9 +1,17 @@
-import {ok} from '@shared/result.js'
+import {fail, ok, type Result} from '@shared/result.js'
+import {QUEUE_STATUS, STATUS_KEY} from '@shared/schemas.js'
+import {admitAgainstLive, canApplyQueueActionToItem} from '@shared/queueActions.js'
+import {illegalTransition, transition, type QueueEvent} from '@shared/queueTransition.js'
+import type {AppSettings, ProbeError, ProbeResult, QueueActionSkippedItem, QueueItem, QueueSchedulerEventPayload, QueueSnapshotPayload, QueueTransferEventPayload, QueueTransferSample} from '@shared/types.js'
+import type {AppApi, SettingsPatch} from '@shared/api.js'
 import {installBrowserMock} from '@renderer/browserMock.js'
+import {createIntakeMock} from '@renderer/dev/intakeMock.js'
 import type {SharedIntentPayload} from './insetsPlugin.js'
+import {CreelboxEngine, isNativeAndroidEngineAvailable, parseNativeProbeJson, type NativeDownloadProgressEvent} from './androidEnginePlugin.js'
 
 declare const __CREELBOX_ANDROID_VERSION__: string
 
+const SETTINGS_STORAGE_KEY = 'creelbox:android:settings:v1'
 const openedLinkListeners = new Set<(url: string) => void>()
 const pendingIncomingUrls: string[] = []
 
@@ -19,12 +27,443 @@ export function dispatchIncomingAndroidUrl(payload: SharedIntentPayload): void {
 	}
 }
 
+function readPersistedSettings(): Partial<AppSettings> | null {
+	try {
+		const raw = window.localStorage.getItem(SETTINGS_STORAGE_KEY)
+		if (!raw) return null
+		const parsed: unknown = JSON.parse(raw)
+		return typeof parsed === 'object' && parsed !== null ? parsed : null
+	} catch {
+		return null
+	}
+}
+
+function savePersistedSettings(settings: AppSettings): void {
+	try {
+		window.localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings))
+	} catch {
+		// Ignore storage quota errors
+	}
+}
+
+function createNativeAndroidOverrides(baseApi: AppApi): AppApi {
+	const queueItems: QueueItem[] = []
+	const queueItemById = new Map<string, QueueItem>()
+	let schedulerPaused = false
+	let activeItemId: string | null = null
+	let activeTransfer: Record<string, QueueTransferSample> = {}
+	let activeProbeJobId: string | null = null
+
+	const snapshotListeners = new Set<(payload: QueueSnapshotPayload) => void>()
+	const addedListeners = new Set<(payload: {items: QueueItem[]; atIdx: number}) => void>()
+	const updatedListeners = new Set<(payload: {item: QueueItem}) => void>()
+	const removedListeners = new Set<(payload: {itemId: string}) => void>()
+	const schedulerListeners = new Set<(payload: QueueSchedulerEventPayload) => void>()
+	const transferListeners = new Set<(payload: QueueTransferEventPayload) => void>()
+
+	const emitUpdated = (item: QueueItem): void => {
+		for (const listener of updatedListeners) listener({item})
+	}
+	const emitTransfer = (): void => {
+		const payload: QueueTransferEventPayload = {items: {...activeTransfer}}
+		for (const listener of transferListeners) listener(payload)
+	}
+	const setQueueItem = (nextItem: QueueItem): void => {
+		const idx = queueItems.findIndex(i => i.id === nextItem.id)
+		if (idx < 0) return
+		queueItems[idx] = nextItem
+		queueItemById.set(nextItem.id, nextItem)
+		emitUpdated(nextItem)
+	}
+	const removeQueueItem = (itemId: string): void => {
+		const idx = queueItems.findIndex(i => i.id === itemId)
+		if (idx < 0) return
+		queueItems.splice(idx, 1)
+		queueItemById.delete(itemId)
+		for (const listener of removedListeners) listener({itemId})
+	}
+	const isPlaceholder = (item: QueueItem): boolean => item.status === QUEUE_STATUS.probing || item.status === QUEUE_STATUS.needsChoice
+
+	const applyProbeStageEvent = (itemId: string, evt: QueueEvent): Promise<Result<void>> => {
+		const item = queueItemById.get(itemId)
+		if (!item || illegalTransition(item, evt)) return Promise.resolve(fail({code: 'validation', message: `${evt.kind} is a stale signal`}))
+		setQueueItem(transition(item, evt))
+		return Promise.resolve(ok(undefined))
+	}
+
+	// Listen to real Chaquopy yt-dlp download progress ticks
+	void CreelboxEngine.addListener('downloadProgress', (evt: NativeDownloadProgressEvent) => {
+		const current = queueItemById.get(evt.jobId)
+		if (!current || current.status !== QUEUE_STATUS.running) return
+		const isSaving = evt.status === 'saving'
+		const detail = isSaving ? 'Saving to Downloads/Creelbox…' : `Downloading ${Math.round(evt.percent)}%`
+		setQueueItem({...current, progressPercent: evt.percent, progressDetail: detail, lastStatus: {key: isSaving ? STATUS_KEY.movingFiles : STATUS_KEY.startingYtdlp}})
+		if (evt.speedBps && evt.speedBps > 0 && !isSaving) {
+			activeTransfer[evt.jobId] = {speedBps: evt.speedBps, etaSeconds: typeof evt.etaSeconds === 'number' ? evt.etaSeconds : undefined}
+		} else {
+			delete activeTransfer[evt.jobId]
+		}
+		emitTransfer()
+	})
+
+	const maybeStartNext = (): void => {
+		if (activeItemId !== null || schedulerPaused) return
+		const next = queueItems.find(item => item.status === QUEUE_STATUS.pending)
+		if (!next) return
+		activeItemId = next.id
+		void runNativeDownload(next)
+	}
+
+	const runNativeDownload = async (item: QueueItem): Promise<void> => {
+		setQueueItem({...item, status: QUEUE_STATUS.running, progressPercent: 0, progressDetail: 'Starting yt-dlp…', lastStatus: {key: STATUS_KEY.startingYtdlp}, error: null})
+
+		try {
+			const job = item.job
+			const audioOnly = job.kind === 'audio-convert' || (job.kind === 'ranged-format' && job.intent.kind === 'audio-only')
+			const formatSelector = job.kind === 'single-format' ? job.formatId : job.kind === 'audio-convert' ? (job.formatId ?? '') : job.kind === 'ranged-format' ? (job.formatSelector ?? '') : ''
+			const res = await CreelboxEngine.startDownload({jobId: item.id, url: item.url, formatSelector, audioOnly, subfolder: ''})
+
+			delete activeTransfer[item.id]
+			emitTransfer()
+
+			const latest = queueItemById.get(item.id)
+			if (!latest || latest.status === QUEUE_STATUS.cancelled || latest.status === QUEUE_STATUS.pausedActive) {
+				return
+			}
+
+			if (!res.ok) {
+				if (res.code === 'cancelled') {
+					setQueueItem({...latest, status: QUEUE_STATUS.cancelled, progressDetail: null, finishedAt: new Date().toISOString()})
+				} else {
+					setQueueItem({...latest, status: QUEUE_STATUS.error, progressDetail: null, finishedAt: new Date().toISOString(), error: {kind: 'unknown', raw: res.message ?? 'Download failed'}})
+				}
+				return
+			}
+
+			const now = new Date().toISOString()
+			const savedPath = res.savedPath ?? res.savedUri ?? 'Downloads/Creelbox'
+			const fileName = res.filename ?? `${latest.title}.mp4`
+			setQueueItem({...latest, status: QUEUE_STATUS.done, progressPercent: 100, progressDetail: null, lastStatus: {key: STATUS_KEY.complete}, finishedAt: now, outputDir: 'Downloads/Creelbox', artifacts: [{id: `${item.id}-media`, kind: 'media', path: savedPath, fileName, sizeBytes: res.fileSize, discoveredAt: now}]})
+		} catch (error) {
+			delete activeTransfer[item.id]
+			emitTransfer()
+			const latest = queueItemById.get(item.id)
+			if (latest && latest.status === QUEUE_STATUS.running) {
+				setQueueItem({...latest, status: QUEUE_STATUS.error, progressDetail: null, finishedAt: new Date().toISOString(), error: {kind: 'unknown', raw: error instanceof Error ? error.message : String(error)}})
+			}
+		} finally {
+			if (activeItemId === item.id) activeItemId = null
+			maybeStartNext()
+		}
+	}
+
+	const probeNative = async (input: Parameters<AppApi['downloads']['probe']>[0]): Promise<Result<ProbeResult, ProbeError>> => {
+		const jobId = input.ownerKey ?? `probe-${Date.now()}`
+		activeProbeJobId = jobId
+		try {
+			const raw = await CreelboxEngine.probe({url: input.url, playlistMode: input.playlistMode ?? 'auto', jobId})
+			const parsed = parseNativeProbeJson(raw.json, input.url)
+			if (!parsed.ok) {
+				if (parsed.code === 'cancelled') {
+					return fail({kind: 'other', code: 'cancelled', message: parsed.message})
+				}
+				return fail({kind: 'ytdlp', error: {kind: 'unknown', raw: parsed.message}})
+			}
+			return ok(parsed.data)
+		} catch (error) {
+			return fail({kind: 'other', code: 'unknown', message: error instanceof Error ? error.message : String(error)})
+		} finally {
+			if (activeProbeJobId === jobId) activeProbeJobId = null
+		}
+	}
+
+	let cachedSettings: AppSettings | null = null
+	const getAndroidSettings = async (): Promise<Result<AppSettings>> => {
+		if (cachedSettings) return ok(cachedSettings)
+		const baseRes = await baseApi.settings.get()
+		if (!baseRes.ok) return baseRes
+		const persisted = readPersistedSettings()
+		const persistedDir = persisted?.common?.defaultOutputDir
+		cachedSettings = {
+			...baseRes.data,
+			common: {...baseRes.data.common, ...(persisted?.common ?? {}), defaultOutputDir: persistedDir && persistedDir.length > 0 ? persistedDir : 'Downloads/Creelbox'},
+			playlist: {...baseRes.data.playlist, ...(persisted?.playlist ?? {})},
+			profiles: {...baseRes.data.profiles, ...(persisted?.profiles ?? {})}
+		}
+		return ok(cachedSettings)
+	}
+	// Prime cachedSettings eagerly so synchronous IntakeMockDeps.settings() always has Android defaults.
+	void getAndroidSettings()
+
+	const updateAndroidSettings = async (patch: SettingsPatch): Promise<Result<AppSettings>> => {
+		const cur = await getAndroidSettings()
+		if (!cur.ok) return cur
+		cachedSettings = {...cur.data, common: patch.common ? {...cur.data.common, ...patch.common} : cur.data.common, playlist: patch.playlist ? {...cur.data.playlist, ...patch.playlist} : cur.data.playlist, profiles: patch.profiles ? {...cur.data.profiles, ...patch.profiles} : cur.data.profiles}
+		savePersistedSettings(cachedSettings)
+		return ok(cachedSettings)
+	}
+
+	const queueCmd: AppApi['queue']['cmd'] = {
+		add: toAdd => {
+			const admission = admitAgainstLive(toAdd, queueItems)
+			if (!admission.ok) return Promise.resolve(fail({code: 'conflict', message: `Already queued: ${admission.duplicate.url}`}))
+			const items = admission.admitted
+			const atIdx = queueItems.length
+			queueItems.push(...items)
+			for (const item of items) queueItemById.set(item.id, item)
+			for (const listener of addedListeners) listener({items, atIdx})
+			maybeStartNext()
+			return Promise.resolve(ok({ids: items.map(i => i.id), skippedAlreadyQueued: admission.skippedAlreadyQueued}))
+		},
+		getSnapshot: () => Promise.resolve(ok({items: [...queueItems], schedulerPaused})),
+		start: ({itemId}) => {
+			const item = queueItemById.get(itemId)
+			if (item && item.status !== QUEUE_STATUS.done && item.status !== QUEUE_STATUS.cancelled) {
+				setQueueItem({...item, status: QUEUE_STATUS.pending, error: null})
+				maybeStartNext()
+			}
+			return Promise.resolve(ok(undefined))
+		},
+		pause: ({itemId}) => {
+			const item = queueItemById.get(itemId)
+			if (item?.status === QUEUE_STATUS.running) {
+				void CreelboxEngine.cancelJob({jobId: itemId})
+				setQueueItem({...item, status: QUEUE_STATUS.pausedActive})
+			} else if (item?.status === QUEUE_STATUS.pending) {
+				setQueueItem({...item, status: QUEUE_STATUS.pausedHeld})
+			}
+			return Promise.resolve(ok(undefined))
+		},
+		resume: ({itemId}) => {
+			const item = queueItemById.get(itemId)
+			if (item?.status === QUEUE_STATUS.pausedActive || item?.status === QUEUE_STATUS.pausedHeld) {
+				setQueueItem({...item, status: QUEUE_STATUS.pending})
+				maybeStartNext()
+			}
+			return Promise.resolve(ok(undefined))
+		},
+		cancel: ({itemId}) => {
+			const targets = itemId === null ? [...queueItems] : [queueItemById.get(itemId)].filter((x): x is QueueItem => x !== undefined)
+			for (const target of targets) {
+				if (isPlaceholder(target)) {
+					void CreelboxEngine.cancelJob({jobId: target.id})
+					removeQueueItem(target.id)
+				} else {
+					if (target.status === QUEUE_STATUS.running) void CreelboxEngine.cancelJob({jobId: target.id})
+					setQueueItem({...target, status: QUEUE_STATUS.cancelled, progressDetail: null, finishedAt: new Date().toISOString()})
+				}
+			}
+			if (itemId === null && schedulerPaused) {
+				schedulerPaused = false
+				for (const listener of schedulerListeners) listener({paused: false})
+			}
+			return Promise.resolve(ok(undefined))
+		},
+		retry: ({itemId}) => {
+			const item = queueItemById.get(itemId)
+			if (item) {
+				setQueueItem({...item, status: QUEUE_STATUS.pending, progressPercent: 0, error: null})
+				maybeStartNext()
+			}
+			return Promise.resolve(ok(undefined))
+		},
+		clearCompleted: () => {
+			for (const item of [...queueItems]) {
+				if (item.status === QUEUE_STATUS.done) removeQueueItem(item.id)
+			}
+			return Promise.resolve(ok(undefined))
+		},
+		remove: ({itemId}) => {
+			if (activeItemId === itemId) void CreelboxEngine.cancelJob({jobId: itemId})
+			removeQueueItem(itemId)
+			return Promise.resolve(ok(undefined))
+		},
+		replaceProbing: ({itemId, items}) => {
+			const placeholder = queueItemById.get(itemId)
+			if (!placeholder || !isPlaceholder(placeholder)) {
+				return Promise.resolve(fail({code: 'validation', message: 'probing placeholder is no longer active'}))
+			}
+			const atIdx = queueItems.findIndex(i => i.id === itemId)
+			removeQueueItem(itemId)
+			const [only] = items
+			const swapped = placeholder.listOffer && only && items.length === 1 ? [{...only, listOffer: placeholder.listOffer}] : items
+			queueItems.splice(atIdx, 0, ...swapped)
+			for (const item of swapped) queueItemById.set(item.id, item)
+			for (const listener of addedListeners) listener({items: swapped, atIdx})
+			maybeStartNext()
+			return Promise.resolve(ok({ids: swapped.map(i => i.id), skippedAlreadyQueued: 0}))
+		},
+		setLane: ({itemId, lane}) => {
+			const item = queueItemById.get(itemId)
+			if (item) setQueueItem({...item, lane})
+			return Promise.resolve(ok(undefined))
+		},
+		applySelectionAction: ({action, itemIds}) => {
+			const appliedIds: string[] = []
+			const skipped: QueueActionSkippedItem[] = []
+			for (const itemId of itemIds) {
+				const item = queueItemById.get(itemId)
+				if (!item) {
+					skipped.push({itemId, reason: 'not-found'})
+					continue
+				}
+				if (!canApplyQueueActionToItem(action, item)) {
+					skipped.push({itemId, status: item.status, reason: 'invalid-status'})
+					continue
+				}
+				if (action === 'pause') {
+					if (item.status === QUEUE_STATUS.running) {
+						void CreelboxEngine.cancelJob({jobId: itemId})
+						setQueueItem({...item, status: QUEUE_STATUS.pausedActive})
+					} else if (item.status === QUEUE_STATUS.pending) {
+						setQueueItem({...item, status: QUEUE_STATUS.pausedHeld})
+					}
+				} else if (action === 'resume' || action === 'retry') {
+					setQueueItem({...item, status: QUEUE_STATUS.pending, error: null})
+				} else if (action === 'cancel') {
+					if (isPlaceholder(item)) removeQueueItem(itemId)
+					else {
+						if (item.status === QUEUE_STATUS.running) void CreelboxEngine.cancelJob({jobId: itemId})
+						setQueueItem({...item, status: QUEUE_STATUS.cancelled, progressDetail: null, finishedAt: new Date().toISOString()})
+					}
+				} else if (action === 'remove') {
+					if (item.status === QUEUE_STATUS.running) void CreelboxEngine.cancelJob({jobId: itemId})
+					removeQueueItem(itemId)
+				}
+				appliedIds.push(itemId)
+			}
+			maybeStartNext()
+			return Promise.resolve(ok({action, appliedIds, skipped}))
+		},
+		pauseAll: () => {
+			schedulerPaused = true
+			for (const listener of schedulerListeners) listener({paused: true})
+			const done: string[] = []
+			for (const item of queueItems) {
+				if (item.status === QUEUE_STATUS.running) {
+					void CreelboxEngine.cancelJob({jobId: item.id})
+					setQueueItem({...item, status: QUEUE_STATUS.pausedActive})
+					done.push(item.id)
+				} else if (item.status === QUEUE_STATUS.pending) {
+					setQueueItem({...item, status: QUEUE_STATUS.pausedHeld})
+					done.push(item.id)
+				}
+			}
+			return Promise.resolve(ok({scheduler: 'paused' as const, done, failed: []}))
+		},
+		resumeAll: () => {
+			schedulerPaused = false
+			for (const listener of schedulerListeners) listener({paused: false})
+			const done: string[] = []
+			for (const item of queueItems) {
+				if (item.status === QUEUE_STATUS.pausedActive || item.status === QUEUE_STATUS.pausedHeld) {
+					setQueueItem({...item, status: QUEUE_STATUS.pending})
+					done.push(item.id)
+				}
+			}
+			maybeStartNext()
+			return Promise.resolve(ok({scheduler: 'running' as const, done, failed: []}))
+		},
+		getLog: input => baseApi.queue.cmd.getLog(input),
+		changeOutputTarget: () => Promise.resolve(ok({outputDir: 'Downloads/Creelbox', items: [], skipped: []}))
+	}
+
+	const intakeNative = createIntakeMock({
+		probe: input => probeNative(input),
+		add: items => queueCmd.add(items),
+		replaceProbing: input => queueCmd.replaceProbing(input),
+		items: () => queueItems,
+		transition: applyProbeStageEvent,
+		settings: () => {
+			if (!cachedSettings) throw new Error('Android settings not yet initialized')
+			return cachedSettings
+		},
+		clearListOffer: (itemId: string) => {
+			const item = queueItemById.get(itemId)
+			if (item?.listOffer) setQueueItem({...item, listOffer: undefined})
+		}
+	})
+
+	return {
+		...baseApi,
+		app: {
+			...baseApi.app,
+			warmUp: async () => {
+				try {
+					const info = await CreelboxEngine.warmUp()
+					const baseWarmup = await baseApi.app.warmUp()
+					if (!baseWarmup.ok) return baseWarmup
+					return ok({...baseWarmup.data, dependencies: {...baseWarmup.data.dependencies, 'yt-dlp': {...baseWarmup.data.dependencies['yt-dlp'], state: 'runnable' as const, resolvedPath: `chaquopy:yt-dlp@${info.ytDlpVersion}`, versionOutput: info.ytDlpVersion}}})
+				} catch {
+					return baseApi.app.warmUp()
+				}
+			}
+		},
+		downloads: {
+			...baseApi.downloads,
+			probe: probeNative,
+			probeCancel: () => {
+				if (activeProbeJobId) void CreelboxEngine.cancelJob({jobId: activeProbeJobId})
+				return Promise.resolve()
+			},
+			probeCancelOwned: ownerKey => {
+				void CreelboxEngine.cancelJob({jobId: ownerKey})
+				return Promise.resolve()
+			},
+			cancel: input => {
+				const jobId = input?.jobId ?? activeItemId
+				if (jobId) void CreelboxEngine.cancelJob({jobId})
+				return Promise.resolve(ok({cancelled: Boolean(jobId)}))
+			}
+		},
+		settings: {get: getAndroidSettings, update: updateAndroidSettings},
+		intake: intakeNative,
+		queue: {
+			cmd: queueCmd,
+			events: {
+				onSnapshot: listener => {
+					snapshotListeners.add(listener)
+					return () => snapshotListeners.delete(listener)
+				},
+				onAdded: listener => {
+					addedListeners.add(listener)
+					return () => addedListeners.delete(listener)
+				},
+				onUpdated: listener => {
+					updatedListeners.add(listener)
+					return () => updatedListeners.delete(listener)
+				},
+				onRemoved: listener => {
+					removedListeners.add(listener)
+					return () => removedListeners.delete(listener)
+				},
+				onScheduler: listener => {
+					schedulerListeners.add(listener)
+					return () => schedulerListeners.delete(listener)
+				},
+				onTransfer: listener => {
+					transferListeners.add(listener)
+					return () => transferListeners.delete(listener)
+				}
+			}
+		},
+		shell: {
+			...baseApi.shell,
+			openFolder: async () => {
+				const res = await CreelboxEngine.openDownloadsFolder()
+				return ok({opened: res.opened})
+			},
+			openExternal: (url: string) => {
+				const opened = window.open(url, '_blank', 'noopener,noreferrer') !== null
+				return Promise.resolve(ok({opened}))
+			}
+		}
+	}
+}
+
 export function installAndroidBridge(): void {
 	document.documentElement.dataset.platform = 'android'
 
-	// Phase 2 mounts the real Creelbox renderer against the full AppApi contract,
-	// overriding platform identity, link intake, and external URL handling for Android.
-	// Phase 3 replaces the mock engine methods behind this same swap point with Kotlin plugins.
 	installBrowserMock()
 
 	window.platform = 'android'
@@ -32,10 +471,12 @@ export function installAndroidBridge(): void {
 	window.runtimeInfo = {arch: 'arm64', osVersion: navigator.userAgent, installChannel: null, systemLanguage: navigator.language || 'en'}
 
 	const baseApi = window.appApi
+	const bridgedApi = isNativeAndroidEngineAvailable() ? createNativeAndroidOverrides(baseApi) : baseApi
+
 	window.appApi = {
-		...baseApi,
+		...bridgedApi,
 		events: {
-			...baseApi.events,
+			...bridgedApi.events,
 			onOpenedLink: callback => {
 				openedLinkListeners.add(callback)
 				return () => {
@@ -56,7 +497,7 @@ export function installAndroidBridge(): void {
 			}
 		},
 		shell: {
-			...baseApi.shell,
+			...bridgedApi.shell,
 			openExternal: (url: string) => {
 				const opened = window.open(url, '_blank', 'noopener,noreferrer') !== null
 				return Promise.resolve(ok({opened}))

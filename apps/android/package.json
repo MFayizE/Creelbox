@@ -6,9 +6,10 @@
 	"license": "GPL-3.0-or-later",
 	"type": "module",
 	"scripts": {
-		"dev": "bunx --cwd ../.. vp dev apps/android --mode android --host",
-		"build": "bunx --cwd ../.. vp build apps/android --mode android",
-		"sync": "bun run build && cap sync android",
+		"dev": "cd ../.. && bunx vp dev apps/android --mode android --host",
+		"build": "cd ../.. && bunx vp build apps/android --mode android",
+		"fetch:quickjs": "bun scripts/fetch-quickjs.ts",
+		"sync": "bun run fetch:quickjs && bun run build && cap sync android",
 		"open": "cap open android",
 		"apk:debug": "bun run sync && cd android && ./gradlew assembleDebug"
 	},

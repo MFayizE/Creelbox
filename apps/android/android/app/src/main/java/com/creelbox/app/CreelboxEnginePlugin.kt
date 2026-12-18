@@ -1,0 +1,297 @@
+package com.creelbox.app
+
+import android.app.DownloadManager
+import android.content.ContentValues
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import android.os.Environment
+import android.provider.MediaStore
+import android.util.Log
+import com.chaquo.python.PyObject
+import com.chaquo.python.Python
+import com.chaquo.python.android.AndroidPlatform
+import com.getcapacitor.JSObject
+import com.getcapacitor.Plugin
+import com.getcapacitor.PluginCall
+import com.getcapacitor.PluginMethod
+import com.getcapacitor.annotation.CapacitorPlugin
+import org.json.JSONObject
+import java.io.File
+import java.io.FileInputStream
+import java.io.FileOutputStream
+import java.util.concurrent.Executors
+
+@CapacitorPlugin(name = "CreelboxEngine")
+class CreelboxEnginePlugin : Plugin() {
+
+    private val executor = Executors.newCachedThreadPool()
+    private val pyLock = Any()
+
+    private fun qjsPath(): String {
+        val file = File(context.applicationInfo.nativeLibraryDir, "libqjs.so")
+        return if (file.exists()) file.absolutePath else ""
+    }
+
+    private fun overlayDir(): String {
+        val dir = File(context.filesDir, "ytdlp-overlay")
+        if (!dir.exists()) dir.mkdirs()
+        return dir.absolutePath
+    }
+
+    private fun ensurePython(): Python {
+        synchronized(pyLock) {
+            if (!Python.isStarted()) {
+                Python.start(AndroidPlatform(context.applicationContext))
+            }
+            return Python.getInstance()
+        }
+    }
+
+    private fun engineModule(): PyObject = ensurePython().getModule("creelbox_engine")
+
+    @PluginMethod
+    fun warmUp(call: PluginCall) {
+        executor.execute {
+            try {
+                val raw = engineModule().callAttr("engine_info", overlayDir()).toString()
+                val json = JSONObject(raw)
+                val out = JSObject().apply {
+                    put("ok", json.optBoolean("ok", true))
+                    put("ytDlpVersion", json.optString("ytDlpVersion", "unknown"))
+                    put("pythonVersion", json.optString("pythonVersion", "3.11"))
+                    put("overlayActive", json.optBoolean("overlayActive", false))
+                    put("downloadsDir", "Downloads/Creelbox")
+                }
+                call.resolve(out)
+            } catch (e: Exception) {
+                Log.e(TAG, "warmUp failed", e)
+                call.reject("Engine warmup failed: ${e.message}", e)
+            }
+        }
+    }
+
+    @PluginMethod
+    fun probe(call: PluginCall) {
+        val url = call.getString("url")?.trim()
+        if (url.isNullOrEmpty()) {
+            call.reject("URL is required")
+            return
+        }
+        val playlistMode = call.getString("playlistMode") ?: "auto"
+        val jobId = call.getString("jobId") ?: ""
+
+        executor.execute {
+            try {
+                val raw = engineModule().callAttr("probe", url, overlayDir(), playlistMode, jobId, qjsPath()).toString()
+                val out = JSObject().apply {
+                    put("json", raw)
+                }
+                call.resolve(out)
+            } catch (e: Exception) {
+                Log.e(TAG, "probe failed for $url", e)
+                call.reject("Probe failed: ${e.message}", e)
+            }
+        }
+    }
+
+    @PluginMethod
+    fun startDownload(call: PluginCall) {
+        val jobId = call.getString("jobId")?.trim()
+        val url = call.getString("url")?.trim()
+        if (jobId.isNullOrEmpty() || url.isNullOrEmpty()) {
+            call.reject("jobId and url are required")
+            return
+        }
+        val formatSelector = call.getString("formatSelector") ?: ""
+        val audioOnly = call.getBoolean("audioOnly", false) ?: false
+        val subfolder = sanitizeSubfolder(call.getString("subfolder") ?: "")
+
+        executor.execute {
+            val stagingDir = File(File(context.filesDir, "staging"), jobId.replace(Regex("[^A-Za-z0-9_-]"), "_"))
+            try {
+                stagingDir.mkdirs()
+
+                val progressCallback = object {
+                    @Suppress("unused")
+                    fun __call__(payloadJson: String) {
+                        try {
+                            val data = JSObject(payloadJson)
+                            notifyListeners("downloadProgress", data)
+                        } catch (e: Exception) {
+                            Log.w(TAG, "Failed to parse progress payload", e)
+                        }
+                    }
+                }
+
+                val raw = engineModule().callAttr(
+                    "download",
+                    jobId,
+                    url,
+                    stagingDir.absolutePath,
+                    formatSelector,
+                    audioOnly,
+                    overlayDir(),
+                    progressCallback,
+                    qjsPath()
+                ).toString()
+
+                val json = JSONObject(raw)
+                if (!json.optBoolean("ok", false)) {
+                    val out = JSObject().apply {
+                        put("ok", false)
+                        put("code", json.optString("code", "ytdlp"))
+                        put("message", json.optString("message", "Download failed"))
+                    }
+                    call.resolve(out)
+                    return@execute
+                }
+
+                val stagedPath = json.getString("filePath")
+                val filename = json.getString("filename")
+                val mimeType = json.optString("mimeType", "video/mp4")
+                val fileSize = json.optLong("fileSize", 0L)
+                val stagedFile = File(stagedPath)
+
+                val saved = copyToPublicDownloads(stagedFile, filename, mimeType, subfolder)
+                stagingDir.deleteRecursively()
+
+                val out = JSObject().apply {
+                    put("ok", true)
+                    put("savedUri", saved.first)
+                    put("savedPath", saved.second)
+                    put("filename", filename)
+                    put("mimeType", mimeType)
+                    put("fileSize", fileSize)
+                }
+                call.resolve(out)
+            } catch (e: Exception) {
+                Log.e(TAG, "startDownload failed for $jobId", e)
+                call.resolve(JSObject().apply {
+                    put("ok", false)
+                    put("code", "download")
+                    put("message", e.message ?: "Download failed")
+                })
+            } finally {
+                stagingDir.deleteRecursively()
+            }
+        }
+    }
+
+    @PluginMethod
+    fun cancelJob(call: PluginCall) {
+        val jobId = call.getString("jobId")?.trim()
+        if (jobId.isNullOrEmpty()) {
+            call.resolve()
+            return
+        }
+        executor.execute {
+            try {
+                if (Python.isStarted()) {
+                    engineModule().callAttr("cancel_job", jobId)
+                }
+            } catch (e: Exception) {
+                Log.w(TAG, "cancelJob error for $jobId", e)
+            } finally {
+                call.resolve()
+            }
+        }
+    }
+
+    @PluginMethod
+    fun openDownloadsFolder(call: PluginCall) {
+        activity.runOnUiThread {
+            try {
+                val intent = Intent(DownloadManager.ACTION_VIEW_DOWNLOADS).apply {
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+                context.startActivity(intent)
+                call.resolve(JSObject().apply { put("opened", true) })
+            } catch (e: Exception) {
+                Log.w(TAG, "openDownloadsFolder failed", e)
+                call.resolve(JSObject().apply { put("opened", false) })
+            }
+        }
+    }
+
+    @PluginMethod
+    fun openSavedUri(call: PluginCall) {
+        val uriString = call.getString("uri")
+        val mimeType = call.getString("mimeType") ?: "*/*"
+        if (uriString.isNullOrEmpty()) {
+            call.resolve(JSObject().apply { put("opened", false) })
+            return
+        }
+        activity.runOnUiThread {
+            try {
+                val intent = Intent(Intent.ACTION_VIEW).apply {
+                    setDataAndType(Uri.parse(uriString), mimeType)
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+                context.startActivity(intent)
+                call.resolve(JSObject().apply { put("opened", true) })
+            } catch (e: Exception) {
+                Log.w(TAG, "openSavedUri failed", e)
+                call.resolve(JSObject().apply { put("opened", false) })
+            }
+        }
+    }
+
+    private fun sanitizeSubfolder(raw: String): String {
+        val cleaned = raw.trim()
+            .replace(Regex("[\\\\:*?\"<>|]"), "_")
+            .trim('/')
+        return if (cleaned.isEmpty()) "Creelbox" else "Creelbox/$cleaned"
+    }
+
+    private fun copyToPublicDownloads(
+        source: File,
+        filename: String,
+        mimeType: String,
+        relativeSubfolder: String
+    ): Pair<String, String> {
+        val relPath = "${Environment.DIRECTORY_DOWNLOADS}/$relativeSubfolder"
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            val resolver = context.contentResolver
+            val values = ContentValues().apply {
+                put(MediaStore.Downloads.DISPLAY_NAME, filename)
+                put(MediaStore.Downloads.MIME_TYPE, mimeType)
+                put(MediaStore.Downloads.RELATIVE_PATH, relPath)
+                put(MediaStore.Downloads.IS_PENDING, 1)
+            }
+            val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
+                ?: throw IllegalStateException("Could not create MediaStore entry for $filename")
+
+            try {
+                resolver.openOutputStream(uri)?.use { out ->
+                    FileInputStream(source).use { input ->
+                        input.copyTo(out, bufferSize = 64 * 1024)
+                    }
+                } ?: throw IllegalStateException("Could not open MediaStore output stream")
+
+                val doneValues = ContentValues().apply {
+                    put(MediaStore.Downloads.IS_PENDING, 0)
+                }
+                resolver.update(uri, doneValues, null, null)
+                return uri.toString() to "$relPath/$filename"
+            } catch (e: Exception) {
+                resolver.delete(uri, null, null)
+                throw e
+            }
+        } else {
+            val dir = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), relativeSubfolder)
+            dir.mkdirs()
+            val target = File(dir, filename)
+            FileInputStream(source).use { input ->
+                FileOutputStream(target).use { output ->
+                    input.copyTo(output, bufferSize = 64 * 1024)
+                }
+            }
+            return Uri.fromFile(target).toString() to target.absolutePath
+        }
+    }
+
+    companion object {
+        private const val TAG = "CreelboxEngine"
+    }
+}

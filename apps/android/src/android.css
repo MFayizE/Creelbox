@@ -74,10 +74,9 @@ html[data-platform='android'] *::-webkit-scrollbar {
 	display: none;
 }
 
-/* Enforce 48dp minimum touch targets on primary interactive controls on phones */
+/* Enforce comfortable touch targets on primary buttons on phones */
 @media (max-width: 639px) {
-	html[data-platform='android'] [data-testid='console-work-area'] button:not([data-compact-chip]),
-	html[data-platform='android'] [data-testid='console-work-area'] [role='switch'],
+	html[data-platform='android'] [data-testid='console-work-area'] button:not([data-compact-chip]):not([role='switch']):not([role='checkbox']),
 	html[data-platform='android'] [data-testid='console-work-area'] [role='tab'] {
 		min-height: 44px;
 	}

@@ -9,6 +9,7 @@ class MainActivity : BridgeActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         registerPlugin(CreelboxInsetsPlugin::class.java)
+        registerPlugin(CreelboxEnginePlugin::class.java)
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         CreelboxInsetsPlugin.handleIntent(intent)
