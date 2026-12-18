@@ -66,7 +66,7 @@ class CreelboxDownloadService : Service() {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         val alert = NotificationCompat.Builder(this, CHANNEL_ALERTS)
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(R.drawable.ic_stat_creelbox)
             .setContentTitle("Background time limit reached")
             .setContentText("Android paused background downloads after 6 hours. Tap to resume.")
             .setContentIntent(openIntent)
@@ -120,7 +120,7 @@ class CreelboxDownloadService : Service() {
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
             return NotificationCompat.Builder(context, CHANNEL_PROGRESS)
-                .setSmallIcon(R.mipmap.ic_launcher)
+                .setSmallIcon(R.drawable.ic_stat_creelbox)
                 .setContentTitle(title)
                 .setContentText(detail)
                 .setContentIntent(openIntent)
@@ -208,7 +208,7 @@ class CreelboxDownloadService : Service() {
                     PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
                 )
                 val notif = NotificationCompat.Builder(context, CHANNEL_ALERTS)
-                    .setSmallIcon(R.mipmap.ic_launcher)
+                    .setSmallIcon(R.drawable.ic_stat_creelbox)
                     .setContentTitle("Saved: $title")
                     .setContentText(savedPath)
                     .setContentIntent(openIntent)
