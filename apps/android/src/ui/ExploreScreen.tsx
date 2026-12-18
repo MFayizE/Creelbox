@@ -1,0 +1,166 @@
+import {useEffect, useRef, useState, type ReactNode, type SyntheticEvent} from 'react'
+import {ArrowLeft, Compass, Home, Settings, ShieldCheck, ShieldOff} from 'lucide-react'
+import type {ExploreTabsState, ExploreViewState} from '@shared/types.js'
+
+interface ExploreScreenProps {
+	overlayOpen: boolean
+	viewState: ExploreViewState
+	tabsState: ExploreTabsState
+	onQuickPullUrl: (url: string) => void
+	onOpenTabsSheet: () => void
+	onOpenSettings: () => void
+}
+
+const SPEED_DIAL = [
+	{id: 'youtube', label: 'YouTube', sub: 'Videos, Shorts and mixes', url: 'https://m.youtube.com/', badge: 'YT', color: '#FF0033'},
+	{id: 'vimeo', label: 'Vimeo', sub: '4K cinema & signed-in screeners', url: 'https://vimeo.com/', badge: 'VM', color: '#1AB7EA'},
+	{id: 'twitch', label: 'Twitch', sub: 'Past broadcasts and clips', url: 'https://m.twitch.tv/', badge: 'TW', color: '#9146FF'},
+	{id: 'soundcloud', label: 'SoundCloud', sub: 'Tracks, sets and playlists', url: 'https://m.soundcloud.com/', badge: 'SC', color: '#FF5500'}
+] as const
+
+function normalizeAddress(raw: string): string {
+	const trimmed = raw.trim()
+	if (!trimmed) return 'https://m.youtube.com/'
+	if (/^https?:\/\//i.test(trimmed)) return trimmed
+	if (/^[a-z0-9-]+(\.[a-z0-9-]+)+/i.test(trimmed)) return `https://${trimmed}`
+	return `https://duckduckgo.com/?q=${encodeURIComponent(trimmed)}`
+}
+
+export function ExploreScreen({overlayOpen, viewState, tabsState, onQuickPullUrl, onOpenTabsSheet, onOpenSettings}: ExploreScreenProps): ReactNode {
+	const viewportRef = useRef<HTMLDivElement>(null)
+	const [addressDraft, setAddressDraft] = useState(viewState.url || '')
+	const [editingAddress, setEditingAddress] = useState(false)
+
+	const activeTab = tabsState.tabs.find(t => t.id === tabsState.activeTabId) ?? tabsState.tabs[0]
+	const atHome = activeTab ? activeTab.atHome : !viewState.url
+	const displayedAddress = editingAddress ? addressDraft : viewState.url || ''
+
+	useEffect(() => {
+		void window.appApi.explore.setActive(true)
+		return () => {
+			void window.appApi.explore.setVisible(false)
+			void window.appApi.explore.setActive(false)
+		}
+	}, [])
+
+	useEffect(() => {
+		const el = viewportRef.current
+		if (!el) return
+
+		const sync = (): void => {
+			if (overlayOpen || atHome) {
+				void window.appApi.explore.setVisible(false)
+				return
+			}
+			const rect = el.getBoundingClientRect()
+			if (rect.width > 0 && rect.height > 0) {
+				void window.appApi.explore.setBounds({x: Math.round(rect.left), y: Math.round(rect.top), width: Math.round(rect.width), height: Math.round(rect.height)})
+				void window.appApi.explore.setVisible(true)
+			}
+		}
+
+		sync()
+		const ro = new ResizeObserver(sync)
+		ro.observe(el)
+		return () => {
+			ro.disconnect()
+		}
+	}, [overlayOpen, atHome, viewState.url])
+
+	function handleSubmit(e: SyntheticEvent<HTMLFormElement>): void {
+		e.preventDefault()
+		setEditingAddress(false)
+		const target = normalizeAddress(addressDraft)
+		void window.appApi.explore.navigate({kind: 'address', url: target})
+	}
+
+	const isYoutube = viewState.url.includes('youtube.com') || viewState.url.includes('youtu.be')
+	const canPullCurrent = /^https?:\/\//i.test(viewState.url) && viewState.url !== 'https://m.youtube.com/' && viewState.url !== 'https://www.youtube.com/'
+	const adBlockOn = viewState.adBlock !== 'off'
+
+	return (
+		<div className="cb-exp-wrap">
+			{isYoutube ? (
+				<div className="cb-exp-notice">
+					<span>
+						<strong>YouTube:</strong> Long-press any video to pull, or tap Pull below.
+					</span>
+				</div>
+			) : null}
+
+			{/* Native WebView Host OR Speed Dial Home */}
+			<div ref={viewportRef} className="cb-exp-viewport">
+				{atHome ? (
+					<div className="cb-inner" style={{padding: '20px 16px 24px'}}>
+						<div style={{textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', padding: '12px 0'}}>
+							<div className="cb-empty-ic">
+								<Compass size={26} aria-hidden />
+							</div>
+							<h2 style={{fontSize: '20px', fontWeight: 800, letterSpacing: '-0.025em', margin: 0}}>Explore 2,000+ sites</h2>
+							<p style={{fontSize: '13.5px', color: 'var(--fg-2)', margin: 0, maxWidth: '280px', lineHeight: 1.45}}>Browse ad-free inside Creelbox. Long-press any link or tap Pull in the bottom bar.</p>
+						</div>
+						<div style={{display: 'flex', flexDirection: 'column', gap: '10px'}}>
+							{SPEED_DIAL.map(site => (
+								<button key={site.id} type="button" className="cb-card cb-card-btn" style={{flexDirection: 'row', alignItems: 'center', padding: '14px'}} onClick={() => void window.appApi.explore.navigate({kind: 'address', url: site.url})}>
+									<span style={{width: '44px', height: '44px', borderRadius: '12px', background: site.color, color: '#fff', fontWeight: 800, fontSize: '13px', display: 'grid', placeItems: 'center', flexShrink: 0}}>{site.badge}</span>
+									<div style={{minWidth: 0, flex: 1}}>
+										<div style={{fontSize: '15px', fontWeight: 700}}>{site.label}</div>
+										<div style={{fontSize: '12.5px', color: 'var(--fg-2)', marginTop: '2px'}}>{site.sub}</div>
+									</div>
+								</button>
+							))}
+						</div>
+					</div>
+				) : null}
+			</div>
+
+			{/* Prototype Bottom Thumb Dock (matches .exp-dock) */}
+			<div className="cb-exp-dock">
+				{!atHome && viewState.canGoBack ? (
+					<button type="button" className="cb-ic-btn" aria-label="Back" onClick={() => void window.appApi.explore.navigate({kind: 'back'})}>
+						<ArrowLeft size={19} aria-hidden />
+					</button>
+				) : (
+					<button type="button" className="cb-ic-btn" aria-label="Explore Home" onClick={() => void window.appApi.explore.tabCommand({kind: 'home'})}>
+						<Home size={19} aria-hidden />
+					</button>
+				)}
+
+				<form className="cb-exp-pill" onSubmit={handleSubmit}>
+					<input
+						className="cb-exp-input"
+						type="url"
+						inputMode="url"
+						enterKeyHint="go"
+						aria-label="Explore address bar"
+						placeholder="Search or enter URL…"
+						value={displayedAddress}
+						onFocus={() => {
+							setAddressDraft(viewState.url || '')
+							setEditingAddress(true)
+						}}
+						onBlur={() => setEditingAddress(false)}
+						onChange={e => setAddressDraft(e.target.value)}
+					/>
+					{canPullCurrent ? (
+						<button type="button" className="cb-sniff-pill" onClick={() => onQuickPullUrl(viewState.url)}>
+							Pull
+						</button>
+					) : null}
+				</form>
+
+				<button type="button" className="cb-ic-btn" aria-label={`Switch tabs (${tabsState.tabs.length} open)`} onClick={onOpenTabsSheet} style={{border: '1.5px solid var(--border-med)', fontSize: '13px', fontWeight: 800}}>
+					{tabsState.tabs.length}
+				</button>
+
+				<button type="button" className={`cb-ic-btn${adBlockOn ? ' on' : ''}`} aria-label={adBlockOn ? 'Ad blocker active' : 'Ad blocker off'} onClick={onOpenSettings}>
+					{adBlockOn ? <ShieldCheck size={19} aria-hidden /> : <ShieldOff size={19} aria-hidden />}
+				</button>
+
+				<button type="button" className="cb-ic-btn" aria-label="Open Settings" onClick={onOpenSettings}>
+					<Settings size={19} aria-hidden />
+				</button>
+			</div>
+		</div>
+	)
+}
