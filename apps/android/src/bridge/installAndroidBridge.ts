@@ -1,3 +1,4 @@
+import {Network} from '@capacitor/network'
 import {fail, ok, type Result} from '@shared/result.js'
 import {QUEUE_STATUS, STATUS_KEY} from '@shared/schemas.js'
 import {admitAgainstLive, canApplyQueueActionToItem} from '@shared/queueActions.js'
@@ -13,8 +14,51 @@ declare const __CREELBOX_ANDROID_VERSION__: string
 
 const SETTINGS_STORAGE_KEY = 'creelbox:android:settings:v1'
 const QUEUE_STORAGE_KEY = 'creelbox:android:queue:v1'
+const SAF_FOLDER_STORAGE_KEY = 'creelbox:android:saf-folder:v1'
+const WIFI_ONLY_STORAGE_KEY = 'creelbox:android:wifi-only:v1'
 const openedLinkListeners = new Set<(url: string) => void>()
 const pendingIncomingUrls: string[] = []
+
+interface PersistedSafFolder {
+	treeUri: string
+	displayName: string
+}
+
+function readPersistedSafFolder(): PersistedSafFolder | null {
+	try {
+		const raw = window.localStorage.getItem(SAF_FOLDER_STORAGE_KEY)
+		if (!raw) return null
+		const parsed: unknown = JSON.parse(raw)
+		if (typeof parsed !== 'object' || parsed === null) return null
+		const rec = parsed as Record<string, unknown>
+		if (typeof rec.treeUri === 'string' && rec.treeUri.length > 0 && typeof rec.displayName === 'string') {
+			return {treeUri: rec.treeUri, displayName: rec.displayName}
+		}
+		return null
+	} catch {
+		return null
+	}
+}
+
+function savePersistedSafFolder(folder: PersistedSafFolder | null): void {
+	try {
+		if (!folder) {
+			window.localStorage.removeItem(SAF_FOLDER_STORAGE_KEY)
+			return
+		}
+		window.localStorage.setItem(SAF_FOLDER_STORAGE_KEY, JSON.stringify(folder))
+	} catch {
+		// Ignore quota errors
+	}
+}
+
+function isWifiOnlyEnabled(): boolean {
+	try {
+		return window.localStorage.getItem(WIFI_ONLY_STORAGE_KEY) === 'true'
+	} catch {
+		return false
+	}
+}
 
 function readPersistedQueue(): QueueItem[] {
 	try {
@@ -82,7 +126,9 @@ function savePersistedSettings(settings: AppSettings): void {
 function createNativeAndroidOverrides(baseApi: AppApi): AppApi {
 	const queueItems: QueueItem[] = readPersistedQueue()
 	const queueItemById = new Map<string, QueueItem>(queueItems.map(item => [item.id, item]))
+	let safFolder: PersistedSafFolder | null = readPersistedSafFolder()
 	let schedulerPaused = false
+	let pausedByNetwork = false
 	let activeItemId: string | null = null
 	let notifPrompted = false
 	let activeTransfer: Record<string, QueueTransferSample> = {}
@@ -152,6 +198,38 @@ function createNativeAndroidOverrides(baseApi: AppApi): AppApi {
 		}
 	})
 
+	void Network.addListener('networkStatusChange', status => {
+		if (!status.connected) {
+			if (activeItemId !== null || queueItems.some(item => item.status === QUEUE_STATUS.pending)) {
+				pausedByNetwork = true
+				for (const item of queueItems) {
+					if (item.status === QUEUE_STATUS.running) {
+						void CreelboxEngine.cancelJob({jobId: item.id})
+						setQueueItem({...item, status: QUEUE_STATUS.pausedActive, progressDetail: 'Waiting for internet connection…'})
+					} else if (item.status === QUEUE_STATUS.pending) {
+						setQueueItem({...item, status: QUEUE_STATUS.pausedHeld, progressDetail: 'Waiting for internet connection…'})
+					}
+				}
+			}
+			return
+		}
+		if (pausedByNetwork) {
+			void CreelboxEngine.getNetworkInfo()
+				.then(net => {
+					if (!net.connected) return
+					if (net.metered && isWifiOnlyEnabled()) return
+					pausedByNetwork = false
+					for (const item of queueItems) {
+						if (item.status === QUEUE_STATUS.pausedActive || item.status === QUEUE_STATUS.pausedHeld) {
+							setQueueItem({...item, status: QUEUE_STATUS.pending, progressDetail: null})
+						}
+					}
+					maybeStartNext()
+				})
+				.catch(() => undefined)
+		}
+	})
+
 	const maybeStartNext = (): void => {
 		if (activeItemId !== null || schedulerPaused) return
 		const next = queueItems.find(item => item.status === QUEUE_STATUS.pending)
@@ -161,6 +239,24 @@ function createNativeAndroidOverrides(baseApi: AppApi): AppApi {
 	}
 
 	const runNativeDownload = async (item: QueueItem): Promise<void> => {
+		try {
+			const net = await CreelboxEngine.getNetworkInfo()
+			if (!net.connected) {
+				pausedByNetwork = true
+				setQueueItem({...item, status: QUEUE_STATUS.pausedHeld, progressDetail: 'Waiting for internet connection…'})
+				if (activeItemId === item.id) activeItemId = null
+				return
+			}
+			if (net.metered && isWifiOnlyEnabled()) {
+				pausedByNetwork = true
+				setQueueItem({...item, status: QUEUE_STATUS.pausedHeld, progressDetail: 'Waiting for Wi-Fi (metered data paused)'})
+				if (activeItemId === item.id) activeItemId = null
+				return
+			}
+		} catch {
+			// Proceed if network probe fails
+		}
+
 		setQueueItem({...item, status: QUEUE_STATUS.running, progressPercent: 0, progressDetail: 'Starting yt-dlp…', lastStatus: {key: STATUS_KEY.startingYtdlp}, error: null})
 
 		try {
@@ -172,7 +268,7 @@ function createNativeAndroidOverrides(baseApi: AppApi): AppApi {
 			const audioOnly = job.kind === 'audio-convert' || (job.kind === 'ranged-format' && job.intent.kind === 'audio-only')
 			const formatSelector = job.kind === 'single-format' ? job.formatId : job.kind === 'audio-convert' ? (job.formatId ?? '') : job.kind === 'ranged-format' ? (job.formatSelector ?? '') : ''
 			const maxHeight = resolveMaxHeightFromJob(job)
-			const res = await CreelboxEngine.startDownload({jobId: item.id, url: item.url, formatSelector, audioOnly, subfolder: '', title: item.title, maxHeight})
+			const res = await CreelboxEngine.startDownload({jobId: item.id, url: item.url, formatSelector, audioOnly, subfolder: '', treeUri: safFolder?.treeUri, title: item.title, maxHeight})
 
 			delete activeTransfer[item.id]
 			emitTransfer()
@@ -192,9 +288,19 @@ function createNativeAndroidOverrides(baseApi: AppApi): AppApi {
 			}
 
 			const now = new Date().toISOString()
-			const savedPath = res.savedPath ?? res.savedUri ?? 'Downloads/Creelbox'
+			const outputLabel = safFolder?.displayName ?? 'Downloads/Creelbox'
+			const savedPath = res.savedPath ?? res.savedUri ?? outputLabel
 			const fileName = res.filename ?? `${latest.title}.mp4`
-			setQueueItem({...latest, status: QUEUE_STATUS.done, progressPercent: 100, progressDetail: null, lastStatus: {key: STATUS_KEY.complete}, finishedAt: now, outputDir: 'Downloads/Creelbox', artifacts: [{id: `${item.id}-media`, kind: 'media', path: savedPath, fileName, sizeBytes: res.fileSize, discoveredAt: now}]})
+			setQueueItem({
+				...latest,
+				status: QUEUE_STATUS.done,
+				progressPercent: 100,
+				progressDetail: null,
+				lastStatus: {key: STATUS_KEY.complete},
+				finishedAt: now,
+				outputDir: outputLabel,
+				artifacts: [{id: `${item.id}-media`, kind: 'media', path: res.savedUri ?? savedPath, fileName, sizeBytes: res.fileSize, discoveredAt: now}]
+			})
 		} catch (error) {
 			delete activeTransfer[item.id]
 			emitTransfer()
@@ -235,12 +341,8 @@ function createNativeAndroidOverrides(baseApi: AppApi): AppApi {
 		if (!baseRes.ok) return baseRes
 		const persisted = readPersistedSettings()
 		const persistedDir = persisted?.common?.defaultOutputDir
-		cachedSettings = {
-			...baseRes.data,
-			common: {...baseRes.data.common, ...(persisted?.common ?? {}), defaultOutputDir: persistedDir && persistedDir.length > 0 ? persistedDir : 'Downloads/Creelbox'},
-			playlist: {...baseRes.data.playlist, ...(persisted?.playlist ?? {})},
-			profiles: {...baseRes.data.profiles, ...(persisted?.profiles ?? {})}
-		}
+		const defaultDir = safFolder?.displayName ?? (persistedDir && persistedDir.length > 0 ? persistedDir : 'Downloads/Creelbox')
+		cachedSettings = {...baseRes.data, common: {...baseRes.data.common, ...(persisted?.common ?? {}), defaultOutputDir: defaultDir}, playlist: {...baseRes.data.playlist, ...(persisted?.playlist ?? {})}, profiles: {...baseRes.data.profiles, ...(persisted?.profiles ?? {})}}
 		return ok(cachedSettings)
 	}
 	// Prime cachedSettings eagerly so synchronous IntakeMockDeps.settings() always has Android defaults.
@@ -500,10 +602,28 @@ function createNativeAndroidOverrides(baseApi: AppApi): AppApi {
 				}
 			}
 		},
+		dialog: {
+			...baseApi.dialog,
+			chooseFolder: async () => {
+				const picked = await CreelboxEngine.chooseFolder()
+				if (picked.cancelled || !picked.treeUri) {
+					return ok({path: null})
+				}
+				const trimmedName = picked.displayName?.trim()
+				const displayName = trimmedName && trimmedName.length > 0 ? trimmedName : 'Selected Folder'
+				safFolder = {treeUri: picked.treeUri, displayName}
+				savePersistedSafFolder(safFolder)
+				return ok({path: displayName})
+			}
+		},
 		shell: {
 			...baseApi.shell,
-			openFolder: async () => {
-				const res = await CreelboxEngine.openDownloadsFolder()
+			openFolder: async (targetPath?: string) => {
+				if (targetPath && targetPath.startsWith('content://')) {
+					const res = await CreelboxEngine.openSavedUri({uri: targetPath})
+					return ok({opened: res.opened})
+				}
+				const res = await CreelboxEngine.openDownloadsFolder({treeUri: safFolder?.treeUri})
 				return ok({opened: res.opened})
 			},
 			openExternal: (url: string) => {

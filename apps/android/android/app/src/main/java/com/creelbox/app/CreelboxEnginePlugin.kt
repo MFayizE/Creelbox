@@ -1,6 +1,7 @@
 package com.creelbox.app
 
 import android.Manifest
+import android.app.Activity
 import android.app.DownloadManager
 import android.content.ContentValues
 import android.content.Context
@@ -13,8 +14,10 @@ import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
 import android.util.Log
+import androidx.activity.result.ActivityResult
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.documentfile.provider.DocumentFile
 import com.chaquo.python.PyObject
 import com.chaquo.python.Python
 import com.chaquo.python.android.AndroidPlatform
@@ -22,6 +25,7 @@ import com.getcapacitor.JSObject
 import com.getcapacitor.Plugin
 import com.getcapacitor.PluginCall
 import com.getcapacitor.PluginMethod
+import com.getcapacitor.annotation.ActivityCallback
 import com.getcapacitor.annotation.CapacitorPlugin
 import org.json.JSONObject
 import java.io.File
@@ -166,6 +170,7 @@ class CreelboxEnginePlugin : Plugin() {
         val formatSelector = call.getString("formatSelector") ?: ""
         val audioOnly = call.getBoolean("audioOnly", false) ?: false
         val subfolder = sanitizeSubfolder(call.getString("subfolder") ?: "")
+        val treeUri = call.getString("treeUri")?.trim()?.takeIf { it.isNotEmpty() }
         val displayTitle = call.getString("title")?.takeIf { it.isNotBlank() } ?: "Creelbox Download"
         val maxHeight: Int? = call.getInt("maxHeight")?.takeIf { it > 0 }
 
@@ -254,7 +259,16 @@ class CreelboxEnginePlugin : Plugin() {
                 }
 
                 val fileSize = finalStagedFile.length()
-                val saved = copyToPublicDownloads(finalStagedFile, filename, mimeType, subfolder)
+                val saved = if (treeUri != null) {
+                    try {
+                        copyToSafFolder(finalStagedFile, filename, mimeType, Uri.parse(treeUri))
+                    } catch (e: Exception) {
+                        Log.w(TAG, "SAF write failed for $treeUri, falling back to Downloads/Creelbox", e)
+                        copyToPublicDownloads(finalStagedFile, filename, mimeType, subfolder)
+                    }
+                } else {
+                    copyToPublicDownloads(finalStagedFile, filename, mimeType, subfolder)
+                }
                 CreelboxDownloadService.notifyFinished(context, displayTitle, saved.second)
 
                 call.resolve(JSObject().apply {
@@ -306,9 +320,63 @@ class CreelboxEnginePlugin : Plugin() {
     }
 
     @PluginMethod
+    fun chooseFolder(call: PluginCall) {
+        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT_TREE).apply {
+            addFlags(
+                Intent.FLAG_GRANT_READ_URI_PERMISSION or
+                    Intent.FLAG_GRANT_WRITE_URI_PERMISSION or
+                    Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION or
+                    Intent.FLAG_GRANT_PREFIX_URI_PERMISSION
+            )
+        }
+        startActivityForResult(call, intent, "handleFolderPicked")
+    }
+
+    @ActivityCallback
+    private fun handleFolderPicked(call: PluginCall?, result: ActivityResult) {
+        if (call == null) return
+        if (result.resultCode != Activity.RESULT_OK) {
+            call.resolve(JSObject().apply { put("cancelled", true) })
+            return
+        }
+        val uri = result.data?.data
+        if (uri == null) {
+            call.resolve(JSObject().apply { put("cancelled", true) })
+            return
+        }
+        try {
+            val flags = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+            context.contentResolver.takePersistableUriPermission(uri, flags)
+        } catch (e: SecurityException) {
+            Log.w(TAG, "Could not persist SAF folder permission for $uri", e)
+        }
+        val doc = DocumentFile.fromTreeUri(context, uri)
+        val displayName = doc?.name?.takeIf { it.isNotBlank() }
+            ?: uri.lastPathSegment?.substringAfter(':')?.takeIf { it.isNotBlank() }
+            ?: "Selected Folder"
+        call.resolve(JSObject().apply {
+            put("cancelled", false)
+            put("treeUri", uri.toString())
+            put("displayName", displayName)
+        })
+    }
+
+    @PluginMethod
     fun openDownloadsFolder(call: PluginCall) {
+        val treeUri = call.getString("treeUri")?.trim()?.takeIf { it.isNotEmpty() }
         activity.runOnUiThread {
             try {
+                if (treeUri != null) {
+                    val intent = Intent(Intent.ACTION_VIEW).apply {
+                        setDataAndType(Uri.parse(treeUri), "vnd.android.document/directory")
+                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+                    }
+                    if (intent.resolveActivity(context.packageManager) != null) {
+                        context.startActivity(intent)
+                        call.resolve(JSObject().apply { put("opened", true) })
+                        return@runOnUiThread
+                    }
+                }
                 val intent = Intent(DownloadManager.ACTION_VIEW_DOWNLOADS).apply {
                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 }
@@ -349,6 +417,27 @@ class CreelboxEnginePlugin : Plugin() {
             .replace(Regex("[\\\\:*?\"<>|]"), "_")
             .trim('/')
         return if (cleaned.isEmpty()) "Creelbox" else "Creelbox/$cleaned"
+    }
+
+    private fun copyToSafFolder(
+        source: File,
+        filename: String,
+        mimeType: String,
+        treeUri: Uri
+    ): Pair<String, String> {
+        val rootDoc = DocumentFile.fromTreeUri(context, treeUri)
+            ?: throw IllegalStateException("Selected SAF folder is no longer accessible")
+        val targetDoc = rootDoc.createFile(mimeType, filename)
+            ?: throw IllegalStateException("Could not create $filename in selected folder")
+        val out = context.contentResolver.openOutputStream(targetDoc.uri)
+            ?: throw IllegalStateException("Could not open SAF output stream")
+        out.use { stream ->
+            FileInputStream(source).use { input ->
+                input.copyTo(stream, bufferSize = 64 * 1024)
+            }
+        }
+        val folderName = rootDoc.name?.takeIf { it.isNotBlank() } ?: "Selected Folder"
+        return targetDoc.uri.toString() to "$folderName/$filename"
     }
 
     private fun copyToPublicDownloads(

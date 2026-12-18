@@ -36,10 +36,11 @@ export interface CreelboxEnginePlugin {
 	warmUp(): Promise<NativeWarmUpResult>
 	requestNotificationPermission(): Promise<{granted: boolean; requested?: boolean}>
 	getNetworkInfo(): Promise<{connected: boolean; metered: boolean}>
+	chooseFolder(): Promise<{cancelled: boolean; treeUri?: string; displayName?: string}>
 	probe(options: {url: string; playlistMode?: string; jobId?: string}): Promise<{json: string}>
-	startDownload(options: {jobId: string; url: string; formatSelector?: string; audioOnly?: boolean; subfolder?: string; title?: string; maxHeight?: number}): Promise<NativeDownloadResult>
+	startDownload(options: {jobId: string; url: string; formatSelector?: string; audioOnly?: boolean; subfolder?: string; treeUri?: string; title?: string; maxHeight?: number}): Promise<NativeDownloadResult>
 	cancelJob(options: {jobId: string}): Promise<void>
-	openDownloadsFolder(): Promise<{opened: boolean}>
+	openDownloadsFolder(options?: {treeUri?: string}): Promise<{opened: boolean}>
 	openSavedUri(options: {uri: string; mimeType?: string}): Promise<{opened: boolean}>
 	addListener(eventName: 'downloadProgress', listenerFunc: (event: NativeDownloadProgressEvent) => void): Promise<PluginListenerHandle>
 	addListener(eventName: 'fgsTimeout', listenerFunc: (event: {timedOut: boolean}) => void): Promise<PluginListenerHandle>

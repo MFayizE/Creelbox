@@ -87,6 +87,14 @@ html[data-platform='android'] *::-webkit-scrollbar {
 	html[data-platform='android'] select {
 		font-size: 16px;
 	}
+
+	/* Constrain dialogs to viewport width and safe-area height on small phones */
+	html[data-platform='android'] [data-slot='dialog-content'] {
+		max-width: calc(100vw - 24px);
+		max-height: calc(100dvh - var(--inset-top) - var(--inset-bottom) - 32px);
+		overflow-y: auto;
+		overflow-x: hidden;
+	}
 }
 
 /* Tablet reading measure */
