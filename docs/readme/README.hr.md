@@ -10,9 +10,9 @@
 
 **Bez oglasa. Bez korisničkih računa. Bez dodatne prodaje. Ništa ne napušta vaše računalo osim samog preuzimanja.**
 
-[![Izdanje](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Izgradnja](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![Web stranica](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![Platforme](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Licencija](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Jezici](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![Izdanje](https://img.shields.io/github/v/release/MFayizE/creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/creelbox/releases/latest) [![Izgradnja](https://img.shields.io/github/actions/workflow/status/MFayizE/creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/creelbox/actions/workflows/release.yml) [![Web stranica](https://img.shields.io/badge/Website-creelbox-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox/) ![Platforme](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Licencija](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Jezici](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**Web stranica ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ Instalirajte Creelbox**](#install) &nbsp;·&nbsp; [Istražite zaslone](#the-four-screens) &nbsp;·&nbsp; [Izgradite iz izvornog koda](#under-the-hood) &nbsp;·&nbsp; [Prijavite problem](https://github.com/MFayizE/Creelbox/issues)
+[**Web stranica ↗**](https://mfayize.github.io/creelbox/) &nbsp;·&nbsp; [**↓ Instalirajte Creelbox**](#install) &nbsp;·&nbsp; [Istražite zaslone](#the-four-screens) &nbsp;·&nbsp; [Izgradite iz izvornog koda](#under-the-hood) &nbsp;·&nbsp; [Prijavite problem](https://github.com/MFayizE/creelbox/issues)
 
 <img src="../../build/banners/hr-689ce8877d.jpg" alt="Creelbox: zaslon za URL s poveznicom spremnom za preuzimanje, uz ugrađeni preglednik." width="1200" />
 
@@ -130,10 +130,10 @@ Creelbox preuzima s **YouTubea** i **više od 2000 drugih web-mjesta za video, z
 
 | Platforma | Preuzimanje | Napomene |
 | :--- | :--- | :--- |
-| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Standardni NSIS instalacijski program (`Setup.exe`) ili prijenosni (`Portable.exe`) bez instalacije. |
-| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Povucite u `Applications` (Apple Silicon i Intel) ili instalirajte putem Homebrew caska. |
-| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), Flatpak paket ili prijenosna `.tar.gz` arhiva. |
-| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**Preuzmite najnovije izdanje**](https://github.com/MFayizE/Creelbox/releases/latest) |
+| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Standardni NSIS instalacijski program (`Setup.exe`) ili prijenosni (`Portable.exe`) bez instalacije. |
+| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Povucite u `Applications` (Apple Silicon i Intel) ili instalirajte putem Homebrew caska. |
+| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), Flatpak paket ili prijenosna `.tar.gz` arhiva. |
+| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/SHA256SUMS) | [**Preuzmite najnovije izdanje**](https://github.com/MFayizE/creelbox/releases/latest) |
 
 <details>
 <summary><strong>Naredbe za Homebrew i jednoredni instalacijski program u ljusci</strong></summary>
@@ -145,10 +145,10 @@ Creelbox preuzima s **YouTubea** i **više od 2000 drugih web-mjesta za video, z
 brew install --cask MFayizE/creelbox/creelbox
 
 # Linux — AppImage
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --appimage
 
 # Linux — Flatpak
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
 Skripta za instalaciju odabire odgovarajuću verziju za vaše računalo i dodaje je u vaš PATH.
@@ -263,7 +263,7 @@ chmod +x Creelbox-linux-x64.AppImage
 
 1. **Pregledajte zapisnik retka:** Na zaslonu *Preuzimanja* odaberite neuspjelu stavku i otvorite karticu **Zapisnici** u desnom inspektoru da biste vidjeli točnu poruku mehanizma.
 2. **Spremite datoteku s dijagnostikom:** Idite na *Postavke → Ponašanje → Spremi datoteku s dijagnostikom* kako biste zapakirali verzije i nedavne zapisnike bez putanje vaše korisničke mape.
-3. **Otvorite prijavu problema:** Priložite taj paket na [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) kako bismo ga mogli brzo reproducirati i ispraviti.
+3. **Otvorite prijavu problema:** Priložite taj paket na [GitHub Issues](https://github.com/MFayizE/creelbox/issues) kako bismo ga mogli brzo reproducirati i ispraviti.
 
 <details>
 <summary><strong>Pokretanje iz terminala za detaljne zapisnike pokretanja (<code>--enable-logging --v=1</code>)</strong></summary>
@@ -354,7 +354,7 @@ sudo apt install -y xvfb
 ### Kloniranje i pokretanje
 
 ```bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -381,7 +381,7 @@ Prijave grešaka, prijevodi (50 jezika), dorade sučelja i pull zahtjevi su dobr
 
 Creelbox je višenamjenski alat za stolna računala za osobnu upotrebu. Što njime preuzimate i imate li na to pravo, pitanje je na koje sami odgovarate — uključujući uvjete web-mjesta i zakone o autorskim pravima ondje gdje živite. Nemojte ga koristiti za kopiranje ili distribuciju djela na koja nemate pravo; autori ne prihvaćaju nikakvu odgovornost za zlouporabu.
 
-Objavljeno pod licencijom [**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) — besplatno, otvorenog koda i vaše zauvijek. Creelbox je započeo kao fork GPLv3 projekta Antonija Orionusa, čije obavijesti o autorskim pravima ostaju u datotekama `LICENSE` i `THIRD_PARTY_NOTICES.txt` kako ta licencija zahtijeva; Creelbox nije taj projekt, ne nosi nijedno njegovo brendiranje te ga njegov autor niti podržava niti održava. Greške iz ovog projekta pripadaju u [ovaj repozitorij](https://github.com/MFayizE/Creelbox/issues).
+Objavljeno pod licencijom [**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) — besplatno, otvorenog koda i vaše zauvijek. Creelbox je započeo kao fork GPLv3 projekta Antonija Orionusa, čije obavijesti o autorskim pravima ostaju u datotekama `LICENSE` i `THIRD_PARTY_NOTICES.txt` kako ta licencija zahtijeva; Creelbox nije taj projekt, ne nosi nijedno njegovo brendiranje te ga njegov autor niti podržava niti održava. Greške iz ovog projekta pripadaju u [ovaj repozitorij](https://github.com/MFayizE/creelbox/issues).
 
 ---
 
@@ -395,6 +395,6 @@ Objavljeno pod licencijom [**GNU General Public License v3.0 or later (GPLv3)**]
 
 GPLv3 · Izradio <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ Natrag na vrh</a>
 
-<sub>Zadnje ažuriranje: 2026-12-15.</sub>
+<sub>Zadnje ažuriranje: 2026-12-18.</sub>
 
 </div>

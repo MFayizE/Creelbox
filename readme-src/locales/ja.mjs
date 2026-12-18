@@ -63,7 +63,7 @@ sudo apt install -y xvfb
 ### クローンと実行
 
 \`\`\`bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -211,7 +211,7 @@ cta_latest: "↓ Creelbox をインストール",
   faq_q8: "これは合法ですか？",
   faq_a8: "権利を持つコンテンツをダウンロードすることは合法です。権利を持たないものをダウンロードすることは違法であり、ツールによってそれが変わることはありません。以下の利用規約を参照してください。",
   trouble_h2: "問題が発生した場合",
-  trouble_intro: "1. **行のログを検査する:** 「ダウンロード」画面で失敗した項目を選択し、右側のインスペクターの「ログ」タブを開いて、エンジンの正確なメッセージを確認してください。\n2. **診断ファイルを保存する:** 「設定 → 動作 → 診断情報を保存」から、ユーザーフォルダーのパスを削除した状態でバージョンと最近のログをバンドルしてください。\n3. **問題を報告する:** そのバンドルを [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) に添付してください。迅速に再現・修正します。",
+  trouble_intro: "1. **行のログを検査する:** 「ダウンロード」画面で失敗した項目を選択し、右側のインスペクターの「ログ」タブを開いて、エンジンの正確なメッセージを確認してください。\n2. **診断ファイルを保存する:** 「設定 → 動作 → 診断情報を保存」から、ユーザーフォルダーのパスを削除した状態でバージョンと最近のログをバンドルしてください。\n3. **問題を報告する:** そのバンドルを [GitHub Issues](https://github.com/MFayizE/creelbox/issues) に添付してください。迅速に再現・修正します。",
   trouble_terminal_summary: "詳細な起動ログを確認するにはターミナルから起動してください (<code>--enable-logging --v=1</code>)",
   trouble_logs_note: "生成されたファイルまたはターミナルの出力を問題報告に添付してください。",
   tech_h2: "技術詳細",
@@ -221,7 +221,7 @@ cta_latest: "↓ Creelbox をインストール",
   tos_h2: "利用規約とライセンス",
   tos_note: "Creelbox は個人的な使用を目的とした汎用デスクトップツールです。ダウンロードするコンテンツ、およびその権利の有無については、サイトの利用規約や居住地の著作権法を含め、ユーザー自身の責任で判断してください。権利を持たない作品のコピーや再配布には使用しないでください。開発者は誤用に対して一切の責任を負いません。",
   license_h2: "ライセンス",
-  license_note: "[**GNU General Public License v3.0 or later (GPLv3)**](LICENSE) の下でリリースされています。無料・オープンソースであり、ずっと使い続けられます。Creelbox は Antonio Orionus 氏による GPLv3 プロジェクトのフォークとして始まりました。同氏の著作権表示はライセンスの要求に従い `LICENSE` および `THIRD_PARTY_NOTICES.txt` に保持されています。Creelbox はそのプロジェクトとは別物であり、ブランドを継承しておらず、作者による推奨やサポートも受けていません。バグ報告は [このリポジトリ](https://github.com/MFayizE/Creelbox/issues) までお願いします。",
+  license_note: "[**GNU General Public License v3.0 or later (GPLv3)**](LICENSE) の下でリリースされています。無料・オープンソースであり、ずっと使い続けられます。Creelbox は Antonio Orionus 氏による GPLv3 プロジェクトのフォークとして始まりました。同氏の著作権表示はライセンスの要求に従い `LICENSE` および `THIRD_PARTY_NOTICES.txt` に保持されています。Creelbox はそのプロジェクトとは別物であり、ブランドを継承しておらず、作者による推奨やサポートも受けていません。バグ報告は [このリポジトリ](https://github.com/MFayizE/creelbox/issues) までお願いします。",
   back_to_top: "↑ トップへ戻る",
   footer_credit: "GPLv3 · <a href=\"https://github.com/MFayizE\">@MFayizE</a> により制作",
 };

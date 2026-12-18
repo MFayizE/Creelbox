@@ -10,9 +10,9 @@
 
 **ማስታወቂያ የለም። መለያ የለም። ተጨማሪ ሽያጭ የለም። ከማውረዱ በስተቀር ምንም ነገር ከኮምፒውተርዎ አይወጣም።**
 
-[![ስሪት](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![ግንባታ](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![ድር ጣቢያ](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![መድረኮች](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![ፈቃድ](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![ቋንቋዎች](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![ስሪት](https://img.shields.io/github/v/release/MFayizE/creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/creelbox/releases/latest) [![ግንባታ](https://img.shields.io/github/actions/workflow/status/MFayizE/creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/creelbox/actions/workflows/release.yml) [![ድር ጣቢያ](https://img.shields.io/badge/Website-creelbox-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox/) ![መድረኮች](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![ፈቃድ](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![ቋንቋዎች](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**ድር ጣቢያ ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ Creelboxን ይጫኑ**](#install) &nbsp;·&nbsp; [ማያ ገጾቹን ያስሱ](#the-four-screens) &nbsp;·&nbsp; [ከምንጭ ይገንቡ](#under-the-hood) &nbsp;·&nbsp; [ችግር ሪፖርት ያድርጉ](https://github.com/MFayizE/Creelbox/issues)
+[**ድር ጣቢያ ↗**](https://mfayize.github.io/creelbox/) &nbsp;·&nbsp; [**↓ Creelboxን ይጫኑ**](#install) &nbsp;·&nbsp; [ማያ ገጾቹን ያስሱ](#the-four-screens) &nbsp;·&nbsp; [ከምንጭ ይገንቡ](#under-the-hood) &nbsp;·&nbsp; [ችግር ሪፖርት ያድርጉ](https://github.com/MFayizE/creelbox/issues)
 
 <img src="../../build/banners/am-2a7a7759ec.jpg" alt="Creelbox፡ አገናኝ ለመውረድ ዝግጁ የሆነበት የዩአርኤል ማያ ገጽ፣ አብሮ ከተሰራው አሳሽ ጎን።" width="1200" />
 
@@ -130,10 +130,10 @@ Creelbox ከ**YouTube** እና **2,000+ ሌሎች የቪዲዮ፣ የድምጽ �
 
 | ሥርዓተ ክወና | አውርድ | ማስታወሻዎች |
 | :--- | :--- | :--- |
-| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | መደበኛ NSIS ጫኝ (`Setup.exe`) ወይም ጫኝ-አልባ ተንቀሳቃሽ (`.exe`)። |
-| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | ወደ `Applications` ይጎትቱ (Apple Silicon & Intel)፣ ወይም በ Homebrew cask በኩል ይጫኑ። |
-| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`)፣ Flatpak ጥቅል፣ ወይም ተንቀሳቃሽ `.tar.gz` መዝገብ። |
-| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**የቅርብ ጊዜውን ስሪት ያግኙ**](https://github.com/MFayizE/Creelbox/releases/latest) |
+| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | መደበኛ NSIS ጫኝ (`Setup.exe`) ወይም ጫኝ-አልባ ተንቀሳቃሽ (`.exe`)። |
+| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | ወደ `Applications` ይጎትቱ (Apple Silicon & Intel)፣ ወይም በ Homebrew cask በኩል ይጫኑ። |
+| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`)፣ Flatpak ጥቅል፣ ወይም ተንቀሳቃሽ `.tar.gz` መዝገብ። |
+| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/SHA256SUMS) | [**የቅርብ ጊዜውን ስሪት ያግኙ**](https://github.com/MFayizE/creelbox/releases/latest) |
 
 <details>
 <summary><strong>Homebrew እና የአንድ መስመር ሼል ጫኝ ትዕዛዞች</strong></summary>
@@ -145,10 +145,10 @@ Creelbox ከ**YouTube** እና **2,000+ ሌሎች የቪዲዮ፣ የድምጽ �
 brew install --cask MFayizE/creelbox/creelbox
 
 # Linux — AppImage
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --appimage
 
 # Linux — Flatpak
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
 የጫኝ ስክሪፕቱ ለማሽንዎ ትክክለኛውን ግንባታ ይመርጣል እና በ PATHዎ ላይ ያስቀምጠዋል።
@@ -263,7 +263,7 @@ chmod +x Creelbox-linux-x64.AppImage
 
 1. **የረድፍ ምዝግብ ማስታወሻውን ይመርምሩ:** በማውረዶች ማያ ገጽ ላይ፣ ያልተሳካውን ንጥል ይምረጡ እና ትክክለኛውን የማውረጃ ሞተር መልእክት ለማየት በቀኝ በኩል ባለው መርማሪ ውስጥ ያለውን **ምዝግብ ማስታወሻዎች** ትር ይክፈቱ።
 2. **የምርመራ ፋይል ያስቀምጡ:** ስሪቶችን እና የቅርብ ጊዜ ምዝግብ ማስታወሻዎችን የተጠቃሚ አቃፊ መንገድዎ ተወግዶ ለመሰብሰብ ወደ *ቅንብሮች → ባህሪ → ምርመራዎችን አስቀምጥ* ይሂዱ።
-3. **ችግር ይክፈቱ:** በፍጥነት መባዛት እና ማስተካከል እንድንችል ያንን ጥቅል በ [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) ላይ ያያይዙ።
+3. **ችግር ይክፈቱ:** በፍጥነት መባዛት እና ማስተካከል እንድንችል ያንን ጥቅል በ [GitHub Issues](https://github.com/MFayizE/creelbox/issues) ላይ ያያይዙ።
 
 <details>
 <summary><strong>ለዝርዝር ማስጀመሪያ ምዝግብ ማስታወሻዎች ከተርሚናል ያስጀምሩ (<code>--enable-logging --v=1</code>)</strong></summary>
@@ -354,7 +354,7 @@ sudo apt install -y xvfb
 ### Clone &amp; አሂድ
 
 ```bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -381,7 +381,7 @@ bun run dist:win     # በሚደገፍ አስተናጋጅ ላይ ሲሮጥ የ W
 
 Creelbox ለግል ጥቅም የሚውል ሁለገብ የዴስክቶፕ መሳሪያ ነው። በእሱ የሚያወርዱት ነገር፣ እና የማውረድ መብት እንዳለዎት፣ የእርስዎ መልስ ነው — የጣቢያ ደንቦችን እና የሚኖሩበትን የቅጂ መብት ህግ ጨምሮ። መብት የሌለዎትን ስራ ለመቅዳት ወይም እንደገና ለማሰራጨት አይጠቀሙበት፤ ደራሲዎቹ ለተሳሳተ አጠቃቀም ምንም አይነት ሃላፊነት አይወስዱም።
 
-በ [**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) ስር የተለቀቀ — ነፃ፣ ክፍት ምንጭ እና የእርስዎ ነው። Creelbox የጀመረው በአንቶኒዮ ኦሪዮነስ የ GPLv3 ፕሮጀክት ፎርክ ሆኖ ነው፣ የእሱ የቅጂ መብት ማስታወቂያዎች ያ ፈቃድ እንደሚጠይቀው በ `LICENSE` እና `THIRD_PARTY_NOTICES.txt` ውስጥ ይቆያሉ፤ Creelbox ያ ፕሮጀክት አይደለም፣ ምንም አይነት የምርት ስሙን አይይዝም፣ እና በደራሲው አልተደገፈም ወይም አልተረዳም። እዚህ ያሉ ሳንካዎች [በዚህ ማከማቻ](https://github.com/MFayizE/Creelbox/issues) ውስጥ መቅረብ አለባቸው።
+በ [**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) ስር የተለቀቀ — ነፃ፣ ክፍት ምንጭ እና የእርስዎ ነው። Creelbox የጀመረው በአንቶኒዮ ኦሪዮነስ የ GPLv3 ፕሮጀክት ፎርክ ሆኖ ነው፣ የእሱ የቅጂ መብት ማስታወቂያዎች ያ ፈቃድ እንደሚጠይቀው በ `LICENSE` እና `THIRD_PARTY_NOTICES.txt` ውስጥ ይቆያሉ፤ Creelbox ያ ፕሮጀክት አይደለም፣ ምንም አይነት የምርት ስሙን አይይዝም፣ እና በደራሲው አልተደገፈም ወይም አልተረዳም። እዚህ ያሉ ሳንካዎች [በዚህ ማከማቻ](https://github.com/MFayizE/creelbox/issues) ውስጥ መቅረብ አለባቸው።
 
 ---
 
@@ -395,6 +395,6 @@ Creelbox ለግል ጥቅም የሚውል ሁለገብ የዴስክቶፕ መሳ
 
 GPLv3 · የተገነባው በ <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ ወደ ላይ ተመለስ</a>
 
-<sub>መጨረሻ የተዘመነው፦ 2026-12-15።</sub>
+<sub>መጨረሻ የተዘመነው፦ 2026-12-18።</sub>
 
 </div>

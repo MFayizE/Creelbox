@@ -27,15 +27,15 @@
 		"ytdlp",
 		"zero-dependencies"
 	],
-	"homepage": "https://github.com/MFayizE/Creelbox/tree/main/packages/ytdlp-errors#readme",
+	"homepage": "https://github.com/MFayizE/creelbox/tree/main/packages/ytdlp-errors#readme",
 	"bugs": {
-		"url": "https://github.com/MFayizE/Creelbox/issues"
+		"url": "https://github.com/MFayizE/creelbox/issues"
 	},
 	"license": "MIT",
 	"author": "Antonio Orionus",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/MFayizE/Creelbox.git",
+		"url": "git+https://github.com/MFayizE/creelbox.git",
 		"directory": "packages/ytdlp-errors"
 	},
 	"files": [

@@ -10,9 +10,9 @@
 
 **ไม่มีโฆษณา ไม่มีบัญชีผู้ใช้ ไม่มีการขายพ่วง ไม่มีอะไรออกจากเครื่องของคุณนอกจากตัวไฟล์ที่ดาวน์โหลด**
 
-[![รุ่น](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![บิลด์](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![เว็บไซต์](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![แพลตฟอร์ม](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![สัญญาอนุญาต](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![ภาษา](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![รุ่น](https://img.shields.io/github/v/release/MFayizE/creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/creelbox/releases/latest) [![บิลด์](https://img.shields.io/github/actions/workflow/status/MFayizE/creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/creelbox/actions/workflows/release.yml) [![เว็บไซต์](https://img.shields.io/badge/Website-creelbox-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox/) ![แพลตฟอร์ม](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![สัญญาอนุญาต](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![ภาษา](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**เว็บไซต์ ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ ติดตั้ง Creelbox**](#install) &nbsp;·&nbsp; [สำรวจหน้าจอต่างๆ](#the-four-screens) &nbsp;·&nbsp; [บิลด์จากซอร์ส](#under-the-hood) &nbsp;·&nbsp; [รายงานปัญหา](https://github.com/MFayizE/Creelbox/issues)
+[**เว็บไซต์ ↗**](https://mfayize.github.io/creelbox/) &nbsp;·&nbsp; [**↓ ติดตั้ง Creelbox**](#install) &nbsp;·&nbsp; [สำรวจหน้าจอต่างๆ](#the-four-screens) &nbsp;·&nbsp; [บิลด์จากซอร์ส](#under-the-hood) &nbsp;·&nbsp; [รายงานปัญหา](https://github.com/MFayizE/creelbox/issues)
 
 <img src="../../build/banners/th-b7f19dcd08.jpg" alt="Creelbox: หน้าจอ URL พร้อมลิงก์ที่พร้อมดาวน์โหลด อยู่ข้างเบราว์เซอร์ในตัว" width="1200" />
 
@@ -130,10 +130,10 @@ Creelbox ดาวน์โหลดจาก **YouTube** และ **เว็�
 
 | แพลตฟอร์ม | ดาวน์โหลด | หมายเหตุ |
 | :--- | :--- | :--- |
-| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | ตัวติดตั้ง NSIS มาตรฐาน (`Setup.exe`) หรือแบบ Portable ไม่ต้องติดตั้ง (`.exe`) |
-| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | ลากไปที่ `Applications` (Apple Silicon & Intel) หรือติดตั้งผ่าน Homebrew cask |
-| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), บันเดิล Flatpak หรือไฟล์เก็บถาวร `.tar.gz` แบบพกพา |
-| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**รับรุ่นล่าสุด**](https://github.com/MFayizE/Creelbox/releases/latest) |
+| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | ตัวติดตั้ง NSIS มาตรฐาน (`Setup.exe`) หรือแบบ Portable ไม่ต้องติดตั้ง (`.exe`) |
+| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | ลากไปที่ `Applications` (Apple Silicon & Intel) หรือติดตั้งผ่าน Homebrew cask |
+| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), บันเดิล Flatpak หรือไฟล์เก็บถาวร `.tar.gz` แบบพกพา |
+| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/SHA256SUMS) | [**รับรุ่นล่าสุด**](https://github.com/MFayizE/creelbox/releases/latest) |
 
 <details>
 <summary><strong>คำสั่ง Homebrew และตัวติดตั้งแบบบรรทัดเดียว</strong></summary>
@@ -145,10 +145,10 @@ Creelbox ดาวน์โหลดจาก **YouTube** และ **เว็�
 brew install --cask MFayizE/creelbox/creelbox
 
 # Linux — AppImage
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --appimage
 
 # Linux — Flatpak
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
 สคริปต์ตัวติดตั้งจะเลือกบิลด์ที่เหมาะสมสำหรับเครื่องของคุณและเพิ่มลงใน PATH ของคุณ
@@ -263,7 +263,7 @@ chmod +x Creelbox-linux-x64.AppImage
 
 1. **ตรวจสอบบันทึกของแถว:** บนหน้าจอ *ดาวน์โหลด* ให้เลือกรายการที่ล้มเหลวและเปิดแท็บ **บันทึก (Logs)** ในตัวตรวจสอบด้านขวาเพื่อดูข้อความจากตัวช่วยดาวน์โหลดที่แน่นอน
 2. **บันทึกไฟล์การวินิจฉัย:** ไปที่ *การตั้งค่า → พฤติกรรม → บันทึกการวินิจฉัย* เพื่อรวมเวอร์ชันและบันทึกล่าสุดโดยลบเส้นทางโฟลเดอร์ผู้ใช้ของคุณออก
-3. **เปิดปัญหา:** แนบบันเดิลนั้นบน [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) เพื่อให้เราสามารถทำซ้ำและแก้ไขได้อย่างรวดเร็ว
+3. **เปิดปัญหา:** แนบบันเดิลนั้นบน [GitHub Issues](https://github.com/MFayizE/creelbox/issues) เพื่อให้เราสามารถทำซ้ำและแก้ไขได้อย่างรวดเร็ว
 
 <details>
 <summary><strong>เปิดจากเทอร์มินัลเพื่อดูบันทึกการเริ่มต้นแบบละเอียด (<code>--enable-logging --v=1</code>)</strong></summary>
@@ -354,7 +354,7 @@ sudo apt install -y xvfb
 ### โคลน & รัน
 
 ```bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -381,7 +381,7 @@ bun run dist:win     # แพ็กเกจเป้าหมาย Windows เ
 
 Creelbox เป็นเครื่องมือเดสก์ท็อปอเนกประสงค์สำหรับการใช้งานส่วนตัว สิ่งที่คุณดาวน์โหลดด้วยเครื่องมือนี้ และไม่ว่าคุณจะมีสิทธิ์หรือไม่ เป็นสิ่งที่คุณต้องรับผิดชอบเอง รวมถึงข้อกำหนดของเว็บไซต์และกฎหมายลิขสิทธิ์ในที่ที่คุณอาศัยอยู่ อย่าใช้เพื่อคัดลอกหรือเผยแพร่งานที่คุณไม่มีสิทธิ์ ผู้เขียนไม่รับผิดชอบต่อการใช้งานในทางที่ผิด
 
-เผยแพร่ภายใต้ [**GNU General Public License v3.0 หรือใหม่กว่า (GPLv3)**](../../LICENSE) — ฟรี โอเพนซอร์ส และเป็นของคุณ Creelbox เริ่มต้นจากการเป็น fork ของโครงการ GPLv3 โดย Antonio Orionus ซึ่งประกาศลิขสิทธิ์ยังคงอยู่ใน `LICENSE` และ `THIRD_PARTY_NOTICES.txt` ตามที่ใบอนุญาตกำหนด Creelbox ไม่ใช่โครงการนั้น ไม่มีการสร้างแบรนด์ของโครงการนั้น และไม่ได้รับการรับรองหรือสนับสนุนโดยผู้เขียนโครงการนั้น ข้อผิดพลาดที่นี่ให้รายงานใน [ที่เก็บนี้](https://github.com/MFayizE/Creelbox/issues)
+เผยแพร่ภายใต้ [**GNU General Public License v3.0 หรือใหม่กว่า (GPLv3)**](../../LICENSE) — ฟรี โอเพนซอร์ส และเป็นของคุณ Creelbox เริ่มต้นจากการเป็น fork ของโครงการ GPLv3 โดย Antonio Orionus ซึ่งประกาศลิขสิทธิ์ยังคงอยู่ใน `LICENSE` และ `THIRD_PARTY_NOTICES.txt` ตามที่ใบอนุญาตกำหนด Creelbox ไม่ใช่โครงการนั้น ไม่มีการสร้างแบรนด์ของโครงการนั้น และไม่ได้รับการรับรองหรือสนับสนุนโดยผู้เขียนโครงการนั้น ข้อผิดพลาดที่นี่ให้รายงานใน [ที่เก็บนี้](https://github.com/MFayizE/creelbox/issues)
 
 ---
 
@@ -395,6 +395,6 @@ Creelbox เป็นเครื่องมือเดสก์ท็อป�
 
 GPLv3 · สร้างโดย <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ กลับไปด้านบน</a>
 
-<sub>อัปเดตล่าสุด: 2026-12-15.</sub>
+<sub>อัปเดตล่าสุด: 2026-12-18.</sub>
 
 </div>

@@ -63,7 +63,7 @@ sudo apt install -y xvfb
 ### Klonlash va ishga tushirish
 
 \`\`\`bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -211,7 +211,7 @@ cta_latest: "↓ Creelbox'ni o'rnating",
   faq_q8: "Bu qonuniymi?",
   faq_a8: "Olish huquqingiz bor narsani yuklab olish qonuniy. Huquqingiz bo'lmagan narsani yuklab olish esa yo'q, va hech bir vosita buni o'zgartirmaydi. Quyidagi shartlarga qarang.",
   trouble_h2: "Xatolik yuz berganda",
-  trouble_intro: "1. **Qator jurnalini tekshiring:** *Yuklamalar* ekranida muvaffaqiyatsiz elementni tanlang va mexanizmning aniq xabarini ko'rish uchun o'ng tomondagi inspektorda **Jurnallar** varag'ini oching.\n2. **Diagnostika faylini saqlang:** Versiyalar va oxirgi jurnallarni foydalanuvchi papkasi yo'lisiz bitta faylga jamlash uchun *Sozlamalar → Xatti-harakat → Diagnostika faylini saqlash* ga o'ting.\n3. **Issue oching:** Muammoni tezroq takrorlab tuzatishimiz uchun o'sha faylni [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) ga biriktiring.",
+  trouble_intro: "1. **Qator jurnalini tekshiring:** *Yuklamalar* ekranida muvaffaqiyatsiz elementni tanlang va mexanizmning aniq xabarini ko'rish uchun o'ng tomondagi inspektorda **Jurnallar** varag'ini oching.\n2. **Diagnostika faylini saqlang:** Versiyalar va oxirgi jurnallarni foydalanuvchi papkasi yo'lisiz bitta faylga jamlash uchun *Sozlamalar → Xatti-harakat → Diagnostika faylini saqlash* ga o'ting.\n3. **Issue oching:** Muammoni tezroq takrorlab tuzatishimiz uchun o'sha faylni [GitHub Issues](https://github.com/MFayizE/creelbox/issues) ga biriktiring.",
   trouble_terminal_summary: "Batafsil ishga tushish jurnallari uchun terminaldan ishga tushiring (<code>--enable-logging --v=1</code>)",
   trouble_logs_note: "Yaratilgan fayl yoki terminal natijasini muammo haqidagi xabaringizga biriktiring.",
   tech_h2: "Texnik tafsilotlar",
@@ -221,7 +221,7 @@ cta_latest: "↓ Creelbox'ni o'rnating",
   tos_h2: "Foydalanish shartlari va litsenziya",
   tos_note: "Creelbox — shaxsiy foydalanish uchun umumiy maqsadli desktop vosita. U bilan nima yuklab olishingiz va bunga huquqingiz bor-yo'qligi — jumladan sayt shartlari va yashash joyingizdagi mualliflik huquqi qonunlari bo'yicha javobgarlik o'z zimmangizda. Foydalanish huquqingiz bo'lmagan ishlarni nusxalash yoki tarqatish uchun undan foydalanmang; mualliflar noto'g'ri foydalanish uchun hech qanday javobgarlikni o'z zimmasiga olmaydi.",
   license_h2: "Litsenziya",
-  license_note: "[**GNU General Public License v3.0 yoki undan keyingi (GPLv3)**](LICENSE) ostida chiqarilgan — bepul, ochiq manbali va sizniki. Creelbox Antonio Orionus yaratgan GPLv3 loyihasining forki sifatida boshlangan bo'lib, ushbu litsenziya talabiga ko'ra uning mualliflik huquqi bildirishnomalari `LICENSE` va `THIRD_PARTY_NOTICES.txt` da saqlanadi; Creelbox o'sha loyiha emas, uning hech qanday brendingini olib yurmaydi hamda uning muallifi tomonidan ma'qullanmaydi va qo'llab-quvvatlanmaydi. Bu yerdagi xatoliklar [ushbu repozitoriyga](https://github.com/MFayizE/Creelbox/issues) tegishli.",
+  license_note: "[**GNU General Public License v3.0 yoki undan keyingi (GPLv3)**](LICENSE) ostida chiqarilgan — bepul, ochiq manbali va sizniki. Creelbox Antonio Orionus yaratgan GPLv3 loyihasining forki sifatida boshlangan bo'lib, ushbu litsenziya talabiga ko'ra uning mualliflik huquqi bildirishnomalari `LICENSE` va `THIRD_PARTY_NOTICES.txt` da saqlanadi; Creelbox o'sha loyiha emas, uning hech qanday brendingini olib yurmaydi hamda uning muallifi tomonidan ma'qullanmaydi va qo'llab-quvvatlanmaydi. Bu yerdagi xatoliklar [ushbu repozitoriyga](https://github.com/MFayizE/creelbox/issues) tegishli.",
   back_to_top: "↑ Yuqoriga qaytish",
   footer_credit: "GPLv3 · <a href=\"https://github.com/MFayizE\">@MFayizE</a> tomonidan yaratilgan",
 };

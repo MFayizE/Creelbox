@@ -55,11 +55,11 @@ describe('MacSelfUpdater helpers', () => {
 		]
 		expect(selectMacZipFile(files, 'arm64')?.url).toBe('Creelbox-mac-arm64.zip')
 		expect(selectMacZipFile(files, 'x64')?.url).toBe('Creelbox-mac-x64.zip')
-		expect(() => resolveMacZipUrl({provider: 'github', owner: 'MFayizE', repo: 'Creelbox', channel: 'latest'}, '1.0.1', '../escape.zip')).toThrow(/unsafe/i)
+		expect(() => resolveMacZipUrl({provider: 'github', owner: 'MFayizE', repo: 'creelbox', channel: 'latest'}, '1.0.1', '../escape.zip')).toThrow(/unsafe/i)
 	})
 
 	it('builds GitHub and loopback feed URLs accurately', () => {
-		expect(resolveMacZipUrl({provider: 'github', owner: 'MFayizE', repo: 'Creelbox', channel: 'latest'}, '1.0.1', 'Creelbox-mac-arm64.zip')).toBe('https://github.com/MFayizE/Creelbox/releases/download/v1.0.1/Creelbox-mac-arm64.zip')
+		expect(resolveMacZipUrl({provider: 'github', owner: 'MFayizE', repo: 'creelbox', channel: 'latest'}, '1.0.1', 'Creelbox-mac-arm64.zip')).toBe('https://github.com/MFayizE/creelbox/releases/download/v1.0.1/Creelbox-mac-arm64.zip')
 		expect(resolveMacZipUrl({provider: 'generic', url: 'http://127.0.0.1:8765', channel: 'latest'}, '1.0.1', 'Creelbox-mac-arm64.zip')).toBe('http://127.0.0.1:8765/Creelbox-mac-arm64.zip')
 	})
 
@@ -71,6 +71,6 @@ describe('MacSelfUpdater helpers', () => {
 	})
 
 	it('rejects install cleanly if metadata lacks macOS update files', async () => {
-		await expect(installMacZipUpdate({feed: {provider: 'github', owner: 'MFayizE', repo: 'Creelbox', channel: 'latest'}, updateInfo: {version: '1.0.1'}})).rejects.toThrow(/metadata/i)
+		await expect(installMacZipUpdate({feed: {provider: 'github', owner: 'MFayizE', repo: 'creelbox', channel: 'latest'}, updateInfo: {version: '1.0.1'}})).rejects.toThrow(/metadata/i)
 	})
 })

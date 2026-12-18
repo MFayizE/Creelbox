@@ -84,6 +84,6 @@
   "publish": {
     "provider": "github",
     "owner": "MFayizE",
-    "repo": "Creelbox"
+    "repo": "creelbox"
   }
 }

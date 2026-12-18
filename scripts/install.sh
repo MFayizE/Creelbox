@@ -1,8 +1,8 @@
 #!/bin/sh
 # Creelbox Linux installer.
 #
-#   curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh
-#   wget -qO- https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh
+#   wget -qO- https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh
 #
 # Options go after `sh -s --`, needed because the script arrives on stdin:
 #   curl -fsSL <url> | sh -s -- --appimage     install the AppImage (the default)
@@ -24,7 +24,7 @@
 
 set -eu
 
-REPO="MFayizE/Creelbox"
+REPO="MFayizE/creelbox"
 RAW="https://raw.githubusercontent.com/${REPO}/main"
 LATEST="https://github.com/${REPO}/releases/latest/download"
 APPIMAGE="Creelbox-linux-x64.AppImage"
@@ -74,7 +74,7 @@ esac
 # CREELBOX_FLATPAKREF points --flatpak at another repo; the test VM uses it for a
 # local arm64 repo, which is also why it lifts the x86_64-only check.
 FLATPAK_ID="io.github.MFayizE.Creelbox"
-FLATPAKREF="${CREELBOX_FLATPAKREF:-https://MFayizE.github.io/Creelbox/flatpak/${FLATPAK_ID}.flatpakref}"
+FLATPAKREF="${CREELBOX_FLATPAKREF:-https://mfayize.github.io/creelbox/flatpak/${FLATPAK_ID}.flatpakref}"
 FLATPAK_REPO_URL="${FLATPAKREF%/*}/repo/"
 
 arch="$(uname -m)"

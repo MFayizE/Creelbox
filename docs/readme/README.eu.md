@@ -10,9 +10,9 @@
 
 **Iragarkirik gabe. Konturik gabe. Salmenta gehigarririk gabe. Ezer ez da zure makinatik ateratzen, deskarga bera izan ezik.**
 
-[![Bertsioa](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Konpilazioa](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![Webgunea](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![Plataformak](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Lizentzia](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Hizkuntzak](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![Bertsioa](https://img.shields.io/github/v/release/MFayizE/creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/creelbox/releases/latest) [![Konpilazioa](https://img.shields.io/github/actions/workflow/status/MFayizE/creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/creelbox/actions/workflows/release.yml) [![Webgunea](https://img.shields.io/badge/Website-creelbox-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox/) ![Plataformak](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Lizentzia](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Hizkuntzak](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**Webgunea ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ Instalatu Creelbox**](#install) &nbsp;·&nbsp; [Arakatu pantailak](#the-four-screens) &nbsp;·&nbsp; [Eraiki iturburutik](#under-the-hood) &nbsp;·&nbsp; [Jakinarazi arazo bat](https://github.com/MFayizE/Creelbox/issues)
+[**Webgunea ↗**](https://mfayize.github.io/creelbox/) &nbsp;·&nbsp; [**↓ Instalatu Creelbox**](#install) &nbsp;·&nbsp; [Arakatu pantailak](#the-four-screens) &nbsp;·&nbsp; [Eraiki iturburutik](#under-the-hood) &nbsp;·&nbsp; [Jakinarazi arazo bat](https://github.com/MFayizE/creelbox/issues)
 
 <img src="../../build/banners/eu-f6833fb295.jpg" alt="Creelbox: URL pantaila deskargatzeko prest dagoen esteka batekin, nabigatzaile integratuaren ondoan." width="1200" />
 
@@ -130,10 +130,10 @@ Creelbox-k **YouTube**-tik eta **2.000+ bideo-, audio- eta emankizun-gunetatik**
 
 | Plataforma | Deskarga | Oharrak |
 | :--- | :--- | :--- |
-| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | NSIS instalatzaile estandarra (`Setup.exe`) edo instalaziorik gabeko eramangarria (`.exe`). |
-| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Arrastatu `Applications` karpetara (Apple Silicon eta Intel), edo instalatu Homebrew cask bidez. |
-| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), Flatpak paketea, edo `.tar.gz` artxibo eramangarria. |
-| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**Eskuratu azken bertsioa**](https://github.com/MFayizE/Creelbox/releases/latest) |
+| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | NSIS instalatzaile estandarra (`Setup.exe`) edo instalaziorik gabeko eramangarria (`.exe`). |
+| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Arrastatu `Applications` karpetara (Apple Silicon eta Intel), edo instalatu Homebrew cask bidez. |
+| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), Flatpak paketea, edo `.tar.gz` artxibo eramangarria. |
+| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/SHA256SUMS) | [**Eskuratu azken bertsioa**](https://github.com/MFayizE/creelbox/releases/latest) |
 
 <details>
 <summary><strong>Homebrew eta lerro bakarreko shell instalatzaile-komandoak</strong></summary>
@@ -145,10 +145,10 @@ Creelbox-k **YouTube**-tik eta **2.000+ bideo-, audio- eta emankizun-gunetatik**
 brew install --cask MFayizE/creelbox/creelbox
 
 # Linux — AppImage
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --appimage
 
 # Linux — Flatpak
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
 Instalatzaile-scriptak zure makinarako eraikin egokia aukeratzen du eta zure PATHean jartzen du.
@@ -263,7 +263,7 @@ chmod +x Creelbox-linux-x64.AppImage
 
 1. **Ikuskatu errenkadaren erregistroa:** *Deskargak* pantailan, hautatu huts egindako elementua eta ireki **Erregistroak** fitxa eskuineko ikuskatzailean motorraren mezu zehatza ikusteko.
 2. **Gorde diagnostiko-fitxategi bat:** Joan *Ezarpenak → Portaera → Gorde diagnostiko-fitxategia* aukerara bertsioak eta azken erregistroak biltzeko, zure erabiltzaile-karpetaren bidea kenduta.
-3. **Ireki arazo-txosten bat:** Erantsi pakete hori [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) atalean, azkar erreproduzitu eta konpondu ahal izateko.
+3. **Ireki arazo-txosten bat:** Erantsi pakete hori [GitHub Issues](https://github.com/MFayizE/creelbox/issues) atalean, azkar erreproduzitu eta konpondu ahal izateko.
 
 <details>
 <summary><strong>Abiarazi terminaletik abio-erregistro xehatuak lortzeko (<code>--enable-logging --v=1</code>)</strong></summary>
@@ -354,7 +354,7 @@ sudo apt install -y xvfb
 ### Klonatu eta exekutatu
 
 ```bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -381,7 +381,7 @@ Akatsen txostenak, itzulpenak (50 hizkuntza), UI doikuntzak eta pull request-ak 
 
 Creelbox erabilera pertsonalerako helburu orokorreko mahaigaineko tresna bat da. Harekin zer deskargatzen duzun, eta horretarako eskubidea duzun ala ez, zeuk erantzun behar duzu — gunearen baldintzak eta bizi zaren tokiko copyright-legea barne. Ez erabili eskubiderik ez duzun lanak kopiatzeko edo birbanatzeko; egileek ez dute erantzukizunik onartzen erabilera okerragatik.
 
-[**GNU General Public License v3.0 edo berriagoa (GPLv3)**](../../LICENSE) lizentziapean argitaratua — librea, kode irekikoa eta zurea betiko. Creelbox Antonio Orionus-en GPLv3 proiektu baten adarkadura gisa hasi zen, zeinaren copyright-oharrak `LICENSE` eta `THIRD_PARTY_NOTICES.txt` fitxategietan mantentzen diren lizentzia horrek eskatzen duen bezala; Creelbox ez da proiektu hori, ez darama haren markarik, eta ez du haren egileak babesten edo laguntzen. Hemengo akatsak [biltegi honetan](https://github.com/MFayizE/Creelbox/issues) jakinarazi behar dira.
+[**GNU General Public License v3.0 edo berriagoa (GPLv3)**](../../LICENSE) lizentziapean argitaratua — librea, kode irekikoa eta zurea betiko. Creelbox Antonio Orionus-en GPLv3 proiektu baten adarkadura gisa hasi zen, zeinaren copyright-oharrak `LICENSE` eta `THIRD_PARTY_NOTICES.txt` fitxategietan mantentzen diren lizentzia horrek eskatzen duen bezala; Creelbox ez da proiektu hori, ez darama haren markarik, eta ez du haren egileak babesten edo laguntzen. Hemengo akatsak [biltegi honetan](https://github.com/MFayizE/creelbox/issues) jakinarazi behar dira.
 
 ---
 
@@ -395,6 +395,6 @@ Creelbox erabilera pertsonalerako helburu orokorreko mahaigaineko tresna bat da.
 
 GPLv3 · Egilea: <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ Itzuli gora</a>
 
-<sub>Azken eguneratzea: 2026-12-15.</sub>
+<sub>Azken eguneratzea: 2026-12-18.</sub>
 
 </div>

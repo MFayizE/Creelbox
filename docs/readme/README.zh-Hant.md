@@ -10,9 +10,9 @@
 
 **無廣告。無帳號。無推銷。除了下載內容本身，不會有任何資料離開您的電腦。**
 
-[![釋出](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![建置](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![官方網站](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![平台](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![授權條款](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![語言](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![釋出](https://img.shields.io/github/v/release/MFayizE/creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/creelbox/releases/latest) [![建置](https://img.shields.io/github/actions/workflow/status/MFayizE/creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/creelbox/actions/workflows/release.yml) [![官方網站](https://img.shields.io/badge/Website-creelbox-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox/) ![平台](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![授權條款](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![語言](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**官方網站 ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ 安裝 Creelbox**](#install) &nbsp;·&nbsp; [探索畫面](#the-four-screens) &nbsp;·&nbsp; [從原始碼建置](#under-the-hood) &nbsp;·&nbsp; [回報問題](https://github.com/MFayizE/Creelbox/issues)
+[**官方網站 ↗**](https://mfayize.github.io/creelbox/) &nbsp;·&nbsp; [**↓ 安裝 Creelbox**](#install) &nbsp;·&nbsp; [探索畫面](#the-four-screens) &nbsp;·&nbsp; [從原始碼建置](#under-the-hood) &nbsp;·&nbsp; [回報問題](https://github.com/MFayizE/creelbox/issues)
 
 <img src="../../build/banners/zh-Hant-f05378f284.jpg" alt="Creelbox：網址畫面中已準備好下載的連結，旁邊是內建瀏覽器。" width="1200" />
 
@@ -130,10 +130,10 @@ Creelbox 可從 **YouTube** 及 **2,000 多個其他影片、音訊與廣播網�
 
 | 平台 | 下載 | 備註 |
 | :--- | :--- | :--- |
-| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | 標準 NSIS 安裝程式 (`Setup.exe`) 或免安裝可攜版 (`.exe`)。 |
-| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | 拖曳至 `Applications` (Apple Silicon & Intel)，或透過 Homebrew cask 安裝。 |
-| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`)、Flatpak 套件或可攜式 `.tar.gz` 封存檔。 |
-| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**取得最新版本**](https://github.com/MFayizE/Creelbox/releases/latest) |
+| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | 標準 NSIS 安裝程式 (`Setup.exe`) 或免安裝可攜版 (`.exe`)。 |
+| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | 拖曳至 `Applications` (Apple Silicon & Intel)，或透過 Homebrew cask 安裝。 |
+| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`)、Flatpak 套件或可攜式 `.tar.gz` 封存檔。 |
+| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/SHA256SUMS) | [**取得最新版本**](https://github.com/MFayizE/creelbox/releases/latest) |
 
 <details>
 <summary><strong>Homebrew 與單行 Shell 安裝指令</strong></summary>
@@ -145,10 +145,10 @@ Creelbox 可從 **YouTube** 及 **2,000 多個其他影片、音訊與廣播網�
 brew install --cask MFayizE/creelbox/creelbox
 
 # Linux — AppImage
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --appimage
 
 # Linux — Flatpak
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
 安裝指令碼會為您的機器選擇正確的版本並將其加入 PATH。
@@ -263,7 +263,7 @@ chmod +x Creelbox-linux-x64.AppImage
 
 1. **檢查列日誌：** 在*下載*畫面上，選擇失敗的項目並開啟右側檢查器中的**日誌**分頁，查看確切的引擎訊息。
 2. **儲存診斷檔案：** 前往*設定 → 行為 → 儲存診斷資訊*，將版本與近期日誌打包，並移除您的使用者資料夾路徑。
-3. **開啟問題回報：** 將該壓縮檔附加到 [GitHub Issues](https://github.com/MFayizE/Creelbox/issues)，以便我們快速重現並修復。
+3. **開啟問題回報：** 將該壓縮檔附加到 [GitHub Issues](https://github.com/MFayizE/creelbox/issues)，以便我們快速重現並修復。
 
 <details>
 <summary><strong>從終端機啟動以取得詳細啟動日誌 (<code>--enable-logging --v=1</code>)</strong></summary>
@@ -354,7 +354,7 @@ sudo apt install -y xvfb
 ### 複製並執行
 
 ```bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -381,7 +381,7 @@ bun run dist:win     # 在受支援的主機上打包 Windows 目標
 
 Creelbox 是一款供個人使用的通用桌面工具。您使用它下載的內容，以及您是否擁有相關權利，皆由您自行負責 — 包括網站條款與您所在地區的版權法。請勿使用它來複製或分發您無權擁有的作品；作者對任何濫用行為不承擔任何責任。
 
-依據 [**GNU General Public License v3.0 或更新版本 (GPLv3)**](../../LICENSE) 發布 — 免費、開源，且可永久保留。Creelbox 最初是 Antonio Orionus 的 GPLv3 專案的分支，其版權聲明依該授權要求保留在 `LICENSE` 與 `THIRD_PARTY_NOTICES.txt` 中；Creelbox 並非該專案，不帶有其任何品牌，且未獲得其作者的背書或支援。此處的問題請回報至 [此儲存庫](https://github.com/MFayizE/Creelbox/issues)。
+依據 [**GNU General Public License v3.0 或更新版本 (GPLv3)**](../../LICENSE) 發布 — 免費、開源，且可永久保留。Creelbox 最初是 Antonio Orionus 的 GPLv3 專案的分支，其版權聲明依該授權要求保留在 `LICENSE` 與 `THIRD_PARTY_NOTICES.txt` 中；Creelbox 並非該專案，不帶有其任何品牌，且未獲得其作者的背書或支援。此處的問題請回報至 [此儲存庫](https://github.com/MFayizE/creelbox/issues)。
 
 ---
 
@@ -395,6 +395,6 @@ Creelbox 是一款供個人使用的通用桌面工具。您使用它下載的�
 
 GPLv3 · 由 <a href="https://github.com/MFayizE">@MFayizE</a> 打造 · <a href="#top">↑ 回到頂部</a>
 
-<sub>最後更新：2026-12-15。</sub>
+<sub>最後更新：2026-12-18。</sub>
 
 </div>

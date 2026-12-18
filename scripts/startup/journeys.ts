@@ -59,7 +59,7 @@ const WITH_UPDATER_META_404: LogPolicy = {allowedWarnings: [], allowedErrors: [U
  * Two launch-time lookups legitimately find nothing on a fork this young, and
  * both are correct behaviour rather than startup defects:
  *
- *   - electron-updater resolves `MFayizE/Creelbox`, which has no releases at
+ *   - electron-updater resolves `MFayizE/creelbox`, which has no releases at
  *     all yet, so it reports "No published versions on GitHub".
  *   - the signed runtime index lives in `MFayizE/creelbox-runtime-binaries`,
  *     which does not exist yet. The app falls back to its bundled index — the

@@ -63,7 +63,7 @@ sudo apt install -y xvfb
 ### Klon og kjør
 
 \`\`\`bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -211,7 +211,7 @@ cta_latest: "↓ Installer Creelbox",
   faq_q8: "Er dette lovlig?",
   faq_a8: "Å laste ned noe du har rett til å ha er lovlig. Å laste ned noe du ikke har rett til er det ikke, og ingen verktøy endrer på det. Se vilkårene nedenfor.",
   trouble_h2: "Når noe går galt",
-  trouble_intro: "1. **Undersøk radloggen:** På skjermen *Nedlastinger* velger du det mislykkede elementet og åpner fanen **Logger** i detaljpanelet til høyre for å se den nøyaktige meldingen fra nedlastingsmotoren.\n2. **Lagre en diagnosefil:** Gå til *Innstillinger → Atferd → Lagre diagnosefil* for å samle versjoner og nylige logger med brukermappebanen din fjernet.\n3. **Opprett en sak:** Legg ved den pakken på [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) så vi raskt kan gjenskape og rette feilen.",
+  trouble_intro: "1. **Undersøk radloggen:** På skjermen *Nedlastinger* velger du det mislykkede elementet og åpner fanen **Logger** i detaljpanelet til høyre for å se den nøyaktige meldingen fra nedlastingsmotoren.\n2. **Lagre en diagnosefil:** Gå til *Innstillinger → Atferd → Lagre diagnosefil* for å samle versjoner og nylige logger med brukermappebanen din fjernet.\n3. **Opprett en sak:** Legg ved den pakken på [GitHub Issues](https://github.com/MFayizE/creelbox/issues) så vi raskt kan gjenskape og rette feilen.",
   trouble_terminal_summary: "Start fra terminal for utførlige oppstartslogger (<code>--enable-logging --v=1</code>)",
   trouble_logs_note: "Legg ved den genererte filen eller terminalutdataene i problemrapporten din.",
   tech_h2: "Under panseret",
@@ -221,7 +221,7 @@ cta_latest: "↓ Installer Creelbox",
   tos_h2: "Bruksvilkår og lisens",
   tos_note: "Creelbox er et generelt skrivebordsverktøy til personlig bruk. Hva du laster ned med det, og om du har rett til det, er ditt eget ansvar — inkludert nettstedsvilkår og opphavsrettslovene der du bor. Ikke bruk det til å kopiere eller videredistribuere arbeid du ikke har rett til; utviklerne påtar seg intet ansvar for misbruk.",
   license_h2: "Lisens",
-  license_note: "Utgitt under [**GNU General Public License v3.0 or later (GPLv3)**](LICENSE) — gratis, åpen kildekode og din til odel og eie. Creelbox begynte som en fork av et GPLv3-prosjekt av Antonio Orionus, hvis opphavsrettsmerknader forblir i `LICENSE` og `THIRD_PARTY_NOTICES.txt` slik lisensen krever; Creelbox er ikke det prosjektet, bærer ingen av dets merkevarebygging, og er verken anbefalt eller støttet av opphavsmannen. Feil her hører hjemme i [dette repositoriet](https://github.com/MFayizE/Creelbox/issues).",
+  license_note: "Utgitt under [**GNU General Public License v3.0 or later (GPLv3)**](LICENSE) — gratis, åpen kildekode og din til odel og eie. Creelbox begynte som en fork av et GPLv3-prosjekt av Antonio Orionus, hvis opphavsrettsmerknader forblir i `LICENSE` og `THIRD_PARTY_NOTICES.txt` slik lisensen krever; Creelbox er ikke det prosjektet, bærer ingen av dets merkevarebygging, og er verken anbefalt eller støttet av opphavsmannen. Feil her hører hjemme i [dette repositoriet](https://github.com/MFayizE/creelbox/issues).",
   back_to_top: "↑ Tilbake til toppen",
   footer_credit: "GPLv3 · Bygget av <a href=\"https://github.com/MFayizE\">@MFayizE</a>",
 };

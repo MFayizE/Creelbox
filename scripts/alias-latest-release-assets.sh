@@ -5,7 +5,7 @@ set -euo pipefail
 # It uploads versionless aliases to the current latest release without
 # modifying existing versioned assets or latest*.yml updater metadata.
 
-repo="${REPO:-MFayizE/Creelbox}"
+repo="${REPO:-MFayizE/creelbox}"
 tag="${1:-}"
 
 if [[ -z "$tag" ]]; then

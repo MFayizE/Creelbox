@@ -10,9 +10,9 @@
 
 **هیڅ اعلان نشته. هیڅ اکاونټ نشته. هیڅ اضافي پلور نشته. د ډاونلوډ پرته بل هیڅ شی ستاسو له ماشین څخه نه وځي.**
 
-[![خپرونه](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![جوړونه](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![وېبپاڼه](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![پلیټفارمونه](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![جواز](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![ژبې](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![خپرونه](https://img.shields.io/github/v/release/MFayizE/creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/creelbox/releases/latest) [![جوړونه](https://img.shields.io/github/actions/workflow/status/MFayizE/creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/creelbox/actions/workflows/release.yml) [![وېبپاڼه](https://img.shields.io/badge/Website-creelbox-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox/) ![پلیټفارمونه](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![جواز](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![ژبې](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**وېبپاڼه ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ Creelbox نصب کړئ**](#install) &nbsp;·&nbsp; [پرده‌ګانې وپلټئ](#the-four-screens) &nbsp;·&nbsp; [له سرچینې جوړ کړئ](#under-the-hood) &nbsp;·&nbsp; [یوه ستونزه راپور کړئ](https://github.com/MFayizE/Creelbox/issues)
+[**وېبپاڼه ↗**](https://mfayize.github.io/creelbox/) &nbsp;·&nbsp; [**↓ Creelbox نصب کړئ**](#install) &nbsp;·&nbsp; [پرده‌ګانې وپلټئ](#the-four-screens) &nbsp;·&nbsp; [له سرچینې جوړ کړئ](#under-the-hood) &nbsp;·&nbsp; [یوه ستونزه راپور کړئ](https://github.com/MFayizE/creelbox/issues)
 
 <img src="../../build/banners/ps-679a33bccf.jpg" alt="Creelbox: د وېب پتې پرده چې یو لینک د ډاونلوډ لپاره چمتو دی، د جوړ شوي براوزر تر څنګ." width="1200" />
 
@@ -130,10 +130,10 @@ Creelbox له **YouTube** او **2,000+ نورو ویډیو، آډیو، او خ
 
 | پلیټفارم | ډاونلوډ | یادښتونه |
 | :--- | :--- | :--- |
-| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | معیاري NSIS انسټالر (`Setup.exe`) یا د پورټ ایبل (`.exe`) چې نصب ته اړتیا نلري. |
-| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | د `Applications` فولډر ته یې کش کړئ (Apple Silicon & Intel)، یا د Homebrew cask له لارې نصب کړئ. |
-| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`)، Flatpak بنډل، یا پورټ ایبل `.tar.gz` آرشیف. |
-| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**وروستۍ خپرونه ترلاسه کړئ**](https://github.com/MFayizE/Creelbox/releases/latest) |
+| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | معیاري NSIS انسټالر (`Setup.exe`) یا د پورټ ایبل (`.exe`) چې نصب ته اړتیا نلري. |
+| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | د `Applications` فولډر ته یې کش کړئ (Apple Silicon & Intel)، یا د Homebrew cask له لارې نصب کړئ. |
+| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`)، Flatpak بنډل، یا پورټ ایبل `.tar.gz` آرشیف. |
+| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/SHA256SUMS) | [**وروستۍ خپرونه ترلاسه کړئ**](https://github.com/MFayizE/creelbox/releases/latest) |
 
 <details>
 <summary><strong>Homebrew او د یوې کرښې شیل نصبولو کمانډونه</strong></summary>
@@ -145,10 +145,10 @@ Creelbox له **YouTube** او **2,000+ نورو ویډیو، آډیو، او خ
 brew install --cask MFayizE/creelbox/creelbox
 
 # Linux — AppImage
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --appimage
 
 # Linux — Flatpak
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
 د نصبولو سکریپټ ستاسو د ماشین لپاره سم جوړښت غوره کوي او ستاسو په PATH کې یې اچوي.
@@ -263,7 +263,7 @@ chmod +x Creelbox-linux-x64.AppImage
 
 1. **د قطار لاګ وڅېړئ:** د *Downloads* پرده کې، ناکام شوی توکی وټاکئ او په ښي اړخ انسپکټر کې د **Logs** ټب پرانیزئ ترڅو د انجن دقیق پیغام وګورئ.
 2. **د تشخیص فایل خوندي کړئ:** *Settings → Behaviour → Save diagnostics* ته لاړ شئ ترڅو نسخې او وروستي لاګونه ستاسو د کارن فولډر لارې سره بنډل کړئ.
-3. **یوه ستونزه پرانیزئ:** هغه بنډل په [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) کې ضمیمه کړئ ترڅو موږ وکولی شو دا په چټکۍ سره بیا تولید او حل کړو.
+3. **یوه ستونزه پرانیزئ:** هغه بنډل په [GitHub Issues](https://github.com/MFayizE/creelbox/issues) کې ضمیمه کړئ ترڅو موږ وکولی شو دا په چټکۍ سره بیا تولید او حل کړو.
 
 <details>
 <summary><strong>د تفصيلي پیل لاګونو لپاره له ټرمینل څخه پیل کړئ (<code>--enable-logging --v=1</code>)</strong></summary>
@@ -354,7 +354,7 @@ sudo apt install -y xvfb
 ### کلون او چلول
 
 ```bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -381,7 +381,7 @@ bun run dist:win     # د Windows هدفونه پیکیج کړئ کله چې پ�
 
 Creelbox د شخصي کارونې لپاره د عمومي هدف ډیسکټاپ وسیله ده. هغه څه چې تاسو یې ورسره ډاونلوډ کوئ، او ایا تاسو یې حق لرئ، ستاسو د ځواب ویلو مسؤلیت دی — په شمول د سایټ شرایط او د کاپي رایټ قانون چیرې چې تاسو ژوند کوئ. دا د هغه کار کاپي یا بیا ویشلو لپاره مه کاروئ چې تاسو یې حق نلرئ؛ لیکوالان د ناوړه ګټې اخیستنې لپاره هیڅ مسؤلیت نه مني.
 
-د [**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) لاندې خپور شوی — وړیا، پرانیستې سرچینه، او ستاسو د ساتلو لپاره. Creelbox د انتونیو اوریونس لخوا د GPLv3 پروژې د فورک په توګه پیل شو، چې د کاپي رایټ خبرتیاوې یې په `LICENSE` او `THIRD_PARTY_NOTICES.txt` کې پاتې دي لکه څنګه چې دا جواز غوښتنه کوي؛ Creelbox هغه پروژه نه ده، هیڅ برانډینګ یې نه لري، او نه د هغې د لیکوال لخوا تایید یا ملاتړ شوی. دلته بګونه په [دې مخزن](https://github.com/MFayizE/Creelbox/issues) کې پورې اړه لري.
+د [**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) لاندې خپور شوی — وړیا، پرانیستې سرچینه، او ستاسو د ساتلو لپاره. Creelbox د انتونیو اوریونس لخوا د GPLv3 پروژې د فورک په توګه پیل شو، چې د کاپي رایټ خبرتیاوې یې په `LICENSE` او `THIRD_PARTY_NOTICES.txt` کې پاتې دي لکه څنګه چې دا جواز غوښتنه کوي؛ Creelbox هغه پروژه نه ده، هیڅ برانډینګ یې نه لري، او نه د هغې د لیکوال لخوا تایید یا ملاتړ شوی. دلته بګونه په [دې مخزن](https://github.com/MFayizE/creelbox/issues) کې پورې اړه لري.
 
 ---
 
@@ -395,6 +395,6 @@ Creelbox د شخصي کارونې لپاره د عمومي هدف ډیسکټاپ
 
 GPLv3 · د <a href="https://github.com/MFayizE">@MFayizE</a> لخوا جوړ شوی · <a href="#top">↑ پورته ته بېرته</a>
 
-<sub>وروستی تازه کول: 2026-12-15.</sub>
+<sub>وروستی تازه کول: 2026-12-18.</sub>
 
 </div>

@@ -63,7 +63,7 @@ sudo apt install -y xvfb
 ### Clona i executa
 
 \`\`\`bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -211,7 +211,7 @@ cta_latest: "↓ Instal·la Creelbox",
   faq_q8: "Això és legal?",
   faq_a8: "Descarregar allò que tens dret a tenir ho és. Descarregar allò que no tens dret a tenir no ho és, i cap eina no canvia això. Consulta les condicions a sota.",
   trouble_h2: "Quan alguna cosa va malament",
-  trouble_intro: "1. **Inspecciona el registre de la fila:** a la pantalla *Descàrregues*, selecciona l'element que ha fallat i obre la pestanya **Registres** a l'inspector de la dreta per veure el missatge exacte del motor.\n2. **Desa un fitxer de diagnòstic:** ves a *Configuració → Comportament → Desa el fitxer de diagnòstic* per empaquetar les versions i els registres recents sense la ruta de la teva carpeta d'usuari.\n3. **Obre una incidència:** adjunta aquest paquet a [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) perquè ho puguem reproduir i corregir ràpidament.",
+  trouble_intro: "1. **Inspecciona el registre de la fila:** a la pantalla *Descàrregues*, selecciona l'element que ha fallat i obre la pestanya **Registres** a l'inspector de la dreta per veure el missatge exacte del motor.\n2. **Desa un fitxer de diagnòstic:** ves a *Configuració → Comportament → Desa el fitxer de diagnòstic* per empaquetar les versions i els registres recents sense la ruta de la teva carpeta d'usuari.\n3. **Obre una incidència:** adjunta aquest paquet a [GitHub Issues](https://github.com/MFayizE/creelbox/issues) perquè ho puguem reproduir i corregir ràpidament.",
   trouble_terminal_summary: "Inicia des del terminal per obtenir registres d'arrencada detallats (<code>--enable-logging --v=1</code>)",
   trouble_logs_note: "Adjunta el fitxer generat o la sortida del terminal al teu informe d'incidència.",
   tech_h2: "Com funciona per dins",
@@ -221,7 +221,7 @@ cta_latest: "↓ Instal·la Creelbox",
   tos_h2: "Condicions d'ús i llicència",
   tos_note: "Creelbox és una eina d'escriptori d'ús general per a ús personal. Allò que hi descarreguis, i si tens dret a fer-ho, és responsabilitat teva — incloses les condicions de cada lloc i la llei de drets d'autor del teu país. No la facis servir per copiar ni redistribuir obres sobre les quals no tinguis drets; els autors no accepten cap responsabilitat per un mal ús.",
   license_h2: "Llicència",
-  license_note: "Publicat sota la [**GNU General Public License v3.0 o posterior (GPLv3)**](LICENSE) — gratuït, de codi obert i teu per sempre. Creelbox va començar com una bifurcació d'un projecte GPLv3 d'Antonio Orionus, els avisos de drets d'autor del qual es mantenen a `LICENSE` i `THIRD_PARTY_NOTICES.txt` tal com exigeix la llicència; Creelbox no és aquell projecte, no en porta cap marca i no té l'aval ni el suport del seu autor. Els errors d'aquesta aplicació s'han d'informar en [aquest repositori](https://github.com/MFayizE/Creelbox/issues).",
+  license_note: "Publicat sota la [**GNU General Public License v3.0 o posterior (GPLv3)**](LICENSE) — gratuït, de codi obert i teu per sempre. Creelbox va començar com una bifurcació d'un projecte GPLv3 d'Antonio Orionus, els avisos de drets d'autor del qual es mantenen a `LICENSE` i `THIRD_PARTY_NOTICES.txt` tal com exigeix la llicència; Creelbox no és aquell projecte, no en porta cap marca i no té l'aval ni el suport del seu autor. Els errors d'aquesta aplicació s'han d'informar en [aquest repositori](https://github.com/MFayizE/creelbox/issues).",
   back_to_top: "↑ Torna a dalt",
   footer_credit: "GPLv3 · Desenvolupat per <a href=\"https://github.com/MFayizE\">@MFayizE</a>",
 };

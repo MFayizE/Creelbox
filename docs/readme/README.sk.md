@@ -10,9 +10,9 @@
 
 **Žiadne reklamy. Žiadne účty. Žiadne vnucovanie predplatného. Z vášho počítača neodchádza nič okrem samotného sťahovania.**
 
-[![Vydanie](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![Zostava](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![Webstránka](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![Platformy](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Licencia](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Jazyky](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![Vydanie](https://img.shields.io/github/v/release/MFayizE/creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/creelbox/releases/latest) [![Zostava](https://img.shields.io/github/actions/workflow/status/MFayizE/creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/creelbox/actions/workflows/release.yml) [![Webstránka](https://img.shields.io/badge/Website-creelbox-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox/) ![Platformy](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![Licencia](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![Jazyky](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**Webstránka ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ Nainštalujte Creelbox**](#install) &nbsp;·&nbsp; [Preskúmajte obrazovky](#the-four-screens) &nbsp;·&nbsp; [Zostaviť zo zdrojového kódu](#under-the-hood) &nbsp;·&nbsp; [Nahlásiť problém](https://github.com/MFayizE/Creelbox/issues)
+[**Webstránka ↗**](https://mfayize.github.io/creelbox/) &nbsp;·&nbsp; [**↓ Nainštalujte Creelbox**](#install) &nbsp;·&nbsp; [Preskúmajte obrazovky](#the-four-screens) &nbsp;·&nbsp; [Zostaviť zo zdrojového kódu](#under-the-hood) &nbsp;·&nbsp; [Nahlásiť problém](https://github.com/MFayizE/creelbox/issues)
 
 <img src="../../build/banners/sk-03e452ff64.jpg" alt="Creelbox: obrazovka URL s odkazom pripraveným na stiahnutie, vedľa vstavaného prehliadača." width="1200" />
 
@@ -130,10 +130,10 @@ Creelbox sťahuje z **YouTube** a **2000+ ďalších video, audio a vysielacích
 
 | Platforma | Stiahnuť | Poznámky |
 | :--- | :--- | :--- |
-| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Štandardný inštalátor NSIS (`Setup.exe`) alebo prenosná verzia bez inštalácie (`.exe`). |
-| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Presuňte do `Applications` (Apple Silicon & Intel) alebo nainštalujte cez Homebrew cask. |
-| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), balík Flatpak alebo prenosný archív `.tar.gz`. |
-| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**Získať najnovšie vydanie**](https://github.com/MFayizE/Creelbox/releases/latest) |
+| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | Štandardný inštalátor NSIS (`Setup.exe`) alebo prenosná verzia bez inštalácie (`.exe`). |
+| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | Presuňte do `Applications` (Apple Silicon & Intel) alebo nainštalujte cez Homebrew cask. |
+| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), balík Flatpak alebo prenosný archív `.tar.gz`. |
+| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/SHA256SUMS) | [**Získať najnovšie vydanie**](https://github.com/MFayizE/creelbox/releases/latest) |
 
 <details>
 <summary><strong>Príkazy Homebrew a inštalačného skriptu na jeden riadok</strong></summary>
@@ -145,10 +145,10 @@ Creelbox sťahuje z **YouTube** a **2000+ ďalších video, audio a vysielacích
 brew install --cask MFayizE/creelbox/creelbox
 
 # Linux — AppImage
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --appimage
 
 # Linux — Flatpak
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
 Inštalačný skript vyberie správnu zostavu pre váš počítač a pridá ju do vašej PATH.
@@ -263,7 +263,7 @@ chmod +x Creelbox-linux-x64.AppImage
 
 1. **Skontrolujte protokol riadku:** Na obrazovke *Downloads* vyberte zlyhanú položku a otvorte kartu **Protokoly** v pravom inšpektore, aby ste videli presnú správu nástroja.
 2. **Uložte diagnostický súbor:** Prejdite do *Nastavenia → Správanie → Uložiť diagnostiku* a zabaľte verzie a nedávne protokoly s odstránenou cestou k vášmu používateľskému priečinku.
-3. **Otvorte problém:** Priložte tento balík na [GitHub Issues](https://github.com/MFayizE/Creelbox/issues), aby sme ho mohli rýchlo reprodukovať a opraviť.
+3. **Otvorte problém:** Priložte tento balík na [GitHub Issues](https://github.com/MFayizE/creelbox/issues), aby sme ho mohli rýchlo reprodukovať a opraviť.
 
 <details>
 <summary><strong>Spustite z terminálu pre podrobné protokoly spustenia (<code>--enable-logging --v=1</code>)</strong></summary>
@@ -354,7 +354,7 @@ sudo apt install -y xvfb
 ### Klonovanie &amp; spustenie
 
 ```bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -381,7 +381,7 @@ Hlásenia chýb, preklady (50 jazykov), vylepšenia UI a pull requesty sú víta
 
 Creelbox je desktopový nástroj na všeobecné použitie pre osobné účely. To, čo s ním sťahujete a či na to máte právo, je na vašej zodpovednosti — vrátane podmienok stránok a autorského zákona v mieste, kde žijete. Nepoužívajte ho na kopírovanie alebo redistribúciu diel, na ktoré nemáte právo; autori nepreberajú žiadnu zodpovednosť za zneužitie.
 
-Vydané pod licenciou [**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) — bezplatné, s otvoreným zdrojovým kódom a navždy vaše. Creelbox začal ako fork projektu GPLv3 od Antonia Orionusa, ktorého autorské práva zostávajú v `LICENSE` a `THIRD_PARTY_NOTICES.txt`, ako to licencia vyžaduje; Creelbox nie je tento projekt, nenesie žiadnu z jeho značiek a nie je podporovaný ani schválený jeho autorom. Chyby patria do [tohto repozitára](https://github.com/MFayizE/Creelbox/issues).
+Vydané pod licenciou [**GNU General Public License v3.0 or later (GPLv3)**](../../LICENSE) — bezplatné, s otvoreným zdrojovým kódom a navždy vaše. Creelbox začal ako fork projektu GPLv3 od Antonia Orionusa, ktorého autorské práva zostávajú v `LICENSE` a `THIRD_PARTY_NOTICES.txt`, ako to licencia vyžaduje; Creelbox nie je tento projekt, nenesie žiadnu z jeho značiek a nie je podporovaný ani schválený jeho autorom. Chyby patria do [tohto repozitára](https://github.com/MFayizE/creelbox/issues).
 
 ---
 
@@ -395,6 +395,6 @@ Vydané pod licenciou [**GNU General Public License v3.0 or later (GPLv3)**](../
 
 GPLv3 · Vytvoril <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ Späť na začiatok</a>
 
-<sub>Posledná aktualizácia: 2026-12-15.</sub>
+<sub>Posledná aktualizácia: 2026-12-18.</sub>
 
 </div>

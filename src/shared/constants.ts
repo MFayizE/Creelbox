@@ -8,10 +8,10 @@ import {DEFAULT_FILENAME_TEMPLATE} from './filenameTemplate.js'
 // Fill in the ids in the renderer's feedbackForms.ts and flip this to true.
 export const FEEDBACK_CONFIGURED = false
 
-export const WEBSITE_URL = 'https://mfayize.github.io/creelbox-site/'
+export const WEBSITE_URL = 'https://mfayize.github.io/creelbox/'
 
 // GitHub Releases; one release's page is `${RELEASES_URL}/tag/v<version>`.
-export const RELEASES_URL = 'https://github.com/MFayizE/Creelbox/releases'
+export const RELEASES_URL = 'https://github.com/MFayizE/creelbox/releases'
 
 export const HOMEBREW_CASK = 'MFayizE/creelbox/creelbox'
 

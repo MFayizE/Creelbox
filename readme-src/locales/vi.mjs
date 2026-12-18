@@ -63,7 +63,7 @@ sudo apt install -y xvfb
 ### Clone &amp; chạy
 
 \`\`\`bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -211,7 +211,7 @@ cta_latest: "↓ Cài đặt Creelbox",
   faq_q8: "Việc này có hợp pháp không?",
   faq_a8: "Tải xuống nội dung mà bạn có quyền sở hữu là hợp pháp. Tải xuống nội dung bạn không có quyền là không hợp pháp, và không có công cụ nào thay đổi điều đó. Xem các điều khoản bên dưới.",
   trouble_h2: "Khi có sự cố xảy ra",
-  trouble_intro: "1. **Kiểm tra nhật ký hàng:** Trên màn hình *Tải xuống*, chọn mục bị lỗi và mở tab **Nhật ký** trong trình kiểm tra bên phải để xem thông báo chính xác của bộ máy.\n2. **Lưu tệp chẩn đoán:** Đi tới *Cài đặt → Hành vi → Lưu chẩn đoán* để đóng gói các phiên bản và nhật ký gần đây với đường dẫn thư mục người dùng của bạn đã được xóa.\n3. **Mở một vấn đề:** Đính kèm gói đó trên [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) để chúng tôi có thể tái tạo và khắc phục nhanh chóng.",
+  trouble_intro: "1. **Kiểm tra nhật ký hàng:** Trên màn hình *Tải xuống*, chọn mục bị lỗi và mở tab **Nhật ký** trong trình kiểm tra bên phải để xem thông báo chính xác của bộ máy.\n2. **Lưu tệp chẩn đoán:** Đi tới *Cài đặt → Hành vi → Lưu chẩn đoán* để đóng gói các phiên bản và nhật ký gần đây với đường dẫn thư mục người dùng của bạn đã được xóa.\n3. **Mở một vấn đề:** Đính kèm gói đó trên [GitHub Issues](https://github.com/MFayizE/creelbox/issues) để chúng tôi có thể tái tạo và khắc phục nhanh chóng.",
   trouble_terminal_summary: "Khởi chạy từ terminal để xem nhật ký khởi động chi tiết (<code>--enable-logging --v=1</code>)",
   trouble_logs_note: "Đính kèm tệp đã tạo hoặc đầu ra terminal vào báo cáo sự cố của bạn.",
   tech_h2: "Dưới nắp máy",
@@ -221,7 +221,7 @@ cta_latest: "↓ Cài đặt Creelbox",
   tos_h2: "Điều khoản sử dụng &amp; Giấy phép",
   tos_note: "Creelbox là công cụ máy tính để bàn đa năng dành cho mục đích sử dụng cá nhân. Những gì bạn tải xuống bằng công cụ này và liệu bạn có quyền tải xuống hay không là trách nhiệm của bạn — bao gồm các điều khoản của trang web và luật bản quyền nơi bạn sinh sống. Không sử dụng nó để sao chép hoặc phân phối lại tác phẩm mà bạn không có quyền; các tác giả không chịu trách nhiệm về việc lạm dụng.",
   license_h2: "Giấy phép",
-  license_note: "Được phát hành theo [**GNU General Public License v3.0 or later (GPLv3)**](LICENSE) — miễn phí, mã nguồn mở và thuộc quyền sở hữu của bạn. Creelbox bắt đầu như một bản fork của dự án GPLv3 bởi Antonio Orionus, các thông báo bản quyền của dự án đó vẫn nằm trong `LICENSE` và `THIRD_PARTY_NOTICES.txt` theo yêu cầu của giấy phép đó; Creelbox không phải là dự án đó, không mang thương hiệu của dự án đó và không được xác nhận hay hỗ trợ bởi tác giả của dự án đó. Các lỗi ở đây thuộc về [kho lưu trữ này](https://github.com/MFayizE/Creelbox/issues).",
+  license_note: "Được phát hành theo [**GNU General Public License v3.0 or later (GPLv3)**](LICENSE) — miễn phí, mã nguồn mở và thuộc quyền sở hữu của bạn. Creelbox bắt đầu như một bản fork của dự án GPLv3 bởi Antonio Orionus, các thông báo bản quyền của dự án đó vẫn nằm trong `LICENSE` và `THIRD_PARTY_NOTICES.txt` theo yêu cầu của giấy phép đó; Creelbox không phải là dự án đó, không mang thương hiệu của dự án đó và không được xác nhận hay hỗ trợ bởi tác giả của dự án đó. Các lỗi ở đây thuộc về [kho lưu trữ này](https://github.com/MFayizE/creelbox/issues).",
   back_to_top: "↑ Quay lại đầu trang",
   footer_credit: "GPLv3 · Được xây dựng bởi <a href=\"https://github.com/MFayizE\">@MFayizE</a>",
 };

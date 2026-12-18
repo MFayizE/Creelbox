@@ -63,7 +63,7 @@ sudo apt install -y xvfb
 ### Kloonaa &amp; suorita
 
 \`\`\`bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -211,7 +211,7 @@ cta_latest: "↓ Asenna Creelbox",
   faq_q8: "Onko tämä laillista?",
   faq_a8: "Sellaisen lataaminen, johon sinulla on oikeus, on laillista. Sellaisen lataaminen, johon sinulla ei ole oikeutta, ei ole, eikä mikään työkalu muuta sitä. Katso ehdot alta.",
   trouble_h2: "Kun jokin menee pieleen",
-  trouble_intro: "1. **Tarkasta rivin loki:** Valitse *Lataukset*-näytöllä epäonnistunut kohde ja avaa oikeanpuoleisen tarkastimen **Lokit**-välilehti nähdäksesi tarkan moottorin viestin.\n2. **Tallenna diagnostiikkatiedosto:** Mene kohtaan *Asetukset → Käyttäytyminen → Tallenna diagnostiikka* niputtaaksesi versiot ja viimeaikaiset lokit ilman käyttäjäpolkuasi.\n3. **Avaa ongelmaraportti:** Liitä kyseinen paketti [GitHub Issues](https://github.com/MFayizE/Creelbox/issues) -sivulle, jotta voimme toisintaa ja korjata sen nopeasti.",
+  trouble_intro: "1. **Tarkasta rivin loki:** Valitse *Lataukset*-näytöllä epäonnistunut kohde ja avaa oikeanpuoleisen tarkastimen **Lokit**-välilehti nähdäksesi tarkan moottorin viestin.\n2. **Tallenna diagnostiikkatiedosto:** Mene kohtaan *Asetukset → Käyttäytyminen → Tallenna diagnostiikka* niputtaaksesi versiot ja viimeaikaiset lokit ilman käyttäjäpolkuasi.\n3. **Avaa ongelmaraportti:** Liitä kyseinen paketti [GitHub Issues](https://github.com/MFayizE/creelbox/issues) -sivulle, jotta voimme toisintaa ja korjata sen nopeasti.",
   trouble_terminal_summary: "Käynnistä päätteestä nähdäksesi yksityiskohtaiset käynnistyslokit (<code>--enable-logging --v=1</code>)",
   trouble_logs_note: "Liitä luotu tiedosto tai päätteen tuloste ongelmaraporttiisi.",
   tech_h2: "Pellin alla",
@@ -221,7 +221,7 @@ cta_latest: "↓ Asenna Creelbox",
   tos_h2: "Käyttöehdot &amp; Lisenssi",
   tos_note: "Creelbox on yleiskäyttöinen työpöytätyökalu henkilökohtaiseen käyttöön. Se, mitä lataat sillä ja onko sinulla siihen oikeus, on sinun vastuullasi — mukaan lukien sivustojen ehdot ja asuinpaikkasi tekijänoikeuslainsäädäntö. Älä käytä sitä kopioimaan tai levittämään teoksia, joihin sinulla ei ole oikeutta; tekijät eivät ota vastuuta väärinkäytöstä.",
   license_h2: "Lisenssi",
-  license_note: "Julkaistu [**GNU General Public License v3.0 tai uudempi (GPLv3)**](LICENSE) -lisenssillä — ilmainen, avoimen lähdekoodin sovellus, joka on sinun käytettävissäsi. Creelbox alkoi Antonio Orionuksen GPLv3-projektin haarana (fork), jonka tekijänoikeusilmoitukset säilyvät `LICENSE`- ja `THIRD_PARTY_NOTICES.txt`-tiedostoissa kyseisen lisenssin vaatimusten mukaisesti; Creelbox ei ole kyseinen projekti, se ei kanna sen brändäystä, eikä sen tekijä tue tai suosittele sitä. Tämän projektin virheet kuuluvat [tähän arkistoon](https://github.com/MFayizE/Creelbox/issues).",
+  license_note: "Julkaistu [**GNU General Public License v3.0 tai uudempi (GPLv3)**](LICENSE) -lisenssillä — ilmainen, avoimen lähdekoodin sovellus, joka on sinun käytettävissäsi. Creelbox alkoi Antonio Orionuksen GPLv3-projektin haarana (fork), jonka tekijänoikeusilmoitukset säilyvät `LICENSE`- ja `THIRD_PARTY_NOTICES.txt`-tiedostoissa kyseisen lisenssin vaatimusten mukaisesti; Creelbox ei ole kyseinen projekti, se ei kanna sen brändäystä, eikä sen tekijä tue tai suosittele sitä. Tämän projektin virheet kuuluvat [tähän arkistoon](https://github.com/MFayizE/creelbox/issues).",
   back_to_top: "↑ Takaisin alkuun",
   footer_credit: "GPLv3 · Tekijä <a href=\"https://github.com/MFayizE\">@MFayizE</a>",
 };

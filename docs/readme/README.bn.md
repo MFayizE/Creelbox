@@ -10,9 +10,9 @@
 
 **কোনো বিজ্ঞাপন নেই। কোনো অ্যাকাউন্ট নেই। কোনো আপসেল নেই। ডাউনলোড ছাড়া আপনার মেশিন থেকে কিছুই বাইরে যায় না।**
 
-[![রিলিজ](https://img.shields.io/github/v/release/MFayizE/Creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/Creelbox/releases/latest) [![বিল্ড](https://img.shields.io/github/actions/workflow/status/MFayizE/Creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/Creelbox/actions/workflows/release.yml) [![ওয়েবসাইট](https://img.shields.io/badge/Website-creelbox--site-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox-site/) ![প্ল্যাটফর্ম](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![লাইসেন্স](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![ভাষাসমূহ](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
+[![রিলিজ](https://img.shields.io/github/v/release/MFayizE/creelbox?label=Release&color=A7FF00&labelColor=071B18)](https://github.com/MFayizE/creelbox/releases/latest) [![বিল্ড](https://img.shields.io/github/actions/workflow/status/MFayizE/creelbox/release.yml?label=Build&labelColor=071B18)](https://github.com/MFayizE/creelbox/actions/workflows/release.yml) [![ওয়েবসাইট](https://img.shields.io/badge/Website-creelbox-A7FF00?labelColor=071B18)](https://mfayize.github.io/creelbox/) ![প্ল্যাটফর্ম](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-A7FF00?labelColor=071B18) [![লাইসেন্স](https://img.shields.io/badge/licence-GPLv3-A7FF00?labelColor=071B18)](../../LICENSE) ![ভাষাসমূহ](https://img.shields.io/badge/languages-50-A7FF00?labelColor=071B18)
 
-[**ওয়েবসাইট ↗**](https://mfayize.github.io/creelbox-site/) &nbsp;·&nbsp; [**↓ Creelbox ইনস্টল করুন**](#install) &nbsp;·&nbsp; [স্ক্রিনগুলো দেখুন](#the-four-screens) &nbsp;·&nbsp; [সোর্স থেকে বিল্ড করুন](#under-the-hood) &nbsp;·&nbsp; [সমস্যা রিপোর্ট করুন](https://github.com/MFayizE/Creelbox/issues)
+[**ওয়েবসাইট ↗**](https://mfayize.github.io/creelbox/) &nbsp;·&nbsp; [**↓ Creelbox ইনস্টল করুন**](#install) &nbsp;·&nbsp; [স্ক্রিনগুলো দেখুন](#the-four-screens) &nbsp;·&nbsp; [সোর্স থেকে বিল্ড করুন](#under-the-hood) &nbsp;·&nbsp; [সমস্যা রিপোর্ট করুন](https://github.com/MFayizE/creelbox/issues)
 
 <img src="../../build/banners/bn-8863f3d845.jpg" alt="Creelbox: ইউআরএল স্ক্রিন যেখানে একটি লিংক ডাউনলোডের জন্য প্রস্তুত, পাশে অন্তর্নির্মিত ব্রাউজার।" width="1200" />
 
@@ -130,10 +130,10 @@ Creelbox **YouTube** এবং **২,০০০+ অন্যান্য ভি�
 
 | প্ল্যাটফর্ম | ডাউনলোড | নোট |
 | :--- | :--- | :--- |
-| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | স্ট্যান্ডার্ড NSIS ইনস্টলার (`Setup.exe`) অথবা জিরো-ইনস্টল পোর্টেবল (`.exe`)। |
-| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | `Applications`-এ ড্র্যাগ করুন (Apple Silicon ও Intel), অথবা Homebrew cask-এর মাধ্যমে ইনস্টল করুন। |
-| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), Flatpak বান্ডেল, অথবা পোর্টেবল `.tar.gz` আর্কাইভ। |
-| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/Creelbox/releases/latest/download/SHA256SUMS) | [**সর্বশেষ রিলিজ নিন**](https://github.com/MFayizE/Creelbox/releases/latest) |
+| **Windows** | [![Windows Setup](https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Setup.exe) [![Windows Portable](https://img.shields.io/badge/Windows-Portable-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-win-x64-Portable.exe) | স্ট্যান্ডার্ড NSIS ইনস্টলার (`Setup.exe`) অথবা জিরো-ইনস্টল পোর্টেবল (`.exe`)। |
+| **macOS** | [![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-arm64.dmg) [![macOS Intel](https://img.shields.io/badge/macOS-Intel-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-mac-x64.dmg) | `Applications`-এ ড্র্যাগ করুন (Apple Silicon ও Intel), অথবা Homebrew cask-এর মাধ্যমে ইনস্টল করুন। |
+| **Linux** | [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.AppImage) [![Linux Flatpak](https://img.shields.io/badge/Linux-Flatpak-4A90D9?style=for-the-badge&logo=flathub&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.flatpak) [![Linux tar.gz](https://img.shields.io/badge/Linux-tar.gz-6B7280?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/Creelbox-linux-x64.tar.gz) | AppImage (`chmod +x`), Flatpak বান্ডেল, অথবা পোর্টেবল `.tar.gz` আর্কাইভ। |
+| **Verify** | [![SHA256 Checksums](https://img.shields.io/badge/SHA256-Checksums-4B5563?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MFayizE/creelbox/releases/latest/download/SHA256SUMS) | [**সর্বশেষ রিলিজ নিন**](https://github.com/MFayizE/creelbox/releases/latest) |
 
 <details>
 <summary><strong>Homebrew ও ওয়ান-লাইন শেল ইনস্টলার কমান্ড</strong></summary>
@@ -145,10 +145,10 @@ Creelbox **YouTube** এবং **২,০০০+ অন্যান্য ভি�
 brew install --cask MFayizE/creelbox/creelbox
 
 # Linux — AppImage
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --appimage
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --appimage
 
 # Linux — Flatpak
-curl -fsSL https://raw.githubusercontent.com/MFayizE/Creelbox/main/scripts/install.sh | sh -s -- --flatpak
+curl -fsSL https://raw.githubusercontent.com/MFayizE/creelbox/main/scripts/install.sh | sh -s -- --flatpak
 ```
 
 ইনস্টলার স্ক্রিপ্ট আপনার মেশিনের জন্য সঠিক বিল্ডটি বেছে নেয় এবং আপনার PATH-এ রাখে।
@@ -263,7 +263,7 @@ chmod +x Creelbox-linux-x64.AppImage
 
 ১. **সারি লগ ইন্সপেক্ট করুন:** *Downloads* স্ক্রিনে, ব্যর্থ আইটেমটি সিলেক্ট করুন এবং ডানদিকের ইন্সপেক্টরে **Logs** ট্যাবটি খুলুন, ইঞ্জিনের সঠিক বার্তাটি দেখতে।
 ২. **ডায়াগনস্টিক ফাইল সেভ করুন:** আপনার ইউজার ফোল্ডার পাথ মুছে ভার্সন ও সাম্প্রতিক লগ বান্ডেল করতে *Settings → Behaviour → Save diagnostics*-এ যান।
-৩. **সমস্যা রিপোর্ট করুন:** সেই বান্ডেলটি [GitHub Issues](https://github.com/MFayizE/Creelbox/issues)-এ অ্যাটাচ করুন যাতে আমরা তা পুনরুৎপাদন করে দ্রুত ঠিক করতে পারি।
+৩. **সমস্যা রিপোর্ট করুন:** সেই বান্ডেলটি [GitHub Issues](https://github.com/MFayizE/creelbox/issues)-এ অ্যাটাচ করুন যাতে আমরা তা পুনরুৎপাদন করে দ্রুত ঠিক করতে পারি।
 
 <details>
 <summary><strong>ভার্বোস স্টার্টআপ লগের জন্য টার্মিনাল থেকে লঞ্চ করুন (<code>--enable-logging --v=১</code>)</strong></summary>
@@ -354,7 +354,7 @@ sudo apt install -y xvfb
 ### ক্লোন করুন ও চালান
 
 ```bash
-git clone https://github.com/MFayizE/Creelbox
+git clone https://github.com/MFayizE/creelbox
 cd Creelbox
 mise trust
 mise install
@@ -381,7 +381,7 @@ bun run dist:win     # সমর্থিত হোস্টে Windows টা�
 
 Creelbox ব্যক্তিগত ব্যবহারের জন্য একটি সাধারণ ডেস্কটপ টুল। আপনি এটি দিয়ে কী ডাউনলোড করছেন এবং আপনার তা করার অধিকার আছে কিনা, তা আপনার নিজের দেখার বিষয় — যার মধ্যে সাইটের শর্তাবলী ও আপনার এলাকার কপিরাইট আইন অন্তর্ভুক্ত। আপনার অধিকার নেই এমন কাজ কপি বা রিডিস্ট্রিবিউট করতে এটি ব্যবহার করবেন না; অপব্যবহারের জন্য লেখকরা কোনো দায়ভার গ্রহণ করেন না।
 
-[**GNU General Public License v৩.০ বা তার পরবর্তী (GPLv৩)**](../../LICENSE)-এর অধীনে রিলিজ করা হয়েছে — বিনামূল্যে, ওপেন সোর্স এবং আপনার ব্যবহারের জন্য। Creelbox আন্তোনিও ওরিওনাসের একটি GPLv৩ প্রজেক্টের ফর্ক হিসেবে শুরু হয়েছিল, যার কপিরাইট নোটিশ লাইসেন্সের নিয়ম অনুযায়ী `LICENSE` ও `THIRD_PARTY_NOTICES.txt`-এ রাখা হয়েছে; Creelbox সেই প্রজেক্ট নয়, এর কোনো ব্র্যান্ডিং বহন করে না এবং এর লেখকের দ্বারা অনুমোদিত বা সমর্থিত নয়। এখানকার বাগগুলো [এই রিপোজিটরিতে](https://github.com/MFayizE/Creelbox/issues) জানান।
+[**GNU General Public License v৩.০ বা তার পরবর্তী (GPLv৩)**](../../LICENSE)-এর অধীনে রিলিজ করা হয়েছে — বিনামূল্যে, ওপেন সোর্স এবং আপনার ব্যবহারের জন্য। Creelbox আন্তোনিও ওরিওনাসের একটি GPLv৩ প্রজেক্টের ফর্ক হিসেবে শুরু হয়েছিল, যার কপিরাইট নোটিশ লাইসেন্সের নিয়ম অনুযায়ী `LICENSE` ও `THIRD_PARTY_NOTICES.txt`-এ রাখা হয়েছে; Creelbox সেই প্রজেক্ট নয়, এর কোনো ব্র্যান্ডিং বহন করে না এবং এর লেখকের দ্বারা অনুমোদিত বা সমর্থিত নয়। এখানকার বাগগুলো [এই রিপোজিটরিতে](https://github.com/MFayizE/creelbox/issues) জানান।
 
 ---
 
@@ -395,6 +395,6 @@ Creelbox ব্যক্তিগত ব্যবহারের জন্য �
 
 GPLv৩ · তৈরি করেছেন <a href="https://github.com/MFayizE">@MFayizE</a> · <a href="#top">↑ উপরে ফিরে যান</a>
 
-<sub>সর্বশেষ আপডেট: 2026-12-15।</sub>
+<sub>সর্বশেষ আপডেট: 2026-12-18।</sub>
 
 </div>
