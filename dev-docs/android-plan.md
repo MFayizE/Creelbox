@@ -1,6 +1,8 @@
 # Creelbox for Android — functionality plan
 
-Capacitor shell, Kotlin native layer, the existing React renderer reused as-is.
+Capacitor 9.2 shell, Kotlin native layer, and the existing React 19 / Tailwind v4 /
+shadcn renderer reused directly (no `@ionic/react` UI override layer — keeping desktop
+token parity while using Capacitor native plugins for Android system integration).
 
 **Scope: functionality only.** Layout, theme parity and the touch-affordance work are
 deliberately out: they live in [android-design.md](android-design.md). This plan covers what the
@@ -172,32 +174,54 @@ Desktop has three doors: paste, Explore, global hotkey. Android replaces the thi
 `intake` (8 methods) already models placement, probe-retry, needs-choice answers and
 list offers independently of platform. It ports as-is; only the entry points change.
 
-### 4.3 Storage
+### 4.3 Storage & pre-flight space check
 
 yt-dlp needs a real filesystem path; SAF gives a document URI. So:
 
-1. Download into app-private storage (`context.filesDir`) — fast, no permissions.
-2. On completion, copy into the user's SAF tree.
-3. Delete the private copy.
+1. Pre-flight free-space check on both `context.filesDir` (`StatFs`) and the target SAF
+   volume before starting large jobs: because staging + copying temporarily requires up to
+   **2× the output file size**, surface a blocking `lowStorage` notice before a download
+   fails mid-copy.
+2. Download into app-private storage (`context.filesDir`) — fast, no permissions.
+3. On completion, copy into the user's SAF tree.
+4. Delete the private copy, and expose residual staging / `.part` cache usage with a
+   **Clear temporary cache** action in `Settings → Storage`.
 
-One extra write per file: a 4 GB download touches 8 GB of IO. Surface it as a
-"Finishing…" state so a row does not appear stuck at 100 %.
+One extra write per file: a 4 GB download touches 8 GB of IO. Surface it as a human
+`"Saving to folder…"` state so a row never appears stuck at 100 %.
 
 `queue.cmd.changeOutputTarget` and the output-dir column carry a tree-URI label
 instead of a path.
 
-### 4.4 Background execution
+### 4.4 Background execution & Android 13+ permissions
 
 Downloads run in a `dataSync` foreground service with a progress notification.
 
-**The 6-hour budget is a real constraint** (§2). A long 4K queue can exceed it:
+- **Notification permission timing (Android 13+ / API 33+):** Do not fire
+  `POST_NOTIFICATIONS` cold at first launch. Explain why Creelbox needs it (live progress
+  and background pause alerts) in onboarding with a visible **Skip** option, and re-prompt
+  contextually when the user starts their first download if skipped.
+- **The 6-hour budget is a real constraint** (§2). A long 4K queue can exceed it:
+  - Implement `Service.onTimeout()` → pause the queue, notify why in plain language, and
+    resume when the app is next foregrounded (which resets the budget).
+  - Never let it reach `RemoteServiceException`. That is a crash.
+  - Run the FFmpeg merge stage as `mediaProcessing`, which has its **own separate**
+    6-hour counter — splitting the stages buys headroom for free.
+  - Test with `adb shell am compat enable FGS_INTRODUCE_TIME_LIMITS <pkg>`.
 
-- Implement `Service.onTimeout()` → pause the queue, notify why, resume when the app
-  is next foregrounded (which resets the budget).
-- Never let it reach `RemoteServiceException`. That is a crash.
-- Run the FFmpeg merge stage as `mediaProcessing`, which has its **own separate**
-  6-hour counter — splitting the stages buys headroom for free.
-- Test with `adb shell am compat enable FGS_INTRODUCE_TIME_LIMITS <pkg>`.
+### 4.5 Capacitor native plugin surface
+
+Keep the Capacitor layer thin and official so the renderer gets genuine Android behavior:
+
+- **`@capacitor/app`** — hardware/gesture `backButton` chain + `appUrlOpen` (`creelbox://`)
+- **`@capacitor/status-bar` + Kotlin `WindowInsetsCompat`** — theme-matched system bars +
+  exact `--inset-top`, `--inset-bottom`, `--inset-left`, `--inset-right`, `--inset-ime`
+  CSS custom properties (never relying on Android WebView `env()` alone)
+- **`@capacitor/keyboard`** — IME show/hide height events so bottom nav hides and bottom
+  omnibar/inputs lift smoothly above the keyboard
+- **`@capacitor/haptics`** — subtle native tactile feedback on toggle/pin/queue/confirm
+- **`@capacitor/network`** — live offline + metered-connection (`ConnectivityManager`)
+  detection feeding the single notice slot and auto-resume when back online
 
 ---
 
@@ -391,7 +415,7 @@ phase 2 proving the shell boots.
 | --- | --- | --- |
 | **0** | Desktop `1.0.0` ships (**done**). | Unblocks everything. |
 | **1** | Extract `packages/shared` + `packages/renderer` (and logger/platform-global shims); desktop consumes them. Keep `packages/yt-dlp-bridge` unchanged. No Android code. | Contract compiler-enforced. Valuable alone; reversible. |
-| **2** | Capacitor shell. Inject `window.platform = 'android'`, `appVersion`, `runtimeInfo`; renderer boots in a WebView against `browserMock.ts` via `bootstrapBridge.ts`. | Real UI on a real phone, no Kotlin written. |
+| **2** | Capacitor shell (`@capacitor/app`, `status-bar`, `keyboard`, `haptics`, `network`) + Kotlin `WindowInsetsCompat` bridge. Inject `window.platform = 'android'`, `appVersion`, `runtimeInfo`; renderer boots in a WebView against `browserMock.ts` via `bootstrapBridge.ts`. | Real UI on a real phone, no Kotlin engine yet. |
 | **3** | Kotlin engine: NDK `ffmpeg-kit-next` `.aar` build, QuickJS + EJS solver bundle, Chaquopy + runtime `yt-dlp` zipapp overlay + cancellation hooks. Probe & single download. | One real download on a phone. |
 | **4** | Queue (9 statuses), Room persistence, `dataSync` + `mediaProcessing` foreground services, `onTimeout()`, SAF copy, resume-after-kill. | Real queue surviving backgrounding and process death. |
 | **5** | Explore: native `WebView` + overlay occlusion, scoped Netscape cookie adapter, `shouldInterceptRequest` + JS cosmetic ad-blocker, offscreen PO token `WebView`. | Explore minus Google sign-in. |

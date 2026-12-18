@@ -2,10 +2,12 @@
 
 Companion to [android-plan.md](android-plan.md), which covers functionality. This
 document covers what the app *looks and feels like* on a phone: layout, theme parity,
-touch affordances and the interaction model Android imposes.
+touch affordances, accessibility, empty/error states, and the interaction model Android
+imposes.
 
-Derived from [`prototypes/android-prototype.html`](prototypes/android-prototype.html) (reviewed and corrected 2026-12-15) and
-measured against the repository at the commit this file lands on.
+Derived from [`prototypes/android-prototype.html`](prototypes/android-prototype.html)
+(audited and refined against Android Material 3 ergonomics, WCAG 2.2 AA, and Creelbox's
+desktop `DESIGN.md`) and measured against the repository at the commit this file lands on.
 
 ---
 
@@ -18,204 +20,265 @@ src/shared/constants.ts:96  export const WINDOW_MIN_WIDTH = 720
 src/shared/constants.ts:97  export const WINDOW_MIN_HEIGHT = 760
 ```
 
-A phone viewport is 360–430 CSS px. Every layout was designed, built and reviewed
-against a floor nearly twice that. Tailwind breakpoint usage is concentrated —
-`QuickProfileControl.tsx` alone holds 64 of the `md:`/`lg:`/`xl:` hits — and there are
-only 9 `@container` queries in the whole renderer.
+A small Android phone viewport is `360×640` to `430×932` CSS px (and `640×360` in
+landscape). Every desktop layout was built against a floor nearly twice that width.
+Tailwind breakpoint usage is concentrated — `QuickProfileControl.tsx` alone holds 64 of
+the `md:`/`lg:`/`xl:` hits — and there are only 9 `@container` queries in the whole
+renderer.
 
-**This is not a responsiveness pass. It is a second layout for every screen.** Any
-estimate that assumes otherwise is wrong.
+**This is not a responsiveness pass. It is a mobile-first second layout for every
+screen.** Design for `360×640` phones first, adapt cleanly to phone landscape
+(`max-height: 480px`), and expand gracefully to tablets (`≥ 720 px` with an `84 dp`
+left navigation rail and a `720 px` maximum reading measure so cards and paragraphs never
+stretch edge-to-edge).
+
+### Capacitor-only shell vs Ionic UI
+
+Creelbox uses **Capacitor 9.2 + the existing React 19 / Tailwind v4 / shadcn (`base-nova`)
+renderer** rather than adopting `@ionic/react` UI components:
+
+- Shipping Creelbox's own `styles.css` and primitives preserves 100% visual and token
+  parity with desktop without fighting Ionic's Shadow DOM Material/iOS theme overrides.
+- Native mobile conventions (status/navigation bar colors, `WindowInsetsCompat`
+  safe-area/IME forwarding, hardware back stack, haptic feedback, swipe-down bottom
+  sheets, network status) come directly from Capacitor plugins (`@capacitor/app`,
+  `@capacitor/status-bar`, `@capacitor/keyboard`, `@capacitor/haptics`,
+  `@capacitor/network`) plus small Kotlin bridges — never from copying stock Material
+  Design chrome everywhere.
 
 ---
 
-## 2. Theme parity
+## 2. Theme parity & token contract
 
-Non-negotiable: identical to desktop.
+Non-negotiable: identical brand identity to desktop.
 
-`src/renderer/src/styles.css` is 1 732 lines with **179 unique CSS custom properties**
-(242 declarations), across `@theme` (line 21), `:root` (95, 1319), `@layer base` (100),
-`@theme inline` (1262) and `.dark` (1424). Tailwind **4.3.5**.
+`src/renderer/src/styles.css` holds Creelbox's single token contract across light and
+dark schemes (`tests/unit/style-contract.test.ts` enforces WCAG AA 4.5:1 body / 3:1
+large text in both schemes). **The stylesheet ships byte-identical.** No fork, no mobile
+color override file, and no raw hex colors in components.
 
-**The stylesheet ships byte-identical.** No fork, no mobile variant, no override file.
-Theme parity is therefore free, and `tests/unit/style-contract.test.ts` (WCAG AA 4.5:1
-in both schemes) keeps it honest on both platforms at once.
+| Token | Light | Dark | Role |
+| --- | --- | --- | --- |
+| `--background` | `#f8faf8` | `#071b18` | App canvas & system bars |
+| `--card` | `#ffffff` | `#0b221e` | Cards, sheets, surfaces |
+| `--secondary` | `#f2f7f4` | `#0f2c26` | Inset panels, tonal buttons |
+| `--primary` | `hsl(81 100% 50%)` | `hsl(81 100% 50%)` | Primary CTA fill (`#a6ff00`) |
+| `--primary-foreground` | `hsl(171 59% 7%)` | same | Ink on lime (`#071b18`) |
+| `--muted-foreground` | `#4b665d` | `#9ab7ad` | Secondary copy (AA ≥ 4.5:1) |
+| `--text-subtle` | `#5f7970` | `#6e8c82` | Captions & metadata (AA ≥ 4.5:1) |
+| `--destructive` | `hsl(0, 72%, 51%)` | `hsl(351, 95%, 71%)` | Errors & destructive actions |
+| `--success` | `hsl(155, 80%, 24%)` | `#34d399` | Completed & verified states |
+| `--warning` | `hsl(32, 95%, 36%)` | `#fbbf24` | Held, metered, or action-needed states |
 
-### Build from tokens, never from hex
+**Theme preference (`System / Light / Dark`):** Default to `System` (matching desktop
+`DEFAULTS.uiTheme = 'system'`) with explicit `Light` and `Dark` overrides in
+`Settings → Media & Appearance` as a 3-way segmented control, plus quick toggle access.
 
-The prototype hand-typed `#A7FF00`. Our `--primary` is `hsl(81 100% 50%)` = `#A6FF00`.
-One point off in the red channel — invisible, and exactly the kind of drift that
-compounds. Anything a token can express must read the token:
+### Safe-area, edge-to-edge & IME CSS contract
 
-| Token | Value |
-| --- | --- |
-| `--primary` | `hsl(81 100% 50%)` |
-| `--primary-foreground` | `hsl(171 59% 7%)` |
-| `--destructive` | `hsl(0, 72%, 51%)` light / `hsl(351, 95%, 71%)` dark |
-| `--success` | `hsl(155, 80%, 24%)` |
-| `--warning` | `hsl(32, 95%, 36%)` |
-| `--radius` | `0.625rem` |
+Android 15 (`targetSdk 35+`) enforces edge-to-edge rendering, and stock Android WebViews
+frequently report `0px` for `env(safe-area-inset-*)` or omit IME height changes when the
+soft keyboard opens. Kotlin forwards `WindowInsetsCompat` (`systemBars` + `displayCutout`
++ `ime`) into five root CSS custom properties with standard fallbacks:
 
-`tests/unit/cn-design-tokens.test.ts` already enforces this on the TypeScript side.
+```css
+:root {
+  --inset-top: env(safe-area-inset-top, 0px);
+  --inset-bottom: env(safe-area-inset-bottom, 0px);
+  --inset-left: env(safe-area-inset-left, 0px);
+  --inset-right: env(safe-area-inset-right, 0px);
+  --inset-ime: 0px;
+}
+```
 
-### Android-specific additions — two only
-
-- Forward `WindowInsetsCompat` (`systemBars` + `displayCutout` + `ime`) from Kotlin into
-  root CSS custom properties rather than relying on `env(safe-area-inset-*)` alone:
-  Android 15 (`targetSdk 35+`) enforces edge-to-edge, and stock Android WebViews often
-  report `0px` for `env()` cutouts or omit IME height changes when the bottom omnibar
-  focuses.
-- Status and navigation bar colours set natively from the same two values the theme
-  defines, so system chrome matches rather than approximates.
-
-Dark mode follows the **app** setting, not the system, so behaviour is identical
-across platforms.
+- Fixed headers pad top by `var(--inset-top)`; bottom navigation and sheet footers pad
+  bottom by `var(--inset-bottom)`.
+- Status bar and gesture navigation bar colors are set natively via `@capacitor/status-bar`
+  (and Kotlin `WindowInsetsControllerCompat`) from `--background` so system chrome matches
+  seamlessly in both themes.
+- **IME open behavior (`--inset-ime > 0`):** Hide the bottom navigation bar while the soft
+  keyboard is open, lift focused inputs and Explore's bottom omnibar above
+  `var(--inset-ime)`, and never unmount/re-render an active `<input>` on `input` events
+  (which dismisses the Android keyboard after one keystroke).
 
 ---
 
 ## 3. The interaction model Android imposes
 
-Desktop assumptions measured in the renderer, each needing a touch answer:
+Desktop assumptions measured in the renderer, each needing a touch & TalkBack answer:
 
 | Assumption | Files | Answer on touch |
 | --- | --- | --- |
-| Tooltips (`Hint`) | **39** import sites (`40` files total) | No hover on touch. Tooltip content must be reachable another way — visible labels or long-press. The most widespread single change. |
-| Keyboard triggers (`onKeyDown` / shortcuts / hotkeys) | 51 | Keep for hardware-keyboard users; never the only route. |
-| Context menus | 10 | Long-press (inside Explore `WebView`, resolve conflicts with Chromium's native link-preview menu via `WebView.HitTestResult`). |
-| `group-hover` reveals | 5 | Always visible, or moved into the row's own actions. |
-| `dnd-kit` drag | 5 | Column reorder is meaningless without the table. Queue reorder fights pull-to-scroll in `useVirtualizer`: use an explicit reorder mode or Move Up/Down actions rather than bare touch drag, and move multi-select out of permanent narrow row checkboxes into long-press / Select mode. |
-| Virtualiser | 4 | Keep — essential on phones. Re-tune `overscan` for fling. |
+| Tooltips (`Hint`) | **39** import sites (`40` files total) | No hover on touch and no native `title` attributes (`no-native-title.test.ts`). Surface concise visible labels, helper text, or long-press sheets; every icon-only button carries an explicit `aria-label`. |
+| Keyboard triggers (`onKeyDown` / shortcuts / hotkeys) | 51 | Keep for hardware keyboards & D-pad/Switch Access; never the only route. |
+| Context menus | 10 | Long-press + visible overflow button (`48×48dp`); resolve Explore `WebView` conflicts via `WebView.HitTestResult`. |
+| `group-hover` reveals | 5 | Always visible, or placed inside the row's tap-to-open detail sheet. |
+| `dnd-kit` drag | 5 | Queue reorder fights fling-to-scroll in `useVirtualizer`: use an explicit reorder mode or Move Up/Down actions (WCAG 2.2 §2.5.7 single-pointer alternative). Multi-select enters via long-press / Select mode. |
+| Virtualiser | 4 | Keep — essential on phones. Memoise row components and re-tune `overscan` for fling. |
 
 ### Back is a first-class control
 
-**Back is the most-used gesture in Android.** It must dismiss whatever is on top, in
-order. The prototype originally had no back handling at all; it now implements:
+**Back is the most-used gesture in Android** (wired via `@capacitor/app` `backButton` and
+Android 14+ predictive back). It dismisses whatever is on top, in exact order:
 
 ```
-notification shade → bottom sheet → settings sub-page → settings root
+confirm dialog → notification shade → bottom sheet → settings sub-page → settings root
   → expanded notices → queue search → non-root tab → finish activity
 ```
 
-Every overlay added from here must join that chain. A sheet that back cannot dismiss
-is a bug, not a detail.
+Every overlay added from here must join that chain. A sheet or dialog that Back cannot
+dismiss is a blocker bug.
+
+### Bottom sheets, haptics & micro-interactions
+
+- **Drag-to-dismiss sheets:** Bottom sheets support drag-down on the handle/header with
+  velocity-based dismissal (`velocity > 0.35 px/ms` or drag `> 96 px`), in addition to
+  scrim tap, `48×48dp` Close button, and Back gesture.
+- **Tactile press feedback (`< 100 ms`):** Every pressable button, row, chip, and switch
+  provides immediate `:active` feedback (subtle opacity/surface tint or `scale(0.98)`
+  without layout shifts) paired with light `@capacitor/haptics` (`ImpactStyle.Light` on
+  toggles/pins, `NotificationType.Success` on queued/finished, `Warning` on destructive
+  confirm).
+- **Reduced motion (`prefers-reduced-motion: reduce`):** Collapse sheet/screen slides and
+  splash zoom to fast `120 ms` opacity crossfades (or instant state swaps) with zero
+  transform travel.
 
 ---
 
 ## 4. Screen-by-screen
 
-Ordered by difficulty, measured against components that exist today.
+Ordered by implementation difficulty against existing desktop components:
 
-| Screen | Desktop form | Phone form | Difficulty |
-| --- | --- | --- | --- |
-| **Downloads** | table, 10 columns, drag-reorder, virtualised | `src/renderer/src/components/queue/QueueCards.tsx` **already exists** with 16 `sm:` rules — promote it to the only phone view, drop the table below 720 px | **Low.** The Downloads rebuild did this work already. |
-| **URL** | one-column wizard | mostly works; format picker becomes a sheet | Low–medium |
-| **Profiles** | two-pane editor | full-screen editor as a pushed route | Medium |
-| **Settings** | wide forms | list → detail navigation | Medium |
-| **Explore** | tab strip + omnibar + native view | tab switcher sheet; bottom omnibar collapses cleanly when IME opens | Medium–high |
+| Screen | Desktop form | Phone form (`360 px+`) | Tablet (`≥ 720 px`) | Difficulty |
+| --- | --- | --- | --- | --- |
+| **Downloads** | 10-col table, drag-reorder | Promote `QueueCards.tsx` (max 3 lines/row), live search without unmounting input, filter chips, tap row → Detail sheet | Left `84 dp` rail + centered `720 px` max-width list (or 2-pane inspector) | **Low** |
+| **Pull (URL)** | Single-column deck + 2-step wizard | Calm composer (`inputmode="url"`, inline validation), active profile strip, 5 pinned chips, 2-step **Interactive Download** sheet (`Format → Review`, pre-selected from profile) | Centered `720 px` column beside rail | Low–medium |
+| **Profiles** | Two-pane studio | Pinned-order chips + spacious profile cards + full-screen/sheet editor with inline name validation | 2-column profile grid capped at `840 px` | Medium |
+| **Settings** | Wide forms | Hierarchical list → detail stack, in-settings search (`20+` items), `System/Light/Dark` 3-way theme, temp cache readout & clear | List → detail with `720 px` reading measure | Medium |
+| **Explore** | Tab strip + omnibar + native view | Locked viewport, compact banner, bottom thumb omnibar + `48×48dp` actions + Tab Switcher sheet; omnibar lifts cleanly above IME | Left rail + wide browser pane | Medium–high |
 
-### Navigation
+### Navigation & naming
 
-Four-tab bottom bar: **Pull · Explore · Downloads · Profiles**, with a count badge on
-Downloads. Bottom placement is correct for thumb reach; so is Explore's bottom omnibar.
+Four-tab bottom bar on phones (**Pull · Explore · Downloads · Profiles**), morphing to an
+`84 dp` left Navigation Rail on tablets (`≥ 720 px`, driven by viewport width media query,
+never stuck on narrow phones). On compact phone landscape (`max-height: 480px`), top bar
+and bottom nav tighten cleanly (`44–48 dp` height) so vertical reading space is preserved.
 
-**Naming must be settled before strings land.** The prototype shipped a tab labelled
-"Queue" above a screen titled "Downloads" — now both read **Downloads**, matching
-`en.json`. "Pull" remains a deliberate mobile rename of what desktop calls `url`. Both
-`pull` and any other new label are **new i18n keys across 50 locales**, which is a
-translation-sync event (ADR 0017), not a UI tweak. Decide now, not after.
+**Naming must be settled before strings land:** Desktop calls the first tab `url` and the
+queue `Downloads`. Mobile uses **Pull** and **Downloads** — settle any new mobile keys in
+`en.json` before layout work lands (ADR 0017).
 
 ---
 
-## 5. Notices: one slot, never a stack
+## 5. Notices, empty states, errors & destructive safety
 
-The sharpest finding from the prototype review, and the one real blocker.
+### One notice slot, never a stack
 
-Three conditions genuinely co-occur — a phone on mobile data, backgrounded overnight,
-killed by the OS. Rendered as three stacked banners they consumed the entire viewport
-and pushed the queue off screen. The screen became nothing but notices.
+Multiple mobile conditions genuinely co-occur (offline, low disk space, metered mobile
+data, background time limit, post-kill recovery). Stacking banners pushes the queue off
+screen.
 
-**The rule: one notice slot.** Highest priority renders expanded; the rest collapse to
-a tappable `N more notices` pill that expands in place and closes on back.
+**The rule: one notice slot.** Highest priority renders expanded; the rest collapse into a
+`48 dp`-tall `"N more notices"` button that expands in place and closes on Back.
 
 Priority order:
 
-1. `fgsTimeout` — queue stopped, needs action, and surprising
-2. `metered5G` — queue stopped, needs action, expected
-3. `processRecovered` — informational
+1. `lowStorage` — insufficient free space for the 2× safe `filesDir → SAF` copy (blocking)
+2. `offline` — no internet connection; queued items pause and resume automatically when back online
+3. `fgsTimeout` — Android background 6h time limit reached; tap Resume to reset budget
+4. `metered5G` — paused on metered mobile data; tap to resume on mobile data
+5. `processRecovered` — restored cleanly after Android closed the app (informational)
 
-Any new condition joins this list with an explicit rank. Nothing renders a banner
-outside the slot.
+### Plain human copy (never leak internals)
+
+User-facing surfaces speak Creelbox's calm human language — never raw Kotlin/Android
+identifiers (`Service.onTimeout`, `Room`, `ACTION_OPEN_DOCUMENT_TREE`, `403`, `Chaquopy`,
+`dataSync`, `.part`, `NEEDS-CHOICE`). Keep exact technical diagnostics inside **Downloads
+→ Detail → Logs** and **Settings → Diagnostics & Logs**.
+
+### Empty states, destructive confirmation & Undo
+
+- **Four-part empty states:** Every empty view (zero search results, empty filter bucket,
+  empty queue) shows an icon, a concise positive heading, a one-line explanation, and a
+  primary recovery button (`"Clear search"`, `"Show all downloads"`, or `"Paste a link"`).
+  Never render a blank screen.
+- **Destructive actions:** Irreversible actions (`Clear Explore browsing data`, `Cancel
+  active download`) require a single confirmation dialog with **Cancel on the left** and
+  the **red action verb on the right** (never `"OK"`/`"Yes"`). Reversible removals
+  (`Remove finished item`, `Unpin profile`) execute immediately with a **5-second Undo
+  snackbar**.
+- **Onboarding:** Always include a visible `"Skip for now"` / `"Use default folder"` path
+  and a clear pre-permission card explaining Android 13+ **Download notifications** before
+  triggering `POST_NOTIFICATIONS`.
 
 ---
 
-## 6. Touch affordances
+## 6. Touch affordances, typography & semantics
 
-### Scroll affordance on chip rows
-
-Chip rows clipped mid-glyph at the right edge in both the share sheet and the Pull
-screen. **On touch, a clipped chip reads as broken rather than scrollable** — there is
-no hover, no scrollbar, no cursor change to suggest otherwise. Every horizontally
-scrolling row carries a trailing fade mask and right scroll padding.
-
-### No scrollbars
-
-Android WebView renders none. Nothing may depend on one for the affordance of "there
-is more below", and nothing may reserve width for one.
-
-### Targets
-
-Minimum 44 px on every interactive element — chips, the notice expander, row actions,
-tab bar items.
+- **Touch targets (`48×48dp` Android minimum):** Every interactive control — icon buttons,
+  chips, `"Manage"` links, steppers (`−`/`+`), switches, overflow menus, notice expanders,
+  and bottom-nav items — must have a minimum `48×48dp` hit area with at least `8dp` gap
+  between adjacent targets. Smaller visual glyphs expand their hit box transparently via
+  padding or pseudo-elements, never via `box-sizing: content-box` border hacks.
+- **Status plus icon (WCAG 1.4.1 & `DESIGN.md`):** Every status badge (`Downloading`,
+  `Saving…`, `Choose format`, `Checking…`, `Queued`, `Paused`, `Done`, `Failed`,
+  `Cancelled`) pairs a `14 px` SVG icon with plain text. Never use color alone, and **never
+  use emoji** (`⚡`, `📶`, `🔔`) as structural UI icons.
+- **Typography floor:** Body copy `15–16 sp` (`line-height: 1.45–1.55`), supporting labels
+  and badges **`≥ 12 sp`** (never `10–11 px` on user-facing copy). All live counters
+  (progress %, speed, timers, steppers) use `font-variant-numeric: tabular-nums`. Respect
+  Android font scaling up to `200%` without clipping or horizontal overflow.
+- **Semantic accessibility:** Use real `<button>`, `<input>`, `<label>`, `role="switch"`
+  with `aria-checked`, `aria-live="polite"` on toasts/status announcements, and `aria-label`
+  on every icon-only button.
+- **Chip rows & scrollbars:** Horizontally scrolling chip rows always carry a trailing
+  fade mask (removed at scroll end) and right scroll padding. Hide visual scrollbars across
+  every scroll container (`.screen-body`, `.exp-scroll`, `.sheet-body`, `#set-body`).
 
 ---
 
 ## 7. Performance of the surface
 
 Runtime and bridge performance live in [android-plan.md](android-plan.md) §7. What
-belongs here is what the *stylesheet* costs on a low-end WebView. Measured in our CSS:
+belongs here is what the *stylesheet* costs on a low-end Android WebView:
 
-| Property | Occurrences | Action |
+| Property | Occurrences in desktop CSS | Android rule |
 | --- | --- | --- |
-| `animate-*` | 41 | Audit on device; drop any animating layout rather than transform/opacity. |
-| `transition-all` | 9 | Replace with explicit properties — `all` makes the compositor watch everything. |
-| `blur()` / `filter:` | 22 (incl. `styles.css`) | Measure; classic low-end WebView killers. |
-| `shadow-{lg,xl,2xl}` | 6 | Cheap when static, expensive on scrolling content. |
-| `backdrop-blur` | 3 | Measure first; likely the three most expensive classes in the app. |
+| `animate-*` | 41 | Animate `transform` and `opacity` only (`150–300 ms`); collapse under `prefers-reduced-motion`. |
+| `transition-all` | 9 | Replace with explicit compositor properties (`transform`, `opacity`, `background-color`). |
+| `blur()` / `filter:` | 22 (incl. `styles.css`) | Measure and strip from scrolling/overlay surfaces on low-end WebViews. |
+| `backdrop-blur` | 3 | **Forbidden on Android overlays** (sheets, scrims, notification shade): use solid high-alpha scrims (`rgba(4, 15, 12, 0.72)`) for locked 60 fps. |
+| `shadow-{lg,xl,2xl}` | 6 | Static overlays only; never on scrolling list cards (use tonal surface elevation + 1px hairline). |
 
-Profile on a **real low-end device**. WebView version varies independently of Android
-version — check with `adb shell dumpsys webviewupdate`.
-
-`tests/browser/queue-virtual-rows.spec.ts` is the model for a device-side budget test.
-It has already caught one real regression (57 s → 108 s, recovered to 66 s by memoising
-row components), so the harness is proven.
+Profile on a **real low-end device** (`adb shell dumpsys webviewupdate`), reusing
+`tests/browser/queue-virtual-rows.spec.ts` as the device-side frame-budget model.
 
 ---
 
 ## 8. Order of work
 
-Design work runs in parallel with the engine phases in [android-plan.md](android-plan.md), against the
-mock backend, so it does not block on Kotlin.
+Design work runs in parallel with the engine phases in [android-plan.md](android-plan.md)
+against `browserMock.ts`, so it does not block on Kotlin.
 
 | Phase | Work | Ends with |
 | --- | --- | --- |
-| **D0** | Settle naming (`pull`, `downloads`) and land the i18n keys. | Strings stable before layouts consume them. |
-| **D1** | Root shell: safe areas, system bar colours, bottom tab bar, back chain. | The frame every screen sits in. |
-| **D2** | Downloads at 360 px — promote `QueueCards`, hide the table. | The highest-traffic screen, cheapest win. |
-| **D3** | Notice slot, chip scroll affordance, 44 px targets. | The cross-cutting rules, applied once. |
-| **D4** | URL and Profiles phone layouts. | Intake and configuration usable. |
-| **D5** | The 39 `Hint` import sites (40 files) — a touch route to every tooltip's content. | No hover-only information. |
-| **D6** | Settings list → detail; Explore tab switcher and omnibar. | Every screen usable at 360 px. |
-| **D7** | Device-matrix pass on the table in §7. | Measured, not assumed. |
+| **D0** | Settle naming (`pull`, `downloads`) and mobile i18n keys. | Strings stable before layouts consume them. |
+| **D1** | Root shell: `WindowInsetsCompat` CSS tokens (`--inset-*`, `--inset-ime`), native system bar colors, 4-tab bottom bar / `≥ 720 px` tablet rail, Back chain, reduced motion. | Native-feeling edge-to-edge frame across phones & tablets. |
+| **D2** | Downloads at `360 px` — promote `QueueCards`, status+icon badges, non-unmounting live search, 4-part empty states, Undo snackbar. | Highest-traffic screen proven at `360×640`. |
+| **D3** | One notice slot (incl. offline & low-storage), chip scroll fade, `48×48dp` targets, semantic switches & ARIA labels. | Cross-cutting mobile ergonomics enforced once. |
+| **D4** | Pull (`inputmode="url"`, inline validation), 2-step Interactive sheet (`Format → Review`), and Profiles editor. | Intake and recipes complete on touch. |
+| **D5** | The 39 `Hint` import sites (40 files) — touch route + `aria-label` for every tooltip. | Zero hover-only info or unlabeled icons. |
+| **D6** | Settings list → detail (search, `System/Light/Dark`, cache clear, destructive confirm) & Explore bottom omnibar / tab switcher. | Every screen usable at `360×640`, landscape, and tablet. |
+| **D7** | Real low-end device-matrix pass (§7) + TalkBack + 200% font scale pass. | Measured, accessible, and 60 fps. |
 
-**D2 is the proof point**, and it is deliberately early: it runs against the existing
-`browserMock.ts` with no Kotlin written, so if the layout work is larger than this
-document estimates, that is where it shows — while the only sunk cost is CSS.
+**D2 is the proof point**, and it runs early against `browserMock.ts` with zero Kotlin written.
 
 ---
 
 ## 9. What this plan does not cover
 
-- Anything about engines, queue mechanics, storage, services or releases — see
+- Engine, queue mechanics, storage, foreground services, or APK releases — see
   [android-plan.md](android-plan.md).
-- Tablet and foldable layouts. The 720 px floor means desktop layouts may already serve
-  large tablets; that is untested and deliberately out of scope here.
-- The desktop app's own layouts, which do not change.
+- Custom multi-window foldable hinge-posture splits (standard tablet rail + `720 px`
+  content measure cover unfolded screens cleanly for v1).
+- Desktop Electron layouts, which remain unchanged.
