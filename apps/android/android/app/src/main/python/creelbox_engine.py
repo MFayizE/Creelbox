@@ -6,6 +6,7 @@ cooperative cancellation, and runtime pure-Python yt-dlp overlay support.
 
 from __future__ import annotations
 
+import itertools
 import json
 import mimetypes
 import os
@@ -14,6 +15,7 @@ import sys
 import tempfile
 import threading
 import time
+import urllib.parse
 import urllib.request
 import zipfile
 from typing import Any, Callable
@@ -254,6 +256,14 @@ def probe(
     import yt_dlp
 
     url = _normalize_url(url)
+    want_playlist = playlist_mode == "playlist"
+    if want_playlist:
+        parsed_u = urllib.parse.urlparse(url)
+        host = (parsed_u.hostname or "").lower()
+        qs = urllib.parse.parse_qs(parsed_u.query)
+        list_ids = qs.get("list")
+        if list_ids and list_ids[0] and ("youtube.com" in host or host == "youtu.be"):
+            url = f"https://www.youtube.com/playlist?list={urllib.parse.quote(list_ids[0], safe='')}"
     ydl_opts: dict[str, Any] = {
         "quiet": True,
         "no_warnings": True,
@@ -261,7 +271,9 @@ def probe(
         "socket_timeout": 25,
         "retries": 2,
         "noplaylist": playlist_mode == "video",
+        "yes_playlist": want_playlist,
         "extract_flat": "in_playlist" if playlist_mode != "video" else False,
+        "ignoreerrors": "only_download" if playlist_mode == "video" else True,
         **_js_runtime_opts(qjs_path),
     }
     if cookiefile and os.path.isfile(cookiefile):
@@ -288,24 +300,36 @@ def probe(
             extractor_key = str(info.get("extractor_key") or extractor)
             webpage_url = str(info.get("webpage_url") or url)
 
-            entries = info.get("entries")
-            if info.get("_type") in ("playlist", "multi_video") and isinstance(entries, list):
+            raw_entries = info.get("entries")
+            is_playlist_type = info.get("_type") in ("playlist", "multi_video") or raw_entries is not None
+            if is_playlist_type and raw_entries is not None:
+                # yt-dlp extract_flat frequently returns a generator rather than a list.
+                entries_iter = raw_entries if isinstance(raw_entries, list) else itertools.islice(raw_entries, 200)
                 mapped_entries: list[dict[str, Any]] = []
-                for idx, entry in enumerate(entries[:100]):
+                for idx, entry in enumerate(entries_iter):
+                    if len(mapped_entries) >= 200:
+                        break
                     if not isinstance(entry, dict):
                         continue
-                    e_url = entry.get("webpage_url") or entry.get("url") or ""
+                    raw_title = str(entry.get("title") or "").strip()
+                    if raw_title in ("[Private video]", "[Deleted video]"):
+                        continue
                     e_id = str(entry.get("id") or f"entry-{idx + 1}")
-                    if isinstance(e_url, str) and e_url and not e_url.startswith("http") and "youtube" in extractor.lower():
+                    e_url = entry.get("webpage_url") or entry.get("url") or ""
+                    is_yt = "youtube" in extractor.lower()
+                    if is_yt and e_id and len(e_id) == 11 and (not isinstance(e_url, str) or not e_url.startswith("http") or "watch?v=" not in e_url):
                         e_url = f"https://www.youtube.com/watch?v={e_id}"
+                    thumb = _best_thumbnail(entry)
+                    if not thumb and is_yt and e_id and len(e_id) == 11:
+                        thumb = f"https://i.ytimg.com/vi/{e_id}/hqdefault.jpg"
                     mapped_entries.append(
                         {
                             "id": e_id,
                             "url": str(e_url or url),
-                            "title": str(entry.get("title") or f"Untitled #{idx + 1}"),
-                            "thumbnail": _best_thumbnail(entry),
+                            "title": raw_title or f"Untitled #{idx + 1}",
+                            "thumbnail": thumb,
                             "duration": int(entry["duration"]) if isinstance(entry.get("duration"), (int, float)) else None,
-                            "playlistIndex": idx + 1,
+                            "playlistIndex": len(mapped_entries) + 1,
                             "videoId": str(entry.get("id")) if entry.get("id") else None,
                             "uploader": str(entry.get("uploader") or entry.get("channel") or "") or None,
                         }
@@ -596,6 +620,17 @@ def download(
             if _is_cancelled(job_id):
                 return json.dumps({"ok": False, "code": "cancelled", "message": "Download cancelled"})
             if isinstance(extracted, dict):
+                # Safety guard: if a raw playlist URL somehow reaches download(), unwrap its first playable entry.
+                if extracted.get("_type") in ("playlist", "multi_video") and extracted.get("entries") is not None:
+                    first_entry = next((e for e in extracted["entries"] if isinstance(e, dict)), None)
+                    if first_entry is not None:
+                        entry_url = first_entry.get("webpage_url") or first_entry.get("url")
+                        if isinstance(entry_url, str) and entry_url.startswith("http"):
+                            url = entry_url
+                            with yt_dlp.YoutubeDL({**active_opts, "skip_download": True}) as re_ydl:
+                                re_extracted = re_ydl.extract_info(url, download=False)
+                                if isinstance(re_extracted, dict):
+                                    extracted = re_extracted
                 info_meta = extracted
                 emit(
                     {

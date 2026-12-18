@@ -1246,3 +1246,12 @@ html[data-ime-open='true'] .cb-nav {
 		transition-duration: 0.01ms !important;
 	}
 }
+
+@keyframes cb-spin {
+	from {
+		transform: rotate(0deg);
+	}
+	to {
+		transform: rotate(360deg);
+	}
+}

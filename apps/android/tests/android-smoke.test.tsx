@@ -29,6 +29,7 @@ vi.mock('@capacitor/app', () => ({App: {addListener: vi.fn().mockResolvedValue({
 import {AndroidApp} from '../src/AndroidApp.js'
 import {createNativeAndroidUpdater} from '../src/bridge/androidUpdater.js'
 import {installAndroidBridge} from '../src/bridge/installAndroidBridge.js'
+import {formatDuration, isLikelyPlaylistUrl, isMixedVideoAndPlaylistUrl, isPurePlaylistUrl, stripPlaylistParam} from '../src/ui/playlistUtils.js'
 
 describe('Creelbox for Android smoke tests', () => {
 	beforeEach(() => {
@@ -89,6 +90,69 @@ describe('Creelbox for Android smoke tests', () => {
 		fetchSpy.mockResolvedValueOnce(new Response(JSON.stringify({tag_name: 'android-v0.1.0', html_url: 'https://github.com/MFayizE/creelbox/releases/tag/android-v0.1.0', assets: []}), {status: 200, headers: {'Content-Type': 'application/json'}}))
 		const upToDate = await updater.check()
 		expect(upToDate.kind).toBe('upToDate')
+	})
+
+	it('detects pure playlists, mixed watch+playlist URLs, and formats durations', () => {
+		expect(isPurePlaylistUrl('https://www.youtube.com/playlist?list=PL12345')).toBe(true)
+		expect(isPurePlaylistUrl('https://www.youtube.com/watch?v=abc12345678&list=PL12345')).toBe(false)
+		expect(isMixedVideoAndPlaylistUrl('https://www.youtube.com/watch?v=abc12345678&list=PL12345')).toBe(true)
+		expect(isMixedVideoAndPlaylistUrl('https://youtu.be/abc12345678?list=PL12345')).toBe(true)
+		expect(isLikelyPlaylistUrl('https://soundcloud.com/artist/sets/album')).toBe(true)
+		expect(isLikelyPlaylistUrl('https://www.youtube.com/watch?v=abc12345678')).toBe(false)
+		expect(stripPlaylistParam('https://www.youtube.com/watch?v=abc12345678&list=PL12345&index=2')).toBe('https://www.youtube.com/watch?v=abc12345678')
+		expect(formatDuration(245)).toBe('4:05')
+		expect(formatDuration(3725)).toBe('1:02:05')
+	})
+
+	it('lists playlist videos in Interactive Download, toggles selection, and queues selected entries', async () => {
+		installAndroidBridge()
+		const probeSpy = vi.spyOn(window.appApi.downloads, 'probe').mockResolvedValue({
+			ok: true,
+			data: {
+				kind: 'playlist',
+				extractor: 'youtube:tab',
+				extractorKey: 'YoutubeTab',
+				webpageUrl: 'https://www.youtube.com/playlist?list=PLtest123',
+				isAudioOnlySource: false,
+				isMultiVideo: false,
+				playlistId: 'PLtest123',
+				playlistTitle: 'My Chill Mix',
+				entries: [
+					{id: 'vid1', url: 'https://www.youtube.com/watch?v=vid1aaaaaaa', title: 'Track One', thumbnail: '', duration: 185, playlistIndex: 1, videoId: 'vid1', uploader: 'Artist A'},
+					{id: 'vid2', url: 'https://www.youtube.com/watch?v=vid2bbbbbbb', title: 'Track Two', thumbnail: '', duration: 240, playlistIndex: 2, videoId: 'vid2', uploader: 'Artist B'},
+					{id: 'vid3', url: 'https://www.youtube.com/watch?v=vid3ccccccc', title: 'Track Three', thumbnail: '', duration: 300, playlistIndex: 3, videoId: 'vid3', uploader: 'Artist C'}
+				]
+			}
+		})
+		const addSpy = vi.spyOn(window.appApi.queue.cmd, 'add')
+
+		render(<AndroidApp />)
+
+		const input = await screen.findByLabelText(/Video or playlist links/i)
+		fireEvent.change(input, {target: {value: 'https://www.youtube.com/playlist?list=PLtest123'}})
+		fireEvent.click(screen.getByRole('button', {name: /Interactive/i}))
+
+		await waitFor(() => {
+			expect(probeSpy).toHaveBeenCalled()
+			expect(screen.getByText('My Chill Mix')).toBeTruthy()
+			expect(screen.getByText('Track One')).toBeTruthy()
+			expect(screen.getByText('Track Two')).toBeTruthy()
+			expect(screen.getByText('Track Three')).toBeTruthy()
+		})
+
+		// Uncheck Track Two -> 2 of 3 selected
+		fireEvent.click(screen.getByRole('checkbox', {name: /Track Two/i}))
+		fireEvent.click(screen.getByRole('button', {name: /Format \(2\)/i}))
+		fireEvent.click(screen.getByRole('button', {name: /^Review$/i}))
+		fireEvent.click(screen.getByRole('button', {name: /Queue 2 Videos/i}))
+
+		await waitFor(() => {
+			expect(addSpy).toHaveBeenCalledTimes(1)
+			const queued = addSpy.mock.calls[0]?.[0] ?? []
+			expect(queued).toHaveLength(2)
+			expect(queued.map(i => i.title)).toEqual(['Track One', 'Track Three'])
+			expect(queued[0]?.playlistGroupId).toBe('My Chill Mix')
+		})
 	})
 
 	it('renders AndroidApp shell, switches bottom tabs, opens Profiles + New, and opens Settings', async () => {

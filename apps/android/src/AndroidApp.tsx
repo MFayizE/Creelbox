@@ -1,13 +1,15 @@
 import {useCallback, useEffect, useMemo, useRef, useState, type ReactNode} from 'react'
-import {AlertCircle, Check, Compass, Download, FolderOpen, Inbox, Link2, Moon, Play, Plus, RotateCcw, Search, Settings, Sun, Users, X, Zap} from 'lucide-react'
+import {AlertCircle, Check, Compass, FolderOpen, Inbox, Link2, ListVideo, Loader2, Moon, Play, Plus, RotateCcw, Search, Settings, Sun, Users, X, Zap} from 'lucide-react'
 import {QUEUE_STATUS} from '@shared/schemas.js'
-import type {ExploreTabsState, ExploreViewState, QueueItem} from '@shared/types.js'
+import type {ExploreTabsState, ExploreViewState, ProbeResult, QueueItem} from '@shared/types.js'
 import {CreelboxEngine} from './bridge/androidEnginePlugin.js'
 import {CreelboxExplore, type DetectedExploreLink} from './bridge/androidExplorePlugin.js'
 import {triggerLightHaptic} from './bridge/capacitorRuntime.js'
 import {BottomSheet} from './ui/BottomSheet.js'
 import {DownloadsScreen} from './ui/DownloadsScreen.js'
 import {ExploreScreen} from './ui/ExploreScreen.js'
+import {InteractiveSheet, type InteractiveQueueSelection} from './ui/InteractiveSheet.js'
+import {isLikelyPlaylistUrl, isMixedVideoAndPlaylistUrl, isPurePlaylistUrl, stripPlaylistParam} from './ui/playlistUtils.js'
 import {ProfilesScreen} from './ui/ProfilesScreen.js'
 import {ProfileIcon, PullScreen, type AndroidProfileSummary} from './ui/PullScreen.js'
 import {SettingsScreen, type AndroidPrefsState, type SettingsSection} from './ui/SettingsScreen.js'
@@ -127,7 +129,7 @@ function createUuid(): string {
 	return `cb-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`
 }
 
-function buildQueueItemForUrl(url: string, profile: AndroidProfileSummary, outputDir: string, override?: {tier?: string; audioOnly?: boolean; subtitleLangs?: string[]; title?: string}): QueueItem {
+function buildQueueItemForUrl(url: string, profile: AndroidProfileSummary, outputDir: string, override?: {tier?: string; audioOnly?: boolean; subtitleLangs?: string[]; title?: string; thumbnail?: string; playlistTitle?: string; playlistIndex?: number; playlistCount?: number}): QueueItem {
 	const id = createUuid()
 	const isAudio = override?.audioOnly ?? profile.tier === 'audio'
 	const tier = override?.tier ?? profile.tier
@@ -139,7 +141,7 @@ function buildQueueItemForUrl(url: string, profile: AndroidProfileSummary, outpu
 		id,
 		url,
 		title: override?.title?.trim() ? override.title.trim() : url.replace(/^https?:\/\/(www\.|m\.)?/, '').slice(0, 60),
-		thumbnail: '',
+		thumbnail: override?.thumbnail ?? '',
 		outputDir,
 		formatLabel: isAudio ? 'Audio only' : `${profile.name} · ${profile.codec}`,
 		status: QUEUE_STATUS.pending,
@@ -150,6 +152,7 @@ function buildQueueItemForUrl(url: string, profile: AndroidProfileSummary, outpu
 		error: null,
 		addedAt: new Date().toISOString(),
 		finishedAt: null,
+		playlistGroupId: override?.playlistTitle,
 		writeM3u: false,
 		retryCount: 0,
 		artifacts: [],
@@ -226,13 +229,11 @@ export function AndroidApp(): ReactNode {
 	const [queueDetailTab, setQueueDetailTab] = useState<'overview' | 'files' | 'logs'>('overview')
 	const [jobLogs, setJobLogs] = useState<string[]>([])
 	const [interactiveUrl, setInteractiveUrl] = useState<string | null>(null)
-	const [interactiveStep, setInteractiveStep] = useState<0 | 1>(0)
-	const [interactiveOpt, setInteractiveOpt] = useState<'best' | 'tv'>('tv')
-	const [interactiveTier, setInteractiveTier] = useState<string>('1080')
-	const [interactiveAudioOnly, setInteractiveAudioOnly] = useState(false)
-	const [interactiveSubs, setInteractiveSubs] = useState(false)
-	const [interactiveSb, setInteractiveSb] = useState<'off' | 'chapters' | 'remove'>('off')
+	const [interactiveInitialProbe, setInteractiveInitialProbe] = useState<ProbeResult | null>(null)
 	const [sharedUrlSheet, setSharedUrlSheet] = useState<string | null>(null)
+	const [sharedProbe, setSharedProbe] = useState<ProbeResult | null>(null)
+	const [sharedProbeLoading, setSharedProbeLoading] = useState(false)
+	const [sharedScope, setSharedScope] = useState<'playlist' | 'video'>('playlist')
 	const [confirmDialog, setConfirmDialog] = useState<ConfirmDialogState | null>(null)
 	const [toastState, setToastState] = useState<{msg: string; undo?: () => void} | null>(null)
 	const toastTimerRef = useRef<number | null>(null)
@@ -354,12 +355,71 @@ export function AndroidApp(): ReactNode {
 	}, [profileDraft, profiles, persistProfiles, showToast])
 
 	const enqueueUrls = useCallback(
-		async (urls: string[], override?: {tier?: string; audioOnly?: boolean; subtitleLangs?: string[]; title?: string; switchToDownloads?: boolean}) => {
-			if (urls.length === 0) return
-			const items = urls.map(u => buildQueueItemForUrl(u, activeProfile, saveFolderLabel, override))
+		async (urls: string[], override?: {tier?: string; audioOnly?: boolean; subtitleLangs?: string[]; title?: string; switchToDownloads?: boolean; singleVideoOnly?: boolean; entries?: Array<{url: string; title: string; thumbnail: string; playlistTitle?: string; playlistIndex?: number; playlistCount?: number}>}) => {
+			if (urls.length === 0 && (!override?.entries || override.entries.length === 0)) return
+
+			// Pre-resolved entries (from Interactive playlist picker or Share Sheet)
+			if (override?.entries && override.entries.length > 0) {
+				const items = override.entries.map(e =>
+					buildQueueItemForUrl(e.url, activeProfile, saveFolderLabel, {tier: override.tier, audioOnly: override.audioOnly, subtitleLangs: override.subtitleLangs, title: e.title, thumbnail: e.thumbnail, playlistTitle: e.playlistTitle, playlistIndex: e.playlistIndex, playlistCount: e.playlistCount})
+				)
+				const res = await window.appApi.queue.cmd.add(items)
+				if (res.ok) {
+					showToast(items.length > 1 ? `Queued ${items.length} videos` : `Pulling with ${activeProfile.name}`)
+					setUrlText('')
+					if (override.switchToDownloads !== false) setTab('downloads')
+					void triggerLightHaptic()
+				} else {
+					showToast(res.error.message)
+				}
+				return
+			}
+
+			// Single mixed video+playlist URL (e.g. watch?v=...&list=PL...) on Quick Pull: ask user via Share/Choice sheet
+			if (!override?.singleVideoOnly && urls.length === 1 && isMixedVideoAndPlaylistUrl(urls[0])) {
+				setSharedUrlSheet(urls[0])
+				return
+			}
+
+			// Auto-expand pure playlist URLs into individual video queue items
+			const items: QueueItem[] = []
+			for (const rawUrl of urls) {
+				if (!override?.singleVideoOnly && isPurePlaylistUrl(rawUrl)) {
+					showToast('Loading playlist…')
+					const probeRes = await window.appApi.downloads.probe({url: rawUrl, playlistMode: 'playlist'})
+					if (probeRes.ok && probeRes.data.kind === 'playlist' && probeRes.data.entries.length > 0) {
+						const pl = probeRes.data
+						for (let i = 0; i < pl.entries.length; i += 1) {
+							const entry = pl.entries[i]
+							items.push(
+								buildQueueItemForUrl(entry.url, activeProfile, saveFolderLabel, {
+									tier: override?.tier,
+									audioOnly: override?.audioOnly,
+									subtitleLangs: override?.subtitleLangs,
+									title: entry.title,
+									thumbnail: entry.thumbnail,
+									playlistTitle: pl.playlistTitle,
+									playlistIndex: entry.playlistIndex ?? i + 1,
+									playlistCount: pl.entries.length
+								})
+							)
+						}
+						continue
+					}
+					if (!probeRes.ok) {
+						const errMsg = probeRes.error.kind === 'ytdlp' ? (probeRes.error.error.raw ?? 'Could not load playlist') : probeRes.error.message || 'Could not load playlist'
+						showToast(errMsg)
+						return
+					}
+				}
+				const effectiveUrl = override?.singleVideoOnly && isMixedVideoAndPlaylistUrl(rawUrl) ? stripPlaylistParam(rawUrl) : rawUrl
+				items.push(buildQueueItemForUrl(effectiveUrl, activeProfile, saveFolderLabel, override))
+			}
+
+			if (items.length === 0) return
 			const res = await window.appApi.queue.cmd.add(items)
 			if (res.ok) {
-				showToast(urls.length > 1 ? `Queued ${urls.length} downloads` : `Pulling with ${activeProfile.name}`)
+				showToast(items.length > 1 ? `Queued ${items.length} downloads` : `Pulling with ${activeProfile.name}`)
 				setUrlText('')
 				if (override?.switchToDownloads !== false) setTab('downloads')
 				void triggerLightHaptic()
@@ -369,6 +429,40 @@ export function AndroidApp(): ReactNode {
 		},
 		[activeProfile, saveFolderLabel, showToast]
 	)
+
+	// Background probe whenever Share Sheet opens for a playlist or mixed link
+	useEffect(() => {
+		if (!sharedUrlSheet) {
+			setSharedProbe(null)
+			setSharedProbeLoading(false)
+			return
+		}
+		const likelyPl = isLikelyPlaylistUrl(sharedUrlSheet)
+		setSharedScope(likelyPl ? 'playlist' : 'video')
+		if (!likelyPl) {
+			setSharedProbe(null)
+			setSharedProbeLoading(false)
+			return
+		}
+		let cancelled = false
+		const ownerKey = `share-${Date.now()}`
+		setSharedProbeLoading(true)
+		setSharedProbe(null)
+		void window.appApi.downloads
+			.probe({url: sharedUrlSheet, playlistMode: 'playlist', ownerKey})
+			.then(res => {
+				if (cancelled) return
+				setSharedProbeLoading(false)
+				if (res.ok) setSharedProbe(res.data)
+			})
+			.catch(() => {
+				if (!cancelled) setSharedProbeLoading(false)
+			})
+		return () => {
+			cancelled = true
+			void window.appApi.downloads.probeCancelOwned(ownerKey)
+		}
+	}, [sharedUrlSheet])
 
 	// Load logs whenever Logs tab is opened in Queue Detail sheet
 	useEffect(() => {
@@ -432,8 +526,8 @@ export function AndroidApp(): ReactNode {
 			if (action.kind === 'download' || action.kind === 'download-video') {
 				void enqueueUrls([action.url], {switchToDownloads: false})
 			} else if (action.kind === 'interactive') {
+				setInteractiveInitialProbe(null)
 				setInteractiveUrl(action.url)
-				setInteractiveStep(0)
 			}
 		})
 		const detectedHandlePromise = CreelboxExplore.addListener('detectedLinks', payload => {
@@ -550,12 +644,8 @@ export function AndroidApp(): ReactNode {
 							onManageProfiles={() => setTab('profiles')}
 							onQuickPull={urls => void enqueueUrls(urls)}
 							onInteractive={u => {
+								setInteractiveInitialProbe(null)
 								setInteractiveUrl(u)
-								setInteractiveStep(0)
-								setInteractiveOpt(activeProfile.opt)
-								setInteractiveAudioOnly(activeProfile.tier === 'audio')
-								setInteractiveTier(activeProfile.tier === 'audio' ? '1080' : activeProfile.tier)
-								setInteractiveSb(activeProfile.sb)
 							}}
 							onOpenQueueItem={item => {
 								setSelectedQueueItemId(item.id)
@@ -978,10 +1068,10 @@ export function AndroidApp(): ReactNode {
 				))}
 			</BottomSheet>
 
-			{/* Share Sheet / Deep Link Intake Bottom Sheet */}
+			{/* Share Sheet / Deep Link / Mixed Playlist Intake Bottom Sheet */}
 			<BottomSheet
 				open={sharedUrlSheet !== null}
-				title="Shared to Creelbox"
+				title={sharedUrlSheet && isLikelyPlaylistUrl(sharedUrlSheet) ? 'Playlist Link' : 'Shared to Creelbox'}
 				onClose={() => setSharedUrlSheet(null)}
 				footer={
 					<>
@@ -991,32 +1081,68 @@ export function AndroidApp(): ReactNode {
 							style={{flex: 1}}
 							onClick={() => {
 								const u = sharedUrlSheet
+								const cached = sharedProbe
 								setSharedUrlSheet(null)
 								if (u) {
+									setInteractiveInitialProbe(cached)
 									setInteractiveUrl(u)
-									setInteractiveStep(0)
 								}
 							}}
 						>
-							Customize
+							{sharedUrlSheet && isLikelyPlaylistUrl(sharedUrlSheet) ? 'Pick videos' : 'Customize'}
 						</button>
 						<button
 							type="button"
 							className="cb-btn-cta"
 							style={{flex: 1.3}}
+							disabled={sharedProbeLoading && sharedScope === 'playlist'}
 							onClick={() => {
 								const u = sharedUrlSheet
+								const cached = sharedProbe
+								const scope = sharedScope
 								setSharedUrlSheet(null)
-								if (u) void enqueueUrls([u])
+								if (!u) return
+								if (scope === 'video') {
+									void enqueueUrls([u], {singleVideoOnly: true})
+									return
+								}
+								if (cached?.kind === 'playlist' && cached.entries.length > 0) {
+									void enqueueUrls([u], {entries: cached.entries.map((e, i) => ({url: e.url, title: e.title, thumbnail: e.thumbnail, playlistTitle: cached.playlistTitle, playlistIndex: e.playlistIndex ?? i + 1, playlistCount: cached.entries.length}))})
+								} else {
+									void enqueueUrls([u])
+								}
 							}}
 						>
-							Pull ({activeProfile.name})
+							{sharedProbeLoading && sharedScope === 'playlist' ? 'Loading…' : sharedScope === 'playlist' && sharedProbe?.kind === 'playlist' ? `Pull all ${sharedProbe.entries.length}` : `Pull (${activeProfile.name})`}
 						</button>
 					</>
 				}
 			>
-				<div className="cb-card" style={{background: 'var(--surf-2)'}}>
-					<div className="cb-mono" style={{fontSize: '12.5px', color: 'var(--fg-2)', wordBreak: 'break-all'}}>
+				{sharedUrlSheet && isMixedVideoAndPlaylistUrl(sharedUrlSheet) ? (
+					<div className="cb-chips">
+						<button type="button" className={`cb-chip${sharedScope === 'playlist' ? ' active' : ''}`} onClick={() => setSharedScope('playlist')}>
+							<ListVideo size={14} aria-hidden />
+							<span>{sharedProbe?.kind === 'playlist' ? `Entire playlist (${sharedProbe.entries.length})` : 'Entire playlist'}</span>
+						</button>
+						<button type="button" className={`cb-chip${sharedScope === 'video' ? ' active' : ''}`} onClick={() => setSharedScope('video')}>
+							<span>This video only</span>
+						</button>
+					</div>
+				) : null}
+
+				<div className="cb-card" style={{background: 'var(--surf-2)', gap: '6px'}}>
+					{sharedProbeLoading ? (
+						<div style={{display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', fontWeight: 600, color: 'var(--acc-fg)'}}>
+							<Loader2 size={15} style={{animation: 'cb-spin 1s linear infinite'}} aria-hidden />
+							<span>Inspecting playlist…</span>
+						</div>
+					) : sharedProbe?.kind === 'playlist' ? (
+						<div>
+							<div style={{fontSize: '14.5px', fontWeight: 700}}>{sharedProbe.playlistTitle}</div>
+							<div style={{fontSize: '12.5px', color: 'var(--acc-fg)', fontWeight: 600}}>{sharedProbe.entries.length} videos found · Tap &ldquo;Pick videos&rdquo; to select individual items</div>
+						</div>
+					) : null}
+					<div className="cb-mono" style={{fontSize: '12px', color: 'var(--fg-2)', wordBreak: 'break-all'}}>
 						{sharedUrlSheet}
 					</div>
 				</div>
@@ -1032,144 +1158,25 @@ export function AndroidApp(): ReactNode {
 				</div>
 			</BottomSheet>
 
-			{/* 2-Step Interactive Download Sheet (1. Format -> 2. Review) */}
-			<BottomSheet
-				open={interactiveUrl !== null}
-				title="Interactive Download"
-				onClose={() => setInteractiveUrl(null)}
-				footer={
-					<>
-						{interactiveStep > 0 ? (
-							<button type="button" className="cb-btn-tonal" style={{flex: 1}} onClick={() => setInteractiveStep(0)}>
-								Back
-							</button>
-						) : null}
-						<button
-							type="button"
-							className="cb-btn-cta"
-							style={{flex: 1.4}}
-							onClick={() => {
-								if (interactiveStep === 0) {
-									setInteractiveStep(1)
-									return
-								}
-								const u = interactiveUrl
-								setInteractiveUrl(null)
-								if (u) {
-									void enqueueUrls([u], {tier: interactiveTier, audioOnly: interactiveAudioOnly, subtitleLangs: interactiveSubs ? ['en'] : []})
-								}
-							}}
-						>
-							{interactiveStep === 0 ? (
-								<span>Review</span>
-							) : (
-								<>
-									<Download size={18} aria-hidden />
-									<span>Queue Download</span>
-								</>
-							)}
-						</button>
-					</>
-				}
-			>
-				<div className="cb-chips">
-					<button type="button" className={`cb-chip${interactiveStep === 0 ? ' active' : ''}`} onClick={() => setInteractiveStep(0)}>
-						1. Format
-					</button>
-					<button type="button" className={`cb-chip${interactiveStep === 1 ? ' active' : ''}`} onClick={() => setInteractiveStep(1)}>
-						2. Review
-					</button>
-				</div>
-
-				{interactiveStep === 0 ? (
-					<>
-						<div className="cb-mono" style={{fontSize: '12px', color: 'var(--fg-2)', wordBreak: 'break-all'}}>
-							{interactiveUrl}
-						</div>
-						<div className="cb-sec-row">
-							<span>Codec</span>
-						</div>
-						<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px'}}>
-							<button type="button" className={`cb-btn-tonal cb-btn-sm${interactiveOpt === 'best' ? ' on' : ''}`} onClick={() => setInteractiveOpt('best')}>
-								Best (AV1/VP9)
-							</button>
-							<button type="button" className={`cb-btn-tonal cb-btn-sm${interactiveOpt === 'tv' ? ' on' : ''}`} onClick={() => setInteractiveOpt('tv')}>
-								Smart TV H.264
-							</button>
-						</div>
-
-						<div className="cb-sec-row">
-							<span>Resolution</span>
-						</div>
-						<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px'}}>
-							{(
-								[
-									['best', 'Best quality', false],
-									['2160', 'Up to 4K', false],
-									['1080', 'Up to 1080p', false],
-									['720', 'Up to 720p', false],
-									['480', 'Up to 480p', false],
-									['audio', 'Audio only', true]
-								] as const
-							).map(([tierVal, label, audio]) => {
-								const active = audio ? interactiveAudioOnly : !interactiveAudioOnly && interactiveTier === tierVal
-								return (
-									<button
-										key={tierVal}
-										type="button"
-										className={`cb-btn-tonal cb-btn-sm${active ? ' on' : ''}`}
-										onClick={() => {
-											setInteractiveAudioOnly(audio)
-											if (!audio) setInteractiveTier(tierVal)
-										}}
-									>
-										{label}
-									</button>
-								)
-							})}
-						</div>
-
-						<div className="cb-sec-row">
-							<span>SponsorBlock</span>
-						</div>
-						<div className="cb-chips">
-							{(
-								[
-									['off', 'Off'],
-									['chapters', 'Mark Chapters'],
-									['remove', 'Remove']
-								] as const
-							).map(([k, lbl]) => (
-								<button key={k} type="button" className={`cb-chip${interactiveSb === k ? ' active' : ''}`} onClick={() => setInteractiveSb(k)}>
-									{lbl}
-								</button>
-							))}
-						</div>
-					</>
-				) : (
-					<>
-						<div className="cb-card" style={{borderColor: 'var(--border-acc)', background: 'var(--acc-soft)'}}>
-							<strong style={{fontSize: '15.5px'}}>Ready to queue</strong>
-							<div style={{fontSize: '13px', color: 'var(--fg-2)'}}>
-								{interactiveAudioOnly ? 'Audio only' : interactiveTier === 'best' ? 'Best quality' : `Up to ${interactiveTier}p`} · {interactiveOpt === 'tv' ? 'MP4 H.264' : 'AV1 / VP9'} · SponsorBlock: {interactiveSb}
-							</div>
-							<div className="cb-mono" style={{fontSize: '12px', color: 'var(--acc-fg)'}}>
-								{saveFolderLabel}
-							</div>
-						</div>
-						<div className="cb-card" style={{gap: 0, padding: '4px 16px'}}>
-							<div className="cb-set-item">
-								<span>Download English sidecar subtitles (.vtt)</span>
-								<button type="button" role="switch" aria-checked={interactiveSubs} aria-label="Download English subtitles" className={`cb-sw${interactiveSubs ? ' on' : ''}`} onClick={() => setInteractiveSubs(v => !v)}>
-									<span className="cb-sw-track">
-										<span className="cb-sw-thumb" />
-									</span>
-								</button>
-							</div>
-						</div>
-					</>
-				)}
-			</BottomSheet>
+			{/* Interactive Download & Playlist Picker Sheet */}
+			<InteractiveSheet
+				url={interactiveUrl}
+				initialProbe={interactiveInitialProbe}
+				saveFolderLabel={saveFolderLabel}
+				defaultOpt={activeProfile.opt}
+				defaultTier={activeProfile.tier === 'audio' ? '1080' : activeProfile.tier}
+				defaultAudioOnly={activeProfile.tier === 'audio'}
+				defaultSb={activeProfile.sb}
+				onClose={() => {
+					setInteractiveUrl(null)
+					setInteractiveInitialProbe(null)
+				}}
+				onQueue={(selection: InteractiveQueueSelection) => {
+					setInteractiveUrl(null)
+					setInteractiveInitialProbe(null)
+					void enqueueUrls(selection.urls, {entries: selection.entries, tier: selection.tier, audioOnly: selection.audioOnly, subtitleLangs: selection.subtitleLangs, singleVideoOnly: !selection.entries || selection.entries.length <= 1})
+				}}
+			/>
 
 			{/* Queue Detail Bottom Sheet (Overview / Files / Logs + Prioritize + Confirm Cancel + Undo Remove) */}
 			<BottomSheet

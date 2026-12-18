@@ -1,7 +1,8 @@
 import {memo, useState, type ReactNode} from 'react'
-import {AlertCircle, ChevronRight, ClipboardPaste, Download, Film, Headphones, Scissors, SlidersHorizontal, Subtitles, WandSparkles} from 'lucide-react'
+import {AlertCircle, ChevronRight, ClipboardPaste, Download, Film, Headphones, ListVideo, Scissors, SlidersHorizontal, Subtitles, WandSparkles} from 'lucide-react'
 import {QUEUE_STATUS} from '@shared/schemas.js'
 import type {QueueItem} from '@shared/types.js'
+import {isLikelyPlaylistUrl} from './playlistUtils.js'
 
 export type AndroidProfileIcon = 'film' | 'sliders' | 'scissors' | 'audio' | 'subtitles'
 
@@ -124,7 +125,14 @@ export const PullScreen = memo(function PullScreen({urlText, onUrlTextChange, ac
 					</div>
 				) : null}
 
-				{urls.length > 1 ? <div style={{fontSize: '12.5px', color: 'var(--acc-fg)', fontWeight: 700}}>Batch ready: {urls.length} unique links</div> : null}
+				{urls.length > 1 ? (
+					<div style={{fontSize: '12.5px', color: 'var(--acc-fg)', fontWeight: 700}}>Batch ready: {urls.length} unique links</div>
+				) : urls.length === 1 && isLikelyPlaylistUrl(urls[0]) ? (
+					<div style={{fontSize: '12.5px', color: 'var(--acc-fg)', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '6px'}}>
+						<ListVideo size={14} aria-hidden />
+						<span>Playlist detected — tap Interactive to pick videos or Quick Pull all</span>
+					</div>
+				) : null}
 
 				<div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px'}}>
 					<div style={{display: 'flex', gap: '8px'}}>
