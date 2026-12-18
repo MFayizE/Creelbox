@@ -77,6 +77,27 @@ describe('renderer app bridge bootstrap', () => {
 		expect(installBrowserMock).not.toHaveBeenCalled()
 	})
 
+	it('installs the Capacitor Android bridge in android mode', async () => {
+		let appApiInstalled = false
+		const installBrowserMock = vi.fn()
+		const installCapacitorBridge = vi.fn(() => {
+			appApiInstalled = true
+		})
+
+		await expect(ensureAppBridge({mode: 'android', userAgent: 'Mozilla/5.0 (Linux; Android 15)', hasAppApi: () => appApiInstalled, installBrowserMock, installCapacitorBridge})).resolves.toBe('capacitor')
+
+		expect(installCapacitorBridge).toHaveBeenCalledOnce()
+		expect(installBrowserMock).not.toHaveBeenCalled()
+	})
+
+	it('recognizes a pre-installed Capacitor bridge in android mode', async () => {
+		const installBrowserMock = vi.fn()
+
+		await expect(ensureAppBridge({mode: 'android', userAgent: 'Mozilla/5.0 (Linux; Android 15)', hasAppApi: () => true, installBrowserMock})).resolves.toBe('capacitor')
+
+		expect(installBrowserMock).not.toHaveBeenCalled()
+	})
+
 	it('does not block React mounting on settings reads', () => {
 		const entrypoint = readFileSync(new URL('../../src/renderer/src/main.tsx', import.meta.url), 'utf8')
 

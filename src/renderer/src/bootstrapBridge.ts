@@ -1,4 +1,4 @@
-export type BridgeSource = 'preload' | 'browser-mock'
+export type BridgeSource = 'preload' | 'browser-mock' | 'capacitor'
 
 export class BridgeUnavailableError extends Error {
 	constructor(message: string) {
@@ -12,10 +12,18 @@ export interface EnsureAppBridgeOptions {
 	userAgent: string
 	hasAppApi: () => boolean
 	installBrowserMock: () => Promise<void> | void
+	installCapacitorBridge?: () => Promise<void> | void
 }
 
 export async function ensureAppBridge(options: EnsureAppBridgeOptions): Promise<BridgeSource> {
-	if (options.hasAppApi()) return 'preload'
+	if (options.hasAppApi()) return options.mode === 'android' ? 'capacitor' : 'preload'
+
+	if (options.mode === 'android' && options.installCapacitorBridge) {
+		return Promise.resolve(options.installCapacitorBridge()).then(() => {
+			if (options.hasAppApi()) return 'capacitor'
+			throw new BridgeUnavailableError('Capacitor Android bridge did not install window.appApi.')
+		})
+	}
 
 	if (options.mode === 'browser-mock') {
 		return Promise.resolve(options.installBrowserMock()).then(() => {
@@ -24,7 +32,7 @@ export async function ensureAppBridge(options: EnsureAppBridgeOptions): Promise<
 		})
 	}
 
-	throw new BridgeUnavailableError('Electron preload bridge did not expose window.appApi.')
+	throw new BridgeUnavailableError(options.mode === 'android' ? 'Capacitor Android bridge did not expose window.appApi.' : 'Electron preload bridge did not expose window.appApi.')
 }
 
 export function renderBridgeFailure(root: HTMLElement | null, error: unknown): void {

@@ -42,4 +42,11 @@ describe('TitleBar window controls', () => {
 		expect(screen.getByTestId('wc-close')).toBeInTheDocument()
 		expect(screen.queryByTestId('native-window-controls-spacer')).not.toBeInTheDocument()
 	})
+
+	it('omits desktop window chrome on Android', async () => {
+		await renderTitleBar('android')
+
+		expect(screen.queryByTestId('title-bar')).not.toBeInTheDocument()
+		expect(window.appApi.window.isMaximized).not.toHaveBeenCalled()
+	})
 })
