@@ -10,6 +10,11 @@ export interface AndroidProfileSummary {
 	name: string
 	codec: string
 	tier: string
+	res: string
+	opt: 'best' | 'tv'
+	sb: 'off' | 'chapters' | 'remove'
+	hidden?: boolean
+	subfolder: string
 	icon: AndroidProfileIcon
 }
 

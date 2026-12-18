@@ -3,6 +3,12 @@ import type {AppApi} from '@shared/api.js'
 import {ok} from '@shared/result.js'
 import type {ExploreLinkAction, ExploreTabsState, ExploreViewState} from '@shared/types.js'
 
+export interface DetectedExploreLink {
+	url: string
+	title: string
+	site: string
+}
+
 interface CreelboxExplorePlugin {
 	navigate(options: {kind: string; url?: string}): Promise<void>
 	tabCommand(options: {kind: string; tabId?: string; url?: string}): Promise<ExploreTabsState>
@@ -10,12 +16,15 @@ interface CreelboxExplorePlugin {
 	setVisible(options: {visible: boolean}): Promise<void>
 	setActive(options: {active: boolean}): Promise<void>
 	setMuted(options: {muted: boolean}): Promise<void>
+	setAdBlock(options: {enabled: boolean}): Promise<{enabled: boolean}>
+	scanLinks(): Promise<void>
 	signOut(): Promise<void>
 	getState(): Promise<ExploreViewState>
 	getTabs(): Promise<ExploreTabsState>
 	addListener(eventName: 'stateChanged', listenerFunc: (state: ExploreViewState) => void): Promise<PluginListenerHandle>
 	addListener(eventName: 'tabsChanged', listenerFunc: (tabs: ExploreTabsState) => void): Promise<PluginListenerHandle>
 	addListener(eventName: 'linkAction', listenerFunc: (action: ExploreLinkAction) => void): Promise<PluginListenerHandle>
+	addListener(eventName: 'detectedLinks', listenerFunc: (payload: {items: DetectedExploreLink[]}) => void): Promise<PluginListenerHandle>
 }
 
 export const CreelboxExplore = registerPlugin<CreelboxExplorePlugin>('CreelboxExplore')

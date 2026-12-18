@@ -28,6 +28,8 @@ export interface NativeDownloadResult {
 	savedUri?: string
 	savedPath?: string
 	filename?: string
+	title?: string
+	thumbnail?: string
 	mimeType?: string
 	fileSize?: number
 	muxed?: boolean
@@ -40,6 +42,8 @@ export interface CreelboxEnginePlugin {
 	requestNotificationPermission(): Promise<{granted: boolean; requested?: boolean}>
 	getNetworkInfo(): Promise<{connected: boolean; metered: boolean}>
 	getDeviceAbi(): Promise<{abi: string}>
+	getTempCacheStats(): Promise<{bytes: number; mb: number}>
+	clearTempCache(): Promise<{ok: boolean; message?: string}>
 	chooseFolder(): Promise<{cancelled: boolean; treeUri?: string; displayName?: string}>
 	chooseFile(): Promise<{cancelled: boolean; path?: string; displayName?: string}>
 	probe(options: {url: string; playlistMode?: string; jobId?: string; cookieFile?: string}): Promise<{json: string}>

@@ -1,13 +1,19 @@
 import {memo, useEffect, useRef, useState, type ReactNode, type SyntheticEvent} from 'react'
 import {ArrowLeft, Compass, Home, Settings, ShieldCheck, ShieldOff} from 'lucide-react'
 import type {ExploreTabsState, ExploreViewState} from '@shared/types.js'
+import type {DetectedExploreLink} from '../bridge/androidExplorePlugin.js'
 
 interface ExploreScreenProps {
 	overlayOpen: boolean
 	viewState: ExploreViewState
 	tabsState: ExploreTabsState
+	detectedLinks: readonly DetectedExploreLink[]
+	hasCookies: boolean
 	onQuickPullUrl: (url: string) => void
+	onOpenSniffSheet: () => void
 	onOpenTabsSheet: () => void
+	onToggleAdBlock: (enabled: boolean) => void
+	onOpenCookiesSettings: () => void
 	onOpenSettings: () => void
 }
 
@@ -26,7 +32,7 @@ function normalizeAddress(raw: string): string {
 	return `https://duckduckgo.com/?q=${encodeURIComponent(trimmed)}`
 }
 
-export const ExploreScreen = memo(function ExploreScreen({overlayOpen, viewState, tabsState, onQuickPullUrl, onOpenTabsSheet, onOpenSettings}: ExploreScreenProps): ReactNode {
+export const ExploreScreen = memo(function ExploreScreen({overlayOpen, viewState, tabsState, detectedLinks, hasCookies, onQuickPullUrl, onOpenSniffSheet, onOpenTabsSheet, onToggleAdBlock, onOpenCookiesSettings, onOpenSettings}: ExploreScreenProps): ReactNode {
 	const viewportRef = useRef<HTMLDivElement>(null)
 	const [addressDraft, setAddressDraft] = useState(viewState.url || '')
 	const [editingAddress, setEditingAddress] = useState(false)
@@ -83,8 +89,11 @@ export const ExploreScreen = memo(function ExploreScreen({overlayOpen, viewState
 			{isYoutube ? (
 				<div className="cb-exp-notice">
 					<span>
-						<strong>YouTube:</strong> Long-press any video to pull, or tap Pull below.
+						<strong>YouTube:</strong> {hasCookies ? 'Desktop cookies active' : 'Google blocks sign-in in built-in browsers'}
 					</span>
+					<button type="button" className="cb-sec-link" style={{minHeight: '36px', fontSize: '12.5px'}} onClick={onOpenCookiesSettings}>
+						{hasCookies ? 'Manage' : 'Desktop sync'}
+					</button>
 				</div>
 			) : null}
 
@@ -142,7 +151,11 @@ export const ExploreScreen = memo(function ExploreScreen({overlayOpen, viewState
 						onBlur={() => setEditingAddress(false)}
 						onChange={e => setAddressDraft(e.target.value)}
 					/>
-					{canPullCurrent ? (
+					{detectedLinks.length > 0 ? (
+						<button type="button" className="cb-sniff-pill" onClick={onOpenSniffSheet}>
+							{detectedLinks.length} found
+						</button>
+					) : canPullCurrent ? (
 						<button type="button" className="cb-sniff-pill" onClick={() => onQuickPullUrl(viewState.url)}>
 							Pull
 						</button>
@@ -153,7 +166,7 @@ export const ExploreScreen = memo(function ExploreScreen({overlayOpen, viewState
 					{tabsState.tabs.length}
 				</button>
 
-				<button type="button" className={`cb-ic-btn${adBlockOn ? ' on' : ''}`} aria-label={adBlockOn ? 'Ad blocker active' : 'Ad blocker off'} onClick={onOpenSettings}>
+				<button type="button" className={`cb-ic-btn${adBlockOn ? ' on' : ''}`} aria-label={adBlockOn ? 'Disable ad blocker' : 'Enable ad blocker'} aria-pressed={adBlockOn} onClick={() => onToggleAdBlock(!adBlockOn)}>
 					{adBlockOn ? <ShieldCheck size={19} aria-hidden /> : <ShieldOff size={19} aria-hidden />}
 				</button>
 

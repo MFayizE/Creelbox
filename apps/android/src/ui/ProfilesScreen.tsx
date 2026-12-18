@@ -1,8 +1,8 @@
 import {memo, useState, type ReactNode} from 'react'
-import {Check, Pin, X} from 'lucide-react'
+import {Check, Pin, Users, X} from 'lucide-react'
 import {ProfileIcon, type AndroidProfileSummary} from './PullScreen.js'
 
-type ProfileFilter = 'all' | 'video' | 'audio'
+type ProfileFilter = 'all' | 'video' | 'audio' | 'hidden'
 
 interface ProfilesScreenProps {
 	profiles: readonly AndroidProfileSummary[]
@@ -10,15 +10,18 @@ interface ProfilesScreenProps {
 	pinnedIds: readonly string[]
 	onActivate: (profileId: string) => void
 	onTogglePin: (profileId: string) => void
+	onEdit: (profile: AndroidProfileSummary) => void
+	onToggleHidden: (profileId: string) => void
 }
 
-export const ProfilesScreen = memo(function ProfilesScreen({profiles, activeProfileId, pinnedIds, onActivate, onTogglePin}: ProfilesScreenProps): ReactNode {
+export const ProfilesScreen = memo(function ProfilesScreen({profiles, activeProfileId, pinnedIds, onActivate, onTogglePin, onEdit, onToggleHidden}: ProfilesScreenProps): ReactNode {
 	const [filter, setFilter] = useState<ProfileFilter>('all')
 
 	const filtered = profiles.filter(p => {
-		if (filter === 'video') return p.icon !== 'audio' && p.icon !== 'subtitles'
-		if (filter === 'audio') return p.icon === 'audio' || p.icon === 'subtitles'
-		return true
+		if (filter === 'video') return p.icon !== 'audio' && p.icon !== 'subtitles' && !p.hidden
+		if (filter === 'audio') return (p.icon === 'audio' || p.icon === 'subtitles') && !p.hidden
+		if (filter === 'hidden') return p.hidden === true
+		return !p.hidden
 	})
 
 	return (
@@ -42,7 +45,7 @@ export const ProfilesScreen = memo(function ProfilesScreen({profiles, activeProf
 							)
 						})
 					) : (
-						<span style={{fontSize: '13px', color: 'var(--fg-2)'}}>No pinned profiles. Tap Pin on any profile below.</span>
+						<span style={{fontSize: '13px', color: 'var(--fg-2)'}}>No pinned profiles. Tap the pin icon on any profile below.</span>
 					)}
 				</div>
 			</div>
@@ -52,7 +55,8 @@ export const ProfilesScreen = memo(function ProfilesScreen({profiles, activeProf
 					[
 						['all', 'All'],
 						['video', 'Video'],
-						['audio', 'Audio & Subs']
+						['audio', 'Audio & Subs'],
+						['hidden', 'Hidden']
 					] as const
 				).map(([key, label]) => (
 					<button key={key} type="button" className={`cb-chip${filter === key ? ' active' : ''}`} onClick={() => setFilter(key)}>
@@ -61,38 +65,72 @@ export const ProfilesScreen = memo(function ProfilesScreen({profiles, activeProf
 				))}
 			</div>
 
-			<div style={{display: 'flex', flexDirection: 'column', gap: '12px'}}>
-				{filtered.map(p => {
-					const isActive = p.id === activeProfileId
-					const isPinned = pinnedIds.includes(p.id)
-					return (
-						<div key={p.id} className="cb-card" style={isActive ? {borderColor: 'var(--accent)', background: 'var(--acc-soft)'} : undefined}>
-							<div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px'}}>
-								<div style={{display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0}}>
-									<span className="cb-set-cat-ic">
-										<ProfileIcon icon={p.icon} size={20} />
-									</span>
-									<div style={{minWidth: 0}}>
-										<div style={{fontSize: '15px', fontWeight: 700}}>{p.name}</div>
+			{filtered.length === 0 ? (
+				<div className="cb-empty">
+					<div className="cb-empty-ic">
+						<Users size={24} aria-hidden />
+					</div>
+					<strong style={{fontSize: '15.5px'}}>No profiles in this filter</strong>
+					<span style={{fontSize: '13px', color: 'var(--fg-2)'}}>Switch back to all profiles or create a new one.</span>
+					<button type="button" className="cb-btn-tonal" onClick={() => setFilter('all')}>
+						Show all profiles
+					</button>
+				</div>
+			) : (
+				<div style={{display: 'flex', flexDirection: 'column', gap: '12px'}}>
+					{filtered.map(p => {
+						const isActive = p.id === activeProfileId
+						const isPinned = pinnedIds.includes(p.id)
+						return (
+							<div key={p.id} className="cb-card" style={{...(isActive ? {borderColor: 'var(--accent)', background: 'var(--acc-soft)'} : {}), ...(p.hidden ? {opacity: 0.65} : {})}}>
+								<div style={{display: 'flex', alignItems: 'center', gap: '12px'}}>
+									<div className="cb-set-cat-ic" style={isActive ? {background: 'var(--accent)', color: 'var(--ink)'} : undefined}>
+										<ProfileIcon icon={p.icon} size={18} />
+									</div>
+									<div style={{flex: 1, minWidth: 0}}>
+										<div style={{fontSize: '15px', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap'}}>
+											<span>{p.name}</span>
+											{isActive ? (
+												<span className="cb-badge running">
+													<Check size={13} aria-hidden /> Active
+												</span>
+											) : null}
+										</div>
 										<div style={{fontSize: '12.5px', color: 'var(--fg-2)', marginTop: '2px'}}>
-											{p.tier} · {p.codec}
+											{p.res} · {p.codec}
+											{p.sb !== 'off' ? ' · SponsorBlock' : ''}
 										</div>
 									</div>
+									<button type="button" className={`cb-ic-btn${isPinned ? ' on' : ''}`} aria-label={isPinned ? `Unpin ${p.name}` : `Pin ${p.name}`} aria-pressed={isPinned} onClick={() => onTogglePin(p.id)}>
+										<Pin size={18} aria-hidden />
+									</button>
 								</div>
-								<button type="button" className={`cb-ic-btn${isPinned ? ' on' : ''}`} aria-label={isPinned ? `Unpin ${p.name}` : `Pin ${p.name}`} onClick={() => onTogglePin(p.id)}>
-									<Pin size={18} aria-hidden />
-								</button>
+
+								<div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px'}}>
+									<div style={{display: 'flex', gap: '8px'}}>
+										{!isActive ? (
+											<button type="button" className="cb-btn-tonal cb-btn-sm" onClick={() => onActivate(p.id)}>
+												Use
+											</button>
+										) : null}
+										<button type="button" className="cb-btn-tonal cb-btn-sm" onClick={() => onEdit(p)}>
+											Edit
+										</button>
+									</div>
+									<div style={{display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12.5px', color: 'var(--fg-2)'}}>
+										<span>{p.hidden ? 'Hidden' : 'Visible'}</span>
+										<button type="button" role="switch" aria-checked={!p.hidden} aria-label={`Show ${p.name} in profile list`} className={`cb-sw${!p.hidden ? ' on' : ''}`} onClick={() => onToggleHidden(p.id)}>
+											<span className="cb-sw-track">
+												<span className="cb-sw-thumb" />
+											</span>
+										</button>
+									</div>
+								</div>
 							</div>
-							<div style={{display: 'flex', gap: '8px'}}>
-								<button type="button" className={isActive ? 'cb-btn-cta cb-btn-sm' : 'cb-btn-tonal cb-btn-sm'} style={{flex: 1}} onClick={() => onActivate(p.id)}>
-									{isActive ? <Check size={16} aria-hidden /> : null}
-									<span>{isActive ? 'Active Profile' : 'Use Profile'}</span>
-								</button>
-							</div>
-						</div>
-					)
-				})}
-			</div>
+						)
+					})}
+				</div>
+			)}
 		</div>
 	)
 })

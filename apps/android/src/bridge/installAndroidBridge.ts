@@ -159,6 +159,16 @@ function savePersistedSettings(settings: AppSettings): void {
 function createNativeAndroidOverrides(baseApi: AppApi): AppApi {
 	const queueItems: QueueItem[] = readPersistedQueue()
 	const queueItemById = new Map<string, QueueItem>(queueItems.map(item => [item.id, item]))
+	const jobLogsById = new Map<string, string[]>()
+	const appendJobLog = (jobId: string, line: string): void => {
+		const list = jobLogsById.get(jobId) ?? []
+		const ts = new Date().toLocaleTimeString([], {hour12: false})
+		list.push(`[${ts}] ${line}`)
+		if (list.length > 80) list.shift()
+		jobLogsById.set(jobId, list)
+	}
+	const formatSpeedMb = (bps?: number): string => (bps && bps > 0 ? `${(bps / (1024 * 1024)).toFixed(1)} MB/s` : '')
+	const formatSizeMb = (bytes?: number | null): string => (bytes && bytes > 0 ? `${(bytes / (1024 * 1024)).toFixed(1)} MB` : '')
 	let safFolder: PersistedSafFolder | null = readPersistedSafFolder()
 	let schedulerPaused = false
 	let pausedByNetwork = false
@@ -211,9 +221,18 @@ function createNativeAndroidOverrides(baseApi: AppApi): AppApi {
 		const current = queueItemById.get(evt.jobId)
 		if (!current || current.status !== QUEUE_STATUS.running) return
 		const isSaving = evt.status === 'saving'
-		const detail = isSaving ? 'Saving to Downloads/Creelbox…' : `Downloading ${Math.round(evt.percent)}%`
+		const speedStr = formatSpeedMb(evt.speedBps)
+		const dlStr = formatSizeMb(evt.downloadedBytes)
+		const totStr = formatSizeMb(evt.totalBytes)
+		const parts = [`${Math.round(evt.percent)}%`]
+		if (speedStr) parts.push(speedStr)
+		if (dlStr && totStr) parts.push(`${dlStr} / ${totStr}`)
+		else if (dlStr) parts.push(dlStr)
+		const detail = isSaving ? 'Merging & saving to folder…' : parts.join(' · ')
 		const nextTitle = evt.title && evt.title.trim().length > 0 ? evt.title.trim() : current.title
 		const nextThumb = evt.thumbnail && evt.thumbnail.trim().length > 0 ? evt.thumbnail.trim() : current.thumbnail
+		if (evt.title && evt.title.trim().length > 0) appendJobLog(evt.jobId, `Metadata: ${evt.title.trim()}`)
+		if (isSaving) appendJobLog(evt.jobId, 'Merging HD tracks & writing to storage…')
 		setQueueItem({...current, title: nextTitle, thumbnail: nextThumb, progressPercent: evt.percent, progressDetail: detail, lastStatus: {key: isSaving ? STATUS_KEY.movingFiles : STATUS_KEY.startingYtdlp}}, false)
 		if (evt.speedBps && evt.speedBps > 0 && !isSaving) {
 			activeTransfer[evt.jobId] = {speedBps: evt.speedBps, etaSeconds: typeof evt.etaSeconds === 'number' ? evt.etaSeconds : undefined}
@@ -331,8 +350,13 @@ function createNativeAndroidOverrides(baseApi: AppApi): AppApi {
 			const outputLabel = safFolder?.displayName ?? 'Downloads/Creelbox'
 			const savedPath = res.savedPath ?? res.savedUri ?? outputLabel
 			const fileName = res.filename ?? `${latest.title}.mp4`
+			const finalTitle = res.title && res.title.trim().length > 0 ? res.title.trim() : latest.title
+			const finalThumb = res.thumbnail && res.thumbnail.trim().length > 0 ? res.thumbnail.trim() : latest.thumbnail
+			appendJobLog(item.id, `Saved ${fileName} (${formatSizeMb(res.fileSize) || 'complete'}) -> ${outputLabel}`)
 			setQueueItem({
 				...latest,
+				title: finalTitle,
+				thumbnail: finalThumb,
 				status: QUEUE_STATUS.done,
 				progressPercent: 100,
 				progressDetail: null,
@@ -560,7 +584,7 @@ function createNativeAndroidOverrides(baseApi: AppApi): AppApi {
 			maybeStartNext()
 			return Promise.resolve(ok({scheduler: 'running' as const, done, failed: []}))
 		},
-		getLog: input => baseApi.queue.cmd.getLog(input),
+		getLog: input => Promise.resolve(ok(jobLogsById.get(input.itemId) ?? ['No live log entries for this job yet.'])),
 		changeOutputTarget: () => Promise.resolve(ok({outputDir: 'Downloads/Creelbox', items: [], skipped: []}))
 	}
 

@@ -125,7 +125,10 @@ class CreelboxExplorePlugin : Plugin() {
                 tab.title = view.title ?: tab.title
                 tab.loading = false
                 if (tab.muted) applyMuteJs(view, true)
-                if (tab.id == activeTabId) publishState()
+                if (tab.id == activeTabId) {
+                    publishState()
+                    scheduleLinkScan(view)
+                }
             }
 
             override fun doUpdateVisitedHistory(view: WebView, url: String?, isReload: Boolean) {
@@ -133,7 +136,10 @@ class CreelboxExplorePlugin : Plugin() {
                     tab.url = url
                     tab.atHome = false
                     tab.title = view.title ?: tab.title
-                    if (tab.id == activeTabId) publishState()
+                    if (tab.id == activeTabId) {
+                        publishState()
+                        scheduleLinkScan(view)
+                    }
                 }
             }
 
@@ -412,6 +418,94 @@ class CreelboxExplorePlugin : Plugin() {
                 ensureActiveTab().webView.onResume()
             }
             call.resolve()
+        }
+    }
+
+    @PluginMethod
+    fun setAdBlock(call: PluginCall) {
+        adBlockEnabled = call.getBoolean("enabled", true) ?: true
+        activity.runOnUiThread {
+            publishState()
+            call.resolve(JSObject().apply { put("enabled", adBlockEnabled) })
+        }
+    }
+
+    @PluginMethod
+    fun scanLinks(call: PluginCall) {
+        activity.runOnUiThread {
+            val tab = ensureActiveTab()
+            if (tab.atHome) {
+                notifyListeners("detectedLinks", JSObject().apply { put("items", JSArray()) })
+            } else {
+                runLinkScan(tab.webView)
+            }
+            call.resolve()
+        }
+    }
+
+    private fun scheduleLinkScan(view: WebView) {
+        view.postDelayed({ runLinkScan(view) }, 900L)
+    }
+
+    private fun runLinkScan(view: WebView) {
+        val js = """
+            (function() {
+              try {
+                var seen = {};
+                var out = [];
+                var host = location.hostname.replace(/^www\./, '');
+                function add(rawUrl, title) {
+                  if (!rawUrl || out.length >= 25) return;
+                  var u;
+                  try { u = new URL(rawUrl, location.href); } catch(e) { return; }
+                  var href = u.href;
+                  if (u.hostname.indexOf('youtube.com') >= 0 && u.pathname === '/watch') {
+                    var vid = u.searchParams.get('v');
+                    if (!vid) return;
+                    href = 'https://www.youtube.com/watch?v=' + vid;
+                  } else if (u.hostname.indexOf('youtube.com') >= 0 && u.pathname.indexOf('/shorts/') === 0) {
+                    href = 'https://www.youtube.com' + u.pathname;
+                  } else if (u.hostname.indexOf('vimeo.com') >= 0 && /^\/\d+/.test(u.pathname)) {
+                    href = 'https://vimeo.com' + u.pathname;
+                  } else if (u.hostname.indexOf('twitch.tv') >= 0 && u.pathname.indexOf('/videos/') === 0) {
+                    href = 'https://www.twitch.tv' + u.pathname;
+                  } else {
+                    return;
+                  }
+                  if (seen[href]) return;
+                  seen[href] = true;
+                  var cleanTitle = (title || '').replace(/\s+/g, ' ').trim();
+                  if (!cleanTitle || cleanTitle.length < 3) cleanTitle = href;
+                  out.push({ url: href, title: cleanTitle.slice(0, 100), site: host });
+                }
+                add(location.href, document.title.replace(/ - YouTube$/i, ''));
+                var anchors = document.querySelectorAll('a[href*="/watch?v="], a[href*="/shorts/"], a[href*="vimeo.com/"], a[href*="/videos/"]');
+                for (var i = 0; i < anchors.length && out.length < 25; i++) {
+                  var a = anchors[i];
+                  var lbl = a.getAttribute('aria-label') || a.getAttribute('title') || a.innerText || '';
+                  add(a.getAttribute('href'), lbl);
+                }
+                return JSON.stringify(out);
+              } catch(e) { return '[]'; }
+            })();
+        """.trimIndent()
+        view.evaluateJavascript(js) { raw ->
+            try {
+                if (raw.isNullOrBlank() || raw == "null") return@evaluateJavascript
+                val unquoted = org.json.JSONTokener(raw).nextValue()?.toString() ?: "[]"
+                val arr = org.json.JSONArray(unquoted)
+                val outArr = JSArray()
+                for (i in 0 until arr.length()) {
+                    val obj = arr.optJSONObject(i) ?: continue
+                    outArr.put(JSObject().apply {
+                        put("url", obj.optString("url", ""))
+                        put("title", obj.optString("title", ""))
+                        put("site", obj.optString("site", ""))
+                    })
+                }
+                notifyListeners("detectedLinks", JSObject().apply { put("items", outArr) })
+            } catch (_: Exception) {
+            }
         }
     }
 

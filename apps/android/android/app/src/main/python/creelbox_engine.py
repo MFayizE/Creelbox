@@ -519,16 +519,23 @@ def download(
         except Exception:
             pass
 
-    def make_hook(pct_offset: float, pct_scale: float) -> Callable[[dict[str, Any]], None]:
+    def make_hook(pct_offset: float, pct_scale: float, fallback_total: float = 0.0) -> Callable[[dict[str, Any]], None]:
         def progress_hook(d: dict[str, Any]) -> None:
             if _is_cancelled(job_id):
                 raise _JobCancelled()
             status = d.get("status")
             if status == "downloading":
                 downloaded = float(d.get("downloaded_bytes") or 0)
-                total = float(d.get("total_bytes") or d.get("total_bytes_estimate") or 0)
-                raw_pct = (downloaded / total * 100.0) if total > 0 else 0.0
-                scaled = min(99.0, max(0.0, pct_offset + raw_pct * pct_scale))
+                total = float(d.get("total_bytes") or d.get("total_bytes_estimate") or fallback_total or 0)
+                frag_idx = d.get("fragment_index")
+                frag_cnt = d.get("fragment_count")
+                if total > 0:
+                    raw_pct = min(100.0, (downloaded / total) * 100.0)
+                elif isinstance(frag_idx, (int, float)) and isinstance(frag_cnt, (int, float)) and frag_cnt > 0:
+                    raw_pct = min(100.0, (float(frag_idx) / float(frag_cnt)) * 100.0)
+                else:
+                    raw_pct = 0.0
+                scaled = min(97.0, max(1.0, pct_offset + raw_pct * pct_scale))
                 speed = float(d.get("speed") or 0)
                 eta = d.get("eta")
                 emit(
@@ -609,16 +616,18 @@ def download(
             a_ext = str(a_fmt.get("ext") or ("webm" if is_webm else "m4a"))
             v_target = os.path.join(out_dir, f"track_video.{v_ext}")
             a_target = os.path.join(out_dir, f"track_audio.{a_ext}")
+            v_expected = float(v_fmt.get("filesize") or v_fmt.get("filesize_approx") or 0)
+            a_expected = float(a_fmt.get("filesize") or a_fmt.get("filesize_approx") or 0)
 
             with yt_dlp.YoutubeDL(
-                {**active_opts, "format": str(v_fmt["format_id"]), "outtmpl": v_target, "progress_hooks": [make_hook(0.0, 0.78)]}
+                {**active_opts, "format": str(v_fmt["format_id"]), "outtmpl": v_target, "progress_hooks": [make_hook(2.0, 0.76, v_expected)]}
             ) as ydl_v:
                 ydl_v.download([url])
             if _is_cancelled(job_id):
                 return json.dumps({"ok": False, "code": "cancelled", "message": "Download cancelled"})
 
             with yt_dlp.YoutubeDL(
-                {**active_opts, "format": str(a_fmt["format_id"]), "outtmpl": a_target, "progress_hooks": [make_hook(78.0, 0.18)]}
+                {**active_opts, "format": str(a_fmt["format_id"]), "outtmpl": a_target, "progress_hooks": [make_hook(78.0, 0.18, a_expected)]}
             ) as ydl_a:
                 ydl_a.download([url])
             if _is_cancelled(job_id):
@@ -626,7 +635,9 @@ def download(
 
             emit({"jobId": job_id, "status": "saving", "percent": 98.0, "speedBps": 0}, force=True)
 
-            title = _sanitize_filename(str(info_meta.get("title") or "Creelbox Video"))
+            raw_title = str(info_meta.get("title") or "Creelbox Video")
+            thumb_url = _best_thumbnail(info_meta)
+            title = _sanitize_filename(raw_title)
             vid_id = str(info_meta.get("id") or "")
             out_ext = "webm" if is_webm else "mp4"
             media_stem = f"{title} [{vid_id}]" if vid_id else title
@@ -644,6 +655,8 @@ def download(
                     "videoPath": v_target,
                     "audioPath": a_target,
                     "filename": out_name,
+                    "title": raw_title,
+                    "thumbnail": thumb_url,
                     "mimeType": mime_type,
                     "height": int(v_fmt.get("height") or 0),
                     "subtitleFiles": sub_files,
@@ -704,8 +717,10 @@ def download(
             media_stem = os.path.splitext(filename)[0]
             mime_type = mimetypes.guess_type(filename)[0] or ("audio/mp4" if audio_only else "video/mp4")
             size_bytes = os.path.getsize(resolved)
+            raw_title = str((info.get("title") if isinstance(info, dict) else None) or media_stem)
+            thumb_url = _best_thumbnail(info) if isinstance(info, dict) else ""
             sub_files, subs_failed = _download_sidecar_subtitles(
-                yt_dlp, url, out_dir, media_stem, base_opts, parsed_sub_langs, include_auto_subs
+                yt_dlp, url, out_dir, media_stem, active_opts, parsed_sub_langs, include_auto_subs
             )
 
             return json.dumps(
@@ -714,6 +729,8 @@ def download(
                     "needsMux": False,
                     "filePath": resolved,
                     "filename": filename,
+                    "title": raw_title,
+                    "thumbnail": thumb_url,
                     "mimeType": mime_type,
                     "fileSize": size_bytes,
                     "subtitleFiles": sub_files,

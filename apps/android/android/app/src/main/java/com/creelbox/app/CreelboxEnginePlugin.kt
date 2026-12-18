@@ -326,6 +326,8 @@ class CreelboxEnginePlugin : Plugin() {
                     put("savedUri", saved.first)
                     put("savedPath", saved.second)
                     put("filename", filename)
+                    put("title", json.optString("title", displayTitle))
+                    put("thumbnail", json.optString("thumbnail", ""))
                     put("mimeType", mimeType)
                     put("fileSize", fileSize)
                     put("muxed", needsMux)
@@ -494,6 +496,41 @@ class CreelboxEnginePlugin : Plugin() {
                 call.resolve(JSObject().apply { put("opened", false) })
             }
         }
+    }
+
+    @PluginMethod
+    fun getTempCacheStats(call: PluginCall) {
+        executor.execute {
+            val stagingDir = File(context.filesDir, "staging")
+            val cacheBytes = dirSizeBytes(stagingDir) + dirSizeBytes(context.cacheDir)
+            call.resolve(JSObject().apply {
+                put("bytes", cacheBytes)
+                put("mb", Math.round((cacheBytes / (1024.0 * 1024.0)) * 10.0) / 10.0)
+            })
+        }
+    }
+
+    @PluginMethod
+    fun clearTempCache(call: PluginCall) {
+        executor.execute {
+            try {
+                File(context.filesDir, "staging").listFiles()?.forEach { f ->
+                    if (!activeJobIds.contains(f.name)) f.deleteRecursively()
+                }
+                context.cacheDir.listFiles()?.forEach { f -> f.deleteRecursively() }
+                call.resolve(JSObject().apply { put("ok", true) })
+            } catch (e: Exception) {
+                call.resolve(JSObject().apply { put("ok", false); put("message", e.message ?: "Failed") })
+            }
+        }
+    }
+
+    private fun dirSizeBytes(dir: File): Long {
+        if (!dir.exists()) return 0L
+        if (dir.isFile) return dir.length()
+        var total = 0L
+        dir.listFiles()?.forEach { child -> total += dirSizeBytes(child) }
+        return total
     }
 
     @PluginMethod
