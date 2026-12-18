@@ -147,20 +147,20 @@ its own session partition. Covered in §5.
 
 ### 4.1 Repository layout
 
-Same repo. Already a Bun workspace (`workspaces: ["packages/*"]`, 4 packages), and CI
-already path-filters via `.github/actions/app-changes/action.yml`.
+Same repo (`apps/android/`), consuming `src/shared` (`@shared`) and `src/renderer`
+(`@renderer`) directly via Vite aliases without moving desktop Electron files or
+disrupting desktop quality gates:
 
 ```
-packages/
-  shared/              ← extracted from src/shared (step 1, ships before any Android work)
-  renderer/            ← extracted from src/renderer
+src/
+  main/                ← Electron main process (unchanged)
+  preload/             ← Electron preload bridge (unchanged)
+  shared/              ← shared schemas, API contract, i18n (consumed by both)
+  renderer/            ← React 19 / Tailwind v4 / shadcn UI (consumed by both)
+packages/              ← workspace libraries (yt-dlp-bridge, ytdlp-errors, …)
 apps/
-  desktop/             ← the Electron app, consuming both
-  android/             ← Capacitor shell + Kotlin plugins
+  android/             ← Capacitor 9.2 shell + Kotlin native plugins + Gradle project
 ```
-
-Step 1 is worth doing **whether or not Android happens**: it turns the API contract
-from a convention into a compiler-enforced boundary.
 
 ### 4.2 Intake
 
@@ -414,8 +414,8 @@ phase 2 proving the shell boots.
 | Phase | Work | Ends with |
 | --- | --- | --- |
 | **0** | Desktop `1.0.0` ships (**done**). | Unblocks everything. |
-| **1** | Extract `packages/shared` + `packages/renderer` (and logger/platform-global shims); desktop consumes them. Keep `packages/yt-dlp-bridge` unchanged. No Android code. | Contract compiler-enforced. Valuable alone; reversible. |
-| **2** | Capacitor shell (`@capacitor/app`, `status-bar`, `keyboard`, `haptics`, `network`) + Kotlin `WindowInsetsCompat` bridge. Inject `window.platform = 'android'`, `appVersion`, `runtimeInfo`; renderer boots in a WebView against `browserMock.ts` via `bootstrapBridge.ts`. | Real UI on a real phone, no Kotlin engine yet. |
+| **1** | Renderer seams (`isAndroidHost`, `'capacitor'` bridge source in `bootstrapBridge.ts`, Android `TitleBar` omission, `AndroidTopBar` + `AndroidBottomNav`, logger shim) (**done**). | Real renderer boots cleanly with `window.platform = 'android'` and zero desktop regressions. |
+| **2** | Capacitor 9.2 shell (`apps/android/` with `@capacitor/app`, `status-bar`, `keyboard`, `haptics`, `network`) + Kotlin `CreelboxInsetsPlugin` (`WindowInsetsCompat` + `ACTION_SEND` Share Sheet + `creelbox://` deep links) + edge-to-edge `MainActivity.kt` (**done**). | Builds real `app-debug.apk` via Gradle; real UI runs on Android. |
 | **3** | Kotlin engine: NDK `ffmpeg-kit-next` `.aar` build, QuickJS + EJS solver bundle, Chaquopy + runtime `yt-dlp` zipapp overlay + cancellation hooks. Probe & single download. | One real download on a phone. |
 | **4** | Queue (9 statuses), Room persistence, `dataSync` + `mediaProcessing` foreground services, `onTimeout()`, SAF copy, resume-after-kill. | Real queue surviving backgrounding and process death. |
 | **5** | Explore: native `WebView` + overlay occlusion, scoped Netscape cookie adapter, `shouldInterceptRequest` + JS cosmetic ad-blocker, offscreen PO token `WebView`. | Explore minus Google sign-in. |

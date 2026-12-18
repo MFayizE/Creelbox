@@ -108,7 +108,10 @@ export default defineConfig({
 			'**/*.json5',
 			'skills-lock.json',
 			// Captured yt-dlp probes (`bun run probe-sources:capture`): one format per line, as written.
-			'src/renderer/src/dev/probeSources/*.json'
+			'src/renderer/src/dev/probeSources/*.json',
+			'apps/android/android/**',
+			'apps/android/dist/**',
+			'apps/android/node_modules/**'
 		]
 	},
 	lint: {
@@ -134,7 +137,10 @@ export default defineConfig({
 			'workers/**/.wrangler/**',
 			'workers/**/src/worker-configuration.d.ts',
 			// Bundled from workers/feedback-viewer/src/viewer.ts by wrangler's build step.
-			'workers/feedback-viewer/public/creelbox/admin/feedback/viewer.js'
+			'workers/feedback-viewer/public/creelbox/admin/feedback/viewer.js',
+			'apps/android/android/**',
+			'apps/android/dist/**',
+			'apps/android/node_modules/**'
 		],
 		jsPlugins: [
 			{name: 'react-hooks-js', specifier: 'eslint-plugin-react-hooks'},
