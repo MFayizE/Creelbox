@@ -11,7 +11,7 @@ export interface NativeWarmUpResult {
 
 export interface NativeDownloadProgressEvent {
 	jobId: string
-	status: 'downloading' | 'saving'
+	status: 'preparing' | 'downloading' | 'saving'
 	percent: number
 	speedBps?: number
 	etaSeconds?: number | null
@@ -46,6 +46,7 @@ export interface CreelboxEnginePlugin {
 	clearTempCache(): Promise<{ok: boolean; message?: string}>
 	chooseFolder(): Promise<{cancelled: boolean; treeUri?: string; displayName?: string}>
 	chooseFile(): Promise<{cancelled: boolean; path?: string; displayName?: string}>
+	readClipboard(): Promise<{text: string}>
 	probe(options: {url: string; playlistMode?: string; jobId?: string; cookieFile?: string}): Promise<{json: string}>
 	startDownload(options: {jobId: string; url: string; formatSelector?: string; audioOnly?: boolean; subfolder?: string; treeUri?: string; title?: string; maxHeight?: number; cookieFile?: string; subtitleLangs?: string; includeAutoSubs?: boolean}): Promise<NativeDownloadResult>
 	cancelJob(options: {jobId: string}): Promise<void>
@@ -62,6 +63,21 @@ export const CreelboxEngine = registerPlugin<CreelboxEnginePlugin>('CreelboxEngi
 
 export function isNativeAndroidEngineAvailable(): boolean {
 	return Capacitor.isNativePlatform() && Capacitor.isPluginAvailable('CreelboxEngine')
+}
+
+export async function readAndroidClipboard(): Promise<string> {
+	if (isNativeAndroidEngineAvailable()) {
+		try {
+			const res = await CreelboxEngine.readClipboard()
+			return typeof res?.text === 'string' ? res.text : ''
+		} catch {
+			// Fall through to web clipboard API
+		}
+	}
+	if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.readText === 'function') {
+		return navigator.clipboard.readText()
+	}
+	return ''
 }
 
 function asRecord(value: unknown): Record<string, unknown> | null {

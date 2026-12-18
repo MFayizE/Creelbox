@@ -10,6 +10,7 @@ vi.mock('@capacitor/core', () => ({
 		getEngineVersion: vi.fn().mockResolvedValue({version: '2026.03.17', pythonVersion: '3.11'}),
 		getTempCacheStats: vi.fn().mockResolvedValue({bytes: 1024 * 1024 * 12, mb: 12, files: 3}),
 		clearTempCache: vi.fn().mockResolvedValue({clearedBytes: 1024 * 1024 * 12}),
+		readClipboard: vi.fn().mockResolvedValue({text: ''}),
 		probe: vi.fn().mockResolvedValue({ok: true, title: 'Sample Video', thumbnail: '', duration: 120}),
 		startDownload: vi.fn().mockResolvedValue({ok: true}),
 		cancelDownload: vi.fn().mockResolvedValue({ok: true}),

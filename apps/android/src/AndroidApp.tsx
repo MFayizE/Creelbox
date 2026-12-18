@@ -1,8 +1,9 @@
 import {useCallback, useEffect, useMemo, useRef, useState, type ReactNode} from 'react'
+import {App as CapacitorApp} from '@capacitor/app'
 import {AlertCircle, Check, Compass, FolderOpen, Inbox, Link2, ListVideo, Loader2, Moon, Play, Plus, RotateCcw, Search, Settings, Sun, Users, X, Zap} from 'lucide-react'
 import {QUEUE_STATUS} from '@shared/schemas.js'
 import type {ExploreTabsState, ExploreViewState, ProbeResult, QueueItem} from '@shared/types.js'
-import {CreelboxEngine} from './bridge/androidEnginePlugin.js'
+import {CreelboxEngine, readAndroidClipboard} from './bridge/androidEnginePlugin.js'
 import {CreelboxExplore, type DetectedExploreLink} from './bridge/androidExplorePlugin.js'
 import {triggerLightHaptic} from './bridge/capacitorRuntime.js'
 import {BottomSheet} from './ui/BottomSheet.js'
@@ -177,6 +178,9 @@ export function AndroidApp(): ReactNode {
 	const [settingsInitialSection, setSettingsInitialSection] = useState<SettingsSection>(null)
 	const [searchOpen, setSearchOpen] = useState(false)
 	const [urlText, setUrlText] = useState('')
+	const urlTextRef = useRef(urlText)
+	urlTextRef.current = urlText
+	const lastAutoClipboardRef = useRef<string>('')
 	const [queueItems, setQueueItems] = useState<QueueItem[]>([])
 	const [saveFolderLabel, setSaveFolderLabel] = useState('Downloads/Creelbox')
 	const [cookiesFilePath, setCookiesFilePath] = useState<string | null>(null)
@@ -558,6 +562,40 @@ export function AndroidApp(): ReactNode {
 			window.clearTimeout(splashSafetyTimer)
 		}
 	}, [enqueueUrls])
+
+	// Auto-fill copied URLs from Android native ClipboardManager on launch & app resume
+	useEffect(() => {
+		let clipboardTimer: number | null = null
+		const scheduleClipboardCheck = (): void => {
+			if (clipboardTimer !== null) window.clearTimeout(clipboardTimer)
+			// Wait briefly so Android 10+ window focus is granted before reading ClipboardManager
+			clipboardTimer = window.setTimeout(() => {
+				void readAndroidClipboard()
+					.then(raw => {
+						const trimmed = raw.trim()
+						if (!trimmed) return
+						const match = trimmed.match(/https?:\/\/[^\s"'<>]+/i)
+						const foundUrl = match?.[0]?.trim() ?? ''
+						if (!foundUrl || foundUrl === lastAutoClipboardRef.current) return
+						if (urlTextRef.current.trim().length > 0) return
+						lastAutoClipboardRef.current = foundUrl
+						setUrlText(foundUrl)
+						showToast('Pasted link from clipboard')
+					})
+					.catch(() => undefined)
+			}, 220)
+		}
+		scheduleClipboardCheck()
+		window.addEventListener('focus', scheduleClipboardCheck)
+		const appStateHandlePromise = CapacitorApp.addListener('appStateChange', ({isActive}) => {
+			if (isActive) scheduleClipboardCheck()
+		})
+		return () => {
+			if (clipboardTimer !== null) window.clearTimeout(clipboardTimer)
+			window.removeEventListener('focus', scheduleClipboardCheck)
+			void appStateHandlePromise.then(h => h.remove()).catch(() => undefined)
+		}
+	}, [showToast])
 
 	// Hardware Back button coordination via synthetic Escape
 	useEffect(() => {

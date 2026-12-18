@@ -2,6 +2,8 @@ import {memo, useState, type ReactNode} from 'react'
 import {AlertCircle, ChevronRight, ClipboardPaste, Download, Film, Headphones, ListVideo, Scissors, SlidersHorizontal, Subtitles, WandSparkles} from 'lucide-react'
 import {QUEUE_STATUS} from '@shared/schemas.js'
 import type {QueueItem} from '@shared/types.js'
+import {readAndroidClipboard} from '../bridge/androidEnginePlugin.js'
+import {triggerLightHaptic} from '../bridge/capacitorRuntime.js'
 import {isLikelyPlaylistUrl} from './playlistUtils.js'
 
 export type AndroidProfileIcon = 'film' | 'sliders' | 'scissors' | 'audio' | 'subtitles'
@@ -60,13 +62,14 @@ export const PullScreen = memo(function PullScreen({urlText, onUrlTextChange, ac
 	async function handlePaste(): Promise<void> {
 		setUrlError(null)
 		try {
-			const clip = await navigator.clipboard.readText()
-			if (!clip.trim()) {
+			const clip = (await readAndroidClipboard()).trim()
+			if (!clip) {
 				setUrlError('Clipboard is empty.')
 				return
 			}
-			const next = batchMode && urlText.trim() ? `${urlText.trim()}\n${clip.trim()}` : clip.trim()
+			const next = batchMode && urlText.trim() ? `${urlText.trim()}\n${clip}` : clip
 			onUrlTextChange(next)
+			void triggerLightHaptic()
 		} catch {
 			setUrlError('Tap the text box and paste directly from your keyboard.')
 		}

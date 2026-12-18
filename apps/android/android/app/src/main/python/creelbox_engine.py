@@ -234,11 +234,22 @@ def _normalize_url(url: str) -> str:
     return trimmed
 
 
-_YT_FALLBACK_EXTRACTOR_ARGS: dict[str, Any] = {
+_YT_FAST_EXTRACTOR_ARGS: dict[str, Any] = {
     "youtube": {
-        "player_client": ["android_vr", "tv_embedded", "ios", "mweb"],
+        "player_client": ["android_vr", "web"],
     }
 }
+
+_YT_FALLBACK_EXTRACTOR_ARGS: dict[str, Any] = {
+    "youtube": {
+        "player_client": ["tv_embedded", "ios", "mweb", "web"],
+    }
+}
+
+
+def _is_youtube_url(url: str) -> bool:
+    host = (urllib.parse.urlparse(url).hostname or "").lower()
+    return "youtube.com" in host or host == "youtu.be"
 
 
 def probe(
@@ -528,6 +539,7 @@ def download(
 
     url = _normalize_url(url)
     last_emit = 0.0
+    saw_first_byte = False
     final_path: dict[str, str] = {"path": ""}
 
     def emit(payload: dict[str, Any], force: bool = False) -> None:
@@ -535,7 +547,7 @@ def download(
         if progress_cb is None:
             return
         now = time.monotonic()
-        if not force and (now - last_emit) < 0.25:
+        if not force and (now - last_emit) < 0.08:
             return
         last_emit = now
         try:
@@ -548,6 +560,7 @@ def download(
 
     def make_hook(pct_offset: float, pct_scale: float, fallback_total: float = 0.0) -> Callable[[dict[str, Any]], None]:
         def progress_hook(d: dict[str, Any]) -> None:
+            nonlocal saw_first_byte
             if _is_cancelled(job_id):
                 raise _JobCancelled()
             status = d.get("status")
@@ -565,6 +578,8 @@ def download(
                 scaled = min(97.0, max(1.0, pct_offset + raw_pct * pct_scale))
                 speed = float(d.get("speed") or 0)
                 eta = d.get("eta")
+                is_first = not saw_first_byte
+                saw_first_byte = True
                 emit(
                     {
                         "jobId": job_id,
@@ -574,7 +589,8 @@ def download(
                         "etaSeconds": int(eta) if isinstance(eta, (int, float)) else None,
                         "downloadedBytes": int(downloaded),
                         "totalBytes": int(total) if total > 0 else None,
-                    }
+                    },
+                    force=is_first,
                 )
             elif status == "finished":
                 fn = d.get("filename")
@@ -597,10 +613,13 @@ def download(
     }
     if cookiefile and os.path.isfile(cookiefile):
         base_opts["cookiefile"] = cookiefile
+    elif _is_youtube_url(url):
+        # android_vr avoids downloading/evaluating YouTube's 2MB base.js in QuickJS, cutting start latency ~4x
+        base_opts["extractor_args"] = _YT_FAST_EXTRACTOR_ARGS
     parsed_sub_langs = [lang.strip() for lang in (subtitle_langs or "").split(",") if lang.strip()]
 
     try:
-        emit({"jobId": job_id, "status": "downloading", "percent": 3.0, "speedBps": 0}, force=True)
+        emit({"jobId": job_id, "status": "preparing", "percent": 0.0, "speedBps": 0}, force=True)
         # 1. Inspect available formats to decide between HD adaptive muxing vs single-file stream
         adaptive_pair: tuple[dict[str, Any], dict[str, Any], bool] | None = None
         info_meta: dict[str, Any] = {}

@@ -262,38 +262,26 @@ export function InteractiveSheet({url, initialProbe, saveFolderLabel, defaultOpt
 									</div>
 								</div>
 								{playlistEntries.length > 6 ? (
-									<div className="cb-search-bar">
-										<Search size={15} style={{color: 'var(--fg-3)'}} aria-hidden />
-										<input type="search" value={filterText} onChange={e => setFilterText(e.target.value)} placeholder="Filter playlist videos…" aria-label="Filter playlist videos" />
+									<div className="cb-search-wrap">
+										<span className="cb-search-ic" aria-hidden>
+											<Search size={16} />
+										</span>
+										<input className="cb-search-inp" type="search" value={filterText} onChange={e => setFilterText(e.target.value)} placeholder="Filter playlist videos…" aria-label="Filter playlist videos" />
 									</div>
 								) : null}
 							</div>
 
-							<div style={{display: 'flex', flexDirection: 'column', gap: '6px', maxHeight: '320px', overflowY: 'auto', paddingRight: '2px'}}>
+							<div style={{display: 'flex', flexDirection: 'column', gap: '8px', maxHeight: '340px', overflowY: 'auto', paddingRight: '2px'}}>
 								{filteredEntries.map((entry, idx) => {
 									const checked = selectedIds.has(entry.id)
 									const dur = formatDuration(entry.duration)
 									return (
-										<button
-											key={entry.id}
-											type="button"
-											role="checkbox"
-											aria-checked={checked}
-											onClick={() => toggleEntry(entry.id)}
-											className="cb-card"
-											style={{flexDirection: 'row', alignItems: 'center', gap: '10px', padding: '9px 11px', textAlign: 'left', cursor: 'pointer', borderColor: checked ? 'var(--border-acc)' : 'var(--border)', background: checked ? 'var(--acc-soft)' : 'var(--surf-1)'}}
-										>
-											<span style={{width: '20px', height: '20px', borderRadius: '6px', border: `1.5px solid ${checked ? 'var(--acc-fg)' : 'var(--fg-3)'}`, background: checked ? 'var(--acc)' : 'transparent', color: '#08130A', display: 'grid', placeItems: 'center', flexShrink: 0}}>
-												{checked ? <Check size={13} strokeWidth={3} aria-hidden /> : null}
-											</span>
-											{entry.thumbnail ? (
-												<img src={entry.thumbnail} alt="" loading="lazy" style={{width: '52px', height: '32px', borderRadius: '6px', objectFit: 'cover', flexShrink: 0, background: 'var(--surf-2)'}} />
-											) : (
-												<span style={{width: '52px', height: '32px', borderRadius: '6px', background: 'var(--surf-2)', display: 'grid', placeItems: 'center', fontSize: '11px', fontWeight: 700, color: 'var(--fg-3)', flexShrink: 0}}>#{entry.playlistIndex ?? idx + 1}</span>
-											)}
+										<button key={entry.id} type="button" role="checkbox" aria-checked={checked} onClick={() => toggleEntry(entry.id)} className={`cb-pl-row${checked ? ' checked' : ''}`}>
+											<span className={`cb-pl-chk${checked ? ' checked' : ''}`}>{checked ? <Check size={13} strokeWidth={3} aria-hidden /> : null}</span>
+											{entry.thumbnail ? <img src={entry.thumbnail} alt="" loading="lazy" className="cb-pl-thumb" /> : <span className="cb-pl-thumb cb-pl-thumb-fb">#{entry.playlistIndex ?? idx + 1}</span>}
 											<div style={{flex: 1, minWidth: 0}}>
-												<div style={{fontSize: '13px', fontWeight: 650, color: 'var(--fg-1)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'}}>{entry.title}</div>
-												<div style={{fontSize: '11.5px', color: 'var(--fg-3)', display: 'flex', gap: '6px'}}>
+												<div className="cb-pl-title">{entry.title}</div>
+												<div className="cb-pl-meta">
 													<span>#{entry.playlistIndex ?? idx + 1}</span>
 													{entry.uploader ? <span>· {entry.uploader}</span> : null}
 													{dur ? <span>· {dur}</span> : null}

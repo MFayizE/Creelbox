@@ -3,6 +3,7 @@ package com.creelbox.app
 import android.Manifest
 import android.app.Activity
 import android.app.DownloadManager
+import android.content.ClipboardManager
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
@@ -252,13 +253,17 @@ class CreelboxEnginePlugin : Plugin() {
                             notifyListeners("downloadProgress", data)
                             val pct = data.optDouble("percent", 0.0).toInt()
                             val status = data.optString("status", "downloading")
-                            val detail = if (status == "saving") "Merging & saving to Downloads…" else "Downloading $pct%"
+                            val detail = when (status) {
+                                "preparing" -> "Fetching stream…"
+                                "saving" -> "Merging & saving to Downloads…"
+                                else -> "Downloading $pct%"
+                            }
                             CreelboxDownloadService.startOrUpdate(
                                 context,
                                 displayTitle,
                                 detail,
                                 pct,
-                                indeterminate = status == "saving"
+                                indeterminate = status == "preparing" || status == "saving"
                             )
                         } catch (e: Exception) {
                             Log.w(TAG, "Failed to parse progress payload", e)
@@ -471,6 +476,25 @@ class CreelboxEnginePlugin : Plugin() {
             put("treeUri", uri.toString())
             put("displayName", displayName)
         })
+    }
+
+    @PluginMethod
+    fun readClipboard(call: PluginCall) {
+        activity.runOnUiThread {
+            try {
+                val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                val clip = cm?.primaryClip
+                val text = if (clip != null && clip.itemCount > 0) {
+                    clip.getItemAt(0)?.coerceToText(context)?.toString()?.trim().orEmpty()
+                } else {
+                    ""
+                }
+                call.resolve(JSObject().apply { put("text", text) })
+            } catch (e: Exception) {
+                Log.w(TAG, "readClipboard failed", e)
+                call.resolve(JSObject().apply { put("text", "") })
+            }
+        }
     }
 
     @PluginMethod

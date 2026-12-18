@@ -28,7 +28,7 @@ const FILTERS: readonly [QueueFilter, string][] = [
 function statusLabel(item: QueueItem): string {
 	switch (item.status) {
 		case QUEUE_STATUS.running:
-			return `${Math.round(item.progressPercent)}%`
+			return item.progressPercent <= 0 ? 'Fetching…' : `${Math.round(item.progressPercent)}%`
 		case QUEUE_STATUS.probing:
 			return 'Checking…'
 		case QUEUE_STATUS.pending:
@@ -166,8 +166,8 @@ export const DownloadsScreen = memo(function DownloadsScreen({items, searchOpen,
 								{it.status === QUEUE_STATUS.probing ? (
 									<div className="cb-shimmer" aria-hidden />
 								) : it.status === QUEUE_STATUS.running || it.status === QUEUE_STATUS.pausedActive ? (
-									<div className={`cb-prog${it.status === QUEUE_STATUS.pausedActive ? ' warn' : ''}`}>
-										<span style={{width: `${Math.max(2, Math.min(100, it.progressPercent))}%`}} />
+									<div className={`cb-prog${it.status === QUEUE_STATUS.pausedActive ? ' warn' : ''}${it.status === QUEUE_STATUS.running && it.progressPercent <= 0 ? ' indeterminate' : ''}`}>
+										<span style={it.status === QUEUE_STATUS.running && it.progressPercent <= 0 ? undefined : {width: `${Math.max(2, Math.min(100, it.progressPercent))}%`}} />
 									</div>
 								) : null}
 							</article>

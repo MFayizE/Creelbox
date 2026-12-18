@@ -220,6 +220,7 @@ function createNativeAndroidOverrides(baseApi: AppApi): AppApi {
 	void CreelboxEngine.addListener('downloadProgress', (evt: NativeDownloadProgressEvent) => {
 		const current = queueItemById.get(evt.jobId)
 		if (!current || current.status !== QUEUE_STATUS.running) return
+		const isPreparing = evt.status === 'preparing'
 		const isSaving = evt.status === 'saving'
 		const speedStr = formatSpeedMb(evt.speedBps)
 		const dlStr = formatSizeMb(evt.downloadedBytes)
@@ -228,12 +229,12 @@ function createNativeAndroidOverrides(baseApi: AppApi): AppApi {
 		if (speedStr) parts.push(speedStr)
 		if (dlStr && totStr) parts.push(`${dlStr} / ${totStr}`)
 		else if (dlStr) parts.push(dlStr)
-		const detail = isSaving ? 'Merging & saving to folder…' : parts.join(' · ')
+		const detail = isPreparing ? 'Fetching stream…' : isSaving ? 'Merging & saving to folder…' : parts.join(' · ')
 		const nextTitle = evt.title && evt.title.trim().length > 0 ? evt.title.trim() : current.title
 		const nextThumb = evt.thumbnail && evt.thumbnail.trim().length > 0 ? evt.thumbnail.trim() : current.thumbnail
 		if (evt.title && evt.title.trim().length > 0) appendJobLog(evt.jobId, `Metadata: ${evt.title.trim()}`)
 		if (isSaving) appendJobLog(evt.jobId, 'Merging HD tracks & writing to storage…')
-		setQueueItem({...current, title: nextTitle, thumbnail: nextThumb, progressPercent: evt.percent, progressDetail: detail, lastStatus: {key: isSaving ? STATUS_KEY.movingFiles : STATUS_KEY.startingYtdlp}}, false)
+		setQueueItem({...current, title: nextTitle, thumbnail: nextThumb, progressPercent: isPreparing ? 0 : evt.percent, progressDetail: detail, lastStatus: {key: isSaving ? STATUS_KEY.movingFiles : STATUS_KEY.startingYtdlp}}, false)
 		if (evt.speedBps && evt.speedBps > 0 && !isSaving) {
 			activeTransfer[evt.jobId] = {speedBps: evt.speedBps, etaSeconds: typeof evt.etaSeconds === 'number' ? evt.etaSeconds : undefined}
 		} else {
