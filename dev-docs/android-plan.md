@@ -375,10 +375,10 @@ budget test.
 - ABIs: `arm64-v8a` primary; `armeabi-v7a` and `x86_64` optional. Chaquopy and
   `ffmpeg-kit-next` + QuickJS carry native per-ABI payloads, so ship **split APKs per ABI**
   plus one universal fallback.
-- **Tag namespace must change.** The release workflow reads the `CHANGELOG.md` section
-  matching the pushed tag. Desktop `v1.0.0`, Android `android-v0.1.0` — teach the
-  workflow before the first Android tag, or that release fails or publishes desktop
-  notes.
+- **One tag, one version.** Android ships in the same `v*` release as desktop, at the
+  same version (`package.json`), built by the `build-android` job in `release.yml`.
+  `versionCode` = `MAJOR*1000000 + MINOR*1000 + PATCH`. Both updaters read
+  `/releases/latest`, so a separate Android tag would steal "Latest" from desktop.
 - Sideload updates: in-app check against GitHub Releases for the device ABI's split APK,
   SHA-256 verification, download, and install prompt via `REQUEST_INSTALL_PACKAGES`. Users
   see "install unknown apps" once. (Play Store builds must omit self-update APK installs
@@ -420,7 +420,7 @@ phase 2 proving the shell boots.
 | **4** | Queue persistence across process death, `CreelboxDownloadService` (`dataSync` foreground service + `onTimeout()` + throttled notifications), SAF folder picker (`ACTION_OPEN_DOCUMENT_TREE`), offline auto-resume & metered-data guard (**done**). | Real queue surviving backgrounding & process kill (**verified**). |
 | **5** | Explore: native multi-tab `WebView` + overlay occlusion, scoped non-Google Netscape cookie adapter, `shouldInterceptRequest` ad-blocker, live DOM link sniffer (`N found`) + long-press download menu (**done**). | Full Explore browser minus Google WebView OAuth (**verified**). |
 | **6** | Share sheet (`ACTION_SEND`), `creelbox://` deep links, `dialog.chooseFile` SAF cookie import, GitHub Releases ABI APK updater, 1-to-1 prototype UI (`Pull / Explore / Downloads / Profiles / 7-category Settings`), sidecar subtitles (**done**). | Feature-complete v1 (**verified**). |
-| **7** | Performance/FPS pass (debounced storage, bounded thread pool, ES2020/Android 8+ fallbacks, font trimming), release signing + ABI-split APKs + `android-v*` GitHub Actions workflow + README & site screenshots (**done**). | First release-ready APK pipeline (**verified**). |
+| **7** | Performance/FPS pass (debounced storage, bounded thread pool, ES2020/Android 8+ fallbacks, font trimming), release signing + ABI-split APKs + `build-android` job in the unified `v*` release workflow + README & site screenshots (**done**). | First release-ready APK pipeline (**verified**). |
 
 **Phase 2 is the decision point.** Cheap, and it puts the real UI on a real phone
 before any Kotlin is written.

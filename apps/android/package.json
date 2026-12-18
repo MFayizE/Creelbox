@@ -1,6 +1,6 @@
 {
 	"name": "creelbox-android",
-	"version": "0.1.0",
+	"version": "1.0.0",
 	"private": true,
 	"description": "Creelbox Android shell powered by Capacitor 9.2 and Kotlin native plugins.",
 	"license": "GPL-3.0-or-later",

@@ -729,7 +729,7 @@ export function installAndroidBridge(): void {
 	installBrowserMock()
 
 	window.platform = 'android'
-	window.appVersion = typeof __CREELBOX_ANDROID_VERSION__ === 'string' ? __CREELBOX_ANDROID_VERSION__ : '0.1.0'
+	window.appVersion = typeof __CREELBOX_ANDROID_VERSION__ === 'string' ? __CREELBOX_ANDROID_VERSION__ : '1.0.0'
 	window.runtimeInfo = {arch: 'arm64', osVersion: navigator.userAgent, installChannel: null, systemLanguage: navigator.language || 'en'}
 
 	const baseApi = window.appApi

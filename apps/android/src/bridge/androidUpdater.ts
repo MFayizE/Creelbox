@@ -7,11 +7,7 @@ import {CreelboxEngine} from './androidEnginePlugin.js'
 const GITHUB_LATEST_RELEASE_API = 'https://api.github.com/repos/MFayizE/creelbox/releases/latest'
 
 function parseSemver(raw: string): [number, number, number] {
-	const cleaned =
-		raw
-			.trim()
-			.replace(/^(?:android-)?v?/i, '')
-			.split('-')[0] ?? '0.0.0'
+	const cleaned = raw.trim().replace(/^v/i, '').split('-')[0] ?? '0.0.0'
 	const parts = cleaned.split('.').map(n => Number.parseInt(n, 10))
 	return [Number.isFinite(parts[0]) ? parts[0] : 0, Number.isFinite(parts[1]) ? parts[1] : 0, Number.isFinite(parts[2]) ? parts[2] : 0]
 }
@@ -85,7 +81,7 @@ export function createNativeAndroidUpdater(currentVersion: string): AppApi['upda
 				}
 				const rec = json as Record<string, unknown>
 				const tagName = typeof rec.tag_name === 'string' ? rec.tag_name : ''
-				const version = tagName.replace(/^(?:android-)?v?/i, '')
+				const version = tagName.replace(/^v/i, '')
 				latestReleaseUrl = typeof rec.html_url === 'string' ? rec.html_url : `${RELEASES_URL}/tag/${tagName}`
 				const assets = parseReleaseAssets(rec.assets)
 				latestApkUrl = pickApkAsset(assets, abiInfo.abi)?.url ?? null
