@@ -11,5 +11,5 @@
 			"ytdlp-errors": ["../../packages/ytdlp-errors/src/index.ts"]
 		}
 	},
-	"include": ["src", "scripts", "capacitor.config.ts", "vite.config.ts", "../../src/preload/global.d.ts"]
+	"include": ["src", "scripts", "tests", "capacitor.config.ts", "vite.config.ts", "../../src/preload/global.d.ts", "../../src/renderer/src/vite-env.d.ts"]
 }

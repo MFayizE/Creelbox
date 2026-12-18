@@ -138,9 +138,8 @@ export default defineConfig({
 			'workers/**/src/worker-configuration.d.ts',
 			// Bundled from workers/feedback-viewer/src/viewer.ts by wrangler's build step.
 			'workers/feedback-viewer/public/creelbox/admin/feedback/viewer.js',
-			'apps/android/android/**',
-			'apps/android/dist/**',
-			'apps/android/node_modules/**'
+			// Android app owns its own Capacitor dependencies and typecheck/lint gate in android-ci.yml.
+			'apps/android/**'
 		],
 		jsPlugins: [
 			{name: 'react-hooks-js', specifier: 'eslint-plugin-react-hooks'},
