@@ -47,7 +47,12 @@ import java.util.concurrent.atomic.AtomicInteger
 @CapacitorPlugin(name = "CreelboxEngine")
 class CreelboxEnginePlugin : Plugin() {
 
-    private val executor = Executors.newCachedThreadPool()
+    private val executor = Executors.newFixedThreadPool(4) { runnable ->
+        Thread(runnable, "creelbox-engine").apply {
+            priority = Thread.NORM_PRIORITY - 1
+            isDaemon = true
+        }
+    }
     private val pyLock = Any()
     private val activeDownloads = AtomicInteger(0)
     private val activeJobIds = ConcurrentHashMap.newKeySet<String>()

@@ -27,5 +27,5 @@ export default defineConfig({
 		]
 	},
 	server: {port: 5175, strictPort: true, fs: {allow: [rootDir]}},
-	build: {outDir: 'dist', emptyOutDir: true, target: 'es2022', sourcemap: false}
+	build: {outDir: 'dist', emptyOutDir: true, target: 'es2020', cssMinify: true, sourcemap: false, reportCompressedSize: false}
 })

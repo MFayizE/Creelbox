@@ -1,4 +1,4 @@
-import {useState, type ReactNode} from 'react'
+import {memo, useState, type ReactNode} from 'react'
 import {ArrowLeft, ChevronRight, Cookie, Download, FolderOpen, Palette, RefreshCw, Shield, Smartphone} from 'lucide-react'
 import type {UpdateCheckStatus} from '@shared/updaterTypes.js'
 import {CreelboxEngine} from '../bridge/androidEnginePlugin.js'
@@ -37,7 +37,7 @@ function SwitchRow({label, description, checked, onChange}: {label: string; desc
 	)
 }
 
-export function SettingsScreen({themeMode, onThemeModeChange, saveFolderLabel, onChooseSaveFolder, wifiOnly, onToggleWifiOnly, cookiesFilePath, onChooseCookieFile, onClearCookieFile, onSignOutExplore, ytDlpVersion, onToast, onClose}: SettingsScreenProps): ReactNode {
+export const SettingsScreen = memo(function SettingsScreen({themeMode, onThemeModeChange, saveFolderLabel, onChooseSaveFolder, wifiOnly, onToggleWifiOnly, cookiesFilePath, onChooseCookieFile, onClearCookieFile, onSignOutExplore, ytDlpVersion, onToast, onClose}: SettingsScreenProps): ReactNode {
 	const [section, setSection] = useState<SettingsSection>(null)
 	const [updateStatus, setUpdateStatus] = useState<UpdateCheckStatus>({kind: 'idle'})
 	const [updatingEngine, setUpdatingEngine] = useState(false)
@@ -287,4 +287,4 @@ export function SettingsScreen({themeMode, onThemeModeChange, saveFolderLabel, o
 			</div>
 		</div>
 	)
-}
+})

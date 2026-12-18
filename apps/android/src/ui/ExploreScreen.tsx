@@ -1,4 +1,4 @@
-import {useEffect, useRef, useState, type ReactNode, type SyntheticEvent} from 'react'
+import {memo, useEffect, useRef, useState, type ReactNode, type SyntheticEvent} from 'react'
 import {ArrowLeft, Compass, Home, Settings, ShieldCheck, ShieldOff} from 'lucide-react'
 import type {ExploreTabsState, ExploreViewState} from '@shared/types.js'
 
@@ -26,7 +26,7 @@ function normalizeAddress(raw: string): string {
 	return `https://duckduckgo.com/?q=${encodeURIComponent(trimmed)}`
 }
 
-export function ExploreScreen({overlayOpen, viewState, tabsState, onQuickPullUrl, onOpenTabsSheet, onOpenSettings}: ExploreScreenProps): ReactNode {
+export const ExploreScreen = memo(function ExploreScreen({overlayOpen, viewState, tabsState, onQuickPullUrl, onOpenTabsSheet, onOpenSettings}: ExploreScreenProps): ReactNode {
 	const viewportRef = useRef<HTMLDivElement>(null)
 	const [addressDraft, setAddressDraft] = useState(viewState.url || '')
 	const [editingAddress, setEditingAddress] = useState(false)
@@ -163,4 +163,4 @@ export function ExploreScreen({overlayOpen, viewState, tabsState, onQuickPullUrl
 			</div>
 		</div>
 	)
-}
+})

@@ -1,4 +1,4 @@
-import {useState, type ReactNode} from 'react'
+import {memo, useState, type ReactNode} from 'react'
 import {AlertCircle, ChevronRight, ClipboardPaste, Download, Film, Headphones, Scissors, SlidersHorizontal, Subtitles, WandSparkles} from 'lucide-react'
 import {QUEUE_STATUS} from '@shared/schemas.js'
 import type {QueueItem} from '@shared/types.js'
@@ -45,7 +45,7 @@ function extractUrls(raw: string): string[] {
 	return [...new Set(matches)]
 }
 
-export function PullScreen({urlText, onUrlTextChange, activeProfile, quickProfiles, saveFolderLabel, activeJob, isOffline, onSelectProfile, onOpenProfilePicker, onManageProfiles, onQuickPull, onInteractive, onOpenQueueItem}: PullScreenProps): ReactNode {
+export const PullScreen = memo(function PullScreen({urlText, onUrlTextChange, activeProfile, quickProfiles, saveFolderLabel, activeJob, isOffline, onSelectProfile, onOpenProfilePicker, onManageProfiles, onQuickPull, onInteractive, onOpenQueueItem}: PullScreenProps): ReactNode {
 	const [batchMode, setBatchMode] = useState(false)
 	const [urlError, setUrlError] = useState<string | null>(null)
 
@@ -217,4 +217,4 @@ export function PullScreen({urlText, onUrlTextChange, activeProfile, quickProfil
 			)}
 		</div>
 	)
-}
+})

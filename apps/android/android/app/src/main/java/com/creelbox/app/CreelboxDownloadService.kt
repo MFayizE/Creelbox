@@ -29,17 +29,19 @@ class CreelboxDownloadService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
             ACTION_STOP -> {
+                isRunning = false
                 stopForeground(STOP_FOREGROUND_REMOVE)
                 stopSelf()
                 return START_NOT_STICKY
             }
             else -> {
+                isRunning = true
                 val title = intent?.getStringExtra(EXTRA_TITLE) ?: "Downloading"
                 val detail = intent?.getStringExtra(EXTRA_DETAIL) ?: "Preparing transfer…"
                 val percent = intent?.getIntExtra(EXTRA_PERCENT, 0) ?: 0
                 val indeterminate = intent?.getBooleanExtra(EXTRA_INDETERMINATE, false) ?: false
 
-                val notification = buildProgressNotification(title, detail, percent, indeterminate)
+                val notification = buildProgressNotification(this, title, detail, percent, indeterminate)
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                     startForeground(
                         NOTIF_ID_PROGRESS,
@@ -75,28 +77,9 @@ class CreelboxDownloadService : Service() {
         stopSelf(startId)
     }
 
-    private fun buildProgressNotification(
-        title: String,
-        detail: String,
-        percent: Int,
-        indeterminate: Boolean
-    ): Notification {
-        val openIntent = PendingIntent.getActivity(
-            this,
-            0,
-            Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-        )
-        return NotificationCompat.Builder(this, CHANNEL_PROGRESS)
-            .setSmallIcon(R.mipmap.ic_launcher)
-            .setContentTitle(title)
-            .setContentText(detail)
-            .setContentIntent(openIntent)
-            .setOngoing(true)
-            .setOnlyAlertOnce(true)
-            .setSilent(true)
-            .setProgress(100, percent.coerceIn(0, 100), indeterminate)
-            .build()
+    override fun onDestroy() {
+        isRunning = false
+        super.onDestroy()
     }
 
     companion object {
@@ -105,6 +88,7 @@ class CreelboxDownloadService : Service() {
         private const val NOTIF_ID_PROGRESS = 4101
         private const val NOTIF_ID_ALERT = 4102
         private const val NOTIF_ID_DONE = 4103
+        private const val NOTIF_THROTTLE_MS = 500L
 
         private const val ACTION_UPDATE = "com.creelbox.app.action.UPDATE_PROGRESS"
         private const val ACTION_STOP = "com.creelbox.app.action.STOP_DOWNLOAD_SERVICE"
@@ -114,7 +98,38 @@ class CreelboxDownloadService : Service() {
         private const val EXTRA_INDETERMINATE = "indeterminate"
 
         @Volatile
+        private var isRunning = false
+
+        @Volatile
+        private var lastNotifyMs = 0L
+
+        @Volatile
         var onTimeoutHandler: (() -> Unit)? = null
+
+        private fun buildProgressNotification(
+            context: Context,
+            title: String,
+            detail: String,
+            percent: Int,
+            indeterminate: Boolean
+        ): Notification {
+            val openIntent = PendingIntent.getActivity(
+                context,
+                0,
+                Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+            return NotificationCompat.Builder(context, CHANNEL_PROGRESS)
+                .setSmallIcon(R.mipmap.ic_launcher)
+                .setContentTitle(title)
+                .setContentText(detail)
+                .setContentIntent(openIntent)
+                .setOngoing(true)
+                .setOnlyAlertOnce(true)
+                .setSilent(true)
+                .setProgress(100, percent.coerceIn(0, 100), indeterminate)
+                .build()
+        }
 
         fun ensureChannels(context: Context) {
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
@@ -146,6 +161,18 @@ class CreelboxDownloadService : Service() {
             indeterminate: Boolean = false
         ) {
             try {
+                val now = System.currentTimeMillis()
+                if (isRunning) {
+                    if (!indeterminate && now - lastNotifyMs < NOTIF_THROTTLE_MS) return
+                    lastNotifyMs = now
+                    val manager = context.getSystemService(NotificationManager::class.java) ?: return
+                    manager.notify(
+                        NOTIF_ID_PROGRESS,
+                        buildProgressNotification(context, title, detail, percent, indeterminate)
+                    )
+                    return
+                }
+                lastNotifyMs = now
                 ensureChannels(context)
                 val intent = Intent(context, CreelboxDownloadService::class.java).apply {
                     action = ACTION_UPDATE

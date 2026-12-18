@@ -77,12 +77,42 @@ function readPersistedQueue(): QueueItem[] {
 	}
 }
 
-function savePersistedQueue(items: readonly QueueItem[]): void {
+let persistQueueTimer: number | null = null
+let pendingPersistItems: readonly QueueItem[] | null = null
+
+function flushPersistedQueue(): void {
+	if (persistQueueTimer !== null) {
+		window.clearTimeout(persistQueueTimer)
+		persistQueueTimer = null
+	}
+	if (!pendingPersistItems) return
+	const snapshot = pendingPersistItems
+	pendingPersistItems = null
 	try {
-		window.localStorage.setItem(QUEUE_STORAGE_KEY, JSON.stringify(items.slice(0, 150)))
+		window.localStorage.setItem(QUEUE_STORAGE_KEY, JSON.stringify(snapshot.slice(0, 150)))
 	} catch {
 		// Ignore quota errors
 	}
+}
+
+function savePersistedQueue(items: readonly QueueItem[], immediate = true): void {
+	pendingPersistItems = items
+	if (immediate) {
+		flushPersistedQueue()
+		return
+	}
+	if (persistQueueTimer !== null) return
+	persistQueueTimer = window.setTimeout(() => {
+		persistQueueTimer = null
+		flushPersistedQueue()
+	}, 600)
+}
+
+if (typeof window !== 'undefined') {
+	window.addEventListener('pagehide', flushPersistedQueue)
+	document.addEventListener('visibilitychange', () => {
+		if (document.visibilityState === 'hidden') flushPersistedQueue()
+	})
 }
 
 function resolveMaxHeightFromJob(job: QueueItem['job']): number | undefined {
@@ -151,12 +181,12 @@ function createNativeAndroidOverrides(baseApi: AppApi): AppApi {
 		const payload: QueueTransferEventPayload = {items: {...activeTransfer}}
 		for (const listener of transferListeners) listener(payload)
 	}
-	const setQueueItem = (nextItem: QueueItem): void => {
+	const setQueueItem = (nextItem: QueueItem, immediatePersist = true): void => {
 		const idx = queueItems.findIndex(i => i.id === nextItem.id)
 		if (idx < 0) return
 		queueItems[idx] = nextItem
 		queueItemById.set(nextItem.id, nextItem)
-		savePersistedQueue(queueItems)
+		savePersistedQueue(queueItems, immediatePersist)
 		emitUpdated(nextItem)
 	}
 	const removeQueueItem = (itemId: string): void => {
@@ -182,7 +212,7 @@ function createNativeAndroidOverrides(baseApi: AppApi): AppApi {
 		if (!current || current.status !== QUEUE_STATUS.running) return
 		const isSaving = evt.status === 'saving'
 		const detail = isSaving ? 'Saving to Downloads/Creelbox…' : `Downloading ${Math.round(evt.percent)}%`
-		setQueueItem({...current, progressPercent: evt.percent, progressDetail: detail, lastStatus: {key: isSaving ? STATUS_KEY.movingFiles : STATUS_KEY.startingYtdlp}})
+		setQueueItem({...current, progressPercent: evt.percent, progressDetail: detail, lastStatus: {key: isSaving ? STATUS_KEY.movingFiles : STATUS_KEY.startingYtdlp}}, false)
 		if (evt.speedBps && evt.speedBps > 0 && !isSaving) {
 			activeTransfer[evt.jobId] = {speedBps: evt.speedBps, etaSeconds: typeof evt.etaSeconds === 'number' ? evt.etaSeconds : undefined}
 		} else {

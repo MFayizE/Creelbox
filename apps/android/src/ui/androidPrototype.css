@@ -87,6 +87,13 @@ html[data-theme='light'] {
 	-webkit-tap-highlight-color: transparent;
 }
 
+button,
+input,
+textarea,
+a {
+	touch-action: manipulation;
+}
+
 html,
 body,
 #root {
@@ -143,6 +150,7 @@ body,
 	align-items: center;
 	justify-content: space-between;
 	gap: 8px;
+	contain: layout style;
 }
 
 .cb-tb-left {
@@ -235,6 +243,7 @@ body,
 	padding: 4px 8px calc(6px + var(--inset-bottom));
 	gap: 4px;
 	z-index: 25;
+	contain: layout style;
 }
 
 html[data-ime-open='true'] .cb-nav {
@@ -653,6 +662,8 @@ html[data-ime-open='true'] .cb-nav {
 	display: flex;
 	flex-direction: column;
 	gap: 10px;
+	content-visibility: auto;
+	contain-intrinsic-size: auto 132px;
 }
 .cb-q-row.needs {
 	border-color: var(--warn-bd);
@@ -953,6 +964,7 @@ html[data-ime-open='true'] .cb-nav {
 .cb-sheet {
 	width: 100%;
 	max-width: 560px;
+	max-height: 86vh;
 	max-height: 86dvh;
 	background: var(--surf-1);
 	border-top: 1px solid var(--border-med);
@@ -1052,6 +1064,40 @@ html[data-ime-open='true'] .cb-nav {
 	}
 	100% {
 		transform: translateX(260%);
+	}
+}
+
+/* Ultra-compact phones (320px - 359px width) */
+@media (max-width: 359px) {
+	.cb-topbar {
+		padding: calc(4px + var(--inset-top)) 6px 4px 12px;
+	}
+	.cb-body {
+		padding: 6px 12px 20px;
+	}
+	.cb-composer,
+	.cb-card {
+		padding: 12px;
+		border-radius: 18px;
+	}
+	.cb-btn-cta,
+	.cb-btn-tonal {
+		padding: 0 12px;
+		font-size: 13.5px;
+	}
+	.cb-nav {
+		padding: 4px 4px calc(6px + var(--inset-bottom));
+	}
+	.cb-nav-pill {
+		width: 52px;
+	}
+	.cb-exp-dock {
+		padding: 4px;
+		gap: 2px;
+	}
+	.cb-exp-dock .cb-ic-btn {
+		min-width: 44px;
+		width: 44px;
 	}
 }
 

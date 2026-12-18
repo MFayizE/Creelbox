@@ -1,4 +1,4 @@
-import {useState, type ReactNode} from 'react'
+import {memo, useState, type ReactNode} from 'react'
 import {Check, Pin, X} from 'lucide-react'
 import {ProfileIcon, type AndroidProfileSummary} from './PullScreen.js'
 
@@ -12,7 +12,7 @@ interface ProfilesScreenProps {
 	onTogglePin: (profileId: string) => void
 }
 
-export function ProfilesScreen({profiles, activeProfileId, pinnedIds, onActivate, onTogglePin}: ProfilesScreenProps): ReactNode {
+export const ProfilesScreen = memo(function ProfilesScreen({profiles, activeProfileId, pinnedIds, onActivate, onTogglePin}: ProfilesScreenProps): ReactNode {
 	const [filter, setFilter] = useState<ProfileFilter>('all')
 
 	const filtered = profiles.filter(p => {
@@ -95,4 +95,4 @@ export function ProfilesScreen({profiles, activeProfileId, pinnedIds, onActivate
 			</div>
 		</div>
 	)
-}
+})

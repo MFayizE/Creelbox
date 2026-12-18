@@ -1,4 +1,4 @@
-import {useRef, useState, type PointerEvent, type ReactNode} from 'react'
+import {memo, useRef, useState, type PointerEvent, type ReactNode} from 'react'
 import {X} from 'lucide-react'
 
 interface BottomSheetProps {
@@ -9,7 +9,7 @@ interface BottomSheetProps {
 	footer?: ReactNode
 }
 
-export function BottomSheet({open, title, onClose, children, footer}: BottomSheetProps): ReactNode {
+export const BottomSheet = memo(function BottomSheet({open, title, onClose, children, footer}: BottomSheetProps): ReactNode {
 	const [dragY, setDragY] = useState(0)
 	const dragRef = useRef<{active: boolean; startY: number; startT: number}>({active: false, startY: 0, startT: 0})
 
@@ -62,4 +62,4 @@ export function BottomSheet({open, title, onClose, children, footer}: BottomShee
 			</div>
 		</div>
 	)
-}
+})

@@ -1,4 +1,4 @@
-import {useState, type ReactNode} from 'react'
+import {memo, useState, type ReactNode} from 'react'
 import {ChevronRight, Download, Inbox, RotateCcw, Search, X} from 'lucide-react'
 import {QUEUE_STATUS} from '@shared/schemas.js'
 import type {QueueItem} from '@shared/types.js'
@@ -58,7 +58,7 @@ function hostShort(url: string): string {
 	}
 }
 
-export function DownloadsScreen({items, searchOpen, isOffline, onSelectItem, onPause, onResume, onRetry, onGoToPull}: DownloadsScreenProps): ReactNode {
+export const DownloadsScreen = memo(function DownloadsScreen({items, searchOpen, isOffline, onSelectItem, onPause, onResume, onRetry, onGoToPull}: DownloadsScreenProps): ReactNode {
 	const [filter, setFilter] = useState<QueueFilter>('all')
 	const [query, setQuery] = useState('')
 
@@ -177,4 +177,4 @@ export function DownloadsScreen({items, searchOpen, isOffline, onSelectItem, onP
 			)}
 		</div>
 	)
-}
+})
