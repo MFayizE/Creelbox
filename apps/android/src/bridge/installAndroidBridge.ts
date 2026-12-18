@@ -12,8 +12,41 @@ import {CreelboxEngine, isNativeAndroidEngineAvailable, parseNativeProbeJson, ty
 declare const __CREELBOX_ANDROID_VERSION__: string
 
 const SETTINGS_STORAGE_KEY = 'creelbox:android:settings:v1'
+const QUEUE_STORAGE_KEY = 'creelbox:android:queue:v1'
 const openedLinkListeners = new Set<(url: string) => void>()
 const pendingIncomingUrls: string[] = []
+
+function readPersistedQueue(): QueueItem[] {
+	try {
+		const raw = window.localStorage.getItem(QUEUE_STORAGE_KEY)
+		if (!raw) return []
+		const parsed: unknown = JSON.parse(raw)
+		if (!Array.isArray(parsed)) return []
+		// Crash recovery: any item that was `running` when Android killed the process
+		// resumes safely as `paused-active` rather than looking stuck.
+		return (parsed as QueueItem[]).map(item => (item.status === QUEUE_STATUS.running ? {...item, status: QUEUE_STATUS.pausedActive, progressDetail: 'Paused after app restart'} : item))
+	} catch {
+		return []
+	}
+}
+
+function savePersistedQueue(items: readonly QueueItem[]): void {
+	try {
+		window.localStorage.setItem(QUEUE_STORAGE_KEY, JSON.stringify(items.slice(0, 150)))
+	} catch {
+		// Ignore quota errors
+	}
+}
+
+function resolveMaxHeightFromJob(job: QueueItem['job']): number | undefined {
+	if (job.kind === 'ranged-format' && job.intent.kind !== 'audio-only') {
+		const tier = job.intent.tier
+		if (tier === 'best') return undefined
+		const n = Number(tier)
+		return Number.isFinite(n) && n > 0 ? n : undefined
+	}
+	return undefined
+}
 
 export function dispatchIncomingAndroidUrl(payload: SharedIntentPayload): void {
 	const raw = payload.url.trim()
@@ -47,10 +80,11 @@ function savePersistedSettings(settings: AppSettings): void {
 }
 
 function createNativeAndroidOverrides(baseApi: AppApi): AppApi {
-	const queueItems: QueueItem[] = []
-	const queueItemById = new Map<string, QueueItem>()
+	const queueItems: QueueItem[] = readPersistedQueue()
+	const queueItemById = new Map<string, QueueItem>(queueItems.map(item => [item.id, item]))
 	let schedulerPaused = false
 	let activeItemId: string | null = null
+	let notifPrompted = false
 	let activeTransfer: Record<string, QueueTransferSample> = {}
 	let activeProbeJobId: string | null = null
 
@@ -73,6 +107,7 @@ function createNativeAndroidOverrides(baseApi: AppApi): AppApi {
 		if (idx < 0) return
 		queueItems[idx] = nextItem
 		queueItemById.set(nextItem.id, nextItem)
+		savePersistedQueue(queueItems)
 		emitUpdated(nextItem)
 	}
 	const removeQueueItem = (itemId: string): void => {
@@ -80,6 +115,7 @@ function createNativeAndroidOverrides(baseApi: AppApi): AppApi {
 		if (idx < 0) return
 		queueItems.splice(idx, 1)
 		queueItemById.delete(itemId)
+		savePersistedQueue(queueItems)
 		for (const listener of removedListeners) listener({itemId})
 	}
 	const isPlaceholder = (item: QueueItem): boolean => item.status === QUEUE_STATUS.probing || item.status === QUEUE_STATUS.needsChoice
@@ -106,6 +142,16 @@ function createNativeAndroidOverrides(baseApi: AppApi): AppApi {
 		emitTransfer()
 	})
 
+	void CreelboxEngine.addListener('fgsTimeout', () => {
+		schedulerPaused = true
+		for (const listener of schedulerListeners) listener({paused: true})
+		for (const item of queueItems) {
+			if (item.status === QUEUE_STATUS.running) {
+				setQueueItem({...item, status: QUEUE_STATUS.pausedActive, progressDetail: 'Paused after 6-hour background limit'})
+			}
+		}
+	})
+
 	const maybeStartNext = (): void => {
 		if (activeItemId !== null || schedulerPaused) return
 		const next = queueItems.find(item => item.status === QUEUE_STATUS.pending)
@@ -118,10 +164,15 @@ function createNativeAndroidOverrides(baseApi: AppApi): AppApi {
 		setQueueItem({...item, status: QUEUE_STATUS.running, progressPercent: 0, progressDetail: 'Starting yt-dlp…', lastStatus: {key: STATUS_KEY.startingYtdlp}, error: null})
 
 		try {
+			if (!notifPrompted) {
+				notifPrompted = true
+				void CreelboxEngine.requestNotificationPermission()
+			}
 			const job = item.job
 			const audioOnly = job.kind === 'audio-convert' || (job.kind === 'ranged-format' && job.intent.kind === 'audio-only')
 			const formatSelector = job.kind === 'single-format' ? job.formatId : job.kind === 'audio-convert' ? (job.formatId ?? '') : job.kind === 'ranged-format' ? (job.formatSelector ?? '') : ''
-			const res = await CreelboxEngine.startDownload({jobId: item.id, url: item.url, formatSelector, audioOnly, subfolder: ''})
+			const maxHeight = resolveMaxHeightFromJob(job)
+			const res = await CreelboxEngine.startDownload({jobId: item.id, url: item.url, formatSelector, audioOnly, subfolder: '', title: item.title, maxHeight})
 
 			delete activeTransfer[item.id]
 			emitTransfer()
@@ -211,6 +262,7 @@ function createNativeAndroidOverrides(baseApi: AppApi): AppApi {
 			const atIdx = queueItems.length
 			queueItems.push(...items)
 			for (const item of items) queueItemById.set(item.id, item)
+			savePersistedQueue(queueItems)
 			for (const listener of addedListeners) listener({items, atIdx})
 			maybeStartNext()
 			return Promise.resolve(ok({ids: items.map(i => i.id), skippedAlreadyQueued: admission.skippedAlreadyQueued}))
@@ -289,6 +341,7 @@ function createNativeAndroidOverrides(baseApi: AppApi): AppApi {
 			const swapped = placeholder.listOffer && only && items.length === 1 ? [{...only, listOffer: placeholder.listOffer}] : items
 			queueItems.splice(atIdx, 0, ...swapped)
 			for (const item of swapped) queueItemById.set(item.id, item)
+			savePersistedQueue(queueItems)
 			for (const listener of addedListeners) listener({items: swapped, atIdx})
 			maybeStartNext()
 			return Promise.resolve(ok({ids: swapped.map(i => i.id), skippedAlreadyQueued: 0}))

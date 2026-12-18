@@ -275,6 +275,80 @@ def probe(
         return json.dumps({"ok": False, "code": "ytdlp", "message": str(exc)})
 
 
+def _sanitize_filename(name: str, max_len: int = 110) -> str:
+    cleaned = "".join("_" if ch in '\\/:*?"<>|\r\n\t' else ch for ch in name).strip(" .")
+    if not cleaned:
+        cleaned = "Creelbox Video"
+    return cleaned[:max_len].strip(" .")
+
+
+def _pick_adaptive_pair(
+    formats: list[dict[str, Any]],
+    max_height: int | None,
+) -> tuple[dict[str, Any], dict[str, Any], bool] | None:
+    """Pick the best MediaMuxer-compatible adaptive (video, audio, is_webm) pair."""
+    mp4_videos = [
+        f
+        for f in formats
+        if f.get("url")
+        and f.get("ext") == "mp4"
+        and f.get("vcodec") not in (None, "none")
+        and f.get("acodec") in (None, "none")
+        and str(f.get("protocol") or "").startswith("http")
+        and isinstance(f.get("height"), (int, float))
+        and (max_height is None or int(f["height"]) <= max_height)
+    ]
+    m4a_audios = [
+        f
+        for f in formats
+        if f.get("url")
+        and f.get("ext") == "m4a"
+        and f.get("vcodec") in (None, "none")
+        and f.get("acodec") not in (None, "none")
+        and str(f.get("protocol") or "").startswith("http")
+        and "drc" not in str(f.get("format_id") or "").lower()
+    ]
+    if mp4_videos and m4a_audios:
+        # Prefer H.264 (avc1) for universal Android/TV playback, then HEVC/AV1, highest resolution within ceiling
+        def v_rank(f: dict[str, Any]) -> tuple[int, int, float, float]:
+            vc = str(f.get("vcodec") or "").lower()
+            is_h264 = 1 if vc.startswith("avc") else 0
+            return (int(f.get("height") or 0), is_h264, float(f.get("fps") or 0), float(f.get("tbr") or 0))
+
+        def a_rank(f: dict[str, Any]) -> float:
+            return float(f.get("abr") or f.get("tbr") or 0)
+
+        return (max(mp4_videos, key=v_rank), max(m4a_audios, key=a_rank), False)
+
+    webm_videos = [
+        f
+        for f in formats
+        if f.get("url")
+        and f.get("ext") == "webm"
+        and f.get("vcodec") not in (None, "none")
+        and f.get("acodec") in (None, "none")
+        and str(f.get("protocol") or "").startswith("http")
+        and isinstance(f.get("height"), (int, float))
+        and (max_height is None or int(f["height"]) <= max_height)
+    ]
+    webm_audios = [
+        f
+        for f in formats
+        if f.get("url")
+        and f.get("ext") == "webm"
+        and f.get("vcodec") in (None, "none")
+        and f.get("acodec") not in (None, "none")
+        and str(f.get("protocol") or "").startswith("http")
+        and "drc" not in str(f.get("format_id") or "").lower()
+    ]
+    if webm_videos and webm_audios:
+        v = max(webm_videos, key=lambda f: (int(f.get("height") or 0), float(f.get("fps") or 0), float(f.get("tbr") or 0)))
+        a = max(webm_audios, key=lambda f: float(f.get("abr") or f.get("tbr") or 0))
+        return (v, a, True)
+
+    return None
+
+
 def download(
     job_id: str,
     url: str,
@@ -284,6 +358,7 @@ def download(
     overlay_dir: str | None = None,
     progress_cb: Callable[[str], None] | None = None,
     qjs_path: str | None = None,
+    max_height: int | None = None,
 ) -> str:
     _ensure_overlay(overlay_dir)
     clear_cancelled(job_id)
@@ -307,51 +382,37 @@ def download(
         except Exception:
             pass
 
-    def progress_hook(d: dict[str, Any]) -> None:
-        if _is_cancelled(job_id):
-            raise _JobCancelled()
-        status = d.get("status")
-        if status == "downloading":
-            downloaded = float(d.get("downloaded_bytes") or 0)
-            total = float(d.get("total_bytes") or d.get("total_bytes_estimate") or 0)
-            pct = (downloaded / total * 100.0) if total > 0 else 0.0
-            speed = float(d.get("speed") or 0)
-            eta = d.get("eta")
-            emit(
-                {
-                    "jobId": job_id,
-                    "status": "downloading",
-                    "percent": round(min(99.5, max(0.0, pct)), 1),
-                    "speedBps": int(speed),
-                    "etaSeconds": int(eta) if isinstance(eta, (int, float)) else None,
-                    "downloadedBytes": int(downloaded),
-                    "totalBytes": int(total) if total > 0 else None,
-                }
-            )
-        elif status == "finished":
-            fn = d.get("filename")
-            if isinstance(fn, str) and fn:
-                final_path["path"] = fn
-            emit(
-                {
-                    "jobId": job_id,
-                    "status": "saving",
-                    "percent": 100.0,
-                    "speedBps": 0,
-                },
-                force=True,
-            )
+    def make_hook(pct_offset: float, pct_scale: float) -> Callable[[dict[str, Any]], None]:
+        def progress_hook(d: dict[str, Any]) -> None:
+            if _is_cancelled(job_id):
+                raise _JobCancelled()
+            status = d.get("status")
+            if status == "downloading":
+                downloaded = float(d.get("downloaded_bytes") or 0)
+                total = float(d.get("total_bytes") or d.get("total_bytes_estimate") or 0)
+                raw_pct = (downloaded / total * 100.0) if total > 0 else 0.0
+                scaled = min(99.0, max(0.0, pct_offset + raw_pct * pct_scale))
+                speed = float(d.get("speed") or 0)
+                eta = d.get("eta")
+                emit(
+                    {
+                        "jobId": job_id,
+                        "status": "downloading",
+                        "percent": round(scaled, 1),
+                        "speedBps": int(speed),
+                        "etaSeconds": int(eta) if isinstance(eta, (int, float)) else None,
+                        "downloadedBytes": int(downloaded),
+                        "totalBytes": int(total) if total > 0 else None,
+                    }
+                )
+            elif status == "finished":
+                fn = d.get("filename")
+                if isinstance(fn, str) and fn:
+                    final_path["path"] = fn
 
-    # Without FFmpeg muxing yet, select progressive single-file video+audio (or single audio stream)
-    # so every finished download is immediately playable on Android.
-    if audio_only:
-        effective_format = format_selector or "bestaudio[ext=m4a]/bestaudio/best"
-    elif format_selector and "+" not in format_selector:
-        effective_format = f"{format_selector}/best[vcodec!=none][acodec!=none]/best"
-    else:
-        effective_format = "best[ext=mp4][vcodec!=none][acodec!=none]/best[vcodec!=none][acodec!=none]/best"
+        return progress_hook
 
-    ydl_opts: dict[str, Any] = {
+    base_opts: dict[str, Any] = {
         "quiet": True,
         "no_warnings": True,
         "noplaylist": True,
@@ -359,17 +420,90 @@ def download(
         "retries": 3,
         "fragment_retries": 5,
         "continuedl": True,
-        "format": effective_format,
-        "outtmpl": os.path.join(out_dir, "%(title).120B [%(id)s].%(ext)s"),
-        "progress_hooks": [progress_hook],
         **_js_runtime_opts(qjs_path),
     }
 
     try:
+        # 1. Inspect available formats to decide between HD adaptive muxing vs single-file stream
+        adaptive_pair: tuple[dict[str, Any], dict[str, Any], bool] | None = None
+        info_meta: dict[str, Any] = {}
+        if not audio_only:
+            with yt_dlp.YoutubeDL({**base_opts, "skip_download": True}) as probe_ydl:
+                extracted = probe_ydl.extract_info(url, download=False)
+                if _is_cancelled(job_id):
+                    return json.dumps({"ok": False, "code": "cancelled", "message": "Download cancelled"})
+                if isinstance(extracted, dict):
+                    info_meta = extracted
+                    fmts = extracted.get("formats")
+                    if isinstance(fmts, list):
+                        # Only pick adaptive if a specific single format without '+' wasn't explicitly forced
+                        if not format_selector or "+" in format_selector:
+                            adaptive_pair = _pick_adaptive_pair(fmts, max_height)
+
+        # 2. Adaptive HD video + audio download -> hand off both tracks to AndroidMediaMuxer
+        if adaptive_pair is not None:
+            v_fmt, a_fmt, is_webm = adaptive_pair
+            v_ext = str(v_fmt.get("ext") or ("webm" if is_webm else "mp4"))
+            a_ext = str(a_fmt.get("ext") or ("webm" if is_webm else "m4a"))
+            v_target = os.path.join(out_dir, f"track_video.{v_ext}")
+            a_target = os.path.join(out_dir, f"track_audio.{a_ext}")
+
+            with yt_dlp.YoutubeDL(
+                {**base_opts, "format": str(v_fmt["format_id"]), "outtmpl": v_target, "progress_hooks": [make_hook(0.0, 0.78)]}
+            ) as ydl_v:
+                ydl_v.download([url])
+            if _is_cancelled(job_id):
+                return json.dumps({"ok": False, "code": "cancelled", "message": "Download cancelled"})
+
+            with yt_dlp.YoutubeDL(
+                {**base_opts, "format": str(a_fmt["format_id"]), "outtmpl": a_target, "progress_hooks": [make_hook(78.0, 0.18)]}
+            ) as ydl_a:
+                ydl_a.download([url])
+            if _is_cancelled(job_id):
+                return json.dumps({"ok": False, "code": "cancelled", "message": "Download cancelled"})
+
+            emit({"jobId": job_id, "status": "saving", "percent": 98.0, "speedBps": 0}, force=True)
+
+            title = _sanitize_filename(str(info_meta.get("title") or "Creelbox Video"))
+            vid_id = str(info_meta.get("id") or "")
+            out_ext = "webm" if is_webm else "mp4"
+            out_name = f"{title} [{vid_id}].{out_ext}" if vid_id else f"{title}.{out_ext}"
+            mime_type = "video/webm" if is_webm else "video/mp4"
+
+            return json.dumps(
+                {
+                    "ok": True,
+                    "needsMux": True,
+                    "isWebm": is_webm,
+                    "videoPath": v_target,
+                    "audioPath": a_target,
+                    "filename": out_name,
+                    "mimeType": mime_type,
+                    "height": int(v_fmt.get("height") or 0),
+                }
+            )
+
+        # 3. Single-file path (audio-only or progressive stream)
+        if audio_only:
+            effective_format = format_selector or "bestaudio[ext=m4a]/bestaudio/best"
+        elif format_selector and "+" not in format_selector:
+            effective_format = f"{format_selector}/best[vcodec!=none][acodec!=none]/best"
+        else:
+            effective_format = "best[ext=mp4][vcodec!=none][acodec!=none]/best[vcodec!=none][acodec!=none]/best"
+
+        ydl_opts = {
+            **base_opts,
+            "format": effective_format,
+            "outtmpl": os.path.join(out_dir, "%(title).120B [%(id)s].%(ext)s"),
+            "progress_hooks": [make_hook(0.0, 0.98)],
+        }
+
         with yt_dlp.YoutubeDL(ydl_opts) as ydl:
             info = ydl.extract_info(url, download=True)
             if _is_cancelled(job_id):
                 return json.dumps({"ok": False, "code": "cancelled", "message": "Download cancelled"})
+
+            emit({"jobId": job_id, "status": "saving", "percent": 99.0, "speedBps": 0}, force=True)
 
             resolved = final_path["path"]
             if not resolved or not os.path.isfile(resolved):
@@ -396,6 +530,7 @@ def download(
             return json.dumps(
                 {
                     "ok": True,
+                    "needsMux": False,
                     "filePath": resolved,
                     "filename": filename,
                     "mimeType": mime_type,

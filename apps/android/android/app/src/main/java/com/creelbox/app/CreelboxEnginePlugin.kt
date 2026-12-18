@@ -1,13 +1,20 @@
 package com.creelbox.app
 
+import android.Manifest
 import android.app.DownloadManager
 import android.content.ContentValues
+import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.net.Uri
 import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
 import android.util.Log
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import com.chaquo.python.PyObject
 import com.chaquo.python.Python
 import com.chaquo.python.android.AndroidPlatform
@@ -20,13 +27,32 @@ import org.json.JSONObject
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicInteger
 
 @CapacitorPlugin(name = "CreelboxEngine")
 class CreelboxEnginePlugin : Plugin() {
 
     private val executor = Executors.newCachedThreadPool()
     private val pyLock = Any()
+    private val activeDownloads = AtomicInteger(0)
+    private val activeJobIds = ConcurrentHashMap.newKeySet<String>()
+
+    override fun load() {
+        super.load()
+        CreelboxDownloadService.onTimeoutHandler = {
+            for (jobId in activeJobIds) {
+                try {
+                    if (Python.isStarted()) {
+                        engineModule().callAttr("cancel_job", jobId)
+                    }
+                } catch (_: Exception) {
+                }
+            }
+            notifyListeners("fgsTimeout", JSObject().apply { put("timedOut", true) })
+        }
+    }
 
     private fun qjsPath(): String {
         val file = File(context.applicationInfo.nativeLibraryDir, "libqjs.so")
@@ -49,6 +75,43 @@ class CreelboxEnginePlugin : Plugin() {
     }
 
     private fun engineModule(): PyObject = ensurePython().getModule("creelbox_engine")
+
+    @PluginMethod
+    fun requestNotificationPermission(call: PluginCall) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            call.resolve(JSObject().apply { put("granted", true) })
+            return
+        }
+        val granted = ContextCompat.checkSelfPermission(
+            context,
+            Manifest.permission.POST_NOTIFICATIONS
+        ) == PackageManager.PERMISSION_GRANTED
+        if (granted) {
+            call.resolve(JSObject().apply { put("granted", true) })
+            return
+        }
+        activity.runOnUiThread {
+            ActivityCompat.requestPermissions(
+                activity,
+                arrayOf(Manifest.permission.POST_NOTIFICATIONS),
+                REQ_POST_NOTIFICATIONS
+            )
+            call.resolve(JSObject().apply { put("granted", false); put("requested", true) })
+        }
+    }
+
+    @PluginMethod
+    fun getNetworkInfo(call: PluginCall) {
+        val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
+        val activeNet = cm?.activeNetwork
+        val caps = cm?.getNetworkCapabilities(activeNet)
+        val connected = caps?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) == true
+        val metered = cm?.isActiveNetworkMetered == true
+        call.resolve(JSObject().apply {
+            put("connected", connected)
+            put("metered", metered)
+        })
+    }
 
     @PluginMethod
     fun warmUp(call: PluginCall) {
@@ -84,10 +147,7 @@ class CreelboxEnginePlugin : Plugin() {
         executor.execute {
             try {
                 val raw = engineModule().callAttr("probe", url, overlayDir(), playlistMode, jobId, qjsPath()).toString()
-                val out = JSObject().apply {
-                    put("json", raw)
-                }
-                call.resolve(out)
+                call.resolve(JSObject().apply { put("json", raw) })
             } catch (e: Exception) {
                 Log.e(TAG, "probe failed for $url", e)
                 call.reject("Probe failed: ${e.message}", e)
@@ -106,9 +166,21 @@ class CreelboxEnginePlugin : Plugin() {
         val formatSelector = call.getString("formatSelector") ?: ""
         val audioOnly = call.getBoolean("audioOnly", false) ?: false
         val subfolder = sanitizeSubfolder(call.getString("subfolder") ?: "")
+        val displayTitle = call.getString("title")?.takeIf { it.isNotBlank() } ?: "Creelbox Download"
+        val maxHeight: Int? = call.getInt("maxHeight")?.takeIf { it > 0 }
 
         executor.execute {
             val stagingDir = File(File(context.filesDir, "staging"), jobId.replace(Regex("[^A-Za-z0-9_-]"), "_"))
+            activeJobIds.add(jobId)
+            activeDownloads.incrementAndGet()
+            CreelboxDownloadService.startOrUpdate(
+                context,
+                displayTitle,
+                "Preparing download…",
+                0,
+                indeterminate = true
+            )
+
             try {
                 stagingDir.mkdirs()
 
@@ -118,6 +190,16 @@ class CreelboxEnginePlugin : Plugin() {
                         try {
                             val data = JSObject(payloadJson)
                             notifyListeners("downloadProgress", data)
+                            val pct = data.optDouble("percent", 0.0).toInt()
+                            val status = data.optString("status", "downloading")
+                            val detail = if (status == "saving") "Merging & saving to Downloads…" else "Downloading $pct%"
+                            CreelboxDownloadService.startOrUpdate(
+                                context,
+                                displayTitle,
+                                detail,
+                                pct,
+                                indeterminate = status == "saving"
+                            )
                         } catch (e: Exception) {
                             Log.w(TAG, "Failed to parse progress payload", e)
                         }
@@ -133,38 +215,58 @@ class CreelboxEnginePlugin : Plugin() {
                     audioOnly,
                     overlayDir(),
                     progressCallback,
-                    qjsPath()
+                    qjsPath(),
+                    maxHeight
                 ).toString()
 
                 val json = JSONObject(raw)
                 if (!json.optBoolean("ok", false)) {
-                    val out = JSObject().apply {
+                    call.resolve(JSObject().apply {
                         put("ok", false)
                         put("code", json.optString("code", "ytdlp"))
                         put("message", json.optString("message", "Download failed"))
-                    }
-                    call.resolve(out)
+                    })
                     return@execute
                 }
 
-                val stagedPath = json.getString("filePath")
                 val filename = json.getString("filename")
                 val mimeType = json.optString("mimeType", "video/mp4")
-                val fileSize = json.optLong("fileSize", 0L)
-                val stagedFile = File(stagedPath)
+                val needsMux = json.optBoolean("needsMux", false)
 
-                val saved = copyToPublicDownloads(stagedFile, filename, mimeType, subfolder)
-                stagingDir.deleteRecursively()
+                val finalStagedFile: File = if (needsMux) {
+                    val videoFile = File(json.getString("videoPath"))
+                    val audioFile = File(json.getString("audioPath"))
+                    val isWebm = json.optBoolean("isWebm", false)
+                    val muxedOut = File(stagingDir, filename)
+                    val t0 = System.currentTimeMillis()
+                    CreelboxDownloadService.startOrUpdate(
+                        context,
+                        displayTitle,
+                        "Merging HD video & audio…",
+                        99,
+                        indeterminate = true
+                    )
+                    AndroidMediaMuxer.mux(videoFile, audioFile, muxedOut, isWebm)
+                    Log.i(TAG, "Muxed ${json.optInt("height")}p ($filename) in ${System.currentTimeMillis() - t0}ms")
+                    muxedOut
+                } else {
+                    File(json.getString("filePath"))
+                }
 
-                val out = JSObject().apply {
+                val fileSize = finalStagedFile.length()
+                val saved = copyToPublicDownloads(finalStagedFile, filename, mimeType, subfolder)
+                CreelboxDownloadService.notifyFinished(context, displayTitle, saved.second)
+
+                call.resolve(JSObject().apply {
                     put("ok", true)
                     put("savedUri", saved.first)
                     put("savedPath", saved.second)
                     put("filename", filename)
                     put("mimeType", mimeType)
                     put("fileSize", fileSize)
-                }
-                call.resolve(out)
+                    put("muxed", needsMux)
+                    if (needsMux) put("height", json.optInt("height", 0))
+                })
             } catch (e: Exception) {
                 Log.e(TAG, "startDownload failed for $jobId", e)
                 call.resolve(JSObject().apply {
@@ -174,6 +276,11 @@ class CreelboxEnginePlugin : Plugin() {
                 })
             } finally {
                 stagingDir.deleteRecursively()
+                activeJobIds.remove(jobId)
+                if (activeDownloads.decrementAndGet() <= 0) {
+                    activeDownloads.set(0)
+                    CreelboxDownloadService.stop(context)
+                }
             }
         }
     }
@@ -293,5 +400,6 @@ class CreelboxEnginePlugin : Plugin() {
 
     companion object {
         private const val TAG = "CreelboxEngine"
+        private const val REQ_POST_NOTIFICATIONS = 9001
     }
 }
