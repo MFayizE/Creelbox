@@ -64,31 +64,31 @@ describe('Creelbox for Android smoke tests', () => {
 		}
 	})
 
-	it('matches ABI-specific APK assets and compares android-v* semver in androidUpdater', async () => {
+	it('matches ABI-specific APK assets and compares v* semver in androidUpdater', async () => {
 		const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
 			new Response(
 				JSON.stringify({
-					tag_name: 'android-v0.2.0',
-					html_url: 'https://github.com/MFayizE/creelbox/releases/tag/android-v0.2.0',
+					tag_name: 'v1.1.0',
+					html_url: 'https://github.com/MFayizE/creelbox/releases/tag/v1.1.0',
 					assets: [
-						{name: 'creelbox-android-0.2.0-x86_64.apk', browser_download_url: 'https://example.test/x86_64.apk'},
-						{name: 'creelbox-android-0.2.0-arm64-v8a.apk', browser_download_url: 'https://example.test/arm64.apk'},
-						{name: 'creelbox-android-0.2.0-universal.apk', browser_download_url: 'https://example.test/universal.apk'}
+						{name: 'Creelbox-android-x86_64.apk', browser_download_url: 'https://example.test/x86_64.apk'},
+						{name: 'Creelbox-android-arm64-v8a.apk', browser_download_url: 'https://example.test/arm64.apk'},
+						{name: 'Creelbox-android-universal.apk', browser_download_url: 'https://example.test/universal.apk'}
 					]
 				}),
 				{status: 200, headers: {'Content-Type': 'application/json'}}
 			)
 		)
 
-		const updater = createNativeAndroidUpdater('0.1.0')
+		const updater = createNativeAndroidUpdater('1.0.0')
 		const state = await updater.check()
 		expect(fetchSpy).toHaveBeenCalledTimes(1)
 		expect(state.kind).toBe('available')
 		if (state.kind === 'available') {
-			expect(state.info.version).toBe('0.2.0')
+			expect(state.info.version).toBe('1.1.0')
 		}
 
-		fetchSpy.mockResolvedValueOnce(new Response(JSON.stringify({tag_name: 'android-v0.1.0', html_url: 'https://github.com/MFayizE/creelbox/releases/tag/android-v0.1.0', assets: []}), {status: 200, headers: {'Content-Type': 'application/json'}}))
+		fetchSpy.mockResolvedValueOnce(new Response(JSON.stringify({tag_name: 'v1.0.0', html_url: 'https://github.com/MFayizE/creelbox/releases/tag/v1.0.0', assets: []}), {status: 200, headers: {'Content-Type': 'application/json'}}))
 		const upToDate = await updater.check()
 		expect(upToDate.kind).toBe('upToDate')
 	})
