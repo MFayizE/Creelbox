@@ -15,6 +15,7 @@ interface CreelboxExplorePlugin {
 	getTabs(): Promise<ExploreTabsState>
 	addListener(eventName: 'stateChanged', listenerFunc: (state: ExploreViewState) => void): Promise<PluginListenerHandle>
 	addListener(eventName: 'tabsChanged', listenerFunc: (tabs: ExploreTabsState) => void): Promise<PluginListenerHandle>
+	addListener(eventName: 'linkAction', listenerFunc: (action: ExploreLinkAction) => void): Promise<PluginListenerHandle>
 }
 
 export const CreelboxExplore = registerPlugin<CreelboxExplorePlugin>('CreelboxExplore')
@@ -33,6 +34,9 @@ export function createNativeExploreApi(): AppApi['explore'] {
 	})
 	void CreelboxExplore.addListener('tabsChanged', tabs => {
 		for (const listener of tabsListeners) listener(tabs)
+	})
+	void CreelboxExplore.addListener('linkAction', action => {
+		for (const listener of linkActionListeners) listener(action)
 	})
 
 	return {

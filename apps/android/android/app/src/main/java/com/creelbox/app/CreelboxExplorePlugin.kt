@@ -1,8 +1,12 @@
 package com.creelbox.app
 
 import android.annotation.SuppressLint
+import android.app.AlertDialog
 import android.graphics.Bitmap
 import android.net.Uri
+import android.os.Handler
+import android.os.Looper
+import android.os.Message
 import android.util.Log
 import android.view.Gravity
 import android.view.View
@@ -148,6 +152,26 @@ class CreelboxExplorePlugin : Plugin() {
                     tab.title = title
                     if (tab.id == activeTabId) publishState()
                 }
+            }
+        }
+
+        wv.setOnLongClickListener { view ->
+            val hit = (view as? WebView)?.hitTestResult ?: return@setOnLongClickListener false
+            if (hit.type == WebView.HitTestResult.SRC_ANCHOR_TYPE ||
+                hit.type == WebView.HitTestResult.SRC_IMAGE_ANCHOR_TYPE
+            ) {
+                val handler = Handler(Looper.getMainLooper()) { msg ->
+                    val href = msg.data?.getString("url")?.trim() ?: hit.extra?.trim()
+                    if (!href.isNullOrBlank() && (href.startsWith("http://") || href.startsWith("https://"))) {
+                        showLinkActionDialog(href)
+                    }
+                    true
+                }
+                val msg = Message.obtain(handler)
+                view.requestFocusNodeHref(msg)
+                true
+            } else {
+                false
             }
         }
 
@@ -429,6 +453,39 @@ class CreelboxExplorePlugin : Plugin() {
         activity.runOnUiThread {
             ensureActiveTab()
             call.resolve(buildTabsStateJson())
+        }
+    }
+
+    private fun showLinkActionDialog(url: String) {
+        activity.runOnUiThread {
+            val items = arrayOf(
+                "Quick download with active profile",
+                "Interactive download (choose quality)",
+                "Open in new tab"
+            )
+            AlertDialog.Builder(activity)
+                .setTitle(url.take(64))
+                .setItems(items) { _, which ->
+                    when (which) {
+                        0 -> notifyListeners("linkAction", JSObject().apply {
+                            put("kind", "download")
+                            put("url", url)
+                        })
+                        1 -> notifyListeners("linkAction", JSObject().apply {
+                            put("kind", "interactive")
+                            put("url", url)
+                        })
+                        2 -> {
+                            val newId = "tab-${++tabSeq}"
+                            createTab(newId, url)
+                            activeTabId = newId
+                            syncLayoutAndVisibility()
+                            publishState()
+                        }
+                    }
+                }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
         }
     }
 

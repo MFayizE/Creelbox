@@ -9,9 +9,13 @@ from __future__ import annotations
 import json
 import mimetypes
 import os
+import shutil
 import sys
+import tempfile
 import threading
 import time
+import urllib.request
+import zipfile
 from typing import Any, Callable
 
 _cancelled_lock = threading.Lock()
@@ -61,6 +65,60 @@ def engine_info(overlay_dir: str | None = None) -> str:
             "overlayActive": overlay_active,
         }
     )
+
+
+def update_ytdlp_overlay(overlay_dir: str) -> str:
+    """Download the latest pure-Python yt-dlp wheel from PyPI into overlay_dir."""
+    if not overlay_dir:
+        return json.dumps({"ok": False, "message": "overlay_dir is required"})
+    _ensure_overlay(overlay_dir)
+    import yt_dlp.version
+
+    current_version = str(getattr(yt_dlp.version, "__version__", "0"))
+    try:
+        req = urllib.request.Request(
+            "https://pypi.org/pypi/yt-dlp/json",
+            headers={"Accept": "application/json", "User-Agent": "Creelbox-Android"},
+        )
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            meta = json.loads(resp.read().decode("utf-8"))
+        latest_version = str(meta.get("info", {}).get("version") or "")
+        if not latest_version:
+            return json.dumps({"ok": False, "message": "PyPI returned no version"})
+        if latest_version == current_version:
+            return json.dumps({"ok": True, "updated": False, "version": current_version})
+
+        wheel_url = ""
+        for item in meta.get("urls", []):
+            if isinstance(item, dict) and item.get("packagetype") == "bdist_wheel" and isinstance(item.get("url"), str):
+                wheel_url = item["url"]
+                break
+        if not wheel_url:
+            return json.dumps({"ok": False, "message": "No yt-dlp wheel found on PyPI"})
+
+        os.makedirs(overlay_dir, exist_ok=True)
+        with tempfile.TemporaryDirectory() as tmp:
+            whl_path = os.path.join(tmp, "yt_dlp.whl")
+            with urllib.request.urlopen(wheel_url, timeout=60) as wresp, open(whl_path, "wb") as out:
+                shutil.copyfileobj(wresp, out)
+            extract_dir = os.path.join(tmp, "extracted")
+            with zipfile.ZipFile(whl_path, "r") as zf:
+                for member in zf.namelist():
+                    if member.startswith("yt_dlp/") and not member.endswith("/"):
+                        zf.extract(member, extract_dir)
+            src_pkg = os.path.join(extract_dir, "yt_dlp")
+            dst_pkg = os.path.join(overlay_dir, "yt_dlp")
+            if not os.path.isdir(src_pkg):
+                return json.dumps({"ok": False, "message": "Wheel did not contain yt_dlp package"})
+            if os.path.isdir(dst_pkg):
+                shutil.rmtree(dst_pkg)
+            shutil.copytree(src_pkg, dst_pkg)
+
+        if overlay_dir not in sys.path:
+            sys.path.insert(0, overlay_dir)
+        return json.dumps({"ok": True, "updated": True, "previousVersion": current_version, "version": latest_version})
+    except Exception as exc:
+        return json.dumps({"ok": False, "message": str(exc)})
 
 
 def _best_thumbnail(info: dict[str, Any]) -> str:
@@ -166,6 +224,7 @@ def probe(
     playlist_mode: str = "auto",
     job_id: str = "",
     qjs_path: str | None = None,
+    cookiefile: str | None = None,
 ) -> str:
     _ensure_overlay(overlay_dir)
     if job_id:
@@ -183,6 +242,8 @@ def probe(
         "extract_flat": "in_playlist" if playlist_mode != "video" else False,
         **_js_runtime_opts(qjs_path),
     }
+    if cookiefile and os.path.isfile(cookiefile):
+        ydl_opts["cookiefile"] = cookiefile
 
     try:
         with yt_dlp.YoutubeDL(ydl_opts) as ydl:
@@ -349,6 +410,47 @@ def _pick_adaptive_pair(
     return None
 
 
+def _download_sidecar_subtitles(
+    yt_dlp_mod: Any,
+    url: str,
+    out_dir: str,
+    media_stem: str,
+    base_opts: dict[str, Any],
+    subtitle_langs: list[str],
+    include_auto_subs: bool,
+) -> tuple[list[dict[str, str]], bool]:
+    """Soft phase-2 subtitle download (ADR 0002): never fails the media download."""
+    if not subtitle_langs:
+        return ([], False)
+    sub_dir = os.path.join(out_dir, "_subs")
+    os.makedirs(sub_dir, exist_ok=True)
+    sub_opts = {
+        **base_opts,
+        "skip_download": True,
+        "writesubtitles": True,
+        "writeautomaticsub": include_auto_subs,
+        "subtitleslangs": subtitle_langs,
+        "subtitlesformat": "vtt/srt/best",
+        "outtmpl": os.path.join(sub_dir, f"{media_stem}.%(ext)s"),
+    }
+    try:
+        with yt_dlp_mod.YoutubeDL(sub_opts) as sub_ydl:
+            sub_ydl.download([url])
+        results: list[dict[str, str]] = []
+        for fname in sorted(os.listdir(sub_dir)):
+            fpath = os.path.join(sub_dir, fname)
+            if not os.path.isfile(fpath):
+                continue
+            ext = os.path.splitext(fname)[1].lower()
+            if ext not in (".vtt", ".srt", ".ass", ".ssa", ".ttml", ".lrc"):
+                continue
+            mime = "text/vtt" if ext == ".vtt" else "application/x-subrip" if ext == ".srt" else "text/plain"
+            results.append({"filePath": fpath, "filename": fname, "mimeType": mime})
+        return (results, False)
+    except Exception:
+        return ([], True)
+
+
 def download(
     job_id: str,
     url: str,
@@ -359,6 +461,9 @@ def download(
     progress_cb: Callable[[str], None] | None = None,
     qjs_path: str | None = None,
     max_height: int | None = None,
+    cookiefile: str | None = None,
+    subtitle_langs: str = "",
+    include_auto_subs: bool = False,
 ) -> str:
     _ensure_overlay(overlay_dir)
     clear_cancelled(job_id)
@@ -416,12 +521,17 @@ def download(
         "quiet": True,
         "no_warnings": True,
         "noplaylist": True,
+        "writesubtitles": False,
+        "writeautomaticsub": False,
         "socket_timeout": 30,
         "retries": 3,
         "fragment_retries": 5,
         "continuedl": True,
         **_js_runtime_opts(qjs_path),
     }
+    if cookiefile and os.path.isfile(cookiefile):
+        base_opts["cookiefile"] = cookiefile
+    parsed_sub_langs = [lang.strip() for lang in (subtitle_langs or "").split(",") if lang.strip()]
 
     try:
         # 1. Inspect available formats to decide between HD adaptive muxing vs single-file stream
@@ -467,8 +577,12 @@ def download(
             title = _sanitize_filename(str(info_meta.get("title") or "Creelbox Video"))
             vid_id = str(info_meta.get("id") or "")
             out_ext = "webm" if is_webm else "mp4"
-            out_name = f"{title} [{vid_id}].{out_ext}" if vid_id else f"{title}.{out_ext}"
+            media_stem = f"{title} [{vid_id}]" if vid_id else title
+            out_name = f"{media_stem}.{out_ext}"
             mime_type = "video/webm" if is_webm else "video/mp4"
+            sub_files, subs_failed = _download_sidecar_subtitles(
+                yt_dlp, url, out_dir, media_stem, base_opts, parsed_sub_langs, include_auto_subs
+            )
 
             return json.dumps(
                 {
@@ -480,6 +594,8 @@ def download(
                     "filename": out_name,
                     "mimeType": mime_type,
                     "height": int(v_fmt.get("height") or 0),
+                    "subtitleFiles": sub_files,
+                    "subtitlesFailed": subs_failed,
                 }
             )
 
@@ -524,8 +640,12 @@ def download(
                 return json.dumps({"ok": False, "code": "no_output", "message": "Download finished but no output file was found."})
 
             filename = os.path.basename(resolved)
+            media_stem = os.path.splitext(filename)[0]
             mime_type = mimetypes.guess_type(filename)[0] or ("audio/mp4" if audio_only else "video/mp4")
             size_bytes = os.path.getsize(resolved)
+            sub_files, subs_failed = _download_sidecar_subtitles(
+                yt_dlp, url, out_dir, media_stem, base_opts, parsed_sub_langs, include_auto_subs
+            )
 
             return json.dumps(
                 {
@@ -535,6 +655,8 @@ def download(
                     "filename": filename,
                     "mimeType": mime_type,
                     "fileSize": size_bytes,
+                    "subtitleFiles": sub_files,
+                    "subtitlesFailed": subs_failed,
                 }
             )
     except _JobCancelled:

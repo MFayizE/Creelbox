@@ -13,8 +13,10 @@ import android.net.Uri
 import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
+import android.provider.OpenableColumns
 import android.provider.Settings
 import android.util.Log
+import android.webkit.CookieManager
 import androidx.activity.result.ActivityResult
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
@@ -146,6 +148,28 @@ class CreelboxEnginePlugin : Plugin() {
     }
 
     @PluginMethod
+    fun updateYtDlp(call: PluginCall) {
+        executor.execute {
+            try {
+                val raw = engineModule().callAttr("update_ytdlp_overlay", overlayDir()).toString()
+                val json = JSONObject(raw)
+                call.resolve(JSObject().apply {
+                    put("ok", json.optBoolean("ok", false))
+                    put("updated", json.optBoolean("updated", false))
+                    put("version", json.optString("version", ""))
+                    if (json.has("message")) put("message", json.optString("message", ""))
+                })
+            } catch (e: Exception) {
+                Log.e(TAG, "updateYtDlp failed", e)
+                call.resolve(JSObject().apply {
+                    put("ok", false)
+                    put("message", e.message ?: "Failed to update yt-dlp")
+                })
+            }
+        }
+    }
+
+    @PluginMethod
     fun probe(call: PluginCall) {
         val url = call.getString("url")?.trim()
         if (url.isNullOrEmpty()) {
@@ -154,14 +178,27 @@ class CreelboxEnginePlugin : Plugin() {
         }
         val playlistMode = call.getString("playlistMode") ?: "auto"
         val jobId = call.getString("jobId") ?: ""
+        val cookieFile = call.getString("cookieFile")?.trim()?.takeIf { it.isNotEmpty() }
 
         executor.execute {
+            var tempExploreCookie: File? = null
             try {
-                val raw = engineModule().callAttr("probe", url, overlayDir(), playlistMode, jobId, qjsPath()).toString()
+                val effectiveCookie = cookieFile ?: writeScopedExploreCookieFile(url)?.also { tempExploreCookie = it }?.absolutePath
+                val raw = engineModule().callAttr(
+                    "probe",
+                    url,
+                    overlayDir(),
+                    playlistMode,
+                    jobId,
+                    qjsPath(),
+                    effectiveCookie
+                ).toString()
                 call.resolve(JSObject().apply { put("json", raw) })
             } catch (e: Exception) {
                 Log.e(TAG, "probe failed for $url", e)
                 call.reject("Probe failed: ${e.message}", e)
+            } finally {
+                tempExploreCookie?.delete()
             }
         }
     }
@@ -180,6 +217,9 @@ class CreelboxEnginePlugin : Plugin() {
         val treeUri = call.getString("treeUri")?.trim()?.takeIf { it.isNotEmpty() }
         val displayTitle = call.getString("title")?.takeIf { it.isNotBlank() } ?: "Creelbox Download"
         val maxHeight: Int? = call.getInt("maxHeight")?.takeIf { it > 0 }
+        val cookieFile = call.getString("cookieFile")?.trim()?.takeIf { it.isNotEmpty() }
+        val subtitleLangs = call.getString("subtitleLangs")?.trim() ?: ""
+        val includeAutoSubs = call.getBoolean("includeAutoSubs", false) ?: false
 
         executor.execute {
             val stagingDir = File(File(context.filesDir, "staging"), jobId.replace(Regex("[^A-Za-z0-9_-]"), "_"))
@@ -218,6 +258,7 @@ class CreelboxEnginePlugin : Plugin() {
                     }
                 }
 
+                val effectiveCookie = cookieFile ?: writeScopedExploreCookieFile(url, stagingDir)?.absolutePath
                 val raw = engineModule().callAttr(
                     "download",
                     jobId,
@@ -228,7 +269,10 @@ class CreelboxEnginePlugin : Plugin() {
                     overlayDir(),
                     progressCallback,
                     qjsPath(),
-                    maxHeight
+                    maxHeight,
+                    effectiveCookie,
+                    subtitleLangs,
+                    includeAutoSubs
                 ).toString()
 
                 val json = JSONObject(raw)
@@ -266,16 +310,10 @@ class CreelboxEnginePlugin : Plugin() {
                 }
 
                 val fileSize = finalStagedFile.length()
-                val saved = if (treeUri != null) {
-                    try {
-                        copyToSafFolder(finalStagedFile, filename, mimeType, Uri.parse(treeUri))
-                    } catch (e: Exception) {
-                        Log.w(TAG, "SAF write failed for $treeUri, falling back to Downloads/Creelbox", e)
-                        copyToPublicDownloads(finalStagedFile, filename, mimeType, subfolder)
-                    }
-                } else {
-                    copyToPublicDownloads(finalStagedFile, filename, mimeType, subfolder)
-                }
+                val saved = saveOutputFile(finalStagedFile, filename, mimeType, subfolder, treeUri)
+
+                // Copy any soft phase-2 sidecar subtitle files alongside the media
+                val savedSubCount = copySubtitleSidecars(json.optJSONArray("subtitleFiles"), subfolder, treeUri)
                 CreelboxDownloadService.notifyFinished(context, displayTitle, saved.second)
 
                 call.resolve(JSObject().apply {
@@ -286,6 +324,8 @@ class CreelboxEnginePlugin : Plugin() {
                     put("mimeType", mimeType)
                     put("fileSize", fileSize)
                     put("muxed", needsMux)
+                    put("subtitleCount", savedSubCount)
+                    put("subtitlesFailed", json.optBoolean("subtitlesFailed", false))
                     if (needsMux) put("height", json.optInt("height", 0))
                 })
             } catch (e: Exception) {
@@ -322,6 +362,61 @@ class CreelboxEnginePlugin : Plugin() {
                 Log.w(TAG, "cancelJob error for $jobId", e)
             } finally {
                 call.resolve()
+            }
+        }
+    }
+
+    @PluginMethod
+    fun chooseFile(call: PluginCall) {
+        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = "text/*"
+            putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("text/plain", "application/octet-stream", "*/*"))
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        startActivityForResult(call, intent, "handleFilePicked")
+    }
+
+    @ActivityCallback
+    private fun handleFilePicked(call: PluginCall?, result: ActivityResult) {
+        if (call == null) return
+        if (result.resultCode != Activity.RESULT_OK) {
+            call.resolve(JSObject().apply { put("cancelled", true) })
+            return
+        }
+        val uri = result.data?.data
+        if (uri == null) {
+            call.resolve(JSObject().apply { put("cancelled", true) })
+            return
+        }
+        executor.execute {
+            try {
+                var displayName = "cookies.txt"
+                context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { cursor ->
+                    if (cursor.moveToFirst()) {
+                        val idx = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                        if (idx >= 0) {
+                            val name = cursor.getString(idx)
+                            if (!name.isNullOrBlank()) displayName = name
+                        }
+                    }
+                }
+                val cookiesDir = File(context.filesDir, "cookies").apply { mkdirs() }
+                val safeName = displayName.replace(Regex("[^A-Za-z0-9._-]"), "_")
+                val dest = File(cookiesDir, safeName)
+                context.contentResolver.openInputStream(uri)?.use { input ->
+                    FileOutputStream(dest).use { output ->
+                        input.copyTo(output, bufferSize = 32 * 1024)
+                    }
+                } ?: throw IllegalStateException("Could not read selected file")
+                call.resolve(JSObject().apply {
+                    put("cancelled", false)
+                    put("path", dest.absolutePath)
+                    put("displayName", displayName)
+                })
+            } catch (e: Exception) {
+                Log.e(TAG, "handleFilePicked failed", e)
+                call.resolve(JSObject().apply { put("cancelled", true) })
             }
         }
     }
@@ -573,6 +668,84 @@ class CreelboxEnginePlugin : Plugin() {
             .replace(Regex("[\\\\:*?\"<>|]"), "_")
             .trim('/')
         return if (cleaned.isEmpty()) "Creelbox" else "Creelbox/$cleaned"
+    }
+
+    private fun saveOutputFile(
+        source: File,
+        filename: String,
+        mimeType: String,
+        subfolder: String,
+        treeUri: String?
+    ): Pair<String, String> {
+        return if (treeUri != null) {
+            try {
+                copyToSafFolder(source, filename, mimeType, Uri.parse(treeUri))
+            } catch (e: Exception) {
+                Log.w(TAG, "SAF write failed for $treeUri, falling back to Downloads/Creelbox", e)
+                copyToPublicDownloads(source, filename, mimeType, subfolder)
+            }
+        } else {
+            copyToPublicDownloads(source, filename, mimeType, subfolder)
+        }
+    }
+
+    private fun copySubtitleSidecars(
+        subArray: org.json.JSONArray?,
+        subfolder: String,
+        treeUri: String?
+    ): Int {
+        if (subArray == null || subArray.length() == 0) return 0
+        var savedCount = 0
+        for (i in 0 until subArray.length()) {
+            val obj = subArray.optJSONObject(i) ?: continue
+            val path = obj.optString("filePath", "")
+            val fname = obj.optString("filename", "")
+            val mime = obj.optString("mimeType", "text/vtt")
+            val file = File(path)
+            if (fname.isNotBlank() && file.isFile) {
+                try {
+                    saveOutputFile(file, fname, mime, subfolder, treeUri)
+                    savedCount += 1
+                } catch (e: Exception) {
+                    Log.w(TAG, "Could not save subtitle sidecar $fname", e)
+                }
+            }
+        }
+        return savedCount
+    }
+
+    private fun writeScopedExploreCookieFile(urlString: String, targetDir: File? = null): File? {
+        return try {
+            val uri = Uri.parse(urlString)
+            val host = uri.host?.lowercase() ?: return null
+            // Never extract Google/YouTube cookies from WebView (blocked by Google OAuth policy)
+            if (host.endsWith("google.com") || host.endsWith("youtube.com") || host.endsWith("youtu.be")) {
+                return null
+            }
+            val rawCookie = CookieManager.getInstance().getCookie(urlString) ?: return null
+            if (rawCookie.isBlank()) return null
+            val pairs = rawCookie.split(";").mapNotNull { part ->
+                val idx = part.indexOf('=')
+                if (idx <= 0) null
+                else part.substring(0, idx).trim() to part.substring(idx + 1).trim()
+            }.filter { it.first.isNotEmpty() }
+            if (pairs.isEmpty()) return null
+
+            val dir = targetDir ?: context.cacheDir
+            val out = File(dir, "explore-cookies-${System.nanoTime()}.txt")
+            val secure = if (uri.scheme.equals("https", ignoreCase = true)) "TRUE" else "FALSE"
+            val domain = if (host.startsWith(".")) host else ".$host"
+            val lines = buildString {
+                appendLine("# Netscape HTTP Cookie File")
+                for ((name, value) in pairs) {
+                    appendLine("$domain\tTRUE\t/\t$secure\t0\t$name\t$value")
+                }
+            }
+            out.writeText(lines)
+            out
+        } catch (_: Exception) {
+            null
+        }
     }
 
     private fun copyToSafFolder(

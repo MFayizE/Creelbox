@@ -34,12 +34,14 @@ export interface NativeDownloadResult {
 
 export interface CreelboxEnginePlugin {
 	warmUp(): Promise<NativeWarmUpResult>
+	updateYtDlp(): Promise<{ok: boolean; updated?: boolean; version?: string; message?: string}>
 	requestNotificationPermission(): Promise<{granted: boolean; requested?: boolean}>
 	getNetworkInfo(): Promise<{connected: boolean; metered: boolean}>
 	getDeviceAbi(): Promise<{abi: string}>
 	chooseFolder(): Promise<{cancelled: boolean; treeUri?: string; displayName?: string}>
-	probe(options: {url: string; playlistMode?: string; jobId?: string}): Promise<{json: string}>
-	startDownload(options: {jobId: string; url: string; formatSelector?: string; audioOnly?: boolean; subfolder?: string; treeUri?: string; title?: string; maxHeight?: number}): Promise<NativeDownloadResult>
+	chooseFile(): Promise<{cancelled: boolean; path?: string; displayName?: string}>
+	probe(options: {url: string; playlistMode?: string; jobId?: string; cookieFile?: string}): Promise<{json: string}>
+	startDownload(options: {jobId: string; url: string; formatSelector?: string; audioOnly?: boolean; subfolder?: string; treeUri?: string; title?: string; maxHeight?: number; cookieFile?: string; subtitleLangs?: string; includeAutoSubs?: boolean}): Promise<NativeDownloadResult>
 	cancelJob(options: {jobId: string}): Promise<void>
 	openDownloadsFolder(options?: {treeUri?: string}): Promise<{opened: boolean}>
 	openSavedUri(options: {uri: string; mimeType?: string}): Promise<{opened: boolean}>

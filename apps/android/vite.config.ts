@@ -17,6 +17,7 @@ export default defineConfig({
 	resolve: {
 		alias: [
 			{find: 'electron-log/renderer.js', replacement: path.resolve(import.meta.dirname, 'src/shims/electronLogRenderer.ts')},
+			{find: /^@fontsource\/noto-sans-.*$/, replacement: path.resolve(import.meta.dirname, 'src/shims/empty.css')},
 			{find: '@renderer', replacement: path.join(rootDir, 'src/renderer/src')},
 			{find: '@shared', replacement: path.join(rootDir, 'src/shared')},
 			{find: /^yt-dlp-bridge\/(.+)$/, replacement: `${path.join(rootDir, 'packages/yt-dlp-bridge/src')}/$1.ts`},

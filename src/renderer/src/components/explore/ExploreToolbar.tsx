@@ -7,6 +7,7 @@ import type {DownloadProfileActionModel} from '../wizard/downloadProfileActions.
 import {ProfilePickerMenu} from '../wizard/ProfilePicker.js'
 import {DOWNLOAD_LIST_KEY, LIST_KIND_ICONS, LIST_TITLE_KEY} from '../wizard/listKindCopy.js'
 import {cn} from '@renderer/lib/utils.js'
+import {isAndroidHost} from '@renderer/lib/platform.js'
 import {Button} from '../ui/button.js'
 import {ButtonGroup} from '../ui/button-group.js'
 import {Popover, PopoverTrigger} from '../ui/popover.js'
@@ -182,6 +183,7 @@ export function ExploreToolbar({
 	onToggleCompact
 }: ExploreToolbarProps): ReactNode {
 	const {t} = useTranslation()
+	const android = isAndroidHost()
 	const storePointerEntries = useAppStore(s => s.explorePointerEntries)
 	const resolvedPointerEntries = pointerEntries ?? storePointerEntries
 	const nameOf = useProfileDisplayName()
@@ -307,10 +309,10 @@ export function ExploreToolbar({
 					<span className="mx-0.5 hidden h-5 w-px shrink-0 bg-border @4xl:block" aria-hidden />
 					<AdBlockToggle status={state.adBlock} blocked={state.adBlockCount} onToggle={onToggleAdBlock} />
 					<MuteToggle muted={muted} onToggle={onToggleMuted} />
-					<FocusToggle focus={focusMode} onToggle={onToggleFocusMode} />
-					<AutoDownloadToggle enabled={autoDownload} profileName={autoDownloadProfileName} onToggle={onToggleAutoDownload} />
-					<ExploreZoomControl zoom={zoom} onChange={onZoomChange} />
-					<CompactToggle compact={compact} onToggle={onToggleCompact} />
+					{android ? null : <FocusToggle focus={focusMode} onToggle={onToggleFocusMode} />}
+					{android ? null : <AutoDownloadToggle enabled={autoDownload} profileName={autoDownloadProfileName} onToggle={onToggleAutoDownload} />}
+					{android ? null : <ExploreZoomControl zoom={zoom} onChange={onZoomChange} />}
+					{android ? null : <CompactToggle compact={compact} onToggle={onToggleCompact} />}
 				</div>
 			</div>
 		</NativeViewPointerEntries>

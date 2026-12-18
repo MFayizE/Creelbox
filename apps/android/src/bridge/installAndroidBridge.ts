@@ -3,6 +3,7 @@ import {fail, ok, type Result} from '@shared/result.js'
 import {QUEUE_STATUS, STATUS_KEY} from '@shared/schemas.js'
 import {admitAgainstLive, canApplyQueueActionToItem} from '@shared/queueActions.js'
 import {illegalTransition, transition, type QueueEvent} from '@shared/queueTransition.js'
+import {requestedSubtitles, requestFetchesAuto} from '@shared/subtitleTracks.js'
 import type {AppSettings, ProbeError, ProbeResult, QueueActionSkippedItem, QueueItem, QueueSchedulerEventPayload, QueueSnapshotPayload, QueueTransferEventPayload, QueueTransferSample} from '@shared/types.js'
 import type {AppApi, SettingsPatch} from '@shared/api.js'
 import {installBrowserMock} from '@renderer/browserMock.js'
@@ -270,7 +271,12 @@ function createNativeAndroidOverrides(baseApi: AppApi): AppApi {
 			const audioOnly = job.kind === 'audio-convert' || (job.kind === 'ranged-format' && job.intent.kind === 'audio-only')
 			const formatSelector = job.kind === 'single-format' ? job.formatId : job.kind === 'audio-convert' ? (job.formatId ?? '') : job.kind === 'ranged-format' ? (job.formatSelector ?? '') : ''
 			const maxHeight = resolveMaxHeightFromJob(job)
-			const res = await CreelboxEngine.startDownload({jobId: item.id, url: item.url, formatSelector, audioOnly, subfolder: '', treeUri: safFolder?.treeUri, title: item.title, maxHeight})
+			const cookieFile = cachedSettings?.common.cookiesMode === 'file' && cachedSettings.common.cookiesPath ? cachedSettings.common.cookiesPath : undefined
+			const jobSubs = job.kind !== 'unresolved' ? job.subtitles : undefined
+			const subLanguages = jobSubs ? requestedSubtitles(jobSubs.request) : []
+			const subtitleLangs = subLanguages.length > 0 ? subLanguages.join(',') : undefined
+			const includeAutoSubs = jobSubs ? requestFetchesAuto(jobSubs.request) : false
+			const res = await CreelboxEngine.startDownload({jobId: item.id, url: item.url, formatSelector, audioOnly, subfolder: '', treeUri: safFolder?.treeUri, title: item.title, maxHeight, cookieFile, subtitleLangs, includeAutoSubs})
 
 			delete activeTransfer[item.id]
 			emitTransfer()
@@ -320,7 +326,8 @@ function createNativeAndroidOverrides(baseApi: AppApi): AppApi {
 		const jobId = input.ownerKey ?? `probe-${Date.now()}`
 		activeProbeJobId = jobId
 		try {
-			const raw = await CreelboxEngine.probe({url: input.url, playlistMode: input.playlistMode ?? 'auto', jobId})
+			const cookieFile = cachedSettings?.common.cookiesMode === 'file' && cachedSettings.common.cookiesPath ? cachedSettings.common.cookiesPath : undefined
+			const raw = await CreelboxEngine.probe({url: input.url, playlistMode: input.playlistMode ?? 'auto', jobId, cookieFile})
 			const parsed = parseNativeProbeJson(raw.json, input.url)
 			if (!parsed.ok) {
 				if (parsed.code === 'cancelled') {
@@ -545,14 +552,17 @@ function createNativeAndroidOverrides(baseApi: AppApi): AppApi {
 		...baseApi,
 		app: {
 			...baseApi.app,
-			warmUp: async () => {
+			warmUp: async input => {
 				try {
+					if (input?.force) {
+						await CreelboxEngine.updateYtDlp().catch(() => undefined)
+					}
 					const info = await CreelboxEngine.warmUp()
-					const baseWarmup = await baseApi.app.warmUp()
+					const baseWarmup = await baseApi.app.warmUp(input)
 					if (!baseWarmup.ok) return baseWarmup
 					return ok({...baseWarmup.data, dependencies: {...baseWarmup.data.dependencies, 'yt-dlp': {...baseWarmup.data.dependencies['yt-dlp'], state: 'runnable' as const, resolvedPath: `chaquopy:yt-dlp@${info.ytDlpVersion}`, versionOutput: info.ytDlpVersion}}})
 				} catch {
-					return baseApi.app.warmUp()
+					return baseApi.app.warmUp(input)
 				}
 			}
 		},
@@ -617,6 +627,13 @@ function createNativeAndroidOverrides(baseApi: AppApi): AppApi {
 				safFolder = {treeUri: picked.treeUri, displayName}
 				savePersistedSafFolder(safFolder)
 				return ok({path: displayName})
+			},
+			chooseFile: async () => {
+				const picked = await CreelboxEngine.chooseFile()
+				if (picked.cancelled || !picked.path) {
+					return ok({path: null})
+				}
+				return ok({path: picked.path})
 			}
 		},
 		logs: {
